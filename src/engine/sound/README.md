@@ -38,6 +38,14 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `clear_enemy_sound_state` | Clears the enemy sound state table |
 | `load_enemy_sounds_step` | Loads the sounds of the enemy types in types (four at most, 0 for none), one step a call: the common bank first |
 
+### [motion_sound_choices_f1.c](motion_sound_choices_f1.c)
+
+**File 1 only.**
+
+### [motion_sound_choices_f2.c](motion_sound_choices_f2.c)
+
+**File 2 only.**
+
 ### [sdr.c](sdr.c)
 
 | Function | What it does |

@@ -3056,8 +3056,8 @@ address,size,name,source
 0x6bc3b0,188,GMutant_NextStaggerMotion,src/game/enemies/g_mutant/g_mutant.c
 0x6bc470,1040,,
 0x6bc880,96,GMutant_IsInDeathRouteStep,src/game/enemies/g_mutant/g_mutant_pattern_choice.c
-0x6bc8e0,288,,
-0x6bca00,144,,
+0x6bc8e0,284,GMutant_StartNextPatternStep,src/game/enemies/g_mutant/g_mutant_pattern_choice.c
+0x6bca00,140,GMutant_StepPatternCursor,src/game/enemies/g_mutant/g_mutant.c
 0x6bca90,272,,
 0x6bcba0,64,GMutant_RunHitEffect,src/game/enemies/g_mutant/g_mutant_hit_effect_f2.c
 0x6bcbe0,464,,

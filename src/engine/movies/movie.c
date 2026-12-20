@@ -1035,7 +1035,11 @@ void func_0034AAE0(void) {
     set_active_font_render_flag(1);
 }
 
-extern char D_0035BC38[];        /* "PS2option.sfd" */
+#ifdef VERSION_F2
+extern char D_0035BC38[];
+#else
+char D_0035BC38[] = "PS2option.sfd";
+#endif
 
 /* The options screen's movie (small), looping.
    Both games. */
@@ -1093,7 +1097,8 @@ void func_0034ABF0(s32 fid) {
     }
 }
 
-extern char D_0035BC48[], D_0035BC58[];     /* PS2demo01/02.sfd */
+char D_0035BC48[] = "PS2demo01.sfd";
+char D_0035BC58[] = "PS2demo02.sfd";
 
 #ifndef VERSION_F2
 /* As create_movie_player with a fixed 3 Mbps player held (unk91) at the start; -1 when it can't be made.

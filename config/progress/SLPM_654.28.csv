@@ -8615,7 +8615,7 @@ game,func_00659040,0x659040,972,original,,False,False,True
 game,GMutant_NextStaggerMotion,0x659410,180,shared,src/game/enemies/g_mutant/g_mutant.c,False,False,True
 game,GMutant_TakeHit,0x6594d0,1016,version,src/game/enemies/g_mutant/actions_f1.c,False,False,True
 game,GMutant_IsInDeathRouteStep,0x6598d0,96,shared,src/game/enemies/g_mutant/g_mutant_pattern_choice.c,False,False,True
-game,GMutant_StartNextPatternStep,0x659930,284,draft,src/game/enemies/g_mutant/g_mutant_pattern_choice.c,False,True,True
+game,GMutant_StartNextPatternStep,0x659930,284,shared,src/game/enemies/g_mutant/g_mutant_pattern_choice.c,False,False,True
 game,GMutant_StepPatternCursor,0x659a50,140,shared,src/game/enemies/g_mutant/g_mutant.c,False,False,True
 game,GMutant_StartFollowPattern,0x659ae0,268,version,src/game/enemies/g_mutant/g_mutant_hurt_and_glide_f1.c,False,False,True
 game,GMutant_RunHitEffect,0x659bf0,96,shared,src/game/enemies/g_mutant/g_mutant_pattern_choice.c,False,False,True

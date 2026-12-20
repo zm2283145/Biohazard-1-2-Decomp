@@ -534,8 +534,11 @@ ThingDef D_00358FB0[1] = {
     { 25, 25, 32, 1, 0, 0, 0, 0, 1.0f, 1, 0, 0 },
 };
 
-ThingDef D_00358FC0[1] = {
+/* The kind index exposes only the first of these three scales. */
+ThingDef D_00358FC0[3] = {
     { 26, 26, 37, 1, 0, 0, 0, 0, 0.400000006f, 1, 0, 0 },
+    { 26, 26, 37, 1, 0, 0, 0, 0, 1.0f, 1, 0, 0 },
+    { 26, 26, 37, 1, 0, 0, 0, 0, 3.0f, 1, 0, 0 },
 };
 
 ThingDef D_00358FF0[1] = {
@@ -559,7 +562,9 @@ ThingDef D_00359030[2] = {
     { 32, 32, 19, 5, 0, 0, 0, 0, 1.10000002f, 1, 0, 0 },
 };
 
-ThingDef D_00359050[1] = {
+/* Both definitions are present, with only the first indexed. */
+ThingDef D_00359050[2] = {
+    { 33, 33, 20, 5, 0, 0, 0, 0, 1.35000002f, 1, 0, 0 },
     { 33, 33, 20, 5, 0, 0, 0, 0, 1.35000002f, 1, 0, 0 },
 };
 

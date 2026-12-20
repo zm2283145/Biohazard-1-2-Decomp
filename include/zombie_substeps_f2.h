@@ -139,6 +139,42 @@ void func_00684070(Thing *t);
 void func_00684150(ActorF2 *a);
 void func_00684220(Thing *t);
 
+/* The two-entry sub-step tables in MAIN. */
+void Zombie_RushStart(Thing *t);
+void func_00676100(ActorF2 *a);
+void Zombie_PauseStart(Thing *t);
+void Zombie_PauseTick(ActorF2 *a);
+void Zombie_ReachForTargetStart(Thing *t);
+void Zombie_ReachForTargetLoop(Thing *t);
+void Zombie_GoToPointStart(Thing *t);
+void Zombie_GoToPointWalk(ActorF2 *a);
+void Zombie_GoAroundObstacleStart(Thing *t);
+void Zombie_WalkToBarrierOrPoint(ActorF2 *a);
+void Zombie_ReturnHomeStart(Thing *t);
+void func_00677C70(ActorF2 *a);
+void Zombie_FollowRouteStart(Thing *t);
+void Zombie_FollowRouteLoop(Thing *t);
+void Zombie_StandAtPlacementStart(Thing *t);
+void Zombie_StandAtPlacementWait(Thing *t);
+void Zombie_ReachChaseStart(Thing *t);
+void Zombie_ReachChaseLoop(Thing *t);
+void func_006783F0(Thing *t);
+void Zombie_PauseTickEndAtZero(ActorF2 *a);
+void Zombie_LieInWaitStart(Thing *t);
+void Zombie_LieInWaitForTarget(Thing *t);
+void Zombie_WalkAfterTargetStart(Thing *t);
+void func_00678A10(ActorF2 *a);
+void func_00679180(Thing *t);
+void Zombie_LieForAWhileCountdown(Thing *t);
+void Zombie_ReachGrabStart(Thing *t);
+void Zombie_ReachGrabTry(ActorF2 *a);
+void Zombie_SwipeStart(Thing *t);
+void func_0067C150(Thing *t);
+void Zombie_DoorDelayStart(Thing *t);
+void Zombie_HideWhenTimerEnds(Thing *t);
+void Zombie_AppearAtDoorStart(ActorF2 *a);
+void Zombie_AppearAtDoorWait(Thing *t);
+
 /* Choosing the next action by zombie kind. */
 void Zombie_ChooseIdleOrPatrol(ActorF2 *a);
 void Zombie_ChooseFollowRoute(ActorF2 *a);

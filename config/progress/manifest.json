@@ -1,5 +1,5 @@
 {
-  "inputs": "8582d123123e333218345d6e700503aba3a21a1c8d97b5c9bd97d18f44240123",
+  "inputs": "a29e5130ae760919ad41210693abc9ad5b8ccc564c5d2bac016d23dad0e26308",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "0e4ed7bd5583a2ad051aa3e9373af2b54ac8925bc1daf583192f28085b84df4d",
-    "audit": "2eeca1b747ffc512b53fa940b24bb4a396bc33ea8ed2c753c20ef7c2cdd5545d",
+    "report": "a0a3df328035e4aac872d3b11ab60c41a438c1d3e84e264c1794967e556b79ec",
+    "audit": "f9e31e74274f8a6af044488198a81b80b3d7d894926ee65871b2c8a5d20f08ba",
     "tables": {
       "main": [
         {
@@ -25801,6 +25801,36 @@
           "size": 8
         },
         {
+          "source": "src/engine/sound/motion_sound_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337656,
+          "size": 8
+        },
+        {
+          "source": "src/engine/sound/motion_sound_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337664,
+          "size": 8
+        },
+        {
+          "source": "src/engine/sound/motion_sound_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337672,
+          "size": 8
+        },
+        {
+          "source": "src/engine/sound/motion_sound_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337680,
+          "size": 8
+        },
+        {
+          "source": "src/engine/sound/motion_sound_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337688,
+          "size": 8
+        },
+        {
           "source": "src/engine/starting_up/face_links_f1.c",
           "section": ".sdata",
           "address": 2337696,
@@ -25897,6 +25927,24 @@
           "size": 4
         },
         {
+          "source": "src/engine/sound/motion_sound_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337800,
+          "size": 8
+        },
+        {
+          "source": "src/engine/sound/motion_sound_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337808,
+          "size": 8
+        },
+        {
+          "source": "src/engine/sound/motion_sound_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337816,
+          "size": 8
+        },
+        {
           "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
           "section": ".sdata",
           "address": 2337824,
@@ -25913,6 +25961,12 @@
           "section": ".sdata",
           "address": 2337832,
           "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337840,
+          "size": 8
         },
         {
           "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
@@ -25937,6 +25991,30 @@
           "section": ".sdata",
           "address": 2337860,
           "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/character_motion_refs_f1.c",
+          "section": ".sdata",
+          "address": 2337864,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/character_motion_refs_f1.c",
+          "section": ".sdata",
+          "address": 2337872,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/character_motion_refs_f1.c",
+          "section": ".sdata",
+          "address": 2337880,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/character_motion_refs_f1.c",
+          "section": ".sdata",
+          "address": 2337888,
+          "size": 8
         },
         {
           "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
@@ -25975,6 +26053,24 @@
           "size": 4
         },
         {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337932,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337936,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337940,
+          "size": 4
+        },
+        {
           "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
           "section": ".sdata",
           "address": 2337944,
@@ -26009,6 +26105,18 @@
           "section": ".sdata",
           "address": 2337964,
           "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337968,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337976,
+          "size": 8
         },
         {
           "source": "src/engine/starting_up/face_links_f1.c",
@@ -26117,6 +26225,12 @@
           "section": ".sdata",
           "address": 2338088,
           "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2338096,
+          "size": 4
         },
         {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
@@ -27499,6 +27613,24 @@
           "section": ".data",
           "address": 3509176,
           "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f1.c",
+          "section": ".data",
+          "address": 3509192,
+          "size": 13
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f1.c",
+          "section": ".data",
+          "address": 3509208,
+          "size": 13
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f1.c",
+          "section": ".data",
+          "address": 3509224,
+          "size": 13
         },
         {
           "source": "src/menus/character_select/submain_extra_tables_f1.c",
@@ -29961,6 +30093,12 @@
           "size": 24
         },
         {
+          "source": "src/menus/character_select/submain_ptr_tables_f1.c",
+          "section": ".sdata",
+          "address": 3521176,
+          "size": 8
+        },
+        {
           "source": "src/menus/character_select/submain_table_data_f1.c",
           "section": ".data",
           "address": 3521184,
@@ -30025,6 +30163,24 @@
           "section": ".data",
           "address": 3521568,
           "size": 24
+        },
+        {
+          "source": "src/engine/movies/movie.c",
+          "section": ".data",
+          "address": 3521592,
+          "size": 14
+        },
+        {
+          "source": "src/engine/movies/movie.c",
+          "section": ".data",
+          "address": 3521608,
+          "size": 14
+        },
+        {
+          "source": "src/engine/movies/movie.c",
+          "section": ".data",
+          "address": 3521624,
+          "size": 14
         },
         {
           "name": "test_event_condition",
@@ -80941,8 +81097,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "7b2906b1b8c6b343f569727f8387828ebaecb0a8a58d90541df6ed510176dd6a",
-    "audit": "f8752b164f158c21748661e4017754904ca69fbee118ee311c8a242e313bbc3c",
+    "report": "67ef0eec8d665f9199e745cb98e10dc33176b0065d8874595ebcafd73df373fc",
+    "audit": "f29a43e9bd64f9f66b9c8fc4a5aa7b99a795c59902e0620801f45a52617d3468",
     "tables": {
       "main": [
         {
@@ -119931,6 +120087,12 @@
           "size": 4
         },
         {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2398960,
+          "size": 8
+        },
+        {
           "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
           "section": ".sdata",
           "address": 2398968,
@@ -119967,6 +120129,48 @@
           "size": 8
         },
         {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399000,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399008,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399016,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399024,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399032,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399040,
+          "size": 7
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399056,
+          "size": 4
+        },
+        {
           "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
           "section": ".sdata",
           "address": 2399060,
@@ -119982,6 +120186,36 @@
           "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
           "section": ".sdata",
           "address": 2399072,
+          "size": 8
+        },
+        {
+          "source": "src/engine/sound/motion_sound_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399080,
+          "size": 8
+        },
+        {
+          "source": "src/engine/sound/motion_sound_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399088,
+          "size": 8
+        },
+        {
+          "source": "src/engine/sound/motion_sound_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399096,
+          "size": 8
+        },
+        {
+          "source": "src/engine/sound/motion_sound_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399104,
+          "size": 8
+        },
+        {
+          "source": "src/engine/sound/motion_sound_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399112,
           "size": 8
         },
         {
@@ -120084,6 +120318,114 @@
           "source": "src/engine/starting_up/enemy_choices_f2.c",
           "section": ".sdata",
           "address": 2399576,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399584,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399592,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399600,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399608,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399616,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399624,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399632,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399640,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399648,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399656,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399664,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399672,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399680,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399688,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399696,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399704,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399712,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/zombie_step_pairs_f2.c",
+          "section": ".sdata",
+          "address": 2399720,
           "size": 8
         },
         {
@@ -121298,7 +121640,7 @@
           "source": "src/menus/character_select/enemy_type_tables_f2.c",
           "section": ".data",
           "address": 3510208,
-          "size": 16
+          "size": 48
         },
         {
           "source": "src/menus/character_select/enemy_type_tables_f2.c",
@@ -121334,7 +121676,7 @@
           "source": "src/menus/character_select/enemy_type_tables_f2.c",
           "section": ".data",
           "address": 3510352,
-          "size": 16
+          "size": 32
         },
         {
           "source": "src/menus/character_select/enemy_type_tables_f2.c",
@@ -121431,6 +121773,24 @@
           "section": ".data",
           "address": 3513640,
           "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f2.c",
+          "section": ".data",
+          "address": 3513656,
+          "size": 13
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f2.c",
+          "section": ".data",
+          "address": 3513672,
+          "size": 13
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f2.c",
+          "section": ".data",
+          "address": 3513688,
+          "size": 13
         },
         {
           "source": "src/menus/character_select/submain_extra_tables_f2.c",
@@ -123009,6 +123369,54 @@
           "section": ".data",
           "address": 3529280,
           "size": 24
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f2.c",
+          "section": ".data",
+          "address": 3529304,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f2.c",
+          "section": ".data",
+          "address": 3529320,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f2.c",
+          "section": ".data",
+          "address": 3529336,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f2.c",
+          "section": ".data",
+          "address": 3529352,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f2.c",
+          "section": ".data",
+          "address": 3529368,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f2.c",
+          "section": ".data",
+          "address": 3529384,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f2.c",
+          "section": ".data",
+          "address": 3529400,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_ptr_tables_f2.c",
+          "section": ".data",
+          "address": 3529416,
+          "size": 12
         },
         {
           "source": "src/menus/character_select/submain_ptr_tables_f2.c",
@@ -124931,6 +125339,12 @@
           "size": 24
         },
         {
+          "source": "src/engine/movies/movie_f2.c",
+          "section": ".data",
+          "address": 3537096,
+          "size": 10
+        },
+        {
           "source": "src/menus/character_select/submain_const_tables_f2.c",
           "section": ".data",
           "address": 3537120,
@@ -124947,6 +125361,24 @@
           "section": ".data",
           "address": 3537184,
           "size": 24
+        },
+        {
+          "source": "src/engine/movies/movie_f2.c",
+          "section": ".data",
+          "address": 3537208,
+          "size": 15
+        },
+        {
+          "source": "src/engine/movies/movie.c",
+          "section": ".data",
+          "address": 3537224,
+          "size": 14
+        },
+        {
+          "source": "src/engine/movies/movie.c",
+          "section": ".data",
+          "address": 3537240,
+          "size": 14
         },
         {
           "name": "test_event_condition",

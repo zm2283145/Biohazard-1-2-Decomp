@@ -104,6 +104,10 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `run_boot_sequence` | The boot sequence: controllers, memory card, hard disk, then the logos, then the title (DEMO.BIN) |
 | `run_boot_step` | Runs the boot sequence for the task |
 
+### [character_motion_refs_f1.c](character_motion_refs_f1.c)
+
+**File 1 only.**
+
 ### [empty_script.c](empty_script.c)
 
 ### [enemy_choices_f1.c](enemy_choices_f1.c)
@@ -487,5 +491,9 @@ Drafts that do not match the game yet: `decode_npc_set_file_to_spawns`, `refresh
 | Function | What it does |
 |---|---|
 | `func_001B7A10` | Replaces the task in slot 4 and requests overlays 3 and 9 |
+
+### [zombie_step_pairs_f2.c](zombie_step_pairs_f2.c)
+
+**File 2 only.**
 
 Made by `tools/signs.py`.

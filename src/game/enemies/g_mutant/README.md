@@ -124,9 +124,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `GMutant_SetMotion` | Starts a motion with the motion banks of one variation on its layers |
 | `GMutant_RunHitEffect` | Runs the effect of the hit it took and resets the record the attacker keeps for the hit |
+| `GMutant_StartNextPatternStep` | Starts the next pattern step with a random wait and a route node ahead |
 | `GMutant_IsInDeathRouteStep` | Tells whether it is in step 2 at phase 2 or 3, or in step 4 at phase 0 or 1 |
-
-Drafts that do not match the game yet: `GMutant_StartNextPatternStep`.
 
 ### [g_mutant_set_motion_f2.c](g_mutant_set_motion_f2.c)
 

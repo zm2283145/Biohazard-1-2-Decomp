@@ -31,21 +31,14 @@
 #include "enemy_update.h"
 #include "g_mutant_health.h"
 #include "g_mutant.h"
+#include "g_mutant_pattern.h"
 
 extern Thing gEnemyPool[50];
 s32 Enemy_IsRunByThisMachine(Thing *t);
 
 extern void (*D_006E0500[])(Thing *);
 extern void (*D_006E0550[])(Thing *);
-extern u8 D_006E0710[][6];
 extern s32 D_0023BF24;
-
-/* The route pattern bytes of an actor (0xD23: which pattern, 0xD24: its cursor). */
-typedef struct {
-    u8 pad[VER(0xD23, 0xD3B)];
-    u8 pattern;
-    u8 cursor;
-} PatternView;
 
 s32 Thing_PickTarget(Thing *t, s32 range);
 s32 Enemy_TickEverySecond(Thing *t);

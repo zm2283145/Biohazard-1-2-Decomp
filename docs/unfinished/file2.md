@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,690 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,689 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -69,7 +69,7 @@ One folder or file per enemy, and what they share.
 | `draw_signed_byte_row_value_divide_clock` | `game` 006112B0 | 29 | [draft](../../src/game/enemies/targeting/targeting_2.c#L41) | One of the eight waits in row of D\_006F7700 at random, in game frames (at least 1) |
 | `Thing_IsInView` | `game` 00613CF0 | 34 | [the other game's C](../../src/game/enemies/targeting/targeting.c#L178) | Whether the point to is inside t's view, range wide (0x10000: all round) |
 | `Enemy_FadeAwareness` | `game` 00613B60 | 35 | [draft](../../src/game/enemies/targeting/targeting_f2.c#L215) | Lowers how well t knows a player, NPC or enemy, by a step that shrinks as kind's divisor grows; it goes back to 0 when it leaves 0 to 0x1FFF. |
-| `GMutant_PlayMotion7Step` | `game` 00668170 | 36 | [the other game's C](../../src/game/enemies/g_mutant/g_mutant.c#L258) | Plays motion 7, then picks the next step of its pattern when the animation ends |
+| `GMutant_PlayMotion7Step` | `game` 00668170 | 36 | [the other game's C](../../src/game/enemies/g_mutant/g_mutant.c#L251) | Plays motion 7, then picks the next step of its pattern when the animation ends |
 | `Zombie_SetMotion` | `game` 00686C00 | 37 | [the other game's C](../../src/game/enemies/zombie/zombie_state.c#L546) | Starts a motion without blending into it |
 | `Enemy_GetViewSide` | `game` 00613D80 | 41 | [draft](../../src/game/enemies/targeting/targeting_f2.c#L239) | Where the direction from `from` to `to` lies in a's view, range wide: 0xFFFF for an all-round view (0x10000), 0x8002 or 0x8001 in view on one side of its heading or the other, 2 or 1 out of view on ... |
 | `Crow_CheckSavedPose` | `game` 005BA550 | 42 | [the other game's C](../../src/game/enemies/common/saved_pose_checks.c#L31) | Crow, table slot 5: whether the saved pose is less than 500 units away and the saved step is 8, 9, 12 or 13 |
@@ -84,7 +84,6 @@ One folder or file per enemy, and what they share.
 | `func_00581BA0` | `game` 00581BA0 | 65 | [gamma_hunter_get_up_f2.c](../../src/game/enemies/gamma_hunter/gamma_hunter_get_up_f2.c) | Calls GammaHunter\_PlayMotion, activate\_actor\_animation\_track\_banks, Enemy\_ForgetTargets |
 | `func_006CB2D0` | `game` 006CB2D0 | 65 | [severed_arms.c](../../src/game/enemies/severed_arms/severed_arms.c) | Calls tick\_actor\_animation\_tracks\_candidate, func\_0057E600, func\_006BBB60 |
 | `func_0069DD90` | `game` 0069DD90 | 68 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Enemy\_RunHitReaction, or\_primary\_animation\_track\_flags\_82, Caterpillar\_SetMotion |
-| `GMutant_StartNextPatternStep` | `game` 0066AD20 | 71 | [draft](../../src/game/enemies/g_mutant/g_mutant_pattern_choice.c#L57) | Starts action 1 at the next step of its pattern, with a random wait and the next route point in the direction it faces |
 | `f2_func_0069DEA0` | `game` 0069DEA0 | 71 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Caterpillar\_SetMotion, tick\_actor\_animation\_tracks\_candidate, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks |
 | `func_00580360` | `game` 00580360 | 73 | [gamma_hunter.c](../../src/game/enemies/gamma_hunter/gamma_hunter.c) | Calls GammaHunter\_PlayMotion, attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet, tick\_actor\_animation\_tracks\_candidate |
 | `func_00580710` | `game` 00580710 | 73 | [gamma_hunter.c](../../src/game/enemies/gamma_hunter/gamma_hunter.c) | Calls GammaHunter\_PlayMotion, attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet, tick\_actor\_animation\_tracks\_candidate |
@@ -1471,7 +1470,7 @@ Playing the movies (CRI Sofdec).
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `func_0034D220` | `submain` 0034D220 | 136 | [draft](../../src/engine/movies/movie_f2.c#L193) | Queues the voice file of every shown message (D\_0035F730 names it from the message's bytes) and starts them; online, in stage 6, a message 0x16 or 0x17 without a number is first replaced ... |
+| `func_0034D220` | `submain` 0034D220 | 136 | [draft](../../src/engine/movies/movie_f2.c#L196) | Queues the voice file of every shown message (D\_0035F730 names it from the message's bytes) and starts them; online, in stage 6, a message 0x16 or 0x17 without a number is first replaced ... |
 | `build_movie_sprite_packet` | `submain` 0034C5C0 | 174 | [draft](../../src/engine/movies/movie.c#L295) | The sprite packet: the picture at (x, y), w x h on screen |
 
 ## Engine: not sorted yet

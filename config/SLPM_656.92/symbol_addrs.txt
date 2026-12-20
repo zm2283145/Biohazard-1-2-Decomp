@@ -857,3 +857,6 @@ gDefaultRoomGraph = 0x00249848;
 D_00249DF0 = 0x00249DF0; // type:u16 size:0x6
 D_00249E00 = 0x00249E00; // type:u16 size:0x6
 D_00249E08 = 0x00249E08; // type:u16 size:0x6
+
+// Alpha Hunter reads a byte motion ID by entrance step (game 0x005EA574).
+D_00249B40 = 0x00249B40; // type:u8 size:0x7

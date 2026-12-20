@@ -15,7 +15,10 @@ typedef struct {
 extern Movie gMovieWork;
 extern Movie *gMovie;       /* the player in use */
 extern u8 gOptionsMovieKind[];         /* movie kind (File 1's gOptionsMovieKind) */
-extern char D_0035F720[], D_0035F890[], D_0035F8A0[], D_0035F8B0[], D_0035F8C8[], D_0035F8E0[], D_0035F938[];
+extern char D_0035F720[], D_0035F890[], D_0035F8A0[], D_0035F8B0[], D_0035F8E0[];
+
+char D_0035F8C8[] = "PS2ys.sfd";
+char D_0035F938[] = "PS2opening.sfd";
 
 s32 lookup_sound_archive_name(const char *name);
 s32 disabled_feature_query_zero(s32 slot);

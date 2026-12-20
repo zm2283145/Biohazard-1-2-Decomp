@@ -2875,7 +2875,7 @@ address,size,name,source
 0x68b350,1056,,
 0x68b770,96,GMutant_IsInDeathRouteStep,src/game/enemies/g_mutant/g_mutant_pattern_choice.c
 0x68b7d0,288,,
-0x68b8f0,144,,
+0x68b8f0,140,GMutant_StepPatternCursor,src/game/enemies/g_mutant/g_mutant.c
 0x68b980,272,,
 0x68ba90,100,GMutant_RunHitEffect,src/game/enemies/g_mutant/g_mutant_pattern_choice.c
 0x68bb00,480,,

@@ -122,3 +122,38 @@ Movie_StopAndSilence = 0x0034DA60; // type:func
 find_npc_model_name_index = 0x006BABD0; // type:func
 // src: BEHAVIOUR copies the name (two forms by D_003137DD) of the entry of the map's 0x58 byte room records whose id is the room
 copy_map_room_name = 0x006BB4C0; // type:func
+
+// GAME's two-step zombie dispatchers use pairs in MAIN. Targets follow the
+// GAME entry points in the same order as the pairs starting at 0x00249D60.
+// Rush, pause and reaching for the target.
+Zombie_RushStart = 0x006760B0; // type:func
+Zombie_PauseStart = 0x006761B0; // type:func
+Zombie_PauseTick = 0x00676230; // type:func
+Zombie_ReachForTargetStart = 0x00676310; // type:func
+Zombie_ReachForTargetLoop = 0x00676360; // type:func
+// Following points, circumventing obstacles and returning home.
+Zombie_GoToPointStart = 0x00677000; // type:func
+Zombie_GoToPointWalk = 0x00677100; // type:func
+Zombie_GoAroundObstacleStart = 0x006771B0; // type:func
+Zombie_WalkToBarrierOrPoint = 0x00677320; // type:func
+Zombie_ReturnHomeStart = 0x00677BB0; // type:func
+Zombie_FollowRouteStart = 0x00677D20; // type:func
+Zombie_FollowRouteLoop = 0x00677D70; // type:func
+Zombie_StandAtPlacementStart = 0x00677E00; // type:func
+Zombie_StandAtPlacementWait = 0x00677EC0; // type:func
+// Chase, waiting, walking and lying down.
+Zombie_ReachChaseStart = 0x006782C0; // type:func
+Zombie_ReachChaseLoop = 0x00678310; // type:func
+Zombie_PauseTickEndAtZero = 0x00678430; // type:func
+Zombie_LieInWaitStart = 0x006788B0; // type:func
+Zombie_LieInWaitForTarget = 0x00678900; // type:func
+Zombie_WalkAfterTargetStart = 0x006789C0; // type:func
+Zombie_LieForAWhileCountdown = 0x006791C0; // type:func
+// Grab, swipe and door steps.
+Zombie_ReachGrabStart = 0x0067AC70; // type:func
+Zombie_ReachGrabTry = 0x0067ACD0; // type:func
+Zombie_SwipeStart = 0x0067C100; // type:func
+Zombie_DoorDelayStart = 0x00683780; // type:func
+Zombie_HideWhenTimerEnds = 0x006837E0; // type:func
+Zombie_AppearAtDoorStart = 0x00684390; // type:func
+Zombie_AppearAtDoorWait = 0x006844B0; // type:func

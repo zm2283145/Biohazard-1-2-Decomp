@@ -11,6 +11,7 @@
 s32 GMutant_IdleIfNotRoomOwner(Thing *t);
 s32 GMutant_GetStaggerBlendFrames(Thing *t);
 s32 GMutant_IsInStaggerMotion(Thing *t);
+u8 GMutant_GetKeepChanceFromHealth(Thing *t);
 void GMutant_StepPatternCursor(Thing *t);
 
 /* from g_mutant_choose_next.c */

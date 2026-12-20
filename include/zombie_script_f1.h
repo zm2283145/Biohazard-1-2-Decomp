@@ -33,6 +33,7 @@ typedef struct {
     s16 wait;
 } ZombieMark;
 
+extern s8 D_006E4C90[];
 extern s16 D_0023AD50[];
 extern u8 *D_0023AD58[2];
 extern ZombieMark *D_0023AD68[2];
