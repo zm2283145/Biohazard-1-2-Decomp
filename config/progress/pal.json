@@ -1,7 +1,7 @@
 {
   "inputs": "20d122a6fbcb7a8de7964c5892f151e2e84fe0fb8cbc5db46b89c0e3f8529119",
   "tools": {
-    "us_gameplay.py": "c2014647887d6d8b647b025ac4cf64553909d086be48c546f846e4e04525e497",
+    "us_gameplay.py": "17a3e28133f0f871ce7ab18184a58a8a13e1d944105cc31a6b240946dc07088f",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "1cc6a08a1995e84e7b53c3590bea05bde331d4334261888c76b27a2472503208",
-    "objects": "f53e071077aa45d05aac54d22fa5fa91102ccc7493df243c6c82b1d0c0a0bed1",
-    "report": "22ead53452dff65e9dc46205e9cad82d1fd6d9d28883e3086d25524587714a5f",
+    "audit": "98a44d3a8a5ba53ce82413fe621aeafffa5f4189c247e8c0e949d358f9c360e9",
+    "objects": "2a2b37c95aab71d1e3a8df7c69ed1d8b41a08dff3c839d59e2fda58aeb7f601d",
+    "report": "8d7442490a1433d24dc00722c3970839e8d3b39cf765692e3a73a7118767fd7e",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -34,6 +34,11 @@
         "size": 32
       },
       {
+        "name": "Effect_StepKeyedChannel",
+        "address": 7291456,
+        "size": 72
+      },
+      {
         "name": "actor_action_five_primary_dispatch",
         "address": 7291712,
         "size": 88
@@ -46,6 +51,16 @@
       {
         "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
         "address": 7291984,
+        "size": 24
+      },
+      {
+        "name": "Task_MoveFourRoomPartsWithGridBit",
+        "address": 7292016,
+        "size": 24
+      },
+      {
+        "name": "Task_MoveFourRoomParts",
+        "address": 7292096,
         "size": 24
       },
       {
@@ -434,9 +449,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "fb3fb807b7cc96ec84c19fb54cb87e9bd4819faeb19c2b9a8f41bdc9df6acc11",
-    "objects": "efa92e4bd9f2e6cb402db518c85e610d490a7474a77f8cc04bb96fcf7a01d572",
-    "report": "60a5106289081e40f9d97f605ce497df0f6a67cb903fc2fd954bc061d7e30569",
+    "audit": "2f2cc06bd7ed74b634577b4d01bb1be5a952b3f50deeb4447a51247371812be3",
+    "objects": "a23c1ae273a92a023d08eb2e8313d6fb39d2a6e2599308657434d4a6a935a533",
+    "report": "24d8aaf35e6f47380d69547f934a68636097898bb53abec8d6271f030e7fad31",
     "tables": [
       {
         "name": "func_007100D0",
@@ -457,6 +472,11 @@
         "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
         "address": 8133936,
         "size": 32
+      },
+      {
+        "name": "Effect_StepKeyedChannel",
+        "address": 8134032,
+        "size": 72
       },
       {
         "name": "dispatch_actor_ce_effect",
@@ -502,6 +522,11 @@
         "name": "tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate",
         "address": 8135456,
         "size": 24
+      },
+      {
+        "name": "tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate",
+        "address": 8135488,
+        "size": 36
       },
       {
         "name": "Char_NoteMotionSource",

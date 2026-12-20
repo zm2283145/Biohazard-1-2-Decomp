@@ -196,6 +196,11 @@ although their targets moved. A window of 2, 4 or 8 words on each side of the la
 at least four different words and three that are neither masked nor zero, must occur once
 in the overlay's data on each disc, around the referenced regional address.
 
+MW writes each address as a high half and a low half relocated side by side. GCC follows
+the MIPS ABI instead: several high halves can share the next low half, and a later low half
+can reuse the high half before it. The verifier reads both forms. Every high half must be
+paired, and each pair gives the same address for its symbol as every other reference.
+
 The GCC libraries call static helpers through a section symbol such as `.text.helper`.
 The verifier reads that as a call to the helper in the same object. The caller then
 counts only if the helper is placed and linked from that same object.

@@ -174,8 +174,12 @@ def shape(code):
 
 
 def references(function, block):
-    """Read ordinary MW call targets and paired address relocations from a possible placement.
-    Every other bit must agree with the compiler output, including immediate constants.
+    """Read call targets and address relocations from a possible placement.
+
+    MW pairs each R_MIPS_HI16 with the R_MIPS_LO16 right after it. GCC follows the MIPS ABI:
+    one or more HI16 relocations of a symbol pair with its next LO16, and a later LO16
+    with no HI16 before it reuses the last pair's HI16. Every HI16 must pair. Every other
+    bit must agree with the compiler output, including immediate constants.
     """
     def word(data, off):
         return struct.unpack_from("<I", data, off)[0]
@@ -186,22 +190,29 @@ def references(function, block):
     obj = function.code
     ignore = bytearray(len(obj))
     symbols = {}
-    rels = iter(function.relocations)
-    for offset, kind, symbol in rels:
+    pending, last = defaultdict(list), {}
+    for offset, kind, symbol in function.relocations:
         if kind == "R_MIPS_26":
-            target = ((word(block, offset) & 0x3ffffff) - (word(obj, offset) & 0x3ffffff)) * 4
+            targets = [((word(block, offset) & 0x3ffffff) - (word(obj, offset) & 0x3ffffff)) * 4]
             struct.pack_into("<I", ignore, offset, 0x3ffffff)
         elif kind == "R_MIPS_HI16":
-            low, other, name = next(rels, (0, None, None))
-            if other != "R_MIPS_LO16" or symbol != name:
+            pending[symbol].append(offset)
+            continue
+        elif kind == "R_MIPS_LO16":
+            highs = pending.pop(symbol, None) or ([last[symbol]] if symbol in last else [])
+            if not highs:
                 return None
-            target = address(block, offset, low) - address(obj, offset, low)
-            for i in (offset, low):
+            last[symbol] = highs[-1]
+            targets = [address(block, hi, offset) - address(obj, hi, offset) for hi in highs]
+            for i in (*highs, offset):
                 struct.pack_into("<H", ignore, i, 0xffff)
         else:
             return None
-        if not 0x100000 <= target < 0x2000000 or symbols.setdefault(symbol, target) != target:
-            return None
+        for target in targets:
+            if not 0x100000 <= target < 0x2000000 or symbols.setdefault(symbol, target) != target:
+                return None
+    if pending:
+        return None
     if all(((a ^ b) & ~mask) == 0 for a, b, mask in zip(block, obj, ignore)):
         return symbols
 

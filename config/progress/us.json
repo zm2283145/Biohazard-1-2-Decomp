@@ -1,7 +1,7 @@
 {
   "inputs": "20d122a6fbcb7a8de7964c5892f151e2e84fe0fb8cbc5db46b89c0e3f8529119",
   "tools": {
-    "us_gameplay.py": "c2014647887d6d8b647b025ac4cf64553909d086be48c546f846e4e04525e497",
+    "us_gameplay.py": "17a3e28133f0f871ce7ab18184a58a8a13e1d944105cc31a6b240946dc07088f",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "2524734f2761746238ac9402938c904ab31bf5fc2fe609b1f255107cea33eae5",
-    "objects": "224ea9aef573881a0a856befe085902fba570a7a42ef76c761f7094455f7e76d",
-    "report": "48e3060f345b6c02c4696ee250dc50a8196d22b40b7df3ba994c6e8b69c01b53",
+    "audit": "e19bbcd915fc91e4f8c538cdd9835c5a1c1ef062eb1c3ad6ad01c766b2087b20",
+    "objects": "17d078e3cb59e77804f3bf5fae31adf3da7582c4e18982814e3cf136f5eaa2a7",
+    "report": "29d57e52a56e777bbf644eecc2d897ecd9bca68c9c93864e30e76047562fc398",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -39,6 +39,11 @@
         "size": 32
       },
       {
+        "name": "Effect_StepKeyedChannel",
+        "address": 7593408,
+        "size": 72
+      },
+      {
         "name": "actor_action_five_primary_dispatch",
         "address": 7593664,
         "size": 88
@@ -51,6 +56,16 @@
       {
         "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
         "address": 7593936,
+        "size": 24
+      },
+      {
+        "name": "Task_MoveFourRoomPartsWithGridBit",
+        "address": 7593968,
+        "size": 24
+      },
+      {
+        "name": "Task_MoveFourRoomParts",
+        "address": 7594048,
         "size": 24
       },
       {
@@ -291,6 +306,11 @@
       {
         "name": "TalkCond_CharacterNear",
         "address": 7597792,
+        "size": 24
+      },
+      {
+        "name": "Moth_DieInAir",
+        "address": 7597856,
         "size": 24
       },
       {
@@ -644,9 +664,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "bd2441e379399d5c2f2847426cea0123aad6a7a11aec7a842db7cbcde6c7c360",
-    "objects": "525b0b9c781589621d3557bca5efdd813a5e848010f84fcb872bcb5bf78ca315",
-    "report": "b3e8042c0d1f90045df2210a222c1c16791ee810b1cd399a38e55d16c48f6182",
+    "audit": "bf7b3869af75c311b40cfc3e748548ebf9444b8152513ecb96ad23aa206b1b94",
+    "objects": "ddd4d55fd885328b30a05b13a220b375ba440e834b881e13c4715895010c4426",
+    "report": "8a57b5e2406aaee5b57d49731f9f33888d13485be0546f09904c472a732aa865",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -674,6 +694,11 @@
         "size": 32
       },
       {
+        "name": "Effect_StepKeyedChannel",
+        "address": 7594176,
+        "size": 72
+      },
+      {
         "name": "actor_action_five_primary_dispatch",
         "address": 7594432,
         "size": 88
@@ -686,6 +711,16 @@
       {
         "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
         "address": 7594704,
+        "size": 24
+      },
+      {
+        "name": "Task_MoveFourRoomPartsWithGridBit",
+        "address": 7594736,
+        "size": 24
+      },
+      {
+        "name": "Task_MoveFourRoomParts",
+        "address": 7594816,
         "size": 24
       },
       {
@@ -926,6 +961,11 @@
       {
         "name": "TalkCond_CharacterNear",
         "address": 7598560,
+        "size": 24
+      },
+      {
+        "name": "Moth_DieInAir",
+        "address": 7598624,
         "size": 24
       },
       {
@@ -1279,9 +1319,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "a6d2cc7ed8659c507dff390c0b2a7d118a354426bfab90c36091a32d59b5da51",
-    "objects": "d15fb52f890a32a0fefc059f0d6a1ddd25b639bfc1553fc0bc57feaaa305fc77",
-    "report": "cb0e736b326ebc8efa658862951918cf0bdb0876c4789700c91adfd52c72766e",
+    "audit": "b2b49e4e470b434d425f75e259f2698339b3f8b9935d394843161a3794e7c79d",
+    "objects": "418a1ded0f180fe888012a605a146a52ad657ca9a2a268b6d4631baac730e41f",
+    "report": "19afd4ffb7deed3c6a057889f69c58f43a90d1dc5d5512da26ca7651a9724c9e",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -1297,6 +1337,11 @@
         "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
         "address": 7996320,
         "size": 32
+      },
+      {
+        "name": "Effect_StepKeyedChannel",
+        "address": 7996416,
+        "size": 72
       },
       {
         "name": "dispatch_actor_ce_effect",
