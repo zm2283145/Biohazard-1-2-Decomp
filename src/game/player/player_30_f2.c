@@ -128,7 +128,7 @@ void func_0057B590(ActorD *a, s32 x, s32 y, s32 z);
 void func_0062DDA0(ActorD *a);
 void func_0062E560(ActorD *a);
 void func_00640410(ActorD *a);
-s32 func_0068B020(s8 x, s8 z);
+s8 Grid_FindOccupant(s8 x, s8 z);
 s32 world_position_to_grid_cell(s32 *out, f32 *pos);
 s32 get_first_room_owner(u16 room);
 s32 is_locally_controlled_actor(ActorD *a);
@@ -1234,7 +1234,7 @@ void *func_0063E290(ActorD *a) {
     if ((s8)world_position_to_grid_cell(cell, a->pos) == 0) {
         return NULL;
     }
-    row = (s8)func_0068B020(cell[0], cell[1]);
+    row = (s8)Grid_FindOccupant(cell[0], cell[1]);
     if (row <= 0) {
         return NULL;
     }

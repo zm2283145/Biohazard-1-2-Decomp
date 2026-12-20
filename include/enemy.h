@@ -363,7 +363,10 @@ typedef struct Enemy {
     u8 unkC99;
     u8 node;                         /* 0xC9A / 0xCB6: the route node it is at */
     u8 nextNode;                     /* 0xC9B / 0xCB7: and goes to (0xFF none) */
-    u8 unkC9C;                       /* 0xC9C / 0xCB8 */
+    union {
+        u8 unkC9C;                       /* 0xC9C / 0xCB8 */
+        u8 touchingPushObject;
+    };
     s8 lookTimer;                    /* 0xC9D / 0xCB9: frames to the next look at its target */
 #ifdef VERSION_F1
     u8 unkC9E[0x2];

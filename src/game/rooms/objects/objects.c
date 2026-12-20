@@ -45,13 +45,6 @@ typedef struct {
 } PlaceKind;
 
 typedef struct {
-    s8 rect[4][4];      /* per turn: x0, y0, x1, y1 */
-    u8 unk10;
-    s8 height;          /* 0x11: in cells (50 units) */
-    u8 unk12[2];
-} PlaceShape;           /* 0x14 */
-
-typedef struct {
     f32 v[3];
 } SlotVec3;
 
@@ -480,7 +473,7 @@ s32 RoomObj_GetCell(s32 *cell, const f32 *p) {
 /* Whether o, at the point it reaches (0x1AC through its matrix), is at a side of slot item's
    thing it faces from (by its heading, the slot's sides) and not on a cell of the slot.
    File 1 only. */
-s32 RoomObj_IsAtPushSide(DrawObjFull *o, u8 item) {
+s32 RoomObj_IsAtPushSide(Character *o, u8 item) {
     s32 c[2];
     Vec3 p;
     s32 r;

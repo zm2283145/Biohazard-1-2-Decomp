@@ -8,6 +8,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [action_data_f2.c](action_data_f2.c)
+
+**File 2 only.**
+
 ### [aim_joints.c](aim_joints.c)
 
 | Function | What it does |

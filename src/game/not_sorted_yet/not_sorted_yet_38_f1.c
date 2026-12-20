@@ -2,6 +2,7 @@
 /* Not sorted yet. */
 
 #include "common.h"
+#include "room_model_keys.h"
 #include "ver.h"
 #include "thing.h"
 #include "object.h"
@@ -9,12 +10,6 @@
 #include "item.h"
 #include "game.h"
 #include "vu0.h"
-
-/* One keyframe of a horizontal slide: the offset reached at the frame. */
-typedef struct {
-    f32 offset;
-    s32 frame;
-} MoveKey;
 
 typedef struct {
     f32 m[16];
@@ -53,7 +48,6 @@ struct SlotTask {
     Mat4 pose;              /* 0x30: the slot's matrix when it started; moved along x */
 };
 
-extern MoveKey *D_0023B320[1];
 extern u8 D_00470090[];
 extern u8 gOptionsHalfRate[];
 void bind_model_slot_to_external_pose_and_copy_current_pose(s32 slot, void *pose);

@@ -25,7 +25,7 @@ typedef struct {
     s32 unk24;          /* 0x24 */
 } NavNodeDef;
 
-extern NavNode D_00394F20[32];
+extern NavNode gRoomNavNodes[32];
 extern u8 D_0070F140[32 * 32];
 
 void *memset(void *p, s32 c, u32 n);
@@ -86,7 +86,7 @@ s32 Nav_ReadNodes(s32 *f, s32 unused, NavNode *nodes, s32 n, u8 *mat) {
    Both games. */
 void Nav_SetUp(s32 *f, s32 x) {
     reset_runtime_route_point_records_and_count_candidate();
-    gNavNodeCount = Nav_ReadNodes(f, x, D_00394F20, 32, D_0070F140);
+    gNavNodeCount = Nav_ReadNodes(f, x, gRoomNavNodes, 32, D_0070F140);
 }
 
 /* Nav_GetCount: route nodes, get count.
@@ -100,7 +100,7 @@ static s32 Nav_GetCount(void) {
    The route nodes.
    Both games. */
 static NavNode *Nav_GetNodes(void) {
-    return D_00394F20;
+    return gRoomNavNodes;
 }
 
 /* Nav_GetNextNode: route nodes, get next node.

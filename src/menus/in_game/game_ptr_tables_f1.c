@@ -180,7 +180,7 @@ u32 D_006D6D00[16] = {
 u32 D_006D6D40[8] = {
     (u32)publish_actor_resource_contact_candidate_and_height_band_candidate,
     (u32)Count_PushContact,
-    (u32)collision_proxy_publish_grid_object,
+    (u32)Zone_MarkTouchingCharacter,
     (u32)Char_TurnToGridExitSide,
     (u32)DoorZone_TouchPrompt,
     (u32)Zone_MarkUsedAndFlagPlayer,

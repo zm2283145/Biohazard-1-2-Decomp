@@ -24,7 +24,13 @@ typedef struct Zone {
         s32 *def;       /* 0x40: (kind 0x85) def[0x10] its switch (D_00470090 + 0x4730) */
         s32 id;         /* (kind 5) */
     } u;
-    s32 unk44;          /* 0x44: (kind 3) sub-kind; (kind 4, 13) id */
+    union {
+        s32 unk44;          /* 0x44: (kind 3) sub-kind; (kind 4, 13) id */
+        struct {
+            u8 id;      /* 0x44: object on the room's grid */
+            u8 arg;     /* 0x45: action argument */
+        } push;
+    };
     s32 unk48;          /* 0x48: (for 2) the item it wants in hand */
     s32 unk4C;          /* 0x4C: (kind 11) 1: run script routine unk48 */
     u16 unk50;          /* 0x50 */

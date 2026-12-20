@@ -1,5 +1,5 @@
 {
-  "inputs": "c31f57b14ef06cddd269494d01bff7ddca983592139ee47f8ae477db9310cfad",
+  "inputs": "79efd57a686e536b9a42edac9f2894aaee69cd889a440bfea5a866bca4ff14d1",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "6bdc7f94a0a3bd2d7d714c6b58a88a2ea8090e687002f1a0aadd1c47349874d5",
-    "audit": "db2b0f6431a021789981041f5db90a89e8295017a6e6b3ab8640630e7810b2c6",
+    "report": "c69d1c675e13488891ac534e431f4ee75a2e4bb517d0a492e6271936adcd17ad",
+    "audit": "9115cfcf0b51cfd3033d11262525f0b213c922f8931a6f98c571285586be6f68",
     "tables": {
       "main": [
         {
@@ -36508,6 +36508,24 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/caterpillar/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7168960,
+          "size": 40
+        },
+        {
+          "source": "src/game/enemies/caterpillar/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7169008,
+          "size": 40
+        },
+        {
+          "source": "src/game/enemies/caterpillar/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7169056,
+          "size": 16
+        },
+        {
           "source": "src/game/enemy_motion_tables_f1.c",
           "section": ".data",
           "address": 7169072,
@@ -36802,10 +36820,10 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/hud_param_tables_f1.c",
+          "source": "src/game/rooms/push_zone.c",
           "section": ".data",
           "address": 7171488,
-          "size": 16
+          "size": 12
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -38230,6 +38248,36 @@
           "size": 16
         },
         {
+          "source": "src/game/enemies/giant_moth/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7188288,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/giant_moth/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7188352,
+          "size": 40
+        },
+        {
+          "source": "src/game/enemies/giant_moth/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7188400,
+          "size": 100
+        },
+        {
+          "source": "src/game/enemies/giant_moth/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7188512,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/giant_moth/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7188528,
+          "size": 16
+        },
+        {
           "source": "src/game/enemy_motion_tables_f1.c",
           "section": ".data",
           "address": 7188544,
@@ -38444,6 +38492,24 @@
           "section": ".data",
           "address": 7191968,
           "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/hit_shapes.c",
+          "section": ".data",
+          "address": 7191984,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/type_30/hit_shapes.c",
+          "section": ".data",
+          "address": 7192048,
+          "size": 40
+        },
+        {
+          "source": "src/game/enemies/type_30/hit_shapes.c",
+          "section": ".data",
+          "address": 7192096,
+          "size": 16
         },
         {
           "source": "src/game/enemy_motion_tables_f1.c",
@@ -39154,21 +39220,27 @@
           "size": 80
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/common/draw_values_f1.c",
           "section": ".data",
           "address": 7203184,
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/common/draw_values_f1.c",
           "section": ".data",
           "address": 7203200,
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/common/draw_values_f1.c",
           "section": ".data",
           "address": 7203216,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/common/draw_values_f1.c",
+          "section": ".data",
+          "address": 7203232,
           "size": 16
         },
         {
@@ -39250,88 +39322,112 @@
           "size": 112
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
+          "section": ".data",
+          "address": 7205232,
+          "size": 60
+        },
+        {
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7205296,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7205360,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7205424,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7205488,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7205536,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7205584,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7205632,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7205680,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7205728,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7205776,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7205840,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7205904,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7205968,
-          "size": 400
+          "size": 168
+        },
+        {
+          "source": "src/game/enemies/g_mutant/hit_shapes.c",
+          "section": ".data",
+          "address": 7206144,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/g_mutant/hit_shapes.c",
+          "section": ".data",
+          "address": 7206208,
+          "size": 140
+        },
+        {
+          "source": "src/game/enemies/g_mutant/hit_shapes.c",
+          "section": ".data",
+          "address": 7206352,
+          "size": 16
         },
         {
           "source": "src/game/enemy_motion_tables_f1.c",
           "section": ".data",
           "address": 7206368,
-          "size": 16
+          "size": 204
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -42364,6 +42460,12 @@
           "size": 224
         },
         {
+          "source": "src/game/rooms/objects/place_shapes_f1.c",
+          "section": ".data",
+          "address": 7271552,
+          "size": 200
+        },
+        {
           "source": "src/menus/in_game/npc_item_tables_f1.c",
           "section": ".data",
           "address": 7271760,
@@ -42922,10 +43024,16 @@
           "size": 244
         },
         {
-          "source": "src/menus/in_game/game_extra_tables_f1.c",
-          "section": ".rodata",
-          "address": 7294100,
-          "size": 4
+          "source": "src/game/enemies/common/draw_values_f1.c",
+          "section": ".data",
+          "address": 7294064,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/common/draw_values_f1.c",
+          "section": ".data",
+          "address": 7294080,
+          "size": 244
         },
         {
           "source": "src/game/enemies/common/animation_speeds.c",
@@ -43192,6 +43300,24 @@
           "size": 28
         },
         {
+          "source": "src/game/enemies/queen_leech/action_data.c",
+          "section": ".data",
+          "address": 7321824,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/queen_leech/action_data.c",
+          "section": ".data",
+          "address": 7321856,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/queen_leech/action_data.c",
+          "section": ".data",
+          "address": 7321888,
+          "size": 64
+        },
+        {
           "source": "src/menus/in_game/hud_param_tables_f1.c",
           "section": ".data",
           "address": 7321952,
@@ -43456,6 +43582,30 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/giant_bee/hit_shapes.c",
+          "section": ".data",
+          "address": 7324320,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/giant_bee/hit_shapes.c",
+          "section": ".data",
+          "address": 7324384,
+          "size": 80
+        },
+        {
+          "source": "src/game/enemies/giant_bee/hit_shapes.c",
+          "section": ".data",
+          "address": 7324464,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/giant_bee/hit_shapes.c",
+          "section": ".data",
+          "address": 7324480,
+          "size": 16
+        },
+        {
           "source": "src/game/enemy_motion_tables_f1.c",
           "section": ".data",
           "address": 7324496,
@@ -43490,6 +43640,36 @@
           "section": ".data",
           "address": 7324896,
           "size": 12
+        },
+        {
+          "source": "src/game/enemies/neptune_shark/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7324912,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/neptune_shark/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7324976,
+          "size": 80
+        },
+        {
+          "source": "src/game/enemies/neptune_shark/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7325056,
+          "size": 40
+        },
+        {
+          "source": "src/game/enemies/neptune_shark/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7325104,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/neptune_shark/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7325120,
+          "size": 16
         },
         {
           "source": "src/game/enemy_motion_tables_f1.c",
@@ -43670,6 +43850,30 @@
           "section": ".data",
           "address": 7328288,
           "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/hit_shapes.c",
+          "section": ".data",
+          "address": 7328304,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/giant_spider/hit_shapes.c",
+          "section": ".data",
+          "address": 7328368,
+          "size": 60
+        },
+        {
+          "source": "src/game/enemies/giant_spider/hit_shapes.c",
+          "section": ".data",
+          "address": 7328432,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/giant_spider/hit_shapes.c",
+          "section": ".data",
+          "address": 7328448,
+          "size": 16
         },
         {
           "source": "src/game/enemy_motion_tables_f1.c",
@@ -44260,6 +44464,12 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/severed_arms/hit_shapes.c",
+          "section": ".data",
+          "address": 7339776,
+          "size": 40
+        },
+        {
           "source": "src/game/enemy_motion_tables_f1.c",
           "section": ".data",
           "address": 7339824,
@@ -44540,6 +44750,54 @@
           "section": ".sdata",
           "address": 7372592,
           "size": 8
+        },
+        {
+          "source": "src/game/rooms/model_keys_f1.c",
+          "section": ".data",
+          "address": 7372624,
+          "size": 112
+        },
+        {
+          "source": "src/game/rooms/model_keys_f1.c",
+          "section": ".data",
+          "address": 7372736,
+          "size": 128
+        },
+        {
+          "source": "src/game/rooms/model_keys_f1.c",
+          "section": ".data",
+          "address": 7372864,
+          "size": 64
+        },
+        {
+          "source": "src/game/rooms/model_keys_f1.c",
+          "section": ".data",
+          "address": 7372928,
+          "size": 56
+        },
+        {
+          "source": "src/game/rooms/model_keys_f1.c",
+          "section": ".data",
+          "address": 7372992,
+          "size": 72
+        },
+        {
+          "source": "src/game/rooms/model_keys_f1.c",
+          "section": ".data",
+          "address": 7373072,
+          "size": 56
+        },
+        {
+          "source": "src/game/rooms/model_keys_f1.c",
+          "section": ".data",
+          "address": 7373136,
+          "size": 88
+        },
+        {
+          "source": "src/game/rooms/model_keys_f1.c",
+          "section": ".data",
+          "address": 7373232,
+          "size": 72
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -79993,8 +80251,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "1894a8bc4b29ef0867b732f45391a98aa9d148bcff9f36a14a00c458ee0e1569",
-    "audit": "16f63eeed1eb20dfbaad36e864c2c94370906022a43c81213f7b575d2cc6d419",
+    "report": "3084ceeebfb80c569d34778d18dd4e5a59bc574cd3084eb5b8aa9f104d36cb91",
+    "audit": "ecc27f9b8c4e43eda0a444c7613ab0d9e3c44892c69b9427fdda49c3d9903649",
     "tables": {
       "main": [
         {
@@ -125982,10 +126240,10 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/hud_param_tables_f2.c",
+          "source": "src/game/rooms/push_zone.c",
           "section": ".data",
           "address": 7442032,
-          "size": 16
+          "size": 12
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -127098,6 +127356,24 @@
           "size": 16
         },
         {
+          "source": "src/game/enemies/zombie/type_45_hit_shapes_f2.c",
+          "section": ".data",
+          "address": 7456368,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/zombie/type_45_hit_shapes_f2.c",
+          "section": ".data",
+          "address": 7456432,
+          "size": 80
+        },
+        {
+          "source": "src/game/enemies/zombie/type_45_hit_shapes_f2.c",
+          "section": ".data",
+          "address": 7456512,
+          "size": 16
+        },
+        {
           "source": "src/game/enemy_motion_tables_f2.c",
           "section": ".data",
           "address": 7456560,
@@ -127314,6 +127590,18 @@
           "size": 40
         },
         {
+          "source": "src/game/enemies/alpha_hunter/action_data_f2.c",
+          "section": ".data",
+          "address": 7458608,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/action_data_f2.c",
+          "section": ".data",
+          "address": 7458624,
+          "size": 16
+        },
+        {
           "source": "src/game/enemies/alpha_hunter/step_tables_f2.c",
           "section": ".data",
           "address": 7458640,
@@ -127324,6 +127612,30 @@
           "section": ".data",
           "address": 7458672,
           "size": 28
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/action_data_f2.c",
+          "section": ".data",
+          "address": 7458704,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/action_data_f2.c",
+          "section": ".data",
+          "address": 7458720,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/action_data_f2.c",
+          "section": ".data",
+          "address": 7458736,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/action_data_f2.c",
+          "section": ".data",
+          "address": 7458768,
+          "size": 16
         },
         {
           "source": "src/menus/in_game/hud_param_tables_f2.c",
@@ -127528,6 +127840,24 @@
           "section": ".data",
           "address": 7461392,
           "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/hit_shapes.c",
+          "section": ".data",
+          "address": 7461408,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/type_30/hit_shapes.c",
+          "section": ".data",
+          "address": 7461472,
+          "size": 40
+        },
+        {
+          "source": "src/game/enemies/type_30/hit_shapes.c",
+          "section": ".data",
+          "address": 7461520,
+          "size": 16
         },
         {
           "source": "src/game/enemy_motion_tables_f2.c",
@@ -128136,6 +128466,24 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/scissortail/hit_shapes_f2.c",
+          "section": ".data",
+          "address": 7469104,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/scissortail/hit_shapes_f2.c",
+          "section": ".data",
+          "address": 7469168,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/scissortail/hit_shapes_f2.c",
+          "section": ".data",
+          "address": 7469232,
+          "size": 80
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7469312,
@@ -128334,82 +128682,106 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
+          "section": ".data",
+          "address": 7471872,
+          "size": 60
+        },
+        {
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7471936,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7472000,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7472064,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7472128,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7472176,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7472224,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7472272,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7472320,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7472368,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7472416,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7472480,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7472544,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/g_mutant/joint_scale.c",
           "section": ".data",
           "address": 7472608,
-          "size": 400
+          "size": 168
+        },
+        {
+          "source": "src/game/enemies/g_mutant/hit_shapes.c",
+          "section": ".data",
+          "address": 7472784,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/g_mutant/hit_shapes.c",
+          "section": ".data",
+          "address": 7472848,
+          "size": 140
+        },
+        {
+          "source": "src/game/enemies/g_mutant/hit_shapes.c",
+          "section": ".data",
+          "address": 7472992,
+          "size": 16
         },
         {
           "source": "src/game/enemy_motion_tables_f2.c",
@@ -132246,6 +132618,18 @@
           "size": 264
         },
         {
+          "source": "src/game/enemies/common/draw_values_f2.c",
+          "section": ".data",
+          "address": 7557168,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/common/draw_values_f2.c",
+          "section": ".data",
+          "address": 7557184,
+          "size": 264
+        },
+        {
           "source": "src/game/enemies/common/animation_speeds.c",
           "section": ".data",
           "address": 7557520,
@@ -132408,6 +132792,30 @@
           "size": 40
         },
         {
+          "source": "src/game/enemies/caterpillar/hit_shapes_f2.c",
+          "section": ".data",
+          "address": 7586704,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/caterpillar/hit_shapes_f2.c",
+          "section": ".data",
+          "address": 7586768,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/caterpillar/hit_shapes_f2.c",
+          "section": ".data",
+          "address": 7586832,
+          "size": 80
+        },
+        {
+          "source": "src/game/enemies/caterpillar/hit_shapes_f2.c",
+          "section": ".data",
+          "address": 7586912,
+          "size": 80
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7586992,
@@ -132504,6 +132912,36 @@
           "size": 64
         },
         {
+          "source": "src/game/enemies/caterpillar/action_data_f2.c",
+          "section": ".data",
+          "address": 7588112,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/caterpillar/action_data_f2.c",
+          "section": ".data",
+          "address": 7588136,
+          "size": 15
+        },
+        {
+          "source": "src/game/enemies/caterpillar/action_data_f2.c",
+          "section": ".sdata",
+          "address": 7588152,
+          "size": 4
+        },
+        {
+          "source": "src/game/enemies/caterpillar/action_data_f2.c",
+          "section": ".sdata",
+          "address": 7588156,
+          "size": 4
+        },
+        {
+          "source": "src/game/enemies/caterpillar/action_data_f2.c",
+          "section": ".sdata",
+          "address": 7588160,
+          "size": 4
+        },
+        {
           "source": "src/game/enemies/queen_leech/step_tables.c",
           "section": ".data",
           "address": 7588176,
@@ -132526,6 +132964,24 @@
           "section": ".data",
           "address": 7588256,
           "size": 28
+        },
+        {
+          "source": "src/game/enemies/queen_leech/action_data.c",
+          "section": ".data",
+          "address": 7588288,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/queen_leech/action_data.c",
+          "section": ".data",
+          "address": 7588320,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/queen_leech/action_data.c",
+          "section": ".data",
+          "address": 7588352,
+          "size": 64
         },
         {
           "source": "src/menus/in_game/hud_param_tables_f2.c",
@@ -132622,6 +133078,30 @@
           "section": ".data",
           "address": 7589216,
           "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_bee/hit_shapes.c",
+          "section": ".data",
+          "address": 7589232,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/giant_bee/hit_shapes.c",
+          "section": ".data",
+          "address": 7589296,
+          "size": 80
+        },
+        {
+          "source": "src/game/enemies/giant_bee/hit_shapes.c",
+          "section": ".data",
+          "address": 7589376,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/giant_bee/hit_shapes.c",
+          "section": ".data",
+          "address": 7589392,
+          "size": 16
         },
         {
           "source": "src/game/enemy_motion_tables_f2.c",
@@ -132820,6 +133300,18 @@
           "section": ".data",
           "address": 7594384,
           "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/hit_shapes.c",
+          "section": ".data",
+          "address": 7594400,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/giant_spider/hit_shapes.c",
+          "section": ".data",
+          "address": 7594464,
+          "size": 60
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -133462,6 +133954,12 @@
           "section": ".data",
           "address": 7605480,
           "size": 12
+        },
+        {
+          "source": "src/game/enemies/severed_arms/hit_shapes.c",
+          "section": ".data",
+          "address": 7605504,
+          "size": 40
         },
         {
           "source": "src/game/enemy_motion_tables_f2.c",
@@ -134628,6 +135126,12 @@
           "size": 16
         },
         {
+          "source": "src/game/rooms/model_keys_f2.c",
+          "section": ".data",
+          "address": 7667168,
+          "size": 56
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7667232,
@@ -134902,6 +135406,18 @@
           "section": ".sdata",
           "address": 7668800,
           "size": 4
+        },
+        {
+          "source": "src/game/rooms/model_keys_f2.c",
+          "section": ".data",
+          "address": 7668832,
+          "size": 168
+        },
+        {
+          "source": "src/game/rooms/model_keys_f2.c",
+          "section": ".data",
+          "address": 7669008,
+          "size": 56
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",

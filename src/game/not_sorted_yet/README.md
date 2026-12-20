@@ -708,8 +708,6 @@ Drafts that do not match the game yet: `select_admitted_response_motion_avoiding
 | `restore_packet_response_serial` | Copies the response serial of a packet into the actor (and its linked partner) and clears four related bytes |
 | `allow_narrow_action_interrupt_only_when_ce2_bit80_and_control_mask440` | Tells whether the actor may break off its action: when idle in a zone, or when a control in mask 0x440 is pressed and its policy allows it |
 
-Drafts that do not match the game yet: `collision_proxy_publish_grid_object`.
-
 ### [not_sorted_yet_20.c](not_sorted_yet_20.c)
 
 | Function | What it does |
@@ -937,7 +935,7 @@ Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_W
 | `Task_StartTableEffect` | A task that starts the effect listed in a table, picked by the task's own byte, and then ends |
 | `Enemy_Hide` | Hides the enemy |
 
-Drafts that do not match the game yet: `CollisionProxy_LoadRoomRecords`, `Count_PushContact`.
+Drafts that do not match the game yet: `CollisionProxy_LoadRoomRecords`.
 
 ### [not_sorted_yet_31_f1.c](not_sorted_yet_31_f1.c)
 
@@ -1034,7 +1032,7 @@ Drafts that do not match the game yet: `CollisionProxy_LoadRoomRecords`, `Count_
 | `CodeEntry_WriteCellsWithLetters` | Fills the four cells of the code line: the selected one in the highlight style, each with the glyph code of its digit (digits from 10 up use the second table) |
 | `Job_GiveEventToPlayer` | A job that decides which player an event belongs to and sets the event and player flags for that player; then, if another player is still in the game in room ... |
 
-Drafts that do not match the game yet: `Zone_OnDoorTouched`, `Char_TurnToGridExitSide`.
+Drafts that do not match the game yet: `Zone_OnDoorTouched`.
 
 ### [not_sorted_yet_35_f2.c](not_sorted_yet_35_f2.c)
 

@@ -984,9 +984,9 @@ game	005951F0	20	Zone_SetOrClearRoomBit	C	6850F0 685140
 game	00595240	2	Zone_TurnOff	C	
 game	00595250	94	Zone_StepShutterHit	C	5C4260 540F40 5400A0 5403E0 5405F0
 game	005953D0	15	Zone_ItemAllows	C	67E9C0
-game	00595410	69	Count_PushContact	left	67E9C0
-game	00595530	32	collision_proxy_publish_grid_object	left	67D110
-game	005955B0	58	Char_TurnToGridExitSide	left	54D5A0 67D190
+game	00595410	69	Count_PushContact	C	67E9C0
+game	00595530	32	Zone_MarkTouchingCharacter	C	67D110
+game	005955B0	58	Char_TurnToGridExitSide	C	54D5A0 67D190
 game	005956A0	25	collision_proxy_request_class_zero_actor	C	588D30
 game	00595710	243	create_type84_proxy	left	590BF0
 game	00595AE0	122	create_inactive_type85_proxy	C	590BF0

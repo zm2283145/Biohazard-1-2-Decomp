@@ -976,9 +976,9 @@ address,size,name,source
 0x5c5860,16,,
 0x5c5870,376,Zone_StepShutterHit,src/game/not_sorted_yet/not_sorted_yet_4.c
 0x5c59f0,60,Zone_ItemAllows,src/game/not_sorted_yet/collision_and_npc_movement.c
-0x5c5a30,288,,
-0x5c5b50,128,,
-0x5c5bd0,240,,
+0x5c5a30,276,Count_PushContact,src/game/rooms/push_zone.c
+0x5c5b50,128,Zone_MarkTouchingCharacter,src/game/rooms/push_zone.c
+0x5c5bd0,232,Char_TurnToGridExitSide,src/game/rooms/push_zone.c
 0x5c5cc0,112,,
 0x5c5d30,976,,
 0x5c6100,488,create_inactive_type85_proxy,src/game/not_sorted_yet/trigger_zones.c

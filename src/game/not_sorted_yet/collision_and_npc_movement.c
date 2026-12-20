@@ -210,7 +210,7 @@ s32 Polygon_ContainsPointInt();
 void dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(Zone *z);
 s32 Polygon_IsPointInsideOrNear(s32 (*pts)[2], const s32 *p, s32 n, f32 r);
 s32 admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate(Zone *z, DrawObjFull *o);
-s32 RoomObj_IsAtPushSide(DrawObjFull *o, u8 item);
+s32 RoomObj_IsAtPushSide(Character *o, u8 item);
 void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind);
 void Char_MoveCollSphere(DrawObjFull *o);
 void Char_StartMotion(DrawObjFull *o, s16 id, f32 a, f32 b);

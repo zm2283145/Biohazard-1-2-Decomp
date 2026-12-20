@@ -2337,7 +2337,7 @@ Zone_StepShutterHit = 0x00595250; // type:func
 // src: BEHAVIOUR Counts one frame of an actor pushing against a pushable object: when the object is in front of it and the actor stands at its push side the push counter rises (up to 255). For a type-2 actor it sets a flag instead.
 Count_PushContact = 0x00595410; // type:func
 // src: COMMUNITY unverified community label (high)
-collision_proxy_publish_grid_object = 0x00595530; // type:func guess
+Zone_MarkTouchingCharacter = 0x00595530; // type:func guess
 // src: BEHAVIOUR picks the exit side of the rectangle, stores the saved yaw for that side; publishes nothing
 Char_TurnToGridExitSide = 0x005955B0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -8672,3 +8672,14 @@ gEnemyHitReactions = 0x006DCC90;
 gEnemyFlagActions = 0x006DCE20;
 // src: BEHAVIOUR sets pitch from two floor heights while hurt or down and clears pitch in water
 GammaHunter_AlignToFloor = 0x0057E760; // type:func
+
+// The per-type drawing values. Index 1 is D_006F4C84 (zombie),
+// index 6 D_006F4C98 (giant bee), and index 29 D_006F4CF4 (G-mutant).
+gEnemyDrawValues = 0x006F4C80;
+
+// Count_PushContact rotates this unit vector by the character heading.
+gPushForward = 0x006D6DA0;
+// Nav_SetUp reads up to 32 nodes into the room navigation array.
+gRoomNavNodes = 0x00394F20;
+// The fallback pointer list shared by unassigned enemy types.
+gDefaultEnemyDraw = 0x0023AFC0;

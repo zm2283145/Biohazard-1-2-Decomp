@@ -32,3 +32,18 @@ u8 D_0073C750[28][2] = {
     /* Rooms 24 to 27 */
     { 15, 10 }, { 0, 10 }, { 8, 3 }, { 3, 8 },
 };
+
+/* Each entry selects a motion in D_0073C520 until the sentinel. */
+u16 D_0073C910[] = { 7, 8, 9, 27, 23, 24, 25, 26, 15, 0xFFFF };
+
+/* Caterpillar_SetMotion selects five layer banks at a time. */
+u8 D_0073C928[] = {
+    0, 0, 0, 0, 0,
+    1, 0, 0, 0, 0,
+    0, 1, 1, 1, 1,
+};
+
+/* Local Z offsets rotated by Thing_RotateVector when checking the floor. */
+f32 D_0073C938 = 100.0f;
+f32 D_0073C93C = 100.0f;
+f32 D_0073C940 = 100.0f;

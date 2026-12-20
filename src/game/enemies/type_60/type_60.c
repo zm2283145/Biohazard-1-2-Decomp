@@ -6,6 +6,7 @@
 #include "ver.h"
 #include "object.h"
 #include "script.h"
+#include "actor_hit_sphere.h"
 
 typedef struct {
     s16 v[4];
@@ -22,14 +23,7 @@ typedef struct {
     u8 startStep; /* 0xC2B */
 } StartView;
 
-/* A hit sphere has its bone offset, radius and bone number (not_sorted_yet_18.c).
-   The initial sphere has zero radius. A radius of -1 ends the list. */
-typedef struct {
-    f32 off[3];
-    f32 radius;
-    s32 bone;
-} ActorHitSphere;
-
+/* The initial sphere has zero radius. */
 ActorHitSphere D_006FB560[2] = {
     { { 0.0f, 0.0f, 0.0f },  0.0f, 0 },
     { { 0.0f, 0.0f, 0.0f }, -1.0f, 0 },

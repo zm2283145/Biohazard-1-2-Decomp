@@ -69,7 +69,7 @@ extern u8 gPlayers[];
 extern RoomObjRec gRoomObjects[];
 #define D_0039721C (*(s16 *)0x39721C)
 #define D_0039721E (*(s16 *)0x39721E)
-extern u32 D_00396330[][3];
+extern u32 gRoomGridMask[][3];
 /* match: no prototype, one caller passes one argument and another two. */
 s32 func_0068BDF0();
 s32 world_position_to_grid_cell(s32 *out, f32 *pos);
@@ -163,9 +163,9 @@ void enable_room_grid_object_by_id_and_rebuild_collision_candidate(s8 id) {
     RoomObj_AddAllCollision();
 }
 
-/* Returns 1 when a room object is in use, not flagged 2 or 0x40, its limit at 0x24 is not below what func_0068BDF0 reports, and the grid cell of the given position (when it has one) is free in the table at D_00396330; otherwise 0.
+/* A character may start a push if the slot accepts another person and the cell is clear.
    File 2 only. */
-s32 func_0068ABA0(s32 id, f32 *pos, s32 slot) {
+s32 Grid_CanStartPush(s32 id, f32 *pos, s32 slot) {
     s32 cell[2];
     s32 x;
     s32 z;
@@ -187,7 +187,7 @@ s32 func_0068ABA0(s32 id, f32 *pos, s32 slot) {
     if (world_position_to_grid_cell(cell, pos) != 0) {
         z = cell[1];
         x = cell[0];
-        if (D_00396330[x][z >> 5] & CellBit(z)) {
+        if (gRoomGridMask[x][z >> 5] & CellBit(z)) {
             return 0;
         }
     }
@@ -213,7 +213,7 @@ s8 func_0068AED0(ActorF2 *a) {
 
 /* Returns the number of the room object record of the current room that covers the grid cell (x, y), or -1 when there is none or the cell lies outside the grid.
    File 2 only. */
-s8 func_0068B020(s8 x, s8 y) {
+s8 Grid_FindOccupant(s8 x, s8 y) {
     s32 i;
     RoomObjRec *r;
     s8 x0;
@@ -329,4 +329,40 @@ void func_0068C5B0(void) {
             }
         }
     }
+}
+
+/* Checks the next grid cell against the padded wall mask, then against the things in the room.
+   File 2 only. */
+s32 Grid_CanPushFromCell(f32 *pos, s32 dir) {
+    s32 cell[2];
+    s8 x;
+    s8 z;
+    s32 ok;
+
+    if ((s8)world_position_to_grid_cell(cell, pos) != 0) {
+        x = cell[0] + 1;
+        z = cell[1] + 1;
+        switch ((u8)dir) {
+        case 2:
+            x++;
+            break;
+        case 1:
+            z++;
+            break;
+        case 8:
+            x--;
+            break;
+        case 4:
+            z--;
+            break;
+        }
+        if (gRoomGridMask[x][z >> 5] & CellBit(z)) {
+            ok = 0;
+        } else {
+            ok = Grid_FindOccupant(x - 1, z - 1) < 0;
+        }
+    } else {
+        ok = 0;
+    }
+    return ok;
 }

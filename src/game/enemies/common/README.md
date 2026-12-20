@@ -54,6 +54,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Enemy_SpawnFloorEffectAtFrame` | Makes a splash or another floor effect under part of the enemy's model, by kind, when the motion passes frame |
 
+### [draw_values_f1.c](draw_values_f1.c)
+
+**File 1 only.**
+
+### [draw_values_f2.c](draw_values_f2.c)
+
+**File 2 only.**
+
 ### [enemy_action_steps_f2.c](enemy_action_steps_f2.c)
 
 **File 2 only.**

@@ -8,6 +8,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [hit_shapes_f1.c](hit_shapes_f1.c)
+
+**File 1 only.**
+
 ### [neptune_shark.c](neptune_shark.c)
 
 | Function | What it does |

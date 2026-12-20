@@ -8,6 +8,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [action_data.c](action_data.c)
+
 ### [queen_leech.c](queen_leech.c)
 
 | Function | What it does |

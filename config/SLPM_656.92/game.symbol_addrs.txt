@@ -855,3 +855,64 @@ D_006FD200 = 0x0073E170;
 
 // func_00631EE0 indexes the offset by weapon hold style and character before calling Shot_Fire.
 D_006E6D30 = 0x007285C0;
+
+// G-mutant scale tracks. D_006DF170 holds five sets of three pointers,
+// the last set sharing a single track for all three axes.
+D_006DF1B0 = 0x00720340;
+D_006DF1F0 = 0x00720380;
+D_006DF230 = 0x007203C0;
+D_006DF270 = 0x00720400;
+D_006DF2A0 = 0x00720430;
+D_006DF2D0 = 0x00720460;
+D_006DF300 = 0x00720490;
+D_006DF330 = 0x007204C0;
+D_006DF360 = 0x007204F0;
+D_006DF390 = 0x00720520;
+D_006DF3D0 = 0x00720560;
+D_006DF410 = 0x007205A0;
+D_006DF450 = 0x007205E0;
+
+// GMutant_ChooseNext reads the shadow and hit list via 0x249D00 and 0x249D04,
+// then the four drawing values through D_006F4CF4 and 0x249D08.
+D_006DF500 = 0x00720690;
+D_006DF540 = 0x007206D0;
+D_006DF5D0 = 0x00720760;
+
+// Actor shapes from MAIN. Type 30 reads its three pointers from 0x249C28.
+D_006DBDB0 = 0x0071DA20;
+D_006DBDF0 = 0x0071DA60;
+D_006DBE20 = 0x0071DA90;
+
+// Giant bee, 0x24A068 through 0x24A074, including both drawing vectors.
+D_006FC2A0 = 0x0073CD70;
+D_006FC2E0 = 0x0073CDB0;
+D_006FC330 = 0x0073CE00;
+D_006FC340 = 0x0073CE10;
+
+// Giant spider, 0x24A088 and 0x24A08C. Its drawing vectors moved in File 2.
+D_006FD230 = 0x0073E1A0;
+D_006FD270 = 0x0073E1E0;
+
+// SeveredArms_Init loads the hit spheres through 0x24A268.
+D_006FFF00 = 0x00740D00;
+
+// The per-type drawing values. Index 1 is D_00735044 (zombie),
+// index 6 D_006F4C98 (giant bee), and index 29 D_006F4CF4 (G-mutant).
+gEnemyDrawValues = 0x00735040;
+
+// Count_PushContact rotates this unit vector by the character heading.
+gPushForward = 0x00718E70;
+// Nav_SetUp reads up to 32 nodes into the room navigation array.
+gRoomNavNodes = 0x00396610;
+// The fallback pointer list shared by unassigned enemy types.
+gDefaultEnemyDraw = 0x00249F88;
+// src: BEHAVIOUR same grid exit directions and saved heading as File 1
+Char_TurnToGridExitSide = 0x0059BFC0; // type:func
+// src: BEHAVIOUR checks the object limit and the character grid cell before requesting a push
+Grid_CanStartPush = 0x0068ABA0; // type:func
+// src: BEHAVIOUR checks the grid cell in the requested push direction
+Grid_CanPushFromCell = 0x0068ACB0; // type:func
+// src: BEHAVIOUR walks the occupied rectangles and returns the slot covering a cell or -1
+Grid_FindOccupant = 0x0068B020; // type:func
+// Grid_CanPushFromCell tests the cell bit in one of three words per row.
+gRoomGridMask = 0x003976A0;

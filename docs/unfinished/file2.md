@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,696 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,692 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -416,7 +416,6 @@ Code whose place nobody has worked out yet.
 |---|---|---|---|---|
 | `func_00543040` | `game` 00543040 | 2 | a new file | Nothing known yet |
 | `RoomData_CopyThreeTables` | `game` 00563C90 | 35 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L959) | Copies a block's three tables to a new place and points the result at the copies |
-| `Zone_MarkTouchingCharacter` | `game` 0059BF30 | 35 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_31_f2.c#L1053) | Marks the character standing in a zone with the zone's id and value, unless it already holds that id with the zone flag set |
 | `func_00553F40` | `game` 00553F40 | 39 | [not_sorted_yet_17.c](../../src/game/not_sorted_yet/not_sorted_yet_17.c) | Called by Shot\_Update. Calls Effect\_LinkTurnedToActor, clear\_pose\_work\_active\_and\_render\_flags\_then\_return\_pool\_record |
 | `func_00712C60` | `game` 00712C60 | 41 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Calls Job\_Clear, func\_005521C0 |
 | `copy_matching_model_component_parameters_into_instance_component_bank_candidate` | `game` 005A4270 | 43 | [motions_shots_and_room_part_tasks.c](../../src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c) | As in the other game: Copies the parameters of the model part with the given id into the matching slot of the instance's part bank |
@@ -435,7 +434,6 @@ Code whose place nobody has worked out yet.
 | `func_005B3D10` | `game` 005B3D10 | 57 | [not_sorted_yet_35_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_35_f2.c) | Called by MotEvent\_Effect. Calls Effect\_AllocForId |
 | `func_005AF1F0` | `game` 005AF1F0 | 58 | [not_sorted_yet_14.c](../../src/game/not_sorted_yet/not_sorted_yet_14.c) | Called by dispatch\_actor\_contact\_effect\_type\_to\_bounded\_emission\_helpers\_candidate. Calls Effect\_AllocForId, Effect\_SelectVariant, Effect\_FindDefinition |
 | `func_00713EE0` | `game` 00713EE0 | 59 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Calls Job\_Clear, PlayerFlag\_Put, func\_00713FD0 |
-| `func_0059BFC0` | `game` 0059BFC0 | 60 | [collision_and_npc_movement.c](../../src/game/not_sorted_yet/collision_and_npc_movement.c) | Calls choose\_forward\_xz\_rectangle\_exit\_side\_and\_inset\_target\_candidate, func\_0068ACB0 |
 | `func_005B84D0` | `game` 005B84D0 | 61 | [not_sorted_yet_30_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_30_f2.c) | Calls Crow\_SetMotion, tick\_actor\_animation\_tracks\_candidate, activate\_actor\_animation\_track\_banks |
 | `func_005511F0` | `game` 005511F0 | 62 | [not_sorted_yet_31_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_31_f2.c) | Called by Enemy\_StepOrDieByHealth. Calls Enemy\_FindAttacker, clear\_class\_zero\_actor\_d2c\_word\_candidate, Enemy\_ResetKindBAndEDelays |
 | `func_005A5520` | `game` 005A5520 | 62 | [motions_shots_and_room_part_tasks.c](../../src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c) | Called by func\_0061A7E0, func\_0061BC80. Calls Char\_UnpackMotionRef, Char\_GetMotionSet, initialize\_actor\_animation\_channel\_in\_selected\_node\_bank\_candidate |
@@ -448,7 +446,6 @@ Code whose place nobody has worked out yet.
 | `func_00712B50` | `game` 00712B50 | 68 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Calls Zone\_Contains |
 | `func_0058F440` | `game` 0058F440 | 69 | [not_sorted_yet_11.c](../../src/game/not_sorted_yet/not_sorted_yet_11.c) | Called by render\_registered\_timer\_digits\_or\_pulsing\_status\_glyph\_candidate |
 | `func_005901D0` | `game` 005901D0 | 69 | [item_use_and_interaction_jobs.c](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c) | Calls PlayerFlag\_Put, request\_or\_release\_timed\_claim\_slot\_using\_local\_session\_owner, Job\_Clear |
-| `Count_PushContact` | `game` 0059BE10 | 69 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_30_f2.c#L552) | Counts one frame of an actor pushing against a pushable object: when the object is in front of it and the actor stands at its push side the push counter rises (up to 255) |
 | `func_0070B920` | `game` 0070B920 | 73 | [not_sorted_yet_35_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_35_f2.c) | Calls Enemy\_UpdatePlayerInterest, Thing\_PickTarget |
 | `func_00579560` | `game` 00579560 | 74 | [not_sorted_yet_15.c](../../src/game/not_sorted_yet/not_sorted_yet_15.c) | Calls Enemy\_MeasureTargetDistance, Thing\_GetTargetAngle, Enemy\_DecayKnockDown |
 | `func_0058F560` | `game` 0058F560 | 74 | [not_sorted_yet_11.c](../../src/game/not_sorted_yet/not_sorted_yet_11.c) | Called by render\_registered\_timer\_digits\_or\_pulsing\_status\_glyph\_candidate |
@@ -589,7 +586,7 @@ Code whose place nobody has worked out yet.
 | `func_00598990` | `game` 00598990 | 221 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Calls set\_missing\_session\_flag, func\_005440F0 |
 | `func_005A11B0` | `game` 005A11B0 | 221 | [not_sorted_yet_42_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_42_f2.c) | Called by func\_0059CC00. Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_Get |
 | `spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate` | `game` 005AF680 | 221 | [char_lerp_breath_nodes.c](../../src/game/not_sorted_yet/char_lerp_breath_nodes.c) | Its name says: spawn contact style effect group with special resources and mutable position |
-| `CollisionProxy_LoadRoomRecords` | `game` 005975C0 | 224 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_30_f2.c#L453) | Builds one collision proxy for each record in the room's proxy list |
+| `CollisionProxy_LoadRoomRecords` | `game` 005975C0 | 224 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_30_f2.c#L418) | Builds one collision proxy for each record in the room's proxy list |
 | `func_00714800` | `game` 00714800 | 224 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Calls Actor\_QueueReaction, display\_indexed\_task\_message\_without\_extra\_parameter\_candidate, PlayerFlag\_Put |
 | `collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate` | `game` 0059A430 | 226 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Its name says: collision proxy consume query or destroy inventory content and publish flag |
 | `func_0054C7E0` | `game` 0054C7E0 | 227 | [collision_and_npc_movement.c](../../src/game/not_sorted_yet/collision_and_npc_movement.c) | Calls Task\_Free |
@@ -1180,19 +1177,18 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_0067ED70` | `game` 0068C820 | 16 | [draft](../../src/game/rooms/lights/lights.c#L79) | Called by Game\_ClearAllSubsystems |
-| `RoomObj_BuildBlockedGrid` | `game` 00689E90 | 33 | [the other game's C](../../src/game/rooms/objects/objects.c#L330) | Once a frame: the grid the room's solid objects block, per floor |
+| `RoomObj_BuildBlockedGrid` | `game` 00689E90 | 33 | [the other game's C](../../src/game/rooms/objects/objects.c#L323) | Once a frame: the grid the room's solid objects block, per floor |
 | `func_0055AF60` | `game` 0055AF60 | 37 | [scenario_room_tasks_f2.c](../../src/game/rooms/scenario_room_tasks_f2.c) | Calls create\_callback\_task, resolve\_resource\_byte\_id\_table32, Job\_Clear |
 | `publish_scene_primary_color_adjustment` | `game` 0068D1B0 | 44 | [the other game's C](../../src/game/rooms/lights/lights.c#L285) | Sends the scene's primary colour, clamped with its offsets, to the render state, and its second colour when enabled |
 | `func_00714410` | `game` 00714410 | 45 | [script_job_hooks_f2.c](../../src/game/rooms/script_job_hooks_f2.c) | Nothing known yet |
 | `func_00713970` | `game` 00713970 | 51 | [scenario_room_tasks_f2.c](../../src/game/rooms/scenario_room_tasks_f2.c) | Called by func\_00713770 |
-| `RoomObj_GetPos` | `game` 006889F0 | 57 | [the other game's C](../../src/game/rooms/objects/objects.c#L170) | Where slot s's thing stands: the room's origin plus its cells (50 units each), centred on what it takes up |
+| `RoomObj_GetPos` | `game` 006889F0 | 57 | [the other game's C](../../src/game/rooms/objects/objects.c#L163) | Where slot s's thing stands: the room's origin plus its cells (50 units each), centred on what it takes up |
 | `f2_func_0068D260` | `game` 0068D260 | 58 | [lights.c](../../src/game/rooms/lights/lights.c) | Nothing known yet |
 | `create_orange_light_task` | `game` 0068DE70 | 59 | [lights_7_f2.c](../../src/game/rooms/lights/lights_7_f2.c) | As in the other game: Builds a light from the preset at D\_006EC170 placed at pos, binds it to the actor's surface group and starts the task that holds it with the actor; an actor that is not in step ... |
 | `func_006B2B60` | `game` 006B2B60 | 67 | [enemy_set_routes_f2.c](../../src/game/rooms/enemy_set_routes_f2.c) | Called by func\_006B2460. Calls get\_enemy\_type\_route\_value, read\_record\_type\_route\_wait\_parameter\_candidate, test\_route\_edge\_bit\_in\_node\_halfword\_offset\_six\_candidate |
 | `func_00714650` | `game` 00714650 | 68 | [script_job_hooks_f2.c](../../src/game/rooms/script_job_hooks_f2.c) | Calls Job\_Clear, PlayerFlag\_Put |
-| `f2_func_0068B150` | `game` 0068B150 | 72 | [objects_2_f2.c](../../src/game/rooms/objects/objects_2_f2.c) | Called by Char\_CheckObstacle, Players\_Update, func\_0063DA40. Calls world\_position\_to\_grid\_cell, func\_0068B020, func\_0068B270 |
+| `f2_func_0068B150` | `game` 0068B150 | 72 | [objects_2_f2.c](../../src/game/rooms/objects/objects_2_f2.c) | Called by Char\_CheckObstacle, Players\_Update, func\_0063DA40. Calls world\_position\_to\_grid\_cell, Grid\_FindOccupant, func\_0068B270 |
 | `func_0070B170` | `game` 0070B170 | 77 | [enemy_set_routes_f2.c](../../src/game/rooms/enemy_set_routes_f2.c) | Calls Task\_Free, func\_005AAE20 |
-| `func_0068ACB0` | `game` 0068ACB0 | 83 | [objects_2_f2.c](../../src/game/rooms/objects/objects_2_f2.c) | Called by func\_0059BFC0. Calls world\_position\_to\_grid\_cell, func\_0068B020 |
 | `func_0068B920` | `game` 0068B920 | 83 | [draft](../../src/game/rooms/objects/objects_f2.c#L431) | Tells how a room object record can be used by the given actor: 1 when it is free or flagged 0x10, 2 to 6 by its flags, the side the actor faces and the slot tests, 0 when usable |
 | `func_005598F0` | `game` 005598F0 | 93 | [scenario_room_tasks_f2.c](../../src/game/rooms/scenario_room_tasks_f2.c) | Calls publish\_selected\_notification\_ID\_duration\_and\_active\_record\_candidate, display\_indexed\_task\_message\_without\_extra\_parameter\_candidate, Job\_Clear |
 | `func_00559A70` | `game` 00559A70 | 93 | [scenario_room_tasks_f2.c](../../src/game/rooms/scenario_room_tasks_f2.c) | Calls publish\_selected\_notification\_ID\_duration\_and\_active\_record\_candidate, display\_indexed\_task\_message\_without\_extra\_parameter\_candidate, Job\_Clear |
@@ -1210,7 +1206,7 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 | `func_00713770` | `game` 00713770 | 127 | [scenario_room_tasks_f2.c](../../src/game/rooms/scenario_room_tasks_f2.c) | Calls bind\_model\_slot\_to\_external\_pose\_and\_copy\_current\_pose, func\_00713970 |
 | `commit_admitted_scene_program_terminal_first_segment_matrix_candidate` | `game` 00691910 | 131 | [draft](../../src/game/rooms/rooms_3.c#L522) | Starts switch n (when the room has it) as its zone says |
 | `classify_segment_plane_crossing` | `game` 005F25F0 | 133 | [draft](../../src/game/rooms/collision/collision.c#L552) | Where sweep s crosses the plane through p with normal n (out): 1 when it starts behind it and ends in front, 2 the other way round; 0 when it doesn't cross (or stays on it) |
-| `RoomObj_IsAtPushSide` | `game` 0068C1F0 | 138 | [the other game's C](../../src/game/rooms/objects/objects.c#L483) | Whether o, at the point it reaches (0x1AC through its matrix), is at a side of slot item's thing it faces from (by its heading, the slot's sides) and not on a cell of the slot |
+| `RoomObj_IsAtPushSide` | `game` 0068C1F0 | 138 | [the other game's C](../../src/game/rooms/objects/objects.c#L476) | Whether o, at the point it reaches (0x1AC through its matrix), is at a side of slot item's thing it faces from (by its heading, the slot's sides) and not on a cell of the slot |
 | `func_0055AD20` | `game` 0055AD20 | 141 | [scenario_room_tasks_f2.c](../../src/game/rooms/scenario_room_tasks_f2.c) | Calls EvFlag\_PutAsOurs, Job\_Clear, func\_005B2C80 |
 | `sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate` | `game` 005CE240 | 143 | [rooms_5.c](../../src/game/rooms/rooms_5.c) | Its name says: sample route point with random xz jitter and endpoint result |
 | `f2_func_0068A170` | `game` 0068A170 | 144 | [objects_f2.c](../../src/game/rooms/objects/objects_f2.c) | Called by func\_00689F20. Calls publish\_room\_grid\_object\_center, func\_0068C420 |
@@ -1229,7 +1225,7 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 | `func_006B2460` | `game` 006B2460 | 297 | [rooms_4.c](../../src/game/rooms/rooms_4.c) | Called by run\_underbelly\_enemy\_set\_operation, run\_desperate\_times\_enemy\_set\_operation, func\_00545410. Calls lookup\_record\_route\_sequence\_for\_type\_bank\_and\_selector\_candidate, ... |
 | `f2_func_0068C860` | `game` 0068C860 | 325 | [objects_2_f2.c](../../src/game/rooms/objects/objects_2_f2.c) | Nothing known yet |
 | `func_0055A470` | `game` 0055A470 | 365 | [scenario_room_tasks_f2.c](../../src/game/rooms/scenario_room_tasks_f2.c) | Calls Actor\_QueueReaction, display\_indexed\_task\_message\_without\_extra\_parameter\_candidate, PlayerFlag\_Put |
-| `RoomObj_AddCollision` | `game` 0068A430 | 387 | [the other game's C](../../src/game/rooms/objects/objects.c#L258) | Slot s's box (its cells, at least 300 units high unless it has side areas) as collision walls; a side with something within 90 units in front of it is pushed out by that much |
+| `RoomObj_AddCollision` | `game` 0068A430 | 387 | [the other game's C](../../src/game/rooms/objects/objects.c#L251) | Slot s's box (its cells, at least 300 units high unless it has side areas) as collision walls; a side with something within 90 units in front of it is pushed out by that much |
 | `query_swept_sphere_grid_and_collect_contacts_candidate` | `game` 005F33D0 | 427 | [draft](../../src/game/rooms/collision/collision.c#L415) | A sphere of radius r moving from from to to against the walls (the triangles of the four cells round to, then the objects' own) that filter\_collision\_record\_by\_type\_masks says count for want, skip ... |
 | `func_0068F4A0` | `game` 0068F4A0 | 451 | [lights_4_f2.c](../../src/game/rooms/lights/lights_4_f2.c) | Called by func\_005C1F60. Calls query\_floor\_height\_and\_return\_class\_with\_local\_scratch\_candidate |
 | `func_005E6A90` | `game` 005F3A80 | 507 | [draft](../../src/game/rooms/collision/collision.c#L636) | Whether sweep s touches triangle t (from its front): noted in D\_0070EE50 on (the plane at the sphere, or where the move crosses it; then the nearest point of an edge when that isn't in the triangle) |

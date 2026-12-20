@@ -2,7 +2,7 @@
 /* File 2 code that has no folder of its own yet. It holds the enter-step functions of the reaction and enemy tables
  * (Reaction23_EnterStepDA, GammaHunter_EnterStep7, Crow_EnterStepD, TentacleTip_EnterStep7, Dog_EnterStep8 and the
  * others named for their table slot), the scenario special steps (Scenario_RunSpecialStep), the room's collision
- * proxies and push contacts (CollisionProxy_..., Count_PushContact), effect starters, and the crow's attack steps
+ * proxies (CollisionProxy_...), effect starters, and the crow's attack steps
  * (Crow_AttackStep0, Crow_AttackSetUp, Crow_AttackStep1). */
 
 #include "common.h"
@@ -111,41 +111,6 @@ extern u8 D_00470090[];
 void func_00340310(s16 rx, s16 ry, s16 rz, f32 *m);
 
 /* The record of a room object being pushed against (File 2 layout), named by offset. */
-typedef struct PushRecord {
-    u8 pad00[0x34];
-    struct PushActor *actor; /* 0x34 */
-    u8 pad38[0x40 - 0x38];
-    struct PushObject *object; /* 0x40 */
-    u8 unk44; /* 0x44 */
-} PushRecord;
-
-typedef struct PushActor {
-    u8 pad00[2];
-    u8 type; /* 0x02 */
-    u8 pad03[0x38 - 0x3];
-    f32 pos[3]; /* 0x38 */
-    u8 pad44[0x92 - 0x44];
-    s16 yaw; /* 0x92 */
-    u8 pad94[0xBD1 - 0x94];
-    u8 unkBD1; /* 0xBD1 */
-    u8 padBD2[0xCB8 - 0xBD2];
-    s8 unkCB8; /* 0xCB8 */
-    u8 padCB9[0xCC0 - 0xCB9];
-    u8 unkCC0; /* 0xCC0 */
-} PushActor;
-
-typedef struct PushObject {
-    u8 pad000[0x200];
-    f32 pos[3]; /* 0x200 */
-    u8 pad20C[0x240 - 0x20C];
-    u8 unk240; /* 0x240 */
-} PushObject;
-
-extern f32 D_006D6DA0[3];
-void PointToPoint(f32 *out, const f32 *a, const f32 *b);
-f32 func_00340100(s16 a);
-s32 RoomObj_IsAtPushSide(PushActor *o, u8 item);
-
 /* A collision proxy record (File 2 layout), named by offset. */
 typedef struct ProxyRec {
     u8 pad00[0x24];
@@ -544,46 +509,6 @@ void CollisionProxy_LoadRoomRecords(u8 *list) {
 void CollisionProxy_ClearTouch(ZoneTouch *z) {
     z->unk3C = 0;
 }
-#ifdef NON_MATCHING
-
-/* Counts one frame of an actor pushing against a pushable object: when the object is in front of it and the actor
-   stands at its push side the push counter rises (up to 255). For a type-2 actor it sets a flag instead.
-   File 2 only. */
-void Count_PushContact(PushRecord *rec) {
-    f32 forward[3];
-    f32 toObject[3];
-    f32 world[3];
-    f32 rot[16];
-    PushActor *actor;
-    PushObject *object;
-    f32 facing;
-
-    forward[0] = D_006D6DA0[0];
-    forward[1] = D_006D6DA0[1];
-    forward[2] = D_006D6DA0[2];
-    actor = rec->actor;
-    switch (actor->type) {
-    case 0:
-        object = rec->object;
-        PointToPoint(toObject, object->pos, actor->pos);
-        flvecNormalize(toObject);
-        func_00340310(0, actor->yaw, 0, rot);
-        flvecApplyMat33(world, forward, rot);
-        facing = flvecInnerProduct(toObject, world);
-        if (!(facing < func_00340100(0x2000)) && RoomObj_IsAtPushSide(actor, object->unk240) != 0) {
-            if (actor->unkBD1 != 0xFF) {
-                actor->unkBD1++;
-            }
-            actor->unkCC0 = rec->unk44;
-        }
-        break;
-    case 2:
-        actor->unkCB8 = 1;
-        break;
-    }
-}
-#endif
-
 /* When a character we control touches the zone, starts job 9 in slot 8 with the zone's values.
    File 2 only. */
 void CollisionProxy_StartJobOnTouch(ZoneTouch *z) {

@@ -12,7 +12,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|---|
 | [collision/](collision) | Floor heights, walls and triangles of the room | 16 |
 | [lights/](lights) | Room lighting and fog | 49 |
-| [objects/](objects) | Objects in the room, the grid they stand on, and pushing them | 100 |
+| [objects/](objects) | Objects in the room, the grid they stand on, and pushing them | 101 |
 
 ## Files here
 
@@ -92,6 +92,14 @@ Drafts that do not match the game yet: `set_door_slot_pose_from_first_key`.
 | `run_underbelly_enemy_set_operation` | The enemy set operation of Underbelly (scenario 10): for step 0 it starts the set's route the usual way (variant 0) or through func_006B2460 (variant 1) and ... |
 | `run_desperate_times_enemy_set_operation` | The enemy set operation of Desperate Times (scenario 15): for step 0 it starts the set's route the usual way (variant 0) or through func_006B2460 (variant 1), ... |
 
+### [model_keys_f1.c](model_keys_f1.c)
+
+**File 1 only.**
+
+### [model_keys_f2.c](model_keys_f2.c)
+
+**File 2 only.**
+
 ### [player_zone_actions_f2.c](player_zone_actions_f2.c)
 
 **File 2 only.**
@@ -100,6 +108,14 @@ Drafts that do not match the game yet: `set_door_slot_pose_from_first_key`.
 |---|---|
 | `handle_zone_action_phase` | One step of a character's action that looks for zone actions |
 | `check_player_zones_and_idle` | For a player (type 0), runs the zone and idle checks; returns 1 when they start an action |
+
+### [push_zone.c](push_zone.c)
+
+| Function | What it does |
+|---|---|
+| `Count_PushContact` | Counts frames facing a pushable object from its push side |
+| `Zone_MarkTouchingCharacter` | Asks the character in the zone to push its object unless already pushing that one |
+| `Char_TurnToGridExitSide` | Faces the character toward a free side of the object and requests the second push action |
 
 ### [room_step_variant_eactor.c](room_step_variant_eactor.c)
 

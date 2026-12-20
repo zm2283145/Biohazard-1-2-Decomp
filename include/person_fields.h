@@ -54,7 +54,10 @@
     u16 virusHold2;                  /* 0xBB8 / 0xBCC */
     u16 virusHold3;                  /* 0xBBA / 0xBCE */
     u8 costume;                      /* 0xBBC / 0xBD0 */
-    u8 unkBBD;                       /* 0xBBD / 0xBD1 */
+    union {
+        u8 unkBBD;                       /* 0xBBD / 0xBD1 */
+        u8 pushFrames;
+    };
     u8 virusRate;                    /* 0xBBE / 0xBD2: (NPCs) low 3 bits: row of D_006E6BF0 */
 #ifdef VERSION_F2
     u8 f2_unkBD3[0x1];
@@ -150,7 +153,10 @@
             u16 unkCAE;              /* 0xCAE / 0xCBE */
         };
     };
-    u8 unkCB0;                       /* 0xCB0 / 0xCC0: (Players_Update) its area; (pushing) the room object */
+    union {
+        u8 unkCB0;                       /* 0xCB0 / 0xCC0: (Players_Update) its area; (pushing) the room object */
+        u8 pushObject;
+    };
     u8 unk_CB1;
     u8 sphereTime;                   /* 0xCB2 / 0xCC2: frames sphere takes to reach sphereGoal */
     u8 unkCB3[0x5];

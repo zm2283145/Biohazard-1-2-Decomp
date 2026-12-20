@@ -197,25 +197,6 @@ s32 is_locally_controlled_actor(DrawObjFull *o);
 void set_missing_session_flag(s32 a, s32 b);
 
 typedef struct {
-    u8 pad0[0x34];
-    DrawObjFull *who;   /* 0x34 */
-    u8 pad38[0x44 - 0x38];
-    u8 id;              /* 0x44 */
-    u8 value;           /* 0x45 */
-} Touch;
-
-typedef struct {
-    u8 pad0[0xC84];
-    u8 unkC84;          /* 0xC84 */
-    u8 unkC85;          /* 0xC85 */
-    u8 unkC86;          /* 0xC86 */
-    u8 padC87[0xCC0 - 0xC87];
-    u8 unkCC0;          /* 0xCC0 */
-} TouchedView;
-
-s8 func_0068ABA0(u8 id, f32 *pos, u8 kind);
-
-typedef struct {
     u8 unk0[0x14];
     u8 *info;           /* 0x14: byte 0x16 is a mask of the contact kinds that do nothing */
     u8 unk18;
@@ -1044,25 +1025,6 @@ void DoorZone_TouchPrompt(DoorTouch *z) {
         set_missing_session_flag((door->callArg & 0xF000) >> 12, door->callArg & 0x1FF);
     }
 }
-#ifdef NON_MATCHING
-
-/* Marks the character standing in a zone with the zone's id and value, unless it already holds that id with the
-   zone flag set.
-   File 2 only. */
-/* match: the original keeps the zone and the character in swapped saved registers (s0 and s1); nine source forms did not reproduce that. */
-void Zone_MarkTouchingCharacter(Touch *z) {
-    DrawObjFull *who = z->who;
-
-    if (func_0068ABA0(z->id, who->pos, who->kind) != 0) {
-        if (!(who->status & 0x01000000) || ((TouchedView *)who)->unkCC0 != z->id) {
-            ((TouchedView *)who)->unkC84 = 1;
-            ((TouchedView *)who)->unkC85 = 1;
-            ((TouchedView *)who)->unkC86 = z->value;
-            ((TouchedView *)who)->unkCC0 = z->id;
-        }
-    }
-}
-#endif
 
 /* While the head bone is higher above the feet than a limit, lowers the model's root bone by the excess, scaled by
    the character's size, so that tall poses stay on the floor.

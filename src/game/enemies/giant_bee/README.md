@@ -193,6 +193,8 @@ Drafts that do not match the game yet: `GiantBee_SetStepTimers`.
 | `GiantBee_AppearOnWallNowStep` | Action 5, step 3: stays hidden until its set releases it, then appears on the nearest wall and goes to action 1, step 10; with no wall near, to action 1, step 0 |
 | `GiantBee_StartHitReaction` | Starts action 3 at the step for a hit it survives, by what the bee clings to and, on the floor or in the air, by how hard the hit was |
 
+### [hit_shapes.c](hit_shapes.c)
+
 ### [step_tables_f1.c](step_tables_f1.c)
 
 **File 1 only.**

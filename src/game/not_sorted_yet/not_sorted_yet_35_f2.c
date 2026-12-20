@@ -4,6 +4,7 @@
  * tip's glide and death steps, and a model slot that is raised along a curve. */
 
 #include "common.h"
+#include "room_model_keys.h"
 #include "object.h"
 #include "job.h"
 #include "thing.h"
@@ -122,12 +123,6 @@ extern u8 gOptionsHalfRate[];
 
 /* The standing ready-weapon action of a player: takes the weapon out, starts the aim, the fire or the reload
    from the buttons, and counts down the repeat delay. Returns 1 when it started another action. */
-
-/* A key of a move: the offset it reaches and the frame it is reached at (a negative frame ends the list). */
-typedef struct {
-    f32 offset;
-    s32 frame;
-} MoveKey;
 
 /* A task that moves a bound model slot along keyframes, and the task that spawned it. */
 typedef struct SlotTask SlotTask;

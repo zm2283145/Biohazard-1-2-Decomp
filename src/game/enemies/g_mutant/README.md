@@ -147,6 +147,10 @@ Drafts that do not match the game yet: `GMutant_StartNextPatternStep`.
 | `GMutant_FollowTarget` | Action 5, following: sets where it walks to and runs the step: straight at its target, or to the next route point toward it while the target is hidden (a new ... |
 | `GMutant_CanGlideToSentPose` | Measures the vector from the G-Mutant to the stored point and the heading difference, and says whether it should glide there: yes when the point is less than ... |
 
+### [hit_shapes.c](hit_shapes.c)
+
+### [joint_scale.c](joint_scale.c)
+
 ### [knockbacks.c](knockbacks.c)
 
 ### [motion_data.c](motion_data.c)

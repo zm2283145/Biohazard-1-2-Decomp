@@ -335,7 +335,7 @@ void Zone_StartReactionOnTouch();
 void collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate();
 void Zone_StartInteractionForCharacter();
 void Zone_MarkUsedAndFlagPlayer();
-void collision_proxy_publish_grid_object();
+void Zone_MarkTouchingCharacter();
 void Char_TurnToGridExitSide();
 void Zone_StartDoorWalkFromKind1();
 void Count_PushContact();

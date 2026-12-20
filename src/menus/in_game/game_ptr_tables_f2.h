@@ -436,7 +436,7 @@ void CollisionProxy_DoNothingForType10();
 void CollisionProxy_ClearTouch();
 void func_0059BC30();
 void Zone_MarkTouchingCharacter();
-void func_0059BFC0();
+void Char_TurnToGridExitSide();
 void CollisionProxy_StartJobOnTouch();
 void Crow_HurtAndTakeOffStepF2();
 void func_005B8710();

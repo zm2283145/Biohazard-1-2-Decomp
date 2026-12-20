@@ -54,6 +54,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
+### [type_45_hit_shapes_f2.c](type_45_hit_shapes_f2.c)
+
+**File 2 only.**
+
 ### [type_45_steps_f2.c](type_45_steps_f2.c)
 
 **File 2 only.**

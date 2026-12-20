@@ -28,7 +28,7 @@ typedef struct {
 } RouteView;
 extern Thing *D_0023C028;
 extern s8 D_00709290[];
-extern WaypointUsed D_00394F20[];
+extern WaypointUsed gRoomNavNodes[];
 extern WaypointPos D_00394F24[];
 
 typedef struct {
@@ -99,7 +99,7 @@ void func_006D1FC0(Thing *t) {
     }
     wp = D_00709290[(s8)((s8)((s8)v->step - 1) & 0xF)];
     /* @bug: || takes unused waypoints, and for -1 reads the flag before the first waypoint; && would skip both. */
-    if (wp != -1 || D_00394F20[wp].used != 0) {
+    if (wp != -1 || gRoomNavNodes[wp].used != 0) {
         *(Vec3 *)v->dest = *(Vec3 *)D_00394F24[wp].pos;
         t->pos[0] = v->dest[0];
         t->pos[2] = v->dest[2];

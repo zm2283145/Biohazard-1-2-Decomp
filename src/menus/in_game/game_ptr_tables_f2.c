@@ -138,7 +138,7 @@ u32 D_006D6D00[16] = {
 
 u32 D_006D6D40[8] = {
     (u32)func_00567390, (u32)Count_PushContact,
-    (u32)Zone_MarkTouchingCharacter, (u32)func_0059BFC0, (u32)DoorZone_TouchPrompt,
+    (u32)Zone_MarkTouchingCharacter, (u32)Char_TurnToGridExitSide, (u32)DoorZone_TouchPrompt,
     (u32)Zone_MarkUsedAndFlagPlayer, (u32)CollisionProxy_StartJobOnTouch,
     0x00000000U,
 };

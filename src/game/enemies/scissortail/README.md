@@ -25,6 +25,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Scissortail_ChooseTargetAction` | Chooses floor or wall attack/approach step from target range and bearing |
 | `Scissortail_ProbeNearestWall` | Probes four cardinal segments around the scissortail, writes the nearest wall normal and hit point when requested, and returns the signed heading delta toward ... |
 
+### [hit_shapes_f2.c](hit_shapes_f2.c)
+
+**File 2 only.**
+
 ### [probes.c](probes.c)
 
 ### [probes_f1.c](probes_f1.c)

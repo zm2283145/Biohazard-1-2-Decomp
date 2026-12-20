@@ -676,67 +676,6 @@ void Zone_OnDoorTouched(ContactProxy *p) {
 }
 #endif
 
-typedef struct {
-    u8 unk0[0x34];
-    struct GridHolder *owner;   /* 0x34 */
-    u8 unk38[0x44 - 0x38];
-    u8 mode;                    /* 0x44 */
-} GridUser;
-
-typedef struct GridHolder {
-    u8 pad0[0x38];
-    f32 pos[3];                 /* 0x38 */
-    u8 pad44[0x92 - 0x44];
-    s16 yaw;                    /* 0x92 */
-    u8 pad94[0xAC8 - 0x94];
-    s32 savedYaw;               /* 0xAC8 */
-    u8 padACC[0xBA0 - 0xACC];
-    u32 flags;                  /* 0xBA0 */
-    u8 padBA4[0xC74 - 0xBA4];
-    s8 unkC74;                  /* 0xC74 */
-    s8 unkC75;                  /* 0xC75 */
-    u8 padC76[0xCB0 - 0xC76];
-    u8 mode;                    /* 0xCB0 */
-} GridHolder;
-
-s32 choose_forward_xz_rectangle_exit_side_and_inset_target_candidate(void *pos, s16 yaw, void *user, f32 *out);
-s32 test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate(u8 id, s32 dir);
-void Char_TurnToGridExitSide(GridUser *u);
-#ifdef NON_MATCHING   /* same instruction count (58), 17 differ: the owner and the user pointer swap saved registers (s0/s1) */
-/* Turns a character that touches a grid object toward the side it leaves by: picks the exit side of the object's
-   rectangle, and when that side is free sets the character's step and saved facing (0, 0x4000, 0x8000 or 0xC000). A
-   draft: 17 of 58 instructions differ (swapped saved registers).
-   File 1 only. */
-void Char_TurnToGridExitSide(GridUser *u) {
-    GridHolder *o = u->owner;
-    f32 out[4];
-    s32 side;
-
-    if ((o->flags & 0x4000) || o->mode != u->mode) {
-        side = choose_forward_xz_rectangle_exit_side_and_inset_target_candidate(o->pos, o->yaw, u, out) & 0xFF;
-        if ((s8)test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate(u->mode, side)) {
-            o->unkC74 = 1;
-            o->unkC75 = 2;
-            o->mode = u->mode;
-            switch (side & 0xFF) {
-            case 2:
-                o->savedYaw = 0x4000;
-                break;
-            case 8:
-                o->savedYaw = 0xC000;
-                break;
-            case 1:
-                o->savedYaw = 0;
-                break;
-            case 4:
-                o->savedYaw = 0x8000;
-                break;
-            }
-        }
-    }
-}
-#endif
-
 extern u8 D_0023A880[5];        /* the rooms where a player counts as present */
 extern u32 D_0048ACD0[];
 extern u32 gEventFlags[];        /* the event flags */

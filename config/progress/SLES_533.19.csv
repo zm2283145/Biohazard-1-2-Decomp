@@ -1462,9 +1462,9 @@ address,size,name,source
 0x6304d0,16,,
 0x6304e0,416,,
 0x630680,60,Zone_ItemAllows,src/game/not_sorted_yet/collision_and_npc_movement.c
-0x6306c0,288,,
-0x6307e0,144,,
-0x630870,240,,
+0x6306c0,276,Count_PushContact,src/game/rooms/push_zone.c
+0x6307e0,140,Zone_MarkTouchingCharacter,src/game/rooms/push_zone.c
+0x630870,240,Char_TurnToGridExitSide,src/game/rooms/push_zone.c
 0x630960,112,,
 0x6309d0,976,,
 0x630da0,480,,
@@ -4147,8 +4147,8 @@ address,size,name,source
 0x726c00,72,func_0068AA40,src/game/rooms/objects/objects_f2.c
 0x726c50,76,func_0068AA90,src/game/rooms/objects/objects_f2.c
 0x726ca0,192,func_0068AAE0,src/game/rooms/objects/objects_f2.c
-0x726d60,272,,
-0x726e70,336,,
+0x726d60,268,Grid_CanStartPush,src/game/rooms/objects/objects_2_f2.c
+0x726e70,332,Grid_CanPushFromCell,src/game/rooms/objects/objects_2_f2.c
 0x726fc0,196,func_0068AE00,src/game/rooms/objects/objects_f2.c
 0x727090,108,func_0068AED0,src/game/rooms/objects/objects_2_f2.c
 0x727100,212,func_0068AF40,src/game/rooms/objects/objects_f2.c

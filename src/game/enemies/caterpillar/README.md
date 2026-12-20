@@ -160,6 +160,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Caterpillar_WaitIfNotRoomOwner` | If this machine does not run the enemy, puts it in action 5 for a random wait and returns 1; otherwise returns 0 |
 | `Caterpillar_IsRoomOwner` | Whether this player owns the actor's room, where the session asks for an owner |
 
+### [hit_shapes_f1.c](hit_shapes_f1.c)
+
+**File 1 only.**
+
+### [hit_shapes_f2.c](hit_shapes_f2.c)
+
+**File 2 only.**
+
 ### [move_choices_f2.c](move_choices_f2.c)
 
 **File 2 only.**

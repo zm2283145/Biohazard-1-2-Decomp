@@ -233,8 +233,6 @@ u32 D_006DED10[228] = {
     (u32)advance_actor_alignment_then_resource_flag_motion_action_candidate, 0x00000000U, 0x00000000U,
 };
 
-const u32 D_006F4C94 = 0x0023AC70U;
-
 u32 D_00707B48[3] = {
     0x00110001U, 0x00070012U, 0x0000FFFFU,
 };

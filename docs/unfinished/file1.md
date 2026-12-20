@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-746 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+743 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -212,11 +212,8 @@ Code whose place nobody has worked out yet.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `collision_proxy_publish_grid_object` | `game` 00595530 | 32 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_19.c#L59) | Passes a grid proxy's mode and flag on to its owner, unless the room's counter is full or the owner already has that mode |
 | `RoomData_CopyThreeTables` | `game` 0055FB60 | 35 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L959) | Copies a block's three tables to a new place and points the result at the copies |
 | `func_00571900` | `game` 00571900 | 43 | [not_sorted_yet.c](../../src/game/not_sorted_yet/not_sorted_yet.c) | Calls Actor\_QueueReaction |
-| `Char_TurnToGridExitSide` | `game` 005955B0 | 58 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_34_f1.c#L710) | Turns a character that touches a grid object toward the side it leaves by: picks the exit side of the object's rectangle, and when that side is free sets the character's step and saved facing (0, ... |
-| `Count_PushContact` | `game` 00595410 | 69 | [collision_and_npc_movement.c](../../src/game/not_sorted_yet/collision_and_npc_movement.c) | Its name says: Count PushContact |
 | `Job_AskThenRecoverPlayer` | `game` 00544A80 | 77 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_27_f1.c#L220) | A job that asks the player to confirm: when the character's status lacks bit 2 it shows its first message and ends; otherwise it asks, and on the answer that continues it restores the character ... |
 | `Npc_WayStand` | `game` 0058C380 | 78 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1162) | Way 0 (standing about): after two frames, a character not busy with something (actions 3-5, 7) goes back to standing |
 | `select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class` | `game` 005A6840 | 89 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_13.c#L479) | Its name says: select admitted response motion avoiding previous candidate from direction and impact class |

@@ -103,14 +103,15 @@ Drafts that do not match the game yet: `func_0068B920`.
 | `CellBit` | The bit of cell z in its word of the grid |
 | `Rooms_ClearOccupants` | Empties the occupant mask of every room object record in use |
 | `enable_room_grid_object_by_id_and_rebuild_collision_candidate` | Marks the grid object with the given id as placed and, when it belongs to the current room and has no thing yet, makes its thing; then rebuilds the collision |
-| `func_0068ABA0` | Returns 1 when a room object is in use, not flagged 2 or 0x40, its limit at 0x24 is not below what func_0068BDF0 reports, and the grid cell of the given ... |
+| `Grid_CanStartPush` | A character may start a push if the slot accepts another person and the cell is clear |
 | `func_0068AED0` | Half of byte 0x1E of the room object record at 0xCC0, when the record is in use and its byte 0x19 is set; otherwise 0 |
-| `func_0068B020` | Returns the number of the room object record of the current room that covers the grid cell (x, y), or -1 when there is none or the cell lies outside the grid |
+| `Grid_FindOccupant` | Returns the number of the room object record of the current room that covers the grid cell (x, y), or -1 when there is none or the cell lies outside the grid |
 | `func_0068BB30` | Clears one player's bit in a room object record, then releases the object when flag 2 is set or no bits are left |
 | `func_0068C420` | Returns byte 5 of a room object's record, 0 when it is not in use |
 | `func_0068C460` | Puts a room object in use back at rest: clears flags 0x82 and its counters, hands it to func_00688950 when it is in the room we see, and builds the collision ... |
 | `func_0068C4F0` | Rebuilds the room objects' mask of which actors stand in them: clears it on every used record, then sets one bit per flagged actor in the record named by the ... |
 | `func_0068C5B0` | Clears flags 0x82 and the counters of every room object whose room no player is in |
+| `Grid_CanPushFromCell` | Checks the next grid cell against the padded wall mask, then against the things in the room |
 
 Drafts that do not match the game yet: `build_room_grid_object_pair_of_offset_quads_candidate`.
 
@@ -233,5 +234,9 @@ Drafts that do not match the game yet: `test_room_grid_object_direction_against_
 | Function | What it does |
 |---|---|
 | `RoomObj_FindById` | Returns the room object with the given id, or NULL |
+
+### [place_shapes_f1.c](place_shapes_f1.c)
+
+**File 1 only.**
 
 Made by `tools/signs.py`.

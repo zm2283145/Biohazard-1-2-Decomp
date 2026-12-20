@@ -6706,9 +6706,9 @@ game,Zone_SetOrClearRoomBit,0x5951f0,80,shared,src/game/not_sorted_yet/effects_p
 game,Zone_TurnOff,0x595240,8,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,Zone_StepShutterHit,0x595250,376,shared,src/game/not_sorted_yet/not_sorted_yet_4.c,False,False,True
 game,Zone_ItemAllows,0x5953d0,60,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
-game,Count_PushContact,0x595410,276,original,,False,False,True
-game,collision_proxy_publish_grid_object,0x595530,128,draft,src/game/not_sorted_yet/not_sorted_yet_19.c,False,True,True
-game,Char_TurnToGridExitSide,0x5955b0,232,draft,src/game/not_sorted_yet/not_sorted_yet_34_f1.c,False,True,True
+game,Count_PushContact,0x595410,276,shared,src/game/rooms/push_zone.c,False,False,True
+game,Zone_MarkTouchingCharacter,0x595530,128,shared,src/game/rooms/push_zone.c,False,False,True
+game,Char_TurnToGridExitSide,0x5955b0,232,shared,src/game/rooms/push_zone.c,False,False,True
 game,collision_proxy_request_class_zero_actor,0x5956a0,100,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,create_type84_proxy,0x595710,972,draft,src/game/not_sorted_yet/trigger_zones.c,False,True,True
 game,create_inactive_type85_proxy,0x595ae0,488,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True

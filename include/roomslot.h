@@ -6,6 +6,14 @@
 
 /* The things placed on a room's grid (GAME.BIN: roomsets.c and the files split off it). */
 
+typedef struct {
+    s8 rect[4][4];      /* per turn: x0, y0, x1, y1 */
+    s8 width;
+    s8 height;          /* 0x11: in cells (50 units) */
+    s8 depth;
+    u8 pad13;
+} PlaceShape;           /* 0x14 */
+
 /* Something placed in a room that takes up cells of its grid. */
 typedef struct {
     s8 used;
