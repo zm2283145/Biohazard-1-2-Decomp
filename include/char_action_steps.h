@@ -150,7 +150,7 @@ void play_ab9_pair_descriptor_plus_four(DrawObjFull *o);
 void func_005FABC0(DrawObjFull *o);
 void func_00607DE0(DrawObjFull *o);
 void func_00607FA0(DrawObjFull *o);
-void func_006081B0(DrawObjFull *o);
+void play_visual33_exit_descriptors(DrawObjFull *o);
 void func_00608D70(DrawObjFull *o);
 void func_00608450(DrawObjFull *o);
 void Char_StepReleasePair(DrawObjFull *o);

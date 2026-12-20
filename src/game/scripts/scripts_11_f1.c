@@ -132,46 +132,6 @@ void func_006D3980(Thing *t);
 s32 func_006D0840(Thing *t);
 extern s16 D_0070950A[];
 
-/* script_op_select_actor_resource_by_id_candidate: room script command, select actor resource by ID.
-   Script op: selects the attached resource of player args[0] when the item id args[1] is in one of that player's item
-   slots; ids 400 to 420 are looked up in the extra item list at 0xC88, the others in the four-slot list.
-   File 1 only. */
-s32 script_op_select_actor_resource_by_id_candidate(s8 *args) {
-    s8 who = args[0];
-    s16 id = *(s16 *)(args + 4);
-    DrawObjFull *obj;
-    u8 slot;
-    s32 i;
-
-    if (who < 0 || id < 0) {
-        return 0;
-    }
-    if (who < D_0023BE14) {
-        obj = &gPlayers[who];
-        if (obj->active == 0) {
-            return 0;
-        }
-        if (id >= 400 && id < 421) {
-        for (i = 0; i < 32; i++) {
-            slot = obj->extraItems[i];
-            if (slot != 0 && id == gRoomItems[slot].itemId) {
-                select_actor_attached_resource_candidate(obj, slot);
-                break;
-            }
-        }
-        } else {
-        for (i = 0; i < 4; i++) {
-            slot = obj->items[i];
-            if (slot != 0 && id == gRoomItems[slot].itemId) {
-                select_actor_attached_resource_candidate(obj, slot);
-                break;
-            }
-        }
-        }
-    }
-    return 0;
-}
-
 /* script_op_queue_actor_control: room script command, queue actor control.
    Script command: for actor args[0] (4: our player), command 0xF0 restores its saved transform with the position from
    entry args[8] of D_00489C10, 0xF1 restores it as saved, and any other command is queued with its parameter; marks

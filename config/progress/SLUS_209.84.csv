@@ -674,10 +674,10 @@ address,size,name,source
 0x5c9050,656,,
 0x5c92e0,96,,
 0x5c9340,384,,
-0x5c94c0,528,,
+0x5c94c0,520,GammaHunter_WalkRoute,src/game/enemies/gamma_hunter/route_walk.c
 0x5c96d0,368,GammaHunter_TurnInPlaceStep,src/game/enemies/gamma_hunter/gamma_hunter_move_f2.c
 0x5c9840,172,GammaHunter_IdleStep,src/game/enemies/gamma_hunter/gamma_hunter.c
-0x5c98f0,544,,
+0x5c98f0,540,GammaHunter_ChaseTarget,src/game/enemies/gamma_hunter/shared_actions.c
 0x5c9b10,340,GammaHunter_SideStepTurnStep,src/game/enemies/gamma_hunter/gamma_hunter_resume_and_turn.c
 0x5c9c70,944,,
 0x5ca020,624,GammaHunter_GlideToSavedSpot,src/game/enemies/gamma_hunter/shared_actions.c
@@ -2239,7 +2239,7 @@ address,size,name,source
 0x658cf0,352,,
 0x658e50,448,,
 0x659010,528,,
-0x659220,672,,
+0x659220,672,play_visual33_exit_descriptors,src/game/player/push_and_scripted/push_and_scripted.c
 0x6594c0,2352,,
 0x659df0,1968,,
 0x65a5a0,900,Char_StepReleasePair,src/game/player/push_and_scripted/push_and_scripted.c
@@ -2528,7 +2528,7 @@ address,size,name,source
 0x67b600,192,,
 0x67b6c0,244,func_0062A330,src/game/player/player_28_f2.c
 0x67b7c0,200,func_0062A430,src/game/player/player_28_f2.c
-0x67b890,464,,
+0x67b890,464,Scissortail_WalkRoute,src/game/enemies/scissortail/route_walk.c
 0x67ba60,296,func_0062A6D0,src/game/player/player_30_f2.c
 0x67bb90,296,tick_motion_hold_reselect,src/game/enemies/scissortail/scissortail.c
 0x67bcc0,376,tick_variant_motion_hold,src/game/enemies/scissortail/scissortail_6.c
@@ -3120,7 +3120,7 @@ address,size,name,source
 0x6bea30,284,func_0066CE20,src/game/scripts/scripts_f2.c
 0x6beb50,336,func_0066CF40,src/game/scripts/scripts_f2.c
 0x6beca0,232,func_0066D090,src/game/scripts/scripts_f2.c
-0x6bed90,320,,
+0x6bed90,308,script_op_select_actor_resource_by_id_candidate,src/game/scripts/script_op_select_resource.c
 0x6beed0,352,,
 0x6bf030,196,func_0066D420,src/game/scripts/scripts_11_f2.c
 0x6bf100,156,func_0066D4F0,src/game/scripts/scripts_16_f2.c

@@ -79,7 +79,7 @@ void dispatch_step_62D530(ActorD *a);
 /* Movement. */
 void func_0062A330(Thing *t);
 void func_0062A430(Thing *t);
-void func_0062A500(Thing *t);
+void Scissortail_WalkRoute(Thing *t);
 void func_0062A6D0(ActorD *a);
 void func_0062AAB0(Thing *t);
 void func_0062AC70(Thing *t);

@@ -14,7 +14,7 @@ EnemyStep D_00718440[5] = {
 /* Movement. */
 EnemyStep D_00718460[8] = {
     GammaHunter_IdleCycle,
-    func_0057ED80,
+    GammaHunter_WalkRoute,
     GammaHunter_TurnInPlaceStep,
     GammaHunter_IdleStep,
     GammaHunter_ChaseTarget,

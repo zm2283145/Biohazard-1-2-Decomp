@@ -668,7 +668,7 @@ address,size,name,source
 0x5aa330,528,,
 0x5aa540,96,,
 0x5aa5a0,384,,
-0x5aa720,520,GammaHunter_WalkRoute,src/game/enemies/gamma_hunter/actions_f1.c
+0x5aa720,520,GammaHunter_WalkRoute,src/game/enemies/gamma_hunter/route_walk.c
 0x5aa930,368,GammaHunter_TurnInPlaceStep,src/game/enemies/gamma_hunter/gamma_hunter_f1.c
 0x5aaaa0,172,GammaHunter_IdleStep,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5aab50,540,GammaHunter_ChaseTarget,src/game/enemies/gamma_hunter/shared_actions.c
@@ -2128,7 +2128,7 @@ address,size,name,source
 0x62c180,352,,
 0x62c2e0,528,,
 0x62c4f0,468,complete_interaction_and_wait_timed,src/game/player/push_and_scripted/push_and_scripted.c
-0x62c6d0,672,play_visual33_exit_descriptors,src/game/player/push_and_scripted/push_and_scripted_4_f1.c
+0x62c6d0,672,play_visual33_exit_descriptors,src/game/player/push_and_scripted/push_and_scripted.c
 0x62c970,352,,
 0x62cad0,352,,
 0x62cc30,2336,,
@@ -2431,7 +2431,7 @@ address,size,name,source
 0x655d40,176,,
 0x655df0,264,tick_motion_variant_loop,src/game/enemies/scissortail/scissortail.c
 0x655f00,200,run_actor_motion7,src/game/enemies/scissortail/scissortail_2.c
-0x655fd0,464,Scissortail_WalkRoute,src/game/enemies/scissortail/actions_f1.c
+0x655fd0,464,Scissortail_WalkRoute,src/game/enemies/scissortail/route_walk.c
 0x6561a0,304,tick_timed_turn,src/game/enemies/scissortail/scissortail.c
 0x6562d0,296,tick_motion_hold_reselect,src/game/enemies/scissortail/scissortail.c
 0x656400,376,tick_variant_motion_hold,src/game/enemies/scissortail/scissortail_6.c
@@ -2937,7 +2937,7 @@ address,size,name,source
 0x68d920,300,Scr_GiveCharExtraItem,src/game/scripts/scripts.c
 0x68da50,336,Scr_GiveKindExtraItem,src/game/scripts/scripts.c
 0x68dba0,208,Scr_GiveEnemyExtraItem,src/game/scripts/scripts.c
-0x68dc70,316,script_op_select_actor_resource_by_id_candidate,src/game/scripts/scripts_11_f1.c
+0x68dc70,316,script_op_select_actor_resource_by_id_candidate,src/game/scripts/script_op_select_resource.c
 0x68ddb0,344,script_op_select_actor_type_resource_candidate,src/game/scripts/scripts_f1.c
 0x68df10,180,script_op_select_object_resource_candidate,src/game/scripts/scripts_8_f1.c
 0x68dfd0,156,script_op_set_matching_resource_triplet,src/game/scripts/scripts_f1.c

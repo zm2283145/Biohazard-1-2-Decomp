@@ -16,7 +16,7 @@ EnemyStep D_0071F660[6] = {
 EnemyStep D_0071F680[13] = {
     func_0062A330,
     func_0062A430,
-    func_0062A500,
+    Scissortail_WalkRoute,
     (EnemyStep)func_0062A6D0,
     tick_motion_hold_reselect,
     (EnemyStep)tick_variant_motion_hold,

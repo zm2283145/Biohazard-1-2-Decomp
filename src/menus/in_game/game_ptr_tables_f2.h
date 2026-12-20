@@ -617,7 +617,7 @@ s32 func_0066CDF0();
 s32 func_0066CE20();
 s32 func_0066CF40();
 s32 func_0066D090();
-void func_0066D180();
+void script_op_select_actor_resource_by_id_candidate();
 void func_0066D2C0();
 s32 func_0066D420();
 s32 func_0066D4F0();

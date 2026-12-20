@@ -41,7 +41,7 @@ void GammaHunter_GrabAttackOtherStep(Thing *o);
 void func_0057E910(Thing *t);
 
 /* Movement. */
-void func_0057ED80(Thing *t);
+void GammaHunter_WalkRoute(Thing *t);
 
 /* Attacks. */
 void func_0057FC50(Thing *t);

@@ -14,7 +14,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `Scissortail_WalkRoute` | Walks along the scissortail's route in motion 8, steering toward the next route node or switching to step 3 on a wall when routes are absent, until its timer ... |
 | `Scissortail_TurnAway` | Plays motion 6, then turns away from its target in motion 0x10 or 0x11 until its timer ends or it faces within 0x1000 of the opposite direction, before ... |
 | `Scissortail_GoToProbePoint` | Walks in motion 8 toward the probe point in D_006DE6C0 selected by its step and probeIndex, then picks its target response once within 100 units |
 | `Scissortail_DropInOnTarget` | Waits hidden until this machine owns the room and selects a target, then drops to the floor in motion 0x2C, plays landing motion 0x15, and chooses its next ... |
@@ -42,6 +41,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Scissortail_KnockbackAndFall` | Knocked away from t->partner in motion 0x24: steps horizontally at 10 units per frame for 9 frames, then drops straight to floorY and enters action 4 |
 | `Scissortail_StepBackAndFall` | Offsets the scissortail from t->partner along D_006DE710, travels 150 units away over its fall duration in motion 0x24, and enters action 4 on landing |
 | `Scissortail_StepSurfaceTurn` | Plays surface-turn or flip motions and restores the queued step and alignment quaternion |
+
+### [route_walk.c](route_walk.c)
+
+| Function | What it does |
+|---|---|
+| `Scissortail_WalkRoute` | Walks along the scissortail's route in motion 8, steering toward the next route node or switching to step 3 on a wall when routes are absent, until its timer ... |
 
 ### [scissortail.c](scissortail.c)
 

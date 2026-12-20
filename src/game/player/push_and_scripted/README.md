@@ -57,6 +57,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `actor_action_two_state1b` | Levels the gun and plays motion D_0023AC50, with 0x32 set to 60 frames (30 at double speed), then stands |
 | `play_visual_42_then_return` | Plays motion D_0023AC58, then stands |
 | `count_other_visual_state8_actors_sharing_room_object_id_candidate` | Counts the other players whose action code (unk54F) is 8 and whose unkCB0 is this actor's |
+| `play_visual33_exit_descriptors` | Plays the motion that ends an interaction (steps 0x92 to 0x95, another one when in danger), then stands; the first two also make a sound (kind 0 in File 1, 3 ... |
 
 ### [push_and_scripted_f1.c](push_and_scripted_f1.c)
 
@@ -124,7 +125,6 @@ Drafts that do not match the game yet: `align_states8e_8f`.
 | `actor_action_two_state17_frame40` | Plays the motion D_006DC4A0 names and goes on to step 0x10 when it ends; entered at sub-step 5, it goes on to step 0xF at frame 40 |
 | `align_scripted_target_wait_then_move` | Walks to a spot and heading, waits there for a set number of frames, then walks on for a set distance and stands |
 | `play_visual3f_motion2034_and_emit_sound` | Plays the motion D_006E77E0 names, with sound 0x28 at the frame given for the character's motion set and condition, then stands |
-| `play_visual33_exit_descriptors` | Plays the motion that ends an interaction (steps 0x92 to 0x95, another one when in danger), then stands; the first two also make a sound and log event 0x12 for ... |
 
 ### [push_and_scripted_5_f1.c](push_and_scripted_5_f1.c)
 

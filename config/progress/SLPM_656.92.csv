@@ -6636,7 +6636,7 @@ game,func_0057E750,0x57e750,440,original,,False,False,True
 game,func_0057E910,0x57e910,644,original,,False,False,True
 game,GammaHunter_Move,0x57eba0,84,version,src/game/enemies/gamma_hunter/gamma_hunter_move_f2.c,False,False,True
 game,GammaHunter_IdleCycle,0x57ec00,380,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
-game,func_0057ED80,0x57ed80,516,original,,False,False,True
+game,GammaHunter_WalkRoute,0x57ed80,516,shared,src/game/enemies/gamma_hunter/route_walk.c,False,False,True
 game,GammaHunter_TurnInPlaceStep,0x57ef90,360,version,src/game/enemies/gamma_hunter/gamma_hunter_move_f2.c,False,False,True
 game,GammaHunter_IdleStep,0x57f100,172,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_ChaseTarget,0x57f1b0,536,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
@@ -8153,7 +8153,7 @@ game,play_ab9_pair_descriptor_plus_four,0x607af0,408,shared,src/game/player/push
 game,func_005FABC0,0x607c90,336,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_00607DE0,0x607de0,436,original,,False,False,True
 game,func_00607FA0,0x607fa0,516,original,,False,False,True
-game,func_006081B0,0x6081b0,672,original,,False,False,True
+game,play_visual33_exit_descriptors,0x6081b0,672,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_00608450,0x608450,2328,original,,False,False,True
 game,func_00608D70,0x608d70,1956,original,,False,False,True
 game,Char_StepReleasePair,0x609520,900,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
@@ -8442,7 +8442,7 @@ game,func_00629DC0,0x629dc0,1192,original,,False,False,True
 game,func_0062A270,0x62a270,192,version,src/game/player/player_26_f2.c,False,False,True
 game,func_0062A330,0x62a330,244,version,src/game/player/player_28_f2.c,False,False,True
 game,func_0062A430,0x62a430,200,version,src/game/player/player_28_f2.c,False,False,True
-game,func_0062A500,0x62a500,460,original,,False,False,True
+game,Scissortail_WalkRoute,0x62a500,460,shared,src/game/enemies/scissortail/route_walk.c,False,False,True
 game,func_0062A6D0,0x62a6d0,292,version,src/game/player/player_30_f2.c,False,False,True
 game,tick_motion_hold_reselect,0x62a800,296,shared,src/game/enemies/scissortail/scissortail.c,False,False,True
 game,tick_variant_motion_hold,0x62a930,376,shared,src/game/enemies/scissortail/scissortail_6.c,False,False,True
@@ -9034,7 +9034,7 @@ game,func_0066CDF0,0x66cdf0,40,version,src/game/scripts/scripts_f2.c,False,False
 game,func_0066CE20,0x66ce20,284,version,src/game/scripts/scripts_f2.c,False,False,True
 game,func_0066CF40,0x66cf40,332,version,src/game/scripts/scripts_f2.c,False,False,True
 game,func_0066D090,0x66d090,232,version,src/game/scripts/scripts_f2.c,False,False,True
-game,func_0066D180,0x66d180,308,original,,False,False,True
+game,script_op_select_actor_resource_by_id_candidate,0x66d180,308,shared,src/game/scripts/script_op_select_resource.c,False,False,True
 game,func_0066D2C0,0x66d2c0,340,original,,False,False,True
 game,func_0066D420,0x66d420,196,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,func_0066D4F0,0x66d4f0,152,version,src/game/scripts/scripts_16_f2.c,False,False,True

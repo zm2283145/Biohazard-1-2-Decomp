@@ -50,6 +50,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `ScriptOp_DrawTickTimer` | Draws the eight-digit MM:SS:CC countdown timer for the selected timer slot using texture 0x2500 |
 
+### [script_op_select_resource.c](script_op_select_resource.c)
+
+| Function | What it does |
+|---|---|
+| `script_op_select_actor_resource_by_id_candidate` | Script op: selects the attached resource of player args[0] when the item id args[1] is in one of that player's item slots; ids 400 to 420 (400 to 417 in File ... |
+
 ### [scripts.c](scripts.c)
 
 | Function | What it does |
@@ -444,7 +450,6 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 
 | Function | What it does |
 |---|---|
-| `script_op_select_actor_resource_by_id_candidate` | Script op: selects the attached resource of player args[0] when the item id args[1] is in one of that player's item slots; ids 400 to 420 are looked up in the ... |
 | `script_op_queue_actor_control` | Script command: for actor args[0] (4: our player), command 0xF0 restores its saved transform with the position from entry args[8] of D_00489C10, 0xF1 restores ... |
 | `script_op_queue_actor_control_with_mode` | Script command: the same as script_op_queue_actor_control, but first stores the mode args[0xC] in the actor (0xAD5) and marks it as set (0xAD4) |
 | `script_op_create_actor_callback_task` | Script command: creates a callback task for an actor resource and binds a model slot to it |
