@@ -35,9 +35,7 @@ extern void (*jtbl_006D8000[])(Thing *t);
 extern void (*jtbl_006D7FE8[])(Thing *t);
 extern void (*jtbl_006D8020[])(Thing *t);
 extern void (*jtbl_23A930)(Thing *t);
-#ifndef VERSION_F2
-void func_3404F0(f32 *out, f32 *a, f32 *b);
-#endif
+void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 
 extern DrawObjFull gPlayers[];
 extern Npc gNpcPool[];
@@ -317,11 +315,10 @@ void Crow_ClimbAwayStep(Thing *t) {
         break;
     }
 }
-#ifndef VERSION_F2
 
 /* Action 1, step 13: glides over 20 frames to the pose another machine sent, then takes its position, heading, action
    and timers.
-   File 1 only. */
+   Both games. */
 void Crow_GlideToSentPose(Thing *t) {
     t->moveFlags = 5;
     t->unkC82 = 1;
@@ -338,7 +335,7 @@ void Crow_GlideToSentPose(Thing *t) {
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        func_3404F0(t->pos, t->slideStep, t->pos);
+        func_003404F0(t->pos, t->slideStep, t->pos);
         t->rot[1] += t->slideTurn;
         if (--t->slideTime <= 0) {
             *(Vec3 *)t->pos = *(Vec3 *)t->slideEnd;
@@ -353,7 +350,6 @@ void Crow_GlideToSentPose(Thing *t) {
         break;
     }
 }
-#endif
 
 /* Action 2, attacking: runs the step from the table.
    File 1 only. */

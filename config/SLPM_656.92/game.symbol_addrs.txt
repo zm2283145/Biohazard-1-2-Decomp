@@ -796,3 +796,5 @@ GiantSpider_CheckSavedPose = 0x006B17E0; // type:func
 gEnemyPoseChecks = 0x0074E600;
 // src: BEHAVIOUR per-type table that starts the move to a saved pose
 gEnemySlideStarts = 0x0074E790;
+// src: BEHAVIOUR crow move step 13, the same twenty-frame glide to the received pose as File 1
+Crow_GlideToSentPose = 0x005B7750; // type:func

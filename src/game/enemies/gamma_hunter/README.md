@@ -124,4 +124,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GammaHunter_FinishFall` | Plays the gamma hunter's knockdown motion for land or water and hit side, calls func_0057E760 past frame 30, and enters the matching down or dead step of ... |
 | `GammaHunter_GlideToSavedSpot` | Glides the gamma hunter over 20 frames to slideEnd/slideHeading while matching land or water motion |
 
+### [step_tables_f1.c](step_tables_f1.c)
+
+**File 1 only.**
+
+### [step_tables_f2.c](step_tables_f2.c)
+
+**File 2 only.**
+
 Made by `tools/signs.py`.

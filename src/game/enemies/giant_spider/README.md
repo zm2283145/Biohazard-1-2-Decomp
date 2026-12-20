@@ -144,10 +144,20 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Spider_TiltToFloor` | Probes floor height at two points along the spider's heading while on the floor and sets its pitch from the slope |
 
+### [step_tables_f1.c](step_tables_f1.c)
+
+**File 1 only.**
+
+### [step_tables_f2.c](step_tables_f2.c)
+
+**File 2 only.**
+
 ### [surface.c](surface.c)
 
 | Function | What it does |
 |---|---|
 | `Spider_TraceNearestWall` | Traces four horizontal axes around the spider for the nearest climbable wall (bits 0 and 20 of kind), writes the wall normal and hit point when requested, and ... |
+
+### [surface_vectors.c](surface_vectors.c)
 
 Made by `tools/signs.py`.

@@ -9,7 +9,7 @@ typedef struct {
 } Vec4;
 
 /* The Regis Licker as the function that sets it up sees it. */
-typedef struct {
+typedef struct RegisInitView {
     u8 pad0[0x1 - 0x0];
     s8 visible;             /* 0x1 */
     u8 pad2[0x8 - 0x2];

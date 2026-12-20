@@ -184,4 +184,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Dog_WaitOutDelayStep` | A dog hidden until its enemy set calls it while this machine owns the room; after the number of seconds the set gives it tells the others and enters action 5, ... |
 | `Dog_GlideToSentPose` | Glides the dog over 20 frames to the pose another player sent, walking with motion 5 (8 when it is more than 200 away), then takes over the action and timers ... |
 
+### [step_tables_f1.c](step_tables_f1.c)
+
+**File 1 only.**
+
+### [step_tables_f2.c](step_tables_f2.c)
+
+**File 2 only.**
+
 Made by `tools/signs.py`.

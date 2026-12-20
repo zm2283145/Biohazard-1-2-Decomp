@@ -1,0 +1,20 @@
+/* FILE 2 ONLY | game > enemies > regis licker > step_tables_f2.c */
+/* The first table selects an action. The following tables select a step within that action. */
+#include "regis_licker_steps.h"
+
+/* Actions. */
+EnemyStep D_007185C0[5] = {
+    func_00583CA0,
+    RegisLicker_RunIdleAction,
+    RegisLicker_RunAttackAction,
+    RegisLicker_RunHurtAction,
+    func_00584E10,
+};
+
+/* Attacks. */
+EnemyStep jtbl_006D64C0[4] = {
+    RegisLicker_PitchedAttackStep,
+    func_00584340,
+    f2_func_00584740,
+    RegisLicker_TripleSlash,
+};

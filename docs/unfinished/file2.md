@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,703 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,702 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -486,7 +486,6 @@ Code whose place nobody has worked out yet.
 | `func_0059EA10` | `game` 0059EA10 | 94 | [not_sorted_yet_37_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_37_f2.c) | Called by func\_0059CC00. Calls Char\_TakeMotionChange, Char\_SaveStart, or\_primary\_animation\_track\_flags\_82 |
 | `func_005B7020` | `game` 005B7020 | 94 | [not_sorted_yet_39_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_39_f2.c) | Calls Crow\_SetMotion, activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate |
 | `func_006F1DD0` | `game` 006F1DD0 | 95 | [not_sorted_yet_30_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_30_f2.c) | Called by func\_006F0950. Calls Enemy\_FindAttacker, clear\_class\_zero\_actor\_d2c\_word\_candidate, Enemy\_ApplyHitDamage |
-| `func_005B7750` | `game` 005B7750 | 97 | [not_sorted_yet_39_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_39_f2.c) | Calls Crow\_SetMotion, activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate |
 | `func_005AFE00` | `game` 005AFE00 | 98 | [not_sorted_yet_2.c](../../src/game/not_sorted_yet/not_sorted_yet_2.c) | Called by Zone\_RunPeriodicEffect. Calls Effect\_Spawn, Effect\_SetTint |
 | `func_006B3580` | `game` 006B3580 | 98 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Called by Enemy\_WaitForTarget. Calls Enemy\_IsRunByThisMachine, Coll\_IsBlockedOnGrid0 |
 | `func_006E6180` | `game` 006E6180 | 98 | [not_sorted_yet_11.c](../../src/game/not_sorted_yet/not_sorted_yet_11.c) | Calls Job\_Clear |

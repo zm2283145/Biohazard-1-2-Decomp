@@ -23,7 +23,7 @@ s32 func_006C4EE0(Thing *t);
 
 extern u8 *D_0023BFF4;
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
-extern void (*D_00707B10[])(void);
+extern void (*D_00707B10[])(Thing *t);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 
 /* Plays the actor's current motion, waits out its timer and the end of the animation, then branches on the result of
@@ -82,8 +82,8 @@ void Thanatos_WaitStep(Thing *t) {
 
 /* Runs the handler for the actor's sub-action and sets player flag 0x50.
    File 1 only. */
-void Thanatos_Attack(u8 *o) {
-    D_00707B10[o[9]]();
+void Thanatos_Attack(Thing *t) {
+    D_00707B10[t->act[1]](t);
     PlayerFlag_Put(0x50, 1, 0);
 }
 

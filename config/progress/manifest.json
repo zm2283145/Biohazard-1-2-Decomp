@@ -1,5 +1,5 @@
 {
-  "inputs": "17fa448df17a4ceccadba500b026c983f140f12787a91fd5a0beabed26f26407",
+  "inputs": "166d3fbcd0276f901e671781f6ef7e8797fa5aa873da3c5109e82c9ecf75eb74",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,7 +12,7 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "ad4d1162b2d152ac2405a7a76ee83a469ad37fda34c2d803fc3b1441becacf4f",
+    "report": "37bcb914475358f7a932fc7686e1cb1964cb94a4e336c58270c9fa444fcc04e5",
     "audit": "5c28befdb0a3ce2140fc02088979431ed8075e7f664c56e78a6bdb0e8fd3b2b0",
     "tables": {
       "main": [
@@ -36172,6 +36172,12 @@
           "size": 80
         },
         {
+          "source": "src/game/enemies/rusted_rods/step_tables_f1.c",
+          "section": ".data",
+          "address": 7166832,
+          "size": 24
+        },
+        {
           "source": "src/menus/in_game/hud_param_tables_f1.c",
           "section": ".data",
           "address": 7166864,
@@ -36382,6 +36388,30 @@
           "size": 16
         },
         {
+          "source": "src/game/enemies/gamma_hunter/step_tables_f1.c",
+          "section": ".data",
+          "address": 7168560,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/step_tables_f1.c",
+          "section": ".data",
+          "address": 7168592,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/step_tables_f1.c",
+          "section": ".data",
+          "address": 7168640,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/step_tables_f1.c",
+          "section": ".data",
+          "address": 7168672,
+          "size": 16
+        },
+        {
           "source": "src/game/enemies/knockback_pairs_f1.c",
           "section": ".data",
           "address": 7168728,
@@ -36392,6 +36422,18 @@
           "section": ".data",
           "address": 7169072,
           "size": 96
+        },
+        {
+          "source": "src/game/enemies/regis_licker/step_tables_f1.c",
+          "section": ".data",
+          "address": 7169168,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/regis_licker/step_tables_f1.c",
+          "section": ".data",
+          "address": 7169216,
+          "size": 16
         },
         {
           "source": "src/game/enemies/knockback_pairs_f1.c",
@@ -36730,6 +36772,36 @@
           "size": 16
         },
         {
+          "source": "src/game/enemies/leechman/step_tables_f1.c",
+          "section": ".data",
+          "address": 7171872,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/leechman/step_tables_f1.c",
+          "section": ".data",
+          "address": 7171904,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/leechman/step_tables_f1.c",
+          "section": ".data",
+          "address": 7171968,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/leechman/step_tables_f1.c",
+          "section": ".data",
+          "address": 7171984,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/leechman/step_tables_f1.c",
+          "section": ".data",
+          "address": 7172016,
+          "size": 20
+        },
+        {
           "source": "src/game/enemies/knockback_pairs_f1.c",
           "section": ".data",
           "address": 7172040,
@@ -36794,6 +36866,18 @@
           "section": ".data",
           "address": 7172912,
           "size": 320
+        },
+        {
+          "source": "src/game/enemies/caterpillar/step_tables_f1.c",
+          "section": ".data",
+          "address": 7173232,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/caterpillar/step_tables_f1.c",
+          "section": ".data",
+          "address": 7173264,
+          "size": 16
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -37072,6 +37156,30 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/crow/step_tables_f1.c",
+          "section": ".data",
+          "address": 7176080,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/crow/step_tables_f1.c",
+          "section": ".data",
+          "address": 7176112,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/crow/step_tables_f1.c",
+          "section": ".data",
+          "address": 7176192,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/crow/step_tables_f1.c",
+          "section": ".data",
+          "address": 7176224,
+          "size": 16
+        },
+        {
           "source": "src/menus/in_game/hud_param_tables_f1.c",
           "section": ".data",
           "address": 7176240,
@@ -37082,6 +37190,30 @@
           "section": ".data",
           "address": 7176256,
           "size": 160
+        },
+        {
+          "source": "src/game/enemies/tentacle_tip/step_tables_f1.c",
+          "section": ".data",
+          "address": 7176416,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/tentacle_tip/step_tables_f1.c",
+          "section": ".data",
+          "address": 7176448,
+          "size": 40
+        },
+        {
+          "source": "src/game/enemies/tentacle_tip/step_tables_f1.c",
+          "section": ".data",
+          "address": 7176496,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/tentacle_tip/step_tables_f1.c",
+          "section": ".data",
+          "address": 7176528,
+          "size": 44
         },
         {
           "source": "src/game/enemies/tentacle_tip/attach_nodes.c",
@@ -37330,9 +37462,27 @@
           "size": 16
         },
         {
+          "source": "src/game/enemies/giant_moth/step_tables_f1.c",
+          "section": ".data",
+          "address": 7179104,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/giant_moth/step_tables_f1.c",
+          "section": ".data",
+          "address": 7179136,
+          "size": 20
+        },
+        {
           "source": "src/menus/in_game/hud_param_tables_f1.c",
           "section": ".data",
           "address": 7179264,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/giant_moth/step_tables_f1.c",
+          "section": ".data",
+          "address": 7179296,
           "size": 32
         },
         {
@@ -37666,6 +37816,36 @@
           "size": 272
         },
         {
+          "source": "src/game/enemies/dog/step_tables_f1.c",
+          "section": ".data",
+          "address": 7186592,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/dog/step_tables_f1.c",
+          "section": ".data",
+          "address": 7186624,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/dog/step_tables_f1.c",
+          "section": ".data",
+          "address": 7186704,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/dog/step_tables_f1.c",
+          "section": ".data",
+          "address": 7186736,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/dog/step_tables_f1.c",
+          "section": ".data",
+          "address": 7186768,
+          "size": 24
+        },
+        {
           "source": "src/game/enemies/knockback_pairs.c",
           "section": ".data",
           "address": 7186792,
@@ -37690,6 +37870,24 @@
           "size": 160
         },
         {
+          "source": "src/game/enemies/type_30/step_tables_f1.c",
+          "section": ".data",
+          "address": 7187632,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/type_30/step_tables_f1.c",
+          "section": ".data",
+          "address": 7187664,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/type_30/step_tables_f1.c",
+          "section": ".data",
+          "address": 7187744,
+          "size": 32
+        },
+        {
           "source": "src/game/enemies/knockback_pairs_f1.c",
           "section": ".data",
           "address": 7187776,
@@ -37699,6 +37897,48 @@
           "source": "src/menus/in_game/game_table_data_f1.c",
           "section": ".data",
           "address": 7187984,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/step_tables_f1.c",
+          "section": ".data",
+          "address": 7188000,
+          "size": 44
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/step_tables_f1.c",
+          "section": ".data",
+          "address": 7188048,
+          "size": 52
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/step_tables_f1.c",
+          "section": ".data",
+          "address": 7188112,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/step_tables_f1.c",
+          "section": ".data",
+          "address": 7188144,
+          "size": 40
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/step_tables_f1.c",
+          "section": ".data",
+          "address": 7188192,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/step_tables_f1.c",
+          "section": ".data",
+          "address": 7188224,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/step_tables_f1.c",
+          "section": ".data",
+          "address": 7188272,
           "size": 16
         },
         {
@@ -37814,6 +38054,42 @@
           "section": ".data",
           "address": 7191200,
           "size": 252
+        },
+        {
+          "source": "src/game/enemies/licker/step_tables_f1.c",
+          "section": ".data",
+          "address": 7191456,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/licker/step_tables_f1.c",
+          "section": ".data",
+          "address": 7191488,
+          "size": 88
+        },
+        {
+          "source": "src/game/enemies/licker/step_tables_f1.c",
+          "section": ".data",
+          "address": 7191584,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/licker/step_tables_f1.c",
+          "section": ".data",
+          "address": 7191600,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/licker/step_tables_f1.c",
+          "section": ".data",
+          "address": 7191632,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/licker/step_tables_f1.c",
+          "section": ".data",
+          "address": 7191680,
+          "size": 24
         },
         {
           "source": "src/game/enemies/knockback_pairs_f1.c",
@@ -38374,6 +38650,42 @@
           "size": 16
         },
         {
+          "source": "src/game/enemies/scissortail/step_tables_f1.c",
+          "section": ".data",
+          "address": 7202240,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/scissortail/step_tables_f1.c",
+          "section": ".data",
+          "address": 7202272,
+          "size": 80
+        },
+        {
+          "source": "src/game/enemies/scissortail/step_tables_f1.c",
+          "section": ".data",
+          "address": 7202352,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/scissortail/step_tables_f1.c",
+          "section": ".data",
+          "address": 7202368,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/scissortail/step_tables_f1.c",
+          "section": ".data",
+          "address": 7202400,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/scissortail/step_tables_f1.c",
+          "section": ".data",
+          "address": 7202432,
+          "size": 36
+        },
+        {
           "source": "src/game/enemies/knockback_pairs_f1.c",
           "section": ".data",
           "address": 7202472,
@@ -38702,6 +39014,30 @@
           "section": ".data",
           "address": 7210192,
           "size": 16
+        },
+        {
+          "source": "src/game/enemies/g_mutant/step_tables_f1.c",
+          "section": ".data",
+          "address": 7210208,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/g_mutant/step_tables_f1.c",
+          "section": ".data",
+          "address": 7210240,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/g_mutant/step_tables_f1.c",
+          "section": ".data",
+          "address": 7210288,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/g_mutant/step_tables_f1.c",
+          "section": ".data",
+          "address": 7210320,
+          "size": 28
         },
         {
           "source": "src/menus/in_game/hud_param_tables_f1.c",
@@ -42142,6 +42478,30 @@
           "size": 16
         },
         {
+          "source": "src/game/enemies/queen_leech/step_tables.c",
+          "section": ".data",
+          "address": 7321712,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/queen_leech/step_tables.c",
+          "section": ".data",
+          "address": 7321744,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/queen_leech/step_tables.c",
+          "section": ".data",
+          "address": 7321776,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/queen_leech/step_tables.c",
+          "section": ".data",
+          "address": 7321792,
+          "size": 28
+        },
+        {
           "source": "src/menus/in_game/hud_param_tables_f1.c",
           "section": ".data",
           "address": 7321952,
@@ -42262,22 +42622,70 @@
           "size": 48
         },
         {
+          "source": "src/game/enemies/giant_bee/step_tables_f1.c",
+          "section": ".data",
+          "address": 7323952,
+          "size": 68
+        },
+        {
+          "source": "src/game/enemies/giant_bee/step_tables_f1.c",
+          "section": ".data",
+          "address": 7324032,
+          "size": 44
+        },
+        {
+          "source": "src/game/enemies/giant_bee/step_tables_f1.c",
+          "section": ".data",
+          "address": 7324096,
+          "size": 20
+        },
+        {
           "source": "src/game/enemies/knockback_pairs_f1.c",
           "section": ".data",
           "address": 7324120,
           "size": 12
         },
         {
-          "source": "src/menus/in_game/hud_param_tables_f1.c",
+          "source": "src/game/enemies/giant_bee/surface_vectors.c",
           "section": ".data",
-          "address": 7324160,
-          "size": 16
+          "address": 7324152,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_bee/step_tables_f1.c",
+          "section": ".data",
+          "address": 7324176,
+          "size": 44
+        },
+        {
+          "source": "src/game/enemies/giant_bee/surface_vectors.c",
+          "section": ".data",
+          "address": 7324304,
+          "size": 12
         },
         {
           "source": "src/game/enemy_motion_tables_f1.c",
           "section": ".data",
           "address": 7324496,
           "size": 300
+        },
+        {
+          "source": "src/game/enemies/neptune_shark/step_tables_f1.c",
+          "section": ".data",
+          "address": 7324800,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/neptune_shark/step_tables_f1.c",
+          "section": ".data",
+          "address": 7324832,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/neptune_shark/step_tables_f1.c",
+          "section": ".data",
+          "address": 7324864,
+          "size": 16
         },
         {
           "source": "src/game/enemy_motion_tables_f1.c",
@@ -42370,9 +42778,57 @@
           "size": 32
         },
         {
+          "source": "src/game/enemies/giant_spider/step_tables_f1.c",
+          "section": ".data",
+          "address": 7327936,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/giant_spider/step_tables_f1.c",
+          "section": ".data",
+          "address": 7327968,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/giant_spider/step_tables_f1.c",
+          "section": ".data",
+          "address": 7328016,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/giant_spider/step_tables_f1.c",
+          "section": ".data",
+          "address": 7328048,
+          "size": 24
+        },
+        {
           "source": "src/game/enemies/knockback_pairs_f1.c",
           "section": ".data",
           "address": 7328072,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7328088,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7328104,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7328272,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7328288,
           "size": 12
         },
         {
@@ -42506,6 +42962,42 @@
           "section": ".data",
           "address": 7332672,
           "size": 48
+        },
+        {
+          "source": "src/game/enemies/type_58/step_tables_f1.c",
+          "section": ".data",
+          "address": 7332720,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/type_58/step_tables_f1.c",
+          "section": ".data",
+          "address": 7332736,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/type_58/step_tables_f1.c",
+          "section": ".data",
+          "address": 7332752,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/type_58/step_tables_f1.c",
+          "section": ".data",
+          "address": 7332768,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/type_58/step_tables_f1.c",
+          "section": ".data",
+          "address": 7332784,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/type_58/step_tables_f1.c",
+          "section": ".data",
+          "address": 7332800,
+          "size": 16
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -42904,6 +43396,12 @@
           "size": 32
         },
         {
+          "source": "src/game/enemies/severed_arms/step_tables_f1.c",
+          "section": ".data",
+          "address": 7339728,
+          "size": 24
+        },
+        {
           "source": "src/game/enemies/knockback_pairs.c",
           "section": ".data",
           "address": 7339752,
@@ -42914,6 +43412,12 @@
           "section": ".data",
           "address": 7339824,
           "size": 132
+        },
+        {
+          "source": "src/game/enemies/severed_arms/step_tables_f1.c",
+          "section": ".data",
+          "address": 7339984,
+          "size": 24
         },
         {
           "source": "src/menus/in_game/game_const_tables_f1.c",
@@ -43076,6 +43580,30 @@
           "section": ".data",
           "address": 7369904,
           "size": 1536
+        },
+        {
+          "source": "src/game/enemies/thanatos/step_tables_f1.c",
+          "section": ".data",
+          "address": 7371440,
+          "size": 44
+        },
+        {
+          "source": "src/game/enemies/thanatos/step_tables_f1.c",
+          "section": ".data",
+          "address": 7371488,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/thanatos/step_tables_f1.c",
+          "section": ".data",
+          "address": 7371536,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/thanatos/step_tables_f1.c",
+          "section": ".data",
+          "address": 7371552,
+          "size": 24
         },
         {
           "source": "src/menus/in_game/game_extra_tables_f1.c",
@@ -78589,8 +79117,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "c93a20521e8b2539f2e99527539c30eacb83f6b9c3011c8ea0fafdd6d8476aea",
-    "audit": "9ad36ab81683773594fc8d68f668db1ea65eb89a2f3297d86334bff4cb526c62",
+    "report": "65b76b25cd23f425e82d9886e5ddcd58bf56f5efc3df773057436ec35d35235f",
+    "audit": "5bc556b1951810712cbb83440817fe64d442c5eeb3eb9c3a73d147589903dd6c",
     "tables": {
       "main": [
         {
@@ -123978,6 +124506,12 @@
           "size": 80
         },
         {
+          "source": "src/game/enemies/rusted_rods/step_tables_f2.c",
+          "section": ".data",
+          "address": 7437424,
+          "size": 24
+        },
+        {
           "source": "src/menus/in_game/hud_param_tables_f2.c",
           "section": ".data",
           "address": 7437456,
@@ -124158,10 +124692,40 @@
           "size": 16
         },
         {
+          "source": "src/game/enemies/gamma_hunter/step_tables_f2.c",
+          "section": ".data",
+          "address": 7439424,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/step_tables_f2.c",
+          "section": ".data",
+          "address": 7439456,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/step_tables_f2.c",
+          "section": ".data",
+          "address": 7439488,
+          "size": 32
+        },
+        {
           "source": "src/game/enemies/knockback_pairs_f2.c",
           "section": ".data",
           "address": 7439576,
           "size": 12
+        },
+        {
+          "source": "src/game/enemies/regis_licker/step_tables_f2.c",
+          "section": ".data",
+          "address": 7439808,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/regis_licker/step_tables_f2.c",
+          "section": ".data",
+          "address": 7439856,
+          "size": 16
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -124980,6 +125544,18 @@
           "size": 32
         },
         {
+          "source": "src/game/enemies/crow/step_tables_f2.c",
+          "section": ".data",
+          "address": 7446880,
+          "size": 44
+        },
+        {
+          "source": "src/game/enemies/crow/step_tables_f2.c",
+          "section": ".data",
+          "address": 7446928,
+          "size": 56
+        },
+        {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
           "section": ".data",
           "address": 7447008,
@@ -125002,6 +125578,24 @@
           "section": ".data",
           "address": 7447072,
           "size": 160
+        },
+        {
+          "source": "src/game/enemies/tentacle_tip/step_tables_f2.c",
+          "section": ".data",
+          "address": 7447232,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/tentacle_tip/step_tables_f2.c",
+          "section": ".data",
+          "address": 7447264,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/tentacle_tip/step_tables_f2.c",
+          "section": ".data",
+          "address": 7447296,
+          "size": 16
         },
         {
           "source": "src/game/enemies/tentacle_tip/attach_nodes.c",
@@ -125442,6 +126036,36 @@
           "size": 192
         },
         {
+          "source": "src/game/enemies/dog/step_tables_f2.c",
+          "section": ".data",
+          "address": 7456112,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/dog/step_tables_f2.c",
+          "section": ".data",
+          "address": 7456144,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/dog/step_tables_f2.c",
+          "section": ".data",
+          "address": 7456208,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/dog/step_tables_f2.c",
+          "section": ".data",
+          "address": 7456240,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/dog/step_tables_f2.c",
+          "section": ".data",
+          "address": 7456272,
+          "size": 20
+        },
+        {
           "source": "src/game/enemies/knockback_pairs.c",
           "section": ".data",
           "address": 7456296,
@@ -125466,6 +126090,24 @@
           "size": 160
         },
         {
+          "source": "src/game/enemies/type_30/step_tables_f2.c",
+          "section": ".data",
+          "address": 7457520,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/type_30/step_tables_f2.c",
+          "section": ".data",
+          "address": 7457552,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/type_30/step_tables_f2.c",
+          "section": ".data",
+          "address": 7457632,
+          "size": 32
+        },
+        {
           "source": "src/game/enemies/knockback_pairs_f2.c",
           "section": ".data",
           "address": 7457664,
@@ -125482,6 +126124,42 @@
           "section": ".data",
           "address": 7458392,
           "size": 12
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/step_tables_f2.c",
+          "section": ".data",
+          "address": 7458432,
+          "size": 44
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/step_tables_f2.c",
+          "section": ".data",
+          "address": 7458480,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/step_tables_f2.c",
+          "section": ".data",
+          "address": 7458528,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/step_tables_f2.c",
+          "section": ".data",
+          "address": 7458560,
+          "size": 40
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/step_tables_f2.c",
+          "section": ".data",
+          "address": 7458640,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/alpha_hunter/step_tables_f2.c",
+          "section": ".data",
+          "address": 7458672,
+          "size": 28
         },
         {
           "source": "src/menus/in_game/hud_param_tables_f2.c",
@@ -125590,6 +126268,42 @@
           "section": ".data",
           "address": 7460784,
           "size": 176
+        },
+        {
+          "source": "src/game/enemies/licker/step_tables_f2.c",
+          "section": ".data",
+          "address": 7460960,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/licker/step_tables_f2.c",
+          "section": ".data",
+          "address": 7460992,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/licker/step_tables_f2.c",
+          "section": ".data",
+          "address": 7461056,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/licker/step_tables_f2.c",
+          "section": ".data",
+          "address": 7461072,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/licker/step_tables_f2.c",
+          "section": ".data",
+          "address": 7461104,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/licker/step_tables_f2.c",
+          "section": ".data",
+          "address": 7461152,
+          "size": 24
         },
         {
           "source": "src/game/enemies/knockback_pairs_f2.c",
@@ -126114,6 +126828,30 @@
           "size": 192
         },
         {
+          "source": "src/game/enemies/scissortail/step_tables_f2.c",
+          "section": ".data",
+          "address": 7468640,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/scissortail/step_tables_f2.c",
+          "section": ".data",
+          "address": 7468672,
+          "size": 52
+        },
+        {
+          "source": "src/game/enemies/scissortail/step_tables_f2.c",
+          "section": ".data",
+          "address": 7468736,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/scissortail/step_tables_f2.c",
+          "section": ".data",
+          "address": 7468752,
+          "size": 24
+        },
+        {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
           "section": ".data",
           "address": 7468784,
@@ -126592,6 +127330,30 @@
           "section": ".data",
           "address": 7475760,
           "size": 16
+        },
+        {
+          "source": "src/game/enemies/g_mutant/step_tables_f2.c",
+          "section": ".data",
+          "address": 7475776,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/g_mutant/step_tables_f2.c",
+          "section": ".data",
+          "address": 7475808,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/g_mutant/step_tables_f2.c",
+          "section": ".data",
+          "address": 7475856,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/g_mutant/step_tables_f2.c",
+          "section": ".data",
+          "address": 7475888,
+          "size": 28
         },
         {
           "source": "src/menus/in_game/hud_param_tables_f2.c",
@@ -130218,6 +130980,30 @@
           "size": 168
         },
         {
+          "source": "src/game/enemies/caterpillar/step_tables_f2.c",
+          "section": ".data",
+          "address": 7587280,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/caterpillar/step_tables_f2.c",
+          "section": ".data",
+          "address": 7587328,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/caterpillar/step_tables_f2.c",
+          "section": ".data",
+          "address": 7587376,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/caterpillar/step_tables_f2.c",
+          "section": ".data",
+          "address": 7587424,
+          "size": 20
+        },
+        {
           "source": "src/game/enemies/caterpillar/move_choices_f2.c",
           "section": ".data",
           "address": 7587728,
@@ -130234,6 +131020,30 @@
           "section": ".data",
           "address": 7588048,
           "size": 64
+        },
+        {
+          "source": "src/game/enemies/queen_leech/step_tables.c",
+          "section": ".data",
+          "address": 7588176,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/queen_leech/step_tables.c",
+          "section": ".data",
+          "address": 7588208,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/queen_leech/step_tables.c",
+          "section": ".data",
+          "address": 7588240,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/queen_leech/step_tables.c",
+          "section": ".data",
+          "address": 7588256,
+          "size": 28
         },
         {
           "source": "src/menus/in_game/hud_param_tables_f2.c",
@@ -130266,16 +131076,46 @@
           "size": 64
         },
         {
+          "source": "src/game/enemies/giant_bee/step_tables_f2.c",
+          "section": ".data",
+          "address": 7588864,
+          "size": 68
+        },
+        {
+          "source": "src/game/enemies/giant_bee/step_tables_f2.c",
+          "section": ".data",
+          "address": 7588944,
+          "size": 44
+        },
+        {
+          "source": "src/game/enemies/giant_bee/step_tables_f2.c",
+          "section": ".data",
+          "address": 7589008,
+          "size": 20
+        },
+        {
           "source": "src/game/enemies/knockback_pairs_f2.c",
           "section": ".data",
           "address": 7589032,
           "size": 12
         },
         {
-          "source": "src/menus/in_game/hud_param_tables_f2.c",
+          "source": "src/game/enemies/giant_bee/surface_vectors.c",
           "section": ".data",
-          "address": 7589072,
-          "size": 16
+          "address": 7589064,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_bee/step_tables_f2.c",
+          "section": ".data",
+          "address": 7589088,
+          "size": 44
+        },
+        {
+          "source": "src/game/enemies/giant_bee/surface_vectors.c",
+          "section": ".data",
+          "address": 7589216,
+          "size": 12
         },
         {
           "source": "src/game/enemy_motion_tables_f2.c",
@@ -130386,9 +131226,57 @@
           "size": 42
         },
         {
+          "source": "src/game/enemies/giant_spider/step_tables_f2.c",
+          "section": ".data",
+          "address": 7594032,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/giant_spider/step_tables_f2.c",
+          "section": ".data",
+          "address": 7594064,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/giant_spider/step_tables_f2.c",
+          "section": ".data",
+          "address": 7594112,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/giant_spider/step_tables_f2.c",
+          "section": ".data",
+          "address": 7594144,
+          "size": 24
+        },
+        {
           "source": "src/game/enemies/knockback_pairs_f2.c",
           "section": ".data",
           "address": 7594168,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7594184,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7594200,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7594368,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7594384,
           "size": 12
         },
         {
@@ -131022,6 +131910,12 @@
           "size": 16
         },
         {
+          "source": "src/game/enemies/severed_arms/step_tables_f2.c",
+          "section": ".data",
+          "address": 7605456,
+          "size": 24
+        },
+        {
           "source": "src/game/enemies/knockback_pairs.c",
           "section": ".data",
           "address": 7605480,
@@ -131032,6 +131926,12 @@
           "section": ".data",
           "address": 7605552,
           "size": 132
+        },
+        {
+          "source": "src/game/enemies/severed_arms/step_tables_f2.c",
+          "section": ".data",
+          "address": 7605712,
+          "size": 24
         },
         {
           "source": "src/menus/in_game/game_const_tables_f2.c",
@@ -131224,6 +132124,30 @@
           "section": ".data",
           "address": 7653136,
           "size": 288
+        },
+        {
+          "source": "src/game/enemies/thanatos/step_tables_f2.c",
+          "section": ".data",
+          "address": 7653424,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/thanatos/step_tables_f2.c",
+          "section": ".data",
+          "address": 7653472,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/thanatos/step_tables_f2.c",
+          "section": ".data",
+          "address": 7653520,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/thanatos/step_tables_f2.c",
+          "section": ".data",
+          "address": 7653536,
+          "size": 24
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",

@@ -139,4 +139,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Leechman_TrackFlaggedPlayers` | Notes, one bit per player, which active players are in the state the leechman reacts to, and which one entered it last |
 | `Leechman_UpdatePulses` | Counts two repeating timers down and publishes each as a fraction of its period |
 
+### [step_tables_f1.c](step_tables_f1.c)
+
+**File 1 only.**
+
 Made by `tools/signs.py`.

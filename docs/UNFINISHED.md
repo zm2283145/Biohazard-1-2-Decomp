@@ -1,6 +1,6 @@
 # What is left to do
 
-**2,451 functions are unfinished: 748 in File 1 and 1,703 in File 2.** 568 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**2,450 functions are unfinished: 748 in File 1 and 1,702 in File 2.** 568 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -18,7 +18,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Game: enemies | [109](unfinished/file1.md#game-enemies) | [272](unfinished/file2.md#game-enemies) | 47 | 2,144 | 35% |
 | Game: game flow | [19](unfinished/file1.md#game-game-flow) | [37](unfinished/file2.md#game-game-flow) | 16 | 201 | 26% |
 | Game: items | [14](unfinished/file1.md#game-items) | [25](unfinished/file2.md#game-items) | 7 | 237 | 32% |
-| Game: not sorted yet | [118](unfinished/file1.md#game-not-sorted-yet) | [238](unfinished/file2.md#game-not-sorted-yet) | 52 | 833 | 25% |
+| Game: not sorted yet | [118](unfinished/file1.md#game-not-sorted-yet) | [237](unfinished/file2.md#game-not-sorted-yet) | 52 | 833 | 25% |
 | Game: other characters | [1](unfinished/file1.md#game-other-characters) | [18](unfinished/file2.md#game-other-characters) | 4 | 230 | 23% |
 | Game: partner ai | [8](unfinished/file1.md#game-partner-ai) | [16](unfinished/file2.md#game-partner-ai) | 22 | 289 | 43% |
 | Game: player | [104](unfinished/file1.md#game-player) | [469](unfinished/file2.md#game-player) | 70 | 1,354 | 15% |

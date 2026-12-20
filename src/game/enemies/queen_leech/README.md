@@ -102,4 +102,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `QueenLeech_StaggerStep` | Action 3, step 2 |
 | `QueenLeech_GlideToSavedSpotStep` | Action 5 |
 
+### [step_tables.c](step_tables.c)
+
 Made by `tools/signs.py`.

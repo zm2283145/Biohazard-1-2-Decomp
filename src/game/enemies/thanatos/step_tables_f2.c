@@ -1,0 +1,46 @@
+/* FILE 2 ONLY | game > enemies > thanatos > step_tables_f2.c */
+/* The first table selects an action. The following tables select a step within that action. */
+#include "thanatos_steps.h"
+
+/* Actions. */
+EnemyStep D_0074C830[12] = {
+    func_006CECE0,
+    func_006CF640,
+    func_006D0E20,
+    Thanatos_Hurt,
+    func_006D4680,
+    func_006D09B0,
+    (EnemyStep)tick_actor_follow_target,
+    func_006D2760,
+    func_006D2F00,
+    func_006D3870,
+    (EnemyStep)Thanatos_Hidden,
+    (EnemyStep)func_006D5890,
+};
+
+/* Roaming. */
+EnemyStep jtbl_0074C860[5] = {
+    func_006CF660,
+    func_006CFCC0,
+    func_006CFE00,
+    func_006CFE00,
+    func_006D01E0,
+};
+
+/* Attacks. */
+EnemyStep D_0074C890[4] = {
+    func_006D0E80,
+    func_006D0E80,
+    Thanatos_TurnAndWatchTarget,
+    func_006D0E80,
+};
+
+/* After a hit. */
+EnemyStep jtbl_00707B20[6] = {
+    Thanatos_Flinch,
+    tick_actor_6f18a0_alternate_directional,
+    tick_actor_6f18a0_alternate_directional,
+    tick_actor_6f18a0_primary_three_fixed,
+    Thanatos_StaggerAndHold,
+    Thanatos_Flinch,
+};

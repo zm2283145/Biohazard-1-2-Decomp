@@ -85,4 +85,8 @@ Drafts that do not match the game yet: `Neptune_PickStartPosition`.
 | `Neptune_FindPlayerInTriggerBox` | Looks for a player in the shark's trigger box (not in action 21 to 24); the first one found becomes its target |
 | `Neptune_ForceDepth` | Puts the shark at a fixed depth (-1280) when its floor handling is in the state Neptune_Update sets every frame |
 
+### [step_tables_f1.c](step_tables_f1.c)
+
+**File 1 only.**
+
 Made by `tools/signs.py`.
