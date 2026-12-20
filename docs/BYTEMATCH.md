@@ -174,7 +174,8 @@ counts only if the helper is placed and linked from that same object.
 For US File 1 the rebuild also defines `VERSION_F1_US`. The US network front-end record
 has 8 more bytes after offset 0x457 and 0x50 more before 0xF0A (`include/netwk_front.h`).
 The File 2 US and PAL front-end records have the same 8 extra bytes and 0x70 more before
-0xF0A. Their rebuilds define `NETFRONT_REGIONAL`. PAL File 1 rebuilds define
+0xF0A. Their rebuilds define `NETFRONT_REGIONAL`. `NETFRONT_US()` in `include/netwk_ver.h`
+applies the same gaps to the other views of that work area (the room list and rankings). PAL File 1 rebuilds define
 `VERSION_F1_PAL` the same way. Only the regional rebuild uses
 these defines, so the Japanese objects do not change.
 

@@ -4,6 +4,7 @@
    gNetFront is the whole work (NetFrontWork in netwk_front.h); this is its ranking view. */
 #include "capcom/types_4.h"
 #include "netwk_widget.h"
+#include "netwk_ver.h"
 
 /* One record of the ranking list: the player's best points and best time, each with a rank and a character. */
 typedef struct {
@@ -21,14 +22,14 @@ typedef struct {
 
 typedef struct {
     u8 unk0[0x45A];
-    s8 name[0x8D6 - 0x45A];         /* 0x45A: each record's profile name id */
+    s8 name[0x8D6 - 0x45A + NETFRONT_US(8)]; /* 0x45A: each record's profile name id */
     s8 choice;                      /* 0x8D6: the list's chosen record */
     s8 unk8D7;
     s8 total;                       /* 0x8D8: how many records */
     s8 shown;                       /* 0x8D9: how many lines are shown at once */
     u8 unk8DA[0x8E4 - 0x8DA];
     s16 scale;                      /* 0x8E4: a percentage; it moves the lines apart */
-    u8 unk8E6[0x5BF8 - 0x8E6];
+    u8 unk8E6[0x5BF8 - 0x8E6 + NETFRONT_US(BY_GAME(0x50, 0x70))];
     NetRankRow row[1];              /* 0x5BF8: one per record */
 } NetRankView;
 

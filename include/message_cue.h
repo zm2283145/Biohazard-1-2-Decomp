@@ -110,6 +110,9 @@ typedef struct {
     u8 pad54E[0x553 - 0x54E];
     s8 castsShadow;         /* 0x553 */
     u8 pad554[0xB38 - 0x554];
+#ifdef VERSION_F1_PAL
+    u8 palB38[0x18];        /* PAL File 1 moves the player's fields after 0xB1C (character.h) */
+#endif
     s8 cueState;            /* 0xB38 */
     u8 padB39[0xB3C - 0xB39];
     u32 cueKinds;           /* 0xB3C */
@@ -139,7 +142,11 @@ typedef struct {
     u8 unkB99;              /* 0xB99 */
     u8 padB9A[0xBB4 - 0xB9A];
     u16 unkBB4;             /* 0xBB4 */
+#ifdef VERSION_F1_PAL
+    u8 padBB6[0xC50 - 0xBB6 - 8]; /* and 8 bytes back after 0xBE4 */
+#else
     u8 padBB6[0xC50 - 0xBB6];
+#endif
     s16 unkC50;             /* 0xC50 */
     u8 padC52[0xC60 - 0xC52];
 } CueActor;

@@ -9,4 +9,12 @@
 #define BY_GAME(file1, file2) (file1)
 #endif
 
+/* The regional builds (VERSION_F1_US, or NETFRONT_REGIONAL for File 2 US and PAL) have 8 bytes more between
+ * 0x45C and 0x498, and 0x50 (File 1) or 0x70 (File 2) more between 0x982 and 0xFA6 (measured from the discs' code). */
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
+#define NETFRONT_US(n) (n)
+#else
+#define NETFRONT_US(n) 0
+#endif
+
 #endif
