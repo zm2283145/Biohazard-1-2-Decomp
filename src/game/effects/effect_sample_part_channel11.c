@@ -1,8 +1,9 @@
-/* FILE 1 ONLY | game > effects > effects_f1.c */
+/* BOTH GAMES | game > effects > effect_sample_part_channel11.c */
 /* Effects: releasing them, starting a spinning particle, placing one at a character and the effect that follows its
    owner in some rooms. */
 
 #include "common.h"
+#include "ver.h"
 #include "object.h"
 #include "effect.h"
 #include "game.h"
@@ -104,6 +105,7 @@ void Effect_ReleaseParts(Obj250L *p);
 void Effect_FindDefinition(Obj250L *p, void **out, u16 n);
 void Vec3_RotateAroundY(f32 *v, s32 ang);
 
+#ifdef VERSION_F1
 /* Sets up a spinning particle: random spin speeds, a delay of 5, and a random drift direction and push.
    File 1 only. */
 void Effect_InitSpinningParticle(SpinFx *e) {
@@ -170,13 +172,14 @@ void Effect_ReleaseCopyC(Obj250L *p) {
     Effect_ReleaseParts(p);
     Effect_Free(p);
 }
+#endif
 
 /* Works out a point: the actor's position, or one of its model's joints, plus the offset turned by the actor's heading,
    and raised by 3. Places nothing.
    File 1 only. */
 
 /* Samples each type-11 channel of a piece and stores one minus its value over 16, times scale.
-   File 1 only. */
+   Both games. */
 void Effect_SamplePartChannel11(PieceOwner *o, PieceState *st, f32 scale) {
     PieceSets *sets = o->sets;
     u8 *b = sets->b;
@@ -199,6 +202,7 @@ void Effect_SamplePartChannel11(PieceOwner *o, PieceState *st, f32 scale) {
     }
 }
 
+#ifdef VERSION_F1
 /* Starts effect 0x23 on an owner, unless global flag 0x40000 is set or the current room has no height for it.
    File 1 only. */
 void Effect_StartOwnerEffect(void *owner, s32 mode) {
@@ -229,3 +233,4 @@ void Effect_StartOwnerEffect(void *owner, s32 mode) {
         }
     }
 }
+#endif

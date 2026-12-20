@@ -428,13 +428,14 @@ void Char_StepShoved(DrawObjFull *o) {
     }
 }
 
-/* File 1 only. */
+/* File 2 sets move flag 0x10 too, keeps its fields 0x18 later (two fewer at 0x544) and knocks down with its own
+   routine. */
 void tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candidate(DrawObjFull *o) {
     u8 *p;
     s16 d;
     s16 idx;
 
-    o->moveFlags |= 8;
+    o->moveFlags |= VER(8, 0x18);
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -443,12 +444,12 @@ void tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candida
     case 0:
         o->act[2]++;
         o->motionKind = 0x90;
-        FIELD(o, u8, 0xD10) = 1;
+        FIELD(o, u8, VER(0xD10, 0xD14)) = 1;
         Char_SaveStart(o);
         p = Char_Get(o->hitterType, o->hitterIndex);
         if (p == NULL) {
             o->motionKind = 0;
-            FIELD(o, s16, 0x548) &= ~1;
+            FIELD(o, s16, VER(0x548, 0x544)) &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
             o->act[2] = 1;
@@ -459,11 +460,11 @@ void tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candida
         } else {
             d = func_00346C50((f32 *)((u8 *)o + 0x38), (f32 *)(p + 0x38));
             if (flAbs((f32)(s16)(d - o->unk92)) < 16384.0f) {
-                idx = FIELD(o, u8, 0xB99) * 2;
+                idx = FIELD(o, u8, VER(0xB99, 0xBB1)) * 2;
                 o->unk92 = d;
                 o->act[3] = 0;
             } else {
-                idx = FIELD(o, u8, 0xB99) * 2 + 1;
+                idx = FIELD(o, u8, VER(0xB99, 0xBB1)) * 2 + 1;
                 o->unk92 = d + 0x8000;
                 o->act[3] = 1;
             }
@@ -486,7 +487,7 @@ void tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candida
             o->unk92 += 0x4000;
             flmatRotY33((f32 *)(FIELD(o->model, u32, 0x824) + 0x40), D_00239DD8);
         }
-        Char_KnockDown(o);
+        VER(Char_KnockDown(o), func_0063C500(o, 1));
         break;
     }
 }

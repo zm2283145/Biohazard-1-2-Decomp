@@ -42,7 +42,7 @@ void PlayerFlag_Put(s32 id, s32 on, u8 player);
 void func_006D36F0(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 void func_006D3980(Thing *t);
 void func_006D3B60(Thing *t);
-void func_006D4BC0(Thing *t);
+void Thanatos_PickSpottedAction(Thing *t);
 
 extern void (*D_0074DA90[])(Thing *);
 extern void (*D_0074C878[])(Thing *);
@@ -334,12 +334,12 @@ s32 f2_func_00674260(s32 *args) {
     return 0;
 }
 
-/* Once past its first phase, an actor with unkD65 clear that finds a target goes on to func_006D4BC0; otherwise runs
+/* Once past its first phase, an actor with unkD65 clear that finds a target goes on to Thanatos_PickSpottedAction; otherwise runs
    the handler for its substate and, outside scenes 0x15 to 0x17, sets player flag 0x50.
    File 2 only. */
 void func_006D09B0(Thing *t) {
     if (t->act[2] != 0xFF && t->act[2] != 0 && t->unkD65 == 0 && Thing_PickTarget(t, 0xFA)) {
-        func_006D4BC0(t);
+        Thanatos_PickSpottedAction(t);
         return;
     }
     t->parts[33] |= 1;

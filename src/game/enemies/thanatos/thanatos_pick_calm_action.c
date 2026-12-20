@@ -154,14 +154,13 @@ void Thanatos_PickCalmAction(Thing *t) {
     }
 }
 
-#ifdef VERSION_F1
 /* As Thanatos_PickCalmAction for a three-step row: also copies the row's fourth byte into the actor and clears the
    last step.
-   File 1 only. */
+   File 2 uses its own check first, as in Thanatos_PickCalmAction. */
 void Thanatos_PickSpottedAction(Thing *t) {
     s32 i;
 
-    if (Thanatos_WaitIfNotRoomOwner(t) == 0) {
+    if (VER(Thanatos_WaitIfNotRoomOwner(t) == 0, func_006D4B20(t) != 0)) {
         D_0023BFF8 = random_number(1) & 0xF;
         for (gSharedLoopCounter = 0; (i = gSharedLoopCounter) < 3; gSharedLoopCounter++) {
             t->act[i] = D_00707BE0[D_0023BFF8][i];
@@ -177,11 +176,11 @@ void Thanatos_PickSpottedAction(Thing *t) {
 /* As Thanatos_PickSpottedAction, also timing its next move from the actor's step row; for a player in danger
    (condition 2) step 2
    becomes step 1.
-   File 1 only. */
+   File 2 uses its own check first, as in Thanatos_PickCalmAction. */
 void Thanatos_PickAttack(Thing *t) {
     s32 i;
 
-    if (Thanatos_WaitIfNotRoomOwner(t) == 0) {
+    if (VER(Thanatos_WaitIfNotRoomOwner(t) == 0, func_006D4B20(t) != 0)) {
         D_0023BFF8 = random_number(1) & 0xF;
         for (gSharedLoopCounter = 0; (i = gSharedLoopCounter) < 3; gSharedLoopCounter++) {
             t->act[i] = D_00707C20[D_0023BFF8][i];
@@ -196,4 +195,3 @@ void Thanatos_PickAttack(Thing *t) {
         }
     }
 }
-#endif

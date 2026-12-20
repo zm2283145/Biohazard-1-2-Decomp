@@ -1,7 +1,8 @@
-/* FILE 1 ONLY | game > enemies > thanatos > thanatos_get_room_floor_band_f1.c */
+/* BOTH GAMES | game > enemies > thanatos > thanatos_get_room_floor_band.c */
 /* Thanatos Tyrant (type 43). Its actions are listed at the top of thanatos_f1.c. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "object.h"
 #include "savedtarget.h"
@@ -33,9 +34,12 @@ typedef struct {
 /* Opens or enters the target door in motions 0x17, 0x12, and 3 while sliding toward saved. */
 // src: BEHAVIOUR (action 8 door open and cross)
 
-/* File 1 only. */
+/* Which floor of a two- or three-floor room a point is on, or -1. File 2 also knows scenario 4, laid out as 0x50. */
 s8 Thanatos_GetRoomFloorBand(u16 scenario, f32 *pos) {
     switch (scenario) {
+#ifdef VERSION_F2
+    case 4:
+#endif
     case 0x50:
         if (pos[1] > -10.0f && pos[1] < 10.0f) {
             return 0;
@@ -65,7 +69,8 @@ s8 Thanatos_GetRoomFloorBand(u16 scenario, f32 *pos) {
     return -1;
 }
 
-/* File 1 only. */
+/* Takes a hit: damage, the hit effect, death, and the response to the hit. File 2 also starts action 4 on a
+   response of 1. */
 s32 Thanatos_TakeHit(Thing *t) {
     ThanatosHitView *v = (ThanatosHitView *)t;
     s16 angles[3];
@@ -98,6 +103,26 @@ s32 Thanatos_TakeHit(Thing *t) {
         }
         return 1;
     }
+#ifdef VERSION_F2
+    switch (resp) {
+    case 2:
+        t->act[0] = 3;
+        t->act[1] = 3;
+        t->act[2] = 0xFF;
+        t->act[3] = 0;
+        t->unk32 = 0xFF;
+        Enemy_SwitchTargetToAttacker(t, v->targetSlot);
+        return 1;
+    case 1:
+        /* File 2 only: a hit that knocks it back starts action 4 */
+        t->act[0] = 4;
+        t->act[1] = 0;
+        t->act[2] = 0xFF;
+        t->act[3] = 0;
+        t->unk32 = 0xFF;
+        return 1;
+    }
+#else
     if (resp == 2) {
         t->act[0] = 3;
         t->act[1] = 3;
@@ -107,6 +132,7 @@ s32 Thanatos_TakeHit(Thing *t) {
         Enemy_SwitchTargetToAttacker(t, v->targetSlot);
         return 1;
     }
+#endif
     switch (v->hitStage) {
     case 0:
         Enemy_SwitchTargetToAttacker(t, v->targetSlot);
@@ -125,6 +151,8 @@ s32 Thanatos_TakeHit(Thing *t) {
     }
     return 1;
 }
+
+#ifdef VERSION_F1
 
 /* File 1 only. */
 void Thanatos_OpenAndCrossDoor(Thing *t) {
@@ -185,3 +213,4 @@ void Thanatos_OpenAndCrossDoor(Thing *t) {
     }
     func_006C3270(t, &v->saved, v->savedYaw, 0x28);
 }
+#endif

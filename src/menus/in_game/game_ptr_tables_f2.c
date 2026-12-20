@@ -964,19 +964,19 @@ u32 D_0074E570[4] = {
 
 u32 D_0074EC50[24] = {
     (u32)func_006F3080, (u32)func_006F3200, (u32)func_006F3350, (u32)func_006F34A0, (u32)func_006F3600,
-    (u32)func_006F3760, (u32)func_006F38F0, (u32)func_006F3A70, (u32)func_006F3B10, (u32)func_006F4130,
+    (u32)func_006F3760, (u32)func_006F38F0, (u32)func_006F3A70, (u32)func_006F3B10, (u32)Crow_DescendAndLand2,
     (u32)func_006F42C0, (u32)func_006F4440, (u32)func_006F45C0, (u32)func_006F4B70, (u32)func_006F4D40,
     (u32)func_006F5500, (u32)func_006F55A0, 0x00000000U, 0x00000000U, 0x00000000U, 0xC2400000U, 0x00000000U,
     0x00000000U, 0x00000000U,
 };
 
 u32 D_0074ECB0[8] = {
-    (u32)func_006F5A60, (u32)func_006F5B10, (u32)func_006F5B10, (u32)func_006F5C50, (u32)func_006F5DE0,
-    (u32)func_006F5DE0, (u32)func_006F6060, (u32)func_006F61C0,
+    (u32)func_006F5A60, (u32)func_006F5B10, (u32)func_006F5B10, (u32)func_006F5C50, (u32)Crow_DiveAndLand2,
+    (u32)Crow_DiveAndLand2, (u32)func_006F6060, (u32)func_006F61C0,
 };
 
 u32 D_0074ECD0[4] = {
-    (u32)func_006F6850, (u32)func_006F6850, (u32)func_006F6940, (u32)func_006F6B80,
+    (u32)func_006F6850, (u32)func_006F6850, (u32)Crow_WaitReleaseTakeOff2, (u32)func_006F6B80,
 };
 
 u32 D_0074EE20[20] = {

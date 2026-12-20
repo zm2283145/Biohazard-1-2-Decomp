@@ -141,7 +141,6 @@ play_target_motion_then_respond  # link: multiple definition of `play_target_mot
 play_visual37_descriptorf6  # link: multiple definition of `play_visual37_descriptorf6'; build/SLPM_656.92/game/c/src_shared_game_a_more
 play_visual_42_then_return  # link: first defined here
 Licker_CheckSavedPose  # try.py: 1 of 60 instructions differ
-Crow_CheckSavedPose  # link: multiple definition of `Crow_CheckSavedPose'; build/SLPM_656.92/game/c/src_shared_game_a_more28.
 AlphaHunter_ProbeForWall  # link: multiple definition of `AlphaHunter_ProbeForWall'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_mor
 publish_terminal_state  # link: multiple definition of `publish_terminal_state'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_mor
 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate  # try.py: 204 of 326 instructions differ (297 here)

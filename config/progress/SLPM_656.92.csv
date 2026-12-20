@@ -6388,7 +6388,7 @@ game,Effect_StepKeyedChannel,0x563d20,1164,shared,src/game/effects/effect_room_l
 game,Effect_SampleTrackPose,0x5641b0,892,draft,src/game/effects/effect_part_track_readers_f2.c,False,True,True
 game,Effect_FindDefinition,0x564530,44,shared,src/game/effects/effects.c,False,False,True
 game,Eff_SamplePieceChannels,0x564560,284,shared,src/game/effects/eff_sample_piece_channels.c,False,False,True
-game,Effect_SamplePartChannel11,0x564680,296,original,,False,False,True
+game,Effect_SamplePartChannel11,0x564680,296,shared,src/game/effects/effect_sample_part_channel11.c,False,False,True
 game,Effect_SampleTextureOffsets,0x5647b0,300,shared,src/game/effects/effect_texture_offsets_and_spinners.c,False,False,True
 game,Key_Interpolate,0x5648e0,200,shared,src/game/effects/effect_room_lights_and_followers.c,False,False,True
 game,func_00560880,0x5649b0,120,shared,src/game/items/items_3.c,False,False,True
@@ -7002,7 +7002,7 @@ game,Char_DieFromAttackC,0x5a0720,568,version,src/game/not_sorted_yet/not_sorted
 game,func_005A0960,0x5a0960,2124,original,,False,False,True
 game,func_005A11B0,0x5a11b0,884,original,,False,False,True
 game,Char_DieFromAttackD,0x5a1530,568,version,src/game/not_sorted_yet/not_sorted_yet_42_f2.c,False,False,True
-game,func_005A1770,0x5a1770,612,original,,False,False,True
+game,tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candidate,0x5a1770,612,shared,src/game/player/hurt/hurt.c,False,False,True
 game,Char_StepShoved2,0x5a19e0,640,version,src/game/player/hurt/shove_copies_f2.c,False,False,True
 game,Char_DieFromAttackE,0x5a1c60,568,version,src/game/not_sorted_yet/not_sorted_yet_42_f2.c,False,False,True
 game,func_005A1EA0,0x5a1ea0,644,original,,False,False,True
@@ -7040,7 +7040,7 @@ game,func_005A4AB0,0x5a4ab0,320,original,,False,False,True
 game,Char_StartMotion,0x5a4bf0,1020,skipped,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,True,False,True
 game,Char_StartMotionRef,0x5a4ff0,16,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
 game,func_005A5000,0x5a5000,1304,original,,False,False,True
-game,func_005A5520,0x5a5520,248,original,,False,False,True
+game,Char_BlendTwoMotions,0x5a5520,248,shared,src/game/not_sorted_yet/char_blend_two_motions.c,False,False,True
 game,advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate,0x5a5620,372,version,src/game/not_sorted_yet/not_sorted_yet_28_f2.c,False,False,True
 game,Char_OrMotionTrackEvents,0x5a57a0,64,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,compose_model_node_matrix,0x5a57e0,268,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
@@ -7241,7 +7241,7 @@ game,Crow_MoveByMotionStepF2,0x5ba1b0,244,version,src/game/not_sorted_yet/not_so
 game,Actor_BuildRotationFromTurns,0x5ba2b0,124,shared,src/game/enemies/crow/crow_idle_steps_and_helpers.c,False,False,True
 game,Crow_ApplyVelocityAndPush,0x5ba330,252,version,src/game/not_sorted_yet/not_sorted_yet_39_f2.c,False,False,True
 game,Crow_ProbeForward,0x5ba430,288,version,src/game/not_sorted_yet/not_sorted_yet_49_f2.c,False,False,True
-game,Crow_CheckSavedPose,0x5ba550,168,skipped,src/game/enemies/common/saved_pose_checks.c,True,False,True
+game,Crow_CheckSavedPose,0x5ba550,168,shared,src/game/enemies/common/saved_pose_checks.c,False,False,True
 game,Crow_EnterStepD,0x5ba600,28,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
 game,func_005BA620,0x5ba620,332,original,,False,False,True
 game,func_005BA770,0x5ba770,564,original,,False,False,True
@@ -10431,15 +10431,15 @@ game,func_006C4410,0x6d4980,192,version,src/game/scripts/scripts_f2.c,True,False
 game,Thanatos_PickCalmAction,0x6d4a40,216,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
 game,func_006D4B20,0x6d4b20,144,version,src/game/scripts/scripts_18_f2.c,False,False,True
 game,func_006D4BB0,0x6d4bb0,8,version,src/game/scripts/scripts_f2.c,False,False,True
-game,func_006D4BC0,0x6d4bc0,240,original,,False,False,True
-game,func_006D4CB0,0x6d4cb0,284,original,,False,False,True
-game,func_006D4DD0,0x6d4dd0,440,original,,False,False,True
+game,Thanatos_PickSpottedAction,0x6d4bc0,240,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
+game,Thanatos_PickAttack,0x6d4cb0,284,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
+game,Thanatos_GetRoomFloorBand,0x6d4dd0,440,shared,src/game/enemies/thanatos/thanatos_get_room_floor_band.c,False,False,True
 game,func_006D4F90,0x6d4f90,180,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,func_006D5050,0x6d5050,56,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,func_006C4B00,0x6d5090,160,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
-game,func_006D5130,0x6d5130,548,original,,False,False,True
+game,Thanatos_TakeHit,0x6d5130,548,shared,src/game/enemies/thanatos/thanatos_get_room_floor_band.c,False,False,True
 game,func_006C4DA0,0x6d5360,16,version,src/game/scripts/scripts_f2.c,False,False,True
-game,func_006D5370,0x6d5370,316,original,,False,False,True
+game,Thanatos_CountTargetApartFrames,0x6d5370,316,shared,src/game/enemies/thanatos/thanatos_count_apart_frames.c,False,False,True
 game,func_006D54B0,0x6d54b0,656,original,,False,False,True
 game,func_006D5740,0x6d5740,152,version,src/game/scripts/scripts_12_f2.c,False,False,True
 game,func_006D57E0,0x6d57e0,120,version,src/game/scripts/scripts_11_f2.c,False,False,True
@@ -10796,7 +10796,7 @@ game,func_006F3760,0x6f3760,396,version,src/game/player/player_21_f2.c,False,Fal
 game,func_006F38F0,0x6f38f0,380,version,src/game/player/player_37_f2.c,False,False,True
 game,func_006F3A70,0x6f3a70,160,version,src/game/player/player_28_f2.c,False,False,True
 game,func_006F3B10,0x6f3b10,1564,original,,False,False,True
-game,func_006F4130,0x6f4130,400,original,,False,False,True
+game,Crow_DescendAndLand2,0x6f4130,400,version,src/game/enemies/crow/crow_second_copies_f2.c,False,False,True
 game,func_006F42C0,0x6f42c0,380,version,src/game/player/player_37_f2.c,False,False,True
 game,func_006F4440,0x6f4440,376,version,src/game/player/player_21_f2.c,False,False,True
 game,func_006F45C0,0x6f45c0,1456,original,,False,False,True
@@ -10818,7 +10818,7 @@ game,func_006F5A10,0x6f5a10,72,version,src/game/player/player_32_f2.c,False,Fals
 game,func_006F5A60,0x6f5a60,164,version,src/game/player/player_28_f2.c,False,False,True
 game,func_006F5B10,0x6f5b10,320,version,src/game/player/player_9_f2.c,False,False,True
 game,func_006F5C50,0x6f5c50,400,version,src/game/player/player_43_f2.c,False,False,True
-game,func_006F5DE0,0x6f5de0,640,original,,False,False,True
+game,Crow_DiveAndLand2,0x6f5de0,640,version,src/game/enemies/crow/crow_second_copies_f2.c,False,False,True
 game,func_006F6060,0x6f6060,352,version,src/game/player/player_34_f2.c,False,False,True
 game,func_006F61C0,0x6f61c0,760,original,,False,False,True
 game,func_006F64C0,0x6f64c0,72,version,src/game/player/player_32_f2.c,False,False,True
@@ -10827,7 +10827,7 @@ game,func_006F6550,0x6f6550,160,version,src/game/player/player_37_f2.c,False,Fal
 game,func_006F65F0,0x6f65f0,564,original,,False,False,True
 game,func_006F6830,0x6f6830,32,version,src/game/player/player_32_f2.c,False,False,True
 game,func_006F6850,0x6f6850,228,version,src/game/player/player_37_f2.c,False,False,True
-game,func_006F6940,0x6f6940,564,original,,False,False,True
+game,Crow_WaitReleaseTakeOff2,0x6f6940,564,version,src/game/enemies/crow/crow_second_copies_f2.c,False,False,True
 game,func_006F6B80,0x6f6b80,84,version,src/game/player/player_32_f2.c,False,False,True
 game,func_006F6BE0,0x6f6be0,28,version,src/game/player/player_30_f2.c,False,False,True
 game,func_006F6C00,0x6f6c00,216,version,src/game/player/player_28_f2.c,False,False,True

@@ -64,10 +64,10 @@ void func_003404F0(f32 *out, f32 *a, f32 *b);
 #ifdef VERSION_F2
 /* File 2's Thanatos has its own versions of these three. */
 s32 func_006D0950(Thing *t);
-void func_006D4CB0(Thing *t);
+void Thanatos_PickAttack(Thing *t);
 s16 func_00613E30(Thing *t, void *pos, s32 a, u16 view, s32 b);
 #define Thanatos_IsRouteSetToDoor func_006D0950
-#define Thanatos_PickAttack func_006D4CB0
+#define Thanatos_PickAttack Thanatos_PickAttack
 #define periodically_recompute_target_heading_and_return_limited_turn_step_candidate func_00613E30
 #endif
 

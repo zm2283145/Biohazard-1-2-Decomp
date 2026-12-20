@@ -988,3 +988,6 @@ D_0071AF40 = 0x0071AF40; // type:s8 size:0x11
 D_0071AF58 = 0x0071AF58; // type:s8 size:0xB
 Char_StepShoved2 = 0x005A19E0; // type:func guess
 Char_StepShoved3 = 0x005A2130; // type:func guess
+Crow_DescendAndLand2 = 0x006F4130; // type:func guess
+Crow_DiveAndLand2 = 0x006F5DE0; // type:func guess
+Crow_WaitReleaseTakeOff2 = 0x006F6940; // type:func guess

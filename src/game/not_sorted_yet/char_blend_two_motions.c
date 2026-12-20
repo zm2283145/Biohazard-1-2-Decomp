@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > not sorted yet > char_blend_two_motions_f1.c */
+/* BOTH GAMES | game > not sorted yet > char_blend_two_motions.c */
 /* Not sorted yet. */
 
 #include "common.h"
@@ -34,14 +34,22 @@ Obj250L *Effect_Spawn(void *m, f32 *ofs, s32 a, s32 id, s32 variant, s32 flags, 
 
 void Char_ApplyMotionRef(DrawObjFull *o, void *ref, f32 a, f32 b);
 
+#ifdef VERSION_F2
+void func_005A5000(DrawObjFull *o, void *ref, s32 a, f32 b, f32 c);
+#endif
+
 /* Applies motion ref1 on the primary channel, unpacks ref2 across the secondary channels, and blends both by w.
-   File 1 only. */
+   File 2 applies ref1 with its own routine, passing 0xFF as well. */
 void Char_BlendTwoMotions(DrawObjFull *o, void *ref1, void *ref2, f32 w) {
     MotInfoCopy info;
     void *set;
     f32 inv;
 
+#ifdef VERSION_F2
+    func_005A5000(o, ref1, 0xFF, 0.0f, 0.0f);   /* File 2's version takes one more argument */
+#else
     Char_ApplyMotionRef(o, ref1, 0.0f, 0.0f);
+#endif
     o->unk4E4[0] = 0;
     o->unk4E4[1] = 0;
     o->unk4E4[2] = 0;
@@ -58,6 +66,7 @@ void Char_BlendTwoMotions(DrawObjFull *o, void *ref1, void *ref2, f32 w) {
     }
 }
 
+#ifdef VERSION_F1
 /* Counts down a signed byte timer on enemy o and spawns blood-drip effect 0x69 on one of its bones when negative.
    File 1 only. */
 void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Thing *o, u8 *counter) {
@@ -104,3 +113,4 @@ void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Thing *o, u
         (*cnt)--;
     }
 }
+#endif
