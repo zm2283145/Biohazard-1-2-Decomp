@@ -40,6 +40,14 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `run_named_configuration_confirmation_and_name_edit_candidate` | Asks to confirm a configuration (yes or back), then opens its name editor when it can be renamed |
 | `run_default_configuration_name_and_confirmation_candidate` | Names a new configuration from scratch: name it, choose to keep or retype it, and on cancel ask what to do with the ones already saved |
 
+### [connection_text_f1.c](connection_text_f1.c)
+
+**File 1 only.**
+
+### [connection_text_f2.c](connection_text_f2.c)
+
+**File 2 only.**
+
 ### [countdown_and_sprites.c](countdown_and_sprites.c)
 
 | Function | What it does |

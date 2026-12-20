@@ -1,5 +1,5 @@
 {
-  "inputs": "c66fb00b257e1b141615bb3f4312a5ed6e39c76f95695d4d2c581148b095f9c1",
+  "inputs": "3ffe6c3207f5c842d52df33fb18b728f6a0645f4aa5ec570b90c2b63cca945bf",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,7 +12,7 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "6d2c1763d31c17d7c78e3765f833c172defc04ac3415d6ff8a02839c2825fc43",
+    "report": "d2c2a6e9b1b1d3e12d125a7bdf95155f36f582b8ab70d74343bb2365028c6cb2",
     "audit": "b886db2528c96f40cba4672c7d8b38e48e4a60f4f793206d2e8fe6fb0b45be0a",
     "tables": {
       "main": [
@@ -63360,6 +63360,12 @@
           "size": 31
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6248160,
+          "size": 23
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
           "section": ".rodata",
           "address": 6248192,
@@ -63390,6 +63396,12 @@
           "size": 15
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6248336,
+          "size": 23
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
           "section": ".rodata",
           "address": 6248368,
@@ -63406,6 +63418,12 @@
           "section": ".rodata",
           "address": 6248432,
           "size": 17
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6248464,
+          "size": 27
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
@@ -63486,6 +63504,12 @@
           "size": 49
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6249120,
+          "size": 21
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
           "section": ".rodata",
           "address": 6249144,
@@ -63510,6 +63534,18 @@
           "size": 33
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6249264,
+          "size": 53
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6249328,
+          "size": 57
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
           "section": ".rodata",
           "address": 6249392,
@@ -63520,6 +63556,24 @@
           "section": ".rodata",
           "address": 6249408,
           "size": 11
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6249424,
+          "size": 29
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6249456,
+          "size": 19
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6249488,
+          "size": 27
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
@@ -63550,6 +63604,12 @@
           "section": ".rodata",
           "address": 6249696,
           "size": 51
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6249760,
+          "size": 33
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
@@ -63726,6 +63786,12 @@
           "size": 27
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6250912,
+          "size": 13
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
           "section": ".rodata",
           "address": 6250928,
@@ -63748,6 +63814,12 @@
           "section": ".rodata",
           "address": 6251088,
           "size": 21
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6251120,
+          "size": 31
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
@@ -63850,6 +63922,12 @@
           "section": ".rodata",
           "address": 6251776,
           "size": 29
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6251808,
+          "size": 13
         },
         {
           "source": "src/online/lobby/menus/lobby_const_tables_f1.c",
@@ -63978,6 +64056,24 @@
           "size": 45
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6252688,
+          "size": 43
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6252736,
+          "size": 49
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6252800,
+          "size": 37
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
           "section": ".rodata",
           "address": 6252848,
@@ -63988,6 +64084,48 @@
           "section": ".rodata",
           "address": 6252896,
           "size": 37
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6252944,
+          "size": 29
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6252976,
+          "size": 27
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6253008,
+          "size": 25
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6253040,
+          "size": 21
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6253072,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6253104,
+          "size": 23
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6253136,
+          "size": 33
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
@@ -64120,6 +64258,12 @@
           "section": ".rodata",
           "address": 6254016,
           "size": 15
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6254032,
+          "size": 25
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
@@ -64332,6 +64476,12 @@
           "size": 49
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6255600,
+          "size": 47
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
           "section": ".rodata",
           "address": 6255648,
@@ -64360,6 +64510,18 @@
           "section": ".rodata",
           "address": 6255792,
           "size": 23
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6255824,
+          "size": 27
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6255856,
+          "size": 59
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
@@ -64440,6 +64602,12 @@
           "size": 39
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6256448,
+          "size": 39
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
           "section": ".rodata",
           "address": 6256496,
@@ -64482,6 +64650,12 @@
           "size": 35
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6256760,
+          "size": 15
+        },
+        {
           "source": "src/online/lobby/menus/lobby_const_tables_f1.c",
           "section": ".data",
           "address": 6256784,
@@ -64500,6 +64674,12 @@
           "size": 24
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6256872,
+          "size": 9
+        },
+        {
           "source": "src/online/lobby/menus/lobby_const_tables_f1.c",
           "section": ".data",
           "address": 6256896,
@@ -64510,6 +64690,36 @@
           "section": ".data",
           "address": 6256928,
           "size": 24
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".sdata",
+          "address": 6256952,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".sdata",
+          "address": 6256960,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".sdata",
+          "address": 6256968,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6256976,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6256992,
+          "size": 11
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f1.c",
@@ -69533,6 +69743,12 @@
           "size": 3
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6265424,
+          "size": 12
+        },
+        {
           "source": "src/online/lobby/network_settings/isp_label_tables_f1.c",
           "section": ".rodata",
           "address": 6265440,
@@ -70776,6 +70992,12 @@
           "size": 33
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6273008,
+          "size": 29
+        },
+        {
           "source": "src/online/lobby/network_settings/settings_line_tables_f1.c",
           "section": ".rodata",
           "address": 6273040,
@@ -71322,6 +71544,30 @@
           "size": 27
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6276304,
+          "size": 21
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6276336,
+          "size": 27
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6276368,
+          "size": 21
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6276400,
+          "size": 27
+        },
+        {
           "source": "src/online/lobby/network_settings/settings_line_tables_f1.c",
           "section": ".rodata",
           "address": 6276432,
@@ -71350,6 +71596,12 @@
           "section": ".rodata",
           "address": 6276576,
           "size": 31
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6276608,
+          "size": 11
         },
         {
           "source": "src/online/lobby/network_settings/settings_line_tables_f1.c",
@@ -71410,6 +71662,12 @@
           "section": ".rodata",
           "address": 6277056,
           "size": 21
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6277088,
+          "size": 44
         },
         {
           "source": "src/online/lobby/network_settings/settings_line_tables_f1.c",
@@ -71694,6 +71952,12 @@
           "size": 37
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6279056,
+          "size": 21
+        },
+        {
           "source": "src/online/lobby/network_settings/settings_line_tables_f1.c",
           "section": ".rodata",
           "address": 6279088,
@@ -71826,6 +72090,12 @@
           "size": 21
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6280000,
+          "size": 51
+        },
+        {
           "source": "src/online/lobby/network_settings/settings_line_tables_f1.c",
           "section": ".rodata",
           "address": 6280064,
@@ -71904,6 +72174,12 @@
           "size": 45
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6280736,
+          "size": 55
+        },
+        {
           "source": "src/online/lobby/network_settings/settings_line_tables_f1.c",
           "section": ".rodata",
           "address": 6280800,
@@ -71928,6 +72204,24 @@
           "size": 27
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6280960,
+          "size": 29
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6280992,
+          "size": 31
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6281024,
+          "size": 35
+        },
+        {
           "source": "src/online/lobby/network_settings/settings_line_tables_f1.c",
           "section": ".rodata",
           "address": 6281072,
@@ -71938,6 +72232,12 @@
           "section": ".rodata",
           "address": 6281120,
           "size": 42
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6281168,
+          "size": 34
         },
         {
           "source": "src/online/lobby/network_settings/settings_line_tables_f1.c",
@@ -71992,6 +72292,18 @@
           "section": ".rodata",
           "address": 6281568,
           "size": 37
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6281616,
+          "size": 53
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6281680,
+          "size": 31
         },
         {
           "source": "src/online/lobby/network_settings/settings_line_tables_f1.c",
@@ -72093,6 +72405,18 @@
           "name": "yn_message_font",
           "address": 6282448,
           "size": 100
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".data",
+          "address": 6282552,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f1.c",
+          "section": ".sdata",
+          "address": 6282568,
+          "size": 6
         },
         {
           "source": "src/online/lobby/menus/lobby_param_tables_f1.c",
@@ -81421,7 +81745,7 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "27458253d7616afd52fde46252f68d84cd1b95d120d215fb9b717be51ec4b1a3",
+    "report": "8137f19d32cda5b9a76de40317db552c060e2db38138fa8134e07834682771e9",
     "audit": "91800050dc229a537402f7977fee55fbce7909cfddbce7aea5fa37a02e5830d2",
     "tables": {
       "main": [
@@ -155444,6 +155768,12 @@
           "size": 47
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6243744,
+          "size": 23
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
           "section": ".rodata",
           "address": 6243776,
@@ -155468,6 +155798,12 @@
           "size": 36
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6243920,
+          "size": 23
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
           "section": ".rodata",
           "address": 6243952,
@@ -155478,6 +155814,12 @@
           "section": ".rodata",
           "address": 6244000,
           "size": 29
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6244032,
+          "size": 27
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
@@ -155558,6 +155900,12 @@
           "size": 49
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6244688,
+          "size": 21
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
           "section": ".rodata",
           "address": 6244712,
@@ -155582,6 +155930,18 @@
           "size": 33
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6244832,
+          "size": 53
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6244896,
+          "size": 57
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
           "section": ".rodata",
           "address": 6244960,
@@ -155592,6 +155952,24 @@
           "section": ".rodata",
           "address": 6244976,
           "size": 11
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6244992,
+          "size": 29
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6245024,
+          "size": 19
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6245056,
+          "size": 27
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
@@ -155622,6 +156000,12 @@
           "section": ".rodata",
           "address": 6245264,
           "size": 51
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6245328,
+          "size": 33
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
@@ -155798,6 +156182,12 @@
           "size": 27
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6246480,
+          "size": 13
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
           "section": ".rodata",
           "address": 6246496,
@@ -155820,6 +156210,12 @@
           "section": ".rodata",
           "address": 6246656,
           "size": 21
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6246688,
+          "size": 31
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
@@ -155922,6 +156318,12 @@
           "section": ".rodata",
           "address": 6247344,
           "size": 29
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6247376,
+          "size": 13
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f2.c",
@@ -156038,6 +156440,24 @@
           "size": 45
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6248224,
+          "size": 43
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6248272,
+          "size": 49
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6248336,
+          "size": 37
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
           "section": ".rodata",
           "address": 6248384,
@@ -156048,6 +156468,48 @@
           "section": ".rodata",
           "address": 6248432,
           "size": 37
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6248480,
+          "size": 29
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6248512,
+          "size": 27
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6248544,
+          "size": 25
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6248576,
+          "size": 21
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6248608,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6248640,
+          "size": 23
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6248672,
+          "size": 33
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
@@ -156180,6 +156642,12 @@
           "section": ".rodata",
           "address": 6249520,
           "size": 31
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6249552,
+          "size": 25
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
@@ -156338,6 +156806,12 @@
           "size": 47
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6250672,
+          "size": 47
+        },
+        {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
           "section": ".rodata",
           "address": 6250720,
@@ -156360,6 +156834,18 @@
           "section": ".rodata",
           "address": 6250816,
           "size": 23
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6250848,
+          "size": 27
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6250880,
+          "size": 59
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
@@ -156476,6 +156962,12 @@
           "size": 24
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6251656,
+          "size": 15
+        },
+        {
           "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
           "section": ".data",
           "address": 6251680,
@@ -156494,6 +156986,12 @@
           "size": 24
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6251768,
+          "size": 9
+        },
+        {
           "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
           "section": ".data",
           "address": 6251792,
@@ -156510,6 +157008,36 @@
           "section": ".data",
           "address": 6251856,
           "size": 24
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".sdata",
+          "address": 6251880,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".sdata",
+          "address": 6251888,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".sdata",
+          "address": 6251896,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6251904,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6251920,
+          "size": 11
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f2.c",
@@ -161551,6 +162079,12 @@
           "size": 3
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6260160,
+          "size": 12
+        },
+        {
           "source": "src/online/lobby/network_settings/isp_label_tables_f2.c",
           "section": ".rodata",
           "address": 6260176,
@@ -162694,6 +163228,12 @@
           "size": 33
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6267184,
+          "size": 29
+        },
+        {
           "source": "src/online/lobby/network_settings/settings_line_tables_f2.c",
           "section": ".rodata",
           "address": 6267216,
@@ -163228,6 +163768,30 @@
           "size": 27
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6270432,
+          "size": 21
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6270464,
+          "size": 27
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6270496,
+          "size": 21
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6270528,
+          "size": 27
+        },
+        {
           "source": "src/online/lobby/network_settings/settings_line_tables_f2.c",
           "section": ".rodata",
           "address": 6270560,
@@ -163256,6 +163820,12 @@
           "section": ".rodata",
           "address": 6270704,
           "size": 31
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6270736,
+          "size": 11
         },
         {
           "source": "src/online/lobby/network_settings/settings_line_tables_f2.c",
@@ -163328,6 +163898,12 @@
           "section": ".rodata",
           "address": 6271264,
           "size": 21
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6271296,
+          "size": 44
         },
         {
           "source": "src/online/lobby/network_settings/settings_line_tables_f2.c",
@@ -163606,6 +164182,12 @@
           "size": 37
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6273232,
+          "size": 21
+        },
+        {
           "source": "src/online/lobby/network_settings/settings_line_tables_f2.c",
           "section": ".rodata",
           "address": 6273264,
@@ -163726,6 +164308,12 @@
           "size": 21
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6274128,
+          "size": 51
+        },
+        {
           "source": "src/online/lobby/network_settings/settings_line_tables_f2.c",
           "section": ".rodata",
           "address": 6274192,
@@ -163792,6 +164380,12 @@
           "size": 45
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6274784,
+          "size": 55
+        },
+        {
           "source": "src/online/lobby/network_settings/settings_line_tables_f2.c",
           "section": ".rodata",
           "address": 6274848,
@@ -163816,6 +164410,24 @@
           "size": 27
         },
         {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6275008,
+          "size": 29
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6275040,
+          "size": 31
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6275072,
+          "size": 35
+        },
+        {
           "source": "src/online/lobby/network_settings/settings_line_tables_f2.c",
           "section": ".rodata",
           "address": 6275120,
@@ -163826,6 +164438,12 @@
           "section": ".rodata",
           "address": 6275168,
           "size": 42
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6275216,
+          "size": 34
         },
         {
           "source": "src/online/lobby/network_settings/settings_line_tables_f2.c",
@@ -163880,6 +164498,18 @@
           "section": ".rodata",
           "address": 6275616,
           "size": 37
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6275664,
+          "size": 53
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6275728,
+          "size": 31
         },
         {
           "source": "src/online/lobby/network_settings/settings_line_tables_f2.c",
@@ -163981,6 +164611,18 @@
           "name": "yn_message_font",
           "address": 6276496,
           "size": 100
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".data",
+          "address": 6276600,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/menus/connection_text_f2.c",
+          "section": ".sdata",
+          "address": 6276616,
+          "size": 6
         },
         {
           "source": "src/online/lobby/menus/lobby_const_tables_f2.c",

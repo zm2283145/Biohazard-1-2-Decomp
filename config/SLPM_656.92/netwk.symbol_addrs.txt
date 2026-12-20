@@ -453,3 +453,8 @@ Dialog_NoStep = 0x00567B00; // type:func guess
 // src: TWIN File 1's Dialog_EmptyStep: the same empty body, at the same place in the dialog run table (gDialogRunSteps entry 2, read from the linked ELF)
 Dialog_EmptyStep = 0x0056D830; // type:func guess
 rmtbl = 0x005E57A0;
+
+// src: MAIN 0x24AA94 and 0x24AA9C point to the settings label and the AOL edit warning.
+// The names D_005FAF10 and D_005FB140 already refer to File 1's shared zlib and PNG data.
+gSettingsDetailsText = 0x005FAF10; // type:u8 size:0xB
+gAolReadOnlyText = 0x005FB140; // type:u8 size:0x2C
