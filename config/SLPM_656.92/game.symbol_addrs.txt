@@ -108,23 +108,10 @@ func_007046E0 = 0x007046E0; // type:func
 func_00705080 = 0x00705080; // type:func
 func_00713EE0 = 0x00713EE0; // type:func
 f2_func_00656CA0 = 0x00656CA0; // type:func
-f2_func_00665A40 = 0x00665A40; // type:func
-f2_func_00666FB0 = 0x00666FB0; // type:func
-f2_func_00667370 = 0x00667370; // type:func
-f2_func_00668200 = 0x00668200; // type:func
-f2_func_006693C0 = 0x006693C0; // type:func
-f2_func_00669530 = 0x00669530; // type:func
-f2_func_0066BF20 = 0x0066BF20; // type:func
-f2_func_0066C2C0 = 0x0066C2C0; // type:func
-f2_func_0066D3C0 = 0x0066D3C0; // type:func
-f2_func_0068C860 = 0x0068C860; // type:func
-f2_func_0068D260 = 0x0068D260; // type:func
-f2_func_0069DEA0 = 0x0069DEA0; // type:func
 // src: BEHAVIOUR plays motion 0x10 and from frame 18 sinks to the floor, or waits and plays motion 0xE when there is no floor
 GiantBee_SinkToFloor = 0x006A8750; // type:func
 // src: BEHAVIOUR chooses move or one of two attacks once the target is in reach
 GiantBee_PickAttackOrMove = 0x006A9F50; // type:func
-f2_func_006BB420 = 0x006BB420; // type:func
 func_006783F0 = 0x006783F0; // type:func
 func_00679180 = 0x00679180; // type:func
 func_00683880 = 0x00683880; // type:func

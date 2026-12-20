@@ -3493,7 +3493,8 @@ address,size,name,source
 0x7039a0,276,GMutant_WalkStepFlagSpeed,src/game/enemies/g_mutant/g_mutant.c
 0x703ac0,260,GMutant_MoveStep5,src/game/enemies/g_mutant/g_mutant_f2.c
 0x703bd0,364,GMutant_GetStaggerBlendFrames,src/game/enemies/g_mutant/g_mutant.c
-0x703d40,256,,
+0x703d40,32,,
+0x703d60,212,GMutant_PlayMotion7Step,src/game/enemies/g_mutant/g_mutant.c
 0x703e40,236,GMutant_AttackStrike,src/game/enemies/g_mutant/g_mutant_f2.c
 0x703f30,156,GMutant_PlayMotion6Step,src/game/enemies/g_mutant/g_mutant.c
 0x703fd0,96,,
@@ -3541,12 +3542,12 @@ address,size,name,source
 0x707a00,144,,
 0x707a90,64,Script_SkipInstructions,src/game/scripts/scripts_4.c
 0x707ad0,80,Script_IsIfInstruction,src/game/scripts/scripts_4.c
-0x707b20,512,,
+0x707b20,508,Script_SkipFalseIf,src/game/scripts/scripts_4.c
 0x707d20,416,Script_SkipElse,src/game/scripts/scripts_4.c
 0x707ec0,16,,
 0x707ed0,84,Scr_LoopStart,src/game/scripts/scripts.c
 0x707f30,64,,
-0x707f70,96,,
+0x707f70,88,Scr_Skip,src/game/scripts/scripts.c
 0x707fd0,40,Scr_Sleep,src/game/scripts/scripts.c
 0x708000,152,func_0066C340,src/game/scripts/scripts_12_f2.c
 0x7080a0,112,,
@@ -4183,7 +4184,7 @@ address,size,name,source
 0x728a00,1392,,
 0x728f70,144,,
 0x729000,896,,
-0x729380,416,,
+0x729380,408,publish_scene_primary_color_adjustment,src/game/rooms/lights/lights.c
 0x729520,536,publish_scene_secondary_color_adjusted,src/game/rooms/lights/lights.c
 0x729740,336,,
 0x729890,256,,

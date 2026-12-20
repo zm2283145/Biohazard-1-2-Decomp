@@ -271,10 +271,9 @@ s32 Scr_LoopBack(u32 *args) {
     return 1;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Scr_Skip: room script command skip.
    Op 0x03: goes forward args[0] instructions
-   File 1 only. */
+   Both games. */
 s32 Scr_Skip(u32 *args) {
     gScript.pc[CUR] = Script_SkipInstructions(gScript.pc[CUR], args[0]);
     return 1;

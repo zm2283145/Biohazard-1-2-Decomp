@@ -46,8 +46,6 @@ RoomObj_MakeThing  # try.py: 53 of 61 instructions differ (57 here)
 Scr_IfDifficulty  # bytes: links, but differs
 Scr_IfKindInGame  # link: multiple definition of `Scr_IfKindInGame'; build/SLPM_656.92/game/c/src_shared_game_scriptops.c.o:(.
 Scr_IfOurKind  # link: multiple definition of `Scr_IfOurKind'; build/SLPM_656.92/game/c/src_shared_game_scriptops.c.o:(.tex
-Scr_Skip  # try.py: 18 of 4 instructions differ (22 here)
-Script_SkipFalseIf  # try.py: 79 of 48 instructions differ (127 here)
 Script_Update  # try.py: 31 of 34 instructions differ (29 here)
 Talk_Update  # try.py: 180 of 203 instructions differ (140 here)
 Enemy_FindAttacker  # try.py: 154 of 160 instructions differ (170 here)
@@ -101,7 +99,6 @@ Licker_WalkOntoCeilingStep  # link: uses a discarded function
 Npc_FindWantedTarget  # try.py: 147 of 258 instructions differ (247 here)
 func_00651040  # try.py: 4 of 39 instructions differ
 func_00651660  # try.py: 16 of 50 instructions differ (46 here)
-GMutant_PlayMotion7Step  # try.py: 16 of 36 instructions differ (52 here)
 GMutant_SetMotion  # try.py: 52 of 52 instructions differ (51 here)
 GMutant_RunHitEffect  # try.py: 22 of 15 instructions differ (24 here)
 Zombie_SetMotionBlend  # try.py: 259 of 264 instructions differ (261 here)
@@ -148,7 +145,6 @@ play_visual_42_then_return  # link: first defined here
 Licker_CheckSavedPose  # try.py: 1 of 60 instructions differ
 Crow_CheckSavedPose  # link: multiple definition of `Crow_CheckSavedPose'; build/SLPM_656.92/game/c/src_shared_game_a_more28.
 AlphaHunter_ProbeForWall  # link: multiple definition of `AlphaHunter_ProbeForWall'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_mor
-publish_scene_primary_color_adjustment  # try.py: 58 of 44 instructions differ (102 here)
 publish_terminal_state  # link: multiple definition of `publish_terminal_state'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_mor
 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate  # try.py: 204 of 326 instructions differ (297 here)
 GiantSpider_RollTurnSide  # link: multiple definition of `GiantSpider_RollTurnSide'; build/SLPM_656.92/game/c/src_shared_game_b_run8

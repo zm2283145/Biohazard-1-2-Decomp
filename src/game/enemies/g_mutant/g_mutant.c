@@ -245,9 +245,8 @@ void GMutant_Attack(Thing *t) {
     jtbl_006E0520[t->act[1]](t);
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Plays motion 7, then picks the next step of its pattern when the animation ends.
-   File 1 only. */
+   Both games. */
 void GMutant_PlayMotion7Step(Thing *t) {
     switch (t->act[2]) {
     case 0xFF:

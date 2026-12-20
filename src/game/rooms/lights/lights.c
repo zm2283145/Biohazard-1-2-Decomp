@@ -278,10 +278,9 @@ void publish_primary_scene_light_directions(void) {
 
 /* Mode 1: ambient and the first light as it is. */
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Sends the scene's primary colour, clamped with its offsets, to the render state, and its second colour when
    enabled.
-   File 1 only. */
+   Both games. */
 void publish_scene_primary_color_adjustment(void) {
     s16 r;
     s16 g;

@@ -8357,7 +8357,7 @@ game,Player_UpdateDyingInfection,0x636d50,200,shared,src/game/player/player.c,Fa
 game,classify_substate_eighty_bcd_modes_into_one_two_three_candidate,0x636e20,96,shared,src/game/player/player_2.c,False,False,True
 game,test_actor_inactive_flagged_or_selected_action_one_response_states_candidate,0x636e80,224,shared,src/game/player/player_10.c,False,False,True
 game,test_actor_category_two_substate_forty_one_candidate,0x636f60,44,shared,src/game/player/player.c,False,False,True
-game,func_00636F90,0x636f90,436,original,,False,False,True
+game,Char_GuardBlockFrontHit,0x636f90,436,original,,False,False,True
 game,classify_selected_actor_stat_percent,0x637150,116,shared,src/game/player/player_6.c,False,False,True
 game,actor_gauge_threshold_adapter_for_zero_fifty_eighty_ninety_percent_candidate,0x6371d0,104,shared,src/game/player/player_2.c,False,False,True
 game,start_action_one_for_request,0x637240,424,shared,src/game/player/player_3.c,False,False,True

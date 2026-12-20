@@ -280,9 +280,8 @@ s32 Script_IsIfInstruction(u32 insn) {
     return 0;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* A false if: skips to the matching else (0xE4, run what follows) or endif (0xE5).
-   File 1 only. */
+   Both games. */
 void Script_SkipFalseIf(void) {
     s32 depth;
     u32 insn;
