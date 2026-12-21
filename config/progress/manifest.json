@@ -1,5 +1,5 @@
 {
-  "inputs": "4dbe0e3c03c9534b405f10b27b97ed53aaedbbd32a72bbd600c7df1b06dd6d6f",
+  "inputs": "7d676f6a541c249f4456753000a214760fdfa214b03023e446b3fa9c9acedf58",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "d0f479e63ffc8a34a43938c0a3e4e4facebbe40474ec8281c760ab75d2ec8f46",
-    "audit": "5709f8b78c10a244a4020029778a1ccf0235c6121cb49272d48d6e8b8a7d1a30",
+    "report": "e3e47dd4537c5a42ca90d19385de112764bfecef78d01df2b95417725803c482",
+    "audit": "e461abf0a6f5ff60270f1724d4288fec2a87809a6ad07239097f408d307fd0bc",
     "tables": {
       "main": [
         {
@@ -81713,8 +81713,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "f1fc39062a1c0da7103b8474d100a982c912d18c7496b36946cb19282ecc305e",
-    "audit": "288280830a51323116d51f4aafea68f85bf764b5674a0e56e82c655695da4b99",
+    "report": "e57ac9266af68f756ed54197c5433c3db7e8a51f761682a9e6dfd879fe423239",
+    "audit": "53bce3b0a34c6729db8b718fb3e035aae3de281163a04729fd0282660e2a78e4",
     "tables": {
       "main": [
         {
@@ -138655,10 +138655,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "GammaHunter_LeapStep",
           "address": 7673408,
-          "size": 32
+          "size": 24
         },
         {
           "name": "GammaHunter_CheckSavedPose",
@@ -139371,10 +139370,9 @@
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Licker_ChangeSurfaceStep",
           "address": 7678496,
-          "size": 32
+          "size": 28
         },
         {
           "name": "Licker_PickIdleStep",

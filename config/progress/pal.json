@@ -1,5 +1,5 @@
 {
-  "inputs": "4dbe0e3c03c9534b405f10b27b97ed53aaedbbd32a72bbd600c7df1b06dd6d6f",
+  "inputs": "7d676f6a541c249f4456753000a214760fdfa214b03023e446b3fa9c9acedf58",
   "tools": {
     "us_gameplay.py": "40dc89cd3bf4820b4ba81a1225163531d02374269fbc26e8f27b3c6cf41436e4",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "43e44ce7d5ead1763126f08055db5a4d928241a563d3335e06bacf4a538ea447",
-    "objects": "8b6d72922d1f10548e3d96dd9eef1f565227c5a15cb72a7f5da3c4b758333254",
-    "report": "7ca3eeca5167a940a52dcec086358c8421796d0bed384f9a86117ee9110de7e4",
+    "audit": "2453cf1a60d1782fd8658978352d5eda8fd7b28209206f0c58a3837505d775f4",
+    "objects": "f6bd6e35f1fc02774d7150203ca15daaff7598dc378a3cf7bc41cd7ee8ec889b",
+    "report": "4151abb9846d8b45fbc14a09ce8e2096780c81cbce7ed016d9bdc04d5e470229",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -539,9 +539,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "848bb45c4ed1babdc0805e61458c5b6dd971b5c61e06a8c37cb8135950d001fd",
-    "objects": "bf08072e5a43fa2790064d67be231ab711148e0b3618007dadae787c5b24f489",
-    "report": "68336997c7e8547f4f990584c4621f2e1d87d425248f436e646e48e0b379c030",
+    "audit": "9adb5cd7981a06fa6ae33330c3116797df4dcee288b2fa3a78e5004dc6103add",
+    "objects": "ed6b479842e009ddba171f7d5cedae32a7fe881fa718155db86526a01c3a74c8",
+    "report": "84b0ebd90322923d30e111b91723e5eb6b6e7dd1cb1c92d435b67ecd1d204323",
     "tables": [
       {
         "name": "func_007100D0",
@@ -576,6 +576,11 @@
       {
         "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
         "address": 8134368,
+        "size": 24
+      },
+      {
+        "name": "GammaHunter_LeapStep",
+        "address": 8134464,
         "size": 24
       },
       {
@@ -777,6 +782,11 @@
         "name": "AlphaHunter_AppearAfterDelay",
         "address": 8139120,
         "size": 24
+      },
+      {
+        "name": "Licker_ChangeSurfaceStep",
+        "address": 8139360,
+        "size": 28
       },
       {
         "name": "Licker_PickIdleStep",

@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > scripts > scripts_12_f1.c */
+/* BOTH GAMES | game > scripts > scripts_24.c */
 /* Scripts. */
 
 #include "common.h"
@@ -73,6 +73,7 @@ s32 Thing_IsInView(Thing *t, f32 *to, u32 range);
 void func_006D36F0(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 void func_006D3980(Thing *t);
 
+#ifdef VERSION_F1
 /* script_op_restart_type_five_byte_parameter_candidate: room script command, restart type five byte parameter.
    Script op: restarts every type 5 zone with the given id and sets its on flag and three parameters.
    File 1 only. */
@@ -448,6 +449,7 @@ void func_006D1360(Thing *t) {
         break;
     }
 }
+#endif
 
 extern s16 D_0070958E[];
 extern void *D_00707D74[];
@@ -459,7 +461,7 @@ void *Effect_SpawnWithCounter(s32 id, Mat44 *m, f32 *ofs, s32 counter);
 /* Motion step (act[2] 0xFF, 0 to 3): starts motion 5 or 0x17 by the motion now playing, and at frame 110 of 0x17
    puts effect 0x81 on the floor under two bones of its model; then hands over to func_006D3980 unless feature 0x27
    is off. Alongside (act[3]), motion D_0070958E swaps its shadow from frame 104 to frame 284.
-   File 1 only. */
+   Both games. */
 void Scr_MotionStepSpawningFloorEffects(Thing *t) {
     Mat44 m;
     f32 *bone;
@@ -496,7 +498,7 @@ void Scr_MotionStepSpawningFloorEffects(Thing *t) {
         tick_actor_animation_tracks_candidate(t, 1.0f);
         if (!(t->layers[0].frame < 110.0f)) {
             t->act[2]++;
-            t->unkD6D[0] = 1;
+            FIELD(t, u8, VER(0xD6D, 0xD89)) = 1;
             flmatInit(&m);
             bone = FIELD(t->model, f32 *, 0x8C4);
             bone[13] = t->floorY;
@@ -541,6 +543,7 @@ u8 Enemy_FindFirstPlayerInPlay(Thing *t);
 void func_00340310(s32 x, s32 y, s32 z, Mat44 *m);
 void *memset(void *p, s32 c, u32 n);
 
+#ifdef VERSION_F1
 /* Sets up an enemy of the kind func_006D3980 finishes: targets the first player in play (D_0023C028), builds its
    matrix, shows it, starts motion 0, sets its full hp and the hp it staggers at (1000 less), clears its motion
    layers' byte 0x1B, its timers and prevAct, and gives it its collision mask, shadow, hit shape and start pose.
@@ -589,6 +592,7 @@ void func_006D0150(Thing *t) {
     memset(&t->timer0, 0, 8);
     func_006D3980(t);
 }
+#endif
 
 /* The next point of its route. */
 typedef struct {
@@ -606,6 +610,7 @@ void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *owner, s3
 s16 periodically_recompute_target_heading_and_return_limited_turn_step_candidate(Thing *t, void *pos, s16 a, u16 view,
     s8 b);
 
+#ifdef VERSION_F1
 /* A scripted Thanatos's route step (from D_00709210): like Thanatos_RouteAheadStep it goes from node to node of the
    route map, each time taking the neighbour most nearly ahead (Nav_NeighbourToward), and moves with motion 4. It
    takes its collision sphere from the model's third entry, waits 90 frames before it steers, turns twice as fast,
@@ -692,6 +697,7 @@ void Thanatos_ScriptedRouteAheadStep(Thing *t) {
         func_006D3980(t);
     }
 }
+#endif
 
 extern s16 D_00709516[];
 extern f32 D_0023C020;
@@ -706,6 +712,7 @@ s8 gate_related_actor_admission_by_room_owner_authority_candidate(Thing *t, void
 void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
 f32 Math_SafeSqrt(f32 x);
 
+#ifdef VERSION_F1
 /* A scripted Thanatos's chase walk (a step from its tables): like Thanatos_ChaseWalkStep it walks after its
    target, by the route map (Nav_NextPoint) while func_006D4040 finds the way blocked, and starts running as soon as
    func_006D2B30 gives a speed (not while unkD65 is set). Once unkD48 has run out it may switch target
@@ -807,6 +814,7 @@ void Thanatos_ScriptedChaseWalkStep(Thing *t) {
             t->turnSpeed, 0x6AA4, t->unkC84);
     }
 }
+#endif
 
 /* Its jump: what its speed gains a frame (0xCC) and its speed (0xD58). */
 typedef struct {
@@ -825,6 +833,7 @@ void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to);
 void flvecApplyMat33(void *out, const void *in, const void *m);
 void queue_camera_mode_five_task_parameters_and_clear_phase_candidate(f32 a, s32 b, s32 c, s16 d);
 
+#ifdef VERSION_F1
 /* A scripted Thanatos's leap onto its target: it crouches (motion 5) unless already standing in motion 4, jumps up
    and forward with motion 0x11 (rising at 150, falling by 5 a frame), hangs over its target for a time that grows
    with the distance, comes down on it with sound 0x33, then lands with motion 0x12, a dust effect (0x81) and a camera
@@ -977,9 +986,11 @@ void Thanatos_ScriptedJumpAtTarget(Thing *t) {
         break;
     }
 }
+#endif
 
 s32 func_006D2C20(Thing *t);
 
+#ifdef VERSION_F1
 /* A scripted Thanatos's chase run: it runs after its target for up to 240 frames (then rests, action 2 step 3),
    steering like the walk step at four times its turn speed, and stops to swipe (sub-step 2, then action 1) once its
    wait runs out and func_006D2C20 says so, or once the target is within 150. It gives up (action 5) when its target
@@ -1402,3 +1413,4 @@ void Thanatos_ScriptedLeapAlongRoute(Thing *t) {
         break;
     }
 }
+#endif

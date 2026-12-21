@@ -153,11 +153,7 @@ void QueenLeech_Init(Thing *t) {
     }
     actor = (DrawObjFull *)t;
     set_push_wall(0, &actor);
-#ifdef VERSION_F2
-    player = Enemy_PickListedPlayer((ActorD *)t);
-#else
     player = Enemy_FindFirstPlayerInPlay(t);
-#endif
     t->target = D_0023BF8C = &gPlayers[player];
     t->targetIndex = D_0023BF8C->kind;
     t->targetDist = (f32)99999999;

@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > dog > dog_f1.c */
+/* BOTH GAMES | game > enemies > dog > dog_2.c */
 /* Cerberus, the zombie dog (enemy type 2), File 1: its set-up (action 0), chase, ledge fall, ambush rest and return
    steps, and its movement and wall tests. */
 
@@ -79,6 +79,7 @@ static inline f32 IdF32(f32 v) {
     return v;
 }
 
+#ifdef VERSION_F1
 /* Action 0: sets a new dog up and starts the action its set asks for: hidden or asleep (action 5), down (action 4,
    step 1) or up and about (action 1).
    File 1 only. */
@@ -454,6 +455,7 @@ s32 Dog_StartWallTurn(Thing *t, s16 *turnStep) {
     }
     return 0;
 }
+#endif
 
 s32 Thing_PickTarget(Thing *t, s32 range);
 
@@ -461,6 +463,7 @@ s32 Thing_PickTarget(Thing *t, s32 range);
    it was not already playing). It idles once the wait is over at frame 70, chases a target in range, turns away from a
    wall ahead (step 3), and halfway through the wait turns 180 frames left or right (step 4).
    File 1 only. */
+#ifdef VERSION_F1
 /* match: the motion length is added as a short. */
 void Dog_MoveStep1(Thing *t) {
     s16 turn;
@@ -522,11 +525,12 @@ void Dog_MoveStep1(Thing *t) {
         select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 0);
     }
 }
+#endif
 
 /* The head-track members of the dog. */
 typedef struct {
-    u8 pad0[VER(0xD02, 0xD02)];
-    s16 trackTimer;     /* 0xD02 */
+    u8 pad0[VER(0xD02, 0xD1A)];
+    s16 trackTimer;     /* 0xD02 / 0xD1A */
     s16 stepX;          /* 0xD04 */
     s16 stepY;          /* 0xD06 */
     s16 curX;           /* 0xD08 */
@@ -539,7 +543,7 @@ void flCalcTransSISub(FlBone *b, f32 *parent, f32 sx, f32 sy, f32 sz);
 
 /* Clamps the head-track angles to about 34 degrees, steps the current angles toward them over the remaining
    frames, then turns neck bone 16 by half of them and head bone 17 by all of them on top of their posed rotations.
-   File 1 only. */
+   Both games. */
 /* match: 2 pi as a literal here, not kTwoPi, for the original's float registers. */
 void Dog_StepHeadTrack(Thing *t, s16 *angles) {
     DogTrackView *v = (DogTrackView *)t;
@@ -582,6 +586,7 @@ extern Vec3 D_006DA9B0;
 extern f32 kTinyX;
 f32 Coll_GetFloorHeight(f32 *pos, u8 *kind, s32 mask);
 
+#ifdef VERSION_F1
 /* Pitches rot[0] to the floor's slope 60 units ahead while the dog moves. On a floor of kind 1 (here or ahead)
    it always measures the slope; otherwise only for a height difference over 5 and under 99, and it levels out
    for any other.
@@ -647,3 +652,4 @@ void Dog_PitchToSlope(Thing *t) {
         t->rot[0] = (s16)(s32)(0.5f + 65536.0f * angle / kTwoPi);
     }
 }
+#endif

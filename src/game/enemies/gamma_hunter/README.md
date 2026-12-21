@@ -38,7 +38,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GammaHunter_FlinchBySide` | Action 3, step 1: flinches with one of four motions, chosen by whether it is in water and by the side the hit came from, then chooses its next action |
 | `GammaHunter_RollVariant` | Picks at random which of its two motion variants a step will use (in action 1 steps 0, 2, 6 and 7, and action 3 step 0) |
 
-### [gamma_hunter_f1.c](gamma_hunter_f1.c)
+### [gamma_hunter_2.c](gamma_hunter_2.c)
 
 **File 1 only.**
 

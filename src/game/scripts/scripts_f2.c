@@ -112,7 +112,7 @@ static inline void SetAreaFlag(u16 *flags, u32 bit) {
 typedef struct {
     f32 v[4];
 } Vec4F;
-extern f32 **D_007350EC[];
+extern f32 **D_006F4D2C[];
 extern s32 D_0074CAF0[];
 void Thanatos_PickCalmAction(Thing *t);
 s32 func_006D4B20(ActorF2 *a);
@@ -1127,7 +1127,7 @@ void func_006C4410(ActorF2 *a) {
     Thanatos_PickCalmAction((Thing *)a);
     a->shadowDef = D_0074CAF0[0];
     a->hitShape = *(s32 *)0x24A320;
-    *(Vec4F *)a->unkC8C = *(Vec4F *)D_007350EC[0][0];
+    *(Vec4F *)a->unkC8C = *(Vec4F *)D_006F4D2C[0][0];
     *(Vec4F *)a->sphere = *(Vec4F *)a->unkC8C;
     *(Vec4F *)a->prevSphere = *(Vec4F *)a->sphere;
     if ((u8)func_006D4B20(a) != 0) { /* match: the empty test leaves the original's `andi v1,v0,0xff` */

@@ -47,7 +47,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_FollowPendingTargetF2` | File 2's copy of Enemy_FollowPendingTarget |
 | `Enemy_HasActionTwoFlag` | Tells whether an enemy in action 2 has the flag its type tests |
 | `Enemy_CopyPoseAndAdvanceStep` | Starts the next step of one enemy with the position and angles of another, and writes the position to its enemy set |
-| `Enemy_PickListedPlayer` | Returns the first of the four players listed for the enemy that is in play and neither dead nor fading out, or 0 |
+| `Enemy_FindFirstPlayerInPlay` | Returns the first of the four players listed for the enemy that is in play and neither dead nor fading out, or 0 |
 | `Enemy_SetFullColour` | Sets the enemy's colour to full white at full opacity |
 | `Enemy_CountKillForPlayer` | Counts a kill for a player when it is asked to and the enemy is not marked as exempt: adds one, up to 100, to the player's count, taking the killer from the ... |
 | `func_00615D30` | Clears the enemy's hidden step and its set's, and tells the other players: event 0x32, or with the flag set the nearest route point as its goal and event 0x1E |

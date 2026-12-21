@@ -43,7 +43,7 @@ void Licker_LeaveRestingPoseStep(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(Thing *t, s32 act, s32 step);
 
-/* match: built as -O4,s, like its neighbours in File 1's licker_steps_f1.c */
+/* match: built as -O4,s, like its neighbours in File 1's licker_steps_2.c */
 #pragma push
 #pragma optimization_level 4
 #pragma optimize_for_size on

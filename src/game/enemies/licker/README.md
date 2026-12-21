@@ -191,7 +191,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_AfterHitStep` | Goes on after a hit |
 | `Licker_StartFirstMotion` | Starts the motion of a licker that has just been set up: lying down in action 4 (0x2C in step 3, else 0x30), else motion 0 |
 
-### [licker_steps_f1.c](licker_steps_f1.c)
+### [licker_steps_2.c](licker_steps_2.c)
 
 **File 1 only.**
 

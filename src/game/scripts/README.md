@@ -549,7 +549,7 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | `func_006DE4B0` | Turns the actor round for the check and looks through the four players for one it may act on behind it; returns the player's number or -1 |
 | `func_006DEF10` | Puts the actor in action 1, step 0xE1, saves its start position and sends its state to the other players |
 
-### [scripts_12_f1.c](scripts_12_f1.c)
+### [scripts_24.c](scripts_24.c)
 
 **File 1 only.**
 

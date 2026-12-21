@@ -6641,7 +6641,7 @@ game,GammaHunter_TurnInPlaceStep,0x57ef90,360,version,src/game/enemies/gamma_hun
 game,GammaHunter_IdleStep,0x57f100,172,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_ChaseTarget,0x57f1b0,536,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
 game,GammaHunter_SideStepTurnStep,0x57f3d0,332,shared,src/game/enemies/gamma_hunter/gamma_hunter_resume_and_turn.c,False,False,True
-game,GammaHunter_LeapStep,0x57f520,920,original,,False,False,True
+game,GammaHunter_LeapStep,0x57f520,920,shared,src/game/enemies/gamma_hunter/gamma_hunter_2.c,False,False,True
 game,GammaHunter_GlideToSavedSpot,0x57f8c0,624,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
 game,GammaHunter_Attack,0x57fb30,32,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_BehindAttackStep,0x57fb50,256,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
@@ -7682,7 +7682,7 @@ game,Dog_IsPathBlockedF2,0x5dee60,176,version,src/game/enemies/dog/dog_f2.c,Fals
 game,Dog_PitchToSlope,0x5def10,792,original,,False,False,True
 game,Dog_StraightenUpperBody,0x5df230,28,shared,src/game/enemies/dog/dog_motion_and_actions.c,False,False,True
 game,select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate,0x5df250,1432,original,,False,False,True
-game,func_005D9E80,0x5df7f0,732,original,,False,False,True
+game,Dog_StepHeadTrack,0x5df7f0,732,shared,src/game/enemies/dog/dog_2.c,False,False,True
 game,Dog_StartJumpTimer,0x5dfad0,192,shared,src/game/enemies/dog/dog.c,False,False,True
 game,Dog_StartTurnToTargetSide,0x5dfb90,108,shared,src/game/enemies/dog/dog_motion_and_actions.c,False,False,True
 game,Dog_StartTurnToTarget,0x5dfc00,76,shared,src/game/enemies/dog/dog_motion_and_actions.c,False,False,True
@@ -7846,7 +7846,7 @@ game,AlphaHunter_RunHurtActionF2,0x5ec430,76,version,src/game/enemies/alpha_hunt
 game,AlphaHunter_FlinchF2,0x5ec480,212,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
 game,AlphaHunter_StaggerFromHit,0x5ec560,284,shared,src/game/enemies/alpha_hunter/alpha_hunter_door_and_stagger.c,False,False,True
 game,func_005EC680,0x5ec680,796,original,,False,False,True
-game,AlphaHunter_HopFromHit,0x5ec9a0,664,original,,False,False,True
+game,AlphaHunter_HopFromHit,0x5ec9a0,664,shared,src/game/enemies/alpha_hunter/alpha_hunter_2.c,False,False,True
 game,AlphaHunter_FallAfterHit,0x5ecc40,264,shared,src/game/enemies/alpha_hunter/alpha_hunter.c,False,False,True
 game,AlphaHunter_KnockedDownF2,0x5ecd50,348,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
 game,func_005ECEB0,0x5eceb0,480,original,,False,False,True
@@ -7956,7 +7956,7 @@ game,Licker_IdleThenChooseStep,0x5f9500,244,shared,src/game/enemies/licker/licke
 game,Licker_SideStepTurnRepeatStep,0x5f9600,276,version,src/game/enemies/licker/licker_steps_f2.c,True,False,True
 game,Licker_CrouchWaitStep,0x5f9720,372,shared,src/game/enemies/licker/licker_crouch_wait.c,False,False,True
 game,Licker_JumpDownStep,0x5f98a0,492,shared,src/game/enemies/licker/licker_jump_down.c,False,False,True
-game,Licker_ChangeSurfaceStep,0x5f9a90,892,original,,False,False,True
+game,Licker_ChangeSurfaceStep,0x5f9a90,892,shared,src/game/enemies/licker/licker_steps_2.c,False,False,True
 game,Licker_TurnToSurface,0x5f9e10,512,shared,src/game/enemies/licker/reactions.c,False,False,True
 game,Licker_WalkOntoCeilingStep,0x5fa010,196,version,src/game/enemies/licker/licker_start_and_recoil_f2.c,True,False,True
 game,Licker_GlideToSavedPointStep,0x5fa0e0,424,version,src/game/enemies/licker/licker_steps_f2.c,False,False,True
@@ -8278,7 +8278,7 @@ game,Enemy_StartSetTimerByDifficulty,0x614ee0,128,shared,src/game/enemies/common
 game,Actor_MoveByMotionStep,0x614f60,244,shared,src/game/enemies/common_update/common_update.c,False,False,True
 game,Enemy_RunHitReaction,0x615060,108,shared,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c,False,False,True
 game,Enemy_HoldTargetForRandomFrames,0x6150d0,148,shared,src/game/enemies/common_update/common_update.c,False,False,True
-game,Enemy_PickListedPlayer,0x615170,116,version,src/game/enemies/common_update/common_update_f2.c,False,False,True
+game,Enemy_FindFirstPlayerInPlay,0x615170,116,shared,src/game/enemies/common_update/common_update.c,False,False,True
 game,Enemy_IsSetInOtherRoom,0x6151f0,52,shared,src/game/enemies/common_update/common_update.c,False,False,True
 game,Enemy_TickEverySecond,0x615230,116,shared,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c,False,False,True
 game,choose_random_predicate_admitted_u16_from_ffff_terminated_list_candidate,0x6152b0,180,shared,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c,False,False,True
@@ -10378,7 +10378,7 @@ game,Thanatos_TurnHeadToTarget,0x6ce870,800,shared,src/game/enemies/thanatos/tha
 game,count_frames_in_same_cell,0x6ceb90,168,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,Thanatos_StepRampValue,0x6cec40,156,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,func_006CECE0,0x6cece0,28,version,src/game/scripts/scripts_f2.c,False,False,True
-game,func_006CED00,0x6ced00,944,original,,False,False,True
+game,Thanatos_Init,0x6ced00,944,shared,src/game/enemies/thanatos/thanatos_5.c,False,False,True
 game,Thanatos_Hide,0x6cf0b0,44,shared,src/game/enemies/thanatos/thanatos_2.c,False,False,True
 game,func_006CF0E0,0x6cf0e0,1340,original,,False,False,True
 game,Thanatos_Hidden,0x6cf620,24,version,src/game/scripts/scripts_f2.c,False,False,True
@@ -10530,7 +10530,7 @@ game,func_006DB4C0,0x6db4c0,140,version,src/game/scripts/scripts_12_f2.c,False,F
 game,func_006DB550,0x6db550,404,original,,False,False,True
 game,func_006D12F0,0x6db6f0,112,shared,src/game/scripts/scripts_2.c,False,False,True
 game,func_006D1360,0x6db760,464,version,src/game/scripts/scripts_12_f2.c,False,False,True
-game,func_006D1530,0x6db930,840,original,,False,False,True
+game,Scr_MotionStepSpawningFloorEffects,0x6db930,840,shared,src/game/scripts/scripts_24.c,False,False,True
 game,Thanatos_ScriptedLeapAlongRoute,0x6dbc80,1856,original,,False,False,True
 game,func_006D1FC0,0x6dc3c0,292,shared,src/game/scripts/scripts_6.c,False,False,True
 game,func_006DC4F0,0x6dc4f0,108,version,src/game/scripts/scripts_18_f2.c,False,False,True

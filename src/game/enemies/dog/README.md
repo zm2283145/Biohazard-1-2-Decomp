@@ -50,7 +50,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Dog_StartStepTimers` | Sets the timers that a step starts with, then picks its variant |
 | `Dog_StartJumpTimer` | Starts a jump: keeps its speed and gravity and sets its timer to the number of frames it takes to come down from the given height |
 
-### [dog_f1.c](dog_f1.c)
+### [dog_2.c](dog_2.c)
 
 **File 1 only.**
 

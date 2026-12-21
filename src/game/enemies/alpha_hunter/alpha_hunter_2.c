@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > alpha hunter > alpha_hunter_f1.c */
+/* BOTH GAMES | game > enemies > alpha hunter > alpha_hunter_2.c */
 /* The alpha hunter, MA-124 (enemy type 22): the steps of its move, turn, hurt, down and reset actions that
  * File 1 keeps in this file.
  *
@@ -17,10 +17,18 @@
  * and changes its motion is in src/game/enemies/alpha_hunter/alpha_hunter_choose_and_aim.c. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "enemy.h"
 #include "alpha_hunter.h"
 #include "hit_shapes.h"
+
+#ifdef VERSION_F2
+/* File 2's own names for these. */
+#define AlphaHunter_ChangeMotion AlphaHunter_ChangeMotionF2
+#define AlphaHunter_ChangeMotionNoBlend AlphaHunter_ChangeMotionNoBlendF2
+#define D_00239E18 kTwoPi
+#endif
 
 /* The speeds of a walk. */
 typedef struct {
@@ -84,6 +92,7 @@ static inline s32 BitSet(u32 word, s32 bit) {
     return word & (1 << bit);
 }
 
+#ifdef VERSION_F1
 /* Action 1, step 1. Walks along its route until its timer ends, then chooses to idle or roam again. When it notices
    someone it waits out a reaction time, and goes for them if they are still there.
    File 1 only. */
@@ -410,6 +419,7 @@ void AlphaHunter_RecoverFromHit(Thing *t) {
         break;
     }
 }
+#endif
 
 extern f32 D_00239E18;
 void flvecRotY(void *lpvec, f32 angle);
@@ -418,8 +428,8 @@ s32 flip_cached_target_bearing_half_turn_and_return_signed16_candidate(Thing *t,
 /* Step 3 of the hurt action: turns to face whoever hit it (partner), or away from them when the hit landed behind
    (hitWhere), and hops away from them at 5 units a frame, backward or forward, with an upward speed of 12 (motion
    0x1A or 0x1B). It
-   lands on the floor with motion 5 and then picks a target and its next action, or idles.
-   File 1 only. */
+   lands on the floor with motion 5 (File 2: with no blend) and then picks a target and its next action, or idles.
+   Both games. */
 void AlphaHunter_HopFromHit(Thing *t) {
     Thing *target = t->partner;
     s16 yaw;
@@ -463,7 +473,11 @@ void AlphaHunter_HopFromHit(Thing *t) {
             t->noFloor = 0;
             t->pos[1] = floorY;
             *(s16 *)t->unk10 = 1;
+#ifdef VERSION_F2
+            AlphaHunter_ChangeMotionNoBlend(t, 5); /* File 2 lands without the blend */
+#else
             AlphaHunter_ChangeMotion(t, 5);
+#endif
         }
         break;
     case 2:
@@ -478,6 +492,7 @@ void AlphaHunter_HopFromHit(Thing *t) {
     }
 }
 
+#ifdef VERSION_F1
 /* Step 7 of the hurt action: the same hop, kept from being hit again (enemyFlags bit 0), ending in step 5 of the
    hurt action (AlphaHunter_KnockedDown).
    File 1 only. */
@@ -647,3 +662,4 @@ void AlphaHunter_WaitForEventFlag(Thing *t) {
         break;
     }
 }
+#endif

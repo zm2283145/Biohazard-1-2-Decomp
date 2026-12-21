@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > gamma hunter > gamma_hunter_f1.c */
+/* BOTH GAMES | game > enemies > gamma hunter > gamma_hunter_2.c */
 /* Gamma hunter (type 23). */
 
 #include "common.h"
@@ -20,6 +20,7 @@ void GammaHunter_PlayMotion(Thing *t, s32 motion, f32 start);
 s32 Thing_PickTarget(Thing *t, s32 range);
 s32 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 
+#ifdef VERSION_F1
 /* Action 1, step 2: turns on the spot to one side, with the motion for that side and way of moving, until its wait ends
    (then it idles) or it finds a target.
    File 1 only. */
@@ -59,14 +60,15 @@ void GammaHunter_TurnInPlaceStep(Thing *t) {
         break;
     }
 }
+#endif
 
 
 /* Its motion's last frame and its fall speed, as the jump step reads them. */
 typedef struct {
     u8 pad0[0x1EC];
     f32 endFrame;       /* 0x1EC: its motion's last frame */
-    u8 pad1F0[VER(0xD08, 0xD08) - VER(0x1F0, 0x1F0)];
-    f32 fallSpeed;      /* 0xD08 */
+    u8 pad1F0[VER(0xD08, 0xD20) - VER(0x1F0, 0x1F0)];
+    f32 fallSpeed;      /* 0xD08 (File 2: 0xD20) */
 } GammaJumpView;
 
 extern u16 gOptionsScenario[];
@@ -74,16 +76,19 @@ extern u16 gOptionsRoom[];
 extern f32 D_00239D4C;
 /* (0, 100, 78), defined in motion_data.c: the point ahead it tests for water. */
 extern Vec3 D_006D6300 __attribute__((aligned(8)));
+#ifdef VERSION_F2
+#define D_00239E18 kTwoPi /* File 2 names it */
+#endif
 extern f32 D_00239E18;
 f32 Coll_GetFloorHeight(const f32 *pos, u8 *kind, s32 want);
 void func_3404F0(f32 *out, f32 *a, f32 *b);
 void flvecRotY(void *lpvec, f32 y);
 
-/* Action 1, steps 6 and 7 (File 2: one of them): leaps. It crouches (motion 0xB, faster in scenario 0x29 room 8),
+/* Action 1, steps 6 and 7 (File 2: one of them): leaps. It crouches (motion 0xB, faster in scenario 0x29 room 8; File 2: scenario 0x1B room 0xB),
    springs (motion 0xC) and falls ever faster once the motion has played, landing on its floor, or 135 below the
    water's surface when it swims (motion 0xE; 0xD on land). On land it goes to step 5 when water lies ahead of where
    it landed, deeper than its floor. Then it picks its next action.
-   File 1 only. */
+   Both games. */
 void GammaHunter_LeapStep(Thing *t) {
     GammaJumpView *v = (GammaJumpView *)t;
     f32 floor;
@@ -96,7 +101,7 @@ void GammaHunter_LeapStep(Thing *t) {
         t->unkC40 = 1.0f;
         GammaHunter_PlayMotion(t, 0xB, 0.0f);
         if (t->inWater) {
-            if (gOptionsScenario[0] == 0x29 && gOptionsRoom[0] == 8) {
+            if (gOptionsScenario[0] == VER(0x29, 0x1B) && gOptionsRoom[0] == VER(8, 0xB)) {
                 t->unkC37 = t->act[3] + 4;
                 t->unkC40 = D_00239D4C;
             } else {
@@ -105,7 +110,7 @@ void GammaHunter_LeapStep(Thing *t) {
         } else {
             t->unkC37 = t->act[3];
         }
-        t->collMask2 = 0x848;
+        t->collMask2 = VER(0x848, 0x48);
         t->timer2 = 0;
         break;
     case 1:
@@ -213,6 +218,7 @@ void GammaHunter_StartAction(Thing *t, s32 a, s32 b);
 s32 Thing_TakeCandidateTarget(Thing *t);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, s32 a, s32 b);
 
+#ifdef VERSION_F1
 /* Action 2, step 1: lunges out of the water at its target. When something lies between them it comes up 50 units
    off that surface, 170 below the floor above the target, facing that surface, and lunges (motion 0x11), hitting with
    bank 0x4E from frame 16 for a few frames more (D_0023A838, by gOptionsHalfRate) and grabbing a target it can take
@@ -293,3 +299,4 @@ void GammaHunter_LungeFromWaterStep(Thing *t) {
         break;
     }
 }
+#endif

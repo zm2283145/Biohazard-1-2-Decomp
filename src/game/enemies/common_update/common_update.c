@@ -175,14 +175,14 @@ s16 Enemy_HoldTargetForRandomFrames(Thing *t) {
 }
 
 /* Returns the first of the four players listed for the enemy that is in play, or 0 if there is none.
-   File 1 only. */
+   Both games; in File 2 the player must also be neither dead nor fading out (status 0x140). */
 u8 Enemy_FindFirstPlayerInPlay(Thing *t) {
     s16 i;
 
     for (i = 0; i < 4; i++) {
         u8 id = t->unkBB6[i];
 
-        if (gPlayers[id].active != 0) {
+        if (gPlayers[id].active != 0 && VER(1, !(gPlayers[id].status & 0x140))) {
             return id;
         }
     }

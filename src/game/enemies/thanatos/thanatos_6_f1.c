@@ -1,5 +1,5 @@
 /* FILE 1 ONLY | game > enemies > thanatos > thanatos_6_f1.c */
-/* Thanatos Tyrant (type 43). Its actions are listed at the top of thanatos_f1.c. */
+/* Thanatos Tyrant (type 43). Its actions are listed at the top of thanatos_5.c. */
 
 #include "common.h"
 #include "ver.h"

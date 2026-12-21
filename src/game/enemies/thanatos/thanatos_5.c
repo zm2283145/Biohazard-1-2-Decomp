@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > thanatos > thanatos_f1.c */
+/* BOTH GAMES | game > enemies > thanatos > thanatos_5.c */
 /* Thanatos Tyrant (type 43).
  *
  * t->act[0] is its action, t->act[1] the step of that action and t->act[2] the sub-step, where in the step it is (0xFF:
@@ -88,11 +88,13 @@ static inline s16 S16Val(s16 v) {
     return v;
 }
 
+#ifdef VERSION_F1
 /* Action 0, setting up: runs the function of its current step.
    File 1 only. */
 void Thanatos_SetUp(Thing *t) {
     D_0023B298[t->act[1]](t);
 }
+#endif
 
 typedef struct {
     s32 v;
@@ -115,11 +117,11 @@ void Thanatos_Hide(Thing *t);
    steps and timers, then starts the action its spawn kind (0xC2B) asks for: 0 waiting (action 5), 1 to 3 out of view
    in action 9 or its current action (1 also sets three values of its enemy set), 4 hidden, any other waiting in
    sub-step 1. Then it sets its first motion, its hp, its shadow, its hit spheres (D_0023B318) and collision.
-   File 1 only. */
+   Both games. */
 void Thanatos_Init(Thing *t) {
     t->enemyFlags &= ~0x20;
     t->target = D_0023BFF4 = &gPlayers[Enemy_FindFirstPlayerInPlay(t)];
-    FIELD(t, u8, VER(0xD25, 0xD25)) = 0;
+    FIELD(t, u8, VER(0xD25, 0xD3D)) = 0;
     t->unkD68 = 0;
     func_00340310(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)t->mtx);
     t->visible = 0;
@@ -132,8 +134,8 @@ void Thanatos_Init(Thing *t) {
     t->enemyFlags |= 0x201;
     t->turnSpeed = 0x71C;
     t->turnSpeed2 = 0x71C;
-    FIELD(t, s16, VER(0xD52, 0xD52)) = 1;
-    FIELD(t, s16, VER(0xD54, 0xD54)) = 0;
+    FIELD(t, s16, VER(0xD52, 0xD6A)) = 1;
+    FIELD(t, s16, VER(0xD54, 0xD6C)) = 0;
     switch (t->unkC2B) {
     case 0:
         t->act[0] = 5;
@@ -187,7 +189,7 @@ void Thanatos_Init(Thing *t) {
     t->unkC80 = 0;
     FIELD(t, s16, 0x520) = -1;
     t->knockDown = 0;
-    FIELD(t, u8, VER(0xD67, 0xD67)) = 0;
+    FIELD(t, u8, VER(0xD67, 0xD83)) = 0;
     t->nextNode = 0;
     t->node = 0;
     t->targetIndex = 0;
@@ -195,8 +197,8 @@ void Thanatos_Init(Thing *t) {
     for (gSharedLoopCounter = 0; gSharedLoopCounter < ((u8 *)t->anims)[1]; gSharedLoopCounter++) {
         t->motionTracks[gSharedLoopCounter].unk1B = 0;
     }
-    FIELD(t, u8, VER(0xD31, 0xD31)) = 8;
-    FIELD(t, u8, VER(0xD43, 0xD43)) = 0xC;
+    FIELD(t, u8, VER(0xD31, 0xD49)) = 8;
+    FIELD(t, u8, VER(0xD43, 0xD5B)) = 0xC;
     t->shadowDef = D_00707D70[0];
     t->hitShape = D_0023B318[0];
     *(Vec4f *)&t->unkC70 = **D_006F4D2C[0];
@@ -226,6 +228,7 @@ void send_once_actor_event_from_four_scenario_tables_candidate(Thing *t, s32 a);
 void *Effect_SpawnWithCounter(s32 id, Mat44 *m, f32 *ofs, s32 counter);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 
+#ifdef VERSION_F1
 /* Its entrance by a leap into the room. It waits out its timer (at once when bit 31 of D_0048ADA0 is set), shows
    itself with motion 0x11, marks its enemy set released, sets event flag 0x9F and aims at (4800, 0, 8700). Then it
    leaps 22 ahead and 32 up, falling 2 a frame (D_00707B70 to D_00707B7C; the first values set are overwritten), lands
@@ -663,9 +666,11 @@ s32 Thanatos_WaitIfNotRoomOwner(Thing *t) {
 s32 func_006C4DA0(Thing *t) {
     return (t->parts2[3] & 0x40) != 0;
 }
+#endif
 
 /* Whether the saved action (0xCC2) is 1, 5 or 6.
    File 1 only. */
+#ifdef VERSION_F1
 /* match: both arms test the same actions, as the original has two copies. */
 s32 test_actor_6f18a0_target_class_is_one(Thing *t) {
     u8 act = t->slideAct[0];
@@ -736,6 +741,7 @@ void tick_actor_6f18a0_primary_four(Thing *t) {
         break;
     }
 }
+#endif
 
 typedef struct {
     s16 v[4];
@@ -778,6 +784,7 @@ void func_006D34D0(Thing *t);
    it takes its collision sphere from the model's data until unkC80 is set, runs the functions of D_00709210, keeps
    the dead flags (0x201) in step with its health, and counts down unkD48 and unk_D50. It roars every 30 frames.
    File 1 only. */
+#ifdef VERSION_F1
 /* match: the action tests are && chains, not switches. */
 void Thanatos_UpdateScripted(Thing *t) {
     D_0023C028 = t->target;
@@ -850,6 +857,7 @@ void Thanatos_UpdateScripted(Thing *t) {
     Thing_StepCameraSequence(t);
     func_006D34D0(t);
 }
+#endif
 
 
 /* The Thanatos's update, once a frame. A Thanatos with a def entry runs Thanatos_UpdateScripted instead. Otherwise it saves
@@ -858,6 +866,7 @@ void Thanatos_UpdateScripted(Thing *t) {
    (D_00707AB0). Then it moves by its motion (by its motion's step when D_0023BFE0 is set), roars every 30 frames
    (not in action 10), and hides when its set's room is not ours.
    File 1 only. */
+#ifdef VERSION_F1
 /* match: the action tests are switches, with the cases in the original's compare order. */
 void Thanatos_Update(Thing *t) {
     if (t->def != 0) {
@@ -934,4 +943,5 @@ void Thanatos_Update(Thing *t) {
         Thanatos_Hide(t);
     }
 }
+#endif
 

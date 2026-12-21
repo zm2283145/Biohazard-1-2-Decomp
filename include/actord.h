@@ -329,6 +329,5 @@ typedef struct ActorD {
 } ActorD; /* 0x1100 bytes */
 
 /* File 2's own version of the first-active-player search (File 1: find_first_active_player_index_from_...). */
-u8 Enemy_PickListedPlayer(ActorD *a);
 
 #endif

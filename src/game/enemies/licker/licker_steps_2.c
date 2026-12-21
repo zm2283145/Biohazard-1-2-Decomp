@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > licker > licker_steps_f1.c */
+/* BOTH GAMES | game > enemies > licker > licker_steps_2.c */
 /* Licker (type 0), File 1: the steps of walking a route, resting, pouncing, holding its target, being knocked off a
    surface,
    coming back from hiding and dropping in, then how it picks a response to its target and builds its pose each frame.
@@ -14,6 +14,12 @@
 #include "vu0.h"
 #include "enemy_knock.h"
 
+#ifdef VERSION_F2
+/* File 2's own versions of these. */
+#define request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810 \
+    request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40
+#endif
+
 /* The licker's own fields, which thing.h does not have yet. */
 typedef struct {
     u8 thing[0xA8];
@@ -27,8 +33,8 @@ typedef struct {
     f32 unk1E8;              /* 0x1E8: the length of its motion */
     u8 pad1EC[VER(0xB99, 0xB99) - VER(0x1EC, 0x1EC)];
     u8 unkB99;               /* 0xB99: part of the key of the place it comes back at */
-    u8 padB9A[0xD00 - 0xB9A];
-    f32 normal[3];           /* 0xD00: the normal of the surface it holds on to */
+    u8 padB9A[VER(0xD00, 0xD18) - VER(0xB9A, 0xB9A)];
+    f32 normal[3];           /* 0xD00 (File 2: 0xD18): the normal of the surface it holds on to */
     u8 padD0C[0xD18 - 0xD0C];
     f32 tilt[4];             /* 0xD18: the quaternion that turns it to that surface */
     u8 padD28[0xD2C - 0xD28];
@@ -133,7 +139,7 @@ void Licker_RestoreStepMotion(Thing *t, s8 kind);
 /* Action 1, step 15 (File 2: step 12). Moves to another surface: plays the transition motion (14 or 15 after motion
    10 or 11, else 8; 16, 17 or 9 from step 1), then goes back to the step it came from, held to the new surface (step 4
    snaps to it; step 5 swaps floor and wall; step 6 swaps wall and ceiling). It cannot be hit meanwhile.
-   File 1 only. */
+   Both games. */
 void Licker_ChangeSurfaceStep(Thing *t) {
     t->noFloor = 1;
     t->moveFlags |= 5;
@@ -243,6 +249,7 @@ void Licker_ChangeSurfaceStep(Thing *t) {
     t->mtx[14] = t->pos[2];
 }
 
+#ifdef VERSION_F1
 /* Action 1, step 18. Walks its route (motion 7) toward the goal point numbered by act[3], turning toward each node
    and keeping to the goal point itself once the route runs out. Within 200 units (300 after 120 frames) it turns to
    face the goal and, once facing it, rests there (step 19). It picks an idle step when that event flag is down.
@@ -352,12 +359,14 @@ void Licker_RestWhileFlagStep(Thing *t) {
         break;
     }
 }
+#endif
 
 /* match: built as -O4,s; the lower level keeps the Mat44 address in another place */
 #pragma push
 #pragma optimization_level 4
 #pragma optimize_for_size on
 
+#ifdef VERSION_F1
 /* Action 2, step 3. Holds its target: plays motion 0x1D four times at most, stretched to the height between the
    two, until the target is free. Then it lets go with motion 0x1E and rests, or falls (action 3, step 4) when it
    has no health.
@@ -427,12 +436,14 @@ void Licker_HoldTargetStep(Thing *t) {
         break;
     }
 }
+#endif
 #pragma pop
 
 /* Action 3, step 3. Is knocked off the wall or ceiling it holds on to: plays motion 0x24, is pushed away from the
    surface, falls and lands.
    File 1 only. */
 #ifdef NON_MATCHING /* 192 instructions, not 191: the original loads 5.0 before it counts act[2] up */
+#ifdef VERSION_F1
 void Licker_KnockedOffSurfaceStep(Thing *t) {
     Licker *licker = (Licker *)t;
 
@@ -491,7 +502,9 @@ void Licker_KnockedOffSurfaceStep(Thing *t) {
     }
 }
 #endif
+#endif
 
+#ifdef VERSION_F1
 /* Action 5, step 1. Stays hidden after it died, with its health back, until its set's timer has run out. Then it
    comes back: at the room's place for it (step 3) or 400 above the floor it died on (step 2).
    File 1 only. */
@@ -798,6 +811,7 @@ s16 Licker_GetHeadingToPoint(Thing *t, f32 *target) {
     }
     return r;
 }
+#endif
 
 
 /* The licker's knockback pairs, defined in enemy_choices_f1.c. */
@@ -810,6 +824,7 @@ void Knockback_StartRandomPair(u8 *pairs, Knock *slots);
 void Net_ReportHit(DrawObjFull *o);
 void request_spatial_actor_sound_bank12();
 
+#ifdef VERSION_F1
 /* Takes a hit, as Dog_TakeHit: frees a player it holds, applies the damage and marks its set dead, then picks the
    reaction. While holding a target (action 2, step 3) it lets go early on or is knocked back; on a wall or ceiling it
    is knocked off (action 3, step posture + 2) when the hit hurts; otherwise it flinches by the hit's strength or is
@@ -916,3 +931,4 @@ s32 Licker_TakeHit(Thing *t) {
     t->act[3] = 0;
     return 1;
 }
+#endif

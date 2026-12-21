@@ -1158,7 +1158,7 @@ Dog_PitchToSlope = 0x005DEF10; // type:func
 // src: BEHAVIOUR puts its upper body straight
 Dog_StraightenUpperBody = 0x005DF230; // type:func
 select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate = 0x005DF250; // type:func
-func_005D9E80 = 0x005DF7F0; // type:func
+Dog_StepHeadTrack = 0x005DF7F0; // type:func
 // src: BEHAVIOUR sets the speed, gravity and frames of a jump
 Dog_StartJumpTimer = 0x005DFAD0; // type:func
 // src: BEHAVIOUR function: The dog starts turning toward the side its target is on. (C name func_005DA220; called by tick_actor_6055e0_secondary_five_approach_obstacle_and_reversal_candidate; src/both_games/game/enemi
@@ -2984,7 +2984,7 @@ func_006D0360 = 0x006DA610; // type:func
 func_006D0A80 = 0x006DADC0; // type:func
 func_006D12F0 = 0x006DB6F0; // type:func
 func_006D1360 = 0x006DB760; // type:func
-func_006D1530 = 0x006DB930; // type:func
+Scr_MotionStepSpawningFloorEffects = 0x006DB930; // type:func
 Thanatos_ScriptedLeapAlongRoute = 0x006DBC80; // type:func
 func_006D1FC0 = 0x006DC3C0; // type:func
 func_006D2B30 = 0x006DD000; // type:func
@@ -3429,7 +3429,6 @@ jtbl_007097E0 = 0x00751480;
 jtbl_00709950 = 0x00751590;
 jtbl_007099A0 = 0x007515F0;
 jtbl_00709A90 = 0x00751610;
-jtbl_00709AC0 = 0x00751640;
 jtbl_00709B00 = 0x00751680;
 jtbl_00709BA0 = 0x00751770;
 jtbl_00709CD0 = 0x007519B0;
@@ -3460,7 +3459,6 @@ D_0070A7A0 = 0x00752420;
 D_0070AC40 = 0x00752660;
 jtbl_0070B000 = 0x007528B0;
 jtbl_0070B020 = 0x007528D0;
-jtbl_0070B0C0 = 0x00752A20;
 jtbl_0070B150 = 0x00752A90;
 jtbl_0070B300 = 0x00752F90;
 jtbl_0070B320 = 0x00752FB0;
@@ -4674,7 +4672,7 @@ Enemy_ListActive = 0x00613330; // type:func
 // src: BEHAVIOUR function: File 2: tells whether the direction to a point is within a range of headings. (C name func_00613CA0; called by step_actor_heading_to_point; src/file2_only/game/enemies/targeting/targeting.c:
 Enemy_IsPointInHeadingRange = 0x00613CA0; // type:func
 // src: BEHAVIOUR function: File 2: returns the first of an enemy's four listed players who is in play. (C name func_00615170; called by func_00667560, func_00698940; src/file2_only/game/enemies/common_update/common_up
-Enemy_PickListedPlayer = 0x00615170; // type:func
+Enemy_FindFirstPlayerInPlay = 0x00615170; // type:func
 // src: BEHAVIOUR function: File 2: tells whether a point is within a given distance of another on the ground. (C name func_00615C30; called by func_005E57A0, func_005E68C0; src/file2_only/game/enemies/common_update/co
 Enemy_IsPointWithinRange = 0x00615C30; // type:func
 // src: BEHAVIOUR function: The G-Mutant's hurt action: marks it as hit, remembers the attacker and runs the step. (C name func_00656F00; table 6E04E0[3]; src/file1_only/game/enemies/g_mutant/g_mutant.c:109; File 2: C 
@@ -5662,3 +5660,6 @@ RegisLicker_Init = 0x00583CA0; // type:func
 D_0023AC24 = 0x00249C14;
 D_0023AC28 = 0x00249C18;
 D_0023AC20 = 0x00249C10;
+Thanatos_Init = 0x006CED00; // type:func
+D_0023B318 = 0x0024A320;
+D_006F4D2C = 0x007350EC;

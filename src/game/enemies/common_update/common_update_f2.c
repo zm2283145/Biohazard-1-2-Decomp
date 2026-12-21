@@ -172,21 +172,6 @@ void Enemy_CopyPoseAndAdvanceStep(ActorD *src, ActorD *dst) {
     set->pos[2] = (s32)dst->pos[0];
 }
 
-/* Returns the first of the four players listed for the enemy that is in play and neither dead nor fading out, or 0.
-   File 2 only. */
-u8 Enemy_PickListedPlayer(ActorD *a) {
-    s16 i;
-
-    for (i = 0; i < 4; i++) {
-        u8 id = a->unkBCE[i];
-
-        if (gPlayers[id].active != 0 && !(gPlayers[id].unkBB8.word & 0x140)) {
-            return id;
-        }
-    }
-    return 0;
-}
-
 /* Sets the enemy's colour to full white at full opacity.
    File 2 only. */
 void Enemy_SetFullColour(ActorF2 *a) {

@@ -39,7 +39,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `AlphaHunter_RunEntranceAction` | Action 7 (entrance): runs the current step |
 | `AlphaHunter_RunResetAction` | Action 10 (reset): runs the current step |
 
-### [alpha_hunter_f1.c](alpha_hunter_f1.c)
+### [alpha_hunter_2.c](alpha_hunter_2.c)
 
 **File 1 only.**
 
