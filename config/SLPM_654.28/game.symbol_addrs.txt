@@ -6642,6 +6642,16 @@ run_push_wall = 0x006BE5C0; // type:func
 push_players_behind_wall = 0x006BE610; // type:func
 // src: BEHAVIOUR the Thanatos's update once a frame, from the enemy update table
 Thanatos_Update = 0x006BE760; // type:func
+// src: BEHAVIOUR the update of a scripted Thanatos (one with a def entry)
+Thanatos_UpdateScripted = 0x006CFD10; // type:func
+// src: BEHAVIOUR a scripted Thanatos's route step (from node to node, the neighbour ahead)
+Thanatos_ScriptedRouteAheadStep = 0x006D0D40; // type:func
+// src: BEHAVIOUR a scripted Thanatos walks after its target
+Thanatos_ScriptedChaseWalkStep = 0x006D2160; // type:func
+// src: BEHAVIOUR a scripted Thanatos leaps up and comes down on its target
+Thanatos_ScriptedJumpAtTarget = 0x006D2C90; // type:func
+// src: BEHAVIOUR a scripted Thanatos runs after its target and swipes once close
+Thanatos_ScriptedChaseRunStep = 0x006D25A0; // type:func
 // src: BEHAVIOUR turns the Thanatos's head toward its target, from Thanatos_Update
 Thanatos_TurnHeadToTarget = 0x006BE9F0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -6662,6 +6672,8 @@ test_actor_6f18a0_target_class_is_one = 0x006C5210; // type:func guess
 enter_actor_6f18a0_primary_four_or_seven = 0x006C5290; // type:func guess
 // src: COMMUNITY unverified community label (high)
 tick_actor_6f18a0_primary_four = 0x006C52C0; // type:func guess
+// src: BEHAVIOUR places a character on the last kind-0 (room model) zone of a category
+Actor_PlaceAtModelZone = 0x006C5950; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 place_actor_from_last_matching_category_one_scene_record_candidate = 0x006C5C20; // type:func
@@ -6966,6 +6978,10 @@ Thanatos_WanderStep = 0x006BF7D0; // type:func
 Thanatos_RouteAheadStep = 0x006BFE80; // type:func
 // src: BEHAVIOUR thanatos action 1 step 4: heads back to its saved place
 Thanatos_ReturnHomeStep = 0x006C0220; // type:func
+// src: BEHAVIOUR thanatos action 6 step 0: walks after its target
+Thanatos_ChaseWalkStep = 0x006C15C0; // type:func
+// src: BEHAVIOUR thanatos action 6 step 1: runs after its target, swiping or leaping in reach
+Thanatos_ChaseRunStep = 0x006C1AC0; // type:func
 // src: BEHAVIOUR function: Starts the zombie walking to go through a door. (C name func_00673C50; table 6E5690[0]; src/both_games/game/enemies/zombie/zombie_2.c:953)
 Zombie_GoThroughDoorStart = 0x00673C50; // type:func
 // src: BEHAVIOUR plays motion 5 at triple speed, three cycles
@@ -7041,7 +7057,6 @@ SeveredArms_StartWaitPhase = 0x006BB330; // type:func
 SeveredArms_HideStep = 0x006BBAC0; // type:func
 // src: BEHAVIOUR function: Hides the severed arms and puts them back into their waiting action. (C name func_006BBAF0; table 23B240[6] 23B240[7]; src/both_games/game/enemies/severed_arms/severed_arms.c:232)
 SeveredArms_ResetStep = 0x006BBAF0; // type:func
-func_006BEE80 = 0x006BEE80; // type:func
 // src: BEHAVIOUR function: The Thanatos walks to the door of the next room, attacking a player who comes within reach on the way. (C name func_006C2B40; table 23B288[6]; src/file1_only/game/enemies/thanatos/thanatos.c
 Thanatos_WalkToDoorStep = 0x006C2B40; // type:func
 Thanatos_StepDoorBreakthrough = 0x006C34C0; // type:func guess
@@ -7644,10 +7659,14 @@ QueenLeech_FindPlayerWithin = 0x0068E5C0; // type:func
 Neptune_Hurt = 0x0069B6D0; // type:func
 // src: BEHAVIOUR function: Reads the severed arms' step number and does nothing with it. (C name func_006BBBB0; called by func_006BBBD0; src/file1_only/game/enemies/severed_arms/severed_arms.c:92; File 2: C name func_
 SeveredArms_UnusedStepRead = 0x006BBBB0; // type:func
-// src: BEHAVIOUR function: Steps one of the Thanatos's values toward its limit and stops it there. (C name func_006BEDC0; called by func_006CFD10; src/both_games/game/enemies/thanatos/thanatos.c:77)
+// src: BEHAVIOUR function: Steps one of the Thanatos's values toward its limit and stops it there. (C name func_006BEDC0; called by Thanatos_UpdateScripted; src/both_games/game/enemies/thanatos/thanatos.c:77)
 Thanatos_StepRampValue = 0x006BEDC0; // type:func
 // src: BEHAVIOUR function: The Thanatos's setting-up action: runs the current step. (C name func_006BEE60; table 707AB0[0]; src/file1_only/game/enemies/thanatos/thanatos.c:88)
 Thanatos_SetUp = 0x006BEE60; // type:func
+// src: BEHAVIOUR thanatos action 0 step 0: sets it up when it appears
+Thanatos_Init = 0x006BEE80; // type:func
+// src: BEHAVIOUR thanatos entrance: leaps into the room and lands
+Thanatos_LeapIntoRoom = 0x006BF270; // type:func
 // src: BEHAVIOUR function: Starts the Thanatos's hidden action, with no shadow and out of play. (C name func_006BF240; called by Thanatos_Update, func_006BEE80; src/both_games/game/enemies/thanatos/thanatos_2.c:30)
 Thanatos_Hide = 0x006BF240; // type:func
 // src: BEHAVIOUR function: The Thanatos's hidden action: keeps it invisible and out of play. (C name func_006BF790; table 707AB0[10]; src/file1_only/game/enemies/thanatos/thanatos.c:93)
@@ -7660,7 +7679,7 @@ Thanatos_Hurt = 0x006C3BD0; // type:func
 Thanatos_WaitIfNotRoomOwner = 0x006C45B0; // type:func
 // src: BEHAVIOUR function: Returns which player the Thanatos would notice close behind it, if any. (C name func_006C4A00; called by func_006C44D0; src/file1_only/game/enemies/thanatos/thanatos_2.c:196)
 Thanatos_FindPlayerBehind = 0x006C4A00; // type:func
-// src: BEHAVIOUR function: Tells whether something blocks the straight line from the Thanatos to its target. (C name func_006C4AC0; called by func_006C15C0, func_006C1AC0; src/file1_only/game/enemies/thanatos/thanatos
+// src: BEHAVIOUR function: Tells whether something blocks the straight line from the Thanatos to its target. (C name func_006C4AC0; called by Thanatos_ChaseWalkStep, Thanatos_ChaseRunStep; src/file1_only/game/enemies/thanatos/thanatos
 Thanatos_IsPathToTargetBlocked = 0x006C4AC0; // type:func
 // src: BEHAVIOUR function: An empty action of unidentified enemy type 60. (C name func_006CCBA0; table 708460[3]; src/file1_only/game/enemies/type_60.c:62)
 Enemy60_UnusedActionThree = 0x006CCBA0; // type:func
@@ -7972,7 +7991,7 @@ Thanatos_PauseAfterEntryStep = 0x006C3B20; // type:func
 Thanatos_PickCalmAction = 0x006C44D0; // type:func
 // src: BEHAVIOUR function: Picks at random whether the Thanatos waits or gives chase once it sees a target. (C name func_006C4640; called by func_006BF7D0, func_006C09B0; src/file1_only/game/enemies/thanatos/thanatos_
 Thanatos_PickSpottedAction = 0x006C4640; // type:func
-// src: BEHAVIOUR function: Picks at random one of the Thanatos's attacks, or a short wait, for a target in reach. (C name func_006C4730; called by func_006C15C0, func_006C2B40; src/file1_only/game/enemies/thanatos/tha
+// src: BEHAVIOUR function: Picks at random one of the Thanatos's attacks, or a short wait, for a target in reach. (C name func_006C4730; called by Thanatos_ChaseWalkStep, func_006C2B40; src/file1_only/game/enemies/thanatos/tha
 Thanatos_PickAttack = 0x006C4730; // type:func
 // src: BEHAVIOUR function: In two rooms, counts how long the Thanatos and its target have been in different parts of the room. (C name func_006C4DB0; called by Thanatos_Update; src/file1_only/game/enemies/thanatos/thana
 Thanatos_CountTargetApartFrames = 0x006C4DB0; // type:func

@@ -2913,9 +2913,9 @@ clear_push_wall = 0x006CE3D0; // type:func guess
 run_push_wall = 0x006CE430; // type:func
 push_players_behind_wall = 0x006CE480; // type:func guess
 Thanatos_TurnHeadToTarget = 0x006CE870; // type:func
-// src: BEHAVIOUR function: Steps one of the Thanatos's values toward its limit and stops it there. (C name func_006BEDC0; called by func_006CFD10; src/both_games/game/enemies/thanatos/thanatos.c:77)
+// src: BEHAVIOUR function: Steps one of the Thanatos's values toward its limit and stops it there. (C name func_006BEDC0; called by Thanatos_UpdateScripted; src/both_games/game/enemies/thanatos/thanatos.c:77)
 Thanatos_StepRampValue = 0x006CEC40; // type:func
-// src: BEHAVIOUR function: Starts the Thanatos's hidden action, with no shadow and out of play. (C name func_006BF240; called by func_006BE760, func_006BEE80; src/both_games/game/enemies/thanatos/thanatos_2.c:30)
+// src: BEHAVIOUR function: Starts the Thanatos's hidden action, with no shadow and out of play. (C name func_006BF240; called by func_006BE760, Thanatos_Init; src/both_games/game/enemies/thanatos/thanatos_2.c:30)
 Thanatos_Hide = 0x006CF0B0; // type:func
 // src: BEHAVIOUR function: The Thanatos's hidden action: keeps it invisible and out of play. (C name func_006BF790; table 707AB0[10]; src/file1_only/game/enemies/thanatos/thanatos.c:93)
 Thanatos_Hidden = 0x006CF620; // type:func
@@ -2938,7 +2938,7 @@ func_006C4410 = 0x006D4980; // type:func
 func_006C4B00 = 0x006D5090; // type:func
 func_006C4DA0 = 0x006D5360; // type:func
 enter_actor_6f18a0_primary_four_or_seven = 0x006D5860; // type:func guess
-func_006C5950 = 0x006D5F80; // type:func
+Actor_PlaceAtModelZone = 0x006D5F80; // type:func
 place_actor_from_last_matching_category_one_scene_record_candidate = 0x006D6250; // type:func
 // src: BEHAVIOUR places actor on matching type-6 side zone and sets door action
 Zone_PlaceActorAtSide = 0x006D65E0; // type:func

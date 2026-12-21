@@ -293,7 +293,7 @@ s32 query_grid_b_first_list_with_triangle_segment_hit_candidate(f32 *prev, f32 *
                                                                 u8 *kind);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 
-void func_006C5950(Thing *t, void *rec, s32 kind);
+void Actor_PlaceAtModelZone(Thing *t, void *rec, s32 kind);
 void place_actor_from_last_matching_category_one_scene_record_candidate(Thing *t, void *rec);
 void Zone_PlaceActorAtSide(Thing *t, void *rec);
 void refresh_single_actor_active_room_transition_candidate(Thing *t, s32 a);
@@ -1834,7 +1834,7 @@ void Actor_PlaceFromRoomData(Thing *t, s16 id, void *rec, s32 kind) {
         switch ((u8)kind) {
         case 1:
         case 5:
-            func_006C5950(t, rec, kind);
+            Actor_PlaceAtModelZone(t, rec, kind);
             break;
         case 2:
             place_actor_from_last_matching_category_one_scene_record_candidate(t, rec);

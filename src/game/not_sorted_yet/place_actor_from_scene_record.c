@@ -14,6 +14,7 @@
 #include "ver.h"
 #include "effect.h"
 #include "vu0.h"
+#include "options.h"
 
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
@@ -800,6 +801,107 @@ void GiantSpider_StartAction1Step8(Thing *t) {
     t->act[1] = 8;
     t->act[2] = 0;
     t->act[3] = 0;
+}
+#endif
+
+#ifdef VERSION_F1
+/* A zone record of kind 0: a spot on one of the room's models. */
+typedef struct ModelZone {
+    u8 pad0[0x28 - 0x0];
+    struct ModelZone *next; /* 0x28 */
+    u8 pad2C[0x30 - 0x2C];
+    u8 type;                /* 0x30 */
+    u8 pad31[0x40 - 0x31];
+    s32 category;           /* 0x40 */
+    u8 pad44[0x4C - 0x44];
+    s32 pose;               /* 0x4C */
+    s32 spot;               /* 0x50 */
+    u8 pad54[0x58 - 0x54];
+    s32 yaw;                /* 0x58 */
+    u8 pad5C[0x60 - 0x5C];
+    s32 kind;               /* 0x60 */
+} ModelZone;
+
+extern u16 D_0048AFB4[][6];
+static inline s32 IsFlagged(u16 set, s32 mask) {
+    return set & mask;
+}
+extern u8 D_0023A8F0[];
+extern Vec3 D_006D7630[];
+
+/* Places a character on the last kind-0 zone of a category: on its room model's pose, moved by the zone's spot
+   offset, facing the zone's way. The zone's own kind picks the action (and a wait of 168 for kinds 1 and 3, or for
+   kind 0 once the room's switch for the category is done or in mode 5).
+   File 1 only. */
+void Actor_PlaceAtModelZone(PlacedActor *o, s32 category, s32 mode) {
+    ModelZone *rec;
+    ModelZone *last;
+    f32 dir[3];
+
+    if (gFreeZoneCount == 0x80) {
+        return;
+    }
+    rec = (ModelZone *)gZoneList;
+    last = NULL;
+    while (rec != NULL) {
+        if (rec->type != 0) {
+            rec = rec->next;
+            continue;
+        }
+        if (rec->category != (u8)category) {
+            rec = rec->next;
+            continue;
+        }
+        last = rec;
+        rec = rec->next;
+    }
+    if (last == NULL) {
+        return;
+    }
+    flmatGetTrans(&o->pos.x, POSE_MATRIX(last->pose));
+    o->unkABB = last->pose;
+    switch (last->kind) {
+    case 0:
+        if (IsFlagged(D_0048AFB4[gOptions.room][0], 1 << last->category)) {
+            o->unkACC = 168.0f;
+            o->action = D_0023A8F0[last->spot] + 0x1F;
+        } else if ((u8)mode == 5) {
+            o->unkACC = 168.0f;
+            o->action = D_0023A8F0[last->spot] + 0x1F;
+        } else {
+            o->action = D_0023A8F0[last->spot] + 1;
+        }
+        break;
+    case 1:
+        if ((u8)mode == 5) {
+            o->unkACC = 168.0f;
+            o->action = 0x2F;
+        } else {
+            o->unkACC = 168.0f;
+            o->action = 0x1A;
+        }
+        break;
+    case 2:
+        break;
+    case 3:
+        if ((u8)mode == 5) {
+            o->unkACC = 168.0f;
+            o->action = 0x30;
+        } else {
+            o->unkACC = 168.0f;
+            o->action = 0x29;
+        }
+        break;
+    }
+    if (o->action == 0x1A || o->action == 0x29) {
+        flvecApplyMat33(dir, &D_006D7630[last->spot].x, POSE_MATRIX(last->pose));
+    } else {
+        flvecApplyMat33(dir, &D_006D7600[last->spot].x, POSE_MATRIX(last->pose));
+    }
+    func_003404F0(&o->pos.x, &o->pos.x, dir);
+    o->yaw = o->unkAC8 = last->yaw;
+    o->target = o->pos;
+    o->placed = 1;
 }
 #endif
 

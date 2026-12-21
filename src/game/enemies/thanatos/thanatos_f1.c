@@ -94,6 +94,267 @@ void Thanatos_SetUp(Thing *t) {
     D_0023B298[t->act[1]](t);
 }
 
+typedef struct {
+    s32 v;
+    u8 pad[0x5C];
+} SetRowW;
+
+extern SetRowW D_0071A040[];
+extern SetRowW D_0071A044[];
+extern SetRowW D_0071A048[];
+extern void *D_00707D70[];
+extern void *D_0023B318[];       /* MAIN: its two hit sphere lists (hit_shapes.c) */
+extern Vec4f **D_006F4D2C[];
+u8 Enemy_FindFirstPlayerInPlay(Thing *t);
+void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void *memset(void *p, s32 c, u32 n);
+extern EnemySet gEnemySets[];
+void Thanatos_Hide(Thing *t);
+
+/* Action 0, step 0: sets it up when it appears. It targets the first player in play, builds its matrix, clears its
+   steps and timers, then starts the action its spawn kind (0xC2B) asks for: 0 waiting (action 5), 1 to 3 out of view
+   in action 9 or its current action (1 also sets three values of its enemy set), 4 hidden, any other waiting in
+   sub-step 1. Then it sets its first motion, its hp, its shadow, its hit spheres (D_0023B318) and collision.
+   File 1 only. */
+void Thanatos_Init(Thing *t) {
+    t->enemyFlags &= ~0x20;
+    t->target = D_0023BFF4 = &gPlayers[Enemy_FindFirstPlayerInPlay(t)];
+    FIELD(t, u8, 0xD25) = 0;
+    t->unkD68 = 0;
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)t->mtx);
+    t->visible = 0;
+    t->castsShadow = 0;
+    t->unk_D4A = 1;
+    memset(t->prevAct, 0, 4);
+    memset(&t->timer0, 0, 8);
+    t->timer0 = (60 / gFrameStep) * gEnemySets[t->set].startDelay;
+    t->timer0 = 0xB4 / gFrameStep; /* the line above is overwritten at once */
+    t->enemyFlags |= 0x201;
+    t->turnSpeed = 0x71C;
+    t->turnSpeed2 = 0x71C;
+    FIELD(t, s16, 0xD52) = 1;
+    FIELD(t, s16, 0xD54) = 0;
+    switch (t->unkC2B) {
+    case 0:
+        t->act[0] = 5;
+        t->act[1] = 0;
+        t->act[2] = 0;
+        t->act[3] = 0;
+        t->visible = 1;
+        t->castsShadow = 1;
+        break;
+    case 1:
+        t->act[1] = 1;
+        t->act[2] = 0;
+        t->act[3] = 0;
+        t->moveFlags = 0xF;
+        t->noHitTimer = 0xFF;
+        t->timer0 = 0xA;
+        D_0071A040[t->set].v = 0x12C0;
+        D_0071A044[t->set].v = 0;
+        D_0071A048[t->set].v = 0x21FC;
+        break;
+    case 2:
+        t->act[0] = 9;
+        t->act[1] = 0;
+        t->act[2] = 0;
+        t->act[3] = 0;
+        t->moveFlags = 0xF;
+        t->noHitTimer = 0xFF;
+        break;
+    case 3:
+        t->act[0] = 9;
+        t->act[1] = 1;
+        t->act[2] = 0;
+        t->act[3] = 0;
+        t->moveFlags = 0xF;
+        t->noHitTimer = 0xFF;
+        break;
+    case 4:
+        Thanatos_Hide(t);
+        break;
+    default:
+        t->act[0] = 5;
+        t->act[1] = 0;
+        t->act[2] = 1;
+        t->act[3] = 0;
+        t->visible = 1;
+        t->castsShadow = 1;
+        break;
+    }
+    func_006C4300(t, 0, 0, 0.0f, 0.0f);
+    t->moveScale = 1.0f;
+    t->unkC80 = 0;
+    FIELD(t, s16, 0x520) = -1;
+    t->knockDown = 0;
+    FIELD(t, u8, 0xD67) = 0;
+    t->nextNode = 0;
+    t->node = 0;
+    t->targetIndex = 0;
+    t->maxHp = t->hp;
+    for (gSharedLoopCounter = 0; gSharedLoopCounter < ((u8 *)t->anims)[1]; gSharedLoopCounter++) {
+        t->motionTracks[gSharedLoopCounter].unk1B = 0;
+    }
+    FIELD(t, u8, 0xD31) = 8;
+    FIELD(t, u8, 0xD43) = 0xC;
+    t->shadowDef = D_00707D70[0];
+    t->hitShape = D_0023B318[0];
+    *(Vec4f *)&t->unkC70 = **D_006F4D2C[0];
+    *(Vec4f *)t->sphere = *(Vec4f *)&t->unkC70;
+    *(Vec4f *)t->prevSphere = *(Vec4f *)t->sphere;
+    t->collMask = 0x20FFFF;
+    t->collMask2 = 0;
+    t->unk551 = 0x10;
+    t->lookBone = 0x16;
+    t->unkC84 = 1;
+}
+
+/* Its fall: speed (0xD58) and what the speed gains a frame (0xCC). */
+typedef struct {
+    u8 pad0[0xCC];
+    f32 accel[3];           /* 0xCC */
+    u8 padD8[0xD58 - 0xD8];
+    f32 vel[3];             /* 0xD58 */
+} LeapView;
+
+extern u32 D_0048ADA0[];
+extern f32 D_00707B70[];
+extern f32 D_00707B74[];
+extern f32 D_00707B78[];
+extern f32 D_00707B7C[];
+void send_once_actor_event_from_four_scenario_tables_candidate(Thing *t, s32 a);
+void *Effect_SpawnWithCounter(s32 id, Mat44 *m, f32 *ofs, s32 counter);
+void PlayerFlag_Put(s32 id, s32 on, u8 player);
+
+/* Its entrance by a leap into the room. It waits out its timer (at once when bit 31 of D_0048ADA0 is set), shows
+   itself with motion 0x11, marks its enemy set released, sets event flag 0x9F and aims at (4800, 0, 8700). Then it
+   leaps 22 ahead and 32 up, falling 2 a frame (D_00707B70 to D_00707B7C; the first values set are overwritten), lands
+   on its floor with motion 0xF and effect 0x81, and picks its next action once the motion and a short wait are over.
+   Meanwhile it sets event flag 0x42 after 6 frames and player flag 0x50 30 frames after that.
+   File 1 only. */
+void Thanatos_LeapIntoRoom(Thing *t) {
+    LeapView *v = (LeapView *)t;
+    Mat44 m;
+    Vec3 out;
+    Vec3 dir;
+
+    send_once_actor_event_from_four_scenario_tables_candidate(t, 0);
+    t->moveFlags = 0xF;
+    t->noHitTimer = 0xFF;
+    switch (t->act[2]) {
+    case 0:
+        if (D_0048ADA0[0] & 0x80000000) {
+            t->timer0 = 1;
+        }
+        if (--t->timer0 <= 0) {
+            t->act[2]++;
+            t->visible = 1;
+            t->castsShadow = 1;
+            func_006C4300(t, 0x11, 0, 0.0f, 0.0f);
+            clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+            t->unkC2B = 0;
+            gEnemySets[t->set].released = 1;
+            EvFlag_PutAsOurs(0x9F, 1);
+            t->timer0 = 0x32 / gFrameStep;
+            ((GoalView *)t)->goal.x = 4800.0f;
+            ((GoalView *)t)->goal.y = 0.0f;
+            ((GoalView *)t)->goal.z = 0x21FC;
+            t->tellOthers = 0x1E;
+        }
+        break;
+    case 1:
+        if (--t->timer0 <= 0) {
+            t->act[2]++;
+            t->act[3] = 1;
+            t->timer1 = 6 / gFrameStep;
+        }
+        break;
+    case 2:
+        t->act[2] = 3;
+        dir.x = 0.0f;
+        dir.y = 0.0f;
+        dir.z = 50.0f;
+        func_00340310(t->rot[0], t->rot[1], t->rot[2], &m);
+        flvecApplyMat33(&out, &dir, &m);
+        *(Vec3 *)v->vel = out;
+        v->vel[1] = 40.0f;
+        v->accel[0] = 0.0f;
+        v->accel[1] = -4.0f;
+        v->accel[2] = 2.5f;
+        dir.x = 0.0f;
+        dir.y = 0.0f;
+        dir.z = D_00707B70[0];
+        func_00340310(t->rot[0], t->rot[1], t->rot[2], &m);
+        flvecApplyMat33(&out, &dir, &m);
+        *(Vec3 *)v->vel = out;
+        v->vel[1] = D_00707B74[0];
+        v->accel[1] = D_00707B78[0];
+        v->accel[2] = D_00707B7C[0];
+        break;
+    case 3:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        t->noFloor = 1;
+        t->moveFlags = 1;
+        t->pos[1] += v->vel[1];
+        v->vel[1] += v->accel[1];
+        t->pos[0] += v->vel[0];
+        v->vel[0] += v->accel[0];
+        t->pos[2] += v->vel[2];
+        v->vel[2] += v->accel[2];
+        if (v->vel[1] < 0.0f) {
+            t->act[2]++;
+        }
+        break;
+    case 4:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        t->noFloor = 1;
+        t->moveFlags = 1;
+        t->pos[1] += v->vel[1];
+        v->vel[1] += v->accel[1];
+        t->pos[2] += v->vel[2];
+        if (t->pos[1] < t->floorY) {
+            t->act[2]++;
+            t->pos[1] = t->floorY;
+            func_006C4300(t, 0xF, 0, 0.0f, 10.0f);
+            clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+        }
+        break;
+    case 5:
+        t->act[2]++;
+        Effect_SpawnWithCounter(0x81, (Mat44 *)t->mtx, NULL, 0);
+        /* fall through */
+    case 6:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            t->act[2]++;
+            t->timer0 = 0x14 / gFrameStep;
+        }
+        break;
+    case 7:
+        if (--t->timer0 <= 0) {
+            Enemy_ForgetTargets(t);
+            func_006C4410(t);
+        }
+        break;
+    }
+    switch (t->act[3]) {
+    case 0:
+        break;
+    case 1:
+        if (--t->timer1 <= 0) {
+            t->act[3]++;
+            t->timer1 = 0x1E / gFrameStep;
+            EvFlag_PutAsOurs(0x42, 1);
+        }
+        break;
+    case 2:
+        if (--t->timer1 <= 0) {
+            t->act[3]++;
+            PlayerFlag_Put(0x50, 1, 0);
+        }
+        break;
+    }
+}
+
 /* Action 10: hides it and takes it out of play.
    File 1 only. */
 void Thanatos_Hidden(Thing *t) {
@@ -499,9 +760,99 @@ void enqueue_work_pointer_with_tags2_7(Thing *t);
 void forward_actor_6f18a0_one(Thing *t);
 s32 Enemy_IsSetInOtherRoom(Thing *t);
 void Thanatos_Hide(Thing *t);
-void func_006CFD10(Thing *t);
 
-/* The Thanatos's update, once a frame. A Thanatos with a def entry runs func_006CFD10 instead. Otherwise it saves
+extern Thing *D_0023C028;
+extern u8 D_0023C010;
+extern u8 D_0023C014;
+extern void (*D_00709210[])(Thing *t);
+s32 Thanatos_TakeHitB(Thing *t);
+void Enemy_SpawnEffect80OnBody(Thing *t);
+void Thanatos_StepRampValue(Thing *t);
+void Scr_StepNodeAnglePair(Thing *t);
+void Thing_StepCameraSequence(Thing *t);
+void func_006D34D0(Thing *t);
+
+/* The update of a Thanatos with a def entry (a scripted one), once a frame. Like Thanatos_Update it saves where it
+   was (and notes in D_0023C010 whether it moved), clears the frame's flags and motion move, measures how far its
+   target is, watches for the players (not in actions 3 and 4) and answers a pending hit (not in actions 0 and 4), but
+   it takes its collision sphere from the model's data until unkC80 is set, runs the functions of D_00709210, keeps
+   the dead flags (0x201) in step with its health, and counts down unkD48 and unk_D50. It roars every 30 frames.
+   File 1 only. */
+/* match: the action tests are && chains, not switches. */
+void Thanatos_UpdateScripted(Thing *t) {
+    D_0023C028 = t->target;
+    if (t->pos[0] == t->prevPos[0] && t->pos[2] == t->prevPos[2]) {
+        D_0023C010 = 0;
+    } else {
+        D_0023C010 = 1;
+    }
+    *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
+    *(ThanatosRot4 *)t->prevRot = *(ThanatosRot4 *)t->rot;
+    t->moveFlags = 0x10;
+    t->tellOthers = 0;
+    t->enemyFlags &= ~0x201;
+    t->noHitTimer = 0;
+    t->noFloor = 0;
+    t->unkC82 = 0;
+    D_0023C014 = 0;
+    t->rootMove[0] = t->rootMove[1] = t->rootMove[2] = 0.0f;
+    if ((s8)t->unkC80 == 0) {
+        *(Vec4f *)&t->unkC70 = *D_006F4D2C[0][1];
+        *(Vec4f *)t->sphere = *(Vec4f *)&t->unkC70;
+        *(Vec4f *)t->prevSphere = *(Vec4f *)t->sphere;
+    }
+    if ((D_0023C028 = t->target) != NULL) {
+        t->targetDist = Thing_GetPlayerDistance(t, D_0023C028->kind);
+    }
+    if (t->act[0] != 3 && t->act[0] != 4) {
+        Enemy_UpdatePlayerInterest(t, t->sightRange, t->sightAngle, t->unkBD0, 0);
+    }
+    if (t->act[0] != 0 && t->act[0] != 4 && t->hitPending != 0) {
+        Thanatos_TakeHitB(t);
+    }
+    Enemy_DecayKnockDown(t);
+    if (t->hp <= 0) {
+        t->enemyFlags |= 0x201;
+    } else {
+        t->enemyFlags &= ~0x201;
+    }
+    D_00709210[t->act[0]](t);
+    if (t->unk_4 != 0) {
+        Enemy_SpawnEffect80OnBody(t);
+    }
+    if (t->unkC82 == 0) {
+        if (D_0023C014 != 0) {
+            Actor_MoveByMotionStep(t);
+        } else {
+            build_rotated_actor_displacement_candidate_0062CA30(t);
+        }
+    } else {
+        memset(t->vel, 0, 12);
+    }
+    if (t->unkD48 > 0) {
+        t->unkD48--;
+    } else {
+        t->unkD48 = 0;
+    }
+    if (--t->unk_D4A <= 0) {
+        t->unk_D4A = 30;
+        request_spatial_actor_sound_bank12(t, 6, 0);
+    }
+    if (t->unk_D50 != 0) {
+        if (--t->unk_D50 <= 0) {
+            t->unk_D50 = 0;
+        }
+    }
+    Thanatos_TurnHeadToTarget(t, 1);
+    Thanatos_StepRampValue(t);
+    enqueue_work_pointer_with_tags2_7(t);
+    Scr_StepNodeAnglePair(t);
+    Thing_StepCameraSequence(t);
+    func_006D34D0(t);
+}
+
+
+/* The Thanatos's update, once a frame. A Thanatos with a def entry runs Thanatos_UpdateScripted instead. Otherwise it saves
    where it was, clears the frame's flags and motion move, measures how far its target is, watches for the players
    (not in actions 3, 4 and 10), answers a pending hit (not in actions 0 and 4) and runs the function of its action
    (D_00707AB0). Then it moves by its motion (by its motion's step when D_0023BFE0 is set), roars every 30 frames
@@ -510,7 +861,7 @@ void func_006CFD10(Thing *t);
 /* match: the action tests are switches, with the cases in the original's compare order. */
 void Thanatos_Update(Thing *t) {
     if (t->def != 0) {
-        func_006CFD10(t);
+        Thanatos_UpdateScripted(t);
         return;
     }
     D_0023BFF4 = t->target;

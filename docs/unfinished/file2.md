@@ -1173,7 +1173,7 @@ The scripts that run a room's events.
 | `func_006E1230` | `game` 006E1230 | 159 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls publish\_selected\_notification\_ID\_duration\_and\_active\_record\_candidate, Actor\_QueueReaction, display\_indexed\_task\_message\_without\_extra\_parameter\_candidate |
 | `func_006DA2D0` | `game` 006DA2D0 | 169 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Calls Enemy\_PickListedPlayer, func\_006D36F0 |
 | `func_006CCEE0` | `game` 006D6FE0 | 177 | [draft](../../src/game/scripts/scripts_3.c#L148) | Called by Script\_RunThread. Calls interpret\_context\_filtered\_room\_script |
-| `func_006C5950` | `game` 006D5F80 | 180 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | Called by Actor\_PlaceFromRoomData |
+| `Actor_PlaceAtModelZone` | `game` 006D5F80 | 180 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | As in the other game: Places a character on the last kind-0 zone of a category: on its room model's pose, moved by the zone's spot offset, facing the zone's way |
 | `func_006D38B0` | `game` 006D38B0 | 181 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | Calls PlayerFlag\_Put, dispatch\_interaction\_update\_mode\_zero\_through\_five\_adapter\_candidate, classify\_interaction\_status\_from\_room\_masks\_and\_scene\_slot\_state\_candidate |
 | `func_006E3600` | `game` 006E3600 | 189 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls Actor\_QueueReaction, PlayerFlag\_Put, create\_callback\_task |
 | `func_006D9E50` | `game` 006D9E50 | 205 | [scripts_14_f2.c](../../src/game/scripts/scripts_14_f2.c) | Called by func\_006CE5B0. Calls Thing\_GetPlayerDistance, Enemy\_UpdatePlayerInterest, Enemy\_DecayKnockDown |

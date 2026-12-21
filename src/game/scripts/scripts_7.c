@@ -90,7 +90,7 @@ void Knockback_StartRandomPair(u8 *args, u8 *slots);
 s32 func_006D4410(Thing *t);
 void func_006D4330(Thing *t);
 
-/* Takes a hit on Thanatos in its second update (func_006CFD10; Thanatos_TakeHit is the first one's): notes the attacker and from which eighth around it the hit came, shows the
+/* Takes a hit on Thanatos in its second update (Thanatos_UpdateScripted; Thanatos_TakeHit is the first one's): notes the attacker and from which eighth around it the hit came, shows the
    hit effect and takes up to 500 damage (a fifth of it, and it turns on the attacker, unless it is in its reaction
    4). In reaction 4 it ignores the hit through most of the first motion and staggers late in the second. A kill
    starts action 4 and sets event flags 0x9C and 0x9B (variant 0xB) or 0x9A; damage result 2 starts action 2/3,

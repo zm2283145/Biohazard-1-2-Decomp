@@ -314,6 +314,294 @@ void Thanatos_ReturnHomeStep(Thing *t) {
     }
 }
 
+extern u8 D_0023B2D0[8];
+u32 func_006C21E0(Thing *t);
+s32 Thanatos_IsPathToTargetBlocked(Thing *t, u8 kind); /* match: called with the target's kind too, which it ignores */
+s8 resolve_actor_route_goal(Thing *t, s32 slot, f32 *out, f32 *a, f32 *b);
+void Thanatos_PickAttack(Thing *t);
+s32 func_006C4EE0(Thing *t);
+
+/* Action 6, step 0: walks after its target. It starts running (step 1, with a random sub-step from D_0023B2D0) as
+   soon as func_006C21E0 gives a speed; it stops (func_006C4410) once its interest in the target drops under 0xFA,
+   attacks a target within 170 and goes home (action 1, step 4) when func_006C4EE0 says so. It heads straight for the
+   target, or by the route map while something blocks the way, taking a new route point within 100 and every 600
+   frames. Sub-steps 2 and 3 turn it half round when the target starts out of view.
+   File 1 only. */
+void Thanatos_ChaseWalkStep(Thing *t) {
+    HomeView *g = (HomeView *)t;
+    f32 speed;
+
+    t->parts[33] |= 1;
+    switch (t->act[2]) {
+    case 0xFF:
+        t->tellOthers = 0x40;
+        /* fall through */
+    case 0:
+        t->act[2] = 1;
+        t->unkD68 = 0;
+        if (Thing_IsInView(t, &g->goal.x, 0x7FF8) == 0) {
+            t->act[2] = 2;
+            func_006C4300(t, 7, 0, 0.0f, 10.0f);
+            clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+            return;
+        }
+        if (D_00707EA6[0] != (u16)t->layers[0].motion) {
+            func_006C4300(t, 3, 0, 0.0f, 10.0f);
+        }
+        break;
+    case 1:
+        speed = (f32)func_006C21E0(t);
+        if (speed) {
+            t->act[1] = 1;
+            or_primary_animation_track_flags_82(t);
+            func_006C4300(t, 4, 0, speed, 10.0f);
+            t->act[3] = D_0023B2D0[random_number(1) & 7];
+            t->parts[33] = 0;
+            return;
+        }
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (t->interest[0][t->targetIndex] < 0xFA) {
+            func_006C4410(t);
+            return;
+        }
+        if (gate_related_actor_admission_by_room_owner_authority_candidate(t, D_0023BFF4, 0x4718, 0, 170.0f)) {
+            Thanatos_PickAttack(t);
+            return;
+        }
+        if (func_006C4EE0(t)) {
+            t->act[0] = 1;
+            t->act[1] = 4;
+            t->act[2] = 0xFF;
+            t->act[3] = 0;
+            return;
+        }
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            t->act[2]++;
+            t->timer0 = 4 / gFrameStep;
+            func_006C4300(t, 3, 0, 0.0f, 10.0f);
+        }
+        return;
+    case 3:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->timer0 <= 0) {
+            t->act[2] = 1;
+            t->rot[1] ^= -0x8000;
+        }
+        return;
+    }
+    if (Thanatos_IsPathToTargetBlocked(t, D_0023BFF4->kind)) {
+        if (t->unkD68 != 0) {
+            if (--t->timer1 <= 0 || FIELD(t, s16, 0xD54) >= 0x1E) {
+                D_0023BFE4 = 0.0f;
+            } else {
+                D_0023BFEC = g->goal.x - t->pos[0];
+                D_0023BFE8 = g->goal.z - t->pos[2];
+                D_0023BFE4 = Math_SafeSqrt(D_0023BFEC * D_0023BFEC + D_0023BFE8 * D_0023BFE8);
+            }
+        } else {
+            D_0023BFE4 = 0.0f;
+        }
+        if (D_0023BFE4 <= 100.0f) {
+            t->node = t->nextNode;
+            t->nextNode = resolve_actor_route_goal(t, t->targetIndex, &g->goal.x, D_0023BFF4->pos, t->pos);
+            t->timer1 = 0x258 / gFrameStep;
+        }
+        t->unkD68 = 1;
+    } else {
+        t->unkD68 = 0;
+        D_0023BFEC = g->goal.x - t->pos[0];
+        D_0023BFE8 = g->goal.z - t->pos[2];
+        if (Math_SafeSqrt(D_0023BFEC * D_0023BFEC + D_0023BFE8 * D_0023BFE8) <= 100.0f) {
+            t->node = t->nextNode;
+            t->nextNode = resolve_actor_route_goal(t, t->targetIndex, &g->goal.x, D_0023BFF4->pos, t->pos);
+            t->timer1 = 0x258 / gFrameStep;
+        }
+        g->goal.x = D_0023BFF4->pos[0];
+        g->goal.z = D_0023BFF4->pos[2];
+    }
+    if (t->targetHidden != 0) {
+        t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
+            t->turnSpeed2, 0xE38, 0);
+    } else {
+        t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
+            t->turnSpeed, 0x6AA4, t->unkC84);
+    }
+}
+
+/* Its jump: the fall speed (0xD58) and what the speed gains a frame (0xCC), and its height above the floor (0x4EC). */
+typedef struct {
+    u8 pad0[0xCC];
+    f32 accel[3];           /* 0xCC */
+    u8 padD8[0x4EC - 0xD8];
+    f32 lift;               /* 0x4EC */
+    u8 pad4F0[0xD58 - 0x4F0];
+    f32 vel[3];             /* 0xD58 */
+} JumpView;
+
+s32 filter_kind_by_distance(Thing *t, s32 kind);
+void request_spatial_actor_sound_bank12(Thing *t, s32 sound, s32 a);
+extern f32 D_00239D54;
+
+/* Action 6, step 1: runs after its target. It switches to any other player in reach (sub-step 5), goes home
+   (action 1, step 4) when func_006C4EE0 says so, and stops to swipe (sub-step 2, then action 1) or leaps (sub-step 5)
+   as filter_kind_by_distance allows its planned attack. Sub-step 5 leaps on frame 14, 30 or 44 of the run with
+   sound 0x33; sub-step 6 rises while the leap is under way and ends it (func_006C4410) on the motion's event. It
+   steers like the walk step, by the route map while something blocks the way.
+   File 1 only. */
+void Thanatos_ChaseRunStep(Thing *t) {
+    HomeView *g = (HomeView *)t;
+    JumpView *v = (JumpView *)t;
+    f32 dist;
+
+    switch (t->act[2]) {
+    case 0xFF:
+        t->act[3] = D_0023B2D0[random_number(1) & 7];
+        t->tellOthers = 0x40;
+        /* fall through */
+    case 0:
+        t->act[2] = 1;
+        t->unkD68 = 0;
+        if (Thing_IsInView(t, &g->goal.x, 0x7FF8) == 0) {
+            t->act[2] = 3;
+            t->parts[33] |= 1;
+            func_006C4300(t, 7, 0, 0.0f, 10.0f);
+            clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+            return;
+        }
+        if (D_00707EA6[3] != (u16)t->layers[0].motion) {
+            or_primary_animation_track_flags_82(t);
+            func_006C4300(t, 4, 0, 0.0f, 10.0f);
+        }
+        t->parts[33] = 0;
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        for (gSharedLoopCounter = 0; gSharedLoopCounter < 4; gSharedLoopCounter++) {
+            if (t->targetIndex != gSharedLoopCounter
+                && gate_related_actor_admission_by_room_owner_authority_candidate(t, &gPlayers[gSharedLoopCounter],
+                       0x4718, 0, 170.0f)) {
+                D_0023BFF4 = (Thing *)&gPlayers[gSharedLoopCounter];
+                t->target = D_0023BFF4;
+                t->targetIndex = gSharedLoopCounter;
+                t->act[2] = 5;
+                return;
+            }
+        }
+        if (func_006C4EE0(t)) {
+            t->act[0] = 1;
+            t->act[1] = 4;
+            t->act[2] = 0xFF;
+            t->act[3] = 0;
+            return;
+        }
+        switch ((u8)filter_kind_by_distance(t, t->act[3])) {
+        case 1:
+        case 2:
+            t->act[2] = 2;
+            func_006C4300(t, 5, 0, 0.0f, 5.0f);
+            clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+            t->parts[33] |= 1;
+            return;
+        case 3:
+            t->act[2] = 5;
+            break;
+        }
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            t->act[0] = 1;
+            t->act[1] = 0;
+            t->act[2] = 0;
+            t->act[3] = 0;
+        }
+        return;
+    case 3:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            t->act[2]++;
+            t->timer0 = 4 / gFrameStep;
+            func_006C4300(t, 4, 0, 0.0f, 10.0f);
+        }
+        return;
+    case 4:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->timer0 <= 0) {
+            t->act[2] = 1;
+            t->rot[1] ^= -0x8000;
+            t->parts[33] = 0;
+        }
+        return;
+    case 5: {
+        u16 f;
+
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        f = (u16)(u32)t->layers[0].frame & 0x7FFE;
+        if (f == 0xE || f == 0x1E || f == 0x2C) {
+            t->act[2]++;
+            t->parts[33] |= 1;
+            v->vel[2] = 6.0f;
+            v->accel[2] = D_00239D54;
+            request_spatial_actor_sound_bank12(t, 0x33, 0);
+            func_006C4300(t, 6, 0, 16.0f, 10.0f);
+            clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+            return;
+        }
+        break;
+    }
+    case 6:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (((MotionTrack *)&t->layers[0])->event & 0x40) {
+            func_006C4410(t);
+            return;
+        }
+        if (t->layers[0].frame >= 36.0f) {
+            if (v->vel[2] > 0.0f) {
+                v->lift += v->vel[2];
+                v->vel[2] += v->accel[2];
+            }
+        }
+        return;
+    }
+    if (Thanatos_IsPathToTargetBlocked(t, D_0023BFF4->kind)) {
+        if (t->unkD68 != 0) {
+            if (--t->timer1 <= 0 || FIELD(t, s16, 0xD54) >= 0x1E) {
+                dist = 0.0f;
+            } else {
+                D_0023BFEC = g->goal.x - t->pos[0];
+                D_0023BFE8 = g->goal.z - t->pos[2];
+                dist = Math_SafeSqrt(D_0023BFEC * D_0023BFEC + D_0023BFE8 * D_0023BFE8);
+            }
+        } else {
+            dist = 0.0f;
+        }
+        if (dist <= 100.0f) {
+            t->node = t->nextNode;
+            t->nextNode = resolve_actor_route_goal(t, t->targetIndex, &g->goal.x, D_0023BFF4->pos, t->pos);
+            t->timer1 = 0x258 / gFrameStep;
+        }
+        t->unkD68 = 1;
+    } else {
+        t->unkD68 = 0;
+        D_0023BFEC = g->goal.x - t->pos[0];
+        D_0023BFE8 = g->goal.z - t->pos[2];
+        if (Math_SafeSqrt(D_0023BFEC * D_0023BFEC + D_0023BFE8 * D_0023BFE8) <= 100.0f) {
+            t->node = t->nextNode;
+            t->nextNode = resolve_actor_route_goal(t, t->targetIndex, &g->goal.x, D_0023BFF4->pos, t->pos);
+            t->timer1 = 0x258 / gFrameStep;
+        }
+        g->goal.x = D_0023BFF4->pos[0];
+        g->goal.z = D_0023BFF4->pos[2];
+    }
+    if (t->targetHidden != 0) {
+        t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
+            t->turnSpeed2, 0xE38, 0);
+    } else {
+        t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
+            t->turnSpeed, 0x6AA4, 1);
+    }
+}
+
 /* Starts action 7 (sub-step 0xFF) at the place and heading it has saved (0xD14, 0xD4C). In rooms 0x50 and 0x56 a table
    picks step 0 or 1; elsewhere it is step 0.
    File 1 only. */

@@ -10446,7 +10446,7 @@ game,func_006D57E0,0x6d57e0,120,version,src/game/scripts/scripts_11_f2.c,False,F
 game,enter_actor_6f18a0_primary_four_or_seven,0x6d5860,44,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,func_006D5890,0x6d5890,536,version,src/game/scripts/scripts_18_f2.c,False,False,True
 game,MotionEvents_006C5480,0x6d5ab0,1228,version,src/game/scripts/scripts_11_f2.c,False,False,True
-game,func_006C5950,0x6d5f80,720,original,,False,False,True
+game,Actor_PlaceAtModelZone,0x6d5f80,720,original,,False,False,True
 game,place_actor_from_last_matching_category_one_scene_record_candidate,0x6d6250,908,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,Zone_PlaceActorAtSide,0x6d65e0,444,shared,src/game/not_sorted_yet/not_sorted_yet_8.c,False,False,True
 game,Actor_PlaceFromRoomData,0x6d67a0,208,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True

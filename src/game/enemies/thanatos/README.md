@@ -46,11 +46,16 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
+| `Thanatos_UpdateScripted` | The update of a scripted Thanatos (one with a def entry), once a frame |
+| `Thanatos_Init` | Action 0, step 0: sets it up when it appears and starts the action its spawn kind asks for |
+| `Thanatos_LeapIntoRoom` | Its entrance: shows itself, leaps into the room and lands, setting event flags 0x9F and 0x42 and player flag 0x50 |
 | `Thanatos_SetUp` | Action 0, setting up: runs the function of its current step |
 | `Thanatos_Hidden` | Action 10: hides it and takes it out of play |
 | `Thanatos_Roam` | Action 1, walking its route: runs the function of its current step |
 | `Thanatos_RouteAheadStep` | Action 1, steps 2 and 3: goes from node to node, taking the one most nearly ahead each time, until it runs out of nodes or time |
 | `Thanatos_ReturnHomeStep` | Action 1, step 4: heads back to its saved place, taking any other player it notices on the way as its target |
+| `Thanatos_ChaseWalkStep` | Action 6, step 0: walks after its target, by the route map when something is in the way |
+| `Thanatos_ChaseRunStep` | Action 6, step 1: runs after its target, swiping or leaping when it is in reach |
 | `Thanatos_WanderStep` | Action 1, step 0: wanders from node to node of the room's route map, turning to the next one when it is within 100 |
 | `filter_kind_by_distance` | Whether attack kind (1 to 3) still reaches its target: returns kind, or 0 when the target is further than 300, 150 or 200 |
 | `Thanatos_GoToNextRoom` | Action 8, heading for the next room: runs the function of its current step |

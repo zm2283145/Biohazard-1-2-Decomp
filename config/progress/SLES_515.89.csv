@@ -4170,7 +4170,7 @@ address,size,name,source
 0x69a310,44,enter_actor_6f18a0_primary_four_or_seven,src/game/enemies/thanatos/thanatos.c
 0x69a340,448,,
 0x69a500,1228,MotionEvents_006C5480,src/game/player/player_3.c
-0x69a9d0,736,,
+0x69a9d0,728,Actor_PlaceAtModelZone,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x69acb0,912,,
 0x69b040,448,Zone_PlaceActorAtSide,src/game/not_sorted_yet/not_sorted_yet_8.c
 0x69b200,208,,

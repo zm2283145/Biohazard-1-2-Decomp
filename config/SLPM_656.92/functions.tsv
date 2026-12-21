@@ -4484,7 +4484,7 @@ game	006D57E0	30	func_006D57E0	C
 game	006D5860	11	enter_actor_6f18a0_primary_four_or_seven	C	
 game	006D5890	134	func_006D5890	C	6DDBE0 6D4870 55EFB0 55EB00
 game	006D5AB0	307	MotionEvents_006C5480	C	6DEAD0 57DC40 57D840
-game	006D5F80	180	func_006C5950	left	
+game	006D5F80	180	Actor_PlaceAtModelZone	left	
 game	006D6250	227	place_actor_from_last_matching_category_one_scene_record_candidate	C	5433F0 543DC0
 game	006D65E0	111	Zone_PlaceActorAtSide	C	
 game	006D67A0	52	Actor_PlaceFromRoomData	C	6D5F80 6D6250 6D65E0

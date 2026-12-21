@@ -10067,9 +10067,9 @@ game,Thanatos_TurnHeadToTarget,0x6be9f0,800,shared,src/game/enemies/thanatos/tha
 game,count_frames_in_same_cell,0x6bed10,168,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,Thanatos_StepRampValue,0x6bedc0,156,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,Thanatos_SetUp,0x6bee60,28,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
-game,func_006BEE80,0x6bee80,952,original,,False,False,True
+game,Thanatos_Init,0x6bee80,952,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,Thanatos_Hide,0x6bf240,44,shared,src/game/enemies/thanatos/thanatos_2.c,False,False,True
-game,func_006BF270,0x6bf270,1312,original,,False,False,True
+game,Thanatos_LeapIntoRoom,0x6bf270,1312,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,Thanatos_Hidden,0x6bf790,24,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,Thanatos_Roam,0x6bf7b0,32,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,Thanatos_WanderStep,0x6bf7d0,1388,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
@@ -10088,8 +10088,8 @@ game,Thanatos_IsInStrikeFrames,0x6c1150,288,shared,src/game/enemies/thanatos/tha
 game,Thanatos_SetTurnToPoint,0x6c1270,216,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
 game,Thanatos_TurnAndWatchTarget,0x6c1350,472,shared,src/game/enemies/thanatos/thanatos_turn_and_watch.c,False,False,True
 game,Thanatos_Chase,0x6c1530,132,shared,src/game/enemies/thanatos/thanatos_count_apart_frames.c,False,False,True
-game,func_006C15C0,0x6c15c0,1280,original,,False,False,True
-game,func_006C1AC0,0x6c1ac0,1824,original,,False,False,True
+game,Thanatos_ChaseWalkStep,0x6c15c0,1280,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
+game,Thanatos_ChaseRunStep,0x6c1ac0,1824,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
 game,func_006C21E0,0x6c21e0,248,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
 game,filter_kind_by_distance,0x6c22e0,200,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,func_006C23B0,0x6c23b0,92,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
@@ -10131,7 +10131,7 @@ game,test_actor_6f18a0_target_class_is_one,0x6c5210,120,version,src/game/enemies
 game,enter_actor_6f18a0_primary_four_or_seven,0x6c5290,44,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,tick_actor_6f18a0_primary_four,0x6c52c0,444,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,MotionEvents_006C5480,0x6c5480,1228,shared,src/game/player/player_3.c,False,False,True
-game,func_006C5950,0x6c5950,720,original,,False,False,True
+game,Actor_PlaceAtModelZone,0x6c5950,720,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,place_actor_from_last_matching_category_one_scene_record_candidate,0x6c5c20,908,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,Zone_PlaceActorAtSide,0x6c5fb0,444,shared,src/game/not_sorted_yet/not_sorted_yet_8.c,False,False,True
 game,Actor_PlaceFromRoomData,0x6c6170,208,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
@@ -10236,7 +10236,7 @@ game,script_op_condition_flag_bank,0x6cf9b0,236,shared,src/game/scripts/scripts_
 game,script_op_1ad_mark_active_first_three,0x6cfaa0,104,version,src/game/scripts/scripts_11_f1.c,False,False,True
 game,script_op_give_slot_partner_item,0x6cfb10,224,version,src/game/scripts/scripts_17_f1.c,False,False,True
 game,script_op_give_partner_item,0x6cfbf0,276,version,src/game/scripts/scripts_17_f1.c,False,False,True
-game,func_006CFD10,0x6cfd10,788,original,,False,False,True
+game,Thanatos_UpdateScripted,0x6cfd10,788,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,Thing_StepCameraSequence,0x6d0030,280,shared,src/game/scripts/camera_step_sequence.c,False,False,True
 game,func_006D0150,0x6d0150,528,version,src/game/scripts/scripts_12_f1.c,False,False,True
 game,func_006D0360,0x6d0360,72,shared,src/game/scripts/scripts_2.c,False,False,True
@@ -10244,7 +10244,7 @@ game,func_006D03B0,0x6d03b0,1156,original,,False,False,True
 game,func_006D0840,0x6d0840,564,original,,False,False,True
 game,func_006D0A80,0x6d0a80,380,shared,src/game/scripts/scripts_2.c,False,False,True
 game,func_006D0C00,0x6d0c00,312,version,src/game/scripts/scripts_11_f1.c,False,False,True
-game,func_006D0D40,0x6d0d40,1040,original,,False,False,True
+game,Thanatos_ScriptedRouteAheadStep,0x6d0d40,1040,version,src/game/scripts/scripts_12_f1.c,False,False,True
 game,func_006D1150,0x6d1150,108,version,src/game/scripts/scripts_f1.c,False,False,True
 game,func_006D11C0,0x6d11c0,296,version,src/game/scripts/scripts_11_f1.c,False,False,True
 game,func_006D12F0,0x6d12f0,112,shared,src/game/scripts/scripts_2.c,False,False,True
@@ -10253,11 +10253,11 @@ game,Scr_MotionStepSpawningFloorEffects,0x6d1530,840,version,src/game/scripts/sc
 game,func_006D1880,0x6d1880,1856,original,,False,False,True
 game,func_006D1FC0,0x6d1fc0,292,shared,src/game/scripts/scripts_6.c,False,False,True
 game,func_006D20F0,0x6d20f0,104,version,src/game/scripts/scripts_f1.c,False,False,True
-game,func_006D2160,0x6d2160,1076,original,,False,False,True
-game,func_006D25A0,0x6d25a0,1416,original,,False,False,True
+game,Thanatos_ScriptedChaseWalkStep,0x6d2160,1076,version,src/game/scripts/scripts_12_f1.c,False,False,True
+game,Thanatos_ScriptedChaseRunStep,0x6d25a0,1416,version,src/game/scripts/scripts_12_f1.c,False,False,True
 game,func_006D2B30,0x6d2b30,240,version,src/game/scripts/scripts_11_f1.c,False,False,True
 game,func_006D2C20,0x6d2c20,112,shared,src/game/scripts/scripts_2.c,False,False,True
-game,func_006D2C90,0x6d2c90,1668,original,,False,False,True
+game,Thanatos_ScriptedJumpAtTarget,0x6d2c90,1668,version,src/game/scripts/scripts_12_f1.c,False,False,True
 game,func_006D3320,0x6d3320,80,shared,src/game/scripts/scripts_6.c,False,False,True
 game,func_006D3370,0x6d3370,344,shared,src/game/scripts/scripts_6.c,False,False,True
 game,func_006D34D0,0x6d34d0,60,version,src/game/scripts/scripts_11_f1.c,False,False,True
