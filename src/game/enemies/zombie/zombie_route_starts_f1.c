@@ -170,7 +170,7 @@ void Zombie_WaitAtDoor(Thing *t) {
     case 1:
     case 6:
         t->act[2] = 3;
-        FIELD(t, u8, 0xD7A) = 1;
+        FIELD(t, u8, VER(0xD7A, 0xD7A)) = 1;
         t->timer1 = 0x78 / gFrameStep;
         t->noHitTimer = 0xFF;
         Zombie_SetMotionBlend(t, 8, 0);
@@ -179,7 +179,7 @@ void Zombie_WaitAtDoor(Thing *t) {
         break;
     case 4:
         t->act[2] = 5;
-        FIELD(t, u8, 0xD7A) = 1;
+        FIELD(t, u8, VER(0xD7A, 0xD7A)) = 1;
         t->timer1 = 0x1E;
         t->noHitTimer = 0xFF;
         Actor_StartDoorModelProgram(t, (u8)t->doorModel);
@@ -206,13 +206,13 @@ void Zombie_WalkOutOfDoorStart(Thing *t) {
     *(Vec3 *)t->pos = FIELD(t, Vec3, 0xABC);
     dir = t->unkD45;
     if (dir == 1) {
-        FIELD(t, u8, 0xD7C) = 1;
+        FIELD(t, u8, VER(0xD7C, 0xD7C)) = 1;
         Zombie_SetMotionBlend(t, 0xC, 0);
     } else if (dir == -1) {
-        FIELD(t, u8, 0xD7C) = 2;
+        FIELD(t, u8, VER(0xD7C, 0xD7C)) = 2;
         Zombie_SetMotionBlend(t, 0xE, 0);
     } else {
-        FIELD(t, u8, 0xD7C) = 0;
+        FIELD(t, u8, VER(0xD7C, 0xD7C)) = 0;
         Zombie_SetMotionBlend(t, 8, 0);
     }
     activate_actor_animation_track_banks(t);

@@ -780,11 +780,11 @@ typedef struct {
     u8 attackerSlot;    /* 0x149 */
     u8 attackerKind2;   /* 0x14A */
     u8 attackerSlot2;   /* 0x14B */
-    u8 pad14C[0xB3C - 0x14C];
+    u8 pad14C[CHR(0xB3C) - CHR(0x14C)];
     DrawObjFull *target; /* 0xB3C */
 } ReportView;
 typedef struct {
-    u8 pad0[0x1096];
+    u8 pad0[CHR(0x1096)];
     u8 hitBy;           /* 0x1096 */
     u8 hitTo;           /* 0x1097 */
 } HitLinkView;
@@ -797,7 +797,7 @@ void Net_ReportHit(DrawObjFull *o) {
 #ifdef VERSION_F2
     DrawObjFull *p = ((ReportView *)o)->target;
 #else
-    DrawObjFull *p = FIELD(o, DrawObjFull *, 0xB24);
+    DrawObjFull *p = FIELD(o, DrawObjFull *, CHR(0xB24));
 #endif
 
 #ifdef VERSION_F2
@@ -3651,7 +3651,7 @@ typedef struct {
     u8 pad14E[0x4];
     u16 f14E;
     u8 f150;
-    u8 padC5E[0xC5E - 0x151];
+    u8 padC5E[CHR(0xC5E) - CHR(0x151)];
     u16 fC5E;
 } HitView;
 
@@ -4926,11 +4926,11 @@ s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how) {
             Char_StartMotion(o, 0x2001, 0.0f, -20.0f);
             break;
         }
-        FIELD(o, s16, 0xC4E) = Char_GetTurnSpeed(o);
-        if (FIELD(o, s16, 0xC4E) == 0) {
+        FIELD(o, s16, CHR(0xC4E)) = Char_GetTurnSpeed(o);
+        if (FIELD(o, s16, CHR(0xC4E)) == 0) {
             o->timer3 = 0.0f;
         } else {
-            o->timer3 = flAbs((s16)(o->moveHeading - o->unk92) / FIELD(o, s16, 0xC4E));
+            o->timer3 = flAbs((s16)(o->moveHeading - o->unk92) / FIELD(o, s16, CHR(0xC4E)));
         }
         sgn = 1;
         if ((s16)(o->moveHeading - o->unk92) < 0) {
@@ -4949,7 +4949,7 @@ s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how) {
             break;
         }
         if (sgn == -1) {
-            FIELD(o, s16, 0xC4E) = -FIELD(o, s16, 0xC4E);
+            FIELD(o, s16, CHR(0xC4E)) = -FIELD(o, s16, CHR(0xC4E));
         }
         activate_actor_animation_track_banks(o);
         o->unk4E4[0] = 0;
@@ -4959,7 +4959,7 @@ s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how) {
         o->moveSum[1] = o->moveStart[1] - o->pos[1];
         o->moveSum[2] = o->moveStart[2] - o->pos[2];
         if (o->timer3 < 7) {
-            FIELD(o, s16, 0xC4E) = FIELD(o, s16, 0xC4E) * ((1.0f + o->timer3) / 6.0f);
+            FIELD(o, s16, CHR(0xC4E)) = FIELD(o, s16, CHR(0xC4E)) * ((1.0f + o->timer3) / 6.0f);
             o->timer3 = 6;
         }
         o->moveSum[0] /= o->timer3;
@@ -4996,7 +4996,7 @@ s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how) {
             break;
         }
         o->timer3 = (o->motionTracks[0].endFrame - 12.0f) / sp;
-        FIELD(o, s16, 0xC4E) = (s16)(o->moveHeading - o->unk92) / o->timer3;
+        FIELD(o, s16, CHR(0xC4E)) = (s16)(o->moveHeading - o->unk92) / o->timer3;
         o->moveSum[0] = o->pos[0];
         o->moveSum[1] = o->pos[1];
         o->moveSum[2] = o->pos[2];
@@ -5004,7 +5004,7 @@ s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how) {
     case 0xF1:
         if (o->timer3 != 0) {
             o->timer3--;
-            o->unk92 += FIELD(o, s16, 0xC4E);
+            o->unk92 += FIELD(o, s16, CHR(0xC4E));
             a[0] = o->moveStart[0] - o->moveSum[0];
             a[1] = o->moveStart[1] - o->moveSum[1];
             a[2] = o->moveStart[2] - o->moveSum[2];
@@ -5046,7 +5046,7 @@ s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how) {
             o->unk4E4[0] = 0;
             o->unk4E4[1] = 0;
             o->unk4E4[2] = 0;
-            o->unk92 += FIELD(o, s16, 0xC4E);
+            o->unk92 += FIELD(o, s16, CHR(0xC4E));
             o->pos[0] += o->moveSum[0];
             o->pos[1] += o->moveSum[1];
             o->pos[2] += o->moveSum[2];
@@ -5082,7 +5082,7 @@ s32 Char_SlideToDoorSpot(DrawObjFull *o) {
         o->moveSum[0] = o->pos[0];
         o->moveSum[1] = o->pos[1];
         o->moveSum[2] = o->pos[2];
-        FIELD(o, s16, 0xC4E) = o->unk92;
+        FIELD(o, s16, CHR(0xC4E)) = o->unk92;
         if (o->status & 0x80) {
             Char_StartMotion(o, 0x2003, 0.0f, -16.0f);
             o->timer3 = gOptions.halfRate != 0 ? 8 : 16;
@@ -5150,7 +5150,7 @@ s32 Char_SlideToDoorSpot(DrawObjFull *o) {
             }
             o->timer3--;
             interpolate_position_smooth(o->pos, o->moveSum, o->moveStart, n - o->timer3, n);
-            Angle_Ease(&o->unk92, &FIELD(o, s16, 0xC4E), &o->moveHeading, n - o->timer3, n);
+            Angle_Ease(&o->unk92, &FIELD(o, s16, CHR(0xC4E)), &o->moveHeading, n - o->timer3, n);
             if (o->timer3 == 0) {
                 o->pos[0] = o->moveStart[0];
                 o->pos[1] = o->moveStart[1];

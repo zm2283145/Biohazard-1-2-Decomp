@@ -62,7 +62,7 @@ void approach_fixed_exit_then_deactivate(Thing *t) {
     g->goal.y = goal.y;
     g->goal.z = goal.z;
     Npc_WalkTo(t, &goal.x);
-    if (!(FIELD(t, s32, 0xBA0) & 0x80000)) {
+    if (!(FIELD(t, s32, CHR(0xBA0)) & 0x80000)) {
         if (g->mode != 1) {
             t->act[0] = 0;
             t->act[1] = 0;
@@ -79,7 +79,7 @@ void approach_fixed_exit_then_deactivate(Thing *t) {
         *(Vec3 *)t->pos = dest;
         t->rot[1] = -0x4000;
         advance_room_route_script_phase_and_clear_local_subphase_state_candidate(t);
-        FIELD(t, s32, 0x1150) = 0;
+        FIELD(t, s32, CHR(0x1150)) = 0;
         /* @bug: called without the actor it takes. */
         save_actor_6d6de0_transform();
     }
@@ -185,7 +185,7 @@ void rotate_then_relocate_actor(Npc *n) {
         n->walkHeading = 0x4000;
         return;
     case 1:
-        if (FIELD(n, s8, 0xFCC) == 0) {
+        if (FIELD(n, s8, CHR(0xFCC)) == 0) {
             n->scriptStep[2]++;
             n->visible = 0;
             return;

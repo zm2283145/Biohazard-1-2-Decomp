@@ -27,7 +27,7 @@ void approach_scenario29_fixed_position(Thing *t) {
     g->goal.y = v.y;
     g->goal.z = v.z;
     Npc_WalkTo(t, &g->goal.x);
-    if (!(FIELD(t, s32, 0xBA0) & 0x80000)) {
+    if (!(FIELD(t, s32, CHR(0xBA0)) & 0x80000)) {
         if (g->mode != 1) {
             t->act[0] = 0;
             t->act[1] = 0;

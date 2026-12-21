@@ -2,6 +2,7 @@
 /* Scissortail (type 36). */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "options.h"
 #include "gamedecl.h"
@@ -56,7 +57,7 @@ void Scissortail_BuildMatrixAndMove(Thing *t) {
     flmatInit(m);
     func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
     if (t->posture) {
-        flQuatCnv(&FIELD(t, f32, 0xD18), q);
+        flQuatCnv(&FIELD(t, f32, VER(0xD18, 0xD18)), q);
         flmatMul33_2(m, q);
     }
     flvecApplyMat33(v, &t->pushLocal[0], m);

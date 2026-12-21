@@ -193,9 +193,9 @@ void Zombie_MoveKind4(Thing *t) {
 void Zombie_MoveKind5(Thing *t) {
     if (Zone_FindContainingPoint(t->params[3],
                                                                                             t->pos) != 0) {
-        FIELD(t, s16, 0xD60) = 1;
+        FIELD(t, s16, VER(0xD60, 0xD60)) = 1;
     } else {
-        FIELD(t, s16, 0xD60) = 0;
+        FIELD(t, s16, VER(0xD60, 0xD60)) = 0;
     }
     jtbl_006E4A10[t->act[1]](t);
 }

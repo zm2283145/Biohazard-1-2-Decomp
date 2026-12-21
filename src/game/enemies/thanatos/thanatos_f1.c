@@ -119,7 +119,7 @@ void Thanatos_Hide(Thing *t);
 void Thanatos_Init(Thing *t) {
     t->enemyFlags &= ~0x20;
     t->target = D_0023BFF4 = &gPlayers[Enemy_FindFirstPlayerInPlay(t)];
-    FIELD(t, u8, 0xD25) = 0;
+    FIELD(t, u8, VER(0xD25, 0xD25)) = 0;
     t->unkD68 = 0;
     func_00340310(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)t->mtx);
     t->visible = 0;
@@ -132,8 +132,8 @@ void Thanatos_Init(Thing *t) {
     t->enemyFlags |= 0x201;
     t->turnSpeed = 0x71C;
     t->turnSpeed2 = 0x71C;
-    FIELD(t, s16, 0xD52) = 1;
-    FIELD(t, s16, 0xD54) = 0;
+    FIELD(t, s16, VER(0xD52, 0xD52)) = 1;
+    FIELD(t, s16, VER(0xD54, 0xD54)) = 0;
     switch (t->unkC2B) {
     case 0:
         t->act[0] = 5;
@@ -187,7 +187,7 @@ void Thanatos_Init(Thing *t) {
     t->unkC80 = 0;
     FIELD(t, s16, 0x520) = -1;
     t->knockDown = 0;
-    FIELD(t, u8, 0xD67) = 0;
+    FIELD(t, u8, VER(0xD67, 0xD67)) = 0;
     t->nextNode = 0;
     t->node = 0;
     t->targetIndex = 0;
@@ -195,8 +195,8 @@ void Thanatos_Init(Thing *t) {
     for (gSharedLoopCounter = 0; gSharedLoopCounter < ((u8 *)t->anims)[1]; gSharedLoopCounter++) {
         t->motionTracks[gSharedLoopCounter].unk1B = 0;
     }
-    FIELD(t, u8, 0xD31) = 8;
-    FIELD(t, u8, 0xD43) = 0xC;
+    FIELD(t, u8, VER(0xD31, 0xD31)) = 8;
+    FIELD(t, u8, VER(0xD43, 0xD43)) = 0xC;
     t->shadowDef = D_00707D70[0];
     t->hitShape = D_0023B318[0];
     *(Vec4f *)&t->unkC70 = **D_006F4D2C[0];
@@ -213,7 +213,7 @@ void Thanatos_Init(Thing *t) {
 typedef struct {
     u8 pad0[0xCC];
     f32 accel[3];           /* 0xCC */
-    u8 padD8[0xD58 - 0xD8];
+    u8 padD8[VER(0xD58, 0xD58) - VER(0xD8, 0xD8)];
     f32 vel[3];             /* 0xD58 */
 } LeapView;
 

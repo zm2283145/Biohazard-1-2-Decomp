@@ -69,7 +69,7 @@ void Neptune_Update(Thing *t) {
     t->rootMove[2] = 0;
     t->rootMove[1] = 0;
     t->rootMove[0] = 0;
-    FIELD(t, s8, 0xCE8) = 0;
+    FIELD(t, s8, VER(0xCE8, 0xCE8)) = 0;
     if ((D_0023BFAC = t->target) != NULL) {
         t->targetDist = Thing_GetPlayerDistance(t, D_0023BFAC->kind);
     }
@@ -89,14 +89,14 @@ void Neptune_Update(Thing *t) {
     }
     Neptune_ForceDepth((u8 *)t);
     if (((CoolView *)t)->cool0 > 0) {
-        FIELD(t, s16, 0xCE4) = ((CoolView *)t)->cool0 - 1;
+        FIELD(t, s16, VER(0xCE4, 0xCE4)) = ((CoolView *)t)->cool0 - 1;
     } else {
-        FIELD(t, s16, 0xCE4) = 0;
+        FIELD(t, s16, VER(0xCE4, 0xCE4)) = 0;
     }
     if (((CoolView *)t)->cool1 > 0) {
-        FIELD(t, s16, 0xCE6) = ((CoolView *)t)->cool1 - 1;
+        FIELD(t, s16, VER(0xCE6, 0xCE6)) = ((CoolView *)t)->cool1 - 1;
     } else {
-        FIELD(t, s16, 0xCE6) = 0;
+        FIELD(t, s16, VER(0xCE6, 0xCE6)) = 0;
     }
     enqueue_work_pointer_with_tags2_7(t);
     Neptune_SendActionOnline(t);
@@ -166,13 +166,13 @@ void Neptune_LeapStep(Thing *t) {
         t->pos[0] -= 1.0f;
         if (t->pos[0] < 250.0f) {
             t->act[2]++;
-            FIELD(t, f32, 0xCDC) = -6.0f;
+            FIELD(t, f32, VER(0xCDC, 0xCDC)) = -6.0f;
             t->unkD0 = 0.0f;
         }
         break;
     case 5:
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        t->pos[1] += FIELD(t, f32, 0xCDC);
+        t->pos[1] += FIELD(t, f32, VER(0xCDC, 0xCDC));
         t->vel[1] += t->unkD0;
         if (t->pos[1] <= -1380.0f) {
             Neptune_ResetForNextAttack(t);
@@ -184,11 +184,11 @@ void Neptune_LeapStep(Thing *t) {
     switch (t->act[3]) {
     case 0:
         t->act[3]++;
-        FIELD(t, f32, 0xCDC) = 10.0f;
+        FIELD(t, f32, VER(0xCDC, 0xCDC)) = 10.0f;
         t->unkD0 = 0.0f;
         break;
     case 1:
-        t->pos[1] += FIELD(t, f32, 0xCDC);
+        t->pos[1] += FIELD(t, f32, VER(0xCDC, 0xCDC));
         t->vel[1] += t->unkD0;
         if (!(t->pos[1] < -1280.0f)) {
             t->act[3]++;

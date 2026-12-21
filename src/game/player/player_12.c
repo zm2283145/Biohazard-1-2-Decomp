@@ -3,6 +3,7 @@
 /* The players when a room starts. */
 
 #include "common.h"
+#include "ver.h"
 #include "options.h"
 #include "game.h"
 #include "object.h"
@@ -444,7 +445,7 @@ void Players_Update(void) {
             p->itemEvents = 0;
         }
         p->hasTarget = 0;
-        FIELD(p, u8, 0x10D1) = 0;   /* (its unk10A9: File 2's fields past 0xFB0 aren't all mapped) */
+        FIELD(p, u8, CHR(0x10D1)) = 0;   /* (its unk10A9: File 2's fields past 0xFB0 aren't all mapped) */
         if (disabled_feature_query_zero(8)) {
             p->status |= 0x10000000;
         } else {

@@ -199,7 +199,7 @@ void Leechman_Flinch(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        Leechman_PlayMotion(t, (FIELD(t, u8, 0xB1F) & 1) + 0x17, 0.0f);
+        Leechman_PlayMotion(t, (FIELD(t, u8, VER(0xB1F, 0xB1F)) & 1) + 0x17, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:

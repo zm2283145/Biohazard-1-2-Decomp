@@ -283,7 +283,7 @@ void Zombie_ComeInDoorStart(Thing *t) {
     flvecRotY(&off.x, kTwoPi * (f32)(s32)(u16)t->rot[1] / 65536.0f);
     t->pos[0] += off.x;
     t->pos[2] += off.z;
-    FIELD(t, Vec3, 0xD48) = *(Vec3 *)t->pos;
+    FIELD(t, Vec3, VER(0xD48, 0xD48)) = *(Vec3 *)t->pos;
     if (v->active != 0) {
         switch (v->kind) {
         default:
@@ -293,7 +293,7 @@ void Zombie_ComeInDoorStart(Thing *t) {
         case 7:
             t->act[2] = 1;
             t->shadow = 1;
-            FIELD(t, u8, 0xD7A) = 1;
+            FIELD(t, u8, VER(0xD7A, 0xD7A)) = 1;
             t->timer1 = D_006E56E0[D_0071A06E[t->set].v];
             Zombie_SetMotionBlend(t, 8, 0);
             activate_actor_animation_track_banks(t);
@@ -306,7 +306,7 @@ void Zombie_ComeInDoorStart(Thing *t) {
             case 6:
                 t->act[2] = 1;
                 t->shadow = 1;
-                FIELD(t, u8, 0xD7A) = 1;
+                FIELD(t, u8, VER(0xD7A, 0xD7A)) = 1;
                 t->timer1 = D_006E56E0[D_0071A06E[t->set].v];
                 Zombie_SetMotionBlend(t, 8, 0);
                 activate_actor_animation_track_banks(t);
@@ -319,7 +319,7 @@ void Zombie_ComeInDoorStart(Thing *t) {
                 break;
             case 4:
                 t->act[2] = 3;
-                FIELD(t, u8, 0xD7A) = 1;
+                FIELD(t, u8, VER(0xD7A, 0xD7A)) = 1;
                 t->timer1 = 0x1E;
                 Actor_StartDoorModelProgram(t, v->arg);
                 Zombie_SetMotionBlend(t, 0, 0);
@@ -390,7 +390,7 @@ void Zombie_ComeInLinkedDoorStart(Thing *t) {
         flvecRotY(&off.x, kTwoPi * (f32)(s32)(u16)t->rot[1] / 65536.0f);
         t->pos[0] += off.x;
         t->pos[2] += off.z;
-        FIELD(t, Vec3, 0xD48) = *(Vec3 *)t->pos;
+        FIELD(t, Vec3, VER(0xD48, 0xD48)) = *(Vec3 *)t->pos;
         if (v->active != 0) {
             switch (v->kind) {
             default:
@@ -400,7 +400,7 @@ void Zombie_ComeInLinkedDoorStart(Thing *t) {
             case 7:
                 t->act[2] = 1;
                 t->shadow = 1;
-                FIELD(t, u8, 0xD7A) = 1;
+                FIELD(t, u8, VER(0xD7A, 0xD7A)) = 1;
                 t->timer1 = D_006E56E0[D_0071A06E[t->set].v];
                 Zombie_SetMotionBlend(t, 8, 0);
                 activate_actor_animation_track_banks(t);
@@ -413,7 +413,7 @@ void Zombie_ComeInLinkedDoorStart(Thing *t) {
                 case 6:
                     t->act[2] = 1;
                     t->shadow = 1;
-                    FIELD(t, u8, 0xD7A) = 1;
+                    FIELD(t, u8, VER(0xD7A, 0xD7A)) = 1;
                     t->timer1 = D_006E56E0[D_0071A06E[t->set].v];
                     Zombie_SetMotionBlend(t, 8, 0);
                     activate_actor_animation_track_banks(t);
@@ -426,7 +426,7 @@ void Zombie_ComeInLinkedDoorStart(Thing *t) {
                     break;
                 case 4:
                     t->act[2] = 3;
-                    FIELD(t, u8, 0xD7A) = 1;
+                    FIELD(t, u8, VER(0xD7A, 0xD7A)) = 1;
                     t->timer1 = 0x1E;
                     Actor_StartDoorModelProgram(t, v->arg);
                     Zombie_SetMotionBlend(t, 0, 0);

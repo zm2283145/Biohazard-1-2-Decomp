@@ -2,6 +2,7 @@
 /* Gamma hunter (type 23). */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 
 /* The gamma hunter's own fields, which thing.h does not have yet. */
@@ -64,7 +65,7 @@ void GammaHunter_TurnInPlaceStep(Thing *t) {
 typedef struct {
     u8 pad0[0x1EC];
     f32 endFrame;       /* 0x1EC: its motion's last frame */
-    u8 pad1F0[0xD08 - 0x1F0];
+    u8 pad1F0[VER(0xD08, 0xD08) - VER(0x1F0, 0x1F0)];
     f32 fallSpeed;      /* 0xD08 */
 } GammaJumpView;
 
@@ -188,7 +189,7 @@ void GammaHunter_LeapStep(Thing *t) {
 typedef struct {
     u8 pad0[0x115];
     u8 bits;            /* 0x115: bit 0 */
-    u8 pad116[0xB1E - 0x116];
+    u8 pad116[VER(0xB1E, 0xB1E) - VER(0x116, 0x116)];
     u8 canGrab;         /* 0xB1E */
     u8 padB1F[0xD04 - 0xB1F];
     f32 step[3];        /* 0xD04 */

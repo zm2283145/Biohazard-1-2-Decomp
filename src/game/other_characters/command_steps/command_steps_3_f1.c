@@ -27,7 +27,7 @@ extern u8 D_0070C180[];
 void wait_global4_then_resolve_target_enqueue(Thing *t) {
     GoalView *g = (GoalView *)t;
 
-    if (!(FIELD(t, s32, 0xBA0) & 0x80000)) {
+    if (!(FIELD(t, s32, CHR(0xBA0)) & 0x80000)) {
         if (g->mode != 0) {
             t->act[0] = 0;
             t->act[1] = 0;

@@ -246,7 +246,7 @@ extern u8 D_0071A05A[];
    Both games. */
 #ifdef VERSION_F2
 void Enemy_ClearAndSendEvent(Thing *t, s32 flag) {
-    FIELD(t, u8, 0xC48) = 0;
+    FIELD(t, u8, VER(0xC48, 0xC48)) = 0;
     D_0071A05A[t->set * 0x60] = 0;
     if (flag == 0) {
         conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
@@ -591,7 +591,7 @@ void Zombie_EnterHitReaction(Thing *t) {
             break;
         case 2:
             Zombie_PickStagger(t);
-            if (FIELD(t, u8, 0xB1F) == 0) {
+            if (FIELD(t, u8, VER(0xB1F, 0xB1F)) == 0) {
                 t->posture = 2;
             } else {
                 t->posture = 1;

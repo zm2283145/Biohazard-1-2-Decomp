@@ -417,7 +417,7 @@ void Zombie_HalfTurnGrabFace(Thing *t) {
     if (t->grabAnswer == 1) {
         if (Thing_TakeCandidateTarget(t) != 0) {
             request_spatial_actor_sound_bank12(t, 0xE, 0);
-            if (FIELD(t, u8, 0xB1F) == 0) {
+            if (FIELD(t, u8, VER(0xB1F, 0xB1F)) == 0) {
                 Enemy_EnterState(t, 2, 0);
                 return;
             }
@@ -496,7 +496,7 @@ void Zombie_ReactByHitSide(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        if (FIELD(t, u8, 0xB1F) == 0) {
+        if (FIELD(t, u8, VER(0xB1F, 0xB1F)) == 0) {
             Zombie_SetMotionBlend(t, 0x21, 0);
             break;
         }
@@ -612,7 +612,7 @@ void Zombie_WaitAtDoorByStatus(Thing *t) {
     case 1:
     case 6:
         t->act[2] = 3;
-        FIELD(t, s8, 0xD7A) = 1;
+        FIELD(t, s8, VER(0xD7A, 0xD7A)) = 1;
         t->timer1 = 0x78 / gFrameStep;
         t->noHitTimer = 0xFF;
         Zombie_SetMotionBlend(t, 8, 0);
@@ -637,7 +637,7 @@ void Zombie_EnterDoorStepByStatus(Thing *t) {
     case 6:
         t->act[2] = 1;
         t->shadow = 1;
-        FIELD(t, s8, 0xD7A) = 1;
+        FIELD(t, s8, VER(0xD7A, 0xD7A)) = 1;
         t->timer1 = D_006E56E0[*(s16 *)(D_0071A06E + t->set * 0x60)];
         Zombie_SetMotionBlend(t, 8, 0);
         activate_actor_animation_track_banks(t);
@@ -645,7 +645,7 @@ void Zombie_EnterDoorStepByStatus(Thing *t) {
         break;
     case 4:
         t->act[2] = 3;
-        FIELD(t, s8, 0xD7A) = 1;
+        FIELD(t, s8, VER(0xD7A, 0xD7A)) = 1;
         t->timer1 = 0x1E;
         Actor_StartDoorModelProgram(t, (u8)t->doorModel);
         break;

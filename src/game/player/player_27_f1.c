@@ -195,7 +195,7 @@ void consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candida
 
     flmatInit(m);
     func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
-    if (FIELD(t, u8, 0xBA3) != 0) {
+    if (FIELD(t, u8, CHR(0xBA3)) != 0) {
         flQuatCnv((f32 *)((u8 *)t + 0xD18), q);
         flmatMul33_2(m, q);
     }
@@ -307,8 +307,8 @@ void route_auxiliary_descriptor_room_and_parameter_type_eight_message(AuxDesc *d
 void dispatch_class64_script_phases(Thing *t) {
     u32 phase;
 
-    if (FIELD(t, u16, 0xBB4) == 0x64) {
-        phase = FIELD(t, u32, 0x1150);
+    if (FIELD(t, u16, CHR(0xBB4)) == 0x64) {
+        phase = FIELD(t, u32, CHR(0x1150));
         switch (phase) {
         case 0:
         case 3:
@@ -334,16 +334,16 @@ void dispatch_class64_script_phases(Thing *t) {
             repeat_motion_c_variant_one_after_nearby_target_fcc_completion_candidate(t);
             return;
         case 20:
-            FIELD(t, s32, 0xBA0) |= 0x400000;
+            FIELD(t, s32, CHR(0xBA0)) |= 0x400000;
             steer_motion_two(t);
             return;
         case 21:
-            FIELD(t, s32, 0xBA0) |= 0x400000;
+            FIELD(t, s32, CHR(0xBA0)) |= 0x400000;
             recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate(t);
             return;
         }
     } else {
-        FIELD(t, s32, 0xBA0) |= 0x400000;
+        FIELD(t, s32, CHR(0xBA0)) |= 0x400000;
         t->noHitTimer = 0xFF;
         Npc_StepMotionEightIdle(t);
     }

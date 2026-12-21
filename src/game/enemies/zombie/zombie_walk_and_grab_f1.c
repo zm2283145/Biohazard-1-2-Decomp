@@ -283,7 +283,7 @@ void Zombie_PatrolEntry(Thing *t) {
     Enemy_TurnTowardPoint(t, (f32 *)t->unkC44, t->turnSpeed);
     if (tick_actor_animation_tracks_candidate(t, 1.0f) == 1) {
         t->act[2]++;
-        Zombie_SetMotionBlend(t, FIELD(t, s16, 0xD62), 0);
+        Zombie_SetMotionBlend(t, FIELD(t, s16, VER(0xD62, 0xD62)), 0);
         activate_actor_animation_track_banks(t);
         return;
     }
@@ -1060,7 +1060,7 @@ void Zombie_ProbeZoneAhead(Thing *t) {
             }
             activate_actor_animation_track_banks(t);
             t->timer1 = 0x78 / gFrameStep;
-            FIELD(t, s8, 0xD7A) = 1;
+            FIELD(t, s8, VER(0xD7A, 0xD7A)) = 1;
             t->noHitTimer = 0xFF;
             break;
         default:
@@ -1126,7 +1126,7 @@ void Zombie_WaitForDoorSwitch(Thing *t) {
     case 6:
         t->act[2] = 1;
         t->shadow = 1;
-        FIELD(t, s8, 0xD7A) = 1;
+        FIELD(t, s8, VER(0xD7A, 0xD7A)) = 1;
         t->timer1 = D_006E56E0[D_0071A06E[t->set].v];
         Zombie_SetMotionBlend(t, 8, 0);
         activate_actor_animation_track_banks(t);
@@ -1146,7 +1146,7 @@ void Zombie_WaitForDoorSwitch(Thing *t) {
 /* Kind 5 zombies: picks how to idle: walk its route (step 1) when it is in its zone, else patrol (step 0xA).
    File 1 only. */
 void Zombie_ChooseIdleStep(Thing *t) {
-    if (FIELD(t, s16, 0xD60) != 0) {
+    if (FIELD(t, s16, VER(0xD60, 0xD60)) != 0) {
         t->nextStep = 1;
     } else {
         t->nextStep = 0xA;

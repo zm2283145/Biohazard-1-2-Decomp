@@ -200,7 +200,7 @@ void AlphaHunter_Flinch(Thing *t) {
     case 0:
         t->act[2]++;
         AlphaHunter_ChangeMotion(
-            t, FIELD(t, u8, 0xB1F) != 0 ? 9 : random_number(1) % 3 + 6);
+            t, FIELD(t, u8, VER(0xB1F, 0xB1F)) != 0 ? 9 : random_number(1) % 3 + 6);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
@@ -257,7 +257,7 @@ void AlphaHunter_FallAfterStrongHit(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        if (FIELD(t, u8, 0xB1F) == 0) {
+        if (FIELD(t, u8, VER(0xB1F, 0xB1F)) == 0) {
             AlphaHunter_ChangeMotion(t, 0x1E);
         } else {
             AlphaHunter_ChangeMotion(t, 0x1D);

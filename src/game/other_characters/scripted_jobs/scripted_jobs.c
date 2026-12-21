@@ -245,7 +245,7 @@ void Npc_StopFollowing(Npc *n) {
         pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 3);
     }
 #ifdef VERSION_F2
-    FIELD(n, u8, 0x103E) = 0;
+    FIELD(n, u8, CHR(0x103E)) = 0;
     n->status &= ~0x8000000;
 #else
     n->unk1020 = 0;

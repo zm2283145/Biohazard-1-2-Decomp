@@ -46,8 +46,8 @@ void set_actor_action_one_secondary_80_and_tail_snapshot(DrawObjFull *o) {
 /* Gives an NPC the command sel (0x114C, 0x114D).
    File 1 only. */
 void queue_actor_command_secondary_selector_byte_candidate(void *o, u8 sel) {
-    FIELD(o, u8, 0x114C) = 1;
-    FIELD(o, u8, 0x114D) = sel;
+    FIELD(o, u8, CHR(0x114C)) = 1;
+    FIELD(o, u8, CHR(0x114D)) = sel;
 }
 
 /* Marks the character (0xBD0) and sets D_0048AEA8.

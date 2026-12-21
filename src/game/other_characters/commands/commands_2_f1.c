@@ -123,7 +123,7 @@ void idle_until_global_4b9c04_bit_one_then_advance_room_route_phase_candidate(Th
 
     switch (v->phase) {
     case 0:
-        if (!(FIELD(t, s32, 0xBA0) & 0x80000)) {
+        if (!(FIELD(t, s32, CHR(0xBA0)) & 0x80000)) {
             if (v->held != 0) {
                 t->act[0] = 0;
                 t->act[1] = 0;
@@ -150,12 +150,12 @@ void idle_until_global_4b9c04_bit_one_then_advance_room_route_phase_candidate(Th
 /* Saves the actor's position, facing, room and phase into its slot of the saved record table.
    File 1 only. */
 void save_actor_6d6de0_transform(Thing *t) {
-    SavedRec *r = &D_003614F0[FIELD(t, u8, 0xFB5)];
+    SavedRec *r = &D_003614F0[FIELD(t, u8, CHR(0xFB5))];
 
     r->pos = *(Vec3 *)&t->pos[0];
     r->yaw = t->rot[1];
     r->room = t->scenario;
-    r->phase = FIELD(t, s32, 0x1150);
+    r->phase = FIELD(t, s32, CHR(0x1150));
 }
 
 /* Runs the room script while the NPC lives; when it is hurt or dead, sets its state, zeroes its health and sends

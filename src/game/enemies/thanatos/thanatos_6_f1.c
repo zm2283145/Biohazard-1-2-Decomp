@@ -2,6 +2,7 @@
 /* Thanatos Tyrant (type 43). Its actions are listed at the top of thanatos_f1.c. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "object.h"
 #include "savedtarget.h"
@@ -35,7 +36,7 @@ s16 periodically_recompute_target_heading_and_return_limited_turn_step_candidate
 
 /* The next point of its route. */
 typedef struct {
-    u8 pad0[0xC44];
+    u8 pad0[VER(0xC44, 0xC44)];
     Vec3 goal;              /* 0xC44 */
 } GoalView;
 
@@ -174,7 +175,7 @@ extern f32 D_0023BFE4;
 
 /* Where it goes back to, and its heading there. */
 typedef struct {
-    u8 pad0[0xC44];
+    u8 pad0[VER(0xC44, 0xC44)];
     Vec3 goal;              /* 0xC44 */
     u8 padC50[0xD14 - 0xC50];
     Vec3 home;              /* 0xD14 */
@@ -393,7 +394,7 @@ void Thanatos_ChaseWalkStep(Thing *t) {
     }
     if (Thanatos_IsPathToTargetBlocked(t, D_0023BFF4->kind)) {
         if (t->unkD68 != 0) {
-            if (--t->timer1 <= 0 || FIELD(t, s16, 0xD54) >= 0x1E) {
+            if (--t->timer1 <= 0 || FIELD(t, s16, VER(0xD54, 0xD54)) >= 0x1E) {
                 D_0023BFE4 = 0.0f;
             } else {
                 D_0023BFEC = g->goal.x - t->pos[0];
@@ -436,7 +437,7 @@ typedef struct {
     f32 accel[3];           /* 0xCC */
     u8 padD8[0x4EC - 0xD8];
     f32 lift;               /* 0x4EC */
-    u8 pad4F0[0xD58 - 0x4F0];
+    u8 pad4F0[VER(0xD58, 0xD58) - VER(0x4F0, 0x4F0)];
     f32 vel[3];             /* 0xD58 */
 } JumpView;
 
@@ -565,7 +566,7 @@ void Thanatos_ChaseRunStep(Thing *t) {
     }
     if (Thanatos_IsPathToTargetBlocked(t, D_0023BFF4->kind)) {
         if (t->unkD68 != 0) {
-            if (--t->timer1 <= 0 || FIELD(t, s16, 0xD54) >= 0x1E) {
+            if (--t->timer1 <= 0 || FIELD(t, s16, VER(0xD54, 0xD54)) >= 0x1E) {
                 dist = 0.0f;
             } else {
                 D_0023BFEC = g->goal.x - t->pos[0];
@@ -612,34 +613,34 @@ void func_006C0840(Thing *t) {
     t->act[3] = 0;
     switch (t->scenario) {
     case 0x50:
-        if (D_0023B2EE[FIELD(t, u8, 0xD6C)] == 1) {
+        if (D_0023B2EE[FIELD(t, u8, VER(0xD6C, 0xD6C))] == 1) {
             t->act[1] = 0;
         } else {
             t->act[1] = 1;
         }
         break;
     case 0x56:
-        if (D_0023B310[FIELD(t, u8, 0xD6C)] == 1) {
+        if (D_0023B310[FIELD(t, u8, VER(0xD6C, 0xD6C))] == 1) {
             t->act[1] = 0;
         } else {
             t->act[1] = 1;
         }
         break;
     }
-    *(Vec3 *)t->pos = FIELD(t, Vec3, 0xD14);
-    t->rot[1] = FIELD(t, s16, 0xD4C);
+    *(Vec3 *)t->pos = FIELD(t, Vec3, VER(0xD14, 0xD14));
+    t->rot[1] = FIELD(t, s16, VER(0xD4C, 0xD4C));
 }
 
 /* Whether its route point (unkC44) is the place saved at 0xD14.
    File 1 only. */
 u8 Thanatos_IsRouteSetToSavedPlace(Thing *t) {
-    if (FIELD(t, f32, 0xD14) != ((f32 *)t->unkC44)[0]) {
+    if (FIELD(t, f32, VER(0xD14, 0xD14)) != ((f32 *)t->unkC44)[0]) {
         return 0;
     }
-    if (FIELD(t, f32, 0xD18) != ((f32 *)t->unkC44)[1]) {
+    if (FIELD(t, f32, VER(0xD18, 0xD18)) != ((f32 *)t->unkC44)[1]) {
         return 0;
     }
-    return FIELD(t, f32, 0xD1C) == ((f32 *)t->unkC44)[2];
+    return FIELD(t, f32, VER(0xD1C, 0xD1C)) == ((f32 *)t->unkC44)[2];
 }
 
 /* Whether its route point (unkC44) is where to stand for the door it is heading for (0xABC).
@@ -744,7 +745,7 @@ void func_006C23B0(Thing *t) {
 
 /* Its jump: how far it moves each frame (0xD58). */
 typedef struct {
-    u8 pad0[0xD58];
+    u8 pad0[VER(0xD58, 0xD58)];
     f32 jump[3];        /* 0xD58 */
 } ThanatosJumpView;
 #define JUMP(t) (((ThanatosJumpView *)(t))->jump)

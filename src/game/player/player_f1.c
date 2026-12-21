@@ -705,10 +705,10 @@ void Char_UseHandItemAtDoorSpot(DrawObjFull *o) {
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        FIELD(o, f32, 0xC34) = o->standPos[0];
-        FIELD(o, f32, 0xC3C) = o->standPos[2];
-        FIELD(o, f32, 0xC38) = o->pos[1];
-        FIELD(o, s16, 0xC4C) = o->standHeading;
+        FIELD(o, f32, CHR(0xC34)) = o->standPos[0];
+        FIELD(o, f32, CHR(0xC3C)) = o->standPos[2];
+        FIELD(o, f32, CHR(0xC38)) = o->pos[1];
+        FIELD(o, s16, CHR(0xC4C)) = o->standHeading;
         Char_StepToDoorSpot(o, 0);
         break;
     default:

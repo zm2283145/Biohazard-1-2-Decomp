@@ -115,12 +115,12 @@ void Caterpillar_PlayMotionChain(Thing *t) {
     case 0xFF:
         t->timer1 = 90 / gFrameStep;
         t->tellOthers = 0x3D;
-        Caterpillar_SetMotion(t, D_006D74A0[FIELD(t, u8, 0xCE7) * 4], 0, 0.0f, 10.0f);
+        Caterpillar_SetMotion(t, D_006D74A0[FIELD(t, u8, VER(0xCE7, 0xCE7)) * 4], 0, 0.0f, 10.0f);
         t->act[2] = 1;
         break;
     default:
         if (tick_animation_and_report_timer_expiry(t)) {
-            row = D_006D74A0 + FIELD(t, u8, 0xCE7) * 4;
+            row = D_006D74A0 + FIELD(t, u8, VER(0xCE7, 0xCE7)) * 4;
             m = row[t->act[2]];
             t->act[2]++;
             if (m == 0xFF) {
@@ -232,7 +232,7 @@ void Caterpillar_ChooseMoveStep(Thing *t) {
         t->timer1 = D_0023A8D8[(u16)random_number(1) & 3];
         t->timer1 /= gFrameStep;
         if (t->act[1] == 1) {
-            FIELD(t, u8, 0xCE7) = (u16)random_number(1) % 2;
+            FIELD(t, u8, VER(0xCE7, 0xCE7)) = (u16)random_number(1) % 2;
         }
     }
 }
@@ -285,7 +285,7 @@ void Caterpillar_ApplyLocalDisplacement(DrawObjFull *o) {
     f32 v[3];
 
     flmatInit((f32 *)&m);
-    func_00340310(o->unk90, FIELD(o, s16, 0xCE4), o->unk94, &m);
+    func_00340310(o->unk90, FIELD(o, s16, VER(0xCE4, 0xCE4)), o->unk94, &m);
     flvecApplyMat33(v, (f32 *)((u8 *)o + 0xCD8), (f32 *)&m);
     o->pos[0] += v[0];
     /* match: IdF32 loads the y and z displacement before the position; a plain += loads the position first. */

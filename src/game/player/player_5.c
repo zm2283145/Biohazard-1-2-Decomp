@@ -263,12 +263,12 @@ void actor_action_one_state1b_root_distance(DrawObjFull *o) {
         or_primary_animation_track_flags_82(o);
         Char_StartMotion(o, 0x204B, 0.0f, 10.0f);
         activate_actor_animation_track_banks(o);
-        FIELD(o, f32, 0xC40) = o->rootMove[0];
+        FIELD(o, f32, CHR(0xC40)) = o->rootMove[0];
         break;
     case 2:
         tick_actor_animation_tracks_candidate(o, o->motionSpeed);
-        FIELD(o, f32, 0xC40) += o->rootMove[0];
-        if (!(flAbs(FIELD(o, f32, 0xC40)) < 120.0f)) {
+        FIELD(o, f32, CHR(0xC40)) += o->rootMove[0];
+        if (!(flAbs(FIELD(o, f32, CHR(0xC40))) < 120.0f)) {
             o->act[2]++;
             or_primary_animation_track_flags_82(o);
             Char_StartMotion(o, 0x2024, 0.0f, 10.0f);
@@ -282,7 +282,7 @@ void actor_action_one_state1b_root_distance(DrawObjFull *o) {
         break;
     case 0xFF:
         if (is_locally_controlled_actor(o) == 1) {
-            FIELD(o, u8, 0xFAA) = 0;
+            FIELD(o, u8, CHR(0xFAA)) = 0;
         }
         RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
         break;
@@ -329,10 +329,10 @@ void actor_action_one_state1d_motion_three(DrawObjFull *o) {
         Char_SaveStart(o);
         o->motionSpeed = 1.0f;
         o->act[3] = 0;
-        FIELD(o, f32, 0xC34) = o->standPos[0];
-        FIELD(o, f32, 0xC3C) = o->standPos[2];
-        FIELD(o, f32, 0xC38) = o->pos[1];
-        FIELD(o, s16, 0xC4C) = o->standHeading;
+        FIELD(o, f32, CHR(0xC34)) = o->standPos[0];
+        FIELD(o, f32, CHR(0xC3C)) = o->standPos[2];
+        FIELD(o, f32, CHR(0xC38)) = o->pos[1];
+        FIELD(o, s16, CHR(0xC4C)) = o->standHeading;
         Char_StepToDoorSpot(o, 0);
         break;
     default:
@@ -520,11 +520,11 @@ void actor_action_one_states21_22_motion(DrawObjFull *o) {
         switch (o->act[1]) {
         case 0x21:
             o->motionKind = 0x12;
-            FIELD(o, MotRec *, 0xB8C) = D_006DF0A0;
+            FIELD(o, MotRec *, CHR(0xB8C)) = D_006DF0A0;
             break;
         case 0x22:
             o->motionKind = 0x13;
-            FIELD(o, MotRec *, 0xB8C) = D_006DF0C0;
+            FIELD(o, MotRec *, CHR(0xB8C)) = D_006DF0C0;
             break;
         }
     case 2:
@@ -532,16 +532,16 @@ void actor_action_one_states21_22_motion(DrawObjFull *o) {
         o->motionSpeed = 1.0f;
         /* match: the record pointer is read through an integer address, so no register keeps it across the calls */
         Char_StartMotion(o, (s16)(*(MotRec **)((s32)o + 0xB8C))->motion, (*(MotRec **)((s32)o + 0xB8C))->start, (*(MotRec **)((s32)o + 0xB8C))->blend);
-        FIELD(o, MotRec *, 0xB8C) += 1;
+        FIELD(o, MotRec *, CHR(0xB8C)) += 1;
         if (o->kind != gGame.playerNo) {
-            FIELD(o, s16, 0xC4E) = 0;
+            FIELD(o, s16, CHR(0xC4E)) = 0;
             o->timer0 = 0;
         }
         break;
     case 3:
         if (o->timer0 != 0) {
             o->timer0--;
-            o->unk92 += FIELD(o, s16, 0xC4E);
+            o->unk92 += FIELD(o, s16, CHR(0xC4E));
         }
         if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2]++;
@@ -553,7 +553,7 @@ void actor_action_one_states21_22_motion(DrawObjFull *o) {
                 o->act[2]++;
             } else {
                 Char_StartMotion(o, (s16)(*(MotRec **)((s32)o + 0xB8C))->motion, (*(MotRec **)((s32)o + 0xB8C))->start, (*(MotRec **)((s32)o + 0xB8C))->blend);
-                FIELD(o, MotRec *, 0xB8C) += 1;
+                FIELD(o, MotRec *, CHR(0xB8C)) += 1;
             }
         }
         break;
@@ -673,13 +673,13 @@ void actor_action_one_states45_5c_consume(DrawObjFull *o) {
         or_primary_animation_track_flags_82(o);
         Char_StartMotion(o, (s16)(o->act[1] == 0x45 ? 0x205D : 0x205E), 0.0f, 6.0f);
         activate_actor_animation_track_banks(o);
-        FIELD(o, f32, 0xC48) = o->walkOn;
+        FIELD(o, f32, CHR(0xC48)) = o->walkOn;
         break;
     case 2:
         tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         /* match: the first read at 0xC48 as an integer address keeps the later store from sharing its base */
         left = *(f32 *)((s32)o + 0xC48) - flAbs(o->rootMove[1]);
-        FIELD(o, f32, 0xC48) = left;
+        FIELD(o, f32, CHR(0xC48)) = left;
         if (left <= 0.0f) {
             o->unk31[1] = gOptionsHalfRate[0] ? 0x1E : 0x3C;
             o->act[0] = 1;
@@ -800,12 +800,12 @@ void actor_action_one_state36_align(DrawObjFull *o) {
         /* match: the first stores at 0xABC and 0xAC4 as integer addresses, so the reads below do not share a base register */
         *(f32 *)((s32)o + 0xABC) = o->pos[0];
         *(f32 *)((s32)o + 0xAC4) = o->pos[2];
-        FIELD(o, u8, 0xC76) = o->act[3];
-        set_actor_room_grid_object_approach_coordinate_and_facing_candidate(o, FIELD(o, u8, 0xCB0));
-        FIELD(o, f32, 0xC34) = o->standPos[0];
-        FIELD(o, f32, 0xC3C) = o->standPos[2];
-        FIELD(o, f32, 0xC38) = o->pos[1];
-        FIELD(o, s16, 0xC4C) = o->standHeading;
+        FIELD(o, u8, CHR(0xC76)) = o->act[3];
+        set_actor_room_grid_object_approach_coordinate_and_facing_candidate(o, FIELD(o, u8, CHR(0xCB0)));
+        FIELD(o, f32, CHR(0xC34)) = o->standPos[0];
+        FIELD(o, f32, CHR(0xC3C)) = o->standPos[2];
+        FIELD(o, f32, CHR(0xC38)) = o->pos[1];
+        FIELD(o, s16, CHR(0xC4C)) = o->standHeading;
         o->act[3] = 0;
         Char_StepToDoorSpot(o, 0);
         break;
@@ -832,9 +832,9 @@ void actor_action_one_state36_align(DrawObjFull *o) {
         o->motionKind = 0xB;
         o->status |= 0x4000;
         if (is_session_submode_1_or_2() == 1 && !test_first_room_owner_by_session_mode(o->kind)) {
-            increment_room_grid_object_capacity(FIELD(o, u8, 0xCB0));
+            increment_room_grid_object_capacity(FIELD(o, u8, CHR(0xCB0)));
         }
-        switch ((u32)RoomObj_GetLift(FIELD(o, u8, 0xCB0))) {
+        switch ((u32)RoomObj_GetLift(FIELD(o, u8, CHR(0xCB0)))) {
         case 100:
             o->motionSpeed = 1.0f;
             Char_StartMotion(o, 0x202B, 0.0f, 0.0f);
@@ -878,9 +878,9 @@ void actor_action_one_state37_disable(DrawObjFull *o) {
         o->act[2]++;
         o->status &= ~0x4000;
         if (is_session_submode_1_or_2() == 1 && !test_first_room_owner_by_session_mode(o->kind)) {
-            decrement_room_grid_object_capacity(FIELD(o, u8, 0xCB0));
+            decrement_room_grid_object_capacity(FIELD(o, u8, CHR(0xCB0)));
         }
-        switch ((u32)RoomObj_GetLift(FIELD(o, u8, 0xCB0))) {
+        switch ((u32)RoomObj_GetLift(FIELD(o, u8, CHR(0xCB0)))) {
         case 100:
             o->motionSpeed = 1.0f;
             Char_StartMotion(o, 0x202C, 0.0f, 0.0f);
@@ -894,7 +894,7 @@ void actor_action_one_state37_disable(DrawObjFull *o) {
     case 3:
         if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2]++;
-            FIELD(o, u8, 0xCB0) = 0;
+            FIELD(o, u8, CHR(0xCB0)) = 0;
         }
         break;
     case 4:
@@ -922,14 +922,14 @@ void actor_action_one_states48_49_direct(DrawObjFull *o) {
         o->act[2]++;
         switch (o->act[1]) {
         case 0x48:
-            FIELD(o, u8, 0xCE0) = 0;
-            FIELD(o, u8, 0xCE1) = (u8)o->motionGroup != 0;
+            FIELD(o, u8, CHR(0xCE0)) = 0;
+            FIELD(o, u8, CHR(0xCE1)) = (u8)o->motionGroup != 0;
             or_primary_animation_track_flags_82(o);
             initialize_each_bank_track_and_store_motion_selector_candidate(o, o->motions[1], FIELD(o, s16, 0x522), 0.0f, 0.0f);
             break;
         case 0x49:
-            FIELD(o, u8, 0xCE0) = 0;
-            FIELD(o, u8, 0xCE1) = 10;
+            FIELD(o, u8, CHR(0xCE0)) = 0;
+            FIELD(o, u8, CHR(0xCE1)) = 10;
             or_primary_animation_track_flags_82(o);
             initialize_each_bank_track_and_store_motion_selector_candidate(o, o->motions[2], FIELD(o, s16, 0x522), 0.0f, 0.0f);
             break;
@@ -938,7 +938,7 @@ void actor_action_one_states48_49_direct(DrawObjFull *o) {
     case 2:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
             if (o->motionTracks[0].restart == 0) {
-                FIELD(o, u8, 0xFB8)++;
+                FIELD(o, u8, CHR(0xFB8))++;
             }
         }
         break;

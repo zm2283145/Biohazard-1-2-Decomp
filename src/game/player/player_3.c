@@ -1441,7 +1441,7 @@ void set_actor_xyz_and_clear_delta(DrawObjFull *o, Vec3 *pos) {
     o->unk4E4[0] = 0;
     o->unk4E4[1] = 0;
     o->unk4E4[2] = 0;
-    if (o->type == 0 && FIELD(o, u8, 0xFF0) != 0) {
+    if (o->type == 0 && FIELD(o, u8, CHR(0xFF0)) != 0) {
         set_single_actor_goal_and_clear_nested_state_candidate(o, 0);
         set_single_actor_action_and_clear_substates(o, 0);
     }

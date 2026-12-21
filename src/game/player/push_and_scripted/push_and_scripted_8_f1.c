@@ -3,6 +3,7 @@
    under NON_MATCHING with one line on what differs; the original assembly still builds. */
 
 #include "common.h"
+#include "ver.h"
 #include "object.h"
 #include "game.h"
 #include "job.h"
@@ -61,13 +62,13 @@ s32 route_room_object_request_count_and_direction_states_candidate(DrawObjFull *
         o->serverAnswer = 0;
         limit = get_room_grid_object_type_signed_parameter4_candidate(o->unkCB0, 1);
         if (limit < (u8)count_other_visual_state8_actors_sharing_room_object_id_candidate(o) + 1) {
-            FIELD(o, s8, 0xBBD) = 0;
+            FIELD(o, s8, CHR(0xBBD)) = 0;
             RELEASE_ROOM_OBJECT(o);
             return 1;
         }
         limit = get_room_grid_object_type_primary_request_threshold_candidate(o->unkCB0);
         if ((u8)count_other_visual_state8_actors_sharing_room_object_id_candidate(o) + 1 < limit) {
-            FIELD(o, s8, 0xBBD) = 0;
+            FIELD(o, s8, CHR(0xBBD)) = 0;
             RELEASE_ROOM_OBJECT(o);
             return 1;
         }
@@ -77,22 +78,22 @@ s32 route_room_object_request_count_and_direction_states_candidate(DrawObjFull *
         o->serverAnswer = 0;
         switch ((s8)classify_actor_room_grid_object_direction_interaction_candidate(o->unkCB0, o)) {
         case 0:
-            FIELD(o, s8, 0xBBD) = 0;
+            FIELD(o, s8, CHR(0xBBD)) = 0;
             RELEASE_ROOM_OBJECT(o);
             return 1;
         case 1:
             HOLD_ROOM_OBJECT(o);
             return 1;
         case 2:
-            FIELD(o, s8, 0xBBD) = 0;
+            FIELD(o, s8, CHR(0xBBD)) = 0;
             RELEASE_ROOM_OBJECT(o);
             return 1;
         case 3:
-            FIELD(o, s8, 0xBBD) = 0;
+            FIELD(o, s8, CHR(0xBBD)) = 0;
             RELEASE_ROOM_OBJECT(o);
             return 1;
         case 4:
-            FIELD(o, s8, 0xBBD) = 0;
+            FIELD(o, s8, CHR(0xBBD)) = 0;
             RELEASE_ROOM_OBJECT(o);
             return 1;
         }
@@ -102,7 +103,7 @@ s32 route_room_object_request_count_and_direction_states_candidate(DrawObjFull *
             o->timer0--;
             break;
         }
-        FIELD(o, s8, 0xBBD) = 0;
+        FIELD(o, s8, CHR(0xBBD)) = 0;
         RELEASE_ROOM_OBJECT(o);
         return 1;
     }

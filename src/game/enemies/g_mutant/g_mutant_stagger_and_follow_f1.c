@@ -48,8 +48,8 @@ void GMutant_Stagger(Thing *t) {
 
     switch (t->act[2]) {
     case 0xFF:
-        FIELD(t, u8, 0xD27)++;
-        FIELD(t, u8, 0xD27) &= 7;
+        FIELD(t, u8, VER(0xD27, 0xD27))++;
+        FIELD(t, u8, VER(0xD27, 0xD27)) &= 7;
         t->tellOthers = 0x11;
     /* falls through into step 0 */
     case 0:
@@ -60,10 +60,10 @@ void GMutant_Stagger(Thing *t) {
         for (gLoopIndex = 0; gLoopIndex < t->anims->per; gLoopIndex++) {
             t->layers[gLoopIndex].unk10[0xB] = 0;
         }
-        if (FIELD(t, u8, 0xD1A) == 1) {
-            mot = D_0023ACE8[FIELD(t, u8, 0xD27)];
+        if (FIELD(t, u8, VER(0xD1A, 0xD1A)) == 1) {
+            mot = D_0023ACE8[FIELD(t, u8, VER(0xD27, 0xD27))];
         } else {
-            mot = D_0023ACF0[FIELD(t, u8, 0xD27)];
+            mot = D_0023ACF0[FIELD(t, u8, VER(0xD27, 0xD27))];
         }
         GMutant_SetMotion(t, mot, 0, 0.0f, 0.0f);
         break;
@@ -72,7 +72,7 @@ void GMutant_Stagger(Thing *t) {
         if (--t->timer2 <= 0) {
             t->act[2]++;
             mot = 0x16;
-            if (FIELD(t, u8, 0xD1A) == 1) {
+            if (FIELD(t, u8, VER(0xD1A, 0xD1A)) == 1) {
                 mot = 0x15;
             }
             GMutant_SetMotion(t, mot, 0, 0.0f, 7.0f);
@@ -137,8 +137,8 @@ void GMutant_FollowTarget(Thing *t) {
             return;
         }
         sv->seen = 0;
-        FIELD(t, f32, 0xC44) = D_0023BF28->pos[0];
-        FIELD(t, f32, 0xC4C) = D_0023BF28->pos[2];
+        FIELD(t, f32, VER(0xC44, 0xC44)) = D_0023BF28->pos[0];
+        FIELD(t, f32, VER(0xC4C, 0xC4C)) = D_0023BF28->pos[2];
     }
     D_006E0570[t->act[1]](t);
 }

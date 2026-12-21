@@ -172,7 +172,7 @@ s32 Char_JoinSharedObjectPush(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         return 1;
     }
-    if (!(FIELD(o, u32, 0xF80) & 1)) {
+    if (!(FIELD(o, u32, CHR(0xF80)) & 1)) {
         StartObjectAction(o, 0xB1);
         return 1;
     }

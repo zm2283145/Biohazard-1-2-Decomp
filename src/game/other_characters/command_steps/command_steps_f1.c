@@ -171,7 +171,7 @@ void start_motion_six_then_wait_fcc(Npc *n) {
         n->visible = 1;
         publish_selected_notification_ID_duration_and_active_record_candidate(7, 0xFFFF);
     case 1:
-        if (FIELD(n, s8, 0xFCC) == 0 && query_sound_bank_request_state(0xC) >= 0) {
+        if (FIELD(n, s8, CHR(0xFCC)) == 0 && query_sound_bank_request_state(0xC) >= 0) {
             pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 1);
             advance_demo_room_script_phase(n);
         }

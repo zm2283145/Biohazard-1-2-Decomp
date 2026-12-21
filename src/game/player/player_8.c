@@ -48,11 +48,11 @@ typedef struct {
 
 #ifdef VERSION_F2
 typedef struct {
-    u8 unk0[0x1180];
+    u8 unk0[CHR(0x1180)];
 } Obj1170;
 #else
 typedef struct {
-    u8 unk0[0x1170];
+    u8 unk0[CHR(0x1170)];
 } Obj1170;
 #endif
 

@@ -426,10 +426,10 @@ void actor_action_two_states0f_10_event_followup_descriptor_candidate(DrawObjFul
     switch (o->act[2]) {
     case 0:
         o->motionKind = 0x80;
-        FIELD(o, u8, 0xD10) = 1;
+        FIELD(o, u8, CHR(0xD10)) = 1;
         Char_SaveStart(o);
         o->motionSpeed = 1.0f;
-        FIELD(o, u8, 0xD32) = 1;
+        FIELD(o, u8, CHR(0xD32)) = 1;
         Char_SaveStart(o);
         o->act[2]++;
         FIELD(o, u32, 0x4E4) = 0;

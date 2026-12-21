@@ -63,7 +63,7 @@ void chase_target_using_motion8_route_goal(Thing *o) {
         o->timer1 = t;
         if (t < 0) {
             select_actor_target_response_then_adjust_approach_turn_and_restore_phase(o);
-        } else if (o->targetDist < FIELD(o, f32, 0xBBC)) {
+        } else if (o->targetDist < FIELD(o, f32, VER(0xBBC, 0xBBC))) {
             select_actor_target_response_then_adjust_approach_turn_and_restore_phase(o);
         } else {
             if (gNavNodeCount > 0) {
@@ -106,7 +106,7 @@ void chase_target_using_motion9_route_goal(Thing *o) {
         o->timer1 = t;
         if (t < 0) {
             select_actor_target_response_then_adjust_approach_turn_and_restore_phase(o);
-        } else if (o->targetDist < FIELD(o, f32, 0xBBC)) {
+        } else if (o->targetDist < FIELD(o, f32, VER(0xBBC, 0xBBC))) {
             select_actor_target_response_then_adjust_approach_turn_and_restore_phase(o);
         } else {
             if (gNavNodeCount > 0) {

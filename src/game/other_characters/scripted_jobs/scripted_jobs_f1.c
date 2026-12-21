@@ -97,7 +97,7 @@ s32 test_script_position_or_global_flag8_without_flag20000_candidate(Thing *t) {
    File 1 only. */
 s32 test_actor_signed_fcc_equals_zero(Npc *n) {
     /* match: `!(x != 0)` gives the original's sltu/xori; `x == 0` gives sltiu. */
-    return !(FIELD(n, s8, 0xFCC) != 0);
+    return !(FIELD(n, s8, CHR(0xFCC)) != 0);
 }
 
 /* Tells whether the actor is within 100 units of the fixed script position or script flag bit 3 is clear.
@@ -119,11 +119,11 @@ void steer_actor_toward_indexed_fixed_script_position_candidate(Thing *t, s32 id
     Pos3 p = D_006FB690;
     HeldView *v = (HeldView *)t;
 
-    FIELD(t, f32, 0x1124) = p.v[idx].x;
-    FIELD(t, f32, 0x1128) = p.v[idx].y;
-    FIELD(t, f32, 0x112C) = p.v[idx].z;
+    FIELD(t, f32, CHR(0x1124)) = p.v[idx].x;
+    FIELD(t, f32, CHR(0x1128)) = p.v[idx].y;
+    FIELD(t, f32, CHR(0x112C)) = p.v[idx].z;
     Npc_WalkTo(t, &p.v[idx].x);
-    if (!(FIELD(t, s32, 0xBA0) & 0x80000)) {
+    if (!(FIELD(t, s32, CHR(0xBA0)) & 0x80000)) {
         if (v->held != 1) {
             t->act[0] = 0;
             t->act[1] = 0;

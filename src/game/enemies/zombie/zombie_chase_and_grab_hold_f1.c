@@ -190,7 +190,7 @@ void Zombie_ChaseEntryLoop(Thing *t) {
         }
         if (r == 1) {
             t->act[2]++;
-            Zombie_SetMotionBlend(t, FIELD(t, s16, 0xD62), 0);
+            Zombie_SetMotionBlend(t, FIELD(t, s16, VER(0xD62, 0xD62)), 0);
             activate_actor_animation_track_banks(t);
         }
     }
@@ -205,30 +205,30 @@ void Zombie_ChaseLoopTimeout(Thing *t) {
     s8 r;
     u8 idx;
 
-    idx = FIELD(t, u8, 0xBA1);
-    r = tick_actor_animation_tracks_candidate(t, FIELD(t, f32, 0xC40) * gEnemySpeeds[idx].mult);
+    idx = FIELD(t, u8, VER(0xBA1, 0xBA1));
+    r = tick_actor_animation_tracks_candidate(t, FIELD(t, f32, VER(0xC40, 0xC40)) * gEnemySpeeds[idx].mult);
     Enemy_UpdateChaseGoal(t, 1);
-    Enemy_TurnTowardPoint(t, (f32 *)((u8 *)t + 0xC44), FIELD(t, s16, 0xBDA));
+    Enemy_TurnTowardPoint(t, (f32 *)((u8 *)t + 0xC44), FIELD(t, s16, VER(0xBDA, 0xBDA)));
     if (Zombie_CanChaseTarget(t) == 0 || Zombie_ChooseActionByTargetHeight(t) == 0) {
-        lim = FIELD(t, u32, 0xC8C) >> 1;
-        err = FIELD(t, s16, 0xBD8);
-        if (err >= -lim && err <= lim && FIELD(t, f32, 0xBD4) < 100.0f) {
+        lim = FIELD(t, u32, VER(0xC8C, 0xC8C)) >> 1;
+        err = FIELD(t, s16, VER(0xBD8, 0xBD8));
+        if (err >= -lim && err <= lim && FIELD(t, f32, VER(0xBD4, 0xBD4)) < 100.0f) {
             Enemy_EndAction(t);
             return;
         }
-        if (!(FIELD(t, s32, 0xC94) & 0x800)) {
-            if (FIELD(t, s16, 0xD62) != 5) {
+        if (!(FIELD(t, s32, VER(0xC94, 0xC94)) & 0x800)) {
+            if (FIELD(t, s16, VER(0xD62, 0xD62)) != 5) {
                 Enemy_EnterState(t, 1, 5);
                 return;
             }
             Enemy_EnterState(t, 1, 0);
             return;
         }
-        if (FIELD(t, s8, 0xD45) == 1) {
+        if (FIELD(t, s8, VER(0xD45, 0xD45)) == 1) {
             Enemy_EnterState(t, 1, 7);
             return;
         }
-        if (FIELD(t, s8, 0xD45) == -1) {
+        if (FIELD(t, s8, VER(0xD45, 0xD45)) == -1) {
             Enemy_EnterState(t, 1, 8);
             return;
         }
@@ -322,7 +322,7 @@ void Zombie_ActAtMarkTurn(Thing *t) {
     f32 dz;
     s16 yaw;
 
-    FIELD(t, s8, 0xC82) = 1;
+    FIELD(t, s8, VER(0xC82, 0xC82)) = 1;
     if (Enemy_TurnYawLimited(t, t->timer2 - t->rot[1], 0x100) != 0) {
         t->act[2]++;
         Zombie_SetMotionBlend(t, 0x69, 0);
@@ -347,13 +347,13 @@ void Zombie_GoToTargetNodeProbe(Thing *t) {
     Thing *other;
 
     other = *(Thing **)((u8 *)t + 0x24);
-    FIELD(t, s8, 0xC82) = 1;
+    FIELD(t, s8, VER(0xC82, 0xC82)) = 1;
     tick_actor_animation_tracks_candidate(t, 1.0f);
     if (other == NULL) {
         Enemy_EndAction(t);
         return;
     }
-    if (!(FIELD(other, s32, 0xBA0) & 0x20000000)) {
+    if (!(FIELD(other, s32, VER(0xBA0, 0xBA0)) & 0x20000000)) {
         Enemy_EndAction(t);
         return;
     }
@@ -385,7 +385,7 @@ void Zombie_GrabAWaitForHold(Thing *t) {
         Vec3_Sub((Vec3 *)&t->unkCC, &off, (Vec3 *)t->pos);
         t->timer0 = 5;
         other->unkB1C[2] = 0x62;
-        FIELD(t, s8, 0xCEF) = 0;
+        FIELD(t, s8, VER(0xCEF, 0xCEF)) = 0;
         return;
     }
     if (--t->timer2 <= 0) {
@@ -512,7 +512,7 @@ void Zombie_GrabBWaitForHold(Thing *t) {
         Vec3_Sub((Vec3 *)&t->unkCC, &off, (Vec3 *)t->pos);
         t->timer0 = 5;
         other->unkB1C[2] = 0x62;
-        FIELD(t, s8, 0xCEF) = 0;
+        FIELD(t, s8, VER(0xCEF, 0xCEF)) = 0;
         return;
     }
     if (--t->timer2 <= 0) {
@@ -665,7 +665,7 @@ void Zombie_GrabCWaitForHold(Thing *t) {
         t->pos[0] = other->pos[0] + off.x;
         t->pos[2] = other->pos[2] + off.z;
         other->unkB1C[2] = 0x62;
-        FIELD(t, s8, 0xCEF) = 0;
+        FIELD(t, s8, VER(0xCEF, 0xCEF)) = 0;
         return;
     }
     if (--t->timer2 <= 0) {
@@ -689,7 +689,7 @@ void Zombie_PlacedGrabWait(Thing *t) {
         flvecRotY(&v.x, kTwoPi * (f32)(s32)(u16)t->rot[1] / 65536.0f);
         t->pos[0] = v.x + D_0071A040[t->set].v;
         t->pos[2] = v.z + D_0071A048[t->set].v;
-        FIELD(p, s8, 0xB1E) = 0x62;
+        FIELD(p, s8, VER(0xB1E, 0xB1E)) = 0x62;
         return;
     }
     n = t->timer2 - 1;
@@ -814,7 +814,7 @@ void Zombie_WalkToDoorSpot(Thing *t) {
     s16 yaw;
 
     FIELD(t, s16, 0x54A) = 4;
-    FIELD(t, s8, 0xC82) = 1;
+    FIELD(t, s8, VER(0xC82, 0xC82)) = 1;
     if (Enemy_TurnYawLimited(t, t->standHeading - t->rot[1], 0x80) != 0) {
         t->act[2]++;
     }

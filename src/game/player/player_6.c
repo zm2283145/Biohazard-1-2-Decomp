@@ -641,15 +641,15 @@ void serialize_actor_state_message_candidate(DrawObjFull *o, u8 kind) {
         M16(0x66) = o->hp;
         M32(0x68) = o->status;
         M8(0x6C) = o->handItem;
-        M8(0x6D) = FIELD(o, u8, 0xC7F);
-        M8(0x6E) = FIELD(o, u8, 0xC80);
-        M8(0x6F) = FIELD(o, u8, 0xCB0);
-        M16(0x70) = FIELD(o, s16, 0xBC8);
-        M16(0x72) = FIELD(o, s16, 0xCD4);
-        M8(0x75) = FIELD(o, u8, 0xCDC);
+        M8(0x6D) = FIELD(o, u8, CHR(0xC7F));
+        M8(0x6E) = FIELD(o, u8, CHR(0xC80));
+        M8(0x6F) = FIELD(o, u8, CHR(0xCB0));
+        M16(0x70) = FIELD(o, s16, CHR(0xBC8));
+        M16(0x72) = FIELD(o, s16, CHR(0xCD4));
+        M8(0x75) = FIELD(o, u8, CHR(0xCDC));
         M8(0x77) = classify_selected_actor_stat_percent(o);
-        M8(0x78) = FIELD(o, u8, 0xCAA);
-        M8(0x79) = FIELD(o, u8, 0xCAB);
+        M8(0x78) = FIELD(o, u8, CHR(0xCAA));
+        M8(0x79) = FIELD(o, u8, CHR(0xCAB));
         if (o->flags & 0x20000000) {
             M8(0x7A) = 1;
         } else {
@@ -688,10 +688,10 @@ void serialize_actor_state_message_candidate(DrawObjFull *o, u8 kind) {
         m.kind = kind;
         m.len = 8;
         pri = 4;
-        M8(0x54) = FIELD(o, u8, 0xC78);
-        M8(0x55) = FIELD(o, u8, 0xC79);
-        M8(0x56) = FIELD(o, u8, 0xC7A);
-        M8(0x57) = FIELD(o, u8, 0xC7B);
+        M8(0x54) = FIELD(o, u8, CHR(0xC78));
+        M8(0x55) = FIELD(o, u8, CHR(0xC79));
+        M8(0x56) = FIELD(o, u8, CHR(0xC7A));
+        M8(0x57) = FIELD(o, u8, CHR(0xC7B));
         break;
     case 5:
         m.kind = kind;
@@ -729,35 +729,35 @@ void serialize_actor_state_message_candidate(DrawObjFull *o, u8 kind) {
         m.kind = kind;
         m.len = 0x14;
         pri = 4;
-        MF(0x54) = FIELD(o, f32, 0xC34);
-        MF(0x58) = FIELD(o, f32, 0xC38);
-        MF(0x5C) = FIELD(o, f32, 0xC3C);
-        M16(0x60) = FIELD(o, s16, 0xC4C);
+        MF(0x54) = FIELD(o, f32, CHR(0xC34));
+        MF(0x58) = FIELD(o, f32, CHR(0xC38));
+        MF(0x5C) = FIELD(o, f32, CHR(0xC3C));
+        M16(0x60) = FIELD(o, s16, CHR(0xC4C));
         break;
     case 7:
         m.kind = kind;
         m.len = 0xC;
         pri = 4;
-        M16(0x54) = FIELD(o, u16, 0xD92);
-        M8(0x56) = FIELD(o, u8, 0xDA2);
-        M8(0x57) = FIELD(o, u8, 0xDA3);
-        M8(0x58) = FIELD(o, u8, 0xDA4);
-        M8(0x59) = FIELD(o, u8, 0xDA5);
-        M8(0x5A) = FIELD(o, u8, 0xC7F);
+        M16(0x54) = FIELD(o, u16, CHR(0xD92));
+        M8(0x56) = FIELD(o, u8, CHR(0xDA2));
+        M8(0x57) = FIELD(o, u8, CHR(0xDA3));
+        M8(0x58) = FIELD(o, u8, CHR(0xDA4));
+        M8(0x59) = FIELD(o, u8, CHR(0xDA5));
+        M8(0x5A) = FIELD(o, u8, CHR(0xC7F));
         if (is_session_offline() == 1) {
-            if ((FIELD(o, u16, 0xD92) & 1) && FIELD(o, u8, 0xDA3) != 0) {
-                FIELD(&gPlayers[FIELD(o, u8, 0xDA3) - 1], u8, 0xC78) = 2;
-                FIELD(&gPlayers[FIELD(o, u8, 0xDA3) - 1], u8, 0xC79) = 0;
-                FIELD(&gPlayers[FIELD(o, u8, 0xDA3) - 1], u8, 0xC7A) = FIELD(o, u8, 0xC7A);
+            if ((FIELD(o, u16, CHR(0xD92)) & 1) && FIELD(o, u8, CHR(0xDA3)) != 0) {
+                FIELD(&gPlayers[FIELD(o, u8, 0xDA3) - 1], u8, CHR(0xC78)) = 2;
+                FIELD(&gPlayers[FIELD(o, u8, 0xDA3) - 1], u8, CHR(0xC79)) = 0;
+                FIELD(&gPlayers[FIELD(o, u8, 0xDA3) - 1], u8, CHR(0xC7A)) = FIELD(o, u8, CHR(0xC7A));
             }
-            if ((FIELD(o, u16, 0xD92) & 4) && FIELD(o, u8, 0xDA4) != 0) {
-                FIELD(&gPlayers[FIELD(o, u8, 0xDA4) - 1], u8, 0xC78) = 2;
-                FIELD(&gPlayers[FIELD(o, u8, 0xDA4) - 1], u8, 0xC79) = 1;
+            if ((FIELD(o, u16, CHR(0xD92)) & 4) && FIELD(o, u8, CHR(0xDA4)) != 0) {
+                FIELD(&gPlayers[FIELD(o, u8, 0xDA4) - 1], u8, CHR(0xC78)) = 2;
+                FIELD(&gPlayers[FIELD(o, u8, 0xDA4) - 1], u8, CHR(0xC79)) = 1;
             }
-            if ((FIELD(o, u16, 0xD92) & 0x100) && FIELD(o, u8, 0xDA4) != 0) {
-                FIELD(&gPlayers[FIELD(o, u8, 0xDA4) - 1], u8, 0xC78) = 2;
-                FIELD(&gPlayers[FIELD(o, u8, 0xDA4) - 1], u8, 0xC79) = 0;
-                FIELD(&gPlayers[FIELD(o, u8, 0xDA4) - 1], u8, 0xC7A) = FIELD(o, u8, 0xC7A);
+            if ((FIELD(o, u16, CHR(0xD92)) & 0x100) && FIELD(o, u8, CHR(0xDA4)) != 0) {
+                FIELD(&gPlayers[FIELD(o, u8, 0xDA4) - 1], u8, CHR(0xC78)) = 2;
+                FIELD(&gPlayers[FIELD(o, u8, 0xDA4) - 1], u8, CHR(0xC79)) = 0;
+                FIELD(&gPlayers[FIELD(o, u8, 0xDA4) - 1], u8, CHR(0xC7A)) = FIELD(o, u8, CHR(0xC7A));
             }
         }
         break;
@@ -765,10 +765,10 @@ void serialize_actor_state_message_candidate(DrawObjFull *o, u8 kind) {
         m.kind = kind;
         m.len = 0xC;
         pri = 4;
-        M16(0x54) = FIELD(o, s16, 0xC64);
-        M16(0x56) = FIELD(o, s16, 0xC66);
-        M16(0x58) = FIELD(o, s16, 0xC68);
-        M16(0x5A) = FIELD(o, s16, 0xC6A);
+        M16(0x54) = FIELD(o, s16, CHR(0xC64));
+        M16(0x56) = FIELD(o, s16, CHR(0xC66));
+        M16(0x58) = FIELD(o, s16, CHR(0xC68));
+        M16(0x5A) = FIELD(o, s16, CHR(0xC6A));
         if (is_session_offline() == 1) {
             v = M16(0x56);
             switch ((v & 0x8000) >> 15) {
@@ -782,41 +782,41 @@ void serialize_actor_state_message_candidate(DrawObjFull *o, u8 kind) {
             if (p == NULL) {
                 return;
             }
-            FIELD(p, s16, 0xC64) = M16(0x54);
-            FIELD(p, s16, 0xC66) = M16(0x56);
-            FIELD(p, s16, 0xC68) = M16(0x58);
-            FIELD(p, s16, 0xC6A) = M16(0x5A);
-            FIELD(p, u16, 0xC66) = o->kind;
+            FIELD(p, s16, CHR(0xC64)) = M16(0x54);
+            FIELD(p, s16, CHR(0xC66)) = M16(0x56);
+            FIELD(p, s16, CHR(0xC68)) = M16(0x58);
+            FIELD(p, s16, CHR(0xC6A)) = M16(0x5A);
+            FIELD(p, u16, CHR(0xC66)) = o->kind;
         }
         break;
     case 9:
         m.len = 8;
         m.kind = kind;
         pri = 4;
-        M8(0x54) = FIELD(o, u8, 0xCB0);
-        M8(0x55) = gRoomObjects[FIELD(o, u8, 0xCB0)].x;
-        M8(0x56) = gRoomObjects[FIELD(o, u8, 0xCB0)].y;
+        M8(0x54) = FIELD(o, u8, CHR(0xCB0));
+        M8(0x55) = gRoomObjects[FIELD(o, u8, CHR(0xCB0))].x;
+        M8(0x56) = gRoomObjects[FIELD(o, u8, CHR(0xCB0))].y;
         break;
     case 10:
         pri = 4;
         m.kind = kind;
         m.len = 0x10;
-        M8(0x54) = FIELD(o, u8, 0xCAA);
-        M8(0x55) = FIELD(o, u8, 0xCAB);
+        M8(0x54) = FIELD(o, u8, CHR(0xCAA));
+        M8(0x55) = FIELD(o, u8, CHR(0xCAB));
         flMemcpy(&M8(0x56), (u8 *)o + 0xC84, pri);
         break;
     case 11:
         m.kind = kind;
         m.len = 0x14;
         pri = 4;
-        M32(0x54) = FIELD(o, s32, 0xDB4);
-        M16(0x58) = FIELD(o, s16, 0xDC2);
-        M16(0x5A) = FIELD(o, s8, 0xDC7);
-        M32(0x60) = FIELD(o, s8, 0xDC1);
-        M8(0x5C) = FIELD(o, s8, 0xDC0);
-        M8(0x5E) = FIELD(o, s8, 0xDA9);
+        M32(0x54) = FIELD(o, s32, CHR(0xDB4));
+        M16(0x58) = FIELD(o, s16, CHR(0xDC2));
+        M16(0x5A) = FIELD(o, s8, CHR(0xDC7));
+        M32(0x60) = FIELD(o, s8, CHR(0xDC1));
+        M8(0x5C) = FIELD(o, s8, CHR(0xDC0));
+        M8(0x5E) = FIELD(o, s8, CHR(0xDA9));
         M8(0x5D) = !(Player_GetVirusPercent(o) < 90.0f);
-        FIELD(o, s32, 0xDB8) = (s8)M8(0x5D);
+        FIELD(o, s32, CHR(0xDB8)) = (s8)M8(0x5D);
         break;
     case 12:
         pri = 4;

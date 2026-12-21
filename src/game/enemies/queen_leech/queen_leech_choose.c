@@ -51,7 +51,7 @@ void QueenLeech_StartMotion(Thing *t, s32 motion, u32 blend, f32 start) {
 void QueenLeech_ChooseNext(Thing *t, s32 mode) {
     u8 r;
 
-    FIELD(t, u8, 0xCF5) = 0;
+    FIELD(t, u8, VER(0xCF5, 0xCF5)) = 0;
     r = QueenLeech_FindNearestPlayer(t);
     switch (r) {
     case 0:

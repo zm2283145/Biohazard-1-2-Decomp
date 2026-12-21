@@ -208,7 +208,7 @@ s32 Enemy_AddKnockDown(Thing *t) {
     if (t->kind == 0x2B && t->def != 0) {
         t->knockDown += 200;
     } else {
-        c = FIELD(t, s16, 0xC52);
+        c = FIELD(t, s16, VER(0xC52, 0xC52));
         if (c > 0) {
             t->knockDown = t->knockDown + (s16)(c * D_007374B0[gGame.difficulty & 3][t->unkC28] / 100);
             /* match: an integer address, so the store does not share the address of the read. */

@@ -141,14 +141,14 @@ u8 Leechman_ChooseItemOrPlayer(Thing *t) {
     if (t->act[1] >= 8) {
         return 0;
     }
-    nearest = ItemObj_FindNearestPickup(t->pos, &FIELD(t, f32, 0xD00));
+    nearest = ItemObj_FindNearestPickup(t->pos, &FIELD(t, f32, VER(0xD00, 0xD00)));
     if (nearest != 0) {
         Leechman_StartAction(t, 1, 8);
         t->pickup = nearest;
         r = 1;
         t->act[3] = nearest;
     } else {
-        k = FIELD(t, s8, 0xD32);
+        k = FIELD(t, s8, VER(0xD32, 0xD32));
         /* @bug: k is signed, so this is always true, and a stored 0xFF would read slot -1. */
         if (k != 0xFF) {
             if (gPlayers[k].active != 0 && gPlayers[k].visible != 0 && t->scenario == gPlayers[k].room) {
@@ -170,7 +170,7 @@ u8 Leechman_ChooseItemOrPlayer(Thing *t) {
 /* match: the original compares the signed byte with 0xFF (never true) and tests the other range ends separately; the
    three failures share one `return 0`. */
 s8 Leechman_GetRememberedPlayer(Thing *t) {
-    s8 slot = FIELD(t, s8, 0xD32);
+    s8 slot = FIELD(t, s8, VER(0xD32, 0xD32));
     DrawObjFull *p;
 
     if (slot == 0xFF || slot < 0 || slot >= 4) {

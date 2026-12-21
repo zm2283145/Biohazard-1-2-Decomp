@@ -42,7 +42,7 @@ void request_auxiliary_actor_animation_sound_schedule_by_primary_motion(Thing *t
     s32 range;
     s32 n;
 
-    if (FIELD(t, u8, 0xD7D) != 0) {
+    if (FIELD(t, u8, CHR(0xD7D)) != 0) {
         snd2 = 0x10;
         snd = 0xF;
         snd1 = 0x10;

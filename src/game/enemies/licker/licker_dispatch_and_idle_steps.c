@@ -141,7 +141,7 @@ void Licker_FallDownStep(Thing *t) {
         if (t->motion == 0x23) {
             t->rot[1] += -0x8000;
         }
-        t->pos[1] = FIELD(t, f32, 0xD2C);
+        t->pos[1] = FIELD(t, f32, VER(0xD2C, 0xD2C));
         request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 0x29, 0.0f);
         break;
     case 1:

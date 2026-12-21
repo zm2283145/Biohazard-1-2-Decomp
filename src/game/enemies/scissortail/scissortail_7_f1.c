@@ -126,7 +126,7 @@ typedef struct {
     f32 leap[3];        /* 0xA8: how far it moves each frame */
     u8 padB4[0x115 - 0xB4];
     u8 bits;            /* 0x115: bit 0 */
-    u8 pad116[0xB1E - 0x116];
+    u8 pad116[VER(0xB1E, 0xB1E) - VER(0x116, 0x116)];
     u8 canGrab;         /* 0xB1E */
     u8 inFront;         /* 0xB1F */
     u8 padB20[0xD28 - 0xB20];
@@ -224,7 +224,7 @@ typedef struct {
     f32 fallAccel;      /* 0xD0 */
     u8 padD4[0x1EC - 0xD4];
     f32 endFrame;       /* 0x1EC */
-    u8 pad1F0[0xD00 - 0x1F0];
+    u8 pad1F0[VER(0xD00, 0xD00) - VER(0x1F0, 0x1F0)];
     f32 normal[3];      /* 0xD00 */
     u8 padD0C[0xD18 - 0xD0C];
     f32 tilt[4];        /* 0xD18 */

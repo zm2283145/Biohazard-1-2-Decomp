@@ -79,7 +79,7 @@ typedef struct {
 } OwnerMsg;
 
 typedef struct {
-    u8 unk0[0x1214];
+    u8 unk0[CHR(0x1214)];
     u8 unk1214[4];
     u8 unk1218[4];
     u16 unk121C[4];
