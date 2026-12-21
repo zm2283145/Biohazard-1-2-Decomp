@@ -177,7 +177,7 @@ void GamePhase_ShowResults(void) {
 /* Releases the error picture (resource 0x4000).
    File 1 only. */
 void ErrorPicture_Release(void) {
-    release_assets_by_key_range(0x4000, 1);
+    release_assets_by_key_range(ERROR_PICTURE, 1);
     flCompact();
 }
 

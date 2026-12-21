@@ -21,6 +21,13 @@
 #define VER_LABEL(f1, f2) (f1)
 #endif
 
+/* The error picture's resource key. SLES_515.89 loads it under 0x2600. */
+#ifdef VERSION_F1_PAL
+#define ERROR_PICTURE 0x2600
+#else
+#define ERROR_PICTURE 0x4000
+#endif
+
 /* A File 1 offset into a character (Character, Npc) as the build has it. SLES_515.89 (VERSION_F1_PAL) uses File 2's
    layout there: 0x18 more after 0xB1C, and 8 fewer again from 0xBE8 (person_fields.h, PAL_CHARACTER). */
 #if defined(VERSION_F1_PAL)

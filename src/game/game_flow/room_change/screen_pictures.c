@@ -184,7 +184,7 @@ void SaveNotice_LoadPicture(void) {
 void ErrorPicture_Draw(void) {
     u32 tex;
 
-    tex = rescache_lookup_current(0x4000);
+    tex = rescache_lookup_current(ERROR_PICTURE);
     if (tex != 0) {
         set_background_colour(0);
         begin_render_pass_once();
