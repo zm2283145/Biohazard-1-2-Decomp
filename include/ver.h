@@ -13,6 +13,14 @@
 #define VER(f1, f2) (f1)
 #endif
 
+/* A label the two games keep at different addresses, for code both build. Unlike a number in VER(), a label
+   relocates, so the regional builds can follow it. */
+#ifdef VERSION_F2
+#define VER_LABEL(f1, f2) (f2)
+#else
+#define VER_LABEL(f1, f2) (f1)
+#endif
+
 /* A File 1 offset into a character (Character, Npc) as the build has it. SLES_515.89 (VERSION_F1_PAL) uses File 2's
    layout there: 0x18 more after 0xB1C, and 8 fewer again from 0xBE8 (person_fields.h, PAL_CHARACTER). */
 #if defined(VERSION_F1_PAL)

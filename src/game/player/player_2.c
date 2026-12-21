@@ -22,6 +22,9 @@
 #include "shot.h"
 #include "model.h"
 
+/* A label the code reads by its absolute address. */
+extern u8 D_00491370[];
+
 extern u8 *D_00360104[];
 
 void Char_SaveStart(DrawObjFull *o);
@@ -791,7 +794,7 @@ void update_resource_instance_list_and_conditional_followup_candidate(void) {
     Updatable *o;
 
 #ifdef VERSION_F2
-    if (*(s8 *)0x491370 != 0) {
+    if (*(s8 *)D_00491370 != 0) {
 #else
     if (gGame.unkCA != 0) {
 #endif

@@ -8,6 +8,10 @@
 #include "common.h"
 #include "ver.h"
 
+/* Labels the code reads by their absolute addresses (File 1, File 2). */
+extern u8 D_003065D5[];
+extern u8 D_003137F5[];
+
 extern s32 gSysDispAdjX;
 extern s32 gSysDispAdjY;
 extern s32 D_00720AB8[];
@@ -76,7 +80,7 @@ void append_consecutive_item_icon_uploads(s32 first, s32 palette, s32 count, s32
     u32 *p;
     u8 *src;
 
-    if (D_00720AB8[0] != 0 && *(u8 *)VER(0x3065D5, 0x3137F5) == 1) {
+    if (D_00720AB8[0] != 0 && *(u8 *)VER_LABEL(D_003065D5, D_003137F5) == 1) {
         set_item_icon_palette(palette);
         flAdjustScreen(adjX, adjY);
         if (flag == 1) {

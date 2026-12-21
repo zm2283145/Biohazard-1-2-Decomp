@@ -40,6 +40,10 @@
 #include "enemy.h"
 #include "map_state.h"
 
+/* Labels the code reads by their absolute addresses (File 1, File 2). */
+extern u8 D_003065AC[];
+extern u8 D_003137BC[];
+
 /* What an effect's unk1F4 points at. */
 typedef struct {
     u8 pad0[0x18];
@@ -1445,7 +1449,7 @@ void Job_SpawnEffectOnRoomPlayers(Job *j) {
 
     for (i = 0; i < 4; i++) {
         p = &gPlayers[i];
-        if (FIELD(p, u16, 0x1E2) != *(u16 *)VER(0x3065AC, 0x3137BC)) {
+        if (FIELD(p, u16, 0x1E2) != *(u16 *)VER_LABEL(D_003065AC, D_003137BC)) {
             continue;
         }
         if (FIELD(p, u32, 0xBA0) & 0x160) {
@@ -1830,7 +1834,7 @@ s32 test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_can
    refreshes the actor's room.
    Both games. */
 void Actor_PlaceFromRoomData(Thing *t, s16 id, void *rec, s32 kind) {
-    if (*(u16 *)VER(0x3065AC, 0x3137BC) == (u16)id) {
+    if (*(u16 *)VER_LABEL(D_003065AC, D_003137BC) == (u16)id) {
         switch ((u8)kind) {
         case 1:
         case 5:

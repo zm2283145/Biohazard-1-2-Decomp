@@ -22,6 +22,12 @@
 #include "relation.h"
 #include "room.h"
 
+/* A label the code reads by its absolute address. */
+extern u8 D_00308073[];
+extern u8 D_003137BA[];
+extern u8 D_00490104[];
+extern u8 D_004912D6[];
+
 extern DrawObjFull gPlayers[8];   /* the players */
 extern s8 D_0023BB28;
 extern u8 D_0048AEA4[];
@@ -93,10 +99,10 @@ void Game_InitSession(void) {
     for (i = 2; i >= 0; i--) {
         D_24AF3C[i] = 0;
     }
-    (*(u8 *)0x4912D6) = 1;
-    (*(u8 *)0x490104) = 0xFF;
+    (*(u8 *)D_004912D6) = 1;
+    (*(u8 *)D_00490104) = 0xFF;
     func_0065FDB0();
-    (*(u16 *)0x3137BA) = (*(u8 *)0x308073);
+    (*(u16 *)D_003137BA) = (*(u8 *)D_00308073);
 }
 #else
 void Game_InitSession(void) {

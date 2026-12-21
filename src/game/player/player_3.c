@@ -22,6 +22,10 @@
 #include "job.h"
 #include "savedtarget.h"
 
+/* Labels the code reads by their absolute addresses (File 1, File 2). */
+extern u8 D_003065DC[];
+extern u8 D_003137FC[];
+
 extern u8 D_006DC2D8[];
 extern u8 D_006DC328[];
 extern u8 D_006D57D0[];
@@ -1762,7 +1766,7 @@ void copy_entire_room_entity_registry_state(void *buf, s8 fromCaller) {
 /* Binds an effect resource id to the actor and finds its model index in the catalogue.
    Both games. */
 void bind_effect_resource_id_model_index(Thing *t, s16 id, s16 variant) {
-    u8 *catalogue = (u8 *)(*(s32 *)VER(0x3065DC, 0x3137FC) + 0x301100);
+    u8 *catalogue = (u8 *)(*(s32 *)VER_LABEL(D_003065DC, D_003137FC) + 0x301100);
 
     FIELD(t, s16, 0x204) = id;
     FIELD(t, s16, 0x23A) = find_resource_id(id);

@@ -9,6 +9,10 @@
 #include "script.h"
 #include "vu0.h"
 
+/* Labels the code reads by their absolute addresses (File 1, File 2). */
+extern u8 D_0048AD9C[];
+extern u8 D_0048FFFC[];
+
 /* The parts of an actor that the cell counter touches. */
 typedef struct {
     u8 pad0[0x16C];
@@ -212,10 +216,10 @@ void func_006C4B00(Thing *t) {
         for (i = 0; i < 4; i++) {
             t->parts[i] = 1;
         }
-        if (*(u32 *)VER(0x48AD9C, 0x48FFFC) & 0x800000) {
+        if (*(u32 *)VER_LABEL(D_0048AD9C, D_0048FFFC) & 0x800000) {
             t->parts[3] = 0;
         }
-        if (*(u32 *)VER(0x48AD9C, 0x48FFFC) & 0x1000000) {
+        if (*(u32 *)VER_LABEL(D_0048AD9C, D_0048FFFC) & 0x1000000) {
             t->parts[3] = 0;
         }
     }

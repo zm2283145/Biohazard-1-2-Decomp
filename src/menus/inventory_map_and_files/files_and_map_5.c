@@ -9,6 +9,10 @@
 #include "uiscreen.h"
 #include "object.h"
 
+/* Labels the code reads by their absolute addresses (File 1, File 2). */
+extern u8 D_003065D5[];
+extern u8 D_003137F5[];
+
 typedef struct {
     s32 active;       /* 0x00 */
     u8 pad04[0x1C];
@@ -94,7 +98,7 @@ void send_item_icon_packets(void) {
     MapDraw *d = &gMapScreen;
     u32 *p;
 
-    if (*(u8 *)VER(0x3065D5, 0x3137F5) != 1) {
+    if (*(u8 *)VER_LABEL(D_003065D5, D_003137F5) != 1) {
         gMapScreen.active = 0;
     } else if (d->active != 0 && d->pendingA != 0) {
         flSetRenderState(0x63, 0x10000);
@@ -121,7 +125,7 @@ void enqueue_file_icon_packet(void) {
     MapDraw *d = &gMapScreen;
     u32 *p;
 
-    if (*(u8 *)VER(0x3065D5, 0x3137F5) != 1) {
+    if (*(u8 *)VER_LABEL(D_003065D5, D_003137F5) != 1) {
         gMapScreen.active = 0;
     } else if (d->pendingB != 0) {
         flSetRenderState(0x63, 0x10000);

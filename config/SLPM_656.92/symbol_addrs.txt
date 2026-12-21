@@ -879,3 +879,13 @@ SJRBF_GetUuid = 0x0013F698; // type:func
 SJRBF_EntryErrFunc = 0x0013F6A0; // type:func
 // src: TWIN File 1 0x00140E98, File 1 December prototype CRI_ADX_Driver +0x6BE8
 sjx_sndcbf_iop = 0x00140E18; // type:func
+
+// Labels that code both games build reads by absolute address (VER_LABEL, or the same address in both games)
+D_00308073 = 0x00308073;
+D_003137BA = 0x003137BA;
+D_003137BC = 0x003137BC;
+D_003137F5 = 0x003137F5;
+D_003137FC = 0x003137FC;
+D_00490104 = 0x00490104;
+D_004912D6 = 0x004912D6;
+D_00491370 = 0x00491370;
