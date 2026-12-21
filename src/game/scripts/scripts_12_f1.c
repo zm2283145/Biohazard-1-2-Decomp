@@ -583,8 +583,8 @@ void func_006D0150(Thing *t) {
     t->lookBone = 0x16;
     t->unkC84 = 1;
     t->unkD48 = 0;
-    FIELD(t, u8, 0xCE8) = 0;
-    FIELD(t, u8, 0xCFC) = 0;
+    FIELD(t, u8, VER(0xCE8, 0xCE8)) = 0;
+    FIELD(t, u8, VER(0xCFC, 0xCFC)) = 0;
     memset(t->prevAct, 0, 4);
     memset(&t->timer0, 0, 8);
     func_006D3980(t);
@@ -592,7 +592,7 @@ void func_006D0150(Thing *t) {
 
 /* The next point of its route. */
 typedef struct {
-    u8 pad0[0xC44];
+    u8 pad0[VER(0xC44, 0xC44)];
     Vec3 goal;              /* 0xC44 */
 } RouteGoalView;
 
@@ -812,7 +812,7 @@ void Thanatos_ScriptedChaseWalkStep(Thing *t) {
 typedef struct {
     u8 pad0[0xCC];
     f32 accel[3];           /* 0xCC */
-    u8 padD8[0xC44 - 0xD8];
+    u8 padD8[VER(0xC44, 0xC44) - VER(0xD8, 0xD8)];
     Vec3 goal;              /* 0xC44 */
     u8 padC50[0xD58 - 0xC50];
     f32 vel[3];             /* 0xD58 */

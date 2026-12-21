@@ -1,5 +1,5 @@
 {
-  "inputs": "2ed79c3c81840583160adf738734c9f471738076e10d9d79827d779b9e64c365",
+  "inputs": "4fe925aff72a8e54783bbb9f87b48f643fbab0009b3dbd5c280d4980f3cb3501",
   "tools": {
     "us_gameplay.py": "ed96a06334bfc9f4be060d6f5a6579208c5c718fae42cb668c624093bffbab6e",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "1bccd10a8c33c3b17e2c571d2e48499a5b9b2b56b7971f4037b43b7f7c9c968a",
-    "objects": "7f0196847e855a428bd0416f0f41b2c0b9d06094200af7c4597e556e3a9ff53a",
-    "report": "06047e8aa6483b8b3a7e58d38704a83d7219e0bf3d2aaa78a7bbbac21c9d3b19",
+    "audit": "0d7c99c8087a2c40b871d16d177f67ee098eab6c3807edcbd6bdceb55fef3223",
+    "objects": "2fbf13442d6bbbf0d01321ea25ca9b61e1db32af527ad69b1e76d911f9b092a9",
+    "report": "8fda0768915c1903ab388e845059ec2e756678d89f522a299bcaa84ae2be0ca6",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -71,6 +71,11 @@
       {
         "name": "Task_MoveFourRoomParts",
         "address": 7292096,
+        "size": 24
+      },
+      {
+        "name": "GammaHunter_LeapStep",
+        "address": 7292352,
         "size": 24
       },
       {
@@ -314,6 +319,11 @@
         "size": 24
       },
       {
+        "name": "Scissortail_GrabTarget",
+        "address": 7299008,
+        "size": 48
+      },
+      {
         "name": "Scissortail_SetStepTimers",
         "address": 7299056,
         "size": 76
@@ -342,6 +352,11 @@
         "name": "Char_StepRun",
         "address": 7299712,
         "size": 24
+      },
+      {
+        "name": "actor_action_one_state36_align",
+        "address": 7299872,
+        "size": 28
       },
       {
         "name": "actor_action_one_state5a_halfturn",
@@ -434,9 +449,19 @@
         "size": 24
       },
       {
+        "name": "Zombie_WaitAtDoorByStatus",
+        "address": 7301024,
+        "size": 28
+      },
+      {
         "name": "Zombie_ProbeBlockedZoneAhead",
         "address": 7301056,
         "size": 32
+      },
+      {
+        "name": "Zombie_WaitForDoorSwitch",
+        "address": 7301088,
+        "size": 28
       },
       {
         "name": "tick_actor_sixteen_phase_fixed_position_command_script_candidate",
@@ -510,7 +535,7 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "f34f4f9d5ac2b6dc23808d983cd8ff8ffe3066b22f68de9bae30ad5e826553e3",
-    "objects": "40af40317e6e932357f738801988c04bf4675a11a7f10a73cebbb74dd78f3116",
+    "objects": "9899098245af929a07e91c7ed202f7f333906577fc15bca872ef18de605819b7",
     "report": "0eea96393ed90d1e32f406cc564378973fea1f1b45c1a2d2bbe0e934e8876c5d",
     "tables": [
       {

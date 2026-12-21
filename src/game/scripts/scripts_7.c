@@ -132,8 +132,8 @@ s32 Thanatos_TakeHitB(Thing *t) {
             return 0;
         }
         if (phase == 2) {
-            FIELD(t, u8, 0xCE8) = 0;
-            FIELD(t, u8, 0xCFC) = 0;
+            FIELD(t, u8, VER(0xCE8, 0xCE8)) = 0;
+            FIELD(t, u8, VER(0xCFC, 0xCFC)) = 0;
             Knockback_StartRandomPair(&D_0023B3A8, (u8 *)t + 0xCD8);
             return 1;
         }
