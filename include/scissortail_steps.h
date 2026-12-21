@@ -44,9 +44,9 @@ void interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_s
 
 /* Attacks. */
 void play_target_motion_then_respond(Thing *t);
-void func_00626050(Thing *t);
-void func_006263D0(Thing *t);
-void func_00626880(Thing *t);
+void Scissortail_LeapAttack(Thing *t);
+void Scissortail_LeapDownAttack(Thing *t);
+void Scissortail_GrabTarget(Thing *t);
 
 /* After a hit. */
 void Scissortail_Flinch(Thing *t);

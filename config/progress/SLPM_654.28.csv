@@ -6402,11 +6402,11 @@ game,GammaHunter_TurnInPlaceStep,0x57a480,360,version,src/game/enemies/gamma_hun
 game,GammaHunter_IdleStep,0x57a5f0,172,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_ChaseTarget,0x57a6a0,536,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
 game,GammaHunter_SideStepTurnStep,0x57a8c0,332,shared,src/game/enemies/gamma_hunter/gamma_hunter_resume_and_turn.c,False,False,True
-game,func_0057AA10,0x57aa10,920,original,,False,False,True
+game,GammaHunter_LeapStep,0x57aa10,920,version,src/game/enemies/gamma_hunter/gamma_hunter_f1.c,False,False,True
 game,GammaHunter_GlideToSavedSpot,0x57adb0,624,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
 game,GammaHunter_Attack,0x57b020,32,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_BehindAttackStep,0x57b040,256,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
-game,func_0057B140,0x57b140,928,original,,False,False,True
+game,GammaHunter_LungeFromWaterStep,0x57b140,928,version,src/game/enemies/gamma_hunter/gamma_hunter_f1.c,False,False,True
 game,GammaHunter_StepSwallowPull,0x57b4e0,844,version,src/game/enemies/gamma_hunter/actions_f1.c,False,False,True
 game,GammaHunter_GrabAttackStep,0x57b830,276,shared,src/game/enemies/gamma_hunter/grab_attack_steps.c,False,False,True
 game,GammaHunter_GrabSwallowFront,0x57b950,620,version,src/game/enemies/gamma_hunter/actions_f1.c,False,False,True
@@ -7715,7 +7715,7 @@ game,Licker_ChooseLieStepByHealth,0x5f0650,136,shared,src/game/enemies/licker/li
 game,transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0,0x5f06e0,76,shared,src/game/enemies/licker/licker_choose_and_start.c,False,False,True
 game,Licker_PickStepVariant,0x5f0730,464,shared,src/game/enemies/licker/licker.c,False,False,True
 game,Licker_SetStepTimers,0x5f0900,584,shared,src/game/enemies/licker/licker.c,False,False,True
-game,func_005F0B50,0x5f0b50,916,original,,False,False,True
+game,Licker_TakeHit,0x5f0b50,916,version,src/game/enemies/licker/licker_steps_f1.c,False,False,True
 game,Licker_ApplyMotionMovement,0x5f0ef0,440,version,src/game/enemies/licker/licker_goal_and_heading_f1.c,False,False,True
 game,Licker_BuildMatrixAndMove,0x5f10b0,320,version,src/game/enemies/licker/licker_steps_f1.c,False,False,True
 game,probe_actor_61c3e0_forward_surface_transition_and_reposition_candidate,0x5f11f0,936,original,,False,False,True
@@ -8190,9 +8190,9 @@ game,Scissortail_GoToProbePoint,0x625bd0,456,version,src/game/enemies/scissortai
 game,interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_state_tuple,0x625da0,416,version,src/game/enemies/scissortail/scissortail_7_f1.c,False,False,True
 game,dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback,0x625f40,68,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,play_target_motion_then_respond,0x625f90,184,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
-game,func_00626050,0x626050,892,original,,False,False,True
-game,func_006263D0,0x6263d0,1188,original,,False,False,True
-game,func_00626880,0x626880,1024,original,,False,False,True
+game,Scissortail_LeapAttack,0x626050,892,version,src/game/enemies/scissortail/scissortail_7_f1.c,False,False,True
+game,Scissortail_LeapDownAttack,0x6263d0,1188,version,src/game/enemies/scissortail/scissortail_7_f1.c,False,False,True
+game,Scissortail_GrabTarget,0x626880,1024,version,src/game/enemies/scissortail/scissortail_7_f1.c,False,False,True
 game,mark_actor_record_status_bit10_dispatch_reaction_table_and_run_internal_variant_motion,0x626c80,108,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,Scissortail_Flinch,0x626cf0,128,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,play_reaction_motion20_until_completion_then_select_health_dependent_recovery,0x626d70,124,shared,src/game/enemies/scissortail/scissortail_6.c,False,False,True
@@ -10074,8 +10074,8 @@ game,Thanatos_Hidden,0x6bf790,24,version,src/game/enemies/thanatos/thanatos_f1.c
 game,Thanatos_Roam,0x6bf7b0,32,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,Thanatos_WanderStep,0x6bf7d0,1388,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,Thanatos_TurnAndWaitStep,0x6bfd40,312,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
-game,func_006BFE80,0x6bfe80,928,original,,False,False,True
-game,func_006C0220,0x6c0220,1564,original,,False,False,True
+game,Thanatos_RouteAheadStep,0x6bfe80,928,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
+game,Thanatos_ReturnHomeStep,0x6c0220,1564,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
 game,func_006C0840,0x6c0840,176,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
 game,Thanatos_IsRouteSetToSavedPlace,0x6c08f0,92,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
 game,Thanatos_IsRouteSetToDoor,0x6c0950,92,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
@@ -10083,7 +10083,7 @@ game,Thanatos_Wait,0x6c09b0,124,version,src/game/enemies/thanatos/thanatos_6_f1.
 game,Thanatos_WaitStep,0x6c0a30,432,version,src/game/enemies/thanatos/thanatos_8_f1.c,False,False,True
 game,func_006C0BE0,0x6c0be0,356,draft,src/game/enemies/thanatos/thanatos_6_f1.c,False,True,True
 game,Thanatos_Attack,0x6c0d50,68,version,src/game/enemies/thanatos/thanatos_8_f1.c,False,False,True
-game,func_006C0DA0,0x6c0da0,944,original,,False,False,True
+game,Thanatos_StrikeStep,0x6c0da0,944,version,src/game/enemies/thanatos/thanatos_8_f1.c,False,False,True
 game,Thanatos_IsInStrikeFrames,0x6c1150,288,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,Thanatos_SetTurnToPoint,0x6c1270,216,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
 game,Thanatos_TurnAndWatchTarget,0x6c1350,472,shared,src/game/enemies/thanatos/thanatos_turn_and_watch.c,False,False,True
@@ -10093,7 +10093,7 @@ game,func_006C1AC0,0x6c1ac0,1824,original,,False,False,True
 game,func_006C21E0,0x6c21e0,248,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
 game,filter_kind_by_distance,0x6c22e0,200,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,func_006C23B0,0x6c23b0,92,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
-game,func_006C2410,0x6c2410,920,original,,False,False,True
+game,Thanatos_HighJumpInRoomStep,0x6c2410,920,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
 game,Thanatos_JumpInRoomStep,0x6c27b0,868,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
 game,Thanatos_GoToNextRoom,0x6c2b20,28,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,Thanatos_WalkToDoorStep,0x6c2b40,1052,shared,src/game/enemies/thanatos/thanatos_walk_to_door.c,False,False,True

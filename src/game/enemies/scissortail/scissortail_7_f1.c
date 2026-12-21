@@ -119,3 +119,320 @@ void interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_s
         break;
     }
 }
+
+/* The scissortail's leap, as its attack step reads it. */
+typedef struct {
+    u8 pad0[0xA8];
+    f32 leap[3];        /* 0xA8: how far it moves each frame */
+    u8 padB4[0x115 - 0xB4];
+    u8 bits;            /* 0x115: bit 0 */
+    u8 pad116[0xB1E - 0x116];
+    u8 canGrab;         /* 0xB1E */
+    u8 inFront;         /* 0xB1F */
+    u8 padB20[0xD28 - 0xB20];
+    f32 landY;          /* 0xD28 */
+} LeapView;
+
+extern u8 gFrameStep;
+extern f32 D_00239E18;
+extern f32 D_00239E20;
+typedef struct {
+    f32 v[2];
+} RangePair __attribute__((aligned(8)));
+/* The leap's reach for act[3] 0 and 1 (300 and 700), defined in enemy_choices_f1.c.
+   match: read as one 8-byte pair, as the original copies it with ld/sd. */
+extern RangePair D_0023ACB8;
+void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, s32 a, s32 b);
+s32 Thing_TakeCandidateTarget(Thing *t);
+s8 Char_IsInFrontOf(Thing *t, Thing *target, s32 a);
+void Scissortail_SetAction(Thing *t, s32 act, s32 step);
+void select_actor_target_response_then_adjust_approach_turn_and_restore_phase(Thing *t);
+
+/* Attack step 1: crouches (motion 0x13), and when its wait runs out leaps toward where it faces (motion 0x14),
+   covering 300 or 700 units (act[3] 0 or 1) over the motion. Mid-leap it takes a hit shape (bank 0x19) while still
+   high, grabs a target it can take (action 2, step 3), then lands at 0xD28 (motion 0x15) and picks its response.
+   File 1 only. */
+void Scissortail_LeapAttack(Thing *t) {
+    LeapView *v = (LeapView *)t;
+    f32 floor;
+
+    if (t->target == NULL) {
+        return;
+    }
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x13);
+        activate_actor_animation_track_banks((DrawObjFull *)t);
+        v->canGrab = 0;
+        t->timer0 = 0;
+        break;
+    case 1:
+        if (--t->timer1 < 0) {
+            RangePair range = D_0023ACB8;
+            Vec3 dir = {0};
+
+            t->act[2]++;
+            select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x14);
+            dir.z = range.v[t->act[3]] / 32.0f * gFrameStep;
+            flvecRotY(&dir, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+            *(Vec3 *)v->leap = dir;
+            t->unkC40 = t->act[3] == 0 ? 1.5f : 1.0f;
+        } else {
+            tick_actor_animation_tracks_candidate(t, 1.0f);
+        }
+        break;
+    case 2:
+        t->noFloor = 1;
+        t->pos[0] += v->leap[0];
+        t->pos[2] += v->leap[2];
+        floor = t->floorY;
+        if (t->timer0 == 0 && t->layers[0].frame < 16.0f && t->pos[1] - floor > D_00239E20) {
+            v->bits &= ~1;
+            attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x19, 1);
+            t->timer0 = 1;
+        } else if (!(t->layers[0].frame <= 16.0f) && t->pos[1] - floor < D_00239E20) {
+            v->bits |= 1;
+        }
+        if (v->canGrab == 1 && Thing_TakeCandidateTarget(t)) {
+            v->inFront = Char_IsInFrontOf(t, t->target, 0);
+            Scissortail_SetAction(t, 2, 3);
+            break;
+        }
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+            v->bits |= 1;
+        }
+        break;
+    case 3:
+        t->act[2]++;
+        t->pos[1] = v->landY;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x15);
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            select_actor_target_response_then_adjust_approach_turn_and_restore_phase(t);
+        }
+        break;
+    }
+}
+
+
+/* The wall leap's fields. */
+typedef struct {
+    u8 pad0[0xD0];
+    f32 fallAccel;      /* 0xD0 */
+    u8 padD4[0x1EC - 0xD4];
+    f32 endFrame;       /* 0x1EC */
+    u8 pad1F0[0xD00 - 0x1F0];
+    f32 normal[3];      /* 0xD00 */
+    u8 padD0C[0xD18 - 0xD0C];
+    f32 tilt[4];        /* 0xD18 */
+} WallLeapView;
+
+/* (0, -100, 0), defined in probes.c: the point below it that it turns toward. */
+extern Vec3 D_006DE6F0 __attribute__((aligned(8)));
+extern f32 D_00239D7C;
+void func_3404F0(f32 *out, f32 *a, f32 *b);
+void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s32 mode);
+s16 heading_to_target_aligned(Thing *t, f32 *target);
+s16 S16_ClampAbs(s16 v, s16 limit);
+
+/* Attack step 2, as Scissortail_LeapAttack from a wall or ceiling: waits out its crouch plus the motion's length,
+   then springs off (motion 0x14) at 15.625 units a frame times gFrameStep, falling ever faster and turning its back
+   to the floor for 22 game frames, after which it is upright (posture 0). It grabs a target on the way like the
+   floor leap, lands at 0xD28 (motion 0x15) and picks its response.
+   File 1 only. */
+void Scissortail_LeapDownAttack(Thing *t) {
+    LeapView *v = (LeapView *)t;
+    WallLeapView *w = (WallLeapView *)t;
+    f32 floor;
+
+    if (t->target == NULL) {
+        return;
+    }
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x13);
+        activate_actor_animation_track_banks((DrawObjFull *)t);
+        v->canGrab = 0;
+        t->timer0 = 0;
+        t->timer1 += (s16)((s16)w->endFrame / (s16)gFrameStep);
+        break;
+    case 1:
+        if (--t->timer1 < 0) {
+            Vec3 dir = {0};
+
+            t->act[2]++;
+            select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x14);
+            t->timer0 = 22 / gFrameStep;
+            dir.z = 15.625f * gFrameStep;
+            flvecRotY(&dir, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+            *(Vec3 *)v->leap = dir;
+            w->fallAccel = gFrameStep;
+        }
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        break;
+    case 2:
+        t->noFloor = 1;
+        func_3404F0(t->pos, t->pos, v->leap);
+        if (--t->timer0 > 0) {
+            Vec3 at = D_006DE6F0;
+
+            t->unkC82 = 1;
+            v->leap[1] -= w->fallAccel;
+            w->normal[1] += D_00239D7C;
+            flvecNormalize(w->normal);
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(w->tilt, w->normal, 1);
+            func_3404F0(&at.x, &at.x, t->pos);
+            t->rot[1] += S16_ClampAbs((s16)heading_to_target_aligned(t, &at.x) - t->rot[1], t->turnSpeed);
+        } else if (t->timer0 == 0) {
+            v->leap[1] = 0.0f;
+            t->posture = 0;
+            t->unkC40 = (t->pos[1] - v->landY) / 174.0f;
+        }
+        floor = t->floorY;
+        if (t->timer0 == 0 && t->layers[0].frame < 16.0f && t->pos[1] - floor > D_00239E20) {
+            v->bits &= ~1;
+            attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x19, 1);
+            t->timer0 = 1;
+        } else if (!(t->layers[0].frame <= 16.0f) && t->pos[1] - floor < D_00239E20) {
+            v->bits |= 1;
+        }
+        if (v->canGrab == 1 && Thing_TakeCandidateTarget(t)) {
+            v->inFront = Char_IsInFrontOf(t, t->target, 0);
+            Scissortail_SetAction(t, 2, 3);
+            break;
+        }
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+            v->bits |= 1;
+        }
+        break;
+    case 3:
+        t->act[2]++;
+        t->pos[1] = v->landY;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x15);
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            select_actor_target_response_then_adjust_approach_turn_and_restore_phase(t);
+        }
+        break;
+    }
+}
+
+
+/* (0, 86.5, -7.3), defined in probes.c: where it sits on the target it holds. */
+extern Vec3 D_006DE700 __attribute__((aligned(8)));
+s8 test_actor_and_related_flag176_bit_zero_candidate(Thing *t);
+
+/* Attack step 3: grabs its target. It springs onto the target from in front or behind (motion 0x16 or 0x17), sits
+   on it at an offset turned with its own heading, then holds on (motion 0x18) and marks the target's byte 0xB1E 0x62.
+   It lets go (0x63) when the hold ends or the target breaks free, gets thrown when the target's byte asks (4 or 5),
+   falls off when the target dies (health 1), lands (motion 0x15) and picks its response, or action 4 at no health.
+   File 1 only. */
+void Scissortail_GrabTarget(Thing *t) {
+    LeapView *v = (LeapView *)t;
+    Thing *target = t->target;
+
+    if (target == NULL) {
+        return;
+    }
+    t->moveFlags |= 0xC;
+    switch (t->act[2]) {
+    case 0: {
+        Vec3 ofs;
+
+        t->noFloor = 1;
+        t->act[2]++;
+        t->posture = 0;
+        if (v->inFront == 0) {
+            select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x16);
+        } else {
+            select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x17);
+        }
+        t->unkC82 = 1;
+        ofs = D_006DE700;
+        flvecRotY(&ofs, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+        func_3404F0(t->pos, target->pos, &ofs.x);
+        break;
+    }
+    case 1:
+        t->noFloor = 1;
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+            *(Vec3 *)t->pos = *(Vec3 *)target->pos;
+            select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x18);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+            t->timer1 = 1;
+            ((LeapView *)target)->canGrab = 0x62;
+        }
+        break;
+    case 2:
+        if (test_actor_and_related_flag176_bit_zero_candidate(t) == 0) {
+            t->act[2]++;
+            ((LeapView *)target)->canGrab = 0x63;
+            t->timer0 = 60 / gFrameStep;
+            break;
+        }
+        if (target->hp == 1) {
+            t->act[2] = 5;
+            t->unkC40 = 0.0f;
+            select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x1A);
+            break;
+        }
+        if (v->canGrab == 5) {
+            t->act[2] = 4;
+            t->timer0 = 100 / gFrameStep;
+            break;
+        }
+        if (v->canGrab == 4 || target->motionKind != 0xB0) {
+            t->act[2] = 3;
+            t->timer0 = 60 / gFrameStep;
+            break;
+        }
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) == 2) {
+            if (--t->timer1 <= 0) {
+                t->act[2]++;
+                ((LeapView *)target)->canGrab = 0x63;
+                t->timer0 = 60 / gFrameStep;
+            }
+        }
+        break;
+    case 3:
+        if (--t->timer0 < 0) {
+            t->act[2] = 5;
+            t->unkC40 = 156.0f;
+            select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x1A);
+        }
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        break;
+    case 4:
+        if (--t->timer0 < 0) {
+            t->act[2] = 5;
+            select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x1B);
+        }
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        break;
+    case 5:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2] = 10;
+        }
+        break;
+    case 10:
+        t->act[2]++;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x15);
+        break;
+    case 11:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            if (t->hp > 0) {
+                select_actor_target_response_then_adjust_approach_turn_and_restore_phase(t);
+            } else {
+                Scissortail_SetAction(t, 4, 0);
+            }
+        }
+        break;
+    }
+}

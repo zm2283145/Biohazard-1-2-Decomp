@@ -482,7 +482,7 @@ GammaHunter_TurnInPlaceStep = 0x0057EF90; // type:func
 GammaHunter_IdleStep = 0x0057F100; // type:func
 // src: BEHAVIOUR chases target along route in land or water motion
 GammaHunter_ChaseTarget = 0x0057F1B0; // type:func
-func_0057AA10 = 0x0057F520; // type:func
+GammaHunter_LeapStep = 0x0057F520; // type:func
 GammaHunter_GlideToSavedSpot = 0x0057F8C0; // type:func guess
 // src: BEHAVIOUR function: The gamma hunter's attack action: runs the current step. (C name func_0057B020; table 6D6230[2]; src/both_games/game/enemies/gamma_hunter/gamma_hunter.c:71)
 GammaHunter_Attack = 0x0057FB30; // type:func
@@ -2919,7 +2919,7 @@ Thanatos_StepRampValue = 0x006CEC40; // type:func
 Thanatos_Hide = 0x006CF0B0; // type:func
 // src: BEHAVIOUR function: The Thanatos's hidden action: keeps it invisible and out of play. (C name func_006BF790; table 707AB0[10]; src/file1_only/game/enemies/thanatos/thanatos.c:93)
 Thanatos_Hidden = 0x006CF620; // type:func
-// src: BEHAVIOUR function: Tells whether one of the Thanatos's four striking motions is in the frames where it can hit. (C name func_006C1150; called by func_006C0DA0, func_006C1350; src/both_games/game/enemies/thanat
+// src: BEHAVIOUR function: Tells whether one of the Thanatos's four striking motions is in the frames where it can hit. (C name func_006C1150; called by Thanatos_StrikeStep, func_006C1350; src/both_games/game/enemies/thanat
 Thanatos_IsInStrikeFrames = 0x006D1240; // type:func
 Thanatos_SetTurnToPoint = 0x006D1360; // type:func
 Thanatos_TurnAndWatchTarget = 0x006D1440; // type:func guess

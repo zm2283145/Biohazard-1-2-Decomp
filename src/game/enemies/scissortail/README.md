@@ -93,6 +93,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `run_actor_motion7` | Starts motion 7, then picks the actor's base state when the animation ends, or reacts to a target |
 | `dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback` | On the first step shows the actor at full colour, then runs the handler for its sub-action from jtbl_006DE630 |
 | `play_target_motion_then_respond` | While the actor has a target, plays attack motion 0x12 with its contact descriptor, then picks its response |
+| `Scissortail_LeapDownAttack` | Attack step 2: springs down off a wall or ceiling, turning upright, grabs a target on the way and lands |
+| `Scissortail_GrabTarget` | Attack step 3: springs onto its target and holds on until it lets go, is thrown off or the target dies |
+| `Scissortail_LeapAttack` | Attack step 1: crouches, leaps 300 or 700 units toward where it faces, grabs a target on the way, lands and picks its response |
 | `mark_actor_record_status_bit10_dispatch_reaction_table_and_run_internal_variant_motion` | Sets bit 0x10 of the actor's set record, on the first step shows it at full colour, then runs the reaction handler for its sub-action |
 | `Scissortail_Flinch` | Plays a reaction motion (0x1C + act[3]), then picks the next action by health |
 | `dispatch_recovery_table712580_and_run_internal_motion25_hold_or_completion_path` | On the first step shows the actor at full colour and clears its alignment mode (0xBA3), then runs the recovery handler for its sub-action |

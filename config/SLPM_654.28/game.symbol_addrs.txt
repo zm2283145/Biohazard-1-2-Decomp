@@ -6878,6 +6878,8 @@ Effect_InitSpinningParticle = 0x0055F580; // type:func
 Effect_InitSpark = 0x0055F890; // type:func
 // src: BEHAVIOUR turns to the back of the player (Thing_GetPlayerBackAngle) and plays one attack motion
 GammaHunter_BehindAttackStep = 0x0057B040; // type:func guess
+// src: BEHAVIOUR gamma hunter action 2 step 1: lunges out of the water and back
+GammaHunter_LungeFromWaterStep = 0x0057B140; // type:func
 // src: BEHAVIOUR crawls toward the target with motion 4
 Caterpillar_CrawlToTarget = 0x005A2900; // type:func
 func_005B2020 = 0x005B2020; // type:func
@@ -6960,6 +6962,10 @@ Enemy58_RestoreStep = 0x006A5840; // type:func
 SeveredArms_AppearPhase = 0x006BB420; // type:func
 // src: BEHAVIOUR function: The Thanatos wanders the room's route points until it finds a target. (C name func_006BF7D0; table 707AE0[0]; src/file1_only/game/enemies/thanatos/thanatos.c:107)
 Thanatos_WanderStep = 0x006BF7D0; // type:func
+// src: BEHAVIOUR thanatos action 1 steps 2 and 3: follows the route nodes ahead of it
+Thanatos_RouteAheadStep = 0x006BFE80; // type:func
+// src: BEHAVIOUR thanatos action 1 step 4: heads back to its saved place
+Thanatos_ReturnHomeStep = 0x006C0220; // type:func
 // src: BEHAVIOUR function: Starts the zombie walking to go through a door. (C name func_00673C50; table 6E5690[0]; src/both_games/game/enemies/zombie/zombie_2.c:953)
 Zombie_GoThroughDoorStart = 0x00673C50; // type:func
 // src: BEHAVIOUR plays motion 5 at triple speed, three cycles
@@ -7291,6 +7297,8 @@ create_shot = 0x00552080; // type:func guess
 Effect_UpdateScatteredFragment = 0x0055F6F0; // type:func
 // src: BEHAVIOUR turns with a side-step motion until the target is ahead or time is up
 GammaHunter_SideStepTurnStep = 0x0057A8C0; // type:func
+// src: BEHAVIOUR gamma hunter action 1 steps 6 and 7: leaps and lands or dives
+GammaHunter_LeapStep = 0x0057AA10; // type:func
 init_model_bound_effect = 0x00554860; // type:func guess
 // src: BEHAVIOUR steps a model work: puts out helpers, then fades and rescales the model
 Effect_UpdateModelWork = 0x005549B0; // type:func
@@ -7318,6 +7326,12 @@ ready_held_item_use = 0x00630E90; // type:func guess
 // src: BEHAVIOUR plays the fall motion then picks the next action by health
 Dog_PlayFallMotion = 0x005D6B80; // type:func
 play_target_motion_then_respond = 0x00625F90; // type:func guess
+// src: BEHAVIOUR scissortail attack step 1: crouch, leap 300 or 700, grab on the way, land
+Scissortail_LeapAttack = 0x00626050; // type:func
+// src: BEHAVIOUR scissortail attack step 2: springs down off a wall or ceiling and lands
+Scissortail_LeapDownAttack = 0x006263D0; // type:func
+// src: BEHAVIOUR scissortail attack step 3: grabs its target and holds on
+Scissortail_GrabTarget = 0x00626880; // type:func
 // src: BEHAVIOUR called only for a player's acknowledgement packet (apply_received_scene_ack_tuple_for_packet_sender_candidate): sets that player's bit in a per-message byte
 Msg_MarkPlayerAcknowledged = 0x005C0CF0; // type:func guess
 configure_scene_actor = 0x005C0720; // type:func guess
@@ -7740,6 +7754,8 @@ AlphaHunter_AimBodyAtTarget = 0x005E3AF0; // type:func
 Licker_BackAwayStep = 0x005EC6A0; // type:func
 // src: BEHAVIOUR function: Sets how long the licker's new step lasts and picks its variant. (C name func_005F0900; called by dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate, initialize_
 Licker_SetStepTimers = 0x005F0900; // type:func
+// src: BEHAVIOUR licker hit reaction: damage, let go, flinch, fall off its surface or knockback
+Licker_TakeHit = 0x005F0B50; // type:func
 // src: BEHAVIOUR commands_3.c description: finds what the NPC looks for (a numbered player, a character, an NPC of that model, a thing) into its target field
 Npc_FindWantedTarget = 0x005F3C90; // type:func
 // src: BEHAVIOUR function: Returns one of eight waits of one to seven seconds, picked at random. (C name func_00603420; called by tick_actor_60f710_secondary_eight_backstep_toward_required_target_candidate; src/both_g
@@ -7932,12 +7948,16 @@ Thanatos_Wait = 0x006C09B0; // type:func
 Thanatos_WaitStep = 0x006C0A30; // type:func
 // src: BEHAVIOUR function: The Thanatos's attack action: runs the current step. (C name func_006C0D50; table 707AB0[2]; src/file1_only/game/enemies/thanatos/thanatos_4.c:83)
 Thanatos_Attack = 0x006C0D50; // type:func
+// src: BEHAVIOUR thanatos action 2 steps 0, 1 and 3: strikes at its target
+Thanatos_StrikeStep = 0x006C0DA0; // type:func
 // src: BEHAVIOUR function: Tells whether one of the Thanatos's four striking motions is in the frames where it can hit. (C name func_006C1150; called by func_006C0DA0, func_006C1350; src/both_games/game/enemies/thanat
 Thanatos_IsInStrikeFrames = 0x006C1150; // type:func
 // src: BEHAVIOUR function: The Thanatos's chasing action: heads for where its target is and runs the current step. (C name func_006C1530; table 707AB0[6]; src/file1_only/game/enemies/thanatos/thanatos_5.c:25)
 Thanatos_Chase = 0x006C1530; // type:func
 // src: BEHAVIOUR function: The Thanatos's action of heading for the next room: runs the current step. (C name func_006C2B20; table 707AB0[8]; src/file1_only/game/enemies/thanatos/thanatos.c:252)
 Thanatos_GoToNextRoom = 0x006C2B20; // type:func
+// src: BEHAVIOUR Thanatos's higher jump step in room 0x50 or 0x56 (no caller)
+Thanatos_HighJumpInRoomStep = 0x006C2410; // type:func
 // src: BEHAVIOUR Thanatos jump step in rooms 0x50 and 0x56; no caller
 Thanatos_JumpInRoomStep = 0x006C27B0; // type:func
 // src: BEHAVIOUR moves a Thanatos onto a spot over set frames, turning to a heading; returns 1 when done

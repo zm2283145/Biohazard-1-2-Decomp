@@ -28,6 +28,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `GammaHunter_IdleStep` | Action 1, step 3: idles (with the treading-water motion when it is in water) and, when the motion ends, chooses its next action toward its target |
 | `GammaHunter_Attack` | Action 2: runs the attack step the gamma hunter is in |
+| `GammaHunter_LungeFromWaterStep` | Action 2, step 1: comes up out of the water beside an obstacle, lunges at its target, then springs back under |
 | `GammaHunter_BehindAttackStep` | While it has a target, turns to the target's back and attacks with one motion, reaching as far as the target is tall (at most 2.5 times); then goes back to ... |
 | `GammaHunter_SwipeStep` | Action 2, step 7: swipes at the target with one attack motion and its hit sound, then goes back to action 1, step 3 |
 | `GammaHunter_Hurt` | Action 3, being hurt: sets bit 0x10 of its enemy set's dead byte (meaning not known) and runs the hurt step it is in |
@@ -104,6 +105,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `GammaHunter_RestartMotion` | Starts again the motion the gamma hunter should be playing for its action and step (a lying-down motion in action 4, otherwise an idle one, the water one in ... |
+| `GammaHunter_LeapStep` | Action 1, steps 6 and 7: leaps, landing on its floor or diving under the water, then picks its next action |
 | `GammaHunter_SideStepTurnStep` | Action 1, step 5: turns toward its target with a side-step motion (which one depends on water and on the side the target is on) until its wait ends or the ... |
 
 ### [gamma_hunter_steps_f1.c](gamma_hunter_steps_f1.c)

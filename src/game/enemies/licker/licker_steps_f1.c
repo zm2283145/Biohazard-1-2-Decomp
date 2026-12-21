@@ -11,6 +11,7 @@
 #include "object.h"
 #include "options.h"
 #include "vu0.h"
+#include "enemy_knock.h"
 
 /* The licker's own fields, which thing.h does not have yet. */
 typedef struct {
@@ -795,4 +796,122 @@ s16 Licker_GetHeadingToPoint(Thing *t, f32 *target) {
         break;
     }
     return r;
+}
+
+
+/* The licker's knockback pairs, defined in enemy_choices_f1.c. */
+extern u8 D_0023AC30[8];
+extern void (*gHitEffects[])(Thing *, s32);
+void *Enemy_FindAttacker(Thing *t);
+s32 Enemy_ApplyHitDamage(Thing *t, void *src, s16 cap);
+void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
+void Knockback_StartRandomPair(u8 *pairs, Knock *slots);
+void Net_ReportHit(DrawObjFull *o);
+void request_spatial_actor_sound_bank12();
+
+/* Takes a hit, as Dog_TakeHit: frees a player it holds, applies the damage and marks its set dead, then picks the
+   reaction. While holding a target (action 2, step 3) it lets go early on or is knocked back; on a wall or ceiling it
+   is knocked off (action 3, step posture + 2) when the hit hurts; otherwise it flinches by the hit's strength or is
+   knocked back. Returns 0 when it let go, 2 for a knockback, else 1.
+   File 1 only. */
+s32 Licker_TakeHit(Thing *t) {
+    Thing *hit;
+    s8 res;
+    u8 act0;
+
+    hit = Enemy_FindAttacker(t);
+    t->partner = hit;
+    if (t->grabAnswer == 1) {
+        t->grabAnswer = 0;
+        hit->grabAnswer = 6;
+    }
+    gHitEffects[t->hitKind](t, 0);
+    request_spatial_actor_sound_bank12(t, 6, 0);
+    if (t->damage > 0) {
+        clear_class_zero_actor_d2c_word_candidate((DrawObjFull *)hit);
+    }
+    res = Enemy_ApplyHitDamage(t, hit, 1000);
+    if (res == 1) {
+        gEnemySets[t->set].dead = 1;
+    } else if (res == 2) {
+        gEnemySets[t->set].dead = 2;
+    }
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
+    act0 = t->act[0];
+    if (act0 == 2) {
+        t->contactFlags |= 1;
+        if (t->act[1] == 3) {
+            if (t->act[2] < 2) {
+                if (t->found != NULL) {
+                    ((Thing *)t->found)->grabAnswer = 6;
+                }
+                Net_ReportHit((DrawObjFull *)t);
+                return 0;
+            }
+            Knockback_StartRandomPair(D_0023AC30, (Knock *)t->unkCD8);
+            return 2;
+        }
+        if (t->posture != 0 && res != 0) {
+            t->act[0] = 3;
+            t->act[1] = t->posture + 2;
+        } else {
+            t->act[0] = 3;
+            switch (t->hitStrength) {
+            case 0:
+                t->act[1] = 0;
+                break;
+            case 1:
+                t->act[1] = 1;
+                break;
+            case 2:
+                t->act[1] = t->posture + 2;
+                break;
+            }
+        }
+    } else if (act0 == 3) {
+        if (t->posture != 0 && (t->act[1] == 0 || t->act[1] == 1) && res != 0) {
+            t->act[0] = 3;
+            t->act[1] = t->posture + 2;
+        } else if (t->act[1] == 4) {
+            t->act[0] = 3;
+            t->act[1] = 5;
+        } else {
+            Knockback_StartRandomPair(D_0023AC30, (Knock *)t->unkCD8);
+            return 2;
+        }
+    } else if (act0 == 4) {
+        if (res == 1 && (t->act[1] == 1 || t->act[1] == 5)) {
+            t->act[0] = 3;
+            t->act[1] = t->posture + 2;
+        } else {
+            Knockback_StartRandomPair(D_0023AC30, (Knock *)t->unkCD8);
+            return 2;
+        }
+    } else if (t->act[1] == 0xF) {
+        Knockback_StartRandomPair(D_0023AC30, (Knock *)t->unkCD8);
+        return 2;
+    } else if (t->posture != 0 && res != 0) {
+        t->act[0] = 3;
+        t->act[1] = t->posture + 2;
+    } else if (t->act[1] == 0xE) {
+        t->act[0] = 3;
+        t->act[1] = 5;
+    } else {
+        t->act[0] = 3;
+        switch (t->hitStrength) {
+        case 0:
+            t->act[1] = 0;
+            break;
+        case 1:
+            t->act[1] = 1;
+            break;
+        case 2:
+            t->act[1] = t->posture + 2;
+            break;
+        }
+    }
+    t->act[2] = 0;
+    t->act[3] = 0;
+    return 1;
 }

@@ -21,17 +21,17 @@ EnemyStep D_00707AB0[11] = {
 EnemyStep jtbl_00707AE0[5] = {
     Thanatos_WanderStep,
     Thanatos_TurnAndWaitStep,
-    func_006BFE80,
-    func_006BFE80,
-    func_006C0220,
+    Thanatos_RouteAheadStep,
+    Thanatos_RouteAheadStep,
+    Thanatos_ReturnHomeStep,
 };
 
 /* Attacks. */
 EnemyStep D_00707B10[4] = {
-    func_006C0DA0,
-    func_006C0DA0,
+    Thanatos_StrikeStep,
+    Thanatos_StrikeStep,
     Thanatos_TurnAndWatchTarget,
-    func_006C0DA0,
+    Thanatos_StrikeStep,
 };
 
 /* After a hit. */

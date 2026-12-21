@@ -1962,7 +1962,7 @@ address,size,name,source
 0x5da7b0,76,transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0,src/game/enemies/licker/licker_choose_and_start.c
 0x5da800,464,Licker_PickStepVariant,src/game/enemies/licker/licker.c
 0x5da9d0,608,Licker_SetStepTimers,src/game/enemies/licker/licker.c
-0x5dac30,944,,
+0x5dac30,932,Licker_TakeHit,src/game/enemies/licker/licker_steps_f1.c
 0x5dafe0,448,,
 0x5db1a0,320,,
 0x5db2e0,944,,
@@ -4114,8 +4114,8 @@ address,size,name,source
 0x6957d0,128,,
 0x695850,448,,
 0x695a10,368,,
-0x695b80,80,,
-0x695bd0,1008,,
+0x695b80,68,Thanatos_Attack,src/game/enemies/thanatos/thanatos_8_f1.c
+0x695bd0,1004,Thanatos_StrikeStep,src/game/enemies/thanatos/thanatos_8_f1.c
 0x695fc0,288,Thanatos_IsInStrikeFrames,src/game/enemies/thanatos/thanatos.c
 0x6960e0,220,Thanatos_SetTurnToPoint,src/game/enemies/thanatos/thanatos_pick_calm_action.c
 0x6961c0,492,Thanatos_TurnAndWatchTarget,src/game/enemies/thanatos/thanatos_turn_and_watch.c

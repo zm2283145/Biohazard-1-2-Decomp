@@ -19,7 +19,7 @@ EnemyStep D_00718460[8] = {
     GammaHunter_IdleStep,
     GammaHunter_ChaseTarget,
     (EnemyStep)GammaHunter_SideStepTurnStep,
-    func_0057AA10,
+    GammaHunter_LeapStep,
     GammaHunter_GlideToSavedSpot,
 };
 

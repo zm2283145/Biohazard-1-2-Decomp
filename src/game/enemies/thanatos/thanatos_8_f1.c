@@ -87,6 +87,82 @@ void Thanatos_Attack(Thing *t) {
     PlayerFlag_Put(0x50, 1, 0);
 }
 
+/* The motion of each strike step, and its two strike sizes. */
+extern u8 D_0023B2C0[4];
+extern u8 D_0023B2C8[4][2];
+extern u8 D_0023B2A8[8];
+extern s16 D_0023B2B0[4];
+extern s16 D_0023B2B8[4];
+s32 Thing_IsInView(Thing *t, f32 *to, u32 range);
+void Thanatos_SetTurnToPoint(Thing *t, Vec3 *p, s16 rate);
+s32 Thanatos_IsInStrikeFrames(Thing *t);
+void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
+
+/* Action 2, steps 0, 1 and 3: strikes at its target with the step's motion (D_0023B2C0), turned toward it first when
+   it is out of view, setting its two strike sizes (0xC78, 0xC68) from D_0023B2C8. It stops (func_006C4410) on the
+   motion's event bit 0x40. Past the step's frame (D_0023B2A8) it turns after a target that has left its view, as
+   Thanatos_TurnAndWatchTarget does.
+   File 1 only. */
+void Thanatos_StrikeStep(Thing *t) {
+    switch (t->act[2]) {
+    case 0xFF:
+        t->act[2] = 1;
+        func_006C4300(t, D_0023B2C0[t->act[1]], 0, 0.0f, 10.0f);
+        if (Thing_IsInView(t, ((Thing *)D_0023BFF4)->pos, 0x1554) == 0) {
+            Thanatos_SetTurnToPoint(t, (Vec3 *)((Thing *)D_0023BFF4)->pos, 0xB6);
+        }
+        t->unkC80 = 1;
+        t->unkC81 = 1;
+        t->unkC70.v[2] = D_0023B2C8[t->act[1]][0];
+        t->unkC68 = D_0023B2C8[t->act[1]][1];
+        t->tellOthers = 0x3C;
+        break;
+    case 0:
+        t->act[2] = 1;
+        if (Thing_IsInView(t, ((Thing *)D_0023BFF4)->pos, 0x1554) == 0) {
+            Thanatos_SetTurnToPoint(t, (Vec3 *)((Thing *)D_0023BFF4)->pos, 0xB6);
+        }
+        t->unkC80 = 1;
+        t->unkC81 = 1;
+        t->unkC70.v[2] = D_0023B2C8[t->act[1]][0];
+        t->unkC68 = D_0023B2C8[t->act[1]][1];
+        func_006C4300(t, D_0023B2C0[t->act[1]], 0, 0.0f, 10.0f);
+        clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+        break;
+    case 1:
+        if (Thing_IsInView(t, ((Thing *)D_0023BFF4)->pos, 0x1554) != 0) {
+            t->act[2] = 2;
+            t->timer0 = -1;
+        }
+        /* fall through */
+    case 2:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (((MotionTrack *)&t->layers[0])->event & 0x40) {
+            func_006C4410(t);
+        }
+        break;
+    }
+    switch (t->act[3]) {
+    case 0:
+        if (!(t->layers[0].frame < (f32)D_0023B2A8[t->act[1]])) {
+            if (Thing_IsInView(t, ((Thing *)D_0023BFF4)->pos, 0x1554) == 0) {
+                t->act[3] = 1;
+                Thanatos_SetTurnToPoint(t, (Vec3 *)((Thing *)D_0023BFF4)->pos, D_0023B2B8[t->act[1]]);
+            } else {
+                t->act[3] = 99;
+            }
+        }
+        break;
+    case 1:
+        if (Thing_IsInView(t, ((Thing *)D_0023BFF4)->pos, D_0023B2B0[t->act[1]]) != 0) {
+            t->act[3]++;
+        } else if (Thanatos_IsInStrikeFrames(t) != 0) {
+            t->rot[1] += t->unk9A;
+        }
+        break;
+    }
+}
+
 /* Tells whether something blocks the line from the actor to its current target (D_0023BFF4).
    File 1 only. */
 s32 Thanatos_IsPathToTargetBlocked(u8 *o) {

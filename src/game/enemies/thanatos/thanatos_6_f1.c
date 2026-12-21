@@ -13,6 +13,7 @@ extern void (*D_0023B290[2])(Thing *);
 extern void (*D_00707AF8[])(Thing *);
 extern s8 D_0023B2EE[8];
 extern s8 D_0023B310[8];
+extern s16 D_0023B2F8[4];
 extern s16 gSharedLoopCounter;
 extern DrawObjFull gPlayers[];       /* the players */
 
@@ -25,6 +26,18 @@ s32 Thing_PickTarget(Thing *t, s32 range);
 void Thanatos_PickSpottedAction(Thing *t);
 void Vec3_Sub();
 s32 test_actor_6f18a0_target_class_is_one(Thing *t);
+u16 random_number(s32 n);
+s8 Nav_NeighbourToward(f32 *out, const f32 *pos, s8 from, s32 limit, s8 group, s16 ang);
+s32 Thing_IsInView(Thing *t, f32 *to, u32 range);
+void or_primary_animation_track_flags_82(Thing *t);
+s16 periodically_recompute_target_heading_and_return_limited_turn_step_candidate(Thing *t, void *pos, s32 a, u16 view,
+                                                                                 s8 frames);
+
+/* The next point of its route. */
+typedef struct {
+    u8 pad0[0xC44];
+    Vec3 goal;              /* 0xC44 */
+} GoalView;
 
 /* Action 1, step 1: turns round with motion 7, then waits for a target (action 5).
    File 1 only. */
@@ -56,6 +69,248 @@ void Thanatos_TurnAndWaitStep(Thing *t) {
             t->rot[1] ^= -0x8000;
         }
         break;
+    }
+}
+
+/* Action 1, steps 2 and 3: goes from node to node of the route map, each time taking the neighbour that lies most
+   nearly ahead of it (Nav_NeighbourToward), and moves with motion 4. It starts over when the first node is out of
+   view; it takes the next node when within 100 (0xBD4) and stops (func_006C4410) when there is none, when the next one
+   is out of view or when its timer (D_0023B2F8) runs out. Looks for a target within 250 all the while.
+   File 1 only. */
+void Thanatos_RouteAheadStep(Thing *t) {
+    GoalView *g = (GoalView *)t;
+    u8 started;
+
+    if (t->unkD65 == 0) {
+        Thing_PickTarget(t, 0xFA);
+    }
+    switch (t->act[2]) {
+    case 0xFF:
+        t->nextNode = Nav_NeighbourToward(&g->goal.x, t->pos, t->node, 0, t->unkB9D, t->rot[1]);
+        if (t->nextNode == 0xFF) {
+            func_006C4410(t);
+            return;
+        }
+        if ((u16)t->layers[0].motion != 0x6E) {
+            func_006C4300(t, 3, 0, 0.0f, 10.0f);
+        } else {
+            tick_actor_animation_tracks_candidate(t, 1.0f);
+        }
+        if (Thing_IsInView(t, &g->goal.x, 0x7FF8) == 0) {
+            t->act[0] = 1;
+            t->act[1] = 2;
+            t->act[2] = 0xFF;
+            t->act[3] = 0;
+        } else {
+            t->act[2] = 1;
+            t->act[3] = 0;
+        }
+        t->timer1 = D_0023B2F8[random_number(1) & 3];
+        t->timer1 = t->timer1 / gFrameStep;
+        t->tellOthers = 0x3B;
+        return;
+    case 0:
+        t->act[2]++;
+        if ((u16)t->layers[0].motion != 0x6E) {
+            or_primary_animation_track_flags_82(t);
+            func_006C4300(t, 4, 0, 0.0f, 10.0f);
+            t->parts[33] = 0;
+        } else {
+            tick_actor_animation_tracks_candidate(t, 1.0f);
+        }
+        break;
+    case 1:
+        started = 0;
+        if ((u16)t->layers[0].motion != (u16)t->layers[1].motion && !(((MotionTrack *)&t->layers[1])->frame < ((MotionTrack *)&t->layers[1])->endFrame)) {
+            or_primary_animation_track_flags_82(t);
+            func_006C4300(t, 4, 0, t->layers[0].frame, 10.0f);
+            t->parts[33] = 0;
+            started = 1; /* match: a byte, so the 1 loads with daddiu */
+        }
+        if (t->unkBD4 <= 100.0f) {
+            t->node = t->nextNode;
+            t->nextNode = Nav_NeighbourToward(&g->goal.x, t->pos, t->node, 0, t->unkB9D, t->rot[1]);
+            t->tellOthers = 0x44;
+            if (Thing_IsInView(t, &g->goal.x, 0x71C) == 0) {
+                return;
+            }
+            t->act[2] = 1;
+            t->timer1 = D_0023B2F8[random_number(1) & 3];
+            t->timer1 = t->timer1 / gFrameStep;
+        }
+        if (t->targetHidden != 0) {
+            t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
+                t->turnSpeed2, 0xE38, 0);
+        } else {
+            t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
+                t->turnSpeed, 0x6AA4, t->unkC84);
+        }
+        if ((started & 0xFF) == 0) {
+            tick_actor_animation_tracks_candidate(t, 1.0f);
+        }
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            func_006C4410(t);
+        }
+        return;
+    }
+    if (--t->timer1 <= 0) {
+        func_006C4410(t);
+    }
+}
+
+s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
+s8 Nav_NextPoint(f32 *out, f32 *to, f32 *from);
+u8 Thanatos_IsRouteSetToSavedPlace(Thing *t);
+void func_006C0840(Thing *t);
+s32 Thanatos_SlideToSpot(Thing *t, Vec3 *dst, s32 targetYaw, s32 dur);
+void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
+f32 Math_SafeSqrt(f32 x);
+extern s16 D_00707EA6[];
+extern f32 D_0023BFEC;
+extern f32 D_0023BFE8;
+extern f32 D_0023BFE4;
+
+/* Where it goes back to, and its heading there. */
+typedef struct {
+    u8 pad0[0xC44];
+    Vec3 goal;              /* 0xC44 */
+    u8 padC50[0xD14 - 0xC50];
+    Vec3 home;              /* 0xD14 */
+    u8 padD20[0xD4C - 0xD20];
+    s16 homeYaw;            /* 0xD4C */
+} HomeView;
+
+/* Action 1, step 4: heads back to the place it has saved (0xD14), straight when nothing is in the way and by the
+   route map's nodes otherwise, over twice its usual time. On the way it takes any other player it would notice within
+   170 as its target (action 6, step 1, sub-step 5). Within 30 of the saved place it settles there (func_006C0840); at
+   the last node it slides in with motion 5 (sub-step 4). It turns round (sub-steps 2 and 3) when the first point is out
+   of view.
+   File 1 only. */
+void Thanatos_ReturnHomeStep(Thing *t) {
+    HomeView *g = (HomeView *)t;
+    s32 hit;
+    u8 started; /* only cleared in sub-step 1: the other sub-steps that fall through test whatever it holds */
+
+    t->parts[33] |= 1;
+    switch (t->act[2]) {
+    case 0xFF:
+        t->act[2] = 1;
+        t->act[3] = 0;
+        t->timer1 = D_0023B2F8[random_number(1) & 3];
+        t->timer1 = t->timer1 / gFrameStep;
+        t->timer1 = t->timer1 * 2;
+        if (Coll_IsBlockedOnGrid0(t->pos, &g->home.x, 0x20FFFF, 0, &hit) == 0) {
+            g->goal = g->home;
+        } else {
+            t->nextNode = Nav_NextPoint(&g->goal.x, &g->home.x, t->pos);
+            if (t->nextNode == 0xFF) {
+                func_006C4410(t);
+                return;
+            }
+        }
+        t->tellOthers = 0x3B;
+        if (Thing_IsInView(t, &g->goal.x, 0x6388) == 0) {
+            t->act[2] = 2;
+            func_006C4300(t, 7, 0, 0.0f, 10.0f);
+            return;
+        }
+        if (D_00707EA6[3] != (u16)t->layers[0].motion) {
+            func_006C4300(t, 4, 0, 0.0f, 10.0f);
+        } else {
+            tick_actor_animation_tracks_candidate(t, 1.0f);
+        }
+        break;
+    case 0:
+        t->act[2]++;
+        if ((u16)t->layers[0].motion != 0x6E) {
+            func_006C4300(t, 3, 0, 0.0f, 10.0f);
+        } else {
+            tick_actor_animation_tracks_candidate(t, 1.0f);
+        }
+        break;
+    case 1:
+        started = 0;
+        for (gSharedLoopCounter = 0; gSharedLoopCounter < 4; gSharedLoopCounter++) {
+            if (t->targetIndex != gSharedLoopCounter
+                && gate_related_actor_admission_by_room_owner_authority_candidate(t, &gPlayers[gSharedLoopCounter],
+                       0x4718, 0, 170.0f)) {
+                D_0023BFF4 = (Thing *)&gPlayers[gSharedLoopCounter];
+                t->target = D_0023BFF4;
+                t->targetIndex = gSharedLoopCounter;
+                t->act[0] = 6;
+                t->act[1] = 1;
+                t->act[2] = 5;
+                t->act[3] = 0;
+                return;
+            }
+        }
+        D_0023BFEC = g->goal.x - t->pos[0];
+        D_0023BFE8 = g->goal.z - t->pos[2];
+        D_0023BFE4 = Math_SafeSqrt(D_0023BFEC * D_0023BFEC + D_0023BFE8 * D_0023BFE8);
+        if (D_0023BFE4 <= 100.0f) {
+            t->node = t->nextNode;
+            if (Thanatos_IsRouteSetToSavedPlace(t)) {
+                if (D_0023BFE4 <= 30.0f) {
+                    func_006C0840(t);
+                    return;
+                }
+                t->act[2] = 4;
+                func_006C4300(t, 5, 0, 0.0f, 5.0f);
+                clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+            } else {
+                t->nextNode = Nav_NextPoint(&g->goal.x, &g->home.x, t->pos);
+                if (t->nextNode == 0xFF) {
+                    func_006C4410(t);
+                    return;
+                }
+                t->act[2] = 1;
+                t->timer1 = D_0023B2F8[random_number(1) & 3];
+                t->timer1 = t->timer1 / gFrameStep;
+            }
+        }
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            t->act[2]++;
+            t->timer0 = 2 / gFrameStep;
+        }
+        return;
+    case 3:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->timer0 <= 0) {
+            t->act[2] = 1;
+            t->rot[1] ^= -0x8000;
+            func_006C4300(t, 4, 0, 0.0f, 10.0f);
+        }
+        return;
+    case 4:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (Thanatos_SlideToSpot(t, &g->goal, g->homeYaw, 0x14)) {
+            func_006C0840(t);
+            return;
+        }
+        D_0023BFEC = g->goal.x - t->pos[0];
+        D_0023BFE8 = g->goal.z - t->pos[2];
+        D_0023BFE4 = Math_SafeSqrt(D_0023BFEC * D_0023BFEC + D_0023BFE8 * D_0023BFE8);
+        if (D_0023BFE4 <= 30.0f) {
+            func_006C0840(t);
+        }
+        return;
+    }
+    if (t->targetHidden != 0) {
+        t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
+            (s16)(t->turnSpeed2 * 2), 0xE38, 0);
+    } else {
+        t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
+            t->turnSpeed, 0x6AA4, t->unkC84);
+    }
+    if ((started & 0xFF) == 0) {
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+    }
+    if (--t->timer1 <= 0) {
+        func_006C4410(t);
     }
 }
 
@@ -212,6 +467,107 @@ extern s16 D_00707EE8[];
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
 void *Effect_SpawnWithCounter(s32 id, void *m, f32 *ofs, s32 counter);
+
+/* The kind of jump byte at 0xD6C (0x16 jumps lower). */
+#define JUMPKIND(t) (*((u8 *)(t) + 0xD6C))
+
+/* The higher jump step (act[2] 0xFF, 0 to 5), as Thanatos_JumpInRoomStep: starts motion 0xE and in room 0x50 or
+   0x56 leaps forward (15 or 7 units a frame, 55 up, or 45 when byte 0xD6C is 0x16, slowed by 3 a frame), then drops
+   to its floor without playing on, plays motion 0xF and puts effect 0x81 on its matrix. Nothing in the game points
+   at it.
+   File 1 only. */
+void Thanatos_HighJumpInRoomStep(Thing *t) {
+    Mat44 m;
+    Vec3 out;
+    Vec3 in;
+
+    switch (t->act[2]) {
+    case 0xFF:
+        t->tellOthers = 0x40;
+        /* fall through */
+    case 0:
+        t->act[2] = 1;
+        if (D_00707EE8[0] != (u16)t->layers[0].motion) {
+            func_006C4300(t, 0xE, 0, 0.0f, 20.0f);
+        }
+        in.x = 0.0f;
+        in.y = 0.0f;
+        switch (t->room) {
+        case 0x50:
+            in.z = 15.0f;
+            func_00340310(t->rot[0], t->rot[1], t->rot[2], &m);
+            flvecApplyMat33(&out, &in, &m);
+            if (JUMPKIND(t) == 0x16) {
+                *(Vec3 *)JUMP(t) = out;
+                JUMP(t)[1] = 45.0f;
+                t->accel[0] = -0.0f;
+                t->accel[1] = -3.0f;
+                t->accel[2] = -0.0f;
+            } else {
+                *(Vec3 *)JUMP(t) = out;
+                JUMP(t)[1] = 55.0f;
+                t->accel[0] = -0.0f;
+                t->accel[1] = -3.0f;
+                t->accel[2] = -0.0f;
+            }
+            break;
+        case 0x56:
+            in.z = 7.0f;
+            func_00340310(t->rot[0], t->rot[1], t->rot[2], &m);
+            flvecApplyMat33(&out, &in, &m);
+            *(Vec3 *)JUMP(t) = out;
+            JUMP(t)[1] = 55.0f;
+            t->accel[0] = -0.0f;
+            t->accel[1] = -3.0f;
+            t->accel[2] = -0.0f;
+            break;
+        }
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (!(t->layers[0].frame < 36.0f)) {
+            t->act[2]++;
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        t->noFloor = 1;
+        t->moveFlags = 1;
+        t->pos[1] += JUMP_RAW(t)[2];
+        JUMP(t)[1] += t->accel[1];
+        t->pos[0] += JUMP_RAW(t)[1];
+        JUMP(t)[0] += t->accel[0];
+        t->pos[2] += JUMP_RAW(t)[3];
+        JUMP(t)[2] += t->accel[2];
+        if (JUMP(t)[1] < 0.0f) {
+            t->act[2]++;
+        }
+        break;
+    case 3:
+        t->noFloor = 1;
+        t->moveFlags = 1;
+        t->pos[1] += JUMP_RAW(t)[2];
+        JUMP(t)[1] += t->accel[1];
+        t->pos[2] += JUMP_RAW(t)[3];
+        if (t->pos[1] < t->floorY) {
+            t->act[2]++;
+            t->pos[1] = t->floorY;
+            func_006C4300(t, 0xF, 0, 0.0f, 10.0f);
+            clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+        }
+        break;
+    case 4:
+        t->act[2]++;
+        Effect_SpawnWithCounter(0x81, t->mtx, NULL, 0);
+        /* fall through */
+    case 5:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if ((s8)t->layers[0].unk4[9] & 0x40) {
+            func_006C4410(t);
+        }
+        break;
+    }
+}
 
 /* A jump step (act[2] 0xFF, 0 to 5): starts motion 0xE, and in room 0x50 or 0x56 leaps forward (15 or 8 units a
    frame, 24 or 20 up, slowed by 4 or 3 a frame) until it lands on its floor, plays motion 0xF and puts effect 0x81

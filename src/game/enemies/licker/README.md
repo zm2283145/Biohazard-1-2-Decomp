@@ -33,6 +33,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_LieOtherSideStep` | Action 4, step 7 |
 | `Licker_HideStep` | Action 5, step 5 |
 | `Licker_ChooseLieStepByHealth` | Goes on from falling down (action 4, step 0 or 4): to step 2 or 6 when it has no health left, else to step 3 or 7 |
+| `Licker_TakeHit` | Takes a hit: lets go of a held player, applies the damage and picks a flinch, a fall off its surface or a knockback |
 | `Licker_SetStepTimers` | Sets the timers a step starts with, then picks its variant |
 | `Licker_SnapToSurface` | Keeps the licker on its surface: looks 50 units out from it and 100 into it and moves the licker onto the point hit, when that is a floor, wall or ceiling that ... |
 | `Licker_StartFall` | Starts a fall: stores the fall speed and the gravity for one frame, and sets timer1 to the number of frames the fall of the given height takes |

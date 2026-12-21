@@ -6641,7 +6641,7 @@ game,GammaHunter_TurnInPlaceStep,0x57ef90,360,version,src/game/enemies/gamma_hun
 game,GammaHunter_IdleStep,0x57f100,172,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_ChaseTarget,0x57f1b0,536,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
 game,GammaHunter_SideStepTurnStep,0x57f3d0,332,shared,src/game/enemies/gamma_hunter/gamma_hunter_resume_and_turn.c,False,False,True
-game,func_0057AA10,0x57f520,920,original,,False,False,True
+game,GammaHunter_LeapStep,0x57f520,920,original,,False,False,True
 game,GammaHunter_GlideToSavedSpot,0x57f8c0,624,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
 game,GammaHunter_Attack,0x57fb30,32,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_BehindAttackStep,0x57fb50,256,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True

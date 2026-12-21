@@ -33,11 +33,11 @@ void Thanatos_Hidden(Thing *t);
 /* Roaming. */
 void Thanatos_WanderStep(Thing *t);
 void Thanatos_TurnAndWaitStep(Thing *t);
-void func_006BFE80(Thing *t);
-void func_006C0220(Thing *t);
+void Thanatos_RouteAheadStep(Thing *t);
+void Thanatos_ReturnHomeStep(Thing *t);
 
 /* Attacks. */
-void func_006C0DA0(Thing *t);
+void Thanatos_StrikeStep(Thing *t);
 #else
 
 /* Actions. */

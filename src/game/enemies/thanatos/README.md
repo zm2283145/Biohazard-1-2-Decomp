@@ -49,6 +49,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Thanatos_SetUp` | Action 0, setting up: runs the function of its current step |
 | `Thanatos_Hidden` | Action 10: hides it and takes it out of play |
 | `Thanatos_Roam` | Action 1, walking its route: runs the function of its current step |
+| `Thanatos_RouteAheadStep` | Action 1, steps 2 and 3: goes from node to node, taking the one most nearly ahead each time, until it runs out of nodes or time |
+| `Thanatos_ReturnHomeStep` | Action 1, step 4: heads back to its saved place, taking any other player it notices on the way as its target |
 | `Thanatos_WanderStep` | Action 1, step 0: wanders from node to node of the room's route map, turning to the next one when it is within 100 |
 | `filter_kind_by_distance` | Whether attack kind (1 to 3) still reaches its target: returns kind, or 0 when the target is further than 300, 150 or 200 |
 | `Thanatos_GoToNextRoom` | Action 8, heading for the next room: runs the function of its current step |
@@ -127,6 +129,7 @@ Drafts that do not match the game yet: `func_006C0BE0`.
 | Function | What it does |
 |---|---|
 | `Thanatos_WaitStep` | Plays the actor's current motion, waits out its timer and the end of the animation, then branches on the result of func_006C0BE0: starts the follow-up action ... |
+| `Thanatos_StrikeStep` | Action 2, steps 0, 1 and 3: strikes at its target with the step's motion, turning after it when it leaves its view |
 | `Thanatos_Attack` | Runs the handler for the actor's sub-action and sets player flag 0x50 |
 | `Thanatos_IsPathToTargetBlocked` | Tells whether something blocks the line from the actor to its current target (D_0023BFF4) |
 

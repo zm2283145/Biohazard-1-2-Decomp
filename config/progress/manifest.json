@@ -1,5 +1,5 @@
 {
-  "inputs": "6d44a7e05d36f6110537672e865628010cf01e67fb262f2c8a9549e00f515594",
+  "inputs": "012ea684bfb527eb7ffb810fac155325777b13975ad1c8d2e1889db4499ab27e",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "d95a953bb22d2a14008b3525c0ba0d6dcd887895df707056ea633335f4e60bd1",
-    "audit": "b6e2cf038188df1ad9edb261db8e4864c3ee97d00b7d8db45d1f4bac4d8f183a",
+    "report": "e9626b5cd8ac89669838dd60a22386e6469bb178d5c23451839ba8ef6610440f",
+    "audit": "cc1075913aa368a6c3f129f94ba1c740e6bc6508ab90501cfac5c76fba528983",
     "tables": {
       "main": [
         {
@@ -46089,10 +46089,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "GammaHunter_LeapStep",
           "address": 7379648,
-          "size": 32
+          "size": 24
         },
         {
           "name": "GammaHunter_CheckSavedPose",
@@ -47032,8 +47031,7 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Scissortail_GrabTarget",
           "address": 7386576,
           "size": 48
         },
@@ -81717,8 +81715,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "5b25a2996787bb9660b1a90aa7a85a5dcd480cf13a16a151d5bfd11db34f58b9",
-    "audit": "7d9a2bb023f216c8479e9d844b4dc0be6299b28d5d75f8584de5591c32ad450b",
+    "report": "592a9b7e2cc1b7c7f42e4af7ef90a622e9f263633d5428c74fbc5d4691254703",
+    "audit": "275b7927d03f4b8ceafcc8e481c38d11cc508835dbd377b2aae3c9bfbc18a6d9",
     "tables": {
       "main": [
         {

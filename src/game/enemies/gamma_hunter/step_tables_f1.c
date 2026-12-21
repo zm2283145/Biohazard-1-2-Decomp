@@ -19,15 +19,15 @@ EnemyStep D_006D6250[9] = {
     GammaHunter_IdleStep,
     GammaHunter_ChaseTarget,
     (EnemyStep)GammaHunter_SideStepTurnStep,
-    func_0057AA10,
-    func_0057AA10,
+    GammaHunter_LeapStep,
+    GammaHunter_LeapStep,
     GammaHunter_GlideToSavedSpot,
 };
 
 /* Attacks. */
 EnemyStep jtbl_006D6280[8] = {
     GammaHunter_BehindAttackStep,
-    func_0057B140,
+    GammaHunter_LungeFromWaterStep,
     GammaHunter_StepSwallowPull,
     GammaHunter_GrabAttackStep,
     GammaHunter_GrabSwallowFront,
