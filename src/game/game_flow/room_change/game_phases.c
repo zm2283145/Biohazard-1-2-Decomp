@@ -206,11 +206,9 @@ void GamePhase_WaitForExitRequest(void) {
 void func_006ABD70(u8 room, u8 b, s32 c, s32 d);
 
 #ifdef VERSION_F2
-/* File 2 has its own fade check and its own versions of the two sound helpers this phase calls. */
-s32 func_1BB080(void);
+/* File 2 has its own versions of the two sound helpers this phase calls. */
 void end_room_sounds_and_clear_twin(void);
 void request_bank0_event_sound(s32 on);
-#define LevelFade_IsDone func_1BB080
 #define end_room_sounds_and_clear end_room_sounds_and_clear_twin
 #define play_health_state_sound request_bank0_event_sound
 #endif

@@ -523,7 +523,7 @@ u32 D_006E3870[432] = {
     (u32)script_op_condition_consume_session_counter, (u32)Scr_IfKindInGame, (u32)func_00670F30,
     (u32)Scr_IfFlagAB, (u32)script_op_condition_alternate_flag_transition_pair, (u32)Scr_IfDifficulty,
     (u32)script_op_condition_byte_index_flag_bank, (u32)func_00671410, (u32)f2_func_00671430,
-    (u32)func_00671450, (u32)script_op_set_linked_actor_halfword66,
+    (u32)script_op_set_room_timer, (u32)script_op_set_linked_actor_halfword66,
     (u32)script_op_set_strided_halfword_bank, (u32)script_op_clear_strided_halfword_bank,
     (u32)func_0065FF50, (u32)func_00671690, (u32)func_006716B0, (u32)func_0066C200, (u32)func_0066C200,
     (u32)func_0066C200, (u32)func_0066C200, (u32)func_0066C200, (u32)func_0066C200, (u32)func_0066C200,
@@ -843,7 +843,7 @@ u32 D_00708490[864] = {
     (u32)func_00670F30, 0x00000000U, (u32)Scr_IfFlagAB, 0x00000000U, (u32)script_op_ed_condition_first_flag,
     0x00000000U, (u32)Scr_IfDifficulty, 0x00000000U, (u32)script_op_ef_condition_second_context,
     0x00000000U, (u32)script_op_f0_clear_room_mask_byte, 0x00000100U, (u32)script_op_f1_set_room_mask_byte,
-    0x00000100U, (u32)func_00671450, 0x00000100U, (u32)script_op_f3_set_scene_half_66, 0x00000100U,
+    0x00000100U, (u32)script_op_set_room_timer, 0x00000100U, (u32)script_op_f3_set_scene_half_66, 0x00000100U,
     (u32)script_op_set_strided_halfword_bank, 0x00000100U, (u32)script_op_clear_strided_halfword_bank,
     0x00000100U, (u32)script_op_f6_activate_category_d_scene, 0x00000100U, (u32)func_00671690, 0x00010101U,
     (u32)func_006D8C10, 0x00000100U, (u32)func_0066C200, 0x00000000U, (u32)func_0066C200, 0x00000000U,
@@ -1417,9 +1417,7 @@ u32 D_007521E0[8] = {
     0x005CC5B0U, 0x005CC5C0U, 0x005CC5CCU, 0x005CC5D8U, 0x005CC5E0U, 0x005CC5ECU, 0x005CC5F8U, 0x00000000U,
 };
 
-u32 D_007523E0[8] = {
-    0x005CF688U, 0x005CF700U, 0x005CF768U, 0x005CF7DCU, 0x005CF880U, 0x005CF930U, 0x00000000U, 0x00000000U,
-};
+/* D_007523E0 is the jump table of GamePhase_PlayMessage, built from C. */
 
 u32 D_00752470[20] = {
     0x005D0058U, 0x005D0178U, 0x005D01A0U, 0x005D01C8U, 0x005D01ECU, 0x005D0238U, 0x005D0298U, 0x005D02E0U,

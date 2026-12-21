@@ -6445,7 +6445,7 @@ game,GammaHunter_CheckSavedPose,0x57ed50,192,shared,src/game/enemies/common/save
 game,GammaHunter_EnterStep8,0x57ee10,28,shared,src/game/enemies/common/saved_pose_checks.c,False,False,True
 game,request_related_actor_animation_crossing_sounds_for_six_motion_ids_candidate,0x57ee30,360,shared,src/game/sound/sound.c,False,False,True
 game,RegisLicker_Update,0x57efa0,388,shared,src/game/enemies/regis_licker/regis_licker_update.c,False,False,True
-game,RegisLicker_Init,0x57f130,676,version,src/game/enemies/regis_licker/regis_licker_5_f1.c,False,False,True
+game,RegisLicker_Init,0x57f130,676,shared,src/game/enemies/regis_licker/regis_licker_5.c,False,False,True
 game,RegisLicker_RunIdleAction,0x57f3e0,32,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_IdleStep,0x57f400,200,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_TurnToFaceTargetStep,0x57f4d0,228,shared,src/game/enemies/regis_licker/regis_licker_turn_and_motion.c,False,False,True
@@ -7368,7 +7368,7 @@ game,Game_IsScenarioEnding,0x5cdfb0,12,version,src/game/game_flow/room_change/ga
 game,PlayTime_Count,0x5cdfc0,188,shared,src/game/game_flow/room_change/game_phase_playing.c,False,False,True
 game,GamePhase_ChangeRoom,0x5ce080,512,shared,src/game/game_flow/room_change/game_phases.c,False,False,True
 game,Room_Reload,0x5ce280,104,shared,src/game/game_flow/room_change/game_phases.c,False,False,True
-game,GamePhase_PlayMessage,0x5ce2f0,1048,version,src/game/game_flow/room_change/game_phase_play_message_f1.c,False,False,True
+game,GamePhase_PlayMessage,0x5ce2f0,1048,shared,src/game/game_flow/room_change/game_phase_play_message.c,False,False,True
 game,GamePhase_Enter,0x5ce710,44,shared,src/game/game_flow/room_change/game_task.c,False,False,True
 game,GamePhase_BeforeOnlineWait,0x5ce740,148,shared,src/game/game_flow/room_change/game_phases.c,False,False,True
 game,GamePhase_WaitForExitRequest,0x5ce7e0,60,shared,src/game/game_flow/room_change/game_phases.c,False,False,True

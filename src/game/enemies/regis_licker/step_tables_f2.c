@@ -4,7 +4,7 @@
 
 /* Actions. */
 EnemyStep D_006D6490[5] = {
-    func_00583CA0,
+    RegisLicker_Init,
     RegisLicker_RunIdleAction,
     RegisLicker_RunAttackAction,
     RegisLicker_RunHurtAction,

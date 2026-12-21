@@ -8,7 +8,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
-### [game_phase_play_message_f1.c](game_phase_play_message_f1.c)
+### [game_phase_play_message.c](game_phase_play_message.c)
 
 **File 1 only.**
 

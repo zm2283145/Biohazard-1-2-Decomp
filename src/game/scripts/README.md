@@ -273,7 +273,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_006DE5A0` | Whether this player owns the actor's room, where the session asks for an owner |
 | `func_006DEF60` | Returns 0 |
 
-Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0066EF90`, `func_00671450`.
+Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0066EF90`.
 
 ### [scripts_2.c](scripts_2.c)
 

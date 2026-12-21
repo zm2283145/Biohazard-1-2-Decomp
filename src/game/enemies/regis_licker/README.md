@@ -44,7 +44,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `RegisLicker_TryCloseSnare` | Checks whether a target below the Regis Licker is within 100 units and starts the tongue snare (action 2, step 1) |
 
-### [regis_licker_5_f1.c](regis_licker_5_f1.c)
+### [regis_licker_5.c](regis_licker_5.c)
 
 **File 1 only.**
 

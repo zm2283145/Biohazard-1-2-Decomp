@@ -1,5 +1,5 @@
 {
-  "inputs": "4fe925aff72a8e54783bbb9f87b48f643fbab0009b3dbd5c280d4980f3cb3501",
+  "inputs": "38229d77921318eff024b9481d9d18fc0c2c754c26f184fec992221f930dea3e",
   "tools": {
     "us_gameplay.py": "ed96a06334bfc9f4be060d6f5a6579208c5c718fae42cb668c624093bffbab6e",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "2ecd275828ede90e439d5642555b26022e6d78f2a17f97f1cac4fcff5123c4fd",
-    "objects": "cfa3f219dbc0d01e59473c67bcd3a9d09cc0c8691cecfefb2594b968219771e9",
-    "report": "2d0e42cf795f9b818d0f922fc6ec66872e38ede4655409cd5ce0f1da49d57ab2",
+    "audit": "f8c92d79e72231b5b61bdace147e0d88cffda54fd7f7449f98a5e554bcce2216",
+    "objects": "2130aab4c8a933eb60d6e9eaaf4f2bda894b447eb67dcb3ab70c3e1275255e6e",
+    "report": "a632508a5579d1e6837a74dad10e4c72c16c6ad0a84e2c510e4f062be19d7637",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -664,11 +664,6 @@
         "size": 24
       },
       {
-        "name": "update_options_screen",
-        "address": 7613072,
-        "size": 48
-      },
-      {
         "name": "Npc65_Update",
         "address": 7613280,
         "size": 32
@@ -699,9 +694,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "adaca75d291776e021f9b9692eca6ee833389614a5b221bf91080c6a410680f9",
-    "objects": "327274f13183bb9bec32c4ab5bd30cbbd84de2ec71f814310b3781c98560c8ad",
-    "report": "fe32c317a8b232137794fe626b596a9d1cbbf75908e73d64c21201be78b943b8",
+    "audit": "91297e38f6b754629e2d2eb0bee669637c837a32a27ed77ec4db48c5efd4ac93",
+    "objects": "6ac170f7a8bb5c0c9d8aa74a0ba0819fb155de1618fede955d50e6cfd23f5f77",
+    "report": "4d77d01840a5bc75dca5b7699330126e937a4051fc0c6ff505412cb37ffe7cfe",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -1354,11 +1349,6 @@
         "size": 24
       },
       {
-        "name": "update_options_screen",
-        "address": 7613840,
-        "size": 48
-      },
-      {
         "name": "Npc65_Update",
         "address": 7614048,
         "size": 32
@@ -1389,9 +1379,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "0367d13829c078b9eb8bc44d087dd1e9a94f2a14fddbbdc7b4ed9aa2b26322bc",
-    "objects": "20b116c331c9dd058ea6048f2f267c928d730beba7cdbde03a3faeea9e29ace3",
-    "report": "d7bd81c9e9007dfa5ddf29350eb813e2aa4831e7e6a0aa599c87e96d83ebd88b",
+    "audit": "96b481bbe7fe507456c3a172b5a15099a19464d41bd80f7d9802bbf16a366f4c",
+    "objects": "a934ae6e6cef4a9844df20e72a2e1e1ab0a532095fa5fbc8076006f74535432b",
+    "report": "8cfb0d2c9d180a34ca2cab9e163d722f76a7faf61fa63db1169607dc962b6829",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

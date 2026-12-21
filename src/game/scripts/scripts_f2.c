@@ -47,8 +47,6 @@ extern u8 gGamePlayerNo[];
 extern u8 D_00491290[];
 extern u8 gRoomNpcIds[];
 #define D_00491291 (*(u8 *)0x491291)
-extern u8 D_004776E0[];
-extern u8 D_007253B0[];
 #define gGameDifficulty (*(u8 *)0x49135A)
 s32 Char_IsOutOfGame(ActorF2 *a, s32 x);
 s32 Enemy_IsRunByThisMachine(Thing *t);
@@ -709,33 +707,6 @@ s32 f2_func_00671430(u32 *args) {
     set_indexed_upper_scene_render_mask_bit_candidate(args[0]);
     return 0;
 }
-#ifdef NON_MATCHING
-
-/* Script op: copies one halfword into the table at D_004776E0, taken from the table at D_007253B0 for values below 100 or from the scenario block otherwise; always returns 0.
-   Draft, about 40 words off by registers (REG-ONLY, 8 attempts, hill climb on the declarations); next: a view struct for the table rows.
-   File 2 only. */
-s32 func_00671450(s32 *op) {
-    s32 table;
-    s32 index;
-    s32 source;
-    u16 *dest;
-    u16 value;
-
-    source = op[2];
-    index = op[1];
-    table = op[0];
-    if (source < 0x64) {
-        dest = (u16 *)(index * 2 + (s32)(D_004776E0 + (table << 6)));
-        value = *(u16 *)((source & 0xF) * 2 + (s32)(D_007253B0 + (gGameDifficulty << 5)));
-    } else {
-        dest = (u16 *)(index * 2 + (s32)(D_004776E0 + (table << 6)));
-        value = *(s32 *)(((source - 0x64) & 0xF) * 4 + (s32)(*(u8 **)(D_00313814 + 0x30) + (gGameDifficulty << 6)));
-    }
-    *dest = value;
-    return 0;
-}
-#endif
-
 /* Script op: sets where a player stands to go through a door (0xABC) and the heading for it (0xAC8); player 4 means our
    own.
    File 2 only. */

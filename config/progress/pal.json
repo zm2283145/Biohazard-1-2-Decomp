@@ -1,5 +1,5 @@
 {
-  "inputs": "4fe925aff72a8e54783bbb9f87b48f643fbab0009b3dbd5c280d4980f3cb3501",
+  "inputs": "38229d77921318eff024b9481d9d18fc0c2c754c26f184fec992221f930dea3e",
   "tools": {
     "us_gameplay.py": "ed96a06334bfc9f4be060d6f5a6579208c5c718fae42cb668c624093bffbab6e",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "0d7c99c8087a2c40b871d16d177f67ee098eab6c3807edcbd6bdceb55fef3223",
-    "objects": "2fbf13442d6bbbf0d01321ea25ca9b61e1db32af527ad69b1e76d911f9b092a9",
-    "report": "8fda0768915c1903ab388e845059ec2e756678d89f522a299bcaa84ae2be0ca6",
+    "audit": "8fa972216992a7ada8c0f929294fd79f1f5d1718e6e751741bf22c939836e0ea",
+    "objects": "4f04f47587f2cff20501257e15210d8eaa6bebb1b885d3f30c3f2705abd1ef4a",
+    "report": "d76ab7d83e979b9e2315b30038963c15c9a11e74856d3c6dcc16f74901376c42",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -534,9 +534,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "f34f4f9d5ac2b6dc23808d983cd8ff8ffe3066b22f68de9bae30ad5e826553e3",
-    "objects": "9899098245af929a07e91c7ed202f7f333906577fc15bca872ef18de605819b7",
-    "report": "0eea96393ed90d1e32f406cc564378973fea1f1b45c1a2d2bbe0e934e8876c5d",
+    "audit": "1b89e63194068d7a499b7048b6df8baa40f0f8751c68ece9f06d02c77e28466b",
+    "objects": "9e7120fc106a4e71c293e4f3a0d2df2aa303fac6e47621160cbd70df8fb1d413",
+    "report": "97c559b81b35464be303af259b09b936c350c63ba29c186873c3b158a5e02d67",
     "tables": [
       {
         "name": "func_007100D0",

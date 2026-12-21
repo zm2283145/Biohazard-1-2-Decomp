@@ -6683,7 +6683,7 @@ game,GammaHunter_CheckWaterEdge,0x583880,404,original,,False,False,True
 game,GammaHunter_CheckSavedPose,0x583a20,216,shared,src/game/enemies/common/saved_pose_checks.c,False,False,True
 game,GammaHunter_EnterStep7,0x583b00,28,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
 game,RegisLicker_Update,0x583b20,376,shared,src/game/enemies/regis_licker/regis_licker_update.c,False,False,True
-game,func_00583CA0,0x583ca0,668,original,,False,False,True
+game,RegisLicker_Init,0x583ca0,668,shared,src/game/enemies/regis_licker/regis_licker_5.c,False,False,True
 game,RegisLicker_RunIdleAction,0x583f40,32,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_IdleStep,0x583f60,200,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_TurnToFaceTargetStep,0x584030,228,shared,src/game/enemies/regis_licker/regis_licker_turn_and_motion.c,False,False,True
@@ -7331,7 +7331,7 @@ game,Msg_ClearQueue,0x5c0820,88,version,src/game/game_flow/game_setup/event_mess
 game,MsgPlay_UpdateActors,0x5c0880,148,shared,src/game/game_flow/game_setup/event_message_scene.c,False,False,True
 game,Players_RunTransition,0x5c0920,92,shared,src/game/game_flow/game_setup/transition_players.c,False,False,True
 game,Players_FinishFaces,0x5c0980,180,shared,src/game/game_flow/game_setup/transition_players.c,False,False,True
-game,func_005C0A40,0x5c0a40,724,original,,False,False,True
+game,Msg_BeginNext,0x5c0a40,724,draft,src/game/game_flow/messages/message_play.c,False,True,True
 game,Msg_LoadResources,0x5c0d20,608,shared,src/game/game_flow/messages/message_load.c,False,False,True
 game,Msg_ReleaseForNext,0x5c0f80,312,shared,src/game/game_flow/messages/message_data.c,False,False,True
 game,func_005C10C0,0x5c10c0,1032,original,,False,False,True
@@ -7519,7 +7519,7 @@ game,Game_IsScenarioEnding,0x5cf300,12,version,src/game/game_flow/room_change/ga
 game,PlayTime_Count,0x5cf310,188,shared,src/game/game_flow/room_change/game_phase_playing.c,False,False,True
 game,GamePhase_ChangeRoom,0x5cf3d0,512,shared,src/game/game_flow/room_change/game_phases.c,False,False,True
 game,Room_Reload,0x5cf5d0,104,shared,src/game/game_flow/room_change/game_phases.c,False,False,True
-game,func_005CF640,0x5cf640,1056,original,,False,False,True
+game,GamePhase_PlayMessage,0x5cf640,1056,shared,src/game/game_flow/room_change/game_phase_play_message.c,False,False,True
 game,GamePhase_Enter,0x5cfa60,44,shared,src/game/game_flow/room_change/game_task.c,False,False,True
 game,GamePhase_BeforeOnlineWait,0x5cfa90,148,shared,src/game/game_flow/room_change/game_phases.c,False,False,True
 game,GamePhase_WaitForExitRequest,0x5cfb30,60,shared,src/game/game_flow/room_change/game_phases.c,False,False,True
@@ -9156,7 +9156,7 @@ game,Scr_IfDifficulty,0x671210,296,shared,src/game/scripts/scripts.c,False,False
 game,script_op_condition_byte_index_flag_bank,0x671340,208,shared,src/game/scripts/scripts_5.c,False,False,True
 game,func_00671410,0x671410,32,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,f2_func_00671430,0x671430,32,version,src/game/scripts/scripts_f2.c,False,False,True
-game,func_00671450,0x671450,176,draft,src/game/scripts/scripts_f2.c,False,True,True
+game,script_op_set_room_timer,0x671450,176,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_set_linked_actor_halfword66,0x671500,132,shared,src/game/scripts/scripts_2.c,False,False,True
 game,script_op_set_strided_halfword_bank,0x671590,64,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_clear_strided_halfword_bank,0x6715d0,68,shared,src/game/scripts/scripts_5.c,False,False,True

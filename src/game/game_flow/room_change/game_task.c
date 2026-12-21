@@ -49,7 +49,7 @@ s32 func_1AC0A0(void);
 void func_1AC0F0(void);
 void func_005CEED0(void);
 void GamePhase_ChangeRoom(void);
-void func_005CF640(void);
+void GamePhase_PlayMessage(void);
 void func_005CEB70(void);
 void func_005CFFF0(void);
 void func_005D3A00(void);
@@ -90,7 +90,7 @@ void GameTask_RunPhase(void) {
         break;
     case GAME_PHASE_PLAY_MESSAGE:
 #ifdef VERSION_F2
-            func_005CF640();
+            GamePhase_PlayMessage();
 #else
         GamePhase_PlayMessage();
 #endif

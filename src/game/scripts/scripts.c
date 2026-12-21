@@ -180,8 +180,12 @@ extern DrawObjFull gPlayers[];
 extern Unk3614F0 D_003614F0[0x40];
 extern u32 D_006E3510[];        /* the message when our character can't talk */
 extern u8 D_00470090[];
+#ifdef VERSION_F2   /* File 2's names for the two tables; its rooms keep 32 counters */
+#define D_006E36D0 D_007253B0
+#define gRoomCounters D_004776E0
+#endif
 extern DiffVals D_006E36D0[];
-extern u16 gRoomCounters[0x80][0x18];
+extern u16 gRoomCounters[0x80][VER(0x18, 0x20)];
 extern void (*D_006D67A0[])(Job *j);      /* the jobs' functions by kind (us) */
 extern void (*D_006D67D0[])(Job *j);      /* (the other players, offline) */
 
@@ -1238,7 +1242,7 @@ s32 Scr_IfDifficulty(u32 *args) {
 
 /* script_op_set_room_timer: room script command, set room timer.
    Op 0xF2.
-   File 1 only. */
+   Both games; File 2 rooms keep 32 counters and the scenario block's table is at +0x30. */
 s32 script_op_set_room_timer(s32 *args) {
     s32 a = args[0];
     s32 b = args[1];
@@ -1247,7 +1251,7 @@ s32 script_op_set_room_timer(s32 *args) {
     if (v < 100) {
         gRoomCounters[a][b] = D_006E36D0[gGame.difficulty].v[v & 0xF];
     } else {
-        gRoomCounters[a][b] = ((s32 *)(*(s32 *)(gOptions.script + 0x34) + (gGame.difficulty << 6)))[(v - 100)
+        gRoomCounters[a][b] = ((s32 *)(*(s32 *)(gOptions.script + VER(0x34, 0x30)) + (gGame.difficulty << 6)))[(v - 100)
                 & 0xF];
     }
     return 0;

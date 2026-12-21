@@ -31,7 +31,6 @@ void func_005BC7D0(void);
 #ifdef VERSION_F2
 void func_005C10C0(void);
 void func_005C1F60(void);   /* File 2's own Msg_Play */
-s32 func_1BB080(void);       /* File 2's LevelFade_IsDone */
 #endif
 void prepare_message_demo_stream(void);
 void select_demo_streams_for_messages(void);
@@ -228,7 +227,7 @@ s32 Msg_PlayQueued(void) {
         gMsgWorkPtr->sub3 = 0;
         break;
     case 3:
-        if (VER(LevelFade_IsDone, func_1BB080)() == 0) {
+        if (LevelFade_IsDone() == 0) {
             break;
         }
         /* File 2 stops channels 0 and 1 */

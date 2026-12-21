@@ -1,6 +1,6 @@
 // cc: mwcps2-3.0b38-030307 -O3 -str readonly
-/* FILE 1 ONLY | game > game flow > room change > game_phase_play_message_f1.c */
-/* File 1's phase 4: a message comes up and plays. */
+/* BOTH GAMES | game > game flow > room change > game_phase_play_message.c */
+/* Phase 4 of both games: a message comes up and plays. */
 
 #include "common.h"
 #include "ver.h"
@@ -34,10 +34,21 @@ void CharModel_ClearSlot(s32 slot, DrawObjFull *obj);
 void release_motion_family0(void);
 void Room_Reload(void);
 
+#ifdef VERSION_F2   /* File 2's names for the same calls */
+#define end_room_sounds_and_clear end_room_sounds_and_clear_twin
+#define run_pending_player_resets update_flagged_player_objects
+#define load_actor_weapon_sound_bank_sync load_weapon_sound_bank
+#define func_0064A6E0 func_00652D20
+void func_0068B8E0(void);
+#endif
+#define RAMP_CHANNEL2 VER(1, 0)   /* File 2 ramps channel 0 twice */
+#define STOP_CHANNEL_A VER(1, 0)   /* File 2 stops channels 0 and 1, not 1 and 2 */
+#define STOP_CHANNEL_B VER(2, 1)
 
 /* Phase 4, a message that is played: fades out, collects the characters, runs the staged message until it ends, then
    reloads the room and goes back to phase 2 (or leaves for phase 12 when the scenario ends).
-   File 1 only. */
+   Both games; File 2 clears the background before the fade is done, stops channels 0 and 1, skips the session
+   call when the scenario ends and runs func_0068B8E0 when it goes back. */
 void GamePhase_PlayMessage(void) {
     GameState *g = &gGame;
     DrawObjFull *p;
@@ -54,18 +65,21 @@ void GamePhase_PlayMessage(void) {
         }
         end_room_sounds_and_clear();
         configure_stream_channel_level_ramp(0, 0, 10);
-        configure_stream_channel_level_ramp(1, 0, 10);
+        configure_stream_channel_level_ramp(RAMP_CHANNEL2, 0, 10);
         LevelFade_ToColour(0x10, 0xFF000000);
         run_pending_player_resets();
         g->step++;
         break;
     case 1:
+#ifdef VERSION_F2
+        set_background_colour(0);
+#endif
         if (LevelFade_IsDone() != 0) {
             set_background_colour(0);
             func_00341B20();
             pause_ADXT_channel(0);
-            stop_stream_channel(1);
-            stop_stream_channel(2);
+            stop_stream_channel(STOP_CHANNEL_A);
+            stop_stream_channel(STOP_CHANNEL_B);
             flSndAllStop();
             g->step++;
             break;
@@ -74,8 +88,8 @@ void GamePhase_PlayMessage(void) {
         break;
     case 2:
         pause_ADXT_channel(0);
-        stop_stream_channel(1);
-        stop_stream_channel(2);
+        stop_stream_channel(STOP_CHANNEL_A);
+        stop_stream_channel(STOP_CHANNEL_B);
         flSndAllStop();
         end_room_sounds_and_clear();
         Vram_DeleteAllTextures();
@@ -114,7 +128,9 @@ void GamePhase_PlayMessage(void) {
             g->unkA6 = 1;
             g->unkA7 = 0;
             gOptions.scenario = D_0035FFFB[0];
+#ifndef VERSION_F2
             route_session_op_810AC0_or_812B80();
+#endif
             GamePhase_Enter(GAME_PHASE_SCENARIO_END);
             stop_pad0_vibration();
             break;
@@ -124,7 +140,9 @@ void GamePhase_PlayMessage(void) {
             g->unkA6 = 1;
             g->unk29 = 1;
             gOptions.scenario = D_0035FFFB[0];
+#ifndef VERSION_F2
             route_session_op_810AC0_or_812B80();
+#endif
             GamePhase_Enter(GAME_PHASE_SCENARIO_END);
             stop_pad0_vibration();
             break;
@@ -165,6 +183,9 @@ void GamePhase_PlayMessage(void) {
         AdxDelete__Fv();
         select_font6_reset_text_workspace();
         ItemSlot_ClearAllReservations();
+#ifdef VERSION_F2
+        func_0068B8E0();
+#endif
         service_room_entity_owner_changes_and_flush_queued_payloads();
         break;
     }
