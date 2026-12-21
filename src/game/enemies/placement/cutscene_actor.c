@@ -3,6 +3,9 @@
 
 #include "enemy_placement.h"
 
+/* A label the code reads by its absolute address. */
+extern u8 D_004912C8[];
+
 /* Runs an actor owned by a cutscene: shows it on step 1, switches to action 0x23 when flagged, steps its scripted
    translation and yaw over moveFrames, and advances its motion matrix.
    File 1 only. */
@@ -13,7 +16,7 @@ void ScriptedEnemy_Update(CutsceneActor *a) {
     f32 step[3];
 
 #ifdef VERSION_F2
-    if (*(s8 *)0x4912C8 == 0) {
+    if (*(s8 *)D_004912C8 == 0) {
         return;
     }
 #else

@@ -9,6 +9,9 @@
 #include "ver.h"
 #include "options.h"
 
+/* A label the code reads by its absolute address. */
+extern u8 D_0048AD94[];
+
 void classify_command_admission_or_tick_room(Npc *n);
 void classify_command_admission_or_tick(Npc *n);
 void enter_room_route_command_two_enable(Npc *n);
@@ -211,7 +214,7 @@ void dispatch_room_one_two_script(Npc *n) {
 /* Waits for a global flag and then moves the room script on; resets the actor while its flag is clear.
    File 1 only. */
 void wait_global400_then_advance(Npc *n) {
-    if (*(s32 *)0x48AD94 & 0x400) {
+    if (*(s32 *)D_0048AD94 & 0x400) {
         advance_room_route_script_phase_and_clear_local_subphase_state_candidate(n);
         /* match: called without its actor, which the call before leaves in a0; passing it adds two instructions */
         save_actor_6d6de0_transform();

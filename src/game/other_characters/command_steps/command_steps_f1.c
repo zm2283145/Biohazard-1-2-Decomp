@@ -8,6 +8,9 @@
 #include "job.h"
 #include "ver.h"
 
+/* A label the code reads by its absolute address. */
+extern u8 D_003065AA[];
+
 void classify_command_admission_or_tick_room8(Npc *n);
 void enter_related_command_two_enable(Npc *n);
 void func_00692210(Npc *n);
@@ -254,7 +257,7 @@ void func_00692F10(Npc *n) {
 /* For a few scenarios, starts the actor's command phase.
    File 1 only. */
 void admit_actor_6c_command_sequence(Npc *n) {
-    switch (*(u16 *)0x3065AA) {
+    switch (*(u16 *)D_003065AA) {
     case 1:
         initialize_actor_6c_command_phase(n);
         break;

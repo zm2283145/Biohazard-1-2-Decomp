@@ -126,6 +126,9 @@ void publish_actor_resource_contact_candidate_and_height_band_candidate(ItemSpot
 #include "game.h"
 #include "item.h"
 
+/* A label the code reads by its absolute address. */
+extern u8 D_0030659C[];
+
 ItemObj *ItemObj_Alloc(s32 n);
 s16 func_00342450(s16 id);
 void func_00341EB0(void *o);
@@ -148,7 +151,7 @@ ItemObj *allocate_resource_instance_with_delayed_update_callback_candidate(s32 i
     o->update = activate_delayed_resource_instance_only_at_exact_zero_counter_candidate;
     o->model = func_00342450(id);
     o->modelLoaded = 0;
-    o->frame = *(u8 *)0x30659C != 0 ? (s16)frame / 2 : (s16)frame;
+    o->frame = *(u8 *)D_0030659C != 0 ? (s16)frame / 2 : (s16)frame;
     o->pos[2] = 0.0f;
     o->pos[1] = 0.0f;
     o->pos[0] = 0.0f;

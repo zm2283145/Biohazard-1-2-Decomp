@@ -417,8 +417,8 @@ void AvatarScene_MoveDebugCamera(void) {
     D_00306350[0] = 0.0f;
     if (D_00306508[0] == 0x330) {
         /* D_0030634C and D_00306348 written as addresses: by name the draft is four instructions further off */
-        *(f32 *)0x30634C = 0.0f;
-        *(f32 *)0x306348 = 0.0f;
+        *(f32 *)D_0030634C = 0.0f;
+        *(f32 *)D_00306348 = 0.0f;
         D_0030636C[0] = 1.0f;
         D_00306380[0] = 27.0f;
         gCameraTarget[0] = 0.0f;

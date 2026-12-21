@@ -16,6 +16,10 @@
 #include "vu0.h"
 #include "options.h"
 
+/* A label the code reads by its absolute address. */
+extern u8 D_0048AD9C[];
+extern u8 D_0048BF7D[];
+
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 void Job_Clear(void *j);
@@ -570,7 +574,7 @@ void Job_DropRoomModelByChance(CounterJob *job) {
         break;
     case 1:
         if (((Job *)job)->args[4] == 0xB) {
-            if (*(u32 *)0x48AD9C & 0x10000000) {
+            if (*(u32 *)D_0048AD9C & 0x10000000) {
                 r = random_number(1) % 16;
                 if (r == 1) {
                     job->step++;
@@ -584,7 +588,7 @@ void Job_DropRoomModelByChance(CounterJob *job) {
             }
         }
         if (((Job *)job)->args[4] == 0xC) {
-            if (*(u32 *)0x48AD9C & 0x40000000) {
+            if (*(u32 *)D_0048AD9C & 0x40000000) {
                 r = random_number(1) % 16;
                 if (r == 1) {
                     job->step++;
@@ -598,13 +602,13 @@ void Job_DropRoomModelByChance(CounterJob *job) {
         }
         break;
     case 2:
-        if (*(u32 *)0x48AD9C & 0x20000000) {
+        if (*(u32 *)D_0048AD9C & 0x20000000) {
             job->step++;
             e = Effect_Spawn(NULL, D_006D5F00, 2, 0x61, 0, 0x1A1D3, Effect_UpdateSimple);
             if (e != NULL) {
                 Effect_SetTint(e, D_00239D64, D_00239CF0, D_00239D7C);
             }
-        } else if (*(u32 *)0x48AD9C & 0x80000000) {
+        } else if (*(u32 *)D_0048AD9C & 0x80000000) {
             job->step++;
             e = Effect_Spawn(NULL, D_006D5F0C, 2, 0x61, 0, 0x1A1D3, Effect_UpdateSimple);
             if (e != NULL) {
@@ -1187,8 +1191,8 @@ void Zone_StartKind1ForPlayer(Thing *t) {
     request_bank2_sound_remapped(NULL, 0xB8);
     proxy = find_linked_interaction_proxy_kind_one_by_id_candidate(0);
     *(s32 *)(proxy + 0x44) = w->id;
-    *(s32 *)(proxy + 0x48) = *(u8 *)0x48BF7D + 1;
-    *(DrawObjFull **)(proxy + 0x34) = &gPlayers[*(u8 *)0x48BF7D];
+    *(s32 *)(proxy + 0x48) = *(u8 *)D_0048BF7D + 1;
+    *(DrawObjFull **)(proxy + 0x34) = &gPlayers[*(u8 *)D_0048BF7D];
     proxy[0x3E] = proxy[0x31];
     PlayerFlag_Put(w->flag, 1, t->parts[12]);
     dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(proxy);

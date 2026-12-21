@@ -10,6 +10,10 @@
 #include "object.h"
 #include "gamedecl.h"
 
+/* A label the code reads by its absolute address. */
+extern u8 D_0023B0B8[];
+extern u8 D_0023B0C0[];
+
 typedef struct {
     u8 pad0[VER(0xCE4, 0xCE4)];
     s16 cool0;
@@ -221,8 +225,8 @@ void Neptune_ResetForNextAttack(Thing *t) {
 
     Enemy_ForgetTargets(t);
     Neptune_StartIdleAction(t);
-    t->shadowDef = *(void **)0x23B0B8;
-    t->hitShape = *(void **)0x23B0C0;
+    t->shadowDef = *(void **)D_0023B0B8;
+    t->hitShape = *(void **)D_0023B0C0;
     q = D_006F4CE8[0][t->unk4];
     t->unkC70 = *q;
     t->unk1AC = t->unkC70;

@@ -9,6 +9,9 @@
 #include "demopages.h"
 #include "demoui.h"
 
+/* A label the code reads by its absolute address. */
+extern u8 D_00301D83[];
+
 /* DEMO.BIN: the title screen and its menus, attract mode. Its task runs in slot 4. */
 
 typedef struct {
@@ -4593,10 +4596,10 @@ void run_difficulty_step(TitleWork *w, SelectWork *s) {
         s->unk24 = 0;
         w->unkD[1] = 1;
         w->unkD[2] = 2;
-        if ((*(u8 *)0x301D83) & 4) {
+        if ((*(u8 *)D_00301D83) & 4) {
             w->unkD[2]++;
         }
-        if ((*(u8 *)0x301D83) & 8) {
+        if ((*(u8 *)D_00301D83) & 8) {
             w->unkD[2]++;
         }
         for (e = &s->elems[256], i = 0; i < 8; i++, e++) {

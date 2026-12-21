@@ -9,6 +9,9 @@
 #include "script.h"
 #include "job.h"
 
+/* A label the code reads by its absolute address. */
+extern u8 D_0048BF7D[];
+
 typedef struct ResNode {
     u8 pad0[0x28];
     struct ResNode *next;
@@ -234,7 +237,7 @@ s32 script_op_sound_with_optional_position(s32 *args) {
     case 1:
         who = args[2];
         if (who == 4) {
-            who = *(u8 *)0x48BF7D;
+            who = *(u8 *)D_0048BF7D;
         }
         request_bank2_sound_remapped(gPlayers[who].pos, sound);
         break;

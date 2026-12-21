@@ -1517,7 +1517,7 @@ The title screen, the menus before a game, the demos.
 | `func_00543040` | `demo` 00543040 | 2 | a new file | Nothing known yet |
 | `func_00549290` | `demo` 00549290 | 123 | [draft](../../src/menus/title_screen/objmot_f2.c#L1251) | Steps the viewer's motion by d (100 steps become one) to the next one o has; past either end twice, the motion is cleared |
 | `func_0054E6B0` | `demo` 0054E6B0 | 205 | [own2_f2.c](../../src/menus/title_screen/own2_f2.c) | Called by draw\_scrolling\_menu\_background, draw\_scrolling\_menu\_background\_part. Calls flPS2\_Mem\_move16\_16A, convert\_color\_to\_half\_intensity, flPS2psAddQueue |
-| `run_attract_movies` | `demo` 0054FB00 | 214 | [the other game's C](../../src/menus/title_screen/title.c#L669) | Attract mode: plays the two demo movies in turn, each with its own sound, then goes back to the intro |
+| `run_attract_movies` | `demo` 0054FB00 | 214 | [the other game's C](../../src/menus/title_screen/title.c#L672) | Attract mode: plays the two demo movies in turn, each with its own sound, then goes back to the intro |
 | `func_00549650` | `demo` 00549650 | 222 | [objmot_f2.c](../../src/menus/title_screen/objmot_f2.c) | Called by func\_00547C50. Calls flSetRenderState, memset |
 | `func_00563450` | `demo` 00563450 | 273 | [title.c](../../src/menus/title_screen/title.c) | Called by func\_005638A0. Calls set\_active\_font\_draw\_order, set\_active\_font\_palette\_index, set\_active\_font\_packed\_rgba |
 | `func_00552660` | `demo` 00552660 | 316 | [title.c](../../src/menus/title_screen/title.c) | Called by func\_00550C20. Calls request\_bank\_twelve\_sound\_by\_event, Frame\_RunSystemFrames, AreaFade\_ResetAndClearPause |
