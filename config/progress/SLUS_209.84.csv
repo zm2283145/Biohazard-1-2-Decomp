@@ -48,8 +48,8 @@ address,size,name,source
 0x58eed0,480,,
 0x58f0b0,672,,
 0x58f350,272,,
-0x58f460,144,,
-0x58f4f0,144,,
+0x58f460,140,func_00545410,src/game/not_sorted_yet/not_sorted_yet_f2.c
+0x58f4f0,140,func_005454A0,src/game/not_sorted_yet/not_sorted_yet_f2.c
 0x58f580,76,dispatch_actor_category_cleanup_candidate,src/game/not_sorted_yet/not_sorted_yet.c
 0x58f5d0,264,animation_event_crosses_frame_candidate_00543460,src/game/not_sorted_yet/not_sorted_yet.c
 0x58f6e0,136,Task_ResetPool,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
@@ -640,7 +640,7 @@ address,size,name,source
 0x5c79a0,400,,
 0x5c7b30,44,read_category_resource_float_at_bba_index,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
 0x5c7b60,168,Enemy_HideByType,src/game/enemies/enemies_f2.c
-0x5c7c10,384,,
+0x5c7c10,384,EnemySet_ApplyToEnemy,src/game/enemies/placement/placement.c
 0x5c7d90,136,set_first_matching_record2e,src/game/player/player_26_f2.c
 0x5c7e20,108,func_0057D6F0,src/game/rooms/script_job_hooks_f2.c
 0x5c7e90,80,,
@@ -3806,7 +3806,7 @@ address,size,name,source
 0x6e4d80,148,Speech_Alloc,src/game/talk/speech/speech.c
 0x6e4e20,256,,
 0x6e4f20,1120,,
-0x6e5380,240,,
+0x6e5380,240,Talk_CheckInput,src/game/talk/speech/speech.c
 0x6e5470,832,,
 0x6e57b0,140,Talk_CountSaid,src/game/talk/speech/speech.c
 0x6e5840,944,,
@@ -4298,7 +4298,7 @@ address,size,name,source
 0x70f5e0,152,remember_far_player_position,src/menus/inventory_map_and_files/item_screen_actions_f2.c
 0x70f680,208,,
 0x70f750,320,,
-0x70f890,256,,
+0x70f890,256,refresh_player_ui_status_bytes,src/menus/inventory_map_and_files/files_and_map_11.c
 0x70f990,368,,
 0x70fb00,80,,
 0x70fb50,1264,,
@@ -4712,7 +4712,7 @@ address,size,name,source
 0x73d8c0,192,,
 0x73d980,416,,
 0x73db20,480,,
-0x73dd00,128,,
+0x73dd00,120,func_00714FC0,src/game/sound/sound_f2.c
 0x73dd80,1168,,
 0x73e210,144,,
 0x73e2a0,128,,
@@ -4766,8 +4766,8 @@ address,size,name,source
 0x741ac0,80,Enemy_HideAtStart,src/game/not_sorted_yet/not_sorted_yet_28_f2.c
 0x741b10,1824,,
 0x742230,432,,
-0x7423e0,16,,
-0x7423f0,256,,
+0x7423e0,8,Enemy_Hide,src/game/not_sorted_yet/not_sorted_yet_30_f2.c
+0x7423f0,256,apply_variant_e_deltas,src/game/not_sorted_yet/variant_e_motion_chain.c
 0x7424f0,192,,
 0x7425b0,832,,
 0x7428f0,1184,,

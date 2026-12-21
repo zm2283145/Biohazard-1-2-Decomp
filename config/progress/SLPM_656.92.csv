@@ -6009,7 +6009,7 @@ game,func_00544990,0x544990,1028,original,,False,False,True
 game,tick_surface_mark,0x544da0,228,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,func_00544E90,0x544e90,464,original,,False,False,True
 game,func_00545060,0x545060,672,original,,False,False,True
-game,func_00545300,0x545300,264,original,,False,False,True
+game,Effect_PlaceAtWeaponMuzzle,0x545300,264,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
 game,func_00545410,0x545410,140,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
 game,func_005454A0,0x5454a0,140,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
 game,dispatch_actor_category_cleanup_candidate,0x545530,76,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
@@ -6600,7 +6600,7 @@ game,func_0057D080,0x57d080,488,original,,False,False,True
 game,func_0057D270,0x57d270,400,original,,False,False,True
 game,read_category_resource_float_at_bba_index,0x57d400,44,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,Enemy_HideByType,0x57d430,168,version,src/game/enemies/enemies_f2.c,False,False,True
-game,func_0057D4E0,0x57d4e0,384,original,,False,False,True
+game,EnemySet_ApplyToEnemy,0x57d4e0,384,shared,src/game/enemies/placement/placement.c,False,False,True
 game,set_first_matching_record2e,0x57d660,136,version,src/game/player/player_26_f2.c,False,False,True
 game,func_0057D6F0,0x57d6f0,108,version,src/game/rooms/script_job_hooks_f2.c,False,False,True
 game,Enemy_RunMotionEvents,0x57d760,72,version,src/game/enemies/common/common_f2.c,True,False,True
@@ -7244,7 +7244,7 @@ game,Crow_ProbeForward,0x5ba430,288,version,src/game/not_sorted_yet/not_sorted_y
 game,Crow_CheckSavedPose,0x5ba550,168,shared,src/game/enemies/common/saved_pose_checks.c,False,False,True
 game,Crow_EnterStepD,0x5ba600,28,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
 game,func_005BA620,0x5ba620,332,original,,False,False,True
-game,func_005BA770,0x5ba770,564,original,,False,False,True
+game,TentacleTip_Init,0x5ba770,564,shared,src/game/enemies/tentacle_tip/init.c,False,False,True
 game,Enemy_StepWithInterest4,0x5ba9b0,168,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
 game,variant_f_motion0_boundary_count,0x5baa60,200,shared,src/game/enemies/tentacle_tip/tentacle_tip_2.c,False,False,True
 game,variant_f_motion1_countdown,0x5bab30,200,shared,src/game/enemies/tentacle_tip/tentacle_tip_2.c,False,False,True
@@ -9721,7 +9721,7 @@ game,zero_scene_auxiliary_sixteen_record_pool,0x692c70,124,shared,src/game/talk/
 game,Speech_Alloc,0x692cf0,148,shared,src/game/talk/speech/speech.c,False,False,True
 game,func_00692D90,0x692d90,248,version,src/game/talk/speech/speech_f2.c,False,False,True
 game,func_00692E90,0x692e90,1120,original,,False,False,True
-game,func_006932F0,0x6932f0,232,original,,False,False,True
+game,Talk_CheckInput,0x6932f0,232,shared,src/game/talk/speech/speech.c,False,False,True
 game,Talk_Update,0x6933e0,812,skipped,src/game/talk/speech/speech.c,True,False,True
 game,Talk_CountSaid,0x693710,140,shared,src/game/talk/speech/speech.c,False,False,True
 game,func_006937A0,0x6937a0,936,original,,False,False,True
@@ -10218,7 +10218,7 @@ game,func_006BCD40,0x6bcd40,304,original,,False,False,True
 game,remember_far_player_position,0x6bce70,136,version,src/menus/inventory_map_and_files/item_screen_actions_f2.c,False,False,True
 game,func_006BCF00,0x6bcf00,196,original,,False,False,True
 game,load_storage_cells,0x6bcfd0,308,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
-game,func_006BD110,0x6bd110,256,original,,False,False,True
+game,refresh_player_ui_status_bytes,0x6bd110,256,shared,src/menus/inventory_map_and_files/files_and_map_11.c,False,False,True
 game,rebuild_menu_player_list,0x6bd210,348,original,,False,False,True
 game,reset_selected_player_if_unlisted,0x6bd370,76,shared,src/menus/inventory_map_and_files/files_and_map_5.c,False,False,True
 game,func_006AD960,0x6bd3c0,1220,original,,False,False,True
@@ -11069,7 +11069,7 @@ game,Enemy_HideAtStart,0x70a270,80,version,src/game/not_sorted_yet/not_sorted_ye
 game,func_0070A2C0,0x70a2c0,1796,original,,False,False,True
 game,func_0070A9D0,0x70a9d0,416,original,,False,False,True
 game,Enemy_Hide,0x70ab70,8,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
-game,func_0070AB80,0x70ab80,256,original,,False,False,True
+game,apply_variant_e_deltas,0x70ab80,256,shared,src/game/not_sorted_yet/variant_e_motion_chain.c,False,False,True
 game,func_0070AC80,0x70ac80,192,original,,False,False,True
 game,run_underbelly_enemy_set_operation,0x70ad40,140,version,src/game/rooms/enemy_set_routes_f2.c,False,False,True
 game,run_desperate_times_enemy_set_operation,0x70add0,140,version,src/game/rooms/enemy_set_routes_f2.c,False,False,True
@@ -11197,7 +11197,7 @@ game,func_00714DE0,0x714de0,468,original,,False,False,True
 game,func_00714FC0,0x714fc0,120,version,src/game/sound/sound_f2.c,False,False,True
 game,func_00715040,0x715040,1168,original,,False,False,True
 game,ModelSlot_TurnXByCurve,0x7154d0,644,shared,src/game/sound/model_slot_turn_xby_curve.c,False,False,True
-game,func_00715760,0x715760,600,original,,False,False,True
+game,animate_y_translation_child_and_set_selector_scenario_flag_candidate,0x715760,600,shared,src/game/sound/sound_8.c,False,False,True
 game,func_007159C0,0x7159c0,336,original,,False,False,True
 netwk,func_00543040,0x543040,4,original,,False,False,True
 netwk,screen_gfx_reset,0x543080,44,version,src/online/lobby/menus/front_end_setup_f2.c,False,False,True

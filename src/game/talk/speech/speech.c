@@ -134,7 +134,41 @@ void create_priority1_text_message_alpha(s32 x, s32 y, s32 timer, s32 size, u8 *
 
 /* Whether our player p asks for an ad-lib this frame (L2 or a right-stick direction), and
    which (the second set while R1 is held; online, not the 0x82 one).
-   File 1 only. */
+   Both games; File 2 waits while a file page or the map is open, and always asks once a button is pressed. */
+#ifdef VERSION_F2
+s32 get_open_file_page(void);
+s32 func_006BBCB0(void);
+
+s32 Talk_CheckInput(DrawObjFull *p) {
+    s32 r;
+    u32 dir;
+
+    if (get_open_file_page() != -1 || func_006BBCB0() >= 0) {
+        return 0;
+    }
+    r = 0;
+    if (gMenuPad.pressed & 0x2000) {
+        dir = 4;
+    } else if (gMenuPad.pressed & 0xF00000) {
+        dir = (u32)(u16)(gMenuPad.langle + 0x2000) >> 14;
+    } else {
+        goto end;
+    }
+    p->talk = 1;
+    if (gMenuPad.cur & 0x80) {
+        p->talkCmd = D_0023AFB0[dir];
+    } else {
+        p->talkCmd = D_0023AFA8[dir];
+        if (is_session_offline() == 1 && p->talkCmd == 0x82) {
+            p->talkCmd = 0;
+            *(s32 *)p->unkDD4 = 0;
+        }
+    }
+    r = 1;
+end:
+    return r;
+}
+#else
 s32 Talk_CheckInput(DrawObjFull *p) {
     s32 r;
     u32 dir;
@@ -165,6 +199,7 @@ s32 Talk_CheckInput(DrawObjFull *p) {
     }
     return r;
 }
+#endif
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
 /* Each frame: our player (online: each) asks to talk or not (a computer partner by its unk1098),

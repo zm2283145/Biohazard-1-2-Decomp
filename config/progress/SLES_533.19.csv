@@ -78,7 +78,7 @@ address,size,name,source
 0x5b7530,192,,
 0x5b75f0,416,,
 0x5b7790,480,,
-0x5b7970,128,,
+0x5b7970,120,func_00714FC0,src/game/sound/sound_f2.c
 0x5b79f0,1168,,
 0x5b7e80,144,,
 0x5b7f10,128,,
@@ -132,8 +132,8 @@ address,size,name,source
 0x5bb720,80,Enemy_HideAtStart,src/game/not_sorted_yet/not_sorted_yet_28_f2.c
 0x5bb770,1824,,
 0x5bbe90,432,,
-0x5bc040,16,,
-0x5bc050,256,,
+0x5bc040,8,Enemy_Hide,src/game/not_sorted_yet/not_sorted_yet_30_f2.c
+0x5bc050,256,apply_variant_e_deltas,src/game/not_sorted_yet/variant_e_motion_chain.c
 0x5bc150,192,,
 0x5bc210,832,,
 0x5bc550,1184,,
@@ -504,8 +504,8 @@ address,size,name,source
 0x5d8cc0,480,,
 0x5d8ea0,672,,
 0x5d9140,272,,
-0x5d9250,144,,
-0x5d92e0,144,,
+0x5d9250,140,func_00545410,src/game/not_sorted_yet/not_sorted_yet_f2.c
+0x5d92e0,140,func_005454A0,src/game/not_sorted_yet/not_sorted_yet_f2.c
 0x5d9370,76,dispatch_actor_category_cleanup_candidate,src/game/not_sorted_yet/not_sorted_yet.c
 0x5d93c0,264,animation_event_crosses_frame_candidate_00543460,src/game/not_sorted_yet/not_sorted_yet.c
 0x5d94d0,136,Task_ResetPool,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
@@ -1101,7 +1101,7 @@ address,size,name,source
 0x6118d0,400,,
 0x611a60,44,read_category_resource_float_at_bba_index,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
 0x611a90,168,Enemy_HideByType,src/game/enemies/enemies_f2.c
-0x611b40,384,,
+0x611b40,384,EnemySet_ApplyToEnemy,src/game/enemies/placement/placement.c
 0x611cc0,136,set_first_matching_record2e,src/game/player/player_26_f2.c
 0x611d50,108,func_0057D6F0,src/game/rooms/script_job_hooks_f2.c
 0x611dc0,80,,
@@ -4757,7 +4757,7 @@ address,size,name,source
 0x759470,152,remember_far_player_position,src/menus/inventory_map_and_files/item_screen_actions_f2.c
 0x759510,208,,
 0x7595e0,320,,
-0x759720,256,,
+0x759720,256,refresh_player_ui_status_bytes,src/menus/inventory_map_and_files/files_and_map_11.c
 0x759820,368,,
 0x759990,80,,
 0x7599e0,1248,,

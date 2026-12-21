@@ -224,7 +224,7 @@ Drafts that do not match the game yet: `place_inventory_cursor`, `draw_screen_ta
 | `draw_menu_border` | Draws four opaque black 16-pixel border rectangles (top, bottom, left, right) around the 640x448 screen |
 | `show_item_use_message` | Shows the local player's character name and an inventory help text (0x13, or 0x16 when the flag is set) as a centred message |
 
-### [files_and_map_11_f1.c](files_and_map_11_f1.c)
+### [files_and_map_11.c](files_and_map_11.c)
 
 **File 1 only.**
 

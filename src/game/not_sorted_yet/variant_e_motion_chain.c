@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > not sorted yet > variant_e_motion_chain_f1.c */
+/* BOTH GAMES | game > not sorted yet > variant_e_motion_chain.c */
 /* GAME.BIN: actor turns and waits, effects and shots an actor makes, room points and the release of the NPC models. */
 
 #include "common.h"
@@ -11,6 +11,8 @@
 #include "options.h"
 #include "thing.h"
 #include "vu0.h"
+
+f32 flConvertStoR(u32 a);
 void Crow_SetMotion(DrawObjFull *o, s32 motion, f32 start);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void Crow_StartAction();
@@ -22,6 +24,7 @@ s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type
                                                                                            s32 *kind);
 void func_3404F0(f32 *out, f32 *a, f32 *b);
 
+#ifdef VERSION_F1
 /* A variant E actor's chain of three motions (0x11, 0x14, 0x17): each one starts the next when its animation ends,
    and the last one changes the actor's action to 4.
    File 1 only. */
@@ -50,21 +53,26 @@ void tick_variant_e_stand_sequence(DrawObjFull *o) {
         break;
     }
 }
+#endif
 
 /* Applies the pending deltas of a variant E actor: builds its matrix from its three angles (the turn-angle builder
    unless its first state byte is 2), moves the position by the local delta turned by the matrix plus the world
    delta, clears both deltas and writes the new position into the matrix.
-   File 1 only. */
+   Both games; File 2 always turns by the three angles. */
 void apply_variant_e_deltas(DrawObjFull *o) {
     f32 moved[3];
     Mat44 *m = (Mat44 *)o->unk50;
 
     flmatInit(m->m[0]);
+#ifdef VERSION_F2   /* File 2 always turns by the three angles */
+    flmatRotZXY33(m->m[0], flConvertStoR((u16)o->unk90), flConvertStoR((u16)o->unk92), flConvertStoR((u16)o->unk94));
+#else
     if (o->act[0] == 2) {
         Mtx_RotAngles(o->unk90, o->unk92, o->unk94, m);
     } else {
         Actor_BuildRotationFromTurns(o->unk90, o->unk92, o->unk94, m);
     }
+#endif
     flvecApplyMat33(moved, o->pushLocal, m->m[0]);
     o->pos[0] += moved[0] + o->pushWorld[0];
     o->pos[1] += moved[1] + o->pushWorld[1];
@@ -76,6 +84,7 @@ void apply_variant_e_deltas(DrawObjFull *o) {
     m->m[3][2] = o->pos[2];
 }
 
+#ifdef VERSION_F1
 /* Traces a segment of `length` forward from a variant E actor's position, turned by its pitch and its heading plus
    yawOffset, against the room; when it hits, returns 1 with the surface normal in `normal` and the hit point in
    `hit`.
@@ -106,3 +115,4 @@ s32 probe_variant_e_forward(DrawObjFull *o, f32 *normal, f32 *hit, s16 yawOffset
     }
     return 0;
 }
+#endif

@@ -13,7 +13,7 @@ s32 animation_event_crosses_frame_candidate_00543460(ActorD *a, u8 layer, f32 fr
 void Actor_PlayKindSound();
 void request_spatial_actor_sound_bank12(ActorD *a, s32 bank, s32 id);
 void Job_Clear(Job *t);
-void func_00715760(void);
+void animate_y_translation_child_and_set_selector_scenario_flag_candidate(void *t);
 s32 resolve_resource_byte_id_table32(u8 id);
 
 /* Motion events of things of kind 0xC: the sounds of each motion as its listed frames pass.
@@ -958,7 +958,7 @@ void func_006F2810(MotionActor *t, f32 speed) {
     }
 }
 
-/* Job: starts the callback task func_00715760 with the entry args[2] names, and ends on the next frame.
+/* Job: starts the drop task animate_y_translation_child_and_set_selector_scenario_flag_candidate with the entry args[2] names, and ends on the next frame.
    File 2 only. */
 void func_00714FC0(Job *j) {
     u8 *task;
@@ -967,7 +967,7 @@ void func_00714FC0(Job *j) {
     switch (j->step) {
     case 0:
         j->step++;
-        if ((task = create_callback_task(j, func_00715760)) != NULL) {
+        if ((task = create_callback_task(j, animate_y_translation_child_and_set_selector_scenario_flag_candidate)) != NULL) {
             task[6] = resolve_resource_byte_id_table32(*(u8 *)&args[2]);
         }
         break;

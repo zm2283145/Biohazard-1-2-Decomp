@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > tentacle tip > init_f1.c */
+/* BOTH GAMES | game > enemies > tentacle tip > init.c */
 /* Room setup and scaled root-motion translation for the File 1 severed tentacle tip (type 55). */
 
 #include "tentacle_tip.h"
@@ -11,7 +11,9 @@ static inline f32 TentacleTip_F32Val(f32 v) {
 
 /* Sets up the tentacle tip's matrix, collision spheres, scale, visibility, and starting action (hidden in action 5 or
    active in action 1).
-   File 1 only. */
+   Both games. */
+#define TIP_GONE VER(8, 0)   /* the substate of action 5 for a tip already cut off */
+
 void TentacleTip_Init(Thing *t) {
     f32 s;
 
@@ -48,16 +50,21 @@ void TentacleTip_Init(Thing *t) {
         t->act[2] = 0;
         t->act[3] = 0;
         t->visible = 0;
-        if (t->act[1] == 8) {
+        if (t->act[1] == TIP_GONE) {
             func_005B7E40(t);
             t->tellOthers = 1;
         }
     } else if (gEnemySets[t->set].unk45 & 1) {
+#ifdef VERSION_F2
+        t->visible = 0;
+#endif
         t->act[0] = 5;
-        t->act[1] = 8;
+        t->act[1] = TIP_GONE;
         t->act[2] = 0;
         t->act[3] = 0;
+#ifndef VERSION_F2
         t->visible = 0;
+#endif
         func_005B7E40(t);
         t->tellOthers = 1;
     } else {
@@ -74,6 +81,7 @@ void TentacleTip_Init(Thing *t) {
     reset_variant_f_base_motion_with_action4_special_case_candidate(t);
 }
 
+#ifdef VERSION_F1
 /* Rotates and scales the current animation frame's root displacement for attacks, climbs, or normal movement and adds
    it to t->pos.
    File 1 only. */
@@ -112,3 +120,4 @@ void TentacleTip_ApplyRootMotion(Thing *t) {
     pz = TentacleTip_F32Val(t->pos[2]);
     t->pos[2] = pz + t->vel[2];
 }
+#endif

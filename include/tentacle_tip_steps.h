@@ -44,7 +44,7 @@ void TentacleTip_Respawn(Thing *t);
 #else
 
 /* Actions. */
-void func_005BA770(Thing *t);
+void TentacleTip_Init(Thing *t);
 void Enemy_StepWithInterest4(Thing *t);
 
 /* Movement. */

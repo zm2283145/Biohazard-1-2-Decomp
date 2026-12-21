@@ -136,7 +136,7 @@ extern u8 D_00760615[];
 extern DrawObjFull gPlayers[];
 u8 *append_low_order_integer_bits(s32 value, u8 *p, s8 bit, s32 width, s8 *outBit);
 ActorF2 *Enemy_FindActiveOfSet(NetRecord *rec);
-void func_0057D4E0(ActorF2 *a, NetRecord *rec);
+void EnemySet_ApplyToEnemy(ActorF2 *a, NetRecord *rec);
 void Nav_GetNodePos(f32 *out, s32 node);
 void func_006F04C0(ActorF2 *a, u8 *out);
 void Enemy_UnpackInterestRows(ActorF2 *a, u16 *words);
@@ -419,7 +419,7 @@ ActorF2 *Enemy_ApplyPlaceExtraMsg35(NetRecord *rec, u8 *src) {
     a->pos[1] = pos[1];
     a->pos[2] = pos[2];
     a->room = src[0];
-    func_0057D4E0(a, rec);
+    EnemySet_ApplyToEnemy(a, rec);
     return a;
 }
 
@@ -475,7 +475,7 @@ ActorF2 *Enemy_ApplyPlaceRoomMsg51(NetRecord *rec, u8 *src) {
     a->pos[1] = pos[1];
     a->pos[2] = pos[2];
     a->room = src[0];
-    func_0057D4E0(a, rec);
+    EnemySet_ApplyToEnemy(a, rec);
     return a;
 }
 
@@ -502,7 +502,7 @@ ActorF2 *Enemy_ApplyPlaceValueMsg58(NetRecord *rec, u8 *src) {
     a->pos[1] = pos[1];
     a->pos[2] = pos[2];
     a->room = src[0];
-    func_0057D4E0(a, rec);
+    EnemySet_ApplyToEnemy(a, rec);
     return a;
 }
 

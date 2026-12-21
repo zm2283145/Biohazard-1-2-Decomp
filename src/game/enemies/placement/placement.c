@@ -553,3 +553,76 @@ void func_006897A0(void) {
     }
 }
 #endif
+
+extern u16 gOptionsRoom[];
+#ifdef VERSION_F2
+#define clear_entity_control_and_assign_category_reset_code_candidate Enemy_HideByType
+#endif
+void clear_entity_control_and_assign_category_reset_code_candidate(Thing *t);
+/* Loads an enemy set entry's state into its enemy when the entry is in the current room (health, posture and the
+   action its type starts in); otherwise hides the enemy and sets its reset code.
+   Both games; File 2 gives type 32 code 6, drops type 33 and starts type 45 in action 7 instead. */
+void EnemySet_ApplyToEnemy(Thing *t, EnemySet *rec) {
+    if (t != NULL) {
+        if (rec->room == gOptionsRoom[0]) {
+            t->visible = 0;
+            t->hp = rec->hp;
+            t->posture = rec->posture;
+            memset(&t->act[0], 0, 4);
+            memset(&t->unkC[0], 0, 8);
+            switch (t->kind) {
+            case 1:
+                t->act[0] = 7;
+                if (rec->unk23[1] >= 0x10) {
+                    t->act[1] = 5;
+                } else {
+                    t->act[1] = 4;
+                }
+                break;
+            case 22:
+                t->act[0] = 7;
+                if (rec->unk23[1] >= 0x10) {
+                    t->act[1] = 1;
+                } else {
+                    t->act[1] = 0;
+                }
+                break;
+            case 27:
+                t->unkC2B = 2;
+                break;
+            case 32:
+                t->unkC2B = VER(5, 6);
+                break;
+#ifndef VERSION_F2
+            case 33:
+                t->unkC2B = 1;
+                break;
+#endif
+            case 41:
+                t->unkC2B = 1;
+                break;
+            case 43:
+                t->unkC2B = 2;
+                break;
+            case 45:
+#ifdef VERSION_F2
+                t->act[0] = 7;
+                if (rec->unk23[1] >= 0x10) {
+                    t->act[1] = 3;
+                } else {
+                    t->act[1] = 2;
+                }
+#else
+                if (rec->unk23[1] >= 0x10) {
+                    t->unkC2B = 3;
+                } else {
+                    t->unkC2B = 2;
+                }
+#endif
+                break;
+            }
+        } else {
+            clear_entity_control_and_assign_category_reset_code_candidate(t);
+        }
+    }
+}

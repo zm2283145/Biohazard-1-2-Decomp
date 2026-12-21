@@ -85,7 +85,7 @@ void func_006F1F50(Thing *t, s32 a);
 extern u8 gFrameStep;
 void Enemy_StartMotionLayers(Thing *t, s16 motion, f32 start, f32 blend);
 extern void (*D_00750340[])(ActorF2 *);
-void func_0070AB80(ActorF2 *a);
+void apply_variant_e_deltas(DrawObjFull *o);
 
 /* The actor's rotation and position, copied whole. */
 typedef struct Rot4 {
@@ -282,5 +282,5 @@ void Enemy_RunFrameSavingPlace(ActorF2 *a) {
     *(Pos3 *)a->prevPos = *(Pos3 *)a->pos;
     *(Rot4 *)a->prevRot = *(Rot4 *)a->rot;
     D_00750340[a->act[0]](a);
-    func_0070AB80(a);
+    apply_variant_e_deltas((DrawObjFull *)a);
 }

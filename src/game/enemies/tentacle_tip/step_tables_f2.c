@@ -4,7 +4,7 @@
 
 /* Actions. */
 EnemyStep D_0071A2C0[6] = {
-    func_005BA770,
+    TentacleTip_Init,
     Enemy_StepWithInterest4,
     dispatch_variant_f_primary_two,
     (EnemyStep)Enemy_PlayLoopingMotion,

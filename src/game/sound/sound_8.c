@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > sound > sound_f1.c */
+/* BOTH GAMES | game > sound > sound_8.c */
 /* Sound. */
 
 #include "common.h"
@@ -12,6 +12,8 @@
 #include "ver.h"
 #include "gamedecl.h"
 #include "vu0.h"
+
+void PlayerFlag_Put(u32 n, s32 on, u8 player);
 
 extern Npc *gNpcList;
 extern s16 D_23AAE0[4];
@@ -60,6 +62,7 @@ typedef struct {
 
 void Enemy_PlaySoundAtFrame(s32 frame, DrawObjFull *o, s32 sound, s32 range, f32 speed);
 
+#ifdef VERSION_F1
 /* Finds the NPC whose model matches this effect's slot, then replays sound 5 on it every 120 frames until the NPC
    leaves or reaches state 7 or 4.
    File 1 only. */
@@ -95,10 +98,11 @@ void repeat_npc_sound(Obj250L *e) {
         break;
     }
 }
+#endif
 
 /* Lowers a bound model slot along the keyed heights while the task is awake; at the last key it raises its event flag
    and sounds 0x82, a step later it writes the matrix back and ends.
-   File 1 only. */
+   Both games; File 2 sounds the start, ignores awake, sets flag 0x17 and lifts instead of dropping. */
 /* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
 #pragma push
 #pragma opt_loop_invariants off
@@ -115,12 +119,17 @@ void animate_y_translation_child_and_set_selector_scenario_flag_candidate(DropTa
         t->key = 0;
         t->pose = *(Mat16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20);
         bind_model_slot_to_external_pose_and_copy_current_pose(t->slot, &t->pose);
+#ifdef VERSION_F2
+        request_bank2_sound_remapped(NULL, 0x14);   /* File 2 sounds the start */
+#endif
         break;
     case 1:
         for (i = 0; i < gOptionsHalfRate[0] + 1; i++) {
+#ifndef VERSION_F2
             if (t->awake != 1) {
                 continue;
             }
+#endif
             key = &D_0023AB08[t->key];
             drop = (key[1].offset - key[0].offset) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame);
             drop += key[0].offset;
@@ -131,11 +140,19 @@ void animate_y_translation_child_and_set_selector_scenario_flag_candidate(DropTa
             }
             if (key[1].frame < 0) {
                 t->step++;
+#ifdef VERSION_F2
+                PlayerFlag_Put(0x17, 1, 0);
+#else
                 EvFlag_PutAsOurs(t->flagId, 1);
-                request_bank2_sound_remapped(NULL, 0x82);
+#endif
+                request_bank2_sound_remapped(NULL, VER(0x82, 0x15));
             }
             t->pose.m[12] = ((f32 *)(base + (t->slot << 6)))[0xB50 / 4];
+#ifdef VERSION_F2   /* File 2 lifts instead (written as taking away the negated drop) */
+            t->pose.m[13] = ((f32 *)(base + (t->slot << 6)))[0xB54 / 4] - -drop;
+#else
             t->pose.m[13] = ((f32 *)(base + (t->slot << 6)))[0xB54 / 4] - drop;
+#endif
             t->pose.m[14] = ((f32 *)(base + (t->slot << 6)))[0xB58 / 4];
             t->pose.m[15] = ((f32 *)(base + (t->slot << 6)))[0xB5C / 4];
         }
@@ -149,6 +166,7 @@ void animate_y_translation_child_and_set_selector_scenario_flag_candidate(DropTa
 }
 #pragma pop
 
+#ifdef VERSION_F1
 /* Requests the sounds that go with the frames of the current clip of an actor of the 0x60F710 family, for the clips that have any.
    File 1 only. */
 void request_60f710_clip_sounds(DrawObjFull *o, f32 speed) {
@@ -484,3 +502,4 @@ void request_651350_clip_sounds(DrawObjFull *o, f32 speed) {
         break;
     }
 }
+#endif

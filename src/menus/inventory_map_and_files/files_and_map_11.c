@@ -1,6 +1,6 @@
 // cc: mwcps2-3.0.3-020716 -O3 -str readonly
-/* FILE 1 ONLY | menus > inventory map and files > files_and_map_11_f1.c */
-/* GAME.BIN (File 1 only): the per-player status bytes the inventory screen shows. */
+/* BOTH GAMES | menus > inventory map and files > files_and_map_11.c */
+/* GAME.BIN: the per-player status bytes the inventory screen shows. */
 
 #include "common.h"
 #include "ver.h"
@@ -10,9 +10,9 @@
 typedef struct {
     u8 pad0[0x1E2];
     u16 room;           /* 0x1E2: the room the player is in */
-    u8 pad1E4[0xBA0 - 0x1E4];
-    u32 status;         /* 0xBA0: the actor's status bits */
-    u8 padBA4[0x10E0 - 0xBA4];
+    u8 pad1E4[VER(0xBA0, 0xBB8) - 0x1E4];
+    u32 status;         /* 0xBA0 / 0xBB8: the actor's status bits */
+    u8 padBA4[VER(0x10E0, 0x1100) - VER(0xBA4, 0xBBC)];
 } PlayerRecord;
 
 extern PlayerRecord gPlayers[];
@@ -24,7 +24,7 @@ s8 Player_GetHealthLevel(s32 player);
 s8 Player_GetVirusLevel(s32 player);
 
 /* Sets a player's pose icon, health level and virus level from the actor's status bits.
-   File 1 only. */
+   Both games. */
 void refresh_player_ui_status_bytes(s32 player) {
     PlayerRecord *rec;
     u32 flags;
@@ -33,7 +33,7 @@ void refresh_player_ui_status_bytes(s32 player) {
 
     rec = &gPlayers[player];
     flags = rec->status;
-    if (flags & 0x4A0) {
+    if (flags & VER(0x4A0, 0x70)) {   /* File 2 moved these bits */
         D_00720BCD[player] = 4;
         D_00720BC9[player] = 6;
     } else {
@@ -63,6 +63,7 @@ extern u16 gOptionsRoom[];    /* the current room id */
 s32 get_session_mode_byte(void);
 s32 test_any_room_owner_by_session_mode(s32 player);
 
+#ifdef VERSION_F1
 /* Rebuilds the menu's player list: our player first, then the others who are shown, 0xFF for the rest.
    File 1 only. */
 void rebuild_menu_player_list(void) {
@@ -102,3 +103,4 @@ void rebuild_menu_player_list(void) {
         n++;
     }
 }
+#endif

@@ -40,7 +40,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `dispatch_actor_6ce_motion_sound_surface_and_event_crossings_candidate` | Plays the sounds, surface effects and events of the 6ce actor's motions as their listed frames pass |
 | `dispatch_actor_6d_motion_primary_track_sound_crossings_candidate` | Plays the sounds of the 6d actor's primary motions as their listed frames pass |
 
-### [sound_f1.c](sound_f1.c)
+### [sound_8.c](sound_8.c)
 
 **File 1 only.**
 
@@ -69,7 +69,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_006AC260` | Motion events of things of kind 6: the sounds of each motion as its listed frames pass; motion 0x12F is silent on a floor of kind 0x81 (looked for from 500 ... |
 | `dispatch_actor_6d_motion_primary_track_sound_crossings_candidate` | Motion events of things of kind 7 (D_00718320): the sounds of each motion as its listed frames pass |
 | `func_006F2810` | Motion events of things of kind 0x31: those of kind 5, but motion 0x130 has another sound on a floor of kind 0x81 (looked for from 200 above the thing) |
-| `func_00714FC0` | Job: starts the callback task func_00715760 with the entry args[2] names, and ends on the next frame |
+| `func_00714FC0` | Job: starts the drop task animate_y_translation_child_and_set_selector_scenario_flag_candidate with the entry args[2] names, and ends on the next frame |
 
 ### [sound_2_f1.c](sound_2_f1.c)
 

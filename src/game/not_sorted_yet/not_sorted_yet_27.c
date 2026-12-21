@@ -1,10 +1,11 @@
-/* FILE 1 ONLY | game > not sorted yet > not_sorted_yet_27_f1.c */
+/* BOTH GAMES | game > not sorted yet > not_sorted_yet_27.c */
 /* GAME.BIN: File 1's seven copies of one function: each runs Effect_ReleaseParts
    (effects.c)
    and then Effect_Free (pools.c) on the object given, the shape of a matched decomp.me scratch
    (decomp.me/scratch/27Fn0). */
 
 #include "common.h"
+#include "ver.h"
 #include "object.h"
 #include "scene.h"
 #include "thing.h"
@@ -54,6 +55,7 @@ void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
 void build_render_work_matrix_from_short_angles_and_position_candidate(SpinFx *e);
 u16 random_number(s32 n);
 
+#ifdef VERSION_F1
 /* Moves a spinning particle: its rotation, its offset (turned by the spin angle) around the base position, the offset's
    speed and its acceleration; once its delay has run out it fades out and ends.
    File 1 only. */
@@ -89,10 +91,12 @@ void Effect_UpdateSpinParticle(SpinFx *e) {
         }
     }
 }
+#endif
 
 /* Releases an effect's matrix records and returns its slot to the pool.
    File 1 only. */
 // src: DECOMPME 27Fn0.c func_01F6E490_hospital_b_02 (decomp.me/scratch/27Fn0)
+#ifdef VERSION_F1
 /* Releases an effect's matrix records and returns its slot to the pool. One of four identical copies that different
    effect tables point at.
    File 1 only. */
@@ -100,10 +104,12 @@ void Effect_FreePartsAndSlotB(Obj250L *p) {
     Effect_ReleaseParts(p);
     Effect_Free(p);
 }
+#endif
 
 /* Releases an effect's matrix records and returns its slot to the pool.
    File 1 only. */
 // src: DECOMPME 27Fn0.c func_01F6E490_hospital_b_02 (decomp.me/scratch/27Fn0)
+#ifdef VERSION_F1
 /* Releases an effect's matrix records and returns its slot to the pool. One of four identical copies that different
    effect tables point at.
    File 1 only. */
@@ -111,10 +117,12 @@ void Effect_FreePartsAndSlotA(Obj250L *p) {
     Effect_ReleaseParts(p);
     Effect_Free(p);
 }
+#endif
 
 /* Releases an effect's matrix records and returns its slot to the pool.
    File 1 only. */
 // src: DECOMPME 27Fn0.c func_01F6E490_hospital_b_02 (decomp.me/scratch/27Fn0)
+#ifdef VERSION_F1
 /* Releases an effect's matrix records and returns its slot to the pool. One of four identical copies that different
    effect tables point at.
    File 1 only. */
@@ -122,10 +130,12 @@ void Effect_FreePartsAndSlotC(Obj250L *p) {
     Effect_ReleaseParts(p);
     Effect_Free(p);
 }
+#endif
 
 /* Releases an effect's matrix records and returns its slot to the pool.
    File 1 only. */
 // src: DECOMPME 27Fn0.c func_01F6E490_hospital_b_02 (decomp.me/scratch/27Fn0)
+#ifdef VERSION_F1
 /* Releases an effect's matrix records and returns its slot to the pool. One of four identical copies that different
    effect tables point at.
    File 1 only. */
@@ -133,6 +143,7 @@ void Effect_FreePartsAndSlotD(Obj250L *p) {
     Effect_ReleaseParts(p);
     Effect_Free(p);
 }
+#endif
 
 #include "game.h"
 #include "item.h"
@@ -158,6 +169,7 @@ void Job_Clear(void *j);
 void create_pose_shot(s32 a, f32 *m, Vec3 *pos, s32 b);
 void Effect_SpawnThreeAtSpot(Vec3 *pos, s32 yaw, s32 arg);
 
+#ifdef VERSION_F1
 /* Places the job's first pose shot and its four optional effects from fixed tables (0xFF means none), then ends the
    job.
    File 1 only. */
@@ -186,6 +198,7 @@ void Job_SpawnShotAndEffectsFromTables(s32 *j) {
     }
     Job_Clear(j);
 }
+#endif
 
 extern u8 gGamePlayerNo[];
 extern DrawObjFull gPlayers[];
@@ -197,6 +210,7 @@ u16 random_number(s32 n);
 Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
 void func_00542D00(void);
 
+#ifdef VERSION_F1
 /* Starts a particle on a character: its colour is picked at random from a table by kind (flag 0x80 adds 5), its
    height is 5 above the character's, and its delay comes from a table plus a random amount. Returns the effect, or
    NULL when none is free.
@@ -226,6 +240,7 @@ Obj250L *Effect_SpawnRandomColourParticle(DrawObjFull *parent, s32 kind, u8 flag
     }
     return fx;
 }
+#endif
 Obj250L *Effect_AllocForId();
 void Effect_SelectVariant(Obj250L *p, u16 id, s16 variant);
 void Effect_FindDefinition(Obj250L *p, void **out, u16 n);
@@ -244,6 +259,7 @@ s32 calculate_turn16_xz_bearing_transformed(f32 *m);
 /* Makes a type 7 flying effect at the position of a matrix, turned to face its bearing.
    File 1 only. */
 void Effect_StartLocalFlight(void *owner, f32 *m, s32 style);
+#ifdef VERSION_F1
 /* Starts a flying effect (kind 7) for an owner from a table by style, at the matrix's position and turned to face
    where the matrix faces; does nothing when the style has no entry.
    File 1 only. */
@@ -285,6 +301,7 @@ void Effect_StartLocalFlight(void *owner, f32 *m, s32 style) {
         }
     }
 }
+#endif
 
 /* The choice menu's work block: step (0x04), cursor (0x0C), the three confirmation flags (0x60, 0x6C, 0x70), notification id (0x64) and message base (0x68). */
 typedef struct {
@@ -324,6 +341,7 @@ void Job_AskThreeChoicesThenReply(ChoiceWork *w);
 extern u32 D_48AC10[];
 #ifdef NON_MATCHING   /* 4 extra words: delay slot copies left on the fall-through, and the work pointer is in s1, not s3 */
 
+#ifdef VERSION_F1
 /* A job that asks a three-answer question. The reply message depends on three event flags (reply 3 also plays a
    sound and sets a flag); the third answer, or the cancel button, ends it. When it ends it lets the room camera go
    and the player stand.
@@ -428,6 +446,7 @@ void Job_AskThreeChoicesThenReply(ChoiceWork *w) {
     }
 }
 #endif
+#endif
 typedef struct {
     u8 *obj;
     u8 pad[0x3C - 4];
@@ -436,26 +455,42 @@ typedef struct {
 extern ItemObjRef D_003967EC[];
 extern u8 gWeapons[][0x44];
 extern f32 D_00239E94;
+extern f32 D_00239DD8;   /* File 2's copy of D_00239E94 */
 extern f32 D_00239CDC;
 
+#ifdef VERSION_F2   /* File 2 also returns the item */
+#define MUZZLE_RESULT u8 *
+#else
+#define MUZZLE_RESULT void
+#endif
+
 /* Places an effect at its weapon's muzzle: the offset and matrix follow the weapon the holder has in hand.
-   File 1 only. */
-void Effect_PlaceAtWeaponMuzzle(Obj250L *p) {
+   Both games; File 2 gives up with no item in hand and returns the item. */
+MUZZLE_RESULT Effect_PlaceAtWeaponMuzzle(Obj250L *p) {
     u8 *holder = p->target;
-    u8 *item = D_003967EC[holder[0xC7C]].obj;
+    u8 *item = D_003967EC[holder[VER(0xC7C, 0xC8C)]].obj;
     Vec3 pos;
     f32 m[16];
 
-    flvecApplyMat33((f32 *)&pos, (f32 *)(gWeapons[*(u16 *)(holder + 0xCA8)] + 0x38), (f32 *)(item + 0x1C0));
+#ifdef VERSION_F2
+    if (item == NULL) {   /* File 2 gives up when the holder has no item in hand */
+        goto done;
+    }
+#endif
+    flvecApplyMat33((f32 *)&pos, (f32 *)(gWeapons[*(u16 *)(holder + VER(0xCA8, 0xCB8))] + 0x38), (f32 *)(item + 0x1C0));
     pos.x += *(f32 *)(item + 0x200);
     pos.y += *(f32 *)(item + 0x204);
     pos.z += *(f32 *)(item + 0x208);
     flmatInit(m);
-    flmatRotY33(m, D_00239E94);
+    flmatRotY33(m, VER(D_00239E94, D_00239DD8));
     flmatRotX33(m, D_00239CDC);
     flmatMul33_2(m, (f32 *)(item + 0x1C0));
     flmatCopy((f32 *)&p->mtxCopy, m);
     *(Vec3 *)p->ofs = pos;
+#ifdef VERSION_F2
+done:
+    return item;
+#endif
 }
 #include "item.h"
 #include "model.h"
@@ -479,6 +514,7 @@ typedef struct {
    longer in step 2/2 (latched in the byte at 0x1E0). A follower (unk5 1) only lives out timer1. Each frame the parts'
    poses are sampled and timer2 goes up by 2.
    File 1 only. */
+#ifdef VERSION_F1
 /* match: the declaration order (holder, parts, index) gives the original's registers. */
 void Effect_RunOwnedBurst(Obj250L *p) {
     u8 *t = p->target;
@@ -546,8 +582,10 @@ void Effect_RunOwnedBurst(Obj250L *p) {
     }
 end:;
 }
+#endif
 
 
+#ifdef VERSION_F1
 /* Creates an effect owned by a character, picked from a table by its mode and variant, at an offset and optional
    matrix.
    File 1 only. */
@@ -587,6 +625,7 @@ void Effect_CreateOwnedByMode(void *owner, f32 *m, f32 *ofs, s32 mode, u32 sel) 
         Effect_InitParts(p, first, second, gEffectMasks[id]);
     }
 }
+#endif
 
 /* One child task of the curve controller: the model slot it drives (0x06), its stage (0x08) and its delay (0x12). */
 typedef struct {
@@ -632,6 +671,7 @@ void PlayerFlag_Put(s32 id, s32 on, u8 player);
 void set_indexed_upper_scene_render_mask_bit_candidate(s32 index);
 void clear_indexed_upper_scene_render_mask_bit_candidate(s32 index);
 
+#ifdef VERSION_F1
 /* A job that slides two room models (door slots) in two moves each: it starts one child task per model, waits for
    each move to end (with a render-mask bit set between the moves), waits a while (shorter with the half-rate
    option), then ends. It holds a player flag while it runs and stops everything when its cancel event flag is set.
@@ -717,6 +757,7 @@ void Job_SlideTwoDoorSlots(CurveCtl *c) {
         Job_Clear(c);
     }
 }
+#endif
 
 typedef struct {
     u16 room;           /* 0x00 */
@@ -763,6 +804,7 @@ void set_actor_xyz_and_clear_delta(void *ch, f32 *pos);
 /* Runs a room's transfer spot: records the return pose, then moves the player once they stand in the zone.
    File 1 only. */
 void Job_ReturnPlayerFromZone(ProxyTick *w);
+#ifdef VERSION_F1
 /* A job for six rooms: it takes the room's kind-1 zone, remembers the zone's facing, position and scale as the
    character's return spot (reaction 29); once the character is inside the zone it puts it at the spot it finds and
    ends (reaction 39).
@@ -806,12 +848,14 @@ void Job_ReturnPlayerFromZone(ProxyTick *w) {
         break;
     }
 }
+#endif
 
 extern Vec3 D_006D7D98;
 extern f32 D_00239CCC;
 void func_00340310(s32 x, s32 y, s32 z, f32 *m);
 void Effect_UpdateThenFadeOut(Obj250L *e);
 Obj250L *Effect_SpawnStandard();
+#ifdef VERSION_F1
 /* Makes three effects at a spot: ids 60 and 61 at the spot turned by a yaw, and id 62 on the floor under a turned
    offset (it fades out); plays a sound when one is given.
    File 1 only. */
@@ -840,6 +884,7 @@ void Effect_SpawnThreeAtSpot(Vec3 *pos, s32 yaw, s32 arg) {
     if (arg != -1)
         request_bank2_sound_remapped((Vec3 *)pos, arg);
 }
+#endif
 
 typedef struct {
     u8 pad0[0x1E2];
@@ -850,6 +895,7 @@ typedef struct {
     s8 flagD33;         /* 0xD33 */
 } BurstOwner;
 
+#ifdef VERSION_F1
 /* Runs an effect's bursts of particles on its owner: one every 15 to 30 frames, and six or ten every frame, as the
    owner's flags ask; ends the effect when the owner is gone or in another room.
    File 1 only. */
@@ -893,3 +939,4 @@ void Effect_RunOwnerParticleBursts(Obj250L *p) {
         }
     }
 }
+#endif

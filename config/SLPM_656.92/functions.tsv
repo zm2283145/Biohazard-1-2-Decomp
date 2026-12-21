@@ -47,7 +47,7 @@ game	00544990	257	func_00544990	left	5AEB20 54BAB0 5F2BE0 5F2B60 626F40
 game	00544DA0	57	tick_surface_mark	C	626970
 game	00544E90	116	func_00544E90	left	626F40 6279E0 564530 627020 626970
 game	00545060	168	func_00545060	left	627920 626970 545300 544E90 6272B0
-game	00545300	66	func_00545300	left	
+game	00545300	66	Effect_PlaceAtWeaponMuzzle	C	
 game	00545410	35	func_00545410	C	6B23C0 6B2460
 game	005454A0	35	func_005454A0	C	6B23C0 6B2460
 game	00545530	19	dispatch_actor_category_cleanup_candidate	C	56A7F0 57D760
@@ -638,7 +638,7 @@ game	0057D080	122	func_0057D080	left
 game	0057D270	100	func_0057D270	left	
 game	0057D400	11	read_category_resource_float_at_bba_index	C	
 game	0057D430	42	Enemy_HideByType	C	
-game	0057D4E0	96	func_0057D4E0	left	57D430
+game	0057D4E0	96	EnemySet_ApplyToEnemy	C	57D430
 game	0057D660	34	set_first_matching_record2e	C	6602B0
 game	0057D6F0	27	func_0057D6F0	C	
 game	0057D760	18	Enemy_RunMotionEvents	C	
@@ -1282,7 +1282,7 @@ game	005BA430	72	Crow_ProbeForward	C	549660
 game	005BA550	42	Crow_CheckSavedPose	C	
 game	005BA600	7	Crow_EnterStepD	C	
 game	005BA620	83	func_005BA620	left	57E4C0 57E520 5BC990 5BC7B0 57B350 5BCAF0
-game	005BA770	141	func_005BA770	left	57D400 5BC7B0 5BCC90
+game	005BA770	141	TentacleTip_Init	C	57D400 5BC7B0 5BCC90
 game	005BA9B0	42	Enemy_StepWithInterest4	C	6129C0 5BCCF0 57D400
 game	005BAA60	50	variant_f_motion0_boundary_count	C	5BCC30 55EFB0 55EB00 5BC460 5BCCF0 5BC4E0
 game	005BAB30	50	variant_f_motion1_countdown	C	5BCC30 55EFB0 5BC460 5BCCF0 5BC4E0 55EB00
@@ -3759,7 +3759,7 @@ game	00692C70	31	zero_scene_auxiliary_sixteen_record_pool	C
 game	00692CF0	37	Speech_Alloc	C	
 game	00692D90	62	func_00692D90	C	
 game	00692E90	280	func_00692E90	left	639AF0 692990 692CF0 6957F0 692D90
-game	006932F0	58	func_006932F0	left	6BBD10 6BBCB0
+game	006932F0	58	Talk_CheckInput	C	6BBD10 6BBCB0
 game	006933E0	203	Talk_Update	left	6932F0 6BBC50 63BCD0 6946F0 6937A0 693B50 694BA0 693710
 game	00693710	35	Talk_CountSaid	C	
 game	006937A0	234	func_006937A0	left	6BBC50 6BBD10 6BBCB0 693EF0 694530 694900 6941B0 692990 694970 693D40
@@ -4256,7 +4256,7 @@ game	006BCD40	76	func_006BCD40	left	6BABD0 6BC7B0
 game	006BCE70	34	remember_far_player_position	C	
 game	006BCF00	49	func_006BCF00	left	
 game	006BCFD0	77	load_storage_cells	C	6BD890 588CC0
-game	006BD110	64	func_006BD110	left	5CA990 5CAA50
+game	006BD110	64	refresh_player_ui_status_bytes	C	5CA990 5CAA50
 game	006BD210	87	rebuild_menu_player_list	left	6BD110
 game	006BD370	19	reset_selected_player_if_unlisted	C	
 game	006BD3C0	305	func_006AD960	left	6BABD0 6BD890 588CC0 6BCFD0
@@ -5107,7 +5107,7 @@ game	0070A270	20	Enemy_HideAtStart	C	55E740
 game	0070A2C0	449	func_0070A2C0	left	70AC80 55E740 55EFB0 5B36D0 5ABDA0 5F2B60 55EB00
 game	0070A9D0	104	func_0070A9D0	left	55E740 57D400
 game	0070AB70	2	Enemy_Hide	C	
-game	0070AB80	64	func_0070AB80	left	
+game	0070AB80	64	apply_variant_e_deltas	C	
 game	0070AC80	48	func_0070AC80	left	
 game	0070AD40	35	run_underbelly_enemy_set_operation	C	6B23C0 6B2460
 game	0070ADD0	35	run_desperate_times_enemy_set_operation	C	6B23C0 6B2460
@@ -5235,7 +5235,7 @@ game	00714DE0	117	func_00714DE0	left	545910 550790 58E1A0
 game	00714FC0	30	func_00714FC0	C	545910 550790 58E1A0
 game	00715040	292	func_00715040	left	6BBC50 5C5E00
 game	007154D0	161	ModelSlot_TurnXByCurve	C	5A8E50 5A8ED0 545800
-game	00715760	150	func_00715760	left	5A8E50 543620 5A8ED0 545800
+game	00715760	150	animate_y_translation_child_and_set_selector_scenario_flag_candidate	C	5A8E50 543620 5A8ED0 545800
 game	007159C0	84	func_007159C0	left	550790 5A8E50
 main	00100000	2	f2_func_00100000	left	
 main	00100008	73	_start	assembly	
