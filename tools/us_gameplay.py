@@ -797,14 +797,14 @@ def pointer_windows(game, jp_image, us_image, uses, symbols):
                 break
 
 
-def bss_brackets(game, jp_main, us_main, uses, symbols, span=0x100):
+def bss_brackets(game, jp_main, us_main, uses, symbols, span=0x100, confirmed=None):
     """Locate a lone reference into the main executable's uninitialized data by its neighbours.
 
     jp_main and us_main are (text address, text, data). The label must lie between two
     labels that at least two callers each confirm, at most span bytes apart in Japan, and
     all three must have moved by the same distance. Equal distances leave no room for a
-    variable added or removed between the two confirmed labels. Only addresses come from
-    this.
+    variable added or removed between the two confirmed labels. confirmed, {name: address},
+    adds labels that another module's relink confirmed. Only addresses come from this.
     """
     def source(name):
         if name in symbols:
@@ -829,6 +829,10 @@ def bss_brackets(game, jp_main, us_main, uses, symbols, span=0x100):
             anchors.append((s, target))
         else:
             lone.append((name, s, target))
+    for name, target in (confirmed or {}).items():
+        s = source(name)
+        if s is not None and bss(s, jp_main) and bss(target, us_main):
+            anchors.append((s, target))
     anchors.sort()
     for name, s, target in lone:
         delta = target - s

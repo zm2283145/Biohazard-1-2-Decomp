@@ -405,7 +405,8 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
     starts, _ = entry_points(retail[module][0], retail[module][1])
     yield from fingerprints(game, {n: jp[n] for n in names}, {n: retail[n] for n in names},
                             uses, symbols, rows, starts)
-    yield from bss_brackets(game, jp["main"], retail["main"], uses, symbols)
+    yield from bss_brackets(game, jp["main"], retail["main"], uses, symbols,
+                            confirmed={n: a for n, (a, owner) in (main_confirmed or {}).items() if owner != module})
     yield from data_brackets(game, {n: jp[n] for n in names}, {n: retail[n] for n in names}, uses, symbols)
     jbase, jtext, jdata = jp[module]
     ubase, utext, udata = retail[module]
