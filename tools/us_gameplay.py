@@ -844,6 +844,15 @@ def bss_brackets(game, jp_main, us_main, uses, symbols, span=0x100, confirmed=No
             yield name, target
 
 
+def linked_labels(elf, module):
+    """{name: address} of the labels in a Japanese link map (build/<ELF>/<module>/link.map)."""
+    path = ROOT / "build" / elf / module / "link.map"
+    if not path.exists():
+        return {}
+    return {m.group(2): int(m.group(1), 16)
+            for m in re.finditer(r"^\s+0x([0-9a-f]{8,16})\s+([A-Za-z_]\w*)\s*$", path.read_text(), re.M)}
+
+
 def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None, resident=None):
     """Find independent addresses for unlinked calls and tables. No donor bytes enter the link.
 
@@ -887,7 +896,9 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None,
             yield name, target
 
     data = overlay[64 + size:]
-    symbols = build.symbol_lists(game + ".game")
+    # Labels the C defines are missing from the symbol lists. The Japanese link map gives
+    # their Japanese addresses.
+    symbols = {**linked_labels(elf, "game"), **build.symbol_lists(game + ".game")}
     yield from field_addresses(game, uses, symbols)
     cfg = yaml.safe_load((ROOT / "config" / elf / "game.yaml").read_text())
     gp = cfg["options"].get("gp_value")
