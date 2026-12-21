@@ -374,18 +374,19 @@ def placements(functions, base, text, data=b""):
 
 def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
     """Confirm lone references from content unique on both discs (us_gameplay.fingerprints).
-    Addresses that the main executable's own relink confirmed also confirm an overlay's
-    references into main."""
-    from us_gameplay import bss_brackets, data_brackets, fingerprints, switch_tables
+    Addresses that an earlier relink of a resident module (main, submain, single) confirmed
+    in its own text or data also confirm a later module's references there."""
+    from us_gameplay import bss_brackets, data_brackets, fingerprints, pointer_windows, switch_tables
 
     if main_confirmed:
-        main_base, main_text, main_data = retail["main"]
         for name, seen in list(uses.items()):
             if len(seen) == 1:
                 (address, _), = seen.items()
-                if (main_confirmed.get(name) == address
-                        and main_base <= address < main_base + len(main_text) + len(main_data)):
-                    yield name, address
+                owner = main_confirmed.get(name)
+                if owner and owner[0] == address and owner[1] != module:
+                    base, text, data = retail[owner[1]]
+                    if base <= address < base + len(text) + len(data):
+                        yield name, address
 
     names = (module, "main") if module != "main" else ("main",)
     if any(n not in jp or n not in retail for n in names):
@@ -410,6 +411,12 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
     ubase, utext, udata = retail[module]
     module_rows = {r["name"]: r for r in donors.get(module, ())}
     yield from switch_tables(game, uses, module_rows, jtext + jdata, jbase, jbase + len(jtext), utext + udata, ubase, symbols)
+    for n in names:
+        jbase, jtext, jdata = jp[n]
+        ubase, utext, udata = retail[n]
+        named = symbols if n == module else {**build.symbol_lists(f"{game}.{n}"), **symbols}
+        yield from pointer_windows(game, (jbase, jtext + jdata, jbase + len(jtext)),
+                                   (ubase, utext + udata, ubase + len(utext)), uses, named)
 
 
 def exclude_overlapping_tables(selected):
@@ -456,6 +463,9 @@ def relink(directory, functions, base, text, data=b"", evidence=None, confirmed=
     return result
 
 
+RESIDENT = ("main", "submain", "single")
+
+
 def main(versions):
     progress = ROOT / "config/progress"
     manifest = json.loads((progress / "manifest.json").read_text())
@@ -485,16 +495,20 @@ def main(versions):
             directory = OUT / version
             (directory / "objects.json").unlink(missing_ok=True)
             modules = {}
-            # Relink main first. Its confirmed addresses support the overlays' calls into it.
+            # Relink the resident modules first. The addresses each confirms in its own text and
+            # data support the later modules' references there.
             main_confirmed = {}
-            for name, (base, text, data) in sorted(retail.items(), key=lambda item: item[0] != "main"):
+            for name, (base, text, data) in sorted(retail.items(), key=lambda item: RESIDENT.index(item[0])
+                                                   if item[0] in RESIDENT else len(RESIDENT)):
                 if name not in functions:
                     continue
-                evidence = partial(disc_evidence, game, name, jp, retail, donors,
-                                   main_confirmed=main_confirmed if name != "main" else None)
+                evidence = partial(disc_evidence, game, name, jp, retail, donors, main_confirmed=main_confirmed)
                 candidates = choose_layouts(functions[name], regional[spec["region"]][name], base, text, data)
+                found = {}
                 group = relink(directory / name, candidates, base, text, data, evidence,
-                               main_confirmed if name == "main" else None)
+                               found if name in RESIDENT else None)
+                for symbol, address in found.items():
+                    main_confirmed.setdefault(symbol, (address, name))
                 if group:
                     modules[name] = group
             modules = {name: modules[name] for name in retail if name in modules}

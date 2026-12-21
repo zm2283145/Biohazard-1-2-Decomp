@@ -150,7 +150,8 @@ copy of the symbol (in a renamed copy of its object). Each copy then needs its o
 corroboration.
 `region_objects.py` applies both rules to the main executable and the other overlays,
 comparing each module with its Japanese counterpart and the main executable. It relinks
-main first, and an address confirmed there also confirms an overlay's call into main.
+the resident modules (main, submain, single) first. An address one of them confirms in its
+own code or data also confirms a later module's reference there.
 
 The US and PAL builds load small globals with absolute addresses where Japan uses GP, as
 their gameplay overlays do. `region_objects.py` therefore also rebuilds each Metrowerks
@@ -190,11 +191,12 @@ Japan also pools some gameplay constants in the main executable, where a regiona
 keeps its own copy in the overlay. Such a lone constant is confirmed when its regional
 address holds the same non-zero word as the Japanese original.
 
-Lone data in the gameplay overlay can also be confirmed by the words around it. Every word
+Lone data in the gameplay overlay, the main executable or another overlay can also be
+confirmed by the words around it. Every word
 that points into its own image is masked on both discs, so pointer tables compare equal
 although their targets moved. A window of 2, 4 or 8 words on each side of the label, with
 at least four different words and three that are neither masked nor zero, must occur once
-in the overlay's data on each disc, around the referenced regional address.
+in that module's data on each disc, around the referenced regional address.
 
 The US and PAL builds of File 1 have 0x20 more bytes in each item cell of the in-game menu
 (`include/menu_ver.h`), so the menu state past its 81 cells is 0xA20 bytes further on. The
