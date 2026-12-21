@@ -992,7 +992,24 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None,
 
     # A per-file copy of a constant that Japan pools in main (private_constants, or a
     # regional object that keeps it in the overlay) holds the same value as the Japanese
-    # original. Only words that are not zero count.
+    # original. Only words that are not zero count. A word that points into the Japanese
+    # overlay counts when the regional word moved as far as the nearest label at or below
+    # the Japanese target, at most 0x100 below it, that two callers confirm.
+    def jp_address(name):
+        base_name = name.partition("__")[0]
+        if base_name in symbols:
+            return symbols[base_name]
+        if re.fullmatch(r"D_[0-9A-F]{6,8}", base_name):
+            return int(base_name[2:], 16)
+        return None
+
+    anchors = {}
+    for name, seen in uses.items():
+        if len(seen) == 1:
+            (target, sources), = seen.items()
+            if len(sources) >= 2 and (j := jp_address(name)) is not None:
+                anchors[j] = target
+    below = sorted(anchors)
     for name, seen in uses.items():
         base_name, sep, _ = name.partition("__")
         if len(seen) != 1:
@@ -1005,9 +1022,19 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None,
         else:
             continue
         u = target - load
-        if len(value) == 4 and value != bytes(4) and 64 + size <= u <= len(overlay) - 4 \
-                and overlay[u:u + 4] == value:
+        if len(value) != 4 or value == bytes(4) or not 64 + size <= u <= len(overlay) - 4:
+            continue
+        if overlay[u:u + 4] == value:
             yield name, target
+            continue
+        pointer = int.from_bytes(value, "little")
+        if not jload + 64 <= pointer < jload + len(jp) or target % 4:
+            continue
+        i = bisect_right(below, pointer)
+        if i and pointer - below[i - 1] <= 0x100:
+            j0 = below[i - 1]
+            if int.from_bytes(overlay[u:u + 4], "little") - pointer == anchors[j0] - j0:
+                yield name, target
 
     if game == "f1":
         yield from leechman_offsets(jp, jload, jsize, unique)

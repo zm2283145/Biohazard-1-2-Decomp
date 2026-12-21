@@ -193,7 +193,10 @@ gameplay tables in the main executable's data. Such a table is read from there.
 
 Japan also pools some gameplay constants in the main executable, where a regional object
 keeps its own copy in the overlay. Such a lone constant is confirmed when its regional
-address holds the same non-zero word as the Japanese original.
+address holds the same non-zero word as the Japanese original. When the Japanese word
+points into the gameplay overlay, the regional word must instead have moved as far as the
+nearest label two callers confirm. That label may sit at the Japanese target or at most
+0x100 bytes below it.
 
 Lone data in the gameplay overlay, the main executable or another overlay can also be
 confirmed by the words around it. Every word
