@@ -974,6 +974,95 @@ s32 Coll_IsLineBlocked(const f32 *from, const f32 *to, s32 kind, s32 skip) {
     return 0;
 }
 
+void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+
+/* Which side of zone's box (its corners' x and z extent) a character at pos facing yaw reaches first: 2 or 8 for the
+   high or low x side, 1 or 4 for the high or low z side. out gets pos with that side's coordinate moved 50 inside it.
+   A side the facing does not reach counts as 1000 away.
+   Both games. */
+u8 choose_forward_xz_rectangle_exit_side_and_inset_target_candidate(f32 *pos, s32 yaw, Zone *zone, f32 *out) {
+    f32 minX;
+    f32 maxX;
+    f32 minZ;
+    f32 maxZ;
+    f32 v;
+    f32 m[16];
+    f32 dir[3];
+    f32 ahead[3];
+    u8 sideX;
+    u8 sideZ;
+    f32 x;
+    f32 z;
+    f32 dx;
+    f32 dz;
+    f32 tx;
+    f32 tz;
+    f32 ax;
+    f32 az;
+    s32 i;
+
+    *(Vec3 *)out = *(Vec3 *)pos;
+    minX = maxX = zone->corner[0][0];
+    minZ = maxZ = zone->corner[0][1];
+    for (i = 1; i < 4; i++) {
+        if (minX > zone->corner[i][0]) {
+            minX = zone->corner[i][0];
+        }
+        if (maxX < zone->corner[i][0]) {
+            maxX = zone->corner[i][0];
+        }
+        if (minZ > zone->corner[i][1]) {
+            minZ = zone->corner[i][1];
+        }
+        if (maxZ < zone->corner[i][1]) {
+            maxZ = zone->corner[i][1];
+        }
+    }
+    ahead[0] = 0.0f;
+    ahead[1] = 0.0f;
+    ahead[2] = 1.0f;
+    func_00340310(0, yaw, 0, (Mat44 *)m);
+    flvecApplyMat33(dir, ahead, m);
+    dx = 0.0f;
+    dz = 0.0f;
+    ax = dir[0];
+    if (ax > 0.0f) {
+        sideX = 2;
+        dx = maxX - pos[0];
+        x = maxX - 50.0f;
+    }
+    if (ax < 0.0f) {
+        sideX = 8;
+        dx = minX - pos[0];
+        x = 50.0f + minX;
+    }
+    az = dir[2];
+    if (az > 0.0f) {
+        sideZ = 1;
+        dz = maxZ - pos[2];
+        z = maxZ - 50.0f;
+    }
+    if (az < 0.0f) {
+        sideZ = 4;
+        dz = minZ - pos[2];
+        z = 50.0f + minZ;
+    }
+    tx = 1000.0f;
+    tz = tx;
+    if (az) {
+        tz = dz / az;
+    }
+    if (ax) {
+        tx = dx / ax;
+    }
+    if (tz > tx) {
+        out[0] = x;
+        return sideX;
+    }
+    out[2] = z;
+    return sideZ;
+}
+
 /* Returns the entry of the room data's second table for a room model (below 32); 0 for a higher number.
    Both games. */
 u8 resolve_resource_byte_id_table32(u8 model) {

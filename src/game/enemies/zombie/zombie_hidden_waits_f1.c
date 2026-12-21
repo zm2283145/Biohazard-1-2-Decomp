@@ -563,6 +563,97 @@ void Zombie_HideThenChooseStep(Thing *t) {
     }
 }
 
+extern s16 D_006E5650[];
+
+/* The slope step at 0xD7C, which thing.h has as bytes. */
+typedef struct {
+    u8 pad0[0xD7C];
+    u8 slopeStep;       /* 0xD7C: 0 flat, 1 uphill, 2 downhill */
+} HiddenInclineView;
+
+/* Waits 300 frames, then hides, sends its door (mode 2, the set's door less 0x10) and moves to its standing place and
+   heading; shows itself there and walks (flat, uphill or downhill by the slope under it) for the set's D_006E5650
+   wait, then ends the action.
+   File 1 only. */
+void Zombie_HideThenReturnToStandSpot(Thing *t) {
+    HiddenInclineView *z = (HiddenInclineView *)t;
+
+    t->moveFlags = 0xF;
+    t->noHitTimer = 0xFF;
+    switch (t->act[2]) {
+    case 0:
+        if (++t->timer1 >= 300) {
+            t->act[2]++;
+            t->visible = 0;
+            dispatch_interaction_update_mode_zero_through_five_adapter_candidate(2, (u8)(D_0071A054[t->set].v - 0x10), (DrawObjFull *)t);
+            t->rot[1] = t->standHeading;
+            *(Vec3 *)t->pos = *(Vec3 *)t->standPos;
+        }
+        break;
+    case 1:
+        t->act[2]++;
+        t->visible = 1;
+        t->noHitTimer = 0xFF;
+        if (t->unkD45 == 1) {
+            z->slopeStep = 1;
+            Zombie_SetMotionBlend(t, 0xC, 0);
+        } else if (t->unkD45 == -1) {
+            z->slopeStep = 2;
+            Zombie_SetMotionBlend(t, 0xE, 0);
+        } else {
+            z->slopeStep = 0;
+            Zombie_SetMotionBlend(t, 8, 0);
+        }
+        activate_actor_animation_track_banks((DrawObjFull *)t);
+        t->timer1 = D_006E5650[D_0071A06E[t->set].v];
+        break;
+    case 2:
+        t->moveFlags = 0xC;
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->timer1 <= 0) {
+            t->noHitTimer = 0;
+            Enemy_SaveStateAndEndAction(t);
+            break;
+        }
+        switch (z->slopeStep) {
+        case 0:
+            if (t->unkD45 == 1) {
+                z->slopeStep = 1;
+                Zombie_SetMotionBlend(t, 0xC, 0);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            } else if (t->unkD45 == -1) {
+                z->slopeStep = 2;
+                Zombie_SetMotionBlend(t, 0xE, 0);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            }
+            break;
+        case 1:
+            if (t->unkD45 == 0) {
+                z->slopeStep = 0;
+                Zombie_SetMotionBlend(t, 8, 0);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            } else if (t->unkD45 == -1) {
+                z->slopeStep = 2;
+                Zombie_SetMotionBlend(t, 0xE, 0);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            }
+            break;
+        case 2:
+            if (t->unkD45 == 0) {
+                z->slopeStep = 0;
+                Zombie_SetMotionBlend(t, 8, 0);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            } else if (t->unkD45 == 1) {
+                z->slopeStep = 1;
+                Zombie_SetMotionBlend(t, 0xC, 0);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            }
+            break;
+        }
+        break;
+    }
+}
+
 /* Action 5, hidden wait: stays hidden until its enemy set is ready and the set's seconds pass, then plays its
    walking motion four cycles and goes to action 4, step 0xC.
    File 1 only. */

@@ -194,6 +194,84 @@ void Char_StepGetUp(DrawObjFull *o) {
     }
 }
 
+#ifdef VERSION_F1
+extern u8 D_0023A888[8];
+extern f32 D_00239CD0;
+f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
+void spawn_effect41_at_actor_node_xz_and_actor_height_candidate(DrawObjFull *o);
+
+/* Jumps up (8 a frame, falling by 3 a frame each frame; both halved at the full frame rate), drops to 40 above the
+   floor, plays the landing motion 0x1042 with its dust effect and knocks the character down.
+   File 1 only. */
+void Char_StepFallAndKnockDown(DrawObjFull *o) {
+    f32 jump;
+    f32 gravity;
+    f32 h;
+    u8 kind;
+
+    jump = -8.0f / (f32)(gOptions.halfRate ? 1 : 2);
+    gravity = 3.0f / (f32)(gOptions.halfRate ? 1 : 2);
+    o->moveFlags |= 0x17;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->motionKind = 0x1A;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->motionSpeed = 1.0f;
+        o->act[2]++;
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+    case 1:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 10.0f, D_0023A888);
+        activate_actor_animation_track_banks(o);
+        o->vel[1] = jump;
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
+            o->act[2]++;
+        }
+        if (!(o->unk1E4 < 32.0f)) {
+            o->act[2]++;
+        }
+        break;
+    case 3:
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
+        h = Coll_GetFloorHeight(o->pos, &kind, 0xFF) - D_00239CD0;
+        o->vel[1] -= gravity;
+        o->pos[1] += o->vel[1];
+        if (o->pos[1] + o->vel[1] < 40.0f + h) {
+            o->act[2]++;
+            o->pos[1] = 40.0f + h;
+        }
+        break;
+    case 4:
+        o->act[2]++;
+        Char_StartMotion(o, 0x1042, 2.0f, 0.0f);
+        spawn_effect41_at_actor_node_xz_and_actor_height_candidate(o);
+        o->moveFlags &= ~2;
+        break;
+    case 5:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f)) {
+            o->act[2] = 0xFF;
+        }
+        o->moveFlags &= ~2;
+        break;
+    case 6:
+    case 0xFF:
+        Char_KnockDown(o);
+        o->moveFlags &= ~2;
+        break;
+    }
+}
+#endif
+
 /* Walks to the door spot, plays the door motion and applies the knock and damage on its hit frame.
    File 1 only. */
 void Char_StepDoorHit(DrawObjFull *o) {

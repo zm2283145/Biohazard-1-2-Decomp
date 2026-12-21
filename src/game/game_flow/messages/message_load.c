@@ -26,7 +26,7 @@ void load_demo_motions(s32 room, s32 a, s32 b, s32 who);
 void load_cutscene_texture_list_key_3000(u8 i, u16 id);
 void load_slot_small_model(void *t, u8 i, u16 id);
 void load_demo_bg_motion(s32 room, s32 a, s32 b, s32 who);
-void func_0064A6F0(s32 id, s32 a, s32 x, s32 y);
+void Char_LoadFaceMotion(s32 id, s32 a, s32 x, s32 y);
 void load_effect_texture_list_2(void);
 void load_file_list_screen_model(void);
 void initialize_sixteen_category_ten_model_work_records_when_session_gate_enabled(DrawObjFull *o);
@@ -87,7 +87,7 @@ s32 Msg_LoadResources(void) {
     load_demo_bg_motion(gOptions.scenario, gMsgWork.a, gMsgWork.b, gMsgWork.who);
     for (j = 0; j < 16; j++) {
         for (i = 0; i < gMsgWork.sets[j].n; i++) {
-            func_0064A6F0(gMsgWork.sets[j].id, gMsgWork.a, gMsgWork.sets[j].a[i][0], gMsgWork.sets[j].b[i][0]);
+            Char_LoadFaceMotion(gMsgWork.sets[j].id, gMsgWork.a, gMsgWork.sets[j].a[i][0], gMsgWork.sets[j].b[i][0]);
         }
     }
     load_effect_texture_list_2();

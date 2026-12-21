@@ -79,7 +79,7 @@ ZombieStep D_006E4B60[55] = {
     /* 13 */ Zombie_WaitForSetThenReach,
     /* 14 */ Zombie_HideThenChooseStep,
     /* 15 */ replay_roster_interaction_class_into_motion_wait_or_three_clip_chain,
-    /* 16 */ delay_hidden_interaction_restore_then_replay_directional_walk_until_duration_expiry,
+    /* 16 */ Zombie_HideThenReturnToStandSpot,
     /* 17 */ Zombie_HideInPlace,
     /* 18 */ Zombie_HideThenWalkIn,
     /* 19 */ Zombie_HideThenShowAndChoose,

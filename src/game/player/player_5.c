@@ -563,6 +563,88 @@ void actor_action_one_states21_22_motion(DrawObjFull *o) {
     }
 }
 
+#ifdef VERSION_F1
+void clear_actor_action_latches_and_send_compact_sequenced_event_candidate(DrawObjFull *o, u8 kind, u8 item);
+void remove_item_object_for_actor(DrawObjFull *o, s32, u8 item);
+void *create_callback_task(void *owner, void *fn);
+void start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate(void *t);
+void Eff_StepBonePeriodicD0(void *t);
+
+/* Plays motions 0x2051 and 0x2056; at frame 70 of the second it starts the action nine task and the periodic bone
+   effect, then waits for a pick-up (pickUpAsked 2) to go on to action 0x25. With flag 0x400 the local player drops
+   the item in use and goes to action 0x25 at once.
+   File 1 here (File 2 has its own). */
+void actor_action_one_state24_request_wait_and_motion_candidate(DrawObjFull *o) {
+    u8 cond = o->condition;
+    u8 *t;
+
+    o->moveFlags |= 0xD;
+    o->flags |= 0x100;
+    if ((o->flags & 0x400) && o->kind == gGame.playerNo) {
+        clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 1, o->useItem);
+        remove_item_object_for_actor(o, 0, o->useItem);
+        o->unkC64 = 0;
+        o->act[0] = 1;
+        o->act[1] = 0x25;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        serialize_actor_state_message_candidate(o, 1);
+        return;
+    }
+    switch ((u8)Char_TakeMotionChange(o)) {
+    case 1:
+        o->act[2] = 0;
+        break;
+    case 2:
+        RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
+        return;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+    case 1:
+        o->act[2]++;
+        o->motionKind = 0x15;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+    case 2:
+        o->act[2]++;
+        o->motionSpeed = 1.0f;
+        o->condition = 0;
+        Char_StartMotion(o, 0x2051, 0.0f, 10.0f);
+        o->condition = cond;
+        Char_StartMotion(o, 0x2056, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 3:
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
+        if (!(o->motionTracks[1].frame < 70.0f)) {
+            o->act[2] = 10;
+            t = create_callback_task(o, start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate);
+            if (t != NULL) {
+                t[0x80] = 0;
+            }
+            create_callback_task(o, Eff_StepBonePeriodicD0);
+        }
+        break;
+    case 10:
+    case 0x14:
+        if (o->kind == gGame.playerNo && o->pickUpAsked == 2) {
+            o->pickUpAsked = 0;
+            o->act[0] = 1;
+            o->act[1] = 0x25;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            serialize_actor_state_message_candidate(o, 1);
+        }
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
+        break;
+    }
+}
+#endif
+
 /* Plays motion 0x2057, then at the end of its animation plays motion 0x2051 and returns the actor to action 1.
    Both games. */
 void actor_action_one_state25_completion(DrawObjFull *o) {

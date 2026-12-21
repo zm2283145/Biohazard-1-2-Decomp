@@ -44,6 +44,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
+| `GiantSpider_Init` | Action 0: sets the spider up on the floor, a wall or the ceiling, down for good if its set is dead, then starts its resting motion |
 | `GiantSpider_Move` | Action 1, moving about: updates how interested the spider is in each player, looks for a target in steps 3 to 6, and runs the step it is in |
 | `GiantSpider_WalkAboutStep` | Action 1, step 1: walks about, steering clear of walls, until its wait is over (then it picks a new step), it sees a target, or a wall close by makes it turn ... |
 | `GiantSpider_Hurt` | Action 3, being hurt: sets bit 0x10 of its enemy set's dead byte (meaning not known) and runs the hurt step it is in |

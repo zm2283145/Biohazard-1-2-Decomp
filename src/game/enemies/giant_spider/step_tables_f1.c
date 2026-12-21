@@ -4,7 +4,7 @@
 
 /* Actions. */
 EnemyStep D_006FD0C0[5] = {
-    initialize_actor_6cf0c0_alignment_material_and_status_candidate,
+    GiantSpider_Init,
     GiantSpider_Move,
     GiantSpider_Attack,
     GiantSpider_Hurt,

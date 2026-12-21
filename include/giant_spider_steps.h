@@ -38,7 +38,7 @@ void GiantSpider_DieOtherSideStep(Thing *t);
 #ifdef VERSION_F1
 
 /* Actions. */
-void initialize_actor_6cf0c0_alignment_material_and_status_candidate(Thing *t);
+void GiantSpider_Init(Thing *t);
 #else
 
 /* Actions. */

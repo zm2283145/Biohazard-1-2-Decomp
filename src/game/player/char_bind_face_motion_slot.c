@@ -165,6 +165,78 @@ void Eff_StepFollowCurveSeven(Obj250L *p, void *clocksIn) {
     }
 }
 
+#ifdef VERSION_F1
+extern char D_0070F570[];
+extern u8 *D_00306604[];
+extern char D_0070B910[];
+extern char D_0070B930[];
+extern char D_0070B950[];
+extern char D_0070B970[];
+s32 sprintf(char *s, const char *fmt, ...);
+void cScriptBase_sm_printf(const char *fmt, ...);
+
+/* Loads the face motion of a message scene's character: its face matrix file (hpNN.mat by character for a player,
+   hnNN.mat by its model for anyone else) into the next 0xC00-byte bank when no loaded one has this owner and kind
+   (the test sets the flag when any entry differs), then the lip file of this scenario, room, cut and face into the
+   next of the 32 motion banks, the next bank starting where this one ends. Only for characters with byte 0x54D set.
+   File 1 only. */
+void Char_LoadFaceMotion(DrawObjFull *o, u16 room, u16 cut, u16 kind) {
+    s32 face;
+    u8 add = 0;
+    s32 i;
+    s32 size;
+    s32 p;
+
+    if (D_0023BF1C != 0) {
+        for (i = 0; i < D_0023BF1C; i++) {
+            if (D_0070F770[i].owner != o) {
+                add = 1;
+            } else if (kind != D_0070F770[i].kind) {
+                add = 1;
+            }
+        }
+    } else {
+        add = 1;
+    }
+    switch (FIELD(o, u8, 2)) {
+    case 0:
+        if (FIELD(o, u8, 0x54D) != 1) {
+            return;
+        }
+        face = FIELD(o, u8, 0xB98) + 1;
+        sprintf(D_0070F570, D_0070B910, FIELD(o, u8, 0xB98));
+        break;
+    case 1:
+        if (FIELD(o, u8, 0x54D) != 1) {
+            return;
+        }
+        face = 0;
+        sprintf(D_0070F570, D_0070B930, FIELD(o, u16, 0xBB4));
+        break;
+    default:
+        return;
+    }
+    if (add) {
+        gfx_decode_image_dispatch(D_0070F570, (u8 *)(D_0023BF1C * 0xC00 + (s32)D_00306604[0]), 0x20001, 0);
+        D_0070F770[D_0023BF1C].owner = o;
+        D_0070F770[D_0023BF1C].kind = kind;
+        D_0023BF1C++;
+    }
+    if (D_0023BF18 >= 32) {
+        cScriptBase_sm_printf(D_0070B950);
+    }
+    sprintf(D_0070F570, D_0070B970, gOptionsScenario[0], room, cut, face);
+    size = gfx_decode_image_dispatch(D_0070F570, D_0070F670[D_0023BF18].offsets, 0x20001, 0);
+    D_0070F670[D_0023BF18].group = room;
+    D_0070F670[D_0023BF18].id = cut;
+    p = (s32)D_0070F670[D_0023BF18].offsets + size;
+    D_0023BF18++;
+    if (D_0023BF18 < 32) {
+        D_0070F670[D_0023BF18].offsets = (s32 *)p;
+    }
+}
+#endif
+
 #pragma push
 #pragma optimization_level 4
 /* Both games. */

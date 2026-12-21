@@ -1390,8 +1390,9 @@ play_ba0_ba4_flagged_action30 = 0x0055AD80; // type:func guess
 hold_action30_descriptor7092d8 = 0x0055AEF0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 play_ba0_ba4_flagged_action30_c5 = 0x0055AFF0; // type:func guess
+// src: BEHAVIOUR sinks the model and dies
+Char_StepSinkToDeath = 0x0055B160; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-play_action30_then_accelerate_model_track_offset_and_force_zero_health_terminal_state = 0x0055B160; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 play_paired_related_actor_motion = 0x0055B460; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -2376,8 +2377,9 @@ enter_secondary_three_forced_zero_health = 0x00597310; // type:func guess
 restore_action_one_base_motion_after_actor_status_helper_three_candidate = 0x005973C0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 Char_StepGetUp = 0x00597440; // type:func guess
+// src: BEHAVIOUR jumps, falls and is knocked down
+Char_StepFallAndKnockDown = 0x005976D0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-tick_secondary_three_fall_with_vertical_gravity_and_ground_snap_candidate = 0x005976D0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 tick_secondary_three_motion_30C = 0x00597C60; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -3838,10 +3840,11 @@ play_visual34_descriptor16e = 0x005FB500; // type:func guess
 enter_reciprocal_actor_pair_control_with_alignment_and_dual_motion_candidate = 0x005FB660; // type:func
 // src: COMMUNITY unverified community label (high)
 Char_StepReleasePair = 0x005FC5B0; // type:func guess
+// src: BEHAVIOUR gets up after help from a partner
+Char_StepGetRevived = 0x005FCD50; // type:func
 // src: COMMUNITY unverified community label (high)
 service_partner_statesa3_throughac_with_link_phase_and_recovery_candidate = 0x005FC940; // type:func
 // src: COMMUNITY unverified community label (high)
-restore_pair_partner_class_then_play_descriptorbc_and_return_candidate = 0x005FCD50; // type:func
 // src: COMMUNITY unverified community label (high)
 validate_room_object = 0x005FD010; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -4623,6 +4626,8 @@ select_scripted_blend_duration_factor_one_or_two_from_b40 = 0x0064A3F0; // type:
 initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion = 0x0064A420; // type:func
 // src: BEHAVIOUR claims a free face-motion slot and binds its target and five tracks
 Char_BindFaceMotionSlot = 0x0064A980; // type:func
+// src: BEHAVIOUR loads a message scene character face matrix and lip files
+Char_LoadFaceMotion = 0x0064A6F0; // type:func
 // src: COMMUNITY unverified community label (probable)
 advance_face_motion_weights_and_apply_node_matrices_candidate = 0x0064AAC0; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -5434,10 +5439,11 @@ Zombie_WaitForSetThenWalk = 0x00670B00; // type:func
 Zombie_WaitForSetThenReach = 0x00670C70; // type:func
 // src: BEHAVIOUR same as the idle-start version but starts with motion 1; ends by routing to the kind's control handler
 Zombie_HideThenChooseStep = 0x00670DF0; // type:func guess
+// src: BEHAVIOUR hides, moves to its standing place and walks
+Zombie_HideThenReturnToStandSpot = 0x00671430; // type:func
 // src: COMMUNITY unverified community label (high)
 replay_roster_interaction_class_into_motion_wait_or_three_clip_chain = 0x00670FB0; // type:func
 // src: COMMUNITY unverified community label (high)
-delay_hidden_interaction_restore_then_replay_directional_walk_until_duration_expiry = 0x00671430; // type:func
 // src: BEHAVIOUR hides until the set is ready and the delay passes, plays motion 0xA four cycles, enters (4,0xC)
 Zombie_HideThenWalkIn = 0x00671770; // type:func
 // src: BEHAVIOUR keeps hidden until set ready and delay passes, then shows and routes to the initial authority bank
@@ -6162,8 +6168,9 @@ roll_relocation_timers = 0x0069C3F0; // type:func guess
 dispatch_record_relocation_queries_when_auxiliary_gate_zero_candidate = 0x0069C9C0; // type:func
 // src: COMMUNITY unverified community label (high)
 update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate = 0x0069CA50; // type:func
+// src: BEHAVIOUR sets the giant spider up (action 0)
+GiantSpider_Init = 0x0069CE00; // type:func
 // src: COMMUNITY unverified community label (high)
-initialize_actor_6cf0c0_alignment_material_and_status_candidate = 0x0069CE00; // type:func
 // src: BEHAVIOUR action 1 chooser and dispatcher
 GiantSpider_Move = 0x0069D0F0; // type:func
 // src: BEHAVIOUR plays the idle motion, counts the wait down and reacts to a target

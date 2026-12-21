@@ -21,6 +21,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `enter_secondary_three_forced_zero_health` | Sets up an actor forced to zero health: flags it, drops its held items and moves it to action 4 |
 | `restore_action_one_base_motion_after_actor_status_helper_three_candidate` | Clears the character's status (Char_Recover 3) and puts it back in action 1, step 0 with motion 0x2050 |
 | `Char_StepGetUp` | Plays the get-up motion after a fall, cut short when in danger, and returns to the idle state |
+| `Char_StepFallAndKnockDown` | Jumps up, drops to the floor, plays the landing motion with its dust and knocks the character down |
 | `Char_StepDoorHit` | Walks to the door spot, plays the door motion and applies the knock and damage on its hit frame |
 | `Char_StepSideDrop` | Turns with or against the actor in contact, plays the drop motions for its front or back and ends in substate 0x4A |
 | `Char_StepShoved` | Turns to face the actor in contact, plays the shove reaction for its side, then knocks the character down |

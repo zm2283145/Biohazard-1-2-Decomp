@@ -1,5 +1,5 @@
 {
-  "inputs": "7d676f6a541c249f4456753000a214760fdfa214b03023e446b3fa9c9acedf58",
+  "inputs": "fbe3d2b1a524f042a2c41e0308037e2ffb1015c4ff3313ad3292b28278e311c3",
   "tools": {
     "us_gameplay.py": "40dc89cd3bf4820b4ba81a1225163531d02374269fbc26e8f27b3c6cf41436e4",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "a5f1175d655d7dfb2c91cda045b69225a8cdf8086e66f04556274b8377943964",
-    "objects": "63d978922431cb513be304502d90eb29853421101458a25fbdc8a187e7a850b9",
-    "report": "c1358399e805374d7a9b621a2e54d9e85a339f47fcb06e11c5282fd49cec1803",
+    "audit": "f2c340cf69d3f1eb6c2291e95d6e6588eb55375060a694946dce1f4951cc189a",
+    "objects": "590af77dd4745c8f6ad5edff0a92103fb428a934a97e7e104a5f118c25fd1a50",
+    "report": "bf660994c93e71c3be389c79dd00299faea1fdb5d0562bfa6b54acdc69bee690",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -207,6 +207,11 @@
         "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
         "address": 7596832,
         "size": 48
+      },
+      {
+        "name": "sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate",
+        "address": 7596880,
+        "size": 24
       },
       {
         "name": "move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate",
@@ -664,6 +669,11 @@
         "size": 24
       },
       {
+        "name": "update_options_screen",
+        "address": 7613072,
+        "size": 48
+      },
+      {
         "name": "Npc65_Update",
         "address": 7613280,
         "size": 32
@@ -699,9 +709,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "02284c915ec61b9c154fc4bbdb3f794dbd134b6539d1c1c4e4201024a84888ae",
-    "objects": "c5b267c1697647b2375f31ad0234d2fa9fb267801fbf70e1bab51533bccd8774",
-    "report": "c41f9f9ea8ffcd4bec2449bf2f431bcb11c88dea62c54f933d10d3f4e9c4c7ed",
+    "audit": "67b0813fa75b8afff9789632a325215fd6d6e37a79e4e5aac7dafd6f2125edf3",
+    "objects": "a0a8c4b33aa7020caaf9a0619b8eaefbc8573f583d4618807d94d8d5489ca348",
+    "report": "632515a16c73f1c25918b9626b0c4c14648702503d7214c1de868e6e95e8be6c",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -897,6 +907,11 @@
         "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
         "address": 7597600,
         "size": 48
+      },
+      {
+        "name": "sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate",
+        "address": 7597648,
+        "size": 24
       },
       {
         "name": "move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate",
@@ -1354,6 +1369,11 @@
         "size": 24
       },
       {
+        "name": "update_options_screen",
+        "address": 7613840,
+        "size": 48
+      },
+      {
         "name": "Npc65_Update",
         "address": 7614048,
         "size": 32
@@ -1389,9 +1409,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "90e01a690f37ed3c3e88cf0890bfe454b5f61970dda44b49835abcdac61a5e6e",
-    "objects": "7ea2b77016f409f802e66e9aa25079ffe1f420a6a9f73e6fb8d4f3a1785c352d",
-    "report": "91dfde1719ec2ed956405b3574d41e697769db311c6c964290930e85d615cf94",
+    "audit": "33d9b1090cdf2b51c5560e6439546225afbd97f2fae1059c0103f424f64a4670",
+    "objects": "54c54a1b4644f844e895ba6d1dee846d0bfab52448ab472d785b707bf9ea69a3",
+    "report": "dd1b8052eab971ce8a1210815cf0bf34f43d858cd5ca96ad2a6e061b7376f0e9",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

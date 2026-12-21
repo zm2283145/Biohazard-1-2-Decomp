@@ -1416,6 +1416,85 @@ void Char_StepReleasePair(DrawObjFull *o) {
     }
 }
 
+#ifdef VERSION_F1
+extern u16 D_0038968C[];
+extern u8 D_006DC328[];
+s32 gate_actor_health_adjustment_and_refresh_remote_class_candidate(DrawObjFull *o, u16 dmg, s32 a);
+
+/* Gets up after a partner's help: a dying character (status 8) becomes danger and, at 0 health, gets 10 to 19 back;
+   the local player counts it in D_0038968C and logs event 0xE with the helper's character. Then plays the motion
+   D_006DC328 of action 0x3B and returns to the idle state.
+   File 1 only. */
+void Char_StepGetRevived(DrawObjFull *o) {
+    DrawObjFull *link;
+
+    link = Char_GetLinked(o);
+    o->moveFlags |= 0x1C;
+    o->unk548 &= ~1;
+    if (o->status & 8) {
+        o->status &= ~0x18;
+        o->condition = 2;
+        o->prevCondition = 2;
+        if (o->hp == 0) {
+            gate_actor_health_adjustment_and_refresh_remote_class_candidate(o, random_number(1) % 10 + 10, 1);
+            if (is_locally_controlled_actor(o) == 1) {
+                D_0038968C[0]++;
+                if (link != NULL && link->type == 0) {
+                    Log_EventRecordWithValues(0xE, link->character, 0);
+                }
+            }
+        }
+    }
+    if (Char_TakeMotionChange(o)) {
+        o->status &= ~0x80000;
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->motionKind = 0x3B;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->act[2]++;
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        o->status &= ~0x80000;
+        break;
+    case 1:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 20.0f, D_006DC328);
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
+            o->act[2] = 0xFF;
+        }
+        break;
+    case 0xFF:
+        o->status &= ~0x80000;
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    }
+}
+#endif
+
 /* Turns o square to the grid and holds motion D_006DC360 at a room grid object; when the object is gone o stands.
    Both games. */
 void validate_room_object(DrawObjFull *o) {

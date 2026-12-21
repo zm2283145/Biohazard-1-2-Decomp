@@ -966,6 +966,116 @@ void tick_prompt_with_flag64_completion(Job *j) {
         break;
     }
 }
+
+#ifdef NON_MATCHING /* 1 word short: in step 2 the original keeps the 3 in a0, so the load of the sound's name cannot fill the delay slot of the step test and it has a nop there; this gives the 3 to a1 */
+/* The record args[1] points at. */
+typedef struct {
+    u8 pad0[0x48];
+    s32 yaw;            /* 0x48 */
+    u8 pad4C[0x78 - 0x4C];
+    s32 part;           /* 0x78 */
+} PoseSpot;
+
+s32 test_selected_control_lock_byte_or_player_BA0_mask80000_candidate(void);
+void func_340310(s32 rx, s32 ry, s32 rz, f32 *m);
+void func_3404F0(f32 *out, f32 *a, f32 *b);
+void str_play_vol(void *name, s32 vol);
+extern u8 D_00470090[];
+extern f32 D_006D7828[];
+extern u8 D_0070E2A0[];
+
+/* Job: asks for timed claim args[0] for our player (it waits, code 5); once it is ours, sets the character's standing
+   place and heading from the spot args[1] (its part's matrix and the offset D_006D7828) and queues reaction 3; the
+   sound D_0070E2A0 plays instead for character 1. Step 6 returns to the step kept in unk3 once D_0048BF50 is 0 and
+   flag 0x40 is set; else, and at step 5, the claim is let go and the job ends.
+   File 1 only. */
+void tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candidate(Job *j) {
+    DrawObjFull *p;
+    PoseSpot *s;
+    f32 off[4];
+    f32 at[4];
+    f32 m[16];
+
+    if (j->step < 4) {
+        if (test_selected_control_lock_byte_or_player_BA0_mask80000_candidate()) {
+            j->step = 5;
+        } else {
+            gGame.unkB9 = 3;
+        }
+    }
+    p = OUR_ACTOR;
+    s = (PoseSpot *)j->args[1];
+    switch (j->step) {
+    case 0:
+        request_or_release_timed_claim_slot_using_local_session_owner(j->args[0], 1, 0x12C);
+        j->step++;
+        j->unk3 = 6;
+        Actor_QueueReaction(p, 5);
+        break;
+    case 1:
+        if (p->status & 0x20000) {
+            j->step = 5;
+            Actor_QueueReaction(p, 0);
+            break;
+        }
+        switch (classify_timed_claim_slot_against_local(j->args[0])) {
+        case 0:
+            j->step = 2;
+            break;
+        case 1:
+            Actor_QueueReaction(p, 0);
+            j->step = 5;
+            break;
+        case 2:
+            break;
+        }
+        break;
+    case 2:
+        if (p->status & 0x20000) {
+            j->step = 5;
+            Actor_QueueReaction(p, 0);
+            break;
+        }
+        j->step = 3;
+        if (p->character == 1 && j->step == 3) {
+            str_play_vol(D_0070E2A0, 0x3C);
+            j->step = 5;
+        }
+        if (j->step == 5) {
+            Actor_QueueReaction(p, 0);
+        }
+        break;
+    case 3:
+        if (p->status & 0x20000) {
+            j->step = 5;
+            Actor_QueueReaction(p, 0);
+            break;
+        }
+        func_340310(0, s->yaw, 0, m);
+        flmatGetTrans(at, D_00470090 + s->part * 0x40 + 0xB20);
+        p->standHeading = s->yaw;
+        p->doorModel = s->part;
+        flvecApplyMat33(off, D_006D7828, m);
+        func_3404F0(p->standPos, at, off);
+        Actor_QueueReaction(p, 3);
+        j->step = 4;
+        break;
+    case 4:
+        break;
+    case 6:
+        if ((u8)D_0048BF50[0] == 0 && (p->flags & 0x40)) {
+            j->step = j->unk3;
+            j->unk3 = 6;
+            break;
+        }
+    case 5:
+        request_or_release_timed_claim_slot_using_local_session_owner(j->args[0], 0, 0);
+        j->interaction.hasClaim = 0;
+        Job_Clear(j);
+        break;
+    }
+}
+#endif
 #ifdef NON_MATCHING /* 8 words: the original builds the two row addresses in other registers (a0/v1 swapped) and starts the loop counter with `andi s5,zero,0xFF` */
 
 /* Both games. */

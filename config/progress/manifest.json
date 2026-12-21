@@ -1,5 +1,5 @@
 {
-  "inputs": "7d676f6a541c249f4456753000a214760fdfa214b03023e446b3fa9c9acedf58",
+  "inputs": "fbe3d2b1a524f042a2c41e0308037e2ffb1015c4ff3313ad3292b28278e311c3",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "e3e47dd4537c5a42ca90d19385de112764bfecef78d01df2b95417725803c482",
-    "audit": "e461abf0a6f5ff60270f1724d4288fec2a87809a6ad07239097f408d307fd0bc",
+    "report": "465bac69ded874ca6c8cf6b65f501084695a5ebf70dfc908f91c78aca1eb72ce",
+    "audit": "661064b21a96dc38f6db4fb40cee75f7f3faf3e83a6eecef5c3f66a9cde9c940",
     "tables": {
       "main": [
         {
@@ -46353,10 +46353,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate",
           "address": 7381776,
-          "size": 32
+          "size": 24
         },
         {
           "name": "move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate",
@@ -81713,8 +81712,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "e57ac9266af68f756ed54197c5433c3db7e8a51f761682a9e6dfd879fe423239",
-    "audit": "53bce3b0a34c6729db8b718fb3e035aae3de281163a04729fd0282660e2a78e4",
+    "report": "465b3af949bbe33fda18f9469f0b5710302aec76d39b89d3b79be8e4e0b30bc9",
+    "audit": "f118d1ca6a4306a7dc3115934032bb65c57cb60cc92a4e696ba0acfcddbed2c6",
     "tables": {
       "main": [
         {

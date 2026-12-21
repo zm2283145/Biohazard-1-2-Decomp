@@ -6086,7 +6086,7 @@ game,Coll_FindNearestTriHit,0x54b7e0,528,shared,src/game/not_sorted_yet/not_sort
 game,Coll_AnyTriangleBlocksSegment,0x54b9f0,192,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,query_grid_b_first_list_with_triangle_segment_hit_candidate,0x54bab0,196,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Coll_IsLineBlocked,0x54bb80,168,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
-game,choose_forward_xz_rectangle_exit_side_and_inset_target_candidate,0x54bc30,636,original,,False,False,True
+game,choose_forward_xz_rectangle_exit_side_and_inset_target_candidate,0x54bc30,636,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,find_nearest_radius_triangle_contact_in_filtered_record_list_candidate,0x54beb0,772,original,,False,False,True
 game,query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate,0x54c1c0,1084,original,,False,False,True
 game,func_0054C600,0x54c600,472,original,,False,False,True
@@ -8758,7 +8758,7 @@ game,func_0064A530,0x652b70,304,version,src/game/player/player_26_f2.c,False,Fal
 game,func_00652CA0,0x652ca0,8,version,src/game/player/player_f2.c,False,False,True
 game,func_0064A670,0x652cb0,108,shared,src/game/player/player_3.c,False,False,True
 game,func_00652D20,0x652d20,8,version,src/game/player/player_f2.c,False,False,True
-game,func_0064A6F0,0x652d30,644,original,,False,False,True
+game,Char_LoadFaceMotion,0x652d30,644,original,,False,False,True
 game,Char_BindFaceMotionSlot,0x652fc0,308,shared,src/game/player/char_bind_face_motion_slot.c,False,False,True
 game,advance_face_motion_weights_and_apply_node_matrices_candidate,0x653100,692,original,,False,False,True
 game,blend_six_face_matrix_banks_and_rebuild_basis_candidate,0x6533c0,868,original,,False,False,True

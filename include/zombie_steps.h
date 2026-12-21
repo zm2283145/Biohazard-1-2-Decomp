@@ -136,7 +136,7 @@ void Zombie_WaitLyingThenRise(Thing *t);
 void Zombie_WaitThenFallIn(Thing *t);
 void Zombie_HideThenChooseStep(Thing *t);
 void replay_roster_interaction_class_into_motion_wait_or_three_clip_chain(Thing *t);
-void delay_hidden_interaction_restore_then_replay_directional_walk_until_duration_expiry(Thing *t);
+void Zombie_HideThenReturnToStandSpot(Thing *t);
 void Zombie_HideInPlace(Thing *t);
 void Zombie_HideThenWalkIn(Thing *t);
 void Zombie_HideThenShowAndChoose(Thing *t);

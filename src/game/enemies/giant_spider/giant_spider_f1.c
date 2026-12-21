@@ -47,6 +47,99 @@ void GiantSpider_StartDownAfterHit(Thing *t);
 s32 GiantSpider_IsBlockedByUnclimbableWall(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 
+extern void *D_0023B0E8[];
+extern f32 D_0047092C[];
+extern u8 D_0071A050[];
+s16 Spider_TraceNearestWall(Thing *t, f32 *normal, f32 *hit);
+void func_3404F0(f32 *out, f32 *a, f32 *b);
+void *memset(void *p, int c, int n);
+void GiantSpider_SetStepTimers(Thing *t);
+void GiantSpider_SetRestingMotion(Thing *t);
+
+
+/* What the spider keeps from 0xD00 on, which thing.h has otherwise. */
+typedef struct {
+    u8 pad0[0xD00];
+    f32 normal[3];           /* 0xD00: the wall's normal */
+    f32 hit[3];              /* 0xD0C: the point on the wall */
+    f32 tilt[4];             /* 0xD18: the quaternion that turns it to the wall */
+    f32 ceiling;             /* 0xD28 */
+    f32 floorY;              /* 0xD2C: the floor under it */
+} SpiderWall;
+
+/* Action 0: sets the spider up: its matrix, shapes and flags; the ceiling height (500 in scenario 0, -1900 in room
+   0x25 of scenario 0x29, also kept in D_0047092C); on a wall or ceiling (posture) it finds the wall and turns to it, or
+   goes to the floor when there is none. A dead set or a spent timer leaves it down (action 4 step 5); else it starts
+   action 1. Then it starts its resting motion and tells the others (code 7).
+   File 1 only. */
+void GiantSpider_Init(Thing *t) {
+    SpiderWall *w = (SpiderWall *)t;
+    u8 kind;
+
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)t->mtx);
+    t->visible = 1;
+    t->castsShadow = 1;
+    t->moveScale = 1.0f;
+    t->unkC80 = 0;
+    t->motion = -1;
+    t->shadowDef = D_0023B0E8[0];
+    t->hitShape = D_0023B0E8[1];
+    *(Vec4f *)&t->unkC70 = *(Vec4f *)D_0023B0E8[2];
+    *(Vec4f *)t->sphere = *(Vec4f *)&t->unkC70;
+    *(Vec4f *)t->prevSphere = *(Vec4f *)t->sphere;
+    t->enemyFlags |= 0xC4;
+    t->enemyFlags |= 0x201;
+    t->collMask = 0x20FFFF;
+    t->collMask2 = 0;
+    t->unk551 = 3;
+    t->lookBone = 3;
+    FIELD(t, u8, 0xCE8) = 0;
+    FIELD(t, u8, 0xCFC) = 0;
+    if (gOptions.scenario == 0) {
+        D_0047092C[0] = w->ceiling = 500.0f;
+    } else if (gOptions.scenario == 0x29 && gOptions.room == 0x25) {
+        D_0047092C[0] = w->ceiling = -1900;
+    }
+    if (t->posture != 0) {
+        if (Spider_TraceNearestWall(t, w->normal, w->hit)) {
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(w->tilt, w->normal, t->posture);
+            if (t->posture == 1) {
+                func_3404F0(t->pos, w->hit, w->normal);
+            }
+        } else {
+            t->posture = 0;
+        }
+    } else {
+        w->normal[0] = 0.0f;
+        w->normal[1] = 1.0f;
+        w->normal[2] = 0.0f;
+    }
+    memset(t->prevAct, 0, 4);
+    memset(&t->timer0, 0, 8);
+    t->hasGoal = 0;
+    w->floorY = Coll_GetFloorHeight(t->pos, &kind, 0xFF);
+    if (t->hp <= 0 || gEnemySetTimer[t->set] != 0xFF || gEnemySetsDead[t->set * 0x60] == 1) {
+        D_0071A050[t->set * 0x60] = 0;
+        t->posture = 0;
+        t->act[0] = 4;
+        t->act[1] = t->unkB9E;
+        t->act[2] = 5;
+        t->act[3] = 0;
+        t->hp = 0;
+        if (t->act[1] != 2 && t->act[1] != 5) {
+            t->act[1] = 5;
+        }
+    } else {
+        t->act[0] = 1;
+        t->act[1] = 0;
+        t->act[2] = 0;
+        t->act[3] = 0;
+        GiantSpider_SetStepTimers(t);
+    }
+    t->tellOthers = 7;
+    GiantSpider_SetRestingMotion(t);
+}
+
 /* Action 1, moving about: updates how interested the spider is in each player, looks for a target in steps 3 to 6,
    and runs the step it is in.
    File 1 only. */

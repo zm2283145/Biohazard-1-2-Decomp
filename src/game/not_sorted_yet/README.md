@@ -66,6 +66,7 @@ Drafts that do not match the game yet: `Char_FindThingInView`.
 | `Coll_AnyTriangleBlocksSegment` | Tells whether any triangle of a cell's list blocks the segment from-to; kind 0xFF means any kind and skip is a kind to ignore |
 | `query_grid_b_first_list_with_triangle_segment_hit_candidate` | Casts the segment from-to through the second collision grid and stops at the first cell that has a hit; returns how many cells hit |
 | `Coll_IsLineBlocked` | Whether anything of kind (0xFF: any) other than skip blocks the line from-to |
+| `choose_forward_xz_rectangle_exit_side_and_inset_target_candidate` | Which side of a zone's box a character reaches first going ahead, and the spot 50 inside that side |
 | `resolve_resource_byte_id_table32` | Returns the entry of the room data's second table for a room model (below 32); 0 for a higher number |
 | `Zone_CheckFloorSwitches` | The floor switches (zones of kind 0x85 whose switch is armed) a character steps on |
 | `Shot_DrawAll` | Draws each active, visible shot |

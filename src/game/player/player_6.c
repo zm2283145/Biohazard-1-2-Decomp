@@ -334,6 +334,88 @@ void play_ba0_ba4_flagged_action30_c5(DrawObjFull *o) {
     }
 }
 
+#ifdef VERSION_F1
+extern u8 D_006D59B8[];
+void Char_DropHeldItems(DrawObjFull *o, s32 a);
+
+/* The model's root part, whose offset the sinking sequence moves. */
+typedef struct {
+    u8 pad0[0x70];
+    f32 offset[3];          /* 0x70 */
+} SinkRoot;
+
+/* Plays the motion D_006D59B8 of action 0x30, then sinks the model's root (falling faster each frame) for 60 frames
+   (120 at the full frame rate) and dies: health 0, the held items dropped, action 4 step 5, and the state sent.
+   File 1 only. */
+void Char_StepSinkToDeath(DrawObjFull *o) {
+    SinkRoot *root;
+
+    o->moveFlags |= 0x1F;
+    o->status |= 0x800000;
+    o->flags |= 0x40;
+    o->unk31[1] = 0xFF;
+    o->castsShadow = 0;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->motionKind = 0x30;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->act[2]++;
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+    case 1:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, D_006D59B8, 0.0f, 20.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
+            o->act[2]++;
+            o->timer0 = gOptions.halfRate ? 0x3C : 0x78;
+            o->accel[0] = 0.0f;
+            o->accel[1] = -8.0f / (f32)(gOptions.halfRate ? 1 : 2);
+            o->accel[2] = 0.0f;
+            root = (SinkRoot *)o->model->unk828;
+            root->offset[0] += o->accel[0];
+            root->offset[1] += o->accel[1];
+            root->offset[2] += o->accel[2];
+            o->accel[1] += -2.0f / (f32)(gOptions.halfRate ? 1 : 2);
+        }
+        break;
+    case 3:
+        if (--o->timer0 != 0) {
+            root = (SinkRoot *)o->model->unk828;
+            root->offset[0] += o->accel[0];
+            root->offset[1] += o->accel[1];
+            root->offset[2] += o->accel[2];
+            o->accel[1] += -2.0f / (f32)(gOptions.halfRate ? 1 : 2);
+            break;
+        }
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        InteractionJob_FinishForPlayer(o);
+        o->status |= 0x120;
+        o->hp = 0;
+        Char_DropHeldItems(o, 0);
+        o->motionKind = 0xA0;
+        o->act[0] = 4;
+        o->act[1] = 5;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        o->status |= 0x1000;
+        serialize_actor_state_message_candidate(o, 1);
+        break;
+    }
+}
+#endif
+
 /* Player i's health in four steps: 0 from 75%, 1 from 50%, 2 from 25%, 3 below. */
 /* likely: Player_GetHealthLevel (high; a player's health in four steps;
    not applied: another overlay has its own function at this address)

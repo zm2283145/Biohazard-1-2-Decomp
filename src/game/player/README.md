@@ -39,6 +39,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Eff_StepFollowCurveSix` | Ramps a follow effect's opacity and y-scale over 300 frames while stepping two looped key curves |
 | `Eff_StepFollowCurveSeven` | Ramps a follow effect's opacity and y-scale up to 1.5 over 400 frames while stepping two looped key curves |
+| `Char_LoadFaceMotion` | Loads a message scene character's face matrix file and its lip file for a cut |
 | `Char_BindFaceMotionSlot` |  |
 
 ### [char_enter_down_or_dead.c](char_enter_down_or_dead.c)
@@ -439,6 +440,7 @@ Drafts that do not match the game yet: `service_room_entity_owner_changes_and_fl
 | `actor_action_one_state39_anchor` |  |
 | `actor_action_one_state20_motion204d` | Plays motion 0x204D, then returns the actor to its idle state when it ends |
 | `actor_action_one_states21_22_motion` | NOT USED BY FILE 2: its own is in game/player/player_47_f2.c |
+| `actor_action_one_state24_request_wait_and_motion_candidate` | Plays motions 0x2051 and 0x2056, starts the action nine task at frame 70 and waits for a pick-up to go on to action 0x25 |
 | `actor_action_one_state25_completion` | Plays motion 0x2057, then at the end of its animation plays motion 0x2051 and returns the actor to action 1 |
 | `actor_action_one_state2d_snap` |  |
 | `actor_action_one_states45_5c_consume` |  |
@@ -472,6 +474,7 @@ Drafts that do not match the game yet: `Net_RecvFlagMsg`.
 | `play_ba0_ba4_flagged_action30` | Plays the motion D_006D59A0 of action 0x30, then puts the actor in action 1, substate 0xC8 |
 | `hold_action30_descriptor7092d8` | Plays the motion D_006D59A8 of action 0x30 and stays in it |
 | `play_ba0_ba4_flagged_action30_c5` | As play_ba0_ba4_flagged_action30, with the motion D_006D59B0 and substate 0xC5 |
+| `Char_StepSinkToDeath` | Plays the motion of action 0x30, sinks the model's root for 60 frames and dies |
 | `Player_GetHealthLevel` | likely: Player_GetHealthLevel (high; a player's health in four steps; not applied: another overlay has its own function at this address) |
 | `Player_GetVirusLevel` | Player i's virus gauge in four steps: 0 below 50%, 1 below 80%, 2 below 90%, 3 |
 | `test_actor_action_one_substate_admission_set_candidate` | Whether o (action 1) is in one of the steps that count as standing for the others |

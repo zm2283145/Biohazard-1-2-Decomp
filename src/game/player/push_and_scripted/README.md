@@ -43,6 +43,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `play_ab9_pair_descriptor_plus_four` | Plays the fourth motion of the same two sets, then stands |
 | `func_005FABC0` | Plays motion D_0023AC48, then stands |
 | `Char_StepReleasePair` | Releases a paired actor: plays the release motion and clears the hold flag on both characters |
+| `Char_StepGetRevived` | Gets up after a partner's help: a dying character gets health back, then it plays the motion of action 0x3B and stands |
 | `validate_room_object` | Turns o square to the grid and holds motion D_006DC360 at a room grid object; when the object is gone o stands |
 | `validate_room_object_play_descriptor21c` | Plays motion D_006DC368 at a room grid object; when the object is gone o stands |
 | `request_room_object_sound` | Plays the room grid object's sound and motion D_006DC370, sends request 4 about the object, then stands |

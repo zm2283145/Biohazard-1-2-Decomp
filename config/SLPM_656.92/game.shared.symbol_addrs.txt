@@ -1750,7 +1750,7 @@ select_scripted_blend_duration_factor_one_or_two_from_b40 = 0x00652A30; // type:
 initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion = 0x00652A60; // type:func
 func_0064A530 = 0x00652B70; // type:func
 func_0064A670 = 0x00652CB0; // type:func
-func_0064A6F0 = 0x00652D30; // type:func
+Char_LoadFaceMotion = 0x00652D30; // type:func
 // src: BEHAVIOUR claims a free face-motion slot and binds its target and five tracks
 Char_BindFaceMotionSlot = 0x00652FC0; // type:func
 advance_face_motion_weights_and_apply_node_matrices_candidate = 0x00653100; // type:func

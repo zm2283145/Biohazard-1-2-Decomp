@@ -1,5 +1,5 @@
 {
-  "inputs": "7d676f6a541c249f4456753000a214760fdfa214b03023e446b3fa9c9acedf58",
+  "inputs": "fbe3d2b1a524f042a2c41e0308037e2ffb1015c4ff3313ad3292b28278e311c3",
   "tools": {
     "us_gameplay.py": "40dc89cd3bf4820b4ba81a1225163531d02374269fbc26e8f27b3c6cf41436e4",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "2453cf1a60d1782fd8658978352d5eda8fd7b28209206f0c58a3837505d775f4",
-    "objects": "f6bd6e35f1fc02774d7150203ca15daaff7598dc378a3cf7bc41cd7ee8ec889b",
-    "report": "4151abb9846d8b45fbc14a09ce8e2096780c81cbce7ed016d9bdc04d5e470229",
+    "audit": "998f7dbb446875fd5a75540a375ba4b962cc06deae0480ce364295ca05440e53",
+    "objects": "1bc6e9bf29021f4f10aa7c53a99cd2854d6969b7e548c87291a2c641fb7ec41f",
+    "report": "30acf8e8f118762a5d3d61dfd440022587fb9f328c7ac8cc181dfef97571abc9",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -162,6 +162,11 @@
         "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
         "address": 7294928,
         "size": 48
+      },
+      {
+        "name": "sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate",
+        "address": 7294976,
+        "size": 24
       },
       {
         "name": "move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate",
@@ -539,9 +544,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "9adb5cd7981a06fa6ae33330c3116797df4dcee288b2fa3a78e5004dc6103add",
-    "objects": "ed6b479842e009ddba171f7d5cedae32a7fe881fa718155db86526a01c3a74c8",
-    "report": "84b0ebd90322923d30e111b91723e5eb6b6e7dd1cb1c92d435b67ecd1d204323",
+    "audit": "3d21d98c0ea911b0481497285dfa7dc60bf9f7bbb44dc523da63d75d89f670fe",
+    "objects": "6a647fd02ae934175ce36f590090221069731daab6470167eda0d813926596db",
+    "report": "41284943d34822e871dc502dc355e25b8c163d92191478dda939d8f86aba3857",
     "tables": [
       {
         "name": "func_007100D0",

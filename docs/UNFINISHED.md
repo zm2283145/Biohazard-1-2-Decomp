@@ -1,6 +1,6 @@
 # What is left to do
 
-**2,171 functions are unfinished: 643 in File 1 and 1,528 in File 2.** 548 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**2,161 functions are unfinished: 634 in File 1 and 1,527 in File 2.** 550 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -15,13 +15,13 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Game: camera | [2](unfinished/file1.md#game-camera) | [1](unfinished/file2.md#game-camera) | 3 | 13 | 38% |
 | Game: combat | [6](unfinished/file1.md#game-combat) | [9](unfinished/file2.md#game-combat) | 8 | 21 | 48% |
 | Game: effects | [6](unfinished/file1.md#game-effects) | [16](unfinished/file2.md#game-effects) | 4 | 107 | 25% |
-| Game: enemies | [80](unfinished/file1.md#game-enemies) | [238](unfinished/file2.md#game-enemies) | 39 | 2,184 | 35% |
+| Game: enemies | [79](unfinished/file1.md#game-enemies) | [238](unfinished/file2.md#game-enemies) | 39 | 2,186 | 35% |
 | Game: game flow | [19](unfinished/file1.md#game-game-flow) | [33](unfinished/file2.md#game-game-flow) | 17 | 202 | 26% |
-| Game: items | [14](unfinished/file1.md#game-items) | [25](unfinished/file2.md#game-items) | 7 | 237 | 32% |
-| Game: not sorted yet | [80](unfinished/file1.md#game-not-sorted-yet) | [202](unfinished/file2.md#game-not-sorted-yet) | 46 | 855 | 24% |
+| Game: items | [13](unfinished/file1.md#game-items) | [25](unfinished/file2.md#game-items) | 7 | 238 | 32% |
+| Game: not sorted yet | [79](unfinished/file1.md#game-not-sorted-yet) | [201](unfinished/file2.md#game-not-sorted-yet) | 47 | 856 | 24% |
 | Game: other characters | [1](unfinished/file1.md#game-other-characters) | [17](unfinished/file2.md#game-other-characters) | 4 | 230 | 23% |
 | Game: partner ai | [8](unfinished/file1.md#game-partner-ai) | [16](unfinished/file2.md#game-partner-ai) | 22 | 289 | 43% |
-| Game: player | [97](unfinished/file1.md#game-player) | [434](unfinished/file2.md#game-player) | 65 | 1,367 | 16% |
+| Game: player | [91](unfinished/file1.md#game-player) | [434](unfinished/file2.md#game-player) | 65 | 1,372 | 16% |
 | Game: rooms | [19](unfinished/file1.md#game-rooms) | [50](unfinished/file2.md#game-rooms) | 30 | 276 | 18% |
 | Game: scripts | [4](unfinished/file1.md#game-scripts) | [63](unfinished/file2.md#game-scripts) | 10 | 499 | 23% |
 | Game: sound | 0 | [14](unfinished/file2.md#game-sound) | 0 | 40 | 8% |
@@ -43,7 +43,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Menus: character select | [2](unfinished/file1.md#menus-character-select) | 0 | 1 | 24 | 8% |
 | Menus: collection | [3](unfinished/file1.md#menus-collection) | [25](unfinished/file2.md#menus-collection) | 12 | 244 | 16% |
 | Menus: in game | 0 | [4](unfinished/file2.md#menus-in-game) | 0 | 5 | 0% |
-| Menus: inventory map and files | [30](unfinished/file1.md#menus-inventory-map-and-files) | [49](unfinished/file2.md#menus-inventory-map-and-files) | 23 | 219 | 26% |
+| Menus: inventory map and files | [30](unfinished/file1.md#menus-inventory-map-and-files) | [49](unfinished/file2.md#menus-inventory-map-and-files) | 24 | 219 | 26% |
 | Menus: title screen | [8](unfinished/file1.md#menus-title-screen) | [10](unfinished/file2.md#menus-title-screen) | 8 | 183 | 16% |
 | Online: connection | [7](unfinished/file1.md#online-connection) | [8](unfinished/file2.md#online-connection) | 5 | 301 | 92% |
 | Online: game session | [3](unfinished/file1.md#online-game-session) | [4](unfinished/file2.md#online-game-session) | 1 | 77 | 27% |
@@ -65,7 +65,7 @@ to understand the game.
 
 A shared function that both games build counts once under *Finished C*.
 
-Over the whole game: 4,376 of the games' own 11,774 finished functions are readable (37.2%).
+Over the whole game: 4,376 of the games' own 11,783 finished functions are readable (37.1%).
 
 To search this list on your own computer, without a disc: `python3 -I tools/todo.py enemies`.
 
