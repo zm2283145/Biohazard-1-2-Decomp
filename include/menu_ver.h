@@ -14,4 +14,11 @@
    own padding. */
 #define MENU_AT(o) ((o) + 81 * INVCELL_EXTRA)
 
+/* A room's message block (D_0023BFC4 holds four). The US build of File 1 keeps 0x400 more text in each. */
+#ifdef VERSION_F1_US
+#define MSGBLOCK_SIZE 0x1484
+#else
+#define MSGBLOCK_SIZE 0x1084
+#endif
+
 #endif

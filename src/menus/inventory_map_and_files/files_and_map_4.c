@@ -48,7 +48,7 @@ extern u8 gPlayers[0x8800];
 #else
 extern u8 gPlayers[0x8700];
 #endif
-extern u8 D_00720BE0[MENU_AT(0x3444)];
+extern u8 D_00720BE0[MENU_AT(0x3444) + INVCELL_EXTRA]; /* the regional state ends with one more cell's extra bytes */
 extern u8 D_00720BF0[];
 extern u8 D_00723D28[];
 extern u8 D_00720890[];
@@ -220,7 +220,7 @@ u8 *find_room_message_block(u8 id) {
     if (p == NULL) {
         return NULL;
     }
-    for (i = 0; i < 4; p += 0x1084, i++) {
+    for (i = 0; i < 4; p += MSGBLOCK_SIZE, i++) {
         if (*p == id) {
             return p;
         }
