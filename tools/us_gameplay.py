@@ -844,8 +844,12 @@ def bss_brackets(game, jp_main, us_main, uses, symbols, span=0x100, confirmed=No
             yield name, target
 
 
-def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None):
-    """Find independent addresses for unlinked calls and tables. No donor bytes enter the link."""
+def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None, resident=None):
+    """Find independent addresses for unlinked calls and tables. No donor bytes enter the link.
+
+    resident, {name: address}, holds what region_objects.py confirmed while relinking the
+    resident modules (main, submain, single) of the same disc. A lone reference to the same
+    address is confirmed by it."""
     spec = build.VERSIONS[game]
     elf = spec["elf"]
     rows = bytematch.staged_rows(ROOT / "config/progress" / (elf + ".csv"), game)["game"]
@@ -972,8 +976,14 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None)
                 jp_images[module], us_images[module] = jp_loaded[module], image
         every = {r["name"]: r for module in jp_images for r in staged[module]}
         yield from fingerprints(game, jp_images, us_images, uses, symbols, every, starts)
-        yield from bss_brackets(game, jp_images["main"], us_main, uses, symbols)
+        yield from bss_brackets(game, jp_images["main"], us_main, uses, symbols, confirmed=resident)
         yield from data_brackets(game, jp_images, us_images, uses, symbols)
+
+    for name, seen in uses.items():
+        if resident and len(seen) == 1:
+            (address, _), = seen.items()
+            if resident.get(name) == address:
+                yield name, address
 
     jp_main = loaded_sections(elf)["main"]
     yield from switch_tables(game, uses, functions, jp, jload, jload + 64 + jsize, overlay, load, symbols,
@@ -1391,7 +1401,10 @@ def verify(version, functions, inputs, later=(), actors=(), enemy_ver=(), us_lay
     us_main = loaded_sections(version)["main"]
     loaded = loaded_sections(version)
     us_more = {m: loaded[m] for m in ("submain", "single") if m in loaded}
-    evidence = partial(retail_evidence, spec["game"], overlay, load, size, us_main=us_main, us_more=us_more)
+    confirmed = ROOT / "build/regions" / version / "confirmed.json"
+    resident = json.loads(confirmed.read_text()) if confirmed.exists() else None
+    evidence = partial(retail_evidence, spec["game"], overlay, load, size, us_main=us_main, us_more=us_more,
+                       resident=resident)
     selected = list(corroborate(placements, evidence))
     # A static helper cannot resolve to a linker-script symbol. If a helper
     # remains in retail, retain the callers that require its original object too.

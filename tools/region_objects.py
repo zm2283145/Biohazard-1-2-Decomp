@@ -495,6 +495,7 @@ def main(versions):
             retail = loaded_sections(version)
             directory = OUT / version
             (directory / "objects.json").unlink(missing_ok=True)
+            (directory / "confirmed.json").unlink(missing_ok=True)
             modules = {}
             # Relink the resident modules first. The addresses each confirms in its own text and
             # data support the later modules' references there.
@@ -513,6 +514,10 @@ def main(versions):
                 if group:
                     modules[name] = group
             modules = {name: modules[name] for name in retail if name in modules}
+            # us_gameplay.py takes these addresses as evidence for the gameplay overlay.
+            directory.mkdir(parents=True, exist_ok=True)
+            (directory / "confirmed.json").write_text(
+                json.dumps({n: a for n, (a, _) in sorted(main_confirmed.items())}, separators=(",", ":")) + "\n")
             doc = dict(version=version, inputs=inputs, tools=object_tools(), retail=spec["files"], modules=modules)
             rows, _ = validated_rows(version, doc, inputs, donors, retail)
             total = sum(len(group) for group in rows.values())

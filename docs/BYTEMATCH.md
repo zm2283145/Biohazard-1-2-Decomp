@@ -112,16 +112,20 @@ Keep the Japanese link maps, objects and original files in place. Put each regio
 program files under its own `orig/<version>/` directory, then run the following commands.
 
 ```sh
-python -I tools/us_gameplay.py --all-regions
 python -I tools/region_objects.py
+python -I tools/us_gameplay.py --all-regions
 python -I tools/region_progress.py --stage-us --stage-pal
 python -I tools/region_progress.py --verify
 ```
 
-The first command builds C for GAME.BIN. It checks switch destinations, external references
-and the final linked bytes. The second reuses the object sections in the Japanese link maps
-for the other modules. An address inferred from a reference does not give the referenced
-function any credit. For short or repeated functions,
+The first command reuses the object sections in the Japanese link maps
+for the other modules. It also writes the addresses that its relinks of the resident
+modules (main, submain, single) confirmed to `build/regions/<version>/confirmed.json`. The
+second command builds C for GAME.BIN. It checks switch destinations, external references
+and the final linked bytes. A lone reference to an address in that file counts as
+confirmed. Run in the other order, it finds fewer functions, never different ones.
+An address inferred from a reference does not give the referenced function any credit. For
+short or repeated functions,
 the verifier also checks direct calls from uniquely placed routines. One caller suffices for
 an exact body with no relocations that occurs only once. Repeated bodies or bodies with
 relocations need two distinct callers for this check. Conflicting names, overlapping ranges
@@ -283,6 +287,23 @@ For a fresh Linux build from a Windows checkout in WSL, run
 There, run `python tools/bytematch.py stage` followed by
 `python tools/region_progress.py --stage-us --stage-pal`. The older `--us` option still
 checks just the Japanese and US releases.
+
+### Where the regional gaps are
+
+What still keeps US and PAL functions that match in Japan from earning credit, largest
+first:
+
+- The US lobby client (`include/online/cnet_outbreak.h`, the cnlbs code in netwk) has a
+  very different work area in US, with member sizes such as 0x160 against 0x440. About 250
+  functions wait on a mapped US layout.
+- PAL main replaces the memory card, libmc2 and font code. The US and PAL demo overlay
+  (menus, collection screens) differs in code, and its string tables moved by uneven
+  amounts.
+- Lone references remain. These include globals and data labels with only one caller,
+  where no neighbour, window or table confirms the address. `bss/other` and data account
+  for most of the blocked gameplay functions.
+- The remaining PAL gameplay differences are enemy and character fields declared as named
+  members in local views, not padding. Those views need `VER()` or `CHR()` member by member.
 
 ## Continuous integration
 

@@ -53,8 +53,8 @@ if [[ ${1:-} == "--us" || ${1:-} == "--all-regions" ]]; then
         cp -r "$src/orig/$version" orig/
     done
     python -I tools/bytematch.py stage
-    python -I tools/us_gameplay.py "${versions[@]}"
     python -I tools/region_objects.py "${versions[@]}"
+    python -I tools/us_gameplay.py "${versions[@]}"
     python -I tools/region_progress.py "${stage[@]}"
     for version in "${versions[@]}"; do
         region=us
