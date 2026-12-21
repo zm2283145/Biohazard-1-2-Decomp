@@ -650,6 +650,7 @@ Drafts that do not match the game yet: `select_admitted_response_motion_avoiding
 | Function | What it does |
 |---|---|
 | `spawn_surface_effect89` | Puts effect 0x89 on the floor under a point when that floor, looked for from 300 units above, is of kind 0x81: 2 units above it, with a random heading |
+| `Effect_SpawnCeilingDebris` | The debris an alpha hunter brings down as it drops in: a delayed effect and 8 tumbling pieces above it |
 | `spawn_surface_effect1e` | Puts effect 0x1E on the floor under a point when that floor, looked for from 200 units above, is of kind 0x81: 3 units above it, with its own colour override ... |
 | `spawn_scaled_effect_by_table` | Starts the effect the table D_006D7D08 names for index at a point, scaled unless scale is 1, and plays the sound beside it in the table (-1: none) |
 | `integrate_slider_velocity` | One step of a sliding model: moves it by its speed, speeds it up by the acceleration up to the limit, and puts the panel's bounds half the distance from the ... |
@@ -778,6 +779,7 @@ Drafts that do not match the game yet: `select_admitted_response_motion_avoiding
 | `Job_SpawnShotAndEffectsFromTables` | Places the job's first pose shot and its four optional effects from fixed tables (0xFF means none), then ends the job |
 | `Effect_SpawnRandomColourParticle` | Starts a particle on a character: its colour is picked at random from a table by kind (flag 0x80 adds 5), its height is 5 above the character's, and its delay ... |
 | `Effect_StartLocalFlight` | Starts a flying effect (kind 7) for an owner from a table by style, at the matrix's position and turned to face where the matrix faces; does nothing when the ... |
+| `Leechman_SpawnLeechEffects` | Puts the leech effects on a leech man's bones in the scenario that has them |
 | `Effect_PlaceAtWeaponMuzzle` | Places an effect at its weapon's muzzle: the offset and matrix follow the weapon the holder has in hand |
 | `Effect_CreateOwnedByMode` | Creates an effect owned by a character, picked from a table by its mode and variant, at an offset and optional matrix |
 | `Job_SlideTwoDoorSlots` | A job that slides two room models (door slots) in two moves each: it starts one child task per model, waits for each move to end (with a render-mask bit set ... |
@@ -997,6 +999,7 @@ Drafts that do not match the game yet: `CollisionProxy_LoadRoomRecords`.
 | `select_primary_motion_and_secondary_motion_id_then_blend_both_channels_candidate` | Starts motion id on a character, loads the first frames of motion id2's two motion tracks from its motion set and blends the two motions by the weight w |
 | `advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate` | Advances the four motion tracks of a character by a speed, blends them by the weight w and sets its motion flags (the mark frame passed, and for the local ... |
 | `classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate` | Tells how the floor ahead of a character slopes against its heading: 0xFF when there is no kind-1 floor ahead, else 2, 0 or 1 by the turn between the two |
+| `Task_MoveItemAlongKeyCurves` | Callback task of a motion of character 2: creates an item object and moves it along two key curves, its turn and its height |
 | `resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate` | Per-frame task: after a short delay (shorter with the half-rate option) it creates the object for the item the owner holds and keeps it on bone 15 of the ... |
 | `request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate` | Per-frame task of a sound tied to a position: the first call starts the sound at the volume and pan its position gives; later calls ease the volume and pan to ... |
 | `Task_PlaceDoorLight` | Makes a light from a preset and places it at the door the selected view points at: at the door model's position moved by the door's offset |
@@ -1089,6 +1092,7 @@ Drafts that do not match the game yet: `Zone_OnDoorTouched`.
 |---|---|
 | `Task_SlideModelSlotKeyframes` | Slides a model slot along a keyframed horizontal path in two moves with a delay between them, tells the job that started it when each move is done, and ... |
 | `Job_ReleaseCameraAndPlayerFlag` | Lets go of the room camera this job held (if it is still the current one), puts the local player's character back to reaction 0, drops the job's player flag ... |
+| `Job_TurnRoomModelsAndBack` | Turns the room's models one way as they sink and back as they rise, then frees the player and shows a message |
 | `Job_SpawnShotEffectAndLight` | Spawns a pose shot, effect 142 and a blue light at one of two preset positions (picked by the job), plays sound 198 and ends the job |
 
 ### [not_sorted_yet_39_f2.c](not_sorted_yet_39_f2.c)

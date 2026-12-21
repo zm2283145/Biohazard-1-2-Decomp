@@ -892,3 +892,99 @@ void Job_SpawnEffectListThenSound(Job *j) {
     request_bank2_sound_remapped(NULL, 0xA5);
     Job_Clear(j);
 }
+
+/* A key of the curves the swung item follows: its value and the frame it is reached on (-1 ends the curve). */
+typedef struct {
+    f32 value;
+    s32 frame;
+} SwingKey;
+
+/* The task of an item swung in the hand: its step, its frame and key on the curves, the character, the item and
+   where it hangs. */
+typedef struct {
+    u8 pad0[8];
+    u8 step;            /* 0x08 */
+    u8 pad9[3];
+    s16 frame;          /* 0x0C */
+    s16 key;            /* 0x0E */
+    u8 pad10[0x28 - 0x10];
+    DrawObjFull *owner; /* 0x28 */
+    ItemObj *item;      /* 0x2C */
+    u8 pad30[0x70 - 0x30];
+    f32 at[3];          /* 0x70 */
+} SwingItemTask;
+
+extern SwingKey *D_0023A910[2];
+extern Vec3 D_006D79B0;
+extern f32 D_00239D30;
+void ItemObj_Free(void *o);
+
+/* Callback task of a motion of character 2 (action 1, step 0xB6 or 0x40, motion 0x125): creates item object 0x193 at
+   an offset turned to the character's facing, then moves it each frame (twice at the half rate) along two key curves,
+   one for its turn about X and one for its height, showing it from frame 0x62; frees it and itself at the end or
+   when the motion stops.
+   File 1 only. */
+void Task_MoveItemAlongKeyCurves(SwingItemTask *task) {
+    DrawObjFull *owner;
+    s32 n;
+    ItemObj *item;
+    s32 j;
+    SwingKey *k;
+    f32 v[2];
+    Vec3 ofs;
+    f32 *y;
+
+    item = task->item;
+    owner = task->owner;
+
+    if (owner->act[0] != 1 || (owner->act[1] != 0xB6 && owner->act[1] != 0x40) || FIELD(owner, u16, 0x212) != 0x125) {
+        task->step = 0xFF;
+    }
+    switch (task->step) {
+    case 0:
+        task->step++;
+        task->key = 0;
+        task->frame = 0;
+        task->item = (ItemObj *)ItemObj_New(0x193, 0);
+        if (task->item == NULL) {
+            task->step = 0xFF;
+            return;
+        }
+        ofs = D_006D79B0;
+        flvecRotY(&ofs, D_00239D30 * (f32)(s32)(u16)owner->rot[1] / 65536.0f);
+        func_3404F0(task->at, owner->pos, &ofs.x);
+        item = task->item;
+        item->flags |= 0x80000000;
+        /* fall through */
+    case 1:
+        for (n = 0, y = &v[1]; n < gOptionsHalfRate[0] + 1; n++) {
+            if (task->frame == 0x62) {
+                item->flags &= ~0x80000000;
+            }
+            for (j = 0; j < 2; j++) {
+                k = &D_0023A910[j][task->key];
+                v[j] = (k[1].value - k[0].value) * (f32)(task->frame - k[0].frame) / (f32)(k[1].frame - k[0].frame) - -k[0].value;
+            }
+            task->frame++;
+            if (k[1].frame <= task->frame) {
+                k++;
+                task->key++;
+            }
+            if (k[1].frame < 0) {
+                task->step++;
+            }
+            flmatInit(item->mat);
+            flmatRotX33(item->mat, v[0]);
+            item->pos[0] = task->at[0];
+            item->pos[1] = task->at[1] + *y;
+            item->pos[2] = task->at[2];
+        }
+        break;
+    default:
+        if (task->item != NULL) {
+            ItemObj_Free(task->item);
+        }
+        Task_Free(task);
+        break;
+    }
+}

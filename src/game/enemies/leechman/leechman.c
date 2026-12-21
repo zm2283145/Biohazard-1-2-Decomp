@@ -288,7 +288,7 @@ void Leechman_EnterAtPlace(Thing *t) {
         }
         l->wait = 3600 / gFrameStep;
         if (l->unkD33 == 0) {
-            func_00542390(t);
+            Leechman_SpawnLeechEffects(t);
         }
         break;
     case 1:

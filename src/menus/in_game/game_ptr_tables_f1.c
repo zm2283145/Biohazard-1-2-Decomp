@@ -990,7 +990,7 @@ u32 D_00708490[864] = {
 };
 
 u32 D_00709230[4] = {
-    (u32)func_006D03B0, (u32)func_006D0C00, (u32)func_006D0A80, (u32)Thanatos_ScriptedRouteAheadStep,
+    (u32)Thanatos_ScriptedPatrolWalkStep, (u32)func_006D0C00, (u32)func_006D0A80, (u32)Thanatos_ScriptedRouteAheadStep,
 };
 
 u32 D_00709240[4] = {
@@ -998,7 +998,7 @@ u32 D_00709240[4] = {
 };
 
 u32 D_00709250[8] = {
-    (u32)func_006D1360, (u32)func_006D1360, (u32)Scr_MotionStepSpawningFloorEffects, (u32)Thanatos_ScriptedJumpAtTarget, (u32)func_006D1880,
+    (u32)func_006D1360, (u32)func_006D1360, (u32)Scr_MotionStepSpawningFloorEffects, (u32)Thanatos_ScriptedJumpAtTarget, (u32)Thanatos_ScriptedLeapAlongRoute,
     0x00000000U, 0x00000000U, 0x00000000U,
 };
 
@@ -1321,8 +1321,4 @@ u32 D_0070E190[16] = {
 u32 D_0070E1D0[12] = {
     0x006CB4BCU, 0x006CB534U, 0x006CB9FCU, 0x006CB548U, 0x006CB9FCU, 0x006CB570U, 0x006CB758U, 0x006CB7ACU,
     0x006CB7F4U, 0x006CB840U, 0x006CB9BCU, 0x00000000U,
-};
-
-u32 D_0070E200[8] = {
-    0x006CBB50U, 0x006CBC14U, 0x006CBC40U, 0x006CBC9CU, 0x006CBD1CU, 0x006CBD64U, 0x006CBDA8U, 0x006CBDD8U,
 };

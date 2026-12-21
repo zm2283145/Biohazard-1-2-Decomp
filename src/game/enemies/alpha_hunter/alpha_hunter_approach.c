@@ -29,7 +29,7 @@ void AlphaHunter_ChangeAction(Thing *t, s32 act, s32 step);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 void AlphaHunter_StartIdleOrRoam(Thing *t);
 s32 get_actor_weight(Thing *t);
-void func_005AF150(Thing *t);
+void Effect_SpawnCeilingDebris(Thing *t);
 extern EnemySet gEnemySets[];
 extern u8 gFrameStep;
 
@@ -100,7 +100,7 @@ void AlphaHunter_ApproachTarget(Thing *t) {
 
 /* Action 10, step 2. Waits until its set starts and then as many seconds as the set says, plays motion 0x19 and then
    0x18 while its alpha runs down from 0xFF, and chooses to idle or roam.
-   File 2 keeps the fade in other bytes (0xCBA and 0xCBB) and does not call func_005AF150.
+   File 2 keeps the fade in other bytes (0xCBA and 0xCBB) and does not call Effect_SpawnCeilingDebris.
    Both games. */
 void AlphaHunter_AppearAfterDelay(Thing *t) {
     s32 frames;
@@ -136,7 +136,7 @@ void AlphaHunter_AppearAfterDelay(Thing *t) {
             FADE_ALPHA(t) = 0xFF;
             AlphaHunter_ChangeMotion(t, 0x19);
 #ifndef VERSION_F2
-            func_005AF150(t);
+            Effect_SpawnCeilingDebris(t);
 #endif
         }
         break;

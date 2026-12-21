@@ -46,6 +46,8 @@ Drafts that do not match the game yet: `func_0067ED70`, `select_top_two_eligible
 | `construct_dual_pool_white_transient_light_from_point_surface_query_candidate` | Same as the blue variant with the preset at D_006EC130 |
 | `construct_actor_surface_tagged_orange` | Builds a light from the preset at D_006EC1B0 placed at pos, binds it to the actor's surface group (byte 0x175) and creates the callback task that holds the ... |
 | `construct_dual_pool_blue_tinted_transient_light_from_surface_query_candidate` | Builds a light from the preset at D_006EC1F0 placed at pos, looks up the surface class under pos and creates the callback task holding its primary and ... |
+| `Task_FlickerThenFadeLight` | Flickers a light's red and green for a moment, fades it out, frees it and ends |
+| `Task_FadeOutRoomLights` | Fades a transient light's two records out over three frames along a curve, frees them and ends |
 | `func_006808F0` | Clears one 0x38-byte record and counts it off, when it exists and is in use |
 | `bind_cutscene_light_key_record_and_initialize_normalized_color_core_candidate` | Binds a light's key record in list 0 (or just remembers it for list 1): the colours as 0 to 1 values, the position, the floor class under it and a kind chosen ... |
 

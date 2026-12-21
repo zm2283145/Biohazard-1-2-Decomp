@@ -937,7 +937,8 @@ u32 D_0074DAA0[4] = {
 };
 
 u32 D_00709250[8] = {
-    (u32)func_006D1360, (u32)func_006D1360, (u32)func_006D1530, (u32)func_006DD160, (u32)func_006D1880,
+    (u32)func_006D1360, (u32)func_006D1360, (u32)func_006D1530, (u32)func_006DD160,
+    (u32)Thanatos_ScriptedLeapAlongRoute,
     0x00000000U, 0x00000000U, 0x00000000U,
 };
 

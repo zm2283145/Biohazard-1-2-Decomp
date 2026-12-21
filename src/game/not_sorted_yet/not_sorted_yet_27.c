@@ -940,3 +940,89 @@ void Effect_RunOwnerParticleBursts(Obj250L *p) {
     }
 }
 #endif
+
+#ifdef VERSION_F1
+/* One of the leech effects: its resource, the bone of the leech man it rides on and where on the bone. */
+typedef struct {
+    s16 id;
+    s16 bone;
+    f32 at[3];
+} LeechPartRow;
+
+/* Where on its bone (0xD8) a leech effect sits. */
+typedef struct {
+    u8 pad0[0xD8];
+    f32 at[3];          /* 0xD8 */
+} BoneEffectView;
+
+extern LeechPartRow D_006D4D10[];
+extern u16 gOptionsScenario[];
+void Effect_RunStepOrEndIfTargetGone(Obj250L *e);
+
+/* Puts the leeches on a leech man (kind 0x1B) in scenario 0x1C: the burst controller 0xB9
+   (Effect_RunOwnerParticleBursts) and 25 leech effects (27 for its def 8) from D_006D4D10, each riding on its bone
+   of the model at its offset; counts the sets it was given in unkD33. Only for an enemy (type 2) or type 0.
+   File 1 only. */
+void Leechman_SpawnLeechEffects(Thing *t) {
+    Obj250L *e;
+    LeechPartRow *row;
+    void *first;
+    s32 count;
+    s32 i;
+    void *second;
+    void *def[2];
+    void **parts;
+
+    if (gOptionsScenario[0] != 0x1C) {
+        return;
+    }
+    if (t == NULL) {
+        return;
+    }
+    switch (t->kind) {
+    case 0x1B:
+        break;
+    default:
+        return;
+    }
+    t->unkD33++;
+    count = 0x19;
+    if (t->type == 2) {
+        if (t->def == 8) {
+            count += 2;
+        }
+    } else if (t->type != 0) {
+        return;
+    }
+    if ((e = Effect_AllocForId(0xB9)) != NULL) {
+        e->visible = 0;
+        e->unk4 = 0x80;
+        e->update = Effect_RunOwnerParticleBursts;
+        e->kind = 0xB;
+        e->unk4 = 0x80;
+        e->draw = Effect_DrawQueuedPart;
+        e->target = t;
+        e->timer0 = 0;
+    }
+    for (i = 0, parts = &def[1]; i < count; i++) {
+        row = &D_006D4D10[i];
+        if ((e = Effect_AllocForId(row->id)) != NULL) {
+            Effect_SelectVariant(e, row->id, 0);
+            Effect_FindDefinition(e, def, e->unk206);
+            first = def[0];
+            second = *parts;
+            e->update = Effect_RunStepOrEndIfTargetGone;
+            e->kind = 0xB;
+            e->unk4 = i;
+            e->draw = Effect_DrawQueuedPart;
+            e->mtx = *(Mat44 **)(FIELD(t, u8 *, 0x34) + row->bone * 4 + 0x820);
+            flmatCopy((f32 *)&e->mtxCopy, e->mtx);
+            *(Vec3 *)((BoneEffectView *)e)->at = *(Vec3 *)row->at;
+            e->flags = 0x1A193;
+            Effect_InitParts(e, first, second, 0);
+            e->target = t;
+            e->owner = (DrawObjFull *)t;
+        }
+    }
+}
+#endif

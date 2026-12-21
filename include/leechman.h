@@ -67,7 +67,7 @@ s8 Leechman_FindNearestRoomPoint(DrawObjFull *o, f32 *out);
 s32 Enemy_HasTouchedCharacter(Thing *t);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(SndOwner *owner, s32 id, u8 table);
 s8 Room_StartPairCurveOnce(s8 room, s8 other);
-void func_00542390(Thing *t);
+void Leechman_SpawnLeechEffects(Thing *t);
 s32 Leechman_GetSpawnPoint(f32 *out, u8 room, s8 index);
 void Actor_StartDoorModelProgram(void *o, u8 model);
 u16 Enemy_GetBearingToPlayer(Thing *t, s8 p);

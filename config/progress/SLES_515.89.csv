@@ -48,7 +48,7 @@ address,size,name,source
 0x52dec0,368,Effect_CreateOwnedByMode,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x52e030,604,Effect_RunOwnedBurst,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x52e290,272,,
-0x52e3a0,512,,
+0x52e3a0,512,Leechman_SpawnLeechEffects,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x52e5a0,232,spawn_effect_b9_burst,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x52e690,96,,
 0x52e6f0,220,func_005426E0,src/game/not_sorted_yet/not_sorted_yet.c
@@ -1260,7 +1260,7 @@ address,size,name,source
 0x59b970,252,spawn_surface_effect1e,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x59ba70,160,,
 0x59bb10,160,construct_type17_effect_for_each_fixed_actor_candidate,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
-0x59bbb0,592,,
+0x59bbb0,580,Effect_SpawnCeilingDebris,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x59be00,528,,
 0x59c010,224,spawn_fade_effect51,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x59c0f0,132,Effect_Spawn54AtOffset,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
@@ -3567,7 +3567,7 @@ address,size,name,source
 0x6693c0,288,RoomLightSet_Load,src/game/rooms/lights/lights_3.c
 0x6694e0,56,RoomLightSet_Select,src/game/rooms/lights/lights_3.c
 0x669520,336,RoomLightSet_LightOn,src/game/rooms/lights/lights_3.c
-0x669670,144,,
+0x669670,132,RoomLightSet_LightOff,src/game/rooms/lights/lights_3.c
 0x669700,480,RoomLight_SetCurrent,src/game/rooms/lights/lights_2.c
 0x6698e0,260,RoomLight_Load,src/game/rooms/lights/lights_2.c
 0x6699f0,180,construct_positioned_dual_pool_transient,src/game/rooms/lights/lights_f1.c
@@ -3584,7 +3584,7 @@ address,size,name,source
 0x66a320,264,scan_sixty_four_auxiliary_lights,src/game/rooms/lights/lights.c
 0x66a430,100,route_global_light_publication,src/game/rooms/lights/lights.c
 0x66a4a0,124,func_00680C30,src/game/rooms/lights/lights.c
-0x66a520,112,,
+0x66a520,104,func_00680CA0,src/game/rooms/lights/lights.c
 0x66a590,108,allocate_lighting_primary_record,src/game/rooms/lights/lights.c
 0x66a600,168,score_light_payload,src/game/rooms/lights/lights.c
 0x66a6b0,204,evaluate_cosine_radial_light_weight,src/game/rooms/lights/lights.c
@@ -4207,14 +4207,14 @@ address,size,name,source
 0x69e920,84,CodeEntry_DigitsMatch,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x69e980,416,,
 0x69eb20,32,,
-0x69eb40,192,,
+0x69eb40,180,Job_ReleaseCameraAndPlayerFlag,src/game/not_sorted_yet/not_sorted_yet_38_f1.c
 0x69ec00,212,signal_category_nine_variant,src/game/not_sorted_yet/not_sorted_yet_22.c
 0x69ece0,2976,,
 0x69f880,288,Job_StepPairVerticalCurve,src/game/not_sorted_yet/job_step_pair_vertical_curve.c
 0x69f9a0,2784,,
 0x6a0480,1536,,
 0x6a0a80,236,Job_SpawnShotEffectAndLight,src/game/not_sorted_yet/not_sorted_yet_38_f1.c
-0x6a0b70,1024,,
+0x6a0b70,1012,Job_TurnRoomModelsAndBack,src/game/not_sorted_yet/not_sorted_yet_38_f1.c
 0x6a0f70,832,,
 0x6a12b0,504,Job_WatchRoomCounterAlarm,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x6a14b0,144,Job_SpawnEffectListThenSound,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
@@ -4289,12 +4289,12 @@ address,size,name,source
 0x6a51c0,292,Thing_StepCameraSequence,src/game/scripts/camera_step_sequence.c
 0x6a52f0,552,func_006D0150,src/game/scripts/scripts_12_f1.c
 0x6a5520,72,func_006D0360,src/game/scripts/scripts_2.c
-0x6a5570,1200,,
+0x6a5570,1196,Thanatos_ScriptedPatrolWalkStep,src/game/scripts/scripts_12_f1.c
 0x6a5a20,576,,
 0x6a5c60,388,func_006D0A80,src/game/scripts/scripts_2.c
 0x6a5df0,316,func_006D0C00,src/game/scripts/scripts_11_f1.c
 0x6a5f30,1060,Thanatos_ScriptedRouteAheadStep,src/game/scripts/scripts_12_f1.c
-0x6a6360,112,,
+0x6a6360,108,func_006D1150,src/game/scripts/scripts_f1.c
 0x6a63d0,304,,
 0x6a6500,112,func_006D12F0,src/game/scripts/scripts_2.c
 0x6a6570,468,func_006D1360,src/game/scripts/scripts_12_f1.c

@@ -121,7 +121,7 @@ void Effect_StartBelowActor(FallTask *t);
 void request_spatial_actor_sound_bank12(Thing *t, s32 id, s32 a);
 void Job_Clear(Job *job);
 void func_0059D490(void *o, u8 model);
-void func_005A7D80(void *task);
+void Task_FlickerThenFadeLight(void *task);
 s32 Enemy_IsRunByThisMachine(Thing *t);
 void Effect_UpdateSimple(Obj250L *e);
 
@@ -737,7 +737,7 @@ void Char_TakeStepMove(DrawObjFull *o) {
 /* Passes the task on to the cleanup function for tasks.
    File 2 only. */
 void func_005A90B0(void *task) {
-    func_005A7D80(task);
+    Task_FlickerThenFadeLight(task);
 }
 
 /* Shows the item a character holds in its hand. It waits a few frames (3 or 6, or 13 or 26 for the second kind of

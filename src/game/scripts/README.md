@@ -202,8 +202,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `script_op_warp_partner_to_room` | Script op 0x1A2: moves a player character to a room and place, restarts its state and binds the route to it (or refreshes its room transition) |
 | `script_op_set_partner_action` | Script op 0x1A3: sets a player character's scripted action and heading, restarts its state and, for another room's character, plays the reaction when the ... |
 | `Thanatos_ScriptedChaseRunStep` | A scripted Thanatos runs after its target and swipes once it is close |
+| `Thanatos_ScriptedLeapAlongRoute` | A scripted Thanatos leaps from waypoint to waypoint of its route a few times |
 | `Thanatos_ScriptedJumpAtTarget` | A scripted Thanatos leaps up and comes down on its target |
 | `Thanatos_ScriptedChaseWalkStep` | A scripted Thanatos walks after its target, by the route map when the way is blocked |
+| `Thanatos_ScriptedPatrolWalkStep` | A scripted Thanatos walks its route node to node until it sees a target |
 | `Thanatos_ScriptedRouteAheadStep` | A scripted Thanatos's route step: from node to node of the route map, the neighbour most nearly ahead each time |
 | `func_006D1150` | Picks the actor's target and, when found, runs func_006D3B60 on it; otherwise sets the stop bit and runs the handler for the actor's substate |
 | `func_006D20F0` | Copies the target's position into the actor's route and runs the handler for its substate; without a target runs func_006D3980 instead |

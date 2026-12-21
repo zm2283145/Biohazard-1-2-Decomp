@@ -435,14 +435,14 @@ s32 func_006CE2C0();
 s32 func_006CEB20();
 s32 func_006CEDB0();
 void func_006D0150();
-void func_006D03B0();
+void Thanatos_ScriptedPatrolWalkStep();
 void func_006D0A80();
 void func_006D0C00();
 void Thanatos_ScriptedRouteAheadStep();
 void func_006D11C0();
 void func_006D1360();
 void Scr_MotionStepSpawningFloorEffects();
-void func_006D1880();
+void Thanatos_ScriptedLeapAlongRoute();
 void Thanatos_ScriptedJumpAtTarget();
 void func_006D3370();
 s32 guard_mode_seven();
@@ -845,6 +845,5 @@ extern u32 D_0070E140[];
 extern u32 D_0070E160[];
 extern u32 D_0070E190[];
 extern u32 D_0070E1D0[];
-extern u32 D_0070E200[];
 
 #endif

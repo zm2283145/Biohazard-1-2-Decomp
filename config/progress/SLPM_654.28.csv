@@ -5770,7 +5770,7 @@ game,tick_surface_mark,0x541dd0,228,shared,src/game/not_sorted_yet/item_use_and_
 game,Effect_CreateOwnedByMode,0x541ec0,368,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
 game,Effect_RunOwnedBurst,0x542030,604,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
 game,Effect_PlaceAtWeaponMuzzle,0x542290,252,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
-game,func_00542390,0x542390,512,original,,False,False,True
+game,Leechman_SpawnLeechEffects,0x542390,512,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
 game,spawn_effect_b9_burst,0x542590,232,shared,src/game/not_sorted_yet/not_sorted_yet_12.c,False,False,True
 game,Effect_RunStepOrEndIfTargetGone,0x542680,80,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,Effect_ShowAndRunStep1,0x5426d0,16,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
@@ -6908,16 +6908,16 @@ game,bind_model_slot_to_external_pose_and_copy_current_pose,0x5a79e0,128,shared,
 game,unbind_model_slot_and_clear_external_pose_pointer,0x5a7a60,76,shared,src/game/not_sorted_yet/not_sorted_yet_21.c,False,False,True
 game,set_remapped_model_slot_style_word,0x5a7ab0,56,shared,src/game/not_sorted_yet/not_sorted_yet_21.c,False,False,True
 game,reset_all_128_model_slot_style_words_to_minus_one,0x5a7af0,52,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
-game,func_005A7B30,0x5a7b30,500,original,,False,False,True
+game,Task_FadeOutRoomLights,0x5a7b30,500,version,src/game/rooms/lights/lights_f1.c,False,False,True
 game,func_005A7D30,0x5a7d30,60,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,func_005A7D70,0x5a7d70,8,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
-game,func_005A7D80,0x5a7d80,528,original,,False,False,True
+game,Task_FlickerThenFadeLight,0x5a7d80,528,version,src/game/rooms/lights/lights_f1.c,False,False,True
 game,Task_StepColorFade,0x5a7f90,464,shared,src/game/not_sorted_yet/not_sorted_yet_5.c,False,False,True
 game,set_three_model_instance_scale_fields,0x5a8160,56,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,Task_KeepItemInHand,0x5a81a0,192,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate,0x5a8260,364,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,Item_FollowBoneBasis,0x5a83d0,444,shared,src/game/not_sorted_yet/item_follow_bone_basis.c,False,False,True
-game,func_005A8590,0x5a8590,668,original,,False,False,True
+game,Task_MoveItemAlongKeyCurves,0x5a8590,668,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,Eff_StepBonePeriodicD0,0x5a8830,392,shared,src/game/not_sorted_yet/not_sorted_yet_5.c,False,False,True
 game,start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate,0x5a89c0,324,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate,0x5a8b10,576,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
@@ -6983,7 +6983,7 @@ game,spawn_surface_effect89,0x5aee40,200,shared,src/game/not_sorted_yet/not_sort
 game,spawn_surface_effect1e,0x5aef10,244,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,construct_actor_attached_type32_effect_unless_definition_excludes_candidate,0x5af010,160,shared,src/game/not_sorted_yet/not_sorted_yet_17.c,False,False,True
 game,construct_type17_effect_for_each_fixed_actor_candidate,0x5af0b0,156,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
-game,func_005AF150,0x5af150,572,original,,False,False,True
+game,Effect_SpawnCeilingDebris,0x5af150,572,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,spawn_matrix_index_effect54_52_and_ten_randomized_53_parts_candidate,0x5af390,516,original,,False,False,True
 game,spawn_fade_effect51,0x5af5a0,224,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,Effect_Spawn54AtOffset,0x5af680,132,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
@@ -8862,7 +8862,7 @@ game,Crowd_ClearFigures,0x6631b0,136,shared,src/game/enemies/crowd/crowd.c,False
 game,Crowd_TakeFigure,0x663240,132,version,src/game/enemies/crowd/crowd_figures_f1.c,False,False,True
 game,Crowd_TakeRecord,0x6632d0,116,version,src/game/enemies/low_detail_zombie_f1.c,False,False,True
 game,CrowdProp_DrawSwayGroup,0x663350,520,shared,src/game/enemies/low_detail_zombie.c,False,False,True
-game,func_00663560,0x663560,500,original,,False,False,True
+game,func_00663560,0x663560,500,draft,src/game/enemies/low_detail_zombie_f1.c,False,True,True
 game,LowZombie_UpdateCrowd,0x663760,736,version,src/game/enemies/low_zombie_update_crowd_f1.c,False,False,True
 game,tick_six_node_curve_phases_and_random_heading_wander,0x663a40,896,original,,False,False,True
 game,LowZombie_DrawCrowd,0x663dc0,1032,shared,src/game/enemies/low_detail_zombie.c,False,False,True
@@ -10165,7 +10165,7 @@ game,Job_StepPairVerticalCurve,0x6ca820,288,shared,src/game/not_sorted_yet/job_s
 game,tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate,0x6ca940,2780,original,,False,False,True
 game,tick_actor_category_thirteen_binary_model_selection_sequence_candidate,0x6cb420,1524,original,,False,False,True
 game,Job_SpawnShotEffectAndLight,0x6cba20,236,version,src/game/not_sorted_yet/not_sorted_yet_38_f1.c,False,False,True
-game,func_006CBB10,0x6cbb10,1004,original,,False,False,True
+game,Job_TurnRoomModelsAndBack,0x6cbb10,1004,version,src/game/not_sorted_yet/not_sorted_yet_38_f1.c,False,False,True
 game,Job_PutFlagsByItemCountAndPair,0x6cbf00,832,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,Job_WatchRoomCounterAlarm,0x6cc240,504,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,Job_SpawnEffectListThenSound,0x6cc440,140,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
@@ -10240,7 +10240,7 @@ game,Thanatos_UpdateScripted,0x6cfd10,788,version,src/game/enemies/thanatos/than
 game,Thing_StepCameraSequence,0x6d0030,280,shared,src/game/scripts/camera_step_sequence.c,False,False,True
 game,func_006D0150,0x6d0150,528,version,src/game/scripts/scripts_12_f1.c,False,False,True
 game,func_006D0360,0x6d0360,72,shared,src/game/scripts/scripts_2.c,False,False,True
-game,func_006D03B0,0x6d03b0,1156,original,,False,False,True
+game,Thanatos_ScriptedPatrolWalkStep,0x6d03b0,1156,version,src/game/scripts/scripts_12_f1.c,False,False,True
 game,func_006D0840,0x6d0840,564,original,,False,False,True
 game,func_006D0A80,0x6d0a80,380,shared,src/game/scripts/scripts_2.c,False,False,True
 game,func_006D0C00,0x6d0c00,312,version,src/game/scripts/scripts_11_f1.c,False,False,True
@@ -10250,7 +10250,7 @@ game,func_006D11C0,0x6d11c0,296,version,src/game/scripts/scripts_11_f1.c,False,F
 game,func_006D12F0,0x6d12f0,112,shared,src/game/scripts/scripts_2.c,False,False,True
 game,func_006D1360,0x6d1360,464,version,src/game/scripts/scripts_12_f1.c,False,False,True
 game,Scr_MotionStepSpawningFloorEffects,0x6d1530,840,version,src/game/scripts/scripts_12_f1.c,False,False,True
-game,func_006D1880,0x6d1880,1856,original,,False,False,True
+game,Thanatos_ScriptedLeapAlongRoute,0x6d1880,1856,version,src/game/scripts/scripts_12_f1.c,False,False,True
 game,func_006D1FC0,0x6d1fc0,292,shared,src/game/scripts/scripts_6.c,False,False,True
 game,func_006D20F0,0x6d20f0,104,version,src/game/scripts/scripts_f1.c,False,False,True
 game,Thanatos_ScriptedChaseWalkStep,0x6d2160,1076,version,src/game/scripts/scripts_12_f1.c,False,False,True

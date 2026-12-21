@@ -768,7 +768,7 @@ apply_model_style_override_and_advance_interaction_records_candidate = 0x005A8D0
 bind_model_slot_to_external_pose_and_copy_current_pose = 0x005A8E50; // type:func
 unbind_model_slot_and_clear_external_pose_pointer = 0x005A8ED0; // type:func
 func_005A7D30 = 0x005A9070; // type:func
-func_005A7D80 = 0x005A90C0; // type:func
+Task_FlickerThenFadeLight = 0x005A90C0; // type:func
 // src: BEHAVIOUR steps keyframed RGB color fade into D_00470924 across D_0023A908
 Task_StepColorFade = 0x005A94C0; // type:func
 set_three_model_instance_scale_fields = 0x005A9690; // type:func guess
@@ -777,7 +777,7 @@ Task_KeepItemInHand = 0x005A96D0; // type:func
 resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate = 0x005A9790; // type:func
 // src: BEHAVIOUR aligns an attached item matrix and offset to a normalized character bone
 Item_FollowBoneBasis = 0x005A9900; // type:func
-func_005A8590 = 0x005A9AC0; // type:func
+Task_MoveItemAlongKeyCurves = 0x005A9AC0; // type:func
 // src: BEHAVIOUR emits periodic bone-15 effects during motion clip 0xD0
 Eff_StepBonePeriodicD0 = 0x005A9D70; // type:func
 start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate = 0x005A9F00; // type:func
@@ -2985,7 +2985,7 @@ func_006D0A80 = 0x006DADC0; // type:func
 func_006D12F0 = 0x006DB6F0; // type:func
 func_006D1360 = 0x006DB760; // type:func
 func_006D1530 = 0x006DB930; // type:func
-func_006D1880 = 0x006DBC80; // type:func
+Thanatos_ScriptedLeapAlongRoute = 0x006DBC80; // type:func
 func_006D1FC0 = 0x006DC3C0; // type:func
 func_006D2B30 = 0x006DD000; // type:func
 func_006D2C20 = 0x006DD0F0; // type:func

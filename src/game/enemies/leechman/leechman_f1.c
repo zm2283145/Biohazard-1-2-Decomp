@@ -71,7 +71,7 @@ u8 find_unowned_flagged_resource_id_by_group_and_content_candidate(u8 group, s32
 void func_340310(s16 x, s16 y, s16 z, f32 *m);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 s16 func_346C50(f32 *from, f32 *to);
-void func_00542390(Thing *t);
+void Leechman_SpawnLeechEffects(Thing *t);
 void Enemy_RunKnockbacks();
 void Leechman_SetStepTimers(Thing *t);
 s32 Leechman_TakeHit(Thing *t);
@@ -287,7 +287,7 @@ void Leechman_EmergeAtSpawnPoint(Thing *t) {
         }
         leech->wait = 3600 / gFrameStep;
         if (leech->unkD33 == 0) {
-            func_00542390(t);
+            Leechman_SpawnLeechEffects(t);
         }
         break;
     case 1:
@@ -390,7 +390,7 @@ void Leechman_Init(Thing *t) {
     }
     Leechman_SetStartMotion(t);
     if (leech->unkD33 == 0) {
-        func_00542390(t);
+        Leechman_SpawnLeechEffects(t);
     }
     create_callback_task(t, Leechman_UpdatePulses);
     if (is_session_offline() == 1) {

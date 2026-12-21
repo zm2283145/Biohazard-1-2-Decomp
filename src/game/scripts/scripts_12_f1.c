@@ -1106,3 +1106,299 @@ void Thanatos_ScriptedChaseRunStep(Thing *t) {
             t->turnSpeed * 4, 0x6AA4, 1);
     }
 }
+
+void func_006D3B60(Thing *t);
+
+/* A scripted Thanatos's patrol walk: it walks (motion 3) from route node to node, each time taking the neighbour
+   most nearly ahead, steering at its own turn speed, and ends the action (func_006D3980) when there is no next node
+   or its timer (D_0023B3D8) runs out. Unless unkD65 is set, a target within 250 makes it pick a calm action
+   (func_006D3B60); in action 1 step 0 it then starts to run (motion 4) at the speed func_006D2B30 gives.
+   func_006D0840 may switch it to its target on the way.
+   File 1 only. */
+void Thanatos_ScriptedPatrolWalkStep(Thing *t) {
+    RouteGoalView *g = (RouteGoalView *)t;
+    f32 speed;
+
+    t->parts[33] |= 1;
+    if (t->unkD65 == 0 && Thing_PickTarget(t, 0xFA)) {
+        func_006D3B60(t);
+        if (t->act[0] == 1 && t->act[1] == 0) {
+            speed = (f32)func_006D2B30(t);
+            if (speed) {
+                t->act[1] = 1;
+                t->parts[33] = 0;
+                or_primary_animation_track_flags_82(t);
+                func_006D36F0(t, 4, 0, speed, 10.0f);
+                return;
+            }
+        }
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        return;
+    }
+    switch (t->act[2]) {
+    case 0xFF:
+        t->nextNode = Nav_NeighbourToward(&g->goal.x, t->pos, t->node, 0, t->unkB9D, t->rot[1]);
+        if (t->nextNode == 0xFF) {
+            func_006D3980(t);
+            return;
+        }
+        if (D_00709516[0] != (u16)t->layers[0].motion) {
+            func_006D36F0(t, 3, 0, 0.0f, 10.0f);
+        } else {
+            tick_actor_animation_tracks_candidate(t, 1.0f);
+        }
+        if (Thing_IsInView(t, &g->goal.x, 0xAAA0) == 0) {
+            t->act[0] = 1;
+            t->act[1] = 2;
+            t->act[2] = 0xFF;
+            t->act[3] = 0;
+        } else {
+            t->act[2] = 1;
+            t->act[3] = 0;
+        }
+        t->timer1 = D_0023B3D8[random_number(1) & 3];
+        t->timer1 = t->timer1 / gFrameStep;
+        t->tellOthers = 0x3B;
+        return;
+    case 0:
+        t->act[2]++;
+        if (D_00709516[0] != (u16)t->layers[0].motion) {
+            func_006D36F0(t, 3, 0, 0.0f, 10.0f);
+        } else {
+            tick_actor_animation_tracks_candidate(t, 1.0f);
+        }
+        t->timer0 = 60 / gFrameStep;
+        break;
+    case 1:
+        if (func_006D0840(t)) {
+            tick_actor_animation_tracks_candidate(t, 1.0f);
+            return;
+        }
+        D_0023C020 = g->goal.x - t->pos[0];
+        D_0023C01C = g->goal.z - t->pos[2];
+        D_0023C018 = Math_SafeSqrt(D_0023C020 * D_0023C020 + D_0023C01C * D_0023C01C);
+        if (--t->timer0 <= 0) {
+            t->timer0 = 0;
+            if (D_0023C018 <= 100.0f) {
+                t->node = t->nextNode;
+                if (func_006D0840(t)) {
+                    return;
+                }
+                t->nextNode = Nav_NeighbourToward(&g->goal.x, t->pos, t->node, 0, t->unkB9D, t->rot[1]);
+                if (t->nextNode == 0xFF) {
+                    func_006D3980(t);
+                    return;
+                }
+                t->tellOthers = 0x44;
+                if (Thing_IsInView(t, &g->goal.x, 0x71C) == 0) {
+                    return;
+                }
+                t->act[2] = 1;
+                t->timer1 = D_0023B3D8[random_number(1) & 3];
+                t->timer1 = t->timer1 / gFrameStep;
+            }
+        }
+        if (t->targetHidden != 0) {
+            t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
+                t->turnSpeed, 0xE38, 0);
+        } else {
+            t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
+                t->turnSpeed, 0x6AA4, t->unkC84);
+        }
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        break;
+    }
+    if (--t->timer1 <= 0) {
+        func_006D3980(t);
+    }
+}
+
+/* Its jumps: what its speed gains a frame (0xCC), its speed (0xD58), that it has landed (0xD6D) and its route step
+   (0xD6F, as func_006D1FC0 keeps it). */
+typedef struct {
+    u8 pad0[0xCC];
+    f32 accel[3];           /* 0xCC */
+    u8 padD8[0xD58 - 0xD8];
+    f32 vel[3];             /* 0xD58 */
+    u8 padD64[0xD6D - 0xD64];
+    u8 landed;              /* 0xD6D */
+    u8 padD6E;
+    u8 step;                /* 0xD6F */
+} LeapsView;
+
+extern s8 D_0023B3B8[4];
+void func_006D1FC0(Thing *t);
+
+/* A scripted Thanatos's run of leaps: like Thanatos_ScriptedJumpAtTarget it crouches, leaps up and comes down,
+   but each time it comes down on the next waypoint of its route (func_006D1FC0, starting at a random one), and it
+   leaps again 30 frames into each landing until its count of leaps (D_0023B3B8, 1 to 4 picked at random) runs out.
+   Each landing raises dust (0x81) and sets landed; the last ends the action (func_006D3980) when its motion ends.
+   File 1 only. */
+void Thanatos_ScriptedLeapAlongRoute(Thing *t) {
+    LeapsView *v = (LeapsView *)t;
+    Mat44 m;
+    Vec3 dir;
+    Vec3 fwd;
+    s16 ang[4];
+    s16 ang2[4];
+
+    switch (t->act[2]) {
+    case 0xFF:
+        t->timer1 = D_0023B3B8[random_number(1) & 3];
+        v->step = random_number(1) & 0xF;
+        v->step++;
+        t->tellOthers = 0x57;
+        /* fall through */
+    case 0:
+        t->act[3] = 0;
+        if (D_0070951C[0] != (u16)t->layers[0].motion) {
+            t->act[2] = 2;
+            if (D_0070956A[0] != (u16)t->layers[0].motion) {
+                func_006D36F0(t, 0x11, 0, 0.0f, 10.0f);
+            }
+            fwd.x = 0.0f;
+            fwd.z = 15.0f;
+            fwd.y = 0.0f;
+            func_00340310(t->rot[0], t->rot[1], t->rot[2], &m);
+            flvecApplyMat33(&dir, &fwd, &m);
+            *(Vec3 *)v->vel = dir;
+            v->vel[1] = 150.0f;
+            v->accel[0] = 0.0f;
+            v->accel[1] = -5.0f;
+            v->accel[2] = 0.0f;
+            break;
+        }
+        t->act[2] = 1;
+        func_006D36F0(t, 5, 0, 0.0f, 5.0f);
+        t->parts[33] |= 1;
+        return;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            t->act[2]++;
+            func_006D36F0(t, 0x11, 0, 0.0f, 10.0f);
+            fwd.x = 0.0f;
+            fwd.z = 15.0f;
+            fwd.y = 0.0f;
+            func_00340310(t->rot[0], t->rot[1], t->rot[2], &m);
+            flvecApplyMat33(&dir, &fwd, &m);
+            *(Vec3 *)v->vel = dir;
+            v->vel[1] = 150.0f;
+            v->accel[0] = 0.0f;
+            v->accel[1] = -5.0f;
+            v->accel[2] = 0.0f;
+        }
+        return;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (!(t->layers[0].frame < 36.0f)) {
+            t->act[2]++;
+            t->noHitTimer = 0xFF;
+            t->castsShadow = 0;
+        }
+        break;
+    case 3:
+        t->noFloor = 1;
+        t->moveFlags = 1;
+        t->noHitTimer = 0xFF;
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        t->pos[1] += v->vel[1];
+        v->vel[1] += v->accel[1];
+        t->pos[0] += v->vel[0];
+        v->vel[0] += v->accel[0];
+        t->pos[2] += v->vel[2];
+        v->vel[2] += v->accel[2];
+        if (v->vel[1] < 0.0f) {
+            t->act[2]++;
+        }
+        break;
+    case 4:
+        t->noFloor = 1;
+        t->moveFlags = 1;
+        t->noHitTimer = 0xFF;
+        t->act[2]++;
+        D_0023C020 = ((RouteGoalView *)t)->goal.x - t->pos[0];
+        D_0023C01C = ((RouteGoalView *)t)->goal.z - t->pos[2];
+        D_0023C018 = Math_SafeSqrt(D_0023C020 * D_0023C020 + D_0023C01C * D_0023C01C);
+        t->timer0 = D_0023C018 / 1000.0f;
+        t->timer0 = t->timer0 / gFrameStep;
+        break;
+    case 5:
+        t->noFloor = 1;
+        t->moveFlags = 1;
+        t->noHitTimer = 0xFF;
+        if (--t->timer0 <= 0) {
+            t->act[2]++;
+            t->castsShadow = 1;
+            Enemy_PlayVariedSoundAtFrame(t->layers[0].frame, t, 0x33, 1, 1.0f);
+            if (t->act[3] < 2) {
+                t->act[3] = 0x63;
+                func_006D1FC0(t);
+                Geom_PitchAndHeadingTo(ang, t->pos, D_0023C028->pos);
+                t->rot[1] = ang[1];
+            }
+        }
+        break;
+    case 6:
+        t->noFloor = 1;
+        t->moveFlags = 1;
+        t->noHitTimer = 0xFF;
+        t->pos[1] += v->vel[1];
+        v->vel[1] += v->accel[1];
+        if (t->pos[1] < t->floorY) {
+            if (--t->timer1 <= 0) {
+                t->act[2] = 8;
+            } else {
+                t->act[2]++;
+            }
+            t->pos[1] = t->floorY;
+            func_006D36F0(t, 0x12, 0, 0.0f, 10.0f);
+            clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+            flmatInit(&m);
+            Effect_SpawnWithCounter(0x81, &m, t->pos, 0);
+            v->landed = 1;
+        }
+        break;
+    case 7:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (!(t->layers[0].frame < 30.0f)) {
+            t->act[2] = 2;
+            t->act[3] = 0;
+            fwd.x = 0.0f;
+            fwd.z = 15.0f;
+            fwd.y = 0.0f;
+            func_00340310(t->rot[0], t->rot[1], t->rot[2], &m);
+            flvecApplyMat33(&dir, &fwd, &m);
+            *(Vec3 *)v->vel = dir;
+            v->vel[1] = 150.0f;
+            v->accel[0] = 0.0f;
+            v->accel[1] = -5.0f;
+            v->accel[2] = 0.0f;
+            func_006D36F0(t, 0x11, 0, 20.0f, 16.0f);
+        }
+        break;
+    case 8:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            func_006D3980(t);
+            return;
+        }
+        break;
+    }
+    switch (t->act[3]) {
+    case 0:
+        if (D_0070951C[0] != (u16)t->layers[0].motion && D_00709522[0] != (u16)t->layers[0].motion) {
+            t->act[3]++;
+            t->timer3 = random_number(1) & 0x7F;
+            t->timer3 = t->timer3 + 0x3F;
+            t->timer3 = t->timer3 & 0x7F;
+        }
+        break;
+    case 1:
+        if (--t->timer3 <= 0 && t->act[2] >= 4) {
+            t->act[3]++;
+            func_006D1FC0(t);
+            Geom_PitchAndHeadingTo(ang2, t->pos, D_0023C028->pos);
+            t->rot[1] = ang2[1];
+        }
+        break;
+    }
+}

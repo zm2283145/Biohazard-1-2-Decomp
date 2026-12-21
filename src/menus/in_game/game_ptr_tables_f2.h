@@ -718,7 +718,7 @@ void func_006D0A80();
 void func_006D12F0();
 void func_006D1360();
 void func_006D1530();
-void func_006D1880();
+void Thanatos_ScriptedLeapAlongRoute();
 void func_006D3320();
 void func_006D3370();
 void func_006D5890();

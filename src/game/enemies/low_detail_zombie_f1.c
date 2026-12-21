@@ -38,3 +38,50 @@ void Crowd_PickRandomPointAhead(s32 heading, f32 *out, f32 radius) {
     func_00340310(0, heading, 0, m);
     flvecApplyMat33(out, v, m);
 }
+
+#ifdef NON_MATCHING /* 3 words: the original reloads the figure number into a2 for the last print, this gives a0 */
+extern f32 D_00710A80[][3];
+extern s32 D_0023BF38;
+extern s8 D_0023BF40;
+extern u32 D_00306500[];
+extern u32 D_00306508[];
+extern char D_0070BBD0[];
+extern char D_0070BBE0[];
+
+s32 is_session_submode_1_or_2(void);
+void disabled_positioned_debug_text_sink(s32 x, s32 y, const char *fmt, ...);
+
+/* Debug tool for the crowd: unless the session is in submode 1 or 2, the held pad bits 4/8 and 1/2 move the chosen
+   figure's place in D_00710A80 by 10 along x and z, a press of 0x20 picks the next figure, and its number and place
+   are printed with the (disabled) debug text.
+   File 1 only. */
+void func_00663560(void) {
+    u32 pad;
+
+    if (is_session_submode_1_or_2() == 1) {
+        return;
+    }
+    pad = D_00306508[0];
+    if (pad & 4) {
+        D_00710A80[D_0023BF38][0] += 10.0f;
+    }
+    if (pad & 8) {
+        D_00710A80[D_0023BF38][0] -= 10.0f;
+    }
+    if (pad & 1) {
+        D_00710A80[D_0023BF38][2] += 10.0f;
+    }
+    if (pad & 2) {
+        D_00710A80[D_0023BF38][2] -= 10.0f;
+    }
+    if (D_00306500[0] == 0x20) {
+        D_0023BF38++;
+    }
+    if (D_0023BF38 >= D_0023BF40) {
+        D_0023BF38 = 0;
+    }
+    disabled_positioned_debug_text_sink(2, 0x2B, D_0070BBD0, D_0023BF38);
+    disabled_positioned_debug_text_sink(2, 0x2C, D_0070BBE0, D_00710A80[D_0023BF38][0], D_00710A80[D_0023BF38][1],
+                                        D_00710A80[D_0023BF38][2]);
+}
+#endif

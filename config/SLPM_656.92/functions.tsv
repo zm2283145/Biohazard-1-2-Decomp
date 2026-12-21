@@ -1114,14 +1114,14 @@ game	005A8ED0	19	unbind_model_slot_and_clear_external_pose_pointer	C
 game	005A8F20	83	func_005A8F20	left	68E900 68E550 545800
 game	005A9070	15	func_005A7D30	C	5A90C0
 game	005A90B0	2	func_005A90B0	C	5A90C0
-game	005A90C0	124	func_005A7D80	left	68E900 545800
+game	005A90C0	124	Task_FlickerThenFadeLight	left	68E900 545800
 game	005A92B0	129	func_005A92B0	left	68E900 545800
 game	005A94C0	116	Task_StepColorFade	C	545800
 game	005A9690	14	set_three_model_instance_scale_fields	C	
 game	005A96D0	48	Task_KeepItemInHand	C	5A9790 564B20 545800
 game	005A9790	91	resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate	C	588B20 588BF0 564FA0 5A9900
 game	005A9900	111	Item_FollowBoneBasis	C	
-game	005A9AC0	170	func_005A8590	left	564FA0 5B3B70 564B20 545800
+game	005A9AC0	170	Task_MoveItemAlongKeyCurves	left	564FA0 5B3B70 564B20 545800
 game	005A9D70	98	Eff_StepBonePeriodicD0	C	5AFCA0 545800
 game	005A9F00	109	start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate	C	588650 543080 585E20 545800
 game	005AA0C0	168	request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate	C	
@@ -4569,7 +4569,7 @@ game	006DB550	101	func_006DB550	left	6DDBE0 55EB00 6DDEA0 6DAB90
 game	006DB6F0	28	func_006D12F0	C	
 game	006DB760	116	func_006D1360	C	6DDBE0 55EB00 613CF0 6DDEA0
 game	006DB930	210	func_006D1530	left	6DDBE0 55EB00 5B27E0 6DDEA0
-game	006DBC80	464	func_006D1880	left	6DDBE0 55EB00 57D840 6DC3C0 55EF80 5B27E0 6DDEA0
+game	006DBC80	464	Thanatos_ScriptedLeapAlongRoute	left	6DDBE0 55EB00 57D840 6DC3C0 55EF80 5B27E0 6DDEA0
 game	006DC3C0	73	func_006D1FC0	C	
 game	006DC4F0	27	func_006DC4F0	C	6DDEA0
 game	006DC560	281	func_006DC560	left	6DE5A0 613CF0 6DDBE0 55EF80 6DD000 55EFF0 55EB00 6DAB90 611690 6DE300 6DE570 610B10 613E30

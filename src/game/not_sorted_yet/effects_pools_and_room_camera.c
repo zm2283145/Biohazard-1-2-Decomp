@@ -54,7 +54,7 @@ void Shot_Free(void *p);
 void Char_SaveStart(DrawObjFull *o);
 s32 Effect_UpdateOnJoint(DrawObjFull *o);
 void Job_Clear(void *j);
-void func_005A7D80(void);
+void Task_FlickerThenFadeLight(void);
 void Job_SetStepOfOwnJob(void *h, s32 category,
                                                                                               s32 phase);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
@@ -886,13 +886,13 @@ void func_005A7D30(DrawObjFull *o) {
             o->act[0] = 3;
         }
     }
-    func_005A7D80();
+    Task_FlickerThenFadeLight();
 }
 
 /* Passes straight on to the common effect update.
    File 1 only. */
 void func_005A7D70(void) {
-    func_005A7D80();
+    Task_FlickerThenFadeLight();
 }
 
 /* Each frame, holds the room camera on this machine's player: behind and turning with the character while it uses

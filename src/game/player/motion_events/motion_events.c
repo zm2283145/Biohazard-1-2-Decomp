@@ -66,7 +66,7 @@ void motion_event_callback_59fca0_no_op(void);
 void motion_event_callback_5a04e0_no_op(void);
 void spawn_node41_effect_on_bank_one_animation_crossing_candidate(s32 frame, DrawObjFull *o, s32 a, f32 speed);
 s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, s32 layer, f32 frame, f32 speed);
-void func_005A8590(void);
+void Task_MoveItemAlongKeyCurves(void);
 
 /* The position of bone 15 of o's model. */
 #define BONE_15_POS(o) (((Mat44 **)((u8 *)(o)->model + 0x820))[15]->m[3])
@@ -179,7 +179,7 @@ void dispatch_extended_actor_ce_effect_sparse_types_to_fifteen_handlers(DrawObjF
 void create_class_two_actor_callback(s32 frame, DrawObjFull *o, f32 speed) {
     if (o->character == 2) {
         if (animation_event_crosses_frame_candidate_00543460(o, 1, (f32)frame, speed)) {
-            create_callback_task(o, func_005A8590);
+            create_callback_task(o, Task_MoveItemAlongKeyCurves);
         }
     }
 }

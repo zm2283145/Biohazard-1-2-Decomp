@@ -153,7 +153,7 @@ extern u8 func_0063FC40[];
 extern u8 func_0063FED0[];
 extern u8 Job_SlideModelSlotPair[];
 extern u8 func_006C7B30[];
-extern u8 func_006CBB10[];
+extern u8 Job_TurnRoomModelsAndBack[];
 extern u8 Job_PutFlagsByItemCountAndPair[];
 extern u8 Job_WatchRoomCounterAlarm[];
 extern u8 Job_SpawnEffectListThenSound[];

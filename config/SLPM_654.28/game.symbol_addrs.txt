@@ -2626,6 +2626,10 @@ unbind_model_slot_and_clear_external_pose_pointer = 0x005A7A60; // type:func
 set_remapped_model_slot_style_word = 0x005A7AB0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 reset_all_128_model_slot_style_words_to_minus_one = 0x005A7AF0; // type:func
+// src: BEHAVIOUR fades a transient light out over three frames, then frees it
+Task_FadeOutRoomLights = 0x005A7B30; // type:func
+// src: BEHAVIOUR flickers a light, fades it out, then frees it
+Task_FlickerThenFadeLight = 0x005A7D80; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 set_three_model_instance_scale_fields = 0x005A8160; // type:func guess
 // src: BEHAVIOUR counts a timer down and ends when the owner leaves action 1 steps 0x38, 0x3E, 0x3F, 0x40, freeing the item model and the task
@@ -2634,6 +2638,8 @@ Task_KeepItemInHand = 0x005A81A0; // type:func
 resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate = 0x005A8260; // type:func
 // src: BEHAVIOUR aligns an attached item matrix and offset to a normalized character bone
 Item_FollowBoneBasis = 0x005A83D0; // type:func
+// src: BEHAVIOUR callback task that moves an item along two key curves
+Task_MoveItemAlongKeyCurves = 0x005A8590; // type:func
 // src: BEHAVIOUR emits periodic bone-15 effects during motion clip 0xD0
 Eff_StepBonePeriodicD0 = 0x005A8830; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -2724,6 +2730,8 @@ construct_context_attached_type15_effect_with_random_counter_candidate = 0x005AE
 construct_actor_attached_type32_effect_unless_definition_excludes_candidate = 0x005AF010; // type:func
 // src: COMMUNITY unverified community label (probable)
 construct_type17_effect_for_each_fixed_actor_candidate = 0x005AF0B0; // type:func
+// src: BEHAVIOUR the debris an alpha hunter brings down as it drops in
+Effect_SpawnCeilingDebris = 0x005AF150; // type:func
 // src: COMMUNITY unverified community label (probable)
 spawn_matrix_index_effect54_52_and_ten_randomized_53_parts_candidate = 0x005AF390; // type:func
 // src: BEHAVIOUR spawns effect 0x54 on a matrix at the given offset (origin when NULL)
@@ -6646,6 +6654,10 @@ Thanatos_Update = 0x006BE760; // type:func
 Thanatos_UpdateScripted = 0x006CFD10; // type:func
 // src: BEHAVIOUR a scripted Thanatos's route step (from node to node, the neighbour ahead)
 Thanatos_ScriptedRouteAheadStep = 0x006D0D40; // type:func
+// src: BEHAVIOUR a scripted Thanatos walks its route node to node until it sees a target
+Thanatos_ScriptedPatrolWalkStep = 0x006D03B0; // type:func
+// src: BEHAVIOUR a scripted Thanatos leaps from waypoint to waypoint of its route
+Thanatos_ScriptedLeapAlongRoute = 0x006D1880; // type:func
 // src: BEHAVIOUR a scripted Thanatos walks after its target
 Thanatos_ScriptedChaseWalkStep = 0x006D2160; // type:func
 // src: BEHAVIOUR a scripted Thanatos leaps up and comes down on its target
@@ -6729,6 +6741,8 @@ tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate =
 tick_actor_category_thirteen_binary_model_selection_sequence_candidate = 0x006CB420; // type:func
 // src: BEHAVIOUR a pose shot, effect 0x8E and a blue light at one of two preset positions, sound 0xC6, then ends
 Job_SpawnShotEffectAndLight = 0x006CBA20; // type:func
+// src: BEHAVIOUR turns the room models one way and back, then frees the player
+Job_TurnRoomModelsAndBack = 0x006CBB10; // type:func
 // src: BEHAVIOUR job raising player flags from an item count and which character pair is here
 Job_PutFlagsByItemCountAndPair = 0x006CBF00; // type:func
 // src: BEHAVIOUR waits for bit 0x8000 of event flag word 0, plays sound 0x38 once, ends
@@ -8447,6 +8461,8 @@ Effect_FindFirstOfKind = 0x005AFC90; // type:func
 Overlay_EmptyStub = 0x00682800; // type:func guess
 // src: BEHAVIOUR offset from the weapon table turned by the item's matrix, plus the item's position
 Effect_PlaceAtWeaponMuzzle = 0x00542290; // type:func guess
+// src: BEHAVIOUR puts the leech effects on a leech man in the scenario that has them
+Leechman_SpawnLeechEffects = 0x00542390; // type:func
 // src: BEHAVIOUR first entry makes a pose shot, the other four each a three-part effect; then Job_Clear
 Job_SpawnShotAndEffectsFromTables = 0x00544960; // type:func guess
 // src: BEHAVIOUR the same two calls as three other copies

@@ -48,7 +48,7 @@ game	00541DD0	57	tick_surface_mark	C	620530
 game	00541EC0	92	Effect_CreateOwnedByMode	C	620B70 621600 560400 620C50
 game	00542030	151	Effect_RunOwnedBurst	C	542290 541EC0 620ED0 621540 620530
 game	00542290	63	Effect_PlaceAtWeaponMuzzle	C	
-game	00542390	128	func_00542390	left	620B70 621600 560400 620C50
+game	00542390	128	Leechman_SpawnLeechEffects	C	620B70 621600 560400 620C50
 game	00542590	58	spawn_effect_b9_burst	C	620DB0
 game	00542680	20	Effect_RunStepOrEndIfTargetGone	C	
 game	005426D0	4	Effect_ShowAndRunStep1	C	5426E0
@@ -1186,16 +1186,16 @@ game	005A79E0	32	bind_model_slot_to_external_pose_and_copy_current_pose	C
 game	005A7A60	19	unbind_model_slot_and_clear_external_pose_pointer	C	
 game	005A7AB0	14	set_remapped_model_slot_style_word	C	
 game	005A7AF0	13	reset_all_128_model_slot_style_words_to_minus_one	C	
-game	005A7B30	125	func_005A7B30	left	680CA0 6808F0 5436F0
+game	005A7B30	125	Task_FadeOutRoomLights	C	680CA0 6808F0 5436F0
 game	005A7D30	15	func_005A7D30	C	5A7D80
 game	005A7D70	2	func_005A7D70	C	5A7D80
-game	005A7D80	132	func_005A7D80	left	680CA0 5436F0
+game	005A7D80	132	Task_FlickerThenFadeLight	C	680CA0 5436F0
 game	005A7F90	116	Task_StepColorFade	C	5436F0
 game	005A8160	14	set_three_model_instance_scale_fields	C	
 game	005A81A0	48	Task_KeepItemInHand	C	5A8260 5609F0 5436F0
 game	005A8260	91	resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate	C	583C90 583D60 560E80 5A83D0
 game	005A83D0	111	Item_FollowBoneBasis	C	
-game	005A8590	167	func_005A8590	left	560E80 5609F0 5436F0
+game	005A8590	167	Task_MoveItemAlongKeyCurves	C	560E80 5609F0 5436F0
 game	005A8830	98	Eff_StepBonePeriodicD0	C	5AD2D0 5436F0
 game	005A89C0	81	start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate	C	5837B0 540080 581320 5436F0
 game	005A8B10	144	request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate	C	
@@ -1261,7 +1261,7 @@ game	005AEE40	50	spawn_surface_effect89	C	5E5B40 620DB0 5BA250
 game	005AEF10	61	spawn_surface_effect1e	C	5E5B40 620DB0 621770
 game	005AF010	40	construct_actor_attached_type32_effect_unless_definition_excludes_candidate	C	620280
 game	005AF0B0	39	construct_type17_effect_for_each_fixed_actor_candidate	C	620280
-game	005AF150	143	func_005AF150	left	620DB0 620B70 621600
+game	005AF150	143	Effect_SpawnCeilingDebris	C	620DB0 620B70 621600
 game	005AF390	129	spawn_matrix_index_effect54_52_and_ten_randomized_53_parts_candidate	left	620DB0 620DA0
 game	005AF5A0	56	spawn_fade_effect51	C	551650 620DB0
 game	005AF680	33	Effect_Spawn54AtOffset	C	620DB0
@@ -4443,7 +4443,7 @@ game	006CA820	72	Job_StepPairVerticalCurve	C	543800 551690 5403E0 588E30
 game	006CA940	695	tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate	left	589C90 540CC0 58EB70 551690 5A79E0 574C00 5403E0 5405F0 574F30 574C10 5A7A60 543800 58EBC0 588E30
 game	006CB420	381	tick_actor_category_thirteen_binary_model_selection_sequence_candidate	left	589C90 540CC0 58EB70 574C00 551690 5405F0 543800 5403E0 58EBC0 588E30
 game	006CBA20	59	Job_SpawnShotEffectAndLight	C	552800 620DA0 6804C0 588E30
-game	006CBB10	251	func_006CBB10	left	58EB70 540CC0 543800 551690 58EBC0 5405F0 5400E0 588E30 589C90
+game	006CBB10	251	Job_TurnRoomModelsAndBack	C	58EB70 540CC0 543800 551690 58EBC0 5405F0 5400E0 588E30 589C90
 game	006CBF00	208	Job_PutFlagsByItemCountAndPair	C	5C6330 5C63D0 5405F0 5403E0 588E30
 game	006CC240	126	Job_WatchRoomCounterAlarm	C	5403E0 588E30
 game	006CC440	35	Job_SpawnEffectListThenSound	C	5AE290 588E30
@@ -4518,7 +4518,7 @@ game	006CFD10	197	Thanatos_UpdateScripted	C	579440 604750 6D4070 60EB00 5AF710 6
 game	006D0030	70	Thing_StepCameraSequence	C	58EC30
 game	006D0150	132	func_006D0150	C	60DFA0 6D36F0 6D3980
 game	006D0360	18	func_006D0360	C	576A70
-game	006D03B0	289	func_006D03B0	left	604000 6D3B60 6D2B30 55C520 6D36F0 55C030 602480 6D3980 6055F0 6D0840 605690
+game	006D03B0	289	Thanatos_ScriptedPatrolWalkStep	C	604000 6D3B60 6D2B30 55C520 6D36F0 55C030 602480 6D3980 6055F0 6D0840 605690
 game	006D0840	141	func_006D0840	left	60EF30 604690
 game	006D0A80	95	func_006D0A80	C	6D36F0 55C030 6055F0
 game	006D0C00	78	func_006D0C00	C	6D36F0 55C030
@@ -4528,7 +4528,7 @@ game	006D11C0	74	func_006D11C0	C	6D36F0 55C030 6D3980 6D0840
 game	006D12F0	28	func_006D12F0	C	
 game	006D1360	116	func_006D1360	C	6D36F0 55C030 6055F0 6D3980
 game	006D1530	210	Scr_MotionStepSpawningFloorEffects	C	6D36F0 55C030 5AFD60 6D3980
-game	006D1880	464	func_006D1880	left	6D36F0 55C030 578E40 6D1FC0 55C4B0 5AFD60 6D3980
+game	006D1880	464	Thanatos_ScriptedLeapAlongRoute	C	6D36F0 55C030 578E40 6D1FC0 55C4B0 5AFD60 6D3980
 game	006D1FC0	73	func_006D1FC0	C	
 game	006D20F0	26	func_006D20F0	C	6D3980
 game	006D2160	269	Thanatos_ScriptedChaseWalkStep	C	6055F0 6D36F0 55C4B0 6D2B30 55C520 55C030 6D0840 6035C0 6D3DD0 6D4040 602A20 605690

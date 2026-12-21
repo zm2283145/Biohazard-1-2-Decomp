@@ -372,3 +372,62 @@ s32 average_joint_points(DrawObjFull *o, s8 *joints, f32 (*offsets)[3], f32 *out
     }
     return used;
 }
+
+#ifdef VERSION_F1
+/* What the falling pieces below use of an effect: its speed and what it gains a frame. */
+typedef struct {
+    u8 pad0[0xC0];
+    f32 vel[3];         /* 0xC0 */
+    f32 acc[3];         /* 0xCC */
+} PieceView;
+
+extern f32 D_00239D20;
+extern f32 D_00239E40;
+void Effect_UpdateDelayed(Obj250L *e);
+void Effect_UpdateTumblingFragment(Obj250L *e);
+void Effect_SelectVariant(Obj250L *e, s16 id, s32 variant);
+
+/* The debris an alpha hunter brings down as it drops into the room: effect 0x7D 100 units above it after a delay,
+   and 8 pieces of 0x7E, each 120 units above it give or take 32, that wait 30 to 37 frames, then tumble out and
+   fall (Effect_UpdateTumblingFragment).
+   File 1 only. */
+void Effect_SpawnCeilingDebris(DrawObjFull *o) {
+    Obj250L *e;
+    s32 n;
+    f32 at[3];
+
+    at[0] = o->pos[0];
+    at[1] = 100.0f + o->pos[1];
+    at[2] = o->pos[2];
+    if ((e = Effect_Spawn(NULL, at, 0xC, 0x7D, 0, 0x1A193, Effect_UpdateDelayed)) != NULL) {
+        e->timer0 = 0;
+        e->unkF0 = 80.0f;
+    }
+    n = 8;
+    do {
+        if ((e = Effect_AllocForId(0x7E)) != NULL) {
+            PieceView *v = (PieceView *)e;
+
+            Effect_SelectVariant(e, 0x7E, 0);
+            e->active = 1;
+            e->visible = 0;
+            e->update = Effect_UpdateTumblingFragment;
+            e->draw = D_00341EB0;
+            e->kind = 0x24;
+            e->mtx = NULL;
+            e->flags = 0x8193;
+            e->unk1F4 = D_00363950;
+            e->unk30 = 0;
+            e->pos.x = o->pos[0] + (f32)(random_number(1) & 0x3F) - 32.0f;
+            e->pos.y = 120.0f + (o->pos[1] + (f32)(random_number(1) & 0x3F) - 32.0f);
+            e->pos.z = o->pos[2] + (f32)(random_number(1) & 0x3F) - 32.0f;
+            v->vel[1] = 3.0f + (f32)(random_number(1) & 3);
+            v->vel[2] = (f32)(random_number(1) & 0x3F) / 10.0f;
+            v->acc[1] = D_00239D20;
+            e->timer0 = (random_number(1) & 7) + 0x1E;
+            e->timer3 = 3;
+            e->unkF0 = D_00239E40;
+        }
+    } while (--n != 0 && e != NULL);
+}
+#endif

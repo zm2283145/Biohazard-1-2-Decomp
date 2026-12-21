@@ -244,7 +244,7 @@ u32 D_00708230[24] = {
     (u32)Job_StepPairVerticalCurve,
     (u32)tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate,
     (u32)tick_actor_category_thirteen_binary_model_selection_sequence_candidate,
-    (u32)Job_SpawnShotEffectAndLight, (u32)func_006CBB10,
+    (u32)Job_SpawnShotEffectAndLight, (u32)Job_TurnRoomModelsAndBack,
     (u32)Job_PutFlagsByItemCountAndPair, (u32)Job_WatchRoomCounterAlarm, (u32)Job_SpawnEffectListThenSound, (u32)spawn_job_effects,
     (u32)Job_PlaySoundWhenFlagSet, (u32)Job_Clear, 0x00000000U, 0x00000000U,
 };

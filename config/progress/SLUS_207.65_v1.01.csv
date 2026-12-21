@@ -48,7 +48,7 @@ address,size,name,source
 0x571ec0,368,Effect_CreateOwnedByMode,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x572030,604,Effect_RunOwnedBurst,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x572290,260,Effect_PlaceAtWeaponMuzzle,src/game/not_sorted_yet/not_sorted_yet_27.c
-0x5723a0,512,,
+0x5723a0,512,Leechman_SpawnLeechEffects,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x5725a0,232,spawn_effect_b9_burst,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x572690,80,Effect_RunStepOrEndIfTargetGone,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5726f0,220,func_005426E0,src/game/not_sorted_yet/not_sorted_yet.c
@@ -1259,7 +1259,7 @@ address,size,name,source
 0x5df8c0,252,spawn_surface_effect1e,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5df9c0,160,,
 0x5dfa60,160,construct_type17_effect_for_each_fixed_actor_candidate,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
-0x5dfb00,592,,
+0x5dfb00,580,Effect_SpawnCeilingDebris,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5dfd50,528,,
 0x5dff60,224,spawn_fade_effect51,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5e0040,132,Effect_Spawn54AtOffset,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
@@ -4428,7 +4428,7 @@ address,size,name,source
 0x6fdbc0,2784,,
 0x6fe6a0,1536,,
 0x6feca0,236,Job_SpawnShotEffectAndLight,src/game/not_sorted_yet/not_sorted_yet_38_f1.c
-0x6fed90,1024,,
+0x6fed90,1012,Job_TurnRoomModelsAndBack,src/game/not_sorted_yet/not_sorted_yet_38_f1.c
 0x6ff190,832,,
 0x6ff4d0,504,Job_WatchRoomCounterAlarm,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x6ff6d0,144,Job_SpawnEffectListThenSound,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
@@ -4503,17 +4503,17 @@ address,size,name,source
 0x7033f0,292,Thing_StepCameraSequence,src/game/scripts/camera_step_sequence.c
 0x703520,552,func_006D0150,src/game/scripts/scripts_12_f1.c
 0x703750,72,func_006D0360,src/game/scripts/scripts_2.c
-0x7037a0,1200,,
+0x7037a0,1196,Thanatos_ScriptedPatrolWalkStep,src/game/scripts/scripts_12_f1.c
 0x703c50,576,,
 0x703e90,388,func_006D0A80,src/game/scripts/scripts_2.c
 0x704020,316,func_006D0C00,src/game/scripts/scripts_11_f1.c
 0x704160,1060,Thanatos_ScriptedRouteAheadStep,src/game/scripts/scripts_12_f1.c
-0x704590,112,,
+0x704590,108,func_006D1150,src/game/scripts/scripts_f1.c
 0x704600,304,,
 0x704730,112,func_006D12F0,src/game/scripts/scripts_2.c
 0x7047a0,468,func_006D1360,src/game/scripts/scripts_12_f1.c
 0x704980,840,Scr_MotionStepSpawningFloorEffects,src/game/scripts/scripts_12_f1.c
-0x704cd0,1904,,
+0x704cd0,1892,Thanatos_ScriptedLeapAlongRoute,src/game/scripts/scripts_12_f1.c
 0x705440,304,,
 0x705570,116,func_006D20F0,src/game/scripts/scripts_f1.c
 0x7055f0,1124,Thanatos_ScriptedChaseWalkStep,src/game/scripts/scripts_12_f1.c

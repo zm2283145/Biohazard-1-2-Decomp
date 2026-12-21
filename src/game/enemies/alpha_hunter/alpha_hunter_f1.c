@@ -54,7 +54,7 @@ extern EnemySet gEnemySets[];
 
 void activate_actor_animation_track_banks(Thing *t);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
-void func_005AF150(Thing *t);
+void Effect_SpawnCeilingDebris(Thing *t);
 void AlphaHunter_ClearAim();
 s32 AlphaHunter_TryStartAttack(Thing *t);
 void Enemy_ForgetTargets(Thing *t);
