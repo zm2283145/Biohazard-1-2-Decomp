@@ -1046,7 +1046,7 @@ address,size,name,source
 0x60d7d0,16,,
 0x60d7e0,16,,
 0x60d7f0,272,,
-0x60d900,176,,
+0x60d900,168,draw_choice_cursor,src/game/rooms/script_job_hooks_f2.c
 0x60d9b0,128,,
 0x60da30,288,,
 0x60db50,304,,
@@ -3827,6 +3827,7 @@ address,size,name,source
 0x712960,132,Zombie_LieStillThenGetUp,src/game/enemies/zombie/zombie.c
 0x7129f0,116,Zombie_LieStillRecheck,src/game/enemies/zombie/zombie.c
 0x712a70,32,Zombie_ChaseAround,src/game/enemies/zombie/zombie.c
+0x712a90,436,Zombie_ChaseAroundStart,src/game/enemies/zombie/zombie_11_f2.c
 0x712c50,192,,
 0x712d10,372,Zombie_ChaseAroundWalk,src/game/enemies/zombie/zombie_13_f2.c
 0x712e90,80,Zombie_ChaseRushStart,src/game/enemies/zombie/zombie.c
@@ -4482,7 +4483,7 @@ address,size,name,source
 0x742740,204,GiantBee_TakeOffFromWallStep,src/game/enemies/giant_bee/giant_bee.c
 0x742810,740,GiantBee_ChaseTarget,src/game/enemies/giant_bee/giant_bee.c
 0x742b00,524,GiantBee_Descend,src/game/enemies/giant_bee/giant_bee.c
-0x742d10,384,,
+0x742d10,372,GiantBee_EmergeOntoWallStep,src/game/enemies/giant_bee/giant_bee.c
 0x742e90,636,GiantBee_ChangeSurfaceStep,src/game/enemies/giant_bee/giant_bee_move_f2.c
 0x743110,192,GiantBee_TurnInPlaceStep,src/game/enemies/giant_bee/giant_bee.c
 0x7431d0,272,GiantBee_WaitUnhittableStep,src/game/enemies/giant_bee/giant_bee.c
@@ -4679,7 +4680,7 @@ address,size,name,source
 0x752da0,20,get_item_icon_row,src/menus/inventory_map_and_files/item_icon_uploads.c
 0x752dc0,256,,
 0x752ec0,20,get_file_icon_row,src/menus/inventory_map_and_files/files_and_map_7.c
-0x752ee0,112,,
+0x752ee0,112,append_file_icon_sprite,src/menus/inventory_map_and_files/files_and_map_7.c
 0x752f50,128,scenario_silences_map_close,src/menus/inventory_map_and_files/files_and_map_f2.c
 0x752fd0,2352,,
 0x753900,320,,

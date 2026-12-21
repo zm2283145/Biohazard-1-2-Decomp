@@ -64,7 +64,7 @@ typedef struct {
 } Work7194C0;
 
 typedef struct {
-    u8 unk0[0xDB0];
+    u8 unk0[CHR(0xDB0)];
     s32 unkDB0;
     s32 unkDB4;
     s32 unkDB8;

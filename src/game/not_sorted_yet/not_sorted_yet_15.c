@@ -65,7 +65,7 @@ typedef struct {
 /* Which loaded enemy model set (2) holds a type, and its index per room. */
 /* The scene data (D_0048AC10) as this file reads it: the two set types are at 0xDA0 (D_0048B9B0). */
 extern struct {
-    u8 pad[0xDA0];
+    u8 pad[CHR(0xDA0)];
     u16 types[2];
 } D_0048AC10;
 

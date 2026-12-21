@@ -1,7 +1,7 @@
 {
-  "inputs": "742b96ae67133de81cad989690c8e83cf4539ec9ca96674f8baf974df1ce43eb",
+  "inputs": "8716cd2ae216482aa4e2bba28e389da874ddb0cc5b515062f927c3892041ce78",
   "tools": {
-    "us_gameplay.py": "17a3e28133f0f871ce7ab18184a58a8a13e1d944105cc31a6b240946dc07088f",
+    "us_gameplay.py": "e69bc71485da4f743c49c6d6e1366596c1ed0710576bce09ab921f501fe11719",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "4b964684d9fadc24743a1e374a4b6ce1252c47bde30316e4b0af3936d30b372a",
-    "objects": "e2ca2ff453139fd422e63ffbfb860007458d352eee2f379e64ffb359900afc8e",
-    "report": "12bc6ae4e7d33b0e4f15d8583e9822a57c52dab8c07f552ad70c8bdac93a6f1c",
+    "audit": "84fb34a8221d410cabf826586b197697aaaa83e490035e447825885cdc457b1e",
+    "objects": "5e7ebc4f1f6c52a9b2e5b757fc3e4fda7207a15972c95e64b418696b0408d8c2",
+    "report": "2c8f06bab58dcac353153136e00d6c9b219bd64a4e75e3ffe578844aaac2b772",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -42,6 +42,16 @@
         "name": "actor_action_five_primary_dispatch",
         "address": 7291712,
         "size": 88
+      },
+      {
+        "name": "dispatch_action_five_metric_to_state_four_six_and_five_seven_recovery",
+        "address": 7291808,
+        "size": 36
+      },
+      {
+        "name": "dispatch_action_five_twelve_states_with_ten_counter_clear_and_eleven_recovery",
+        "address": 7291856,
+        "size": 48
       },
       {
         "name": "dispatch_actor_ce_effect",
@@ -229,6 +239,11 @@
         "size": 24
       },
       {
+        "name": "Moth_DieInAir",
+        "address": 7295952,
+        "size": 24
+      },
+      {
         "name": "GamePhase_ChangeRoom",
         "address": 7296080,
         "size": 32
@@ -257,6 +272,11 @@
         "name": "AlphaHunter_AppearAfterDelay",
         "address": 7297360,
         "size": 24
+      },
+      {
+        "name": "Licker_ChangeSurfaceStep",
+        "address": 7297504,
+        "size": 28
       },
       {
         "name": "Licker_PickIdleStep",
@@ -364,6 +384,21 @@
         "size": 32
       },
       {
+        "name": "Zombie_TickScriptWait",
+        "address": 7300656,
+        "size": 36
+      },
+      {
+        "name": "Zombie_ReadScriptCommand",
+        "address": 7300704,
+        "size": 32
+      },
+      {
+        "name": "Zombie_RunScriptOp",
+        "address": 7300736,
+        "size": 32
+      },
+      {
         "name": "Zombie_LieDowned",
         "address": 7300768,
         "size": 28
@@ -394,13 +429,28 @@
         "size": 32
       },
       {
+        "name": "Zombie_HideThenWalkAndGetUp",
+        "address": 7300992,
+        "size": 24
+      },
+      {
         "name": "Zombie_ProbeBlockedZoneAhead",
         "address": 7301056,
         "size": 32
       },
       {
+        "name": "tick_actor_sixteen_phase_fixed_position_command_script_candidate",
+        "address": 7301824,
+        "size": 64
+      },
+      {
         "name": "QueenLeech_StepJointSwing",
         "address": 7302016,
+        "size": 24
+      },
+      {
+        "name": "Npc_StepRoom2Route",
+        "address": 7302096,
         "size": 24
       },
       {
@@ -419,6 +469,11 @@
         "size": 24
       },
       {
+        "name": "GiantSpider_TurnOntoSurface",
+        "address": 7302416,
+        "size": 28
+      },
+      {
         "name": "GiantSpider_SetStepTimers",
         "address": 7302448,
         "size": 24
@@ -427,6 +482,11 @@
         "name": "GiantSpider_CheckSavedPose",
         "address": 7302480,
         "size": 24
+      },
+      {
+        "name": "Npc67_Update",
+        "address": 7302576,
+        "size": 32
       },
       {
         "name": "Thanatos_OpenAndCrossDoor",
@@ -449,9 +509,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "e30fb1dd062ca0a48f4a3ced6e3a13d27256c9abc3fe1768b2ad442451c60c2e",
-    "objects": "7cf88a91fa27fb2f5173603a383946a134396cae45a2bba20aff7fcaeea48615",
-    "report": "65fe021a0b3e5b8fc5ecd91060000f547d752794b50b28dc084a282671951e32",
+    "audit": "7885e77ba10c2e7aedf964bca2214d78b7258a85ef86101dbeb65c432a0caccb",
+    "objects": "05895c07e7f85bbab77e73b2f0cef7b597c38d3079e469c9fb64c6440efa1ce4",
+    "report": "fe778aeb245993327bf67fd156a6f7702a43befffca769beb1691e7927f91c6d",
     "tables": [
       {
         "name": "func_007100D0",

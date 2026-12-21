@@ -4,6 +4,7 @@
    loaded; entries 0x10-0x17 are tables of offsets ending with 0. */
 
 #include "common.h"
+#include "ver.h"
 #include "options.h"
 #include "script.h"
 #include "game.h"
@@ -17,7 +18,7 @@ typedef struct {
 } DiffEntry;
 
 typedef struct {
-    u8 unk0[0x2F00];
+    u8 unk0[CHR(0x2F00)];
     u16 unk2F00[0x80][0x18];
 } RoomTbl;
 extern DiffEntry D_006E36D0[];

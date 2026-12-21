@@ -4,6 +4,7 @@
    talk entry is picked, and the speech that follows. */
 
 #include "common.h"
+#include "ver.h"
 #include "game.h"
 #include "object.h"
 #include "ctrl.h"
@@ -466,7 +467,7 @@ void Talk_FindListener(DrawObjFull *p) {
 #ifdef VERSION_F2
 typedef struct {
     u8 who;
-    u8 pad[0x10FF];
+    u8 pad[CHR(0x10FF)];
 } TalkWhoView;
 extern TalkWhoView D_47BD33[];
 TalkEntry *func_00692990(s32 who, s32 i, s32 alt);

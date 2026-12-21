@@ -6,6 +6,7 @@
    scenario marks). */
 
 #include "common.h"
+#include "ver.h"
 #include "options.h"
 #include "game.h"
 #include "object.h"
@@ -83,7 +84,7 @@ typedef struct {
 
 extern Hit *D_0023BDA0;
 extern struct {
-    u8 unk0[0x4700];
+    u8 unk0[CHR(0x4700)];
     s16 total[0x10];    /* 0x4700: each target's damage so far */
 } D_00470090;
 extern u8 *D_003937A0[0x40];    /* the objects that can be hit this frame */

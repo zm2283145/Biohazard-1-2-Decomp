@@ -3,6 +3,7 @@
 /* Making effects. */
 
 #include "common.h"
+#include "ver.h"
 #include "options.h"
 #include "object.h"
 #include "effect.h"
@@ -46,7 +47,7 @@ typedef struct {
 
 typedef struct {
     u8 v;
-    u8 pad[0xD90 - 1];
+    u8 pad[CHR(0xD90) - CHR(1)];
 } ThingByte;
 
 typedef struct {

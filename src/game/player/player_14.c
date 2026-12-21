@@ -4,6 +4,7 @@
    three counters (in use, free, and a third) that start empty. */
 
 #include "common.h"
+#include "ver.h"
 #include "options.h"
 #include "game.h"
 #include "object.h"
@@ -13,20 +14,20 @@
 typedef struct {
     u8 unk0[3];
     u8 id;
-    u8 unk4[0x1170 - 4];
+    u8 unk4[CHR(0x1170) - CHR(4)];
 } Obj1170;
 
 #ifdef VERSION_F2
-extern u8 gPlayers[0x8800];
+extern u8 gPlayers[CHR(0x8800)];
 #else
-extern u8 gPlayers[0x8700];
+extern u8 gPlayers[CHR(0x8700)];
 #endif
 extern Obj1170 gNpcPool[10];
 extern Obj1170 *D_00386BA0[10];
 extern s32 D_0023BE00;
 extern s32 gNpcList;
 extern s32 D_0023BDF8;
-extern u8 D_003614F0[0x1E00];
+extern u8 D_003614F0[CHR(0x1E00)];
 extern s32 D_003614C0[10];
 
 /* Clears the table of the eight primary actors.

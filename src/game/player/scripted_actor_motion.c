@@ -29,13 +29,13 @@ typedef struct {
     u8 pad0[0xA];
     u8 step;            /* 0xA */
 #ifdef VERSION_F2 /* File 2's actors have 0x18 more bytes before these */
-    u8 pad0B[0xB5B - 0xB];
+    u8 pad0B[CHR(0xB5B) - CHR(0xB)];
     s8 mode;            /* 0xB5B */
     f32 blend;          /* 0xB5C */
     u8 padB60[0xB94 - 0xB60];
     s16 pendingTrack;   /* 0xB94 */
 #else
-    u8 pad0B[0xB43 - 0xB];
+    u8 pad0B[CHR(0xB43) - CHR(0xB)];
     s8 mode;            /* 0xB43 */
     f32 blend;          /* 0xB44 */
     u8 padB48[0xB7C - 0xB48];

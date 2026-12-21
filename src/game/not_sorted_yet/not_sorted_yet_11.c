@@ -34,7 +34,7 @@ typedef struct {
 /* The players' status words (gPlayers's unkBA0) seen through their own symbol. */
 typedef struct {
     s32 status;
-    u8 pad[0x10E0 - 4];
+    u8 pad[CHR(0x10E0) - CHR(4)];
 } PlayerStatusView;
 
 /* Two hooks: a job and the per-frame function (register_unique_render_callback_up) it runs. */
