@@ -53,7 +53,7 @@ extern u8 func_006E6180[];
 extern u8 func_006E6310[];
 extern u8 func_006E63C0[];
 extern u8 func_006E65C0[];
-extern u8 func_006E6AA0[];
+extern u8 tick_record_selected_transition_channel[];
 extern u8 func_006E6C00[];
 extern u8 func_006E6D20[];
 extern u8 EffectJob_EndAtOnce[];

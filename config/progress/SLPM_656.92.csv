@@ -6852,8 +6852,8 @@ game,Job_SendOwnKind3ToStep7,0x58e9a0,12,version,src/game/not_sorted_yet/not_sor
 game,Job_SendOwnKind4ToStep5F2,0x58e9b0,12,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
 game,Job_SetStepOfOwnJob,0x58e9c0,228,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,set_callback_cancel_phase,0x58eab0,164,shared,src/game/not_sorted_yet/not_sorted_yet_11.c,False,False,True
-game,func_0058EB60,0x58eb60,104,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
-game,func_0058EBD0,0x58ebd0,80,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
+game,test_selected_player_BA0_mask20000,0x58eb60,104,shared,src/game/not_sorted_yet/not_sorted_yet_11.c,False,False,True
+game,test_selected_control_lock_byte_or_player_BA0_mask80000_candidate,0x58ebd0,80,shared,src/game/not_sorted_yet/not_sorted_yet_11.c,False,False,True
 game,Job_StepPromptWait,0x58ec20,508,shared,src/game/not_sorted_yet/job_step_prompt_wait.c,False,False,True
 game,admit_flag68_timer_callback,0x58ee20,192,shared,src/game/not_sorted_yet/not_sorted_yet_11.c,False,False,True
 game,render_registered_timer_digits_or_pulsing_status_glyph_candidate,0x58eee0,1364,original,,False,False,True
@@ -8349,7 +8349,7 @@ game,Char_ChooseActionReadyRunning,0x621f30,440,shared,src/game/player/movement/
 game,Char_ChooseActionReadyTurningRunning,0x6220f0,488,shared,src/game/player/movement/step_check_chains.c,False,False,True
 game,Char_ChooseActionReadyBackingAway_f2,0x6222e0,324,version,src/game/player/movement/step_check_chains_f2.c,False,False,True
 game,Char_ChooseActionReadyTurnBackAway_f2,0x622430,308,version,src/game/player/movement/step_check_chains_f2.c,False,False,True
-game,func_00622570,0x622570,484,original,,False,False,True
+game,Char_StepClip101CRelease,0x622570,484,shared,src/game/player/movement/movement_2.c,False,False,True
 game,Char_CheckObstacleInStep3A,0x622760,88,shared,src/game/player/movement/step_check_chains.c,False,False,True
 game,func_006227C0,0x6227c0,588,original,,False,False,True
 game,Char_CheckWalk,0x622a10,96,version,src/game/player/movement/action_checks_f2.c,True,False,True
@@ -10603,7 +10603,7 @@ game,EffectJob_SpawnDelayedEffectsAtList,0x6e6310,168,version,src/game/effects/e
 game,func_006E63C0,0x6e63c0,512,original,,False,False,True
 game,func_006E65C0,0x6e65c0,1120,original,,False,False,True
 game,update_three_digit_menu_glyphs,0x6e6a20,120,version,src/menus/in_game/glyph_menus_f2.c,False,False,True
-game,func_006E6AA0,0x6e6aa0,340,original,,False,False,True
+game,tick_record_selected_transition_channel,0x6e6aa0,340,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,func_006E6C00,0x6e6c00,288,original,,False,False,True
 game,func_006E6D20,0x6e6d20,488,original,,False,False,True
 game,EffectJob_EndAtOnce,0x6e6f10,8,version,src/game/not_sorted_yet/not_sorted_yet_28_f2.c,False,False,True
@@ -10910,7 +10910,7 @@ game,func_006FCB30,0x6fcb30,436,original,,False,False,True
 game,func_006FCCF0,0x6fccf0,456,original,,False,False,True
 game,func_006FCEC0,0x6fcec0,304,original,,False,False,True
 game,func_006FCFF0,0x6fcff0,212,original,,False,False,True
-game,func_006FD0D0,0x6fd0d0,344,original,,False,False,True
+game,tick_message64_then_flag60,0x6fd0d0,344,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,test_inventory_resource_ID_low_byte,0x6fd230,36,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,func_006FD260,0x6fd260,140,version,src/game/player/player_36_f2.c,False,False,True
 game,func_006FD2F0,0x6fd2f0,132,version,src/game/player/player_39_f2.c,False,False,True

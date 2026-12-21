@@ -67,7 +67,7 @@ extern RouteCopy D_00750E90;
 extern u8 D_00750EA8[];
 extern Vec3 D_00750EB8;
 
-s32 func_0058EBD0(void);
+s32 test_selected_control_lock_byte_or_player_BA0_mask80000_candidate(void);
 extern void (*D_00750FA0[])(Job *j, DrawObjFull *p);
 extern DrawObjFull gPlayers[];
 extern u8 D_0048C019[];
@@ -326,13 +326,13 @@ void func_00713CE0(Npc *n) {
     tick_actor_related_record_retry_sequence_candidate(n, NPC_CYCLE(n));
 }
 
-/* Moves the job to step 2 when func_0058EBD0 passes, sets D_0048C019 to 3 for a player who is not a partner, then runs
+/* Moves the job to step 2 when test_selected_control_lock_byte_or_player_BA0_mask80000_candidate passes, sets D_0048C019 to 3 for a player who is not a partner, then runs
    the job's handler for its step.
    File 2 only. */
 void func_00714160(Job *j) {
     DrawObjFull *p = &gPlayers[j->player];
 
-    if (func_0058EBD0()) {
+    if (test_selected_control_lock_byte_or_player_BA0_mask80000_candidate()) {
         j->step = 2;
         FIELD(j, s16, 0xC) = 0;
     }

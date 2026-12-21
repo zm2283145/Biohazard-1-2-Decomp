@@ -69,7 +69,7 @@ address,size,name,source
 0x5b6b10,464,,
 0x5b6ce0,304,,
 0x5b6e10,224,,
-0x5b6ef0,352,,
+0x5b6ef0,344,tick_message64_then_flag60,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x5b7050,36,test_inventory_resource_ID_low_byte,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5b7080,144,,
 0x5b7110,144,,
@@ -102,7 +102,7 @@ address,size,name,source
 0x5b8e20,512,,
 0x5b9020,1120,,
 0x5b9480,32,,
-0x5b94a0,352,,
+0x5b94a0,340,tick_record_selected_transition_channel,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x5b9600,288,,
 0x5b9720,496,,
 0x5b9910,8,EffectJob_EndAtOnce,src/game/not_sorted_yet/not_sorted_yet_28_f2.c
@@ -1353,8 +1353,8 @@ address,size,name,source
 0x6230d0,12,Job_SendOwnKind4ToStep5F2,src/game/not_sorted_yet/not_sorted_yet_f2.c
 0x6230e0,228,Job_SetStepOfOwnJob,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x6231d0,164,set_callback_cancel_phase,src/game/not_sorted_yet/not_sorted_yet_11.c
-0x623280,104,func_0058EB60,src/game/not_sorted_yet/not_sorted_yet_30_f2.c
-0x6232f0,80,func_0058EBD0,src/game/not_sorted_yet/not_sorted_yet_30_f2.c
+0x623280,104,test_selected_player_BA0_mask20000,src/game/not_sorted_yet/not_sorted_yet_11.c
+0x6232f0,80,,
 0x623340,508,Job_StepPromptWait,src/game/not_sorted_yet/job_step_prompt_wait.c
 0x623540,192,admit_flag68_timer_callback,src/game/not_sorted_yet/not_sorted_yet_11.c
 0x623600,1376,,
@@ -2901,7 +2901,7 @@ address,size,name,source
 0x6bd8c0,488,Char_ChooseActionReadyTurningRunning,src/game/player/movement/step_check_chains.c
 0x6bdab0,324,Char_ChooseActionReadyBackingAway_f2,src/game/player/movement/step_check_chains_f2.c
 0x6bdc00,308,Char_ChooseActionReadyTurnBackAway_f2,src/game/player/movement/step_check_chains_f2.c
-0x6bdd40,496,,
+0x6bdd40,484,Char_StepClip101CRelease,src/game/player/movement/movement_2.c
 0x6bdf30,88,Char_CheckObstacleInStep3A,src/game/player/movement/step_check_chains.c
 0x6bdf90,592,,
 0x6be1e0,96,Char_CheckWalk,src/game/player/movement/action_checks_f2.c

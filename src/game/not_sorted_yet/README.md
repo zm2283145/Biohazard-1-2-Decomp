@@ -889,8 +889,8 @@ Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_W
 | `func_00554250` | Ends an effect when its timer runs out or when it has been touched, and gives its pool record back |
 | `GammaHunter_EnterStep7` | Puts the gamma hunter in step 7 of action 1 |
 | `Enemy16_EnterStep7` | Puts enemy type 16 in step 7 of action 1 |
-| `func_0058EB60` | Tells whether our player is held still: it has status 0x4000000 or func_0058EBD0 says so |
-| `func_0058EBD0` | Tells whether the game byte for it is set or our player is frozen (status 0x8000000) |
+| `test_selected_player_BA0_mask20000` | Tells whether our player is held still: it has status 0x4000000 or test_selected_control_lock_byte_or_player_BA0_mask80000_candidate says so |
+| `test_selected_control_lock_byte_or_player_BA0_mask80000_candidate` | Tells whether the game byte for it is set or our player is frozen (status 0x8000000) |
 | `EnemySet_StepCounter` | Moves a counter of the enemy set of the enemy the zone touch records up (1) or down (0) by one, unless the counter is unused (0xFF) or a game byte is off |
 | `Job_PlaceCharacterAtStandPoint` | A job that, once, gives the character the place to stand and the heading of its entry in the table, and then sends the character's reaction for that entry |
 | `Job_IsOtherPlayerBusy` | A job test: returns 1 when args[0] has bit 0 set and another player is in action 1, step 0xC5 or 0xC8; otherwise 0 |

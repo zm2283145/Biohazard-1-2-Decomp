@@ -939,7 +939,7 @@ Drafts that do not match the game yet: `lookup_first_nonzero_actor_motion_varian
 | `claim_timed_slot` | Claims or releases a player's timed slot and, in a running session, sends the new state to the other players |
 | `func_006F21D0` | Hides the actor and sets its byte 0x32 to 0xFF |
 | `func_006F6BE0` | Runs the handler for the actor's current substate |
-| `func_006FB020` | Job: shows the message of the job's third argument for 60 frames and ends the job; unless func_0058EB60 allows the local player, the map cannot be opened any ... |
+| `func_006FB020` | Job: shows the message of the job's third argument for 60 frames and ends the job; unless test_selected_player_BA0_mask20000 allows the local player, the map cannot be opened any ... |
 | `func_006FE170` | Runs the handler for the actor's current substate |
 | `func_006FE870` | Hides the actor: its flags at 0x546 become 0xF, its bytes 0x32 and 0xC55 0xFF and 0 |
 | `func_006FF230` | Runs the handler for the actor's current substate |

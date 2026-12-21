@@ -165,7 +165,7 @@ void func_001AF000(s32 type, void *msg, s32 a, s32 b);
 void Job_Clear(Job *job);
 void TimedText_ShowMode0(s32 text, s32 frames);
 void dispatch_interaction_update_mode_zero_through_five_adapter_candidate(u8 mode, s32 b, DrawObjFull *player);
-s32 func_0058EB60(void);
+s32 test_selected_player_BA0_mask20000(void);
 void service_actor_resource_and_pose_helpers_without_action_dispatch_candidate(Npc *n);
 void flush_queued_actor_control_publication_candidate(Npc *n);
 void schedule_actor_transition_messages_by_half_counter_modulo_thirty_and_action_candidate(Npc *n);
@@ -1402,11 +1402,11 @@ void func_006F6BE0(Thing *t) {
     (&jtbl_24A410)[t->act[1]](t);
 }
 
-/* Job: shows the message of the job's third argument for 60 frames and ends the job; unless func_0058EB60 allows the
+/* Job: shows the message of the job's third argument for 60 frames and ends the job; unless test_selected_player_BA0_mask20000 allows the
    local player, the map cannot be opened any more.
    File 2 only. */
 void func_006FB020(Job *job) {
-    if (func_0058EB60() != 0) {
+    if (test_selected_player_BA0_mask20000() != 0) {
         job->step = 4;
     } else {
         gGame.unkB9 = 3;

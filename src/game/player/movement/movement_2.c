@@ -35,7 +35,7 @@ s32 Char_CheckRun(DrawObjFull *o, u8 set);
 s32 Char_CheckBackAway(DrawObjFull *o, u8 set);
 
 /* Evaluates movement, interaction, and release transitions once clip 0x101C reaches frame 6.
-   File 1 only. */
+   Both games. */
 s32 Char_StepClip101CRelease(DrawObjFull *actor) {
     MoveCtrlView *o = (MoveCtrlView *)actor;
 
@@ -57,7 +57,7 @@ s32 Char_StepClip101CRelease(DrawObjFull *actor) {
     if (o->type == 0 && Char_CheckZonesAndIdle(actor) != 0) {
         return 1;
     }
-    if (o->heldBtns & 0x440) {
+    if (VER(1, !(actor->status & 0x28)) && (o->heldBtns & 0x440)) {   /* File 2 not while status 0x28 */
         o->act[0] = 1;
         o->act[1] = 0x59;
         o->act[2] = 0;

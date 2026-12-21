@@ -732,8 +732,11 @@ void Job_OfferItem135Use(Job *j) {
     }
 }
 
+#define MSG_ARG(j) VER((j)->args[1], (j)->args[2])   /* File 2 keeps the message in args[2] */
+
 /* Job: a yes/no prompt (message args[1]); yes sets event flag args[0] and shows text args[2].
-   File 1 only. */
+   Both games; in File 2 the message is args[2], yes sets player flag args[1], and either way flag args[0] is
+   cleared. */
 void tick_message64_then_flag60(Job *j) {
     if (test_selected_player_BA0_mask20000()) {
         j->step = 3;
@@ -742,20 +745,31 @@ void tick_message64_then_flag60(Job *j) {
     }
     switch (j->step) {
     case 0:
+#ifdef VERSION_F2
+        j->step++;
+#else
         j->step = 1;
+#endif
         Actor_QueueReaction(OUR_ACTOR, 5);
         OUR_ACTOR->reactionPending = 2;
         initialize_confirmation_selection_and_register_draw_callback_candidate(j, 1);
-        display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[1], 1);
+        display_indexed_task_message_and_two_confirmation_strings_candidate(MSG_ARG(j), 1);
         break;
     case 1:
         tick_confirmation_input_and_route_parent_task_phase_candidate(j, 2, 3);
-        display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[1], 1);
+        display_indexed_task_message_and_two_confirmation_strings_candidate(MSG_ARG(j), 1);
         break;
     case 2:
+#ifdef VERSION_F2   /* File 2 sets flag args[1], shows no text, and on a stop clears flag args[0] */
+        j->step++;
+        PlayerFlag_Put(j->args[1], 1, j->player);
+    case 3:
+        PlayerFlag_Put(j->args[0], 0, j->player);
+#else
         EvFlag_PutAsOurs(j->args[0], 1);
         TimedText_ShowMode0(j->args[2], 0x3C);
     case 3:
+#endif
         Actor_QueueReaction(OUR_ACTOR, 0);
         Job_Clear(j);
         break;
@@ -801,11 +815,11 @@ void Job_RollRandomScenarioChoices(Job *j) {
 }
 
 /* Job: asks for timed claim args[0] and waits for the answer; when it is ours, sets player flag args[1].
-   File 1 only. */
+   Both games. */
 void tick_record_selected_transition_channel(Job *j) {
     DrawObjFull *p = OUR_ACTOR;
 
-    if (test_selected_player_BA0_mask20000()) {
+    if (test_selected_player_BA0_mask20000() || VER(0, p->status & 0x1B0)) {   /* File 2 also stops on these status bits */
         j->step = 2;
     } else {
         gGame.unkB9 = 3;
@@ -822,7 +836,7 @@ void tick_record_selected_transition_channel(Job *j) {
     case 1:
         switch (classify_timed_claim_slot_against_local(j->args[0])) {
         case 0:
-            PlayerFlag_Put(j->args[1], 1, j->player);
+            PlayerFlag_Put(j->args[1], 1, VER(j->player, 0));   /* File 2 sets it for player 0 */
         case 1:
             Actor_QueueReaction(p, 0);
             Job_Clear(j);

@@ -41,7 +41,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_00713C90` | Shows the actor, sets its state to 2 and steps its retry sequence |
 | `func_00713CC0` | Calls func_00600A70 |
 | `func_00713CE0` | Steps the actor's retry sequence |
-| `func_00714160` | Moves the job to step 2 when func_0058EBD0 passes, sets D_0048C019 to 3 for a player who is not a partner, then runs the job's handler for its step |
+| `func_00714160` | Moves the job to step 2 when test_selected_control_lock_byte_or_player_BA0_mask80000_candidate passes, sets D_0048C019 to 3 for a player who is not a partner, then runs the job's handler for its step |
 
 ### [other_characters_2_f2.c](other_characters_2_f2.c)
 

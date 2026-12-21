@@ -280,7 +280,7 @@ u32 D_0071ED30[296] = {
     (u32)func_00620160, (u32)func_00620110, (u32)func_00620110, (u32)func_006217B0, (u32)Char_ChooseActionReadyTurningOnSpot,
     (u32)Char_ChooseActionReadyTurningOnSpot, (u32)Char_ChooseActionReadyWalking, (u32)Char_ChooseActionReadyTurningWalking, (u32)Char_ChooseActionReadyTurningWalking, (u32)Char_ChooseActionReadyRunning,
     (u32)Char_ChooseActionReadyTurningRunning, (u32)Char_ChooseActionReadyTurningRunning, (u32)func_006222E0, (u32)func_00622430, (u32)func_00622430,
-    (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00622570,
+    (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)Char_StepClip101CRelease,
     (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110,
     (u32)func_00604B00, (u32)func_00604B80, (u32)func_00620160, (u32)func_00620110, (u32)func_00620110,
     (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110,
@@ -983,7 +983,7 @@ u32 D_0074EE20[20] = {
     (u32)func_006FA250, (u32)func_006FA960, (u32)func_006FABB0, (u32)func_006FADD0, (u32)func_006FB020,
     (u32)func_006FB080, (u32)func_006FB410, (u32)func_006FB7B0, (u32)func_006FB9F0, (u32)func_006FBAE0,
     (u32)func_006FBEC0, (u32)PoseJob_Run, (u32)func_006FC2D0, (u32)func_006FC910,
-    (u32)func_006FCB30, (u32)func_006FCCF0, (u32)func_006FCEC0, (u32)func_006FCFF0, (u32)func_006FD0D0,
+    (u32)func_006FCB30, (u32)func_006FCCF0, (u32)func_006FCEC0, (u32)func_006FCFF0, (u32)tick_message64_then_flag60,
     (u32)func_006FD260,
 };
 

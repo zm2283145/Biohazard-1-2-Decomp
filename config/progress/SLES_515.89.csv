@@ -153,7 +153,7 @@ address,size,name,source
 0x539980,784,,
 0x539c90,1088,,
 0x53a0d0,888,Task_CopyMatricesScaledByFrame,src/game/not_sorted_yet/not_sorted_yet_31.c
-0x53a450,940,task_copy_anchor_matrices_and_delay_offset_for_f6_motion_windows_candidate,src/game/not_sorted_yet/not_sorted_yet_13.c
+0x53a450,944,,
 0x53a800,88,enter_actor_action_one_d7,src/game/not_sorted_yet/not_sorted_yet.c
 0x53a860,28,Char_StartStepD9,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x53a880,72,Char_StartStepDASynced,src/game/not_sorted_yet/effects_pools_and_room_camera.c

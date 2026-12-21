@@ -218,7 +218,7 @@ extern u8 D_0074FEE0[];
 extern u8 D_0074FEEC[];
 
 void func_005B1210(void *a, s32 b, s32 c, f32 d);
-s32 func_0058EBD0(void);
+s32 test_selected_control_lock_byte_or_player_BA0_mask80000_candidate(void);
 
 /* Starts a motion on every track of the actor, blended over 10 frames, unless it is already playing; then it just
    moves the animation on.
@@ -304,27 +304,6 @@ void Enemy16_EnterStep7(ActorF2 *a) {
     a->act[1] = 7;
     a->act[2] = 0;
     a->act[3] = 0;
-}
-
-/* Tells whether our player is held still: it has status 0x4000000 or func_0058EBD0 says so. The effect
-   jobs use it to wait. The names are guesses.
-   File 2 only. */
-s32 func_0058EB60(void) {
-    DrawObjFull *player = &gPlayers[gGame.playerNo];
-
-    if ((player->status & 0x04000000) || func_0058EBD0() != 0) {
-        return 1;
-    }
-    return 0;
-}
-
-/* Tells whether the game byte for it is set or our player is frozen (status 0x8000000).
-   File 2 only. */
-s32 func_0058EBD0(void) {
-    if (gGame.unk1E[0] != 0 || (gPlayers[gGame.playerNo].status & 0x08000000)) {
-        return 1;
-    }
-    return 0;
 }
 
 /* Moves a counter of the enemy set of the enemy the zone touch records up (1) or down (0) by one, unless the

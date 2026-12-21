@@ -31,10 +31,10 @@ typedef struct {
     u8 n2;              /* 0x29 */
 } JobRoom1;
 
-/* The players' status words (gPlayers's unkBA0) seen through their own symbol. */
+/* The players' status words (gPlayers's unkBA0, File 2's 0xBB8) seen through their own symbol. */
 typedef struct {
     s32 status;
-    u8 pad[CHR(0x10E0) - CHR(4)];
+    u8 pad[VER(CHR(0x10E0), 0x1100) - CHR(4)];
 } PlayerStatusView;
 
 /* Two hooks: a job and the per-frame function (register_unique_render_callback_up) it runs. */
@@ -220,21 +220,21 @@ Zone *Zone_FindDoorSub(u8 id, u8 sub) {
     return NULL;
 }
 
-/* Whether our player is busy: D_0048BF7E is set or its status has bit 0x80000.
-   File 1 only. */
+/* Whether our player is busy: D_0048BF7E is set or its status has bit 0x80000 (0x8000000 in File 2).
+   Both games. */
 s32 test_selected_control_lock_byte_or_player_BA0_mask80000_candidate(void) {
-    if (D_0048BF7E[0] != 0 || (D_00477970[gGame.playerNo].status & 0x80000)) {
+    if (D_0048BF7E[0] != 0 || (D_00477970[gGame.playerNo].status & VER(0x80000, 0x8000000))) {
         return 1;
     }
     return 0;
 }
 
-/* Whether our player is busy, or its status has bit 0x20000.
-   File 1 only. */
+/* Whether our player is busy, or its status has bit 0x20000 (0x4000000 in File 2).
+   Both games. */
 s32 test_selected_player_BA0_mask20000(void) {
     DrawObjFull *p = &gPlayers[gGame.playerNo];
 
-    if ((p->status & 0x20000) || test_selected_control_lock_byte_or_player_BA0_mask80000_candidate()) {
+    if ((p->status & VER(0x20000, 0x4000000)) || test_selected_control_lock_byte_or_player_BA0_mask80000_candidate()) {
         return 1;
     }
     return 0;
@@ -246,11 +246,7 @@ s32 test_selected_player_BA0_mask20000(void) {
 s32 set_callback_cancel_phase(u8 *j, u8 v, s32 mode) {
     DrawObjFull *p = &gPlayers[gGame.playerNo];
 
-#ifdef VERSION_F2
-    if ((p->status & 0x4000000) || func_0058EBD0()) {
-#else
-    if ((p->status & 0x20000) || test_selected_control_lock_byte_or_player_BA0_mask80000_candidate()) {
-#endif
+    if ((p->status & VER(0x20000, 0x4000000)) || test_selected_control_lock_byte_or_player_BA0_mask80000_candidate()) {
         j[4] = v;
         if (mode == 1) {
             Actor_QueueReaction(p, 0);

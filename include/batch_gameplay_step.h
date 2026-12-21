@@ -122,7 +122,7 @@ typedef struct {
     f32 frame0;
     u8 pad1E8[0x520 - 0x1E8];
     s16 clip;
-    u8 pad522[0xF78 - 0x522];
+    u8 pad522[VER(0xF78, 0xF88) - 0x522];   /* the controls: 0xF78, File 2 0xF88 */
     u32 heldBtns;
     u8 padF7C[4];
     u32 edgeBtns;

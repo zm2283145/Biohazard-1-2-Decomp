@@ -111,7 +111,7 @@ extern u8 gCharacterModelSlots[];
 void push_shape_contacts_outside_sliding_model_xz_rectangle_candidate(Thing *t);
 s32 test_selected_control_lock_byte_or_player_BA0_mask80000_candidate(void);
 #ifdef VERSION_F2
-s32 func_0058EBD0(void);
+s32 test_selected_control_lock_byte_or_player_BA0_mask80000_candidate(void);
 #endif
 s32 is_session_submode_1_or_2(void);
 void func_001AF000(s32 type, void *msg, s32 a, s32 b);
@@ -532,7 +532,7 @@ void PoseJob_Run(Job *j) {
     DrawObjFull *p = &gPlayers[j->player];
 
 #ifdef VERSION_F2
-    if (func_0058EBD0()) {
+    if (test_selected_control_lock_byte_or_player_BA0_mask80000_candidate()) {
 #else
     if (test_selected_control_lock_byte_or_player_BA0_mask80000_candidate()) {
 #endif
