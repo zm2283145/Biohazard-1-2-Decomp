@@ -18,6 +18,211 @@ extern u8 gBootInfo[];
 extern u8 gUpdatePatch[];
 extern u8 gUpdatePatchInfo[];
 
+#ifndef VERSION_F2
+#include "mcjob.h"
+
+/* The network screens' work (net_common_w), as far as load_net_settings_from_card uses it. */
+typedef struct {
+    u8 unk0[2];
+    u8 step2;                       /* 0x2: the load's step */
+    u8 unk3;                        /* 0x3 */
+    s16 unk4;                       /* 0x4: a countdown */
+    s16 unk6;                       /* 0x6: the card's result, then a countdown */
+    u8 unk8[0x79 - 8];
+    s8 unk79;                       /* 0x79: the card port */
+} NetCardWork;
+
+extern NetCardWork net_common_w;
+extern s8 D_0023C218;               /* bit per port: no card (-0x100) */
+extern s8 D_0023C21C;               /* bit per port: an unformatted or unusable card */
+extern s8 D_0023C220;               /* bit per port: no save (-0xFF) */
+void Ncm_mssage_disp_req(s32 id);
+s32 is_confirm_pressed(void);
+s32 NetSettings_Unpack(void);
+
+/* Reads the saved network settings from the memory card: tries a save to see which card is usable (port 0, then
+   port 1 when port 0 has no card), then loads the settings block and unpacks it. On a card error shows the error's
+   message for a while. Returns 1 when loaded, -1 after an error.
+   File 1 only. */
+s32 load_net_settings_from_card(void) {
+    s32 r = 0;
+
+    switch (net_common_w.step2) {
+    case 0:
+        net_common_w.unk4 = 0x14;
+        net_common_w.step2++;
+        D_0023C220 = 0;
+        D_0023C21C = 0;
+        D_0023C218 = 0;
+        net_common_w.unk3 = 0;
+        net_common_w.unk79 = 0;
+        McActInit(0);
+        break;
+    case 1:
+        Ncm_mssage_disp_req(0x7B);
+        if (--net_common_w.unk4 > 0) {
+            net_common_w.step2++;
+            McActSave0Set(net_common_w.unk79, gOptionsWorkMemory[0] + 0x31F000, 1);
+        }
+        break;
+    case 2:
+        Ncm_mssage_disp_req(0x7B);
+        McActMain();
+        net_common_w.unk6 = McActResult();
+        switch (net_common_w.unk6) {
+        case -0xFB:
+        case 0:
+            net_common_w.step2++;
+            net_common_w.unk4 = 0x14;
+        case -1:
+            return 0;
+        case -0xFF:
+            D_0023C220 |= 1 << net_common_w.unk79;
+            break;
+        case -0xFE:
+        case -0xFD:
+        case -0xFC:
+            D_0023C21C |= 1 << net_common_w.unk79;
+            break;
+        case -0x100:
+            D_0023C218 |= 1 << net_common_w.unk79;
+            break;
+        }
+        if (D_0023C220 == 1) {
+            net_common_w.step2 = 0xA;
+            net_common_w.unk4 = 0x14;
+        } else if ((D_0023C220 | D_0023C21C) == 1) {
+            net_common_w.step2 = 0x14;
+            net_common_w.unk4 = 0x14;
+        } else {
+            net_common_w.unk79 = !(D_0023C218 & 1);
+            net_common_w.step2 = 0x28;
+            net_common_w.unk4 = 0x14;
+        }
+        break;
+    case 3:
+        Ncm_mssage_disp_req(0x7C);
+        if (--net_common_w.unk4 > 0) {
+            net_common_w.step2++;
+            McActLoadSet(net_common_w.unk79, gOptionsWorkMemory[0] + 0x31F000);
+        }
+        break;
+    case 4:
+        McActMain();
+        net_common_w.unk6 = McActResult();
+        switch (net_common_w.unk6) {
+        case 0:
+            if (NetSettings_Unpack() != 0) {
+                goto bad;
+            }
+            net_common_w.step2++;
+            net_common_w.unk4 = 0x12C;
+        case -1:
+            return 0;
+        case -0xFF:
+            net_common_w.step2 = 0xA;
+            net_common_w.unk4 = 0x14;
+            break;
+        case -0xFE:
+        case -0xFD:
+        case -0xFC:
+            net_common_w.step2 = 0x14;
+            net_common_w.unk4 = 0x14;
+            break;
+        case -0x100:
+        bad:
+            net_common_w.step2 = 0x1E;
+            net_common_w.unk4 = 0x14;
+            break;
+        }
+        break;
+    case 5:
+        Ncm_mssage_disp_req(0x7D);
+        if (--net_common_w.unk4 <= 0) {
+            net_common_w.step2++;
+        } else if (net_common_w.unk4 < 0xF0 && is_confirm_pressed() != 0) {
+            net_common_w.step2++;
+        }
+        break;
+    case 6:
+        r = 1;
+        break;
+    case 0xA:
+        Ncm_mssage_disp_req(0x80);
+        if (--net_common_w.unk6 <= 0) {
+            net_common_w.step2++;
+            net_common_w.unk4 = 0x12C;
+        }
+        break;
+    case 0xB:
+        Ncm_mssage_disp_req(0x80);
+        if (--net_common_w.unk4 <= 0) {
+            net_common_w.step2++;
+        } else if (net_common_w.unk4 < 0xF0 && is_confirm_pressed() != 0) {
+            net_common_w.step2++;
+        }
+        break;
+    case 0xC:
+        r = -1;
+        break;
+    case 0x14:
+        Ncm_mssage_disp_req(0x7F);
+        if (--net_common_w.unk6 <= 0) {
+            net_common_w.step2++;
+            net_common_w.unk4 = 0x12C;
+        }
+        break;
+    case 0x15:
+        Ncm_mssage_disp_req(0x7F);
+        if (--net_common_w.unk4 <= 0) {
+            net_common_w.step2++;
+        } else if (net_common_w.unk4 < 0xF0 && is_confirm_pressed() != 0) {
+            net_common_w.step2++;
+        }
+        break;
+    case 0x16:
+        r = -1;
+        break;
+    case 0x1E:
+        Ncm_mssage_disp_req(0x7E);
+        if (--net_common_w.unk6 <= 0) {
+            net_common_w.step2++;
+            net_common_w.unk4 = 0x12C;
+        }
+        break;
+    case 0x1F:
+        Ncm_mssage_disp_req(0x7E);
+        if (--net_common_w.unk4 <= 0) {
+            net_common_w.step2++;
+        } else if (net_common_w.unk4 < 0xF0 && is_confirm_pressed() != 0) {
+            net_common_w.step2++;
+        }
+        break;
+    case 0x20:
+        r = -1;
+        break;
+    case 0x28:
+        Ncm_mssage_disp_req(0x86);
+        if (--net_common_w.unk6 <= 0) {
+            net_common_w.step2++;
+            net_common_w.unk4 = 0x12C;
+        }
+        break;
+    case 0x29:
+        Ncm_mssage_disp_req(0x7E);
+        if (--net_common_w.unk4 <= 0) {
+            net_common_w.step2++;
+        } else if (net_common_w.unk4 < 0xF0 && is_confirm_pressed() != 0) {
+            net_common_w.step2++;
+        }
+        break;
+    case 0x2A:
+        r = -1;
+        break;
+    }
+    return r;
+}
+#endif
 /* Returns -1 when one of the 16 option bytes from 0xC7D of the saved network settings is not 0, 1 or 2, else 0.
    Both games. */
 s32 check_option_flags(s8 *p) {

@@ -202,6 +202,7 @@ Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check scre
 
 | Function | What it does |
 |---|---|
+| `load_net_settings_from_card` | Finds a usable memory card (a test save on port 0, then port 1), loads the saved network settings block and unpacks it; shows the card error's message on failure. 1 when loaded, -1 after an error (File 1 only) |
 | `check_option_flags` | Returns -1 when one of the 16 option bytes from 0xC7D of the saved network settings is not 0, 1 or 2, else 0 |
 | `NetSettings_Unscramble` | Undoes the scrambling of a saved data block in place; returns -1 for a wrong mark and -2 for a wrong sum |
 | `NetSettings_Unpack` | Unscrambles the save data loaded into the work memory and copies its parts into the game's settings and caches; -1 when the block is bad |
