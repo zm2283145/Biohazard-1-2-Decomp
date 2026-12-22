@@ -145,6 +145,14 @@ typedef struct CNET_CSEARCH {   /* condition search result (0x1CC4 bytes) */
     CNET_B5C rec[0x50]; /* 0x04 hit records */
 } CNET_CSEARCH;
 typedef struct CNET_B308 { u8 b[0x308]; } CNET_B308;
+/* The chat binary: the sender's id, then 0x300 bytes of data. US File 1's ids are 0x10 bytes
+   (SLUS_207.65 cnLBS_Get_ChatBinary copies 0x310). */
+#ifdef VERSION_F1_US
+typedef struct CNET_CHATBIN { u8 b[0x310]; } CNET_CHATBIN;
+#else
+typedef CNET_B308 CNET_CHATBIN;
+#endif
+#define CNET_CHATBIN_ID (sizeof(CNET_CHATBIN) - 0x300)
 typedef struct CNET_B1004 { u8 b[0x1004]; } CNET_B1004;
 typedef struct CNET_H1004 { s16 h[0x802]; } CNET_H1004;
 #if LBNET_G

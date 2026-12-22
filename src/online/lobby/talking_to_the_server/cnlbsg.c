@@ -723,7 +723,7 @@ void _cnet_RecvFromLbs_NoticeChatMessage(void) {
    Copies out the received binary message.
    Both games. */
 // src: MH1 0x005ABAC0
-void cnLBS_Get_ChatBinary(CNET_B308 *d) {
+void cnLBS_Get_ChatBinary(CNET_CHATBIN *d) {
     *d = CnetSys_w.chatbin;
 }
 
@@ -732,7 +732,7 @@ void cnLBS_Get_ChatBinary(CNET_B308 *d) {
    File 1 only. */
 // src: MH1 0x005ABB70
 void _cnet_RecvFromLbs_NoticeChatBinary(void) {
-    GetRecvDataOption3(&CnetSys_w.chatbin.b[8], 0x300, GetRecvDataOption3(&CnetSys_w.chatbin, 8, &recv_work));
+    GetRecvDataOption3(&CnetSys_w.chatbin.b[CNET_CHATBIN_ID], 0x300, GetRecvDataOption3(&CnetSys_w.chatbin, CNET_CHATBIN_ID, &recv_work));
     _cnetEvent_JumpCallBack(0xC, 0);
 }
 

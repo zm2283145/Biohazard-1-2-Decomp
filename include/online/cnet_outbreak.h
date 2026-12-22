@@ -167,12 +167,12 @@ typedef struct CNET_SYS {
 #endif
     CNET_CHAT chat;             /* 0x32FF2 chat message being received (MH1 0x30B8A) */
 #ifdef VERSION_F1_US
-    u8 _pad33112[0x15E];        /* US File 1: the server message is 0x466 bytes after the chat (SLUS_207.65
-                                   cnLBS_Get_ServerMessage); that the chat binary sits between them is a guess */
+    u8 _pad33112[0x156];        /* US File 1: the chat binary is 0x156 bytes after the chat (SLUS_207.65
+                                   cnLBS_Get_ChatBinary) */
 #else
     u8 _pad33112[CNET_GAP_AFTER_CHAT];
 #endif
-    CNET_B308 chatbin;          /* 0x39A20 chat binary (MH1 0x375B8) */
+    CNET_CHATBIN chatbin;       /* 0x39A20 chat binary (MH1 0x375B8); US File 1's is 0x310 bytes */
 #ifdef VERSION_F1_US
     char srvmsg[0x160];         /* server message: US File 1's is 0x160 bytes (SLUS_207.65 __cnet_Recv_ServerMessage) */
 #else
@@ -237,6 +237,7 @@ CNET_AT(last_id, 0X56EC);
 CNET_AT(ruletbl, 0X5718);
 CNET_AT(gsaddr, 0X2EBCE);
 CNET_AT(chat, 0X32FF2 - 0x3B14);
+CNET_AT(chatbin, 0X2F75C);
 CNET_AT(srvmsg, 0X2FA6C);
 #endif
 #undef CNET_AT

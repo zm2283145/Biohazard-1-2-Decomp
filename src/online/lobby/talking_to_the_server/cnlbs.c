@@ -2382,7 +2382,7 @@ void _cnet_RecvFromLbs_AnswerChatBinaryTU(void) {
    File 1 only. */
 // src: MH1 0x005ABB70 (same shape as _cnet_RecvFromLbs_NoticeChatBinary)
 void _cnet_RecvFromLbs_NoticeChatBinaryTU(void) {
-    GetRecvDataOption3(&CnetSys_w.chatbin.b[8], 0x300, GetRecvDataOption3(&CnetSys_w.chatbin, 8, &recv_work));
+    GetRecvDataOption3(&CnetSys_w.chatbin.b[CNET_CHATBIN_ID], 0x300, GetRecvDataOption3(&CnetSys_w.chatbin, CNET_CHATBIN_ID, &recv_work));
     _cnetEvent_JumpCallBack(0xC, 0);
 }
 

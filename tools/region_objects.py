@@ -356,6 +356,18 @@ def placements(functions, base, text, data=b""):
 
     names = {f.name for f, _ in candidates}
     settled = {f.name: choices[0] for f, choices in candidates if len(choices) == 1 and entry(f, choices[0][0])}
+    # Twins (same code, another callee) can fit at one address together. One that calls a settled function
+    # somewhere else, or calls an address another function settled at, is not placed, so the right twin keeps
+    # the address alone.
+    defined = {f.name for f in functions}
+    at = defaultdict(set)
+    for name, (address, _) in settled.items():
+        at[address].add(name)
+    wrong = {name for name, (address, symbols) in settled.items()
+             if len(at[address]) > 1 and any(s != name and (s in settled and settled[s][0] != a or s in defined and at[a] and s not in at[a])
+                    for s, a in symbols.items())}
+    for name in wrong:
+        del settled[name]
     for _ in range(4):
         unique = {name: choice[0] for name, choice in settled.items()}
         called = defaultdict(set)
