@@ -158,6 +158,157 @@ void spawn_scaled_effect_by_table(f32 *pos, s32 index, f32 scale) {
     }
 }
 
+extern Vec3 D_006D7DE0;
+void Eff_StepFacingParts(Obj250L *e);
+
+/* A door breaking: on the room model's matrix, effect 0x54 at D_006D7DE0 (turned with it), effect 0x52 100 up with
+   its sound 0xBC there, and ten pieces of effect 0x53 at random places in front of it, each starting at a random
+   time.
+   match: the pointers to at.y and at.z, and the locals in this order, give the original's registers.
+   File 1 only. */
+void Effect_SpawnDoorBreak(u8 model) {
+    Vec3 at = D_006D7DE0;
+    Mat44 *pose;
+    Obj250L *e;
+    s32 i;
+    f32 *py;
+    f32 *pz;
+
+    pose = &D_00470090.partMtx[model];
+    flvecApplyMat33_2(&at.x, pose->m[0]);
+    Effect_Spawn(pose, &at.x, 0, 0x54, 0, 0x1A193, Eff_StepFacingParts);
+    py = &at.y;
+    *py = 100.0f;
+    Effect_SpawnStandard(pose, &at.x, 1, 0x52, 0, 0x1A193);
+    pz = &at.z;
+    at.x += pose->m[3][0];
+    *py += pose->m[3][1];
+    *pz += pose->m[3][2];
+    request_bank2_sound_remapped(&at.x, 0xBC);
+    for (i = 0; i < 10; i++) {
+        at.x = random_number(1) % 100;
+        *py = random_number(1) % 200;
+        *pz = random_number(1) % 100 - 30;
+        flvecApplyMat33_2(&at.x, pose->m[0]);
+        e = Effect_SpawnStandard(pose, &at.x, 0, 0x53, 0, 0x1A193);
+        if (e != NULL) {
+            e->timer0 = random_number(1) & 0xF;
+        }
+    }
+}
+
+#ifdef NON_MATCHING   /* 14 of 256 words differ: registers only (the original keeps the count in s5 and the seed
+                         between the y and z offsets in s4) */
+typedef struct {
+    s32 kind;
+    s32 node;
+    s32 count;
+} CloudKind;
+
+typedef struct {
+    f32 v[6][2];
+} CloudScales;
+
+extern CloudKind D_006D7E10[];
+extern CloudScales D_006D7E60;
+void Effect_WaitThenStart(Obj250L *e);
+void construct_dual_pool_blue_tinted_transient_light_from_surface_query_candidate(f32 *pos);
+
+static inline u32 Cloud_NextSeed(u32 k) {
+    u32 r;
+
+    if (k == 0) {
+        r = 0xB0;
+    } else {
+        r = k * 176 % 0xFF53u;
+    }
+    return r;
+}
+
+/* A smoke cloud on a character: effect 0x8F at model node 10 (kind 0 owners) or the node D_006D7E10 gives its kind
+   (kind 2, at that entry's size), with a light there, and a number of puffs of effect 0x90 at random places within
+   70 of it (scaled by the size), drawn from a seed that steps like random_number's, each starting at a random time.
+   File 1 only. */
+void spawn_category_selected_effect8f_and_seeded90_cloud_candidate(DrawObjFull *o) {
+    CloudScales sc = D_006D7E60;
+    Vec3 p;
+    Vec3 at;
+    Obj250L *e;
+    f32 *node;
+    f32 *atz;
+    f32 *py;
+    f32 *aty;
+    f32 *pz;
+    f32 scale;
+    f32 size;
+    u32 seed;
+    s32 count;
+    s32 n;
+    s32 i;
+
+    if (o != NULL) {
+        if (FIELD(o, u8, 2) == 0) {
+            scale = 1.0f;
+            n = 10;
+            count = 8;
+        } else if (FIELD(o, u8, 2) == 2) {
+            i = 0;
+            n = -1;
+            do {
+                if (o->kind == D_006D7E10[i].kind) {
+                    n = D_006D7E10[i].node;
+                    count = D_006D7E10[i].count;
+                    scale = sc.v[i][0];
+                    break;
+                }
+                i++;
+            } while (D_006D7E10[i].kind != -1);
+        }
+    }
+    if (n == -1) {
+        return;
+    }
+    size = 50.0f * scale;
+    node = ((f32 **)((u8 *)o->model + 0x820))[n];
+    at = *(Vec3 *)&node[12];
+    e = Effect_Spawn(NULL, &at.x, 0, 0x8F, 0, 0x1A193, Effect_UpdateSimple);
+    construct_dual_pool_blue_tinted_transient_light_from_surface_query_candidate(&at.x);
+    if (e == NULL) {
+        return;
+    }
+    e->unk23E = 0x24;
+    FIELD(e, f32, 0xEC) = size;
+    e->velocity[2] = scale;
+    e->velocity[1] = scale;
+    e->velocity[0] = scale;
+    seed = random_number(1);
+    i = 0;
+    aty = &at.y;
+    py = &p.y;
+    atz = &at.z;
+    pz = &p.z;
+    for (; i < count; i++) {
+        p.x = at.x + ((f32)(seed % 140) - 70.0f) * scale;
+        seed = Cloud_NextSeed(seed);
+        *py = *aty + ((f32)(seed % 140) - 70.0f) * scale;
+        seed = Cloud_NextSeed(seed);
+        *pz = *atz + ((f32)(seed % 140) - 70.0f) * scale;
+        e = Effect_Spawn(NULL, &p.x, 0, 0x90, -1, 0x1A193, Effect_WaitThenStart);
+        if (e == NULL) {
+            return;
+        }
+        seed = Cloud_NextSeed(seed);
+        e->timer0 = seed & 0xF;
+        e->unk23E = 0x26;
+        FIELD(e, s16, 0x94) = seed;
+        FIELD(e, f32, 0xEC) = size;
+        e->velocity[2] = scale;
+        e->velocity[1] = scale;
+        e->velocity[0] = scale;
+    }
+}
+#endif
+
 /* Starts effect 0x51 at a fixed offset from a room model's matrix, to fade out once event flag `flag` is set, and
    plays its sound at that place.
    File 1 only. */

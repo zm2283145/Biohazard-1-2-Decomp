@@ -28,6 +28,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Eff_SpawnPlayerHitByFloor` | Builds a basis or look-at matrix for a player owner's contact hit and spawns its floor-dependent hit effect |
+| `Effect_SpawnTableHitWithSound` | Makes the hit effect a table gives a contact kind at a point and plays the owner's hit sound there |
 | `Eff_StepSpinShrinkFade` | Counts down a particle's delay, then jitters its base position, randomizes its spin, and starts it |
 | `Char_LerpBreathNodes` | Interpolates chest breath bone y-offsets 24 and 26 toward, at, or back from the first keyframe over breathTimer |
 | `Eff_SpawnAtItemSlotOffset` |  |
@@ -270,6 +271,7 @@ Drafts that do not match the game yet: `Enemy_RunKnockbacks`.
 | `Task_KeepItemInHand` | Keeps an item shown in the hand of its owner while the timer runs and the owner stays in one of four steps of action 1; then frees the item and the task |
 | `func_005A9890` | Gives a sound slot back to its pool of 64 and unlinks it from the active list; returns 0 when the pool is already full |
 | `trace_contact_surface` | Traces the segment through the first collision grid and then, up to that hit, the second one |
+| `Effect_SpawnContactByKind` | Makes the contact effect of a kind (1 to 12) at a point, following a matrix |
 | `construct_type17_effect_for_each_fixed_actor_candidate` | Makes one hidden effect of kind 23 for each player's character |
 | `Effect_SpawnWithCounter` | Makes effect number id on a matrix at an offset (or at its middle) and sets its counter |
 | `test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate` | Tells whether a character is too busy to use an item: not in action 1, or in one of ten steps; a partner in an offline game is free in steps 0 to 11 |

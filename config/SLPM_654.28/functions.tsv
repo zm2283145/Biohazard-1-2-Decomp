@@ -1231,13 +1231,13 @@ game	005AC0F0	49	dispatch_first_proxy_outside_polygon	C	5910F0
 game	005AC1C0	10	clear_indexed_upper_scene_render_mask_bit_candidate	C	
 game	005AC1F0	9	set_indexed_upper_scene_render_mask_bit_candidate	C	
 game	005AC220	105	trace_contact_surface	C	5494C0 54D420
-game	005AC3D0	193	dispatch_actor_contact_effect_type_to_bounded_emission_helpers_candidate	left	620DA0 620DB0 5AC7D0 5ACD50 5ADBA0 5AF890
+game	005AC3D0	193	Effect_SpawnContactByKind	C	620DA0 620DB0 5AC7D0 5ACD50 5ADBA0 5AF890
 game	005AC6E0	60	create_random_surface_mark	C	5AFCC0 620B70
 game	005AC7D0	64	create_delayed_sample_effect	C	620B70 621600 560400 620C50
 game	005AC8D0	194	Effect_SpawnContactStyle	C	541EC0 620DA0 620B70 621600 560400 620610
 game	005ACBE0	90	Eff_SpawnPlayerHitByFloor	C	5ACD50 5AD030
 game	005ACD50	181	spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate	C	620DA0 620DB0 5AFC90 620280
-game	005AD030	167	spawn_table_selected_actor_effect_and_position_notification_candidate	left	620DB0 620DA0 5BA250
+game	005AD030	167	Effect_SpawnTableHitWithSound	C	620DB0 620DA0 5BA250
 game	005AD2D0	87	spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate	C	620DB0
 game	005AD430	96	Effect_Spawn82Cluster	C	620DB0
 game	005AD5B0	181	spawn_actor_effect_c6_with_random_mode_count_candidate	left	620DB0
@@ -1262,7 +1262,7 @@ game	005AEF10	61	spawn_surface_effect1e	C	5E5B40 620DB0 621770
 game	005AF010	40	construct_actor_attached_type32_effect_unless_definition_excludes_candidate	C	620280
 game	005AF0B0	39	construct_type17_effect_for_each_fixed_actor_candidate	C	620280
 game	005AF150	143	Effect_SpawnCeilingDebris	C	620DB0 620B70 621600
-game	005AF390	129	spawn_matrix_index_effect54_52_and_ten_randomized_53_parts_candidate	left	620DB0 620DA0
+game	005AF390	129	Effect_SpawnDoorBreak	C	620DB0 620DA0
 game	005AF5A0	56	spawn_fade_effect51	C	551650 620DB0
 game	005AF680	33	Effect_Spawn54AtOffset	C	620DB0
 game	005AF710	95	Enemy_SpawnEffect80OnBody	C	620DA0
@@ -1685,8 +1685,8 @@ game	005D2F00	67	Players_RestoreRooms	C	5A74C0 6200C0 5BA9D0
 game	005D3010	81	ScenarioEnd_Countdown	C	
 game	005D3160	4	set_control_gate_4bae8d	C	
 game	005D3170	10	reset_screen_load_flags_and_reload	C	6AB4E0
-game	005D31A0	158	animate_z_translation_child_through_three_parent_acknowledgements_candidate	left	5A79E0 5A7A60 5436F0
-game	005D3420	178	animate_x_rotation_child_with_terminal_ack_flag_candidate	left	5A79E0 5A7A60 5436F0
+game	005D31A0	158	RoomPart_SlideZWithAcks	C	5A79E0 5A7A60 5436F0
+game	005D3420	178	RoomPart_TurnXOnSignal	C	5A79E0 5A7A60 5436F0
 game	005D36F0	70	repeat_npc_sound	C	5436F0
 game	005D3810	93	emit_random_sound_below_height	C	5436F0
 game	005D3990	160	ModelSlot_TurnYByCurve	C	5A79E0 5A7A60 5436F0

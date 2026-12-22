@@ -59,7 +59,7 @@ void Eff_SpawnPlayerHitByFloor(ContactBasisHit *h, f32 *pos, f32 *nrm, f32 *vel,
             if ((floorKind & 0x81) == 0x81) {
                 *(Vec3 *)up = *(Vec3 *)pos;
                 up[1] += 1.0f;
-                spawn_table_selected_actor_effect_and_position_notification_candidate(
+                Effect_SpawnTableHitWithSound(
                     h->owner, 0, up, h->effectKind);
             } else {
                 spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(
@@ -70,11 +70,13 @@ void Eff_SpawnPlayerHitByFloor(ContactBasisHit *h, f32 *pos, f32 *nrm, f32 *vel,
     }
 }
 
+/* match: without parameter types, so each caller passes its own widths */
+Obj250L *Effect_Spawn();
+Obj250L *Effect_SpawnStandard();
+
 #ifdef VERSION_F1   /* File 2's is longer: still assembly */
 extern s16 D_006D7B30[];
 extern Vec3 D_006D7BB8;
-Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s32 id, s32 variant, s32 flags, void *update);
-Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s32 id, s32 variant, s32 flags);
 Obj250L *Effect_FindFirstOfKind(s32 kind);
 Obj250L *Effect_Alloc(Obj250L *at, u8 list, s8 where);
 void Effect_UpdateSimple(Obj250L *p);
@@ -143,6 +145,72 @@ void spawn_contact_style_effect_group_with_special_resources_and_mutable_positio
     }
 }
 #endif
+
+#include "clearbytes.h"
+
+extern s8 D_006D7BD0[][2];
+extern u8 D_006DE4B7[];
+void Effect_SetDefaultTint(Obj250L *e);
+void request_bank8_sound_at_pos(s32 bank, f32 *pos, s32 id);
+
+/* Makes the hit effect D_006D7BD0 gives a contact kind (below 0x44, in File 2 0x48) at pos, following arg1 as a matrix: none for -1;
+   0x2F moved up to 32 across and at a random size near 1; 0x30 with a first effect 0x37; then sets its tint and
+   plays sound 0x13 of the owner's bank where it is.
+   Both games. */
+void Effect_SpawnTableHitWithSound(void *owner, s32 arg1, void *pos, s32 kind) {
+    f32 v[3];
+    Mat44 *m = (Mat44 *)arg1;
+    f32 *p = pos;
+    Obj250L *e;
+    s32 mask;
+    s32 id;
+    f32 s;
+
+    ClearBytes(v, sizeof(v));
+    if (kind >= VER(0x44, 0x48)) {
+        return;
+    }
+    id = D_006D7BD0[kind][0];
+    mask = gEffectMasks[id];
+    switch (id) {
+    case -1:
+        return;
+    case 0x2F:
+        p[0] += (f32)(random_number(1) & 0x3F) - 32.0f;
+        p[2] += (f32)(random_number(1) & 0x3F) - 32.0f;
+        e = Effect_Spawn(m, p, (u16)mask, (s8)id, 0, 0x1A193, Effect_UpdateSimple);
+        if (e != NULL) {
+            s = 1.0f + (f32)((random_number(1) & 0x1F) - 16) / 100.0f;
+            e->velocity[2] = s;
+            e->velocity[1] = s;
+            e->velocity[0] = s;
+            FIELD(e, s16, 0x23E) = 4;
+        }
+        break;
+    case 0x30:
+        if ((e = Effect_SpawnStandard(m, p, (u16)D_006DE4B7[0], (s8)0x37, 0, 0x1A193)) != NULL) {
+            Effect_SetDefaultTint(e);
+        }
+    case 0x2E:
+    default:
+        e = Effect_SpawnStandard(m, p, (u16)mask, (s8)id, 0, 0x1A193);
+        break;
+    }
+    if (e != NULL) {
+        Effect_SetDefaultTint(e);
+    }
+    if (m != NULL) {
+        v[0] = m->m[3][0];
+        v[1] = m->m[3][1];
+        v[2] = m->m[3][2];
+    }
+    if (p != NULL) {
+        v[0] += p[0];
+        v[1] += p[1];
+        v[2] += p[2];
+    }
+    request_bank8_sound_at_pos(((Obj250L *)owner)->kind, v, 0x13);
+}
 
 /* Counts down a particle's delay, then jitters its base position, randomizes its spin, and starts it.
    Both games. */

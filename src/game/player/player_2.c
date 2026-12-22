@@ -331,6 +331,68 @@ void Char_StepSideRoll(DrawObjFull *o) {
     }
 }
 
+s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
+
+#ifdef NON_MATCHING   /* 20 of 118 words differ: float registers only, in adding the position to the two ends */
+static inline void Probe_Set(f32 *v, f32 x, f32 y, f32 z) {
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+}
+
+static inline void Probe_AddPos(f32 *v, f32 *p) {
+    v[0] += p[0];
+    v[1] += p[1];
+    v[2] += p[2];
+}
+
+/* Which side wall a sideways roll would meet: a probe 10 to the given side (0x4000 or the other) at height 10,
+   reaching 100 forward along the facing, against collision mask 0x700FFFF. 1, 2 or 3 for a hit of surface
+   class 0x200, 0x400 or 0x100 (with bit 0x1000 set), else 0.
+   File 1 only. */
+u8 classify_rotated_side_offset_forward_probe_surface_bits_candidate(DrawObjFull *o, s16 angle) {
+    Vec3 hit;
+    Vec3 normal;
+    Vec3 a;
+    Vec3 b;
+    s32 kind;
+    f32 x;
+
+    if (angle == 0x4000) {
+        x = 10.0f;
+    } else {
+        x = -10.0f;
+    }
+    Probe_Set(&a.x, x, 10.0f, 0.0f);
+    Probe_Set(&b.x, x, 10.0f, 100.0f);
+    flvecRotY(&a.x, kTwoPi * (s32)(u16)o->unk92 / 65536.0f);
+    flvecRotY(&b.x, kTwoPi * (s32)(u16)o->unk92 / 65536.0f);
+    a.x += o->pos[0];
+    a.y += o->pos[1];
+    a.z += o->pos[2];
+    b.x += o->pos[0];
+    b.y += o->pos[1];
+    b.z += o->pos[2];
+    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+            &a.x, &b.x, &hit.x, &normal.x, 0x700FFFF, 0, &kind)) {
+        if (!(kind & 0x1000)) {
+            return 0;
+        }
+        kind = ((u32)(kind & 0xFFFF0000) >> 16) & 0x700;
+        switch (kind) {
+        case 0x200:
+            return 1;
+        case 0x400:
+            return 2;
+        case 0x100:
+            return 3;
+        }
+    }
+    return 0;
+}
+#endif
+
 /* Plays the motion of step 0xD2 or 0xD3, turns a quarter turn to that step's side and goes back to step 0xCD.
    Both games. */
 void play_d2_d3_recovery_motion(DrawObjFull *o) {
@@ -874,6 +936,93 @@ void publish_actor_category_model_variant_and_pose_dirty_bytes(DrawObjFull *o, u
     o->costume = 0;
     o->castsShadow = 1;
 }
+
+void *Char_Get(u8 type, u8 n);
+u16 random_number(s32 n);
+#ifdef NON_MATCHING   /* 2 instructions short: the original leaves the delay slots of the hit-kind tests empty and
+                         its unmatched kinds return straight away */
+extern s8 D_006E77F0[][4][2];
+void spawn_category_selected_effect8f_and_seeded90_cloud_candidate(DrawObjFull *o);
+void Effect_SpawnContactByKind(DrawObjFull *o, Mat44 *m, f32 *pos, s32 kind);
+void spawn_surface_effect1e(DrawObjFull *o, f32 *pos);
+
+static inline void HitDir_Sub(f32 *out, const f32 *a, const f32 *b) {
+    out[0] = a[0] - b[0];
+    out[1] = a[1] - b[1];
+    out[2] = a[2] - b[2];
+}
+
+/* A character's hit effect, at one of four model nodes picked at random for its reaction (D_006E77F0), moved along
+   the line from it to whoever hit it: the smoke cloud for hit kind 10; for a hit by a player kinds 3 and 9 (as 3), 1
+   and 6; for anyone else its own kind, with the surface effect for kind 1.
+   File 2 has it too (not compared yet). */
+void emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(DrawObjFull *o) {
+    Vec3 at;
+    Vec3 dir;
+    Vec3 d;
+    Vec3 ofs;
+    Mat44 m;
+    DrawObjFull *hitter;
+    f32 *aty;
+    f32 *atz;
+    s32 r;
+
+    if (o->hitKind == 10) {
+        spawn_category_selected_effect8f_and_seeded90_cloud_candidate(o);
+        return;
+    }
+    r = random_number(1) & 3;
+    m = *(Mat44 *)((Mat44 **)((u8 *)o->model + 0x820))[(u8)D_006E77F0[o->hitMotion][r][0]];
+    aty = &at.y;
+    atz = &at.z;
+    at.x = m.m[3][0];
+    *aty = m.m[3][1];
+    *atz = m.m[3][2];
+    ofs.x = 0.0f;
+    ofs.y = 0.0f;
+    ofs.z = D_006E77F0[o->hitMotion][r][1];
+    if (o->hitterOwnerIndex != 0xFF) {
+        hitter = Char_Get(o->hitterOwnerType, o->hitterOwnerIndex);
+    } else {
+        hitter = Char_Get(o->hitterType, o->hitterIndex);
+    }
+    if (hitter == NULL) {
+        return;
+    }
+    HitDir_Sub(&dir.x, hitter->pos, o->pos);
+    flvecNormalize(&dir.x);
+    flmatInit(&m);
+    flmatSetXYZ33(&m, dir.x, dir.y, dir.z);
+    flvecApplyMat33(&d.x, &ofs.x, &m);
+    at.x += d.x;
+    *aty += d.y;
+    *atz += d.z;
+    if (FIELD(hitter, u8, 2) != 0) {
+        r = o->hitKind;
+    } else {
+        switch (o->hitKind) {
+        case 9:
+        case 3:
+            Effect_SpawnContactByKind(NULL, &m, &at.x, 3);
+            return;
+        case 1:
+            Effect_SpawnContactByKind(NULL, &m, &at.x, 1);
+            return;
+        case 6:
+            Effect_SpawnContactByKind(o, &m, &at.x, 6);
+            return;
+        default:
+            return;
+        }
+    }
+    if (r != 0) {
+        Effect_SpawnContactByKind(o, &m, &at.x, r);
+        if (o->hitKind == 1) {
+            spawn_surface_effect1e(o, &at.x);
+        }
+    }
+}
+#endif
 
 /* The frames left of the push (0xD90).
    Both games. */

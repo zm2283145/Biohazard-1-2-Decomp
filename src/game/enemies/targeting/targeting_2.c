@@ -19,7 +19,7 @@ extern DrawObjFull gPlayers[];
 
 void register_hit_entry();
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
-void dispatch_actor_contact_effect_type_to_bounded_emission_helpers_candidate(s32 a, Mat44 *m, f32 *pos, s32 b);
+void Effect_SpawnContactByKind(s32 a, Mat44 *m, f32 *pos, s32 b);
 s32 Enemy_GetRawPlayerAngle(DrawObjFull *t, s8 p);
 void func_00346DE0(DrawObjFull *o, DrawObjFull *p, s16 *ang);
 u8 Char_IsOutOfGame(DrawObjFull *p, s32 a);
@@ -123,7 +123,7 @@ void emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate(
 
     flmatInit((f32 *)&m);
     func_00340310(angles[0], angles[1], angles[2], &m);
-    dispatch_actor_contact_effect_type_to_bounded_emission_helpers_candidate(0, &m, pos, 1);
+    Effect_SpawnContactByKind(0, &m, pos, 1);
 }
 
 /* No effect for hit kind zero.

@@ -1166,13 +1166,13 @@ game	005AE9F0	49	dispatch_first_proxy_outside_polygon	C	597940
 game	005AEAC0	10	clear_indexed_upper_scene_render_mask_bit_candidate	C	
 game	005AEAF0	9	set_indexed_upper_scene_render_mask_bit_candidate	C	
 game	005AEB20	105	trace_contact_surface	C	549660 54BAB0
-game	005AECD0	265	dispatch_actor_contact_effect_type_to_bounded_emission_helpers_candidate	left	627170 627180 5AF1F0 5AF680 5B06E0 5B22E0
+game	005AECD0	265	Effect_SpawnContactByKind	left	627170 627180 5AF1F0 5AF680 5B06E0 5B22E0
 game	005AF100	60	create_random_surface_mark	C	5B2740 626F40
 game	005AF1F0	58	func_005AF1F0	left	626F40 6279E0 564530 627020
 game	005AF2E0	138	func_005AF2E0	left	544E90 627170 627B60
 game	005AF510	90	Eff_SpawnPlayerHitByFloor	C	5AF680 5AFA00
 game	005AF680	221	spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate	left	627170 627180 627B60
-game	005AFA00	167	spawn_table_selected_actor_effect_and_position_notification_candidate	left	627180 627170 5BE8A0
+game	005AFA00	167	Effect_SpawnTableHitWithSound	C	627180 627170 5BE8A0
 game	005AFCA0	87	spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate	C	627180
 game	005AFE00	98	func_005AFE00	left	627180 627B60
 game	005AFF90	181	spawn_actor_effect_c6_with_random_mode_count_candidate	left	627180

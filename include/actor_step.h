@@ -175,7 +175,7 @@ void Mat_MakeBasisZAxisZY(void *m, const void *dir, const void *up);
 void flmatMakeLookAt(void *m, const void *eye, const void *at, const void *up);
 void spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(
     Character *owner, f32 *m, Vec3 *pos, s32 kind);
-void spawn_table_selected_actor_effect_and_position_notification_candidate(
+void Effect_SpawnTableHitWithSound(
     void *owner, s32 arg1, void *pos, s32 kind);
 s32 is_session_submode_1_or_2(void);
 u8 *encode_float_xyz(f32 *pos, u8 *out, s8 unused, s8 *flag);

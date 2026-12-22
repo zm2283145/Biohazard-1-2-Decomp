@@ -319,9 +319,9 @@ void EvFlag_PutAsOurs(s32 id, s32 on);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 void Job_Clear(void *j);
 void ModelSlot_TurnXByCurve(void);
-void animate_x_rotation_child_with_terminal_ack_flag_candidate(void);
+void RoomPart_TurnXOnSignal(void);
 void bind_model_slot_to_external_pose_and_copy_current_pose(s32 slot, void *pose);
-void animate_z_translation_child_through_three_parent_acknowledgements_candidate(void);
+void RoomPart_SlideZWithAcks(void);
 s32 test_selected_control_lock_byte_or_player_BA0_mask80000_candidate(void);
 void publish_selected_notification_ID_duration_and_active_record_candidate(u8 id, u16 duration);
 void initialize_confirmation_selection_and_register_draw_callback_candidate(void *task, s8 side);
@@ -709,7 +709,7 @@ void Task_ShakeRoomPartByCounter(WatchTask *task) {
         d->unk29 = 0;
         d->last = gRoomCounters[d->row][d->col];
         task->unk6 = 0x22;
-        if ((child = create_callback_task(task, animate_x_rotation_child_with_terminal_ack_flag_candidate)) != NULL) {
+        if ((child = create_callback_task(task, RoomPart_TurnXOnSignal)) != NULL) {
             child->slot = resolve_resource_byte_id_table32(d->childId);
             child->unk4 = 2;
             d->child = child;
@@ -835,7 +835,7 @@ void Task_MoveFourRoomParts(HandshakeTask *task) {
         delay = gOptionsHalfRate[0] ? 0x78 : 0xF0;
         for (i = 0; i < 4; i++) {
             if ((child = create_callback_task(
-                     task, animate_z_translation_child_through_three_parent_acknowledgements_candidate)) != NULL) {
+                     task, RoomPart_SlideZWithAcks)) != NULL) {
                 child->unk6 = resolve_resource_byte_id_table32((u8)(d->base + i));
                 child->unk4 = modes.mode[i];
                 child->unk12 = delay;
@@ -908,7 +908,7 @@ void Task_MoveFourRoomPartsWithGridBit(HandshakeTask *task) {
         delay = gOptionsHalfRate[0] ? 0x78 : 0xF0;
         for (i = 0; i < 4; i++) {
             if ((child = create_callback_task(
-                     task, animate_z_translation_child_through_three_parent_acknowledgements_candidate)) != NULL) {
+                     task, RoomPart_SlideZWithAcks)) != NULL) {
                 child->unk6 = resolve_resource_byte_id_table32((u8)(d->base + i));
                 child->unk4 = modes.mode[i];
                 child->unk12 = delay;

@@ -1746,6 +1746,92 @@ u8 trace_contact_surface(f32 *from, f32 *to, f32 *hit, Mat44 *basis) {
     return result;
 }
 
+#ifdef VERSION_F1
+Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s32 id, s32 variant, s32 flags, void *update);
+void Effect_UpdateSimple(Obj250L *p);
+void Effect_UpdateWithRandomScale(Obj250L *p);
+void create_delayed_sample_effect(Mat44 *basis, f32 *pos, u8 variant);
+void Effect_SpawnBurst72To75();
+void spawn_category_selected_effect8f_and_seeded90_cloud_candidate();
+
+/* Makes the contact effect of a kind (1 to 12; none for 0, 9 or above 12) at pos, following m: plain effects 0, 0x84
+   or 0x2A, effect 0x66 or (at a random size of 1 to 1.5) 0x73 that last 15, effect 0x78 at a random size, the
+   delayed sample effect, o's effect group for the weapon that hit it, the bursts of 0x72 to 0x75, the 0x8F cloud, or
+   three effects 0 within 16 of pos.
+   match: the pointers to p.y and p.z are set before the loop of kind 12.
+   File 1 only. */
+void Effect_SpawnContactByKind(DrawObjFull *o, Mat44 *m, f32 *pos, s32 kind) {
+    Vec3 p;
+    s32 i;
+    f32 *py;
+    f32 *pz;
+    Obj250L *e;
+    f32 s;
+
+    switch (kind) {
+    case 0:
+        break;
+    case 1:
+        Effect_SpawnStandard(m, pos, 0, 0, -1, 0x1A193);
+        return;
+    case 2:
+        if ((e = Effect_Spawn(m, pos, 0, 0x66, 0, 0x1A193, Effect_UpdateSimple)) != NULL) {
+            FIELD(e, s16, 0x23E) = 0x20;
+            FIELD(e, f32, 0xEC) = 15.0f;
+        }
+        break;
+    case 3:
+        create_delayed_sample_effect(m, pos, 0);
+        break;
+    case 4:
+        Effect_SpawnStandard(m, pos, 0, 0x84, 0, 0x1A193);
+        break;
+    case 5:
+        Effect_Spawn(m, pos, 0, 0x78, 0, 0x1A193, Effect_UpdateWithRandomScale);
+        break;
+    case 6:
+        if (o != NULL) {
+            spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(o, (f32 *)m,
+                (Vec3 *)pos, o->hitWeapon);
+        }
+        break;
+    case 7:
+        Effect_SpawnBurst72To75(o, m, pos);
+        break;
+    case 8:
+        e = Effect_Spawn(m, pos, 0, 0x73, 0, 0x1A193, Effect_UpdateSimple);
+        if (e != NULL) {
+            s = (f32)(random_number(1) % 6 + 10) / 10.0f;
+            e->velocity[2] = s;
+            e->velocity[1] = s;
+            e->velocity[0] = s;
+            FIELD(e, s16, 0x23E) = 0x24;
+            FIELD(e, f32, 0xEC) = 15.0f;
+        }
+        break;
+    case 9:
+        break;
+    case 10:
+        spawn_category_selected_effect8f_and_seeded90_cloud_candidate(o, m, pos);
+        break;
+    case 12:
+        i = 0;
+        py = &p.y;
+        pz = &p.z;
+        for (; i < 3; i++) {
+            p.x = (pos[0] + (f32)(random_number(1) & 0x1F)) - 16.0f;
+            *py = (pos[1] + (f32)(random_number(1) & 0x1F)) - 16.0f;
+            *pz = (pos[2] + (f32)(random_number(1) & 0x1F)) - 16.0f;
+            Effect_SpawnStandard(m, &p.x, 0, 0, -1, 0x1A193);
+        }
+        break;
+    case 11:
+        Effect_SpawnStandard(m, pos, 0, 0x2A, -1, 0x1A193);
+        break;
+    }
+}
+#endif
+
 /* Makes one hidden effect of kind 23 for each player's character.
    Both games. */
 void construct_type17_effect_for_each_fixed_actor_candidate(void) {

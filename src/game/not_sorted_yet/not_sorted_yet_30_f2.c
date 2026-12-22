@@ -167,7 +167,7 @@ typedef struct EffectOwner {
 } EffectOwner;
 
 void spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(EffectOwner *o, f32 *m, f32 *pos, s32 a);
-void spawn_table_selected_actor_effect_and_position_notification_candidate(EffectOwner *o, s32 a, f32 *pos, s32 b);
+void Effect_SpawnTableHitWithSound(EffectOwner *o, s32 a, f32 *pos, s32 b);
 
 void func_00340310(s16 rx, s16 ry, s16 rz, f32 *m);
 #endif

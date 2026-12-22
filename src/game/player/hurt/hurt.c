@@ -70,7 +70,7 @@ void refresh_actor_b9b_class_from_flags_and_percentage_candidate(DrawObjFull *o)
 
 s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how);
 s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, s32 layer, f32 frame, f32 speed);
-void spawn_matrix_index_effect54_52_and_ten_randomized_53_parts_candidate(u8 model);
+void Effect_SpawnDoorBreak(u8 model);
 void construct_positioned_dual_pool_transient(Thing *t, f32 *pos);
 void request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate(DrawObjFull *o, s32 a);
 s32 gate_actor_health_adjustment_and_refresh_remote_class_candidate(DrawObjFull *o, u16 dmg, s32 a);
@@ -317,7 +317,7 @@ void Char_StepDoorHit(DrawObjFull *o) {
             Actor_StartDoorModelProgram(o, o->doorModel);
         }
         if (animation_event_crosses_frame_candidate_00543460(o, 0, 10.0f, o->motionSpeed)) {
-            spawn_matrix_index_effect54_52_and_ten_randomized_53_parts_candidate(o->doorModel);
+            Effect_SpawnDoorBreak(o->doorModel);
             construct_positioned_dual_pool_transient(
                 (Thing *)o, D_00470090.partMtx[(u8)o->doorModel].m[3]);
             V(o)->knockLatch = 0;

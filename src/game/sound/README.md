@@ -31,6 +31,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `request_related_actor_animation_crossing_sounds_for_six_motion_ids_candidate` | Plays the sounds of six motions of a related actor as their listed frames pass |
 | `animate_z_rotation_child_using_split_curve_and_time_tables_candidate` |  |
+| `RoomPart_SlideZWithAcks` | Slides a room part along Z by two curves with a wait between, telling its parent after each step |
+| `RoomPart_TurnXOnSignal` | Turns a room part around X by the curve its parent picks |
 | `dispatch_actor_key_1f2_frame_crossing_sound_and_collision_schedules_candidate` | Requests the sounds and effects of the actor's motions as their listed frames pass |
 | `dispatch_actor_61c3e0_secondary_motion_sound_crossings_candidate` | Plays the sounds of the 61c3e0 actor's secondary motions as their listed frames pass |
 | `request_sound_crossings_for_fourteen_primary_clip_ids_candidate` | Plays the sounds of fourteen primary motions as their listed frames pass |

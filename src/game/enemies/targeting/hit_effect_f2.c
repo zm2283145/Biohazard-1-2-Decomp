@@ -68,5 +68,5 @@ void Enemy_ShowHitEffect(Thing *t, u8 enemyType) {
         }
         break;
     }
-    dispatch_actor_contact_effect_type_to_bounded_emission_helpers_candidate((s32)t, &m, t->hitPos, effect);
+    Effect_SpawnContactByKind((s32)t, &m, t->hitPos, effect);
 }

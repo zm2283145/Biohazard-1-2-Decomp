@@ -52,7 +52,7 @@ void emit_model_node_audio_selected_by_kind_and_surface_table_candidate(DrawObjF
 void attach_contact_descriptor_from_three_banks_to_owner_packet(DrawObjFull *o, u8 a, s32 b);
 void Shot_Fire(DrawObjFull *o, Mat44 *m, f32 *pos, u8 item);
 void Weapon_SelectMotionSet(DrawObjFull *o, s32 a);
-void dispatch_actor_contact_effect_type_to_bounded_emission_helpers_candidate(s32 a, Mat44 *m, f32 *pos, s32 b);
+void Effect_SpawnContactByKind(s32 a, Mat44 *m, f32 *pos, s32 b);
 void create_random_surface_mark(DrawObjFull *o);
 void Player_PutAwayHandItem(DrawObjFull *o);
 void Effect_StartOwnerEffect(DrawObjFull *o, s32 b);
@@ -202,7 +202,7 @@ void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, s32 b, s32 c, f32 speed) 
             flmatMul2(&m, bones[(u16)b]);
             flmatGetTrans(pos, &m);
             flmatMakeScale(&m, 1.0f, 1.0f, 1.0f);
-            dispatch_actor_contact_effect_type_to_bounded_emission_helpers_candidate(0, &m, pos, 1);
+            Effect_SpawnContactByKind(0, &m, pos, 1);
             create_random_surface_mark(o);
             return;
         case 1:

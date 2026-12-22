@@ -1,5 +1,5 @@
 {
-  "inputs": "cb0ba7e931c78d5afbee20ffd2d1dd9fab9c4462ce2399d4510e951a347b96a2",
+  "inputs": "fc7fd1e92b286d14bb233f096df4d608aa8a912676b4d09eba156b9cb35bf26b",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "c6089577b9742ee982c55d966320c7a6f8552ff34fdb866c85740cb17eac0116",
-    "audit": "3bf0c905db6a9e429f024a6eccf73ab875ee0665b095343d53e6939fe35dec16",
+    "report": "3a334e8784af965b271e347dc3783bab9fee90d151a56a109d562875e78f4a40",
+    "audit": "922a865679fa8555c425a342a041e0cc4d5e26fa818f91350ce21538d4e0d4cb",
     "tables": {
       "main": [
         {
@@ -46269,10 +46269,9 @@
           "size": 60
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Effect_SpawnContactByKind",
           "address": 7381136,
-          "size": 64
+          "size": 52
         },
         {
           "name": "Effect_SpawnContactStyle",
@@ -81710,8 +81709,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "2e3490c4204827b43f774890cc01885d68a8313df2222ac363ea72cfbea4fc20",
-    "audit": "f31194acfedbd6b49231882616d2e8086e20715cfce75327aa008e776d5abbe9",
+    "report": "f0bb82e4b9f8c020fa62ec68b0606c11a789eae391b3d8d89df0d24c80ae0669",
+    "audit": "d2aafc61d58cba406f0367eac8405f89442f40f50694b41ddc34c44641795a29",
     "tables": {
       "main": [
         {

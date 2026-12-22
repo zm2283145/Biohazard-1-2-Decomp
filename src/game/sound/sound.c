@@ -146,6 +146,155 @@ void animate_z_rotation_child_using_split_curve_and_time_tables_candidate(TurnTa
     }
 }
 
+extern SwitchKey *D_006DA5C0[];
+
+/* A task that slides room model `model` along Z by curve D_006DA5C0[curve], waits unk12 frames, slides it by the
+   next curve but one, and tells its parent (HandshakeTask's acked) after each. */
+typedef struct {
+    u8 unk0[4];
+    u8 curve;           /* 0x04 */
+    u8 unk5;
+    u8 model;           /* 0x06 */
+    u8 unk7;
+    u8 state;           /* 0x08 */
+    u8 unk9[2];
+    u8 unkB;            /* 0x0B */
+    s16 frame;          /* 0x0C */
+    s16 key;            /* 0x0E */
+    s16 unk10;
+    s16 wait;           /* 0x12 */
+    u8 unk14[0x28 - 0x14];
+    u8 *parent;         /* 0x28 */
+    u8 unk2C[4];
+    Mat44 mtx;          /* 0x30 */
+} SlideTask;
+
+/* Task_MoveFourRoomParts' child: slides room model `model` along Z by curve D_006DA5C0[curve] (twice a pass at half
+   rate), tells the parent, waits `wait` frames, tells it again, slides it by curve + 2, tells it a third time and
+   ends.
+   File 1 only. */
+void RoomPart_SlideZWithAcks(SlideTask *t) {
+    s8 j;
+    u8 *r;
+    SwitchKey *k;
+    f32 f;
+    f32 z;
+    u8 *parent;
+
+    r = D_00470090;
+    switch (t->state) {
+    case 0:
+        t->state++;
+        t->frame = 0;
+        t->key = 0;
+        t->mtx = *(Mat44 *)((u32)(t->model << 6) + (u32)r + 0xB20);
+        bind_model_slot_to_external_pose_and_copy_current_pose(t->model, &t->mtx);
+        break;
+    case 1:
+    case 3:
+        for (j = 0; j < gOptions.halfRate + 1; j++) {
+            k = D_006DA5C0[t->curve] + t->key;
+            f = (k[1].v - k[0].v) * (f32)(t->frame - k[0].t) / (f32)(k[1].t - k[0].t);
+            f += k[0].v;
+            t->frame++;
+            if (k[1].t <= t->frame) {
+                k++;
+                t->key++;
+            }
+            if (k[1].t < 0) {
+                t->state++;
+                if ((parent = t->parent) != NULL) {
+                    parent[0x89]++;
+                }
+            }
+            t->mtx.m[3][0] = RPART(t->model)->m[3][0];
+            t->mtx.m[3][1] = RPART(t->model)->m[3][1];
+            z = RPART(t->model)->m[3][2];
+            t->mtx.m[3][2] = z + f;
+            t->mtx.m[3][3] = RPART(t->model)->m[3][3];
+        }
+        break;
+    case 2:
+        if (--t->wait <= 0) {
+            if ((parent = t->parent) != NULL) {
+                parent[0x89]++;
+            }
+            t->state++;
+            t->frame = 0;
+            t->key = 0;
+            t->curve += 2;
+        }
+        break;
+    case 4:
+        unbind_model_slot_and_clear_external_pose_pointer(t->model);
+        Task_Free(t);
+        break;
+    }
+}
+
+extern SwitchKey *D_006DA6E0[];
+
+/* A child task that turns room model `model` around X by curve D_006DA6E0[curve] once its parent sets curve below 3
+   (3 means idle). When curve 1 ends it plays sound 0x18 and puts the matrix back and ends; any other curve starts it
+   over from the model's matrix. unkB is cleared at each curve's end.
+   File 1 only. */
+void RoomPart_TurnXOnSignal(SlideTask *t) {
+    s8 j;
+    u8 *r;
+    SwitchKey *k;
+    f32 f;
+    Mat44 m;
+
+    r = D_00470090;
+    switch (t->state) {
+    case 0:
+        t->state++;
+        t->frame = 0;
+        t->key = 0;
+        t->curve = 3;
+        t->mtx = *(Mat44 *)((u32)(t->model << 6) + (u32)r + 0xB20);
+        bind_model_slot_to_external_pose_and_copy_current_pose(t->model, &t->mtx);
+        break;
+    case 1:
+        for (j = 0; j < gOptions.halfRate + 1; j++) {
+            if (t->curve >= 3) {
+                continue;
+            }
+            k = D_006DA6E0[t->curve] + t->key;
+            f = (k[1].v - k[0].v) * (f32)(t->frame - k[0].t) / (f32)(k[1].t - k[0].t);
+            f += k[0].v;
+            t->frame++;
+            if (k[1].t <= t->frame) {
+                k++;
+                t->key++;
+            }
+            if (k[1].t < 0) {
+                if (t->curve == 1) {
+                    t->state++;
+                    request_bank2_sound_remapped(NULL, 0x18);
+                } else {
+                    t->state = 0;
+                    t->curve = 3;
+                }
+                t->unkB = 0;
+            }
+            func_00340310(flConvertRtoS(f) & 0xFFFF, 0, 0, &m);
+            flmatInit((f32 *)&t->mtx);
+            flmatMul33((f32 *)&t->mtx, (f32 *)RPART(t->model), (f32 *)&m);
+            t->mtx.m[3][0] = RPART(t->model)->m[3][0];
+            t->mtx.m[3][1] = RPART(t->model)->m[3][1];
+            t->mtx.m[3][2] = RPART(t->model)->m[3][2];
+            t->mtx.m[3][3] = RPART(t->model)->m[3][3];
+        }
+        break;
+    case 2:
+        unbind_model_slot_and_clear_external_pose_pointer(t->model);
+        ((PoseTab *)((u32)(t->model << 6) + (u32)r))->pose[0] = t->mtx;
+        Task_Free(t);
+        break;
+    }
+}
+
 /* Requests the sounds and effects of the actor's motions as their listed frames pass.
    File 1 only. */
 void dispatch_actor_key_1f2_frame_crossing_sound_and_collision_schedules_candidate(Thing *t, f32 speed) {
