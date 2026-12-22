@@ -82,6 +82,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `func_00591C00` | Always 1 |
 | `func_00591C10` | Empty |
 | `func_00591C20` | Empty |
+| `save_and_check_net_settings_card` | Saves the network settings block to the memory card, loads it back, checks its option flags and copies it to the settings; shows the card error's message on failure. 1 when done, -1 after an error (File 1 only) |
 | `func_00593730` | Always 1 |
 | `run_card_screen` | Runs the main program's memory card check and save screens for the network: 0 while they run, 1 when they ended well, -1 when the card reported an error |
 | `dialog_open_set` | Opens a dialog on the save screen: remembers which step comes afterwards and which message to show, then moves to the step that opens the dialog |
