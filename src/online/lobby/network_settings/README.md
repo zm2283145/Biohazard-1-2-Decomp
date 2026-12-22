@@ -95,6 +95,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `close_net_screens_when_ready` | Once the network screens are set up, stops drawing all their parts and returns 1; returns 2 before that |
 | `net_ready_flag_get` | 1 once the screens are ready, 2 before that |
 | `run_net_start_menu` | The network start screen's three-way menu: the cursor skips the entries that are off; returns the entry picked plus 1, -1 for cancel (File 1 only) |
+| `run_dnas_reconnect_yes_no` | Asks yes or no and, on yes, clears 20 bytes of the settings block (kept, and put back on failure) and runs the DNAS connection; 1 when done, -1 otherwise (File 1 only) |
 | `run_join_yes_no` | The join screen's yes or no question: opens the dialog once the screens are ready, with the cursor on no, moves it with up and down, and fades the screen out ... |
 | `run_network_start_steps` | Brings up the network before its screens |
 | `ms_net_patch_set_init` | Clears two steps of the network screens and marks the screens as ready |

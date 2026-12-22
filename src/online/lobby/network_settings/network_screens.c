@@ -266,6 +266,141 @@ s32 run_net_start_menu(void) {
     return r;
 }
 #endif
+#ifndef VERSION_F2
+extern u8 D_0068C5D8[];         /* a copy of the 11 bytes at 0x960 of the settings block */
+extern u8 D_0068C5C8[];         /* a copy of the 9 at 0x96B */
+extern u8 D_8B90A0[];
+void Net_McWorkInit(void);
+void Ncm_spr_kill2(s32 mask);
+void Ncm_spr_set_diarog_m(void);
+void Ncm_spr_set_diarog_s(void);
+void queue_net_item_kind2(u8 id);
+void *memcpy(void *, const void *, int);
+
+#define NET_CHOICE (*(s16 *)&net_common_w.unkA[0])   /* 0x0A: the yes or no cursor */
+
+/* Asks yes or no and, on yes, clears the 20 bytes at 0x960 of the settings block (keeping a copy) and runs the
+   DNAS connection; when that fails, the bytes are put back. After it succeeds a message shows for 90 frames (the
+   last 60 can be skipped with confirm). Returns 1 when done, -1 for no, cancel or a failed connection.
+   File 1 only. */
+s32 run_dnas_reconnect_yes_no(void) {
+    u8 *cfg = CNFile;
+    s32 r = 0;
+    s32 pad;
+
+    switch (net_common_w.step) {
+    case 0:
+        Ncm_spr_TITLE_set();
+        Ncm_mssage_disp_req(0x36);
+        if (close_net_screens_when_ready() != 0) {
+            net_common_w.step++;
+            Net_fade_kill();
+        }
+        break;
+    case 1:
+        if (net_ready_flag_get() != 0) {
+            Ncm_mssage_disp_req(0x36);
+            net_common_w.step++;
+            net_common_w.wait = 0xA;
+            NET_CHOICE = 1;
+            Ncm_spr_set_diarog_m();
+            Ncm_spr_D_MENU_set(4, 2);
+            empty_network_screen_step();
+        }
+        break;
+    case 2:
+        Ncm_mssage_disp_req(0x36);
+        Ncm_mssage_disp_req(0x17);
+        Ncm_mssage_disp_req(0x18);
+        Ncm_mssage_disp_req(0x19);
+        queue_net_item_kind2(1);
+        queue_net_item_kind2(2);
+        Ncm_menu_disp_req(5);
+        if (net_common_w.wait == 0) {
+            pad = read_pad_presses();
+            if (pad & 1) {
+                if (NET_CHOICE != 0) {
+                    play_cursor_sound();
+                    NET_CHOICE = 0;
+                }
+            } else if ((pad & 2) && NET_CHOICE != 1) {
+                play_cursor_sound();
+                NET_CHOICE = 1;
+            }
+            if (is_confirm_pressed() != 0) {
+                Ncm_spr_kill(0x400);
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                if (NET_CHOICE == 0) {
+                    net_common_w.step++;
+                } else {
+                    net_common_w.step = 100;
+                }
+            } else if (is_cancel_pressed() != 0) {
+                Ncm_spr_kill(0x400);
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill2(0x200000);
+                Ncm_spr_kill(2);
+                net_common_w.step = 100;
+            }
+        } else {
+            net_common_w.wait--;
+        }
+        break;
+    case 3:
+        Ncm_mssage_disp_req(0x36);
+        Net_McWorkInit();
+        memcpy(D_0068C5D8, cfg + 0x960, 0xB);
+        memcpy(D_0068C5C8, cfg + 0x96B, 9);
+        memset(cfg + 0x960, 0, 0xB);
+        memset(cfg + 0x96B, 0, 9);
+        memset(D_8B90A0, 0, 0x9C);
+        net_common_w.unk2[0] = 0;
+        net_common_w.step++;
+        Ncm_spr_set_diarog_m();
+        break;
+    case 4:
+        Ncm_mssage_disp_req(0x36);
+        switch (dnas_connect_state_machine()) {
+        case 0:
+            break;
+        case 1:
+            net_common_w.step++;
+            Ncm_spr_set_diarog_s();
+            net_common_w.wait = 0x5A;
+            break;
+        case -1:
+            net_common_w.step = 100;
+            memcpy(cfg + 0x960, D_0068C5D8, 0xB);
+            memcpy(cfg + 0x96B, D_0068C5C8, 9);
+            break;
+        }
+        break;
+    case 5:
+        Ncm_mssage_disp_req(0x36);
+        Ncm_mssage_disp_req(0x1A);
+        if (--net_common_w.wait <= 0) {
+            net_common_w.step++;
+            Ncm_spr_kill(0x400);
+        } else if (net_common_w.wait < 0x3C && is_confirm_pressed() != 0) {
+            net_common_w.step++;
+            Ncm_spr_kill(0x400);
+        }
+        break;
+    case 6:
+        r = 1;
+        break;
+    case 100:
+        net_common_w.step++;
+    case 101:
+        r = -1;
+        break;
+    }
+    return r;
+}
+#endif
 /* The join screen's yes or no question: opens the dialog once the screens are ready, with the cursor on no, moves it
    with up and down, and fades the screen out on yes. Returns 1 for yes, -1 for no or cancel, 0 while the dialog is
    open.

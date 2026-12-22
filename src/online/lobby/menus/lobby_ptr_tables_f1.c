@@ -1166,7 +1166,7 @@ u32 D_005E6A90[4] = {
 
 u32 D_005E6AC0[44] = {
     (u32)func_00597410, (u32)func_00597570, (u32)func_00597740, (u32)func_00589920, (u32)run_net_start_menu,
-    (u32)run_join_yes_no, (u32)func_005982C0, (u32)connect_to_network, (u32)func_0058ABC0,
+    (u32)run_join_yes_no, (u32)func_005982C0, (u32)connect_to_network, (u32)run_dnas_reconnect_yes_no,
     (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80,
     (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80,
     (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80,

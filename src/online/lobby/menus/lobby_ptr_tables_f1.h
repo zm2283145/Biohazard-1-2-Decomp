@@ -912,7 +912,7 @@ s32 end_heading_tag();
 s32 read_area_coords_attribute();
 u16 func_00589920();
 void run_net_start_menu();
-void func_0058ABC0();
+void run_dnas_reconnect_yes_no();
 void func_0058B3D0();
 s32 func_00596D80();
 s32 func_00597410();
