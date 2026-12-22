@@ -5688,7 +5688,6 @@ D_0023B090 = 0x0024A068;
 TentacleTip_Respawn = 0x005BC090; // type:func
 play_ba0_flagged_action30_with_banks = 0x0055DD90; // type:func
 D_007179C0 = 0x007179C0;
-D_00306604 = 0x00313824;
 Char_StepFallAndKnockDown = 0x0059E750; // type:func
 D_0023A888 = 0x002497C0;
 func_006AB010 = 0x006BAC20; // type:func

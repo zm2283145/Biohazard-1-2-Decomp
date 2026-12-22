@@ -6292,7 +6292,7 @@ game,play_ba0_ba4_flagged_action30,0x55d6d0,352,shared,src/game/player/player_6.
 game,func_0055D830,0x55d830,256,version,src/game/player/player_26_f2.c,False,False,True
 game,play_ba0_ba4_flagged_action30_c5,0x55d930,352,shared,src/game/player/player_6.c,False,False,True
 game,func_0055DA90,0x55da90,756,original,,False,False,True
-game,func_0055DD90,0x55dd90,400,original,,False,False,True
+game,play_ba0_flagged_action30_with_banks,0x55dd90,400,shared,src/game/player/player_2.c,False,False,True
 game,play_paired_related_actor_motion,0x55df20,344,shared,src/game/player/player_3.c,False,False,True
 game,initialize_action3b_then_play,0x55e080,272,shared,src/game/player/player_4.c,False,False,True
 game,configure_actor_animation_track_candidate,0x55e190,1104,shared,src/game/player/player_3.c,False,False,True
@@ -6964,7 +6964,7 @@ game,Zone_PlayCenterSound,0x59baf0,208,shared,src/game/not_sorted_yet/item_use_a
 game,CollisionProxy_DoNothingForType10,0x59bbc0,8,version,src/game/not_sorted_yet/not_sorted_yet_28_f2.c,False,False,True
 game,Zone_SetOrClearRoomBit,0x59bbd0,80,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,CollisionProxy_ClearTouch,0x59bc20,8,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
-game,func_0059BC30,0x59bc30,404,original,,False,False,True
+game,Zone_StepShutterHit,0x59bc30,404,shared,src/game/not_sorted_yet/not_sorted_yet_4.c,False,False,True
 game,Zone_ItemAllows,0x59bdd0,60,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Count_PushContact,0x59be10,276,shared,src/game/rooms/push_zone.c,False,False,True
 game,Zone_MarkTouchingCharacter,0x59bf30,140,shared,src/game/rooms/push_zone.c,False,False,True
@@ -6984,7 +6984,7 @@ game,func_0059D490,0x59d490,3824,original,,False,False,True
 game,Char_KillAndDropItems,0x59e380,168,version,src/game/not_sorted_yet/not_sorted_yet_28_f2.c,False,False,True
 game,Char_StartStanding,0x59e430,116,version,src/game/not_sorted_yet/not_sorted_yet_37_f2.c,False,False,True
 game,Char_StepGetUp,0x59e4b0,668,shared,src/game/player/hurt/hurt.c,False,False,True
-game,func_0059E750,0x59e750,700,original,,False,False,True
+game,Char_StepFallAndKnockDown,0x59e750,700,shared,src/game/player/hurt/hurt.c,False,False,True
 game,tick_secondary_three_motion_30C,0x59ea10,376,shared,src/game/player/hurt/hurt_2.c,False,False,True
 game,func_0059EB90,0x59eb90,1832,original,,False,False,True
 game,func_0059F2C0,0x59f2c0,344,original,,False,False,True
@@ -6993,11 +6993,11 @@ game,Char_ForwardSetModel,0x59f680,8,version,src/game/not_sorted_yet/not_sorted_
 game,Char_DieFromAttackA,0x59f690,568,version,src/game/not_sorted_yet/not_sorted_yet_42_f2.c,False,False,True
 game,f2_func_0059F8D0,0x59f8d0,8,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
 game,Char_StepSideDrop,0x59f8e0,740,shared,src/game/player/hurt/hurt.c,False,False,True
-game,func_0059FBD0,0x59fbd0,668,original,,False,False,True
+game,Char_StepShoved4,0x59fbd0,668,version,src/game/player/hurt/shove_copies_f2.c,False,False,True
 game,Char_DieFromAttackB,0x59fe70,568,version,src/game/not_sorted_yet/not_sorted_yet_42_f2.c,False,False,True
 game,func_005A00B0,0x5a00b0,404,original,,False,False,True
 game,Char_StepShoved,0x5a0250,640,shared,src/game/player/hurt/hurt.c,False,False,True
-game,func_005A04D0,0x5a04d0,588,original,,False,False,True
+game,tick_related_actor_facing_motion,0x5a04d0,588,shared,src/game/player/hurt/hurt_2.c,False,False,True
 game,Char_DieFromAttackC,0x5a0720,568,version,src/game/not_sorted_yet/not_sorted_yet_42_f2.c,False,False,True
 game,func_005A0960,0x5a0960,2124,original,,False,False,True
 game,func_005A11B0,0x5a11b0,884,original,,False,False,True
@@ -8758,7 +8758,7 @@ game,func_0064A530,0x652b70,304,version,src/game/player/player_26_f2.c,False,Fal
 game,func_00652CA0,0x652ca0,8,version,src/game/player/player_f2.c,False,False,True
 game,func_0064A670,0x652cb0,108,shared,src/game/player/player_3.c,False,False,True
 game,func_00652D20,0x652d20,8,version,src/game/player/player_f2.c,False,False,True
-game,Char_LoadFaceMotion,0x652d30,644,original,,False,False,True
+game,Char_LoadFaceMotion,0x652d30,644,shared,src/game/player/char_bind_face_motion_slot.c,False,False,True
 game,Char_BindFaceMotionSlot,0x652fc0,308,shared,src/game/player/char_bind_face_motion_slot.c,False,False,True
 game,Char_StepFaceMotions,0x653100,692,shared,src/game/player/char_step_scripted_offset.c,False,False,True
 game,blend_six_face_matrix_banks_and_rebuild_basis_candidate,0x6533c0,868,original,,False,False,True
@@ -10180,7 +10180,7 @@ game,get_first_screen_pack,0x6ba8b0,12,version,src/menus/inventory_map_and_files
 game,load_screen_data_packs,0x6ba8c0,628,version,src/menus/inventory_map_and_files/map_screen_loading_f2.c,False,False,True
 game,start_screen_data_load,0x6bab40,136,version,src/menus/inventory_map_and_files/map_screen_loading_f2.c,False,False,True
 game,find_npc_model_name_index,0x6babd0,72,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
-game,func_006BAC20,0x6bac20,172,original,,False,False,True
+game,func_006AB010,0x6bac20,172,shared,src/menus/inventory_map_and_files/files_and_map_28.c,False,False,True
 game,func_006BACD0,0x6bacd0,116,original,,False,False,True
 game,load_door_records_f2,0x6bad50,248,version,src/menus/inventory_map_and_files/map_screen_loading_f2.c,False,False,True
 game,get_or_mark_marker_group,0x6bae50,192,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
@@ -10380,7 +10380,7 @@ game,Thanatos_StepRampValue,0x6cec40,156,shared,src/game/enemies/thanatos/thanat
 game,func_006CECE0,0x6cece0,28,version,src/game/scripts/scripts_f2.c,False,False,True
 game,Thanatos_Init,0x6ced00,944,shared,src/game/enemies/thanatos/thanatos_5.c,False,False,True
 game,Thanatos_Hide,0x6cf0b0,44,shared,src/game/enemies/thanatos/thanatos_2.c,False,False,True
-game,func_006CF0E0,0x6cf0e0,1340,original,,False,False,True
+game,Thanatos_LeapIntoRoom,0x6cf0e0,1340,shared,src/game/enemies/thanatos/thanatos_5.c,False,False,True
 game,Thanatos_Hidden,0x6cf620,24,version,src/game/scripts/scripts_f2.c,False,False,True
 game,func_006CF640,0x6cf640,32,version,src/game/scripts/scripts_f2.c,False,False,True
 game,func_006CF660,0x6cf660,1628,original,,False,False,True
