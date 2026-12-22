@@ -347,7 +347,7 @@ void __cnetSub_Run_BgProcess(void) {
             }
         }
     }
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < CNET_BURSTS; i++) {
         if (CnetSys_w.burst[i].state == 1) {
             if (CnetSys_w.burst[i].run != 0) {
                 CnetSys_w.burst[i].run(i);

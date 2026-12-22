@@ -27,6 +27,11 @@
 #else
 #define CNET_USER_SIZE 0x10C    /* CNET_B5C, CNET_LUSER: MH1 0x5C */
 #endif
+#ifdef VERSION_F1_US
+#define CNET_BURSTS 17          /* US File 1 (cnLBS_Init clears 0x264 bytes, __cnetSub_Run_BgProcess runs 17) */
+#else
+#define CNET_BURSTS 12
+#endif
 #define CNET_MEMBER_SIZE 0x110  /* one entry of a member list: MH1 0x60 */
 #define CNET_MEMBERS 4          /* MH1 8 */
 #define CNET_MATCHINFO_WORDS 0x18D /* MH1 0x175 */
@@ -52,11 +57,7 @@ typedef struct CNET_SYS {
     s8 x14;                     /* 0x0014 */
     u8 _pad0015[0x3];
     CNET_BG bg[0x80];           /* 0x0018 background request slots */
-#ifdef VERSION_F1_US
-    CNET_BURST burst[17];       /* 0x1018 burst slots: US File 1 has 17 (cnLBS_Init clears 0x264 bytes) */
-#else
-    CNET_BURST burst[12];       /* 0x0E18 burst slots */
-#endif
+    CNET_BURST burst[CNET_BURSTS]; /* 0x0E18 burst slots (US File 1 0x1018) */
     u8 _pad0FC8[0x14];
     s32 sock;                   /* 0x0FDC socket handle */
     s32 rlen;                   /* 0x0FE0 bytes read by the last select */
@@ -167,7 +168,11 @@ typedef struct CNET_SYS {
     CNET_CHAT chat;             /* 0x32FF2 chat message being received (MH1 0x30B8A) */
     u8 _pad33112[CNET_GAP_AFTER_CHAT];
     CNET_B308 chatbin;          /* 0x39A20 chat binary (MH1 0x375B8) */
+#ifdef VERSION_F1_US
+    char srvmsg[0x160];         /* server message: US File 1's is 0x160 bytes (SLUS_207.65 __cnet_Recv_ServerMessage) */
+#else
     char srvmsg[0x300];         /* 0x39D28 server message */
+#endif
     CNET_BUF2000 loginbuf;      /* 0x3A028 */
 #ifdef VERSION_F1_US
     /* US File 1: fields not placed yet (see above) */
