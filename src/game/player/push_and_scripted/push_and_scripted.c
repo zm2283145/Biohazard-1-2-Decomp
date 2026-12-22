@@ -1101,7 +1101,8 @@ void Angle_Ease(s16 *h, const s16 *from, const s16 *to, f32 t, f32 n);
 /* Starts an interaction at a door: walks to its spot (unless within 40), plays the entry motion (one for door type
    0x18 and one for the others) while sliding back onto the spot over 20 frames (10 at half rate), then goes on to
    step 0x89.
-   File 1 only. */
+   File 2 starts the walk again on a motion change, starts the door motion with a blend of -16 or -8, and tells others when it moves on to action 0x89.
+   Both games. */
 void Char_WalkToSpotThenPlayDoorEntry(DrawObjFull *o) {
     u8 base;
     f32 nf;
@@ -1109,6 +1110,9 @@ void Char_WalkToSpotThenPlayDoorEntry(DrawObjFull *o) {
     base = o->doorAction == 0x18 ? 0 : 5;
     o->moveFlags |= 0x1F;
     if (Char_TakeMotionChange(o)) {
+#ifdef VERSION_F2
+        o->act[2] = 0; /* File 2 starts the walk again */
+#else
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
@@ -1119,6 +1123,7 @@ void Char_WalkToSpotThenPlayDoorEntry(DrawObjFull *o) {
         Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
         activate_actor_animation_track_banks(o);
         return;
+#endif
     }
     switch (o->act[2]) {
     case 0:
@@ -1146,7 +1151,7 @@ void Char_WalkToSpotThenPlayDoorEntry(DrawObjFull *o) {
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
-        Char_StartMotionRef(o, 0.0f, 20.0f, D_006DC220 + base * 8);
+        Char_StartMotionRef(o, 0.0f, VER(20.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f), D_006DC220 + base * 8);
         *(Vec3 *)o->moveSum = *(Vec3 *)o->pos;
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
@@ -1175,6 +1180,9 @@ void Char_WalkToSpotThenPlayDoorEntry(DrawObjFull *o) {
         o->act[2] = 0;
         o->act[3] = 0;
         Char_SaveStart(o);
+#ifdef VERSION_F2
+        serialize_actor_state_message_candidate(o, 1);
+#endif
         break;
     case 4:
         o->motionKind = 0;
@@ -1191,12 +1199,32 @@ void Char_WalkToSpotThenPlayDoorEntry(DrawObjFull *o) {
 }
 
 /* Ends an interaction and holds its waiting motion, one for door type 0x18 and one for the others.
-   File 1 only. */
+   In File 2 a motion change of 1 restarts the step and 2 gives up, starting motion 0x2050 with no blend.
+   Both games. */
 void finish_interaction_then_loop_ab9_pair(DrawObjFull *o) {
     u8 base;
 
     base = o->doorAction == 0x18 ? 0 : 5;
     o->moveFlags |= 0x1F;
+#ifdef VERSION_F2
+    /* File 2: 1 restarts the step, 2 gives up on it as File 1 does. */
+    switch ((u8)Char_TakeMotionChange(o)) {
+    case 1:
+        o->act[2] = 0;
+        break;
+    case 2:
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 0.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+#else
     if (Char_TakeMotionChange(o)) {
         o->motionKind = 0;
         o->unk548 &= ~1;
@@ -1209,6 +1237,7 @@ void finish_interaction_then_loop_ab9_pair(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         return;
     }
+#endif
     Door_EndInteractionAdapter(o);
     switch (o->act[2]) {
     case 0:
@@ -1470,6 +1499,26 @@ void align_states8e_8f(DrawObjFull *o) {
    index. */
 void complete_interaction_and_wait_timed(DrawObjFull *o) {
     o->moveFlags |= 0x1F;
+#ifdef VERSION_F2
+    o->flags |= 0x100;
+    /* File 2: 1 restarts the step, 2 gives up on it as File 1 does. */
+    switch ((u8)Char_TakeMotionChange(o)) {
+    case 1:
+        o->act[2] = 0;
+        break;
+    case 2:
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 0.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+#else
     if (Char_TakeMotionChange(o)) {
         o->motionKind = 0;
         o->unk548 &= ~1;
@@ -1482,6 +1531,7 @@ void complete_interaction_and_wait_timed(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         return;
     }
+#endif
     Actor_QueueDoorReaction(o);
     switch (o->act[2]) {
     case 0:

@@ -69,7 +69,7 @@ extern NpcRecord D_003614F0[];
 extern ActorFlagsF2 *gNpcList;
 void Zone_CheckFloorSwitches(void *a);
 void update_held_item(void *a);
-void func_00639F40(void *a);
+void remap_actor_substate_after_surface_type_change_candidate(void *a);
 void Char_UpdateHeadLook(void *a, u8 mode);
 void Char_UpdateFace(void *a);
 
@@ -535,7 +535,7 @@ void func_00651660(void) {
         if (n->unkBB8 & 0x80000000) {
             update_held_item(n);
         }
-        func_00639F40(n);
+        remap_actor_substate_after_surface_type_change_candidate(n);
         Char_UpdateHeadLook(n, 6);
         n->unkFBB = 0;
         Char_UpdateFace(n);

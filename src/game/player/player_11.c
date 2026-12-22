@@ -315,7 +315,8 @@ void actor_action_one_states_09_0a_0b(DrawObjFull *o) {
 }
 
 /* Walks to the door spot, then eases the character onto it, facing it, before going on to the next state.
-   File 1 only. */
+   File 2 starts the motions with a blend of -16 or -8, has no 0x64 case, and turns round for 0x5D only at the end, starting motion 0x205F.
+   Both games. */
 void Char_StepDoorAlign(DrawObjFull *o) {
     AlignFramesView *v = (AlignFramesView *)o;
     f32 n;
@@ -355,11 +356,16 @@ void Char_StepDoorAlign(DrawObjFull *o) {
         or_primary_animation_track_flags_82(o);
         switch (o->act[1]) {
         case 0x33:
-            Char_StartMotion(o, 0x205B, 0.0f, 6.0f);
+            Char_StartMotion(o, 0x205B, 0.0f, VER(6.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f));
             *(Vec3 *)o->moveSum = *(Vec3 *)o->pos;
             *(s16 *)o->unkC4E = o->unk92;
             v->alignFrames = gOptions.halfRate ? 0xA : 0x14;
             break;
+#ifdef VERSION_F2
+        case 0x5D: /* File 2 does not turn round here and has no 0x64 */
+            Char_StartMotion(o, 0x205C, 0.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f);
+            break;
+#else
         case 0x5D:
             o->unk92 += -0x8000;
             Char_StartMotion(o, 0x205C, 0.0f, 0.0f);
@@ -368,6 +374,7 @@ void Char_StepDoorAlign(DrawObjFull *o) {
             Char_StartMotion(o, 0x205C, 0.0f, 0.0f);
             o->unk92 += -0x8000;
             break;
+#endif
         }
         break;
     case 2:
@@ -398,6 +405,16 @@ void Char_StepDoorAlign(DrawObjFull *o) {
         }
         break;
     case 3:
+#ifdef VERSION_F2
+        /* File 2 turns round only here, for 0x5D, and starts motion 0x205F. */
+        switch (o->act[1]) {
+        case 0x5D:
+            o->unk92 += -0x8000;
+            or_primary_animation_track_flags_82(o);
+            Char_StartMotion(o, 0x205F, 0.0f, 0.0f);
+            break;
+        }
+#endif
         o->act[0] = 1;
         o->act[1] = 0x34;
         o->act[2] = 0;

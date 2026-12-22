@@ -245,12 +245,21 @@ void interpolate_position_smooth(f32 *out, f32 *from, f32 *to, f32 elapsed, f32 
 void Angle_Ease(s16 *h, const s16 *from, const s16 *to, f32 t, f32 n);
 s32 pickup_confirmation_ui_service(DrawObjFull *o, s32 a);
 extern f32 D_00239D30;          /* 2 pi */
+#ifdef VERSION_F2
+extern f32 D_00239CB0;          /* the same, where File 2 keeps it */
+#endif
+
+#ifdef VERSION_F2
+s32 func_005C8600(DrawObjFull *o);
+#endif
 
 /* Action one, step 0x1A: (0) walks to its spot (unless within 40), (10) plays motion 0x204A and slides to where its
    root travel takes it, logging event 0xF when it is ours, (12) turns a quarter left, tells the others and (20)
    holds motion 0x2025. From step 30 it waits for the pickup confirmation (only ours online) and then holds 0x2025.
    A motion change goes back to step 0, or to 20 from step 20 on.
-   File 1 only. */
+   File 2 sets status bit 0x800, clears unkD10, starts the align with a blend of -16 or -8 and asks its own copies
+   of 2 pi and the pickup confirmation.
+   Both games. */
 void Char_AlignAndHoldForPickupConfirm(DrawObjFull *o) {
     f32 v[3];
     f32 nf;
@@ -258,7 +267,7 @@ void Char_AlignAndHoldForPickupConfirm(DrawObjFull *o) {
     o->moveFlags |= 0xD;
     o->flags |= 0x40;
     o->unk31[1] = 0xFF;
-    o->status |= 0x20000000;
+    o->status |= VER(0x20000000, 0x800);
     if (Char_TakeMotionChange(o)) {
         if (o->act[2] >= 20) {
             o->act[2] = 20;
@@ -269,7 +278,7 @@ void Char_AlignAndHoldForPickupConfirm(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->motionKind = 0xD;
-        o->unkD10[0] = 1;
+        o->unkD10[0] = VER(1, 0); /* File 2 clears it */
         Char_SaveStart(o);
         o->motionSpeed = 1.0f;
         o->moveStart[0] = o->standPos[0];
@@ -294,12 +303,12 @@ void Char_AlignAndHoldForPickupConfirm(DrawObjFull *o) {
         o->motionKind = 0xD;
         o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
-        Char_StartMotion(o, 0x204A, 0.0f, -10.0f);
+        Char_StartMotion(o, 0x204A, 0.0f, VER(-10.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f));
         *(Vec3 *)o->moveSum = *(Vec3 *)o->pos;
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, D_00239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(v, VER(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f);
         ((Vec3 *)o->moveStart)->x += ((Vec3 *)v)->x;
         ((Vec3 *)o->moveStart)->y += ((Vec3 *)v)->y;
         ((Vec3 *)o->moveStart)->z += ((Vec3 *)v)->z;
@@ -348,7 +357,7 @@ void Char_AlignAndHoldForPickupConfirm(DrawObjFull *o) {
         if (is_session_submode_1_or_2() == 1 && o->kind != gGame.playerNo) {
             break;
         }
-        if (pickup_confirmation_ui_service(o, 0)) {
+        if (VER(pickup_confirmation_ui_service(o, 0), func_005C8600(o))) { /* File 2 asks its own copy */
             o->act[2]++;
             o->motionKind = 0xD;
             serialize_actor_state_message_candidate(o, 1);

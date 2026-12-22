@@ -1544,17 +1544,25 @@ extern u8 D_006FBAD0[];
 extern u8 D_006FBAD8[];
 extern u8 D_006FBAE0[];
 void PoseJob_FinishForPlayer(DrawObjFull *o);
+#ifdef VERSION_F2
+void Scenario_RunSpecialStep(void *a);
+#endif
 
 /* Action one, step 0x12 (motion kind 7): walks to its spot (unless within 40), plays D_006FBAD0 sliding where its
    root travel takes it, then D_006FBAD8 until it has moved the spot's walk-on distance, then D_006FBAE0, and stands.
    A motion change makes it stand first.
-   File 1 only. */
+   File 2 also sets flag 0x10000, starts the first motion with a blend of -16 or -8, reads its own copy of 2 pi
+   and at the end runs Scenario_RunSpecialStep instead of finishing a pose job.
+   Both games. */
 void Char_WalkToSpotThenPlayThreeMotions(DrawObjFull *o) {
     f32 v[3];
     f32 nf;
 
     o->moveFlags |= 0x1D;
     o->unk31[1] = 0xFF;
+#ifdef VERSION_F2
+    o->flags |= 0x10000;
+#endif
     if (Char_TakeMotionChange(o)) {
         o->motionKind = 0;
         o->unk548 &= ~1;
@@ -1594,12 +1602,12 @@ void Char_WalkToSpotThenPlayThreeMotions(DrawObjFull *o) {
         o->motionKind = 7;
         o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
-        Char_StartMotionRef(o, D_006FBAD0, 0.0f, 10.0f);
+        Char_StartMotionRef(o, D_006FBAD0, 0.0f, VER(10.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f));
         *(Vec3 *)o->moveSum = *(Vec3 *)o->pos;
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, D_00239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(v, VER(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f);
         ((Vec3 *)o->moveStart)->x += ((Vec3 *)v)->x;
         ((Vec3 *)o->moveStart)->y += ((Vec3 *)v)->y;
         ((Vec3 *)o->moveStart)->z += ((Vec3 *)v)->z;
@@ -1653,7 +1661,7 @@ void Char_WalkToSpotThenPlayThreeMotions(DrawObjFull *o) {
         break;
     case 8:
     case 0xFF:
-        PoseJob_FinishForPlayer(o);
+        VER(PoseJob_FinishForPlayer, Scenario_RunSpecialStep)(o); /* File 2 calls its own copy */
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;

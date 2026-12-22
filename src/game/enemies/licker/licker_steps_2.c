@@ -18,6 +18,8 @@
 /* File 2's own versions of these. */
 #define request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810 \
     request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40
+#define transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0 \
+    transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950
 #endif
 
 /* The licker's own fields, which thing.h does not have yet. */
@@ -366,11 +368,12 @@ void Licker_RestWhileFlagStep(Thing *t) {
 #pragma optimization_level 4
 #pragma optimize_for_size on
 
-#ifdef VERSION_F1
+
 /* Action 2, step 3. Holds its target: plays motion 0x1D four times at most, stretched to the height between the
    two, until the target is free. Then it lets go with motion 0x1E and rests, or falls (action 3, step 4) when it
    has no health.
-   File 1 only. */
+   File 2 sets enemy flag 0x2000 while the hold runs, also hands the frame task the byte at 0xBC4, and goes back to action 1 with timer 0xA.
+   Both games. */
 void Licker_HoldTargetStep(Thing *t) {
     Licker *licker = (Licker *)t;
     DrawObjFull *target = t->target;
@@ -381,6 +384,11 @@ void Licker_HoldTargetStep(Thing *t) {
     if (target == NULL) {
         return;
     }
+#ifdef VERSION_F2
+    if (t->act[2] < 3) {
+        FIELD(t, u32, 0xCB0) |= 0x2000; /* File 2 flags the hold */
+    }
+#endif
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -408,6 +416,9 @@ void Licker_HoldTargetStep(Thing *t) {
             if (task != NULL) {
                 licker->unkD32 = 0;
                 ((u8 *)task)[3] = 0x24;
+#ifdef VERSION_F2
+                ((u8 *)task)[4] = *((u8 *)t + 0xBC4); /* File 2 also hands the task this byte */
+#endif
             }
         }
         t->unkC40 =
@@ -418,7 +429,7 @@ void Licker_HoldTargetStep(Thing *t) {
     case 2:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             if (t->hp > 0) {
-                transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 1, 0xD);
+                transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 1, VER(0xD, 0xA));
                 t->act[2] = 2;
             } else {
                 transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 3, 4);
@@ -436,7 +447,7 @@ void Licker_HoldTargetStep(Thing *t) {
         break;
     }
 }
-#endif
+
 #pragma pop
 
 /* Action 3, step 3. Is knocked off the wall or ceiling it holds on to: plays motion 0x24, is pushed away from the

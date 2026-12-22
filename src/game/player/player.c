@@ -74,9 +74,9 @@ typedef struct {
     s32 bottom;         /* 0x24 */
 } PickShape;            /* (D_006EF080's) */
 
-/* Action 1's step tables (0x20 bytes per set, by Char_CheckWalk's a). */
+/* Action 1's step tables (0x20 bytes per set in File 1, 0x18 in File 2, by Char_CheckWalk's a). */
 typedef struct {
-    u16 s[16];          /* 1, 2 turning (left, right); 3 forward; 4, 5 turning on the spot (or
+    u16 s[VER(16, 12)];          /* 1, 2 turning (left, right); 3 forward; 4, 5 turning on the spot (or
                            walking: 8 and 4); 6 running; 9 backing away (5: while aiming); 7, 8,
                            10, 11, 13, 14 turning in the other motions */
 } StepSet;
@@ -2307,11 +2307,14 @@ s32 Char_TiltToGround(DrawObjFull *o) {
 }
 #endif
 
+#define N_WALK_STEPS VER(16, 12) /* entries in a StepSet */
+
 /* Walking from one kind of floor onto the other: a character in action 1 (and without 0x54A
    bit 1) whose step is in the other floor's table takes the same step from this one's (set 1 on
    kind 3). Stepping onto kind 3 with no such step starts step 0's; when hit (0xBA0 0x88) it goes
    back to where it was instead.
-   File 1 only. */
+   File 2 has 12 steps a set and does not step back onto its old spot for status bits 0x88.
+   Both games. */
 void remap_actor_substate_after_surface_type_change_candidate(DrawObjFull *o) {
     Vec3 p;
     u8 kind;
@@ -2331,12 +2334,12 @@ void remap_actor_substate_after_surface_type_change_candidate(DrawObjFull *o) {
             case 2:
             case 0:
             case 1:
-                for (i = 0; i < 16; i++) {
+                for (i = 0; i < N_WALK_STEPS; i++) {
                     if (gWalkStepSets[1].s[i] == o->act[1]) {
                         break;
                     }
                 }
-                if (i == 16) {
+                if (i == N_WALK_STEPS) {
                     break;
                 }
                 o->act[0] = 1;
@@ -2347,17 +2350,19 @@ void remap_actor_substate_after_surface_type_change_candidate(DrawObjFull *o) {
                 o->motionPassed |= 0x20;
                 break;
             case 3:
+#ifdef VERSION_F1 /* File 2 does not step back here */
                 if (o->status & 0x88) {
                     *(Vec3 *)o->pos = *(Vec3 *)o->prevPos;
                     *(Rot4 *)&o->unk90 = *(Rot4 *)o->prevRot;
                     break;
                 }
-                for (i = 0; i < 16; i++) {
+#endif
+                for (i = 0; i < N_WALK_STEPS; i++) {
                     if (o->act[1] == gWalkStepSets[0].s[i]) {
                         break;
                     }
                 }
-                if (i == 16) {
+                if (i == N_WALK_STEPS) {
                     i = 0;
                 }
                 o->act[0] = 1;
@@ -2374,12 +2379,12 @@ void remap_actor_substate_after_surface_type_change_candidate(DrawObjFull *o) {
             case 2:
             case 0:
             case 1:
-                for (i = 0; i < 16; i++) {
+                for (i = 0; i < N_WALK_STEPS; i++) {
                     if (gWalkStepSets[1].s[i] == o->act[1]) {
                         break;
                     }
                 }
-                if (i == 16) {
+                if (i == N_WALK_STEPS) {
                     i = 0;
                 }
                 o->act[0] = 1;
@@ -2390,12 +2395,12 @@ void remap_actor_substate_after_surface_type_change_candidate(DrawObjFull *o) {
                 o->motionPassed |= 0x20;
                 break;
             case 3:
-                for (i = 0; i < 16; i++) {
+                for (i = 0; i < N_WALK_STEPS; i++) {
                     if (o->act[1] == gWalkStepSets[0].s[i]) {
                         break;
                     }
                 }
-                if (i == 16) {
+                if (i == N_WALK_STEPS) {
                     break;
                 }
                 o->act[0] = 1;

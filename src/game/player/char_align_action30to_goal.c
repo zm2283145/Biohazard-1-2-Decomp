@@ -23,8 +23,7 @@ void or_primary_animation_track_flags_82(DrawObjFull *o);
 void InteractionJob_FinishForPlayer(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);   /* a DrawObjFull or a Thing */
 
-#ifndef VERSION_F2
-#define FINISH_F1_ACTION30(a) \
+#define FINISH_ACTION30(a) \
     do { \
         (a)->motionKind = 0; \
         (a)->unk548 &= ~1; \
@@ -37,7 +36,6 @@ s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);   /* a DrawObjFull
         activate_actor_animation_track_banks(a); \
     } while (0)
 
-#endif
 
 /* Action 0x30: eases the character to its saved goal plus motion root travel, plays out the motion, and finishes.
    File 1 only. */
@@ -49,7 +47,7 @@ void Char_AlignAction30ToGoal(DrawObjFull *a) {
     a->moveFlags |= 0x1F;
     a->noHitTimer = 0xFF;
     if (Char_TakeMotionChange(a) != 0) {
-        FINISH_F1_ACTION30(a);
+        FINISH_ACTION30(a);
         return;
     }
     switch (a->act[2]) {
@@ -98,20 +96,29 @@ void Char_AlignAction30ToGoal(DrawObjFull *a) {
         break;
     case 0xFF:
         InteractionJob_FinishForPlayer(a);
-        FINISH_F1_ACTION30(a);
+        FINISH_ACTION30(a);
         break;
     }
 }
 #endif
 
 #ifdef VERSION_F1
+
+#endif
+
 extern u8 D_006D5978[];
 extern u8 D_006D5990[];
+
+#ifdef VERSION_F2
+extern f32 D_00239CB0; /* 2 pi, where File 2 keeps it */
+#endif
 
 /* Action 0x30 at a spot 10 in front of the goal: walks there (unless within 40), plays motion 0x2001 and slides back
    onto it over 20 frames (10 at half rate); after 300 frames (150 at half rate) plays D_006D5978, then D_006D5990
    turning a quarter right, and finishes.
-   File 1 only. */
+   File 2 uses its own status bit and its own copy of 2 pi, and starts the wait with a blend of -16 or -8, by
+   the byte at 0xBB2.
+   Both games. */
 void Char_WaitByGoalThenTurnAway(DrawObjFull *a) {
     f32 delta[3];
     f32 total;
@@ -119,7 +126,7 @@ void Char_WaitByGoalThenTurnAway(DrawObjFull *a) {
     a->moveFlags |= 0x1F;
     a->noHitTimer = 0xFF;
     if (Char_TakeMotionChange(a) != 0) {
-        FINISH_F1_ACTION30(a);
+        FINISH_ACTION30(a);
         return;
     }
     switch (a->act[2]) {
@@ -127,7 +134,7 @@ void Char_WaitByGoalThenTurnAway(DrawObjFull *a) {
         a->motionKind = 0x30;
         a->unk_D10 = 1;
         Char_SaveStart(a);
-        a->status |= 0x80000;
+        a->status |= VER(0x80000, 0x8000000);
         a->rootMove[0] = 0.0f;
         a->rootMove[1] = 0.0f;
         a->rootMove[2] = 0.0f;
@@ -138,7 +145,7 @@ void Char_WaitByGoalThenTurnAway(DrawObjFull *a) {
         delta[0] = 10.0f;
         delta[1] = 0.0f;
         delta[2] = 0.0f;
-        flvecRotY(delta, D_00239D30 * (f32)(s32)*(u16 *)&a->moveHeading / 65536.0f);
+        flvecRotY(delta, VER(D_00239D30, D_00239CB0) * (f32)(s32)*(u16 *)&a->moveHeading / 65536.0f);
         ((Vec3 *)a->moveStart)->x += ((Vec3 *)delta)->x;
         ((Vec3 *)a->moveStart)->y += ((Vec3 *)delta)->y;
         ((Vec3 *)a->moveStart)->z += ((Vec3 *)delta)->z;
@@ -157,7 +164,7 @@ void Char_WaitByGoalThenTurnAway(DrawObjFull *a) {
         a->act[2]++;
         a->timer0 = (gOptionsHalfRate[0] != 0) ? 150 : 300;
         or_primary_animation_track_flags_82(a);
-        Char_StartMotion(a, 0x2001, 0.0f, 10.0f);
+        Char_StartMotion(a, 0x2001, 0.0f, VER(10.0f, *((u8 *)a + 0xBB2) == 2 ? -16.0f : -8.0f));
         *(StepVec3Val *)a->moveSum = *(StepVec3Val *)a->pos;
         *(s16 *)a->unkC4E = a->rot[1];
         a->timer3 = (gOptionsHalfRate[0] != 0) ? 0xA : 0x14;
@@ -207,9 +214,9 @@ void Char_WaitByGoalThenTurnAway(DrawObjFull *a) {
         break;
     case 7:
     case 0xFF:
-        a->status &= ~0x80000;
-        FINISH_F1_ACTION30(a);
+        a->status &= ~VER(0x80000, 0x8000000);
+        FINISH_ACTION30(a);
         break;
     }
 }
-#endif
+
