@@ -22,7 +22,11 @@
  * 0x5D00 bytes shorter. */
 
 #define CNET_MINI_SIZE 0xF0     /* MH1 0x40 */
+#ifdef VERSION_F1_US
+#define CNET_USER_SIZE 0x114    /* US File 1: the user id is 0x10 bytes (Japanese 8) */
+#else
 #define CNET_USER_SIZE 0x10C    /* CNET_B5C, CNET_LUSER: MH1 0x5C */
+#endif
 #define CNET_MEMBER_SIZE 0x110  /* one entry of a member list: MH1 0x60 */
 #define CNET_MEMBERS 4          /* MH1 8 */
 #define CNET_MATCHINFO_WORDS 0x18D /* MH1 0x175 */
@@ -48,7 +52,11 @@ typedef struct CNET_SYS {
     s8 x14;                     /* 0x0014 */
     u8 _pad0015[0x3];
     CNET_BG bg[0x80];           /* 0x0018 background request slots */
+#ifdef VERSION_F1_US
+    CNET_BURST burst[17];       /* 0x1018 burst slots: US File 1 has 17 (cnLBS_Init clears 0x264 bytes) */
+#else
     CNET_BURST burst[12];       /* 0x0E18 burst slots */
+#endif
     u8 _pad0FC8[0x14];
     s32 sock;                   /* 0x0FDC socket handle */
     s32 rlen;                   /* 0x0FE0 bytes read by the last select */
@@ -82,16 +90,37 @@ typedef struct CNET_SYS {
     CNET_PDATA pdata;           /* 0x11AA personal data being registered (MH1 0x10FA) */
     u8 unk_0x137A[0x6A];        /* MH1 has its room rule (CNET_RULE, 0x16B bytes) here; Outbreak's is not seen yet */
     CNET_BATRES batres;         /* 0x13E4 battle result being reported (MH1 0x1436; from one near match only) */
+#ifdef VERSION_F1_US
+    u8 unk_0x140C[0x5C - 0x18]; /* US File 1: 0x18 fewer bytes before n_login_user (0x170C, SLUS_207.65 0x584A40) */
+#else
     u8 unk_0x140C[0x5C];
+#endif
     u8 n_login_user;            /* 0x1468 (MH1 0x145E) */
     u8 _pad1469[0x3];
     CNET_LUSER login_users[4];  /* 0x146C users returned by the login server (MH1 0x1462) */
+#ifdef VERSION_F1_US
+    char decide_id[0x10];       /* 0x1B60 decided user id */
+#else
     char decide_id[8];          /* 0x189C decided user id (MH1 0x15D2) */
+#endif
     char decide_handle[0x10];   /* 0x18A4 decided user handle */
     u8 unk_0x18B4[0xF4];        /* MH1 has 0x44 bytes and a lobby member's mini data (minidata) here */
     CNET_B1004 topinfo;         /* 0x19A8 top information (MH1 0x168A) */
+#ifdef VERSION_F1_US
+    /* US File 1 (SLUS_207.65), read off its code: the user who left is 6 bytes after the top information, the last
+       item's id and the room rule table come much earlier, and from the rule table on the layout is the Japanese one,
+       0x3B3C earlier. Where the fields between them sit is not known yet: they are at the end. */
+    u8 us_2C78[6];
+    CNET_B5C leave_user;        /* 0x2C7E user who left the room (SLUS_207.65 0x588040) */
+    u8 us_2D92[0x56EC - 0x2D92];
+    u16 last_id;                /* 0x56EC (SLUS_207.65 0x588660) */
+    u8 us_56EE[0x5718 - 0x56EE];
+    CNET_RULETBL ruletbl;       /* 0x5718 (SLUS_207.65 0x588680) */
+#else
     CNET_H1004 warnmsg;         /* 0x29AC login warning message */
     CNET_B5C leave_user;        /* 0x39B0 user who left the room */
+#endif
+#ifndef VERSION_F1_US
     u8 lobby_member[CNET_MEMBERS * CNET_MEMBER_SIZE]; /* 0x3ABC (MH1 0x36EE) */
     u8 room_member[CNET_MEMBERS * CNET_MEMBER_SIZE];  /* 0x3EFC */
     u8 annex_member[CNET_MEMBERS * CNET_MEMBER_SIZE]; /* 0x433C */
@@ -118,6 +147,7 @@ typedef struct CNET_SYS {
     u8 _pad9150[0x104];
 #endif
     CNET_RULETBL ruletbl;       /* 0x9254 room rule allocation table (MH1 0x6E48) */
+#endif
     u8 n_lobby_member;          /* 0x326F7 (MH1 0x302EC) */
     u8 n_room_member;           /* 0x326F8 */
     u8 n_annex_member;          /* 0x326F9 */
@@ -128,15 +158,37 @@ typedef struct CNET_SYS {
     u8 gsport[2];               /* 0x32712 game server port bytes */
     u8 _pad32714[0x4];
     CNET_W5D4 matchinfo;        /* 0x32718 match information (MH1 0x30310) */
+#ifdef VERSION_F1_US
+    u8 _pad32D4C[0x2A6 + 0x28]; /* US File 1: the search result after it is 0x28 later (SLUS_207.65 0x58AED0); where
+                                   the 0x28 bytes come in is a guess */
+#else
     u8 _pad32D4C[0x2A6];
+#endif
     CNET_CHAT chat;             /* 0x32FF2 chat message being received (MH1 0x30B8A) */
     u8 _pad33112[CNET_GAP_AFTER_CHAT];
     CNET_B308 chatbin;          /* 0x39A20 chat binary (MH1 0x375B8) */
     char srvmsg[0x300];         /* 0x39D28 server message */
     CNET_BUF2000 loginbuf;      /* 0x3A028 */
+#ifdef VERSION_F1_US
+    /* US File 1: fields not placed yet (see above) */
+    CNET_H1004 warnmsg;
+    u8 lobby_member[CNET_MEMBERS * CNET_MEMBER_SIZE];
+    u8 room_member[CNET_MEMBERS * CNET_MEMBER_SIZE];
+    u8 annex_member[CNET_MEMBERS * CNET_MEMBER_SIZE];
+    u8 extra_member[CNET_MEMBER_SIZE];
+    u8 _pad488C[0x14];
+    CNET_PIECE plaza[CNET_PLAZAS];
+    CNET_PIECE lobby[CNET_LOBBIES];
+    CNET_PIECE room[30];
+    u16 last_ja;
+    u8 last_status;
+    u8 last_pwinfo;
+    char last_name[0x44];
+#endif
 } CNET_SYS;
 /* the offsets above, checked by the compiler */
 #define CNET_AT(f, o) typedef char cnet_at_##f[((u32)&((CNET_SYS *)0)->f == (o)) ? 1 : -1]
+#ifndef VERSION_F1_US /* US File 1's layout is still being read off its code */
 CNET_AT(firstdata, 0X1180);
 CNET_AT(pdata, 0X11AA);
 CNET_AT(batres, 0X13E4);
@@ -164,14 +216,41 @@ CNET_AT(chat, 0X32FF2 + CNET_TABLES_SHIFT);
 CNET_AT(chatbin, 0X39A20 + CNET_TABLES_SHIFT - CNET_GAP_CUT);
 CNET_AT(srvmsg, 0X39D28 + CNET_TABLES_SHIFT - CNET_GAP_CUT);
 CNET_AT(loginbuf, 0X3A028 + CNET_TABLES_SHIFT - CNET_GAP_CUT);
+#else /* SLUS_207.65, from its code */
+CNET_AT(firstdata, 0X143C);
+CNET_AT(n_login_user, 0X170C);
+CNET_AT(login_users, 0X1710);
+CNET_AT(decide_id, 0X1B60);
+CNET_AT(topinfo, 0X1C74);
+CNET_AT(leave_user, 0X2C7E);
+CNET_AT(last_id, 0X56EC);
+CNET_AT(ruletbl, 0X5718);
+CNET_AT(gsaddr, 0X2EBCE);
+CNET_AT(chat, 0X32FF2 - 0x3B14);
+#endif
 #undef CNET_AT
 
 /* CNO(MH1 offset) = Outbreak's offset. Zones that moved together are shifted; inside the user records, member lists
  * and tables the record index is kept and the size changes are applied. An offset in a zone Outbreak's code has not
  * shown yet maps far outside CnetSys_w (CNO_UNSEEN), so code that uses one cannot match by accident. */
 /* a field of CnetSys_w not named yet, by its File 1 offset (past the tables File 2's is further on) */
-#define CNET_F1(T, off) (*(T *)((u8 *)&CnetSys_w + ((off) < 0x90F0 ? (off) : (off) + CNET_TABLES_SHIFT)))
+#define CNET_F1(T, off) (*(T *)((u8 *)&CnetSys_w + CNET_US((off) < 0x90F0 ? (off) : (off) + CNET_TABLES_SHIFT)))
 #define CNO_UNSEEN(o) ((o) + 0x40000000)
+/* CNET_US(Outbreak File 1 offset) = US File 1's offset, as far as its code has shown it: request slots are 0x20 bytes
+   (Japanese 0x1C), there are 17 burst slots (12), and a user record's id is 0x10 bytes (8). */
+#ifdef VERSION_F1_US
+#define CNET_US_USER(w) ((w) < 8 ? (w) : (w) + 8)
+#define CNET_US(o) ((o) < 0x18 ? (o) : (o) < 0xE18 ? 0x18 + ((o) - 0x18) / 0x1C * 0x20 + ((o) - 0x18) % 0x1C : \
+    (o) < 0xFC8 ? (o) + 0x200 : (o) < 0x1074 ? (o) + 0x2B4 : (o) < 0x1180 ? 0x1328 + CNET_US_USER((o) - 0x1074) : \
+    (o) < 0x140C ? (o) + 0x2BC : (o) < 0x1468 ? CNO_UNSEEN(o) : (o) < 0x146C ? (o) + 0x2A4 : \
+    (o) < 0x189C ? 0x1710 + ((o) - 0x146C) / 0x10C * 0x114 + CNET_US_USER(((o) - 0x146C) % 0x10C) : \
+    (o) < 0x18A4 ? (o) + 0x2C4 : (o) < 0x29AC ? (o) + 0x2CC : (o) < 0x39B0 ? CNO_UNSEEN(o) : \
+    (o) < 0x3ABC ? 0x2C7E + CNET_US_USER((o) - 0x39B0) : (o) == 0x90F8 ? 0x56EC : \
+    (o) >= 0x9254 && (o) < 0x32718 ? (o) - 0x3B3C : (o) >= 0x32D4C && (o) < 0x3A028 + 0x2000 ? (o) - 0x3B14 : \
+    CNO_UNSEEN(o))
+#else
+#define CNET_US(o) (o)
+#endif
 #ifdef VERSION_F2
 #define CNO_ENTRY(w) ((w) < 0x60 ? (w) : (w) + 2)                                      /* inside a table entry */
 #else

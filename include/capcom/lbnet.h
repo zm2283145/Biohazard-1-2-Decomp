@@ -31,6 +31,9 @@ typedef struct CNET_BG {
     u8 state;           /* 0x18 (CnetSys_w+0x30) 0 free, 1 waiting for reply, 2 running */
     u8 x19;             /* 0x19 (CnetSys_w+0x31) */
     u8 _pad1A[2];
+#ifdef VERSION_F1_US
+    u8 us1C[4];         /* US File 1: a slot is 0x20 bytes (cnLBS_Init clears 0x1000); where the 4 bytes sit is a guess */
+#endif
 } CNET_BG;
 
 /* burst slot: 12 slots at CnetSys_w+0xE18, stride 0x24 */
@@ -107,7 +110,11 @@ typedef struct CNET_COND {
 
 /* blobs copied by value out of CnetSys_w (struct assignment; the element type fixes the copy loop) */
 #if defined(VERSION_F1) || defined(VERSION_F2)
+#ifdef VERSION_F1_US
+typedef struct CNET_B5C { u8 b[0x114]; } CNET_B5C;     /* US File 1: a user record, its id 8 bytes longer */
+#else
 typedef struct CNET_B5C { u8 b[0x10C]; } CNET_B5C;     /* Outbreak File 1: a user record (online/cnet_f1.h) */
+#endif
 #else
 typedef struct CNET_B5C { u8 b[MH2V(0x5C, 0x11C)]; } CNET_B5C;
 #endif
@@ -174,7 +181,11 @@ typedef struct CNET_LOGIN {     /* 0x40 bytes, copied by value (word copy loop) 
 } CNET_LOGIN;
 typedef struct CNET_BUF2000 { u8 b[0x2000]; } CNET_BUF2000;
 typedef struct CNET_LUSER {     /* a user returned by the login server (0x5C bytes) */
+#ifdef VERSION_F1_US
+    char id[0x10];      /* 0x00 (US File 1: 0x10 bytes) */
+#else
     char id[8];         /* 0x00 */
+#endif
     char handle[0x10];  /* 0x08 */
     u8 pad18[4];        /* 0x18 */
 #if defined(VERSION_F1) || defined(VERSION_F2)
@@ -404,7 +415,7 @@ typedef unsigned long long u64;
 #elif !defined(VERSION_MH2) && !defined(VERSION_F1) && !defined(VERSION_F2)
 #define CNO(o) (o)
 #endif
-#define CNWP(off) ((u8 *)&CnetSys_w + CNO(off))
+#define CNWP(off) ((u8 *)&CnetSys_w + CNET_US(CNO(off)))
 /* the room count of the town one is in: G's 6401 answer (G 0x5BB490, the code of MH1's lobby count handler) and G's room
  * allocation (G 0x5BADB0..) keep it where MH1 keeps the lobby count (MH1 0x4050, G 0x6FEBC0); MH1: 0x4052 */
 /* CNRR(MH1 row, value for the G PS2 build): a room rule send. The rows' codes (6601-6610) are MH1's in G too, but G's
@@ -426,7 +437,7 @@ typedef unsigned long long u64;
 #endif
 
 /* byte access at an offset of CnetSys_w for fields not named yet */
-#define CNW(T, off) (*(T *)((u8 *)&CnetSys_w + CNO(off)))
+#define CNW(T, off) (*(T *)((u8 *)&CnetSys_w + CNET_US(CNO(off))))
 
 /* send_work (0x006EA740, size 0x310): outgoing packet being built */
 typedef struct SEND_WORK {

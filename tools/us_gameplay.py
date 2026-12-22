@@ -1340,14 +1340,24 @@ def find_placements(functions, overlay, base, size, game=None):
 
 def pal_layouts(early, late):
     """Choose one layout per source file. Keep every existing placement and the addresses it refers to. A label
-    the two builds name differently (VER_LABEL) at the same address is the same reference."""
+    the two builds name differently (VER_LABEL) at the same address is the same reference. A label the existing
+    placements already put at different addresses can never be confirmed (corroborate), so an existing placement
+    that refers to one earns nothing and need not be kept."""
+    seen = defaultdict(set)
+    for start, f, refs in early:
+        for name, address in refs.items():
+            seen[name].add(address)
     def index(rows):
         return {(f.source, f.name): (start, len(f.code), sorted(refs.values())) for start, f, refs in rows}
 
     before, after = index(early), index(late)
     added = {source for source, name in after.keys() - before.keys()}
-    conflicts = {key[0] for key, value in before.items() if after.get(key) != value}
-    return added - conflicts
+    creditable = {(f.source, f.name) for start, f, refs in early
+                  if all(n.startswith(".") or len(seen[n]) < 2 for n in refs)}
+    conflicts = {key[0] for key, value in before.items() if key in creditable and after.get(key) != value}
+    # A source that keeps its placements but moves an uncreditable one's references may resolve the ambiguity.
+    moved = {key[0] for key, value in before.items() if key not in creditable and after.get(key, value) != value}
+    return (added | moved) - conflicts
 
 
 def file1_pal(functions, later, actors, overlay, base, size, enemy_ver=()):
