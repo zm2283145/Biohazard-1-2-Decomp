@@ -2491,8 +2491,8 @@ address,size,name,source
 0x691bd0,1744,,
 0x6922a0,176,Face_LinkBones,src/game/player/player.c
 0x692350,224,hit_cap_pk,src/game/player/player.c
-0x692430,84,hit_sphr_sphr,src/game/player/player.c
-0x692490,1424,,
+0x692430,84,hit_sphr_sphr,src/game/player/sphere_capsule.c
+0x692490,1420,Coll_SphereCapsule,src/game/player/sphere_capsule.c
 0x692a20,1072,,
 0x692e50,960,,
 0x693210,680,dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate,src/game/player/player_26_f2.c
@@ -4036,7 +4036,7 @@ address,size,name,source
 0x71e410,340,Zombie_LieThenStart,src/game/enemies/zombie/zombie_11_f2.c
 0x71e570,340,Zombie_LieThenStartOtherPose,src/game/enemies/zombie/zombie_11_f2.c
 0x71e6d0,992,,
-0x71eab0,224,,
+0x71eab0,220,func_006829C0,src/game/enemies/zombie/zombie_11_f2.c
 0x71eb90,32,Zombie_UseDoor,src/game/enemies/zombie/zombie.c
 0x71ebb0,32,Zombie_GoThroughDoor,src/game/enemies/zombie/zombie_steps.c
 0x71ebd0,76,Zombie_GoThroughDoorStart,src/game/enemies/zombie/zombie_steps.c

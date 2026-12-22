@@ -8,8 +8,8 @@ partly decompiled; its code is reproduced as it is, with nothing bypassed or cha
 <!-- progress -->
 | Game | Functions | Hand-written | Matching | Left |
 |---|---|---|---|---|
-| File 1 | 14,645 | 154 | 13,910 (96.0%) | 581 |
-| File 2 | 15,609 | 155 | 14,017 (90.7%) | 1,437 |
+| File 1 | 14,645 | 154 | 13,916 (96.0%) | 575 |
+| File 2 | 15,609 | 155 | 14,019 (90.7%) | 1,435 |
 
 Hand-written functions were never C (Sony's kernel call stubs, kernel-register routines, the start code).
 They're counted apart: percentages are of the other functions, so 100% can be reached.
@@ -18,9 +18,9 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 
 | Part | Contents | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|---|
-| main | engine, sound, video, system libraries | 5,124 / 5,206 (98.4%) | 82 | 5,188 / 5,304 (97.8%) | 116 | 154 / 155 |
-| game | gameplay: enemies, items, scenarios | 4,260 / 4,559 (93.4%) | 299 | 4,150 / 5,238 (79.2%) | 1,088 | 0 / 0 |
-| netwk | online lobby and networking | 2,245 / 2,386 (94.1%) | 141 | 2,257 / 2,395 (94.2%) | 138 | 0 / 0 |
+| main | engine, sound, video, system libraries | 5,125 / 5,206 (98.4%) | 81 | 5,188 / 5,304 (97.8%) | 116 | 154 / 155 |
+| game | gameplay: enemies, items, scenarios | 4,262 / 4,559 (93.5%) | 297 | 4,152 / 5,238 (79.3%) | 1,086 | 0 / 0 |
+| netwk | online lobby and networking | 2,248 / 2,386 (94.2%) | 138 | 2,257 / 2,395 (94.2%) | 138 | 0 / 0 |
 | nethttp | HTTPS library | 1,534 / 1,552 (98.8%) | 18 | 1,534 / 1,552 (98.8%) | 18 | 0 / 0 |
 | single | offline mode | 319 / 329 (97.0%) | 10 | 330 / 348 (94.8%) | 18 | 0 / 0 |
 | submain | helper code | 174 / 190 (91.6%) | 16 | 174 / 191 (91.1%) | 17 | 0 / 0 |
@@ -33,7 +33,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 
 | Kind | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|
-| Capcom game code | 8,796 / 9,320 (94.4%) | 524 | 8,831 / 10,186 (86.7%) | 1,355 | 2 / 4 |
+| Capcom game code | 8,801 / 9,320 (94.4%) | 519 | 8,833 / 10,186 (86.7%) | 1,353 | 2 / 4 |
 | CRI ADX and Sofdec | 2,866 / 2,892 (99.1%) | 26 | 2,868 / 2,895 (99.1%) | 27 | 0 / 0 |
 | HTTPS library | 1,534 / 1,552 (98.8%) | 18 | 1,534 / 1,552 (98.8%) | 18 | 0 / 0 |
 | Sony runtime libraries | 649 / 661 (98.2%) | 12 | 636 / 663 (95.9%) | 27 | 154 / 155 |

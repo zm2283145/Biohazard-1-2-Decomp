@@ -15,6 +15,14 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `clear_effect_work_callback` | Clears the effect work area; the connect task registers it as its cleanup callback |
 | `load_single_resource` | Loads the picture named at D_005F80F0 as texture 0x4100, unless that one is already there |
 
+### [avatar_motion_f1.c](avatar_motion_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `bind_avatar_animation_track_and_prepare_root_blend` | The same code as GAME.BIN's configure_actor_animation_track_candidate: starts a motion on a lobby character's layer from a frame, blending over some frames, and prepares the root's travel; 1 when the set has no such motion |
+
 ### [boottask_f2.c](boottask_f2.c)
 
 **File 2 only.**

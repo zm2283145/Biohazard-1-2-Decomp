@@ -849,7 +849,7 @@ game	00586440	33	dispatch_guest_callback_category	C
 game	005864D0	241	tick_four_decimal_digit_code_menu	C	589C20 540CC0 58EB70 574ED0 586E40 574C10 574F30 574C00 574D30 586C80 586C20 5403E0 5400E0 588E30
 game	005868A0	223	tick_four_alphanumeric_code_menu	C	589C20 540CC0 58EB70 574ED0 586E40 574C10 574F30 574C00 574D30 586C80 586C20 5403E0 5400E0 588E30
 game	00586C20	21	compare_four_task_digit_bytes_code	C	
-game	00586C80	109	CodeInput_EditDigits	left	586E40 574C00 574D30
+game	00586C80	109	CodeInput_EditDigits	C	586E40 574C00 574D30
 game	00586E40	46	CodeEntry_WriteCellsWithLetters	C	
 game	00586F00	133	Job_PlayModelCurvesOnCountdowns	C	5A7A60 5436F0 5403E0 543800 5A79E0 588E30
 game	00587120	93	tick_selected_player_request8_message	C	589C20 540CC0 574ED0 574C10 574F30 5403E0 588E30
@@ -1925,7 +1925,7 @@ game	005E9600	444	Face_UpdateEyes	left	6BDDF0
 game	005E9CF0	44	Face_LinkBones	C	
 game	005E9DA0	56	hit_cap_pk	C	
 game	005E9E80	21	hit_sphr_sphr	C	
-game	005E9EE0	353	Coll_SphereCapsule	left	5E9E80
+game	005E9EE0	353	Coll_SphereCapsule	C	5E9E80
 game	005EA470	269	Char_UpdateHangingBones	left	5E9DA0 5E9EE0
 game	005EA8B0	233	func_005EA8B0	left	578DB0
 game	005EAC60	170	dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate	C	578DB0
@@ -4757,7 +4757,7 @@ main	0010A718	32	__swrite	C	106B98 10F670
 main	0010A798	25	__sseek	C	106B98
 main	0010A800	7	__sclose	C	103A90
 main	0010A820	54	strcasecmp	C	
-main	0010A8F8	75	strcat	left	10AD00
+main	0010A8F8	75	strcat	C	10AD00
 main	0010AA28	100	strchr	C	
 main	0010ABB8	81	strcmp	C	
 main	0010AD00	69	strcpy	left	
@@ -10036,10 +10036,10 @@ netwk	005452C0	192	dispatch_avatar_animation_frame_events_and_thresholds	left	54
 netwk	005455C0	14	latch_anim_target_frame_cross	C	546680
 netwk	00545600	61	apply_root_motion_to_position	C	18F7C0 18F830 190CD0 1913A0
 netwk	00545700	67	commit_avatar_displacement	C	18F7C0 1913A0
-netwk	00545810	141	blend_actor_animation_track_and_root_motion_candidate_00545810	left	1A42E0 1115F8 111A88 1121B0 192060
+netwk	00545810	141	blend_avatar_anim_track	C	1A42E0 1115F8 111A88 1121B0 192060
 netwk	00545A50	29	consume_model_root_translation_delta	C	
 netwk	00545AD0	57	copy_track_node_transforms	C	190ED0
-netwk	00545BC0	293	bind_avatar_animation_track_and_prepare_root_blend	left	192500 107D08 191A70 545AD0 1925C0 192BD0 545A50 191F90 545810 192740 192760
+netwk	00545BC0	293	bind_avatar_animation_track_and_prepare_root_blend	C	192500 107D08 191A70 545AD0 1925C0 192BD0 545A50 191F90 545810 192740 192760
 netwk	00546060	117	advance_anim_track_frame	C	
 netwk	00546240	116	advance_avatar_anim_track	C	546060 192BD0 191F90 545810 545A50
 netwk	00546410	103	Avatar_SetMotion	C	545BC0 192500 107D08
@@ -12292,7 +12292,7 @@ netwk	005D4A10	22	func_005D4A10	C	107D08 1D5400
 netwk	005D4A70	87	func_005D4A70	C	5D4C70 1BA7A0 1D54D0 1BA870
 netwk	005D4BD0	39	func_005D4BD0	C	1AE290 1AE9C0 19CD60 1AE430 1AAB10
 netwk	005D4C70	253	func_005D4C70	left	5D4BD0
-netwk	005D5070	297	func_005D5070	left	1AE290 1AE9C0 1AE430 19CD60 5D5520 1AAB10 1AB4F0 1AAE10
+netwk	005D5070	297	draw_lobby_pictures	C	1AE290 1AE9C0 1AE430 19CD60 5D5520 1AAB10 1AB4F0 1AAE10
 netwk	005D5520	158	Sprite_DrawScaledAlt	C	189618 1982C0 1937B0
 netwk	005D57A0	110	BsMcSetupIDPW	C	10AD00 107D08
 netwk	005D5960	116	func_005D5960	C	107B50 5D57A0 595B30 566BC0

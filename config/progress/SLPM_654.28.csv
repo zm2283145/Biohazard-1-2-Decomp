@@ -198,7 +198,7 @@ main,__swrite,0x10a718,128,shared,libraries/open_source/newlib/stdio.c,False,Fal
 main,__sseek,0x10a798,100,shared,libraries/open_source/newlib/stdio.c,False,False,True
 main,__sclose,0x10a800,28,shared,libraries/open_source/newlib/stdio.c,False,False,True
 main,strcasecmp,0x10a820,216,shared,libraries/open_source/newlib/strcasecmp.c,False,False,True
-main,strcat,0x10a8f8,300,original,,False,False,True
+main,strcat,0x10a8f8,300,shared,libraries/open_source/newlib/newlib_9.c,False,False,True
 main,strchr,0x10aa28,400,shared,libraries/open_source/newlib/newlib_3.c,False,False,True
 main,strcmp,0x10abb8,324,shared,libraries/open_source/newlib/newlib_3.c,False,False,True
 main,strcpy,0x10ad00,276,original,,False,False,True
@@ -6571,7 +6571,7 @@ game,dispatch_guest_callback_category,0x586440,132,shared,src/game/not_sorted_ye
 game,tick_four_decimal_digit_code_menu,0x5864d0,964,version,src/game/not_sorted_yet/not_sorted_yet_23_f1.c,False,False,True
 game,tick_four_alphanumeric_code_menu,0x5868a0,892,version,src/game/not_sorted_yet/not_sorted_yet_23_f1.c,False,False,True
 game,compare_four_task_digit_bytes_code,0x586c20,84,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
-game,CodeInput_EditDigits,0x586c80,436,draft,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,True,True
+game,CodeInput_EditDigits,0x586c80,436,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,CodeEntry_WriteCellsWithLetters,0x586e40,184,version,src/game/not_sorted_yet/not_sorted_yet_34_f1.c,False,False,True
 game,Job_PlayModelCurvesOnCountdowns,0x586f00,532,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,tick_selected_player_request8_message,0x587120,372,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
@@ -7646,8 +7646,8 @@ game,Char_UpdateFace,0x5e9390,620,draft,src/game/player/player.c,False,True,True
 game,Face_UpdateEyes,0x5e9600,1776,draft,src/game/player/player.c,False,True,True
 game,Face_LinkBones,0x5e9cf0,176,shared,src/game/player/player.c,False,False,True
 game,hit_cap_pk,0x5e9da0,224,shared,src/game/player/player.c,False,False,True
-game,hit_sphr_sphr,0x5e9e80,84,shared,src/game/player/player.c,False,False,True
-game,Coll_SphereCapsule,0x5e9ee0,1412,draft,src/game/player/player.c,False,True,True
+game,hit_sphr_sphr,0x5e9e80,84,shared,src/game/player/sphere_capsule.c,False,False,True
+game,Coll_SphereCapsule,0x5e9ee0,1412,shared,src/game/player/sphere_capsule.c,False,False,True
 game,Char_UpdateHangingBones,0x5ea470,1076,draft,src/game/player/player.c,False,True,True
 game,func_005EA8B0,0x5ea8b0,932,original,,False,False,True
 game,dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate,0x5eac60,680,shared,src/game/player/player_3.c,False,False,True
@@ -10398,10 +10398,10 @@ netwk,dispatch_avatar_animation_frame_events_and_thresholds,0x5452c0,768,origina
 netwk,latch_anim_target_frame_cross,0x5455c0,56,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,apply_root_motion_to_position,0x545600,244,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,commit_avatar_displacement,0x545700,268,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
-netwk,blend_actor_animation_track_and_root_motion_candidate_00545810,0x545810,564,original,,False,False,True
+netwk,blend_avatar_anim_track,0x545810,564,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,consume_model_root_translation_delta,0x545a50,116,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,copy_track_node_transforms,0x545ad0,228,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
-netwk,bind_avatar_animation_track_and_prepare_root_blend,0x545bc0,1172,original,,False,False,True
+netwk,bind_avatar_animation_track_and_prepare_root_blend,0x545bc0,1172,version,src/online/lobby/menus/avatar_motion_f1.c,False,False,True
 netwk,advance_anim_track_frame,0x546060,468,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,advance_avatar_anim_track,0x546240,464,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,Avatar_SetMotion,0x546410,412,version,src/online/lobby/rooms_and_floors/avatar_scene_f1.c,False,False,True
@@ -12654,7 +12654,7 @@ netwk,func_005D4A10,0x5d4a10,88,shared,src/online/lobby/menus/end_of_netwk_short
 netwk,func_005D4A70,0x5d4a70,348,shared,src/online/lobby/menus/end_of_netwk_short.c,False,False,True
 netwk,func_005D4BD0,0x5d4bd0,156,shared,src/online/lobby/menus/end_of_netwk_short.c,False,False,True
 netwk,func_005D4C70,0x5d4c70,1012,original,,False,False,True
-netwk,func_005D5070,0x5d5070,1188,original,,False,False,True
+netwk,draw_lobby_pictures,0x5d5070,1188,version,src/online/lobby/menus/select_pictures_f1.c,False,False,True
 netwk,Sprite_DrawScaledAlt,0x5d5520,632,shared,src/online/lobby/menus/countdown_and_sprites.c,False,False,True
 netwk,BsMcSetupIDPW,0x5d57a0,440,shared,src/online/lobby/menus/end_of_netwk_short.c,False,False,True
 netwk,func_005D5960,0x5d5960,464,shared,src/online/lobby/menus/end_of_netwk_short.c,False,False,True

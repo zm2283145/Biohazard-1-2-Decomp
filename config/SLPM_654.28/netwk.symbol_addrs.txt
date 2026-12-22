@@ -3068,8 +3068,8 @@ blend_avatar_anim_track = 0x00545810; // type:func
 consume_model_root_translation_delta = 0x00545A50; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 copy_track_node_transforms = 0x00545AD0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-bind_avatar_animation_track_and_prepare_root_blend = 0x00545BC0; // type:func guess
+// src: BEHAVIOUR the same code as GAME.BIN configure_actor_animation_track_candidate: starts a motion on a layer, blending, and prepares the root travel
+bind_avatar_animation_track_and_prepare_root_blend = 0x00545BC0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 advance_anim_track_frame = 0x00546060; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)

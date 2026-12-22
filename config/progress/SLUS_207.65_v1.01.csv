@@ -848,7 +848,7 @@ address,size,name,source
 0x5b6a00,964,tick_four_decimal_digit_code_menu,src/game/not_sorted_yet/not_sorted_yet_23_f1.c
 0x5b6dd0,892,tick_four_alphanumeric_code_menu,src/game/not_sorted_yet/not_sorted_yet_23_f1.c
 0x5b7150,84,compare_four_task_digit_bytes_code,src/game/not_sorted_yet/not_sorted_yet.c
-0x5b71b0,448,,
+0x5b71b0,436,CodeInput_EditDigits,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5b7370,196,CodeEntry_WriteCellsWithLetters,src/game/not_sorted_yet/not_sorted_yet_34_f1.c
 0x5b7440,544,,
 0x5b7660,372,tick_selected_player_request8_message,src/game/not_sorted_yet/not_sorted_yet_13.c
@@ -1918,8 +1918,8 @@ address,size,name,source
 0x61aa40,1792,,
 0x61b140,176,Face_LinkBones,src/game/player/player.c
 0x61b1f0,224,hit_cap_pk,src/game/player/player.c
-0x61b2d0,84,hit_sphr_sphr,src/game/player/player.c
-0x61b330,1424,,
+0x61b2d0,84,hit_sphr_sphr,src/game/player/sphere_capsule.c
+0x61b330,1420,Coll_SphereCapsule,src/game/player/sphere_capsule.c
 0x61b8c0,1104,,
 0x61bd10,960,,
 0x61c0d0,680,dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate,src/game/player/player_3.c

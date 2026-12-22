@@ -200,7 +200,7 @@ main,__swrite,0x10a680,128,shared,libraries/open_source/newlib/stdio.c,False,Fal
 main,__sseek,0x10a700,100,shared,libraries/open_source/newlib/stdio.c,False,False,True
 main,__sclose,0x10a768,28,shared,libraries/open_source/newlib/stdio.c,False,False,True
 main,strcasecmp,0x10a788,216,shared,libraries/open_source/newlib/strcasecmp.c,False,False,True
-main,strcat,0x10a860,300,version,libraries/open_source/newlib/newlib_9_f2.c,False,False,True
+main,strcat,0x10a860,300,shared,libraries/open_source/newlib/newlib_9.c,False,False,True
 main,strchr,0x10a990,400,shared,libraries/open_source/newlib/newlib_3.c,False,False,True
 main,strcmp,0x10ab20,324,shared,libraries/open_source/newlib/newlib_3.c,False,False,True
 main,strcpy,0x10ac68,276,original,,False,False,True
@@ -7936,8 +7936,8 @@ game,Char_UpdateFace,0x5f64a0,752,draft,src/game/player/player.c,False,True,True
 game,Face_UpdateEyes,0x5f6790,1776,draft,src/game/player/player.c,False,True,True
 game,Face_LinkBones,0x5f6e80,176,shared,src/game/player/player.c,False,False,True
 game,hit_cap_pk,0x5f6f30,224,shared,src/game/player/player.c,False,False,True
-game,hit_sphr_sphr,0x5f7010,84,shared,src/game/player/player.c,False,False,True
-game,Coll_SphereCapsule,0x5f7070,1412,draft,src/game/player/player.c,False,True,True
+game,hit_sphr_sphr,0x5f7010,84,shared,src/game/player/sphere_capsule.c,False,False,True
+game,Coll_SphereCapsule,0x5f7070,1412,shared,src/game/player/sphere_capsule.c,False,False,True
 game,func_005F7600,0x5f7600,1036,original,,False,False,True
 game,func_005EA8B0,0x5f7a10,932,original,,False,False,True
 game,dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate,0x5f7dc0,680,version,src/game/player/player_26_f2.c,False,False,True
@@ -10567,7 +10567,7 @@ game,func_006DF220,0x6df220,1100,original,,False,False,True
 game,func_006DF670,0x6df670,580,original,,False,False,True
 game,func_006DF8C0,0x6df8c0,1044,original,,False,False,True
 game,compare_four_task_digit_bytes_against_code,0x6dfce0,84,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
-game,CodeInput_EditDigits,0x6dfd40,436,draft,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,True,True
+game,CodeInput_EditDigits,0x6dfd40,436,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,func_006DFF00,0x6dff00,184,version,src/game/scripts/scripts_12_f2.c,False,False,True
 game,func_006DFFC0,0x6dffc0,896,original,,False,False,True
 game,func_006E0340,0x6e0340,1116,original,,False,False,True

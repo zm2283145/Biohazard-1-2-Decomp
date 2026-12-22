@@ -2029,8 +2029,8 @@ address,size,name,source
 0x6476c0,1792,,
 0x647dc0,176,Face_LinkBones,src/game/player/player.c
 0x647e70,224,hit_cap_pk,src/game/player/player.c
-0x647f50,84,hit_sphr_sphr,src/game/player/player.c
-0x647fb0,1424,,
+0x647f50,84,hit_sphr_sphr,src/game/player/sphere_capsule.c
+0x647fb0,1420,Coll_SphereCapsule,src/game/player/sphere_capsule.c
 0x648540,1072,,
 0x648970,960,,
 0x648d30,680,dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate,src/game/player/player_26_f2.c
