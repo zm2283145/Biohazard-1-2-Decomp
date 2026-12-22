@@ -4675,3 +4675,5 @@ run_net_settings_menu = 0x00589920; // type:func
 check_card_and_save_net_settings = 0x00592290; // type:func
 // src: BEHAVIOUR the network settings save menu: picks the slot and saves through the main program's card job
 run_net_settings_save_menu = 0x00593E30; // type:func
+// src: BEHAVIOUR the update patch screen at the network start: checks the card's patch, or fetches, saves and applies a new one; its steps are the ones ms_net_patch_set_init clears
+run_net_patch_screen = 0x0058BB60; // type:func

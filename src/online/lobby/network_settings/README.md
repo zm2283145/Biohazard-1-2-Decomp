@@ -105,6 +105,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `run_dnas_reconnect_yes_no` | Asks yes or no and, on yes, clears 20 bytes of the settings block (kept, and put back on failure) and runs the DNAS connection; 1 when done, -1 otherwise (File 1 only) |
 | `run_join_yes_no` | The join screen's yes or no question: opens the dialog once the screens are ready, with the cursor on no, moves it with up and down, and fades the screen out ... |
 | `run_network_start_steps` | Brings up the network before its screens |
+| `run_net_patch_screen` | The update patch screen at the network start: loads the settings and the patch from the card and checks and applies it; when the card has none, or another disc's, offers to fetch it over DNAS, check it, save it to the card and apply it; 1 once the patch is in, -1 when given up |
 | `ms_net_patch_set_init` | Clears two steps of the network screens and marks the screens as ready |
 | `is_fade_step_done` | Always 1 |
 | `play_cursor_sound` | Plays the sound of a moved cursor |

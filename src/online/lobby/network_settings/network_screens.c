@@ -815,7 +815,7 @@ s32 run_net_settings_menu(void) {
 #ifndef VERSION_F2
 extern s32 D_0068C670[];
 extern s32 D_0023C244;
-s32 Net_LoadOverlay(void);
+s32 Net_LoadOverlay();
 void Ncm_spr_DNAS_set(void);
 void Ncm_spr_PRG_BAR_set(void);
 void Ncm_spr_DNAS_ERR_set(void);
@@ -1146,6 +1146,699 @@ s32 run_network_start_steps(void) {
     return done;
 }
 
+#ifndef VERSION_F2
+extern s8 D_0068C74B[];          /* the update check's own step */
+extern s8 D_0068C66E[];          /* which error message to show, from 0x51 */
+extern s8 D_0068C66F[];          /* 1 when the update patch on the card is not this disc's */
+extern s8 D_0068C669[];
+extern s32 D_0068C674[];         /* the size of the patch being checked */
+extern s32 D_0023C0D0;
+extern s32 D_0023C0E4;
+extern char D_00639ACC[];        /* this disc's patch name, 10 characters */
+extern char D_00639ADC[];        /* and its 4-character version */
+extern s32 D_00639AC8[];
+extern u8 gUpdatePatchInfo[];    /* the patch's name and version, and its size at 0x14 */
+extern u8 gUpdatePatch[0x8000];
+extern u8 gUpdatePatchWork[0x8000];
+s32 load_net_settings_from_card(void);
+s32 run_card_screen(void);
+void apply_overlay_patch(s32 a);
+void PatchInitCS(void);
+int McActSave0Set();
+void McActMain(void);
+int McActResult();
+s32 func_00593730(s32 port);
+s32 func_743F50(s8 *step, s16 *count, u8 *data, s32 size, s32 bufSize);
+s32 func_743E10(s8 *step, s16 *count, u8 *data, s32 size, s32 bufSize);
+s32 func_7437E0(s8 *step, s16 *count, s16 *wait, s32 mode);
+int strncmp(const char *, const char *, int);
+char *strncpy(char *, const char *, int);
+
+#define PS_STEP (*(u8 *)D_0068C749)     /* this screen's step */
+#define PS_SUB (*(u8 *)D_0068C74A)
+
+/* The update patch screen run at the network start: loads the settings and the patch from the card, checks the
+   patch (the DNAS check) and applies it; when the card has none, or another disc's, it offers to fetch the patch
+   over DNAS, checks it, saves it to the card and applies it. Returns 1 once the patch is in, -1 when given up.
+   File 1 only. */
+s32 run_net_patch_screen(void) {
+    s32 r = 0;
+    u8 *info = gUpdatePatchInfo;
+    s32 res;
+
+    switch (PS_STEP) {
+    case 0:
+        switch (PS_SUB) {
+        case 0:
+            PS_SUB++;
+            break;
+        default:
+            PS_STEP++;
+            PS_SUB = 0;
+            NET_DNAS_STATE = 0;
+            D_0068C66E[0] = 0;
+            D_0068C670[0] = 0;
+            reset_net_screens(0);
+            Net_work_init_all();
+            Net_setBGcolor(0);
+            Net_fade_kill();
+            memcpy(gUpdatePatchWork, gUpdatePatch, 0x8000);
+            break;
+        }
+        break;
+    case 1:
+        if (close_net_screens_when_ready() != 0) {
+            PS_STEP++;
+        }
+        break;
+    case 2:
+        if (net_ready_flag_get() != 0) {
+            PS_STEP++;
+            Ncm_spr_BG_set();
+            Ncm_spr_set_diarog_b();
+            net_common_w.wait = 0xA;
+        }
+        break;
+    case 3:
+        if (--net_common_w.wait <= 0) {
+            PS_SUB = 0;
+            PS_STEP++;
+            D_0068C74B[0] = 0;
+            net_common_w.unk2[0] = 0;
+            net_common_w.unk2[1] = 0;
+            net_common_w.wait = 0;
+        }
+        break;
+    case 4:
+        switch (load_net_settings_from_card()) {
+        case 0:
+            break;
+        case 1:
+            if (strncmp(D_00639ACC, (char *)info, 10) == 0) {
+                D_0068C66F[0] = 0;
+                PS_STEP++;
+            } else {
+                PS_STEP = 0x14;
+                D_0068C66F[0] = 1;
+            }
+            D_0023C0D0 = D_0023C0E4;
+            net_common_w.wait = 0xA;
+            D_0068C601[0] = 1;
+            Net_fade_execute(0, 0x14, 1);
+            break;
+        case -1:
+            PS_STEP = 0x32;
+            net_common_w.wait = 0xA;
+            break;
+        }
+        break;
+    case 5:
+        if (Net_fade_check() == 0) {
+            PS_STEP++;
+            D_0068C601[0] = 1;
+            Ncm_spr_kill_all();
+        }
+        break;
+    case 6:
+        if (Net_LoadOverlay(1) != 0) {
+            PS_STEP++;
+            net_common_w.wait = 0x1E;
+        }
+        break;
+    case 7:
+        if (--net_common_w.wait == 0) {
+            PS_STEP++;
+        }
+        break;
+    case 8:
+        if (close_net_screens_when_ready() != 0) {
+            PS_STEP++;
+        }
+        break;
+    case 9:
+        if (net_ready_flag_get() != 0) {
+            PS_STEP++;
+            net_common_w.wait = 0xA;
+            Ncm_spr_BG_set();
+            Ncm_spr_set_diarog_b();
+            Net_fade_execute(0, 0x14, 0);
+        }
+        break;
+    case 0xA:
+        Ncm_mssage_disp_req(0x51);
+        queue_net_item_kind2(9);
+        if (--net_common_w.wait <= 0) {
+            D_0068C74B[0] = 0;
+            PS_STEP++;
+            D_0068C674[0] = *(s32 *)(info + 0x14);
+            NET_DNAS_STATE = 1;
+            net_common_w.fade = 0;
+            D_0068C670[0] = 0;
+            memcpy(gUpdatePatchWork, gUpdatePatch, 0x8000);
+        }
+        break;
+    case 0xB:
+        if (D_0068C66F[0] == 0) {
+            Ncm_mssage_disp_req(0x51);
+            queue_net_item_kind2(9);
+        } else {
+            Ncm_mssage_disp_req(0x5B);
+        }
+        res = func_743F50(D_0068C74B, &net_common_w.fade, gUpdatePatchWork, D_0068C674[0], 0x8000);
+        if (0 < res) {
+            apply_overlay_patch(0);
+            PS_SUB = 0;
+            net_common_w.wait = 0x5A;
+            NET_DNAS_STATE = 3;
+            D_0068C74B[0] = 0;
+            net_common_w.fade = 0;
+            PS_STEP++;
+        } else if (res < 0) {
+            net_common_w.wait = 0;
+            PS_STEP = 0x2C;
+            net_common_w.fade = 0x20;
+            NET_DNAS_STATE = 2;
+            PS_SUB = 0;
+            D_0068C74B[0] = 0;
+            D_0068C670[0] = D_0023C244;
+        }
+        break;
+    case 0xC:
+        if (D_0068C66F[0] == 0) {
+            Ncm_mssage_disp_req(0x51);
+            queue_net_item_kind2(9);
+        } else {
+            Ncm_mssage_disp_req(0x5B);
+        }
+        if (--net_common_w.wait <= 0) {
+            PS_STEP++;
+            Net_fade_execute(0, 0x14, 1);
+        } else if (net_common_w.wait < 0x3C && is_confirm_pressed() != 0) {
+            PS_STEP++;
+            Net_fade_execute(0, 0x14, 1);
+        }
+        break;
+    case 0xD:
+        if (Net_fade_check() != 0) {
+            break;
+        }
+        PS_STEP++;
+        Ncm_spr_kill_all();
+    case 0xE:
+        r = 1;
+        break;
+    case 0x14:
+        if (Net_fade_check() == 0) {
+            PS_STEP++;
+            D_0068C601[0] = 1;
+            Ncm_spr_kill_all();
+        }
+        break;
+    case 0x15:
+        if (Net_LoadOverlay(1) != 0) {
+            PS_STEP++;
+            net_common_w.wait = 0x1E;
+        }
+        break;
+    case 0x16:
+        if (--net_common_w.wait == 0) {
+            PS_STEP++;
+        }
+        break;
+    case 0x17:
+        if (close_net_screens_when_ready() != 0) {
+            PS_STEP++;
+        }
+        break;
+    case 0x18:
+        if (net_ready_flag_get() != 0) {
+            NET_CHOICE = 0;
+            net_common_w.wait = 0xF;
+            PS_STEP++;
+            Ncm_spr_BG_set();
+            Ncm_spr_set_diarog_b();
+            Ncm_spr_D_MENU_set(0xB, 2);
+            Net_fade_execute(0, 0x14, 0);
+        }
+        break;
+    case 0x19:
+        Ncm_mssage_disp_req(0x52);
+        Ncm_menu_disp_req(4);
+        queue_net_item_kind2(0xA);
+        queue_net_item_kind2(0xB);
+        if (--net_common_w.wait <= 0) {
+            NET_CHOICE = 0;
+            net_common_w.wait = 0xE10;
+            PS_STEP++;
+        }
+        break;
+    case 0x1A:
+        Ncm_mssage_disp_req(0x52);
+        Ncm_menu_disp_req(4);
+        queue_net_item_kind2(0xA);
+        queue_net_item_kind2(0xB);
+        if (--net_common_w.wait <= 0) {
+            NET_CHOICE = 0;
+            PS_STEP = 0x46;
+            net_common_w.wait = 0xA;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill2(0x200000);
+        } else {
+            res = read_pad_presses();
+            if (res & 1) {
+                if (NET_CHOICE != 0) {
+                    NET_CHOICE = 0;
+                    play_cursor_sound();
+                }
+            } else if (res & 2) {
+                if (NET_CHOICE != 1) {
+                    NET_CHOICE = 1;
+                    play_cursor_sound();
+                }
+            }
+            if (is_confirm_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                if (NET_CHOICE == 0) {
+                    PS_STEP++;
+                    net_common_w.wait = 0xA;
+                } else {
+                    PS_STEP = 0x46;
+                    net_common_w.wait = 0xA;
+                }
+            } else if (is_cancel_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill2(0x200000);
+                PS_STEP = 0x46;
+                net_common_w.wait = 0xA;
+            }
+        }
+        break;
+    case 0x1B:
+        Ncm_mssage_disp_req(0x52);
+        queue_net_item_kind2(0xA);
+        queue_net_item_kind2(0xB);
+        if (--net_common_w.wait <= 0) {
+            PS_STEP++;
+            net_common_w.wait = 0xA;
+        }
+        break;
+    case 0x1C:
+        Ncm_mssage_disp_req(0x53);
+        if (--net_common_w.wait <= 0) {
+            D_0068C74B[0] = 0;
+            PS_STEP++;
+            Net_McWorkInit();
+            McActInit(0);
+        }
+        break;
+    case 0x1D:
+        Ncm_mssage_disp_req(0x53);
+        if (func_00593730(1) != 0) {
+            PS_STEP++;
+            D_0068C669[0] = D_0023C0D0;
+            McActSave0Set(D_0068C669[0], gOptionsWorkMemory[0] + 0x31F000, 0);
+        }
+        break;
+    case 0x1E:
+        Ncm_mssage_disp_req(0x53);
+        McActMain();
+        switch (McActResult()) {
+        case -0xFB:
+        case 0:
+            PS_STEP++;
+            net_common_w.wait = 0xA;
+            Ncm_spr_kill_all_ex_BG();
+            break;
+        case -0xFE:
+        case -0x100:
+        case -0xFD:
+        case -0xFC:
+            PS_STEP = 0x2A;
+            net_common_w.wait = 0xA;
+            D_0068C66E[0] = 6;
+            break;
+        case -0xFF:
+            PS_STEP = 0x28;
+            net_common_w.wait = 0xA;
+            D_0068C66E[0] = 5;
+            break;
+        }
+        break;
+    case 0x1F:
+        if (--net_common_w.wait <= 0) {
+            PS_STEP++;
+            net_common_w.wait = 0xA;
+            Ncm_spr_set_diarog_b();
+        }
+        break;
+    case 0x20:
+        if (--net_common_w.wait <= 0) {
+            D_0068C74B[0] = 0;
+            PS_STEP++;
+            NET_DNAS_STATE = 1;
+            net_common_w.wait = 0;
+            net_common_w.fade = 0;
+            NET_CHOICE = 0;
+            D_0068C670[0] = 0;
+            Ncm_spr_DNAS_set();
+            Ncm_spr_PRG_BAR_set();
+        }
+        break;
+    case 0x21:
+        if (start_cancel_check(&NET_CHOICE) != 0) {
+            net_common_w.fade = 0x1E;
+        }
+        res = func_7437E0(D_0068C74B, &net_common_w.fade, &net_common_w.wait, 1);
+        if (res < 0) {
+            PS_SUB = 0;
+            PS_STEP = 0x2C;
+            net_common_w.fade = 0x20;
+            NET_DNAS_STATE = 2;
+            D_0068C74B[0] = 0;
+            net_common_w.wait = 0;
+            D_0068C670[0] = D_0023C244;
+        } else if (res > 0) {
+            PS_SUB = 0;
+            D_0068C74B[0] = 0;
+            net_common_w.fade = 0;
+            PS_STEP++;
+            D_0068C674[0] = D_00639AC8[0];
+            memcpy(gUpdatePatch, gUpdatePatchWork, 0x8000);
+        }
+        break;
+    case 0x22:
+        res = func_743E10(D_0068C74B, &net_common_w.fade, gUpdatePatch, D_0068C674[0], 0x8000);
+        if (0 < res) {
+            net_common_w.wait = res;
+            PS_STEP = 0x23;
+            net_common_w.fade = 0x72;
+            NET_DNAS_STATE = 3;
+            PS_SUB = 0;
+            D_0068C74B[0] = 0;
+            *(s32 *)(info + 0x14) = res;
+        } else if (res < 0) {
+            net_common_w.wait = 0;
+            PS_STEP = 0x2C;
+            net_common_w.fade = 0x20;
+            NET_DNAS_STATE = 2;
+            PS_SUB = 0;
+            D_0068C74B[0] = 0;
+            D_0068C670[0] = D_0023C244;
+        }
+        break;
+    case 0x23:
+        if (--net_common_w.fade <= 0) {
+            PS_STEP++;
+            net_common_w.wait = 0xA;
+            Ncm_spr_kill(0x4000);
+            Ncm_spr_kill(0x8000);
+            Ncm_spr_kill(0x2000000);
+            Ncm_spr_kill(0x2000);
+            Ncm_spr_kill(0x400);
+        } else if (net_common_w.fade < 0x3D && is_confirm_pressed() != 0) {
+            PS_STEP++;
+            net_common_w.wait = 0xA;
+            Ncm_spr_kill(0x4000);
+            Ncm_spr_kill(0x8000);
+            Ncm_spr_kill(0x2000000);
+            Ncm_spr_kill(0x2000);
+            Ncm_spr_kill(0x400);
+        }
+        break;
+    case 0x24:
+        if (--net_common_w.wait <= 0) {
+            net_common_w.unk2[0] = 0;
+            PS_STEP++;
+            net_common_w.unk2[1] = 0;
+            Ncm_spr_set_diarog_b();
+            strncpy((char *)info, D_00639ACC, 10);
+            strncpy((char *)info + 0xA, D_00639ADC, 4);
+        }
+        break;
+    case 0x25:
+        switch (run_card_screen()) {
+        case 1:
+            D_0068C74B[0] = 0;
+            PS_STEP = 0xB;
+            D_0068C674[0] = *(s32 *)(info + 0x14);
+            net_common_w.fade = 0;
+            memcpy(gUpdatePatchWork, gUpdatePatch, 0x8000);
+            D_0068C670[0] = 0;
+            NET_DNAS_STATE = 1;
+            break;
+        case -1:
+            PS_STEP = 0x26;
+            net_common_w.wait = 0xA;
+            break;
+        }
+        break;
+    case 0x26:
+        if (--net_common_w.wait <= 0) {
+            NET_CHOICE = 0;
+            PS_STEP = 0x19;
+            net_common_w.wait = 0xA;
+            Ncm_spr_D_MENU_set(0xB, 2);
+        }
+        break;
+    case 0x28:
+        if (--net_common_w.wait <= 0) {
+            PS_STEP++;
+            net_common_w.wait = 0x96;
+            D_0068C66E[0] = 5;
+        }
+        break;
+    case 0x29:
+        Ncm_mssage_disp_req(D_0068C66E[0] + 0x51);
+        if (--net_common_w.wait <= 0) {
+            PS_STEP = 0x32;
+            net_common_w.wait = 0xA;
+        } else if (net_common_w.wait < 0x5B && is_confirm_pressed() != 0) {
+            PS_STEP = 0x32;
+            net_common_w.wait = 0xA;
+        }
+        break;
+    case 0x2A:
+        if (--net_common_w.wait <= 0) {
+            PS_STEP = 0x29;
+            net_common_w.wait = 0x96;
+            D_0068C66E[0] = 6;
+        }
+        break;
+    case 0x2B:
+        if (--net_common_w.wait <= 0) {
+            PS_STEP = 0x29;
+            net_common_w.wait = 0x96;
+            D_0068C66E[0] = 7;
+        }
+        break;
+    case 0x2C:
+        if (--net_common_w.wait <= 0) {
+            PS_STEP++;
+            NET_DNAS_STATE = 3;
+            net_common_w.wait = 0x2D;
+            Ncm_spr_kill(0x2000);
+        }
+        break;
+    case 0x2D:
+        if (--net_common_w.wait <= 0) {
+            PS_STEP++;
+            net_common_w.wait = 0xA;
+            Ncm_spr_kill(0x4000);
+            Ncm_spr_kill(0x8000);
+            Ncm_spr_kill(0x2000000);
+            Ncm_spr_kill(0x400);
+        }
+        break;
+    case 0x2E:
+        if (--net_common_w.wait <= 0) {
+            PS_STEP++;
+            net_common_w.wait = 5;
+            Ncm_spr_set_diarog_b();
+            Ncm_spr_DNAS_ERR_set();
+        }
+        break;
+    case 0x2F:
+        if (--net_common_w.wait <= 0) {
+            PS_STEP++;
+            net_common_w.wait = 0x13B;
+            net_common_w.fade = 0xD2;
+        }
+        break;
+    case 0x30:
+        if (--net_common_w.wait <= 0) {
+            NET_CHOICE = 0;
+            PS_STEP = 0x46;
+            net_common_w.wait = 0xA;
+            Ncm_spr_kill(0x4000000);
+        } else if (net_common_w.wait <= net_common_w.fade && is_confirm_pressed() != 0) {
+            PS_STEP = 0x46;
+            net_common_w.wait = 0xA;
+            Ncm_spr_kill(0x4000000);
+        }
+        break;
+    case 0x46:
+        if (--net_common_w.wait <= 0) {
+            NET_CHOICE = 0;
+            PS_STEP++;
+            net_common_w.wait = 0xF;
+            Ncm_spr_D_MENU_set(0xB, 2);
+        }
+        break;
+    case 0x47:
+        Ncm_mssage_disp_req(0x54);
+        Ncm_menu_disp_req(4);
+        if (--net_common_w.wait <= 0) {
+            PS_STEP++;
+            net_common_w.wait = 0xE10;
+        }
+        break;
+    case 0x48:
+        Ncm_mssage_disp_req(0x54);
+        Ncm_menu_disp_req(4);
+        if (--net_common_w.wait <= 0) {
+            NET_CHOICE = 0;
+            net_common_w.wait = 0xA;
+            PS_STEP++;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill2(0x200000);
+        } else {
+            res = read_pad_presses();
+            if (res & 1) {
+                if (NET_CHOICE != 0) {
+                    NET_CHOICE = 0;
+                    play_cursor_sound();
+                }
+            } else if (res & 2) {
+                if (NET_CHOICE != 1) {
+                    NET_CHOICE = 1;
+                    play_cursor_sound();
+                }
+            }
+            if (is_confirm_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                if (NET_CHOICE == 0) {
+                    Ncm_spr_kill(0x400);
+                    PS_STEP++;
+                    net_common_w.wait = 0xA;
+                } else {
+                    PS_STEP = 0x4B;
+                    net_common_w.wait = 0xA;
+                }
+            } else if (is_cancel_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill2(0x200000);
+                PS_STEP = 0x4B;
+                net_common_w.wait = 0xA;
+            }
+        }
+        break;
+    case 0x49:
+        if (--net_common_w.wait <= 0) {
+            PS_STEP++;
+            Ncm_spr_kill_all();
+            PatchInitCS();
+        }
+        break;
+    case 0x4A:
+        r = -1;
+        break;
+    case 0x4B:
+        if (--net_common_w.wait <= 0) {
+            NET_CHOICE = 0;
+            PS_STEP = 0x19;
+            net_common_w.wait = 0xA;
+            Ncm_spr_D_MENU_set(0xB, 2);
+        }
+        break;
+    case 0x32:
+        if (--net_common_w.wait <= 0) {
+            NET_CHOICE = 0;
+            PS_STEP++;
+            net_common_w.wait = 0xA;
+            Ncm_spr_D_MENU_set(0xB, 1);
+        }
+        break;
+    case 0x33:
+        Ncm_mssage_disp_req(0x55);
+        Ncm_menu_disp_req(4);
+        if (--net_common_w.wait <= 0) {
+            PS_STEP++;
+            net_common_w.wait = 0xE10;
+        }
+        break;
+    case 0x34:
+        Ncm_mssage_disp_req(0x55);
+        Ncm_menu_disp_req(4);
+        if (--net_common_w.wait <= 0) {
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill2(0x200000);
+            NET_CHOICE = 0;
+            net_common_w.wait = 0xA;
+            PS_STEP++;
+            Net_fade_execute(0, 0x14, 1);
+        } else {
+            res = read_pad_presses();
+            if (res & 1) {
+                if (NET_CHOICE != 0) {
+                    NET_CHOICE = 0;
+                    play_cursor_sound();
+                }
+            } else if (res & 2) {
+                if (NET_CHOICE != 1) {
+                    NET_CHOICE = 1;
+                    play_cursor_sound();
+                }
+            }
+            if (is_confirm_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                if (NET_CHOICE == 0) {
+                    PS_STEP++;
+                    net_common_w.wait = 0xA;
+                    Net_fade_execute(0, 0x14, 1);
+                } else {
+                    PS_STEP = 0x37;
+                    net_common_w.wait = 0xA;
+                }
+            } else if (is_cancel_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill2(0x200000);
+                PS_STEP = 0x37;
+                net_common_w.wait = 0xA;
+            }
+        }
+        break;
+    case 0x35:
+        if (Net_fade_check() == 0) {
+            PS_STEP++;
+            Ncm_spr_kill_all();
+            PatchInitCS();
+        }
+        break;
+    case 0x36:
+        r = -1;
+        break;
+    case 0x37:
+        if (--net_common_w.wait <= 0) {
+            PS_STEP = 3;
+            net_common_w.wait = 0xF;
+        }
+        break;
+    }
+    return r;
+}
+#endif
 /* Clears two steps of the network screens and marks the screens as ready.
    Both games. */
 void ms_net_patch_set_init(void) {
