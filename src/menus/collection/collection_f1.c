@@ -3192,7 +3192,7 @@ void handle_collection_grid_category(MenuState *m) {
             }
         }
     }
-    if (gMenuPad[0] & 0x20) {
+    if (gMenuPad[0] & PAD_OK) {
         list = gRecordLists[m->unk4];
         if (test_collection_entry_purchased_bit(list[m->unk6].who, list[m->unk6].bit)) {
             switch (m->unk4) {
@@ -3217,7 +3217,7 @@ void handle_collection_grid_category(MenuState *m) {
             m->sub = 0;
         }
         request_bank_twelve_sound_by_event(1);
-    } else if (gMenuPad[0] & 0x10) {
+    } else if (gMenuPad[0] & PAD_BACK) {
         m->unk1 = 8;
         m->step = 0;
         request_bank_twelve_sound_by_event(7);
@@ -3321,7 +3321,7 @@ void run_collection_purchased_soundtrack(MenuState *m) {
                     D_005A4082[m->cursor].page = 0;
                 }
             }
-            if (gMenuPad[0] & 0x20) {
+            if (gMenuPad[0] & PAD_OK) {
                 request_bank_twelve_sound_by_event(1);
                 m->unk30[4] = 1;
                 r = D_0055CA30[(s16)D_005A4080[m->cursor].id];
@@ -3333,7 +3333,7 @@ void run_collection_purchased_soundtrack(MenuState *m) {
                 } else {
                     play_collection_picture_sound(r->pic[D_005A4082[m->cursor].page]);
                 }
-            } else if (gMenuPad[0] & 0x10) {
+            } else if (gMenuPad[0] & PAD_BACK) {
                 request_bank_twelve_sound_by_event(7);
                 m->step++;
                 m->sub = 0;
@@ -4527,7 +4527,7 @@ void dispatch_collection_purchase_dialogue(MenuState *m) {
 void animate_collection_points_deduction(MenuState *m) {
     RecordEntry *e;
 
-    if ((m->value -= m->rate) <= m->low || (gMenuPad[0] & 0x20)) {
+    if ((m->value -= m->rate) <= m->low || (gMenuPad[0] & PAD_OK)) {
         m->step = 6;
         m->wait = 10;
         gSystemSave.value = m->low;
@@ -4552,7 +4552,7 @@ void handle_collection_purchase_yes_no(MenuState *m) {
         m->unk5 ^= 1;
         request_bank_twelve_sound_by_event(0);
     }
-    if (gMenuPad[0] & 0x20) {
+    if (gMenuPad[0] & PAD_OK) {
         if (m->unk5 == 0) {
             RecordEntry *list = gRecordLists[m->unk4];
 
@@ -4579,7 +4579,7 @@ void handle_collection_purchase_yes_no(MenuState *m) {
             m->wait = 5;
             request_bank_twelve_sound_by_event(7);
         }
-    } else if (gMenuPad[0] & 0x10) {
+    } else if (gMenuPad[0] & PAD_BACK) {
         m->step = 6;
         m->sub = 0;
         m->wait = 5;
@@ -4613,7 +4613,7 @@ void run_collection_costume_information_modal(MenuState *m) {
         }
         break;
     case 3:
-        if (gMenuPad[0] & 0x10) {
+        if (gMenuPad[0] & PAD_BACK) {
             m->step++;
             m->sub = 0;
             m->wait = 5;
@@ -4814,12 +4814,12 @@ void run_collection_purchased_movie_group(MenuState *m) {
                 m->unk2A++;
             }
         }
-        if (gMenuPad[0] & 0x20) {
+        if (gMenuPad[0] & PAD_OK) {
             m->step = 8;
             m->unk2B = 0;
             m->unk29 = 0;
             request_bank_twelve_sound_by_event(1);
-        } else if (gMenuPad[0] & 0x10) {
+        } else if (gMenuPad[0] & PAD_BACK) {
             request_bank_twelve_sound_by_event(7);
             m->step = 10;
             m->sub = 0;
@@ -4851,12 +4851,12 @@ void run_collection_purchased_movie_group(MenuState *m) {
                 m->unk2B++;
             }
         }
-        if (gMenuPad[0] & 0x20) {
+        if (gMenuPad[0] & PAD_OK) {
             m->step++;
             m->sub = 0;
             m->unk30[4] = 1;
             request_bank_twelve_sound_by_event(1);
-        } else if (gMenuPad[0] & 0x10) {
+        } else if (gMenuPad[0] & PAD_BACK) {
             m->step = 3;
             m->sub = 0;
             request_bank_twelve_sound_by_event(7);
@@ -4992,7 +4992,7 @@ void run_collection_exit_yes_no_modal(MenuState *m) {
             m->unk5 ^= 1;
             request_bank_twelve_sound_by_event(0);
         }
-        if (gMenuPad[0] & 0x20) {
+        if (gMenuPad[0] & PAD_OK) {
             if (m->unk5 != 0) {
                 m->step++;
                 m->sub = 0;
@@ -5006,7 +5006,7 @@ void run_collection_exit_yes_no_modal(MenuState *m) {
                 request_bank_twelve_sound_by_event(1);
                 AreaFade_Start(7);
             }
-        } else if (gMenuPad[0] & 0x10) {
+        } else if (gMenuPad[0] & PAD_BACK) {
             m->step++;
             m->sub = 0;
             m->wait = 5;
@@ -5059,7 +5059,7 @@ void run_collection_purchased_picture_viewer(MenuState *m) {
         } else if (gMenuPad[0] & 4) {
             request_bank_twelve_sound_by_event(4);
             step_purchased_picture_pages(m, 1);
-        } else if (gMenuPad[0] & 0x10) {
+        } else if (gMenuPad[0] & PAD_BACK) {
             request_bank_twelve_sound_by_event(7);
             return_collection_to_interactive((u8 *)m);
         }

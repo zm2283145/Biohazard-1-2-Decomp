@@ -1854,7 +1854,7 @@ address,size,name,source
 0x612d80,56,AlphaHunter_Hide,src/game/enemies/alpha_hunter/alpha_hunter.c
 0x612dc0,712,AlphaHunter_AppearAfterDelay,src/game/enemies/alpha_hunter/alpha_hunter_approach.c
 0x613090,508,AlphaHunter_WaitForEventFlag,src/game/enemies/alpha_hunter/alpha_hunter_2.c
-0x613290,880,,
+0x613290,868,AlphaHunter_RiseAndDropIn,src/game/enemies/alpha_hunter/hops_f1.c
 0x613600,32,AlphaHunter_RunEntranceAction,src/game/enemies/alpha_hunter/alpha_hunter.c
 0x613b90,276,AlphaHunter_AppearAtStoredPlace,src/game/enemies/alpha_hunter/alpha_hunter_door_and_stagger.c
 0x613cb0,8,AlphaHunter_EntranceStep2,src/game/enemies/alpha_hunter/alpha_hunter_move_action.c
@@ -2813,7 +2813,7 @@ address,size,name,source
 0x681cc0,80,,
 0x681d10,176,,
 0x681dc0,1536,,
-0x6823c0,144,,
+0x6823c0,132,bind_effect_resource_id_model_index,src/game/player/player_3.c
 0x682450,92,find_resource_id,src/game/player/player_4.c
 0x6824b0,112,allocate_render_work,src/game/player/player_25_f1.c
 0x682520,384,tick_follow_effect,src/game/player/player_f1.c
@@ -3137,7 +3137,7 @@ address,size,name,source
 0x695dd0,1032,LowZombie_DrawCrowd,src/game/enemies/low_detail_zombie.c
 0x6961e0,180,Crowd_PickRandomPointAhead,src/game/enemies/low_detail_zombie_f1.c
 0x6962a0,736,,
-0x696580,160,,
+0x696580,148,Zombie_SendEventOnce,src/game/enemies/zombie/zombie.c
 0x696620,1784,Zombie_Init,src/game/enemies/zombie/zombie.c
 0x696d20,108,Zombie_Move,src/game/enemies/zombie/zombie_f1.c
 0x696d90,32,Zombie_MoveKind0,src/game/enemies/zombie/zombie_f1.c
@@ -3206,6 +3206,7 @@ address,size,name,source
 0x6992a0,132,Zombie_LieStillThenGetUp,src/game/enemies/zombie/zombie.c
 0x699330,116,Zombie_LieStillRecheck,src/game/enemies/zombie/zombie.c
 0x6993b0,32,Zombie_ChaseAround,src/game/enemies/zombie/zombie.c
+0x6993d0,436,Zombie_ChaseAroundStart,src/game/enemies/zombie/zombie_walk_and_grab_f1.c
 0x699590,248,Zombie_ChaseAroundTurn,src/game/enemies/zombie/zombie_f1.c
 0x699690,448,Zombie_ApproachDetourGoal,src/game/enemies/zombie/actions_f1.c
 0x699850,80,Zombie_ChaseRushStart,src/game/enemies/zombie/zombie.c
@@ -3451,7 +3452,7 @@ address,size,name,source
 0x6a7000,32,Zombie_ClearDoorway,src/game/enemies/zombie/zombie_f1.c
 0x6a7020,68,Zombie_ClearDoorwayStart,src/game/enemies/zombie/zombie_walk_and_grab_f1.c
 0x6a7070,308,Zombie_ProbeBlockedZoneAhead,src/game/enemies/zombie/zombie_walk_and_grab_f1.c
-0x6a71b0,64,,
+0x6a71b0,60,Zombie_ComeInDoor,src/game/enemies/zombie/zombie_f1.c
 0x6a71f0,984,Zombie_ComeInDoorStart,src/game/enemies/zombie/zombie_slope_and_door_f1.c
 0x6a75d0,84,Zombie_WaitThenFollowRoute,src/game/enemies/zombie/zombie_steps.c
 0x6a7630,296,Zombie_EnterDoorStepByStatus,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c
@@ -4104,7 +4105,7 @@ address,size,name,source
 0x6d9850,12,set_item_icon_palette,src/menus/inventory_map_and_files/item_icon_uploads.c
 0x6d9860,12,set_item_icon_color,src/menus/inventory_map_and_files/item_icon_uploads.c
 0x6d9870,20,get_item_icon_row,src/menus/inventory_map_and_files/item_icon_uploads.c
-0x6d9890,256,,
+0x6d9890,256,append_consecutive_item_icon_uploads,src/menus/inventory_map_and_files/item_icon_uploads.c
 0x6d9990,20,get_file_icon_row,src/menus/inventory_map_and_files/files_and_map_7.c
 0x6d99b0,112,append_file_icon_sprite,src/menus/inventory_map_and_files/files_and_map_7.c
 0x6d9a20,2304,,
@@ -4118,8 +4119,8 @@ address,size,name,source
 0x6db160,96,write_background_scroll_uv,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6db1c0,44,advance_background_scroll,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6db1f0,512,,
-0x6db3f0,256,,
-0x6db4f0,240,,
+0x6db3f0,248,send_item_icon_packets,src/menus/inventory_map_and_files/files_and_map_5.c
+0x6db4f0,228,enqueue_file_icon_packet,src/menus/inventory_map_and_files/files_and_map_5.c
 0x6db5e0,136,append_item_icon_clut_upload_reference,src/menus/inventory_map_and_files/files_and_map_f1.c
 0x6db670,136,append_file_clut_upload_reference,src/menus/inventory_map_and_files/files_and_map_f1.c
 0x6db700,768,,
@@ -4385,7 +4386,7 @@ address,size,name,source
 0x6f7a50,428,Thanatos_GetRoomFloorBand,src/game/enemies/thanatos/thanatos_get_room_floor_band.c
 0x6f7c00,196,Thanatos_FindPlayerBehind,src/game/enemies/thanatos/thanatos_6_f1.c
 0x6f7cd0,60,Thanatos_IsPathToTargetBlocked,src/game/enemies/thanatos/thanatos_8_f1.c
-0x6f7d10,160,,
+0x6f7d10,160,func_006C4B00,src/game/enemies/thanatos/thanatos.c
 0x6f7db0,528,Thanatos_TakeHit,src/game/enemies/thanatos/thanatos_get_room_floor_band.c
 0x6f7fc0,16,func_006C4DA0,src/game/enemies/thanatos/thanatos_5.c
 0x6f7fd0,308,Thanatos_CountTargetApartFrames,src/game/enemies/thanatos/thanatos_count_apart_frames.c

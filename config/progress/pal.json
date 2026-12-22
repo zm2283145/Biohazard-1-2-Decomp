@@ -1,7 +1,7 @@
 {
-  "inputs": "fbe3d2b1a524f042a2c41e0308037e2ffb1015c4ff3313ad3292b28278e311c3",
+  "inputs": "e6e0822ccbc67f67d251cb4c93ceed854d6a9320abcf8c5c9bc3618627eb8ee5",
   "tools": {
-    "us_gameplay.py": "40dc89cd3bf4820b4ba81a1225163531d02374269fbc26e8f27b3c6cf41436e4",
+    "us_gameplay.py": "1d98b4a17960ed196f714f430be7620f6d1be5b18a56f4cd098a705522739272",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "998f7dbb446875fd5a75540a375ba4b962cc06deae0480ce364295ca05440e53",
-    "objects": "1bc6e9bf29021f4f10aa7c53a99cd2854d6969b7e548c87291a2c641fb7ec41f",
-    "report": "30acf8e8f118762a5d3d61dfd440022587fb9f328c7ac8cc181dfef97571abc9",
+    "audit": "2d318d6705b6ab8d6383849860e093315a6ad87283f57d4cbd95740e209ee79a",
+    "objects": "0ef1c90489360c85c1ac824f5bae2c229036b9ffd7ba99d8109e50778986a72c",
+    "report": "815eb460f4ddd59df0a01e9c9902a278ca77936422d0e2b15e2234eab208a94e",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -479,9 +479,29 @@
         "size": 24
       },
       {
+        "name": "dispatch_6c20b0_eight_command_states_and_common_post_steps_candidate",
+        "address": 7302064,
+        "size": 32
+      },
+      {
         "name": "Npc_StepRoom2Route",
         "address": 7302096,
         "size": 24
+      },
+      {
+        "name": "dispatch_6c2bb0_eight_command_states_and_common_post_steps_candidate",
+        "address": 7302128,
+        "size": 32
+      },
+      {
+        "name": "dispatch_6c45d0_eight_command_states_and_common_post_steps_candidate",
+        "address": 7302160,
+        "size": 32
+      },
+      {
+        "name": "dispatch_6c52a0_eight_command_states_and_common_post_steps_candidate",
+        "address": 7302208,
+        "size": 32
       },
       {
         "name": "GiantBee_ChangeSurfaceStep",
@@ -544,9 +564,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "3d21d98c0ea911b0481497285dfa7dc60bf9f7bbb44dc523da63d75d89f670fe",
-    "objects": "6a647fd02ae934175ce36f590090221069731daab6470167eda0d813926596db",
-    "report": "41284943d34822e871dc502dc355e25b8c163d92191478dda939d8f86aba3857",
+    "audit": "b69204b33b9cfe827d0b0bee46bd88b9577e109710889aacf4aee2082bb0c644",
+    "objects": "784e1137fdc91b2b429c5a2c6a93d59b68868f1e3bb6d693852a352f143d7374",
+    "report": "420c65304a311cadf2d47233e8a0947968ec9d3c49c7d37c18d518d837060267",
     "tables": [
       {
         "name": "func_007100D0",
@@ -811,6 +831,11 @@
       {
         "name": "play_visual36_descriptors125_126",
         "address": 8140144,
+        "size": 24
+      },
+      {
+        "name": "func_0060D7E0",
+        "address": 8140176,
         "size": 24
       },
       {

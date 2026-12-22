@@ -181,10 +181,10 @@ Code whose place nobody has worked out yet.
 |---|---|---|---|---|
 | `Npc_WayStand` | `game` 0058C380 | 78 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1251) | Way 0 (standing about): after two frames, a character not busy with something (actions 3-5, 7) goes back to standing |
 | `select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class` | `game` 005A6840 | 89 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_13.c#L1082) | Its name says: select admitted response motion avoiding previous candidate from direction and impact class |
-| `Job_SpawnEffectOnRoomPlayers` | `game` 005883E0 | 100 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L1436) | Its name says: Job SpawnEffectOnRoomPlayers |
+| `Job_SpawnEffectOnRoomPlayers` | `game` 005883E0 | 100 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L1440) | Its name says: Job SpawnEffectOnRoomPlayers |
 | `CodeEntry_EditDigitsAndRedrawLine` | `game` 005729D0 | 104 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_f1.c#L1289) | The same as CodeEntry\_EditDigitsWithRedraw, redrawing with CodeEntry\_RedrawLine |
 | `CodeEntry_EditDigitsAndWriteGlyphs` | `game` 006C98C0 | 104 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_f1.c#L1315) | The same as CodeEntry\_EditDigitsWithRedraw, redrawing with CodeEntry\_WriteGlyphs |
-| `CodeInput_EditDigits` | `game` 00586C80 | 109 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L1391) | Lets the player edit a four-digit code: up and down change the digit under the cursor (0 up to a limit, wrapping), left and right move the cursor, confirm moves on and cancel goes back to a step; ... |
+| `CodeInput_EditDigits` | `game` 00586C80 | 109 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L1395) | Lets the player edit a four-digit code: up and down change the digit under the cursor (0 up to a limit, wrapping), left and right move the cursor, confirm moves on and cancel goes back to a step; ... |
 | `tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candidate` | `game` 005873F0 | 113 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_13.c#L507) | Its name says: tick message audio75 and flag60 set clear with twenty count followup |
 | `update_actor_record_position_from_resolved_interaction_descriptor_candidate` | `game` 00576820 | 115 | [not_sorted_yet_f1.c](../../src/game/not_sorted_yet/not_sorted_yet_f1.c) | Its name says: update actor record position from resolved interaction descriptor |
 | `spawn_matrix_index_effect54_52_and_ten_randomized_53_parts_candidate` | `game` 005AF390 | 129 | [not_sorted_yet_14.c](../../src/game/not_sorted_yet/not_sorted_yet_14.c) | Its name says: spawn matrix index effect54 52 and ten randomized 53 parts |
@@ -293,7 +293,7 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `is_motion_resource_node_layout_compatible_candidate` | `game` 005A1550 | 74 | [draft](../../src/game/player/player_25_f1.c#L229) | Its name says: is motion resource node layout compatible |
 | `lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate` | `game` 0055CEF0 | 87 | [draft](../../src/game/player/player_29_f1.c#L34) | Returns the first nonzero entry of an actor's motion variant list, or the entry read last |
 | `interpolate_position_smooth` | `game` 00634420 | 87 | [draft](../../src/game/player/player_25_f1.c#L374) | Moves a point from one position toward another along a smooth curve: elapsed over total time picks the fraction along the line between them |
-| `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window` | `game` 00558A60 | 94 | [draft](../../src/game/player/player_2.c#L490) | Its name says: choose phase three or four from scripted probability or frame120 to130 input window |
+| `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window` | `game` 00558A60 | 94 | [draft](../../src/game/player/player_2.c#L493) | Its name says: choose phase three or four from scripted probability or frame120 to130 input window |
 | `initialize_custom_actor` | `game` 00637D30 | 104 | [draft](../../src/game/player/player_25_f1.c#L425) | Gives an NPC with a custom id its health, modifiers, size and speeds from the record of its id: the health is drawn at random from the record's band |
 | `recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate` | `game` 0068BFA0 | 109 | [player_f1.c](../../src/game/player/player_f1.c) | Its name says: recompute near fixed position motion e state and stage second point |
 | `apply_route_edge_auxiliary_value_and_serialize_type30_candidate` | `game` 0064F1D0 | 110 | [player_4.c](../../src/game/player/player_4.c) | Its name says: apply route edge auxiliary value and serialize type30 |
@@ -568,9 +568,9 @@ The Collection menu, its list screens and unlock flags.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `build_purchased_movie_groups` | `demo` 00555390 | 193 | [draft](../../src/menus/collection/collection_f1.c#L5372) | Its name says: build purchased movie groups |
-| `step_brightness_screen` | `demo` 0054A100 | 322 | [draft](../../src/menus/collection/collection_f1.c#L1860) | The brightness screen: left and right (4, 8) set the brightness (two a step below 0x80 and from it, one above), shown as it goes; Circle (0x10) keeps it, 0x4000 resets it to 0x80 |
-| `draw_collection_sixteen_entry_grid_with_lock_and_price_state` | `demo` 00555B30 | 473 | [draft](../../src/menus/collection/collection_f1.c#L5666) | The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it is open), its number and its price, under the list's tabs, scroll bar and blinking ... |
+| `build_purchased_movie_groups` | `demo` 00555390 | 193 | [draft](../../src/menus/collection/collection_f1.c#L5373) | Its name says: build purchased movie groups |
+| `step_brightness_screen` | `demo` 0054A100 | 322 | [draft](../../src/menus/collection/collection_f1.c#L1861) | The brightness screen: left and right (4, 8) set the brightness (two a step below 0x80 and from it, one above), shown as it goes; Circle (0x10) keeps it, 0x4000 resets it to 0x80 |
+| `draw_collection_sixteen_entry_grid_with_lock_and_price_state` | `demo` 00555B30 | 473 | [draft](../../src/menus/collection/collection_f1.c#L5667) | The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it is open), its number and its price, under the list's tabs, scroll bar and blinking ... |
 
 ## Menus: inventory map and files
 
@@ -590,7 +590,7 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `gameplay_ui_update_dispatch` | `game` 006AC510 | 175 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L873) | Once a frame: the in-game menu (opened with its buttons when it is closed) |
 | `append_background_sprite` | `game` 006A9E20 | 176 | [draft](../../src/menus/inventory_map_and_files/files_and_map_15_f1.c#L274) | Appends one sprite of the files background to its draw packet: the alpha mode, the texture upload and the textured quad, scaled to the screen width |
 | `func_006BA610` | `game` 006BA610 | 176 | [files_and_map_3.c](../../src/menus/inventory_map_and_files/files_and_map_3.c) | Called by gameplay\_ui\_update\_dispatch. Calls hide\_virus\_meter, register\_menu\_draw, close\_status\_menu |
-| `append_item_icon_sprite` | `game` 006A8FA0 | 192 | [draft](../../src/menus/inventory_map_and_files/files_and_map_5.c#L148) | Appends the draw packet of an item icon: the upload of its texture, then one textured sprite scaled to the screen width and placed from the icon's own position |
+| `append_item_icon_sprite` | `game` 006A8FA0 | 192 | [draft](../../src/menus/inventory_map_and_files/files_and_map_5.c#L152) | Appends the draw packet of an item icon: the upload of its texture, then one textured sprite scaled to the screen width and placed from the icon's own position |
 | `initialize_map_texture_three_palettes` | `game` 006A69F0 | 219 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L461) | Sets the map module up from the opened map: its tables, its palettes (the second colour lit in the two other copies) and its two draw packets after them in p |
 | `append_map_tile_sprite_packet_from_cached_uv_and_draw_state_candidate` | `game` 006A9620 | 220 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Its name says: append map tile sprite packet from cached uv and draw state |
 | `place_inventory_cursor` | `game` 006AEA40 | 268 | [draft](../../src/menus/inventory_map_and_files/files_and_map_9_f1.c#L44) | Works out where the item menu's cursor sits on screen for list entry `entry` of player `player` and stores it, with the entry's double-width flag, in one of the menu's two cursor records (`second` ... |
@@ -616,13 +616,13 @@ The title screen, the menus before a game, the demos.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_00540040` | `demo` 00540040 | 2 | a new file | Nothing known yet |
-| `start_character_wheel_turn` | `demo` 00545350 | 119 | [draft](../../src/menus/title_screen/title.c#L3980) | Starts a turn of the character wheel (sub 0: to the right) |
+| `start_character_wheel_turn` | `demo` 00545350 | 119 | [draft](../../src/menus/title_screen/title.c#L3981) | Starts a turn of the character wheel (sub 0: to the right) |
 | `func_00552840` | `demo` 00552840 | 205 | [title.c](../../src/menus/title_screen/title.c) | Called by func\_00551F80. Calls set\_active\_font\_draw\_order, set\_font\_square\_size, set\_active\_font\_palette\_index |
-| `draw_partner_step` | `demo` 00546D40 | 340 | [draft](../../src/menus/title_screen/title.c#L4785) | Its name says: draw partner step |
-| `draw_difficulty_step` | `demo` 00547CF0 | 382 | [draft](../../src/menus/title_screen/title.c#L4871) | Draws the difficulty screen |
-| `draw_character_step` | `demo` 00546500 | 528 | [draft](../../src/menus/title_screen/title.c#L4047) | Draws the character screen (or the item list, sel 6) |
-| `run_partner_step` | `demo` 00547340 | 619 | [draft](../../src/menus/title_screen/title.c#L4249) | The select screen's partner step (state 10): chooses whether the player gets partners (gBootInfo[5] is 0 or 2), goes on to the difficulty step on confirm and back to the character step on cancel |
-| `run_select_state_machine` | `demo` 00543050 | 636 | [draft](../../src/menus/title_screen/title.c#L2013) | The select screen: first the save data question, then the screens of the select itself |
+| `draw_partner_step` | `demo` 00546D40 | 340 | [draft](../../src/menus/title_screen/title.c#L4786) | Its name says: draw partner step |
+| `draw_difficulty_step` | `demo` 00547CF0 | 382 | [draft](../../src/menus/title_screen/title.c#L4872) | Draws the difficulty screen |
+| `draw_character_step` | `demo` 00546500 | 528 | [draft](../../src/menus/title_screen/title.c#L4048) | Draws the character screen (or the item list, sel 6) |
+| `run_partner_step` | `demo` 00547340 | 619 | [draft](../../src/menus/title_screen/title.c#L4250) | The select screen's partner step (state 10): chooses whether the player gets partners (gBootInfo[5] is 0 or 2), goes on to the difficulty step on confirm and back to the character step on cancel |
+| `run_select_state_machine` | `demo` 00543050 | 636 | [draft](../../src/menus/title_screen/title.c#L2014) | The select screen: first the save data question, then the screens of the select itself |
 
 ## Online: connection
 
