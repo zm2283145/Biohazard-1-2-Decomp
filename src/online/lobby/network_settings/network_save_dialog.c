@@ -7,6 +7,9 @@
 int McActResult();
 extern s8 D_0068C66C[], D_0068C66D[];
 void func_001C0940(s32, s32);
+void McActStopSet();
+void McActCheckSet();
+void *memset(void *, int, int);
 s32 func_001C0C20(void);
 
 /* The network screens' work (net_common_w), as far as this file uses it. */
@@ -32,7 +35,7 @@ extern NetCommonWork net_common_w;
 
 /* Always 1.
    File 1 only. */
-s32 func_00591C00(void) {
+s32 func_00591C00(s32 port) {
     return 1;
 }
 
@@ -219,12 +222,956 @@ s32 save_and_check_net_settings_card(void) {
     }
     return r;
 }
+s16 load_network_card_icon_asset(s32 buf);
+void save_net_settings(s32 dst);
+void start_card_check(void);
+s32 step_card_check(void);
+void start_card_format(void);
+void clear_settings_load_buffer(void);
+void Ncm_spr_kill(u32);
+void Ncm_spr_kill2(s32 mask);
+void Ncm_menu_disp_req(u8 id);
+void Ncm_spr_D_MENU_set(s8, s8);
+s32 net_yesno_operation_move(void);
+extern u8 D_0068C619[];
+
+#define CS_STEP net_common_w.step2
+#define CS_WAIT net_common_w.unk4
+#define CS_RES net_common_w.unk6
+
+/* Shuts the yes or no menu: the frame, the cursor and the two choices (the last one closed with its fade when
+   the player did not press confirm). */
+#define CLOSE_YES_NO_CANCEL()                       \
+    Ncm_spr_kill(0x80000);                          \
+    Ncm_spr_kill(0x100000);                         \
+    if (is_confirm_pressed() != 0) {                \
+        Ncm_spr_kill(0x200000);                     \
+    } else {                                        \
+        Ncm_spr_kill2(0x200000);                    \
+    }
+
+/* Checks the memory card before the network settings are saved: a test save, then the card check; offers to
+   create the save, to format an unformatted card or to free space, and says when there is no card. Returns 1 when
+   the settings are saved, -1 when given up.
+   File 1 only. */
+s32 check_card_and_save_net_settings(void) {
+    s32 r = 0;
+    s32 e;
+
+    switch (CS_STEP) {
+    case 0:
+        CS_STEP = 2;
+        net_common_w.unk3 = 0;
+        Net_McWorkInit();
+        clear_settings_load_buffer();
+        net_common_w.unk7A = load_network_card_icon_asset(gOptionsWorkMemory[0] + 0x33F000);
+        CS_WAIT = 0x14;
+        net_common_w.unkA = 0;
+        start_card_save(gOptionsWorkMemory[0] + 0x31F000);
+        break;
+    case 1:
+        CS_STEP++;
+        break;
+    case 2:
+        Ncm_mssage_disp_req(8);
+        if (CS_WAIT != 0 && --CS_WAIT > 0) {
+            break;
+        }
+        e = run_card_job();
+        CS_RES = e;
+        switch (e) {
+        case -0xFB:
+        case 0:
+            CS_STEP++;
+            CS_WAIT = 0x14;
+            D_0068C619[0] = 1;
+            Ncm_spr_D_MENU_set(0, 2);
+            start_card_check();
+            break;
+        case -0xFD:
+            net_common_w.unk3 = 0;
+            CS_STEP = 4;
+            CS_WAIT = 0x14;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill(0x200000);
+            save_net_settings(gOptionsWorkMemory[0] + 0x31F000);
+            break;
+        case -0xFF:
+            CS_STEP = 0xA;
+            CS_WAIT = 0x14;
+            D_0068C619[0] = 1;
+            Ncm_spr_D_MENU_set(0, 2);
+            break;
+        case -0xFE:
+            CS_STEP = 0x28;
+            CS_WAIT = 0x14;
+            D_0068C619[0] = 1;
+            Ncm_spr_D_MENU_set(0, 2);
+            start_card_check();
+            break;
+        case -0xFC:
+            CS_STEP = 0x14;
+            D_0068C619[0] = 1;
+            CS_WAIT = 0x14;
+            Ncm_spr_D_MENU_set(0, 2);
+            start_card_check();
+            break;
+        case -0x100:
+            CS_STEP = 0x3C;
+            CS_WAIT = 0x14;
+            D_0068C619[0] = 1;
+            Ncm_spr_D_MENU_set(0, 2);
+            break;
+        }
+        break;
+    case 3:
+        if (step_card_check() == 0) {
+            CS_STEP = 0xA;
+            CS_WAIT = 0x14;
+            D_0068C619[0] = 1;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill2(0x200000);
+            Ncm_spr_D_MENU_set(0, 2);
+        } else {
+            if (CS_RES == 0) {
+                Ncm_mssage_disp_req(0x68);
+            } else {
+                Ncm_mssage_disp_req(0x65);
+            }
+            Ncm_menu_disp_req(4);
+            if (CS_WAIT != 0 && --CS_WAIT > 0) {
+                break;
+            }
+            switch (net_yesno_operation_move()) {
+            case 1:
+                net_common_w.unk3 = 0;
+                CS_WAIT = 0x14;
+                CS_STEP++;
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                save_net_settings(gOptionsWorkMemory[0] + 0x31F000);
+                break;
+            case -1:
+                CS_STEP = 0x32;
+                CS_WAIT = 0x14;
+                CLOSE_YES_NO_CANCEL();
+                break;
+            }
+        }
+        break;
+    case 4:
+        Ncm_mssage_disp_req(9);
+        if (CS_WAIT != 0 && --CS_WAIT > 0) {
+            break;
+        }
+        switch (run_card_job()) {
+        case 0:
+            net_common_w.unk3 = 0;
+            CS_WAIT = 0x3C;
+            CS_STEP++;
+            break;
+        case -0xFE:
+            net_common_w.unk3 = 0;
+            CS_STEP = 0x28;
+            CS_WAIT = 0x14;
+            D_0068C619[0] = 1;
+            Ncm_spr_D_MENU_set(0, 2);
+            break;
+        case -0xFF:
+        case -0x100:
+            net_common_w.unk3 = 0;
+            CS_STEP = 0x1E;
+            CS_WAIT = 0x14;
+            D_0068C619[0] = 1;
+            Ncm_spr_D_MENU_set(0, 2);
+            break;
+        }
+        break;
+    case 5:
+        Ncm_mssage_disp_req(0xA);
+        if (--CS_WAIT > 0) {
+            if (CS_WAIT < 0xB && is_confirm_pressed() != 0) {
+                CS_STEP++;
+                CS_WAIT = 0x3C;
+            }
+        } else {
+            CS_STEP++;
+            CS_WAIT = 0x3C;
+        }
+        break;
+    case 6:
+        Ncm_mssage_disp_req(7);
+        if (--CS_WAIT > 0) {
+            if (CS_WAIT < 0xB && is_confirm_pressed() != 0) {
+                CS_STEP++;
+            }
+        } else {
+            CS_STEP++;
+        }
+        break;
+    case 7:
+        r = 1;
+        break;
+    case 9:
+        if (CS_RES == 0) {
+            Ncm_mssage_disp_req(0x68);
+        } else {
+            Ncm_mssage_disp_req(0x65);
+        }
+        if (--CS_WAIT <= 0) {
+            CS_STEP = 0;
+        }
+        break;
+    case 0xA:
+        net_common_w.unk8 = -0xFF;
+        Ncm_mssage_disp_req(0x66);
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT != 0 && --CS_WAIT > 0) {
+            break;
+        }
+        switch (net_yesno_operation_move()) {
+        case 1:
+            CS_STEP++;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill(0x200000);
+            break;
+        case -1:
+            CS_STEP = 0xC;
+            CS_WAIT = 0x14;
+            CLOSE_YES_NO_CANCEL();
+            break;
+        }
+        break;
+    case 0xB:
+        r = -1;
+        break;
+    case 0xC:
+        Ncm_mssage_disp_req(0x66);
+        if (--CS_WAIT <= 0) {
+            CS_STEP = 0;
+        }
+        break;
+    case 0x14:
+        if (step_card_check() == 0) {
+            CS_STEP = 0xA;
+            CS_WAIT = 0x14;
+            D_0068C619[0] = 1;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill2(0x200000);
+            Ncm_spr_D_MENU_set(0, 2);
+        } else {
+            net_common_w.unk8 = -0xFC;
+            Ncm_mssage_disp_req(0x67);
+            Ncm_menu_disp_req(4);
+            if (CS_WAIT != 0 && --CS_WAIT > 0) {
+                break;
+            }
+            switch (net_yesno_operation_move()) {
+            case 1:
+                CS_STEP++;
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                break;
+            case -1:
+                CS_STEP = 0x16;
+                CS_WAIT = 0x14;
+                CLOSE_YES_NO_CANCEL();
+                break;
+            }
+        }
+        break;
+    case 0x15:
+        r = -1;
+        break;
+    case 0x16:
+        Ncm_mssage_disp_req(0x67);
+        if (--CS_WAIT <= 0) {
+            CS_STEP = 0;
+        }
+        break;
+    case 0x1E:
+        if (CS_RES == 0) {
+            Ncm_mssage_disp_req(0x8D);
+        } else {
+            Ncm_mssage_disp_req(0x69);
+        }
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT != 0 && --CS_WAIT > 0) {
+            break;
+        }
+        switch (net_yesno_operation_move()) {
+        case 1:
+            CS_STEP++;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill(0x200000);
+            break;
+        case -1:
+            CS_STEP = 0x20;
+            CS_WAIT = 0x14;
+            CLOSE_YES_NO_CANCEL();
+            break;
+        }
+        break;
+    case 0x1F:
+        r = -1;
+        break;
+    case 0x20:
+        if (CS_RES == 0) {
+            Ncm_mssage_disp_req(0x8D);
+        } else {
+            Ncm_mssage_disp_req(0x69);
+        }
+        if (--CS_WAIT <= 0) {
+            CS_STEP = 0;
+        }
+        break;
+    case 0x28:
+        if (step_card_check() == 0) {
+            CS_STEP = 0xA;
+            CS_WAIT = 0x14;
+            D_0068C619[0] = 1;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill2(0x200000);
+            Ncm_spr_D_MENU_set(0, 2);
+        } else {
+            net_common_w.unk8 = -0xFE;
+            Ncm_mssage_disp_req(0x6A);
+            Ncm_menu_disp_req(4);
+            if (CS_WAIT != 0 && --CS_WAIT > 0) {
+                break;
+            }
+            switch (net_yesno_operation_move()) {
+            case 1:
+                CS_STEP++;
+                CS_WAIT = 0x14;
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                start_card_format();
+                break;
+            case -1:
+                CS_STEP = 0x31;
+                CS_WAIT = 0x14;
+                CLOSE_YES_NO_CANCEL();
+                break;
+            }
+        }
+        break;
+    case 0x29:
+        Ncm_mssage_disp_req(0x6B);
+        if (CS_WAIT != 0) {
+            CS_WAIT--;
+            break;
+        }
+        switch (run_card_job()) {
+        case 0:
+            CS_STEP = 4;
+            CS_WAIT = 1;
+            net_common_w.unk79 = net_common_w.unkD;
+            save_net_settings(gOptionsWorkMemory[0] + 0x31F000);
+            break;
+        case -0x100:
+            CS_STEP = 0x2D;
+            CS_WAIT = 0x3C;
+            break;
+        }
+        break;
+    case 0x2A:
+        Ncm_mssage_disp_req(0x88);
+        if (CS_WAIT != 0 && --CS_WAIT > 0) {
+            break;
+        }
+        if (is_confirm_pressed() != 0) {
+            CS_STEP = 0;
+        }
+        break;
+    case 0x2D:
+        if (CS_WAIT != 0 && --CS_WAIT > 0) {
+            break;
+        }
+        CS_STEP++;
+        CS_WAIT = 0x14;
+        Ncm_spr_D_MENU_set(0, 2);
+        break;
+    case 0x2E:
+        Ncm_mssage_disp_req(0x8C);
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT != 0 && --CS_WAIT > 0) {
+            break;
+        }
+        switch (net_yesno_operation_move()) {
+        case 1:
+            CS_STEP++;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill(0x200000);
+            break;
+        case -1:
+            CS_STEP = 0;
+            CLOSE_YES_NO_CANCEL();
+            break;
+        }
+        break;
+    case 0x2F:
+        r = -1;
+        break;
+    case 0x31:
+        Ncm_mssage_disp_req(0x6A);
+        if (--CS_WAIT <= 0) {
+            CS_STEP = 0x33;
+            CS_WAIT = 0x14;
+            D_0068C619[0] = 1;
+            Ncm_spr_D_MENU_set(0, 2);
+        }
+        break;
+    case 0x32:
+        if (--CS_WAIT <= 0) {
+            CS_STEP++;
+            CS_WAIT = 0x14;
+            D_0068C619[0] = 1;
+            Ncm_spr_D_MENU_set(0, 2);
+        }
+        break;
+    case 0x33:
+        Ncm_mssage_disp_req(0x78);
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT != 0 && --CS_WAIT > 0) {
+            break;
+        }
+        switch (net_yesno_operation_move()) {
+        case 1:
+            CS_STEP++;
+            CS_WAIT = 0x14;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill(0x200000);
+            break;
+        case -1:
+            CS_STEP = 0;
+            CLOSE_YES_NO_CANCEL();
+            break;
+        }
+        break;
+    case 0x34:
+        if (--CS_WAIT > 0) {
+            break;
+        }
+        CS_STEP++;
+    case 0x35:
+        r = -1;
+        break;
+    case 0x3C:
+        Ncm_mssage_disp_req(0x75);
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT != 0 && --CS_WAIT > 0) {
+            break;
+        }
+        switch (net_yesno_operation_move()) {
+        case 1:
+            CS_STEP++;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill(0x200000);
+            break;
+        case -1:
+            CS_STEP = 0x3E;
+            CS_WAIT = 0x14;
+            CLOSE_YES_NO_CANCEL();
+            break;
+        }
+        break;
+    case 0x3D:
+        r = -1;
+        break;
+    case 0x3E:
+        Ncm_mssage_disp_req(0x75);
+        if (--CS_WAIT <= 0) {
+            CS_STEP = 0;
+        }
+        break;
+    case 0x46:
+        if (--CS_WAIT <= 0) {
+            CS_STEP++;
+            CS_WAIT = 0x14;
+            D_0068C619[0] = 1;
+            Ncm_spr_D_MENU_set(0, 2);
+        }
+        break;
+    case 0x47:
+        if (CS_RES == 0) {
+            Ncm_mssage_disp_req(0x8E);
+        } else {
+            Ncm_mssage_disp_req(0x87);
+        }
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT != 0 && --CS_WAIT > 0) {
+            break;
+        }
+        switch (net_yesno_operation_move()) {
+        case 1:
+            CS_STEP++;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill(0x200000);
+            break;
+        case -1:
+            CS_STEP = 0x49;
+            CS_WAIT = 0x14;
+            CLOSE_YES_NO_CANCEL();
+            break;
+        }
+        break;
+    case 0x48:
+        r = -1;
+        break;
+    case 0x49:
+        if (CS_RES == 0) {
+            Ncm_mssage_disp_req(0x8E);
+        } else {
+            Ncm_mssage_disp_req(0x87);
+        }
+        if (--CS_WAIT <= 0) {
+            CS_STEP = 0;
+        }
+        break;
+    }
+    return r;
+}
 /* Always 1: the card in `port` is taken to be ready.
    Both games. */
 s32 func_00593730(s32 port) {
     return 1;
 }
 
+void McActInit(s32 layout);
+void McActMain(void);
+void McActSaveSet(s32 port, s32 buf);
+s16 measure_save_size(s32 buf);
+s32 read_pad_presses(void);
+void play_cursor_sound(void);
+s32 is_cancel_pressed(void);
+
+/* The yes or no menu's cancel: back to `to` after 20 frames with the cursor on the first choice. */
+#define YES_NO_BACK_TO(to)                          \
+    net_common_w.unk3 = 0;                          \
+    CS_STEP = (to);                                 \
+    CS_WAIT = 0x14;                                 \
+    net_common_w.unkA = 0;                          \
+    CLOSE_YES_NO_CANCEL()
+
+/* The yes or no menu's yes: on to the next step after 20 frames, with the menu shut. */
+#define YES_NO_NEXT()                               \
+    net_common_w.unk3 = 0;                          \
+    CS_WAIT = 0x14;                                 \
+    CS_STEP++;                                      \
+    Ncm_spr_kill(0x80000);                          \
+    Ncm_spr_kill(0x100000);                         \
+    Ncm_spr_kill(0x200000)
+
+/* Waits out the message, then opens the yes or no menu for the next step. */
+#define WAIT_THEN_YES_NO()                          \
+    if (--CS_WAIT <= 0) {                           \
+        D_0068C619[0] = 0;                          \
+        CS_STEP++;                                  \
+        CS_WAIT = 0x14;                             \
+        Ncm_spr_D_MENU_set(0, 2);                   \
+    }
+
+/* The network settings save menu: picks the save slot, then saves the settings to the card through the main
+   program's card job, asking whether to format an unformatted card, to overwrite and to try again after each
+   card error. Returns 1 when saved, -1 when given up.
+   File 1 only. */
+s32 run_net_settings_save_menu(void) {
+    s32 r = 0;
+    s32 pad;
+
+    switch (CS_STEP) {
+    case 0:
+        net_common_w.unk3 = 0;
+        CS_STEP++;
+        Net_McWorkInit();
+        McActInit(0);
+        memset((void *)(gOptionsWorkMemory[0] + 0x31F000), 0, 0x16800);
+        break;
+    case 1:
+        if (func_00593730(1) != 0) {
+            net_common_w.unk3 = 0;
+            CS_WAIT = 0x14;
+            net_common_w.unkA = 0;
+            CS_STEP++;
+            Ncm_spr_D_MENU_set(0xB, 1);
+        }
+        break;
+    case 2:
+        Ncm_mssage_disp_req(0x6D);
+        Ncm_menu_disp_req(0xB);
+        if (CS_WAIT == 0) {
+            pad = read_pad_presses();
+            if (pad & 1) {
+                if (net_common_w.unkA != 0) {
+                    play_cursor_sound();
+                    net_common_w.unkA = 0;
+                }
+            } else if (pad & 2) {
+                if (net_common_w.unkA != 1) {
+                    play_cursor_sound();
+                    net_common_w.unkA = 1;
+                }
+            }
+            if (is_confirm_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                CS_STEP++;
+                CS_WAIT = 0x14;
+                net_common_w.unk7A = measure_save_size(gOptionsWorkMemory[0] + 0x33F000);
+                net_common_w.unk79 = net_common_w.unkA;
+                save_net_settings(gOptionsWorkMemory[0] + 0x31F000);
+            } else if (is_cancel_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill2(0x200000);
+                CS_STEP = 0x64;
+                CS_WAIT = 0x14;
+            }
+        } else {
+            CS_WAIT--;
+        }
+        break;
+    case 3:
+        Ncm_mssage_disp_req(8);
+        if (CS_WAIT == 0) {
+            CS_RES = run_card_job();
+            switch (CS_RES) {
+            case 0:
+                CS_STEP++;
+                CS_WAIT = 0x3C;
+                func_00591C00(0);
+                func_00591C10();
+                McActSaveSet((s8)net_common_w.unk79, gOptionsWorkMemory[0] + 0x31F000);
+                break;
+            case -0xFF:
+                CS_STEP = 0x6E;
+                break;
+            case -0xFE:
+                CS_STEP = 0x78;
+                break;
+            case -0xFD:
+                CS_STEP = 0x82;
+                break;
+            case -0xFC:
+                CS_STEP = 0x8C;
+                break;
+            case -0x100:
+                CS_STEP = 0x96;
+                break;
+            }
+        } else {
+            CS_WAIT--;
+        }
+        break;
+    case 4:
+        Ncm_mssage_disp_req(0x5A);
+        if (CS_WAIT == 0) {
+            McActMain();
+            CS_RES = McActResult();
+            switch (CS_RES) {
+            case 0:
+                CS_STEP++;
+                CS_WAIT = 0x3C;
+                break;
+            case -0xFF:
+                CS_STEP = 0x6E;
+                break;
+            case -0xFE:
+                CS_STEP = 0x78;
+                break;
+            case -0x100:
+                CS_STEP = 0xA0;
+                break;
+            }
+        } else {
+            CS_WAIT--;
+        }
+        break;
+    case 5:
+        Ncm_mssage_disp_req(0x5B);
+        if (CS_WAIT == 0) {
+            CS_STEP++;
+        } else if (--CS_WAIT < 0xA && is_confirm_pressed() != 0) {
+            CS_STEP++;
+        }
+        break;
+    case 6:
+        r = 1;
+        break;
+    case 0x64:
+        WAIT_THEN_YES_NO();
+        break;
+    case 0x65:
+        Ncm_mssage_disp_req(0x6E);
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT == 0) {
+            switch (net_yesno_operation_move()) {
+            case 1:
+                YES_NO_NEXT();
+                break;
+            case -1:
+                YES_NO_BACK_TO(0x67);
+                break;
+            }
+        } else {
+            CS_WAIT--;
+        }
+        break;
+    case 0x66:
+        r = -1;
+        break;
+    case 0x67:
+        if (--CS_WAIT <= 0) {
+            net_common_w.unk3 = 0;
+            CS_STEP = 2;
+            CS_WAIT = 0x14;
+            net_common_w.unkA = 0;
+            Ncm_spr_D_MENU_set(0xB, 1);
+        }
+        break;
+    case 0x6E:
+        WAIT_THEN_YES_NO();
+        break;
+    case 0x6F:
+        Ncm_mssage_disp_req(0x6F);
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT == 0) {
+            switch (net_yesno_operation_move()) {
+            case 1:
+                YES_NO_NEXT();
+                break;
+            case -1:
+                YES_NO_BACK_TO(0x67);
+                break;
+            }
+        } else {
+            CS_WAIT--;
+        }
+        break;
+    case 0x70:
+        r = -1;
+        break;
+    case 0x78:
+        WAIT_THEN_YES_NO();
+        break;
+    case 0x79:
+        Ncm_mssage_disp_req(0x6A);
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT == 0) {
+            switch (net_yesno_operation_move()) {
+            case 1:
+                YES_NO_NEXT();
+                start_card_format();
+                break;
+            case -1:
+                YES_NO_BACK_TO(0x64);
+                break;
+            }
+        } else {
+            CS_WAIT--;
+        }
+        break;
+    case 0x7A:
+        Ncm_mssage_disp_req(0x6B);
+        if (CS_WAIT == 0) {
+            CS_RES = run_card_job();
+            switch (CS_RES) {
+            case 0:
+                net_common_w.unk3 = 0;
+                CS_STEP = 0x67;
+                CS_WAIT = 0x3C;
+                net_common_w.unkA = 0;
+                break;
+            case -0x100:
+                D_0068C619[0] = 0;
+                CS_WAIT = 0x14;
+                CS_STEP++;
+                Ncm_spr_D_MENU_set(0, 2);
+                break;
+            }
+        } else {
+            CS_WAIT--;
+        }
+        break;
+    case 0x7B:
+        Ncm_mssage_disp_req(0x70);
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT == 0) {
+            switch (net_yesno_operation_move()) {
+            case 1:
+                YES_NO_NEXT();
+                start_card_format();
+                break;
+            case -1:
+                YES_NO_BACK_TO(0x67);
+                break;
+            }
+        } else {
+            CS_WAIT--;
+        }
+        break;
+    case 0x7C:
+        r = -1;
+        break;
+    case 0x82:
+        if (--CS_WAIT <= 0) {
+            D_0068C619[0] = 0;
+            CS_STEP++;
+            CS_WAIT = 0x14;
+            Ncm_spr_D_MENU_set(0, 2);
+            McActCheckSet();
+        }
+        break;
+    case 0x83:
+        Ncm_mssage_disp_req(0x71);
+        Ncm_menu_disp_req(4);
+        if (step_card_check() == 0) {
+            D_0068C619[0] = 0;
+            CS_STEP = 0xAA;
+            CS_WAIT = 0x14;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill2(0x200000);
+        } else if (CS_WAIT == 0) {
+            switch (net_yesno_operation_move()) {
+            case 1:
+                net_common_w.unk3 = 0;
+                CS_STEP = 4;
+                CS_WAIT = 0x14;
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                McActStopSet();
+                func_00591C20();
+                McActSaveSet((s8)net_common_w.unk79, gOptionsWorkMemory[0] + 0x31F000);
+                break;
+            case -1:
+                YES_NO_BACK_TO(0x64);
+                break;
+            }
+        } else {
+            CS_WAIT--;
+        }
+        break;
+    case 0x8C:
+        WAIT_THEN_YES_NO();
+        break;
+    case 0x8D:
+        Ncm_mssage_disp_req(0x72);
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT == 0) {
+            switch (net_yesno_operation_move()) {
+            case 1:
+                YES_NO_NEXT();
+                func_00591C20();
+                McActSaveSet((s8)net_common_w.unk79, gOptionsWorkMemory[0] + 0x31F000);
+                break;
+            case -1:
+                YES_NO_BACK_TO(0x67);
+                break;
+            }
+        } else {
+            CS_WAIT--;
+        }
+        break;
+    case 0x8E:
+        r = -1;
+        break;
+    case 0x96:
+        WAIT_THEN_YES_NO();
+        break;
+    case 0x97:
+        Ncm_mssage_disp_req(0x76);
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT == 0) {
+            switch (net_yesno_operation_move()) {
+            case 1:
+                YES_NO_NEXT();
+                func_00591C20();
+                McActSaveSet((s8)net_common_w.unk79, gOptionsWorkMemory[0] + 0x31F000);
+                break;
+            case -1:
+                YES_NO_BACK_TO(0x67);
+                break;
+            }
+        } else {
+            CS_WAIT--;
+        }
+        break;
+    case 0x98:
+        r = -1;
+        break;
+    case 0xA0:
+        WAIT_THEN_YES_NO();
+        break;
+    case 0xA1:
+        Ncm_mssage_disp_req(0x73);
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT == 0) {
+            switch (net_yesno_operation_move()) {
+            case 1:
+                YES_NO_NEXT();
+                func_00591C20();
+                McActSaveSet((s8)net_common_w.unk79, gOptionsWorkMemory[0] + 0x31F000);
+                break;
+            case -1:
+                YES_NO_BACK_TO(0x67);
+                break;
+            }
+        } else {
+            CS_WAIT--;
+        }
+        break;
+    case 0xA2:
+        r = -1;
+        break;
+    case 0xAA:
+        if (--CS_WAIT <= 0) {
+            CS_STEP++;
+            CS_WAIT = 0x14;
+            Ncm_spr_D_MENU_set(0, 2);
+            McActStopSet();
+        }
+        break;
+    case 0xAB:
+        Ncm_mssage_disp_req(0x8A);
+        Ncm_menu_disp_req(4);
+        if (CS_WAIT != 0 && --CS_WAIT > 0) {
+            break;
+        }
+        switch (net_yesno_operation_move()) {
+        case 1:
+            CS_STEP++;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill(0x200000);
+            break;
+        case -1:
+            YES_NO_BACK_TO(0x67);
+            break;
+        }
+        break;
+    case 0xAC:
+        r = -1;
+        break;
+    }
+    return r;
+}
 /* Runs the main program's memory card check and save screens for the network: 0 while they run, 1 when they ended
    well, -1 when the card reported an error.
    File 1 only. */

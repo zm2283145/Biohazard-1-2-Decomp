@@ -400,6 +400,417 @@ s32 run_dnas_reconnect_yes_no(void) {
     }
     return r;
 }
+
+extern s8 LoadedDeviceType;      /* the network device the driver was loaded for: 1 modem, 2 Ethernet */
+extern char *D_0023B618;
+extern char D_0068C5A0[];
+extern char D_0068C654[];        /* net_common_w + 0x64: the 21-byte name being edited */
+extern char D_005F4B80[];
+s32 net_yesno_operation_move(void);
+s32 run_net_settings_save_menu(void);
+s32 func_0058E1E0(void);
+void func_0058E1F0(void);
+void func_0058E200(s32 x, s32 y, char *text, s32 len, s32 kind);
+s32 func_005A8E20(char *text);
+void open_first_window(void);
+void set_unused_net_part(void);
+int sprintf(char *, const char *, ...);
+int strlen(const char *);
+
+/* The four-way network settings menu: the device's connection settings (each entry needs its device to be the one
+   loaded), the third only once the network has been up, and the fourth the name, with a keyboard to edit it, a check
+   that it can be sent, and the save menu. Returns the entry picked plus 1 when the screen closes, -1 for cancel.
+   File 1 only. */
+s32 run_net_settings_menu(void) {
+    s8 *cfg = (s8 *)CNFile;
+    s32 r = 0;
+    s32 pad;
+    s32 c;
+
+    switch (net_common_w.step) {
+    case 0:
+        if (close_net_screens_when_ready() != 0) {
+            net_common_w.step++;
+            Net_setBGcolor(0);
+            Net_fade_kill();
+            gNetCommonFlags[0] = 0;
+        }
+        break;
+    case 1:
+        if (net_ready_flag_get() != 0) {
+            D_0068C600[0] = 0;
+            net_common_w.wait = 0xA;
+            net_common_w.cursor = 0;
+            net_common_w.step++;
+            Ncm_spr_BG_set();
+            Ncm_spr_TITLE_set();
+            Ncm_spr_MESS_SET();
+            Ncm_spr_MENU_SET(1, 0);
+            set_unused_net_part();
+            if (D_0068C601[0] != 0) {
+                Net_fade_execute(0, 0xA, 0);
+            }
+            empty_network_screen_step();
+        }
+        break;
+    case 2:
+        Ncm_mssage_disp_req(0x35);
+        Ncm_menu_disp_req(0);
+        queue_net_item_kind2(6);
+        if (net_common_w.wait == 0) {
+            pad = read_pad_presses();
+            if (pad & 2) {
+                play_cursor_sound();
+                net_common_w.cursor++;
+                net_common_w.cursor %= 4;
+                if (net_common_w.cursor == 2 && cfg[NETWORK_UP_ONCE] == 0) {
+                    net_common_w.cursor++;
+                    net_common_w.cursor %= 4;
+                }
+            } else if (pad & 1) {
+                play_cursor_sound();
+                net_common_w.cursor += 3;
+                net_common_w.cursor %= 4;
+                if (net_common_w.cursor == 2 && cfg[NETWORK_UP_ONCE] == 0) {
+                    net_common_w.cursor += 3;
+                    net_common_w.cursor %= 4;
+                }
+            }
+            Ncm_mssage_disp_req(net_common_w.cursor + 0x29);
+            if (is_confirm_pressed() != 0) {
+                D_0023BD3C = 0;
+                Ncm_spr_kill(0x200);
+                switch (net_common_w.cursor) {
+                case 0:
+                    if (LoadedDeviceType == 2) {
+                        net_common_w.unk2[0] = 0;
+                        net_common_w.step = 0xA;
+                        Ncm_spr_set_diarog_s();
+                        NET_CHOICE = 0;
+                        net_common_w.fade = 0x5A;
+                        net_common_w.wait = 0x1E;
+                        break;
+                    }
+                    goto wrong_device;
+                case 1:
+                    if (LoadedDeviceType == 1) {
+                        net_common_w.unk2[0] = 0;
+                        net_common_w.step = 0xA;
+                        Ncm_spr_set_diarog_s();
+                        net_common_w.fade = 0x5A;
+                        net_common_w.wait = 0x1E;
+                        NET_CHOICE = 1;
+                        break;
+                    }
+                wrong_device:
+                    net_common_w.unk2[0] = 0;
+                    net_common_w.step++;
+                    Ncm_spr_set_diarog_s();
+                    net_common_w.fade = 0x5A;
+                    net_common_w.wait = 0x1E;
+                    break;
+                case 2:
+                    if (cfg[NETWORK_UP_ONCE] == 1) {
+                        if (LoadedDeviceType == 2) {
+                            net_common_w.unk2[0] = 0;
+                            net_common_w.step = 0xA;
+                            Ncm_spr_set_diarog_s();
+                            NET_CHOICE = 0;
+                            net_common_w.fade = 0x5A;
+                            net_common_w.wait = 0x1E;
+                            break;
+                        }
+                    } else {
+                        if (LoadedDeviceType == 1) {
+                            net_common_w.unk2[0] = 0;
+                            net_common_w.step = 0xA;
+                            Ncm_spr_set_diarog_s();
+                            net_common_w.fade = 0x5A;
+                            net_common_w.wait = 0x1E;
+                            NET_CHOICE = 1;
+                            break;
+                        }
+                    }
+                    net_common_w.unk2[0] = 0;
+                    net_common_w.step++;
+                    Ncm_spr_set_diarog_s();
+                    net_common_w.fade = 0x5A;
+                    net_common_w.wait = 0x1E;
+                    break;
+                case 3:
+                    net_common_w.step = 0x14;
+                    net_common_w.wait = 0xA;
+                    memset(D_0068C654, 0, 0x15);
+                    memcpy(D_0068C654, D_0023B618 + 0x88, 0x80);
+                    break;
+                }
+            } else if (is_cancel_pressed() != 0) {
+                net_common_w.step = 0x1E;
+                Net_fade_execute(0, 0x14, 1);
+            }
+        } else {
+            net_common_w.wait--;
+        }
+        break;
+    case 3:
+        Ncm_mssage_disp_req(0x35);
+        if (--net_common_w.fade == 0) {
+            net_common_w.step++;
+            Ncm_spr_kill(0x400);
+            Ncm_spr_kill(0x80);
+            Ncm_spr_kill(0x100);
+            break;
+        }
+        switch (net_common_w.cursor) {
+        case 0:
+            Ncm_mssage_disp_req(0x11);
+            break;
+        case 1:
+            Ncm_mssage_disp_req(0x1C);
+            break;
+        case 2:
+            if (cfg[NETWORK_UP_ONCE] == 1) {
+                Ncm_mssage_disp_req(0x11);
+            } else {
+                Ncm_mssage_disp_req(0x1C);
+            }
+            break;
+        }
+        if (net_common_w.wait == 0) {
+            if (is_confirm_pressed() != 0) {
+                net_common_w.step++;
+                Ncm_spr_kill(0x400);
+                Ncm_spr_kill(0x80);
+                Ncm_spr_kill(0x100);
+            } else {
+                Ncm_menu_disp_req(0);
+            }
+        } else {
+            net_common_w.wait--;
+            Ncm_menu_disp_req(0);
+        }
+        break;
+    case 4:
+        if (Net_fade_check() != 0) {
+            break;
+        }
+        net_common_w.step++;
+        Ncm_spr_kill(0x20);
+    case 5:
+        r = net_common_w.cursor + 1;
+        break;
+    case 0xA:
+        Ncm_mssage_disp_req(0x35);
+        if (NET_CHOICE == 0) {
+            Ncm_mssage_disp_req(0x12);
+        } else {
+            Ncm_mssage_disp_req(0x1D);
+        }
+        if (net_common_w.wait == 0) {
+            if (is_confirm_pressed() != 0) {
+                net_common_w.step = 2;
+                Ncm_spr_kill(0x400);
+                open_first_window();
+            } else {
+                Ncm_menu_disp_req(0);
+            }
+        } else {
+            net_common_w.wait--;
+            Ncm_menu_disp_req(0);
+        }
+        break;
+    case 0x14:
+        Ncm_mssage_disp_req(0x35);
+        Ncm_menu_disp_req(0);
+        queue_net_item_kind2(6);
+        if (net_common_w.wait == 0) {
+            c = func_0058E1E0();
+            if (c != 0) {
+                if (c != -1) {
+                    net_common_w.step++;
+                    net_common_w.wait = 0xA;
+                    NET_CHOICE = 1;
+                    memset(D_0068C5A0, 0, 0x28);
+                    sprintf(D_0068C5A0, D_005F4B80, 0);
+                    func_005A8E20(D_0068C5A0);
+                    memset(D_0068C654, 0, 0x15);
+                    sprintf(D_0068C654, D_005F4B80, D_0068C5A0);
+                    Ncm_spr_set_diarog_m();
+                    Ncm_spr_D_MENU_set(0xC, 0);
+                } else {
+                    net_common_w.step = 2;
+                    open_first_window();
+                }
+                func_0058E1F0();
+            }
+        } else if (--net_common_w.wait == 0) {
+            func_0058E200(0x4C, 0x12A, D_0068C654, 0x14, 2);
+        }
+        break;
+    case 0x15:
+        Ncm_mssage_disp_req(0x35);
+        Ncm_menu_disp_req(0);
+        queue_net_item_kind2(6);
+        Ncm_mssage_disp_req(0x6C);
+        queue_net_item_kind2(7);
+        Ncm_menu_disp_req(0xC);
+        if (net_common_w.wait == 0) {
+            pad = read_pad_presses();
+            if (pad & 1) {
+                if (NET_CHOICE != 0) {
+                    play_cursor_sound();
+                    NET_CHOICE--;
+                }
+            } else if (pad & 2) {
+                if (NET_CHOICE != 2) {
+                    play_cursor_sound();
+                    NET_CHOICE++;
+                }
+            }
+            NET_CHOICE %= 3;
+            if (is_confirm_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                Ncm_spr_kill(0x400);
+                switch (NET_CHOICE) {
+                case 0:
+                    if (D_0068C654[0] == 0) {
+                        net_common_w.step = 0x19;
+                        net_common_w.wait = 0xA;
+                    } else {
+                        net_common_w.step++;
+                        net_common_w.wait = 0xA;
+                        memset(D_0023B618 + 0x88, 0, 0x80);
+                        memcpy(D_0023B618 + 0x88, D_0068C654, strlen(D_0068C654));
+                    }
+                    break;
+                case 1:
+                    net_common_w.step = 0x14;
+                    net_common_w.wait = 0xA;
+                    break;
+                case 2:
+                    net_common_w.step = 2;
+                    open_first_window();
+                    break;
+                }
+            } else if (is_cancel_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill2(0x200000);
+                Ncm_spr_kill(0x400);
+                net_common_w.step = 2;
+                open_first_window();
+            }
+        } else {
+            net_common_w.wait--;
+        }
+        break;
+    case 0x16:
+        Ncm_mssage_disp_req(0x35);
+        Ncm_menu_disp_req(0);
+        queue_net_item_kind2(6);
+        if (--net_common_w.wait <= 0) {
+            net_common_w.step++;
+            net_common_w.wait = 0xA;
+            Ncm_spr_set_diarog_m();
+            Ncm_spr_D_MENU_set(0, 2);
+        }
+        break;
+    case 0x17:
+        Ncm_mssage_disp_req(0x35);
+        Ncm_menu_disp_req(0);
+        queue_net_item_kind2(6);
+        Ncm_mssage_disp_req(0x74);
+        Ncm_menu_disp_req(4);
+        if (net_common_w.wait == 0) {
+            switch (net_yesno_operation_move()) {
+            case 1:
+                net_common_w.unk2[0] = 0;
+                net_common_w.unk2[1] = 0;
+                net_common_w.wait = 0;
+                net_common_w.step++;
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                break;
+            case -1:
+                net_common_w.step = 2;
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                if (is_confirm_pressed() != 0) {
+                    Ncm_spr_kill(0x200000);
+                } else {
+                    Ncm_spr_kill2(0x200000);
+                }
+                Ncm_spr_kill(0x400);
+                open_first_window();
+                break;
+            }
+        } else {
+            net_common_w.wait--;
+        }
+        break;
+    case 0x18:
+        Ncm_mssage_disp_req(0x35);
+        Ncm_menu_disp_req(0);
+        queue_net_item_kind2(6);
+        switch (run_net_settings_save_menu()) {
+        case 1:
+            Ncm_spr_kill(0x400);
+            net_common_w.wait = 0;
+            net_common_w.step = 2;
+            open_first_window();
+            break;
+        case -1:
+            Ncm_spr_kill(0x400);
+            net_common_w.wait = 0;
+            net_common_w.step = 2;
+            open_first_window();
+            break;
+        }
+        break;
+    case 0x19:
+        Ncm_mssage_disp_req(0x35);
+        Ncm_menu_disp_req(0);
+        queue_net_item_kind2(6);
+        if (--net_common_w.wait <= 0) {
+            net_common_w.step++;
+            net_common_w.wait = 0x96;
+            Ncm_spr_set_diarog_m();
+        }
+        break;
+    case 0x1A:
+        Ncm_mssage_disp_req(0x35);
+        Ncm_menu_disp_req(0);
+        queue_net_item_kind2(6);
+        Ncm_mssage_disp_req(0x77);
+        if (net_common_w.wait == 0) {
+            Ncm_spr_kill(0x400);
+            net_common_w.step = 0x14;
+            net_common_w.wait = 0xA;
+            memset(D_0068C654, 0, 0x15);
+            memcpy(D_0068C654, D_0023B618 + 0x88, strlen(D_0023B618 + 0x88));
+        } else if (--net_common_w.wait < 0x78 && is_confirm_pressed() != 0) {
+            Ncm_spr_kill(0x400);
+            net_common_w.step = 0x14;
+            net_common_w.wait = 0xA;
+            memset(D_0068C654, 0, 0x15);
+            memcpy(D_0068C654, D_0023B618 + 0x88, strlen(D_0023B618 + 0x88));
+        }
+        break;
+    case 0x1E:
+        if (Net_fade_check() != 0) {
+            break;
+        }
+        net_common_w.step++;
+        Ncm_spr_kill_all();
+    case 0x1F:
+        r = -1;
+        break;
+    }
+    return r;
+}
 #endif
 #ifndef VERSION_F2
 extern s32 D_0068C670[];
@@ -1267,7 +1678,7 @@ void func_0058E1F0(void) {
 
 /* Empty.
    File 1 only. */
-void func_0058E200(void) {
+void func_0058E200(s32 x, s32 y, char *text, s32 len, s32 kind) {
 }
 
 /* Clears the load buffer's copy of the saved network settings, 7148 bytes.

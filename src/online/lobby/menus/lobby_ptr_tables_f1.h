@@ -910,7 +910,7 @@ void Dialog_ChoiceStep();
 void func_00567780();
 s32 end_heading_tag();
 s32 read_area_coords_attribute();
-u16 func_00589920();
+u16 run_net_settings_menu();
 void run_net_start_menu();
 void run_dnas_reconnect_yes_no();
 void func_0058B3D0();

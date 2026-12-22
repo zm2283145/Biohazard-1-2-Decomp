@@ -121,7 +121,7 @@ void start_card_check(void);
 s32 step_card_check(void);
 void Net_McWorkInit();
 s32 save_and_check_net_settings_card(void);
-s32 func_00592290(void);
+s32 check_card_and_save_net_settings(void);
 void func_0058D760(void);
 void *memcpy(void *, const void *, int);
 extern u8 CNFile[];
@@ -399,7 +399,7 @@ s32 run_net_settings_save_screen(void) {
         break;
     case 0x17:
         Ncm_mssage_disp_req(0x35);
-        switch (func_00592290()) {
+        switch (check_card_and_save_net_settings()) {
         case 0:
             break;
         case 1:

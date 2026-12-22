@@ -4669,3 +4669,9 @@ Prim_Sprite = 0x00574550; // type:func guess
 // src: MH2 Dialog_ChoiceStep (include/capcom/browser.h BDLG_MODE_CHOICE): it is entry 3 of gDialogModeSteps (0x005E1A00, read from the linked ELF) and its calls are the box's answer: Dialog_ResetBoxState, historyBack, To_ReqCancelWait
 Dialog_ChoiceStep = 0x00566C00; // type:func guess
 rmtbl = 0x005E6C90;
+// src: BEHAVIOUR the network settings menu: the device's connection settings, the name editor and the save menu
+run_net_settings_menu = 0x00589920; // type:func
+// src: BEHAVIOUR checks the memory card (create, format or free space) and saves the network settings
+check_card_and_save_net_settings = 0x00592290; // type:func
+// src: BEHAVIOUR the network settings save menu: picks the slot and saves through the main program's card job
+run_net_settings_save_menu = 0x00593E30; // type:func
