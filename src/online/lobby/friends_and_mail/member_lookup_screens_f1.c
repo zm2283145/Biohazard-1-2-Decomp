@@ -25,7 +25,7 @@ void func_005B8CE0(u8 *, s32);
    File 1 only. */
 s32 init_member_lookup_modal(u8 *w, s8 *step) {
     step[0]++;
-    memset(w + 0xFA8, 0, 0x20A);
+    memset(w + NFU(0xFA8), 0, 0x20A);
     FriendData_CopyToTemp();
     clear_overlay_callback_pool();
     func_005B8CE0(w, 0);
@@ -1037,7 +1037,7 @@ void run_member_page(u8 *w) {
                 w[0x10] = 0;
                 w[0x11] = 0;
             } else {
-                if (*(s8 *)(w + 0xFA6) != 0) {
+                if (*(s8 *)(w + NFU(0xFA6)) != 0) {
                     w[0xE] = 4;
                 } else {
                     w[0xE] = 0;
@@ -1273,7 +1273,7 @@ void service_member_lookup_modal(u8 *o) {
                 w[0x8D7] = w[0x448];
                 w[0x8D8] = 0;
             } else {
-                if (w[0xFA6] != 0) {
+                if (w[NFU(0xFA6)] != 0) {
                     w[0xE] = 4;
                 } else {
                     w[0xE] = 0;

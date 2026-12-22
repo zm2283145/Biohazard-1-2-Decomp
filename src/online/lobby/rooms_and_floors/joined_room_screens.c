@@ -1084,16 +1084,16 @@ void restore_frontend_after_member_modes(s8 *w) {
         w[0xF] = 0;
         w[0x10] = 0;
         w[0x11] = 0;
-        w[0x8D6] = 0;
-        w[0x8D7] = w[0x448];
-        w[0x8D8] = 0;
+        w[NFU(0x8D6)] = 0;
+        w[NFU(0x8D7)] = w[0x448];
+        w[NFU(0x8D8)] = 0;
     } else if (w[0] == 4) {
         w[0xE] = 0;
         w[0xF] = 6;
         w[0x10] = 0;
         w[0x11] = 0;
     } else {
-        if (w[0xFA6] != 0) {
+        if (w[NFU(0xFA6)] != 0) {
             w[0xE] = 4;
         } else {
             w[0xE] = 0;

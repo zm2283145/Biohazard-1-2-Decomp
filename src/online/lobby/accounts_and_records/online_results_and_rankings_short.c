@@ -1022,7 +1022,7 @@ void start_room_list_request(s8 *w) {
         w[0xF]++;
         w[0x445] = 0;
         w[0x444] = 0;
-        w[0x94C] = 0;
+        w[NFU(0x94C)] = 0;
         alloc_room_browser_rows();
         create_predefined_modal_text_callback(0x76);
         break;

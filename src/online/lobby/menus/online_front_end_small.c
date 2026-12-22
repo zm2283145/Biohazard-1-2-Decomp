@@ -2524,7 +2524,7 @@ s32 input_confirm_pressed(void) {
 /* 1 when the cancel button (pad 0x10) or the Escape key is pressed.
    Both games. */
 s32 input_cancel_pressed(void) {
-    if (((D_0062DCE0[0] & 0xF000F) | D_0062DCD8[0]) & 0x10 || D_0062DCEA[0] == 0x29) {
+    if (((D_0062DCE0[0] & 0xF000F) | D_0062DCD8[0]) & PAD_BACK || D_0062DCEA[0] == 0x29) {
         return 1;
     }
     return 0;

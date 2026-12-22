@@ -18,9 +18,9 @@
 #endif
 
 /* A File 1 offset into the front work (gNetFront) as the build has it: US File 1 has 8 bytes more from 0x45D to
-   0x982 (see NETFRONT_US). */
+   0x982, and 0x58 more from 0xFA6, the lobby levels (see NETFRONT_US). */
 #ifdef VERSION_F1_US
-#define NFU(o) ((o) > 0x45C && (o) <= 0x982 ? (o) + 8 : (o))
+#define NFU(o) ((o) > 0x45C && (o) <= 0x982 ? (o) + 8 : (o) >= 0xFA6 && (o) < 0xFB0 ? (o) + 0x58 : (o))
 #else
 #define NFU(o) (o)
 #endif
