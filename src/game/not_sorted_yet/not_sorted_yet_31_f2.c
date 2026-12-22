@@ -884,69 +884,6 @@ void dispatch_ce_eight_motion_surface(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* The NPC's walking way 1: walks to its walk goal (the step function picks walking on or turning) and stands once
-   it is within 20 units.
-   File 2 only. */
-void Npc_WayWalkTo(DrawObjFull *o) {
-    u8 old = o->act[1];
-
-    switch (o->wayStep) {
-    case 0:
-        o->wayStep++;
-    case 1:
-        o->wayStep++;
-        o->act[0] = 1;
-        o->act[1] = Char_GetStepToward(o, &o->walkGoal[1], 0x600);
-        switch (o->act[1]) {
-        case 3:
-            o->wayStep = 4;
-            break;
-        case 1:
-            o->wayStep = 2;
-            break;
-        case 2:
-            o->wayStep = 2;
-            break;
-        case 0x15:
-            o->wayStep = 3;
-            break;
-        }
-        if (o->act[1] != old) {
-            o->act[3] = 0;
-            o->act[2] = 0;
-            Char_RunKindStep(o);
-        }
-        break;
-    case 2:
-        Char_RunKindStep(o);
-        o->act[0] = 1;
-        o->act[1] = Char_GetStepToward(o, &o->walkGoal[1], 0x600);
-        if (o->act[1] == 3) {
-            o->wayStep = 4;
-            o->act[3] = 0;
-            o->act[2] = 0;
-        }
-        break;
-    case 3:
-        Char_RunKindStep(o);
-        if (o->act[1] != 0x15) {
-            o->wayStep = 4;
-            o->act[0] = 1;
-            o->act[1] = 3;
-            o->act[3] = 0;
-            o->act[2] = 0;
-        }
-        break;
-    case 4:
-        if (Char_GetFloorDistance(o, &o->walkGoal[1]) < 20.0f) {
-            o->unkFCC = 0;
-        }
-        Char_TurnToward(o, 0);
-        Char_RunKindStep(o);
-        break;
-    }
-}
-
 /* A character stands on a door's zone. By its type the character gets the door's prompt (message, heading and walk-
    on distance); for the player we control the zone also starts the room change and marks the door as seen. A door
    with a call flag reports it once to the session.

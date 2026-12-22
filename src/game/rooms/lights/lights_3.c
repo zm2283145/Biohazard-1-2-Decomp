@@ -150,9 +150,8 @@ void RoomLightSet_LightOn(u8 i) {
     s->lit |= 1 << i;
 }
 
-/* NOT USED BY FILE 2: its own is in game/rooms/lights/lights_6_f2.c. */
 /* Takes entry i's light away again.
-   File 1 only. */
+   Both games. */
 void RoomLightSet_LightOff(u8 i) {
     RoomSet *s = &gRoomLightSets[D_003062BE[0]];
 

@@ -198,10 +198,10 @@ void Licker_AfterHitStep(Thing *t) {
         if (t->hp < 0) {
             t->hp = 0;
         }
-        VER(transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0,
+        VER_LABEL(transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0,
                 transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950)(t, 4, 4);
     } else if (t->motion == 0x21) {
-        VER(transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0,
+        VER_LABEL(transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0,
                 transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950)(t, 1, VER(0xD, 0xA));
     } else {
         Licker_ChooseNextAction(t);

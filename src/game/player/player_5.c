@@ -308,7 +308,7 @@ void Char_AlignAndHoldForPickupConfirm(DrawObjFull *o) {
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, VER(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(v, VER_LABEL(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f);
         ((Vec3 *)o->moveStart)->x += ((Vec3 *)v)->x;
         ((Vec3 *)o->moveStart)->y += ((Vec3 *)v)->y;
         ((Vec3 *)o->moveStart)->z += ((Vec3 *)v)->z;
@@ -357,7 +357,7 @@ void Char_AlignAndHoldForPickupConfirm(DrawObjFull *o) {
         if (is_session_submode_1_or_2() == 1 && o->kind != gGame.playerNo) {
             break;
         }
-        if (VER(pickup_confirmation_ui_service(o, 0), func_005C8600(o))) { /* File 2 asks its own copy */
+        if (VER_LABEL(pickup_confirmation_ui_service(o, 0), func_005C8600(o))) { /* File 2 asks its own copy */
             o->act[2]++;
             o->motionKind = 0xD;
             serialize_actor_state_message_candidate(o, 1);

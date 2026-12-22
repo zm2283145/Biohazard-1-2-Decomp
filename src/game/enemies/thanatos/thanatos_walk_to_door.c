@@ -152,7 +152,7 @@ void Thanatos_WalkToDoorStep(Thing *t) {
         t->nextNode = resolve_actor_route_goal_with_trace(t, &g->goal, &v->saved, t->pos);
         t->timer1 = 600 / gFrameStep;
     }
-    if (VER(t->targetHidden, (s8)t->targetHidden) != 0) {
+    if (VER_LABEL(t->targetHidden, (s8)t->targetHidden) != 0) {
         t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
                                                                                                   t->turnSpeed2, 0xE38,
                                                                                                           0);

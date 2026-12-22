@@ -237,7 +237,7 @@ void Effect_StartOwnerEffect(void *owner, s32 mode) {
             }
             fx->kind = 0x10;
             fx->visible = 0;
-            fx->update = VER(Effect_RunOwnerEffectStep, func_005BD7D0);
+            fx->update = VER_LABEL(Effect_RunOwnerEffectStep, func_005BD7D0);
             fx->draw = Effect_DrawQueuedPart;
             fx->unk4 = mode;
             fx->mtx = &fx->mtxCopy;

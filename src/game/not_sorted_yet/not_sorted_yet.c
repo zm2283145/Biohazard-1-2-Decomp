@@ -1131,7 +1131,7 @@ void Char_WalkToSpotThenSlideWithMotion(DrawObjFull *o) {
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, VER(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f); /* File 2 reads the other copy of 2 pi */
+        flvecRotY(v, VER_LABEL(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f); /* File 2 reads the other copy of 2 pi */
         o->moveStart[0] += v[0];
         o->moveStart[1] += *(f32 *)((u8 *)v + 4);
         o->moveStart[2] += *(f32 *)((u8 *)v + 8);
@@ -1607,7 +1607,7 @@ void Char_WalkToSpotThenPlayThreeMotions(DrawObjFull *o) {
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, VER(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(v, VER_LABEL(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f);
         ((Vec3 *)o->moveStart)->x += ((Vec3 *)v)->x;
         ((Vec3 *)o->moveStart)->y += ((Vec3 *)v)->y;
         ((Vec3 *)o->moveStart)->z += ((Vec3 *)v)->z;
@@ -1661,7 +1661,7 @@ void Char_WalkToSpotThenPlayThreeMotions(DrawObjFull *o) {
         break;
     case 8:
     case 0xFF:
-        VER(PoseJob_FinishForPlayer, Scenario_RunSpecialStep)(o); /* File 2 calls its own copy */
+        VER_LABEL(PoseJob_FinishForPlayer, Scenario_RunSpecialStep)(o); /* File 2 calls its own copy */
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;

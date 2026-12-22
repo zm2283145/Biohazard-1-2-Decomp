@@ -195,6 +195,43 @@ void func_00712E00(ActorF2 *a) {
     a->unk1168 = 0;
 }
 
+/* File 2's second copy of admit_and_publish_actor_command_state_two_then_route_motion_candidate (the shared one
+   in scripted_jobs.c is at 0x6F8240): online, for its owner and while the NPC's record leaves byte 3 clear, it puts
+   the NPC in state 2, shows it and sends the change; offline it only does the first two; then it steps its retry
+   record (0x10C0).
+   File 2 only. */
+void func_00712EB0(ActorF2 *a) {
+    SlotRecord *r = &D_003614F0[a->unkFD1];
+
+    if (is_session_submode_1_or_2() == 1 && FIELD(r, u8, 3) == 0) {
+        if (test_registry_entity_owned_by_current_local_actor(1, a->unkFD1)) {
+            a->unkFEF = 0;
+            a->unkFEE = 0;
+            a->unkFED = 0;
+            a->unkFEC = 0;
+            a->act[3] = 0;
+            a->act[2] = 0;
+            a->act[1] = 0;
+            a->act[0] = 0;
+            a->unkFEB = 2;
+            FIELD(a, u8, 1) = 1;
+            pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(a, 0);
+        }
+    } else {
+        a->unkFEF = 0;
+        a->unkFEE = 0;
+        a->unkFED = 0;
+        a->unkFEC = 0;
+        a->act[3] = 0;
+        a->act[2] = 0;
+        a->act[1] = 0;
+        a->act[0] = 0;
+        a->unkFEB = 2;
+        FIELD(a, u8, 1) = 1;
+    }
+    tick_actor_related_record_retry_sequence_candidate((Npc *)a, (NpcCycle *)((u8 *)a + 0x10C0));
+}
+
 /* Sets unk32 to 0xFF and steps its saved-position restore sequence.
    File 2 only. */
 void func_00712FA0(Thing *t) {

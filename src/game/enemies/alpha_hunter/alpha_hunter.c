@@ -97,7 +97,7 @@ void AlphaHunter_BackAwayStep(Thing *t) {
     case 0:
         t->act[2]++;
         t->timer1 = Enemy_GetRandomLongWait(0x16); /* match: the original passes a stray 0x16 in a0 */
-        VER(AlphaHunter_ChangeMotion, AlphaHunter_ChangeMotionF2)(t, 1);
+        VER_LABEL(AlphaHunter_ChangeMotion, AlphaHunter_ChangeMotionF2)(t, 1);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
@@ -106,7 +106,7 @@ void AlphaHunter_BackAwayStep(Thing *t) {
         t->pos[2] -= 5.0f * func_00340100(t->rot[1]);
         AlphaHunter_TurnTowardPoint(t, tgt->pos, 0x600);
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(t, (u8 *)t + VER(0xC38, 0xC56)); /* File 2's counter is at 0xC56 */
+        tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(t, (u8 *)t + ENM_VER(0xC38, 0xC56)); /* File 2's counter is at 0xC56 */
         break;
     }
 }

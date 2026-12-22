@@ -145,7 +145,7 @@ void Char_WaitByGoalThenTurnAway(DrawObjFull *a) {
         delta[0] = 10.0f;
         delta[1] = 0.0f;
         delta[2] = 0.0f;
-        flvecRotY(delta, VER(D_00239D30, D_00239CB0) * (f32)(s32)*(u16 *)&a->moveHeading / 65536.0f);
+        flvecRotY(delta, VER_LABEL(D_00239D30, D_00239CB0) * (f32)(s32)*(u16 *)&a->moveHeading / 65536.0f);
         ((Vec3 *)a->moveStart)->x += ((Vec3 *)delta)->x;
         ((Vec3 *)a->moveStart)->y += ((Vec3 *)delta)->y;
         ((Vec3 *)a->moveStart)->z += ((Vec3 *)delta)->z;

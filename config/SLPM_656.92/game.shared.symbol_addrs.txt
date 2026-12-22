@@ -5840,3 +5840,4 @@ set_window_text_en = 0x006BB320; // type:func
 func_005C1270 = 0x005C5B60; // type:func
 Crow_ChooseAction = 0x006F6F10; // type:func
 D_003062BE = 0x003134CE;
+admit_and_publish_actor_command_state_two_then_route_motion_candidate = 0x006F8240; // type:func

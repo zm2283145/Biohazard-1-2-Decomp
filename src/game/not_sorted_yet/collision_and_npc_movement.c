@@ -1457,15 +1457,15 @@ void Char_TurnToward(DrawObjFull *o, s32 mode) {
     switch (mode) {
     case 0:
         step = 0x400;
-        target = func_346C50(o->pos, VER(o->walkGoal, &FIELD(o, f32, 0xFFC)));
+        target = func_346C50(o->pos, VER_LABEL(o->walkGoal, &FIELD(o, f32, 0xFFC)));
         break;
     case 1:
         step = 0x400;
-        target = func_346C50(o->pos, VER(o->walkGoal, &FIELD(o, f32, 0xFFC)));
+        target = func_346C50(o->pos, VER_LABEL(o->walkGoal, &FIELD(o, f32, 0xFFC)));
         break;
     case 2:
         step = 0x400;
-        target = func_346C50(o->pos, VER(o->walkGoal, &FIELD(o, f32, 0xFFC))) + 0x7FFF + 1;
+        target = func_346C50(o->pos, VER_LABEL(o->walkGoal, &FIELD(o, f32, 0xFFC))) + 0x7FFF + 1;
         break;
     }
     d = (u32)((s16)((target - o->unk92) & 0xFFFF) *
@@ -1481,10 +1481,9 @@ void Char_TurnToward(DrawObjFull *o, s32 mode) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_31_f2.c. */
 /* Way 1: walks to the goal (Char_GetStepToward picks the step: 3 when facing it, 1 or 2 turning, 21 turning round),
    then stands once within 20 units.
-   File 1 only. */
+   Both games. */
 void Npc_WayWalkTo(DrawObjFull *o) {
     u8 old = o->act[1];
 
@@ -1494,7 +1493,7 @@ void Npc_WayWalkTo(DrawObjFull *o) {
     case 1:
         o->wayStep++;
         o->act[0] = 1;
-        o->act[1] = Char_GetStepToward(o, o->walkGoal, 0x600);
+        o->act[1] = Char_GetStepToward(o, VER_LABEL(o->walkGoal, &FIELD(o, f32, 0xFFC)), 0x600);
         switch (o->act[1]) {
         case 3:
             o->wayStep = 4;
@@ -1518,7 +1517,7 @@ void Npc_WayWalkTo(DrawObjFull *o) {
     case 2:
         Char_RunKindStep(o);
         o->act[0] = 1;
-        o->act[1] = Char_GetStepToward(o, o->walkGoal, 0x600);
+        o->act[1] = Char_GetStepToward(o, VER_LABEL(o->walkGoal, &FIELD(o, f32, 0xFFC)), 0x600);
         if (o->act[1] == 3) {
             o->wayStep = 4;
             o->act[3] = 0;
@@ -1536,7 +1535,7 @@ void Npc_WayWalkTo(DrawObjFull *o) {
         }
         break;
     case 4:
-        if (Char_GetFloorDistance(o, o->walkGoal) < 20.0f) {
+        if (Char_GetFloorDistance(o, VER_LABEL(o->walkGoal, &FIELD(o, f32, 0xFFC))) < 20.0f) {
             o->unkFCC = 0;
         }
         Char_TurnToward(o, 0);

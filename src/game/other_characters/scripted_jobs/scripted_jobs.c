@@ -59,9 +59,9 @@ typedef struct {
     Vec3 p[3];
 } NpcSpots;
 
-/* Unless held (0xBA0 & 0x80000): its mode 0xFB7 becomes m (restarting its actions if it changes),
-   and it's shown. */
-#define NPC_MODE(n, m) NPC_MODE_HELD(n, m, 0x80000)
+/* Unless held (0xBA0 & 0x80000, File 2 0x8000000): its mode 0xFB7 becomes m (restarting its actions if it
+   changes), and it's shown. */
+#define NPC_MODE(n, m) NPC_MODE_HELD(n, m, VER(0x80000, 0x8000000))
 
 /* The same with the held bit given. */
 #define NPC_MODE_HELD(n, m, held)           \
@@ -145,10 +145,9 @@ void Npc_SetState(Npc *n, s8 s);
 void Npc_FindWantedTarget(Npc *n);
 void queue_actor_control_publication_mode_candidate(Npc *n, u8 kind);
 
-/* NOT USED BY FILE 2: its own is in game/other_characters/scripted_jobs/scripted_jobs_3_f2.c. */
 /* Whether it has a player to follow: online only for its owner (test_registry_entity_owned_by_current_local_actor), it looks
    (Npc_FindWantedTarget) every 8 frames and takes the one found.
-   File 1 only. */
+   Both games. */
 s32 refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate(Npc *n) {
     s32 p;
 
@@ -162,8 +161,8 @@ s32 refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate(
             } else {
                 p = n->found->kind + 1;
             }
-            if (p != n->unk1020) {
-                n->unk1020 = p;
+            if (p != VER_LABEL(n->unk1020, n->unk1022)) {
+                VER_LABEL(n->unk1020, n->unk1022) = p;
                 queue_actor_control_publication_mode_candidate(n, 3);
                 n->lookWait2 = 8;
             }
@@ -174,7 +173,7 @@ s32 refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate(
             n->lookWait2--;
             return 0;
         }
-    } else if (n->unk1020 == 0) {
+    } else if (VER_LABEL(n->unk1020, n->unk1022) == 0) {
         NPC_WAKE(n);
         return 0;
     }
@@ -253,6 +252,9 @@ void Npc_StopFollowing(Npc *n) {
 #endif
 }
 
+/* File 2 keeps the walk goal 4 bytes on, at 0xFFC. */
+#define NPC_WALK_GOAL(n) VER_LABEL((n)->walkGoal, &(n)->walkGoal[1])
+
 /* Walking up to player p: aims at where they stand (or, past a wall or with the 0x78th part
    flag, Nav_NextPoint's way round), and stops within 100 or blocked.
    File 1 only. */
@@ -278,25 +280,24 @@ void Npc_WalkToPlayer(Npc *n, DrawObjFull *p) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/other_characters/scripted_jobs/scripted_jobs_3_f2.c. */
 /* Walking to `to`: as Npc_WalkToPlayer, stopping within 50.
-   File 1 only. */
+   Both games. */
 void Npc_WalkTo(Npc *n, f32 *to) {
     s32 hit;
 
     switch ((u8)n->scriptStep[3]) {
     case 0:
-        *(Vec3 *)n->walkGoal = *(Vec3 *)to;
+        *(Vec3 *)NPC_WALK_GOAL(n) = *(Vec3 *)to;
         if (Coll_IsBlockedOnGrid0(n->pos, to, 0x4FFFF, 0, &hit) != 1 && !(n->unkF4[0x16C - 0xF4] & 1)) {
             break;
         }
         n->scriptStep[3] = 1;
-        Nav_NextPoint(n->walkGoal, to, n->pos);
+        Nav_NextPoint(NPC_WALK_GOAL(n), to, n->pos);
     case 1:
-        if (Coll_IsBlockedOnGrid0(n->pos, n->walkGoal, 0x4FFFF, 0, &hit) == 1 || (n->unkF4[0x16C - 0xF4] & 1)) {
+        if (Coll_IsBlockedOnGrid0(n->pos, NPC_WALK_GOAL(n), 0x4FFFF, 0, &hit) == 1 || (n->unkF4[0x16C - 0xF4] & 1)) {
             n->scriptStep[3] = 0;
         }
-        if (Char_GetDistance(n, n->walkGoal) < 50.0f) {
+        if (Char_GetDistance(n, NPC_WALK_GOAL(n)) < 50.0f) {
             n->scriptStep[3] = 0;
         }
         break;
@@ -518,9 +519,17 @@ void initialize_actor_command_state_one_and_mark_slot_record_candidate(Npc *n) {
 }
 
 /* State 1: on to state 2 (in the network modes once test_registry_entity_owned_by_current_local_actor allows it).
-   File 1 only. */
+   File 2 sends the change only while the NPC record leaves byte 3 clear; its retry record is at 0x10C0.
+   Both games. */
 void admit_and_publish_actor_command_state_two_then_route_motion_candidate(Npc *n) {
+#ifdef VERSION_F2
+    NpcRecord *r = &D_003614F0[n->slot];
+
+    /* File 2 sends the change only while the NPC's record leaves byte 3 clear. */
+    if (is_session_submode_1_or_2() == 1 && r->unk2[1] == 0) {
+#else
     if (is_session_submode_1_or_2() == 1) {
+#endif
         if (test_registry_entity_owned_by_current_local_actor(1, n->slot)) {
             n->scriptStep[3] = 0;
             n->scriptStep[2] = 0;
@@ -546,7 +555,7 @@ void admit_and_publish_actor_command_state_two_then_route_motion_candidate(Npc *
         n->state = 2;
         n->visible = 1;
     }
-    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + 0x10A4));
+    tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + VER(0x10A4, 0x10C0)));
 }
 
 /* File 1 only. */

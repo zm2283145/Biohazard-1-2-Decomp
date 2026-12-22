@@ -686,7 +686,7 @@ void Thanatos_ScriptedRouteAheadStep(Thing *t) {
                 t->timer1 = t->timer1 / gFrameStep;
             }
         }
-        if (VER(t->targetHidden, (s8)t->targetHidden) != 0) { /* File 2 reads it signed */
+        if (VER_LABEL(t->targetHidden, (s8)t->targetHidden) != 0) { /* File 2 reads it signed */
             t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
                 t->turnSpeed * 2, 0xE38, 0);
         } else {
@@ -903,7 +903,7 @@ void Thanatos_ScriptedChaseWalkStep(Thing *t) {
         t->act[3] = 0;
         return;
     }
-    if (VER(t->targetHidden, (s8)t->targetHidden) != 0) {
+    if (VER_LABEL(t->targetHidden, (s8)t->targetHidden) != 0) {
         t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
             t->turnSpeed2, 0xE38, 0);
     } else {
@@ -1326,7 +1326,7 @@ void Thanatos_ScriptedPatrolWalkStep(Thing *t) {
                 t->timer1 = t->timer1 / gFrameStep;
             }
         }
-        if (VER(t->targetHidden, (s8)t->targetHidden) != 0) {
+        if (VER_LABEL(t->targetHidden, (s8)t->targetHidden) != 0) {
             t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
                 t->turnSpeed, 0xE38, 0);
         } else {

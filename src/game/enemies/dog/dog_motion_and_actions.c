@@ -102,9 +102,9 @@ void Dog_StartTurnToTargetSide(Thing *t) {
    Both games. */
 void Dog_StartSetupMotion(Thing *t) {
     if (t->act[0] == 4) {
-        VER(configure_all_animation_tracks_from_category_motion_descriptor_candidate, func_0057CC60)(t, VER(0x2B, 0x24), 102.0f, 0.0f);
+        VER_LABEL(configure_all_animation_tracks_from_category_motion_descriptor_candidate, func_0057CC60)(t, VER(0x2B, 0x24), 102.0f, 0.0f);
     } else {
-        VER(configure_all_animation_tracks_from_category_motion_descriptor_candidate, func_0057CC60)(t, (s16)(s32)t->act[3], 0.0f, 0.0f);
+        VER_LABEL(configure_all_animation_tracks_from_category_motion_descriptor_candidate, func_0057CC60)(t, (s16)(s32)t->act[3], 0.0f, 0.0f);
         activate_actor_animation_track_banks(t);
     }
 }

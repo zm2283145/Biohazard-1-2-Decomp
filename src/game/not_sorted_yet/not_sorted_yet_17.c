@@ -293,14 +293,14 @@ void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth
     if (o->kind != gGame.playerNo) {
         return;
     }
-    if (is_session_offline() == 1 && VER(o->prevCondition, FIELD(o, u8, 0xBB4)) && single_actor_special_reason_or_slot_flag(o)) {
+    if (is_session_offline() == 1 && VER_LABEL(o->prevCondition, o->isNpc) && single_actor_special_reason_or_slot_flag(o)) {
         o->aimPitch = 0;
         return;
     }
     if (o->unkCDC != 0xFF) {
         t = func_0063E0D0(o->unkCDC);
     }
-    if ((is_session_offline() == 1 && VER(o->prevCondition, FIELD(o, u8, 0xBB4))) || (o->ctrl.cur & 0x800)) {
+    if ((is_session_offline() == 1 && VER_LABEL(o->prevCondition, o->isNpc)) || (o->ctrl.cur & 0x800)) {
         if (t != NULL && t->active != 0) {
             *(Vec3 *)from = *(Vec3 *)(*(u8 **)((u8 *)o->model + 0x84C) + 0x30);
             if (t->model == NULL) {

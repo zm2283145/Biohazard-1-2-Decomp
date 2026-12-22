@@ -657,7 +657,7 @@ void Crow_ChooseAction(Thing *t) {
             t->act[0] = 2;
             t->act[1] = 1;
         }
-        VER(Crow_StartStepTimers, func_006F70D0)(t); /* File 2 keeps its own copy */
+        VER_LABEL(Crow_StartStepTimers, func_006F70D0)(t); /* File 2 keeps its own copy */
         t->tellOthers = 1;
     }
 }

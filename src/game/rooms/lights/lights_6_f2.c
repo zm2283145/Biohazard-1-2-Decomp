@@ -49,14 +49,3 @@ void RoomLightSet_LightOn(u8 i) {
     s->lit |= 1 << i;
 }
 
-/* Puts out light i of the selected room light set.
-   File 2 only. */
-void RoomLightSet_LightOff(u8 i) {
-    RoomSet *s = &gRoomLightSets[D_3134CE[0]];
-
-    if (gRoomLights[i] != NULL) {
-        func_00680CA0(gRoomLights[i]);
-    }
-    s->lit &= ~(1 << i);
-}
-

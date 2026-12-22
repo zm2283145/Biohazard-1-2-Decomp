@@ -26,11 +26,7 @@ MotionEvents_Set2  # try.py: 345 of 368 instructions differ (237 here)
 Msg_LoadShown  # try.py: 156 of 243 instructions differ (245 here)
 Npc_GetLifeState  # try.py: 15 of 20 instructions differ (15 here)
 Npc_UnplaceModel  # try.py: 24 of 28 instructions differ (25 here)
-Npc_WalkTo  # try.py: 6 of 68 instructions differ
-Npc_WayWalkTo  # try.py: 3 of 113 instructions differ
 Player_GetVirusPercent  # try.py: 43 of 9 instructions differ (44 here)
-Player_SetStickButtons  # try.py: 2 of 463 instructions differ
-RoomLightSet_LightOff  # try.py: 3 of 33 instructions differ
 RoomLightSet_LightOn  # try.py: 9 of 84 instructions differ
 RoomObj_AddCollision  # try.py: 384 of 387 instructions differ (342 here)
 RoomObj_BuildBlockedGrid  # try.py: 111 of 33 instructions differ (119 here)
@@ -136,13 +132,11 @@ GiantSpider_RollTurnSide  # link: multiple definition of `GiantSpider_RollTurnSi
 GammaHunter_RollVariant  # try.py: 42 of 50 instructions differ (53 here)
 Effect_QueueList1  # link: multiple definition of `Effect_QueueList1'; build/SLPM_656.92/game/c/src_shared_game_pools
 Enemy_UpdateRouteGoal  # try.py: 52 of 82 instructions differ (78 here)
-refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate  # try.py: 5 of 82 instructions differ
 refresh_variant_f_contact_and_priority_target_returning_boolean_candidate  # link: undefined reference to `TentacleTip_PickNearestPlayer'
 remove_bank_item  # link: multiple definition of `remove_bank_item'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_more1.c.o
 remove_item_object_for_actor  # link: multiple definition of `remove_item_object_for_actor'; build/SLPM_656.92/game/c/src_SLPM_656.92_game
 reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate  # try.py: 29 of 34 instructions differ (33 here)
 GammaHunter_StartMoving  # try.py: 28 of 60 instructions differ (64 here)
-reset_camera_notification_duration  # try.py: 4 of 7 instructions differ (5 here)
 reset_model_slot_bindings_styles_and_sixteen_interaction_records_candidate  # try.py: 3 of 90 instructions differ
 reset_variant_f_base_motion_with_action4_special_case_candidate  # link: uses a discarded function
 resolve_scenario_callback_pointer  # try.py: 58 of 62 instructions differ (53 here)
@@ -174,8 +168,6 @@ test_actor_inactive_flagged_or_selected_action_one_response_states_candidate  # 
 Zombie_IsInHitStep  # try.py: 15 of 33 instructions differ (28 here)
 Zombie_IsNotInHitOrDownStep  # link: uses a discarded function
 test_and_apply_related_actor_interaction_admission_candidate  # try.py: 106 of 124 instructions differ (55 here)
-tick_FB7_seven_reverse_point_approach_then_face_away_candidate  # try.py: 3 of 137 instructions differ
-tick_FB7_two_point_approach_using_substate_six_candidate  # try.py: 3 of 120 instructions differ
 Licker_RecoilFallStep  # link: uses a discarded function
 AlphaHunter_RecoilThenRecoverOrDie  # link: uses a discarded function
 Effect_UpdateDelayed  # link: multiple definition of `Effect_UpdateDelayed'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_m

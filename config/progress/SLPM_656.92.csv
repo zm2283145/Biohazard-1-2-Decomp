@@ -6891,13 +6891,13 @@ game,Command_UpdateEndFlags,0x592710,380,version,src/game/not_sorted_yet/not_sor
 game,Npc_StepWay,0x592890,308,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Npc_WayStand,0x5929d0,312,draft,src/game/not_sorted_yet/collision_and_npc_movement.c,False,True,True
 game,Char_TurnToward,0x592b10,496,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
-game,Npc_WayWalkTo,0x592d00,452,version,src/game/not_sorted_yet/not_sorted_yet_31_f2.c,True,False,True
-game,tick_FB7_two_point_approach_using_substate_six_candidate,0x592ed0,480,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,True,False,True
+game,Npc_WayWalkTo,0x592d00,452,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
+game,tick_FB7_two_point_approach_using_substate_six_candidate,0x592ed0,480,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,Npc_WayFaceGoalThenAwaitButton,0x5930b0,584,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,tick_FB7_four_substate_F_approach_until_full_distance_below_fifty_candidate,0x593300,212,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,tick_FB7_five_substate_10_approach_until_full_distance_below_fifty_candidate,0x5933e0,212,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,tick_FB7_six_interaction_request_and_substate_completion_candidate,0x5934c0,196,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
-game,tick_FB7_seven_reverse_point_approach_then_face_away_candidate,0x593590,548,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,True,False,True
+game,tick_FB7_seven_reverse_point_approach_then_face_away_candidate,0x593590,548,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,tick_FB7_eight_action_one_48_or_49_with_command_halfword_candidate,0x5937c0,208,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,tick_FB7_nine_enter_action_two_and_acknowledge_dispatch_phase_candidate,0x593890,176,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate,0x593940,280,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
@@ -6912,7 +6912,7 @@ game,apply_nonlocal_class_one_actor_position_correction_until_D90_expires_candid
 game,schedule_actor_transition_messages_by_half_counter_modulo_thirty_and_action_candidate,0x594500,260,shared,src/game/not_sorted_yet/not_sorted_yet_20.c,False,False,True
 game,RoomCam_SetUp,0x594610,1360,shared,src/game/camera/room_cameras.c,False,False,True
 game,RoomCam_PathStep,0x594b60,76,shared,src/game/camera/room_cameras.c,False,False,True
-game,reset_camera_notification_duration,0x594bb0,28,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,True,False,True
+game,reset_camera_notification_duration,0x594bb0,28,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
 game,RoomCamera_UpdateOverride,0x594bd0,816,draft,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,True,True
 game,RoomCam_Choose,0x594f00,924,draft,src/game/camera/room_cameras.c,False,True,True
 game,toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate,0x5952a0,48,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
@@ -7969,7 +7969,7 @@ game,Licker_RunHurtAction,0x5fab00,136,version,src/game/enemies/licker/licker_st
 game,Licker_Flinch,0x5fab90,132,version,src/game/enemies/licker/licker_steps_f2.c,True,False,True
 game,Licker_RecoilStep,0x5fac20,128,version,src/game/enemies/licker/licker_move_and_heading_f2.c,True,False,True
 game,Licker_RecoilFallStep,0x5faca0,132,version,src/game/enemies/licker/licker_start_and_recoil_f2.c,True,False,True
-game,Licker_KnockedOffSurfaceStep,0x5fad30,764,original,,False,False,True
+game,Licker_KnockedOffSurfaceStep,0x5fad30,764,shared,src/game/enemies/licker/licker_steps_2.c,False,False,True
 game,Licker_FallFromSurfaceStep,0x5fb030,404,shared,src/game/enemies/licker/licker_fall_from_surface.c,False,False,True
 game,Licker_RecoilAndFall,0x5fb1d0,472,shared,src/game/enemies/licker/reactions.c,False,False,True
 game,Licker_RunDownAction,0x5fb3b0,100,version,src/game/enemies/licker/licker_steps_f2.c,True,False,True
@@ -7991,7 +7991,7 @@ game,Licker_HiddenSignalStep,0x5fbec0,348,version,src/game/enemies/licker/licker
 game,Licker_HideStep,0x5fc020,32,version,src/game/enemies/licker/licker_steps_f2.c,True,False,True
 game,Licker_PickIdleStep,0x5fc040,240,version,src/game/enemies/licker/licker_hidden_and_react_f2.c,True,False,True
 game,Licker_ChooseCloseAttack,0x5fc130,720,shared,src/game/enemies/licker/licker_choose_close_attack.c,False,False,True
-game,Licker_PickResponseAction,0x5fc400,464,original,,False,False,True
+game,Licker_PickResponseAction,0x5fc400,464,shared,src/game/enemies/licker/licker_steps_2.c,False,False,True
 game,Licker_ReactToTarget,0x5fc5d0,376,version,src/game/enemies/licker/licker_hidden_and_react_f2.c,False,False,True
 game,Licker_ChooseNextAction,0x5fc750,384,skipped,src/game/enemies/licker/licker_choose_and_start.c,True,False,True
 game,Licker_AfterHitStep,0x5fc8d0,116,shared,src/game/enemies/licker/licker_choose_and_start.c,False,False,True
@@ -8541,7 +8541,7 @@ game,func_00634EE0,0x634ee0,88,version,src/game/player/player_30_f2.c,False,Fals
 game,func_00634F40,0x634f40,760,original,,False,False,True
 game,func_00635240,0x635240,36,version,src/game/player/player_32_f2.c,False,False,True
 game,Char_UpdateHeadLook,0x635270,3532,draft,src/game/player/player.c,False,True,True
-game,Player_SetStickButtons,0x636040,1852,version,src/game/player/player_38_f2.c,True,False,True
+game,Player_SetStickButtons,0x636040,1852,shared,src/game/player/player.c,False,False,True
 game,ready_held_item_use,0x636780,312,version,src/game/player/player_30_f2.c,False,False,True
 game,calculate_actor_cdd_reduction_from_input_edges_or_owned_actor_gate_candidate,0x6368c0,148,shared,src/game/player/player_7.c,False,False,True
 game,reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate,0x636960,176,shared,src/game/player/player.c,False,False,True
@@ -9657,7 +9657,7 @@ game,func_0068D570,0x68d570,308,version,src/game/rooms/lights/lights_f2.c,False,
 game,func_0068D6B0,0x68d6b0,256,version,src/game/rooms/lights/lights_f2.c,False,False,True
 game,RoomLightSet_Select,0x68d7b0,56,shared,src/game/rooms/lights/lights_3.c,False,False,True
 game,RoomLightSet_LightOn,0x68d7f0,336,version,src/game/rooms/lights/lights_6_f2.c,True,False,True
-game,RoomLightSet_LightOff,0x68d940,132,version,src/game/rooms/lights/lights_6_f2.c,True,False,True
+game,RoomLightSet_LightOff,0x68d940,132,shared,src/game/rooms/lights/lights_3.c,False,False,True
 game,RoomLight_SetCurrent,0x68d9d0,480,shared,src/game/rooms/lights/lights_2.c,False,False,True
 game,RoomLight_Load,0x68dbb0,260,shared,src/game/rooms/lights/lights_2.c,False,False,True
 game,func_0068DCC0,0x68dcc0,200,version,src/game/rooms/lights/lights_f2.c,False,False,True
@@ -10852,7 +10852,7 @@ game,func_006F7F80,0x6f7f80,220,original,,False,False,True
 game,Task_StartRoomSoundA,0x6f8060,80,version,src/game/not_sorted_yet/not_sorted_yet_33_f2.c,False,False,True
 game,func_006F80B0,0x6f80b0,228,version,src/game/other_characters/scripted_jobs/scripted_jobs_3_f2.c,False,False,True
 game,initialize_actor_command_state_one_and_mark_slot_record_candidate,0x6f81a0,160,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True
-game,func_006F8240,0x6f8240,240,original,,False,False,True
+game,admit_and_publish_actor_command_state_two_then_route_motion_candidate,0x6f8240,240,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True
 game,func_006F8330,0x6f8330,12,version,src/game/other_characters/scripted_jobs/scripted_jobs_f2.c,False,False,True
 game,func_006F8340,0x6f8340,8,version,src/game/other_characters/scripted_jobs/scripted_jobs_f2.c,False,False,True
 game,func_006F8350,0x6f8350,8,version,src/game/other_characters/scripted_jobs/scripted_jobs_f2.c,False,False,True
@@ -10874,13 +10874,13 @@ game,func_006F91F0,0x6f91f0,256,version,src/game/other_characters/scripted_jobs/
 game,func_006F92F0,0x6f92f0,208,version,src/game/other_characters/scripted_jobs/scripted_jobs_f2.c,False,False,True
 game,func_006F93C0,0x6f93c0,84,version,src/game/other_characters/scripted_jobs/scripted_jobs_f2.c,False,False,True
 game,func_006F9420,0x6f9420,588,original,,False,False,True
-game,Npc_WalkTo,0x6f9670,272,version,src/game/other_characters/scripted_jobs/scripted_jobs_3_f2.c,True,False,True
+game,Npc_WalkTo,0x6f9670,272,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True
 game,Npc_GetFollowedPlayer,0x6f9780,312,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True
 game,func_006F98C0,0x6f98c0,128,version,src/game/other_characters/scripted_jobs/scripted_jobs_3_f2.c,False,False,True
 game,func_006F9940,0x6f9940,20,version,src/game/other_characters/scripted_jobs/scripted_jobs_f2.c,False,False,True
 game,Npc_StopFollowing,0x6f9960,84,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True
 game,func_006F99C0,0x6f99c0,792,original,,False,False,True
-game,refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate,0x6f9ce0,328,version,src/game/other_characters/scripted_jobs/scripted_jobs_3_f2.c,True,False,True
+game,refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate,0x6f9ce0,328,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True
 game,func_006F9E30,0x6f9e30,712,original,,False,False,True
 game,func_006FA100,0x6fa100,292,original,,False,False,True
 game,ScenarioTask_RunTypeHandlerA,0x6fa230,32,version,src/game/not_sorted_yet/not_sorted_yet_28_f2.c,False,False,True
@@ -11145,7 +11145,7 @@ game,func_00712B50,0x712b50,272,original,,False,False,True
 game,func_00712C60,0x712c60,164,original,,False,False,True
 game,func_00712D10,0x712d10,228,version,src/game/other_characters/other_characters_3_f2.c,False,False,True
 game,func_00712E00,0x712e00,164,version,src/game/other_characters/other_characters_f2.c,False,False,True
-game,func_00712EB0,0x712eb0,240,original,,False,False,True
+game,func_00712EB0,0x712eb0,240,version,src/game/other_characters/other_characters_f2.c,False,False,True
 game,func_00712FA0,0x712fa0,12,version,src/game/other_characters/other_characters_f2.c,False,False,True
 game,func_00712FB0,0x712fb0,8,version,src/game/other_characters/other_characters_2_f2.c,False,False,True
 game,func_00712FC0,0x712fc0,8,version,src/game/other_characters/other_characters_2_f2.c,False,False,True

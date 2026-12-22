@@ -661,12 +661,14 @@ void Job_UnregisterDrawFunctions(void) {
     memset(gJobHooks, 0, sizeof(gJobHooks));
 }
 
-/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c. */
 /* Clears the forced room camera's timer and the camera override kind.
-   File 1 only. */
+   Both games. */
 void reset_camera_notification_duration(void) {
     D_003AEF56[0] = 0;
     D_003AEF75[0] = 0;
+#ifdef VERSION_F2
+    *(u8 *)0x3B31F7 = 0; /* File 2 clears one more byte, at 0x3B31F7 */
+#endif
 }
 
 /* Camera override kind 1 goes to 0; any other kind, including 0, goes to 3.

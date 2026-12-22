@@ -480,7 +480,7 @@ void set_window_text_en(TextWindow *window, char *id) {
     char line[0x40];
     char *eol;
 
-    VER(String_CopyInverted, decode_ff_xor_message_string)(id, text); /* File 2 has its own copy */
+    VER_LABEL(String_CopyInverted, decode_ff_xor_message_string)(id, text); /* File 2 has its own copy */
     if (gEventFlagOwners[D_00360010[0]] == gGamePlayerNo[0] + 1) {
         strcpy(line, text);
         eol = strchr(line, 0xA);

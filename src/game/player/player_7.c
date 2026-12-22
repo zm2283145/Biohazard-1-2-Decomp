@@ -278,7 +278,7 @@ void Char_SlideIntoSpotThenEndState(DrawObjFull *o) {
         w[0] = 10.0f;
         w[2] = 0.0f;
         w[1] = 0.0f;
-        flvecRotY(w, VER(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(w, VER_LABEL(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f);
         ((Vec3 *)o->moveStart)->x += ((Vec3 *)w)->x;
         ((Vec3 *)o->moveStart)->y += ((Vec3 *)w)->y;
         ((Vec3 *)o->moveStart)->z += ((Vec3 *)w)->z;
@@ -302,7 +302,7 @@ void Char_SlideIntoSpotThenEndState(DrawObjFull *o) {
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptionsHalfRate[0] ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, VER(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(v, VER_LABEL(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f);
         ((Vec3 *)o->moveStart)->x += ((Vec3 *)v)->x;
         ((Vec3 *)o->moveStart)->y += ((Vec3 *)v)->y;
         ((Vec3 *)o->moveStart)->z += ((Vec3 *)v)->z;

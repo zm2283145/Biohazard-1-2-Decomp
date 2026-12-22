@@ -19,7 +19,7 @@ void flush_queued_actor_control_publication_candidate(Npc *n);
 void schedule_actor_transition_messages_by_half_counter_modulo_thirty_and_action_candidate(Npc *n);
 void actor_command_post_update_original_noop(Npc *n);
 void initialize_actor_command_state_one_and_mark_slot_record_candidate(Npc *n);
-void func_006F8240(Npc *n);
+void admit_and_publish_actor_command_state_two_then_route_motion_candidate(Npc *n);
 void func_006F8380(Npc *n);
 void func_006F8350(Npc *n);
 void func_006F8330(Npc *n);
@@ -71,7 +71,7 @@ void func_006F80B0(Npc *n) {
         initialize_actor_command_state_one_and_mark_slot_record_candidate(n);
         break;
     case 1:
-        func_006F8240(n);
+        admit_and_publish_actor_command_state_two_then_route_motion_candidate(n);
         break;
     case 2:
         func_006F8380(n);
@@ -126,31 +126,6 @@ void func_006F8DE0(ActorF2 *a) {
     a->moveFlags |= 1;
 }
 
-/* Sets where an NPC walks: straight to a point, or by way of the next route point while the way is blocked.
-   File 2 only. */
-void Npc_WalkTo(Npc *n, f32 *to) {
-    s32 hit;
-
-    switch ((u8)n->scriptStep[3]) {
-    case 0:
-        /* match: through WALK_DST the function comes out 3 instructions shorter. */
-        *(Vec3 *)((f32 *)((s32)n + 0xFFC)) = *(Vec3 *)to;
-        if (Coll_IsBlockedOnGrid0(n->pos, to, 0x4FFFF, 0, &hit) != 1 && !(n->unkF4[0x16C - 0xF4] & 1)) {
-            break;
-        }
-        n->scriptStep[3] = 1;
-        Nav_NextPoint(WALK_DST(n), to, n->pos);
-    case 1:
-        if (Coll_IsBlockedOnGrid0(n->pos, WALK_DST(n), 0x4FFFF, 0, &hit) == 1 || (n->unkF4[0x16C - 0xF4] & 1)) {
-            n->scriptStep[3] = 0;
-        }
-        if (Char_GetDistance(n, WALK_DST(n)) < 50.0f) {
-            n->scriptStep[3] = 0;
-        }
-        break;
-    }
-}
-
 /* Has the NPC stop following player unk103E - 1 (state 0) once the two are in different rooms; returns 1.
    File 2 only. */
 s32 func_006F98C0(ActorF2 *n) {
@@ -163,37 +138,3 @@ s32 func_006F98C0(ActorF2 *n) {
     return 1;
 }
 
-/* Looks for the player the NPC follows, at most once in eight frames after a change; returns whether it has one.
-   File 2 only. */
-s32 refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate(Npc *n) {
-    s32 p;
-
-    if (test_registry_entity_owned_by_current_local_actor(1, n->slot)) {
-        if (n->lookWait2 == 0) {
-            n->findKind = 4;
-            Npc_FindWantedTarget(n);
-            if (n->found == NULL) {
-                p = 0;
-                NPC_MODE2(n, 0);
-            } else {
-                p = n->found->kind + 1;
-            }
-            /* match: reading unk1021[1] by name here comes out 1 instruction shorter. */
-            if (p != *(u8 *)((s32)n + 0x103E)) {
-                n->unk1021[1] = p;
-                queue_actor_control_publication_mode_candidate(n, 3);
-                n->lookWait2 = 8;
-            }
-            if (p == 0) {
-                return 0;
-            }
-        } else {
-            n->lookWait2--;
-            return 0;
-        }
-    } else if (n->unk1021[1] == 0) {
-        NPC_MODE2(n, 0);
-        return 0;
-    }
-    return 1;
-}

@@ -3056,7 +3056,7 @@ void Char_StartReaction(DrawObjFull *o) {
 
 #define WALK_ST_FREE 0x20
 
-#define WALK_NPC(o) ((o)->prevCondition)
+#define WALK_NPC(o) ((o)->isNpc)
 
 #define WALK_NEAR func_006328D0
 
@@ -3071,8 +3071,9 @@ Thing *func_006328D0(DrawObjFull *o, s32 mode, s16 fov, u8 nth, f32 range);
 #define WALK_NEAR Char_FindThingInView
 #endif
 
-/* NOT USED BY FILE 2: its own is in game/player/player_38_f2.c.
-   File 1 only. */
+/* Sets the stick buttons of a character from its stick and the camera; the WALK_ macros above hold what the
+   games read differently.
+   Both games. */
 void Player_SetStickButtons(DrawObjFull *o) {
     s32 dir;
     u8 eight;

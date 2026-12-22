@@ -453,8 +453,7 @@ void Licker_HoldTargetStep(Thing *t) {
 /* Action 3, step 3. Is knocked off the wall or ceiling it holds on to: plays motion 0x24, is pushed away from the
    surface, falls and lands. Written as GiantSpider_JumpOffSurfaceStep: the fall starts at the speed it was pushed off
    with.
-   File 1 only. */
-#ifdef VERSION_F1
+   Both games. */
 void Licker_KnockedOffSurfaceStep(Thing *t) {
     Licker *licker = (Licker *)t;
 
@@ -512,7 +511,7 @@ void Licker_KnockedOffSurfaceStep(Thing *t) {
         break;
     }
 }
-#endif
+
 
 #ifdef VERSION_F1
 /* Action 5, step 1. Stays hidden after it died, with its health back, until its set's timer has run out. Then it
@@ -605,9 +604,12 @@ void Licker_DropInStep(Thing *t) {
     }
 }
 
+#endif
+
 /* The licker picks how to answer its target (keep its distance, go for it, or attack when close), seeing 300 units
    all round from the ceiling and 600 units straight ahead elsewhere; it returns -1 when it stays in step 8.
-   File 1 only. */
+   File 2 has no answer for code 2, and its step numbers are lower (9, 0xA, 0xB, 0xD).
+   Both games. */
 s32 Licker_PickResponseAction(Thing *t) {
     s32 code;
     s32 r;
@@ -630,27 +632,29 @@ s32 Licker_PickResponseAction(Thing *t) {
         t->act[0] = 1;
         t->act[1] = (random_number(1) & 1) + 5;
         break;
+#ifdef VERSION_F1 /* File 2 has no answer for code 2 */
     case 2:
         t->act[0] = 1;
         t->act[1] = (random_number(1) & 1) + 9;
         break;
+#endif
     case 3:
         r = random_number(1) & 0xF;
         if (r < 4) {
             t->act[0] = 1;
-            t->act[1] = 0xC;
+            t->act[1] = VER(0xC, 9);
         } else if (r < 6) {
             t->act[0] = 1;
             if (t->posture == 2) {
-                t->act[1] = 0xE;
+                t->act[1] = VER(0xE, 0xB);
             } else {
-                t->act[1] = 0xC;
+                t->act[1] = VER(0xC, 9);
             }
         } else if (r < 8 && t->prevAct[0] != 2) {
             Licker_ChooseCloseAttack(t);
         } else {
             t->act[0] = 1;
-            t->act[1] = 0xD;
+            t->act[1] = VER(0xD, 0xA);
         }
         break;
     case 4:
@@ -659,14 +663,14 @@ s32 Licker_PickResponseAction(Thing *t) {
     default:
         t->act[0] = 1;
         if (t->unkC27 == 6 && t->posture != 2) {
-            t->act[1] = 0x10;
+            t->act[1] = VER(0x10, 0xD);
         } else if (t->unkC27 == 4) {
             if (t->act[1] == 8) {
                 return -1;
             }
             t->act[1] = 8;
         } else {
-            t->act[1] = 0xD;
+            t->act[1] = VER(0xD, 0xA);
         }
         break;
     }
@@ -674,6 +678,8 @@ s32 Licker_PickResponseAction(Thing *t) {
     t->act[3] = 0;
     return code;
 }
+
+#ifdef VERSION_F1
 
 /* The licker picks its next action toward its target unless scenario 2 sends it elsewhere first, idling when the
    target interests it too little and turning to face it first when it is well to the side.
