@@ -190,6 +190,185 @@ void Job_ReleaseCameraAndPlayerFlag(u8 *j) {
     Job_Clear(j);
 }
 
+/* The job of the two-model choice: which model (2 or 3 of the room) is picked, and the one that blinks. */
+typedef struct {
+    s32 flag;           /* 0x60 */
+    s32 unk64;          /* 0x64 */
+    u8 unk68[4];
+    s32 choice;         /* 0x6C: the model id picked, 2 or 3 */
+    u8 unk70[0xAA - 0x70];
+    u16 blink;          /* 0xAA: the blink (and wait) counter */
+    s32 model;          /* 0xAC: the room model slot in use */
+} PickWork;
+
+typedef struct {
+    u8 pad0[4];
+    s8 step;            /* 0x04 */
+    u8 pad5[0x60 - 5];
+    PickWork w;         /* 0x60 */
+    u8 padB0[0x100 - 0xB0];
+    u8 player;          /* 0x100 */
+} PickModelJob;
+
+extern u32 gMenuPad[];
+extern u32 D_0048C020[];
+extern u32 D_0048AD9C[];
+extern u32 D_0048AC14[];
+void publish_selected_notification_ID_duration_and_active_record_candidate(u8 n, u16 v);
+void *create_callback_task(void *owner, void *fn);
+u8 resolve_resource_byte_id_table32(u8 id);
+void RoomCamera_ReleaseForced(void);
+s32 test_selected_control_lock_byte_or_player_BA0_mask80000_candidate(void);
+void display_indexed_task_message_without_extra_parameter_candidate(s32 msg, u16 color);
+void play_bank_sound_default(s32 id, s32 a);
+void Task_SlideRoomModelAlongY(void *task);
+void EvFlag_PutAsOurs(s32 id, s32 on);
+
+/* The two-model choice of the room: our player is held (reaction 5) while left and right pick model 2 or 3, the
+   picked one blinking; confirming slides it along y (Task_SlideRoomModelAlongY) and then, unless event flag 0x7B is
+   set (message 0xA2), sets event flag 0x7A, and 0x96 too when the pick fits player flags 0x26 to 0x29. Cancelling ends it
+   (turning player flag 0x39 off and 0x3D on when 0x39 is set).
+   File 1 only. */
+void Job_PickOneOfTwoModels(PickModelJob *j) {
+    PickWork *w = &j->w;
+    u8 *shown = D_00470090;
+    u8 *t;
+    u32 pad;
+
+    if ((gPlayers[gGamePlayerNo[0]].status & 0x20000) ||
+        test_selected_control_lock_byte_or_player_BA0_mask80000_candidate()) {
+        j->step = 6;
+    }
+    switch (j->step) {
+    case 0:
+        j->step = 1;
+        Actor_QueueReaction(&gPlayers[gGamePlayerNo[0]], 5);
+        FIELD(&gPlayers[gGamePlayerNo[0]], u8, 0xAD4) = 2;
+        publish_selected_notification_ID_duration_and_active_record_candidate(2, 0xFFFF);
+        return;
+    case 1:
+        j->step = 3;
+        w->choice = 2;
+        break;
+    case 3:
+        j->step = 5;
+        w->unk64 = 0x4650;
+        display_indexed_task_message_without_extra_parameter_candidate(0xA1, 0x28);
+        w->blink = 20;
+        break;
+    case 5:
+        pad = gMenuPad[0];
+        if (pad & 4) {
+            w->model = resolve_resource_byte_id_table32(3);
+            shown[w->model + 0x8A0] &= 0x7F;
+            w->choice = 2;
+            request_bank2_sound_remapped(NULL, 0xA9);
+        } else if (pad & 8) {
+            w->model = resolve_resource_byte_id_table32(2);
+            shown[w->model + 0x8A0] &= 0x7F;
+            w->choice = 3;
+            request_bank2_sound_remapped(NULL, 0xA9);
+        }
+        pad = D_0048C020[0];
+        if (pad & 0x20) {
+            j->step = 8;
+            play_bank_sound_default(0xC, 0);
+            w->model = resolve_resource_byte_id_table32(2);
+            shown[w->model + 0x8A0] &= 0x7F;
+            w->model = resolve_resource_byte_id_table32(3);
+            shown[w->model + 0x8A0] &= 0x7F;
+        } else if (pad & 0x10) {
+            j->step = 6;
+            w->model = resolve_resource_byte_id_table32(2);
+            shown[w->model + 0x8A0] &= 0x7F;
+            w->model = resolve_resource_byte_id_table32(3);
+            shown[w->model + 0x8A0] &= 0x7F;
+        } else {
+            w->model = resolve_resource_byte_id_table32(w->choice);
+            if (--w->blink == 0) {
+                w->blink = 20;
+            }
+            if (w->blink < 11) {
+                shown[w->model + 0x8A0] |= 0x80;
+            } else if (--w->blink < 21) {
+                shown[w->model + 0x8A0] &= 0x7F;
+            }
+        }
+        break;
+    case 6:
+        j->step = 7;
+        w->model = resolve_resource_byte_id_table32(2);
+        shown[w->model + 0x8A0] &= 0x7F;
+        w->model = resolve_resource_byte_id_table32(3);
+        shown[w->model + 0x8A0] &= 0x7F;
+        break;
+    case 7:
+        j->step = 10;
+        if (D_0048AC14[0] & 0x2000000) {
+            PlayerFlag_Put(0x39, 0, j->player);
+            PlayerFlag_Put(0x3D, 1, j->player);
+        }
+        break;
+    case 8:
+        if (--w->blink > 0) {
+            break;
+        }
+        j->step = 9;
+        w->blink = 60;
+        if ((t = create_callback_task(j, Task_SlideRoomModelAlongY)) != NULL) {
+            t[6] = resolve_resource_byte_id_table32(w->choice);
+        }
+        break;
+    case 9:
+        if (--w->blink > 0) {
+            break;
+        }
+        j->step = 10;
+        if (D_0048AD9C[0] & 0x8000000) {
+            display_indexed_task_message_without_extra_parameter_candidate(0xA2, 0x28);
+            break;
+        }
+        if (D_0048AC14[0] & 0x40) {
+            if (w->choice == 2) {
+                EvFlag_PutAsOurs(0x7A, 1);
+            } else {
+                EvFlag_PutAsOurs(0x7A, 1);
+                EvFlag_PutAsOurs(0x96, 1);
+            }
+        }
+        if (D_0048AC14[0] & 0x80) {
+            if (w->choice == 2) {
+                EvFlag_PutAsOurs(0x7A, 1);
+            } else {
+                EvFlag_PutAsOurs(0x7A, 1);
+                EvFlag_PutAsOurs(0x96, 1);
+            }
+        }
+        if (D_0048AC14[0] & 0x100) {
+            if (w->choice == 2) {
+                EvFlag_PutAsOurs(0x7A, 1);
+                EvFlag_PutAsOurs(0x96, 1);
+            } else {
+                EvFlag_PutAsOurs(0x7A, 1);
+            }
+        }
+        if (D_0048AC14[0] & 0x200) {
+            if (w->choice == 2) {
+                EvFlag_PutAsOurs(0x7A, 1);
+                EvFlag_PutAsOurs(0x96, 1);
+            } else {
+                EvFlag_PutAsOurs(0x7A, 1);
+            }
+        }
+        break;
+    case 10:
+        RoomCamera_ReleaseForced();
+        Actor_QueueReaction(&gPlayers[gGamePlayerNo[0]], 0);
+        Job_Clear(j);
+        break;
+    }
+}
+
 /* Spawns a pose shot, effect 142 and a blue light at one of two preset positions (picked by the job), plays sound
    198 and ends the job.
    File 1 only. */

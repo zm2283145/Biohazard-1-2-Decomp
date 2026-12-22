@@ -1,5 +1,5 @@
 {
-  "inputs": "2e5ad2023853f6186a7b6b23b03389effe3a4028eebebaa359a8e672b58b5d1c",
+  "inputs": "348edc9df67fbc81b054e113e580f49ab0fae040bf9276b4d0b1dd10a2f91206",
   "tools": {
     "us_gameplay.py": "d255c837b2640310137ec5a89c68102b254ad3dbb8c75a875300cad6a5d39a18",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,10 +9,15 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "19e3c5a5815444dc2d98f13f2fd97bdda3a8cf8da0d3f54d44abbb8f851748e2",
-    "objects": "ca04de9b60b9b0ff8939acde0098241c8ba978fb58a8fa9cc53337a0f82b2896",
-    "report": "1b8e9e2259c948edc104fc9aa9544ff4220da76ea08402099a211db2e705091b",
+    "audit": "30ba230623ddb18da95ed2c3e2356033d75228543b64fb08345bc8cdb947716e",
+    "objects": "be92281185fa732f7d9597f1ec980ddfcddd3c6d8139c21bcac6050fb9b89bab",
+    "report": "878b3425ddec414411d615a79a3b5acc400c3b22afb775aa08bc7a8e9f11c7a7",
     "tables": [
+      {
+        "name": "Job_RunCodeMenuForTwoFlags",
+        "address": 7290800,
+        "size": 28
+      },
       {
         "name": "Job_SlideTwoDoorSlots",
         "address": 7290832,
@@ -639,6 +644,11 @@
         "size": 28
       },
       {
+        "name": "Job_PickOneOfTwoModels",
+        "address": 7308752,
+        "size": 44
+      },
+      {
         "name": "Job_TurnRoomModelsAndBack",
         "address": 7308800,
         "size": 32
@@ -654,9 +664,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "920c25fe15a67981d53d9a8b87e461cb3c12fb65fb91521dac0bb7a606f85115",
-    "objects": "18bac1d2bf8c7ee0ea83bd24279fd17380c927c8520e68a9a1e6eda8ca5828f2",
-    "report": "970304ab2ce55ad4ff70a88d879d01a299cd5170f307b48a147ca4e0891c1847",
+    "audit": "a4fc265a797d5a450192609aaeaf756faeaed0b9a3fc53c456fee72f7caf2813",
+    "objects": "84edb0c8997bddcbcc106a8432eb9a95cc9f59d8c9964d9d3e1386dfd2ea3069",
+    "report": "79eabb97b8cdddd97e5a0f0263b5fbdd77deffbcddefd5801484fadddf398ef7",
     "tables": [
       {
         "name": "func_007100D0",

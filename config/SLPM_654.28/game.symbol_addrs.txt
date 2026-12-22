@@ -1071,8 +1071,10 @@ dispatch_work_class_callback_through = 0x005446E0; // type:func guess
 Job_RollRoomPairFlags = 0x00544770; // type:func
 // src: BEHAVIOUR asks with a draw callback, then Char_Recover(3,3) and a second message; a draft
 Job_AskThenRecoverPlayer = 0x00544A80; // type:func guess
-// src: COMMUNITY unverified community label (high)
-tick_work_four_digit_flag_selected_code_confirmation_candidate = 0x00544BC0; // type:func
+// src: BEHAVIOUR code menu: compares the digits with a code picked by player flags (event flag args[0]) or a shared one (args[0] + 1), each set once
+Job_RunCodeMenuForTwoFlags = 0x00544BC0; // type:func
+// src: BEHAVIOUR the four codes of Job_RunCodeMenuForTwoFlags: three picked by player flags, then the shared one
+D_006D4F40 = 0x006D4F40; // size:0x10
 // src: BEHAVIOUR cursor 0 to 2, three flags decide reply 1 to 3, reply 3 plays a sound; step 3 frees the room camera and the player
 Job_AskThreeChoicesThenReply = 0x00545050; // type:func
 // src: BEHAVIOUR a job step: a yes/no prompt that waits until every player is in room 0x21, then sets three flags
@@ -1087,6 +1089,10 @@ Job_AskThenSwapNotices = 0x00545A30; // type:func
 Job_AskThenSetThreeFlags = 0x00545C80; // type:func
 // src: BEHAVIOUR starts two child tasks that slide a room model in two moves; render mask bit between; timer; cancel flag
 Job_SlideTwoDoorSlots = 0x00545EB0; // type:func
+// src: BEHAVIOUR the lift menu: dims rooms not unlocked, up and down pick another unlocked room or cancel; picking sends the zone there
+Job_RunLiftMenu = 0x00546210; // type:func
+// src: BEHAVIOUR the six lifts of Job_RunLiftMenu and Job_ReturnPlayerFromZone: room, kind-1 zone and first room model each (sized as its C)
+D_006D5390 = 0x006D5390; // size:0x50
 // src: BEHAVIOUR six rooms in a table; takes a spot from the room's kind-1 zone; reaction 29 then 39
 Job_ReturnPlayerFromZone = 0x00546980; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -1376,6 +1382,8 @@ initialize_action2a_motion_transition = 0x00559220; // type:func guess
 play_action2a_descriptor709268 = 0x00559310; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 play_action2a_descriptor709270 = 0x00559480; // type:func guess
+// src: BEHAVIOUR motion kind 0x30: walks to a spot 10 ahead, slides in on motion D_006D5950, and past frame 130 goes on to state 0xC1, 0xBF or 0xC0 by step
+Char_SlideIntoSpotThenEndState = 0x005595F0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 play_action30_descriptor709288 = 0x00559BF0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -6758,6 +6766,8 @@ CodeEntry_EditDigitsAndWriteGlyphs = 0x006C98C0; // type:func
 CodeEntry_WriteGlyphs = 0x006C9A60; // type:func
 // src: BEHAVIOUR if the forced room camera is the job's, clears it; reaction 0 for the local player; drops the job's player flag; ends the job
 Job_ReleaseCameraAndPlayerFlag = 0x006C9AE0; // type:func
+// src: BEHAVIOUR left and right pick room model 2 or 3 (the pick blinks); confirming slides it and sets event flags 0x7A and maybe 0x96
+Job_PickOneOfTwoModels = 0x006CB420; // type:func
 // src: COMMUNITY unverified community label (high)
 signal_category_nine_variant = 0x006C9BA0; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -6766,8 +6776,6 @@ tick_actor_category_ten_three_condition_model_reveal_sequence_candidate = 0x006C
 Job_StepPairVerticalCurve = 0x006CA820; // type:func
 // src: COMMUNITY unverified community label (high)
 tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate = 0x006CA940; // type:func
-// src: COMMUNITY unverified community label (high)
-tick_actor_category_thirteen_binary_model_selection_sequence_candidate = 0x006CB420; // type:func
 // src: BEHAVIOUR a pose shot, effect 0x8E and a blue light at one of two preset positions, sound 0xC6, then ends
 Job_SpawnShotEffectAndLight = 0x006CBA20; // type:func
 // src: BEHAVIOUR turns the room models one way and back, then frees the player

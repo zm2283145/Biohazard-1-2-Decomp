@@ -779,8 +779,6 @@ extern u32 D_00709230[];
 extern u32 D_00709240[];
 extern u32 D_00709250[];
 extern u32 D_00709270[];
-extern u32 D_00709600[];
-extern u32 D_00709650[];
 extern u32 D_00709680[];
 extern u32 D_007097E0[];
 extern u32 D_00709980[];
@@ -834,6 +832,5 @@ extern u32 D_0070E080[];
 extern u32 D_0070E0D0[];
 extern u32 D_0070E160[];
 extern u32 D_0070E190[];
-extern u32 D_0070E1D0[];
 
 #endif

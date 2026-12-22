@@ -510,6 +510,7 @@ Drafts that do not match the game yet: `serialize_actor_state_message_candidate`
 | `initialize_action2a_motion_transition` | Plays the motion D_006D5930 of action 0x2A and stays in it |
 | `play_action2a_descriptor709268` | Plays the motion D_006D5938 of action 0x2A, then puts the actor back in action 1, standing (motion 0x2050) |
 | `play_action2a_descriptor709270` | As play_action2a_descriptor709268, with the motion D_006D5940 |
+| `Char_SlideIntoSpotThenEndState` | Motion kind 0x30 at a spot 10 ahead of it: walks there (unless within 40), then slides into place on motion D_006D5950. Past frame 130 of it, step 2 goes on to action one state 0xC1, step 3 to 0xBF and step 4 to 0xC0 (the last two telling the others) |
 | `configure_animation_from_actor_resource518_then_store_selected_motion_halfword` | Starts a motion of the player's own set (motions[1]) on a layer and records its id there |
 | `initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch` | Sets up a follower's render fields (scale 1, visible), moves it to its next action and clears a 22-byte scratch area |
 | `count_matching_resource_contents_across_actor_four_and_thirty_two_slot_banks_candidate` | How many items of id code are among the character's 4 extra items and the 32 at 0xC88 |
@@ -1355,6 +1356,7 @@ Drafts that do not match the game yet: `func_00661020`.
 | Function | What it does |
 |---|---|
 | `Job_AskThenRecoverPlayer` | args[1] is the question |
+| `Job_RunCodeMenuForTwoFlags` | Runs the code menu while the room offers it: confirm, edit, then compare the digits with the code picked by player flags args[3]/args[4] (setting event flag args[0]) or with the shared code (setting args[0] + 1). Each flag is set only once, and the message after says which. Our player being busy ends it |
 
 ### [scripted_actor_motion.c](scripted_actor_motion.c)
 

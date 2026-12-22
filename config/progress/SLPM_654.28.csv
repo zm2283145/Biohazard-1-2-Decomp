@@ -5811,7 +5811,7 @@ game,dispatch_work_class_callback_through,0x5446e0,132,shared,src/game/not_sorte
 game,Job_RollRoomPairFlags,0x544770,488,version,src/game/player/recovery_prompt_f1.c,False,False,True
 game,Job_SpawnShotAndEffectsFromTables,0x544960,288,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
 game,Job_AskThenRecoverPlayer,0x544a80,308,version,src/game/player/recovery_prompt_f1.c,False,False,True
-game,tick_work_four_digit_flag_selected_code_confirmation_candidate,0x544bc0,1164,original,,False,False,True
+game,Job_RunCodeMenuForTwoFlags,0x544bc0,1164,version,src/game/player/recovery_prompt_f1.c,False,False,True
 game,Job_AskThreeChoicesThenReply,0x545050,1064,draft,src/game/not_sorted_yet/not_sorted_yet_27.c,False,True,True
 game,Job_AskAllInRoomThenSetFlags,0x545480,644,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,patch_selected_color_markup,0x545710,184,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
@@ -5820,7 +5820,7 @@ game,Room_StartPairCurveOnce,0x545840,484,version,src/game/player/recovery_promp
 game,Job_AskThenSwapNotices,0x545a30,588,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,Job_AskThenSetThreeFlags,0x545c80,556,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,Job_SlideTwoDoorSlots,0x545eb0,860,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
-game,func_00546210,0x546210,1904,original,,False,False,True
+game,Job_RunLiftMenu,0x546210,1904,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
 game,Job_ReturnPlayerFromZone,0x546980,488,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
 game,instantiate_scene_render_program_work,0x546b70,700,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,initialize_scene_texture_color_and_render_program_workers_candidate,0x546e30,120,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
@@ -6043,7 +6043,7 @@ game,initialize_action2a_motion,0x559130,232,shared,src/game/player/player_7.c,F
 game,initialize_action2a_motion_transition,0x559220,232,shared,src/game/player/player_7.c,False,False,True
 game,play_action2a_descriptor709268,0x559310,360,shared,src/game/player/player_7.c,False,False,True
 game,play_action2a_descriptor709270,0x559480,360,shared,src/game/player/player_7.c,False,False,True
-game,func_005595F0,0x5595f0,1532,original,,False,False,True
+game,Char_SlideIntoSpotThenEndState,0x5595f0,1532,shared,src/game/player/player_7.c,False,False,True
 game,play_action30_descriptor709288,0x559bf0,444,shared,src/game/player/player_6.c,False,False,True
 game,play_hidden_flag_action30,0x559db0,388,shared,src/game/player/player_2.c,False,False,True
 game,play_action30_descriptor709298,0x559f40,444,shared,src/game/player/player_6.c,False,False,True
@@ -10163,7 +10163,7 @@ game,signal_category_nine_variant,0x6c9ba0,212,shared,src/game/not_sorted_yet/no
 game,tick_actor_category_ten_three_condition_model_reveal_sequence_candidate,0x6c9c80,2976,original,,False,False,True
 game,Job_StepPairVerticalCurve,0x6ca820,288,shared,src/game/not_sorted_yet/job_step_pair_vertical_curve.c,False,False,True
 game,tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate,0x6ca940,2780,original,,False,False,True
-game,tick_actor_category_thirteen_binary_model_selection_sequence_candidate,0x6cb420,1524,original,,False,False,True
+game,Job_PickOneOfTwoModels,0x6cb420,1524,version,src/game/not_sorted_yet/not_sorted_yet_38_f1.c,False,False,True
 game,Job_SpawnShotEffectAndLight,0x6cba20,236,version,src/game/not_sorted_yet/not_sorted_yet_38_f1.c,False,False,True
 game,Job_TurnRoomModelsAndBack,0x6cbb10,1004,version,src/game/not_sorted_yet/not_sorted_yet_38_f1.c,False,False,True
 game,Job_PutFlagsByItemCountAndPair,0x6cbf00,832,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True

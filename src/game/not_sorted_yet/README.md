@@ -798,6 +798,7 @@ Drafts that do not match the game yet: `select_admitted_response_motion_avoiding
 | `Effect_PlaceAtWeaponMuzzle` | Places an effect at its weapon's muzzle: the offset and matrix follow the weapon the holder has in hand |
 | `Effect_CreateOwnedByMode` | Creates an effect owned by a character, picked from a table by its mode and variant, at an offset and optional matrix |
 | `Job_SlideTwoDoorSlots` | A job that slides two room models (door slots) in two moves each: it starts one child task per model, waits for each move to end (with a render-mask bit set ... |
+| `Job_RunLiftMenu` | The lift menu: it takes our player into the lift's zone, dims the models of the rooms not unlocked (player flags 0x10 to 0x15), shows message 0xE, then lets up and down pick one of the other unlocked rooms or cancel. Picking one sends the zone there (setting player flag args[2]); cancelling puts the player back at the zone's spot and sets event flag args[1] |
 | `Job_ReturnPlayerFromZone` | A job for six rooms: it takes the room's kind-1 zone, remembers the zone's facing, position and scale as the character's return spot (reaction 29); once the ... |
 | `Effect_SpawnThreeAtSpot` | Makes three effects at a spot: ids 60 and 61 at the spot turned by a yaw, and id 62 on the floor under a turned offset (it fades out); plays a sound when one ... |
 | `Effect_RunOwnerParticleBursts` | Runs an effect's bursts of particles on its owner: one every 15 to 30 frames, and six or ten every frame, as the owner's flags ask; ends the effect when the ... |
@@ -1108,6 +1109,7 @@ Drafts that do not match the game yet: `Zone_OnDoorTouched`.
 |---|---|
 | `Task_SlideModelSlotKeyframes` | Slides a model slot along a keyframed horizontal path in two moves with a delay between them, tells the job that started it when each move is done, and ... |
 | `Job_ReleaseCameraAndPlayerFlag` | Lets go of the room camera this job held (if it is still the current one), puts the local player's character back to reaction 0, drops the job's player flag ... |
+| `Job_PickOneOfTwoModels` | The two-model choice of the room: our player is held while left and right pick model 2 or 3, the picked one blinking. Confirming slides it along y and then, unless event flag 0x7B is set (message 0xA2), sets event flag 0x7A, and 0x96 too when the pick fits player flags 0x26 to 0x29. Cancelling ends it |
 | `Job_TurnRoomModelsAndBack` | Turns the room's models one way as they sink and back as they rise, then frees the player and shows a message |
 | `Job_SpawnShotEffectAndLight` | Spawns a pose shot, effect 142 and a blue light at one of two preset positions (picked by the job), plays sound 198 and ends the job |
 
