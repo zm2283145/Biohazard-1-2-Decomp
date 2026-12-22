@@ -1418,7 +1418,7 @@ void draw_room_time_or_short_time_warning(s8 *w) {
         ui_draw_set_size(0x10);
         if (D_0062EB80[0] > 10) {
             draw_lobby_text(0x1E8, 0x20, 1, text);
-            draw_lobby_text(US_F1(0x1A0, 0x1B8), 0x20, 1, *D_005DE2D4[0]);
+            draw_lobby_text(0x1B8, 0x20, 1, *D_005DE2D4[0]);
         } else if (D_0062EB80[0] <= 10 && D_0062EB80[0] != 0) {
             draw_lobby_text(US_F1(0x1A0, 0x1B8), 0x20, 1, *D_005DE2D0[0]);
         }

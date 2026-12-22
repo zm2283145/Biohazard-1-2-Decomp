@@ -637,8 +637,15 @@ void func_005D32A0(NET_RES(res)) {
 void func_005D3380(NET_RES(res)) {
     NET_RES_TAKE(res)
     if (res.val == 0) {
+#ifdef VERSION_F1_US
+        u16 num; /* SLUS_207.65 keeps the room number in a local of its own */
+
+        cnetGet_Room_LastRecvNumber(&num);
+        cnLBS_Get_MatchEntryJoinUser(num, D_0062E682, D_0062E684);
+#else
         cnetGet_Room_LastRecvNumber((u16 *)((u8 *)&res + 6));
         cnLBS_Get_MatchEntryJoinUser(res.unk6, D_0062E682, D_0062E684);
+#endif
     } else {
         D_0062E682[0] = 0;
         D_0062E684[0] = 0;

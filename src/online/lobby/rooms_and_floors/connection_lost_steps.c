@@ -55,6 +55,9 @@ void route_connection_ended_steps(u8 *o) {
     case 5:
     case 6:
     case 7:
+#ifdef VERSION_F1_US
+    case 8: /* SLUS_207.65 has one more way to end (its table at 0x624BC0) */
+#endif
         func_005A9280((NetFrontWork *)o);
         break;
     }
