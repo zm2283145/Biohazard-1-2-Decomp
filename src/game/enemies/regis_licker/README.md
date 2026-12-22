@@ -95,7 +95,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 1 only.**
 
-### [regis_licker_pull_held_victim_f1.c](regis_licker_pull_held_victim_f1.c)
+### [regis_licker_tongue_snare.c](regis_licker_tongue_snare.c)
 
 **File 1 only.**
 

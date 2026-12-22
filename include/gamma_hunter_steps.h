@@ -44,7 +44,7 @@ void func_0057E910(Thing *t);
 void GammaHunter_WalkRoute(Thing *t);
 
 /* Attacks. */
-void func_0057FC50(Thing *t);
+void GammaHunter_LungeFromWaterStep(Thing *t);
 void GammaHunter_StepSwallowPull(Thing *t);
 void GammaHunter_GrabAttackStep(Thing *t);
 void GammaHunter_GrabSwallowFront(Thing *t);

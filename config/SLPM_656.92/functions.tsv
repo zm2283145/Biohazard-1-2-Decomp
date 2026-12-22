@@ -683,7 +683,7 @@ game	0057F520	230	GammaHunter_LeapStep	C	582BF0 55EB00 55EFB0 5F2B60 582030
 game	0057F8C0	156	GammaHunter_GlideToSavedSpot	C	582BF0 55EFB0 55EB00
 game	0057FB30	8	GammaHunter_Attack	C	
 game	0057FB50	64	GammaHunter_BehindAttackStep	C	57DF80 582BF0 5ABDA0 55EB00 582310
-game	0057FC50	236	func_0057FC50	left	549660 5F2B60 582310 582BF0 55EB00 5ABDA0 57E600
+game	0057FC50	236	GammaHunter_LungeFromWaterStep	C	549660 5F2B60 582310 582BF0 55EB00 5ABDA0 57E600
 game	00580000	214	GammaHunter_StepSwallowPull	C	582BF0 549660 55EB00 582310
 game	00580360	73	GammaHunter_GrabAttackStep	C	582BF0 5ABDA0 55EB00 582310 57E600
 game	00580490	158	GammaHunter_GrabSwallowFront	left	582BF0 55EFB0 55EB00 582310
@@ -728,7 +728,7 @@ game	00584030	57	RegisLicker_TurnToFaceTargetStep	C	5855F0 55EFB0 5850C0 6115B0 
 game	00584120	39	RegisLicker_WaitInvulnerableStep	C	5855F0 55EFB0 585290 55EB00
 game	005841C0	8	RegisLicker_RunAttackAction	C	
 game	005841E0	87	RegisLicker_PitchedAttackStep	C	5856D0 5ABDA0 55EB00 585290 585940
-game	00584340	255	func_00584340	left	5855F0 55EFB0 5ABDA0 55EB00 5850C0 57E600 585290 57C7A0
+game	00584340	255	RegisLicker_TongueSnare	C	5855F0 55EFB0 5ABDA0 55EB00 5850C0 57E600 585290 57C7A0
 game	00584740	189	f2_func_00584740	left	5855F0 55EFB0 6115B0 55EB00 545910 5850C0 585290
 game	00584A40	123	RegisLicker_TripleSlash	C	5855F0 55EFB0 55EB00 5ABDA0 5850C0
 game	00584C30	18	RegisLicker_RunHurtAction	C	
@@ -1421,7 +1421,7 @@ game	005C54F0	58	Msg_MarkPlayerAcknowledged	C	6B4BC0
 game	005C55E0	5	Msg_TestLocalAck	C	
 game	005C5600	27	Msg_LoadAckFlags	C	6B4BC0
 game	005C5670	2	func_005C5670	C	
-game	005C5680	70	func_005C5680	left	
+game	005C5680	70	test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate	C	
 game	005C57A0	83	test_actor_flags_and_mode_specific_resource_action_blocking_candidate	C	5C5680
 game	005C58F0	74	func_005C58F0	left	
 game	005C5A20	41	func_005C5A20	C	
@@ -2044,7 +2044,7 @@ game	005FD890	510	func_005FD890	left	5FD3D0 549660 613780 5FE5F0 5FC950 57C820 5
 game	005FE090	181	func_005FE090	left	549660 5FF800 6115B0
 game	005FE370	157	Licker_ProbeSurfaces	C	549660
 game	005FE5F0	67	Licker_SnapToSurface	C	549660
-game	005FE700	157	func_005FE700	left	5F2B60
+game	005FE700	157	Licker_PitchToSlope	C	5F2B60
 game	005FE980	45	Licker_StartFall	C	
 game	005FEA40	53	request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40	C	57CC60 55EB00
 game	005FEB20	225	prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate	left	57C7A0 5FEA40 55F640 55F600
@@ -2515,7 +2515,7 @@ game	0062D730	148	func_0062D730	left	630A40 57B350 613780 55EB00 62DBE0
 game	0062D980	85	func_0062D980	C	630A40 55EFB0 57B350 613780 630940 62DBE0 62DAE0 55EB00
 game	0062DAE0	61	reroll_actor_step	C	62E560
 game	0062DBE0	112	select_actor_target_response_then_adjust_approach_turn_and_restore_phase	C	62DAE0 62E010 62E560
-game	0062DDA0	155	func_0062DDA0	left	630D70
+game	0062DDA0	155	Scissortail_ChooseTargetAction	C	630D70
 game	0062E010	87	choose_response_action	C	57A8E0 62DDA0
 game	0062E170	22	func_0062E170	C	62E320 62E1D0
 game	0062E1D0	84	func_0062E1D0	left	62E320 62DBE0
@@ -2564,7 +2564,7 @@ game	006332C0	57	refresh_actor_b9b_class_from_flags_and_percentage_candidate	C
 game	006333B0	26	func_006333B0	C	63B140 65D140
 game	00633420	62	select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate	C	5CA1F0 63B140 65D140
 game	00633520	5	set_actor_flag400_and_reset_motion_candidate	C	5CA1F0
-game	00633540	124	func_00633540	left	6340E0 5C8A10 5CA1F0 63B140 65D140 6332C0 5A4BF0 55EFB0 633520
+game	00633540	124	Char_EnterDownOrDead	C	6340E0 5C8A10 5CA1F0 63B140 65D140 6332C0 5A4BF0 55EFB0 633520
 game	00633730	76	adjust_actor_signed_health_with_mode_clamp_and_zero_result_candidate	C	
 game	00633860	59	gate_actor_health_adjustment_and_refresh_remote_class_candidate	C	633730 6332C0
 game	00633950	119	Char_ChangeVirusGauge	C	63BBD0 63BD60 63BE40
@@ -4257,7 +4257,7 @@ game	006BCE70	34	remember_far_player_position	C
 game	006BCF00	49	func_006BCF00	left	
 game	006BCFD0	77	load_storage_cells	C	6BD890 588CC0
 game	006BD110	64	refresh_player_ui_status_bytes	C	5CA990 5CAA50
-game	006BD210	87	rebuild_menu_player_list	left	6BD110
+game	006BD210	87	rebuild_menu_player_list	C	6BD110
 game	006BD370	19	reset_selected_player_if_unlisted	C	
 game	006BD3C0	305	func_006AD960	left	6BABD0 6BD890 588CC0 6BCFD0
 game	006BD890	176	fill_item_cell_text	C	6C93B0

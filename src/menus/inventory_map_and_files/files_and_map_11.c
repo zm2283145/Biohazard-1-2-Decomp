@@ -63,9 +63,10 @@ extern u16 gOptionsRoom[];    /* the current room id */
 s32 get_session_mode_byte(void);
 s32 test_any_room_owner_by_session_mode(s32 player);
 
-#ifdef VERSION_F1
+
 /* Rebuilds the menu's player list: our player first, then the others who are shown, 0xFF for the rest.
-   File 1 only. */
+   File 2 tests its own status bits (0x70).
+   Both games. */
 void rebuild_menu_player_list(void) {
     s32 n;
     s32 i;
@@ -81,7 +82,7 @@ void rebuild_menu_player_list(void) {
             continue;
         }
         if (get_session_mode_byte() == 1) {
-            if (rec->status & 0x4A0) {
+            if (rec->status & VER(0x4A0, 0x70)) {
                 if (rec->room == gOptionsRoom[0]) {
                     D_0023BFBC->players[n] = i;
                     refresh_player_ui_status_bytes(i);
@@ -103,4 +104,4 @@ void rebuild_menu_player_list(void) {
         n++;
     }
 }
-#endif
+

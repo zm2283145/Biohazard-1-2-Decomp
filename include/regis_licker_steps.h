@@ -27,7 +27,7 @@ void RegisLicker_Init(Thing *t);   /* takes its own view of the thing; see regis
 void func_00584E10(Thing *t);
 
 /* Attacks. */
-void func_00584340(Thing *t);
+void RegisLicker_TongueSnare(Thing *t);
 void RegisLicker_TripleSlash(Thing *t);
 void f2_func_00584740(Thing *t);
 #endif

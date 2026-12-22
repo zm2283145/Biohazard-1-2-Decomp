@@ -920,7 +920,7 @@ Drafts that do not match the game yet: `lookup_first_nonzero_actor_motion_varian
 | `func_0062D320` | The same step handler with motion 0x27, for the kind that also sets byte 0x32 to 0xFF; it hands over to action 4, step 1 |
 | `func_0062D410` | Fade-out step handler: step 0 sets the timers to 60 ticks (over gFrameStep); step 1 fades the actor's colour and alpha to 0 as the timer runs down, then hands ... |
 | `reroll_actor_step` | Saves the actor's action and step and restarts it in action 1: steps 0 to 3 are followed by a new one of them at random (mostly 2), any other by step 0, with ... |
-| `choose_response_action` | Picks the actor's next action from the interaction response code for its target: code 1 gives action 1 step 6 or 7 by chance; code 3 runs func_0062DDA0 when ... |
+| `choose_response_action` | Picks the actor's next action from the interaction response code for its target: code 1 gives action 1 step 6 or 7 by chance; code 3 runs Scissortail_ChooseTargetAction when ... |
 | `func_0062E170` | Picks the actor's next step: while it has health left, restarts action 1 or hands over to func_0062E1D0 by its second action byte; otherwise starts action 4, ... |
 | `func_00630260` | While its set's byte 0x39 is set and it is not in action 1 step 9 or 0xA, keeps the enemy hidden |
 | `func_00630BD0` | Starts the motion for the actor's step: 0x27 in action 4, 0 in action 5, otherwise the one named by its fourth action byte, then activates the track banks |

@@ -10,7 +10,7 @@
 #include "vu0.h"
 
 typedef struct {
-    u8 pad0[0xBA0];
+    u8 pad0[VER(0xBA0, 0xBB8)];
     u32 targetFlags;
 } ScissortailTargetView;
 

@@ -1,12 +1,18 @@
 // cc: mwcps2-3.0b52-030722 -O4,s -str readonly
 /* BOTH GAMES | game > enemies > licker > licker_choose_close_attack.c */
-/* Ground slope pitch alignment for the File 1 Licker (type 0). */
+/* Ground slope pitch alignment for the Licker (type 0). */
 
 #include "licker.h"
+#include "options.h"
 
-#ifdef VERSION_F1
+#ifdef VERSION_F2
+#define D_006DBD50 D_0071D9C0 /* File 2 names it */
+extern Vec3 D_0071D9C0;
+#endif
+
 /* Pitches rot[0] to match the floor slope ahead while walking on the ground.
-   File 1 only. */
+   File 2 does it only in scenario 0xF.
+   Both games. */
 // src: BEHAVIOUR (ground slope pitch)
 void Licker_PitchToSlope(Thing *t) {
     Vec3 base;
@@ -20,6 +26,11 @@ void Licker_PitchToSlope(Thing *t) {
     f32 hyp;
     f32 angle;
 
+#ifdef VERSION_F2
+    if (gOptions.scenario != 0xF) { /* File 2 pitches it only in scenario 0xF */
+        return;
+    }
+#endif
     if (t->noFloor == 1) {
         return;
     }
@@ -62,7 +73,6 @@ void Licker_PitchToSlope(Thing *t) {
         t->rot[0] = (s16)(s32)(0.5f + 65536.0f * angle / kTwoPi);
     }
 }
-#endif
 
 /* Selects the licker's attack or reposition step from its posture (floor, wall, ceiling), bearing, and vertical gap.
    File 2 tests other bits of the target's flags and crouches with step 10, not 13.

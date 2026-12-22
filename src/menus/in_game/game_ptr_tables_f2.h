@@ -1251,7 +1251,6 @@ extern u32 D_00751D30[];
 extern u32 D_00751D50[];
 extern u32 D_00751D90[];
 extern u32 D_00751DD0[];
-extern u32 D_00751FA0[];
 extern u32 D_00751FD0[];
 extern u32 D_007521C0[];
 extern u32 D_007521E0[];

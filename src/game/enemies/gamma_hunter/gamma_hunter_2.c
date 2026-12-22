@@ -78,6 +78,7 @@ extern f32 D_00239D4C;
 extern Vec3 D_006D6300 __attribute__((aligned(8)));
 #ifdef VERSION_F2
 #define D_00239E18 kTwoPi /* File 2 names it */
+#define Thing_TakeCandidateTarget func_0057E600 /* File 2's own */
 #endif
 extern f32 D_00239E18;
 f32 Coll_GetFloorHeight(const f32 *pos, u8 *kind, s32 want);
@@ -194,8 +195,8 @@ void GammaHunter_LeapStep(Thing *t) {
 typedef struct {
     u8 pad0[0x115];
     u8 bits;            /* 0x115: bit 0 */
-    u8 pad116[VER(0xB1E, 0xB1E) - VER(0x116, 0x116)];
-    u8 canGrab;         /* 0xB1E */
+    u8 pad116[VER(0xB1E, 0xB36) - VER(0x116, 0x116)];
+    u8 canGrab;         /* 0xB1E (File 2: 0xB36) */
     u8 padB1F[0xD04 - 0xB1F];
     f32 step[3];        /* 0xD04 */
 } GammaAmbushView;
@@ -218,13 +219,14 @@ void GammaHunter_StartAction(Thing *t, s32 a, s32 b);
 s32 Thing_TakeCandidateTarget(Thing *t);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, s32 a, s32 b);
 
-#ifdef VERSION_F1
+
 /* Action 2, step 1: lunges out of the water at its target. When something lies between them it comes up 50 units
    off that surface, 170 below the floor above the target, facing that surface, and lunges (motion 0x11), hitting with
    bank 0x4E from frame 16 for a few frames more (D_0023A838, by gOptionsHalfRate) and grabbing a target it can take
    (action 2, step 2). Then it springs back down under the water over 16 game frames (motion 0x12) and goes back to
    action 1, step 3; with nothing in the way it goes straight back.
-   File 1 only. */
+   File 2 hits with bank 0x4F and also sets status bit 0x2000 when it grabs.
+   Both games. */
 void GammaHunter_LungeFromWaterStep(Thing *t) {
     GammaAmbushView *v = (GammaAmbushView *)t;
     GammaReach reach = D_0023A838;
@@ -269,10 +271,13 @@ void GammaHunter_LungeFromWaterStep(Thing *t) {
         }
         if (!(t->layers[0].frame < 16.0f) && t->layers[0].frame < 16.0f + reach.v[gOptionsHalfRate[0]]) {
             v->bits &= ~1;
-            attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x4E, 1);
+            attach_contact_descriptor_from_three_banks_to_owner_packet(t, VER(0x4E, 0x4F), 1);
             break;
         }
         if (v->canGrab == 1 && Thing_TakeCandidateTarget(t)) {
+#ifdef VERSION_F2
+            t->unkC94 |= 0x2000; /* File 2 also sets status bit 0x2000 */
+#endif
             GammaHunter_StartAction(t, 2, 2);
         }
         break;
@@ -299,4 +304,4 @@ void GammaHunter_LungeFromWaterStep(Thing *t) {
         break;
     }
 }
-#endif
+

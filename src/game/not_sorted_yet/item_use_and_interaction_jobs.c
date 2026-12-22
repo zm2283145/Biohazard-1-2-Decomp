@@ -1790,7 +1790,8 @@ Obj250L *Effect_SpawnWithCounter(s32 id, Mat44 *m, f32 *ofs,
 
 /* Tells whether a character is too busy to use an item: not in action 1, or in one of ten steps; a partner in an
    offline game is free in steps 0 to 11.
-   File 1 only. */
+   File 2 also counts step 0xBA as busy.
+   Both games. */
 s32 test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate(DrawObjFull *o) {
     if (o->act[0] != 1) {
         return 1;
@@ -1825,6 +1826,9 @@ s32 test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_can
     case 0xA3:
     case 0xC5:
     case 0xCD:
+#ifdef VERSION_F2
+    case 0xBA:
+#endif
         return 1;
     }
     return 0;

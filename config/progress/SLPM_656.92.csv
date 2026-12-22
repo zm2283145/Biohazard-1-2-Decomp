@@ -6645,7 +6645,7 @@ game,GammaHunter_LeapStep,0x57f520,920,shared,src/game/enemies/gamma_hunter/gamm
 game,GammaHunter_GlideToSavedSpot,0x57f8c0,624,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
 game,GammaHunter_Attack,0x57fb30,32,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_BehindAttackStep,0x57fb50,256,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
-game,func_0057FC50,0x57fc50,944,original,,False,False,True
+game,GammaHunter_LungeFromWaterStep,0x57fc50,944,shared,src/game/enemies/gamma_hunter/gamma_hunter_2.c,False,False,True
 game,GammaHunter_StepSwallowPull,0x580000,856,shared,src/game/enemies/gamma_hunter/actions.c,False,False,True
 game,GammaHunter_GrabAttackStep,0x580360,292,shared,src/game/enemies/gamma_hunter/grab_attack_steps.c,False,False,True
 game,GammaHunter_GrabSwallowFront,0x580490,632,original,,False,False,True
@@ -6690,7 +6690,7 @@ game,RegisLicker_TurnToFaceTargetStep,0x584030,228,shared,src/game/enemies/regis
 game,RegisLicker_WaitInvulnerableStep,0x584120,156,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_RunAttackAction,0x5841c0,32,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_PitchedAttackStep,0x5841e0,348,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
-game,func_00584340,0x584340,1020,original,,False,False,True
+game,RegisLicker_TongueSnare,0x584340,1020,shared,src/game/enemies/regis_licker/regis_licker_tongue_snare.c,False,False,True
 game,f2_func_00584740,0x584740,756,original,,False,False,True
 game,RegisLicker_TripleSlash,0x584a40,492,shared,src/game/enemies/regis_licker/regis_licker_actions.c,False,False,True
 game,RegisLicker_RunHurtAction,0x584c30,72,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
@@ -7383,7 +7383,7 @@ game,Msg_MarkPlayerAcknowledged,0x5c54f0,232,version,src/game/game_flow/game_set
 game,Msg_TestLocalAck,0x5c55e0,20,shared,src/game/game_flow/messages/message_characters.c,False,False,True
 game,Msg_LoadAckFlags,0x5c5600,108,version,src/game/game_flow/messages/message_actors_f2.c,False,False,True
 game,func_005C5670,0x5c5670,8,version,src/game/game_flow/game_setup/event_messages_f2.c,False,False,True
-game,func_005C5680,0x5c5680,280,original,,False,False,True
+game,test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate,0x5c5680,280,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,test_actor_flags_and_mode_specific_resource_action_blocking_candidate,0x5c57a0,332,version,src/game/player/player_45_f2.c,True,False,True
 game,func_005C58F0,0x5c58f0,296,original,,False,False,True
 game,func_005C5A20,0x5c5a20,164,version,src/game/items/item_actions/item_actions_f2.c,False,False,True
@@ -8006,7 +8006,7 @@ game,func_005FD890,0x5fd890,2040,original,,False,False,True
 game,func_005FE090,0x5fe090,724,original,,False,False,True
 game,Licker_ProbeSurfaces,0x5fe370,628,shared,src/game/enemies/licker/probe_surfaces.c,False,False,True
 game,Licker_SnapToSurface,0x5fe5f0,268,version,src/game/enemies/licker/licker_move_and_heading_f2.c,True,False,True
-game,func_005FE700,0x5fe700,628,original,,False,False,True
+game,Licker_PitchToSlope,0x5fe700,628,shared,src/game/enemies/licker/licker_choose_close_attack.c,False,False,True
 game,Licker_StartFall,0x5fe980,180,shared,src/game/enemies/licker/licker.c,False,False,True
 game,request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40,0x5fea40,212,version,src/game/enemies/licker/licker_motion_and_heading_f2.c,False,False,True
 game,prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate,0x5feb20,900,original,,False,False,True
@@ -8477,7 +8477,7 @@ game,func_0062D730,0x62d730,592,original,,False,False,True
 game,func_0062D980,0x62d980,340,version,src/game/player/player_20_f2.c,False,False,True
 game,reroll_actor_step,0x62dae0,244,version,src/game/player/player_30_f2.c,False,False,True
 game,select_actor_target_response_then_adjust_approach_turn_and_restore_phase,0x62dbe0,448,version,src/game/player/player_45_f2.c,True,False,True
-game,func_0062DDA0,0x62dda0,620,original,,False,False,True
+game,Scissortail_ChooseTargetAction,0x62dda0,620,shared,src/game/enemies/scissortail/actions.c,False,False,True
 game,choose_response_action,0x62e010,348,version,src/game/player/player_30_f2.c,False,False,True
 game,func_0062E170,0x62e170,88,version,src/game/player/player_30_f2.c,False,False,True
 game,func_0062E1D0,0x62e1d0,336,draft,src/game/player/player_32_f2.c,False,True,True
@@ -8526,7 +8526,7 @@ game,refresh_actor_b9b_class_from_flags_and_percentage_candidate,0x6332c0,228,sh
 game,func_006333B0,0x6333b0,104,version,src/game/player/player_26_f2.c,False,False,True
 game,select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate,0x633420,248,version,src/game/player/player_36_f2.c,True,False,True
 game,set_actor_flag400_and_reset_motion_candidate,0x633520,20,shared,src/game/player/player_2.c,False,False,True
-game,func_00633540,0x633540,496,original,,False,False,True
+game,Char_EnterDownOrDead,0x633540,496,shared,src/game/player/char_enter_down_or_dead.c,False,False,True
 game,adjust_actor_signed_health_with_mode_clamp_and_zero_result_candidate,0x633730,304,version,src/game/player/player_38_f2.c,True,False,True
 game,gate_actor_health_adjustment_and_refresh_remote_class_candidate,0x633860,236,shared,src/game/player/player_7.c,False,False,True
 game,Char_ChangeVirusGauge,0x633950,476,version,src/game/player/player_38_f2.c,False,False,True
@@ -10219,7 +10219,7 @@ game,remember_far_player_position,0x6bce70,136,version,src/menus/inventory_map_a
 game,func_006BCF00,0x6bcf00,196,original,,False,False,True
 game,load_storage_cells,0x6bcfd0,308,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
 game,refresh_player_ui_status_bytes,0x6bd110,256,shared,src/menus/inventory_map_and_files/files_and_map_11.c,False,False,True
-game,rebuild_menu_player_list,0x6bd210,348,original,,False,False,True
+game,rebuild_menu_player_list,0x6bd210,348,shared,src/menus/inventory_map_and_files/files_and_map_11.c,False,False,True
 game,reset_selected_player_if_unlisted,0x6bd370,76,shared,src/menus/inventory_map_and_files/files_and_map_5.c,False,False,True
 game,func_006AD960,0x6bd3c0,1220,original,,False,False,True
 game,fill_item_cell_text,0x6bd890,704,version,src/menus/inventory_map_and_files/item_notices_f2.c,False,False,True

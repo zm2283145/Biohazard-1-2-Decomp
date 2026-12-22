@@ -1,8 +1,9 @@
-/* FILE 1 ONLY | game > enemies > scissortail > actions.c */
+/* BOTH GAMES | game > enemies > scissortail > actions.c */
 /* Route patrol, turn-away, probe-point approach, and ceiling drop-in actions for the File 1 scissortail (type 36). */
 
 #include "scissortail.h"
 
+#ifdef VERSION_F1
 /* Plays motion 6, then turns away from its target in motion 0x10 or 0x11 until its timer ends or it faces within 0x1000
    of the opposite direction, before entering action 1, step 10 or 11.
    File 1 only. */
@@ -132,8 +133,10 @@ void Scissortail_DropInOnTarget(Thing *t) {
         break;
     }
 }
+#endif
 
 #pragma opt_propagation off /* match: loads 21.875f into $f1 before the u32-to-f32 conversion. */
+#ifdef VERSION_F1
 /* Enters at full health in motion 0x14 while advancing forward, snaps to floorY for landing motion 0x15, clears its
    set's respawn byte, and picks a target response.
    File 1 only. */
@@ -180,8 +183,10 @@ void Scissortail_LeapInAndLand(Thing *t) {
         break;
     }
 }
+#endif
 #pragma opt_propagation reset
 
+#ifdef VERSION_F1
 /* In action 5, step 0, probes forward for a climbable wall (flag 0x100001), aligns the scissortail's pose and
    quaternion to that surface, caches the hit point and normal, and returns 1.
    File 1 only. */
@@ -222,6 +227,7 @@ s32 Scissortail_ClingToWall(Thing *t) {
     }
     return ok;
 }
+#endif
 
 /* match: inline bit helper preserves word load and bit mask evaluation order.
    File 1 only. */
@@ -229,6 +235,7 @@ static inline u32 Scissortail_BitSet(u32 word, s32 bit) {
     return word & (1 << bit);
 }
 
+#ifdef VERSION_F1
 /* Probes forward type-C triggers in scenario 1, room 0x12 and latches probeActive from gEventFlags.
    File 1 only. */
 // src: BEHAVIOUR (scenario 1 room 0x12 gate check)
@@ -333,9 +340,11 @@ void Scissortail_PitchToSlope(Thing *t) {
         t->rot[0] = (s16)(0.5f + 65536.0f * angle / kTwoPi);
     }
 }
+#endif
 
 /* Chooses floor or wall attack/approach step from target range and bearing.
-   File 1 only. */
+   File 2 tests other target flags (0x8DC8) and attacks across a wider angle.
+   Both games. */
 // src: BEHAVIOUR (target distance and bearing choice)
 void Scissortail_ChooseTargetAction(Thing *t) {
     ScissortailWork *sw = (ScissortailWork *)t;
@@ -347,7 +356,7 @@ void Scissortail_ChooseTargetAction(Thing *t) {
     if (target == NULL) {
         return;
     }
-    if (((ScissortailTargetView *)target)->targetFlags & 0x02000000) {
+    if (((ScissortailTargetView *)target)->targetFlags & VER(0x02000000, 0x8DC8)) {
         t->act[0] = 1;
         if (t->targetDist <= t->chaseRange) {
             t->act[1] = 5;
@@ -363,7 +372,7 @@ void Scissortail_ChooseTargetAction(Thing *t) {
             t->act[0] = 2;
             t->act[1] = 0;
         } else if (t->targetDist <= 700.0f) {
-            if (t->targetAngle > -0x800 && t->targetAngle < 0x800 &&
+            if (t->targetAngle > VER(-0x800, -0x2AAB) && t->targetAngle < VER(0x800, 0x2AAB) &&
                 flAbs(target->pos[1] - t->pos[1]) < 20.0f) {
                 t->act[0] = 2;
                 t->act[1] = 1;

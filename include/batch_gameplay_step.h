@@ -131,16 +131,16 @@ typedef struct {
 typedef struct {
     u8 pad0[8];
     u8 act[4];
-    u8 padC[0x548 - 0xC];
-    s16 unk548;
+    u8 padC[VER(0x548, 0x544) - 0xC];
+    s16 unk548;             /* 0x548, File 2 0x544 */
     u8 pad54A[5];
-    u8 motionKind;
-    u8 pad550[0xB9C - 0x550];
-    u8 lifeState;
-    u8 padB9D[3];
-    u32 status;
-    u8 padBA4[0xC5E - 0xBA4];
-    s16 downTimer;
+    u8 motionKind;          /* 0x54F, File 2 0x54B */
+    u8 pad550[VER(0xB9C, 0xBB3) - VER(0x550, 0x54C)];
+    u8 lifeState;           /* 0xB9C, File 2 0xBB3 */
+    u8 padB9D[VER(3, 4)];
+    u32 status;             /* 0xBA0, File 2 0xBB8 */
+    u8 padBA4[VER(0xC5E, 0xC6E) - VER(0xBA4, 0xBBC)];
+    s16 downTimer;          /* 0xC5E, File 2 0xC6E */
 } DownActorView;
 
 extern StepVec3 D_006D79C0;

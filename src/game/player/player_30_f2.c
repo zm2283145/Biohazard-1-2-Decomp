@@ -125,7 +125,7 @@ void advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(EnemySe
 void build_rotated_actor_displacement_candidate_0062CA30(ActorD *a);
 s8 find_signed_byte(s8 room, s8 *list);
 void func_0057B590(ActorD *a, s32 x, s32 y, s32 z);
-void func_0062DDA0(ActorD *a);
+void Scissortail_ChooseTargetAction(ActorD *a);
 void func_0062E560(ActorD *a);
 void func_00640410(ActorD *a);
 s8 Grid_FindOccupant(s8 x, s8 z);
@@ -823,8 +823,8 @@ void reroll_actor_step(ActorD *a) {
 }
 
 /* Picks the actor's next action from the interaction response code for its target: code 1 gives action 1 step 6 or 7 by
-   chance; code 3 runs func_0062DDA0 when the target can be hit and a roll succeeds, else action 1 step 5 (close) or 4;
-   code 4 always runs func_0062DDA0; anything else gives action 1 step 4. Returns the code, or 0 without a target.
+   chance; code 3 runs Scissortail_ChooseTargetAction when the target can be hit and a roll succeeds, else action 1 step 5 (close) or 4;
+   code 4 always runs Scissortail_ChooseTargetAction; anything else gives action 1 step 4. Returns the code, or 0 without a target.
    File 2 only. */
 s32 choose_response_action(ActorD *a) {
     ActorD *t = a->target;
@@ -847,7 +847,7 @@ s32 choose_response_action(ActorD *a) {
         break;
     case 3:
         if ((random_number(1) & 0xF) < 0xA && !(t->unkBB8.word & 0x8DC8) && a->unkBFC != 2) {
-            func_0062DDA0(a);
+            Scissortail_ChooseTargetAction(a);
         } else if (a->unkBEC <= a->unkBD4) {
             a->act[0] = 1;
             a->act[1] = 5;
@@ -857,7 +857,7 @@ s32 choose_response_action(ActorD *a) {
         }
         break;
     case 4:
-        func_0062DDA0(a);
+        Scissortail_ChooseTargetAction(a);
         break;
     default:
         a->act[0] = 1;

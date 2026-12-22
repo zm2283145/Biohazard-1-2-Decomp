@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > regis licker > regis_licker_pull_held_victim_f1.c */
+/* BOTH GAMES | game > enemies > regis licker > regis_licker_tongue_snare.c */
 /* Regis Licker (type 20). */
 
 #include "common.h"
@@ -13,6 +13,10 @@
 #include "vu0.h"
 #include "regis_licker.h"
 
+#ifdef VERSION_F2
+#define Thing_TakeCandidateTarget func_0057E600 /* File 2's own */
+#endif
+
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void activate_actor_animation_track_banks(Thing *t);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, s32 bank, s32 a);
@@ -24,7 +28,8 @@ extern void (*jtbl_23A850)(Thing *t);
 
 /* Action 2, step 1: shoots its tongue toward the target's bone with motion 5, rotates the head bone toward the goal
    and switches to step 2 if the target is snared.
-   File 1 only. */
+   File 2 also sets status bit 0x2000 when it snares.
+   Both games. */
 void RegisLicker_TongueSnare(Thing *t) {
     RegisVec3 baseAxis = D_006D64F0;
     f32 dir[3];
@@ -60,6 +65,9 @@ void RegisLicker_TongueSnare(Thing *t) {
         if (tick_actor_animation_tracks_candidate(t, gEnemySpeedsColumn2[t->speedRow][0]) > 0) {
             RegisLicker_ChooseNextAction(t);
         } else if (t->grabAnswer == 1 && Thing_TakeCandidateTarget(t) != 0) {
+#ifdef VERSION_F2
+            t->unkC94 |= 0x2000; /* File 2 also sets status bit 0x2000 */
+#endif
             RegisLicker_SetAction(t, 2, 2);
         }
         headPos = *(RegisVec3 *)((RegisBones *)t->model)->headBone->world[3];
@@ -90,6 +98,7 @@ void RegisLicker_TongueSnare(Thing *t) {
     }
 }
 
+#ifdef VERSION_F1
 /* Action 2, step 2: holds the snared victim in motion 6 while scaling its tongue, then finishes the pull in
    motion 7.
    File 1 only. */
@@ -158,4 +167,5 @@ void RegisLicker_PullHeldVictim(Thing *t) {
         break;
     }
 }
+#endif
 

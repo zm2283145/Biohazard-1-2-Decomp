@@ -1729,7 +1729,7 @@ extern u32 D_00728520[];
 extern f32 D_00728480[];
 extern u8 D_0048BF93[];
 extern u8 gGamePlayerNo[];
-void func_00633540(DrawObjFull *o, s32 a);
+void Char_EnterDownOrDead(DrawObjFull *o, s32 a);
 void func_7DC7A0(DrawObjFull *o);
 #endif
 /* Both games. */
@@ -1996,7 +1996,7 @@ s32 Player_UpdateVirus(DrawObjFull *o) {
             }
         } else {
 #ifdef VERSION_F2
-            func_00633540(o, 2);
+            Char_EnterDownOrDead(o, 2);
 #else
             Char_EnterDownOrDead(o, 2);
 #endif

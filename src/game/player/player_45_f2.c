@@ -22,7 +22,7 @@ u8 Enemy_IsHiddenFromPlayer(Thing *t, s8 p);
 f32 Thing_MeasurePlayerDistance(Thing *t, s8 p);
 f32 Thing_MeasureNpcDistance(Thing *t, s8 n);
 u8 func_0057B240(Thing *t, DrawObjFull *o, s32 range);
-s32 func_005C5680(DrawObjFull *o, u8 what);
+s32 test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate(DrawObjFull *o, u8 what);
 void construct_context_attached_type15_effect_with_random_counter_candidate(DrawObjFull *o);
 s32 serialize_actor_state_message_candidate(void *o, s32 kind);
 
@@ -115,12 +115,12 @@ s32 test_actor_flags_and_mode_specific_resource_action_blocking_candidate(DrawOb
     case 1:
     case 3:
     case 6:
-        if (func_005C5680(o, what) != 0) {
+        if (test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate(o, what) != 0) {
             return 1;
         }
         break;
     case 7:
-        if (func_005C5680(o, what) != 0) {
+        if (test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate(o, what) != 0) {
             return 1;
         }
         if (o->floorKind == 1) {
