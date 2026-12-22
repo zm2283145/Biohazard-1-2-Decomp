@@ -141,8 +141,8 @@ void clear_pose_work_active_and_render_flags_then_return_pool_record(Shot *s);
 void Shot_ShowOnFirstFrame(Shot *s);
 void replace_resource_pose_descriptor_after_initial_visible_phase_or_end_contact_effect(Shot *s);
 void Effect_FollowHeldItemMuzzle(Shot *s);
-void advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contact(Shot *s);
-void launch_pose_arc_toward_selected_actor_then_emit_four_landing_children(Shot *s);
+void Pose_FallForward(Shot *s);
+void Pose_LaunchArc(Shot *s);
 void tick_falling_pose_work(Shot *s);
 void func_00553300(Shot *s);
 void tick_upward_falling_pose_work(Shot *s);
@@ -513,7 +513,7 @@ void Shot_Update(Shot *s) {
         Char_ShowAtActionStart(s);
         break;
     case 6:
-        advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contact(s);
+        Pose_FallForward(s);
         break;
     case 7:
         break;
@@ -526,7 +526,7 @@ void Shot_Update(Shot *s) {
         tick_rising_pose_work(s);
         break;
     case 12:
-        launch_pose_arc_toward_selected_actor_then_emit_four_landing_children(s);
+        Pose_LaunchArc(s);
         break;
     case 13:
         tick_falling_pose_work(s);
@@ -614,7 +614,7 @@ void Shot_Update(Shot *s) {
         break;
 
     case 6:
-        advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contact(s);
+        Pose_FallForward(s);
 
         break;
 
@@ -640,7 +640,7 @@ void Shot_Update(Shot *s) {
         break;
 
     case 12:
-        launch_pose_arc_toward_selected_actor_then_emit_four_landing_children(s);
+        Pose_LaunchArc(s);
 
         break;
 

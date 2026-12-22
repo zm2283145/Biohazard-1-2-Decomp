@@ -37,7 +37,7 @@ void Mtx_RotAngles(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(DrawObjFull *o, s16 motion, f32 start,
                                                                               f32 blend);
 void build_render_work_matrix_from_short_angles_and_position_candidate(DrawObjFull *o);
-s32 query_grid_b_first_list_with_triangle_segment_hit_candidate(const f32 *from, const f32 *to, f32 *hit, f32 *normal,
+s32 Grid_FirstTriangleHit(const f32 *from, const f32 *to, f32 *hit, f32 *normal,
                                                                 s32 a, s32 b, s32 *kind);
 void Vec3_RotateAroundY(f32 *v, s16 angle);
 
@@ -70,7 +70,7 @@ void Effect_UpdateScatteredFragment(DrawObjFull *o) {
     }
     build_render_work_matrix_from_short_angles_and_position_candidate(o);
     if (
-        query_grid_b_first_list_with_triangle_segment_hit_candidate(o->prevPos, o->pos, hit, normal, 0, 0,
+        Grid_FirstTriangleHit(o->prevPos, o->pos, hit, normal, 0, 0,
                                                                     &kind) != 0) {
         o->act[0] = 2;
         o->visible = 0;

@@ -3355,8 +3355,8 @@ draw_browser_atlas_skin_piece_or_composite_by_selector = 0x00576B50; // type:fun
 draw_page_image = 0x00577960; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 emit_scaled_browser_textured_sprite_packet_with_caller_depth = 0x00598DC0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-emit_scaled_browser_solid_rectangle_packet_with_caller_depth = 0x00599040; // type:func guess
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (confirmed/static)
+Browser_EmitSolidRect = 0x00599040; // type:func
 // src: BEHAVIOUR the front end's task: set-up, then frames
 run_front_end_task = 0x00599570; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)

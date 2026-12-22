@@ -36,5 +36,5 @@ void disp_keybase2(s16 y, s32 color, f32 x) {
     q.x1 = (s32)(x + kbd->keyScale * (key->x + key_size_tbl[key->kind].width));
     q.y0 = y + key->y;
     q.y1 = y + key->y + key_size_tbl[key->kind].height;
-    emit_scaled_browser_solid_rectangle_packet_with_caller_depth(&q, -0x1C);
+    Browser_EmitSolidRect(&q, -0x1C);
 }

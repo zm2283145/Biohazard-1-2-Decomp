@@ -340,17 +340,17 @@ f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 f32 func_00340100(s16 a);
 
 s32 Char_HandleJointRequest(DrawObjFull *o);
-void update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidate(DrawObjFull *o);
+void Command_UpdateEndFlags(DrawObjFull *o);
 void Char_TakePendingHit(DrawObjFull *o);
 void func_005C41A0(DrawObjFull *o);
-void select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate(DrawObjFull *o, s32 a);
+void Char_PickEndAction(DrawObjFull *o, s32 a);
 s32 Char_CheckZonesAndIdle(DrawObjFull *o);
 f32 func_003400C0(s16 a);
-u8 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
+u8 Grid_ShortenSegment(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 void dispatch_first_proxy_outside_polygon(f32 *pos, DrawObjFull *o, u8 a);
 void ready_held_item_use(DrawObjFull *o);
 s8 calculate_actor_cdd_reduction_from_input_edges_or_owned_actor_gate_candidate(DrawObjFull *o);
-void set_actor_flag_10000_and_local_status_byte_on_authority_candidate(DrawObjFull *o);
+void Char_SetStopStatus(DrawObjFull *o);
 void execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate(DrawObjFull *o);
 void clear_actor_action_latches_and_send_compact_sequenced_event_candidate(DrawObjFull *o, s32 a, u8 b);
 s32 test_actor_action_one_substate_admission_set_candidate(DrawObjFull *o);
@@ -888,7 +888,7 @@ void Net_ReportHit(DrawObjFull *o) {
 
 /* o stops (unkBD0) with status 0x10000; for our own player D_003065A8 is set.
    Both games. */
-void set_actor_flag_10000_and_local_status_byte_on_authority_candidate(DrawObjFull *o) {
+void Char_SetStopStatus(DrawObjFull *o) {
     o->unkBD0 = 0;
     o->status |= VER(0x10000, 0x2000000);
     if (is_locally_controlled_actor(o) == 1) {
@@ -1624,7 +1624,7 @@ void Char_SetUpPush(DrawObjFull *o) {
 /* o is put down (status 0x18) with action 1 step 0x60 (sub-step step); one that is out (0x800) or
    held (0x143 bit 8) instead goes to action 4 (status 0x40000800, motion 0xA0).
    File 1 only. */
-void select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate(DrawObjFull *o, s32 step) {
+void Char_PickEndAction(DrawObjFull *o, s32 step) {
     if ((o->status & 0x800) || (o->hitFlags & 8)) {
         o->status |= 0x40000800;
         Char_DropHeldItems(o, 0);
@@ -2111,7 +2111,7 @@ void Char_KnockDown(DrawObjFull *o) {
             o->act[3] = 0;
             Char_SaveStart(o);
         } else {
-            select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate(o, 10);
+            Char_PickEndAction(o, 10);
         }
         switch (o->motion) {
         case 0x1043:
@@ -2141,7 +2141,7 @@ void Char_KnockDown(DrawObjFull *o) {
 
 /* tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate for o, unless it's ours and the map's request is on, or in motion 0x15.
    Both games. */
-void actor_auxiliary_tick_unless_ui_or_state15(DrawObjFull *o) {
+void Char_TickAuxiliary(DrawObjFull *o) {
     if ((is_locally_controlled_actor(o) != 1 || !func_006AC490()) && o->motionKind != 0x15) {
         tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate(o);
     }
@@ -2284,11 +2284,11 @@ s32 Char_StartPickUp(DrawObjFull *o, u8 item) {
 
 /* (Offline) a player not in our scenario: kept still.
    Both games. */
-void tick_actor_persistent_response_gauge_auxiliary_and_terminal_flags_candidate(DrawObjFull *o) {
+void Char_TickGaugeFlags(DrawObjFull *o) {
     o->flags |= 0x100;
     Char_UpdateBleedPoison(o);
     Player_UpdateVirus(o);
-    actor_auxiliary_tick_unless_ui_or_state15(o);
+    Char_TickAuxiliary(o);
     Player_UpdateDyingInfection(o);
     Player_StepHeldStill(o);
 }
@@ -2733,7 +2733,7 @@ void Char_CheckDeath(DrawObjFull *o) {
                     o->act[3] = 0;
                     Char_SaveStart(o);
                 } else if (o->flags & 0x100) {
-                    select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate(o, 0);
+                    Char_PickEndAction(o, 0);
                 }
             } else if (f & VER(0x80, 0x20)) {
                 if (o->deathWait != 0) {
@@ -2778,7 +2778,7 @@ s32 Char_ProbeAhead(DrawObjFull *o, s32 mask, s32 b, f32 dist) {
     p[0] = o->pos[0] + dist * func_003400C0(o->unk92);
     p[2] = o->pos[2] + dist * func_00340100(o->unk92);
     p[1] = 10.0f + o->pos[1];
-    o->probeHitSomething = shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    o->probeHitSomething = Grid_ShortenSegment(
             o->pos, p, o->probeHit, o->probeNormal, mask, b, &kind);
     if (o->probeHitSomething) {
 #ifdef VERSION_F2
@@ -3566,7 +3566,7 @@ void Player_Step(DrawObjFull *o) {
         Char_CheckDeath(o);
         Char_TakePendingHit(o);
         Player_UpdateVirus(o);
-        actor_auxiliary_tick_unless_ui_or_state15(o);
+        Char_TickAuxiliary(o);
         Player_UpdateDyingInfection(o);
         if (o->type == 0) {
             Char_StartReaction(o);
@@ -3625,7 +3625,7 @@ void Player_Step(DrawObjFull *o) {
 void service_actor_resource_and_pose_helpers_without_action_dispatch_candidate(DrawObjFull *o) {
     Char_UpdateFloor(o);
     Char_HandleJointRequest(o);
-    update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidate(o);
+    Command_UpdateEndFlags(o);
     Char_Breathe(o, 1.0f);
 }
 
@@ -4845,7 +4845,7 @@ void Char_StepDoor(DrawObjFull *o) {
         }
         if (o->type == 0 && animation_event_crosses_frame_candidate_00543460(o, 0, D_006E78F0[o->doorAction].open,
                 o->motionSpeed) != 0) {
-            set_actor_flag_10000_and_local_status_byte_on_authority_candidate(o);
+            Char_SetStopStatus(o);
         }
         if ((s8)tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             flmatInit(m);

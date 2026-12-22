@@ -502,7 +502,8 @@ D_0083A180 = 0x007EFEA0;
 D_0083A1B0 = 0x007EFEF0;
 D_0083A258 = 0x007EFF98;
 D_0083A270 = 0x007EFFB0;
-shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate = 0x00549660; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Grid_ShortenSegment = 0x00549660; // type:func
 // src: BEHAVIOUR puts the item in the player's reserved slot (File 2's item request handler reserves with it)
 ItemSlot_Reserve = 0x00585B80; // type:func
 // src: BEHAVIOUR whether the item is reserved by a player other than the given one

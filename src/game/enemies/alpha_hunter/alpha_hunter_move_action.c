@@ -19,7 +19,7 @@ void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b);
 f32 func_3400C0(s32 angle);
 f32 func_340100(s32 angle);
 void func_3404F0(f32 *out, f32 *a, f32 *b);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 void AlphaHunter_ChangeMotion(Thing *t, s32 motion);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
@@ -124,7 +124,7 @@ s32 AlphaHunter_ProbeForWall(DrawObjFull *o, f32 *normalOut, f32 *hitOut, s16 ya
     to[2] = reach * func_340100(yaw);
     to[1] = 0;
     func_3404F0(to, to, o->pos);
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             o->pos, to, hit, normal, 0x20FFFF, 0, &kind) != 0) {
         *(Vec3 *)normalOut = *(Vec3 *)normal;
         *(Vec3 *)hitOut = *(Vec3 *)hit;

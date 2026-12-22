@@ -42,7 +42,7 @@ typedef struct EffectFollowed {
     f32 unk1F0[3]; /* 0x1F0: the point the child follows */
 } EffectFollowed;
 
-s32 query_grid_b_first_list_with_triangle_segment_hit_candidate(
+s32 Grid_FirstTriangleHit(
     f32 *from, f32 *to, f32 *hit, f32 *normal, s32 a, s32 b, f32 *kind);
 s32 Effect_Free();
 void Effect_ReleaseParts();
@@ -78,7 +78,7 @@ void Effect_UpdateDriftingFragment(DriftThing *t) {
             t->visible = 0;
         }
     }
-    if (query_grid_b_first_list_with_triangle_segment_hit_candidate(t->prevPos, t->pos, hit, normal, 0, 0, kind) != 0) {
+    if (Grid_FirstTriangleHit(t->prevPos, t->pos, hit, normal, 0, 0, kind) != 0) {
         t->step = 2;
         t->visible = 0;
     }

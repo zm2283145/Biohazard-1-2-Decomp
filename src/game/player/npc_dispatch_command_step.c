@@ -67,7 +67,7 @@ void Npc_DispatchCommandStep(Npc *n) {
     case 2:
         life = Npc_GetLifeState(n);
         if (life == 0) {
-            route_actor_command_transition_result_or_retry_related_record_candidate(n);
+            Command_RouteResult(n);
             tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)&n->unk_104C[0x58]);
             break;
         }

@@ -43,7 +43,7 @@ void func_00340310(s32 x, s32 y, s32 z, f32 *m);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 f32 Math_SafeSqrt(f32 x); /* square root */
 s16 S16_ClampAbs(s16 v, s16 limit);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 
 /* Returns v; only there for the order in which the caller loads it.
@@ -106,7 +106,7 @@ s32 GiantBee_FindWallAhead(Thing *t, Vec3 *normalOut,
     Mtx_RotAngles(pitch, yaw, 0, m);
     flvecApplyMat33(&end.x, dir.v, m);
     func_003404F0(&end.x, &end.x, t->pos);
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             t->pos, &end.x, hit.v, dir.v, 0x20FFFF, 0, &kind) != 0) {
         if ((kind & 0xFF) != 2 && (kind & 0x100000)) {
             *(V3F *)normalOut = dir;

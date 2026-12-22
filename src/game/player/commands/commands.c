@@ -50,7 +50,7 @@ s32 Char_CheckNothingAfterStickFlick(DrawObjFull *o);
 /* Runs an NPC's conversation turn while it lives; when it is dying or dead, notes that (state 3 or 4) and tells the
    others.
    File 1 only. */
-void route_actor_command_transition_result_or_retry_related_record_candidate(Npc *o) {
+void Command_RouteResult(Npc *o) {
     s32 r = Npc_GetLifeState(o);
 
     if (r == 0) {

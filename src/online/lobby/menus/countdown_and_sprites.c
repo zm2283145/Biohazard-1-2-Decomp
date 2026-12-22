@@ -133,7 +133,7 @@ extern u32 D_005E6BC0[];        /* the solid rectangle's packet header */
 /* Draws a scaled browser rectangle in one colour at the depth the caller gives (0 is the far plane, negative wraps
    to the near end).
    Both games. */
-void emit_scaled_browser_solid_rectangle_packet_with_caller_depth(NetRectDesc *r, s32 z) {
+void Browser_EmitSolidRect(NetRectDesc *r, s32 z) {
     s32 ox;
     s32 oy;
     s32 x0;

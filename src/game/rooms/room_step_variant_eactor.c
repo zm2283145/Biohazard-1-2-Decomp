@@ -61,7 +61,7 @@ void Room_StepVariantEActor(Thing *actor) {
     D_006D7F90[o->act0](actor);
     Crow_ShowModelParts(actor);
     if (o->skipMove == 0) {
-        build_rotated_actor_displacement_candidate_0062CA30((DrawObjFull *)actor);
+        Char_RotatedDisplacement((DrawObjFull *)actor);
     }
     enqueue_work_pointer_with_tags2_7(actor);
     Enemy_RunKnockbacks(actor, D_006D7F78, o->nodeWork);

@@ -107,7 +107,7 @@ typedef struct NpcCycle NpcCycle;
 
 void Actor_QueueReaction(DrawObjFull *o, u8 code);
 s32 Npc_GetLifeState(Npc *n);
-void route_actor_command_transition_result_or_retry_related_record_candidate(Npc *o);
+void Command_RouteResult(Npc *o);
 void tick_actor_related_record_retry_sequence_candidate(Npc *n, NpcCycle *b);
 void poll_actor_command_transition_and_route_primary_state_candidate(Npc *o);
 void tick_actor_saved_transform_restore_sequence_candidate(Npc *a);

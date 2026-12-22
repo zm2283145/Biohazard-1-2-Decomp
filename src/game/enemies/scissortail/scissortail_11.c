@@ -86,7 +86,7 @@ void select_actor_target_response_then_adjust_approach_turn_and_restore_phase(Th
 void Scissortail_ChooseTargetAction(Thing *t);
 s32 select_interaction_response_code_from_actor_policy_and_contact_candidate(Thing *t, s32 range, s32 a, f32 far);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(const f32 *from,
+s32 Grid_ShortenSegment(const f32 *from,
                                                                                            const f32 *to,
                                                                                            f32 *hit, f32 *normal, s32 mask,
                                                                                            s32 b, s32 *kind);
@@ -427,7 +427,7 @@ s32 probe_sideways_and_turn(Thing *t, s32 yaw, s8 side) {
     /* match: the angle is narrowed to 16 bits here as well, both signed and unsigned. */
     flvecRotY(&dir.x, kTwoPi * (f32)(s32)(u16)(s16)angle / 65536.0f);
     func_003404F0(&dir.x, &dir.x, t->pos);
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(t->pos, &dir.x, hit,
+    if (Grid_ShortenSegment(t->pos, &dir.x, hit,
                                                                                                normal, 0x20FFFF, 0,
                                                                                           &kind) != 0) {
         if (t->act[1] >= 4 && t->act[1] < 9) {

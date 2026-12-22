@@ -67,7 +67,7 @@ void Char_StepCollSphere(DrawObjFull *o) {
 /* Queues the character for this frame's later work, unless bit 2 of 0x54A or the game state's unk28 says not: request
    (1, 0) for an NPC or, online, another player, else (1, 3).
    Both games. */
-void enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate(DrawObjFull *o) {
+void Actor_QueueTagged(DrawObjFull *o) {
     if (gGame.unk28 != 1 && !(o->moveFlags & 4)) {
         if (is_session_offline() == 0 && o->type == 0 && o->kind != gGame.playerNo) {
             register_hit_entry(o, 1, 0);
@@ -140,7 +140,7 @@ Thing *Char_FindThingInView(DrawObjFull *o, s32 mode, s16 fov, u8 nth, f32 range
    of 0x54A says not, and times its speed factor. */
 /* likely: Char_ApplyVelocity (high; it only does what the line above says)
    Both games. */
-void build_rotated_actor_displacement_candidate_0062CA30(DrawObjFull *o) {
+void Char_RotatedDisplacement(DrawObjFull *o) {
     f32 v[4];
     f32 m[16];
     f32 s[16];

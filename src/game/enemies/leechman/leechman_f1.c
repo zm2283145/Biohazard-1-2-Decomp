@@ -59,7 +59,7 @@ extern EnemySet gEnemySets[];
 
 void activate_actor_animation_track_banks(void *o);
 s8 Room_StartPairCurveOnce(s8 room, s8 point);
-void build_rotated_actor_displacement_candidate_0062CA30(Thing *t);
+void Char_RotatedDisplacement(Thing *t);
 s32 Char_IsOutOfGame(DrawObjFull *o, s32 a);
 void Leechman_ChooseIdleStep(void *o);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
@@ -173,7 +173,7 @@ void Leechman_Update(Thing *t) {
     }
     D_006D6F20[t->act[0]](t);
     if (t->unkC82 == 0) {
-        build_rotated_actor_displacement_candidate_0062CA30(t);
+        Char_RotatedDisplacement(t);
     }
     Leechman_TrackFlaggedPlayers(t);
     enqueue_work_pointer_with_tags2_7(t);

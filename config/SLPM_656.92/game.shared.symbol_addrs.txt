@@ -113,7 +113,8 @@ restore_packet_response_serial = 0x00549160; // type:func guess
 // src: BEHAVIOUR counts the triangles of a cell list the segment crosses and returns the nearest hit, its normal and kind
 Coll_NearestTriangleHitInCell = 0x005491C0; // type:func
 Coll_SegmentCrossTriangle = 0x00549380; // type:func
-shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate = 0x00549660; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Grid_ShortenSegment = 0x00549660; // type:func
 Coll_Grid0CellsOnSegment = 0x005497B0; // type:func
 Coll_IsBlockedOnGrid0 = 0x00549A00; // type:func
 // src: BEHAVIOUR returns 1 for the first triangle of the cell list the segment crosses and gives its kind
@@ -126,7 +127,8 @@ Coll_Grid1CellsOnSegment = 0x0054B590; // type:func
 Coll_FindNearestTriHit = 0x0054B7E0; // type:func
 // src: BEHAVIOUR loops the cell's triangles and returns 1 on the first the segment crosses
 Coll_AnyTriangleBlocksSegment = 0x0054B9F0; // type:func
-query_grid_b_first_list_with_triangle_segment_hit_candidate = 0x0054BAB0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Grid_FirstTriangleHit = 0x0054BAB0; // type:func
 Coll_IsLineBlocked = 0x0054BB80; // type:func
 choose_forward_xz_rectangle_exit_side_and_inset_target_candidate = 0x0054BC30; // type:func
 Coll_NearestTriangleHitWithRadius = 0x0054BEB0; // type:func
@@ -183,8 +185,10 @@ f2_func_005521B0 = 0x005521B0; // type:func
 Shot_Update = 0x00552320; // type:func
 clear_pose_work_active_and_render_flags_then_return_pool_record = 0x005525F0; // type:func
 replace_resource_pose_descriptor_after_initial_visible_phase_or_end_contact_effect = 0x00552630; // type:func
-advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contact = 0x00552860; // type:func
-launch_pose_arc_toward_selected_actor_then_emit_four_landing_children = 0x00552A10; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Pose_FallForward = 0x00552860; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Pose_LaunchArc = 0x00552A10; // type:func
 add_rotated_local_velocity_to_pose_work_xyz = 0x00552BE0; // type:func
 func_00553300 = 0x00552D70; // type:func
 func_005534E0 = 0x00552F50; // type:func
@@ -627,7 +631,8 @@ dispatch_ce_five_motion_events = 0x00591330; // type:func guess
 dispatch_ce_six_primary = 0x00591670; // type:func guess
 dispatch_ce_eight_motion_surface = 0x00591E70; // type:func guess
 dispatch_ce_nine_motion_indexed_surface = 0x00592410; // type:func guess
-update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidate = 0x00592710; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Command_UpdateEndFlags = 0x00592710; // type:func
 Npc_StepWay = 0x00592890; // type:func
 Npc_WayStand = 0x005929D0; // type:func
 Char_TurnToward = 0x00592B10; // type:func
@@ -726,7 +731,8 @@ Char_StepDeathFall = 0x005A2BF0; // type:func guess
 enter_zero_health_stop_then_tick_animation_with_root_delta_cleared_candidate = 0x005A2F00; // type:func
 // src: BEHAVIOUR the same body as Char_RemoveFromPlayA
 Char_RemoveFromPlayC = 0x005A32B0; // type:func
-is_motion_resource_node_layout_compatible_candidate = 0x005A3B10; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Motion_IsLayoutCompatible = 0x005A3B10; // type:func
 func_005A1680 = 0x005A3C40; // type:func
 restore_model_node_track_ids_from_kind_table = 0x005A3CF0; // type:func
 configure_actor_motion_with_node_layout_admission_candidate = 0x005A3D70; // type:func
@@ -758,7 +764,8 @@ classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate = 0x
 Char_Breathe = 0x005A6860; // type:func
 // src: BEHAVIOUR interpolates chest breath bone y-offsets 24 and 26 across breath curve
 Char_LerpBreathNodes = 0x005A6B00; // type:func
-adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate = 0x005A6DC0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Model_AdjustRootY = 0x005A6DC0; // type:func
 select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class = 0x005A6EE0; // type:func
 Char_GetStrideFrame = 0x005A7EC0; // type:func
 Char_TakeStepMove = 0x005A81F0; // type:func
@@ -1166,7 +1173,8 @@ Dog_StartTurnToTargetSide = 0x005DFB90; // type:func
 // src: BEHAVIOUR starts to turn round to its target
 Dog_StartTurnToTarget = 0x005DFC00; // type:func
 dispatch_actor_60bd20_primary_one_target = 0x005E1350; // type:func guess
-tick_actor_60bd20_secondary_zero_ballistic_entry_and_health_reset_candidate = 0x005E13E0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Type30_BallisticEntry = 0x005E13E0; // type:func
 tick_actor_60bd20_secondary_one_motion0 = 0x005E1650; // type:func guess
 tick_actor_60bd20_secondary_two_motion1_then_motion2_idle_cycle_candidate = 0x005E1720; // type:func
 tick_roam = 0x005E1830; // type:func guess
@@ -1177,8 +1185,10 @@ tick_chase_turn = 0x005E1B50; // type:func guess
 // src: BEHAVIOUR function: Unidentified enemy type 30 turns to face its target and then picks what to do. (C name func_005DB710; table 6DACD0[7]; src/both_games/game/enemies/type_30/type_30.c:135)
 Enemy30_TurnToTargetStep = 0x005E1C50; // type:func
 Type30_LeapAtTarget = 0x005E1F20; // type:func guess
-tick_actor_60bd20_primary_two_secondary_one_latched_contact_and_release_candidate = 0x005E2320; // type:func
-tick_actor_60bd20_primary_two_secondary_two_ballistic_contact_retry_candidate = 0x005E27E0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Type30_LatchAndRelease = 0x005E2320; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Type30_JumpAndAttach = 0x005E27E0; // type:func
 dispatch_actor_60bd20_primary_three = 0x005E2AC0; // type:func guess
 tick_actor_60bd20_primary_three = 0x005E2B40; // type:func guess
 tick_actor_60bd20_primary_three_recoil = 0x005E2BC0; // type:func guess
@@ -1198,7 +1208,8 @@ func_005DD8A0 = 0x005E3DF0; // type:func
 switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate = 0x005E3FC0; // type:func
 derive_actor_60bd20_symmetric_ballistic_duration_and_vertical_step_candidate = 0x005E4170; // type:func
 initialize_variant_f_vertical_flight_count_from_height_candidate_005DDCD0 = 0x005E4220; // type:func
-select_nearest_free_target_model_attachment_slot_candidate = 0x005E42D0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Type30_PickFreeSlot = 0x005E42D0; // type:func
 func_005DDFB0 = 0x005E4550; // type:func
 GMutant_IsOneWaiting = 0x005E4960; // type:func guess
 // src: BEHAVIOUR finds one in action 5 and sets its hidden step, position, heading and timer
@@ -1331,7 +1342,8 @@ Licker_StepRandomHeadTrack = 0x005FF2B0; // type:func guess
 Licker_StepHeadTrack = 0x005FF570; // type:func guess
 // src: BEHAVIOUR Tells whether a licker can glide to the pose another player sent: it has one in action 1 with step 0 to 10 and is more than 10 and less than 500 units away. It keeps the way there, the turn and whether it is more than 200 away.
 Licker_CheckSavedPose = 0x005FFAD0; // type:func
-route_actor_command_transition_result_or_retry_related_record_candidate = 0x005FFDF0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Command_RouteResult = 0x005FFDF0; // type:func
 classify_actor_command_target_active_and_saved_link_policy_candidate = 0x005FFFE0; // type:func
 // src: BEHAVIOUR commands_3.c description: finds what the NPC looks for (a numbered player, a character, an NPC of that model, a thing) into its target field
 Npc_FindWantedTarget = 0x00600040; // type:func
@@ -1547,7 +1559,8 @@ Char_CheckResumeRun = 0x00625250; // type:func
 // src: BEHAVIOUR with down held goes on with step 9 (backing away) at sub-step 1
 Char_ResumeBackAway = 0x006252A0; // type:func
 start_substate_a1_and_publish_related_actor_request_candidate = 0x006252F0; // type:func
-select_nearby_eligible_related_actor_and_record_request_candidate = 0x00625420; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Char_PickPlayerToHelp = 0x00625420; // type:func
 // src: BEHAVIOUR links the 168 effects into the free list and clears both lists (pool_reset_free_and_queue.c)
 Effect_ResetPool = 0x00626500; // type:func
 // src: BEHAVIOUR frees every effect of one list (pool_reset_free_and_queue.c)
@@ -1627,16 +1640,19 @@ derive_actor_ballistic_duration_from_global_acceleration_height_and_initial_velo
 select_category_motion_with_previous_state_blend_and_special_initial_frame_policy = 0x00630A40; // type:func
 map_signed_response_kind_to_motion8_9_or_zero_and_activate = 0x00630C60; // type:func
 run_phase_a_motion6_then_clear_phase_after_positive_completion = 0x00630CF0; // type:func
-build_rotated_actor_displacement_candidate_0062CA30 = 0x006318E0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Char_RotatedDisplacement = 0x006318E0; // type:func
 Char_UpdateMatrix = 0x006319E0; // type:func
-enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate = 0x00631B00; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Actor_QueueTagged = 0x00631B00; // type:func
 Char_StepCollSphere = 0x00631BB0; // type:func
 Char_PickAimTarget = 0x00632760; // type:func
 Char_IsInFrontOf = 0x00632C30; // type:func
 Char_ProbeAhead = 0x00632CC0; // type:func
 Char_GetTurnSpeed = 0x00632DA0; // type:func
 refresh_actor_b9b_class_from_flags_and_percentage_candidate = 0x006332C0; // type:func
-select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate = 0x00633420; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Char_PickEndAction = 0x00633420; // type:func
 set_actor_flag400_and_reset_motion_candidate = 0x00633520; // type:func
 adjust_actor_signed_health_with_mode_clamp_and_zero_result_candidate = 0x00633730; // type:func
 gate_actor_health_adjustment_and_refresh_remote_class_candidate = 0x00633860; // type:func
@@ -1686,7 +1702,8 @@ notify_progression_gauge_threshold_crossings_candidate = 0x0063BBD0; // type:fun
 Player_GetVirusPercent = 0x0063BD60; // type:func
 Virus_ToPercent = 0x0063BD90; // type:func
 request_off_room_actor_numeric_channel_mode_zero_or_action_two_pair_candidate = 0x0063C6D0; // type:func
-actor_auxiliary_tick_unless_ui_or_state15 = 0x0063C750; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Char_TickAuxiliary = 0x0063C750; // type:func
 Player_UpdateDyingInfection = 0x0063C7B0; // type:func
 classify_substate_eighty_bcd_modes_into_one_two_three_candidate = 0x0063C880; // type:func
 test_actor_inactive_flagged_or_selected_action_one_response_states_candidate = 0x0063C8E0; // type:func
@@ -1700,8 +1717,10 @@ Char_StartUseItem = 0x0063CFD0; // type:func
 admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate = 0x0063D220; // type:func
 admit_target_actor_resource_use_set_turn_delta_and_apply_effect_candidate = 0x0063D4D0; // type:func
 start_nearby_related_actor_request_and_clear_interaction_bytes_candidate = 0x0063D630; // type:func
-tick_actor_persistent_response_gauge_auxiliary_and_terminal_flags_candidate = 0x0063D6F0; // type:func
-set_actor_flag_10000_and_local_status_byte_on_authority_candidate = 0x0063D740; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Char_TickGaugeFlags = 0x0063D6F0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Char_SetStopStatus = 0x0063D740; // type:func
 Player_StepHeldStill = 0x0063D780; // type:func
 Players_Update = 0x0063EAF0; // type:func
 postprocess_eight_actor_slots_room_motion_state_and_authority_statistics_candidate = 0x0063F040; // type:func
@@ -2939,7 +2958,8 @@ func_006C4B00 = 0x006D5090; // type:func
 func_006C4DA0 = 0x006D5360; // type:func
 enter_actor_6f18a0_primary_four_or_seven = 0x006D5860; // type:func guess
 Actor_PlaceAtModelZone = 0x006D5F80; // type:func
-place_actor_from_last_matching_category_one_scene_record_candidate = 0x006D6250; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Actor_PlaceFromScenarioRecord = 0x006D6250; // type:func
 // src: BEHAVIOUR places actor on matching type-6 side zone and sets door action
 Zone_PlaceActorAtSide = 0x006D65E0; // type:func
 // src: BEHAVIOUR when the room matches, places by data kind, stores the id and refreshes the room transition

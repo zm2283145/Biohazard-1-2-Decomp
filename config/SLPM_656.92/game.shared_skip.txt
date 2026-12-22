@@ -54,7 +54,7 @@ actor_action_one_states21_22_motion  # try.py: 10 of 141 instructions differ
 actor_gauge_threshold  # link: multiple definition of `actor_gauge_threshold'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_more
 adjust_actor_signed_health_with_mode_clamp_and_zero_result_candidate  # try.py: 67 of 76 instructions differ (45 here)
 Effect_PushPartTowardCamera  # try.py: 5 of 30 instructions differ
-adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate  # link: multiple definition of `adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_ca
+Model_AdjustRootY  # link: multiple definition of `adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_ca
 Effect_SpawnSurfaceEffect  # try.py: 44 of 46 instructions differ (48 here)
 Enemy_ApplyHitDamage  # try.py: 81 of 93 instructions differ (64 here)
 push_actor_pair_apart  # try.py: 221 of 245 instructions differ (244 here)
@@ -159,14 +159,14 @@ resolve_scenario_callback_pointer  # try.py: 58 of 62 instructions differ (53 he
 Crow_ChooseNextMoveStep  # link: uses a discarded function
 Licker_AfterHitStep  # try.py: 1 of 29 instructions differ
 route_actor_by_stick  # link: multiple definition of `route_actor_by_stick'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_more1
-route_actor_command_transition_result_or_retry_related_record_candidate  # try.py: 122 of 122 instructions differ (45 here)
+Command_RouteResult  # try.py: 122 of 122 instructions differ (45 here)
 Char_PlayMotion64A64BFootsteps  # try.py: 50 of 69 instructions differ (61 here)
 script_op_random_filtered_type_five  # try.py: 88 of 117 instructions differ (125 here)
 Licker_PickIdleStep  # try.py: 66 of 60 instructions differ (67 here)
 GiantSpider_PlayMotion  # link: uses a discarded function
 select_actor_target_response_then_adjust_approach_turn_and_restore_phase  # try.py: 100 of 112 instructions differ (99 here)
 RegisLicker_StartMotion  # link: uses a discarded function
-select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate  # try.py: 61 of 62 instructions differ (58 here)
+Char_PickEndAction  # try.py: 61 of 62 instructions differ (58 here)
 send_or_apply_scenario_flag_owner_byte  # try.py: 1 of 51 instructions differ
 AlphaHunter_StartChase  # try.py: 30 of 31 instructions differ (21 here)
 set_actor_ba0_state_bit_and_initialize_mode_two_random_counters_candidate  # try.py: 65 of 73 instructions differ (64 here)
@@ -200,7 +200,7 @@ tick_spk_text_task  # link: multiple definition of `tick_spk_text_task'; build/S
 Char_CheckTurnPressed  # try.py: 39 of 44 instructions differ (39 here)
 resume_turn_step_from_held_button  # try.py: 49 of 50 instructions differ (46 here)
 update_camera_adjusted_effect  # link: multiple definition of `update_camera_adjusted_effect'; build/SLPM_656.92/game/c/src_SLPM_656.92_gam
-update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidate  # try.py: 28 of 95 instructions differ
+Command_UpdateEndFlags  # try.py: 28 of 95 instructions differ
 Effect_UpdateSimple  # link: multiple definition of `Effect_UpdateSimple'; build/SLPM_656.92/game/c/src_SLPM_656.92_gam
 update_local_actor_resource_pose_pitch_candidate  # try.py: 2 of 182 instructions differ
 Effect_UpdateFallingSpinner  # link: multiple definition of `Effect_UpdateFallingSpinner'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_

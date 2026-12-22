@@ -331,7 +331,7 @@ void Char_StepSideRoll(DrawObjFull *o) {
     }
 }
 
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 
 #ifdef NON_MATCHING   /* 20 of 118 words differ: float registers only, in adding the position to the two ends */
@@ -374,7 +374,7 @@ u8 classify_rotated_side_offset_forward_probe_surface_bits_candidate(DrawObjFull
     b.x += o->pos[0];
     b.y += o->pos[1];
     b.z += o->pos[2];
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             &a.x, &b.x, &hit.x, &normal.x, 0x700FFFF, 0, &kind)) {
         if (!(kind & 0x1000)) {
             return 0;
@@ -433,7 +433,7 @@ void func_00558440(DrawObjFull *o) {
     b.x += o->pos[0];
     b.y += *py;
     b.z += *pz;
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             &a.x, &b.x, &hit.x, &normal.x, -1, 0, &kind)) {
         Wall_Set(&c.x, 0.0f, 0.0f, 41.0f);
         flvecRotY(&c.x, kTwoPi * (s32)(u16)(o->unk92 + 0x8000) / 65536.0f);

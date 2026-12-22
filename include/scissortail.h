@@ -70,7 +70,7 @@ s16 S16_ClampAbs(s16 v, s16 lim);
 void select_actor_base_state_with_scene_override_random_idle_and_previous_state_restore_phase(Thing *t);
 void select_actor_target_response_then_adjust_approach_turn_and_restore_phase(Thing *t);
 void select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(Thing *t, s32 motion);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 a, s32 *kind);
 u16 Enemy_GetBearingToPlayer(Thing *t, s8 idx);
 s32 Thing_PickTarget(Thing *t, s32 range);

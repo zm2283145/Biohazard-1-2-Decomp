@@ -148,9 +148,9 @@ void Character_TurnSphereCentre();
 void Npc_DispatchCommandStep(Npc *n);
 void Zone_Trigger(f32 r, f32 *pos, void *o, s32 a);
 void Char_UpdateMatrix(void *o);
-void build_rotated_actor_displacement_candidate_0062CA30(void *o);
+void Char_RotatedDisplacement(void *o);
 void Char_StepCollSphere(void *o);
-void enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate(void *o);
+void Actor_QueueTagged(void *o);
 s32 RoomObj_FindUnder(s8 *area, f32 *pos);
 s32 Npc_FindRecord(s32 model, s32 hp, u32 flags);
 s32 set_inactive_auxiliary_descriptor_room_position_and_heading(s32 model, s8 scenario, f32 *pos, u16 heading);
@@ -593,11 +593,11 @@ void func_00651340(void) {
             Char_UpdateMatrix(n);
             n->moveFlags |= 4;
         } else {
-            build_rotated_actor_displacement_candidate_0062CA30(n);
+            Char_RotatedDisplacement(n);
             Char_UpdateMatrix(n);
         }
         Char_StepCollSphere(n);
-        enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate(n);
+        Actor_QueueTagged(n);
         if (n->flags & 0x08000000) {
             n->flags &= ~0x08000000;
             Character_TurnSphereCentre(n);

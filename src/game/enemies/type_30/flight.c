@@ -154,7 +154,7 @@ static inline void move_in_flight(Enemy *t, FlightView *v) {
 
 /* Use the flight time to set the playback rate, then switch to motion 7 on landing.
    Both games. */
-void tick_actor_60bd20_secondary_zero_ballistic_entry_and_health_reset_candidate(Enemy *t) {
+void Type30_BallisticEntry(Enemy *t) {
     FlightView *v = (FlightView *)t;
     Vec3 step = D_006DAD50;
 
@@ -189,11 +189,11 @@ extern Vec3 D_006DADC0;
 
 void attach_contact_descriptor_from_three_banks_to_owner_packet(Enemy *t, u8 id, s32 mode);
 s32 Enemy_HasTouchedCharacter(Enemy *t);
-s32 select_nearest_free_target_model_attachment_slot_candidate(Enemy *t);
+s32 Type30_PickFreeSlot(Enemy *t);
 
 /* Try to attach to the target during the jump. If no slot opens up, finish the landing instead.
    Both games. */
-void tick_actor_60bd20_primary_two_secondary_two_ballistic_contact_retry_candidate(Enemy *t) {
+void Type30_JumpAndAttach(Enemy *t) {
     FlightView *v = (FlightView *)t;
     Vec3 step = D_006DADC0;
 
@@ -220,7 +220,7 @@ void tick_actor_60bd20_primary_two_secondary_two_ballistic_contact_retry_candida
             switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate(t, 7);
         } else {
             if ((s8)Enemy_HasTouchedCharacter(t) &&
-                (s8)select_nearest_free_target_model_attachment_slot_candidate(t)) {
+                (s8)Type30_PickFreeSlot(t)) {
                 save_actor_60bd20_previous_state_and_reset_seed_transition_candidate(t, 2, 1);
             }
             tick_actor_animation_tracks_candidate(t, v->rate);
@@ -270,7 +270,7 @@ static inline void update_attachment(Enemy *t, Enemy *target) {
 
 /* The last action byte packs the attachment in two nibbles. Turn away before jumping off.
    Both games. */
-void tick_actor_60bd20_primary_two_secondary_one_latched_contact_and_release_candidate(Enemy *t) {
+void Type30_LatchAndRelease(Enemy *t) {
     FlightView *v = (FlightView *)t;
     Vec3 step = D_006DADA0;
     Vec3 offset = D_006DADB0;
@@ -367,7 +367,7 @@ f32 flvecCalcDistance(const f32 *a, const f32 *b);
 
 /* Facing the same way opens slots 3 through 9. The original occupancy mask only covers slots 0 through 7.
    Both games. */
-s32 select_nearest_free_target_model_attachment_slot_candidate(Enemy *t) {
+s32 Type30_PickFreeSlot(Enemy *t) {
     Enemy *other;
     s32 i;
     s32 first;
@@ -628,7 +628,7 @@ void Type30_LeapAtTarget(Enemy *t) {
                 attach_contact_descriptor_from_three_banks_to_owner_packet(t, 21, 1);
             } else {
                 if ((s8)Enemy_HasTouchedCharacter(t) != 0 &&
-                    (s8)select_nearest_free_target_model_attachment_slot_candidate(t) != 0) {
+                    (s8)Type30_PickFreeSlot(t) != 0) {
                     t->contactFlags |= 1;
                     save_actor_60bd20_previous_state_and_reset_seed_transition_candidate(t, 2, 1);
                     return;

@@ -13,7 +13,7 @@ typedef struct {
 
 extern void (*D_006DACB0[])(Thing *t);
 
-void build_rotated_actor_displacement_candidate_0062CA30(Thing *t);
+void Char_RotatedDisplacement(Thing *t);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s8 n);
 void Enemy_DecayKnockDown(Thing *t);
 void Enemy_RunKnockbacks();
@@ -54,7 +54,7 @@ void tick_enemy_updated_by_action(Thing *t) {
     t->unkC29 = t->posture;
     D_006DACB0[t->act[0]](t);
     if (t->unkC82 == 0) {
-        build_rotated_actor_displacement_candidate_0062CA30(t);
+        Char_RotatedDisplacement(t);
     }
     Enemy_RunKnockbacks(t, D_006DAD40, t->unkCD8);
     conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);

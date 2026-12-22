@@ -14,7 +14,7 @@ ActorDStep D_0071CAF0[6] = {
 
 /* Movement. */
 EnemyStep D_006DACD0[9] = {
-    tick_actor_60bd20_secondary_zero_ballistic_entry_and_health_reset_candidate,
+    Type30_BallisticEntry,
     tick_actor_60bd20_secondary_one_motion0,
     tick_actor_60bd20_secondary_two_motion1_then_motion2_idle_cycle_candidate,
     tick_roam,
@@ -40,8 +40,8 @@ EnemyStep D_006DAD20[8] = {
 /* Attacking. */
 EnemyStep D_006DACF8[3] = {
     Type30_LeapAtTarget,
-    tick_actor_60bd20_primary_two_secondary_one_latched_contact_and_release_candidate,
-    tick_actor_60bd20_primary_two_secondary_two_ballistic_contact_retry_candidate,
+    Type30_LatchAndRelease,
+    Type30_JumpAndAttach,
 };
 
 /* Action 3. */

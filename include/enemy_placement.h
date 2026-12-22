@@ -51,7 +51,7 @@ extern Slot1468 D_0042A2C0[];
 extern EnemySet gEnemySets[];
 
 void initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion(DrawObjFull *a);
-void build_rotated_actor_displacement_candidate_0062CA30(DrawObjFull *a);
+void Char_RotatedDisplacement(DrawObjFull *a);
 void Char_UpdateMatrix(DrawObjFull *a);
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 Thing *Enemy_Alloc(s32 type);

@@ -64,7 +64,7 @@ void ScriptedEnemy_Update(CutsceneActor *a) {
             switch (a->act[1]) {
             case 0x23:
                 initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion((DrawObjFull *)a);
-                build_rotated_actor_displacement_candidate_0062CA30((DrawObjFull *)a);
+                Char_RotatedDisplacement((DrawObjFull *)a);
                 Char_UpdateMatrix((DrawObjFull *)a);
                 break;
             }

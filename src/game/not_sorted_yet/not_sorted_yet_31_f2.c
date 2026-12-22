@@ -77,7 +77,7 @@ s32 Effect_Free(Obj250L *p);
 void Effect_ReleaseParts(Obj250L *e);
 s32 Effect_SamplePartPose(Obj250L *e, void *part, s32 id);
 void Effect_PushPartTowardCamera(f32 dist, Obj250L *e, void *part);
-s32 query_grid_b_first_list_with_triangle_segment_hit_candidate(f32 *prev, f32 *cur, f32 *a, f32 *b, s32 c, s32 d,
+s32 Grid_FirstTriangleHit(f32 *prev, f32 *cur, f32 *a, f32 *b, s32 c, s32 d,
     u8 *kind);
 Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id,
     s32 variant, s32 flags);
@@ -260,7 +260,7 @@ void Effect_StartSplashOnFloorHit(Obj250L *e, f32 *pos) {
         to = *(Vec3 *)pos;
         from = *(Vec3 *)pos;
         to.y -= 30.0f;
-        if (query_grid_b_first_list_with_triangle_segment_hit_candidate(&from.x, &to.x, &trans.x, &normal.x, 0, 0, (u8 *)&kind) != 0) {
+        if (Grid_FirstTriangleHit(&from.x, &to.x, &trans.x, &normal.x, 0, 0, (u8 *)&kind) != 0) {
             e->act[3] = 1;
             hit.x = pos[0];
             hit.y = 3.0f + trans.y;
@@ -381,7 +381,7 @@ void Enemy_ResetKindBAndEDelays(void) {
 /* An effect that is thrown in an arc toward the chosen target. Once it reaches the floor it plays a sound, makes
    four shots and ends.
    File 2 only. */
-void launch_pose_arc_toward_selected_actor_then_emit_four_landing_children(PoseFx *e) {
+void Pose_LaunchArc(PoseFx *e) {
     u8 kind;
     s16 angle[4];
     f32 m[16];
@@ -1029,7 +1029,7 @@ void DoorZone_TouchPrompt(DoorTouch *z) {
 /* While the head bone is higher above the feet than a limit, lowers the model's root bone by the excess, scaled by
    the character's size, so that tall poses stay on the floor.
    File 2 only. */
-void adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate(DrawObjFull *o) {
+void Model_AdjustRootY(DrawObjFull *o) {
     ModelBones *b;
     f32 h;
     f32 s;
@@ -1179,7 +1179,7 @@ s32 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidat
             }
         }
         if (rec->hit == 0 && (rec->flags & 0x20)) {
-            if (query_grid_b_first_list_with_triangle_segment_hit_candidate(&prev.x, &cur.x, pa, pb, 0, 0, &kind) == 1) {
+            if (Grid_FirstTriangleHit(&prev.x, &cur.x, pa, pb, 0, 0, &kind) == 1) {
                 rec->hit = 2;
                 *hit = 1;
                 if (a->type == 9) {

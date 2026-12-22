@@ -41,7 +41,7 @@ s32 Char_DoZoneAction(DrawObjFull *o, u8 b);
 void or_primary_animation_track_flags_82(DrawObjFull *o);
 void Char_StartMotion(DrawObjFull *o, s32 id, f32 start, f32 blend);
 s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, s32 layer, f32 frame, f32 speed);
-void set_actor_flag_10000_and_local_status_byte_on_authority_candidate(DrawObjFull *o);
+void Char_SetStopStatus(DrawObjFull *o);
 void execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate(DrawObjFull *o);
 void Char_StartColorFade(DrawObjFull *o, s32 a, s32 b);
 s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how);
@@ -193,7 +193,7 @@ void set_single_actor_action_and_clear_substates(DrawObjFull *o, u16 a);
 extern u8 gOptionsHalfRate[];
 extern f32 D_006E6C30[];
 extern f32 D_006E6C50[];
-s32 select_nearby_eligible_related_actor_and_record_request_candidate(DrawObjFull *o);
+s32 Char_PickPlayerToHelp(DrawObjFull *o);
 void start_substate_a1_and_publish_related_actor_request_candidate(DrawObjFull *o, s32 a);
 
 extern u32 D_0023BE14;
@@ -1643,7 +1643,7 @@ s32 admit_target_actor_resource_use_set_turn_delta_and_apply_effect_candidate(Dr
    when no actor was found.
    Both games. */
 s32 start_nearby_related_actor_request_and_clear_interaction_bytes_candidate(DrawObjFull *o) {
-    s32 a = select_nearby_eligible_related_actor_and_record_request_candidate(o);
+    s32 a = Char_PickPlayerToHelp(o);
 
     if (a == 0) {
         return 1;
@@ -1709,7 +1709,7 @@ void func_0063F5D0(DrawObjFull *o) {
         break;
     case 3:
         if (animation_event_crosses_frame_candidate_00543460(o, 0, 500.0f, o->motionSpeed) && o->type == 0) {
-            set_actor_flag_10000_and_local_status_byte_on_authority_candidate(o);
+            Char_SetStopStatus(o);
         }
         if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2]++;
@@ -1775,7 +1775,7 @@ void func_0063FC40(DrawObjFull *o) {
         if (o->timer0 != 0) {
             if (--o->timer0 == 0) {
                 if (o->type == 0) {
-                    set_actor_flag_10000_and_local_status_byte_on_authority_candidate(o);
+                    Char_SetStopStatus(o);
                 }
                 o->act[2]++;
                 Char_StartColorFade(o, 0xFF, gOptions.halfRate ? 0xF : 0x1E);

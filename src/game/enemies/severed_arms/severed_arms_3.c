@@ -58,7 +58,7 @@ void SeveredArms_Update(Thing *t) {
     t->moveFlags |= 0x25;
     t->noFloor = 1;
     if (!t->unkC82) {
-        build_rotated_actor_displacement_candidate_0062CA30((DrawObjFull *)t);
+        Char_RotatedDisplacement((DrawObjFull *)t);
     }
     enqueue_work_pointer_with_tags2_7(t);
     Enemy_RunKnockbacks(t, D_006FFEE8, (Knock *)t->unkD1C);

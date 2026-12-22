@@ -719,6 +719,6 @@ Drafts that do not match the game yet: `task_slide_door_slot_along_z`.
 
 **File 2 only.**
 
-Drafts that do not match the game yet: `place_actor_from_last_matching_category_one_scene_record_candidate`.
+Drafts that do not match the game yet: `Actor_PlaceFromScenarioRecord`.
 
 Made by `tools/signs.py`.

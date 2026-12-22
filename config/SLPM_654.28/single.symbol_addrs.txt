@@ -651,7 +651,8 @@ flatten_single_actor_carried_item_ids = 0x00836BD0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 load_result_texture_six_views = 0x00836E80; // type:func guess
 // called here, defined in game
-shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate = 0x005494C0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Grid_ShortenSegment = 0x005494C0; // type:func
 // called here, defined in game
 classify_interaction_status_from_room_masks_and_scene_slot_state_candidate = 0x00551C20; // type:func
 // called here, defined in game

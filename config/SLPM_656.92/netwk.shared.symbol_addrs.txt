@@ -1178,7 +1178,8 @@ draw_help_page = 0x005932F0; // type:func
 draw_short_help_page = 0x00593460; // type:func
 draw_menu_page_lines = 0x005935D0; // type:func
 emit_scaled_browser_textured_sprite_packet_with_caller_depth = 0x005938A0; // type:func guess
-emit_scaled_browser_solid_rectangle_packet_with_caller_depth = 0x00593B20; // type:func guess
+// src: HAB3X upstream decomp's name (7755d1c1)
+Browser_EmitSolidRect = 0x00593B20; // type:func
 Prim_Tri = 0x00593D20; // type:func
 open_lobby_afs = 0x00594030; // type:func guess
 Obj_FreeAll = 0x00594360; // type:func

@@ -95,7 +95,7 @@ void select_actor_target_response_then_adjust_approach_turn_and_restore_phase(Ac
 extern Vec3 D_006DE7B0;
 extern f32 D_24928C;
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
+s32 Grid_ShortenSegment(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 void Scissortail_SetAction();
 
 /* The motion fields of an actor using an item: the event frame and the track flags. */
@@ -369,7 +369,7 @@ s32 probe_sideways_and_turn(ActorD *a, s16 yaw, s8 side) {
     }
     flvecRotY(&to.x, D_24928C * (s32)(u16)(s16)angle / 65536.0f);
     func_003404F0(&to.x, &to.x, a->pos);
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(a->pos, &to.x, hit, normal, 0x20FFFF, 0, &kind) != 0) {
+    if (Grid_ShortenSegment(a->pos, &to.x, hit, normal, 0x20FFFF, 0, &kind) != 0) {
         if (a->act[1] >= 4 && a->act[1] < 9) {
             Scissortail_SetAction(a, 1, 8);
         } else {

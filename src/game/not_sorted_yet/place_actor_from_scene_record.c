@@ -912,7 +912,7 @@ void Actor_PlaceAtModelZone(PlacedActor *o, s32 category, s32 mode) {
 /* Places a character where the last kind-1 zone of a category says (position, facing, action and timer by the
    zone's own kind) and sets the zone's event flag; zone kind 6 also queues reaction 11.
    Both games. */
-void place_actor_from_last_matching_category_one_scene_record_candidate(PlacedActor *o, s32 category) {
+void Actor_PlaceFromScenarioRecord(PlacedActor *o, s32 category) {
     SceneRec *rec;
     SceneRec *last;
     f32 mat[16];

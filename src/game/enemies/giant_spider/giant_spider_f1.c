@@ -455,7 +455,7 @@ void GiantSpider_SnapToWall(Thing *t) {
     to[0] = t->pos[0] - 100.0f * spider->normal[0];
     to[1] = t->pos[1] - spider->normal[1]; /* @bug: not scaled by 100 as x and z are */
     to[2] = t->pos[2] - 100.0f * spider->normal[2];
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             t->pos, to, hit, normal, -1, 0, &kind) != 0 && (kind & 1) && (kind & 0x100000)) {
         func_003404F0(t->pos, hit, spider->normal);
         *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
@@ -489,7 +489,7 @@ s32 GiantSpider_IsBlockedByUnclimbableWall(Thing *t) {
     }
     Vec3_Scale(dir, spider->vel, 130.0f / len);
     func_003404F0(end, dir, t->pos);
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             t->pos, end, hit, normal, -1, 0, &kind) != 0) {
         if (kind & 1) {
             if (!(kind & 0x100000)) {

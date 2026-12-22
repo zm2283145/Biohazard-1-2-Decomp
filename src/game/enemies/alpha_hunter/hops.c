@@ -21,7 +21,7 @@ void enqueue_work_pointer_with_tags2_7(Thing *t);
 void Enemy_RunKnockbacks();
 void Thing_UpdateTargetRelation(Thing *t, void *target);
 void Zone_Trigger(f32 r, f32 *pos, Thing *o, s32 mask);
-void build_rotated_actor_displacement_candidate_0062CA30(Thing *o);
+void Char_RotatedDisplacement(Thing *o);
 void send_once_actor_event_from_four_scenario_tables_candidate(Thing *t, s32 n);
 
 typedef struct {
@@ -62,7 +62,7 @@ void AlphaHunter_Update(Thing *t) {
         Zone_Trigger(50.0f, t->pos, t, 1);
     }
     if (t->unkC82 == 0) {
-        build_rotated_actor_displacement_candidate_0062CA30(t);
+        Char_RotatedDisplacement(t);
     }
     enqueue_work_pointer_with_tags2_7(t);
     Enemy_RunKnockbacks(t, D_006DAE10, D_0023BEC0);

@@ -30,7 +30,7 @@ s32 RegisLicker_TryCloseSnare(Thing *t);
 #ifdef VERSION_F2
 s32 RegisLicker_TryCloseSnare(Thing *t);
 #endif
-void build_rotated_actor_displacement_candidate_0062CA30(Thing *t);
+void Char_RotatedDisplacement(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
 void Enemy_RunKnockbacks();
 void RegisLicker_SetAction(Thing *t, s32 act, s32 step);
@@ -118,7 +118,7 @@ void RegisLicker_Update(Thing *t) {
         D_006D6490[t->act[0]](t);
     }
     if (t->unkC82 == 0) {
-        build_rotated_actor_displacement_candidate_0062CA30(t);
+        Char_RotatedDisplacement(t);
     }
     enqueue_work_pointer_with_tags2_7(t);
     Enemy_RunKnockbacks(t, D_006D64E0, t->unkCD8);

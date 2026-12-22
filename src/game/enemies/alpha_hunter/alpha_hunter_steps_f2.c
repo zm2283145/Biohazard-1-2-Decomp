@@ -73,7 +73,7 @@ void func_005F0DD0(Thing *t);
 
 void Enemy_StartMotionLayers(Thing *t, s16 motion, f32 start, f32 blend);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 
 s32 flGetHierarchySI(const f32 *pos, s8 group);
@@ -343,7 +343,7 @@ s32 AlphaHunter_ProbeForWall(DrawObjFull *a, f32 *normalOut, f32 *hitOut, s16 ya
     to[2] = reach * func_00340100(yaw);
     to[1] = 0.0f;
     func_003404F0(to, to, a->pos);
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(a->pos, to, hit, normal,
+    if (Grid_ShortenSegment(a->pos, to, hit, normal,
                                                                                                0x20FFFF, 0, &kind)) {
         *(Vec3 *)normalOut = *(Vec3 *)normal;
         *(Vec3 *)hitOut = *(Vec3 *)hit;

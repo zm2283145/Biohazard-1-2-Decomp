@@ -122,7 +122,7 @@ s32 Char_FindItemSlot(ActorD *a, u16 id);
 void Char_SaveStart(ActorD *a);
 void Char_UpdateMatrix(ActorD *a);
 void advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(EnemySet *set, s8 *seq);
-void build_rotated_actor_displacement_candidate_0062CA30(ActorD *a);
+void Char_RotatedDisplacement(ActorD *a);
 s8 find_signed_byte(s8 room, s8 *list);
 void func_0057B590(ActorD *a, s32 x, s32 y, s32 z);
 void Scissortail_ChooseTargetAction(ActorD *a);
@@ -1316,7 +1316,7 @@ void reset_player_frame_and_step(ActorD *a) {
     }
     a->noHitTimer = 0;
     func_00640410(a);
-    build_rotated_actor_displacement_candidate_0062CA30(a);
+    Char_RotatedDisplacement(a);
     Char_UpdateMatrix(a);
 }
 

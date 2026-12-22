@@ -175,7 +175,7 @@ void disp_keybase(s16 y, s32 color, f32 x) {
     q.x1 = (s32)(x + w->keyScale * (k->x + key_size_tbl[k->kind].width));
     q.y0 = top + k->y;
     q.y1 = top + k->y + key_size_tbl[k->kind].height;
-    emit_scaled_browser_solid_rectangle_packet_with_caller_depth(&q, -0x1C);
+    Browser_EmitSolidRect(&q, -0x1C);
 }
 
 /* sk_set_etc_data: soft keyboard, set etc data.
@@ -1073,13 +1073,13 @@ void kbd_Disp_KouhoGun(f32 x, f32 y) {
         rc.y0 = 20.0f + y;
         rc.y1 = rc.y0 + 0x56;
         rc.color = SK_SETUP->boxColor;
-        emit_scaled_browser_solid_rectangle_packet_with_caller_depth(&rc, -0x19);
+        Browser_EmitSolidRect(&rc, -0x19);
         rc.x0 = (f32)rc.x0 + 5.0f * lpSKey->keyScale;
         rc.x1 = (f32)rc.x1 - 5.0f * lpSKey->keyScale;
         rc.y0 += 5;
         rc.y1 -= 5;
         rc.color = 0xFF303030;
-        emit_scaled_browser_solid_rectangle_packet_with_caller_depth(&rc, -0x19);
+        Browser_EmitSolidRect(&rc, -0x19);
         set_font_glyph_sizes(0x12, 0x12);
         left = x + ten * (f32)lpSKey->candCol;
         set_second_font_clut(0);

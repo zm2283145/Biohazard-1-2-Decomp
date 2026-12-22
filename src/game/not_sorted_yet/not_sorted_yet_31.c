@@ -49,7 +49,7 @@ void flvecRotY(void *lpvec, f32 y);
    the second moves it forward by 1.5 times its facing and drops it by the fall speed, and when it reaches the floor
    it lands, marks itself done, frees its pose and plays its owner's landing sound.
    File 1 only. */
-void advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contact(FallingPose *e) {
+void Pose_FallForward(FallingPose *e) {
     f32 rot[16];
     f32 moved[3];
     f32 forward[3];
@@ -93,7 +93,7 @@ void advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contac
 Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
 
 void flmatGetTrans(void *trans, const void *lpmat);
-s32 query_grid_b_first_list_with_triangle_segment_hit_candidate(f32 *prev, f32 *cur, f32 *a, f32 *b, s32 c, s32 d, u8 *kind);
+s32 Grid_FirstTriangleHit(f32 *prev, f32 *cur, f32 *a, f32 *b, s32 c, s32 d, u8 *kind);
 Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
 void request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present(Thing *t, s32 a, f32 *pos);
 
@@ -145,7 +145,7 @@ void func_00547E10(Obj250L *e, f32 *pos) {
         to = *(Vec3 *)pos;
         from = *(Vec3 *)pos;
         to.y -= 30.0f;
-        if (query_grid_b_first_list_with_triangle_segment_hit_candidate(&from.x, &to.x, &trans.x, &normal.x, 0, 0, (u8 *)&kind) != 0) {
+        if (Grid_FirstTriangleHit(&from.x, &to.x, &trans.x, &normal.x, 0, 0, (u8 *)&kind) != 0) {
             e->act[3] = 1;
             hit.x = pos[0];
             hit.y = 3.0f + trans.y;

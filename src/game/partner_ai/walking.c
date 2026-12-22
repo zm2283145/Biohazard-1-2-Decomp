@@ -5,7 +5,7 @@
 #include "partner_ai.h"
 
 extern void (*jtbl_00839490[])(DrawObjFull *obj); /* the moving steps' movements (by unk1054) */
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b,
+s32 Grid_ShortenSegment(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b,
                   s32 *kind);
 s32 check_yaw_opposite_heading(DrawObjFull *obj, s32 a, f32 r);
 extern f32 gCameraPos[3];       /* the camera */
@@ -361,7 +361,7 @@ s32 test_near_selected_waypoint_collision(DrawObjFull *obj) {
     v[0] = obj->nextPos[0];
     v[2] = obj->nextPos[2];
     v[1] = 10.0f + obj->pos[1];
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(obj->pos, v, hit,
+    if (Grid_ShortenSegment(obj->pos, v, hit,
             normal, -1, 0, &kind) != 0) {
         switch ((u16)kind) {
         case 0x4:

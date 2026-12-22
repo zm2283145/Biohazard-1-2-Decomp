@@ -96,7 +96,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_ReadHeadTurn` | The head's turn (from the skeleton's head bone) as angles |
 | `tick_actor_ce8_highbyte_direction_from_ba4_priority_adapter` | Runs advance_actor_ce8_highbyte_increase_candidate for flag 0x4000 (unkBA4), else advance_actor_ce8_highbyte_decrease_candidate for 0x8000 |
 | `Net_ReportHit` | o was hit by its attacker (unkB24) on behalf of player 0x149 (or 0x14B): an online hit counts (D_00389692) and is reported (messages 7 and 8) unless both are ... |
-| `set_actor_flag_10000_and_local_status_byte_on_authority_candidate` | o stops (unkBD0) with status 0x10000; for our own player D_003065A8 is set |
+| `Char_SetStopStatus` | o stops (unkBD0) with status 0x10000; for our own player D_003065A8 is set |
 | `Player_StepHeldStill` | Our player's control step while it is held still (ST_HOLD): hidden, or shown standing (action 4, 1) |
 | `Face_LinkBones` | Links the face's bones (a list ended by 0xFF) to their parents |
 | `Char_LinkFace` | Links the bones of the character's face, picked by kind, costume, NPC model and the zombie form (0x54D); nothing for a character without one (0xFF) |
@@ -106,19 +106,19 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `S16Val` | An s16 read into a local: the call loads it before its other arguments (as the original does) |
 | `Char_GetTurnStepTo` | The turn per frame from o's heading to to over frames frames |
 | `Char_SetUpPush` | Sets up o's push (0xD74 and 0xD8C over 0xD90 frames) |
-| `select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate` | o is put down (status 0x18) with action 1 step 0x60 (sub-step step); one that is out (0x800) or held (0x143 bit 8) instead goes to action 4 (status 0x40000800, ... |
+| `Char_PickEndAction` | o is put down (status 0x18) with action 1 step 0x60 (sub-step step); one that is out (0x800) or held (0x143 bit 8) instead goes to action 4 (status 0x40000800, ... |
 | `Char_UpdateBleedPoison` | Bleeding (0xBA0 & 1: 1 damage every 20 frames) and poison (& 2: 5 every 60, for a random 40-150 seconds, then it wears off), while above 1 health; 0x18 cleared ... |
 | `Player_UpdateVirus` |  |
 | `Char_TakeHitByKind` | Character o is hit by kind: our own player (or, online, a character we run) takes damage from the kind's sets, picked at random by difficulty, and staggers by ... |
 | `Char_GetCritFactor` | Damage factor of o's hit with item: 2 on a critical (the weapon's chance plus o's unkBB0, sure with status 0x800), else 1 |
 | `Char_KnockDown` | o is knocked down: facing the hit (from model point 0x874) or not picks the motion; already hurt (unk544) or out (status 0x80) it goes to action 3 step 0x11 / ... |
-| `actor_auxiliary_tick_unless_ui_or_state15` | tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate for o, unless it's ours and the map's request is on, or in motion 0x15 |
+| `Char_TickAuxiliary` | tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate for o, unless it's ours and the map's request is on, or in motion 0x15 |
 | `Player_UpdateDyingInfection` | Infected for good (0xBA4 & 0x1000): no virus gauge, and once dying (0xBA0 & 0x18) it turns after 3 (6 at 60 fps) minutes |
 | `test_actor_category_two_substate_forty_one_candidate` | Whether o (character 2) is in motion 0x41 |
 | `Char_GuardBlockFrontHit` | Mark (character 1) guarding, in motion kind 0x41 or motion 0x1049, blocks a hit from in front unless it is of strength 2: the hit comes along the line from the ... |
 | `Char_StartUseItem` | o starts to use item (motion 0x17, action 1/0x2F) unless it's gone or o can't now |
 | `Char_StartPickUp` | o starts to pick up item (motion 9, action 1/0x16) at the height it lies (or 2: carried by someone); 1 if it can't |
-| `tick_actor_persistent_response_gauge_auxiliary_and_terminal_flags_candidate` | (Offline) a player not in our scenario: kept still |
+| `Char_TickGaugeFlags` | (Offline) a player not in our scenario: kept still |
 | `Char_StartColorFade` | Starts o's colour fade (status 0x8000): alpha a over b frames, as 0xFFFFFF \| a &lt;&lt; 24 and the step (a / b) &lt;&lt; 24 |
 | `remap_actor_substate_after_surface_type_change_candidate` | Walking from one kind of floor onto the other: a character in action 1 (and without 0x54A bit 1) whose step is in the other floor's table takes the same step ... |
 | `Angle_Ease` | h eased (Hermite, 0 to 1) from \*from to \*to over n frames, t in |
@@ -732,7 +732,7 @@ Drafts that do not match the game yet: `Pick_Step`, `func_0070D990`.
 | `classify_command_admission` | Runs the NPC's script phases while it lives; when it is hurt or dead, sets its state, zeroes its health and sends the change |
 | `dispatch_record_relocation_queries_when_auxiliary_gate_zero_candidate` | While the gate byte is 0, mode 0 rolls the relocation timers and mode 1 runs func_0069C4C0; returns the result, or 0 |
 
-Drafts that do not match the game yet: `is_motion_resource_node_layout_compatible_candidate`, `advance_actor_motion_with_temporary_node_track_ids_candidate`, `interpolate_position_smooth`, `initialize_custom_actor`.
+Drafts that do not match the game yet: `Motion_IsLayoutCompatible`, `advance_actor_motion_with_temporary_node_track_ids_candidate`, `interpolate_position_smooth`, `initialize_custom_actor`.
 
 ### [player_26_f2.c](player_26_f2.c)
 
@@ -1116,7 +1116,7 @@ Drafts that do not match the game yet: `func_0062E1D0`, `interpolate_position_sm
 | `play_reaction_then_enter_action_4` | Plays reaction motion 0x21 and, when the animation ends, switches to action 4 step 0 |
 | `dispatch_step_62CF20` | Runs the handler for the actor's current step after marking it when it has no health left and, on the first tick, showing it with full colour |
 | `run_reaction_motion_steps` | Reaction action: step 0 starts the motion (turning the actor a little when it was playing motion 0x23 or 0x24; an actor with no health left goes to step 2), ... |
-| `select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate` | Sends the actor to its dying state or to a recovery state by its flags, drops what it holds and tells the others |
+| `Char_PickEndAction` | Sends the actor to its dying state or to a recovery state by its flags, drops what it holds and tells the others |
 | `Char_Get` | Returns a character by type and number: 0 a player, 1 an NPC, 2 the enemy that an enemy set placed |
 | `Player_GetVirusPercent` | Returns the current player's virus percentage |
 | `test_actor_inactive_flagged_or_selected_action_one_response_states_candidate` | Tells whether the actor is hidden, flagged out, or in one of the action 1 states that must not be broken off |

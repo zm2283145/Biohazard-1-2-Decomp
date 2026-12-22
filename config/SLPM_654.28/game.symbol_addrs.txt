@@ -1117,8 +1117,8 @@ Hit_RecordActorPair = 0x00548E40; // type:func
 restore_packet_response_serial = 0x00548FC0; // type:func guess
 // src: BEHAVIOUR counts the triangles of a cell list the segment crosses and returns the nearest hit, its normal and kind
 Coll_NearestTriangleHitInCell = 0x00549020; // type:func
-// src: COMMUNITY unverified community label (high)
-shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate = 0x005494C0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (high)
+Grid_ShortenSegment = 0x005494C0; // type:func
 // src: BEHAVIOUR returns 1 for the first triangle of the cell list the segment crosses and gives its kind
 Coll_CellTriangleBlocksSegment = 0x00549930; // type:func
 // src: BEHAVIOUR finds entry contact point of a segment against a sphere of given radius
@@ -1131,8 +1131,8 @@ constrain_xz_movement_by_room_grid_footprint_and_bounded_slide_candidate = 0x005
 Coll_FindNearestTriHit = 0x0054D150; // type:func
 // src: BEHAVIOUR loops the cell's triangles and returns 1 on the first the segment crosses
 Coll_AnyTriangleBlocksSegment = 0x0054D360; // type:func
-// src: COMMUNITY unverified community label (high)
-query_grid_b_first_list_with_triangle_segment_hit_candidate = 0x0054D420; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (high)
+Grid_FirstTriangleHit = 0x0054D420; // type:func
 // src: COMMUNITY unverified community label (high)
 choose_forward_xz_rectangle_exit_side_and_inset_target_candidate = 0x0054D5A0; // type:func
 // src: BEHAVIOUR nearest triangle a moving sphere touches
@@ -1219,10 +1219,10 @@ Shot_ShowOnFirstFrame = 0x00552BB0; // type:func
 replace_resource_pose_descriptor_after_initial_visible_phase_or_end_contact_effect = 0x00552BF0; // type:func
 // src: BEHAVIOUR copies the item's muzzle position and matrix each frame until the item is gone or the owner's flag 1 is set
 Effect_FollowHeldItemMuzzle = 0x00552CF0; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contact = 0x00552DF0; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-launch_pose_arc_toward_selected_actor_then_emit_four_landing_children = 0x00552FA0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (confirmed)
+Pose_FallForward = 0x00552DF0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (confirmed)
+Pose_LaunchArc = 0x00552FA0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 add_rotated_local_velocity_to_pose_work_xyz = 0x00553170; // type:func
 // src: BEHAVIOUR moves 50 units a frame along its matrix; at the end of its life or on a hit picks the effect that replaces it or is released
@@ -2255,8 +2255,8 @@ dispatch_ce_six_primary = 0x0058B550; // type:func guess
 dispatch_ce_eight_motion_surface = 0x0058BA20; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 dispatch_ce_nine_motion_indexed_surface = 0x0058BE00; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidate = 0x0058C0C0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (confirmed)
+Command_UpdateEndFlags = 0x0058C0C0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 tick_FB7_two_point_approach_using_substate_six_candidate = 0x0058C880; // type:func
 // src: BEHAVIOUR Way step 3: turns to face the goal angle, then waits for the action button and plays the closing action
@@ -2544,8 +2544,8 @@ publish_fixed_scenario_spawn_xyz_when_record_gate_is_set = 0x005A12D0; // type:f
 publish_fixed_scenario_spawn_xyz_once_when_work_substate_zero = 0x005A1370; // type:func
 // src: COMMUNITY unverified community label (probable)
 dispatch_actor_resource_operation_by_family_and_mode_candidate = 0x005A1410; // type:func
-// src: COMMUNITY unverified community label (probable)
-is_motion_resource_node_layout_compatible_candidate = 0x005A1550; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (probable)
+Motion_IsLayoutCompatible = 0x005A1550; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 restore_model_node_track_ids_from_kind_table = 0x005A1730; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -2606,8 +2606,8 @@ classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate = 0x
 // src: COMMUNITY unverified community label (confirmed)
 Char_LerpBreathNodes = 0x005A6460; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-// src: COMMUNITY unverified community label (confirmed)
-adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate = 0x005A6720; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (confirmed)
+Model_AdjustRootY = 0x005A6720; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class = 0x005A6840; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -3366,18 +3366,18 @@ Char_StartStepFByTable = 0x005DA3A0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 dispatch_actor_60bd20_primary_one_target = 0x005DAE10; // type:func guess
-// src: COMMUNITY unverified community label (high)
-tick_actor_60bd20_secondary_zero_ballistic_entry_and_health_reset_candidate = 0x005DAEA0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (high)
+Type30_BallisticEntry = 0x005DAEA0; // type:func
 // src: COMMUNITY unverified community label (high)
 tick_actor_60bd20_secondary_one_motion0 = 0x005DB110; // type:func guess
 // src: COMMUNITY unverified community label (high)
 tick_actor_60bd20_secondary_two_motion1_then_motion2_idle_cycle_candidate = 0x005DB1E0; // type:func
 // src: COMMUNITY unverified community label (high)
 tick_roam = 0x005DB2F0; // type:func guess
-// src: COMMUNITY unverified community label (high)
-tick_actor_60bd20_primary_two_secondary_one_latched_contact_and_release_candidate = 0x005DBDE0; // type:func
-// src: COMMUNITY unverified community label (high)
-tick_actor_60bd20_primary_two_secondary_two_ballistic_contact_retry_candidate = 0x005DC2A0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (high)
+Type30_LatchAndRelease = 0x005DBDE0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (high)
+Type30_JumpAndAttach = 0x005DC2A0; // type:func
 // src: COMMUNITY unverified community label (high)
 dispatch_actor_60bd20_primary_three = 0x005DC580; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -3411,8 +3411,8 @@ switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate = 0x005DDA
 derive_actor_60bd20_symmetric_ballistic_duration_and_vertical_step_candidate = 0x005DDC20; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 initialize_variant_f_vertical_flight_count_from_height_candidate_005DDCD0 = 0x005DDCD0; // type:func
-// src: COMMUNITY unverified community label (high)
-select_nearest_free_target_model_attachment_slot_candidate = 0x005DDD80; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (high)
+Type30_PickFreeSlot = 0x005DDD80; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 GMutant_IsOneWaiting = 0x005DE250; // type:func guess
 // src: BEHAVIOUR finds one in action 5 and sets its hidden step, position, heading and timer (the community label was activate_first_type1e_primary_five_pool_record_at_position_yaw_countdown_candidate)
@@ -3649,8 +3649,8 @@ Licker_CheckSavedPose = 0x005F3840; // type:func
 // src: BEHAVIOUR Puts the licker in step 0x15 of action 1 without saving where it starts.
 Licker_EnterStep15 = 0x005F3930; // type:func
 // src: COMMUNITY unverified community label (high)
-// src: COMMUNITY unverified community label (high)
-route_actor_command_transition_result_or_retry_related_record_candidate = 0x005F3B60; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (high)
+Command_RouteResult = 0x005F3B60; // type:func
 // src: COMMUNITY unverified community label (high)
 queue_actor_command_secondary_selector_byte_candidate = 0x005F3C20; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -4179,8 +4179,8 @@ Char_ResumeBackAway = 0x0061EE90; // type:func
 Char_ResumeStep0C = 0x0061EEE0; // type:func
 // src: COMMUNITY unverified community label (probable)
 start_substate_a1_and_publish_related_actor_request_candidate = 0x0061EF30; // type:func
-// src: COMMUNITY unverified community label (probable)
-select_nearby_eligible_related_actor_and_record_request_candidate = 0x0061F060; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (probable)
+Char_PickPlayerToHelp = 0x0061F060; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 // src: BEHAVIOUR puts the effect first in its list; the old name said tail (pool.c) (the community label was append_render_work_to_bank_tail)
@@ -4346,17 +4346,17 @@ admit_near_actor_contact_target_and_cache_delta_bearing_and_close_range_flag = 0
 // src: COMMUNITY unverified community label (confirmed)
 set_actor_primary_one_secondary13_and_clear_nested_phases = 0x0062C320; // type:func
 // src: COMMUNITY unverified community label (high)
-// src: COMMUNITY unverified community label (probable)
-build_rotated_actor_displacement_candidate_0062CA30 = 0x0062CA30; // type:func
-// src: COMMUNITY unverified community label (high)
-enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate = 0x0062CC50; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (probable)
+Char_RotatedDisplacement = 0x0062CA30; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (high)
+Actor_QueueTagged = 0x0062CC50; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (probable)
 Char_FindAimTarget = 0x0062D3B0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 refresh_actor_b9b_class_from_flags_and_percentage_candidate = 0x0062E0F0; // type:func
-// src: COMMUNITY unverified community label (high)
-select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate = 0x0062E1E0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (high)
+Char_PickEndAction = 0x0062E1E0; // type:func
 // src: COMMUNITY unverified community label (probable)
 set_actor_flag400_and_reset_motion_candidate = 0x0062E2D0; // type:func
 // src: BEHAVIOUR enters downed state or action 4 death after clearing poison and bleed
@@ -4437,8 +4437,8 @@ notify_progression_gauge_threshold_crossings_candidate = 0x00636440; // type:fun
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 request_off_room_actor_numeric_channel_mode_zero_or_action_two_pair_candidate = 0x00636C70; // type:func
-// src: COMMUNITY unverified community label (confirmed/static)
-actor_auxiliary_tick_unless_ui_or_state15 = 0x00636CF0; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (confirmed/static)
+Char_TickAuxiliary = 0x00636CF0; // type:func
 // src: COMMUNITY unverified community label (high)
 classify_substate_eighty_bcd_modes_into_one_two_three_candidate = 0x00636E20; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -4461,10 +4461,10 @@ admit_resource_disassociation_action_and_clear_matching_current_equipment_candid
 admit_target_actor_resource_use_set_turn_delta_and_apply_effect_candidate = 0x00637990; // type:func
 // src: COMMUNITY unverified community label (high)
 start_nearby_related_actor_request_and_clear_interaction_bytes_candidate = 0x00637AF0; // type:func
-// src: COMMUNITY unverified community label (high)
-tick_actor_persistent_response_gauge_auxiliary_and_terminal_flags_candidate = 0x00637B40; // type:func
-// src: COMMUNITY unverified community label (high)
-set_actor_flag_10000_and_local_status_byte_on_authority_candidate = 0x00637B90; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (high)
+Char_TickGaugeFlags = 0x00637B40; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (high)
+Char_SetStopStatus = 0x00637B90; // type:func
 // src: COMMUNITY unverified community label (high)
 set_actor_xyz_and_clear_delta = 0x00637BD0; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -6710,8 +6710,8 @@ tick_actor_6f18a0_primary_four = 0x006C52C0; // type:func guess
 // src: BEHAVIOUR places a character on the last kind-0 (room model) zone of a category
 Actor_PlaceAtModelZone = 0x006C5950; // type:func
 // src: COMMUNITY unverified community label (high)
-// src: COMMUNITY unverified community label (high)
-place_actor_from_last_matching_category_one_scene_record_candidate = 0x006C5C20; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1); COMMUNITY unverified community label (high)
+Actor_PlaceFromScenarioRecord = 0x006C5C20; // type:func
 // src: COMMUNITY unverified community label (high)
 Zone_PlaceActorAtSide = 0x006C5FB0; // type:func
 // src: BEHAVIOUR when the room matches, places by data kind, stores the id and refreshes the room transition

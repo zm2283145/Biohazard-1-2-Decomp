@@ -349,7 +349,7 @@ void run_reaction_motion_steps(ActorD *a) {
 /* Sends the actor to its dying state or to a recovery state by its flags, drops what it holds and tells the
    others.
    File 2 only. */
-void select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate(DrawObjFull *o, s32 step) {
+void Char_PickEndAction(DrawObjFull *o, s32 step) {
     if ((o->status & 0x200000) || (o->hitFlags & 8)) {
         o->hp = 0;
         o->status |= 0x210000;

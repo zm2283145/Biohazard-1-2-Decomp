@@ -44,7 +44,7 @@ static inline s32 IdS32(s32 v) { return v; }
 static inline f32 IdF32(f32 v) { return v; }
 s32 func_0054AB30(f32 r, ContactRec *rec, f32 *prev, f32 *cur);
 s32 query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate(f32 r, f32 *prev, f32 *cur, f32 *hit, f32 *nrm, u32 mask, s32 b, u32 *flags);
-s32 query_grid_b_first_list_with_triangle_segment_hit_candidate(f32 *prev, f32 *cur, f32 *a, f32 *b, s32 c, s32 d, u8 *kind);
+s32 Grid_FirstTriangleHit(f32 *prev, f32 *cur, f32 *a, f32 *b, s32 c, s32 d, u8 *kind);
 void Eff_SpawnPlayerHitByFloor(ContactRec *rec, f32 *a, f32 *b, f32 *c, s32 kind);
 extern u8 D_004747C1[];
 
@@ -1197,7 +1197,7 @@ s32 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidat
             }
         }
         if (rec->hit == 0) {
-            if (query_grid_b_first_list_with_triangle_segment_hit_candidate(&prev.x, &cur.x, pa, pb, 0, 0, &kind) == 1) {
+            if (Grid_FirstTriangleHit(&prev.x, &cur.x, pa, pb, 0, 0, &kind) == 1) {
                 rec->hit = 2;
                 *hit = 1;
                 if (a->type == 9) {

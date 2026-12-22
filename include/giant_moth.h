@@ -61,14 +61,14 @@ typedef struct SndOwner SndOwner;
 void Thing_UpdateTargetRelation();
 s32 Thing_PickTarget(Thing *t, s32 range);
 void activate_actor_animation_track_banks(DrawObjFull *o);
-void build_rotated_actor_displacement_candidate_0062CA30(DrawObjFull *o);
+void Char_RotatedDisplacement(DrawObjFull *o);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start,
                                                                               f32 blend);
 void Enemy_DecayKnockDown(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
 s32 select_interaction_response_code_from_actor_policy_and_contact_candidate(Thing *t, s32 a, s32 b, f32 range);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 a, s32 *kind);
 void Effect_Spawn82Cluster(DrawObjFull *o, s32 mode);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);

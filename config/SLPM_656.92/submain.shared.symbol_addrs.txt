@@ -335,7 +335,8 @@ D_0035D470 = 0x00541F90;
 // src: BEHAVIOUR alloc_record_node takes the node at index gRecordFreeCount from it, so it is the stack of free record nodes
 gRecordFreeStack = 0x00542B90;
 func_005902F0 = 0x00596A60;
-adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate = 0x005A6DC0;
+// src: HAB3X upstream decomp's name (7755d1c1)
+Model_AdjustRootY = 0x005A6DC0;
 Coll_GetFloorHeight = 0x005F2B60;
 // src: BEHAVIOUR builds a part's matrix from scale, angles, position and the parent matrix (pool_f1.c, pool_place_part_f2.c)
 Effect_BuildPartMatrix = 0x00627750;

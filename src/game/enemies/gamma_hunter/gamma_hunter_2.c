@@ -210,7 +210,7 @@ extern GammaReach D_0023A838;
 extern u8 gOptionsHalfRate[];
 /* Where it springs back to, ahead of it (defined in motion_data.c). */
 extern Vec3 D_006D6310 __attribute__((aligned(8)));
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(const f32 *from,
+s32 Grid_ShortenSegment(const f32 *from,
                                                                                            const f32 *to, f32 *hit,
                                                                                            f32 *normal, s32 mask, s32 b,
                                                                                            s32 *kind);
@@ -244,7 +244,7 @@ void GammaHunter_LungeFromWaterStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+        if (Grid_ShortenSegment(
                 t->pos, target->pos, &hit.x, &normal.x, -1, 0, &type)) {
             Vec3 zero = {0};
             Vec3 at;

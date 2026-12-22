@@ -66,7 +66,7 @@ void *memset(void *p, s32 c, u32 n);
 s16 S16_ClampAbs(s16 v, s16 limit);
 void Dog_StartAction(Thing *t, s32 act, s32 step);
 void Dog_StartDown(Thing *t);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 void Dog_ChangeMotion(Thing *t, s32 motion, f32 start);
 s32 Thing_IsPlayerHidden(Thing *t, s8 player);
@@ -395,7 +395,7 @@ s16 Dog_CountWallTurnFrames(Thing *t, s16 *turnStep) {
     }
     Vec3_Scale(&step.x, &dog->vel.x, 120.0f / len);
     func_003404F0(&end.x, &step.x, t->pos);
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             t->pos, &end.x, &hit.x, &normal.x, 0x20FFFF, 0, &kind) != 0) {
         wallAngle = func_00346C50(&normal.x, &origin.x);
         diff = func_00346C50(t->pos, &hit.x) - wallAngle;
@@ -433,7 +433,7 @@ s32 Dog_StartWallTurn(Thing *t, s16 *turnStep) {
     }
     Vec3_Scale(&step.x, &dog->vel.x, 150.0f / len);
     func_003404F0(&end.x, &step.x, t->pos);
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             t->pos, &end.x, &hit.x, &normal.x, 0x20FFFF, 0, &kind) != 0) {
         if (t->targetAngle < 0x4000 && t->targetAngle > -0x4000) {
             wallAngle = func_00346C50(&normal.x, &origin.x);

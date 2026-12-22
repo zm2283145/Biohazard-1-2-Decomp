@@ -780,7 +780,7 @@ void Thanatos_CountTargetApartFrames(Thing *t, u8 slot);
 void send_once_actor_event_from_four_scenario_tables_candidate(Thing *t, s32 a);
 void func_006C4B00(Thing *t);
 void Actor_MoveByMotionStep(Thing *t);
-void build_rotated_actor_displacement_candidate_0062CA30(Thing *t);
+void Char_RotatedDisplacement(Thing *t);
 void *memset(void *p, s32 c, u32 n);
 void request_spatial_actor_sound_bank12(Thing *t, s32 se, s32 unused);
 void Thanatos_TurnHeadToTarget(Thing *t, u8 mode);
@@ -853,7 +853,7 @@ void Thanatos_UpdateScripted(Thing *t) {
         if (D_0023C014 != 0) {
             Actor_MoveByMotionStep(t);
         } else {
-            build_rotated_actor_displacement_candidate_0062CA30(t);
+            Char_RotatedDisplacement(t);
         }
     } else {
         memset(t->vel, 0, 12);
@@ -946,7 +946,7 @@ void Thanatos_Update(Thing *t) {
         if (D_0023BFE0 != 0) {
             Actor_MoveByMotionStep(t);
         } else {
-            build_rotated_actor_displacement_candidate_0062CA30(t);
+            Char_RotatedDisplacement(t);
         }
     } else {
         memset(t->vel, 0, 12);

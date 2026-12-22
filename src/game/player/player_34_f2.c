@@ -36,7 +36,7 @@ void conditionally_encode_actor_action_and_flush_changed_record_candidate(ActorF
 s32 animation_event_crosses_frame_candidate_00543460(ActorF2 *o, s32 layer, f32 frame, f32 speed);
 s32 Char_StepToDoorSpot(ActorF2 *o, u8 how);
 void Char_StartColorFade(ActorF2 *a, s32 a1, s32 b);
-void set_actor_flag_10000_and_local_status_byte_on_authority_candidate(ActorF2 *a);
+void Char_SetStopStatus(ActorF2 *a);
 void execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate(ActorF2 *a);
 void Effect_RecordHeight(ActorF2 *a);
 void Eff_SpawnWaterSplash(ActorF2 *a, s32 mode);
@@ -399,7 +399,7 @@ void func_00645DD0(ActorF2 *a) {
         break;
     case 3:
         if (animation_event_crosses_frame_candidate_00543460(a, 0, 500.0f, a->unkBC0) != 0 && a->type == 0) {
-            set_actor_flag_10000_and_local_status_byte_on_authority_candidate(a);
+            Char_SetStopStatus(a);
         }
         if ((s8)tick_actor_animation_tracks_candidate(a, a->unkBC0) > 0) {
             a->act[2]++;

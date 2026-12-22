@@ -64,22 +64,22 @@ void Char_DoZoneAction(DrawObjFull *p, s32 a);
 void serialize_actor_state_message_candidate(DrawObjFull *p, s32 a);
 void Char_DropHeldItems(DrawObjFull *p, s32 a);
 void Char_SaveStart(DrawObjFull *p);
-void select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate(DrawObjFull *p, s32 a);
+void Char_PickEndAction(DrawObjFull *p, s32 a);
 void Char_StartMotion(DrawObjFull *p, s16 id, f32 a, f32 b);
 void activate_actor_animation_track_banks(DrawObjFull *p);
 void Effect_SpawnPlayerFollowers(DrawObjFull *p);
 void construct_context_attached_type15_effect_with_random_counter_candidate(DrawObjFull *p);
 void update_single_actor_observations_goal_and_action_candidate(DrawObjFull *p);
-void tick_actor_persistent_response_gauge_auxiliary_and_terminal_flags_candidate(DrawObjFull *p);
+void Char_TickGaugeFlags(DrawObjFull *p);
 void Char_LinkFace(void *o);
 void copy_mapped_input_to_actor(DrawObjFull *p);
 void Player_StepHeldStill(DrawObjFull *p);
 void Player_Step(void *o);
 s32 Char_StepNetPush(DrawObjFull *p);
 void Char_UpdateMatrix(void *o);
-void build_rotated_actor_displacement_candidate_0062CA30(void *o);
+void Char_RotatedDisplacement(void *o);
 void Char_StepCollSphere(void *o);
-void enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate(void *o);
+void Actor_QueueTagged(void *o);
 void Character_TurnSphereCentre(DrawObjFull *o);
 s32 RoomObj_FindUnder(s8 *area, f32 *pos);
 void tick_actor_ce8_highbyte_direction_from_ba4_priority_adapter(DrawObjFull *p);
@@ -141,7 +141,7 @@ void Player_RoomStartOwn(DrawObjFull *p) {
             return;
         }
         if (p->hp == 0 && !(p->status & 0x18)) {
-            select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate(p, 0);
+            Char_PickEndAction(p, 0);
             return;
         }
         if (p->flags & 1) {
@@ -386,7 +386,7 @@ void Players_Update(void) {
             if (p->room != gOptions.room) {
                 p->visible = 0;
                 if (is_session_offline() == 1) {
-                    tick_actor_persistent_response_gauge_auxiliary_and_terminal_flags_candidate(p);
+                    Char_TickGaugeFlags(p);
                 }
                 p->hasTarget = 0;
                 p->status &= ~0x2000;
@@ -410,11 +410,11 @@ void Players_Update(void) {
             Char_UpdateMatrix(p);
             p->moveFlags |= 4;
         } else {
-            build_rotated_actor_displacement_candidate_0062CA30(p);
+            Char_RotatedDisplacement(p);
             Char_UpdateMatrix(p);
         }
         Char_StepCollSphere(p);
-        enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate(p);
+        Actor_QueueTagged(p);
         if (p->flags & 0x08000000) {
             p->flags &= ~0x08000000;
             Character_TurnSphereCentre(p);
@@ -499,7 +499,7 @@ void Players_Update(void) {
             if (p->room != gOptions.room) {
                 p->visible = 0;
                 if (is_session_offline() == 1) {
-                    tick_actor_persistent_response_gauge_auxiliary_and_terminal_flags_candidate(p);
+                    Char_TickGaugeFlags(p);
                 }
                 p->hasTarget = 0;
                 p->status &= 0xFF7FFFFF;
@@ -523,11 +523,11 @@ void Players_Update(void) {
             Char_UpdateMatrix(p);
             p->moveFlags |= 4;
         } else {
-            build_rotated_actor_displacement_candidate_0062CA30(p);
+            Char_RotatedDisplacement(p);
             Char_UpdateMatrix(p);
         }
         Char_StepCollSphere(p);
-        enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate(p);
+        Actor_QueueTagged(p);
         if (p->flags & 0x08000000) {
             p->flags &= ~0x08000000;
             Character_TurnSphereCentre(p);

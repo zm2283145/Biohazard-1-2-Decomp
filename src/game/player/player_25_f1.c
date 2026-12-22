@@ -23,7 +23,7 @@ typedef struct {
 } MotionSlots;
 
 /* Tells whether the motion in the given slot of the actor's shared motion set is one its current state can play. */
-s32 is_motion_resource_node_layout_compatible_candidate(Thing *t, s64 slot);
+s32 Motion_IsLayoutCompatible(Thing *t, s64 slot);
 void func_005A1680(DrawObjFull *o, s16 motion);
 s32 advance_actor_animation_track_and_extract_motion_candidate(DrawObjFull *o, u16 layer, f32 speed);
 s32 tick_primary_animation_and_accumulate_root_motion_across_wrap_boundary(DrawObjFull *o, f32 speed);
@@ -111,7 +111,7 @@ s16 func_346C50(f32 *from, f32 *to);
 
 s32 is_session_submode_1_or_2(void);
 void Player_Step(DrawObjFull *o);
-void build_rotated_actor_displacement_candidate_0062CA30(void *o);
+void Char_RotatedDisplacement(void *o);
 void Char_UpdateMatrix(DrawObjFull *o);
 void *memset(void *p, s32 c, u32 n);
 
@@ -226,7 +226,7 @@ s32 func_0069C4C0(s32 a, s32 b);
 #ifdef NON_MATCHING   /* 1 word differs: after the first switch the original jumps to a shared return-0 with a nop, mine fills the delay slot with the return-0 load */
 
 /* File 1 only. */
-s32 is_motion_resource_node_layout_compatible_candidate(Thing *t, s64 slot) {
+s32 Motion_IsLayoutCompatible(Thing *t, s64 slot) {
     MotionSlots *set = t->motions[0];
     s16 *m;
     s32 n = (s16)slot;
@@ -266,7 +266,7 @@ s8 advance_actor_motion_with_temporary_node_track_ids_candidate(f32 tick, DrawOb
     s8 r;
 
     if (set[1] == 1) {
-        if (is_motion_resource_node_layout_compatible_candidate((Thing *)o, (s16)o->unk1F2)) {
+        if (Motion_IsLayoutCompatible((Thing *)o, (s16)o->unk1F2)) {
             func_005A1680(o, (s16)o->unk1F2);
             r = advance_actor_animation_track_and_extract_motion_candidate(o, 0, tick);
             restore_model_node_track_ids_from_kind_table(o);
@@ -599,7 +599,7 @@ void reset_player_frame_and_step(DrawObjFull *o) {
     }
     o->unk31[1] = 0;
     Player_Step(o);
-    build_rotated_actor_displacement_candidate_0062CA30(o);
+    Char_RotatedDisplacement(o);
     Char_UpdateMatrix(o);
 }
 

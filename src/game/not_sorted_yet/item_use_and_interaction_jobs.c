@@ -289,16 +289,16 @@ void play_bank_sound_default(s32 id, s32 bank);
 void CodeEntry_WriteCellsWithLetters(CodeInput *e);
 void display_indexed_task_message_without_extra_parameter_candidate(s32 msg, u16 color);
 void display_at_most_two_resource_pointer_lines_at_coordinates_candidate(u8 **lines, u16 color, u8 n, s32 x, s32 y);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(const f32 *from,
+s32 Grid_ShortenSegment(const f32 *from,
                                                                                            const f32 *to, f32 *hit,
                                                                                            f32 *normal, s32 mask, s32 b,
                                                                                            s32 *kind);
-s32 query_grid_b_first_list_with_triangle_segment_hit_candidate(f32 *prev, f32 *cur, f32 *a, f32 *b, s32 c, s32 d,
+s32 Grid_FirstTriangleHit(f32 *prev, f32 *cur, f32 *a, f32 *b, s32 c, s32 d,
                                                                 u8 *kind);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 
 void Actor_PlaceAtModelZone(Thing *t, void *rec, s32 kind);
-void place_actor_from_last_matching_category_one_scene_record_candidate(Thing *t, void *rec);
+void Actor_PlaceFromScenarioRecord(Thing *t, void *rec);
 void Zone_PlaceActorAtSide(Thing *t, void *rec);
 void refresh_single_actor_active_room_transition_candidate(Thing *t, s32 a);
 
@@ -1796,12 +1796,12 @@ u8 trace_contact_surface(f32 *from, f32 *to, f32 *hit, Mat44 *basis) {
     result = 0;
     mask = 0x2FFFF;
     *(Vec3 *)start = *(Vec3 *)to;
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             from, start, hit, normalA, mask, 0, &kindA) == 1) {
         result = 1;
         *(Vec3 *)start = *(Vec3 *)hit;
     }
-    if (query_grid_b_first_list_with_triangle_segment_hit_candidate(from, start, hit, normalB, 0, 0, &kindB) == 1) {
+    if (Grid_FirstTriangleHit(from, start, hit, normalB, 0, 0, &kindB) == 1) {
         result = 2;
         *(Vec3 *)start = *(Vec3 *)hit;
     }
@@ -2013,13 +2013,13 @@ void Actor_PlaceFromRoomData(Thing *t, s16 id, void *rec, s32 kind) {
             Actor_PlaceAtModelZone(t, rec, kind);
             break;
         case 2:
-            place_actor_from_last_matching_category_one_scene_record_candidate(t, rec);
+            Actor_PlaceFromScenarioRecord(t, rec);
             break;
         case 4:
             Zone_PlaceActorAtSide(t, rec);
             break;
         case 6:
-            place_actor_from_last_matching_category_one_scene_record_candidate(t, rec);
+            Actor_PlaceFromScenarioRecord(t, rec);
             break;
         }
     }

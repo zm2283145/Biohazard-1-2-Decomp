@@ -39,8 +39,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Char_StepCollSphere` | Keeps last frame's collision sphere (0x1AC), then moves it towards the one it is changing to (0xCB8) over the frames left in 0xCB2 |
-| `enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate` | Queues the character for this frame's later work, unless bit 2 of 0x54A or the game state's unk28 says not: request (1, 0) for an NPC or, online, another ... |
-| `build_rotated_actor_displacement_candidate_0062CA30` | likely: Char_ApplyVelocity (high; it only does what the line above says) |
+| `Actor_QueueTagged` | Queues the character for this frame's later work, unless bit 2 of 0x54A or the game state's unk28 says not: request (1, 0) for an NPC or, online, another ... |
+| `Char_RotatedDisplacement` | likely: Char_ApplyVelocity (high; it only does what the line above says) |
 | `Char_UpdateMatrix` | The character's world matrix (at 0x50) from its angles and position, its facing (0xA8), and the frame's pushes (0xD8 in its own frame, 0xE4 in the world's) ... |
 | `Char_UpdateHeldItem` | Uses the item in hand, as bit 31 of unkBA0 asked |
 | `Char_IsInFrontOf` | Whether p's heading (how 0) or the direction to p (how 1) is within 90 degrees of o's heading |
@@ -58,21 +58,21 @@ Drafts that do not match the game yet: `Char_FindThingInView`.
 | `Hit_ChangeReaction3To9` | Changes reaction 3 of an enemy or an actor of type 3 into reaction 9 |
 | `Coll_NearestTriangleHitInCell` | Counts the triangles of one cell (of the wanted kinds) that the segment from-to crosses, and gives the nearest hit with its normal and kind (0xFF for none) |
 | `Coll_SegmentCrossTriangle` | Whether the segment from-to crosses the triangle; hit gets the crossing (nudged past it) |
-| `shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate` | Finds the nearest hit along from-to on the first collision grid and the room objects' triangles (of the wanted kinds); returns 1 when there is one, with the ... |
+| `Grid_ShortenSegment` | Finds the nearest hit along from-to on the first collision grid and the room objects' triangles (of the wanted kinds); returns 1 when there is one, with the ... |
 | `Coll_Grid0CellsOnSegment` | Lists the cells of the first collision grid that the segment from-to crosses, in order and without repeats, stepping 0.4 of a cell; the list ends with 0 |
 | `Coll_IsBlockedOnGrid0` | Tells whether anything on the first collision grid, or among the room objects' triangles, blocks the segment from-to |
 | `Coll_CellTriangleBlocksSegment` | Tells whether a triangle of a cell's list (of the wanted kinds) blocks the segment from-to; gives the blocker's kind (0xFF for none) |
 | `Coll_GetPairKind` | What kind of pair a and b are: 0 player on enemy, 1 enemy on player, 2 two players, 3 two enemies; 0x63 anything else |
 | `Coll_Grid1CellsOnSegment` | The cells of grid 1 the segment from-to crosses (in x/z), in order, without repeats; out ends with 0 |
 | `Coll_AnyTriangleBlocksSegment` | Tells whether any triangle of a cell's list blocks the segment from-to; kind 0xFF means any kind and skip is a kind to ignore |
-| `query_grid_b_first_list_with_triangle_segment_hit_candidate` | Casts the segment from-to through the second collision grid and stops at the first cell that has a hit; returns how many cells hit |
+| `Grid_FirstTriangleHit` | Casts the segment from-to through the second collision grid and stops at the first cell that has a hit; returns how many cells hit |
 | `Coll_IsLineBlocked` | Whether anything of kind (0xFF: any) other than skip blocks the line from-to |
 | `choose_forward_xz_rectangle_exit_side_and_inset_target_candidate` | Which side of a zone's box a character reaches first going ahead, and the spot 50 inside that side |
 | `Coll_NearestTriangleHitWithRadius` | The nearest triangle of a cell's list that a sphere moving along a segment touches, with its normal and kind |
 | `resolve_resource_byte_id_table32` | Returns the entry of the room data's second table for a room model (below 32); 0 for a higher number |
 | `Zone_CheckFloorSwitches` | The floor switches (zones of kind 0x85 whose switch is armed) a character steps on |
 | `Shot_DrawAll` | Draws each active, visible shot |
-| `update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidate` | Runs a computer-run character each frame: starts its down action when its health is 0, takes any pending hit, then runs its current action or, while it is ... |
+| `Command_UpdateEndFlags` | Runs a computer-run character each frame: starts its down action when its health is 0, takes any pending hit, then runs its current action or, while it is ... |
 | `Npc_StepWay` | Runs the movement step of a character's current way of moving: standing, walking to a point and the other ways, one function for each |
 | `Char_TurnToward` | Turns the character toward its walking goal (kind 2 turns away from it), eased, by at most 1024 angle units a frame |
 | `Npc_WayWalkTo` | Way 1: walks to the goal (Char_GetStepToward picks the step: 3 when facing it, 1 or 2 turning, 21 turning round), then stands once within 20 units |
@@ -80,7 +80,7 @@ Drafts that do not match the game yet: `Char_FindThingInView`.
 | `Zone_ItemAllows` | (Item zones, kind 0x81) whether o sets the zone off: anyone but a player does; a player when RoomObj_IsAtPushSide says so for the zone's item |
 | `Char_StepAlwaysOne` | Always answers yes (the entry of a step table that has nothing to check) |
 | `Char_Breathe` | Makes a character breathe: while it is alive and idle, moves its chest bones to the next point of the breathing curve at the breath timer, then advances the ... |
-| `adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate` | While a character's head bone is higher above its feet than a limit, sets the model root's height offset from how far it is, scaled by the character's size and ... |
+| `Model_AdjustRootY` | While a character's head bone is higher above its feet than a limit, sets the model root's height offset from how far it is, scaled by the character's size and ... |
 | `Task_HideTakenItem` | Each frame, keeps the item in the owner's hand hidden until the time is up or the owner stops taking it (motion 23), then shows it again and ends the task |
 | `Char_MoveCollSphere` | Moves a character's collision sphere with it, from where it was to where it is now, and pushes the character out of any wall it meets |
 | `register_hit_entry` | Adds a request (a, b) for a character to the queue of 32 that the game empties each frame |
@@ -455,7 +455,7 @@ Drafts that do not match the game yet: `apply_ordered_action_two_control_resourc
 | `Job_SendOwnKind4ToStep5F2` | Sets the step of the first matching job of kind 4 to 5 |
 | `InteractionJob_BeginAtStep1` | Starts an interaction job at step 1 and gives the character reaction 5 |
 | `route_matching_actor_event_record` | Ends the player's job in slot 3 when it is of kind 11, with its count set so that the player is not told |
-| `update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidate` | A computer-run character's frame: at health 0 it goes down (action 4, dropping what it holds); then it takes its pending hit and runs its action, on its own ... |
+| `Command_UpdateEndFlags` | A computer-run character's frame: at health 0 it goes down (action 4, dropping what it holds); then it takes its pending hit and runs its action, on its own ... |
 | `tick_FB7_two_point_approach_using_substate_six_candidate` | Way 2: turns the character toward its point, then moves to it (step 6) until it is within 20 units |
 | `Npc_WayFaceGoalThenAwaitButton` | Way 3: turns to face the goal angle, then waits for the action button and plays the closing action |
 | `tick_FB7_seven_reverse_point_approach_then_face_away_candidate` | Way 7: turns the character's back to its point, then moves to it facing away (step 9) until it is within 20 units |
@@ -592,7 +592,7 @@ Drafts that do not match the game yet: `solve_two_link_model_constraint`, `const
 
 | Function | What it does |
 |---|---|
-| `launch_pose_arc_toward_selected_actor_then_emit_four_landing_children` | Launches a pose effect in an arc toward a stored position (step 0), then moves it along the arc until it reaches the floor (step 1): there it makes a sound, ... |
+| `Pose_LaunchArc` | Launches a pose effect in an arc toward a stored position (step 0), then moves it along the arc until it reaches the floor (step 1): there it makes a sound, ... |
 
 ### [not_sorted_yet_11.c](not_sorted_yet_11.c)
 
@@ -876,7 +876,7 @@ Drafts that do not match the game yet: `Job_AskThreeChoicesThenReply`.
 | `Zombie_StartAction3IfFlagZero` | When the flag is 0, puts the zombie in action 3, step 2 and makes it wait |
 | `GiantSpider_AlignAndMove` | Rebuilds the giant spider's up-direction alignment and applies its movement; in action 1, step 7 it first copies its position into its matrix |
 | `GiantSpider_StartAction1Step8` | Puts the giant spider in action 1, step 8 |
-| `place_actor_from_last_matching_category_one_scene_record_candidate` | Places a character where the last kind-1 zone of a category says (position, facing, action and timer by the zone's own kind) and sets the zone's event flag; ... |
+| `Actor_PlaceFromScenarioRecord` | Places a character where the last kind-1 zone of a category says (position, facing, action and timer by the zone's own kind) and sets the zone's event flag; ... |
 | `Zone_StartKind1ForPlayer` | Starts the link between this actor and the player: closes the status menu, plays sound 184, stores the actor and the player in the zone of kind 1 with id 0, ... |
 | `Job_SpawnEffectTripleList` | Spawns the three-part effect at a table spot for each of the job's five numbers that is set (1 based), then ends the job |
 | `CodeEntry_DigitsMatch` | Tells whether four code digits match the four digits entered in the task |
@@ -957,7 +957,7 @@ Drafts that do not match the game yet: `CollisionProxy_LoadRoomRecords`.
 
 | Function | What it does |
 |---|---|
-| `advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contact` | Per-frame task of a falling pose effect: the first step starts the fall (speed -2, the floor height under it); the second moves it forward by 1.5 times its ... |
+| `Pose_FallForward` | Per-frame task of a falling pose effect: the first step starts the fall (speed -2, the floor height under it); the second moves it forward by 1.5 times its ... |
 | `request_actor_bone_offset_child_resource64_with_callback580230_candidate` | Starts effect 100 on the effect's target at a fixed offset turned by the target's yaw and carried by one of its bones (bone 14, or bone 21 when the target's ... |
 | `func_00547E10` | Plays the effect's start sound once, then casts a segment 30 units down from the given position; on the first hit it marks the effect and starts the splash ... |
 | `Effect_FollowHeldItemMuzzle` | Per-frame task: copies the held item's muzzle position and matrix each frame until the item is gone or its owner's flag 1 is set, then marks the effect done ... |
@@ -981,7 +981,7 @@ Drafts that do not match the game yet: `CollisionProxy_LoadRoomRecords`.
 | `update_camera_adjusted_effect` | Updates an effect that has several parts: the first frame takes the owner's value; each frame it samples every part, pushes the ones that were sampled toward ... |
 | `Enemy_RaiseEventFlagWhenTimeUp` | Keeps the enemy from being hit and counts its timer down |
 | `Enemy_ResetKindBAndEDelays` | Resets the delay of every active enemy of type 0xB or 0xE in the room's pool to one second |
-| `launch_pose_arc_toward_selected_actor_then_emit_four_landing_children` | An effect that is thrown in an arc toward the chosen target |
+| `Pose_LaunchArc` | An effect that is thrown in an arc toward the chosen target |
 | `func_005542A0` | A task that waits a number of frames and then ends as soon as its event flag is set |
 | `Enemy_IsTypeAllowed` | Tells whether an enemy type may appear: its bit is set in the allowed table |
 | `dispatch_ce_three_motion_indexed_surface` | Plays the sounds, footsteps, attacks and effects for the characters whose motion set is 3, as the frames of each motion pass: motions 0x65 to 0x68, 0x12C to ... |
@@ -992,7 +992,7 @@ Drafts that do not match the game yet: `CollisionProxy_LoadRoomRecords`.
 | `Char_TurnToward` | Turns the character toward its walk goal (mode 2: away from it), eased, by at most 0x400 a frame |
 | `Npc_WayWalkTo` | The NPC's walking way 1: walks to its walk goal (the step function picks walking on or turning) and stands once it is within 20 units |
 | `DoorZone_TouchPrompt` | A character stands on a door's zone |
-| `adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate` | While the head bone is higher above the feet than a limit, lowers the model's root bone by the excess, scaled by the character's size, so that tall poses stay ... |
+| `Model_AdjustRootY` | While the head bone is higher above the feet than a limit, lowers the model's root bone by the excess, scaled by the character's size, so that tall poses stay ... |
 | `Room_ClearUnusedScratch` | Clears a 12-byte local buffer that nothing reads afterwards, so it does nothing the game can see |
 | `Room_FillCellsByDifficulty` | Fills the 128 by 32 cells of the room work area with the value the difficulty table gives for the current difficulty |
 | `query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate` | Sweeps a point on an actor's skeleton from where the contact record last saw it to where it is now, against the other actors and then the room |
@@ -1084,7 +1084,7 @@ Drafts that do not match the game yet: `Zone_OnDoorTouched`.
 
 | Function | What it does |
 |---|---|
-| `advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contact` | A falling effect: it starts a fall at speed -2, moves forward by one and a half times its facing and down by the fall speed, and when it reaches the floor ... |
+| `Pose_FallForward` | A falling effect: it starts a fall at speed -2, moves forward by one and a half times its facing and down by the fall speed, and when it reaches the floor ... |
 | `Char_StartStanding` | Puts the character in action 1, step 0 and starts its standing motion |
 | `request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate` | A task for a sound that follows a place: it starts the sound at the volume and pan the listener's position gives and, each update, eases them toward the new ... |
 | `select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30` | Starts a motion from the given frame, blended over 10 frames in action 1, unless it is playing already, in which case the animation just goes on |

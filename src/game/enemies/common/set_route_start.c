@@ -9,7 +9,7 @@ typedef struct {
     s16 v[4];
 } Rot4;
 extern void (*D_0023B018[2])(Thing *t);
-void build_rotated_actor_displacement_candidate_0062CA30(void *o);
+void Char_RotatedDisplacement(void *o);
 
 /* Saves the actor's previous position and facing, runs the handler for its action (by parity), and builds its
    displacement.
@@ -23,6 +23,6 @@ void Enemy_RunActionByParity(Thing *t) {
     t->enemyFlags |= 0x301;
     D_0023B018[t->act[0] & 1](t);
     if (t->unkC82 == 0) {
-        build_rotated_actor_displacement_candidate_0062CA30(t);
+        Char_RotatedDisplacement(t);
     }
 }

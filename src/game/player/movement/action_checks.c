@@ -444,7 +444,7 @@ s32 Char_DoZoneAction(DrawObjFull *o, u8 b) {
                 break;
             }
             if (is_locally_controlled_actor(o) == 1) {
-                set_actor_flag_10000_and_local_status_byte_on_authority_candidate(o);
+                Char_SetStopStatus(o);
             } else if (is_session_offline() == 1) {
                 execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate(o);
                 o->unkBD0 = 0;
@@ -456,7 +456,7 @@ s32 Char_DoZoneAction(DrawObjFull *o, u8 b) {
 #else
     if (b == 0 && o->act[0] != 1 && o->type == 0) {
         if (is_locally_controlled_actor(o) == 1) {
-            set_actor_flag_10000_and_local_status_byte_on_authority_candidate(o);
+            Char_SetStopStatus(o);
         } else if (is_session_offline() == 1) {
             execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate(o);
             o->unkBD0 = 0;
@@ -1306,7 +1306,7 @@ s32 Char_ChooseActionQuickTurning(DrawObjFull *o) {
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
 /* The confirm button's requests when the character may act: a reaction pending ends the checks; online, a request
-   to a nearby character (select_nearby_eligible_related_actor_and_record_request_candidate); a zone action
+   to a nearby character (Char_PickPlayerToHelp); a zone action
    (Char_DoZoneAction); a pick-up (action 1, step 0x16, or a message when pickUpAsked is 3); then a thing to open
    or push (actionAskedKind 1 starts step 0x36, 2 step 0x37, and the server is told). Returns 1 when one was taken.
    File 2 has this function too (its assembly, not yet built from this C).
@@ -1340,7 +1340,7 @@ s32 Char_CheckActionButton(DrawObjFull *o) {
         return 1;
     }
     if (o->type == 0 && is_locally_controlled_actor(o) == 1 &&
-        (a = select_nearby_eligible_related_actor_and_record_request_candidate(o)) != 0) {
+        (a = Char_PickPlayerToHelp(o)) != 0) {
         start_substate_a1_and_publish_related_actor_request_candidate(o, a);
         o->doorPending = 0;
         o->pickUpAsked = 0;

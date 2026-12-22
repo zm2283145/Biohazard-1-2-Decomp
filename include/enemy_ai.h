@@ -195,7 +195,7 @@ void Thing_UpdateTargetRelation(Thing *t, ObjHead *target);
 void Enemy_DecayKnockDown(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 code);
-void build_rotated_actor_displacement_candidate_0062CA30(DrawObjFull *o);
+void Char_RotatedDisplacement(DrawObjFull *o);
 s32 SeveredArms_TakeHit(Thing *t, s32 a);
 
 /* The giant bee (type 0x6C) */
@@ -208,7 +208,7 @@ void GiantBee_TurnBy(Thing *t, s16 a);
 void GiantBee_Bob(Thing *t, s8 mode, s8 idx);
 s32 GiantBee_FindWallAhead(Thing *t, Vec3 *normal, Vec3 *point,
                                                                                s16 pitch, f32 length);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s8 mode);
 void build_direction_pair_quaternion_from_normalized_sum_candidate(f32 *a, f32 *b, f32 *q);

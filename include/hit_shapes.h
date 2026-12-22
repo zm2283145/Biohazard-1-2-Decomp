@@ -8,7 +8,7 @@
 #include "object.h"
 
 /* What an actor is registered as for the frame's pushing (HitEntry.kind). Characters and NPCs register as 1, enemies as
-   2 (the actors' own update code does it: enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate for
+   2 (the actors' own update code does it: Actor_QueueTagged for
    characters and NPCs, enqueue_work_pointer_with_tags2_7 for enemies). */
 enum HitKind {
     HIT_KIND_CHARACTER = 1,

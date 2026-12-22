@@ -4,14 +4,14 @@
  * split yet.
  *
  * Collision: casting a segment through the first grid
- * (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate) or the second
- * (query_grid_b_first_list_with_triangle_segment_hit_candidate), asking whether a segment is blocked
+ * (Grid_ShortenSegment) or the second
+ * (Grid_FirstTriangleHit), asking whether a segment is blocked
  * (Coll_IsBlockedOnGrid0, Coll_IsLineBlocked), the cells a segment crosses (Coll_Grid0CellsOnSegment,
  * Coll_Grid1CellsOnSegment) and
  * sliding along the room's boxes (constrain_xz_movement_by_room_grid_footprint_and_bounded_slide_candidate). Zones:
  * Zone_Trigger, Zone_Contains, Zone_CheckFloorSwitches.
  *
- * Computer-run characters: update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidate runs one
+ * Computer-run characters: Command_UpdateEndFlags runs one
  * each frame. Its way of moving is Npc_StepWay, which calls one function per way: 0 stand (Npc_WayStand),
  * 1 walk to a point (Npc_WayWalkTo), and ways 2 to 15 in other files. Also here: breathing (Char_Breathe), the
  * collision sphere (Char_MoveCollSphere),
@@ -214,7 +214,7 @@ s32 RoomObj_IsAtPushSide(Character *o, u8 item);
 void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind);
 void Char_MoveCollSphere(DrawObjFull *o);
 void Char_StartMotion(DrawObjFull *o, s16 id, f32 a, f32 b);
-void update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidate(DrawObjFull *o);
+void Command_UpdateEndFlags(DrawObjFull *o);
 void Char_TakePendingHit(DrawObjFull *o);
 s32 Char_CheckZonesAndIdle(DrawObjFull *o);
 void activate_actor_animation_track_banks(DrawObjFull *o);
@@ -423,7 +423,7 @@ s32 Coll_SegmentCrossTriangle(CollTri *t, const f32 *from, const f32 *to, f32 *h
 /* Finds the nearest hit along from-to on the first collision grid and the room objects' triangles (of the wanted
    kinds); returns 1 when there is one, with the hit, its normal and kind.
    Both games. */
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind) {
+s32 Grid_ShortenSegment(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind) {
     s32 *cells[256];
     Vec3 end;
     Vec3 tmp;
@@ -933,7 +933,7 @@ s32 Coll_AnyTriangleBlocksSegment(CollTri **list, const f32 *from, const f32 *to
 /* Casts the segment from-to through the second collision grid and stops at the first cell that has a hit; returns
    how many cells hit.
    Both games. */
-s32 query_grid_b_first_list_with_triangle_segment_hit_candidate(const f32 *from, const f32 *to, f32 *hit, s32 a, s32 unused4, s32 unused5, u8 *kind) {
+s32 Grid_FirstTriangleHit(const f32 *from, const f32 *to, f32 *hit, s32 a, s32 unused4, s32 unused5, u8 *kind) {
     /* match: the loop is written with gotos because that form compiles to the original. */
     s32 *cells[256];
     s32 hits;
@@ -1292,7 +1292,7 @@ void Shot_DrawAll(void) {
 /* Runs a computer-run character each frame: starts its down action when its health is 0, takes any pending hit,
    then runs its current action or, while it is free, the step of its way of moving.
    File 1 only. */
-void update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidate(DrawObjFull *o) {
+void Command_UpdateEndFlags(DrawObjFull *o) {
     if (o->hp == 0) {
         switch (o->act[0]) {
         case 3:
@@ -1620,7 +1620,7 @@ void Char_Breathe(DrawObjFull *o, f32 s) {
 /* While a character's head bone is higher above its feet than a limit, sets the model root's height offset from how
    far it is, scaled by the character's size and gravity value (never below the scaled value).
    File 1 only. */
-void adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate(DrawObjFull *o) {
+void Model_AdjustRootY(DrawObjFull *o) {
     ModelBones *b;
     f32 h;
     f32 s;

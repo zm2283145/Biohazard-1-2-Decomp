@@ -18,11 +18,11 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `start_flight` |  |
 | `reset_flight_record` |  |
 | `move_in_flight` |  |
-| `tick_actor_60bd20_secondary_zero_ballistic_entry_and_health_reset_candidate` | Use the flight time to set the playback rate, then switch to motion 7 on landing |
-| `tick_actor_60bd20_primary_two_secondary_two_ballistic_contact_retry_candidate` | Try to attach to the target during the jump |
+| `Type30_BallisticEntry` | Use the flight time to set the playback rate, then switch to motion 7 on landing |
+| `Type30_JumpAndAttach` | Try to attach to the target during the jump |
 | `update_attachment` |  |
-| `tick_actor_60bd20_primary_two_secondary_one_latched_contact_and_release_candidate` | The last action byte packs the attachment in two nibbles |
-| `select_nearest_free_target_model_attachment_slot_candidate` | Facing the same way opens slots 3 through 9 |
+| `Type30_LatchAndRelease` | The last action byte packs the attachment in two nibbles |
+| `Type30_PickFreeSlot` | Facing the same way opens slots 3 through 9 |
 | `set_attachment_pitch` |  |
 | `func_005DDFB0` | The last four slots lie midway between two bones |
 | `func_005DD8A0` | A hit early in the attachment shortens the hold without changing actions |

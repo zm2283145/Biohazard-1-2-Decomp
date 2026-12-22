@@ -496,7 +496,7 @@ void route_matching_actor_event_record(DrawObjFull *o) {
    pending hit and runs its action, on its own for actions 3 and up and with status 0x8000000, otherwise by its way
    of moving.
    File 2 only. */
-void update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidate(DrawObjFull *o) {
+void Command_UpdateEndFlags(DrawObjFull *o) {
     if (o->hp == 0) {
         switch (o->act[0]) {
         case 3:

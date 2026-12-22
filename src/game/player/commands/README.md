@@ -24,7 +24,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `route_actor_command_transition_result_or_retry_related_record_candidate` | Runs an NPC's conversation turn while it lives; when it is dying or dead, notes that (state 3 or 4) and tells the others |
+| `Command_RouteResult` | Runs an NPC's conversation turn while it lives; when it is dying or dead, notes that (state 3 or 4) and tells the others |
 | `poll_actor_command_transition_and_route_primary_state_candidate` | Waits for an NPC's life to settle: alive, it is shown again and goes to state 2 with its way dropped; dead, it goes to state 4 |
 | `set_actor_ad5_selected_action_snapshot_and_publish_selector_three_candidate` | Starts action 1 at step sel, or at 0x71 or 0x72 for pending interaction 0xD or 0xE, and tells the others |
 | `set_actor_secondary8c_or8d` | Puts the actor in action 1 with substate 0x8C when it was in one of 0x88 to 0x8B and substate 0x8D otherwise, and saves its start state |

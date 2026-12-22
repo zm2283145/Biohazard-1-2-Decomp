@@ -32,7 +32,7 @@ extern PoolEntry *D_388250[50]; /* the free ones */
 extern PoolEntry gEnemyPool[50];
 extern EnemySet gEnemySets[];
 
-void build_rotated_actor_displacement_candidate_0062CA30(ActorScript *a);
+void Char_RotatedDisplacement(ActorScript *a);
 void Char_UpdateMatrix(ActorScript *a);
 void func_00340310(s16 rx, s16 ry, s16 rz, f32 *m);
 void Enemy_ListActive(void);
@@ -106,7 +106,7 @@ void ScriptedEnemy_Update(ActorScript *a) {
             switch (a->act[1]) {
             case 0x23:
                 initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion(a);
-                build_rotated_actor_displacement_candidate_0062CA30(a);
+                Char_RotatedDisplacement(a);
                 Char_UpdateMatrix(a);
                 break;
             }

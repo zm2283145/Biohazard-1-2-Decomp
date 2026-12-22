@@ -27,7 +27,7 @@ typedef struct SkQuad {
     s16 y1;
     s32 color;
 } SkQuad;
-void emit_scaled_browser_solid_rectangle_packet_with_caller_depth(SkQuad *q, s32 z);
+void Browser_EmitSolidRect(SkQuad *q, s32 z);
 
 /* A key box's size by its kind (KbdKeyPos.kind): key_size_tbl (key_size_tbl, Monster Hunter's name). */
 typedef struct SkKeySize {

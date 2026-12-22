@@ -201,8 +201,8 @@ extern u8 D_4747C1[];
 s32 func_00549EA0(f32 z, SegHit *h, f32 *a, f32 *b, f32 *out);
 void pull_point_into_positive_xz(f32 *a, f32 *b);
 void Eff_SpawnPlayerHitByFloor(SegHit *h, f32 *a, f32 *b, f32 *c, u8 kind);
-s32 query_grid_b_first_list_with_triangle_segment_hit_candidate(f32 *from, f32 *to, f32 *hit, f32 *normal, s32 a, s32 b, u8 *kind);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
+s32 Grid_FirstTriangleHit(f32 *from, f32 *to, f32 *hit, f32 *normal, s32 a, s32 b, u8 *kind);
+s32 Grid_ShortenSegment(f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 s32 disabled_feature_query_zero(s32 flag);
 void flSetRenderState(s32 state, u32 value);
 extern void (*D_00708290[])(Thing *);
@@ -502,7 +502,7 @@ s32 query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effec
     }
     pull_point_into_positive_xz(&from.x, &to.x);
     if (h->flags & 0x10) {
-        if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(&from.x, &to.x, h->end, &point.x, 0x2FFFF, 0, &kind) == 1) {
+        if (Grid_ShortenSegment(&from.x, &to.x, h->end, &point.x, 0x2FFFF, 0, &kind) == 1) {
             if ((kind & 0x4002) && !(h->def->blockMask & 8)) {
                 *k = (((u32)(kind & 0xFFFF0000) >> 16) & 0xF00) >> 8;
                 if (kind & 2) {
@@ -523,7 +523,7 @@ s32 query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effec
             }
         }
     }
-    if (query_grid_b_first_list_with_triangle_segment_hit_candidate(&from.x, &to.x, &hitPoint.x, &normal.x, 0, 0, &kind2) == 1) {
+    if (Grid_FirstTriangleHit(&from.x, &to.x, &hitPoint.x, &normal.x, 0, 0, &kind2) == 1) {
         to = hitPoint;
         h->result = 2;
         *done = 1;

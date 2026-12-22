@@ -273,13 +273,13 @@ void GammaHunter_StepSwallowPull(Thing *t) {
     case 0:
         t->act[2]++;
         GammaHunter_PlayMotion(t, 0x11, 18.0f);
-        if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+        if (Grid_ShortenSegment(
                 t->pos, target->pos, hitPos, normal1, -1, 0, &hitFlags) == 0) {
             return;
         }
         Vec3_Scale(probe, normal1, 200.0f);
         func_003404F0(probe, probe, target->pos);
-        if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+        if (Grid_ShortenSegment(
                 target->pos, probe, hitPos, normal2, -1, 0, &hitFlags) == 0) {
             return;
         }

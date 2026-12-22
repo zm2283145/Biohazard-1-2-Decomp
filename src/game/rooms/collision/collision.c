@@ -247,7 +247,7 @@ s32 convert_collision_header_to_type_bit(u32 info) {
     r = r | (1 << bit);
     return r;
 }
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
+s32 Grid_ShortenSegment(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 
 /* Coll_FindFloor: collision, find floor.
    The floor under p (the highest facing up below p + 100, of kind want or, with 0xFF, any without
@@ -397,7 +397,7 @@ s32 query_actor_rotated_probe_and_dynamic_two_bit_state_candidate(u8 *o, f32 *of
     to[0] += FIELD(o, f32, 0x38);
     to[1] += FIELD(o, f32, 0x3C);
     to[2] += FIELD(o, f32, 0x40);
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(from, to, hit, normal, -1, 0, (s32 *)&kind)) {
+    if (Grid_ShortenSegment(from, to, hit, normal, -1, 0, (s32 *)&kind)) {
         if (kind & 0x4000) {
             kind = ((kind >> 16) & 0xF00) >> 8;
             if (D_00472FB0[gOptionsRoom[0]][kind] > 0) {

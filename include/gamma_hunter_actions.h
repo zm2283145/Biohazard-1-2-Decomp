@@ -79,7 +79,7 @@ void Knockback_StartRandomPair(u8 *pairs, Knock *slots);
 void Net_ReportHit(DrawObjFull *o);
 /* match: empty parameter list passes the third zero argument ignored by sebank.c while agreeing with its definition. */
 void request_spatial_actor_sound_bank12();
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 a, s32 *kind);
 void *Enemy_FindAttacker(Thing *t);
 u16 Thing_GetPlayerAngleFromFacing(Thing *t, s8 player);

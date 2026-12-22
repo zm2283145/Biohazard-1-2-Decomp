@@ -73,7 +73,7 @@ void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing 
 s32 Coll_IsLineBlocked(const f32 *from, const f32 *to, s32 kind, s32 skip);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void Crow_ShowModelParts(Thing *t);
-void build_rotated_actor_displacement_candidate_0062CA30(DrawObjFull *o);
+void Char_RotatedDisplacement(DrawObjFull *o);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
 void Enemy_RunKnockbacks(Thing *t, KnockDef *defs, Knock *ks);
 void apply_variant_e_deltas(DrawObjFull *o);

@@ -24,7 +24,8 @@ Actor_DrawSecondaryList = 0x00543860; // type:func
 // called here, defined in game
 render_or_enqueue_active_resource = 0x00560B60; // type:func guess
 // called here, defined in game
-adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate = 0x005A6720; // type:func
+// src: HAB3X upstream decomp's name (7755d1c1)
+Model_AdjustRootY = 0x005A6720; // type:func
 // called here, defined in game
 // src: BEHAVIOUR calls the list 0 and list 1 queues (pool_reset_free_and_queue.c)
 Effect_QueueBothLists = 0x00620740; // type:func

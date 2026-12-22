@@ -3126,7 +3126,7 @@ typedef struct {
 
 void func_00340310(s16 x, s16 y, s16 z, Mat44 *m);
 
-/* The same code as GAME.BIN's build_rotated_actor_displacement_candidate_0062CA30: turns the character's root travel
+/* The same code as GAME.BIN's Char_RotatedDisplacement: turns the character's root travel
    into the world and adds it to the character's position.
    File 1 only. */
 void apply_root_motion_to_position(DrawObjFull *o) {
@@ -3749,7 +3749,7 @@ typedef struct {
 } NetBoxQuad;
 extern NetBoxEntry *D_005DA054[];
 void flSetRenderState();
-void emit_scaled_browser_solid_rectangle_packet_with_caller_depth(NetBoxQuad *q, s32 z);
+void Browser_EmitSolidRect(NetBoxQuad *q, s32 z);
 
 #pragma push
 #pragma optimize_for_size off
@@ -3982,7 +3982,7 @@ void draw_overlay_rectangles(MenuTask *task) {
             } else {
                 q.color = e->uw | ((e->v << 8) | ((e->vh << 24) | (e->u << 16)));
             }
-            emit_scaled_browser_solid_rectangle_packet_with_caller_depth(&q, t->z);
+            Browser_EmitSolidRect(&q, t->z);
         }
         if (e->more == 0) {
             break;
@@ -4009,7 +4009,7 @@ void draw_black_overlay_chain(void) {
         q.x1 = q.x0 + e->w;
         q.y1 = q.y0 + e->h;
         q.color = 0xFF000000;
-        emit_scaled_browser_solid_rectangle_packet_with_caller_depth(&q, -0x1E);
+        Browser_EmitSolidRect(&q, -0x1E);
         if (e->more == 0) {
             break;
         }

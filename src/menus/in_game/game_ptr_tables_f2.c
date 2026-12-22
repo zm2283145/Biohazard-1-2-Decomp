@@ -1765,7 +1765,7 @@ u32 D_00755370[8] = {
     0x006D3AC4U, 0x006D39F4U, 0x006D399CU, 0x006D399CU, 0x006D399CU, 0x006D39D8U, 0x006D39D8U, 0x00000000U,
 };
 
-/* D_00755390 is the jump table of place_actor_from_last_matching_category_one_scene_record_candidate, built from C. */
+/* D_00755390 is the jump table of Actor_PlaceFromScenarioRecord, built from C. */
 
 u32 D_007553B0[8] = {
     0x006DF3F0U, 0x006DF484U, 0x006DF4A8U, 0x006DF50CU, 0x006DF52CU, 0x006DF54CU, 0x006DF5D4U, 0x00000000U,

@@ -4,7 +4,7 @@
 #include "licker.h"
 #include "vu0.h"
 
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 
 #ifdef VERSION_F2
@@ -46,7 +46,7 @@ s16 Licker_ProbeSurfaces(Thing *t, Vec3 *outNormal, Vec3 *outHit) {
     for (i = 0; i < 4; i++) {
         func_003404F0(toPts.p[i], toPts.p[i], t->pos);
         func_003404F0(fromPts.p[i], fromPts.p[i], t->pos);
-        if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+        if (Grid_ShortenSegment(
                 fromPts.p[i], toPts.p[i], hitPts[i], &normal.x, -1, 0, &hitFlags) != 0 &&
             (hitFlags & 1) && (hitFlags & 0x100000)) {
             dist = flvecCalcDistance(t->pos, hitPts[i]);

@@ -209,7 +209,7 @@ s32 Scissortail_ClingToWall(Thing *t) {
     Vec3_Scale(&dir.x, &base.x, t->scale[2]);
     flvecRotY(&dir.x, kTwoPi * (s32)(u16)t->rot[1] / 65536.0f);
     func_003404F0(&end.x, &dir.x, t->pos);
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             t->pos, &end.x, &hit.x, &normal.x, -1, 0, &kind) != 0) {
         if ((kind & 1) && (kind & 0x100000)) {
             t->rot[1] = func_00346C50(&normal.x, &zero.x);

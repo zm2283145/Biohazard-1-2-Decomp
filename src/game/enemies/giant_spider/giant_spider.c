@@ -749,7 +749,7 @@ void GiantSpider_TurnOntoWall(Thing *t) {
         if (length > 0.0f) {
             Vec3_Scale(&step.x, t->vel, 130.0f / length);
             func_003404F0(&end.x, &step.x, t->pos);
-            if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+            if (Grid_ShortenSegment(
                     t->pos, &end.x, &hit.x, &normal.x, -1, 0, &kind)) {
                 angle = GiantSpider_GetYawToPoint(t, &hit.x) - t->rot[1];
                 if ((kind & 1) && (kind & 0x100000) && angle > -0x1000 && angle < 0x1000) {
@@ -831,7 +831,7 @@ void GiantSpider_FollowSurfaceEdge(Thing *t) {
     innerStart.y = start.y - v->refVec.y * inset;
     innerStart.z = start.z - v->refVec.z * inset;
 
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             &start.x, &end.x, &hit.x, &normal.x, -1, 0, &kind)) {
         angle = GiantSpider_GetYawToPoint(t, &hit.x) - t->rot[1];
         if ((kind & 1) && (kind & 0x100000) && angle > -0x1000 && angle < 0x1000) {
@@ -840,7 +840,7 @@ void GiantSpider_FollowSurfaceEdge(Thing *t) {
             goto align;
         }
     }
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             &end.x, &innerEnd.x, &hit.x, &normal.x, -1, 0, &kind)) {
         angle = GiantSpider_GetYawToPoint(t, &hit.x) - t->rot[1];
         if ((kind & 1) && (kind & 0x100000) && angle > -0x1000 && angle < 0x1000) {
@@ -848,7 +848,7 @@ void GiantSpider_FollowSurfaceEdge(Thing *t) {
             goto align;
         }
     }
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             &innerEnd.x, &innerStart.x, &hit.x, &normal.x, -1, 0, &kind)) {
         angle = GiantSpider_GetYawToPoint(t, &hit.x) - t->rot[1];
         if ((kind & 1) && (kind & 0x100000) && angle > -0x1000 && angle < 0x1000) {
@@ -934,13 +934,13 @@ s32 GiantSpider_SteerOffSurface(Thing *t) {
         target = *(Vec3 *)t->pos;
         target.y += reach;
         turn = 1;
-    } else if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    } else if (Grid_ShortenSegment(
                    t->pos, &target.x, &hit.x, &normal.x, -1, 0, &kind) &&
                (kind & 1) && (kind & 0x100000)) {
         Vec3_Scale(&target.x, &normal.x, -reach);
         func_003404F0(&target.x, &target.x, t->pos);
         turn = 1;
-    } else if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    } else if (Grid_ShortenSegment(
                    &to.x, &from.x, &hit.x, &normal.x, -1, 0, &kind) &&
                (kind & 1) && (kind & 0x100000)) {
         Vec3_Scale(&target.x, &normal.x, reach);

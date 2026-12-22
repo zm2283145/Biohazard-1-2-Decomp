@@ -144,7 +144,7 @@ extern u16 D_0038968A[];        /* (file notes) players helped up */
    partner does not pick player 0 unless player 0 is dying. When this player is played here and the other is dying, it
    counts that in the file notes and, for a player character, logs event 9 with its character. Returns the player, or 0.
    Both games. */
-s32 select_nearby_eligible_related_actor_and_record_request_candidate(DrawObjFull *o) {
+s32 Char_PickPlayerToHelp(DrawObjFull *o) {
     DrawObjFull *p;
 
     if (D_0048BF88[0] != 0) {

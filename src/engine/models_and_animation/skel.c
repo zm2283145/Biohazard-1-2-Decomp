@@ -11,7 +11,7 @@ extern DrawObjFull gPlayers[8];
 extern Npc *gNpcList;             /* the NPCs */
 extern Thing *gEnemyList;           /* the things */
 extern Thing *D_0023BCCC;           /* the thing being done */
-void adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate(void *o);
+void Model_AdjustRootY(void *o);
 void func_005A5BA0(void *o);
 void Actor_PoseSkeleton(void *o);
 void Char_PlaceHandItem(void *o, u8 item, s32 bone);
@@ -56,7 +56,7 @@ void Players_PoseSkeletons(void) {
         p->unk80[1] = p->pos[1];
         p->unk80[2] = p->pos[2];
         SKEL_SCALE(p);
-        adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate(p);
+        Model_AdjustRootY(p);
         if (!(p->moveFlags & 0x12)) {
             func_005A5BA0(p);
         } else {
@@ -80,7 +80,7 @@ void Npcs_PoseSkeletons(void) {
         n->unk80[1] = n->pos[1];
         n->unk80[2] = n->pos[2];
         SKEL_SCALE(n);
-        adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate(n);
+        Model_AdjustRootY(n);
         Actor_PoseSkeleton(n);
         Char_PlaceHandItem(n, n->handItem, 0x13);
     }
@@ -104,7 +104,7 @@ void Enemies_PoseSkeletons(void) {
                 break;
             }
         case 0x1B:
-            adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate(D_0023BCCC);
+            Model_AdjustRootY(D_0023BCCC);
             break;
         case 0x38:
             if (D_0023BCCC->unk4 == 0) {
@@ -131,7 +131,7 @@ void Enemies_PoseSkeletons(void) {
 void Character_PoseSkeleton(DrawObjFull *o) {
     if (o->active != 0) {
         SKEL_SCALE(o);
-        adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate(o);
+        Model_AdjustRootY(o);
         Actor_PoseSkeleton(o);
     }
 }

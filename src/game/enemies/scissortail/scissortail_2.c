@@ -59,7 +59,7 @@ typedef struct {
 } LeanView;
 
 void func_3404F0(f32 *out, f32 *a, f32 *b);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(const f32 *from,
+s32 Grid_ShortenSegment(const f32 *from,
                                                                                            const f32 *to, f32 *hit,
                                                                                            f32 *normal, s32 mask, s32 b,
                                                                                            s32 *kind);
@@ -335,7 +335,7 @@ void snap_actor_to_support(DrawObjFull *o) {
     end[0] = o->pos[0] - 100.0f * v->lean[0];
     end[1] = o->pos[1] - v->lean[1];
     end[2] = o->pos[2] - 100.0f * v->lean[2];
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             o->pos, end, hit, normal, -1, 0, &kind) != 0) {
         if ((kind & 1) && (kind & 0x100000)) {
             func_3404F0(o->pos, hit, v->lean);

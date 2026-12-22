@@ -10,7 +10,7 @@
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 s32 func_00346C50(const f32 *from, const f32 *to);
 s16 GiantSpider_GetYawToPoint(Enemy *t, f32 *target);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 
 /* Traces four horizontal axes around the spider for the nearest climbable wall (bits 0 and 20 of kind), writes the
@@ -32,7 +32,7 @@ s16 Spider_TraceNearestWall(Enemy *t, Vec3 *outNormal, Vec3 *outHit) {
     for (i = 0; i < 4; i++) {
         func_003404F0(&ends.v[i].x, &ends.v[i].x, t->pos);
         func_003404F0(&starts.v[i].x, &starts.v[i].x, t->pos);
-        if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+        if (Grid_ShortenSegment(
                 &starts.v[i].x, &ends.v[i].x, &hits[i].x, &normal.x, -1, 0, &kind) != 0 &&
             (kind & 1) && (kind & 0x100000)) {
             f32 dist = flvecCalcDistance(t->pos, &hits[i].x);

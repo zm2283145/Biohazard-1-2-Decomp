@@ -82,7 +82,7 @@ f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void Thing_UpdateTargetRelation(Thing *t, void *target);
 s32 Thing_PickTarget(Thing *t, s32 range);
 void activate_actor_animation_track_banks(Thing *t);
-void build_rotated_actor_displacement_candidate_0062CA30(Thing *t);
+void Char_RotatedDisplacement(Thing *t);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start,
                                                                               f32 blend);
@@ -90,7 +90,7 @@ void Enemy_DecayKnockDown(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
 void request_spatial_actor_sound_bank12(Thing *t, s32 sound, s32 a);
 s32 select_interaction_response_code_from_actor_policy_and_contact_candidate(Thing *t, s32 a, s32 b, f32 range);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     f32 *from, f32 *to, f32 *hit, f32 *normal, u32 mask, s32 a, s32 *kind);
 void Effect_Spawn82Cluster(Thing *t, s32 mode);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
@@ -149,7 +149,7 @@ void Moth_Update(Thing *t) {
     t->unk1BC = t->unk1AC;
     D_006D8B60[t->act[0]](t);
     if (t->unkC82 == 0) {
-        build_rotated_actor_displacement_candidate_0062CA30(t);
+        Char_RotatedDisplacement(t);
     }
     Moth_StayOutsideWalls(t);
     moth->lastPos = *(Vec3 *)t->pos;
@@ -894,7 +894,7 @@ s32 Moth_ProbeWall(Thing *t, f32 *normalOut, f32 *hitOut, s16 yawOffset, f32 rea
     to[2] = reach * func_340100(yaw);
     to[1] = 0;
     func_3404F0(to, to, t->pos);
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             t->pos, to, hit, normal, 0x20FFFF, 0, &kind) != 0 && !(kind & 2)) {
         *(Vec3 *)normalOut = *(Vec3 *)normal;
         *(Vec3 *)hitOut = *(Vec3 *)hit;

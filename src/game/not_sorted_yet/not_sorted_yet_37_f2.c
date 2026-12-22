@@ -98,7 +98,7 @@ typedef struct Pos3 {
 /* A falling effect: it starts a fall at speed -2, moves forward by one and a half times its facing and down by the
    fall speed, and when it reaches the floor lands, frees its work area and plays the owner's landing sound.
    File 2 only. */
-void advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contact(FallingPose *e) {
+void Pose_FallForward(FallingPose *e) {
     f32 rot[16];
     f32 moved[3];
     f32 forward[3];

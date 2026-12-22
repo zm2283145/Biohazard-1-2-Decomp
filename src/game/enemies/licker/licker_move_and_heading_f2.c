@@ -33,7 +33,7 @@ extern SpeedRow gEnemySpeeds[];
 s32 func_00346C50(const f32 *a, const f32 *b);
 void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40(Thing *t, s32 motion,
                                                                                      f32 start);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 s32 Thing_PickTarget(Thing *t, s32 a);
 
@@ -251,7 +251,7 @@ void Licker_SnapToSurface(Thing *t) {
     to[0] = t->pos[0] - 100.0f * licker->normal[0];
     to[1] = t->pos[1] - licker->normal[1];
     to[2] = t->pos[2] - 100.0f * licker->normal[2];
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             from, to, hit, normal, -1, 0, &kind) != 0 && (kind & 1) && (kind & 0x100000)) {
         func_003404F0(t->pos, hit, licker->normal);
         *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;

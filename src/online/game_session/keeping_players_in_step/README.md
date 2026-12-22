@@ -96,7 +96,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_EnterStep15` | Puts the licker in step 0x15 of action 1 without saving where it starts |
 | `start_substate_a1_and_publish_related_actor_request_candidate` | Starts a request between two actors: the first goes into step 0xA1 of action 1 (sub-step 2 when the other is an NPC), the request is recorded on both and the ... |
 
-Drafts that do not match the game yet: `select_nearby_eligible_related_actor_and_record_request_candidate`.
+Drafts that do not match the game yet: `Char_PickPlayerToHelp`.
 
 ### [online_f2.c](online_f2.c)
 

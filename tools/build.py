@@ -844,7 +844,7 @@ def assemble(src, b):
 # point at different labels. Retain their assembly tables and omit data credit.
 ASM_GAME_TABLES = {
     "f1.game": {"Player_RoomStartOther", "classify_actor_action_A2",
-                "place_actor_from_last_matching_category_one_scene_record_candidate"},
+                "Actor_PlaceFromScenarioRecord"},
     "f1.netwk": {"TopInfo_StepNotice"},
     "f2.game": {"Enemy30_CheckSavedPose", "update_saved_target_band"},
     "f2.netwk": {"ConnectionEnded_RunLeaveSteps"},

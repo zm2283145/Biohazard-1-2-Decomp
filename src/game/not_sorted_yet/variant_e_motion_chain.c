@@ -18,7 +18,7 @@ s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void Crow_StartAction();
 void Mtx_RotAngles(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void Actor_BuildRotationFromTurns();
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(const f32 *from,
+s32 Grid_ShortenSegment(const f32 *from,
                                                                                            const f32 *to, f32 *hit,
                                                                                            f32 *normal, s32 mask, s32 b,
                                                                                            s32 *kind);
@@ -106,7 +106,7 @@ s32 probe_variant_e_forward(DrawObjFull *o, f32 *normal, f32 *hit, s16 yawOffset
     flvecApplyMat33(end, forward, m.m[0]);
     func_3404F0(end, end, o->pos);
     if (
-        shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(o->pos, end, point,
+        Grid_ShortenSegment(o->pos, end, point,
                                                                                                forward, 0x20FFFF, 0,
                                                                                                &kind) != 0) {
         *(Vec3 *)normal = *(Vec3 *)forward;

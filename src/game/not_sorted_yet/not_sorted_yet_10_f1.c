@@ -40,7 +40,7 @@ void clear_pose_work_active_and_render_flags_then_return_pool_record(void *w);
 /* Launches a pose effect in an arc toward a stored position (step 0), then moves it along the arc until it reaches
    the floor (step 1): there it makes a sound, creates four shots of kind 7 and ends.
    File 1 only. */
-void launch_pose_arc_toward_selected_actor_then_emit_four_landing_children(PoseFx *e) {
+void Pose_LaunchArc(PoseFx *e) {
     u8 kind;
     s16 angle[4];
     f32 m[16];

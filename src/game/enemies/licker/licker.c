@@ -54,7 +54,7 @@ typedef struct {
     f32 unkD28;              /* 0xD28 (File 2: 0xD40) */
 } Licker;
 
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 
 /* A character's motion layer (0x20 bytes from 0x1E4). */
@@ -504,7 +504,7 @@ void Licker_SnapToSurface(DrawObjFull *o) {
     to[0] = o->pos[0] - 100.0f * licker->normal[0];
     to[1] = o->pos[1] - licker->normal[1];
     to[2] = o->pos[2] - 100.0f * licker->normal[2];
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             from, to, hit, normal, -1, 0, &kind) != 0 && (kind & 1) && (kind & 0x100000)) {
         func_3404F0(o->pos, hit, licker->normal);
         *(Vec3 *)o->prevPos = *(Vec3 *)o->pos;

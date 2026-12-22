@@ -36,7 +36,7 @@ void func_003404F0(f32 *out, f32 *a, f32 *b);
 s16 Enemy_RandomWaitFrames(void);
 void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b);
 void GiantBee_PlayMotion(Thing *t, s32 motion, f32 start);
-s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+s32 Grid_ShortenSegment(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 void GiantBee_ReadStepOnly(Thing *t);
@@ -241,7 +241,7 @@ s32 GiantBee_FindWallAhead(Thing *t, Vec3 *normalOut,
     Mtx_RotAngles(pitch, yaw, 0, m);
     flvecApplyMat33(&end.x, dir.v, m);
     func_003404F0(&end.x, &end.x, t->pos);
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    if (Grid_ShortenSegment(
             t->pos, &end.x, hit.v, dir.v, 0x20FFFF, 0, &kind) != 0) {
         if ((kind & 0xFF) != 2 && (kind & 0x100000)) {
             *(V3F *)normalOut = dir;

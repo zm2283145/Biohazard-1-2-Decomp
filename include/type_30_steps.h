@@ -16,7 +16,7 @@ void dispatch_actor_60bd20_primary_three(Thing *t);
 void Enemy30_Die(Thing *t);
 
 /* Movement. */
-void tick_actor_60bd20_secondary_zero_ballistic_entry_and_health_reset_candidate(Enemy *t);
+void Type30_BallisticEntry(Enemy *t);
 void tick_actor_60bd20_secondary_one_motion0(Thing *t);
 void tick_actor_60bd20_secondary_two_motion1_then_motion2_idle_cycle_candidate(Thing *t);
 void tick_roam(Thing *t);
@@ -60,8 +60,8 @@ void Enemy30_FallOtherWayStep(Thing *t);
 #endif
 
 /* Attacking and action 3. */
-void tick_actor_60bd20_primary_two_secondary_one_latched_contact_and_release_candidate(Enemy *t);
-void tick_actor_60bd20_primary_two_secondary_two_ballistic_contact_retry_candidate(Enemy *t);
+void Type30_LatchAndRelease(Enemy *t);
+void Type30_JumpAndAttach(Enemy *t);
 void tick_actor_60bd20_primary_three(Thing *t);
 void tick_actor_60bd20_primary_three_recoil(Thing *t);
 
