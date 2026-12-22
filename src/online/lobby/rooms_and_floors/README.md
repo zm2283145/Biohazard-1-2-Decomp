@@ -282,6 +282,8 @@ Drafts that do not match the game yet: `func_005D0330`.
 |---|---|
 | `Room_RemoveLeaver` | Takes the member who left off the list, moving the ones below up a place |
 
+Drafts that do not match the game yet: `Room_AddJoiner` (1 word long).
+
 ### [msg_lines_f2.c](msg_lines_f2.c)
 
 **File 2 only.**

@@ -13,6 +13,8 @@ Lb_eat_to_eat = 0x005432B0; // type:func
 // src: MH1 0x005C1600
 CallBack_Event_RoomCapacity = 0x0054DDB0; // type:func
 // src: BEHAVIOUR takes the member cnLBS_Get_RoomLeaveUser names off the room's member list and, as the room's owner, sends the new member word
+// src: BEHAVIOUR puts a member who joined our room into the first free place, refusing them by chat when their character is taken; the counterpart of Room_RemoveLeaver
+Room_AddJoiner = 0x0054DF50; // type:func
 Room_RemoveLeaver = 0x0054E220; // type:func guess
 // src: MH1 0x005C1180
 // src: MH1 0x0025FAB0 (same place in the soft keyboard code; it calls sk_init_mode)
