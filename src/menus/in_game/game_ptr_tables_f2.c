@@ -355,7 +355,7 @@ u32 f2_D_00720000[36] = {
     (u32)func_006516C0, (u32)func_00652080, 0x006408A0U, 0x006408A0U, 0x006408A0U, 0x006408A0U, 0x006408A0U,
     0x006408A0U, 0x006408A0U, 0x006408A0U, (u32)actor_action_two_state14_event_followup,
     (u32)actor_action_two_state15_descriptor_hold, (u32)Char_StepTilt, (u32)func_0060D7E0,
-    (u32)actor_action_two_state18_frame16, (u32)actor_action_two_state19_short, (u32)f2_func_0060DD80,
+    (u32)actor_action_two_state18_frame16, (u32)actor_action_two_state19_short, (u32)Char_StepTiltTurn,
     (u32)actor_action_two_state1b, 0x006408A0U, 0x006408A0U, (u32)actor_action_two_state14_event_followup,
     (u32)actor_action_two_state15_descriptor_hold, (u32)Char_StepTilt, (u32)func_0060D7E0,
     (u32)actor_action_two_state18_frame16, (u32)actor_action_two_state19_short, (u32)func_0060E340,
@@ -1583,11 +1583,7 @@ u32 D_007531D0[8] = {
     0x00629050U, 0x006290D8U, 0x0062949CU, 0x0062968CU, 0x006294B8U, 0x00629548U, 0x006295D8U, 0x00000000U,
 };
 
-u32 D_007531F0[12] = {
-    0x0062C2ECU, 0x0062C39CU, 0x0062C410U, 0x0062C578U, 0x0062C5C8U, 0x0062C610U, 0x0062C69CU, 0x0062C69CU,
-    0x0062C69CU, 0x0062C69CU, 0x0062C638U, 0x0062C654U,
-};
-
+/* D_007531F0 is the jump table of Scissortail_GrabTarget, built from C. */
 u32 D_00753220[12] = {
     0x0062E5C8U, 0x0062E6C4U, 0x0062E5D8U, 0x0062E614U, 0x0062E5D8U, 0x0062E614U, 0x0062E5D8U, 0x0062E614U,
     0x0062E614U, 0x00000000U, 0x00000000U, 0x00000000U,
@@ -1761,10 +1757,7 @@ u32 D_00755180[12] = {
 
 /* D_00755330 is the jump table of Thanatos_LeapIntoRoom, built from C. */
 /* D_00755350 is the jump table of Thanatos_OpenAndCrossDoor, built from C. */
-u32 D_00755370[8] = {
-    0x006D3AC4U, 0x006D39F4U, 0x006D399CU, 0x006D399CU, 0x006D399CU, 0x006D39D8U, 0x006D39D8U, 0x00000000U,
-};
-
+/* D_00755370 is the jump table of Thanatos_StepDoorBreakthrough, built from C. */
 /* D_00755390 is the jump table of Actor_PlaceFromScenarioRecord, built from C. */
 
 u32 D_007553B0[8] = {

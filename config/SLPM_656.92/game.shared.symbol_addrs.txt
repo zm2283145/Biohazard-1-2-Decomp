@@ -522,7 +522,7 @@ RegisLicker_TurnToFaceTargetStep = 0x00584030; // type:func
 RegisLicker_WaitInvulnerableStep = 0x00584120; // type:func
 // src: BEHAVIOUR Action 2 (attacking): runs the step in act[1].
 RegisLicker_RunAttackAction = 0x005841C0; // type:func
-f2_func_00584740 = 0x00584740; // type:func
+RegisLicker_PullHeldVictim = 0x00584740; // type:func
 // src: BEHAVIOUR Regis Licker motions 8-10 combo attack
 RegisLicker_TripleSlash = 0x00584A40; // type:func
 // src: BEHAVIOUR Action 3 (hurt): marks its enemy set as hurt and runs the step in act[1].
@@ -1393,7 +1393,7 @@ hold_visual1e_secondary_descriptor = 0x0060CCE0; // type:func guess
 actor_action_two_state15_descriptor_hold = 0x0060D1B0; // type:func guess
 actor_action_two_state18_frame16 = 0x0060D9D0; // type:func guess
 actor_action_two_state19_short = 0x0060DBB0; // type:func guess
-f2_func_0060DD80 = 0x0060DD80; // type:func
+Char_StepTiltTurn = 0x0060DD80; // type:func
 actor_action_two_state1b = 0x0060E180; // type:func guess
 Char_PosePairNode13 = 0x0060F090; // type:func
 reset_runtime_route_point_records_and_count_candidate = 0x00610030; // type:func
@@ -5757,3 +5757,15 @@ D_0024B2F8 = 0x0024B2F8;
 D_0024A5D0 = 0x0024A5D0;
 // src: TWIN second copy of Thanatos_PickAttack, with its own tables
 Thanatos_PickAttackSecondCopy = 0x00708780; // type:func
+Crow_PeckGrabbedPlayer = 0x005B8180; // type:func
+TentacleTip_HandleHit = 0x005BC990; // type:func
+D_006DC4E0 = 0x0071E070;
+D_006DC4E8 = 0x0071E078;
+D_006DC4F0 = 0x0071E080;
+D_00239E20 = 0x002492CC;
+Scissortail_LeapDownAttack = 0x0062BDD0; // type:func
+Scissortail_GrabTarget = 0x0062C280; // type:func
+Thanatos_StepDoorBreakthrough = 0x006D38B0; // type:func
+Char_StepGetRevived = 0x00609F20; // type:func
+D_0071DE40 = 0x0071DE40;
+D_0038968C = 0x0038AE0C;

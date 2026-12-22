@@ -132,7 +132,8 @@ typedef struct {
 } MotionLengthView;
 
 /* Tilts like Char_StepTilt, but turns the character half way round first and times the tilt against half the motion.
-   File 1 only. */
+   File 2 can start the turn later in (frame 12 when act[3] is set) and blends the end only for our own player.
+   Both games. */
 void Char_StepTiltTurn(DrawObjFull *o) {
     MotionLengthView *v = (MotionLengthView *)o;
 
@@ -161,7 +162,11 @@ void Char_StepTiltTurn(DrawObjFull *o) {
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
+#ifdef VERSION_F2
+        Char_StartMotionRef(o, D_006DC4E0, o->act[3] ? 12.0f : 0.0f, 10.0f); /* File 2 can start later in */
+#else
         Char_StartMotionRef(o, D_006DC4E0, 0.0f, 10.0f);
+#endif
         activate_actor_animation_track_banks(o);
         o->unk548 |= 1;
         o->tilt = 0.0f;
@@ -192,7 +197,12 @@ void Char_StepTiltTurn(DrawObjFull *o) {
     case 0xFF:
         o->act[2] = 5;
         or_primary_animation_track_flags_82(o);
+#ifdef VERSION_F2
+        /* File 2 blends only for our own player */
+        Char_StartMotionRef(o, D_006DC4F0, 0.0f, o->kind == gGamePlayerNo[0] ? 10.0f : 0.0f);
+#else
         Char_StartMotionRef(o, D_006DC4F0, 0.0f, 10.0f);
+#endif
         activate_actor_animation_track_banks(o);
         o->unk31[1] = gOptions.halfRate ? 0xF : 0x1E;
         o->unk548 |= 1;

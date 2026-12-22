@@ -39,5 +39,5 @@ EnemyStep D_0071A190[14] = {
 EnemyStep D_0071A1C8[3] = {
     Crow_AttackStep0,
     Crow_AttackStep1,
-    func_005B8180,
+    Crow_PeckGrabbedPlayer,
 };

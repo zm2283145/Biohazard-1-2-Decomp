@@ -10,7 +10,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [action_data.c](action_data.c)
 
-### [door_f1.c](door_f1.c)
+### [door.c](door.c)
 
 **File 1 only.**
 

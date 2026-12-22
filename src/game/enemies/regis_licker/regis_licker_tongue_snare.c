@@ -98,10 +98,10 @@ void RegisLicker_TongueSnare(Thing *t) {
     }
 }
 
-#ifdef VERSION_F1
 /* Action 2, step 2: holds the snared victim in motion 6 while scaling its tongue, then finishes the pull in
    motion 7.
-   File 1 only. */
+   File 2 marks the pull in enemyFlags (0x2000), and runs the turn in scenarios 21 to 23.
+   Both games. */
 void RegisLicker_PullHeldVictim(Thing *t) {
     Thing *target = t->target;
     s16 diff;
@@ -113,6 +113,9 @@ void RegisLicker_PullHeldVictim(Thing *t) {
     if (target == NULL) {
         return;
     }
+#ifdef VERSION_F2
+    t->enemyFlags |= 0x2000; /* File 2 marks the pull */
+#endif
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -122,7 +125,11 @@ void RegisLicker_PullHeldVictim(Thing *t) {
         ((RegisView *)t)->unkD32 = 1;
         break;
     case 1:
+#ifdef VERSION_F2
+        if (gOptionsScenario[0] >= 21 && gOptionsScenario[0] < 24) {
+#else
         if (gOptionsScenario[0] == 2 && gOptionsScenario[1] == 0x23) {
+#endif
             diff = -t->rot[1];
             absDiff = diff < 0 ? -diff : diff;
             step = absDiff / 2;
@@ -167,5 +174,4 @@ void RegisLicker_PullHeldVictim(Thing *t) {
         break;
     }
 }
-#endif
 

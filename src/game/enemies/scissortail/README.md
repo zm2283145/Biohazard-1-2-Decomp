@@ -153,7 +153,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `tick_motion_08_short` | Plays motion 8 for three seconds with full health restored, then picks the next action by whether a target is near |
 | `choose_postreaction_state_from_health_and_secondary_or_stochastic_recovery_policy` | After a reaction: a dead actor starts action 4, step 2, one in step 1 goes back to action 1, step 0, any other may flinch |
 
-### [scissortail_7_f1.c](scissortail_7_f1.c)
+### [scissortail_7.c](scissortail_7.c)
 
 **File 1 only.**
 

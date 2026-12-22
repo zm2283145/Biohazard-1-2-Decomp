@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > crow > actions.c */
+/* BOTH GAMES | game > enemies > crow > actions.c */
 /* Perching, landing, recoil, and delayed release actions for the File 1 crow (type 5). */
 
 #include "crow_actions.h"
@@ -33,6 +33,7 @@ static inline void RandomTenths(f32 *p, f32 half) {
     *p = (f32)(random_number(1) & 0xFFFF & 0x3FF) / 10.0f - half;
 }
 
+#ifdef VERSION_F1
 /* Spawns the crow's feathers (effect 0xC6) at random places around its matrix: 2 to 4 on a hit (mode 0, flying out
    along its glide heading and slowing), 0 or 1 (mode 1) or 1 or 2 (mode 2) that only fall.
    File 1 only. */
@@ -95,7 +96,9 @@ void spawn_actor_effect_c6_with_random_mode_count_candidate(Thing *t, s32 mode) 
     }
 }
 #endif
+#endif
 
+#ifdef VERSION_F1
 /* Applies incoming hit damage, spawns feathers, and routes the crow to hurt, knockdown, or death.
    File 1 only. */
 // src: BEHAVIOUR (damage intake and reaction routing)
@@ -166,20 +169,40 @@ s32 Crow_TakeHit(Thing *t) {
     }
     return 1;
 }
+#endif
+
+#ifdef VERSION_F2
+/* File 2 clears the peck mark (enemyFlags 0x2000) whenever the crow gives up. */
+#define CROW_PECK_DONE(t) ((t)->enemyFlags &= ~0x2000)
+/* File 2's own names for these. */
+#define Crow_StartAction Crow_StartActionF2
+#define Char_GetBonePos func_00634EE0
+void Crow_StartActionF2(Thing *t, s32 act, s32 step);
+void func_00634EE0(DrawObjFull *o, u8 idx, f32 *out);
+#else
+#define CROW_PECK_DONE(t)
+#endif
 
 /* Latches onto a player in motionKind 0xB0 near bone 0x15, pecks up to three cycles with feather effects (motions 14
    and 9), releases with grabAnswer 0x63 in motion 15, and flies back to action 1, step 8.
-   File 1 only. */
+   File 2 marks the peck in enemyFlags (0x2000) while it runs and clears it when the crow gives up, and has no
+   empty-target test.
+   Both games. */
 void Crow_PeckGrabbedPlayer(Thing *t) {
     Thing *target = t->target;
     f32 bonePos[4];
     f32 ofs[4];
 
+#ifdef VERSION_F2
+    t->enemyFlags |= 0x2000; /* File 2 marks the peck while it runs, and has no empty-target test */
+#else
     if (target == NULL) {
         return;
     }
+#endif
     if (target->motionKind != 0xB0 && t->act[2] > 1 && t->act[2] < 4) {
         Crow_StartAction(t, 1, 8);
+        CROW_PECK_DONE(t);
     }
     switch (t->act[2]) {
     case 0:
@@ -202,6 +225,7 @@ void Crow_PeckGrabbedPlayer(Thing *t) {
             spawn_actor_effect_c6_with_random_mode_count_candidate(t, 1);
         } else if (--t->timer2 <= 0) {
             Crow_StartAction(t, 1, 8);
+            CROW_PECK_DONE(t);
         }
         break;
     case 2:
@@ -233,6 +257,7 @@ void Crow_PeckGrabbedPlayer(Thing *t) {
             Crow_SetMotion(t, 7, 20.0f);
             activate_actor_animation_track_banks((DrawObjFull *)t);
             Crow_StartAction(t, 1, 8);
+            CROW_PECK_DONE(t);
         }
         break;
     }
@@ -244,6 +269,7 @@ typedef struct {
     f32 dropY;
 } CrowDropView;
 
+#ifdef VERSION_F1
 /* Step 7 of the hurt action: plays motion 0x13, and from its frame 16 falls (speed 8 down, gravity D_00239E48) to the
    floor straight below, or 2000 below its ground when nothing is there (timer1 says which). It lands with motions 0x14
    and 0x17 and goes to action 4.
@@ -309,3 +335,4 @@ void Crow_DropToFloorAfterHit(Thing *t) {
         break;
     }
 }
+#endif

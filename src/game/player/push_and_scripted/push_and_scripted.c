@@ -1592,15 +1592,23 @@ void Char_StepReleasePair(DrawObjFull *o) {
     }
 }
 
-#ifdef VERSION_F1
 extern u16 D_0038968C[];
 extern u8 D_006DC328[];
+#ifdef VERSION_F2
+extern u8 D_0071DE40[]; /* File 2: the table D_006DC328 is entry 1 of */
+#endif
+#ifdef VERSION_F2
+s32 gate_actor_health_adjustment_and_refresh_remote_class_candidate(DrawObjFull *o, s16 dmg, s32 a);
+#else
 s32 gate_actor_health_adjustment_and_refresh_remote_class_candidate(DrawObjFull *o, u16 dmg, s32 a);
+#endif
 
 /* Gets up after a partner's help: a dying character (status 8) becomes danger and, at 0 health, gets 10 to 19 back;
    the local player counts it in D_0038968C and logs event 0xE with the helper's character. Then plays the motion
    D_006DC328 of action 0x3B and returns to the idle state.
-   File 1 only. */
+   File 2 clears other status bits, logs the revived character's own code, can hold the camera longer, and picks
+   entry 8 or 1 of its motion table.
+   Both games. */
 void Char_StepGetRevived(DrawObjFull *o) {
     DrawObjFull *link;
 
@@ -1608,7 +1616,7 @@ void Char_StepGetRevived(DrawObjFull *o) {
     o->moveFlags |= 0x1C;
     o->unk548 &= ~1;
     if (o->status & 8) {
-        o->status &= ~0x18;
+        o->status &= ~VER(0x18, 0x8);
         o->condition = 2;
         o->prevCondition = 2;
         if (o->hp == 0) {
@@ -1616,13 +1624,18 @@ void Char_StepGetRevived(DrawObjFull *o) {
             if (is_locally_controlled_actor(o) == 1) {
                 D_0038968C[0]++;
                 if (link != NULL && link->type == 0) {
+#ifdef VERSION_F2
+                    /* File 2 logs the revived character's own code */
+                    Log_EventRecordWithValues(0xE, (u16)(((o->character & 0xF) << 12) | (o->npcModel & 0xFFF)), 0);
+#else
                     Log_EventRecordWithValues(0xE, link->character, 0);
+#endif
                 }
             }
         }
     }
     if (Char_TakeMotionChange(o)) {
-        o->status &= ~0x80000;
+        o->status &= ~VER(0x80000, 0x8000000);
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
@@ -1643,12 +1656,22 @@ void Char_StepGetRevived(DrawObjFull *o) {
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->status &= ~0x80000;
+        o->status &= ~VER(0x80000, 0x8000000);
+#ifdef VERSION_F2
+        if (o->act[3] == 1) { /* File 2 holds the camera longer for this kind */
+            o->unk31[1] = gOptions.halfRate ? 30 : 60;
+        }
+#endif
         break;
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
+#ifdef VERSION_F2
+        /* File 2 picks entry 8 of the table when act[3] is set, else entry 1 */
+        Char_StartMotionRef(o, 0.0f, 20.0f, D_0071DE40 + (o->act[3] ? 8 : 1) * 8);
+#else
         Char_StartMotionRef(o, 0.0f, 20.0f, D_006DC328);
+#endif
         break;
     case 2:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
@@ -1656,7 +1679,7 @@ void Char_StepGetRevived(DrawObjFull *o) {
         }
         break;
     case 0xFF:
-        o->status &= ~0x80000;
+        o->status &= ~VER(0x80000, 0x8000000);
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
@@ -1669,7 +1692,6 @@ void Char_StepGetRevived(DrawObjFull *o) {
         break;
     }
 }
-#endif
 
 /* Turns o square to the grid and holds motion D_006DC360 at a room grid object; when the object is gone o stands.
    Both games. */

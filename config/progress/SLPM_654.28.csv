@@ -6962,7 +6962,7 @@ game,spawn_contact_style_effect_group_with_special_resources_and_mutable_positio
 game,Effect_SpawnTableHitWithSound,0x5ad030,668,shared,src/game/not_sorted_yet/char_lerp_breath_nodes.c,False,False,True
 game,spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate,0x5ad2d0,348,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,Effect_Spawn82Cluster,0x5ad430,384,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
-game,spawn_actor_effect_c6_with_random_mode_count_candidate,0x5ad5b0,724,draft,src/game/enemies/crow/actions_f1.c,False,True,True
+game,spawn_actor_effect_c6_with_random_mode_count_candidate,0x5ad5b0,724,draft,src/game/enemies/crow/actions.c,False,True,True
 game,tick_signed_byte_counter_and_emit_actor_node_effect69_candidate,0x5ad890,424,shared,src/game/not_sorted_yet/char_blend_two_motions.c,False,False,True
 game,spawn_scaled_effect_by_table,0x5ada40,216,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,spawn_effect41_at_actor_node_xz_and_actor_height_candidate,0x5adb20,116,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
@@ -7014,7 +7014,7 @@ game,Crow_Attack,0x5b2000,32,shared,src/game/enemies/crow/crow.c,False,False,Tru
 game,func_005B2020,0x5b2020,1464,original,,False,False,True
 game,actor_variant_e_six_phase_related_node_approach_and_rebound_candidate,0x5b25e0,1364,original,,False,False,True
 game,Crow_FindFloorBelow,0x5b2b40,132,shared,src/game/enemies/crow/crow_idle_steps_and_helpers.c,False,False,True
-game,Crow_PeckGrabbedPlayer,0x5b2bd0,788,version,src/game/enemies/crow/actions_f1.c,False,False,True
+game,Crow_PeckGrabbedPlayer,0x5b2bd0,788,shared,src/game/enemies/crow/actions.c,False,False,True
 game,Crow_TargetContactActor,0x5b2ef0,156,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_RunHurtAction,0x5b2f90,72,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_TakeOffAfterHitStep,0x5b2fe0,164,shared,src/game/enemies/crow/crow.c,False,False,True
@@ -7022,7 +7022,7 @@ game,Crow_HurtAndTakeOffStep,0x5b3090,320,shared,src/game/enemies/crow/crow.c,Fa
 game,Crow_RecoilAndFlyOff,0x5b31d0,400,shared,src/game/enemies/crow/perch_and_landing.c,False,False,True
 game,Crow_DiveAndLand,0x5b3360,640,shared,src/game/enemies/crow/perch_and_landing.c,False,False,True
 game,tick_variant_e_stand_sequence,0x5b35e0,288,shared,src/game/not_sorted_yet/variant_e_motion_chain.c,False,False,True
-game,Crow_DropToFloorAfterHit,0x5b3700,636,version,src/game/enemies/crow/actions_f1.c,False,False,True
+game,Crow_DropToFloorAfterHit,0x5b3700,636,shared,src/game/enemies/crow/actions.c,False,False,True
 game,Crow_Down,0x5b3980,60,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_LieStep,0x5b39c0,160,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_Waiting,0x5b3a60,32,shared,src/game/enemies/crow/crow.c,False,False,True
@@ -7035,7 +7035,7 @@ game,Crow_ChooseAction,0x5b4030,268,shared,src/game/enemies/crow/crow.c,False,Fa
 game,Crow_StartAction,0x5b4140,76,shared,src/game/enemies/crow/crow_motion_and_next_step.c,False,False,True
 game,Crow_ReadStepForMatch,0x5b4190,40,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_StartStepTimers,0x5b41c0,224,shared,src/game/enemies/crow/crow.c,False,False,True
-game,Crow_TakeHit,0x5b42a0,648,version,src/game/enemies/crow/actions_f1.c,False,False,True
+game,Crow_TakeHit,0x5b42a0,648,shared,src/game/enemies/crow/actions.c,False,False,True
 game,Crow_StartHurt,0x5b4530,144,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_StartStrongHurt,0x5b45c0,52,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_SetMotion,0x5b4600,224,shared,src/game/enemies/crow/crow_motion_and_next_step.c,False,False,True
@@ -8187,12 +8187,12 @@ game,tick_motion_2e,0x6256a0,228,shared,src/game/enemies/scissortail/scissortail
 game,Scissortail_StepSurfaceTurn,0x625790,696,shared,src/game/enemies/scissortail/reactions.c,False,False,True
 game,initialize_surface_alignment_from_cardinal_probe_then_run_timed_motion8_and_reselect_target,0x625a50,372,version,src/game/enemies/scissortail/scissortail_9_f1.c,False,False,True
 game,Scissortail_GoToProbePoint,0x625bd0,456,shared,src/game/enemies/scissortail/actions.c,False,False,True
-game,interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_state_tuple,0x625da0,416,version,src/game/enemies/scissortail/scissortail_7_f1.c,False,False,True
+game,interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_state_tuple,0x625da0,416,shared,src/game/enemies/scissortail/scissortail_7.c,False,False,True
 game,dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback,0x625f40,68,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,play_target_motion_then_respond,0x625f90,184,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
-game,Scissortail_LeapAttack,0x626050,892,version,src/game/enemies/scissortail/scissortail_7_f1.c,False,False,True
-game,Scissortail_LeapDownAttack,0x6263d0,1188,version,src/game/enemies/scissortail/scissortail_7_f1.c,False,False,True
-game,Scissortail_GrabTarget,0x626880,1024,version,src/game/enemies/scissortail/scissortail_7_f1.c,False,False,True
+game,Scissortail_LeapAttack,0x626050,892,shared,src/game/enemies/scissortail/scissortail_7.c,False,False,True
+game,Scissortail_LeapDownAttack,0x6263d0,1188,shared,src/game/enemies/scissortail/scissortail_7.c,False,False,True
+game,Scissortail_GrabTarget,0x626880,1024,shared,src/game/enemies/scissortail/scissortail_7.c,False,False,True
 game,mark_actor_record_status_bit10_dispatch_reaction_table_and_run_internal_variant_motion,0x626c80,108,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,Scissortail_Flinch,0x626cf0,128,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,play_reaction_motion20_until_completion_then_select_health_dependent_recovery,0x626d70,124,shared,src/game/enemies/scissortail/scissortail_6.c,False,False,True
@@ -8248,7 +8248,7 @@ game,Scissortail_CheckRoom12Gate,0x62be40,452,shared,src/game/enemies/scissortai
 game,enter_probe_state_by_distance,0x62c010,196,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,heading_to_target_aligned,0x62c0e0,240,shared,src/game/enemies/scissortail/scissortail.c,False,False,True
 game,refresh_actor_up_alignment_quaternion_then_consume_local_world_motion_and_commit_matrix,0x62c1d0,108,version,src/game/enemies/scissortail/scissortail_3_f1.c,False,False,True
-game,admit_near_actor_contact_target_and_cache_delta_bearing_and_close_range_flag,0x62c240,216,version,src/game/enemies/scissortail/scissortail_7_f1.c,False,False,True
+game,admit_near_actor_contact_target_and_cache_delta_bearing_and_close_range_flag,0x62c240,216,shared,src/game/enemies/scissortail/scissortail_7.c,False,False,True
 game,set_actor_primary_one_secondary13_and_clear_nested_phases,0x62c320,28,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,request_actor_65dcb0_primary_motion_sound_crossing_schedules_candidate,0x62c340,1776,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,Char_RotatedDisplacement,0x62ca30,244,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
@@ -10101,7 +10101,7 @@ game,Thanatos_OpenAndCrossDoor,0x6c2f60,588,shared,src/game/enemies/thanatos/tha
 game,func_006C31B0,0x6c31b0,192,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
 game,Thanatos_SlideToSpot,0x6c3270,516,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
 game,Thanatos_ComeIntoRoom,0x6c3480,60,shared,src/game/enemies/thanatos/thanatos_5.c,False,False,True
-game,Thanatos_StepDoorBreakthrough,0x6c34c0,688,version,src/game/enemies/thanatos/door_f1.c,False,False,True
+game,Thanatos_StepDoorBreakthrough,0x6c34c0,688,shared,src/game/enemies/thanatos/door.c,False,False,True
 game,Thanatos_PlaceAtRoomEntry,0x6c3770,460,shared,src/game/enemies/thanatos/thanatos_5.c,False,False,True
 game,func_006C3940,0x6c3940,472,shared,src/game/enemies/thanatos/thanatos_5.c,False,False,True
 game,Thanatos_PauseAfterEntryStep,0x6c3b20,172,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True

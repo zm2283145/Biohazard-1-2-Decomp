@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > scissortail > scissortail_7_f1.c */
+/* BOTH GAMES | game > enemies > scissortail > scissortail_7.c */
 /* GAME.BIN: what interrupts and dispatches the players' actions, enemies that hide or take over a pose from another
    player, enemy routes between rooms, two waiting screens, effects and loading. */
 
@@ -34,6 +34,7 @@ void Vec3_Sub(f32 *a, f32 *b, f32 *c);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(Thing *t, s32 id);
 
+#ifdef VERSION_F1
 /* Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (0 to 11),
    and neither its 0xBA3 nor its 0xCCB is set, less than 500 away. Keeps the way there, the turn and whether it is
    more than 200 away.
@@ -119,6 +120,7 @@ void interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_s
         break;
     }
 }
+#endif
 
 /* The scissortail's leap, as its attack step reads it. */
 typedef struct {
@@ -126,15 +128,16 @@ typedef struct {
     f32 leap[3];        /* 0xA8: how far it moves each frame */
     u8 padB4[0x115 - 0xB4];
     u8 bits;            /* 0x115: bit 0 */
-    u8 pad116[VER(0xB1E, 0xB1E) - VER(0x116, 0x116)];
-    u8 canGrab;         /* 0xB1E */
-    u8 inFront;         /* 0xB1F */
-    u8 padB20[0xD28 - 0xB20];
-    f32 landY;          /* 0xD28 */
+    u8 pad116[VER(0xB1E, 0xB36) - 0x116];
+    u8 canGrab;         /* 0xB1E / 0xB36 */
+    u8 inFront;         /* 0xB1F / 0xB37 */
+    u8 padB20[VER(0xD28, 0xD40) - VER(0xB20, 0xB38)];
+    f32 landY;          /* 0xD28 / 0xD40 */
 } LeapView;
 
 extern u8 gFrameStep;
 extern f32 D_00239E18;
+extern f32 D_00239D30; /* File 2's 2 pi */
 extern f32 D_00239E20;
 typedef struct {
     f32 v[2];
@@ -143,11 +146,16 @@ typedef struct {
    match: read as one 8-byte pair, as the original copies it with ld/sd. */
 extern RangePair D_0023ACB8;
 void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, s32 a, s32 b);
+#ifdef VERSION_F2
+/* File 2's own name for this. */
+#define Thing_TakeCandidateTarget func_0057E600
+#endif
 s32 Thing_TakeCandidateTarget(Thing *t);
 s8 Char_IsInFrontOf(Thing *t, Thing *target, s32 a);
 void Scissortail_SetAction(Thing *t, s32 act, s32 step);
 void select_actor_target_response_then_adjust_approach_turn_and_restore_phase(Thing *t);
 
+#ifdef VERSION_F1
 /* Attack step 1: crouches (motion 0x13), and when its wait runs out leaps toward where it faces (motion 0x14),
    covering 300 or 700 units (act[3] 0 or 1) over the motion. Mid-leap it takes a hit shape (bank 0x19) while still
    high, grabs a target it can take (action 2, step 3), then lands at 0xD28 (motion 0x15) and picks its response.
@@ -216,7 +224,7 @@ void Scissortail_LeapAttack(Thing *t) {
         break;
     }
 }
-
+#endif
 
 /* The wall leap's fields. */
 typedef struct {
@@ -224,8 +232,8 @@ typedef struct {
     f32 fallAccel;      /* 0xD0 */
     u8 padD4[0x1EC - 0xD4];
     f32 endFrame;       /* 0x1EC */
-    u8 pad1F0[VER(0xD00, 0xD00) - VER(0x1F0, 0x1F0)];
-    f32 normal[3];      /* 0xD00 */
+    u8 pad1F0[VER(0xD00, 0xD18) - 0x1F0];
+    f32 normal[3];      /* 0xD00 / 0xD18 */
     u8 padD0C[0xD18 - 0xD0C];
     f32 tilt[4];        /* 0xD18 */
 } WallLeapView;
@@ -242,15 +250,18 @@ s16 S16_ClampAbs(s16 v, s16 limit);
    then springs off (motion 0x14) at 15.625 units a frame times gFrameStep, falling ever faster and turning its back
    to the floor for 22 game frames, after which it is upright (posture 0). It grabs a target on the way like the
    floor leap, lands at 0xD28 (motion 0x15) and picks its response.
-   File 1 only. */
+   File 2 has no empty-target test, marks the grab in enemyFlags (0x2000), and its fields sit 0x18 further on.
+   Both games. */
 void Scissortail_LeapDownAttack(Thing *t) {
     LeapView *v = (LeapView *)t;
     WallLeapView *w = (WallLeapView *)t;
     f32 floor;
 
-    if (t->target == NULL) {
+#ifndef VERSION_F2
+    if (t->target == NULL) { /* File 2 has no empty-target test */
         return;
     }
+#endif
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -268,7 +279,7 @@ void Scissortail_LeapDownAttack(Thing *t) {
             select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x14);
             t->timer0 = 22 / gFrameStep;
             dir.z = 15.625f * gFrameStep;
-            flvecRotY(&dir, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+            flvecRotY(&dir, VER(D_00239E18, D_00239D30) * (s32)(u16)t->rot[1] / 65536.0f);
             *(Vec3 *)v->leap = dir;
             w->fallAccel = gFrameStep;
         }
@@ -302,6 +313,9 @@ void Scissortail_LeapDownAttack(Thing *t) {
         }
         if (v->canGrab == 1 && Thing_TakeCandidateTarget(t)) {
             v->inFront = Char_IsInFrontOf(t, t->target, 0);
+#ifdef VERSION_F2
+            t->enemyFlags |= 0x2000; /* File 2 marks the grab */
+#endif
             Scissortail_SetAction(t, 2, 3);
             break;
         }
@@ -323,7 +337,6 @@ void Scissortail_LeapDownAttack(Thing *t) {
     }
 }
 
-
 /* (0, 86.5, -7.3), defined in probes.c: where it sits on the target it holds. */
 extern Vec3 D_006DE700 __attribute__((aligned(8)));
 s8 test_actor_and_related_flag176_bit_zero_candidate(Thing *t);
@@ -332,7 +345,8 @@ s8 test_actor_and_related_flag176_bit_zero_candidate(Thing *t);
    on it at an offset turned with its own heading, then holds on (motion 0x18) and marks the target's byte 0xB1E 0x62.
    It lets go (0x63) when the hold ends or the target breaks free, gets thrown when the target's byte asks (4 or 5),
    falls off when the target dies (health 1), lands (motion 0x15) and picks its response, or action 4 at no health.
-   File 1 only. */
+   File 2 marks the grab in enemyFlags (0x2000) until step 10.
+   Both games. */
 void Scissortail_GrabTarget(Thing *t) {
     LeapView *v = (LeapView *)t;
     Thing *target = t->target;
@@ -341,6 +355,11 @@ void Scissortail_GrabTarget(Thing *t) {
         return;
     }
     t->moveFlags |= 0xC;
+#ifdef VERSION_F2
+    if (t->act[2] < 10) { /* File 2 marks the grab until step 10 */
+        t->enemyFlags |= 0x2000;
+    }
+#endif
     switch (t->act[2]) {
     case 0: {
         Vec3 ofs;
@@ -355,7 +374,7 @@ void Scissortail_GrabTarget(Thing *t) {
         }
         t->unkC82 = 1;
         ofs = D_006DE700;
-        flvecRotY(&ofs, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+        flvecRotY(&ofs, VER(D_00239E18, D_00239D30) * (s32)(u16)t->rot[1] / 65536.0f);
         func_3404F0(t->pos, target->pos, &ofs.x);
         break;
     }
@@ -436,3 +455,4 @@ void Scissortail_GrabTarget(Thing *t) {
         break;
     }
 }
+

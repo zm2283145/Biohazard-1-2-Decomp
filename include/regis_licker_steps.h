@@ -29,7 +29,7 @@ void func_00584E10(Thing *t);
 /* Attacks. */
 void RegisLicker_TongueSnare(Thing *t);
 void RegisLicker_TripleSlash(Thing *t);
-void f2_func_00584740(Thing *t);
+void RegisLicker_PullHeldVictim(Thing *t);
 #endif
 
 /* Idle and hurt. */

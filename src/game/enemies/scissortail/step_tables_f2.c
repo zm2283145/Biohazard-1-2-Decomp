@@ -33,8 +33,8 @@ EnemyStep D_0071F680[13] = {
 EnemyStep jtbl_006DE630[4] = {
     (EnemyStep)play_target_motion_then_respond,
     func_0062B8A0,
-    func_0062BDD0,
-    func_0062C280,
+    Scissortail_LeapDownAttack,
+    Scissortail_GrabTarget,
 };
 
 /* After a hit. */

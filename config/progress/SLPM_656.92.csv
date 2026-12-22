@@ -6691,7 +6691,7 @@ game,RegisLicker_WaitInvulnerableStep,0x584120,156,shared,src/game/enemies/regis
 game,RegisLicker_RunAttackAction,0x5841c0,32,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_PitchedAttackStep,0x5841e0,348,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_TongueSnare,0x584340,1020,shared,src/game/enemies/regis_licker/regis_licker_tongue_snare.c,False,False,True
-game,f2_func_00584740,0x584740,756,original,,False,False,True
+game,RegisLicker_PullHeldVictim,0x584740,756,shared,src/game/enemies/regis_licker/regis_licker_tongue_snare.c,False,False,True
 game,RegisLicker_TripleSlash,0x584a40,492,shared,src/game/enemies/regis_licker/regis_licker_actions.c,False,False,True
 game,RegisLicker_RunHurtAction,0x584c30,72,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_Flinch,0x584c80,132,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
@@ -7211,7 +7211,7 @@ game,Crow_AttackSpinFall,0x5b7ea0,208,version,src/game/not_sorted_yet/not_sorted
 game,Crow_AttackTurnAway,0x5b7f70,168,version,src/game/not_sorted_yet/not_sorted_yet_28_f2.c,False,False,True
 game,func_005B8020,0x5b8020,192,original,,False,False,True
 game,Crow_AttackStep1,0x5b80e0,148,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
-game,func_005B8180,0x5b8180,836,original,,False,False,True
+game,Crow_PeckGrabbedPlayer,0x5b8180,836,shared,src/game/enemies/crow/actions.c,False,False,True
 game,func_005B84D0,0x5b84d0,244,original,,False,False,True
 game,Crow_HurtAndTakeOffStepF2,0x5b85d0,320,version,src/game/not_sorted_yet/not_sorted_yet_35_f2.c,False,False,True
 game,Crow_RecoilAndFlyOff,0x5b8710,400,shared,src/game/enemies/crow/perch_and_landing.c,False,False,True
@@ -7271,7 +7271,7 @@ game,choose_variant_f_target_action_or_turn_from_relationship_candidate,0x5bc4e0
 game,set_variant_f_action_state_and_initialize_counters_candidate,0x5bc6d0,76,shared,src/game/enemies/tentacle_tip/tentacle_tip_3.c,False,False,True
 game,initialize_variant_f_turn_or_effect_nibble_phase_byte_candidate,0x5bc720,144,shared,src/game/enemies/tentacle_tip/tentacle_tip.c,False,False,True
 game,func_005B7E40,0x5bc7b0,468,version,src/game/not_sorted_yet/not_sorted_yet_41_f2.c,True,False,True
-game,func_005BC990,0x5bc990,340,original,,False,False,True
+game,TentacleTip_HandleHit,0x5bc990,340,shared,src/game/enemies/tentacle_tip/tentacle_tip_7.c,False,False,True
 game,func_005BCAF0,0x5bcaf0,316,original,,False,False,True
 game,select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30,0x5bcc30,88,version,src/game/not_sorted_yet/not_sorted_yet_37_f2.c,False,False,True
 game,reset_variant_f_base_motion_with_action4_special_case_candidate,0x5bcc90,96,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,True,False,True
@@ -8158,7 +8158,7 @@ game,func_00608450,0x608450,2328,original,,False,False,True
 game,func_00608D70,0x608d70,1956,original,,False,False,True
 game,Char_StepReleasePair,0x609520,900,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_006098B0,0x6098b0,1644,original,,False,False,True
-game,func_00609F20,0x609f20,780,original,,False,False,True
+game,Char_StepGetRevived,0x609f20,780,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,validate_room_object,0x60a230,496,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_0060A420,0x60a420,560,original,,False,False,True
 game,func_0060A650,0x60a650,776,original,,False,False,True
@@ -8180,7 +8180,7 @@ game,Char_StepTilt,0x60d400,984,shared,src/game/player/push_and_scripted/push_an
 game,func_0060D7E0,0x60d7e0,488,version,src/game/player/push_and_scripted/push_and_scripted_10_f2.c,False,False,True
 game,actor_action_two_state18_frame16,0x60d9d0,480,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,actor_action_two_state19_short,0x60dbb0,456,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
-game,f2_func_0060DD80,0x60dd80,1016,original,,False,False,True
+game,Char_StepTiltTurn,0x60dd80,1016,shared,src/game/player/push_and_scripted/push_and_scripted_3.c,False,False,True
 game,actor_action_two_state1b,0x60e180,440,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_0060E340,0x60e340,488,version,src/game/player/push_and_scripted/push_and_scripted_10_f2.c,False,False,True
 game,play_visual_42_then_return,0x60e530,388,version,src/game/player/push_and_scripted/push_and_scripted_f2.c,True,False,True
@@ -8456,8 +8456,8 @@ game,func_0062B5F0,0x62b5f0,416,version,src/game/player/player_41_f2.c,False,Fal
 game,dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback,0x62b790,68,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,play_target_motion_then_respond,0x62b7e0,184,version,src/game/player/player_36_f2.c,True,False,True
 game,func_0062B8A0,0x62b8a0,1328,original,,False,False,True
-game,func_0062BDD0,0x62bdd0,1192,original,,False,False,True
-game,func_0062C280,0x62c280,1072,original,,False,False,True
+game,Scissortail_LeapDownAttack,0x62bdd0,1192,shared,src/game/enemies/scissortail/scissortail_7.c,False,False,True
+game,Scissortail_GrabTarget,0x62c280,1072,shared,src/game/enemies/scissortail/scissortail_7.c,False,False,True
 game,dispatch_step_62C6B0,0x62c6b0,124,version,src/game/player/player_36_f2.c,False,False,True
 game,play_category_motion_then_follow_up,0x62c730,128,version,src/game/player/player_36_f2.c,False,False,True
 game,play_reaction_motion20_until_completion_then_select_health_dependent_recovery,0x62c7b0,124,version,src/game/player/player_32_f2.c,True,False,True
@@ -10414,7 +10414,7 @@ game,Thanatos_OpenAndCrossDoor,0x6d3330,616,shared,src/game/enemies/thanatos/tha
 game,func_006D35A0,0x6d35a0,192,version,src/game/scripts/scripts_12_f2.c,False,False,True
 game,Thanatos_SlideToSpot,0x6d3660,516,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
 game,func_006D3870,0x6d3870,60,version,src/game/scripts/scripts_11_f2.c,False,False,True
-game,func_006D38B0,0x6d38b0,724,original,,False,False,True
+game,Thanatos_StepDoorBreakthrough,0x6d38b0,724,shared,src/game/enemies/thanatos/door.c,False,False,True
 game,Thanatos_PlaceAtRoomEntry,0x6d3b90,460,version,src/game/scripts/scripts_12_f2.c,False,False,True
 game,func_006C3940,0x6d3d60,480,shared,src/game/enemies/thanatos/thanatos_5.c,False,False,True
 game,func_006D3F40,0x6d3f40,200,version,src/game/scripts/scripts_12_f2.c,False,False,True

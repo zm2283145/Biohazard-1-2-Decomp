@@ -90,8 +90,8 @@ void func_0062B5F0(ActorF2 *o);
 /* Attacks. */
 void play_target_motion_then_respond(ActorD *a);
 void func_0062B8A0(Thing *t);
-void func_0062BDD0(Thing *t);
-void func_0062C280(Thing *t);
+void Scissortail_LeapDownAttack(Thing *t);
+void Scissortail_GrabTarget(Thing *t);
 
 /* After a hit. */
 void play_category_motion_then_follow_up(ActorD *a);

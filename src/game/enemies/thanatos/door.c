@@ -1,11 +1,13 @@
-/* FILE 1 ONLY | game > enemies > thanatos > door_f1.c */
+/* BOTH GAMES | game > enemies > thanatos > door.c */
 /* Action 9, step 0 room-entry door breakthrough and spawn placement for the File 1 Thanatos Tyrant (type 43). */
 
 #include "thanatos_door.h"
+extern u16 gOptionsScenario[];
 
 /* Places Thanatos at its room-entry door or spawn spot, waits out the door interaction timer, plays breakthrough motion
    0x12, and resets its room entry state once the animation completes.
-   File 1 only. */
+   File 2 skips the flag 0x50 in scenarios 21 to 23.
+   Both games. */
 void Thanatos_StepDoorBreakthrough(Thing *t) {
     s32 door;
 
@@ -18,7 +20,13 @@ void Thanatos_StepDoorBreakthrough(Thing *t) {
         t->doorPending = 0;
         t->doorAction = 0;
         door = D_0071A054[t->set].v;
+#ifdef VERSION_F2
+        if (!(gOptionsScenario[0] >= 21 && gOptionsScenario[0] <= 23)) { /* File 2 skips it in scenarios 21 to 23 */
+            PlayerFlag_Put(0x50, 1, 0);
+        }
+#else
         PlayerFlag_Put(0x50, 1, 0);
+#endif
         if ((u8)door < 16) {
             dispatch_interaction_update_mode_zero_through_five_adapter_candidate(1, door, t);
             switch (classify_interaction_status_from_room_masks_and_scene_slot_state_candidate((u8)door)) {

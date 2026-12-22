@@ -206,7 +206,7 @@ CharStep jtbl_006DED10[226] = {
     func_006098B0,
     func_006098B0,
     func_006098B0,
-    func_00609F20,
+    Char_StepGetRevived,
     validate_room_object,
     func_0060A420,
     /* 0xB0 to 0xBF */

@@ -1,5 +1,5 @@
 {
-  "inputs": "1b7bea6ff0d91840b083023b8edc1883cacf19ea5983bc3482e1fd4408dc1116",
+  "inputs": "2e5ad2023853f6186a7b6b23b03389effe3a4028eebebaa359a8e672b58b5d1c",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "2b1a1a72403e2890459537984a72ada8b6ecd3f44c8169dc06e38f0d0b8cd559",
-    "audit": "c6a8e2e71a0c97d94b9f9ccf1b1ab9bec824d36811ee9f9c7b941823abb9cc23",
+    "report": "e3d6405f5cd4fb5fafc546e2b83cd2f984f8e64f927694c638a349610460f600",
+    "audit": "df4aacd56c5ed798dfb76a78dcf34728138de9c2c357aed1955c8571bf38c624",
     "tables": {
       "main": [
         {
@@ -81703,8 +81703,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "a0d1e5cd2e2df7b293fd7c337096ae1d8b0ac0eb88b95eb719440098fa16b766",
-    "audit": "0f30fa2b9facc81504709befd6359b036733702d6757f6b589f3e04a307a414c",
+    "report": "ceab0e5f313e1cc90ce0ab17e4943a5538faea3dd5400407e7e89534df916840",
+    "audit": "5e4e6389fc11311ae8eb7167f4981d3d799c3797e507f78f591d70b524806ac9",
     "tables": {
       "main": [
         {
@@ -139603,8 +139603,7 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Scissortail_GrabTarget",
           "address": 7680496,
           "size": 48
         },
@@ -142344,10 +142343,9 @@
           "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Thanatos_StepDoorBreakthrough",
           "address": 7689072,
-          "size": 32
+          "size": 28
         },
         {
           "name": "Actor_PlaceFromScenarioRecord",

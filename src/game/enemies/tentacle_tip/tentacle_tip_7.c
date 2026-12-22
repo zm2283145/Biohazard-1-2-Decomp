@@ -293,9 +293,12 @@ void TentacleTip_FadeOut(Thing *t) {
     tick_actor_animation_tracks_candidate(t, 0.0f);
 }
 
+#endif
+
 /* Answers a hit: takes the damage it was dealt and, when that kills the tip, marks its enemy set as dead, starts
    the step of action 4 that suits how it was hit and what it was doing, and returns 1; otherwise returns 0.
-   File 1 only. */
+   File 2 has no special case for step 4 of action 5.
+   Both games. */
 s32 TentacleTip_HandleHit(Thing *t) {
     void *held = Enemy_FindAttacker(t);
 
@@ -321,9 +324,11 @@ s32 TentacleTip_HandleHit(Thing *t) {
         t->act[1] = 2;
     } else if (t->act[0] == 4) {
         return 0;
-    } else if (t->act[0] == 5 && t->act[1] == 4) {
+#ifndef VERSION_F2
+    } else if (t->act[0] == 5 && t->act[1] == 4) { /* File 2 has no special case for step 4 of action 5 */
         t->act[0] = 4;
         t->act[1] = 4;
+#endif
     } else {
         t->act[0] = 4;
         if (t->parts2[0] == 2) {
@@ -336,4 +341,4 @@ s32 TentacleTip_HandleHit(Thing *t) {
     t->act[3] = 0;
     return 1;
 }
-#endif
+

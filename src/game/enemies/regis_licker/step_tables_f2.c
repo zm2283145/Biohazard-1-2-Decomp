@@ -15,7 +15,7 @@ EnemyStep D_006D6490[5] = {
 EnemyStep jtbl_006D64C0[4] = {
     RegisLicker_PitchedAttackStep,
     RegisLicker_TongueSnare,
-    f2_func_00584740,
+    RegisLicker_PullHeldVictim,
     RegisLicker_TripleSlash,
 };
 

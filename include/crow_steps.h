@@ -69,7 +69,7 @@ void func_005B71A0(Thing *t);
 #ifdef VERSION_F2
 void Crow_AttackStep0(Thing *t);
 void Crow_AttackStep1(Thing *t);
-void func_005B8180(Thing *t);
+void Crow_PeckGrabbedPlayer(Thing *t);
 #endif
 
 #endif

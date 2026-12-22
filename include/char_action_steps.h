@@ -155,7 +155,7 @@ void func_00608D70(DrawObjFull *o);
 void func_00608450(DrawObjFull *o);
 void Char_StepReleasePair(DrawObjFull *o);
 void func_006098B0(DrawObjFull *o);
-void func_00609F20(DrawObjFull *o);
+void Char_StepGetRevived(DrawObjFull *o);
 void validate_room_object(DrawObjFull *o);
 void func_0060A420(DrawObjFull *o);
 void func_0060A650(DrawObjFull *o);
