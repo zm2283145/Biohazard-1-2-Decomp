@@ -597,7 +597,7 @@ void func_005B2660(s8 *w) {
         break;
     case 2:
         w[0x10]++;
-        w[BY_GAME(0x8D6, 0x8FF)] = 0;
+        w[BY_GAME(NFU(0x8D6), 0x8FF)] = 0;
         *(s16 *)(w + 0x16) = 0xA;
         break;
     case 3:

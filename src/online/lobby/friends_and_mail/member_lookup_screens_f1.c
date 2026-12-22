@@ -464,7 +464,7 @@ void func_005B7F80(u8 *w, s8 *step) {
             p->unk2++;
             p->unk18 = 0x4C;
             /* match: w is passed as a third argument, which create_modal_for_tagged_text does not read */
-            create_modal_for_tagged_text(0x14, (s32)w + 0x5C8, w);
+            create_modal_for_tagged_text(0x14, (s32)w + NFU(0x5C8), w);
         }
         break;
     case 1:
@@ -1028,9 +1028,9 @@ void run_member_page(u8 *w) {
                 w[0xF] = 0;
                 w[0x10] = 0;
                 w[0x11] = 0;
-                w[0x8D6] = 0;
-                w[0x8D7] = *(s8 *)(w + 0x448);
-                w[0x8D8] = 0;
+                w[NFU(0x8D6)] = 0;
+                w[NFU(0x8D7)] = *(s8 *)(w + 0x448);
+                w[NFU(0x8D8)] = 0;
             } else if (*(s8 *)w == 4) {
                 w[0xE] = 0;
                 w[0xF] = 6;

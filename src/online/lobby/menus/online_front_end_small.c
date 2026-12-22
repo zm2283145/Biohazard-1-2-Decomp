@@ -750,7 +750,7 @@ int func_00541210();
 /* Runs the step byte 0x963 of o selects.
    Both games. */
 int func_00540FA0(u8 *o) {
-    switch (*(s8 *)(o + BY_GAME(0x963, 0x98B))) {
+    switch (*(s8 *)(o + BY_GAME(NFU(0x963), 0x98B))) {
     case 0:
         return func_00541050(o);
     case 1:
@@ -786,14 +786,14 @@ s32 func_00541080(u8 *w) {
 #ifdef VERSION_F2
     ((s8 *)w)[0x447] = 0;
 #endif
-    ((s8 *)w)[BY_GAME(0x963, 0x98B)]++;
+    ((s8 *)w)[BY_GAME(NFU(0x963), 0x98B)]++;
     return 0;
 }
 
 /* Moves the screen on a step, starts a screen fade and opens the in-game browser.
    Both games. */
 s32 start_browser_from_front_end(u8 *w) {
-    ((s8 *)w)[BY_GAME(0x963, 0x98B)]++;
+    ((s8 *)w)[BY_GAME(NFU(0x963), 0x98B)]++;
     gBrowserTopMode = 0;
     FlushCache(0);
     Browser_SetWorkArea(gOptionsWorkMemory[0] + 0x2FF000);
@@ -808,7 +808,7 @@ s32 wait_for_fade_then_advance(u8 *w) {
     if (is_fade_idle() == 0) {
         return 0;
     }
-    ((s8 *)w)[BY_GAME(0x963, 0x98B)]++;
+    ((s8 *)w)[BY_GAME(NFU(0x963), 0x98B)]++;
     return 0;
 }
 
@@ -866,7 +866,7 @@ s32 advance_screen_step(u8 *w) {
 s32 func_00541210(u8 *w) {
     s32 r;
 
-    w[BY_GAME(0x963, 0x98B)] = 0;
+    w[BY_GAME(NFU(0x963), 0x98B)] = 0;
     w[BY_GAME(0x456, 0x45A)] = 1;
     w[BY_GAME(0x449, 0x44D)] = 0;
     r = load_lobby_dictionary_into_workspace();
@@ -1333,7 +1333,7 @@ void func_00542070(void) {
 
     ui_draw_set_size(0x18);
     for (i = 0; i < 4; i++) {
-        if (i == w[0x8D6]) {
+        if (i == w[NFU(0x8D6)]) {
             ui_draw_set_color(0xF);
         } else {
             ui_draw_set_color(0);
@@ -1400,9 +1400,9 @@ void func_005421F0(u8 *w) {
         if (obj == 0) {
             return;
         }
-        *(u8 **)(obj + 0x10) = w + 0x8D0;
+        *(u8 **)(obj + 0x10) = w + NFU(0x8D0);
     }
-    spawn_menu_widgets_from_table(0x21, 1, w + 0x8D7, *(s8 *)(w + 0x51E));
+    spawn_menu_widgets_from_table(0x21, 1, w + NFU(0x8D7), *(s8 *)(w + NFU(0x51E)));
     enable_special_black_overlay_pass();
 }
 
@@ -1588,7 +1588,7 @@ void func_00542800(u8 *w) {
 void NetFront_ResetBackground(u8 *w) {
     memset(w + BY_GAME(0x457, 0x45B), 0, 3);
     w[BY_GAME(0x451, 0x455)] = 0;
-    w[BY_GAME(0x961, 0x989)] = 0;
+    w[BY_GAME(NFU(0x961), 0x989)] = 0;
     w[0x42B] = 0;
     cnLBS_Init_LobbyBgProcess();
     cnLBS_Init_LobbyBgBurstProcess();
@@ -2033,7 +2033,7 @@ void func_00542F40(NetFrontWork *w) {
 
 /* Both games. */
 s32 func_005431D0(u8 *w) {
-    NetSubMenu *m = (NetSubMenu *)(w + BY_GAME(0x8D0, 0x8F8));
+    NetSubMenu *m = (NetSubMenu *)(w + BY_GAME(NFU(0x8D0), 0x8F8));
 
     switch (m->state) {
     case 0:
@@ -4675,7 +4675,7 @@ void choose_connection_mode(u8 *obj) {
    default one; -1 for any other step.
    Both games. */
 s32 dispatch_config_selection_modes(u8 *w) {
-    s8 *step = (s8 *)(w + BY_GAME(0x8D0, 0x8F8));
+    s8 *step = (s8 *)(w + BY_GAME(NFU(0x8D0), 0x8F8));
 
     switch (*step) {
     case 0:
@@ -6563,7 +6563,7 @@ void open_popup_menu_on_button(s8 *w) {
     u8 *list = select_popup_menu_items();
     u8 *arrow;
 
-    if (w[BY_GAME(0x456, 0x45A)] != 0 && w[BY_GAME(0x962, 0x98A)] != 0 && SoftKeyboard_alive_check() == 0
+    if (w[BY_GAME(0x456, 0x45A)] != 0 && w[BY_GAME(NFU(0x962), 0x98A)] != 0 && SoftKeyboard_alive_check() == 0
         && ((NetFrontWork *)w)->eatFrames == 0
         && input_pressed(0x8000) != 0 && w[0x42C] == 0 && list[0] != 0) {
         arrow = allocate_first_free_overlay_callback();

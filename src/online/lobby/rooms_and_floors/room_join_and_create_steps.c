@@ -489,7 +489,7 @@ void dispatch_room_join_frontend_seven_phases(s8 *w) {
         func_005AE130();
         break;
     case 4:
-        w[BY_GAME(0x94C, 0x974)] = 4;
+        w[BY_GAME(NFU(0x94C), 0x974)] = 4;
         show_lobby_message(0x89);
         break;
     case 5:
@@ -1249,7 +1249,7 @@ void schedule_leave_after_error(s8 *w) {
     switch (w[0x10]) {
     case 0:
         w[0x10]++;
-        create_modal_for_tagged_text(0x14, w + BY_GAME(0x5C8, 0x5E4));
+        create_modal_for_tagged_text(0x14, w + BY_GAME(NFU(0x5C8), 0x5E4));
         *(s16 *)(w + 0x16) = 0x2E;
         break;
     case 1:
@@ -1338,7 +1338,7 @@ void func_005AEDA0(s8 *w) {
     switch (w[0x10]) {
     case 0:
         w[0x10]++;
-        create_modal_for_tagged_text(0x14, w + BY_GAME(0x5C8, 0x5E4));
+        create_modal_for_tagged_text(0x14, w + BY_GAME(NFU(0x5C8), 0x5E4));
         *(s16 *)(w + 0x16) = 0x2E;
         break;
     case 1:

@@ -329,7 +329,7 @@ void init_auto_room_exit(s8 *w, s32 reopen) {
         w[0x10] = 0;
         w[0x11] = 0;
         w[0x443] = 1;
-        w[0x49C] = 1;
+        w[NFU(0x49C)] = 1;
     }
     NetFront_ResetBackground((u8 *)w);
     clear_task_busy_flag((u8 *)w);
@@ -1378,8 +1378,8 @@ void request_dir2_then_join_option(s8 *w) {
         w[0x42B] = 5;
         cnLBS_LobbyEntry((u16)cnLbc_CheckInFloorOrder(1), func_005D2AF0);
         w[0xF]++;
-        w[0x49C] = 0;
-        *(s32 *)(w + 0x970) = 0x708;
+        w[NFU(0x49C)] = 0;
+        *(s32 *)(w + NFU(0x970)) = 0x708;
         break;
     }
 }
@@ -1394,7 +1394,7 @@ void initialize_thirty_rooms_and_start_browse(s8 *w) {
         w[0x10]++;
         w[0x445] = 0;
         w[0x444] = 0;
-        w[0x94C] = 0;
+        w[NFU(0x94C)] = 0;
         w[0x456] = 0;
         clear_overlay_callback_pool();
         clear_lobby_avatar_slots();

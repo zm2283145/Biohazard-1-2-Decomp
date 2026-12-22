@@ -105,8 +105,8 @@ void func_005AB9D0(u8 *w) {
         o->channel = i;
         o->task = func_005ABAB0;
     }
-    spawn_menu_widgets_from_table(1, 0, w + 0x8D6, 3);
-    func_0054F080(4, 2, w + 0x8D6);
+    spawn_menu_widgets_from_table(1, 0, w + NFU(0x8D6), 3);
+    func_0054F080(4, 2, w + NFU(0x8D6));
     func_005AB360();
     spawn_room_header_widget(5);
     alloc_chat_row_marker_cbs(0);

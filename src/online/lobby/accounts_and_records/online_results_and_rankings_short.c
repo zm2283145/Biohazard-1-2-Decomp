@@ -373,7 +373,7 @@ void switch_front_subscreen(s8 *w, s32 how) {
         break;
     }
     w[1] = 0;
-    w[BY_GAME(0x962, 0x98A)] = 0;
+    w[BY_GAME(NFU(0x962), 0x98A)] = 0;
     NetFront_ResetBackground((u8 *)w);
     request_modal_close_by_id_or_all_marker(0x4C);
     w[0x443] = 1;
@@ -751,7 +751,7 @@ void func_005B3B30(s8 *w) {
     case 0:
         w[0xF]++;
         *(s16 *)(w + 0x16) = 0x4C;
-        create_modal_for_tagged_text(0x14, w + BY_GAME(0x5C8, 0x5E4));
+        create_modal_for_tagged_text(0x14, w + BY_GAME(NFU(0x5C8), 0x5E4));
         break;
     case 1:
         (*(s16 *)(w + 0x16))--;
