@@ -7567,7 +7567,7 @@ Moth_DieOnWall = 0x005CBC80; // type:func guess
 update_aligned_actor = 0x00623D20; // type:func guess
 select_variant_for_step = 0x00629130; // type:func guess
 // src: BEHAVIOUR Action 3, step 3. Is knocked off the wall or ceiling it holds on to: plays motion 0x24, is pushed away from the surface, falls and lands.
-Licker_KnockedOffSurfaceStep = 0x005EE5B0; // type:func guess
+Licker_KnockedOffSurfaceStep = 0x005EE5B0; // type:func
 // src: BEHAVIOUR draws the paged list of events with a counter
 ResultScreen_DrawEventList = 0x005D1940; // type:func guess
 Char_PlayMotionSet0Events = 0x005661C0; // type:func

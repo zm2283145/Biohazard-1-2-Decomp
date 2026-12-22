@@ -451,9 +451,9 @@ void Licker_HoldTargetStep(Thing *t) {
 #pragma pop
 
 /* Action 3, step 3. Is knocked off the wall or ceiling it holds on to: plays motion 0x24, is pushed away from the
-   surface, falls and lands.
+   surface, falls and lands. Written as GiantSpider_JumpOffSurfaceStep: the fall starts at the speed it was pushed off
+   with.
    File 1 only. */
-#ifdef NON_MATCHING /* 192 instructions, not 191: the original loads 5.0 before it counts act[2] up */
 #ifdef VERSION_F1
 void Licker_KnockedOffSurfaceStep(Thing *t) {
     Licker *licker = (Licker *)t;
@@ -468,9 +468,9 @@ void Licker_KnockedOffSurfaceStep(Thing *t) {
         if (!(t->layers[0].frame < 8.0f)) {
             t->act[2]++;
             *(s16 *)t->unkC = 16 / gFrameStep;
-            Vec3_Scale(licker->fall, licker->normal, 5.0f * (f32)(u32)gFrameStep);
+            Vec3_Scale(licker->fall, licker->normal, 5.0f * gFrameStep);
             licker->fall[1] = 0.0f;
-            t->unkD0 = (f32)(u32)gFrameStep;
+            t->unkD0 = gFrameStep;
         }
         break;
     case 2:
@@ -498,7 +498,7 @@ void Licker_KnockedOffSurfaceStep(Thing *t) {
             }
             t->posture = 0;
             Char_BounceHeadingOffWall(t, licker->normal);
-            Licker_StartFall(t, t->unkC40, -10.0f);
+            Licker_StartFall(t, t->unkC40, licker->fall[1]);
         }
         break;
     case 3:
@@ -512,7 +512,6 @@ void Licker_KnockedOffSurfaceStep(Thing *t) {
         break;
     }
 }
-#endif
 #endif
 
 #ifdef VERSION_F1

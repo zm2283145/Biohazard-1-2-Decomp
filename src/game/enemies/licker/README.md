@@ -203,6 +203,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_RestWhileFlagStep` | Action 1, step 19 |
 | `Licker_PounceStep` | Action 2, step 2 |
 | `Licker_HoldTargetStep` | Action 2, step 3 |
+| `Licker_KnockedOffSurfaceStep` | Action 3, step 3: is knocked off the wall or ceiling it holds on to, pushed away from it, falls and lands |
 | `Licker_ReturnFromHidingStep` | Action 5, step 1 |
 | `Licker_DropInStep` | Action 5, step 2 |
 | `Licker_PickResponseAction` | The licker picks how to answer its target (keep its distance, go for it, or attack when close), seeing 300 units all round from the ceiling and 600 units ... |
@@ -210,8 +211,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_BuildMatrixAndMove` | Builds the licker's matrix from its rotation (and the tilt of the wall or ceiling it holds), moves it by its own movement and the outside push stored for this ... |
 | `Licker_RestoreStepMotion` | Goes back to the motion of the given step after the licker has changed to another surface |
 | `Licker_GetHeadingToPoint` | Returns the heading from the licker to a point, as seen on the surface it holds on to |
-
-Drafts that do not match the game yet: `Licker_KnockedOffSurfaceStep`.
 
 ### [licker_steps_f2.c](licker_steps_f2.c)
 
