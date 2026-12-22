@@ -1,7 +1,15 @@
-/* FILE 1 ONLY | game > enemies > alpha hunter > hops_f1.c */
+/* BOTH GAMES | game > enemies > alpha hunter > hops.c */
 /* Alpha Hunter (type 22): backward hop, turn-and-pounce leap, and ceiling drop-in arrival. */
 
 #include "alpha_hunter_actions.h"
+
+#ifdef VERSION_F2
+/* File 2's own names for these. */
+#define AlphaHunter_ChangeMotion AlphaHunter_ChangeMotionF2
+#define AlphaHunter_ChangeMotionNoBlend AlphaHunter_ChangeMotionNoBlendF2
+#define D_006DAF18 D_0071CF90
+extern Vec3 D_0071CF90;
+#endif
 
 extern void (*D_006DAE20[])(Thing *t);  /* its actions */
 extern u8 D_006DAE10[];
@@ -20,6 +28,7 @@ typedef struct {
     s16 v[4];
 } HunterRot4;
 
+#ifdef VERSION_F1
 /* Runs the alpha hunter for one frame: points D_0023BEC0 at its work block, remembers where it was, answers a hit,
    sets its collision sphere, runs its action (D_006DAE20), lets zones see it, moves it by its motion and tells the
    other players what changed. An active hunter whose enemy set is not in our room hides (action 5, step 1).
@@ -66,6 +75,7 @@ void AlphaHunter_Update(Thing *t) {
         t->act[3] = 0;
     }
 }
+#endif
 
 extern void *D_0023AB1C[];               /* its shadow */
 extern void *D_0023AB20[];               /* where it can be hit */
@@ -79,6 +89,7 @@ void *memset(void *p, s32 c, u32 n);
    it hides when its enemy set's room is not ours, lies down when the set says it is dead or down, hides behind its
    entrance (unkC2B) when it has one, and otherwise starts moving with fresh step timers and tells the others.
    File 1 only. */
+#ifdef VERSION_F1
 /* match: the room test reads the enemy set rows as bytes, as gEnemySetsDead does. */
 void AlphaHunter_Init(Thing *t) {
     func_00340310(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)t->mtx);
@@ -278,10 +289,15 @@ void AlphaHunter_TurnAndPounce(Thing *t) {
         break;
     }
 }
+#endif
+
+/* How it starts its landing motion: File 2 does it with no blend. */
+#define LAND_MOTION VER(AlphaHunter_ChangeMotion, AlphaHunter_ChangeMotionNoBlend)
 
 /* Waits for its enemy set to trigger and its start delay to expire, rises upward while playing
    motion 4, leaps forward along its facing direction, and lands with motion 5.
-   File 1 only. */
+   File 2 also hides it while it waits out the delay, and lands with no blend.
+   Both games. */
 void AlphaHunter_RiseAndDropIn(Thing *t) {
     Vec3 step = D_006DAF18;
     f32 probe[3];
@@ -303,6 +319,9 @@ void AlphaHunter_RiseAndDropIn(Thing *t) {
         }
         break;
     case 1:
+#ifdef VERSION_F2
+        t->visible = 0;
+#endif
         if (--t->unkE <= 0) {
             t->act[2]++;
             t->visible = 1;
@@ -335,12 +354,12 @@ void AlphaHunter_RiseAndDropIn(Thing *t) {
                 t->act[2]++;
                 t->unkBA5 = 0;
                 t->pos[1] = floorY;
-                AlphaHunter_ChangeMotion(t, 5);
+                LAND_MOTION(t, 5);
             }
         } else if (!(D_0023BEC0->startY < t->pos[1])) {
             t->act[2]++;
             t->unkBA5 = 0;
-            AlphaHunter_ChangeMotion(t, 5);
+            LAND_MOTION(t, 5);
         }
         break;
     case 4:

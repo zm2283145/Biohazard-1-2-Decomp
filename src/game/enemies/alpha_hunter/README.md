@@ -197,7 +197,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `AlphaHunter_GlideToSentPose` |  |
 
-### [hops_f1.c](hops_f1.c)
+### [hops.c](hops.c)
 
 **File 1 only.**
 

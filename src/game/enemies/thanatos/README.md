@@ -96,7 +96,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Thanatos_Chase` | Copies the target's position into the actor and runs the handler for its substate; calls the exit step when it has no target |
 | `Thanatos_CountTargetApartFrames` | Counts up how long the two sides have stood in different zones of the room (scenarios 0x50 and 0x56 only) and clamps the count to three seconds |
 
-### [thanatos_6_f1.c](thanatos_6_f1.c)
+### [thanatos_6.c](thanatos_6.c)
 
 **File 1 only.**
 
@@ -127,7 +127,7 @@ Drafts that do not match the game yet: `func_006C0BE0`.
 | `Thanatos_PickSpottedAction` | As Thanatos_PickCalmAction for a three-step row: also copies the row's fourth byte into the actor and clears the last step |
 | `Thanatos_PickAttack` | As Thanatos_PickSpottedAction, also timing its next move from the actor's step row; for a player in danger (condition 2) step 2 becomes step 1 |
 
-### [thanatos_8_f1.c](thanatos_8_f1.c)
+### [thanatos_8.c](thanatos_8.c)
 
 **File 1 only.**
 

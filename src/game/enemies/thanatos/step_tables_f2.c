@@ -29,10 +29,10 @@ EnemyStep jtbl_0074C860[5] = {
 
 /* Attacks. */
 EnemyStep D_0074C890[4] = {
-    func_006D0E80,
-    func_006D0E80,
+    Thanatos_StrikeStep,
+    Thanatos_StrikeStep,
     Thanatos_TurnAndWatchTarget,
-    func_006D0E80,
+    Thanatos_StrikeStep,
 };
 
 /* After a hit. */

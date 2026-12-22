@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > thanatos > thanatos_8_f1.c */
+/* BOTH GAMES | game > enemies > thanatos > thanatos_8.c */
 /* Thanatos Tyrant (type 43). */
 
 #include "common.h"
@@ -27,6 +27,7 @@ s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *
 extern void (*D_00707B10[])(Thing *t);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 
+#ifdef VERSION_F1
 /* Plays the actor's current motion, waits out its timer and the end of the animation, then branches on the result of
    func_006C0BE0: starts the follow-up action 8, arms the 0xD50 timer, or hands over.
    File 1 only. */
@@ -87,6 +88,7 @@ void Thanatos_Attack(Thing *t) {
     D_00707B10[t->act[1]](t);
     PlayerFlag_Put(0x50, 1, 0);
 }
+#endif
 
 /* The motion of each strike step, and its two strike sizes. */
 extern u8 D_0023B2C0[4];
@@ -103,12 +105,16 @@ void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
    it is out of view, setting its two strike sizes (0xC78, 0xC68) from D_0023B2C8. It stops (func_006C4410) on the
    motion's event bit 0x40. Past the step's frame (D_0023B2A8) it turns after a target that has left its view, as
    Thanatos_TurnAndWatchTarget does.
-   File 1 only. */
+   File 2 clears its motion tracks from step 0xFF too, and in step 1 waits until the target is out of view.
+   Both games. */
 void Thanatos_StrikeStep(Thing *t) {
     switch (t->act[2]) {
     case 0xFF:
         t->act[2] = 1;
         func_006C4300(t, D_0023B2C0[t->act[1]], 0, 0.0f, 10.0f);
+#ifdef VERSION_F2
+        clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+#endif
         if (Thing_IsInView(t, ((Thing *)D_0023BFF4)->pos, 0x1554) == 0) {
             Thanatos_SetTurnToPoint(t, (Vec3 *)((Thing *)D_0023BFF4)->pos, 0xB6);
         }
@@ -131,7 +137,12 @@ void Thanatos_StrikeStep(Thing *t) {
         clear_active_byte_zero_for_both_actor_animation_track_banks(t);
         break;
     case 1:
+        /* File 2 waits until the target is out of view. */
+#ifdef VERSION_F2
+        if (Thing_IsInView(t, ((Thing *)D_0023BFF4)->pos, 0x1554) == 0) {
+#else
         if (Thing_IsInView(t, ((Thing *)D_0023BFF4)->pos, 0x1554) != 0) {
+#endif
             t->act[2] = 2;
             t->timer0 = -1;
         }
@@ -164,6 +175,7 @@ void Thanatos_StrikeStep(Thing *t) {
     }
 }
 
+#ifdef VERSION_F1
 /* Tells whether something blocks the line from the actor to its current target (D_0023BFF4).
    File 1 only. */
 s32 Thanatos_IsPathToTargetBlocked(u8 *o) {
@@ -171,3 +183,4 @@ s32 Thanatos_IsPathToTargetBlocked(u8 *o) {
 
     return Coll_IsBlockedOnGrid0((f32 *)(o + 0x38), (f32 *)(D_0023BFF4 + 0x38), 0x20FFFF, 0, &hit) != 0;
 }
+#endif

@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > scissortail > actions_f1.c */
+/* FILE 1 ONLY | game > enemies > scissortail > actions.c */
 /* Route patrol, turn-away, probe-point approach, and ceiling drop-in actions for the File 1 scissortail (type 36). */
 
 #include "scissortail.h"

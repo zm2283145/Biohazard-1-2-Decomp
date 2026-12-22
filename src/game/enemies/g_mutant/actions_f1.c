@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > g mutant > actions_f1.c */
+/* FILE 1 ONLY | game > enemies > g mutant > actions.c */
 /* G-Mutant (type 29): initialization, route chase, damage handling, death, and cue processing in File 1. */
 
 #include "g_mutant_actions.h"

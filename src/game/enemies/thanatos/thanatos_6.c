@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > thanatos > thanatos_6_f1.c */
+/* BOTH GAMES | game > enemies > thanatos > thanatos_6.c */
 /* Thanatos Tyrant (type 43). Its actions are listed at the top of thanatos_5.c. */
 
 #include "common.h"
@@ -40,6 +40,7 @@ typedef struct {
     Vec3 goal;              /* 0xC44 */
 } GoalView;
 
+#ifdef VERSION_F1
 /* Action 1, step 1: turns round with motion 7, then waits for a target (action 5).
    File 1 only. */
 void Thanatos_TurnAndWaitStep(Thing *t) {
@@ -160,6 +161,7 @@ void Thanatos_RouteAheadStep(Thing *t) {
         func_006C4410(t);
     }
 }
+#endif
 
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
 s8 Nav_NextPoint(f32 *out, f32 *to, f32 *from);
@@ -183,6 +185,7 @@ typedef struct {
     s16 homeYaw;            /* 0xD4C */
 } HomeView;
 
+#ifdef VERSION_F1
 /* Action 1, step 4: heads back to the place it has saved (0xD14), straight when nothing is in the way and by the
    route map's nodes otherwise, over twice its usual time. On the way it takes any other player it would notice within
    170 as its target (action 6, step 1, sub-step 5). Within 30 of the saved place it settles there (func_006C0840); at
@@ -314,6 +317,7 @@ void Thanatos_ReturnHomeStep(Thing *t) {
         func_006C4410(t);
     }
 }
+#endif
 
 extern u8 D_0023B2D0[8];
 u32 func_006C21E0(Thing *t);
@@ -322,6 +326,7 @@ s8 resolve_actor_route_goal(Thing *t, s32 slot, f32 *out, f32 *a, f32 *b);
 void Thanatos_PickAttack(Thing *t);
 s32 func_006C4EE0(Thing *t);
 
+#ifdef VERSION_F1
 /* Action 6, step 0: walks after its target. It starts running (step 1, with a random sub-step from D_0023B2D0) as
    soon as func_006C21E0 gives a speed; it stops (func_006C4410) once its interest in the target drops under 0xFA,
    attacks a target within 170 and goes home (action 1, step 4) when func_006C4EE0 says so. It heads straight for the
@@ -430,6 +435,7 @@ void Thanatos_ChaseWalkStep(Thing *t) {
             t->turnSpeed, 0x6AA4, t->unkC84);
     }
 }
+#endif
 
 /* Its jump: the fall speed (0xD58) and what the speed gains a frame (0xCC), and its height above the floor (0x4EC). */
 typedef struct {
@@ -437,7 +443,7 @@ typedef struct {
     f32 accel[3];           /* 0xCC */
     u8 padD8[0x4EC - 0xD8];
     f32 lift;               /* 0x4EC */
-    u8 pad4F0[VER(0xD58, 0xD58) - VER(0x4F0, 0x4F0)];
+    u8 pad4F0[VER(0xD58, 0xD74) - VER(0x4F0, 0x4F0)];
     f32 vel[3];             /* 0xD58 */
 } JumpView;
 
@@ -445,6 +451,7 @@ s32 filter_kind_by_distance(Thing *t, s32 kind);
 void request_spatial_actor_sound_bank12(Thing *t, s32 sound, s32 a);
 extern f32 D_00239D54;
 
+#ifdef VERSION_F1
 /* Action 6, step 1: runs after its target. It switches to any other player in reach (sub-step 5), goes home
    (action 1, step 4) when func_006C4EE0 says so, and stops to swipe (sub-step 2, then action 1) or leaps (sub-step 5)
    as filter_kind_by_distance allows its planned attack. Sub-step 5 leaps on frame 14, 30 or 44 of the run with
@@ -613,14 +620,14 @@ void func_006C0840(Thing *t) {
     t->act[3] = 0;
     switch (t->scenario) {
     case 0x50:
-        if (D_0023B2EE[FIELD(t, u8, VER(0xD6C, 0xD6C))] == 1) {
+        if (D_0023B2EE[FIELD(t, u8, VER(0xD6C, 0xD88))] == 1) {
             t->act[1] = 0;
         } else {
             t->act[1] = 1;
         }
         break;
     case 0x56:
-        if (D_0023B310[FIELD(t, u8, VER(0xD6C, 0xD6C))] == 1) {
+        if (D_0023B310[FIELD(t, u8, VER(0xD6C, 0xD88))] == 1) {
             t->act[1] = 0;
         } else {
             t->act[1] = 1;
@@ -666,6 +673,7 @@ void Thanatos_Wait(Thing *t) {
     D_00707AF8[t->act[1]](t);
     PlayerFlag_Put(0x50, 1, 0);
 }
+#endif
 
 #ifdef NON_MATCHING   /* 5 of 89 instructions differ: the original leaves the delay slot of the second room test empty
                          and fills that of the "behind" test */
@@ -681,6 +689,7 @@ s32 Enemy_IsRunByThisMachine(Thing *t);
 s8 Thanatos_GetRoomFloorBand(u16 scenario, f32 *pos);
 s32 Enemy_FindNextRouteDoorPose(DrawObjFull *o, s8 *edge, s16 *frame, Vec3 *pos);
 
+#ifdef VERSION_F1
 /* Compares where it stands with the door it is heading for, by Thanatos_GetRoomFloorBand's number for a place in the room. 0 when
    it is not ours to run, is in room 0x56, knows a player (over 250) or has no door to go to; 1 for the same number (and
    in any room but 0x50), 2 when the door's is higher, 3 when it is lower.
@@ -728,7 +737,9 @@ s32 func_006C0BE0(Thing *t) {
     return result;
 }
 #endif
+#endif
 
+#ifdef VERSION_F1
 /* Action 7: runs the function of its current step, or picks another action when it has no target.
    File 1 only. */
 void func_006C23B0(Thing *t) {
@@ -742,15 +753,16 @@ void func_006C23B0(Thing *t) {
     D_0023B290[t->act[1]](t);
     PlayerFlag_Put(0x50, 1, 0);
 }
+#endif
 
 /* Its jump: how far it moves each frame (0xD58). */
 typedef struct {
-    u8 pad0[VER(0xD58, 0xD58)];
+    u8 pad0[VER(0xD58, 0xD74)];
     f32 jump[3];        /* 0xD58 */
 } ThanatosJumpView;
 #define JUMP(t) (((ThanatosJumpView *)(t))->jump)
 /* match: the moves read the jump through a raw offset from 0xD54, the step before it. */
-#define JUMP_RAW(t) ((f32 *)((u8 *)(t) + 0xD54))
+#define JUMP_RAW(t) ((f32 *)((u8 *)(t) + VER(0xD54, 0xD70)))
 
 extern s16 D_00707EE8[];
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
@@ -758,13 +770,14 @@ void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
 void *Effect_SpawnWithCounter(s32 id, void *m, f32 *ofs, s32 counter);
 
 /* The kind of jump byte at 0xD6C (0x16 jumps lower). */
-#define JUMPKIND(t) (*((u8 *)(t) + 0xD6C))
+#define JUMPKIND(t) (*((u8 *)(t) + VER(0xD6C, 0xD88)))
 
 /* The higher jump step (act[2] 0xFF, 0 to 5), as Thanatos_JumpInRoomStep: starts motion 0xE and in room 0x50 or
    0x56 leaps forward (15 or 7 units a frame, 55 up, or 45 when byte 0xD6C is 0x16, slowed by 3 a frame), then drops
    to its floor without playing on, plays motion 0xF and puts effect 0x81 on its matrix. Nothing in the game points
    at it.
-   File 1 only. */
+   File 2 jumps in room 4 as in room 0x50.
+   Both games. */
 void Thanatos_HighJumpInRoomStep(Thing *t) {
     Mat44 m;
     Vec3 out;
@@ -782,6 +795,9 @@ void Thanatos_HighJumpInRoomStep(Thing *t) {
         in.x = 0.0f;
         in.y = 0.0f;
         switch (t->room) {
+#ifdef VERSION_F2
+        case 4: /* File 2's room 4 jumps as room 0x50 does */
+#endif
         case 0x50:
             in.z = 15.0f;
             func_00340310(t->rot[0], t->rot[1], t->rot[2], &m);
@@ -861,7 +877,8 @@ void Thanatos_HighJumpInRoomStep(Thing *t) {
 /* A jump step (act[2] 0xFF, 0 to 5): starts motion 0xE, and in room 0x50 or 0x56 leaps forward (15 or 8 units a
    frame, 24 or 20 up, slowed by 4 or 3 a frame) until it lands on its floor, plays motion 0xF and puts effect 0x81
    on its matrix, then hands over to func_006C4410 when the motion says so. Nothing in the game points at it.
-   File 1 only. */
+   File 2 jumps in room 4 as in room 0x50.
+   Both games. */
 void Thanatos_JumpInRoomStep(Thing *t) {
     Mat44 m;
     Vec3 out;
@@ -879,6 +896,9 @@ void Thanatos_JumpInRoomStep(Thing *t) {
         in.x = 0.0f;
         in.y = 0.0f;
         switch (t->room) {
+#ifdef VERSION_F2
+        case 4: /* File 2's room 4 jumps as room 0x50 does */
+#endif
         case 0x50:
             in.z = 15.0f;
             func_00340310(t->rot[0], t->rot[1], t->rot[2], &m);
@@ -948,6 +968,7 @@ void Thanatos_JumpInRoomStep(Thing *t) {
     }
 }
 
+#ifdef VERSION_F1
 /* Which of the four players it would notice within 500 behind it (turned half round for the test), or -1.
    File 1 only. */
 s8 Thanatos_FindPlayerBehind(Thing *t) {
@@ -988,3 +1009,4 @@ s32 test_actor_6f18a0_cached_target_range(Thing *t) {
     }
     return 0;
 }
+#endif

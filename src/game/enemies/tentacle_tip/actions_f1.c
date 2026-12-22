@@ -1,5 +1,5 @@
 // cc: mwcps2-3.0b52-030722 -O4,s -str readonly
-/* FILE 1 ONLY | game > enemies > tentacle tip > actions_f1.c */
+/* FILE 1 ONLY | game > enemies > tentacle tip > actions.c */
 /* Item-seeking crawl and pool surface height checks for the File 1 severed tentacle tip (type 55). */
 
 #include "tentacle_tip.h"

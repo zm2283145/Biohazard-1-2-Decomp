@@ -27,11 +27,11 @@ EnemyStep D_00718460[8] = {
 EnemyStep jtbl_006D6280[8] = {
     GammaHunter_BehindAttackStep,
     func_0057FC50,
-    func_00580000,
+    GammaHunter_StepSwallowPull,
     GammaHunter_GrabAttackStep,
-    func_00580490,
+    GammaHunter_GrabSwallowFront,
     GammaHunter_GrabAttackOtherStep,
-    func_00580840,
+    GammaHunter_GrabSwallowJump,
     GammaHunter_SwipeStep,
 };
 

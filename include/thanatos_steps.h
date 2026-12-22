@@ -60,7 +60,7 @@ void func_006CFE00(Thing *t);
 void func_006D01E0(Thing *t);
 
 /* Attacks. */
-void func_006D0E80(Thing *t);
+void Thanatos_StrikeStep(Thing *t);
 #endif
 
 /* Waiting and entering the room. */

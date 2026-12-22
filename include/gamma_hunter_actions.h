@@ -62,8 +62,8 @@ void GammaHunter_WalkRoute(Thing *t);
 void GammaHunter_ChaseTarget(Thing *t);
 void GammaHunter_FinishFall(Thing *t);
 typedef struct {
-    u8 pad0[0xD04];
-    f32 pullVel[3];     /* 0xD04 */
+    u8 pad0[VER(0xD04, 0xD1C)];
+    f32 pullVel[3];     /* 0xD04 (File 2: 0xD1C) */
 } GammaPullView;
 
 extern u8 D_0023A830[8];

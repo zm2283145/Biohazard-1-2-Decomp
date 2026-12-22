@@ -1,8 +1,9 @@
-/* FILE 1 ONLY | game > enemies > gamma hunter > actions_f1.c */
+/* BOTH GAMES | game > enemies > gamma hunter > actions.c */
 /* Route-walk and water-edge transition helpers for the File 1 gamma hunter (type 23). */
 
 #include "gamma_hunter_actions.h"
 
+#ifdef VERSION_F1
 /* When the gamma hunter touches a wall while following a route, probes the floor ahead and at its route goal and
    switches to step 6 (or step 7 at node 0xC in scenario 0x29, room 0xA) to cross into or out of water.
    File 1 only. */
@@ -37,6 +38,7 @@ void GammaHunter_CheckWaterEdge(Thing *t) {
         }
     }
 }
+#endif
 
 /* match: inline return keeps py/pz temporaries ordered identically to the retail register allocation.
    File 1 only. */
@@ -44,6 +46,7 @@ static inline f32 Gamma_F32Val(f32 v) {
     return v;
 }
 
+#ifdef VERSION_F1
 /* Scales and rotates rootMove into vel for the active action/step and advances pos.
    File 1 only. */
 // src: BEHAVIOUR (root-motion step)
@@ -121,7 +124,8 @@ void GammaHunter_UpdateWaterFloor(Thing *t) {
 }
 
 /* Runs the 5-step standing grab-and-swallow sequence in motions 0x14..0x17.
-   File 1 only. */
+   File 2 also sets status bit 0x2000.
+   Both games. */
 // src: BEHAVIOUR (action 2, step 4 standing swallow)
 void GammaHunter_GrabSwallowFront(Thing *t) {
     Thing *target = t->target;
@@ -131,6 +135,9 @@ void GammaHunter_GrabSwallowFront(Thing *t) {
         return;
     }
     t->moveFlags |= 0xC;
+#ifdef VERSION_F2
+    t->unkC94 |= 0x2000; /* File 2 also sets status bit 0x2000 */
+#endif
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -175,7 +182,8 @@ void GammaHunter_GrabSwallowFront(Thing *t) {
 }
 
 /* Runs the 5-step leaping grab-and-swallow sequence in motions 0x19..0x1C.
-   File 1 only. */
+   File 2 also sets status bit 0x2000.
+   Both games. */
 // src: BEHAVIOUR (action 2, step 6 leaping swallow)
 void GammaHunter_GrabSwallowJump(Thing *t) {
     Thing *target = t->target;
@@ -186,6 +194,9 @@ void GammaHunter_GrabSwallowJump(Thing *t) {
     }
     t->moveFlags |= 0xC;
     t->noFloor = 1;
+#ifdef VERSION_F2
+    t->unkC94 |= 0x2000; /* File 2 also sets status bit 0x2000 */
+#endif
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -228,10 +239,12 @@ void GammaHunter_GrabSwallowJump(Thing *t) {
         t->timer0 = 180 / gFrameStep;
     }
 }
+#endif
 
 /* Action 2, step 2. Traces wall clearance behind its target, pulls into alignment over 5 ticks in motion 0x11, then
    retreats into the water in motion 0x12 before resuming action 1 or 3 by health.
-   File 1 only. */
+   File 2 also sets status bit 0x2000.
+   Both games. */
 void GammaHunter_StepSwallowPull(Thing *t) {
     GammaPullView *gh = (GammaPullView *)t;
     Thing *target = t->target;
@@ -250,6 +263,9 @@ void GammaHunter_StepSwallowPull(Thing *t) {
     }
     t->moveFlags |= 0xC;
     t->noFloor = 1;
+#ifdef VERSION_F2
+    t->unkC94 |= 0x2000; /* File 2 also sets status bit 0x2000 */
+#endif
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -304,6 +320,7 @@ void GammaHunter_StepSwallowPull(Thing *t) {
     }
 }
 
+#ifdef VERSION_F1
 /* Applies incoming hit damage, hit-quadrant flag, sound, target rebind, and recoil or knockback slot state to the
    gamma hunter.
    File 1 only. */
@@ -390,3 +407,4 @@ s32 GammaHunter_TakeHit(Thing *t) {
     t->act[3] = 0;
     return 1;
 }
+#endif

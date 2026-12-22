@@ -1,5 +1,5 @@
 // cc: mwcps2-3.0b52-030722 -O4,s -str readonly
-/* FILE 1 ONLY | game > enemies > zombie > actions_f1.c */
+/* FILE 1 ONLY | game > enemies > zombie > actions.c */
 /* Detour approach, enemy-set offset hold, stand-up, and slope idle actions for the File 1 zombie (types 0 and 1). */
 
 #include "zombie_f1.h"
