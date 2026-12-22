@@ -759,7 +759,8 @@ void func_0055C7C0(u16, u16 *);
 /* Answer to the time left request: unless the front end has changed screen, fetches the time left for the floor on
    success or clears it on failure.
    Both games. */
-void func_005B3DB0(NetResult res) {
+void func_005B3DB0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         s32 id = gLobbyFloor[0];
 

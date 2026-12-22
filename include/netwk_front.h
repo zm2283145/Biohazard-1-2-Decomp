@@ -238,11 +238,25 @@ typedef struct {
 /* A view of a per-room byte of the room list at its address (one every 0x15C). */
 typedef struct { u8 unk0; u8 unk1[0x15C - 1]; } NetRowFlag;
 
-/* A lobby request's result as its callback takes it, by value (Monster Hunter's CNET_RES). */
+/* A lobby request's result as its callback takes it, by value (Monster Hunter's CNET_RES). US File 1's is 0xC
+   bytes and its callbacks take it by address and copy it (SLUS_207.65 0x5F0600): write a callback as
+   f(NET_RES(res)) { NET_RES_TAKE(res) ... }, and its type in a prototype as NET_RES_T. */
 typedef struct NetResult {
     s8 val;
     u8 unk1[5];
     u16 unk6;           /* 0x6: some callbacks use it as scratch for a room number */
+#ifdef VERSION_F1_US
+    s32 us8;
+#endif
 } NetResult;
+#ifdef VERSION_F1_US
+#define NET_RES_T NetResult *
+#define NET_RES(res) NetResult *res##_at
+#define NET_RES_TAKE(res) NetResult res = *res##_at;
+#else
+#define NET_RES_T NetResult
+#define NET_RES(res) NetResult res
+#define NET_RES_TAKE(res)
+#endif
 
 #endif

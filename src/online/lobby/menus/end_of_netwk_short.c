@@ -30,15 +30,15 @@ void start_request_timeout(void);
 void wait_request_or_leave(void);
 void build_play_statistics();
 void cnLBS_Send_UserMiniData();
-void on_user_mini_data_answer(NetResult);
+void on_user_mini_data_answer(NET_RES_T);
 s32 cnLbc_CheckInFloorOrder(s32);
 void cnLBS_RoomEntry();
-void on_room_entry_answer(NetResult);
+void on_room_entry_answer(NET_RES_T);
 void Room_RequestLists(void);
-void func_0055B020(void (*)(NetResult));
-void func_005D2F90(NetResult);
+void func_0055B020(void (*)(NET_RES_T));
+void func_005D2F90(NET_RES_T);
 s32 cnLBS_Read_RoomAllocation();
-void func_005D2D10(NetResult);
+void func_005D2D10(NET_RES_T);
 
 /* Step 2 of the quick entry (screen 13): sends our short record, enters the chosen room (up to 0x708 frames for the
    answer in unk979), asks for func_0055B020's answer and reads the plaza list again.
@@ -193,7 +193,7 @@ void configure_stream_channel_level_ramp(s32, s32, s32);
 void start_request_timeout(void);
 s32 wait_request_or_leave(void);
 int Lobby_AskMatchEntry(int enter, int cb);
-void on_match_entry_answer(NetResult);
+void on_match_entry_answer(NET_RES_T);
 void func_00549200(s32);
 void create_overlay_draw_item_26(s32);
 void start_ADXT_archive_member(s32, s32, s32);
@@ -340,7 +340,8 @@ void init_auto_room_exit(s8 *w, s32 reopen) {
 }
 
 /* File 1 only. */
-void func_005D2AF0(NetResult res) {
+void func_005D2AF0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 5) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -369,7 +370,8 @@ void cnLBS_Get_ServerMessage(void *);
 /* As consume_room_browse_results, for the plaza list shown with a wait: done or failed, it goes on to the next screen step
    (gNetFrontStep2) with D_0062EBA0 at 0x708.
    Both games. */
-void func_005D2B60(NetResult res) {
+void func_005D2B60(NET_RES(res)) {
+    NET_RES_TAKE(res)
     s8 sub = res.unk1[0];
 
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(8, 9)) {
@@ -429,7 +431,8 @@ void cnLBS_Get_ServerMessage(void *);
 
 /* As func_005D2B60, reading less of each plaza's entry, and clearing gNetFrontStep4 too.
    Both games. */
-void func_005D2D10(NetResult res) {
+void func_005D2D10(NET_RES(res)) {
+    NET_RES_TAKE(res)
     s8 sub = res.unk1[0];
 
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(8, 9)) {
@@ -482,7 +485,8 @@ void func_005D2D10(NetResult res) {
 }
 
 /* Both games. */
-void on_user_mini_data_answer(NetResult res) {
+void on_user_mini_data_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0xC, 0xD)) {
         if (res.val == 0 || res.val == -1) {
             gNetFrontAwaitedRequest[0] = 0;
@@ -496,7 +500,8 @@ extern u8 gNetFrontServerMessage[];
 void cnLBS_Get_ServerMessage(void *);
 
 /* Both games. */
-void on_room_entry_answer(NetResult res) {
+void on_room_entry_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x10, 0x11)) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -513,7 +518,8 @@ extern s8 D_0062EBA9[];
 void enter_screen_mode(s32);
 
 /* Both games. */
-void func_005D2F90(NetResult res) {
+void func_005D2F90(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x13, 0x14)) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -531,7 +537,8 @@ extern u8 D_0062EB7E[];
 extern s32 D_0062EBA0[];
 
 /* Both games. */
-void func_005D3010(NetResult res) {
+void func_005D3010(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(9, 10)) {
         if (res.val == 0) {
             gNetFrontAwaitedRequest[0] = 0;
@@ -549,7 +556,8 @@ void func_005D3010(NetResult res) {
 }
 
 /* Both games. */
-void func_005D30D0(NetResult res) {
+void func_005D30D0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0xA, 0xB)) {
         if (res.val == 0) {
             gNetFrontAwaitedRequest[0] = 0;
@@ -594,7 +602,8 @@ typedef struct { u8 unk0[0x2C24]; u8 unk2C24[8]; u8 unk2C2C[0x14]; u8 unk2C40[0x
 void cnLBS_Get_RoomMemberList(u16, u8 *, u8 *, u8 *);
 
 /* Both games. */
-void func_005D3210(NetResult res) {
+void func_005D3210(NET_RES(res)) {
+    NET_RES_TAKE(res)
     s32 i;
 
     if (gNetFront[0] != 6) {
@@ -611,7 +620,8 @@ void func_005D3210(NetResult res) {
 }
 
 /* Both games. */
-void func_005D32A0(NetResult res) {
+void func_005D32A0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         s32 n = gLobbyFloor[0];
 
@@ -624,7 +634,8 @@ void func_005D32A0(NetResult res) {
 }
 
 /* Both games. */
-void func_005D3380(NetResult res) {
+void func_005D3380(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (res.val == 0) {
         cnetGet_Room_LastRecvNumber((u16 *)((u8 *)&res + 6));
         cnLBS_Get_MatchEntryJoinUser(res.unk6, D_0062E682, D_0062E684);
@@ -635,7 +646,8 @@ void func_005D3380(NetResult res) {
 }
 
 /* Both games. */
-void on_match_entry_answer(NetResult res) {
+void on_match_entry_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x16, 0x17)) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -648,7 +660,8 @@ void on_match_entry_answer(NetResult res) {
 }
 
 /* Both games. */
-void func_005D3450(NetResult res) {
+void func_005D3450(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x18, 0x19)) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -1315,7 +1328,8 @@ void Lobby_ReadLobbyJoinedUsers(u16, u8 *);
 void func_0055A310(u16, u8 *);
 /* The lobby list's reply: asks for each lobby's status, name and explanation, or shows the server's message.
    File 1 only. */
-void func_005D29E0(NetResult res) {
+void func_005D29E0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     s32 i;
     u8 *lobby;
 

@@ -161,7 +161,8 @@ void cnLBS_Get_LobbyStatus(u16, u8 *);
 /* The plaza list's answer (cnLBS_Read_RoomAllocation): while it runs (val 2), moves the progress gauge; done
    (val 0), reads every plaza's entry into PlazaInfo; else keeps the server's message.
    Both games. */
-void consume_room_browse_results(NetResult res) {
+void consume_room_browse_results(NET_RES(res)) {
+    NET_RES_TAKE(res)
     s8 sub = res.unk1[0];
 
     if (gNetFront[0] != 6 && (u8)(u8)gNetFrontAwaitedRequest[0] == BY_GAME(8, 9)) {

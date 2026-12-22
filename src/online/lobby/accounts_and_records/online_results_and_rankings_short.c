@@ -287,7 +287,8 @@ void func_005ABC90(NetWidget *o) {
 
 /* The answer to entering a lobby: opens the room list, or goes back to the first step.
    Both games. */
-void handle_lobby_enter_answer(NetResult res) {
+void handle_lobby_enter_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 5) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -513,7 +514,7 @@ void start_request_timeout();
 s32 wait_request_or_leave(void);
 s32 cnLbc_CheckInFloorOrder(s32);
 s32 cnLBS_RoomCreate();
-void handle_room_create_answer(NetResult);
+void handle_room_create_answer(NET_RES_T);
 
 /* The first step of making a room: asks the server for the one picked and waits.
    Both games. */
@@ -535,7 +536,8 @@ void select_room_as_host(NetFrontWork *w) {
 
 /* The answer to making a room: goes on as its host, or shows the server's message.
    Both games. */
-void handle_room_create_answer(NetResult res) {
+void handle_room_create_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(9, 10)) {
         if (res.val == 0) {
             gNetFrontAwaitedRequest[0] = 0;
@@ -552,7 +554,8 @@ void handle_room_create_answer(NetResult res) {
 
 /* The answer to request 0xA of unk42B (File 2: 0xB): goes on to the next step, or shows message 0x48.
    Both games. */
-void func_005AF970(NetResult res) {
+void func_005AF970(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0xA, 0xB)) {
         if (res.val == 0) {
             gNetFrontAwaitedRequest[0] = 0;
@@ -584,7 +587,8 @@ void func_005AFA40(void) {
 
 /* The answer to sending our short record: goes on to the next step, whether it arrived or not.
    Both games. */
-void handle_short_record_send_answer(NetResult res) {
+void handle_short_record_send_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0xC, 0xD)) {
         if (res.val == 0 || res.val == -1) {
             gNetFrontAwaitedRequest[0] = 0;
@@ -595,7 +599,8 @@ void handle_short_record_send_answer(NetResult res) {
 
 /* The answer to asking for the room's rules: goes on to the next step, or shows message 0x48.
    Both games. */
-void handle_room_rules_answer(NetResult res) {
+void handle_room_rules_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0xE, 0xF)) {
         if (res.val == 0) {
             gNetFrontAwaitedRequest[0] = 0;
@@ -624,7 +629,8 @@ void func_005AB530(void);
 
 /* The answer to leaving the lobby: goes back to the lobby list, or to the first step when it failed.
    Both games. */
-void handle_leave_lobby_answer(NetResult r) {
+void handle_leave_lobby_answer(NET_RES(r)) {
+    NET_RES_TAKE(r)
     if (gNetFront[0] != 6 && (u8)gNetFrontAwaitedRequest[0] == BY_GAME(0x11, 0x12)) {
         gNetFrontAwaitedRequest[0] = 0;
         if (r.val == 0) {
@@ -640,7 +646,8 @@ void handle_leave_lobby_answer(NetResult r) {
 
 /* The answer to leaving the room: opens the room list again, or goes to screen mode 4 when it failed.
    Both games. */
-void func_005AFC50(NetResult res) {
+void func_005AFC50(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x12, 0x13)) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -660,7 +667,8 @@ extern s8 D_0062EBA9[];
 /* The answer to leaving the room (request 0x13): goes back to the room list's first step, or to screen mode 4 when
    it failed.
    File 1 only. */
-void func_005AFCC0(NetResult res) {
+void func_005AFCC0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 0x13) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -676,7 +684,8 @@ void func_005AFCC0(NetResult res) {
 
 /* The answer to entering a room: goes on to the next step, or shows the server's message.
    Both games. */
-void handle_room_enter_answer(NetResult res) {
+void handle_room_enter_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x10, 0x11)) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -773,7 +782,8 @@ void func_005B3B30(s8 *w) {
 
 /* The answer to asking for a room's members: reads the four slots' ids, names and records.
    Both games. */
-void handle_room_member_slots_answer(NetResult res) {
+void handle_room_member_slots_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     s32 i;
 
     if (gNetFront[0] != 6) {
@@ -796,7 +806,8 @@ void cnLBS_Get_RoomProperty(u16, u8 *);
 /* The answer to asking for the property of the room picked: keeps it, and its first byte in gLobbyDialogGrow; 0 when
    it failed.
    Both games. */
-void handle_room_property_answer(NetResult r) {
+void handle_room_property_answer(NET_RES(r)) {
+    NET_RES_TAKE(r)
     if (gNetFront[0] != 6) {
         u32 n = gLobbyFloor[0];
 
@@ -811,7 +822,8 @@ void handle_room_property_answer(NetResult r) {
 
 /* The answer to asking for the number of users in the room picked: keeps it, 0 when it failed.
    Both games. */
-void handle_room_user_count_answer(NetResult res) {
+void handle_room_user_count_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         s32 n = gLobbyFloor[0];
 
@@ -825,7 +837,8 @@ void handle_room_user_count_answer(NetResult res) {
 
 /* The answer to asking who has entered a room's match: keeps the two counts, 0 when it failed.
    Both games. */
-void handle_match_entry_answer(NetResult res) {
+void handle_match_entry_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (res.val == 0) {
         cnetGet_Room_LastRecvNumber((u16 *)((u8 *)&res + 6));
         cnLBS_Get_MatchEntryJoinUser(res.unk6, D_0062E682, D_0062E684);
@@ -841,7 +854,8 @@ void Lobby_ReadRoomName(u16, u8 *);
 
 /* The answer to asking for our room's name: keeps it, empty when it failed.
    Both games. */
-void handle_room_name_answer(NetResult res) {
+void handle_room_name_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         s32 i = cnLbc_CheckInFloorOrder(2) - 1;
 
@@ -859,7 +873,8 @@ void cnLBS_Get_RoomJoinInfo(u16, u16 *, u16 *, u16 *, u16 *, u16 *);
 
 /* The answer to asking for our room's join information: keeps its five counts, 0 when it failed.
    Both games. */
-void handle_room_join_info_answer(NetResult res) {
+void handle_room_join_info_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         s32 i = cnLbc_CheckInFloorOrder(2) - 1;
 
@@ -878,7 +893,8 @@ void handle_room_join_info_answer(NetResult res) {
 
 /* The answer to asking for the room's rules: goes on to the next step, whether it came or not.
    Both games. */
-void func_005B3FE0(NetResult res) {
+void func_005B3FE0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x15, 0x16)) {
         if (res.val == 0) {
             gNetFrontAwaitedRequest[0] = 0;
@@ -892,7 +908,8 @@ void func_005B3FE0(NetResult res) {
 
 /* The answer to setting the room's property to 1: goes on to the next step, or to step 2 of unkF 7 when it failed.
    Both games. */
-void func_005B4060(NetResult res) {
+void func_005B4060(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x16, 0x17)) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -908,7 +925,8 @@ extern s8 gNetFront[], gNetFrontStep2[], gNetFrontStep3[];
 
 /* The answer to setting the room's property to 0: goes on to the next step, or to unkF 6 when it failed.
    Both games. */
-void func_005B40E0(NetResult res) {
+void func_005B40E0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x17, 0x18)) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -922,7 +940,8 @@ void func_005B40E0(NetResult res) {
 
 /* The answer to leaving the room: opens the room list again, or goes back to the first step when it failed.
    Both games. */
-void func_005B4150(NetResult res) {
+void func_005B4150(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x18, 0x19)) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -943,7 +962,8 @@ void func_005B4150(NetResult res) {
 
 /* The answer to asking for the timing value: goes on to the next screen, or shows the server's message.
    Both games. */
-void handle_timing_value_answer(NetResult res) {
+void handle_timing_value_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x20, 0x21)) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -1052,7 +1072,8 @@ void func_0055EDC0(u16, u8 *, u8 *, u8 *);
 char *strcpy(char *, const char *);
 /* The answer to asking for the plazas: numbers them and takes their status and name, or the server's message.
    File 1 only. */
-void handle_plaza_list_answer(NetResult res) {
+void handle_plaza_list_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     s32 i;
     u8 *plaza;
 
@@ -1081,7 +1102,8 @@ void handle_plaza_list_answer(NetResult res) {
 
 /* The reply with the four slots' players: reads them and fills their name rows.
    File 1 only. */
-void handle_room_member_names_answer(NetResult res) {
+void handle_room_member_names_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     s32 i;
     u8 *row;
     u8 *slot;
@@ -1113,7 +1135,8 @@ void func_0055A310(u16, u8 *);
 /* The answer to asking for the lobbies: numbers them and takes their status, name and explanation, or the server's
    message.
    File 1 only. */
-void handle_lobby_list_answer(NetResult res) {
+void handle_lobby_list_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     s32 i;
     u8 *lobby;
 
@@ -1198,7 +1221,8 @@ void func_0055C7C0(u16, u16 *);
    D_0062EB80, or
    clears it.
    Both games. */
-void handle_room_count_answer(NetResult res) {
+void handle_room_count_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         s32 id = gLobbyFloor[0];
 

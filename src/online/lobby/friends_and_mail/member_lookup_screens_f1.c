@@ -647,8 +647,8 @@ void poll_member_room_join_async_result(u8 *w, s8 *p) {
     }
 }
 
-void func_005B87F0(NetResult);
-void func_005B8890(NetResult);
+void func_005B87F0(NET_RES_T);
+void func_005B8890(NET_RES_T);
 s32 cnLBS_Read_RoomAllocation();
 void UserSearch_OpenMemberFloor(NetFrontWork *);
 void init_dir3_room_frontend(void);
@@ -752,7 +752,8 @@ void validate_found_member_room(NetFrontWork *w, RoomEnterStep *s) {
 /* Answer to the room details request: on success moves to the next step; on failure goes to the message step and shows
    the server's message.
    File 1 only. */
-void func_005B87F0(NetResult res) {
+void func_005B87F0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && (u8)(u8)gNetFrontAwaitedRequest[0] == 8) {
         NetLobbySel *s = gLobbySelection;
 
@@ -775,7 +776,8 @@ void func_005B87F0(NetResult res) {
 
 /* Answer to the enter request: on success takes the level and area it gives, on failure goes to error screen mode 4.
    File 1 only. */
-void func_005B8890(NetResult res) {
+void func_005B8890(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && (u8)gNetFrontAwaitedRequest[0] == 0x13) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -798,8 +800,8 @@ s32 UserSearch_IsIdLengthValid(u8 *o) {
     return 0;
 }
 
-void func_005B89C0(NetResult);
-void func_0055F540(char *, char *, void (*)(NetResult));
+void func_005B89C0(NET_RES_T);
+void func_0055F540(char *, char *, void (*)(NET_RES_T));
 
 /* Sends the typed message to the typed member ID (request 0x1C) and waits for the answer.
    File 1 only. */
@@ -814,7 +816,8 @@ void UserSearch_SendMessage(NetFrontWork *w) {
 
 /* Answer to the send message request: records success or failure and, on failure, the server's message.
    File 1 only. */
-void func_005B89C0(NetResult res) {
+void func_005B89C0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && (u8)gNetFrontAwaitedRequest[0] == 0x1C) {
         gNetFrontAwaitedRequest[0] = 0;
         gNetFrontStep[0] = 1;
@@ -828,7 +831,7 @@ void func_005B89C0(NetResult res) {
     }
 }
 
-void func_005B8AA0(NetResult);
+void func_005B8AA0(NET_RES_T);
 int LobbyReq_SearchUser(char *id, void (*done)());
 
 /* Asks the server where the member with the typed ID is (LobbyReq_SearchUser, request 0x1D) and waits for the
@@ -849,7 +852,8 @@ void cnLBS_Get_SerchUserPlaceMessage(u8 *);
 /* Answer to the member search: on success records the member's level, area, floor and message, on failure the server's
    message.
    File 1 only. */
-void func_005B8AA0(NetResult res) {
+void func_005B8AA0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && (u8)gNetFrontAwaitedRequest[0] == 0x1D) {
         gNetFrontAwaitedRequest[0] = 0;
         gNetFrontStep[0] = 1;
@@ -865,8 +869,8 @@ void func_005B8AA0(NetResult res) {
     }
 }
 
-void func_005B8BC0(NetResult);
-void LobbyReq_EnterLevels(u16, u16, u16, void (*)(NetResult));
+void func_005B8BC0(NET_RES_T);
+void LobbyReq_EnterLevels(u16, u16, u16, void (*)(NET_RES_T));
 
 /* Asks the server to enter the level, area and floor of the member found (LobbyReq_EnterLevels, request 0x1E).
    File 1 only. */
@@ -885,7 +889,8 @@ void UserSearch_RequestEnter(s32 obj, u8 *o) {
 /* Answer to the enter request: on success takes the level, area and floor it gives; on failure keeps the server's
    message.
    File 1 only. */
-void func_005B8BC0(NetResult res) {
+void func_005B8BC0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && (u8)gNetFrontAwaitedRequest[0] == 0x1E) {
         gNetFrontAwaitedRequest[0] = 0;
         gNetFrontStep[0] = 1;
@@ -981,7 +986,8 @@ s32 MatchEntry_Enter(s8 *w) {
 
 /* The answer to request 0x16: counts it, noting whether it worked.
    File 1 only. */
-void func_005B9610(NetResult res) {
+void func_005B9610(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && (u8)gNetFrontAwaitedRequest[0] == 0x16) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -996,7 +1002,8 @@ void func_005B9610(NetResult res) {
 
 /* The answer to request 0x17, counted the same way.
    File 1 only. */
-void func_005B9680(NetResult res) {
+void func_005B9680(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && (u8)gNetFrontAwaitedRequest[0] == 0x17) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {

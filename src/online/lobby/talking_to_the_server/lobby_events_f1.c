@@ -203,7 +203,8 @@ void draw_id_and_handle_windows(LobbyLayoutWork *w) {
    and puts the new one first. D_008B5440 holds up to 30 senders whose messages are not kept; the player adds a
    message's sender to it after a yes/no question (add_name_to_first_free_slot), so it works as a block list.
    File 1 only. */
-void func_0054DA20(NetResult res) {
+void func_0054DA20(NET_RES(res)) {
+    NET_RES_TAKE(res)
     F1Recv m;
     s32 j;
     s32 i;
@@ -240,7 +241,8 @@ typedef struct {
 /* A member leaving the room (screen 0xE): removes it from the room's member list and from the 0x820-byte records at
    0xD8588 of the data D_003065F4 points to, closing the gap.
    File 1 only. */
-void func_0054E9D0(NetResult res) {
+void func_0054E9D0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     char id[0x110];
     s32 i;
     s32 j;

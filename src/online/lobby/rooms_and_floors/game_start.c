@@ -55,7 +55,7 @@ extern u8 D_008B9110[];
 s8 classify_member_field(void *, s32, s8, s8);
 void start_request_timeout(void);
 s32 wait_request_or_leave(void);
-void on_match_info_answer(NetResult);
+void on_match_info_answer(NET_RES_T);
 void clear_overlay_callback_pool(void);
 void fade_screen_out(s32, s32);
 void func_0034AAE0(void);
@@ -89,8 +89,8 @@ void enable_special_black_overlay_pass(void);
 void create_modal_for_tagged_text();
 s32 input_pressed(s32);
 void reset_to_frontend_mode_11();
-void LobbyReq_EnterLevels(u16, u16, u16, void (*)(NetResult));
-void on_enter_levels_answer(NetResult);
+void LobbyReq_EnterLevels(u16, u16, u16, void (*)(NET_RES_T));
+void on_enter_levels_answer(NET_RES_T);
 void stop_three_stream_channels(void);
 void start_music_if_idle(s32);
 void enter_screen_mode(s32);
@@ -757,7 +757,8 @@ void draw_big_text(char *s, s32 x, s32 y, s32 centred, s32 width) {
 
 /* The answer to the match information request: goes on when it worked, else reads the server's message.
    Both games. */
-void on_match_info_answer(NetResult res) {
+void on_match_info_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x19, 0x1A)) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -781,7 +782,8 @@ void on_logout_answer(void) {
 /* The callback of entering the lobby's levels: when its answer is still awaited, goes to step 4 with unk967 set to 1
    on success, else 2.
    Both games. */
-void on_enter_levels_answer(NetResult res) {
+void on_enter_levels_answer(NET_RES(res)) {
+    NET_RES_TAKE(res)
     NetFrontWork *w = (NetFrontWork *)gNetFront;
 
     if (gNetFront[0] != 6 && w->awaitedRequest == BY_GAME(0x1B, 0x1C)) {

@@ -189,7 +189,8 @@ int memcpy();           /* declared this way: the original loads the source befo
 
 /* The download list's reply: keeps its rows and the file they describe.
    File 1 only. */
-void func_0054E7A0(NetResult res) {
+void func_0054E7A0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     u8 count;
     ObDlRow *rows;
     s32 i;

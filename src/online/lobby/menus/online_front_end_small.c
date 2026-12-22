@@ -570,7 +570,8 @@ void func_00540820(NetFrontWork *w) {
 }
 
 /* File 1 only. */
-void func_005409C0(NetResult res) {
+void func_005409C0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     s32 i;
 
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 3 && res.val != 2) {
@@ -596,7 +597,8 @@ void func_005409C0(NetResult res) {
 }
 
 /* File 1 only. */
-void func_00540AD0(NetResult res) {
+void func_00540AD0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 1) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -4953,7 +4955,8 @@ void create_overlay_layout_lists(s8 id) {
 }
 
 /* Both games. */
-void func_0054D8D0(NetResult res) {
+void func_0054D8D0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0xC, 0xD)) {
         if (res.val == 0 || res.val == -1) {
             gNetFrontAwaitedRequest[0] = 0;
@@ -5248,7 +5251,8 @@ void cnLBS_Get_RoomLeaveUser(NetLeaver *);
 
 /* A lobby callback: someone else left the room. It does not read the result.
    Both games. */
-void func_0054E8E0(NetResult r) {
+void func_0054E8E0(NET_RES(r)) {
+    NET_RES_TAKE(r)
     NetLeaver u;
     s32 i;
     u8 *e;
@@ -5277,7 +5281,8 @@ void func_0054E8E0(NetResult r) {
 }
 
 /* Both games. */
-void func_0054EBE0(NetResult res) {
+void func_0054EBE0(NET_RES(res)) {
+    NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         if (res.val == 0) {
             gNetFrontStep3[0] = 0;
