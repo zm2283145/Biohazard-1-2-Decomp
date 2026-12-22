@@ -1258,12 +1258,12 @@ void service_member_lookup_modal(u8 *o) {
     switch (w[0xE]) {
     case 0:
         w[0xE] = 1;
-        memset(w + 0x8D0, 0, 0x20);
-        dispatch_member_lookup_phases(w, w + 0x8D0);
+        memset(w + NFU(0x8D0), 0, 0x20);
+        dispatch_member_lookup_phases(w, w + NFU(0x8D0));
         break;
     case 1:
     case 2:
-        switch (dispatch_member_lookup_phases(w, w + 0x8D0)) {
+        switch (dispatch_member_lookup_phases(w, w + NFU(0x8D0))) {
         case -2:
             w[1] = 0;
             if (w[0] == 4) {
@@ -1276,9 +1276,9 @@ void service_member_lookup_modal(u8 *o) {
                 w[0xF] = 0;
                 w[0x10] = 0;
                 w[0x11] = 0;
-                w[0x8D6] = 0;
-                w[0x8D7] = w[0x448];
-                w[0x8D8] = 0;
+                w[NFU(0x8D6)] = 0;
+                w[NFU(0x8D7)] = w[0x448];
+                w[NFU(0x8D8)] = 0;
             } else {
                 if (w[NFU(0xFA6)] != 0) {
                     w[0xE] = 4;

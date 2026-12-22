@@ -364,7 +364,7 @@ address,size,name,source
 0x549440,84,initialize_scene_record_request,src/game/player/player_19.c
 0x5494a0,180,initialize_auxiliary_descriptor_route,src/game/player/player_4.c
 0x549560,180,initialize_compact_resource_record_route,src/game/player/player_4.c
-0x549620,112,,
+0x549620,100,service_scene_record_request,src/game/player/player_4.c
 0x549690,368,service_auxiliary_descriptor_delayed,src/game/player/player_4.c
 0x549800,224,,
 0x5498e0,212,dispatch_scene_record_operation,src/game/player/player_4.c
@@ -953,11 +953,11 @@ address,size,name,source
 0x57c9a0,72,RoomCamera_ClearOverrides,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x57c9f0,36,RoomCamera_RememberRecord,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x57ca20,720,MsgCam_UpdateKeys,src/game/camera/room_cameras.c
-0x57ccf0,224,,
+0x57ccf0,212,camera_halfspace_ramp,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x57cdd0,20,CutWork_Clear,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x57cdf0,216,install_camera_chunk_channels,src/game/not_sorted_yet/not_sorted_yet.c
 0x57ced0,576,MsgCam_UpdateCut,src/game/camera/room_cameras.c
-0x57d110,112,,
+0x57d110,104,func_00590AE0,src/game/not_sorted_yet/not_sorted_yet_16.c
 0x57d180,20,RoomCamera_SetOverride,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x57d1a0,144,,
 0x57d230,236,Zone_Alloc,src/game/not_sorted_yet/trigger_zones.c
@@ -1158,7 +1158,7 @@ address,size,name,source
 0x591850,372,advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x5919d0,64,Char_OrMotionTrackEvents,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x591a10,8,Char_StepAlwaysOne,src/game/not_sorted_yet/collision_and_npc_movement.c
-0x591a20,272,,
+0x591a20,268,compose_model_node_matrix,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x591b30,24,update_model_hierarchy,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x591b50,248,walk_model_node_child,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x591c50,8,func_005A5370,src/game/not_sorted_yet/not_sorted_yet_2.c
@@ -1197,7 +1197,7 @@ address,size,name,source
 0x594ee0,688,,
 0x595190,392,Eff_StepBonePeriodicD0,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x595320,324,start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
-0x595470,576,,
+0x595470,576,request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x5956b0,76,create_flag_gated_periodic_effect_task_at_source_payload_xyz_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x595700,264,Zone_RunPeriodicEffect,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x595810,464,,
@@ -1397,9 +1397,9 @@ address,size,name,source
 0x5a7370,160,,
 0x5a7410,128,,
 0x5a7490,64,,
-0x5a74d0,464,,
+0x5a74d0,452,Scenario_LoadPlayerAndRoomAssets,src/game/game_flow/game_setup/game_setup.c
 0x5a76a0,448,,
-0x5a7860,176,,
+0x5a7860,168,Room_ReloadResources,src/game/game_flow/game_setup/game_setup.c
 0x5a7910,320,,
 0x5a7a50,400,,
 0x5a7be0,152,Player_RunPendingInteraction,src/game/game_flow/game_setup/model_loading.c
@@ -1649,7 +1649,7 @@ address,size,name,source
 0x5bbbb0,64,,
 0x5bbbf0,16,,
 0x5bbc00,1520,,
-0x5bc1f0,96,,
+0x5bc1f0,88,SaveNotice_LoadPicture,src/game/game_flow/room_change/screen_pictures.c
 0x5bc250,40,SaveNotice_ReleasePicture,src/game/game_flow/room_change/results_f1.c
 0x5bc280,176,,
 0x5bc330,672,,
@@ -2622,7 +2622,7 @@ address,size,name,source
 0x6227e0,24,clear_actor_flag_200000_candidate,src/game/player/player_2.c
 0x622800,976,,
 0x622bd0,192,,
-0x622c90,912,,
+0x622c90,900,postprocess_eight_actor_slots_room_motion_state_and_authority_statistics_candidate,src/game/player/player_25_f1.c
 0x623020,32,,
 0x623040,1280,,
 0x623540,128,,
@@ -3103,7 +3103,7 @@ address,size,name,source
 0x64cab0,544,,
 0x64ccd0,752,,
 0x64cfc0,896,,
-0x64d340,1040,,
+0x64d340,1032,LowZombie_DrawCrowd,src/game/enemies/low_detail_zombie.c
 0x64d750,180,Crowd_PickRandomPointAhead,src/game/enemies/low_detail_zombie_f1.c
 0x64d810,736,,
 0x64daf0,148,Zombie_SendEventOnce,src/game/enemies/zombie/zombie.c
@@ -4186,7 +4186,7 @@ address,size,name,source
 0x69b040,448,Zone_PlaceActorAtSide,src/game/not_sorted_yet/not_sorted_yet_8.c
 0x69b200,208,,
 0x69b2d0,780,Task_SlideModelSlotKeyframes,src/game/not_sorted_yet/not_sorted_yet_38_f1.c
-0x69b5e0,672,,
+0x69b5e0,664,Task_TurnRoomModelAboutY,src/game/not_sorted_yet/not_sorted_yet_51.c
 0x69b880,560,,
 0x69bab0,560,,
 0x69bce0,640,,
@@ -4270,8 +4270,8 @@ address,size,name,source
 0x6a3c00,128,script_op_f6_activate_category_d_scene,src/game/scripts/scripts_3.c
 0x6a3c80,668,func_006CEB20,src/game/scripts/scripts_3.c
 0x6a3f20,660,func_006CEDB0,src/game/scripts/scripts_3.c
-0x6a41c0,48,,
-0x6a41f0,240,,
+0x6a41c0,44,script_op_1a0_select_single_resource,src/game/scripts/scripts_3.c
+0x6a41f0,236,script_op_1a1_set_single_actor_weight,src/game/scripts/scripts_3.c
 0x6a42e0,352,,
 0x6a4440,300,script_op_set_partner_action,src/game/scripts/scripts_f1.c
 0x6a4570,124,script_op_1a4_set_active_single_actor,src/game/scripts/scripts_3.c
@@ -4490,7 +4490,7 @@ address,size,name,source
 0x6bda80,2352,,
 0x6be3b0,80,,
 0x6be400,144,,
-0x6be490,160,,
+0x6be490,148,draw_menu_backdrop,src/menus/inventory_map_and_files/files_and_map.c
 0x6be530,36,draw_menu_backdrop_and_border,src/menus/inventory_map_and_files/files_and_map_13_f1.c
 0x6be560,368,,
 0x6be6d0,68,register_menu_draw,src/menus/inventory_map_and_files/files_and_map_4.c

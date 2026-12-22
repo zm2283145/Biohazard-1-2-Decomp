@@ -1113,8 +1113,12 @@ void Ncm_mssage_disp_req(u8 id) {
     case 0x82: case 0x83: case 0x84: case 0x85: case 0x86: case 0x87: case 0x88: case 0x89:
     case 0x8A: case 0x8B: case 0x8C: case 0x8D: case 0x8E: case 0x8F: case 0x90: case 0x91:
     case 0x92: case 0x93: case 0x94: case 0x95: case 0x96: case 0x97: case 0x98:
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)
     case 0x99:
+#endif
+#ifdef VERSION_F1_US
+    case 0x9A: case 0x9B: case 0x9C: case 0xA1: case 0xA2: case 0xA3: case 0xA4: case 0xA5: case 0xA6: case 0xA7:
+    case 0xA8: case 0xA9: case 0xAA:
 #endif
         if (D_0068C620.countB < 8) {
             D_0068C620.idB[D_0068C620.countB] = id;
@@ -1125,6 +1129,9 @@ void Ncm_mssage_disp_req(u8 id) {
     case 0x1F: case 0x29: case 0x2A: case 0x2B: case 0x2C: case 0x2D: case 0x2E: case 0x2F:
     case 0x30: case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37:
     case 0x38:
+#ifdef VERSION_F1_US
+    case 0x9D: case 0x9E: case 0x9F: case 0xA0: /* US File 1's messages run to 0xAA (SLUS_207.65 0x5F7910) */
+#endif
         if (D_0068C620.countA < 8) {
             D_0068C620.idA[D_0068C620.countA] = id;
             D_0068C620.kindA[D_0068C620.countA] = 0;

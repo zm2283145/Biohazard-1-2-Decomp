@@ -1669,11 +1669,11 @@ s32 func_00542890(u8 *w) {
             start_game_start_screen();
             return 1;
         }
-        if ((s8)w[0x961] == 1) {
+        if ((s8)w[NFU(0x961)] == 1) {
             open_member_notice_screen(w, 0);
             return 1;
         }
-        if ((s8)w[0x961] == 2) {
+        if ((s8)w[NFU(0x961)] == 2) {
             open_member_notice_screen(w, 1);
             return 1;
         }
