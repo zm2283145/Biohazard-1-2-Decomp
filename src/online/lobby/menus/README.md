@@ -113,7 +113,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `request_dir2_then_join_option` | The lobby list screen: asks for the lobbies, waits, then enters the chosen one |
 | `initialize_thirty_rooms_and_start_browse` | Opens the plaza list: clears the 30 entries, numbers them and asks the server for them |
 
-Drafts that do not match the game yet: `func_005D22C0`.
+Drafts that do not match the game yet: `func_005D22C0`, `func_005D40A0` (the character screen's input and steps, 7 words short).
 
 ### [end_of_netwk_small.c](end_of_netwk_small.c)
 

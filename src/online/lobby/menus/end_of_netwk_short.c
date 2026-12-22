@@ -971,14 +971,28 @@ typedef struct {
     u8 unk0[4];
     s32 cursor;                     /* 0x4: the character picked, 8 for none */
     s32 costumePick;                /* 0x8 */
-    u8 unkC[9];
-    s8 sel;                         /* 0x15: 2 while the pick is made */
-    u8 unk16[0xBC - 0x16];
+    u8 unkC[8];
+    s8 state;                       /* 0x14: CharSelect_Step's */
+    s8 sel;                         /* 0x15: func_005D40A0's step, 2 while the carousel turns */
+    s8 dir;                         /* 0x16: 0 turning left, 1 right */
+    u8 unk17;
+    u8 unk18[2];
+    u16 pressed;                    /* 0x1A */
+    u16 nav;                        /* 0x1C */
+    u8 unk1E[2];
+    s32 turn;                       /* 0x20: frames left of the turn */
+    u8 unk24[0xC];
+    s32 timer;                      /* 0x30 */
+    s32 result;                     /* 0x34: 1 when the pick was taken */
+    u8 unk38[0xBC - 0x38];
     UiElem elems[0x74];             /* 0xBC */
-    u8 unk215C[0x2380 - 0x215C];
+    u8 unk215C[0x22A4 - 0x215C];
+    s32 order[8];                   /* 0x22A4: each picture's slot */
+    u8 unk22C4[0x237C - 0x22C4];
+    s32 count;                      /* 0x237C: frames in the step */
     s32 costume[8][3];              /* 0x2380: which costumes each has */
     s32 costumes[8];                /* 0x23E0: how many */
-    u8 unk2400[4];
+    s32 idle;                       /* 0x2400: frames on the screen */
     s16 blink;                      /* 0x2404: the frame's texture row */
 } NetCharDraw;
 extern s16 D_005ED2E0[2][5];        /* the five labels' places: for one costume and for more */
@@ -1079,6 +1093,212 @@ void CharSelect_Draw(NetCharDraw *s) {
         draw_text_at_cursor(D_005ECD00[j]);
     }
 }
+extern u8 gSystemSave[];
+void AreaFade_Start(s32);
+void AreaFade_ResetAndClearPause(void);
+extern u8 D_002F88BC[];             /* the costume picked, D_002F88B8 the character */
+void func_348DA0(void);
+void func_824380(u8 pick);
+void Frame_RunSystemFrames(s32 n);
+void Movie_Destroy(void);
+s32 disabled_feature_query_zero(s32 flag);
+void request_bank_twelve_sound_by_event(s32 event);
+void CharSelect_SetPortraits(void *w);
+
+#ifdef NON_MATCHING /* 7 words short (393 against 400) */
+/* The original keeps the element pointer and count in a0 and a3 across init_sprite_layout, leaves some branch delays
+   empty and shares one exit. */
+/* The character screen's input and steps (sel): sets up the costumes each character has, turns the carousel on left
+   and right, steps the costume on up and down, takes the pick on the decide key (or after 9000 idle frames) and
+   leaves on cancel, then plays out and remembers the pick; every step but the last two ends by drawing the screen.
+   File 1 only. */
+void func_005D40A0(NetCharDraw *s) {
+    UiElem *e;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 n;
+    s32 mask;
+
+    s->blink--;
+    if (s->blink < 0) {
+        s->blink += 0x20;
+    }
+    s->count++;
+    s->idle++;
+    if (s->idle >= 9000) {
+        s->pressed |= 0x20;
+    }
+    switch (s->sel) {
+    case 0:
+        for (i = 0; i < 8; i++) {
+            s->costumes[i] = 0;
+            s->costume[i][0] = 1;
+            mask = gSystemSave[i + 4];
+            for (j = 0; j < 2; j++) {
+                if (mask & (1 << j)) {
+                    s->costume[i][j + 1] = 1;
+                } else {
+                    s->costume[i][j + 1] = 0;
+                }
+            }
+            for (j = 0; j < 3; j++) {
+                if (s->costume[i][j] != 0) {
+                    s->costumes[i]++;
+                }
+            }
+        }
+        e = s->elems;
+        for (i = 0; i < 0x3C; i++, e++) {
+            init_sprite_layout((u8 *)e, i);
+        }
+        s->cursor = 0;
+        s->costumePick = 0;
+        CharSelect_SetPortraits(s);
+        s->result = 0;
+        restore_char_carousel((NetSlotWork *)s);
+        s->costumePick = D_002F88BC[0];
+        s->timer = 0x14;
+        AreaFade_Start(8);
+        s->sel++;
+        s->count = 0;
+        func_348DA0();
+        break;
+    case 1:
+        if (s->timer != 0) {
+            s->timer--;
+            break;
+        }
+        k = s->cursor;
+        if (s->nav & 4) {
+            k = (k + 1) & 7;
+            s->dir = 0;
+        } else if (s->nav & 8) {
+            k = (k - 1) & 7;
+            s->dir = 1;
+        }
+        if (k != s->cursor) {
+            func_005D4060((u8 *)s);
+            request_bank_twelve_sound_by_event(5);
+            s->unk17 = 0;
+            init_char_carousel((NetSlideWork *)s);
+            s->turn = 8;
+            s->sel++;
+            s->count = 0;
+            break;
+        }
+        n = s->costumes[s->cursor];
+        if (n != 1) {
+            if (s->nav & 1) {
+                if (s->costumePick != 0) {
+                    s->costumePick--;
+                } else {
+                    s->costumePick = n - 1;
+                }
+                request_bank_twelve_sound_by_event(2);
+            }
+            if (s->nav & 2) {
+                if (s->costumePick != n - 1) {
+                    s->costumePick++;
+                } else {
+                    s->costumePick = 0;
+                }
+                request_bank_twelve_sound_by_event(2);
+            }
+        }
+        if (s->pressed & 0x10) {
+            func_005D4060((u8 *)s);
+            request_bank_twelve_sound_by_event(1);
+            s->result = 1;
+            s->sel = 4;
+            s->timer = 0x14;
+            AreaFade_Start(7);
+            configure_stream_channel_level_ramp(0, 0, 0x1C);
+        } else if (s->pressed & 0x20) {
+            func_005D4060((u8 *)s);
+            request_bank_twelve_sound_by_event(s->cursor + 8);
+            s->sel = 3;
+            AreaFade_Start(4);
+            s->timer = 8;
+            configure_stream_channel_level_ramp(0, 0, 0x1C);
+        } else if (s->sel == 1) {
+            func_005D3E30((NetGlowPic *)&s->elems[23], 0x17);
+            func_005D3E30((NetGlowPic *)&s->elems[24], 0x18);
+            s->elems[23].visible = 1;
+            s->elems[24].visible = 1;
+            for (i = 0; i < 8; i++) {
+                func_005D3E30((NetGlowPic *)&s->elems[i], i);
+                s->elems[i].visible = 1;
+            }
+        }
+        break;
+    case 2:
+        if (--s->turn == 0) {
+            if (s->dir == 0) {
+                s->cursor = (s->cursor - 1) & 7;
+                for (i = 0; i < 8; i++) {
+                    s->order[i] = (s->order[i] + 1) & 7;
+                }
+            } else {
+                s->cursor = (s->cursor + 1) & 7;
+                for (i = 0; i < 8; i++) {
+                    s->order[i] = (s->order[i] - 1) & 7;
+                }
+            }
+            if (s->cursor < 5 && s->costumePick > 1) {
+                s->costumePick = 1;
+            }
+            s->sel--;
+        } else {
+            advance_char_carousel((NetSwingWork *)s);
+        }
+        break;
+    case 3:
+        if (--s->timer == 0) {
+            s->timer = 0x14;
+            AreaFade_Start(7);
+            s->sel++;
+        }
+        break;
+    case 4:
+        if (--s->timer != 0) {
+            break;
+        }
+        if (disabled_feature_query_zero(0xE) != 0) {
+            s->timer = 1;
+        } else {
+            Movie_Destroy();
+            s->timer = 10;
+        }
+        s->sel++;
+        return;
+    case 5:
+        if (--s->timer != 0) {
+            return;
+        }
+        AreaFade_ResetAndClearPause();
+        if (s->result != 1) {
+            D_002F88B8[0] = s->cursor;
+            j = 0;
+            for (i = 0; i < 3; i++) {
+                if (s->costume[s->cursor][i] != 0) {
+                    if (j == s->costumePick) {
+                        break;
+                    }
+                    j++;
+                }
+            }
+            D_002F88BC[0] = i;
+            func_824380(D_002F88B8[0]);
+        }
+        Frame_RunSystemFrames(3);
+        release_char_selection_assets();
+        s->state++;
+        return;
+    }
+    CharSelect_Draw(s);
+}
+#endif
 /* File 1 only. */
 void func_005D4A10(s32 v) {
     u8 *w = D_003065FC[0];
@@ -1114,9 +1334,7 @@ void NetBoot_AnimatePictures(NetBootWork *);
 s32 func_0034B080(u8);
 void func_0034ABF0(s32);
 void func_0034AAE0(void);
-void AreaFade_Start(s32);
 void release_common_ui_keys_1_to_6(void);
-void AreaFade_ResetAndClearPause(void);
 /* File 1 only. */
 static inline void StartFadeOut(NetBootWork *w) {
     w->step++;

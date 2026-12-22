@@ -27,8 +27,9 @@ int cnLBS_Send_ChatBinaryTU();
 void activate_lobby_avatar_slot(s32 slot, s32 id, s32 state);
 extern s16 D_0062FCF0[];
 
-#ifdef NON_MATCHING /* 1 word long (181 against 180): the original keeps the member's record in a saved register and
-                       rereads the newcomer's id after each lookup; ours keeps the values themselves */
+#ifdef NON_MATCHING /* 1 word long (181 against 180) */
+/* The original keeps the member's record in a saved register and rereads the newcomer's id after each lookup; ours
+   keeps the values themselves. */
 /* Puts a member who joined our room into the first free place of the list. In a room of our own it first checks
    the newcomer's character against the members' (lookup_id_to_byte pairs the two forms of an id) and, when one of
    them already has it, answers 1 by chat and stops; otherwise it answers 0, adds them, sends the new roster word to
