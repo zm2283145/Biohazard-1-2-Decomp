@@ -1172,6 +1172,8 @@ Char_WalkToSpotThenSlideWithMotion = 0x0054ECE0; // type:func
 Char_WalkToSpotThenSlideWithDoorMotion = 0x005FED60; // type:func
 // src: BEHAVIOUR like Char_WalkToSpotThenSlideWithDoorMotion, for actions 0x13 and 0x47
 Char_WalkToSpotThenSlideForActions13And47 = 0x005FE8F0; // type:func
+// src: BEHAVIOUR falls in the motion for its condition, lies face up or down for 60 frames, reports who knocked it down and gets up
+Char_FallDownLieAndGetUp = 0x005FF150; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: BEHAVIOUR plays one motion from a table with no blend, waits for it to end, then returns to standing
 Char_PlayShortMotionThenStand = 0x0054F060; // type:func
@@ -1382,8 +1384,8 @@ play_hidden_flag_action30 = 0x00559DB0; // type:func guess
 play_action30_descriptor709298 = 0x00559F40; // type:func guess
 // src: BEHAVIOUR eases action 0x30 character pose to saved goal plus motion travel
 Char_AlignAction30ToGoal = 0x0055A100; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-align_action30_offset_goal_wait_with_timeout_then_play_two_stage_exit_motion = 0x0055A440; // type:func
+// src: BEHAVIOUR action 0x30 at a spot 10 in front of the goal: waits there 300 frames in motion 0x2001, then plays two exit motions, turning a quarter
+Char_WaitByGoalThenTurnAway = 0x0055A440; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 delay_action3d_motion = 0x0055A910; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -3832,8 +3834,8 @@ play_descriptors39c_39e_clear_mask2 = 0x005F9D60; // type:func guess
 initialize_visual31_and_loop = 0x005F9F80; // type:func guess
 // src: COMMUNITY unverified community label (high)
 play_side_motion_and_classify_collision = 0x005FA070; // type:func guess
-// src: COMMUNITY unverified community label (high)
-align_and_interpolate_ab9_pair_entry_motion_then_enter_state89_candidate = 0x005FA230; // type:func
+// src: BEHAVIOUR walks to the door spot, plays the entry motion for the door type while sliding onto the spot, then step 0x89
+Char_WalkToSpotThenPlayDoorEntry = 0x005FA230; // type:func
 // src: COMMUNITY unverified community label (high)
 finish_interaction_then_loop_ab9_pair = 0x005FA590; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -3877,8 +3879,6 @@ align_state64_play_two_descriptors_turn = 0x005FE350; // type:func guess
 play_visual36_descriptors125_126 = 0x005FE530; // type:func guess
 // src: COMMUNITY unverified community label (high)
 play_visual37_descriptorf6 = 0x005FE740; // type:func guess
-// src: COMMUNITY unverified community label (high)
-run_state60_flagged_motion_recovery_timer_and_directional_finish_candidate = 0x005FF150; // type:func
 // src: COMMUNITY unverified community label (high)
 play_visual3f_motion2034_and_emit_sound = 0x005FF730; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -4506,8 +4506,8 @@ actor_action_one_state18_align = 0x0063D0B0; // type:func guess
 actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate = 0x0063D300; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 actor_action_one_state19_secondary_noop = 0x0063D790; // type:func
-// src: COMMUNITY unverified community label (probable)
-actor_action_one_state1a_align_motion204a_and_external_gate_candidate = 0x0063D7A0; // type:func
+// src: BEHAVIOUR action one step 0x1A: walks to its spot, plays 0x204A sliding with its root travel, turns a quarter and holds 0x2025; from step 30 waits for the pickup confirmation
+Char_AlignAndHoldForPickupConfirm = 0x0063D7A0; // type:func
 // src: COMMUNITY unverified community label (probable)
 actor_action_one_state1b_root_distance = 0x0063DC50; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -4530,6 +4530,8 @@ actor_action_one_state24_request_wait_and_motion_candidate = 0x0063E8D0; // type
 actor_action_one_state25_completion = 0x0063EBA0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 Char_StepDoorMotion = 0x0063ECD0; // type:func guess
+// src: BEHAVIOUR actions 0x42 and 0x65 at a door: walks to the door spot, then on through it for its walk-on distance; at a door fades out and changes rooms, elsewhere starts action 0x7E
+Char_WalkThroughDoorForActions42And65 = 0x0063F820; // type:func
 // src: COMMUNITY unverified community label (probable)
 actor_action_one_state2d_snap = 0x00640580; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -4590,8 +4592,8 @@ actor_action_one_state59_motion101a = 0x00645730; // type:func guess
 actor_action_one_state5a_halfturn = 0x00645890; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 actor_action_one_state62_class = 0x00645A20; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-actor_action_one_state67_align_wait_and_consume_root_distance_candidate = 0x00645C10; // type:func
+// src: BEHAVIOUR action one step 0x38: walks to the door spot, then on through the door forward or backward for its walk-on distance; at a door fades out and changes rooms
+Char_WalkThroughDoorAndLeave = 0x00645C10; // type:func
 // src: COMMUNITY unverified community label (probable)
 actor_action_one_state3a_contact_bounded_root_compensation_candidate = 0x00646150; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -5967,8 +5969,6 @@ dispatch_motion66_68_6e_6f_c8_c9_ca_d2_d3_d4_crossing_events_candidate = 0x0068F
 Reaction18_EnterStep12 = 0x0068F5E0; // type:func guess
 // src: BEHAVIOUR Char_StartReaction runs table slot 0x21; it enters step 0x13 (numbers are hex)
 Reaction21_EnterAction3Step13 = 0x0068F630; // type:func guess
-// src: COMMUNITY unverified community label (high)
-tick_state12_target_alignment_and_three_descriptor_root_sequence_candidate = 0x0068F690; // type:func
 // src: COMMUNITY unverified community label (high)
 dispatch_6c20b0_eight_command_states_and_common_post_steps_candidate = 0x0068FB70; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -8214,6 +8214,8 @@ Msg_AllSeenToEnd = 0x005C0C60; // type:func
 Msg_RunNothing = 0x005C0E10; // type:func
 // src: BEHAVIOUR entry 0x12 of the action 1 step table D_006DDB30 (step 0x12 is what Reaction18_EnterStep12 enters); it returns 0
 Action1_RunStep12 = 0x0068F680; // type:func
+// src: BEHAVIOUR action one step 0x12: walks to its spot, slides into it on the first of three motions, walks on its walk-on distance on the second, plays the third and stands
+Char_WalkToSpotThenPlayThreeMotions = 0x0068F690; // type:func
 // src: BEHAVIOUR tests two capsules and writes the push (draft)
 test_capsule_capsule_overlap = 0x006BD1F0;
 // src: BEHAVIOUR per registered actor: how far it was pushed this frame (x, z); cleared each frame, added to by push_actor_pair_apart

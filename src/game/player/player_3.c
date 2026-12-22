@@ -1740,6 +1740,136 @@ void func_0063F5D0(DrawObjFull *o) {
     }
 }
 
+void announce_own_player_left_room(s32 id);
+
+/* Action 0x42 or 0x65 at a door (motion kind 7): walks to the door spot (0x65 by the third way), then walks on through
+   it for the door's walk-on distance, 0x42 first playing motion 0x2020 and walking in 0x2021. At a door it then fades
+   out and changes rooms; elsewhere it goes on to action 0x7E.
+   File 1 only. */
+void Char_WalkThroughDoorForActions42And65(DrawObjFull *o) {
+    o->moveFlags |= 0x1D;
+    o->flags |= 0x10000;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->motionSpeed = 1.0f;
+        if (o->atDoor && o->type == 0) {
+            announce_own_player_left_room(o->kind);
+        }
+        o->status |= 0x10000;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
+        switch (o->act[1]) {
+        case 0x42:
+            o->motionKind = 0xA;
+            break;
+        case 0x65:
+            o->motionKind = 7;
+            break;
+        }
+        switch (o->act[1]) {
+        case 0x42:
+            Char_StepToDoorSpot(o, 0);
+            break;
+        case 0x65:
+            Char_StepToDoorSpot(o, 2);
+            break;
+        }
+        o->motionKind = 7;
+        break;
+    default:
+    case 1:
+        switch (o->act[1]) {
+        case 0x42:
+            if (Char_StepToDoorSpot(o, 0)) {
+                o->act[2] = 2;
+            }
+            break;
+        case 0x65:
+            if (Char_StepToDoorSpot(o, 2)) {
+                o->act[2] = 2;
+            }
+            break;
+        }
+        break;
+    case 2:
+        o->motionKind = 7;
+        o->moveSum[0] = 0.0f;
+        o->moveSum[1] = 0.0f;
+        o->moveSum[2] = 0.0f;
+        o->motionSpeed = 1.0f;
+        switch (o->act[1]) {
+        case 0x42:
+            o->act[2]++;
+            Char_StartMotion(o, 0x2020, 0.0f, 3.0f);
+            break;
+        case 0x65:
+            o->act[2] = 5;
+            o->timer0 = 0;
+            o->moveSum[2] = o->walkOn;
+            break;
+        }
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
+            o->act[2]++;
+        }
+        break;
+    case 4:
+        o->act[2]++;
+        o->timer0 = 0;
+        o->moveSum[2] = o->walkOn;
+        o->motionSpeed = 1.0f;
+        Char_StartMotion(o, 0x2021, 0.0f, 3.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 5:
+        if (o->type == 0 && o->atDoor && !((f32)o->timer0++ < D_006E78FC[o->doorAction * 4])) {
+            o->act[2]++;
+            Char_SetStopStatus(o);
+        }
+    case 6:
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
+        o->moveSum[2] -= o->rootMove[2];
+        if (o->moveSum[2] <= 0.0f) {
+            if (!o->atDoor) {
+                o->status &= ~0x10000;
+                o->act[0] = 1;
+                o->act[1] = 0x7E;
+                o->act[2] = 0;
+                o->act[3] = 0;
+                Char_SaveStart(o);
+            } else {
+                o->act[2] = 7;
+                Char_StartColorFade(o, 0xFF, gOptions.halfRate ? 15 : 30);
+            }
+        }
+        break;
+    case 7:
+        if (o->type == 1) {
+            o->motionKind = 0;
+            o->unk548 &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+        } else if (o->fadeTime == 0) {
+            execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate(o);
+        }
+        break;
+    }
+}
+
 /* Goes through a door from where it stands: plays motion 0x205D (step 0x44) or 0x205E for the frames the door type's
    row gives, then fades out and changes room.
    Both games. */

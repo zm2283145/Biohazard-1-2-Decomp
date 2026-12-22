@@ -1,5 +1,5 @@
 {
-  "inputs": "a3e5d16f9e1f220acbcc1a0880553e75fcc66f2ed4748598c183b8afe0cc8a48",
+  "inputs": "886dd27e4f6a24538cf133a5107e2ff1cc55debf55196143aaa459a79fd21e3f",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "bef2a8cd3d6a7e218dd77e8faf0956c94b20ba7236bc0b2f157f65a543b9e101",
-    "audit": "bd3145f13ab7a9575622dca1479a4c3d77da18222416fedc5382086977bf9b82",
+    "report": "808851b33fce1788b5707fb9da79ff8d7770e6742ea626434edf3b0bfe548aa8",
+    "audit": "fbd5f8d4c20de3d5d2f04f889bed7d539aad0bed3cda553184a7512e93b12c64",
     "tables": {
       "main": [
         {
@@ -47113,8 +47113,7 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Char_WalkThroughDoorForActions42And65",
           "address": 7387216,
           "size": 32
         },
@@ -47135,10 +47134,9 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Char_WalkThroughDoorAndLeave",
           "address": 7387360,
-          "size": 48
+          "size": 36
         },
         {
           "source": "src/menus/in_game/game_const_tables_f1.c",

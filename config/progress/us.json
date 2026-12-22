@@ -1,5 +1,5 @@
 {
-  "inputs": "a3e5d16f9e1f220acbcc1a0880553e75fcc66f2ed4748598c183b8afe0cc8a48",
+  "inputs": "886dd27e4f6a24538cf133a5107e2ff1cc55debf55196143aaa459a79fd21e3f",
   "tools": {
     "us_gameplay.py": "d255c837b2640310137ec5a89c68102b254ad3dbb8c75a875300cad6a5d39a18",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "056261d2b83b48126462d2729cf62b998584a3677c971fd37b8efd7a59348cc3",
-    "objects": "4385e7b2a88c1acea7cb84ab2223d1a1a6b2759f3eaad6960190c6d52cc5b0ee",
-    "report": "acd2801429308854c12302e6f58062930f81cbe5cd17d4022cbfcfaa624b20ad",
+    "audit": "da45e6b0aaa1b856f1757a687ea12b3b8497716e99cc22a9a30b986ab9f3493f",
+    "objects": "5e8692bd82f621a4d27584f8874025e99d1d4acbf88ef545f3ed83008ccfe9ba",
+    "report": "ee4815fec3179f36de46dfa474b996d5e9faaf243f9eadf944730cdd45aa6282",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -484,6 +484,11 @@
         "size": 24
       },
       {
+        "name": "Char_WalkThroughDoorForActions42And65",
+        "address": 7602800,
+        "size": 32
+      },
+      {
         "name": "actor_action_one_state36_align",
         "address": 7602832,
         "size": 28
@@ -492,6 +497,11 @@
         "name": "actor_action_one_state5a_halfturn",
         "address": 7602912,
         "size": 24
+      },
+      {
+        "name": "Char_WalkThroughDoorAndLeave",
+        "address": 7602944,
+        "size": 36
       },
       {
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
@@ -734,9 +744,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "3fc3bf17c8309f48b5348782a566a75ff20576d6ed49b1ce409a21368666476c",
-    "objects": "e2330b6b040bfb3f8741a7dde674706b4e318f0f7ae420bbc29e4a31409c847a",
-    "report": "daea80588271a3d77458d2b11bbf037fbbbe22472cb5403ba13720cd9a609e87",
+    "audit": "701062a12ddb4a67798526261cc98646cd428140f65aa974864a417e76468987",
+    "objects": "77b945e6c8d5814b2cce31282ded42d8e9657814a744591d785f02658ea83e69",
+    "report": "2cc6c25bedf19e0af656db42ce9a0a689a6061ce74cd5ad54092718397000e0e",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -1209,6 +1219,11 @@
         "size": 24
       },
       {
+        "name": "Char_WalkThroughDoorForActions42And65",
+        "address": 7603568,
+        "size": 32
+      },
+      {
         "name": "actor_action_one_state36_align",
         "address": 7603600,
         "size": 28
@@ -1217,6 +1232,11 @@
         "name": "actor_action_one_state5a_halfturn",
         "address": 7603680,
         "size": 24
+      },
+      {
+        "name": "Char_WalkThroughDoorAndLeave",
+        "address": 7603712,
+        "size": 36
       },
       {
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
@@ -1460,7 +1480,7 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "1a58248dedcb15717293764f286526b0613ddd7a828147dfd6323529a64be9c9",
-    "objects": "d14ceaeadb2c51f86217585914c354842745090355b0c603804605e9d3ac7760",
+    "objects": "bbea847be73737c3aeb56e383043d8d1f97ed4d9060fc94b67ba86ed028c7b0a",
     "report": "af258d9af8c1152cc68763666ffd81d1e3e2077b42673ad47982fb27eb78adab",
     "tables": [
       {

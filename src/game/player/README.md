@@ -32,6 +32,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Char_AlignAction30ToGoal` |  |
+| `Char_WaitByGoalThenTurnAway` | Action 0x30 at a spot 10 in front of the goal: walks there, waits 300 frames in motion 0x2001, then plays two exit motions, turning a quarter |
 
 ### [char_bind_face_motion_slot.c](char_bind_face_motion_slot.c)
 
@@ -371,6 +372,7 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `start_nearby_related_actor_request_and_clear_interaction_bytes_candidate` | Starts a request with a nearby eligible actor and clears the interaction bytes; returns 0 when it started and 1 when no actor was found |
 | `set_actor_xyz_and_clear_delta` | Puts the actor at pos, now and for the last frame, and clears its speed; an AI partner (byte 0xFF0) also gets its goal and action reset |
 | `func_0063F5D0` | Goes through a door: walks to its spot, plays motion 0x2053, marks the player as leaving at frame 500, then fades out and changes room |
+| `Char_WalkThroughDoorForActions42And65` | Actions 0x42 and 0x65 at a door: walks to the door spot, then on through it for its walk-on distance (0x42 with motions 0x2020 and 0x2021); at a door it fades out and changes rooms, elsewhere it starts action 0x7E |
 | `func_0063FC40` | Goes through a door from where it stands: plays motion 0x205D (step 0x44) or 0x205E for the frames the door type's row gives, then fades out and changes room |
 | `actor_action_six_secondary_initialize_and_tick` | Runs action 6, a scripted motion: clears the movement and the motion layers at step 0, shows the actor at step 1, then plays the script's motion and its ... |
 | `func_0064A670` | Empties the tables at 0x70F670, 0x70F770 and 0x70F7B0 and sets the first word of 0x70F670 to the options' word at 0x74 plus 0x6000 |
@@ -438,6 +440,7 @@ Drafts that do not match the game yet: `service_room_entity_owner_changes_and_fl
 | `actor_action_one_state0f_motion205d` |  |
 | `actor_action_one_state10_motion205e` |  |
 | `actor_action_one_state18_align` |  |
+| `Char_AlignAndHoldForPickupConfirm` | Action one step 0x1A: walks to its spot, plays motion 0x204A sliding where its root travel takes it, turns a quarter and holds 0x2025; from step 30 it waits for the pickup confirmation first |
 | `actor_action_one_state1b_root_distance` |  |
 | `actor_action_one_state1c_motion204c` | Plays motion 0x204C, then returns the actor to its idle state when it ends |
 | `actor_action_one_state1d_motion_three` |  |
@@ -465,6 +468,7 @@ Drafts that do not match the game yet: `service_room_entity_owner_changes_and_fl
 | `actor_action_one_state59_motion101a` |  |
 | `actor_action_one_state5a_halfturn` |  |
 | `actor_action_one_state62_class` |  |
+| `Char_WalkThroughDoorAndLeave` | Action one step 0x38: walks to the door spot, waits 30 frames, then walks on through the door forward or backward for its walk-on distance; at a door it fades out and changes rooms, elsewhere it stands |
 | `Net_SendFlagWord` | A flag word change of gRoomState (row, bit, on, col) told to the others (online) |
 | `classify_timed_claim_slot_against_local` | Mark i's state for us: 0 ours (online, only when its value is up to date), else 2 when gClaimTimes has it, 1 when not |
 

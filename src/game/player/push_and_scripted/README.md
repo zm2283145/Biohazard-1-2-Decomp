@@ -37,11 +37,13 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `align_then_play_descriptor399` | Goes to a spot, plays motion D_006DC1D0 without a shadow and goes on to step 0x81 |
 | `play_descriptors39c_39e_clear_mask2` | Plays motions D_006DC1F0 and D_006DC200 without a shadow, then stands |
 | `play_side_motion_and_classify_collision` | Moves sideways (step 0x82 to one side, others to the other) without a shadow; what the probe to that side finds stops the movement or sends o on to step 0x80 |
+| `Char_WalkToSpotThenPlayDoorEntry` | Walks to the door spot (unless within 40), plays the entry motion for the door type while sliding back onto the spot, then goes on to step 0x89 |
 | `finish_interaction_then_loop_ab9_pair` | Ends an interaction and holds its waiting motion, one for door type 0x18 and one for the others |
 | `clear_interaction_flags_play_ab9_pair` | Leaves the zone it was using, plays the second motion of finish_interaction_then_loop_ab9_pair's two sets and stands |
 | `loop_ab9_pair_descriptor_plus_three` | Holds the third motion of the same two sets |
 | `play_ab9_pair_descriptor_plus_four` | Plays the fourth motion of the same two sets, then stands |
 | `func_005FABC0` | Plays motion D_0023AC48, then stands |
+| `align_states8e_8f` | Walks to the door spot, plays the motion for the alignment (by step and condition) and starts step 0x90 or 0x91 |
 | `Char_StepReleasePair` | Releases a paired actor: plays the release motion and clears the hold flag on both characters |
 | `Char_StepGetRevived` | Gets up after a partner's help: a dying character gets health back, then it plays the motion of action 0x3B and stands |
 | `validate_room_object` | Turns o square to the grid and holds motion D_006DC360 at a room grid object; when the object is gone o stands |
@@ -115,8 +117,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepTilt` | Tilts the character to the ground over the length of a motion, holds the pose, then tilts it back up |
 | `Char_StepTiltTurn` | Tilts like Char_StepTilt, but turns the character half way round first and times the tilt against half the motion |
 | `steer_by_state_75_76` | Steers the character left or right while it plays the turn-in-place motion |
-
-Drafts that do not match the game yet: `align_states8e_8f`.
 
 ### [push_and_scripted_4.c](push_and_scripted_4.c)
 

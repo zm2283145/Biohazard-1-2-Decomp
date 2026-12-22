@@ -240,6 +240,131 @@ void actor_action_one_state18_align(DrawObjFull *o) {
     }
 }
 
+s32 flCalcTransVelocity(f32 t0, f32 t1, f32 *out, void *b);
+void interpolate_position_smooth(f32 *out, f32 *from, f32 *to, f32 elapsed, f32 total);
+void Angle_Ease(s16 *h, const s16 *from, const s16 *to, f32 t, f32 n);
+s32 pickup_confirmation_ui_service(DrawObjFull *o, s32 a);
+extern f32 D_00239D30;          /* 2 pi */
+
+/* Action one, step 0x1A: (0) walks to its spot (unless within 40), (10) plays motion 0x204A and slides to where its
+   root travel takes it, logging event 0xF when it is ours, (12) turns a quarter left, tells the others and (20)
+   holds motion 0x2025. From step 30 it waits for the pickup confirmation (only ours online) and then holds 0x2025.
+   A motion change goes back to step 0, or to 20 from step 20 on.
+   File 1 only. */
+void Char_AlignAndHoldForPickupConfirm(DrawObjFull *o) {
+    f32 v[3];
+    f32 nf;
+
+    o->moveFlags |= 0xD;
+    o->flags |= 0x40;
+    o->unk31[1] = 0xFF;
+    o->status |= 0x20000000;
+    if (Char_TakeMotionChange(o)) {
+        if (o->act[2] >= 20) {
+            o->act[2] = 20;
+        } else {
+            o->act[2] = 0;
+        }
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->motionKind = 0xD;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->motionSpeed = 1.0f;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
+        if (flvecCalcDistance(o->moveStart, o->pos) <= 40.0f) {
+            o->act[2] = 1;
+            break;
+        }
+        Char_StepToDoorSpot(o, 0);
+        break;
+    default:
+        if (Char_StepToDoorSpot(o, 0)) {
+            o->act[2] = 1;
+        }
+        break;
+    case 1:
+        o->act[2] = 10;
+    case 10:
+        o->act[2]++;
+        o->motionKind = 0xD;
+        o->motionSpeed = 1.0f;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotion(o, 0x204A, 0.0f, -10.0f);
+        *(Vec3 *)o->moveSum = *(Vec3 *)o->pos;
+        o->unk_C4E = o->rot[1];
+        o->timer3 = gOptions.halfRate ? 10 : 20;
+        flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
+        flvecRotY(v, D_00239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        ((Vec3 *)o->moveStart)->x += ((Vec3 *)v)->x;
+        ((Vec3 *)o->moveStart)->y += ((Vec3 *)v)->y;
+        ((Vec3 *)o->moveStart)->z += ((Vec3 *)v)->z;
+        if (is_locally_controlled_actor(o) == 1) {
+            Log_EventRecordWithValues(0xF, 0, 0);
+        }
+        break;
+    case 11:
+        if (o->timer3 != 0) {
+            nf = gOptions.halfRate ? 10 : 20;
+            o->timer3--;
+            interpolate_position_smooth(o->pos, o->moveSum, o->moveStart, nf - (f32)o->timer3, nf);
+            Angle_Ease(&o->rot[1], &o->unk_C4E, &o->moveHeading, nf - (f32)o->timer3, nf);
+            o->unk4E4[0] = 0;
+            o->unk4E4[1] = 0;
+            o->unk4E4[2] = 0;
+            if (o->timer3 == 0) {
+                *(Vec3 *)o->pos = *(Vec3 *)o->moveStart;
+                o->rot[1] = o->moveHeading;
+            }
+        }
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
+            o->act[2]++;
+        }
+        break;
+    case 12:
+        o->act[2] = 20;
+        o->rot[1] += 0x4000;
+        serialize_actor_state_message_candidate(o, 1);
+    case 20:
+        o->act[2]++;
+        o->motionKind = 0xD;
+        o->motionSpeed = 1.0f;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2025, 0.0f, 0.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 21:
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
+        break;
+    case 30:
+        o->act[2]++;
+        o->motionKind = 9;
+        break;
+    case 31:
+        if (is_session_submode_1_or_2() == 1 && o->kind != gGame.playerNo) {
+            break;
+        }
+        if (pickup_confirmation_ui_service(o, 0)) {
+            o->act[2]++;
+            o->motionKind = 0xD;
+            serialize_actor_state_message_candidate(o, 1);
+        }
+        break;
+    case 32:
+        o->act[2]++;
+        Char_StartMotion(o, 0x2025, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 33:
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
+        break;
+    }
+}
+
 /* File 1 only. */
 void actor_action_one_state1b_root_distance(DrawObjFull *o) {
     o->moveFlags |= 0xD;
@@ -1492,6 +1617,130 @@ void actor_action_one_state62_class(DrawObjFull *o) {
         break;
     case 3:
         RETURN_TO_ACTION_ONE_IDLE(o, 16.0f);
+        break;
+    }
+}
+
+void Char_SetStopStatus(DrawObjFull *o);
+void Char_StepWalk(DrawObjFull *o);
+void Char_StartColorFade(DrawObjFull *o, s32 a, s32 b);
+void actor_action_one_states_09_0a_0b(DrawObjFull *o);
+void execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate(DrawObjFull *o);
+void announce_own_player_left_room(s32 id);
+extern f32 D_006E78FC[];       /* D_006E78F0[].open: the frame the door opens */
+
+/* Action one, step 0x38 (going through a door on foot): walks to the door spot (opening the door for action 0x67),
+   then after 30 frames (15 at half rate) walks on through it, forward (step 4) or backward (step 6) by which way it
+   faces, for the door's walk-on distance. At a door it then fades out and changes rooms; elsewhere it stands.
+   File 1 only. */
+void Char_WalkThroughDoorAndLeave(DrawObjFull *o) {
+    o->moveFlags |= 0xD;
+    o->flags |= 0x10000;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[3] = 0;
+    }
+    switch (o->act[3]) {
+    case 0:
+        o->act[3]++;
+        o->motionKind = 0x38;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
+        o->act[2] = 0;
+        Char_StepToDoorSpot(o, 0);
+        if (o->atDoor && o->type == 0) {
+            announce_own_player_left_room(o->kind);
+        }
+        o->status |= 0x10000;
+        switch (o->act[1]) {
+        case 0x67:
+            Actor_StartDoorModelProgram(o, o->doorModel);
+            break;
+        }
+        break;
+    case 1:
+        if (Char_StepToDoorSpot(o, 0)) {
+            o->act[3] = 2;
+            o->timer0 = 0;
+            o->motionKind = 0xA;
+        }
+        break;
+    case 2:
+        o->motionKind = 0xA;
+        *(Vec3 *)o->pos = *(Vec3 *)o->moveStart;
+        o->rot[1] = o->moveHeading;
+        o->motionSpeed = 1.0f;
+        or_primary_animation_track_flags_82(o);
+        o->act[2] = 0;
+        o->moveSum[2] = o->walkOn;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotion(o, 0x2051, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        o->act[3]++;
+        o->timer0 = gOptions.halfRate ? 15 : 30;
+        break;
+    case 3:
+        if (o->timer0 == 0) {
+            if ((u16)((u16)o->rot[1] - (u16)o->standHeading + 0x4000) < 0x8000) {
+                o->act[3] = 4;
+            } else {
+                o->act[3] = 6;
+            }
+            o->act[2] = 0;
+            or_primary_animation_track_flags_82(o);
+        } else {
+            o->timer0--;
+            tick_actor_animation_tracks_candidate(o, 1.0f);
+        }
+        break;
+    case 4:
+        if (o->type == 0 && o->atDoor && !((f32)o->timer0++ < D_006E78FC[o->doorAction * 4])) {
+            o->act[3]++;
+            Char_SetStopStatus(o);
+        }
+    case 5:
+        Char_StepWalk(o);
+        o->motionKind = 0xA;
+        o->moveSum[2] -= o->rootMove[2];
+        if (o->moveSum[2] <= 0.0f) {
+            if (!o->atDoor) {
+                o->status &= ~0x10000;
+                RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
+            } else {
+                o->act[3] = 8;
+                Char_StartColorFade(o, 0xFF, gOptions.halfRate ? 15 : 30);
+            }
+        }
+        break;
+    case 6:
+        if (o->type == 0 && o->atDoor && !((f32)o->timer0++ < D_006E78FC[o->doorAction * 4])) {
+            o->act[3]++;
+            Char_SetStopStatus(o);
+        }
+    case 7:
+        actor_action_one_states_09_0a_0b(o);
+        o->motionKind = 0xA;
+        o->moveSum[2] += o->rootMove[2];
+        if (o->moveSum[2] <= 0.0f) {
+            if (!o->atDoor) {
+                o->status &= ~0x10000;
+                RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
+            } else {
+                o->act[3] = 8;
+                Char_StartColorFade(o, 0xFF, gOptions.halfRate ? 15 : 30);
+            }
+        }
+        break;
+    case 8:
+        if (o->type == 1) {
+            RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
+        } else if (o->fadeTime == 0) {
+            execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate(o);
+        }
         break;
     }
 }

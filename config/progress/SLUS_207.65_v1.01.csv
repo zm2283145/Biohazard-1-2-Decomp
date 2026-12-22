@@ -325,7 +325,7 @@ address,size,name,source
 0x58a080,388,play_hidden_flag_action30,src/game/player/player_2.c
 0x58a210,444,play_action30_descriptor709298,src/game/player/player_6.c
 0x58a3d0,824,Char_AlignAction30ToGoal,src/game/player/char_align_action30to_goal.c
-0x58a710,1232,,
+0x58a710,1232,Char_WaitByGoalThenTurnAway,src/game/player/char_align_action30to_goal.c
 0x58abe0,472,delay_action3d_motion,src/game/player/player_2.c
 0x58adc0,256,hold_action30_descriptor7092c8,src/game/player/player_6.c
 0x58aec0,392,play_ba0_flagged_action30,src/game/player/player_2.c
@@ -2130,13 +2130,13 @@ address,size,name,source
 0x62b2c0,532,play_descriptors39c_39e_clear_mask2,src/game/player/push_and_scripted/push_and_scripted.c
 0x62b4e0,228,initialize_visual31_and_loop,src/game/player/push_and_scripted/push_and_scripted_5_f1.c
 0x62b5d0,436,play_side_motion_and_classify_collision,src/game/player/push_and_scripted/push_and_scripted.c
-0x62b790,864,,
+0x62b790,856,Char_WalkToSpotThenPlayDoorEntry,src/game/player/push_and_scripted/push_and_scripted.c
 0x62baf0,372,finish_interaction_then_loop_ab9_pair,src/game/player/push_and_scripted/push_and_scripted.c
 0x62bc70,408,clear_interaction_flags_play_ab9_pair,src/game/player/push_and_scripted/push_and_scripted.c
 0x62be10,364,loop_ab9_pair_descriptor_plus_three,src/game/player/push_and_scripted/push_and_scripted.c
 0x62bf80,408,play_ab9_pair_descriptor_plus_four,src/game/player/push_and_scripted/push_and_scripted.c
 0x62c120,340,func_005FABC0,src/game/player/push_and_scripted/push_and_scripted.c
-0x62c280,528,,
+0x62c280,520,align_states8e_8f,src/game/player/push_and_scripted/push_and_scripted.c
 0x62c490,468,complete_interaction_and_wait_timed,src/game/player/push_and_scripted/push_and_scripted.c
 0x62c670,672,play_visual33_exit_descriptors,src/game/player/push_and_scripted/push_and_scripted.c
 0x62c910,352,,
@@ -2157,7 +2157,7 @@ address,size,name,source
 0x62fcd0,424,play_visual37_descriptorf6,src/game/player/push_and_scripted/push_and_scripted_2.c
 0x62fe80,1136,,
 0x6302f0,1024,,
-0x6306f0,1504,,
+0x6306f0,1504,Char_FallDownLieAndGetUp,src/game/not_sorted_yet/not_sorted_yet.c
 0x630cd0,432,play_visual3f_motion2034_and_emit_sound,src/game/player/push_and_scripted/push_and_scripted_4.c
 0x630e80,564,align_scripted_target_wait_then_move,src/game/player/push_and_scripted/push_and_scripted_4.c
 0x6310c0,548,hold_visual1e_secondary_descriptor,src/game/player/push_and_scripted/push_and_scripted.c
@@ -2682,7 +2682,7 @@ address,size,name,source
 0x66ebf0,584,actor_action_one_state18_align,src/game/player/player_5.c
 0x66ee40,1168,,
 0x66f2d0,8,actor_action_one_state19_secondary_noop,src/game/player/player_2.c
-0x66f2e0,1200,,
+0x66f2e0,1200,Char_AlignAndHoldForPickupConfirm,src/game/player/player_5.c
 0x66f790,540,actor_action_one_state1b_root_distance,src/game/player/player_5.c
 0x66f9b0,316,actor_action_one_state1c_motion204c,src/game/player/player_5.c
 0x66faf0,620,actor_action_one_state1d_motion_three,src/game/player/player_5.c
@@ -2696,7 +2696,7 @@ address,size,name,source
 0x670810,904,Char_StepDoorMotion,src/game/player/player_2.c
 0x670ba0,1408,,
 0x671120,592,func_0063F5D0,src/game/player/player_3.c
-0x671370,1056,,
+0x671370,1056,Char_WalkThroughDoorForActions42And65,src/game/player/player_3.c
 0x671790,644,func_0063FC40,src/game/player/player_3.c
 0x671a20,1728,,
 0x6720e0,560,actor_action_one_state2d_snap,src/game/player/player_5.c
@@ -2730,7 +2730,7 @@ address,size,name,source
 0x677290,352,actor_action_one_state59_motion101a,src/game/player/player_5.c
 0x6773f0,392,actor_action_one_state5a_halfturn,src/game/player/player_5.c
 0x677580,496,actor_action_one_state62_class,src/game/player/player_5.c
-0x677770,1344,,
+0x677770,1332,Char_WalkThroughDoorAndLeave,src/game/player/player_5.c
 0x677cb0,1056,,
 0x6780d0,1392,,
 0x678640,1316,Char_StepAim,src/game/weapons/aiming_and_firing.c

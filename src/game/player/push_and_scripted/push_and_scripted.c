@@ -1077,6 +1077,102 @@ void play_side_motion_and_classify_collision(DrawObjFull *o) {
     }
 }
 
+extern u8 D_006DC220[];
+void interpolate_position_smooth(f32 *out, f32 *from, f32 *to, f32 elapsed, f32 total);
+void Angle_Ease(s16 *h, const s16 *from, const s16 *to, f32 t, f32 n);
+
+/* Starts an interaction at a door: walks to its spot (unless within 40), plays the entry motion (one for door type
+   0x18 and one for the others) while sliding back onto the spot over 20 frames (10 at half rate), then goes on to
+   step 0x89.
+   File 1 only. */
+void Char_WalkToSpotThenPlayDoorEntry(DrawObjFull *o) {
+    u8 base;
+    f32 nf;
+
+    base = o->doorAction == 0x18 ? 0 : 5;
+    o->moveFlags |= 0x1F;
+    if (Char_TakeMotionChange(o)) {
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->motionKind = 0x32;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
+        if (flvecCalcDistance(o->moveStart, o->pos) <= 40.0f) {
+            o->act[2] = 1;
+            break;
+        }
+        Char_StepToDoorSpot(o, 0);
+        break;
+    default:
+        if (Char_StepToDoorSpot(o, 0)) {
+            o->act[2] = 1;
+        }
+        break;
+    case 1:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 20.0f, D_006DC220 + base * 8);
+        *(Vec3 *)o->moveSum = *(Vec3 *)o->pos;
+        o->unk_C4E = o->rot[1];
+        o->timer3 = gOptions.halfRate ? 10 : 20;
+        break;
+    case 2:
+        if (o->timer3 != 0) {
+            nf = gOptions.halfRate ? 10 : 20;
+            o->timer3--;
+            interpolate_position_smooth(o->pos, o->moveSum, o->moveStart, nf - (f32)o->timer3, nf);
+            Angle_Ease(&o->rot[1], &o->unk_C4E, &o->moveHeading, nf - (f32)o->timer3, nf);
+            o->unk4E4[0] = 0;
+            o->unk4E4[1] = 0;
+            o->unk4E4[2] = 0;
+            if (o->timer3 == 0) {
+                *(Vec3 *)o->pos = *(Vec3 *)o->moveStart;
+                o->rot[1] = o->moveHeading;
+            }
+        }
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
+            o->act[2]++;
+        }
+        break;
+    case 3:
+        o->act[0] = 1;
+        o->act[1] = 0x89;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        break;
+    case 4:
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    }
+}
+
 /* Ends an interaction and holds its waiting motion, one for door type 0x18 and one for the others.
    File 1 only. */
 void finish_interaction_then_loop_ab9_pair(DrawObjFull *o) {
@@ -1284,6 +1380,69 @@ void func_005FABC0(DrawObjFull *o) {
         Char_SaveStart(o);
         Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
         activate_actor_animation_track_banks(o);
+        break;
+    }
+}
+
+/* Walks to the door spot, then plays the motion for the alignment and starts the next state.
+   File 1 only. */
+/* match: with the motion last in Char_StartMotionRef's declaration (as here), the float arguments are evaluated
+   before the table index. */
+void align_states8e_8f(DrawObjFull *o) {
+    u16 base;
+    u16 extra;
+
+    o->moveFlags |= 0x1F;
+    if (Char_TakeMotionChange(o)) {
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->motionKind = 0x33;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
+        Char_StepToDoorSpot(o, 1);
+    default:
+        if (Char_StepToDoorSpot(o, 1)) {
+            o->act[2] = 1;
+        }
+        break;
+    case 1:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        base = o->act[1] == 0x8E ? 0 : 5;
+        extra = o->condition == 2 ? 3 : 0;
+        base += extra;
+        Char_StartMotionRef(o, 0.0f, 20.0f, D_006DC270 + base * 8);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
+            o->act[2]++;
+        }
+        break;
+    case 3:
+        o->act[0] = 1;
+        o->act[1] = o->act[1] == 0x8E ? 0x90 : 0x91;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
         break;
     }
 }

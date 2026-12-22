@@ -375,6 +375,8 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `Char_WalkToSpotThenSlideWithMotion` | Walks to its stand spot, plays a motion, raises its event flag and slides to where the motion's root travel takes it, then stands |
 | `Char_WalkToSpotThenSlideWithDoorMotion` | Like Char_WalkToSpotThenSlideWithMotion for actions 0x3B and 0x14: walks to its spot, plays the door motion for the action and slides to where its root travel takes it, then stands |
 | `Char_WalkToSpotThenSlideForActions13And47` | Like Char_WalkToSpotThenSlideWithDoorMotion for actions 0x13 and 0x47; for 0x47 a last step after frame 250 plays the motion out |
+| `Char_FallDownLieAndGetUp` | Falls in the motion for its condition, lies face up or face down for 60 frames (reporting who knocked it down when it is ours), then gets up and stands |
+| `Char_WalkToSpotThenPlayThreeMotions` | Action one step 0x12: walks to its spot (unless within 40), slides into place on motion D_006FBAD0, walks its walk-on distance on D_006FBAD8, plays D_006FBAE0 and stands |
 | `update_camera_adjusted_effect` | Update of an effect that samples its parts and shifts each one shown by 15 relative to the camera until its time (unkE, down by 2 a frame) is below 0, then ... |
 | `actor_action_two_default_zero_stub` | Returns 0 |
 | `allow_broad_action_interrupt_only_when_ce2_bit80_and_control_mask_b3f` | Tells whether the actor may break off its action: when it is idle in a zone, or when a control in mask 0xB3F is pressed and its policy allows it |

@@ -1,5 +1,5 @@
 {
-  "inputs": "a3e5d16f9e1f220acbcc1a0880553e75fcc66f2ed4748598c183b8afe0cc8a48",
+  "inputs": "886dd27e4f6a24538cf133a5107e2ff1cc55debf55196143aaa459a79fd21e3f",
   "tools": {
     "us_gameplay.py": "d255c837b2640310137ec5a89c68102b254ad3dbb8c75a875300cad6a5d39a18",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "9dfc6bcb8d27b4cb256bd019d562adf990a94d3e070df5ce93406f223d124df6",
-    "objects": "5f252747f0d32e2b63025c2cef1e523e7e52e17c8bdab1a451373ec7e129e042",
-    "report": "6e4e955fb35a02f83884bbd81621ecaaef64d41ce43a5d94773b6e19b828b52d",
+    "audit": "4034bbc17fdcf02bdff2e66c566e572b39f47f00e76eea57a025cedf56420d19",
+    "objects": "08e91ce83ab44331e5bd22581b2ba6f2dae204ac8f47c69c2a32dbf57f74f639",
+    "report": "7e0a52fdec78127c2c12589425810a75477e0aafcfdf58b7a34ec676e65583d4",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -394,6 +394,11 @@
         "size": 24
       },
       {
+        "name": "Char_WalkThroughDoorForActions42And65",
+        "address": 7299840,
+        "size": 32
+      },
+      {
         "name": "actor_action_one_state36_align",
         "address": 7299872,
         "size": 28
@@ -402,6 +407,11 @@
         "name": "actor_action_one_state5a_halfturn",
         "address": 7299952,
         "size": 24
+      },
+      {
+        "name": "Char_WalkThroughDoorAndLeave",
+        "address": 7299984,
+        "size": 36
       },
       {
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
@@ -605,7 +615,7 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "5a92699a0f2ec28f586b84b6a0f8e25cf76520ea3a481d64b7ed5185acc1e07f",
-    "objects": "ac3fbb788636eb2943cf453db8512c91cdc8ad165fb33392f5de529614443592",
+    "objects": "9b415717c6da5314b7efa1cf90fc855c3b358dfa5c3b19d5b4e48592d6990aa9",
     "report": "bf3af344d75da713ce7584952fd7244111ac7b54ed4782a09cd9e19415222750",
     "tables": [
       {
