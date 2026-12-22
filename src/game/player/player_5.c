@@ -1336,7 +1336,60 @@ void actor_action_one_states53_54_55(DrawObjFull *o) {
     }
 }
 
-/* File 1 only. */
+/* Both games. File 2 takes motion kind 0x33, keeps where the step began, picks its motion from D_006DC270 by the
+   action and the character's side, and goes on to action 0x90 or 0x91. */
+#ifdef VERSION_F2
+extern u8 D_006DC270[];
+void Char_StartMotionRef(DrawObjFull *o, f32 start, f32 blend, void *ref);
+void actor_action_one_state56_align_mode0(DrawObjFull *o) {
+    u16 first;
+
+    o->moveFlags |= 0x1F;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->motionKind = 0x33;
+        FIELD(o, u8, 0xD14) = 1;
+        Char_SaveStart(o);
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        FIELD(o, f32, 0xC44) = FIELD(o, f32, 0xABC);
+        FIELD(o, f32, 0xC4C) = FIELD(o, f32, 0xAC4);
+        FIELD(o, f32, 0xC48) = FIELD(o, f32, 0x3C);
+        FIELD(o, s16, 0xC5C) = FIELD(o, s32, 0xAC8);
+        Char_StepToDoorSpot(o, 1);
+        /* fall through: File 2 takes a second step at once */
+    default:
+        if (Char_StepToDoorSpot(o, 1)) {
+            o->act[2] = 1;
+        }
+        break;
+    case 1:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        first = o->act[1] == 0x8E ? 0 : 5;
+        first += FIELD(o, u8, 0xBB2) == 2 ? 3 : 0;
+        Char_StartMotionRef(o, 0.0f, 20.0f, D_006DC270 + first * 8);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
+            o->act[2]++;
+        }
+        break;
+    case 3:
+        o->act[0] = 1;
+        o->act[1] = o->act[1] == 0x8E ? 0x90 : 0x91;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        break;
+    }
+}
+#else
 void actor_action_one_state56_align_mode0(DrawObjFull *o) {
     o->moveFlags |= 0x17;
     o->unk31[1] = 0xFF;
@@ -1379,6 +1432,7 @@ void actor_action_one_state56_align_mode0(DrawObjFull *o) {
         break;
     }
 }
+#endif
 
 /* File 1 only. */
 void actor_action_one_state57_align_mode3(DrawObjFull *o) {

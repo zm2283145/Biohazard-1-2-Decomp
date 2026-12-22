@@ -173,8 +173,8 @@ CharStep jtbl_006DED10[226] = {
     loop_ab9_pair_descriptor_plus_three,
     play_ab9_pair_descriptor_plus_four,
     func_005FABC0,
-    func_00607DE0,
-    func_00607DE0,
+    actor_action_one_state56_align_mode0,
+    actor_action_one_state56_align_mode0,
     /* 0x90 to 0x9F */
     complete_interaction_and_wait_timed,
     complete_interaction_and_wait_timed,

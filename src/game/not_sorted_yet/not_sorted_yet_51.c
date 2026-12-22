@@ -108,6 +108,10 @@ extern u16 D_0048AFB4[][6];
 extern f32 D_006D7600[][3];
 extern f32 D_006D7630[][3];
 extern f32 D_006D76C0[][3];
+#ifdef VERSION_F2
+extern f32 D_00719550[][3]; /* File 2 only */
+extern f32 D_00719580[][3]; /* File 2 only */
+#endif
 extern u16 gOptionsScenario[];
 void FlagWord_ClearTold(s32 row, s32 bit, s32 col);
 void RoomCamera_SetOverride(s32 a);
@@ -115,12 +119,11 @@ void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 
 #define DOOR_MATRIX(d) ((f32 *)(D_00470090 + ((d)->model << 6) + 0xB20))
 #define DOOR_REACH 168.0f
-
-#ifdef VERSION_F1
+#define DOOR_REACH_PLAYER VER(168.0f, 140.0f) /* a player's reach: 140 in File 2 */
 
 /* Gives the bits of a flag word that are in the mask. A helper, not a plain `&`: written this way it gives the
    original's operand order.
-   File 1 only. */
+   Both games. */
 /* match: a helper, not a plain "&": it gives the original's operand order */
 static inline s32 IsFlagged(u16 set, s32 mask) {
     return set & mask;
@@ -128,7 +131,9 @@ static inline s32 IsFlagged(u16 set, s32 mask) {
 
 /* Starts character `a` walking through the door whose switch is `doorId`: picks its motion and the offset it starts
    from by the door's state and shape, and remembers where it began. `opener` 5 is a player opening the door.
-   File 1 only. */
+   File 2 gives a player a reach of 140, lets character 0x2D through, and has its own offsets for character 0x29
+   and the rest.
+   Both games. */
 void func_00550220(u8 opener, s32 doorId, DoorActor *a) {
     DoorTrigger *z;
     DoorTrigger *door;
@@ -172,10 +177,10 @@ void func_00550220(u8 opener, s32 doorId, DoorActor *a) {
             FlagWord_ClearTold(gOptionsScenario[1], door->id, 3);
             FlagWord_ClearTold(door->room2, door->id2, 3);
             if (IsFlagged(D_0048AFB4[gOptionsScenario[1]][0], 1 << door->id)) {
-                a->reach = DOOR_REACH;
+                a->reach = DOOR_REACH_PLAYER;
                 a->motion = D_0023A8F0[door->shape] + 0x1F;
             } else if (opener == 5 && a->character == gGame.playerNo) {
-                a->reach = DOOR_REACH;
+                a->reach = DOOR_REACH_PLAYER;
                 a->motion = D_0023A8F0[door->shape] + 0x1F;
             } else {
                 a->motion = D_0023A8F0[door->shape] + 1;
@@ -184,10 +189,10 @@ void func_00550220(u8 opener, s32 doorId, DoorActor *a) {
             break;
         case 1:
             if (opener == 5 && a->character == gGame.playerNo) {
-                a->reach = DOOR_REACH;
+                a->reach = DOOR_REACH_PLAYER;
                 a->motion = 0x2F;
             } else {
-                a->reach = DOOR_REACH;
+                a->reach = DOOR_REACH_PLAYER;
                 a->motion = 0x1A;
                 RoomCamera_SetOverride(2);
             }
@@ -196,10 +201,10 @@ void func_00550220(u8 opener, s32 doorId, DoorActor *a) {
             break;
         case 3:
             if (opener == 5 && a->character == gGame.playerNo) {
-                a->reach = DOOR_REACH;
+                a->reach = DOOR_REACH_PLAYER;
                 a->motion = 0x30;
             } else {
-                a->reach = DOOR_REACH;
+                a->reach = DOOR_REACH_PLAYER;
                 a->motion = 0x29;
                 RoomCamera_SetOverride(2);
             }
@@ -217,7 +222,11 @@ void func_00550220(u8 opener, s32 doorId, DoorActor *a) {
         flvecApplyMat33(offset, D_006D7600[door->shape], DOOR_MATRIX(door));
         break;
     case 2:
-        if (a->character != 1 && a->character != 0x29 && a->character != 0x16 && a->character != 0x2B) {
+        if (a->character != 1 && a->character != 0x29 && a->character != 0x16 && a->character != 0x2B
+#ifdef VERSION_F2
+            && a->character != 0x2D /* File 2 also lets character 0x2D through */
+#endif
+        ) {
             return;
         }
         a->doorModel = door->model;
@@ -242,6 +251,24 @@ void func_00550220(u8 opener, s32 doorId, DoorActor *a) {
             a->motion = 0x29;
             break;
         }
+#ifdef VERSION_F2
+        /* File 2 gives character 0x29 and everyone else their own offsets. */
+        switch (a->character) {
+        case 0x2B:
+            if (a->motion == 0x1A || a->motion == 0x29) {
+                flvecApplyMat33(offset, D_006D7630[door->shape], DOOR_MATRIX(door));
+            } else {
+                flvecApplyMat33(offset, D_006D76C0[door->shape], DOOR_MATRIX(door));
+            }
+            break;
+        case 0x29:
+            flvecApplyMat33(offset, D_00719580[door->shape], DOOR_MATRIX(door));
+            break;
+        default:
+            flvecApplyMat33(offset, D_00719550[door->shape], DOOR_MATRIX(door));
+            break;
+        }
+#else
         /* match: the offset call for D_006D76C0 is written in both branches, as the original has it twice */
         if (a->character == 0x2B) {
             if (a->motion == 0x1A || a->motion == 0x29) {
@@ -252,6 +279,7 @@ void func_00550220(u8 opener, s32 doorId, DoorActor *a) {
         } else {
             flvecApplyMat33(offset, D_006D76C0[door->shape], DOOR_MATRIX(door));
         }
+#endif
         break;
     }
     func_003404F0(a->pos, a->pos, offset);
@@ -259,7 +287,7 @@ void func_00550220(u8 opener, s32 doorId, DoorActor *a) {
     *(Vec3 *)a->startPos = *(Vec3 *)a->pos;
     a->atDoor = 1;
 }
-#endif
+
 u16 random_number(s32 n);
 extern u16 gOptionsScenario[];
 

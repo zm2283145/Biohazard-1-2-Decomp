@@ -6119,7 +6119,7 @@ game,Eff_SpawnBoneFollow65,0x54e930,392,version,src/game/not_sorted_yet/eff_spaw
 game,Eff_StepBoneFollow65Children,0x54eac0,288,version,src/game/not_sorted_yet/eff_spawn_bone_follow65_f2.c,False,False,True
 game,update_child_resource65_delay_follow_and_detach_work_candidate,0x54ebe0,1248,original,,False,False,True
 game,update_camera_adjusted_effect,0x54f0c0,328,version,src/game/not_sorted_yet/not_sorted_yet_31_f2.c,True,False,True
-game,func_00550220,0x54f210,1756,original,,False,False,True
+game,func_00550220,0x54f210,1756,shared,src/game/not_sorted_yet/not_sorted_yet_51.c,False,False,True
 game,func_005508A0,0x54f8f0,1104,original,,False,False,True
 game,Zone_PlaceActorAtLift,0x54fd40,412,shared,src/game/not_sorted_yet/not_sorted_yet_8.c,False,False,True
 game,Zone_GetKind6Value,0x54fee0,128,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
@@ -8151,7 +8151,7 @@ game,clear_interaction_flags_play_ab9_pair,0x6077e0,408,shared,src/game/player/p
 game,loop_ab9_pair_descriptor_plus_three,0x607980,364,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,play_ab9_pair_descriptor_plus_four,0x607af0,408,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_005FABC0,0x607c90,336,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
-game,func_00607DE0,0x607de0,436,original,,False,False,True
+game,actor_action_one_state56_align_mode0,0x607de0,436,shared,src/game/player/player_5.c,False,False,True
 game,complete_interaction_and_wait_timed,0x607fa0,516,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,play_visual33_exit_descriptors,0x6081b0,672,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_00608450,0x608450,2328,original,,False,False,True
@@ -10385,8 +10385,8 @@ game,Thanatos_Hidden,0x6cf620,24,version,src/game/scripts/scripts_f2.c,False,Fal
 game,func_006CF640,0x6cf640,32,version,src/game/scripts/scripts_f2.c,False,False,True
 game,func_006CF660,0x6cf660,1628,original,,False,False,True
 game,func_006CFCC0,0x6cfcc0,312,version,src/game/scripts/scripts_11_f2.c,False,False,True
-game,func_006CFE00,0x6cfe00,992,original,,False,False,True
-game,func_006D01E0,0x6d01e0,1612,original,,False,False,True
+game,Thanatos_RouteAheadStep,0x6cfe00,992,shared,src/game/enemies/thanatos/thanatos_6.c,False,False,True
+game,Thanatos_ReturnHomeStep,0x6d01e0,1612,shared,src/game/enemies/thanatos/thanatos_6.c,False,False,True
 game,func_006D0830,0x6d0830,188,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,func_006D08F0,0x6d08f0,92,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,func_006D0950,0x6d0950,92,version,src/game/scripts/scripts_11_f2.c,False,False,True

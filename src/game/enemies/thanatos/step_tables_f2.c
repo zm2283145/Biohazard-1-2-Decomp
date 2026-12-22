@@ -22,9 +22,9 @@ EnemyStep D_0074C830[12] = {
 EnemyStep jtbl_0074C860[5] = {
     func_006CF660,
     func_006CFCC0,
-    func_006CFE00,
-    func_006CFE00,
-    func_006D01E0,
+    Thanatos_RouteAheadStep,
+    Thanatos_RouteAheadStep,
+    Thanatos_ReturnHomeStep,
 };
 
 /* Attacks. */

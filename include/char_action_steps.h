@@ -148,7 +148,7 @@ void clear_interaction_flags_play_ab9_pair(DrawObjFull *o);
 void loop_ab9_pair_descriptor_plus_three(DrawObjFull *o);
 void play_ab9_pair_descriptor_plus_four(DrawObjFull *o);
 void func_005FABC0(DrawObjFull *o);
-void func_00607DE0(DrawObjFull *o);
+void actor_action_one_state56_align_mode0(DrawObjFull *o);
 void complete_interaction_and_wait_timed(DrawObjFull *o);
 void play_visual33_exit_descriptors(DrawObjFull *o);
 void func_00608D70(DrawObjFull *o);

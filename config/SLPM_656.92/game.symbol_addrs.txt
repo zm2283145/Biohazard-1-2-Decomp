@@ -991,3 +991,5 @@ Char_StepShoved3 = 0x005A2130; // type:func guess
 Crow_DescendAndLand2 = 0x006F4130; // type:func guess
 Crow_DiveAndLand2 = 0x006F5DE0; // type:func guess
 Crow_WaitReleaseTakeOff2 = 0x006F6940; // type:func guess
+D_00719550 = 0x00719550;
+D_00719580 = 0x00719580;

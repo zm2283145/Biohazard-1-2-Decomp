@@ -31,13 +31,17 @@ u16 random_number(s32 n);
 s8 Nav_NeighbourToward(f32 *out, const f32 *pos, s8 from, s32 limit, s8 group, s16 ang);
 s32 Thing_IsInView(Thing *t, f32 *to, u32 range);
 void or_primary_animation_track_flags_82(Thing *t);
+#ifdef VERSION_F2
+/* File 2's Thanatos turns with its own copy. */
+#define periodically_recompute_target_heading_and_return_limited_turn_step_candidate func_00613E30
+#endif
 s16 periodically_recompute_target_heading_and_return_limited_turn_step_candidate(Thing *t, void *pos, s32 a, u16 view,
                                                                                  s8 frames);
 
 /* The next point of its route. */
 typedef struct {
-    u8 pad0[VER(0xC44, 0xC44)];
-    Vec3 goal;              /* 0xC44 */
+    u8 pad0[VER(0xC44, 0xC60)];
+    Vec3 goal;              /* 0xC44, File 2 0xC60 */
 } GoalView;
 
 #ifdef VERSION_F1
@@ -74,11 +78,21 @@ void Thanatos_TurnAndWaitStep(Thing *t) {
     }
 }
 
+#endif
+
+#ifdef VERSION_F2
+/* File 2 reads the hidden flag as a signed byte. */
+#define TH_HIDDEN(t) (*(s8 *)&(t)->targetHidden)
+s32 func_006D4BB0(Thing *t);
+#else
+#define TH_HIDDEN(t) ((t)->targetHidden)
+#endif
 /* Action 1, steps 2 and 3: goes from node to node of the route map, each time taking the neighbour that lies most
    nearly ahead of it (Nav_NeighbourToward), and moves with motion 4. It starts over when the first node is out of
    view; it takes the next node when within 100 (0xBD4) and stops (func_006C4410) when there is none, when the next one
    is out of view or when its timer (D_0023B2F8) runs out. Looks for a target within 250 all the while.
-   File 1 only. */
+   File 2 gives the first step 120 more frames and counts down only when
+   the enemy is ours to run (func_006D4BB0). Both games. */
 void Thanatos_RouteAheadStep(Thing *t) {
     GoalView *g = (GoalView *)t;
     u8 started;
@@ -113,6 +127,9 @@ void Thanatos_RouteAheadStep(Thing *t) {
         return;
     case 0:
         t->act[2]++;
+#ifdef VERSION_F2
+        t->timer1 += (s16)(120 / gFrameStep); /* File 2 gives the timer 120 more frames */
+#endif
         if ((u16)t->layers[0].motion != 0x6E) {
             or_primary_animation_track_flags_82(t);
             func_006C4300(t, 4, 0, 0.0f, 10.0f);
@@ -140,7 +157,7 @@ void Thanatos_RouteAheadStep(Thing *t) {
             t->timer1 = D_0023B2F8[random_number(1) & 3];
             t->timer1 = t->timer1 / gFrameStep;
         }
-        if (t->targetHidden != 0) {
+        if (TH_HIDDEN(t) != 0) {
             t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
                 t->turnSpeed2, 0xE38, 0);
         } else {
@@ -157,14 +174,23 @@ void Thanatos_RouteAheadStep(Thing *t) {
         }
         return;
     }
+#ifdef VERSION_F2
+    if (func_006D4BB0(t) && --t->timer1 <= 0) { /* File 2 counts down only when the enemy is ours to run */
+#else
     if (--t->timer1 <= 0) {
+#endif
         func_006C4410(t);
     }
 }
-#endif
+
 
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
 s8 Nav_NextPoint(f32 *out, f32 *to, f32 *from);
+#ifdef VERSION_F2
+/* File 2's Thanatos has its own copies of these two (scripts_11_f2.c). */
+#define Thanatos_IsRouteSetToSavedPlace func_006D08F0
+#define func_006C0840 func_006D0830
+#endif
 u8 Thanatos_IsRouteSetToSavedPlace(Thing *t);
 void func_006C0840(Thing *t);
 s32 Thanatos_SlideToSpot(Thing *t, Vec3 *dst, s32 targetYaw, s32 dur);
@@ -177,21 +203,22 @@ extern f32 D_0023BFE4;
 
 /* Where it goes back to, and its heading there. */
 typedef struct {
-    u8 pad0[VER(0xC44, 0xC44)];
-    Vec3 goal;              /* 0xC44 */
-    u8 padC50[0xD14 - 0xC50];
-    Vec3 home;              /* 0xD14 */
+    u8 pad0[VER(0xC44, 0xC60)];
+    Vec3 goal;              /* 0xC44, File 2 0xC60 */
+    u8 padC50[VER(0xD14 - 0xC50, 0xD2C - 0xC6C)];
+    Vec3 home;              /* 0xD14, File 2 0xD2C */
     u8 padD20[0xD4C - 0xD20];
-    s16 homeYaw;            /* 0xD4C */
+    s16 homeYaw;            /* 0xD4C, File 2 0xD64 */
 } HomeView;
 
-#ifdef VERSION_F1
+
 /* Action 1, step 4: heads back to the place it has saved (0xD14), straight when nothing is in the way and by the
    route map's nodes otherwise, over twice its usual time. On the way it takes any other player it would notice within
    170 as its target (action 6, step 1, sub-step 5). Within 30 of the saved place it settles there (func_006C0840); at
    the last node it slides in with motion 5 (sub-step 4). It turns round (sub-steps 2 and 3) when the first point is out
    of view.
-   File 1 only. */
+   File 2 keeps the goal at 0xC60 and the saved place at 0xD2C, gives the first step 120 more frames and
+   counts down only when the enemy is ours to run. Both games. */
 void Thanatos_ReturnHomeStep(Thing *t) {
     HomeView *g = (HomeView *)t;
     s32 hit;
@@ -228,6 +255,9 @@ void Thanatos_ReturnHomeStep(Thing *t) {
         break;
     case 0:
         t->act[2]++;
+#ifdef VERSION_F2
+        t->timer1 += (s16)(120 / gFrameStep); /* as in Thanatos_RouteAheadStep */
+#endif
         if ((u16)t->layers[0].motion != 0x6E) {
             func_006C4300(t, 3, 0, 0.0f, 10.0f);
         } else {
@@ -239,7 +269,7 @@ void Thanatos_ReturnHomeStep(Thing *t) {
         for (gSharedLoopCounter = 0; gSharedLoopCounter < 4; gSharedLoopCounter++) {
             if (t->targetIndex != gSharedLoopCounter
                 && gate_related_actor_admission_by_room_owner_authority_candidate(t, &gPlayers[gSharedLoopCounter],
-                       0x4718, 0, 170.0f)) {
+                       0x4718, VER(0, 20), 170.0f)) { /* File 2 passes 20 */
                 D_0023BFF4 = (Thing *)&gPlayers[gSharedLoopCounter];
                 t->target = D_0023BFF4;
                 t->targetIndex = gSharedLoopCounter;
@@ -303,7 +333,7 @@ void Thanatos_ReturnHomeStep(Thing *t) {
         }
         return;
     }
-    if (t->targetHidden != 0) {
+    if (TH_HIDDEN(t) != 0) {
         t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
             (s16)(t->turnSpeed2 * 2), 0xE38, 0);
     } else {
@@ -313,11 +343,15 @@ void Thanatos_ReturnHomeStep(Thing *t) {
     if ((started & 0xFF) == 0) {
         tick_actor_animation_tracks_candidate(t, 1.0f);
     }
+#ifdef VERSION_F2
+    if (func_006D4BB0(t) && --t->timer1 <= 0) {
+#else
     if (--t->timer1 <= 0) {
+#endif
         func_006C4410(t);
     }
 }
-#endif
+
 
 extern u8 D_0023B2D0[8];
 u32 func_006C21E0(Thing *t);
