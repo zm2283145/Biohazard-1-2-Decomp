@@ -1808,8 +1808,9 @@ test_and_apply_related_actor_interaction_admission_candidate = 0x005765B0; // ty
 conditionally_encode_actor_action_and_flush_changed_record_candidate = 0x00576690; // type:func
 // src: BEHAVIOUR writes the room and, for event 0x33, the position into the net message and publishes it; only online
 EnemySet_RecordRoomChangeAndTell = 0x00576700; // type:func
+// src: BEHAVIOUR Moves an enemy set entry to where a door link leads and tells the other players
+EnemySet_MoveThroughLinkAndTell = 0x00576820; // type:func
 // src: COMMUNITY unverified community label (probable)
-update_actor_record_position_from_resolved_interaction_descriptor_candidate = 0x00576820; // type:func
 // src: BEHAVIOUR online only, unless scripted: queues a four-byte message about the enemy set for our player
 Enemy_TellOthersFlag = 0x005769F0; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -4656,10 +4657,11 @@ send_or_apply_scenario_flag_owner_byte = 0x0064BFC0; // type:func guess
 optionally_send_scene_ack_tuple_then_apply_local_ack_candidate = 0x0064C540; // type:func
 // src: COMMUNITY unverified community label (high)
 apply_received_scene_ack_tuple_for_packet_sender_candidate = 0x0064C5E0; // type:func
+// src: BEHAVIOUR Online, our own player tells the others its state (kind 1) or its item events (kind 7)
+Char_SendOwnState = 0x0064CF50; // type:func
 // src: COMMUNITY unverified community label (probable)
 serialize_actor_state_message_candidate = 0x0064C620; // type:func
 // src: COMMUNITY unverified community label (high)
-send_local_player_actor_full_or_auxiliary_state_event_candidate = 0x0064CF50; // type:func
 // src: COMMUNITY unverified community label (high)
 clear_actor_action_latches_and_send_compact_sequenced_event_candidate = 0x0064E360; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -4685,8 +4687,9 @@ initialize_claim_owner_arrays = 0x0064EE90; // type:func guess
 clear_four_pending_command_slots = 0x0064EF00; // type:func guess
 // src: COMMUNITY unverified community label (high)
 apply_pending_route_edge_values = 0x0064EF20; // type:func guess
+// src: BEHAVIOUR Moves a held switch counter and tells the others when the switch is still not done
+Switch_HoldCounter = 0x0064F1D0; // type:func
 // src: COMMUNITY unverified community label (high)
-apply_route_edge_auxiliary_value_and_serialize_type30_candidate = 0x0064F1D0; // type:func
 // src: COMMUNITY unverified community label (high)
 route_six_byte_type_six_two_argument = 0x0064F390; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -6674,6 +6677,8 @@ Thanatos_UpdateScripted = 0x006CFD10; // type:func
 Thanatos_ScriptedRouteAheadStep = 0x006D0D40; // type:func
 // src: BEHAVIOUR a scripted Thanatos walks its route node to node until it sees a target
 Thanatos_ScriptedPatrolWalkStep = 0x006D03B0; // type:func
+// src: BEHAVIOUR a scripted Thanatos may turn on a player: its current one when far above or below, or the first it can pick
+Thanatos_ScriptedTryRetarget = 0x006D0840; // type:func
 // src: BEHAVIOUR a scripted Thanatos leaps from waypoint to waypoint of its route
 Thanatos_ScriptedLeapAlongRoute = 0x006D1880; // type:func
 // src: BEHAVIOUR a scripted Thanatos walks after its target

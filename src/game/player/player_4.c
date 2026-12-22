@@ -798,6 +798,49 @@ void apply_pending_route_edge_values(void) {
         }
     }
 }
+
+extern s16 gRoomCounters[0x80][0x18];
+extern u8 D_004747CB[];
+
+/* Moves a held switch's counter by value (a fifth of it for a room's column 1 bit) and tells the others as
+   message 4 when the switch is still not done. A switch already done (column 0) only has its counter and its
+   running flag cleared. Online only.
+   File 1 only. */
+void Switch_HoldCounter(u8 room, u8 bit, s32 value) {
+    u32 b;
+    f32 f;
+    u8 *n;
+    SwitchMsg m;
+
+    if (is_session_submode_1_or_2() != 1) {
+        return;
+    }
+    b = 1 << (u8)bit;
+    if (D_0048AC10.rooms[room][0] & b) {
+        gRoomCounters[room][bit] = 0;
+        D_004747CB[bit * 0x60] = 0;
+        return;
+    }
+    n = &m.n;
+    *n = 0;
+    f = value;
+    if (D_0048AC10.rooms[room][1] & b) {
+        f /= 5.0f;
+    }
+    if (f < 1.0f) {
+        return;
+    }
+    RoomCounter_Decrease(room, bit, (s32)f);
+    if (!(D_0048AC10.rooms[gOptions.room][0] & b)) {
+        m.e[*n].value = (s32)f;
+        m.e[*n].bit = bit;
+        m.e[*n].room = room;
+        (*n)++;
+    }
+    m.type = 4;
+    m.len = 0x30;
+    func_001AF000(5, (NetMsg *)&m, 0, 2);
+}
 #ifdef VERSION_F2
 #undef RoomCounter_Decrease
 #endif

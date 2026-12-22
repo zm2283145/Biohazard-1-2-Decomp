@@ -134,7 +134,7 @@ void Char_DropHeldItems(DrawObjFull *o, s32 a);
 void Char_Recover(DrawObjFull *o, s32 what);
 s32 is_locally_controlled_actor(DrawObjFull *o);
 void announce_own_player_left_room(s32 player);
-void send_local_player_actor_full_or_auxiliary_state_event_candidate(DrawObjFull *o, s32 what);
+void Char_SendOwnState(DrawObjFull *o, u8 what);
 
 extern u8 D_00477A80[][0x10E0];
 extern u32 gVirusMax[];
@@ -571,8 +571,8 @@ void func_00637ED0(DrawObjFull *o) {
         }
         if (is_locally_controlled_actor(o) == 1) {
             announce_own_player_left_room(o->kind);
-            send_local_player_actor_full_or_auxiliary_state_event_candidate(o, 1);
-            send_local_player_actor_full_or_auxiliary_state_event_candidate(o, 7);
+            Char_SendOwnState(o, 1);
+            Char_SendOwnState(o, 7);
         }
     }
 }

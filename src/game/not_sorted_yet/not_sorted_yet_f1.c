@@ -979,6 +979,63 @@ void EnemySet_RecordRoomChangeAndTell(Thing *t, s32 room, s8 kind) {
     }
 }
 
+/* match: called with the pointer itself (the callee takes its low byte) */
+s32 unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(void *id, u8 *a, u8 *b, u8 *c);
+s8 Enemy_PickRoutePoint(f32 *pos, s8 to, s8 from);
+
+/* Moves an enemy's set entry to the room and place a door link leads to (a point of that room's route, or where it
+   was when there is none) and tells the other players; event 0x23 also carries v, the place and the route node.
+   Only in an online game when the enemy is not scripted and the link leads somewhere.
+   File 1 only. */
+void EnemySet_MoveThroughLinkAndTell(Thing *t, void *link, s8 kind, s16 v) {
+    EnemySet *rec;
+    f32 pos[3];
+    u8 ok;
+    u8 room;
+    u8 place;
+    u8 spare;
+
+    if (is_session_submode_1_or_2() == 0) {
+        return;
+    }
+    if (t->scripted == 1) {
+        return;
+    }
+    if (!unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(link, &ok, &room, &place)) {
+        return;
+    }
+    if (ok == 0) {
+        return;
+    }
+    gNetMsg[0] = kind;
+    gNetMsg[1] = D_006DC780[kind];
+    gNetMsg[3] = t->set;
+    rec = &gEnemySets[t->set];
+    if (Enemy_PickRoutePoint(pos, room, rec->room) < 0) {
+        pos[0] = rec->pos[0];
+        pos[1] = rec->pos[1];
+        pos[2] = rec->pos[2];
+    }
+    switch (kind) {
+    case 0x23:
+        *(s16 *)&gNetMsg[6] = v;
+        gNetMsg[4] = room;
+        gNetMsg[5] = place;
+        gNetMsg[0xF] = rec->routeNode;
+        spare = 0;
+        encode_float_xyz(pos, &gNetMsg[8], 0, &spare);
+        break;
+    }
+    rec->pos[0] = pos[0];
+    rec->pos[1] = pos[1];
+    rec->pos[2] = pos[2];
+    rec->room = room;
+    rec->place = place;
+    FIELD(rec, s16, 0x3E) = v;
+    rec->unk39 = 0;
+    Enemy_PublishNetMessage(t);
+}
+
 /* What sampling a piece's scene track gives: where it is, how big it is and how it is turned. */
 typedef struct {
     f32 translation[3];

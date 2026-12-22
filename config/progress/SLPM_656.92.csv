@@ -6239,7 +6239,7 @@ game,play_d2_d3_recovery_motion,0x558a30,436,shared,src/game/player/player_2.c,F
 game,play_d4_d5_two_stage_motion,0x558bf0,600,shared,src/game/player/player_3.c,False,False,True
 game,f2_func_00558E50,0x558e50,500,original,,False,False,True
 game,func_00559050,0x559050,492,original,,False,False,True
-game,func_00558440,0x559240,504,original,,False,False,True
+game,func_00558440,0x559240,504,draft,src/game/player/player_2.c,False,True,True
 game,allocate_eight_moving_work_variants_only_in_scenario1_room17,0x559440,188,shared,src/game/player/player_2.c,False,False,True
 game,scroll_room_work_effect,0x559500,280,shared,src/game/player/player_2.c,False,False,True
 game,func_00559620,0x559620,132,version,src/game/other_characters/other_characters_f2.c,False,False,True
@@ -6570,7 +6570,7 @@ game,select_interaction_response_code_from_actor_policy_and_contact_candidate,0x
 game,test_and_apply_related_actor_interaction_admission_candidate,0x57b050,496,version,src/game/player/player_45_f2.c,True,False,True
 game,func_0057B240,0x57b240,268,original,,False,False,True
 game,conditionally_encode_actor_action_and_flush_changed_record_candidate,0x57b350,108,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
-game,update_actor_record_position_from_resolved_interaction_descriptor_candidate,0x57b3c0,460,original,,False,False,True
+game,EnemySet_MoveThroughLinkAndTell,0x57b3c0,460,original,,False,False,True
 game,func_0057B590,0x57b590,416,original,,False,False,True
 game,Enemy_TellOthersFlag,0x57b730,116,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,send_once_actor_event_from_four_scenario_tables_candidate,0x57b7b0,180,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
@@ -8859,7 +8859,7 @@ game,func_0065CCD0,0x65ccd0,912,original,,False,False,True
 game,optionally_send_scene_ack_tuple_then_apply_local_ack_candidate,0x65d060,156,version,src/game/player/player_39_f2.c,False,False,True
 game,apply_received_scene_ack_tuple_for_packet_sender_candidate,0x65d100,56,shared,src/game/player/player_3.c,False,False,True
 game,serialize_actor_state_message_candidate,0x65d140,2584,draft,src/game/player/player_6.c,False,True,True
-game,send_local_player_actor_full_or_auxiliary_state_event_candidate,0x65db60,700,original,,False,False,True
+game,Char_SendOwnState,0x65db60,700,original,,False,False,True
 game,func_0065DE20,0x65de20,5436,original,,False,False,True
 game,clear_actor_action_latches_and_send_compact_sequenced_event_candidate,0x65f360,548,shared,src/game/player/player_6.c,False,False,True
 game,func_0065F590,0x65f590,100,version,src/game/player/player_32_f2.c,False,False,True

@@ -704,7 +704,7 @@ extern f32 D_0023C020;
 extern f32 D_0023C01C;
 extern f32 D_0023C018;
 u32 func_006D2B30(Thing *t);
-s32 func_006D0840(Thing *t);
+s32 Thanatos_ScriptedTryRetarget(Thing *t);
 s32 Scr_PickRangeAction(Thing *t);
 s32 func_006D4040(Thing *t, u8 kind);
 s8 Nav_NextPoint(f32 *out, f32 *to, f32 *from);
@@ -713,10 +713,71 @@ void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
 f32 Math_SafeSqrt(f32 x);
 
 #ifdef VERSION_F1
+s32 func_00604690(DrawObjFull *a, s16 idx);
+
+/* Whether a scripted Thanatos turns on a player now (then it starts action 2, step 3, and this gives 1). Only the
+   machine that runs it decides, and not while unk_D50 is set. Half the time it goes for its current target
+   (D_0023C028) when that one can be picked (func_00604690) and is more than 100 above or below it. Otherwise, with a
+   chance of 8 in 16 (1 in 16 once it is interested in any player), it takes the first player in its unkBB6 order
+   that it can pick.
+   File 1 only. */
+s32 Thanatos_ScriptedTryRetarget(Thing *t) {
+    s8 r;
+    s32 k;
+    s16 j;
+    s16 n;
+    s16 i;
+    f32 d;
+
+    if ((u8)Enemy_IsRunByThisMachine(t) == 0) {
+        return 0;
+    }
+    if (t->unk_D50 != 0) {
+        return 0;
+    }
+    if ((random_number(1) & 0xF) < 8 &&
+        func_00604690((DrawObjFull *)t, (s16)D_0023C028->kind == 1)) {
+        d = D_0023C028->pos[1] - t->pos[1];
+        if (!(d <= 100.0f) || d < -100.0f) {
+            t->act[0] = 2;
+            t->act[1] = 3;
+            t->act[2] = 0xFF;
+            t->act[3] = 0;
+            return 1;
+        }
+    }
+    for (j = 0, n = 0; j < 4; j++) {
+        if (t->interest[0][j] != 0) {
+            n = 7;
+        }
+    }
+    if ((random_number(1) & 0xF) < 8 - n) {
+        for (i = 0; k = i, k < 4; i++) {
+            r = func_00604690((DrawObjFull *)t, t->unkBB6[k]);
+            if (r == -1) {
+                continue;
+            }
+            if (r == 1) {
+                break;
+            }
+        }
+        if (r == 1) {
+            t->targetIndex = t->unkBB6[k];
+            t->target = D_0023C028 = (Thing *)&gPlayers[t->unkBB6[k]];
+            t->act[0] = 2;
+            t->act[1] = 3;
+            t->act[2] = 0xFF;
+            t->act[3] = 0;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 /* A scripted Thanatos's chase walk (a step from its tables): like Thanatos_ChaseWalkStep it walks after its
    target, by the route map (Nav_NextPoint) while func_006D4040 finds the way blocked, and starts running as soon as
    func_006D2B30 gives a speed (not while unkD65 is set). Once unkD48 has run out it may switch target
-   (func_006D0840) or, within 500, pick a range attack (Scr_PickRangeAction). It gives up (action 5) when its target
+   (Thanatos_ScriptedTryRetarget) or, within 500, pick a range attack (Scr_PickRangeAction). It gives up (action 5) when its target
    no longer interests it.
    File 1 only. */
 void Thanatos_ScriptedChaseWalkStep(Thing *t) {
@@ -754,7 +815,7 @@ void Thanatos_ScriptedChaseWalkStep(Thing *t) {
         if (t->unkD48 != 0) {
             break;
         }
-        if (func_006D0840(t)) {
+        if (Thanatos_ScriptedTryRetarget(t)) {
             return;
         }
         if (gate_related_actor_admission_by_room_owner_authority_candidate(t, D_0023C028, 0x4718, 0, 500.0f)
@@ -1124,7 +1185,7 @@ void func_006D3B60(Thing *t);
    most nearly ahead, steering at its own turn speed, and ends the action (func_006D3980) when there is no next node
    or its timer (D_0023B3D8) runs out. Unless unkD65 is set, a target within 250 makes it pick a calm action
    (func_006D3B60); in action 1 step 0 it then starts to run (motion 4) at the speed func_006D2B30 gives.
-   func_006D0840 may switch it to its target on the way.
+   Thanatos_ScriptedTryRetarget may switch it to its target on the way.
    File 1 only. */
 void Thanatos_ScriptedPatrolWalkStep(Thing *t) {
     RouteGoalView *g = (RouteGoalView *)t;
@@ -1181,7 +1242,7 @@ void Thanatos_ScriptedPatrolWalkStep(Thing *t) {
         t->timer0 = 60 / gFrameStep;
         break;
     case 1:
-        if (func_006D0840(t)) {
+        if (Thanatos_ScriptedTryRetarget(t)) {
             tick_actor_animation_tracks_candidate(t, 1.0f);
             return;
         }
@@ -1192,7 +1253,7 @@ void Thanatos_ScriptedPatrolWalkStep(Thing *t) {
             t->timer0 = 0;
             if (D_0023C018 <= 100.0f) {
                 t->node = t->nextNode;
-                if (func_006D0840(t)) {
+                if (Thanatos_ScriptedTryRetarget(t)) {
                     return;
                 }
                 t->nextNode = Nav_NeighbourToward(&g->goal.x, t->pos, t->node, 0, t->unkB9D, t->rot[1]);

@@ -129,7 +129,7 @@ void EvFlag_PutAsOurs(s32 id, s32 on);
 extern s8 D_0023C030;
 
 void func_006D3980(Thing *t);
-s32 func_006D0840(Thing *t);
+s32 Thanatos_ScriptedTryRetarget(Thing *t);
 extern s16 D_0070950A[];
 
 /* script_op_queue_actor_control: room script command, queue actor control.
@@ -528,7 +528,7 @@ void func_006D11C0(Thing *t) {
         }
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) != 0 && func_006D0840(t) == 0) {
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) != 0 && Thanatos_ScriptedTryRetarget(t) == 0) {
             func_006D3980(t);
         }
         break;

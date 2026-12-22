@@ -610,7 +610,7 @@ game	00575E40	475	select_interaction_response_code_from_actor_policy_and_contact
 game	005765B0	55	test_and_apply_related_actor_interaction_admission_candidate	C	603640
 game	00576690	27	conditionally_encode_actor_action_and_flush_changed_record_candidate	C	606500 6094A0
 game	00576700	69	EnemySet_RecordRoomChangeAndTell	C	60E940 6094A0
-game	00576820	115	update_actor_record_position_from_resolved_interaction_descriptor_candidate	left	5519C0 5CD370 60E940 6094A0
+game	00576820	115	EnemySet_MoveThroughLinkAndTell	C	5519C0 5CD370 60E940 6094A0
 game	005769F0	29	Enemy_TellOthersFlag	C	64FB70
 game	00576A70	45	send_once_actor_event_from_four_scenario_tables_candidate	C	64FF60 5769F0
 game	00576B30	97	EnemySet_MoveToRoomOnline	C	5CD370 60E940 578910
@@ -2781,7 +2781,7 @@ game	0064C130	258	Net_RecvFlagMsg	left	540370 5403A0 540670 540C00 540620 64E940
 game	0064C540	39	optionally_send_scene_ack_tuple_then_apply_local_ack_candidate	C	5C0DF0 5C0CF0
 game	0064C5E0	14	apply_received_scene_ack_tuple_for_packet_sender_candidate	C	5C0CF0
 game	0064C620	585	serialize_actor_state_message_candidate	left	6332D0 637150 634C00 636540
-game	0064CF50	124	send_local_player_actor_full_or_auxiliary_state_event_candidate	left	637150
+game	0064CF50	124	Char_SendOwnState	C	637150
 game	0064D140	1159	func_0064D140	left	634C00 556BD0 631F50 632D80 650150 6371D0 5C1240 5810E0 635920 636C70 5A4490 55C4E0 581560 5813A0 5C4900 5C4730 5C4B00 581B30 5C13D0 5C15E0 581A00 583880 5823A0 5C4400 5C4FB0 5C5560 5C4EE0 5C4270 5C5A90 5C5C00 5C5D10 6AD4C0 64F5C0
 game	0064E360	137	clear_actor_action_latches_and_send_compact_sequenced_event_candidate	C	
 game	0064E590	27	set_actor_room_object_reply_code	C	
@@ -2796,7 +2796,7 @@ game	0064EE00	34	decrement_remote_claim_timers	C	64E600
 game	0064EE90	27	initialize_claim_owner_arrays	C	64EF00
 game	0064EF00	5	clear_four_pending_command_slots	C	
 game	0064EF20	170	apply_pending_route_edge_values	C	540A30 5406B0 551820
-game	0064F1D0	110	apply_route_edge_auxiliary_value_and_serialize_type30_candidate	left	540A30
+game	0064F1D0	110	Switch_HoldCounter	C	540A30
 game	0064F390	24	route_six_byte_type_six_two_argument	C	
 game	0064F3F0	29	route_eight_byte_type_seven_three	C	
 game	0064F470	81	route_or_apply_selected_actor_resource_notification_and_peer_cache	C	6ACE70
@@ -4519,7 +4519,7 @@ game	006D0030	70	Thing_StepCameraSequence	C	58EC30
 game	006D0150	132	func_006D0150	C	60DFA0 6D36F0 6D3980
 game	006D0360	18	func_006D0360	C	576A70
 game	006D03B0	289	Thanatos_ScriptedPatrolWalkStep	C	604000 6D3B60 6D2B30 55C520 6D36F0 55C030 602480 6D3980 6055F0 6D0840 605690
-game	006D0840	141	func_006D0840	left	60EF30 604690
+game	006D0840	141	Thanatos_ScriptedTryRetarget	C	60EF30 604690
 game	006D0A80	95	func_006D0A80	C	6D36F0 55C030 6055F0
 game	006D0C00	78	func_006D0C00	C	6D36F0 55C030
 game	006D0D40	260	Thanatos_ScriptedRouteAheadStep	C	604000 602480 6D36F0 55C030 6055F0 55C520 5A9960 6D3980 605690

@@ -403,7 +403,7 @@ f2_func_0057A480 = 0x0057A480; // type:func
 select_interaction_response_code_from_actor_policy_and_contact_candidate = 0x0057A8E0; // type:func
 test_and_apply_related_actor_interaction_admission_candidate = 0x0057B050; // type:func
 conditionally_encode_actor_action_and_flush_changed_record_candidate = 0x0057B350; // type:func
-update_actor_record_position_from_resolved_interaction_descriptor_candidate = 0x0057B3C0; // type:func
+EnemySet_MoveThroughLinkAndTell = 0x0057B3C0; // type:func
 // src: BEHAVIOUR online only, unless scripted: queues a four-byte message about the enemy set for our player
 Enemy_TellOthersFlag = 0x0057B730; // type:func
 send_once_actor_event_from_four_scenario_tables_candidate = 0x0057B7B0; // type:func
@@ -1768,7 +1768,7 @@ Net_SendFlagWord = 0x0065CC40; // type:func
 optionally_send_scene_ack_tuple_then_apply_local_ack_candidate = 0x0065D060; // type:func
 apply_received_scene_ack_tuple_for_packet_sender_candidate = 0x0065D100; // type:func
 serialize_actor_state_message_candidate = 0x0065D140; // type:func
-send_local_player_actor_full_or_auxiliary_state_event_candidate = 0x0065DB60; // type:func
+Char_SendOwnState = 0x0065DB60; // type:func
 clear_actor_action_latches_and_send_compact_sequenced_event_candidate = 0x0065F360; // type:func
 request_or_release_timed_claim_slot_using_local_session_owner = 0x0065F600; // type:func
 claim_timed_slot = 0x0065F7B0; // type:func guess

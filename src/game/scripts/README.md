@@ -206,6 +206,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Thanatos_ScriptedJumpAtTarget` | A scripted Thanatos leaps up and comes down on its target |
 | `Thanatos_ScriptedChaseWalkStep` | A scripted Thanatos walks after its target, by the route map when the way is blocked |
 | `Thanatos_ScriptedPatrolWalkStep` | A scripted Thanatos walks its route node to node until it sees a target |
+| `Thanatos_ScriptedTryRetarget` | A scripted Thanatos may turn on a player: its current one when far above or below, or the first it can pick |
 | `Thanatos_ScriptedRouteAheadStep` | A scripted Thanatos's route step: from node to node of the route map, the neighbour most nearly ahead each time |
 | `func_006D1150` | Picks the actor's target and, when found, runs func_006D3B60 on it; otherwise sets the stop bit and runs the handler for the actor's substate |
 | `func_006D20F0` | Copies the target's position into the actor's route and runs the handler for its substate; without a target runs func_006D3980 instead |

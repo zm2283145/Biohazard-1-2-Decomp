@@ -163,7 +163,7 @@ extern u8 gFrameStep;
 void *lookup_record_route_sequence_for_type_bank_and_selector_candidate(void *rec);
 void advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(void *rec, void *seq);
 void Enemy_PickRoutePoint(Vec3 *out, s32 node, s32 scen);
-void update_actor_record_position_from_resolved_interaction_descriptor_candidate(Thing *t, void *b, s32 c, s16 d);
+void EnemySet_MoveThroughLinkAndTell(Thing *t, void *b, s32 c, s16 d);
 
 /* Saves the actor's action and step, starts the given ones with their timers (func_00562600) and sets its message
    number (0xC54) to 0x18.
@@ -1158,7 +1158,7 @@ void func_00707740(Thing *t, s8 a, void *b) {
         advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(&gEnemySets[t->set], seq);
     }
     Enemy_PickRoutePoint(&pt, a, (s8)t->scenario);
-    update_actor_record_position_from_resolved_interaction_descriptor_candidate(t, b, 0x23,
+    EnemySet_MoveThroughLinkAndTell(t, b, 0x23,
         (s16)(random_number(1) & 7));
 }
 

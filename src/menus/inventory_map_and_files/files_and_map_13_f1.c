@@ -8,6 +8,7 @@
 #include "gamedecl.h"
 #include "ver.h"
 #include "item.h"
+#include "uiscreen.h"
 
 /* Names inside the room archive, selected by the message language. */
 char D_0070DB08[] = "itmsg%03d.dat";
@@ -291,6 +292,79 @@ void remember_far_player_position(s32 p) {
         gMapDefinition->wait[p] = 0x5A;
     }
 }
+
+extern u8 D_00720BD5[];
+extern ItemSlot gRoomItems[];
+void fill_item_cell_text(ItemSlot *item, InvCell *out);
+
+/* Fills player n's item cells of the item screen from the player's pockets: the first four and, for a player in
+   state 6 who is not us, the extra ones after them, up to the player's item count (unk3109[n]). The pockets come from
+   the scene record instead when D_00720BD5[n] is 1. For our own player the 32 storage cells are filled as well. An
+   empty pocket clears its cell.
+   File 1 only. */
+#ifdef NON_MATCHING /* 18 words: registers only; the original keeps the player in s0 and the cell in s4 (here the other
+   way round) and walks the extra pockets in the player's register */
+void func_006AE0F0(s32 n) {
+    InvCell *cell;
+    u8 *ids;
+    s32 i;
+    DrawObjFull *p;
+    u8 flag;
+
+    p = &gPlayers[n];
+    cell = D_0023BFBC->items[n];
+    flag = D_00720BD5[n];
+    if (flag == 1) {
+        ids = (u8 *)&D_0048AC10 + n * 8 + 0x11D2;
+    } else {
+        ids = (u8 *)p + 0xC84;
+    }
+    if (n != gGamePlayerNo[0] && FIELD(p, u8, 0xB98) == 6 && flag != 1) {
+        for (i = 0; i < 4; i++) {
+            if (*ids != 0) {
+                fill_item_cell_text(&gRoomItems[*ids], cell);
+            } else {
+                memset(cell, 0, sizeof(InvCell));
+            }
+            ids++;
+            cell++;
+        }
+        ids = (u8 *)p + 0xC89;
+        for (; i < D_0023BFBC->unk3109[n]; i++) {
+            if (*ids != 0) {
+                fill_item_cell_text(&gRoomItems[*ids], cell);
+            } else {
+                memset(cell, 0, sizeof(InvCell));
+            }
+            ids++;
+            cell++;
+        }
+        return;
+    }
+    for (i = 0; i < D_0023BFBC->unk3109[n]; i++) {
+        if (*ids != 0) {
+            fill_item_cell_text(&gRoomItems[*ids], cell);
+        } else {
+            memset(cell, 0, sizeof(InvCell));
+        }
+        ids++;
+        cell++;
+    }
+    if (n == gGamePlayerNo[0]) {
+        ids = (u8 *)p + 0xC88;
+        cell = D_0023BFBC->storage;
+        for (i = 0; i < 32; i++) {
+            if (*ids != 0) {
+                fill_item_cell_text(&gRoomItems[*ids], cell);
+            } else {
+                memset(cell, 0, sizeof(InvCell));
+            }
+            ids++;
+            cell++;
+        }
+    }
+}
+#endif
 
 /* Clears 0x174 bytes of an object and marks it as in use.
    File 1 only. */

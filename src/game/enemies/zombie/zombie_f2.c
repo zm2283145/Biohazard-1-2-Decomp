@@ -74,7 +74,7 @@ s32 Enemy_IsRunByThisMachine();
 s32 lookup_record_route_sequence_for_type_bank_and_selector_candidate(EnemySet *set);
 void advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(EnemySet *set, s32 seq);
 void Enemy_PickRoutePoint(Vec3 *out, s32 node, s8 scen);
-void update_actor_record_position_from_resolved_interaction_descriptor_candidate(ActorD *a, s32 x, s32 c, s16 d);
+void EnemySet_MoveThroughLinkAndTell(ActorD *a, s32 x, s32 c, s16 d);
 void Vec3_Sub(f32 *out, const f32 *a, const f32 *b);
 void Enemy_EndAction(Thing *t);
 void select_actor_action_one_variant_from_session_mode_zero_candidate(Thing *t);
@@ -791,7 +791,7 @@ void Enemy45_MoveThroughDoor(ActorD *a, s8 node, s32 x) {
         advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(&gEnemySets[a->unkBB0], seq);
     }
     Enemy_PickRoutePoint(&pos, node, a->room);
-    update_actor_record_position_from_resolved_interaction_descriptor_candidate(a, x, 0x23, random_number(1) & 7);
+    EnemySet_MoveThroughLinkAndTell(a, x, 0x23, random_number(1) & 7);
     Enemy45_SetStep(a, 5, 1);
 }
 

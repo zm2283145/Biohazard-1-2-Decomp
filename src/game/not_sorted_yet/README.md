@@ -414,6 +414,7 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `Hit_ComputeDamage` | Works out the damage of a hit `rec` from `attacker` on `victim` (scaled by `scale`) and the class of reaction it asks for (0 to 2, written to `reactionOut`) |
 | `DoorZone_TouchPrompt` | Hands the character standing in a door's trigger zone the door's motion and facing; this machine's own character also marks the door as seen and notes the room ... |
 | `EnemySet_RecordRoomChangeAndTell` | Records a change to an enemy's set entry (its new room, and for event 0x33 the position it was last at) in the shared message and tells the other players; only ... |
+| `EnemySet_MoveThroughLinkAndTell` | Moves an enemy's set entry to where a door link leads and tells the other players |
 | `EnemySet_MoveToRoomOnline` | Moves an enemy's set entry to a room and tells the other players where it is (event 0x33); then refreshes the enemy the entry is linked to |
 | `Job_RunDialLock` | The three-digit dial lock: picks one of eight codes, turns the dial on the model as the player steps through the digits against a time limit (9000 frames), and ... |
 | `Job_RunLightPuzzleB` | The 4 by 4 light puzzle of Job_RunLightPuzzle with other start patterns, other toggle masks and other event flags (0x1EF and 0x11C when solved) |

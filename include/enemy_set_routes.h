@@ -50,7 +50,7 @@ void seed_record_route_work_timer(EnemySet *set, EnemySetRouteWork *work);
 void Npc_SendRouteArrivePacket(EnemySet *set, s32 to, s32 edge, s16 r);
 void write_record40_and_optionally_send_type39_event_candidate(EnemySet *set, u8 value);
 void advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(EnemySet *set, s8 *list);
-void apply_route_edge_auxiliary_value_and_serialize_type30_candidate(u8 node, u8 edge, s32 value);
+void Switch_HoldCounter(u8 node, u8 edge, s32 value);
 s32 choose_record_interaction_substate_or_prepare_route_relocation(void);
 s32 service_record_route_substates_waits_point_progress_and_pose_transitions(void *a, void *b);
 

@@ -47,7 +47,7 @@ void refresh_actor_b9b_class_from_flags_and_percentage_candidate(DrawObjFull *o)
 void Char_DropHeldItems(DrawObjFull *o, s32 a);
 s32 is_locally_controlled_actor(DrawObjFull *o);
 void announce_own_player_left_room(s32 id);
-void send_local_player_actor_full_or_auxiliary_state_event_candidate(DrawObjFull *o, s32 kind);
+void Char_SendOwnState(DrawObjFull *o, u8 kind);
 
 void instantiate_table_driven_render_effect_or_delayed_effect_spawner(s32 id, s32 on, f32 *pos, s16 *rot);
 
@@ -416,11 +416,11 @@ void publish_terminal_state(DrawObjFull *o) {
         o->act[2] = 0;
         o->act[3] = 0;
         Char_SaveStart(o);
-        send_local_player_actor_full_or_auxiliary_state_event_candidate(o, 1);
+        Char_SendOwnState(o, 1);
         o->itemEvents = 0;
         Char_DropHeldItems(o, 0);
         if (o->itemEvents != 0) {
-            send_local_player_actor_full_or_auxiliary_state_event_candidate(o, 7);
+            Char_SendOwnState(o, 7);
             o->itemEvents = 0;
         }
         o->status = status;

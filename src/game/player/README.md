@@ -376,6 +376,7 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `func_0064A670` | Empties the tables at 0x70F670, 0x70F770 and 0x70F7B0 and sets the first word of 0x70F670 to the options' word at 0x74 plus 0x6000 |
 | `dispatch_actor_67ce70_primary_motion_sound_variant_and_collision_crossings_candidate` | Plays the sounds, variant sounds and collision events of the 67ce70 actor's motions as their listed frames pass |
 | `apply_received_scene_ack_tuple_for_packet_sender_candidate` | A player told us it got an item (byte 2 who, byte 4 on which): marks it, online only |
+| `Char_SendOwnState` | Online, our own player tells the others its state (kind 1) or its item events (kind 7) |
 | `unregister_first_room_entity_matching` | Removes the first room entity with the given kind and id from the registry |
 | `copy_entire_room_entity_registry_state` | Copies the room entity registry (0x848 bytes) to the caller's buffer, or back from it when the flag is set |
 | `bind_effect_resource_id_model_index` | Binds an effect resource id to the actor and finds its model index in the catalogue |
@@ -408,6 +409,7 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `cancel_four_pending_commands` | Cancels the four pending commands of each player slot and tells the others, unless the session is idle |
 | `decrement_remote_claim_timers` | Counts down the timers of claims held by other players and releases a claim when its timer runs out |
 | `apply_pending_route_edge_values` | File 2 has 32 switches (at 0x4F00) and sends only the entries it fills |
+| `Switch_HoldCounter` | Moves a held switch's counter and tells the others when the switch is still not done |
 | `route_six_byte_type_six_two_argument` | Tells the others enemy i's unk2E (v) |
 | `route_eight_byte_type_seven_three` | Tells the others three bytes (a, b, c) as message 7 |
 | `apply_type_D_resource_notification_only` | For a message about our player (its byte 3): show_item_notice_lines with its word at 4 and bytes 2 and 6 |

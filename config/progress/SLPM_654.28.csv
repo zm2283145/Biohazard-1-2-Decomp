@@ -6013,7 +6013,7 @@ game,play_d2_d3_recovery_motion,0x557d00,440,shared,src/game/player/player_2.c,F
 game,play_d4_d5_two_stage_motion,0x557ec0,604,shared,src/game/player/player_3.c,False,False,True
 game,play_single_descriptor10_transition,0x558120,316,shared,src/game/player/player_4.c,False,False,True
 game,classify_rotated_side_offset_forward_probe_surface_bits_candidate,0x558260,472,draft,src/game/player/player_2.c,False,True,True
-game,func_00558440,0x558440,472,original,,False,False,True
+game,func_00558440,0x558440,472,draft,src/game/player/player_2.c,False,True,True
 game,allocate_eight_moving_work_variants_only_in_scenario1_room17,0x558620,188,shared,src/game/player/player_2.c,False,False,True
 game,scroll_room_work_effect,0x5586e0,280,shared,src/game/player/player_2.c,False,False,True
 game,set_cdd_metric_sixty_then_enter_primary_one_state_b9,0x558800,36,shared,src/game/player/player_2.c,False,False,True
@@ -6332,7 +6332,7 @@ game,select_interaction_response_code_from_actor_policy_and_contact_candidate,0x
 game,test_and_apply_related_actor_interaction_admission_candidate,0x5765b0,220,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,conditionally_encode_actor_action_and_flush_changed_record_candidate,0x576690,108,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,EnemySet_RecordRoomChangeAndTell,0x576700,276,version,src/game/not_sorted_yet/not_sorted_yet_f1.c,False,False,True
-game,update_actor_record_position_from_resolved_interaction_descriptor_candidate,0x576820,460,original,,False,False,True
+game,EnemySet_MoveThroughLinkAndTell,0x576820,460,version,src/game/not_sorted_yet/not_sorted_yet_f1.c,False,False,True
 game,Enemy_TellOthersFlag,0x5769f0,116,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,send_once_actor_event_from_four_scenario_tables_candidate,0x576a70,180,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,EnemySet_MoveToRoomOnline,0x576b30,388,version,src/game/not_sorted_yet/not_sorted_yet_f1.c,False,False,True
@@ -8503,7 +8503,7 @@ game,Net_RecvFlagMsg,0x64c130,1032,draft,src/game/player/player_5.c,False,True,T
 game,optionally_send_scene_ack_tuple_then_apply_local_ack_candidate,0x64c540,156,version,src/game/player/player_27_f1.c,False,False,True
 game,apply_received_scene_ack_tuple_for_packet_sender_candidate,0x64c5e0,56,shared,src/game/player/player_3.c,False,False,True
 game,serialize_actor_state_message_candidate,0x64c620,2340,draft,src/game/player/player_6.c,False,True,True
-game,send_local_player_actor_full_or_auxiliary_state_event_candidate,0x64cf50,496,original,,False,False,True
+game,Char_SendOwnState,0x64cf50,496,shared,src/game/player/player_3.c,False,False,True
 game,func_0064D140,0x64d140,4636,original,,False,False,True
 game,clear_actor_action_latches_and_send_compact_sequenced_event_candidate,0x64e360,548,shared,src/game/player/player_6.c,False,False,True
 game,set_actor_room_object_reply_code,0x64e590,108,shared,src/game/player/player_6.c,False,False,True
@@ -8518,7 +8518,7 @@ game,decrement_remote_claim_timers,0x64ee00,136,shared,src/game/player/player_4.
 game,initialize_claim_owner_arrays,0x64ee90,108,shared,src/game/player/player_11.c,False,False,True
 game,clear_four_pending_command_slots,0x64ef00,20,shared,src/game/player/player_11.c,False,False,True
 game,apply_pending_route_edge_values,0x64ef20,680,shared,src/game/player/player_4.c,False,False,True
-game,apply_route_edge_auxiliary_value_and_serialize_type30_candidate,0x64f1d0,440,original,,False,False,True
+game,Switch_HoldCounter,0x64f1d0,440,shared,src/game/player/player_4.c,False,False,True
 game,route_six_byte_type_six_two_argument,0x64f390,96,shared,src/game/player/player_4.c,False,False,True
 game,route_eight_byte_type_seven_three,0x64f3f0,116,shared,src/game/player/player_4.c,False,False,True
 game,route_or_apply_selected_actor_resource_notification_and_peer_cache,0x64f470,324,version,src/game/player/player_25_f1.c,False,False,True
@@ -9912,7 +9912,7 @@ game,rebuild_menu_player_list,0x6ad7a0,356,shared,src/menus/inventory_map_and_fi
 game,reset_selected_player_if_unlisted,0x6ad910,76,shared,src/menus/inventory_map_and_files/files_and_map_5.c,False,False,True
 game,func_006AD960,0x6ad960,1228,original,,False,False,True
 game,fill_item_cell_text,0x6ade30,704,version,src/menus/inventory_map_and_files/files_and_map_23_f1.c,False,False,True
-game,func_006AE0F0,0x6ae0f0,636,original,,False,False,True
+game,func_006AE0F0,0x6ae0f0,636,draft,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,True,True
 game,reset_item_screen_marks,0x6ae370,92,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,func_006AE3D0,0x6ae3d0,52,version,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,False,True
 game,func_006AE410,0x6ae410,16,version,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,False,True
@@ -10241,7 +10241,7 @@ game,Thing_StepCameraSequence,0x6d0030,280,shared,src/game/scripts/camera_step_s
 game,func_006D0150,0x6d0150,528,shared,src/game/scripts/scripts_24.c,False,False,True
 game,func_006D0360,0x6d0360,72,shared,src/game/scripts/scripts_2.c,False,False,True
 game,Thanatos_ScriptedPatrolWalkStep,0x6d03b0,1156,shared,src/game/scripts/scripts_24.c,False,False,True
-game,func_006D0840,0x6d0840,564,original,,False,False,True
+game,Thanatos_ScriptedTryRetarget,0x6d0840,564,shared,src/game/scripts/scripts_24.c,False,False,True
 game,func_006D0A80,0x6d0a80,380,shared,src/game/scripts/scripts_2.c,False,False,True
 game,func_006D0C00,0x6d0c00,312,version,src/game/scripts/scripts_11_f1.c,False,False,True
 game,Thanatos_ScriptedRouteAheadStep,0x6d0d40,1040,shared,src/game/scripts/scripts_24.c,False,False,True

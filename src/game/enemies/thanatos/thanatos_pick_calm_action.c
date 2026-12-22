@@ -17,7 +17,7 @@ extern Rec60 gEnemySets[];
 void *lookup_record_route_sequence_for_type_bank_and_selector_candidate(void *rec);
 void advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(void *rec, void *seq);
 void Enemy_PickRoutePoint(Vec3 *out, s32 node, s32 scen);
-void update_actor_record_position_from_resolved_interaction_descriptor_candidate(Thing *t, void *b, s32 c, s16 d);
+void EnemySet_MoveThroughLinkAndTell(Thing *t, void *b, s32 c, s16 d);
 void func_006C4410(void);
 void Enemy_ForgetTargets(Thing *t);
 void PlayerFlag_Put(s32 flag, s32 a, s32 b);
@@ -105,7 +105,7 @@ void func_006C31B0(Thing *t, s8 a, void *b) {
         advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(&gEnemySets[t->set], seq);
     }
     Enemy_PickRoutePoint(&pt, a, (s8)t->scenario);
-    update_actor_record_position_from_resolved_interaction_descriptor_candidate(t, b, 0x23, random_number(1) & 7);
+    EnemySet_MoveThroughLinkAndTell(t, b, 0x23, random_number(1) & 7);
 }
 
 #endif

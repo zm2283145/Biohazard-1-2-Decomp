@@ -119,7 +119,7 @@ void *lookup_record_route_sequence_for_type_bank_and_selector_candidate(void *re
 void advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(void *rec, void *seq);
 void Enemy_PickRoutePoint(Vec3 *out, s32 node, s32 scen);
 s32 Enemy_SetScenarioEventFlag(s32 a, s32 b);
-void update_actor_record_position_from_resolved_interaction_descriptor_candidate(Thing *t, void *b, s32 c, s16 d);
+void EnemySet_MoveThroughLinkAndTell(Thing *t, void *b, s32 c, s16 d);
 
 /* Turns the zombie toward its route goal while it walks; when its wait ends it picks what to do next and may start
    another motion.
@@ -854,6 +854,6 @@ void Zombie_FinishRouteToDoor(Thing *t, s8 node, void *desc) {
         advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(gEnemySets + v->route * 0x60, seq);
     }
     Enemy_PickRoutePoint(&pt, node, FIELD(t, s8, 0x1E2));
-    update_actor_record_position_from_resolved_interaction_descriptor_candidate(t, desc, 0x23, random_number(1) & 7);
+    EnemySet_MoveThroughLinkAndTell(t, desc, 0x23, random_number(1) & 7);
     Enemy_EnterState(t, 7, 2);
 }

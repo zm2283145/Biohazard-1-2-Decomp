@@ -134,7 +134,7 @@ s32 get_first_room_owner(u16 room);
 s32 is_locally_controlled_actor(ActorD *a);
 s32 is_session_submode_1_or_2(void);
 s32 select_interaction_response_code_from_actor_policy_and_contact_candidate(ActorD *t, s32 range, s32 a, f32 far);
-void send_local_player_actor_full_or_auxiliary_state_event_candidate(ActorD *a, s32 kind);
+void Char_SendOwnState(ActorD *a, s32 kind);
 s32 test_registry_entity_owned_by_current_local_actor(s32 a, s32 slot);
 s32 test_actor_flags_and_mode_specific_resource_action_blocking_candidate(ActorD *a, u8 what);
 void select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(ActorD *a, s32 motion, f32 start, f32 blend);
@@ -1093,9 +1093,9 @@ void kill_player_actor(s32 restore) {
     p->act[3] = 0;
     Char_SaveStart(p);
     p->unkBB8.word |= 0x400000;
-    send_local_player_actor_full_or_auxiliary_state_event_candidate(p, 1);
+    Char_SendOwnState(p, 1);
     if (p->unkD96 != 0) {
-        send_local_player_actor_full_or_auxiliary_state_event_candidate(p, 7);
+        Char_SendOwnState(p, 7);
         p->unkD96 = 0;
     }
     if (restore == 1) {
@@ -1199,11 +1199,11 @@ void publish_terminal_state(ActorD *a) {
         a->act[2] = 0;
         a->act[3] = 0;
         Char_SaveStart(a);
-        send_local_player_actor_full_or_auxiliary_state_event_candidate(a, 1);
+        Char_SendOwnState(a, 1);
         a->unkD96 = 0;
         Char_DropHeldItems(a, 0);
         if (a->unkD96 != 0) {
-            send_local_player_actor_full_or_auxiliary_state_event_candidate(a, 7);
+            Char_SendOwnState(a, 7);
             a->unkD96 = 0;
         }
         a->unkBB8.word = savedFlags;

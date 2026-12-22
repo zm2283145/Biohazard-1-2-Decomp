@@ -608,7 +608,7 @@ game	0057A8E0	475	select_interaction_response_code_from_actor_policy_and_contact
 game	0057B050	124	test_and_apply_related_actor_interaction_admission_candidate	C	639F10 63C9E0 57DEA0 57E260 57B240 57E190
 game	0057B240	67	func_0057B240	left	57E050 57E3B0
 game	0057B350	27	conditionally_encode_actor_action_and_flush_changed_record_candidate	C	6E7E20 6E7C90
-game	0057B3C0	115	update_actor_record_position_from_resolved_interaction_descriptor_candidate	left	550AC0 5CE480 6F01D0 6E7C90
+game	0057B3C0	115	EnemySet_MoveThroughLinkAndTell	left	550AC0 5CE480 6F01D0 6E7C90
 game	0057B590	104	func_0057B590	left	5CE480 6F01D0 6E7C90
 game	0057B730	29	Enemy_TellOthersFlag	C	660A90
 game	0057B7B0	45	send_once_actor_event_from_four_scenario_tables_candidate	C	660E80 57B730
@@ -2897,7 +2897,7 @@ game	0065CCD0	228	func_0065CCD0	left	543370 5433B0 5436A0 543CE0 543650 65F950 6
 game	0065D060	39	optionally_send_scene_ack_tuple_then_apply_local_ack_candidate	C	5C55E0 5C54F0
 game	0065D100	14	apply_received_scene_ack_tuple_for_packet_sender_candidate	C	5C54F0
 game	0065D140	646	serialize_actor_state_message_candidate	left	638BB0 638E50 63C250 63CC60 63A440 63BD60
-game	0065DB60	175	send_local_player_actor_full_or_auxiliary_state_event_candidate	left	63C250 63CC60
+game	0065DB60	175	Char_SendOwnState	left	63C250 63CC60
 game	0065DE20	1359	func_0065DE20	left	63A440 637960 638950 661080 63CCE0 5C5B30 585BE0 63B140 63C6D0 5A4BF0 55EFB0 586650 586060 585EA0 5C9090 5C8EC0 5C9280 588D30 5896A0 5439A0 5867A0 5C5D10 5C5F40 586500 588720 5871E0 5C8BB0 5C9740 5C9CE0 5C9670 5C8A20 5CA1F0 5CA3C0 5CA4D0 68BBD0 6BCE70 6604F0
 game	0065F360	137	clear_actor_action_latches_and_send_compact_sequenced_event_candidate	C	
 game	0065F590	25	func_0065F590	C	

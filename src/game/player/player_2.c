@@ -393,6 +393,58 @@ u8 classify_rotated_side_offset_forward_probe_surface_bits_candidate(DrawObjFull
 }
 #endif
 
+#ifdef NON_MATCHING /* 2 words: the original stores hit.y before o->pos[0] at the end; stores in that order in C make it keep the address of hit.y in a register */
+/* Wall probe helpers. */
+static inline void Wall_Set(f32 *v, f32 x, f32 y, f32 z) {
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+}
+
+static inline void Wall_AddPos(f32 *v, f32 *p) {
+    v[0] += p[0];
+    v[1] += p[1];
+    v[2] += p[2];
+}
+
+/* Moves a character off a wall ahead of it: a probe at height 10 from its position to 100 ahead along its facing,
+   against every collision kind; on a hit it is put 41 back from the hit point towards where it came from, at its own
+   height.
+   File 1 only. */
+void func_00558440(DrawObjFull *o) {
+    Vec3 hit;
+    Vec3 normal;
+    Vec3 a;
+    Vec3 b;
+    Vec3 c;
+    s32 kind;
+    f32 *py;
+    f32 *pz;
+
+    Wall_Set(&a.x, 0.0f, 10.0f, 0.0f);
+    Wall_Set(&b.x, 0.0f, 10.0f, 100.0f);
+    flvecRotY(&a.x, kTwoPi * (s32)(u16)o->unk92 / 65536.0f);
+    flvecRotY(&b.x, kTwoPi * (s32)(u16)o->unk92 / 65536.0f);
+    py = &o->pos[1];
+    pz = &o->pos[2];
+    a.x += o->pos[0];
+    a.y += *py;
+    a.z += *pz;
+    b.x += o->pos[0];
+    b.y += *py;
+    b.z += *pz;
+    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+            &a.x, &b.x, &hit.x, &normal.x, -1, 0, &kind)) {
+        Wall_Set(&c.x, 0.0f, 0.0f, 41.0f);
+        flvecRotY(&c.x, kTwoPi * (s32)(u16)(o->unk92 + 0x8000) / 65536.0f);
+        o->pos[0] = hit.x + c.x;
+        hit.y = o->pos[1];
+        *py = hit.y + c.y;
+        *pz = hit.z + c.z;
+    }
+}
+#endif
+
 /* Plays the motion of step 0xD2 or 0xD3, turns a quarter turn to that step's side and goes back to step 0xCD.
    Both games. */
 void play_d2_d3_recovery_motion(DrawObjFull *o) {

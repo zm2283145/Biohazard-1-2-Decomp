@@ -51,7 +51,7 @@ extern EnemySet gEnemySets[];
 void *lookup_record_route_sequence_for_type_bank_and_selector_candidate(void *rec);
 void advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(void *rec, void *seq);
 void Enemy_PickRoutePoint(Vec3 *out, s32 node, s32 scen);
-void update_actor_record_position_from_resolved_interaction_descriptor_candidate(Thing *t, void *b, s32 c, s16 d);
+void EnemySet_MoveThroughLinkAndTell(Thing *t, void *b, s32 c, s16 d);
 extern u32 gEventFlags[];
 s32 dispatch_interaction_update_mode_zero_through_five_adapter_candidate(s32 mode, s32 id, Thing *t);
 extern s16 D_0070951C[];
@@ -360,7 +360,7 @@ void func_006D35A0(Thing *t, s8 a, void *b) {
         advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(&gEnemySets[t->set], seq);
     }
     Enemy_PickRoutePoint(&pt, a, (s8)t->scenario);
-    update_actor_record_position_from_resolved_interaction_descriptor_candidate(t, b, 0x23,
+    EnemySet_MoveThroughLinkAndTell(t, b, 0x23,
         (s16)(random_number(1) & 7));
 }
 

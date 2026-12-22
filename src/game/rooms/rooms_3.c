@@ -53,7 +53,7 @@ s32 Enemy_SetScenarioEventFlag(s32 a, s32 b);
 s8 Enemy_PickRoutePoint(f32 *pos, s8 to, s8 from);
 void Npc_SendRouteArrivePacket(void *e, s32 to, s32 edge, s32 r);
 s32 get_enemy_type_route_value(EnemySet *e);
-void apply_route_edge_auxiliary_value_and_serialize_type30_candidate(u8 id, u8 edge, s32 value);
+void Switch_HoldCounter(u8 id, u8 edge, s32 value);
 s32 choose_record_interaction_substate_or_prepare_route_relocation(void *a, void *b);
 s32 func_005A1250(void);
 s32 publish_fixed_scenario_spawn_xyz_when_record_gate_is_set(void *a, void *b);
@@ -311,8 +311,8 @@ s32 service_bidirectional_route_edge_auxiliary_updates_before_node_transition(En
     if (--w->unk12 <= 0) {
         aux = (s16)get_enemy_type_route_value(e);
         w->unk12 = read_record_type_route_wait_parameter_candidate(e);
-        apply_route_edge_auxiliary_value_and_serialize_type30_candidate(from, edgeA, aux);
-        apply_route_edge_auxiliary_value_and_serialize_type30_candidate(to, edgeB, aux);
+        Switch_HoldCounter(from, edgeA, aux);
+        Switch_HoldCounter(to, edgeB, aux);
     }
     if (test_route_edge_bit_in_node_halfword_offset_six_candidate((u16)to, edgeA) == 0 &&
         test_route_edge_bit_in_node_halfword_offset_zero_candidate((u16)to, edgeA) == 0) {

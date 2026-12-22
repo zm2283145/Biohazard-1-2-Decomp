@@ -203,7 +203,7 @@ s16 func_346C50(f32 *from, f32 *to);
 s32 Char_TestPickTarget(DrawObjFull *o, DrawObjFull *other, f32 *bound,
     s32 mode);
 s32 Char_DropHeldItems(DrawObjFull *o, s32 a);
-void send_local_player_actor_full_or_auxiliary_state_event_candidate(DrawObjFull *o, s32 kind);
+void Char_SendOwnState(DrawObjFull *o, u8 kind);
 extern u8 D_0048C007[];
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 s32 test_actor_flags_and_mode_specific_resource_action_blocking_candidate(DrawObjFull *o, u8 what);
@@ -1500,9 +1500,9 @@ void force_player_terminal_state(s32 restore) {
     p->act[3] = 0;
     Char_SaveStart(p);
     p->status |= 0x1000;
-    send_local_player_actor_full_or_auxiliary_state_event_candidate(p, 1);
+    Char_SendOwnState(p, 1);
     if (p->itemEvents != 0) {
-        send_local_player_actor_full_or_auxiliary_state_event_candidate(p, 7);
+        Char_SendOwnState(p, 7);
         p->itemEvents = 0;
     }
     if (restore == 1) {
@@ -1942,6 +1942,89 @@ void apply_received_scene_ack_tuple_for_packet_sender_candidate(u8 *p) {
         Msg_MarkPlayerAcknowledged(p[2], p + 4);
     }
 }
+
+#ifdef VERSION_F1 /* File 2's is longer */
+/* The original calls it with no argument (it reads whatever is left in a0). */
+u8 classify_selected_actor_stat_percent();
+
+/* Online, our own player tells the others its state: kind 1 its action, place, facing, health, status and the
+   rest of what they show (clearing status bit 0x8000000 first), kind 7 what it did with items this frame. Kind 0 and
+   other characters send nothing.
+   File 1 only. */
+void Char_SendOwnState(DrawObjFull *o, u8 kind) {
+    struct {
+        u8 kind;
+        u8 len;
+        u8 unk2;
+        u8 unk3;
+        u8 data[0x3C];
+    } m;
+    s32 pri = 4;
+
+    if (!is_session_submode_1_or_2()) {
+        return;
+    }
+    switch (o->type) {
+    case 0:
+        if (o->kind != gGame.playerNo) {
+            return;
+        }
+        break;
+    default:
+        return;
+    }
+    m.unk3 = 0;
+    m.unk2 = 0;
+    switch (kind) {
+    case 0:
+        return;
+    case 1:
+        pri = 4;
+        o->status &= ~0x8000000;
+        m.kind = kind;
+        m.len = 0x2C;
+        m.data[0] = o->act[0];
+        m.data[1] = o->act[1];
+        m.data[2] = o->act[2];
+        m.data[3] = o->act[3];
+        m.data[0x20] = o->room;
+        *(f32 *)&m.data[4] = o->pos[0];
+        *(f32 *)&m.data[8] = o->pos[1];
+        *(f32 *)&m.data[0xC] = o->pos[2];
+        *(s16 *)&m.data[0x10] = o->unk92;
+        *(s16 *)&m.data[0x12] = o->hp;
+        *(s32 *)&m.data[0x14] = o->status;
+        m.data[0x18] = o->handItem;
+        m.data[0x19] = FIELD(o, u8, 0xC7F);
+        m.data[0x1A] = FIELD(o, u8, 0xC80);
+        m.data[0x1B] = FIELD(o, u8, 0xCB0);
+        *(s16 *)&m.data[0x1C] = FIELD(o, s16, 0xBC8);
+        *(s16 *)&m.data[0x1E] = FIELD(o, s16, 0xCD4);
+        m.data[0x21] = FIELD(o, u8, 0xCDC);
+        m.data[0x23] = classify_selected_actor_stat_percent();
+        m.data[0x24] = FIELD(o, u8, 0xCAA);
+        m.data[0x25] = FIELD(o, u8, 0xCAB);
+        if (o->flags & 0x20000000) {
+            m.data[0x26] = 1;
+        } else {
+            m.data[0x26] = 0;
+        }
+        break;
+    case 7:
+        m.kind = kind;
+        m.len = 0xC;
+        pri = 4;
+        *(u16 *)&m.data[0] = o->itemEvents;
+        m.data[2] = o->itemA;
+        m.data[3] = o->itemB;
+        m.data[4] = o->itemHolder;
+        m.data[5] = o->unkDA5;
+        m.data[6] = FIELD(o, u8, 0xC7F);
+        break;
+    }
+    func_001AF000(o->kind + 1, (u8 *)&m, 0, pri);
+}
+#endif
 
 /* Removes the first room entity with the given kind and id from the registry.
    Both games. */

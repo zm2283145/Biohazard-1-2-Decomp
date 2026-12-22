@@ -116,7 +116,7 @@ void func_00709E40(ActorF2 *a, f32 blend);
 void func_0070DE40(ActorF2 *a, u8 x, u8 y);
 s32 func_0070FC40(ActorF2 *a, s32 x, s32 y);
 void Enemy_PickRoutePoint(Vec3 *out, s32 node, s32 scen);
-void update_actor_record_position_from_resolved_interaction_descriptor_candidate(ActorF2 *a, void *b, s32 c, s16 d);
+void EnemySet_MoveThroughLinkAndTell(ActorF2 *a, void *b, s32 c, s16 d);
 extern ActorF2 *gEnemyList;
 void apply_three_signed_angles_to_selected_model_node_matrix40(ActorF2 *t, u8 node, s16 *ang);
 void func_00703860(ActorF2 *t);
@@ -706,7 +706,7 @@ void func_00701590(ActorF2 *a, s32 node, s32 slot) {
     Vec3 pos;
 
     Enemy_PickRoutePoint(&pos, (s8)node, (s8)a->room);
-    update_actor_record_position_from_resolved_interaction_descriptor_candidate(a, (void *)slot, 0x23,
+    EnemySet_MoveThroughLinkAndTell(a, (void *)slot, 0x23,
                                                                               (s16)(random_number(1) & 7));
 }
 
