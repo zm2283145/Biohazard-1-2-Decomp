@@ -6,7 +6,11 @@
 #include "netwk_ver.h"
 
 /* The record of the match just played (lbs_send_rule.c), as words for the copy. */
+#ifdef VERSION_F1_US
+typedef struct { u32 a[0x27]; } NetBlock84;     /* US File 1: 0x9C bytes (SLUS_207.65 cnLBS_Set_BattleResult) */
+#else
 typedef struct { u32 a[0x21]; } NetBlock84;
+#endif
 
 extern NetBlock84 D_0064CA94[];
 

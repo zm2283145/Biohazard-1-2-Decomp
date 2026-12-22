@@ -715,7 +715,7 @@ void _cnet_RecvFromLbs_NoticeChatMessage(void) {
     memset(&CnetSys_w.chat, 0, sizeof(CnetSys_w.chat));
     GetRecvData8(&CnetSys_w.chat.d, GetRecvData8(&CnetSys_w.chat.c, GetRecvData8(&CnetSys_w.chat.b,
         GetRecvData8(&CnetSys_w.chat.a, GetRecvDataOption3(CnetSys_w.chat.msg, 0x100,
-        GetRecvDataOption3(CnetSys_w.chat.x, 0x10, GetRecvDataOption3(CnetSys_w.chat.from, 8, recv_work)))))));
+        GetRecvDataOption3(CnetSys_w.chat.x, 0x10, GetRecvDataOption3(CnetSys_w.chat.from, sizeof(CnetSys_w.chat.from), recv_work)))))));
     _cnetEvent_JumpCallBack(5, 0);
 }
 
@@ -743,7 +743,7 @@ void _cnet_RecvFromLbs_NoticeChatMessageTU(void) {
     memset(&CnetSys_w.chat, 0, sizeof(CnetSys_w.chat));
     GetRecvData8(&CnetSys_w.chat.d, GetRecvData8(&CnetSys_w.chat.c, GetRecvData8(&CnetSys_w.chat.b,
         GetRecvData8(&CnetSys_w.chat.a, GetRecvDataOption3(CnetSys_w.chat.msg, 0x100,
-        GetRecvDataOption3(CnetSys_w.chat.x, 0x10, GetRecvDataOption3(CnetSys_w.chat.from, 8, recv_work)))))));
+        GetRecvDataOption3(CnetSys_w.chat.x, 0x10, GetRecvDataOption3(CnetSys_w.chat.from, sizeof(CnetSys_w.chat.from), recv_work)))))));
     _cnetEvent_JumpCallBack(0x2A, 0);
 }
 

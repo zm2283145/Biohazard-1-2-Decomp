@@ -178,7 +178,11 @@ typedef struct CNET_RULETBL {   /* room rule allocation table at CnetSys_w+0x6E4
     CNET_RULEENT e[32]; /* 0x04 */
 } CNET_RULETBL;
 typedef struct CNET_CHAT {
+#ifdef VERSION_F1_US
+    char from[0x10];    /* 0x00 sender: US File 1's user ids are 0x10 bytes (SLUS_207.65 cnLBS_Get_ChatMessage) */
+#else
     char from[8];       /* 0x00 sender */
+#endif
     char x[0x14];       /* 0x08 */
     char msg[0x100];    /* 0x1C text */
     u8 a, b, c, d;      /* 0x11C */
