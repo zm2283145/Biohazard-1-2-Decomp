@@ -333,6 +333,7 @@ def placements(functions, base, text, data=b""):
             index[key].append(i)
     found = defaultdict(list)
     data_base = base + len(text)
+    candidates = []
     for f in functions:
         n = len(f.code)
         if n < 32:
@@ -344,11 +345,22 @@ def placements(functions, base, text, data=b""):
             symbols = references(f, text[off:off + n])
             if symbols is not None and rodata_matches(f, base + off, symbols, data, data_base):
                 choices.append((base + off, symbols))
-        if len(choices) != 1:
-            continue
-        address, symbols = choices[0]
+        if choices:
+            candidates.append((f, choices))
+    # A body that fits at several addresses (twins that differ only in what they call or load) takes the one
+    # whose references agree with the functions that fit at one address only, when exactly one does.
+    def entry(f, address):
         k = bisect_right(calls, address)
-        if address in starts and (k == len(calls) or calls[k] >= address + n):
+        return address in starts and (k == len(calls) or calls[k] >= address + len(f.code))
+
+    unique = {f.name: choices[0][0] for f, choices in candidates if len(choices) == 1 and entry(f, choices[0][0])}
+    for f, choices in candidates:
+        if len(choices) > 1:
+            agree = [c for c in choices if any(unique.get(s) == a for s, a in c[1].items())
+                     and all(unique.get(s, a) == a for s, a in c[1].items())]
+            choices = agree if len(agree) == 1 else []
+        if len(choices) == 1 and entry(f, choices[0][0]):
+            address, symbols = choices[0]
             found[address].append((f, symbols))
     end = 0
     placed = []
