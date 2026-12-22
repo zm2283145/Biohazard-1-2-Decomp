@@ -401,6 +401,174 @@ s32 run_dnas_reconnect_yes_no(void) {
     return r;
 }
 #endif
+#ifndef VERSION_F2
+extern s32 D_0068C670[];
+extern s32 D_0023C244;
+s32 Net_LoadOverlay(void);
+void Ncm_spr_DNAS_set(void);
+void Ncm_spr_PRG_BAR_set(void);
+void Ncm_spr_DNAS_ERR_set(void);
+s32 start_cancel_check(s16 *heldFrames);
+s32 func_007437E0(s8 *step, s16 *time, s16 *progress, s8 install);
+
+#define NET_DNAS_STEP (*(s8 *)&net_common_w.unk2[1])  /* 0x03: the DNAS check's own step */
+#define NET_DNAS_STATE net_common_w.unkA[0xB]          /* 0x15 */
+
+#ifdef NON_MATCHING /* 1 word off (355 against 354): the original loads the 1 of the step test into a0 in the delay slot
+                       of the test for 2; mine loads it into v1 after a nop */
+/* The DNAS disc check screen: loads the overlay, fades in, shows the DNAS window and progress bar while
+   func_007437E0 runs the check (holding cancel stops it), then fades out. Returns 1 when the check passed, -1 after
+   the error message when it failed.
+   File 1 only. */
+s32 func_0058B3D0(void) {
+    s32 r = 0;
+    s32 res;
+
+    switch (net_common_w.step) {
+    case 0:
+        if (Net_LoadOverlay() != 0) {
+            net_common_w.step++;
+            Net_setBGcolor(0);
+            Net_fade_kill();
+            net_common_w.fade = 0x1E;
+        }
+        break;
+    case 1:
+        if (--net_common_w.fade == 0) {
+            NET_DNAS_STEP = 0;
+            net_common_w.step++;
+            net_common_w.wait = 0;
+            NET_DNAS_STATE = 0;
+        }
+        break;
+    case 2:
+        if (close_net_screens_when_ready() != 0) {
+            net_common_w.step++;
+        }
+        break;
+    case 3:
+        if (net_ready_flag_get() != 0) {
+            net_common_w.step++;
+        }
+        break;
+    case 4:
+        if (Net_fade_execute(0, 0x14, 0) != 0) {
+            net_common_w.wait = 0;
+            net_common_w.step = 0xA;
+            net_common_w.fade = 0xA;
+            NET_DNAS_STEP = 0;
+            D_0068C670[0] = 0;
+            Ncm_spr_BG_set();
+            Ncm_spr_set_diarog_b();
+            Ncm_spr_DNAS_set();
+            Ncm_spr_PRG_BAR_set();
+        }
+        break;
+    case 0xA:
+        if (--net_common_w.fade <= 0) {
+            net_common_w.step = 5;
+            NET_DNAS_STATE = 1;
+            net_common_w.fade = 0;
+            NET_CHOICE = 0;
+        }
+        break;
+    case 5:
+        if (start_cancel_check(&NET_CHOICE) != 0) {
+            net_common_w.fade = 0x1E;
+        }
+        res = func_007437E0(&NET_DNAS_STEP, &net_common_w.fade, &net_common_w.wait, 0);
+        if (res < 0) {
+            net_common_w.unk2[0] = 0;
+            net_common_w.step = 0xF;
+            net_common_w.fade = 0x38;
+            NET_DNAS_STATE = 2;
+            NET_DNAS_STEP = 0;
+            D_0068C670[0] = D_0023C244;
+        } else if (res > 0) {
+            net_common_w.unk2[0] = 0;
+            net_common_w.step = 0xB;
+            net_common_w.fade = 0x18;
+            NET_DNAS_STATE = 3;
+            NET_DNAS_STEP = 0;
+        }
+        break;
+    case 9:
+        if (--net_common_w.fade <= 0) {
+            net_common_w.step = 8;
+            net_common_w.fade = 0xA;
+            net_common_w.wait = 0;
+            Ncm_spr_kill(0x4000);
+            Ncm_spr_kill(0x8000);
+            Ncm_spr_kill(0x2000000);
+            Ncm_spr_kill(0x2000);
+            Ncm_spr_kill(0x400);
+        }
+        break;
+    case 0xB:
+        if (--net_common_w.fade <= 0) {
+            net_common_w.step = 0x14;
+            net_common_w.wait = 0;
+            net_common_w.fade = 0;
+            Ncm_spr_kill(0x2000);
+        }
+        break;
+    case 8:
+        if (--net_common_w.fade <= 0) {
+            net_common_w.step = 100;
+            net_common_w.wait = 0x13B;
+            net_common_w.fade = 0xD2;
+            Ncm_spr_set_diarog_b();
+            Ncm_spr_DNAS_ERR_set();
+        }
+        break;
+    case 0xF:
+        if (--net_common_w.fade <= 0) {
+            net_common_w.wait = 0;
+            net_common_w.step = 9;
+            net_common_w.fade = 0x2D;
+            NET_DNAS_STATE = 3;
+        }
+        break;
+    case 100:
+        if (--net_common_w.wait <= 0) {
+            net_common_w.step++;
+        } else if (net_common_w.wait <= net_common_w.fade && is_confirm_pressed() != 0) {
+            net_common_w.step++;
+        }
+        break;
+    case 0x65:
+        if (Net_fade_execute(0, 0x14, 1) != 0) {
+            net_common_w.step++;
+        }
+        break;
+    case 0x66:
+        if (Net_fade_check() != 0) {
+            break;
+        }
+        net_common_w.step++;
+        Ncm_spr_kill_all();
+    case 0x67:
+        r = -1;
+        break;
+    case 0x14:
+        if (Net_fade_execute(0, 0x14, 1) != 0) {
+            net_common_w.step++;
+        }
+        break;
+    case 0x15:
+        if (Net_fade_check() != 0) {
+            break;
+        }
+        net_common_w.step++;
+        Ncm_spr_kill_all();
+    case 0x16:
+        r = 1;
+        break;
+    }
+    return r;
+}
+#endif
+#endif
 /* The join screen's yes or no question: opens the dialog once the screens are ready, with the cursor on no, moves it
    with up and down, and fades the screen out on yes. Returns 1 for yes, -1 for no or cancel, 0 while the dialog is
    open.

@@ -154,6 +154,8 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `end_net_fade` | Ends the screens' fade at once: the test it asks, is_fade_step_done, always says the fade is done |
 | `use_net_picture` | Makes picture i of the network screens the texture drawn with; returns 0 when it is not loaded |
 
+Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check screen, 1 word off).
+
 ### [network_screens_f2.c](network_screens_f2.c)
 
 **File 2 only.**
