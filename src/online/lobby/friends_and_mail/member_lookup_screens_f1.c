@@ -157,7 +157,7 @@ void init_member_id_keyboard(u8 *w, s8 *step) {
     step[1]++;
     step[2] = 0;
     SoftKeyboard_pos_set(76.0f, 0x118);
-    SoftKeyboard_set(1, 6, 6, (char *)w + 0xF0A);
+    SoftKeyboard_set(1, 6, 6, (char *)w + NFU(0xF0A));
 }
 
 /* Reads the ID keyboard: when the ID is confirmed it looks it up in the saved list and copies that member's comment;
@@ -166,16 +166,16 @@ void init_member_id_keyboard(u8 *w, s8 *step) {
 void func_005B7590(u8 *w, s8 *step) {
     s32 i;
     NetPadState *pad = &gNetPad;
-    s32 r = SoftKeyboard_move(w + 0xF0A, pad->unk0, pad->unk8 | pad->unk10);
+    s32 r = SoftKeyboard_move(w + NFU(0xF0A), pad->unk0, pad->unk8 | pad->unk10);
 
     switch ((s8)r) {
     case 0:
         break;
     case 1:
-        memset(w + 0xF12, 0, 0x14);
-        i = find_first_name_row((NetListName *)tmp_friend_data, 0x32, (char *)w + 0xF0A);
+        memset(w + NFU(0xF12), 0, 0x14);
+        i = find_first_name_row((NetListName *)tmp_friend_data, 0x32, (char *)w + NFU(0xF0A));
         if (i != -1) {
-            strncpy((char *)w + 0xF12, (char *)&((NetListName *)tmp_friend_data)[i].name[8], 0x10);
+            strncpy((char *)w + NFU(0xF12), (char *)&((NetListName *)tmp_friend_data)[i].name[NET_ID_LEN], 0x10);
         }
     case -1:
         step[0] = 1;
@@ -797,7 +797,7 @@ void func_005B8890(NET_RES(res)) {
 /* Returns 1 when the typed member ID is exactly 6 characters long.
    File 1 only. */
 s32 UserSearch_IsIdLengthValid(u8 *o) {
-    if (((s8 *)o)[0xF0A] != 0 && strlen((char *)o + 0xF0A) == 6) {
+    if (((s8 *)o)[NFU(0xF0A)] != 0 && strlen((char *)o + NFU(0xF0A)) == 6) {
         return 1;
     }
     return 0;
@@ -1230,9 +1230,9 @@ void apply_saved_member_selection(u8 *screen, s8 *state) {
     if (*(s32 *)(state + 0x18) < 0) {
         switch (state[8]) {
         case 0:
-            memset(screen + 0xF09, 0, 0x9D);
-            strncpy((char *)screen + 0xF0A, (char *)tmp_friend_data + (state[7] + state[6]) * 0x30, 8);
-            strncpy((char *)screen + 0xF12, (char *)tmp_friend_data + (state[7] + state[6]) * 0x30 + 8, 0x10);
+            memset(screen + NFU(0xF09), 0, US_F1(0xA5, 0x9D));
+            strncpy((char *)screen + NFU(0xF0A), (char *)tmp_friend_data + (state[7] + state[6]) * NET_FRIEND_SIZE, NET_ID_LEN);
+            strncpy((char *)screen + NFU(0xF12), (char *)tmp_friend_data + (state[7] + state[6]) * NET_FRIEND_SIZE + NET_ID_LEN, 0x10);
             state[0] = 1;
             state[1] = 0;
             state[2] = 0;

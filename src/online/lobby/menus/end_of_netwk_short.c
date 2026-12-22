@@ -1187,9 +1187,9 @@ s32 upsert_pending_contact_rows(u8 *w, s8 *s) {
     s32 found = 0;
 
     for (i = 0; i < s[5]; i++) {
-        u8 *e = &D_006BF0E0[i * 0x30];
+        u8 *e = &D_006BF0E0[i * NET_FRIEND_SIZE];
 
-        if (func_005AB210(tmp_friend_data, e, e + 8) != -1) {
+        if (func_005AB210(tmp_friend_data, e, e + NET_ID_LEN) != -1) {
             found = 1;
             func_005AB2F0(tmp_friend_data, e);
         }
@@ -1208,9 +1208,9 @@ s32 upsert_pending_contact_rows(u8 *w, s8 *s) {
     s32 i;
 
     for (i = 0; i < s[5]; i++) {
-        u8 *e = &D_006BF0E0[i * 0x30];
+        u8 *e = &D_006BF0E0[i * NET_FRIEND_SIZE];
 
-        if (func_005AB210(tmp_friend_data, e, e + 8) != -1) {
+        if (func_005AB210(tmp_friend_data, e, e + NET_ID_LEN) != -1) {
             func_005AB2F0(tmp_friend_data, e);
         }
     }
@@ -1225,7 +1225,7 @@ void FriendData_CopyToTemp(void);
 s32 save_net_settings_lobby_screen(void);
 
 /* A friend list row (0x30 bytes). */
-typedef struct { char name[8]; char comment[0x10]; s32 unk18; u8 unk1C[0x14]; } NetFriend;
+typedef struct { char name[NET_ID_LEN]; char comment[0x10]; s32 unk18; u8 unk1C[0x14]; } NetFriend;
 typedef struct { s8 step; u8 unk1[4]; s8 count; } NetFriendStep;
 extern char D_008B9120[];
 s32 read_shop_slot(s8 id, s8 *a, s8 *b, void *name, void *second);
@@ -1261,7 +1261,7 @@ s32 collect_contact_identities(void *front, NetFriendStep *s) {
                     (*met)++;
                 }
             } else if (add != 0) {
-                strncpy(((NetFriend *)D_006BF0E0)[s->count].name, name, 8);
+                strncpy(((NetFriend *)D_006BF0E0)[s->count].name, name, NET_ID_LEN);
                 strncpy(((NetFriend *)D_006BF0E0)[s->count].comment, comment, 0x10);
                 ((NetFriend *)D_006BF0E0)[s->count].unk18 = 0;
                 s->count++;

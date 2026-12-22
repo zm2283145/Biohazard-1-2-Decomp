@@ -115,8 +115,8 @@ typedef struct NetFrontWork {
     u8 unk97F[0x981 - 0x97F];
     u8 unk981;                      /* 0x981: a message is waiting */
     s8 unk982;                      /* 0x982: frames it shows, counted up to 0 */
-    u8 unk983[0xF0A - 0x983 + NETFRONT_US(BY_GAME(0x50, 0x70))];
-    char unkF0A[0xF26 - 0xF0A];     /* 0xF0A */
+    u8 unk983[0xF0A - 0x983 + NETFRONT_US(BY_GAME(0x48, 0x70))];
+    char unkF0A[0xF26 - 0xF0A + NETFRONT_US(BY_GAME(8, 0))]; /* 0xF0A: the member id looked up */
     char unkF26[0xFA7 - 0xF26];     /* 0xF26 */
     u8 unkFA7;                      /* 0xFA7 */
     u16 unkFA8;                     /* 0xFA8: the three levels of the lobby chosen (LobbyReq_EnterLevels) */

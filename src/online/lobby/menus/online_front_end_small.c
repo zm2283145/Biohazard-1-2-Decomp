@@ -1897,18 +1897,18 @@ void func_00542DD0(void) {
 
 /* Both games. */
 void copy_temp_friends_to_cnfile(void) {
-    memcpy(CNFile, tmp_friend_data, 0x960);
+    memcpy(CNFile, tmp_friend_data, NET_FRIENDS_SIZE);
 }
 
 /* Both games. */
 void restore_friends_from_temp(void) {
-    memcpy(Friend_data, tmp_friend_data, 0x960);
+    memcpy(Friend_data, tmp_friend_data, NET_FRIENDS_SIZE);
 }
 
 /* Copies the friend list into the temporary friend buffer.
    Both games. */
 void FriendData_CopyToTemp(void) {
-    memcpy(tmp_friend_data, Friend_data, 0x960);
+    memcpy(tmp_friend_data, Friend_data, NET_FRIENDS_SIZE);
 }
 
 /* Both games. */

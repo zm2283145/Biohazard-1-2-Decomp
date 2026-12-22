@@ -67,7 +67,7 @@ void func_005B98C0(u8 *screen) {
             found = find_first_name_row(tmp_friend_data, 0x32, log->from[i]);
             if (found == -1) {
                 D_006A7330[list->count].state = 0;
-            } else if (strncmp((char *)tmp_friend_data + found * 0x30 + 8, log->name[i], 0x10) == 0) {
+            } else if (strncmp((char *)tmp_friend_data + found * NET_FRIEND_SIZE + NET_ID_LEN, log->name[i], 0x10) == 0) {
                 D_006A7330[list->count].state = 2;
             } else {
                 D_006A7330[list->count].state = 3;

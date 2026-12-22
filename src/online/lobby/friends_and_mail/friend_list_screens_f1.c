@@ -107,7 +107,7 @@ void func_005B9040(void) {
         if (list[5] >= 7 || i < list[5]) {
             ui_draw_set_color(0x10);
             memset(buf, 0, 0x40);
-            strncpy(buf, ((NetFriendRow *)tmp_friend_data)[i + list[7]].name, 8);
+            strncpy(buf, ((NetFriendRow *)tmp_friend_data)[i + list[7]].name, NET_ID_LEN);
             y = &D_005E9C10[i];
             draw_lobby_text(0x70, *y, 0, buf);
             ui_draw_set_color(0x11);
