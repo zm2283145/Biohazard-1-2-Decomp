@@ -1161,7 +1161,7 @@ dialog_open_set = 0x00591D60; // type:func
 dialog_close_set = 0x00591DA0; // type:func
 // src: BEHAVIOUR draws the countdown in two full-width digits
 Net_DrawCountdown = 0x00591DC0; // type:func
-func_00595450 = 0x00591EF0; // type:func
+save_net_settings_lobby_screen = 0x00591EF0; // type:func
 save_net_settings_card_screen = 0x005925D0; // type:func
 mc_bs_chg = 0x00592C20; // type:func
 init_card_work = 0x00592CB0; // type:func

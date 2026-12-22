@@ -483,6 +483,192 @@ s32 dnas_connect_state_machine(void) {
     }
     return r;
 }
+void *memset(void *, int, int);
+s32 net_shot_ok_ck(s32 pad);
+void McActCheckSet();
+void create_predefined_modal_text_callback(s32);
+void request_modal_close_by_id_or_all_marker(s32);
+void create_modal_with_choice_cursor(s32, void *);
+extern u8 D_0068C619[];
+
+/* The lobby's save of the network settings: copies the settings into the save buffer, checks the card and saves
+   the icon and the settings, with the lobby's message windows for each stage and for the card's errors. Returns 1
+   when saved, -1 when given up.
+   Both games. */
+s32 save_net_settings_lobby_screen(void) {
+    s32 r = 0;
+
+    switch (net_common_w.unk7C) {
+    case 0:
+        net_common_w.unk3 = 0;
+        net_common_w.unk7C++;
+        Net_McWorkInit();
+        net_common_w.unk79 = net_common_w.unkD;
+        memset((void *)(D_00306608[0] + 0x20000), 0, 0x1BEC);
+        memcpy((void *)(D_00306608[0] + 0x20000), CNFile, 0x1BEC);
+        dialog_open_set(1, 0x1D);
+        break;
+    case 1:
+        if (func_00593730(0) != 0) {
+            net_common_w.unk3 = 0;
+            net_common_w.unk4 = 0xA;
+            net_common_w.unk7C++;
+            init_card_work();
+            net_common_w.unk7A = load_network_card_icon_asset(D_00306608[0] + 0x40000);
+            net_common_w.unk4 = 0xA;
+            net_common_w.unkA = 0;
+            start_card_save(D_00306608[0] + 0x20000);
+        }
+        break;
+    case 2:
+        net_common_w.unkA = run_card_job();
+        switch (net_common_w.unkA) {
+        case -0xFB:
+        case 0:
+            dialog_close_set(3);
+            break;
+        case -1:
+            break;
+        case -0x100:
+            dialog_close_set(0x3C);
+            break;
+        case -0xFF:
+            dialog_close_set(0x1E);
+            break;
+        case -0xFC:
+        case -0xFD:
+        case -0xFE:
+            dialog_close_set(0x46);
+            break;
+        }
+        break;
+    case 3:
+        dialog_open_set(4, 0x31);
+        save_net_settings(D_00306608[0] + 0x20000);
+        break;
+    case 4:
+        net_common_w.unkA = run_card_job();
+        if (net_common_w.unkA != -1) {
+            dialog_close_set(5);
+        }
+        break;
+    case 5:
+        switch (net_common_w.unkA) {
+        case 0:
+            dialog_open_set(6, 0x32);
+            break;
+        default:
+            net_common_w.unk7C = 0x3C;
+            net_common_w.unk7D = 0;
+            break;
+        }
+        break;
+    case 6:
+        net_common_w.unk7C++;
+        net_common_w.unk4 = 0x96;
+    case 7:
+        if (--net_common_w.unk4 < 0x79) {
+            if (net_common_w.unk4 == 0 || net_shot_ok_ck(0) != 0) {
+                dialog_close_set(0x5A);
+            }
+        }
+        break;
+    case 0x1E:
+        dialog_open_set(0x1F, 0x2C);
+        McActCheckSet();
+        break;
+    case 0x1F:
+        Net_DrawCountdown();
+        if (step_card_check() != 0) {
+            dialog_close_set(0);
+        } else if (net_shot_ok_ck(0) != 0 || net_common_w.unk6 == 0) {
+            dialog_close_set(0x5C);
+        }
+        break;
+    case 0x28:
+        dialog_open_set(0x29, 0x2D);
+        start_card_check();
+        break;
+    case 0x29:
+        Net_DrawCountdown();
+        if (step_card_check() == 0) {
+            net_common_w.unk7C = 0x1F;
+        } else if (net_shot_ok_ck(0) != 0 || net_common_w.unk6 == 0) {
+            dialog_close_set(0x5C);
+        }
+        break;
+    case 0x32:
+        dialog_open_set(0x33, 0x68);
+        break;
+    case 0x33:
+        Net_DrawCountdown();
+        if (net_shot_ok_ck(0) != 0) {
+            dialog_close_set(0x5B);
+        } else if (net_common_w.unk6 == 0) {
+            dialog_close_set(0x5C);
+        }
+        break;
+    case 0x3C:
+        dialog_open_set(0x33, 0x23);
+        break;
+    case 0x46:
+        dialog_open_set(0x29, 0x72);
+        McActCheckSet();
+        break;
+    case 0x5A:
+        r = 1;
+    clear:
+        net_common_w.unk7D = 0;
+        net_common_w.unk7C = 0;
+        break;
+    case 0x5B:
+        r = -1;
+        goto clear;
+    case 0x5C:
+        r = -1;
+        goto clear;
+    case 0x64:
+        net_common_w.unk7C++;
+        create_predefined_modal_text_callback(net_common_w.unk7E);
+        break;
+    case 0x65:
+        if (--net_common_w.unk4 == 0) {
+            net_common_w.unk7C = net_common_w.unk7D;
+            net_common_w.unk7D = 0;
+        }
+        break;
+    case 0x6E:
+        net_common_w.unk7C++;
+        net_common_w.unk4 = 3;
+        request_modal_close_by_id_or_all_marker(net_common_w.unk7E);
+        break;
+    case 0x6F:
+        if (--net_common_w.unk4 == 0) {
+            net_common_w.unk7C = net_common_w.unk7D;
+            net_common_w.unk7D = 0;
+        }
+        break;
+    case 0x78:
+        net_common_w.unk7C++;
+        create_modal_with_choice_cursor(net_common_w.unk7E, D_0068C619);
+        break;
+    case 0x79:
+        if (--net_common_w.unk4 == 0) {
+            net_common_w.unk7C = net_common_w.unk7D;
+            net_common_w.unk7D = 0;
+        }
+        break;
+    case 0x82:
+        net_common_w.unk7C++;
+        break;
+    case 0x83:
+        if (--net_common_w.unk4 == 0) {
+            net_common_w.unk7C = 0x6E;
+        }
+        break;
+    }
+    return r;
+}
 /* The network settings save screen: checks the card, saves the icon and the settings with a dialog for each
    stage, and shows the card error's message when one fails. Returns 1 when saved, -1 when given up.
    File 1 only. */

@@ -1752,6 +1752,8 @@ load_net_settings_from_card = 0x005C6600; // type:func
 run_net_settings_save_screen = 0x00597740; // type:func
 // src: BEHAVIOUR the network settings save screen with its dialogs
 save_net_settings_card_screen = 0x00595B30; // type:func
+// src: BEHAVIOUR the lobby's save of the network settings, with the lobby's message windows
+save_net_settings_lobby_screen = 0x00595450; // type:func
 // src: BEHAVIOUR shows the yes/no dialog and returns the choice
 run_join_yes_no = 0x0058B040; // type:func
 // src: MH1-SYM 0x002687C0

@@ -18,7 +18,7 @@ void request_bank12_sound_by_event(s32);
 void request_modal_close_by_id_or_all_marker(s32);
 s32 func_005AB210(void *, char *, char *);
 void copy_temp_friends_to_cnfile(void);
-s32 func_00595450(void);
+s32 save_net_settings_lobby_screen(void);
 void FriendData_CopyToTemp(void);
 void restore_friends_from_temp(void);
 void FriendMarks_Update(NetF2Friend *list);
@@ -99,7 +99,7 @@ s32 Mailbox_StepAddSenderToFriends(NetF2Work *w, NetF2Dialog *d) {
     case 7:
         switch (d->sub) {
         case 0:
-            r = func_00595450();
+            r = save_net_settings_lobby_screen();
             if (r != 0) {
                 if (r < 0) {
                     FriendData_CopyToTemp();

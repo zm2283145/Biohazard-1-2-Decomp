@@ -199,7 +199,7 @@ void func_00543610(u8 *, s32, s32);
 void copy_temp_friends_to_cnfile();
 void restore_friends_from_temp();
 void FriendData_CopyToTemp();
-s32 func_00595450();
+s32 save_net_settings_lobby_screen();
 void MatchEntry_Reset();
 s32 MatchEntry_Cancel(u8 *, SavedMemberMenu *);
 s32 MatchEntry_Enter(u8 *, SavedMemberMenu *);
@@ -286,7 +286,7 @@ void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m) {
             break;
         }
         case 2: {
-            if ((r = func_00595450()) != 0) {
+            if ((r = save_net_settings_lobby_screen()) != 0) {
                 MatchEntry_Reset(w, m);
                 if (r < 0) {
                     m->part = 10;

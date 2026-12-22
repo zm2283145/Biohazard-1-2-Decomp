@@ -1215,7 +1215,7 @@ s32 upsert_pending_contact_rows(u8 *w, s8 *s) {
 void copy_temp_friends_to_cnfile(void);
 void restore_friends_from_temp(void);
 void FriendData_CopyToTemp(void);
-s32 func_00595450(void);
+s32 save_net_settings_lobby_screen(void);
 
 /* A friend list row (0x30 bytes). */
 typedef struct { char name[8]; char comment[0x10]; s32 unk18; u8 unk1C[0x14]; } NetFriend;
@@ -1265,7 +1265,7 @@ s32 collect_contact_identities(void *front, NetFriendStep *s) {
     return 0;
 }
 
-/* Waits for func_00595450 and closes the window as it answered; 1 once done.
+/* Waits for save_net_settings_lobby_screen and closes the window as it answered; 1 once done.
    Both games. */
 s32 presence_list_net_tick(s32 unused, s8 *state) {
     s32 result;
@@ -1276,7 +1276,7 @@ s32 presence_list_net_tick(s32 unused, s8 *state) {
         state[1]++;
         break;
     case 1:
-        result = func_00595450();
+        result = save_net_settings_lobby_screen();
         if (result != 0) {
             state[1]++;
             if (result < 0) {

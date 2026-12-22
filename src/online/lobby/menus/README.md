@@ -105,7 +105,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `func_005D5B30` |  |
 | `upsert_pending_contact_rows` |  |
 | `collect_contact_identities` | Takes in the four players of the match: their comment into the friend list (counting the meeting), or, for a new one that read_shop_slot allows, a row of the ... |
-| `presence_list_net_tick` | Waits for func_00595450 and closes the window as it answered; 1 once done |
+| `presence_list_net_tick` | Waits for save_net_settings_lobby_screen and closes the window as it answered; 1 once done |
 | `show_notice_one_second` | Shows modal message 0x7A, waits 60 frames, closes the modal (id 0x4C) and moves on to the next step |
 | `func_005D29E0` | The lobby list's reply: asks for each lobby's status, name and explanation, or shows the server's message |
 | `request_dir2_then_join_option` | The lobby list screen: asks for the lobbies, waits, then enters the chosen one |
