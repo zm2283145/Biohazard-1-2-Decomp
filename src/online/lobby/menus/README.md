@@ -98,6 +98,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `func_005D4060` |  |
 | `func_005D4A10` |  |
 | `StartFadeOut` |  |
+| `CharSelect_Draw` | The character screen's drawing, the same code as DEMO.BIN's character select drawing (title.c) without the extra characters: the carousel, the picked character's labels with shadows, the frame, and the costume name when there is more than one |
 | `func_005D4A70` | A screen's steps: waits for its menu (unless skipped) to choose 5, plays out for 0x78 frames and returns 1 |
 | `func_005D4BD0` | The same code as draw_title_picture, other symbols |
 | `NetBoot_AnimatePictures` | The network boot screen's opening pictures: sets up four sprites, opens the second out upwards, fades a copy of it while it spreads, dims the first two, waits a second, and draws the shown ones every frame |

@@ -5,6 +5,7 @@
 #include "netwk_front.h"
 #include "netwk_browser.h"
 #include "netwk_ver.h"
+#include "demoui.h"
 
 extern s8 gNetFront[];
 extern s8 gNetFrontStep3[];
@@ -964,6 +965,120 @@ void func_005D4060(u8 *w) {
 extern u8 *D_003065FC[];
 void load_demo_common_textures(void *);
 
+/* The character screen's work as its drawing reads it: the picked character and costume, the step, the screen's
+   elements (0x48 bytes each from 0xBC) and each character's costumes. */
+typedef struct {
+    u8 unk0[4];
+    s32 cursor;                     /* 0x4: the character picked, 8 for none */
+    s32 costumePick;                /* 0x8 */
+    u8 unkC[9];
+    s8 sel;                         /* 0x15: 2 while the pick is made */
+    u8 unk16[0xBC - 0x16];
+    UiElem elems[0x74];             /* 0xBC */
+    u8 unk215C[0x2380 - 0x215C];
+    s32 costume[8][3];              /* 0x2380: which costumes each has */
+    s32 costumes[8];                /* 0x23E0: how many */
+    u8 unk2400[4];
+    s16 blink;                      /* 0x2404: the frame's texture row */
+} NetCharDraw;
+extern s16 D_005ED2E0[2][5];        /* the five labels' places: for one costume and for more */
+extern UiDef D_005ECF38[];
+extern s16 D_005ECDB0[5][3];        /* the labels' x, y and size */
+extern char *D_005ECD10[];          /* the labels, five for each character */
+extern char *D_005ECD00[];          /* the costume names */
+extern s16 D_0023B8E8[2];           /* where the costume name goes */
+void draw_lobby_pictures(void *s, UiElem *e, s32 n);
+void set_active_font_draw_order(s32 order);
+void set_active_font_palette_index(s32 index);
+void set_font_square_size(s32 size);
+void set_active_font_packed_rgba(u32 rgba);
+void set_active_font_cursor_xy(s32 x, s32 y);
+void draw_text_at_cursor(char *text);
+
+/* The same code as DEMO.BIN's character select drawing (title.c), without the extra characters: the carousel, the
+   picked character's labels with their shadows, the frame, and the costume name when there is more than one.
+   File 1 only. */
+void CharSelect_Draw(NetCharDraw *s) {
+    UiElem *e;
+    s16 *pos;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 x;
+    s32 y;
+    s16 *lbl;
+
+    e = &s->elems[25];
+    pos = s->costumes[s->cursor] < 2 ? D_005ED2E0[0] : D_005ED2E0[1];
+    for (i = 0; i < 5; i++, e++, pos++) {
+        if (*pos == 0) {
+            e->visible = 0;
+        } else {
+            e->bx = *pos;
+        }
+    }
+    s->elems[18].page = D_005ECF38[0].page;
+    s->elems[18].page += s->cursor;
+    e = s->elems;
+    for (i = 0; i < 8; i++, e++) {
+        e->visible = 0;
+    }
+    e = &s->elems[9];
+    for (i = 0; i < 8; i++, e++) {
+        if (s->sel == 2) {
+            e->color = 0xFF808080;
+        } else if (((i - 2) & 7) == s->cursor) {
+            e->color = -1;
+            s->elems[s->cursor].visible = 1;
+        } else {
+            e->color = 0xFF808080;
+        }
+    }
+    draw_lobby_pictures(s, &s->elems[0], 0x36);
+    set_active_font_draw_order(-2);
+    set_active_font_palette_index(0);
+    lbl = D_005ECDB0[0];
+    for (i = 0; i < 5; i++) {
+        x = lbl[0];
+        y = lbl[1];
+        k = lbl[2];
+        lbl += 3;
+        set_font_square_size(k);
+        set_active_font_packed_rgba(0x80000000);
+        set_active_font_cursor_xy(x + 2, y + 2);
+        draw_text_at_cursor(D_005ECD10[i + s->cursor * 5]);
+        set_active_font_packed_rgba(0x80808080);
+        set_active_font_cursor_xy(x, y);
+        draw_text_at_cursor(D_005ECD10[i + s->cursor * 5]);
+    }
+    s->elems[56].visible = 1;
+    s->elems[57].visible = 1;
+    s->elems[59].visible = 1;
+    draw_lobby_pictures(s, &s->elems[56], 1);
+    e = &s->elems[59];
+    e->v0 = s->blink;
+    draw_lobby_pictures(s, e, 1);
+    draw_lobby_pictures(s, &s->elems[57], 1);
+    flSetRenderState(0x6C, 0);
+    if (s->sel != 2 && s->cursor != 8) {
+        if (s->costumes[s->cursor] <= 1) {
+            return;
+        }
+        draw_lobby_pictures(s, &s->elems[54], 2);
+        set_active_font_cursor_xy(D_0023B8E8[0], D_0023B8E8[1]);
+        set_font_square_size(0x12);
+        k = 0;
+        for (j = 0; j < 3; j++) {
+            if (s->costume[s->cursor][j] != 0) {
+                if (k == s->costumePick) {
+                    break;
+                }
+                k++;
+            }
+        }
+        draw_text_at_cursor(D_005ECD00[j]);
+    }
+}
 /* File 1 only. */
 void func_005D4A10(s32 v) {
     u8 *w = D_003065FC[0];
