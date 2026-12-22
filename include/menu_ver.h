@@ -28,9 +28,20 @@
 #define JP_US(jp, us) (jp)
 #endif
 
-/* The menus' confirm and back buttons in the pressed mask. Japan confirms with 0x20 and goes back with 0x10; the US
-   and PAL builds swap the two. tools/region_objects.py builds their menus with MENU_BUTTONS_WEST. */
-#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL) || defined(MENU_BUTTONS_WEST)
+/* A constant that both the US and PAL builds of File 1 changed the same way. */
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+#define JP_WEST(jp, west) (west)
+#else
+#define JP_WEST(jp, west) (jp)
+#endif
+
+/* The menus' confirm and back buttons in the pressed mask. Japan confirms with 0x20 and goes back with 0x10. The US
+   build confirms with 0x10 and goes back with 0x20; the PAL build of File 1 also confirms with 0x10 but goes back
+   with 0x200. tools/region_objects.py builds File 2's menus with MENU_BUTTONS_WEST. */
+#if defined(VERSION_F1_PAL)
+#define PAD_OK 0x10
+#define PAD_BACK 0x200
+#elif defined(VERSION_F1_US) || defined(MENU_BUTTONS_WEST)
 #define PAD_OK 0x10
 #define PAD_BACK 0x20
 #else

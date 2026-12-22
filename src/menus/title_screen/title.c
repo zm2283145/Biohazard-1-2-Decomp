@@ -597,7 +597,7 @@ void run_opening_movie_and_title(TitleWork *w) {
             } else if (w->timer < 2) {
                 w->timer = 1;
             }
-            request_bank_twelve_sound_by_event(JP_US(0, 0x20));
+            request_bank_twelve_sound_by_event(JP_WEST(0, 0x20));
             w->step = 5;
             break;
         }

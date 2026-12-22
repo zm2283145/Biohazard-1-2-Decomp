@@ -217,6 +217,10 @@ it moves the shared enemy fields. Every other build reads the same numbers as be
 File 1 player and partner files do the same for characters with `CHR(o)` (`include/ver.h`),
 which follows the PAL character layout: 0x18 more after 0xB1C, 0x10 from 0xBE8.
 
+The menus use `include/menu_ver.h` for what the regions changed. `PAD_OK` and `PAD_BACK` are the
+confirm and back buttons, which differ in all three regions. `JP_US(jp, us)` is a US-only
+constant, mostly a text position, and `JP_WEST(jp, west)` is one that the US and PAL builds share.
+
 The gameplay checks take a label's Japanese address from the symbol lists, or, for a label
 the C defines, from the Japanese link map.
 
