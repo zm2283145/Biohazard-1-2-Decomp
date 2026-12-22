@@ -806,6 +806,79 @@ void actor_action_one_state46_motion2018(DrawObjFull *o) {
     }
 }
 
+#ifdef VERSION_F1
+extern f32 D_006E76F0[][4][6];  /* pick-up motions' frame to take the item (shared motions, condition, height) */
+extern s16 D_006E77E0[];        /* the pick-up motions by height */
+
+/* Action 1 sub-action 0x2E, a scripted pick-up: (0) plays the pick-up motion for its height (act[3]; 5 and over
+   only wait), (1) until the frame it takes the item at, (2) waits for the scripted reaction (unkBD0) to clear,
+   telling the others (online only our own player), (3-4) plays the rest of the motion, then stands.
+   File 1 only. */
+void Char_StepScriptedPickUp(DrawObjFull *o) {
+    u8 cond = o->condition;
+
+    if (o->status & 8) {
+        cond = 3;
+    }
+    o->moveFlags |= 0xC;
+    o->noHitTimer = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        o->motionKind = 0xF0;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->motionSpeed = 1.0f;
+        if (o->act[3] > 4) {
+            o->act[2] = 10;
+            break;
+        }
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotion(o, D_006E77E0[o->act[3]], 0.0f, 10.0f);
+        break;
+    case 1:
+        if (!(o->motionTracks[0].frame < D_006E76F0[(u8)o->motionGroup][cond][o->act[3]])) {
+            o->act[2]++;
+        }
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
+        break;
+    case 2:
+        if (is_session_submode_1_or_2() == 1) {
+            if (o->kind == gGame.playerNo && o->unkBD0 == 0) {
+                o->act[2]++;
+                serialize_actor_state_message_candidate(o, 1);
+            }
+        } else if (o->unkBD0 == 0) {
+            o->act[2]++;
+            serialize_actor_state_message_candidate(o, 1);
+        }
+        break;
+    case 3:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotion(o, D_006E77E0[o->act[3]], D_006E76F0[(u8)o->motionGroup][cond][o->act[3]], 10.0f);
+    case 4:
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed)) {
+            o->act[2] = 0xFF;
+        }
+        break;
+    case 10:
+        if (o->unkBD0 == 0) {
+            o->act[2] = 0xFF;
+        }
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
+        break;
+    case 0xFF:
+    default:
+        RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
+        break;
+    }
+}
+#endif
+
 /* Plays motion 0x2017, then returns the actor to its idle state when it ends or passes frame 18.
    Both games. */
 void actor_action_one_state31_motion2017(DrawObjFull *o) {

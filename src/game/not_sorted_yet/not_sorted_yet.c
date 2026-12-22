@@ -1065,6 +1065,102 @@ void actor_motion02fe_phase_sequence(DrawObjFull *o) {
     }
 }
 
+extern u8 D_006D54C8[];
+extern f32 D_00239D30;          /* 2 pi */
+s32 Char_StepToDoorSpot(DrawObjFull *o, s32 a);
+void flCalcTransVelocity(f32 from, f32 to, f32 *out, void *root);
+void interpolate_position_smooth(f32 *out, f32 *from, f32 *to, f32 elapsed, f32 total);
+void Angle_Ease(s16 *h, const s16 *from, const s16 *to, f32 t, f32 n);
+
+/* Action 0x25 at a door spot: (0) walks to its stand spot (unless within 40), (1) plays motion D_006D54C8, raises
+   its event flag (unkAD6, below 0x200: ours, or anyone's offline) and works out where the motion's root travel of 20
+   frames, turned to its heading, will take it, (2) slides there and turns to that heading over 20 frames (10 at
+   half rate) while the motion plays, (3) stands.
+   match: the second and third offsets are read through byte offsets from v, which loads them before the spot.
+   File 1 only. */
+void Char_WalkToSpotThenSlideWithMotion(DrawObjFull *o) {
+    f32 v[3];
+    s32 n;
+    f32 nf;
+
+    o->moveFlags |= 0x1F;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->motionKind = 0x25;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
+        if (flvecCalcDistance(o->moveStart, o->pos) <= 40.0f) {
+            o->act[2] = 1;
+            break;
+        }
+        Char_StepToDoorSpot(o, 0);
+        break;
+    default:
+        if (Char_StepToDoorSpot(o, 0)) {
+            o->act[2] = 1;
+        }
+        break;
+    case 1:
+        o->act[2]++;
+        o->motionKind = 0x10;
+        o->motionSpeed = 1.0f;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, D_006D54C8, 0.0f, 10.0f);
+        if (*(u16 *)o->unkAD6 < 0x200 && (o->kind == gGame.playerNo || is_session_offline() == 1)) {
+            EvFlag_PutAsOurs(*(u16 *)o->unkAD6, 1);
+        }
+        *(Vec3 *)o->moveSum = *(Vec3 *)o->pos;
+        o->unk_C4E = o->rot[1];
+        o->timer3 = gOptions.halfRate ? 10 : 20;
+        flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
+        flvecRotY(v, D_00239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        o->moveStart[0] += v[0];
+        o->moveStart[1] += *(f32 *)((u8 *)v + 4);
+        o->moveStart[2] += *(f32 *)((u8 *)v + 8);
+        break;
+    case 2:
+        if (o->timer3 != 0) {
+            nf = gOptions.halfRate ? 10 : 20;
+            o->timer3--;
+            interpolate_position_smooth(o->pos, o->moveSum, o->moveStart, nf - (f32)o->timer3, nf);
+            Angle_Ease(&o->rot[1], &o->unk_C4E, &o->moveHeading, nf - (f32)o->timer3, nf);
+            o->unk4E4[0] = 0;
+            o->unk4E4[1] = 0;
+            o->unk4E4[2] = 0;
+            if (o->timer3 == 0) {
+                *(Vec3 *)o->pos = *(Vec3 *)o->moveStart;
+                o->rot[1] = o->moveHeading;
+            }
+        }
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
+            o->act[2]++;
+        }
+        break;
+    case 3:
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    }
+}
+
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_31_f2.c. */
 /* Update of an effect that samples its parts and shifts each one shown by 15 relative to the camera until its time
    (unkE, down by 2 a frame) is below 0, then frees it; the first call places it at its offset.
@@ -1677,5 +1773,139 @@ void create_delayed_sample_effect(Mat44 *basis, f32 *pos, u8 variant) {
         }
         p->flags = 0x1A193;
         Effect_InitParts(p, def, parts, -0xF);
+    }
+}
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;            /* 0x1 */
+    s16 unk2;           /* 0x2: its model */
+    u32 unk4;           /* 0x4: flags */
+    Obj250L *owner;     /* 0x8 */
+} ContactPart;
+
+typedef struct {
+    u8 unk0[4];
+    u8 unk4;            /* 0x4: model */
+    u8 unk5;            /* 0x5 */
+    u8 unk6;            /* 0x6: id */
+    u8 unk7;
+} ContactPartDef;
+
+typedef struct {
+    u8 unk0[0xC];
+    u16 nparts;         /* 0xC */
+    u8 unkE[4];
+    s16 unk12;          /* 0x12: its time */
+} ContactDef;
+
+extern Vec3 D_006D7B18;
+s16 Effect_FindModelIndex();
+ContactPart *Effect_TakePart(void);
+void Effect_CreateOwnedByMode(void *owner, f32 *m, f32 *ofs, s32 mode, u32 sel);
+void func_00340310(s32 x, s32 y, s32 z, Mat44 *m);
+void *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
+extern u8 D_00363950[];
+
+/* Makes the contact effect of a style (0 to 8) at pos, following a copy of m when given: styles 3 and 7 are made by
+   Effect_CreateOwnedByMode (modes 0 and 4); the others are a standard effect of resource 0xA, 0xB, 0xC, 0xE, 0x11
+   or (style 5 with src's timer0 set) 0x13, whose first part is drawn plainly and the rest with flag 0x800; style 6
+   adds a second, turned half round, at D_006D7B18 from pos in m's frame.
+   File 1 only. */
+void Effect_SpawnContactStyle(Obj250L *src, Mat44 *m, f32 *pos, s32 style) {
+    Vec3 v = D_006D7B18;
+    void *table[2];
+    Mat44 rot;
+    Obj250L *p;
+    PartTab *tab;
+    ContactDef *def;
+    ContactPartDef *parts;
+    ContactPart *e;
+    s16 id;
+    s32 i;
+
+    switch (style) {
+    case 5:
+        if (src->timer0 != 0) {
+            id = 0x13;
+            break;
+        }
+    case 0:
+        id = 0xA;
+        break;
+    case 1:
+        id = 0xC;
+        break;
+    case 2:
+        id = 0xB;
+        break;
+    case 3:
+        Effect_CreateOwnedByMode(src, (f32 *)m, pos, 0, 0);
+        return;
+    case 7:
+        Effect_CreateOwnedByMode(src, (f32 *)m, pos, 4, 0);
+        return;
+    case 6:
+        flmatInit(&rot);
+        func_00340310(0, 0x8000, 0, &rot);
+        flmatMul33_2(&rot, m);
+        flvecApplyMat33_2(&v, m);
+        v.x += pos[0];
+        v.y += pos[1];
+        v.z += pos[2];
+        Effect_SpawnStandard(&rot, &v.x, 1, 0xE, -1, 0x1A193);
+    case 4:
+        id = 0xE;
+        break;
+    case 8:
+        id = 0x11;
+        break;
+    default:
+        return;
+    }
+    if ((p = Effect_AllocForId(id)) == NULL) {
+        return;
+    }
+    Effect_SelectVariant(p, id, -1);
+    Effect_FindDefinition((s32)p, table, (u16)p->unk206);
+    def = table[0];
+    parts = table[1];
+    p->active = 1;
+    p->update = Effect_UpdateStandard;
+    p->unk4 = 0;
+    p->draw = Effect_DrawQueuedPart;
+    p->unk1FF = 1;
+    *(Vec3 *)p->ofs = *(Vec3 *)pos;
+    p->mtx = NULL;
+    if (m != NULL) {
+        flmatCopy((f32 *)&p->mtxCopy, (f32 *)m);
+        p->mtx = &p->mtxCopy;
+    }
+    p->timer0 = 0;
+    p->timer1 = def->unk12;
+    p->timer2 = 0;
+    p->timer3 = 0;
+    p->nparts = 0;
+    p->unk1F4 = D_00363950;
+    p->unk1F8 = *(s32 *)((u8 *)p->unk1F4 + 0x18);
+    p->flags = 0x1A193;
+    tab = (PartTab *)p->partIds;
+    for (i = 0; i < def->nparts; i++, parts++) {
+        if ((e = Effect_TakePart()) != NULL) {
+            e->owner = p;
+            e->unk2 = Effect_FindModelIndex(parts->unk4);
+            e->unk1 = parts->unk5;
+            tab->ids[i] = parts->unk6;
+            tab->parts[i] = e;
+            p->nparts++;
+            if (i == 0) {
+                e->unk4 = 0x1A193;
+            } else {
+                e->unk4 = 0x1A993;
+            }
+        } else {
+            tab->ids[i] = -1;
+            tab->parts[i] = NULL;
+        }
     }
 }

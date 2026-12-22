@@ -342,6 +342,7 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `activate_actor_animation_track_banks` | Marks every motion layer of o (both copies, 0x1F0 and 0x370) to start over |
 | `or_primary_animation_track_flags_82` | Sets bits 1 and 7 of the first motion layer's flags (0x1F1) |
 | `initialize_scalar_frame_record_bind` | Starts motion set ms on anim's layer 0 at frame start and fills layer l: the start, the motion's length, its loop frame (not below 0) and loop flag |
+| `bind_primary_whole_model_motion_with_frame_blend_flags_and_initial_root_delta` | Starts a motion on the whole model from a frame, blending over some frames, and takes its first root travel |
 | `tick_primary_animation_and_accumulate_root_motion_across_wrap_boundary` | Advances o's layer 0 motion by speed, adds the root travel across a wrap and poses it; the frame advance's result |
 | `blend_actor_primary_and_secondary_channel_nodes_candidate` | Mixes layer's motion into o's other motion by w (and inv), when it has one |
 | `advance_and_evaluate_actor_animation_channel_in_bank_candidate` | Advances layer of o's first (which 0) or second motion by speed (twice at 30 fps) and poses it; advance_animation_track_frame_and_boundary_flags's result, -1 ... |
@@ -445,6 +446,7 @@ Drafts that do not match the game yet: `service_room_entity_owner_changes_and_fl
 | `actor_action_one_state2d_snap` |  |
 | `actor_action_one_states45_5c_consume` |  |
 | `actor_action_one_state46_motion2018` | Plays motion 0x2018, then returns the actor to its idle state when it ends |
+| `Char_StepScriptedPickUp` | Action 1 sub-action 0x2E: a scripted pick-up that plays the motion for its height and waits for the scripted reaction to end |
 | `actor_action_one_state31_motion2017` | Plays motion 0x2017, then returns the actor to its idle state when it ends or passes frame 18 |
 | `actor_action_one_state34_motion205f_hold` | Starts motion 0x205F and holds it, ticking the animation |
 | `actor_action_one_state36_align` |  |

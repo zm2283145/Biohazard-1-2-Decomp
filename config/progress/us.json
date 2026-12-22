@@ -1,5 +1,5 @@
 {
-  "inputs": "c1a9be2cd1ee89d6d7f81976ffd9aa3bec4c55674c2490b97d6992aad2d33834",
+  "inputs": "c718bcf724bbe253dcf3c29f9df2a26f7e9cacaecfa82d5bffbab6f87f7ef6e2",
   "tools": {
     "us_gameplay.py": "1d98b4a17960ed196f714f430be7620f6d1be5b18a56f4cd098a705522739272",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "40bec47d5b5a3596adb0a04dda401a1ab855cd60c1d4f0514ed6911f2c88512b",
-    "objects": "ebe8986d57d6c77c762df15529572fe14c694fb8047b95d76d8bb21c3628dc4f",
-    "report": "bb548176c7f7cf32bef9b438c96de5be38d599540331cb1142fa7622663c652e",
+    "audit": "06ded7a120e17f7988cf75242bfcd717293960efae05920380bbd618139991de",
+    "objects": "86f010749e453682501d75b384e745e0b9d03dba4385dc73b24eaa3e03020103",
+    "report": "357bdd24dba6454c804470100214893a11bbf718885e267c43762482c4672910",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -187,6 +187,11 @@
         "name": "Char_GetMotionSet",
         "address": 7595936,
         "size": 60
+      },
+      {
+        "name": "Effect_SpawnContactStyle",
+        "address": 7596160,
+        "size": 36
       },
       {
         "name": "func_005B7E40",
@@ -579,6 +584,11 @@
         "size": 28
       },
       {
+        "name": "Zombie_ChooseStepByMode",
+        "address": 7604240,
+        "size": 36
+      },
+      {
         "name": "update_saved_target_band",
         "address": 7604288,
         "size": 92
@@ -669,6 +679,11 @@
         "size": 24
       },
       {
+        "name": "update_options_screen",
+        "address": 7613072,
+        "size": 48
+      },
+      {
         "name": "Npc65_Update",
         "address": 7613280,
         "size": 32
@@ -704,9 +719,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "88495a73ea3999496b5074b7a96afdce1030cb9a106191e52c83800aa1cc7642",
-    "objects": "ae74e7bd26b385f78f270c4eb289579e907296d85418beb3a89f6f78b47d52a5",
-    "report": "aaf24213514b0f3b8d769f7942657144b15e2332ac122aeae9025a3b6014038b",
+    "audit": "c63bc3ce6003cfb21223bc87f24729f3e788072eb2445a0bce3bdb843ce57b28",
+    "objects": "5750c9ad48354ad7db94a0309071cc467923714d7e4ff4275239c4909b413ddc",
+    "report": "ab53dfcb0a1a97b87b4d3e835126a1c35e6eee8e5a2388ea622f99c47074f76b",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -882,6 +897,11 @@
         "name": "Char_GetMotionSet",
         "address": 7596704,
         "size": 60
+      },
+      {
+        "name": "Effect_SpawnContactStyle",
+        "address": 7596928,
+        "size": 36
       },
       {
         "name": "func_005B7E40",
@@ -1274,6 +1294,11 @@
         "size": 28
       },
       {
+        "name": "Zombie_ChooseStepByMode",
+        "address": 7605008,
+        "size": 36
+      },
+      {
         "name": "update_saved_target_band",
         "address": 7605056,
         "size": 92
@@ -1364,6 +1389,11 @@
         "size": 24
       },
       {
+        "name": "update_options_screen",
+        "address": 7613840,
+        "size": 48
+      },
+      {
         "name": "Npc65_Update",
         "address": 7614048,
         "size": 32
@@ -1399,9 +1429,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "7224799afa81a54d741d69c18b2218d81002326b6f45dd4e0532c8db58116499",
-    "objects": "6549e57165ea01beadbacf284072624a041b6f5682d380573e2ef5ab31e2a4bc",
-    "report": "1c0b137e8d842aea8488c2349ae9f7ec8c4faba863c4ac602b228b27d39d064a",
+    "audit": "a3b5f954d1b92b9a2f6cc883933b8400078dd5ba0f1ba53d03a6ca1d2acf4a10",
+    "objects": "8f0f0c567a2e9e8760d2d3844c579c2dd14e591e4dd17c4694c22a2c434057fd",
+    "report": "315c8558ce1898d2c5f6f832c8bd6146f669b1d23327719ab12209a689f9415a",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

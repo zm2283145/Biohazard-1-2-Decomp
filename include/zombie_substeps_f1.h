@@ -154,7 +154,7 @@ void Zombie_ComeInLinkedDoorStart(Thing *t);
 
 /* Choosing the next action by zombie kind. */
 void Zombie_ChooseWalkStepBySlope(Thing *t);
-void choose_actor_category_one_control_from_d60_mode_and_target_regions_candidate(Thing *t);
+void Zombie_ChooseStepByMode(Thing *t);
 void Zombie_ChooseMarkStep(Thing *t);
 void Zombie_EnterFollowRoute(Thing *t);
 void Zombie_ChooseStepRandomly(Thing *t);

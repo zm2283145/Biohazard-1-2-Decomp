@@ -151,7 +151,7 @@ game	0054D360	48	Coll_AnyTriangleBlocksSegment	C	5491E0
 game	0054D420	49	query_grid_b_first_list_with_triangle_segment_hit_candidate	C	54CF00 54D150
 game	0054D4F0	42	Coll_IsLineBlocked	C	54CF00 54D360
 game	0054D5A0	159	choose_forward_xz_rectangle_exit_side_and_inset_target_candidate	C	
-game	0054D820	193	find_nearest_radius_triangle_contact_in_filtered_record_list_candidate	left	5E6050 5491E0 5E61E0
+game	0054D820	193	Coll_NearestTriangleHitWithRadius	C	5E6050 5491E0 5E61E0
 game	0054DB30	271	query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate	left	549610 5E5040 5E51F0 5E5490 54D820
 game	0054DF70	221	Task_CopyMatricesScaledByFrame	C	5436F0
 game	0054E2F0	234	task_copy_anchor_matrices_and_delay_offset_for_f6_motion_windows_candidate	C	5436F0
@@ -169,7 +169,7 @@ game	0054E980	2	func_0054E980	C
 game	0054E990	57	actor_phase_sequence_motion02fc	C	635970 635920 55C520 5A4880 55C4E0 55C030
 game	0054EA80	57	actor_phase_sequence_motion02fd	C	635970 635920 55C520 5A4880 55C4E0 55C030
 game	0054EB70	90	actor_motion02fe_phase_sequence	C	635970 635920 55C520 5A4880 55C4E0 55C030 5A4490
-game	0054ECE0	221	actor_align_target_then_motion02ff_and_return_base_candidate	left	635970 635920 63C1B0 55C520 5A4880 5403E0 634420 634580 55C030 5A4490 55C4E0
+game	0054ECE0	221	Char_WalkToSpotThenSlideWithMotion	C	635970 635920 63C1B0 55C520 5A4880 5403E0 634420 634580 55C030 5A4490 55C4E0
 game	0054F060	85	Char_PlayShortMotionThenStand	C	635970 635920 55C520 5A4880 55C4E0 55C030 5A4490
 game	0054F1C0	96	Char_WalkToDoorSpotThenPlayMotion	C	635970 635920 63C1B0 55C520 5A4880 55C4E0 55C030 5A4490
 game	0054F340	316	func_0054F340	left	635970 635920 5A4490 55C4E0 63C1B0 55C520 5A4880 634420 634580 55C030 5405F0
@@ -352,7 +352,7 @@ game	0055C4E0	13	activate_actor_animation_track_banks	C
 game	0055C520	5	or_primary_animation_track_flags_82	C	
 game	0055C540	35	initialize_scalar_frame_record_bind	C	
 game	0055C5D0	49	tick_track_frame	C	55BC80
-game	0055C6A0	194	bind_primary_whole_model_motion_with_frame_blend_flags_and_initial_root_delta	left	55C3D0
+game	0055C6A0	194	bind_primary_whole_model_motion_with_frame_blend_flags_and_initial_root_delta	C	55C3D0
 game	0055C9B0	96	tick_primary_animation_and_accumulate_root_motion_across_wrap_boundary	C	55BC80 55C3D0
 game	0055CB30	14	blend_actor_primary_and_secondary_channel_nodes_candidate	C	
 game	0055CB70	6	initialize_animation_channel	C	55CB90
@@ -1234,9 +1234,9 @@ game	005AC220	105	trace_contact_surface	C	5494C0 54D420
 game	005AC3D0	193	dispatch_actor_contact_effect_type_to_bounded_emission_helpers_candidate	left	620DA0 620DB0 5AC7D0 5ACD50 5ADBA0 5AF890
 game	005AC6E0	60	create_random_surface_mark	C	5AFCC0 620B70
 game	005AC7D0	64	create_delayed_sample_effect	C	620B70 621600 560400 620C50
-game	005AC8D0	194	dispatch_nine_contact_effect_styles_and_construct_resource_children_candidate	left	541EC0 620DA0 620B70 621600 560400 620610
+game	005AC8D0	194	Effect_SpawnContactStyle	C	541EC0 620DA0 620B70 621600 560400 620610
 game	005ACBE0	90	Eff_SpawnPlayerHitByFloor	C	5ACD50 5AD030
-game	005ACD50	181	spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate	left	620DA0 620DB0 5AFC90 620280
+game	005ACD50	181	spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate	C	620DA0 620DB0 5AFC90 620280
 game	005AD030	167	spawn_table_selected_actor_effect_and_position_notification_candidate	left	620DB0 620DA0 5BA250
 game	005AD2D0	87	spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate	C	620DB0
 game	005AD430	96	Effect_Spawn82Cluster	C	620DB0
@@ -2712,7 +2712,7 @@ game	00640580	140	actor_action_one_state2d_snap	C	635970 62E0F0 635920 633CB0 55
 game	006407B0	253	actor_action_one_states43_66_offset_motion2021_recovery_candidate	left	635970 62E0F0 635920 633CB0 5A4490 55C4E0 64C620 55C030
 game	00640BB0	104	actor_action_one_states45_5c_consume	C	635970 62E0F0 635920 633CB0 55C520 5A4490 55C4E0 55C030 64C620
 game	00640D50	75	actor_action_one_state46_motion2018	C	635970 635920 55C520 5A4490 55C4E0 55C030
-game	00640E80	195	actor_action_one_state2e_motion_gate_and_bd0_handshake_candidate	left	635970 635920 55C520 5A4490 55C030 64C620 55C4E0
+game	00640E80	195	Char_StepScriptedPickUp	C	635970 635920 55C520 5A4490 55C030 64C620 55C4E0
 game	00641190	182	Char_StepTakeInHand	C	635970 635920 5A4490 55C4E0 581560 5813A0 5C1240 543800 55C030
 game	00641470	35	actor_action_one_state30_clear_actor_active1_candidate	C	635970 635920
 game	00641500	104	actor_action_one_state31_motion2017	C	635970 635920 5A4490 55C4E0 55C030
@@ -3494,7 +3494,7 @@ game	00677190	48	Zombie_StartWander	C	60EF30 6782F0
 game	00677250	3	Zombie_EnterGoToTarget	C	678180
 game	00677260	48	Enemy_EndAction	C	60EF30 6782F0
 game	00677320	139	Zombie_ChooseBaseAction	C	678180 5E6200 679F30 67A010 6780C0 6782F0 67A370
-game	00677550	202	choose_actor_category_one_control_from_d60_mode_and_target_regions_candidate	left	679F30 67A010 678010 6782F0 67A370
+game	00677550	202	Zombie_ChooseStepByMode	C	679F30 67A010 678010 6782F0 67A370
 game	00677880	112	Zombie_ChooseMarkStep	C	679F30 67A010 6782F0 67A370
 game	00677A40	80	Zombie_ChooseActionKind4	C	679F30 603640 678180 6782F0 67A370
 game	00677B80	69	Zombie_ChooseActionKind5	C	679F30 67A010 6782F0 67A370

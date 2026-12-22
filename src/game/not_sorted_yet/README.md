@@ -67,6 +67,7 @@ Drafts that do not match the game yet: `Char_FindThingInView`.
 | `query_grid_b_first_list_with_triangle_segment_hit_candidate` | Casts the segment from-to through the second collision grid and stops at the first cell that has a hit; returns how many cells hit |
 | `Coll_IsLineBlocked` | Whether anything of kind (0xFF: any) other than skip blocks the line from-to |
 | `choose_forward_xz_rectangle_exit_side_and_inset_target_candidate` | Which side of a zone's box a character reaches first going ahead, and the spot 50 inside that side |
+| `Coll_NearestTriangleHitWithRadius` | The nearest triangle of a cell's list that a sphere moving along a segment touches, with its normal and kind |
 | `resolve_resource_byte_id_table32` | Returns the entry of the room data's second table for a room model (below 32); 0 for a higher number |
 | `Zone_CheckFloorSwitches` | The floor switches (zones of kind 0x85 whose switch is armed) a character steps on |
 | `Shot_DrawAll` | Draws each active, visible shot |
@@ -369,6 +370,7 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `func_0054E970` | Returns 0 |
 | `func_0054E980` | Returns 0 |
 | `actor_motion02fe_phase_sequence` | As play_action2a_descriptor709268, for action 0x25 and the motion D_006D54C0 |
+| `Char_WalkToSpotThenSlideWithMotion` | Walks to its stand spot, plays a motion, raises its event flag and slides to where the motion's root travel takes it, then stands |
 | `update_camera_adjusted_effect` | Update of an effect that samples its parts and shifts each one shown by 15 relative to the camera until its time (unkE, down by 2 a frame) is below 0, then ... |
 | `actor_action_two_default_zero_stub` | Returns 0 |
 | `allow_broad_action_interrupt_only_when_ce2_bit80_and_control_mask_b3f` | Tells whether the actor may break off its action: when it is idle in a zone, or when a control in mask 0xB3F is pressed and its policy allows it |
@@ -398,6 +400,7 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `collision_proxy_request_class_zero_actor` | For a collision proxy of a locally controlled class 0 actor, queues the actor's callback record and stores the proxy's value |
 | `set_three_model_instance_scale_fields` | Sets the three floats at 4 of o's model's gMaterials entry |
 | `create_delayed_sample_effect` | Creates the effect of resource 1 at pos, following a copy of the matrix when one is given, with a variant number, and starts its parts |
+| `Effect_SpawnContactStyle` | Makes the contact effect of a style (0 to 8) at a point, following a copy of a matrix when given |
 
 ### [not_sorted_yet_f1.c](not_sorted_yet_f1.c)
 

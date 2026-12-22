@@ -71,7 +71,7 @@ CharStep jtbl_006DED10[226] = {
     (CharStep)func_00645DD0,
     func_00646710,
     actor_action_one_state2d_snap,
-    actor_action_one_state2e_motion_gate_and_bd0_handshake_candidate,
+    Char_StepScriptedPickUp,
     func_00647960,
     /* 0x30 to 0x3F */
     actor_action_one_state30_clear_actor_active1_candidate,

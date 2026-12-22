@@ -88,7 +88,7 @@ void func_0063F060(DrawObjFull *o);
 void func_00645DD0(ActorF2 *a);
 void func_00646710(DrawObjFull *o);
 void actor_action_one_state2d_snap(DrawObjFull *o);
-void actor_action_one_state2e_motion_gate_and_bd0_handshake_candidate(DrawObjFull *o);
+void Char_StepScriptedPickUp(DrawObjFull *o);
 void func_00647960(DrawObjFull *o);
 void actor_action_one_state30_clear_actor_active1_candidate(DrawObjFull *o);
 void actor_action_one_state31_motion2017(DrawObjFull *o);

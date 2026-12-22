@@ -541,6 +541,7 @@ Drafts that do not match the game yet: `func_00683140`.
 | `Zombie_WaitInDoorway` | Action 7 (door): holds its pose, tells the other players where it is every 60 frames and moves on when the door interaction ends |
 | `Zombie_AppearSequence` | Shows the zombie and plays three motions in turn (get up, walk, and the last one), then goes to action 4, step 0xC |
 | `Zombie_AppearTimedOrSkip` | Shows the zombie walking for about three seconds and then puts it back in its start state; when the first three scenario values are all 1 it plays the whole ... |
+| `Zombie_ChooseStepByMode` | Picks the zombie's next action by its mode: chasing its target when it can, else a step of action 1, or action 7 near its goal |
 | `Zombie_ChooseMarkStep` | Picks the next step of action 1 for a zombie on a marked route: head for its route point (step 0x15), or step 0x16 within 50 units of it; off the route, by how ... |
 | `Zombie_ChooseActionKind4` | Picks the next action for kind 4 zombies: a grab (action 2, step 0xC) when it can act on its target and notices it within 150 units, otherwise a step of action ... |
 | `Zombie_ChooseActionKind5` | Picks the next action for kind 5 zombies: a step of action 1 by how interested it is in its target and how far away that is, unless the tests for acting on its ... |

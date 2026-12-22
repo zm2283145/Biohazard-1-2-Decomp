@@ -811,6 +811,81 @@ void initialize_scalar_frame_record_bind(void *anim, ObjLayer *l, s32 ms, f32 st
     }
 }
 
+void bind_motion_offsets_to_nodes(void *anim, s32 id);
+
+/* Starts motion on the whole model of o (one layer, ids from a table of 200 per hundred) from frame start, blending
+   over blend frames, clears the root travel, takes the first root delta and fills layer 0: the motion's length, its
+   loop frame (not below 0) and loop flag. Nothing when the motion has no id.
+   match: the layer is declared after the model, and the blend test is a bare `if (blend)`.
+   Both games. */
+void bind_primary_whole_model_motion_with_frame_blend_flags_and_initial_root_delta(DrawObjFull *o, u16 *ids, s32 motion, f32 start, f32 blend) {
+    ObjAnim **m = (ObjAnim **)o->model;
+    ObjLayer *l = (ObjLayer *)&o->unk1E4;
+    f32 speed;
+    f32 scale;
+    u32 id;
+
+    id = ids[motion % 100 + motion / 100 * 200];
+    if (id == 0) {
+        return;
+    }
+    l->motion = motion;
+    l->start = start;
+    if (gOptions.halfRate) {
+        speed = 2.0f;
+    } else {
+        speed = 1.0f;
+    }
+    blend /= speed;
+    l->blendFrames = blend;
+    l->flags &= ~8;
+    R(o)[6] = 0.0f;
+    R(o)[7] = 0.0f;
+    R(o)[8] = 0.0f;
+    R(o)[0] = 0.0f;
+    R(o)[1] = 0.0f;
+    R(o)[2] = 0.0f;
+    if (blend) {
+        if (blend < 0.0f) {
+            l->flags |= 0x10;
+            blend = flAbs(blend);
+            l->blendFrames = blend;
+        }
+        l->flags |= 8;
+        l->blendStep = 1.0f / (1.0f + blend);
+        l->blendPos = 0.0f;
+        *(Vec3f *)((u8 *)o + 0x4FC) = *(Vec3f *)((u8 *)o + 0x4E4);
+    }
+    id = (u16)id;
+    bind_motion_offsets_to_nodes((*m)->anim, id);
+    sample_whole_node_tree_tail_adapter((*m)->anim, start);
+    if (start == 0.0f) {
+        R(o)[9] = 0.0f;
+        R(o)[10] = 0.0f;
+        R(o)[11] = 0.0f;
+        consume_model_root_translation_delta(o, *m);
+    } else {
+        switch (o->type) {
+        case 0:
+        case 1:
+            scale = o->motionSpeed;
+            break;
+        default:
+            scale = 1.0f;
+        }
+        flCalcTransVelocity(start - speed * scale, start, R(o), (*m)->root);
+        *(Vec3f *)&R(o)[9] = (*m)->root->delta;
+        (*m)->root->delta.x = 0.0f;
+        (*m)->root->delta.y = 0.0f;
+        (*m)->root->delta.z = 0.0f;
+    }
+    l->unk4 = flGetMotionSetTime(id);
+    l->unkC = flGetMotionSetLoopInfo(id, &l->unk8);
+    if (l->unk8 < 0.0f) {
+        l->unk8 = 0.0f;
+    }
+}
+
 /* Advances o's layer 0 motion by speed, adds the root travel across a wrap and poses it; the
    frame advance's result.
    Both games. */

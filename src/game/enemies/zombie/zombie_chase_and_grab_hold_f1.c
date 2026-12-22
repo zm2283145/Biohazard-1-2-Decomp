@@ -964,6 +964,105 @@ void Zombie_AppearTimedOrSkip(Thing *t) {
     }
 }
 
+s32 Zombie_IsTargetInZone(Thing *t, Thing *target);
+
+/* Picks the zombie's next action by its mode (unkD60): mostly chasing its target when it can (else action 1 step 6,
+   0xE or 0x11); mode 1 also steps 0xD toward a target in its zone more than 50 away, and modes 3 and 4 take action 7
+   (step 0 or 1) within 50 of their goal at 0xD48. Then sets its wait and clears its event code.
+   File 1 only. */
+void Zombie_ChooseStepByMode(Thing *t) {
+    Thing *target = t->target;
+    GoalView *g = (GoalView *)t;
+    f32 dx;
+    f32 dz;
+    f32 dist;
+
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
+    t->act[2] = 0;
+    t->act[3] = 0;
+    switch (t->unkD60) {
+    case 0:
+    case 5:
+        if (Zombie_CanChaseTarget(t) && Zombie_ChooseActionByTargetHeight(t)) {
+            return;
+        }
+        t->act[0] = 1;
+        t->act[1] = 6;
+        break;
+    case 1:
+        if (target == NULL && t->interest[t->targetIsNpc][t->targetIndex] < 4000) {
+            t->act[0] = 1;
+            t->act[1] = 6;
+            break;
+        }
+        if (Zombie_CanChaseTarget(t) && Zombie_ChooseActionByTargetHeight(t)) {
+            return;
+        }
+        dx = target->pos[0] - t->pos[0];
+        dz = target->pos[2] - t->pos[2];
+        dist = Math_SafeSqrt(dx * dx + dz * dz);
+        if (t->act[1] != 0xD && Zombie_IsTargetInZone(t, target) && !(dist <= 50.0f)) {
+            t->act[0] = 1;
+            t->act[1] = 0xD;
+            break;
+        }
+        t->act[0] = 1;
+        t->act[1] = 6;
+        break;
+    case 2:
+        if (Zombie_CanChaseTarget(t) && Zombie_ChooseActionByTargetHeight(t)) {
+            return;
+        }
+        t->act[0] = 1;
+        t->act[1] = 0xE;
+        break;
+    case 3:
+        dx = g->x - t->pos[0];
+        dz = g->z - t->pos[2];
+        if (Math_SafeSqrt(dx * dx + dz * dz) <= 50.0f) {
+            t->act[0] = 7;
+            t->act[1] = 0;
+            break;
+        }
+        if (Zombie_CanChaseTarget(t) && Zombie_ChooseActionByTargetHeight(t)) {
+            return;
+        }
+        t->act[0] = 1;
+        t->act[1] = 0xE;
+        break;
+    case 4:
+        dx = g->x - t->pos[0];
+        dz = g->z - t->pos[2];
+        if (Math_SafeSqrt(dx * dx + dz * dz) <= 50.0f) {
+            t->act[0] = 7;
+            t->act[1] = 1;
+            break;
+        }
+        if (Zombie_CanChaseTarget(t) && Zombie_ChooseActionByTargetHeight(t)) {
+            return;
+        }
+        t->act[0] = 1;
+        t->act[1] = 0xE;
+        break;
+    case 6:
+        if (Zombie_CanChaseTarget(t) && Zombie_ChooseActionByTargetHeight(t)) {
+            return;
+        }
+        t->act[0] = 1;
+        t->act[1] = 0x11;
+        break;
+    case 7:
+        break;
+    case 8:
+        t->act[0] = 1;
+        t->act[1] = 6;
+        break;
+    }
+    Zombie_SetWait(t);
+    Enemy_SetEventCode(t, 0);
+}
+
 /* Picks the next step of action 1 for a zombie on a marked route: head for its route point (step 0x15), or step
    0x16 within 50 units of it; off the route, by how interested it is in its target and how far away that is.
    File 1 only. */

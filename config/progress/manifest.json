@@ -1,5 +1,5 @@
 {
-  "inputs": "c1a9be2cd1ee89d6d7f81976ffd9aa3bec4c55674c2490b97d6992aad2d33834",
+  "inputs": "c718bcf724bbe253dcf3c29f9df2a26f7e9cacaecfa82d5bffbab6f87f7ef6e2",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "66dab9c7fdbadb7596dfb9bb32791c8a59887d363c07d5288b5d5857245772f6",
-    "audit": "5351eb83a9b3da3488c069d040ae1aae5bcc9ed50162a09c638c68ff5cc11eda",
+    "report": "1e2a2d88eea0034ca040893cd8596a70cfa1091382a958491a45db670f27bab7",
+    "audit": "5988ef28d6a23b1e1a6be437df703b185a66d9a725fa2565f9b1e10302ea4f73",
     "tables": {
       "main": [
         {
@@ -46275,10 +46275,9 @@
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Effect_SpawnContactStyle",
           "address": 7381200,
-          "size": 48
+          "size": 36
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f1.c",
@@ -47316,10 +47315,9 @@
           "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Zombie_ChooseStepByMode",
           "address": 7388624,
-          "size": 48
+          "size": 36
         },
         {
           "name": "update_saved_target_band",
@@ -81712,8 +81710,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "186f7b00cc77579980857f85a98b4e928f01ecb9b98019f2f4d4859b1a82f8d1",
-    "audit": "f3b6b432c568078e34c77da5e4c4ca42df5a9e501c737ad4c2fa28dc1eb58873",
+    "report": "7d38f82b7ec710749e91d2cac0dc8c094f224221f320a73f02f4d493767e20e1",
+    "audit": "609e218f51e594a672d22414e43ebef0dfcee5ba586042685ba51d14dbaa94a3",
     "tables": {
       "main": [
         {

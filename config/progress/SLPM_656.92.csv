@@ -6087,8 +6087,8 @@ game,Coll_AnyTriangleBlocksSegment,0x54b9f0,192,shared,src/game/not_sorted_yet/c
 game,query_grid_b_first_list_with_triangle_segment_hit_candidate,0x54bab0,196,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Coll_IsLineBlocked,0x54bb80,168,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,choose_forward_xz_rectangle_exit_side_and_inset_target_candidate,0x54bc30,636,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
-game,find_nearest_radius_triangle_contact_in_filtered_record_list_candidate,0x54beb0,772,original,,False,False,True
-game,query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate,0x54c1c0,1084,original,,False,False,True
+game,Coll_NearestTriangleHitWithRadius,0x54beb0,772,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
+game,query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate,0x54c1c0,1084,draft,src/game/not_sorted_yet/collision_and_npc_movement.c,False,True,True
 game,func_0054C600,0x54c600,472,original,,False,False,True
 game,func_0054C7E0,0x54c7e0,908,original,,False,False,True
 game,task_copy_anchor_matrices_and_delay_offset_for_f6_motion_windows_candidate,0x54cb70,936,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
@@ -6312,7 +6312,7 @@ game,activate_actor_animation_track_banks,0x55efb0,52,shared,src/game/player/pla
 game,or_primary_animation_track_flags_82,0x55eff0,20,shared,src/game/player/player_3.c,False,False,True
 game,initialize_scalar_frame_record_bind,0x55f010,140,shared,src/game/player/player_3.c,False,False,True
 game,tick_track_frame,0x55f0a0,196,shared,src/game/player/player_2.c,False,False,True
-game,bind_primary_whole_model_motion_with_frame_blend_flags_and_initial_root_delta,0x55f170,776,original,,False,False,True
+game,bind_primary_whole_model_motion_with_frame_blend_flags_and_initial_root_delta,0x55f170,776,shared,src/game/player/player_3.c,False,False,True
 game,tick_primary_animation_and_accumulate_root_motion_across_wrap_boundary,0x55f480,384,shared,src/game/player/player_3.c,False,False,True
 game,blend_actor_primary_and_secondary_channel_nodes_candidate,0x55f600,56,shared,src/game/player/player_3.c,False,False,True
 game,initialize_animation_channel,0x55f640,24,shared,src/game/player/player_2.c,False,False,True
@@ -8701,7 +8701,7 @@ game,func_00646710,0x646710,1864,original,,False,False,True
 game,actor_action_one_state2d_snap,0x646e60,560,shared,src/game/player/player_5.c,False,False,True
 game,actor_action_one_states43_66_offset_motion2021_recovery_candidate,0x647090,1012,original,,False,False,True
 game,func_00647490,0x647490,440,version,src/game/player/player_34_f2.c,False,False,True
-game,actor_action_one_state2e_motion_gate_and_bd0_handshake_candidate,0x647650,780,original,,False,False,True
+game,Char_StepScriptedPickUp,0x647650,780,original,,False,False,True
 game,func_00647960,0x647960,776,original,,False,False,True
 game,actor_action_one_state30_clear_actor_active1_candidate,0x647c70,140,shared,src/game/player/player_2.c,False,False,True
 game,actor_action_one_state31_motion2017,0x647d00,416,shared,src/game/player/player_5.c,False,False,True

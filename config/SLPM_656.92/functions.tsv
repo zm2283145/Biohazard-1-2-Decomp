@@ -125,7 +125,7 @@ game	0054B9F0	48	Coll_AnyTriangleBlocksSegment	C	549380
 game	0054BAB0	49	query_grid_b_first_list_with_triangle_segment_hit_candidate	C	54B590 54B7E0
 game	0054BB80	42	Coll_IsLineBlocked	C	54B590 54B9F0
 game	0054BC30	159	choose_forward_xz_rectangle_exit_side_and_inset_target_candidate	C	
-game	0054BEB0	193	find_nearest_radius_triangle_contact_in_filtered_record_list_candidate	left	5F3070 549380 5F31F0
+game	0054BEB0	193	Coll_NearestTriangleHitWithRadius	C	5F3070 549380 5F31F0
 game	0054C1C0	271	query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate	left	5497B0 5F2060 5F2210 5F24B0 54BEB0
 game	0054C600	118	func_0054C600	left	54AD50 63C390 57CE40 57D270 57D080
 game	0054C7E0	227	func_0054C7E0	left	545800
@@ -350,7 +350,7 @@ game	0055EFB0	13	activate_actor_animation_track_banks	C
 game	0055EFF0	5	or_primary_animation_track_flags_82	C	
 game	0055F010	35	initialize_scalar_frame_record_bind	C	
 game	0055F0A0	49	tick_track_frame	C	55E750
-game	0055F170	194	bind_primary_whole_model_motion_with_frame_blend_flags_and_initial_root_delta	left	55EEA0
+game	0055F170	194	bind_primary_whole_model_motion_with_frame_blend_flags_and_initial_root_delta	C	55EEA0
 game	0055F480	96	tick_primary_animation_and_accumulate_root_motion_across_wrap_boundary	C	55E750 55EEA0
 game	0055F600	14	blend_actor_primary_and_secondary_channel_nodes_candidate	C	
 game	0055F640	6	initialize_animation_channel	C	55F660
@@ -2739,7 +2739,7 @@ game	00646710	466	func_00646710	left	63B190 6332C0 63B140 639430 543260 55EFF0 5
 game	00646E60	140	actor_action_one_state2d_snap	C	63B190 6332C0 63B140 639430 55EFF0 5A4BF0 55EB00 55EFB0
 game	00647090	253	actor_action_one_states43_66_offset_motion2021_recovery_candidate	left	63B190 6332C0 63B140 639430 5A4BF0 55EFB0 65D140 55EB00
 game	00647490	110	func_00647490	C	63B190 6332C0 63B140 639430 55EFF0 5A4BF0 55EFB0 55EB00 65D140
-game	00647650	195	actor_action_one_state2e_motion_gate_and_bd0_handshake_candidate	left	63B190 63B140 55EFF0 5A4BF0 55EB00 65D140 55EFB0
+game	00647650	195	Char_StepScriptedPickUp	left	63B190 63B140 55EFF0 5A4BF0 55EB00 65D140 55EFB0
 game	00647960	194	func_00647960	left	63B190 63B140 5A4BF0 55EFB0 586060 585EA0 5C5B30 545910 55EB00
 game	00647C70	35	actor_action_one_state30_clear_actor_active1_candidate	C	63B190 63B140
 game	00647D00	104	actor_action_one_state31_motion2017	C	63B190 63B140 5A4BF0 55EFB0 55EB00

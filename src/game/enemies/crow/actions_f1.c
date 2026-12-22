@@ -10,6 +10,92 @@ static inline u32 CrowFlagBit(u32 word, u32 mask) {
     return word & mask;
 }
 
+#ifdef NON_MATCHING   /* 128 of 181 words differ: the original sets the two offset pointers in a block after the
+                         loop (the compiler's own hoisting), so the blocks are laid out in another order */
+/* The members of the feathers' effect that this sets. */
+typedef struct {
+    u8 pad0[4];
+    u8 mode;            /* 0x04 */
+    u8 count;           /* 0x05 */
+    u8 pad6[0xB - 6];
+    u8 unkB;            /* 0x0B */
+    u8 padC[0xC0 - 0xC];
+    f32 vel[3];         /* 0xC0 */
+    f32 acc[3];         /* 0xCC */
+} FeatherFx;
+extern f32 D_00239E68;
+extern f32 D_00239E6C;
+void Effect_UpdateFallingSpinner(void *p);
+void *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
+
+/* A random offset from -half to about 102 - half, in tenths. */
+static inline void RandomTenths(f32 *p, f32 half) {
+    *p = (f32)(random_number(1) & 0xFFFF & 0x3FF) / 10.0f - half;
+}
+
+/* Spawns the crow's feathers (effect 0xC6) at random places around its matrix: 2 to 4 on a hit (mode 0, flying out
+   along its glide heading and slowing), 0 or 1 (mode 1) or 1 or 2 (mode 2) that only fall.
+   File 1 only. */
+void spawn_actor_effect_c6_with_random_mode_count_candidate(Thing *t, s32 mode) {
+    Vec3 ofs = {0};
+    f32 *py;
+    f32 *pz;
+    CrowWork *cw = (CrowWork *)t;
+    FeatherFx *fx;
+    s32 n;
+    f32 c;
+    f32 s;
+    f32 sp;
+
+    c = func_003400C0(cw->glideYaw);
+    s = func_00340100(cw->glideYaw);
+    switch (mode) {
+    case 0:
+        n = (random_number(1) & 0xFFFF) % 3 + 2;
+        break;
+    case 1:
+        n = random_number(1) & 0xFFFF & 1;
+        break;
+    case 2:
+        n = (random_number(1) & 0xFFFF & 1) + 1;
+        break;
+    default:
+        return;
+    }
+    py = &ofs.y;
+    pz = &ofs.z;
+    while (n != 0) {
+        ofs.x = (f32)(random_number(1) & 0xFFFF & 0x3FF) / 10.0f - D_00239E68;
+        *py = (f32)(random_number(1) & 0xFFFF & 0x3FF) / 10.0f - D_00239E6C;
+        *pz = (f32)(random_number(1) & 0xFFFF & 0x3FF) / 10.0f - D_00239E6C;
+        fx = (FeatherFx *)Effect_Spawn((Mat44 *)t->mtx, &ofs.x, 0xFFFF, 0xC6, 0, 0x1A193, Effect_UpdateFallingSpinner);
+        if (fx != NULL) {
+            fx->mode = mode;
+            fx->count = n;
+            if (mode == 0) {
+                sp = 1.0f + (f32)(random_number(1) & 0xFFFF & 3);
+                fx->vel[0] = sp * c;
+                fx->vel[1] = sp / 2.0f;
+                fx->vel[2] = sp * s;
+                fx->acc[0] = -fx->vel[0] / 15.0f;
+                fx->acc[1] = -fx->vel[1] / 10.0f;
+                fx->acc[2] = -fx->vel[2] / 15.0f;
+                fx->unkB = 0xF;
+            } else {
+                fx->vel[2] = 0.0f;
+                fx->vel[1] = 0.0f;
+                fx->vel[0] = 0.0f;
+                fx->acc[2] = 0.0f;
+                fx->acc[1] = 0.0f;
+                fx->acc[0] = 0.0f;
+                fx->unkB = 1;
+            }
+        }
+        n--;
+    }
+}
+#endif
+
 /* Applies incoming hit damage, spawns feathers, and routes the crow to hurt, knockdown, or death.
    File 1 only. */
 // src: BEHAVIOUR (damage intake and reaction routing)

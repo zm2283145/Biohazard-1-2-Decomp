@@ -1,5 +1,5 @@
 {
-  "inputs": "c1a9be2cd1ee89d6d7f81976ffd9aa3bec4c55674c2490b97d6992aad2d33834",
+  "inputs": "c718bcf724bbe253dcf3c29f9df2a26f7e9cacaecfa82d5bffbab6f87f7ef6e2",
   "tools": {
     "us_gameplay.py": "1d98b4a17960ed196f714f430be7620f6d1be5b18a56f4cd098a705522739272",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "4f432ab15cc598534672d8788e883350a3ed9a826a3777ea61fe76e4b1ebe2f3",
-    "objects": "4586f682a37112ca7be2c9ce5464cf3d5c45bc5938ef7cac1c4016b0e1995611",
-    "report": "448de3ef4eb1df192906a7c0e09f6876ba30fb4a47d6735785b6b97be2759548",
+    "audit": "ece2b620b3c2cb83db50b913d2ef9aa22e7f1514fa9f097d2b54fa92181a6164",
+    "objects": "a75216b00cf61cdd39c8164932b1e75c4fc7dfca232a86066fba84dad22f41cd",
+    "report": "e18b30a1110742d9ff2f8a322381199c1a1f1e7cab78b3993884f5512af6e280",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -147,6 +147,11 @@
         "name": "Char_GetMotionSet",
         "address": 7294032,
         "size": 60
+      },
+      {
+        "name": "Effect_SpawnContactStyle",
+        "address": 7294256,
+        "size": 36
       },
       {
         "name": "func_005B7E40",
@@ -469,6 +474,11 @@
         "size": 28
       },
       {
+        "name": "Zombie_ChooseStepByMode",
+        "address": 7301120,
+        "size": 36
+      },
+      {
         "name": "tick_actor_sixteen_phase_fixed_position_command_script_candidate",
         "address": 7301824,
         "size": 64
@@ -564,9 +574,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "4bd6c08d13aca28c313d42b862ae8120098e03c6582746eabd8db20f490941be",
-    "objects": "fe3b335d42783470ca9afa5d7cfd42212015472daf92ffc0b9e80bd6b07d91ea",
-    "report": "977aa1ae2d21546b5ef115367e3d0495909be151c2d81c2182720674db959b7f",
+    "audit": "a109014aaed6670c529b5b2dc2dce18c9056347db8ca2e4b711e5970d9461e9b",
+    "objects": "6d8e0f3786f0a83e5856288e8caeea391bcd7c39d7ab8c040e47f2b74c9655f4",
+    "report": "160cf08892cdbcd6c7b87c7557aa96908af4764980263fead0dae85195bfb99d",
     "tables": [
       {
         "name": "func_007100D0",

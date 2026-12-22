@@ -70,6 +70,80 @@ void Eff_SpawnPlayerHitByFloor(ContactBasisHit *h, f32 *pos, f32 *nrm, f32 *vel,
     }
 }
 
+#ifdef VERSION_F1   /* File 2's is longer: still assembly */
+extern s16 D_006D7B30[];
+extern Vec3 D_006D7BB8;
+Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s32 id, s32 variant, s32 flags, void *update);
+Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s32 id, s32 variant, s32 flags);
+Obj250L *Effect_FindFirstOfKind(s32 kind);
+Obj250L *Effect_Alloc(Obj250L *at, u8 list, s8 where);
+void Effect_UpdateSimple(Obj250L *p);
+void Effect_UpdateWithRandomPartRoll(Obj250L *p);
+void func_00623570(Obj250L *p);
+
+/* Makes the effect group for a contact kind (below 0x44) at pos, by the resource D_006D7B30 gives it: none for -1;
+   0x46 and 0x4B, 0x79 (with resource 0x2A), 0x50 (moving at 2 each way) and 0x49 (which also wakes or makes the
+   kind 0x1D effect) unturned; 0x32 with a random part roll; any other moves pos by D_006D7BB8 in m's frame and makes
+   that resource and the next two, the first with a random turn.
+   File 1 only. */
+void spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(Character *owner, f32 *m, Vec3 *pos, s32 kind) {
+    Vec3 v = D_006D7BB8;
+    Obj250L *e;
+    s32 id;
+
+    if (kind >= 0x44) {
+        return;
+    }
+    id = D_006D7B30[kind];
+    switch (id) {
+    case -1:
+        return;
+    case 0x46:
+    case 0x4B:
+        Effect_SpawnStandard(NULL, &pos->x, 0, id, 0, 0x9A993);
+        return;
+    case 0x79:
+        Effect_SpawnStandard(NULL, &pos->x, 0, id, 0, 0x1A993);
+        Effect_SpawnStandard(NULL, &pos->x, 0, 0x2A, 0, 0x1A993);
+        break;
+    case 0x50:
+        e = Effect_Spawn(NULL, &pos->x, 0, id, 0, 0x1A993, Effect_UpdateSimple);
+        if (e != NULL) {
+            e->velocity[2] = 2.0f;
+            e->velocity[1] = 2.0f;
+            e->velocity[0] = 2.0f;
+            FIELD(e, s16, 0x23E) = 4;
+        }
+        break;
+    default:
+        flvecApplyMat33_2(&v, m);
+        func_003404F0(&pos->x, &pos->x, &v.x);
+        e = Effect_Spawn((Mat44 *)m, &pos->x, -1, id, 0, 0x1A193, Effect_UpdateSimple);
+        if (e != NULL) {
+            FIELD(e, s16, 0x94) = random_number(1);
+            FIELD(e, s16, 0x23E) = 2;
+        }
+        Effect_SpawnStandard((Mat44 *)m, &pos->x, -1, id + 1, 0, 0x1A193);
+        Effect_SpawnStandard((Mat44 *)m, &pos->x, 0, id + 2, 0, 0x1A193);
+        break;
+    case 0x49:
+        Effect_SpawnStandard(NULL, &pos->x, 0, id, 0, 0x1A993);
+        if ((e = Effect_FindFirstOfKind(0x1D)) != NULL) {
+            e->act[0] = 0xA;
+        } else if ((e = Effect_Alloc(NULL, 0, 1)) != NULL) {
+            e->active = 1;
+            e->visible = 0;
+            e->kind = 0x1D;
+            e->update = func_00623570;
+        }
+        break;
+    case 0x32:
+        Effect_Spawn((Mat44 *)m, &pos->x, -1, id, 0, 0x1A193, Effect_UpdateWithRandomPartRoll);
+        break;
+    }
+}
+#endif
+
 /* Counts down a particle's delay, then jitters its base position, randomizes its spin, and starts it.
    Both games. */
 void Eff_StepSpinShrinkFade(Obj250L *p) {

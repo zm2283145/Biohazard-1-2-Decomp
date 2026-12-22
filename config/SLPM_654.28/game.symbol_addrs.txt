@@ -1135,8 +1135,9 @@ Coll_AnyTriangleBlocksSegment = 0x0054D360; // type:func
 query_grid_b_first_list_with_triangle_segment_hit_candidate = 0x0054D420; // type:func
 // src: COMMUNITY unverified community label (high)
 choose_forward_xz_rectangle_exit_side_and_inset_target_candidate = 0x0054D5A0; // type:func
+// src: BEHAVIOUR nearest triangle a moving sphere touches
+Coll_NearestTriangleHitWithRadius = 0x0054D820; // type:func
 // src: COMMUNITY unverified community label (high)
-find_nearest_radius_triangle_contact_in_filtered_record_list_candidate = 0x0054D820; // type:func
 // src: COMMUNITY unverified community label (high)
 query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate = 0x0054DB30; // type:func
 // src: BEHAVIOUR copies the source's matrix into two slots of the owner, scales the first by a factor that follows the owner's frame
@@ -1165,8 +1166,9 @@ actor_phase_sequence_motion02fc = 0x0054E990; // type:func guess
 actor_phase_sequence_motion02fd = 0x0054EA80; // type:func guess
 // src: COMMUNITY unverified community label (high)
 actor_motion02fe_phase_sequence = 0x0054EB70; // type:func guess
+// src: BEHAVIOUR walks to its stand spot then slides with a motion
+Char_WalkToSpotThenSlideWithMotion = 0x0054ECE0; // type:func
 // src: COMMUNITY unverified community label (high)
-actor_align_target_then_motion02ff_and_return_base_candidate = 0x0054ECE0; // type:func
 // src: BEHAVIOUR plays one motion from a table with no blend, waits for it to end, then returns to standing
 Char_PlayShortMotionThenStand = 0x0054F060; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -2690,8 +2692,9 @@ dispatch_actor_contact_effect_type_to_bounded_emission_helpers_candidate = 0x005
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
 create_delayed_sample_effect = 0x005AC7D0; // type:func guess
+// src: BEHAVIOUR makes the contact effect of a style
+Effect_SpawnContactStyle = 0x005AC8D0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-dispatch_nine_contact_effect_styles_and_construct_resource_children_candidate = 0x005AC8D0; // type:func
 // src: BEHAVIOUR builds basis matrix and spawns player hit effect by contact and floor kind
 Eff_SpawnPlayerHitByFloor = 0x005ACBE0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -4527,8 +4530,9 @@ actor_action_one_states43_66_offset_motion2021_recovery_candidate = 0x006407B0; 
 actor_action_one_states45_5c_consume = 0x00640BB0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 actor_action_one_state46_motion2018 = 0x00640D50; // type:func guess
+// src: BEHAVIOUR action 1 sub-action 0x2E, a scripted pick-up
+Char_StepScriptedPickUp = 0x00640E80; // type:func
 // src: COMMUNITY unverified community label (probable)
-actor_action_one_state2e_motion_gate_and_bd0_handshake_candidate = 0x00640E80; // type:func
 // src: COMMUNITY unverified community label (probable)
 actor_action_one_state30_clear_actor_active1_candidate = 0x00641470; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -5554,8 +5558,9 @@ Zombie_EnterGoToTarget = 0x00677250; // type:func
 Enemy_EndAction = 0x00677260; // type:func
 // src: COMMUNITY unverified community label (high)
 Zombie_ChooseBaseAction = 0x00677320; // type:func guess
+// src: BEHAVIOUR picks the zombie next action by its mode
+Zombie_ChooseStepByMode = 0x00677550; // type:func
 // src: COMMUNITY unverified community label (high)
-choose_actor_category_one_control_from_d60_mode_and_target_regions_candidate = 0x00677550; // type:func
 // src: BEHAVIOUR kind 4 goes to (2,0xC) when it can act on its target within 150, else picks by interest and distance
 Zombie_ChooseActionKind4 = 0x00677A40; // type:func
 // src: BEHAVIOUR kind 5 picks by interest and distance unless the act-on-target tests take over
