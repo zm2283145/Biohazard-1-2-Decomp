@@ -1,5 +1,5 @@
 {
-  "inputs": "335813a9ec1abc634af0f4df9d86f3b817a785d79789cde77146678de0bc64c7",
+  "inputs": "9f76f91c4f884712a70b1e7c8ec476b3edfe3b495cec957019de844f5d154ac9",
   "tools": {
     "us_gameplay.py": "d255c837b2640310137ec5a89c68102b254ad3dbb8c75a875300cad6a5d39a18",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "edfd3cc9b3a7da2fe7ebe2fa5967e877511459f350cc5a6d35a035aae4b39ef0",
-    "objects": "da13dd894fafc54a2a2ef7bce3434cf44448889e08e6313ce383c3d2ce72667c",
-    "report": "6d1f2656b57c27b121cd36cf524699a59ee6e85f449650906ed09bc2f75eafa6",
+    "audit": "3f15acf9d51a10a308972ff97b16eb1b277781263fba95b6d2333289c0b29195",
+    "objects": "ac06310cdc816ecafdf893a7abcfe054269650b77032aea84b04ecb70ea731e8",
+    "report": "94a1e7a9bd1e392f34e7ea16a9fc4992a8f99ab13bb75f7b97f5ec1b6d775453",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -79,6 +79,11 @@
         "size": 24
       },
       {
+        "name": "GammaHunter_CheckSavedPose",
+        "address": 7292384,
+        "size": 32
+      },
+      {
         "name": "RegisLicker_TripleSlash",
         "address": 7292448,
         "size": 24
@@ -144,6 +149,11 @@
         "size": 32
       },
       {
+        "name": "admit_cached_steering_target_inside_five_hundred_and_update_distance_band",
+        "address": 7293824,
+        "size": 56
+      },
+      {
         "name": "Char_NoteMotionSource",
         "address": 7293968,
         "size": 60
@@ -166,6 +176,11 @@
       {
         "name": "func_005B7E40",
         "address": 7294560,
+        "size": 36
+      },
+      {
+        "name": "TentacleTip_CheckSavedPose",
+        "address": 7294608,
         "size": 36
       },
       {
@@ -294,6 +309,11 @@
         "size": 52
       },
       {
+        "name": "admit_received_actor_command_by_opcode_distance_and_yaw_difference_candidate",
+        "address": 7297136,
+        "size": 60
+      },
+      {
         "name": "Type30_LeapAtTarget",
         "address": 7297232,
         "size": 24
@@ -301,6 +321,11 @@
       {
         "name": "Enemy30_SetStepTimers",
         "address": 7297264,
+        "size": 32
+      },
+      {
+        "name": "admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate",
+        "address": 7297296,
         "size": 32
       },
       {
@@ -322,6 +347,11 @@
         "name": "Licker_SetStepTimers",
         "address": 7297568,
         "size": 80
+      },
+      {
+        "name": "Licker_CheckSavedPose",
+        "address": 7297648,
+        "size": 84
       },
       {
         "name": "Npc_FindWantedTarget",
@@ -357,6 +387,11 @@
         "name": "Scissortail_SetStepTimers",
         "address": 7299056,
         "size": 76
+      },
+      {
+        "name": "admit_near_actor_contact_target_and_cache_delta_bearing_and_close_range_flag",
+        "address": 7299136,
+        "size": 48
       },
       {
         "name": "Char_Recover",
@@ -519,6 +554,11 @@
         "size": 36
       },
       {
+        "name": "update_saved_target_band",
+        "address": 7301168,
+        "size": 92
+      },
+      {
         "name": "tick_actor_sixteen_phase_fixed_position_command_script_candidate",
         "address": 7301824,
         "size": 64
@@ -614,9 +654,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "bb7da08a54d703e3dcdaa3073fab7d684b7f9c521e6876dcd307be49b327e869",
-    "objects": "eb1f82e2747dd7134a5722b5bd20243cae9413d09d0ab48145f9859d99af72ec",
-    "report": "745bb0bb83129b5132195519e5759b6caf3cb6d342af1c366b822223a71b2db4",
+    "audit": "358cff17387111fffb140b84b037e24385f84ae31d38ceb7dd071ba63e6a545d",
+    "objects": "3da456513643c8e17542337133fd1fa21f76bb6832cdfb978f8fbaa5153ec367",
+    "report": "634ab2d73e460da4711975cf37cdeb92c4196f1501cd1868c5d8d7115373fd52",
     "tables": [
       {
         "name": "func_007100D0",

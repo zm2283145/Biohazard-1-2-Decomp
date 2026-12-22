@@ -59,7 +59,7 @@ void GiantSpider_SetRestingMotion(Thing *t);
 
 /* What the spider keeps from 0xD00 on, which thing.h has otherwise. */
 typedef struct {
-    u8 pad0[0xD00];
+    u8 pad0[ENM(0xD00)];
     f32 normal[3];           /* 0xD00: the wall's normal */
     f32 hit[3];              /* 0xD0C: the point on the wall */
     f32 tilt[4];             /* 0xD18: the quaternion that turns it to the wall */

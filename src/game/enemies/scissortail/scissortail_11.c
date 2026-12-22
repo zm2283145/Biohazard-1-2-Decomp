@@ -553,12 +553,12 @@ s32 Scissortail_TakeHit(Thing *t) {
                 Knockback_StartRandomPair(D_0023ACB0, (Knock *)t->unkCD8);
                 return 2;
             }
-        } else if ((t->act[1] == 1 || t->act[1] == 2) && !(t->pos[1] <= FIELD(t, f32, 0xD28))) {
+        } else if ((t->act[1] == 1 || t->act[1] == 2) && !(t->pos[1] <= FIELD(t, f32, ENM(0xD28)))) {
             t->act[0] = 3;
             t->act[1] = 4;
         } else if (resp != 0) {
             t->act[0] = 3;
-            t->act[1] = FIELD(t, u8, 0xBA3) + 2;
+            t->act[1] = FIELD(t, u8, ENM(0xBA3)) + 2;
         } else {
             t->act[0] = 3;
             t->act[1] = 0;
@@ -566,7 +566,7 @@ s32 Scissortail_TakeHit(Thing *t) {
     } else if (t->act[0] == 3) {
         if (resp != 0 && (t->act[1] == 0 || t->act[1] == 1)) {
             t->act[0] = 3;
-            t->act[1] = FIELD(t, u8, 0xBA3) + 2;
+            t->act[1] = FIELD(t, u8, ENM(0xBA3)) + 2;
         } else {
             Knockback_StartRandomPair(D_0023ACB0, (Knock *)t->unkCD8);
             return 2;
@@ -574,7 +574,7 @@ s32 Scissortail_TakeHit(Thing *t) {
     } else if (t->act[0] == 4) {
         if (resp == 1 && t->act[1] == 1) {
             t->act[0] = 3;
-            t->act[1] = FIELD(t, u8, 0xBA3) + 2;
+            t->act[1] = FIELD(t, u8, ENM(0xBA3)) + 2;
         } else {
             Knockback_StartRandomPair(D_0023ACB0, (Knock *)t->unkCD8);
             return 2;
@@ -589,7 +589,7 @@ s32 Scissortail_TakeHit(Thing *t) {
         }
         if (resp != 0) {
             t->act[0] = 3;
-            t->act[1] = FIELD(t, u8, 0xBA3) + 2;
+            t->act[1] = FIELD(t, u8, ENM(0xBA3)) + 2;
         } else {
             t->act[0] = 3;
             switch (t->hitStrength) {
@@ -600,7 +600,7 @@ s32 Scissortail_TakeHit(Thing *t) {
                 t->act[1] = 1;
                 break;
             case 2:
-                t->act[1] = FIELD(t, u8, 0xBA3) + 2;
+                t->act[1] = FIELD(t, u8, ENM(0xBA3)) + 2;
                 break;
             }
         }
@@ -655,13 +655,13 @@ void Scissortail_TurnFromWallAhead(Thing *t) {
     Vec3_Scale(dir, m->vel, d / len);
     func_003404F0(dir, dir, t->pos);
     reach = 20.0f;
-    a[0] = t->pos[0] - FIELD(t, f32, 0xD00) * reach;
+    a[0] = t->pos[0] - FIELD(t, f32, ENM(0xD00)) * reach;
     a[1] = t->pos[1];
-    a[2] = t->pos[2] - FIELD(t, f32, 0xD08) * reach;
-    b[0] = dir[0] - FIELD(t, f32, 0xD00) * reach;
+    a[2] = t->pos[2] - FIELD(t, f32, ENM(0xD08)) * reach;
+    b[0] = dir[0] - FIELD(t, f32, ENM(0xD00)) * reach;
     b[1] = dir[1];
-    b[2] = dir[2] - FIELD(t, f32, 0xD08) * reach;
-    if (t->unkBA3 == 1 && dir[1] < FIELD(t, f32, 0xD28)) {
+    b[2] = dir[2] - FIELD(t, f32, ENM(0xD08)) * reach;
+    if (t->unkBA3 == 1 && dir[1] < FIELD(t, f32, ENM(0xD28))) {
         turned = 1;
         *(Vec3 *)dir = *(Vec3 *)t->pos;
         dir[1] -= d;
