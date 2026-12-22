@@ -53,7 +53,7 @@ ZombieStep jtbl_006E4A10[38] = {
     /* 29 */ Zombie_GoToTargetNode,
     /* 30 */ Zombie_LieInWait,
     /* 31 */ Zombie_WalkAfterTarget,
-    /* 32 */ follow_resolved_record_destination_with_periodic_dynamic_probe_and_route_refresh,
+    /* 32 */ Zombie_WalkRouteToNextDoor,
     /* 33 */ Zombie_IdleThenHalfTurnGrab,
     /* 34 */ Zombie_LieUntilTargetNear,
     /* 35 */ Zombie_LieUntilTargetNearOtherPose,

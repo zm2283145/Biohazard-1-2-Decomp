@@ -1023,6 +1023,7 @@ Drafts that do not match the game yet: `CollisionProxy_LoadRoomRecords`.
 | `query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effects_candidate` | Sweeps a segment tied to an owner against the room and the characters, ends it at the first hit and records the contact |
 | `Effect_Spawn82Cluster` | Makes effect 130 on a character; with mode 2 it makes two more at half size, each a random height (0 to 31) above it |
 | `Char_RunHandlerForType` | Runs the function for the character's type: from the offline table when the game is offline and the character has a part set, from the normal table otherwise |
+| `Job_RunSevenStopLiftMenu` | The menu of the seven-stop lift, the same as Job_RunLiftMenu with seven stops (player flags 0x10 to 0x16); it ends at once if the room has changed since it started |
 | `Job_SpawnEffectListThenSound` | Spawns an effect at a table spot for each of the job's five numbers that is set (1 based), plays sound 165 and ends the job |
 
 ### [not_sorted_yet_33_f2.c](not_sorted_yet_33_f2.c)

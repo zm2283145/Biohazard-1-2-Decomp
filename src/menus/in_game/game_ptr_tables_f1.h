@@ -829,7 +829,6 @@ extern u32 D_0070DCD0[];
 extern u32 D_0070DD00[];
 extern u32 D_0070DD30[];
 extern u32 D_0070E080[];
-extern u32 D_0070E0D0[];
 extern u32 D_0070E160[];
 extern u32 D_0070E190[];
 

@@ -4762,8 +4762,8 @@ find_resource_id = 0x00650890; // type:func guess
 allocate_render_work = 0x006508F0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 tick_follow_effect = 0x00650960; // type:func guess
-// src: COMMUNITY unverified community label (high)
-evaluate_render_effect_child_transform_scalar_tracks_and_camera_adjustment = 0x00650AE0; // type:func
+// src: BEHAVIOUR places an effect child part from the effect track: Effect_SampleTrackPose, the type 11 channel fades (as Effect_SamplePartChannel11), Effect_SampleTextureOffsets, Effect_PushPartTowardCamera
+Effect_PlaceChildPartFromTrack = 0x00650AE0; // type:func
 // src: COMMUNITY unverified community label (high)
 tick_delayed_effect_spawner = 0x00650DE0; // type:func guess
 // src: BEHAVIOUR an effect tick that turns and places its offset from the camera, then evaluates its parts
@@ -5268,8 +5268,8 @@ Zombie_LieInWaitForTarget = 0x00669E20; // type:func
 Zombie_WalkAfterTarget = 0x00669EC0; // type:func
 // src: BEHAVIOUR chases the goal turning toward it then picks an action 1 step by flag and slope
 Zombie_ChaseGoalThenChooseStep = 0x00669F30; // type:func
-// src: COMMUNITY unverified community label (high)
-follow_resolved_record_destination_with_periodic_dynamic_probe_and_route_refresh = 0x0066A080; // type:func
+// src: BEHAVIOUR action 1 step 0x20: finds the next door of its route (Enemy_FindNextRouteDoorPose) and walks there, by Nav_NextPoint when Coll_IsBlockedOnGrid0 finds the way blocked, entering action 7 on arrival
+Zombie_WalkRouteToNextDoor = 0x0066A080; // type:func
 // src: BEHAVIOUR idles, then goes to (2,6) once its flag is set
 Zombie_IdleThenHalfTurnGrab = 0x0066A340; // type:func guess
 // src: BEHAVIOUR plays 0x33 and waits for the target to be near then counts a wait and goes to action 4
@@ -8528,6 +8528,10 @@ Job_RunKind1ZoneForLocalPlayer = 0x00588680; // type:func guess
 Char_RunHandlerForType = 0x006C7740; // type:func guess
 // src: BEHAVIOUR job sliding two model slots in three moves while a player flag is raised
 Job_SlideModelSlotPair = 0x006C77D0; // type:func
+// src: BEHAVIOUR the seven-stop lift menu, as Job_RunLiftMenu with seven stops; ends when the room changes
+Job_RunSevenStopLiftMenu = 0x006C7B30; // type:func
+// src: BEHAVIOUR the seven stops of Job_RunSevenStopLiftMenu: room, kind-1 zone and first room model each (sized as its C)
+D_007082F0 = 0x007082F0; // size:0x30
 // src: BEHAVIOUR a job step that raises event flags 0xA0 to 0xA2 as a room counter runs down, with sounds
 Job_WatchRoomCounterAlarm = 0x006CC240; // type:func
 // src: BEHAVIOUR for each of five numbers spawns an effect at a table spot, plays sound 0xA5, ends

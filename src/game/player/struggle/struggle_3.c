@@ -17,8 +17,131 @@ s32 actor_action_three_substate_two_flag(DrawObjFull *o);
 
 /* (Does nothing.)
    File 1 only. */
-s32 actor_action_three_default_zero_stub(void) {
+s32 actor_action_three_default_zero_stub(DrawObjFull *o) {
     return 0;
+}
+
+s32 Char_TakeMotionChange(DrawObjFull *o);
+s32 Char_CheckZonesAndIdle(DrawObjFull *o);
+s32 actor_action_three_state20_zero_stub(DrawObjFull *o);
+s32 actor_action_three_state64_resource_adapter(DrawObjFull *o);
+
+/* Action 3: a motion change from outside sets flag 4 and ends it; otherwise, unless a zone takes the character, runs
+   the handler of its step (act[1]). Most steps do nothing; 0x10 and 0x11 wait for the struggle's end, 0x14 and
+   0x46 have their own handlers.
+   File 1 only. */
+void actor_action_three_primary_dispatch(DrawObjFull *o) {
+    if (Char_TakeMotionChange(o)) {
+        o->flags |= 4;
+        return;
+    }
+    if (Char_CheckZonesAndIdle(o)) {
+        return;
+    }
+    switch (o->act[1]) {
+    case 0x0:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x1:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x2:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x3:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x4:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x5:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x6:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x7:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x8:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x9:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0xA:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0xB:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0xC:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0xD:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0xE:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0xF:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x10:
+        actor_action_three_substate_two_flag(o);
+        break;
+    case 0x11:
+        actor_action_three_substate_two_flag(o);
+        break;
+    case 0x12:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x13:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x14:
+        actor_action_three_state20_zero_stub(o);
+        break;
+    case 0x15:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x40:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x41:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x42:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x43:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x44:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x45:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x46:
+        actor_action_three_state64_resource_adapter(o);
+        break;
+    case 0x47:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x48:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x49:
+        actor_action_three_default_zero_stub(o);
+        break;
+    case 0x4A:
+        actor_action_three_default_zero_stub(o);
+        break;
+    default:
+        actor_action_three_default_zero_stub(o);
+        break;
+    }
 }
 
 /* For a character in sub-step 2 whose unkCE2 has 0x80 and 0x40: sets 0x20, a count of 60 (120

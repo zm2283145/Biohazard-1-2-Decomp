@@ -6178,7 +6178,7 @@ game,publish_actor_resource_contact_candidate_and_height_band_candidate,0x562e10
 game,ItemObj_Update,0x562f10,596,shared,src/game/items/room_items/room_items.c,False,False,True
 game,activate_delayed_resource_instance_only_at_exact_zero_counter_candidate,0x563170,240,shared,src/game/items/room_items/room_items_2.c,False,False,True
 game,actor_action_three_default_zero_stub,0x563260,8,shared,src/game/player/struggle/struggle_3.c,False,False,True
-game,actor_action_three_primary_dispatch,0x563270,1016,original,,False,False,True
+game,actor_action_three_primary_dispatch,0x563270,1016,shared,src/game/player/struggle/struggle_3.c,False,False,True
 game,actor_action_five_primary_dispatch,0x563670,512,shared,src/game/player/struggle/struggle.c,False,False,True
 game,actor_action_three_substate_two_flag,0x563870,152,shared,src/game/player/struggle/struggle_3.c,False,False,True
 game,actor_action_three_state20_zero_stub,0x563910,8,shared,src/game/player/struggle/struggle_2.c,False,False,True
@@ -7878,7 +7878,7 @@ game,validate_room_object,0x5fd010,504,shared,src/game/player/push_and_scripted/
 game,validate_room_object_play_descriptor21c,0x5fd210,588,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,request_room_object_sound,0x5fd460,732,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,send_object_action4_play_descriptor21d,0x5fd740,480,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
-game,func_005FD920,0x5fd920,1996,original,,False,False,True
+game,func_005FD920,0x5fd920,1996,draft,src/game/player/push_and_scripted/push_and_scripted.c,False,True,True
 game,finish_shared_room_object_descriptor21b,0x5fe0f0,604,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,align_state64_play_two_descriptors_turn,0x5fe350,472,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,play_visual36_descriptors125_126,0x5fe530,516,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
@@ -8548,7 +8548,7 @@ game,bind_effect_resource_id_model_index,0x650800,132,shared,src/game/player/pla
 game,find_resource_id,0x650890,92,shared,src/game/player/player_4.c,False,False,True
 game,allocate_render_work,0x6508f0,112,version,src/game/player/player_25_f1.c,False,False,True
 game,tick_follow_effect,0x650960,384,shared,src/game/player/player_48.c,False,False,True
-game,evaluate_render_effect_child_transform_scalar_tracks_and_camera_adjustment,0x650ae0,764,original,,False,False,True
+game,Effect_PlaceChildPartFromTrack,0x650ae0,764,shared,src/game/player/player_48.c,False,False,True
 game,tick_delayed_effect_spawner,0x650de0,76,shared,src/game/player/player_7.c,False,False,True
 game,Effect_TickFacingCamera,0x650e30,528,shared,src/game/player/player_48.c,False,False,True
 game,func_00651040,0x651040,156,shared,src/game/player/player_14.c,False,False,True
@@ -9010,7 +9010,7 @@ game,Zombie_LieInWaitForTarget,0x669e20,148,shared,src/game/enemies/zombie/zombi
 game,Zombie_WalkAfterTarget,0x669ec0,28,shared,src/game/enemies/zombie/zombie.c,False,False,True
 game,Zombie_WalkAfterTargetStart,0x669ee0,80,shared,src/game/enemies/zombie/zombie.c,False,False,True
 game,Zombie_ChaseGoalThenChooseStep,0x669f30,336,version,src/game/enemies/zombie/zombie_hidden_waits_f1.c,False,False,True
-game,follow_resolved_record_destination_with_periodic_dynamic_probe_and_route_refresh,0x66a080,692,original,,False,False,True
+game,Zombie_WalkRouteToNextDoor,0x66a080,692,version,src/game/enemies/zombie/zombie_hidden_waits_f1.c,False,False,True
 game,Zombie_IdleThenHalfTurnGrab,0x66a340,140,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_LieUntilTargetNear,0x66a3d0,376,version,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c,False,False,True
 game,Zombie_LieUntilTargetNearOtherPose,0x66a550,376,version,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c,False,False,True
@@ -10147,7 +10147,7 @@ game,Eff_PlaySoundCrossHeight,0x6c7490,404,version,src/game/sound/eff_play_sound
 game,Task_PlaySoundAtFollowedPart,0x6c7630,268,version,src/game/not_sorted_yet/not_sorted_yet_40_f1.c,False,False,True
 game,Char_RunHandlerForType,0x6c7740,132,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,Job_SlideModelSlotPair,0x6c77d0,860,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
-game,func_006C7B30,0x6c7b30,1968,original,,False,False,True
+game,Job_RunSevenStopLiftMenu,0x6c7b30,1968,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,Job_ClearViaTableEntry,0x6c82e0,8,version,src/game/not_sorted_yet/not_sorted_yet_36_f1.c,False,False,True
 game,Job_BlinkModelPairs,0x6c82f0,624,version,src/game/not_sorted_yet/not_sorted_yet_36_f1.c,False,False,True
 game,Job_RunLightPuzzle,0x6c8560,2900,version,src/game/not_sorted_yet/not_sorted_yet_36_f1.c,False,False,True

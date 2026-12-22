@@ -601,6 +601,7 @@ Drafts that do not match the game yet: `IdF32`, `Zombie_ChooseStateByHomeDistanc
 | `EvFlag_IsSet` | Tells whether event flag id is set |
 | `Zombie_StepTowardPoint` | Moves the zombie five units toward a point on the ground plane, unless it is already close enough |
 | `Zombie_ChaseGoalThenChooseStep` | Chases its goal, turning toward it, then picks the next step of action 1 from whether it has a target and which way the slope runs; when its wait ends it picks ... |
+| `Zombie_WalkRouteToNextDoor` | Walks to the next door of its route, heading straight for it or by the route points when the way is blocked, and enters action 7 on arrival; with a target it wanders instead. |
 | `Zombie_ShrinkAndRelocate` | The zombie shrinks out of sight, reappears at one of four places at full health and starts its first action |
 | `Zombie_Reappear` | Action 5, reappearing: waits at the stored place of its enemy set; when the room's owner allows it and its slot is free, it refills its health, shows itself ... |
 | `Zombie_FadeOutBody` | Action 5, fading out: starts its lying motion, counts 20 frames, then lowers its colour by 8 a frame until it is gone and hides it |

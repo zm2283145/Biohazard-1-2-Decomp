@@ -152,7 +152,7 @@ extern u8 Char_WalkThroughDoorForActions42And65[];
 extern u8 func_0063FC40[];
 extern u8 Char_WalkOnThroughDoorway[];
 extern u8 Job_SlideModelSlotPair[];
-extern u8 func_006C7B30[];
+extern u8 Job_RunSevenStopLiftMenu[];
 extern u8 Job_TurnRoomModelsAndBack[];
 extern u8 Job_PutFlagsByItemCountAndPair[];
 extern u8 Job_WatchRoomCounterAlarm[];

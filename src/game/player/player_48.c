@@ -91,7 +91,7 @@ typedef struct {
 void func_00340310(s32 x, s32 y, s32 z, f32 *m);
 void Effect_ReleaseParts(Obj250L *e);
 s32 Effect_Free(Obj250L *p);
-s8 evaluate_render_effect_child_transform_scalar_tracks_and_camera_adjustment(Obj250L *e, void *part, s16 id, s16 arg);
+s8 Effect_PlaceChildPartFromTrack(Obj250L *e, struct PlacedPart *p, s32 id, s32 arg);
 extern Thing *D_0023BE00;
 extern Thing *gNpcList;
 extern Thing *D_00386BA0[];
@@ -387,12 +387,138 @@ void tick_follow_effect(Obj250L *e) {
         for (i = 0; i < e->nparts; i++) {
             s32 id = pt->ids[i];   /* match: an int local keeps the argument loads in the original's order */
 
-            e->unkF4[i] = evaluate_render_effect_child_transform_scalar_tracks_and_camera_adjustment(
+            e->unkF4[i] = Effect_PlaceChildPartFromTrack(
                 e, pt->parts[i], id, e->unk23E);
         }
         e->timer1 -= 2;
         e->timer2 += 2;
     }
+}
+
+/* The four angles of a part. */
+typedef struct {
+    s16 x, y, z, w;
+} PartAngles;
+
+/* The scale, translation and angles the scene track gives a part. */
+typedef struct {
+    Vec3 trans;
+    Vec3 scale;
+    PartAngles rot;
+} PartSample;
+
+/* The members of an effect's child part this places: its colour, two cleared words, position, angles, scale and the
+   fade of each of its channels. */
+typedef struct PlacedPart {
+    u8 pad0[1];
+    u8 row;             /* 0x01 */
+    u16 block;          /* 0x02 */
+    u8 pad4[0xC - 4];
+    f32 color[3];       /* 0x0C */
+    u8 pad18[0x1C - 0x18];
+    s32 unk1C;          /* 0x1C */
+    s32 unk20;          /* 0x20 */
+    f32 pos[3];         /* 0x24 */
+    PartAngles rot;     /* 0x30 */
+    Vec3 scale;         /* 0x38 */
+    u8 pad44[0x50 - 0x44];
+    f32 fade[1];        /* 0x50: one for each channel */
+} PlacedPart;
+
+/* One channel of a part: where its keys are, how many and what it drives. */
+typedef struct {
+    s32 keys;           /* 0x0 */
+    s16 count;          /* 0x4 */
+    s16 type;           /* 0x6 */
+} PartChannel;
+
+/* The channels of a part (its count at 0x4). */
+typedef struct {
+    u8 pad0[4];
+    u32 count;          /* 0x4 */
+    s32 channel[1];     /* 0x8 */
+} PartChannelList;
+
+/* The effect's two scene tables (at 0x18 and 0x1C of its unk1F4). */
+typedef struct {
+    u8 pad0[0x18];
+    u8 *a;              /* 0x18: the channel lists (0x808) and the list index of each part (0x1024) */
+    u8 *b;              /* 0x1C: the channels (from 0x4) and their keys */
+} PartTables;
+
+void Effect_SampleTrackPose(Obj250L *e, PartSample *x, u16 group, s32 id);
+void Effect_SampleTextureOffsets(Obj250L *e, PlacedPart *p, u16 group, s32 id);
+f32 Key_Interpolate(void *keys, s32 frame, s32 n);
+void Effect_PushPartTowardCamera(Obj250L *e, PlacedPart *p, f32 s);
+
+/* Places a child part of an effect from the effect's track number id (counted from 1): its translation (turned by the
+   matrix the effect follows), angles and scale, the fade of each of its type 11 channels and, with flag 0x200 of
+   unk23C, its texture offsets; with flag 0x400 it is pushed toward the camera. Returns 1, or 0 when there is no
+   part or no id.
+   File 1 only. */
+s8 Effect_PlaceChildPartFromTrack(Obj250L *e, struct PlacedPart *p, s32 id,
+                                                                                s32 arg) {
+    PartSample x;
+    Vec3 out;
+    PartTables *t;
+    u32 i;
+    u8 *a;
+    u8 *b;
+    s32 off;
+
+    if (id != 0 && p != NULL) {
+        x.trans.x = x.trans.y = x.trans.z = 0.0f;
+        x.scale.x = x.scale.y = x.scale.z = 1.0f;
+        x.rot.x = x.rot.y = x.rot.z = 0;
+        Effect_SampleTrackPose(e, &x, e->unk206, id - 1);
+        t = e->unk1F4;
+        i = 0;
+        a = t->a;
+        b = t->b;
+        off = ((s16 (*)[16])(a + 0x1024))[p->block][p->row] * 0x98;
+        for (; i < ((PartChannelList *)(off + *(s32 *)(a + 0x808)))->count; i++) {
+            PartChannelList *l = (PartChannelList *)(off + *(s32 *)(a + 0x808));
+            PartChannel *c;
+            void *keys;
+
+            c = (PartChannel *)(b + *(s32 *)(b + 4));
+            c += l->channel[i];
+            keys = b + c->keys;
+            switch (c->type) { /* match: a switch, so the other types branch back to the loop's test */
+            case 11:
+                p->fade[i] = 1.0f - Key_Interpolate(keys, e->timer2, c->count) / 16.0f;
+                break;
+            }
+        }
+        if (e->unk23C & 0x200) {
+            Effect_SampleTextureOffsets(e, p, e->unk206, id - 1);
+        } else {
+            p->unk20 = 0;
+            p->unk1C = 0;
+        }
+        if (e->mtx != NULL) {
+            flvecApplyMat33((f32 *)&out, (f32 *)&x.trans, (f32 *)e->mtx);
+        } else {
+            out = x.trans;
+        }
+        p->pos[0] = e->ofs[0] + out.x;
+        p->pos[1] = e->ofs[1] + out.y;
+        p->pos[2] = e->ofs[2] + out.z;
+        p->rot = x.rot;
+        p->scale = x.scale;
+        p->color[0] = p->color[1] = p->color[2] = 1.0f;
+        if (e->unk23C & 0x400) {
+            p->pos[0] += e->mtxCopy.m[3][0];
+            p->pos[1] += e->mtxCopy.m[3][1];
+            p->pos[2] += e->mtxCopy.m[3][2];
+            Effect_PushPartTowardCamera(e, p, e->timer3);
+            p->pos[0] -= e->mtxCopy.m[3][0];
+            p->pos[1] -= e->mtxCopy.m[3][1];
+            p->pos[2] -= e->mtxCopy.m[3][2];
+        }
+        return 1;
+    }
+    return 0;
 }
 
 /* Tick of an effect that faces the camera: its offset is turned by a basis built from the camera's view direction and
@@ -433,7 +559,7 @@ void Effect_TickFacingCamera(Obj250L *e) {
         for (i = 0; i < e->nparts; i++) {
             s32 id = pt->ids[i];   /* match: as in tick_follow_effect */
 
-            e->unkF4[i] = evaluate_render_effect_child_transform_scalar_tracks_and_camera_adjustment(
+            e->unkF4[i] = Effect_PlaceChildPartFromTrack(
                 e, pt->parts[i], id, 0);
         }
         e->timer1 -= 2;

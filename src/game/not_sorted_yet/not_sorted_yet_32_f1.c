@@ -715,6 +715,225 @@ void Job_SlideModelSlotPair(Job *j) {
     }
 }
 
+/* The seven-stop lift's table: each stop's room, its kind-1 zone and its first room model. */
+typedef struct {
+    u16 room;           /* 0x00 */
+    u16 zone;           /* 0x02 */
+    u16 model;          /* 0x04 */
+} LiftStop;
+
+/* The menu job of the seven-stop lift. args[0] is the stop whose room models are dimmed, args[1] the event flag set
+   when it is cancelled, args[2] the player flag set when it goes. */
+typedef struct {
+    u8 pad0[3];
+    u8 unk3;            /* 0x03 */
+    s8 step;            /* 0x04 */
+    s8 next;            /* 0x05: the step that step 2 goes to */
+    u8 pad6[6];
+    s16 cursor;         /* 0x0C: the cursor, and the frames the first message has been up */
+    s16 count;          /* 0x0E: how many stops are offered (the cursor's last place is cancel) */
+    s16 room;           /* 0x10: the room it started in; it ends when that changes */
+    u8 pad12[0x60 - 0x12];
+    s32 args[3];        /* 0x60 */
+    u8 pad6C[0x74 - 0x6C];
+    u8 stops[7];        /* 0x74: the offered entries of D_007082F0 */
+    u8 pad7B[0x100 - 0x7B];
+    u8 player;          /* 0x100 */
+} Lift7MenuJob;
+
+extern LiftStop D_007082F0[7];
+extern u8 D_23B360[8];              /* the notification of each lift */
+extern u8 D_23B368[8];              /* the message of each stop, then of cancel */
+extern u16 gOptionsRoom[];
+extern u8 D_0048C019[];
+extern u32 D_48AC10[];              /* the player flags */
+extern u32 D_003063E8[];            /* the pad buttons held */
+extern volatile u32 D_003063F8[];   /* the pad buttons that repeat (read again after each use) */
+extern s32 D_0048C020[];
+extern s16 D_003AEF56[];
+extern char D_0070E0C0[];           /* "<p1>" */
+void close_status_menu(void);
+void Actor_QueueReaction(void *o, u8 code);
+void *find_linked_interaction_proxy_kind_one_by_id_candidate(u8 id);
+void set_actor_xyz_and_clear_delta(void *ch, f32 *pos);
+void publish_selected_notification_ID_duration_and_active_record_candidate(u8 n, u16 v);
+void reset_all_128_model_slot_style_words_to_minus_one(void);
+void set_remapped_model_slot_style_word(u8 slot, u32 word);
+char *get_interaction_prompt_string(s32 id);
+void create_text_message_unless_suppressed(s32 a, s32 b, s32 c, s32 d, s32 e, char *f);
+void play_bank_sound_default(s32 id, s32 a);
+int sprintf(char *, const char *, ...);
+u32 strlen(const char *s);
+void display_at_most_two_resource_pointer_lines_at_coordinates_candidate(char **lines, u16 color, u8 n, s32 x, s32 y);
+void dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(void *proxy);
+void clear_actor_flag_200000_candidate(void *o);
+void EvFlag_Set(u32 n);
+
+/* the first model is read through a cast: as a member it would fold into the address */
+#define LIFT7_MODEL(k) (*(u16 *)((u8 *)D_007082F0 + (k) * 6 + 4))
+#define LIFT7_FLAG(n) ((1 << ((n) & 0x1F)) & D_48AC10[(n) >> 5])
+/* The menu of the seven-stop lift, the same as Job_RunLiftMenu with seven stops (player flags 0x10 to 0x16): it ends
+   at once if the room has changed since it started.
+   File 1 only. */
+void Job_RunSevenStopLiftMenu(Lift7MenuJob *j) {
+    DrawObjFull *p = &((DrawObjFull *)gPlayers)[gGamePlayerNo[0]];
+    s32 i;
+    s32 k;
+    s32 n;
+    s32 old;
+    char *s;
+    char *d;
+    char *lines[1];
+    char buf[0x5C];
+    u8 *z;
+
+    D_0048C019[0] = 7;
+    if (j->step != 0 && j->room != gOptionsRoom[0]) {
+        Job_Clear((Job *)j);
+        return;
+    }
+    switch (j->step) {
+    case 0:
+        for (i = 0; i < 7; i++) {
+            if (gOptionsRoom[0] == D_007082F0[i].room) {
+                break;
+            }
+        }
+        close_status_menu();
+        z = find_linked_interaction_proxy_kind_one_by_id_candidate(D_007082F0[i].zone);
+        set_actor_xyz_and_clear_delta(p, (f32 *)(z + 0x4C));
+        Actor_QueueReaction(p, 0x29);
+        publish_selected_notification_ID_duration_and_active_record_candidate(D_23B360[j->args[0]], 0xFFFE);
+        j->step = 1;
+        j->next = 3;
+        j->cursor = 0;
+        j->count = 0;
+        j->room = gOptionsRoom[0];
+        j->unk3 = 8;
+        reset_all_128_model_slot_style_words_to_minus_one();
+        for (i = 0; i < 7; i++) {
+            if (LIFT7_FLAG(i + 0x10)) {
+                if (gOptionsRoom[0] != D_007082F0[i].room) {
+                    j->stops[j->count] = i;
+                    j->count++;
+                }
+            } else {
+                set_remapped_model_slot_style_word(i + LIFT7_MODEL(j->args[0]), 0xFF808080);
+            }
+        }
+    case 1:
+        create_text_message_unless_suppressed(0, 0x50, 0x17C, 1, 0x18, get_interaction_prompt_string(0xE));
+        j->cursor++;
+        if (!(D_003063E8[0] & 0xF) || j->cursor > 30) {
+            j->step = j->next = 3;
+            j->cursor = 0;
+        }
+        break;
+    case 3:
+        create_text_message_unless_suppressed(0, 0x50, 0x17C, 1, 0x18, get_interaction_prompt_string(0xE));
+        old = j->cursor;
+        if (D_003063F8[0] & 4) {
+            j->cursor = old - 1;
+        }
+        if (D_003063F8[0] & 8) {
+            j->cursor++;
+        }
+        if (j->cursor != old) {
+            play_bank_sound_default(0xB, 0);
+        }
+        j->cursor = j->cursor < 0 ? 0 : (j->cursor > j->count ? j->count : j->cursor);
+        if (D_0048C020[0] & 0x20) {
+            if (j->cursor == j->count) {
+                j->step = j->next = 5;
+            } else {
+                j->step = j->next = 4;
+            }
+        } else if (D_0048C020[0] & 0x10) {
+            j->step = j->next = 5;
+        }
+        d = buf;
+        sprintf(d, D_0070E0C0);
+        strlen(d);
+        for (i = 0; i < j->count + 1; i++) {
+            if (i == j->count) {
+                s = get_interaction_prompt_string(D_23B368[7]);
+            } else {
+                s = get_interaction_prompt_string(D_23B368[j->stops[i]]);
+            }
+            n = strlen(s);
+            for (k = 0; k < n; k++) {
+                *d++ = *s++;
+                if (j->cursor == i && k == 2) {
+                    d[-1] = '1';
+                }
+            }
+        }
+        *d = 0;
+        lines[0] = buf;
+        display_at_most_two_resource_pointer_lines_at_coordinates_candidate(lines, 1, 1, 0x50, 0x198);
+        return;
+    case 4:
+        for (i = 0; i < 7; i++) {
+            if (gOptionsRoom[0] == D_007082F0[i].room) {
+                break;
+            }
+        }
+        z = find_linked_interaction_proxy_kind_one_by_id_candidate(D_007082F0[i].zone);
+        *(s32 *)(z + 0x44) = D_007082F0[j->stops[j->cursor]].room;
+        *(s32 *)(z + 0x48) = D_007082F0[j->stops[j->cursor]].zone;
+        *(DrawObjFull **)(z + 0x34) = p;
+        z[0x3E] = z[0x31];
+        PlayerFlag_Put(j->args[2], 1, j->player);
+        dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(z);
+        request_bank2_sound_remapped(NULL, 0x87);
+        j->step = j->next = 7;
+        break;
+    case 5:
+        for (i = 0; i < 7; i++) {
+            if (gOptionsRoom[0] == D_007082F0[i].room) {
+                break;
+            }
+        }
+        z = find_linked_interaction_proxy_kind_one_by_id_candidate(D_007082F0[i].zone);
+        p->rot[1] = p->standHeading = *(s32 *)(z + 0x58);
+        *(Vec3 *)p->standPos = *(Vec3 *)(z + 0x4C);
+        p->walkOn = (f32)*(u32 *)(z + 0x70);
+        p->unkAEA = 0;
+        Actor_QueueReaction(p, 0x1D);
+        clear_actor_flag_200000_candidate(p);
+        D_003AEF56[0] = 0;
+        EvFlag_Set(j->args[1]);
+        j->step = j->next = 6;
+        break;
+    case 6:
+        if (p->act[0] != 1 || p->act[1] != 0x61) {
+            Job_Clear((Job *)j);
+        }
+        break;
+    case 7:
+        break;
+    case 8:
+        j->step = 2;
+        j->unk3 = 8;
+        break;
+    case 2:
+        j->step = j->next;
+        if (j->next == 3) {
+            publish_selected_notification_ID_duration_and_active_record_candidate(D_23B360[j->args[0]], 0xFFFE);
+            reset_all_128_model_slot_style_words_to_minus_one();
+            for (i = 0; i < 7; i++) {
+                if (!LIFT7_FLAG(i + 0x10)) {
+                    set_remapped_model_slot_style_word(i + LIFT7_MODEL(j->args[0]), 0xFF808080);
+                }
+            }
+        }
+        if (j->next != 6) {
+            Actor_QueueReaction(p, 0x29);
+        }
+        break;
+    }
+}
+
 /* The job's view used by Job_WatchRoomCounterAlarm: args[0] the event flag it raises, args[3] and args[4] the room counter it
    watches, the counter's last value at 0x1A. */
 typedef struct {

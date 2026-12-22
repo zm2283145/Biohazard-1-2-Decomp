@@ -234,7 +234,7 @@ u32 D_006DED10[228] = {
 };
 
 u32 D_00708230[24] = {
-    (u32)Job_SlideModelSlotPair, (u32)func_006C7B30, (u32)Job_ClearViaTableEntry,
+    (u32)Job_SlideModelSlotPair, (u32)Job_RunSevenStopLiftMenu, (u32)Job_ClearViaTableEntry,
     (u32)Job_BlinkModelPairs,
     (u32)Job_RunLightPuzzle,
     (u32)Job_MoveRoomLift,

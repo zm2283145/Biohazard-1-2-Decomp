@@ -1,5 +1,5 @@
 {
-  "inputs": "7f9d770f950be907ec5fbfbd761db551aae9b5f3ba2ff1bd575667cbbe7327ff",
+  "inputs": "25aae358b97a45f8c03945bc84b62f4f5404dfc3b2aa4d669ee89298c1333602",
   "tools": {
     "us_gameplay.py": "d255c837b2640310137ec5a89c68102b254ad3dbb8c75a875300cad6a5d39a18",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "c8b5f597af480941205a6439ceb156bb40984ee777803f23cfcb82ea0a743b8f",
-    "objects": "2a7949183a9b4aa89c0816f7505840c28dc213ab1a16e5c4b48d7528b96fa59f",
-    "report": "35d827f57c1572435b0b0629451927f3a8d6b445abc152217334d56bd2b459dd",
+    "audit": "5c4def16a107b9b18890dfe71a38d0a1ca6458a9768d2a142e55c3088cc5e30d",
+    "objects": "4b16ecbf61589fcef9fa1d2d4812468b2cd4a470446d757506548c2f3ed882a8",
+    "report": "e40a724466ab443e4c20aa6c1733fcb3fc8e8db5cabf76041d2ee0da6a429137",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -714,6 +714,11 @@
         "size": 24
       },
       {
+        "name": "update_options_screen",
+        "address": 7613072,
+        "size": 48
+      },
+      {
         "name": "Npc65_Update",
         "address": 7613280,
         "size": 32
@@ -731,6 +736,11 @@
       {
         "name": "Thanatos_StepDoorBreakthrough",
         "address": 7613392,
+        "size": 28
+      },
+      {
+        "name": "Job_SlideModelSlotPair",
+        "address": 7613488,
         "size": 28
       },
       {
@@ -754,9 +764,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "f52a70d6ab25f8e5293e179fe08298d540425160ffcdfb135f158809c12e6ace",
-    "objects": "a3afa42d58c6eddb65919b484738f4f0de4a56e377fb2ecfb0fa55bb74b78da1",
-    "report": "89301d73085cb69c2942754d546b3e9bcf065ae986a27eece5d4c443f634e3e3",
+    "audit": "11bcd337a2965bc722efb1b1a1089542c0fbbf83e144ee7c4e7bb178a2da74ce",
+    "objects": "0c394dd9591c5abedf7a7ed7532529be6f3e27ddf17cfb62d4a6472c29c83960",
+    "report": "95dfbf0c6bbf654438025cedd11ca25f83a7104508ba00c5a7dbd6e8640473a9",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1459,6 +1469,11 @@
         "size": 24
       },
       {
+        "name": "update_options_screen",
+        "address": 7613840,
+        "size": 48
+      },
+      {
         "name": "Npc65_Update",
         "address": 7614048,
         "size": 32
@@ -1476,6 +1491,11 @@
       {
         "name": "Thanatos_StepDoorBreakthrough",
         "address": 7614160,
+        "size": 28
+      },
+      {
+        "name": "Job_SlideModelSlotPair",
+        "address": 7614256,
         "size": 28
       },
       {
@@ -1499,9 +1519,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "cfff703ba7bce729b8abc24510e0513fa142097080942f1101162dce84bb275a",
-    "objects": "6276b584278806f72904f0f698cfc524dc32be475c9556783e285244babaaeb9",
-    "report": "095b3230b9d858117952a6f7dfafc36b044910bb1918581497e5d1b32b6d15d9",
+    "audit": "7ad5d42ce9ae7bed9f86c8809875771157e09f541220a3c3edb682efaab61b97",
+    "objects": "05bf5ec80bb589a2cf4b8a9cbba82e0e54d7b7ff5c9a2e8416133228f770a382",
+    "report": "de88cac3bfd98ef6779541fbe9141a96ea79b755b9e465987ded910577385a1e",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

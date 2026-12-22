@@ -178,6 +178,7 @@ Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`,
 | `request_sound_crossings_for_primary_clip67d440_family_candidate` | Plays the sounds of the primary motions of the 67d440 actor family as their listed frames pass |
 | `claim_timed_slot` | Claims or releases a player's timed slot and, in a running session, sends the new state to the other players |
 | `tick_follow_effect` | Tick of an effect that follows a matrix and carries parts: copies the followed matrix, applies the offset, restarts when asked and evaluates the parts' scalar ... |
+| `Effect_PlaceChildPartFromTrack` | Places a child part of an effect from the effect's track: translation, angles, scale, the fade of its type 11 channels and its texture offsets, pushed toward the camera with flag 0x400. |
 | `func_006511E0` | Takes one thing out of the room's thing list, queues it in D_00386BA0 (up to 10) and clears its 0x1170 bytes, keeping its kind |
 | `initialize_command_state_one` | Marks the actor's record (D_003614F0) with flags 9, clears the action bytes and the held state, and selects the script start from the byte-0x1040 word: 0x28 ... |
 | `enter_command_state_two` | Sets the NPC's command state to 2, shows it and runs its related record retry sequence |

@@ -1,5 +1,5 @@
 {
-  "inputs": "7f9d770f950be907ec5fbfbd761db551aae9b5f3ba2ff1bd575667cbbe7327ff",
+  "inputs": "25aae358b97a45f8c03945bc84b62f4f5404dfc3b2aa4d669ee89298c1333602",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "979ab34631a5a1d092a30d29600b1566d0ca4b06de42923f7fa7bec7869c01f8",
-    "audit": "fc1f525ecce18734632eddfee73da3453808c734f87af6dfc8c45eb0909e6afc",
+    "report": "14b040a7e7b4a568a71fb88273b7ef4917c338c6abb3f5965d5dbe2a42e3c347",
+    "audit": "e4cc1fbf8585fa962ff45731f5463d594561cdadf496b02b52de5f057c8f03af",
     "tables": {
       "main": [
         {
@@ -50664,10 +50664,9 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Job_RunSevenStopLiftMenu",
           "address": 7397584,
-          "size": 48
+          "size": 36
         },
         {
           "name": "Job_RunLightPuzzle",

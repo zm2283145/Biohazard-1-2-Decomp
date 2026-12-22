@@ -80,7 +80,7 @@ void Zombie_GoSlopeMinus(Thing *t);
 void Zombie_ChaseDirect(Thing *t);
 void Zombie_WalkToMark(Thing *t);
 void Zombie_ActAtMark(Thing *t);
-void follow_resolved_record_destination_with_periodic_dynamic_probe_and_route_refresh(Thing *t);
+void Zombie_WalkRouteToNextDoor(Thing *t);
 void Zombie_LieUntilTargetNear(Thing *t);
 void Zombie_LieUntilTargetNearOtherPose(Thing *t);
 void Zombie_SlideBackToSavedPlace(Thing *t);

@@ -456,7 +456,7 @@ game	00562E10	62	publish_actor_resource_contact_candidate_and_height_band_candid
 game	00562F10	149	ItemObj_Update	C	651300 581560 5621E0 562390
 game	00563170	60	activate_delayed_resource_instance_only_at_exact_zero_counter_candidate	C	561270 5614B0
 game	00563260	2	actor_action_three_default_zero_stub	C	
-game	00563270	254	actor_action_three_primary_dispatch	left	635970 61D9A0 563260 563870 563910 563920
+game	00563270	254	actor_action_three_primary_dispatch	C	635970 61D9A0 563260 563870 563910 563920
 game	00563670	128	actor_action_five_primary_dispatch	C	635970 58EB40 6311C0 563960 563AE0 564510 564290 564F80 564110 563F60 565100 5646C0 564850 563E70 5653C0 564410 564490 5649E0 564DD0 5652A0 564B00 564B80 564CA0 564DC0 563260
 game	00563870	38	actor_action_three_substate_two_flag	C	635920 639D30
 game	00563910	2	actor_action_three_state20_zero_stub	C	
@@ -2826,7 +2826,7 @@ game	00650800	33	bind_effect_resource_id_model_index	C	650890
 game	00650890	23	find_resource_id	C	
 game	006508F0	28	allocate_render_work	C	650890 620280 6216E0
 game	00650960	96	tick_follow_effect	C	621540 620530 650AE0
-game	00650AE0	191	evaluate_render_effect_child_transform_scalar_tracks_and_camera_adjustment	left	560080 5607B0 560680 6214C0
+game	00650AE0	191	Effect_PlaceChildPartFromTrack	C	560080 5607B0 560680 6214C0
 game	00650DE0	19	tick_delayed_effect_spawner	C	650200
 game	00650E30	132	Effect_TickFacingCamera	C	621540 620530 650AE0
 game	00651040	39	func_00651040	C	
@@ -3288,7 +3288,7 @@ game	00669E20	37	Zombie_LieInWaitForTarget	C	55C030 678180 67A500
 game	00669EC0	7	Zombie_WalkAfterTarget	C	
 game	00669EE0	20	Zombie_WalkAfterTargetStart	C	60E2D0 678E60 55C4E0
 game	00669F30	84	Zombie_ChaseGoalThenChooseStep	C	55C030 60E2D0 679ED0 679F30 67A010 678180 677260
-game	0066A080	173	follow_resolved_record_destination_with_periodic_dynamic_probe_and_route_refresh	left	60E5B0 678180 678E60 55C4E0 549860 602A20 55C030 679ED0 677190 5E6200
+game	0066A080	173	Zombie_WalkRouteToNextDoor	C	60E5B0 678180 678E60 55C4E0 549860 602A20 55C030 679ED0 677190 5E6200
 game	0066A340	35	Zombie_IdleThenHalfTurnGrab	C	678E60 55C4E0 55C030 678180
 game	0066A3D0	94	Zombie_LieUntilTargetNear	C	678E60 55C030 67A500 678180
 game	0066A550	94	Zombie_LieUntilTargetNearOtherPose	C	678E60 55C030 67A500 678180
@@ -4425,7 +4425,7 @@ game	006C7490	101	Eff_PlaySoundCrossHeight	C	5436F0
 game	006C7630	67	Task_PlaySoundAtFollowedPart	C	5436F0
 game	006C7740	33	Char_RunHandlerForType	C	
 game	006C77D0	215	Job_SlideModelSlotPair	C	543800 551690 5405F0 5AC1F0 5AC1C0 588E30
-game	006C7B30	492	func_006C7B30	left	588E30 6AE930 551950 637BD0 540CC0 58EB70 5A7AF0 5A7AB0 574D30 5405F0 5910F0 6383C0 540370
+game	006C7B30	492	Job_RunSevenStopLiftMenu	C	588E30 6AE930 551950 637BD0 540CC0 58EB70 5A7AF0 5A7AB0 574D30 5405F0 5910F0 6383C0 540370
 game	006C82E0	2	Job_ClearViaTableEntry	C	588E30
 game	006C82F0	156	Job_BlinkModelPairs	C	551690
 game	006C8560	725	Job_RunLightPuzzle	C	5A7AF0 5A7AB0 551690 5A79E0 574C00 574ED0 574F30 574C10 5405F0 5403E0 588E30
