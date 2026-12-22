@@ -82,23 +82,23 @@ s32 condition_compare_actor_unsigned_d16(TalkCond *c, DrawObjFull *p) {
 s32 condition_compare_indexed_actor_d18(TalkCond *c, DrawObjFull *p) {
     switch (c->not) {
     case 0: {
-        u16 f = ((u16 *)((u8 *)p + VER(0xD18, 0xD1C)))[c->arg];
+        u16 f = ((u16 *)((u8 *)p + CHR_VER(0xD18, 0xD1C)))[c->arg];
 
         return f == c->val;
     }
     case 1: {
-        u16 f = ((u16 *)((u8 *)p + VER(0xD18, 0xD1C)))[c->arg];
+        u16 f = ((u16 *)((u8 *)p + CHR_VER(0xD18, 0xD1C)))[c->arg];
 
         return f != c->val;
     }
     case 2:
-        return ((u16 *)((u8 *)p + VER(0xD18, 0xD1C)))[c->arg] < c->val;
+        return ((u16 *)((u8 *)p + CHR_VER(0xD18, 0xD1C)))[c->arg] < c->val;
     case 3:
-        return ((u16 *)((u8 *)p + VER(0xD18, 0xD1C)))[c->arg] > c->val;
+        return ((u16 *)((u8 *)p + CHR_VER(0xD18, 0xD1C)))[c->arg] > c->val;
     case 4:
-        return ((u16 *)((u8 *)p + VER(0xD18, 0xD1C)))[c->arg] <= c->val;
+        return ((u16 *)((u8 *)p + CHR_VER(0xD18, 0xD1C)))[c->arg] <= c->val;
     case 5:
-        return ((u16 *)((u8 *)p + VER(0xD18, 0xD1C)))[c->arg] >= c->val;
+        return ((u16 *)((u8 *)p + CHR_VER(0xD18, 0xD1C)))[c->arg] >= c->val;
     default:
         return 0;
     }
@@ -476,23 +476,23 @@ s32 condition_compare_active_enabled_linked(TalkCond *c) {
 s32 condition_compare_indexed_actor_fb0_byte(TalkCond *c, DrawObjFull *p) {
     switch (c->not) {
     case 0: {
-        u8 f = *(u8 *)(c->arg + (s32)p + VER(0xFB0, 0xFCC));
+        u8 f = *(u8 *)(c->arg + (s32)p + CHR_VER(0xFB0, 0xFCC));
 
         return f == c->val;
     }
     case 1: {
-        u8 f = *(u8 *)(c->arg + (s32)p + VER(0xFB0, 0xFCC));
+        u8 f = *(u8 *)(c->arg + (s32)p + CHR_VER(0xFB0, 0xFCC));
 
         return f != c->val;
     }
     case 2:
-        return *(u8 *)(c->arg + (s32)p + VER(0xFB0, 0xFCC)) < c->val;
+        return *(u8 *)(c->arg + (s32)p + CHR_VER(0xFB0, 0xFCC)) < c->val;
     case 3:
-        return *(u8 *)(c->arg + (s32)p + VER(0xFB0, 0xFCC)) > c->val;
+        return *(u8 *)(c->arg + (s32)p + CHR_VER(0xFB0, 0xFCC)) > c->val;
     case 4:
-        return *(u8 *)(c->arg + (s32)p + VER(0xFB0, 0xFCC)) <= c->val;
+        return *(u8 *)(c->arg + (s32)p + CHR_VER(0xFB0, 0xFCC)) <= c->val;
     case 5:
-        return *(u8 *)(c->arg + (s32)p + VER(0xFB0, 0xFCC)) >= c->val;
+        return *(u8 *)(c->arg + (s32)p + CHR_VER(0xFB0, 0xFCC)) >= c->val;
     default:
         return 0;
     }
@@ -581,7 +581,7 @@ s32 condition_compare_inventory_selector(TalkCond *c, DrawObjFull *p) {
    is negated).
    Both games. */
 s32 condition_compare_actor_d33_to_word(TalkCond *c, DrawObjFull *p) {
-    if (FIELD(p, u8, VER(0xD33, 0xD37)) == c->val) {
+    if (FIELD(p, u8, CHR_VER(0xD33, 0xD37)) == c->val) {
         return c->not == 0;
     }
     return c->not == 1;

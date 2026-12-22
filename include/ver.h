@@ -36,4 +36,11 @@
 #define CHR(o) (o)
 #endif
 
+/* A character offset that File 1 and File 2 put in different places: f2 in File 2, else CHR(f1). */
+#ifdef VERSION_F2
+#define CHR_VER(f1, f2) (f2)
+#else
+#define CHR_VER(f1, f2) CHR(f1)
+#endif
+
 #endif

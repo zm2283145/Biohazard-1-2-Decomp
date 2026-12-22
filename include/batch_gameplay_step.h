@@ -102,9 +102,9 @@ typedef struct {
     s16 timer;
     u8 pad14[0x54F - 0x14];
     u8 motionKind;
-    u8 pad550[VER(0xCDD, 0xCDD) - VER(0x550, 0x550)];
+    u8 pad550[CHR(0xCDD) - 0x550];
     s8 cdd;
-    u8 padCDE[VER(0xF78, 0xF78) - VER(0xCDE, 0xCDE)];
+    u8 padCDE[CHR(0xF78) - CHR(0xCDE)];
     u32 heldBtns;
     u8 padF7C[4];
     u32 edgeBtns;
@@ -122,7 +122,7 @@ typedef struct {
     f32 frame0;
     u8 pad1E8[0x520 - 0x1E8];
     s16 clip;
-    u8 pad522[VER(0xF78, 0xF88) - 0x522];   /* the controls: 0xF78, File 2 0xF88 */
+    u8 pad522[CHR_VER(0xF78, 0xF88) - 0x522];   /* the controls: 0xF78, File 2 0xF88 */
     u32 heldBtns;
     u8 padF7C[4];
     u32 edgeBtns;
@@ -135,11 +135,11 @@ typedef struct {
     s16 unk548;             /* 0x548, File 2 0x544 */
     u8 pad54A[5];
     u8 motionKind;          /* 0x54F, File 2 0x54B */
-    u8 pad550[VER(0xB9C, 0xBB3) - VER(0x550, 0x54C)];
+    u8 pad550[CHR_VER(0xB9C, 0xBB3) - VER(0x550, 0x54C)];
     u8 lifeState;           /* 0xB9C, File 2 0xBB3 */
     u8 padB9D[VER(3, 4)];
     u32 status;             /* 0xBA0, File 2 0xBB8 */
-    u8 padBA4[VER(0xC5E, 0xC6E) - VER(0xBA4, 0xBBC)];
+    u8 padBA4[CHR_VER(0xC5E, 0xC6E) - CHR_VER(0xBA4, 0xBBC)];
     s16 downTimer;          /* 0xC5E, File 2 0xC6E */
 } DownActorView;
 
