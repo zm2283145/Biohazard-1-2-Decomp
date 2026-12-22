@@ -1298,7 +1298,6 @@ extern u32 D_005FE6D0[];
 extern u32 D_005FE720[];
 extern u32 D_005FE750[];
 extern u32 D_005FEBC0[];
-extern u32 D_005FEBE0[];
 extern u32 UrlSchemeList[];
 extern u32 board_tbl[];
 extern u32 free_rw_tbl[];

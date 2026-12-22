@@ -980,14 +980,22 @@ typedef struct {
     u8 unk0[0x14];
     s8 step;                        /* 0x14 */
     u8 unk15;
-    s8 unk16;                       /* 0x16 */
-    u8 unk17[0x1CC - 0x17];
+    s8 unk16;                       /* 0x16: NetBoot_AnimatePictures's step */
+    u8 unk17[0x3C - 0x17];
+    u8 shown[4];                    /* 0x3C: the opening pictures drawn */
+    u8 unk40[0xC];
+    s32 tex[4];                     /* 0x4C: their textures */
+    u8 unk5C[0x30];
+    Sprite2D spr[4];                /* 0x8C: their sprites */
+    u8 unkDC[0x1CC - 0xDC];
     s16 frames;                     /* 0x1CC */
-    u8 unk1CE[0x214 - 0x1CE];
+    s16 unk1CE;                     /* 0x1CE */
+    u8 unk1D0[4];
+    s32 textures[0x10];             /* 0x1D4: load_demo_common_textures */
     s32 unk214;                     /* 0x214: set to skip the menu */
 } NetBootWork;
 extern u8 D_002F88B3[];
-void func_005D4C70(NetBootWork *);
+void NetBoot_AnimatePictures(NetBootWork *);
 s32 func_0034B080(u8);
 void func_0034ABF0(s32);
 void func_0034AAE0(void);
@@ -1010,7 +1018,7 @@ s32 func_005D4A70(void) {
     switch (w->step) {
     case 0:
         if (w->unk214 == 0) {
-            func_005D4C70(w);
+            NetBoot_AnimatePictures(w);
             if (w->unk16 == 5) {
                 StartFadeOut(w);
             }
@@ -1058,6 +1066,113 @@ void func_005D4BD0(s32 tex, Sprite2D *s) {
     }
 }
 
+extern u8 D_0023B8ED;               /* the pictures shown: the first, the second (twice) and the third */
+extern u8 D_0023B8EE;
+extern u8 D_0023B8EF;
+extern Sprite2D D_005ED384;         /* where they start */
+extern Sprite2D D_005ED398;
+extern Sprite2D D_005ED3AC;
+
+/* The opening pictures (unk16 the step): sets up four sprites from the loaded textures, opens the second one out
+   upwards, fades a copy of it out while it spreads, dims the first two, waits a second and then draws nothing new;
+   every step ends by drawing each shown sprite (func_005D4BD0).
+   File 1 only. */
+void NetBoot_AnimatePictures(NetBootWork *w) {
+    s32 i;
+    s32 c;
+
+    switch (w->unk16) {
+    case 0:
+        for (i = 0; i < 4; i++) {
+            w->tex[i] = 0;
+            w->shown[i] = 0;
+        }
+        w->tex[0] = w->textures[D_0023B8ED];
+        w->spr[0] = D_005ED384;
+        w->spr[0].color = 0xFFFFFFFF;
+        w->shown[0] = 1;
+        w->tex[1] = w->textures[D_0023B8EE];
+        w->spr[1] = D_005ED398;
+        w->spr[1].y += 0x50;
+        w->spr[1].h = 0;
+        w->spr[1].color = 0xFFFFFFFF;
+        w->shown[1] = 1;
+        w->tex[2] = w->textures[D_0023B8EE];
+        w->spr[2] = D_005ED398;
+        w->spr[2].color = 0xFFFFFFFF;
+        w->tex[3] = w->textures[D_0023B8EF];
+        w->spr[3] = D_005ED3AC;
+        w->spr[3].color = 0xFFFFFFFF;
+        w->shown[3] = 1;
+        w->frames = 0;
+        w->unk1CE = 0;
+        w->unk16++;
+        break;
+    case 1:
+        w->spr[1].y -= 10;
+        w->spr[1].h += 0x14;
+        if (w->spr[1].h >= 0xA0) {
+            w->spr[1].h = 0xA0;
+        }
+        if (w->spr[1].y <= 0x60) {
+            w->spr[1].y = 0x60;
+            w->spr[1].h = 0xA0;
+            w->shown[2] = 1;
+            w->unk16++;
+        }
+        break;
+    case 2:
+        c = (w->spr[2].color >> 24) & 0xFF;
+        c -= 0x10;
+        if (c <= 0) {
+            w->shown[2] = 0;
+            c = 0;
+            w->unk16++;
+        }
+        w->spr[2].color = (c << 24) | 0xFFFFFF;
+        w->spr[2].x -= 0x10;
+        w->spr[2].w += 0x20;
+        if (w->spr[2].h != 0) {
+            w->spr[2].y += 10;
+            w->spr[2].h -= 0x14;
+            if (w->spr[2].h <= 0) {
+                w->spr[2].h = 0;
+            }
+        }
+        break;
+    case 3:
+        c = (w->spr[0].color & 0xFF) - 0x22;
+        if (c <= 0x55) {
+            c = 0x55;
+        }
+        w->spr[0].color = c | ((c << 16) | 0xFF000000 | (c << 8));
+        c = (w->spr[1].color & 0xFF) - 10;
+        if (c <= 0xCD) {
+            c = 0xCD;
+        }
+        w->spr[1].color = c | ((c << 16) | 0xFF000000 | (c << 8));
+        if (w->spr[0].color == 0xFF555555 || w->spr[1].color == 0xFFCDCDCD) {
+            w->spr[0].color = 0xFF555555;
+            w->spr[1].color = 0xFFCCCCCC;
+            w->unk16++;
+            w->frames = 0;
+        }
+        break;
+    case 4:
+        w->frames++;
+        if (w->frames >= 0x3C) {
+            w->unk16++;
+        }
+        break;
+    case 5:
+        break;
+    }
+    for (i = 0; i < 4; i++) {
+        if (w->shown[i] != 0 && w->tex[i] != 0) {
+            func_005D4BD0(w->tex[i], &w->spr[i]);
+        }
+    }
+}
 /* The browser page's account fields (D_0023C090). */
 typedef struct {
     u8 unk0[0x55D];
