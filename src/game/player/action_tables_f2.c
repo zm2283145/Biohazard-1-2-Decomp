@@ -256,7 +256,7 @@ CharStep jtbl_006DED10[226] = {
     Char_StepScriptedMotionD9,
     func_0054DBF0,
     func_0054DF80,
-    func_0054E0F0,
+    Char_WalkToDoorSpotThenPlayMotion,
     Char_StepReleasePair,
     play_descriptor2e3_turn_half_circle,
     func_0054E290,

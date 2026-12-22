@@ -1,5 +1,5 @@
 {
-  "inputs": "7095c68d5c8526472c08a4d5ecc9810b2c5375fe053e8a94921ee68bafbc1b85",
+  "inputs": "cff5e77dfd3a2c6f3676c559e6f7f15d38fc77045ebe1fcdbf06c5206dd2ab58",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "b7fbfb2c1cbb28bb437fc04e0414facc6dc8078c91c972f26726433696217663",
-    "audit": "7a95f219a9964c6529e76b3b63074579f52511465dcfec69500ffc4b30b46bf7",
+    "report": "99e37ecd6b43610d5e3b550c7ea29f79fd6ed5a6b0a9877990f489cfa8fc7827",
+    "audit": "d49daf2b36cf0e0273d97d73c2a2a13ecdbac4ea815675affcc3de8dd473fef3",
     "tables": {
       "main": [
         {
@@ -81707,8 +81707,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "44dc2f0acfeb03df93030c8b29ee2e78333da16ceb2af9f302509f9201ee4ac5",
-    "audit": "821851e61b928a7ec8cbe53534b60a91c5727987a0af8fb61d68ed6f2483b679",
+    "report": "4db69653b3a3bdb0c6aa905fb3a2d08cc98295acc9b95fca21d32bf5d05d0c13",
+    "audit": "93eca08f3c65bf118597e97a47a88f775c59fb266d05c150d919eb9ee3e8639b",
     "tables": {
       "main": [
         {
@@ -142343,10 +142343,9 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Thanatos_OpenAndCrossDoor",
           "address": 7689040,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",

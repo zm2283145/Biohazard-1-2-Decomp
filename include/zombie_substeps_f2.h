@@ -90,7 +90,7 @@ void Zombie_LieWaitLoop(Thing *t);
 void Zombie_LieWaitRecheck(Thing *t);
 void Zombie_HopToSetPlaceStart(Thing *t);
 void Zombie_HopToSetPlaceLoop(Thing *t);
-void func_0067B430(Thing *t);
+void Zombie_HoldSetOffset(Thing *t);
 void Zombie_DropStart(Thing *t);
 void Zombie_FallToFloor(Thing *t);
 void Zombie_LandThenGetUp(Thing *t);

@@ -1,6 +1,7 @@
 /* BOTH GAMES | game > enemies > thanatos > thanatos_get_room_floor_band.c */
 /* Thanatos Tyrant (type 43). Its actions are listed at the top of thanatos_5.c. */
 
+#include "options.h"
 #include "common.h"
 #include "ver.h"
 #include "thing.h"
@@ -151,10 +152,14 @@ s32 Thanatos_TakeHit(Thing *t) {
     return 1;
 }
 
-#ifdef VERSION_F1
+#ifdef VERSION_F2
+/* File 2's own copy of this (scripts_12_f2.c). */
+#define func_006C31B0 func_006D35A0
+#endif
 
 /* Opens or enters the target door in motions 0x17, 0x12, and 3 while sliding toward saved.
-   File 1 only. */
+   File 2 leaves flag 0x51 alone in scenarios 0x15 to 0x17.
+   Both games. */
 // src: BEHAVIOUR (action 8 door open and cross)
 void Thanatos_OpenAndCrossDoor(Thing *t) {
     ThanatosDoorLinkView *v = (ThanatosDoorLinkView *)t;
@@ -195,6 +200,10 @@ void Thanatos_OpenAndCrossDoor(Thing *t) {
     case 2:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) != 0) {
             t->act[2]++;
+#ifdef VERSION_F2
+            /* File 2 leaves the flag alone in scenarios 0x15 to 0x17 */
+            if (gOptions.scenario < 0x15 || gOptions.scenario > 0x17)
+#endif
             PlayerFlag_Put(0x51, 1, 0);
             if (unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(v->link, &active, &node, &unused) != 0 &&
                 active == 0) {
@@ -214,4 +223,4 @@ void Thanatos_OpenAndCrossDoor(Thing *t) {
     }
     Thanatos_SlideToSpot(t, &v->saved, v->savedYaw, 0x28);
 }
-#endif
+

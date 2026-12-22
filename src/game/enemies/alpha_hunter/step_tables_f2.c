@@ -22,7 +22,7 @@ EnemyStep D_0071CEB0[12] = {
     AlphaHunter_IdleF2,
     (EnemyStep)AlphaHunter_Roam,
     (EnemyStep)AlphaHunter_StandAndAimF2,
-    func_005EAAD0,
+    AlphaHunter_ChaseTarget,
     AlphaHunter_ApproachTarget,
     AlphaHunter_RunAfterTargetF2,
     func_005EAFE0,

@@ -194,7 +194,7 @@ void Char_StepScriptedMotionD8(DrawObjFull *o);
 void Char_StepScriptedMotionD9(DrawObjFull *o);
 void func_0054DBF0(DrawObjFull *o);
 void func_0054DF80(DrawObjFull *o);
-void func_0054E0F0(DrawObjFull *o);
+void Char_WalkToDoorSpotThenPlayMotion(DrawObjFull *o);
 void play_descriptor2e3_turn_half_circle(DrawObjFull *o);
 void func_0054E290(DrawObjFull *o);
 void delay_resource_release(DrawObjFull *o);

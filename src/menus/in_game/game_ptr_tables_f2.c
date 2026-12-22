@@ -1760,10 +1760,7 @@ u32 D_00755180[12] = {
 };
 
 /* D_00755330 is the jump table of Thanatos_LeapIntoRoom, built from C. */
-u32 D_00755350[8] = {
-    0x006D3574U, 0x006D3404U, 0x006D33CCU, 0x006D33CCU, 0x006D33CCU, 0x006D33F8U, 0x006D33F8U, 0x00000000U,
-};
-
+/* D_00755350 is the jump table of Thanatos_OpenAndCrossDoor, built from C. */
 u32 D_00755370[8] = {
     0x006D3AC4U, 0x006D39F4U, 0x006D399CU, 0x006D399CU, 0x006D399CU, 0x006D39D8U, 0x006D39D8U, 0x00000000U,
 };

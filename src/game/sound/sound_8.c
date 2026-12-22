@@ -164,6 +164,55 @@ void animate_y_translation_child_and_set_selector_scenario_flag_candidate(DropTa
         break;
     }
 }
+
+#ifdef VERSION_F2
+extern DropKey *D_0024A3B4; /* the keys of this copy */
+/* File 2's second copy of the lift above (0x006E59F0): it sounds 0xD at the start and 0xE at the last key, and
+   sets no flag.
+   File 2 only. */
+void animate_y_translation_child_second_copy(DropTask *t) {
+    DropKey *key;
+    f32 drop;
+    s8 i;
+    u8 *base = D_00470090;
+
+    switch (t->step) {
+    case 0:
+        t->step++;
+        t->time = 0;
+        t->key = 0;
+        t->pose = *(Mat16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20);
+        bind_model_slot_to_external_pose_and_copy_current_pose(t->slot, &t->pose);
+        request_bank2_sound_remapped(NULL, 0xD);
+        break;
+    case 1:
+        for (i = 0; i < gOptionsHalfRate[0] + 1; i++) {
+            key = &D_0024A3B4[t->key];
+            drop = (key[1].offset - key[0].offset) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame);
+            drop += key[0].offset;
+            t->time++;
+            if (key[1].frame <= t->time) {
+                key++;
+                t->key++;
+            }
+            if (key[1].frame < 0) {
+                t->step++;
+                request_bank2_sound_remapped(NULL, 0xE);
+            }
+            t->pose.m[12] = ((f32 *)(base + (t->slot << 6)))[0xB50 / 4];
+            t->pose.m[13] = ((f32 *)(base + (t->slot << 6)))[0xB54 / 4] - -drop;
+            t->pose.m[14] = ((f32 *)(base + (t->slot << 6)))[0xB58 / 4];
+            t->pose.m[15] = ((f32 *)(base + (t->slot << 6)))[0xB5C / 4];
+        }
+        break;
+    case 2:
+        unbind_model_slot_and_clear_external_pose_pointer(t->slot);
+        *(Mat16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20) = t->pose;
+        Task_Free(t);
+        break;
+    }
+}
+#endif
 #pragma pop
 
 #ifdef VERSION_F1

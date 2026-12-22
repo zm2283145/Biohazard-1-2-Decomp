@@ -206,7 +206,7 @@ ZombieStep jtbl_006E53E8[3] = {
 ZombieStep jtbl_00726B58[3] = {
     Zombie_HopToSetPlaceStart,
     Zombie_HopToSetPlaceLoop,
-    func_0067B430,
+    Zombie_HoldSetOffset,
 };
 
 /* Zombie_Drop */

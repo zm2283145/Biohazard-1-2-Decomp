@@ -311,7 +311,8 @@ void Char_PlayShortMotionThenStand(DrawObjFull *o) {
 }
 
 /* Walks a character to the spot in front of a door, plays a short motion there and then makes it stand.
-   File 1 only. */
+   File 2 blends the motion in from 16 frames back for character type 2 and 8 for the others.
+   Both games. */
 void Char_WalkToDoorSpotThenPlayMotion(DrawObjFull *o) {
     o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
@@ -339,7 +340,12 @@ void Char_WalkToDoorSpotThenPlayMotion(DrawObjFull *o) {
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
+#ifdef VERSION_F2
+        /* File 2 blends in over 16 frames back for character type 2 (byte 0xBB2), 8 for the others */
+        Char_StartMotionRef(o, 0.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f, &D_0023A7D8);
+#else
         Char_StartMotionRef(o, 0.0f, 0.0f, &D_0023A7D8);
+#endif
         activate_actor_animation_track_banks(o);
         break;
     case 2:

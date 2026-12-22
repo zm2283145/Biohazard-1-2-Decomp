@@ -92,7 +92,7 @@ void AlphaHunter_RunResetActionF2(ActorD *a);
 void AlphaHunter_IdleF2(Thing *t);
 void AlphaHunter_Roam(ActorD *a);
 void AlphaHunter_StandAndAimF2(ActorD *a);
-void func_005EAAD0(Thing *t);
+void AlphaHunter_ChaseTarget(Thing *t);
 void AlphaHunter_ApproachTarget(Thing *t);
 void AlphaHunter_RunAfterTargetF2(Thing *t);
 void func_005EAFE0(Thing *t);

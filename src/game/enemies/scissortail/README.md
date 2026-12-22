@@ -69,7 +69,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `select_terminal_motion` | Starts the motion that fits the current action: 0x27 in action 4, 0x29, 0x2B or 0 in action 5, otherwise the one kept in act[3] |
 | `heading_to_target_aligned` | Returns the heading from the actor to a point: in the world in alignment mode 0, or in the frame turned by the actor's alignment in mode 1 |
 
-### [scissortail_f1.c](scissortail_f1.c)
+### [scissortail_11.c](scissortail_11.c)
 
 **File 1 only.**
 

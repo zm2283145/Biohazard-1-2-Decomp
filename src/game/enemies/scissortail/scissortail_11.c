@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > scissortail > scissortail_f1.c */
+/* BOTH GAMES | game > enemies > scissortail > scissortail_11.c */
 /* Scissortail (type 36).
  *
  * t->unkBA3 says how it is aligned: 0 upright on the floor, 1 or 2 to the normal of the surface it clings to. */
@@ -91,6 +91,7 @@ s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type
                                                                                            f32 *hit, f32 *normal, s32 mask,
                                                                                            s32 b, s32 *kind);
 
+#ifdef VERSION_F1
 /* The scissortail's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of
    its current action, moves it and keeps it above the floor. Outside scenario 6 a live one of variant 0 also has bones
    41 and 42 scaled.
@@ -353,10 +354,12 @@ void flinch_when_wounded(Thing *t) {
     }
     select_actor_target_response_then_adjust_approach_turn_and_restore_phase(t);
 }
+#endif
 
 /* Picks act[3], the variant of the current action and step: at random for most, by which side its target is on for
    action 1 step 9, by the distance to its target for action 2 step 1, and by its motion when hurt.
-   File 1 only. */
+   File 2 has no action 1 step 9.
+   Both games. */
 void select_variant_for_step(Thing *t) {
     if (t->act[0] == 1) {
         switch (t->act[1]) {
@@ -375,13 +378,15 @@ void select_variant_for_step(Thing *t) {
                 t->act[3] = random_number(1) % 3;
             }
             break;
-        case 9:
+#ifndef VERSION_F2
+        case 9: /* File 2 has no action 1 step 9 */
             if (t->targetAngle > 0) {
                 t->act[3] = 1;
             } else {
                 t->act[3] = 0;
             }
             break;
+#endif
         }
     } else if (t->act[0] == 2) {
         if (t->act[1] == 1) {
@@ -402,6 +407,7 @@ void select_variant_for_step(Thing *t) {
     }
 }
 
+#ifdef VERSION_F1
 /* Looks for a wall a quarter turn to one side of yaw. When there is one it starts step 8 of action 1 (from steps 4 to
    8) or step 3, turning to the other side, and returns 1.
    File 1 only. */
@@ -492,3 +498,4 @@ s32 apply_item_use_result(DrawObjFull *o, s32 item) {
     }
     return result;
 }
+#endif

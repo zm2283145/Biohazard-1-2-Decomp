@@ -6003,7 +6003,7 @@ game,func_005440F0,0x5440f0,236,original,,False,False,True
 game,initialize_sixteen_category_ten_model_work_records_when_session_gate_enabled,0x5441e0,104,shared,src/online/game_session/keeping_players_in_step/online_2.c,False,False,True
 game,service_active_category_ten_model_records_in_fixed_sixteen_slot_bank,0x544250,100,shared,src/game/player/player_2.c,False,False,True
 game,initialize_category_ten_work_matrix_then_service_state_one_model_update,0x5442c0,96,shared,src/game/player/player_15.c,False,False,True
-game,bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree,0x544320,376,original,,False,False,True
+game,bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree,0x544320,376,shared,src/game/player/player_29.c,False,False,True
 game,evaluate_timeline_pose_as_single_key_or_quadratic_position_and_degree_angles,0x5444a0,1264,original,,False,False,True
 game,func_00544990,0x544990,1028,original,,False,False,True
 game,tick_surface_mark,0x544da0,228,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
@@ -6112,7 +6112,7 @@ game,Char_StepScriptedMotionD8,0x54d990,228,version,src/game/not_sorted_yet/not_
 game,Char_StepScriptedMotionD9,0x54da80,360,version,src/game/not_sorted_yet/not_sorted_yet_35_f2.c,False,False,True
 game,func_0054DBF0,0x54dbf0,912,original,,False,False,True
 game,func_0054DF80,0x54df80,364,original,,False,False,True
-game,func_0054E0F0,0x54e0f0,416,original,,False,False,True
+game,Char_WalkToDoorSpotThenPlayMotion,0x54e0f0,416,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,func_0054E290,0x54e290,1420,original,,False,False,True
 game,Effect_StartAtTargetBone,0x54e820,264,version,src/game/not_sorted_yet/not_sorted_yet_33_f2.c,False,False,True
 game,Eff_SpawnBoneFollow65,0x54e930,392,version,src/game/not_sorted_yet/eff_spawn_bone_follow65_f2.c,False,False,True
@@ -7825,7 +7825,7 @@ game,AlphaHunter_IdleF2,0x5ea690,152,version,src/game/enemies/alpha_hunter/alpha
 game,AlphaHunter_IdleWatchForTarget,0x5ea730,264,shared,src/game/enemies/alpha_hunter/alpha_hunter.c,False,False,True
 game,AlphaHunter_Roam,0x5ea840,388,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
 game,AlphaHunter_StandAndAimF2,0x5ea9d0,248,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
-game,func_005EAAD0,0x5eaad0,600,original,,False,False,True
+game,AlphaHunter_ChaseTarget,0x5eaad0,600,shared,src/game/enemies/alpha_hunter/alpha_hunter_2.c,False,False,True
 game,AlphaHunter_ApproachTarget,0x5ead30,524,shared,src/game/enemies/alpha_hunter/alpha_hunter_approach.c,False,False,True
 game,AlphaHunter_RunAfterTargetF2,0x5eaf40,148,version,src/game/enemies/alpha_hunter/alpha_hunter_steps_f2.c,False,False,True
 game,func_005EAFE0,0x5eafe0,748,original,,False,False,True
@@ -8482,7 +8482,7 @@ game,choose_response_action,0x62e010,348,version,src/game/player/player_30_f2.c,
 game,func_0062E170,0x62e170,88,version,src/game/player/player_30_f2.c,False,False,True
 game,func_0062E1D0,0x62e1d0,336,draft,src/game/player/player_32_f2.c,False,True,True
 game,Scissortail_SetAction,0x62e320,76,shared,src/game/enemies/scissortail/scissortail_4.c,False,False,True
-game,func_0062E370,0x62e370,484,original,,False,False,True
+game,select_variant_for_step,0x62e370,484,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,func_0062E560,0x62e560,384,original,,False,False,True
 game,func_0062E6E0,0x62e6e0,944,original,,False,False,True
 game,accumulate_aligned_root_translation,0x62ea90,516,shared,src/game/enemies/scissortail/scissortail_8.c,False,False,True
@@ -8993,7 +8993,7 @@ game,Script_RunThread,0x66bad0,328,shared,src/game/scripts/scripts_4.c,False,Fal
 game,Script_UpdateDelayedFlags,0x66bc20,148,shared,src/game/scripts/scripts_4.c,False,False,True
 game,Script_RunRoomStart,0x66bcc0,52,shared,src/game/scripts/scripts_4.c,False,False,True
 game,Script_RunRoomRoutine1,0x66bd00,56,shared,src/game/scripts/scripts_4.c,False,False,True
-game,Script_Update,0x66bd40,136,skipped,src/game/scripts/scripts_4.c,True,False,True
+game,Script_Update,0x66bd40,136,shared,src/game/scripts/scripts_4.c,False,False,True
 game,Script_SkipInstructions,0x66bdd0,64,shared,src/game/scripts/scripts_4.c,False,False,True
 game,Script_IsIfInstruction,0x66be10,80,shared,src/game/scripts/scripts_4.c,False,False,True
 game,Script_SkipFalseIf,0x66be60,508,shared,src/game/scripts/scripts_4.c,False,False,True
@@ -9386,7 +9386,7 @@ game,Zombie_TurnGrabFinish,0x67b030,244,version,src/game/enemies/zombie/zombie_1
 game,func_0067B130,0x67b130,64,version,src/game/enemies/zombie/zombie_f2.c,False,False,True
 game,Zombie_HopToSetPlaceStart,0x67b170,352,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_HopToSetPlaceLoop,0x67b2d0,340,shared,src/game/enemies/zombie/zombie_placed_grab.c,False,False,True
-game,func_0067B430,0x67b430,424,original,,False,False,True
+game,Zombie_HoldSetOffset,0x67b430,424,shared,src/game/enemies/zombie/actions.c,False,False,True
 game,Zombie_PlacedGrab,0x67b5e0,160,version,src/game/enemies/zombie/zombie_18_f2.c,False,False,True
 game,Zombie_PlacedGrabStart,0x67b680,44,version,src/game/enemies/zombie/zombie_11_f2.c,False,False,True
 game,Zombie_PlacedGrabWait,0x67b6b0,320,version,src/game/enemies/zombie/zombie_13_f2.c,False,False,True
@@ -10410,7 +10410,7 @@ game,Thanatos_HighJumpInRoomStep,0x6d27e0,932,shared,src/game/enemies/thanatos/t
 game,Thanatos_JumpInRoomStep,0x6d2b90,880,shared,src/game/enemies/thanatos/thanatos_6.c,False,False,True
 game,func_006D2F00,0x6d2f00,28,version,src/game/scripts/scripts_f2.c,False,False,True
 game,Thanatos_WalkToDoorStep,0x6d2f20,1036,shared,src/game/enemies/thanatos/thanatos_walk_to_door.c,False,False,True
-game,func_006D3330,0x6d3330,616,original,,False,False,True
+game,Thanatos_OpenAndCrossDoor,0x6d3330,616,shared,src/game/enemies/thanatos/thanatos_get_room_floor_band.c,False,False,True
 game,func_006D35A0,0x6d35a0,192,version,src/game/scripts/scripts_12_f2.c,False,False,True
 game,Thanatos_SlideToSpot,0x6d3660,516,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
 game,func_006D3870,0x6d3870,60,version,src/game/scripts/scripts_11_f2.c,False,False,True
@@ -10594,7 +10594,7 @@ game,func_006E50E0,0x6e50e0,556,version,src/game/scripts/scripts_16_f2.c,False,F
 game,Task_LiftRoomModelWithSound,0x6e5310,568,shared,src/game/not_sorted_yet/room_model_lift.c,False,False,True
 game,func_006E5550,0x6e5550,556,version,src/game/scripts/scripts_16_f2.c,False,False,True
 game,func_006E5780,0x6e5780,616,original,,False,False,True
-game,func_006E59F0,0x6e59f0,584,original,,False,False,True
+game,animate_y_translation_child_second_copy,0x6e59f0,584,shared,src/game/sound/sound_8.c,False,False,True
 game,func_006E5C40,0x6e5c40,556,version,src/game/scripts/scripts_16_f2.c,False,False,True
 game,ModelSlot_TurnYByCurve,0x6e5e70,640,shared,src/game/sound/model_slot_turn_xby_curve.c,False,False,True
 game,dispatch_scenario_task_by_session_owner,0x6e60f0,132,shared,src/game/not_sorted_yet/not_sorted_yet_11.c,False,False,True

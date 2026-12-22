@@ -26,6 +26,7 @@
 #ifdef VERSION_F2
 /* File 2's own names for these. */
 #define AlphaHunter_ChangeMotion AlphaHunter_ChangeMotionF2
+#define AlphaHunter_TryStartAttack func_005F1230
 #define AlphaHunter_ChangeMotionNoBlend AlphaHunter_ChangeMotionNoBlendF2
 #define D_00239E18 kTwoPi
 #endif
@@ -137,13 +138,19 @@ void AlphaHunter_Roam(Thing *t) {
     }
 }
 
+#endif
+
 /* Action 1, step 3. Closes in on its target, with motion 1 from more than 200 away and motion 2 nearer; it does not
    change between them in the first half second. Goes to step 0 when it loses the target and to step 4 when the timer
    runs out.
-   File 1 only. */
+   File 2 also clears noFloor, and turns toward its goal only while in motion 1.
+   Both games. */
 void AlphaHunter_ChaseTarget(Thing *t) {
     s32 frames;
 
+#ifdef VERSION_F2
+    t->noFloor = 0;
+#endif
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -172,6 +179,9 @@ void AlphaHunter_ChaseTarget(Thing *t) {
         }
         tick_actor_animation_tracks_candidate(t, 1.0f);
         Enemy_UpdateChaseGoal(t, 1);
+#ifdef VERSION_F2
+        if (t->motion == 1) /* File 2 turns only while it runs */
+#endif
         AlphaHunter_TurnTowardPoint(t, (f32 *)t->unkC44, 0x200);
         AlphaHunter_AimBodyAtTarget(t, 1);
         tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(t, &t->pickup);
@@ -206,6 +216,8 @@ void AlphaHunter_ChaseTarget(Thing *t) {
         break;
     }
 }
+
+#ifdef VERSION_F1
 
 /* Action 1, step 6. A hop: plays the take-off, leaves the ground on frame 18 at 20 a frame along its heading and 32
    up, falls until it lands, plays the landing and chooses what to do next.

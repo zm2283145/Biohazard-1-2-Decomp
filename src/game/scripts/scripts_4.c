@@ -219,7 +219,11 @@ void Script_RunRoomRoutine1(void) {
 /* Counts down the script's eight delayed flags and sets each when its time is up (bit 15: a player
    flag, else an event flag).
    Both games. */
+#ifdef VERSION_F2
+void Script_UpdateDelayedFlags(void) { /* File 2 passes nothing */
+#else
 void Script_UpdateDelayedFlags(s32 arg) {
+#endif
     s32 i;
 
     for (i = 0; i < 8; i++) {
@@ -236,19 +240,41 @@ void Script_UpdateDelayedFlags(s32 arg) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
+#ifdef VERSION_F2
+/* File 2's play time limits, by time setting. */
+extern s32 D_007251A0[];
+/* File 2's own name for this. */
+#define force_player_terminal_state kill_player_actor
+#endif
+
 /* Each frame: the delayed flags, thread 0, clear_active_byte_in_sixteen_interaction_records, thread 1, then the zones of kind 11.
-   After 2.5 hours (540000 frames) the game is over.
-   File 1 only. */
+   After 2.5 hours (540000 frames) the game is over. File 2 takes the limit from a table, by the time setting, and
+   passes nothing to the delayed flags.
+   Both games. */
+#ifdef VERSION_F2
+void Script_Update(void) {
+#else
 void Script_Update(s32 arg) {
+#endif
+#ifdef VERSION_F2
+    /* File 2 takes its limit from a table, by the time setting D_002F88D0[5] */
+    if (gGame.playFrames >= D_007251A0[D_002F88D0[5]]) {
+#else
     if (gGame.playFrames >= 540000) {
+#endif
+#ifndef VERSION_F2
         arg = 1;
+#endif
         if (gGame.unkA7 == 0) {
             force_player_terminal_state(1);
             return;
         }
     }
+#ifdef VERSION_F2
+    Script_UpdateDelayedFlags();
+#else
     Script_UpdateDelayedFlags(arg);
+#endif
     Script_RunThread(0);
     clear_active_byte_in_sixteen_interaction_records();
     Script_RunThread(1);

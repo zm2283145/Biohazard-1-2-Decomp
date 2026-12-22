@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > player > player_29_f1.c */
+/* BOTH GAMES | game > player > player_29.c */
 /* GAME.BIN: File 1's seven copies of one function: each runs Effect_ReleaseParts
    (effects.c)
    and then Effect_Free (pools.c) on the object given, the shape of a matched decomp.me scratch
@@ -31,6 +31,7 @@ typedef struct {
 /* Returns the first nonzero entry of an actor's motion variant list, or the entry read last.
    File 1 only. */
 #ifdef NON_MATCHING   /* 3 words: one mult runs on the other pipeline and one add has its operands swapped */
+#ifdef VERSION_F1
 u16 lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate(u8 *actor, MotionVariantTable *t, u16 id) {
     u8 i;
     u8 n;
@@ -69,6 +70,7 @@ u16 lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate(u8 *act
     return v;
 }
 #endif
+#endif
 
 /* The scalar this update ramps, and the texture sheet it steps. */
 typedef struct {
@@ -88,6 +90,7 @@ extern u8 D_23A7FB[4];
 void advance_uv_grid(void *owner, void *grid);
 void initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch(Obj250L *p, void *scratch);
 
+#ifdef VERSION_F1
 /* Update of a delayed effect: a scalar ramps from 0 to 1 over 60 frames after a variant-set delay, while a 2 by 4 texture sheet steps. Stage 2 ends the effect.
    File 1 only. */
 void apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence(Obj250L *p, SheetGrid *g) {
@@ -128,6 +131,7 @@ void apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence(Obj250
         break;
     }
 }
+#endif
 #include "item.h"
 #include "model.h"
 #include "motionm.h"
@@ -163,9 +167,15 @@ static inline s32 *Model(s32 **bank) {
 }
 
 /* Starts the requested motion on its timeline, updates the pose and rebuilds the model's node matrices.
-   File 1 only. */
+   File 2 builds on a copy of the matrix rather than in place.
+   Both games. */
 void bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree(TimelineObj *o) {
     s32 ***mp = o->model;
+#ifdef VERSION_F2
+    f32 mtx[16]; /* File 2 builds on a copy of the matrix */
+#else
+#define mtx o->mtx /* File 1 builds in place */
+#endif
 
     if (o->flags & 1) {
         u32 m = o->motion;
@@ -175,9 +185,13 @@ void bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree(Time
     }
     o->flags ^= 2;
     evaluate_timeline_pose_as_single_key_or_quadratic_position_and_degree_angles(o);
-    flmatInit(o->mtx);
-    Mtx_RotAngles(o->rot[0], o->rot[1], o->rot[2], o->mtx);
-    add_matrix_translation_xyz(o->pos[0], o->pos[1], o->pos[2], o->mtx);
+#ifdef VERSION_F2
+    flmatCopy(mtx, o->mtx);
+#else
+    flmatInit(mtx);
+#endif
+    Mtx_RotAngles(o->rot[0], o->rot[1], o->rot[2], mtx);
+    add_matrix_translation_xyz(o->pos[0], o->pos[1], o->pos[2], mtx);
     if (o->flags & 4) {
         o->flags ^= 4;
     }
@@ -194,5 +208,6 @@ void bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree(Time
         }
         break;
     }
-    flCalcTransSI(Model(*mp), o->mtx);
+    flCalcTransSI(Model(*mp), mtx);
 }
+#undef mtx

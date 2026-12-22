@@ -1,5 +1,5 @@
 {
-  "inputs": "7095c68d5c8526472c08a4d5ecc9810b2c5375fe053e8a94921ee68bafbc1b85",
+  "inputs": "cff5e77dfd3a2c6f3676c559e6f7f15d38fc77045ebe1fcdbf06c5206dd2ab58",
   "tools": {
     "us_gameplay.py": "1d98b4a17960ed196f714f430be7620f6d1be5b18a56f4cd098a705522739272",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "fd2e610cec1d679750d265e887b0057cccdaf97dde0ade6fa4d4bde3a7f0f484",
-    "objects": "f2f0f9943375c66554bed474de8989933f89684f1539f9be9ab7eb8785534cce",
-    "report": "fb7f6703217098f61543f58d47c5d933a6a2cd7a2e1ac8eb220cbd524a9013d1",
+    "audit": "78ff8507c8d71ce408c7db6c5312b6671353c20930dfeb596598b4491fcb7c24",
+    "objects": "83d9ae89d9e9e6a0b15dd64fe4b0e3ae917077fdf0ca928d76389a8c5efb161f",
+    "report": "d44d2fc2fa447a467f5f2487d2c03151df53fbe450679f64fa4dcc01840b8c91",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -599,9 +599,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "8db4efee0f6592263d84b49927f02458adf7bf8cac62ca1e15ca474fdfc52457",
-    "objects": "9d11ce5c5026b4c789e5891c5600c9b49b4a683dd8548395c6b9a88841a357b1",
-    "report": "7f53540bc47ade0ba2c2d00d6c032250111716631a4c83f8f16b6fbdd0656d72",
+    "audit": "02d53accb811c5b310eb60050ea8b86bd9b0946f7b0efbf6636b4a4937050d26",
+    "objects": "c853f6af8886e6b1a6dc74eae09a13f25285e0361db169aafda6bb7ad9acb667",
+    "report": "155ef1e03bdc2571628022e7fe775d79f19f75d820d84cadab33632e827c94b6",
     "tables": [
       {
         "name": "func_007100D0",
@@ -1017,6 +1017,11 @@
         "name": "Npc65_Update",
         "address": 8144544,
         "size": 32
+      },
+      {
+        "name": "Thanatos_OpenAndCrossDoor",
+        "address": 8144624,
+        "size": 28
       },
       {
         "name": "place_actor_from_last_matching_category_one_scene_record_candidate",

@@ -884,7 +884,7 @@ Drafts that do not match the game yet: `is_motion_resource_node_layout_compatibl
 | `func_0070BA50` | Starts a motion and ticks it, then moves the actor on when the animation ends or a target appears |
 | `func_0070C2B0` | Plays motion 0 with motion 0x29 on layers 4 and 5, then turns the actor half a turn and returns it to action 1 in the substate kept in act[3], unless ... |
 
-### [player_29_f1.c](player_29_f1.c)
+### [player_29.c](player_29.c)
 
 **File 1 only.**
 

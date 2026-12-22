@@ -5686,12 +5686,14 @@ GiantBee_TakeHit = 0x006AA550; // type:func
 D_23B058 = 0x0024A030;
 D_0023B090 = 0x0024A068;
 TentacleTip_Respawn = 0x005BC090; // type:func
+// src: BEHAVIOUR File 2's second copy of play_ba0_flagged_action30 that also starts the track banks
 play_ba0_flagged_action30_with_banks = 0x0055DD90; // type:func
 D_007179C0 = 0x007179C0;
 Char_StepFallAndKnockDown = 0x0059E750; // type:func
 D_0023A888 = 0x002497C0;
 func_006AB010 = 0x006BAC20; // type:func
 D_007209A4 = 0x00767014;
+// src: BEHAVIOUR File 2's fourth copy of Char_StepShoved, the same code with its own motion table and an angle store
 Char_StepShoved4 = 0x0059FBD0; // type:func
 D_00718F30 = 0x00718F30;
 tick_related_actor_facing_motion = 0x005A04D0; // type:func
@@ -5699,3 +5701,12 @@ D_006D6E40 = 0x00718FB0;
 Zone_StepShutterHit = 0x0059BC30; // type:func
 Thanatos_LeapIntoRoom = 0x006CF0E0; // type:func
 D_0048ADA0 = 0x00490000;
+AlphaHunter_ChaseTarget = 0x005EAAD0; // type:func
+Zombie_HoldSetOffset = 0x0067B430; // type:func
+select_variant_for_step = 0x0062E370; // type:func
+D_0024A3B4 = 0x0024A3B4;
+// src: BEHAVIOUR File 2's second copy of animate_y_translation_child_and_set_selector_scenario_flag_candidate, other sounds and keys
+animate_y_translation_child_second_copy = 0x006E59F0; // type:func
+Char_WalkToDoorSpotThenPlayMotion = 0x0054E0F0; // type:func
+D_0023A7D8 = 0x002496F0;
+Thanatos_OpenAndCrossDoor = 0x006D3330; // type:func

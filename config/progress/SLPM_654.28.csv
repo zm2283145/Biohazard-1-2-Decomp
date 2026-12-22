@@ -5762,7 +5762,7 @@ game,Lockpick_RollProgress,0x540f40,200,shared,src/game/game_flow/flags_and_mess
 game,initialize_sixteen_category_ten_model_work_records_when_session_gate_enabled,0x541010,104,shared,src/online/game_session/keeping_players_in_step/online_2.c,False,False,True
 game,service_active_category_ten_model_records_in_fixed_sixteen_slot_bank,0x541080,100,shared,src/game/player/player_2.c,False,False,True
 game,initialize_category_ten_work_matrix_then_service_state_one_model_update,0x5410f0,96,shared,src/game/player/player_15.c,False,False,True
-game,bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree,0x541150,372,version,src/game/player/player_29_f1.c,False,False,True
+game,bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree,0x541150,372,shared,src/game/player/player_29.c,False,False,True
 game,evaluate_timeline_pose_as_single_key_or_quadratic_position_and_degree_angles,0x5412d0,1264,original,,False,False,True
 game,Msg_AttachThing,0x5417c0,516,draft,src/game/game_flow/messages/message_attach_f1.c,False,True,True
 game,create_traced_surface_mark_with_forward_and_downward_fallback_candidate,0x5419d0,1020,original,,False,False,True
@@ -6080,7 +6080,7 @@ game,blend_actor_primary_and_secondary_channel_nodes_candidate,0x55cb30,56,share
 game,initialize_animation_channel,0x55cb70,24,shared,src/game/player/player_2.c,False,False,True
 game,initialize_actor_animation_channel_in_selected_node_bank_candidate,0x55cb90,640,draft,src/game/player/player_3.c,False,True,True
 game,advance_and_evaluate_actor_animation_channel_in_bank_candidate,0x55ce10,212,shared,src/game/player/player_3.c,False,False,True
-game,lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate,0x55cef0,348,draft,src/game/player/player_29_f1.c,False,True,True
+game,lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate,0x55cef0,348,draft,src/game/player/player_29.c,False,True,True
 game,lookup_actor_motion_variant_through_current_descriptor_adapter_candidate,0x55d050,12,shared,src/game/player/player_2.c,False,False,True
 game,lookup_actor_current_descriptor_motion_variant_entry_candidate,0x55d060,12,shared,src/game/player/player_3.c,False,False,True
 game,evaluate_curve_matrix,0x55d070,224,shared,src/game/player/player_3.c,False,False,True
@@ -6096,7 +6096,7 @@ game,construct_secondary_follow_work_with_parent_variant_and_shared_render_callb
 game,dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers,0x55d7e0,148,shared,src/game/player/player_10.c,False,False,True
 game,Eff_StepParentDelayedUvGrid,0x55d880,424,shared,src/game/player/eff_step_parent_delayed_uv_grid.c,False,False,True
 game,initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch,0x55da30,116,shared,src/game/player/player_7.c,False,False,True
-game,apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence,0x55dab0,364,version,src/game/player/player_29_f1.c,False,False,True
+game,apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence,0x55dab0,364,shared,src/game/player/player_29.c,False,False,True
 game,update_ramp_follow_effect,0x55dc20,524,shared,src/game/player/player_3.c,False,False,True
 game,Eff_StepFollowCurveSix,0x55de30,628,shared,src/game/player/char_bind_face_motion_slot.c,False,False,True
 game,Eff_StepFollowCurveSeven,0x55e0b0,596,shared,src/game/player/char_bind_face_motion_slot.c,False,False,True
@@ -8167,7 +8167,7 @@ game,request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_presen
 game,func_00623570,0x623570,1184,original,,False,False,True
 game,Eff_StepFacingParts,0x623a10,520,shared,src/game/effects/eff_sample_piece_channels.c,False,False,True
 game,Effect_UpdateThenFadeOnEventFlag,0x623c20,252,shared,src/game/effects/effect_texture_offsets_and_spinners.c,False,False,True
-game,update_aligned_actor,0x623d20,844,version,src/game/enemies/scissortail/scissortail_f1.c,False,False,True
+game,update_aligned_actor,0x623d20,844,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,initialize_actor_655560_variant_resources_bounds_support_and_entry_state_candidate,0x624070,1148,original,,False,False,True
 game,dispatch_actor_655d40_substates,0x6244f0,176,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,tick_motion_variant_loop,0x6245a0,264,shared,src/game/enemies/scissortail/scissortail.c,False,False,True
@@ -8205,7 +8205,7 @@ game,tick_motion_25,0x627530,288,shared,src/game/enemies/scissortail/scissortail
 game,tick_motion_28,0x627650,236,shared,src/game/enemies/scissortail/scissortail.c,False,False,True
 game,tick_motion_26,0x627740,232,shared,src/game/enemies/scissortail/scissortail.c,False,False,True
 game,tick_motion_27,0x627830,332,shared,src/game/enemies/scissortail/scissortail.c,False,False,True
-game,fade_actor_out_with_sound,0x627980,304,version,src/game/enemies/scissortail/scissortail_f1.c,False,False,True
+game,fade_actor_out_with_sound,0x627980,304,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,dispatch_surface_reentry_table7125a0_and_run_internal_motion29_attachment_sequence,0x627ab0,92,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,func_00627B10,0x627b10,440,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,tick_motion_2a,0x627cd0,256,shared,src/game/enemies/scissortail/scissortail.c,False,False,True
@@ -8213,17 +8213,17 @@ game,tick_motion_2b,0x627dd0,348,shared,src/game/enemies/scissortail/scissortail
 game,tick_motion_2d,0x627f30,300,shared,src/game/enemies/scissortail/scissortail.c,False,False,True
 game,Scissortail_DropInOnTarget,0x628060,484,shared,src/game/enemies/scissortail/actions.c,False,False,True
 game,tick_motion_08,0x628250,316,shared,src/game/enemies/scissortail/scissortail.c,False,False,True
-game,relocate_actor_to_room_slot,0x628390,456,version,src/game/enemies/scissortail/scissortail_f1.c,False,False,True
+game,relocate_actor_to_room_slot,0x628390,456,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,Scissortail_LeapInAndLand,0x628560,524,shared,src/game/enemies/scissortail/actions.c,False,False,True
 game,tick_motion_08_short,0x628770,272,shared,src/game/enemies/scissortail/scissortail_6.c,False,False,True
 game,select_actor_base_state_with_scene_override_random_idle_and_previous_state_restore_phase,0x628880,316,shared,src/game/enemies/scissortail/scissortail_4.c,False,False,True
 game,select_actor_target_response_then_adjust_approach_turn_and_restore_phase,0x6289c0,396,shared,src/game/enemies/scissortail/scissortail_4.c,False,False,True
 game,Scissortail_ChooseTargetAction,0x628b50,624,shared,src/game/enemies/scissortail/actions.c,False,False,True
-game,choose_state_from_response,0x628dc0,380,version,src/game/enemies/scissortail/scissortail_f1.c,False,False,True
+game,choose_state_from_response,0x628dc0,380,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,choose_postreaction_state_from_health_and_secondary_or_stochastic_recovery_policy,0x628f40,88,shared,src/game/enemies/scissortail/scissortail_6.c,False,False,True
-game,flinch_when_wounded,0x628fa0,316,version,src/game/enemies/scissortail/scissortail_f1.c,False,False,True
+game,flinch_when_wounded,0x628fa0,316,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,Scissortail_SetAction,0x6290e0,76,shared,src/game/enemies/scissortail/scissortail_4.c,False,False,True
-game,select_variant_for_step,0x629130,520,version,src/game/enemies/scissortail/scissortail_f1.c,False,False,True
+game,select_variant_for_step,0x629130,520,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,Scissortail_SetStepTimers,0x629340,624,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,func_006295B0,0x6295b0,868,original,,False,False,True
 game,accumulate_aligned_root_translation,0x629920,516,shared,src/game/enemies/scissortail/scissortail_8.c,False,False,True
@@ -8235,7 +8235,7 @@ game,Scissortail_ProbeNearestWall,0x62aba0,628,shared,src/game/enemies/scissorta
 game,Scissortail_PitchToSlope,0x62ae20,620,shared,src/game/enemies/scissortail/actions.c,False,False,True
 game,hide_c37_actor_and_periodically_request_state_e_under_room_owner_gate_candidate,0x62b090,228,version,src/game/enemies/scissortail/scissortail_5_f1.c,False,False,True
 game,Scissortail_ClingToWall,0x62b180,508,shared,src/game/enemies/scissortail/actions.c,False,False,True
-game,probe_sideways_and_turn,0x62b380,364,version,src/game/enemies/scissortail/scissortail_f1.c,False,False,True
+game,probe_sideways_and_turn,0x62b380,364,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,probe_oriented_lateral_segment_and_admit_turn_on_height_or_missing_contact_candidate,0x62b4f0,900,original,,False,False,True
 game,snap_actor_to_support,0x62b880,204,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,admit_room_owned_actor_record_flag_then_select_related_target_by_score,0x62b950,156,version,src/game/enemies/scissortail/scissortail_5_f1.c,False,False,True
@@ -8245,7 +8245,7 @@ game,select_terminal_motion,0x62bc30,224,shared,src/game/enemies/scissortail/sci
 game,map_signed_response_kind_to_motion8_9_or_zero_and_activate,0x62bd10,168,shared,src/game/enemies/scissortail/scissortail_4.c,False,False,True
 game,run_phase_a_motion6_then_clear_phase_after_positive_completion,0x62bdc0,124,shared,src/game/enemies/scissortail/scissortail_4.c,False,False,True
 game,Scissortail_CheckRoom12Gate,0x62be40,452,shared,src/game/enemies/scissortail/actions.c,False,False,True
-game,enter_probe_state_by_distance,0x62c010,196,version,src/game/enemies/scissortail/scissortail_f1.c,False,False,True
+game,enter_probe_state_by_distance,0x62c010,196,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,heading_to_target_aligned,0x62c0e0,240,shared,src/game/enemies/scissortail/scissortail.c,False,False,True
 game,refresh_actor_up_alignment_quaternion_then_consume_local_world_motion_and_commit_matrix,0x62c1d0,108,version,src/game/enemies/scissortail/scissortail_3_f1.c,False,False,True
 game,admit_near_actor_contact_target_and_cache_delta_bearing_and_close_range_flag,0x62c240,216,version,src/game/enemies/scissortail/scissortail_7_f1.c,False,False,True
@@ -8256,7 +8256,7 @@ game,Char_UpdateMatrix,0x62cb30,276,shared,src/game/not_sorted_yet/character_com
 game,enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate,0x62cc50,176,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
 game,Char_StepCollSphere,0x62cd00,160,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
 game,Player_PutAwayHandItem,0x62cda0,64,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
-game,apply_item_use_result,0x62cde0,296,version,src/game/enemies/scissortail/scissortail_f1.c,False,False,True
+game,apply_item_use_result,0x62cde0,296,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,func_0062CF10,0x62cf10,944,original,,False,False,True
 game,Char_UpdateHeldItem,0x62d2c0,232,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
 game,Char_FindAimTarget,0x62d3b0,752,draft,src/game/enemies/scissortail/scissortail_10_f1.c,False,True,True
@@ -8874,10 +8874,10 @@ game,Zombie_Move,0x664d00,108,version,src/game/enemies/zombie/zombie_f1.c,False,
 game,Zombie_MoveKind0,0x664d70,32,version,src/game/enemies/zombie/zombie_f1.c,False,False,True
 game,Zombie_MoveScripted,0x664d90,88,version,src/game/enemies/zombie/zombie_f1.c,False,False,True
 game,Zombie_StartScript,0x664df0,256,version,src/game/enemies/zombie/zombie_f1.c,False,False,True
-game,Zombie_TickScriptWait,0x664ef0,700,version,src/game/enemies/zombie/actions_f1.c,False,False,True
+game,Zombie_TickScriptWait,0x664ef0,700,shared,src/game/enemies/zombie/actions.c,False,False,True
 game,Zombie_RunScriptCommand,0x6651b0,140,shared,src/game/enemies/zombie/zombie_state.c,False,False,True
 game,Zombie_ReadScriptCommand,0x665240,280,version,src/game/enemies/zombie/zombie_walk_and_grab_f1.c,False,False,True
-game,Zombie_RunScriptOp,0x665360,560,version,src/game/enemies/zombie/actions_f1.c,False,False,True
+game,Zombie_RunScriptOp,0x665360,560,shared,src/game/enemies/zombie/actions.c,False,False,True
 game,Zombie_MoveKind2,0x665590,248,version,src/game/enemies/zombie/zombie_f1.c,False,False,True
 game,Zombie_MoveKind3,0x665690,68,version,src/game/enemies/zombie/zombie_f1.c,False,False,True
 game,Zombie_MoveKind4,0x6656e0,68,version,src/game/enemies/zombie/zombie_f1.c,False,False,True
@@ -8939,7 +8939,7 @@ game,Zombie_LieStillRecheck,0x6672d0,116,shared,src/game/enemies/zombie/zombie.c
 game,Zombie_ChaseAround,0x667350,32,shared,src/game/enemies/zombie/zombie.c,False,False,True
 game,Zombie_ChaseAroundStart,0x667370,436,version,src/game/enemies/zombie/zombie_walk_and_grab_f1.c,False,False,True
 game,Zombie_ChaseAroundTurn,0x667530,244,version,src/game/enemies/zombie/zombie_f1.c,False,False,True
-game,Zombie_ApproachDetourGoal,0x667630,448,version,src/game/enemies/zombie/actions_f1.c,False,False,True
+game,Zombie_ApproachDetourGoal,0x667630,448,shared,src/game/enemies/zombie/actions.c,False,False,True
 game,Zombie_ChaseRushStart,0x6677f0,80,shared,src/game/enemies/zombie/zombie.c,False,False,True
 game,Zombie_ChaseAroundLoop,0x667840,196,version,src/game/enemies/zombie/zombie_walk_and_grab_f1.c,False,False,True
 game,Zombie_GoToPointFinish,0x667910,72,version,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c,False,False,True
@@ -9063,7 +9063,7 @@ game,Zombie_HalfTurnGrabCatch,0x66c540,192,version,src/game/enemies/zombie/zombi
 game,Zombie_HopToSetPlace,0x66c600,48,version,src/game/enemies/zombie/zombie_f1.c,False,False,True
 game,Zombie_HopToSetPlaceStart,0x66c630,352,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_HopToSetPlaceLoop,0x66c790,340,shared,src/game/enemies/zombie/zombie_placed_grab.c,False,False,True
-game,Zombie_HoldSetOffset,0x66c8f0,388,version,src/game/enemies/zombie/actions_f1.c,False,False,True
+game,Zombie_HoldSetOffset,0x66c8f0,388,shared,src/game/enemies/zombie/actions.c,False,False,True
 game,Zombie_PlacedGrab,0x66ca80,128,version,src/game/enemies/zombie/zombie_walk_and_grab_f1.c,False,False,True
 game,Zombie_PlacedGrabStart,0x66cb00,44,version,src/game/enemies/zombie/zombie_walk_and_grab_f1.c,False,False,True
 game,Zombie_PlacedGrabWait,0x66cb30,304,version,src/game/enemies/zombie/zombie_chase_and_grab_hold_f1.c,False,False,True
@@ -9095,7 +9095,7 @@ game,Zombie_Flinch,0x66d890,216,shared,src/game/enemies/zombie/zombie_steps.c,Fa
 game,Zombie_PlayFallBySide,0x66d970,172,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_RecoverFromHit,0x66da20,288,version,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c,False,False,True
 game,Zombie_ReactByHitSide,0x66db40,392,version,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c,False,False,True
-game,Zombie_StandUp,0x66dcd0,400,version,src/game/enemies/zombie/actions_f1.c,False,False,True
+game,Zombie_StandUp,0x66dcd0,400,shared,src/game/enemies/zombie/actions.c,False,False,True
 game,Zombie_PlayHitMotion,0x66de60,144,version,src/game/enemies/zombie/zombie_walk_and_grab_f1.c,False,False,True
 game,Zombie_StartDownMotion,0x66def0,212,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_LieForTenUpdates,0x66dfd0,152,shared,src/game/enemies/zombie/zombie_lie_and_walk_waits.c,False,False,True
@@ -9168,7 +9168,7 @@ game,Zombie_LeaveByDoor,0x6741a0,192,version,src/game/enemies/zombie/zombie_walk
 game,Zombie_WaitAtDoor,0x674260,272,version,src/game/enemies/zombie/zombie_route_starts_f1.c,False,False,True
 game,Zombie_OpenDoorAfterWait,0x674370,148,version,src/game/enemies/zombie/zombie_walk_and_grab_f1.c,False,False,True
 game,Zombie_StartSidestepWhenDone,0x674410,124,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
-game,Zombie_HoldDoorAndStepToSpot,0x674490,576,version,src/game/enemies/zombie/actions_f1.c,False,False,True
+game,Zombie_HoldDoorAndStepToSpot,0x674490,576,shared,src/game/enemies/zombie/actions.c,False,False,True
 game,Zombie_IdleWhenDone,0x6746d0,96,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_WaitAtDoorByStatus,0x674730,212,version,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c,False,False,True
 game,Zombie_SetSideSpeedFromFacing,0x674810,140,shared,src/game/enemies/zombie/zombie_placed_grab.c,False,False,True
@@ -9176,7 +9176,7 @@ game,Zombie_OpenDoor,0x6748a0,40,version,src/game/enemies/zombie/zombie_f1.c,Fal
 game,Zombie_OpenDoorStart,0x6748d0,72,version,src/game/enemies/zombie/zombie_f1.c,False,False,True
 game,Zombie_TurnToDoorFacing,0x674920,120,shared,src/game/enemies/zombie/zombie_placed_grab.c,False,False,True
 game,Zombie_ProbeZoneAhead,0x6749a0,376,version,src/game/enemies/zombie/zombie_walk_and_grab_f1.c,False,False,True
-game,Zombie_WaitSlopeAndCrossDoor,0x674b20,528,version,src/game/enemies/zombie/actions_f1.c,False,False,True
+game,Zombie_WaitSlopeAndCrossDoor,0x674b20,528,shared,src/game/enemies/zombie/actions.c,False,False,True
 game,Zombie_DoorDelay,0x674d30,56,shared,src/game/enemies/zombie/zombie.c,False,False,True
 game,Zombie_DoorDelayStart,0x674d70,92,shared,src/game/enemies/zombie/zombie.c,False,False,True
 game,Zombie_HideWhenTimerEnds,0x674dd0,84,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
@@ -9194,12 +9194,12 @@ game,Zombie_NextPhaseWhenDone,0x675850,88,version,src/game/enemies/zombie/zombie
 game,Zombie_WaitForDoorSwitch,0x6758b0,244,version,src/game/enemies/zombie/zombie_walk_and_grab_f1.c,False,False,True
 game,Zombie_WalkOutOfDoor,0x6759b0,56,version,src/game/enemies/zombie/zombie_f1.c,False,False,True
 game,Zombie_WalkOutOfDoorStart,0x6759f0,356,version,src/game/enemies/zombie/zombie_route_starts_f1.c,False,False,True
-game,Zombie_SwitchIdleByIncline,0x675b60,412,version,src/game/enemies/zombie/actions_f1.c,False,False,True
+game,Zombie_SwitchIdleByIncline,0x675b60,412,shared,src/game/enemies/zombie/actions.c,False,False,True
 game,Zombie_ComeInLinkedDoor,0x675d00,60,version,src/game/enemies/zombie/zombie_f1.c,False,False,True
 game,Zombie_ComeInLinkedDoorStart,0x675d40,1160,version,src/game/enemies/zombie/zombie_slope_and_door_f1.c,False,False,True
 game,Zombie_ReenterRoom,0x6761d0,32,version,src/game/enemies/zombie/zombie_f1.c,False,False,True
 game,Zombie_ReturnToRoomStart,0x6761f0,392,version,src/game/enemies/zombie/zombie_route_starts_f1.c,False,False,True
-game,Zombie_WaitInitialIncline,0x676380,764,version,src/game/enemies/zombie/actions_f1.c,False,False,True
+game,Zombie_WaitInitialIncline,0x676380,764,shared,src/game/enemies/zombie/actions.c,False,False,True
 game,Zombie_AppearSequence,0x676680,428,version,src/game/enemies/zombie/zombie_chase_and_grab_hold_f1.c,False,False,True
 game,Zombie_AppearTimedOrSkip,0x676830,516,version,src/game/enemies/zombie/zombie_chase_and_grab_hold_f1.c,False,False,True
 game,Zombie_ComeInFourCycles,0x676a40,300,version,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c,False,False,True
@@ -9215,7 +9215,7 @@ game,Zombie_ChooseStartStep,0x677070,276,version,src/game/enemies/zombie/zombie_
 game,Zombie_StartWander,0x677190,192,shared,src/game/enemies/zombie/zombie_state.c,False,False,True
 game,Zombie_EnterGoToTarget,0x677250,12,version,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c,False,False,True
 game,Enemy_EndAction,0x677260,192,shared,src/game/enemies/zombie/zombie_state.c,False,False,True
-game,Zombie_ChooseBaseAction,0x677320,556,version,src/game/enemies/zombie/actions_f1.c,False,False,True
+game,Zombie_ChooseBaseAction,0x677320,556,shared,src/game/enemies/zombie/actions.c,False,False,True
 game,Zombie_ChooseStepByMode,0x677550,808,version,src/game/enemies/zombie/zombie_chase_and_grab_hold_f1.c,False,False,True
 game,Zombie_ChooseMarkStep,0x677880,448,version,src/game/enemies/zombie/zombie_chase_and_grab_hold_f1.c,False,False,True
 game,Zombie_ChooseActionKind4,0x677a40,320,version,src/game/enemies/zombie/zombie_chase_and_grab_hold_f1.c,False,False,True

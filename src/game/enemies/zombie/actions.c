@@ -1,9 +1,15 @@
 // cc: mwcps2-3.0b52-030722 -O4,s -str readonly
-/* FILE 1 ONLY | game > enemies > zombie > actions.c */
+/* BOTH GAMES | game > enemies > zombie > actions.c */
 /* Detour approach, enemy-set offset hold, stand-up, and slope idle actions for the File 1 zombie (types 0 and 1). */
 
 #include "zombie_f1.h"
 
+#ifdef VERSION_F2
+/* File 2's own name for this. */
+#define Thing_TakeCandidateTarget func_0057E600
+#endif
+
+#ifdef VERSION_F1
 /* Steps along its detour goal until facing a close target, timing out, arriving within 50 units, losing target lock, or
    switching to a slope step (7 or 8).
    File 1 only. */
@@ -42,14 +48,17 @@ void Zombie_ApproachDetourGoal(Thing *t) {
         Enemy_EnterState(t, 1, 8);
     }
 }
+#endif
 
 /* Holds the zombie at its enemy set's rotated D_006E5548 offset with periodic groans, and enters action 2, step 8 when
    grabAnswer 1 claims a candidate target.
-   File 1 only. */
+   File 2 plays it at the speed of its speed row, and also sets status bit 0x2000 when it takes the target.
+   Both games. */
 void Zombie_HoldSetOffset(Thing *t) {
     Vec3 ofs;
 
-    tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
+    /* File 2 plays it at the speed of its speed row */
+    tick_actor_animation_tracks_candidate((DrawObjFull *)t, VER(1.0f, gEnemySpeeds[t->speedRow][0]));
     if (--t->timer2 <= 0) {
         t->timer2 = 360 / gFrameStep;
         request_spatial_actor_sound_bank12((DrawObjFull *)t, (random_number(1) % 16) + 0x48, 0);
@@ -58,6 +67,9 @@ void Zombie_HoldSetOffset(Thing *t) {
         if (Thing_TakeCandidateTarget(t) != 0) {
             request_spatial_actor_sound_bank12((DrawObjFull *)t, 0xE, 0);
             Enemy_EnterState(t, 2, 8);
+#ifdef VERSION_F2
+            t->unkC94 |= 0x2000;
+#endif
         }
     }
     ofs = D_006E5548;
@@ -66,6 +78,7 @@ void Zombie_HoldSetOffset(Thing *t) {
     t->pos[2] = ofs.z + gEnemySets[t->set].pos[2];
 }
 
+#ifdef VERSION_F1
 /* Plays recovery motion 0x25 (unkBA3 == 2) or 0x26, adjusts slope posture past frame 100, and routes to the matching
    step of action 4 by health and enemy-set status.
    File 1 only. */
@@ -155,6 +168,7 @@ void Zombie_SwitchIdleByIncline(Thing *t) {
         break;
     }
 }
+#endif
 
 /* match: inline return keeps probe.z reload order identical to the retail register schedule.
    File 1 only. */
@@ -162,6 +176,7 @@ static inline f32 Z_F32(f32 v) {
     return v;
 }
 
+#ifdef VERSION_F1
 /* Executes one decoded op (0..7) from the zombie's scripted command stream.
    File 1 only. */
 // src: BEHAVIOUR (kind 1 scripted command execution)
@@ -399,6 +414,7 @@ void Zombie_ChooseBaseAction(Thing *t) {
     Zombie_SetWait((WaitThing *)t);
     Enemy_SetEventCode(t, 0);
 }
+#endif
 
 /* match: inline event-flag test loads the gEventFlags word before shifting the bit mask.
    File 1 only. */
@@ -408,6 +424,7 @@ static inline s32 Zombie_FlagSet(s16 id) {
     return word & (1 << (id & 0x1F));
 }
 
+#ifdef VERSION_F1
 /* Evaluates the active scripted command's completion condition (countdown, event flag, goal proximity, or door latch)
    and advances the zombie's script cursor through Zombie_RunScriptCommand when satisfied.
    File 1 only. */
@@ -560,3 +577,4 @@ void Zombie_WaitInitialIncline(Thing *t) {
         break;
     }
 }
+#endif
