@@ -195,4 +195,12 @@ Drafts that do not match the game yet: `func_005FBF80`.
 |---|---|
 | `func_00607050` | Plays the looping motion of action 0x31 and ticks its animation |
 
+### [push_and_scripted_12_f1.c](push_and_scripted_12_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_StepBeingRevived` | Steps 0xA3 to 0xAC of a character being helped up: while the partner is in its helping steps (0x98 to 0xA1) it holds motion kind 0x3B, logging event 6 with the ... |
+
 Made by `tools/signs.py`.

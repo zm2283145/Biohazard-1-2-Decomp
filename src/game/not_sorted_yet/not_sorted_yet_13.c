@@ -78,7 +78,7 @@ extern s16 D_003AEF56[];
 extern u32 gEventFlags[];
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void Job_Clear(Job *j);
-void PlayerFlag_Put(s32 id, s32 on, u8 player);
+void PlayerFlag_Put(s32 id, u8 on, u8 player);
 s32 classify_timed_claim_slot_against_local(s32 slot);
 void display_indexed_task_message_and_two_confirmation_strings_candidate(s32 msg, u16 color);
 void initialize_confirmation_selection_and_register_draw_callback_candidate(Job *j, s8 side);
@@ -498,15 +498,14 @@ void tick_selected_player_request8_message(Job *j) {
     }
 }
 
-#ifdef NON_MATCHING /* 1 word: the original loads the 1 of case 2 with daddiu, not addiu; the variable's type, a goto into case 3, a copy from another variable and moving the line do not change it */
 /* Job: a yes/no prompt (message args[4]); yes plays sound 0x75 and puts player flag args[0] on, no puts it off;
    20 frames later (at once for no) our player stops waiting and the job ends.
    File 1 only. */
 extern Vec3 D_006D6680;
 
-void tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candidate(Job *j) {
+void Job_AskThenPutPlayerFlag(Job *j) {
     Vec3 at = D_006D6680;
-    s32 on = 0;
+    u8 on = 0;
 
     if (test_selected_player_BA0_mask20000()) {
         j->step = 3;
@@ -542,7 +541,6 @@ void tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candid
         break;
     }
 }
-#endif
 
 /* Job: a yes/no prompt (message args[4], with notification args[3] unless it is 0xFF); yes shows text args[2].
    File 1 only. */

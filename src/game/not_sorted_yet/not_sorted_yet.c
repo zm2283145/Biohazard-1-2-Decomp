@@ -1667,6 +1667,448 @@ void Char_WalkToSpotThenPlayThreeMotions(DrawObjFull *o) {
     }
 }
 
+extern u8 D_006DC1B8[];
+
+/* Actions 0x35, 0x5E and 0x63 (motion kind 0x1A): from the door spot it climbs or drops to 50 above it for door action
+   0xE, cycling motion 0x205D up or 0x205E down once per 50 of height (with 20 to spare); then it plays the action's
+   motion (0x2060, 0x2061 at the new height, or D_006DC1B8) and stands, action 0x63 going on to action 0x74.
+   File 1 only. */
+void Char_ClimbToDoorLevelThenPlayAction(DrawObjFull *o) {
+    f32 dy;
+
+    o->moveFlags |= 0xF;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+        o->motion = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2] = 2;
+        o->motionKind = 0x1A;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->motionSpeed = 1.0f;
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->standPos[1];
+        o->moveHeading = o->standHeading;
+        if (o->doorAction == 0xE) {
+            dy = (o->moveStart[1] + 50.0f) - o->pos[1];
+            o->timer0 = (u32)((flAbs(dy) + 20.0f) / 50.0f);
+            if (o->timer0 == 0) {
+                o->act[2] = 2;
+                break;
+            }
+            o->act[2] = 1;
+            if (dy < 0.0f) {
+                if (o->motion != 0x205E) {
+                    or_primary_animation_track_flags_82(o);
+                    Char_StartMotion(o, 0x205E, 0.0f, 6.0f);
+                }
+                activate_actor_animation_track_banks(o);
+            } else {
+                if (o->motion != 0x205D) {
+                    or_primary_animation_track_flags_82(o);
+                    Char_StartMotion(o, 0x205D, 0.0f, 6.0f);
+                }
+                activate_actor_animation_track_banks(o);
+            }
+        }
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) == 1) {
+            if (--o->timer0 == 0) {
+                o->act[2]++;
+            }
+        }
+        break;
+    case 2:
+        o->act[2]++;
+        if (o->act[1] == 0x5E) {
+            o->pos[1] = o->moveStart[1] + 50.0f;
+        }
+        o->motionSpeed = 1.0f;
+        or_primary_animation_track_flags_82(o);
+        switch (o->act[1]) {
+        case 0x35:
+            Char_StartMotion(o, 0x2060, 0.0f, 6.0f);
+            break;
+        case 0x5E:
+            Char_StartMotion(o, 0x2061, 0.0f, 6.0f);
+            break;
+        case 0x63:
+            Char_StartMotionRef(o, D_006DC1B8, 0.0f, 10.0f);
+            break;
+        }
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed)) {
+            o->act[2] = 0xFF;
+        }
+        break;
+    case 0xFF:
+        o->unk31[1] = gOptions.halfRate ? 30 : 60;
+        or_primary_animation_track_flags_82(o);
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        switch (o->act[1]) {
+        case 0x35:
+            o->motionKind = 0;
+            o->unk548 &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+            break;
+        case 0x5E:
+            o->motionKind = 0;
+            o->unk548 &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+            break;
+        case 0x63:
+            o->act[0] = 1;
+            o->act[1] = 0x74;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            break;
+        }
+        break;
+    }
+}
+
+void start_actor_ce8_highbyte_increase(DrawObjFull *o, s32 a, s32 frames);
+void Char_StepWalk(DrawObjFull *o);
+void Char_UpdateFloor(DrawObjFull *o);
+void serialize_actor_state_message_candidate(DrawObjFull *o, s32 kind);
+
+/* Puts o's floor under the spot at, keeping o where it is. */
+static inline void Char_FloorUnder(DrawObjFull *o, f32 *at) {
+    Vec3 keep;
+
+    keep = *(Vec3 *)o->pos;
+    *(Vec3 *)o->pos = *(Vec3 *)at;
+    o->pos[1] = keep.y;
+    Char_UpdateFloor(o);
+    *(Vec3 *)o->pos = keep;
+}
+
+static inline void Vec_AddTo(f32 *d, f32 *a, f32 *b) {
+    d[0] = a[0] + b[0];
+    d[1] = a[1] + b[1];
+    d[2] = a[2] + b[2];
+}
+
+/* Walks on through a doorway: steps forward for the spot's walk-on distance (motion kind 0x44, 0xA for action 0x68),
+   the model's root pulled back by what is left of it, keeping the floor of the spot; action 0x68 first plays the door's
+   model program and motion 0x2051 for 60 frames (30 at double speed). Then it stands.
+   File 1 only. */
+void Char_WalkOnThroughDoorway(DrawObjFull *o) {
+    Vec3 v;
+    u8 *model;
+
+    o->moveFlags |= 0xD;
+    o->flags |= 0x10000;
+    o->unk31[1] = 0xFF;
+    if ((FIELD(o, u32, 0xCE8) & 0xFF000000) != 0xFF000000) {
+        o->castsShadow = 0;
+    }
+    if (o->doorAction == 0x31) {
+        o->flags |= 0x4000000;
+    }
+    if (Char_TakeMotionChange(o)) {
+        o->act[3] = 0;
+    }
+    switch (o->act[3]) {
+    case 0:
+        o->act[2] = 0;
+        refresh_actor_b9b_class_from_flags_and_percentage_candidate(o);
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->motionSpeed = 1.0f;
+        o->motion = 0;
+        o->rot[1] = o->standHeading;
+        start_actor_ce8_highbyte_increase(o, 0, gOptions.halfRate ? 15 : 30);
+        o->castsShadow = 0;
+        v.x = 0.0f;
+        v.y = 0.0f;
+        v.z = o->walkOn;
+        flvecRotY(&v, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+        Vec_AddTo(o->pos, o->pos, (f32 *)&v);
+        *(Vec3 *)o->prevPos = *(Vec3 *)o->pos;
+        o->moveSum[2] = o->walkOn;
+        switch (o->act[1]) {
+        case 0x68:
+            o->motionKind = 0xA;
+            Actor_StartDoorModelProgram(o, o->doorModel);
+            or_primary_animation_track_flags_82(o);
+            Char_StartMotion(o, 0x2051, 0.0f, 0.0f);
+            activate_actor_animation_track_banks(o);
+            o->act[3] = 1;
+            o->timer0 = gOptions.halfRate ? 30 : 60;
+            break;
+        default:
+            o->motionKind = 0x44;
+            Char_StepWalk(o);
+            o->act[3] = 2;
+            o->timer0 = 0;
+            break;
+        }
+        Char_FloorUnder(o, o->standPos);
+        o->moveSum[2] -= flAbs(o->rootMove[2]);
+        if (!(o->moveSum[2] <= 0.0f)) {
+            model = (u8 *)o->model;
+            *(f32 *)(*(u8 **)(model + 0x828) + 0x124) -= o->moveSum[2];
+            *(f32 *)(*(u8 **)(model + 0x828) + 0x78) -= o->moveSum[2];
+            o->rootMove[0] = 0.0f;
+            o->rootMove[1] = 0.0f;
+            o->rootMove[2] = 0.0f;
+        } else {
+            o->unk31[1] = gOptions.halfRate ? 30 : 60;
+            o->rootMove[0] = 0.0f;
+            o->rootMove[1] = 0.0f;
+            o->rootMove[2] = 0.0f;
+            o->motionKind = 0;
+            o->unk548 &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+        }
+        break;
+    case 1:
+        if (o->timer0 == 0) {
+            o->act[3] = 2;
+            o->act[2] = 0;
+            o->flags |= 2;
+            or_primary_animation_track_flags_82(o);
+            o->motionKind = 1;
+            Char_StepWalk(o);
+            o->motionKind = 0x44;
+        } else {
+            o->timer0--;
+            tick_actor_animation_tracks_candidate(o, 1.0f);
+        }
+        if (o->act[1] == 0x68) {
+            o->motionKind = 0xA;
+        }
+        Char_FloorUnder(o, (f32 *)(*(u8 **)((u8 *)o->model + 0x828) + 0x30));
+        o->moveSum[2] -= flAbs(o->rootMove[2]);
+        if (!(o->moveSum[2] <= 0.0f)) {
+            model = (u8 *)o->model;
+            *(f32 *)(*(u8 **)(model + 0x828) + 0x124) -= o->moveSum[2];
+            *(f32 *)(*(u8 **)(model + 0x828) + 0x78) -= o->moveSum[2];
+            o->rootMove[0] = 0.0f;
+            o->rootMove[1] = 0.0f;
+            o->rootMove[2] = 0.0f;
+        } else {
+            o->unk31[1] = gOptions.halfRate ? 30 : 60;
+            o->rootMove[0] = 0.0f;
+            o->rootMove[1] = 0.0f;
+            o->rootMove[2] = 0.0f;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            serialize_actor_state_message_candidate(o, 1);
+            o->motionKind = 0;
+            o->unk548 &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+        }
+        break;
+    case 2:
+        o->motionKind = 1;
+        Char_StepWalk(o);
+        o->motionKind = 0x44;
+        if (o->act[1] == 0x68) {
+            o->motionKind = 0xA;
+        }
+        Char_FloorUnder(o, (f32 *)(*(u8 **)((u8 *)o->model + 0x828) + 0x30));
+        o->moveSum[2] -= flAbs(o->rootMove[2]);
+        if (!(o->moveSum[2] <= 0.0f)) {
+            model = (u8 *)o->model;
+            *(f32 *)(*(u8 **)(model + 0x828) + 0x124) -= o->moveSum[2];
+            *(f32 *)(*(u8 **)(model + 0x828) + 0x78) -= o->moveSum[2];
+            o->rootMove[0] = 0.0f;
+            o->rootMove[1] = 0.0f;
+            o->rootMove[2] = 0.0f;
+        } else {
+            o->unk31[1] = gOptions.halfRate ? 30 : 60;
+            o->rootMove[0] = 0.0f;
+            o->rootMove[1] = 0.0f;
+            o->rootMove[2] = 0.0f;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            serialize_actor_state_message_candidate(o, 1);
+            o->motionKind = 0;
+            o->unk548 &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+        }
+        break;
+    }
+}
+
+extern u8 D_006D54D0[];
+extern u8 D_006D54E0[];
+extern u8 D_006D54F0[];
+
+/* Motion kind 0x10 at a spot: walks to it (unless within 40), slides into place on motion D_006D54D0, plays D_006D54E0
+   and holds it for 434 frames (217 at double speed), putting on player flag unkAD6 (below 0x200) for our player,
+   then plays D_006D54F0 and stands. A motion change makes it stand.
+   File 1 only. */
+void Char_WalkToSpotThenHoldMotionWithFlag(DrawObjFull *o) {
+    f32 v[3];
+    f32 nf;
+
+    o->moveFlags |= 0x1D;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->motionKind = 0x10;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
+        if (flvecCalcDistance(o->moveStart, o->pos) <= 40.0f) {
+            o->act[2] = 2;
+            break;
+        }
+        Char_StepToDoorSpot(o, 0);
+        break;
+    default:
+        if (Char_StepToDoorSpot(o, 0)) {
+            o->act[2] = 2;
+        }
+        break;
+    case 2:
+        o->act[2]++;
+        o->motionKind = 0x10;
+        o->motionSpeed = 1.0f;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, D_006D54D0, 0.0f, 10.0f);
+        *(Vec3 *)o->moveSum = *(Vec3 *)o->pos;
+        o->unk_C4E = o->rot[1];
+        o->timer3 = gOptions.halfRate ? 10 : 20;
+        flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
+        flvecRotY(v, D_00239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        ((Vec3 *)o->moveStart)->x += ((Vec3 *)v)->x;
+        ((Vec3 *)o->moveStart)->y += ((Vec3 *)v)->y;
+        ((Vec3 *)o->moveStart)->z += ((Vec3 *)v)->z;
+        break;
+    case 3:
+        if (o->timer3 != 0) {
+            nf = gOptions.halfRate ? 10 : 20;
+            o->timer3--;
+            interpolate_position_smooth(o->pos, o->moveSum, o->moveStart, nf - (f32)o->timer3, nf);
+            Angle_Ease(&o->rot[1], &o->unk_C4E, &o->moveHeading, nf - (f32)o->timer3, nf);
+            o->unk4E4[0] = 0;
+            o->unk4E4[1] = 0;
+            o->unk4E4[2] = 0;
+            if (o->timer3 == 0) {
+                *(Vec3 *)o->pos = *(Vec3 *)o->moveStart;
+                o->rot[1] = o->moveHeading;
+            }
+        }
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
+            o->act[2]++;
+        }
+        break;
+    case 4:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, D_006D54E0, 0.0f, 4.0f);
+        activate_actor_animation_track_banks(o);
+        if (FIELD(o, u16, 0xAD6) < 0x200 && o->kind == gGamePlayerNo[0]) {
+            PlayerFlag_Put(FIELD(o, u16, 0xAD6), 1, o->kind);
+        }
+        o->timer0 = gOptions.halfRate ? 0xD9 : 0x1B2;
+        break;
+    case 5:
+        tick_actor_animation_tracks_candidate(o, 1.0f);
+        if (o->timer0-- == 0) {
+            o->act[2]++;
+        }
+        break;
+    case 6:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f)) {
+            o->act[2]++;
+        }
+        break;
+    case 7:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, D_006D54F0, 0.0f, 4.0f);
+        break;
+    case 8:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f)) {
+            o->act[2] = 0xFF;
+        }
+        break;
+    case 9:
+    case 0xFF:
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    }
+}
+
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_31_f2.c. */
 /* Update of an effect that samples its parts and shifts each one shown by 15 relative to the camera until its time
    (unkE, down by 2 a frame) is below 0, then frees it; the first call places it at its offset.

@@ -1216,6 +1216,126 @@ void Job_SpawnEffectTripleList(s32 *j) {
     Job_Clear(j);
 }
 
+typedef struct CodeLockTask {
+    u8 unk0[4];
+    s8 step;            /* 0x04 */
+    u8 unk5[7];
+    s16 timer;          /* 0x0C */
+    u8 unkE[4];
+    s16 cursor;         /* 0x12 */
+    s16 digits[4];      /* 0x14 */
+    u8 unk1C[0x44];
+    s32 flag;           /* 0x60 */
+    s32 solved;         /* 0x64 */
+    s32 unk68;
+    s32 camera;         /* 0x6C */
+    s32 text;           /* 0x70 */
+} CodeLockTask;
+
+extern u8 gRoomCamerasCurrent[];
+extern u32 D_0048AD90[];
+extern u32 D_0048AC14[];
+extern u8 D_0048C019[];
+extern u8 D_00708220[][4];
+s32 test_selected_control_lock_byte_or_player_BA0_mask80000_candidate(void);
+void RoomCamera_ReleaseForced(void);
+void publish_selected_notification_ID_duration_and_active_record_candidate(u8 id, u16 duration);
+void initialize_confirmation_selection_and_register_draw_callback_candidate(void *task, s8 side);
+void display_indexed_task_message_and_two_confirmation_strings_candidate(s32 message, u16 color);
+void display_indexed_task_message_without_extra_parameter_candidate(s32 index, s32 a);
+void display_at_most_two_resource_pointer_lines_at_coordinates_candidate(void *lines, s32 a, s32 b, s32 x, s32 y);
+s8 tick_confirmation_input_and_route_parent_task_phase_candidate(void *task, s32 yes, s32 no);
+void TimedText_ShowMode0(u16 id, s32 frames);
+void Job_ReleaseCameraAndPlayerFlag(void *task);
+void CodeEntry_EditDigitsAndWriteGlyphs(void *task, s32 max, s32 cancelStep, s32 msg);
+s32 CodeEntry_DigitsMatch(u8 *task, u8 *code);
+void CodeEntry_WriteGlyphs(Thing *t);
+/* Runs the four-digit code lock of camera 9: asks first, lets the player enter the digits (with a hint when event
+   flag 7 is set), then compares them with one of four codes chosen by room flags. The right code sets its event flag
+   and flag 0x97; a wrong one, a refusal or the player being busy ends the task.
+   File 1 only. */
+void Task_RunCodeEntryWithHint(CodeLockTask *task) {
+    s32 sel;
+
+    if ((gPlayers[gGamePlayerNo[0]].status & 0x20000) ||
+        test_selected_control_lock_byte_or_player_BA0_mask80000_candidate()) {
+        task->step = 7;
+        if (gRoomCamerasCurrent[0] == 9) {
+            RoomCamera_ReleaseForced();
+        }
+    }
+    switch (task->step) {
+    case 0:
+        task->step++;
+        Actor_QueueReaction(&gPlayers[gGamePlayerNo[0]], 5);
+        task->camera = 9;
+        publish_selected_notification_ID_duration_and_active_record_candidate(task->camera, 0xFFFF);
+        initialize_confirmation_selection_and_register_draw_callback_candidate(task, 1);
+        task->cursor = task->digits[0] = task->digits[1] = task->digits[2] = task->digits[3] = 0;
+        CodeEntry_WriteGlyphs((Thing *)task);
+        display_indexed_task_message_and_two_confirmation_strings_candidate(task->text, 1);
+        break;
+    case 1:
+        if (D_0048AD90[0] & 0x80) {
+            if (tick_confirmation_input_and_route_parent_task_phase_candidate(task, 3, 7) == 3) {
+                display_indexed_task_message_without_extra_parameter_candidate(task->text, 1);
+                display_at_most_two_resource_pointer_lines_at_coordinates_candidate(D_0070E2A4, 1, 1, 0x50, 0x198);
+            } else {
+                display_indexed_task_message_and_two_confirmation_strings_candidate(task->text, 1);
+            }
+        } else {
+            tick_confirmation_input_and_route_parent_task_phase_candidate(task, 2, 7);
+            display_indexed_task_message_and_two_confirmation_strings_candidate(task->text, 1);
+        }
+        break;
+    case 2:
+        task->text = 0xDF;
+        TimedText_ShowMode0(task->text, 0x3C);
+        Job_ReleaseCameraAndPlayerFlag(task);
+        break;
+    case 3:
+        task->text = 0x74;
+        CodeEntry_EditDigitsAndWriteGlyphs(task, 9, 7, task->text);
+        break;
+    case 4:
+        D_0048C019[0] = 3;
+        sel = 0;
+        if (D_0048AC14[0] & 0x80) {
+            sel = 1;
+        }
+        if (D_0048AC14[0] & 0x100) {
+            sel = 2;
+        }
+        if (D_0048AC14[0] & 0x200) {
+            sel = 3;
+        }
+        if (CodeEntry_DigitsMatch((u8 *)task, D_00708220[sel]) == 1) {
+            EvFlag_PutAsOurs(task->solved, 1);
+            EvFlag_PutAsOurs(0x97, 1);
+            RoomCamera_ReleaseForced();
+            task->step = 5;
+            task->timer = 0x78;
+            request_bank2_sound_remapped(NULL, 0x4F);
+            request_bank2_sound_remapped(NULL, 0xB3);
+            task->text = 0x75;
+            TimedText_ShowMode0(task->text, 0x3C);
+        } else {
+            task->step = 6;
+            task->text = 0xE1;
+            TimedText_ShowMode0(task->text, 0x3C);
+        }
+        break;
+    case 5:
+        D_0048C019[0] = 3;
+        Job_ReleaseCameraAndPlayerFlag(task);
+        break;
+    case 6:
+    case 7:
+        Job_ReleaseCameraAndPlayerFlag(task);
+        break;
+    }
+}
+
 /* Tells whether four code digits match the four digits entered in the task.
    File 1 only. */
 s32 CodeEntry_DigitsMatch(u8 *task, u8 *code) {

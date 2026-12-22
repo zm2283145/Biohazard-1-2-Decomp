@@ -853,7 +853,7 @@ address,size,name,source
 0x5b7440,544,,
 0x5b7660,372,tick_selected_player_request8_message,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x5b77e0,324,Job_StandPlayerThenSetFlag,src/game/not_sorted_yet/not_sorted_yet_43_f1.c
-0x5b7930,464,,
+0x5b7930,452,Job_AskThenPutPlayerFlag,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x5b7b00,420,tick_message_with_optional_notification,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x5b7cb0,460,Job_StepRoom18VisitGate,src/game/not_sorted_yet/job_step_room18visit_gate.c
 0x5b7e80,708,Job_OfferClaimedChoice,src/game/not_sorted_yet/not_sorted_yet_13.c
@@ -2144,7 +2144,7 @@ address,size,name,source
 0x62cbd0,2336,,
 0x62d4f0,1600,,
 0x62db30,900,Char_StepReleasePair,src/game/player/push_and_scripted/push_and_scripted.c
-0x62dec0,1040,,
+0x62dec0,1032,Char_StepBeingRevived,src/game/player/push_and_scripted/push_and_scripted_12_f1.c
 0x62e2d0,692,Char_StepGetRevived,src/game/player/push_and_scripted/push_and_scripted.c
 0x62e590,504,validate_room_object,src/game/player/push_and_scripted/push_and_scripted.c
 0x62e790,588,validate_room_object_play_descriptor21c,src/game/player/push_and_scripted/push_and_scripted.c
@@ -2710,7 +2710,7 @@ address,size,name,source
 0x673200,8,actor_action_one_state32_noop,src/game/player/player_2.c
 0x673210,784,Char_StepDoorAlign,src/game/player/player_11.c
 0x673520,200,actor_action_one_state34_motion205f_hold,src/game/player/player_5.c
-0x6735f0,1152,,
+0x6735f0,1140,Char_ClimbToDoorLevelThenPlayAction,src/game/not_sorted_yet/not_sorted_yet.c
 0x673a70,736,actor_action_one_state36_align,src/game/player/player_5.c
 0x673d50,556,actor_action_one_state37_disable,src/game/player/player_5.c
 0x673f80,288,advance_item_use_phase_a,src/game/player/player_25_f1.c

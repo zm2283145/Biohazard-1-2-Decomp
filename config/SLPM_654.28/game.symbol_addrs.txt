@@ -2163,8 +2163,8 @@ Job_PlayModelCurvesOnCountdowns = 0x00586F00; // type:func
 tick_selected_player_request8_message = 0x00587120; // type:func guess
 // src: BEHAVIOUR stands our player at a table point with reaction 0x16, waits 30 or 60 frames, sets the event flag
 Job_StandPlayerThenSetFlag = 0x005872A0; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candidate = 0x005873F0; // type:func
+// src: BEHAVIOUR yes/no prompt: yes plays sound 0x75 and puts player flag args[0] on, no puts it off, then our player stops waiting
+Job_AskThenPutPlayerFlag = 0x005873F0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 tick_message_with_optional_notification = 0x005875C0; // type:func guess
 // src: BEHAVIOUR tracks room 0x18 visit count and claims slot 0 to set flags
@@ -3858,10 +3858,10 @@ play_visual34_descriptor16e = 0x005FB500; // type:func guess
 enter_reciprocal_actor_pair_control_with_alignment_and_dual_motion_candidate = 0x005FB660; // type:func
 // src: COMMUNITY unverified community label (high)
 Char_StepReleasePair = 0x005FC5B0; // type:func guess
+// src: BEHAVIOUR steps 0xA3 to 0xAC of a character being helped up: waits on the partner's help steps 0x98 to 0xA2, revives a dying character
+Char_StepBeingRevived = 0x005FC940; // type:func
 // src: BEHAVIOUR gets up after help from a partner
 Char_StepGetRevived = 0x005FCD50; // type:func
-// src: COMMUNITY unverified community label (high)
-service_partner_statesa3_throughac_with_link_phase_and_recovery_candidate = 0x005FC940; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 validate_room_object = 0x005FD010; // type:func guess
@@ -4532,6 +4532,8 @@ actor_action_one_state25_completion = 0x0063EBA0; // type:func guess
 Char_StepDoorMotion = 0x0063ECD0; // type:func guess
 // src: BEHAVIOUR actions 0x42 and 0x65 at a door: walks to the door spot, then on through it for its walk-on distance; at a door fades out and changes rooms, elsewhere starts action 0x7E
 Char_WalkThroughDoorForActions42And65 = 0x0063F820; // type:func
+// src: BEHAVIOUR walks on through a doorway for the walk-on distance, pulling the model root back; action 0x68 first plays the door model program and motion 0x2051
+Char_WalkOnThroughDoorway = 0x0063FED0; // type:func
 // src: COMMUNITY unverified community label (probable)
 actor_action_one_state2d_snap = 0x00640580; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -4553,8 +4555,8 @@ actor_action_one_state32_noop = 0x006416A0; // type:func
 Char_StepDoorAlign = 0x006416B0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 actor_action_one_state34_motion205f_hold = 0x006419C0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-actor_action_one_states35_5e_63_height_cycles_and_exit_candidate = 0x00641A90; // type:func
+// src: BEHAVIOUR actions 0x35, 0x5E and 0x63: climbs or drops to 50 above the door spot for door action 0xE in motion 0x205D or 0x205E cycles, then plays the action motion and stands
+Char_ClimbToDoorLevelThenPlayAction = 0x00641A90; // type:func
 // src: COMMUNITY unverified community label (probable)
 actor_action_one_state36_align = 0x00641F10; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -6746,8 +6748,8 @@ Job_MoveRoomLift = 0x006C90C0; // type:func
 Zone_StartKind1ForPlayer = 0x006C93D0; // type:func guess
 // src: BEHAVIOUR for each of five numbers (1 based, 0 none) spawns three effects at a table spot; then Job_Clear
 Job_SpawnEffectTripleList = 0x006C9490; // type:func
-// src: COMMUNITY unverified community label (high)
-tick_actor_category_eight_four_digit_code_entry_candidate = 0x006C9530; // type:func
+// src: BEHAVIOUR the camera 9 four-digit code lock: asks, takes the digits, compares with one of four codes picked by room flags; sets its event flag and flag 0x97 when right
+Task_RunCodeEntryWithHint = 0x006C9530; // type:func
 // src: BEHAVIOUR compares four digits with four stored in the task
 CodeEntry_DigitsMatch = 0x006C9860; // type:func
 // src: BEHAVIOUR the same as CodeEntry_EditDigitsWithRedraw with CodeEntry_WriteGlyphs as the redraw
@@ -8478,6 +8480,8 @@ RoomSound_Load = 0x00543D40; // type:func
 Effect_RunStepByType = 0x00547A50; // type:func
 // src: BEHAVIOUR steps to the door's standing spot, plays a short motion from a table, then stands
 Char_WalkToDoorSpotThenPlayMotion = 0x0054F1C0; // type:func
+// src: BEHAVIOUR walks to its spot, slides in on motion D_006D54D0, holds D_006D54E0 for 434 frames putting on player flag unkAD6 for our player, plays D_006D54F0 and stands
+Char_WalkToSpotThenHoldMotionWithFlag = 0x0054F340; // type:func
 // src: BEHAVIOUR the value (2 or 6) of the first kind-6 zone with this id; -1 when none
 Zone_GetKind6Value = 0x00550E90; // type:func
 // src: BEHAVIOUR returns a 64-pool record to the free stack and unlinks it; same pool as Shot_Alloc (gFreeShotStack)

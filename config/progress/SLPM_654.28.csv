@@ -5894,7 +5894,7 @@ game,actor_motion02fe_phase_sequence,0x54eb70,360,shared,src/game/not_sorted_yet
 game,Char_WalkToSpotThenSlideWithMotion,0x54ece0,884,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,Char_PlayShortMotionThenStand,0x54f060,340,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,Char_WalkToDoorSpotThenPlayMotion,0x54f1c0,384,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
-game,func_0054F340,0x54f340,1264,original,,False,False,True
+game,Char_WalkToSpotThenHoldMotionWithFlag,0x54f340,1264,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,request_actor_bone_offset_child_resource64_with_callback580230_candidate,0x54f830,264,shared,src/game/not_sorted_yet/not_sorted_yet_31.c,False,False,True
 game,Eff_SpawnBoneFollow65,0x54f940,392,version,src/game/not_sorted_yet/eff_spawn_bone_follow65_f1.c,False,False,True
 game,Eff_StepBoneFollow65Children,0x54fad0,288,version,src/game/not_sorted_yet/eff_spawn_bone_follow65_f1.c,False,False,True
@@ -6576,7 +6576,7 @@ game,CodeEntry_WriteCellsWithLetters,0x586e40,184,version,src/game/not_sorted_ye
 game,Job_PlayModelCurvesOnCountdowns,0x586f00,532,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,tick_selected_player_request8_message,0x587120,372,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,Job_StandPlayerThenSetFlag,0x5872a0,324,version,src/game/not_sorted_yet/not_sorted_yet_43_f1.c,False,False,True
-game,tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candidate,0x5873f0,452,draft,src/game/not_sorted_yet/not_sorted_yet_13.c,False,True,True
+game,Job_AskThenPutPlayerFlag,0x5873f0,452,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,tick_message_with_optional_notification,0x5875c0,420,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,Job_StepRoom18VisitGate,0x587770,460,shared,src/game/not_sorted_yet/job_step_room18visit_gate.c,False,False,True
 game,Job_OfferClaimedChoice,0x587940,708,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
@@ -7872,7 +7872,7 @@ game,play_visual34_descriptor16e,0x5fb500,352,version,src/game/player/push_and_s
 game,enter_reciprocal_actor_pair_control_with_alignment_and_dual_motion_candidate,0x5fb660,2324,original,,False,False,True
 game,func_005FBF80,0x5fbf80,1580,draft,src/game/player/push_and_scripted/push_and_scripted_7_f1.c,False,True,True
 game,Char_StepReleasePair,0x5fc5b0,900,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
-game,service_partner_statesa3_throughac_with_link_phase_and_recovery_candidate,0x5fc940,1032,original,,False,False,True
+game,Char_StepBeingRevived,0x5fc940,1032,version,src/game/player/push_and_scripted/push_and_scripted_12_f1.c,False,False,True
 game,Char_StepGetRevived,0x5fcd50,692,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,validate_room_object,0x5fd010,504,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,validate_room_object_play_descriptor21c,0x5fd210,588,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
@@ -8429,7 +8429,7 @@ game,func_0063F060,0x63f060,1388,original,,False,False,True
 game,func_0063F5D0,0x63f5d0,592,shared,src/game/player/player_3.c,False,False,True
 game,Char_WalkThroughDoorForActions42And65,0x63f820,1056,shared,src/game/player/player_3.c,False,False,True
 game,func_0063FC40,0x63fc40,644,shared,src/game/player/player_3.c,False,False,True
-game,func_0063FED0,0x63fed0,1712,original,,False,False,True
+game,Char_WalkOnThroughDoorway,0x63fed0,1712,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,actor_action_one_state2d_snap,0x640580,560,shared,src/game/player/player_5.c,False,False,True
 game,actor_action_one_states43_66_offset_motion2021_recovery_candidate,0x6407b0,1012,original,,False,False,True
 game,actor_action_one_states45_5c_consume,0x640bb0,416,shared,src/game/player/player_5.c,False,False,True
@@ -8441,7 +8441,7 @@ game,actor_action_one_state31_motion2017,0x641500,416,shared,src/game/player/pla
 game,actor_action_one_state32_noop,0x6416a0,8,shared,src/game/player/player_2.c,False,False,True
 game,Char_StepDoorAlign,0x6416b0,784,shared,src/game/player/player_11.c,False,False,True
 game,actor_action_one_state34_motion205f_hold,0x6419c0,200,shared,src/game/player/player_5.c,False,False,True
-game,actor_action_one_states35_5e_63_height_cycles_and_exit_candidate,0x641a90,1140,original,,False,False,True
+game,Char_ClimbToDoorLevelThenPlayAction,0x641a90,1140,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,actor_action_one_state36_align,0x641f10,736,shared,src/game/player/player_5.c,False,False,True
 game,actor_action_one_state37_disable,0x6421f0,556,shared,src/game/player/player_5.c,False,False,True
 game,advance_item_use_phase_a,0x642420,288,version,src/game/player/player_25_f1.c,False,False,True
@@ -10154,7 +10154,7 @@ game,Job_RunLightPuzzle,0x6c8560,2900,version,src/game/not_sorted_yet/not_sorted
 game,Job_MoveRoomLift,0x6c90c0,772,draft,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,True,True
 game,Zone_StartKind1ForPlayer,0x6c93d0,180,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,Job_SpawnEffectTripleList,0x6c9490,152,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
-game,tick_actor_category_eight_four_digit_code_entry_candidate,0x6c9530,812,original,,False,False,True
+game,Task_RunCodeEntryWithHint,0x6c9530,812,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,CodeEntry_DigitsMatch,0x6c9860,84,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,CodeEntry_EditDigitsAndWriteGlyphs,0x6c98c0,416,draft,src/game/not_sorted_yet/not_sorted_yet_51.c,False,True,True
 game,CodeEntry_WriteGlyphs,0x6c9a60,120,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True

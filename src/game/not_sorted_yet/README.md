@@ -377,6 +377,9 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `Char_WalkToSpotThenSlideForActions13And47` | Like Char_WalkToSpotThenSlideWithDoorMotion for actions 0x13 and 0x47; for 0x47 a last step after frame 250 plays the motion out |
 | `Char_FallDownLieAndGetUp` | Falls in the motion for its condition, lies face up or face down for 60 frames (reporting who knocked it down when it is ours), then gets up and stands |
 | `Char_WalkToSpotThenPlayThreeMotions` | Action one step 0x12: walks to its spot (unless within 40), slides into place on motion D_006FBAD0, walks its walk-on distance on D_006FBAD8, plays D_006FBAE0 and stands |
+| `Char_ClimbToDoorLevelThenPlayAction` | Actions 0x35, 0x5E and 0x63: for door action 0xE climbs or drops to 50 above the door spot, one cycle of motion 0x205D (up) or 0x205E (down) per 50 of height; then plays the action's motion (0x2060, 0x2061 or D_006DC1B8) and stands, 0x63 going on to action 0x74 |
+| `Char_WalkOnThroughDoorway` | Walks on through a doorway: steps forward for the spot's walk-on distance, the model's root pulled back by what is left of it, keeping the floor of the spot; action 0x68 first plays the door's model program and motion 0x2051 for 60 frames (30 at double speed). Then it stands |
+| `Char_WalkToSpotThenHoldMotionWithFlag` | Motion kind 0x10 at a spot: walks to it (unless within 40), slides into place on motion D_006D54D0, plays D_006D54E0 and holds it for 434 frames (217 at double speed), putting on player flag unkAD6 (below 0x200) for our player, then plays D_006D54F0 and stands |
 | `update_camera_adjusted_effect` | Update of an effect that samples its parts and shifts each one shown by 15 relative to the camera until its time (unkE, down by 2 a frame) is below 0, then ... |
 | `actor_action_two_default_zero_stub` | Returns 0 |
 | `allow_broad_action_interrupt_only_when_ce2_bit80_and_control_mask_b3f` | Tells whether the actor may break off its action: when it is idle in a zone, or when a control in mask 0xB3F is pressed and its policy allows it |
@@ -883,6 +886,7 @@ Drafts that do not match the game yet: `Job_AskThreeChoicesThenReply`.
 | `Actor_PlaceFromScenarioRecord` | Places a character where the last kind-1 zone of a category says (position, facing, action and timer by the zone's own kind) and sets the zone's event flag; ... |
 | `Zone_StartKind1ForPlayer` | Starts the link between this actor and the player: closes the status menu, plays sound 184, stores the actor and the player in the zone of kind 1 with id 0, ... |
 | `Job_SpawnEffectTripleList` | Spawns the three-part effect at a table spot for each of the job's five numbers that is set (1 based), then ends the job |
+| `Task_RunCodeEntryWithHint` | Runs the four-digit code lock of camera 9: asks first (with a hint when event flag 7 is set), lets the player enter the digits, then compares them with one of four codes chosen by room flags. The right code sets its event flag and flag 0x97; a wrong one, a refusal or the player being busy ends the task |
 | `CodeEntry_DigitsMatch` | Tells whether four code digits match the four digits entered in the task |
 | `CodeEntry_WriteGlyphs` | Fills the four entries of the code menu's table: a mark that shows which digit is selected and the glyph of each digit |
 | `Job_PlaySoundWhenFlagSet` | A job that waits for event flag 15 (bit 0x8000 of word 0), plays sound 56 once and ends |
@@ -1162,6 +1166,7 @@ Drafts that do not match the game yet: `Zone_OnDoorTouched`.
 | Function | What it does |
 |---|---|
 | `Job_StandPlayerThenSetFlag` | Event job: stands this machine's player at a table point (the job's third argument) with reaction 22, waits (half as long in room 19), then sets the event flag ... |
+| `Job_AskThenPutPlayerFlag` | Job: a yes/no prompt (message args[4]); yes plays sound 0x75 and puts player flag args[0] on, no puts it off; 20 frames later (at once for no) our player stops waiting and the job ends |
 
 ### [not_sorted_yet_44_f2.c](not_sorted_yet_44_f2.c)
 

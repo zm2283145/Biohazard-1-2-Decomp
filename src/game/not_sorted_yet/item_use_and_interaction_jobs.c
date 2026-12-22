@@ -1512,7 +1512,7 @@ void Job_SpawnEffectsOnPlayer(Job *j) {
     Job_Clear(j);
 }
 
-#ifdef NON_MATCHING /* 21 words off: only the saved registers differ (the original keeps the loop index in s5, the job in s1 and the matrix, then the effect, in s4) */
+#ifdef NON_MATCHING /* 6 words off: the job and py swap s1 and s3 (this declaration order fixes the rest; py and pz as pointers fix the stores) */
 /* For each player in this room (unk1E2 the room's id) not flagged 0x160, counts its timer in the job (unkC, one
    s16 a player) down; past 0 it spawns effect 0x1F at (0, -10, 20) turned by the player's model matrix and
    following the player, and sets the timer again to half the effect's unk240 plus 0 to 15 frames.
@@ -1521,11 +1521,11 @@ u16 random_number(s32 n);
 
 void Job_SpawnEffectOnRoomPlayers(Job *j) {
     Vec3 at;
-    f32 *py = &at.y;
     f32 *pz = &at.z;
-    s32 i;
+    f32 *py = &at.y;
     DrawObjFull *p;
     f32 *m;
+    s32 i;
     Obj250L *e;
     s16 *t;
 

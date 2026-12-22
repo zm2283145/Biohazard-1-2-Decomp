@@ -1,5 +1,5 @@
 {
-  "inputs": "9f76f91c4f884712a70b1e7c8ec476b3edfe3b495cec957019de844f5d154ac9",
+  "inputs": "1b7bea6ff0d91840b083023b8edc1883cacf19ea5983bc3482e1fd4408dc1116",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "6a433ea33bbebbe5e0715cf16b92a71861978516331c6afe4118861d656a27d0",
-    "audit": "696ceb20c232b423c55b3ff90fb2c604f87040a84c4c70a9f7f79bbd908bb69f",
+    "report": "2b1a1a72403e2890459537984a72ada8b6ecd3f44c8169dc06e38f0d0b8cd559",
+    "audit": "c6a8e2e71a0c97d94b9f9ccf1b1ab9bec824d36811ee9f9c7b941823abb9cc23",
     "tables": {
       "main": [
         {
@@ -46958,10 +46958,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Char_StepBeingRevived",
           "address": 7385808,
-          "size": 48
+          "size": 44
         },
         {
           "name": "align_state64_play_two_descriptors_turn",
@@ -50678,8 +50677,7 @@
           "size": 56
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Task_RunCodeEntryWithHint",
           "address": 7397696,
           "size": 32
         },
