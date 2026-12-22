@@ -153,3 +153,107 @@ s32 Capsule_TouchSphere(f32 *center, Capsule *cap, f32 *out, f32 sphereRadius) {
     out[2] = foot[2] + delta[2];
     return 1;
 }
+
+/* A lobby avatar as its hanging bones read it: the model's bone table, the form, the character and the costume. */
+typedef struct {
+    f32 world[4][4];
+} LobbyBone;
+typedef struct {
+    u8 unk0[0x820];
+    LobbyBone **blockTable;         /* 0x820 */
+} LobbyModel;
+typedef struct {
+    u8 unk0[0x34];
+    LobbyModel *model;              /* 0x34 */
+    u8 unk38[0x54D - 0x38];
+    u8 form;                        /* 0x54D */
+    u8 unk54E[0xB98 - 0x54E];
+    u8 character;                   /* 0xB98 */
+    u8 unkB99[0xBBC - 0xB99];
+    u8 costume;                     /* 0xBBC */
+} LobbyAvatar;
+extern s8 D_23B408[8];              /* the bones: four hung from, four hanging */
+extern s8 D_23B410[8];              /* the same in form 1 */
+extern f32 D_005D61E0[2][3];        /* the two points on a bone the pairs hang from */
+extern f32 D_00239E98;              /* how far the first of a pair hangs */
+extern f32 D_00239E9C;              /* and the second */
+
+#ifdef NON_MATCHING /* 1 word long (267 against 266) */
+/* The original spills bone 2 to the stack (a 16 byte larger frame), as the game's draft does. */
+/* Cindy's hanging bones in the lobby (character 7 in her first costume), the same code as the game's
+   Char_UpdateHangingBones (player.c): two pairs, each hung from two points on bones 0 and 2 toward the matching points
+   on the other one, and kept out of the capsules between bones 0-1 and 2-3.
+   File 1 only. */
+void func_005471F0(LobbyAvatar *o) {
+    f32 d[3];
+    f32 v[3];
+    LobbyBone *a[4];
+    LobbyBone *b[4];
+    f32 p[4][3];
+    HitCapsule cap;
+    Capsule m0;
+    Capsule m1;
+    s32 i;
+    s8 *ids;
+    s32 j;
+
+    if (o->character == 7 && o->costume == 0) {
+        ids = D_23B408;
+        if (o->form == 1) {
+            ids = D_23B410;
+        }
+        for (i = 0; i < 4; i++) {
+            a[i] = o->model->blockTable[ids[i]];
+            b[i] = o->model->blockTable[ids[i + 4]];
+        }
+        for (i = 0; i < 2; i++) {
+            for (j = 0; j < 2; j++) {
+                flvecApplyMat33(p[j + i * 2], D_005D61E0[j], a[i * 2]->world[0]);
+                p[j + i * 2][0] += a[i * 2]->world[3][0];
+                p[j + i * 2][1] += a[i * 2]->world[3][1];
+                p[j + i * 2][2] += a[i * 2]->world[3][2];
+            }
+        }
+        v[0] = 0.0f;
+        cap.radius = 10.5f;
+        v[1] = -100.0f;
+        v[2] = 0.0f;
+        flvecCopy(cap.a, a[0]->world[3]);
+        flvecCopy(cap.b, a[1]->world[3]);
+        hit_cap_pk(&cap, &m0);
+        flvecCopy(cap.a, a[2]->world[3]);
+        flvecCopy(cap.b, a[3]->world[3]);
+        hit_cap_pk(&cap, &m1);
+        for (i = 0; i < 2; i++) {
+            d[0] = p[i + 2][0] - p[i][0];
+            d[1] = p[i + 2][1] - p[i][1];
+            d[2] = p[i + 2][2] - p[i][2];
+            flvecNormalize(d);
+            v[0] = D_00239E98 * d[0];
+            v[1] = D_00239E98 * d[1];
+            v[2] = D_00239E98 * d[2];
+            flmatCopy(b[i]->world[0], a[0]->world[0]);
+            b[i]->world[3][0] = v[0] + p[i][0];
+            b[i]->world[3][1] = v[1] + p[i][1];
+            b[i]->world[3][2] = v[2] + p[i][2];
+            if (Capsule_TouchSphere(b[i]->world[3], &m0, v, 1.0f)) {
+                b[i]->world[3][0] = v[0];
+                b[i]->world[3][1] = v[1];
+                b[i]->world[3][2] = v[2];
+            }
+            v[0] = D_00239E9C * d[0];
+            v[1] = D_00239E9C * d[1];
+            v[2] = D_00239E9C * d[2];
+            flmatCopy(b[i + 2]->world[0], a[2]->world[0]);
+            b[i + 2]->world[3][0] = v[0] + p[i + 2][0];
+            b[i + 2]->world[3][1] = v[1] + p[i + 2][1];
+            b[i + 2]->world[3][2] = v[2] + p[i + 2][2];
+            if (Capsule_TouchSphere(b[i + 2]->world[3], &m1, v, 1.0f)) {
+                b[i + 2]->world[3][0] = v[0];
+                b[i + 2]->world[3][1] = v[1];
+                b[i + 2]->world[3][2] = v[2];
+            }
+        }
+    }
+}
+#endif

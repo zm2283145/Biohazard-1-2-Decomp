@@ -150,6 +150,8 @@ Drafts that do not match the game yet: `func_005D0330`.
 | `hit_sphr_sphr` | 1 if spheres (a, ra) and (b, rb) touch |
 | `Capsule_TouchSphere` | Sphere (p, r) against capsule cap: 1 and the nearest point of the capsule's surface in out if they touch |
 
+Drafts that do not match the game yet: `func_005471F0` (Cindy's hanging bones in the lobby, a copy of the game's Char_UpdateHangingBones, 1 word long).
+
 ### [joined_room_screens.c](joined_room_screens.c)
 
 | Function | What it does |
