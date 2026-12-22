@@ -15,6 +15,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `GammaHunter_CheckWaterEdge` | When the gamma hunter touches a wall while following a route, probes the floor ahead and at its route goal and switches to step 6 (or step 7 at node 0xC in ... |
+| `GammaHunter_AlignToFloor` | Pitches the gamma hunter to the floor under it while it is hurt or down (actions 3 and 4) out of the water, at once or 200 a frame |
 | `GammaHunter_ApplyRootMotion` | Scales and rotates rootMove into vel for the active action/step and advances pos |
 | `GammaHunter_UpdateWaterFloor` | Probes floor and water surfaces below the hunter and updates its water posture and collision sphere |
 | `GammaHunter_GrabSwallowFront` | Runs the 5-step standing grab-and-swallow sequence in motions 0x14..0x17 |

@@ -8839,7 +8839,7 @@ gEnemyDoorActions = 0x006DCB00;
 gEnemyHitReactions = 0x006DCC90;
 // src: BEHAVIOUR per-type table that tests the received flag before starting zombie action 3
 gEnemyFlagActions = 0x006DCE20;
-// src: BEHAVIOUR sets pitch from two floor heights while hurt or down and clears pitch in water
+// src: BEHAVIOUR pitches the gamma hunter to the floor slope (two floor probes) while hurt or down; level in water
 GammaHunter_AlignToFloor = 0x0057E760; // type:func
 
 // The per-type drawing values. Index 1 is D_006F4C84 (zombie),

@@ -8220,7 +8220,7 @@ game,Enemy_GetAngleToPoint,0x611000,284,version,src/game/enemies/targeting/targe
 game,write_length10_yaw_forward_xz_leaving_y_unchanged_candidate,0x611120,100,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate,0x611190,232,version,src/game/enemies/targeting/targeting_5_f2.c,True,False,True
 game,enqueue_work_pointer_with_tags2_7,0x611280,48,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
-game,draw_signed_byte_row_value_divide_clock,0x6112b0,116,draft,src/game/enemies/targeting/targeting_2.c,False,True,True
+game,draw_signed_byte_row_value_divide_clock,0x6112b0,116,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate,0x611330,308,draft,src/game/enemies/targeting/targeting_3.c,False,True,True
 game,sample_factor_scaled_actor_timer_from_eight_value_row_candidate,0x611470,120,shared,src/game/enemies/targeting/targeting_3.c,False,False,True
 game,Enemy_GetRandomLongWait,0x6114f0,96,shared,src/game/enemies/targeting/targeting.c,False,False,True
@@ -17177,7 +17177,7 @@ single,flush_and_reset_single_peer_accumulators,0x7d35d0,420,shared,src/offline_
 single,func_00821750,0x7d3780,12,shared,src/offline_mode/single.c,False,False,True
 single,emit_single_room_owner_deltas,0x7d3790,356,shared,src/offline_mode/single.c,False,False,True
 single,apply_single_received_owner_deltas,0x7d3900,120,shared,src/offline_mode/single.c,False,False,True
-single,func_00821950,0x7d3980,436,draft,src/offline_mode/single.c,False,True,True
+single,func_00821950,0x7d3980,436,shared,src/offline_mode/single.c,False,False,True
 single,func_00821B10,0x7d3b40,268,shared,src/offline_mode/single.c,False,False,True
 single,func_00821C30,0x7d3c50,80,shared,src/offline_mode/single.c,False,False,True
 single,func_00821C80,0x7d3ca0,116,shared,src/offline_mode/single.c,False,False,True

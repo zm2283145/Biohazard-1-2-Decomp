@@ -2312,7 +2312,7 @@ address,size,name,source
 0x6622a0,100,write_length10_yaw_forward_xz_leaving_y_unchanged_candidate,src/game/enemies/targeting/targeting.c
 0x662310,232,initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate,src/game/enemies/targeting/targeting_5_f2.c
 0x662400,48,enqueue_work_pointer_with_tags2_7,src/game/enemies/targeting/targeting_2.c
-0x662430,128,,
+0x662430,120,draw_signed_byte_row_value_divide_clock,src/game/enemies/targeting/targeting_2.c
 0x6624b0,320,,
 0x6625f0,124,sample_factor_scaled_actor_timer_from_eight_value_row_candidate,src/game/enemies/targeting/targeting_3.c
 0x662670,100,Enemy_GetRandomLongWait,src/game/enemies/targeting/targeting.c

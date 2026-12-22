@@ -2258,7 +2258,7 @@ game	00611000	71	Enemy_GetAngleToPoint	C	611120
 game	00611120	25	write_length10_yaw_forward_xz_leaving_y_unchanged_candidate	C	
 game	00611190	58	initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate	C	55E190
 game	00611280	12	enqueue_work_pointer_with_tags2_7	C	5AC100
-game	006112B0	29	draw_signed_byte_row_value_divide_clock	left	
+game	006112B0	29	draw_signed_byte_row_value_divide_clock	C	
 game	00611330	77	sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate	left	
 game	00611470	30	sample_factor_scaled_actor_timer_from_eight_value_row_candidate	C	
 game	006114F0	24	Enemy_GetRandomLongWait	C	
@@ -13427,7 +13427,7 @@ single	007D35D0	105	flush_and_reset_single_peer_accumulators	C	1B7A70 1B3190 107
 single	007D3780	3	func_00821750	C	
 single	007D3790	89	emit_single_room_owner_deltas	C	107AB8 7D2940
 single	007D3900	30	apply_single_received_owner_deltas	C	
-single	007D3980	109	func_00821950	left	7D2940
+single	007D3980	109	func_00821950	C	7D2940
 single	007D3B40	67	func_00821B10	C	7D2940
 single	007D3C50	20	func_00821C30	C	
 single	007D3CA0	29	func_00821C80	C	

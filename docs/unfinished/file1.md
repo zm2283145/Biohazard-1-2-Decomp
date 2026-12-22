@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-575 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+569 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -47,7 +47,6 @@ One folder or file per enemy, and what they share.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `draw_signed_byte_row_value_divide_clock` | `game` 006031E0 | 29 | [draft](../../src/game/enemies/targeting/targeting_2.c#L41) | One of the eight waits in row of D\_006F7700 at random, in game frames (at least 1) |
 | `Enemy_DecayInterest` | `game` 006054B0 | 34 | [draft](../../src/game/enemies/targeting/targeting_f1.c#L100) | Lowers how well t knows a player (group 0) or NPC (group 1), by a step that shrinks as the divisor grows; it goes back to 0 when it leaves 0 to 0x1FFF. |
 | `choose_unit_turn_step_inside_signed_limit_or_limit_step_outside_candidate` | `game` 00603530 | 36 | [draft](../../src/game/enemies/targeting/targeting_2.c#L55) | How far to turn from one angle towards another this time: limit, or a single unit once less than limit is left; 0 when they are equal |
 | `Neptune_PickStartPosition` | `game` 0069A6E0 | 52 | [draft](../../src/game/enemies/neptune_shark/neptune_shark.c#L23) | Puts the shark at its start position: x 450 with the target's z, facing a quarter turn; two times in three it moves z to 5700 plus 100 times a roll of 0 to 19 |
@@ -60,11 +59,9 @@ One folder or file per enemy, and what they share.
 | `find_nearest_route_point_index_for_neighbor_filters_candidate` | `game` 005CD380 | 128 | [zombie.c](../../src/game/enemies/zombie/zombie.c) | Its name says: find nearest route point index for neighbor filters |
 | `func_006C4EE0` | `game` 006C4EE0 | 161 | [thanatos_count_apart_frames.c](../../src/game/enemies/thanatos/thanatos_count_apart_frames.c) | Called by Thanatos\_WanderStep, Thanatos\_WaitStep, Thanatos\_ChaseWalkStep. Calls Enemy\_IsRunByThisMachine, Thanatos\_GetRoomFloorBand, flGetHierarchySI |
 | `GiantBee_SetStepTimers` | `game` 006979D0 | 174 | [draft](../../src/game/enemies/giant_bee/giant_bee_actions.c#L65) | Sets the wait (timer1) and the heading to keep that each step of action 1 starts with |
-| `steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate` | `game` 005F1D90 | 176 | [licker_steps_2.c](../../src/game/enemies/licker/licker_steps_2.c) | Its name says: steer actor 61c3e0 away from surface boundaries or segments |
 | `Zombie_WaitForEventThenLeave` | `game` 00672060 | 179 | [draft](../../src/game/enemies/zombie/zombie.c#L918) | An enemy waiting for event flag 0xBB1 (in its own time, 0xBB2 tenths of a second): it idles (motion 0x58 from a random frame) until the flag is set, then starts motion 0x25 or 0x10 (or, in step 2, ... |
 | `spawn_actor_effect_c6_with_random_mode_count_candidate` | `game` 005AD5B0 | 181 | [draft](../../src/game/enemies/crow/actions.c#L40) | Spawns the crow's feathers (effect 0xC6) at random places around its matrix: 2 to 4 on a hit (mode 0, flying out along its glide heading and slowing), 0 or 1 (mode 1) or 1 or 2 (mode 2) that only fall |
 | `Char_FindAimTarget` | `game` 0062D3B0 | 188 | [draft](../../src/game/enemies/scissortail/scissortail_10_f1.c#L18) | per character: how far off its heading an enemy can be Aims at the nearest enemy o can see within range, ahead of it and at about its height, and returns it (0: none) |
-| `Licker_KnockedOffSurfaceStep` | `game` 005EE5B0 | 191 | [draft](../../src/game/enemies/licker/licker_steps_2.c#L458) | Action 3, step 3 |
 | `Moth_StayOutsideWalls` | `game` 005CCA50 | 195 | [draft](../../src/game/enemies/giant_moth/moth_f1.c#L909) | In scenario 0x23, room 0x18, pushes the moth back out when its step crossed one of three fixed walls |
 | `retain_top_four_target_scores_and_emit_compact_rank_words_candidate` | `game` 0060EB40 | 196 | [common_update.c](../../src/game/enemies/common_update/common_update.c) | Its name says: retain top four target scores and emit compact rank words |
 | `func_00629C30` | `game` 00629C30 | 208 | [draft](../../src/game/enemies/scissortail/scissortail_11.c#L702) | On a wall contact ahead, starts climbing onto the wall: turns toward the wall's face (or an eighth turn to either side of it when the side probe is clear), sets it just off the contact point and ... |
@@ -78,7 +75,6 @@ One folder or file per enemy, and what they share.
 | `probe_actor_61c3e0_forward_surface_transition_and_reposition_candidate` | `game` 005F11F0 | 234 | [licker_steps_2.c](../../src/game/enemies/licker/licker_steps_2.c) | Its name says: probe actor 61c3e0 forward surface transition and reposition |
 | `func_0062CF10` | `game` 0062CF10 | 236 | [scissortail_11.c](../../src/game/enemies/scissortail/scissortail_11.c) | Called by Char\_UpdateHeldItem. Calls request\_authority\_actor\_controller\_vibration\_pattern\_from\_selector\_or\_resource\_candidate, construct\_positioned\_dual\_pool\_transient, Effect\_SpawnContactStyle |
 | `func_00659040` | `game` 00659040 | 243 | [g_mutant_pattern_choice.c](../../src/game/enemies/g_mutant/g_mutant_pattern_choice.c) | Called by func\_00655B10. Calls compose\_actor\_model\_node\_basis\_from\_signed16\_angle\_triple\_candidate |
-| `GammaHunter_AlignToFloor` | `game` 0057E760 | 255 | [actions.c](../../src/game/enemies/gamma_hunter/actions.c) | Its name says: GammaHunter AlignToFloor |
 | `func_005D5C20` | `game` 005D5C20 | 272 | [dog_action_dispatchers.c](../../src/game/enemies/dog/dog_action_dispatchers.c) | Calls Dog\_ChangeMotion, attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet, tick\_actor\_animation\_tracks\_candidate |
 | `Zombie_SetWait` | `game` 006782F0 | 279 | [draft](../../src/game/enemies/zombie/zombie_hit_and_wait_f1.c#L301) | Sets an enemy's wait before its next move from its action and step: a fixed, random or difficulty-scaled number of frames (-1 when a downed fighter should not wait at all) |
 | `func_00617440` | `game` 00617440 | 285 | [common_update.c](../../src/game/enemies/common_update/common_update.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, classify\_actor\_state\_tuple\_for\_snapshot\_policy\_candidate |
@@ -214,14 +210,13 @@ Code whose place nobody has worked out yet.
 | `construct_two_link_constraint_frames` | `game` 005A5740 | 279 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_2.c#L1708) | (angle goes in f12 wherever it is listed; listed third, callers load it first, as the original does) |
 | `actor_action_three_secondary_dispatch` | `game` 005961F0 | 281 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Its name says: actor action three secondary dispatch |
 | `select_actor_resource_pose_motion_and_secondary_channel_pair_candidate` | `game` 005A69B0 | 286 | [collision_and_npc_movement.c](../../src/game/not_sorted_yet/collision_and_npc_movement.c) | Its name says: select actor resource pose motion and secondary channel pair |
-| `query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate` | `game` 005AB3C0 | 286 | [not_sorted_yet_13.c](../../src/game/not_sorted_yet/not_sorted_yet_13.c) | Its name says: query owner bound angular contact volume with scene length clipping |
+| `query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate` | `game` 005AB3C0 | 286 | [not_sorted_yet_32_f1.c](../../src/game/not_sorted_yet/not_sorted_yet_32_f1.c) | Its name says: query owner bound angular contact volume with scene length clipping |
 | `Char_ApplyMotionRef` | `game` 005A4890 | 289 | [draft](../../src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c#L1521) | Starts motion reference m on a character: sets its move per frame and the motions of its tracks |
 | `func_005539F0` | `game` 005539F0 | 290 | [not_sorted_yet_17.c](../../src/game/not_sorted_yet/not_sorted_yet_17.c) | Called by Shot\_Update. Calls Coll\_GetFloorHeight, create\_shot, construct\_actor\_surface\_tagged\_orange |
 | `Zone_StartReactionOnTouch` | `game` 00594320 | 294 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Its name says: Zone StartReactionOnTouch |
 | `func_005534E0` | `game` 005534E0 | 299 | [not_sorted_yet_12.c](../../src/game/not_sorted_yet/not_sorted_yet_12.c) | Called by Shot\_Update. Calls attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet, add\_rotated\_local\_velocity\_to\_pose\_work\_xyz, Coll\_GetFloorHeight |
 | `integrate_type7_local_displacement_apply_two_contact_queries_and_throttle_sound` | `game` 0055E580 | 309 | [not_sorted_yet_27.c](../../src/game/not_sorted_yet/not_sorted_yet_27.c) | Its name says: integrate type7 local displacement apply two contact queries and throttle sound |
 | `update_child_resource65_delay_follow_and_detach_work_candidate` | `game` 0054FBF0 | 312 | [eff_spawn_bone_follow65_f1.c](../../src/game/not_sorted_yet/eff_spawn_bone_follow65_f1.c) | Its name says: update child resource65 delay follow and detach work |
-| `query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candidate` | `game` 005AAE60 | 343 | [not_sorted_yet_13.c](../../src/game/not_sorted_yet/not_sorted_yet_13.c) | Its name says: query owner bound segment with actor region margin and scene effects |
 | `SoundSource_BoxContainsPoint` | `game` 00543F60 | 412 | [draft](../../src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c#L457) | Tells whether a point (10 units up) is inside a sound source's box (eight corners, tested face by face) |
 | `select_interaction_response_code_from_actor_policy_and_contact_candidate` | `game` 00575E40 | 475 | [not_sorted_yet_14.c](../../src/game/not_sorted_yet/not_sorted_yet_14.c) | Its name says: select interaction response code from actor policy and contact |
 | `Zone_StartInteractionForCharacter` | `game` 005947C0 | 574 | [draft](../../src/game/not_sorted_yet/place_actor_from_scene_record.c#L636) | Starts what a zone of a given kind asks of the character that steps into it: kinds 3 and 4 start a timed job; kinds 2, 13, 14, 26, 27, 31, 33 and 34 aim the character at the zone (some also set ... |
@@ -759,7 +754,7 @@ The small web browser that shows the lobby's pages.
 |---|---|---|---|---|
 | `Browser_ColorSlot` | `netwk` 005634A0 | 80 | [draft](../../src/online/lobby/web_pages/drawing/text_colours.c#L28) | The browser's text colour as a palette slot: finds the one already made for color (0 means 1) and flag, else makes one in a free slot (2 to 15); 1 if none is free |
 | `Page_DrawTextLine` | `netwk` 005743A0 | 108 | [draft](../../src/online/lobby/web_pages/drawing/one_line_of_text.c#L32) | Draws one line of text at (x, y) in half the brightness of the colour (0xAARRGGBB; the alpha is replaced), at the given size |
-| `upload_png_palette_with_clut_swizzle_and_binary_transparency` | `netwk` 005C5CE0 | 127 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Its name says: upload png palette with clut swizzle and binary transparency |
+| `upload_png_palette_with_clut_swizzle_and_binary_transparency` | `netwk` 005C5CE0 | 127 | [draft](../../src/online/lobby/web_pages/pictures/png_and_bmp.c#L563) | As upload\_bmp\_palette\_to\_clut, for the PNG being read: copies its palette into a free palette slot in video memory, each colour opaque unless the transparency chunk gives it an alpha other than 0xFF ... |
 | `MoveAndTransSet` | `netwk` 005631F0 | 128 | [draft](../../src/online/lobby/web_pages/drawing/queueing_the_passes.c#L38) | Each frame: sets the background colour (the page's own, or black while a dialog or fade has the screen) and queues the browser's draw layers in order: background, page objects, scroll bars and title, ... |
 | `load_png_texture` | `netwk` 005C5AD0 | 132 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Its name says: load png texture |
 | `Browser_WaitForPage` | `netwk` 00562340 | 142 | [draft](../../src/online/lobby/web_pages/browser_steps/waiting_for_the_page.c#L41) | One frame of waiting for the requested page: asks CheckHTMLSource what has arrived and acts on its answer |
@@ -806,7 +801,6 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_00820040` | `single` 00820040 | 2 | a new file | Nothing known yet |
-| `func_00821950` | `single` 00821950 | 111 | [draft](../../src/offline_mode/single.c#L1121) | Called by dispatch\_single\_gameplay\_message. Calls wrap\_and\_append\_single\_outgoing\_message |
 
 ## Libraries: disc check library
 

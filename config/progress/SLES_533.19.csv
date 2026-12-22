@@ -2774,7 +2774,7 @@ address,size,name,source
 0x6ac780,100,write_length10_yaw_forward_xz_leaving_y_unchanged_candidate,src/game/enemies/targeting/targeting.c
 0x6ac7f0,240,,
 0x6ac8e0,48,enqueue_work_pointer_with_tags2_7,src/game/enemies/targeting/targeting_2.c
-0x6ac910,128,,
+0x6ac910,120,draw_signed_byte_row_value_divide_clock,src/game/enemies/targeting/targeting_2.c
 0x6ac990,320,,
 0x6acad0,124,sample_factor_scaled_actor_timer_from_eight_value_row_candidate,src/game/enemies/targeting/targeting_3.c
 0x6acb50,100,Enemy_GetRandomLongWait,src/game/enemies/targeting/targeting.c

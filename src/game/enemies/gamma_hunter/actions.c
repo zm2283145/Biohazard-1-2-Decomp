@@ -40,6 +40,99 @@ void GammaHunter_CheckWaterEdge(Thing *t) {
 }
 #endif
 
+#ifdef VERSION_F1
+extern Vec3 D_006D6390;         /* the floor probe behind it */
+extern Vec3 D_006D63A0;         /* the floor probe in front */
+extern f32 kTinyX;
+
+/* Pitches the gamma hunter to the floor under it while it is hurt or down (actions 3 and 4) out of the water: the
+   floor height behind and in front gives the slope. Mode 0 sets the pitch at once; mode 1 turns it 200 a frame
+   towards the slope and mode 2 turns it 200 a frame back to level. Level when either probe misses the floor, or the
+   heights differ by under 10 or over 99 without a slope (kind 1) under it.
+   File 1 only. */
+void GammaHunter_AlignToFloor(Thing *t, s32 mode) {
+    u8 kindA;
+    u8 kindB;
+    Vec3 probeA;
+    Vec3 probeB;
+    Vec3 flat;
+    Vec3 offA = D_006D6390;
+    Vec3 offB = D_006D63A0;
+    s16 pitch;
+
+    if (t->inWater != 0 || (t->act[0] != 3 && t->act[0] != 4)) {
+        t->rot[0] = 0;
+        return;
+    }
+        flvecRotY(&offA.x, kTwoPi * (f32)(s32)(u16)t->rot[1] / 65536.0f);
+        func_003404F0(&probeA.x, &offA.x, t->pos);
+        probeA.y = Coll_GetFloorHeight(&probeA.x, &kindA, 0xFF);
+        flvecRotY(&offB.x, kTwoPi * (f32)(s32)(u16)t->rot[1] / 65536.0f);
+        func_003404F0(&probeB.x, &offB.x, t->pos);
+        probeB.y = Coll_GetFloorHeight(&probeB.x, &kindB, 0xFF);
+        if (kindA > 1 || kindB > 1) {
+            t->rot[0] = 0;
+            return;
+        }
+        {
+            f32 diff = flAbs(probeA.y - probeB.y);
+
+            if (kindA != 1 && kindB != 1 && (diff < 10.0f || !(diff <= 99.0f))) {
+                t->rot[0] = 0;
+                return;
+            }
+        }
+        flat.x = probeB.x;
+        flat.y = probeA.y;
+        flat.z = probeB.z;
+        {
+            f32 horiz = flvecCalcDistance(&probeA.x, &flat.x);
+            f32 hyp = flvecCalcDistance(&probeA.x, &probeB.x);
+            f32 angle;
+
+            if (hyp == 0.0f) {
+                hyp = kTinyX;
+            }
+            angle = flArcCos(horiz / hyp);
+            if (probeA.y <= probeB.y) {
+                pitch = -(s16)((s16)(0.5f + 65536.0f * angle / kTwoPi) & 0xFFFF);
+            } else {
+                pitch = (s16)((s16)(0.5f + 65536.0f * angle / kTwoPi) & 0xFFFF);
+            }
+            if ((s8)mode == 1) {
+                if (probeA.y < probeB.y) {
+                    t->rot[0] -= 200;
+                    if (t->rot[0] < pitch) {
+                        t->rot[0] = pitch;
+                    }
+                } else if (!(probeA.y <= probeB.y)) {
+                    t->rot[0] += 200;
+                    if (t->rot[0] > pitch) {
+                        t->rot[0] = pitch;
+                    }
+                } else {
+                    t->rot[0] = 0;
+                }
+            } else if ((s8)mode == 2) {
+                if (probeA.y < probeB.y) {
+                    t->rot[0] += 200;
+                    if (t->rot[0] > 0) {
+                        t->rot[0] = 0;
+                    }
+                } else if (!(probeA.y <= probeB.y)) {
+                    t->rot[0] -= 200;
+                    if (t->rot[0] < 0) {
+                        t->rot[0] = 0;
+                    }
+                } else {
+                    t->rot[0] = 0;
+                }
+            } else {
+                t->rot[0] = pitch;
+            }
+        }
+}
+#endif
 /* match: inline return keeps py/pz temporaries ordered identically to the retail register allocation.
    File 1 only. */
 static inline f32 Gamma_F32Val(f32 v) {

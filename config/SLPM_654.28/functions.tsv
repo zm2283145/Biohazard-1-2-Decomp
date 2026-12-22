@@ -717,7 +717,7 @@ game	0057DE60	149	GammaHunter_PlayMotion	C	55C520 578150 55C030
 game	0057E0C0	72	GammaHunter_RestartMotion	C	578150 55C4E0
 game	0057E1E0	126	GammaHunter_UpdateWaterFloor	C	5E5B40
 game	0057E3E0	224	select_actor_surface_variant_transition_from_target_geometry_candidate	left	57D650 549860
-game	0057E760	255	GammaHunter_AlignToFloor	left	5E5B40
+game	0057E760	255	GammaHunter_AlignToFloor	C	5E5B40
 game	0057EB60	123	GammaHunter_CheckWaterEdge	C	5E5B40 57D650
 game	0057ED50	48	GammaHunter_CheckSavedPose	C	
 game	0057EE10	7	GammaHunter_EnterStep8	C	
@@ -1217,7 +1217,7 @@ game	005A9D20	34	func_005A9D20	C	631CA0 606030
 game	005A9DB0	405	service_linked_contact_packets_dispatch	C	5A9890 5AA410 5AA9B0 5AAE60 5AB3C0 548FC0 64EF20
 game	005AA410	359	query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effects_candidate	C	5494C0 54D420 549EA0 5ACBE0
 game	005AA9B0	297	query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate	C	54AB30 54DB30 54D420 5ACBE0
-game	005AAE60	343	query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candidate	left	5494C0 54D420 549EA0 5ACBE0
+game	005AAE60	343	query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candidate	C	5494C0 54D420 549EA0 5ACBE0
 game	005AB3C0	286	query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate	left	5494C0 54D420 54B5C0 5ACBE0
 game	005AB840	59	transform_terminated_model_joint_collision_points_into_world_xyz_candidate	C	
 game	005AB930	62	transform_terminated_collision_points_by_actor_matrix50_candidate	C	
@@ -1963,7 +1963,7 @@ game	005EE3A0	27	Licker_RunHurtAction	C
 game	005EE410	33	Licker_Flinch	C	5F2810 55C030 5F05D0
 game	005EE4A0	32	Licker_RecoilStep	C	5F2810 55C030 5F05D0
 game	005EE520	33	Licker_RecoilFallStep	C	5F2810 55C030 5F06E0
-game	005EE5B0	191	Licker_KnockedOffSurfaceStep	left	5F2810 55C030 577E00 55C4E0 577F80 5F2750 5F06E0
+game	005EE5B0	191	Licker_KnockedOffSurfaceStep	C	5F2810 55C030 577E00 55C4E0 577F80 5F2750 5F06E0
 game	005EE8B0	101	Licker_FallFromSurfaceStep	C	5F2810 55C030 577F80 5F2750 55C4E0 5F06E0
 game	005EEA50	118	Licker_RecoilAndFall	C	5F2750 5F2810 55C4E0 577F80 5F06E0 55C030
 game	005EEC30	18	Licker_RunDownAction	C	
@@ -1998,7 +1998,7 @@ game	005F0EF0	110	Licker_ApplyMotionMovement	C
 game	005F10B0	80	Licker_BuildMatrixAndMove	C	
 game	005F11F0	234	probe_actor_61c3e0_forward_surface_transition_and_reposition_candidate	left	5494C0 5F10B0
 game	005F15A0	506	probe_actor_61c3e0_surface_basis_boundaries_and_three_segment_continuation_candidate	left	5F10B0 5494C0 6050D0 5F22D0 5F06E0 577E00 577D80
-game	005F1D90	176	steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate	left	5494C0 5F3570 6034E0
+game	005F1D90	176	Licker_SteerOffSurface	C	5494C0 5F3570 6034E0
 game	005F2050	157	Licker_ProbeSurfaces	C	5494C0
 game	005F22D0	67	Licker_SnapToSurface	C	5494C0
 game	005F23E0	153	Licker_PitchToSlope	C	5E5B40
@@ -2204,7 +2204,7 @@ game	00602F10	71	Enemy_GetAngleToPoint	C	603030
 game	00603030	25	write_length10_yaw_forward_xz_leaving_y_unchanged_candidate	C	
 game	006030A0	67	initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate	C	55B6D0
 game	006031B0	12	enqueue_work_pointer_with_tags2_7	C	5A9CC0
-game	006031E0	29	draw_signed_byte_row_value_divide_clock	left	
+game	006031E0	29	draw_signed_byte_row_value_divide_clock	C	
 game	00603260	77	sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate	left	
 game	006033A0	30	sample_factor_scaled_actor_timer_from_eight_value_row_candidate	C	
 game	00603420	24	Enemy_GetRandomLongWait	C	
@@ -12500,7 +12500,7 @@ single	008215A0	105	flush_and_reset_single_peer_accumulators	C	1B6980 1B2600 107
 single	00821750	3	func_00821750	C	
 single	00821760	89	emit_single_room_owner_deltas	C	107B50 820940
 single	008218D0	30	apply_single_received_owner_deltas	C	
-single	00821950	111	func_00821950	left	820940
+single	00821950	111	func_00821950	C	820940
 single	00821B10	69	func_00821B10	C	820940
 single	00821C30	20	func_00821C30	C	
 single	00821C80	29	func_00821C80	C	

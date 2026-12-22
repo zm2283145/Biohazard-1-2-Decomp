@@ -716,7 +716,7 @@ address,size,name,source
 0x5ae590,288,GammaHunter_RestartMotion,src/game/enemies/gamma_hunter/gamma_hunter_resume_and_turn.c
 0x5ae6b0,504,GammaHunter_UpdateWaterFloor,src/game/enemies/gamma_hunter/actions.c
 0x5ae8b0,896,,
-0x5aec30,1040,,
+0x5aec30,1036,GammaHunter_AlignToFloor,src/game/enemies/gamma_hunter/actions.c
 0x5af040,496,GammaHunter_CheckWaterEdge,src/game/enemies/gamma_hunter/actions.c
 0x5af230,192,GammaHunter_CheckSavedPose,src/game/enemies/common/saved_pose_checks.c
 0x5af2f0,28,GammaHunter_EnterStep8,src/game/enemies/common/saved_pose_checks.c
@@ -1215,7 +1215,7 @@ address,size,name,source
 0x5da6f0,1628,service_linked_contact_packets_dispatch,src/game/not_sorted_yet/not_sorted_yet_18.c
 0x5dad50,1436,query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effects_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x5db2f0,1188,query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate,src/game/not_sorted_yet/not_sorted_yet_13.c
-0x5db7a0,1376,,
+0x5db7a0,1372,query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x5dbd00,1152,,
 0x5dc180,236,transform_terminated_model_joint_collision_points_into_world_xyz_candidate,src/game/not_sorted_yet/not_sorted_yet_18.c
 0x5dc270,248,transform_terminated_collision_points_by_actor_matrix50_candidate,src/game/not_sorted_yet/not_sorted_yet_18.c
@@ -1957,7 +1957,7 @@ address,size,name,source
 0x61f8d0,132,Licker_Flinch,src/game/enemies/licker/licker_dispatch_and_idle_steps.c
 0x61f960,128,Licker_RecoilStep,src/game/enemies/licker/licker.c
 0x61f9e0,132,Licker_RecoilFallStep,src/game/enemies/licker/licker.c
-0x61fa70,784,,
+0x61fa70,784,Licker_KnockedOffSurfaceStep,src/game/enemies/licker/licker_steps_2.c
 0x61fd80,420,Licker_FallFromSurfaceStep,src/game/enemies/licker/licker_fall_from_surface.c
 0x61ff30,480,Licker_RecoilAndFall,src/game/enemies/licker/reactions.c
 0x620110,72,Licker_RunDownAction,src/game/enemies/licker/licker_dispatch_and_idle_steps.c
@@ -1992,7 +1992,7 @@ address,size,name,source
 0x6225d0,320,Licker_BuildMatrixAndMove,src/game/enemies/licker/licker_steps_2.c
 0x622710,944,,
 0x622ac0,2032,,
-0x6232b0,704,,
+0x6232b0,704,Licker_SteerOffSurface,src/game/enemies/licker/licker_goal_and_heading_f1.c
 0x623570,628,Licker_ProbeSurfaces,src/game/enemies/licker/probe_surfaces.c
 0x6237f0,268,Licker_SnapToSurface,src/game/enemies/licker/licker.c
 0x623900,624,Licker_PitchToSlope,src/game/enemies/licker/licker_choose_close_attack.c
@@ -2198,7 +2198,7 @@ address,size,name,source
 0x6345f0,100,write_length10_yaw_forward_xz_leaving_y_unchanged_candidate,src/game/enemies/targeting/targeting.c
 0x634660,268,initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate,src/game/enemies/targeting/targeting_3.c
 0x634770,48,enqueue_work_pointer_with_tags2_7,src/game/enemies/targeting/targeting_2.c
-0x6347a0,128,,
+0x6347a0,120,draw_signed_byte_row_value_divide_clock,src/game/enemies/targeting/targeting_2.c
 0x634820,320,,
 0x634960,124,sample_factor_scaled_actor_timer_from_eight_value_row_candidate,src/game/enemies/targeting/targeting_3.c
 0x6349e0,100,Enemy_GetRandomLongWait,src/game/enemies/targeting/targeting.c

@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,426 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,424 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -60,7 +60,6 @@ One folder or file per enemy, and what they share.
 |---|---|---|---|---|
 | `f2_func_00687AD0` | `game` 00687AD0 | 16 | [zombie_state.c](../../src/game/enemies/zombie/zombie_state.c) | Called by Zombie\_ChaseSetOff, Zombie\_ChaseLoop, Zombie\_PauseTick. Calls Zombie\_CanAttackTarget, Zombie\_ChooseActionByTargetHeight |
 | `Enemy45_IsStrongerHit` | `game` 005E9A70 | 19 | [draft](../../src/game/enemies/zombie/zombie_f2.c#L801) | Whether it is in action 3, step 0, after a hit of any kind but 0 (byte 0x140) |
-| `draw_signed_byte_row_value_divide_clock` | `game` 006112B0 | 29 | [draft](../../src/game/enemies/targeting/targeting_2.c#L41) | One of the eight waits in row of D\_006F7700 at random, in game frames (at least 1) |
 | `Thing_IsInView` | `game` 00613CF0 | 34 | [the other game's C](../../src/game/enemies/targeting/targeting.c#L178) | Whether the point to is inside t's view, range wide (0x10000: all round) |
 | `Enemy_FadeAwareness` | `game` 00613B60 | 35 | [draft](../../src/game/enemies/targeting/targeting_f2.c#L215) | Lowers how well t knows a player, NPC or enemy, by a step that shrinks as kind's divisor grows; it goes back to 0 when it leaves 0 to 0x1FFF. |
 | `Zombie_SetMotion` | `game` 00686C00 | 37 | [the other game's C](../../src/game/enemies/zombie/zombie_state.c#L546) | Starts a motion without blending into it |
@@ -195,7 +194,7 @@ One folder or file per enemy, and what they share.
 | `func_005B8C80` | `game` 005B8C80 | 189 | [perch_and_landing.c](../../src/game/enemies/crow/perch_and_landing.c) | Calls Crow\_SetMotion, activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate |
 | `func_005EB2D0` | `game` 005EB2D0 | 189 | [alpha_hunter_steps_f2.c](../../src/game/enemies/alpha_hunter/alpha_hunter_steps_f2.c) | Calls AlphaHunter\_ChangeMotionF2, tick\_actor\_animation\_tracks\_candidate, Coll\_GetFloorHeight |
 | `func_005F1A50` | `game` 005F1A50 | 191 | [alpha_hunter_steps_f2.c](../../src/game/enemies/alpha_hunter/alpha_hunter_steps_f2.c) | Called by AlphaHunter\_KnockedDownF2, AlphaHunter\_LieDownPosture1F2, func\_005EC680. Calls Char\_FindFloor |
-| `Licker_KnockedOffSurfaceStep` | `game` 005FAD30 | 191 | [licker_start_and_recoil_f2.c](../../src/game/enemies/licker/licker_start_and_recoil_f2.c) | Its name says: Licker KnockedOffSurfaceStep |
+| `Licker_KnockedOffSurfaceStep` | `game` 005FAD30 | 191 | [licker_start_and_recoil_f2.c](../../src/game/enemies/licker/licker_start_and_recoil_f2.c) | As in the other game: Action 3, step 3 |
 | `func_00583150` | `game` 00583150 | 193 | [actions.c](../../src/game/enemies/gamma_hunter/actions.c) | Called by GammaHunter\_ChooseAction. Calls GammaHunter\_StartAction, test\_actor\_and\_related\_flag176\_bit\_zero\_candidate, Coll\_IsBlockedOnGrid0 |
 | `func_0067C850` | `game` 0067C850 | 195 | [zombie_13_f2.c](../../src/game/enemies/zombie/zombie_13_f2.c) | Calls Zombie\_SetMotionBlend, tick\_actor\_animation\_tracks\_candidate, Enemy\_EnterState |
 | `func_006A9040` | `game` 006A9040 | 195 | [giant_bee_f2.c](../../src/game/enemies/giant_bee/giant_bee_f2.c) | Calls GiantBee\_PlayMotion, activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate |
@@ -232,7 +231,7 @@ One folder or file per enemy, and what they share.
 | `func_005EFDC0` | `game` 005EFDC0 | 249 | [alpha_hunter_steps_f2.c](../../src/game/enemies/alpha_hunter/alpha_hunter_steps_f2.c) | Called by func\_005EA0E0. Calls Enemy\_FindAttacker, clear\_class\_zero\_actor\_d2c\_word\_candidate, Enemy\_ApplyHitDamage |
 | `func_0066A8D0` | `game` 0066A8D0 | 251 | [g_mutant.c](../../src/game/enemies/g_mutant/g_mutant.c) | Called by func\_00666FE0. Calls Enemy\_FindAttacker, return\_cached\_target\_bearing\_relative\_to\_source\_yaw\_minus4000\_candidate, return\_geometric\_target\_bearing\_relative |
 | `func_00698940` | `game` 00698940 | 258 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Enemy\_FindFirstPlayerInPlay, Caterpillar\_SetMotion |
-| `GammaHunter_AlignToFloor` | `game` 00583460 | 261 | [actions.c](../../src/game/enemies/gamma_hunter/actions.c) | Its name says: GammaHunter AlignToFloor |
+| `GammaHunter_AlignToFloor` | `game` 00583460 | 261 | [actions.c](../../src/game/enemies/gamma_hunter/actions.c) | As in the other game: Pitches the gamma hunter to the floor under it while it is hurt or down (actions 3 and 4) out of the water: the floor height behind and in front gives the slope |
 | `Zombie_SetMotionBlend` | `game` 00686670 | 264 | [the other game's C](../../src/game/enemies/zombie/zombie_state.c#L178) | Starts a motion, blending into it by the mode chosen; the same motion just runs on |
 | `func_0069D0D0` | `game` 0069D0D0 | 265 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Caterpillar\_SetMotion, tick\_actor\_animation\_tracks\_candidate, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks |
 | `Zombie_SetWait` | `game` 00685AF0 | 280 | [zombie_steps.c](../../src/game/enemies/zombie/zombie_steps.c) | Its name says: Zombie SetWait |
@@ -1666,7 +1665,6 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_007D2040` | `single` 007D2040 | 2 | a new file | Nothing known yet |
-| `func_00821950` | `single` 007D3980 | 109 | [draft](../../src/offline_mode/single.c#L1121) | Called by dispatch\_single\_gameplay\_message. Calls wrap\_and\_append\_single\_outgoing\_message |
 
 ## Libraries: disc check installer
 

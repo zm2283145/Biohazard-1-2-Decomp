@@ -6439,7 +6439,7 @@ game,GammaHunter_PlayMotion,0x57de60,596,shared,src/game/enemies/gamma_hunter/ga
 game,GammaHunter_RestartMotion,0x57e0c0,288,shared,src/game/enemies/gamma_hunter/gamma_hunter_resume_and_turn.c,False,False,True
 game,GammaHunter_UpdateWaterFloor,0x57e1e0,504,shared,src/game/enemies/gamma_hunter/actions.c,False,False,True
 game,select_actor_surface_variant_transition_from_target_geometry_candidate,0x57e3e0,896,original,,False,False,True
-game,GammaHunter_AlignToFloor,0x57e760,1020,original,,False,False,True
+game,GammaHunter_AlignToFloor,0x57e760,1020,shared,src/game/enemies/gamma_hunter/actions.c,False,False,True
 game,GammaHunter_CheckWaterEdge,0x57eb60,492,shared,src/game/enemies/gamma_hunter/actions.c,False,False,True
 game,GammaHunter_CheckSavedPose,0x57ed50,192,shared,src/game/enemies/common/saved_pose_checks.c,False,False,True
 game,GammaHunter_EnterStep8,0x57ee10,28,shared,src/game/enemies/common/saved_pose_checks.c,False,False,True
@@ -6939,7 +6939,7 @@ game,func_005A9D20,0x5a9d20,136,shared,src/game/not_sorted_yet/not_sorted_yet_2.
 game,service_linked_contact_packets_dispatch,0x5a9db0,1620,shared,src/game/not_sorted_yet/not_sorted_yet_18.c,False,False,True
 game,query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effects_candidate,0x5aa410,1436,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate,0x5aa9b0,1188,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
-game,query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candidate,0x5aae60,1372,original,,False,False,True
+game,query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candidate,0x5aae60,1372,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate,0x5ab3c0,1144,original,,False,False,True
 game,transform_terminated_model_joint_collision_points_into_world_xyz_candidate,0x5ab840,236,shared,src/game/not_sorted_yet/not_sorted_yet_18.c,False,False,True
 game,transform_terminated_collision_points_by_actor_matrix50_candidate,0x5ab930,248,shared,src/game/not_sorted_yet/not_sorted_yet_18.c,False,False,True
@@ -7685,7 +7685,7 @@ game,Licker_RunHurtAction,0x5ee3a0,108,shared,src/game/enemies/licker/licker_dis
 game,Licker_Flinch,0x5ee410,132,shared,src/game/enemies/licker/licker_dispatch_and_idle_steps.c,False,False,True
 game,Licker_RecoilStep,0x5ee4a0,128,shared,src/game/enemies/licker/licker.c,False,False,True
 game,Licker_RecoilFallStep,0x5ee520,132,shared,src/game/enemies/licker/licker.c,False,False,True
-game,Licker_KnockedOffSurfaceStep,0x5ee5b0,764,draft,src/game/enemies/licker/licker_steps_2.c,False,True,True
+game,Licker_KnockedOffSurfaceStep,0x5ee5b0,764,shared,src/game/enemies/licker/licker_steps_2.c,False,False,True
 game,Licker_FallFromSurfaceStep,0x5ee8b0,404,shared,src/game/enemies/licker/licker_fall_from_surface.c,False,False,True
 game,Licker_RecoilAndFall,0x5eea50,472,shared,src/game/enemies/licker/reactions.c,False,False,True
 game,Licker_RunDownAction,0x5eec30,72,shared,src/game/enemies/licker/licker_dispatch_and_idle_steps.c,False,False,True
@@ -7720,7 +7720,7 @@ game,Licker_ApplyMotionMovement,0x5f0ef0,440,version,src/game/enemies/licker/lic
 game,Licker_BuildMatrixAndMove,0x5f10b0,320,shared,src/game/enemies/licker/licker_steps_2.c,False,False,True
 game,probe_actor_61c3e0_forward_surface_transition_and_reposition_candidate,0x5f11f0,936,original,,False,False,True
 game,probe_actor_61c3e0_surface_basis_boundaries_and_three_segment_continuation_candidate,0x5f15a0,2024,original,,False,False,True
-game,steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate,0x5f1d90,704,original,,False,False,True
+game,Licker_SteerOffSurface,0x5f1d90,704,version,src/game/enemies/licker/licker_goal_and_heading_f1.c,False,False,True
 game,Licker_ProbeSurfaces,0x5f2050,628,shared,src/game/enemies/licker/probe_surfaces.c,False,False,True
 game,Licker_SnapToSurface,0x5f22d0,268,shared,src/game/enemies/licker/licker.c,False,False,True
 game,Licker_PitchToSlope,0x5f23e0,612,shared,src/game/enemies/licker/licker_choose_close_attack.c,False,False,True
@@ -7926,7 +7926,7 @@ game,Enemy_GetAngleToPoint,0x602f10,284,version,src/game/enemies/targeting/targe
 game,write_length10_yaw_forward_xz_leaving_y_unchanged_candidate,0x603030,100,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate,0x6030a0,268,shared,src/game/enemies/targeting/targeting_3.c,False,False,True
 game,enqueue_work_pointer_with_tags2_7,0x6031b0,48,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
-game,draw_signed_byte_row_value_divide_clock,0x6031e0,116,draft,src/game/enemies/targeting/targeting_2.c,False,True,True
+game,draw_signed_byte_row_value_divide_clock,0x6031e0,116,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate,0x603260,308,draft,src/game/enemies/targeting/targeting_3.c,False,True,True
 game,sample_factor_scaled_actor_timer_from_eight_value_row_candidate,0x6033a0,120,shared,src/game/enemies/targeting/targeting_3.c,False,False,True
 game,Enemy_GetRandomLongWait,0x603420,96,shared,src/game/enemies/targeting/targeting.c,False,False,True
@@ -12407,7 +12407,7 @@ netwk,Img_TexSize,0x5c50d0,164,shared,src/online/lobby/web_pages/pictures/png_an
 netwk,parse_png_chunks_and_construct_padded_image_descriptor,0x5c5180,1676,original,,False,False,True
 netwk,decode_png_rows_to_padded_rgb_alpha_or_eight_bit_indices,0x5c5810,700,original,,False,False,True
 netwk,load_png_texture,0x5c5ad0,528,original,,False,False,True
-netwk,upload_png_palette_with_clut_swizzle_and_binary_transparency,0x5c5ce0,508,original,,False,False,True
+netwk,upload_png_palette_with_clut_swizzle_and_binary_transparency,0x5c5ce0,508,draft,src/online/lobby/web_pages/pictures/png_and_bmp.c,False,True,True
 netwk,plBMPSetContextFromImage,0x5c5ee0,332,shared,src/online/lobby/web_pages/pictures/png_and_bmp.c,False,False,True
 netwk,copy_bmp_rows_bottom_up,0x5c6030,512,shared,src/online/lobby/web_pages/pictures/png_and_bmp.c,False,False,True
 netwk,upload_bmp_palette_to_clut,0x5c6230,420,shared,src/online/lobby/web_pages/pictures/png_and_bmp.c,False,False,True
@@ -15950,7 +15950,7 @@ single,flush_and_reset_single_peer_accumulators,0x8215a0,420,shared,src/offline_
 single,func_00821750,0x821750,12,shared,src/offline_mode/single.c,False,False,True
 single,emit_single_room_owner_deltas,0x821760,356,shared,src/offline_mode/single.c,False,False,True
 single,apply_single_received_owner_deltas,0x8218d0,120,shared,src/offline_mode/single.c,False,False,True
-single,func_00821950,0x821950,444,draft,src/offline_mode/single.c,False,True,True
+single,func_00821950,0x821950,444,shared,src/offline_mode/single.c,False,False,True
 single,func_00821B10,0x821b10,276,shared,src/offline_mode/single.c,False,False,True
 single,func_00821C30,0x821c30,80,shared,src/offline_mode/single.c,False,False,True
 single,func_00821C80,0x821c80,116,shared,src/offline_mode/single.c,False,False,True
