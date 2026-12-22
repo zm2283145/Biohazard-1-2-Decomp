@@ -276,8 +276,9 @@ Drafts that do not match the game yet: `Enemy_RunKnockbacks`.
 | `Effect_SpawnWithCounter` | Makes effect number id on a matrix at an offset (or at its middle) and sets its counter |
 | `test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate` | Tells whether a character is too busy to use an item: not in action 1, or in one of ten steps; a partner in an offline game is free in steps 0 to 11 |
 | `Actor_PlaceFromRoomData` | When the room matches, places the actor from the room data of the given kind, then stores the room id and refreshes the actor's room |
+| `CodeInput_EditDigits` | Lets the player edit a four-digit code: up and down change the digit under the cursor (wrapping at max), left and right move the cursor, confirm moves on and cancel goes back; then draws the code under a message |
 
-Drafts that do not match the game yet: `Map_AddTileSprite`, `CodeInput_EditDigits`.
+Drafts that do not match the game yet: `Map_AddTileSprite`.
 
 ### [job_step_pair_vertical_curve.c](job_step_pair_vertical_curve.c)
 

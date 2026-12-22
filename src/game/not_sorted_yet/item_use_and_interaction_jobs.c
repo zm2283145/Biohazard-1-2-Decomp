@@ -287,6 +287,9 @@ extern u8 *D_0070E2A4[];        /* the line showing the code */
 
 void play_bank_sound_default(s32 id, s32 bank);
 void CodeEntry_WriteCellsWithLetters(CodeInput *e);
+#ifdef VERSION_F2
+void func_006DFF00(CodeInput *e); /* File 2's copy of CodeEntry_WriteCellsWithLetters */
+#endif
 void display_indexed_task_message_without_extra_parameter_candidate(s32 msg, u16 color);
 void display_at_most_two_resource_pointer_lines_at_coordinates_candidate(u8 **lines, u16 color, u8 n, s32 x, s32 y);
 s32 Grid_ShortenSegment(const f32 *from,
@@ -1468,24 +1471,24 @@ void Enemy_AlignToFloorByType(Thing *t) {
         break;
     }
 }
-#ifdef NON_MATCHING   /* 73 words: the four clamps branch the other way round (beqz/blez here, bnez on slt in the original) */
-
-/* Lets the player edit a four-digit code: up and down change the digit under the cursor (0 up to a limit,
-   wrapping), left and right move the cursor, confirm moves on and cancel goes back to a step; then draws the code
-   under a message.
+/* Lets the player edit a four-digit code: up and down change the digit under the cursor (0 up to max, wrapping),
+   left and right move the cursor, confirm moves on and cancel goes back to step back; then draws the code under
+   message msg.
+   match: each clamp is written with the original's test (limit <= digit, 0 >= digit), and max is passed as an s32
+   and cut to s16 where it is compared.
    Both games. */
-void CodeInput_EditDigits(CodeInput *e, s16 max, s8 back, s32 msg) {
+void CodeInput_EditDigits(CodeInput *e, s32 max, s32 back, s32 msg) {
     if ((D_003063F8[0] & 3) || (gMenuPad[0] & 0xC)) {
         play_bank_sound_default(0xB, 0);
     }
     if (D_003063F8[0] & 1) {
-        e->digit[e->cursor] = e->digit[e->cursor] < max ? e->digit[e->cursor] + 1 : 0;
+        e->digit[e->cursor] = ((s16)max <= e->digit[e->cursor]) ? 0 : e->digit[e->cursor] + 1;
     } else if (D_003063F8[0] & 2) {
-        e->digit[e->cursor] = e->digit[e->cursor] > 0 ? e->digit[e->cursor] - 1 : max;
+        e->digit[e->cursor] = (0 >= e->digit[e->cursor]) ? (s16)max : e->digit[e->cursor] - 1;
     } else if (gMenuPad[0] & 4) {
-        e->cursor = e->cursor > 0 ? e->cursor - 1 : 0;
+        e->cursor = (0 >= e->cursor) ? 0 : e->cursor - 1;
     } else if (gMenuPad[0] & 8) {
-        e->cursor = e->cursor < 3 ? e->cursor + 1 : 3;
+        e->cursor = (e->cursor >= 3) ? 3 : e->cursor + 1;
     } else if (D_0048C020[0] & 0x20) {
         e->step++;
         play_bank_sound_default(0xC, 0);
@@ -1493,11 +1496,14 @@ void CodeInput_EditDigits(CodeInput *e, s16 max, s8 back, s32 msg) {
     } else if (D_0048C020[0] & 0x10) {
         e->step = back;
     }
+#ifdef VERSION_F2
+    func_006DFF00(e);
+#else
     CodeEntry_WriteCellsWithLetters(e);
+#endif
     display_indexed_task_message_without_extra_parameter_candidate(msg, 1);
     display_at_most_two_resource_pointer_lines_at_coordinates_candidate(D_0070E2A4, 1, 1, 0x50, 0x198);
 }
-#endif
 
 /* Spawns a group of contact effects at a fixed place on the selected player's character and ends the job.
    File 1 only. */
