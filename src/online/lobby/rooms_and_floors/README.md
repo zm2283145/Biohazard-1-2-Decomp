@@ -418,6 +418,7 @@ Drafts that do not match the game yet: `Room_AddJoiner` (1 word long).
 | `func_005AB530` | Goes to the front end's second screen and clears its steps, the chosen floor and the lobby selection |
 | `func_005AB5C0` | Goes to the front end's second screen (File 1 uses another screen when a flag is clear) and clears its steps |
 | `func_005AB620` | Runs the screen the front end's second byte names: 0 the plaza menu, 1 the member page, 2 the user search and 3 the mailbox; File 2 adds the friend page (9) ... |
+| `PlazaMenu_Run` | File 1's plaza menu: fades in and shows its three entries; the first asks for the lobby list and goes on to pick a lobby and enter it, the second opens the member search and the third the mail; back from the lobby list asks for the plazas again |
 | `select_room_status_route` | Lets the player pick a plaza from the list: confirm opens it by its state (state 3 goes to the joining steps, state 1 to the other list, any other shows a ... |
 | `func_005ACA70` | The room entry screen, used to search for a room or make one: first fills the room name in from the plaza's when none is typed; then moves the cursor over its ... |
 | `func_005ACCE0` | Opens the soft keyboard on the room name or the password, whichever the cursor is on, runs it and goes back to the search screen when it closes; the search ... |

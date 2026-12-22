@@ -1,5 +1,5 @@
 {
-  "inputs": "ce71217c67ff17c470d110817f466fa7420ce708ea748c61fbf6a54a2350d849",
+  "inputs": "7c23ff9e856fe01e107c68765f63f702395e3a5b9af34d40714dccdc721f99a9",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "ee9f11aaf2a4fa477f25fee03978edf1e50a177296b994e7ab15c593a9b1ae76",
-    "audit": "dd34531c312d60ade674a7b816473d2fa8f75afd04dcb1dba2865198ad15814e",
+    "report": "bb9695a097cbf36e7f8b20b9aef22beab11200b6da97f212f5e227b2e1976c14",
+    "audit": "dc5ddf151c1b23c27d46a1711c175ab9752b1580f455176cd695822efa242382",
     "tables": {
       "main": [
         {
@@ -69904,10 +69904,9 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "PlazaMenu_Run",
           "address": 6267728,
-          "size": 48
+          "size": 44
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f1.c",
@@ -72807,8 +72806,7 @@
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "NetBoot_AnimatePictures",
           "address": 6286304,
           "size": 24
         }

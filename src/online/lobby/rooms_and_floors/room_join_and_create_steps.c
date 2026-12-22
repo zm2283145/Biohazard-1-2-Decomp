@@ -73,7 +73,7 @@ void func_005AB5C0(void) {
 }
 #endif
 
-void func_005AB6A0();
+void PlazaMenu_Run();
 
 #ifdef VERSION_F2
 /* File 2's room screens use its own steps. */
@@ -130,7 +130,7 @@ void func_005AB620(u8 *o) {
 void func_005AB620(u8 *o) {
     switch (*(s8 *)(o + 0x1)) {
     case 0:
-        func_005AB6A0(o);
+        PlazaMenu_Run(o);
         break;
     case 2:
         service_member_lookup_modal(o);
@@ -140,6 +140,135 @@ void func_005AB620(u8 *o) {
         break;
     case 1:
         run_member_page(o);
+        break;
+    }
+}
+
+s32 run_chat_line(void);
+s32 open_chat_line_on_key(void);
+void screen_obj_init_kind7(NetFrontWork *w);
+void func_005C10D0(NetFrontWork *w);
+void func_00559DC0(s32 a, s32 b, void (*cb)());
+void handle_lobby_list_answer();
+void func_005ABC10(NetFrontWork *w);
+void handle_lobby_enter_answer();
+void func_005596D0(s32 a, s32 b, void (*cb)());
+void handle_plaza_list_answer();
+void func_005AB9D0(NetFrontWork *w);
+extern u8 D_0062DCBE[];             /* the lobbies listed */
+
+/* The plaza menu (step): fades in and shows its three entries; the first asks for the lobby list and goes on to pick a
+   lobby (5) and enter it, the second opens the member search and the third the mail; back from the lobby list asks
+   for the plazas again (9).
+   File 1 only. */
+void PlazaMenu_Run(NetFrontWork *w) {
+    w->unk456 = 1;
+    switch (w->step) {
+    case 0:
+        w->unk456 = 0;
+        switch (w->step2) {
+        case 0:
+            fade_screen_in(0, 0xA);
+            w->step2++;
+            w->countdown = 0xA;
+            clear_overlay_callback_pool();
+            func_005AB9D0(w);
+            w->unk8D0[6] = 0;
+            w->unk456 = 0;
+            w->unk450 = 1;
+            w->unkF26[0x80] = 0;
+            break;
+        case 1:
+            if (--w->countdown < 0) {
+                w->step++;
+                w->step2 = 0;
+            }
+            break;
+        }
+        break;
+    case 1:
+        if (run_chat_line() != 0) {
+            break;
+        }
+        w->unk962 = 1;
+        if (open_chat_line_on_key() != 0) {
+            break;
+        }
+        if (cursor_nav_byte((s8 *)&w->unk8D0[6], 2, 3) != 0) {
+            break;
+        }
+        if (input_pressed(PAD_OK) != 0) {
+            w->step = 2;
+            w->step2 = 0;
+            w->unk962 = 0;
+            request_bank12_sound_by_event(1);
+        }
+        break;
+    case 2:
+        switch ((s8)w->unk8D0[6]) {
+        case 0:
+            w->step++;
+            start_request_timeout();
+            w->awaitedRequest = 7;
+            func_00559DC0(0, 0xB, handle_lobby_list_answer);
+            break;
+        case 1:
+            screen_obj_init_kind7(w);
+            break;
+        case 2:
+            func_005C10D0(w);
+            break;
+        }
+        break;
+    case 3:
+    case 6:
+        wait_request_or_leave();
+        break;
+    case 4:
+        w->step++;
+        clear_overlay_callback_pool();
+        func_005ABC10(w);
+        w->unkF26[0x80] = 1;
+        /* fallthrough */
+    case 5:
+        w->unk962 = 1;
+        if (Menu_MoveListCursor(&w->unk446[0], &w->unk446[1], D_0062DCBE[0], 7, 0) != 0) {
+            break;
+        }
+        if (input_pressed(PAD_OK) != 0) {
+            w->unk962 = 0;
+            w->step++;
+            w->step2 = 0;
+            gLobbyArea[0] = (s8)w->unk446[0] + (s8)w->unk446[1] + 1;
+            start_request_timeout();
+            w->awaitedRequest = 5;
+            cnLBS_LobbyEntry((u16)cnLbc_CheckInFloorOrder(1), handle_lobby_enter_answer);
+            request_bank12_sound_by_event(1);
+            w->unkF26[0x80] = 0;
+        } else if (input_pressed(PAD_BACK) != 0) {
+            w->step = 9;
+            w->step2 = 0;
+            w->unk962 = 0;
+            request_bank12_sound_by_event(2);
+            w->unkF26[0x80] = 0;
+        }
+        break;
+    case 7:
+        w->step++;
+        start_request_timeout();
+        w->awaitedRequest = 7;
+        func_00559DC0(0, 0xB, handle_lobby_list_answer);
+        break;
+    case 8:
+        wait_request_or_leave();
+        break;
+    case 9:
+        start_request_timeout();
+        w->awaitedRequest = 3;
+        func_005596D0(0, 3, handle_plaza_list_answer);
+        break;
+    case 10:
+        wait_request_or_leave();
         break;
     }
 }
