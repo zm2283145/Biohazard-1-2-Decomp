@@ -8,6 +8,7 @@
    full-screen fades. The names and order follow Monster Hunter's net/netwk04.c to netwk06.c and net/ncmreq01.c,
    whose code is the same; Outbreak has one more screen part, so its part bits are one higher. */
 #include "common.h"
+#include "capcom/net_save.h"
 #include "netwk_ver.h"
 #include "capcom/types_4.h"
 #include "task.h"
@@ -2495,7 +2496,7 @@ void func_0058E200(s32 x, s32 y, char *text, s32 len, s32 kind) {
 /* Clears the load buffer's copy of the saved network settings, 7148 bytes.
    File 1 only. */
 void clear_settings_load_buffer(void) {
-    memset((void *)(gOptionsWorkMemory[0] + 0x40000), 0, 0x1BEC);
+    memset((void *)(gOptionsWorkMemory[0] + 0x40000), 0, NET_SAVE_SIZE);
 }
 
 /* Ends the screens' fade at once: the test it asks, is_fade_step_done, always says the fade is done.

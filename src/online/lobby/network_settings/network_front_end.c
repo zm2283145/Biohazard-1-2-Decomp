@@ -3,6 +3,7 @@
    network, the portal page, going on to the lobby, saving the settings to the memory card, loading the screens'
    pictures, and the small movie that plays behind the menus. */
 #include "common.h"
+#include "capcom/net_save.h"
 #include "capcom/types_4.h"
 #include "netwk_ver.h"
 #include "task.h"
@@ -364,7 +365,7 @@ void start_card_load(s32 data) {
 /* Copies the network settings to dst, puts their flags right and starts saving them.
    Both games. */
 void save_net_settings(void *dst) {
-    memcpy(dst, CNFile, 0x1BEC);
+    memcpy(dst, CNFile, NET_SAVE_SIZE);
     check_sum_set_cn_file(dst);
     McActSaveSet(0, dst);
 }
@@ -432,7 +433,7 @@ void init_front_end_task(Task *t) {
     func_00540080();
     load_lobby_dictionary_into_workspace();
     memset(D_0068BA70, 0, 0xA28);
-    memset(CNFile, 0, US_F1(0x1D7C, 0x1BEC));
+    memset(CNFile, 0, NET_SAVE_SIZE);
     Browser_SetWorkArea(gOptionsWorkMemory[0] + 0x2FF000);
     D_00306659[0] = 1;
 }

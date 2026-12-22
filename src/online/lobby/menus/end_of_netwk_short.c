@@ -1687,7 +1687,7 @@ void *strncpy(void *dst, const void *src, u32 n);
 s32 collect_contact_identities(void *front, NetFriendStep *s) {
     s8 a;
     s8 b;
-    char name[0x1E];
+    char name[US_F1(0x20, 0x1E)];
     char comment[0x20];
     s32 i;
     s32 n;

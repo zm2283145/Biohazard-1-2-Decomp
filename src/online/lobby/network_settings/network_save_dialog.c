@@ -2,6 +2,7 @@
 /* NETWK.BIN: the dialog that saves the network settings to the memory card (the same code as Monster Hunter's
    network save dialog): opening and closing the dialog, and the step that runs the memory card screen. */
 #include "common.h"
+#include "capcom/net_save.h"
 #include "task.h"
 
 int McActResult();
@@ -138,7 +139,7 @@ s32 save_and_check_net_settings_card(void) {
                 e = -0x100;
                 goto fail;
             }
-            memcpy(CNFile, (void *)(gOptionsWorkMemory[0] + 0x31F000), 0x1BEC);
+            memcpy(CNFile, (void *)(gOptionsWorkMemory[0] + 0x31F000), NET_SAVE_SIZE);
             break;
         case -0xFF:
         case -0x100:
@@ -1451,8 +1452,8 @@ s32 save_net_settings_lobby_screen(void) {
         net_common_w.unk7C++;
         Net_McWorkInit();
         net_common_w.unk79 = net_common_w.unkD;
-        memset((void *)(D_00306608[0] + 0x20000), 0, 0x1BEC);
-        memcpy((void *)(D_00306608[0] + 0x20000), CNFile, 0x1BEC);
+        memset((void *)(D_00306608[0] + 0x20000), 0, NET_SAVE_SIZE);
+        memcpy((void *)(D_00306608[0] + 0x20000), CNFile, NET_SAVE_SIZE);
         dialog_open_set(1, 0x1D);
         break;
     case 1:

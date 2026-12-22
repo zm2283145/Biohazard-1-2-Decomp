@@ -36,14 +36,21 @@ typedef struct YnProxy {
 
 /*
  * The online data kept in the NET file on the memory card: sub_main's
- * gNetSaveData (0x1BEC bytes). The online set-up reads it from the card
+ * gNetSaveData (0x1BEC bytes; 0x1D7C in US File 1, whose friend rows are
+ * 0x38 bytes). The online set-up reads it from the card
  * and writes it back whole; the lobby keeps working copies of the friend
  * and blocked lists (Lobby_BackupWork, Lobby_RestoreWork), the web
  * browser the MMBB login, and the yn overlay the connection settings
  * and proxies.
  */
+#ifdef VERSION_F1_US
+#define NET_SAVE_FRIENDS 0xAF0
+#else
+#define NET_SAVE_FRIENDS 0x960
+#endif
+#define NET_SAVE_SIZE (0x1BEC + NET_SAVE_FRIENDS - 0x960)
 typedef struct NetSaveData {
-    u8 friends[0x960];          /* 0x0000: the friend list, 50 records of 0x30 bytes (gFriendList's saved copy) */
+    u8 friends[NET_SAVE_FRIENDS]; /* 0x0000: the friend list, 50 records of 0x30 bytes (gFriendList's saved copy) */
     char mmbbLoginId[0xB];      /* 0x0960: the MMBB login id the browser fills in */
     char mmbbPassword[9];       /* 0x096B: its password */
     YnProxy proxy;              /* 0x0974: the proxy settings (Yn_LoadProxy, Yn_StoreProxy) */
@@ -55,7 +62,7 @@ typedef struct NetSaveData {
     u8 blocked[0xC0];           /* 0x18B8: the blocked ids, 8 records of 0x18 bytes (gMailBlockList's saved copy) */
     u8 unk1978[0x1BEC - 0x1978];
 } NetSaveData;
-typedef char NetSaveData_size_check[(sizeof(NetSaveData) == 0x1BEC) ? 1 : -1];
+typedef char NetSaveData_size_check[(sizeof(NetSaveData) == NET_SAVE_SIZE) ? 1 : -1];
 
 extern NetSaveData gNetSaveData;
 
