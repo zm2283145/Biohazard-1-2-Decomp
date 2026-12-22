@@ -325,7 +325,7 @@ ZombieStep jtbl_006E4C60[5] = {
 ZombieStep jtbl_006E5690[10] = {
     Zombie_GoThroughDoorStart,
     Zombie_WalkToDoorSpot,
-    func_00673DB0,
+    Zombie_ChooseDoorStep,
     Zombie_LeaveByDoor,
     Zombie_WaitAtDoor,
     Zombie_OpenDoorAfterWait,

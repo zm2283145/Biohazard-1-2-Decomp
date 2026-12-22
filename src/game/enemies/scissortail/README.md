@@ -84,6 +84,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `probe_sideways_and_turn` | Looks for a wall a quarter turn to one side of yaw |
 | `enter_probe_state_by_distance` | When it has reached a probe point, starts action 1 at step 0x12 (within 100 of the point) or 0x11 and returns 1 |
 | `apply_item_use_result` | Character o uses an item |
+| `Scissortail_TakeHit` | Answers a hit: notes the attacker, plays the hit effect and sound and applies the damage, then starts a hurt or a knockback by its action; returns 0, 1 or 2 (nothing, new action, knockback) |
+| `Scissortail_TurnFromWallAhead` | Probes a segment ahead along its velocity (and one beside it); on a wall contact, or a drop while on a wall, turns it toward a point pushed off the wall, by its turning speed |
 
 ### [scissortail_2.c](scissortail_2.c)
 

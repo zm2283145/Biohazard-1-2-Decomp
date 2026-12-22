@@ -507,7 +507,7 @@ s32 script_op_actor_control_adapter_6671d0();
 s32 script_op_add_counter_four();
 s32 script_op_add_resource_to_type7_actor();
 s32 script_op_adjust_actor_matrix();
-void script_op_arm_type33_records_in_two_pools();
+void Scr_ArmType33Enemies();
 s32 script_op_arm_type35_records();
 s32 script_op_arm_zones_0_2();
 s32 script_op_arm_zones_1();

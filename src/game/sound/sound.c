@@ -65,7 +65,7 @@ typedef struct {
 
 /* Plays the sounds of six motions of a related actor as their listed frames pass.
    File 1 only. */
-void request_related_actor_animation_crossing_sounds_for_six_motion_ids_candidate(Thing *t, f32 speed) {
+void Sound_PlayMotionCrossings(Thing *t, f32 speed) {
     switch ((u16)t->layers[0].motion) {
     case 0x6E:
         if (gGame.playFrames & 1) {

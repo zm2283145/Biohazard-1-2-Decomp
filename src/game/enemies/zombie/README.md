@@ -724,6 +724,7 @@ Drafts that do not match the game yet: `Zombie_SetWait`.
 | `Zombie_LieDowned` | Action 4, lying down: starts the motion, counts its timers down (starting action 4 again once the room's owner allows it) and, at step 3, refills its health ... |
 | `Zombie_ComeInDoorStart` | Action 7: places the zombie at its saved place (plus a random sideways offset), then picks its step from the door request waiting for it |
 | `Zombie_ComeInLinkedDoorStart` | Action 7: like Zombie_ComeInDoorStart for a linked door: first resolves where the door leads and, for the first kind of link, tests a zone 60 units ahead of ... |
+| `Zombie_ChooseDoorStep` | Action 7 (door): tests the zone 70 units ahead and picks its next step from the door request found there (or from the door's state when none is), then moves five units a frame toward the stored point |
 
 ### [zombie_state.c](zombie_state.c)
 

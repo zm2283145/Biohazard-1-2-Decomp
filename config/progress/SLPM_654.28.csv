@@ -6443,7 +6443,7 @@ game,GammaHunter_AlignToFloor,0x57e760,1020,original,,False,False,True
 game,GammaHunter_CheckWaterEdge,0x57eb60,492,shared,src/game/enemies/gamma_hunter/actions.c,False,False,True
 game,GammaHunter_CheckSavedPose,0x57ed50,192,shared,src/game/enemies/common/saved_pose_checks.c,False,False,True
 game,GammaHunter_EnterStep8,0x57ee10,28,shared,src/game/enemies/common/saved_pose_checks.c,False,False,True
-game,request_related_actor_animation_crossing_sounds_for_six_motion_ids_candidate,0x57ee30,360,shared,src/game/sound/sound.c,False,False,True
+game,Sound_PlayMotionCrossings,0x57ee30,360,shared,src/game/sound/sound.c,False,False,True
 game,RegisLicker_Update,0x57efa0,388,shared,src/game/enemies/regis_licker/regis_licker_update.c,False,False,True
 game,RegisLicker_Init,0x57f130,676,shared,src/game/enemies/regis_licker/regis_licker_5.c,False,False,True
 game,RegisLicker_RunIdleAction,0x57f3e0,32,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
@@ -6722,7 +6722,7 @@ game,actor_action_three_secondary_dispatch,0x5961f0,1124,original,,False,False,T
 game,actor_action_four_secondary_dispatch,0x596660,484,shared,src/game/player/hurt/hurt_5.c,False,False,True
 game,func_00596850,0x596850,2748,original,,False,False,True
 game,enter_secondary_three_forced_zero_health,0x597310,172,shared,src/game/player/hurt/hurt.c,False,False,True
-game,restore_action_one_base_motion_after_actor_status_helper_three_candidate,0x5973c0,128,shared,src/game/player/hurt/hurt.c,False,False,True
+game,Char_RestoreBaseMotion,0x5973c0,128,shared,src/game/player/hurt/hurt.c,False,False,True
 game,Char_StepGetUp,0x597440,652,shared,src/game/player/hurt/hurt.c,False,False,True
 game,Char_StepFallAndKnockDown,0x5976d0,696,shared,src/game/player/hurt/hurt.c,False,False,True
 game,Char_StepDoorHit,0x597990,716,shared,src/game/player/hurt/hurt.c,False,False,True
@@ -6826,7 +6826,7 @@ game,publish_next_route_node_transition_after_edge_lookup_and_optional_resamplin
 game,wait_for_route_edge_then_transition_or_return_blocked_with_type_wait,0x5a1000,252,shared,src/game/rooms/rooms_3.c,False,False,True
 game,service_bidirectional_route_edge_auxiliary_updates_before_node_transition,0x5a1100,332,shared,src/game/rooms/rooms_3.c,False,False,True
 game,func_005A1250,0x5a1250,8,shared,src/game/rooms/rooms_2.c,False,False,True
-game,advance_record_work_timer_then_latch_class_selected_flag_and_clear_active_byte,0x5a1260,112,version,src/game/rooms/rooms_6_f1.c,False,False,True
+game,Record_AdvanceWorkTimer,0x5a1260,112,version,src/game/rooms/rooms_6_f1.c,False,False,True
 game,publish_fixed_scenario_spawn_xyz_when_record_gate_is_set,0x5a12d0,148,shared,src/game/rooms/rooms_2.c,False,False,True
 game,publish_fixed_scenario_spawn_xyz_once_when_work_substate_zero,0x5a1370,148,shared,src/game/rooms/rooms_2.c,False,False,True
 game,dispatch_actor_resource_operation_by_family_and_mode_candidate,0x5a1410,312,shared,src/game/rooms/rooms_3.c,False,False,True
@@ -7589,7 +7589,7 @@ game,AlphaHunter_EntranceStep2,0x5e29d0,8,shared,src/game/enemies/alpha_hunter/a
 game,tick_actor_60f710_primary_seven_endpoint_or_point_selected_interaction_candidate,0x5e29e0,1700,original,,False,False,True
 game,AlphaHunter_RunResetAction,0x5e3090,28,shared,src/game/enemies/alpha_hunter/alpha_hunter.c,False,False,True
 game,AlphaHunter_ResetStep,0x5e30b0,320,version,src/game/not_sorted_yet/func_005E30B0_f1.c,False,False,True
-game,func_005E31F0,0x5e31f0,924,original,,False,False,True
+game,AlphaHunter_TakeHit,0x5e31f0,924,shared,src/game/enemies/alpha_hunter/hops.c,False,False,True
 game,AlphaHunter_StartHurt,0x5e3590,136,shared,src/game/enemies/alpha_hunter/alpha_hunter_steps.c,False,False,True
 game,AlphaHunter_StartStrongHurt,0x5e3620,172,shared,src/game/enemies/alpha_hunter/alpha_hunter_choose_and_aim.c,False,False,True
 game,AlphaHunter_StartDown,0x5e36d0,188,shared,src/game/enemies/alpha_hunter/alpha_hunter_steps.c,False,False,True
@@ -7883,8 +7883,8 @@ game,finish_shared_room_object_descriptor21b,0x5fe0f0,604,shared,src/game/player
 game,align_state64_play_two_descriptors_turn,0x5fe350,472,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,play_visual36_descriptors125_126,0x5fe530,516,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,play_visual37_descriptorf6,0x5fe740,420,shared,src/game/player/push_and_scripted/push_and_scripted_2.c,False,False,True
-game,align_states13_47_and_interpolate_motion_offset_endpoint_candidate,0x5fe8f0,1132,original,,False,False,True
-game,func_005FED60,0x5fed60,1008,original,,False,False,True
+game,Char_WalkToSpotThenSlideForActions13And47,0x5fe8f0,1132,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
+game,Char_WalkToSpotThenSlideWithDoorMotion,0x5fed60,1008,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,run_state60_flagged_motion_recovery_timer_and_directional_finish_candidate,0x5ff150,1504,original,,False,False,True
 game,play_visual3f_motion2034_and_emit_sound,0x5ff730,432,shared,src/game/player/push_and_scripted/push_and_scripted_4.c,False,False,True
 game,align_scripted_target_wait_then_move,0x5ff8e0,564,shared,src/game/player/push_and_scripted/push_and_scripted_4.c,False,False,True
@@ -8225,12 +8225,12 @@ game,flinch_when_wounded,0x628fa0,316,shared,src/game/enemies/scissortail/scisso
 game,Scissortail_SetAction,0x6290e0,76,shared,src/game/enemies/scissortail/scissortail_4.c,False,False,True
 game,select_variant_for_step,0x629130,520,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,Scissortail_SetStepTimers,0x629340,624,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
-game,func_006295B0,0x6295b0,868,original,,False,False,True
+game,Scissortail_TakeHit,0x6295b0,868,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,accumulate_aligned_root_translation,0x629920,516,shared,src/game/enemies/scissortail/scissortail_8.c,False,False,True
 game,Scissortail_BuildMatrixAndMove,0x629b30,244,shared,src/game/enemies/scissortail/scissortail_4.c,False,False,True
-game,func_00629C30,0x629c30,832,original,,False,False,True
+game,func_00629C30,0x629c30,832,draft,src/game/enemies/scissortail/scissortail_11.c,False,True,True
 game,func_00629F70,0x629f70,2352,original,,False,False,True
-game,func_0062A8A0,0x62a8a0,768,original,,False,False,True
+game,Scissortail_TurnFromWallAhead,0x62a8a0,768,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,Scissortail_ProbeNearestWall,0x62aba0,628,shared,src/game/enemies/scissortail/wall_probe.c,False,False,True
 game,Scissortail_PitchToSlope,0x62ae20,620,shared,src/game/enemies/scissortail/actions.c,False,False,True
 game,hide_c37_actor_and_periodically_request_state_e_under_room_owner_gate_candidate,0x62b090,228,version,src/game/enemies/scissortail/scissortail_5_f1.c,False,False,True
@@ -8836,7 +8836,7 @@ game,Scr_IfPlayerTest,0x661930,764,shared,src/game/scripts/scripts.c,False,False
 game,Scr_SetFlagWhenInZone,0x661c30,428,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_condition_selected_actor_room,0x661de0,164,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_condition_selected_actor,0x661e90,140,version,src/game/scripts/scripts_f1.c,False,False,True
-game,script_op_arm_type33_records_in_two_pools,0x661f20,436,version,src/game/scripts/scripts_f1.c,False,False,True
+game,Scr_ArmType33Enemies,0x661f20,436,version,src/game/scripts/scripts_f1.c,False,False,True
 game,script_op_disarm_type33_records,0x6620e0,200,version,src/game/scripts/scripts_11_f1.c,False,False,True
 game,script_op_set_armed_type33_toggle,0x6621b0,216,version,src/game/scripts/scripts_f1.c,False,False,True
 game,script_op_arm_type35_records,0x662290,240,version,src/game/scripts/scripts_11_f1.c,False,False,True
@@ -9163,7 +9163,7 @@ game,Zombie_UseDoor,0x673c10,32,shared,src/game/enemies/zombie/zombie.c,False,Fa
 game,Zombie_GoThroughDoor,0x673c30,32,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_GoThroughDoorStart,0x673c50,76,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_WalkToDoorSpot,0x673ca0,264,version,src/game/enemies/zombie/zombie_chase_and_grab_hold_f1.c,False,False,True
-game,func_00673DB0,0x673db0,1008,original,,False,False,True
+game,Zombie_ChooseDoorStep,0x673db0,1008,version,src/game/enemies/zombie/zombie_slope_and_door_f1.c,False,False,True
 game,Zombie_LeaveByDoor,0x6741a0,192,version,src/game/enemies/zombie/zombie_walk_and_grab_f1.c,False,False,True
 game,Zombie_WaitAtDoor,0x674260,272,version,src/game/enemies/zombie/zombie_route_starts_f1.c,False,False,True
 game,Zombie_OpenDoorAfterWait,0x674370,148,version,src/game/enemies/zombie/zombie_walk_and_grab_f1.c,False,False,True

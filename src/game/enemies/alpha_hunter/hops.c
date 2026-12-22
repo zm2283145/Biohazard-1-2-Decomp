@@ -13,7 +13,7 @@ extern Vec3 D_0071CF90;
 
 extern void (*D_006DAE20[])(Thing *t);  /* its actions */
 extern u8 D_006DAE10[];
-s32 func_005E31F0(Thing *t);
+s32 AlphaHunter_TakeHit(Thing *t);
 void AlphaHunter_SetStepTimers(Thing *t);
 void AlphaHunter_CountDownCooldowns(Thing *t); /* match: the original passes the hunter, which it does not read */
 void Enemy_DecayKnockDown(Thing *t);
@@ -29,6 +29,116 @@ typedef struct {
 } HunterRot4;
 
 #ifdef VERSION_F1
+/* match: a u8 second argument, so the 4 and 2 passed to it load as 64-bit constants as in the original. */
+void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, u8 sub);
+typedef struct Knock Knock;
+extern void (*gHitEffects[])(Thing *, s32);
+void *Enemy_FindAttacker(Thing *t);
+void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
+void Knockback_StartRandomPair(u8 *pairs, Knock *slots);
+extern u8 D_0023AB40[8];
+s16 func_346C50(const f32 *from, const f32 *to);
+void AlphaHunter_StartStrongHurt(Thing *t);
+void AlphaHunter_StartHurt(Thing *t);
+void AlphaHunter_StartDown(Thing *t);
+s32 AlphaHunter_IsInStrongHurt(Thing *t);
+s32 AlphaHunter_IsDead(Thing *t);
+s32 AlphaHunter_IsGettingUpLate(Thing *t);
+
+/* Answers a hit on the alpha hunter: notes the attacker and the side the hit came from (turning round first when it
+   was in motion 0x1C and high enough), plays the hit effect, applies the damage and starts a hurt, strong hurt, down or
+   knockback by its action. On a kill it marks its enemy set dead. Returns 1.
+   File 1 only. */
+s32 AlphaHunter_TakeHit(Thing *t) {
+    Thing *src;
+    s32 resp;
+    s16 ang;
+    u8 sub;
+
+    src = Enemy_FindAttacker(t);
+    t->partner = src;
+    if (t->grabAnswer == 1) {
+        t->grabAnswer = 0;
+        if (src != NULL && (src->type == 0 || src->type == 1)) {
+            src->grabAnswer = 6;
+        }
+    }
+    if (src != NULL) {
+        ang = func_346C50(t->pos, src->pos);
+        t->hitWhere = (u32)(ang - t->rot[1] + 0x4000) >> 15;
+        if (FIELD(t, s16, 0x520) == 0x1C && !(FIELD(t, f32, 0x1E4) < 18.0f)) {
+            t->rot[1] += (s16)0x8000;
+            t->hitWhere ^= 1;
+            flmatInit33(FIELD(FIELD(t, u8 *, 0x34), u8 *, 0x824) + 0x40);
+        }
+    } else {
+        t->hitWhere = 0;
+    }
+    gHitEffects[t->hitKind](t, 0x16);
+    if (t->damage > 0) {
+        clear_class_zero_actor_d2c_word_candidate((DrawObjFull *)src);
+    }
+    resp = (u8)Enemy_ApplyHitDamage(t, src, 1000);
+    if (resp == 2) {
+        resp = 0;
+    }
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
+    if (t->act[0] == 2) {
+        if (resp != 0) {
+            AlphaHunter_StartStrongHurt(t);
+        } else {
+            AlphaHunter_StartHurt(t);
+        }
+    } else if (t->act[0] == 3) {
+        if (AlphaHunter_IsInStrongHurt(t)) {
+            Knockback_StartRandomPair(D_0023AB40, (Knock *)D_0023BEC0);
+        } else if (resp != 0) {
+            AlphaHunter_StartStrongHurt(t);
+        } else {
+            Knockback_StartRandomPair(D_0023AB40, (Knock *)D_0023BEC0);
+        }
+    } else if (t->act[0] == 4) {
+        if (AlphaHunter_IsDead(t)) {
+            if ((u8)resp == 1) {
+                AlphaHunter_StartDown(t);
+            } else {
+                Knockback_StartRandomPair(D_0023AB40, (Knock *)D_0023BEC0);
+            }
+        } else if (AlphaHunter_IsGettingUpLate(t)) {
+            if (resp != 0) {
+                AlphaHunter_StartStrongHurt(t);
+            } else if (t->hitStrength == 1 || t->hitStrength == 2) {
+                AlphaHunter_StartHurt(t);
+            } else {
+                Knockback_StartRandomPair(D_0023AB40, (Knock *)D_0023BEC0);
+            }
+        } else if (resp != 0) {
+            AlphaHunter_StartDown(t);
+        } else if (t->hitStrength == 2) {
+            AlphaHunter_StartDown(t);
+        } else {
+            Knockback_StartRandomPair(D_0023AB40, (Knock *)D_0023BEC0);
+        }
+    } else if (resp != 0) {
+        AlphaHunter_StartStrongHurt(t);
+    } else {
+        AlphaHunter_StartHurt(t);
+    }
+    if ((u8)resp == 1) {
+        if (D_0071A074[t->set * 0x60] == 1) {
+            sub = 4;
+        } else if (t->unkBA3 == 1) {
+            sub = 2;
+        } else {
+            sub = 0;
+        }
+        refresh_actor_control_and_store_explicit_substate_candidate(t, sub);
+        gEnemySetsDead[t->set * 0x60] = 1;
+    }
+    return 1;
+}
+
 /* Runs the alpha hunter for one frame: points D_0023BEC0 at its work block, remembers where it was, answers a hit,
    sets its collision sphere, runs its action (D_006DAE20), lets zones see it, moves it by its motion and tells the
    other players what changed. An active hunter whose enemy set is not in our room hides (action 5, step 1).
@@ -43,7 +153,7 @@ void AlphaHunter_Update(Thing *t) {
     t->tellOthers = 0;
     Thing_UpdateTargetRelation(t, t->target);
     Enemy_DecayKnockDown(t);
-    if (t->hitPending != 0 && func_005E31F0(t) != 0) {
+    if (t->hitPending != 0 && AlphaHunter_TakeHit(t) != 0) {
         AlphaHunter_SetStepTimers(t);
         conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 2);
     }

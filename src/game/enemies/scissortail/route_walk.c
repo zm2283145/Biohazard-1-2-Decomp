@@ -9,7 +9,7 @@ s32 func_00630940(Thing *t);
 void reroll_actor_step(Thing *t);
 void func_0062FA30(Thing *t);
 #define select_actor_base_state_with_scene_override_random_idle_and_previous_state_restore_phase reroll_actor_step
-#define func_0062A8A0 func_0062FA30
+#define Scissortail_TurnFromWallAhead func_0062FA30
 #endif
 
 /* Walks along the scissortail's route in motion 8, steering toward the next route node or switching to step 3 on a wall
@@ -47,7 +47,7 @@ void Scissortail_WalkRoute(Thing *t) {
                 Scissortail_SetAction(t, 1, 3);
                 return;
             }
-            func_0062A8A0(t);
+            Scissortail_TurnFromWallAhead(t);
         }
         tick_actor_animation_tracks_candidate((DrawObjFull *)t, gEnemySpeeds[t->speedRow][0]);
         break;

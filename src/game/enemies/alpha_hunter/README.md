@@ -161,6 +161,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `AlphaHunter_GetUpPosture2` | Plays motions 0xF and 0x10 (the second replaces the first at once) with the counters cleared, then returns the actor to action 1, step 0 |
 | `AlphaHunter_GetUpPosture1` | The same with motions 0xE and 0x11, with posture 1 instead of 2 |
 | `AlphaHunter_KnockedDown` | Starts motion 0x1D, then goes to action 4: step 4 when a flag byte of its enemy set is 1, else step 2 |
+| `AlphaHunter_TakeHit` | Answers a hit: notes the attacker and the side the hit came from, plays the hit effect, applies the damage and starts a hurt, strong hurt, down or knockback by its action; on a kill marks its enemy set dead |
 | `AlphaHunter_StartHurt` | Puts the actor in action 3: step 3 when it is in the air, else the kind of hit |
 | `AlphaHunter_StartDown` | Puts the actor in action 4 and picks its substate from its health and its saved state |
 | `AlphaHunter_Idle` | Sets a wait and starts one of two idle motions at random |

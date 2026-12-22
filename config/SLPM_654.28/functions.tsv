@@ -721,7 +721,7 @@ game	0057E760	255	GammaHunter_AlignToFloor	left	5E5B40
 game	0057EB60	123	GammaHunter_CheckWaterEdge	C	5E5B40 57D650
 game	0057ED50	48	GammaHunter_CheckSavedPose	C	
 game	0057EE10	7	GammaHunter_EnterStep8	C	
-game	0057EE30	90	request_related_actor_animation_crossing_sounds_for_six_motion_ids_candidate	C	578DB0 578E40
+game	0057EE30	90	Sound_PlayMotionCrossings	C	578DB0 578E40
 game	0057EFA0	97	RegisLicker_Update	C	579AD0 579B30 5808B0 5807F0 576690 580F00 62CA30 6031B0 577870
 game	0057F130	169	RegisLicker_Init	C	5807F0 580B70
 game	0057F3E0	8	RegisLicker_RunIdleAction	C	
@@ -1000,7 +1000,7 @@ game	005961F0	281	actor_action_three_secondary_dispatch	left	596850 597310 5973C
 game	00596660	121	actor_action_four_secondary_dispatch	C	581560 5C5A90 599D80 59A300 59A4D0 59A5C0 59A8D0 59A9E0 59AAC0 59ABA0 59AC60 59AD40 59AED0 59AFB0 635920 5A4490 55C4E0
 game	00596850	687	func_00596850	left	635970 635920 6319F0 631920 62DAE0 55D060 5E5B40 5A4490 5A6840 55C4E0 55C030 5ADB20 636AD0
 game	00597310	43	enter_secondary_three_forced_zero_health	C	635970 5C5A90 635920 64C620
-game	005973C0	32	restore_action_one_base_motion_after_actor_status_helper_three_candidate	C	62EBF0 635920 5A4490 55C4E0
+game	005973C0	32	Char_RestoreBaseMotion	C	62EBF0 635920 5A4490 55C4E0
 game	00597440	163	Char_StepGetUp	C	635970 635920 55C520 5A4490 62E0F0 55C030 55C4E0
 game	005976D0	174	Char_StepFallAndKnockDown	C	635970 635920 55C520 5A4880 55C4E0 55C030 5E5B40 5A4490 5ADB20 636AD0
 game	00597990	179	Char_StepDoorHit	C	635970 635920 63C1B0 55C520 5A4490 543460 540260 5AF390 6801A0 634260 62E5B0 55C030
@@ -1104,7 +1104,7 @@ game	005A0EB0	81	publish_next_route_node_transition_after_edge_lookup_and_option
 game	005A1000	63	wait_for_route_edge_then_transition_or_return_blocked_with_type_wait	C	5CCE40 551BA0 551BE0 6A2040 5A0EB0
 game	005A1100	83	service_bidirectional_route_edge_auxiliary_updates_before_node_transition	C	5CCE40 6A2060 6A2040 64F1D0 551BA0 551BE0 5A0EB0
 game	005A1250	2	func_005A1250	C	
-game	005A1260	28	advance_record_work_timer_then_latch_class_selected_flag_and_clear_active_byte	C	5403E0
+game	005A1260	28	Record_AdvanceWorkTimer	C	5403E0
 game	005A12D0	37	publish_fixed_scenario_spawn_xyz_when_record_gate_is_set	C	577180
 game	005A1370	37	publish_fixed_scenario_spawn_xyz_once_when_work_substate_zero	C	577180
 game	005A1410	78	dispatch_actor_resource_operation_by_family_and_mode_candidate	C	5A0720 5A1250 5A12D0 6A2330 5A07C0 5A1260 5A1370 6A23D0
@@ -1867,7 +1867,7 @@ game	005E29D0	2	AlphaHunter_EntranceStep2	C
 game	005E29E0	425	tick_actor_60f710_primary_seven_endpoint_or_point_selected_interaction_candidate	left	5519C0 551590 551550 6037B0 5ABBE0 5E3FB0 55C4E0 551C20 540260 55C030 5E3900 5E3ED0 576690
 game	005E3090	7	AlphaHunter_RunResetAction	C	
 game	005E30B0	80	AlphaHunter_ResetStep	C	5E3FB0 55C4E0 6022A0 602250 576690
-game	005E31F0	231	func_005E31F0	left	605D80 6352F0 60F0C0 5E3620 5E3590 5E3790 5777B0 5E3810 5E36D0 5E3850 577CA0
+game	005E31F0	231	AlphaHunter_TakeHit	C	605D80 6352F0 60F0C0 5E3620 5E3590 5E3790 5777B0 5E3810 5E36D0 5E3850 577CA0
 game	005E3590	34	AlphaHunter_StartHurt	C	
 game	005E3620	43	AlphaHunter_StartStrongHurt	C	
 game	005E36D0	47	AlphaHunter_StartDown	C	
@@ -2161,8 +2161,8 @@ game	005FE0F0	151	finish_shared_room_object_descriptor21b	C	635970 635920 5A4490
 game	005FE350	118	align_state64_play_two_descriptors_turn	C	635970 635920 63C1B0 55C520 5A4880 55C030
 game	005FE530	129	play_visual36_descriptors125_126	C	635970 635920 5A4490 55C4E0 55C520 5A4880 55C030
 game	005FE740	105	play_visual37_descriptorf6	C	635970 635920 5A4490 55C4E0 55C520 5A4880 55C030
-game	005FE8F0	283	align_states13_47_and_interpolate_motion_offset_endpoint_candidate	left	635970 635920 55C520 5A4880 63C1B0 634420 634580 543460 55C030 5A4490 55C4E0
-game	005FED60	252	func_005FED60	left	635970 635920 55C520 5A4880 63C1B0 634420 634580 55C030 5A4490 55C4E0
+game	005FE8F0	283	Char_WalkToSpotThenSlideForActions13And47	C	635970 635920 55C520 5A4880 63C1B0 634420 634580 543460 55C030 5A4490 55C4E0
+game	005FED60	252	Char_WalkToSpotThenSlideWithDoorMotion	C	635970 635920 55C520 5A4880 63C1B0 634420 634580 55C030 5A4490 55C4E0
 game	005FF150	376	run_state60_flagged_motion_recovery_timer_and_directional_finish_candidate	left	635970 635920 62E0F0 5A4490 55C030 55C520 55C4E0 5A4880
 game	005FF730	108	play_visual3f_motion2034_and_emit_sound	C	635970 635920 55C520 5A4490 543460 55C030 55C4E0
 game	005FF8E0	141	align_scripted_target_wait_then_move	C	635970 635920 63C1B0 55C520 5A4490 55C4E0 55C030 63A5F0
@@ -2503,12 +2503,12 @@ game	00628FA0	79	flinch_when_wounded	C	6290E0 6289C0
 game	006290E0	19	Scissortail_SetAction	C	629340
 game	00629130	130	select_variant_for_step	C	
 game	00629340	156	Scissortail_SetStepTimers	C	603480 603260 629130
-game	006295B0	217	func_006295B0	left	605D80 6352F0 60F0C0 635610 5777B0
+game	006295B0	217	Scissortail_TakeHit	C	605D80 6352F0 60F0C0 635610 5777B0
 game	00629920	129	accumulate_aligned_root_translation	C	
 game	00629B30	61	Scissortail_BuildMatrixAndMove	C	
 game	00629C30	208	func_00629C30	left	5494C0 62B380 629B30
 game	00629F70	588	func_00629F70	left	629B30 62B380 5494C0 6050D0 62B880 6290E0 577E00 62B4F0 577D80
-game	0062A8A0	192	func_0062A8A0	left	5494C0 62C0E0 6034E0
+game	0062A8A0	192	Scissortail_TurnFromWallAhead	C	5494C0 62C0E0 6034E0
 game	0062ABA0	157	Scissortail_ProbeNearestWall	C	5494C0
 game	0062AE20	155	Scissortail_PitchToSlope	C	5E5B40
 game	0062B090	57	hide_c37_actor_and_periodically_request_state_e_under_room_owner_gate_candidate	C	6290E0
@@ -3114,7 +3114,7 @@ game	00661930	191	Scr_IfPlayerTest	C	634640 65AAF0
 game	00661C30	107	Scr_SetFlagWhenInZone	C	634640 5AC010 5403E0
 game	00661DE0	41	script_op_condition_selected_actor_room	C	65AAF0
 game	00661E90	35	script_op_condition_selected_actor	C	65AAF0
-game	00661F20	109	script_op_arm_type33_records_in_two_pools	C	
+game	00661F20	109	Scr_ArmType33Enemies	C	
 game	006620E0	50	script_op_disarm_type33_records	C	
 game	006621B0	54	script_op_set_armed_type33_toggle	C	
 game	00662290	60	script_op_arm_type35_records	C	
@@ -3441,7 +3441,7 @@ game	00673C10	8	Zombie_UseDoor	C
 game	00673C30	8	Zombie_GoThroughDoor	C	
 game	00673C50	19	Zombie_GoThroughDoorStart	C	678E60 55C4E0
 game	00673CA0	66	Zombie_WalkToDoorSpot	C	679E60 55C030
-game	00673DB0	252	func_00673DB0	left	6037B0 5ABBE0 678180 678E60 55C4E0 683590 551C20 540260
+game	00673DB0	252	Zombie_ChooseDoorStep	C	6037B0 5ABBE0 678180 678E60 55C4E0 683590 551C20 540260
 game	006741A0	48	Zombie_LeaveByDoor	C	55C030 5519C0 678180 677260 679D70
 game	00674260	68	Zombie_WaitAtDoor	C	55C030 551C20 678E60 55C4E0 683590 540260
 game	00674370	37	Zombie_OpenDoorAfterWait	C	55C030 678E60 55C4E0 683590

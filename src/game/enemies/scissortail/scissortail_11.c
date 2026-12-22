@@ -61,7 +61,7 @@ void Enemy_DecayKnockDown(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
 void Enemy_RunKnockbacks();
 void Scissortail_SetStepTimers(Thing *t);
-s32 func_006295B0(Thing *t);
+s32 Scissortail_TakeHit(Thing *t);
 void Scissortail_BuildMatrixAndMove(Thing *t);
 void func_00629C30(Thing *t);
 void func_00629F70(Thing *t);
@@ -118,7 +118,7 @@ void update_aligned_actor(Thing *t) {
     }
     Enemy_DecayKnockDown(t);
     if (t->hitPending != 0) {
-        r = func_006295B0(t) & 0xFF;
+        r = Scissortail_TakeHit(t) & 0xFF;
         if (r != 0) {
             if (r == 1) {
                 Scissortail_SetStepTimers(t);
@@ -497,5 +497,288 @@ s32 apply_item_use_result(DrawObjFull *o, s32 item) {
         break;
     }
     return result;
+}
+#endif
+
+#ifdef VERSION_F1
+typedef struct Knock Knock;
+extern void (*gHitEffects[])(Thing *, s32);
+extern u8 D_0023ACB0[8];
+void *Enemy_FindAttacker(Thing *t);
+void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
+void Knockback_StartRandomPair(u8 *pairs, Knock *slots);
+void Net_ReportHit(DrawObjFull *o);
+
+/* Answers a hit on the scissortail: notes the attacker, plays the hit effect and sound and applies the damage (a kill
+   or a knockdown marks its enemy set). By its action it then starts a hurt (action 3) or a knockback. Returns 0 when a
+   grab hit does nothing, 1 when it starts a new action and 2 when it starts a knockback.
+   File 1 only. */
+s32 Scissortail_TakeHit(Thing *t) {
+    Thing *src;
+    s8 resp;
+
+    src = Enemy_FindAttacker(t);
+    t->partner = src;
+    if (t->grabAnswer == 1) {
+        t->grabAnswer = 0;
+        src->grabAnswer = 6;
+    }
+    gHitEffects[t->hitKind](t, 0x24);
+    request_spatial_actor_sound_bank12(t, 6, 0);
+    if (t->damage > 0) {
+        clear_class_zero_actor_d2c_word_candidate((DrawObjFull *)src);
+    }
+    resp = Enemy_ApplyHitDamage(t, src, 1000);
+    if (resp == 1) {
+        gEnemySetsDead[t->set * 0x60] = 1;
+    } else if (resp == 2) {
+        gEnemySetsDead[t->set * 0x60] = 2;
+    }
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
+    if (t->act[0] == 2) {
+        t->contactFlags |= 1;
+        if (t->act[1] == 3) {
+            if (t->act[2] < 5) {
+                if (t->found != NULL) {
+                    ((Thing *)t->found)->grabAnswer = 6;
+                }
+                Net_ReportHit((DrawObjFull *)t);
+                if (t->hitStrength == 0) {
+                    return 0;
+                }
+                t->act[0] = 3;
+                t->act[1] = 5;
+            } else {
+                Knockback_StartRandomPair(D_0023ACB0, (Knock *)t->unkCD8);
+                return 2;
+            }
+        } else if ((t->act[1] == 1 || t->act[1] == 2) && !(t->pos[1] <= FIELD(t, f32, 0xD28))) {
+            t->act[0] = 3;
+            t->act[1] = 4;
+        } else if (resp != 0) {
+            t->act[0] = 3;
+            t->act[1] = FIELD(t, u8, 0xBA3) + 2;
+        } else {
+            t->act[0] = 3;
+            t->act[1] = 0;
+        }
+    } else if (t->act[0] == 3) {
+        if (resp != 0 && (t->act[1] == 0 || t->act[1] == 1)) {
+            t->act[0] = 3;
+            t->act[1] = FIELD(t, u8, 0xBA3) + 2;
+        } else {
+            Knockback_StartRandomPair(D_0023ACB0, (Knock *)t->unkCD8);
+            return 2;
+        }
+    } else if (t->act[0] == 4) {
+        if (resp == 1 && t->act[1] == 1) {
+            t->act[0] = 3;
+            t->act[1] = FIELD(t, u8, 0xBA3) + 2;
+        } else {
+            Knockback_StartRandomPair(D_0023ACB0, (Knock *)t->unkCD8);
+            return 2;
+        }
+    } else {
+        if (t->act[1] == 5) {
+            memset(t->interest, 0, 0x28);
+        }
+        if (t->act[0] == 1 && t->act[1] == 0xF) {
+            Knockback_StartRandomPair(D_0023ACB0, (Knock *)t->unkCD8);
+            return 2;
+        }
+        if (resp != 0) {
+            t->act[0] = 3;
+            t->act[1] = FIELD(t, u8, 0xBA3) + 2;
+        } else {
+            t->act[0] = 3;
+            switch (t->hitStrength) {
+            case 0:
+                t->act[1] = 0;
+                break;
+            case 1:
+                t->act[1] = 1;
+                break;
+            case 2:
+                t->act[1] = FIELD(t, u8, 0xBA3) + 2;
+                break;
+            }
+        }
+    }
+    t->act[2] = 0;
+    t->act[3] = 0;
+    return 1;
+}
+#endif
+
+
+#ifdef VERSION_F1
+f32 flvecCalcLength(const void *lpvec);
+void Vec3_Scale(f32 *out, const f32 *v, f32 s);
+s16 S16_ClampAbs(s16 v, s16 limit);
+typedef struct {
+    u8 pad0[0xBC];
+    f32 speed;
+    f32 vel[3];
+} MoveView;
+
+/* Turns the scissortail away from a wall or a drop ahead of it: probes a segment ahead along its velocity (and a
+   parallel one set off by its side vector) and, on a wall contact, turns toward the point pushed off the wall by its
+   turning speed.
+   File 1 only. */
+void Scissortail_TurnFromWallAhead(Thing *t) {
+    MoveView *m = (MoveView *)t;
+    s32 kind;
+    f32 dir[3];
+    f32 hit[3];
+    f32 nrm[3];
+    f32 a[3];
+    f32 b[3];
+    f32 len;
+    f32 d;
+    f32 reach; /* match: the 20 held in a local, as the original multiplies by it in that order */
+    s16 turned;
+    s16 ang;
+
+    turned = 0;
+    if (t->hasGoal == 1) {
+        return;
+    }
+    if (t->unkC37 != 0) {
+        return;
+    }
+    len = flvecCalcLength(m->vel);
+    if (len <= 0.0f) {
+        return;
+    }
+    d = 2.0f * (101.0f * m->speed);
+    Vec3_Scale(dir, m->vel, d / len);
+    func_003404F0(dir, dir, t->pos);
+    reach = 20.0f;
+    a[0] = t->pos[0] - FIELD(t, f32, 0xD00) * reach;
+    a[1] = t->pos[1];
+    a[2] = t->pos[2] - FIELD(t, f32, 0xD08) * reach;
+    b[0] = dir[0] - FIELD(t, f32, 0xD00) * reach;
+    b[1] = dir[1];
+    b[2] = dir[2] - FIELD(t, f32, 0xD08) * reach;
+    if (t->unkBA3 == 1 && dir[1] < FIELD(t, f32, 0xD28)) {
+        turned = 1;
+        *(Vec3 *)dir = *(Vec3 *)t->pos;
+        dir[1] -= d;
+    } else if (Grid_ShortenSegment(
+                   t->pos, dir, hit, nrm, -1, 0, &kind) != 0 &&
+               (kind & 1) && (kind & 0x100000)) {
+        Vec3_Scale(dir, nrm, -d);
+        func_003404F0(dir, dir, t->pos);
+        turned = 1;
+    } else if (Grid_ShortenSegment(
+                   b, a, hit, nrm, -1, 0, &kind) != 0 &&
+               (kind & 1) && (kind & 0x100000)) {
+        Vec3_Scale(dir, nrm, d);
+        func_003404F0(dir, dir, t->pos);
+        turned = 1;
+    }
+    if (turned) {
+        ang = heading_to_target_aligned(t, dir) - t->rot[1];
+        if (ang >= -0x1000 && ang <= 0x1000) {
+            t->rot[1] += S16_ClampAbs(ang, t->turnSpeed);
+        } else if (ang > -0x4000 && ang < -0x1000) {
+            t->rot[1] += S16_ClampAbs(ang + 0x2000, t->turnSpeed);
+        } else if (ang > 0x1000 && ang < 0x4000) {
+            t->rot[1] += S16_ClampAbs(ang - 0x2000, t->turnSpeed);
+        }
+    }
+}
+#endif
+
+#if defined(VERSION_F1) && defined(NON_MATCHING) /* 210 instructions to the original 208: the original keeps
+   the yaw in a1 for the side probes and a copy in s0, where ours moves it from s0 before each probe */
+extern f32 D_00239E24;
+extern f32 D_00239E28;
+
+/* On a wall contact ahead, starts climbing onto the wall: turns toward the wall's face (or an eighth turn to either
+   side of it when the side probe is clear), sets it just off the contact point and starts action 1, step 0xF.
+   A draft. File 1 only. */
+void func_00629C30(Thing *t) {
+    MoveView *m = (MoveView *)t;
+    s32 kind;
+    Vec3 hit;
+    Vec3 nrm;
+    Vec3 end;
+    Vec3 step;
+    Vec3 zero = {0};
+    Vec3 dir;
+    f32 len;
+    f32 d;
+    s32 yaw;
+    s16 ang;
+    s8 n;
+
+    if (t->hasGoal == 1) {
+        return;
+    }
+    if (t->unkC37 != 0) {
+        return;
+    }
+    len = flvecCalcLength(m->vel);
+    if (len <= 0.0f) {
+        return;
+    }
+    d = 101.0f * m->speed;
+    Vec3_Scale(&step.x, m->vel, d / len);
+    func_003404F0(&end.x, &step.x, t->pos);
+    if (Grid_ShortenSegment(
+            t->pos, &end.x, &hit.x, &nrm.x, -1, 0, &kind) == 0) {
+        return;
+    }
+    if (!(kind & 1)) {
+        return;
+    }
+    if (!(kind & 0x100000)) {
+        return;
+    }
+    yaw = (s16)func_346C50(&nrm.x, &zero.x);
+    dir = nrm;
+    ang = yaw - t->rot[1];
+    if (ang >= -0x1000 && ang <= 0x1000) {
+        t->rot[1] = yaw;
+        n = 0;
+        t->pos[0] = hit.x + dir.x * d;
+        t->pos[1] = hit.y + dir.y * d;
+        t->pos[2] = hit.z + dir.z * d;
+    } else if (ang > -0x3000 && ang < -0x1000) {
+        if (probe_sideways_and_turn(t, yaw, 0)) {
+            return;
+        }
+        t->rot[1] = yaw + 0x2000;
+        flvecRotY(&dir.x, D_00239E24);
+        n = 10;
+        t->pos[0] = hit.x + dir.x * d;
+        t->pos[1] = hit.y + dir.y * d;
+        t->pos[2] = hit.z + dir.z * d;
+    } else if (ang > 0x1000 && ang < 0x3000) {
+        if (probe_sideways_and_turn(t, yaw, 1)) {
+            return;
+        }
+        t->rot[1] = yaw - 0x2000;
+        flvecRotY(&dir.x, D_00239E28);
+        n = 20;
+        t->pos[0] = hit.x + dir.x * d;
+        t->pos[1] = hit.y + dir.y * d;
+        t->pos[2] = hit.z + dir.z * d;
+    } else {
+        return;
+    }
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
+    FIELD(t, s16, 0xD2C) = FIELD(t, s16, 0x520);
+    t->act[3] = t->act[1];
+    t->act[1] = 0xF;
+    t->act[2] = n + 2;
+    FIELD(t, u16, 0x54A) |= 1;
+    Scissortail_BuildMatrixAndMove(t);
+    FIELD(t, u8, 0xC36) = 7;
+    FIELD(t, Vec3, 0xD0C) = hit;
+    FIELD(t, Vec3, 0xD00) = nrm;
 }
 #endif

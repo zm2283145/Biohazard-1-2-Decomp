@@ -223,7 +223,7 @@ Drafts that do not match the game yet: `tick_scene_slot_matrix_curve_and_schedul
 
 | Function | What it does |
 |---|---|
-| `advance_record_work_timer_then_latch_class_selected_flag_and_clear_active_byte` | Counts a record's timer up and, once it passes its limit in seconds, sets the class's event flag and deactivates the record |
+| `Record_AdvanceWorkTimer` | Counts a record's timer up and, once it passes its limit in seconds, sets the class's event flag and deactivates the record |
 
 ### [rooms_7.c](rooms_7.c)
 

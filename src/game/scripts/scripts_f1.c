@@ -437,10 +437,10 @@ s32 script_op_condition_selected_actor(u32 *args) {
     return 0;
 }
 
-/* script_op_arm_type33_records_in_two_pools: room script command, arm type 33 records in two pools.
+/* Scr_ArmType33Enemies: room script command, arm type 33 records in two pools.
    Arms the type 0x33 enemies with this owner id in the room records and on the actors already in play.
    File 1 only. */
-s32 script_op_arm_type33_records_in_two_pools(u32 *args) {
+s32 Scr_ArmType33Enemies(u32 *args) {
     u16 id;
     u32 value;
     u16 hp;

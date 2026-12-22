@@ -60,7 +60,7 @@ s16 func_00346C50(const f32 *from, const f32 *to);
 void Enemy_ForgetTargets(Thing *t);
 void Scissortail_SetAction(Thing *t, s32 act, s32 step);
 void Scissortail_BuildMatrixAndMove(Thing *t);
-void func_0062A8A0(Thing *t);
+void Scissortail_TurnFromWallAhead(Thing *t);
 s16 heading_to_target_aligned(HeadingView *v, f32 *target);
 u16 random_number(s32 n);
 void Char_BounceHeadingOffWall(Thing *t, f32 *v);

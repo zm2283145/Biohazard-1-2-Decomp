@@ -112,7 +112,7 @@ void enter_secondary_three_forced_zero_health(DrawObjFull *o) {
 
 /* Clears the character's status (Char_Recover 3) and puts it back in action 1, step 0 with motion 0x2050.
    File 1 only. */
-void restore_action_one_base_motion_after_actor_status_helper_three_candidate(DrawObjFull *o) {
+void Char_RestoreBaseMotion(DrawObjFull *o) {
     o->unk31[1] = 0xFF;
     Char_Recover(o, 3);
     o->motionKind = 0;

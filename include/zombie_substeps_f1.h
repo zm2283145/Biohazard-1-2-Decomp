@@ -139,7 +139,7 @@ void Zombie_ReturnToRoomStart(Thing *t);
 void Zombie_AppearSequence(Thing *t);
 void Zombie_AppearTimedOrSkip(Thing *t);
 void Zombie_ComeInFourCycles(Thing *t);
-void func_00673DB0(Thing *t);
+void Zombie_ChooseDoorStep(Thing *t);
 void Zombie_LeaveByDoor(Thing *t);
 void Zombie_WaitAtDoor(Thing *t);
 void Zombie_OpenDoorAfterWait(Thing *t);

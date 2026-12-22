@@ -346,6 +346,124 @@ void Zombie_ComeInDoorStart(Thing *t) {
     }
 }
 
+f32 func_003400C0(s16 a);
+f32 func_00340100(s16 a);
+typedef struct {
+    u8 pad0[0xAB8];
+    u8 active;
+    u8 kind;
+    u8 padABA;
+    u8 arg;
+    u8 padABC[0x14];
+    u8 door;
+    u8 padAD1[0x277];
+    f32 goal[3];
+} DoorStepView;
+
+/* Action 7 (door): tests the zone 70 units ahead of it and picks its next step from the door request found there
+   (or from the door's state when none is), then moves five units a frame toward the stored point.
+   File 1 only. */
+void Zombie_ChooseDoorStep(Thing *t) {
+    DoorStepView *v = (DoorStepView *)t;
+    Vec3 pt;
+    Vec3 rot;
+    f32 dx;
+    f32 dz;
+    s16 yaw;
+    s32 status;
+
+    FIELD(t, s8, 0xC82) = 1;
+    FIELD(t, s16, 0x54A) = 4;
+    pt.x = 0.0f;
+    pt.y = 0.0f;
+    pt.z = 70.0f;
+    Thing_RotateVector(t, &pt.x, &rot.x);
+    pt.x = t->pos[0] + rot.x;
+    pt.y = t->pos[1] + rot.y;
+    pt.z = t->pos[2] + rot.z;
+    v->active = 0;
+    v->kind = 0;
+    Zone_Trigger(50.0f, &pt.x, t, 4);
+    if (v->active != 0) {
+        switch (v->kind) {
+        case 0:
+            Enemy_EnterState(t, 7, 3);
+            return;
+        case 7:
+            t->act[2] = 3;
+            FIELD(t, u8, 0xD7A) = 1;
+            t->timer1 = 0x78 / gFrameStep;
+            FIELD(t, u8, 0x32) = 0xFF;
+            Zombie_SetMotionBlend(t, 8, 0);
+            activate_actor_animation_track_banks(t);
+            choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate(t, v->door);
+            break;
+        case 0x1A:
+        case 0x29:
+            switch (classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(v->door)) {
+            case 1:
+            case 6:
+                t->act[2] = 3;
+                FIELD(t, u8, 0xD7A) = 1;
+                t->timer1 = 0x78 / gFrameStep;
+                FIELD(t, u8, 0x32) = 0xFF;
+                Zombie_SetMotionBlend(t, 8, 0);
+                activate_actor_animation_track_banks(t);
+                choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate(t, v->door);
+                break;
+            case 5:
+                t->act[2] = 4;
+                Zombie_SetMotionBlend(t, 0, 0);
+                activate_actor_animation_track_banks(t);
+                break;
+            case 4:
+                t->act[2] = 5;
+                FIELD(t, u8, 0xD7A) = 1;
+                t->timer1 = 0x1E;
+                FIELD(t, u8, 0x32) = 0xFF;
+                Actor_StartDoorModelProgram(t, v->arg);
+                Zombie_SetMotionBlend(t, 0, 0);
+                activate_actor_animation_track_banks(t);
+                break;
+            default:
+                t->act[2] = 6;
+                Zombie_SetMotionBlend(t, 0x57, 0);
+                break;
+            }
+            break;
+        case 1:
+        case 3:
+        case 2:
+        case 4:
+        case 5:
+        case 6:
+        case 0x27:
+        case 0x28:
+            t->act[2] = 6;
+            Zombie_SetMotionBlend(t, 0x57, 0);
+            break;
+        }
+    } else {
+        status = classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(v->door);
+        if (status == 1 || status == 6) {
+            t->act[2] = 3;
+            FIELD(t, u8, 0xD7A) = 1;
+            t->timer1 = 0x78 / gFrameStep;
+            FIELD(t, u8, 0x32) = 0xFF;
+            Zombie_SetMotionBlend(t, 8, 0);
+            activate_actor_animation_track_banks(t);
+            choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate(t, v->door);
+        }
+    }
+    dx = v->goal[0] - t->pos[0];
+    dz = v->goal[2] - t->pos[2];
+    if (!(Math_SafeSqrt(dx * dx + dz * dz) <= 5.0f)) {
+        yaw = func_00346C50(t->pos, v->goal);
+        t->pos[0] = t->pos[0] + 5.0f * func_003400C0(yaw);
+        t->pos[2] = t->pos[2] + 5.0f * func_00340100(yaw);
+    }
+}
+
 /* Action 7: like Zombie_ComeInDoorStart for a linked door: first resolves where the door leads and, for the first
    kind of link, tests a zone 60 units ahead of the door pose.
    File 1 only. */

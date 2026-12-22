@@ -25,7 +25,7 @@ void request_sound_crossings_for_fourteen_primary_clip_ids_candidate(Thing *t, f
 void func_006999A0(Thing *t, f32 speed);
 void dispatch_actor_6d_motion_primary_track_sound_crossings_candidate(Thing *t, f32 speed);
 void request_60f710_clip_sounds(Thing *t, f32 speed);
-void request_related_actor_animation_crossing_sounds_for_six_motion_ids_candidate(Thing *t, f32 speed);
+void Sound_PlayMotionCrossings(Thing *t, f32 speed);
 void request_sound_crossings_for_primary_clip67d440_family_candidate(Thing *t, f32 speed);
 void dispatch_motion66_68_6e_6f_c8_c9_ca_d2_d3_d4_crossing_events_candidate(Thing *t, f32 speed);
 void dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate(Thing *t, f32 speed);
@@ -85,7 +85,7 @@ void Enemy_RunMotionEvents(Thing *t, f32 speed) {
             request_60f710_clip_sounds(t, speed);
             break;
         case 0xA:
-            request_related_actor_animation_crossing_sounds_for_six_motion_ids_candidate(t, speed);
+            Sound_PlayMotionCrossings(t, speed);
             break;
         case 0x12:
             request_sound_crossings_for_primary_clip67d440_family_candidate(t, speed);

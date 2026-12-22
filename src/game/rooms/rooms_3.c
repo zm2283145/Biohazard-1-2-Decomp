@@ -59,7 +59,7 @@ s32 func_005A1250(void);
 s32 publish_fixed_scenario_spawn_xyz_when_record_gate_is_set(void *a, void *b);
 s32 initialize_record_route_work_phase_from_flags_candidate(void *a, void *b);
 s32 service_record_route_substates_waits_point_progress_and_pose_transitions(void *a, void *b);
-s32 advance_record_work_timer_then_latch_class_selected_flag_and_clear_active_byte(void *a, void *b);
+s32 Record_AdvanceWorkTimer(void *a, void *b);
 s32 publish_fixed_scenario_spawn_xyz_once_when_work_substate_zero(void *a, void *b);
 s32 advance_record_route_work_phase_and_select_next_segment_candidate(void *a, void *b);
 extern u8 *D_006D71F0[];
@@ -350,7 +350,7 @@ s32 dispatch_actor_resource_operation_by_family_and_mode_candidate(void *a, void
             r = service_record_route_substates_waits_point_progress_and_pose_transitions(a, b);
             break;
         case 1:
-            r = advance_record_work_timer_then_latch_class_selected_flag_and_clear_active_byte(a, b);
+            r = Record_AdvanceWorkTimer(a, b);
             break;
         case 2:
             r = publish_fixed_scenario_spawn_xyz_once_when_work_substate_zero(a, b);

@@ -1168,6 +1168,10 @@ actor_phase_sequence_motion02fd = 0x0054EA80; // type:func guess
 actor_motion02fe_phase_sequence = 0x0054EB70; // type:func guess
 // src: BEHAVIOUR walks to its stand spot then slides with a motion
 Char_WalkToSpotThenSlideWithMotion = 0x0054ECE0; // type:func
+// src: BEHAVIOUR like Char_WalkToSpotThenSlideWithMotion, for actions 0x3B and 0x14 (motion kind 0xB)
+Char_WalkToSpotThenSlideWithDoorMotion = 0x005FED60; // type:func
+// src: BEHAVIOUR like Char_WalkToSpotThenSlideWithDoorMotion, for actions 0x13 and 0x47
+Char_WalkToSpotThenSlideForActions13And47 = 0x005FE8F0; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: BEHAVIOUR plays one motion from a table with no blend, waits for it to end, then returns to standing
 Char_PlayShortMotionThenStand = 0x0054F060; // type:func
@@ -1976,8 +1980,8 @@ GammaHunter_CheckWaterEdge = 0x0057EB60; // type:func
 GammaHunter_CheckSavedPose = 0x0057ED50; // type:func guess
 // src: BEHAVIOUR slot 23 of the per-type table D_006DC970 (ENEMY_GAMMA_HUNTER); enters action 1 step 8
 GammaHunter_EnterStep8 = 0x0057EE10; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-request_related_actor_animation_crossing_sounds_for_six_motion_ids_candidate = 0x0057EE30; // type:func
+// src: BEHAVIOUR plays the sounds of six motions of a related actor as their listed frames pass (name from HAB3X 7755d1c1)
+Sound_PlayMotionCrossings = 0x0057EE30; // type:func
 // src: BEHAVIOUR Runs the Regis Licker for one frame: keeps its old angles, looks at its target, answers a hit, runs the function of its current action, moves it and tells the others what it did.
 RegisLicker_Update = 0x0057EFA0; // type:func
 // src: BEHAVIOUR Sets the Regis Licker up: its matrix, shadow and draw flags, then its first action: lying dead, waiting as long as its set says, or standing. In room 0x23 of scenario 2 it also gets a fixed height.
@@ -2377,8 +2381,8 @@ actor_action_three_secondary_dispatch = 0x005961F0; // type:func
 actor_action_four_secondary_dispatch = 0x00596660; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 enter_secondary_three_forced_zero_health = 0x00597310; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-restore_action_one_base_motion_after_actor_status_helper_three_candidate = 0x005973C0; // type:func
+// src: BEHAVIOUR clears the character's status (Char_Recover 3) and puts it back in action 1 with motion 0x2050 (name from HAB3X 7755d1c1)
+Char_RestoreBaseMotion = 0x005973C0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 Char_StepGetUp = 0x00597440; // type:func guess
 // src: BEHAVIOUR jumps, falls and is knocked down
@@ -2536,8 +2540,8 @@ publish_next_route_node_transition_after_edge_lookup_and_optional_resampling = 0
 wait_for_route_edge_then_transition_or_return_blocked_with_type_wait = 0x005A1000; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 service_bidirectional_route_edge_auxiliary_updates_before_node_transition = 0x005A1100; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-advance_record_work_timer_then_latch_class_selected_flag_and_clear_active_byte = 0x005A1260; // type:func
+// src: BEHAVIOUR counts a record's timer up, then sets its class's event flag and deactivates it (name from HAB3X 7755d1c1)
+Record_AdvanceWorkTimer = 0x005A1260; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 publish_fixed_scenario_spawn_xyz_when_record_gate_is_set = 0x005A12D0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -3492,6 +3496,8 @@ AlphaHunter_AppearAtStoredPlace = 0x005E28B0; // type:func guess
 tick_actor_60f710_primary_seven_endpoint_or_point_selected_interaction_candidate = 0x005E29E0; // type:func
 // src: BEHAVIOUR picks hurt step 0, 1, 2 or (in the air) 3 by hit strength (the community label was select_actor_60f710_primary_three_soft)
 AlphaHunter_StartHurt = 0x005E3590; // type:func
+// src: BEHAVIOUR answers a hit on the alpha hunter (AlphaHunter_Update calls it while a hit is pending), like Crow_TakeHit
+AlphaHunter_TakeHit = 0x005E31F0; // type:func
 // src: BEHAVIOUR picks hurt step 5, 6, 2 or (in the air) 7 by hit strength (the community label was select_actor_60f710_primary_three_strong_reaction_by_airborne_hitclass_candidate)
 AlphaHunter_StartStrongHurt = 0x005E3620; // type:func
 // src: BEHAVIOUR puts the hunter in the down action with a step picked by health and posture (the community label was select_actor_60f710_primary_four_health)
@@ -3871,8 +3877,6 @@ align_state64_play_two_descriptors_turn = 0x005FE350; // type:func guess
 play_visual36_descriptors125_126 = 0x005FE530; // type:func guess
 // src: COMMUNITY unverified community label (high)
 play_visual37_descriptorf6 = 0x005FE740; // type:func guess
-// src: COMMUNITY unverified community label (high)
-align_states13_47_and_interpolate_motion_offset_endpoint_candidate = 0x005FE8F0; // type:func
 // src: COMMUNITY unverified community label (high)
 run_state60_flagged_motion_recovery_timer_and_directional_finish_candidate = 0x005FF150; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -5030,8 +5034,8 @@ script_op_condition_any_actor_excluded_predicate = 0x006615C0; // type:func
 script_op_condition_selected_actor_room = 0x00661DE0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 script_op_condition_selected_actor = 0x00661E90; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-script_op_arm_type33_records_in_two_pools = 0x00661F20; // type:func
+// src: BEHAVIOUR room script command: arms the type 0x33 enemies with this owner id in the room records and in play (name from HAB3X 7755d1c1)
+Scr_ArmType33Enemies = 0x00661F20; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 script_op_disarm_type33_records = 0x006620E0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -7826,6 +7830,10 @@ Enemy_PickNpcTarget = 0x00604520; // type:func
 Effect_Alloc = 0x00620280; // type:func
 // src: BEHAVIOUR function: Sets how long the scissortail's new step lasts. (C name func_00629340; called by update_aligned_actor, initialize_actor_655560_variant_resources_bounds_support_and_entry_state_candidate; src
 Scissortail_SetStepTimers = 0x00629340; // type:func
+// src: BEHAVIOUR answers a hit on the scissortail (update_aligned_actor calls it while a hit is pending), like Crow_TakeHit
+Scissortail_TakeHit = 0x006295B0; // type:func
+// src: BEHAVIOUR turns the scissortail from a wall or drop ahead; its walk and chase steps call it
+Scissortail_TurnFromWallAhead = 0x0062A8A0; // type:func
 // src: BEHAVIOUR function: Builds the scissortail's matrix from how it is turned and applies the movement waiting for it. (C name func_00629B30; called by update_aligned_actor, func_00629C30; src/both_games/game/enemi
 Scissortail_BuildMatrixAndMove = 0x00629B30; // type:func
 // src: BEHAVIOUR body: walks gNpcList and returns the active NPC whose npcModel equals the id, else NULL
@@ -7906,6 +7914,8 @@ Zombie_LieThenStart = 0x00673970; // type:func
 Zombie_LieThenStartOtherPose = 0x00673AC0; // type:func
 // src: BEHAVIOUR function: Turns the zombie to the door and walks it to the standing place in front of it. (C name func_00673CA0; table 6E5690[1]; src/file1_only/game/enemies/zombie/zombie_4.c:790; File 2: C name func
 Zombie_WalkToDoorSpot = 0x00673CA0; // type:func
+// src: BEHAVIOUR action 7 door step: tests the zone ahead and picks the next door step, like Zombie_ComeInDoorStart
+Zombie_ChooseDoorStep = 0x00673DB0; // type:func
 // src: BEHAVIOUR function: After a wait, the zombie passes through the door into the next room. (C name func_006741A0; table 6E5690[3]; src/file1_only/game/enemies/zombie/zombie_2.c:933; File 2: C name func_00682E20; 
 Zombie_LeaveByDoor = 0x006741A0; // type:func
 // src: BEHAVIOUR function: The zombie waits at a door and picks what to do by the door's state. (C name func_00674260; table 6E5690[4]; src/file1_only/game/enemies/zombie/zombie_6.c:169)

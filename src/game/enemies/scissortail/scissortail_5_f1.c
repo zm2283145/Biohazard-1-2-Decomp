@@ -24,7 +24,7 @@ extern SpeedRow gEnemySpeeds[];
 s16 S16_ClampAbs(s16 v, s16 lim);
 void activate_actor_animation_track_banks(void *o);   /* a DrawObjFull or a Thing */
 s32 func_00346C50(const f32 *a, const f32 *b);
-void func_0062A8A0(Thing *t);
+void Scissortail_TurnFromWallAhead(Thing *t);
 void Enemy_UpdateChaseGoal(Thing *t, s32 a);
 void run_phase_a_motion6_then_clear_phase_after_positive_completion(Thing *t);
 void select_actor_target_response_then_adjust_approach_turn_and_restore_phase(Thing *t);
@@ -72,7 +72,7 @@ void chase_target_using_motion8_route_goal(Thing *o) {
             } else {
                 o->rot[1] += S16_ClampAbs(o->targetAngle, o->turnSpeed);
             }
-            func_0062A8A0(o);
+            Scissortail_TurnFromWallAhead(o);
         }
         tick_actor_animation_tracks_candidate(o, gEnemySpeeds[o->speedRow].col0);
         break;
@@ -115,7 +115,7 @@ void chase_target_using_motion9_route_goal(Thing *o) {
             } else {
                 o->rot[1] += S16_ClampAbs(o->targetAngle, o->turnSpeed2);
             }
-            func_0062A8A0(o);
+            Scissortail_TurnFromWallAhead(o);
         }
         tick_actor_animation_tracks_candidate(o, gEnemySpeeds[o->speedRow].col1);
         break;
@@ -144,7 +144,7 @@ void retreat_with_motion8_opposite_target(Thing *o) {
             select_actor_target_response_then_adjust_approach_turn_and_restore_phase(o);
         } else {
             o->rot[1] += S16_ClampAbs(o->targetAngle + 0x8000, o->turnSpeed);
-            func_0062A8A0(o);
+            Scissortail_TurnFromWallAhead(o);
         }
         tick_actor_animation_tracks_candidate(o, gEnemySpeeds[o->speedRow].col0);
         break;
@@ -172,7 +172,7 @@ void retreat_with_motion9_opposite_target(Thing *o) {
             select_actor_target_response_then_adjust_approach_turn_and_restore_phase(o);
         } else {
             o->rot[1] += S16_ClampAbs(o->targetAngle + 0x8000, o->turnSpeed2);
-            func_0062A8A0(o);
+            Scissortail_TurnFromWallAhead(o);
         }
         tick_actor_animation_tracks_candidate(o, gEnemySpeeds[o->speedRow].col1);
         break;

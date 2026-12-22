@@ -194,7 +194,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `script_op_set_selected_actor_flag400` | Script command: sets flag 0x400 on the selected actor and closes the gameplay interface |
 | `script_op_set_bounded_actor_flag80000` | Script command: sets flag 0x80000 on one of the four player actors (4 means the selected one) |
 | `script_op_condition_selected_actor` | Script condition: skips the false branch when the selected actor has flag 0x80 set |
-| `script_op_arm_type33_records_in_two_pools` | Arms the type 0x33 enemies with this owner id in the room records and on the actors already in play |
+| `Scr_ArmType33Enemies` | Arms the type 0x33 enemies with this owner id in the room records and on the actors already in play |
 | `script_op_set_armed_type33_toggle` | Script command: switches the armed type 0x33 enemies with the given id on or off, in the room's records and in the things placed from them |
 | `script_op_resource_signed_byte_adapter` | Script command: sets or clears the glint on an item place |
 | `script_op_secondary_noop_192` | Returns 0 |
