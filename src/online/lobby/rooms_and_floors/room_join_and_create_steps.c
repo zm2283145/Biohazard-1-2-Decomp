@@ -294,7 +294,7 @@ void func_005ACCE0(NetFrontWork *w) {
         case 0:
             w->step3++;
             SoftKeyboard_pos_set(76.0f, 0x118);
-            SoftKeyboard_set(BY_GAME(0, 2), 0, 0x14, (char *)D_005FFF52);
+            SoftKeyboard_set(BY_GAME(0, 2), 0, JP_US(0x14, 0xF), (char *)D_005FFF52);
             break;
         case 1:
             w->step3 = 3;

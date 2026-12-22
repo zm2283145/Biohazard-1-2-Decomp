@@ -624,7 +624,7 @@ void func_005A9570(s32 other, u8 kind) {
 #ifdef VERSION_F2
         ui_draw_set_size(0x14);
 #endif
-        draw_lobby_text(0xBE, y, 2, D_005FA1B0);
+        draw_lobby_text(JP_US(0xBE, 0xFF), y, 2, D_005FA1B0);
     } else {
         switch (kind) {
         case 1:
@@ -641,6 +641,6 @@ void func_005A9570(s32 other, u8 kind) {
 #ifdef VERSION_F2
         ui_draw_set_size(0x14);
 #endif
-        draw_lobby_text(0xDC, y, 2, D_005FA1D0);
+        draw_lobby_text(JP_US(0xDC, 0xFF), y, 2, D_005FA1D0);
     }
 }

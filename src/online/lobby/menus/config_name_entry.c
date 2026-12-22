@@ -25,8 +25,8 @@ typedef struct NameEditor {
 /* The saved configurations, as far as their names. */
 typedef struct ConfigList {
     u8 used;                    /* 0x00: nonzero once a configuration is saved */
-    u8 pad1[0x24 - 1];
-    char names[1][0x14];        /* 0x24 */
+    u8 pad1[JP_US(0x24, 0x44) - 1];
+    char names[1][0x14];        /* 0x24, US File 1 0x44 */
 } ConfigList;
 
 extern ConfigList D_0062DCF0;

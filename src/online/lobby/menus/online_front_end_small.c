@@ -1269,7 +1269,7 @@ void func_00541ED0(u8 *w) {
     NetWidget *o;
     s32 i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < JP_US(4, 3); i++) {  /* the US screen has three lines */
         o = (NetWidget *)allocate_first_free_overlay_callback();
         if (o == NULL) {
             return;
@@ -1280,7 +1280,7 @@ void func_00541ED0(u8 *w) {
         o->x = 0xC0;
         o->y = D_0023B3F0[i];
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < JP_US(4, 3); i++) {  /* the US screen has three lines */
         o = (NetWidget *)allocate_first_free_overlay_callback();
         if (o == NULL) {
             return;
@@ -1295,7 +1295,7 @@ void func_00541ED0(u8 *w) {
         o->task = (void *)func_00542140;
         o->channel = 1;
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < JP_US(4, 3); i++) {  /* the US screen has three lines */
         o = (NetWidget *)allocate_first_free_overlay_callback();
         if (o == NULL) {
             return;
@@ -2017,14 +2017,14 @@ void func_00542F40(NetFrontWork *w) {
     }
     ui_draw_set_color(0);
     ui_draw_set_size(0x14);
-    draw_lobby_text(0x10E, 0x6AD, 2, D_005ED648);
+    draw_lobby_text(JP_US(0x10E, 0x127), 0x6AD, 2, D_005ED648);
     ui_draw_set_size(0x10);
     draw_lobby_text(0xE8, 0x88, 2, D_005ED658);
     draw_lobby_text(0x168, 0xC0, 2, D_005ED660);
     draw_lobby_text(0x198, 0xD0, 2, D_005ED670);
     draw_lobby_text(0x158, 0xE8, 2, D_005ED678);
     draw_lobby_text(0x198, 0xF8, 2, D_005ED670);
-    draw_lobby_text(0x122, 0x118, 2, D_005ED688);
+    draw_lobby_text(JP_US(0x122, 0x131), 0x118, 2, D_005ED688);
     ui_draw_set_size(0x14);
     draw_lobby_text(0x78, 0x138, 2, D_005ED690);
     draw_lobby_text(0x78, 0x14E, 2, D_005ED6B0);
@@ -4582,7 +4582,7 @@ void show_timed_message(s8 *w) {
     case 0:
         w[0xF]++;
         *(s16 *)(w + 0x16) = 0x12C;
-        create_modal_for_tagged_text(0, w + BY_GAME(0x5C8, 0x5E4));
+        create_modal_for_tagged_text(0, w + BY_GAME(JP_US(0x5C8, 0x5D0), 0x5E4));
         enable_special_black_overlay_pass();
         fade_screen_in(0, 0xA);
         break;
@@ -4734,7 +4734,7 @@ s32 choose_config_and_route(void *w, s8 *s) {
             s[1]++;
             *(s32 *)(s + 0x18) = 2;
             request_bank12_sound_by_event(1);
-            strcpy(D_0062E124, (char *)(D_0062DCF0 + s[BY_GAME(6, 7)] * 0x14 + 0x24));
+            strcpy(D_0062E124, (char *)(D_0062DCF0 + s[BY_GAME(6, 7)] * 0x14 + JP_US(0x24, 0x44)));
         }
         break;
     case 1:
@@ -4745,8 +4745,8 @@ s32 choose_config_and_route(void *w, s8 *s) {
     case 2: {
         s8 *host = (s8 *)D_0062DCF0;
 
-        if (D_0062DCF4[s[BY_GAME(6, 7)] * 8] == 0) {
-            if (host[s[BY_GAME(6, 7)] * 0x14 + 0x24] == 0) {
+        if (D_0062DCF4[s[BY_GAME(6, 7)] * JP_US(8, 16)] == 0) {
+            if (host[s[BY_GAME(6, 7)] * 0x14 + JP_US(0x24, 0x44)] == 0) {
                 s[0] = 3;
                 s[1] = 0;
                 s[2] = 0;

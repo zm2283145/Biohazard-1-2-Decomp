@@ -1,6 +1,7 @@
 /* BOTH GAMES | online > lobby > rooms and floors > room_list_and_entry_widgets.c */
 /* NETWK.BIN: the widgets of the room list and of the room entry dialog. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "capcom/sk_g.h"
 #include "netwk_front.h"
@@ -499,7 +500,7 @@ void draw_room_entry_page(s8 *w) {
     } else {
         ui_draw_set_color(0);
     }
-    draw_lobby_text(0x11C, 0x16E, 0, D_005DE1F0[0][0]);
+    draw_lobby_text(JP_US(0x11C, 0x125), 0x16E, 0, D_005DE1F0[0][0]);
 }
 
 /* The room entry dialog's frames (kind 0: the questions; 2: the texts), lit ones
