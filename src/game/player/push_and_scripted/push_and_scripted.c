@@ -1827,8 +1827,18 @@ void validate_room_object_play_descriptor21c(DrawObjFull *o) {
     }
 }
 
+#ifdef VERSION_F2
+extern char D_00752E00[];
+extern char D_00752B48[];
+extern char D_00752B58[];
+extern s32 D_0048BF78[];
+s32 printf(const char *fmt, ...);
+u8 func_0068C420(u8 id);
+#endif
+
 /* Plays the room grid object's sound and motion D_006DC370, sends request 4 about the object, then stands.
-   File 1 only. */
+   File 2 clears its own status bit, asks its own copy of the object parameter and logs step 1, naming the box master.
+   Both games. */
 void request_room_object_sound(DrawObjFull *o) {
     u8 slot;
     s32 param;
@@ -1836,7 +1846,7 @@ void request_room_object_sound(DrawObjFull *o) {
     o->moveFlags |= 0xC;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
-        o->status &= ~0x4000000;
+        o->status &= ~VER(0x4000000, 0x20000000);
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
@@ -1850,7 +1860,7 @@ void request_room_object_sound(DrawObjFull *o) {
     }
     slot = o->unkCB0;
     if (gRoomObjects[slot].active == 0 || !(gRoomObjects[slot].flags & 1) || gRoomObjects[slot].unk28 == 0) {
-        o->status &= ~0x4000000;
+        o->status &= ~VER(0x4000000, 0x20000000);
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
@@ -1871,10 +1881,14 @@ void request_room_object_sound(DrawObjFull *o) {
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        param = get_room_grid_object_type_param5(o->unkCB0);
+        param = VER(get_room_grid_object_type_param5, func_0068C420)(o->unkCB0);
         request_bank2_sound_unremapped(gRoomObjects[o->unkCB0].pos, 0x1C, (u8)param);
     case 1:
         o->act[2]++;
+#ifdef VERSION_F2
+        /* File 2 logs the step, naming the box's master. */
+        printf(D_00752E00, D_0048BF78[0], o->kind, o->status & 0x20000000 ? D_00752B48 : D_00752B58);
+#endif
         clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 4, o->unkCB0);
         or_primary_animation_track_flags_82(o);
         Char_StartMotionRef(o, 0.0f, 10.0f, D_006DC370);
@@ -1885,7 +1899,7 @@ void request_room_object_sound(DrawObjFull *o) {
         }
         break;
     case 3:
-        o->status &= ~0x4000000;
+        o->status &= ~VER(0x4000000, 0x20000000);
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
@@ -1899,13 +1913,24 @@ void request_room_object_sound(DrawObjFull *o) {
     }
 }
 
+#ifdef VERSION_F2
+extern char D_00752E40[];
+extern char D_00752E80[];
+extern char D_00752B48[];
+extern char D_00752B58[];
+extern s32 D_0048BF78[];
+s32 printf(const char *fmt, ...);
+void func_0068BB30(u8 id, DrawObjFull *o);
+#endif
+
 /* Sends request 4 about the room grid object o uses, plays motion D_006DC378, then stands.
-   File 1 only. */
+   File 2 clears its own status bit and sends the message in step 0, logging around it and handing the slot to func_0068BB30, before it starts the motion.
+   Both games. */
 void send_object_action4_play_descriptor21d(DrawObjFull *o) {
     o->moveFlags |= 0xD;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
-        o->status &= ~0x4000000;
+        o->status &= ~VER(0x4000000, 0x20000000);
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
@@ -1918,6 +1943,27 @@ void send_object_action4_play_descriptor21d(DrawObjFull *o) {
         return;
     }
     switch (o->act[2]) {
+#ifdef VERSION_F2
+    /* File 2 sends the message in step 0, logging around it and handing the slot to func_0068BB30, and only then
+       starts the motion. */
+    case 0:
+        o->act[2]++;
+        printf(D_00752E40, D_0048BF78[0], o->kind, o->status & 0x20000000 ? D_00752B48 : D_00752B58);
+        clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 4, o->unkCB0);
+        printf(D_00752E80, D_0048BF78[0], o->kind, o->status & 0x20000000 ? D_00752B48 : D_00752B58);
+        func_0068BB30(o->unkCB0, o);
+    case 1:
+        o->motionKind = 8;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->act[2]++;
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 10.0f, D_006DC378);
+        break;
+#else
     case 0:
         o->motionKind = 8;
         o->unkD10[0] = 1;
@@ -1932,13 +1978,14 @@ void send_object_action4_play_descriptor21d(DrawObjFull *o) {
         or_primary_animation_track_flags_82(o);
         Char_StartMotionRef(o, 0.0f, 10.0f, D_006DC378);
         break;
+#endif
     case 2:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
             o->act[2] = 0xFF;
         }
         break;
     case 0xFF:
-        o->status &= ~0x4000000;
+        o->status &= ~VER(0x4000000, 0x20000000);
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
@@ -2129,16 +2176,26 @@ void func_005FD920(DrawObjFull *o) {
 }
 #endif
 
+#ifdef VERSION_F2
+extern char D_00752F60[];
+extern char D_00752B48[];
+extern char D_00752B58[];
+extern s32 D_0048BF78[];
+s32 printf(const char *fmt, ...);
+void func_0068BB30(u8 id, DrawObjFull *o);
+#endif
+
 /* Ends o's push of a room grid object: turns o square to the grid and holds motion D_006DC388; when the object is
    gone o stands.
-   File 1 only. */
+   File 2 clears its own status bit and, instead of telling the room grid, logs the step (naming the box master) and hands the slot to func_0068BB30.
+   Both games. */
 void finish_shared_room_object_descriptor21b(DrawObjFull *o) {
     u8 slot;
 
     o->moveFlags |= 0xD;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
-        o->status &= ~0x4000000;
+        o->status &= ~VER(0x4000000, 0x20000000);
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
@@ -2152,7 +2209,7 @@ void finish_shared_room_object_descriptor21b(DrawObjFull *o) {
     }
     slot = o->unkCB0;
     if (gRoomObjects[slot].active == 0 || !(gRoomObjects[slot].flags & 1) || gRoomObjects[slot].unk28 == 0) {
-        o->status &= ~0x4000000;
+        o->status &= ~VER(0x4000000, 0x20000000);
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
@@ -2173,11 +2230,17 @@ void finish_shared_room_object_descriptor21b(DrawObjFull *o) {
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
+#ifdef VERSION_F2
+        /* File 2 logs it (naming the box's master) and hands the slot to its own message. */
+        printf(D_00752F60, D_0048BF78[0], o->kind, o->status & 0x20000000 ? D_00752B48 : D_00752B58);
+        func_0068BB30(o->unkCB0, o);
+#else
         if (o->status & 0x4000000) {
             decay_room_grid_object_request_and_clear_transition_direction_candidate(o->unkCB0);
             publish_room_grid_object_center(o->unkCB0);
             serialize_actor_state_message_candidate(o, 9);
         }
+#endif
     case 1:
         o->act[2]++;
         o->unk92 = (o->unk92 + 0x2000) & 0xC000;

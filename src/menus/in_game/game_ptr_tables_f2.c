@@ -1394,14 +1394,8 @@ u32 D_00751FD0[8] = {
     0x005C7F8CU, 0x005C7FD8U, 0x005C7FF4U, 0x005C806CU, 0x005C80ECU, 0x005C81BCU, 0x00000000U, 0x00000000U,
 };
 
-u32 D_007521C0[8] = {
-    0x005CC640U, 0x005CC64CU, 0x005CC65CU, 0x005CC66CU, 0x005CC674U, 0x005CC684U, 0x005CC694U, 0x00000000U,
-};
-
-u32 D_007521E0[8] = {
-    0x005CC5B0U, 0x005CC5C0U, 0x005CC5CCU, 0x005CC5D8U, 0x005CC5E0U, 0x005CC5ECU, 0x005CC5F8U, 0x00000000U,
-};
-
+/* D_007521C0 is the jump table of TalkCond_PartnerState, built from C. */
+/* D_007521E0 is the jump table of TalkCond_PartnerState, built from C. */
 /* D_007523E0 is the jump table of GamePhase_PlayMessage, built from C. */
 
 u32 D_00752470[20] = {

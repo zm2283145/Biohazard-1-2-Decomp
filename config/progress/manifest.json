@@ -1,5 +1,5 @@
 {
-  "inputs": "dba5c9018c93615f8e73e6faaa78c6383cd8e56e7a962b6e2d62cca6f7b16aba",
+  "inputs": "5b696388b3e5bd2e49ee25240a827c796239e3ab1ca505fcc8a82fcc896a34ff",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -81699,8 +81699,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "8848c5fe5df18a6453101234f07cdd8ed0ee449b34277361b1ba9bd4010c9869",
-    "audit": "8c650e4877dafe76c95b97b1ea4781d219b50a03bbb3fad50a726de33ce9dc6d",
+    "report": "28dfb51bb33f0a1dbd51835de77cf6196e91f3305f3464e6badec24aea246c56",
+    "audit": "6a84b49c444614a95cd894970280f0be2bc0540a70121ec887e10d4128aff712",
     "tables": {
       "main": [
         {
@@ -139039,16 +139039,14 @@
           "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "TalkCond_PartnerState",
           "address": 7676352,
-          "size": 32
+          "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "TalkCond_PartnerState",
           "address": 7676384,
-          "size": 32
+          "size": 28
         },
         {
           "name": "func_005CC6C0",

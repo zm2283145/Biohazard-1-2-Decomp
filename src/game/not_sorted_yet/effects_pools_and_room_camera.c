@@ -268,8 +268,13 @@ void Char_StartStepDFSynced(DrawObjFull *o) {
     serialize_actor_state_message_candidate(o, 3);
 }
 
+#ifdef VERSION_F2
+void start_actor_ce8_highbyte_increase(DrawObjFull *o, s32 a, s32 b);
+#endif
+
 /* Plays a short motion from a table without a blend, waits for it to end, then makes the character stand.
-   File 1 only. */
+   File 2 also starts a timer (15 or 30 frames by the frame rate) and ends in step 0xFF.
+   Both games. */
 void Char_PlayShortMotionThenStand(DrawObjFull *o) {
     o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
@@ -285,6 +290,9 @@ void Char_PlayShortMotionThenStand(DrawObjFull *o) {
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
+#ifdef VERSION_F2
+        start_actor_ce8_highbyte_increase(o, 0, gOptions.halfRate ? 15 : 30); /* File 2 only */
+#endif
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
@@ -293,10 +301,14 @@ void Char_PlayShortMotionThenStand(DrawObjFull *o) {
         break;
     case 2:
         if (tick_actor_animation_tracks_candidate(o, 1.0f)) {
+#ifdef VERSION_F2
+            o->act[2] = 0xFF; /* File 2 ends in step 0xFF */
+#else
             o->act[2]++;
+#endif
         }
         break;
-    case 3:
+    case VER(3, 0xFF):
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;

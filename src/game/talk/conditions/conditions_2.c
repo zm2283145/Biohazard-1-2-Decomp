@@ -70,7 +70,8 @@ s32 TalkCond_Random(TalkCond *c, DrawObjFull *p) {
 }
 
 /* Kind 0x16: the state (0xBA0) of the one p talks to (0xDC2: a player, or an NPC by id).
-   File 1 only. */
+   File 2 keeps its own status bits and has a seventh state (bit 0x20).
+   Both games. */
 s32 TalkCond_PartnerState(TalkCond *c, DrawObjFull *p) {
     DrawObjFull *q;
     s32 f;
@@ -90,7 +91,7 @@ s32 TalkCond_PartnerState(TalkCond *c, DrawObjFull *p) {
     if (c->not== 0) {
         switch (c->val) {
         case 0:
-            return !((f & 0x33) != 0);
+            return !((f & VER(0x33, 0x6B)) != 0);
         case 1:
             return (f & 1) != 0;
         case 2:
@@ -98,16 +99,20 @@ s32 TalkCond_PartnerState(TalkCond *c, DrawObjFull *p) {
         case 3:
             return 0;
         case 4:
-            return (f & 0x10) != 0;
+            return (f & VER(0x10, 0x8)) != 0;
         case 5:
+            return (f & VER(0x20, 0x40)) != 0;
+#ifdef VERSION_F2
+        case 6:
             return (f & 0x20) != 0;
+#endif
         default:
             return 0;
         }
     } else if (c->not== 1) {
         switch (c->val) {
         case 0:
-            return (f & 0x33) != 0;
+            return (f & VER(0x33, 0x6B)) != 0;
         case 1:
             return !((f & 1) != 0);
         case 2:
@@ -115,9 +120,13 @@ s32 TalkCond_PartnerState(TalkCond *c, DrawObjFull *p) {
         case 3:
             return 0;
         case 4:
-            return !((f & 0x10) != 0);
+            return !((f & VER(0x10, 0x8)) != 0);
         case 5:
+            return !((f & VER(0x20, 0x40)) != 0);
+#ifdef VERSION_F2
+        case 6:
             return !((f & 0x20) != 0);
+#endif
         default:
             return 0;
         }

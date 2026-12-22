@@ -42,7 +42,7 @@ void tick_actor_6ffca0_saved_pose_primary(Thing *t);
 void run_enemy_action_handler(Thing *t);
 void func_0060FFA0(ActorD *a);
 void func_005F8070(Thing *t);
-void func_00674C50(Thing *t);
+void Zombie_Update(Thing *t);
 void Dog_Update(Thing *t);
 void Enemy_RunActionByParity(Thing *t);
 void func_005B5760(Thing *t);

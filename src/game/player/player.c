@@ -3413,7 +3413,8 @@ void Player_SetStickButtons(DrawObjFull *o) {
 /* Whether the player may be interrupted (by act/step) in its current action. */
 
 /* likely: Char_IsMinorStepChange (medium; Player_Step sends no message for these changes)
-   File 1 only. */
+   File 2 does not let action 1 steps 0xC to 0xE or 0x32 through, and in action 2 takes step 0x32 instead of 7.
+   Both games. */
 s32 test_actor_action_one_or_two_substate_context_admission_candidate(DrawObjFull *o, u8 act, u8 step) {
     switch (o->act[0]) {
     case 1:
@@ -3430,10 +3431,12 @@ s32 test_actor_action_one_or_two_substate_context_admission_candidate(DrawObjFul
         case 0x9:
         case 0xA:
         case 0xB:
+#ifdef VERSION_F1 /* not in File 2 */
         case 0xC:
         case 0xD:
         case 0xE:
         case 0x32:
+#endif
         case 0x98:
         case 0x99:
         case 0x9A:
@@ -3516,10 +3519,15 @@ s32 test_actor_action_one_or_two_substate_context_admission_candidate(DrawObjFul
             break;
         case 0:
         case 1:
+#ifdef VERSION_F1
         case 7:
+#endif
         case 5:
         case 6:
         case 10:
+#ifdef VERSION_F2 /* File 2 lets 0x32 through here instead of 7 */
+        case 0x32:
+#endif
             return 1;
         }
         break;
@@ -4747,7 +4755,8 @@ void Task_HideTakenItem(HandTask *t);
 /* Action 1/0x2F: taking item unkC7F in hand (Char_StartUseItem): (0) the motion, the item into the
    hand (or put away if it's the one held), its effect's frames; (1) until the motion ends, then
    standing (or action 0x40 if asked).
-   File 1 only. */
+   File 2 can also go on to step 0x3E.
+   Both games. */
 void Char_StepTakeInHand(DrawObjFull *o) {
     s16 *e;
     s32 n;
@@ -4806,6 +4815,15 @@ void Char_StepTakeInHand(DrawObjFull *o) {
         Char_StartMotion(o, 0x2051, 0.0f, 20.0f);
         /* match: written as a switch */
         switch (o->act[3]) {
+#ifdef VERSION_F2
+        case 0x3E: /* File 2 can also go on to step 0x3E */
+            o->act[0] = 1;
+            o->act[1] = 0x3E;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            break;
+#endif
         case 0x40:
             o->act[0] = 1;
             o->act[1] = 0x40;

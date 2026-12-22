@@ -57,7 +57,7 @@ s16 D_00719150[66] = {
 EnemyStep D_00719220[47] = {
     /* Default */               (EnemyStep)func_0060FFA0,
     /* Licker */                func_005F8070,
-    /* Zombie */                func_00674C50,
+    /* Zombie */                Zombie_Update,
     /* Dog */                   Dog_Update,
     /* Rat */                   Enemy_RunActionByParity,
     /* Crow */                  func_005B5760,

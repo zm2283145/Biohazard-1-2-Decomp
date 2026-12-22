@@ -26,7 +26,7 @@ void or_primary_animation_track_flags_82(ActorF2 *a);
 s32 Char_TakeMotionChange(ActorF2 *a);
 void Char_SaveStart(ActorF2 *a);
 s32 clear_motion_links_over_node_tree(void *node);
-void func_0063FBF0(ActorF2 *a);
+void Player_RoomStartOwn(ActorF2 *a);
 void func_0063FE30(ActorF2 *a);
 void refresh_single_actor_active_room_transition_candidate(ActorF2 *a, s32 mode);
 void Actor_PlayKindSound();
@@ -143,7 +143,7 @@ void func_0057CC60(ActorF2 *a, s16 motion, f32 start, f32 blend);
 
 /* Resets an actor's per-room state when it changes rooms: clears its flags and speed, clears its twelve motion layers,
    clears the link words at 0xCF0 to 0xCF8 and the transition flags, then enters the room the way the session mode calls
-   for (func_0063FBF0 or func_0063FE30) and tells the session.
+   for (Player_RoomStartOwn or func_0063FE30) and tells the session.
    File 2 only. */
 void func_00640100(ActorF2 *a) {
     u32 i;
@@ -176,7 +176,7 @@ void func_00640100(ActorF2 *a) {
         }
         if (is_session_offline() == 1) {
             if (a->kind == 0) {
-                func_0063FBF0(a);
+                Player_RoomStartOwn(a);
             } else {
                 func_0063FE30(a);
             }
@@ -184,7 +184,7 @@ void func_00640100(ActorF2 *a) {
                 refresh_single_actor_active_room_transition_candidate(a, 0);
             }
         } else if (a->kind == gGamePlayerNo[0]) {
-            func_0063FBF0(a);
+            Player_RoomStartOwn(a);
         } else {
             func_0063FE30(a);
         }

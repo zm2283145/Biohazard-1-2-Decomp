@@ -225,6 +225,9 @@ void play_action2a_descriptor709270(DrawObjFull *o) {
 
 extern u8 D_006D5950[];
 extern f32 D_00239D30;
+#ifdef VERSION_F2
+extern f32 D_00239CB0; /* the same 2 pi, where File 2 keeps it */
+#endif
 f32 flvecCalcDistance(f32 *a, f32 *b);
 void flvecRotY(f32 *v, f32 a);
 void flCalcTransVelocity(f32 a, f32 b, f32 *v, void *m);
@@ -238,7 +241,9 @@ extern u8 gOptionsHalfRate[];
 /* Motion kind 0x30 at a spot 10 ahead of it: walks there (unless within 40), then slides into place on motion
    D_006D5950. Past frame 130 of it, step 2 goes on to action one state 0xC1, step 3 to 0xBF and step 4 to 0xC0
    (the last two telling the others).
-   File 1 only. */
+   File 2 starts the slide with a blend of -16 or -8, by the byte at 0xBB2, and reads
+   its own copy of 2 pi.
+   Both games. */
 void Char_SlideIntoSpotThenEndState(DrawObjFull *o) {
     f32 w[3];
     f32 v[3];
@@ -273,7 +278,7 @@ void Char_SlideIntoSpotThenEndState(DrawObjFull *o) {
         w[0] = 10.0f;
         w[2] = 0.0f;
         w[1] = 0.0f;
-        flvecRotY(w, D_00239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(w, VER(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f);
         ((Vec3 *)o->moveStart)->x += ((Vec3 *)w)->x;
         ((Vec3 *)o->moveStart)->y += ((Vec3 *)w)->y;
         ((Vec3 *)o->moveStart)->z += ((Vec3 *)w)->z;
@@ -292,12 +297,12 @@ void Char_SlideIntoSpotThenEndState(DrawObjFull *o) {
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
-        Char_StartMotionRef(o, D_006D5950, 0.0f, 10.0f);
+        Char_StartMotionRef(o, D_006D5950, 0.0f, VER(10.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f));
         *(Vec3 *)o->moveSum = *(Vec3 *)o->pos;
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptionsHalfRate[0] ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, D_00239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(v, VER(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f);
         ((Vec3 *)o->moveStart)->x += ((Vec3 *)v)->x;
         ((Vec3 *)o->moveStart)->y += ((Vec3 *)v)->y;
         ((Vec3 *)o->moveStart)->z += ((Vec3 *)v)->z;

@@ -92,13 +92,29 @@ void Char_UpdateFace(void *o);
 s32 is_locally_controlled_actor(DrawObjFull *p);
 void flMemcpy(void *dst, void *src, s32 size);
 
+#ifdef VERSION_F2
+void func_0068B8E0(void);
+void set_players_area_mode(void);
+void kill_player_actor(s32 restore);
+#endif
+
 /* Us (or, online, a player of this machine).
-   File 1 only. */
+   File 2 clears the reservations only for a player, also resets the area mode, and uses its own status bits.
+   Both games. */
 void Player_RoomStartOwn(DrawObjFull *p) {
     p->room = gOptions.room;
     p->visible = 1;
     if (is_session_offline() == 1) {
+#ifdef VERSION_F2
+        /* File 2 clears the reservations only for a player, and resets the area's mode. */
+        if (p->isNpc == 0) {
+            ItemSlot_ClearAllReservations();
+            func_0068B8E0();
+        }
+        set_players_area_mode();
+#else
         ItemSlot_ClearAllReservations();
+#endif
     }
     if (p->character == 2 && p->isNpc == 0) {
         deactivate_type_four_position_records(p->character);
@@ -123,12 +139,12 @@ void Player_RoomStartOwn(DrawObjFull *p) {
             p->flags |= 4;
             return;
         }
-        if (p->status & 0x40000) {
-            force_player_terminal_state(0);
+        if (p->status & VER(0x40000, 0x100000)) {
+            VER(force_player_terminal_state, kill_player_actor)(0);
             serialize_actor_state_message_candidate(p, 1);
             return;
         }
-        if (p->status & 0x4A0) {
+        if (p->status & VER(0x4A0, 0x70)) {
             Char_DropHeldItems(p, 0);
             p->motionKind = 0xA0;
             p->act[0] = 4;
@@ -136,11 +152,11 @@ void Player_RoomStartOwn(DrawObjFull *p) {
             p->act[2] = 0;
             p->act[3] = 0;
             Char_SaveStart(p);
-            p->status |= 0x1000;
+            p->status |= VER(0x1000, 0x400000);
             serialize_actor_state_message_candidate(p, 1);
             return;
         }
-        if (p->hp == 0 && !(p->status & 0x18)) {
+        if (p->hp == 0 && !(p->status & VER(0x18, 0x8))) {
             Char_PickEndAction(p, 0);
             return;
         }
