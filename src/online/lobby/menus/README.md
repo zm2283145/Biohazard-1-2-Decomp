@@ -580,7 +580,8 @@ Drafts that do not match the game yet: `NetScreens_LoadTextures`.
 | `draw_popup_menu_and_help` | Draws the popup menu's list of items, the chosen one highlighted, and item n's two lines of help |
 | `draw_text_segments` | Draws the parsed segments (up to 30): applies each one's layout flags (alignment, size, colour, line breaks), then the text |
 
-Drafts that do not match the game yet: `split_text_into_segments`.
+Drafts that do not match the game yet: `split_text_into_segments`, `func_00549CE0` (the lobby's light picker, 2 words
+long).
 
 ### [option_screen_f2.c](option_screen_f2.c)
 

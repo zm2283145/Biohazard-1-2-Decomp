@@ -3782,7 +3782,7 @@ void invoke_overlay_callbacks(void) {
     }
 }
 
-void func_00549CE0(u8 *, u32);
+void func_00549CE0();
 void prepare_avatar_bone_matrices_and_submit_visible_submeshes(void *obj, u8 *shown);
 extern s8 D_0062E67A[];
 
@@ -4443,6 +4443,115 @@ f32 func_00549C10(f32 *l, f32 *p) {
     return r;
 }
 
+/* One of the eight scene lights (0x38 bytes, filled by func_00549BA0): its colour, a second colour, its position and
+   its range. */
+typedef struct {
+    u8 used;
+    u8 unk1[3];
+    f32 col[4];             /* 0x04 */
+    f32 col2[4];            /* 0x14 */
+    f32 pos[3];             /* 0x24 */
+    f32 range;              /* 0x30 */
+    f32 unk34;
+} NetSceneLight;
+
+/* A light as the render state takes it (flSetRenderState 0x5B and 0x5C; 0x68 bytes). */
+typedef struct {
+    s32 unk0;
+    f32 col[3];             /* 0x04 */
+    f32 unk10[5];
+    f32 col2[3];            /* 0x24 */
+    f32 unk30[4];
+    Vec3 pos;               /* 0x40 */
+    f32 unk4C;
+    f32 range;              /* 0x50 */
+    f32 unk54[5];
+} NetRenderLight;
+
+static inline void Light_ClearBytes(void *dst, s32 n) {
+    u8 *p = dst;
+    s32 left = n;
+
+    if (p != NULL) {
+        do {
+            *p++ = 0;
+        } while (--left != 0);
+    }
+}
+
+typedef struct { s8 k[2]; } LightPick;
+extern LightPick D_0023B588;
+typedef struct { f32 v[2]; } LightWeights;      /* {-1, -1}: no light picked */
+
+#ifdef NON_MATCHING /* 2 words long (157 against 155): the second loop indexes the picks with a separate add and
+                       recounts the light number after the memset, where the original reuses it */
+/* Picks the two lights that shine most on p (func_00549C10) among the eight in lights and hands them to the render
+   state as lights 0x5B and 0x5C, their colours scaled so the brightest channel is the light's weight there.
+   File 1 only. */
+void func_00549CE0(f32 *p, NetSceneLight *lights) {
+    NetRenderLight out[2];
+    LightWeights w;
+    LightPick pick;
+    s8 i;
+    NetSceneLight *l;
+    f32 d;
+    f32 m;
+    f32 s;
+    f32 *w1;
+    f32 *wp;
+    s8 *k1;
+
+    Light_ClearBytes(&w, sizeof(w));
+    pick = D_0023B588;
+    if (p == NULL) {
+        return;
+    }
+    i = 0;
+    w1 = &w.v[1];
+    k1 = &pick.k[1];
+    for (; i < 8; i++) {
+        l = &lights[i];
+        if (l->used != 0 && !(l->range <= 0.0f)) {
+            d = func_00549C10(l->col, p);
+            if (!(d <= w.v[0])) {
+                *w1 = w.v[0];
+                w.v[0] = d;
+                *k1 = pick.k[0];
+                pick.k[0] = i;
+            } else if (!(d <= *w1)) {
+                *w1 = d;
+                *k1 = i;
+            }
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        memset(&out[i], 0, sizeof(NetRenderLight));
+        if (pick.k[i] >= 0) {
+            f32 *v = lights[pick.k[i]].col;
+
+            m = v[0];
+            if (m < v[1]) {
+                m = v[1];
+            }
+            if (m < v[2]) {
+                m = v[2];
+            }
+            wp = &w.v[i];
+            s = *wp = *wp / m;
+            out[i].col2[0] = v[4] * s;
+            out[i].col2[1] = v[5] * s;
+            out[i].col2[2] = v[6] * s;
+            out[i].col[0] = v[0] * s;
+            out[i].col[1] = v[1] * s;
+            out[i].col[2] = v[2] * s;
+            out[i].pos = *(Vec3 *)&v[8];
+            out[i].range = v[11];
+        }
+    }
+    flSetRenderState(0x5B, (u32)&out[0]);
+    flSetRenderState(0x5C, (u32)&out[1]);
+}
+#endif
 void bootstrap_callback_registry_and_local_identity_request();
 void show_three_line_notice(u8 *w);
 void func_0054AFE0();
