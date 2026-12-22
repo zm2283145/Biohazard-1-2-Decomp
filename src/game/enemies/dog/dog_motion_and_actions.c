@@ -97,15 +97,14 @@ void Dog_StartTurnToTargetSide(Thing *t) {
     activate_actor_animation_track_banks(t);
 }
 
-/* NOT USED BY FILE 2: its own is in game/enemies/dog/dog_update_f2.c. */
 /* Starts the motion of a dog that has just been set up: lying down (from frame 102 of its lying motion) in action 4,
-   else the motion in the action's fourth number.
-   File 1 only. */
+   else the motion in the action's fourth number. File 2's lying motion is 0x24.
+   Both games. */
 void Dog_StartSetupMotion(Thing *t) {
     if (t->act[0] == 4) {
-        configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, 0x2B, 102.0f, 0.0f);
+        VER(configure_all_animation_tracks_from_category_motion_descriptor_candidate, func_0057CC60)(t, VER(0x2B, 0x24), 102.0f, 0.0f);
     } else {
-        configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, (s16)(s32)t->act[3], 0.0f, 0.0f);
+        VER(configure_all_animation_tracks_from_category_motion_descriptor_candidate, func_0057CC60)(t, (s16)(s32)t->act[3], 0.0f, 0.0f);
         activate_actor_animation_track_banks(t);
     }
 }

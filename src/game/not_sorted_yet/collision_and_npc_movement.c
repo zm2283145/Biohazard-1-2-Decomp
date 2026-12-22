@@ -1445,10 +1445,9 @@ void Npc_WayStand(DrawObjFull *o) {
 }
 #endif
 
-/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_31_f2.c. */
 /* Turns the character toward its walking goal (kind 2 turns away from it), eased, by at most 1024 angle units a
    frame.
-   File 1 only. */
+   Both games. */
 void Char_TurnToward(DrawObjFull *o, s32 mode) {
     u16 step;
     u16 target;
@@ -1458,15 +1457,15 @@ void Char_TurnToward(DrawObjFull *o, s32 mode) {
     switch (mode) {
     case 0:
         step = 0x400;
-        target = func_346C50(o->pos, o->walkGoal);
+        target = func_346C50(o->pos, VER(o->walkGoal, &FIELD(o, f32, 0xFFC)));
         break;
     case 1:
         step = 0x400;
-        target = func_346C50(o->pos, o->walkGoal);
+        target = func_346C50(o->pos, VER(o->walkGoal, &FIELD(o, f32, 0xFFC)));
         break;
     case 2:
         step = 0x400;
-        target = func_346C50(o->pos, o->walkGoal) + 0x7FFF + 1;
+        target = func_346C50(o->pos, VER(o->walkGoal, &FIELD(o, f32, 0xFFC))) + 0x7FFF + 1;
         break;
     }
     d = (u32)((s16)((target - o->unk92) & 0xFFFF) *

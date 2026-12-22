@@ -884,41 +884,6 @@ void dispatch_ce_eight_motion_surface(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* Turns the character toward its walk goal (mode 2: away from it), eased, by at most 0x400 a frame.
-   File 2 only. */
-void Char_TurnToward(DrawObjFull *o, s32 mode) {
-    u16 step;
-    u16 target;
-    s16 ds;
-    u16 d;
-
-    switch (mode) {
-    case 0:
-        step = 0x400;
-        target = func_00346C50(o->pos, &o->walkGoal[1]);
-        break;
-    case 1:
-        step = 0x400;
-        target = func_00346C50(o->pos, &o->walkGoal[1]);
-        break;
-    case 2:
-        step = 0x400;
-        target = func_00346C50(o->pos, &o->walkGoal[1]) + 0x8000;
-        break;
-    }
-    d = (u32)((s16)((target - o->unk92) & 0xFFFF) *
-              plFCVFcurveInterpolateHermite(flAbs((s16)(target - o->unk92)) / 32768.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f,
-                                            0.0f));
-    ds = d;
-    if (flAbs(ds) < step) {
-        o->unk92 += ds;
-    } else if (d < 0x8000) {
-        o->unk92 += (s16)step;
-    } else {
-        o->unk92 -= (s16)step;
-    }
-}
-
 /* The NPC's walking way 1: walks to its walk goal (the step function picks walking on or turning) and stands once
    it is within 20 units.
    File 2 only. */

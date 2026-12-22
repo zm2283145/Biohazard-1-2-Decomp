@@ -3,10 +3,11 @@
 
 #include "gamma_hunter_actions.h"
 
-#ifdef VERSION_F1
+
 /* When the gamma hunter touches a wall while following a route, probes the floor ahead and at its route goal and
    switches to step 6 (or step 7 at node 0xC in scenario 0x29, room 0xA) to cross into or out of water.
-   File 1 only. */
+   File 2 has no special case for room 10 of scenario 0x29.
+   Both games. */
 void GammaHunter_CheckWaterEdge(Thing *t) {
     Vec3 probe;
     Vec3 off = D_006D63B0;
@@ -24,10 +25,12 @@ void GammaHunter_CheckWaterEdge(Thing *t) {
     func_003404F0(&probe.x, &off.x, t->pos);
     Coll_GetFloorHeight(&probe.x, &kindAhead, 0x81);
     diff = func_00346C50(t->pos, t->goalPos) - t->rot[1];
+#ifdef VERSION_F1 /* File 2 has no special case for this room of scenario 0x29 */
     if (gOptionsScenario[0] == 0x29 && gOptionsScenario[1] == 0xA && t->inWater != 0 && t->nextNode == 0xC) {
         GammaHunter_StartAction(t, 1, 7);
         return;
     }
+#endif
     if (t->inWater == 0 && kindGoal == 0x81 && kindAhead == 0x81) {
         if (!(diff >= 0x2000 || diff <= -0x2000)) {
             GammaHunter_StartAction(t, 1, 6);
@@ -38,7 +41,7 @@ void GammaHunter_CheckWaterEdge(Thing *t) {
         }
     }
 }
-#endif
+
 
 #ifdef VERSION_F1
 extern Vec3 D_006D6390;         /* the floor probe behind it */

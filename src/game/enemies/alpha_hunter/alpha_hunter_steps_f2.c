@@ -130,29 +130,6 @@ void AlphaHunter_RunAfterTargetF2(Thing *t) {
     }
 }
 
-/* Action 1, step 8. Walks backwards, 5 a frame, facing its target.
-   File 2 only. */
-void AlphaHunter_BackAwayStep(Thing *t) {
-    Thing *tgt = t->target;
-
-    switch (t->act[2]) {
-    case 0:
-        t->act[2]++;
-        t->timer1 = Enemy_GetRandomLongWait(0x16); /* match: the original passes a stray 0x16 in a0 */
-        AlphaHunter_ChangeMotionF2(t, 1);
-        activate_actor_animation_track_banks(t);
-        break;
-    case 1:
-        t->unkC82 = 1;
-        t->pos[0] -= 5.0f * func_003400C0(t->rot[1]);
-        t->pos[2] -= 5.0f * func_00340100(t->rot[1]);
-        AlphaHunter_TurnTowardPoint(t, tgt->pos, 0x600);
-        tick_actor_animation_tracks_candidate(t, 1.0f);
-        tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(t, &t->pickup);
-        break;
-    }
-}
-
 /* How far a must turn to face target (0 without one).
    File 2 only. */
 s16 AlphaHunter_GetTurnToTarget(ActorD *a, void *target) {

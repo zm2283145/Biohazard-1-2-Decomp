@@ -1611,28 +1611,6 @@ void func_0065C450(MotionActor *t, f32 speed) {
     }
 }
 
-/* Records which player owns a scenario flag and, in a network game, tells the other players.
-   File 2 only. */
-void send_or_apply_scenario_flag_owner_byte(s32 id, u8 on, s32 player) {
-    FlagMsg m;
-
-    if (gPlayers[gGame.playerNo].status & 0x1B0) {
-        return;
-    }
-    if (is_session_submode_1_or_2() == 0) {
-        gEventFlagOwners[id] = player;
-        return;
-    }
-    m.len = 8;
-    m.on = on;
-    m.type = 0;
-    m.id = id;
-    func_001AF000(5, (NetMsg *)&m, 0, 4);
-    if (gEventFlagOwners[id] != 0xFF) {
-        gEventFlagOwners[id] = player;
-    }
-}
-
 /* Empties the NPC pool and lists its ten entries as free.
    File 2 only. */
 void func_00651040(void) {

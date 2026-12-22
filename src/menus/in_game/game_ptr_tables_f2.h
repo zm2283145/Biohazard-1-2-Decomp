@@ -419,7 +419,7 @@ void CollisionProxy_StartJobOnTouch();
 void Crow_HurtAndTakeOffStepF2();
 void Crow_RecoilAndFlyOff();
 void Crow_DiveAndLand();
-void func_005B8B20();
+void tick_variant_e_stand_sequence();
 void func_005B8C80();
 void Crow_WaitReleaseTakeOff();
 void Crow_HideStepF2();

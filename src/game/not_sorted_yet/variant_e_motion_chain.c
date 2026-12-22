@@ -16,6 +16,10 @@ f32 flConvertStoR(u32 a);
 void Crow_SetMotion(DrawObjFull *o, s32 motion, f32 start);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void Crow_StartAction();
+#ifdef VERSION_F2
+void Crow_StartActionF2();
+extern u8 D_0071A074[];
+#endif
 void Mtx_RotAngles(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void Actor_BuildRotationFromTurns();
 s32 Grid_ShortenSegment(const f32 *from,
@@ -24,10 +28,11 @@ s32 Grid_ShortenSegment(const f32 *from,
                                                                                            s32 *kind);
 void func_3404F0(f32 *out, f32 *a, f32 *b);
 
-#ifdef VERSION_F1
+
 /* A variant E actor's chain of three motions (0x11, 0x14, 0x17): each one starts the next when its animation ends,
    and the last one changes the actor's action to 4.
-   File 1 only. */
+   File 2 starts action 4 at step 1 when its enemy set asks for it (byte 0x24 is 1).
+   Both games. */
 void tick_variant_e_stand_sequence(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
@@ -48,12 +53,21 @@ void tick_variant_e_stand_sequence(DrawObjFull *o) {
         break;
     case 3:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+#ifdef VERSION_F2
+            /* File 2 starts action 4 at step 1 when its enemy set's byte at 0x24 is 1. */
+            if (D_0071A074[FIELD(o, u8, 0xBB0) * 0x60] == 1) {
+                Crow_StartActionF2(o, 4, 1);
+            } else {
+                Crow_StartActionF2(o, 4, 0);
+            }
+#else
             Crow_StartAction(o, 4, 0);
+#endif
         }
         break;
     }
 }
-#endif
+
 
 /* Applies the pending deltas of a variant E actor: builds its matrix from its three angles (the turn-angle builder
    unless its first state byte is 2), moves the position by the local delta turned by the matrix plus the world

@@ -9,7 +9,6 @@ Char_CheckWalk  # try.py: 19 of 24 instructions differ (22 here)
 Char_CheckWalkTurn  # try.py: 86 of 98 instructions differ (100 here)
 Char_CheckZonesAndIdle  # try.py: 97 of 110 instructions differ (102 here)
 Char_CheckZonesInStep16  # File 2 builds its own copy, in step_check_chains_f2.c
-Char_Get  # try.py: 1 of 44 instructions differ
 Char_GetItemPlace  # try.py: 28 of 30 instructions differ (26 here)
 Char_IsFloorKind1Ahead  # try.py: 80 of 92 instructions differ (81 here)
 Char_StartMotion  # try.py: 3 of 255 instructions differ
@@ -17,7 +16,6 @@ Char_StepWalk  # try.py: 126 of 204 instructions differ (209 here)
 Char_TakePendingHit  # try.py: 466 of 493 instructions differ (381 here)
 Char_GuardBlockFrontHit  # try.py: 144 of 109 instructions differ (146 here): File 2 reworked the guard
 Char_TouchZones  # try.py: 114 of 119 instructions differ (112 here)
-Char_TurnToward  # try.py: 3 of 124 instructions differ
 Char_UpdateBleedPoison  # try.py: 294 of 298 instructions differ (166 here)
 Item_CanTake  # try.py: 102 of 152 instructions differ (97 here)
 Item_FindCombine  # link: undefined reference to `classify_owner_inventory_199_special_resource_recipe_candidate'
@@ -34,13 +32,9 @@ Player_GetVirusPercent  # try.py: 43 of 9 instructions differ (44 here)
 Player_SetStickButtons  # try.py: 2 of 463 instructions differ
 RoomLightSet_LightOff  # try.py: 3 of 33 instructions differ
 RoomLightSet_LightOn  # try.py: 9 of 84 instructions differ
-RoomLightSet_Select  # try.py: 1 of 14 instructions differ
-RoomObj_AddAllCollision  # try.py: 3 of 30 instructions differ
 RoomObj_AddCollision  # try.py: 384 of 387 instructions differ (342 here)
 RoomObj_BuildBlockedGrid  # try.py: 111 of 33 instructions differ (119 here)
-RoomObj_FindById  # try.py: 2 of 22 instructions differ
 RoomObj_GetPos  # try.py: 93 of 57 instructions differ (95 here)
-RoomObj_LoadGrid  # try.py: 2 of 82 instructions differ
 RoomObj_MakeThing  # try.py: 53 of 61 instructions differ (57 here)
 Scr_IfKindInGame  # link: multiple definition of `Scr_IfKindInGame'; build/SLPM_656.92/game/c/src_shared_game_scriptops.c.o:(.
 Scr_IfOurKind  # link: multiple definition of `Scr_IfOurKind'; build/SLPM_656.92/game/c/src_shared_game_scriptops.c.o:(.tex
@@ -115,7 +109,6 @@ get_resource_template_signed_byte  # try.py: 17 of 43 instructions differ (39 he
 Licker_HideStep  # link: multiple definition of `Licker_HideStep'; build/SLPM_656.92/game/c/src_shared_game_a_small.c.o
 Licker_StartFirstMotion  # link: uses a discarded function
 RegisLicker_StartFirstMotion  # link: uses a discarded function
-Dog_StartSetupMotion  # try.py: 1 of 27 instructions differ
 Enemy_PlayLoopingMotion  # link: uses a discarded function
 initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate  # try.py: 47 of 58 instructions differ (67 here)
 Enemy_UpdateChaseGoal  # try.py: 163 of 177 instructions differ (182 here)
@@ -154,7 +147,6 @@ reset_model_slot_bindings_styles_and_sixteen_interaction_records_candidate  # tr
 reset_variant_f_base_motion_with_action4_special_case_candidate  # link: uses a discarded function
 resolve_scenario_callback_pointer  # try.py: 58 of 62 instructions differ (53 here)
 Crow_ChooseNextMoveStep  # link: uses a discarded function
-Licker_AfterHitStep  # try.py: 1 of 29 instructions differ
 route_actor_by_stick  # link: multiple definition of `route_actor_by_stick'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_more1
 Command_RouteResult  # try.py: 122 of 122 instructions differ (45 here)
 Char_PlayMotion64A64BFootsteps  # try.py: 50 of 69 instructions differ (61 here)
@@ -164,7 +156,6 @@ GiantSpider_PlayMotion  # link: uses a discarded function
 select_actor_target_response_then_adjust_approach_turn_and_restore_phase  # try.py: 100 of 112 instructions differ (99 here)
 RegisLicker_StartMotion  # link: uses a discarded function
 Char_PickEndAction  # try.py: 61 of 62 instructions differ (58 here)
-send_or_apply_scenario_flag_owner_byte  # try.py: 1 of 51 instructions differ
 AlphaHunter_StartChase  # try.py: 30 of 31 instructions differ (21 here)
 set_actor_ba0_state_bit_and_initialize_mode_two_random_counters_candidate  # try.py: 65 of 73 instructions differ (64 here)
 Licker_SnapToSurface  # link: multiple definition of `Licker_SnapToSurface'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_more
@@ -183,13 +174,10 @@ test_actor_inactive_flagged_or_selected_action_one_response_states_candidate  # 
 Zombie_IsInHitStep  # try.py: 15 of 33 instructions differ (28 here)
 Zombie_IsNotInHitOrDownStep  # link: uses a discarded function
 test_and_apply_related_actor_interaction_admission_candidate  # try.py: 106 of 124 instructions differ (55 here)
-tick_FB7_fifteen_classify_command_yaw_then_point_steer_substate_six_candidate  # try.py: 2 of 111 instructions differ
 tick_FB7_seven_reverse_point_approach_then_face_away_candidate  # try.py: 3 of 137 instructions differ
-tick_FB7_thirteen_align_explicit_command_yaw_and_clear_acknowledgement_candidate  # try.py: 2 of 105 instructions differ
 tick_FB7_two_point_approach_using_substate_six_candidate  # try.py: 3 of 120 instructions differ
 Licker_RecoilFallStep  # link: uses a discarded function
 AlphaHunter_RecoilThenRecoverOrDie  # link: uses a discarded function
-AlphaHunter_BackAwayStep  # try.py: 1 of 59 instructions differ
 Effect_UpdateDelayed  # link: multiple definition of `Effect_UpdateDelayed'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_m
 Licker_HiddenSignalStep  # link: multiple definition of `Licker_HiddenSignalStep'; build/SLPM_656.92/game/c/src_shared_game_a_more20.c.o:(
 update_all_hit_shapes  # try.py: 76 of 89 instructions differ (69 here)
@@ -199,7 +187,6 @@ resume_turn_step_from_held_button  # try.py: 49 of 50 instructions differ (46 he
 update_camera_adjusted_effect  # link: multiple definition of `update_camera_adjusted_effect'; build/SLPM_656.92/game/c/src_SLPM_656.92_gam
 Command_UpdateEndFlags  # try.py: 28 of 95 instructions differ
 Effect_UpdateSimple  # link: multiple definition of `Effect_UpdateSimple'; build/SLPM_656.92/game/c/src_SLPM_656.92_gam
-update_local_actor_resource_pose_pitch_candidate  # try.py: 2 of 182 instructions differ
 Effect_UpdateFallingSpinner  # link: multiple definition of `Effect_UpdateFallingSpinner'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_
 update_swinging_turn  # link: first defined here
 Licker_RunMovingAction  # link: multiple definition of `Licker_RunMovingAction'; File 2 builds its own copy in licker_move_and_heading_f2.c

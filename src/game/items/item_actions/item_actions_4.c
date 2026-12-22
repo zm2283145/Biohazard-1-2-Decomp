@@ -21,6 +21,10 @@ extern u8 D_00389748[];
 s32 apply_owned_resource_effect_by_exact_template_mask_candidate(s32 slot, DrawObjFull *p);
 void Char_TouchZones(DrawObjFull *o, u8 what, s32 kind);
 char *copy_default_or_content_3201_item_use_rejection_text_to_shared_buffer_candidate(s32 slot);
+#ifdef VERSION_F2
+char *func_005C5A20(s32 slot);
+extern u16 gRoomItemId[][30];   /* per room item: its item id first */
+#endif
 char *format_selected_item_text(void);
 void set_item_message(void *src, s32 v);
 void Char_SaveStart(DrawObjFull *o);
@@ -31,7 +35,8 @@ void play_bank_sound_default(s32 id, s32 bank);
 
 /* Uses item slot of o on p from the item screen, remembers it, and shows the message that tells whether it worked.
    Returns the effect's result.
-   File 1 only. */
+   File 2 takes the item event back for items 0x2CF4, 0x2B02 and 0x3201, and builds its rejection text with func_005C5A20.
+   Both games. */
 s8 func_005C1270(s32 slot, DrawObjFull *o, DrawObjFull *p) {
     s8 r = apply_owned_resource_effect_by_exact_template_mask_candidate(slot, p);
 
@@ -42,7 +47,19 @@ s8 func_005C1270(s32 slot, DrawObjFull *o, DrawObjFull *p) {
     Char_TouchZones(o, 1, 2);
     switch (r) {
     case 0:
+#ifdef VERSION_F2
+        /* File 2 takes the item event back for items 0x2CF4, 0x2B02 and 0x3201. */
+        switch (gRoomItemId[(u8)slot][0]) {
+        case 0x3201:
+        case 0x2B02:
+        case 0x2CF4:
+            o->itemEvents &= ~0x10;
+            break;
+        }
+        D_0023BE94 = (s32)func_005C5A20(slot);
+#else
         D_0023BE94 = (s32)copy_default_or_content_3201_item_use_rejection_text_to_shared_buffer_candidate(slot);
+#endif
         D_0023BE90 = 0x78;
         set_item_message((void *)D_0023BE94, 0x78);
         break;

@@ -156,14 +156,3 @@ void Dog_ChooseByDistance(Thing *t) {
     }
 }
 
-/* Starts the motion of a dog that has just been set up: lying down (from frame 102 of its lying motion) in action 4,
-   else the motion in the action's fourth number.
-   File 2 only. */
-void Dog_StartSetupMotion(Thing *t) {
-    if (t->act[0] == 4) {
-        func_0057CC60(t, 0x24, 102.0f, 0.0f);
-    } else {
-        func_0057CC60(t, (s16)(s32)t->act[3], 0.0f, 0.0f);
-        activate_actor_animation_track_banks(t);
-    }
-}

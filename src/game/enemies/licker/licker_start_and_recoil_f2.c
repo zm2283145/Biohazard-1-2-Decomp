@@ -84,22 +84,6 @@ void Licker_LieDownStep(Thing *t) {
     }
 }
 
-/* Goes on after a hit. Without health, or when the knock-down is 1000, it goes down (action 4, step 4); after
-   motion 0x21 it crouches (action 1, step 10); else it picks its next action.
-   File 2 only. */
-void Licker_AfterHitStep(Thing *t) {
-    if (t->hp <= 0 || t->knockDown >= 1000) {
-        if (t->hp < 0) {
-            t->hp = 0;
-        }
-        transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950(t, 4, 4);
-    } else if (t->motion == 0x21) {
-        transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950(t, 1, 0xA);
-    } else {
-        Licker_ChooseNextAction(t);
-    }
-}
-
 /* Starts the motion of a licker that has just been set up: lying down in action 4 (0x2C in step 3, else 0x30), else
    motion 0.
    File 2 only. */

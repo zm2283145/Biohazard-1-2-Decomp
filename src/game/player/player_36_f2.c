@@ -375,25 +375,6 @@ void Char_PickEndAction(DrawObjFull *o, s32 step) {
     }
 }
 
-/* Returns a character by type and number: 0 a player, 1 an NPC, 2 the enemy that an enemy set placed.
-   File 2 only. */
-void *Char_Get(u8 type, u8 n) {
-    void *p = NULL;
-
-    switch (type) {
-    case 0:
-        p = &gPlayers[n];
-        break;
-    case 1:
-        p = &gNpcPool[n];
-        break;
-    case 2:
-        p = &gEnemyPool[gEnemySets[n].obj];
-        break;
-    }
-    return p;
-}
-
 /* Returns the current player's virus percentage.
    File 2 only. */
 f32 Player_GetVirusPercent(void) {

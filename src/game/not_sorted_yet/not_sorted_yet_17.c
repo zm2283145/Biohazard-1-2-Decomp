@@ -272,7 +272,6 @@ void Geom_PitchAndHeadingTo(s16 *angle, f32 *from, f32 *to);
 void Angle_Ease(s16 *out, s16 *v, s16 *to, f32 a, f32 b);
 #endif
 
-/* NOT USED BY FILE 2: its own is in game/player/player_38_f2.c. */
 /* Our player's gun elevation (0xBC8) from the stick's up and down (ctrl bits 1, 2): eased toward +-0x1FFF when
    smooth, else set to +-0x2000; a computer partner (offline) aims at its target's thing (0xCDC, an enemy set slot)
    instead, within +-0x2000. File 2 aims that way at the target for our player too while button 0x800 is held,
@@ -294,14 +293,14 @@ void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth
     if (o->kind != gGame.playerNo) {
         return;
     }
-    if (is_session_offline() == 1 && o->prevCondition && single_actor_special_reason_or_slot_flag(o)) {
+    if (is_session_offline() == 1 && VER(o->prevCondition, FIELD(o, u8, 0xBB4)) && single_actor_special_reason_or_slot_flag(o)) {
         o->aimPitch = 0;
         return;
     }
     if (o->unkCDC != 0xFF) {
         t = func_0063E0D0(o->unkCDC);
     }
-    if ((is_session_offline() == 1 && o->prevCondition) || (o->ctrl.cur & 0x800)) {
+    if ((is_session_offline() == 1 && VER(o->prevCondition, FIELD(o, u8, 0xBB4))) || (o->ctrl.cur & 0x800)) {
         if (t != NULL && t->active != 0) {
             *(Vec3 *)from = *(Vec3 *)(*(u8 **)((u8 *)o->model + 0x84C) + 0x30);
             if (t->model == NULL) {

@@ -161,7 +161,7 @@ u32 D_0071A090[4] = {
 
 u32 D_0071A1E0[8] = {
     0x005B8520U, (u32)Crow_HurtAndTakeOffStepF2, (u32)Crow_HurtAndTakeOffStepF2, (u32)Crow_RecoilAndFlyOff, (u32)Crow_DiveAndLand,
-    (u32)Crow_DiveAndLand, (u32)func_005B8B20, (u32)func_005B8C80,
+    (u32)Crow_DiveAndLand, (u32)tick_variant_e_stand_sequence, (u32)func_005B8C80,
 };
 
 u32 D_0071A200[4] = {

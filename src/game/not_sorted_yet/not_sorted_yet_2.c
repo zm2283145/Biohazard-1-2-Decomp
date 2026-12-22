@@ -1397,8 +1397,9 @@ void tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate(D
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c.
-   File 1 only. */
+/* Way 13: turns the character to the facing it is given (File 2 keeps it at 0x1014), then stands and ends
+   the way.
+   Both games. */
 void tick_FB7_thirteen_align_explicit_command_yaw_and_clear_acknowledgement_candidate(DrawObjFull *o) {
     u8 before = o->act[1];
 
@@ -1408,7 +1409,7 @@ void tick_FB7_thirteen_align_explicit_command_yaw_and_clear_acknowledgement_cand
     case 1:
         o->wayStep++;
         o->act[0] = 1;
-        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)o->goal, 0x400);
+        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)VER(o->goal, FIELD(o, u16, 0x1014)), 0x400);
         switch (o->act[1]) {
         case 3:
             o->wayStep = 4;
@@ -1432,7 +1433,7 @@ void tick_FB7_thirteen_align_explicit_command_yaw_and_clear_acknowledgement_cand
     case 2:
         Char_RunKindStep(o);
         o->act[0] = 1;
-        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)o->goal, 0x400);
+        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)VER(o->goal, FIELD(o, u16, 0x1014)), 0x400);
         if (o->act[1] == 3) {
             o->wayStep = 4;
             o->act[3] = 0;
@@ -1459,8 +1460,9 @@ void tick_FB7_thirteen_align_explicit_command_yaw_and_clear_acknowledgement_cand
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c.
-   File 1 only. */
+/* Way 15: turns the character to the facing it is given (File 2 keeps it at 0x1014), then steers it to the
+   point in substate 6.
+   Both games. */
 void tick_FB7_fifteen_classify_command_yaw_then_point_steer_substate_six_candidate(DrawObjFull *o) {
     u8 before = o->act[1];
 
@@ -1470,7 +1472,7 @@ void tick_FB7_fifteen_classify_command_yaw_then_point_steer_substate_six_candida
     case 1:
         o->wayStep++;
         o->act[0] = 1;
-        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)o->goal, 0x600);
+        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)VER(o->goal, FIELD(o, u16, 0x1014)), 0x600);
         switch (o->act[1]) {
         case 3:
             o->wayStep = 4;
@@ -1495,7 +1497,7 @@ void tick_FB7_fifteen_classify_command_yaw_then_point_steer_substate_six_candida
     case 2:
         Char_RunKindStep(o);
         o->act[0] = 1;
-        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)o->goal, 0x600);
+        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)VER(o->goal, FIELD(o, u16, 0x1014)), 0x600);
         if (o->act[1] == 3) {
             o->act[1] = 6;
         }

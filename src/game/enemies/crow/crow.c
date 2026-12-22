@@ -618,10 +618,15 @@ void Crow_HideStep(Thing *o) {
     gEnemySets[o->set].hiddenStep = 3;
 }
 
+#ifdef VERSION_F2
+void func_006F70D0(Thing *t);
+#endif
+
 /* Chooses what to do about its target: keeps flying (action 1, step 8) when the target is in a state it ignores, is in
    action 5 or is not noticed within 800 units; otherwise attacks (action 2), with step 0 ten times in 16. With its
    timer set it climbs away.
-   File 1 only. */
+   File 2 backs off while the crow count is under 250 or the target is busy (status 0x8DC8).
+   Both games. */
 void Crow_ChooseAction(Thing *t) {
     DrawObjFull *target = t->target;
 
@@ -633,7 +638,13 @@ void Crow_ChooseAction(Thing *t) {
         if (t->timer3 != 0) {
             t->act[0] = 1;
             t->act[1] = 0xA;
+#ifdef VERSION_F2
+        /* File 2 backs off while the crow's own count is under 250 or the target is busy. */
+        } else if (((s16 (*)[10])((u8 *)t + 0xC00))[FIELD(t, u8, 0xC42)][FIELD(t, u8, 0xC43)] < 250 ||
+                   (target->status & 0x8DC8)) {
+#else
         } else if ((target->status & 0x2000178) || target->act[0] == 5) {
+#endif
             t->act[0] = 1;
             t->act[1] = 8;
         } else if (!Thing_Notices(t, target, 0x10000, 10, 800.0f)) {
@@ -646,7 +657,7 @@ void Crow_ChooseAction(Thing *t) {
             t->act[0] = 2;
             t->act[1] = 1;
         }
-        Crow_StartStepTimers(t);
+        VER(Crow_StartStepTimers, func_006F70D0)(t); /* File 2 keeps its own copy */
         t->tellOthers = 1;
     }
 }

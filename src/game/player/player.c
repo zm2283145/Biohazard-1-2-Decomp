@@ -2718,9 +2718,8 @@ s32 Char_ProbeAhead(DrawObjFull *o, s32 mask, s32 b, f32 dist) {
     return 0;
 }
 
-/* NOT USED BY FILE 2: its own is in game/player/player_36_f2.c. */
 /* Character n of type 0 (a player), 1 (an NPC) or 2 (the thing of enemy set slot n).
-   File 1 only. */
+   Both games. */
 void *Char_Get(u8 type, u8 n) {
     void *p = NULL;
 

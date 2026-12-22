@@ -62,6 +62,7 @@ extern s8 D_0023AE60[4];        /* the floors */
 extern u8 D_003967B0[8][4];
 extern s8 gRoomObjectsActive;
 extern RoomExtraSlot gRoomObjects[32];
+#define N_ROOM_OBJECTS VER(32, 16) /* File 2 keeps 16 room objects */
 extern RoomExtra gRoomGrid;
 extern SlotNormals D_006E58C0;  /* the sides' normals */
 extern SlotTris D_006E58F0;     /* the sides' triangles (corner numbers) */
@@ -114,9 +115,8 @@ s8 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *h
 void Coll_AddObjectTriangle(f32 *a, f32 *b, f32 *c, f32 *n);
 void RoomObj_AddCollision(RoomExtraSlot *s);
 
-/* NOT USED BY FILE 2: its own is in game/rooms/objects/objects_14_f2.c. */
 /* With D_0023BF54: when a slot is for this room, takes d (and sets gRoomObjectsActive).
-   File 1 only. */
+   Both games. */
 void RoomObj_LoadGrid(RoomExtraDef *d) {
     s32 i;
     RoomExtraSlot *s;
@@ -125,7 +125,7 @@ void RoomObj_LoadGrid(RoomExtraDef *d) {
 
     if (D_0023BF54 != 0) {
         room = gOptions.room;
-        for (s = gRoomObjects, i = 0; i < 32; i++, s++) {
+        for (s = gRoomObjects, i = 0; i < N_ROOM_OBJECTS; i++, s++) {
             if (s->used != 0 && s->room == room) {
                 *(Vec3 *)gRoomGrid.pos = *(Vec3 *)d->pos;
                 gRoomGrid.unkC = d->unkC;
@@ -568,25 +568,23 @@ void RoomObj_UpdateThing(ItemObj *o) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/rooms/objects/objects_14_f2.c. */
 /* RoomObj_AddCollision for every slot in use with flag 1 that belongs to the current room, after
    func_005E8600.
-   File 1 only. */
+   Both games. */
 void RoomObj_AddAllCollision(void) {
     s32 i;
     RoomExtraSlot *s;
 
     func_005E8600();
-    for (s = gRoomObjects, i = 0; i < 32; i++, s++) {
+    for (s = gRoomObjects, i = 0; i < N_ROOM_OBJECTS; i++, s++) {
         if (s->used != 0 && (s->flags & 1) && s->room == gOptions.room) {
             RoomObj_AddCollision(s);
         }
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/rooms/objects/objects_15_f2.c. */
 /* The slot whose unk2 is id; NULL when there is none (or id is negative).
-   File 1 only. */
+   Both games. */
 RoomExtraSlot *RoomObj_FindById(s8 id) {
     RoomExtraSlot *s;
     s32 i;
@@ -594,7 +592,7 @@ RoomExtraSlot *RoomObj_FindById(s8 id) {
     if (id < 0) {
         return NULL;
     }
-    for (s = gRoomObjects, i = 0; i < 32; i++, s++) {
+    for (s = gRoomObjects, i = 0; i < N_ROOM_OBJECTS; i++, s++) {
         if (FIELD(s, u8, 0x2) == id) {
             return s;
         }

@@ -208,15 +208,25 @@ void Effect_SamplePartChannel11(PieceOwner *o, PieceState *st, f32 scale) {
     }
 }
 
-#ifdef VERSION_F1
+
+#ifdef VERSION_F2
+void func_005BD7D0(void *fx);
+#endif
+
 /* Starts effect 0x23 on an owner, unless global flag 0x40000 is set or the current room has no height for it.
-   File 1 only. */
+   File 2 asks neither the room gate nor the global flag, and runs its own step (func_005BD7D0).
+   Both games. */
 void Effect_StartOwnerEffect(void *owner, s32 mode) {
     Obj250L *fx;
     void *out[2];
+#ifdef VERSION_F2
+    /* File 2 asks neither the room's gate nor the global flag. */
+    if (!(mode & 0x40) && owner != NULL) {
+#else
     f32 gate = D_006D8190[gOptionsRoom[0]];
 
     if (!(mode & 0x40) && !(gGlobalFlags[0] & 0x40000) && gate != 0.0f && owner != NULL) {
+#endif
         if ((fx = Effect_AllocForId(0x23)) != NULL) {
             if (mode & 0x80) {
                 fx->unk5 = 0;
@@ -227,7 +237,7 @@ void Effect_StartOwnerEffect(void *owner, s32 mode) {
             }
             fx->kind = 0x10;
             fx->visible = 0;
-            fx->update = Effect_RunOwnerEffectStep;
+            fx->update = VER(Effect_RunOwnerEffectStep, func_005BD7D0);
             fx->draw = Effect_DrawQueuedPart;
             fx->unk4 = mode;
             fx->mtx = &fx->mtxCopy;
@@ -239,4 +249,4 @@ void Effect_StartOwnerEffect(void *owner, s32 mode) {
         }
     }
 }
-#endif
+

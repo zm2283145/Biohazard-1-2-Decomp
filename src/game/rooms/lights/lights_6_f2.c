@@ -60,10 +60,3 @@ void RoomLightSet_LightOff(u8 i) {
     s->lit &= ~(1 << i);
 }
 
-/* Selects room light set n when it exists.
-   File 2 only. */
-void RoomLightSet_Select(u8 n) {
-    if (n < 4 && gRoomLightSets[n].unk0 != 0) {
-        D_3134CE[0] = n;
-    }
-}

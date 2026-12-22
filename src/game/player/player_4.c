@@ -560,13 +560,12 @@ s32 dispatch_scene_record_operation(EnemySetRoom *e, Mark *m, u8 a, s32 b) {
     return r;
 }
 
-/* NOT USED BY FILE 2: its own is in game/player/player_26_f2.c. */
 /* Sets a scenario flag's owner byte and, in an online session, sends the change to the others.
-   File 1 only. */
+   Both games. */
 void send_or_apply_scenario_flag_owner_byte(s32 id, u8 on, s32 player) {
     FlagMsg m;
 
-    if (gPlayers[gGame.playerNo].status & 0x5C0) {
+    if (gPlayers[gGame.playerNo].status & VER(0x5C0, 0x1B0)) {
         return;
     }
     if (is_session_submode_1_or_2() == 0) {

@@ -717,7 +717,7 @@ game	00582E50	72	GammaHunter_RestartMotion	C	57CC60 55EFB0
 game	00582F70	119	GammaHunter_UpdateWaterFloor	C	5F2B60
 game	00583150	193	func_00583150	left	582310 57E660 549A00
 game	00583460	261	GammaHunter_AlignToFloor	left	5F2B60
-game	00583880	101	GammaHunter_CheckWaterEdge	left	5F2B60 582310
+game	00583880	101	GammaHunter_CheckWaterEdge	C	5F2B60 582310
 game	00583A20	54	GammaHunter_CheckSavedPose	C	
 game	00583B00	7	GammaHunter_EnterStep7	C	
 game	00583B20	94	RegisLicker_Update	C	57E4C0 57E520 5853A0 5852E0 57B350 5859F0 6318E0 611280 57C370
@@ -1254,7 +1254,7 @@ game	005B84D0	61	func_005B84D0	left	5B9FC0 55EB00 55EFB0 5B9AF0
 game	005B85D0	80	Crow_HurtAndTakeOffStepF2	C	5B9FC0 55EB00 55EFB0 5B9AF0
 game	005B8710	100	Crow_RecoilAndFlyOff	C	5B9FC0 55EB00 55EFB0 5B9AF0
 game	005B88A0	160	Crow_DiveAndLand	C	5B9FC0 55EFB0 55EB00 5BA1A0 5B9AF0
-game	005B8B20	88	func_005B8B20	left	5B9FC0 55EB00 5B9AF0
+game	005B8B20	88	tick_variant_e_stand_sequence	C	5B9FC0 55EB00 5B9AF0
 game	005B8C80	189	func_005B8C80	left	5B9FC0 55EFB0 55EB00 5BA1A0 5F2B60 5B8F80 5B9AF0
 game	005B8F80	18	Crow_LandWhenOnFloor	C	5B29C0
 game	005B8FD0	56	func_005B8FD0	left	5B9FC0 55EFB0 55EB00
@@ -1320,7 +1320,7 @@ game	005BCF40	178	TentacleTip_PickAttachNode	left	57E660 63C8E0
 game	005BD210	234	TentacleTip_FollowAttachNode	left	57DF80
 game	005BD5C0	54	TentacleTip_CheckSavedPose	C	
 game	005BD6A0	7	TentacleTip_EnterStep7	C	
-game	005BD6C0	68	func_005BD6C0	left	626F40 6279E0 564530 627020
+game	005BD6C0	68	Effect_StartOwnerEffect	C	626F40 6279E0 564530 627020
 game	005BD7D0	79	func_005BD7D0	left	627980 5BD910
 game	005BD910	40	Effect_UpdateParts	C	627430
 game	005BD9B0	11	Effect_FreePartsAndSlotDF2	C	627920 626970
@@ -1428,7 +1428,7 @@ game	005C5A20	41	func_005C5A20	C
 game	005C5AD0	10	test_selected_resource_template_flag_one_is_absent_candidate	C	588D30
 game	005C5B00	9	get_resource_action_class_as_signed_byte_adapter_candidate	C	589630
 game	005C5B30	12	Char_GetHeldWeaponKind	C	589630
-game	005C5B60	106	func_005C5B60	left	5867A0 6370E0 5C5A20 6C9410 6C5570
+game	005C5B60	106	func_005C1270	C	5867A0 6370E0 5C5A20 6C9410 6C5570
 game	005C5D10	24	Char_TakeOutItem	C	5C5EC0
 game	005C5D70	34	remove_actor_inventory_reference_and_detach_selected_instances_candidate	C	5C5D10 586060
 game	005C5E00	48	Char_FindItemSlot	C	
@@ -4230,7 +4230,7 @@ game	006BB160	17	copy_file_title_text	C
 game	006BB1B0	17	copy_file_description_text	C	
 game	006BB200	51	select_loading_message_pack	C	6BA8C0
 game	006BB2D0	17	clear_text_window	C	6B53A0
-game	006BB320	56	func_006BB320	left	
+game	006BB320	56	set_window_text_en	C	
 game	006BB400	48	set_window_text_jp	C	
 game	006BB4C0	36	copy_map_room_name	C	
 game	006BB550	163	func_006ABD70	left	6BB200 6BB320 6BB400
@@ -4871,7 +4871,7 @@ game	006F6BE0	7	func_006F6BE0	C
 game	006F6C00	54	func_006F6C00	C	6F7500 55EFB0 615C90 55EB00 6F7030
 game	006F6CE0	89	func_006F6CE0	C	6F70D0
 game	006F6E50	45	func_006F6E50	C	6F6CE0 6F70D0
-game	006F6F10	72	func_006F6F10	left	611720 6F70D0
+game	006F6F10	72	Crow_ChooseAction	C	611720 6F70D0
 game	006F7030	28	Enemy_EnterActionStep	C	6F70D0
 game	006F70A0	10	func_006F70A0	C	
 game	006F70D0	56	func_006F70D0	C	611550 6F70A0

@@ -186,17 +186,23 @@ void Licker_ClearLookHistory(Thing *t) {
 }
 
 /* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_start_and_recoil_f2.c. */
+#ifdef VERSION_F2
+void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950(Thing *t, s32 act, s32 step);
+#endif
+
 /* Goes on after a hit. Without health, or when the knock-down is 1000, it goes down (action 4, step 4); after
-   motion 0x21 it crouches (action 1, step 13); else it picks its next action.
-   File 1 only. */
+   motion 0x21 it crouches (action 1, step 13, File 2 step 10); else it picks its next action.
+   Both games. */
 void Licker_AfterHitStep(Thing *t) {
     if (t->hp <= 0 || t->knockDown >= 1000) {
         if (t->hp < 0) {
             t->hp = 0;
         }
-        transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 4, 4);
+        VER(transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0,
+                transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950)(t, 4, 4);
     } else if (t->motion == 0x21) {
-        transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 1, 0xD);
+        VER(transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0,
+                transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950)(t, 1, VER(0xD, 0xA));
     } else {
         Licker_ChooseNextAction(t);
     }

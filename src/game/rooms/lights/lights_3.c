@@ -23,11 +23,13 @@ typedef struct {
 typedef struct {
     u16 unk0;           /* 0x000: (non-zero: present) */
     u16 n;              /* 0x002 */
+#ifdef VERSION_F1 /* File 2's light sets have no header block: entries start at 0x004 */
     u8 unk4[0x34];      /* 0x004 */
     u8 unk38[0x38];     /* 0x038 */
-    LightDef entries[32]; /* 0x070 */
-    u32 lit;            /* 0x6F0: the entries made lights */
-} RoomSet;              /* 0x6F4 */
+#endif
+    LightDef entries[32]; /* File 1 0x070, File 2 0x004 */
+    u32 lit;            /* File 1 0x6F0, File 2 0x684: the entries made lights */
+} RoomSet;              /* File 1 0x6F4, File 2 0x688 */
 
 typedef struct {
     s32 unk0;
@@ -105,8 +107,10 @@ void RoomLightSet_Load(RoomSetFile *f) {
             d = (RoomSetDef *)((u8 *)f + *off);
             s->unk0 = d->unk0;
             s->n = d->n;
+#ifdef VERSION_F1
             memcpy(s->unk4, d->unk8, 0x34);
             memcpy(s->unk38, d->unk3C, 0x38);
+#endif
             for (j = 0; j < s->n; j++) {
                 memcpy(&s->entries[j], d->entries[j], 0x34);
             }
@@ -115,9 +119,8 @@ void RoomLightSet_Load(RoomSetFile *f) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/rooms/lights/lights_6_f2.c. */
 /* Picks record n (when it's there).
-   File 1 only. */
+   Both games. */
 void RoomLightSet_Select(u8 n) {
     if (n < 4 && gRoomLightSets[n].unk0 != 0) {
         D_003062BE[0] = n;

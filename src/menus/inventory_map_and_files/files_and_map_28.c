@@ -464,28 +464,51 @@ void func_006AB0C0(Restore *r) {
     memcpy(gPositionRecords, r->src2, 0x200);
 }
 
+#endif
+
+#ifdef VERSION_F2
+s32 measure_text_width(char *s);
+void decode_ff_xor_message_string(char *in, char *out);
+#endif
+
 /* Puts the message text into the speaker line. When the local player is the speaker and the first line says
    "same time", only the text after that line is kept.
-   File 1 only. */
+   In File 2 a first line that starts with @ names the speaker, and a leading @ is dropped.
+   Both games. */
 void set_window_text_en(TextWindow *window, char *id) {
     char text[0x40];
     char line[0x40];
     char *eol;
 
-    String_CopyInverted(id, text);
+    VER(String_CopyInverted, decode_ff_xor_message_string)(id, text); /* File 2 has its own copy */
     if (gEventFlagOwners[D_00360010[0]] == gGamePlayerNo[0] + 1) {
         strcpy(line, text);
         eol = strchr(line, 0xA);
         if (eol != NULL) {
             *eol = 0;
+#ifdef VERSION_F2
+            /* File 2: a first line that starts with @ names the speaker. */
+            if (measure_text_width(line) && line[0] == '@') {
+#else
             if (strcmp(line, D_0070DBA8) == 0) {
+#endif
                 strcpy(window->speaker, strchr(text, 0xA) + 1);
                 return;
             }
         }
     }
+#ifdef VERSION_F2
+    if (text[0] == '@') {
+        strcpy(window->speaker, text + 1);
+    } else {
+        strcpy(window->speaker, text);
+    }
+#else
     strcpy(window->speaker, text);
+#endif
 }
+
+#ifdef VERSION_F1
 
 /* Handles the item confirmation screen: confirm applies the item and closes it, cancel closes it; returns 0 on
    cancel and 1 otherwise.
