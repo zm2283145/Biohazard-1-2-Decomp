@@ -93,8 +93,8 @@ typedef struct {
     u16 motion;         /* 0x1F2 */
     u8 unk1F4[0x4EC - 0x1F4];
     f32 move;           /* 0x4EC */
-    u8 unk4F0[VER(0xCE4, 0xCE4) - VER(0x4F0, 0x4F0)];
-    f32 start;          /* 0xCE4 */
+    u8 unk4F0[VER(0xCE4, 0xCEC) - 0x4F0];
+    f32 start;          /* 0xCE4 / 0xCEC */
 } StepView;
 
 typedef struct {
@@ -1609,10 +1609,9 @@ void Char_ApplyMotionRef(DrawObjFull *o, MotRef *m, f32 a, f32 b) {
 }
 #endif
 
-/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_28_f2.c. */
 /* Takes the root bone's forward move out of the step motions into the character's own step distance (0 to 10), for
-   motion 0x67 while it runs; other characters get 10.
-   File 1 only. */
+   motion 0x67 while it runs; other characters get 10. File 2 keeps the bone's last travel at 0xCEC.
+   Both games. */
 void Char_TakeStepMove(DrawObjFull *o) {
     StepView *v = (StepView *)o;
     FlBone *root = (FlBone *)o->model->unk828;

@@ -16,7 +16,6 @@ Char_StartMotion  # try.py: 3 of 255 instructions differ
 Char_StepWalk  # try.py: 126 of 204 instructions differ (209 here)
 Char_TakePendingHit  # try.py: 466 of 493 instructions differ (381 here)
 Char_GuardBlockFrontHit  # try.py: 144 of 109 instructions differ (146 here): File 2 reworked the guard
-Char_TakeStepMove  # try.py: 3 of 75 instructions differ
 Char_TouchZones  # try.py: 114 of 119 instructions differ (112 here)
 Char_TurnToward  # try.py: 3 of 124 instructions differ
 Char_UpdateBleedPoison  # try.py: 294 of 298 instructions differ (166 here)
@@ -109,7 +108,6 @@ close_status_menu  # try.py: 21 of 68 instructions differ (64 here)
 func_006BBB60  # link: multiple definition of `func_006BBB60'; build/SLPM_656.92/game/c/src_shared_game_thingmot.c.o:(.text
 func_006C4300  # try.py: 56 of 66 instructions differ (65 here)
 func_006C4410  # try.py: 5 of 48 instructions differ (47 here)
-func_006D36F0  # try.py: 70 of 80 instructions differ (65 here)
 func_006D3980  # try.py: 66 of 68 instructions differ (61 here)
 func_006D4380  # link: multiple definition of `func_006D4380'; build/SLPM_656.92/game/c/src_shared_game_thingmot.c.o:(.text
 gate_related_actor_admission_by_room_owner_authority_candidate  # try.py: 11 of 33 instructions differ (31 here)

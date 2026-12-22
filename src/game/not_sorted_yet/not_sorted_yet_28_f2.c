@@ -231,20 +231,6 @@ void resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_
 void dispatch_actor_category_cleanup_candidate(DrawObjFull *o, f32 speed);
 s8 advance_and_evaluate_actor_animation_channel_in_bank_candidate(DrawObjFull *o, s32 a, f32 speed, s32 b);
 
-typedef struct {
-    u8 unk0[0x1E4];
-    f32 pos;            /* 0x1E4: layer 0's frame */
-    f32 unk1E8;
-    f32 end;            /* 0x1EC: its last frame */
-    u8 unk1F0;
-    s8 flags;           /* 0x1F1 */
-    u16 motion;         /* 0x1F2 */
-    u8 unk1F4[0x4EC - 0x1F4];
-    f32 move;           /* 0x4EC */
-    u8 unk4F0[0xCEC - 0x4F0];
-    f32 start;          /* 0xCEC */
-} StepView;
-
 /* A callback task that follows an effect. */
 typedef struct {
     u8 pad0[4];
@@ -687,51 +673,6 @@ u8 classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate(D
         }
     }
     return r;
-}
-
-/* Limits the character's forward step to 10 units. For character 0 in motion 0x67 the root bone moves the
-   character, so the bone's travel since the last frame is added first.
-   File 2 only. */
-void Char_TakeStepMove(DrawObjFull *o) {
-    StepView *v = (StepView *)o;
-    FlBone *root = (FlBone *)o->model->unk828;
-    f32 z = root->local[3][2];
-    f32 *t = root->local[3];
-
-    if (o->character != 0) {
-        if (!(v->move < 10.0f)) {
-            v->move = 10.0f;
-        }
-        return;
-    }
-    switch (v->motion) {
-    case 0x65:
-        break;
-    case 0x67:
-        if (v->flags & 0x20) {
-            break;
-        }
-        if (!(v->pos <= v->end)) {
-            break;
-        }
-        if (v->pos < 3.0f - (gOptions.halfRate != 0 ? 1 : 2)) {
-            v->start = z;
-        }
-        if (v->flags & 2) {
-            break;
-        }
-        z -= v->start;
-        v->start = t[2];
-        t[2] = 0.0f;
-        v->move += z;
-        if (!(v->move < 10.0f)) {
-            v->move = 10.0f;
-        }
-        if (v->move < 0.0f) {
-            v->move = 0.0f;
-        }
-        break;
-    }
 }
 
 /* Passes the task on to the cleanup function for tasks.

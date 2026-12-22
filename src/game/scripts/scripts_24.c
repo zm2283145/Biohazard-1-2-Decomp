@@ -792,14 +792,14 @@ s32 Thanatos_ScriptedTryRetarget(Thing *t) {
     return 0;
 }
 
-#ifdef VERSION_F1
 
 /* A scripted Thanatos's chase walk (a step from its tables): like Thanatos_ChaseWalkStep it walks after its
    target, by the route map (Nav_NextPoint) while func_006D4040 finds the way blocked, and starts running as soon as
    func_006D2B30 gives a speed (not while unkD65 is set). Once unkD48 has run out it may switch target
    (Thanatos_ScriptedTryRetarget) or, within 500, pick a range attack (Scr_PickRangeAction). It gives up (action 5) when its target
    no longer interests it.
-   File 1 only. */
+   File 2 turns away and checks its speed only on the machine that runs it, measures the distance before the timer, and asks the room owner with 13.
+   Both games. */
 void Thanatos_ScriptedChaseWalkStep(Thing *t) {
     RouteGoalView *g = (RouteGoalView *)t;
     f32 speed;
@@ -811,7 +811,7 @@ void Thanatos_ScriptedChaseWalkStep(Thing *t) {
         /* fall through */
     case 0:
         t->act[2] = 1;
-        if (Thing_IsInView(t, &g->goal.x, 0xAAA0) == 0) {
+        if (VER(1, func_006DE5A0(t)) && Thing_IsInView(t, &g->goal.x, 0xAAA0) == 0) { /* File 2: only on the machine that runs it */
             t->act[2] = 2;
             func_006D36F0(t, 10, 0, 0.0f, 10.0f);
             clear_active_byte_zero_for_both_actor_animation_track_banks(t);
@@ -822,10 +822,13 @@ void Thanatos_ScriptedChaseWalkStep(Thing *t) {
         }
         break;
     case 1:
-        if (t->unkD65 == 0) {
+        if (t->unkD65 == 0 && VER(1, func_006DE5A0(t))) {
             speed = (f32)func_006D2B30(t);
             if (speed) {
                 t->act[1] = 1;
+#ifdef VERSION_F2
+                t->act[2] = 0xFF;
+#endif
                 or_primary_animation_track_flags_82(t);
                 func_006D36F0(t, 4, 0, speed, 10.0f);
                 return;
@@ -838,7 +841,7 @@ void Thanatos_ScriptedChaseWalkStep(Thing *t) {
         if (Thanatos_ScriptedTryRetarget(t)) {
             return;
         }
-        if (gate_related_actor_admission_by_room_owner_authority_candidate(t, D_0023C028, 0x4718, 0, 500.0f)
+        if (gate_related_actor_admission_by_room_owner_authority_candidate(t, D_0023C028, 0x4718, VER(0, 13), 500.0f)
             && Scr_PickRangeAction(t)) {
             return;
         }
@@ -859,6 +862,18 @@ void Thanatos_ScriptedChaseWalkStep(Thing *t) {
         return;
     }
     if (func_006D4040(t, D_0023C028->kind)) {
+#ifdef VERSION_F2
+        D_0023C020 = g->goal.x - t->pos[0];
+        D_0023C01C = g->goal.z - t->pos[2];
+        D_0023C018 = Math_SafeSqrt(D_0023C020 * D_0023C020 + D_0023C01C * D_0023C01C);
+        if (t->unkD68 != 0) {
+            if (--t->timer1 <= 0) {
+                t->unkBD4 = 0.0f;
+            }
+        } else {
+            t->unkBD4 = 0.0f;
+        }
+#else
         if (t->unkD68 != 0) {
             if (--t->timer1 <= 0) {
                 t->unkBD4 = 0.0f;
@@ -869,6 +884,7 @@ void Thanatos_ScriptedChaseWalkStep(Thing *t) {
         D_0023C020 = g->goal.x - t->pos[0];
         D_0023C01C = g->goal.z - t->pos[2];
         D_0023C018 = Math_SafeSqrt(D_0023C020 * D_0023C020 + D_0023C01C * D_0023C01C);
+#endif
         if (D_0023C018 <= 100.0f) {
             t->node = t->nextNode;
             t->nextNode = Nav_NextPoint(&g->goal.x, D_0023C028->pos, t->pos);
@@ -887,7 +903,7 @@ void Thanatos_ScriptedChaseWalkStep(Thing *t) {
         t->act[3] = 0;
         return;
     }
-    if (t->targetHidden != 0) {
+    if (VER(t->targetHidden, (s8)t->targetHidden) != 0) {
         t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
             t->turnSpeed2, 0xE38, 0);
     } else {
@@ -895,16 +911,16 @@ void Thanatos_ScriptedChaseWalkStep(Thing *t) {
             t->turnSpeed, 0x6AA4, t->unkC84);
     }
 }
-#endif
 
-/* Its jump: what its speed gains a frame (0xCC) and its speed (0xD58). */
+
+/* Its jump: what its speed gains a frame (0xCC) and its speed (0xD58, in File 2 0xD74). */
 typedef struct {
     u8 pad0[0xCC];
     f32 accel[3];           /* 0xCC */
-    u8 padD8[VER(0xC44, 0xC44) - VER(0xD8, 0xD8)];
+    u8 padD8[VER(0xC44, 0xC60) - 0xD8];
     Vec3 goal;              /* 0xC44 / 0xC60 */
-    u8 padC50[0xD58 - 0xC50];
-    f32 vel[3];             /* 0xD58 */
+    u8 padC50[VER(0xD58, 0xD74) - VER(0xC50, 0xC6C)];
+    f32 vel[3];             /* 0xD58 / 0xD74 */
 } JumpAtView;
 
 extern s16 D_0070956A[];
@@ -913,14 +929,18 @@ s32 Enemy_PlayVariedSoundAtFrame(s32 frame, void *t, s32 sound, s32 vary, f32 sp
 void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to);
 void flvecApplyMat33(void *out, const void *in, const void *m);
 void queue_camera_mode_five_task_parameters_and_clear_phase_candidate(f32 a, s32 b, s32 c, s16 d);
+#ifdef VERSION_F2
+void func_00595390(f32 a, s32 b, s32 c, s16 d, s32 e);
+#endif
 
-#ifdef VERSION_F1
+
 /* A scripted Thanatos's leap onto its target: it crouches (motion 5) unless already standing in motion 4, jumps up
    and forward with motion 0x11 (rising at 150, falling by 5 a frame), hangs over its target for a time that grows
    with the distance, comes down on it with sound 0x33, then lands with motion 0x12, a dust effect (0x81) and a camera
    shake, and ends the action (func_006D3980) when the landing motion ends. Sub-step 3 (act[3]) may move it over its
    target's spot once more after a random wait.
-   File 1 only. */
+   File 2 keeps its goal at 0xC60 and its speed at 0xD74, and its camera call takes one more value.
+   Both games. */
 void Thanatos_ScriptedJumpAtTarget(Thing *t) {
     JumpAtView *v = (JumpAtView *)t;
     Mat44 m;
@@ -1038,7 +1058,11 @@ void Thanatos_ScriptedJumpAtTarget(Thing *t) {
             clear_active_byte_zero_for_both_actor_animation_track_banks(t);
             flmatInit(&m);
             Effect_SpawnWithCounter(0x81, &m, t->pos, 0);
+#ifdef VERSION_F2
+            func_00595390(2.0f, 0, 0, 30 / gFrameStep, 0); /* File 2's camera call takes one more value */
+#else
             queue_camera_mode_five_task_parameters_and_clear_phase_candidate(2.0f, 0, 0, 30 / gFrameStep);
+#endif
         }
         break;
     case 7:
@@ -1067,7 +1091,7 @@ void Thanatos_ScriptedJumpAtTarget(Thing *t) {
         break;
     }
 }
-#endif
+
 
 s32 func_006D2C20(Thing *t);
 
@@ -1201,18 +1225,21 @@ void Thanatos_ScriptedChaseRunStep(Thing *t) {
 
 void func_006D3B60(Thing *t);
 
+#endif
+
 /* A scripted Thanatos's patrol walk: it walks (motion 3) from route node to node, each time taking the neighbour
    most nearly ahead, steering at its own turn speed, and ends the action (func_006D3980) when there is no next node
    or its timer (D_0023B3D8) runs out. Unless unkD65 is set, a target within 250 makes it pick a calm action
    (func_006D3B60); in action 1 step 0 it then starts to run (motion 4) at the speed func_006D2B30 gives.
    Thanatos_ScriptedTryRetarget may switch it to its target on the way.
-   File 1 only. */
+   File 2 looks for a target only past the first steps, and after each start holds off for 30 frames (the counter at 0xD70); starting also adds 120 frames to its time.
+   Both games. */
 void Thanatos_ScriptedPatrolWalkStep(Thing *t) {
     RouteGoalView *g = (RouteGoalView *)t;
     f32 speed;
 
     t->parts[33] |= 1;
-    if (t->unkD65 == 0 && Thing_PickTarget(t, 0xFA)) {
+    if (VER(1, t->act[2] != 0xFF && t->act[2] != 0) && t->unkD65 == 0 && Thing_PickTarget(t, 0xFA)) {
         func_006D3B60(t);
         if (t->act[0] == 1 && t->act[1] == 0) {
             speed = (f32)func_006D2B30(t);
@@ -1229,6 +1256,10 @@ void Thanatos_ScriptedPatrolWalkStep(Thing *t) {
     }
     switch (t->act[2]) {
     case 0xFF:
+#ifdef VERSION_F2
+        t->unkD65 = 1;
+        FIELD(t, s16, 0xD70) = 30 / gFrameStep;
+#endif
         t->nextNode = Nav_NeighbourToward(&g->goal.x, t->pos, t->node, 0, t->unkB9D, t->rot[1]);
         if (t->nextNode == 0xFF) {
             func_006D3980(t);
@@ -1254,6 +1285,11 @@ void Thanatos_ScriptedPatrolWalkStep(Thing *t) {
         return;
     case 0:
         t->act[2]++;
+#ifdef VERSION_F2
+        t->unkD65 = 1;
+        FIELD(t, s16, 0xD70) = 30 / gFrameStep;
+        t->timer1 += 120 / gFrameStep;
+#endif
         if (D_00709516[0] != (u16)t->layers[0].motion) {
             func_006D36F0(t, 3, 0, 0.0f, 10.0f);
         } else {
@@ -1290,7 +1326,7 @@ void Thanatos_ScriptedPatrolWalkStep(Thing *t) {
                 t->timer1 = t->timer1 / gFrameStep;
             }
         }
-        if (t->targetHidden != 0) {
+        if (VER(t->targetHidden, (s8)t->targetHidden) != 0) {
             t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
                 t->turnSpeed, 0xE38, 0);
         } else {
@@ -1303,7 +1339,17 @@ void Thanatos_ScriptedPatrolWalkStep(Thing *t) {
     if (--t->timer1 <= 0) {
         func_006D3980(t);
     }
+#ifdef VERSION_F2
+    /* File 2 holds off looking for a target until this runs out. */
+    if (--FIELD(t, s16, 0xD70) <= 0) {
+        t->unkD65 = 0;
+    } else {
+        t->unkD65 = 1;
+    }
+#endif
 }
+
+#ifdef VERSION_F1
 
 /* Its jumps: what its speed gains a frame (0xCC), its speed (0xD58), that it has landed (0xD6D) and its route step
    (0xD6F, as func_006D1FC0 keeps it). */
