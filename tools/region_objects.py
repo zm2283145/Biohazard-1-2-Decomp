@@ -348,19 +348,35 @@ def placements(functions, base, text, data=b""):
         if choices:
             candidates.append((f, choices))
     # A body that fits at several addresses (twins that differ only in what they call or load) takes the one
-    # whose references agree with the functions that fit at one address only, when exactly one does.
+    # whose references agree with the functions that fit at one address only, or the one a settled function
+    # calls, when exactly one does. Each settled twin can settle others.
     def entry(f, address):
         k = bisect_right(calls, address)
         return address in starts and (k == len(calls) or calls[k] >= address + len(f.code))
 
-    unique = {f.name: choices[0][0] for f, choices in candidates if len(choices) == 1 and entry(f, choices[0][0])}
+    names = {f.name for f, _ in candidates}
+    settled = {f.name: choices[0] for f, choices in candidates if len(choices) == 1 and entry(f, choices[0][0])}
+    for _ in range(4):
+        unique = {name: choice[0] for name, choice in settled.items()}
+        called = defaultdict(set)
+        for name, (_, symbols) in settled.items():
+            for s, a in symbols.items():
+                if s in names:
+                    called[s].add(a)
+        more = {}
+        for f, choices in candidates:
+            if f.name in settled or len(choices) < 2:
+                continue
+            agree = [c for c in choices if all(unique.get(s, a) == a for s, a in c[1].items())
+                     and (any(unique.get(s) == a for s, a in c[1].items()) or called[f.name] == {c[0]})]
+            if len(agree) == 1 and entry(f, agree[0][0]):
+                more[f.name] = agree[0]
+        if not more:
+            break
+        settled.update(more)
     for f, choices in candidates:
-        if len(choices) > 1:
-            agree = [c for c in choices if any(unique.get(s) == a for s, a in c[1].items())
-                     and all(unique.get(s, a) == a for s, a in c[1].items())]
-            choices = agree if len(agree) == 1 else []
-        if len(choices) == 1 and entry(f, choices[0][0]):
-            address, symbols = choices[0]
+        if f.name in settled:
+            address, symbols = settled[f.name]
             found[address].append((f, symbols))
     end = 0
     placed = []
