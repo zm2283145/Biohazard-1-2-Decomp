@@ -1398,6 +1398,9 @@ void initialize_thirty_rooms_and_start_browse(s8 *w) {
         w[0x456] = 0;
         clear_overlay_callback_pool();
         clear_lobby_avatar_slots();
+#ifdef VERSION_F1_US
+        w[NFU(0x94E)] = 0; /* US File 1 also clears this flag (SLUS_207.65 0x5EF200) */
+#endif
         break;
     case 1:
         w[0x10]++;

@@ -1134,7 +1134,8 @@ void Ncm_mssage_disp_req(u8 id) {
     }
 }
 
-/* Has error message id, 1 to 13, drawn this frame: kind 3 in the second list.
+/* Has error message id, 1 to 13, drawn this frame: kind 3 in the second list. US File 1 has two more, 14 and 15
+   (SLUS_207.65 0x5F79E0).
    Both games. */
 void Ncm_err_mssage_disp_req(u8 id) {
     switch (id) {
@@ -1153,6 +1154,10 @@ void Ncm_err_mssage_disp_req(u8 id) {
     case 11:
     case 12:
     case 13:
+#ifdef VERSION_F1_US
+    case 14:
+    case 15:
+#endif
         if (D_0068C620.countB < 8) {
             D_0068C620.idB[D_0068C620.countB] = id;
             D_0068C620.kindB[D_0068C620.countB] = 3;
@@ -1163,13 +1168,18 @@ void Ncm_err_mssage_disp_req(u8 id) {
 }
 
 /* Ncm_menu_disp_req: layer shared by the network screens, menu draw request.
-   Has item id drawn this frame as kind 1: 0 to 2 go to the first list, 3 to 12 to the second.
+   Has item id drawn this frame as kind 1: 0 to 2 go to the first list, 3 to 12 to the second. US File 1 has four
+   more: 13 and 14 go to the first list, 15 and 16 to the second (SLUS_207.65 0x5F7A60).
    Both games. */
 void Ncm_menu_disp_req(u8 id) {
     switch (id) {
     case 0:
     case 1:
     case 2:
+#ifdef VERSION_F1_US
+    case 13:
+    case 14:
+#endif
         if (D_0068C620.countA < 8) {
             D_0068C620.idA[D_0068C620.countA] = id;
             D_0068C620.kindA[D_0068C620.countA] = 1;
@@ -1186,6 +1196,10 @@ void Ncm_menu_disp_req(u8 id) {
     case 10:
     case 11:
     case 12:
+#ifdef VERSION_F1_US
+    case 15:
+    case 16:
+#endif
         if (D_0068C620.countB < 8) {
             D_0068C620.idB[D_0068C620.countB] = id;
             D_0068C620.kindB[D_0068C620.countB] = 1;
