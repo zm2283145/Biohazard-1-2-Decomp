@@ -86,7 +86,7 @@ RelocRecord *lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(
 void Char_BounceHeadingOffWall(Thing *t, f32 *v);
 void Licker_ReactToTarget(Thing *t);
 void Licker_StartFall(Thing *t, f32 height, f32 speed);
-s8 steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate(Thing *t);
+s8 Licker_SteerOffSurface(Thing *t);
 
 extern f32 D_00239CF0;
 extern f32 D_00239E80;

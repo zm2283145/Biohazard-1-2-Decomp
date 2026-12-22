@@ -166,3 +166,64 @@ s16 Licker_GetFacingAngle(FacingActor *a) {
     }
     return a->yaw;
 }
+
+s32 Grid_ShortenSegment(f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
+s16 Licker_GetHeadingToPoint(Thing *t, f32 *target);
+s16 S16_ClampAbs(s16 v, s16 limit);
+void func_003404F0(f32 *out, const f32 *a, const f32 *b);
+void Vec3_Scale(f32 *out, const f32 *in, f32 scale);
+
+/* Turns the licker aside when its path ahead (twice 101 times its scale) would take it, on the floor, out of the
+   height range at 0xD28 to 0xD2C, or into a wall (tested from its place, and along a line 20 behind it along the
+   surface vector at 0xD00). Returns 1 when it turned. The giant bee's GiantBee_SteerOffSurface is the same code.
+   File 1 only. */
+s8 Licker_SteerOffSurface(Thing *t) {
+    s32 kind;
+    Vec3 target;
+    Vec3 hit;
+    Vec3 normal;
+    Vec3 from;
+    Vec3 to;
+    f32 length;
+    f32 reach;
+    f32 offset = 20.0f;
+    s8 turn = 0;
+
+    length = flvecCalcLength(t->vel);
+    if (length <= 0.0f) {
+        return 0;
+    }
+    reach = 2.0f * (101.0f * t->scale[2]);
+    Vec3_Scale(&target.x, t->vel, reach / length);
+    func_003404F0(&target.x, &target.x, t->pos);
+
+    from.x = t->pos[0] - FIELD(t, f32, 0xD00) * offset;
+    from.y = t->pos[1];
+    from.z = t->pos[2] - FIELD(t, f32, 0xD08) * offset;
+    to.x = target.x - FIELD(t, f32, 0xD00) * offset;
+    to.y = target.y;
+    to.z = target.z - FIELD(t, f32, 0xD08) * offset;
+    if (FIELD(t, u8, 0xBA3) == 1 && target.y < FIELD(t, f32, 0xD2C)) {
+        target = *(Vec3 *)t->pos;
+        target.y -= reach;
+        turn = 1;
+    } else if (FIELD(t, u8, 0xBA3) == 1 && !(target.y <= FIELD(t, f32, 0xD28))) {
+        target = *(Vec3 *)t->pos;
+        target.y += reach;
+        turn = 1;
+    } else if (Grid_ShortenSegment(t->pos, &target.x, &hit.x, &normal.x, -1, 0, &kind) && (kind & 1) &&
+               (kind & 0x100000)) {
+        Vec3_Scale(&target.x, &normal.x, -reach);
+        func_003404F0(&target.x, &target.x, t->pos);
+        turn = 1;
+    } else if (Grid_ShortenSegment(&to.x, &from.x, &hit.x, &normal.x, -1, 0, &kind) && (kind & 1) &&
+               (kind & 0x100000)) {
+        Vec3_Scale(&target.x, &normal.x, reach);
+        func_003404F0(&target.x, &target.x, t->pos);
+        turn = 1;
+    }
+    if (turn) {
+        t->rot[1] += S16_ClampAbs(Licker_GetHeadingToPoint(t, &target.x) - t->rot[1], FIELD(t, s16, 0xBDA));
+    }
+    return turn;
+}

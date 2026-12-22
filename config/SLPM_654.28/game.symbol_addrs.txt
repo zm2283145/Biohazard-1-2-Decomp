@@ -3634,8 +3634,8 @@ Licker_PickStepVariant = 0x005F0730; // type:func
 probe_actor_61c3e0_forward_surface_transition_and_reposition_candidate = 0x005F11F0; // type:func
 // src: COMMUNITY unverified community label (high)
 probe_actor_61c3e0_surface_basis_boundaries_and_three_segment_continuation_candidate = 0x005F15A0; // type:func
-// src: COMMUNITY unverified community label (high)
-steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate = 0x005F1D90; // type:func
+// src: BEHAVIOUR the same code as GiantBee_SteerOffSurface: turns the licker aside when its path leaves the height range on the floor or meets a wall
+Licker_SteerOffSurface = 0x005F1D90; // type:func
 // src: BEHAVIOUR Looks for a surface to hold on to: casts four short lines out from the licker (by the table), keeps the nearest wall, floor or ceiling hit, and returns how far it must turn to face it.
 Licker_ProbeSurfaces = 0x005F2050; // type:func
 // src: COMMUNITY unverified community label (high)

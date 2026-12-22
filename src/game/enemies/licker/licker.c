@@ -100,7 +100,7 @@ void activate_actor_animation_track_banks(Thing *t);
 void Licker_PickIdleStep(Thing *t);
 void Licker_LeaveRestingPoseStep(Thing *t);
 void Licker_ChooseNextAction(Thing *t);
-void steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate(Thing *t);
+void Licker_SteerOffSurface(Thing *t);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s32 motion, f32 start,
                                                                               f32 blend);
 void Enemy_ForgetTargets(Thing *t);
@@ -168,7 +168,7 @@ void Licker_BackAwayStep(Thing *t) {
             Licker_ChooseNextAction(t);
         } else {
             t->rot[1] = t->rot[1] + S16_ClampAbs(t->targetAngle + 0x8000, t->turnSpeed2);
-            steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate(t);
+            Licker_SteerOffSurface(t);
         }
         tick_actor_animation_tracks_candidate(t, gEnemySpeedsColumn1[t->speedRow].x);
         break;

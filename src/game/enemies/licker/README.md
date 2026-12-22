@@ -113,6 +113,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_ReachForGoalStep` | Action 1, step 20 |
 | `Licker_ApplyMotionMovement` | Moves the licker by its motion's movement this frame, turned and scaled as the licker is, and tilted with the wall or ceiling it holds on to |
 | `Licker_GetFacingAngle` | Returns which way it faces: its yaw, or on the ceiling a fixed direction turned by its yaw and its tilt |
+| `Licker_SteerOffSurface` | Turns the licker aside when its path ahead would leave the height range on the floor or meet a wall; 1 when it turned (the giant bee's GiantBee_SteerOffSurface is the same code) |
 
 ### [licker_hidden_and_react_f2.c](licker_hidden_and_react_f2.c)
 

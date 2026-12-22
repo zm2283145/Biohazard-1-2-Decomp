@@ -23,7 +23,7 @@ void Licker_ChooseNextAction(Thing *t);
 s32 func_00346C50(const f32 *a, const f32 *b);
 void Enemy_UpdateChaseGoal(Thing *t, s32 a);
 void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(Thing *t, s32 motion, f32 start);
-s8 steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate(Thing *t);
+s8 Licker_SteerOffSurface(Thing *t);
 void Licker_LeaveRestingPoseStep(Thing *t);
 s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);   /* a DrawObjFull or a Thing */
 void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(Thing *t, s32 act, s32 step);
@@ -145,7 +145,7 @@ void tick_actor_61c3e0_primary_one_secondary(Thing *o) {
         } else if (o->targetDist < 130.0f) {
             Licker_ChooseNextAction(o);
         } else {
-            if (steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate(o) == 0) {
+            if (Licker_SteerOffSurface(o) == 0) {
                 o->rot[1] += S16_ClampAbs((s16)func_00346C50(o->pos, (f32 *)o->unkC44) - o->rot[1], o->turnSpeed);
                 Enemy_UpdateChaseGoal(o, 1);
             }
@@ -184,7 +184,7 @@ void tick_actor_61c3e0_primary_one_motion7(Thing *o) {
         } else if (o->targetDist < 130.0f) {
             Licker_ChooseNextAction(o);
         } else {
-            if (steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate(o) == 0) {
+            if (Licker_SteerOffSurface(o) == 0) {
                 o->rot[1] += S16_ClampAbs((s16)func_00346C50(o->pos, (f32 *)o->unkC44) - o->rot[1], o->turnSpeed2);
                 Enemy_UpdateChaseGoal(o, 1);
             }
