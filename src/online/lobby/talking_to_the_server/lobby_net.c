@@ -54,7 +54,11 @@ void _cnetEvent_JumpCallBack(s32 route, s32 unused) {
     msg.flag = route;
     msg.kind = 1;
     if (gNetHandlers[(u16)route] != NULL) {
+#ifdef VERSION_F1_US
+        ((void (*)(NetMsg *, NetMsg *))gNetHandlers[(u16)route])(&msg, NULL); /* US File 1 passes it by address */
+#else
         gNetHandlers[(u16)route](msg, NULL);
+#endif
     }
 }
 

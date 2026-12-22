@@ -20,13 +20,27 @@ typedef struct CNET_RES {
     s8 val;             /* 0x00 result (0 ok, -1 error; 1 for events) */
     s8 id;              /* 0x01 event id */
     u8 _pad02[6];
+#ifdef VERSION_F1_US
+    s32 us08;           /* US File 1: 0xC bytes, word aligned (copied by words), passed by address
+                           (SLUS_207.65 __cnetSub_Return_BgProcess) */
+#endif
 } CNET_RES;
+#ifdef VERSION_F1_US
+#define CNET_RES_PASS(r) (&(r))
+#else
+#define CNET_RES_PASS(r) (r)
+#endif
 
 /* background request slot: 0x80 slots at CnetSys_w+0x18, stride 0x1C */
 typedef struct CNET_BG {
     void (*cb)();       /* 0x00 (CnetSys_w+0x18) per-frame run callback, else completion callback */
     void (*done)();     /* 0x04 (CnetSys_w+0x1C) completion callback */
+#ifdef VERSION_F1_US
+    u8 _pad08[0x0C];
+    u16 rcmd;           /* 0x14 US File 1: the command the reply must also carry */
+#else
     u8 _pad08[0x0E];
+#endif
     u16 cmd;            /* 0x16 (CnetSys_w+0x2E) command id the reply is matched against */
     u8 state;           /* 0x18 (CnetSys_w+0x30) 0 free, 1 waiting for reply, 2 running */
     u8 x19;             /* 0x19 (CnetSys_w+0x31) */

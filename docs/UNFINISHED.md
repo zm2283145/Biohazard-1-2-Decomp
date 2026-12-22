@@ -56,7 +56,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Online: lobby, menus | [31](unfinished/file1.md#online-lobby-menus) | [25](unfinished/file2.md#online-lobby-menus) | 14 | 408 | 25% |
 | Online: lobby, network settings | [16](unfinished/file1.md#online-lobby-network-settings) | [13](unfinished/file2.md#online-lobby-network-settings) | 6 | 212 | 46% |
 | Online: lobby, rooms and floors | [20](unfinished/file1.md#online-lobby-rooms-and-floors) | [17](unfinished/file2.md#online-lobby-rooms-and-floors) | 13 | 292 | 16% |
-| Online: lobby, talking to the server | [8](unfinished/file1.md#online-lobby-talking-to-the-server) | [5](unfinished/file2.md#online-lobby-talking-to-the-server) | 6 | 494 | 69% |
+| Online: lobby, talking to the server | [8](unfinished/file1.md#online-lobby-talking-to-the-server) | [5](unfinished/file2.md#online-lobby-talking-to-the-server) | 6 | 495 | 69% |
 | Online: lobby, web pages | [41](unfinished/file1.md#online-lobby-web-pages) | [49](unfinished/file2.md#online-lobby-web-pages) | 24 | 559 | 77% |
 | Offline mode | [2](unfinished/file1.md#offline-mode) | [2](unfinished/file2.md#offline-mode) | 2 | 57 | 30% |
 
@@ -65,7 +65,7 @@ to understand the game.
 
 A shared function that both games build counts once under *Finished C*.
 
-Over the whole game: 4,385 of the games' own 11,847 finished functions are readable (37.0%).
+Over the whole game: 4,385 of the games' own 11,848 finished functions are readable (37.0%).
 
 To search this list on your own computer, without a disc: `python3 -I tools/todo.py enemies`.
 

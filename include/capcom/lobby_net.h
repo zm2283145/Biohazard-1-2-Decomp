@@ -244,6 +244,9 @@ typedef struct NetMsg {
     s8 flag;                    /* signed: LobbyLogin_OnProgress and LobbyLevel2_OnListDone read it with lb */
     u16 n;
     u16 unk4;
+#ifdef VERSION_F1_US
+    s32 us8;    /* US File 1: 0xC bytes (as its CNET_RES), passed by address (SLUS_207.65 _cnetEvent_JumpCallBack) */
+#endif
 } NetMsg;
 
 /* NetMsg.kind, as the tasks and replies set it. */
@@ -1019,7 +1022,11 @@ typedef struct LobbyNet {
 /* sizes: these records are read from and written to the network field by
  * field, and gLobbyNet's fields are reached by address elsewhere */
 typedef char LobbyPkt_size_check[(sizeof(LobbyPkt) == 0x310) ? 1 : -1];
+#ifdef VERSION_F1_US
+typedef char NetMsg_size_check[(sizeof(NetMsg) == 0xC) ? 1 : -1];
+#else
 typedef char NetMsg_size_check[(sizeof(NetMsg) == 0x6) ? 1 : -1];
+#endif
 typedef char NetBlob_size_check[(sizeof(NetBlob) == 0x8) ? 1 : -1];
 typedef char NetReq_size_check[(sizeof(NetReq) == 0x1C) ? 1 : -1];
 typedef char NetTask_size_check[(sizeof(NetTask) == 0x28) ? 1 : -1];

@@ -295,7 +295,7 @@ int arg; {
             res.val = -1;
             __cnet_Recv_ServerMessage();
         }
-        __cnetSub_Return_BgProcess(res, 1, 0);
+        __cnetSub_Return_BgProcess(CNET_RES_PASS(res), 1, 0);
     }
 }
 
@@ -310,6 +310,34 @@ void cnLBS_Init_LobbyBgBurstProcess(void) {
    Returns the slot, -1 when there is none.
    Both games. */
 // src: MH1 0x005AD310
+#ifdef VERSION_F1_US
+/* US File 1 takes the result by address, copies it, and matches the reply's command as well as its sequence. */
+int __cnetSub_Return_BgProcess(CNET_RES *pres, int mode, int slot) {
+    CNET_RES res = *pres;
+
+    if (mode == 1) {
+        for (slot = 0; slot < 128; slot++) {
+            if (mode == 1 && CnetSys_w.rseq == CnetSys_w.bg[slot].cmd && (u16)CnetSys_w.rcmd == CnetSys_w.bg[slot].rcmd) {
+                CnetSys_w.bg[slot].state = 0;
+                CnetSys_w.bg[slot].x19 = 0;
+                CnetSys_w.bg[slot].rcmd = 0;
+                if (CnetSys_w.bg[slot].done != 0) {
+                    CnetSys_w.bg[slot].done(&res, &res);
+                }
+                return slot;
+            }
+        }
+    } else if (mode == 2) {
+        CnetSys_w.bg[slot].state = 0;
+        CnetSys_w.bg[slot].x19 = 0;
+        if (CnetSys_w.bg[slot].done != 0) {
+            CnetSys_w.bg[slot].done(&res, &res);
+        }
+        return slot;
+    }
+    return -1;
+}
+#else
 int __cnetSub_Return_BgProcess(CNET_RES res, int mode, int slot) {
     if (mode == 1) {
         for (slot = 0; slot < 128; slot++) {
@@ -333,6 +361,7 @@ int __cnetSub_Return_BgProcess(CNET_RES res, int mode, int slot) {
     }
     return -1;
 }
+#endif
 
 /* Runs the requests and burst jobs that have work to do each frame.
    Both games. */
