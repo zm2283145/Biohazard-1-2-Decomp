@@ -54,7 +54,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 Drafts that do not match the game yet: `load_files_screen_data`, `init_files_background`, `initialize_map_texture_three_palettes`, `find_floor_of_room`, `gameplay_ui_update_dispatch`.
 
-### [files_and_map_f1.c](files_and_map_f1.c)
+### [files_and_map_28.c](files_and_map_28.c)
 
 **File 1 only.**
 

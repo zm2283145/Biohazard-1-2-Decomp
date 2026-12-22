@@ -173,7 +173,8 @@ void tick_related_actor_148_149_reverse(DrawObjFull *o) {
 
 /* Killed by the character 0x148 and 0x149 name: turns to face it or its back to it, whichever is nearer, plays that
    reaction, drops what it holds and dies (action 4 step 4).
-   File 1 only. */
+   File 2 sets move flags 0x1F, status 0x140 and then 0x400000, and dies in action 4 step 8.
+   Both games. */
 /* match: the yaw index is computed before the yaw store in the near branch and after it in the far branch, as in the
    original; the +0x8000 stays a plain add. */
 void tick_related_actor_facing_motion(DrawObjFull *o) {
@@ -181,7 +182,7 @@ void tick_related_actor_facing_motion(DrawObjFull *o) {
     s16 yaw;
     s16 idx;
 
-    o->moveFlags |= 8;
+    o->moveFlags |= VER(8, 0x1F);
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -223,15 +224,18 @@ void tick_related_actor_facing_motion(DrawObjFull *o) {
         }
         break;
     case 2:
-        o->status |= 0x120;
+        o->status |= VER(0x120, 0x140);
         o->hp = 0;
         Char_DropHeldItems(o, 0);
         o->motionKind = 0xA0;
         o->act[0] = 4;
-        o->act[1] = 4;
+        o->act[1] = VER(4, 8);
         o->act[2] = 0;
         o->act[3] = 0;
         Char_SaveStart(o);
+#ifdef VERSION_F2
+        o->status |= 0x400000;
+#endif
         serialize_actor_state_message_candidate(o, 1);
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;

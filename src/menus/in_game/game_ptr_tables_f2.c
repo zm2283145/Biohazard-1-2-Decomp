@@ -133,7 +133,7 @@ u32 D_006D6D00[16] = {
     (u32)func_0059B180, (u32)Zone_SetRoomBitOnEntry,
     (u32)Zone_PlayCenterSound, (u32)CollisionProxy_DoNothingForType10,
     (u32)Zone_SetOrClearRoomBit, (u32)CollisionProxy_ClearTouch,
-    (u32)func_0059BC30, 0x00000000U, 0x00000000U,
+    (u32)Zone_StepShutterHit, 0x00000000U, 0x00000000U,
 };
 
 u32 D_006D6D40[8] = {
@@ -1759,10 +1759,7 @@ u32 D_00755180[12] = {
     0x006C1000U, 0x006C11FCU, 0x006C1568U, 0x00000000U,
 };
 
-u32 D_00755330[8] = {
-    0x006CF138U, 0x006CF220U, 0x006CF270U, 0x006CF368U, 0x006CF408U, 0x006CF4A8U, 0x006CF4C4U, 0x006CF508U,
-};
-
+/* D_00755330 is the jump table of Thanatos_LeapIntoRoom, built from C. */
 u32 D_00755350[8] = {
     0x006D3574U, 0x006D3404U, 0x006D33CCU, 0x006D33CCU, 0x006D33CCU, 0x006D33F8U, 0x006D33F8U, 0x00000000U,
 };

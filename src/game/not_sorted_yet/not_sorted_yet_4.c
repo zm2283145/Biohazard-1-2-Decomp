@@ -24,8 +24,13 @@ s32 is_locally_controlled_actor(Character *o);
 extern u8 D_003AEF75[];
 void EvFlag_PutAsOurs(s32 id, s32 on);
 
+#ifdef VERSION_F2
+extern u8 *D_006FC680[]; /* a sound bank id for each scenario */
+#endif
+
 /* Steps a shutter or breakable lock zone hit by a player, updating its lock durability, flags, and stand pose.
-   File 1 only. */
+   File 2 picks the shutter sound by the scenario.
+   Both games. */
 void Zone_StepShutterHit(ShutterZone *z) {
     DrawObjFull *o = z->who;
 
@@ -60,7 +65,12 @@ void Zone_StepShutterHit(ShutterZone *z) {
             } else {
                 o->doorAction = 0x2B;
                 o->doorPending = 0;
+#ifdef VERSION_F2
+                /* File 2 picks the sound bank by the scenario */
+                request_bank1_sound_no_owner(&z->standPos.x, *D_006FC680[gOptionsScenario[0]] | 5);
+#else
                 request_bank1_sound_no_owner(&z->standPos.x, 0xD);
+#endif
             }
         }
         break;

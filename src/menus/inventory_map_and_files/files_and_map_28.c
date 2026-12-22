@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | menus > inventory map and files > files_and_map_f1.c */
+/* BOTH GAMES | menus > inventory map and files > files_and_map_28.c */
 /* File 1's menu loading and drawing: the icon pictures, palette uploads, the files screen sparks, the text window
    texts in both languages, the virus meter start, the item confirm screens, and the list of players the item screen
    cycles through. */
@@ -124,6 +124,7 @@ void Camera_SendToRenderer(void);
 void setup_item_preview_model(u8 *out, u8 *src, s32 flag, s32 c);
 void func_003424B0(u8 *p);
 
+#ifdef VERSION_F1
 /* Loads the menu's two icon pictures (D_0070D9E0 for the item icons, D_0070DA10 for the file icons) into the memory at
    D_00306620 the first time and sets up their image packets, then the files screen background; returns 0 while that
    memory is not ready.
@@ -310,11 +311,13 @@ u64 *append_sprite_texture_setup(u64 *p, s32 tbp, s32 cbp, s32 w, s32 h, s32 flu
     p[3] = 0x14;
     return p + 4;
 }
+#endif
 
 /* match: only optimisation level 4 gives the original's instructions for this function.
    File 1 only. */
 #pragma push
 #pragma optimization_level 4
+#ifdef VERSION_F1
 /* Keeps spark i of the files background inside its box, x 522 to 580 and y 334 to 392: a spark that reaches an edge is
    put back on it and turns round on that axis.
    File 1 only. */
@@ -338,6 +341,7 @@ void bounce_spark_in_box(s32 i) {
         bg->vel[i].y *= -1.0f;
     }
 }
+#endif
 #pragma pop
 
 #ifdef NON_MATCHING /* 78 words off, two instructions short: the original works out &spr.depth and &spr.y once before the loop and keeps them in t9 and t8 across the calls; the rest is the same code in other saved registers */
@@ -375,6 +379,7 @@ extern s32 D_006FFC10[8];
 void func_006AAB60(void);
 void append_background_sprite(FileBgSprite *p);
 
+#ifdef VERSION_F1
 /* Queues the files screen's four background sprites (D_006FFB70) after func_006AAB60, unless D_0048C00E is clear or
    this player's flag 0x1000 is set: the second with the picture for the virus level (D_006FFC10), the third once at
    each of the first tintSteps sparks, the others as they are.
@@ -415,10 +420,12 @@ void func_006AAE20(void) {
     }
 }
 #endif
+#endif
 
 /* Clears a 0x800-byte record and fills it with a snapshot of the three inventory menu data blocks, the first capped
    at 0x5C0 bytes.
-   File 1 only. */
+   File 2 keeps where each copy starts as an offset into the record.
+   Both games. */
 void func_006AB010(void *buf) {
     void **blocks;
     Restore *r;
@@ -430,14 +437,25 @@ void func_006AB010(void *buf) {
     if (r->len >= 0x5C0) {
         r->len = 0x5C0;
     }
+#ifdef VERSION_F2
+    /* File 2 keeps where each copy starts as an offset into the record */
+    memcpy((u8 *)r + 0x40, blocks[0], r->len);
+    r->src0 = (u8 *)0x40;
+    memcpy((u8 *)r + 0x600, blocks[6], 0x80);
+    r->src1 = (u8 *)0x600;
+    memcpy((u8 *)r + 0x680, gPositionRecords, 0x200);
+    r->src2 = (u8 *)0x680;
+#else
     r->src0 = (u8 *)r + 0x40;
     r->src1 = (u8 *)r + 0x600;
     r->src2 = (u8 *)r + 0x680;
     memcpy(r->src0, blocks[0], r->len);
     memcpy(r->src1, blocks[6], 0x80);
     memcpy(r->src2, gPositionRecords, 0x200);
+#endif
 }
 
+#ifdef VERSION_F1
 /* Copies three blocks of inventory menu data from a record into their work areas.
    File 1 only. */
 void func_006AB0C0(Restore *r) {
@@ -676,3 +694,4 @@ void draw_item_screen_item_model(void) {
         }
     }
 }
+#endif

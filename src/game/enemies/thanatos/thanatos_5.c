@@ -16,11 +16,12 @@
 #include "gamedecl.h"
 #include "savedtarget.h"
 #include "vu0.h"
+#include "options.h"
 
 /* The next point of its route. */
 typedef struct {
-    u8 pad0[VER(0xC44, 0xC44)];
-    Vec3 goal;              /* 0xC44 */
+    u8 pad0[VER(0xC44, 0xC60)];
+    Vec3 goal;              /* 0xC44 (File 2: 0xC60) */
 } GoalView;
 
 /* The door it is heading for, and where to stand for it. */
@@ -215,8 +216,8 @@ void Thanatos_Init(Thing *t) {
 typedef struct {
     u8 pad0[0xCC];
     f32 accel[3];           /* 0xCC */
-    u8 padD8[VER(0xD58, 0xD58) - VER(0xD8, 0xD8)];
-    f32 vel[3];             /* 0xD58 */
+    u8 padD8[VER(0xD58, 0xD74) - VER(0xD8, 0xD8)];
+    f32 vel[3];             /* 0xD58 (File 2: 0xD74) */
 } LeapView;
 
 extern u32 D_0048ADA0[];
@@ -228,13 +229,13 @@ void send_once_actor_event_from_four_scenario_tables_candidate(Thing *t, s32 a);
 void *Effect_SpawnWithCounter(s32 id, Mat44 *m, f32 *ofs, s32 counter);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 
-#ifdef VERSION_F1
 /* Its entrance by a leap into the room. It waits out its timer (at once when bit 31 of D_0048ADA0 is set), shows
    itself with motion 0x11, marks its enemy set released, sets event flag 0x9F and aims at (4800, 0, 8700). Then it
    leaps 22 ahead and 32 up, falling 2 a frame (D_00707B70 to D_00707B7C; the first values set are overwritten), lands
    on its floor with motion 0xF and effect 0x81, and picks its next action once the motion and a short wait are over.
    Meanwhile it sets event flag 0x42 after 6 frames and player flag 0x50 30 frames after that.
-   File 1 only. */
+   File 2 keeps its goal and fall speed 0x1C further on, and leaves flag 0x50 alone in scenarios 0x15 to 0x17.
+   Both games. */
 void Thanatos_LeapIntoRoom(Thing *t) {
     LeapView *v = (LeapView *)t;
     Mat44 m;
@@ -352,11 +353,20 @@ void Thanatos_LeapIntoRoom(Thing *t) {
     case 2:
         if (--t->timer1 <= 0) {
             t->act[3]++;
+#ifdef VERSION_F2
+            /* File 2 leaves the flag alone in scenarios 0x15 to 0x17 */
+            if (gOptions.scenario < 0x15 || gOptions.scenario > 0x17) {
+                PlayerFlag_Put(0x50, 1, 0);
+            }
+#else
             PlayerFlag_Put(0x50, 1, 0);
+#endif
         }
         break;
     }
 }
+
+#ifdef VERSION_F1
 
 /* Action 10: hides it and takes it out of play.
    File 1 only. */
@@ -870,7 +880,6 @@ void Thanatos_UpdateScripted(Thing *t) {
     func_006D34D0(t);
 }
 #endif
-
 
 /* The Thanatos's update, once a frame. A Thanatos with a def entry runs Thanatos_UpdateScripted instead. Otherwise it saves
    where it was, clears the frame's flags and motion move, measures how far its target is, watches for the players

@@ -1,5 +1,5 @@
 /* FILE 2 ONLY | game > player > hurt > shove_copies_f2.c */
-/* File 2's second and third copies of the shove step (Char_StepShoved in hurt.c), the same code at other
+/* File 2's second, third and fourth copies of the shove step (Char_StepShoved in hurt.c), the same code at other
    addresses, each with its own table of shove motions. */
 
 #include "common.h"
@@ -38,6 +38,7 @@ void request_random_actor_sound_variant(DrawObjFull *o);
 void emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(DrawObjFull *o);
 extern u8 D_007190A0[];   /* each copy has its own motion table */
 extern u8 D_00719100[];
+extern u8 D_00718F30[];
 extern f32 D_00239DD8;
 extern f32 D_00239CDC;
 void func_0063C500(DrawObjFull *o, s32 a);
@@ -194,6 +195,74 @@ void Char_StepShoved3(DrawObjFull *o) {
         } else {
             o->unk92 -= 0x4000;
             flmatRotY33((f32 *)(*(u8 **)((u8 *)o->model + 0x824) + 0x40), D_00239CDC);
+        }
+        func_0063C500(o, 1);
+        break;
+    }
+}
+
+/* The shove step once more (0x0059FBD0): after the turn it also stores the angle at 0x114 of bone 0x824.
+   File 2 only. */
+void Char_StepShoved4(DrawObjFull *o) {
+    s16 side;
+    s16 yaw;
+    u8 *t;
+    s16 idx;
+
+    o->moveFlags |= 0x18;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        o->motionKind = 0x90;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        t = Char_Get(V(o)->contact[0], V(o)->contact[1]);
+        if (t == NULL) {
+            o->motionKind = 0;
+            o->unk548 &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+            return;
+        }
+        side = !(V(o)->facingFlags & 0x80);
+        yaw = func_346C50(o->pos, (f32 *)(t + 0x38));
+        if (flAbs((f32)(s16)(yaw - o->unk92)) < 16384.0f) {
+            side = !side;
+            idx = (side & 1) + CHAR_KIND(o) * 2;
+            o->unk92 = yaw;
+        } else {
+            side = side ? 1 : 0;
+            idx = side + CHAR_KIND(o) * 2;
+            o->unk92 = yaw + 0x8000;
+        }
+        Char_StartMotionRef(o, 0.0f, 10.0f, D_00718F30 + idx * 8);
+        request_random_actor_sound_variant(o);
+        emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(o);
+        o->act[3] = side;
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f)) {
+            o->act[2]++;
+        }
+        break;
+    case 2:
+        if (o->act[3] == 0) {
+            o->unk92 += 0x4000;
+            flmatRotY33((f32 *)(*(u8 **)((u8 *)o->model + 0x824) + 0x40), D_00239DD8);
+            *(f32 *)(*(u8 **)((u8 *)o->model + 0x824) + 0x114) = D_00239DD8;
+        } else {
+            o->unk92 -= 0x4000;
+            flmatRotY33((f32 *)(*(u8 **)((u8 *)o->model + 0x824) + 0x40), D_00239CDC);
+            *(f32 *)(*(u8 **)((u8 *)o->model + 0x824) + 0x114) = D_00239CDC;
         }
         func_0063C500(o, 1);
         break;
