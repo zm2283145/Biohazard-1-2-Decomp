@@ -37,6 +37,10 @@ extern f32 D_3967D8[][15];              /* where the room's items lie (pos of gR
 extern u16 gOptionsRoom[];                /* the room, its variant */
 extern u8 gFrameStep;                   /* frames per game frame */
 extern void (*D_006D80E0[])(Thing *t);  /* its actions */
+#ifdef VERSION_F2
+extern void (*D_0071A2C0[])(Thing *t);  /* File 2's */
+void func_005BCAF0(Thing *t);
+#endif
 extern void (*gHitEffects[])(Thing *t, s32 lim);
 
 s32 get_first_room_owner(u16 room);
@@ -139,9 +143,12 @@ void TentacleTip_HeadForItem(Thing *t) {
     }
 }
 
+#endif
+
 /* The tentacle tip's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of
    its current action, moves it and tells the others what it did.
-   File 1 only. */
+   File 2 does not check the pool floor, hide it or ask the session mode, and uses its own action table and root motion.
+   Both games. */
 void TentacleTip_Update(Thing *t) {
     s32 r;
     void *target;
@@ -169,20 +176,28 @@ void TentacleTip_Update(Thing *t) {
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 2);
         }
     }
+#ifdef VERSION_F2
+    D_0071A2C0[t->act[0]](t); /* File 2 does not check the pool floor or hide it */
+    if (t->unkC82 == 0) {
+        func_005BCAF0(t);
+#else
     TentacleTip_CheckPoolFloor(t);
     hide_variant_f_actor_on_scenario1c_room21_phase6_candidate(t);
     D_006D80E0[t->act[0]](t);
     if (t->unkC82 == 0) {
         TentacleTip_ApplyRootMotion(t);
+#endif
     } else {
         memset(t->pad0C0, 0, 0xC);
     }
     conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
+#ifdef VERSION_F1
     if (is_session_submode_1_or_2() == 1) {     /* match: the answer goes unused, but the test stays */
         return;
     }
-}
 #endif
+}
+
 
 /* Hides it with full health and, after a wait, puts it at its respawn point (number 0xBB5), or 400 above the floor when
    the room has none, and starts action 5, step 9.

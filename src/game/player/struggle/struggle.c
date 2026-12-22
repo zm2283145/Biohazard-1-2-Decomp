@@ -65,8 +65,26 @@ void remap_item_content(DrawObjFull *o, s32 a, s32 b);
 void Char_RunAction(DrawObjFull *o);
 s8 reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(DrawObjFull *o);
 
+#ifdef VERSION_F2
+void func_00631CE0(DrawObjFull *o);
+s32 func_00567830(DrawObjFull *o);
+s32 func_00568080(DrawObjFull *o);
+s32 func_005689B0(DrawObjFull *o);
+s32 func_00569130(DrawObjFull *o);
+s32 func_00568830(DrawObjFull *o);
+s32 func_00568B30(DrawObjFull *o);
+s32 func_00568C40(DrawObjFull *o);
+s32 func_00568D50(DrawObjFull *o);
+s32 func_00569530(DrawObjFull *o);
+s32 func_00568E70(DrawObjFull *o);
+s32 func_00568EF0(DrawObjFull *o);
+s32 func_00569010(DrawObjFull *o);
+s32 func_00569450(DrawObjFull *o);
+#endif
+
 /* Runs a character's action 5 by its step, unless a motion change is pending.
-   File 1 only. */
+   File 2 also runs func_00631CE0 first and has its own steps, with nothing in 3, 9, 10, 12, 16 or 21.
+   Both games. */
 s32 actor_action_five_primary_dispatch(DrawObjFull *o) {
     s32 r;
 
@@ -77,6 +95,59 @@ s32 actor_action_five_primary_dispatch(DrawObjFull *o) {
     if (is_locally_controlled_actor(o) == 1) {
         toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate();
     }
+#ifdef VERSION_F2
+    func_00631CE0(o);
+    if (o->act[2] == 0) {
+        choose_actor_gauge_flag(o);
+    }
+    /* File 2's own steps; the ones File 1 has in 3, 9, 10 and 12 do nothing here. */
+    switch (o->act[1]) {
+    case 0:
+        return func_00568080(o);
+    case 1:
+        return service_action_five_secondary_one_two_metric_and_extended_recovery_states(o);
+    case 2:
+        return service_action_five_secondary_one_two_metric_and_extended_recovery_states(o);
+    case 3:
+        return func_00567830(o);
+    case 4:
+        return func_005689B0(o);
+    case 5:
+        return func_00569130(o);
+    case 6:
+        return func_00568830(o);
+    case 7:
+        return service_action_five_flagged_metric_branch_and_recovery_states_six_ten(o);
+    case 8:
+        return service_action_five_metric_high_bit_to_state_seven_and_six_recovery(o);
+    case 9:
+        return func_00567830(o);
+    case 10:
+        return func_00567830(o);
+    case 11:
+        return service_action_five_metric_102_and_state_three_publish_ten(o);
+    case 12:
+        return func_00567830(o);
+    case 13:
+        return func_00568B30(o);
+    case 14:
+        return func_00568C40(o);
+    case 15:
+        return func_00568D50(o);
+    case 17:
+        return func_00569530(o);
+    case 18:
+        return func_00568E70(o);
+    case 19:
+        return func_00568EF0(o);
+    case 20:
+        return func_00569010(o);
+    case 22:
+        return func_00569450(o);
+    default:
+        return func_00567830(o);
+    }
+#else
     if (o->act[2] == 0) {
         choose_actor_gauge_flag(o);
     }
@@ -128,6 +199,7 @@ s32 actor_action_five_primary_dispatch(DrawObjFull *o) {
     default:
         return actor_action_three_default_zero_stub(o);
     }
+#endif
 }
 
 /* In sub-step 0, turns the special item in hand into what it becomes; returns 0.

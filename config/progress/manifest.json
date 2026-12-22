@@ -1,5 +1,5 @@
 {
-  "inputs": "7c2ce5a6002e12015cca9004093a810636a41152abbe68ddeef7c6a3b93f366f",
+  "inputs": "ee728154add396018bf177c3dd960bda31e6007e3055c58ff63f6139786fd449",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -81699,8 +81699,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "93ad384923971fadce27bd8bbbde0a575593334218a6c398efca2d6add5c5819",
-    "audit": "2b5c3d018f7bd966aadbb48799a88a1730922af8d23799c93c3290438c45a77b",
+    "report": "8848c5fe5df18a6453101234f07cdd8ed0ee449b34277361b1ba9bd4010c9869",
+    "audit": "8c650e4877dafe76c95b97b1ea4781d219b50a03bbb3fad50a726de33ce9dc6d",
     "tables": {
       "main": [
         {
@@ -138613,10 +138613,9 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "actor_action_five_primary_dispatch",
           "address": 7673136,
-          "size": 96
+          "size": 92
         },
         {
           "name": "dispatch_actor_ce_effect",
@@ -139695,8 +139694,7 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_WalkThroughDoorForActions42And65",
           "address": 7681152,
           "size": 32
         },
@@ -139712,10 +139710,9 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_WalkThroughDoorAndLeave",
           "address": 7681264,
-          "size": 48
+          "size": 36
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",

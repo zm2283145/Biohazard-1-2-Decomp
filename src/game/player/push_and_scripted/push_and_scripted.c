@@ -1765,14 +1765,15 @@ void validate_room_object(DrawObjFull *o) {
 }
 
 /* Plays motion D_006DC368 at a room grid object; when the object is gone o stands.
-   File 1 only. */
+   File 2 clears its own status bit and only waits in step 3.
+   Both games. */
 void validate_room_object_play_descriptor21c(DrawObjFull *o) {
     u8 slot;
 
     o->moveFlags |= 0xC;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
-        o->status &= ~0x4000000;
+        o->status &= ~VER(0x4000000, 0x20000000);
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
@@ -1786,7 +1787,7 @@ void validate_room_object_play_descriptor21c(DrawObjFull *o) {
     }
     slot = o->unkCB0;
     if (gRoomObjects[slot].active == 0 || !(gRoomObjects[slot].flags & 1) || gRoomObjects[slot].unk28 == 0) {
-        o->status &= ~0x4000000;
+        o->status &= ~VER(0x4000000, 0x20000000);
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
@@ -1819,7 +1820,9 @@ void validate_room_object_play_descriptor21c(DrawObjFull *o) {
         }
         break;
     case 3:
+#ifdef VERSION_F1 /* File 2 only waits in step 3 */
         tick_actor_animation_tracks_candidate(o, 1.0f);
+#endif
         break;
     }
 }

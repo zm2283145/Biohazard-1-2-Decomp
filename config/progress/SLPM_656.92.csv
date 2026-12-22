@@ -6441,7 +6441,7 @@ game,activate_delayed_resource_instance_only_at_exact_zero_counter_candidate,0x5
 game,func_005677F0,0x5677f0,56,version,src/game/items/room_items/room_items_5_f2.c,False,False,True
 game,func_00567830,0x567830,8,version,src/game/player/struggle/struggle_f2.c,False,False,True
 game,func_00567840,0x567840,1360,version,src/game/player/struggle/struggle_4_f2.c,False,False,True
-game,func_00567D90,0x567d90,508,original,,False,False,True
+game,actor_action_five_primary_dispatch,0x567d90,508,shared,src/game/player/struggle/struggle.c,False,False,True
 game,actor_action_three_substate_two_flag,0x567f90,152,shared,src/game/player/struggle/struggle_3.c,False,False,True
 game,func_00568030,0x568030,8,version,src/game/player/struggle/struggle_f2.c,False,False,True
 game,actor_action_three_state64_resource_adapter,0x568040,56,shared,src/game/player/struggle/struggle.c,False,False,True
@@ -6676,7 +6676,7 @@ game,func_005825D0,0x5825d0,1132,original,,False,False,True
 game,func_00582A40,0x582a40,432,original,,False,False,True
 game,GammaHunter_PlayMotion,0x582bf0,596,shared,src/game/enemies/gamma_hunter/gamma_hunter_choose_action.c,False,False,True
 game,GammaHunter_RestartMotion,0x582e50,288,shared,src/game/enemies/gamma_hunter/gamma_hunter_resume_and_turn.c,False,False,True
-game,func_00582F70,0x582f70,476,original,,False,False,True
+game,GammaHunter_UpdateWaterFloor,0x582f70,476,shared,src/game/enemies/gamma_hunter/actions.c,False,False,True
 game,func_00583150,0x583150,772,original,,False,False,True
 game,GammaHunter_AlignToFloor,0x583460,1044,original,,False,False,True
 game,GammaHunter_CheckWaterEdge,0x583880,404,original,,False,False,True
@@ -7243,7 +7243,7 @@ game,Crow_ApplyVelocityAndPush,0x5ba330,252,version,src/game/not_sorted_yet/not_
 game,Crow_ProbeForward,0x5ba430,288,version,src/game/not_sorted_yet/not_sorted_yet_49_f2.c,False,False,True
 game,Crow_CheckSavedPose,0x5ba550,168,shared,src/game/enemies/common/saved_pose_checks.c,False,False,True
 game,Crow_EnterStepD,0x5ba600,28,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
-game,func_005BA620,0x5ba620,332,original,,False,False,True
+game,TentacleTip_Update,0x5ba620,332,shared,src/game/enemies/tentacle_tip/tentacle_tip_7.c,False,False,True
 game,TentacleTip_Init,0x5ba770,564,shared,src/game/enemies/tentacle_tip/init.c,False,False,True
 game,Enemy_StepWithInterest4,0x5ba9b0,168,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
 game,variant_f_motion0_boundary_count,0x5baa60,200,shared,src/game/enemies/tentacle_tip/tentacle_tip_2.c,False,False,True
@@ -7858,7 +7858,7 @@ game,func_005ED670,0x5ed670,404,original,,False,False,True
 game,AlphaHunter_GetUpPosture2F2,0x5ed810,284,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
 game,AlphaHunter_LieDownPosture1F2,0x5ed930,404,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
 game,AlphaHunter_GetUpPosture1F2,0x5edad0,284,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
-game,func_005EDBF0,0x5edbf0,608,original,,False,False,True
+game,AlphaHunter_FadeOutAndRelocate,0x5edbf0,608,shared,src/game/enemies/alpha_hunter/alpha_hunter_2.c,False,False,True
 game,AlphaHunter_RunHiddenActionF2,0x5ede50,36,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
 game,AlphaHunter_HideF2,0x5ede80,56,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
 game,AlphaHunter_AppearAfterDelay,0x5edec0,700,shared,src/game/enemies/alpha_hunter/alpha_hunter_approach.c,False,False,True
@@ -8160,7 +8160,7 @@ game,Char_StepReleasePair,0x609520,900,shared,src/game/player/push_and_scripted/
 game,func_006098B0,0x6098b0,1644,original,,False,False,True
 game,Char_StepGetRevived,0x609f20,780,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,validate_room_object,0x60a230,496,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
-game,func_0060A420,0x60a420,560,original,,False,False,True
+game,validate_room_object_play_descriptor21c,0x60a420,560,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_0060A650,0x60a650,776,original,,False,False,True
 game,func_0060A960,0x60a960,608,original,,False,False,True
 game,func_0060ABC0,0x60abc0,1188,original,,False,False,True
@@ -8695,7 +8695,7 @@ game,actor_action_one_state25_completion,0x6453b0,304,shared,src/game/player/pla
 game,Char_StepDoorMotion,0x6454e0,892,shared,src/game/player/player_2.c,False,False,True
 game,func_0063F060,0x645860,1388,original,,False,False,True
 game,func_00645DD0,0x645dd0,620,version,src/game/player/player_34_f2.c,False,False,True
-game,func_00646040,0x646040,1084,original,,False,False,True
+game,Char_WalkThroughDoorForActions42And65,0x646040,1084,shared,src/game/player/player_3.c,False,False,True
 game,func_0063FC40,0x646480,644,shared,src/game/player/player_3.c,False,False,True
 game,func_00646710,0x646710,1864,original,,False,False,True
 game,actor_action_one_state2d_snap,0x646e60,560,shared,src/game/player/player_5.c,False,False,True
@@ -8727,7 +8727,7 @@ game,func_0064C4F0,0x64c4f0,620,version,src/game/player/player_34_f2.c,False,Fal
 game,actor_action_one_state59_motion101a,0x64c760,352,shared,src/game/player/player_5.c,False,False,True
 game,actor_action_one_state5a_halfturn,0x64c8c0,392,shared,src/game/player/player_5.c,False,False,True
 game,Char_PlayConditionMotion,0x64ca50,508,version,src/game/player/player_34_f2.c,False,False,True
-game,func_0064CC50,0x64cc50,1360,original,,False,False,True
+game,Char_WalkThroughDoorAndLeave,0x64cc50,1360,shared,src/game/player/player_5.c,False,False,True
 game,actor_action_one_state3a_contact_bounded_root_compensation_candidate,0x64d1a0,1044,original,,False,False,True
 game,func_0064D5C0,0x64d5c0,1404,original,,False,False,True
 game,Char_StepAim,0x64db40,1356,shared,src/game/weapons/aiming_and_firing.c,False,False,True

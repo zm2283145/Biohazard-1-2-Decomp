@@ -73,7 +73,7 @@ void Enemy_RunFrameFlagged(Thing *t);
 void func_006F0950(Thing *t);
 void func_006F2B70(Thing *t);
 void Enemy_RunActionTableAndTell(Thing *t);
-void func_005BA620(Thing *t);
+void TentacleTip_Update(Thing *t);
 void RustedRods_Update(Thing *t);
 void Enemy_RunFrameByActionWithMessage(ActorF2 *a);
 void Enemy_RunActionAndRestorePos(Thing *t);

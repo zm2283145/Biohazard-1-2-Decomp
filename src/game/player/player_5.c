@@ -1632,7 +1632,9 @@ extern f32 D_006E78FC[];       /* D_006E78F0[].open: the frame the door opens */
 /* Action one, step 0x38 (going through a door on foot): walks to the door spot (opening the door for action 0x67),
    then after 30 frames (15 at half rate) walks on through it, forward (step 4) or backward (step 6) by which way it
    faces, for the door's walk-on distance. At a door it then fades out and changes rooms; elsewhere it stands.
-   File 1 only. */
+   File 2 starts the walk with a blend of -16 or -8, by the byte at 0xBB2, and uses its own
+   status bit.
+   Both games. */
 void Char_WalkThroughDoorAndLeave(DrawObjFull *o) {
     o->moveFlags |= 0xD;
     o->flags |= 0x10000;
@@ -1655,7 +1657,7 @@ void Char_WalkThroughDoorAndLeave(DrawObjFull *o) {
         if (o->atDoor && o->type == 0) {
             announce_own_player_left_room(o->kind);
         }
-        o->status |= 0x10000;
+        o->status |= VER(0x10000, 0x2000000);
         switch (o->act[1]) {
         case 0x67:
             Actor_StartDoorModelProgram(o, o->doorModel);
@@ -1678,7 +1680,7 @@ void Char_WalkThroughDoorAndLeave(DrawObjFull *o) {
         o->act[2] = 0;
         o->moveSum[2] = o->walkOn;
         or_primary_animation_track_flags_82(o);
-        Char_StartMotion(o, 0x2051, 0.0f, 10.0f);
+        Char_StartMotion(o, 0x2051, 0.0f, VER(10.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f));
         activate_actor_animation_track_banks(o);
         o->act[3]++;
         o->timer0 = gOptions.halfRate ? 15 : 30;
@@ -1708,7 +1710,7 @@ void Char_WalkThroughDoorAndLeave(DrawObjFull *o) {
         o->moveSum[2] -= o->rootMove[2];
         if (o->moveSum[2] <= 0.0f) {
             if (!o->atDoor) {
-                o->status &= ~0x10000;
+                o->status &= ~VER(0x10000, 0x2000000);
                 RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
             } else {
                 o->act[3] = 8;
@@ -1727,7 +1729,7 @@ void Char_WalkThroughDoorAndLeave(DrawObjFull *o) {
         o->moveSum[2] += o->rootMove[2];
         if (o->moveSum[2] <= 0.0f) {
             if (!o->atDoor) {
-                o->status &= ~0x10000;
+                o->status &= ~VER(0x10000, 0x2000000);
                 RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
             } else {
                 o->act[3] = 8;

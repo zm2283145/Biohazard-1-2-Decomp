@@ -120,7 +120,7 @@ void func_005ED670(ActorD *a);
 void AlphaHunter_GetUpPosture2F2(ActorD *a);
 void AlphaHunter_LieDownPosture1F2(ActorD *a);
 void AlphaHunter_GetUpPosture1F2(ActorD *a);
-void func_005EDBF0(ActorD *a);
+void AlphaHunter_FadeOutAndRelocate(ActorD *a);
 
 /* Hidden. */
 void AlphaHunter_HideF2(ActorD *a);

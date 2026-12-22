@@ -1745,7 +1745,9 @@ void announce_own_player_left_room(s32 id);
 /* Action 0x42 or 0x65 at a door (motion kind 7): walks to the door spot (0x65 by the third way), then walks on through
    it for the door's walk-on distance, 0x42 first playing motion 0x2020 and walking in 0x2021. At a door it then fades
    out and changes rooms; elsewhere it goes on to action 0x7E.
-   File 1 only. */
+   File 2 starts the action 0x42 walk with a blend of -16 or -8, by the byte at 0xBB2, and uses its own
+   status bit.
+   Both games. */
 void Char_WalkThroughDoorForActions42And65(DrawObjFull *o) {
     o->moveFlags |= 0x1D;
     o->flags |= 0x10000;
@@ -1761,7 +1763,7 @@ void Char_WalkThroughDoorForActions42And65(DrawObjFull *o) {
         if (o->atDoor && o->type == 0) {
             announce_own_player_left_room(o->kind);
         }
-        o->status |= 0x10000;
+        o->status |= VER(0x10000, 0x2000000);
         o->moveStart[0] = o->standPos[0];
         o->moveStart[2] = o->standPos[2];
         o->moveStart[1] = o->pos[1];
@@ -1808,7 +1810,7 @@ void Char_WalkThroughDoorForActions42And65(DrawObjFull *o) {
         switch (o->act[1]) {
         case 0x42:
             o->act[2]++;
-            Char_StartMotion(o, 0x2020, 0.0f, 3.0f);
+            Char_StartMotion(o, 0x2020, 0.0f, VER(3.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f));
             break;
         case 0x65:
             o->act[2] = 5;
@@ -1840,7 +1842,7 @@ void Char_WalkThroughDoorForActions42And65(DrawObjFull *o) {
         o->moveSum[2] -= o->rootMove[2];
         if (o->moveSum[2] <= 0.0f) {
             if (!o->atDoor) {
-                o->status &= ~0x10000;
+                o->status &= ~VER(0x10000, 0x2000000);
                 o->act[0] = 1;
                 o->act[1] = 0x7E;
                 o->act[2] = 0;

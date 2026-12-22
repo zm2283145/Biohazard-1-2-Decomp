@@ -91,7 +91,7 @@ EnemyStep D_00719220[47] = {
     /* Type 49 */               func_006F2B70,
     /* Type 51 */               Enemy_RunActionTableAndTell,
     /* Type 54 */               run_enemy_action_handler,
-    /* Tentacle tip */          func_005BA620,
+    /* Tentacle tip */          TentacleTip_Update,
     /* Rusted rods */           RustedRods_Update,
     /* Type 57 */               (EnemyStep)Enemy_RunFrameByActionWithMessage,
     /* Type 58 */               Enemy_RunActionAndRestorePos,

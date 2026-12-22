@@ -84,6 +84,8 @@ void GammaHunter_ApplyRootMotion(Thing *t) {
     t->pos[2] = pz + t->vel[2];
 }
 
+#endif
+
 /* Probes floor and water surfaces below the hunter and updates its water posture and collision sphere.
    File 1 only. */
 // src: BEHAVIOUR (water/floor probe)
@@ -100,7 +102,11 @@ void GammaHunter_UpdateWaterFloor(Thing *t) {
         if (waterKind == 0x81 && t->floorKind == 3) {
             t->noFloor = 1;
             t->inWater = 1;
+#ifdef VERSION_F2
+            if (t->act[0] == 1 && t->act[1] == 6) { /* File 2 has no swim step 7 */
+#else
             if (t->act[0] == 1 && (t->act[1] == 6 || t->act[1] == 7)) {
+#endif
                 return;
             }
             if (t->act[0] == 3 && t->act[1] == 3) {
@@ -111,7 +117,7 @@ void GammaHunter_UpdateWaterFloor(Thing *t) {
             t->unkC38 = 0x81;
         } else if ((waterKind != 0x81 && t->floorKind == 3) || t->floorKind == 0xFF) {
             t->noFloor = 1;
-            t->pos[1] = gh->savedFloorY;
+            t->pos[1] = VER(gh->savedFloorY, FIELD(t, f32, 0xD18));
         } else {
             t->inWater = 0;
             t->castsShadow = 1;
@@ -123,7 +129,6 @@ void GammaHunter_UpdateWaterFloor(Thing *t) {
     }
 }
 
-#endif
 
 /* Runs the 5-step standing grab-and-swallow sequence in motions 0x14..0x17.
    File 2 also sets status bit 0x2000.

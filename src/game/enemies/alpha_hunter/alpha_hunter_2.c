@@ -563,9 +563,17 @@ void AlphaHunter_HopFromHitThenKnockDown(Thing *t) {
     }
 }
 
+#endif
+
+#ifdef VERSION_F2
+void AlphaHunter_ChangeMotionF2(Thing *t, s32 motion);
+void AlphaHunter_ChangeMotionNoBlendF2(Thing *t, s32 motion);
+#endif
+
 /* Action 4, step 4. Dead: lies still, fades out and is hidden. Once its set's timer is off and there is a place for
    it to come back, it goes there with full health and starts action 10.
-   File 1 only. */
+   File 2 starts the motion with no blend while timer0 runs.
+   Both games. */
 void AlphaHunter_FadeOutAndRelocate(Thing *t) {
     RelocRecord *record;
     u8 level;
@@ -579,11 +587,26 @@ void AlphaHunter_FadeOutAndRelocate(Thing *t) {
         t->act[2]++;
         t->timer1 = 0x14;
         Enemy_ForgetTargets(t);
+#ifdef VERSION_F2
+        /* File 2 starts the motion with no blend while timer0 runs. */
+        if (t->posture == 1) {
+            if (t->timer0 == 0) {
+                AlphaHunter_ChangeMotionF2(t, 0xE);
+            } else {
+                AlphaHunter_ChangeMotionNoBlendF2(t, 0xE);
+            }
+        } else if (t->timer0 == 0) {
+            AlphaHunter_ChangeMotionF2(t, 0xF);
+        } else {
+            AlphaHunter_ChangeMotionNoBlendF2(t, 0xF);
+        }
+#else
         if (t->posture == 1) {
             AlphaHunter_ChangeMotion(t, 0xE);
         } else {
             AlphaHunter_ChangeMotion(t, 0xF);
         }
+#endif
         break;
     case 1:
         frames = t->timer1 - 1;
@@ -627,6 +650,8 @@ void AlphaHunter_FadeOutAndRelocate(Thing *t) {
         break;
     }
 }
+
+#ifdef VERSION_F1
 
 /* Action 10, step 3. Waits until its set starts, then until the scene flag in its parameters is set (0: none), then as
    many seconds as the set says, and chooses to idle or roam.

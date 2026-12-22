@@ -63,7 +63,7 @@ ActorDStep jtbl_0071CF50[5] = {
     AlphaHunter_GetUpPosture2F2,
     AlphaHunter_LieDownPosture1F2,
     AlphaHunter_GetUpPosture1F2,
-    func_005EDBF0,
+    AlphaHunter_FadeOutAndRelocate,
 };
 
 /* Hidden. */

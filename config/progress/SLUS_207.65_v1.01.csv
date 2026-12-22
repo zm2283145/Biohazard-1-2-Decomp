@@ -364,7 +364,7 @@ address,size,name,source
 0x58d420,84,initialize_scene_record_request,src/game/player/player_19.c
 0x58d480,180,initialize_auxiliary_descriptor_route,src/game/player/player_4.c
 0x58d540,180,initialize_compact_resource_record_route,src/game/player/player_4.c
-0x58d600,100,service_scene_record_request,src/game/player/player_4.c
+0x58d600,112,,
 0x58d670,368,service_auxiliary_descriptor_delayed,src/game/player/player_4.c
 0x58d7e0,220,service_compact_record_delayed_route,src/game/player/player_4.c
 0x58d8c0,212,dispatch_scene_record_operation,src/game/player/player_4.c
@@ -952,11 +952,11 @@ address,size,name,source
 0x5c08f0,72,RoomCamera_ClearOverrides,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5c0940,36,RoomCamera_RememberRecord,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5c0970,720,MsgCam_UpdateKeys,src/game/camera/room_cameras.c
-0x5c0c40,212,camera_halfspace_ramp,src/game/not_sorted_yet/not_sorted_yet_14.c
+0x5c0c40,224,,
 0x5c0d20,20,CutWork_Clear,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5c0d40,216,install_camera_chunk_channels,src/game/not_sorted_yet/not_sorted_yet.c
 0x5c0e20,576,MsgCam_UpdateCut,src/game/camera/room_cameras.c
-0x5c1060,104,func_00590AE0,src/game/not_sorted_yet/not_sorted_yet_16.c
+0x5c1060,112,,
 0x5c10d0,20,RoomCamera_SetOverride,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5c10f0,144,,
 0x5c1180,236,Zone_Alloc,src/game/not_sorted_yet/trigger_zones.c
@@ -1157,7 +1157,7 @@ address,size,name,source
 0x5d57a0,372,advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x5d5920,64,Char_OrMotionTrackEvents,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5d5960,8,Char_StepAlwaysOne,src/game/not_sorted_yet/collision_and_npc_movement.c
-0x5d5970,268,compose_model_node_matrix,src/game/not_sorted_yet/not_sorted_yet_2.c
+0x5d5970,272,,
 0x5d5a80,24,update_model_hierarchy,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5d5aa0,248,walk_model_node_child,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5d5ba0,8,func_005A5370,src/game/not_sorted_yet/not_sorted_yet_2.c
@@ -1196,7 +1196,7 @@ address,size,name,source
 0x5d8e30,688,,
 0x5d90e0,392,Eff_StepBonePeriodicD0,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x5d9270,324,start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
-0x5d93c0,576,request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
+0x5d93c0,576,,
 0x5d9600,76,create_flag_gated_periodic_effect_task_at_source_payload_xyz_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5d9650,264,Zone_RunPeriodicEffect,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5d9760,460,Task_PlaceDoorLight,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
@@ -1389,9 +1389,9 @@ address,size,name,source
 0x5ea490,1200,,
 0x5ea940,1024,,
 0x5ead40,84,Effect_SetDefaultTint,src/game/effects/effects.c
-0x5eada0,224,func_005BA2B0,src/game/game_flow/game_setup/game_setup.c
+0x5eada0,224,,
 0x5eae80,544,,
-0x5eb0a0,316,Players_SetUpFromBootInfo,src/game/game_flow/game_setup/game_start.c
+0x5eb0a0,320,,
 0x5eb1e0,96,,
 0x5eb240,28,Scenario_SetFromBootInfo,src/game/game_flow/game_setup/game_setup.c
 0x5eb260,128,,
@@ -1400,7 +1400,7 @@ address,size,name,source
 0x5eb4f0,432,,
 0x5eb6a0,168,Room_ReloadResources,src/game/game_flow/game_setup/game_setup.c
 0x5eb750,304,,
-0x5eb880,376,Room_ClearForLeaving,src/game/game_flow/game_setup/game_setup.c
+0x5eb880,384,,
 0x5eba00,152,Player_RunPendingInteraction,src/game/game_flow/game_setup/model_loading.c
 0x5ebaa0,56,Room_ReleaseModels,src/game/game_flow/game_setup/model_release.c
 0x5ebae0,268,Npcs_ReleaseModels,src/game/game_flow/game_setup/model_release.c
@@ -1409,7 +1409,7 @@ address,size,name,source
 0x5ebd00,128,Room_ReleaseEnemyModels,src/game/game_flow/game_setup/model_loading.c
 0x5ebd80,120,Room_ReleaseSpecialModels,src/game/game_flow/game_setup/model_release.c
 0x5ebe00,336,,
-0x5ebf50,88,CharModel_LoadSlot,src/game/game_flow/game_setup/model_loading.c
+0x5ebf50,96,,
 0x5ebfb0,48,,
 0x5ebfe0,208,,
 0x5ec0b0,24,CharModel_ReleaseMotionSet,src/game/game_flow/game_setup/model_loading.c
@@ -1434,7 +1434,7 @@ address,size,name,source
 0x5eda10,1040,,
 0x5ede20,568,MsgFile_Append,src/game/game_flow/game_setup/event_messages.c
 0x5ee060,452,MsgFile_GetTables,src/game/game_flow/game_setup/event_messages.c
-0x5ee230,1056,Msg_Play,src/game/game_flow/messages/message_play.c
+0x5ee230,1056,,
 0x5ee650,472,Msg_PlayQueued,src/game/game_flow/messages/message_play.c
 0x5ee830,84,Msg_StartCuePlayback,src/game/game_flow/game_setup/event_messages.c
 0x5ee890,116,Msg_RunFrame,src/game/game_flow/game_setup/event_message_cues.c
@@ -1647,7 +1647,7 @@ address,size,name,source
 0x5ff5a0,160,,
 0x5ff640,60,GamePhase_WaitForExitRequest,src/game/game_flow/room_change/game_phases.c
 0x5ff680,112,OnlineStart_SendPlayerInfo,src/game/game_flow/room_change/game_phases.c
-0x5ff6f0,108,OnlineStart_SendRandomSeed,src/game/game_flow/room_change/game_phases.c
+0x5ff6f0,112,,
 0x5ff760,688,,
 0x5ffa10,92,ErrorPicture_Load,src/game/game_flow/room_change/screen_pictures.c
 0x5ffa70,40,ErrorPicture_Release,src/game/game_flow/room_change/results_f1.c
@@ -2648,7 +2648,7 @@ address,size,name,source
 0x669eb0,24,clear_actor_flag_200000_candidate,src/game/player/player_2.c
 0x669ed0,940,Players_Update,src/game/player/player_12.c
 0x66a280,188,reset_player_frame_and_step,src/game/player/player_25_f1.c
-0x66a340,900,postprocess_eight_actor_slots_room_motion_state_and_authority_statistics_candidate,src/game/player/player_25_f1.c
+0x66a340,912,,
 0x66a6d0,20,clear_all_eight_primary_actor_slots_8700_bytes_candidate,src/game/player/player_14.c
 0x66a6f0,1280,,
 0x66abf0,128,,
@@ -2827,7 +2827,7 @@ address,size,name,source
 0x682f70,796,func_00651340,src/game/player/player_8.c
 0x683290,196,func_00651660,src/game/player/player_8.c
 0x683360,240,,
-0x683450,772,construct_auxiliary_actor_from_owned_template_and_standard_callbacks,src/game/player/player_8.c
+0x683450,784,,
 0x683760,712,construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot,src/game/player/player_35_f1.c
 0x683a30,20,clear_sixty_four_auxiliary_actor_persistent_descriptors,src/game/player/player_14.c
 0x683a50,96,,
@@ -3134,7 +3134,7 @@ address,size,name,source
 0x695540,544,,
 0x695760,752,,
 0x695a50,896,,
-0x695dd0,1032,LowZombie_DrawCrowd,src/game/enemies/low_detail_zombie.c
+0x695dd0,1040,,
 0x6961e0,180,Crowd_PickRandomPointAhead,src/game/enemies/low_detail_zombie_f1.c
 0x6962a0,736,,
 0x696580,148,Zombie_SendEventOnce,src/game/enemies/zombie/zombie.c
@@ -3828,7 +3828,7 @@ address,size,name,source
 0x6c2f70,136,initialize_idle_and_immediately_advance_scenario29_phase_candidate,src/game/other_characters/commands/commands.c
 0x6c3000,200,approach_scenario29_fixed_position,src/game/other_characters/commands/commands_4_f1.c
 0x6c30d0,324,rotate_then_relocate_actor,src/game/other_characters/commands/commands_3_f1.c
-0x6c3220,3160,dispatch_thirty_seven_motion_audio_schedules_and_periodic_event11_candidate,src/game/sound/sound.c
+0x6c3220,3168,,
 0x6c3e80,204,crossing_gated_surface_audio_and_bank_one_variant_candidate,src/game/sound/sound_3_f1.c
 0x6c3f50,172,Enemy_RunActionByParity,src/game/enemies/common/set_route_start.c
 0x6c4000,256,,
@@ -4124,7 +4124,7 @@ address,size,name,source
 0x6db5e0,136,append_item_icon_clut_upload_reference,src/menus/inventory_map_and_files/files_and_map_28.c
 0x6db670,136,append_file_clut_upload_reference,src/menus/inventory_map_and_files/files_and_map_28.c
 0x6db700,768,,
-0x6dba00,688,build_file_icon_packet,src/menus/inventory_map_and_files/files_and_map_2.c
+0x6dba00,688,,
 0x6dbcb0,128,append_palette_uploads,src/menus/inventory_map_and_files/files_and_map.c
 0x6dbd30,68,append_map_psm4_texture_upload_reference,src/menus/inventory_map_and_files/files_and_map.c
 0x6dbd80,880,,
@@ -4245,7 +4245,7 @@ address,size,name,source
 0x6eb810,2320,,
 0x6ec120,80,,
 0x6ec170,136,draw_item_file_pages,src/menus/inventory_map_and_files/files_and_map_2.c
-0x6ec200,148,draw_menu_backdrop,src/menus/inventory_map_and_files/files_and_map.c
+0x6ec200,160,,
 0x6ec2a0,36,draw_menu_backdrop_and_border,src/menus/inventory_map_and_files/files_and_map_13_f1.c
 0x6ec2d0,356,draw_menu_page,src/menus/inventory_map_and_files/registered_ui_render_callback_acquire_f1.c
 0x6ec440,68,register_menu_draw,src/menus/inventory_map_and_files/files_and_map_4.c
@@ -4263,7 +4263,7 @@ address,size,name,source
 0x6eca60,220,deactivate_type_four_position_records,src/menus/inventory_map_and_files/files_and_map_3.c
 0x6ecb40,8,collect_item_positions,src/menus/inventory_map_and_files/files_and_map_13_f1.c
 0x6ecb50,80,deactivate_first_position_record,src/menus/inventory_map_and_files/files_and_map_4.c
-0x6ecba0,2284,update_options_screen,src/menus/inventory_map_and_files/files_and_map_3.c
+0x6ecba0,2288,,
 0x6ed490,752,,
 0x6ed780,228,Npc65_Update,src/game/other_characters/commands/npc_models_0x65_0x67_f1.c
 0x6ed870,92,Npc65_Init,src/game/other_characters/commands/npc_models_0x65_0x67.c
@@ -4401,7 +4401,7 @@ address,size,name,source
 0x6f9200,448,Zone_PlaceActorAtSide,src/game/not_sorted_yet/not_sorted_yet_8.c
 0x6f93c0,208,,
 0x6f9490,780,Task_SlideModelSlotKeyframes,src/game/not_sorted_yet/not_sorted_yet_38_f1.c
-0x6f97a0,664,Task_TurnRoomModelAboutY,src/game/not_sorted_yet/not_sorted_yet_51.c
+0x6f97a0,672,,
 0x6f9a40,560,,
 0x6f9c70,560,,
 0x6f9ea0,640,,
