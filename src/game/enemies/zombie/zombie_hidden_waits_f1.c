@@ -567,7 +567,7 @@ extern s16 D_006E5650[];
 
 /* The slope step at 0xD7C, which thing.h has as bytes. */
 typedef struct {
-    u8 pad0[0xD7C];
+    u8 pad0[ENM(0xD7C)];
     u8 slopeStep;       /* 0xD7C: 0 flat, 1 uphill, 2 downhill */
 } HiddenInclineView;
 

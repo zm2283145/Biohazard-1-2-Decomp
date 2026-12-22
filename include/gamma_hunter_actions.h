@@ -15,7 +15,7 @@ typedef union GammaMotionPair {
 } GammaMotionPair;
 
 typedef struct {
-    u8 pad0[3328];
+    u8 pad0[ENM_VER(0xD00, 0xD00)];
     f32 savedFloorY;    /* 0xD00: last valid ground floor height */
 } GammaHunterView;
 

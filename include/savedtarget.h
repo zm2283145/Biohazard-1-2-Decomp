@@ -16,8 +16,8 @@ typedef struct {
     u8 unkBA3;                       /* 0xBBB */
     u8 unkBBC[256];
 #else
-    u8 pad94[2831];
-    u8 unkBA3;                       /* 0xBA3 */
+    u8 pad94[ENM(0xBA3) - 0x94];
+    u8 unkBA3;                       /* 0xBA3 (PAL: 0xBBB, as the enemy fields move) */
     u8 unkBA4[256];
 #endif
     f32 savedPos[3];        /* 0xCA4: where its target was last seen */

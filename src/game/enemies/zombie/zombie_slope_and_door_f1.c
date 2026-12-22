@@ -356,7 +356,7 @@ typedef struct {
     u8 arg;
     u8 padABC[0x14];
     u8 door;
-    u8 padAD1[0x277];
+    u8 padAD1[ENM(0xD48) - 0xAD1];
     f32 goal[3];
 } DoorStepView;
 
@@ -372,7 +372,7 @@ void Zombie_ChooseDoorStep(Thing *t) {
     s16 yaw;
     s32 status;
 
-    FIELD(t, s8, 0xC82) = 1;
+    FIELD(t, s8, ENM(0xC82)) = 1;
     FIELD(t, s16, 0x54A) = 4;
     pt.x = 0.0f;
     pt.y = 0.0f;
@@ -391,7 +391,7 @@ void Zombie_ChooseDoorStep(Thing *t) {
             return;
         case 7:
             t->act[2] = 3;
-            FIELD(t, u8, 0xD7A) = 1;
+            FIELD(t, u8, ENM(0xD7A)) = 1;
             t->timer1 = 0x78 / gFrameStep;
             FIELD(t, u8, 0x32) = 0xFF;
             Zombie_SetMotionBlend(t, 8, 0);
@@ -404,7 +404,7 @@ void Zombie_ChooseDoorStep(Thing *t) {
             case 1:
             case 6:
                 t->act[2] = 3;
-                FIELD(t, u8, 0xD7A) = 1;
+                FIELD(t, u8, ENM(0xD7A)) = 1;
                 t->timer1 = 0x78 / gFrameStep;
                 FIELD(t, u8, 0x32) = 0xFF;
                 Zombie_SetMotionBlend(t, 8, 0);
@@ -418,7 +418,7 @@ void Zombie_ChooseDoorStep(Thing *t) {
                 break;
             case 4:
                 t->act[2] = 5;
-                FIELD(t, u8, 0xD7A) = 1;
+                FIELD(t, u8, ENM(0xD7A)) = 1;
                 t->timer1 = 0x1E;
                 FIELD(t, u8, 0x32) = 0xFF;
                 Actor_StartDoorModelProgram(t, v->arg);
@@ -447,7 +447,7 @@ void Zombie_ChooseDoorStep(Thing *t) {
         status = classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(v->door);
         if (status == 1 || status == 6) {
             t->act[2] = 3;
-            FIELD(t, u8, 0xD7A) = 1;
+            FIELD(t, u8, ENM(0xD7A)) = 1;
             t->timer1 = 0x78 / gFrameStep;
             FIELD(t, u8, 0x32) = 0xFF;
             Zombie_SetMotionBlend(t, 8, 0);
