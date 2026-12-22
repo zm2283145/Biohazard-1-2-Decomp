@@ -90,12 +90,12 @@ void poll_actor_command_transition_and_route_primary_state_candidate(Npc *o) {
         if (is_session_submode_1_or_2() == 1 && test_registry_entity_owned_by_current_local_actor(1, o->slot)) {
             pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(o, 1);
         }
-        FIELD(o, s8, VER(0x1140, 0x1158)) += 1;
+        FIELD(o, s8, CHR_VER(0x1140, 0x1158)) += 1;
         break;
     case 1:
         r = Npc_GetLifeState(o);
         if (r == 0) {
-            FIELD(o, u8, VER(0x1140, 0x1158)) = 0;
+            FIELD(o, u8, CHR_VER(0x1140, 0x1158)) = 0;
             o->state = 2;
             if (!(o->status & VER(0x80000, 0x8000000))) {
                 if (o->way != 0) {
@@ -112,7 +112,7 @@ void poll_actor_command_transition_and_route_primary_state_candidate(Npc *o) {
                 pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(o, 1);
             }
         } else if (r == 2) {
-            FIELD(o, u8, VER(0x1140, 0x1158)) = 0;
+            FIELD(o, u8, CHR_VER(0x1140, 0x1158)) = 0;
             o->state = 4;
             publish_zero_actor_transition_payload_candidate(o->slot);
             pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(o, 6);

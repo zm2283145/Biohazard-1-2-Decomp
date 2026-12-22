@@ -419,7 +419,7 @@ void choose_actor_auxiliary_geometry(DrawObjFull *o) {
         m = (D_00305FA0.shadows & 0xC0) >> 6;
         if (m == 0) {
 #ifdef VERSION_F2
-            if (gThingKinds[o->kind].defs[FIELD(o, u16, VER(0xBD2, 0xBD2))].hasData == 0
+            if (gThingKinds[o->kind].defs[FIELD(o, u16, CHR_VER(0xBD2, 0xBD2))].hasData == 0
                     || ((Slot1468 *)o->model)->unk1460 == NULL) {
 #else
             if (gThingKinds[o->kind].defs[o->virusHold3].hasData == 0 || ((Slot1468 *)o->model)->unk1460 == NULL) {

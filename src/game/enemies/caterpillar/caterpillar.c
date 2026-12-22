@@ -285,7 +285,7 @@ void Caterpillar_ApplyLocalDisplacement(DrawObjFull *o) {
     f32 v[3];
 
     flmatInit((f32 *)&m);
-    func_00340310(o->unk90, FIELD(o, s16, VER(0xCE4, 0xCE4)), o->unk94, &m);
+    func_00340310(o->unk90, FIELD(o, s16, CHR_VER(0xCE4, 0xCE4)), o->unk94, &m);
     flvecApplyMat33(v, (f32 *)((u8 *)o + 0xCD8), (f32 *)&m);
     o->pos[0] += v[0];
     /* match: IdF32 loads the y and z displacement before the position; a plain += loads the position first. */
@@ -304,10 +304,10 @@ void Caterpillar_TellOthersOfAction(Thing *t) {
 /* Whether the action last sent to the other players is 1 or 5.
    Both games. */
 s32 test_cached_primary_state_is_one_or_five_candidate(void *o) {
-    if (FIELD(o, u8, VER(0xCC2, 0xCDA)) == 1) {
+    if (FIELD(o, u8, CHR_VER(0xCC2, 0xCDA)) == 1) {
         return 1;
     }
-    return FIELD(o, u8, VER(0xCC2, 0xCDA)) == 5;
+    return FIELD(o, u8, CHR_VER(0xCC2, 0xCDA)) == 5;
 }
 
 /* Starts action 7 from its first step.

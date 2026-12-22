@@ -160,12 +160,12 @@ void task_copy_anchor_matrices_and_delay_offset_for_f6_motion_windows_candidate(
             (*(f32 **)(IdU32((s32)owner->model) + (o->kind << 2) + 0x81C))[13] += v.y * target->scale[1];
             (*(f32 **)(IdU32((s32)owner->model) + (o->kind << 2) + 0x81C))[14] += v.z * target->scale[2];
         }
-        if (FIELD(owner, s8, VER(0xD32, 0xD4A)) != 0) {
+        if (FIELD(owner, s8, CHR_VER(0xD32, 0xD4A)) != 0) {
             o->act[0] = 0xFF;
         }
         break;
     default:
-        FIELD(owner, u8, VER(0xD32, 0xD4A)) = 1;
+        FIELD(owner, u8, CHR_VER(0xD32, 0xD4A)) = 1;
         owner->partShown[2] = 0;
         Task_Free(o);
         break;

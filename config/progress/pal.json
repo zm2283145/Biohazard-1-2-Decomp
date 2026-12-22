@@ -1,5 +1,5 @@
 {
-  "inputs": "e5a5d31b74f7deef91a35154686495d87e3911d1e3acaac78af76f4679def26a",
+  "inputs": "7095c68d5c8526472c08a4d5ecc9810b2c5375fe053e8a94921ee68bafbc1b85",
   "tools": {
     "us_gameplay.py": "1d98b4a17960ed196f714f430be7620f6d1be5b18a56f4cd098a705522739272",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "bafd61f4d91e1c9a5af5dba0fb9712f4a965857b893db5d8b8f0674b7b5d3f9a",
-    "objects": "79721e0b9ba63577f494160317985ce3400c1695ee3c3fb25b5a1aacf4c949be",
-    "report": "f37d76d973e6653f52df15435bd9e67ae4893159cf3216c206f54691cdcdeb06",
+    "audit": "fd2e610cec1d679750d265e887b0057cccdaf97dde0ade6fa4d4bde3a7f0f484",
+    "objects": "f2f0f9943375c66554bed474de8989933f89684f1539f9be9ab7eb8785534cce",
+    "report": "fb7f6703217098f61543f58d47c5d933a6a2cd7a2e1ac8eb220cbd524a9013d1",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -109,6 +109,11 @@
         "size": 32
       },
       {
+        "name": "Npc_WayFaceGoalThenAwaitButton",
+        "address": 7293056,
+        "size": 32
+      },
+      {
         "name": "tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate",
         "address": 7293088,
         "size": 24
@@ -184,6 +189,11 @@
         "size": 36
       },
       {
+        "name": "condition_compare_indexed_actor_d18",
+        "address": 7295152,
+        "size": 24
+      },
+      {
         "name": "condition_compare_enabled_other_actor_count_in_local_actor_room_candidate",
         "address": 7295184,
         "size": 24
@@ -246,6 +256,11 @@
       {
         "name": "condition_compare_active_enabled_linked",
         "address": 7295728,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_indexed_actor_fb0_byte",
+        "address": 7295760,
         "size": 24
       },
       {
@@ -585,7 +600,7 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "8db4efee0f6592263d84b49927f02458adf7bf8cac62ca1e15ca474fdfc52457",
-    "objects": "6f3096d2465b05109615fb5cdfde2caf63d6ccc5145305b201aa46acf80bd3dd",
+    "objects": "9d11ce5c5026b4c789e5891c5600c9b49b4a683dd8548395c6b9a88841a357b1",
     "report": "7f53540bc47ade0ba2c2d00d6c032250111716631a4c83f8f16b6fbdd0656d72",
     "tables": [
       {

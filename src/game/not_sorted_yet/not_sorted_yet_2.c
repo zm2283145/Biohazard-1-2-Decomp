@@ -983,7 +983,7 @@ void Npc_WayFaceGoalThenAwaitButton(DrawObjFull *o) {
     case 5:
         o->wayStep++;
         if (FIELD(o, u8, 0xABA) != 0) {
-            FIELD(o, s16, VER(0x115E, 0x1172)) = 1;
+            FIELD(o, s16, CHR_VER(0x115E, 0x1172)) = 1;
         }
     case 6:
         Char_RunKindStep(o);
@@ -1018,7 +1018,7 @@ void tick_FB7_four_substate_F_approach_until_full_distance_below_fifty_candidate
         o->act[2] = 0;
     case 2:
         Char_RunKindStep(o);
-        if (Char_GetDistance(o, (f32 *)((u8 *)o + VER(0xFDC, 0xFFC))) < 50.0f) {
+        if (Char_GetDistance(o, (f32 *)((u8 *)o + CHR_VER(0xFDC, 0xFFC))) < 50.0f) {
             o->unkFCC = 0;
             o->wayStep++;
         }
@@ -1046,7 +1046,7 @@ void tick_FB7_five_substate_10_approach_until_full_distance_below_fifty_candidat
         o->act[2] = 0;
     case 2:
         Char_RunKindStep(o);
-        if (Char_GetDistance(o, (f32 *)((u8 *)o + VER(0xFDC, 0xFFC))) < 50.0f) {
+        if (Char_GetDistance(o, (f32 *)((u8 *)o + CHR_VER(0xFDC, 0xFFC))) < 50.0f) {
             o->unkFCC = 0;
             o->wayStep++;
         }
@@ -2179,7 +2179,7 @@ void func_005ABB80(void) {
 
     for (t = gEnemyList; t != NULL; t = t->next) {
         reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate(t);
-        if (FIELD(t, s32, VER(0xC94, 0xCB0)) & 2) {
+        if (FIELD(t, s32, CHR_VER(0xC94, 0xCB0)) & 2) {
             transform_terminated_collision_points_by_actor_matrix50_candidate(t);
         } else {
             transform_terminated_model_joint_collision_points_into_world_xyz_candidate(t);

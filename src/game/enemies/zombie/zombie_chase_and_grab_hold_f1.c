@@ -353,7 +353,7 @@ void Zombie_GoToTargetNodeProbe(Thing *t) {
         Enemy_EndAction(t);
         return;
     }
-    if (!(FIELD(other, s32, VER(0xBA0, 0xBA0)) & 0x20000000)) {
+    if (!(FIELD(other, s32, CHR_VER(0xBA0, 0xBA0)) & 0x20000000)) {
         Enemy_EndAction(t);
         return;
     }

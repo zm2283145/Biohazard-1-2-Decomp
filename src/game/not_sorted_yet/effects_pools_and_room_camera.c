@@ -1107,10 +1107,10 @@ void Char_StartStep8(DrawObjFull *o) {
    part is the one the character names.
    Both games. */
 void Char_SetPartOpacity(Thing *t, s32 selector) {
-    s8 sel = FIELD(t, s8, VER(0xCA0, 0xCBA));
+    s8 sel = FIELD(t, s8, CHR_VER(0xCA0, 0xCBA));
 
     if (sel != -1 && sel == selector) {
-        flSetRenderState(0x67, (FIELD(t, u8, VER(0xCA1, 0xCBB)) << 24) | 0xFFFFFF);
+        flSetRenderState(0x67, (FIELD(t, u8, CHR_VER(0xCA1, 0xCBB)) << 24) | 0xFFFFFF);
     }
 }
 

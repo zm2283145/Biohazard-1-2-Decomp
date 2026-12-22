@@ -2530,9 +2530,9 @@ void Char_SaveStart(DrawObjFull *o) {
 /* Clears the remembered start (0xD94-0xDA0).
    Both games. */
 void Char_ClearStart(DrawObjFull *o) {
-    FIELD(o, s32, VER(0xD94, 0xD98)) = 0;
-    FIELD(o, s32, VER(0xD98, 0xD9C)) = 0;
-    FIELD(o, s32, VER(0xD9C, 0xDA0)) = 0;
+    FIELD(o, s32, CHR_VER(0xD94, 0xD98)) = 0;
+    FIELD(o, s32, CHR_VER(0xD98, 0xD9C)) = 0;
+    FIELD(o, s32, CHR_VER(0xD9C, 0xDA0)) = 0;
     o->startHeading = 0;
 }
 

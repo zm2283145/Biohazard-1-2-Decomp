@@ -532,7 +532,7 @@ void tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candida
     case 0:
         o->act[2]++;
         o->motionKind = 0x90;
-        FIELD(o, u8, VER(0xD10, 0xD14)) = 1;
+        FIELD(o, u8, CHR_VER(0xD10, 0xD14)) = 1;
         Char_SaveStart(o);
         p = Char_Get(o->hitterType, o->hitterIndex);
         if (p == NULL) {
@@ -548,11 +548,11 @@ void tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candida
         } else {
             d = func_00346C50((f32 *)((u8 *)o + 0x38), (f32 *)(p + 0x38));
             if (flAbs((f32)(s16)(d - o->unk92)) < 16384.0f) {
-                idx = FIELD(o, u8, VER(0xB99, 0xBB1)) * 2;
+                idx = FIELD(o, u8, CHR_VER(0xB99, 0xBB1)) * 2;
                 o->unk92 = d;
                 o->act[3] = 0;
             } else {
-                idx = FIELD(o, u8, VER(0xB99, 0xBB1)) * 2 + 1;
+                idx = FIELD(o, u8, CHR_VER(0xB99, 0xBB1)) * 2 + 1;
                 o->unk92 = d + 0x8000;
                 o->act[3] = 1;
             }

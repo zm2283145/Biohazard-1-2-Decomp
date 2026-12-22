@@ -1173,7 +1173,7 @@ void Char_NoteMotionSource(DrawObjFull *o, u8 set) {
     case 6:
     case 7:
     case 8:
-        p = FIELD(o, DrawObjFull *, VER(0xB24, 0xB3C));
+        p = FIELD(o, DrawObjFull *, CHR_VER(0xB24, 0xB3C));
         if (p != NULL) {
             b = p->kind;
             a = 0xFF;
@@ -1295,7 +1295,7 @@ void *Char_GetMotionSet(DrawObjFull *o, s8 set) {
     case 6:
     case 7:
     case 8:
-        p = FIELD(o, DrawObjFull *, VER(0xB24, 0xB3C));
+        p = FIELD(o, DrawObjFull *, CHR_VER(0xB24, 0xB3C));
         if (p == NULL) {
             return NULL;
         }

@@ -218,7 +218,7 @@ void actor_action_one_state18_align(DrawObjFull *o) {
     case 2:
         o->act[2]++;
         o->motionKind = 0xA;
-        *(Vec3 *)o->pos = *(Vec3 *)((u8 *)o + VER(0xC34, 0xC44));
+        *(Vec3 *)o->pos = *(Vec3 *)((u8 *)o + CHR_VER(0xC34, 0xC44));
         o->unk92 = o->moveHeading;
         o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
