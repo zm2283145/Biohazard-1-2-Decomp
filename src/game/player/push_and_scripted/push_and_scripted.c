@@ -2381,7 +2381,7 @@ void Char_PosePairNode13(DrawObjFull *o) {
         return;
     }
     if (PAIR_SIDE(o) == 1 && PAIR_SIDE(other) == 0) {
-        if (other->type == 1 && FIELD(other, u16, 0xBB4) == 0x1D) {
+        if (other->type == 1 && FIELD(other, u16, CHR(0xBB4)) == 0x1D) {
             return;
         }
         ang[1] = 0.5f + 65536.0f * (31.0f / (f32)(PAIR_TIMER(o) ? PAIR_TIMER(o) : 1)) / 360.0f;

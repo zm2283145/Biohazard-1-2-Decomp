@@ -208,7 +208,7 @@ void Zombie_ChaseLoopTimeout(Thing *t) {
     idx = FIELD(t, u8, VER(0xBA1, 0xBA1));
     r = tick_actor_animation_tracks_candidate(t, FIELD(t, f32, VER(0xC40, 0xC40)) * gEnemySpeeds[idx].mult);
     Enemy_UpdateChaseGoal(t, 1);
-    Enemy_TurnTowardPoint(t, (f32 *)((u8 *)t + 0xC44), FIELD(t, s16, VER(0xBDA, 0xBDA)));
+    Enemy_TurnTowardPoint(t, (f32 *)((u8 *)t + ENM(0xC44)), FIELD(t, s16, VER(0xBDA, 0xBDA)));
     if (Zombie_CanChaseTarget(t) == 0 || Zombie_ChooseActionByTargetHeight(t) == 0) {
         lim = FIELD(t, u32, VER(0xC8C, 0xC8C)) >> 1;
         err = FIELD(t, s16, VER(0xBD8, 0xBD8));
@@ -250,7 +250,7 @@ void Zombie_GoToPointLoop(Thing *t) {
 
     tick_actor_animation_tracks_candidate(t, 1.0f);
     if (Zombie_CanChaseTarget(t) == 0 || Zombie_ChooseActionByTargetHeight(t) == 0) {
-        Enemy_TurnTowardPoint(t, (f32 *)((u8 *)t + 0xC44), t->turnSpeed);
+        Enemy_TurnTowardPoint(t, (f32 *)((u8 *)t + ENM(0xC44)), t->turnSpeed);
         dx = ((DestView *)t)->x - t->pos[0];
         dz = ((DestView *)t)->z - t->pos[2];
         if (Math_SafeSqrt(dx * dx + dz * dz) <= 50.0f) {
@@ -279,7 +279,7 @@ void Zombie_WalkToBarrierOrPoint(Thing *t) {
 
     tick_actor_animation_tracks_candidate(t, D_00239D80);
     if (Zombie_CanChaseTarget(t) == 0 || Zombie_ChooseActionByTargetHeight(t) == 0) {
-        Enemy_TurnTowardPoint(t, (f32 *)((u8 *)t + 0xC44), t->turnSpeed);
+        Enemy_TurnTowardPoint(t, (f32 *)((u8 *)t + ENM(0xC44)), t->turnSpeed);
         dx = ((DestView *)t)->x - t->pos[0];
         dz = ((DestView *)t)->z - t->pos[2];
         dist = Math_SafeSqrt(dx * dx + dz * dz);
@@ -305,7 +305,7 @@ void Zombie_WalkToMarkLoop(Thing *t) {
 
     if (tick_actor_animation_tracks_candidate(t, 1.0f) != 2 || Zombie_CanChaseTarget(t) == 0 ||
         Zombie_ChooseActionByTargetHeight(t) == 0) {
-        Enemy_TurnTowardPoint(t, (f32 *)((u8 *)t + 0xC44), t->turnSpeed);
+        Enemy_TurnTowardPoint(t, (f32 *)((u8 *)t + ENM(0xC44)), t->turnSpeed);
         dx = ((DestView *)t)->x - t->pos[0];
         dz = ((DestView *)t)->z - t->pos[2];
         if (Math_SafeSqrt(dx * dx + dz * dz) <= 50.0f) {
@@ -331,7 +331,7 @@ void Zombie_ActAtMarkTurn(Thing *t) {
     dx = ((RegionView *)t)->x - t->pos[0];
     dz = ((RegionView *)t)->z - t->pos[2];
     if (!(Math_SafeSqrt(dx * dx + dz * dz) <= 5.0f)) {
-        yaw = func_00346C50(t->pos, (f32 *)((u8 *)t + 0xD6C));
+        yaw = func_00346C50(t->pos, (f32 *)((u8 *)t + ENM(0xD6C)));
         t->pos[0] = t->pos[0] + 5.0f * func_003400C0(yaw);
         t->pos[2] = t->pos[2] + 5.0f * func_00340100(yaw);
     }
@@ -366,7 +366,7 @@ void Zombie_GoToTargetNodeProbe(Thing *t) {
         Zombie_SetMotionBlend(t, 0x59, 0);
         return;
     }
-    Zombie_StepTowardPoint(t, (f32 *)((u8 *)t + 0xC44), 10.0f);
+    Zombie_StepTowardPoint(t, (f32 *)((u8 *)t + ENM(0xC44)), 10.0f);
 }
 
 /* Action 2, step 0, sub-step 1: waits for its target to be held, then starts its grab motion at a spot beside it;
@@ -821,7 +821,7 @@ void Zombie_WalkToDoorSpot(Thing *t) {
     dx = ((GoalView *)t)->x - t->pos[0];
     dz = ((GoalView *)t)->z - t->pos[2];
     if (!(Math_SafeSqrt(dx * dx + dz * dz) <= 5.0f)) {
-        yaw = func_00346C50(t->pos, (f32 *)((u8 *)t + 0xD48));
+        yaw = func_00346C50(t->pos, (f32 *)((u8 *)t + ENM(0xD48)));
         t->pos[0] = t->pos[0] + 5.0f * func_003400C0(yaw);
         t->pos[2] = t->pos[2] + 5.0f * func_00340100(yaw);
     }

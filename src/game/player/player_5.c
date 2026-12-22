@@ -531,7 +531,7 @@ void actor_action_one_states21_22_motion(DrawObjFull *o) {
         o->act[2]++;
         o->motionSpeed = 1.0f;
         /* match: the record pointer is read through an integer address, so no register keeps it across the calls */
-        Char_StartMotion(o, (s16)(*(MotRec **)((s32)o + 0xB8C))->motion, (*(MotRec **)((s32)o + 0xB8C))->start, (*(MotRec **)((s32)o + 0xB8C))->blend);
+        Char_StartMotion(o, (s16)(*(MotRec **)((s32)o + CHR(0xB8C)))->motion, (*(MotRec **)((s32)o + CHR(0xB8C)))->start, (*(MotRec **)((s32)o + CHR(0xB8C)))->blend);
         FIELD(o, MotRec *, CHR(0xB8C)) += 1;
         if (o->kind != gGame.playerNo) {
             FIELD(o, s16, CHR(0xC4E)) = 0;
@@ -549,10 +549,10 @@ void actor_action_one_states21_22_motion(DrawObjFull *o) {
         break;
     case 4:
         if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
-            if ((*(MotRec **)((s32)o + 0xB8C))->motion == 0xFFFF) {
+            if ((*(MotRec **)((s32)o + CHR(0xB8C)))->motion == 0xFFFF) {
                 o->act[2]++;
             } else {
-                Char_StartMotion(o, (s16)(*(MotRec **)((s32)o + 0xB8C))->motion, (*(MotRec **)((s32)o + 0xB8C))->start, (*(MotRec **)((s32)o + 0xB8C))->blend);
+                Char_StartMotion(o, (s16)(*(MotRec **)((s32)o + CHR(0xB8C)))->motion, (*(MotRec **)((s32)o + CHR(0xB8C)))->start, (*(MotRec **)((s32)o + CHR(0xB8C)))->blend);
                 FIELD(o, MotRec *, CHR(0xB8C)) += 1;
             }
         }

@@ -144,7 +144,7 @@ s32 AlphaHunter_TakeHit(Thing *t) {
    other players what changed. An active hunter whose enemy set is not in our room hides (action 5, step 1).
    File 1 only. */
 void AlphaHunter_Update(Thing *t) {
-    D_0023BEC0 = (HunterWork *)((u8 *)t + 0xCD8);
+    D_0023BEC0 = (HunterWork *)((u8 *)t + ENM(0xCD8));
     *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
     *(HunterRot4 *)t->prevRot = *(HunterRot4 *)t->rot;
     t->moveFlags = 0;

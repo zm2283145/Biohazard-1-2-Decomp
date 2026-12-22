@@ -13,6 +13,14 @@
 #define VER(f1, f2) (f1)
 #endif
 
+/* A File 1 offset into an enemy as the build has it: the PAL rebuild's enemy variant moves those after 0xB1C by 0x18
+   (see VER). For File 1 code that writes the offset as a number. */
+#if defined(VERSION_F1_PAL) && defined(PAL_ENEMY_VER)
+#define ENM(o) ((o) > 0xB1C && (o) < 0xD90 ? (o) + 0x18 : (o))
+#else
+#define ENM(o) (o)
+#endif
+
 /* A label the two games keep at different addresses, for code both build. Unlike a number in VER(), a label
    relocates, so the regional builds can follow it. */
 #ifdef VERSION_F2

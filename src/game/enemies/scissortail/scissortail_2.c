@@ -251,7 +251,7 @@ void func_00627B10(Thing *t) {
             activate_actor_animation_track_banks(t);
             t->posture = 1;
             build_up_alignment_quaternion_for_one_or_two_modes_candidate(
-                (f32 *)((u8 *)t + 0xD18), (f32 *)((u8 *)t + 0xD00), (s8)t->posture);
+                (f32 *)((u8 *)t + ENM(0xD18)), (f32 *)((u8 *)t + ENM(0xD00)), (s8)t->posture);
             memset(t->rootMove, 0, 0xC);
         }
         t->mtx[12] = t->pos[0];

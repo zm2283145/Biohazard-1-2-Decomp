@@ -605,7 +605,7 @@ void destroy_first_matching_inventory_content(DrawObjFull *o, u16 item) {
             }
         }
     }
-    if (((u8 *)o)[0xB98] == 6) {
+    if (((u8 *)o)[CHR(0xB98)] == 6) {
         for (i = 1; i < 32; i++) {
             id = ((u8 *)o)[0xC88 + i];
             if (id != 0) {

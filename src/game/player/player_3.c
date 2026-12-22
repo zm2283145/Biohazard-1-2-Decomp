@@ -2004,7 +2004,7 @@ void Char_SendOwnState(DrawObjFull *o, u8 kind) {
         m.data[0x19] = FIELD(o, u8, 0xC7F);
         m.data[0x1A] = FIELD(o, u8, 0xC80);
         m.data[0x1B] = FIELD(o, u8, 0xCB0);
-        *(s16 *)&m.data[0x1C] = FIELD(o, s16, 0xBC8);
+        *(s16 *)&m.data[0x1C] = FIELD(o, s16, CHR(0xBC8));
         *(s16 *)&m.data[0x1E] = FIELD(o, s16, 0xCD4);
         m.data[0x21] = FIELD(o, u8, 0xCDC);
         m.data[0x23] = classify_selected_actor_stat_percent();

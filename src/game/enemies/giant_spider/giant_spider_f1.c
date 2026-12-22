@@ -93,8 +93,8 @@ void GiantSpider_Init(Thing *t) {
     t->collMask2 = 0;
     t->unk551 = 3;
     t->lookBone = 3;
-    FIELD(t, u8, 0xCE8) = 0;
-    FIELD(t, u8, 0xCFC) = 0;
+    FIELD(t, u8, ENM(0xCE8)) = 0;
+    FIELD(t, u8, ENM(0xCFC)) = 0;
     if (gOptions.scenario == 0) {
         D_0047092C[0] = w->ceiling = 500.0f;
     } else if (gOptions.scenario == 0x29 && gOptions.room == 0x25) {

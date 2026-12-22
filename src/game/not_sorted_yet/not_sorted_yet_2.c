@@ -2279,7 +2279,7 @@ void Effect_SpawnBurst72To75(DrawObjFull *t) {
     bones = (FlBone **)(FIELD(t, u8 *, 0x34) + 0x820);
     defs = gThingKinds[t->kind].defs;
     if (t->kind == 1) {
-        idx = (defs[FIELD(t, u16, 0xBBA)].unk5 != 1) ? 20 : 14;
+        idx = (defs[FIELD(t, u16, CHR(0xBBA))].unk5 != 1) ? 20 : 14;
     } else {
         idx = 2;
     }

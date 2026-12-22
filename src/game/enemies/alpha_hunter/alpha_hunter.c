@@ -107,7 +107,7 @@ void AlphaHunter_BackAwayStep(Thing *t) {
         t->pos[2] -= 5.0f * func_00340100(t->rot[1]);
         AlphaHunter_TurnTowardPoint(t, tgt->pos, 0x600);
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(t, (u8 *)t + 0xC38);
+        tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(t, (u8 *)t + ENM(0xC38));
         break;
     }
 }
