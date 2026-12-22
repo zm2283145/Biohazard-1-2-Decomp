@@ -47,7 +47,7 @@ void GiantBee_AppearOnWallStep(Thing *t);
 #ifdef VERSION_F2
 
 /* Actions. */
-void func_006A5C40(Thing *t);
+void GiantBee_Init(Thing *t);
 
 /* Moving. */
 void GiantBee_WanderInAir(Thing *t);

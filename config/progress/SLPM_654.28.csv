@@ -7245,8 +7245,8 @@ game,consume_current_actor_resource_with_cross_room_and_parameterized_instance_p
 game,consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate,0x5c5560,1316,original,,False,False,True
 game,Char_DropHeldItems,0x5c5a90,368,shared,src/game/items/item_actions/item_actions_3.c,False,False,True
 game,remove_bank_item,0x5c5c00,268,shared,src/game/items/item_actions/item_actions.c,False,False,True
-game,remap_item_content,0x5c5d10,268,version,src/game/items/item_actions/item_actions_f1.c,False,False,True
-game,report_item_transfer,0x5c5e20,392,version,src/game/items/item_actions/item_actions_f1.c,False,False,True
+game,remap_item_content,0x5c5d10,268,shared,src/game/items/item_actions/item_actions_8.c,False,False,True
+game,report_item_transfer,0x5c5e20,392,shared,src/game/items/item_actions/item_actions_8.c,False,False,True
 game,publish_unowned_item_position,0x5c5fb0,200,shared,src/game/items/item_actions/item_actions.c,False,False,True
 game,remove_resource_position_marker,0x5c6080,148,shared,src/game/items/item_actions/item_actions.c,False,False,True
 game,test_byte_membership_in_eight_entry_inventory_menu_row_candidate,0x5c6120,80,shared,src/game/items/item_actions/item_actions.c,False,False,True
@@ -9595,8 +9595,8 @@ game,func_00692F10,0x692f10,8,version,src/game/other_characters/command_steps/co
 game,gate_actor_6c_command_adapter,0x692f20,124,version,src/game/other_characters/command_steps/command_steps_2_f1.c,False,False,True
 game,admit_actor_6c_command_sequence,0x692fa0,156,version,src/game/other_characters/command_steps/command_steps_f1.c,False,False,True
 game,initialize_actor_6c_command_phase,0x693040,304,version,src/game/other_characters/command_steps/command_steps_2_f1.c,False,False,True
-game,GiantBee_Update,0x693170,752,version,src/game/enemies/giant_bee/update_f1.c,False,False,True
-game,GiantBee_Init,0x693460,1140,version,src/game/enemies/giant_bee/update_f1.c,False,False,True
+game,GiantBee_Update,0x693170,752,shared,src/game/enemies/giant_bee/update.c,False,False,True
+game,GiantBee_Init,0x693460,1140,shared,src/game/enemies/giant_bee/update.c,False,False,True
 game,GiantBee_Move,0x6938e0,84,version,src/game/enemies/giant_bee/giant_bee_f1.c,False,False,True
 game,GiantBee_IdleStep,0x693940,316,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
 game,GiantBee_WalkAboutStep,0x693a80,216,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True

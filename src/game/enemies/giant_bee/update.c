@@ -1,8 +1,9 @@
-/* FILE 1 ONLY | game > enemies > giant bee > update_f1.c */
+/* BOTH GAMES | game > enemies > giant bee > update.c */
 /* Per-frame update and room placement for the File 1 giant bee (type 6). */
 
 #include "giant_bee.h"
 
+#ifdef VERSION_F1
 /* Runs one frame of the giant bee: updates target tracking, answers pending hits, dispatches the current action,
    clamps wall and ceiling height limits, commits its matrix, and sends any changed action online.
    File 1 only. */
@@ -73,10 +74,12 @@ void GiantBee_Update(Thing *t) {
     }
     conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
 }
+#endif
 
 /* Places the giant bee in the room: sets its collision sphere, floor and ceiling bounds, posture alignment on walls or
    ceilings, or dead/hidden state from its enemy set, and seeds its initial action timers.
-   File 1 only. */
+   File 2 sets no ceiling here and starts a bee whose unk5 is set in posture 3.
+   Both games. */
 void GiantBee_Init(Thing *t) {
     GiantBeeWork *bee = (GiantBeeWork *)t;
     Vec3 drop;
@@ -101,6 +104,8 @@ void GiantBee_Init(Thing *t) {
     t->collMask2 = 0;
     bee->unkCE8 = 0;
     bee->unkCFC = 0;
+#ifndef VERSION_F2
+    /* File 2 sets no ceiling here */
     if (gOptionsScenario[0] == 0) {
         bee->ceilingY = 400.0f;
     } else if (gOptionsScenario[0] == 0x29 && gOptionsScenario[1] == 0x46) {
@@ -110,6 +115,7 @@ void GiantBee_Init(Thing *t) {
     } else {
         bee->ceilingY = D_0047092C[0];
     }
+#endif
     Char_FindFloor((DrawObjFull *)t, t->pos, 0xFF);
     if (t->floorKind == 1) {
         t->floorY = Coll_GetFloorHeight(t->pos, &floorKind, 1);
@@ -121,6 +127,11 @@ void GiantBee_Init(Thing *t) {
     memset(&t->timer0, 0, 8);
     bee->unkD5A = 1;
     t->posture = gEnemySets[t->set].posture;
+#ifdef VERSION_F2
+    if (t->unk5 != 0) { /* File 2 starts a bee of this sub-type in posture 3 */
+        t->posture = 3;
+    }
+#endif
     if (t->unk_4 == 1) {
         t->act[0] = 1;
         t->act[1] = 0xD;

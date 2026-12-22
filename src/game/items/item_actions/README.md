@@ -36,7 +36,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `remove_resource_position_marker` | remove_first_position_record_id for item slot when it has no owner or o is its owner (a player's number + 1, an NPC's model + 5) |
 | `test_byte_membership_in_eight_entry_inventory_menu_row_candidate` | Whether value is one of the eight entries in a row of the table D_006D8AB0 |
 
-### [item_actions_f1.c](item_actions_f1.c)
+### [item_actions_8.c](item_actions_8.c)
 
 **File 1 only.**
 

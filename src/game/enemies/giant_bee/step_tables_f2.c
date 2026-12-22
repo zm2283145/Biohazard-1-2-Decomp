@@ -4,7 +4,7 @@
 
 /* Actions. */
 EnemyStep D_0073CCE0[11] = {
-    func_006A5C40,
+    GiantBee_Init,
     GiantBee_Move,
     GiantBee_Attack,
     GiantBee_Hurt,

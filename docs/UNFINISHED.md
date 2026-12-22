@@ -1,6 +1,6 @@
 # What is left to do
 
-**2,048 functions are unfinished: 588 in File 1 and 1,460 in File 2.** 560 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**2,045 functions are unfinished: 588 in File 1 and 1,457 in File 2.** 560 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -17,9 +17,9 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Game: effects | [6](unfinished/file1.md#game-effects) | [15](unfinished/file2.md#game-effects) | 4 | 107 | 25% |
 | Game: enemies | [76](unfinished/file1.md#game-enemies) | [224](unfinished/file2.md#game-enemies) | 40 | 2,192 | 35% |
 | Game: game flow | [18](unfinished/file1.md#game-game-flow) | [31](unfinished/file2.md#game-game-flow) | 17 | 203 | 26% |
-| Game: items | [13](unfinished/file1.md#game-items) | [25](unfinished/file2.md#game-items) | 7 | 238 | 32% |
-| Game: not sorted yet | [63](unfinished/file1.md#game-not-sorted-yet) | [187](unfinished/file2.md#game-not-sorted-yet) | 51 | 878 | 24% |
-| Game: other characters | [1](unfinished/file1.md#game-other-characters) | [17](unfinished/file2.md#game-other-characters) | 4 | 230 | 23% |
+| Game: items | [13](unfinished/file1.md#game-items) | [24](unfinished/file2.md#game-items) | 7 | 238 | 32% |
+| Game: not sorted yet | [63](unfinished/file1.md#game-not-sorted-yet) | [186](unfinished/file2.md#game-not-sorted-yet) | 51 | 878 | 24% |
+| Game: other characters | [1](unfinished/file1.md#game-other-characters) | [16](unfinished/file2.md#game-other-characters) | 4 | 230 | 23% |
 | Game: partner ai | [8](unfinished/file1.md#game-partner-ai) | [16](unfinished/file2.md#game-partner-ai) | 22 | 289 | 43% |
 | Game: player | [67](unfinished/file1.md#game-player) | [410](unfinished/file2.md#game-player) | 70 | 1,392 | 16% |
 | Game: rooms | [19](unfinished/file1.md#game-rooms) | [50](unfinished/file2.md#game-rooms) | 30 | 276 | 18% |

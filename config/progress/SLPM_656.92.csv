@@ -7428,7 +7428,7 @@ game,consume_actor_content_one_nine_eight_with_parameterized_instance_paths_cand
 game,Char_DropHeldItems,0x5ca1f0,460,shared,src/game/items/item_actions/item_actions_3.c,False,False,True
 game,remove_bank_item,0x5ca3c0,268,version,src/game/items/item_actions/item_actions_f2.c,True,False,True
 game,remap_item_content,0x5ca4d0,308,version,src/game/items/item_actions/item_actions_f2.c,False,False,True
-game,func_005CA610,0x5ca610,440,original,,False,False,True
+game,report_item_transfer,0x5ca610,440,shared,src/game/items/item_actions/item_actions_8.c,False,False,True
 game,publish_unowned_item_position,0x5ca7d0,200,shared,src/game/items/item_actions/item_actions.c,False,False,True
 game,remove_resource_position_marker,0x5ca8a0,148,shared,src/game/items/item_actions/item_actions.c,False,False,True
 game,test_byte_membership_in_eight_entry_inventory_menu_row_candidate,0x5ca940,80,shared,src/game/items/item_actions/item_actions.c,False,False,True
@@ -9232,7 +9232,7 @@ game,func_00663560,0x674640,500,original,,False,False,True
 game,LowZombie_DrawCrowd,0x674840,1032,shared,src/game/enemies/low_detail_zombie.c,False,False,True
 game,func_00674C50,0x674c50,788,original,,False,False,True
 game,Zombie_SendEventOnceF2,0x674f70,80,version,src/game/not_sorted_yet/not_sorted_yet_28_f2.c,False,False,True
-game,func_00674FC0,0x674fc0,1740,original,,False,False,True
+game,Zombie_Init,0x674fc0,1740,shared,src/game/enemies/zombie/zombie.c,False,False,True
 game,Zombie_Move,0x675690,116,version,src/game/not_sorted_yet/not_sorted_yet_28_f2.c,False,False,True
 game,Zombie_RunMoveStep,0x675710,32,shared,src/game/enemies/zombie/zombie.c,False,False,True
 game,Zombie_MoveStepOffFloor,0x675730,68,shared,src/game/enemies/zombie/zombie.c,False,False,True
@@ -9932,7 +9932,7 @@ game,func_006A5660,0x6a5660,124,version,src/game/other_characters/command_steps/
 game,admit_actor_6c_command_sequence,0x6a56e0,156,version,src/game/other_characters/command_steps/command_steps_f2.c,False,False,True
 game,Npc_HoldCommandPhaseMove,0x6a5780,312,version,src/game/other_characters/command_steps/command_steps_f2.c,False,False,True
 game,func_006A58C0,0x6a58c0,884,original,,False,False,True
-game,func_006A5C40,0x6a5c40,1040,original,,False,False,True
+game,GiantBee_Init,0x6a5c40,1040,shared,src/game/enemies/giant_bee/update.c,False,False,True
 game,GiantBee_Move,0x6a6050,84,version,src/game/enemies/giant_bee/giant_bee_move_f2.c,False,False,True
 game,GiantBee_IdleStep,0x6a60b0,316,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
 game,GiantBee_WalkAboutStep,0x6a61f0,216,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True

@@ -5,7 +5,7 @@
 
 /* Actions. */
 ZombieStep D_00726530[12] = {
-    /*  0 */ func_00674FC0,
+    /*  0 */ Zombie_Init,
     /*  1 */ (ZombieStep)Zombie_Move,
     /*  2 */ (ZombieStep)Zombie_RunGrab,
     /*  3 */ Zombie_MarkSetAndRunStep,

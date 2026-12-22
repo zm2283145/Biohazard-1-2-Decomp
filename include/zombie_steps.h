@@ -18,7 +18,7 @@ void Zombie_UseDoor(Thing *t);
 void Enemy_PlayLoopingMotion(DrawObjFull *o);
 
 #ifdef VERSION_F2
-void func_00674FC0(Thing *t);
+void Zombie_Init(Thing *t);
 void Zombie_Move(ActorF2 *a);
 void Zombie_RunGrab(ActorF2 *a);
 void Zombie_WaitToAppear(Thing *t);

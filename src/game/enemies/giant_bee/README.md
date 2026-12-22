@@ -211,7 +211,7 @@ Drafts that do not match the game yet: `GiantBee_SetStepTimers`.
 |---|---|
 | `GiantBee_ChangeSurfaceStep` |  |
 
-### [update_f1.c](update_f1.c)
+### [update.c](update.c)
 
 **File 1 only.**
 
