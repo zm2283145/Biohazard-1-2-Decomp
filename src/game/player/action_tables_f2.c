@@ -163,7 +163,7 @@ CharStep jtbl_006DED10[226] = {
     func_00607050,
     func_00607140,
     func_00607140,
-    func_0055DD90,
+    play_ba0_flagged_action30_with_banks,
     Char_StepStand,
     Char_StepStand,
     Char_StepStand,

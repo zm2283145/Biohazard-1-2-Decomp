@@ -141,7 +141,7 @@ void func_00606CB0(DrawObjFull *o);
 void play_descriptors39c_39e_clear_mask2(DrawObjFull *o);
 void func_00607050(DrawObjFull *o);
 void func_00607140(DrawObjFull *o);
-void func_0055DD90(DrawObjFull *o);
+void play_ba0_flagged_action30_with_banks(DrawObjFull *o);
 void func_00607310(DrawObjFull *o);
 void func_00607640(DrawObjFull *o);
 void clear_interaction_flags_play_ab9_pair(DrawObjFull *o);

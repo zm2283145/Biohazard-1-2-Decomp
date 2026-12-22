@@ -165,7 +165,6 @@ void Eff_StepFollowCurveSeven(Obj250L *p, void *clocksIn) {
     }
 }
 
-#ifdef VERSION_F1
 extern char D_0070F570[];
 extern u8 *D_00306604[];
 extern char D_0070B910[];
@@ -179,7 +178,8 @@ void cScriptBase_sm_printf(const char *fmt, ...);
    hnNN.mat by its model for anyone else) into the next 0xC00-byte bank when no loaded one has this owner and kind
    (the test sets the flag when any entry differs), then the lip file of this scenario, room, cut and face into the
    next of the 32 motion banks, the next bank starting where this one ends. Only for characters with byte 0x54D set.
-   File 1 only. */
+   File 2 reads the three fields at its own offsets.
+   Both games. */
 void Char_LoadFaceMotion(DrawObjFull *o, u16 room, u16 cut, u16 kind) {
     s32 face;
     u8 add = 0;
@@ -200,18 +200,18 @@ void Char_LoadFaceMotion(DrawObjFull *o, u16 room, u16 cut, u16 kind) {
     }
     switch (FIELD(o, u8, 2)) {
     case 0:
-        if (FIELD(o, u8, 0x54D) != 1) {
+        if (FIELD(o, u8, VER(0x54D, 0x549)) != 1) {
             return;
         }
-        face = FIELD(o, u8, 0xB98) + 1;
-        sprintf(D_0070F570, D_0070B910, FIELD(o, u8, 0xB98));
+        face = FIELD(o, u8, VER(0xB98, 0xBB0)) + 1;
+        sprintf(D_0070F570, D_0070B910, FIELD(o, u8, VER(0xB98, 0xBB0)));
         break;
     case 1:
-        if (FIELD(o, u8, 0x54D) != 1) {
+        if (FIELD(o, u8, VER(0x54D, 0x549)) != 1) {
             return;
         }
         face = 0;
-        sprintf(D_0070F570, D_0070B930, FIELD(o, u16, 0xBB4));
+        sprintf(D_0070F570, D_0070B930, FIELD(o, u16, VER(0xBB4, 0xBC8)));
         break;
     default:
         return;
@@ -235,7 +235,6 @@ void Char_LoadFaceMotion(DrawObjFull *o, u16 room, u16 cut, u16 kind) {
         D_0070F670[D_0023BF18].offsets = (s32 *)p;
     }
 }
-#endif
 
 #pragma push
 #pragma optimization_level 4

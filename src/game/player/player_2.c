@@ -795,6 +795,62 @@ void play_ba0_flagged_action30(DrawObjFull *o) {
     }
 }
 
+#ifdef VERSION_F2
+
+extern u8 D_007179C0[]; /* the motion this copy plays */
+
+/* A second copy of play_ba0_flagged_action30 in File 2: it also starts the track banks with the motion, and after
+   the motion it goes to step 0xFF, which clears 0x4E4 to 0x4EC again before it finishes.
+   File 2 only. */
+void play_ba0_flagged_action30_with_banks(DrawObjFull *o) {
+    o->moveFlags |= 0x1F;
+    o->status |= 0x2000;
+    o->flags |= 0x40;
+    o->unk31[1] = 0xFF;
+    o->castsShadow = 0;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->motionKind = 0x30;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->act[2]++;
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+    case 1:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 20.0f, D_007179C0);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
+            o->act[2] = 0xFF;
+        }
+        break;
+    case 0xFF:
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        func_00590380(o);
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    }
+}
+
+#endif
+
 /* Starts a motion of the actor's own motion set on all layers.
    File 1 only. */
 void select_all_track_motion_from_actor_bank51c_adapter_candidate_0055BC70(DrawObjFull *o, s32 motion, f32 start,
