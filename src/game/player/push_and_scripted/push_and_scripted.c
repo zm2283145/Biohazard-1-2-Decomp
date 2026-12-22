@@ -123,6 +123,10 @@ s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, u8 layer, f
 void request_class0_actor_sound(DrawObjFull *o, s32 a);
 void consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate(DrawObjFull *o, s32 a);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(DrawObjFull *o, s32 id, s32 a);
+#ifdef VERSION_F2
+/* File 2's own name for this. */
+#define Player_StartZModelTask start_door_slide_along_z_task
+#endif
 void Player_StartZModelTask(DrawObjFull *o, u8 a, s32 b);
 
 DrawObjFull *Char_GetLinked(DrawObjFull *o);
@@ -729,8 +733,9 @@ void delay_resource_release(DrawObjFull *o) {
     }
 }
 
-/* Goes to a door's spot, starts the door's model and the motion of step 0x71 or 0x72, then stands.
-   File 1 only. */
+/* Goes to a door's spot, starts the door's model and the motion of step 0x71 or 0x72, then stands. File 2 blends
+   the motion of 0x201B and 0x201C in from 16 frames back for character type 2 and 8 for the others.
+   Both games. */
 /* match: k is left unset for the other values of act[1] (the original reads an unset register there too). */
 void align_states71_72(DrawObjFull *o) {
     u16 k;
@@ -784,7 +789,12 @@ void align_states71_72(DrawObjFull *o) {
         switch (o->motion) {
         case 0x201B:
         case 0x201C:
+#ifdef VERSION_F2
+            /* File 2 blends in from 16 frames back for character type 2 (byte 0xBB2), 8 for the others */
+            Char_StartMotionRef(o, 0.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f, D_006DC150 + k * 8);
+#else
             Char_StartMotionRef(o, 0.0f, -10.0f, D_006DC150 + k * 8);
+#endif
             break;
         default:
             Char_StartMotionRef(o, 0.0f, 20.0f, D_006DC150 + k * 8);

@@ -1,5 +1,5 @@
-/* FILE 1 ONLY | game > enemies > zombie > zombie_f1.c */
-/* Zombie (type 1), File 1 only: action 1 (moving) by kind: Zombie_Move runs the function for the zombie's kind
+/* BOTH GAMES | game > enemies > zombie > zombie_by_kind.c */
+/* Zombie (type 1), mostly File 1: action 1 (moving) by kind: Zombie_Move runs the function for the zombie's kind
    (Zombie_MoveKind0, Zombie_MoveScripted, Zombie_MoveKind2 to 5, 8, 9, 10), and each step has a dispatcher
    (Zombie_Idle step 0, Zombie_Chase step 4, Zombie_Patrol step 0xA, Zombie_WalkToMark, Zombie_ActAtMark ...) that
    runs its sub-step functions. It also holds the dispatchers of actions 2, 4, 5, 7 and 10. Its actions are listed at
@@ -100,6 +100,7 @@ static inline s32 BitSet(u32 word, s32 bit) {
     return word & (1 << bit);
 }
 
+#ifdef VERSION_F1
 /* Action 1, moving: keeps track of the players, looks for a target and runs the function for its kind.
    File 1 only. */
 void Zombie_Move(Thing *t) {
@@ -838,10 +839,12 @@ void Zombie_ChooseStartStep(Thing *t) {
     Zombie_SetWait(t);
     Enemy_SetEventCode(t, 0);
 }
+#endif
 
 /* Starts the hit reaction (action 3) after a hit, at the step that suits its kind and how hard it was hit; returns
    1 for a hit on a kind 2 zombie, which also sets its mode.
-   File 1 only. */
+   File 2 starts step 6 or 8 for kinds 6 and 9, and its flinch motions are 2 to 5.
+   Both games. */
 s32 Zombie_EnterHitReactionByKind(Thing *t) {
     s32 handled = 0;
 
@@ -849,14 +852,19 @@ s32 Zombie_EnterHitReactionByKind(Thing *t) {
     t->act[2] = 0;
     t->act[3] = 0;
     if (t->unk4 == 6) {
-        t->act[1] = 5;
+        t->act[1] = VER(5, 6);
     } else if (t->unk4 == 9) {
-        t->act[1] = 7;
+        t->act[1] = VER(7, 8);
     } else {
         switch (t->parts2[0]) {
         case 0:
             Zombie_PickFlinchMotion(t);
+#ifdef VERSION_F2
+            /* File 2 flinch motions are 2 to 5; match: written as a range of three and then 5 */
+            if ((u32)(t->motion - 2) <= 2 || t->motion == 5) {
+#else
             if (t->motion == 5 || t->motion == 8 || t->motion == 0x66 || t->motion == 0x67) {
+#endif
                 if (random_number(1) % 100 > 0x14) {
                     t->act[3] |= 0x10;
                 }

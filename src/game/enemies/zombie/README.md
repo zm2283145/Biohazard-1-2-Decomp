@@ -140,7 +140,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 Drafts that do not match the game yet: `Zombie_WaitForEventThenLeave`.
 
-### [zombie_f1.c](zombie_f1.c)
+### [zombie_by_kind.c](zombie_by_kind.c)
 
 **File 1 only.**
 
@@ -382,7 +382,7 @@ Drafts that do not match the game yet: `Enemy45_AttackFirst`, `Enemy45_AttackSec
 | `Zombie_ChooseReachStep` | Picks the next action toward the target |
 | `Zombie_PickFlinchMotion` | Action handler: picks a random id from one of two lists (by the byte at 0xB37), turns it into a variant (0x12D, 0x12E, 0x136, 0x137: 0 to 3) and starts step 0 ... |
 
-### [zombie_14_f1.c](zombie_14_f1.c)
+### [zombie_14.c](zombie_14.c)
 
 **File 1 only.**
 

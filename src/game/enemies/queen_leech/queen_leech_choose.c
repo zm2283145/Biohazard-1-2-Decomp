@@ -14,7 +14,7 @@ typedef struct {
     u8 unk4[8];
 } ThingSpeed;
 
-extern u8 gPlayers[][0x10E0];     /* the players */
+extern u8 gPlayers[][VER(0x10E0, 0x1100)]; /* the players */
 extern s16 D_0023BF94;          /* (a shared loop counter) */
 extern void *D_0023BF8C;
 extern void *D_0023AFF8[];
@@ -44,14 +44,13 @@ void QueenLeech_StartMotion(Thing *t, s32 motion, u32 blend, f32 start) {
     activate_actor_animation_track_banks(t);
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Picks the nearest player as its target and its next step (QueenLeech_ChooseStep), and sets its shadow and
    collision sphere. Mode 1 also moves its motion on by one frame.
-   File 1 only. */
+   Both games. */
 void QueenLeech_ChooseNext(Thing *t, s32 mode) {
     u8 r;
 
-    FIELD(t, u8, VER(0xCF5, 0xCF5)) = 0;
+    FIELD(t, u8, VER(0xCF5, 0xD0D)) = 0;
     r = QueenLeech_FindNearestPlayer(t);
     switch (r) {
     case 0:

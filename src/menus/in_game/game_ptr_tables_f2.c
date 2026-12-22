@@ -277,7 +277,7 @@ u32 D_0071ED30[296] = {
     (u32)func_00604CA0, (u32)func_00620110, (u32)Char_CheckStepEndButton,
     (u32)Char_CheckStepEndButton, (u32)Char_CheckStepEndButton, (u32)func_00620110,
     (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110,
-    (u32)func_00620160, (u32)func_00620110, (u32)func_00620110, (u32)func_006217B0, (u32)Char_ChooseActionReadyTurningOnSpot,
+    (u32)func_00620160, (u32)func_00620110, (u32)func_00620110, (u32)Char_PrioritizeControls, (u32)Char_ChooseActionReadyTurningOnSpot,
     (u32)Char_ChooseActionReadyTurningOnSpot, (u32)Char_ChooseActionReadyWalking, (u32)Char_ChooseActionReadyTurningWalking, (u32)Char_ChooseActionReadyTurningWalking, (u32)Char_ChooseActionReadyRunning,
     (u32)Char_ChooseActionReadyTurningRunning, (u32)Char_ChooseActionReadyTurningRunning, (u32)func_006222E0, (u32)func_00622430, (u32)func_00622430,
     (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)Char_StepClip101CRelease,

@@ -105,9 +105,9 @@ void Effect_ReleaseParts(Obj250L *p);
 void Effect_FindDefinition(Obj250L *p, void **out, u16 n);
 void Vec3_RotateAroundY(f32 *v, s32 ang);
 
-#ifdef VERSION_F1
 /* Sets up a spinning particle: random spin speeds, a delay of 5, and a random drift direction and push.
-   File 1 only. */
+   File 2 drifts only for modes below 5.
+   Both games. */
 void Effect_InitSpinningParticle(SpinFx *e) {
     f32 t;
 
@@ -136,7 +136,11 @@ void Effect_InitSpinningParticle(SpinFx *e) {
             e->acc[0] = -e->acc[0];
             e->vel[0] = -e->vel[0];
         }
+#ifdef VERSION_F2
+    } else if (e->mode < 5) { /* File 2: modes below 5 */
+#else
     } else if (e->mode != 5) {
+#endif
         t = random_number(1) & 3;
         e->vel[2] = -3.0f - t;
         t -= 1.5f; /* match: one variable carries the value through all three steps */
@@ -145,6 +149,8 @@ void Effect_InitSpinningParticle(SpinFx *e) {
         e->vel[0] = t;
     }
 }
+
+#ifdef VERSION_F1
 
 /* Releases an effect's matrix records and returns its slot to the pool. The game has three identical copies of this
    function (Effect_Release, Effect_ReleaseCopyB, Effect_ReleaseCopyC), each its own address, so the three stay apart.

@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > zombie > zombie_14_f1.c */
+/* BOTH GAMES | game > enemies > zombie > zombie_14.c */
 /* Zombie (type 1). */
 
 #include "common.h"
@@ -18,10 +18,15 @@ f32 Math_SafeSqrt(f32 x);
 
 s32 Thing_Notices(f32 range, Thing *t, Thing *target, s32 flags, u8 kind);
 
-/* Chooses lunge, return-to-home, or distance-based pursuit after a reset. */
-// src: BEHAVIOUR (category 6 home-circle action choice)
+#ifdef VERSION_F2
+/* File 2's own name for this. */
+#define Zombie_CanChaseTarget Zombie_CanAttackTarget
+#endif
 
-/* File 1 only. */
+/* Chooses lunge, return-to-home, or distance-based pursuit after a reset. File 2 always takes step 0x13 in the
+   target case, however near the target is.
+   Both games. */
+// src: BEHAVIOUR (category 6 home-circle action choice)
 void Zombie_ChooseHomeAction(Thing *t) {
     Thing *target = t->target;
     f32 dx;
@@ -46,6 +51,11 @@ void Zombie_ChooseHomeAction(Thing *t) {
     targetDist = t->unkBD4;
     if (!(r < dist)) {
         if (target != NULL && t->unkBF8[(u8)t->unkC25][t->unkC26] >= 4000) {
+#ifdef VERSION_F2
+            /* File 2 always takes step 0x13 here, however near the target */
+            t->act[0] = 1;
+            t->act[1] = 0x13;
+#else
             if (targetDist > 150.0f) {
                 t->act[0] = 1;
                 t->act[1] = 0x13;
@@ -53,6 +63,7 @@ void Zombie_ChooseHomeAction(Thing *t) {
                 t->act[0] = 1;
                 t->act[1] = 6;
             }
+#endif
         } else {
             t->act[0] = 1;
             t->act[1] = 0;

@@ -515,7 +515,7 @@ void Char_ChooseActionStopping();
 s32 func_006212A0();
 s32 func_006213F0();
 s32 func_00621630();
-void func_006217B0();
+void Char_PrioritizeControls();
 void Char_ChooseActionReadyTurningOnSpot();
 void Char_ChooseActionReadyTurningWalking();
 void Char_ChooseActionReadyRunning();

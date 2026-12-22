@@ -126,7 +126,7 @@ CharStep jtbl_006DED10[226] = {
     actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate,
     /* 0x60 to 0x6F */
     func_0060C370,
-    func_0060CA90,
+    align_scripted_target_wait_then_move,
     (CharStep)Char_PlayConditionMotion,
     f2_func_006482D0,
     align_state64_play_two_descriptors_turn,
@@ -143,9 +143,9 @@ CharStep jtbl_006DED10[226] = {
     play_descriptor_2d6_with_task,
     /* 0x70 to 0x7F */
     snap_saved_target_and_loop_descriptor2d4,
-    func_006060E0,
-    func_006060E0,
-    func_006060E0,
+    align_states71_72,
+    align_states71_72,
+    align_states71_72,
     func_00606390,
     (CharStep)steer_by_state_75_76,
     (CharStep)steer_by_state_75_76,

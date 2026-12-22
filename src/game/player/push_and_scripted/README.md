@@ -118,7 +118,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 Drafts that do not match the game yet: `align_states8e_8f`.
 
-### [push_and_scripted_4_f1.c](push_and_scripted_4_f1.c)
+### [push_and_scripted_4.c](push_and_scripted_4.c)
 
 **File 1 only.**
 

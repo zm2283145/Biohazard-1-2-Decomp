@@ -104,7 +104,6 @@ Zombie_SetMotion  # try.py: 39 of 37 instructions differ (46 here)
 Enemy_PickIdleMotion  # try.py: 11 of 14 instructions differ (12 here)
 func_00687E90  # try.py: 19 of 31 instructions differ (34 here)
 QueenLeech_StartMotion  # try.py: 29 of 30 instructions differ (25 here)
-QueenLeech_ChooseNext  # try.py: 64 of 85 instructions differ (87 here)
 list_room_map_parts  # try.py: 81 of 80 instructions differ (92 here)
 reload_map_if_loaded  # try.py: 5 of 12 instructions differ
 close_status_menu  # try.py: 21 of 68 instructions differ (64 here)

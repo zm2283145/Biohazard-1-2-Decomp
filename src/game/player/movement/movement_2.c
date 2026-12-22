@@ -89,7 +89,8 @@ s32 Char_StepClip101CRelease(DrawObjFull *actor) {
 }
 
 /* Evaluates prioritized player control checks while excluding the character matching D_0048BF7E[0].
-   File 1 only. */
+   File 2 skips the 0x59 button check while status bits 0x28 are set.
+   Both games. */
 s32 Char_PrioritizeControls(DrawObjFull *actor) {
     MoveCtrlView *o = (MoveCtrlView *)actor;
 
@@ -114,7 +115,12 @@ s32 Char_PrioritizeControls(DrawObjFull *actor) {
     if (o->type == 0 && Char_CheckZonesAndIdle(actor) != 0) {
         return 1;
     }
+#ifdef VERSION_F2
+    /* File 2 skips this check while status bits 0x28 (word 0xBB8) are set */
+    if (!(*(u32 *)((u8 *)actor + 0xBB8) & 0x28) && (o->heldBtns & 0x440)) {
+#else
     if (o->heldBtns & 0x440) {
+#endif
         o->act[0] = 1;
         o->act[1] = 0x59;
         o->act[2] = 0;

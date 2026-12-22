@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > player > push and scripted > push_and_scripted_4_f1.c */
+/* BOTH GAMES | game > player > push and scripted > push_and_scripted_4.c */
 /* GAME.BIN: the players' action states that play one or two set motions: at a door, at a fixed spot, with another
    character, and dying. */
 
@@ -41,6 +41,7 @@ s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how);
 void request_bank1_sound_no_owner(f32 *pos, s32 id);
 void emit_model_node_audio_selected_by_kind_and_surface_table_candidate(DrawObjFull *o, s32 a);
 
+#ifdef VERSION_F1
 /* Plays the motion D_006DC4A0 names and goes on to step 0x10 when it ends; entered at sub-step 5, it goes on to step
    0xF at frame 40.
    File 1 only. */
@@ -100,9 +101,11 @@ void actor_action_two_state17_frame40(DrawObjFull *o) {
         break;
     }
 }
+#endif
 
 /* Walks to a spot and heading, waits there for a set number of frames, then walks on for a set distance and stands.
-   File 1 only. */
+   File 2 blends motion 0x2051 in from 16 frames back for character type 2 and 8 for the others.
+   Both games. */
 void align_scripted_target_wait_then_move(DrawObjFull *o) {
     o->moveFlags |= 0xD;
     o->unk31[1] = 0xFF;
@@ -142,7 +145,12 @@ void align_scripted_target_wait_then_move(DrawObjFull *o) {
             break;
         }
         o->act[3]++;
+#ifdef VERSION_F2
+        /* File 2 blends in from 16 frames back for character type 2 (byte 0xBB2), 8 for the others */
+        Char_StartMotion(o, 0x2051, 0.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f);
+#else
         Char_StartMotion(o, 0x2051, 0.0f, 10.0f);
+#endif
         activate_actor_animation_track_banks(o);
         break;
     case 3:
@@ -171,6 +179,7 @@ void align_scripted_target_wait_then_move(DrawObjFull *o) {
     }
 }
 
+#ifdef VERSION_F1
 /* Plays the motion D_006E77E0 names, with sound 0x28 at the frame given for the character's motion set and
    condition, then stands.
    File 1 only. */
@@ -215,4 +224,5 @@ void play_visual3f_motion2034_and_emit_sound(DrawObjFull *o) {
         break;
     }
 }
+#endif
 
