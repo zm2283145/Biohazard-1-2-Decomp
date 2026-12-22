@@ -541,6 +541,72 @@ u32 upload_bmp_palette_to_clut(s32 mode, u8 *bmp) {
     return handle;
 }
 
+#ifndef VERSION_F2
+/* What the PNG reader keeps of the picture being read (from 0x6B8594). */
+typedef struct {
+    u8 hasTrns;         /* 0x00: the picture has a transparency chunk */
+    u8 pad1[0x8B];
+    u8 *pal;            /* 0x8C (0x6B8620): its palette, red, green and blue */
+    u16 count;          /* 0x90: its colours */
+    u8 pad92[2];
+    u8 *trns;           /* 0x94: the transparency chunk, an alpha a colour */
+    u16 ntrns;          /* 0x98: its length */
+} PngPicture;
+extern PngPicture D_006B8594;
+
+/* As upload_bmp_palette_to_clut, for the PNG being read: copies its palette into a free palette slot in video memory,
+   each colour opaque unless the transparency chunk gives it an alpha other than 0xFF (then fully clear); returns the
+   slot's handle, 0 when none is free.
+   File 1 only. */
+#ifdef NON_MATCHING /* 127 of 127 words, 37 differ: the loop counter and the palette pointer sit one register later, and the
+                       colour copy is scheduled before the slot address */
+u32 upload_png_palette_with_clut_swizzle_and_binary_transparency(s32 mode) {
+    Image img;
+    u32 handle;
+    TexRec *t;
+    u8 *pal;
+    u8 *src;
+    u16 i;
+    u8 *p;
+
+    handle = Pal_FindFree();
+    if (handle == 0) {
+        return handle;
+    }
+    t = &gPalRecs[((handle & 0xFFFF0000) >> 16) - 1];
+    img.flags = 0;
+    img.bpp = 4;
+    IMAGE_RGBA8888(&img);
+    IMAGE_GS_ORDER_32(&img);
+    img.width = 0x100;
+    img.height = 1;
+    img.pitch = img.bpp * img.width;
+    Pal_SetupRec(&img, handle, mode);
+    t->mem = flPS2GetSystemMemoryHandle(t->size, 2);
+    pal = Mem_GetAddr(t->mem);
+    src = D_006B8594.pal;
+    for (i = 0; i < D_006B8594.count; i++) {
+        p = pal + (u16)((u16)((i & 0xE0) + gClutOrder[i & 0x1F]) * 4);
+        p[0] = src[0];
+        p[1] = src[1];
+        p[2] = src[2];
+        src += 3;
+        if (D_006B8594.hasTrns) {
+            if (i < D_006B8594.ntrns && D_006B8594.trns[i] != 0xFF) {
+                p[3] = 0;
+            } else {
+                p[3] = 0x80;
+            }
+        } else {
+            p[3] = 0x80;
+        }
+    }
+    Pal_Upload(handle, mode);
+    Mem_Free(t->mem);
+    return handle;
+}
+#endif
+#endif
 /* Makes a texture (and, for an 8-bit picture, a palette) from a BMP picture and returns its handle: -1 when none is
    free or the picture cannot be used, -2 when it is not a BMP, -3 when there is no texture information.
    Both games. */
