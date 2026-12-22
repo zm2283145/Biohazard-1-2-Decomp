@@ -704,18 +704,6 @@ void func_005B2AD0(s8 *w) {
     }
 }
 
-/* a player's character record in the match data (0x820 bytes each) */
-typedef struct {
-    s8 state;                       /* 0x00 */
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    char name[0x10];                /* 0x04 */
-    s32 sent;                       /* 0x14: bytes of unk20 sent (func_005B2D90) */
-    u8 unk18[4];
-    s32 unk1C;                      /* 0x1C */
-    u8 unk20[0x800];                /* 0x20: filled by netaq's func_00822DC0 */
-} NetPlayerRec;
 void func_00822DC0(void *);
 void func_005B4D60();
 

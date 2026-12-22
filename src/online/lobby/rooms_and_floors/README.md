@@ -199,8 +199,9 @@ Drafts that do not match the game yet: `func_005D0330`.
 |---|---|
 | `func_005B2380` | The room list's menu (4 entries when the room list has a fourth, else 3): joining checks the room has a free place, "turn" swaps the member and detail views ... |
 | `init_joined_room_frontend_plain` | Starts front end screen 4: clears its steps, resets the member list and the cursors |
-| `dispatch_handoff_frontend` | Runs the hand-over screen the front end's second byte names: 0 its phases, 1 the member page, 2 the user search; then func_005B2D90 when its timer is set |
+| `dispatch_handoff_frontend` | Runs the hand-over screen the front end's second byte names: 0 its phases, 1 the member page, 2 the user search; then send_match_data_to_members when its timer is set |
 | `dispatch_handoff_phases` | Runs the hand-over phase the front end's step byte names: 0 func_005B2AD0, 1 func_005B2B70, 2 func_005B2C10, 3 func_005B31B0, 4 func_005B3B30 |
+| `send_match_data_to_members` | Sends our match data to the other members in 0x40-byte chat blocks: picks the first member who is ready or part way through, sends the next block until all 0x800 bytes are gone, then marks them done |
 | `func_005B2B70` | Asks the server for two lists (func_0055ED40 and func_0055EC20), waits for the answers and moves on |
 | `func_005B39B0` | Steps the shown member with the page buttons through the listed members; returns 1 when the member shown changed or is not the one picked |
 | `build_joined_room_summary` | The room menu (member view): its text, the 4 or 3 entry menu and the cursors |

@@ -167,6 +167,19 @@ typedef struct {
     s8 unkF16[50];                  /* 0xF16 */
 } NetChatLog;
 
+/* a player's character record in the match data (0x820 bytes each) */
+typedef struct {
+    s8 state;                       /* 0x00 */
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    char name[0x10];                /* 0x04 */
+    s32 sent;                       /* 0x14: bytes of unk20 sent (send_match_data_to_members) */
+    u8 unk18[4];
+    s32 unk1C;                      /* 0x1C */
+    u8 unk20[0x800];                /* 0x20: filled by netaq's func_00822DC0 */
+} NetPlayerRec;
+
 /* The front end work as the room list screens see it: the four listed rooms and the one picked. */
 typedef struct NetListedView {
     u8 unk0[0x448 + BY_GAME(0, 4)];

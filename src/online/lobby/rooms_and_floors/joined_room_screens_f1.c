@@ -104,10 +104,10 @@ void init_joined_room_frontend_plain(void) {
 }
 
 void dispatch_handoff_phases(u8 *);
-void func_005B2D90(u8 *);
+void send_match_data_to_members(NetFrontWork *);
 
 /* Runs the hand-over screen the front end's second byte names: 0 its phases, 1 the member page, 2 the user search; then
-   func_005B2D90 when its timer is set. Does nothing while func_00542890 says so.
+   send_match_data_to_members when its timer is set. Does nothing while func_00542890 says so.
    File 1 only. */
 void dispatch_handoff_frontend(u8 *w) {
     if (func_00542890(w) == 0) {
@@ -123,11 +123,112 @@ void dispatch_handoff_frontend(u8 *w) {
             break;
         }
         if (*(s16 *)(w + 0x43A) != 0) {
-            func_005B2D90(w);
+            send_match_data_to_members((NetFrontWork *)w);
         }
     }
 }
 
+void advance_screen_sub_step();
+int cnLBS_Send_ChatBinaryTU();
+int strcmp(const char *, const char *);
+
+#define HANDOFF_RECS ((NetPlayerRec *)(D_003065F4[0] + 0xD8588))
+
+/* Sends our match data to the other members, 0x40 bytes a message (its sub-step is the front end's unk12): waits
+   for a member who is ready (state 1), picks the first one who is ready or part way through (state 2), and sends
+   them the next block of our record by cnLBS_Send_ChatBinaryTU until all 0x800 bytes are gone, then marks them done
+   (state 4). p is our own record and q the member's.
+   File 1 only. */
+void send_match_data_to_members(NetFrontWork *w) {
+    NetListedView *l = (NetListedView *)w;
+    s32 i;
+    NetPlayerRec *p;
+    NetPlayerRec *q;
+    s32 *msg;
+    u8 *src;
+
+    switch (w->unk12) {
+    case 0:
+        for (i = 0, p = HANDOFF_RECS; i < 4; i++, p++) {
+            if (p->state == 1 && p->name[0] != 0) {
+                w->unk12++;
+                break;
+            }
+        }
+        break;
+    case 1:
+        w->unk12++;
+    case 2:
+        q = HANDOFF_RECS;
+        l->unk497 = -1;
+        for (i = 0; i < 4; i++, q++) {
+            if (strcmp(q->name, l->own) != 0 && q->name[0] != 0) {
+                if (q->state == 1) {
+                    l->unk497 = i;
+                    w->unk12++;
+                    q->state = 2;
+                    q->sent = 0;
+                    q->unk1C = 0x40;
+                    break;
+                } else if (q->state == 2) {
+                    l->unk497 = i;
+                    w->unk12++;
+                    q->state = 2;
+                    q->unk1C = 0x40;
+                    break;
+                }
+            }
+        }
+        if (l->unk497 < 0) {
+            w->unk12 = 0;
+        }
+        break;
+    case 3:
+        for (i = 0, p = HANDOFF_RECS; i < 4; i++, p++) {
+            if (strcmp(p->name, l->own) == 0) {
+                break;
+            }
+        }
+        q = HANDOFF_RECS;
+        q += l->unk497;
+        if (q->state != 2) {
+            w->unk12 = 2;
+            break;
+        }
+        start_request_timeout();
+        msg = (s32 *)(D_003065F4[0] + 0x17640);    /* the block: 1, more to come, its size, its 0x40 bytes */
+        msg[0] = 1;
+        src = p->unk20;
+        src += q->sent;
+        q->sent += 0x40;
+        if (q->sent >= 0x800) {
+            msg[1] = 0;
+            w->unk12 = 10;
+            msg += 2;
+        } else {
+            msg[1] = 1;
+            w->unk12 = 4;
+            msg += 2;
+        }
+        msg[0] = 0x40;
+        memcpy(msg + 1, src, 0x40);
+        cnLBS_Send_ChatBinaryTU(q->name, D_003065F4[0] + 0x17640, 0x4C, advance_screen_sub_step);
+        break;
+    case 4:
+    case 10:
+        wait_request_or_leave();
+        break;
+    case 5:
+        w->unk12 = 2;
+        break;
+    case 11:
+        w->unk12 = 2;
+        q = HANDOFF_RECS;
+        q += l->unk497;
+        q->state = 4;
+        break;
+    }
+}
 void func_005B2B70();
 void func_005B31B0();
 void func_005B3B30();

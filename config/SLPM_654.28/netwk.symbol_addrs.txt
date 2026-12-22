@@ -3522,6 +3522,8 @@ init_handoff_frontend_14 = 0x005B2920; // type:func guess
 dispatch_handoff_frontend = 0x005B29A0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 dispatch_handoff_phases = 0x005B2A30; // type:func guess
+// src: BEHAVIOUR sends our 0x800 bytes of match data to each other room member in 0x40-byte chat blocks; its sub-step is the front end's unk12
+send_match_data_to_members = 0x005B2D90; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 complete_handoff_exit = 0x005B43E0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)

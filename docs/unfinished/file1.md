@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-561 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+555 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -673,7 +673,6 @@ The lobby's menus and options.
 | `func_005D4C70` | `netwk` 005D4C70 | 253 | [end_of_netwk_short.c](../../src/online/lobby/menus/end_of_netwk_short.c) | Called by func\_005D4A70. Calls func\_005D4BD0 |
 | `func_005D1CC0` | `netwk` 005D1CC0 | 256 | [end_of_netwk_short.c](../../src/online/lobby/menus/end_of_netwk_short.c) | Called by dispatch\_auto\_room\_search. Calls start\_request\_timeout, cnLbc\_CheckInFloorOrder, cnLBS\_RoomCreate |
 | `func_005D40A0` | `netwk` 005D40A0 | 400 | [end_of_netwk_short.c](../../src/online/lobby/menus/end_of_netwk_short.c) | Called by CharSelect\_Step. Calls init\_sprite\_layout, CharSelect\_SetPortraits, restore\_char\_carousel |
-| `func_00595450` | `netwk` 00595450 | 438 | [countdown_and_sprites.c](../../src/online/lobby/menus/countdown_and_sprites.c) | Called by SavedMembers\_StepDelete, presence\_list\_net\_tick, func\_005A9A20. Calls Net\_McWorkInit, memset, memcpy |
 | `func_00549F50` | `netwk` 00549F50 | 461 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by update\_lobby\_avatars. Calls flvecCalcLength, AvatarGrid\_CheckPosition, flvecNormalize |
 | `func_005C04F0` | `netwk` 005C04F0 | 605 | [front_end_menu_widgets_f1.c](../../src/online/lobby/menus/front_end_menu_widgets_f1.c) | Calls ui\_draw\_set\_color, ui\_draw\_set\_size, resolve\_profile\_record\_name |
 | `func_005A9A20` | `netwk` 005A9A20 | 1,020 | [front_subscreen_f1.c](../../src/online/lobby/menus/front_subscreen_f1.c) | Called by func\_005A9930. Calls FriendData\_CopyToTemp, alloc\_message\_browser\_text\_cb, cursor\_nav\_byte |
@@ -687,16 +686,12 @@ Setting up the network connection.
 |---|---|---|---|---|
 | `offer_stored_settings` | `netwk` 005C92D0 | 134 | [draft](../../src/online/lobby/network_settings/settings_list.c#L104) | Looks on the memory card for the settings used last time and, when found, applies them without asking and waits for confirm; returns 1 then |
 | `draw_sprites` | `netwk` 005CD550 | 156 | [draft](../../src/online/lobby/network_settings/settings_drawing.c#L1478) | Draws count sprites moved by x and y in one colour, mirroring each one's picture as its flip asks |
-| `func_0058D780` | `netwk` 0058D780 | 209 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by draw\_net\_screens. Calls memset, sprintf, Text\_WidenToDoubleByte |
+| `func_0058D780` | `netwk` 0058D780 | 209 | [draft](../../src/online/lobby/network_settings/network_screens.c#L2066) | Draws text field `id` of the network settings screens: the name, the settings block's ID and a star for each character of its password, the mode, the ID number, the countdown, the server's message, ... |
 | `func_00596360` | `netwk` 00596360 | 226 | [network_text.c](../../src/online/lobby/network_settings/network_text.c) | Called by draw\_help\_page, draw\_short\_help\_page. Calls strchr, memset, ncm\_char\_length |
 | `draw_net_screens` | `netwk` 0058E290 | 327 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Its name says: draw net screens |
-| `func_0058B3D0` | `netwk` 0058B3D0 | 354 | [draft](../../src/online/lobby/network_settings/network_screens.c#L423) | The DNAS disc check screen: loads the overlay, fades in, shows the DNAS window and progress bar while func\_007437E0 runs the check (holding cancel stops it), then fades out |
+| `func_0058B3D0` | `netwk` 0058B3D0 | 354 | [draft](../../src/online/lobby/network_settings/network_screens.c#L834) | The DNAS disc check screen: loads the overlay, fades in, shows the DNAS window and progress bar while func\_007437E0 runs the check (holding cancel stops it), then fades out |
 | `func_00596D90` | `netwk` 00596D90 | 415 | [network_front_end.c](../../src/online/lobby/network_settings/network_front_end.c) | Called by run\_net\_screens. Calls configure\_stream\_channel\_level\_ramp, stop\_frontend\_movie, set\_active\_font\_render\_flag |
-| `func_00589920` | `netwk` 00589920 | 975 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Calls close\_net\_screens\_when\_ready, Net\_setBGcolor, Net\_fade\_kill |
-| `func_00593E30` | `netwk` 00593E30 | 1,273 | [network_save_dialog.c](../../src/online/lobby/network_settings/network_save_dialog.c) | Called by func\_00589920. Calls Net\_McWorkInit, McActInit, memset |
 | `yn_netcnf_menu_move` | `netwk` 005C94F0 | 1,274 | [draft](../../src/online/lobby/network_settings/settings_menu_steps.c#L308) | One frame of the settings list screen |
-| `func_00592290` | `netwk` 00592290 | 1,320 | [network_save_dialog.c](../../src/online/lobby/network_settings/network_save_dialog.c) | Called by run\_net\_settings\_save\_screen. Calls Net\_McWorkInit, clear\_settings\_load\_buffer, load\_network\_card\_icon\_asset |
-| `func_0058BB60` | `netwk` 0058BB60 | 1,584 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by run\_auxiliary\_resource\_transition\_and\_restore\_render\_callback. Calls reset\_net\_screens, Net\_work\_init\_all, Net\_setBGcolor |
 | `func_0058E810` | `netwk` 0058E810 | 3,250 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by draw\_net\_screens. Calls use\_net\_picture, memset, memcpy |
 
 ## Online: lobby, rooms and floors
@@ -712,7 +707,6 @@ Choosing an area and a room, and waiting in it.
 | `QuickEntry_PickRoom` | `netwk` 005D1920 | 112 | [draft](../../src/online/lobby/rooms_and_floors/room_steps_f1.c#L116) | As in the other game: Picks the room to enter by itself: a waiting room (state 3) the player's kind may join, else an open one (state 1); after a set number of frames without either, gives up |
 | `periph_async_poll_sm` | `netwk` 005D0900 | 139 | [game_start.c](../../src/online/lobby/rooms_and_floors/game_start.c) | Its name says: periph async poll sm |
 | `place_or_walk_avatar_to_entry_position_and_face_camera` | `netwk` 00544BE0 | 151 | [avatar_scene_f1.c](../../src/online/lobby/rooms_and_floors/avatar_scene_f1.c) | Its name says: place or walk avatar to entry position and face camera |
-| `func_005B2D90` | `netwk` 005B2D90 | 195 | [joined_room_screens.c](../../src/online/lobby/rooms_and_floors/joined_room_screens.c) | Called by dispatch\_handoff\_frontend. Calls strcmp, start\_request\_timeout, memcpy |
 | `animate_pulsing_arrows_beside_active_room_configuration_value` | `netwk` 005B0B50 | 199 | [room_list_and_entry_widgets.c](../../src/online/lobby/rooms_and_floors/room_list_and_entry_widgets.c) | Its name says: animate pulsing arrows beside active room configuration value |
 | `func_005AB6A0` | `netwk` 005AB6A0 | 202 | [room_join_and_create_steps.c](../../src/online/lobby/rooms_and_floors/room_join_and_create_steps.c) | Called by func\_005AB620. Calls fade\_screen\_in, clear\_overlay\_callback\_pool, run\_chat\_line |
 | `func_005B5000` | `netwk` 005B5000 | 203 | [joined_room_screens_f1.c](../../src/online/lobby/rooms_and_floors/joined_room_screens_f1.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, sprintf |

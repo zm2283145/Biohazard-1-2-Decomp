@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,412 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,411 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -1530,7 +1530,6 @@ The lobby's menus and options.
 | `bootstrap_callback_registry_and_local_identity_request` | `netwk` 00549C70 | 249 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: bootstrap callback registry and local identity request |
 | `func_0054F740` | `netwk` 0054F740 | 254 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls release\_overlay\_callback\_record, flSin |
 | `func_0054C3B0` | `netwk` 0054C3B0 | 340 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, draw\_lobby\_text |
-| `func_00595450` | `netwk` 00591EF0 | 438 | [countdown_and_sprites.c](../../src/online/lobby/menus/countdown_and_sprites.c) | Called by presence\_list\_net\_tick, Mailbox\_StepAddSenderToFriends, f2\_func\_005B1E90. Calls Net\_McWorkInit, memset, memcpy |
 | `func_005CDE80` | `netwk` 005CDE80 | 559 | [screen_widgets_f2.c](../../src/online/lobby/menus/screen_widgets_f2.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, draw\_lobby\_text |
 | `func_005B8390` | `netwk` 005B8390 | 575 | [screen_widgets_f2.c](../../src/online/lobby/menus/screen_widgets_f2.c) | Calls Widget\_DrawTitle, ui\_draw\_set\_color, ui\_draw\_set\_size |
 | `func_005511B0` | `netwk` 005505B0 | 991 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls widget\_channel\_matches, MsgPage\_DrawCentred, ui\_draw\_set\_color |

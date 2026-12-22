@@ -12540,7 +12540,7 @@ netwk,dnas_connect_state_machine,0x591670,1764,shared,src/online/lobby/network_s
 netwk,dialog_open_set,0x591d60,56,shared,src/online/lobby/network_settings/network_save_dialog.c,False,False,True
 netwk,dialog_close_set,0x591da0,24,shared,src/online/lobby/network_settings/network_save_dialog.c,False,False,True
 netwk,Net_DrawCountdown,0x591dc0,304,shared,src/online/lobby/menus/countdown_and_sprites.c,False,False,True
-netwk,func_00595450,0x591ef0,1752,original,,False,False,True
+netwk,save_net_settings_lobby_screen,0x591ef0,1752,shared,src/online/lobby/network_settings/network_save_dialog.c,False,False,True
 netwk,save_net_settings_card_screen,0x5925d0,1612,shared,src/online/lobby/network_settings/network_save_dialog.c,False,False,True
 netwk,mc_bs_chg,0x592c20,132,shared,src/online/lobby/network_settings/network_save_dialog.c,False,False,True
 netwk,init_card_work,0x592cb0,8,shared,src/online/lobby/network_settings/network_front_end.c,False,False,True
