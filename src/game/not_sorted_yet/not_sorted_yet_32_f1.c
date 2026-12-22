@@ -555,6 +555,102 @@ s32 query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effec
     return r;
 }
 
+/* A segment of a character's hit shape with a margin: as SegDef, with the margin before the length. */
+typedef struct {
+    f32 from[3];        /* 0x00 */
+    f32 dir[3];         /* 0x0C */
+    u16 margin;         /* 0x18: how far from the characters the segment counts as touching */
+    u16 len;            /* 0x1A */
+    u16 bone;           /* 0x1C */
+} SegMarginDef;
+
+typedef struct {
+    s32 kind;           /* 0x00 */
+    SegMarginDef *seg;  /* 0x04 */
+} SegMarginHolder;
+
+/* As query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effects_candidate, with the segment's
+   margin passed to the test against the characters, and without the debug line.
+   File 1 only. */
+s32 query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candidate(SegHit *h, SegOwner *o, SegMarginHolder *d, s32 *k, s32 *done) {
+    SegMarginDef *s = d->seg;
+    f32 *m;
+    Vec3 from;
+    Vec3 to;
+    Vec3 point;
+    Vec3 normal;
+    Vec3 hitPoint;
+    Vec3 stop;
+    s32 kind;
+    u8 kind2;
+    s32 r = 0;
+
+    if (s->bone == 0xFFFF) {
+        flvecApplyMat33(&from.x, (f32 *)s, (f32 *)o->mat);
+        from.x += o->pos[0];
+        from.y += o->pos[1];
+        from.z += o->pos[2];
+        flvecApplyMat33(&to.x, s->dir, (f32 *)o->mat);
+        to.x = from.x + to.x * s->len;
+        to.y = from.y + to.y * s->len;
+        to.z = from.z + to.z * s->len;
+    } else {
+        m = ((f32 **)o->bones)[0x208 + s->bone];
+        flvecApplyMat33(&from.x, (f32 *)s, (f32 *)m);
+        from.x += m[0xC];
+        from.y += m[0xD];
+        from.z += m[0xE];
+        flvecApplyMat33(&to.x, s->dir, (f32 *)m);
+        to.x = from.x + to.x * s->len;
+        to.y = from.y + to.y * s->len;
+        to.z = from.z + to.z * s->len;
+    }
+    pull_point_into_positive_xz(&from.x, &to.x);
+    if (h->flags & 0x10) {
+        if (Grid_ShortenSegment(&from.x, &to.x, h->end, &point.x, 0x2FFFF, 0, &kind) == 1) {
+            if ((kind & 0x4002) && !(h->def->blockMask & 8)) {
+                *k = (((u32)(kind & 0xFFFF0000) >> 16) & 0xF00) >> 8;
+                if (kind & 2) {
+                    if (D_4747C1[*k * 0x60] == 0) {
+                        r = 1;
+                    }
+                } else {
+                    r = 2;
+                    *k += 0x10;
+                }
+                to = *(Vec3 *)h->end;
+                h->result = 1;
+                *done = 1;
+            } else {
+                to = *(Vec3 *)h->end;
+                h->result = 1;
+                *done = 1;
+            }
+        }
+    }
+    if (Grid_FirstTriangleHit(&from.x, &to.x, &hitPoint.x, &normal.x, 0, 0, &kind2) == 1) {
+        to = hitPoint;
+        h->result = 2;
+        *done = 1;
+        r = 0;
+        if (o->kind == 9 && kind2 == 0x81) {
+            o->unk188 = 1;
+        }
+    }
+    if (func_00549EA0((f32)(u32)s->margin, h, &from.x, &to.x, &stop.x) != 0) {
+        h->result = 0;
+        r = 0;
+        *done = 1;
+        to = stop;
+    } else if (h->result != 0 && !(h->def->blockMask & (1 << h->result))) {
+        Eff_SpawnPlayerHitByFloor(h, &hitPoint.x, &point.x, &normal.x, kind2);
+    }
+    if (*done != 0) {
+        h->unk28++;
+    }
+    return r;
+}
+
 /* Makes effect 130 on a character; with mode 2 it makes two more at half size, each a random height (0 to 31) above
    it.
    File 1 only. */

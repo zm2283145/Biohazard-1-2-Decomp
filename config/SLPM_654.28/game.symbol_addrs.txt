@@ -2684,7 +2684,7 @@ service_linked_contact_packets_dispatch = 0x005A9DB0; // type:func guess
 query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effects_candidate = 0x005AA410; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate = 0x005AA9B0; // type:func
-// src: COMMUNITY unverified community label (confirmed)
+// src: BEHAVIOUR sweeps an owner's segment against the room and the characters (with its margin), ends it at the first hit and records the contact
 query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candidate = 0x005AAE60; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate = 0x005AB3C0; // type:func
