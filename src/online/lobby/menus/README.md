@@ -436,6 +436,7 @@ Drafts that do not match the game yet: `NetScreens_LoadTextures`.
 | `latch_anim_target_frame_cross` | Sets the avatar's event latch once its animation passes frame a |
 | `apply_root_motion_to_position` | The same code as GAME.BIN's Char_RotatedDisplacement: turns the character's root travel into the world and adds it to the ... |
 | `commit_avatar_displacement` | Moves the lobby character by its pending moves: unkD8 turned by its rotation and unkE4 as it is; then rebuilds its matrix and its forward vector (unkA8) |
+| `blend_avatar_anim_track` | The same code as GAME.BIN's blend_actor_animation_track: advances a motion layer's blend, mixing the motion in (and, on layer 0, the root position), and returns the blend frames left |
 | `consume_model_root_translation_delta` | The same code as consume_model_root_translation_delta, other symbols |
 | `copy_track_node_transforms` |  |
 | `advance_anim_track_frame` | The same code as advance_animation_track_frame_and_boundary_flags, other symbols |

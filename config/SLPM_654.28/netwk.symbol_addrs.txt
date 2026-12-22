@@ -3062,8 +3062,8 @@ latch_anim_target_frame_cross = 0x005455C0; // type:func guess
 apply_root_motion_to_position = 0x00545600; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 commit_avatar_displacement = 0x00545700; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-blend_actor_animation_track_and_root_motion_candidate_00545810 = 0x00545810; // type:func guess
+// src: BEHAVIOUR the same code as GAME.BIN blend_actor_animation_track: steps a layer blend (Hermite weight), mixes the motion and, on layer 0, the root position; returns the blend frames left
+blend_avatar_anim_track = 0x00545810; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 consume_model_root_translation_delta = 0x00545A50; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)

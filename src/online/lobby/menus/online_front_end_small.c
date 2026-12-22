@@ -3205,6 +3205,60 @@ typedef struct {
     u8 unk1A[6];
 } ObjLayer;
 
+/* The four motion layers inside a character. */
+typedef struct {
+    u8 unk0[0x1E4];
+    ObjLayer l[4];
+} ObjLayers;
+
+f32 plFCVFcurveInterpolateHermite(f32 t, f32 p0, f32 t0, f32 m0, f32 p1, f32 t1, f32 m1);
+void flBlendMotionEx(void *anim, void *other, u16 layer, f32 w, f32 inv);
+
+/* The same code as GAME.BIN's blend_actor_animation_track: advances layer's blend, mixing the motion in (and, on layer
+   0, the root position). Returns the blend frames left (0 when not blending).
+   File 1 only. */
+u8 blend_avatar_anim_track(DrawObjFull *o, u16 layer) {
+    void **m;
+    ObjLayer *l;
+    f32 w;
+    f32 inv;
+
+    if (!(((ObjLayer *)&o->unk1E4)[layer].flags & 8)) {
+        return 0;
+    }
+    m = (void **)o->model;
+    l = &((ObjLayers *)o)->l[layer];
+    if (((ObjLayers *)o)->l[layer].blendFrames == 0) {
+        return 0;
+    }
+    l->blendPos += l->blendStep;
+    w = plFCVFcurveInterpolateHermite(l->blendPos, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+    inv = 1.0 - w;
+    if (*(void **)m[1] != NULL) {
+        flBlendMotionEx(((ObjAnim *)m[0])->anim, *(void **)m[1], layer, w, inv);
+    }
+    if (!(l->flags & 2) && layer == 0) {
+        if (l->flags & 0x10) {
+            R(o)[0] = R(o)[3] * l->blendPos + R(o)[6] * (1.0f - l->blendPos);
+            R(o)[1] = R(o)[4] * l->blendPos + R(o)[7] * (1.0f - l->blendPos);
+            R(o)[2] = R(o)[5] * l->blendPos + R(o)[8] * (1.0f - l->blendPos);
+        } else {
+            f32 *cur = R(o);
+            f32 *saved = cur + 6;
+
+            cur[0] = cur[0] * l->blendPos + saved[0] * (1.0f - l->blendPos);
+            cur[1] = cur[1] * l->blendPos + saved[1] * (1.0f - l->blendPos);
+            cur[2] = cur[2] * l->blendPos + saved[2] * (1.0f - l->blendPos);
+        }
+    }
+    l->blendFrames--;
+    if (l->blendFrames == 0) {
+        l->flags &= ~8;
+        l->flags &= ~0x10;
+        l->flags &= ~2;
+    }
+    return l->blendFrames;
+}
 /* The same code as GAME.BIN's Char_CopyMotionTrackBones (charmot.c, built -O4,p).
    File 1 only. */
 #pragma push
@@ -3297,7 +3351,7 @@ s8 advance_anim_track_frame(ObjLayer *l, f32 speed) {
 
 s32 Anim_PoseLayer(FlBone *root, u16 id, f32 frame);
 void flCalcTransVelocity(f32 from, f32 to, f32 *out, AnimRoot *root);
-u8 blend_actor_animation_track_and_root_motion_candidate_00545810(DrawObjFull *o, u16 layer);
+u8 blend_avatar_anim_track(DrawObjFull *o, u16 layer);
 
 /* Returns x unchanged.
    File 1 only. */
@@ -3334,7 +3388,7 @@ s32 advance_avatar_anim_track(DrawObjFull *o, u16 layer, f32 speed) {
             (*m)->root->delta.x = 0.0f;
             (*m)->root->delta.y = 0.0f;
             (*m)->root->delta.z = 0.0f;
-            blend_actor_animation_track_and_root_motion_candidate_00545810(o, layer);
+            blend_avatar_anim_track(o, layer);
             return r;
         }
         R(o)[9] = 0.0f;
@@ -3345,7 +3399,7 @@ s32 advance_avatar_anim_track(DrawObjFull *o, u16 layer, f32 speed) {
     if (layer == 0) {
         consume_model_root_translation_delta(o, *m);
     }
-    blend_actor_animation_track_and_root_motion_candidate_00545810(o, layer);
+    blend_avatar_anim_track(o, layer);
     return r;
 }
 

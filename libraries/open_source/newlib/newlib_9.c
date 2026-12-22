@@ -1,5 +1,5 @@
 // cc: ee-gcc2.96 -O2 -G0
-/* FILE 2 ONLY | libraries > open source > newlib > newlib_9_f2.c */
+/* BOTH GAMES | libraries > open source > newlib > newlib_9.c */
 /* The C library (newlib, built for the PS2): strcat.
    From Dark Ages of the Rose's decomp (kira-502/dotr-decomp, CC0): src/sdk/newlib_3.c. */
 
