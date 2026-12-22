@@ -6048,7 +6048,7 @@ game,Effect_UpdateSpinParticle,0x547ad0,352,version,src/game/not_sorted_yet/not_
 game,Effect_FreePartsAndSlotBF2,0x547c30,44,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
 game,Eff_SpawnJitterBurst7B,0x547c60,452,shared,src/game/not_sorted_yet/not_sorted_yet_5.c,False,False,True
 game,Effect_SpawnFloorBurst,0x547e30,164,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
-game,func_00548520,0x547ee0,716,original,,False,False,True
+game,func_00548520,0x547ee0,716,draft,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,True,True
 game,Effect_InitScaledAndTinted,0x5481b0,180,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,func_005488B0,0x548270,32,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,func_005488D0,0x548290,156,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
@@ -7376,7 +7376,7 @@ game,Msg_ClearActors,0x5c4dc0,152,shared,src/game/game_flow/messages/message_loa
 game,Players_FindFreeSlot,0x5c4e60,84,shared,src/game/game_flow/messages/message_characters.c,False,False,True
 game,Msg_ClaimThingSlot,0x5c4ec0,108,shared,src/game/game_flow/messages/message_load.c,False,False,True
 game,configure_scene_actor,0x5c4f30,392,draft,src/game/game_flow/game_setup/event_message_scene_f2.c,False,True,True
-game,func_005C08C0,0x5c50c0,820,original,,False,False,True
+game,Msg_ReadEventFile,0x5c50c0,820,shared,src/game/game_flow/messages/message_data.c,False,False,True
 game,Msg_FindCameraChunk,0x5c5400,92,shared,src/game/game_flow/messages/message_data.c,False,False,True
 game,Msg_AllSeenToEnd,0x5c5460,140,shared,src/game/game_flow/messages/message_data.c,False,False,True
 game,Msg_MarkPlayerAcknowledged,0x5c54f0,232,version,src/game/game_flow/game_setup/event_message_scene_f2.c,False,False,True
@@ -8188,7 +8188,7 @@ game,func_0060E6C0,0x60e6c0,1060,original,,False,False,True
 game,func_0060EAF0,0x60eaf0,608,original,,False,False,True
 game,func_0060ED50,0x60ed50,420,original,,False,False,True
 game,func_0060EF00,0x60ef00,396,original,,False,False,True
-game,compose_related_actor_pair_node0d_pose_correction_from_timer_candidate,0x60f090,612,original,,False,False,True
+game,Char_PosePairNode13,0x60f090,612,original,,False,False,True
 game,func_0060F300,0x60f300,1104,original,,False,False,True
 game,func_0060F750,0x60f750,104,version,src/game/player/push_and_scripted/push_and_scripted_f2.c,False,False,True
 game,func_0060F7C0,0x60f7c0,120,version,src/game/player/push_and_scripted/push_and_scripted_f2.c,False,False,True

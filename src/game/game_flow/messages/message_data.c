@@ -40,7 +40,7 @@ extern u8 D_0048CD04[];
 extern u8 D_0048C074[];
 void *memset(void *p, s32 c, u32 n);
 s32 sprintf(char *dst, const char *fmt, ...);
-s32 func_005C08C0(u8 *p);
+s32 Msg_ReadEventFile(u8 *p);
 void release_asset_key_range_from_pair_table(s32 a);
 void release_model_and_node_ownership(void *m);
 void flReleaseMotionSetHandle(u16 h);
@@ -120,7 +120,122 @@ s32 Msg_LoadEventFile(void) {
         }
         *(s32 *)(gMsgData + n) = -1;
     }
-    return func_005C08C0(gMsgData);
+    return Msg_ReadEventFile(gMsgData);
+}
+
+extern void *D_0023BD60;
+extern void *D_0023BD70;
+extern void *D_0023BD58;
+extern void *D_0023BD54;
+extern void *D_0023BD5C;
+extern void *D_0023BD64;
+extern void *D_0023BE8C;
+extern void *D_003613B0[][2];
+extern void *D_00360E80[][8];
+extern void *D_00360AE0[][7];
+extern void *D_003612A0[][2];
+
+/* Reads a message's dm event file p: the room it plays in, then each table, as a count and the entries, pointing the
+   message's table pointers at them. Returns 1 when the file stops after the effect sets (no light moves or later
+   tables), else 0.
+   Both games. */
+s32 Msg_ReadEventFile(u8 *p) {
+    s32 n;
+    s32 i;
+    s32 j;
+    s32 k;
+
+    gMsgWork.room2[0] = ((s32 *)p)[1];
+    gMsgWork.room2[1] = ((s32 *)p)[2];
+    gMsgWork.room2[2] = ((s32 *)p)[3];
+    gMsgWork.count = ((s32 *)p)[8];
+    n = ((s32 *)p)[9];
+    gMsgWork.unk14 = n;
+    p += 0x28;
+    D_0023BD60 = p;
+    p += (n * 0x10) & ~3;
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < 2; j++) {
+            k = *(s32 *)p;
+            p += 4;
+            D_003613B0[i][j] = p;
+            p += (k * 0x38) & ~3;
+        }
+    }
+    n = *(s32 *)p;
+    p += 4;
+    gNextMsgCue = (MsgCue *)p;
+    p += (n * 0x18) & ~3;
+    n = *(s32 *)p;
+    gMsgWork.unk2E = n;
+    p += 4;
+    D_0023BD70 = p;
+    p += (n * 0x24) & ~3;
+    n = *(s32 *)p;
+    p += 4;
+    gMsgWork.unk16 = n;
+    D_0023BD58 = p;
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < 8; j++) {
+            k = *(s32 *)p;
+            p += 4;
+            D_00360E80[i][j] = p;
+            p += (k * 0x24) & ~3;
+        }
+    }
+    n = *(s32 *)p;
+    p += 4;
+    gMsgWork.unk18 = n;
+    D_0023BD54 = p;
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < 7; j++) {
+            k = *(s32 *)p;
+            p += 4;
+            D_00360AE0[i][j] = p;
+            p += (k * 0x24) & ~3;
+        }
+    }
+    n = *(s32 *)p;
+    p += 4;
+    D_0023BD6C = (MsgAction *)p;
+    gMsgWork.n2 = n;
+    p += (n * 0x28) & ~3;
+    n = *(s32 *)p;
+    p += 4;
+    if (n == -1) {
+        gMsgWork.unk1C = 0;
+        D_0023BD5C = NULL;
+        gMsgWork.n3 = 0;
+        D_0023BD68 = NULL;
+        return 1;
+    }
+    gMsgWork.unk1C = n;
+    D_0023BD5C = p;
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < 2; j++) {
+            k = *(s32 *)p;
+            p += 4;
+            D_003612A0[i][j] = p;
+            p += (k * 0x30) & ~3;
+        }
+    }
+    n = *(s32 *)p;
+    p += 4;
+    gMsgWork.n3 = n;
+    D_0023BD68 = (MsgCall *)p;
+    p += (n * 0x28) & ~3;
+    n = *(s32 *)p;
+    p += 4;
+    gMsgWork.unk22 = n;
+    D_0023BD64 = p;
+    p += (n * 0x28) & ~3;
+    n = *(s32 *)p;
+    gMsgWork.unk20 = n;
+    p += 4;
+    D_0023BE8C = p;
+    p += (n * 0x10) & ~3;
+    D_0023BE88 = (s32 *)p;
+    return 0;
 }
 
 /* Returns the address of record idx in the table D_0023BE88 of 32 length-prefixed records, or 0.

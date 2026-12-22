@@ -11,7 +11,7 @@
      2  func_006B38E0
      3  nothing
      4  the options page: update_options_screen
-     5  func_006BA610
+     5  update_suspend_screen
    close_status_menu closes whichever page is open. draw_menu_page (files_and_map_21_f1.c, files_and_map_27_f2.c)
    draws the open page every frame. update_virus_meter shows the virus percent when it reaches 95 or one of the marks
    of D_006FFCB0. Loading: open_map_view reads the room's map file, load_files_screen_data the files screen background,
@@ -156,7 +156,7 @@ void update_special_item_list_page(void);
 void update_file_reader_page(void);
 void func_006B38E0(void);
 void update_options_screen(void);
-void func_006BA610(void);
+void update_suspend_screen(void);
 s32 FlagBank_Test(u32 n);
 #ifdef VERSION_F2
 void flSetRenderState(s32 cmd, u32 arg);
@@ -950,7 +950,7 @@ void gameplay_ui_update_dispatch(void) {
         update_options_screen();
         break;
     case 5:
-        func_006BA610();
+        update_suspend_screen();
         break;
     }
 }

@@ -1000,7 +1000,7 @@ Msg_ClearActors = 0x005C4DC0; // type:func
 Players_FindFreeSlot = 0x005C4E60; // type:func
 // src: BEHAVIOUR first free of the 16 things (0x11A0 bytes): type 10, taken
 Msg_ClaimThingSlot = 0x005C4EC0; // type:func
-func_005C08C0 = 0x005C50C0; // type:func
+Msg_ReadEventFile = 0x005C50C0; // type:func
 // src: BEHAVIOUR walks the 32 length-prefixed records of D_0023BE88 to record idx
 Msg_FindCameraChunk = 0x005C5400; // type:func
 // src: BEHAVIOUR offline: byte D_0048BF9E set; online: every one of the D_0048BFC2 players has its bit set
@@ -1383,7 +1383,7 @@ actor_action_two_state18_frame16 = 0x0060D9D0; // type:func guess
 actor_action_two_state19_short = 0x0060DBB0; // type:func guess
 f2_func_0060DD80 = 0x0060DD80; // type:func
 actor_action_two_state1b = 0x0060E180; // type:func guess
-compose_related_actor_pair_node0d_pose_correction_from_timer_candidate = 0x0060F090; // type:func
+Char_PosePairNode13 = 0x0060F090; // type:func
 reset_runtime_route_point_records_and_count_candidate = 0x00610030; // type:func
 Nav_SetUp = 0x006100B0; // type:func
 Nav_ReadNodes = 0x00610110; // type:func

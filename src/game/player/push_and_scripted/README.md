@@ -57,6 +57,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `actor_action_two_state19_short` | As actor_action_two_state1b, with motion D_006DC4D0 and 10 frames (24 in File 2; half at double speed) |
 | `actor_action_two_state1b` | Levels the gun and plays motion D_0023AC50, with 0x32 set to 60 frames (30 at double speed), then stands |
 | `play_visual_42_then_return` | Plays motion D_0023AC58, then stands |
+| `Char_PosePairNode13` | In a paired action, bends node 13 of the character as the pair's timer runs down |
 | `count_other_visual_state8_actors_sharing_room_object_id_candidate` | Counts the other players whose action code (unk54F) is 8 and whose unkCB0 is this actor's |
 | `play_visual33_exit_descriptors` | Plays the motion that ends an interaction (steps 0x92 to 0x95, another one when in danger), then stands; the first two also make a sound (kind 0 in File 1, 3 ... |
 

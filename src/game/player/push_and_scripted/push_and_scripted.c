@@ -2329,6 +2329,55 @@ void play_visual_42_then_return(DrawObjFull *o) {
     }
 }
 
+#ifdef VERSION_F1
+extern u8 gOptionsHalfRate[];
+extern f32 D_00239DE0;
+void compose_actor_model_node_basis_from_signed16_angle_triple_candidate(DrawObjFull *o, u8 k, s16 *r);
+
+#define PAIR_TIMER(o) ((o)->timer0)
+#define PAIR_SIDE(o) FIELD(o, u8, 0xB99)
+
+/* In a paired action, bends node 13 of the character o as the pair's timer runs down. The timer (timer0)
+   is first held to two seconds and counted down. When o is the first of the pair (unkB99 0) and its partner the
+   second, or when o's partner is shorter (scale[1] under D_00239DE0) and o is not, o turns 360 - 15 / timer degrees
+   about z; when o is the second, it leans 31 / timer degrees about y, unless its partner is an NPC in step 0x1D.
+   File 1 only; File 2 has its own. */
+void Char_PosePairNode13(DrawObjFull *o) {
+    DrawObjFull *other;
+    s16 ang[3];
+    f32 lim;
+    s16 t;
+
+    other = Char_GetLinked(o);
+    ang[0] = 0;
+    ang[1] = 0;
+    ang[2] = 0;
+    if ((t = PAIR_TIMER(o)) != 0) {
+        if (t > (gOptionsHalfRate[0] ? 60 : 120)) {
+            PAIR_TIMER(o) = gOptionsHalfRate[0] ? 60 : 120;
+        }
+        PAIR_TIMER(o)--;
+    }
+    if (PAIR_SIDE(o) == 0 && PAIR_SIDE(other) == 1) {
+        ang[2] = 0.5f + 65536.0f * (360.0f - 15.0f / (f32)(PAIR_TIMER(o) ? PAIR_TIMER(o) : 1)) / 360.0f;
+        compose_actor_model_node_basis_from_signed16_angle_triple_candidate(o, 0xD, ang);
+        return;
+    }
+    if (PAIR_SIDE(o) == 1 && PAIR_SIDE(other) == 0) {
+        if (other->type == 1 && FIELD(other, u16, 0xBB4) == 0x1D) {
+            return;
+        }
+        ang[1] = 0.5f + 65536.0f * (31.0f / (f32)(PAIR_TIMER(o) ? PAIR_TIMER(o) : 1)) / 360.0f;
+        compose_actor_model_node_basis_from_signed16_angle_triple_candidate(o, 0xD, ang);
+        return;
+    }
+    if (!(o->scale[1] < (lim = D_00239DE0)) && other->scale[1] < lim) {
+        ang[2] = 0.5f + 65536.0f * (360.0f - 15.0f / (f32)(PAIR_TIMER(o) ? PAIR_TIMER(o) : 1)) / 360.0f;
+        compose_actor_model_node_basis_from_signed16_angle_triple_candidate(o, 0xD, ang);
+    }
+}
+#endif
+
 /* Counts the other players whose action code (unk54F) is 8 and whose unkCB0 is this actor's.
    File 1 only. */
 u8 count_other_visual_state8_actors_sharing_room_object_id_candidate(DrawObjFull *o) {

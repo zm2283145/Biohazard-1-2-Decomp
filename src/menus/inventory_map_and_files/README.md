@@ -155,6 +155,7 @@ Drafts that do not match the game yet: `load_files_screen_data`, `init_files_bac
 | `draw_options_screen` | Draws the options screen: the frame, the row labels and each setting's value, the row under the cursor in bright colours |
 | `deactivate_type_four_position_records` | Frees every type-four record, then packs the pool so that the used records come first |
 | `update_options_screen` | Runs one frame of the options screen: moves between rows, changes the selected setting, resets all settings to their defaults, and handles the quit question ... |
+| `update_suspend_screen` | Runs one frame of the suspend question (menu screen 5): on yes saves the game to the memory card and marks it suspended, on no closes the menu |
 
 Drafts that do not match the game yet: `mark_room_seen`.
 

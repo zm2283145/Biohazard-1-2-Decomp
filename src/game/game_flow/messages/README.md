@@ -49,6 +49,7 @@ Drafts that do not match the game yet: `Msg_AngleToRadians`, `Msg_AttachThing`.
 
 | Function | What it does |
 |---|---|
+| `Msg_ReadEventFile` | Reads a message's dm event file: the room it plays in, then each table as a count and its entries, pointing the message's table pointers at them |
 | `Msg_FindCameraChunk` | Returns the address of record idx in the table D_0023BE88 of 32 length-prefixed records, or 0 |
 | `Msg_AllSeenToEnd` | Returns 1 when every player has seen the message to its end (offline: when we have) |
 | `Msg_RunNothing` | Does nothing; called when a message ends in a split-screen or network session |

@@ -1451,3 +1451,109 @@ void update_options_screen(void) {
         break;
     }
 }
+
+#ifdef VERSION_F1
+/* The suspend question's state, in the menu state at D_00720BE0. */
+typedef struct {
+    u8 step;               /* 0x0: 0 set-up, 1 asking, 2 saving, 3 done */
+    u8 choice;             /* 0x1: the answer under the cursor, 0 yes and 1 no */
+    u8 unk2[0x33C1 - 2];
+    u8 autosave;           /* 0x33C1: gAutosaveOn when the save started */
+} SuspendMenu;
+
+extern u8 gHasSuspendedGame[];
+extern u8 gAutosaveOn[];
+extern char *D_0023B238[2]; /* the two lines of the question */
+extern char D_0070DFE0[];   /* "YES" */
+extern char D_0070DFE8[];   /* "/NO" */
+extern char D_0070DFF0[];   /* "YES/" */
+extern char D_0070DFF8[];   /* "NO" */
+void func_34E1C0(void); /* submain capture_game_state; game code reaches it by address */
+void func_001C0940(s32 a, s32 b);
+s32 func_001C0C20(void);
+s32 McActResult(void);
+void load_item_message_files(s32 a);
+
+/* Runs one frame of the suspend question (menu screen 5): asks whether to suspend the game; on yes, saves it to the
+   memory card and marks it suspended, on no, closes the menu.
+   File 1 only. */
+void update_suspend_screen(void) {
+    SuspendMenu *menu;
+    Ctrl *pad;
+    u16 action;
+    u32 buttons;
+
+    pad = &gMenuPad;
+    menu = (SuspendMenu *)D_00720BE0;
+    action = D_0048C020[0];
+    switch (D_00720BE0->step) {
+    case 0:
+        hide_virus_meter();
+        register_menu_draw();
+        gHasSuspendedGame[0] = 0;
+        func_34E1C0();
+        menu->choice = 1;
+        menu->step++;
+    case 1:
+        buttons = pad->pressed | pad->repeat;
+        if ((buttons & 8) && menu->choice == 0) {
+            request_bank_zero_sound_event_two();
+            menu->choice = 1;
+        } else if ((buttons & 4) && menu->choice == 1) {
+            request_bank_zero_sound_event_two();
+            menu->choice = 0;
+        } else if (action & 0x20) {
+            if (menu->choice == 1) {
+                request_bank_zero_sound_event_one();
+                gGame.unk_C7 = 0;
+                gGame.mapOpen = 0;
+                close_status_menu();
+                load_item_message_files(0);
+                return;
+            }
+            gGame.filesScreenLoaded = 0;
+            gGame.itemMessagesLoaded = 0;
+            gGame.mapLoaded = 0;
+            request_bank_zero_sound_event_zero();
+            gHasSuspendedGame[0] = 1;
+            menu->autosave = gAutosaveOn[0];
+            func_001C0940(3, 1);
+            menu->step++;
+        }
+        set_active_font_draw_order(-2);
+        set_font_square_size(0x14);
+        set_active_font_palette_index(0);
+        set_active_font_packed_rgba(0x80808080);
+        set_active_font_cursor_xy(0x96, 0xB8);
+        draw_text_at_cursor(D_0023B238[0]);
+        set_active_font_cursor_xy(0x96, 0xCC);
+        draw_text_at_cursor(D_0023B238[1]);
+        if (menu->choice == 0) {
+            set_active_font_packed_rgba(0x80000080);
+            draw_text_at_cursor(D_0070DFE0);
+            set_active_font_packed_rgba(0x80808080);
+            draw_text_at_cursor(D_0070DFE8);
+        } else {
+            set_active_font_packed_rgba(0x80808080);
+            draw_text_at_cursor(D_0070DFF0);
+            set_active_font_packed_rgba(0x80000080);
+            draw_text_at_cursor(D_0070DFF8);
+        }
+        break;
+    case 2:
+        if (func_001C0C20() != 0) {
+            break;
+        }
+        if (McActResult() >= 0 && menu->autosave == gAutosaveOn[0]) {
+            gGame.unk_C7 = 2;
+            menu->step++;
+            break;
+        }
+        gHasSuspendedGame[0] = 0;
+        menu->step = 0;
+        break;
+    case 3:
+        break;
+    }
+}
+#endif

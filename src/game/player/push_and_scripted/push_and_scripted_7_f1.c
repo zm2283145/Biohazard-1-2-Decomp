@@ -19,7 +19,7 @@ void or_primary_animation_track_flags_82(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 void func_00601530(DrawObjFull *o);
-void compose_related_actor_pair_node0d_pose_correction_from_timer_candidate(DrawObjFull *o);
+void Char_PosePairNode13(DrawObjFull *o);
 extern u8 gGamePlayerNo[];
 extern u8 D_006DC2D0[];
 extern u8 D_006DC320[];
@@ -249,6 +249,6 @@ void func_005FBF80(DrawObjFull *o) {
         break;
     }
     func_00601530(o);
-    compose_related_actor_pair_node0d_pose_correction_from_timer_candidate(o);
+    Char_PosePairNode13(o);
 }
 #endif

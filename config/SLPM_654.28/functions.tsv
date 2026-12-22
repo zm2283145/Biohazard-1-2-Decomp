@@ -1473,7 +1473,7 @@ game	005C05B0	38	Msg_ClearActors	C	541010
 game	005C0650	21	Players_FindFreeSlot	C	
 game	005C06B0	27	Msg_ClaimThingSlot	C	
 game	005C0720	102	configure_scene_actor	left	5BB710
-game	005C08C0	205	func_005C08C0	left	
+game	005C08C0	205	Msg_ReadEventFile	C	
 game	005C0C00	23	Msg_FindCameraChunk	C	
 game	005C0C60	35	Msg_AllSeenToEnd	C	
 game	005C0CF0	64	Msg_MarkPlayerAcknowledged	C	
@@ -2176,7 +2176,7 @@ game	006009D0	114	actor_action_two_state19_short	C	635970 635920 5A4490 55C4E0 5
 game	00600BA0	243	Char_StepTiltTurn	C	635970 635920 5A4490 55C4E0 55C520 5A4880 55C030
 game	00600F70	110	actor_action_two_state1b	C	635970 635920 5A4490 55C4E0 55C520 5A4880 55C030
 game	00601130	97	play_visual_42_then_return	C	635970 635920 5A4490 55C4E0 5A4880 55C030
-game	006012C0	153	compose_related_actor_pair_node0d_pose_correction_from_timer_candidate	left	6350A0 55C450
+game	006012C0	153	Char_PosePairNode13	C	6350A0 55C450
 game	00601530	275	func_00601530	left	6350A0
 game	00601980	34	count_other_visual_state8_actors_sharing_room_object_id_candidate	C	
 game	00601A10	189	request_sound_crossings_for_fourteen_primary_clip_ids_candidate	C	578DB0
@@ -4274,7 +4274,7 @@ game	006B9BE0	55	deactivate_type_four_position_records	C	6B9CD0
 game	006B9CC0	2	collect_item_positions	C	584CF0
 game	006B9CD0	20	deactivate_first_position_record	C	
 game	006B9D20	571	update_options_screen	C	6AC8A0 6B95C0 6AE930 6AB4E0 637ED0
-game	006BA610	176	func_006BA610	left	6AC8A0 6B95C0 6AE930 6AB4E0
+game	006BA610	176	update_suspend_screen	C	6AC8A0 6B95C0 6AE930 6AB4E0
 game	006BA8D0	57	Npc65_Update	C	6BA9C0 6BAA20 6BAA90 6BAA60 6BAA40 6BAA50 6BAA70 6BAA80 639CE0 5F4BE0 58DD50 5F4C10
 game	006BA9C0	23	Npc65_Init	C	
 game	006BAA20	6	Npc65_Start	C	5F41F0

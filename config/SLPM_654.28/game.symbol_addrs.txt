@@ -3899,8 +3899,6 @@ Char_StepTiltTurn = 0x00600BA0; // type:func guess
 actor_action_two_state1b = 0x00600F70; // type:func guess
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
-compose_related_actor_pair_node0d_pose_correction_from_timer_candidate = 0x006012C0; // type:func
-// src: COMMUNITY unverified community label (high)
 count_other_visual_state8_actors_sharing_room_object_id_candidate = 0x00601980; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: BEHAVIOUR D_006D7110[29] static room prop handler creating a type-0x86 quad zone and queueing work
@@ -6577,6 +6575,8 @@ collect_item_positions = 0x006B9CC0; // type:func guess
 deactivate_first_position_record = 0x006B9CD0; // type:func guess
 // src: BEHAVIOUR called from the menu state machine for page 4, the options screen drawn by draw_options_screen
 update_options_screen = 0x006B9D20; // type:func guess
+// src: BEHAVIOUR menu screen 5: asks whether to suspend the game and saves it to the memory card on yes
+update_suspend_screen = 0x006BA610; // type:func
 // src: BEHAVIOUR player_8.c sets n->update to it for NPC model 0x65; it switches on n->state
 Npc65_Update = 0x006BA8D0; // type:func
 // src: BEHAVIOUR state 0 of the NPC model 0x65 update (player_8.c)
@@ -7372,6 +7372,8 @@ steer_by_state_75_76 = 0x005F93B0; // type:func guess
 play_descriptor_2dd_then_state_74 = 0x005F9800; // type:func guess
 play_descriptor_2e1_then_return = 0x005F9920; // type:func guess
 play_visual_42_then_return = 0x00601130; // type:func guess
+// src: BEHAVIOUR in a paired action, bends node 13 as the pair timer runs down
+Char_PosePairNode13 = 0x006012C0; // type:func
 Char_CheckBackAwayRelease = 0x0061EC50; // type:func guess
 // src: BEHAVIOUR queues the visible effects of list 1 for drawing (pool_reset_free_and_queue.c, pool_f2.c)
 Effect_QueueList1 = 0x00620A30; // type:func
@@ -8192,6 +8194,8 @@ Players_SetUpFromBootInfo = 0x005BA5A0; // type:func
 Msg_ReleaseForNext = 0x005BC690; // type:func
 // src: BEHAVIOUR loads the message's dm event file (loose or from the archive) and reads it; returns 1 on failure
 Msg_LoadEventFile = 0x005BCD80; // type:func
+// src: BEHAVIOUR reads a message's dm event file and points the message's tables at its entries; called by Msg_LoadEventFile
+Msg_ReadEventFile = 0x005C08C0; // type:func
 // src: BEHAVIOUR walks the 32 length-prefixed records of D_0023BE88 to record idx
 Msg_FindCameraChunk = 0x005C0C00; // type:func
 // src: BEHAVIOUR offline: byte D_0048BF9E set; online: every one of the D_0048BFC2 players has its bit set
