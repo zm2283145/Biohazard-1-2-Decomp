@@ -165,7 +165,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`, `Coll_SphereCapsule`, `Char_UpdateHangingBones`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_GetStepTo`, `Char_TiltToGround`, `Char_StepNetPush`, `Char_PlaceHandItem`, `Char_GetTurnSpeed`, `Char_StepPickUp`, `Char_StepDoor`, `Char_StepToDoorSpot`, `Char_SlideToDoorSpot`.
 
-### [player_f1.c](player_f1.c)
+### [player_48.c](player_48.c)
 
 **File 1 only.**
 

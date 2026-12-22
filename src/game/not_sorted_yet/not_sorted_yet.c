@@ -1067,6 +1067,7 @@ void actor_motion02fe_phase_sequence(DrawObjFull *o) {
 
 extern u8 D_006D54C8[];
 extern f32 D_00239D30;          /* 2 pi */
+extern f32 D_00239CB0;          /* 2 pi, the copy File 2 reads here */
 s32 Char_StepToDoorSpot(DrawObjFull *o, s32 a);
 void flCalcTransVelocity(f32 from, f32 to, f32 *out, void *root);
 void interpolate_position_smooth(f32 *out, f32 *from, f32 *to, f32 elapsed, f32 total);
@@ -1077,7 +1078,8 @@ void Angle_Ease(s16 *h, const s16 *from, const s16 *to, f32 t, f32 n);
    frames, turned to its heading, will take it, (2) slides there and turns to that heading over 20 frames (10 at
    half rate) while the motion plays, (3) stands.
    match: the second and third offsets are read through byte offsets from v, which loads them before the spot.
-   File 1 only. */
+   File 2 blends the slide motion in from 16 frames back for character type 2 and 8 for the others.
+   Both games. */
 void Char_WalkToSpotThenSlideWithMotion(DrawObjFull *o) {
     f32 v[3];
     s32 n;
@@ -1116,7 +1118,12 @@ void Char_WalkToSpotThenSlideWithMotion(DrawObjFull *o) {
         o->motionKind = 0x10;
         o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
+#ifdef VERSION_F2
+        /* File 2 blends in from 16 frames back for character type 2 (byte 0xBB2), 8 for the others */
+        Char_StartMotionRef(o, D_006D54C8, 0.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f);
+#else
         Char_StartMotionRef(o, D_006D54C8, 0.0f, 10.0f);
+#endif
         if (*(u16 *)o->unkAD6 < 0x200 && (o->kind == gGame.playerNo || is_session_offline() == 1)) {
             EvFlag_PutAsOurs(*(u16 *)o->unkAD6, 1);
         }
@@ -1124,7 +1131,7 @@ void Char_WalkToSpotThenSlideWithMotion(DrawObjFull *o) {
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, D_00239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(v, VER(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f); /* File 2 reads the other copy of 2 pi */
         o->moveStart[0] += v[0];
         o->moveStart[1] += *(f32 *)((u8 *)v + 4);
         o->moveStart[2] += *(f32 *)((u8 *)v + 8);

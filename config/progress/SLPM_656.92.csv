@@ -6110,7 +6110,7 @@ game,Char_ChooseNoActionInStepDF,0x54d890,8,version,src/game/not_sorted_yet/not_
 game,Char_StepScriptedMotionD7,0x54d8a0,228,version,src/game/not_sorted_yet/not_sorted_yet_33_f2.c,False,False,True
 game,Char_StepScriptedMotionD8,0x54d990,228,version,src/game/not_sorted_yet/not_sorted_yet_33_f2.c,False,False,True
 game,Char_StepScriptedMotionD9,0x54da80,360,version,src/game/not_sorted_yet/not_sorted_yet_35_f2.c,False,False,True
-game,func_0054DBF0,0x54dbf0,912,original,,False,False,True
+game,Char_WalkToSpotThenSlideWithMotion,0x54dbf0,912,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,func_0054DF80,0x54df80,364,original,,False,False,True
 game,Char_WalkToDoorSpotThenPlayMotion,0x54e0f0,416,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,func_0054E290,0x54e290,1420,original,,False,False,True
@@ -6232,7 +6232,7 @@ game,consume_control_requests_then_choose_d0_d1_or_primary_three_state14,0x55819
 game,func_005582B0,0x5582b0,68,version,src/game/player/player_f2.c,False,False,True
 game,func_00558300,0x558300,68,version,src/game/player/player_f2.c,False,False,True
 game,initialize_numeric_action27_contact,0x558350,232,shared,src/game/player/player_2.c,False,False,True
-game,f2_func_00558440,0x558440,668,original,,False,False,True
+game,align_actor_to_saved_goal,0x558440,668,shared,src/game/player/player_3.c,False,False,True
 game,consume_motion_x_distance_budget_and_set_phase_when_nonpositive,0x5586e0,96,shared,src/game/player/player_13.c,False,False,True
 game,Char_StepSideRoll,0x558740,744,shared,src/game/player/player_2.c,False,False,True
 game,play_d2_d3_recovery_motion,0x558a30,436,shared,src/game/player/player_2.c,False,False,True
@@ -8141,7 +8141,7 @@ game,steer_states7a_7b_7c,0x606770,340,version,src/game/player/push_and_scripted
 game,play_descriptor_2dd_then_state_74,0x6068d0,280,version,src/game/player/push_and_scripted/push_and_scripted_f2.c,True,False,True
 game,play_descriptor_2e1_then_return,0x6069f0,352,version,src/game/player/push_and_scripted/push_and_scripted_f2.c,True,False,True
 game,play_descriptor2e3_turn_half_circle,0x606b50,340,version,src/game/player/push_and_scripted/push_and_scripted_f2.c,True,False,True
-game,func_00606CB0,0x606cb0,400,original,,False,False,True
+game,align_then_play_descriptor399,0x606cb0,400,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,play_descriptors39c_39e_clear_mask2,0x606e40,528,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_00607050,0x607050,228,version,src/game/player/push_and_scripted/push_and_scripted_11_f2.c,False,False,True
 game,func_00607140,0x607140,460,original,,False,False,True
@@ -10561,7 +10561,7 @@ game,Scr_StepNodeAnglePair,0x6de910,448,shared,src/game/scripts/scr_step_node_an
 game,dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate,0x6dead0,1084,version,src/game/scripts/scripts_12_f2.c,False,False,True
 game,func_006DEF10,0x6def10,72,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,func_006DEF60,0x6def60,8,version,src/game/scripts/scripts_f2.c,False,False,True
-game,func_006DEF70,0x6def70,532,original,,False,False,True
+game,Char_UseHandItemAtDoorSpot,0x6def70,532,shared,src/game/player/player_48.c,False,False,True
 game,dispatch_guest_callback_category,0x6df190,132,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,func_006DF220,0x6df220,1100,original,,False,False,True
 game,func_006DF670,0x6df670,580,original,,False,False,True

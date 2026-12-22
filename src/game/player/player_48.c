@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > player > player_f1.c */
+/* BOTH GAMES | game > player > player_48.c */
 /* Player. */
 
 #include "common.h"
@@ -122,6 +122,7 @@ typedef struct {
 
 extern Pos5 D_006FB800;
 
+#ifdef VERSION_F1
 /* Combines two held items: a recipe that applies at once is done on the spot, anything else starts the combine action
    on the actor. Returns 1 when nothing further is waiting, 0 when the action started.
    File 1 only. */
@@ -669,6 +670,7 @@ void steer_motion_two(Npc *n) {
 s32 return_zero_o2_terminal_adapter(void) {
     return 0;
 }
+#endif
 
 extern u8 D_0023B3E8[8];
 s32 Char_TakeMotionChange(DrawObjFull *o);
@@ -682,7 +684,9 @@ s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 /* The last entry of the player's scripted action table: walks to the door spot (standPos, standHeading), plays motion
    D_0023B3E8 with the top flag of the item in hand's object set, then clears the flag and stands (motion 0x2050,
    action 1). A motion change from outside also sends it back to standing.
-   File 1 only. */
+   File 2 keeps the start spot 0x10 further on, and blends the item motion in from 16 frames back for character
+   type 2 and 8 for the others.
+   Both games. */
 void Char_UseHandItemAtDoorSpot(DrawObjFull *o) {
     o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
@@ -705,10 +709,10 @@ void Char_UseHandItemAtDoorSpot(DrawObjFull *o) {
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        FIELD(o, f32, CHR(0xC34)) = o->standPos[0];
-        FIELD(o, f32, CHR(0xC3C)) = o->standPos[2];
-        FIELD(o, f32, CHR(0xC38)) = o->pos[1];
-        FIELD(o, s16, CHR(0xC4C)) = o->standHeading;
+        FIELD(o, f32, CHR(VER(0xC34, 0xC44))) = o->standPos[0];
+        FIELD(o, f32, CHR(VER(0xC3C, 0xC4C))) = o->standPos[2];
+        FIELD(o, f32, CHR(VER(0xC38, 0xC48))) = o->pos[1];
+        FIELD(o, s16, CHR(VER(0xC4C, 0xC5C))) = o->standHeading;
         Char_StepToDoorSpot(o, 0);
         break;
     default:
@@ -721,7 +725,12 @@ void Char_UseHandItemAtDoorSpot(DrawObjFull *o) {
         o->motionKind = 0x43;
         o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
+#ifdef VERSION_F2
+        /* File 2 blends in from 16 frames back for character type 2 (byte 0xBB2), 8 for the others */
+        Char_StartMotionRef(o, 0.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f, D_0023B3E8);
+#else
         Char_StartMotionRef(o, 0.0f, 20.0f, D_0023B3E8);
+#endif
         set_resource_instance_high_flag(o->handItem, 0);
         break;
     case 2:

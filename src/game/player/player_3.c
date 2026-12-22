@@ -279,11 +279,12 @@ extern WaitRow D_0023B0D0[4];
 void dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate(Thing *t, f32 speed);
 
 /* Walks to a spot, plays a motion, turns a quarter turn with the next one and goes on to step 0xCD (steps 0xCE and
-   0xCF turn opposite ways).
-   File 1 only. */
+   0xCF turn opposite ways). File 2 sets status bit 0x2000 instead, and blends the first motion in from 16 frames
+   back for character type 2 and 8 for the others.
+   Both games. */
 void align_actor_to_saved_goal(DrawObjFull *o) {
     o->moveFlags |= 0x1F;
-    o->status |= 0x800000;
+    o->status |= VER(0x800000, 0x2000);
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -309,7 +310,13 @@ void align_actor_to_saved_goal(DrawObjFull *o) {
         o->motionKind = 0x27;
         o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
+#ifdef VERSION_F2
+        /* File 2 blends in from 16 frames back for character type 2 (byte 0xBB2), 8 for the others */
+        Char_StartMotionRef(o, 0.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f,
+                            D_006D57D0 + (o->act[1] == 0xCE ? 1 : 2) * 8);
+#else
         Char_StartMotionRef(o, 0.0f, 10.0f, D_006D57D0 + (o->act[1] == 0xCE ? 1 : 2) * 8);
+#endif
         break;
     case 2:
         if (tick_actor_animation_tracks_candidate(o, o->motionSpeed)) {
@@ -933,7 +940,6 @@ void blend_actor_primary_and_secondary_channel_nodes_candidate(DrawObjFull *o, u
         flBlendMotionEx(((ObjAnim *)m[0])->anim, *(void **)m[1], layer, w, inv);
     }
 }
-
 
 #ifdef NON_MATCHING   /* 3 of 160 words differ: the original sets up Anim_PoseLayer's frame before its other arguments */
 /* Starts motion (a number in motion set `set`) on layer of o's first (which 0) or second model from frame start:

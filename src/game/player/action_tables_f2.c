@@ -157,7 +157,7 @@ CharStep jtbl_006DED10[226] = {
     (CharStep)steer_states7a_7b_7c,
     play_descriptor_2dd_then_state_74,
     play_descriptor_2e1_then_return,
-    func_00606CB0,
+    align_then_play_descriptor399,
     /* 0x80 to 0x8F */
     play_descriptors39c_39e_clear_mask2,
     func_00607050,
@@ -241,8 +241,8 @@ CharStep jtbl_006DED10[226] = {
     play_paired_related_actor_motion,
     initialize_action3b_then_play,
     initialize_numeric_action27_contact,
-    f2_func_00558440,
-    f2_func_00558440,
+    align_actor_to_saved_goal,
+    align_actor_to_saved_goal,
     /* 0xD0 to 0xDF */
     Char_StepSideRoll,
     Char_StepSideRoll,
@@ -254,7 +254,7 @@ CharStep jtbl_006DED10[226] = {
     Char_StepScriptedMotionD7,
     Char_StepScriptedMotionD8,
     Char_StepScriptedMotionD9,
-    func_0054DBF0,
+    Char_WalkToSpotThenSlideWithMotion,
     func_0054DF80,
     Char_WalkToDoorSpotThenPlayMotion,
     Char_StepReleasePair,
@@ -262,7 +262,7 @@ CharStep jtbl_006DED10[226] = {
     func_0054E290,
     /* 0xE0 to 0xE1 */
     delay_resource_release,
-    func_006DEF70,
+    Char_UseHandItemAtDoorSpot,
 };
 
 /* Action 5, paired motions. */
