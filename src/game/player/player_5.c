@@ -563,7 +563,6 @@ void actor_action_one_states21_22_motion(DrawObjFull *o) {
     }
 }
 
-#ifdef VERSION_F1
 void clear_actor_action_latches_and_send_compact_sequenced_event_candidate(DrawObjFull *o, u8 kind, u8 item);
 void remove_item_object_for_actor(DrawObjFull *o, s32, u8 item);
 void *create_callback_task(void *owner, void *fn);
@@ -643,7 +642,6 @@ void actor_action_one_state24_request_wait_and_motion_candidate(DrawObjFull *o) 
         break;
     }
 }
-#endif
 
 /* Plays motion 0x2057, then at the end of its animation plays motion 0x2051 and returns the actor to action 1.
    Both games. */

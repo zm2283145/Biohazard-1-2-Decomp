@@ -71,7 +71,7 @@ void Thanatos_PauseAfterEntryStep(Thing *t);
 #else
 void func_006D0A70(Thing *t);
 void func_006D38B0(Thing *t);
-void func_006D3D60(Thing *t);
+void func_006C3940(Thing *t);
 void func_006D3F40(Thing *t);
 #endif
 

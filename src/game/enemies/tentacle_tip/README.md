@@ -67,7 +67,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `initialize_variant_f_turn_or_effect_nibble_phase_byte_candidate` | Picks act[3], the variant of the step: at random for action 1 step 2, or bytes 0xD0C and 0xD0D packed into one for action 2 step 1 |
 | `func_005B7E40` | Sets how long the step it is starting waits: at random for actions 1 and 2, by the difficulty for action 5 step 8; then picks the step's variant |
 
-### [tentacle_tip_f1.c](tentacle_tip_f1.c)
+### [tentacle_tip_7.c](tentacle_tip_7.c)
 
 **File 1 only.**
 

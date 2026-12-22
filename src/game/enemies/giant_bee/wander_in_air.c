@@ -141,8 +141,11 @@ void GiantBee_DieInAir(Thing *t) {
     }
 }
 
+#endif
+
 /* Answers a hit, starts the hurt or death reaction, and marks its enemy set dead when killed.
-   File 1 only. */
+   When it is hit in action 3, File 2 also runs the death check.
+   Both games. */
 s32 GiantBee_TakeHit(Thing *t) {
     GiantBeeWork *bee = (GiantBeeWork *)t;
     Thing *attacker;
@@ -183,7 +186,9 @@ s32 GiantBee_TakeHit(Thing *t) {
         } else {
             Knockback_StartRandomPair(D_23B058, (Knock *)bee->slots);
         }
-        return 1;
+#ifndef VERSION_F2
+        return 1; /* File 2 goes on to the death check */
+#endif
     } else if (t->act[0] == 4) {
         t->act[0] = 3;
         t->act[1] = 0;
@@ -205,4 +210,4 @@ s32 GiantBee_TakeHit(Thing *t) {
     }
     return 1;
 }
-#endif
+

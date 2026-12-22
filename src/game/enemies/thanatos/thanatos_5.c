@@ -585,10 +585,20 @@ s32 Thanatos_PlaceAtRoomEntry(Thing *t, u8 id) {
     }
 }
 
+#endif
+
+#ifdef VERSION_F2
+/* File 2's camera shake takes one more argument. */
+void func_00595390(f32 strength, s32 a, s32 b, s16 frames, s32 c);
+#define SHAKE_CAMERA(strength, a, b, frames) func_00595390(strength, a, b, frames, 0)
+#else
+#define SHAKE_CAMERA queue_camera_mode_five_task_parameters_and_clear_phase_candidate
+#endif
 /* Action 9, step 1: comes into room 0x53 or 0x5B. From frame 26 of the motion it sets the room's event flag (0x3E or
    0x6C) and shakes the camera; after the motion and two seconds more it picks its next action, having forgotten
    everyone.
-   File 1 only. */
+   File 2 shakes the camera through its own call.
+   Both games. */
 void func_006C3940(Thing *t) {
     switch (t->act[2]) {
     case 0:
@@ -598,11 +608,11 @@ void func_006C3940(Thing *t) {
             switch (t->scenario) {
             case 0x53:
                 EvFlag_PutAsOurs(0x3E, 1);
-                queue_camera_mode_five_task_parameters_and_clear_phase_candidate(2.0f, 0, 0, 30 / gFrameStep);
+                SHAKE_CAMERA(2.0f, 0, 0, 30 / gFrameStep);
                 break;
             case 0x5B:
                 EvFlag_PutAsOurs(0x6C, 1);
-                queue_camera_mode_five_task_parameters_and_clear_phase_candidate(2.0f, 0, 0, 30 / gFrameStep);
+                SHAKE_CAMERA(2.0f, 0, 0, 30 / gFrameStep);
                 break;
             }
         }
@@ -624,6 +634,8 @@ void func_006C3940(Thing *t) {
         break;
     }
 }
+
+#ifdef VERSION_F1
 
 /* Between frames 240 and 770 of the motion D_0070950A[0], turns it a quarter turn and clears the turn of bone 1.
    File 1 only. */

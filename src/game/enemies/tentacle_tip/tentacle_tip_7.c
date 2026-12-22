@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > tentacle tip > tentacle_tip_f1.c */
+/* BOTH GAMES | game > enemies > tentacle tip > tentacle_tip_7.c */
 /* Severed tentacle tip (type 55).
  *
  * t->act[0] is its action, t->act[1] the step of that action and t->act[2] the sub-step, where in the step it is:
@@ -10,6 +10,7 @@
  *   action 5  hidden, or coming back: step 4 waits for its enemy set, 6 for a target, 8 for its respawn point */
 
 #include "common.h"
+#include "ver.h"
 #include "enemy.h"
 #include "gamedecl.h"
 #include "vu0.h"
@@ -64,6 +65,7 @@ void *Enemy_FindAttacker(Thing *t);
 void clear_class_zero_actor_d2c_word_candidate(void *o);
 s32 Enemy_ApplyHitDamage(Thing *t, void *p, s16 lim);
 
+#ifdef VERSION_F1
 /* Stays in motion 0, visible, until its enemy set may start (byte 0x2E). Then, if it is ours to run and a pickup is
    near, it starts action 5, step 5 with the pickup's number in act[3] and tells the others.
    File 1 only. */
@@ -180,10 +182,13 @@ void TentacleTip_Update(Thing *t) {
         return;
     }
 }
+#endif
 
 /* Hides it with full health and, after a wait, puts it at its respawn point (number 0xBB5), or 400 above the floor when
    the room has none, and starts action 5, step 9.
-   File 1 only. */
+   File 2 neither refills its health nor clears its dead flag, and stops (step 0xFF) when its set has staysDead 2 or
+   the room has no respawn point; it starts step 1 instead of 9.
+   Both games. */
 void TentacleTip_Respawn(Thing *t) {
     SpawnRecord *record;
     f32 f;
@@ -195,19 +200,42 @@ void TentacleTip_Respawn(Thing *t) {
         t->act[2]++;
         t->visible = 0;
         t->color[0] = t->color[1] = t->color[2] = 0xFF;
+#ifndef VERSION_F2
         t->hp = t->maxHp;
+#endif
         f = read_category_resource_float_at_bba_index(t);
         t->scale[2] = f;
         t->scale[1] = f;
         t->scale[0] = f;
+#ifdef VERSION_F2
+        if (gEnemySets[t->set].staysDead == 2) {
+            t->act[2] = 0xFF;
+        }
+#else
         t->knockDown = 0;
         gEnemySets[t->set].dead = 0;
+#endif
         break;
     case 1:
         if (--t->timer1 < 0) {
             record = lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(gOptionsRoom[0],
                     gOptionsRoom[1],
                                                                                      t->params[9]);
+#ifdef VERSION_F2
+            /* File 2 gives up when the room has no respawn point, and starts step 1 instead of 9 */
+            if (record != NULL) {
+                t->pos[0] = record->pos[0];
+                t->pos[1] = record->pos[1];
+                t->pos[2] = record->pos[2];
+                t->rot[1] = record->yaw;
+                t->unkC2B = 2;
+                gEnemySets[t->set].hiddenStep = 2;
+                conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
+                set_variant_f_action_state_and_initialize_counters_candidate(t, 5, 1);
+            } else {
+                t->act[2] = 0xFF;
+            }
+#else
             if (record != NULL) {
                 t->pos[0] = record->pos[0];
                 t->pos[1] = record->pos[1];
@@ -220,11 +248,13 @@ void TentacleTip_Respawn(Thing *t) {
             gEnemySets[t->set].hiddenStep = 0xA;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
             set_variant_f_action_state_and_initialize_counters_candidate(t, 5, 9);
+#endif
         }
         break;
     }
 }
 
+#ifdef VERSION_F1
 /* Fades it out over a second, getting flatter as it goes, then starts action 5, step 8. Coming from action 2 it also
    starts effects 0x72 to 0x74 and sound 0xC.
    File 1 only. */
@@ -306,3 +336,4 @@ s32 TentacleTip_HandleHit(Thing *t) {
     t->act[3] = 0;
     return 1;
 }
+#endif

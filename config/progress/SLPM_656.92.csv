@@ -6189,7 +6189,7 @@ game,create_three_model_works,0x554330,316,shared,src/game/not_sorted_yet/not_so
 game,func_00554740,0x554470,196,shared,src/game/not_sorted_yet/not_sorted_yet_17.c,False,False,True
 game,func_00554810,0x554540,68,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,init_model_bound_effect,0x554590,332,shared,src/game/not_sorted_yet/not_sorted_yet_12.c,False,False,True
-game,Effect_UpdateModelWork,0x5546e0,776,original,,False,False,True
+game,Effect_UpdateModelWork,0x5546e0,776,shared,src/game/not_sorted_yet/not_sorted_yet_12.c,False,False,True
 game,JointEffect_UpdateParts,0x5549f0,48,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,release_room_gated_effect_resources,0x554a20,44,shared,src/game/not_sorted_yet/not_sorted_yet_16.c,False,False,True
 game,JointEffect_FadeOutWhenOwnerGone,0x554a50,132,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
@@ -6648,9 +6648,9 @@ game,GammaHunter_BehindAttackStep,0x57fb50,256,shared,src/game/enemies/gamma_hun
 game,GammaHunter_LungeFromWaterStep,0x57fc50,944,shared,src/game/enemies/gamma_hunter/gamma_hunter_2.c,False,False,True
 game,GammaHunter_StepSwallowPull,0x580000,856,shared,src/game/enemies/gamma_hunter/actions.c,False,False,True
 game,GammaHunter_GrabAttackStep,0x580360,292,shared,src/game/enemies/gamma_hunter/grab_attack_steps.c,False,False,True
-game,GammaHunter_GrabSwallowFront,0x580490,632,original,,False,False,True
+game,GammaHunter_GrabSwallowFront,0x580490,632,shared,src/game/enemies/gamma_hunter/actions.c,False,False,True
 game,GammaHunter_GrabAttackOtherStep,0x580710,292,shared,src/game/enemies/gamma_hunter/grab_attack_steps.c,False,False,True
-game,GammaHunter_GrabSwallowJump,0x580840,632,original,,False,False,True
+game,GammaHunter_GrabSwallowJump,0x580840,632,shared,src/game/enemies/gamma_hunter/actions.c,False,False,True
 game,GammaHunter_SwipeStep,0x580ac0,160,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_Hurt,0x580b60,88,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_Flinch,0x580bc0,176,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
@@ -7263,7 +7263,7 @@ game,TentacleTip_DieMotionB,0x5bbaf0,164,version,src/game/not_sorted_yet/not_sor
 game,TentacleTip_RecoilAndDie,0x5bbba0,656,shared,src/game/enemies/tentacle_tip/shared_actions.c,False,False,True
 game,func_005BBE30,0x5bbe30,480,original,,False,False,True
 game,dispatch_variant_f_persistent_hidden,0x5bc010,120,shared,src/game/enemies/tentacle_tip/tentacle_tip.c,False,False,True
-game,func_005BC090,0x5bc090,352,original,,False,False,True
+game,TentacleTip_Respawn,0x5bc090,352,shared,src/game/enemies/tentacle_tip/tentacle_tip_7.c,False,False,True
 game,func_005BC1F0,0x5bc1f0,548,original,,False,False,True
 game,variant_f_hide_and_suppress_motion_terminal_action_candidate,0x5bc420,56,shared,src/game/enemies/tentacle_tip/tentacle_tip.c,False,False,True
 game,choose_variant_f_random_primary_one_state_zero_to_two_candidate,0x5bc460,116,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,True,False,True
@@ -8690,7 +8690,7 @@ game,func_006448B0,0x6448b0,708,original,,False,False,True
 game,actor_action_one_state1e_motion_three,0x644b80,464,shared,src/game/player/player_5.c,False,False,True
 game,actor_action_one_state39_anchor,0x644d50,332,shared,src/game/player/player_5.c,False,False,True
 game,actor_action_one_states21_22_motion,0x644ea0,564,version,src/game/player/player_47_f2.c,True,False,True
-game,actor_action_one_state24_request_wait_and_motion_candidate,0x6450e0,716,original,,False,False,True
+game,actor_action_one_state24_request_wait_and_motion_candidate,0x6450e0,716,shared,src/game/player/player_5.c,False,False,True
 game,actor_action_one_state25_completion,0x6453b0,304,shared,src/game/player/player_5.c,False,False,True
 game,Char_StepDoorMotion,0x6454e0,892,shared,src/game/player/player_2.c,False,False,True
 game,func_0063F060,0x645860,1388,original,,False,False,True
@@ -9987,7 +9987,7 @@ game,func_006AA0B0,0x6aa0b0,312,original,,False,False,True
 game,GiantBee_StartAction,0x6aa1f0,112,shared,src/game/enemies/giant_bee/giant_bee_actions.c,False,False,True
 game,GiantBee_ReadStepOnly,0x6aa260,40,version,src/game/enemies/giant_bee/giant_bee_f2.c,False,False,True
 game,GiantBee_SetStepTimers,0x6aa290,696,draft,src/game/enemies/giant_bee/giant_bee_move_f2.c,False,True,True
-game,func_006AA550,0x6aa550,524,original,,False,False,True
+game,GiantBee_TakeHit,0x6aa550,524,shared,src/game/enemies/giant_bee/wander_in_air.c,False,False,True
 game,GiantBee_ChooseHitStep,0x6aa760,104,shared,src/game/enemies/giant_bee/giant_bee_actions.c,False,False,True
 game,GiantBee_StartHitReaction,0x6aa7d0,332,version,src/game/enemies/giant_bee/giant_bee_wall_falls_f2.c,False,False,True
 game,GiantBee_PlayMotion,0x6aa920,172,shared,src/game/enemies/giant_bee/giant_bee_actions.c,False,False,True
@@ -10416,7 +10416,7 @@ game,Thanatos_SlideToSpot,0x6d3660,516,shared,src/game/enemies/thanatos/thanatos
 game,func_006D3870,0x6d3870,60,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,func_006D38B0,0x6d38b0,724,original,,False,False,True
 game,Thanatos_PlaceAtRoomEntry,0x6d3b90,460,version,src/game/scripts/scripts_12_f2.c,False,False,True
-game,func_006D3D60,0x6d3d60,480,original,,False,False,True
+game,func_006C3940,0x6d3d60,480,shared,src/game/enemies/thanatos/thanatos_5.c,False,False,True
 game,func_006D3F40,0x6d3f40,200,version,src/game/scripts/scripts_12_f2.c,False,False,True
 game,Thanatos_Hurt,0x6d4010,80,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,Thanatos_Flinch,0x6d4060,344,shared,src/game/enemies/thanatos/thanatos.c,False,False,True

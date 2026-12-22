@@ -58,7 +58,7 @@ void func_005BBE30(Thing *t);
 
 /* Hidden. */
 #ifdef VERSION_F2
-void func_005BC090(Thing *t);
+void TentacleTip_Respawn(Thing *t);
 void func_005BC1F0(Thing *t);
 #endif
 

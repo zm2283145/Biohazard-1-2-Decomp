@@ -123,6 +123,8 @@ void GammaHunter_UpdateWaterFloor(Thing *t) {
     }
 }
 
+#endif
+
 /* Runs the 5-step standing grab-and-swallow sequence in motions 0x14..0x17.
    File 2 also sets status bit 0x2000.
    Both games. */
@@ -180,6 +182,7 @@ void GammaHunter_GrabSwallowFront(Thing *t) {
         t->timer0 = 360 / gFrameStep;
     }
 }
+
 
 /* Runs the 5-step leaping grab-and-swallow sequence in motions 0x19..0x1C.
    File 2 also sets status bit 0x2000.
@@ -239,7 +242,7 @@ void GammaHunter_GrabSwallowJump(Thing *t) {
         t->timer0 = 180 / gFrameStep;
     }
 }
-#endif
+
 
 /* Action 2, step 2. Traces wall clearance behind its target, pulls into alignment over 5 ticks in motion 0x11, then
    retreats into the water in motion 0x12 before resuming action 1 or 3 by health.
