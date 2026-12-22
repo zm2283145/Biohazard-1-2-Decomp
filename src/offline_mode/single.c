@@ -1113,71 +1113,79 @@ void coalesce_single_outgoing_peer_message(s32 to, Msg *m, s32 kind) {
 extern char D_0083B0C0[];       /* "RS %d" */
 extern s8 D_0084E045[];
 
-/* Player p (0 only, as written) enters room obj: the owner adds it to that room's four players in D_0083B960 and
-   removes it from any other room's (take) or tells the others (not take). func_00821B10 is the leaving case.
+/* Player 0 (the only one offline) enters room `room`: with `mode` zero it tells the others its room value (message
+   4, while that is under 0x80); otherwise, when unk5 is set, it is put in the room's first free place of D_0083B960
+   and taken out of every other room, closing the gap. The offline copy of NETAQ.BIN's func_00821130;
+   func_00821B10 is the leaving case.
    Both games. */
-void func_00821950(s32 p, s32 obj, s32 take);
-#ifdef NON_MATCHING   /* not matching yet */
-void func_00821950(s32 p, s32 obj, s32 take) {
-    u8 m[8];
-    u8 *row;
-    u8 *q;
+void func_00821950(s32 player, s32 room, s32 mode) {
+    struct {
+        u8 type;
+        u8 len;
+        u8 from;
+        u8 unk3;
+        u8 unk4;
+        u8 who;
+        u8 room;
+        u8 unk7;
+        u8 pad[8];
+    } m;
     s32 i;
-    s32 k;
-    s32 r;
-    u16 v;
+    s32 j;
+    u8 *e;
+    u8 *p;
+    u8 *q;
+    u16 r;
 
-    if (p != 0 || p >= 4) {
+    if (player != 0) {
         return;
     }
-    if (take == 0) {
-        v = gPlayers[p].room;
-        if (v >= 0x80 || p != gGame.playerNo) {
-            return;
-        }
-        m[6] = v;
-        m[0] = 4;
-        m[1] = 8;
-        m[2] = gGame.playerNo;
-        m[5] = gGame.playerNo;
-        m[3] = 4;
-        m[4] = 0;
-        m[7] = 0;
-        wrap_and_append_single_outgoing_message(7, (Msg *)m, 0, 4);
-        return;
-    }
-    if (D_0084E045[0] == 0) {
-        return;
-    }
-    row = D_0083B960[obj];
-    for (i = 0, q = row; i < 4; i++, q++) {
-        if (*q == (u8)p) {
-            return;
-        }
-    }
-    for (i = 0; i < 4; i++, row++) {
-        if (*row == 0xFF) {
-            *row = p;
-            break;
-        }
-    }
-    for (k = 0; k < 512; k++) {
-        r = k / 4;
-        if (r != obj && D_0083B960[0][k] == (u8)p) {
-            q = D_0083B960[r];
-            for (i = 0; i < 4; i++, q++) {
-                if (*q == (u8)p) {
+    /* match: the original tests player < 4 after player != 0 (always true), as func_00821B10; unk4 is set after
+       unk3, the order of func_00821B10's stores */
+    if (player < 4) {
+        if (mode == 0) {
+            r = gPlayers[player].room;
+            if (r < 0x80 && player == gGame.playerNo) {
+                m.len = 8;
+                m.room = r;
+                m.type = 4;
+                m.from = gGame.playerNo;
+                m.who = gGame.playerNo;
+                m.unk3 = 4;
+                m.unk4 = 0;
+                m.unk7 = 0;
+                wrap_and_append_single_outgoing_message(7, (Msg *)&m, 0, 4);
+            }
+        } else if (gPartnerWork.unk5 != 0) {
+            for (i = 0, p = e = D_0083B960[room]; i < 4; i++, p++) {
+                if (*p == (u8)player) {
+                    return;
+                }
+            }
+            for (i = 0; i < 4; i++, e++) {
+                if (*e == 0xFF) {
+                    *e = player;
                     break;
                 }
             }
-            for (; i < 3; i++, q++) {
-                q[0] = q[1];
+            p = D_0083B960[0];
+            for (i = 0; i < 512; i++, p++) {
+                if (i / 4 != room && *p == (u8)player) {
+                    q = D_0083B960[i / 4];
+                    for (j = 0; j < 4; j++, q++) {
+                        if (*q == (u8)player) {
+                            break;
+                        }
+                    }
+                    for (; j < 3; j++, q++) {
+                        q[0] = q[1];
+                    }
+                    *q = 0xFF;
+                }
             }
-            *q = 0xFF;
         }
     }
 }
-#endif
 
 extern s32 D_0084E048[];
 extern s16 D_0023BBA0;
