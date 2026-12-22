@@ -89,6 +89,8 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `dialog_close_set` | Closes the save screen's dialog, then goes on to `step` |
 | `mc_bs_chg` | Turns a message number of the save screen's dialog into the browser's error number; 0 for the messages that have none |
 
+Drafts that do not match the game yet: `func_00595B30` (the network settings save screen, 1 word off).
+
 ### [network_screens.c](network_screens.c)
 
 | Function | What it does |

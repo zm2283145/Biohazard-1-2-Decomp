@@ -22,7 +22,7 @@ typedef struct {
     u8 unkD;                        /* 0xD */
     u8 unkE[0x79 - 0xE];
     u8 unk79;                       /* 0x79 */
-    u8 unk7A[0x7C - 0x7A];
+    s16 unk7A;                      /* 0x7A: load_network_card_icon_asset's result */
     s8 unk7C;                       /* 0x7C: the save's step */
     s8 unk7D;                       /* 0x7D */
     s8 unk7E;                       /* 0x7E */
@@ -48,7 +48,7 @@ void func_00591C20(void) {
 
 extern s32 gOptionsWorkMemory[];
 extern u8 CNFile[];
-void Net_McWorkInit(void);
+void Net_McWorkInit();
 void init_card_work(void);
 void start_card_save(int data);
 s32 run_card_job(void);
@@ -274,6 +274,194 @@ void dialog_close_set(s8 step) {
     net_common_w.unk7C = 0x6E;
 }
 
+extern s32 D_0023C08C;
+extern s32 D_0023C0D8;          /* the card buffer the save screen uses */
+extern s32 D_00306608[];
+s16 load_network_card_icon_asset(s32 buf);
+void save_net_settings(s32 dst);
+void start_card_check(void);
+s32 step_card_check(void);
+void Net_DrawCountdown(void);
+void do_nothing_b(void);
+void func_005D5B30(s32 v);
+s32 mc_bs_chg(s8 message);
+
+#ifdef NON_MATCHING /* 1 word off (403 against 403): the original loads a0 with 0 in the delay slot of the case 1
+                       test (nothing after reads it); ours leaves a nop there */
+/* The network settings save screen: checks the card, saves the icon and the settings with a dialog for each
+   stage, and shows the card error's message when one fails. Returns 1 when saved, -1 when given up.
+   File 1 only. */
+s32 func_00595B30(void) {
+    s32 r = 0;
+    s32 base;
+
+    switch (net_common_w.unk7C) {
+    case 0:
+        net_common_w.unk3 = 0;
+        Net_McWorkInit();
+        net_common_w.unk79 = net_common_w.unkD;
+        dialog_open_set(1, 0x1D);
+        base = gOptionsWorkMemory[0] + 0x2FF000;
+        if (D_0023C08C == base) {
+            D_0023C0D8 = D_00306608[0];
+        } else {
+            D_0023C0D8 = base;
+        }
+        break;
+    case 1:
+        if (func_00593730() != 0) {
+            net_common_w.unk7D = 0;
+            net_common_w.unk7C++;
+            init_card_work();
+            net_common_w.unk7A = load_network_card_icon_asset(D_0023C0D8 + 0x40000);
+            start_card_save(D_0023C0D8 + 0x20000);
+        }
+        break;
+    case 2:
+        net_common_w.unkA = run_card_job();
+        switch (net_common_w.unkA) {
+        case -0xFB:
+        case 0:
+            net_common_w.unk7C++;
+            break;
+        case -0x100:
+            net_common_w.unk7C = 0x3C;
+            break;
+        case -0xFF:
+            net_common_w.unk7C = 0x1E;
+            break;
+        case -0xFC:
+        case -0xFD:
+        case -0xFE:
+            net_common_w.unk7C = 0x46;
+            break;
+        }
+        net_common_w.unk7D = 0;
+        break;
+    case 3:
+        dialog_open_set(4, 0x31);
+        save_net_settings(D_0023C0D8 + 0x20000);
+        break;
+    case 4:
+        net_common_w.unkA = run_card_job();
+        if (net_common_w.unkA != -1) {
+            dialog_close_set(5);
+        }
+        break;
+    case 5:
+        switch (net_common_w.unkA) {
+        case 0:
+            dialog_open_set(6, 0x32);
+            break;
+        default:
+            net_common_w.unk7C = 0x3C;
+            net_common_w.unk7D = 0;
+            break;
+        }
+        break;
+    case 6:
+        net_common_w.unk7C++;
+        net_common_w.unk4 = 0x96;
+    case 7:
+        if (--net_common_w.unk4 < 0x79) {
+            if (net_common_w.unk4 == 0 || is_confirm_pressed() != 0) {
+                dialog_close_set(0x5A);
+            }
+        }
+        break;
+    case 0x1E:
+        dialog_open_set(0x1F, 0x2C);
+        start_card_check();
+        break;
+    case 0x1F:
+        Net_DrawCountdown();
+        if (step_card_check() != 0) {
+            dialog_close_set(0);
+        } else if (is_confirm_pressed() != 0 || net_common_w.unk6 == 0) {
+            dialog_close_set(0x5C);
+        }
+        break;
+    case 0x3C:
+        dialog_open_set(0x3D, 0x23);
+        break;
+    case 0x3D:
+        Net_DrawCountdown();
+        if (is_confirm_pressed() != 0) {
+            dialog_close_set(0x5B);
+        } else if (net_common_w.unk6 == 0) {
+            dialog_close_set(0x5C);
+        }
+        break;
+    case 0x46:
+        dialog_open_set(0x47, 0x72);
+        start_card_check();
+        break;
+    case 0x47:
+        Net_DrawCountdown();
+        if (step_card_check() == 0) {
+            dialog_close_set(0x1F);
+        } else if (is_confirm_pressed() != 0 || net_common_w.unk6 == 0) {
+            dialog_close_set(0x5C);
+        }
+        break;
+    case 0x5A:
+        r = 1;
+    clear:
+        net_common_w.unk7D = 0;
+        net_common_w.unk7C = 0;
+        net_common_w.unk4 = 0;
+        net_common_w.unk6 = 0;
+        break;
+    case 0x5B:
+        r = -1;
+        goto clear;
+    case 0x5C:
+        r = -1;
+        goto clear;
+    case 0x64:
+        net_common_w.unk7C++;
+        func_005D5B30(mc_bs_chg(net_common_w.unk7E));
+        break;
+    case 0x65:
+        if (--net_common_w.unk4 == 0) {
+            net_common_w.unk7C = net_common_w.unk7D;
+            net_common_w.unk7D = 0;
+        }
+        break;
+    case 0x6E:
+        net_common_w.unk7C++;
+        net_common_w.unk4 = 3;
+        do_nothing_b();
+        net_common_w.unk7E = 0;
+        break;
+    case 0x6F:
+        if (--net_common_w.unk4 == 0) {
+            net_common_w.unk7C = net_common_w.unk7D;
+            net_common_w.unk7D = 0;
+        }
+        break;
+    case 0x78:
+        net_common_w.unk7C++;
+        break;
+    case 0x79:
+        if (--net_common_w.unk4 == 0) {
+            net_common_w.unk7C = net_common_w.unk7D;
+            net_common_w.unk7D = 0;
+        }
+        break;
+    case 0x82:
+        net_common_w.unk7E = 0;
+        net_common_w.unk7C++;
+        break;
+    case 0x83:
+        if (--net_common_w.unk4 == 0) {
+            net_common_w.unk7C = 0x6E;
+        }
+        break;
+    }
+    return r;
+}
+#endif
 /* Turns a message number of the save screen's dialog into the browser's error number; 0 for the messages that have
    none. The name is Capcom's (Monster Hunter's symbols).
    Both games. */
