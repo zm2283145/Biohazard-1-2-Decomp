@@ -2029,6 +2029,124 @@ void func_0058D760(void) {
 void Net_demo_camera_set(void) {
 }
 
+#ifndef VERSION_F2
+/* Where each of the settings screen's text fields is drawn, four halfwords a field: x (-1 to centre it), y, the
+   font size and the colour. */
+extern s16 D_005E4B30[12 * 4];
+#define FIELD_X(k) D_005E4B30[(k) + 0]          /* k: the field number times 4 */
+#define FIELD_Y(k) D_005E4B30[(k) + 1]
+#define FIELD_SIZE(k) D_005E4B30[(k) + 2]
+#define FIELD_COLOR(k) D_005E4B30[(k) + 3]
+extern s32 D_005E4B10[];         /* the colours */
+extern char D_005F4D00[];        /* "%s", then two of the screen's words */
+extern char D_005F4D10[];
+extern char D_005F4D20[];
+extern char D_0068C606[];
+extern char D_0068C613[];
+extern char D_0068C678[];
+extern s8 gNetMode[];
+void Text_WidenToDoubleByte(char *src, char *dst);
+char *strcpy(char *, const char *);
+char *strcat(char *, const char *);
+void set_active_font_render_flag(s32 on);
+void set_active_font_draw_order_second_entry(s32 order);
+void set_second_font_clut(s32 clut);
+void set_second_font_color(s32 color);
+void set_font_glyph_sizes(s32 w, s32 h);
+s32 ncm_center_x(u8 *s, s32 width);
+void set_active_font_cursor_xy_second_entry(s32 x, s32 y);
+void draw_text_no_shadow(char *s);
+
+#ifdef NON_MATCHING /* 3 words long (212 against 209): the original keeps the field offset in the settings block's
+                       register and the size's address in id's; mine takes a third saved register */
+/* Draws text field `id` of the network settings screens: the name, the settings block's ID and a star for each
+   character of its password, the mode, the ID number, the countdown, the server's message, the name being edited,
+   the error code and the patch version, each at its place in D_005E4B30.
+   File 1 only. */
+void func_0058D780(s32 id) {
+    s8 *cfg = (s8 *)CNFile;
+    char text[0x80];
+    char num[0x14];
+    char id5[0xA];
+    char count[0xA];
+    char ver[0xB];
+    s16 n;
+    s32 i;
+    s32 k;
+
+    memset(text, 0, 0x80);
+    switch (id) {
+    case 0:
+        memset(num, 0, 0x14);
+        sprintf(num, D_005F4D00, D_0068C606);
+        Text_WidenToDoubleByte(num, text);
+        break;
+    case 1:
+        strcpy(text, (char *)cfg + 0x960);
+        break;
+    case 2:
+        n = strlen((char *)cfg + 0x96B);
+        if (n != 0) {
+            for (i = 0; i < n; i++) {
+                text[i] = '*';
+            }
+        }
+        break;
+    case 3:
+        if (gNetMode[0] == 0) {
+            strcpy(text, D_005F4D00 + 8);
+        } else {
+            strcpy(text, D_005F4D10);
+        }
+        break;
+    case 4:
+        if (gNetMode[0] != 0) {
+            memset(id5, 0, 0xA);
+            sprintf(id5, D_005F4D00, D_0068C613);
+            Text_WidenToDoubleByte(id5, text);
+        }
+        break;
+    case 5:
+        memset(count, 0, 0xA);
+        sprintf(count, D_005F4D10 + 8, net_common_w.wait);
+        Text_WidenToDoubleByte(count, text);
+        strcat(text, D_005F4D20);
+        break;
+    case 6:
+        memcpy(text, D_0068C678, 0x80);
+        break;
+    case 7:
+        memcpy(text, D_0068C654, 0x15);
+        break;
+    case 8:
+        sprintf(text, D_005F4D20 + 8, D_0068C670[0]);
+        break;
+    case 9:
+    case 10:
+    case 11:
+        memset(ver, 0, 0xB);
+        strncpy(ver, D_00639ADC, 1);
+        strcat(ver, D_005F4D20 + 0x18);
+        strncpy(ver + 2, D_00639ADC + 1, 3);
+        Text_WidenToDoubleByte(ver, text);
+        break;
+    }
+    k = id * 4;
+    set_active_font_render_flag(1);
+    set_active_font_draw_order_second_entry(-2);
+    set_second_font_clut(0);
+    set_second_font_color(D_005E4B10[FIELD_COLOR(k)]);
+    set_font_glyph_sizes(FIELD_SIZE(k), FIELD_SIZE(k) - 2);
+    if (FIELD_X(k) == -1) {
+        set_active_font_cursor_xy_second_entry(ncm_center_x((u8 *)text, FIELD_SIZE(k)), FIELD_Y(k));
+    } else {
+        set_active_font_cursor_xy_second_entry(FIELD_X(k), FIELD_Y(k));
+    }
+    draw_text_no_shadow(text);
+    set_active_font_render_flag(0);
+}
+#endif
+#endif
 /* Draws nothing more.
    Both games. */
 // src: MH1 0x0026C3E0
