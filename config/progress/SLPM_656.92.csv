@@ -8144,7 +8144,7 @@ game,play_descriptor2e3_turn_half_circle,0x606b50,340,version,src/game/player/pu
 game,align_then_play_descriptor399,0x606cb0,400,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,play_descriptors39c_39e_clear_mask2,0x606e40,528,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_00607050,0x607050,228,version,src/game/player/push_and_scripted/push_and_scripted_11_f2.c,False,False,True
-game,func_00607140,0x607140,460,original,,False,False,True
+game,play_side_motion_and_classify_collision,0x607140,460,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_00607310,0x607310,812,original,,False,False,True
 game,func_00607640,0x607640,408,original,,False,False,True
 game,clear_interaction_flags_play_ab9_pair,0x6077e0,408,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
@@ -8612,7 +8612,7 @@ game,actor_gauge_threshold,0x63be40,164,version,src/game/player/player_30_f2.c,T
 game,func_0063BEF0,0x63bef0,852,original,,False,False,True
 game,roll_eight_chances,0x63c250,308,version,src/game/player/player_30_f2.c,False,False,True
 game,func_0063C390,0x63c390,356,version,src/game/player/player_26_f2.c,False,False,True
-game,func_0063C500,0x63c500,452,original,,False,False,True
+game,Char_KnockDownF2,0x63c500,452,shared,src/game/player/player.c,False,False,True
 game,request_off_room_actor_numeric_channel_mode_zero_or_action_two_pair_candidate,0x63c6d0,120,shared,src/game/player/player_7.c,False,False,True
 game,Char_TickAuxiliary,0x63c750,88,shared,src/game/player/player.c,False,False,True
 game,Player_UpdateDyingInfection,0x63c7b0,200,shared,src/game/player/player.c,False,False,True
@@ -10522,7 +10522,7 @@ game,func_006DA2D0,0x6da2d0,676,original,,False,False,True
 game,func_006DA580,0x6da580,140,version,src/game/scripts/scripts_12_f2.c,False,False,True
 game,func_006D0360,0x6da610,72,shared,src/game/scripts/scripts_2.c,False,False,True
 game,func_006DA660,0x6da660,1320,original,,False,False,True
-game,func_006DAB90,0x6dab90,556,original,,False,False,True
+game,Thanatos_ScriptedTryRetarget,0x6dab90,556,shared,src/game/scripts/scripts_24.c,False,False,True
 game,func_006D0A80,0x6dadc0,380,shared,src/game/scripts/scripts_2.c,False,False,True
 game,func_006DAF40,0x6daf40,312,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,Thanatos_ScriptedRouteAheadStep,0x6db080,1084,shared,src/game/scripts/scripts_24.c,False,False,True

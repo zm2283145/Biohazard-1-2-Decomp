@@ -2139,6 +2139,54 @@ void Char_KnockDown(DrawObjFull *o) {
     serialize_actor_state_message_candidate(o, 1);
 }
 
+#ifdef VERSION_F2
+/* File 2's knock-down (0x0063C500): Char_KnockDown with a second argument. When it is set the motion starts with no
+   blend, and act[3] keeps whether it was. "Out" is status 0x20 here.
+   File 2 only. */
+void Char_KnockDownF2(DrawObjFull *o, s32 quick) {
+    s32 front = (u16)((s16)func_00346C50(o->pos, (f32 *)(FIELD((u8 *)o->model, u8 *, 0x874) + 0x30)) -
+                      o->unk92 + 0x4000) < 0x8000;
+
+    if (o->hp == 0 && !(o->status & 0x20)) {
+        if (o->type == 1) {
+            Char_DropHeldItems(o, 0);
+            o->motionKind = 0xA0;
+            o->act[0] = 4;
+            o->act[1] = 0;
+            o->act[2] = 10;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        } else {
+            Char_PickEndAction(o, 10);
+        }
+        switch (o->motion) {
+        case 0x1043:
+            tick_actor_animation_tracks_candidate(o, 1.0f);
+            break;
+        case 0x1044:
+            tick_actor_animation_tracks_candidate(o, 1.0f);
+            break;
+        default:
+            or_primary_animation_track_flags_82(o);
+            if (front) {
+                Char_StartMotion(o, 0x1043, 0.0f, quick ? 0.0f : 10.0f);
+            } else {
+                Char_StartMotion(o, 0x1044, 0.0f, quick ? 0.0f : 10.0f);
+            }
+            break;
+        }
+    } else {
+        o->act[0] = 3;
+        o->act[1] = front ? 0x11 : 0x10;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+    }
+    o->act[3] = quick != 0;
+    serialize_actor_state_message_candidate(o, 1);
+}
+#endif
+
 /* tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate for o, unless it's ours and the map's request is on, or in motion 0x15.
    Both games. */
 void Char_TickAuxiliary(DrawObjFull *o) {

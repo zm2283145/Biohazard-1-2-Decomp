@@ -161,8 +161,8 @@ CharStep jtbl_006DED10[226] = {
     /* 0x80 to 0x8F */
     play_descriptors39c_39e_clear_mask2,
     func_00607050,
-    func_00607140,
-    func_00607140,
+    play_side_motion_and_classify_collision,
+    play_side_motion_and_classify_collision,
     play_ba0_flagged_action30_with_banks,
     Char_StepStand,
     Char_StepStand,

@@ -41,7 +41,7 @@ extern u8 D_00719100[];
 extern u8 D_00718F30[];
 extern f32 D_00239DD8;
 extern f32 D_00239CDC;
-void func_0063C500(DrawObjFull *o, s32 a);
+void Char_KnockDownF2(DrawObjFull *o, s32 a);
 
 
 /* Character fields these handlers share, named by what they hold. */
@@ -130,7 +130,7 @@ void Char_StepShoved2(DrawObjFull *o) {
             o->unk92 -= 0x4000;
             flmatRotY33((f32 *)(*(u8 **)((u8 *)o->model + 0x824) + 0x40), D_00239CDC);
         }
-        func_0063C500(o, 1);
+        Char_KnockDownF2(o, 1);
         break;
     }
 }
@@ -196,7 +196,7 @@ void Char_StepShoved3(DrawObjFull *o) {
             o->unk92 -= 0x4000;
             flmatRotY33((f32 *)(*(u8 **)((u8 *)o->model + 0x824) + 0x40), D_00239CDC);
         }
-        func_0063C500(o, 1);
+        Char_KnockDownF2(o, 1);
         break;
     }
 }
@@ -264,7 +264,7 @@ void Char_StepShoved4(DrawObjFull *o) {
             flmatRotY33((f32 *)(*(u8 **)((u8 *)o->model + 0x824) + 0x40), D_00239CDC);
             *(f32 *)(*(u8 **)((u8 *)o->model + 0x824) + 0x114) = D_00239CDC;
         }
-        func_0063C500(o, 1);
+        Char_KnockDownF2(o, 1);
         break;
     }
 }

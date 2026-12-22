@@ -200,14 +200,14 @@ f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void spawn_effect41_at_actor_node_xz_and_actor_height_candidate(DrawObjFull *o);
 
 #ifdef VERSION_F2
-void func_0063C500(DrawObjFull *o, s32 a);
+void Char_KnockDownF2(DrawObjFull *o, s32 a);
 void clear_active_byte_zero_for_both_actor_animation_track_banks(DrawObjFull *o);
 #endif
 
 /* Jumps up (8 a frame, falling by 3 a frame each frame; both halved at the full frame rate), drops to 40 above the
    floor, plays the landing motion 0x1042 with its dust effect and knocks the character down.
    File 2 clears the track banks instead of starting them after the motion, and knocks it down with its own routine
-   (func_0063C500, with 0).
+   (Char_KnockDownF2, with 0).
    Both games. */
 void Char_StepFallAndKnockDown(DrawObjFull *o) {
     f32 jump;
@@ -272,7 +272,7 @@ void Char_StepFallAndKnockDown(DrawObjFull *o) {
     case 6:
     case 0xFF:
 #ifdef VERSION_F2
-        func_0063C500(o, 0); /* File 2 knocks it down with its own routine */
+        Char_KnockDownF2(o, 0); /* File 2 knocks it down with its own routine */
 #else
         Char_KnockDown(o);
 #endif
@@ -444,7 +444,7 @@ void Char_StepSideDrop(DrawObjFull *o) {
 #endif
 
 /* Turns to face the actor in contact, plays the shove reaction for its side, then knocks the character down. File 2
-   also sets move flag 0x10, and knocks it down with its own routine (func_0063C500, with 1). File 2 has three
+   also sets move flag 0x10, and knocks it down with its own routine (Char_KnockDownF2, with 1). File 2 has three
    copies of this step; this is the first (0x005A0250).
    Both games. */
 void Char_StepShoved(DrawObjFull *o) {
@@ -507,7 +507,7 @@ void Char_StepShoved(DrawObjFull *o) {
             flmatRotY33((f32 *)(*(u8 **)((u8 *)o->model + 0x824) + 0x40), D_00239CDC);
         }
 #ifdef VERSION_F2
-        func_0063C500(o, 1);
+        Char_KnockDownF2(o, 1);
 #else
         Char_KnockDown(o);
 #endif
@@ -575,7 +575,7 @@ void tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candida
             o->unk92 += 0x4000;
             flmatRotY33((f32 *)(FIELD(o->model, u32, 0x824) + 0x40), D_00239DD8);
         }
-        VER(Char_KnockDown(o), func_0063C500(o, 1));
+        VER(Char_KnockDown(o), Char_KnockDownF2(o, 1));
         break;
     }
 }

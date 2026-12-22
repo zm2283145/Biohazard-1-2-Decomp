@@ -5784,3 +5784,7 @@ D_0047B7F8 = 0x0047B7F8;
 D_00389690 = 0x0038AE10;
 report_item_transfer = 0x005CA610; // type:func
 D_0038968E = 0x0038AE0E;
+// src: TWIN File 2 variant of Char_KnockDown with a no-blend argument
+Char_KnockDownF2 = 0x0063C500; // type:func
+Thanatos_ScriptedTryRetarget = 0x006DAB90; // type:func
+play_side_motion_and_classify_collision = 0x00607140; // type:func

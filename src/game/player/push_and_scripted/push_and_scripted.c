@@ -1020,9 +1020,14 @@ void play_descriptors39c_39e_clear_mask2(DrawObjFull *o) {
     }
 }
 
+#ifdef VERSION_F2
+u8 func_00559050(DrawObjFull *o, s16 angle);
+#endif
+
 /* Moves sideways (step 0x82 to one side, others to the other) without a shadow; what the probe to that side finds
    stops the movement or sends o on to step 0x80.
-   File 1 only. */
+   File 2 asks its own copy of the side probe, which can also answer 4, and stops for descriptor 0x311 too.
+   Both games. */
 void play_side_motion_and_classify_collision(DrawObjFull *o) {
     s32 angle;
 
@@ -1049,9 +1054,17 @@ void play_side_motion_and_classify_collision(DrawObjFull *o) {
     case 2:
         tick_actor_animation_tracks_candidate(o, 1.0f);
         angle = o->act[1] == 0x82 ? 0xC000 : 0x4000;
+#ifdef VERSION_F2
+        switch (func_00559050(o, angle)) { /* File 2's own copy of the probe */
+#else
         switch (classify_rotated_side_offset_forward_probe_surface_bits_candidate(o, angle)) {
+#endif
         case 0:
             break;
+#ifdef VERSION_F2
+        case 4:
+            break;
+#endif
         case 1:
         case 3:
             o->unk4E4[0] = 0;
@@ -1059,7 +1072,11 @@ void play_side_motion_and_classify_collision(DrawObjFull *o) {
             o->unk4E4[2] = 0;
             break;
         case 2:
-            if (lookup_actor_current_descriptor_motion_variant_entry_candidate(o, 0x304)) {
+            if (lookup_actor_current_descriptor_motion_variant_entry_candidate(o, 0x304)
+#ifdef VERSION_F2
+                || lookup_actor_current_descriptor_motion_variant_entry_candidate(o, 0x311) /* File 2 also stops for 0x311 */
+#endif
+                ) {
                 o->unk4E4[0] = 0;
                 o->unk4E4[1] = 0;
                 o->unk4E4[2] = 0;

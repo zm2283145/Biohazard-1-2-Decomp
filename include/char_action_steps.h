@@ -140,7 +140,7 @@ void play_descriptor_2e1_then_return(DrawObjFull *o);
 void align_then_play_descriptor399(DrawObjFull *o);
 void play_descriptors39c_39e_clear_mask2(DrawObjFull *o);
 void func_00607050(DrawObjFull *o);
-void func_00607140(DrawObjFull *o);
+void play_side_motion_and_classify_collision(DrawObjFull *o);
 void play_ba0_flagged_action30_with_banks(DrawObjFull *o);
 void func_00607310(DrawObjFull *o);
 void func_00607640(DrawObjFull *o);

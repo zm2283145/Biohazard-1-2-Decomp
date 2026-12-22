@@ -719,7 +719,13 @@ s8 gate_related_actor_admission_by_room_owner_authority_candidate(Thing *t, void
 void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
 f32 Math_SafeSqrt(f32 x);
 
-#ifdef VERSION_F1
+#ifdef VERSION_F2
+s32 func_006DE5A0(Thing *t);
+#endif
+#ifdef VERSION_F2
+/* File 2's own name for this. */
+#define func_00604690 func_006128C0
+#endif
 s32 func_00604690(DrawObjFull *a, s16 idx);
 
 /* Whether a scripted Thanatos turns on a player now (then it starts action 2, step 3, and this gives 1). Only the
@@ -727,7 +733,8 @@ s32 func_00604690(DrawObjFull *a, s16 idx);
    (D_0023C028) when that one can be picked (func_00604690) and is more than 100 above or below it. Otherwise, with a
    chance of 8 in 16 (1 in 16 once it is interested in any player), it takes the first player in its unkBB6 order
    that it can pick.
-   File 1 only. */
+   File 2 asks its own copies of the room-owner check and the target check.
+   Both games. */
 s32 Thanatos_ScriptedTryRetarget(Thing *t) {
     s8 r;
     s32 k;
@@ -736,7 +743,11 @@ s32 Thanatos_ScriptedTryRetarget(Thing *t) {
     s16 i;
     f32 d;
 
+#ifdef VERSION_F2
+    if ((u8)func_006DE5A0(t) == 0) { /* File 2 asks its own copy */
+#else
     if ((u8)Enemy_IsRunByThisMachine(t) == 0) {
+#endif
         return 0;
     }
     if (t->unk_D50 != 0) {
@@ -780,6 +791,8 @@ s32 Thanatos_ScriptedTryRetarget(Thing *t) {
     }
     return 0;
 }
+
+#ifdef VERSION_F1
 
 /* A scripted Thanatos's chase walk (a step from its tables): like Thanatos_ChaseWalkStep it walks after its
    target, by the route map (Nav_NextPoint) while func_006D4040 finds the way blocked, and starts running as soon as
