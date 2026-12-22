@@ -597,7 +597,7 @@ void run_opening_movie_and_title(TitleWork *w) {
             } else if (w->timer < 2) {
                 w->timer = 1;
             }
-            request_bank_twelve_sound_by_event(0);
+            request_bank_twelve_sound_by_event(JP_US(0, 0x20));
             w->step = 5;
             break;
         }
@@ -5610,7 +5610,7 @@ void draw_text_with_colour_tags(const char *text, s32 x, s32 y, s32 lineH) {
 #ifdef VERSION_F2
 #define NOTE_Y 0x90
 #else
-#define NOTE_Y 0x7C
+#define NOTE_Y JP_US(0x7C, 0x90)
 #endif
 extern s32 ps2_v_counter;       /* counts vertical blanks */
 extern char D_00560F68[];
@@ -5756,10 +5756,10 @@ void func_0054C370(DemoPages *p, void *task) {
     draw:
         if (p->percent > 0.0f && (u32)p->elapsed > 60) {
             left = (s32)((f32)(p->elapsed * 100) / p->percent - (f32)p->elapsed);
-            set_active_font_cursor_xy(0x1B0, 0xF8);
+            set_active_font_cursor_xy(JP_US(0x1B0, 0x1A0), 0xF8);
             sprintf(buf, D_00560F70, left / 3600, (left / 60) % 60);
             draw_text_at_cursor((u8 *)buf);
-            set_active_font_cursor_xy(0x1B0, 0xE0);
+            set_active_font_cursor_xy(JP_US(0x1B0, 0x204), 0xE0);
             sprintf(buf, D_00560F80, (s32)p->percent);
             draw_text_at_cursor((u8 *)buf);
         }

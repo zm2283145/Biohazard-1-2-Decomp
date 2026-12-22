@@ -21,6 +21,13 @@
 #define MSGBLOCK_SIZE 0x1084
 #endif
 
+/* A screen position (or other constant) that the US build of File 1 changed, mostly to fit English text. */
+#ifdef VERSION_F1_US
+#define JP_US(jp, us) (us)
+#else
+#define JP_US(jp, us) (jp)
+#endif
+
 /* The menus' confirm and back buttons in the pressed mask. Japan confirms with 0x20 and goes back with 0x10; the US
    and PAL builds swap the two. tools/region_objects.py builds their menus with MENU_BUTTONS_WEST. */
 #if defined(VERSION_F1_US) || defined(VERSION_F1_PAL) || defined(MENU_BUTTONS_WEST)

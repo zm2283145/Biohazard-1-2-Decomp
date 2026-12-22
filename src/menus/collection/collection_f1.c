@@ -4049,7 +4049,7 @@ void draw_collection_purchase_yes_no_price(MenuState *m) {
     }
     if (m->unk36) {
         draw_collection_layout_sprites(&gCollectionLayout[57], gCollectionFonts, 6, -1);
-        create_text_message_unless_suppressed(0, 0x148, 0x114, 1, 0x14, gCollectionStrings[1]);
+        create_text_message_unless_suppressed(0, JP_US(0x148, 0x12A), 0x114, 1, 0x14, gCollectionStrings[1]);
     }
 }
 
@@ -4147,9 +4147,9 @@ void draw_collection_sound_browser_track_rows(MenuState *m) {
         }
         draw_collection_layout_sprites(&gCollectionLayout[110], gCollectionFonts, 4, -1);
         create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x12, gCollectionStrings[7]);
-        create_text_message_unless_suppressed(0, 0x128, 0x108, 1, 0x12, gCollectionStrings[8]);
-        create_text_message_unless_suppressed(0, 0xBC, 0x118, 1, 0x12, gCollectionStrings[18]);
-        create_text_message_unless_suppressed(0, 0x154, 0x118, 1, 0x12, gCollectionStrings[10]);
+        create_text_message_unless_suppressed(0, JP_US(0x128, 0x120), 0x108, 1, 0x12, gCollectionStrings[8]);
+        create_text_message_unless_suppressed(0, JP_US(0xBC, 0xB0), 0x118, 1, 0x12, gCollectionStrings[18]);
+        create_text_message_unless_suppressed(0, JP_US(0x154, 0xA4), 0x118, 1, 0x12, gCollectionStrings[10]);
         break;
     }
 }
@@ -4415,7 +4415,7 @@ void update_collection_catalogue(MenuState *m) {
         create_text_message_unless_suppressed(0, 0x1C, y, 1, 0x14, *line);
     }
     if (test_collection_entry_purchased_bit(list[m->unk6].who, list[m->unk6].bit)) {
-        create_text_message_unless_suppressed(0, 0x124, 0x168, 1, 0x14, D_0055FAB4[0]);
+        create_text_message_unless_suppressed(0, JP_US(0x124, 0x98), JP_US(0x168, 0x178), 1, 0x14, D_0055FAB4[0]);
     }
     cost = list[m->unk6].cost;
     for (limit = 1, i = 0; i < 6; i++) {
@@ -4727,7 +4727,7 @@ void draw_collection_movie_group_or_clip_list(MenuState *m) {
             func_00557AF0(&t, gCollectionFonts, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
             draw_collection_layout_sprites(&gCollectionLayout[106], gCollectionFonts, 2, -1);
             create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x14, gCollectionStrings[11]);
-            create_text_message_unless_suppressed(0, 0x128, 0x108, 1, 0x14, gCollectionStrings[8]);
+            create_text_message_unless_suppressed(0, JP_US(0x128, 0x120), 0x108, 1, 0x14, gCollectionStrings[8]);
         } else if (m->step == 8) {
             total = D_005A40C2[m->unk28].n - 4;
             if (total < 0) {
@@ -4750,9 +4750,9 @@ void draw_collection_movie_group_or_clip_list(MenuState *m) {
             func_00557AF0(&t, gCollectionFonts, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
             draw_collection_layout_sprites(&gCollectionLayout[108], gCollectionFonts, 4, -1);
             create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x12, gCollectionStrings[7]);
-            create_text_message_unless_suppressed(0, 0x128, 0x108, 1, 0x12, gCollectionStrings[12]);
-            create_text_message_unless_suppressed(0, 0xE0, 0x118, 1, 0x12, gCollectionStrings[9]);
-            create_text_message_unless_suppressed(0, 0x154, 0x118, 1, 0x12, gCollectionStrings[10]);
+            create_text_message_unless_suppressed(0, JP_US(0x128, 0x120), 0x108, 1, 0x12, gCollectionStrings[12]);
+            create_text_message_unless_suppressed(0, JP_US(0xE0, 0xB0), 0x118, 1, 0x12, gCollectionStrings[9]);
+            create_text_message_unless_suppressed(0, JP_US(0x154, 0xA4), 0x118, 1, 0x12, gCollectionStrings[10]);
         }
         break;
     }
