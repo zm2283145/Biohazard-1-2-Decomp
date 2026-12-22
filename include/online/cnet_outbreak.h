@@ -166,7 +166,12 @@ typedef struct CNET_SYS {
     u8 _pad32D4C[0x2A6];
 #endif
     CNET_CHAT chat;             /* 0x32FF2 chat message being received (MH1 0x30B8A) */
+#ifdef VERSION_F1_US
+    u8 _pad33112[0x15E];        /* US File 1: the server message is 0x466 bytes after the chat (SLUS_207.65
+                                   cnLBS_Get_ServerMessage); that the chat binary sits between them is a guess */
+#else
     u8 _pad33112[CNET_GAP_AFTER_CHAT];
+#endif
     CNET_B308 chatbin;          /* 0x39A20 chat binary (MH1 0x375B8) */
 #ifdef VERSION_F1_US
     char srvmsg[0x160];         /* server message: US File 1's is 0x160 bytes (SLUS_207.65 __cnet_Recv_ServerMessage) */
@@ -232,6 +237,7 @@ CNET_AT(last_id, 0X56EC);
 CNET_AT(ruletbl, 0X5718);
 CNET_AT(gsaddr, 0X2EBCE);
 CNET_AT(chat, 0X32FF2 - 0x3B14);
+CNET_AT(srvmsg, 0X2FA6C);
 #endif
 #undef CNET_AT
 
@@ -251,7 +257,8 @@ CNET_AT(chat, 0X32FF2 - 0x3B14);
     (o) < 0x189C ? 0x1710 + ((o) - 0x146C) / 0x10C * 0x114 + CNET_US_USER(((o) - 0x146C) % 0x10C) : \
     (o) < 0x18A4 ? (o) + 0x2C4 : (o) < 0x29AC ? (o) + 0x2CC : (o) < 0x39B0 ? CNO_UNSEEN(o) : \
     (o) < 0x3ABC ? 0x2C7E + CNET_US_USER((o) - 0x39B0) : (o) == 0x90F8 ? 0x56EC : \
-    (o) >= 0x9254 && (o) < 0x32718 ? (o) - 0x3B3C : (o) >= 0x32D4C && (o) < 0x3A028 + 0x2000 ? (o) - 0x3B14 : \
+    (o) >= 0x9254 && (o) < 0x32718 ? (o) - 0x3B3C : (o) >= 0x32D4C && (o) < 0x32D54 ? (o) - 0x3B1C : (o) >= 0x32D54 && (o) < 0x33112 ? (o) - 0x3B14 : \
+    (o) >= 0x39D28 && (o) < 0x3A028 ? (o) - 0xA2BC : \
     CNO_UNSEEN(o))
 #else
 #define CNET_US(o) (o)
