@@ -2,6 +2,7 @@
 /* NETWK.BIN: choosing a saved network configuration and editing its name with the
    soft keyboard. */
 #include "common.h"
+#include "menu_ver.h"
 
 /* The widget that runs the name editor. */
 typedef struct NameEditor {
@@ -133,10 +134,10 @@ s32 run_named_configuration_confirmation_and_name_edit_candidate(NameScreen *scr
         if (cursor_nav_byte(&screen->choice, 1, 2) != 0) {
             break;
         }
-        if (input_pressed(0x20)) {
+        if (input_pressed(PAD_OK)) {
             request_bank12_sound_by_event(1);
             w->step++;
-        } else if (input_pressed(0x10)) {
+        } else if (input_pressed(PAD_BACK)) {
             request_bank12_sound_by_event(2);
             clear_overlay_callback_pool();
             create_overlay_layout_lists(9);

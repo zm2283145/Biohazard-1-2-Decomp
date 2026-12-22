@@ -2,6 +2,7 @@
 /* NETWK.BIN: the lobby's account and mail folder screens: the account menu and its pages, the built-in web browser and
    the leave question. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "capcom/sk_g.h"
 #include "netwk_front.h"
@@ -269,7 +270,7 @@ s32 func_005BD590(s8 *screen, s8 *state) {
     switch (m->step) {
     case 0:
         cursor_nav_byte((s8 *)&m->unk7[0], (u8)(D_0023C0C0 - 1), 1);
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             if (atoi(gAccountTexts + (s8)m->unk7[0] * 0x21 + 0x266C) != 0) {
                 m->step++;
                 D_008B90A3[0] = 0;
@@ -279,7 +280,7 @@ s32 func_005BD590(s8 *screen, s8 *state) {
             } else {
                 request_bank12_sound_by_event(2);
             }
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             m->screen = 4;
             m->step = 0;
             request_bank12_sound_by_event(2);
@@ -313,7 +314,7 @@ s32 func_005BD590(s8 *screen, s8 *state) {
     switch (m->step) {
     case 0:
         cursor_nav_byte(&m->cursor, (u8)(*(s32 *)&D_0023C1DC - 1), 1);
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             if (atoi(gAccountTexts + D_006A7CD0[m->cursor][1] * 0x21 + 0x266C) != 0) {
                 m->step++;
                 D_008B90A3[0] = D_006A7CD0[m->cursor][0];
@@ -323,7 +324,7 @@ s32 func_005BD590(s8 *screen, s8 *state) {
             } else {
                 request_bank12_sound_by_event(2);
             }
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             m->screen = 4;
             m->step = 0;
             request_bank12_sound_by_event(2);
@@ -366,12 +367,12 @@ s32 confirm_leave_account_menu(s8 *screen, s8 *state) {
         }
         break;
     case 2:
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             request_bank12_sound_by_event(1);
             m->step++;
             w->unk43F = 1;
             m->wait = 0x10;
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
             m->screen = 2;
             m->step = 0;
@@ -674,7 +675,7 @@ s32 wait_for_account_notice(s8 *screen, s8 *state) {
         break;
     case 1:
         (*(s32 *)(state + 0x18))--;
-        if (*(s32 *)(state + 0x18) < 0x11E && input_pressed(0x20) != 0) {
+        if (*(s32 *)(state + 0x18) < 0x11E && input_pressed(PAD_OK) != 0) {
             request_bank12_sound_by_event(1);
             state[0] = 2;
             state[1] = 0;

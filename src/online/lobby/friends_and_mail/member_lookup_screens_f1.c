@@ -2,6 +2,7 @@
 /* NETWK.BIN, File 1: the member page and the user search: finding a member by name or from the saved list, then
    joining their room. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "capcom/sk_g.h"
 #include "netwk_front.h"
@@ -42,7 +43,7 @@ s32 func_005B6B00(u8 *w, NetFriendMenu *m) {
     case 0:
         m->unkC = 0;
         cursor_nav_byte(&m->cursor, 3, 3);
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             if ((m->cursor == 2 || m->cursor == 3) && UserSearch_IsIdLengthValid(w) == 0) {
                 request_bank12_sound_by_event(5);
             } else {
@@ -52,7 +53,7 @@ s32 func_005B6B00(u8 *w, NetFriendMenu *m) {
                 m->wait = 8;
                 request_bank12_sound_by_event(1);
             }
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
             return -2;
         }
@@ -1150,13 +1151,13 @@ void navigate_saved_members(u8 *screen, s8 *state) {
         Menu_MoveListCursor(state + 7, state + 6, (u8)state[5], 7, 0);
         cursor_nav_byte(state + 8, 1, 3);
     }
-    if (state[5] != 0 && input_pressed(0x20) != 0) {
+    if (state[5] != 0 && input_pressed(PAD_OK) != 0) {
         state[1]++;
         state[2] = 0;
         state[0xB] = 1;
         *(s32 *)(state + 0x18) = 8;
         request_bank12_sound_by_event(1);
-    } else if (input_pressed(0x10) != 0) {
+    } else if (input_pressed(PAD_BACK) != 0) {
         request_bank12_sound_by_event(2);
         state[0] = 1;
         state[1] = 0;
@@ -1175,12 +1176,12 @@ void func_005B7750(u8 *screen, s8 *state) {
     switch (state[2]) {
     case 0:
         cursor_nav_byte(state + 6, 2, 3);
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             state[2]++;
             state[0xB] = 1;
             *(s32 *)(state + 0x18) = 8;
             request_bank12_sound_by_event(1);
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             if (state[6] != 2) {
                 request_bank12_sound_by_event(2);
                 state[6] = 2;

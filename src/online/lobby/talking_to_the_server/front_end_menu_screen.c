@@ -5,6 +5,7 @@
  * Moved here from a file that holds code from Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026
  * itsbigcforme67 and the mh1-xbox contributors; LICENSES/borrowed-mh1.txt): src/lobby/cnet/cnlbsh.c. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/lbnet_proto.h"
 #include "netwk_front.h"
 
@@ -102,12 +103,12 @@ s32 func_005BF8E0(void *w, s8 *step) {
     switch (step[1]) {
     case 0:
         if (cursor_nav_byte(step + 6, 3, 2) == 0) {
-            if (input_pressed(0x20) != 0) {
+            if (input_pressed(PAD_OK) != 0) {
                 step[1]++;
                 step[2] = 0;
                 step[4] = step[6];
                 request_bank12_sound_by_event(1);
-            } else if (input_pressed(0x10) != 0) {
+            } else if (input_pressed(PAD_BACK) != 0) {
                 request_bank12_sound_by_event(2);
                 return -2;
             }

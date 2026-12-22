@@ -1,6 +1,7 @@
 /* FILE 1 ONLY | online > lobby > rooms and floors > list_scroll_f1.c */
 /* NETWK.BIN: a paged list's scrolling. */
 #include "common.h"
+#include "menu_ver.h"
 
 /* The state of one paged list. */
 typedef struct {
@@ -40,7 +41,7 @@ s32 PagedList_Scroll(u8 *source, PagedList *list) {
         list->last = list->rows - list->shown - 1;
         break;
     case 1:
-        if (input_pressed(0x10) != 0) {
+        if (input_pressed(PAD_BACK) != 0) {
             list->unk0 = 0;
             list->step = 0;
             list->unk2 = 0;

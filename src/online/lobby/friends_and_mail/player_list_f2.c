@@ -4,6 +4,7 @@
    player flag entries and writes the flags back when it closes (PlayerList_Leave). The file also holds the
    opening of the friends page (FriendPage_Open, FriendPage_BuildRows, FriendRows_Build). */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_widget.h"
 #include "netwk_f2.h"
@@ -127,7 +128,7 @@ s32 func_005A43A0(F2PlayerView *d) {
             request_bank12_sound_by_event(0);
         }
     }
-    if (input_pressed(0x10) != 0) {
+    if (input_pressed(PAD_BACK) != 0) {
         request_bank12_sound_by_event(2);
         return 1;
     }

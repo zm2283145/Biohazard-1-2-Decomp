@@ -1,6 +1,7 @@
 /* FILE 2 ONLY | online > lobby > rooms and floors > lobby_entry_f2.c */
 /* NETWK.BIN, File 2: the steps of the first lobby screens: floor entry, notices and the file download. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_f2.h"
 #include "options.h"
@@ -130,7 +131,7 @@ void Notice_StepCountdown(NetF2Work *w) {
 void Notice_StepConfirm(NetF2Work *w) {
     switch (w->unk79CF) {
     case 0:
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             w->unk79CF++;
             request_bank12_sound_by_event(1);
             w->unk79D4 = 6;
@@ -202,7 +203,7 @@ void Notice_StepMessage(NetF2Work *w) {
         w->unk76B2++;
         break;
     case 1:
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             w->unk76B2++;
             request_bank12_sound_by_event(1);
             w->unk76B4 = 6;

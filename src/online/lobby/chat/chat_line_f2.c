@@ -2,6 +2,7 @@
 /* NETWK.BIN, File 2: the chat line of the lobby and the chat log's line widgets (File 1's
    run_chat_line in the shared online_results_and_rankings_short.c keeps its text and flags elsewhere). */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
 #include "netwk_widget.h"
@@ -83,7 +84,7 @@ s32 run_chat_line(void) {
         } else {
             request_bank12_sound_by_event(1);
         }
-    } else if (D_0062E777[0] != 0 && input_pressed(0x10) != 0) {
+    } else if (D_0062E777[0] != 0 && input_pressed(PAD_BACK) != 0) {
         D_0062E777[0] = 0;
         request_bank12_sound_by_event(2);
         return 1;

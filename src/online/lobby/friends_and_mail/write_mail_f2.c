@@ -2,6 +2,7 @@
 /* NETWK.BIN, File 2: writing a mail. Its menu has three recipients, the text and send. A recipient is picked from the
    friend list or typed by id; the text is typed on the software keyboard; sending adds a sent or failed line. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
 #include "netwk_widget.h"
@@ -109,7 +110,7 @@ s32 WriteMail_Step(u8 *w, s32 unk) {
    File 2 only. */
 s32 WriteMail_StepMenu(NetF2Work *w, NetF2Dialog *d) {
     if (cursor_nav_byte(&d->sel, 4, 2) == 0) {
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             switch (d->sel) {
             case 0:
             case 1:
@@ -135,7 +136,7 @@ s32 WriteMail_StepMenu(NetF2Work *w, NetF2Dialog *d) {
                 }
                 break;
             }
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
             return 1;
         } else if (input_pressed(0x200) != 0) {

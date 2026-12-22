@@ -2,6 +2,7 @@
 /* NETWK.BIN: the steps for joining and making a room: the area choice, the room status checks and the leave
    question. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "capcom/sk_g.h"
 #include "netwk_front.h"
@@ -159,13 +160,13 @@ void select_room_status_route(NetFrontWork *w) {
         if (Menu_MoveListCursor(&w->unk444, &w->unk445, D_0062DCC2[0], 5, BY_GAME(0, 2)) != 0) {
             break;
         }
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             w->step2++;
             request_bank12_sound_by_event(1);
 #ifdef VERSION_F2
             w->unk962 = 0;
 #endif
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
             switch_front_subscreen((s8 *)w, 0);
         }
@@ -229,7 +230,7 @@ void func_005ACA70(NetFrontWork *w) {
         w->unk8D0[BY_GAME(7, 8)] = RoomSearch_SettleCursor(w->unk8D0[BY_GAME(7, 8)], 0);
         break;
     case 1:
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             switch ((s8)w->unk8D0[BY_GAME(7, 8)]) {
             case 0:
             case 1:
@@ -239,7 +240,7 @@ void func_005ACA70(NetFrontWork *w) {
                 request_bank12_sound_by_event(1);
                 break;
             }
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
             switch_front_subscreen((s8 *)w, 3);
         } else {
@@ -267,7 +268,7 @@ void func_005ACA70(NetFrontWork *w) {
         }
         break;
     case 2:
-        if (input_pressed(0x210) != 0) {
+        if (input_pressed(0x200 | PAD_BACK) != 0) {
             w->step3 = 1;
             w->step4 = 0;
             clear_overlay_callback_pool();
@@ -620,7 +621,7 @@ void func_005AD980(NetFrontWork *w) {
             w->step2 = 4;
             w->step3 = 0;
         } else if (cursor_nav_byte((s8 *)&w->unk8D0[9], 1, 2) == 0) {
-            if (input_pressed(0x10) != 0) {
+            if (input_pressed(PAD_BACK) != 0) {
                 w->step = 1;
                 w->step2 = 0;
                 w->step3 = 0;
@@ -646,7 +647,7 @@ void func_005AD980(NetFrontWork *w) {
                 } else {
                     func_005A8B70(w);
                 }
-            } else if (input_pressed(0x20) != 0) {
+            } else if (input_pressed(PAD_OK) != 0) {
                 w->step2++;
                 w->step3 = 0;
                 w->step4 = 0;
@@ -658,7 +659,7 @@ void func_005AD980(NetFrontWork *w) {
         if (guard_selected_room_status() != 0) {
             w->step2 = 4;
             w->step3 = 0;
-        } else if (input_pressed(0x210) != 0) {
+        } else if (input_pressed(0x200 | PAD_BACK) != 0) {
             w->step3 = 0;
             w->step4 = 0;
         }
@@ -686,7 +687,7 @@ void func_005AD980(NetFrontWork *w) {
             w->step2 = 4;
             w->step3 = 0;
         } else if (cursor_nav_byte((s8 *)&w->unk8D0[BY_GAME(8, 9)], 1, 2) == 0) {
-            if (input_pressed(0x10) != 0) {
+            if (input_pressed(PAD_BACK) != 0) {
                 w->step = 1;
                 w->step2 = 0;
                 w->step3 = 0;
@@ -713,7 +714,7 @@ void func_005AD980(NetFrontWork *w) {
                 } else {
                     CharChoice_MoveCursor(w, prev);
                 }
-            } else if (input_pressed(0x20) != 0) {
+            } else if (input_pressed(PAD_OK) != 0) {
                 w->step2++;
                 w->step3 = 0;
                 w->step4 = 0;
@@ -725,7 +726,7 @@ void func_005AD980(NetFrontWork *w) {
         if (guard_selected_room_status() != 0) {
             w->step2 = 4;
             w->step3 = 0;
-        } else if (input_pressed(0x210) != 0) {
+        } else if (input_pressed(0x200 | PAD_BACK) != 0) {
             w->step3 = 0;
             w->step4 = 0;
         }

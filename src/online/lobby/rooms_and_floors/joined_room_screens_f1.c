@@ -1,6 +1,7 @@
 /* FILE 1 ONLY | online > lobby > rooms and floors > joined_room_screens_f1.c */
 /* NETWK.BIN, File 1: the joined room's hand-over screens, its summary and its detail page. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "capcom/sk_g.h"
 #include "netwk_front.h"
@@ -17,7 +18,7 @@ void func_005B2380(NetFrontWork *w) {
 
     if (w->unk94E != 0) {
         cursor_nav_byte(&l->choice, 3, 3);
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             switch (l->choice) {
             case 0:
                 n = cnLbc_CheckInFloorOrder(2) - 1;
@@ -49,14 +50,14 @@ void func_005B2380(NetFrontWork *w) {
             }
             request_bank12_sound_by_event(1);
             w->countdown = 1;
-        } else if (input_pressed(0x10) != 0 && l->choice != 2) {
+        } else if (input_pressed(PAD_BACK) != 0 && l->choice != 2) {
             request_bank12_sound_by_event(2);
             l->choice = 2;
             w->unk962 = 0;
         }
     } else {
         cursor_nav_byte(&l->choice, 2, 3);
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             switch (l->choice) {
             case 0:
                 request_bank12_sound_by_event(5);
@@ -76,7 +77,7 @@ void func_005B2380(NetFrontWork *w) {
                 memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
                 break;
             }
-        } else if (input_pressed(0x10) != 0 && l->choice != 1) {
+        } else if (input_pressed(PAD_BACK) != 0 && l->choice != 1) {
             request_bank12_sound_by_event(2);
             l->choice = 1;
             w->unk962 = 0;

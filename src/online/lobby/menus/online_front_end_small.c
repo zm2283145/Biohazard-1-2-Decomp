@@ -1,6 +1,7 @@
 /* BOTH GAMES | online > lobby > menus > online_front_end_small.c */
 /* NETWK.BIN: short functions of the online front end. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "object.h"
 #include "capcom/sk_g.h"
@@ -1134,7 +1135,7 @@ void func_00541B30(NetFrontWork *w) {
         if (input_pressed(0xC000C) != 0) {
             request_bank12_sound_by_event(0);
             w->unk43C ^= 1;
-        } else if (input_pressed(0x20) != 0) {
+        } else if (input_pressed(PAD_OK) != 0) {
             request_bank12_sound_by_event(1);
             if (w->unk43C == 0) {
                 w->step2 = 2;
@@ -1142,7 +1143,7 @@ void func_00541B30(NetFrontWork *w) {
             } else {
                 w->step2 = 3;
             }
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             w->step2 = 3;
             request_bank12_sound_by_event(2);
         }
@@ -1223,7 +1224,7 @@ s32 func_00541D90(u8 *w, NetTopList *m) {
     case 0:
         w[0x962] = 1;
         if (cursor_nav_byte((u8 *)&m->cursor, 3, 2) == 0) {
-            if (input_pressed(0x20) != 0) {
+            if (input_pressed(PAD_OK) != 0) {
                 s32 i;
                 s32 ok = 1;
 
@@ -1244,7 +1245,7 @@ s32 func_00541D90(u8 *w, NetTopList *m) {
                     request_bank12_sound_by_event(1);
                 }
             } else {
-                input_pressed(0x10);
+                input_pressed(PAD_BACK);
             }
         }
         break;
@@ -1551,7 +1552,7 @@ void func_00542540(u8 *w) {
 void func_005426D0(u8 *w) {
     switch (w[0xB88F]) {
     case 0:
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             w[0xB88F]++;
             request_bank12_sound_by_event(1);
             *(s16 *)(w + 0xB894) = 6;
@@ -2037,11 +2038,11 @@ s32 func_005431D0(u8 *w) {
     switch (m->state) {
     case 0:
         if (cursor_nav_byte(&m->cursor, 1, 3) == 0) {
-            if (input_pressed(0x20) != 0) {
+            if (input_pressed(PAD_OK) != 0) {
                 m->state = 1;
                 m->unk18 = 2;
             } else {
-                input_pressed(0x10);
+                input_pressed(PAD_BACK);
             }
         }
         break;
@@ -2541,11 +2542,11 @@ s32 input_pressed(s32 mask) {
     if (((D_0062DCE0[0] & 0xF000F) | D_0062DCD8[0]) & mask) {
         return 1;
     }
-    if (mask & 0x20) {
+    if (mask & PAD_OK) {
         if (D_0062DCEA[0] == 0x28) {
             return 1;
         }
-    } else if (mask & 0x10) {
+    } else if (mask & PAD_BACK) {
         if (D_0062DCEA[0] == 0x29) {
             return 1;
         }
@@ -3507,10 +3508,10 @@ void run_popup_menu_cursor(NetWidget *w) {
     case 2:
         draw_popup_menu_and_help(f->unk42F);
         if (cursor_nav_byte(&f->unk42F, (u8)(select_popup_menu_items()[0] - 1), 2) == 0) {
-            if (input_pressed(0x20) != 0) {
+            if (input_pressed(PAD_OK) != 0) {
                 w->step++;
                 request_bank12_sound_by_event(1);
-            } else if (input_pressed(0x10) != 0 || input_pressed(0x8000) != 0) {
+            } else if (input_pressed(PAD_BACK) != 0 || input_pressed(0x8000) != 0) {
                 f->unk438 = 1;
                 w->step = 4;
                 f->unk42D = 7;
@@ -3606,7 +3607,7 @@ void func_00547D10(u8 *w) {
         }
         break;
     case 2:
-        if (input_pressed(0x8010) != 0) {
+        if (input_pressed(0x8000 | PAD_BACK) != 0) {
             m->step++;
             m->timer = 8;
             request_modal_close_by_id_or_all_marker(0x4C);
@@ -3650,12 +3651,12 @@ void msgbox_task_yesno(NetFrontWork *w) {
         }
         break;
     case 2:
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             request_bank12_sound_by_event(1);
             w->unk430++;
             w->unk43F = 1;
             w->unk436 = 4;
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
             request_modal_close_by_id_or_all_marker(0x21);
             clear_task_busy_flag((u8 *)w);
@@ -4504,7 +4505,7 @@ void show_three_line_notice(u8 *obj) {
         w->step++;
         break;
     case 1:
-        if (input_pressed(0x20)) {
+        if (input_pressed(PAD_OK)) {
             w->step++;
         }
         ui_draw_set_color(0);
@@ -4588,7 +4589,7 @@ void show_timed_message(s8 *w) {
     case 1:
         (*(s16 *)(w + 0x16))--;
         if (*(s16 *)(w + 0x16) > 0) {
-            if (*(s16 *)(w + 0x16) < 0xF0 && input_pressed(0x20) != 0) {
+            if (*(s16 *)(w + 0x16) < 0xF0 && input_pressed(PAD_OK) != 0) {
                 w[0xF]++;
                 request_bank12_sound_by_event(1);
                 fade_screen_out(0, 0xA);
@@ -4729,7 +4730,7 @@ extern char D_0062E124[];
 s32 choose_config_and_route(void *w, s8 *s) {
     switch (s[1]) {
     case 0:
-        if (cursor_nav_byte((u8 *)s + BY_GAME(6, 7), 2, 2) == 0 && input_pressed(0x20) != 0) {
+        if (cursor_nav_byte((u8 *)s + BY_GAME(6, 7), 2, 2) == 0 && input_pressed(PAD_OK) != 0) {
             s[1]++;
             *(s32 *)(s + 0x18) = 2;
             request_bank12_sound_by_event(1);
@@ -4817,12 +4818,12 @@ s32 run_confirm_choice_box(NetFrontWork *w, NetConfirm *c, u8 count, u8 kind) {
         }
         break;
     case 2:
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             c->step++;
             request_bank12_sound_by_event(1);
             w->unk43F = 1;
             c->wait = 8;
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             if (kind == 2) {
             } else if (kind == 0) {
                 c->step = 5;
@@ -6754,7 +6755,7 @@ void msgbox_task_notice(s8 *w) {
         }
         break;
     case 2:
-        if (input_pressed(0x8010) != 0) {
+        if (input_pressed(0x8000 | PAD_BACK) != 0) {
             w[0x430]++;
             w[0x431] = 8;
             request_modal_close_by_id_or_all_marker(0x4C);

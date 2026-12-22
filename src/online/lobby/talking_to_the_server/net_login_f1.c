@@ -4,6 +4,7 @@
    _cnet_RecvFromLbs_AnswerBillEstimate is a login answer File 1 ignores (the same code is in Monster Hunter 2's decomp,
    mh2-decomp, CC0, src/lobby/net_login.c; the name is Capcom's, from Monster Hunter's symbol table). */
 #include "common.h"
+#include "menu_ver.h"
 
 /* _cnet_RecvFromLbs_AnswerBillEstimate: message from the lobby server, answer bill estimate.
    The answer to the server's bill estimate (command 0x6189): File 1 does nothing with it.
@@ -85,7 +86,7 @@ void TopInfo_StepNotice(NetSessionTextWork *w) {
                 w->timer = 0;
             }
         } else {
-            if (input_pressed(0x20)) {
+            if (input_pressed(PAD_OK)) {
                 w->step++;
                 request_bank12_sound_by_event(1);
                 fade_screen_out(0, 0xA);

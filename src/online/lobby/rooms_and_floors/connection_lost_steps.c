@@ -2,6 +2,7 @@
 /* NETWK.BIN: the steps shown when the connection ends: the message, the leave sequence and the way back to the front
    end. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "capcom/sk_g.h"
 #include "netwk_front.h"
@@ -220,7 +221,7 @@ void func_005A9280(NetFrontWork *w) {
         }
         break;
     case 8:
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             w->step4 = 0xA;
             request_bank12_sound_by_event(1);
             fade_screen_out(0, 0xA);
@@ -334,7 +335,7 @@ void func_005A9280(NetFrontWork *w) {
         }
         break;
     case 8:
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             w->step4 = 0xA;
             request_bank12_sound_by_event(1);
             fade_screen_out(0, 0xA);
@@ -571,7 +572,7 @@ void func_005BC1E0(void) {
         w->step++;
         break;
     case 5:
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             go_to_screen_9();
         }
         invoke_overlay_callbacks();

@@ -1,6 +1,7 @@
 /* FILE 2 ONLY | online > lobby > friends and mail > message_targets_f2.c */
 /* NETWK.BIN, File 2: the message target dialogs: the name entry's result, the friend picker and its frame. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_widget.h"
 #include "netwk_f2.h"
@@ -61,13 +62,13 @@ s32 MsgTarget_StepFriendPicker(NetF2Work *w, NetF2Dialog *d) {
     if (n != 0) {
         Menu_MoveListCursor(&d->top, &d->sel, n, 7, 0);
     }
-    if (d->count != 0 && input_pressed(0x20) != 0) {
+    if (d->count != 0 && input_pressed(PAD_OK) != 0) {
         d->state++;
         d->step = 0;
         request_bank12_sound_by_event(1);
         strncpy(w->edit.text + 1, tmp_friend_data[d->top + d->sel].id, 8);
         strncpy(w->edit.text + 9, tmp_friend_data[d->top + d->sel].name, 0x10);
-    } else if (input_pressed(0x10) != 0) {
+    } else if (input_pressed(PAD_BACK) != 0) {
         request_bank12_sound_by_event(2);
         return 1;
     } else if (d->count != 0 && input_pressed(0x200) != 0) {

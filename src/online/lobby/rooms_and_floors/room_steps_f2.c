@@ -1,6 +1,7 @@
 /* FILE 2 ONLY | online > lobby > rooms and floors > room_steps_f2.c */
 /* NETWK.BIN, File 2: steps of the area, room list and room screens (screen parts of the front-end work). */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
 #include "netwk_widget.h"
@@ -192,9 +193,9 @@ void LobbyList_StepChoose(NetF2Work *w) {
         w->step3 = 1;
         room_ui_build_tasks(&w->step3);
     case 1:
-        if (input_pressed(0x10) != 0) {
+        if (input_pressed(PAD_BACK) != 0) {
             func_005AB530();
-        } else if (input_pressed(0x20) != 0) {
+        } else if (input_pressed(PAD_OK) != 0) {
             w->step++;
             w->step2 = 0;
             w->step3 = 0;
@@ -327,7 +328,7 @@ void Room_StepStartChoice(NetF2Work *w) {
         } else {
             cursor_nav_byte(&w->unk444, 1, 2);
         }
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             if (w->unk444 != 0) {
                 w->step2 = 2;
                 w->step3 = 0;
@@ -335,7 +336,7 @@ void Room_StepStartChoice(NetF2Work *w) {
                 w->unk45A = 0;
                 request_bank12_sound_by_event(1);
             }
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             if (w->unk456 < 4) {
                 if (w->unk444 == 0) {
                     request_bank12_sound_by_event(2);

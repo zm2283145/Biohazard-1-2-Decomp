@@ -1,6 +1,7 @@
 /* FILE 2 ONLY | online > lobby > rooms and floors > plaza_enter_f2.c */
 /* NETWK.BIN, File 2: choosing a plaza and entering it, with the plaza's entry conditions. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
 #include "netwk_f2.h"
@@ -73,7 +74,7 @@ void PlazaList_StepChoose(NetF2Work *w) {
                 w->menuCursor = 5;
             }
             request_bank12_sound_by_event(9);
-        } else if (input_pressed(0x20) != 0) {
+        } else if (input_pressed(PAD_OK) != 0) {
             w->step2++;
             w->unk98A = 0;
         }

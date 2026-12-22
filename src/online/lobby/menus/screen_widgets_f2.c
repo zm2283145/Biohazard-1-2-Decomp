@@ -2,6 +2,7 @@
 /* NETWK.BIN, File 2: widgets of the lobby screens: message boxes, the yes/no cursor, the clock, text lines, list
    widgets and the tables they are built from. */
 #include "common.h"
+#include "menu_ver.h"
 #include "netwk_f2.h"
 #include "netwk_widget.h"
 #include "capcom/lbnet_proto.h"
@@ -81,7 +82,7 @@ void ServerMessageBox_Run(u8 *w) {
         }
         break;
     case 2:
-        if (input_pressed(0x8010) != 0) {
+        if (input_pressed(0x8000 | PAD_BACK) != 0) {
             m->step++;
             m->timer = 8;
             request_modal_close_by_id_or_all_marker(0x4C);

@@ -2,6 +2,7 @@
 /* NETWK.BIN, File 2: the friends page's dialog (asking the server where a friend is), the user search's steps (finding
    which lobby each of three ids is in), and the widgets of their lists. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
 #include "netwk_widget.h"
@@ -148,11 +149,11 @@ s32 MsgDialog_StepMenu(NetF2Work *w, NetF2Dialog *d) {
         break;
     case 1:
         cursor_nav_byte(d->unkE, 1, 3);
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             d->step++;
             d->timer = 8;
             request_bank12_sound_by_event(1);
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             d->state = 0;
             d->step = 0;
             w->unk443 = 1;

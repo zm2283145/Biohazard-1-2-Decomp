@@ -1,6 +1,7 @@
 /* FILE 2 ONLY | online > lobby > rooms and floors > lobby_dialogs_f2.c */
 /* NETWK.BIN, File 2: the steps and drawing tasks of its lobby message dialogs. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_widget.h"
 #include "netwk_f2.h"
@@ -82,7 +83,7 @@ s32 Mailbox_StepList(NetF2Work *w, NetF2Dialog *d) {
 
     if (cursor_nav_byte(&d->sel, 9, 2) != 0) {
         d->sel = Mailbox_ClampCursor(d->sel, old);
-    } else if (input_pressed(0x20) != 0) {
+    } else if (input_pressed(PAD_OK) != 0) {
         request_bank12_sound_by_event(1);
         switch (d->sel) {
         case 8:
@@ -106,7 +107,7 @@ s32 Mailbox_StepList(NetF2Work *w, NetF2Dialog *d) {
             w->line[d->sel].text[0] = 0;
             break;
         }
-    } else if (input_pressed(0x10) != 0) {
+    } else if (input_pressed(PAD_BACK) != 0) {
         request_bank12_sound_by_event(2);
         return -2;
     }
@@ -320,7 +321,7 @@ s32 FriendList_StepQuestion(NetF2Work *w, NetF2Dialog *d) {
         create_modal_with_choice_cursor(-0x51, &d->u.choice);
         break;
     case 1:
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             if (d->u.choice == 0) {
                 if (d->count != 0) {
                     d->state = 1;
@@ -334,7 +335,7 @@ s32 FriendList_StepQuestion(NetF2Work *w, NetF2Dialog *d) {
                 d->timer = 6;
                 request_modal_close_by_id_or_all_marker(0x4C);
             }
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
             return 1;
         } else if (d->count != 0) {
@@ -374,7 +375,7 @@ s32 FriendPicker_Step(NetF2Work *w, NetF2Dialog *d, NetF2Target *to) {
     if (n != 0) {
         Menu_MoveListCursor(&d->top, &d->sel, n, 7, 0);
     }
-    if (input_pressed(0x20) != 0) {
+    if (input_pressed(PAD_OK) != 0) {
         memset(to, 0, sizeof(NetF2Target));
         strncpy(to->id, tmp_friend_data[d->top + d->sel].id, 8);
         strncpy(to->name, tmp_friend_data[d->top + d->sel].name, 0x10);
@@ -382,7 +383,7 @@ s32 FriendPicker_Step(NetF2Work *w, NetF2Dialog *d, NetF2Target *to) {
         memset(w->entry, 0, sizeof(w->entry));
         return 1;
     }
-    if (input_pressed(0x10) != 0) {
+    if (input_pressed(PAD_BACK) != 0) {
         request_bank12_sound_by_event(2);
         return 1;
     }

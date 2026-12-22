@@ -2,6 +2,7 @@
 /* NETWK.BIN: the screens of a room the player has joined: its menu, the ready question, the member list and the leave
    flow. */
 #include "common.h"
+#include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "capcom/sk_g.h"
 #include "netwk_front.h"
@@ -303,13 +304,13 @@ void service_room_ready_menu(u8 *obj) {
     softkbd_try_open();
     if (run_chat_line() == 0) {
         w[0x98A] = 1;
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             w[0xF]++;
             w[0x10] = 0;
             request_bank12_sound_by_event(1);
             *(s16 *)(w + 0x16) = 8;
             w[0x98A] = 0;
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
             w[0x8FF] = 1;
             w[0x98A] = 0;
@@ -335,13 +336,13 @@ void service_room_ready_menu(u8 *obj) {
         if (open_chat_line_on_key() != 0) {
             return;
         }
-        if (input_pressed(0x20) != 0) {
+        if (input_pressed(PAD_OK) != 0) {
             w[0xF]++;
             w[0x10] = 0;
             request_bank12_sound_by_event(1);
             *(s16 *)(w + 0x16) = 8;
             w[0x962] = 0;
-        } else if (input_pressed(0x10) != 0) {
+        } else if (input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
             w[0x8D6] = 1;
             w[0x962] = 0;
@@ -1486,7 +1487,7 @@ void prepare_ctx_state_machine(u8 *w, s32 other) {
         func_005BAD00(w, other);
         break;
     case 1:
-        if (input_pressed(0x20) != 0 || input_pressed(0x10) != 0) {
+        if (input_pressed(PAD_OK) != 0 || input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
             restore_frontend_after_member_modes((s8 *)w);
         } else if (input_pressed(0x400) != 0 || input_pressed(0x800) != 0) {
