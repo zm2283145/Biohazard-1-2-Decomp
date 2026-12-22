@@ -2385,7 +2385,7 @@ create_active_type83_proxy = 0x00595F30; // type:func guess
 Zone_CreateKind86 = 0x00595FF0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 reproject_only_proxy_corners_one = 0x005960A0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
+// src: BEHAVIOUR runs a character's action 3 (hurt) by its step; unknown steps go back to standing
 actor_action_three_secondary_dispatch = 0x005961F0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 actor_action_four_secondary_dispatch = 0x00596660; // type:func

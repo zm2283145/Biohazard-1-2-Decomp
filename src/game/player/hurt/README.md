@@ -72,6 +72,7 @@ Drafts that do not match the game yet: `tick_secondary_three_surface_selected_fa
 | Function | What it does |
 |---|---|
 | `enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate` | A player dying without a motion: health 0, leaves the room, and our own player makes sound 0 |
+| `actor_action_three_secondary_dispatch` | Runs a character's action 3 (hurt or knocked about) by its step; unknown steps go back to standing |
 | `actor_action_four_secondary_dispatch` | Runs a character's action 4 (dying) by its step: puts the item in hand away and drops what it carries first |
 
 ### [shove_copies_f2.c](shove_copies_f2.c)
