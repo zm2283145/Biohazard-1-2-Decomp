@@ -21,4 +21,14 @@
 #define MSGBLOCK_SIZE 0x1084
 #endif
 
+/* The menus' confirm and back buttons in the pressed mask. Japan confirms with 0x20 and goes back with 0x10; the US
+   and PAL builds swap the two. tools/region_objects.py builds their menus with MENU_BUTTONS_WEST. */
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL) || defined(MENU_BUTTONS_WEST)
+#define PAD_OK 0x10
+#define PAD_BACK 0x20
+#else
+#define PAD_OK 0x20
+#define PAD_BACK 0x10
+#endif
+
 #endif

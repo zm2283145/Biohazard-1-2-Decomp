@@ -242,7 +242,8 @@ def object_functions(obj, members, elf, mapped_ro=None, data=b""):
 
 
 REGION_DEFINES = {("f1", "US"): " -DVERSION_F1_US", ("f1", "PAL"): " -DVERSION_F1_PAL",
-                  ("f2", "US"): " -DNETFRONT_REGIONAL", ("f2", "PAL"): " -DNETFRONT_REGIONAL"}
+                  ("f2", "US"): " -DNETFRONT_REGIONAL -DMENU_BUTTONS_WEST",
+                  ("f2", "PAL"): " -DNETFRONT_REGIONAL -DMENU_BUTTONS_WEST"}
 
 
 def regional_functions(game, elf, module, rows, region):

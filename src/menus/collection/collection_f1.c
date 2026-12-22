@@ -1,6 +1,7 @@
 // cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* FILE 1 ONLY | menus > collection > collection_f1.c */
 #include "common.h"
+#include "menu_ver.h"
 #include "syssave.h"
 #include "demopages.h"
 #include "options.h"
@@ -593,7 +594,7 @@ void step_disc_source_screen(void *unused, u16 pressed) {
         }
         break;
     case 2:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             switch_file_source_hdd_or_disc(gFilesFromHddOption[0]);
             SUB->step = 3;
@@ -1228,7 +1229,7 @@ void step_options_menu(DemoTask *w, u16 pressed, u16 held) {
         }
         goto draw;
     case 3:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             if (OPT->cursor != OPT->itemCount - 1) {
                 OPT->cursor = OPT->itemCount - 1;
@@ -1240,7 +1241,7 @@ void step_options_menu(DemoTask *w, u16 pressed, u16 held) {
                 goto draw;
             }
         }
-        if (pressed & 0x20) {
+        if (pressed & PAD_OK) {
             request_bank_twelve_sound_by_event(4);
             OPT->timer = 10;
             AreaFade_Start(9);
@@ -1475,7 +1476,7 @@ void step_pad_settings_screen(DemoTask *w, u16 pressed, u16 held) {
         }
         break;
     case 2:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             SUB->step++;
         } else if (pressed & 0x4000) {
@@ -1690,7 +1691,7 @@ void step_sound_settings_screen(DemoTask *w, u16 pressed, u16 held) {
         (*step)++;
         /* falls through */
     case 3:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             stop_three_stream_channels();
             SUB->step++;
@@ -1886,7 +1887,7 @@ void step_brightness_screen(DemoTask *w, u16 pressed, u16 held) {
         SUB->step++;
         break;
     case 3:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             SUB->step++;
         } else if (pressed & 0x4000) {
@@ -2061,7 +2062,7 @@ void step_position_screen(DemoTask *w, u16 pressed, u16 held) {
         }
         break;
     case 2:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             SUB->step++;
         } else {
@@ -2228,10 +2229,10 @@ void step_save_data_screen(DemoTask *w, u16 pressed, u16 held) {
         }
         break;
     case 2:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             SUB->step = 8;
-        } else if (pressed & 0x20) {
+        } else if (pressed & PAD_OK) {
             switch (SUB->line) {
             case 0:
                 request_bank_twelve_sound_by_event(4);
@@ -4228,13 +4229,13 @@ void func_00551F80(DemoTask *w, u16 pressed, u16 held) {
         (*step)++;
         /* falls through */
     case 1:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             set_active_font_no_shadow(0);
             return_to_main_menu(w);
             break;
         }
-        if (pressed & 0x20) {
+        if (pressed & PAD_OK) {
             request_bank_twelve_sound_by_event(4);
             RECORDS->page = 0;
             RECORDS->scroll = 0;
@@ -4262,7 +4263,7 @@ void func_00551F80(DemoTask *w, u16 pressed, u16 held) {
         func_00552410(D_0023BE40);
         break;
     case 2:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             *step = 1;
             request_bank_twelve_sound_by_event(1);
         }
@@ -4296,7 +4297,7 @@ void func_00551F80(DemoTask *w, u16 pressed, u16 held) {
         func_00552840(D_0023BE40);
         break;
     case 3:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             RECORDS->step = 1;
         }
@@ -4330,7 +4331,7 @@ void func_00551F80(DemoTask *w, u16 pressed, u16 held) {
         func_00552840(D_0023BE40);
         break;
     case 4:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             *step = 1;
         }
         func_00552840(D_0023BE40);

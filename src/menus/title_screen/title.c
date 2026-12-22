@@ -1,6 +1,7 @@
 // cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | menus > title screen > title.c */
 #include "common.h"
+#include "menu_ver.h"
 #include "options.h"
 #include "task.h"
 #include "sce.h"
@@ -938,13 +939,13 @@ void run_main_menu(TitleWork *w) {
         }
         break;
     case 5:
-        if (++w->timer >= 0x708 || (w->pressed & 0x10)) {
+        if (++w->timer >= 0x708 || (w->pressed & PAD_BACK)) {
             /* back to the title (cancel, or 30 seconds untouched) */
             request_bank_twelve_sound_by_event(1);
             w->sub = 8;
             w->timer = 0x14;
             AreaFade_Start(7);
-        } else if (w->pressed & 0x20) {
+        } else if (w->pressed & PAD_OK) {
             w->chosenEntry = w->cursor;
             if (IS_ATTRACT_ENTRY(w->cursor)) {
                 w->savedChoice = 0;
@@ -1304,7 +1305,7 @@ void run_single_player_entry(TitleWork *w) {
         }
         break;
     case 2:
-        if (++w->timer >= 0x708 || (w->pressed & 0x10)) {
+        if (++w->timer >= 0x708 || (w->pressed & PAD_BACK)) {
             request_bank_twelve_sound_by_event(1);
             w->sub = 6;
             w->timer = 0x14;
@@ -1314,7 +1315,7 @@ void run_single_player_entry(TitleWork *w) {
         if (w->held != 0) {
             w->timer = 0;
         }
-        if (w->pressed & 0x20) {
+        if (w->pressed & PAD_OK) {
             gBootInfo[1] = 0;
 #ifdef VERSION_F2
             w->savedChoice = w->cursor;
@@ -1856,7 +1857,7 @@ void run_menu_entry_2(TitleWork *w) {
         }
         break;
     case 2:
-        if (++w->timer >= 0x708 || (w->pressed & 0x10)) {
+        if (++w->timer >= 0x708 || (w->pressed & PAD_BACK)) {
             request_bank_twelve_sound_by_event(1);
             w->sub = 6;
             w->timer = 0x14;
@@ -1866,7 +1867,7 @@ void run_menu_entry_2(TitleWork *w) {
         if (w->held != 0) {
             w->timer = 0;
         }
-        if (w->pressed & 0x20) {
+        if (w->pressed & PAD_OK) {
             w->sub++;
             w->timer = 0x14;
             w->step = 0;
@@ -2075,7 +2076,7 @@ void run_select_state_machine(TitleWork *w) {
         } else if ((s->nav & 4) && s->sel == 1) {
             play_bank_sound_default(2, 0);
             s->sel = 0;
-        } else if (s->pressed & 0x20) {
+        } else if (s->pressed & PAD_OK) {
             play_bank_sound_default(0, 0);
             func_001C0940(3, 4);
             s->state = 4;
@@ -2693,7 +2694,7 @@ void run_scenario_step(TitleWork *w, SelectWork *s) {
             show_scenario_item_list(s);
             request_bank_twelve_sound_by_event(2);
             break;
-        } else if (s->pressed & 0x10) {
+        } else if (s->pressed & PAD_BACK) {
             hide_scenario_wheel_arrows(s);
             request_bank_twelve_sound_by_event(1);
             s->unk24 = 1;
@@ -2702,7 +2703,7 @@ void run_scenario_step(TitleWork *w, SelectWork *s) {
             AreaFade_Start(7);
             configure_stream_channel_level_ramp(0, 0, 0x14);
             break;
-        } else if (s->pressed & 0x20) {
+        } else if (s->pressed & PAD_OK) {
             hide_scenario_wheel_arrows(s);
             request_bank_twelve_sound_by_event(7);
             s->sel = 4;
@@ -3763,14 +3764,14 @@ void run_character_step(TitleWork *w, SelectWork *s) {
                         request_bank_twelve_sound_by_event(2);
                     }
                 }
-                if (s->pressed & 0x10) {
+                if (s->pressed & PAD_BACK) {
                     func_00545A70(s);
                     request_bank_twelve_sound_by_event(1);
                     s->unk24 = 1;
                     s->sel = 4;
                     s->timer2 = 0x14;
                     AreaFade_Start(7);
-                } else if (s->pressed & 0x20) {
+                } else if (s->pressed & PAD_OK) {
                     func_00545A70(s);
                     request_bank_twelve_sound_by_event(w->cursor + 8);
                     s->sel = 3;
@@ -4287,13 +4288,13 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
                 s->sel++;
                 break;
             }
-            if (s->pressed & 0x10) {
+            if (s->pressed & PAD_BACK) {
                 s->sel = 3;
                 break;
             }
             break;
         case 2:
-            if (s->pressed & 0x10) {
+            if (s->pressed & PAD_BACK) {
                 go_to_character_step(s);
                 break;
             }
@@ -4335,7 +4336,7 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
                 change_debug_number(w);
                 break;
             case 3:
-                if (s->pressed & 0x20) {
+                if (s->pressed & PAD_OK) {
                     s->sel++;
                     break;
                 }
@@ -4449,14 +4450,14 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
         } else if ((s->nav & 2) && w->unkD[1] == 0) {
             w->unkD[1]++;
             request_bank_twelve_sound_by_event(2);
-        } else if (s->pressed & 0x20) {
+        } else if (s->pressed & PAD_OK) {
             request_bank_twelve_sound_by_event(4);
             s->anim[4] = 2;
             s->anim[1] = 2;
             s->anim[2] = 2;
             s->timer2 = 3;
             s->sel++;
-        } else if (s->pressed & 0x10) {
+        } else if (s->pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             s->unk24 = 1;
             s->anim[4] = 2;
@@ -4558,11 +4559,11 @@ void run_difficulty_step(TitleWork *w, SelectWork *s) {
                     w->cursor = (w->cursor - 1) & 3;
                 }
             }
-            if (w->pressed & 0x10) {
+            if (w->pressed & PAD_BACK) {
                 go_to_partner_step(s);
                 return;
             }
-            if (w->pressed & 0x20) {
+            if (w->pressed & PAD_OK) {
                 s->sel = 3;
             }
             break;
@@ -4655,7 +4656,7 @@ void run_difficulty_step(TitleWork *w, SelectWork *s) {
         } else if ((s->nav & 2) && w->unkD[1] != w->unkD[2] - 1) {
             w->unkD[1]++;
             request_bank_twelve_sound_by_event(2);
-        } else if (s->pressed & 0x20) {
+        } else if (s->pressed & PAD_OK) {
             request_bank_twelve_sound_by_event(4);
             configure_stream_channel_level_ramp(0, 0, 0x1C);
             switch (w->unkD[2]) {
@@ -4669,7 +4670,7 @@ void run_difficulty_step(TitleWork *w, SelectWork *s) {
                 SELECT_ANIM_OUT(s, w, 6, s->sel + 1);
                 break;
             }
-        } else if (s->pressed & 0x10) {
+        } else if (s->pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             s->unk24 = 1;
             switch (w->unkD[2]) {
@@ -5674,14 +5675,14 @@ void func_0054C370(DemoPages *p, void *task) {
         p->page++;
         p->choice = 1;
     case 1:
-        if (p->pressed & 0x10) {
+        if (p->pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(3);
             if (p->choice == 1) {
                 p->page = 100;
                 break;
             }
             p->choice = 1;
-        } else if (p->pressed & 0x20) {
+        } else if (p->pressed & PAD_OK) {
             request_bank_twelve_sound_by_event(3);
             if (p->choice == 0) {
                 switch (get_install_check_result()) {
@@ -5720,14 +5721,14 @@ void func_0054C370(DemoPages *p, void *task) {
         }
         break;
     case 2:
-        if (p->pressed & 0x10) {
+        if (p->pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(3);
             if (p->choice == 1) {
                 p->page = 100;
                 break;
             }
             p->choice = 1;
-        } else if (p->pressed & 0x20) {
+        } else if (p->pressed & PAD_OK) {
             request_bank_twelve_sound_by_event(3);
             if (p->choice == 0) {
                 p->page++;
@@ -5777,7 +5778,7 @@ void func_0054C370(DemoPages *p, void *task) {
             p->elapsed += *(volatile s32 *)&ps2_v_counter - p->last;
         }
         p->last = ps2_v_counter;
-        if (p->pressed & 0x10) {
+        if (p->pressed & PAD_BACK) {
             p->page++;
             p->choice = 1;
             break;
@@ -5805,14 +5806,14 @@ void func_0054C370(DemoPages *p, void *task) {
         break;
     case 5:
         p->last = ps2_v_counter;
-        if (p->pressed & 0x10) {
+        if (p->pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(3);
             if (p->choice == 1) {
                 p->page--;
                 break;
             }
             p->choice = 1;
-        } else if (p->pressed & 0x20) {
+        } else if (p->pressed & PAD_OK) {
             request_bank_twelve_sound_by_event(3);
             if (p->choice == 0) {
                 p->page = 10;
