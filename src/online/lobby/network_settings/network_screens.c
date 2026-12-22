@@ -135,6 +135,137 @@ s32 net_ready_flag_get(void) {
     return (D_0068C601[0] & 1) == 0 ? 2 : 1;
 }
 
+#ifndef VERSION_F2
+extern s8 D_0023BD3C;
+extern u8 D_0068C600[];
+void Ncm_spr_TITLE_set(void);
+void Ncm_spr_MESS_SET(void);
+void Ncm_spr_MENU_SET(s8 a, s8 b);
+void Ncm_menu_disp_req(u8 id);
+
+/* The network start screen's three-way menu: opens once the screens are ready, moves the cursor up and down over
+   the entries that are on (the second needs the network to have been up once, the third CNFile's byte 0x960), and
+   on confirm returns the entry picked plus 1; -1 for cancel. The settings block is read through a pointer kept for the
+   whole function, as the original keeps it in a saved register.
+   File 1 only. */
+s32 run_net_start_menu(void) {
+    s8 *cfg = (s8 *)CNFile;
+    s32 r = 0;
+    s32 pad;
+    s32 c;
+
+    switch (net_common_w.step) {
+    case 0:
+        if (close_net_screens_when_ready() != 0) {
+            D_0068C600[0] = 0;
+            net_common_w.step++;
+            Net_fade_kill();
+            Net_setBGcolor(0);
+        }
+        break;
+    case 1:
+        if (net_ready_flag_get() != 0) {
+            net_common_w.step++;
+            net_common_w.wait = 0xA;
+            Ncm_spr_BG_set();
+            Ncm_spr_TITLE_set();
+            Ncm_spr_MESS_SET();
+            Ncm_spr_MENU_SET(2, 0);
+            empty_network_screen_step();
+        }
+        break;
+    case 2:
+        Ncm_mssage_disp_req(0x36);
+        Ncm_menu_disp_req(1);
+        if (net_common_w.wait == 0) {
+            pad = read_pad_presses();
+            if (pad & 2) {
+                c = net_common_w.cursor;
+                for (;;) {
+                    c++;
+                    switch (c) {
+                    case 1:
+                        if (cfg[NETWORK_UP_ONCE] != 0) {
+                            play_cursor_sound();
+                            net_common_w.cursor = c;
+                            goto moved;
+                        }
+                        continue;
+                    case 2:
+                        if (cfg[0x960] != 0) {
+                            play_cursor_sound();
+                            net_common_w.cursor = c;
+                            goto moved;
+                        }
+                        continue;
+                    }
+                    break;
+                }
+            } else if (pad & 1) {
+                c = net_common_w.cursor;
+                for (;;) {
+                    c--;
+                    switch (c) {
+                    case 0:
+                        play_cursor_sound();
+                        net_common_w.cursor = c;
+                        goto moved;
+                    case 1:
+                        if (cfg[NETWORK_UP_ONCE] != 0) {
+                            play_cursor_sound();
+                            net_common_w.cursor = c;
+                            goto moved;
+                        }
+                        continue;
+                    }
+                    break;
+                }
+            }
+        moved:
+            Ncm_mssage_disp_req(net_common_w.cursor + 0x2D);
+            if (is_confirm_pressed() != 0) {
+                D_0023BD3C = 0;
+                Ncm_spr_kill(0x200);
+                Ncm_spr_kill(2);
+                Ncm_spr_kill(4);
+                switch (net_common_w.cursor) {
+                case 0:
+                case 1:
+                case 2:
+                    net_common_w.step++;
+                    break;
+                }
+            } else if (is_cancel_pressed() != 0) {
+                net_common_w.step = 0x1E;
+            }
+        } else {
+            net_common_w.wait--;
+        }
+        break;
+    case 3:
+        net_common_w.step++;
+    case 4:
+        r = net_common_w.cursor + 1;
+        Ncm_spr_kill(0x80);
+        Ncm_spr_kill(0x100);
+        break;
+    case 5:
+        net_common_w.step++;
+        Ncm_spr_kill(0x80);
+        Ncm_spr_kill(0x100);
+    case 6:
+        r = -1;
+        break;
+    case 0x1E:
+        net_common_w.step++;
+        Ncm_spr_kill_all();
+    case 0x1F:
+        r = -1;
+        break;
+    }
+    return r;
+}
+#endif
 /* The join screen's yes or no question: opens the dialog once the screens are ready, with the cursor on no, moves it
    with up and down, and fades the screen out on yes. Returns 1 for yes, -1 for no or cancel, 0 while the dialog is
    open.
