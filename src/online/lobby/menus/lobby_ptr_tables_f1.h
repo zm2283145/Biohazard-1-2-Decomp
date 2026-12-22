@@ -917,7 +917,7 @@ void func_0058B3D0();
 s32 func_00596D80();
 s32 func_00597410();
 s32 func_00597570();
-void func_00597740();
+void run_net_settings_save_screen();
 s32 func_005982C0();
 s32 func_00598800();
 void func_005B0E70();

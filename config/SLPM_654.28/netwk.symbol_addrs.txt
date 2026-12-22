@@ -1748,6 +1748,8 @@ run_dnas_reconnect_yes_no = 0x0058ABC0; // type:func
 save_and_check_net_settings_card = 0x00591C30; // type:func
 // src: BEHAVIOUR finds a usable memory card and loads the saved network settings from it
 load_net_settings_from_card = 0x005C6600; // type:func
+// src: BEHAVIOUR the settings screen's save path: checks the card, asks, saves the settings or says why it cannot
+run_net_settings_save_screen = 0x00597740; // type:func
 // src: BEHAVIOUR shows the yes/no dialog and returns the choice
 run_join_yes_no = 0x0058B040; // type:func
 // src: MH1-SYM 0x002687C0

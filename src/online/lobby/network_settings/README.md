@@ -178,6 +178,7 @@ Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check scre
 |---|---|
 | `func_005982C0` | Opens the netcnf library and reads the settings list; -1 on failure, 1 once done |
 | `func_00597410` | Closes the netcnf screens and, once the network is ready, resets the sequence's state |
+| `run_net_settings_save_screen` | The settings screen's save path: a test save to check the card, then asks whether to save, saves and checks the settings, or says why it cannot; 1 when done, -1 when given up (File 1 only) |
 
 ### [network_text.c](network_text.c)
 
