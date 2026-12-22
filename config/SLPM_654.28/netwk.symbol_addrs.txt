@@ -3844,6 +3844,8 @@ __cnet_SendReq_MatchBattleCode = 0x00560500; // type:func
 __cnet_SendReq_MatchMcsIpAddr = 0x00560540; // type:func
 // src: BEHAVIOUR draws the countdown in two full-width digits
 Net_DrawCountdown = 0x00595320; // type:func
+// src: BEHAVIOUR the same code as DEMO.BIN draw_select_pictures, drawing through the lobby sprite calls
+draw_lobby_pictures = 0x005D5070; // type:func
 // src: BEHAVIOUR the scaled sprite with a second packet header
 Sprite_DrawScaledAlt = 0x005D5520; // type:func
 // src: BEHAVIOUR undoes the XOR scrambling and checks the sum

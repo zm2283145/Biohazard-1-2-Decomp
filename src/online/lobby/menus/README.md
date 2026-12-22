@@ -662,6 +662,14 @@ Drafts that do not match the game yet: `func_00566820`.
 |---|---|
 | `Lobby_RunScrollBar` | Widget task: a scroll bar, its length the share of the rows shown and its top at the first row shown |
 
+### [select_pictures_f1.c](select_pictures_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `draw_lobby_pictures` | The same code as DEMO.BIN's draw_select_pictures: draws n screen elements' pictures, with the blend mode by kind, mirrored or as two triangles, or a plain rectangle when there is no texture |
+
 ### [title_wait_f2.c](title_wait_f2.c)
 
 **File 2 only.**
