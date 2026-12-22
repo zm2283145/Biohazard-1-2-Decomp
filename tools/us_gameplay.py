@@ -1339,9 +1339,10 @@ def find_placements(functions, overlay, base, size, game=None):
 
 
 def pal_layouts(early, late):
-    """Choose one layout per source file. Keep every existing placement and its references."""
+    """Choose one layout per source file. Keep every existing placement and the addresses it refers to. A label
+    the two builds name differently (VER_LABEL) at the same address is the same reference."""
     def index(rows):
-        return {(f.source, f.name): (start, len(f.code), refs) for start, f, refs in rows}
+        return {(f.source, f.name): (start, len(f.code), sorted(refs.values())) for start, f, refs in rows}
 
     before, after = index(early), index(late)
     added = {source for source, name in after.keys() - before.keys()}

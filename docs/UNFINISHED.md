@@ -15,7 +15,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Game: camera | [2](unfinished/file1.md#game-camera) | [1](unfinished/file2.md#game-camera) | 3 | 13 | 38% |
 | Game: combat | [6](unfinished/file1.md#game-combat) | [9](unfinished/file2.md#game-combat) | 8 | 21 | 48% |
 | Game: effects | [6](unfinished/file1.md#game-effects) | [16](unfinished/file2.md#game-effects) | 4 | 107 | 25% |
-| Game: enemies | [76](unfinished/file1.md#game-enemies) | [221](unfinished/file2.md#game-enemies) | 40 | 2,191 | 35% |
+| Game: enemies | [76](unfinished/file1.md#game-enemies) | [221](unfinished/file2.md#game-enemies) | 40 | 2,191 | 36% |
 | Game: game flow | [18](unfinished/file1.md#game-game-flow) | [31](unfinished/file2.md#game-game-flow) | 17 | 203 | 26% |
 | Game: items | [13](unfinished/file1.md#game-items) | [25](unfinished/file2.md#game-items) | 7 | 238 | 32% |
 | Game: not sorted yet | [69](unfinished/file1.md#game-not-sorted-yet) | [193](unfinished/file2.md#game-not-sorted-yet) | 52 | 867 | 24% |
@@ -65,7 +65,7 @@ to understand the game.
 
 A shared function that both games build counts once under *Finished C*.
 
-Over the whole game: 4,382 of the games' own 11,816 finished functions are readable (37.1%).
+Over the whole game: 4,383 of the games' own 11,816 finished functions are readable (37.1%).
 
 To search this list on your own computer, without a disc: `python3 -I tools/todo.py enemies`.
 
