@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > not sorted yet > not_sorted_yet_f1.c */
+/* BOTH GAMES | game > not sorted yet > not_sorted_yet_51.c */
 /* GAME.BIN (File 1): guarded drafts, second set. Each sits under NON_MATCHING with one line on what differs; the
    original assembly still builds. */
 
@@ -115,6 +115,8 @@ void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 
 #define DOOR_MATRIX(d) ((f32 *)(D_00470090 + ((d)->model << 6) + 0xB20))
 #define DOOR_REACH 168.0f
+
+#ifdef VERSION_F1
 
 /* Gives the bits of a flag word that are in the mask. A helper, not a plain `&`: written this way it gives the
    original's operand order.
@@ -257,6 +259,7 @@ void func_00550220(u8 opener, s32 doorId, DoorActor *a) {
     *(Vec3 *)a->startPos = *(Vec3 *)a->pos;
     a->atDoor = 1;
 }
+#endif
 u16 random_number(s32 n);
 extern u16 gOptionsScenario[];
 
@@ -323,6 +326,7 @@ void update_local_actor_resource_pose_pitch_candidate(ReadyActor *o, s32 aiming)
    character test).
    File 1 only. */
 #ifdef NON_MATCHING /* the first 0x16c bytes match; after that the original has 16 more words: a nop in the delay slot after the act[1] test and an explicit branch after the character == 0 test, which ours folds away */
+#ifdef VERSION_F1
 s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(ReadyActor *o) {
     s32 character;
     s32 item;
@@ -394,6 +398,7 @@ s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(Re
         return 0;
     }
 }
+#endif
 #endif
 
 /* A key of a move: the offset it reaches and the frame it is reached at (a negative frame ends the list). */
@@ -475,6 +480,7 @@ typedef struct {
 extern s16 *D_00707390[];       /* per attacker kind: its table by hit code and distance band (value, class) */
 extern s16 D_00700090[];        /* per hit code: its base percentage */
 
+#ifdef VERSION_F1
 /* Works out the damage of a hit `rec` from `attacker` on `victim` (scaled by `scale`) and the class of reaction it
    asks for (0 to 2, written to `reactionOut`).
    File 1 only. */
@@ -545,9 +551,11 @@ s32 Hit_ComputeDamage(ContactActor *attacker, ContactActor *victim,
     }
     return result;
 }
+#endif
 
 extern s16 D_007074B0[];
 
+#ifdef VERSION_F1
 /* As Hit_ComputeDamage, for the attackers whose table is the flat D_007074B0 (by hit code and distance band, no
    per-kind table). A record from 200 on gives its own power unscaled.
    File 1 only. */
@@ -611,6 +619,7 @@ s32 Hit_ComputeDamageFromFlatTable(ContactActor *attacker, ContactActor *victim,
     }
     return result;
 }
+#endif
 
 /* A thrown pose effect (a pose work record) as its flight task sees it. */
 typedef struct {
@@ -654,6 +663,7 @@ void clear_pose_work_active_and_render_flags_then_return_pool_record(PoseShot *o
    A draft: 123 of the original's instructions differ (the loop's early exit and the vector zeroing).
    File 1 only. */
 #ifdef NON_MATCHING /* REG-ONLY, 123 words off, confidence high: asm read in full; the loop's early exit and the vector zeroing are laid out differently; next: try a pointer walk over the replacement table */
+#ifdef VERSION_F1
 void Shot_FlyStraightThenReplace(PoseShot *o) {
     f32 step[3] = { 0.0f, 0.0f, 0.0f };
     u8 i;
@@ -718,6 +728,7 @@ void Shot_FlyStraightThenReplace(PoseShot *o) {
     }
 }
 #endif
+#endif
 
 /* A character or enemy standing in a door's trigger zone, as the zone code sets it up. */
 typedef struct {
@@ -776,6 +787,7 @@ void func_003404F0(f32 *out, const f32 *a, const f32 *b);
    A draft: 42 of the original's instructions differ (the order of the door stores per case).
    File 1 only. */
 #ifdef NON_MATCHING /* REG-ONLY, 42 words off, confidence high: asm and jump table read in full; the original writes the repeated door-actor stores per case in a different order; next: reorder the four stores of the first switch */
+#ifdef VERSION_F1
 void Zone_StartDoorWalkFromKind1(ProxyZone *z) {
     ZoneActor *a = z->who;
     f32 mat[16];
@@ -856,6 +868,7 @@ void Zone_StartDoorWalkFromKind1(ProxyZone *z) {
     }
 }
 #endif
+#endif
 
 /* A door's definition as the zone code reads it. */
 typedef struct {
@@ -898,6 +911,7 @@ typedef struct {
     s32 shape;                  /* 0x54: its entry in D_0023A8F0 */
 } DoorProxyZone;
 
+#ifdef VERSION_F1
 /* Hands the character standing in a door's trigger zone the door's motion and facing; this machine's own character
    also marks the door as seen and notes the room it is going to. Other types do nothing.
    File 1 only. */
@@ -940,6 +954,7 @@ void DoorZone_TouchPrompt(DoorProxyZone *z) {
         set_missing_session_flag((door->flagRef & 0xF000) >> 12, door->flagRef & 0x1FF);
     }
 }
+#endif
 
 extern u8 gNetMsg[];
 extern u8 D_006DC780[];
@@ -948,6 +963,7 @@ s32 is_session_submode_1_or_2();
 void encode_float_xyz(f32 *xyz, u8 *out, s32 a, u8 *b);
 void Enemy_PublishNetMessage(Thing *t);
 
+#ifdef VERSION_F1
 /* Records a change to an enemy's set entry (its new room, and for event 0x33 the position it was last at) in the
    shared message and tells the other players; only in an online game when the enemy is not scripted.
    File 1 only. */
@@ -978,6 +994,7 @@ void EnemySet_RecordRoomChangeAndTell(Thing *t, s32 room, s8 kind) {
         Enemy_PublishNetMessage(t);
     }
 }
+#endif
 
 /* match: called with the pointer itself (the callee takes its low byte) */
 s32 unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(void *id, u8 *a, u8 *b, u8 *c);
@@ -986,7 +1003,7 @@ s8 Enemy_PickRoutePoint(f32 *pos, s8 to, s8 from);
 /* Moves an enemy's set entry to the room and place a door link leads to (a point of that room's route, or where it
    was when there is none) and tells the other players; event 0x23 also carries v, the place and the route node.
    Only in an online game when the enemy is not scripted and the link leads somewhere.
-   File 1 only. */
+   Both games. */
 void EnemySet_MoveThroughLinkAndTell(Thing *t, void *link, s8 kind, s16 v) {
     EnemySet *rec;
     f32 pos[3];
@@ -1083,6 +1100,7 @@ void Effect_PushPartTowardCamera();
    A draft: 109 of the original's instructions differ (the original copies the offset as a doubleword and a word).
    File 1 only. */
 #ifdef NON_MATCHING /* REG-ONLY, 109 words off, confidence high: asm read in full; the original keeps the piece and program pointers in saved registers and copies the vector as a doubleword and a word; next: copy the offset with a struct assignment */
+#ifdef VERSION_F1
 s32 apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate(JointProgram *p, EffectPiece *piece, s32 index) {
     PieceChannels ch;
     f32 offset[3];
@@ -1134,6 +1152,7 @@ s32 apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_ca
     piece->scale[2] = ch.scale[2];
     return 1;
 }
+#endif
 #endif
 
 /* A task running the delayed ten-channel curve (its start fields). */
@@ -1197,6 +1216,7 @@ static inline s16 Turn16(u32 deg) {
 /* Turns a bound room model about its vertical axis (10 degrees less each frame, starting from -12) and writes the
    matrix back to the model when the task is released.
    File 1 only. */
+#ifdef VERSION_F1
 /* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
 void Task_TurnRoomModelAboutY(SlotTask *t) {
     f32 rot[16];
@@ -1230,6 +1250,7 @@ void Task_TurnRoomModelAboutY(SlotTask *t) {
         break;
     }
 }
+#endif
 #pragma pop
 
 /* match: the sum as a call keeps the matrix height as the first operand.
@@ -1243,6 +1264,7 @@ static inline f32 Raised(f32 height, f32 rise) {
 /* Lifts a bound room model along a curve of key frames picked by the task (up and down), ends the task at the last
    key and releases the model.
    File 1 only. */
+#ifdef VERSION_F1
 /* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
 void Task_LiftRoomModelByCurve(SlotTask *t) {
     u8 *base = D_00470090;
@@ -1285,6 +1307,7 @@ void Task_LiftRoomModelByCurve(SlotTask *t) {
         break;
     }
 }
+#endif
 #pragma pop
 
 void *memset(void *p, s32 c, u32 n);
@@ -1308,6 +1331,7 @@ void display_at_most_two_resource_pointer_lines_at_coordinates_candidate(u8 **li
 void CodeEntry_RedrawLine(DigitEntry *j);
 void CodeEntry_WriteGlyphs(DigitEntry *j);
 #ifdef NON_MATCHING /* 106 against 104 instructions, about 68 words differ (the second function has its body written out): the original turns the digit-down and cursor-left tests into a set-less-than plus branch with the subtract in the delay slot, where this compiles a branch-on-greater-than with an empty delay slot (2 extra nops), and the digit address adds its operands in the other order (3 words) */
+#ifdef VERSION_F1
 /* Reads the pad for a four-digit entry (up and down change the digit under the cursor, left and right move it, one
    button confirms and another cancels to step `cancelStep`), then redraws the digits with `redraw` and shows the
    message.
@@ -1397,6 +1421,7 @@ void CodeEntry_EditDigitsAndWriteGlyphs(DigitEntry *j, s32 max, s32 cancelStep, 
     display_at_most_two_resource_pointer_lines_at_coordinates_candidate(D_0070E2A4, 1, 1, 0x50, 0x198);
 }
 #endif
+#endif
 #undef MATS_SLOT
 s32 func_00346C50(f32 *from, f32 *to);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
@@ -1411,6 +1436,7 @@ void EvFlag_PutAsOurs(s32 id, s32 on);
 /* Turns a bound room model about its vertical axis along a curve of key angles (in radians); at the start it sets
    event flag 134 and sounds 167, at the end it writes the matrix back to the model and releases the task.
    File 1 only. */
+#ifdef VERSION_F1
 /* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
 void Task_TurnRoomModelByCurve(SlotTask *t) {
     f32 rot[16];
@@ -1459,6 +1485,7 @@ void Task_TurnRoomModelByCurve(SlotTask *t) {
         break;
     }
 }
+#endif
 #pragma pop
 
 extern u8 gEnemyPool[][0xD90];
@@ -1466,6 +1493,7 @@ s8 Enemy_PickRoutePoint(f32 *out, s8 node, s8 scen);
 void func_001AF000(s32 kind, u8 *buf, s32 a, s32 size);
 void EnemySet_ApplyToEnemy(Thing *entity, EnemySet *rec);
 
+#ifdef VERSION_F1
 /* Moves an enemy's set entry to a room and tells the other players where it is (event 0x33); then refreshes the
    enemy the entry is linked to. Only in an online game when the enemy is not scripted.
    File 1 only. */
@@ -1498,6 +1526,7 @@ void EnemySet_MoveToRoomOnline(EnemySet *rec, s32 room, s32 kind) {
         }
     }
 }
+#endif
 
 /* The three-digit rotary lock task: the dial turns with the pad, each confirmed digit is compared with the
    combination, and three right digits open the lock. */
@@ -1543,6 +1572,7 @@ u16 random_number(s32 n);
     j->slot = resolve_resource_byte_id_table32(id); \
     m[0x8A0 + j->slot] &= 0x7F;
 
+#ifdef VERSION_F1
 /* The three-digit dial lock: picks one of eight codes, turns the dial on the model as the player steps through the
    digits against a time limit (9000 frames), and routes the job on success, failure or cancel.
    File 1 only. */
@@ -1737,6 +1767,7 @@ void Job_RunDialLock(RotaryJob *job) {
         break;
     }
 }
+#endif
 
 /* The sixteen-light grid task: the pad moves a cursor over a 4x4 grid of lights, the confirm button flips the lights
    under the cursor's pattern, and the lock opens when all the lights are on. */
@@ -1776,6 +1807,7 @@ void reset_all_128_model_slot_style_words_to_minus_one(void);
 extern u8 gGameDifficulty[];
 
 void Job_RunLightPuzzleB(GridJob *job);
+#ifdef VERSION_F1
 /* The 4 by 4 light puzzle of Job_RunLightPuzzle with other start patterns, other toggle masks and other event
    flags (0x1EF and 0x11C when solved). Pad presses move a cursor and flip the lights around it; all 16 lit solves
    it.
@@ -2060,5 +2092,6 @@ void Job_RunLightPuzzleB(GridJob *job) {
         break;
     }
 }
+#endif
 
 extern u16 gOptionsRoom[];

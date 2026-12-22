@@ -596,8 +596,8 @@ void func_006D0150(Thing *t) {
 
 /* The next point of its route. */
 typedef struct {
-    u8 pad0[VER(0xC44, 0xC44)];
-    Vec3 goal;              /* 0xC44 */
+    u8 pad0[VER(0xC44, 0xC60)];
+    Vec3 goal;              /* 0xC44 / 0xC60 */
 } RouteGoalView;
 
 extern u8 gFrameStep;
@@ -607,16 +607,21 @@ s32 Thing_PickTarget(Thing *t, s32 range);
 s8 Nav_NeighbourToward(f32 *out, const f32 *pos, s8 from, s32 limit, s8 group, s16 ang);
 void or_primary_animation_track_flags_82(Thing *t);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *owner, s32 id, u8 table);
+#ifdef VERSION_F2
+/* File 2's own copy of this. */
+#define periodically_recompute_target_heading_and_return_limited_turn_step_candidate func_00613E30
+#endif
+
 s16 periodically_recompute_target_heading_and_return_limited_turn_step_candidate(Thing *t, void *pos, s16 a, u16 view,
     s8 b);
 
-#ifdef VERSION_F1
 /* A scripted Thanatos's route step (from D_00709210): like Thanatos_RouteAheadStep it goes from node to node of the
    route map, each time taking the neighbour most nearly ahead (Nav_NeighbourToward), and moves with motion 4. It
    takes its collision sphere from the model's third entry, waits 90 frames before it steers, turns twice as fast,
    and ends the action (func_006D3980) when there is no next node, at the end of motion 2's turn or when its timer
    (D_0023B3D8) runs out. Looks for a target within 250 unless unkD65 is set.
-   File 1 only. */
+   File 2 gives it two more seconds when it starts.
+   Both games. */
 void Thanatos_ScriptedRouteAheadStep(Thing *t) {
     RouteGoalView *g = (RouteGoalView *)t;
 
@@ -649,6 +654,9 @@ void Thanatos_ScriptedRouteAheadStep(Thing *t) {
         return;
     case 0:
         t->act[2]++;
+#ifdef VERSION_F2
+        t->timer1 += 120 / gFrameStep; /* File 2 gives it two more seconds */
+#endif
         if ((u16)t->layers[0].motion != 0x6E) {
             or_primary_animation_track_flags_82(t);
             func_006D36F0(t, 4, 0, 0.0f, 10.0f);
@@ -678,7 +686,7 @@ void Thanatos_ScriptedRouteAheadStep(Thing *t) {
                 t->timer1 = t->timer1 / gFrameStep;
             }
         }
-        if (t->targetHidden != 0) {
+        if (VER(t->targetHidden, (s8)t->targetHidden) != 0) { /* File 2 reads it signed */
             t->rot[1] += periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, &g->goal,
                 t->turnSpeed * 2, 0xE38, 0);
         } else {
@@ -697,7 +705,6 @@ void Thanatos_ScriptedRouteAheadStep(Thing *t) {
         func_006D3980(t);
     }
 }
-#endif
 
 extern s16 D_00709516[];
 extern f32 D_0023C020;
@@ -882,7 +889,7 @@ typedef struct {
     u8 pad0[0xCC];
     f32 accel[3];           /* 0xCC */
     u8 padD8[VER(0xC44, 0xC44) - VER(0xD8, 0xD8)];
-    Vec3 goal;              /* 0xC44 */
+    Vec3 goal;              /* 0xC44 / 0xC60 */
     u8 padC50[0xD58 - 0xC50];
     f32 vel[3];             /* 0xD58 */
 } JumpAtView;

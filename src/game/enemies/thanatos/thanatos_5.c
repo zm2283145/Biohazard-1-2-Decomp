@@ -800,15 +800,23 @@ void Scr_StepNodeAnglePair(Thing *t);
 void Thing_StepCameraSequence(Thing *t);
 void func_006D34D0(Thing *t);
 
+#ifdef VERSION_F2
+/* File 2's own name for this. */
+#define Thanatos_TakeHitB func_006DE5B0
+#endif
+
 /* The update of a Thanatos with a def entry (a scripted one), once a frame. Like Thanatos_Update it saves where it
    was (and notes in D_0023C010 whether it moved), clears the frame's flags and motion move, measures how far its
    target is, watches for the players (not in actions 3 and 4) and answers a pending hit (not in actions 0 and 4), but
    it takes its collision sphere from the model's data until unkC80 is set, runs the functions of D_00709210, keeps
    the dead flags (0x201) in step with its health, and counts down unkD48 and unk_D50. It roars every 30 frames.
-   File 1 only. */
-#ifdef VERSION_F1
+   File 2 also sets byte 0xC4A, notes in byte 0xD81 whether unkD48 is counting, and sends byte 0xC54 on itself.
+   Both games. */
 /* match: the action tests are && chains, not switches. */
 void Thanatos_UpdateScripted(Thing *t) {
+#ifdef VERSION_F2
+    FIELD(t, u8, 0xC4A) = 1;
+#endif
     D_0023C028 = t->target;
     if (t->pos[0] == t->prevPos[0] && t->pos[2] == t->prevPos[2]) {
         D_0023C010 = 0;
@@ -859,8 +867,14 @@ void Thanatos_UpdateScripted(Thing *t) {
         memset(t->vel, 0, 12);
     }
     if (t->unkD48 > 0) {
+#ifdef VERSION_F2
+        FIELD(t, u8, 0xD81) = 1; /* File 2 also notes whether it is counting */
+#endif
         t->unkD48--;
     } else {
+#ifdef VERSION_F2
+        FIELD(t, u8, 0xD81) = 0;
+#endif
         t->unkD48 = 0;
     }
     if (--t->unk_D4A <= 0) {
@@ -877,9 +891,14 @@ void Thanatos_UpdateScripted(Thing *t) {
     enqueue_work_pointer_with_tags2_7(t);
     Scr_StepNodeAnglePair(t);
     Thing_StepCameraSequence(t);
+#ifdef VERSION_F2
+    /* File 2 copies byte 0xC54 to 0xBCC and sends it on itself */
+    FIELD(t, u8, 0xBCC) = FIELD(t, u8, 0xC54);
+    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, FIELD(t, s8, 0xC54));
+#else
     func_006D34D0(t);
-}
 #endif
+}
 
 /* The Thanatos's update, once a frame. A Thanatos with a def entry runs Thanatos_UpdateScripted instead. Otherwise it saves
    where it was, clears the frame's flags and motion move, measures how far its target is, watches for the players

@@ -70,7 +70,7 @@ extern DrawObjFull gPlayers[];
 extern u8 gCharacterModelSlots[];
 
 extern f32 D_00239CCC;
-void func_00628840(void *fx);
+void Effect_UpdateThenFadeOut(void *fx);
 
 extern u8 D_0071F59F[];
 void Effect_UpdateSimple(Obj250L *e);
@@ -524,7 +524,7 @@ void Effect_SpawnAtFloorBelow(f32 *pos) {
     at[0] = pos[0];
     at[1] = Coll_GetFloorHeight(pos, &kind, 0xFF) + 3.0f;
     at[2] = pos[2];
-    fx = Effect_Spawn(NULL, at, -1, 7, -1, 0x1A193, func_00628840);
+    fx = Effect_Spawn(NULL, at, -1, 7, -1, 0x1A193, Effect_UpdateThenFadeOut);
     if (fx != NULL) {
         fx->timer3 = 0x5A;
         fx->unkF0 = D_00239CCC;

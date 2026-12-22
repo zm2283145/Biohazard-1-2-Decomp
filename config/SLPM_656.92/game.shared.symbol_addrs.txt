@@ -5743,3 +5743,17 @@ Char_UseHandItemAtDoorSpot = 0x006DEF70; // type:func
 D_0023B3E8 = 0x0024A380;
 D_006DC1D0 = 0x0071DD10;
 align_then_play_descriptor399 = 0x00606CB0; // type:func
+Thanatos_ScriptedRouteAheadStep = 0x006DB080; // type:func
+D_0023B3D8 = 0x0024A370;
+Thanatos_UpdateScripted = 0x006D9E50; // type:func
+D_0023C010 = 0x0024B280;
+D_0023C014 = 0x0024B284;
+D_00709210 = 0x0074DA60;
+Effect_UpdateThenFadeOut = 0x00628840; // type:func
+Task_CopyMatricesScaledByFrame = 0x0054C7E0; // type:func
+D_006D5490 = 0x00715C90;
+D_0024B2F0 = 0x0024B2F0;
+D_0024B2F8 = 0x0024B2F8;
+D_0024A5D0 = 0x0024A5D0;
+// src: TWIN second copy of Thanatos_PickAttack, with its own tables
+Thanatos_PickAttackSecondCopy = 0x00708780; // type:func

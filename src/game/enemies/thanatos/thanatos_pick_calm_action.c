@@ -270,3 +270,35 @@ void Thanatos_PickAttack(Thing *t) {
         }
     }
 }
+
+#ifdef VERSION_F2
+/* The second copy's own data. */
+u8 func_00708350(Thing *t);
+extern u8 D_0024B2F0;
+extern s16 D_0024B2F8;
+extern s16 D_0024A5D0[4];
+extern u8 D_00750280[][4];
+extern u8 D_00750283[];
+
+/* File 2's second copy of Thanatos_PickAttack (0x00708780): it takes step 3 while unkD48 counts, keeps the
+   table's byte at 0xD6B, and does not change step 2 for a target in condition 2.
+   File 2 only. */
+void Thanatos_PickAttackSecondCopy(Thing *t) {
+    s32 i;
+
+    if (func_00708350(t) != 0) { /* its own copy of the check */
+        D_0024B2F0 = random_number(1) & 0xF;
+        for (D_0024B2F8 = 0; (i = D_0024B2F8) < 3; D_0024B2F8++) {
+            t->act[i] = D_00750280[D_0024B2F0][i];
+        }
+        if (t->unkD48 != 0) {
+            t->act[1] = 3;
+        }
+        t->act[2] = 0xFF;
+        FIELD(t, u8, 0xD6B) = D_00750283[D_0024B2F0 * 4];
+        t->timer1 = D_0024A5D0[random_number(1) & 3];
+        t->timer1 = t->timer1 / gFrameStep;
+        t->timer3 = draw_signed_byte_row_value_divide_clock(t->unkC88);
+    }
+}
+#endif

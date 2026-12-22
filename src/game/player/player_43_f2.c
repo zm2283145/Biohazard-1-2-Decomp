@@ -50,7 +50,7 @@ u8 func_006FFCC0(ActorF2 *a) {
 
 s32 func_00704D90(ActorF2 *a, s32 x, f32 y);
 void func_007086A0(ActorF2 *a);
-void func_00708780(ActorF2 *a);
+void Thanatos_PickAttackSecondCopy(ActorF2 *a);
 void func_00708F90(ActorF2 *a);
 extern void (*D_00750190[])(ActorF2 *);
 
@@ -60,7 +60,7 @@ void func_00705F50(ActorF2 *a) {
     a->unkC4A = 0;
     if ((a->act[1] != 3 || a->act[1] != 6) && Thing_PickTarget(a, 0xFA) != 0) {
         if (func_00704D90(a, 0x8000, 150.0f) != 0) {
-            func_00708780(a);
+            Thanatos_PickAttackSecondCopy(a);
             return;
         }
         func_007086A0(a);

@@ -52,7 +52,7 @@ RenderWork *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant,
                                                                         s32 flags, void *update);
 void flMemcpy(void *dst, const void *src, s32 n);
 s32 Effect_Free();
-void func_00628840(RenderWork *rw);
+void Effect_UpdateThenFadeOut(RenderWork *rw);
 s32 func_00633B30(ActorD *a);
 void Effect_ReleaseParts();
 void request_class0_actor_sound();
@@ -210,7 +210,7 @@ void Effect_SpawnUnderOwnerPeriodically(RenderWork *rw) {
                 pos[2] = owner->pos[2];
                 pos[1] = owner->floorY + 5.0f;
                 fx = Effect_Spawn(NULL, pos, -1, 7, -1, 0x1A193,
-                                                                                  func_00628840);
+                                                                                  Effect_UpdateThenFadeOut);
                 if (fx != NULL) {
                     fx->unk12 = 0x5A;
                     fx->unkF0 = D_24918C;

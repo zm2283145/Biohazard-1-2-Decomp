@@ -43,6 +43,12 @@
 #include "walk_step_sets.h"
 #include "player_movement.h"
 
+#ifdef VERSION_F2
+/* File 2's own names for these. */
+#define derive_room_grid_object_entry_half_height_and_conditionally_count_candidate func_0068AE00
+#define derive_room_grid_object_exit_half_height_and_conditionally_uncount_candidate func_0068AED0
+#endif
+
 /* The standing step's checks: each starts its action (1 when it did). */
 
 /* NOT USED BY FILE 2: its own is in game/player/movement/action_checks_f2.c. */
@@ -1309,18 +1315,20 @@ s32 Char_ChooseActionQuickTurning(DrawObjFull *o) {
    to a nearby character (Char_PickPlayerToHelp); a zone action
    (Char_DoZoneAction); a pick-up (action 1, step 0x16, or a message when pickUpAsked is 3); then a thing to open
    or push (actionAskedKind 1 starts step 0x36, 2 step 0x37, and the server is told). Returns 1 when one was taken.
-   File 2 has this function too (its assembly, not yet built from this C).
-   File 1 only. */
+   File 2 tests other status bits and does not look at health.
+   Both games. */
 s32 Char_CheckActionButton(DrawObjFull *o) {
     s32 a;
     u8 k;
 
-    if (o->status & 0x3E8) {
+    if (o->status & VER(0x3E8, 0x5E0)) {
         return 0;
     }
-    if (o->hp == 0) {
+#ifndef VERSION_F2
+    if (o->hp == 0) { /* File 2 does not look at health here */
         return 0;
     }
+#endif
     switch (o->motionKind) {   /* match: a switch gives the original's branch to the next instruction */
     case 0x1A:
         k = 0;
@@ -1330,7 +1338,7 @@ s32 Char_CheckActionButton(DrawObjFull *o) {
         break;
     }
     Char_TouchZones(o, k, 0);
-    if (o->status & 0x4000) {
+    if (o->status & VER(0x4000, 0x1000000)) {
         Char_TouchZones(o, 2, 0);
     }
     if (o->reactionPending != 0) {
@@ -1354,7 +1362,7 @@ s32 Char_CheckActionButton(DrawObjFull *o) {
         return 1;
     }
     if (o->type == 0) {
-        if (!(o->status & 0x80) && o->isNpc == 0) {
+        if (!(o->status & VER(0x80, 0x20)) && o->isNpc == 0) {
             switch (o->pickUpAsked) {
             case 1:
                 o->pickUpAsked = 0;
@@ -1380,7 +1388,7 @@ s32 Char_CheckActionButton(DrawObjFull *o) {
     }
     if (o->actionAsked == 1) {
         o->actionAsked = 0;
-        if (o->status & 0x88) {
+        if (o->status & VER(0x88, 0x28)) {
             return 0;
         }
         switch (o->actionAskedKind) {

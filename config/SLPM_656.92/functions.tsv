@@ -128,7 +128,7 @@ game	0054BC30	159	choose_forward_xz_rectangle_exit_side_and_inset_target_candida
 game	0054BEB0	193	Coll_NearestTriangleHitWithRadius	C	5F3070 549380 5F31F0
 game	0054C1C0	271	query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate	left	5497B0 5F2060 5F2210 5F24B0 54BEB0
 game	0054C600	118	func_0054C600	left	54AD50 63C390 57CE40 57D270 57D080
-game	0054C7E0	227	func_0054C7E0	left	545800
+game	0054C7E0	227	Task_CopyMatricesScaledByFrame	C	545800
 game	0054CB70	234	task_copy_anchor_matrices_and_delay_offset_for_f6_motion_windows_candidate	C	545800
 game	0054CF20	109	func_0054CF20	left	545800
 game	0054D0E0	127	func_0054D0E0	left	545800
@@ -608,7 +608,7 @@ game	0057A8E0	475	select_interaction_response_code_from_actor_policy_and_contact
 game	0057B050	124	test_and_apply_related_actor_interaction_admission_candidate	C	639F10 63C9E0 57DEA0 57E260 57B240 57E190
 game	0057B240	67	func_0057B240	left	57E050 57E3B0
 game	0057B350	27	conditionally_encode_actor_action_and_flush_changed_record_candidate	C	6E7E20 6E7C90
-game	0057B3C0	115	EnemySet_MoveThroughLinkAndTell	left	550AC0 5CE480 6F01D0 6E7C90
+game	0057B3C0	115	EnemySet_MoveThroughLinkAndTell	C	550AC0 5CE480 6F01D0 6E7C90
 game	0057B590	104	func_0057B590	left	5CE480 6F01D0 6E7C90
 game	0057B730	29	Enemy_TellOthersFlag	C	660A90
 game	0057B7B0	45	send_once_actor_event_from_four_scenario_tables_candidate	C	660E80 57B730
@@ -2406,7 +2406,7 @@ game	00623710	2	Char_CheckNothingAfterCondition	C
 game	00623720	327	Char_CheckObstacle	left	632CC0 63ACA0 68B150 65F360 63B140 65D140 63DF80 68AE00 6370E0 623C40
 game	00623C40	135	Char_DoZoneAction	left	63D740 63CF00 63B140
 game	00623E60	110	Char_CheckZonesAndIdle	C	6370E0 5C8A10 63B140 623C40 65D140 65F360
-game	00624020	194	Char_CheckActionButton	left	6370E0 625420 6252F0 623C40 65D140 63B140 543080 68AE00 65F360 68AED0
+game	00624020	194	Char_CheckActionButton	C	6370E0 625420 6252F0 623C40 65D140 63B140 543080 68AE00 65F360 68AED0
 game	00624330	35	check_action_button_for_local_player	C	624020
 game	006243C0	2	Char_CheckNothingAfterStickFlick	C	
 game	006243D0	36	Char_CheckConditionChange	C	6332C0 63B140
@@ -2465,7 +2465,7 @@ game	00628200	213	sample_parent_bound_effect_then_hold_fade_and_emit_type1e_pare
 game	00628560	58	Effect_UpdateTrailAfterParent	C	627170 626970
 game	00628650	49	Effect_FollowParentAndPlaySound	C	627920 626970 628AD0
 game	00628720	69	Effect_UpdateSimple	C	627920 626970 627430
-game	00628840	110	func_00628840	left	627430 627920 626970 628A00
+game	00628840	110	Effect_UpdateThenFadeOut	C	627430 627920 626970 628A00
 game	00628A00	51	Effect_AdjustPartFade	C	
 game	00628AD0	100	Effect_UpdateWithSound	C	6296B0 627920 626970 6272B0
 game	00628C60	107	Effect_UpdateTumblingFragment	C	627B00 626970
@@ -4553,7 +4553,7 @@ game	006D9B10	59	script_op_condition_flag_bank	C	66BE60
 game	006D9C00	24	func_006D9C00	C	
 game	006D9C60	54	script_op_give_slot_partner_item	C	5668E0
 game	006D9D40	67	script_op_give_partner_item	C	5668E0
-game	006D9E50	205	func_006D9E50	left	57DE40 6129C0 6DE5B0 615980 5B2160 614F60 6318E0 6CE870 6CEC40 611280 6DE910 6DA190 57B350
+game	006D9E50	205	Thanatos_UpdateScripted	C	57DE40 6129C0 6DE5B0 615980 5B2160 614F60 6318E0 6CE870 6CEC40 611280 6DE910 6DA190 57B350
 game	006DA190	71	Thing_StepCameraSequence	C	595390
 game	006DA2B0	7	func_006DA2B0	C	
 game	006DA2D0	169	func_006DA2D0	left	615170 6DDBE0
@@ -4563,7 +4563,7 @@ game	006DA660	330	func_006DA660	left	612150 6DE090 6DD000 55EFF0 6DDBE0 55EB00 6
 game	006DAB90	139	func_006DAB90	left	6DE5A0 6128C0
 game	006DADC0	95	func_006D0A80	C	6DDBE0 55EB00 613CF0
 game	006DAF40	78	func_006DAF40	C	6DDBE0 55EB00
-game	006DB080	271	func_006DB080	left	612150 610570 6DDBE0 55EB00 613CF0 55EFF0 5ABDA0 6DDEA0 613E30
+game	006DB080	271	Thanatos_ScriptedRouteAheadStep	C	612150 610570 6DDBE0 55EB00 613CF0 55EFF0 5ABDA0 6DDEA0 613E30
 game	006DB4C0	35	func_006DB4C0	C	612150 6DE090
 game	006DB550	101	func_006DB550	left	6DDBE0 55EB00 6DDEA0 6DAB90
 game	006DB6F0	28	func_006D12F0	C	
@@ -5076,7 +5076,7 @@ game	00708360	52	func_00708360	C	611190 55EFB0 55EB00
 game	00708430	70	func_00708430	left	708890 708550
 game	00708550	82	func_00708550	left	708350 708950
 game	007086A0	56	func_007086A0	left	
-game	00708780	67	func_00708780	left	708350 6112B0
+game	00708780	67	Thanatos_PickAttackSecondCopy	C	708350 6112B0
 game	00708890	48	func_00708890	left	708350 615790
 game	00708950	48	func_00708950	left	611690
 game	00708A10	15	func_00708A10	C	

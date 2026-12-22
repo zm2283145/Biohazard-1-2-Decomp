@@ -1139,8 +1139,8 @@ Drafts that do not match the game yet: `func_0062E1D0`, `interpolate_position_sm
 | `func_00702570` | Tells whether the actor's motion at 0x1F2 is 0x6E, 0x6F or 0x70 and differs from the one at 0x212 |
 | `func_00702B90` | Applies the actor's two stored angle triples (at 0xD2C and 0xD3E) to model nodes (the first to the node at 0xD3D and to node 4, the second to the node at ... |
 | `func_007037C0` | Runs the handler for the NPC's current phase (four phases) |
-| `func_00704EA0` | Runs the handler of the actor's current step; while the byte at 0xD6B is 0 and it finds a target it goes to func_00708780 or func_007086A0 instead |
-| `func_00705610` | Follows the actor's target: with no target runs func_00708430; when the target gate admits it hands over to func_00708780; otherwise runs the handler for the ... |
+| `func_00704EA0` | Runs the handler of the actor's current step; while the byte at 0xD6B is 0 and it finds a target it goes to Thanatos_PickAttackSecondCopy or func_007086A0 instead |
+| `func_00705610` | Follows the actor's target: with no target runs func_00708430; when the target gate admits it hands over to Thanatos_PickAttackSecondCopy; otherwise runs the handler for the ... |
 | `func_00708A10` | Same test as func_00702570, for another kind's table |
 | `func_00708F90` | Counts the frames in which func_00708350 holds and after 30 of them sets byte 0xC54 to 0x47 and starts again |
 | `func_00709220` | Same as func_00702B90, for another kind |

@@ -339,20 +339,21 @@ typedef struct AnchorOwner {
     AnchorSrc *src;         /* 0x024 */
     u8 pad28[0x34 - 0x28];
     AnchorBank *bank;       /* 0x034 */
-    u8 pad38[0xF7 - 0x38];
-    s8 flagF7;              /* 0x0F7 */
+    u8 pad38[0xF4 - 0x38];
+    s8 flagsF4[4];          /* 0x0F4: File 1 uses only [3]; File 2 one per job slot */
     u8 padF8[0x1E4 - 0xF8];
     f32 frame;              /* 0x1E4 */
     u8 pad1E8[0x1F2 - 0x1E8];
     u16 state;              /* 0x1F2 */
-    u8 pad1F4[VER(0xD32, 0xD32) - VER(0x1F4, 0x1F4)];
-    s8 done;                /* 0xD32 */
+    u8 pad1F4[VER(0xD32, 0xD4A) - 0x1F4];
+    s8 done;                /* 0xD32 / 0xD4A */
 } AnchorOwner;
 
 typedef struct AnchorJob {
     u8 pad00[3];
     u8 slot;                /* 0x03 */
-    u8 pad04[4];
+    u8 unk04;               /* 0x04: File 2 picks the owner's flag by its low two bits */
+    u8 pad05[3];
     u8 step;                /* 0x08 */
     u8 pad09[0x24 - 0x9];
     AnchorSrc *src;         /* 0x24 */
@@ -363,11 +364,11 @@ extern Vec3 D_006D5490;
 extern f32 kTwoPi;      /* 2 pi */
 void flmatScale33(void *lpmat, f32 scale);
 
-#ifdef VERSION_F1
 /* Copies the source character's matrix into the owner's two matrix slots, scaling the first by a factor that
    follows the owner's motion frame (motions 0x15E and 0x15F), then moves the second by the source's push turned to
    its facing.
-   File 1 only. */
+   File 2 sets the owner flag of its own job slot.
+   Both games. */
 void Task_CopyMatricesScaledByFrame(AnchorJob *job) {
     Vec3 off = D_006D5490;
     AnchorOwner *o = job->owner;
@@ -383,7 +384,7 @@ void Task_CopyMatricesScaledByFrame(AnchorJob *job) {
     switch (job->step) {
     case 0:
         job->step++;
-        o->flagF7 = 1;
+        o->flagsF4[VER(3, job->unk04 & 3)] = 1;
         src = o->src;
         job->src = src;
     case 1:
@@ -427,12 +428,11 @@ void Task_CopyMatricesScaledByFrame(AnchorJob *job) {
         break;
     default:
         o->done = 1;
-        o->flagF7 = 0;
+        o->flagsF4[VER(3, job->unk04 & 3)] = 0;
         Task_Free(job);
         break;
     }
 }
-#endif
 
 #include "shot.h"
 

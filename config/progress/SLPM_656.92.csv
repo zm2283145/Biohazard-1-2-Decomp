@@ -6090,7 +6090,7 @@ game,choose_forward_xz_rectangle_exit_side_and_inset_target_candidate,0x54bc30,6
 game,Coll_NearestTriangleHitWithRadius,0x54beb0,772,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate,0x54c1c0,1084,draft,src/game/not_sorted_yet/collision_and_npc_movement.c,False,True,True
 game,func_0054C600,0x54c600,472,original,,False,False,True
-game,func_0054C7E0,0x54c7e0,908,original,,False,False,True
+game,Task_CopyMatricesScaledByFrame,0x54c7e0,908,shared,src/game/not_sorted_yet/not_sorted_yet_31.c,False,False,True
 game,task_copy_anchor_matrices_and_delay_offset_for_f6_motion_windows_candidate,0x54cb70,936,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,func_0054CF20,0x54cf20,436,original,,False,False,True
 game,func_0054D0E0,0x54d0e0,508,original,,False,False,True
@@ -6570,7 +6570,7 @@ game,select_interaction_response_code_from_actor_policy_and_contact_candidate,0x
 game,test_and_apply_related_actor_interaction_admission_candidate,0x57b050,496,version,src/game/player/player_45_f2.c,True,False,True
 game,func_0057B240,0x57b240,268,original,,False,False,True
 game,conditionally_encode_actor_action_and_flush_changed_record_candidate,0x57b350,108,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
-game,EnemySet_MoveThroughLinkAndTell,0x57b3c0,460,original,,False,False,True
+game,EnemySet_MoveThroughLinkAndTell,0x57b3c0,460,shared,src/game/not_sorted_yet/not_sorted_yet_51.c,False,False,True
 game,func_0057B590,0x57b590,416,original,,False,False,True
 game,Enemy_TellOthersFlag,0x57b730,116,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,send_once_actor_event_from_four_scenario_tables_candidate,0x57b7b0,180,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
@@ -8368,7 +8368,7 @@ game,Char_CheckNothingAfterCondition,0x623710,8,shared,src/game/player/movement/
 game,Char_CheckObstacle,0x623720,1308,draft,src/game/player/movement/action_checks.c,False,True,True
 game,Char_DoZoneAction,0x623c40,540,draft,src/game/player/movement/action_checks.c,False,True,True
 game,Char_CheckZonesAndIdle,0x623e60,440,version,src/game/player/movement/action_checks_f2.c,True,False,True
-game,Char_CheckActionButton,0x624020,776,skipped,src/game/player/movement/action_checks.c,True,False,True
+game,Char_CheckActionButton,0x624020,776,shared,src/game/player/movement/action_checks.c,False,False,True
 game,check_action_button_for_local_player,0x624330,140,shared,src/game/player/movement/action_checks.c,False,False,True
 game,Char_CheckNothingAfterStickFlick,0x6243c0,8,shared,src/game/player/movement/action_checks.c,False,False,True
 game,Char_CheckConditionChange,0x6243d0,144,shared,src/game/player/movement/action_checks.c,False,False,True
@@ -8427,7 +8427,7 @@ game,sample_parent_bound_effect_then_hold_fade_and_emit_type1e_parent_particles,
 game,Effect_UpdateTrailAfterParent,0x628560,232,shared,src/game/effects/effect_texture_offsets_and_spinners.c,False,False,True
 game,Effect_FollowParentAndPlaySound,0x628650,196,version,src/game/effects/effect_random_angle_and_follow_f2.c,True,False,True
 game,Effect_UpdateSimple,0x628720,276,version,src/game/effects/effect_random_yaw_and_spinner_f2.c,True,False,True
-game,func_00628840,0x628840,440,original,,False,False,True
+game,Effect_UpdateThenFadeOut,0x628840,440,shared,src/game/effects/effect_sampled_updates.c,False,False,True
 game,Effect_AdjustPartFade,0x628a00,204,version,src/game/effects/effects_f2.c,False,False,True
 game,Effect_UpdateWithSound,0x628ad0,400,version,src/game/effects/effect_update_with_sound_f2.c,False,False,True
 game,Effect_UpdateTumblingFragment,0x628c60,428,shared,src/game/effects/effect_sampled_updates.c,False,False,True
@@ -10515,7 +10515,7 @@ game,script_op_condition_flag_bank,0x6d9b10,236,shared,src/game/scripts/scripts_
 game,func_006D9C00,0x6d9c00,96,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,script_op_give_slot_partner_item,0x6d9c60,216,version,src/game/scripts/scripts_14_f2.c,False,False,True
 game,script_op_give_partner_item,0x6d9d40,268,version,src/game/scripts/scripts_14_f2.c,False,False,True
-game,func_006D9E50,0x6d9e50,820,original,,False,False,True
+game,Thanatos_UpdateScripted,0x6d9e50,820,shared,src/game/enemies/thanatos/thanatos_5.c,False,False,True
 game,Thing_StepCameraSequence,0x6da190,284,shared,src/game/scripts/camera_step_sequence.c,False,False,True
 game,func_006DA2B0,0x6da2b0,28,version,src/game/scripts/scripts_f2.c,False,False,True
 game,func_006DA2D0,0x6da2d0,676,original,,False,False,True
@@ -10525,7 +10525,7 @@ game,func_006DA660,0x6da660,1320,original,,False,False,True
 game,func_006DAB90,0x6dab90,556,original,,False,False,True
 game,func_006D0A80,0x6dadc0,380,shared,src/game/scripts/scripts_2.c,False,False,True
 game,func_006DAF40,0x6daf40,312,version,src/game/scripts/scripts_11_f2.c,False,False,True
-game,func_006DB080,0x6db080,1084,original,,False,False,True
+game,Thanatos_ScriptedRouteAheadStep,0x6db080,1084,shared,src/game/scripts/scripts_24.c,False,False,True
 game,func_006DB4C0,0x6db4c0,140,version,src/game/scripts/scripts_12_f2.c,False,False,True
 game,func_006DB550,0x6db550,404,original,,False,False,True
 game,func_006D12F0,0x6db6f0,112,shared,src/game/scripts/scripts_2.c,False,False,True
@@ -11038,7 +11038,7 @@ game,func_00708360,0x708360,208,version,src/game/player/player_22_f2.c,False,Fal
 game,func_00708430,0x708430,280,original,,False,False,True
 game,func_00708550,0x708550,328,original,,False,False,True
 game,func_007086A0,0x7086a0,224,original,,False,False,True
-game,func_00708780,0x708780,268,original,,False,False,True
+game,Thanatos_PickAttackSecondCopy,0x708780,268,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
 game,func_00708890,0x708890,192,original,,False,False,True
 game,func_00708950,0x708950,192,original,,False,False,True
 game,func_00708A10,0x708a10,60,version,src/game/player/player_36_f2.c,False,False,True

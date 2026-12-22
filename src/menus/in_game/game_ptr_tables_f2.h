@@ -733,7 +733,7 @@ s32 func_006D9C00();
 void func_006DA2B0();
 void func_006DA660();
 void func_006DAF40();
-void func_006DB080();
+void Thanatos_ScriptedRouteAheadStep();
 void func_006DB4C0();
 void func_006DB550();
 void func_006DC4F0();

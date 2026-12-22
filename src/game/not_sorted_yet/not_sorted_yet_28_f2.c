@@ -262,7 +262,7 @@ typedef struct {
 Obj250L *func_005ABAA0(u8 id);
 void Effect_SetDefaultTint(Obj250L *fx);
 
-void func_00628840(void *fx);
+void Effect_UpdateThenFadeOut(void *fx);
 extern f32 D_00239CF0;
 extern f32 D_00239D80;
 extern f32 D_00239CCC;
@@ -908,7 +908,7 @@ void Effect_SpawnTintedAtSurface(DrawObjFull *t, f32 *pos) {
     if (kind == 0x81 && t->pos[1] <= p.y) {
         p.y += 3.0f;
         fx = Effect_Spawn(NULL, (f32 *)&p, 0xFF, 0x1E, 0, 0x1A193,
-            func_00628840);
+            Effect_UpdateThenFadeOut);
         if (fx != NULL) {
             Effect_SetTint(fx, D_00239CF0, 0.0f, 0.0f);
             fx->scale = D_00239D80;

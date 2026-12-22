@@ -251,9 +251,12 @@ void Effect_UpdateWithRandomScale(Obj250L *e) {
     }
 }
 
+#endif
+
 /* A delayed effect that samples its child parts while it holds, then waits and fades the child scalars down before it
    releases itself.
-   File 1 only. */
+   File 2 sets no flag when it starts and always lets its parts go at the end.
+   Both games. */
 void Effect_UpdateThenFadeOut(Obj250L *e) {
     FadeEffectView *v = (FadeEffectView *)e;
     EffectPartTab *tab;
@@ -266,11 +269,17 @@ void Effect_UpdateThenFadeOut(Obj250L *e) {
         }
         e->act[0]++;
         e->visible = 1;
-        e->flags |= 0x8000;
+#ifndef VERSION_F2
+        e->flags |= 0x8000; /* File 2 sets no flag here */
+#endif
         e->unk1F8 = *(s32 *)((u8 *)e->unk1F4 + 0x18);
+#ifdef VERSION_F2
+        e->pos = *(Vec3 *)e->ofs; /* File 2 copies it whole */
+#else
         e->pos.x = e->ofs[0];
         e->pos.y = e->ofs[1];
         e->pos.z = e->ofs[2];
+#endif
         if (e->unk23E & 0x80) {
             e->unk92 = random_number(1);
             e->unk23E |= 2;
@@ -296,9 +305,13 @@ void Effect_UpdateThenFadeOut(Obj250L *e) {
     case 3:
         v->fade -= e->unkF0;
         if (v->fade < 0.0f) {
+#ifdef VERSION_F2
+            Effect_ReleaseParts(e); /* File 2 always lets its parts go */
+#else
             if (e->flags & 0x2000) {
                 Effect_ReleaseParts(e);
             }
+#endif
             Effect_Free(e);
             break;
         }
@@ -306,7 +319,6 @@ void Effect_UpdateThenFadeOut(Obj250L *e) {
         break;
     }
 }
-#endif
 
 /* A delayed effect that starts spinning in a random direction once its delay is over and moves under its acceleration,
    until it has faded out or run for too long.
