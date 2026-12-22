@@ -931,7 +931,7 @@ game	005929D0	78	Npc_WayStand	left	63B140 5A4BF0 55EFB0 640870 6407D0
 game	00592B10	124	Char_TurnToward	C	
 game	00592D00	113	Npc_WayWalkTo	C	594260 640870 639B40 592B10
 game	00592ED0	120	tick_FB7_two_point_approach_using_substate_six_candidate	C	594260 640870 639B40 592B10
-game	005930B0	146	tick_FB7_three_explicit_yaw_alignment_and_control_request_completion_candidate	left	594300 640870 624330
+game	005930B0	146	Npc_WayFaceGoalThenAwaitButton	C	594300 640870 624330
 game	00593300	53	tick_FB7_four_substate_F_approach_until_full_distance_below_fifty_candidate	C	640870 639AF0
 game	005933E0	53	tick_FB7_five_substate_10_approach_until_full_distance_below_fifty_candidate	C	640870 639AF0
 game	005934C0	49	tick_FB7_six_interaction_request_and_substate_completion_candidate	C	623C40 640870
@@ -2798,7 +2798,7 @@ game	00652CB0	27	func_0064A670	C
 game	00652D20	2	func_00652D20	C	653100
 game	00652D30	161	Char_LoadFaceMotion	left	
 game	00652FC0	77	Char_BindFaceMotionSlot	C	
-game	00653100	173	advance_face_motion_weights_and_apply_node_matrices_candidate	left	6533C0
+game	00653100	173	Char_StepFaceMotions	C	6533C0
 game	006533C0	217	blend_six_face_matrix_banks_and_rebuild_basis_candidate	left	
 game	00653730	27	func_00653730	C	653E70
 game	006537A0	82	func_006537A0	C	

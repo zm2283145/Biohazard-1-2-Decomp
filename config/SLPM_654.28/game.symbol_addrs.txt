@@ -2258,8 +2258,9 @@ dispatch_ce_nine_motion_indexed_surface = 0x0058BE00; // type:func guess
 update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidate = 0x0058C0C0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 tick_FB7_two_point_approach_using_substate_six_candidate = 0x0058C880; // type:func
+// src: BEHAVIOUR Way step 3: turns to face the goal angle, then waits for the action button and plays the closing action
+Npc_WayFaceGoalThenAwaitButton = 0x0058CA60; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-tick_FB7_three_explicit_yaw_alignment_and_control_request_completion_candidate = 0x0058CA60; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 tick_FB7_four_substate_F_approach_until_full_distance_below_fifty_candidate = 0x0058CCB0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -4416,7 +4417,6 @@ sample_actor_surface_height_type81_candidate = 0x00634B40; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 clear_actor_ba0_bit_80000 = 0x00634BE0; // type:func
 // src: COMMUNITY unverified community label (probable)
-admit_related_actor_and_update_shared_distance_bound_candidate = 0x00634C30; // type:func
 // src: COMMUNITY unverified community label (probable)
 // src: COMMUNITY unverified community label (probable)
 // src: COMMUNITY unverified community label (high)
@@ -4623,6 +4623,8 @@ actor_action_two_states0f_10_event_followup_descriptor_candidate = 0x00649C90; /
 actor_action_two_state11 = 0x00649F10; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 Char_StepScriptedOffset = 0x0064A0C0; // type:func
+// src: BEHAVIOUR Steps the face-motion slots of message scenes and blends their weights into the face nodes
+Char_StepFaceMotions = 0x0064AAC0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 service_scripted_motion_callback_only_for_secondary23 = 0x0064A290; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -4638,7 +4640,6 @@ Char_BindFaceMotionSlot = 0x0064A980; // type:func
 // src: BEHAVIOUR loads a message scene character face matrix and lip files
 Char_LoadFaceMotion = 0x0064A6F0; // type:func
 // src: COMMUNITY unverified community label (probable)
-advance_face_motion_weights_and_apply_node_matrices_candidate = 0x0064AAC0; // type:func
 // src: COMMUNITY unverified community label (probable)
 blend_six_face_matrix_banks_and_rebuild_basis_candidate = 0x0064AD80; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -7212,6 +7213,8 @@ tick_motion_2d = 0x00627F30; // type:func guess
 tick_motion_08 = 0x00628250; // type:func guess
 select_terminal_motion = 0x0062BC30; // type:func guess
 pick_related_actor_in_slots = 0x00634F10; // type:func guess
+// src: BEHAVIOUR The target test of pick_related_actor: takes other when it is near enough and passes the mode test
+Char_TestPickTarget = 0x00634C30; // type:func
 pick_related_actor = 0x00634FC0; // type:func guess
 check_yaw_opposite_heading = 0x00635450; // type:func guess
 tick_motion_25 = 0x00627530; // type:func guess

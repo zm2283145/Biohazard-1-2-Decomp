@@ -1,5 +1,5 @@
 {
-  "inputs": "428a81da46ab307eb49cebea0632c4decb16c15bf29ef62460d308ef88860bc4",
+  "inputs": "3bf49db54607f23d53e025461ba2992bbc30446ddee1a0d412a1765e4ffca702",
   "tools": {
     "us_gameplay.py": "1d98b4a17960ed196f714f430be7620f6d1be5b18a56f4cd098a705522739272",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "a1905ea2696fee7b53f7a90a88846085125eb0362132c56f5c335f1ef2d62308",
-    "objects": "920810004f2acb5163e4a2c3614275fab7d83c640ed98bc9163f76e5c42e8bc3",
-    "report": "38600eca17a24eb77f7991d65f3182cca8a8c45f9d09c475525e937af7f1dbf3",
+    "audit": "0649baebd24ee8b225b75a4b7559c938f3355eedd7e681d7a7862fbfaa4beb0d",
+    "objects": "73e7c2aef99def90e1d05967f5fe7d1d2272fc4a448e8e4ba87e3836cc4c457b",
+    "report": "c23059e8f9c649e8cd98766bcadee2e71a43cd18e1cbfc7f35f55be6e2dd8e41",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -137,6 +137,11 @@
         "name": "Npc_StepWay",
         "address": 7594880,
         "size": 68
+      },
+      {
+        "name": "Npc_WayFaceGoalThenAwaitButton",
+        "address": 7594960,
+        "size": 32
       },
       {
         "name": "tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate",
@@ -454,6 +459,11 @@
         "size": 24
       },
       {
+        "name": "Char_TestPickTarget",
+        "address": 7602448,
+        "size": 28
+      },
+      {
         "name": "Char_StartWalkMotion",
         "address": 7602608,
         "size": 24
@@ -684,6 +694,11 @@
         "size": 24
       },
       {
+        "name": "update_options_screen",
+        "address": 7613072,
+        "size": 48
+      },
+      {
         "name": "Npc65_Update",
         "address": 7613280,
         "size": 32
@@ -719,9 +734,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "a50054aac6096e5cc110f4176686e1f7348e33ff8ddc278349fd43952df8347d",
-    "objects": "6161af6e6e41097a60806756f0612cd66e7f69f91f861eef4b0180af6f84a619",
-    "report": "d8eeaf054c1b3df5931a09cceb38c349afbf8955695bf102c26b2df67047ac15",
+    "audit": "07fecb48ed7a45a44c29dd588cb9ae620a4dcdabdf77ccb08fd2b700d5b398f0",
+    "objects": "afa3e74e0372dcaff0192328550b0cdc7182de54b63377b844c33c2f5b0855e5",
+    "report": "fc5edf09460db9277f561befd39ec9ee45db5789f77ccde4eef41dac23c18b85",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -847,6 +862,11 @@
         "name": "Npc_StepWay",
         "address": 7595648,
         "size": 68
+      },
+      {
+        "name": "Npc_WayFaceGoalThenAwaitButton",
+        "address": 7595728,
+        "size": 32
       },
       {
         "name": "tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate",
@@ -1164,6 +1184,11 @@
         "size": 24
       },
       {
+        "name": "Char_TestPickTarget",
+        "address": 7603216,
+        "size": 28
+      },
+      {
         "name": "Char_StartWalkMotion",
         "address": 7603376,
         "size": 24
@@ -1394,6 +1419,11 @@
         "size": 24
       },
       {
+        "name": "update_options_screen",
+        "address": 7613840,
+        "size": 48
+      },
+      {
         "name": "Npc65_Update",
         "address": 7614048,
         "size": 32
@@ -1429,9 +1459,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "8a2c8eeda7ab96731e13b6717201641cd65ef345963bbcdb231fe007106cef26",
-    "objects": "25886bc380fe033e2dc94c4bc1ff989e8b38448092f0d7e13f0429c19abbe033",
-    "report": "4b200f44a9ab44f7e1ccbb167b5f171614f9b29ffcec4134a04fa297652a05a9",
+    "audit": "764c695fda25f19c440cf7d0e7f9100916e24c8f99ebf1797927904284567d0c",
+    "objects": "17eb62bb1a63abe1592cc302ca522327e3fbaf3f71bd1200319a5764f007af55",
+    "report": "3ff422cec0390b1212ace60f6ea49a0569dcdd93bad68e317810d3af87d3a17e",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -1502,6 +1532,11 @@
         "name": "Npc_StepWay",
         "address": 7997920,
         "size": 68
+      },
+      {
+        "name": "Npc_WayFaceGoalThenAwaitButton",
+        "address": 7998000,
+        "size": 32
       },
       {
         "name": "tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate",

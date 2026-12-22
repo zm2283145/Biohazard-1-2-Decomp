@@ -55,6 +55,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `OffsetValF32` | Preserves float expression evaluation order before accumulating into pos |
 | `OffsetValS16` | Preserves short expression evaluation order before accumulating into rot |
 | `Char_StepScriptedOffset` | Steps a scripted motion's pending 0x23 request, chest bone interpolation, and local displacement vector |
+| `Char_StepFaceMotions` | Steps the face-motion slots of message scenes and blends their weights into the face nodes |
 
 ### [eff_step_parent_delayed_uv_grid.c](eff_step_parent_delayed_uv_grid.c)
 
@@ -172,7 +173,7 @@ Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`,
 |---|---|
 | `combine_items` | Combines two held items: a recipe that applies at once is done on the spot, anything else starts the combine action on the actor |
 | `func_0064A660` | (empty) |
-| `func_0064A6E0` | Calls advance_face_motion_weights_and_apply_node_matrices_candidate |
+| `func_0064A6E0` | Calls Char_StepFaceMotions |
 | `request_sound_crossings_for_primary_clip67d440_family_candidate` | Plays the sounds of the primary motions of the 67d440 actor family as their listed frames pass |
 | `claim_timed_slot` | Claims or releases a player's timed slot and, in a running session, sends the new state to the other players |
 | `tick_follow_effect` | Tick of an effect that follows a matrix and carries parts: copies the followed matrix, applies the offset, restarts when asked and evaluates the parts' scalar ... |
@@ -249,7 +250,7 @@ Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`,
 | `func_00640860` | Empty function |
 | `func_006448A0` | Empty function |
 | `func_00652CA0` | Empty function |
-| `func_00652D20` | Calls advance_face_motion_weights_and_apply_node_matrices_candidate |
+| `func_00652D20` | Calls Char_StepFaceMotions |
 | `func_006A3F90` | Returns 0 |
 | `func_00701F00` | Whether this player owns the actor's room, where the session asks for an owner |
 | `func_007036F0` | State 5 of an NPC: steps its return to the saved place |
@@ -358,6 +359,7 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `advance_actor_ce8_highbyte_increase_candidate` | Counts down the actor's colour fade and raises its colour value by a step each call; at the end, clears the fade flag |
 | `advance_actor_ce8_highbyte_decrease_candidate` | Counts down the actor's colour fade and lowers its colour value by a step each call; at the end, clears the fade flag |
 | `start_actor_ce8_highbyte_increase` | Starts a fade-up of the actor's top colour byte from a value over a number of steps |
+| `Char_TestPickTarget` | The target test of pick_related_actor: takes other when it is near enough and passes the mode's test |
 | `pick_related_actor_in_slots` | Offers each player of another kind to the target test and returns the last result that is not 0 |
 | `pick_related_actor` | Like pick_related_actor_in_slots, then goes on through the list of NPCs in use |
 | `check_yaw_opposite_heading` | Whether the actor's heading is within limit of the opposite of the direction it pushes against; a zero limit always passes |

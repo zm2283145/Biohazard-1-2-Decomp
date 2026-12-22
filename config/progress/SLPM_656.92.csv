@@ -6316,7 +6316,7 @@ game,bind_primary_whole_model_motion_with_frame_blend_flags_and_initial_root_del
 game,tick_primary_animation_and_accumulate_root_motion_across_wrap_boundary,0x55f480,384,shared,src/game/player/player_3.c,False,False,True
 game,blend_actor_primary_and_secondary_channel_nodes_candidate,0x55f600,56,shared,src/game/player/player_3.c,False,False,True
 game,initialize_animation_channel,0x55f640,24,shared,src/game/player/player_2.c,False,False,True
-game,initialize_actor_animation_channel_in_selected_node_bank_candidate,0x55f660,644,original,,False,False,True
+game,initialize_actor_animation_channel_in_selected_node_bank_candidate,0x55f660,644,draft,src/game/player/player_3.c,False,True,True
 game,advance_and_evaluate_actor_animation_channel_in_bank_candidate,0x55f8f0,212,shared,src/game/player/player_3.c,False,False,True
 game,func_0055F9D0,0x55f9d0,352,original,,False,False,True
 game,lookup_actor_motion_variant_through_current_descriptor_adapter_candidate,0x55fb30,12,shared,src/game/player/player_2.c,False,False,True
@@ -6893,7 +6893,7 @@ game,Npc_WayStand,0x5929d0,312,draft,src/game/not_sorted_yet/collision_and_npc_m
 game,Char_TurnToward,0x592b10,496,version,src/game/not_sorted_yet/not_sorted_yet_31_f2.c,True,False,True
 game,Npc_WayWalkTo,0x592d00,452,version,src/game/not_sorted_yet/not_sorted_yet_31_f2.c,True,False,True
 game,tick_FB7_two_point_approach_using_substate_six_candidate,0x592ed0,480,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,True,False,True
-game,tick_FB7_three_explicit_yaw_alignment_and_control_request_completion_candidate,0x5930b0,584,original,,False,False,True
+game,Npc_WayFaceGoalThenAwaitButton,0x5930b0,584,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,tick_FB7_four_substate_F_approach_until_full_distance_below_fifty_candidate,0x593300,212,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,tick_FB7_five_substate_10_approach_until_full_distance_below_fifty_candidate,0x5933e0,212,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,tick_FB7_six_interaction_request_and_substate_completion_candidate,0x5934c0,196,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
@@ -8760,7 +8760,7 @@ game,func_0064A670,0x652cb0,108,shared,src/game/player/player_3.c,False,False,Tr
 game,func_00652D20,0x652d20,8,version,src/game/player/player_f2.c,False,False,True
 game,Char_LoadFaceMotion,0x652d30,644,original,,False,False,True
 game,Char_BindFaceMotionSlot,0x652fc0,308,shared,src/game/player/char_bind_face_motion_slot.c,False,False,True
-game,advance_face_motion_weights_and_apply_node_matrices_candidate,0x653100,692,original,,False,False,True
+game,Char_StepFaceMotions,0x653100,692,shared,src/game/player/char_step_scripted_offset.c,False,False,True
 game,blend_six_face_matrix_banks_and_rebuild_basis_candidate,0x6533c0,868,original,,False,False,True
 game,func_00653730,0x653730,108,version,src/game/player/player_42_f2.c,False,False,True
 game,func_006537A0,0x6537a0,328,version,src/game/player/player_34_f2.c,False,False,True

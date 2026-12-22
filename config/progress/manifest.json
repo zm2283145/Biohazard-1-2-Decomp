@@ -1,5 +1,5 @@
 {
-  "inputs": "428a81da46ab307eb49cebea0632c4decb16c15bf29ef62460d308ef88860bc4",
+  "inputs": "3bf49db54607f23d53e025461ba2992bbc30446ddee1a0d412a1765e4ffca702",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "afd9af09ea6b487fd69b706383132039a8b00fd4657d8d6d94c855c5eebf3b5c",
-    "audit": "1d51b21bdd86d9bec8f71d24b23899c5ee6e573faa01abb2b26995e5a0be23e0",
+    "report": "7d923572f91eccdcc5152d859ec19ac33dd21ca3d954e6576070a3afdc5059e8",
+    "audit": "f4f4137006c129d01859b7a385ca148c05f734b550318dd89accd161b5e0f0bb",
     "tables": {
       "main": [
         {
@@ -46169,8 +46169,7 @@
           "size": 68
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Npc_WayFaceGoalThenAwaitButton",
           "address": 7380256,
           "size": 32
         },
@@ -47071,10 +47070,9 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Char_TestPickTarget",
           "address": 7386960,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f1.c",
@@ -81709,8 +81707,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "5760d71ccc4f135a6ee0cd8dc7360b744210e428bceeaca29e3378b2b88aa4c9",
-    "audit": "bc3662d2ad8a68141177faf4a743a44736dc45665bc37979a31631026a28e388",
+    "report": "671b39694412418f542561127548770d351d9834dae6cecf698c15c4a05191a0",
+    "audit": "52d67865fc881180e10c4136f1a4f9fe6994cd79ead746557da380670a57a012",
     "tables": {
       "main": [
         {
@@ -138781,8 +138779,7 @@
           "size": 68
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Npc_WayFaceGoalThenAwaitButton",
           "address": 7674368,
           "size": 32
         },

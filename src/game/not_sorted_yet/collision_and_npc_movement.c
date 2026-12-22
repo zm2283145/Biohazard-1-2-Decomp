@@ -224,7 +224,7 @@ void Npc_StepWay(DrawObjFull *o);
 void Npc_WayStand(DrawObjFull *o);
 void Npc_WayWalkTo(DrawObjFull *o);
 void tick_FB7_two_point_approach_using_substate_six_candidate(DrawObjFull *o);
-void tick_FB7_three_explicit_yaw_alignment_and_control_request_completion_candidate(DrawObjFull *o);
+void Npc_WayFaceGoalThenAwaitButton(DrawObjFull *o);
 void tick_FB7_four_substate_F_approach_until_full_distance_below_fifty_candidate(DrawObjFull *o);
 void tick_FB7_five_substate_10_approach_until_full_distance_below_fifty_candidate(DrawObjFull *o);
 void tick_FB7_six_interaction_request_and_substate_completion_candidate(DrawObjFull *o);
@@ -1358,7 +1358,7 @@ void Npc_StepWay(DrawObjFull *o) {
         tick_FB7_two_point_approach_using_substate_six_candidate(o);
         break;
     case 3:
-        tick_FB7_three_explicit_yaw_alignment_and_control_request_completion_candidate(o);
+        Npc_WayFaceGoalThenAwaitButton(o);
         break;
     case 4:
         tick_FB7_four_substate_F_approach_until_full_distance_below_fifty_candidate(o);

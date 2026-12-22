@@ -200,7 +200,7 @@ extern u32 D_0023BE14;
 extern DrawObjFull *gNpcList;
 extern DrawObjFull gPlayers[];
 s16 func_346C50(f32 *from, f32 *to);
-s32 admit_related_actor_and_update_shared_distance_bound_candidate(DrawObjFull *o, DrawObjFull *other, f32 *bound,
+s32 Char_TestPickTarget(DrawObjFull *o, DrawObjFull *other, f32 *bound,
     s32 mode);
 s32 Char_DropHeldItems(DrawObjFull *o, s32 a);
 void send_local_player_actor_full_or_auxiliary_state_event_candidate(DrawObjFull *o, s32 kind);
@@ -934,6 +934,72 @@ void blend_actor_primary_and_secondary_channel_nodes_candidate(DrawObjFull *o, u
     }
 }
 
+
+#ifdef NON_MATCHING   /* 3 of 160 words differ: the original sets up Anim_PoseLayer's frame before its other arguments */
+/* Starts motion (a number in motion set `set`) on layer of o's first (which 0) or second model from frame start:
+   clears the layer, sets its length and loop frame (not below 0), each rounded down to even, and poses it. Nothing
+   when the model or the motion is missing; kind 1 sets with no motion on layer 2 clear that layer's links instead.
+   File 1 only. */
+void initialize_actor_animation_channel_in_selected_node_bank_candidate(f32 start, DrawObjFull *o, u8 *set, u32 motion,
+                                                                        u16 layer, s32 which) {
+    void **m = (void **)o->model;
+    s32 first = (which != 0) ^ 1;
+    void *anim;
+    void *m0;
+    ObjLayer *l;
+    u32 id;
+
+    if (first) {
+        anim = ((ObjAnim *)m[0])->anim;
+    } else {
+        anim = *(void **)m[1];
+    }
+    if (first) {
+        l = (ObjLayer *)((s32)o + ((u32)layer << 5) + 0x1E4);
+    } else {
+        l = (ObjLayer *)((s32)o + ((u32)layer << 5) + 0x364);
+    }
+    m0 = m[0];
+    switch (set[2]) {
+    case 0:
+    case 2:
+        id = ((u16 *)(set + 4))[layer - set[0] + (motion / 100 * 200 + motion % 100 * set[1])];
+        break;
+    case 1:
+        id = ((u16 *)(set + 4))[*(u16 *)(set + 0xFA4 + (motion & 0x7FFF) * 2) + layer];
+        if (id == 0 && layer == 2) {
+            find_and_clear_animation_track_links(((ObjAnim *)m0)->anim, layer);
+            memset(l, 0, 0x20);
+            return;
+        }
+        break;
+    }
+    if (anim == NULL) {
+        return;
+    }
+    if (id == 0) {
+        return;
+    }
+    memset(l, 0, 0x20);
+    id = (u16)id;
+    l->motion = motion;
+    l->start = start;
+    l->unk4 = flGetMotionSetTime(id);
+    l->unkC = flGetMotionSetLoopInfo(id, &l->unk8);
+    if (l->unk8 < 0.0f) {
+        l->unk8 = 0.0f;
+    }
+    if ((s32)l->unk4 % 2 != 0) {
+        l->unk4 -= 1.0f;
+    }
+    if (l->unkC % 2 != 0) {
+        l->unkC -= 1.0f;
+    }
+    flSetMotionEx(anim, id, layer);
+    Anim_PoseLayer(anim, start, layer);
+}
+#endif
+
 /* Advances layer of o's first (which 0) or second motion by speed (twice at 30 fps) and poses
    it; advance_animation_track_frame_and_boundary_flags's result, -1 when there is no such motion.
    Both games. */
@@ -1252,6 +1318,84 @@ void start_actor_ce8_highbyte_increase(DrawObjFull *o, s32 a, s32 b) {
     o->fadeStep = ((0xFF - k) / (u32)o->fadeTime) << 24;
 }
 
+s32 Char_IsInFrontOf(DrawObjFull *o, DrawObjFull *p, s8 how);
+
+/* The target test of pick_related_actor: other, when it is in use and shown, no farther than *bound (measured flat)
+   and passes the mode's test, becomes the pick and its distance the new bound. Mode 1 wants it in front of o, 2 also
+   not down or dying, 3 also more than 20 apart in height, 4 not dead, within 30 in height and in front (and, for an o in
+   danger, only a dying one), 5 a form 0x1B or 0x3C one below sub-step 40 and more than 20 apart in height, 6 none of the
+   0x28942F8 states; other modes take anyone. 0 when other is not taken.
+   File 1 only. */
+s32 Char_TestPickTarget(DrawObjFull *o, DrawObjFull *other, f32 *bound,
+    s32 mode) {
+    DrawObjFull *found = NULL;
+    Vec3 p;
+    f32 d;
+
+    if (other->active == 0 || other->visible == 0) {
+        return 0;
+    }
+    *(Vec3 *)&p = *(Vec3 *)o->pos;
+    p.y = other->pos[1];
+    d = flvecCalcDistance(&p, other->pos);
+    if (!(d <= *bound)) {
+        return 0;
+    }
+    switch ((u8)mode) {
+    case 0:
+    default:
+        *bound = d;
+        found = other;
+        break;
+    case 4:
+        if (other->status & 0x10000E0) {
+            break;
+        }
+        if (other->pos[1] <= o->pos[1] + 30.0f && !(other->pos[1] < o->pos[1] - 30.0f)) {
+            if (Char_IsInFrontOf(o, other, 1)) {
+                *bound = d;
+                found = other;
+            }
+            if (found != NULL && o->condition == 2 && !(other->status & 0x10)) {
+                found = NULL;
+            }
+        }
+        break;
+    case 2:
+        if (other->status & 0x10001E0) {
+            break;
+        }
+    case 1:
+        if (Char_IsInFrontOf(o, other, 1)) {
+            *bound = d;
+            found = other;
+        }
+        break;
+    case 3:
+        if (!(other->status & 0x10001E0) && Char_IsInFrontOf(o, other, 1) &&
+            !(flAbs(other->pos[1] - o->pos[1]) <= 20.0f)) {
+            *bound = d;
+            found = other;
+        }
+        break;
+    case 5:
+        if (!(other->status & 0x10001E0) &&
+            (other->motionKind == 0x1B || other->motionKind == 0x3C) && other->act[2] < 0x28 &&
+            Char_IsInFrontOf(o, other, 1) && !(flAbs(other->pos[1] - o->pos[1]) <= 20.0f)) {
+            *bound = d;
+            found = other;
+        }
+        break;
+    case 6:
+        if (!(other->status & 0x28942F8) && Char_IsInFrontOf(o, other, 1)) {
+            *bound = d;
+            found = other;
+        }
+        break;
+    }
+    return (s32)found;
+}
+
 /* Offers each player of another kind to the target test and returns the last result that is not 0.
    File 1 only. */
 s32 pick_related_actor_in_slots(DrawObjFull *o, s32 mode, f32 bound) {
@@ -1261,7 +1405,7 @@ s32 pick_related_actor_in_slots(DrawObjFull *o, s32 mode, f32 bound) {
 
     for (i = 0; i < D_0023BE14; i++) {
         if (o->kind != gPlayers[i].kind) {
-            r = admit_related_actor_and_update_shared_distance_bound_candidate(o, &gPlayers[i], &bound, mode);
+            r = Char_TestPickTarget(o, &gPlayers[i], &bound, mode);
             if (r != 0) {
                 found = r;
             }
@@ -1280,14 +1424,14 @@ s32 pick_related_actor(DrawObjFull *o, s32 mode, f32 bound) {
 
     for (i = 0; i < D_0023BE14; i++) {
         if (o->kind != gPlayers[i].kind) {
-            r = admit_related_actor_and_update_shared_distance_bound_candidate(o, &gPlayers[i], &bound, mode);
+            r = Char_TestPickTarget(o, &gPlayers[i], &bound, mode);
             if (r != 0) {
                 found = r;
             }
         }
     }
     for (p = gNpcList; p != NULL; p = p->next) {
-        r = admit_related_actor_and_update_shared_distance_bound_candidate(o, p, &bound, mode);
+        r = Char_TestPickTarget(o, p, &bound, mode);
         if (r != 0) {
             found = r;
         }

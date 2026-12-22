@@ -456,6 +456,7 @@ Drafts that do not match the game yet: `apply_ordered_action_two_control_resourc
 | `route_matching_actor_event_record` | Ends the player's job in slot 3 when it is of kind 11, with its count set so that the player is not told |
 | `update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidate` | A computer-run character's frame: at health 0 it goes down (action 4, dropping what it holds); then it takes its pending hit and runs its action, on its own ... |
 | `tick_FB7_two_point_approach_using_substate_six_candidate` | Way 2: turns the character toward its point, then moves to it (step 6) until it is within 20 units |
+| `Npc_WayFaceGoalThenAwaitButton` | Way 3: turns to face the goal angle, then waits for the action button and plays the closing action |
 | `tick_FB7_seven_reverse_point_approach_then_face_away_candidate` | Way 7: turns the character's back to its point, then moves to it facing away (step 9) until it is within 20 units |
 | `tick_FB7_thirteen_align_explicit_command_yaw_and_clear_acknowledgement_candidate` | Way 13: turns the character to the facing it is given, then stands and ends the way |
 | `tick_FB7_fifteen_classify_command_yaw_then_point_steer_substate_six_candidate` | Way 15: turns the character to the facing it is given, then moves on (step 6) while it turns toward its point |

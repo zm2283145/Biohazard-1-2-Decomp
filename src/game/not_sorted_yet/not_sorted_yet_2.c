@@ -906,6 +906,101 @@ void tick_FB7_two_point_approach_using_substate_six_candidate(DrawObjFull *o) {
     }
 }
 
+s32 check_action_button_for_local_player(DrawObjFull *o);
+
+/* File 2's way step 3 reads its goal angle from aiStep, 4 bytes past goal. */
+#define FB7_GOAL(o) VER((o)->goal, (o)->aiStep)
+
+/* Way step 3: turns to face the goal angle (in 0x800 steps, then 0x400), takes it as its facing, then waits for the
+   local player's action button and plays the closing action (0x34 for form 0x1A) until it ends. File 2 keeps the
+   goal angle and the other fields at other offsets.
+   Both games. */
+void Npc_WayFaceGoalThenAwaitButton(DrawObjFull *o) {
+    switch (o->wayStep) {
+    case 0:
+        o->wayStep++;
+    case 1:
+        o->wayStep++;
+        o->act[0] = 1;
+        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)FB7_GOAL(o), 0x800);
+        o->act[2] = o->act[3] = 0;
+        switch (o->act[1]) {
+        case 3:
+            switch (FIELD(o, u8, VER(0x54F, 0x54B))) {
+            case 0x1A:
+                o->act[0] = 1;
+                o->act[1] = 0x34;
+                o->act[2] = o->act[3] = 0;
+                o->wayStep = 4;
+                break;
+            default:
+                o->act[0] = 1;
+                o->act[1] = 0;
+                o->act[2] = o->act[3] = 0;
+                o->wayStep = 2;
+                break;
+            }
+            break;
+        case 1:
+            o->wayStep = 2;
+            break;
+        case 2:
+            o->wayStep = 2;
+            break;
+        case 0x15:
+            o->wayStep = 3;
+            break;
+        }
+        Char_RunKindStep(o);
+        break;
+    case 2:
+        Char_RunKindStep(o);
+        o->act[0] = 1;
+        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)FB7_GOAL(o), 0x400);
+        if (o->act[1] == 3) {
+            o->wayStep = 4;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = o->act[3] = 0;
+            o->unk92 = FB7_GOAL(o);
+        }
+        break;
+    case 3:
+        Char_RunKindStep(o);
+        if (o->act[1] != 0x15) {
+            o->wayStep = 2;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = o->act[3] = 0;
+        }
+        break;
+    case 4:
+        if (check_action_button_for_local_player(o)) {
+            o->wayStep++;
+        }
+        Char_RunKindStep(o);
+        break;
+    case 5:
+        o->wayStep++;
+        if (FIELD(o, u8, 0xABA) != 0) {
+            FIELD(o, s16, VER(0x115E, 0x1172)) = 1;
+        }
+    case 6:
+        Char_RunKindStep(o);
+        switch (o->act[1]) {
+        case 0:
+        case 0x34:
+            o->wayStep++;
+            o->unkFCC = 0;
+            break;
+        }
+        break;
+    case 7:
+        Char_RunKindStep(o);
+        break;
+    }
+}
+
 /* Steps the actor toward its goal in substate 0xF until it is within 50 units, then holds.
    Both games. */
 void tick_FB7_four_substate_F_approach_until_full_distance_below_fifty_candidate(DrawObjFull *o) {

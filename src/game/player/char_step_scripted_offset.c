@@ -18,6 +18,7 @@
 #include "item.h"
 #include "gamedecl.h"
 #include "actor_motion_step.h"
+#include "actor_step.h"
 
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
 
@@ -82,6 +83,84 @@ void Char_StepScriptedOffset(Character *o) {
         if (v->moveSteps == 0) {
             v->turnWord = 0;
             v->stepZ = v->pitch = v->yaw = 0;
+        }
+    }
+}
+
+/* A face motion key: weight v from frame t (t below 0 ends the track). */
+typedef struct {
+    s32 t;
+    f32 v;
+} FaceKey;
+
+extern FaceMotionSlot D_0070F7B0[];
+extern u8 *D_00306604[]; /* the face matrix banks Char_LoadFaceMotion loads (0xC00 bytes each) */
+void blend_six_face_matrix_banks_and_rebuild_basis_candidate(void *node, f32 *w, u8 *mats, s32 n);
+
+/* Steps the eight face-motion slots of message scenes: each of the five tracks gives a weight (0 to 100) between its
+   two current keys, the sixth is what is left of 100; the frame moves on 2, each track moves past keys now behind it
+   (a slot ends, and the whole pass stops, at a key below 0), and the weights, now 0 to 1, blend the face matrices of
+   the slot's target into each face node (kind 4) of the owner's model.
+   Both games. */
+void Char_StepFaceMotions(void) {
+    u8 *mats;
+    f32 *w1;
+    f32 *w2;
+    u8 **nodes;
+    FaceMotionSlot *s;
+    s32 i;
+    s32 n;
+    f32 *w5;
+    s32 j;
+    s32 t;
+    FaceKey **pk;
+    FaceKey *k;
+    f32 w[6];
+
+    w2 = &w[2];
+    w1 = &w[1];
+    s = D_0070F7B0;
+    w5 = &w[5];
+    for (i = 0; i < 8; i++, s++) {
+        if (s->active == 0) {
+            continue;
+        }
+        for (t = 0; t < 5; t++) {
+            k = s->tracks[t];
+            w[t] = k[0].v + (k[1].v - k[0].v) * (f32)(s->frame - (k[0].t - 1)) / (f32)(k[1].t - k[0].t);
+            if (w[t] < 0.0f) {
+                w[t] = 0.0f;
+            }
+        }
+        *w5 = 100.0f - w[0] - *w1 - *w2 - w[3] - w[4];
+        if (*w5 < 0.0f) {
+            *w5 = 0.0f;
+        }
+        s->frame += 2;
+        for (t = 0; t < 5; t++) {
+            while (s->frame > (*(FaceKey **)&s->tracks[t])->t) {
+                (*(FaceKey **)&s->tracks[t])++;
+                if ((*(FaceKey **)&s->tracks[t])->t < 0) {
+                    s->active = 0;
+                    s->owner = NULL;
+                    return;
+                }
+            }
+        }
+        w[0] /= 100.0f;
+        *w1 /= 100.0f;
+        *w2 /= 100.0f;
+        w[3] /= 100.0f;
+        w[4] /= 100.0f;
+        *w5 /= 100.0f;
+        n = 0;
+        nodes = *(u8 ***)FIELD(s->owner, void *, 0x34);
+        mats = D_00306604[0] + s->targetIdx * 0xC00;
+        for (j = 0; j < FIELD(FIELD(s->owner, void *, 0x34), u16, 0x816); j++, nodes++) {
+            if (FIELD(*nodes, u16, 0xC6) == 4) {
+                blend_six_face_matrix_banks_and_rebuild_basis_candidate(*nodes + 0x40, w, mats, n);
+                n++;
+            }
         }
     }
 }

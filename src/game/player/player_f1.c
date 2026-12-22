@@ -38,7 +38,7 @@ f32 select_scripted_blend_duration_factor_one_or_two_from_b40(DrawObjFull *o);
 /* The NPC cycle record at 0x10A4 of an NPC (npcs.c). */
 typedef struct NpcCycle NpcCycle;
 
-void advance_face_motion_weights_and_apply_node_matrices_candidate(void);
+void Char_StepFaceMotions(void);
 void tick_actor_saved_transform_restore_sequence_candidate(Npc *n);
 void tick_actor_route_endpoint_and_room_transfer_sequence_candidate(Npc *n);
 void poll_actor_command_transition_and_route_primary_state_candidate(Npc *n);
@@ -173,10 +173,10 @@ s32 combine_items(DrawObjFull *o, u8 first, u8 second) {
 void func_0064A660(void) {
 }
 
-/* Calls advance_face_motion_weights_and_apply_node_matrices_candidate.
+/* Calls Char_StepFaceMotions.
    File 1 only. */
 void func_0064A6E0(void) {
-    advance_face_motion_weights_and_apply_node_matrices_candidate();
+    Char_StepFaceMotions();
 }
 
 /* Plays the sounds of the primary motions of the 67d440 actor family as their listed frames pass.

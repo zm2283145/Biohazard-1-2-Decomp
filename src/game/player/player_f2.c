@@ -23,7 +23,7 @@ void tick_actor_saved_transform_restore_sequence_candidate(Npc *n);
 void func_00600A70(Npc *n);
 void poll_actor_command_transition_and_route_primary_state_candidate(Npc *n);
 s32 Enemy_IsRunByThisMachine(Thing *t);
-void advance_face_motion_weights_and_apply_node_matrices_candidate(void);
+void Char_StepFaceMotions(void);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void Actor_ChangeMotionSlow(DrawObjFull *o, s32 motion, f32 start);
 void func_005D8CF0(DrawObjFull *o);
@@ -525,10 +525,10 @@ void func_006448A0(void) {
 void func_00652CA0(void) {
 }
 
-/* Calls advance_face_motion_weights_and_apply_node_matrices_candidate.
+/* Calls Char_StepFaceMotions.
    File 2 only. */
 void func_00652D20(void) {
-    advance_face_motion_weights_and_apply_node_matrices_candidate();
+    Char_StepFaceMotions();
 }
 
 /* Returns 0.
