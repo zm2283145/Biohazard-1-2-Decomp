@@ -22,6 +22,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
+| `Crow_Init` | Action 0 of the crow: sets up its matrix, collision and timers, then lies on the floor when its set is dead, waits at its waiting step, or stands or flies by the floor below it |
 | `Crow_RunMoveAction` | Action 1 of the crow, moving: looks for targets, then runs the step from the table |
 | `Crow_MoveStep0` | Action 1, step 0: stands in motion 0 until its timer runs out and then moves on to another step |
 | `Crow_MoveStep1` | Action 1, step 1: as step 0, but plays motion 1 once instead of waiting for a timer |

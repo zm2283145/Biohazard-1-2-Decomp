@@ -4,6 +4,7 @@
  * It stands or flies. act[0] is its action, act[1] the step of that action and act[2] where in the step it is. Which
  * function runs each step in this file:
  *
+ *   action 0, starting   Crow_Init
  *   action 1, moving     Crow_RunMoveAction
  *                          step 0 Crow_MoveStep0, 1 Crow_MoveStep1, 2 Crow_MoveStep2, 6 Crow_MoveStep6,
  *                          7 Crow_TakeOffStep, 10 Crow_ClimbAwayStep, 13 Crow_GlideToSentPose
@@ -43,6 +44,112 @@ extern Npc gNpcPool[];
 s8 Thing_Notices(Thing *t, DrawObjFull *target, u32 range, s32 a, f32 far);
 extern EnemySet gEnemySets[];
 extern u8 gFrameStep;
+
+extern void *D_0023AC6C[];
+extern Vec4f **D_006F4C94[];
+void *memset(void *p, int c, int n);
+f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
+s32 Coll_IsLineBlocked(const f32 *a, const f32 *b, s32 c, s32 d);
+
+/* Action 0 of the crow: sets up its matrix, collision and hit spheres and timers. One whose set is already dead is
+   put on the floor below it (or far below when there is none) in action 4; one with a waiting step starts action 5
+   at it; the others stand on the floor (action 1, step 0) when they are on it, or else fly (step 8).
+   File 1 only. */
+void Crow_Init(Thing *t) {
+    f32 to[3];
+    Vec3 from;
+    u8 kind;
+    f32 h;
+
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], t->mtx);
+    t->visible = 1;
+    t->moveScale = 1.0f;
+    t->unkC80 = 0;
+    t->motion = -1;
+    t->noFloor = 1;
+    t->enemyFlags |= 0x201;
+    t->shadowDef = NULL;
+    t->hitShape = D_0023AC6C[0];
+    *(Vec4f *)&t->unkC70 = **D_006F4C94[0];
+    *(Vec4f *)t->sphere = *(Vec4f *)&t->unkC70;
+    *(Vec4f *)t->prevSphere = *(Vec4f *)t->sphere;
+    t->enemyFlags |= 4;
+    t->collMask = 0x20FFFF;
+    t->collMask2 = 0;
+    FIELD(t, u8, 0xCE8) = 0;
+    FIELD(t, u8, 0xCFC) = 0;
+    memset(t->prevAct, 0, 4);
+    memset(&t->timer0, 0, 8);
+    t->unkD27 = 1;
+    t->lookBone = 10;
+    t->unk551 = 2;
+    t->timer3 = 0;
+    if (gEnemySetsDead[t->set * 0x60] & 3) {
+        t->act[0] = 4;
+        t->act[1] = 0;
+        t->act[2] = 5;
+        t->act[3] = 0;
+        to[1] = -1000.0f;
+        to[0] = 0.0f;
+        to[2] = 0.0f;
+        func_003404F0(to, to, t->pos);
+        from = *(Vec3 *)t->pos;
+        from.y += 100.0f;
+        if (Coll_IsLineBlocked(&from.x, to, 0xFF, 0x81) == 1) {
+            t->pos[1] = Coll_GetFloorHeight(t->pos, &kind, 0xFF);
+        } else {
+            t->pos[1] = -2000.0f;
+        }
+    } else {
+        *(Vec3 *)&FIELD(t, f32, 0xD18) = *(Vec3 *)t->pos;
+        if (t->unkC2B == 0) {
+            to[1] = -1000.0f;
+            to[0] = 0.0f;
+            to[2] = 0.0f;
+            func_003404F0(to, to, t->pos);
+            from = *(Vec3 *)t->pos;
+            from.y += 100.0f;
+            if (Coll_IsLineBlocked(&from.x, to, 0xFF, 0x81) == 1) {
+                h = Coll_GetFloorHeight(t->pos, &kind, 0xFF);
+                if (!(t->pos[1] < h + 1.0f)) {
+                    Crow_SetMotion(t, 7, 20.0f);
+                    activate_actor_animation_track_banks(t);
+                    t->act[0] = 1;
+                    t->act[1] = 8;
+                    t->act[2] = 0;
+                    t->act[3] = 0;
+                    t->noFloor = 1;
+                } else {
+                    Crow_SetMotion(t, 0, 0.0f);
+                    activate_actor_animation_track_banks(t);
+                    t->act[0] = 1;
+                    t->act[1] = 0;
+                    t->act[2] = 0;
+                    t->act[3] = 0;
+                    t->noFloor = 0;
+                }
+            } else {
+                Crow_SetMotion(t, 7, 20.0f);
+                activate_actor_animation_track_banks(t);
+                t->act[0] = 1;
+                t->act[1] = 8;
+                t->act[2] = 0;
+                t->act[3] = 0;
+                t->noFloor = 1;
+            }
+        } else {
+            t->act[0] = 5;
+            t->act[1] = t->unkC2B;
+            t->act[2] = 0;
+            t->act[3] = 0;
+            Crow_SetMotion(t, 0, 0.0f);
+            t->unkD27 = 0;
+            return;
+        }
+    }
+    Crow_StartStepTimers(t);
+    t->tellOthers = 1;
+}
 
 /* Action 1 of the crow, moving: looks for targets, then runs the step from the table.
    File 1 only. */

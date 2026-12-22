@@ -10,7 +10,7 @@ void Crow_GlideToSentPose(Thing *t);
 #ifdef VERSION_F1
 
 /* Actions. */
-void initialize_variant_e_actor_motion_flags_and_surface_state_candidate(Thing *t);
+void Crow_Init(Thing *t);
 void Crow_RunMoveAction(Thing *t);
 void Crow_Attack(Thing *t);
 void Crow_RunHurtAction(Thing *t);

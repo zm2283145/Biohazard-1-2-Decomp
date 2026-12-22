@@ -1,5 +1,5 @@
 {
-  "inputs": "ee728154add396018bf177c3dd960bda31e6007e3055c58ff63f6139786fd449",
+  "inputs": "d1709788875d9d375212f8c9b65e052872d78ca68e52341def92c6e429434fb6",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "7b8245073830235142083145ca2456098404fe8cb7c7321d3634b82e240c28d2",
-    "objects": "c3c833f57972c6a3ffac464e1460c6c284c6293bdfc5976a6c975a975e5bd683",
-    "report": "75f6508a069bea718c26b201fa59f4c269965ff22b0a1b269839e1fc185788af",
+    "audit": "3fce044cc8f052234420c7bf06c0d3ac81daba194e1f7b7ef38b6b1a88bcd8c6",
+    "objects": "c8e2e60f21b5a14246a2bba0719e2fffcda463492f18fc282d7c95d1a4558750",
+    "report": "907ea646c63b062c1ffca86778bdaddf0b0db4f0b1ba57fa49a2f39036ff613f",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -82,6 +82,11 @@
         "name": "Task_MoveFourRoomParts",
         "address": 7594048,
         "size": 24
+      },
+      {
+        "name": "Task_RunCodeEntry",
+        "address": 7594080,
+        "size": 28
       },
       {
         "name": "Job_RunLightPuzzleB",
@@ -714,6 +719,11 @@
         "size": 24
       },
       {
+        "name": "update_options_screen",
+        "address": 7613072,
+        "size": 48
+      },
+      {
         "name": "Npc65_Update",
         "address": 7613280,
         "size": 32
@@ -744,6 +754,11 @@
         "size": 56
       },
       {
+        "name": "Task_RunCodeEntryWithHint",
+        "address": 7613648,
+        "size": 32
+      },
+      {
         "name": "Job_PickOneOfTwoModels",
         "address": 7613792,
         "size": 44
@@ -759,9 +774,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "f6815a539d6f5ff73414ee4a097e262eb6e37f6ed8416eaaef7c80640061a7fd",
-    "objects": "1fa8508bba8f751b964994be7f0cca7fd7cc74823a61a672905419685813babd",
-    "report": "3b75402704f029458e49405293af0515633ec8a66a6912b34a0f55f029e484be",
+    "audit": "d0809c0652c1ff0ecdb62083fd785e7ab9d1988ca76b8f52dfeb7525b952167a",
+    "objects": "23835f8228ce6d5f538c7bc35760d125b0b144afe654293e4fff576747ab0eb8",
+    "report": "1ddbb0081c69a3b6295bcdaaf5b2100d8ac9e8b4837ba529cab758c8802ae96e",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -832,6 +847,11 @@
         "name": "Task_MoveFourRoomParts",
         "address": 7594816,
         "size": 24
+      },
+      {
+        "name": "Task_RunCodeEntry",
+        "address": 7594848,
+        "size": 28
       },
       {
         "name": "Job_RunLightPuzzleB",
@@ -1464,6 +1484,11 @@
         "size": 24
       },
       {
+        "name": "update_options_screen",
+        "address": 7613840,
+        "size": 48
+      },
+      {
         "name": "Npc65_Update",
         "address": 7614048,
         "size": 32
@@ -1494,6 +1519,11 @@
         "size": 56
       },
       {
+        "name": "Task_RunCodeEntryWithHint",
+        "address": 7614416,
+        "size": 32
+      },
+      {
         "name": "Job_PickOneOfTwoModels",
         "address": 7614560,
         "size": 44
@@ -1509,9 +1539,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "09936a9f69fcdd17da5f94ad1efd4596f3bb9789bacac8d771a182ff896356d2",
-    "objects": "a1432216156d4503413db2cb576c3f406f93bfa3e974704d3fd8a7614a408fea",
-    "report": "303e6a4e80673706b411393dcd29fa9b53ab84e70a937904a09cb7736138e48c",
+    "audit": "4ecedf718e34b5c4a27971e58d7404c98b1b3220ed765675a956c85f678f1ddf",
+    "objects": "0770aec47d31b67872c8e9e5c6920913cab70aed727f19a42faffba07a19c713",
+    "report": "59da6efff003652f360de496dd25e6c5b91e2b9d496df8f72eee764cf605b974",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

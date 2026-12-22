@@ -6288,7 +6288,7 @@ game,PoseJob_ResumeOrCancel,0x572340,152,shared,src/game/not_sorted_yet/item_use
 game,Task_MoveFourRoomParts,0x5723e0,644,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
 game,Task_RunCodeEntry,0x572670,756,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
 game,compare_four_task_digit_bytes_against_code,0x572970,84,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
-game,CodeEntry_EditDigitsAndRedrawLine,0x5729d0,416,draft,src/game/not_sorted_yet/not_sorted_yet_51.c,False,True,True
+game,CodeEntry_EditDigitsAndRedrawLine,0x5729d0,416,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
 game,CodeEntry_RedrawLine,0x572b70,120,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
 game,CameraJob_Finish,0x572bf0,180,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,Job_RandomizeEightFlags,0x572cb0,536,shared,src/game/not_sorted_yet/not_sorted_yet_3.c,False,False,True
@@ -6994,7 +6994,7 @@ game,test_actor_below_surface_type81_query,0x5afcc0,148,shared,src/game/not_sort
 game,Effect_SpawnWithCounter,0x5afd60,144,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,route_variant_e_motion_specific_callback_parameters_candidate,0x5afdf0,144,shared,src/game/rooms/rooms_2.c,False,False,True
 game,Room_StepVariantEActor,0x5afe80,480,shared,src/game/rooms/room_step_variant_eactor.c,False,False,True
-game,initialize_variant_e_actor_motion_flags_and_surface_state_candidate,0x5b0060,932,original,,False,False,True
+game,Crow_Init,0x5b0060,932,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_RunMoveAction,0x5b0410,84,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_MoveStep0,0x5b0470,380,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_MoveStep1,0x5b05f0,336,shared,src/game/enemies/crow/crow.c,False,False,True
@@ -8864,7 +8864,7 @@ game,Crowd_TakeRecord,0x6632d0,116,version,src/game/enemies/low_detail_zombie_f1
 game,CrowdProp_DrawSwayGroup,0x663350,520,shared,src/game/enemies/low_detail_zombie.c,False,False,True
 game,func_00663560,0x663560,500,draft,src/game/enemies/low_detail_zombie_f1.c,False,True,True
 game,LowZombie_UpdateCrowd,0x663760,736,version,src/game/enemies/low_zombie_update_crowd_f1.c,False,False,True
-game,tick_six_node_curve_phases_and_random_heading_wander,0x663a40,896,original,,False,False,True
+game,tick_six_node_curve_phases_and_random_heading_wander,0x663a40,896,draft,src/game/enemies/low_zombie_update_crowd_f1.c,False,True,True
 game,LowZombie_DrawCrowd,0x663dc0,1032,shared,src/game/enemies/low_detail_zombie.c,False,False,True
 game,Crowd_PickRandomPointAhead,0x6641d0,180,version,src/game/enemies/low_detail_zombie_f1.c,False,False,True
 game,Zombie_Update,0x664290,732,shared,src/game/enemies/zombie/zombie.c,False,False,True
@@ -10156,7 +10156,7 @@ game,Zone_StartKind1ForPlayer,0x6c93d0,180,shared,src/game/not_sorted_yet/place_
 game,Job_SpawnEffectTripleList,0x6c9490,152,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,Task_RunCodeEntryWithHint,0x6c9530,812,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,CodeEntry_DigitsMatch,0x6c9860,84,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
-game,CodeEntry_EditDigitsAndWriteGlyphs,0x6c98c0,416,draft,src/game/not_sorted_yet/not_sorted_yet_51.c,False,True,True
+game,CodeEntry_EditDigitsAndWriteGlyphs,0x6c98c0,416,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,CodeEntry_WriteGlyphs,0x6c9a60,120,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,Job_ReleaseCameraAndPlayerFlag,0x6c9ae0,180,version,src/game/not_sorted_yet/not_sorted_yet_38_f1.c,False,False,True
 game,signal_category_nine_variant,0x6c9ba0,212,shared,src/game/not_sorted_yet/not_sorted_yet_22.c,False,False,True

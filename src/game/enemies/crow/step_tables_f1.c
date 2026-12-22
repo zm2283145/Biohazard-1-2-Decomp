@@ -4,7 +4,7 @@
 
 /* Actions. */
 EnemyStep D_006D7F90[6] = {
-    initialize_variant_e_actor_motion_flags_and_surface_state_candidate,
+    Crow_Init,
     Crow_RunMoveAction,
     Crow_Attack,
     Crow_RunHurtAction,

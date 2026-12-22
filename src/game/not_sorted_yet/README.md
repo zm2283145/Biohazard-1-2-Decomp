@@ -318,6 +318,7 @@ Drafts that do not match the game yet: `Map_AddTileSprite`, `CodeInput_EditDigit
 | `Task_TurnRoomPartByCounter` | Follows one of the room's counters (two event flags can clear it): starts a child that turns a room part, tells it each time the counter changes (with a ... |
 | `Task_MoveFourRoomParts` | Starts four children that each slide a room part, steps through their three acknowledgements (with a sound after the first and the second), waits, then sets ... |
 | `Task_RunCodeEntry` | Runs the four-digit code lock: asks first, lets the player enter the digits, then compares them with one of four codes chosen by room flags |
+| `CodeEntry_EditDigitsAndRedrawLine` | One frame of the code lock: the arrow keys turn and pick the digits, confirm and cancel end it, then it redraws the code line and shows the message |
 | `CodeEntry_RedrawLine` | Redraws the four-digit code line: the digit under the cursor in the selected style, each digit as its character |
 | `update_item_text_task` | Runs the text of a special item: asks for confirmation with the item's name and prompts shown; on yes it notes the item among those collected and deactivates it |
 | `Char_CopyMotionTrackBones` | Copies the bones that one motion track moves from a character's first skeleton to its second |
@@ -427,7 +428,7 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `Job_RunLightPuzzleB` | The 4 by 4 light puzzle of Job_RunLightPuzzle with other start patterns, other toggle masks and other event flags (0x1EF and 0x11C when solved) |
 | `EnemySet_ApplyToEnemy` | Loads an enemy set entry's state into its enemy when the entry is in the current room (health, posture and the action its type starts in); otherwise hides the ... |
 
-Drafts that do not match the game yet: `apply_ordered_action_two_control_resource_target_and_repeat_timing_policy`, `Shot_FlyStraightThenReplace`, `Zone_StartDoorWalkFromKind1`, `apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate`, `Room_StartPairCurveOnce`, `CodeEntry_EditDigitsWithRedraw`, `CodeEntry_EditDigitsAndRedrawLine`, `CodeEntry_EditDigitsAndWriteGlyphs`.
+Drafts that do not match the game yet: `apply_ordered_action_two_control_resource_target_and_repeat_timing_policy`, `Shot_FlyStraightThenReplace`, `Zone_StartDoorWalkFromKind1`, `apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate`, `Room_StartPairCurveOnce`.
 
 ### [not_sorted_yet_f2.c](not_sorted_yet_f2.c)
 
@@ -889,6 +890,7 @@ Drafts that do not match the game yet: `Job_AskThreeChoicesThenReply`.
 | `Job_SpawnEffectTripleList` | Spawns the three-part effect at a table spot for each of the job's five numbers that is set (1 based), then ends the job |
 | `Task_RunCodeEntryWithHint` | Runs the four-digit code lock of camera 9: asks first (with a hint when event flag 7 is set), lets the player enter the digits, then compares them with one of four codes chosen by room flags. The right code sets its event flag and flag 0x97; a wrong one, a refusal or the player being busy ends the task |
 | `CodeEntry_DigitsMatch` | Tells whether four code digits match the four digits entered in the task |
+| `CodeEntry_EditDigitsAndWriteGlyphs` | One frame of the code lock of camera 9: the arrow keys turn and pick the digits, confirm and cancel end it, then it writes the digits and shows the message |
 | `CodeEntry_WriteGlyphs` | Fills the four entries of the code menu's table: a mark that shows which digit is selected and the glyph of each digit |
 | `Job_PlaySoundWhenFlagSet` | A job that waits for event flag 15 (bit 0x8000 of word 0), plays sound 56 once and ends |
 

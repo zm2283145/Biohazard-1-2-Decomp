@@ -1747,7 +1747,7 @@ Task_MoveFourRoomParts = 0x005723E0; // type:func
 Task_RunCodeEntry = 0x00572670; // type:func
 // src: COMMUNITY unverified community label (probable)
 compare_four_task_digit_bytes_against_code = 0x00572970; // type:func
-// src: BEHAVIOUR the same as CodeEntry_EditDigitsWithRedraw with CodeEntry_RedrawLine as the redraw
+// src: BEHAVIOUR one frame of a four-digit code entry (up/down turn the digit 0..max with wrap, left/right move the cursor 0..3, confirm steps on, cancel goes to cancelStep), then CodeEntry_RedrawLine and the message
 CodeEntry_EditDigitsAndRedrawLine = 0x005729D0; // type:func
 // src: BEHAVIOUR the cell under the cursor gets the selected style and each cell the character code of its digit
 CodeEntry_RedrawLine = 0x00572B70; // type:func
@@ -2772,8 +2772,8 @@ Effect_SpawnWithCounter = 0x005AFD60; // type:func
 route_variant_e_motion_specific_callback_parameters_candidate = 0x005AFDF0; // type:func
 // src: BEHAVIOUR runs variant-E actor per-frame hit, floor, action, and sync steps
 Room_StepVariantEActor = 0x005AFE80; // type:func
-// src: COMMUNITY unverified community label (probable)
-initialize_variant_e_actor_motion_flags_and_surface_state_candidate = 0x005B0060; // type:func
+// src: BEHAVIOUR action 0 of the crow (step table entry 0): matrix, hit spheres (D_0023AC6C), posture (D_006F4C94), then action 4 when its set is dead, action 5 at its waiting step, else action 1 step 0 or 8 by the floor below
+Crow_Init = 0x005B0060; // type:func
 // src: BEHAVIOUR action 1 of the crow: looks for targets, then runs the step from the table (the community label was dispatch_variant_e_primary_one_after_shared_target_work_candidate)
 Crow_RunMoveAction = 0x005B0410; // type:func
 // src: BEHAVIOUR step 0 of action 1: stands in motion 0 (the community label was variant_e_idle_motion0)
@@ -6760,7 +6760,7 @@ Job_SpawnEffectTripleList = 0x006C9490; // type:func
 Task_RunCodeEntryWithHint = 0x006C9530; // type:func
 // src: BEHAVIOUR compares four digits with four stored in the task
 CodeEntry_DigitsMatch = 0x006C9860; // type:func
-// src: BEHAVIOUR the same as CodeEntry_EditDigitsWithRedraw with CodeEntry_WriteGlyphs as the redraw
+// src: BEHAVIOUR one frame of a four-digit code entry (up/down turn the digit 0..max with wrap, left/right move the cursor 0..3, confirm steps on, cancel goes to cancelStep), then CodeEntry_WriteGlyphs and the message
 CodeEntry_EditDigitsAndWriteGlyphs = 0x006C98C0; // type:func
 // src: BEHAVIOUR writes a mark and a glyph into four entries of the code menu table
 CodeEntry_WriteGlyphs = 0x006C9A60; // type:func
@@ -7796,7 +7796,7 @@ Crow_Down = 0x005B3980; // type:func
 Crow_Waiting = 0x005B3A60; // type:func
 // src: BEHAVIOUR function: Starts the crow's hurt action for a hit of a given strength, on the ground or in the air. (C name func_005B4530; called by func_005B42A0; src/both_games/game/enemies/crow/crow.c:568)
 Crow_StartHurt = 0x005B4530; // type:func
-// src: BEHAVIOUR function: Starts a crow motion unless it is already playing. (C name func_005B4600; called by initialize_variant_e_actor_motion_flags_and_surface_state_candidate, variant_e_idle_motion0; src/both_game
+// src: BEHAVIOUR function: Starts a crow motion unless it is already playing. (C name func_005B4600; called by Crow_Init, variant_e_idle_motion0; src/both_game
 Crow_SetMotion = 0x005B4600; // type:func
 // src: BEHAVIOUR function: The dog's attack action: shows it in full colour and runs the current step. (C name func_005D5BD0; table 6DA8A0[2]; src/both_games/game/enemies/dog/dog_2.c:131)
 Dog_Attack = 0x005D5BD0; // type:func

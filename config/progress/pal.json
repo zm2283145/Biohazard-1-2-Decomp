@@ -1,5 +1,5 @@
 {
-  "inputs": "ee728154add396018bf177c3dd960bda31e6007e3055c58ff63f6139786fd449",
+  "inputs": "d1709788875d9d375212f8c9b65e052872d78ca68e52341def92c6e429434fb6",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "7de230b769e70f51899465090f31bf03f888fc0ff395f6ca4ebf013987f49785",
-    "objects": "b44a9c40aee6fa89d9342ce7257a061ab9deaa9d02154521fb9c9b70da0a0461",
-    "report": "0e76e29731857c6246221ab09166a162dfc4804c0f444449d2e9eca2320bdedf",
+    "audit": "c24c726707868dd9a225581d14aa8d16e748e74dd27bfcf2ad0b72c688730709",
+    "objects": "852dc9d260f86e6ffdef885f324806f05c3355f759ef2e89883810d8b63fdec3",
+    "report": "6b1382abf5b9d5bb77209eea1d158d9b8fe28c34edd83cf4d2e242225b714c40",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -77,6 +77,11 @@
         "name": "Task_MoveFourRoomParts",
         "address": 7292096,
         "size": 24
+      },
+      {
+        "name": "Task_RunCodeEntry",
+        "address": 7292128,
+        "size": 28
       },
       {
         "name": "GammaHunter_LeapStep",
@@ -649,6 +654,11 @@
         "size": 28
       },
       {
+        "name": "Task_RunCodeEntryWithHint",
+        "address": 7308608,
+        "size": 32
+      },
+      {
         "name": "Job_PickOneOfTwoModels",
         "address": 7308752,
         "size": 44
@@ -669,9 +679,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "e818d5330029311a5cf3c84473477878e0f2adfeac2b15a60049c2acbc232ca9",
-    "objects": "f3f40d1aae217f7767b7c862216decd4c953a6eeb0f1eabbbb2d6802876d0a36",
-    "report": "1ff36e20aec567bab000c26546e13bc731aed49a67d24fc4550bf802ea18a338",
+    "audit": "6dd964eb75a139748eb4120c376e8de385f88d1291978c7ca664c807b6f005f1",
+    "objects": "a5d1ed920741a0b8f9fb02af55d49ea34624f27e221c3427d8042174b532afb3",
+    "report": "aabd3059332332440e5991aa16fd64b2bade4c6ebb9e21d38ef3963a739ada3b",
     "tables": [
       {
         "name": "func_007100D0",

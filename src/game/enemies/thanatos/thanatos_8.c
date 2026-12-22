@@ -82,6 +82,58 @@ void Thanatos_WaitStep(Thing *t) {
     }
 }
 
+s32 Enemy_IsRunByThisMachine(Thing *t);
+s8 Enemy_FindNextRouteDoorPose(Thing *t, s8 *id, s32 *yaw, f32 *pos);
+s8 Thanatos_GetRoomFloorBand(u16 room, f32 *pos);
+
+#ifdef NON_MATCHING /* 5 words off: the original fills the room check's return 1 into the b delay slot and moves the ld ra into
+                       the return 2 branch; here they swap. Nested ifs, a switch, a ret variable and inlines did not move it. */
+/* Picks how the Tyrant goes on from waiting. Returns 0 to stay (not run here, in room 0x56, someone it wants very
+   much, or no next door on its route), 1 to go to the door (a room other than 0x50 and 0x56, or the door on its own
+   floor), 2 when the door is on a higher floor band and 3 when it is on a lower one.
+   File 1 only. */
+s32 func_006C0BE0(Thing *t) {
+    s16 i;
+    s8 here;
+    s8 there;
+    s32 ret;
+
+    if ((u8)Enemy_IsRunByThisMachine(t) == 0) {
+        return 0;
+    }
+    if (t->room == 0x56) {
+        return 0;
+    }
+    for (i = 0; i < 4; i++) {
+        if (t->interest[0][i] > 250) {
+            return 0;
+        }
+    }
+    if (Enemy_FindNextRouteDoorPose(t, &t->doorId, &t->standHeading, t->standPos) == 0) {
+        return 0;
+    }
+    if (t->room != 0x56 && t->room != 0x50) {
+        return 1;
+    }
+    here = Thanatos_GetRoomFloorBand(t->room, t->pos);
+    there = Thanatos_GetRoomFloorBand(t->room, t->standPos);
+    if (here == -1 || there == -1) {
+        return 0;
+    }
+    if (here == there) {
+        return 1;
+    }
+    if (here < there) {
+        return 2;
+    }
+    ret = 0;
+    if (here > there) {
+        ret = 3;
+    }
+    return ret;
+}
+#endif
+
 /* Runs the handler for the actor's sub-action and sets player flag 0x50.
    File 1 only. */
 void Thanatos_Attack(Thing *t) {

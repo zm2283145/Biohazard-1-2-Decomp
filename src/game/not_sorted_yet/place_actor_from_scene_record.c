@@ -1247,7 +1247,7 @@ void display_at_most_two_resource_pointer_lines_at_coordinates_candidate(void *l
 s8 tick_confirmation_input_and_route_parent_task_phase_candidate(void *task, s32 yes, s32 no);
 void TimedText_ShowMode0(u16 id, s32 frames);
 void Job_ReleaseCameraAndPlayerFlag(void *task);
-void CodeEntry_EditDigitsAndWriteGlyphs(void *task, s32 max, s32 cancelStep, s32 msg);
+void CodeEntry_EditDigitsAndWriteGlyphs(struct CodeLockTask *task, s32 max, s32 cancelStep, s32 msg);
 s32 CodeEntry_DigitsMatch(u8 *task, u8 *code);
 void CodeEntry_WriteGlyphs(Thing *t);
 /* Runs the four-digit code lock of camera 9: asks first, lets the player enter the digits (with a hint when event
@@ -1343,6 +1343,39 @@ s32 CodeEntry_DigitsMatch(u8 *task, u8 *code) {
         return 1;
     }
     return 0;
+}
+
+extern u32 D_003063F8[]; /* the buttons pressed this frame */
+extern u32 gMenuPad[];   /* the buttons pressed, with repeat */
+extern u32 D_0048C020[]; /* the confirm and cancel buttons */
+void play_bank_sound_default(s32 id, s32 bank);
+
+/* One frame of entering the code: a click on any arrow key; up and down turn the selected digit (0 to max, wrapping
+   round), left and right move the selection (0 to 3, stopping at the ends), the confirm button goes on to the next step
+   and the cancel button goes to cancelStep. Then it writes the digits and shows message msg.
+   File 1 only. */
+void CodeEntry_EditDigitsAndWriteGlyphs(struct CodeLockTask *task, s32 max, s32 cancelStep, s32 msg) {
+    if (D_003063F8[0] & 0xF) {
+        play_bank_sound_default(0xB, 0);
+    }
+    if (D_003063F8[0] & 1) {
+        task->digits[task->cursor] = ((s16)max <= task->digits[task->cursor]) ? 0 : task->digits[task->cursor] + 1;
+    } else if (D_003063F8[0] & 2) {
+        task->digits[task->cursor] = (0 >= task->digits[task->cursor]) ? (s16)max : task->digits[task->cursor] - 1;
+    } else if (gMenuPad[0] & 4) {
+        task->cursor = (0 >= task->cursor) ? 0 : task->cursor - 1;
+    } else if (gMenuPad[0] & 8) {
+        task->cursor = (task->cursor >= 3) ? 3 : task->cursor + 1;
+    } else if (D_0048C020[0] & 0x20) {
+        task->step++;
+        play_bank_sound_default(0xC, 0);
+        return;
+    } else if (D_0048C020[0] & 0x10) {
+        task->step = cancelStep;
+    }
+    CodeEntry_WriteGlyphs((Thing *)task);
+    display_indexed_task_message_without_extra_parameter_candidate(msg, 1);
+    display_at_most_two_resource_pointer_lines_at_coordinates_candidate(D_0070E2A4, 1, 1, 0x50, 0x198);
 }
 
 /* Fills the four entries of the code menu's table: a mark that shows which digit is selected and the glyph of each
