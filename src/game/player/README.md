@@ -102,7 +102,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Face_LinkBones` | Links the face's bones (a list ended by 0xFF) to their parents |
 | `Char_LinkFace` | Links the bones of the character's face, picked by kind, costume, NPC model and the zombie form (0x54D); nothing for a character without one (0xFF) |
 | `hit_cap_pk` |  |
-| `hit_sphr_sphr` | Whether spheres (a, ra) and (b, rb) touch |
 | `Char_StepMove` | A character's move for the frame (ours, or anyone's with D_0048BF88): the step itself (Char_MoveCollSphere, noting how far it went in 0xCF4), the floor it ends ... |
 | `S16Val` | An s16 read into a local: the call loads it before its other arguments (as the original does) |
 | `Char_GetTurnStepTo` | The turn per frame from o's heading to to over frames frames |
@@ -164,7 +163,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepWalkLayer` | Steps an extra motion layer along with the main one (twice as fast with gOptionsHalfRate set) |
 | `Char_StepTakeInHand` | Action 1/0x2F: taking item unkC7F in hand (Char_StartUseItem): (0) the motion, the item into the hand (or put away if it's the one held), its effect's frames; ... |
 
-Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`, `Coll_SphereCapsule`, `Char_UpdateHangingBones`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_GetStepTo`, `Char_TiltToGround`, `Char_StepNetPush`, `Char_PlaceHandItem`, `Char_GetTurnSpeed`, `Char_StepPickUp`, `Char_StepDoor`, `Char_StepToDoorSpot`, `Char_SlideToDoorSpot`.
+Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`, `Char_UpdateHangingBones`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_GetStepTo`, `Char_TiltToGround`, `Char_StepNetPush`, `Char_PlaceHandItem`, `Char_GetTurnSpeed`, `Char_StepPickUp`, `Char_StepDoor`, `Char_StepToDoorSpot`, `Char_SlideToDoorSpot`.
 
 ### [player_48.c](player_48.c)
 
@@ -1323,6 +1322,15 @@ Drafts that do not match the game yet: `func_00661020`.
 ### [player_param_tables_f1.c](player_param_tables_f1.c)
 
 **File 1 only.**
+
+### [sphere_capsule.c](sphere_capsule.c)
+
+**Both games.**
+
+| Function | What it does |
+|---|---|
+| `hit_sphr_sphr` | Whether spheres (a, ra) and (b, rb) touch |
+| `Coll_SphereCapsule` | Whether a sphere touches a capsule, and where its center is pushed out to (the same code as NETWK.BIN's Capsule_TouchSphere) |
 
 ### [player_param_tables_f2.c](player_param_tables_f2.c)
 
