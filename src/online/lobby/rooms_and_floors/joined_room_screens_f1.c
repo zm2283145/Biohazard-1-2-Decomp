@@ -44,7 +44,7 @@ void func_005B2380(NetFrontWork *w) {
                 w->step4 ^= 1;
                 l->unk8D8 = l->choice;
                 w->unk962 = 0;
-                memcpy((void *)(D_003065F4[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+                memcpy((void *)(D_003065F4[0] + BY_GAME(US_F1(0xDD740, 0xDD6C0), 0xC9180)), l->rec[l->cur].info, 0xD0);
                 memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
                 break;
             }
@@ -73,7 +73,7 @@ void func_005B2380(NetFrontWork *w) {
                 w->step3 = 0;
                 w->step4 ^= 1;
                 l->unk8D8 = l->choice;
-                memcpy((void *)(D_003065F4[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+                memcpy((void *)(D_003065F4[0] + BY_GAME(US_F1(0xDD740, 0xDD6C0), 0xC9180)), l->rec[l->cur].info, 0xD0);
                 memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
                 break;
             }
@@ -535,7 +535,7 @@ void func_005B4EB0(NetFrontWork *w) {
    of the room detail page.
    File 1 only. */
 void select_preview_icon(s8 *w) {
-    NetMiniData *info = (NetMiniData *)(D_003065F4[0] + BY_GAME(0xDD6C0, 0xC9180));
+    NetMiniData *info = (NetMiniData *)(D_003065F4[0] + BY_GAME(US_F1(0xDD740, 0xDD6C0), 0xC9180));
     s32 kind;
     s32 side;
     s16 x;

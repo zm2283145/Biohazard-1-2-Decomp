@@ -1167,7 +1167,7 @@ void handle_lobby_list_answer(NET_RES(res)) {
 /* Moves the row cursor left and right over the entries that exist, wrapping round.
    Both games. */
 void cycle_scenario_choices(u8 *w) {
-    s32 row = *(s16 *)(w + BY_GAME(0x520, 0x534));
+    s32 row = *(s16 *)(w + BY_GAME(NFU(0x520), 0x534));
     s32 tries;
 
     if (input_pressed(0x40004) != 0) {
@@ -1176,7 +1176,7 @@ void cycle_scenario_choices(u8 *w) {
         if (row < ROW_FIRST) {
             row = ROW_LAST;
         }
-        for (; *(s16 *)(w + BY_GAME(0x49E, 0x4B2) + row * 2) < 0;) {
+        for (; *(s16 *)(w + BY_GAME(NFU(0x49E), 0x4B2) + row * 2) < 0;) {
             if (--row < ROW_FIRST) {
                 row = ROW_LAST;
             }
@@ -1185,17 +1185,17 @@ void cycle_scenario_choices(u8 *w) {
                 break;
             }
         }
-        if (*(s16 *)(w + BY_GAME(0x520, 0x534)) != row) {
+        if (*(s16 *)(w + BY_GAME(NFU(0x520), 0x534)) != row) {
             request_bank12_sound_by_event(0);
         }
-        *(s16 *)(w + BY_GAME(0x520, 0x534)) = row;
+        *(s16 *)(w + BY_GAME(NFU(0x520), 0x534)) = row;
     } else if (input_pressed(0x80008) != 0) {
         row++;
         tries = 0;
         if (row > ROW_LAST) {
             row = ROW_FIRST;
         }
-        for (; *(s16 *)(w + BY_GAME(0x49E, 0x4B2) + row * 2) < 0;) {
+        for (; *(s16 *)(w + BY_GAME(NFU(0x49E), 0x4B2) + row * 2) < 0;) {
             if (++row > ROW_LAST) {
                 row = ROW_FIRST;
             }
@@ -1204,12 +1204,12 @@ void cycle_scenario_choices(u8 *w) {
                 break;
             }
         }
-        if (*(s16 *)(w + BY_GAME(0x520, 0x534)) != row) {
+        if (*(s16 *)(w + BY_GAME(NFU(0x520), 0x534)) != row) {
             request_bank12_sound_by_event(0);
         }
-        *(s16 *)(w + BY_GAME(0x520, 0x534)) = row;
+        *(s16 *)(w + BY_GAME(NFU(0x520), 0x534)) = row;
     }
-    *(s16 *)(w + 6) = ((s16 *)(w + BY_GAME(0x49E, 0x4B2)))[*(s16 *)(w + BY_GAME(0x520, 0x534))];
+    *(s16 *)(w + 6) = ((s16 *)(w + BY_GAME(NFU(0x49E), 0x4B2)))[*(s16 *)(w + BY_GAME(NFU(0x520), 0x534))];
 }
 #undef ROW_FIRST
 #undef ROW_LAST

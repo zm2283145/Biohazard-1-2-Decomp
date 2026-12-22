@@ -8,6 +8,9 @@
 #include "netwk_front.h"
 #include "netwk_widget.h"
 #include "netwk_ver.h"
+
+/* The member lookup menu's entries: US File 1 has three. */
+#define LOOKUP_ROWS US_F1(3, 4)
 #include "netwk_lobby_screens.h"
 
 /* Returns the result byte of the last member request.
@@ -29,7 +32,7 @@ s32 init_member_lookup_modal(u8 *w, s8 *step) {
     FriendData_CopyToTemp();
     clear_overlay_callback_pool();
     func_005B8CE0(w, 0);
-    spawn_menu_widgets_from_table(0x10, 0, (u8 *)step + 6, 4);
+    spawn_menu_widgets_from_table(0x10, 0, (u8 *)step + 6, LOOKUP_ROWS);
     return -1;
 }
 
@@ -360,7 +363,7 @@ void func_005B7D30(u8 *w, s8 *step) {
         step[1] = 0;
         step[2] = 0;
         step[6] = 2;
-        spawn_menu_widgets_from_table(0x10, 0, (u8 *)step + 6, 4);
+        spawn_menu_widgets_from_table(0x10, 0, (u8 *)step + 6, LOOKUP_ROWS);
         break;
     }
 }
@@ -1067,7 +1070,7 @@ void show_join_failure(u8 *screen, s8 *state) {
         if (*(s32 *)(state + 0x18) <= 0) {
             state[2]++;
             *(s32 *)(state + 0x18) = 0x88;
-            create_modal_for_tagged_text(0x14, screen + 0x5C8);
+            create_modal_for_tagged_text(0x14, screen + NFU(0x5C8));
         }
         break;
     case 1:
@@ -1088,8 +1091,8 @@ void show_join_failure(u8 *screen, s8 *state) {
         state[0] = 1;
         state[1] = 0;
         state[2] = 0;
-        state[6] = 3;
-        spawn_menu_widgets_from_table(0x10, 0, state + 6, 4);
+        state[6] = LOOKUP_ROWS - 1;
+        spawn_menu_widgets_from_table(0x10, 0, state + 6, LOOKUP_ROWS);
         break;
     }
 }
@@ -1172,7 +1175,7 @@ void navigate_saved_members(u8 *screen, s8 *state) {
         state[6] = 0;
         clear_overlay_callback_pool();
         func_005B8CE0(screen, 0);
-        spawn_menu_widgets_from_table(0x10, 0, state + 6, 4);
+        spawn_menu_widgets_from_table(0x10, 0, state + 6, LOOKUP_ROWS);
     }
 }
 
@@ -1236,7 +1239,7 @@ void apply_saved_member_selection(u8 *screen, s8 *state) {
             state[6] = 0;
             clear_overlay_callback_pool();
             func_005B8CE0(screen, 0);
-            spawn_menu_widgets_from_table(0x10, 0, state + 6, 4);
+            spawn_menu_widgets_from_table(0x10, 0, state + 6, LOOKUP_ROWS);
             break;
         case 1:
             state[1] = 3;

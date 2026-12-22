@@ -163,22 +163,22 @@ void reset_joined_room_selection(s8 *w) {
    either of two flags is set.
    File 1 only. */
 void reset_joined_room_selection(s8 *w) {
-    w[0x8D6] = 0;
-    w[0x8D7] = 0;
-    w[0x8D8] = 0;
+    w[NFU(0x8D6)] = 0;
+    w[NFU(0x8D7)] = 0;
+    w[NFU(0x8D8)] = 0;
     w[0x448] = 0;
-    if (w[0x94D] != 0 || w[0x94E] != 0) {
+    if (w[NFU(0x94D)] != 0 || w[NFU(0x94E)] != 0) {
         w[0xF] = 4;
         w[0x10] = 0;
     } else {
         w[0xF]++;
         w[0x10] = 0;
     }
-    w[0x547] = 0;
+    w[NFU(0x547)] = 0;
     clear_overlay_callback_pool();
-    *(s32 *)(w + 0x954) = 0x3C;
-    *(s32 *)(w + 0x958) = 0x14;
-    w[0x94F] = 0;
+    *(s32 *)(w + NFU(0x954)) = 0x3C;
+    *(s32 *)(w + NFU(0x958)) = 0x14;
+    w[NFU(0x94F)] = 0;
 }
 #endif
 
@@ -327,12 +327,12 @@ void service_room_ready_menu(u8 *obj) {
 void service_room_ready_menu(u8 *obj) {
     s8 *w = (s8 *)obj;
 
-    if (w[0x94F] != 0) {
-        w[0x94F] = 0;
+    if (w[NFU(0x94F)] != 0) {
+        w[NFU(0x94F)] = 0;
         Lobby_AskRoomTimeLeft(gLobbyFloor[0], func_005B3DB0);
     }
     if (run_chat_line() == 0) {
-        w[0x962] = 1;
+        w[NFU(0x962)] = 1;
         if (open_chat_line_on_key() != 0) {
             return;
         }
@@ -341,13 +341,13 @@ void service_room_ready_menu(u8 *obj) {
             w[0x10] = 0;
             request_bank12_sound_by_event(1);
             *(s16 *)(w + 0x16) = 8;
-            w[0x962] = 0;
+            w[NFU(0x962)] = 0;
         } else if (input_pressed(PAD_BACK) != 0) {
             request_bank12_sound_by_event(2);
-            w[0x8D6] = 1;
-            w[0x962] = 0;
+            w[NFU(0x8D6)] = 1;
+            w[NFU(0x962)] = 0;
         } else {
-            cursor_nav_byte(w + 0x8D6, 1, 3);
+            cursor_nav_byte(w + NFU(0x8D6), 1, 3);
         }
     }
     func_005A8650(0);
@@ -1418,9 +1418,9 @@ void draw_room_time_or_short_time_warning(s8 *w) {
         ui_draw_set_size(0x10);
         if (D_0062EB80[0] > 10) {
             draw_lobby_text(0x1E8, 0x20, 1, text);
-            draw_lobby_text(0x1B8, 0x20, 1, *D_005DE2D4[0]);
+            draw_lobby_text(US_F1(0x1A0, 0x1B8), 0x20, 1, *D_005DE2D4[0]);
         } else if (D_0062EB80[0] <= 10 && D_0062EB80[0] != 0) {
-            draw_lobby_text(0x1B8, 0x20, 1, *D_005DE2D0[0]);
+            draw_lobby_text(US_F1(0x1A0, 0x1B8), 0x20, 1, *D_005DE2D0[0]);
         }
         break;
     }

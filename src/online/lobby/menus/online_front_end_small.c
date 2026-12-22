@@ -1334,7 +1334,7 @@ void func_00542070(void) {
     s8 *w = gNetFront;
 
     ui_draw_set_size(0x18);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < US_F1(3, 4); i++) {
         if (i == w[NFU(0x8D6)]) {
             ui_draw_set_color(0xF);
         } else {
@@ -1596,7 +1596,7 @@ void NetFront_ResetBackground(u8 *w) {
     cnLBS_Init_LobbyBgBurstProcess();
 }
 
-typedef struct { u8 unk0[BY_GAME(0x94F, 0x977)]; u8 unk94F; s32 unk950; s32 unk954; s32 unk958; } NetFrontTimer;
+typedef struct { u8 unk0[BY_GAME(NFU(0x94F), 0x977)]; u8 unk94F; s32 unk950; s32 unk954; s32 unk958; } NetFrontTimer;
 
 void start_game_start_screen();
 void open_member_notice_screen();
@@ -2517,7 +2517,7 @@ down:
 /* 1 when the confirm button (pad 0x20) or the Enter key is pressed.
    Both games. */
 s32 input_confirm_pressed(void) {
-    if ((D_0062DCE0[0] | D_0062DCD8[0]) & 0x20 || D_0062DCEA[0] == 0x28) {
+    if ((D_0062DCE0[0] | D_0062DCD8[0]) & US_F1(0x10, 0x20) || D_0062DCEA[0] == 0x28) {
         return 1;
     }
     return 0;
@@ -4565,9 +4565,9 @@ void show_three_line_notice(u8 *obj) {
             w->step++;
         }
         ui_draw_set_color(0);
-        draw_lobby_text(0xDC, 0x104, 2, D_005F2860);
-        draw_lobby_text(0xD2, 0x11B, 2, D_005F2880);
-        draw_lobby_text(0xD2, 0x132, 2, D_005F28A0);
+        draw_lobby_text(US_F1(0x10E, 0xDC), 0x104, 2, D_005F2860);
+        draw_lobby_text(US_F1(0x109, 0xD2), 0x11B, 2, D_005F2880);
+        draw_lobby_text(US_F1(0x109, 0xD2), 0x132, 2, D_005F28A0);
         break;
     case 2:
         w->step++;

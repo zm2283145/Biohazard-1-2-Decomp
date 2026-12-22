@@ -90,7 +90,7 @@ s32 ncm_center_x(u8 *s, s32 width) {
 /* Clears the network screens' work and loads their pictures.
    File 1 only. */
 void start_net_screens(void) {
-    memset(net_common_w, 0, 0x15C);
+    memset(net_common_w, 0, US_F1(0x160, 0x15C));
     load_net_pictures((s32 *)D_0068C704, (s32 *)D_0068C740);
 }
 #else

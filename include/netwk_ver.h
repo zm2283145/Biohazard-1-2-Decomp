@@ -25,4 +25,11 @@
 #define NFU(o) (o)
 #endif
 
+/* A constant that differs in US File 1 (SLUS_207.65), written US value first. */
+#ifdef VERSION_F1_US
+#define US_F1(us, other) (us)
+#else
+#define US_F1(us, other) (other)
+#endif
+
 #endif

@@ -432,7 +432,7 @@ void init_front_end_task(Task *t) {
     func_00540080();
     load_lobby_dictionary_into_workspace();
     memset(D_0068BA70, 0, 0xA28);
-    memset(CNFile, 0, 0x1BEC);
+    memset(CNFile, 0, US_F1(0x1D7C, 0x1BEC));
     Browser_SetWorkArea(gOptionsWorkMemory[0] + 0x2FF000);
     D_00306659[0] = 1;
 }
