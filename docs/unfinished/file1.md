@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-569 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+561 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -208,7 +208,6 @@ Code whose place nobody has worked out yet.
 | `tick_channel_gated_actor_pose_action_with_retained_cleanup_phase_candidate` | `game` 00589320 | 275 | [not_sorted_yet_13.c](../../src/game/not_sorted_yet/not_sorted_yet_13.c) | Its name says: tick channel gated actor pose action with retained cleanup phase |
 | `func_005508A0` | `game` 005508A0 | 276 | [not_sorted_yet_51.c](../../src/game/not_sorted_yet/not_sorted_yet_51.c) | Called by dispatch\_interaction\_update\_mode\_zero\_through\_five\_adapter\_candidate, route\_encoded\_interaction\_id\_to\_kind0\_or\_kind1\_actor\_placement. Calls Actor\_QueueReaction |
 | `construct_two_link_constraint_frames` | `game` 005A5740 | 279 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_2.c#L1708) | (angle goes in f12 wherever it is listed; listed third, callers load it first, as the original does) |
-| `actor_action_three_secondary_dispatch` | `game` 005961F0 | 281 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Its name says: actor action three secondary dispatch |
 | `select_actor_resource_pose_motion_and_secondary_channel_pair_candidate` | `game` 005A69B0 | 286 | [collision_and_npc_movement.c](../../src/game/not_sorted_yet/collision_and_npc_movement.c) | Its name says: select actor resource pose motion and secondary channel pair |
 | `query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate` | `game` 005AB3C0 | 286 | [not_sorted_yet_32_f1.c](../../src/game/not_sorted_yet/not_sorted_yet_32_f1.c) | Its name says: query owner bound angular contact volume with scene length clipping |
 | `Char_ApplyMotionRef` | `game` 005A4890 | 289 | [draft](../../src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c#L1521) | Starts motion reference m on a character: sets its move per frame and the motions of its tracks |
@@ -674,7 +673,6 @@ The lobby's menus and options.
 | `func_005D4C70` | `netwk` 005D4C70 | 253 | [end_of_netwk_short.c](../../src/online/lobby/menus/end_of_netwk_short.c) | Called by func\_005D4A70. Calls func\_005D4BD0 |
 | `func_005D1CC0` | `netwk` 005D1CC0 | 256 | [end_of_netwk_short.c](../../src/online/lobby/menus/end_of_netwk_short.c) | Called by dispatch\_auto\_room\_search. Calls start\_request\_timeout, cnLbc\_CheckInFloorOrder, cnLBS\_RoomCreate |
 | `func_005D40A0` | `netwk` 005D40A0 | 400 | [end_of_netwk_short.c](../../src/online/lobby/menus/end_of_netwk_short.c) | Called by CharSelect\_Step. Calls init\_sprite\_layout, CharSelect\_SetPortraits, restore\_char\_carousel |
-| `func_00595B30` | `netwk` 00595B30 | 403 | [countdown_and_sprites.c](../../src/online/lobby/menus/countdown_and_sprites.c) | Called by func\_005D5960. Calls Net\_McWorkInit, dialog\_open\_set, init\_card\_work |
 | `func_00595450` | `netwk` 00595450 | 438 | [countdown_and_sprites.c](../../src/online/lobby/menus/countdown_and_sprites.c) | Called by SavedMembers\_StepDelete, presence\_list\_net\_tick, func\_005A9A20. Calls Net\_McWorkInit, memset, memcpy |
 | `func_00549F50` | `netwk` 00549F50 | 461 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by update\_lobby\_avatars. Calls flvecCalcLength, AvatarGrid\_CheckPosition, flvecNormalize |
 | `func_005C04F0` | `netwk` 005C04F0 | 605 | [front_end_menu_widgets_f1.c](../../src/online/lobby/menus/front_end_menu_widgets_f1.c) | Calls ui\_draw\_set\_color, ui\_draw\_set\_size, resolve\_profile\_record\_name |
@@ -690,17 +688,14 @@ Setting up the network connection.
 | `offer_stored_settings` | `netwk` 005C92D0 | 134 | [draft](../../src/online/lobby/network_settings/settings_list.c#L104) | Looks on the memory card for the settings used last time and, when found, applies them without asking and waits for confirm; returns 1 then |
 | `draw_sprites` | `netwk` 005CD550 | 156 | [draft](../../src/online/lobby/network_settings/settings_drawing.c#L1478) | Draws count sprites moved by x and y in one colour, mirroring each one's picture as its flip asks |
 | `func_0058D780` | `netwk` 0058D780 | 209 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by draw\_net\_screens. Calls memset, sprintf, Text\_WidenToDoubleByte |
-| `func_0058A860` | `netwk` 0058A860 | 214 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Calls close\_net\_screens\_when\_ready, Net\_fade\_kill, Net\_setBGcolor |
 | `func_00596360` | `netwk` 00596360 | 226 | [network_text.c](../../src/online/lobby/network_settings/network_text.c) | Called by draw\_help\_page, draw\_short\_help\_page. Calls strchr, memset, ncm\_char\_length |
-| `func_0058ABC0` | `netwk` 0058ABC0 | 288 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Calls Ncm\_spr\_TITLE\_set, Ncm\_mssage\_disp\_req, close\_net\_screens\_when\_ready |
 | `draw_net_screens` | `netwk` 0058E290 | 327 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Its name says: draw net screens |
-| `func_00591C30` | `netwk` 00591C30 | 408 | [network_save_dialog.c](../../src/online/lobby/network_settings/network_save_dialog.c) | Called by func\_00597740. Calls Net\_McWorkInit, init\_card\_work, start\_card\_save |
+| `func_0058B3D0` | `netwk` 0058B3D0 | 354 | [draft](../../src/online/lobby/network_settings/network_screens.c#L423) | The DNAS disc check screen: loads the overlay, fades in, shows the DNAS window and progress bar while func\_007437E0 runs the check (holding cancel stops it), then fades out |
 | `func_00596D90` | `netwk` 00596D90 | 415 | [network_front_end.c](../../src/online/lobby/network_settings/network_front_end.c) | Called by run\_net\_screens. Calls configure\_stream\_channel\_level\_ramp, stop\_frontend\_movie, set\_active\_font\_render\_flag |
-| `dnas_connect_state_machine` | `netwk` 00593740 | 441 | [network_save_dialog.c](../../src/online/lobby/network_settings/network_save_dialog.c) | Its name says: dnas connect state machine |
 | `func_00589920` | `netwk` 00589920 | 975 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Calls close\_net\_screens\_when\_ready, Net\_setBGcolor, Net\_fade\_kill |
 | `func_00593E30` | `netwk` 00593E30 | 1,273 | [network_save_dialog.c](../../src/online/lobby/network_settings/network_save_dialog.c) | Called by func\_00589920. Calls Net\_McWorkInit, McActInit, memset |
 | `yn_netcnf_menu_move` | `netwk` 005C94F0 | 1,274 | [draft](../../src/online/lobby/network_settings/settings_menu_steps.c#L308) | One frame of the settings list screen |
-| `func_00592290` | `netwk` 00592290 | 1,320 | [network_save_dialog.c](../../src/online/lobby/network_settings/network_save_dialog.c) | Called by func\_00597740. Calls Net\_McWorkInit, clear\_settings\_load\_buffer, load\_network\_card\_icon\_asset |
+| `func_00592290` | `netwk` 00592290 | 1,320 | [network_save_dialog.c](../../src/online/lobby/network_settings/network_save_dialog.c) | Called by run\_net\_settings\_save\_screen. Calls Net\_McWorkInit, clear\_settings\_load\_buffer, load\_network\_card\_icon\_asset |
 | `func_0058BB60` | `netwk` 0058BB60 | 1,584 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by run\_auxiliary\_resource\_transition\_and\_restore\_render\_callback. Calls reset\_net\_screens, Net\_work\_init\_all, Net\_setBGcolor |
 | `func_0058E810` | `netwk` 0058E810 | 3,250 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by draw\_net\_screens. Calls use\_net\_picture, memset, memcpy |
 
@@ -742,8 +737,6 @@ The messages to and from the lobby server.
 | `func_0056C450` | `netwk` 0056C450 | 154 | [draft](../../src/online/lobby/talking_to_the_server/net_level1_list_f1.c#L516) | Called by lay\_out\_arrived\_page, retry\_page\_load. Calls strncmp, clear\_form\_query, strcmp |
 | `coordinate_profile_dictionary_and_avatar_scene_entry` | `netwk` 0054BBF0 | 230 | [net_login_f1.c](../../src/online/lobby/talking_to_the_server/net_login_f1.c) | Its name says: coordinate profile dictionary and avatar scene entry |
 | `draw_id_and_handle_windows` | `netwk` 0054D3A0 | 331 | [draft](../../src/online/lobby/talking_to_the_server/lobby_events_f1.c#L95) | Its name says: draw id and handle windows |
-| `func_0058B3D0` | `netwk` 0058B3D0 | 354 | [net_setup_patch_f1.c](../../src/online/lobby/talking_to_the_server/net_setup_patch_f1.c) | Calls Net\_LoadOverlay, Net\_setBGcolor, Net\_fade\_kill |
-| `func_00597740` | `netwk` 00597740 | 736 | [cnf_work_f1.c](../../src/online/lobby/talking_to_the_server/cnf_work_f1.c) | Calls Ncm\_mssage\_disp\_req, init\_card\_work, start\_card\_save |
 | `func_0056B6F0` | `netwk` 0056B6F0 | 854 | [draft](../../src/online/lobby/talking_to_the_server/net_level1_list_f1.c#L241) | Called by func\_00569700. Calls SetNextURL, Browser\_ResetToModeOne, memset |
 
 ## Online: lobby, web pages
@@ -784,7 +777,6 @@ The small web browser that shows the lobby's pages.
 | `parse_png_chunks_and_construct_padded_image_descriptor` | `netwk` 005C5180 | 419 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Its name says: parse png chunks and construct padded image descriptor |
 | `Dialog_PageStep` | `netwk` 00566050 | 480 | [dialog_steps.c](../../src/online/lobby/web_pages/dialogs/dialog_steps.c) | Its name says: Dialog PageStep |
 | `DlgPointer_Draw` | `netwk` 005733E0 | 500 | [bars_menu_and_pointer.c](../../src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c) | Its name says: DlgPointer Draw |
-| `func_005C6600` | `netwk` 005C6600 | 527 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Called by func\_0058BB60. Calls McActInit, Ncm\_mssage\_disp\_req, McActSave0Set |
 | `func_00567B70` | `netwk` 00567B70 | 581 | [dialog_steps.c](../../src/online/lobby/web_pages/dialogs/dialog_steps.c) | Called by Dialog\_PageStep. Calls sinf, cosf, PageObj\_Activate |
 | `func_0056A160` | `netwk` 0056A160 | 630 | [scrolling_and_pointer.c](../../src/online/lobby/web_pages/input_and_focus/scrolling_and_pointer.c) | Called by func\_00569700. Calls move\_page\_by\_pad, play\_confirm\_sound |
 | `func_00569700` | `netwk` 00569700 | 662 | [scrolling_and_pointer.c](../../src/online/lobby/web_pages/input_and_focus/scrolling_and_pointer.c) | Called by Dialog\_PageStep. Calls play\_confirm\_sound, Browser\_OpenKeyboard, SetNextURL |

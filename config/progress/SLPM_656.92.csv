@@ -12475,7 +12475,7 @@ netwk,empty_network_screen_step,0x58ad60,8,shared,src/online/lobby/web_pages/bro
 netwk,net_screens_start_stop,0x58ad70,148,version,src/online/lobby/network_settings/network_screens_f2.c,False,False,True
 netwk,close_net_screens_when_ready,0x58ae10,88,shared,src/online/lobby/network_settings/network_screens.c,False,False,True
 netwk,net_ready_flag_get,0x58ae70,28,shared,src/online/lobby/network_settings/network_screens.c,False,False,True
-netwk,func_0058A860,0x58ae90,856,original,,False,False,True
+netwk,run_net_start_menu,0x58ae90,856,original,,False,False,True
 netwk,func_0058B1F0,0x58b1f0,1304,original,,False,False,True
 netwk,run_join_yes_no,0x58b710,800,shared,src/online/lobby/network_settings/network_screens.c,False,False,True
 netwk,count_held_button,0x58ba30,68,version,src/online/lobby/network_settings/network_screens_f2.c,False,False,True
@@ -12536,12 +12536,12 @@ netwk,use_net_picture,0x58e5d0,88,shared,src/online/lobby/network_settings/netwo
 netwk,func_0058E630,0x58e630,12048,original,,False,False,True
 netwk,func_00591AE0,0x591540,288,original,,False,False,True
 netwk,func_00593730,0x591660,8,shared,src/online/lobby/network_settings/network_save_dialog.c,False,False,True
-netwk,dnas_connect_state_machine,0x591670,1764,original,,False,False,True
+netwk,dnas_connect_state_machine,0x591670,1764,shared,src/online/lobby/network_settings/network_save_dialog.c,False,False,True
 netwk,dialog_open_set,0x591d60,56,shared,src/online/lobby/network_settings/network_save_dialog.c,False,False,True
 netwk,dialog_close_set,0x591da0,24,shared,src/online/lobby/network_settings/network_save_dialog.c,False,False,True
 netwk,Net_DrawCountdown,0x591dc0,304,shared,src/online/lobby/menus/countdown_and_sprites.c,False,False,True
 netwk,func_00595450,0x591ef0,1752,original,,False,False,True
-netwk,func_00595B30,0x5925d0,1612,original,,False,False,True
+netwk,save_net_settings_card_screen,0x5925d0,1612,shared,src/online/lobby/network_settings/network_save_dialog.c,False,False,True
 netwk,mc_bs_chg,0x592c20,132,shared,src/online/lobby/network_settings/network_save_dialog.c,False,False,True
 netwk,init_card_work,0x592cb0,8,shared,src/online/lobby/network_settings/network_front_end.c,False,False,True
 netwk,start_card_save,0x592cc0,16,shared,src/online/lobby/network_settings/network_front_end.c,False,False,True

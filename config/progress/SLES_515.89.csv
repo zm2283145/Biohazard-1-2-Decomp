@@ -996,7 +996,7 @@ address,size,name,source
 0x5825d0,192,create_active_type83_proxy,src/game/not_sorted_yet/trigger_zones.c
 0x582690,164,Zone_CreateKind86,src/game/not_sorted_yet/trigger_zones.c
 0x582740,332,reproject_only_proxy_corners_one,src/game/not_sorted_yet/trigger_zones.c
-0x582890,1136,,
+0x582890,1124,actor_action_three_secondary_dispatch,src/game/player/hurt/hurt_5.c
 0x582d00,496,,
 0x582ef0,2816,,
 0x5839f0,172,enter_secondary_three_forced_zero_health,src/game/player/hurt/hurt.c

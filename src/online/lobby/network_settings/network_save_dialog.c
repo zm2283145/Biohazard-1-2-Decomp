@@ -16,7 +16,7 @@ typedef struct {
     u8 unk3;                        /* 0x3 */
     s16 unk4;                       /* 0x4: a countdown */
     s16 unk6;                       /* 0x6: the memory card error */
-    u8 unk8[2];
+    s16 unk8;                       /* 0x8: the card error shown */
     s16 unkA;                       /* 0xA */
     u8 unkC;
     u8 unkD;                        /* 0xD */
@@ -219,9 +219,9 @@ s32 save_and_check_net_settings_card(void) {
     }
     return r;
 }
-/* Always 1.
+/* Always 1: the card in `port` is taken to be ready.
    Both games. */
-s32 func_00593730(void) {
+s32 func_00593730(s32 port) {
     return 1;
 }
 
@@ -286,12 +286,207 @@ void do_nothing_b(void);
 void func_005D5B30(s32 v);
 s32 mc_bs_chg(s8 message);
 
-#ifdef NON_MATCHING /* 1 word off (403 against 403): the original loads a0 with 0 in the delay slot of the case 1
-                       test (nothing after reads it); ours leaves a nop there */
+void McActNewClr(void);
+void McActStopSet();
+s32 McActConChk(s32 port);
+void Ncm_spr_kill(u32);
+
+/* The memory card part of the DNAS connection: saves the icon and the settings block to the card and checks the
+   card again; when the card is missing, full or changed, it shows why and waits for the card (holding the step
+   until McActConChk sees a card) before trying again. Returns 1 when saved, -1 when given up.
+   File 1 only. */
+s32 dnas_connect_state_machine(void) {
+    s32 r = 0;
+
+    switch (net_common_w.step2) {
+    case 0:
+        net_common_w.unk3 = 0;
+        net_common_w.step2++;
+        Net_McWorkInit();
+        net_common_w.unk8 = 0;
+        net_common_w.unk79 = net_common_w.unkD;
+        break;
+    case 1:
+        if (func_00593730(0) != 0) {
+            net_common_w.unk3 = 0;
+            net_common_w.unk4 = 0x14;
+            net_common_w.step2++;
+            init_card_work();
+            net_common_w.unk7A = load_network_card_icon_asset(gOptionsWorkMemory[0] + 0x33F000);
+            start_card_save(gOptionsWorkMemory[0] + 0x31F000);
+        }
+        break;
+    case 2:
+        Ncm_mssage_disp_req(8);
+        if (net_common_w.unk4 != 0) {
+            net_common_w.unk4--;
+            break;
+        }
+        switch (run_card_job()) {
+        case -0xFB:
+        case 0:
+            net_common_w.step2++;
+            net_common_w.unk4 = 0x3C;
+            net_common_w.unk79 = net_common_w.unkD;
+            save_net_settings(gOptionsWorkMemory[0] + 0x31F000);
+            McActNewClr();
+            break;
+        case -1:
+            break;
+        case -0xFF:
+            net_common_w.step2 = 0x14;
+            net_common_w.unk4 = 0x384;
+            start_card_check();
+            break;
+        case -0x100:
+            net_common_w.step2 = 0x28;
+            net_common_w.unk4 = 0x384;
+            start_card_check();
+            break;
+        default:
+            net_common_w.step2 = 0x1E;
+            net_common_w.unk4 = 0x384;
+            start_card_check();
+            break;
+        }
+        break;
+    case 3:
+        Ncm_mssage_disp_req(9);
+        if (net_common_w.unk4 != 0) {
+            net_common_w.unk4--;
+            break;
+        }
+        switch (run_card_job()) {
+        case 0:
+            net_common_w.step2++;
+            net_common_w.unk4 = 0x3C;
+            McActNewClr();
+            break;
+        case -1:
+            break;
+        case -0xFF:
+            net_common_w.step2 = 0x14;
+            net_common_w.unk4 = 0x384;
+            start_card_check();
+            break;
+        case -0x100:
+            net_common_w.step2 = 0x28;
+            net_common_w.unk4 = 0x384;
+            break;
+        }
+        break;
+    case 4:
+        Ncm_mssage_disp_req(0xA);
+        if (--net_common_w.unk4 > 0) {
+            if (net_common_w.unk4 < 0xB && is_confirm_pressed() != 0) {
+                net_common_w.step2++;
+            }
+        } else {
+            net_common_w.step2++;
+        }
+        break;
+    case 5:
+        r = 1;
+        break;
+    case 0x14:
+        net_common_w.unk8 = -0xFF;
+        Ncm_mssage_disp_req(0xD);
+        Ncm_mssage_disp_req(0xE);
+        if (net_common_w.unk4 > 0) {
+            net_common_w.unk4--;
+        }
+        if (net_common_w.unk4 < 0x349 && is_confirm_pressed() != 0) {
+            net_common_w.step2++;
+            McActStopSet();
+            Ncm_spr_kill(0x400);
+        } else {
+            run_card_job();
+            if (McActConChk(0) != 0) {
+                McActStopSet();
+                net_common_w.step2 = 0x19;
+                net_common_w.unk4 = 0x14;
+            }
+        }
+        break;
+    case 0x15:
+        r = -1;
+        break;
+    case 0x19:
+        net_common_w.unk3 = 0;
+        net_common_w.step2 = 2;
+        net_common_w.unk4 = 0x14;
+        start_card_save(gOptionsWorkMemory[0] + 0x31F000);
+        break;
+    case 0x1E:
+        net_common_w.unk8 = -0xFD;
+        Ncm_mssage_disp_req(0xF);
+        Ncm_mssage_disp_req(0x10);
+        if (net_common_w.unk4 > 0) {
+            net_common_w.unk4--;
+        }
+        if (net_common_w.unk4 < 0x349 && is_confirm_pressed() != 0) {
+            net_common_w.step2 = 0x15;
+            McActStopSet();
+            Ncm_spr_kill(0x400);
+        } else {
+            run_card_job();
+            if (McActConChk(0) == 0) {
+                McActStopSet();
+                net_common_w.step2 = 0x19;
+                net_common_w.unk4 = 0x14;
+            }
+        }
+        break;
+    case 0x23:
+        Ncm_mssage_disp_req(0xF);
+        Ncm_mssage_disp_req(0x10);
+        if (net_common_w.unk4 > 0) {
+            net_common_w.unk4--;
+        }
+        if (net_common_w.unk4 < 0xB && is_confirm_pressed() != 0) {
+            net_common_w.step2 = 0x15;
+            McActStopSet();
+            Ncm_spr_kill(0x400);
+        } else {
+            switch (step_card_check()) {
+            case 1:
+                McActStopSet();
+                net_common_w.step2 = 0x19;
+                net_common_w.unk4 = 0x14;
+                break;
+            case 0:
+                break;
+            }
+        }
+        break;
+    case 0x28:
+        Ncm_mssage_disp_req(0xB);
+        Ncm_mssage_disp_req(0xC);
+        if (net_common_w.unk4 > 0) {
+            net_common_w.unk4--;
+        }
+        if (net_common_w.unk4 < 0x349 && is_confirm_pressed() != 0) {
+            net_common_w.step2 = 0x15;
+            Ncm_spr_kill(0x400);
+        } else {
+            run_card_job();
+            if (McActConChk(0) == 0) {
+                McActStopSet();
+                net_common_w.step2 = 0x19;
+                net_common_w.unk4 = 0x14;
+            }
+        }
+        break;
+    case 0x29:
+        r = -1;
+        break;
+    }
+    return r;
+}
 /* The network settings save screen: checks the card, saves the icon and the settings with a dialog for each
    stage, and shows the card error's message when one fails. Returns 1 when saved, -1 when given up.
    File 1 only. */
-s32 func_00595B30(void) {
+s32 save_net_settings_card_screen(void) {
     s32 r = 0;
     s32 base;
 
@@ -309,7 +504,7 @@ s32 func_00595B30(void) {
         }
         break;
     case 1:
-        if (func_00593730() != 0) {
+        if (func_00593730(0) != 0) {
             net_common_w.unk7D = 0;
             net_common_w.unk7C++;
             init_card_work();
@@ -461,7 +656,6 @@ s32 func_00595B30(void) {
     }
     return r;
 }
-#endif
 /* Turns a message number of the save screen's dialog into the browser's error number; 0 for the messages that have
    none. The name is Capcom's (Monster Hunter's symbols).
    Both games. */

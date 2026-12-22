@@ -1115,7 +1115,7 @@ lay_out_text_and_end_nonempty_cell_line = 0x0058AC50; // type:func
 empty_network_screen_step = 0x0058AD60; // type:func
 close_net_screens_when_ready = 0x0058AE10; // type:func
 net_ready_flag_get = 0x0058AE70; // type:func guess
-func_0058A860 = 0x0058AE90; // type:func
+run_net_start_menu = 0x0058AE90; // type:func
 run_join_yes_no = 0x0058B710; // type:func guess
 run_network_start_steps = 0x0058C050; // type:func
 ms_net_patch_set_init = 0x0058C230; // type:func
@@ -1162,7 +1162,7 @@ dialog_close_set = 0x00591DA0; // type:func
 // src: BEHAVIOUR draws the countdown in two full-width digits
 Net_DrawCountdown = 0x00591DC0; // type:func
 func_00595450 = 0x00591EF0; // type:func
-func_00595B30 = 0x005925D0; // type:func
+save_net_settings_card_screen = 0x005925D0; // type:func
 mc_bs_chg = 0x00592C20; // type:func
 init_card_work = 0x00592CB0; // type:func
 start_card_save = 0x00592CC0; // type:func

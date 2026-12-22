@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,420 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,418 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -1536,7 +1536,6 @@ The lobby's menus and options.
 | `bootstrap_callback_registry_and_local_identity_request` | `netwk` 00549C70 | 249 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: bootstrap callback registry and local identity request |
 | `func_0054F740` | `netwk` 0054F740 | 254 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls release\_overlay\_callback\_record, flSin |
 | `func_0054C3B0` | `netwk` 0054C3B0 | 340 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, draw\_lobby\_text |
-| `func_00595B30` | `netwk` 005925D0 | 403 | [countdown_and_sprites.c](../../src/online/lobby/menus/countdown_and_sprites.c) | Called by func\_005D5960. Calls Net\_McWorkInit, dialog\_open\_set, init\_card\_work |
 | `func_00595450` | `netwk` 00591EF0 | 438 | [countdown_and_sprites.c](../../src/online/lobby/menus/countdown_and_sprites.c) | Called by presence\_list\_net\_tick, Mailbox\_StepAddSenderToFriends, f2\_func\_005B1E90. Calls Net\_McWorkInit, memset, memcpy |
 | `func_005CDE80` | `netwk` 005CDE80 | 559 | [screen_widgets_f2.c](../../src/online/lobby/menus/screen_widgets_f2.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, draw\_lobby\_text |
 | `func_005B8390` | `netwk` 005B8390 | 575 | [screen_widgets_f2.c](../../src/online/lobby/menus/screen_widgets_f2.c) | Calls Widget\_DrawTitle, ui\_draw\_set\_color, ui\_draw\_set\_size |
@@ -1552,12 +1551,11 @@ Setting up the network connection.
 | `offer_stored_settings` | `netwk` 005C0750 | 134 | [draft](../../src/online/lobby/network_settings/settings_list.c#L104) | Looks on the memory card for the settings used last time and, when found, applies them without asking and waits for confirm; returns 1 then |
 | `draw_sprites` | `netwk` 005C4D40 | 156 | [draft](../../src/online/lobby/network_settings/settings_drawing.c#L1478) | Draws count sprites moved by x and y in one colour, mirroring each one's picture as its flip asks |
 | `func_0058D6A0` | `netwk` 0058D6A0 | 190 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by draw\_net\_screens. Calls memset, sprintf, Text\_WidenToDoubleByte |
-| `func_0058A860` | `netwk` 0058AE90 | 214 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by func\_005C99F0. Calls close\_net\_screens\_when\_ready, Net\_fade\_kill, Net\_setBGcolor |
+| `run_net_start_menu` | `netwk` 0058AE90 | 214 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | As in the other game: The network start screen's three-way menu: opens once the screens are ready, moves the cursor up and down over the entries that are on (the second needs the network to have been ... |
 | `func_00596360` | `netwk` 00592EE0 | 258 | [network_text.c](../../src/online/lobby/network_settings/network_text.c) | Called by draw\_help\_page, draw\_short\_help\_page. Calls strchr, memset, ncm\_char\_length |
 | `draw_net_screens` | `netwk` 0058E0C0 | 322 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Its name says: draw net screens |
 | `func_0058B1F0` | `netwk` 0058B1F0 | 326 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by func\_005C99F0. Calls Ncm\_spr\_TITLE\_set, Ncm\_mssage\_disp\_req, close\_net\_screens\_when\_ready |
 | `func_0058BA80` | `netwk` 0058BA80 | 370 | [network_screens_f2.c](../../src/online/lobby/network_settings/network_screens_f2.c) | Called by func\_005C99F0. Calls net\_screens\_start\_stop, Net\_setBGcolor, Net\_fade\_kill |
-| `dnas_connect_state_machine` | `netwk` 00591670 | 441 | [network_save_dialog.c](../../src/online/lobby/network_settings/network_save_dialog.c) | Its name says: dnas connect state machine |
 | `func_0058C250` | `netwk` 0058C250 | 1,095 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by run\_auxiliary\_resource\_transition\_and\_restore\_render\_callback. Calls reset\_net\_screens, Net\_work\_init\_all, Net\_setBGcolor |
 | `yn_netcnf_menu_move` | `netwk` 005C0970 | 1,307 | [draft](../../src/online/lobby/network_settings/settings_menu_steps.c#L308) | One frame of the settings list screen |
 | `func_0058E630` | `netwk` 0058E630 | 3,012 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by draw\_net\_screens. Calls use\_net\_picture, memset, memcpy |
@@ -1595,7 +1593,7 @@ The messages to and from the lobby server.
 | `func_00557500` | `netwk` 00556E90 | 128 | [the other game's C](../../src/online/lobby/talking_to_the_server/lobby_record.c#L63) | Copies the player's record, as cnLBS\_Read\_PersonalRecord asked for it, into table: the number of entries, each entry's two parts (kind, values and state), then the players listed under each entry's ... |
 | `service_six_phase_legacy_blob_chunk_controller` | `netwk` 005C8C70 | 138 | [net_downloads.c](../../src/online/lobby/talking_to_the_server/net_downloads.c) | Its name says: service six phase legacy blob chunk controller |
 | `func_005BF8E0` | `netwk` 005B7FE0 | 187 | [the other game's C](../../src/online/lobby/talking_to_the_server/front_end_menu_screen.c#L102) | The menu screen's second step: moves the cursor; confirming takes the entry and goes on, cancelling returns -2 |
-| `func_005C99F0` | `netwk` 005C99F0 | 380 | [cnf_work_f2.c](../../src/online/lobby/talking_to_the_server/cnf_work_f2.c) | Called by func\_005C97B0. Calls run\_join\_yes\_no, set\_active\_font\_render\_flag, run\_network\_start\_steps |
+| `func_005C99F0` | `netwk` 005C99F0 | 380 | [cnf_work_f2.c](../../src/online/lobby/talking_to_the_server/cnf_work_f2.c) | Called by func\_005C97B0. Calls run\_net\_start\_menu, run\_join\_yes\_no, set\_active\_font\_render\_flag |
 | `func_005CADF0` | `netwk` 005CADF0 | 649 | [cnf_work_f2.c](../../src/online/lobby/talking_to_the_server/cnf_work_f2.c) | Called by func\_005CAD30. Calls McActSave0Set, McActResult, McActCheckSet |
 
 ## Online: lobby, web pages

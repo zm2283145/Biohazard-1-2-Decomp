@@ -101,7 +101,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `func_005D4A70` | A screen's steps: waits for its menu (unless skipped) to choose 5, plays out for 0x78 frames and returns 1 |
 | `func_005D4BD0` | The same code as draw_title_picture, other symbols |
 | `BsMcSetupIDPW` | Sets up the new account fields from the typed ones for the page chosen (unk68E7A); page 0x52 clears them all |
-| `func_005D5960` | Writes the changed account into the save file (at 0x960 and 0x96B), keeping the old fields to put back if the save (func_00595B30) fails |
+| `func_005D5960` | Writes the changed account into the save file (at 0x960 and 0x96B), keeping the old fields to put back if the save (save_net_settings_card_screen) fails |
 | `func_005D5B30` |  |
 | `upsert_pending_contact_rows` |  |
 | `collect_contact_identities` | Takes in the four players of the match: their comment into the friend list (counting the meeting), or, for a new one that read_shop_slot allows, a row of the ... |

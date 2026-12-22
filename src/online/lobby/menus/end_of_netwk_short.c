@@ -1095,11 +1095,11 @@ extern u8 CNFile[];
 extern u8 D_006BF0C0[], D_006BF0D0[];
 void *memcpy(void *, const void *, unsigned int);
 void BsMcSetupIDPW(void);
-s32 func_00595B30(void);
+s32 save_net_settings_card_screen(void);
 void Dialog_ResetBoxState(void);
 
 /* Writes the changed account into the save file (at 0x960 and 0x96B), keeping the old fields to put back if the
-   save (func_00595B30) fails.
+   save (save_net_settings_card_screen) fails.
    Both games. */
 void func_005D5960(void) {
     u8 *file = CNFile;
@@ -1123,7 +1123,7 @@ void func_005D5960(void) {
         D_0023C08C->unk68E7B++;
         break;
     case 4:
-        switch (func_00595B30()) {
+        switch (save_net_settings_card_screen()) {
         case 0:
             break;
         case 1:

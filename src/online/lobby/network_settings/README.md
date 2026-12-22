@@ -83,13 +83,13 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `func_00591C10` | Empty |
 | `func_00591C20` | Empty |
 | `save_and_check_net_settings_card` | Saves the network settings block to the memory card, loads it back, checks its option flags and copies it to the settings; shows the card error's message on failure. 1 when done, -1 after an error (File 1 only) |
-| `func_00593730` | Always 1 |
+| `func_00593730` | Always 1: the card in `port` is taken to be ready |
+| `dnas_connect_state_machine` | The memory card part of the DNAS connection: saves the icon and the settings block and checks the card again; when the card is missing, full or changed it says why and waits for a card before trying again. 1 when saved, -1 when given up (File 1 only) |
 | `run_card_screen` | Runs the main program's memory card check and save screens for the network: 0 while they run, 1 when they ended well, -1 when the card reported an error |
 | `dialog_open_set` | Opens a dialog on the save screen: remembers which step comes afterwards and which message to show, then moves to the step that opens the dialog |
 | `dialog_close_set` | Closes the save screen's dialog, then goes on to `step` |
+| `save_net_settings_card_screen` | The network settings save screen: checks the card, saves the icon and the settings with a dialog for each stage, and shows the card error's message when one fails; 1 when saved, -1 when given up (File 1 only) |
 | `mc_bs_chg` | Turns a message number of the save screen's dialog into the browser's error number; 0 for the messages that have none |
-
-Drafts that do not match the game yet: `func_00595B30` (the network settings save screen, 1 word off).
 
 ### [network_screens.c](network_screens.c)
 

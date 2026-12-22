@@ -1750,6 +1750,8 @@ save_and_check_net_settings_card = 0x00591C30; // type:func
 load_net_settings_from_card = 0x005C6600; // type:func
 // src: BEHAVIOUR the settings screen's save path: checks the card, asks, saves the settings or says why it cannot
 run_net_settings_save_screen = 0x00597740; // type:func
+// src: BEHAVIOUR the network settings save screen with its dialogs
+save_net_settings_card_screen = 0x00595B30; // type:func
 // src: BEHAVIOUR shows the yes/no dialog and returns the choice
 run_join_yes_no = 0x0058B040; // type:func
 // src: MH1-SYM 0x002687C0
@@ -1793,7 +1795,7 @@ Ncm_err_mssage_disp_req = 0x0058DF90; // type:func
 Ncm_menu_disp_req = 0x0058E010; // type:func
 queue_net_item_kind2 = 0x0058E0F0; // type:func guess
 // src: PAL-SERVER netwk 0x0061D6A0 GUESS (confidence: high)
-dnas_connect_state_machine = 0x00593740; // type:func guess
+dnas_connect_state_machine = 0x00593740; // type:func
 // src: MH1-SYM 0x0028A110
 dialog_open_set = 0x005952C0; // type:func
 // src: BEHAVIOUR copies the network settings, fixes their flags and starts saving them
