@@ -13,12 +13,23 @@
 #define VER(f1, f2) (f1)
 #endif
 
-/* A File 1 offset into an enemy as the build has it: the PAL rebuild's enemy variant moves those after 0xB1C by 0x18
-   (see VER). For File 1 code that writes the offset as a number. */
-#if defined(VERSION_F1_PAL) && defined(PAL_ENEMY_VER)
+/* A File 1 offset into an enemy as the build has it: SLES_515.89 moves the enemy fields after 0xB1C by 0x18, as the
+   Enemy struct does. For File 1 code that writes the offset as a number; ENM_VER for code both games build. */
+#ifdef VERSION_F1_PAL
 #define ENM(o) ((o) > 0xB1C && (o) < 0xD90 ? (o) + 0x18 : (o))
 #else
 #define ENM(o) (o)
+#endif
+/* The size of an enemy (Enemy, one of gEnemyPool's 50): SLES_515.89's is File 2's. */
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
+#define ENEMY_SIZE 0xDB0
+#else
+#define ENEMY_SIZE 0xD90
+#endif
+#ifdef VERSION_F2
+#define ENM_VER(f1, f2) (f2)
+#else
+#define ENM_VER(f1, f2) ENM(f1)
 #endif
 
 /* A label the two games keep at different addresses, for code both build. Unlike a number in VER(), a label

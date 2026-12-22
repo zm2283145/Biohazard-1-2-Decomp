@@ -260,7 +260,7 @@ void EnemySet_ApplyToEnemy(void *entity, EnemySet *rec);
 void func_0057D4E0(void *entity, EnemySet *rec);
 #endif
 
-extern u8 gEnemyPool[][VER(0xD90, 0xDB0)];
+extern u8 gEnemyPool[][ENEMY_SIZE];
 extern u8 D_0071A005[];
 extern u8 D_0071A006[];
 extern u8 gNetMsg[];

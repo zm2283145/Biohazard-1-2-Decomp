@@ -8,7 +8,7 @@
 #include "object.h"
 
 typedef struct {
-    u8 pad0[VER(0xD10, 0xD10)];
+    u8 pad0[CHR_VER(0xD10, 0xD10)];
     u8 bonusRow;        /* 0xD10 */
 } TargetBonusView;
 

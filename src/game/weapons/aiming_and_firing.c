@@ -45,7 +45,7 @@ typedef struct {
 
 typedef struct {
     u8 v;
-    u8 pad[VER(0xD90, 0xDB0) - 1];
+    u8 pad[ENEMY_SIZE - 1];
 } ThingByte;
 
 extern s16 D_006F17B0[][16];    /* per hold style: [8] the motion turning one way, [9] the other */

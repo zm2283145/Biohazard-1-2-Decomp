@@ -89,7 +89,7 @@ void initialize_actor_60bd20(DrawObjFull *o) {
     o->visible = 1;
     v->unk553 = 1;
     o->moveScale = 1.0f;
-    o->unkC80[0] = 0;
+    FIELD(o, u8, ENM(0xC80)) = 0;
     o->motion = -1;
     o->unk1A8 = D_0023AC38[0];
     o->unk1D8 = D_0023AC3C[0];

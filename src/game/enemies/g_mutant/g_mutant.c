@@ -70,7 +70,7 @@ s32 GMutant_IsOneWaiting(void) {
     s32 i;
     Thing *t = gEnemyPool;
 
-    for (i = 0; i < 50; i++, t = (Thing *)((u8 *)t + VER(0xD90, 0xDB0))) {
+    for (i = 0; i < 50; i++, t = (Thing *)((u8 *)t + ENEMY_SIZE)) {
         if (t->active != 0 && t->kind == 0x1E && t->act[0] == 5) {
             found = 1;
             break;
@@ -88,7 +88,7 @@ s32 GMutant_MoveWaitingOne(f32 *pos, s16 yaw,
     s32 i;
     Thing *t = gEnemyPool;
 
-    for (i = 0; i < 50; i++, t = (Thing *)((u8 *)t + VER(0xD90, 0xDB0))) {
+    for (i = 0; i < 50; i++, t = (Thing *)((u8 *)t + ENEMY_SIZE)) {
         if (t->active != 0 && t->kind == 0x1E && t->act[0] == 5) {
             found = 1;
             FIELD(t, u8, VER(0xC2B, 0xC48)) = 1;

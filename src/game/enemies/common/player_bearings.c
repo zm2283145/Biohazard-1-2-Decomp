@@ -27,7 +27,7 @@ u16 Enemy_GetPlayerAngleOrOverride(DrawObjFull *o, s8 k) {
     if (o == NULL) {
         return 0;
     }
-    if (FIELD(o, u32, CHR_VER(0xC94, 0xCB0)) & 0x80) {
+    if (FIELD(o, u32, ENM_VER(0xC94, 0xCB0)) & 0x80) {
         return FIELD(o, u16, CHR_VER(0xBD8, 0xBF4));
     }
     return (u16)gPlayerRelations[k & 3][o->index].angle + 0x7FFF + 1 - o->unk92;
@@ -39,7 +39,7 @@ u8 Enemy_IsHiddenFromPlayer(DrawObjFull *o, s8 k) {
     if (o == NULL) {
         return 0;
     }
-    if (FIELD(o, u32, CHR_VER(0xC94, 0xCB0)) & 0x10) {
+    if (FIELD(o, u32, ENM_VER(0xC94, 0xCB0)) & 0x10) {
         return 0;
     }
     return gPlayerRelations[k & 3][o->index].hidden;
