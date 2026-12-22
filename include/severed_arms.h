@@ -2,14 +2,15 @@
 #define SEVERED_ARMS_H
 
 #include "common.h"
+#include "ver.h"
 #include "enemy_hit.h"
 #include "gamedecl.h"
 
 typedef struct {
 #if defined(VERSION_F2) || defined(VERSION_F1_PAL)
-    u8 pad0[0xD34];
+    u8 pad0[VER(0xD34, 0xD34)];
 #else
-    u8 pad0[0xD1C];
+    u8 pad0[VER(0xD1C, 0xD1C)];
 #endif
     u8 hitSlots[0x28];  /* 0xD1C / 0xD34: two 20-byte knockback slots */
 } SeveredArmsKnocks;

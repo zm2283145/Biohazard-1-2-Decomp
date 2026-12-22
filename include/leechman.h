@@ -2,6 +2,7 @@
 #define LEECHMAN_H
 
 #include "common.h"
+#include "ver.h"
 #include "enemy_hit.h"
 #include "item.h"
 #include "object.h"
@@ -11,9 +12,9 @@ typedef struct SndOwner SndOwner;
 
 typedef struct {
 #if defined(VERSION_F2) || defined(VERSION_F1_PAL)
-    u8 pad0[0xB36];
+    u8 pad0[VER(0xB36, 0xB36)];
 #else
-    u8 pad0[0xB1E];
+    u8 pad0[VER(0xB1E, 0xB1E)];
 #endif
     u8 grabAnswer;      /* 0xB1E / PAL 0xB36: the two actors pass the grab state here */
     u8 hitWhere;        /* 0xB1F / PAL 0xB37: hit half or quadrant from the attacker's angle */

@@ -2,6 +2,7 @@
 #define GIANT_SPIDER_H
 
 #include "common.h"
+#include "ver.h"
 #include "enemy_hit.h"
 #include "gamedecl.h"
 #include "motionm.h"
@@ -12,9 +13,9 @@ typedef struct {
 
 typedef struct {
 #if defined(VERSION_F2) || defined(VERSION_F1_PAL)
-    u8 pad0[0xCF0];
+    u8 pad0[VER(0xCF0, 0xCF0)];
 #else
-    u8 pad0[0xCD8];
+    u8 pad0[VER(0xCD8, 0xCD8)];
 #endif
     u8 hitSlots[0x28];  /* 0xCD8 / 0xCF0: two 20-byte knockback slots */
 } SpiderKnocks;

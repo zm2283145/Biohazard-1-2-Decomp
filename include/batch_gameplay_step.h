@@ -85,7 +85,7 @@ typedef struct {
     StepVec3 curRoot;
     u8 pad508[0x524 - 0x508];
     u8 layerCount;
-    u8 pad525[0xBC8 - 0x525];
+    u8 pad525[VER(0xBC8, 0xBC8) - VER(0x525, 0x525)];
     s16 angA;
     u8 padBCA[0xCD4 - 0xBCA];
     s16 angB;
@@ -102,9 +102,9 @@ typedef struct {
     s16 timer;
     u8 pad14[0x54F - 0x14];
     u8 motionKind;
-    u8 pad550[0xCDD - 0x550];
+    u8 pad550[VER(0xCDD, 0xCDD) - VER(0x550, 0x550)];
     s8 cdd;
-    u8 padCDE[0xF78 - 0xCDE];
+    u8 padCDE[VER(0xF78, 0xF78) - VER(0xCDE, 0xCDE)];
     u32 heldBtns;
     u8 padF7C[4];
     u32 edgeBtns;

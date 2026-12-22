@@ -2,6 +2,7 @@
 #define CATERPILLAR_H
 
 #include "enemy_angles.h"
+#include "ver.h"
 #include "gamedecl.h"
 #include "object.h"
 #include "thing.h"
@@ -14,7 +15,7 @@ typedef struct {
 } CatDeathRow;
 
 typedef struct {
-    u8 pad0[0xCD8];
+    u8 pad0[VER(0xCD8, 0xCD8)];
     f32 slip[3];        /* 0xCD8 */
     s16 hitAngle;       /* 0xCE4 */
     u8 unkCE6;          /* 0xCE6 */

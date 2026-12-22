@@ -2,6 +2,7 @@
 #define ACTORM_H
 
 #include "common.h"
+#include "ver.h"
 
 /* An actor as File 2 lays it out, for the behaviour drafts in m_drafts*.c: the members the drafts read, named by offset where the role is not shown by the code. */
 typedef struct ActorM {
@@ -71,7 +72,7 @@ typedef struct ActorM {
     s32 unkAC8; /* 0xAC8 */
     u8 padACC[0xAD0 - 0xACC];
     u8 unkAD0; /* 0xAD0 */
-    u8 padAD1[0xB37 - 0xAD1];
+    u8 padAD1[VER(0xB37, 0xB37) - VER(0xAD1, 0xAD1)];
     u8 unkB37; /* 0xB37 */
     u8 padB38[0xBB0 - 0xB38];
     u8 unkBB0; /* 0xBB0 */
@@ -159,7 +160,7 @@ typedef struct ActorM {
     s16 unkD78; /* 0xD78 */
     u8 padD7A[0xD86 - 0xD7A];
     s8 unkD86; /* 0xD86 */
-    u8 padD87[0xF88 - 0xD87];
+    u8 padD87[VER(0xF88, 0xF88) - VER(0xD87, 0xD87)];
     u32 unkF88; /* 0xF88 */
     u8 padF8C[0xFD1 - 0xF8C];
     u8 unkFD1; /* 0xFD1 */
@@ -197,7 +198,7 @@ typedef struct Actor6c {
     s16 yaw; /* 0x092 */
     u8 pad094[0x9A - 0x94];
     s16 yawVel; /* 0x09A */
-    u8 pad09C[0xBBB - 0x9C];
+    u8 pad09C[VER(0xBBB, 0xBBB) - VER(0x9C, 0x9C)];
     u8 unkBBB; /* 0xBBB */
     u8 padBBC[0xBBD - 0xBBC];
     u8 unkBBD; /* 0xBBD */
@@ -228,9 +229,9 @@ typedef struct ActorSaved {
     u8 pad094[0xABC - 0x94];
     f32 savedPos[3]; /* 0xABC */
     s32 savedYaw; /* 0xAC8 */
-    u8 padACC[0xBB8 - 0xACC];
+    u8 padACC[VER(0xBB8, 0xBB8) - VER(0xACC, 0xACC)];
     u32 flags; /* 0xBB8 */
-    u8 padBBC[0xFD3 - 0xBBC];
+    u8 padBBC[VER(0xFD3, 0xFD3) - VER(0xBBC, 0xBBC)];
     u8 unkFD3; /* 0xFD3 */
     u8 unkFD4; /* 0xFD4 */
     u8 padFD5[0xFE0 - 0xFD5];
@@ -280,7 +281,7 @@ typedef struct ActorAlign {
     u8 pad54C[0xABC - 0x54C];
     f32 savedPos[3]; /* 0xABC */
     s32 savedYaw; /* 0xAC8 */
-    u8 padACC[0xC44 - 0xACC];
+    u8 padACC[VER(0xC44, 0xC44) - VER(0xACC, 0xACC)];
     f32 goal[3]; /* 0xC44 */
     f32 start[3]; /* 0xC50 */
     u16 goalYaw; /* 0xC5C */
@@ -301,7 +302,7 @@ typedef struct ActorScene {
     u16 unk1E2; /* 0x1E2 */
     u8 pad1E4[0x549 - 0x1E4];
     s8 unk549; /* 0x549 */
-    u8 pad54A[0xB50 - 0x54A];
+    u8 pad54A[VER(0xB50, 0xB50) - VER(0x54A, 0x54A)];
     s8 unkB50; /* 0xB50 */
     u8 padB51[0xB54 - 0xB51];
     u8 unkB54[0x50]; /* 0xB54 */
@@ -323,7 +324,7 @@ typedef struct ActorScript {
     s16 yaw; /* 0x092 */
     u8 pad094[0x546 - 0x94];
     u16 unk546; /* 0x546 */
-    u8 pad548[0xB50 - 0x548];
+    u8 pad548[VER(0xB50, 0xB50) - VER(0x548, 0x548)];
     s8 unkB50; /* 0xB50 */
     u8 padB51[0xB54 - 0xB51];
     u32 unkB54; /* 0xB54 */

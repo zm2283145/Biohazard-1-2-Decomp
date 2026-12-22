@@ -2,6 +2,7 @@
 #define ACTOR_F2_H
 
 #include "common.h"
+#include "ver.h"
 #include "reloc_record.h"
 
 /* An actor (DrawObjFull) as File 2 lays it out: the members File 2-only code reads, named by offset until their meaning is known. */
@@ -128,7 +129,7 @@ typedef struct ActorF2 {
     u8 reactionPending; /* 0xAD4 */
     u8 padAD5[0xAEA - 0xAD5];
     s16 unkAEA; /* 0xAEA */
-    u8 padAEC[0xB36 - 0xAEC];
+    u8 padAEC[VER(0xB36, 0xB36) - VER(0xAEC, 0xAEC)];
     u8 unkB36; /* 0xB36 */
     u8 unkB37; /* 0xB37 */
     u8 padB38[0xBA8 - 0xB38];
@@ -292,7 +293,7 @@ typedef struct ActorF2 {
     u8 unkD89; /* 0xD89 */
     u8 padD8A[0xD8B - 0xD8A];
     u8 unkD8B; /* 0xD8B */
-    u8 padD8C[0xD92 - 0xD8C];
+    u8 padD8C[VER(0xD92, 0xD92) - VER(0xD8C, 0xD8C)];
     u8 unkD92; /* 0xD92 */
     u8 padD93[0xD94 - 0xD93];
     u8 unkD94; /* 0xD94 */
@@ -363,7 +364,7 @@ typedef struct ActorAltF2 {
     s8 unk1F1; /* 0x1F1 */
     u8 pad1F2[0xAC8 - 0x1F2];
     s16 unkAC8; /* 0xAC8: half view of the word at 0xAC8 */
-    u8 padACA[0xBB8 - 0xACA];
+    u8 padACA[VER(0xBB8, 0xBB8) - VER(0xACA, 0xACA)];
     u8 unkBB8; /* 0xBB8: the low byte of the flag word at 0xBB8 */
     u8 unkBB9; /* 0xBB9: a byte of the flag word at 0xBB8 */
     u8 padBBA[0xBBB - 0xBBA];
@@ -438,7 +439,7 @@ static inline void ActorF2_EnterState(ActorF2 *a, u8 state) {
 
 /* The actors of another kind link to two other actors at 0xD38 and 0xD3C (File 2 layout). */
 typedef struct ActorLinksF2 {
-    u8 pad000[0xD38 - 0x0];
+    u8 pad000[VER(0xD38, 0xD38) - VER(0x0, 0x0)];
     void *unkD38; /* 0xD38 */
     void *unkD3C; /* 0xD3C */
 } ActorLinksF2;
@@ -450,10 +451,10 @@ typedef struct ActorFlagsF2 {
     void *next; /* 0x01C */
     u8 pad020[0x1E2 - 0x20];
     u16 unk1E2; /* 0x1E2 */
-    u8 pad1E4[0xBB8 - 0x1E4];
+    u8 pad1E4[VER(0xBB8, 0xBB8) - VER(0x1E4, 0x1E4)];
     u32 unkBB8; /* 0xBB8 */
     u32 unkBBC; /* 0xBBC */
-    u8 padBC0[0xFBB - 0xBC0];
+    u8 padBC0[VER(0xFBB, 0xFBB) - VER(0xBC0, 0xBC0)];
     u8 unkFBB; /* 0xFBB */
 } ActorFlagsF2;
 

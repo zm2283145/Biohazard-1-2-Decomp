@@ -2,6 +2,7 @@
 #define RUSTED_RODS_H
 
 #include "common.h"
+#include "ver.h"
 #include "enemy_hit.h"
 #include "motionm.h"
 #include "object.h"
@@ -17,9 +18,9 @@ typedef struct {
     u8 padC[0x38 - 0xC];
     f32 pos[3];         /* 0x038 */
 #if defined(VERSION_F2) || defined(VERSION_F1_PAL)
-    u8 pad44[0xCFC - 0x44];
+    u8 pad44[VER(0xCFC, 0xCFC) - VER(0x44, 0x44)];
 #else
-    u8 pad44[0xCE4 - 0x44];
+    u8 pad44[VER(0xCE4, 0xCE4) - VER(0x44, 0x44)];
 #endif
     s16 timer;          /* 0xCE4 / 0xCFC */
     u8 variantA;        /* 0xCE6 / 0xCFE */

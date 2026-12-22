@@ -2,6 +2,7 @@
 #define REGIS_LICKER_H
 
 #include "enemy_knock.h"
+#include "ver.h"
 #include "gamedecl.h"
 #include "object.h"
 #include "sce.h"
@@ -47,7 +48,7 @@ typedef struct {
     RegisVec3 prevRootMove; /* 0x4FC */
     u8 pad508[0x54F - 0x508];
     u8 grabMotion;          /* 0x54F */
-    u8 pad550[0xD32 - 0x550];
+    u8 pad550[VER(0xD32, 0xD32) - VER(0x550, 0x550)];
     u8 unkD32;              /* 0xD32 */
 } RegisView;
 

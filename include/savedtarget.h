@@ -12,7 +12,7 @@ typedef struct {
     u8 pad44[0x92 - 0x44];
     s16 yaw;                /* 0x092 */
 #ifdef VERSION_F2
-    u8 pad94[2855];
+    u8 pad94[VER(2855, 2855)];
     u8 unkBA3;                       /* 0xBBB */
     u8 unkBBC[256];
 #else

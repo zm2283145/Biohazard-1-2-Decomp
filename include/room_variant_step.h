@@ -4,6 +4,7 @@
 /* Shared view, data declarations, and prototypes for Room_StepVariantEActor in rooms_2.c. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "enemy_knock.h"
 #include "object.h"
@@ -45,7 +46,7 @@ typedef struct {
     s16 hp;
     u8 pad546[4];
     u16 moveFlags;
-    u8 pad54C[0xBA3 - 0x54C];
+    u8 pad54C[VER(0xBA3, 0xBA3) - VER(0x54C, 0x54C)];
     u8 roomByte;
     u8 padBA4[0xC29 - 0xBA4];
     u8 savedRoomByte;
