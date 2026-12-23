@@ -7357,7 +7357,7 @@ game,MsgPlay_StartDueVibrations,0x5c35e0,156,shared,src/game/game_flow/game_setu
 game,Msg_RunRoomLights,0x5c3680,156,shared,src/game/game_flow/messages/message_frame.c,False,False,True
 game,Msg_RunCameraCuts,0x5c3720,184,shared,src/game/game_flow/messages/message_frame.c,False,False,True
 game,Msg_CheckSkipRequest,0x5c37e0,176,shared,src/game/game_flow/messages/message_play.c,False,False,True
-game,Msg_StartDueCues,0x5c3890,412,skipped,src/game/game_flow/game_setup/event_message_cues.c,True,False,True
+game,Msg_StartDueCues,0x5c3890,412,shared,src/game/game_flow/game_setup/event_message_cues.c,False,False,True
 game,Msg_StartDueVibrations,0x5c3a30,152,shared,src/game/game_flow/game_setup/event_message_cues.c,False,False,True
 game,Msg_RunDueActions,0x5c3ad0,360,shared,src/game/game_flow/game_setup/event_message_cues.c,False,False,True
 game,MsgPlay_GetModelNode,0x5c3c40,104,shared,src/game/game_flow/game_setup/event_message_scene.c,False,False,True
@@ -9556,7 +9556,7 @@ game,Zombie_SetWait,0x685af0,1120,original,,False,False,True
 game,func_00685F50,0x685f50,1812,original,,False,False,True
 game,Zombie_SetMotionBlend,0x686670,1056,skipped,src/game/enemies/zombie/zombie_state.c,True,False,True
 game,Zombie_SetMotionFromFrame,0x686a90,368,skipped,src/game/enemies/zombie/zombie_state.c,True,False,True
-game,Zombie_SetMotion,0x686c00,148,skipped,src/game/enemies/zombie/zombie_state.c,True,False,True
+game,Zombie_SetMotion,0x686c00,148,shared,src/game/enemies/zombie/zombie_state.c,False,False,True
 game,Enemy_PickIdleMotion,0x686ca0,56,version,src/game/enemies/zombie/zombie_20_f2.c,True,False,True
 game,Zombie_PickRandomMotion,0x686ce0,48,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_PickFlinchMotion,0x686d10,184,version,src/game/enemies/zombie/zombie_13_f2.c,False,False,True
@@ -9591,7 +9591,7 @@ game,func_00688580,0x688580,692,original,,False,False,True
 game,func_00688840,0x688840,80,version,src/game/rooms/objects/objects_11_f2.c,False,False,True
 game,func_00688890,0x688890,184,version,src/game/rooms/objects/objects_f2.c,False,False,True
 game,func_00688950,0x688950,160,version,src/game/rooms/objects/objects_f2.c,False,False,True
-game,RoomObj_GetPos,0x6889f0,228,skipped,src/game/rooms/objects/objects.c,True,False,True
+game,RoomObj_GetPos,0x6889f0,228,shared,src/game/rooms/objects/objects.c,False,False,True
 game,func_00688AE0,0x688ae0,212,version,src/game/rooms/objects/objects_f2.c,False,False,True
 game,RoomObj_LoadPlacementsF2,0x688bc0,432,version,src/game/rooms/objects/objects_11_f2.c,False,False,True
 game,func_0067B520,0x688d70,48,shared,src/game/rooms/objects/objects_3.c,False,False,True
@@ -10142,7 +10142,7 @@ game,get_file_icon_row,0x6b69f0,20,shared,src/menus/inventory_map_and_files/file
 game,append_file_icon_sprite,0x6b6a10,112,shared,src/menus/inventory_map_and_files/files_and_map_7.c,False,False,True
 game,scenario_silences_map_close,0x6b6a80,128,version,src/menus/inventory_map_and_files/files_and_map_f2.c,False,False,True
 game,func_006B6B00,0x6b6b00,2212,original,,False,False,True
-game,list_room_map_parts,0x6b73b0,320,skipped,src/menus/inventory_map_and_files/files_and_map.c,True,False,True
+game,list_room_map_parts,0x6b73b0,320,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,func_006B74F0,0x6b74f0,2796,original,,False,False,True
 game,find_npc_floor,0x6b7fe0,24,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,find_next_map_view,0x6b8000,108,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
@@ -10353,7 +10353,7 @@ game,SeveredArms_TakeHit,0x6cbac0,688,shared,src/game/enemies/severed_arms/sever
 game,SeveredArms_SetMotion,0x6cbd70,144,shared,src/game/enemies/severed_arms/severed_arms_4.c,False,False,True
 game,enter_actor_6edec0_primary_three_and_classify_byte140_candidate,0x6cbe00,28,version,src/game/enemies/severed_arms/severed_arms_f2.c,True,False,True
 game,enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate,0x6cbe20,20,shared,src/game/enemies/severed_arms/severed_arms_2.c,False,False,True
-game,update_all_hit_shapes,0x6cbe40,356,skipped,src/game/combat/hit_shapes/actor_pushing.c,True,False,True
+game,update_all_hit_shapes,0x6cbe40,356,shared,src/game/combat/hit_shapes/actor_pushing.c,False,False,True
 game,resolve_body_overlap,0x6cbfb0,1188,draft,src/game/combat/hit_shapes/actor_pushing.c,False,True,True
 game,push_actor_pair_apart,0x6cc460,980,skipped,src/game/combat/hit_shapes/actor_pushing.c,True,False,True
 game,get_actor_weight,0x6cc840,196,shared,src/game/combat/hit_shapes/actor_pushing.c,False,False,True

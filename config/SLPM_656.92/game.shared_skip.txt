@@ -28,7 +28,6 @@ Player_GetVirusPercent  # try.py: 43 of 9 instructions differ (44 here)
 RoomLightSet_LightOn  # try.py: 9 of 84 instructions differ
 RoomObj_AddCollision  # try.py: 384 of 387 instructions differ (342 here)
 RoomObj_BuildBlockedGrid  # try.py: 111 of 33 instructions differ (119 here)
-RoomObj_GetPos  # try.py: 93 of 57 instructions differ (95 here)
 RoomObj_MakeThing  # try.py: 53 of 61 instructions differ (57 here)
 Scr_IfKindInGame  # link: multiple definition of `Scr_IfKindInGame'; build/SLPM_656.92/game/c/src_shared_game_scriptops.c.o:(.
 Scr_IfOurKind  # link: multiple definition of `Scr_IfOurKind'; build/SLPM_656.92/game/c/src_shared_game_scriptops.c.o:(.tex
@@ -76,7 +75,6 @@ func_005A9D20  # try.py: 29 of 30 instructions differ (32 here)
 func_005B5380  # link: uses a discarded function
 func_005B7E40  # try.py: 47 of 117 instructions differ (132 here)
 Scenario_LoadAllResources  # try.py: 99 of 121 instructions differ (104 here)
-Msg_StartDueCues  # try.py: 70 of 103 instructions differ (96 here)
 search_room_route  # try.py: 54 of 80 instructions differ (76 here)
 Licker_WalkOntoCeilingStep  # link: uses a discarded function
 Npc_FindWantedTarget  # try.py: 147 of 258 instructions differ (247 here)
@@ -85,10 +83,8 @@ GMutant_SetMotion  # try.py: 52 of 52 instructions differ (51 here)
 GMutant_RunHitEffect  # try.py: 22 of 15 instructions differ (24 here)
 Zombie_SetMotionBlend  # try.py: 259 of 264 instructions differ (261 here)
 Zombie_SetMotionFromFrame  # try.py: 92 of 92 instructions differ (60 here)
-Zombie_SetMotion  # try.py: 39 of 37 instructions differ (46 here)
 Enemy_PickIdleMotion  # try.py: 11 of 14 instructions differ (12 here)
 QueenLeech_StartMotion  # try.py: 29 of 30 instructions differ (25 here)
-list_room_map_parts  # try.py: 81 of 80 instructions differ (92 here)
 reload_map_if_loaded  # try.py: 5 of 12 instructions differ
 close_status_menu  # try.py: 21 of 68 instructions differ (64 here)
 func_006BBB60  # link: multiple definition of `func_006BBB60'; build/SLPM_656.92/game/c/src_shared_game_thingmot.c.o:(.text
@@ -167,7 +163,6 @@ Licker_RecoilFallStep  # link: uses a discarded function
 AlphaHunter_RecoilThenRecoverOrDie  # link: uses a discarded function
 Effect_UpdateDelayed  # link: multiple definition of `Effect_UpdateDelayed'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_m
 Licker_HiddenSignalStep  # link: multiple definition of `Licker_HiddenSignalStep'; build/SLPM_656.92/game/c/src_shared_game_a_more20.c.o:(
-update_all_hit_shapes  # try.py: 76 of 89 instructions differ (69 here)
 tick_spk_text_task  # link: multiple definition of `tick_spk_text_task'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_n_matched
 Char_CheckTurnPressed  # try.py: 39 of 44 instructions differ (39 here)
 resume_turn_step_from_held_button  # try.py: 49 of 50 instructions differ (46 here)

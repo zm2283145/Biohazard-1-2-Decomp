@@ -567,10 +567,13 @@ void initialize_map_texture_three_palettes(s32 a, u8 *p, u16 tbp, MapView *m) {
 }
 #endif
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
+#ifdef VERSION_F2
+s32 scenario_silences_map_close(void);
+extern s32 D_0076A700[];
+#endif
 /* The map parts (byte 1 of each) of the floor room is on that belong to this scenario's
    variant of it, for the rooms with such parts.
-   File 1 only. */
+   Both games. */
 void list_room_map_parts(s32 room, s32 *parts) {
     MapState *st = &gMapScreen;
     MapFloor *f;
@@ -584,9 +587,14 @@ void list_room_map_parts(s32 room, s32 *parts) {
     if (gMapScreen.unk18 == NULL) {
         return;
     }
+#ifdef VERSION_F2
+    /* File 2 lists them in the scenarios where the map can be closed (scenario_silences_map_close says no). */
+    if (scenario_silences_map_close() == 0) {
+#else
     if (gOptions.scenario == 1 || gOptions.scenario == 0x1C || gOptions.scenario == 2 ||
         gOptions.scenario == 0x29 ||
         gOptions.scenario == 0 || gOptions.scenario == 0x23) {
+#endif
         if (get_session_mode_byte() == 1) {
             p = &gPlayers[gGame.playerNo];
         } else {
@@ -598,8 +606,16 @@ void list_room_map_parts(s32 room, s32 *parts) {
             return;
         }
         f += n;
+#ifdef VERSION_F2
+        q = (u8 *)(f->parts + (u32)D_0076A700[0]);    /* File 2 keeps the map file's address here */
+#else
         q = (u8 *)(f->parts + (s32)gOptions.mapBuf);
+#endif
+#ifdef VERSION_F2
+        cnt = *(u8 *)&f->nparts;    /* File 2 reads the count as a byte */
+#else
         cnt = f->nparts;
+#endif
         for (k = 0; k < cnt; k++, q += 6) {
             id = st->rooms[q[0]].id;
             if (id != 0 && gOptions.room == id) {

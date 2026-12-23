@@ -1395,7 +1395,7 @@ game	005C35E0	39	MsgPlay_StartDueVibrations	C
 game	005C3680	39	Msg_RunRoomLights	C	68D9D0
 game	005C3720	46	Msg_RunCameraCuts	C	5C5400 597000
 game	005C37E0	44	Msg_CheckSkipRequest	C	65D060
-game	005C3890	103	Msg_StartDueCues	left	
+game	005C3890	103	Msg_StartDueCues	C	
 game	005C3A30	38	Msg_StartDueVibrations	C	
 game	005C3AD0	90	Msg_RunDueActions	C	
 game	005C3C40	26	MsgPlay_GetModelNode	C	
@@ -3594,7 +3594,7 @@ game	00685AF0	280	Zombie_SetWait	left	611550 611330 685A80
 game	00685F50	453	func_00685F50	left	614680 63AA90 615A40 688080 554330 63ADB0 686FB0 686E80 57C2B0 687DA0 687D20 687E30 687080 687E90 688010 57C6C0 57B350
 game	00686670	264	Zombie_SetMotionBlend	left	688410 57CD80 57CB50 55EB00
 game	00686A90	92	Zombie_SetMotionFromFrame	left	688410 57CD80 57CB50 55EB00
-game	00686C00	37	Zombie_SetMotion	left	57CD80 57CB50 55EB00
+game	00686C00	37	Zombie_SetMotion	C	57CD80 57CB50 55EB00
 game	00686CA0	14	Enemy_PickIdleMotion	C	6152B0
 game	00686CE0	12	Zombie_PickRandomMotion	C	6152B0
 game	00686D10	46	Zombie_PickFlinchMotion	C	6152B0
@@ -3629,7 +3629,7 @@ game	00688580	173	func_00688580	left
 game	00688840	20	func_00688840	C	
 game	00688890	46	func_00688890	C	
 game	00688950	40	func_00688950	C	6889F0 5F2BA0 689620
-game	006889F0	57	RoomObj_GetPos	left	
+game	006889F0	57	RoomObj_GetPos	C	
 game	00688AE0	53	func_00688AE0	C	5F5690 688FE0 68A430 6899A0
 game	00688BC0	108	RoomObj_LoadPlacementsF2	C	688840 688890
 game	00688D70	12	func_0067B520	C	
@@ -4180,7 +4180,7 @@ game	006B69F0	5	get_file_icon_row	C
 game	006B6A10	28	append_file_icon_sprite	C	6B69F0 6B8BA0
 game	006B6A80	32	scenario_silences_map_close	C	
 game	006B6B00	553	func_006B6B00	left	543A40 6B68C0 6B6A80 6BB080 6B68B0 6B6890 6B8F20
-game	006B73B0	80	list_room_map_parts	left	6B6A80 6B8130
+game	006B73B0	80	list_room_map_parts	C	6B6A80 6B8130
 game	006B74F0	699	func_006B74F0	left	6BB080 6BAE50
 game	006B7FE0	6	find_npc_floor	C	6B8130
 game	006B8000	27	find_next_map_view	C	
@@ -4391,7 +4391,7 @@ game	006CBAC0	172	SeveredArms_TakeHit	C	614680 63AA90 615A40 63ADB0 6CBE20 6CBE0
 game	006CBD70	36	SeveredArms_SetMotion	C	57CB50 55EB00
 game	006CBE00	7	enter_actor_6edec0_primary_three_and_classify_byte140_candidate	C	
 game	006CBE20	5	enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate	C	
-game	006CBE40	89	update_all_hit_shapes	left	6CC840 6CCB30 6CE160 6CBFB0 6CE430 5AC0E0
+game	006CBE40	89	update_all_hit_shapes	C	6CC840 6CCB30 6CE160 6CBFB0 6CE430 5AC0E0
 game	006CBFB0	297	resolve_body_overlap	left	6CC910 6CCB30 6CCD60 6CCE20 6CD060 6CC460
 game	006CC460	245	push_actor_pair_apart	left	
 game	006CC840	49	get_actor_weight	C	

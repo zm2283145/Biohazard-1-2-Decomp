@@ -38,13 +38,12 @@ extern Bytes8 gPartnerWeights;
 void CharRequest_ClearQueue(void);
 s32 is_session_submode_1_or_2(void);
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Runs once a frame, after every actor has registered itself: gives each registered actor its hit shape and shadow,
    pushes the actors that overlap apart, keeps the players behind the Queen Leech's wall and empties the registrations.
    Its old name hides what it does: it updates every hit shape (proposed rename: reports/review-14-names-for-lead.tsv).
    File 2 does not build this function from this C: it keeps its own original assembly (the function is on File 2's
    skip list, game.shared_skip.txt), which differs from File 1's.
-   File 1 only. */
+   Both games. */
 void update_all_hit_shapes(void) {
     HitShape shape;
     HitEntry *entry;
@@ -54,9 +53,27 @@ void update_all_hit_shapes(void) {
     memset(gHitPushes, 0, D_0023BD94 * sizeof(HitPush));
     for (i = 0; i < D_0023BD94; i++) {
         o = D_00386650[i].obj;
+#ifdef VERSION_F2
+        /* File 2 also sets each character's weight for pushing (byte 0x199): 80 for one with byte 0xBE8 set, 60 in
+           action 5, else get_actor_weight's. */
+        switch (o->type) {
+        case 0:
+            o->hasTarget = 0;
+        case 1:
+            if (FIELD(o, u8, 0xBE8)) {
+                FIELD(o, u8, 0x199) = 80;
+            } else if (o->act[0] == 5) {
+                FIELD(o, u8, 0x199) = 60;
+            } else {
+                FIELD(o, u8, 0x199) = get_actor_weight(o);
+            }
+            break;
+        }
+#else
         if (o->type == 0) {
             o->hasTarget = 0;
         }
+#endif
     }
     for (i = 0; i < D_0023BD94; i++) {
         entry = &D_00386650[i];

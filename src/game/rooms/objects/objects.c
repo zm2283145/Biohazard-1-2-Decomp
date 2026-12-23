@@ -156,10 +156,9 @@ static s8 *resolve_room_grid_object_rotated(RoomExtraSlot *s) {
     return D_006EF480[gRoomObjTypes[s->kind].shape].rect[s->dir & 3];
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Where slot s's thing stands: the room's origin plus its cells (50 units each), centred on
    what it takes up.
-   File 1 only. */
+   Both games. */
 void RoomObj_GetPos(f32 *out, RoomExtraSlot *s) {
     s8 *r;
 
@@ -172,6 +171,11 @@ void RoomObj_GetPos(f32 *out, RoomExtraSlot *s) {
     *(SlotVec3 *)out = *(SlotVec3 *)gRoomGrid.pos;
     out[0] += 50.0f * s->x;
     out[2] += 50.0f * s->y;
+#ifdef VERSION_F2
+    /* File 2's objects always use their own size. */
+    out[0] += 0.5f * (50.0f * s->w);
+    out[2] += 0.5f * (50.0f * s->h);
+#else
     if (s->flags & 4) {
         out[0] += 0.5f * (50.0f * s->w);
         out[2] += 0.5f * (50.0f * s->h);
@@ -180,6 +184,7 @@ void RoomObj_GetPos(f32 *out, RoomExtraSlot *s) {
         out[0] += 0.5f * (50.0f * (r[0] + r[2]));
         out[2] += 0.5f * (50.0f * (r[1] + r[3]));
     }
+#endif
 }
 
 /* Puts slot s (and its thing) where it stands.

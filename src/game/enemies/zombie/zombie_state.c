@@ -540,14 +540,32 @@ void Zombie_SetMotionFromFrame(Thing *t, s32 motion, s8 mode, f32 start) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
-/* Starts a motion without blending into it. File 1 only (File 2 has its own).
-   File 1 only. */
+#ifdef VERSION_F2
+void func_0057CD80(Thing *t, s16 motion, s32 track, f32 start, f32 blend);
+void Enemy_StartMotionLayers(Thing *t, s16 motion, f32 start, f32 blend);
+#endif
+
+/* Starts a motion without blending into it, from a set frame for some of them; ticks the one it is in.
+   Both games. */
 void Zombie_SetMotion(Thing *t, s32 motion, s8 mode) {
     f32 start = 0.0f;
     s16 cur = t->motion;
 
     if (cur != motion) {
+#ifdef VERSION_F2
+        /* File 2 has no start for 7 to 5, and its motion 3 is File 1's 8. */
+        if (motion == 3 && t->unkC37) {
+            start = 56.0f;
+        }
+        switch (mode) {
+        case 1:
+            func_0057CD80(t, motion, 1, start, 0.0f);
+            break;
+        default:
+            Enemy_StartMotionLayers(t, motion, start, 0.0f);
+            break;
+        }
+#else
         if (cur == 7 && motion == 5) {
             start = 62.0f;
         } else if (motion == 8 && t->unkC37) {
@@ -561,6 +579,7 @@ void Zombie_SetMotion(Thing *t, s32 motion, s8 mode) {
             configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, motion, start, 0.0f);
             break;
         }
+#endif
     } else {
         tick_actor_animation_tracks_candidate(t, 1.0f);
     }
