@@ -1025,6 +1025,7 @@ Drafts that do not match the game yet: `CollisionProxy_LoadRoomRecords`.
 | `Task_PlaceDoorLight` | Makes a light from a preset and places it at the door the selected view points at: at the door model's position moved by the door's offset |
 | `query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effects_candidate` | Sweeps a segment tied to an owner against the room and the characters, ends it at the first hit and records the contact |
 | `query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candidate` | As the sweep above, with the segment's margin passed to the test against the characters, and without the debug line |
+| `query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate` | The same for a cone of a hit shape: the room shortens it, and narrows it by as much, before the characters inside it are tested |
 | `Effect_Spawn82Cluster` | Makes effect 130 on a character; with mode 2 it makes two more at half size, each a random height (0 to 31) above it |
 | `Char_RunHandlerForType` | Runs the function for the character's type: from the offline table when the game is offline and the character has a part set, from the normal table otherwise |
 | `Job_RunSevenStopLiftMenu` | The menu of the seven-stop lift, the same as Job_RunLiftMenu with seven stops (player flags 0x10 to 0x16); it ends at once if the room has changed since it started |
