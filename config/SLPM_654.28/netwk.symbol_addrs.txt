@@ -3046,8 +3046,8 @@ run_avatar_half_turn = 0x00544950; // type:func guess
 run_avatar_direction_action = 0x005449E0; // type:func guess
 // src: BEHAVIOUR shows an avatar's text lines one at a time for their frame counts (button 0x20 skips), then clears its action
 Avatar_ShowTextLines = 0x00544A40; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-place_or_walk_avatar_to_entry_position_and_face_camera = 0x00544BE0; // type:func guess
+// src: BEHAVIOUR a lobby avatar's entry: placed at its spot facing the camera, or walked in from the area's first place and turned to the camera
+Avatar_RunEntry = 0x00544BE0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 select_avatar_walk_action = 0x00544E40; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)

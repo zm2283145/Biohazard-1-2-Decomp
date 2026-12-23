@@ -2990,7 +2990,7 @@ void run_avatar_turn_action();
 void run_avatar_half_turn();
 void run_avatar_direction_action();
 void Avatar_ShowTextLines();
-void place_or_walk_avatar_to_entry_position_and_face_camera();
+void Avatar_RunEntry();
 /* Runs the step byte 0x54f of o selects.
    File 1 only. */
 void dispatch_eight_lobby_avatar_action_modes(u8 *o) {
@@ -3015,7 +3015,7 @@ void dispatch_eight_lobby_avatar_action_modes(u8 *o) {
         Avatar_ShowTextLines(o);
         break;
     case 7:
-        place_or_walk_avatar_to_entry_position_and_face_camera(o);
+        Avatar_RunEntry(o);
         break;
     }
 }
@@ -3085,6 +3085,87 @@ void run_avatar_direction_action(u8 *o) {
     }
 }
 
+u16 func_005469A0(const f32 *a, const f32 *b);
+void request_avatar_hold(s32 a);
+
+/* A lobby avatar as its entry reads it. */
+typedef struct {
+    u8 unk0[3];
+    u8 slot;                        /* 0x3: its place in the area */
+    u8 walksIn;                     /* 0x4 */
+    u8 unk5[5];
+    u8 step;                        /* 0xA */
+    u8 unkB;
+    s16 timer;                      /* 0xC */
+    u8 unkE[0x38 - 0xE];
+    f32 pos[3];                     /* 0x38 */
+    u8 unk44[0x92 - 0x44];
+    s16 heading;                    /* 0x92 */
+    u8 unk94[6];
+    s16 turn;                       /* 0x9A: the heading's step each frame */
+    u8 unk9C[0x1F1 - 0x9C];
+    s8 animFlags;                   /* 0x1F1 */
+    u8 unk1F2[0xC34 - 0x1F2];
+    f32 target[3];                  /* 0xC34: where it walks to */
+} LobbyWalker;
+
+/* An avatar's entry (step): one that comes in walking (walksIn) starts at the area's first place, holds for 8 frames,
+   walks to its own place (slot) and then turns to the camera over 16 frames; any other is put at its place facing
+   the camera.
+   File 1 only. */
+void Avatar_RunEntry(LobbyWalker *o) {
+    f32 *p;
+
+    switch (o->step) {
+    case 0:
+        p = D_0062EAF8[0]->unk8;
+        if (o->walksIn == 0) {
+            p += (o->slot + 1) * 3;
+            o->pos[0] = p[0];
+            o->pos[1] = p[1];
+            o->pos[2] = p[2];
+            o->heading = func_005469A0(o->pos, (f32 *)gCameraPos);
+            set_avatar_action((s8 *)o, 0);
+        } else {
+            o->pos[0] = p[0];
+            o->pos[1] = p[1];
+            o->pos[2] = p[2];
+            p += (o->slot + 1) * 3;
+            o->target[0] = p[0];
+            o->target[1] = p[1];
+            o->target[2] = p[2];
+            o->step++;
+            o->timer = 8;
+            request_avatar_hold((s32)o);
+        }
+        break;
+    case 1:
+        if (--o->timer < 0) {
+            o->step++;
+            o->timer = 0;
+            change_avatar_anim_default((u8 *)o, 0x65);
+            o->heading = func_005469A0(o->pos, o->target);
+        }
+        break;
+    case 2:
+        if (distance_between_points_ignoring_y(o->pos, o->target) < 10.0f) {
+            o->timer = 0x10;
+            o->turn = func_005469A0(o->pos, (f32 *)gCameraPos);
+            o->turn = (f32)(o->heading - o->turn) / (f32)o->timer;
+            o->step++;
+            o->animFlags |= 1;
+            change_avatar_anim((u8 *)o, 0x65, 60.0f, 15.0f);
+        }
+        break;
+    case 3:
+        if (--o->timer < 0) {
+            set_avatar_action((s8 *)o, 0);
+        } else {
+            o->heading -= o->turn;
+        }
+        break;
+    }
+}
 /* Starts walk action 1 or 2 when pad bit 1 or 2 is set (in the held bits when held is set, else in the new bits);
    returns 1 if it did.
    File 1 only. */

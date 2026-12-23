@@ -435,6 +435,7 @@ Drafts that do not match the game yet: `NetScreens_LoadTextures`.
 | `run_avatar_turn_action` | While the avatar turns: starts an interaction, half turn or walk from the pad, else stops the turn once left and right are released and steers its heading |
 | `run_avatar_half_turn` |  |
 | `run_avatar_direction_action` | While the avatar walks: chooses walk action 1 or 2 from the pad, stops it when no direction bit is left and steers its heading |
+| `Avatar_RunEntry` | An avatar's entry: one that comes in walking starts at the area's first place, holds for 8 frames, walks to its own place and turns to the camera over 16 frames; any other is put at its place facing the camera |
 | `select_avatar_walk_action` | Starts walk action 1 or 2 when pad bit 1 or 2 is set (in the held bits when held is set, else in the new bits); returns 1 if it did |
 | `select_avatar_turn_action` |  |
 | `select_avatar_half_turn` | Starts the half-turn action (4) when pad bit 2 is new and bit 0x10 is held; returns 1 if it did |
