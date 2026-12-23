@@ -96,10 +96,17 @@ void leave_joined_room_after_fade(NetFrontWork *w) {
         wait_request_or_leave();
         break;
     case 3:
+#ifdef VERSION_F1_US
+        gNetFront.step2 = 0;
+        gNetFront.step = 1;
+        gNetFront.unk970 = 0x708;
+        gNetFront.step3 = 0;
+#else
         gNetFront.step3 = 0;
         gNetFront.step = 1;
         gNetFront.step2 = 1;
         gNetFront.unk970 = 0x708;
+#endif
         gNetFront.step4 = 0;
         NetFront_ResetBackground(w);
         clear_overlay_callback_pool();

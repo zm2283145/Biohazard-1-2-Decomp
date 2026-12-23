@@ -193,11 +193,11 @@ typedef struct NetListedView {
     s8 unk8D8;                      /* 0x8D8 */
     u8 unk8D9[0x19DC - 0x8D9 + BY_GAME(0, 0x21F) + NETFRONT_US(BY_GAME(0x1F0, 0x70))]; /* own: SLUS_207.65 0x1BD4 */
     char own[0x10];                 /* 0x19DC: compared with the rooms' names to find ours (func_005B2C10) */
-    u8 unk19EC[0x1AC0 - 0x19EC];
+    u8 unk19EC[0x1AC0 - 0x19EC - US_F1(8, 0)]; /* US File 1: unk1AC0 at 0x1CB0, match at 0x1CF4 */
     s16 unk1AC0;                    /* 0x1AC0: copied to the front work's unkC (take_match_characters) */
     s16 unk1AC2;                    /* 0x1AC2: to unk9 */
     s16 unk1AC4;                    /* 0x1AC4: to unk8 */
-    u8 unk1AC6[0x1B04 - 0x1AC6 - US_F1(8, 0)]; /* US File 1: match at 0x1CF4 */
+    u8 unk1AC6[0x1B04 - 0x1AC6];
     NetRoomRec match[4];            /* 0x1B04: the rooms of cnLBS_Get_MatchInfomation's answer (reread_match_info) */
     NetRoomRec rec[4];              /* 0x29A4 */
     NetRoomRec picked;              /* 0x3844 */

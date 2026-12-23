@@ -618,7 +618,7 @@ void func_005B2730(s8 *w) {
     case 0:
         w[0x10]++;
         *(s16 *)(w + 0x16) = 0x4C;
-        create_modal_for_tagged_text(0x14, w + BY_GAME(0x5C8, 0x5E4));
+        create_modal_for_tagged_text(0x14, w + BY_GAME(NFU(0x5C8), 0x5E4));
         break;
     case 1:
         (*(s16 *)(w + 0x16))--;

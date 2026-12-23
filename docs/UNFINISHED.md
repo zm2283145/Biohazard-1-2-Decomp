@@ -53,7 +53,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Online: lobby, chat | [2](unfinished/file1.md#online-lobby-chat) | [4](unfinished/file2.md#online-lobby-chat) | 2 | 19 | 37% |
 | Online: lobby, friends and mail | [3](unfinished/file1.md#online-lobby-friends-and-mail) | [3](unfinished/file2.md#online-lobby-friends-and-mail) | 2 | 154 | 19% |
 | Online: lobby, keyboard | [5](unfinished/file1.md#online-lobby-keyboard) | [6](unfinished/file2.md#online-lobby-keyboard) | 5 | 108 | 94% |
-| Online: lobby, menus | [18](unfinished/file1.md#online-lobby-menus) | [20](unfinished/file2.md#online-lobby-menus) | 17 | 419 | 25% |
+| Online: lobby, menus | [18](unfinished/file1.md#online-lobby-menus) | [20](unfinished/file2.md#online-lobby-menus) | 17 | 420 | 25% |
 | Online: lobby, network settings | [7](unfinished/file1.md#online-lobby-network-settings) | [12](unfinished/file2.md#online-lobby-network-settings) | 7 | 226 | 43% |
 | Online: lobby, rooms and floors | [18](unfinished/file1.md#online-lobby-rooms-and-floors) | [16](unfinished/file2.md#online-lobby-rooms-and-floors) | 15 | 295 | 16% |
 | Online: lobby, talking to the server | [5](unfinished/file1.md#online-lobby-talking-to-the-server) | [5](unfinished/file2.md#online-lobby-talking-to-the-server) | 6 | 497 | 69% |
@@ -65,7 +65,7 @@ to understand the game.
 
 A shared function that both games build counts once under *Finished C*.
 
-Over the whole game: 4,382 of the games' own 11,874 finished functions are readable (36.9%).
+Over the whole game: 4,382 of the games' own 11,875 finished functions are readable (36.9%).
 
 To search this list on your own computer, without a disc: `python3 -I tools/todo.py enemies`.
 

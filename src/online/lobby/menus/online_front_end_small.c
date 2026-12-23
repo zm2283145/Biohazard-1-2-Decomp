@@ -261,7 +261,7 @@ void func_005BC9E0(void);
 /* File 1 only. */
 void func_00540190(void) {
     *(u8 *)&gOptions = 0;
-    memset(gNetFront, 0, 0xB8B4);
+    memset(gNetFront, 0, US_F1(0x6130, 0xB8B4));
     func_00542DD0();
     set_background_colour(0);
     init_lobby_avatar_workspace();
@@ -276,6 +276,10 @@ void func_00540190(void) {
     func_00542E90();
     cpn_GetCNData();
     func_005BC9E0();
+#ifdef VERSION_F1_US
+    gNetFront[0x41A] = 0;
+    gNetFront[0x41B] = 0;
+#endif
 }
 
 /* File 1 only. */
