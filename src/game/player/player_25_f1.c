@@ -870,3 +870,140 @@ s32 dispatch_record_relocation_queries_when_auxiliary_gate_zero_candidate(s32 a,
     }
     return ret;
 }
+
+/* Four angles, copied at once. */
+typedef struct {
+    s16 v[4];
+} SpiderRot4;
+
+/* The giant spider's fields that thing.h does not have yet. */
+typedef struct {
+    u8 thing[0xC0];
+    f32 vel[3];             /* 0xC0: how far it moved this frame */
+    u8 padCC[0xCD8 - 0xCC];
+    u8 slots[0x10];         /* 0xCD8 */
+    u8 padCE8[0xD28 - 0xCE8];
+    f32 ceiling;            /* 0xD28: the ceiling's height, from D_0047092C when it starts */
+    f32 floorY;             /* 0xD2C: the floor's height, kept for the climb limits */
+} SpiderWork;
+
+extern f32 D_0047092C[];
+extern f32 *D_0023B0F0[];   /* the collision sphere on the floor */
+extern f32 *D_0023B0F4[];   /* the collision sphere on a wall or ceiling */
+extern void (*D_006FD0C0[])(Thing *t); /* its actions */
+extern u8 D_006FD148[];
+f32 Enemy_MeasureTargetDistance(Thing *t, void *target);
+s32 GiantSpider_GetYawToPoint(Thing *t, f32 *p);
+void Enemy_DecayKnockDown(Thing *t);
+s32 Spider_TakeHit(Thing *t);
+void GiantSpider_SetStepTimers(Thing *t);
+void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s8 n);
+void GiantSpider_MoveByMotion(Thing *t);
+void Spider_TiltToFloor(Thing *t);
+void enqueue_work_pointer_with_tags2_7(Thing *t);
+void Enemy_RunKnockbacks();
+void GiantSpider_TurnOntoWall(Thing *t);
+void GiantSpider_FollowSurfaceEdge(Thing *t);
+s32 GiantSpider_ApplyMovement();
+
+/* Runs the giant spider for one frame: keeps its floor and ceiling heights, remembers where it was, measures its target, answers a
+   hit, runs its action, moves it by its motion, sets its collision sphere by how it clings, turns it onto the next
+   surface while it walks, keeps it under the ceiling and on a wall 100 inside the floor and ceiling, and tells the
+   other players when its action changed.
+   File 1 only. */
+void update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate(Thing *t) {
+    SpiderWork *sp = (SpiderWork *)t;
+    Thing *target;
+    s32 result;
+
+    sp->floorY = t->floorY;
+    if (t->prevAct[0] == 0 && t->act[0] != 0) {
+        sp->ceiling = D_0047092C[0];
+        if (t->posture == 2) {
+            t->pos[1] = sp->ceiling;
+        }
+    }
+    *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
+    *(SpiderRot4 *)t->prevRot = *(SpiderRot4 *)t->rot;
+    t->moveFlags = 0x10;
+    t->noFloor = 0;
+    t->unkC82 = 0;
+    t->noHitTimer = 0;
+    t->tellOthers = 0;
+    target = t->target;
+    if (target != NULL) {
+        t->targetDist = Enemy_MeasureTargetDistance(t, target);
+        t->targetAngle = (s16)GiantSpider_GetYawToPoint(t, target->pos) - t->rot[1];
+    }
+    Enemy_DecayKnockDown(t);
+    if (t->timer3 > 0) {
+        t->timer3--;
+    }
+    if (t->hitPending != 0) {
+        result = Spider_TakeHit(t) & 0xFF;
+        if (result != 0) {
+            if (result == 1) {
+                GiantSpider_SetStepTimers(t);
+            }
+            conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 2);
+        }
+    }
+    if (t->hp <= 0) {
+        t->enemyFlags |= 0x201;
+    } else {
+        t->enemyFlags &= ~0x201;
+    }
+    t->unkC29 = t->posture;
+    D_006FD0C0[t->act[0]](t);
+    if (t->unkC82 == 0) {
+        GiantSpider_MoveByMotion(t);
+    } else {
+        memset(sp->vel, 0, sizeof(sp->vel));
+    }
+    if (t->posture == 1) {
+        t->moveFlags |= 4;
+    }
+    if (t->posture == 0) {
+        *(Vec4f *)t->sphere = *(Vec4f *)D_0023B0F0[0];
+    } else {
+        *(Vec4f *)t->sphere = *(Vec4f *)D_0023B0F4[0];
+    }
+    Spider_TiltToFloor(t);
+    enqueue_work_pointer_with_tags2_7(t);
+    Enemy_RunKnockbacks(t, D_006FD148, sp->slots);
+    if (t->posture != 0) {
+        t->noFloor = 1;
+    }
+    if (t->act[0] == 1 && (t->act[1] == 1 || t->act[1] == 4) && t->act[2] != 0) {
+        switch (t->posture) {
+        case 0:
+            GiantSpider_TurnOntoWall(t);
+            break;
+        case 1:
+            GiantSpider_FollowSurfaceEdge(t);
+            break;
+        case 2:
+            GiantSpider_TurnOntoWall(t);
+            break;
+        }
+    }
+    if (t->posture == 2 && !(t->pos[1] <= sp->ceiling)) {
+        t->pos[1] = sp->ceiling;
+    }
+    if (t->act[1] != 7) {
+        if (t->posture == 1) {
+            f32 y;
+            if (t->pos[1] < (y = 100.0f + sp->floorY)) {
+                t->pos[1] = y;
+            } else if (!(t->pos[1] <= (y = sp->ceiling - 100.0f))) {
+                t->pos[1] = y;
+            }
+        }
+        GiantSpider_ApplyMovement(t);
+    }
+    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
+    /* The test does nothing either way. */
+    if (is_session_submode_1_or_2() == 1) {
+        return;
+    }
+}

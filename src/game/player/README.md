@@ -736,6 +736,7 @@ Drafts that do not match the game yet: `Pick_Step`, `func_0070D990`.
 | `dispatch_actor_6bda50_eight_command_states_and_common_post_steps_candidate` | Runs the handler for the NPC's current command state, then its common updates |
 | `classify_command_admission` | Runs the NPC's script phases while it lives; when it is hurt or dead, sets its state, zeroes its health and sends the change |
 | `dispatch_record_relocation_queries_when_auxiliary_gate_zero_candidate` | While the gate byte is 0, mode 0 rolls the relocation timers and mode 1 runs func_0069C4C0; returns the result, or 0 |
+| `update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate` | Runs the giant spider for a frame: its hit, its action, its motion, its collision sphere, turning onto the next surface and keeping inside its heights |
 
 Drafts that do not match the game yet: `Motion_IsLayoutCompatible`, `advance_actor_motion_with_temporary_node_track_ids_candidate`, `interpolate_position_smooth`, `initialize_custom_actor`.
 
