@@ -1534,7 +1534,7 @@ game	005CDEB0	95	func_005CDEB0	left	5CE170 5CE030
 game	005CE030	80	search_room_route	C	5CE170
 game	005CE170	18	find_route_graph_node_list_by_signed_id_candidate	C	
 game	005CE1C0	29	test_scene_route_node_edges_for_signed_byte_neighbor_candidate	C	5CE170
-game	005CE240	143	sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate	left	
+game	005CE240	143	sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate	C	
 game	005CE480	4	Enemy_PickRoutePoint	C	5CE240
 game	005CE490	128	find_nearest_route_point_index_for_neighbor_filters_candidate	left	
 game	005CE690	24	GameTask_Run	C	5CE6F0 5CE780
@@ -11656,7 +11656,7 @@ netwk	00575EC0	18	_inet_mem_get_this_cell	C
 netwk	00575F10	51	BsMemAlloc	C	575E60
 netwk	00575FE0	25	BsMemFree	C	
 netwk	00576050	58	BsMemRealloc	C	575F10 575FE0 575EC0 107B68
-netwk	00576140	149	Browser_ReadPad	left	
+netwk	00576140	149	Browser_ReadPad	C	
 netwk	005763A0	2	BsUrlCompare_SS	C	10B0E8
 netwk	005763B0	11	BsUrlCopy_SS	C	10B2A0
 netwk	005763E0	2	BsUrlSet	C	
@@ -12328,7 +12328,7 @@ netwk	0059F470	27	api_allfix	C	595ED0 595C00 10AC68 594EF0
 netwk	0059F4E0	80	api_select	C	595C40 10AC68 595B30 59EF10 59B5F0 59BDC0 59F200 59C930
 netwk	0059F620	22	api_dicopen	C	596900 595270
 netwk	0059F680	16	api_dicclose	C	594EF0 5969F0
-netwk	0059F6C0	109	func_005A4990	left	59F880 59D080 59D5B0 59D370 597C50 597F10
+netwk	0059F6C0	109	func_005A4990	C	59F880 59D080 59D5B0 59D370 597C50 597F10
 netwk	0059F880	14	syn_2to3	C	
 netwk	0059F8C0	10	apis_dicname	C	10AC68
 netwk	0059F8F0	55	api_khlong	C	59B650 59A410 59A530 59BDC0 59F200 59C930
@@ -12892,7 +12892,7 @@ netwk	005C8090	31	on_match_info_answer	C	5581A0
 netwk	005C8110	18	on_logout_answer	C	
 netwk	005C8160	25	on_enter_levels_answer	C	
 netwk	005C81D0	5	reset_card_screen	C	1BFB20
-netwk	005C81F0	139	periph_async_poll_sm	left	1BFB20 1BFFD0 1BFB70 1C0BC0 1BFC20 1C0BD0
+netwk	005C81F0	139	periph_async_poll_sm	C	1BFB20 1BFFD0 1BFB70 1C0BC0 1BFC20 1C0BD0
 netwk	005C8420	41	yn_mc_format	C	1BFB20 1C0720 1BFB70 1C0BC0 5C86A0
 netwk	005C84D0	2	yn_mc_set_current	C	
 netwk	005C84E0	2	yn_mc_get_current	C	
@@ -12918,7 +12918,7 @@ netwk	005C8A80	51	_cnet_RecvFromLbs_AnswerDlData	C	5582E0 558310 5583F0 5578F0
 netwk	005C8B50	40	__cnet_SendReq_DlData	C	558650 558820 558890 558800 558A70
 netwk	005C8BF0	13	__cnet_CallBack_Result_DlFileList	C	
 netwk	005C8C30	15	__cnet_CallBack_Result_DlData	C	
-netwk	005C8C70	138	service_six_phase_legacy_blob_chunk_controller	left	107C70 5C8870 557C30 5C89F0
+netwk	005C8C70	138	service_six_phase_legacy_blob_chunk_controller	C	107C70 5C8870 557C30 5C89F0
 netwk	005C8EA0	9	Lbs_RecvServerMsgCb	C	558460 5578F0
 netwk	005C8ED0	110	BsMcSetupIDPW	C	10AC68 107C70
 netwk	005C9090	116	func_005D5960	C	107AB8 5C8ED0 5925D0 566D20

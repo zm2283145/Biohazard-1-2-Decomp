@@ -7347,9 +7347,9 @@ game,lookup_direct_or_recursive_route_neighbor_and_edge_candidate,0x5cce40,240,s
 game,search_room_route,0x5ccf30,304,shared,src/game/rooms/rooms_5.c,False,False,True
 game,find_route_graph_node_list_by_signed_id_candidate,0x5cd060,72,shared,src/game/rooms/rooms_5.c,False,False,True
 game,test_scene_route_node_edges_for_signed_byte_neighbor_candidate,0x5cd0b0,116,shared,src/game/rooms/rooms_5.c,False,False,True
-game,sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate,0x5cd130,572,original,,False,False,True
+game,sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate,0x5cd130,572,shared,src/game/enemies/zombie/zombie.c,False,False,True
 game,Enemy_PickRoutePoint,0x5cd370,16,shared,src/game/enemies/zombie/zombie.c,False,False,True
-game,find_nearest_route_point_index_for_neighbor_filters_candidate,0x5cd380,512,original,,False,False,True
+game,find_nearest_route_point_index_for_neighbor_filters_candidate,0x5cd380,512,draft,src/game/enemies/zombie/zombie.c,False,True,True
 game,GameTask_Run,0x5cd580,96,shared,src/game/game_flow/room_change/game_task.c,False,False,True
 game,GameTask_Init,0x5cd5e0,120,version,src/game/game_flow/room_change/game_task_f1.c,False,False,True
 game,GameTask_RunPhase,0x5cd660,296,shared,src/game/game_flow/room_change/game_task.c,False,False,True
@@ -11263,7 +11263,7 @@ netwk,_inet_mem_get_this_cell,0x574c20,72,shared,src/online/lobby/web_pages/load
 netwk,BsMemAlloc,0x574c70,204,shared,src/online/lobby/web_pages/loading_and_cache/browser_memory.c,False,False,True
 netwk,BsMemFree,0x574d40,100,shared,src/online/lobby/web_pages/loading_and_cache/browser_memory.c,False,False,True
 netwk,BsMemRealloc,0x574db0,232,shared,src/online/lobby/web_pages/loading_and_cache/resizing_a_memory_block.c,False,False,True
-netwk,Browser_ReadPad,0x574ea0,596,original,,False,False,True
+netwk,Browser_ReadPad,0x574ea0,596,shared,src/online/lobby/web_pages/browser_steps/frame.c,False,False,True
 netwk,BsUrlCompare_SS,0x575100,8,shared,src/online/lobby/web_pages/loading_and_cache/addresses.c,False,False,True
 netwk,BsUrlCopy_SS,0x575110,44,shared,src/online/lobby/web_pages/loading_and_cache/addresses.c,False,False,True
 netwk,BsUrlSet,0x575140,8,shared,src/online/lobby/web_pages/loading_and_cache/addresses.c,False,False,True
@@ -11970,7 +11970,7 @@ netwk,api_allfix,0x5a4740,108,shared,libraries/access/ask_kana_kanji/imex.c,Fals
 netwk,api_select,0x5a47b0,320,shared,libraries/access/ask_kana_kanji/imex.c,False,False,True
 netwk,api_dicopen,0x5a48f0,88,shared,libraries/access/ask_kana_kanji/imex.c,False,False,True
 netwk,api_dicclose,0x5a4950,64,shared,libraries/access/ask_kana_kanji/imex.c,False,False,True
-netwk,func_005A4990,0x5a4990,436,draft,libraries/access/ask_kana_kanji/ime_word.c,False,True,True
+netwk,func_005A4990,0x5a4990,436,shared,libraries/access/ask_kana_kanji/imex.c,False,False,True
 netwk,syn_2to3,0x5a4b50,56,shared,libraries/access/ask_kana_kanji/imey.c,False,False,True
 netwk,apis_dicname,0x5a4b90,40,shared,libraries/access/ask_kana_kanji/imey.c,False,False,True
 netwk,api_khlong,0x5a4bc0,220,shared,libraries/access/ask_kana_kanji/imey_2.c,False,False,True
@@ -12575,7 +12575,7 @@ netwk,on_match_info_answer,0x5d07a0,124,shared,src/online/lobby/rooms_and_floors
 netwk,on_logout_answer,0x5d0820,72,shared,src/online/lobby/rooms_and_floors/game_start.c,False,False,True
 netwk,on_enter_levels_answer,0x5d0870,100,shared,src/online/lobby/rooms_and_floors/game_start.c,False,False,True
 netwk,reset_card_screen,0x5d08e0,20,shared,src/online/lobby/rooms_and_floors/game_start.c,False,False,True
-netwk,periph_async_poll_sm,0x5d0900,556,original,,False,False,True
+netwk,periph_async_poll_sm,0x5d0900,556,shared,src/online/lobby/network_settings/settings_memory_card.c,False,False,True
 netwk,yn_mc_format,0x5d0b30,164,shared,src/online/lobby/network_settings/settings_memory_card.c,False,False,True
 netwk,yn_mc_set_current,0x5d0be0,8,shared,src/online/lobby/network_settings/settings_memory_card.c,False,False,True
 netwk,yn_mc_get_current,0x5d0bf0,8,shared,src/online/lobby/network_settings/settings_memory_card.c,False,False,True
@@ -12601,7 +12601,7 @@ netwk,_cnet_RecvFromLbs_AnswerDlData,0x5d1190,204,shared,src/online/lobby/talkin
 netwk,__cnet_SendReq_DlData,0x5d1260,160,shared,src/online/lobby/talking_to_the_server/cnlbse.c,False,False,True
 netwk,__cnet_CallBack_Result_DlFileList,0x5d1300,52,shared,src/online/lobby/talking_to_the_server/net_downloads.c,False,False,True
 netwk,__cnet_CallBack_Result_DlData,0x5d1340,60,shared,src/online/lobby/talking_to_the_server/net_downloads.c,False,False,True
-netwk,service_six_phase_legacy_blob_chunk_controller,0x5d1380,552,original,,False,False,True
+netwk,service_six_phase_legacy_blob_chunk_controller,0x5d1380,552,shared,src/online/lobby/talking_to_the_server/file_download.c,False,False,True
 netwk,service_auto_room_flow,0x5d15b0,72,shared,src/online/lobby/talking_to_the_server/automatic_room_choice.c,False,False,True
 netwk,dispatch_auto_room_flow,0x5d1600,100,shared,src/online/lobby/talking_to_the_server/automatic_room_choice.c,False,False,True
 netwk,request_dir2_then_join_option,0x5d1670,272,shared,src/online/lobby/menus/end_of_netwk_short.c,False,False,True

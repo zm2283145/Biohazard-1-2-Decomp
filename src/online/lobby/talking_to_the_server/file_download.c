@@ -82,3 +82,82 @@ void read_file_sizes_answer(void) {
     }
     _cnet_Return_CallBack(0);
 }
+
+extern u32 D_0068771C[];            /* the files' bytes received so far (NetPiece.got) */
+void __cnet_CallBack_Result_DlFileList();
+void __cnet_CallBack_Result_DlData();
+
+/* Burst job 11's steps: asks for the list of files, then downloads each file 0x200 bytes at a time to where it goes,
+   moving to the next file once the last part has arrived, and reports to the callback how it went.
+   Both games. */
+void service_six_phase_legacy_blob_chunk_controller(int unused) {
+    CNET_RES res;
+    CNET_BURST *const b = &CnetSys_w.burst[11];
+    u32 n;
+    s32 off;
+    s32 phase;
+    void (*cb)();
+
+    if (b->state != 0) switch (phase = b->x21) {
+    case 0:
+        b->x21 = phase + 1;
+        b->a08 = 0;
+        b->a0C = 0;
+        b->res = 0;
+        b->cnt = 0;
+        D_00687714[0] = 0;
+        memset(D_00687718, 0, 0x180);
+        func_005D0F80(__cnet_CallBack_Result_DlFileList);
+        break;
+    case 1:
+        if (b->res == 1) {
+            b->res = 0;
+            if (D_00687714[0] == 0) {
+                b->x21 = 4;
+            } else {
+                b->x21++;
+            }
+        } else if (b->res == 2) {
+            b->x21 = 5;
+        }
+        break;
+    case 2:
+        b->res = 0;
+        n = b->a08;
+        off = b->a0C;
+        if (__cnetSub_Get_RestBgWork() > 0) {
+            cnLBS_Read_DlData((u8)n, off, 0x200, __cnet_CallBack_Result_DlData);
+            b->a0C += 0x200;
+            if (off + 0x200 >= ((NetPiece *)D_00687718)[n].size) {
+                b->x21++;
+            }
+        }
+        break;
+    case 3:
+        n = b->a08;
+        if (((NetPiece *)D_00687718)[n].size <= D_0068771C[n * 3]) {
+            if (D_00687714[0] > n + 1) {
+                b->a08 = n + 1;
+                b->a0C = 0;
+                b->x21 = 2;
+            } else {
+                b->x21++;
+            }
+        }
+        break;
+    case 4:
+        res.val = 0;
+        b->state = 0;
+        b->x21 = 0;
+        cb = b->cb;
+        cb(res, &res);
+        break;
+    case 5:
+        res.val = -1;
+        b->state = 0;
+        b->x21 = 0;
+        cb = b->cb;
+        cb(res, &res);
+        break;
+    }
+}

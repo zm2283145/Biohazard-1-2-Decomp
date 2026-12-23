@@ -1,5 +1,5 @@
 {
-  "inputs": "d0623f0ca45b700d39a0252e86226561f85f82c116c2505d18fa43da1bc92f87",
+  "inputs": "9c74bc8e511f5614b99acdfab2682f4e5eece5ddab0217b0664fce99a8aa34e8",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "4466e5050c036d7040a0907f33091c86550d6e80ac169335486b56c49dcac1d7",
-    "audit": "201f33deb21bab02cb05c88f01341b2512129cd458157e1fd24d901cf79339e7",
+    "report": "958e1634a64e53251c52e9a9d8d249784eeb0d6a2013ddf245cb82bf83f25daa",
+    "audit": "85e3cdb6f08f14daefbfb56774c29c1f66e74bbb98a3cd20e4df84924dfed485",
     "tables": {
       "main": [
         {
@@ -72522,10 +72522,9 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "service_six_phase_legacy_blob_chunk_controller",
           "address": 6285008,
-          "size": 32
+          "size": 24
         },
         {
           "name": "func_005D1AE0",
@@ -81685,8 +81684,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "d0df8e6cf51e56df00382e7bae443b5072946db23542d5bb78c8d22aeb8f4e37",
-    "audit": "52e18e1ae6be63ac2a27fdb26229d23584c45d8aa5d6b9f8ebcc68af077738b7",
+    "report": "e5bcc7775512444f903a1d231bb8a4ea7e7208c6fb7dca588aa4aae317689a30",
+    "audit": "b08dec4057ff8b369c4908dbffb231040444627e3824b39beca665e9a15fc061",
     "tables": {
       "main": [
         {
@@ -164702,10 +164701,9 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "service_six_phase_legacy_blob_chunk_controller",
           "address": 6279072,
-          "size": 32
+          "size": 24
         },
         {
           "source": "src/online/lobby/menus/lobby_param_tables_f2.c",

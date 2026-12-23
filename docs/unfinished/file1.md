@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-536 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+531 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -56,10 +56,10 @@ One folder or file per enemy, and what they share.
 | `Crowd_Update` | `game` 00662EB0 | 105 | [draft](../../src/game/enemies/crowd/crowd_update_f1.c#L31) | Runs the crowd enemy for a frame: the first time it takes a figure for each place in its row of the table and starts each at a random point of its sway; after that it only sways them |
 | `func_006897A0` | `game` 006897A0 | 117 | [draft](../../src/game/enemies/placement/placement.c#L502) | Runs every enemy of the room for one frame: its step function, its move and its hit, in list order |
 | `func_00663560` | `game` 00663560 | 125 | [draft](../../src/game/enemies/low_detail_zombie_f1.c#L58) | Debug tool for the crowd: unless the session is in submode 1 or 2, the held pad bits 4/8 and 1/2 move the chosen figure's place in D\_00710A80 by 10 along x and z, a press of 0x20 picks the next ... |
-| `find_nearest_route_point_index_for_neighbor_filters_candidate` | `game` 005CD380 | 128 | [zombie.c](../../src/game/enemies/zombie/zombie.c) | Its name says: find nearest route point index for neighbor filters |
+| `find_nearest_route_point_index_for_neighbor_filters_candidate` | `game` 005CD380 | 128 | [draft](../../src/game/enemies/zombie/zombie.c#L219) | Its name says: find nearest route point index for neighbor filters |
 | `func_006C4EE0` | `game` 006C4EE0 | 161 | [thanatos_count_apart_frames.c](../../src/game/enemies/thanatos/thanatos_count_apart_frames.c) | Called by Thanatos\_WanderStep, Thanatos\_WaitStep, Thanatos\_ChaseWalkStep. Calls Enemy\_IsRunByThisMachine, Thanatos\_GetRoomFloorBand, flGetHierarchySI |
 | `GiantBee_SetStepTimers` | `game` 006979D0 | 174 | [draft](../../src/game/enemies/giant_bee/giant_bee_actions.c#L65) | Sets the wait (timer1) and the heading to keep that each step of action 1 starts with |
-| `Zombie_WaitForEventThenLeave` | `game` 00672060 | 179 | [draft](../../src/game/enemies/zombie/zombie.c#L918) | An enemy waiting for event flag 0xBB1 (in its own time, 0xBB2 tenths of a second): it idles (motion 0x58 from a random frame) until the flag is set, then starts motion 0x25 or 0x10 (or, in step 2, ... |
+| `Zombie_WaitForEventThenLeave` | `game` 00672060 | 179 | [draft](../../src/game/enemies/zombie/zombie.c#L1062) | An enemy waiting for event flag 0xBB1 (in its own time, 0xBB2 tenths of a second): it idles (motion 0x58 from a random frame) until the flag is set, then starts motion 0x25 or 0x10 (or, in step 2, ... |
 | `spawn_actor_effect_c6_with_random_mode_count_candidate` | `game` 005AD5B0 | 181 | [draft](../../src/game/enemies/crow/actions.c#L40) | Spawns the crow's feathers (effect 0xC6) at random places around its matrix: 2 to 4 on a hit (mode 0, flying out along its glide heading and slowing), 0 or 1 (mode 1) or 1 or 2 (mode 2) that only fall |
 | `Char_FindAimTarget` | `game` 0062D3B0 | 188 | [draft](../../src/game/enemies/scissortail/scissortail_10_f1.c#L18) | per character: how far off its heading an enemy can be Aims at the nearest enemy o can see within range, ahead of it and at about its height, and returns it (0: none) |
 | `Moth_StayOutsideWalls` | `game` 005CCA50 | 195 | [draft](../../src/game/enemies/giant_moth/moth_f1.c#L909) | In scenario 0x23, room 0x18, pushes the moth back out when its step crossed one of three fixed walls |
@@ -326,7 +326,6 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 | `filter_collision_record_by_type_masks` | `game` 005E6050 | 97 | [draft](../../src/game/rooms/collision/collision.c#L190) | Whether triangle t counts: its kind (low byte) is one of the bits of want's low half, its flags (high half) meet want's, it isn't one of skip's kinds or flags nor switched off (gCollGrids.unk40[0]), ... |
 | `commit_admitted_scene_program_terminal_first_segment_matrix_candidate` | `game` 00683A80 | 131 | [draft](../../src/game/rooms/rooms_3.c#L522) | Starts switch n (when the room has it) as its zone says |
 | `classify_segment_plane_crossing` | `game` 005E55D0 | 133 | [draft](../../src/game/rooms/collision/collision.c#L552) | Where sweep s crosses the plane through p with normal n (out): 1 when it starts behind it and ends in front, 2 the other way round; 0 when it doesn't cross (or stays on it) |
-| `sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate` | `game` 005CD130 | 143 | [rooms_5.c](../../src/game/rooms/rooms_5.c) | Its name says: sample route point with random xz jitter and endpoint result |
 | `func_005E8180` | `game` 005E8180 | 163 | [draft](../../src/game/rooms/collision/collision.c#L758) | The push off wall touch i for sweep s, into out (1; 0 when there is none): a face's out along its normal from the touch, an edge's away from the edge point; either as far as the sphere's centre then ... |
 | `set_door_slot_pose_from_first_key` | `game` 00682CC0 | 192 | [draft](../../src/game/rooms/door_slot_motion_f1.c#L273) | Sets a door slot's pose from the first segment of its curve at the slot's time, without stepping the slot: the model slot's matrix is turned, slid or lifted by the curve's value, as the slot's mode ... |
 | `task_slide_door_slot_along_z` | `game` 006841A0 | 211 | [draft](../../src/game/rooms/door_slot_motion_f1.c#L119) | Slides the door's model along its own z by the curve of the character's motion group, asking for the curve's sounds as the frames pass; at the end the task lets go of the slot |
@@ -689,7 +688,6 @@ Choosing an area and a room, and waiting in it.
 | `RoomSearch_StepChoice` | `netwk` 005AD370 | 68 | [draft](../../src/online/lobby/rooms_and_floors/arealist.c#L67) | Moves the cursor of list n one place left or right, keeping it between its range's ends |
 | `AvatarScene_LoadLights` | `netwk` 005498B0 | 95 | [draft](../../src/online/lobby/rooms_and_floors/avatar_scene_f1.c#L198) | Its name says: AvatarScene LoadLights |
 | `QuickEntry_PickRoom` | `netwk` 005D1920 | 112 | [draft](../../src/online/lobby/rooms_and_floors/room_steps_f1.c#L116) | As in the other game: Picks the room to enter by itself: a waiting room (state 3) the player's kind may join, else an open one (state 1); after a set number of frames without either, gives up |
-| `periph_async_poll_sm` | `netwk` 005D0900 | 139 | [game_start.c](../../src/online/lobby/rooms_and_floors/game_start.c) | Its name says: periph async poll sm |
 | `Room_AddJoiner` | `netwk` 0054DF50 | 180 | [draft](../../src/online/lobby/rooms_and_floors/member_leave_f1.c#L38) | The original keeps the member's record in a saved register and rereads the newcomer's id after each lookup; ours keeps the values themselves |
 | `animate_pulsing_arrows_beside_active_room_configuration_value` | `netwk` 005B0B50 | 199 | [room_list_and_entry_widgets.c](../../src/online/lobby/rooms_and_floors/room_list_and_entry_widgets.c) | Its name says: animate pulsing arrows beside active room configuration value |
 | `func_005B5000` | `netwk` 005B5000 | 203 | [joined_room_screens_f1.c](../../src/online/lobby/rooms_and_floors/joined_room_screens_f1.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, sprintf |
@@ -710,7 +708,6 @@ The messages to and from the lobby server.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_0056B5B0` | `netwk` 0056B5B0 | 79 | [draft](../../src/online/lobby/talking_to_the_server/net_level1_list_f1.c#L103) | Called by func\_00569700 |
-| `service_six_phase_legacy_blob_chunk_controller` | `netwk` 005D1380 | 138 | [net_downloads.c](../../src/online/lobby/talking_to_the_server/net_downloads.c) | Its name says: service six phase legacy blob chunk controller |
 | `func_0056C450` | `netwk` 0056C450 | 154 | [draft](../../src/online/lobby/talking_to_the_server/net_level1_list_f1.c#L516) | Called by lay\_out\_arrived\_page, retry\_page\_load. Calls strncmp, clear\_form\_query, strcmp |
 | `draw_id_and_handle_windows` | `netwk` 0054D3A0 | 331 | [draft](../../src/online/lobby/talking_to_the_server/lobby_events_f1.c#L95) | Its name says: draw id and handle windows |
 | `func_0056B6F0` | `netwk` 0056B6F0 | 854 | [draft](../../src/online/lobby/talking_to_the_server/net_level1_list_f1.c#L241) | Called by func\_00569700. Calls SetNextURL, Browser\_ResetToModeOne, memset |
@@ -726,7 +723,6 @@ The small web browser that shows the lobby's pages.
 | `MoveAndTransSet` | `netwk` 005631F0 | 128 | [draft](../../src/online/lobby/web_pages/drawing/queueing_the_passes.c#L38) | Each frame: sets the background colour (the page's own, or black while a dialog or fade has the screen) and queues the browser's draw layers in order: background, page objects, scroll bars and title, ... |
 | `load_png_texture` | `netwk` 005C5AD0 | 132 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Its name says: load png texture |
 | `Browser_WaitForPage` | `netwk` 00562340 | 142 | [draft](../../src/online/lobby/web_pages/browser_steps/waiting_for_the_page.c#L41) | One frame of waiting for the requested page: asks CheckHTMLSource what has arrived and acts on its answer |
-| `Browser_ReadPad` | `netwk` 00574EA0 | 149 | [resizing_a_memory_block.c](../../src/online/lobby/web_pages/loading_and_cache/resizing_a_memory_block.c) | Its name says: Browser ReadPad |
 | `BrowserDlg_DrawPortalTop` | `netwk` 0057BEC0 | 155 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Its name says: BrowserDlg DrawPortalTop |
 | `Page_PointAt` | `netwk` 00569360 | 160 | [draft](../../src/online/lobby/web_pages/input_and_focus/item_under_the_pointer.c#L17) | Puts the focus on the page item under the pointer; over a scroll bar or over no item the focus stays as it was |
 | `Page_DrawFocus` | `netwk` 0057ABD0 | 169 | [draft](../../src/online/lobby/web_pages/input_and_focus/drawing_the_focus.c#L36) | Marks the focused item: a button gets its skin piece, anything else a blinking frame cut off at the foot |
@@ -825,7 +821,6 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `shift_temp` | `netwk` 0059F360 | 68 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L1270) | Moves a record out of the temporary page that is being replaced into the new page's free space |
 | `set_synref` | `netwk` 0059C160 | 71 | [draft](../../libraries/access/ask_kana_kanji/synref.c#L21) | Collects the dictionary record's entries into the reference list, without repeats and at most 32, keeping the longest reading length in \*longest |
 | `srch_pword` | `netwk` 005A0960 | 74 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L757) | Finds the word of the prefix table that the typed kana start with, searching the entries for the first kana from the last; \*hit gets the longest part that matched |
-| `func_005A4990` | `netwk` 005A4990 | 109 | [draft](../../libraries/access/ask_kana_kanji/ime_word.c#L32) | Call 0x1E adds and 0x1F deletes the word in a: a[0] the mode, a[1] the reading in Shift-JIS, a[2] the word, a[3] the part of speech, a[-1] the call number |
 | `func_0059BD30` | `netwk` 0059BD30 | 124 | [draft](../../libraries/access/ask_kana_kanji/synonym.c#L54) | Fills result with the synonyms of the first len bytes of key: 1 when there are some, 0 when there are none, 2 on a read error and -3 with no dictionary |
 | `setu_end` | `netwk` 0059B9C0 | 131 | [draft](../../libraries/access/ask_kana_kanji/imef.c#L635) | MH1's setu\_end: a character code (a0) is tested against lists of codes, with the kind byte flag deciding the answer |
 | `inflate_trees_dynamic` | `netwk` 005C4090 | 133 | [draft](../../libraries/open_source/zlib/inflate.c#L762) | inflate\_trees\_dynamic: the literal/length and distance trees of a dynamic block |

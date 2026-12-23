@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,384 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,379 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -144,7 +144,7 @@ One folder or file per enemy, and what they share.
 | `func_00663560` | `game` 00674640 | 125 | [low_detail_zombie.c](../../src/game/enemies/low_detail_zombie.c) | Called by apply\_model\_style\_override\_and\_advance\_interaction\_records\_candidate |
 | `func_0069C390` | `game` 0069C390 | 125 | [caterpillar_wait_and_hurt_f2.c](../../src/game/enemies/caterpillar/caterpillar_wait_and_hurt_f2.c) | Called by func\_0069B530 |
 | `Licker_SetStepTimersF2` | `game` 005FCB30 | 126 | [licker.c](../../src/game/enemies/licker/licker.c) | Its name says: Licker SetStepTimersF2 |
-| `find_nearest_route_point_index_for_neighbor_filters_candidate` | `game` 005CE490 | 128 | [zombie.c](../../src/game/enemies/zombie/zombie.c) | Its name says: find nearest route point index for neighbor filters |
+| `find_nearest_route_point_index_for_neighbor_filters_candidate` | `game` 005CE490 | 128 | [draft](../../src/game/enemies/zombie/zombie.c#L219) | Its name says: find nearest route point index for neighbor filters |
 | `func_006EC2A0` | `game` 006EC2A0 | 128 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, read\_low\_order\_integer\_bits, Enemy\_FindActiveOfSet |
 | `func_0062AF50` | `game` 0062AF50 | 131 | [scissortail.c](../../src/game/enemies/scissortail/scissortail.c) | Calls conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate, select\_category\_motion\_with\_previous\_state\_blend\_and\_special\_initial\_frame\_policy, Enemy\_ForgetTargets |
 | `func_005BC1F0` | `game` 005BC1F0 | 137 | [tentacle_tip_7.c](../../src/game/enemies/tentacle_tip/tentacle_tip_7.c) | Calls conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate, select\_variant\_f\_motion\_or\_tick\_when\_already\_selected\_candidate\_005BCC30, ... |
@@ -174,7 +174,7 @@ One folder or file per enemy, and what they share.
 | `Enemy_UpdateChaseGoal` | `game` 006154C0 | 177 | [the other game's C](../../src/game/enemies/common_update/enemy_damage_and_route_goal.c#L114) | Keeps the enemy on its way to its target |
 | `func_0069E4E0` | `game` 0069E4E0 | 177 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Called by func\_006985B0. Calls Caterpillar\_IsRoomOwner, Enemy\_FindAttacker, Enemy\_ApplyHitDamage |
 | `TentacleTip_PickAttachNode` | `game` 005BCF40 | 178 | [tentacle_tip_3.c](../../src/game/enemies/tentacle_tip/tentacle_tip_3.c) | As in the other game: Picks the nearest unoccupied gTentacleAttachNodes attachment node on t->target and claims it |
-| `Zombie_WaitForEventThenLeave` | `game` 006807E0 | 179 | [draft](../../src/game/enemies/zombie/zombie.c#L918) | An enemy waiting for event flag 0xBB1 (in its own time, 0xBB2 tenths of a second): it idles (motion 0x58 from a random frame) until the flag is set, then starts motion 0x25 or 0x10 (or, in step 2, ... |
+| `Zombie_WaitForEventThenLeave` | `game` 006807E0 | 179 | [draft](../../src/game/enemies/zombie/zombie.c#L1062) | An enemy waiting for event flag 0xBB1 (in its own time, 0xBB2 tenths of a second): it idles (motion 0x58 from a random frame) until the flag is set, then starts motion 0x25 or 0x10 (or, in step 2, ... |
 | `func_0069F110` | `game` 0069F110 | 179 | [caterpillar_wait_and_hurt_f2.c](../../src/game/enemies/caterpillar/caterpillar_wait_and_hurt_f2.c) | Called by func\_006985B0. Calls Caterpillar\_CanGoForPlayer, apply\_three\_signed\_angles\_to\_selected\_model\_node\_matrix40 |
 | `func_005FE090` | `game` 005FE090 | 181 | [licker_steps_f2.c](../../src/game/enemies/licker/licker_steps_f2.c) | Called by Licker\_WalkRouteStep, Licker\_ChaseWalkStep, Licker\_ChaseRunStep. Calls Grid\_ShortenSegment, Licker\_GetHeadingToPoint, S16\_ClampAbs |
 | `func_0069CDF0` | `game` 0069CDF0 | 182 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Caterpillar\_SetMotion, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate |
@@ -990,7 +990,6 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 | `commit_admitted_scene_program_terminal_first_segment_matrix_candidate` | `game` 00691910 | 131 | [draft](../../src/game/rooms/rooms_3.c#L522) | Starts switch n (when the room has it) as its zone says |
 | `classify_segment_plane_crossing` | `game` 005F25F0 | 133 | [draft](../../src/game/rooms/collision/collision.c#L552) | Where sweep s crosses the plane through p with normal n (out): 1 when it starts behind it and ends in front, 2 the other way round; 0 when it doesn't cross (or stays on it) |
 | `func_0055AD20` | `game` 0055AD20 | 141 | [scenario_room_tasks_f2.c](../../src/game/rooms/scenario_room_tasks_f2.c) | Calls EvFlag\_PutAsOurs, Job\_Clear, func\_005B2C80 |
-| `sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate` | `game` 005CE240 | 143 | [rooms_5.c](../../src/game/rooms/rooms_5.c) | Its name says: sample route point with random xz jitter and endpoint result |
 | `f2_func_0068A170` | `game` 0068A170 | 144 | [objects_f2.c](../../src/game/rooms/objects/objects_f2.c) | Called by func\_00689F20. Calls publish\_room\_grid\_object\_center, func\_0068C420 |
 | `func_0055B000` | `game` 0055B000 | 145 | [scenario_room_tasks_f2.c](../../src/game/rooms/scenario_room_tasks_f2.c) | Calls publish\_selected\_notification\_ID\_duration\_and\_active\_record\_candidate, Actor\_QueueReaction, display\_indexed\_task\_message\_without\_extra\_parameter\_candidate |
 | `func_00689F20` | `game` 00689F20 | 146 | [objects_f2.c](../../src/game/rooms/objects/objects_f2.c) | Calls RoomObj\_GetAreaCorners, Char\_SendOwnState, build\_room\_grid\_object\_pair\_of\_offset\_quads\_candidate |
@@ -1539,7 +1538,6 @@ Choosing an area and a room, and waiting in it.
 | `RoomSearch_UpdateRanges` | `netwk` 005A7F50 | 68 | [draft](../../src/online/lobby/rooms_and_floors/arealist.c#L16) | Sets each list's range from its length, then lets the chosen place of each list narrow the range and place of the lists it links to |
 | `RoomSearch_StepChoice` | `netwk` 005A8060 | 68 | [draft](../../src/online/lobby/rooms_and_floors/arealist.c#L67) | Moves the cursor of list n one place left or right, keeping it between its range's ends |
 | `CharChoice_Build` | `netwk` 005AC570 | 107 | [draft](../../src/online/lobby/rooms_and_floors/character_choice_f2.c#L117) | As in the other game: Lists the characters a player can pick for a room: the eight characters, each followed by its unlocked costumes (up to two), then the unlocked extra characters |
-| `periph_async_poll_sm` | `netwk` 005C81F0 | 139 | [game_start.c](../../src/online/lobby/rooms_and_floors/game_start.c) | Its name says: periph async poll sm |
 | `func_005A5EC0` | `netwk` 005A5EC0 | 169 | [plaza_and_lobby_lists_f2.c](../../src/online/lobby/rooms_and_floors/plaza_and_lobby_lists_f2.c) | Called by PlazaMenu\_Run. Calls softkbd\_try\_open, run\_chat\_line, input\_pressed |
 | `animate_pulsing_arrows_beside_active_room_configuration_value` | `netwk` 005AB8C0 | 198 | [room_list_and_entry_widgets.c](../../src/online/lobby/rooms_and_floors/room_list_and_entry_widgets.c) | Its name says: animate pulsing arrows beside active room configuration value |
 | `func_005ADDF0` | `netwk` 005A8C40 | 207 | [room_join_and_create_steps.c](../../src/online/lobby/rooms_and_floors/room_join_and_create_steps.c) | Called by dispatch\_room\_join\_frontend\_seven\_phases. Calls guard\_selected\_room\_status, cnLbc\_CheckInFloorOrder, create\_overlay\_layout\_lists |
@@ -1558,7 +1556,6 @@ The messages to and from the lobby server.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_00557500` | `netwk` 00556E90 | 128 | [the other game's C](../../src/online/lobby/talking_to_the_server/lobby_record.c#L63) | Copies the player's record, as cnLBS\_Read\_PersonalRecord asked for it, into table: the number of entries, each entry's two parts (kind, values and state), then the players listed under each entry's ... |
-| `service_six_phase_legacy_blob_chunk_controller` | `netwk` 005C8C70 | 138 | [net_downloads.c](../../src/online/lobby/talking_to_the_server/net_downloads.c) | Its name says: service six phase legacy blob chunk controller |
 | `func_005BF8E0` | `netwk` 005B7FE0 | 187 | [the other game's C](../../src/online/lobby/talking_to_the_server/front_end_menu_screen.c#L102) | The menu screen's second step: moves the cursor; confirming takes the entry and goes on, cancelling returns -2 |
 | `func_005C99F0` | `netwk` 005C99F0 | 380 | [cnf_work_f2.c](../../src/online/lobby/talking_to_the_server/cnf_work_f2.c) | Called by func\_005C97B0. Calls run\_net\_start\_menu, run\_join\_yes\_no, set\_active\_font\_render\_flag |
 | `func_005CADF0` | `netwk` 005CADF0 | 649 | [cnf_work_f2.c](../../src/online/lobby/talking_to_the_server/cnf_work_f2.c) | Called by func\_005CAD30. Calls McActSave0Set, McActResult, McActCheckSet |
@@ -1577,7 +1574,6 @@ The small web browser that shows the lobby's pages.
 | `func_005678E0` | `netwk` 005678E0 | 136 | [dialog_steps.c](../../src/online/lobby/web_pages/dialogs/dialog_steps.c) | Calls strcmp, List\_MoveCursor, play\_confirm\_sound |
 | `func_00567DD0` | `netwk` 00567DD0 | 141 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by func\_00568230. Calls play\_cursor\_sound |
 | `Browser_WaitForPage` | `netwk` 00562270 | 142 | [draft](../../src/online/lobby/web_pages/browser_steps/waiting_for_the_page.c#L41) | One frame of waiting for the requested page: asks CheckHTMLSource what has arrived and acts on its answer |
-| `Browser_ReadPad` | `netwk` 00576140 | 149 | [resizing_a_memory_block.c](../../src/online/lobby/web_pages/loading_and_cache/resizing_a_memory_block.c) | Its name says: Browser ReadPad |
 | `func_0056C450` | `netwk` 0056D500 | 156 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by lay\_out\_arrived\_page, retry\_page\_load. Calls strncmp, clear\_form\_query, strcmp |
 | `Page_PointAt` | `netwk` 00569E30 | 160 | [draft](../../src/online/lobby/web_pages/input_and_focus/item_under_the_pointer.c#L17) | Puts the focus on the page item under the pointer; over a scroll bar or over no item the focus stays as it was |
 | `Page_DrawFocus` | `netwk` 0057BD70 | 167 | [draft](../../src/online/lobby/web_pages/input_and_focus/drawing_the_focus.c#L36) | Marks the focused item: a button gets its skin piece, anything else a blinking frame cut off at the foot |
@@ -1706,7 +1702,6 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `shift_temp` | `netwk` 0059A090 | 68 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L1270) | Moves a record out of the temporary page that is being replaced into the new page's free space |
 | `set_synref` | `netwk` 00596E90 | 71 | [draft](../../libraries/access/ask_kana_kanji/synref.c#L21) | Collects the dictionary record's entries into the reference list, without repeats and at most 32, keeping the longest reading length in \*longest |
 | `srch_pword` | `netwk` 0059B690 | 74 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L757) | Finds the word of the prefix table that the typed kana start with, searching the entries for the first kana from the last; \*hit gets the longest part that matched |
-| `func_005A4990` | `netwk` 0059F6C0 | 109 | [draft](../../libraries/access/ask_kana_kanji/ime_word.c#L32) | Call 0x1E adds and 0x1F deletes the word in a: a[0] the mode, a[1] the reading in Shift-JIS, a[2] the word, a[3] the part of speech, a[-1] the call number |
 | `func_0059BD30` | `netwk` 00596A60 | 124 | [draft](../../libraries/access/ask_kana_kanji/synonym.c#L54) | Fills result with the synonyms of the first len bytes of key: 1 when there are some, 0 when there are none, 2 on a read error and -3 with no dictionary |
 | `setu_end` | `netwk` 005966F0 | 131 | [draft](../../libraries/access/ask_kana_kanji/imef.c#L635) | MH1's setu\_end: a character code (a0) is tested against lists of codes, with the kind byte flag deciding the answer |
 | `inflate_trees_dynamic` | `netwk` 005BBEF0 | 133 | [draft](../../libraries/open_source/zlib/inflate.c#L762) | inflate\_trees\_dynamic: the literal/length and distance trees of a dynamic block |

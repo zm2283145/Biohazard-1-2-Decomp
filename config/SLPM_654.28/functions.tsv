@@ -1625,7 +1625,7 @@ game	005CCE40	60	lookup_direct_or_recursive_route_neighbor_and_edge_candidate	C	
 game	005CCF30	76	search_room_route	C	5CD060
 game	005CD060	18	find_route_graph_node_list_by_signed_id_candidate	C	
 game	005CD0B0	29	test_scene_route_node_edges_for_signed_byte_neighbor_candidate	C	5CD060
-game	005CD130	143	sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate	left	
+game	005CD130	143	sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate	C	
 game	005CD370	4	Enemy_PickRoutePoint	C	5CD130
 game	005CD380	128	find_nearest_route_point_index_for_neighbor_filters_candidate	left	
 game	005CD580	24	GameTask_Run	C	5CD5E0 5CD660
@@ -10901,7 +10901,7 @@ netwk	00574C20	18	_inet_mem_get_this_cell	C
 netwk	00574C70	51	BsMemAlloc	C	574BC0
 netwk	00574D40	25	BsMemFree	C	
 netwk	00574DB0	58	BsMemRealloc	C	574C70 574D40 574C20 107C00
-netwk	00574EA0	149	Browser_ReadPad	left	
+netwk	00574EA0	149	Browser_ReadPad	C	
 netwk	00575100	2	BsUrlCompare_SS	C	10B180
 netwk	00575110	11	BsUrlCopy_SS	C	10B338
 netwk	00575140	2	BsUrlSet	C	
@@ -11608,7 +11608,7 @@ netwk	005A4740	27	api_allfix	C	59B1A0 59AED0 10AD00 59A1C0
 netwk	005A47B0	80	api_select	C	59AF10 10AD00 59AE00 5A41E0 5A08C0 5A1090 5A44D0 5A1C00
 netwk	005A48F0	22	api_dicopen	C	59BBD0 59A540
 netwk	005A4950	16	api_dicclose	C	59A1C0 59BCC0
-netwk	005A4990	109	func_005A4990	left	5A4B50 5A2350 5A2880 5A2640 59CF20 59D1E0
+netwk	005A4990	109	func_005A4990	C	5A4B50 5A2350 5A2880 5A2640 59CF20 59D1E0
 netwk	005A4B50	14	syn_2to3	C	
 netwk	005A4B90	10	apis_dicname	C	10AD00
 netwk	005A4BC0	55	api_khlong	C	5A0920 59F6E0 59F800 5A1090 5A44D0 5A1C00
@@ -12213,7 +12213,7 @@ netwk	005D07A0	31	on_match_info_answer	C	558660
 netwk	005D0820	18	on_logout_answer	C	
 netwk	005D0870	25	on_enter_levels_answer	C	
 netwk	005D08E0	5	reset_card_screen	C	1BE6C0
-netwk	005D0900	139	periph_async_poll_sm	left	1BE6C0 1BEA60 1BE6F0 1BF5B0 1BE7A0 1BF5C0
+netwk	005D0900	139	periph_async_poll_sm	C	1BE6C0 1BEA60 1BE6F0 1BF5B0 1BE7A0 1BF5C0
 netwk	005D0B30	41	yn_mc_format	C	1BE6C0 1BF110 1BE6F0 1BF5B0 5D0DB0
 netwk	005D0BE0	2	yn_mc_set_current	C	
 netwk	005D0BF0	2	yn_mc_get_current	C	
@@ -12239,7 +12239,7 @@ netwk	005D1190	51	_cnet_RecvFromLbs_AnswerDlData	C	5587A0 5587D0 5588B0 557DB0
 netwk	005D1260	40	__cnet_SendReq_DlData	C	558B10 558CE0 558D50 558CC0 558F30
 netwk	005D1300	13	__cnet_CallBack_Result_DlFileList	C	
 netwk	005D1340	15	__cnet_CallBack_Result_DlData	C	
-netwk	005D1380	138	service_six_phase_legacy_blob_chunk_controller	left	107D08 5D0F80 5580F0 5D1100
+netwk	005D1380	138	service_six_phase_legacy_blob_chunk_controller	C	107D08 5D0F80 5580F0 5D1100
 netwk	005D15B0	18	service_auto_room_flow	C	542890 5D1600
 netwk	005D1600	25	dispatch_auto_room_flow	C	5D1670 5D1780 5D2210
 netwk	005D1670	68	request_dir2_then_join_option	C	1AF7B0 54ECE0 559DC0 548020 544090 542D80 54ED00 552B40 540B80 55A3F0

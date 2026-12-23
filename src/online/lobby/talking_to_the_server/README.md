@@ -367,6 +367,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `cnLBS_Get_FileDownloadInfo` | The files of the download: how many and their list |
 | `func_005D0F80` | Asks for the list of files (request 0x6881); done gets the reply |
 | `read_file_sizes_answer` | The answer to request 0x6881: the size of each file |
+| `service_six_phase_legacy_blob_chunk_controller` | Burst job 11: gets the list of files, then downloads each 0x200 bytes at a time and reports how it went |
 
 ### [front_end_menu_screen.c](front_end_menu_screen.c)
 
