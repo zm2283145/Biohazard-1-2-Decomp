@@ -88,7 +88,7 @@ extern void (*D_0023AE08[2])(Thing *t);
 extern void (*D_0023AE10[2])(Thing *t);
 extern void (*D_0023AE20[2])(Thing *t);
 
-void sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(void *pos, s32 a, s32 b, s32 c, s32 d);
+s8 sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(f32 *pos, s8 to, s8 a, s8 b, s32 c);
 void Thing_UpdateTargetRelation(Thing *t, void *target);
 s32 Zombie_ReactToHit();
 void Zombie_SetWait();
@@ -128,12 +128,156 @@ void Zombie_SendEventOnce(Thing *t);
 void Zombie_ApplyPushes(Thing *t);
 s32 Zombie_HasAltBody(Thing *t);
 
+extern s32 *D_00306634[];
+extern u8 gRoomVariant[];
+f32 flvecCalcDistance(f32 *a, f32 *b);
+
+f32 func_3400C0(s16 a);
+f32 func_340100(s16 a);
+
+/* Puts pos on point c of the link out of room `to`'s route record for neighbour b (coming from a, or any when a is
+   -1), moved up to 70 units in a random direction across the floor. Returns 1 when that is the link's last point,
+   0 when not, and -1 when there is no such point.
+   Both games. */
+s8 sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(f32 *pos, s8 to, s8 a, s8 b, s32 c) {
+    s32 *tbl = D_00306634[0];
+    u16 *keys;
+    s32 n;
+    u16 key;
+    s32 idx = -1;
+    s32 i;
+    s8 *link;
+    s32 *ofs;
+    s32 *rec;
+    s8 at;
+    s32 pt;
+    u16 ang;
+    f32 r;
+
+    n = tbl[0];
+    keys = (u16 *)(tbl + 1);
+    if (n == 0) {
+        return -1;
+    }
+    key = ((u16)to << 8) | gRoomVariant[to];
+    i = 0;
+    do {
+        if (keys[i] == key) {
+            idx = i;
+            break;
+        }
+        i++;
+    } while (i != n);
+    if (i == n) {
+        return idx;
+    }
+    rec = (s32 *)((u8 *)((s32 *)keys + n) + keys[n + idx]);
+    if (rec[0] * rec[1] == 0) {
+        return -1;
+    }
+    ofs = &rec[rec[0] + 2];
+    for (i = 0; i < rec[1]; i++) {
+        link = (s8 *)rec + *ofs++;
+        if (link[0] == b && link[1] == a) {
+            break;
+        }
+        if (link[0] == b && a == -1) {
+            break;
+        }
+    }
+    if (i == rec[1] || link[2] == 0) {
+        return -1;
+    }
+    at = c;
+    pt = link[3 + at];
+    if (!(pt < rec[0])) {
+        return -1;
+    }
+    *(Vec3 *)pos = *(Vec3 *)((u8 *)rec + rec[2 + pt]);
+    ang = random_number(1);
+    r = random_number(1) % 0x47;
+    pos[0] += r * func_3400C0((s16)ang);
+    pos[2] += r * func_340100((s16)ang);
+    return at + 1 == link[2];
+}
 /* Picks a point on its route between two route nodes, with no next node asked for.
    Both games. */
-void Enemy_PickRoutePoint(void *pos, s32 a, s32 c) {
-    sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(pos, a, -1, c, 0);
+s8 Enemy_PickRoutePoint(f32 *pos, s8 a, s8 c) {
+    return sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(pos, a, -1, c, 0);
 }
 
+
+/* The room's route points (D_00306634[0]): a count, then a key (room << 8 | its variant) for each room, then the
+   offset of each room's record. A record holds the point count, the link count, each point's offset and each link's
+   offset; a link is {node, from, count, points[]}. */
+/* Of the points on the link out of room `to`'s record for neighbour `a` (coming from b, or any when to == b), the index
+   of the one nearest pos; -1 when there is none.
+   Both games. */
+s8 find_nearest_route_point_index_for_neighbor_filters_candidate(f32 *pos, s8 to, s8 a, s8 b);
+#ifdef NON_MATCHING   /* 3 of 128 words, all register choice: the original keeps the table pointer in a0 (here v1, with the
+                         key list in a0) */
+s8 find_nearest_route_point_index_for_neighbor_filters_candidate(f32 *pos, s8 to, s8 a, s8 b) {
+    s32 *tbl = D_00306634[0];
+    u16 *keys;
+    s32 n;
+    u16 key;
+    s32 idx = -1;
+    s32 i;
+    s8 *link;
+    s32 *ofs;
+    s32 best;
+    s32 *rec;
+    s32 k;
+    f32 d;
+    f32 min;
+
+    n = tbl[0];
+    keys = (u16 *)(tbl + 1);
+    if (n == 0) {
+        return -1;
+    }
+    key = ((u16)to << 8) | gRoomVariant[to];
+    i = 0;
+    do {
+        if (keys[i] == key) {
+            idx = i;
+            break;
+        }
+        i++;
+    } while (i != n);
+    if (i == n) {
+        return idx;
+    }
+    rec = (s32 *)((u8 *)((s32 *)keys + n) + keys[n + idx]);
+    if (rec[0] * rec[1] == 0) {
+        return -1;
+    }
+    ofs = &rec[rec[0] + 2];
+    for (i = 0; i < rec[1]; i++) {
+        link = (s8 *)rec + *ofs++;
+        if (link[1] == a && (link[0] == b || to == b)) {
+            break;
+        }
+    }
+    if (i == rec[1] || link[2] == 0) {
+        return -1;
+    }
+    for (k = 0; k < link[2]; k++) {
+        if (!(link[3 + k] < rec[0])) {
+            return -1;
+        }
+        d = flvecCalcDistance(pos, (f32 *)((u8 *)rec + rec[2 + link[3 + k]]));
+        if (k == 0) {
+            min = d;
+            best = 0;
+        } else if (d < min) {
+            min = d;
+            best = k;
+        }
+    }
+    return best;
+}
+#endif
 /* The zombie's frame: it keeps its old position and angles, looks at its target, answers a hit, runs the function
    of its current action, moves, applies pushes and tells the other players what it did; a zombie whose enemy set is
    in another room goes to its out-of-room action.

@@ -78,6 +78,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
+| `sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate` | Puts a position on a point of a room's route link, moved up to 70 units in a random direction, and says whether it was the link's last point |
 | `Enemy_PickRoutePoint` | Picks a point on its route between two route nodes, with no next node asked for |
 | `Zombie_Update` | The zombie's frame: it keeps its old position and angles, looks at its target, answers a hit, runs the function of its current action, moves, applies pushes ... |
 | `Zombie_SendEventOnce` | Tells the other players about the zombie once, with a message number that depends on its kind and the room |
@@ -138,7 +139,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Zombie_HasAltBody` | Tells whether this zombie's definition marks it as the alternative body type (the one with other bones and hit shape) |
 | `Zombie_ApplyPushes` | Applies the zombie's two pushes (body rotations); they last only one frame unless it is on a slope |
 
-Drafts that do not match the game yet: `Zombie_WaitForEventThenLeave`.
+Drafts that do not match the game yet: `Zombie_WaitForEventThenLeave`, `find_nearest_route_point_index_for_neighbor_filters_candidate`.
 
 ### [zombie_by_kind.c](zombie_by_kind.c)
 
