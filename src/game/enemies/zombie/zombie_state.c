@@ -171,11 +171,78 @@ void Zombie_RunScriptCommand(Thing *t) {
     t->tellOthers = 0x34;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
+#ifdef VERSION_F2
+void func_00688410(Thing *t);
+void func_0057CD80(Thing *t, s16 motion, s32 track, f32 start, f32 blend);
+void Enemy_StartMotionLayers(Thing *t, s16 motion, f32 start, f32 blend);
+#endif
 /* Starts a motion, blending into it by the mode chosen; the same motion just runs on. File 1 only (File 2 has its
    own).
-   File 1 only. */
+   Both games. */
 void Zombie_SetMotionBlend(Thing *t, s32 motion, s8 mode) {
+#ifdef VERSION_F2
+    /* File 2's motions are numbered apart from File 1's; a blend that is not 0 also runs func_00688410 first */
+    f32 start;
+    f32 blend = 10.0f * (f32)(u32)gFrameStep;
+    s16 cur = t->motion;
+
+    start = 0.0f;
+    if (cur != motion) {
+        if (t->act[0] == 0) {
+            blend = 0.0f;
+        } else if (t->act[0] == 1) {
+            if (motion == 1 || cur == 1) {
+                blend = 20.0f * (f32)(u32)gFrameStep;
+            } else if (motion == 3) {
+                blend = 5.0f * (f32)(u32)gFrameStep;
+            } else if (t->act[1] == 6 && cur == 3) {
+                blend = 20.0f * (f32)(u32)gFrameStep;
+            } else if (cur == 3 && (motion == 4 || motion == 5)) {
+                blend = 15.0f * (f32)(u32)gFrameStep;
+            } else if ((cur == 4 || cur == 5) && motion == 2) {
+                blend = 15.0f * (f32)(u32)gFrameStep;
+            }
+        } else if (t->act[0] == 4) {
+            if ((cur == 0x14 && motion == 0x13) || (cur == 0x15 && motion == 0x12)) {
+                blend = 20.0f;
+            } else {
+                blend = 10.0f;
+            }
+        } else if (t->act[0] == 5) {
+            if (t->prevAct[0] == 4 && (t->prevAct[1] == 10 || t->prevAct[1] == 11) && (cur == 0x12 || cur == 0x13)) {
+                blend = 0.0f;
+            } else if ((cur == 0x32 && motion == 0x33) || (cur == 0x33 && motion == 0x37)) {
+                blend = 10.0f;
+            }
+        } else if (t->act[0] == 2) {
+            if (cur == 0x3A && motion == 0x3B) {
+                blend = 0.0f;
+            }
+            if (cur == 0x3B && motion == 0x3C) {
+                blend = 0.0f;
+            }
+            if (cur == 0x3C && motion == 0x3D) {
+                blend = 0.0f;
+            }
+        }
+        if (motion == 3 && t->unkC37) {
+            start = 56.0f;
+        }
+        if (blend != 0.0f) {
+            func_00688410(t);
+        }
+        switch (mode) {
+        case 1:
+            func_0057CD80(t, motion, 1, start, blend);
+            break;
+        default:
+            Enemy_StartMotionLayers(t, motion, start, blend);
+            break;
+        }
+    } else {
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+    }
+#else
     f32 start;
     f32 blend = 10.0f * (f32)(u32)gFrameStep;
     s16 cur = t->motion;
@@ -235,6 +302,7 @@ void Zombie_SetMotionBlend(Thing *t, s32 motion, s8 mode) {
     } else {
         tick_actor_animation_tracks_candidate(t, 1.0f);
     }
+#endif
 }
 #ifdef VERSION_F2
 extern u8 D_0071A05A[];

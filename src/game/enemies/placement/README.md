@@ -14,7 +14,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `Enemy_AllocModelNode` | Allocates an enemy node for a cutscene or scripted prop, loads its textures and model, shows all of its parts, and starts the phase-fraction task for kind 0x1B |
+| `Enemy_AllocModelNode` | Allocates an enemy node for a cutscene or scripted prop, loads its textures and model, shows all of its parts, and starts the phase-fraction task for kind ... |
+
+### [actor_alloc_f2.c](actor_alloc_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy_AllocModelNode` | As File 1's (actor_alloc_f1.c): allocates an enemy node for a cutscene or scripted prop, loads its textures and model and shows all of its parts |
 
 ### [cutscene_actor.c](cutscene_actor.c)
 
@@ -31,6 +39,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `test_current_session_mode_equals_one_candidate` | Tells whether this is an offline game (a one-line wrapper of is_session_offline) |
 | `Enemy_LoadTargetPriorities` | Copies the four numbers that say which players an enemy prefers to target from the table, by its enemy set's row and its choice |
 | `Enemy_SetUpFromSet` | Sets an enemy up from its enemy set: health, place and direction, size, target and the numbers that say how it behaves |
+| `EnemySet_ApplyToEnemy` | Loads an enemy set entry's state into its enemy when the entry is in the current room (health, posture and the action its type starts in); otherwise hides the ... |
 
 Drafts that do not match the game yet: `instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_candidate`, `func_006897A0`.
 
@@ -72,7 +81,6 @@ Drafts that do not match the game yet: `load_scenario_emd_records_and_expand_sel
 
 | Function | What it does |
 |---|---|
-| `func_00687E90` | Empties the enemy pool: clears the 50 enemies, lists them all as free and leaves none in use |
 | `func_006965E0` | Runs the room's enemies for one frame: updates them, then lists the active ones |
 | `Enemy_MarkBeatenSets` | Marks each enemy set whose scene flag is up and whose enemy has no health left or is down as beaten, in a table of bits |
 | `Enemy_GetBitMask` | Returns the mask with bit n set |

@@ -46,11 +46,76 @@ s32 Char_CheckTurnPressed(DrawObjFull *o, u8 dir);
 s32 is_locally_controlled_actor(DrawObjFull *o);
 s32 Char_CheckNothingAfterStickFlick(DrawObjFull *o);
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
+#ifdef VERSION_F2
+extern u8 D_003614F0[];  /* the NPC records, 0x78 bytes each */
+#endif
 /* Runs an NPC's conversation turn while it lives; when it is dying or dead, notes that (state 3 or 4) and tells the
    others.
-   File 1 only. */
+   Both games. */
 void Command_RouteResult(Npc *o) {
+#ifdef VERSION_F2
+    /* File 2 first takes the scripted request from the NPC's record (once it has one) and walks it in way 8 */
+    u8 *rec = D_003614F0 + o->slot * 0x78;
+    s32 r = Npc_GetLifeState(o);
+
+    if (r == 0) {
+        switch (o->scriptStep[2]) {
+        case 0:
+            if (FIELD(rec, u16, 0x54) != 0) {
+                o->scriptRequest = FIELD(rec, u16, 0x54);
+                FIELD(o, u16, 0xFF2) = FIELD(rec, u16, 0x56);
+                o->unk114F = 1;
+                o->scriptKind = 1;
+                o->way = 0xFF;
+                if (!(o->status & 0x8000000)) {
+                    if (o->way != 8) {
+                        o->act[0] = 0;
+                        o->act[1] = 0;
+                        o->act[2] = 0;
+                        o->act[3] = 0;
+                        o->wayStep[0] = 0;
+                    }
+                    o->way = 8;
+                    o->visible = 1;
+                }
+                o->scriptStep[2]++;
+            } else if (!(o->status & 0x8000000)) {
+                if (o->way != 0) {
+                    o->act[0] = 0;
+                    o->act[1] = 0;
+                    o->act[2] = 0;
+                    o->act[3] = 0;
+                    o->wayStep[0] = 0;
+                }
+                o->way = 0;
+                o->visible = 1;
+            }
+            break;
+        case 1:
+            if (o->scriptKind == 0) {
+                o->scriptRequest = FIELD(rec, u16, 0x54);
+                FIELD(o, u16, 0xFF2) = FIELD(rec, u16, 0x56);
+                o->unk114F = 1;
+                o->scriptKind = 1;
+                o->way = 0xFF;
+                if (!(o->status & 0x8000000)) {
+                    if (o->way != 8) {
+                        o->act[0] = 0;
+                        o->act[1] = 0;
+                        o->act[2] = 0;
+                        o->act[3] = 0;
+                        o->wayStep[0] = 0;
+                    }
+                    o->way = 8;
+                    o->visible = 1;
+                }
+            }
+            break;
+        }
+        tick_actor_related_record_retry_sequence_candidate(o, (u8 *)o + 0x10C0);
+        return;
+    }
+#else
     s32 r = Npc_GetLifeState(o);
 
     if (r == 0) {
@@ -68,6 +133,7 @@ void Command_RouteResult(Npc *o) {
         tick_actor_related_record_retry_sequence_candidate(o, (u8 *)o + 0x10A4);
         return;
     }
+#endif
     if (r == 1) {
         o->state = 3;
     } else {

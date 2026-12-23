@@ -455,16 +455,23 @@ void func_006AB010(void *buf) {
 #endif
 }
 
-#ifdef VERSION_F1
-/* Copies three blocks of inventory menu data from a record into their work areas.
+/* Copies three blocks of inventory menu data from a record into their work areas. File 2's record keeps where each
+   block starts as an offset into it.
    File 1 only. */
 void func_006AB0C0(Restore *r) {
+#ifdef VERSION_F2
+    u32 *h = (u32 *)r; /* the length, then the three offsets */
+    u8 *base = (u8 *)r;
+
+    memcpy(gMapData[0], &base[h[1]], h[0]);
+    memcpy(D_007209A8[0], &base[h[2]], 0x80);
+    memcpy(gPositionRecords, &base[h[3]], 0x200);
+#else
     memcpy(gMapData[0], r->src0, r->len);
     memcpy(D_007209A8[0], r->src1, 0x80);
     memcpy(gPositionRecords, r->src2, 0x200);
-}
-
 #endif
+}
 
 #ifdef VERSION_F2
 s32 measure_text_width(char *s);

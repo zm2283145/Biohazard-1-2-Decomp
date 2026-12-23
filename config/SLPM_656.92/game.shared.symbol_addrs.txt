@@ -5716,6 +5716,7 @@ D_007179C0 = 0x007179C0;
 Char_StepFallAndKnockDown = 0x0059E750; // type:func
 D_0023A888 = 0x002497C0;
 func_006AB010 = 0x006BAC20; // type:func
+func_006AB0C0 = 0x006BACD0; // type:func
 D_007209A4 = 0x00767014;
 // src: BEHAVIOUR File 2's fourth copy of Char_StepShoved, the same code with its own motion table and an angle store
 Char_StepShoved4 = 0x0059FBD0; // type:func
@@ -5853,3 +5854,4 @@ D_0023BDEC = 0x0024AFA4;
 D_0023BDF0 = 0x0024AFA8;
 D_00386AD0 = 0x00388250;
 D_0023A950 = 0x00249838;
+D_007209A8 = 0x00767018;

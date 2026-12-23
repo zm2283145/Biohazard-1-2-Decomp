@@ -79,7 +79,6 @@ Npc_FindWantedTarget  # try.py: 147 of 258 instructions differ (247 here)
 func_00651660  # try.py: 16 of 50 instructions differ (46 here)
 GMutant_SetMotion  # try.py: 52 of 52 instructions differ (51 here)
 GMutant_RunHitEffect  # try.py: 22 of 15 instructions differ (24 here)
-Zombie_SetMotionBlend  # try.py: 259 of 264 instructions differ (261 here)
 Zombie_SetMotionFromFrame  # try.py: 92 of 92 instructions differ (60 here)
 Enemy_PickIdleMotion  # try.py: 11 of 14 instructions differ (12 here)
 QueenLeech_StartMotion  # try.py: 29 of 30 instructions differ (25 here)
@@ -131,7 +130,6 @@ reset_variant_f_base_motion_with_action4_special_case_candidate  # link: uses a 
 resolve_scenario_callback_pointer  # try.py: 58 of 62 instructions differ (53 here)
 Crow_ChooseNextMoveStep  # link: uses a discarded function
 route_actor_by_stick  # link: multiple definition of `route_actor_by_stick'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_more1
-Command_RouteResult  # try.py: 122 of 122 instructions differ (45 here)
 Char_PlayMotion64A64BFootsteps  # try.py: 50 of 69 instructions differ (61 here)
 script_op_random_filtered_type_five  # try.py: 88 of 117 instructions differ (125 here)
 Licker_PickIdleStep  # try.py: 66 of 60 instructions differ (67 here)

@@ -4,7 +4,7 @@
 #include "enemy_placement.h"
 
 /* Allocates an enemy node for a cutscene or scripted prop, loads its textures and model, shows all of its parts, and
-   starts the phase-fraction task for kind 0x1B.
+   starts the phase-fraction task for kind 0x1B. File 2 has its own copy in actor_alloc_f2.c.
    File 1 only. */
 Thing *Enemy_AllocModelNode(u8 slot, u8 kind, s32 def, u8 form) {
     Thing *t;
