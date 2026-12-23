@@ -247,6 +247,127 @@ s16 flip_cached_target_bearing_half_turn_and_return_signed16_candidate(Thing *t,
     return (s16)Enemy_GetRawPlayerAngle(t, (s8)target->kind) ^ -0x8000;
 }
 
+#ifndef VERSION_F2 /* File 2 has its own copy of this function, in hit_effect_f2.c */
+
+/* A hit point: the model part the effect goes on and how far from it. */
+typedef struct {
+    u8 part;
+    s8 offset;
+} HitPointF1;
+
+extern HitPointF1 gEnemyHitPoints[][3][4];
+extern HitPointF1 gQueenLeechHitPoints[][4];
+extern HitPointF1 gGMutantHitPoints[][4];
+extern HitPointF1 gThanatosHitPoints[][4];
+void Thing_RotateVector(Thing *t, f32 *v, f32 *out);
+void Mat_MakeBasisZAxisZY(void *m, const void *dir, const void *up);
+void Effect_SpawnContactByKind(s32 a, Mat44 *m, f32 *pos, s32 b);
+void spawn_effect_b9_burst(Thing *t, f32 *pos);
+
+/* Puts the hit effect on one of four places of the hit motion's part (at random), turned to face back along the hit
+   in the horizontal plane. The queen leech, the G mutant and Thanatos (in its second form) have their own places.
+   Some enemies change the effect by what hit them and how they reacted; the leechman also bursts.
+   File 1 only. */
+void Enemy_ShowHitEffect(Thing *t, u8 enemyType) {
+    f32 pos[3];
+    f32 dir[4];
+    f32 out[4];
+    f32 ofs[4];
+    f32 up[4];
+    Mat44 m;
+    Mat44 **parts;
+    u8 r;
+    s32 effect;
+
+    r = random_number(1) & 3;
+    parts = (Mat44 **)((u8 *)t->model + 0x820);
+    ofs[1] = 0.0f;
+    switch (enemyType) {
+    case 0x13:
+        m = *parts[gQueenLeechHitPoints[t->hitMotion][r].part];
+        ofs[2] = gQueenLeechHitPoints[t->hitMotion][r].offset;
+        ofs[1] /= 2.0f;
+        break;
+    case 0x1D:
+        m = *parts[gGMutantHitPoints[t->hitMotion][r].part];
+        ofs[2] = gGMutantHitPoints[t->hitMotion][r].offset;
+        break;
+    case 0x2B:
+        if (t->def != 0) {
+            m = *parts[gThanatosHitPoints[t->hitMotion][r].part];
+            ofs[2] = gThanatosHitPoints[t->hitMotion][r].offset;
+        } else {
+            m = *parts[gEnemyHitPoints[enemyType][t->hitMotion][r].part];
+            ofs[2] = gEnemyHitPoints[enemyType][t->hitMotion][r].offset;
+        }
+        break;
+    default:
+        m = *parts[gEnemyHitPoints[enemyType][t->hitMotion][r].part];
+        ofs[2] = gEnemyHitPoints[enemyType][t->hitMotion][r].offset;
+        break;
+    }
+    pos[0] = m.m[3][0];
+    pos[1] = m.m[3][1];
+    pos[2] = m.m[3][2];
+    ofs[0] = 0.0f;
+    if (t->unkC29 == 1 || t->unkC29 == 2) {
+        ofs[1] = 2.0f * ofs[2];
+        ofs[2] = 0.0f;
+    } else if (t->hitWhere == 2) {
+        ofs[2] *= -1.0f;
+    }
+    Thing_RotateVector(t, ofs, out);
+    pos[0] += out[0];
+    pos[1] += out[1];
+    pos[2] += out[2];
+    dir[0] = -1.0f * t->hitDir[0];
+    dir[1] = -1.0f * t->hitDir[1];
+    dir[2] = -1.0f * t->hitDir[2];
+    flmatInit(&m);
+    up[0] = 0.0f;
+    up[1] = 1.0f;
+    up[2] = 0.0f;
+    /* match: the cast keeps the compiler from saving the address of dir[1] across flmatInit. */
+    ((f32 *)dir)[1] = 0.0f;
+    Mat_MakeBasisZAxisZY(&m, dir, up);
+
+    effect = t->hitKind;
+    if (effect == 9 && t->kind != 1) {
+        effect = 3;
+    }
+    switch (t->kind) {
+    case 1:
+        if (effect == 9) {
+            effect = 7;
+        } else if (effect == 3 && t->hitMotion == 0 && t->hitStrength == 2) {
+            effect = 7;
+        }
+        break;
+    case 6:
+    case 7:
+    case 0xA:
+    case 0x12:
+    case 0x24:
+        if (effect == 1 || effect == 3) {
+            effect = 8;
+        }
+        break;
+    case 0x1B:
+        spawn_effect_b9_burst(t, pos);
+        break;
+    case 0x2B:
+        if (t->def != 0 && effect != 6) {
+            if (t->hitMotion == 4) {
+                effect = 12;
+            } else {
+                effect = 11;
+            }
+        }
+        break;
+    }
+    Effect_SpawnContactByKind((s32)t, &m, pos, effect);
+}
+#endif
 /* One of D_006F78C0's waits at random, in game frames (at least 1).
    Both games. */
 s16 Enemy_GetRandomLongWait(void) {

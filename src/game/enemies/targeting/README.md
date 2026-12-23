@@ -56,6 +56,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `periodically_recompute_target_heading_and_return_limited_turn_step_candidate` | How far t turns towards pos now: every `frames` calls, or at once when pos is out of its view (unkC83) or byte 0x16C is set, a step that is smaller the further ... |
 | `gate_related_actor_admission_by_room_owner_authority_candidate` | Whether t notices p, when t is ours to run; 0 otherwise |
 | `flip_cached_target_bearing_half_turn_and_return_signed16_candidate` | The direction from player target to t: the relation table's, turned round |
+| `Enemy_ShowHitEffect` | (File 1; File 2's is in hit_effect_f2.c) Puts the hit effect on one of four places of the hit motion's part, turned back along the hit, and picks the effect by the enemy and the hit |
 | `Enemy_GetRandomLongWait` | One of D_006F78C0's waits at random, in game frames (at least 1) |
 | `func_00605490` | Whether entry i of D_0023AC78 has any of mask's bits |
 | `write_length10_yaw_forward_xz_leaving_y_unchanged_candidate` | Writes a step of 10 units in direction ang to out's x and z; y stays as it was |
