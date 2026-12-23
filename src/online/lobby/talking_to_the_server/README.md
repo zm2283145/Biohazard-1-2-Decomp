@@ -689,6 +689,7 @@ Drafts that do not match the game yet: `func_0056B5B0`, `func_0056B6F0`, `func_0
 | Function | What it does |
 |---|---|
 | `_cnet_RecvFromLbs_AnswerBillEstimate` | The answer to the server's bill estimate (command 0x6189): File 1 does nothing with it |
+| `coordinate_profile_dictionary_and_avatar_scene_entry` | The login's last steps: sends our short record, reads the personal records of the named profiles and starts the avatar scene; on the first login it also reconciles the contacts and starts the music before telling the server the login is finished |
 
 ### [net_party.c](net_party.c)
 

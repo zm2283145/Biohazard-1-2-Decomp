@@ -1358,9 +1358,6 @@ u32 D_005F2930[8] = {
     0x0054BA68U, 0x0054BA88U, 0x0054BA98U, 0x0054BAB0U, 0x0054BAF4U, 0x0054BB2CU, 0x0054BBB0U, 0x0054BBD0U,
 };
 
-u32 D_005F2950[8] = {
-    0x0054BC30U, 0x0054BD54U, 0x0054BD88U, 0x0054BD98U, 0x0054BE08U, 0x0054BE18U, 0x0054BE4CU, 0x0054BF40U,
-};
 
 /* The text message_markup stores in place of a tag that is too long. (The six words before it are
    CallBack_Event_Login's switch table, which its C now makes.) */
