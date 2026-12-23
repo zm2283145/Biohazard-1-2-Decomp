@@ -1712,10 +1712,20 @@ s32 upsert_pending_contact_rows(u8 *w, s8 *s) {
 
     for (i = 0; i < s[5]; i++) {
         u8 *e = &D_006BF0E0[i * NET_FRIEND_SIZE];
+#ifdef VERSION_F1_US
+        u8 *key = e + NET_KEY_OFS;
+
+        if (func_005AB210(tmp_friend_data, e, key) != -1) {
+#else
 
         if (func_005AB210(tmp_friend_data, e, e + NET_ID_LEN) != -1) {
+#endif
             found = 1;
-            func_005AB2F0(tmp_friend_data, e + NET_KEY_OFS);
+#ifdef VERSION_F1_US
+            func_005AB2F0(tmp_friend_data, key);
+#else
+            func_005AB2F0(tmp_friend_data, e);
+#endif
         }
     }
     if (found == 0) {
@@ -1733,9 +1743,19 @@ s32 upsert_pending_contact_rows(u8 *w, s8 *s) {
 
     for (i = 0; i < s[5]; i++) {
         u8 *e = &D_006BF0E0[i * NET_FRIEND_SIZE];
+#ifdef VERSION_F1_US
+        u8 *key = e + NET_KEY_OFS;
+
+        if (func_005AB210(tmp_friend_data, e, key) != -1) {
+#else
 
         if (func_005AB210(tmp_friend_data, e, e + NET_ID_LEN) != -1) {
-            func_005AB2F0(tmp_friend_data, e + NET_KEY_OFS);
+#endif
+#ifdef VERSION_F1_US
+            func_005AB2F0(tmp_friend_data, key);
+#else
+            func_005AB2F0(tmp_friend_data, e);
+#endif
         }
     }
     s[0]++;
@@ -1763,7 +1783,7 @@ void *strncpy(void *dst, const void *src, u32 n);
 s32 collect_contact_identities(void *front, NetFriendStep *s) {
     s8 a;
     s8 b;
-    char name[US_F1(0x20, 0x1E)];
+    char name[0x1E];
     char comment[0x20];
     s32 i;
     s32 n;
@@ -1773,8 +1793,9 @@ s32 collect_contact_identities(void *front, NetFriendStep *s) {
     s->count = 0;
     for (i = 0; i < 4; i++) {
         add = read_shop_slot(i, &a, &b, name, comment);
-        if (name[0] != 0 && strcmp(D_008B9120, name) != 0) {
-            n = find_first_name_row(tmp_friend_data, 0x32, name);
+        /* SLUS_207.65 knows a member by the second field. */
+        if (US_F1(comment, name)[0] != 0 && strcmp(D_008B9120, US_F1(comment, name)) != 0) {
+            n = find_first_name_row(tmp_friend_data, 0x32, US_F1(comment, name));
             if (n != -1) {
                 NetFriend *f = &((NetFriend *)tmp_friend_data)[n];
                 s32 *met;

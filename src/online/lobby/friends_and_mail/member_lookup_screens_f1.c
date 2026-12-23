@@ -414,6 +414,9 @@ void func_005B7E40(u8 *w, s8 *step) {
         if (p->unk18 <= 0) {
             p->unk1++;
             p->unk2 = 0;
+#ifdef VERSION_F1_US
+            p->unk18 = 0x384; /* SLUS_207.65 waits up to 900 frames for the answer */
+#endif
             UserSearch_RequestMember((NetFrontWork *)w);
         }
         break;
