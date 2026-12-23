@@ -261,6 +261,134 @@ void Dog_ChooseTargetAction(Thing *t) {
     }
 }
 
+s32 select_interaction_response_code_from_actor_policy_and_contact_candidate(Thing *t, s32 range, s32 a, f32 far);
+f32 flAbs(f32 x);
+void Dog_PickIdleStep(Thing *t);
+void Dog_StartStepTimers(Thing *t);
+
+#ifdef NON_MATCHING   /* 12 of 315 words, all register choice: the original keeps the contact code in s2 and the
+                         angle difference in s0 (here the other way round) */
+/* Starts the dog's next action: idles while it wants its target less than 250 (unless it was in action 1, step 5),
+   else by what its target's contact asks: circles (1), side steps (2), bites, leaps or circles by distance and facing
+   (3), the target action choice (4); when it was circling (step 9) or stalking (step 5) it turns to its target first
+   (step 12, or step 6). It then starts the step's timers and tells the other machines.
+   File 1 only. */
+void choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(Thing *t) {
+    s32 code;
+    s8 near;
+    s16 diff;
+    Thing *target = t->target;
+
+    if (target == NULL) {
+        return;
+    }
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
+    t->act[2] = 0;
+    t->act[3] = 0;
+    if (t->interest[t->targetIsNpc][t->targetIndex] < 0xFA && t->act[1] != 5) {
+        Dog_PickIdleStep(t);
+        return;
+    }
+    code = select_interaction_response_code_from_actor_policy_and_contact_candidate(t, 0x2AA8, 0x11, 500.0f);
+    switch (code = (s8)code) {
+    case 1:
+        t->act[0] = 1;
+        if (target->motionKind == 3) {
+            t->act[1] = 5;
+        } else if (!(t->targetDist <= 800.0f)) {
+            if ((random_number(1) & 0xF) < 6) {
+                t->act[1] = 4;
+            } else {
+                t->act[1] = 5;
+            }
+        } else {
+            t->act[1] = 4;
+        }
+        break;
+    case 2:
+        t->act[0] = 1;
+        if (random_number(1) & 1) {
+            t->act[1] = 7;
+        } else {
+            t->act[1] = 8;
+        }
+        break;
+    case 3:
+        if (!(((DogTargetFlags *)target)->targetFlags & 0x02000000)) {
+            diff = Enemy_GetRawPlayerAngle(t, (s8)target->kind) - target->rot[1];
+            if (t->targetDist < 200.0f && flAbs(target->pos[1] - t->pos[1]) < 20.0f &&
+                !(FIELD(target, u32, 0xBA0) & 0x800000) &&
+                (near = test_actor_and_related_flag176_bit_zero_candidate(t)) != 0 && t->targetAngle > -0x4000 &&
+                t->targetAngle < 0x4000 && diff > -0x4000 && diff < 0x4000) {
+                t->act[0] = 2;
+                t->act[1] = 1;
+            } else if (t->targetDist < 500.0f && t->targetAngle > -0x3000 && t->targetAngle < 0x3000) {
+                t->act[0] = 2;
+                t->act[1] = 0;
+            } else {
+                t->act[0] = 1;
+                if (random_number(1) & 1) {
+                    t->act[1] = 10;
+                } else {
+                    t->act[1] = 11;
+                }
+            }
+        } else {
+            t->act[0] = 1;
+            if (random_number(1) & 1) {
+                t->act[1] = 10;
+            } else {
+                t->act[1] = 11;
+            }
+        }
+        break;
+    case 4:
+        Dog_ChooseTargetAction(t);
+        break;
+    default:
+        if (t->unkC27 == 0) {
+            Dog_ChooseTargetAction(t);
+            break;
+        }
+        t->act[0] = 1;
+        if (random_number(1) & 1) {
+            t->act[1] = 10;
+        } else {
+            t->act[1] = 11;
+        }
+        break;
+    }
+    if (t->prevAct[0] == 1 && t->prevAct[1] == 9 && ((s8)code == 3 || (s8)code == 4) && t->act[1] != 9 && t->act[1] != 8) {
+        if (t->targetAngle >= 0x1556 || t->targetAngle < -0x1555) {
+            if (t->act[0] == 2) {
+                t->timer3 = 1;
+            } else {
+                t->timer3 = 0;
+            }
+            t->act[3] = t->act[1];
+            t->act[0] = 1;
+            t->act[1] = 12;
+        }
+    } else if (t->prevAct[0] == 1 && t->prevAct[1] == 5 && t->act[0] == 1 && t->act[1] != 5) {
+        t->act[3] = t->act[1];
+        t->act[0] = 1;
+        t->act[1] = 6;
+    } else if (((s8)code == 3 || (s8)code == 4) && t->act[1] != 9 && t->act[1] != 8 &&
+               (t->targetAngle >= 0x1001 || t->targetAngle < -0x1000)) {
+        if (t->act[0] == 2) {
+            t->timer3 = 1;
+        } else {
+            t->timer3 = 0;
+        }
+        t->act[3] = t->act[1];
+        t->act[0] = 1;
+        t->act[1] = 12;
+    }
+    Dog_StartStepTimers(t);
+    t->tellOthers = 1;
+}
+#endif
 /* Applies incoming hit damage, sound, and enemy-set death state to the dog and selects its recoil, knockdown, or
    knockback slot response.
    File 1 only. */

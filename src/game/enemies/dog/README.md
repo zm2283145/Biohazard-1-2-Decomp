@@ -10,7 +10,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [action_offsets.c](action_offsets.c)
 
-### [actions.c](actions.c)
+### [actions_f1.c](actions_f1.c)
 
 **File 1 only.**
 
@@ -21,6 +21,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Dog_LieDownAndTwitch` | Action 4, step 1 |
 | `Dog_ChooseTargetAction` | Chooses the dog's next chase, circle, or leap-attack step from target status, distance, relative facing, and RNG |
 | `Dog_TakeHit` | Applies incoming hit damage, sound, and enemy-set death state to the dog and selects its recoil, knockdown, or knockback slot response |
+
+Drafts that do not match the game yet: `choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate`.
 
 ### [dog.c](dog.c)
 
