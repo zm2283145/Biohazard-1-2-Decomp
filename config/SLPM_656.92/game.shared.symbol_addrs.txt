@@ -5849,3 +5849,6 @@ D_0023B2F8 = 0x0024A300;
 Thanatos_ReturnHomeStep = 0x006D01E0; // type:func
 Char_StepRun = 0x006413B0; // type:func
 Licker_PickStepVariant = 0x005FC9A0; // type:func
+D_0023BDEC = 0x0024AFA4;
+D_0023BDF0 = 0x0024AFA8;
+D_00386AD0 = 0x00388250;

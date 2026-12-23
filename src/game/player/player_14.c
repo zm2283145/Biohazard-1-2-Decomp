@@ -14,7 +14,7 @@
 typedef struct {
     u8 unk0[3];
     u8 id;
-    u8 unk4[CHR(0x1170) - CHR(4)];
+    u8 unk4[CHR(VER(0x1170, 0x1180)) - CHR(4)];  /* File 2's are 0x10 bytes longer */
 } Obj1170;
 
 #ifdef VERSION_F2
@@ -36,9 +36,8 @@ void clear_all_eight_primary_actor_slots_8700_bytes_candidate(void) {
     memset(gPlayers, 0, sizeof(gPlayers));
 }
 
-/* NOT USED BY FILE 2: its own is in game/player/player_26_f2.c. */
 /* Clears a pool of ten records and lists each one in its free table.
-   File 1 only. */
+   Both games. */
 void func_00651040(void) {
     u8 i;
     Obj1170 *p;

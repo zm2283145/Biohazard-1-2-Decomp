@@ -318,7 +318,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `_cnet_RecvFromLbs_RequestPatchFinish` | The patch is complete: checks its sum and gives the login's callback result 3, or 9 when it is wrong |
 | `cnLBS_Get_PatchInformation` | Gives the patch's version and its two names |
 | `cnLBS_Init_LobbyBgBurstProcess` | Clears the burst slots |
-| `__cnetSub_Return_BgProcess` | Frees a request's slot and calls its callback: mode 1 finds it by the packet's sequence number, mode 2 takes slot |
+| `__cnetSub_Return_BgProcess` | US File 1 takes the result by address, copies it, and matches the reply's command as well as its sequence |
 | `__cnetSub_Run_BgProcess` | Runs the requests and burst jobs that have work to do each frame |
 | `__cnet_SendReq_MatchRejection` | Refuses the match (0x6918); returns the packet's sequence number |
 | `_cnet_RecvFromLbs_AnswerPersonalRecordHeader` | The header of the player's record: how many parts it has, 2 at least, and their types |
@@ -689,7 +689,6 @@ Drafts that do not match the game yet: `func_0056B5B0`, `func_0056B6F0`, `func_0
 | Function | What it does |
 |---|---|
 | `_cnet_RecvFromLbs_AnswerBillEstimate` | The answer to the server's bill estimate (command 0x6189): File 1 does nothing with it |
-| `TopInfo_StepNotice` | Steps the top information notice: asks the server for it, shows its message when this player's level says so, and waits for the confirm (circle) button |
 
 ### [net_party.c](net_party.c)
 
@@ -759,5 +758,11 @@ Drafts that do not match the game yet: `func_0056B5B0`, `func_0056B6F0`, `func_0
 | Function | What it does |
 |---|---|
 | `_cnet_RecvFromLbs_AnswerTimeLimits` | When two lobby flags allow it (meaning not known yet), reads two times in sixtieths of a second from the reply: how long the send window may stall before the ... |
+
+### [top_information_notice.c](top_information_notice.c)
+
+| Function | What it does |
+|---|---|
+| `TopInfo_StepNotice` | Steps the top information notice: asks the server for it, shows its message when this player's level says so, and waits for the confirm (circle) button |
 
 Made by `tools/signs.py`.

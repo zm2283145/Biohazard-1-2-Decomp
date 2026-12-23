@@ -1611,24 +1611,6 @@ void func_0065C450(MotionActor *t, f32 speed) {
     }
 }
 
-/* Empties the NPC pool and lists its ten entries as free.
-   File 2 only. */
-void func_00651040(void) {
-    u8 i;
-    Npc *p;
-
-    memset(gNpcPool, 0, sizeof(gNpcPool));
-    D_0023BE00 = 0;
-    D_0023BDFC = 10;
-    gNpcList = 0;
-    for (i = 0; i < 10; i++) {
-        p = &gNpcPool[i];
-        D_00386BA0[i] = p;
-        p->kind = i;
-    }
-    memset(&D_0023BDF8, 0, 4);
-}
-
 /* Clears bit 0 of byte 7 in the non-player character record with the given unk4 and unk3; returns 1 if there is one.
    File 2 only. */
 s32 func_00663960(s32 a, s32 b) {

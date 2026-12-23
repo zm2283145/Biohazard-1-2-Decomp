@@ -1,5 +1,5 @@
-/* FILE 1 ONLY | online > lobby > web pages > drawing > adding_page_items_f1.c */
-/* NETWK.BIN: adds a choice to a drop-down list. File 1's own; those that both games share are in src/. */
+/* BOTH GAMES | online > lobby > web pages > drawing > dropdown_option_text.c */
+/* NETWK.BIN: adds a choice to a drop-down list. */
 #define gHtml D_0023C0A8
 
 #include "common.h"
@@ -10,7 +10,7 @@ int strlen(const char *);
 void stockMiddlePulldown(u8 *name, char *value, u8 selected);
 
 /* Tells whether c is white space, by the character class table: bit 1 of a character's class.
-   File 1 only. */
+   Both games. */
 static inline s32 IsSpace(u8 c) {
     return gAttrCharClass[c] & 2;
 }
@@ -18,7 +18,7 @@ static inline s32 IsSpace(u8 c) {
 /* Skips the white space at the start of an option's text and cuts it off at the end, remembers the longest text
    of the list and, when this is the drawing pass outside a frame, adds the option with its value and its selected flag,
    then clears the flag.
-   File 1 only. */
+   Both games. */
 void add_dropdown_option_text(u8 *text) {
     u8 *end;
     u16 len;

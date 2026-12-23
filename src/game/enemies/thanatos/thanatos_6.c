@@ -92,7 +92,8 @@ s32 func_006D4BB0(Thing *t);
    view; it takes the next node when within 100 (0xBD4) and stops (func_006C4410) when there is none, when the next one
    is out of view or when its timer (D_0023B2F8) runs out. Looks for a target within 250 all the while.
    File 2 gives the first step 120 more frames and counts down only when
-   the enemy is ours to run (func_006D4BB0). Both games. */
+   the enemy is ours to run (func_006D4BB0).
+   Both games. */
 void Thanatos_RouteAheadStep(Thing *t) {
     GoalView *g = (GoalView *)t;
     u8 started;
@@ -218,7 +219,8 @@ typedef struct {
    the last node it slides in with motion 5 (sub-step 4). It turns round (sub-steps 2 and 3) when the first point is out
    of view.
    File 2 keeps the goal at 0xC60 and the saved place at 0xD2C, gives the first step 120 more frames and
-   counts down only when the enemy is ours to run. Both games. */
+   counts down only when the enemy is ours to run.
+   Both games. */
 void Thanatos_ReturnHomeStep(Thing *t) {
     HomeView *g = (HomeView *)t;
     s32 hit;

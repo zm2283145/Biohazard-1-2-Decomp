@@ -367,7 +367,8 @@ void Licker_ChooseLieStepByHealth(Thing *t) {
 
 /* Picks the variant of a step (act[3]): at random, by the side its target is on, or 2 in action 3 step 0 after one
    of six motions.
-   File 2 has no steps 10 and 12 to pick for. Both games. */
+   File 2 has no steps 10 and 12 to pick for.
+   Both games. */
 /* match: the action-two and action-three seeds end in `return`, which makes the original's jump to the end (and its
    kept action byte). */
 void Licker_PickStepVariant(Thing *t) {

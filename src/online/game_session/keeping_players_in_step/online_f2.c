@@ -17,48 +17,6 @@ s32 random_number(s32 n);
 extern u8 D_00491291[];
 extern s32 gScriptIfDepth[];
 
-/* Tells whether a licker can glide to the pose another player sent: it has one in action 1 with step 0 to 10 and is
-   more than 10 and less than 500 units away. It keeps the way there, the turn and whether it is more than 200 away.
-   File 2 only. */
-s32 Licker_CheckSavedPose(ActorF2 *o) {
-    f32 d;
-    s32 r = 0;
-
-    if (FIELD(o, u8, 0xBBB) == 0) {
-        if (FIELD(o, u8, 0xCE3) == 0) {
-            if (o->unkCDA[0] == 1) {
-                switch (o->unkCDA[1]) {
-                case 0:
-                case 1:
-                case 2:
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                case 10:
-                    Vec3_Sub(o->unkCC8, o->unkCBC, o->pos);
-                    d = flvecCalcLength(o->unkCC8);
-                    o->unkCD8 = o->unkCD6 - o->rot[1];
-                    if (d <= 10.0f || d >= 500.0f) {
-                        return 0;
-                    }
-                    if (d <= 200.0f) {
-                        o->unkCE2 = 0;
-                    } else {
-                        o->unkCE2 = 1;
-                    }
-                    r = 1;
-                    break;
-                }
-            }
-        }
-    }
-    return r;
-}
-
 /* Reaction 0x2B: puts the character in step 0xB9 of action 1, saves where it starts, picks a random variant and
    sends its state to the other players.
    File 2 only. */

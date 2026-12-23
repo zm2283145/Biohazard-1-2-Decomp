@@ -29,11 +29,10 @@ u16 Char_GetNetId(DrawObjFull *o);
 void Char_SaveStart(DrawObjFull *o);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 
-/* NOT USED BY FILE 2: its own is in online/game_session/keeping_players_in_step/online_f2.c. */
 /* Tells whether a licker can glide to the pose another player sent: it has one in action 1 with an allowed step and
    is more than 10 and less than 500 units away. It keeps the way there, the turn and whether it is more than 200
    away.
-   File 1 only. */
+   Both games. */
 s32 Licker_CheckSavedPose(SavedTargetThing *t) {
     f32 d;
     s32 r = 0;
@@ -53,12 +52,15 @@ s32 Licker_CheckSavedPose(SavedTargetThing *t) {
                 case 8:
                 case 9:
                 case 10:
+#ifndef VERSION_F2
+                /* File 2 checks kinds 0 to 10 only. */
                 case 11:
                 case 12:
                 case 13:
                 case 18:
                 case 19:
                 case 20:
+#endif
                     Vec3_Sub(t->toTarget, t->savedPos, t->pos);
                     d = flvecCalcLength(t->toTarget);
                     t->turnError = t->savedYaw - t->yaw;

@@ -21,7 +21,7 @@ void enter_screen_mode(s32);
 s32 func_00542890();
 void MemberPage_Run(NetF2Work *);
 void UserSearch_Close(NetF2Work *, s32);
-void func_005ADF40(NetF2Work *);
+void send_match_data_to_members(void *);
 void func_005B2AD0();
 void func_005B3B30();
 void func_005B31B0();
@@ -196,7 +196,7 @@ void lobby_page_dispatcher(NetF2Work *w) {
             break;
         }
         if (FIELD(w, s16, 0x43A) != 0) {
-            func_005ADF40(w);
+            send_match_data_to_members(w);
         }
     }
 }

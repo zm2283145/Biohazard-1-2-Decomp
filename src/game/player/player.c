@@ -3924,7 +3924,8 @@ s16 Char_GetTurnSpeed(DrawObjFull *o) {
 #endif
 
 /* Kind 1/2 of action 1: turning on the spot (act[1] 1 one way, else the other).
-   Both games; File 2 tests other status bits. */
+   Both games; File 2 tests other status bits.
+   Both games. */
 void Char_StepTurn(DrawObjFull *o) {
     s16 m;
 
@@ -4166,7 +4167,8 @@ void Char_StartWalkMotion(DrawObjFull *o, u8 n) {
 
 /* Action 1, steps 3-5: walking (turning left 4, right 5), its motion 0x2003 at the walking speed.
    File 2 carries the stride over from motion kind 3 only, speeds up on status bit 0x20 and works the speed out again
-   on every step. Both games. */
+   on every step.
+   Both games. */
 void Char_StepWalk(DrawObjFull *o) {
     f32 start = 0.0f;
     u8 r;
@@ -4328,6 +4330,7 @@ void Char_StepTurnRound(DrawObjFull *o) {
 #ifdef VERSION_F2
 extern f32 D_00239D80;
 #endif
+/* Both games. */
 void Char_StepRun(DrawObjFull *o) {
     f32 start = 0.0f;
     u8 r;

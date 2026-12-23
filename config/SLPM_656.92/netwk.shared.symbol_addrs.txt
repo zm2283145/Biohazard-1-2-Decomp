@@ -4976,3 +4976,4 @@ input_type_dat = 0x005E2B60;
 Lobby_WaitThenStartOnline = 0x005940A0; // type:func
 // src: BEHAVIOUR File 2's twin of File 1's Lobby_RunScrollBar (applied in File 1): the same code, 0x005B8CF0 in netwk (review-58)
 Lobby_RunScrollBar = 0x005B8CF0; // type:func
+send_match_data_to_members = 0x005ADF40; // type:func

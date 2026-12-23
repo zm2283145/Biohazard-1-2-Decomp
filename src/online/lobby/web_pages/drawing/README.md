@@ -49,15 +49,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `pullTableImage` | Takes a background off the stack of the open tables and cells |
 | `draw_cell_box_from_stack` | Draws the box of a table or cell with the background on top of the stack; only on the drawing pass and outside a frame |
 
-### [adding_page_items_f1.c](adding_page_items_f1.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `IsSpace` | Tells whether c is white space, by the character class table: bit 1 of a character's class |
-| `add_dropdown_option_text` | Skips the white space at the start of an option's text and cuts it off at the end, remembers the longest text of the list and, when this is the drawing pass ... |
-
 ### [bars_menu_and_pointer.c](bars_menu_and_pointer.c)
 
 | Function | What it does |
@@ -98,7 +89,18 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `TransReset` | Empties the list of draw callbacks |
 | `TransSet` | Adds a draw callback to the list (up to 0x80) unless it is there already |
 
+### [dropdown_option_text.c](dropdown_option_text.c)
+
+| Function | What it does |
+|---|---|
+| `IsSpace` | Tells whether c is white space, by the character class table: bit 1 of a character's class |
+| `add_dropdown_option_text` | Skips the white space at the start of an option's text and cuts it off at the end, remembers the longest text of the list and, when this is the drawing pass ... |
+
 ### [one_line_of_text.c](one_line_of_text.c)
+
+| Function | What it does |
+|---|---|
+| `Prim_Sprite` | Draws a part of the current texture (u0, v0 to u1, v1) in the rectangle at (x, y) of size w, h, at the far plane (zMax), x scaled to the screen's width; always ... |
 
 Drafts that do not match the game yet: `Page_DrawTextLine`.
 
@@ -124,8 +126,7 @@ Drafts that do not match the game yet: `Page_DrawTextLine`.
 | Function | What it does |
 |---|---|
 | `DlgPage_Draw` | The page's draw task: draws the items' backgrounds from the last one, then the items in order, shading the chosen one |
-
-Drafts that do not match the game yet: `DlgMenu_Draw`.
+| `DlgMenu_Draw` | The menu window's draw task: its frame, its three lines and a box around the chosen one |
 
 ### [queueing_the_passes.c](queueing_the_passes.c)
 

@@ -2,7 +2,6 @@
 # this repository. try.py: the C compiles to other instructions here (in File 2 mostly a
 # bigger struct); link: a symbol it uses has no File 1 name here; bytes: it links but differs.
 Char_CheckBackAway  # try.py: 48 of 51 instructions differ (46 here)
-Char_CheckRun  # try.py: 23 of 34 instructions differ (33 here)
 Char_CheckStopTurn  # try.py: 73 of 89 instructions differ (88 here)
 Char_CheckTurn  # try.py: 404 of 389 instructions differ (421 here)
 Char_CheckWalk  # try.py: 19 of 24 instructions differ (22 here)
@@ -81,7 +80,6 @@ Msg_StartDueCues  # try.py: 70 of 103 instructions differ (96 here)
 search_room_route  # try.py: 54 of 80 instructions differ (76 here)
 Licker_WalkOntoCeilingStep  # link: uses a discarded function
 Npc_FindWantedTarget  # try.py: 147 of 258 instructions differ (247 here)
-func_00651040  # try.py: 4 of 39 instructions differ
 func_00651660  # try.py: 16 of 50 instructions differ (46 here)
 GMutant_SetMotion  # try.py: 52 of 52 instructions differ (51 here)
 GMutant_RunHitEffect  # try.py: 22 of 15 instructions differ (24 here)
@@ -89,7 +87,6 @@ Zombie_SetMotionBlend  # try.py: 259 of 264 instructions differ (261 here)
 Zombie_SetMotionFromFrame  # try.py: 92 of 92 instructions differ (60 here)
 Zombie_SetMotion  # try.py: 39 of 37 instructions differ (46 here)
 Enemy_PickIdleMotion  # try.py: 11 of 14 instructions differ (12 here)
-func_00687E90  # try.py: 19 of 31 instructions differ (34 here)
 QueenLeech_StartMotion  # try.py: 29 of 30 instructions differ (25 here)
 list_room_map_parts  # try.py: 81 of 80 instructions differ (92 here)
 reload_map_if_loaded  # try.py: 5 of 12 instructions differ
@@ -123,7 +120,6 @@ play_reaction_then_enter_action_4  # link: multiple definition of `play_reaction
 play_target_motion_then_respond  # link: multiple definition of `play_target_motion_then_respond'; build/SLPM_656.92/game/c/src_shared_game_a
 play_visual37_descriptorf6  # link: multiple definition of `play_visual37_descriptorf6'; build/SLPM_656.92/game/c/src_shared_game_a_more
 play_visual_42_then_return  # link: first defined here
-Licker_CheckSavedPose  # try.py: 1 of 60 instructions differ
 AlphaHunter_ProbeForWall  # link: multiple definition of `AlphaHunter_ProbeForWall'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_mor
 publish_terminal_state  # link: multiple definition of `publish_terminal_state'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_mor
 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate  # try.py: 204 of 326 instructions differ (297 here)

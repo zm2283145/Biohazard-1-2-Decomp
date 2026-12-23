@@ -9,7 +9,7 @@ partly decompiled; its code is reproduced as it is, with nothing bypassed or cha
 | Game | Functions | Hand-written | Matching | Left |
 |---|---|---|---|---|
 | File 1 | 14,645 | 154 | 13,947 (96.2%) | 544 |
-| File 2 | 15,609 | 155 | 14,058 (91.0%) | 1,396 |
+| File 2 | 15,609 | 155 | 14,061 (91.0%) | 1,393 |
 
 Hand-written functions were never C (Sony's kernel call stubs, kernel-register routines, the start code).
 They're counted apart: percentages are of the other functions, so 100% can be reached.
@@ -20,7 +20,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 |---|---|---|---|---|---|---|
 | main | engine, sound, video, system libraries | 5,125 / 5,206 (98.4%) | 81 | 5,188 / 5,304 (97.8%) | 116 | 154 / 155 |
 | game | gameplay: enemies, items, scenarios | 4,268 / 4,559 (93.6%) | 291 | 4,186 / 5,238 (79.9%) | 1,052 | 0 / 0 |
-| netwk | online lobby and networking | 2,272 / 2,386 (95.2%) | 114 | 2,261 / 2,395 (94.4%) | 134 | 0 / 0 |
+| netwk | online lobby and networking | 2,272 / 2,386 (95.2%) | 114 | 2,264 / 2,395 (94.5%) | 131 | 0 / 0 |
 | nethttp | HTTPS library | 1,534 / 1,552 (98.8%) | 18 | 1,534 / 1,552 (98.8%) | 18 | 0 / 0 |
 | single | offline mode | 320 / 329 (97.3%) | 9 | 331 / 348 (95.1%) | 17 | 0 / 0 |
 | submain | helper code | 174 / 190 (91.6%) | 16 | 174 / 191 (91.1%) | 17 | 0 / 0 |
@@ -33,7 +33,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 
 | Kind | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|
-| Capcom game code | 8,832 / 9,320 (94.8%) | 488 | 8,872 / 10,186 (87.1%) | 1,314 | 2 / 4 |
+| Capcom game code | 8,832 / 9,320 (94.8%) | 488 | 8,875 / 10,186 (87.1%) | 1,311 | 2 / 4 |
 | CRI ADX and Sofdec | 2,866 / 2,892 (99.1%) | 26 | 2,868 / 2,895 (99.1%) | 27 | 0 / 0 |
 | HTTPS library | 1,534 / 1,552 (98.8%) | 18 | 1,534 / 1,552 (98.8%) | 18 | 0 / 0 |
 | Sony runtime libraries | 649 / 661 (98.2%) | 12 | 636 / 663 (95.9%) | 27 | 154 / 155 |

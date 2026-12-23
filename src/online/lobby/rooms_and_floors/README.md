@@ -18,7 +18,7 @@ Drafts that do not match the game yet: `RoomSearch_UpdateRanges`, `RoomSearch_St
 
 | Function | What it does |
 |---|---|
-| `Avatar_SlideOnGrid` | Where an avatar may stand after moving from b to a on the scene's grid: a when that is clear, else the move slid along the blocked cells' edges |
+| `Avatar_SlideOnGrid` | Where an avatar may stand after moving from b to a on the scene's grid (out) |
 
 ### [avatar_scene_f1.c](avatar_scene_f1.c)
 
@@ -158,7 +158,7 @@ Drafts that do not match the game yet: `func_005D0330`.
 | `hit_sphr_sphr` | 1 if spheres (a, ra) and (b, rb) touch |
 | `Capsule_TouchSphere` | Sphere (p, r) against capsule cap: 1 and the nearest point of the capsule's surface in out if they touch |
 
-Drafts that do not match the game yet: `func_005471F0` (Cindy's hanging bones in the lobby, a copy of the game's Char_UpdateHangingBones, 1 word long).
+Drafts that do not match the game yet: `func_005471F0`.
 
 ### [joined_room_screens.c](joined_room_screens.c)
 
@@ -209,9 +209,8 @@ Drafts that do not match the game yet: `func_005471F0` (Cindy's hanging bones in
 |---|---|
 | `func_005B2380` | The room list's menu (4 entries when the room list has a fourth, else 3): joining checks the room has a free place, "turn" swaps the member and detail views ... |
 | `init_joined_room_frontend_plain` | Starts front end screen 4: clears its steps, resets the member list and the cursors |
-| `dispatch_handoff_frontend` | Runs the hand-over screen the front end's second byte names: 0 its phases, 1 the member page, 2 the user search; then send_match_data_to_members when its timer is set |
+| `dispatch_handoff_frontend` | Runs the hand-over screen the front end's second byte names: 0 its phases, 1 the member page, 2 the user search; then send_match_data_to_members when its timer ... |
 | `dispatch_handoff_phases` | Runs the hand-over phase the front end's step byte names: 0 func_005B2AD0, 1 func_005B2B70, 2 func_005B2C10, 3 func_005B31B0, 4 func_005B3B30 |
-| `send_match_data_to_members` | Sends our match data to the other members in 0x40-byte chat blocks: picks the first member who is ready or part way through, sends the next block until all 0x800 bytes are gone, then marks them done |
 | `func_005B2B70` | Asks the server for two lists (func_0055ED40 and func_0055EC20), waits for the answers and moves on |
 | `func_005B39B0` | Steps the shown member with the page buttons through the listed members; returns 1 when the member shown changed or is not the one picked |
 | `build_joined_room_summary` | The room menu (member view): its text, the 4 or 3 entry menu and the cursors |
@@ -284,6 +283,12 @@ Drafts that do not match the game yet: `func_005471F0` (Cindy's hanging bones in
 | `RoomList_ShiftShown` | Shows the next or the previous member with the page-down and page-up buttons; returns 1 when another member is now shown |
 | `LobbyPage_Reload` | Loads the lobby's web page (the KDDI CRS top page) again and goes on when it has loaded |
 
+### [match_data_handoff.c](match_data_handoff.c)
+
+| Function | What it does |
+|---|---|
+| `send_match_data_to_members` | Sends our match data to the other members, 0x40 bytes a message (its sub-step is the front end's unk12): waits for a member who is ready (state 1), picks the ... |
+
 ### [member_leave_f1.c](member_leave_f1.c)
 
 **File 1 only.**
@@ -292,7 +297,7 @@ Drafts that do not match the game yet: `func_005471F0` (Cindy's hanging bones in
 |---|---|
 | `Room_RemoveLeaver` | Takes the member who left off the list, moving the ones below up a place |
 
-Drafts that do not match the game yet: `Room_AddJoiner` (1 word long).
+Drafts that do not match the game yet: `Room_AddJoiner`.
 
 ### [msg_lines_f2.c](msg_lines_f2.c)
 
@@ -426,7 +431,7 @@ Drafts that do not match the game yet: `Room_AddJoiner` (1 word long).
 | `func_005AB530` | Goes to the front end's second screen and clears its steps, the chosen floor and the lobby selection |
 | `func_005AB5C0` | Goes to the front end's second screen (File 1 uses another screen when a flag is clear) and clears its steps |
 | `func_005AB620` | Runs the screen the front end's second byte names: 0 the plaza menu, 1 the member page, 2 the user search and 3 the mailbox; File 2 adds the friend page (9) ... |
-| `PlazaMenu_Run` | File 1's plaza menu: fades in and shows its three entries; the first asks for the lobby list and goes on to pick a lobby and enter it, the second opens the member search and the third the mail; back from the lobby list asks for the plazas again |
+| `PlazaMenu_Run` | The plaza menu (step): fades in and shows its three entries; the first asks for the lobby list and goes on to pick a lobby (5) and enter it, the second opens ... |
 | `select_room_status_route` | Lets the player pick a plaza from the list: confirm opens it by its state (state 3 goes to the joining steps, state 1 to the other list, any other shows a ... |
 | `func_005ACA70` | The room entry screen, used to search for a room or make one: first fills the room name in from the plaza's when none is typed; then moves the cursor over its ... |
 | `func_005ACCE0` | Opens the soft keyboard on the room name or the password, whichever the cursor is on, runs it and goes back to the search screen when it closes; the search ... |

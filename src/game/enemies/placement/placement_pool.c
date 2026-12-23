@@ -14,9 +14,8 @@ extern Thing *gEnemyList;       /* the enemies in use */
 
 void *memset(void *p, s32 c, u32 n);
 
-/* NOT USED BY FILE 2: its own is in game/enemies/placement/placement_frame_f2.c. */
 /* Empties the enemy pool: clears the 50 enemies, lists them all as free and leaves none in use.
-   File 1 only. */
+   Both games. */
 void func_00687E90(void) {
     u8 i;
 

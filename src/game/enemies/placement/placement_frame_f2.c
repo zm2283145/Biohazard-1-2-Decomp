@@ -40,20 +40,6 @@ void func_00696610(void);
 void initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion(ActorScript *a);
 void *memset(void *p, s32 c, u32 n);
 
-/* Empties the enemy pool: clears the 50 enemies, lists them all as free and leaves none in use.
-   File 2 only. */
-void func_00687E90(void) {
-    u8 i;
-
-    memset(gEnemyPool, 0, sizeof(gEnemyPool));
-    D_24AFA8 = 0;
-    D_24AFA4 = 50;
-    gEnemyList = 0;
-    for (i = 0; i < 50; i++) {
-        D_388250[i] = &gEnemyPool[i];
-    }
-}
-
 /* Runs an enemy that a cutscene plays with: shows it, starts action 6 step 0x23 when the cutscene asks for it,
    moves and turns it for as many frames as it says, and plays its motion.
    File 2 only. */

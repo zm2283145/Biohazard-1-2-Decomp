@@ -27,23 +27,6 @@ s32 Char_CheckWalk(DrawObjFull *o, u8 set) {
     return 0;
 }
 
-/* Starts running when forward and run are held, unless a status flag of mask 0x28 is set (File 1 tests only flag 8
-   here): the running step of step set `set`. Returns 1 when it started.
-   File 2 only. */
-s32 Char_CheckRun(DrawObjFull *o, u8 set) {
-    u32 c;
-
-    if (o->status & 0x28) {
-        return 0;
-    }
-    c = o->ctrl.cur;
-    if ((c & CTRL_RUN) && (c & CTRL_FORWARD)) {
-        Char_StartAction(o, 1, gWalkStepSets[set].s[6]);
-        return 1;
-    }
-    return 0;
-}
-
 /* Starts backing away when back is held: entry 9 of step set `set`, or entry 5 (a turn) while a status flag is set
    (File 1 0x80, File 2 0x20, in set 0; what the flag means is not settled). Returns 1 when it started.
    File 2 only. */

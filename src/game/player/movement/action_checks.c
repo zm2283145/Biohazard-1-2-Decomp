@@ -63,15 +63,14 @@ s32 Char_CheckWalk(DrawObjFull *o, u8 set) {
     return 0;
 }
 
-/* NOT USED BY FILE 2: its own is in game/player/movement/action_checks_f2.c. */
 /* Starts running when forward and run are held, unless the character is dying (status flag 8): the running step of
    step set `set`. Returns 1 when it started.
    File 2 has its own copy of this function in the *_f2.c files of this folder.
-   File 1 only. */
+   Both games. */
 s32 Char_CheckRun(DrawObjFull *o, u8 set) {
     u32 c;
 
-    if (o->status & 8) {
+    if (o->status & VER(8, 0x28)) {
         return 0;
     }
     c = o->ctrl.cur;
@@ -1310,7 +1309,6 @@ s32 Char_ChooseActionQuickTurning(DrawObjFull *o) {
     return 0;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* The confirm button's requests when the character may act: a reaction pending ends the checks; online, a request
    to a nearby character (Char_PickPlayerToHelp); a zone action
    (Char_DoZoneAction); a pick-up (action 1, step 0x16, or a message when pickUpAsked is 3); then a thing to open
