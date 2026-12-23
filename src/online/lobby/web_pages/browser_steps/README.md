@@ -35,6 +35,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `close_browser_and_restore_font` | Closes the browser: frees the cached pictures, ends the web download, and loads the font and text list the lobby uses |
 | `Browser_StartLeaving` | On a request to leave the browser, once: cancels the requests and waits for them in a step picked by how far the page has loaded (asked for: 15; images: 12), ... |
 | `Browser_RunFrame` | One frame of the browser: reads the pad, runs the downloads and the leave request, runs the current screen's step and draws; returns the browser's result |
+| `Browser_ReadPad` | Copies the pad into the browser's work: the buttons, and for each stick how far it is tilted and its direction in 16 steps |
 | `Page_WaitPostThenLeave` | Waits for the browser's answer, then quits the browser and moves it to its last stage |
 | `Browser_Timers` | Counts down the page's style wait, its META refresh delay (while the menu, input and box states allow) and the timer of the last move |
 | `Page_CreateFrame` | Loads the browser's pictures and sets up each of its drawing parts |

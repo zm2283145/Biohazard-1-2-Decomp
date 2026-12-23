@@ -168,3 +168,67 @@ void BsQuitMain(void) {
     gBrowserEndSteps[gBrowserState->step]();
     BsSetRenderState(0x14, 0xFF000000);
 }
+
+/* The pad's state as the browser reads it (the main program's port 0). */
+typedef struct BrowserPadPort {
+    u8 _pad0[8];
+    u32 held;           /* 0x08 */
+    u8 _pad0C[4];
+    u32 pressed;        /* 0x10 */
+    u32 x14;            /* 0x14 */
+    u8 _pad18[8];
+    s16 lTilt;          /* 0x20: the left stick's tilt */
+    u8 _pad22[2];
+    f32 lAngle;         /* 0x24: and its angle in radians */
+    u8 _pad28[4];
+    s16 rTilt;          /* 0x2C: the right stick's */
+    u8 _pad2E[2];
+    f32 rAngle;         /* 0x30 */
+} BrowserPadPort;
+
+extern BrowserPadPort *gPadInputPorts;
+extern f32 kTwoPi;
+
+/* Copies this frame's pad into the browser's work: the buttons (keeping last frame's), then for each stick how far it
+   is tilted (3 when barely, down to 0 at full tilt) and its direction in 16 steps.
+   Both games. */
+void Browser_ReadPad(void) {
+    s16 t;
+
+    D_0023C08C->padPrevHeld = D_0023C08C->padHeld;
+    D_0023C08C->padHeld = gPadInputPorts->held;
+    D_0023C08C->padPressed = gPadInputPorts->pressed;
+    *(u16 *)D_0023C08C->unk4F8A6 = gPadInputPorts->x14;
+    D_0023C08C->pointerStop = 3;
+    D_0023C08C->stickTilt = 3;
+
+    t = gPadInputPorts->lTilt;
+    if (t < 0) {
+        t = -t;
+    }
+    if (t < 0x7E) {
+        D_0023C08C->pointerStop = 2;
+        if (t < 0x5A) {
+            D_0023C08C->pointerStop = 1;
+            if (t < 0x28) {
+                D_0023C08C->pointerStop = 0;
+            }
+        }
+    }
+    D_0023C08C->stickDir = (u8)(4 - ((u32)(u16)(s16)(s32)(65536.0f * gPadInputPorts->lAngle / kTwoPi + 0.5f) >> 12)) & 0xF;
+
+    t = gPadInputPorts->rTilt;
+    if (t < 0) {
+        t = -t;
+    }
+    if (t < 0x7E) {
+        D_0023C08C->stickTilt = 2;
+        if (t < 0x5A) {
+            D_0023C08C->stickTilt = 1;
+            if (t < 0x28) {
+                D_0023C08C->stickTilt = 0;
+            }
+        }
+    }
+    D_0023C08C->unk4F8AB[0] = (u8)(4 - ((u32)(u16)(s16)(s32)(65536.0f * gPadInputPorts->rAngle / kTwoPi + 0.5f) >> 12)) & 0xF;
+}
