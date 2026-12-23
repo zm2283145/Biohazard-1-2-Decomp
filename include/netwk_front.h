@@ -142,10 +142,10 @@ typedef struct NetPlazaInfo {
     u8 unk18[0x15C - 0x18];         /* 0x18: Lobby_ReadRoomName */
 } NetPlazaInfo;
 
-/* One room listed by a lobby screen (0x3A8 bytes). */
+/* One room listed by a lobby screen (0x3A8 bytes; 0x3B0 in US File 1). */
 typedef struct NetRoomRec {
     u8 unk0[0x280];
-    char name[8];                   /* 0x280 */
+    char name[US_F1(0x10, 8)];      /* 0x280: an id, 0x10 bytes in US File 1 (0x3B0-byte records) */
     char unk288[0x14];              /* 0x288 */
     u8 info[0xF0];                  /* 0x29C: its first 0xD0 are copied to D_003065F4 + 0xDD6C0 for the match */
     u8 unk38C;                      /* 0x38C */
@@ -197,7 +197,7 @@ typedef struct NetListedView {
     s16 unk1AC0;                    /* 0x1AC0: copied to the front work's unkC (take_match_characters) */
     s16 unk1AC2;                    /* 0x1AC2: to unk9 */
     s16 unk1AC4;                    /* 0x1AC4: to unk8 */
-    u8 unk1AC6[0x1B04 - 0x1AC6];
+    u8 unk1AC6[0x1B04 - 0x1AC6 - US_F1(8, 0)]; /* US File 1: match at 0x1CF4 */
     NetRoomRec match[4];            /* 0x1B04: the rooms of cnLBS_Get_MatchInfomation's answer (reread_match_info) */
     NetRoomRec rec[4];              /* 0x29A4 */
     NetRoomRec picked;              /* 0x3844 */
