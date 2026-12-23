@@ -1018,7 +1018,7 @@ void func_005414B0(NetFrontWork *w) {
 extern u8 D_002F88B3[], D_002F88B6[], D_002F88B8[], D_002F88BC[];
 void stop_music(void);
 s32 CharSelect_Step(void);
-void initialize_eight_character_selection_ui_and_sixty_sprite_records(void);
+void CharSelect_Init(void);
 void func_005D4A10(s32);
 s32 func_005D4A70(void);
 void load_named_assets_pair(void);
@@ -1047,7 +1047,7 @@ void func_00541560(NetFrontWork *w) {
         stop_music();
         D_002F88B3[0] = func_0034B0C0(LobbyDialog_GetGrow());
         w->step3 = 0;
-        initialize_eight_character_selection_ui_and_sixty_sprite_records();
+        CharSelect_Init();
         fade_screen_in(0, 1);
         break;
     case 1:

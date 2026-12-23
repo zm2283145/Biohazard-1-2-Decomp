@@ -681,6 +681,112 @@ void func_005D3450(NET_RES(res)) {
     }
 }
 
+/* The character screen's work as its drawing reads it: the picked character and costume, the step, the screen's
+   elements (0x48 bytes each from 0xBC) and each character's costumes. */
+typedef struct {
+    u8 unk0[4];
+    s32 cursor;                     /* 0x4: the character picked, 8 for none */
+    s32 costumePick;                /* 0x8 */
+    u8 unkC[8];
+    s8 state;                       /* 0x14: CharSelect_Step's */
+    s8 sel;                         /* 0x15: func_005D40A0's step, 2 while the carousel turns */
+    s8 dir;                         /* 0x16: 0 turning left, 1 right */
+    u8 unk17;
+    u8 unk18[2];
+    u16 pressed;                    /* 0x1A */
+    u16 nav;                        /* 0x1C */
+    u8 unk1E[2];
+    s32 turn;                       /* 0x20: frames left of the turn */
+    u8 unk24[0xC];
+    s32 timer;                      /* 0x30 */
+    s32 result;                     /* 0x34: 1 when the pick was taken */
+    u8 unk38[4];
+    s32 tex[0x20];                  /* 0x3C: the textures */
+    UiElem elems[0x74];             /* 0xBC */
+    u8 unk215C[0x22A4 - 0x215C];
+    s32 order[8];                   /* 0x22A4: each picture's slot */
+    u8 unk22C4[0x237C - 0x22C4];
+    s32 count;                      /* 0x237C: frames in the step */
+    s32 costume[8][3];              /* 0x2380: which costumes each has */
+    s32 costumes[8];                /* 0x23E0: how many */
+    s32 idle;                       /* 0x2400: frames on the screen */
+    s16 blink;                      /* 0x2404: the frame's texture row */
+} NetCharDraw;
+
+/* Copies a table entry's picture into a screen element (as DEMO.BIN's, without d). */
+#define CHAR_UI_SET(e, def)         \
+    do {                            \
+        (e)->used = 1;              \
+        (e)->page = (def)->page;    \
+        (e)->b = (def)->b;          \
+        (e)->c = (def)->c;          \
+        (e)->x = (def)->x;          \
+        (e)->y = (def)->y;          \
+        (e)->w = (def)->w;          \
+        (e)->h = (def)->h;          \
+        (e)->u0 = (def)->u0;        \
+        (e)->v0 = (def)->v0;        \
+        (e)->u1 = (def)->u1;        \
+        (e)->v1 = (def)->v1;        \
+        (e)->bx = (e)->x;           \
+        (e)->by = (e)->y;           \
+        (e)->bw = (e)->w;           \
+        (e)->bh = (e)->h;           \
+    } while (0)
+
+extern u8 gBootInfo[];
+extern u8 *D_003065FC[];
+extern u8 D_002F88B3[];
+extern s32 D_005ED300[];            /* the pictures' places in the texture file */
+extern UiDef D_005ECDD0[];          /* the screen's pictures, 0xFF ended */
+extern UiDef D_005ED250[];          /* four more */
+void load_start_sound_bank(void);
+void set_background_colour(s32 i);
+void load_selection_textures_key_4200(s32 *offsets, s32 *tex, s32 n);
+
+/* Sets up the character screen: the sound bank and font, clears the boot settings and the work, loads the 0x1B
+   textures and copies the pictures from their tables into the elements.
+   File 1 only. */
+void CharSelect_Init(void) {
+    NetCharDraw *s;
+    UiElem *e;
+    UiDef *d;
+    u8 *opt;
+    s32 i;
+
+    load_start_sound_bank();
+    load_font_and_start_text_list(6);
+    set_background_colour(0);
+    D_002F88B3[0] = 0;
+    opt = gBootInfo;
+    for (i = 0; i < 4; i++) {
+        opt[8 + i] = 0;
+        opt[0xC + i] = 0;
+        ((s16 *)opt)[8 + i] = 0;
+    }
+    opt[4] = 1;
+    opt[5] = 0;
+    s = (NetCharDraw *)D_003065FC[0];
+    memset(s, 0, 0x2408);
+    load_selection_textures_key_4200(D_005ED300, s->tex, 0x1B);
+    e = s->elems;
+    d = D_005ECDD0;
+    for (i = 0; i < 0x38; i++, d++, e++) {
+        if (d->page == 0xFF) {
+            break;
+        }
+        CHAR_UI_SET(e, d);
+        e->color = -1;
+    }
+    d = D_005ED250;
+    for (i = 0; i < 4; i++, d++, e++) {
+        if (d->page == 0xFF) {
+            break;
+        }
+        CHAR_UI_SET(e, d);
+        e->color = -1;
+    }
+}
 /* Stops the three music streams, frees the character selection's textures and reloads the lobby font.
    File 1 only. */
 void release_char_selection_assets(void) {
@@ -965,36 +1071,6 @@ void func_005D4060(u8 *w) {
 extern u8 *D_003065FC[];
 void load_demo_common_textures(void *);
 
-/* The character screen's work as its drawing reads it: the picked character and costume, the step, the screen's
-   elements (0x48 bytes each from 0xBC) and each character's costumes. */
-typedef struct {
-    u8 unk0[4];
-    s32 cursor;                     /* 0x4: the character picked, 8 for none */
-    s32 costumePick;                /* 0x8 */
-    u8 unkC[8];
-    s8 state;                       /* 0x14: CharSelect_Step's */
-    s8 sel;                         /* 0x15: func_005D40A0's step, 2 while the carousel turns */
-    s8 dir;                         /* 0x16: 0 turning left, 1 right */
-    u8 unk17;
-    u8 unk18[2];
-    u16 pressed;                    /* 0x1A */
-    u16 nav;                        /* 0x1C */
-    u8 unk1E[2];
-    s32 turn;                       /* 0x20: frames left of the turn */
-    u8 unk24[0xC];
-    s32 timer;                      /* 0x30 */
-    s32 result;                     /* 0x34: 1 when the pick was taken */
-    u8 unk38[0xBC - 0x38];
-    UiElem elems[0x74];             /* 0xBC */
-    u8 unk215C[0x22A4 - 0x215C];
-    s32 order[8];                   /* 0x22A4: each picture's slot */
-    u8 unk22C4[0x237C - 0x22C4];
-    s32 count;                      /* 0x237C: frames in the step */
-    s32 costume[8][3];              /* 0x2380: which costumes each has */
-    s32 costumes[8];                /* 0x23E0: how many */
-    s32 idle;                       /* 0x2400: frames on the screen */
-    s16 blink;                      /* 0x2404: the frame's texture row */
-} NetCharDraw;
 extern s16 D_005ED2E0[2][5];        /* the five labels' places: for one costume and for more */
 extern UiDef D_005ECF38[];
 extern s16 D_005ECDB0[5][3];        /* the labels' x, y and size */

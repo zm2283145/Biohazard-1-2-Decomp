@@ -89,6 +89,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `func_005D3380` |  |
 | `on_match_entry_answer` |  |
 | `func_005D3450` |  |
+| `CharSelect_Init` | Sets up the character screen: the sound bank and font, clears the boot settings and the work, loads the 0x1B textures and copies the pictures from their tables into the elements |
 | `release_char_selection_assets` | Stops the three music streams, frees the character selection's textures and reloads the lobby font |
 | `init_sprite_layout` | Sets the mark's shown flag (w + 2) and place (w + 0x3C) for row n; rows 23 and 24 only set its size |
 | `init_char_carousel` | Starts the carousel's slide by one slot: each room's old and new x (D_005ED2C0) and its speed for 8 frames; the one going round the end also crosses its own ... |

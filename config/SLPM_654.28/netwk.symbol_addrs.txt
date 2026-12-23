@@ -3671,8 +3671,8 @@ enter_auto_frontend_mode13 = 0x005D27F0; // type:func guess
 Room_RequestLists = 0x005D2860; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 init_auto_room_exit = 0x005D2940; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-initialize_eight_character_selection_ui_and_sixty_sprite_records = 0x005D34D0; // type:func guess
+// src: BEHAVIOUR sets up the character screen (sound bank, font, boot settings, its 0x1B textures and pictures) before CharSelect_Step runs it
+CharSelect_Init = 0x005D34D0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 release_char_selection_assets = 0x005D3700; // type:func guess
 // src: BEHAVIOUR the character screen's frame: reads the pad, waits for the movie or its timeout, then runs the input step func_005D40A0
