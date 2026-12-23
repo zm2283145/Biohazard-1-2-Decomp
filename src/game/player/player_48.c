@@ -736,6 +736,9 @@ void select_motion_nine(Npc *n) {
 void steer_motion_seven(Npc *n, s32 idx) {
     Pos5 p = D_006FB800;
     GoalView *g = (GoalView *)n;
+    f32 d;
+    f32 y;
+    f32 z;
 
     g->goal.x = p.v[idx].x;
     g->goal.y = p.v[idx].y;
@@ -767,6 +770,9 @@ void steer_motion_seven(Npc *n, s32 idx) {
 void steer_motion_two(Npc *n) {
     Vec3 p = D_006FB840;
     GoalView *g = (GoalView *)n;
+    f32 d;
+    f32 y;
+    f32 z;
 
     n->visible |= 1;
     g->goal.x = p.x;
@@ -791,6 +797,70 @@ void steer_motion_two(Npc *n) {
     }
 }
 
+extern Vec3 D_006FB850;
+extern Vec3 D_006FB860;
+
+/* Walks to the fixed script position (D_006FB850) while more than 50 units away. Once there it starts way 0xE (in
+   action 2), stores the second position (D_006FB860) as its walk goal, and publishes the transition message when
+   the script kind is clear.
+   File 1 only. */
+void recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate(Npc *n) {
+    Vec3 p = D_006FB850;
+    Vec3 q = D_006FB860;
+    GoalView *g = (GoalView *)n;
+    f32 d;
+    f32 y;
+    f32 z;
+
+    g->goal.x = p.x;
+    g->goal.y = y = p.y;
+    g->goal.z = z = p.z;
+    d = Char_GetDistance(n, &g->goal);
+    n->scriptStep[2] = 0;
+    if (!(50.0f <= d)) {
+        n->scriptStep[2] = 1;
+    }
+    switch (n->scriptStep[2]) {
+    case 0:
+        if (!(n->status & 0x80000)) {
+            if (n->way != 2) {
+                n->act[0] = 0;
+                n->act[1] = 0;
+                n->act[2] = 0;
+                n->act[3] = 0;
+                n->wayStep[0] = 0;
+            }
+            n->way = 2;
+            n->visible = 1;
+        }
+        g->goal.x = p.x;
+        g->goal.y = y;
+        g->goal.z = z;
+        Npc_WalkTo(n, (f32 *)&g->goal);
+        break;
+    case 1:
+        n->scriptStep[2]++;
+        n->scriptKind = 1;
+        if (n->way != 0xE) {
+            n->act[0] = 2;
+            n->act[1] = 0;
+            n->act[2] = 0;
+            n->act[3] = 0;
+            n->wayStep[0] = 0;
+        }
+        n->visible = 1;
+        n->way = 0xE;
+        if (n->way != 0xE) {
+            pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 1);
+        }
+    case 2:
+        *(Vec3 *)n->walkGoal = q;
+        if (n->scriptKind == 0) {
+            pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 1);
+        }
+        break;
+    }
+}
 /* Returns 0.
    File 1 only. */
 s32 return_zero_o2_terminal_adapter(void) {

@@ -1218,7 +1218,7 @@ game	005A9DB0	405	service_linked_contact_packets_dispatch	C	5A9890 5AA410 5AA9B0
 game	005AA410	359	query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effects_candidate	C	5494C0 54D420 549EA0 5ACBE0
 game	005AA9B0	297	query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate	C	54AB30 54DB30 54D420 5ACBE0
 game	005AAE60	343	query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candidate	C	5494C0 54D420 549EA0 5ACBE0
-game	005AB3C0	286	query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate	left	5494C0 54D420 54B5C0 5ACBE0
+game	005AB3C0	286	query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate	C	5494C0 54D420 54B5C0 5ACBE0
 game	005AB840	59	transform_terminated_model_joint_collision_points_into_world_xyz_candidate	C	
 game	005AB930	62	transform_terminated_collision_points_by_actor_matrix50_candidate	C	
 game	005ABA30	33	reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate	C	
@@ -2219,7 +2219,7 @@ game	006038B0	17	return_cached_target_bearing_relative_to_source_yaw_minus4000_c
 game	00603900	15	return_geometric_target_bearing_relative	C	
 game	00603940	20	return_cached_target_bearing_relative	C	5796E0
 game	00603990	13	flip_cached_target_bearing_half_turn_and_return_signed16_candidate	C	5796E0
-game	006039D0	368	Enemy_ShowHitEffect	left	6037B0 542590 5AC3D0
+game	006039D0	368	Enemy_ShowHitEffect	C	6037B0 542590 5AC3D0
 game	00603F90	23	emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate	C	5AC3D0
 game	00603FF0	2	Enemy_NoHitEffect	C	
 game	00604000	134	Thing_PickTarget	C	604220 604520 579660 5794A0 5799C0 579870
@@ -3764,7 +3764,7 @@ game	0068BAF0	68	steer_motion_seven	C	68AE50 634380 652B50 68BA00
 game	0068BC00	76	start_random_motion_c_variant	C	5F3C90 652B50 68BA00
 game	0068BD30	94	repeat_motion_c_variant_one_after_nearby_target_fcc_completion_candidate	C	5F3C90 634380 652B50
 game	0068BEB0	57	steer_motion_two	C	68AE50 634380 652B50 68BA00
-game	0068BFA0	109	recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate	left	634380 68AE50 652B50
+game	0068BFA0	109	recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate	C	634380 68AE50 652B50
 game	0068C160	79	Npc_StepMotionEightIdle	C	652B50
 game	0068C2A0	201	QueenLeech_Update	C	579440 604750 68E760 60EB00 658630 6031B0 68EBF0 55C480 68EAB0
 game	0068C5D0	155	QueenLeech_Init	C	6BE520 60DFA0 68E200 68DF20 5E5B40 68EAF0 5AF010

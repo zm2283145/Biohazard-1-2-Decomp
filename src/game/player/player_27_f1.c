@@ -93,7 +93,7 @@ void steer_motion_seven(Thing *t, s32 index);
 void start_random_motion_c_variant(Thing *t, s32 index);
 void repeat_motion_c_variant_one_after_nearby_target_fcc_completion_candidate(Thing *t);
 void steer_motion_two(Thing *t);
-void recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate(Thing *t);
+void recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate(void *t);
 void Npc_StepMotionEightIdle(Thing *t);
 void serialize_actor_state_message_candidate(Thing *t, s32 kind);
 

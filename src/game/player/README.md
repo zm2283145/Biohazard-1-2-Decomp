@@ -190,6 +190,7 @@ Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`,
 | `select_motion_nine` | Puts the actor in action 2, mode 9 and, when its partner is within 300 units, tells the others and moves the script on |
 | `steer_motion_seven` | Walks to one of five fixed script positions chosen by idx; when within 100 units, publishes the transition message and advances the class 64 script phase |
 | `steer_motion_two` | Walks to the fixed script position (D_006FB840); within 100 units it publishes the transition message and advances the class 64 script phase |
+| `recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate` | Walks to the fixed script position (D_006FB850) until within 50 units, then starts way 0xE, stores the second position as its walk goal and publishes the transition message |
 | `return_zero_o2_terminal_adapter` | Returns 0 |
 
 ### [player_f2.c](player_f2.c)

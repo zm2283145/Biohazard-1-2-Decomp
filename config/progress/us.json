@@ -1,5 +1,5 @@
 {
-  "inputs": "bd56b302218182f181e33d5beca5b8675e555a0be23633dd79d81234d40176de",
+  "inputs": "59faf39666438413599e272985ac73ad028675a1cc4065e66fee4cf2e67b360e",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "c0ae361f2f67b0e122033058ca62d34d5663fc109b3c01a1e82ed9c790982421",
-    "objects": "3e0d2a5bc103765d0387524ca2c66c4dfa0c8a8789d190553b95660a88f4540f",
-    "report": "71aad593415409a2f64b57099056d5da54cc9afbe7baee4b084ba8fb9fc38b09",
+    "audit": "82bad0583af0641400f51e689c69ab2390cddb5b9e726986a25a3e86020ba58b",
+    "objects": "cb7081934cdab9121e16fc9c0e4290f86eb960763407e833037d854c4f341b7e",
+    "report": "2aee56ef198f82f28623e7322acb4a20ce48db707732757ad61aa822d1af2ae3",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -364,6 +364,11 @@
         "size": 32
       },
       {
+        "name": "GamePhase_ScenarioIntro",
+        "address": 7599904,
+        "size": 40
+      },
+      {
         "name": "Dog_LieDownAndTwitch",
         "address": 7600000,
         "size": 24
@@ -654,6 +659,11 @@
         "size": 32
       },
       {
+        "name": "dispatch_class64_script_phases",
+        "address": 7605040,
+        "size": 88
+      },
+      {
         "name": "QueenLeech_StepJointSwing",
         "address": 7605136,
         "size": 24
@@ -724,6 +734,11 @@
         "size": 24
       },
       {
+        "name": "update_options_screen",
+        "address": 7613072,
+        "size": 48
+      },
+      {
         "name": "Npc65_Update",
         "address": 7613280,
         "size": 32
@@ -774,9 +789,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "d7a52110c12ebf313a970b052462a867f1e1cb439096be53ba0448e6f3525c68",
-    "objects": "7176b606940d5acd4303b1f15eda0a34104cac7e59515b2128d7b030b5cb86e5",
-    "report": "2f8df407fd69fe7f5f131991afa4b21fa4461e8d3d8a5f8dc3f30269297b975d",
+    "audit": "7331e71eebf2d6507d05b5221cd6b6c27eaed2167d4c547794328a45e5a40a76",
+    "objects": "761072f5e8477a570bec25e387a968617a1a864a69441635d26c912390e16b0f",
+    "report": "19707b7c45ffb2b8df37bb13d5a5db410f6290cf5621bf2140d83c95a1e9d94e",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1419,6 +1434,11 @@
         "size": 32
       },
       {
+        "name": "dispatch_class64_script_phases",
+        "address": 7605808,
+        "size": 88
+      },
+      {
         "name": "QueenLeech_StepJointSwing",
         "address": 7605904,
         "size": 24
@@ -1489,6 +1509,11 @@
         "size": 24
       },
       {
+        "name": "update_options_screen",
+        "address": 7613840,
+        "size": 48
+      },
+      {
         "name": "Npc65_Update",
         "address": 7614048,
         "size": 32
@@ -1539,9 +1564,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "5364952875493b09ccb39ec56f4ecb7067bed8685c793f299650dedba7cdf46b",
-    "objects": "0805e8363a3346e564b626cef8339c81689b24ec367f2c09442be7259528ce60",
-    "report": "0c0ad7b9f184f1019bb8a274d9db7a36ec792a70c574b0050d8fe378188f504a",
+    "audit": "b067cf6928d1bee69d2fb9666d0c6be77d33c25025581793582b590dee3ef253",
+    "objects": "f70cd00bc493f19a1e4a56af5f8c104becb236066201899ac4dd3353869f51a8",
+    "report": "611c80c648aa6743b873e4311d8823575f724a6d669397747aaf96df4ba3cd95",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

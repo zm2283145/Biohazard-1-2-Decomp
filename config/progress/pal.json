@@ -1,5 +1,5 @@
 {
-  "inputs": "bd56b302218182f181e33d5beca5b8675e555a0be23633dd79d81234d40176de",
+  "inputs": "59faf39666438413599e272985ac73ad028675a1cc4065e66fee4cf2e67b360e",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "2e7bd16d89853afdef338b40adccaf038b1c053b94bc8e12652b3f7d06ad242c",
-    "objects": "3aa77a307609bb64ae1b455178e194026acd08609467ce09b0b970ed6eabc0c0",
-    "report": "74c81e7e6d6e23a04bfb5da5cfd242e159c5dd038937a2c97abaacb1d2a77d22",
+    "audit": "bf83e0603ca7624dd30659b50daab600b2d94754d7678d6b70f67a9442245f0d",
+    "objects": "2541a4acc815f67b01b7aca192b8733d9266bd7a662b27107dd5fbfabfc7863f",
+    "report": "df05ea48b4f8626306e9a5e81ca9c643a169a455a89d0de3ff09b53440e74b95",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -579,6 +579,11 @@
         "size": 64
       },
       {
+        "name": "dispatch_class64_script_phases",
+        "address": 7301920,
+        "size": 88
+      },
+      {
         "name": "QueenLeech_StepJointSwing",
         "address": 7302016,
         "size": 24
@@ -684,9 +689,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "60128a7057a3339eaa6a38b7ea8725a8424c5285713b736609ed5328a290e5ae",
-    "objects": "c96ddc04a3d7510873e4212cc872143cf20235a9ee744eb0aa299458109fc4e5",
-    "report": "113851b36f719fe6c50b329cf31a77d0535ef19cde675ec22825a3488c2d21d7",
+    "audit": "9833c34c683abac39e5d91e84b156f62688d0d8e9639ebc3b91bcb806b348a0f",
+    "objects": "a93f975840b32735c176e2ec2281314193785dffd3d7dc3c74a7e9cab063fd7b",
+    "report": "dd818b8c0c5593c04e347ba5be5f73a9e042ecde1080c63e88242abe81a38606",
     "tables": [
       {
         "name": "func_007100D0",

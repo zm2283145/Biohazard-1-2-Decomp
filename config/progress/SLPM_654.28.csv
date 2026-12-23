@@ -6940,7 +6940,7 @@ game,service_linked_contact_packets_dispatch,0x5a9db0,1620,shared,src/game/not_s
 game,query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effects_candidate,0x5aa410,1436,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate,0x5aa9b0,1188,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candidate,0x5aae60,1372,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
-game,query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate,0x5ab3c0,1144,original,,False,False,True
+game,query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate,0x5ab3c0,1144,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,transform_terminated_model_joint_collision_points_into_world_xyz_candidate,0x5ab840,236,shared,src/game/not_sorted_yet/not_sorted_yet_18.c,False,False,True
 game,transform_terminated_collision_points_by_actor_matrix50_candidate,0x5ab930,248,shared,src/game/not_sorted_yet/not_sorted_yet_18.c,False,False,True
 game,reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate,0x5aba30,132,shared,src/game/not_sorted_yet/not_sorted_yet_18.c,False,False,True
@@ -7463,7 +7463,7 @@ game,Dog_HiddenReturnStep,0x5d7b10,416,shared,src/game/enemies/dog/dog_2.c,False
 game,Dog_PickIdleStep,0x5d7cb0,168,shared,src/game/enemies/dog/dog.c,False,False,True
 game,Dog_StartMoveStep3,0x5d7d60,112,shared,src/game/enemies/dog/dog.c,False,False,True
 game,Dog_ChooseTargetAction,0x5d7dd0,656,version,src/game/enemies/dog/actions_f1.c,False,False,True
-game,choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate,0x5d8060,1260,original,,False,False,True
+game,choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate,0x5d8060,1260,draft,src/game/enemies/dog/actions_f1.c,False,True,True
 game,Dog_ChooseAfterHit,0x5d8550,136,shared,src/game/enemies/dog/dog.c,False,False,True
 game,Dog_StartDown,0x5d85e0,104,shared,src/game/enemies/dog/dog_motion_and_actions.c,False,False,True
 game,Dog_StartAction,0x5d8650,76,shared,src/game/enemies/dog/dog_motion_and_actions.c,False,False,True
@@ -7941,7 +7941,7 @@ game,return_cached_target_bearing_relative_to_source_yaw_minus4000_candidate,0x6
 game,return_geometric_target_bearing_relative,0x603900,60,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,return_cached_target_bearing_relative,0x603940,80,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,flip_cached_target_bearing_half_turn_and_return_signed16_candidate,0x603990,52,shared,src/game/enemies/targeting/targeting.c,False,False,True
-game,Enemy_ShowHitEffect,0x6039d0,1472,original,,False,False,True
+game,Enemy_ShowHitEffect,0x6039d0,1472,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate,0x603f90,92,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,Enemy_NoHitEffect,0x603ff0,8,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,Thing_PickTarget,0x604000,536,shared,src/game/enemies/targeting/targeting.c,False,False,True
@@ -9486,7 +9486,7 @@ game,steer_motion_seven,0x68baf0,272,shared,src/game/player/player_48.c,False,Fa
 game,start_random_motion_c_variant,0x68bc00,304,version,src/game/player/player_33_f1.c,False,False,True
 game,repeat_motion_c_variant_one_after_nearby_target_fcc_completion_candidate,0x68bd30,376,version,src/game/player/player_33_f1.c,False,False,True
 game,steer_motion_two,0x68beb0,228,shared,src/game/player/player_48.c,False,False,True
-game,recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate,0x68bfa0,436,original,,False,False,True
+game,recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate,0x68bfa0,436,shared,src/game/player/player_48.c,False,False,True
 game,Npc_StepMotionEightIdle,0x68c160,316,version,src/game/player/npc_step_motion_eight_idle_f1.c,False,False,True
 game,QueenLeech_Update,0x68c2a0,804,shared,src/game/enemies/queen_leech/queen_leech.c,False,False,True
 game,QueenLeech_Init,0x68c5d0,620,shared,src/game/enemies/queen_leech/queen_leech.c,False,False,True
