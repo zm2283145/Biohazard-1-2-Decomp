@@ -9946,7 +9946,7 @@ game,update_special_item_list_page,0x6b3600,732,shared,src/menus/inventory_map_a
 game,func_006B38E0,0x6b38e0,2560,original,,False,False,True
 game,draw_item_atlas_icon,0x6b42e0,288,version,src/menus/inventory_map_and_files/files_and_map_12_f1.c,False,False,True
 game,draw_item_icon_entry,0x6b4400,112,version,src/menus/inventory_map_and_files/files_and_map_12_f1.c,False,False,True
-game,func_006B4470,0x6b4470,1224,original,,False,False,True
+game,func_006B4470,0x6b4470,1224,draft,src/menus/inventory_map_and_files/files_and_map_12_f1.c,False,True,True
 game,draw_local_extra_storage_icon,0x6b4940,84,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,is_item_page_ready,0x6b49a0,92,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,item_shows_count,0x6b4a00,224,version,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,False,True
@@ -10267,7 +10267,7 @@ game,func_006D3800,0x6d3800,124,version,src/game/scripts/scripts_11_f1.c,False,F
 game,func_006D3880,0x6d3880,252,shared,src/game/scripts/scripts_6.c,False,False,True
 game,func_006D3980,0x6d3980,244,shared,src/game/scripts/scripts_7.c,False,False,True
 game,func_006D3A80,0x6d3a80,212,version,src/game/scripts/scripts_f1.c,False,False,True
-game,func_006D3B60,0x6d3b60,620,original,,False,False,True
+game,func_006D3B60,0x6d3b60,620,draft,src/game/scripts/scripts_f1.c,False,True,True
 game,Scr_PickRangeAction,0x6d3dd0,424,shared,src/game/scripts/scr_pick_range_action.c,False,False,True
 game,func_006D3F80,0x6d3f80,180,version,src/game/scripts/scripts_19_f1.c,False,False,True
 game,func_006D4040,0x6d4040,40,shared,src/game/scripts/scripts_7.c,False,False,True
@@ -11611,7 +11611,7 @@ netwk,Net_setBGcolor,0x58d740,8,shared,src/online/lobby/network_settings/network
 netwk,Net_McWorkInit,0x58d750,8,shared,src/online/lobby/network_settings/network_screens.c,False,False,True
 netwk,func_0058D760,0x58d760,8,shared,src/online/lobby/network_settings/network_screens.c,False,False,True
 netwk,Net_demo_camera_set,0x58d770,8,shared,src/online/lobby/network_settings/network_screens.c,False,False,True
-netwk,func_0058D780,0x58d780,836,draft,src/online/lobby/network_settings/network_screens.c,False,True,True
+netwk,NetScreens_DrawField,0x58d780,836,shared,src/online/lobby/network_settings/network_screens.c,False,False,True
 netwk,Ncm_spr_kill_all,0x58dad0,12,shared,src/online/lobby/network_settings/network_screens.c,False,False,True
 netwk,Ncm_spr_kill_all_ex_BG,0x58dae0,16,shared,src/online/lobby/network_settings/network_screens.c,False,False,True
 netwk,Ncm_spr_kill,0x58daf0,140,shared,src/online/lobby/network_settings/network_screens.c,False,False,True
@@ -12364,7 +12364,7 @@ netwk,PagedList_Scroll,0x5bf9e0,628,version,src/online/lobby/rooms_and_floors/li
 netwk,func_005BFC60,0x5bfc60,212,version,src/online/lobby/menus/front_end_menu_widgets_f1.c,False,False,True
 netwk,Lobby_RunRankingLine,0x5bfd40,1872,version,src/online/lobby/menus/ranking_line_f1.c,False,False,True
 netwk,func_005C0490,0x5c0490,84,version,src/online/lobby/menus/front_end_menu_widgets_f1.c,False,False,True
-netwk,func_005C04F0,0x5c04f0,2420,original,,False,False,True
+netwk,func_005C04F0,0x5c04f0,2420,draft,src/online/lobby/menus/ranking_line_f1.c,False,True,True
 netwk,func_005C0E70,0x5c0e70,84,version,src/online/lobby/menus/front_end_menu_widgets_f1.c,False,False,True
 netwk,Lobby_RunScrollBar,0x5c0ed0,396,version,src/online/lobby/menus/scroll_bar_f1.c,False,False,True
 netwk,func_005C1060,0x5c1060,104,version,src/online/lobby/menus/front_end_menu_widgets_f1.c,False,False,True
@@ -12407,7 +12407,7 @@ netwk,Img_TexSize,0x5c50d0,164,shared,src/online/lobby/web_pages/pictures/png_an
 netwk,parse_png_chunks_and_construct_padded_image_descriptor,0x5c5180,1676,original,,False,False,True
 netwk,decode_png_rows_to_padded_rgb_alpha_or_eight_bit_indices,0x5c5810,700,original,,False,False,True
 netwk,load_png_texture,0x5c5ad0,528,original,,False,False,True
-netwk,upload_png_palette_with_clut_swizzle_and_binary_transparency,0x5c5ce0,508,draft,src/online/lobby/web_pages/pictures/png_and_bmp.c,False,True,True
+netwk,upload_png_palette_with_clut_swizzle_and_binary_transparency,0x5c5ce0,508,shared,src/online/lobby/web_pages/pictures/png_and_bmp.c,False,False,True
 netwk,plBMPSetContextFromImage,0x5c5ee0,332,shared,src/online/lobby/web_pages/pictures/png_and_bmp.c,False,False,True
 netwk,copy_bmp_rows_bottom_up,0x5c6030,512,shared,src/online/lobby/web_pages/pictures/png_and_bmp.c,False,False,True
 netwk,upload_bmp_palette_to_clut,0x5c6230,420,shared,src/online/lobby/web_pages/pictures/png_and_bmp.c,False,False,True

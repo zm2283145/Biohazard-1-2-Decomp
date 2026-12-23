@@ -254,6 +254,8 @@ Drafts that do not match the game yet: `place_inventory_cursor`, `draw_screen_ta
 | `open_found_file` | Like open_file_by_number, but it counts only the entries whose byte-bank flag is set (the feature 0x5B query always returns 0 here, so that branch is the one ... |
 | `open_file_by_number` | Selects entry n of the bank at D_0023BFB4 (each entry holds the offset of the next) and hands its text range to decode_message_text_range; returns 0 when no ... |
 
+Drafts that do not match the game yet: `func_006B4470` (a player's panel on the item screen, registers only).
+
 ### [files_and_map_13_f1.c](files_and_map_13_f1.c)
 
 **File 1 only.**

@@ -544,6 +544,139 @@ void draw_item_icon_entry(s32 unused, s32 x, s32 y, u8 *e, s32 unused2, s32 mode
     }
 }
 
+#ifdef NON_MATCHING /* the same 306 words, but the registers of six values are swapped in pairs */
+/* The cell an item screen cursor is on, for the code that draws its frame: set, the player and the cell. */
+typedef struct {
+    s16 on;
+    s16 player;
+    u8 pad4[4];
+    InvCell *cell;
+} CursorMark;
+
+extern CursorMark D_00723EC8;       /* the item cursor */
+extern CursorMark D_00723ED4;       /* the second cursor, while unk3038 is 2 */
+extern u32 D_00723EB4[];            /* the icon texture */
+extern s16 D_0023B210[4];           /* each row's y */
+extern u16 D_0023B220[4];           /* each panel's name x */
+extern s16 D_006FF150[];            /* by panel, the x of its two columns */
+extern u8 D_006FFC21[];             /* by character, two bytes: the second is how many storage cells it has, plus 1 */
+void set_active_font_palette_index(s32 clut);
+void draw_local_extra_storage_icon(DrawObjFull *o);
+
+/* Draws a player's panel on the item screen, in panel slot `slot`: the player's name and its pockets, two to a row (a
+   cell flagged 0x80 takes a whole row), marking the cursor's cells when the panel is the one shown. The local player
+   in storage mode gets the room's storage instead (nine cells to a step for character 7).
+   File 1 only. */
+void func_006B4470(s32 player, s32 slot) {
+    DrawObjFull *o = &gPlayers[player];
+    InvCell *c = D_0023BFBC->items[player];
+    CursorMark *mark = &D_00723EC8;
+    CursorMark *mark2 = &D_00723ED4;
+    s32 name;
+    s32 rows;
+    s32 row;
+    s32 col;
+    s32 i;
+    s32 on;
+    u8 n;
+
+    set_font_square_size(15);
+    set_active_font_palette_index(0);
+    set_active_font_packed_rgba(0x80808080);
+    name = player * 10;
+    if (strlen(D_0023BFBC->unk310E + name) != 0) {
+        set_active_font_cursor_xy(D_0023B220[slot], 0x3A);
+        draw_text_at_cursor(D_0023BFBC->unk310E + name);
+    }
+    if (D_00720B81[0] != 1 || player != gGamePlayerNo[0]) {
+        n = D_0023BFBC->unk3109[player];
+        rows = n / 2;
+        if (n % 2 != 0) {
+            rows++;
+        }
+        flSetRenderState(4, D_00723EB4[0]);
+        set_font_square_size(0x12);
+        set_active_font_palette_index(0);
+        set_active_font_packed_rgba(0x80508080);
+        if (player == D_0023BFBC->sel) {
+            mark->on = 0;
+            mark2->on = 0;
+        }
+        for (row = 0, i = 0; row < rows; row++) {
+            for (col = 0;; col++, c++) {
+                on = 0;
+                if (player == D_0023BFBC->sel) {
+                    if (player == D_0023BFBC->sel && i == D_0023BFBC->cursor) {
+                        on = 1;
+                        mark->on = on;
+                        mark->player = player;
+                        mark->cell = c;
+                    }
+                    if (((UiTail *)D_0023BFBC)->unk3038 == 2 && D_0023BFBC->unk12[0] == i) {
+                        on = 1;
+                        mark2->on = on;
+                        mark2->player = player;
+                        mark2->cell = c;
+                    }
+                }
+                draw_item_icon_entry(col, D_006FF150[i % 2 + slot * 2], D_0023B210[i / 2], (u8 *)c, on,
+                                     player == D_0023BFBC->sel);
+                i++;
+                if ((col == 0 && (c->present & 0x80)) || col == 1) {
+                    break;
+                }
+            }
+            c++;
+        }
+        draw_local_extra_storage_icon(o);
+        return;
+    }
+    rows = (D_006FFC21[o->character * 2] - 1) / 2;
+    flSetRenderState(4, D_00723EB4[0]);
+    set_font_square_size(0x12);
+    set_active_font_palette_index(0);
+    set_active_font_packed_rgba(0x80508080);
+    c = D_0023BFBC->storage;
+    c++;
+    if (o->character != 7) {
+        for (row = 0, i = 0; row < rows; row++) {
+            for (col = 0;; col++, c++) {
+                on = 0;
+                if (i == D_0023BFBC->cursor) {
+                    on = 1;
+                    mark->on = on;
+                    mark->player = player;
+                    mark->cell = c;
+                }
+                draw_item_icon_entry(col, D_006FF150[i % 2 + slot * 2], D_0023B210[i / 2], (u8 *)c, on, 1);
+                i++;
+                if (col == 1) {
+                    break;
+                }
+            }
+            c++;
+        }
+    } else {
+        for (row = 0, i = 0; row < rows; row++) {
+            for (col = 0;; col++) {
+                on = 0;
+                if (i == D_0023BFBC->cursor) {
+                    on = 1;
+                    mark->on = on;
+                    mark->player = player;
+                    mark->cell = c;
+                }
+                draw_item_icon_entry(col, D_006FF150[i % 2 + slot * 2], D_0023B210[i / 2], (u8 *)c, on, 1);
+                c += 9;
+                i++;
+                if (col == 1) {
+                    break;
+                }
+            }
+        }
+    }
+}
+#endif
 /* Draws a row of digit sprites from a zero-terminated string of digit codes, skipping leading
    zeros; an all-zero string still draws one zero. D_006FEDC0 and D_006FEDC2 hold the row's x and y
    per index.

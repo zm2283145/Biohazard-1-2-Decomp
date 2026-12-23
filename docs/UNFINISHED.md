@@ -1,6 +1,6 @@
 # What is left to do
 
-**1,942 functions are unfinished: 546 in File 1 and 1,396 in File 2.** 556 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**1,940 functions are unfinished: 544 in File 1 and 1,396 in File 2.** 557 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -23,7 +23,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Game: partner ai | [8](unfinished/file1.md#game-partner-ai) | [16](unfinished/file2.md#game-partner-ai) | 22 | 289 | 43% |
 | Game: player | [64](unfinished/file1.md#game-player) | [384](unfinished/file2.md#game-player) | 68 | 1,394 | 16% |
 | Game: rooms | [18](unfinished/file1.md#game-rooms) | [50](unfinished/file2.md#game-rooms) | 30 | 271 | 18% |
-| Game: scripts | [3](unfinished/file1.md#game-scripts) | [46](unfinished/file2.md#game-scripts) | 8 | 502 | 23% |
+| Game: scripts | [3](unfinished/file1.md#game-scripts) | [46](unfinished/file2.md#game-scripts) | 9 | 502 | 23% |
 | Game: sound | 0 | [14](unfinished/file2.md#game-sound) | 0 | 43 | 9% |
 | Game: talk | [2](unfinished/file1.md#game-talk) | [9](unfinished/file2.md#game-talk) | 4 | 148 | 28% |
 | Game: weapons | 0 | [3](unfinished/file2.md#game-weapons) | 0 | 21 | 5% |
@@ -43,7 +43,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Menus: character select | [2](unfinished/file1.md#menus-character-select) | 0 | 1 | 24 | 8% |
 | Menus: collection | [3](unfinished/file1.md#menus-collection) | [25](unfinished/file2.md#menus-collection) | 12 | 244 | 16% |
 | Menus: in game | 0 | [4](unfinished/file2.md#menus-in-game) | 0 | 5 | 0% |
-| Menus: inventory map and files | [29](unfinished/file1.md#menus-inventory-map-and-files) | [45](unfinished/file2.md#menus-inventory-map-and-files) | 25 | 221 | 25% |
+| Menus: inventory map and files | [29](unfinished/file1.md#menus-inventory-map-and-files) | [45](unfinished/file2.md#menus-inventory-map-and-files) | 26 | 221 | 25% |
 | Menus: title screen | [8](unfinished/file1.md#menus-title-screen) | [10](unfinished/file2.md#menus-title-screen) | 8 | 183 | 16% |
 | Online: connection | [7](unfinished/file1.md#online-connection) | [8](unfinished/file2.md#online-connection) | 5 | 301 | 92% |
 | Online: game session | [3](unfinished/file1.md#online-game-session) | [4](unfinished/file2.md#online-game-session) | 1 | 77 | 27% |
@@ -53,11 +53,11 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Online: lobby, chat | [2](unfinished/file1.md#online-lobby-chat) | [4](unfinished/file2.md#online-lobby-chat) | 2 | 19 | 37% |
 | Online: lobby, friends and mail | [3](unfinished/file1.md#online-lobby-friends-and-mail) | [3](unfinished/file2.md#online-lobby-friends-and-mail) | 2 | 154 | 19% |
 | Online: lobby, keyboard | [5](unfinished/file1.md#online-lobby-keyboard) | [6](unfinished/file2.md#online-lobby-keyboard) | 5 | 108 | 94% |
-| Online: lobby, menus | [19](unfinished/file1.md#online-lobby-menus) | [22](unfinished/file2.md#online-lobby-menus) | 16 | 419 | 25% |
-| Online: lobby, network settings | [8](unfinished/file1.md#online-lobby-network-settings) | [12](unfinished/file2.md#online-lobby-network-settings) | 8 | 225 | 44% |
+| Online: lobby, menus | [19](unfinished/file1.md#online-lobby-menus) | [22](unfinished/file2.md#online-lobby-menus) | 17 | 419 | 25% |
+| Online: lobby, network settings | [7](unfinished/file1.md#online-lobby-network-settings) | [12](unfinished/file2.md#online-lobby-network-settings) | 7 | 226 | 43% |
 | Online: lobby, rooms and floors | [18](unfinished/file1.md#online-lobby-rooms-and-floors) | [17](unfinished/file2.md#online-lobby-rooms-and-floors) | 15 | 295 | 16% |
 | Online: lobby, talking to the server | [6](unfinished/file1.md#online-lobby-talking-to-the-server) | [5](unfinished/file2.md#online-lobby-talking-to-the-server) | 6 | 495 | 69% |
-| Online: lobby, web pages | [40](unfinished/file1.md#online-lobby-web-pages) | [49](unfinished/file2.md#online-lobby-web-pages) | 25 | 559 | 77% |
+| Online: lobby, web pages | [39](unfinished/file1.md#online-lobby-web-pages) | [49](unfinished/file2.md#online-lobby-web-pages) | 24 | 560 | 77% |
 | Offline mode | [1](unfinished/file1.md#offline-mode) | [1](unfinished/file2.md#offline-mode) | 0 | 58 | 29% |
 
 Another 153 are in library code by Sony, CRI and others, at the end of each game's page: [File 1](unfinished/file1.md), [File 2](unfinished/file2.md). They matter less. Nobody needs them
@@ -65,7 +65,7 @@ to understand the game.
 
 A shared function that both games build counts once under *Finished C*.
 
-Over the whole game: 4,383 of the games' own 11,867 finished functions are readable (36.9%).
+Over the whole game: 4,383 of the games' own 11,869 finished functions are readable (36.9%).
 
 To search this list on your own computer, without a disc: `python3 -I tools/todo.py enemies`.
 

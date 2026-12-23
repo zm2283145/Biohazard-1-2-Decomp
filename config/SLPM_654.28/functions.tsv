@@ -11249,7 +11249,7 @@ netwk	0058D740	2	Net_setBGcolor	C
 netwk	0058D750	2	Net_McWorkInit	C	1BE6C0
 netwk	0058D760	2	func_0058D760	C	
 netwk	0058D770	2	Net_demo_camera_set	C	
-netwk	0058D780	209	func_0058D780	left	107D08 10A570 1B6310 10AD00 10AE98 10A8F8 107B50 10B338 1B4350 1B5F80 1B5F90 1B5FA0 1B5F40 5962B0 1B5F60 1B5FB0
+netwk	0058D780	209	NetScreens_DrawField	C	107D08 10A570 1B6310 10AD00 10AE98 10A8F8 107B50 10B338 1B4350 1B5F80 1B5F90 1B5FA0 1B5F40 5962B0 1B5F60 1B5FB0
 netwk	0058DAD0	3	Ncm_spr_kill_all	C	
 netwk	0058DAE0	4	Ncm_spr_kill_all_ex_BG	C	
 netwk	0058DAF0	35	Ncm_spr_kill	C	
@@ -12045,7 +12045,7 @@ netwk	005C50D0	41	Img_TexSize	C
 netwk	005C5180	419	parse_png_chunks_and_construct_padded_image_descriptor	left	107AB8 1A4FC0 5C4870 5C3460 5C4910 5C50D0 5C5020
 netwk	005C5810	175	decode_png_rows_to_padded_rgb_alpha_or_eight_bit_indices	left	5C4870 5C4D20
 netwk	005C5AD0	132	load_png_texture	left	5C4640 107D08 19C780 5C5180 5C4880 19C190 18D6D0 18D720 5C5810 5C3270 18D710 19C3A0 5C5CE0 19CB50 19CCB0
-netwk	005C5CE0	127	upload_png_palette_with_clut_swizzle_and_binary_transparency	left	19CA50 19C7D0 18D6D0 18D720 19C940 18D710
+netwk	005C5CE0	127	upload_png_palette_with_clut_swizzle_and_binary_transparency	C	19CA50 19C7D0 18D6D0 18D720 19C940 18D710
 netwk	005C5EE0	83	plBMPSetContextFromImage	C	1A4FC0
 netwk	005C6030	128	copy_bmp_rows_bottom_up	C	
 netwk	005C6230	105	upload_bmp_palette_to_clut	C	19CA50 19C7D0 18D6D0 18D720 19C940 18D710
