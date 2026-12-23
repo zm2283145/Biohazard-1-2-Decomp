@@ -524,6 +524,45 @@ class ReportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 game_rows(payload, 0x1000, 32, [donor])
 
+    def test_function_starts(self):
+        from region_functions import function_starts, unmatched
+        ret, nop, base = 0x03E00008, 0, 0x1000
+
+        def starts(words, table=()):
+            return function_starts(base, struct.pack(f"<{len(words)}I", *words), struct.pack(f"<{len(table)}I", *table))
+
+        body = 0x24020001
+        # An early return that a branch passes does not end a function.
+        self.assertEqual(starts([0x10800003, nop, ret, nop, body, ret, nop, nop, body, ret, nop, nop]), [base, base + 0x20])
+        # A called function can start in the delay slot of a return.
+        self.assertEqual(starts([0x0C000000 | (base + 12) // 4, nop, ret, body, ret, nop]), [base, base + 12])
+        # Padding at the start of a program counts once, as in the Japanese lists.
+        self.assertEqual(starts([nop] * 4 + [body, ret, nop, nop]), [base, base + 0x10])
+        # sltiu, lui, addiu, addu, lw, jr: a two-case switch whose first case returns.
+        end = base + 4 * 14
+        switch = [0x2C810002, 0x3C020000 | end >> 16, 0x24420000 | end & 0xFFFF, 0x00441021, 0x8C420000, 0x00400008, nop,
+                  body, ret, nop, body, ret, nop, nop]
+        cases = [base + 28, base + 40]
+        self.assertEqual(starts(switch, cases + [base + 0x30]), [base])
+        # A verified match wins over a start found inside it.
+        text = struct.pack("<8I", body, ret, nop, nop, body, ret, nop, nop)
+        self.assertEqual(unmatched("game", base, text, b"", [dict(address=base, size=32)]), [])
+        self.assertEqual(unmatched("game", base, text, b"", [dict(address=base, size=12)]), [(base + 16, 16, "original")])
+
+    def test_regional_function_list(self):
+        from region_progress import function_rows
+        spec = dict(sizes={"main": [64, 0], "game": [32, 0], "netdnas": [32, 0]})
+        evidence = dict(modules={"main": dict(address=0x1000)})
+        match = dict(name="one", source="src/a.c", address=0x1000, size=16, status="shared")
+        head = "module,address,size,status\n"
+        groups = function_rows((head + "main,0x1010,48,original\n").encode(), spec, {"main": [match]}, evidence, "US")
+        self.assertEqual([r["name"] for r in groups["main"]], ["one", "us_func_00001010"])
+        self.assertEqual(groups["netdnas"], [])
+        for row in ("main,0x100c,16,original", "main,0x1010,52,original", "main,0x1010,16,shared",
+                    "netdnas,0x1010,16,original", "game,0x1010,16,original", "main,0x1010,0,original"):
+            with self.assertRaises(ValueError):
+                function_rows((head + row + "\n").encode(), spec, {"main": [match]}, evidence, "US")
+
     def test_reject_raw_columns(self):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "test.csv"

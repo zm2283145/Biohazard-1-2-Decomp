@@ -61,11 +61,13 @@ credit and their source files remain incomplete.
   sized labels only, exclude the original handwritten routines and treat 37 assembly routines
   in C files in each main executable as C. ByteMatch leaves those routines out of the C numerator.
 
-The US and PAL gameplay inventories use direct jump and call targets, aligned starts after
-returns and tail calls, and verified link addresses. An unnamed range may include padding or
-more than one function. Outside GAME.BIN the regional reports list verified functions only.
-Unidentified code still contributes to the total code bytes. Use the byte bars for regional
-comparisons. The number of functions remaining outside Japan is unknown.
+The US and PAL function totals are estimates. `tools/region_functions.py` follows each
+function to the last return that no branch or switch passes, and verified links override what
+it finds. Unnamed functions appear as `us_func_` or `pal_func_` with their address. A range may
+include padding. `python -I tools/region_functions.py` compares the method with the Japanese
+lists. DNAS code is scrambled, so the DNAS programs list verified functions only, including
+their copies of the HTTPS library. The table in [PROGRESS.md](../PROGRESS.md) leaves those
+copies out and shows the functions left.
 
 A regional source file earns fully linked credit only when every known function in the
 corresponding Japanese unit links in that release. The regional linkers also verify each
@@ -291,7 +293,7 @@ occupies 0x148 bytes on both discs. Only the linked code earns credit for this c
 
 The private evidence is under `build/us/`, `build/pal/` and `build/regions/`. Staging reads
 the corresponding discs and evidence. It writes function metadata and hashes to the regional
-CSVs, `*.objects.json`, `us.json` and `pal.json` under `config/progress/`. The Japanese and
+CSVs, `*.functions.csv`, `*.objects.json`, `us.json` and `pal.json` under `config/progress/`. The Japanese and
 regional manifests record each linked switch table by function, address and size. A function
 can own more than one table. The verifier checks the bounds and excludes overlaps.
 The two staging flags can run separately. Rebuild both regions whenever the shared inputs
@@ -302,6 +304,34 @@ For a fresh Linux build from a Windows checkout in WSL, run
 There, run `python tools/bytematch.py stage` followed by
 `python tools/region_progress.py --stage-us --stage-pal`. The older `--us` option still
 checks just the Japanese and US releases.
+
+### How the US and PAL functions are counted
+
+There are two function counts, and they differ on purpose.
+
+- **ByteMatch** counts every function in the report, as it does for Japan. That includes
+  hand-written routines and the verified copies of the HTTPS library inside DNAS.
+- **The US and PAL table in [PROGRESS.md](../PROGRESS.md)** follows the rules of the Japanese
+  tables beside it. It leaves out hand-written routines and those library copies.
+
+| Number | Where it comes from |
+| --- | --- |
+| Matching | Measured. Each function is linked and compared with the disc. |
+| Total outside DNAS | Estimated. `tools/region_functions.py` finds the starts by following the code. |
+| DNAS total | Assumed from the Japanese lists: 29 in netdnas (File 1) and 9 in insdnas (File 2). |
+| Left | The total less the matching functions, so also an estimate. |
+
+An estimated total is fixed for a disc, apart from a start that a new match shows to be wrong.
+`--stage-us --stage-pal` together update the matching numbers, write the unmatched functions to
+`config/progress/<version>.functions.csv` and rewrite the PROGRESS.md table. Commit all of them.
+In a rebase conflict, take either side of the generated files and run the staging steps again.
+The evidence records a hash of the tools, so rerun `us_gameplay.py` after changing
+`region_functions.py` or `region_progress.py`.
+
+To check the method itself, run `python -I tools/region_functions.py` with both Japanese discs
+in `orig/`. It prints the functions missed and the extra ones for each program. Most of the
+extra ones in File 2 follow a jump through a table, where the Japanese list seems to count two
+functions as one.
 
 ### Where the regional gaps are
 

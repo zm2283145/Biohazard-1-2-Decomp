@@ -51,6 +51,7 @@ address,size,name,source
 0x5723a0,512,Leechman_SpawnLeechEffects,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x5725a0,232,spawn_effect_b9_burst,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x572690,80,Effect_RunStepOrEndIfTargetGone,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
+0x5726e0,16,,
 0x5726f0,220,func_005426E0,src/game/not_sorted_yet/not_sorted_yet.c
 0x5727d0,544,,
 0x5729f0,44,Effect_FreePartsAndSlotB,src/game/not_sorted_yet/not_sorted_yet_27.c
@@ -1122,7 +1123,8 @@ address,size,name,source
 0x5d2c00,680,Caterpillar_WaitCrawlAndRest,src/game/enemies/caterpillar/caterpillar_flinch_back.c
 0x5d2eb0,152,Caterpillar_StartIdle,src/game/enemies/caterpillar/caterpillar.c
 0x5d2f50,276,Caterpillar_SpitShot,src/game/enemies/caterpillar/caterpillar.c
-0x5d3070,384,,
+0x5d3070,32,,
+0x5d3090,352,,
 0x5d31f0,424,Caterpillar_WaitAndDropIn,src/game/enemies/caterpillar/caterpillar_flinch_back.c
 0x5d33a0,484,Caterpillar_FlinchBack,src/game/enemies/caterpillar/caterpillar_flinch_back.c
 0x5d3590,896,Caterpillar_DieAndShrink,src/game/enemies/caterpillar/caterpillar_flinch_back.c
@@ -1286,7 +1288,8 @@ address,size,name,source
 0x5e2160,380,Crow_DropAndTakeOff,src/game/enemies/crow/perch_and_landing.c
 0x5e22e0,1408,,
 0x5e2860,388,Crow_GlideToSentPose,src/game/enemies/crow/crow.c
-0x5e29f0,1520,,
+0x5e29f0,32,,
+0x5e2a10,1488,,
 0x5e2fe0,1376,,
 0x5e3540,132,Crow_FindFloorBelow,src/game/enemies/crow/crow_idle_steps_and_helpers.c
 0x5e35d0,792,Crow_PeckGrabbedPlayer,src/game/enemies/crow/actions.c
@@ -1589,7 +1592,8 @@ address,size,name,source
 0x5fa7f0,1352,Moth_FlyAndPerch,src/game/enemies/giant_moth/moth_die_in_air_f1.c
 0x5fad40,1872,,
 0x5fb490,376,Moth_GlideToSentPose,src/game/enemies/giant_moth/moth_f1.c
-0x5fb610,816,,
+0x5fb610,32,,
+0x5fb630,784,,
 0x5fb940,72,Moth_Hurt,src/game/enemies/giant_moth/moth_f1.c
 0x5fb990,488,Moth_HurtOnWall,src/game/enemies/giant_moth/moth_f1.c
 0x5fbb80,512,Moth_KnockedOffWall,src/game/enemies/giant_moth/moth_f1.c
@@ -1710,6 +1714,7 @@ address,size,name,source
 0x606b70,8,Dog_EmptyMoveStep14,src/game/enemies/dog/dog.c
 0x606b80,424,Dog_GlideToSentPose,src/game/enemies/dog/dog_wait_and_glide.c
 0x606d30,68,Dog_Attack,src/game/enemies/dog/dog_action_dispatchers.c
+0x606d80,1104,,
 0x6071d0,328,Dog_LungeAndGrabStep,src/game/enemies/dog/dog.c
 0x607320,704,Dog_BiteHeldTarget,src/game/enemies/dog/actions_f1.c
 0x6075e0,108,Dog_RunHurtAction,src/game/enemies/dog/dog_action_dispatchers.c
@@ -1856,6 +1861,7 @@ address,size,name,source
 0x613090,508,AlphaHunter_WaitForEventFlag,src/game/enemies/alpha_hunter/alpha_hunter_2.c
 0x613290,868,AlphaHunter_RiseAndDropIn,src/game/enemies/alpha_hunter/hops.c
 0x613600,32,AlphaHunter_RunEntranceAction,src/game/enemies/alpha_hunter/alpha_hunter.c
+0x613620,1392,,
 0x613b90,276,AlphaHunter_AppearAtStoredPlace,src/game/enemies/alpha_hunter/alpha_hunter_door_and_stagger.c
 0x613cb0,8,AlphaHunter_EntranceStep2,src/game/enemies/alpha_hunter/alpha_hunter_move_action.c
 0x613cc0,1712,,
@@ -2276,9 +2282,12 @@ address,size,name,source
 0x640870,8,Enemy_ZeroHandlerA,src/game/enemies/common_update/common_update.c
 0x640880,8,Enemy_EmptyHandlerA,src/game/enemies/common_update/common_update.c
 0x640890,32,Enemy_CanSlideToSavedPose,src/game/enemies/common_update/common_update.c
-0x6408b0,48,,
-0x6408e0,48,,
-0x640910,48,,
+0x6408b0,32,,
+0x6408d0,16,,
+0x6408e0,32,,
+0x640900,16,,
+0x640910,32,,
+0x640930,16,,
 0x640940,32,,
 0x640960,8,Enemy_UnusedFrameHookOne,src/online/game_session/keeping_players_in_step/enemy_messages.c
 0x640970,8,Enemy_UnusedFrameHookTwo,src/online/game_session/keeping_players_in_step/enemy_messages.c
@@ -2732,7 +2741,8 @@ address,size,name,source
 0x677580,496,actor_action_one_state62_class,src/game/player/player_5.c
 0x677770,1332,Char_WalkThroughDoorAndLeave,src/game/player/player_5.c
 0x677cb0,1056,,
-0x6780d0,1392,,
+0x6780d0,48,,
+0x678100,1344,,
 0x678640,1316,Char_StepAim,src/game/weapons/aiming_and_firing.c
 0x678b70,1172,Char_StepFire,src/game/weapons/aiming_and_firing.c
 0x679010,1892,Char_StepStyleShot,src/game/weapons/aiming_and_firing.c
@@ -4284,6 +4294,7 @@ address,size,name,source
 0x6ee080,100,SeveredArms_StartIdlePhase,src/game/enemies/severed_arms/severed_arms.c
 0x6ee0f0,184,tick_actor_6edec0_idle_timer_sound,src/game/enemies/severed_arms/severed_arms.c
 0x6ee1b0,56,tick_actor_6edec0_primary_one_states,src/game/enemies/severed_arms/severed_arms.c
+0x6ee1f0,16,,
 0x6ee200,128,tick_actor_6edec0_delayed_near_link,src/game/enemies/severed_arms/severed_arms.c
 0x6ee280,64,dispatch_actor_6edec0_primary_two_only,src/game/enemies/severed_arms/severed_arms.c
 0x6ee2c0,32,SeveredArms_ReachOutStep,src/game/enemies/severed_arms/severed_arms.c
@@ -4299,6 +4310,7 @@ address,size,name,source
 0x6ee830,72,SeveredArms_Hurt,src/game/enemies/severed_arms/severed_arms.c
 0x6ee880,212,SeveredArms_HurtStep,src/game/enemies/severed_arms/severed_arms.c
 0x6ee960,32,func_006BBAA0,src/game/enemies/severed_arms/severed_arms.c
+0x6ee980,16,,
 0x6ee990,32,SeveredArms_Reset,src/game/enemies/severed_arms/severed_arms.c
 0x6ee9b0,108,SeveredArms_ResetStep,src/game/enemies/severed_arms/severed_arms.c
 0x6eea20,76,func_006BBB60,src/game/enemies/severed_arms/severed_arms_2.c
@@ -4371,7 +4383,8 @@ address,size,name,source
 0x6f68d0,460,Thanatos_PlaceAtRoomEntry,src/game/enemies/thanatos/thanatos_5.c
 0x6f6aa0,484,func_006C3940,src/game/enemies/thanatos/thanatos_5.c
 0x6f6c90,176,Thanatos_PauseAfterEntryStep,src/game/enemies/thanatos/thanatos_pick_calm_action.c
-0x6f6d40,448,,
+0x6f6d40,96,,
+0x6f6da0,352,,
 0x6f6f00,352,,
 0x6f7060,276,tick_actor_6f18a0_primary_three_fixed,src/game/enemies/thanatos/thanatos_3.c
 0x6f7180,564,Thanatos_StaggerAndHold,src/game/enemies/thanatos/thanatos_stagger_and_hold.c

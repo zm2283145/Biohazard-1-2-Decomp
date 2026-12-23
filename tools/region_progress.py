@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import bytematch
+import region_functions
 import region_objects
 from bytematch import OUT, validate
 from outbreak_regions import VERSIONS, loaded_sections, unpack
@@ -24,6 +25,12 @@ REGIONS = {
     for region in ("US", "PAL")
 }
 FIELDS = ("address", "size", "name", "source")
+FUNCTION_FIELDS = ("module", "address", "size", "status")
+TITLES = {
+    "SLUS_207.65_v1.01": "US File 1 v1.01", "SLUS_207.65_v2.00": "US File 1 v2.00", "SLES_515.89": "PAL File 1",
+    "SLUS_209.84": "US File 2", "SLES_533.19": "PAL File 2",
+}
+TABLE = re.compile(r"(?<=<!-- region progress -->\n).*?(?=<!-- /region progress -->)", re.S)
 
 
 def baseline(spec, gameplay=(), incomplete=(), objects=None, tables=None, base=None, object_tables=None):
@@ -71,8 +78,11 @@ def game_starts(base, text):
     return starts
 
 
-def inventory(base, text, matches):
-    """Fill gaps between linked functions with provisional ranges from the overlay."""
+def inventory(base, text, matches, starts=None):
+    """Fill gaps between linked functions with provisional ranges from the overlay.
+
+    starts, when given, are boundaries found by region_functions.py outside the linked functions.
+    """
     linked = {}
     for match in matches:
         start, size = match["address"], match["size"]
@@ -80,7 +90,7 @@ def inventory(base, text, matches):
                 or start % 16 or size % 4 or not base <= start < start + size <= base + len(text)):
             raise ValueError("invalid gameplay link range")
         linked[start] = match
-    starts = sorted(game_starts(base, text) | linked.keys())
+    starts = sorted((game_starts(base, text) if starts is None else set(starts)) | linked.keys())
     stream = io.StringIO()
     writer = csv.writer(stream, lineterminator="\n")
     writer.writerow(FIELDS)
@@ -129,23 +139,79 @@ def game_rows(payload, base, size, donors, region="US"):
     return rows, incomplete
 
 
+def function_rows(payload, spec, objects, evidence, region):
+    """Add the functions without a match to each program's verified ones. They earn no credit."""
+    reader = csv.DictReader(io.StringIO(payload.decode()))
+    if reader.fieldnames != list(FUNCTION_FIELDS):
+        raise ValueError("invalid function list columns")
+    groups = {name: list(objects.get(name, ())) for name in spec["sizes"] if name != "game"}
+    for row in reader:
+        module, status = row["module"], row["status"]
+        address, size = int(row["address"], 16), int(row["size"])
+        if (None in row or module not in groups or module in region_functions.DNAS
+                or status not in ("original", "handwritten") or address % 4 or size <= 0 or size % 4):
+            raise ValueError(f"bad function range on line {reader.line_num}")
+        groups[module].append(dict(address=address, size=size, name=f"{region.lower()}_func_{address:08X}",
+                                   source="", status=status))
+    for module, rows in groups.items():
+        rows.sort(key=lambda r: r["address"])
+        base = evidence["modules"].get(module, {}).get("address", rows[0]["address"] if rows else 0)
+        end = base
+        for row in rows:
+            if row["address"] < end:
+                raise ValueError(f"{module}: overlapping function at {row['address']:#x}")
+            end = row["address"] + row["size"]
+        if end > base + spec["sizes"][module][0]:
+            raise ValueError(f"{module}: function outside the program")
+    return groups
+
+
+def function_list(retail, evidence):
+    """Functions of a disc outside GAME.BIN and DNAS that no verified link covers."""
+    stream = io.StringIO()
+    writer = csv.writer(stream, lineterminator="\n")
+    writer.writerow(FUNCTION_FIELDS)
+    for module, (base, text, data) in retail.items():
+        if module != "game" and module not in region_functions.DNAS:
+            matches = evidence["modules"].get(module, {}).get("matches", [])
+            for address, size, status in region_functions.unmatched(module, base, text, data, matches):
+                writer.writerow((module, hex(address), size, status))
+    return stream.getvalue().encode()
+
+
+def progress_table(counts):
+    """PROGRESS.md's rows for {version: {module: (functions, matching)}}."""
+    lines = ["| Disc | Functions (estimate) | Matching | Left (estimate) | Gameplay matching | Gameplay left (estimate) |",
+             "|---|---|---|---|---|---|"]
+    for version, modules in counts.items():
+        cells = []
+        for total, matching in (map(sum, zip(*modules.values())), modules["game"]):
+            cells.append((f"{total:,}", f"{matching:,} ({100 * matching / total:.1f}%)", f"{total - matching:,}"))
+        everything, game = cells
+        lines.append(f"| {TITLES[version]} | {' | '.join(everything)} | {game[1]} | {game[2]} |")
+    return "\n".join(lines) + "\n"
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
 def gameplay_tools():
     return {name: digest((ROOT / "tools" / name).read_bytes().replace(b"\r\n", b"\n"))
-             for name in ("us_gameplay.py", "outbreak_regions.py", "region_progress.py")}
+             for name in ("us_gameplay.py", "outbreak_regions.py", "region_functions.py", "region_progress.py")}
 
 
-def verified_inventory(version, inputs, base, text, overlay, evidence):
+def verified_inventory(version, inputs, base, text, overlay, evidence, data=None):
     expected = dict(version=version, module="game", inputs=inputs, tools=gameplay_tools(), address=base,
                     overlay_sha256=overlay, text_sha256=digest(text))
     if set(evidence) != set(expected) | {"matches", "tables"} or any(evidence.get(k) != v for k, v in expected.items()):
         raise ValueError(f"{version}: stale or incorrect regional gameplay link")
     if any(set(m) != set(FIELDS) for m in evidence["matches"]):
         raise ValueError(f"{version}: unexpected gameplay metadata")
-    return inventory(base, text, evidence["matches"])
+    matches = evidence["matches"]
+    starts = None if data is None else [
+        a for a, _, _ in region_functions.unmatched("game", base, text, data, matches)]
+    return inventory(base, text, matches, starts)
 
 
 def regional_reports(region, stage, discs, inputs):
@@ -157,16 +223,16 @@ def regional_reports(region, stage, discs, inputs):
     old = {} if stage else json.loads(path.read_text())
     if not stage and (set(old) != set(manifest) | set(versions) or any(old[k] != v for k, v in manifest.items())):
         raise ValueError(f"{region} inputs changed, rebuild gameplay and stage progress")
-    pending, reports = {}, {}
+    pending, reports, counts = {}, {}, {}
     for version in versions:
         spec = VERSIONS[version]
         audit = PROGRESS / (version + ".csv")
         if version in discs:
-            base, text, _ = discs[version]["game"]
+            base, text, data = discs[version]["game"]
             overlay = digest(unpack((ROOT / "orig" / version / "BIN/2.DAT").read_bytes()))
         if stage:
             evidence = json.loads((ROOT / "build" / region.lower() / version / "matches.json").read_text())
-            payload = verified_inventory(version, inputs, base, text, overlay, evidence)
+            payload = verified_inventory(version, inputs, base, text, overlay, evidence, data)
             pending[audit] = payload
             tables = evidence["tables"]
         else:
@@ -188,14 +254,19 @@ def regional_reports(region, stage, discs, inputs):
         object_tables = {name: (group["address"], group.get("tables", []))
                          for name, group in evidence["modules"].items()}
         metadata = encode(evidence)
+        listing = PROGRESS / (version + ".functions.csv")
+        found = function_list(discs[version], evidence) if stage else listing.read_bytes()
         if stage:
             pending[target] = metadata
+            pending[listing] = found
+        objects = function_rows(found, spec, objects, evidence, region)
+        counts[version] = region_functions.totals({"game": rows, **objects})
         if not isinstance(tables, list):
             raise ValueError(f"{version}: missing gameplay table records")
         doc = baseline(spec, rows, incomplete | partial, objects, tables, base, object_tables)
         reports[version] = doc
         manifest[version] = dict(address=base, overlay_sha256=overlay, retail=spec["files"]["BIN/2.DAT"],
-                                 audit=digest(payload), objects=digest(metadata), report=digest(encode(doc)),
+                                 audit=digest(payload), objects=digest(metadata), functions=digest(found), report=digest(encode(doc)),
                                  tables=tables)
         if not stage and old[version] != manifest[version]:
             raise ValueError(f"{version}: verification metadata or report changed")
@@ -203,7 +274,7 @@ def regional_reports(region, stage, discs, inputs):
         for audit, payload in pending.items():
             audit.write_bytes(payload)
         path.write_bytes((json.dumps(manifest, indent=2) + "\n").encode())
-    return reports
+    return reports, counts
 
 
 def encode(doc):
@@ -213,7 +284,7 @@ def encode(doc):
 def generate(verify=False, stage=()):
     """Stage only the requested regions. With no staging flags, reproduce all reports."""
     inputs = bytematch.input_digest()
-    reports = {}
+    reports, counts = {}, {}
     for region, versions in REGIONS.items():
         if stage and region not in stage:
             continue
@@ -227,14 +298,23 @@ def generate(verify=False, stage=()):
                 if sizes != VERSIONS[version]["sizes"]:
                     raise ValueError(f"{version}: section sizes differ from the disc")
                 discs[version] = retail
-        reports.update(regional_reports(region, bool(stage), discs, inputs))
+        for total, part in zip((reports, counts), regional_reports(region, bool(stage), discs, inputs)):
+            total.update(part)
+    if set(stage) == set(REGIONS):
+        path = ROOT / "PROGRESS.md"
+        page, found = TABLE.subn(lambda _: progress_table(counts), path.read_text(encoding="utf-8"))
+        if found != 1:
+            raise ValueError("PROGRESS.md has no regional table")
+        path.write_text(page, encoding="utf-8", newline="\n")
     for version, doc in reports.items():
         dest = OUT / (version + "_report") / "report.json"
         dest.parent.mkdir(exist_ok=True, parents=True)
         dest.write_bytes(encode(doc))
         m = doc["measures"]
         print(f"{version}: {m['matched_code']}/{m['total_code']} code, {m['matched_data']}/{m['total_data']} data, "
-              f"{m['complete_code']} fully linked bytes, {m['matched_functions']} matched functions")
+              f"{m['complete_code']} fully linked bytes, {m['matched_functions']}/{m['total_functions']} functions")
+        total, matching = map(sum, zip(*counts[version].values()))
+        print(f"    by the rules of PROGRESS.md: {matching:,} of about {total:,} functions match, about {total - matching:,} left")
 
 
 if __name__ == "__main__":

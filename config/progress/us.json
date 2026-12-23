@@ -3,15 +3,17 @@
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
-    "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
+    "region_functions.py": "f1d1bec59daf33c5af5d3d4a60cf7041230643290b5fd85b16713f994748b0ee",
+    "region_progress.py": "dad7f80be06498d6a1c5555d0e688df56e2e9df851aeea40e3e23cd48bc1e09f"
   },
   "SLUS_207.65_v1.01": {
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "82bad0583af0641400f51e689c69ab2390cddb5b9e726986a25a3e86020ba58b",
+    "audit": "a6476619fd1b3f0bb05d096915d8f7e2dba1affac101e4ff60bc41b031808e93",
     "objects": "e5b588d295c5bbf2b4c8e7d234774aaa1fcb37048944ff2f0634fa0e33d9aea6",
-    "report": "adf9669d1182da235165c8c0f420468f6d6dab49ac7ca1d629187a572e68ee0e",
+    "functions": "17e5a631adc1f9935e129f4cefe1946645084a773629a8c43d42cc3155ed2351",
+    "report": "8a43d9834a9b53217ee6d4ef898550b5efac5ab81b20a5b83fcb5ec03ee8d046",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -789,9 +791,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "7331e71eebf2d6507d05b5221cd6b6c27eaed2167d4c547794328a45e5a40a76",
+    "audit": "559c7e39f6d11435fa373ccd1fc9fbe24f89791c307b5232a94212ea4bfc297f",
     "objects": "23c4c73a522f6a2cd73ecb0bcc2c928a34bbf1878bed3ea9ff63aafb4cfe2bea",
-    "report": "d89ae55c6eefab2552e38fd6f671a15c05585458dd72b51de226660237c39b9c",
+    "functions": "d437d8d3b4f233c625b8bb5b9488eb386d6b3c4144948625a8764a46e73825f9",
+    "report": "228825908061df9ef628236f8e03584500d00a19bc2ad7a6c5810888a17096e4",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1564,9 +1567,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "c3521c3e6d5c2d8eb865fa823c8b81b6ac0b5900d82ec71ea99c0bff3ef32ab9",
+    "audit": "c41e362f112ef2f43976161e13d107d658d531bacaea21b664a5417a83f71d88",
     "objects": "e3c4623e6dea30d7f0ba9215def0893e3abebc7a86bb3a6f86220d7cfdc450e3",
-    "report": "8c07304d6fc5aca675197a7e29bb1e2c9552652e452151fc57bd6037646a984e",
+    "functions": "03dc9f06cea45c68d27f54d715e3506ab5fdabe519e998d333d7f7a89baa0b25",
+    "report": "ab73b11eaae5dcffbeafd55cb3804eab52d54556f693b70a346e721c9cab2a8a",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

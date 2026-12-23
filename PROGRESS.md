@@ -41,6 +41,24 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 | Other | 35 / 35 (100.0%) | 0 | 105 / 112 (93.8%) | 7 | 0 / 0 |
 <!-- /progress -->
 
+### US and PAL
+
+<!-- region progress -->
+| Disc | Functions (estimate) | Matching | Left (estimate) | Gameplay matching | Gameplay left (estimate) |
+|---|---|---|---|---|---|
+| US File 1 v1.01 | 14,659 | 11,922 (81.3%) | 2,737 | 3,964 (86.9%) | 595 |
+| US File 1 v2.00 | 14,669 | 11,783 (80.3%) | 2,886 | 3,958 (86.8%) | 601 |
+| US File 2 | 15,710 | 11,006 (70.1%) | 4,704 | 3,542 (67.3%) | 1,723 |
+| PAL File 1 | 9,926 | 8,107 (81.7%) | 1,819 | 3,655 (80.6%) | 877 |
+| PAL File 2 | 15,339 | 10,045 (65.5%) | 5,294 | 3,309 (62.8%) | 1,960 |
+<!-- /region progress -->
+
+These discs have no function list, so the totals are estimates. `tools/region_functions.py` finds where each function
+starts by following the code. On the Japanese discs the same method lands within 20 functions of the lists above.
+Hand-written functions and the second copies of the HTTPS library inside DNAS are left out here too. DNAS's own functions
+(at most 38 per disc) are taken from the Japanese lists, because that code is scrambled. PAL File 1 has no online programs.
+`tools/region_progress.py` writes the table when both regions are staged.
+
 ## Left to do
 
 1. Capcom's game code: gameplay, enemies, items, rooms and scenarios. Most of the remaining work.
