@@ -270,6 +270,7 @@ Drafts that do not match the game yet: `func_006B4470` (a player's panel on the 
 | `remember_far_player_position` | Records another player's room, position and a 90-frame wait for the map display |
 | `func_006AE3D0` | Clears 0x174 bytes of an object and marks it as in use |
 | `func_006AE410` | Returns a counter minus one |
+| `func_006AE420` | Opens the status menu in a mode (the items, the map, the next page, a file or the files) for a player, after clearing the timed messages and hiding the virus meter |
 | `func_006AEE70` | Stores in D_00723F98 the byte at offset 0x10 of the item info for an inventory slot (0 when the slot is empty); base == NULL selects the current inventory's ... |
 | `item_shows_count` | Decides from the mode flags and the content id whether an inventory entry's detail is shown: the low ids and a few special ones follow the flags, some id ... |
 | `draw_menu_backdrop_and_border` | Draws the interface background and its four 16-pixel border rectangles |
