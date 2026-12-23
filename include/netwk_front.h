@@ -167,13 +167,13 @@ typedef struct {
     s8 unkF16[50];                  /* 0xF16 */
 } NetChatLog;
 
-/* a player's character record in the match data (0x820 bytes each) */
+/* a player's character record in the match data (0x820 bytes each; 0x830 in US File 1, whose names are 0x20) */
 typedef struct {
     s8 state;                       /* 0x00 */
     u8 unk1;
     u8 unk2;
     u8 unk3;
-    char name[0x10];                /* 0x04 */
+    char name[US_F1(0x20, 0x10)];   /* 0x04 */
     s32 sent;                       /* 0x14: bytes of unk20 sent (send_match_data_to_members) */
     u8 unk18[4];
     s32 unk1C;                      /* 0x1C */
@@ -184,14 +184,14 @@ typedef struct {
 typedef struct NetListedView {
     u8 unk0[0x448 + BY_GAME(0, 4)];
     s8 unk448;                      /* 0x448: the listed room picked */
-    u8 unk449[0x496 - 0x449];
+    u8 unk449[0x496 - 0x449 + NETFRONT_US(BY_GAME(8, 0))]; /* US File 1's 8 more start at 0x45D (NFU) */
     s8 unk496;                      /* 0x496 */
     s8 unk497;                      /* 0x497: the member being sent our data */
-    u8 unk498[0x8D6 - 0x498 + BY_GAME(0, 0x25) + NETFRONT_US(8)];
+    u8 unk498[0x8D6 - 0x498 + BY_GAME(0, 0x25) + NETFRONT_US(BY_GAME(0, 8))];
     s8 choice;                      /* 0x8D6: the menu entry (func_005B2380) */
     s8 cur;                         /* 0x8D7: the room shown */
     s8 unk8D8;                      /* 0x8D8 */
-    u8 unk8D9[0x19DC - 0x8D9 + BY_GAME(0, 0x21F) + NETFRONT_US(BY_GAME(0x50, 0x70))];
+    u8 unk8D9[0x19DC - 0x8D9 + BY_GAME(0, 0x21F) + NETFRONT_US(BY_GAME(0x1F0, 0x70))]; /* own: SLUS_207.65 0x1BD4 */
     char own[0x10];                 /* 0x19DC: compared with the rooms' names to find ours (func_005B2C10) */
     u8 unk19EC[0x1AC0 - 0x19EC];
     s16 unk1AC0;                    /* 0x1AC0: copied to the front work's unkC (take_match_characters) */

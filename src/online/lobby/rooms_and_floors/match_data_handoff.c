@@ -21,6 +21,8 @@ int strcmp(const char *, const char *);
 
 #define HANDOFF_RECS ((NetPlayerRec *)(D_003065F4[0] + VER(0xD8588, 0xC3048)))
 #define HANDOFF_MSG VER(0x17640, 0x2100)                /* the message being sent */
+/* The match data goes out in blocks of 0x40 bytes (0x20 in US File 1, whose chat binary is smaller). */
+#define HANDOFF_CHUNK US_F1(0x20, 0x40)
 
 /* Sends our match data to the other members, 0x40 bytes a message (its sub-step is the front end's unk12): waits
    for a member who is ready (state 1), picks the first one who is ready or part way through (state 2), and sends
@@ -56,13 +58,13 @@ void send_match_data_to_members(NetFrontWork *w) {
                     w->unk12++;
                     q->state = 2;
                     q->sent = 0;
-                    q->unk1C = 0x40;
+                    q->unk1C = HANDOFF_CHUNK;
                     break;
                 } else if (q->state == 2) {
                     l->unk497 = i;
                     w->unk12++;
                     q->state = 2;
-                    q->unk1C = 0x40;
+                    q->unk1C = HANDOFF_CHUNK;
                     break;
                 }
             }
@@ -88,7 +90,7 @@ void send_match_data_to_members(NetFrontWork *w) {
         msg[0] = 1;
         src = p->unk20;
         src += q->sent;
-        q->sent += 0x40;
+        q->sent += HANDOFF_CHUNK;
         if (q->sent >= 0x800) {
             msg[1] = 0;
             w->unk12 = 10;
@@ -98,9 +100,10 @@ void send_match_data_to_members(NetFrontWork *w) {
             w->unk12 = 4;
             msg += 2;
         }
-        msg[0] = 0x40;
-        memcpy(msg + 1, src, 0x40);
-        cnLBS_Send_ChatBinaryTU(q->name, D_003065F4[0] + HANDOFF_MSG, 0x4C, advance_screen_sub_step);
+        msg[0] = HANDOFF_CHUNK;
+        memcpy(msg + 1, src, HANDOFF_CHUNK);
+        cnLBS_Send_ChatBinaryTU(q->name + NET_KEY_OFS, D_003065F4[0] + HANDOFF_MSG, 0xC + HANDOFF_CHUNK,
+                                advance_screen_sub_step);
         break;
     case 4:
     case 10:
