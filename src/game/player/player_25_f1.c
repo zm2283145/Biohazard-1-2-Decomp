@@ -221,7 +221,6 @@ s32 tick_actor_related_record_retry_sequence_candidate(Npc *n, u8 *c);
 s32 publish_zero_actor_transition_payload_candidate(u8 id);
 s32 pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(Npc *n, s32 a);
 s32 roll_relocation_timers(void);
-s32 func_0069C4C0(s32 a, s32 b);
 
 #ifdef NON_MATCHING   /* 1 word differs: after the first switch the original jumps to a shared return-0 with a nop, mine fills the delay slot with the return-0 load */
 
@@ -847,6 +846,178 @@ void classify_command_admission(Npc *n) {
     pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);
 }
 
+/* What the spider relocation wants of a room at each try, loosest last: 1 a free resource, 2 a player there, 4 one
+   of them flagged 2. */
+typedef struct {
+    u8 m[5];
+} RelocMasks;
+
+/* One row of the wait table: how many wait units the pick is worth and its weight in the roll. */
+typedef struct {
+    s8 mult;
+    s8 weight;
+} RelocWaitRow;
+
+/* The two timers of the record that is relocated. */
+typedef struct {
+    u8 pad0[0x14];
+    s16 waitTime;    /* 0x14 */
+    s16 refreshTime; /* 0x16 */
+} RelocTimers;
+
+extern RelocMasks D_0023B0D8;
+extern RelocWaitRow D_0023B0D0[4];
+extern s8 D_006FD0A0[];         /* the rooms it may go to, ended by a value of 0 or less */
+extern s8 D_0048BF88[];
+extern u8 D_0048C01E[];         /* how many set records there are */
+extern u8 gOptionsHalfRate[];
+/* D_0048AC10 as this sees it: the bits of the scene flags that are set, at 0xFB0. */
+typedef struct {
+    u8 pad0[0xFB0];
+    u32 setBits[1];
+} SceneFlagsView;
+
+extern s32 D_0023BE14;
+extern EnemySet gEnemySets[];
+s32 Room_RemoveFirstResource3200(s32 room);
+s32 Leechman_IsRoomClosed(u8 flag, s32 room);
+s8 find_unowned_flagged_resource_id_by_group_and_content_candidate(u8 group, s32 content);
+s32 Char_IsOutOfGame(DrawObjFull *o, s32 a);
+u16 random_number(s32 n);
+u8 Leechman_PickSpawnPoint(s32 room, s8 mode);
+s8 Leechman_GetSpawnPoint(f32 *out, u8 room, s8 index);
+void EnemySet_MoveToRoomAndTell(EnemySet *rec, s32 room, f32 *pos, s32 value);
+
+s32 func_0069C4C0(EnemySet *e, RelocTimers *r);
+
+#ifdef NON_MATCHING   /* 33 of 319 words, all register choice: the original keeps the record in s1, the room
+                         index in s3 and the timers in s4 (here s4, s1 and s3) */
+
+/* When the record's wait runs out, moves its leechman (type 0x1B) to another room on the list: the first try that
+   finds rooms with fewer than two other leechmen, open, and with what the try's mask asks of them, then a random one of
+   those. It also restarts the wait from the weighted table, and the resource refresh time. Returns 1 when it moved
+   it.
+   File 1 only. */
+s32 func_0069C4C0(EnemySet *e, RelocTimers *r) {
+    s32 f;
+    RelocMasks masks = D_0023B0D8;
+    f32 pos[4];
+    u8 flags[0x20];
+    u8 rooms[0x20];
+    s8 count[0x24];
+    EnemySet *s;
+    s32 i;
+    s32 j;
+    DrawObjFull *p;
+    s32 try;
+    s32 n;
+    s8 mode;
+    s32 roll;
+    u8 room;
+    s32 point;
+
+    if (D_0048BF88[0] != 0) {
+        return 0;
+    }
+    if (e->unk2E == 0) {
+        return 0;
+    }
+    if (r->refreshTime > 0) {
+        if (--r->refreshTime == 0) {
+            if (Room_RemoveFirstResource3200(e->room)) {
+                r->refreshTime = gOptionsHalfRate[0] ? 0x4B0 : 0x960;
+            }
+        }
+    }
+    if (--r->waitTime > 0) {
+        return 0;
+    }
+    s = gEnemySets;
+    memset(count, 0, sizeof(count));
+    for (i = 0; i < D_0048C01E[0]; i++, s++) {
+        if (s != e && s->type == 0x1B && (((SceneFlagsView *)&D_0048AC10)->setBits[(u32)s->flag >> 5] & (1 << (s->flag & 0x1F))) && s->room < 0x24) {
+            count[s->room]++;
+        }
+    }
+    memset(flags, 0, sizeof(flags));
+    for (j = 0; D_006FD0A0[j] > 0; j++) {
+        if ((s8)Leechman_IsRoomClosed(e->flag, D_006FD0A0[j])) {
+            continue;
+        }
+        if (count[D_006FD0A0[j]] >= 2) {
+            continue;
+        }
+        f = 0;
+        if (find_unowned_flagged_resource_id_by_group_and_content_candidate(D_006FD0A0[j], 0x3200) > 0) {
+            f |= 1;
+        }
+        p = gPlayers;
+        for (i = 0; i < D_0023BE14; i++, p++) {
+            if (p->active != 0 && Char_IsOutOfGame(p, 0) == 0 && p->room == D_006FD0A0[j]) {
+                f |= 2;
+                if (FIELD(p, u32, 0xBA0) & 2) {
+                    f |= 4;
+                }
+            }
+        }
+        flags[j] = f;
+    }
+    for (try = 0; try < 5; try++) {
+        n = 0;
+        for (j = 0; D_006FD0A0[j] > 0; j++) {
+            if ((s8)Leechman_IsRoomClosed(e->flag, D_006FD0A0[j])) {
+                continue;
+            }
+            if (count[D_006FD0A0[j]] >= 2) {
+                continue;
+            }
+            if ((masks.m[try] & flags[j]) == masks.m[try]) {
+                rooms[n++] = D_006FD0A0[j];
+            }
+        }
+        if (n > 0) {
+            mode = try;
+            goto found;
+        }
+    }
+    return 0;
+found:
+    roll = (s8)(random_number(1) % 100);
+    for (i = 0; i < 4; i++) {
+        roll = (s8)(roll - D_0023B0D0[i].weight);
+        if (roll < 0) {
+            r->waitTime = (s16)(gOptionsHalfRate[0] ? 0x1E : 0x3C) * D_0023B0D0[i].mult;
+            break;
+        }
+    }
+    room = rooms[random_number(1) % n];
+    if (e->room == room) {
+        return 0;
+    }
+    if (Leechman_IsRoomClosed(e->flag, room)) {
+        return 0;
+    }
+    if (count[room] >= 2) {
+        return 0;
+    }
+    point = Leechman_PickSpawnPoint(room, mode);
+    if (point >= 0) {
+        if (Leechman_GetSpawnPoint(pos, room, point) == 0) {
+            return 0;
+        }
+        EnemySet_MoveToRoomAndTell(e, room, pos, point);
+        if (masks.m[mode] & 1) {
+            r->refreshTime = gOptionsHalfRate[0] ? 0x4B0 : 0x960;
+        }
+        if (!(masks.m[mode] & 2)) {
+            r->waitTime = gOptionsHalfRate[0] ? 0x384 : 0x708;
+        }
+        return 1;
+    }
+    return 0;
+}
+#endif
+
 /* While the gate byte is 0, mode 0 rolls the relocation timers and mode 1 runs func_0069C4C0; returns the result, or
    0.
    File 1 only. */
@@ -865,7 +1036,7 @@ s32 dispatch_record_relocation_queries_when_auxiliary_gate_zero_candidate(s32 a,
         if (gate & 0xFF) {
             return ret;
         }
-        ret = func_0069C4C0(a, b);
+        ret = func_0069C4C0((EnemySet *)a, (RelocTimers *)b);
         return ret;
     }
     return ret;
