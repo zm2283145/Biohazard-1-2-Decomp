@@ -340,7 +340,32 @@ first:
 
 - The US lobby client (`include/online/cnet_outbreak.h`, the cnlbs code in netwk) has a
   very different work area in US, with member sizes such as 0x160 against 0x440. About 250
-  functions wait on a mapped US layout.
+  functions wait on a mapped US layout. It is a newer library build: its function order and
+  bodies differ too, so it needs fresh decompilation of the US code, not a layout macro.
+  Many lobby screens already link exactly in US but stay uncredited because their only
+  call into this library has no second witness (cnLBS_Send_ChatBinaryTU for
+  send_match_data_to_members, cnLBS_Get_RoomMemberList for func_005AD680, the
+  cnLBS_RoomEntry and func_0055B020 calls of func_005AE130).
+- The US File 1 lobby screens are mapped with `NFU()`, `US_F1()`, `NETFRONT_US()` and the
+  layout macros of `include/netwk_ver.h`, `netwk_front.h` and `capcom/net_save.h`. In
+  SLUS_207.65, ids are 0x10 bytes and keyed by their second half (`NET_ID_LEN`,
+  `NET_KEY_OFS`), friend rows are 0x38 bytes, room records 0x3B0, the save is 0x1D7C bytes,
+  results are passed by address (`NET_RES`), and a new step runs before each leave request
+  (`func_us_00580420`, `NET_ROOMS_STEP`). To find the next candidates, look for lobby
+  functions whose shape matches in US but are not yet credited. Then diff each against the
+  US code and read why the placement refused it. Some known near misses still differ in
+  code, not layout:
+  - func_00540240 calls another function in US.
+  - start_game_from_lobby and clr_move_work call main's 0x1B4A20, which has no US name yet.
+  - init_member_id_keyboard passes different SoftKeyboard_set arguments.
+  - LoginPad_Held reads its pad at 0x10, not 0x8.
+  - SessionSlot_RunPick, draw_settings_screen, func_005429B0, run_chat_line and Html_Comment
+    are 7 to 20% longer.
+  - Avatar_RunEntry has a different switch.
+  - func_005A3A40 differs only in its register allocation.
+- Lobby passes that built exactly but gained nothing on their own: the match-data hand-off
+  layout (waiting on its library call) and centring the US text in draw_tagged_text_modal
+  and func_00552880 (`* US_F1(0xA, 0x14) / 2 / 2`; set aside).
 - PAL main replaces the memory card, libmc2 and font code. The US and PAL demo overlay
   (menus, collection screens) differs in code, and its string tables moved by uneven
   amounts.
