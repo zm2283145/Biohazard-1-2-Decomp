@@ -1478,9 +1478,7 @@ u32 D_005F1160[12] = {
 
 /* D_005F1190 is the jump table of TopInfo_StepNotice, built from C. */
 
-u32 D_005F11B0[8] = {
-    0x0054AE30U, 0x0054AF60U, 0x0054AF8CU, 0x0054AF9CU, 0x0054B00CU, 0x0054B01CU, 0x0054B050U, 0x0054B0FCU,
-};
+/* D_005F11B0 is the jump table of coordinate_profile_dictionary_and_avatar_scene_entry, built from C. */
 
 u32 D_005F2B30[4] = {
     (u32)f2_D_00643325, 0x00000000U, 0x93817325U, 0x00000000U,

@@ -46,14 +46,12 @@ push_actor_pair_apart  # try.py: 221 of 245 instructions differ (244 here)
 apply_model_style_override_and_advance_interaction_records_candidate  # try.py: 81 of 83 instructions differ (70 here)
 apply_owned_resource_effect_by_exact_template_mask_candidate  # try.py: 79 of 102 instructions differ (106 here)
 Enemy_SwitchTargetToAttacker  # try.py: 94 of 156 instructions differ (149 here)
-Licker_ChooseNextAction  # try.py: 94 of 96 instructions differ (100 here)
 GiantSpider_StartRandomIdle  # try.py: 35 of 42 instructions differ (45 here)
 AlphaHunter_ChooseNextAction  # try.py: 56 of 67 instructions differ (43 here)
 choose_actor_gauge_flag  # link: multiple definition of `choose_actor_gauge_flag'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_mo
 choose_variant_f_random_primary_one_state_zero_to_two_candidate  # try.py: 23 of 29 instructions differ (31 here)
 classify_actor_command_target_active_and_saved_link_policy_candidate  # try.py: 1 of 21 instructions differ
 clear_actor_transient_command_and_restore_saved_word_candidate  # try.py: 16 of 17 instructions differ (18 here)
-Dog_StartStepTimers  # try.py: 87 of 84 instructions differ (101 here)
 Msg_ClearQueue  # try.py: 8 of 22 instructions differ (17 here)
 Char_HandleJointRequest  # try.py: 193 of 250 instructions differ (240 here)
 Enemy_CopyPoseAndAdvanceStep  # link: multiple definition of `Enemy_CopyPoseAndAdvanceStep'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_

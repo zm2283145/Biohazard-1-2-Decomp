@@ -486,11 +486,47 @@ void Dog_PickStepVariant(Thing *t) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
+#ifdef VERSION_F2
+void Dog_PickStepVariantF2(Thing *t);
+#endif
 /* Sets the timers that a step starts with, then picks its variant. Lying down (action 4, step 1) takes longer or
    shorter by the difficulty, and has no end for a dead dog.
-   File 1 only. */
+   Both games. */
 void Dog_StartStepTimers(Thing *t) {
+#ifdef VERSION_F2
+    /* File 2's steps: 1 for 120 to 299 frames, 3 and 4 for 120 to 599, 0 and 6 for 1 or 2; action 4 step 1 as
+       File 1's, with the parameter at 0xC47. */
+    t->timer1 = 0;
+    *(s16 *)t->unkC = 0;
+    switch (t->act[0]) {
+    case 1:
+        switch (t->act[1]) {
+        case 0:
+        case 6:
+            t->timer1 = (u16)random_number(1) % 2U + 1;
+            break;
+        case 1:
+            t->timer1 = (random_number(1) % 180 + 120) / gFrameStep;
+            break;
+        case 3:
+        case 4:
+            t->timer1 = (random_number(1) % 480 + 120) / gFrameStep;
+            break;
+        }
+        break;
+    case 4:
+        if (t->act[1] == 1) {
+            if (t->hp > 0) {
+                t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
+                    t, FIELD(t, u8, 0xC47));
+            } else {
+                t->timer1 = -1;
+            }
+        }
+        break;
+    }
+    Dog_PickStepVariantF2(t);
+#else
     t->timer1 = 0;
     *(s16 *)t->unkC = 0;
     switch (t->act[0]) {
@@ -528,6 +564,7 @@ void Dog_StartStepTimers(Thing *t) {
         break;
     }
     Dog_PickStepVariant(t);
+#endif
 }
 
 /* Starts a jump: keeps its speed and gravity and sets its timer to the number of frames it takes to come down from the

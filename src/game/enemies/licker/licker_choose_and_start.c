@@ -24,15 +24,16 @@ s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(Thing *t, s32 act, s32 step);
 void Licker_ChooseNextAction(Thing *t);
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Picks the next action toward its target when a step has finished, unless scenario 2 wants it elsewhere. It idles
    when the target interests it too little, leaves or takes up its resting motions first, and turns first (step 4)
    when a target within 130 is behind it.
-   File 1 only. */
+   Both games. */
 void Licker_ChooseNextAction(Thing *t) {
+#ifndef VERSION_F2
     if (start_room23_mask_action(t)) {
         return;
     }
+#endif
     t->prevAct[0] = t->act[0];
     t->prevAct[1] = t->act[1];
     if (t->interest[(u8)t->unkC25][t->targetIndex] < 250) {
@@ -42,7 +43,7 @@ void Licker_ChooseNextAction(Thing *t) {
     if (Licker_PickResponseAction(t) < 0) {
         return;
     }
-    if (t->act[0] == 1 && t->act[1] != 2 && t->act[1] != 13 && (t->motion == 4 || t->motion == 5)) {
+    if (t->act[0] == 1 && t->act[1] != 2 && t->act[1] != VER(13, 10) && (t->motion == 4 || t->motion == 5)) {
         t->act[2] = 10;
     } else if (t->act[0] == 2 && (t->act[1] == 1 || t->act[1] == 2) && t->motion != 4 && t->motion != 5) {
         t->act[2] = 12;
@@ -52,7 +53,11 @@ void Licker_ChooseNextAction(Thing *t) {
             t->act[1] = 4;
         }
     }
+#ifdef VERSION_F2
+    Licker_SetStepTimersF2(t);
+#else
     Licker_SetStepTimers(t);
+#endif
     t->tellOthers = 7;
 }
 
@@ -185,7 +190,6 @@ void Licker_ClearLookHistory(Thing *t) {
             FIELD(t, u8, VER(0xD33, 0xD4B)) = 0;
 }
 
-/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_start_and_recoil_f2.c. */
 #ifdef VERSION_F2
 void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950(Thing *t, s32 act, s32 step);
 #endif

@@ -423,7 +423,7 @@ s32 open_file_by_number(s32 n);
 /* Opens the status menu in `mode` (the low half of a; the high half is the file to show in mode 3) for `player`: 0
    the items, 1 the map (only in scenarios 1, 2, 0x1C, 0x23 and 0x29), 2 the next page, 3 a file, 4 the files, 5 the
    files again. Except in mode 4, it does nothing while the menu is closed for good or busy, and first clears the timed
-   messages and hides the virus meter.
+   messages and hides the virus meter. File 2 has its own copy in status_menu_open_f2.c.
    File 1 only. */
 void func_006AE420(s32 a, u8 player) {
     StatusMenuView *m;

@@ -7673,7 +7673,7 @@ game,Dog_ChooseAfterHitF2,0x5de500,164,version,src/game/enemies/dog/dog_hurt_ste
 game,Dog_StartDown,0x5de5b0,104,shared,src/game/enemies/dog/dog_motion_and_actions.c,False,False,True
 game,Dog_StartAction,0x5de620,76,shared,src/game/enemies/dog/dog_motion_and_actions.c,False,False,True
 game,Dog_PickStepVariantF2,0x5de670,144,version,src/game/enemies/dog/dog_f2.c,False,False,True
-game,Dog_StartStepTimers,0x5de700,336,skipped,src/game/enemies/dog/dog.c,True,False,True
+game,Dog_StartStepTimers,0x5de700,336,shared,src/game/enemies/dog/dog.c,False,False,True
 game,Dog_TakeHit,0x5de850,664,original,,False,False,True
 game,Dog_MoveByMotionStep,0x5deaf0,464,original,,False,False,True
 game,Dog_ChangeMotion,0x5decc0,300,version,src/game/enemies/dog/dog_change_motion_f2.c,True,False,True
@@ -7993,7 +7993,7 @@ game,Licker_PickIdleStep,0x5fc040,240,version,src/game/enemies/licker/licker_hid
 game,Licker_ChooseCloseAttack,0x5fc130,720,shared,src/game/enemies/licker/licker_choose_close_attack.c,False,False,True
 game,Licker_PickResponseAction,0x5fc400,464,shared,src/game/enemies/licker/licker_steps_2.c,False,False,True
 game,Licker_ReactToTarget,0x5fc5d0,376,version,src/game/enemies/licker/licker_hidden_and_react_f2.c,False,False,True
-game,Licker_ChooseNextAction,0x5fc750,384,skipped,src/game/enemies/licker/licker_choose_and_start.c,True,False,True
+game,Licker_ChooseNextAction,0x5fc750,384,shared,src/game/enemies/licker/licker_choose_and_start.c,False,False,True
 game,Licker_AfterHitStep,0x5fc8d0,116,shared,src/game/enemies/licker/licker_choose_and_start.c,False,False,True
 game,transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950,0x5fc950,76,version,src/game/enemies/licker/licker_revive_and_surfaces_f2.c,False,False,True
 game,Licker_PickStepVariant,0x5fc9a0,388,shared,src/game/enemies/licker/licker.c,False,False,True
@@ -10226,7 +10226,7 @@ game,fill_item_cell_text,0x6bd890,704,version,src/menus/inventory_map_and_files/
 game,func_006BDB50,0x6bdb50,628,original,,False,False,True
 game,reset_item_screen_marks,0x6bddd0,92,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,func_006BDE30,0x6bde30,60,version,src/menus/inventory_map_and_files/files_and_map_f2.c,False,False,True
-game,func_006AE420,0x6bde70,1208,original,,False,False,True
+game,func_006AE420,0x6bde70,1208,version,src/menus/inventory_map_and_files/status_menu_open_f2.c,False,False,True
 game,show_obtained_file,0x6be330,20,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,close_status_menu,0x6be350,272,version,src/menus/inventory_map_and_files/item_notices_f2.c,True,False,True
 game,place_inventory_cursor,0x6be460,1064,draft,src/menus/inventory_map_and_files/item_screen_f2.c,False,True,True
@@ -11335,7 +11335,7 @@ netwk,enumerate_select_and_submit_configuration_identity_records_candidate,0x54a
 netwk,show_timed_message,0x54aa60,284,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,choose_connection_mode,0x54ab80,148,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,TopInfo_StepNotice,0x54ac20,452,shared,src/online/lobby/talking_to_the_server/top_information_notice.c,False,False,True
-netwk,coordinate_profile_dictionary_and_avatar_scene_entry,0x54adf0,836,original,,False,False,True
+netwk,coordinate_profile_dictionary_and_avatar_scene_entry,0x54adf0,836,version,src/online/lobby/talking_to_the_server/net_login_f2.c,False,False,True
 netwk,check_top_information_level,0x54b140,192,shared,src/online/lobby/talking_to_the_server/lb_cli.c,False,False,True
 netwk,dispatch_config_selection_modes,0x54b200,128,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,init_config_chooser,0x54b280,196,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True

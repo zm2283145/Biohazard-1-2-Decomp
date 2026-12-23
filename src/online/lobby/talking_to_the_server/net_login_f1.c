@@ -46,7 +46,8 @@ void reset_screen_object_and_close_keyboard(NetFrontWork *w);
    entry and the scenario), asks for the lobby's setting, reads the personal records of the profiles that have a
    name, and then, on the first login (D_008B90A5 3), starts the avatar scene, reconciles the contacts and starts the
    music before it tells the server the login is finished; otherwise it only starts the avatar scene.
-   File 1 only: File 2's own, 209 words, is not matched yet. */
+   File 2 has its own copy in net_login_f2.c.
+   File 1 only. */
 void coordinate_profile_dictionary_and_avatar_scene_entry(NetFrontWork *w) {
     NetMiniData d;
     u32 i;

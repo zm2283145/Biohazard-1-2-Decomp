@@ -689,7 +689,15 @@ Drafts that do not match the game yet: `func_0056B5B0`, `func_0056B6F0`, `func_0
 | Function | What it does |
 |---|---|
 | `_cnet_RecvFromLbs_AnswerBillEstimate` | The answer to the server's bill estimate (command 0x6189): File 1 does nothing with it |
-| `coordinate_profile_dictionary_and_avatar_scene_entry` | The login's last steps: sends our short record, reads the personal records of the named profiles and starts the avatar scene; on the first login it also reconciles the contacts and starts the music before telling the server the login is finished |
+| `coordinate_profile_dictionary_and_avatar_scene_entry` | The login's last steps: fades out and sends our short record (build_play_statistics, with the chosen lobby entry and the scenario), asks for the lobby's ... |
+
+### [net_login_f2.c](net_login_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `coordinate_profile_dictionary_and_avatar_scene_entry` | The login's last steps, as File 1's: fades out (unless the boot state says not to) and sends our short record, asks for the lobby's setting, reads the personal ... |
 
 ### [net_party.c](net_party.c)
 

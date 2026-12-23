@@ -1,5 +1,5 @@
 {
-  "inputs": "59faf39666438413599e272985ac73ad028675a1cc4065e66fee4cf2e67b360e",
+  "inputs": "2d0db047dd5a136268c055c2192476e5015a861eea19c1ee94f9c324a30e70ca",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -81685,8 +81685,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "782be96c5ec4a5852de596303ca383c1c593e664a07c1422c98ea0a0104770c0",
-    "audit": "2a3436cbf4f012181d2f4adf4a1e0d29c98da227f38c75d63f9dbfdd75143040",
+    "report": "d0df8e6cf51e56df00382e7bae443b5072946db23542d5bb78c8d22aeb8f4e37",
+    "audit": "52e18e1ae6be63ac2a27fdb26229d23584c45d8aa5d6b9f8ebcc68af077738b7",
     "tables": {
       "main": [
         {
@@ -142184,10 +142184,9 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "func_006AE420",
           "address": 7688400,
-          "size": 32
+          "size": 24
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -152673,8 +152672,7 @@
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "coordinate_profile_dictionary_and_avatar_scene_entry",
           "address": 6230448,
           "size": 32
         },
