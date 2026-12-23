@@ -42,7 +42,7 @@ s32 func_005AB210(NetFriendRow *list, char *name, char *comment) {
     s32 i;
     s32 isNew;
 
-    if ((i = find_first_name_row((NetListName *)list, 0x32, name)) != -1) {
+    if ((i = find_first_name_row((NetListName *)list, 0x32, NET_KEY_OFS != 0 ? comment : name)) != -1) {
         isNew = 0;
     } else if ((i = find_empty_name_slot((ObSlot30 *)list, 0x32)) != -1) {
         isNew = 1;
@@ -107,7 +107,7 @@ s32 find_first_name_row(NetListName *list, u8 count, char *name) {
     s32 i;
 
     for (i = 0; i < count; i++) {
-        if (list[i].name[0] != 0 && strncmp((char *)list[i].name, name, 8) == 0) {
+        if (list[i].name[NET_KEY_OFS] != 0 && strncmp((char *)list[i].name + NET_KEY_OFS, name, NET_KEY_LEN) == 0) {
             return i;
         }
     }

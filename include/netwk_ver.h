@@ -39,5 +39,8 @@
 #define NET_ID_LEN US_F1(0x10, 8)
 #define NET_FRIEND_SIZE (NET_ID_LEN + 0x28)
 #define NET_FRIENDS_SIZE (0x32 * NET_FRIEND_SIZE)
+/* Where a row's lookup key is, and its length: US File 1 finds rows by the field at 0x10 (SLUS_207.65 0x5DA0F0). */
+#define NET_KEY_OFS US_F1(0x10, 0)
+#define NET_KEY_LEN US_F1(0x10, 8)
 
 #endif

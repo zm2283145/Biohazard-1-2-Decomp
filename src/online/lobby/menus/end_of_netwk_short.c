@@ -1639,7 +1639,7 @@ s32 upsert_pending_contact_rows(u8 *w, s8 *s) {
 
         if (func_005AB210(tmp_friend_data, e, e + NET_ID_LEN) != -1) {
             found = 1;
-            func_005AB2F0(tmp_friend_data, e);
+            func_005AB2F0(tmp_friend_data, e + NET_KEY_OFS);
         }
     }
     if (found == 0) {
@@ -1659,7 +1659,7 @@ s32 upsert_pending_contact_rows(u8 *w, s8 *s) {
         u8 *e = &D_006BF0E0[i * NET_FRIEND_SIZE];
 
         if (func_005AB210(tmp_friend_data, e, e + NET_ID_LEN) != -1) {
-            func_005AB2F0(tmp_friend_data, e);
+            func_005AB2F0(tmp_friend_data, e + NET_KEY_OFS);
         }
     }
     s[0]++;
