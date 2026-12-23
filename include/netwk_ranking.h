@@ -22,7 +22,9 @@ typedef struct {
 
 typedef struct {
     u8 unk0[0x45A];
-    s8 name[0x8D6 - 0x45A + NETFRONT_US(8)]; /* 0x45A: each record's profile name id */
+    s8 name[0x8D4 - 0x45A + NETFRONT_US(8)]; /* 0x45A: each record's profile name id */
+    s8 view;                        /* 0x8D4: the team list's view, 3 for points */
+    s8 unk8D5;
     s8 choice;                      /* 0x8D6: the list's chosen record */
     s8 unk8D7;
     s8 total;                       /* 0x8D8: how many records */

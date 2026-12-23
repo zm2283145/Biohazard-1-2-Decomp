@@ -646,6 +646,8 @@ Drafts that do not match the game yet: `func_00566820`.
 |---|---|
 | `Lobby_RunRankingLine` | Widget task: one line of the ranking list, by slot |
 
+Drafts that do not match the game yet: `func_005C04F0` (a line of the team ranking list, 16 words long).
+
 ### [screen_widgets_f2.c](screen_widgets_f2.c)
 
 **File 2 only.**
