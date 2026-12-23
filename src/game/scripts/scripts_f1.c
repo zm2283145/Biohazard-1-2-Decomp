@@ -93,7 +93,7 @@ extern Thing *D_0023C028;
 extern void (*D_00709240[])(Thing *t);
 s32 Thing_PickTarget(Thing *t, s32 range);
 void func_006D3980(void);
-s32 func_006D3B60(Thing *t);
+void func_006D3B60(Thing *t);
 extern s16 D_0023C034;
 extern u8 D_0023C02C;
 extern s16 D_0023B3D0[4];
@@ -673,3 +673,54 @@ void func_006D3A80(Thing *t) {
         t->timer1 = t->timer1 / gFrameStep;
     }
 }
+
+#ifdef NON_MATCHING /* 149 against 155 words: the original leaves four branch delay slots empty (all -O levels and
+                       compilers tried fill them) */
+extern u8 D_007092F0[][2][16][4];   /* by unk_4, then near (0) or far (1): sixteen rows of three action bytes and a
+                                       flag for unkD65 */
+extern s16 D_007094F0[8];
+s32 func_006D2B30(Thing *t);
+void or_primary_animation_track_flags_82(Thing *t);
+void func_006D36F0(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
+
+/* Picks the actor's next action from the table row the dice choose, by whether its target is past 300 units, and arms
+   its wait; an action 6, step 1 with no unkD65 starts motion 4 at the frame func_006D2B30 gives, or drops the step
+   when there is none.
+   File 1 only. */
+void func_006D3B60(Thing *t) {
+    u8 far;
+    s32 i;
+    f32 start;
+
+    if (func_006D4380(t) == 0) {
+        D_0023C02C = random_number(1) & 0xF;
+        far = (t->targetDist <= 300.0f) ^ 1;
+        for (D_0023C034 = 0; (i = D_0023C034) < 3; D_0023C034++) {
+            t->act[i] = D_007092F0[t->unk_4][far][D_0023C02C][i];
+        }
+        t->act[2] = 0xFF;
+        t->act[3] = 0;
+        if (t->act[0] == 2 && t->act[1] == 3 && t->unk_D50 != 0) {
+            t->act[0] = 6;
+            t->act[1] = 1;
+        }
+        t->timer0 = D_007094F0[random_number(1) & 7];
+        t->timer0 = t->timer0 / gFrameStep;
+        t->unkD6B = t->timer0 == 0;
+        if ((t->unkD65 = D_007092F0[t->unk_4][far][D_0023C02C][3]) != 0) {
+            t->unkD48 = 180 / gFrameStep;
+        } else {
+            t->unkD48 = 0;
+            if (t->act[0] == 6 && t->act[1] == 1) {
+                start = (u32)func_006D2B30(t);
+                if (0.0f != start) {
+                    or_primary_animation_track_flags_82(t);
+                    func_006D36F0(t, 4, 0, start, 10.0f);
+                } else {
+                    t->act[1] = 0;
+                }
+            }
+        }
+    }
+}
+#endif

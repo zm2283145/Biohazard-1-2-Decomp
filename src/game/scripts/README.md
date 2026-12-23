@@ -212,6 +212,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_006D20F0` | Copies the target's position into the actor's route and runs the handler for its substate; without a target runs func_006D3980 instead |
 | `func_006D3A80` | Picks a new action for the 0x6D3A80 actor from the table row the dice choose, after the actor's own set-up, and arms its wait |
 
+Drafts that do not match the game yet: `func_006D3B60` (a Thanatos action picker, 6 words short).
+
 ### [scripts_f2.c](scripts_f2.c)
 
 **File 2 only.**
