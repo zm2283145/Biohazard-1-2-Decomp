@@ -552,6 +552,11 @@ def main(versions):
                                found if name in RESIDENT else None)
                 for symbol, address in found.items():
                     main_confirmed.setdefault(symbol, (address, name))
+                if group and name in RESIDENT:
+                    # A function this relink verified byte for byte is a known body at its address,
+                    # so a later module's lone call to it there is confirmed, as a second caller would.
+                    for match in group["matches"]:
+                        main_confirmed.setdefault(match["name"], (match["address"], name))
                 if group:
                     modules[name] = group
             modules = {name: modules[name] for name in retail if name in modules}
