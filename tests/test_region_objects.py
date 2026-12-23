@@ -45,10 +45,14 @@ class RegionalObjects(unittest.TestCase):
                 self.validate()
 
     def test_unproven_range(self):
-        for changed in (dict(name="missing"), dict(source="other.c"), dict(size=36),
+        for changed in (dict(name="missing"), dict(source="other.c"), dict(size=0), dict(size=34), dict(size=124),
                         dict(address=self.base - 4), dict(address=self.base + 1), dict(address=self.base + 100)):
             with patch.dict(self.link, changed), self.assertRaises(ValueError):
                 self.validate()
+        # A regional rebuild without small-data addressing can be longer than its Japanese twin (the rows say 32),
+        # as long as it stays word-sized and inside the module; the exact link proves its bytes.
+        with patch.dict(self.link, size=36):
+            self.assertEqual(self.validate()[0]["main"], [dict(self.link, size=36, status="shared")])
         for second in (dict(self.link, address=self.base + 40),
                        dict(self.link, name="second", address=self.base + 36)):
             with patch.dict(self.module, matches=[self.link, second]), self.assertRaises(ValueError):
