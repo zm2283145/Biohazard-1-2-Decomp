@@ -6088,7 +6088,6 @@ u8 *alloc_menu_widget_obj(WidgetDef *d) {
     return t;
 }
 
-#ifdef VERSION_F2
 extern s8 D_0062E674[];
 extern u16 D_0062DCC2[];
 extern s8 D_0062DCBE[];
@@ -6097,12 +6096,12 @@ extern s8 D_0062EB05[], D_0062EB07[], D_0062EB08[];
 extern f32 kTwoPi;
 f32 flSin(f32);
 
-/* A list page's pulsing arrow (File 2): shown unless the list it watches is at its start (arrow 0, unk3 0) or its
-   end (arrow 1); its brightness follows a sine wave. Channel 8 watches the lobby list (D_0062DCC2 lobbies, five a
-   page), 6 the room list (D_0062DCBE, seven a page), 0xA and 0x11 the friend list (D_0062EB05, seven a page), 0x22
-   and 0x23 a page record (+8 the count, +0xE the first shown), 2 a choice whose last is unkB - 1, and the rest the
+/* A list page's pulsing arrow: shown unless the list it watches is at its start (arrow 0, unk3 0) or its end (arrow
+   1); its brightness follows a sine wave. Channel 8 watches the lobby list (D_0062DCC2 lobbies, five a page), 6 the
+   room list (D_0062DCBE, seven a page), 0xA and 0x11 the friend list (D_0062EB05, seven a page), 0x22 and 0x23 (File
+   2 only) a page record (+8 the count, +0xE the first shown), 2 a choice whose last is unkB - 1, and the rest the
    same through the byte unk10 points at. It closes itself once a dialog is up (D_0062E673).
-   File 2 only. */
+   Both games. */
 void animate_choice_arrow_visibility_and_alpha_phase(NetWidget *w) {
     s8 *cur = w->unk10;
     f32 s;
@@ -6175,6 +6174,7 @@ void animate_choice_arrow_visibility_and_alpha_phase(NetWidget *w) {
                 }
             }
             break;
+#ifdef VERSION_F2
         case 0x23:
             if (((s16 *)w->unk10)[4] < 7) {
                 w->drawn = 0;
@@ -6197,6 +6197,7 @@ void animate_choice_arrow_visibility_and_alpha_phase(NetWidget *w) {
                 }
             }
             break;
+#endif
         case 2:
             c = *cur;
             last = w->unkB - 1;
@@ -6244,7 +6245,6 @@ void animate_choice_arrow_visibility_and_alpha_phase(NetWidget *w) {
         break;
     }
 }
-#endif
 
 extern u8 D_0062E66F[];
 void func_005511B0(void);

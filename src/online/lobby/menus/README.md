@@ -540,6 +540,7 @@ Drafts that do not match the game yet: `NetScreens_LoadTextures`.
 | `draw_tagged_text_sized` | draw_tagged_text_default_font with the glyph size (a) and the line height (b) given |
 | `spawn_menu_widgets_from_table` | Opens list page id's widgets from its two tables, each watching obj, until the widget pool runs out |
 | `alloc_menu_widget_obj` | Takes a free overlay pool entry and fills it from the widget definition d (kind, update function, channel); NULL when the pool is full |
+| `animate_choice_arrow_visibility_and_alpha_phase` | A list page's pulsing arrow: shown unless the list it watches is at its start or end; its brightness follows a sine wave |
 | `draw_choice_row` | A line of a list page (w->channel the page, w->unk3 the line), lit while the page has chosen it; page 8 only has D_0062DCBE lines |
 | `draw_scrolled_choice_row` | A line of a list page's text: w[2] the page, w[3] the line; lit (w[1]) while it is the chosen one (D_0062E677) |
 | `widget_cb_icon_anim` | The animated icon beside a list page's lines: lit while the page has chosen its line, its frame moving back by unk3A each frame |
