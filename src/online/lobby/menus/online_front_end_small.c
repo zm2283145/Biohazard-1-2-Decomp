@@ -6990,6 +6990,25 @@ void set_text_cell_20(void) {
     set_font_glyph_sizes(0x14, 0x14);
 }
 
+#ifdef VERSION_F1_US
+extern void func_us_0059AD20(char *name);
+
+/* When the room holds a match, passes each listed room that has a second name field to func_us_0059AD20
+   (SLUS_207.65 0x580420). The Japanese File 1 has no such step.
+   US File 1 only. */
+void func_us_00580420(NetFrontWork *w) {
+    s32 i;
+
+    if (w->unk94E != 0) {
+        for (i = 0; i < 4; i++) {
+            if (((NetListedView *)w)->rec[i].unk288[0] != 0) {
+                func_us_0059AD20(((NetListedView *)w)->rec[i].name);
+            }
+        }
+    }
+}
+#endif
+
 /* Does nothing and returns 0.
    Both games. */
 s32 Softkey_free_0(void) {

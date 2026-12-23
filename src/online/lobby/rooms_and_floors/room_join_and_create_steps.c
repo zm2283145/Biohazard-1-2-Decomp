@@ -551,7 +551,7 @@ void func_005ACEE0(NetFrontWork *w) {
         w->step3 = 1;
         start_request_timeout();
         w->awaitedRequest = 0xC;
-        d = (NetMiniData *)((u8 *)w + 0x19F8);
+        d = (NetMiniData *)((u8 *)w + US_F1(0x1BE8, 0x19F8));
         memset(d, 0, sizeof(NetMiniData));
         build_play_statistics(d);
         /* match: the entry (the front work's unk4) read through the byte view, so each store through d reloads it */
@@ -559,6 +559,10 @@ void func_005ACEE0(NetFrontWork *w) {
         d->kind = (s8)v->e[*(s16 *)&gNetFront[4]].kind;
         d->sub = (s8)v->e[*(s16 *)&gNetFront[4]].sub;
         d->scenario = D_00306645[0];
+#ifdef VERSION_F1_US
+        d->unkD0 = 0;
+        d->unkD2 = 0;
+#endif
         cnLBS_Send_UserMiniData(d, sizeof(NetMiniData), handle_short_record_send_answer);
         break;
     case 2:
@@ -1000,7 +1004,7 @@ void func_005AE130(u8 *b) {
         w->step3 = 1;
         start_request_timeout();
         w->awaitedRequest = 0xC;
-        d = (NetMiniData *)(b + 0x19F8);
+        d = (NetMiniData *)(b + US_F1(0x1BE8, 0x19F8));
         memset(d, 0, sizeof(NetMiniData));
         build_play_statistics(d);
         /* match: the entry (the front work's unk4) read through the byte view, so each store through d reloads it */
@@ -1008,6 +1012,10 @@ void func_005AE130(u8 *b) {
         d->kind = (s8)v->e[*(s16 *)&gNetFront[4]].kind;
         d->sub = (s8)v->e[*(s16 *)&gNetFront[4]].sub;
         d->scenario = D_00306645[0];
+#ifdef VERSION_F1_US
+        d->unkD0 = 0;
+        d->unkD2 = 0;
+#endif
         cnLBS_Send_UserMiniData(d, sizeof(NetMiniData), handle_short_record_send_answer);
     case 1:
         wait_request_or_leave();
@@ -1038,6 +1046,9 @@ void func_005AE130(u8 *b) {
         w->step3++;
         start_request_timeout();
         w->awaitedRequest = 0x13;
+#ifdef VERSION_F1_US
+        func_us_00580420(w);
+#endif
         func_0055B020(func_005AFCC0);
         break;
     }

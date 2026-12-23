@@ -212,6 +212,10 @@ typedef struct {
     s16 kind;                       /* 0xCA */
     s16 sub;                        /* 0xCC */
     s16 scenario;                   /* 0xCE */
+#ifdef VERSION_F1_US
+    s16 unkD0;                      /* 0xD0: US File 1 only, cleared by func_005AE130 */
+    s16 unkD2;                      /* 0xD2 */
+#endif
 } NetMiniData;
 
 /* A view of the room list's attribute words at their address (D_00629614, one every 0x15C). */
@@ -270,6 +274,10 @@ typedef struct NetResult {
 #define NET_RES_T NetResult
 #define NET_RES(res) NetResult res
 #define NET_RES_TAKE(res)
+#endif
+
+#ifdef VERSION_F1_US
+void func_us_00580420(NetFrontWork *w);
 #endif
 
 #endif
