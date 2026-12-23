@@ -2062,7 +2062,7 @@ game	005FFA60	27	Licker_ApplyTiltAndMove	C	57C820 5FD3D0
 game	005FFAD0	60	Licker_CheckSavedPose	C	
 game	005FFBC0	7	Licker_EnterStepF	C	
 game	005FFBE0	131	dispatch_actor_61c3e0_secondary_motion_sound_crossings_candidate	C	57D7B0
-game	005FFDF0	122	Command_RouteResult	left	600450 6005D0 600F60 663D10
+game	005FFDF0	122	Command_RouteResult	C	600450 6005D0 600F60 663D10
 game	005FFFE0	21	classify_actor_command_target_active_and_saved_link_policy_candidate	C	
 game	00600040	258	Npc_FindWantedTarget	left	5FFFE0 639AF0
 game	00600450	20	Npc_GetLifeState	C	
@@ -3592,7 +3592,7 @@ game	00685980	61	Enemy_EnterState	C	685AF0 687B10
 game	00685A80	28	Zombie_RandomiseChaseWait	C	
 game	00685AF0	280	Zombie_SetWait	left	611550 611330 685A80
 game	00685F50	453	func_00685F50	left	614680 63AA90 615A40 688080 554330 63ADB0 686FB0 686E80 57C2B0 687DA0 687D20 687E30 687080 687E90 688010 57C6C0 57B350
-game	00686670	264	Zombie_SetMotionBlend	left	688410 57CD80 57CB50 55EB00
+game	00686670	264	Zombie_SetMotionBlend	C	688410 57CD80 57CB50 55EB00
 game	00686A90	92	Zombie_SetMotionFromFrame	left	688410 57CD80 57CB50 55EB00
 game	00686C00	37	Zombie_SetMotion	C	57CD80 57CB50 55EB00
 game	00686CA0	14	Enemy_PickIdleMotion	C	6152B0
@@ -3794,7 +3794,7 @@ game	00695820	31	func_00687E90	C
 game	006958A0	58	Enemy_Alloc	C	
 game	00695990	45	Enemies_DrawAll	C	596B10
 game	00695A50	62	Enemy_SaveRoomToSets	C	
-game	00695B50	106	Enemy_AllocModelNode	left	6958A0
+game	00695B50	106	Enemy_AllocModelNode	C	6958A0
 game	00695D00	57	Enemy_LoadAssets	C	
 game	00695DF0	110	ScriptedEnemy_Update	C	652A60 6318E0 6319E0
 game	00695FB0	383	load_scenario_emd_records_and_expand_selected_spawn_group_candidate	left	697B70 6965B0 6605C0 697B10
@@ -4219,7 +4219,7 @@ game	006BA8C0	157	load_screen_data_packs	C	6B53D0 6B5440 6B5E40
 game	006BAB40	34	start_screen_data_load	C	6B5440 6B5E40
 game	006BABD0	18	find_npc_model_name_index	C	
 game	006BAC20	43	func_006AB010	C	
-game	006BACD0	29	func_006BACD0	left	
+game	006BACD0	29	func_006AB0C0	C	
 game	006BAD50	62	load_door_records_f2	C	
 game	006BAE50	48	get_or_mark_marker_group	C	
 game	006BAF10	89	mark_room_seen	left	6BB0C0 6B73B0

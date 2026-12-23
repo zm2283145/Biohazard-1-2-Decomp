@@ -8024,7 +8024,7 @@ game,Licker_ApplyTiltAndMove,0x5ffa60,108,version,src/game/enemies/licker/licker
 game,Licker_CheckSavedPose,0x5ffad0,240,shared,src/online/game_session/keeping_players_in_step/online.c,False,False,True
 game,Licker_EnterStepF,0x5ffbc0,28,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
 game,dispatch_actor_61c3e0_secondary_motion_sound_crossings_candidate,0x5ffbe0,524,version,src/game/sound/sound_f2.c,False,False,True
-game,Command_RouteResult,0x5ffdf0,488,skipped,src/game/player/commands/commands.c,True,False,True
+game,Command_RouteResult,0x5ffdf0,488,shared,src/game/player/commands/commands.c,False,False,True
 game,classify_actor_command_target_active_and_saved_link_policy_candidate,0x5fffe0,84,version,src/game/player/commands/commands_f2.c,True,False,True
 game,Npc_FindWantedTarget,0x600040,1032,skipped,src/game/player/commands/commands_3.c,True,False,True
 game,Npc_GetLifeState,0x600450,80,version,src/game/player/commands/commands_f2.c,True,False,True
@@ -9554,7 +9554,7 @@ game,Enemy_EnterState,0x685980,244,shared,src/game/enemies/zombie/zombie_state.c
 game,Zombie_RandomiseChaseWait,0x685a80,112,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_SetWait,0x685af0,1120,original,,False,False,True
 game,func_00685F50,0x685f50,1812,original,,False,False,True
-game,Zombie_SetMotionBlend,0x686670,1056,skipped,src/game/enemies/zombie/zombie_state.c,True,False,True
+game,Zombie_SetMotionBlend,0x686670,1056,shared,src/game/enemies/zombie/zombie_state.c,False,False,True
 game,Zombie_SetMotionFromFrame,0x686a90,368,skipped,src/game/enemies/zombie/zombie_state.c,True,False,True
 game,Zombie_SetMotion,0x686c00,148,shared,src/game/enemies/zombie/zombie_state.c,False,False,True
 game,Enemy_PickIdleMotion,0x686ca0,56,version,src/game/enemies/zombie/zombie_20_f2.c,True,False,True
@@ -9756,7 +9756,7 @@ game,func_00687E90,0x695820,124,shared,src/game/enemies/placement/placement_pool
 game,Enemy_Alloc,0x6958a0,232,version,src/game/enemies/placement/placement_alloc_f2.c,True,False,True
 game,Enemies_DrawAll,0x695990,180,version,src/game/enemies/placement/placement_draw_f2.c,False,False,True
 game,Enemy_SaveRoomToSets,0x695a50,248,shared,src/game/enemies/placement/placement_save_room.c,False,False,True
-game,Enemy_AllocModelNode,0x695b50,424,original,,False,False,True
+game,Enemy_AllocModelNode,0x695b50,424,version,src/game/enemies/placement/actor_alloc_f2.c,False,False,True
 game,Enemy_LoadAssets,0x695d00,228,shared,src/game/enemies/placement/placement.c,False,False,True
 game,ScriptedEnemy_Update,0x695df0,440,version,src/game/enemies/placement/placement_frame_f2.c,False,False,True
 game,load_scenario_emd_records_and_expand_selected_spawn_group_candidate,0x695fb0,1532,draft,src/game/enemies/placement/placement_enemy_list.c,False,True,True
@@ -10181,7 +10181,7 @@ game,load_screen_data_packs,0x6ba8c0,628,version,src/menus/inventory_map_and_fil
 game,start_screen_data_load,0x6bab40,136,version,src/menus/inventory_map_and_files/map_screen_loading_f2.c,False,False,True
 game,find_npc_model_name_index,0x6babd0,72,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,func_006AB010,0x6bac20,172,shared,src/menus/inventory_map_and_files/files_and_map_28.c,False,False,True
-game,func_006BACD0,0x6bacd0,116,original,,False,False,True
+game,func_006AB0C0,0x6bacd0,116,shared,src/menus/inventory_map_and_files/files_and_map_28.c,False,False,True
 game,load_door_records_f2,0x6bad50,248,version,src/menus/inventory_map_and_files/map_screen_loading_f2.c,False,False,True
 game,get_or_mark_marker_group,0x6bae50,192,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
 game,mark_room_seen,0x6baf10,356,draft,src/menus/inventory_map_and_files/files_and_map_3.c,False,True,True
