@@ -91,6 +91,7 @@ void func_005D1AE0(u8 *b) {
         w->step3++;
         start_request_timeout();
         w->awaitedRequest = 0x13;
+        NET_ROOMS_STEP(w);
         func_0055B020(func_005D2F90);
         break;
     case 7:

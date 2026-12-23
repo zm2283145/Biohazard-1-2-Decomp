@@ -970,6 +970,7 @@ void func_005AE130(u8 *b) {
         w->step3++;
         start_request_timeout();
         w->awaitedRequest = 0x14;
+        NET_ROOMS_STEP(w);
         func_0055B020(Match_TakeEntryAnswer);
         break;
     case 7:
@@ -1046,9 +1047,7 @@ void func_005AE130(u8 *b) {
         w->step3++;
         start_request_timeout();
         w->awaitedRequest = 0x13;
-#ifdef VERSION_F1_US
-        func_us_00580420(w);
-#endif
+        NET_ROOMS_STEP(w);
         func_0055B020(func_005AFCC0);
         break;
     }
@@ -1490,6 +1489,7 @@ void func_005AEDA0(s8 *w) {
         w[0x10]++;
         start_request_timeout();
         w[0x42B] = BY_GAME(0x12, 0x13);
+        NET_ROOMS_STEP(w);
         func_0055B020(func_005AFC50);
         break;
     case 3:

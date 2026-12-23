@@ -88,6 +88,7 @@ void leave_joined_room_after_fade(NetFrontWork *w) {
             w->step3++;
             start_request_timeout();
             w->awaitedRequest = 0x18;
+            NET_ROOMS_STEP(w);
             func_0055B020(func_005D3450);
         }
         break;

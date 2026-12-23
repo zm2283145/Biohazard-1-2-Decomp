@@ -1,6 +1,7 @@
 /* FILE 1 ONLY | online > lobby > rooms and floors > character_choice_f1.c */
 /* NETWK.BIN, File 1: the room's character choice: the cursor skips characters another member already plays. */
 #include "common.h"
+#include "netwk_ver.h"
 
 /* A choice of the list: kind says how id is written (lookup_id_to_byte turns the one into the other). */
 typedef struct {
@@ -16,21 +17,21 @@ typedef struct {
     s16 kind;                       /* 0xCA */
 } NetPickRecord;
 
-/* One of the four players. */
+/* One of the four players (0x3B0 bytes in US File 1, whose record starts at 0x24). */
 typedef struct {
     s8 used;                        /* 0x000 */
-    u8 unk1[0x1C - 1];
+    u8 unk1[US_F1(0x24, 0x1C) - 1];
     NetPickRecord record;           /* 0x01C */
-    u8 unkE8[0x3A8 - 0xE8];
+    u8 unkE8[US_F1(0x3B0, 0x3A8) - US_F1(0x24, 0x1C) - sizeof(NetPickRecord)];
 } NetPick;
 
 typedef struct {
     u8 unk0[4];
     s16 cursor;                     /* 0x0004 */
     u8 unk6[0x1A - 6];
-    NetPickChoice choice[(0x2C24 - 0x1A) / 4];
+    NetPickChoice choice[(US_F1(0x2E34, 0x2C24) - 0x1A) / 4];
     u8 unk2C22[2];
-    NetPick pick[4];                /* 0x2C24 */
+    NetPick pick[4];                /* 0x2C24 (US File 1: 0x2E34) */
 } NetPickList;
 
 s32 input_pressed(s32 buttons);

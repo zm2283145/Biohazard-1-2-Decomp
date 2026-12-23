@@ -594,9 +594,7 @@ void enter_lobby_levels(NetFrontWork *w) {
         start_request_timeout();
         w->awaitedRequest = BY_GAME(0x1B, 0x1C);
         w->unk967 = 0;
-#ifdef VERSION_F1_US
-        func_us_00580420(w);
-#endif
+        NET_ROOMS_STEP(w);
         LobbyReq_EnterLevels(0, 0, 0, on_enter_levels_answer);
         break;
     case 1:

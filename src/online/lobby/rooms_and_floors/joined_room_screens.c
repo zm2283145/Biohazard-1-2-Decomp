@@ -630,6 +630,7 @@ void func_005B2730(s8 *w) {
         w[0x10]++;
         start_request_timeout();
         w[0x42B] = BY_GAME(0x18, 0x19);
+        NET_ROOMS_STEP(w);
         func_0055B020(func_005B4150);
         break;
     case 3:

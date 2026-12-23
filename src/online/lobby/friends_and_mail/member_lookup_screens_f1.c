@@ -730,6 +730,7 @@ void validate_found_member_room(NetFrontWork *w, RoomEnterStep *s) {
             create_predefined_modal_text_callback((s8)s->msg);
             start_request_timeout();
             w->awaitedRequest = 0x13;
+            NET_ROOMS_STEP(w);
             func_0055B020(func_005B8890);
         }
         break;

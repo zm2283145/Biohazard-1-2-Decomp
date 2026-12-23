@@ -278,6 +278,10 @@ typedef struct NetResult {
 
 #ifdef VERSION_F1_US
 void func_us_00580420(NetFrontWork *w);
+/* US File 1 runs func_us_00580420 on the front work before such requests; the other builds do not. */
+#define NET_ROOMS_STEP(w) func_us_00580420((NetFrontWork *)(w))
+#else
+#define NET_ROOMS_STEP(w)
 #endif
 
 #endif
