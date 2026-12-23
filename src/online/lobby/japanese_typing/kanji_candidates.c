@@ -17,6 +17,7 @@
 #include "libc/string_3.h"
 #include "src/online/lobby/japanese_typing/ask_engine.h"
 #include "keyboard_functions.h"
+#include "netwk_ver.h"
 
 extern u8 gKbdCandText[];           /* kouho_work + 1 */
 extern s8 gKbdCandLinesCut[];       /* kouhogun + 13 */
@@ -151,10 +152,15 @@ void load_first_page_of_choices(void) {
     int n;
     int i;
 
+#ifdef VERSION_F1_US
+    if (lpSKey->symbolMode == 0) {
+        return;
+    }
+#endif
     lpSKey->candIdx = 0;
     lpSKey->candPage = 0;
     if (lpSKey->candCount != 0) {
-        memset(kouho_work, 0, CAND_WORK_SIZE);
+        memset(kouho_work, 0, US_F1(32 * CAND_ENTRY_SIZE, CAND_WORK_SIZE)); /* US File 1 clears 32 entries */
         memset(kouhogun, 0, CAND_LINES_SIZE);
         n = lpSKey->candCount - 1;
         if (lpSKey->candCount > CANDS_PER_PAGE) {
@@ -194,7 +200,7 @@ void cmd_prev_kouho(void) {
     int a;
     int n;
 
-    if (lpSKey->converting != 0) {
+    if (lpSKey->converting != 0 && US_F1(lpSKey->symbolMode != 0, 1)) {
         lpSKey->candIdx = lpSKey->candIdx - 1;
         a = lpSKey->candIdx;
         if (a < 0) {
@@ -231,7 +237,7 @@ void cmd_next_kouho(void) {
     int a;
     int n;
 
-    if (lpSKey->converting != 0) {
+    if (lpSKey->converting != 0 && US_F1(lpSKey->symbolMode != 0, 1)) {
         lpSKey->candIdx++;
         a = lpSKey->candIdx;
         if (a > lpSKey->candCount - 1) {

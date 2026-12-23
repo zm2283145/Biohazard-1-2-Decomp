@@ -47,7 +47,9 @@ void yn_utf8_to_sjis(char *dst, char *src);
 
 typedef struct DEVW {
     s32 state;          /* -1: no device in this slot; 1: ready */
-    u8 unk04[0x10];
+    s32 unk04;
+    s32 unk08;          /* 0x08: US File 1 draws the device bright when this is 1 */
+    u8 unk0C[0x14 - 0xC];
     char *vendor;
     char *product;
 } DEVW;
@@ -644,7 +646,7 @@ void yn_hard_font_sub(void) {
     for (i = 0; i < 35; i++) {
         d = &DeviceWork[i];
         if (d->state != -1) {
-            if (d->state == 1) {
+            if (US_F1(d->unk08, d->state) == 1) {
                 yn_set_pal(0x80808080);
             } else {
                 yn_set_pal(0x80404040);

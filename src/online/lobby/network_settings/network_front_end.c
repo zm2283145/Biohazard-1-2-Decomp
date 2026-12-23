@@ -804,6 +804,12 @@ void load_net_pictures(s32 *first, s32 *second) {
             *second++ = rescache_lookup_current(id);
         }
     }
+#ifdef VERSION_F1_US
+    /* US File 1 also loads a ninth picture, 0x30000 bytes further on. */
+    if (rescache_lookup_current(id) == 0) {
+        rescache_alloc_load_variantA(id, packed + 0x30000);
+    }
+#endif
     load_single_resource();
 }
 
