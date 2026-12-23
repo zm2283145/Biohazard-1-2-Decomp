@@ -792,7 +792,7 @@ address,size,name,source
 0x5f1f80,400,play_ba0_flagged_action30_with_banks,src/game/player/player_2.c
 0x5f2110,344,play_paired_related_actor_motion,src/game/player/player_3.c
 0x5f2270,272,initialize_action3b_then_play,src/game/player/player_4.c
-0x5f2380,1104,,
+0x5f2380,1104,configure_actor_animation_track_candidate,src/game/player/player_3.c
 0x5f27d0,88,func_0055E5E0,src/game/player/player_f2.c
 0x5f2830,88,func_0055E640,src/game/player/player_f2.c
 0x5f2890,152,initialize_each_bank_track_and_store_motion_selector_candidate,src/game/player/player_3.c
@@ -809,7 +809,7 @@ address,size,name,source
 0x5f31a0,20,or_primary_animation_track_flags_82,src/game/player/player_3.c
 0x5f31c0,140,initialize_scalar_frame_record_bind,src/game/player/player_3.c
 0x5f3250,196,tick_track_frame,src/game/player/player_2.c
-0x5f3320,784,,
+0x5f3320,776,bind_primary_whole_model_motion_with_frame_blend_flags_and_initial_root_delta,src/game/player/player_3.c
 0x5f3630,384,tick_primary_animation_and_accumulate_root_motion_across_wrap_boundary,src/game/player/player_3.c
 0x5f37b0,56,blend_actor_primary_and_secondary_channel_nodes_candidate,src/game/player/player_3.c
 0x5f37f0,24,initialize_animation_channel,src/game/player/player_2.c
@@ -1823,7 +1823,7 @@ address,size,name,source
 0x654630,24,CharModel_ReleaseMotionSet,src/game/game_flow/game_setup/model_loading.c
 0x654650,368,,
 0x6547c0,176,,
-0x654870,128,,
+0x654870,116,Npc_LoadModelSlot,src/game/game_flow/game_setup/model_loading.c
 0x6548f0,56,Loading_ShowStatusOnce,src/game/game_flow/game_setup/game_setup.c
 0x654930,1472,MotionEvents_Set2,src/game/player/motion_events/motion_set2_events_f2.c
 0x654ef0,792,MotionEvents_Set7,src/game/player/motion_events/motion_events_set2_f2.c
@@ -2012,7 +2012,7 @@ address,size,name,source
 0x663960,108,GamePhase_EnterRoom,src/game/game_flow/room_change/game_task.c
 0x6639d0,368,,
 0x663b40,60,GamePhase_LeavePlay,src/game/game_flow/room_change/game_phase_playing.c
-0x663b80,96,,
+0x663b80,84,Map_OpenIfPadNotDualShock,src/game/game_flow/room_change/game_phase_playing_f2.c
 0x663be0,208,,
 0x663cb0,116,Map_IsBlocked,src/game/game_flow/room_change/game_phase_playing.c
 0x663d30,848,,

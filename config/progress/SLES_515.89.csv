@@ -351,7 +351,7 @@ address,size,name,source
 0x548810,20,or_primary_animation_track_flags_82,src/game/player/player_3.c
 0x548830,140,initialize_scalar_frame_record_bind,src/game/player/player_3.c
 0x5488c0,196,tick_track_frame,src/game/player/player_2.c
-0x548990,784,,
+0x548990,776,bind_primary_whole_model_motion_with_frame_blend_flags_and_initial_root_delta,src/game/player/player_3.c
 0x548ca0,384,tick_primary_animation_and_accumulate_root_motion_across_wrap_boundary,src/game/player/player_3.c
 0x548e20,56,blend_actor_primary_and_secondary_channel_nodes_candidate,src/game/player/player_3.c
 0x548e60,24,initialize_animation_channel,src/game/player/player_2.c
@@ -1396,7 +1396,7 @@ address,size,name,source
 0x5a72a0,208,,
 0x5a7370,160,,
 0x5a7410,128,,
-0x5a7490,64,,
+0x5a7490,52,Effects_LoadTextureLists,src/game/game_flow/game_setup/game_setup.c
 0x5a74d0,452,Scenario_LoadPlayerAndRoomAssets,src/game/game_flow/game_setup/game_setup.c
 0x5a76a0,448,,
 0x5a7860,168,Room_ReloadResources,src/game/game_flow/game_setup/game_setup.c
@@ -1410,13 +1410,13 @@ address,size,name,source
 0x5a7ee0,128,Room_ReleaseEnemyModels,src/game/game_flow/game_setup/model_loading.c
 0x5a7f60,120,Room_ReleaseSpecialModels,src/game/game_flow/game_setup/model_release.c
 0x5a7fe0,336,,
-0x5a8130,96,,
-0x5a8190,48,,
+0x5a8130,88,CharModel_LoadSlot,src/game/game_flow/game_setup/model_loading.c
+0x5a8190,44,CharModel_LoadMotionsUnlessMsg,src/game/game_flow/game_setup/model_loading.c
 0x5a81c0,208,,
 0x5a8290,24,CharModel_ReleaseMotionSet,src/game/game_flow/game_setup/model_loading.c
 0x5a82b0,368,CharModel_EnsureSlot,src/game/game_flow/game_setup/model_loading.c
 0x5a8420,176,,
-0x5a84d0,128,,
+0x5a84d0,116,Npc_LoadModelSlot,src/game/game_flow/game_setup/model_loading.c
 0x5a8550,64,,
 0x5a8590,948,MotionEvents_Set2,src/game/player/motion_events/motion_events_set2.c
 0x5a8950,712,MotionEvents_Set7,src/game/player/motion_events/motion_set7_events_f1.c
@@ -2387,7 +2387,7 @@ address,size,name,source
 0x60afe0,276,Effect_Spawn,src/game/effects/pool/pool.c
 0x60b100,392,Effect_SamplePartPose,src/game/effects/pool/pool_f1.c
 0x60b290,776,Eff_SampleChildTrack,src/game/effects/pool/eff_queue_parts_f1.c
-0x60b5a0,336,,
+0x60b5a0,332,Effect_BuildPartMatrix,src/game/effects/pool/pool_f1.c
 0x60b6f0,120,Effect_PushPartTowardCamera,src/game/effects/pool/pool.c
 0x60b770,96,Effect_ReleaseParts,src/game/effects/pool/pool.c
 0x60b7d0,84,Vec3_RotateAroundY,src/game/effects/effects.c
@@ -3091,7 +3091,7 @@ address,size,name,source
 0x64c0d0,432,script_op_add_resource_to_type7_actor,src/game/scripts/scripts.c
 0x64c280,40,script_op_resource_two_halfword_adapter,src/game/scripts/scripts_2.c
 0x64c2b0,164,script_op_condition_session_mode_zero,src/game/scripts/scripts.c
-0x64c360,32,,
+0x64c360,32,script_op_file1_return_only,src/game/scripts/scripts.c
 0x64c380,32,,
 0x64c3a0,8,script_op_secondary_noop_192,src/game/scripts/scripts_f1.c
 0x64c3b0,32,script_op_call_681c70,src/game/scripts/scripts_f1.c

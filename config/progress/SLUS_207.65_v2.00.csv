@@ -351,7 +351,7 @@ address,size,name,source
 0x58c7f0,20,or_primary_animation_track_flags_82,src/game/player/player_3.c
 0x58c810,140,initialize_scalar_frame_record_bind,src/game/player/player_3.c
 0x58c8a0,196,tick_track_frame,src/game/player/player_2.c
-0x58c970,784,,
+0x58c970,776,bind_primary_whole_model_motion_with_frame_blend_flags_and_initial_root_delta,src/game/player/player_3.c
 0x58cc80,384,tick_primary_animation_and_accumulate_root_motion_across_wrap_boundary,src/game/player/player_3.c
 0x58ce00,56,blend_actor_primary_and_secondary_channel_nodes_candidate,src/game/player/player_3.c
 0x58ce40,24,initialize_animation_channel,src/game/player/player_2.c
@@ -1394,10 +1394,10 @@ address,size,name,source
 0x5eb0d0,316,Players_SetUpFromBootInfo,src/game/game_flow/game_setup/game_start.c
 0x5eb210,96,,
 0x5eb270,28,Scenario_SetFromBootInfo,src/game/game_flow/game_setup/game_setup.c
-0x5eb290,128,,
-0x5eb310,64,,
+0x5eb290,120,Scenario_LoadData,src/game/game_flow/game_setup/game_start.c
+0x5eb310,52,Effects_LoadTextureLists,src/game/game_flow/game_setup/game_setup.c
 0x5eb350,452,Scenario_LoadPlayerAndRoomAssets,src/game/game_flow/game_setup/game_setup.c
-0x5eb520,432,,
+0x5eb520,428,Scenario_LoadAllResources,src/game/game_flow/game_setup/game_setup.c
 0x5eb6d0,168,Room_ReloadResources,src/game/game_flow/game_setup/game_setup.c
 0x5eb780,304,,
 0x5eb8b0,376,Room_ClearForLeaving,src/game/game_flow/game_setup/game_setup.c
@@ -1410,12 +1410,12 @@ address,size,name,source
 0x5ebdb0,120,Room_ReleaseSpecialModels,src/game/game_flow/game_setup/model_release.c
 0x5ebe30,336,,
 0x5ebf80,88,CharModel_LoadSlot,src/game/game_flow/game_setup/model_loading.c
-0x5ebfe0,48,,
+0x5ebfe0,44,CharModel_LoadMotionsUnlessMsg,src/game/game_flow/game_setup/model_loading.c
 0x5ec010,208,,
 0x5ec0e0,24,CharModel_ReleaseMotionSet,src/game/game_flow/game_setup/model_loading.c
 0x5ec100,368,CharModel_EnsureSlot,src/game/game_flow/game_setup/model_loading.c
 0x5ec270,176,,
-0x5ec320,128,,
+0x5ec320,116,Npc_LoadModelSlot,src/game/game_flow/game_setup/model_loading.c
 0x5ec3a0,64,,
 0x5ec3e0,948,MotionEvents_Set2,src/game/player/motion_events/motion_events_set2.c
 0x5ec7a0,712,MotionEvents_Set7,src/game/player/motion_events/motion_set7_events_f1.c
@@ -1627,7 +1627,7 @@ address,size,name,source
 0x5fe360,96,GameTask_Run,src/game/game_flow/room_change/game_task.c
 0x5fe3c0,124,GameTask_Init,src/game/game_flow/room_change/game_task_f1.c
 0x5fe440,304,,
-0x5fe570,96,,
+0x5fe570,96,Game_LoadItemMessagesAndMap,src/game/game_flow/room_change/game_phases_f1.c
 0x5fe5d0,144,,
 0x5fe660,8,GameTask_Cleanup,src/game/game_flow/room_change/game_task_f1.c
 0x5fe670,336,,
@@ -2408,7 +2408,7 @@ address,size,name,source
 0x6525d0,276,Effect_Spawn,src/game/effects/pool/pool.c
 0x6526f0,392,Effect_SamplePartPose,src/game/effects/pool/pool_f1.c
 0x652880,776,Eff_SampleChildTrack,src/game/effects/pool/eff_queue_parts_f1.c
-0x652b90,336,,
+0x652b90,332,Effect_BuildPartMatrix,src/game/effects/pool/pool_f1.c
 0x652ce0,120,Effect_PushPartTowardCamera,src/game/effects/pool/pool.c
 0x652d60,96,Effect_ReleaseParts,src/game/effects/pool/pool.c
 0x652dc0,84,Vec3_RotateAroundY,src/game/effects/effects.c
@@ -2833,7 +2833,7 @@ address,size,name,source
 0x683ab0,96,,
 0x683b10,76,claim_first_of_four_auxiliary_actor_attachment_slots,src/game/player/player_3.c
 0x683b60,44,release_auxiliary_actor_attachment_slot,src/game/player/player_3.c
-0x683b90,1136,,
+0x683b90,1128,instantiate_enabled_auxiliary_actor_descriptors_for_room_policy,src/game/player/player_8.c
 0x684000,8,func_00652360,src/game/player/player_8.c
 0x684010,460,Npc_PlaceModel,src/game/player/player_8.c
 0x6841e0,208,,
@@ -3121,7 +3121,7 @@ address,size,name,source
 0x694bc0,432,script_op_add_resource_to_type7_actor,src/game/scripts/scripts.c
 0x694d70,40,script_op_resource_two_halfword_adapter,src/game/scripts/scripts_2.c
 0x694da0,164,script_op_condition_session_mode_zero,src/game/scripts/scripts.c
-0x694e50,32,,
+0x694e50,32,script_op_file1_return_only,src/game/scripts/scripts.c
 0x694e70,32,,
 0x694e90,8,script_op_secondary_noop_192,src/game/scripts/scripts_f1.c
 0x694ea0,32,script_op_call_681c70,src/game/scripts/scripts_f1.c
@@ -4207,7 +4207,7 @@ address,size,name,source
 0x6e4930,72,reset_item_screen_state,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6e4980,68,selected_cell_differs,src/menus/inventory_map_and_files/files_and_map.c
 0x6e49d0,5104,,
-0x6e5dc0,512,,
+0x6e5dc0,508,combine_selected_items,src/menus/inventory_map_and_files/files_and_map_12_f1.c
 0x6e5fc0,212,find_next_listed_player,src/menus/inventory_map_and_files/files_and_map_28.c
 0x6e60a0,852,update_file_reader_page,src/menus/inventory_map_and_files/files_and_map_19_f1.c
 0x6e6400,780,update_special_item_list_page,src/menus/inventory_map_and_files/files_and_map_8.c

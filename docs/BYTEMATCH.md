@@ -155,7 +155,12 @@ corroboration.
 `region_objects.py` applies both rules to the main executable and the other overlays,
 comparing each module with its Japanese counterpart and the main executable. It relinks
 the resident modules (main, submain, single) first. An address one of them confirms in its
-own code or data also confirms a later module's reference there.
+own code or data also confirms a later module's reference there. So does a function body
+one of those relinks verified: when a later module's only reference to a function lands on
+the address where that function's body linked byte for byte, it counts as the second use,
+as a second caller would. The name and the address must both agree. The body itself was
+credited only by the exact link, and the later module's code still has to link to the
+retail bytes.
 
 The US and PAL builds load small globals with absolute addresses where Japan uses GP, as
 their gameplay overlays do. `region_objects.py` therefore also rebuilds each Metrowerks
