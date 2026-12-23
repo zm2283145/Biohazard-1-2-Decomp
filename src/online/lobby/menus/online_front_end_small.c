@@ -3287,7 +3287,7 @@ void change_avatar_anim(u8 *o, s32 mot, f32 a, f32 b) {
     }
 }
 
-void dispatch_avatar_animation_frame_events_and_thresholds(u8 *);
+void Avatar_PlayMotionEvents(u8 *);
 void apply_root_motion_to_position(DrawObjFull *);
 s32 advance_avatar_tracks(u8 *, f32);
 void commit_avatar_displacement(DrawObjFull *o);
@@ -3297,7 +3297,7 @@ void update_avatar_anim_and_motion(u8 *w) {
     if (w[0xB9B] != 0) {
         w[0xB9D] = 1;
     }
-    dispatch_avatar_animation_frame_events_and_thresholds(w);
+    Avatar_PlayMotionEvents(w);
     if (w[0xB9D] == 0 || w[0xB9B] == 0) {
         advance_avatar_tracks(w, *(f32 *)(w + 0xBA8));
     }
@@ -3310,6 +3310,98 @@ void update_avatar_anim_and_motion(u8 *w) {
     commit_avatar_displacement((DrawObjFull *)w);
 }
 
+void latch_anim_target_frame_cross(u8 *o, f32 a);
+void play_random_sound_at_frame(s32 n, u8 *o);
+
+/* Plays the avatar's step sounds for its walk and turn motions (by character kind at 0xB98) and latches the event
+   frame 30 of motions 0xC1, 0xC4 and 0xC7.
+   File 1 only. */
+void Avatar_PlayMotionEvents(u8 *o) {
+    switch (F(u16, o, 0x1F2)) {
+    case 0x64:
+        break;
+    case 0x65:
+        switch (o[0xB98]) {
+        case 0:
+            play_random_sound_at_frame(0x12, o);
+            play_random_sound_at_frame(0x36, o);
+            break;
+        case 1:
+            play_random_sound_at_frame(0x16, o);
+            play_random_sound_at_frame(0x42, o);
+            break;
+        case 2:
+            play_random_sound_at_frame(0x12, o);
+            play_random_sound_at_frame(0x34, o);
+            break;
+        case 3:
+            play_random_sound_at_frame(0xE, o);
+            play_random_sound_at_frame(0x32, o);
+            break;
+        case 4:
+            play_random_sound_at_frame(0x12, o);
+            play_random_sound_at_frame(0x3A, o);
+            break;
+        case 5:
+            play_random_sound_at_frame(0x12, o);
+            play_random_sound_at_frame(0x38, o);
+            break;
+        case 6:
+            play_random_sound_at_frame(0x14, o);
+            play_random_sound_at_frame(0x3A, o);
+            break;
+        case 7:
+            play_random_sound_at_frame(0x10, o);
+            play_random_sound_at_frame(0x2E, o);
+            break;
+        }
+        break;
+    case 0x66:
+        switch (o[0xB98]) {
+        case 0: case 1: case 2: case 3: case 4:
+            play_random_sound_at_frame(8, o);
+            play_random_sound_at_frame(0x2E, o);
+            break;
+        case 5: case 6: case 7:
+            play_random_sound_at_frame(0x10, o);
+            play_random_sound_at_frame(0x30, o);
+            break;
+        }
+        break;
+    case 0x85:
+        switch (o[0xB98]) {
+        case 0: case 1: case 2: case 3: case 4:
+            play_random_sound_at_frame(8, o);
+            break;
+        case 5: case 6: case 7:
+            play_random_sound_at_frame(0xE, o);
+            break;
+        }
+        break;
+    case 0x86:
+        switch (o[0xB98]) {
+        case 0: case 1: case 2: case 3: case 4:
+            play_random_sound_at_frame(2, o);
+            break;
+        case 5: case 6: case 7:
+            play_random_sound_at_frame(6, o);
+            break;
+        }
+        break;
+    case 0x67:
+    case 0x68:
+        break;
+    case 0xC1:
+        latch_anim_target_frame_cross(o, 30.0f);
+        break;
+    case 0xC4:
+        latch_anim_target_frame_cross(o, 30.0f);
+        break;
+    case 0xC7:
+        latch_anim_target_frame_cross(o, 30.0f);
+        break;
+    }
+}
 /* Sets the avatar's event latch once its animation passes frame a.
    File 1 only. */
 void latch_anim_target_frame_cross(u8 *o, f32 a) {

@@ -3070,8 +3070,8 @@ change_avatar_anim_default = 0x005451A0; // type:func guess
 change_avatar_anim = 0x005451F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 update_avatar_anim_and_motion = 0x00545230; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-dispatch_avatar_animation_frame_events_and_thresholds = 0x005452C0; // type:func guess
+// src: BEHAVIOUR plays a lobby avatar's step sounds for its walk and turn motions and latches frame 30 of motions 0xC1, 0xC4 and 0xC7
+Avatar_PlayMotionEvents = 0x005452C0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 latch_anim_target_frame_cross = 0x005455C0; // type:func guess
 // src: BEHAVIOUR read the code and its callers (review 57 fixes)

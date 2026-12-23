@@ -446,6 +446,7 @@ Drafts that do not match the game yet: `NetScreens_LoadTextures`.
 | `change_avatar_anim_default` | Switches the avatar to motion mot (from frame 0, blended over 15 frames) unless it plays it already, and restarts its animation layers |
 | `change_avatar_anim` | Switches the avatar to motion mot from frame a, blended over b frames, unless it plays it already, and restarts its animation layers |
 | `update_avatar_anim_and_motion` |  |
+| `Avatar_PlayMotionEvents` | Plays the avatar's step sounds for its walk and turn motions (by character kind) and latches the event frame 30 of motions 0xC1, 0xC4 and 0xC7 |
 | `latch_anim_target_frame_cross` | Sets the avatar's event latch once its animation passes frame a |
 | `apply_root_motion_to_position` | The same code as GAME.BIN's Char_RotatedDisplacement: turns the character's root travel into the world and adds it to the ... |
 | `commit_avatar_displacement` | Moves the lobby character by its pending moves: unkD8 turned by its rotation and unkE4 as it is; then rebuilds its matrix and its forward vector (unkA8) |
