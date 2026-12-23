@@ -611,6 +611,7 @@ Drafts that do not match the game yet: `IdF32`, `Zombie_ChooseStateByHomeDistanc
 | `Zombie_WaitThenFallIn` | Action 5, hidden wait: waits for its enemy set and the set's seconds, then plays two motions in view of the players and goes to action 4, step 0xC |
 | `Zombie_SetFlagAndLeave` | The zombie plays its two leaving motions, waits for its set to release it, sets the event flag its parameters name and goes on to its next action |
 | `Zombie_HideThenChooseStep` | Action 5, hidden wait: stays hidden until its enemy set is ready and the set's seconds pass, then shows itself and picks its next step for its kind |
+| `replay_roster_interaction_class_into_motion_wait_or_three_clip_chain` | Comes out of a door at the door's place and heading, then climbs out, goes through, walks or plays motion 5 by the door's action until its wait runs out |
 | `Zombie_HideThenReturnToStandSpot` | Waits 300 frames, hides and moves to its standing place, then shows itself and walks for its set's wait |
 | `Zombie_HideThenWalkIn` | Action 5, hidden wait: stays hidden until its enemy set is ready and the set's seconds pass, then plays its walking motion four cycles and goes to action 4, ... |
 | `Zombie_HideThenShowAndChoose` | Action 5, hidden wait: keeps it hidden until its enemy set is ready and the set's seconds pass, then shows it and picks its first step for its kind |

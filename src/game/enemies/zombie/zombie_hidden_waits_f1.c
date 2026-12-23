@@ -654,6 +654,124 @@ void Zombie_HideThenChooseStep(Thing *t) {
 
 extern s16 D_006E5650[];
 
+/* The byte at 0xD7A, which thing.h has as bytes: set when the zombie came through a door. */
+typedef struct {
+    u8 pad0[ENM(0xD7A)];
+    u8 cameThrough;     /* 0xD7A */
+} DoorEntryView;
+
+void Zombie_SetMotionFromFrame(Thing *t, s32 motion, s8 mode, f32 frame);
+
+/* Comes out of a door: shows itself, sends its door (mode 1, the set's door) and stands at the door's place and
+   heading; then by the door's action it climbs out (0x57, then 0x58 and 0x59 and walks for the set's D_006E5650
+   wait), goes through it (0x1A and 0x29: runs the door's program for 30 frames, then walks 60), walks for the set's
+   wait (7), or plays motion 5 until its wait runs out, then ends the action.
+   File 1 only. */
+void replay_roster_interaction_class_into_motion_wait_or_three_clip_chain(Thing *t) {
+    DoorEntryView *z = (DoorEntryView *)t;
+
+    t->moveFlags = 0xF;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x201;
+    switch (t->act[2]) {
+    case 0:
+        t->moveFlags = 0x1F;
+        t->noHitTimer = 0xFF;
+        t->act[2]++;
+        t->visible = 1;
+        t->doorPending = 0;
+        t->doorAction = 0;
+        dispatch_interaction_update_mode_zero_through_five_adapter_candidate(1, D_0071A054[t->set].v, (DrawObjFull *)t);
+        t->rot[1] = t->standHeading;
+        *(Vec3 *)t->pos = *(Vec3 *)t->standPos;
+        if (t->doorPending == 0) {
+            break;
+        }
+        switch (t->doorAction) {
+        case 0:
+            return;
+        case 7:
+            t->act[2] = 2;
+            z->cameThrough = 1;
+            t->timer1 = D_006E5650[D_0071A06E[t->set].v];
+            Zombie_SetMotionBlend(t, 8, 0);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+            break;
+        case 0x1A:
+        case 0x29:
+            t->act[2] = 3;
+            z->cameThrough = 1;
+            t->timer1 = 0x1E;
+            Actor_StartDoorModelProgram(t, t->doorModel);
+            Zombie_SetMotionBlend(t, 0, 0);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+            break;
+        case 1:
+        case 3:
+        case 2:
+        case 4:
+        case 5:
+        case 6:
+        case 0x27:
+        case 0x28:
+            t->act[2] = 5;
+            Zombie_SetMotionBlend(t, 0x57, 0);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+            break;
+        }
+        /* fall through: any other action plays motion 5 */
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            if (--t->timer1 <= 0) {
+                Enemy_SaveStateAndEndAction(t);
+                return;
+            }
+            Zombie_SetMotionFromFrame(t, 5, 0, 0.0f);
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->timer1 <= 0) {
+            Enemy_SaveStateAndEndAction(t);
+        }
+        break;
+    case 3:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->timer1 <= 0) {
+            t->act[2]++;
+            t->timer1 = 0x3C;
+            Zombie_SetMotionBlend(t, 8, 0);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+        }
+        break;
+    case 4:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->timer1 <= 0) {
+            Enemy_SaveStateAndEndAction(t);
+        }
+        break;
+    case 5:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+            Zombie_SetMotionBlend(t, 0x58, 0);
+        }
+        break;
+    case 6:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+            Zombie_SetMotionBlend(t, 0x59, 0);
+        }
+        break;
+    case 7:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2] = 2;
+            t->timer1 = D_006E5650[D_0071A06E[t->set].v];
+            Zombie_SetMotionBlend(t, 8, 0);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+        }
+        break;
+    }
+}
 /* The slope step at 0xD7C, which thing.h has as bytes. */
 typedef struct {
     u8 pad0[ENM(0xD7C)];

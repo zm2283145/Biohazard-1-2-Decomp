@@ -3414,7 +3414,7 @@ game	006707D0	204	Zombie_SetFlagAndLeave	C	678E60 55C030 55C4E0 67A500 5403E0 67
 game	00670B00	89	Zombie_WaitForSetThenWalk	C	678E60 576690 55C030 678180
 game	00670C70	94	Zombie_WaitForSetThenReach	C	678E60 576690 55C030 678180
 game	00670DF0	109	Zombie_HideThenChooseStep	C	678E60 67A500 55C4E0 55C030 677260
-game	00670FB0	287	replay_roster_interaction_class_into_motion_wait_or_three_clip_chain	left	551590 678E60 55C4E0 540260 55C030 676B70 679280
+game	00670FB0	287	replay_roster_interaction_class_into_motion_wait_or_three_clip_chain	C	551590 678E60 55C4E0 540260 55C030 676B70 679280
 game	00671430	192	Zombie_HideThenReturnToStandSpot	C	551590 678E60 55C4E0 55C030 676B70
 game	00671730	14	Zombie_HideInPlace	C	
 game	00671770	101	Zombie_HideThenWalkIn	C	67A500 678E60 55C4E0 55C030 678180
@@ -3975,7 +3975,7 @@ game	0069BDC0	393	dispatch_actor_6ce_motion_sound_surface_and_event_crossings_ca
 game	0069C3F0	50	roll_relocation_timers	C	
 game	0069C4C0	319	func_0069C4C0	left	5A0220 5A0260 585920 634640 59FE80 5A01A0 5775E0
 game	0069C9C0	35	dispatch_record_relocation_queries_when_auxiliary_gate_zero_candidate	C	69C3F0 69C4C0
-game	0069CA50	235	update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate	left	579AD0 6A1420 60EB00 69F700 69F5C0 576690 69FAD0 6A0D90 6031B0 577870 69FD90 6A0010 69FC90
+game	0069CA50	235	update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate	C	579AD0 6A1420 60EB00 69F700 69F5C0 576690 69FAD0 6A0D90 6031B0 577870 69FD90 6A0010 69FC90
 game	0069CE00	186	GiantSpider_Init	C	6A0A40 577E00 5E5B40 69F5C0 6A1310
 game	0069D0F0	29	GiantSpider_Move	C	604750 604000
 game	0069D170	53	GiantSpider_IdleStep	C	6A11E0 55C4E0 55C030 69F060 604000 69F120
@@ -4194,7 +4194,7 @@ game	006AE0F0	159	func_006AE0F0	left	6ADE30
 game	006AE370	23	reset_item_screen_marks	C	
 game	006AE3D0	13	func_006AE3D0	C	
 game	006AE410	4	func_006AE410	C	
-game	006AE420	314	func_006AE420	left	6AE930 6AC8A0 6AB4E0 6AD960 6AE370 6AC7D0 6AA980 6AE3D0 6B95C0 6B6C00 6B6B20
+game	006AE420	314	func_006AE420	C	6AE930 6AC8A0 6AB4E0 6AD960 6AE370 6AC7D0 6AA980 6AE3D0 6B95C0 6B6C00 6B6B20
 game	006AE910	5	show_obtained_file	C	6AE420
 game	006AE930	66	close_status_menu	C	64E360 6B9910 6B9610 6A5A10 6AC8A0
 game	006AEA40	268	place_inventory_cursor	left	
@@ -10113,7 +10113,7 @@ netwk	0054B480	222	enumerate_select_and_submit_configuration_identity_records_ca
 netwk	0054B800	71	show_timed_message	C	5510F0 552740 542D80 543D20 1B6F00 542D90 542DA0 548020
 netwk	0054B920	66	choose_connection_mode	C	548020 552740 5BC460 54EFD0 5A8EC0
 netwk	0054BA30	111	TopInfo_StepNotice	C	54ECE0 556920 54ED00 556A20 54C0F0 548020 552740 542D80 542DA0 5510F0 543D20 1B6F00 542D90 542D50 542BF0
-netwk	0054BBF0	230	coordinate_profile_dictionary_and_avatar_scene_entry	left	542D90 54ECE0 107D08 107B50 556620 54ED00 5D0ED0 552A80 556F20 54BF90 5D5B70 549810 5568E0 5B2920 5407B0
+netwk	0054BBF0	230	coordinate_profile_dictionary_and_avatar_scene_entry	C	542D90 54ECE0 107D08 107B50 556620 54ED00 5D0ED0 552A80 556F20 54BF90 5D5B70 549810 5568E0 5B2920 5407B0
 netwk	0054BF90	85	AvatarScene_StepStart	C	1AD680 548020 549860 542D80 1AF710 548BC0 542D90
 netwk	0054C0F0	48	check_top_information_level	C	
 netwk	0054C1B0	32	dispatch_config_selection_modes	C	54C230 54C300 54C450 54C730
@@ -10176,7 +10176,7 @@ netwk	005500E0	77	draw_tagged_text_sized	C	542D50 54F690 54F980
 netwk	00550220	86	spawn_menu_widgets_from_table	C	550380
 netwk	00550380	21	alloc_menu_widget_obj	C	548050
 netwk	005503E0	72	show_unchosen_entry_marker	C	5480D0
-netwk	00550500	222	animate_choice_arrow_visibility_and_alpha_phase	left	5480D0 191B60
+netwk	00550500	222	animate_choice_arrow_visibility_and_alpha_phase	C	5480D0 191B60
 netwk	00550880	112	draw_choice_row	C	5480D0 542D70 542D50 542BF0
 netwk	00550A40	100	draw_scrolled_choice_row	C	5480D0 542D70 542D50 10A570 542BF0
 netwk	00550BD0	81	widget_cb_icon_anim	C	5480D0

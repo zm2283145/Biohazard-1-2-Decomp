@@ -9136,7 +9136,7 @@ game,Zombie_SetFlagAndLeave,0x6707d0,816,version,src/game/enemies/zombie/zombie_
 game,Zombie_WaitForSetThenWalk,0x670b00,356,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_WaitForSetThenReach,0x670c70,376,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_HideThenChooseStep,0x670df0,436,version,src/game/enemies/zombie/zombie_hidden_waits_f1.c,False,False,True
-game,replay_roster_interaction_class_into_motion_wait_or_three_clip_chain,0x670fb0,1148,original,,False,False,True
+game,replay_roster_interaction_class_into_motion_wait_or_three_clip_chain,0x670fb0,1148,version,src/game/enemies/zombie/zombie_hidden_waits_f1.c,False,False,True
 game,Zombie_HideThenReturnToStandSpot,0x671430,768,version,src/game/enemies/zombie/zombie_hidden_waits_f1.c,False,False,True
 game,Zombie_HideInPlace,0x671730,56,shared,src/game/enemies/zombie/zombie.c,False,False,True
 game,Zombie_HideThenWalkIn,0x671770,404,version,src/game/enemies/zombie/zombie_hidden_waits_f1.c,False,False,True
@@ -9695,9 +9695,9 @@ game,Neptune_SendActionOnline,0x69bd60,60,version,src/game/enemies/neptune_shark
 game,Neptune_ForceDepth,0x69bda0,28,version,src/game/enemies/neptune_shark/neptune_shark_trigger_box_f1.c,False,False,True
 game,dispatch_actor_6ce_motion_sound_surface_and_event_crossings_candidate,0x69bdc0,1572,shared,src/game/sound/sound.c,False,False,True
 game,roll_relocation_timers,0x69c3f0,200,shared,src/game/player/player_3.c,False,False,True
-game,func_0069C4C0,0x69c4c0,1276,original,,False,False,True
+game,func_0069C4C0,0x69c4c0,1276,draft,src/game/player/player_25_f1.c,False,True,True
 game,dispatch_record_relocation_queries_when_auxiliary_gate_zero_candidate,0x69c9c0,140,version,src/game/player/player_25_f1.c,False,False,True
-game,update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate,0x69ca50,940,original,,False,False,True
+game,update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate,0x69ca50,940,version,src/game/player/player_25_f1.c,False,False,True
 game,GiantSpider_Init,0x69ce00,744,version,src/game/enemies/giant_spider/giant_spider_f1.c,False,False,True
 game,GiantSpider_Move,0x69d0f0,116,version,src/game/enemies/giant_spider/giant_spider_f1.c,False,False,True
 game,GiantSpider_IdleStep,0x69d170,212,shared,src/game/enemies/giant_spider/giant_spider.c,False,False,True
@@ -9916,7 +9916,7 @@ game,func_006AE0F0,0x6ae0f0,636,draft,src/menus/inventory_map_and_files/files_an
 game,reset_item_screen_marks,0x6ae370,92,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,func_006AE3D0,0x6ae3d0,52,version,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,False,True
 game,func_006AE410,0x6ae410,16,version,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,False,True
-game,func_006AE420,0x6ae420,1256,original,,False,False,True
+game,func_006AE420,0x6ae420,1256,version,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,False,True
 game,show_obtained_file,0x6ae910,20,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,close_status_menu,0x6ae930,264,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,place_inventory_cursor,0x6aea40,1072,draft,src/menus/inventory_map_and_files/files_and_map_9_f1.c,False,True,True
@@ -10475,7 +10475,7 @@ netwk,enumerate_select_and_submit_configuration_identity_records_candidate,0x54b
 netwk,show_timed_message,0x54b800,284,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,choose_connection_mode,0x54b920,264,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,TopInfo_StepNotice,0x54ba30,444,shared,src/online/lobby/talking_to_the_server/top_information_notice.c,False,False,True
-netwk,coordinate_profile_dictionary_and_avatar_scene_entry,0x54bbf0,920,original,,False,False,True
+netwk,coordinate_profile_dictionary_and_avatar_scene_entry,0x54bbf0,920,version,src/online/lobby/talking_to_the_server/net_login_f1.c,False,False,True
 netwk,AvatarScene_StepStart,0x54bf90,340,version,src/online/lobby/rooms_and_floors/avatar_scene_f1.c,False,False,True
 netwk,check_top_information_level,0x54c0f0,192,shared,src/online/lobby/talking_to_the_server/lb_cli.c,False,False,True
 netwk,dispatch_config_selection_modes,0x54c1b0,128,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
@@ -10538,7 +10538,7 @@ netwk,draw_tagged_text_sized,0x5500e0,308,shared,src/online/lobby/menus/online_f
 netwk,spawn_menu_widgets_from_table,0x550220,344,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,alloc_menu_widget_obj,0x550380,84,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,show_unchosen_entry_marker,0x5503e0,288,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
-netwk,animate_choice_arrow_visibility_and_alpha_phase,0x550500,888,original,,False,False,True
+netwk,animate_choice_arrow_visibility_and_alpha_phase,0x550500,888,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,draw_choice_row,0x550880,448,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,draw_scrolled_choice_row,0x550a40,400,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,widget_cb_icon_anim,0x550bd0,324,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
