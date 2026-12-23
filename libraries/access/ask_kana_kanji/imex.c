@@ -15,6 +15,7 @@
 #define gun_num D_0023C174          /* the candidates in the group */
 #define kana_len D_0023C194         /* the typed characters */
 #define lock_mode D_0023B7C0
+#define im_state D_0023C0F0          /* the engine's state */
 
 typedef struct BS BS;
 typedef struct KH KH;
@@ -58,6 +59,24 @@ int count_byte_kana_buf();
 int dic_open();
 int dic_close();
 int into_editing();
+int syn_2to3();
+int is_shift(u16 c);
+int ask_sjis2jis();
+int to_ucode();
+int dic_touroku();
+int dic_delete();
+
+typedef struct WD {
+    u8 *yomi;       /* 0x00 */
+    s16 len;        /* 0x04 */
+    s8 x06;
+    u8 x07;
+    u8 x08;
+    u8 *tango;      /* 0x0C */
+} WD;
+
+extern int im_state;
+extern u8 yomi_buf[];
 
 /* Request: adds the text a[0] (when given) to the typed one and converts it all. Copies out the first clause (a[1])
    and the text after it (a[2]); returns the number of candidates, -1 when the dictionary is closed or the text too
@@ -258,4 +277,71 @@ int api_dicclose(void) {
     dic_close();
     func_mode = 0;
     return 0;
+}
+
+/* Request: adds (a[-1] 0x1E) or deletes (0x1F) the user word a[2] read as the Shift-JIS kana a[1], of word class a[3]
+   (syn_2to3). a[0] must be 0 or 1. Returns 0 when done, -1 when there was no such word to delete, 1 for a bad a[0],
+   2 for a bad class, 3 for a character that is not kana, 4 when the dictionary is busy or the request failed. */
+int func_005A4990(int *a) {
+    int req;
+    int hin;
+    u8 *tango;
+    u8 *s;
+    s32 c;
+    u8 *p;
+    int i;
+    u8 ch;
+    u8 u;
+    int r;
+    WD w;
+
+    if (im_state >= 2 || func_mode >= 2) {
+        return 4;
+    }
+    req = a[-1];
+    if (a[0] != 1 && a[0] != 0) {
+        return 1;
+    }
+    s = (u8 *)a[1];
+    tango = (u8 *)a[2];
+    if ((hin = syn_2to3(a[3])) < 0) {
+        return 2;
+    }
+    p = yomi_buf;
+    i = 0;
+    while ((ch = *s) != 0) {
+        c = (u16)((ch << 8) | s[1]);
+        if (!is_shift(c)) {
+            return 3;
+        }
+        u = to_ucode((u16)ask_sjis2jis(c));
+        if (u == 0) {
+            return 3;
+        }
+        *p = u;
+        i++;
+        p++;
+        s += 2;
+    }
+    *p = 0;
+    w.yomi = yomi_buf;
+    w.len = i;
+    w.x07 = hin;
+    w.tango = tango;
+    w.x06 = 0;
+    w.x08 = 0;
+    if (req == 0x1E) {
+        if (dic_touroku(&w) == 3) {
+            return 0;
+        }
+    } else if (req == 0x1F) {
+        r = dic_delete(&w);
+        if (r == 3) {
+            return 0;
+        }
+        if (r == 0) {
+            return -1;
+        }
+    }
+    return 4;
 }
