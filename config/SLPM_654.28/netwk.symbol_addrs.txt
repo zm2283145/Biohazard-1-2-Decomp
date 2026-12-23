@@ -4188,6 +4188,8 @@ draw_short_help_page = 0x00596860; // type:func
 start_net_screens = 0x00596CA0; // type:func
 // src: BEHAVIOUR sets the screens up, runs them until done
 run_net_screens = 0x00596CE0; // type:func
+// src: BEHAVIOUR run_net_screens calls it every frame: it runs the screen step in D_005E6AC0 for net_common_w[0], picks the next screen from the result, then calls Net_work_move and Net_trans_set
+NetScreens_RunFrame = 0x00596D90; // type:func
 // src: BEHAVIOUR shows the connecting window, connects until up or failed
 connect_to_network = 0x005983D0; // type:func
 set_network_start_flags = 0x00598550; // type:func guess

@@ -11,7 +11,7 @@ void *memset(void *, int, int);
 void load_net_pictures(s32 *a, s32 *b);
 extern s32 D_0068C6F8[];            /* the step of run_net_screens */
 extern void *D_0023C0E0;
-s32 func_00596D90(void);
+s32 NetScreens_RunFrame(void);
 void load_text_page(void);
 
 /* Where a page's text goes. */
@@ -97,8 +97,8 @@ void start_net_screens(void) {
 void start_net_screens(void);
 #endif
 
-/* One frame of the network screens: the first call sets them up for task a, the next ones wait until func_00596D90
-   lets them start (it always does), and after that each frame loads the text font's page.
+/* One frame of the network screens: the first call sets them up for task a, the next ones run NetScreens_RunFrame
+   until it returns non-zero (the screens are done or left), and after that each frame loads the text font's page.
    File 1 only. */
 void run_net_screens(void *a) {
     switch (D_0068C6F8[0]) {
@@ -108,7 +108,7 @@ void run_net_screens(void *a) {
         D_0068C6F8[0]++;
         break;
     case 1:
-        if (func_00596D90() != 0) {
+        if (NetScreens_RunFrame() != 0) {
             D_0068C6F8[0]++;
         }
         break;

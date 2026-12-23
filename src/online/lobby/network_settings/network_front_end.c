@@ -116,6 +116,267 @@ s32 func_00596D80(void) {
     return 1;
 }
 
+extern u8 net_common_w[];
+extern s8 D_0068C601[];
+extern s16 D_0068C5F8[];
+extern u8 D_0068C5FE[];
+extern s8 D_0035EEEE[];
+extern u32 D_005E6AC0[];            /* each network screen's step function */
+void configure_stream_channel_level_ramp(s32 a, s32 b, s32 c);
+void set_active_font_render_flag(s32 on);
+void request_stream_or_prior_transition(s32 a, s32 b, s32 c);
+void stop_three_stream_channels(void);
+void Net_work_move(s32 a);
+void Net_trans_set(s32 a);
+void start_frontend_movie(void);
+
+#define NET_SCREEN (net_common_w[0])
+#define NET_GO(n) (D_0068C5F1[0] = 0, NET_SCREEN = (n), D_0068C601[0] = 0)
+
+/* One frame of the network screens: runs the current screen's step (D_005E6AC0), and when it ends picks the next
+   screen from its result; then moves and draws the menus unless bits 0 and 1 of D_0068C5FE stop them. Returns 1
+   once the screens are done (screen 39), -1 or 0 when they are left, else 0.
+   File 1 only. */
+s32 NetScreens_RunFrame(void) {
+    s32 ret = 0;
+    s32 r;
+
+    r = ((s32 (*)(void))D_005E6AC0[NET_SCREEN])();
+    if (r != 0) {
+        switch (NET_SCREEN) {
+        case 0:
+            D_0068C601[0] = 1;
+            NET_SCREEN = 1;
+            break;
+        case 1:
+            if (r == 1) {
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 2;
+                D_0068C601[0] = 0;
+            } else {
+                configure_stream_channel_level_ramp(0, 0, 8);
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 0x2B;
+                D_0068C601[0] = 0;
+            }
+            break;
+        case 2:
+            if (r == 1) {
+                D_0023C0B0 = 1;
+                NET_SCREEN = 4;
+                D_0068C5F1[0] = 0;
+                D_0068C601[0] = 0;
+                if (D_0035EEEE[0] == 0) {
+                    D_0068C5F8[0] = 0;
+                } else {
+                    D_0068C5F8[0] = 1;
+                }
+            } else {
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 0x2B;
+                D_0068C601[0] = 0;
+            }
+            break;
+        case 3:
+            switch (r) {
+            case 1:
+                NET_SCREEN = 4;
+                D_0023C0B0 = 1;
+                D_0068C5F1[0] = 0;
+                D_0068C601[0] = 0;
+                break;
+            case 2:
+                D_0068C5F1[0] = 0;
+                D_0023C0B0 = 0;
+                NET_SCREEN = 9;
+                D_0068C601[0] = 0;
+                break;
+            case 3:
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 0x1A;
+                D_0068C601[0] = 0;
+                break;
+            default:
+                D_0068C5F1[0] = 0;
+                D_0068C601[0] = 0;
+                NET_SCREEN = 0x2A;
+                ret = -1;
+                break;
+            }
+            break;
+        case 4:
+            switch (r) {
+            case 1:
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 5;
+                D_0068C601[0] = 0;
+                break;
+            case 3:
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 8;
+                D_0068C601[0] = 0;
+                break;
+            case 2:
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 0x1A;
+                D_0068C601[0] = 0;
+                break;
+            default:
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 0x2A;
+                D_0068C601[0] = 0;
+                break;
+            }
+            break;
+        case 5:
+            switch (r) {
+            case 1:
+                stop_frontend_movie();
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 6;
+                D_0068C5FE[0] = 3;
+                D_0068C601[0] = 0;
+                Movie_Destroy();
+                break;
+            default:
+                if (D_0068C600[0] == 0) {
+                    D_0068C5F1[0] = 0;
+                    NET_SCREEN = 4;
+                    D_0068C601[0] = 0;
+                    D_0068C5F8[0] = 0;
+                } else {
+                    D_0068C5F8[0] = 1;
+                    NET_SCREEN = 4;
+                    D_0068C5F1[0] = 0;
+                    D_0068C601[0] = 0;
+                }
+                break;
+            }
+            break;
+        case 6:
+            if (r == 1) {
+                set_active_font_render_flag(0);
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 7;
+                D_0068C601[0] = 1;
+                D_0068C5FE[0] = 0;
+            } else {
+                set_active_font_render_flag(0);
+                start_frontend_movie();
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 4;
+                D_0068C601[0] = 1;
+                D_0068C5FE[0] = 0;
+                request_stream_or_prior_transition(0, 0x3B, 0);
+            }
+            break;
+        case 7:
+            if (r == 1) {
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 0x1F;
+                D_0068C601[0] = 0;
+            } else {
+                start_frontend_movie();
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 4;
+                D_0068C601[0] = 1;
+                request_stream_or_prior_transition(0, 0x3B, 0);
+            }
+            break;
+        case 8:
+            if (r == 1) {
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 4;
+                D_0068C601[0] = 0;
+                if (D_0068C600[0] == 0) {
+                    D_0068C5F8[0] = 0;
+                } else {
+                    D_0068C5F8[0] = 1;
+                }
+            } else {
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 4;
+                D_0068C5F8[0] = 2;
+                D_0068C601[0] = 0;
+            }
+            break;
+        case 9: case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18: case 19:
+        case 20: case 21: case 22: case 23: case 24: case 25: case 27: case 28: case 29: case 30: case 32:
+        case 34: case 36: case 38:
+            break;
+        case 26:
+            if (r == 1) {
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 5;
+                D_0068C601[0] = 0;
+            } else {
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 0x10;
+                D_0068C601[0] = 0;
+            }
+            break;
+        case 31:
+            stop_frontend_movie();
+            D_0068C5F1[0] = 0;
+            NET_SCREEN = 0x21;
+            D_0068C601[0] = 1;
+            break;
+        case 33:
+            if (r == 1) {
+                D_0068C601[0] = 1;
+                NET_SCREEN = 0x23;
+                D_0068C5F1[0] = 0;
+            } else {
+                D_0068C601[0] = 1;
+                NET_SCREEN = 0x28;
+                D_0068C5F1[0] = 0;
+            }
+            break;
+        case 35:
+            if (r == 1) {
+                D_0068C601[0] = 1;
+                NET_SCREEN = 0x25;
+                D_0068C5F1[0] = 0;
+            } else {
+                D_0068C601[0] = 1;
+                NET_SCREEN = 0x28;
+                D_0068C5F1[0] = 0;
+            }
+            break;
+        case 37:
+            if (r == 1) {
+                stop_three_stream_channels();
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 0x27;
+            } else {
+                D_0068C5F1[0] = 0;
+                NET_SCREEN = 0x28;
+            }
+            break;
+        case 39:
+            ret = 1;
+            break;
+        case 40:
+            D_0068C5F1[0] = 0;
+            NET_SCREEN = 0x2A;
+            return 0;
+        case 41:
+            D_0068C5F1[0] = 0;
+            NET_SCREEN = 0x2A;
+            return 0;
+        case 42:
+        case 43:
+            return -1;
+        }
+    }
+    if (!(D_0068C5FE[0] & 1)) {
+        Net_work_move(0);
+    }
+    if (!(D_0068C5FE[0] & 2)) {
+        Net_trans_set(0);
+    }
+    return ret;
+}
 /* Brings the network up: shows the connecting window, then connects until it is up or has failed.
    File 1 only. */
 s32 connect_to_network(void) {

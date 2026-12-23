@@ -194,7 +194,8 @@ Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check scre
 | `ncm_get_char_size_num` | Counts the two-byte and the one-byte characters of s, looking at no more than 128 characters |
 | `ncm_center_x` | The x that centres s on the 640-dot screen, where a two-byte character is `width` dots wide and a one-byte one half of that |
 | `start_net_screens` | Clears the network screens' work and loads their pictures |
-| `run_net_screens` | One frame of the network screens: the first call sets them up for task a, the next ones wait until func_00596D90 lets them start (it always does), and after ... |
+| `run_net_screens` | One frame of the network screens: the first call sets them up for task a, the next ones run NetScreens_RunFrame until it returns non-zero, and after ... |
+| `NetScreens_RunFrame` | One frame of the network screens: runs the current screen's step and, when it ends, picks the next screen from its result; then moves and draws the menus unless D_0068C5FE stops them |
 | `draw_help_page` | Draws help page n's lines |
 | `draw_short_help_page` | Draws the lines of short help page n (1 to 13), each at the page's x, or centred when the page gives no x |
 
