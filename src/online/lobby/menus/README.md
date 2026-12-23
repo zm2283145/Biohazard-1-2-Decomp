@@ -372,6 +372,7 @@ Drafts that do not match the game yet: `NetScreens_LoadTextures`.
 | `func_00541380` | The front end's top menu: step 0 opens its four-entry list (at 0x8D0); step 1 waits for func_00541D60 and goes to screen 2 or 6, func_005C10D0 or ... |
 | `func_005414B0` |  |
 | `func_00541560` | A front end screen's task: opens CharSelect_Step's dialog; when it is accepted, remembers the room's settings and goes on through func_005D4A70's, when ... |
+| `SessionSlot_RunPick` | A front end screen's task: fades out, lists the slots resolve_current_selection_entry finds (none goes back to the first screen) and lets the player pick one; the pick is remembered with its settings and goes on through func_005D4A70's screen to the room, cancel leaves for the first screen |
 | `func_00541B30` | A front end screen's task: asks yes or no (message -0x61); yes goes back to the room's settings and on through func_005D4A70, no and cancel leave for the first ... |
 | `func_00541D60` |  |
 | `func_00541D90` |  |

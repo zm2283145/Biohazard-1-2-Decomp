@@ -884,7 +884,7 @@ void func_00541340();
 void func_00541380(u8 *w);
 void func_005414B0();
 void func_00541560();
-void func_00541750();
+void SessionSlot_RunPick();
 void func_00541B30();
 void load_lobby_scene_files();
 void init_auto_frontend_mode13();
@@ -912,7 +912,7 @@ int func_00541270(u8 *o) {
         init_auto_frontend_mode13(o);
         break;
     case 6:
-        func_00541750(o);
+        SessionSlot_RunPick(o);
         break;
     case 7:
         func_00541B30(o);
@@ -1120,6 +1120,130 @@ void fade_screen_in(s32, s32);
 void clear_overlay_callback_pool(void);
 s32 input_pressed(s32);
 
+s32 resolve_current_selection_entry(s8 i);
+s32 cursor_nav_byte(u8 *, s32, s32);
+u8 read_session_selection_count(s32);
+void func_005421F0(u8 *w);
+#define SEL_LIST(w) ((s16 *)(w)->unk49E)                  /* 0x49E: the slots that can be chosen */
+#define SEL_COUNT(w) (*(s16 *)&(w)->unk49E[0x80])         /* 0x51E: how many */
+
+/* A front end screen's task: fades out, lists the slots resolve_current_selection_entry finds (none goes back to
+   the first screen) and lets the player pick one; the pick is remembered with its settings and goes on through
+   func_005D4A70's screen to the room, cancel leaves for the first screen.
+   File 1 only. */
+void SessionSlot_RunPick(NetFrontWork *w) {
+    s32 i;
+
+    switch (w->step2) {
+    case 0:
+        switch (w->step3) {
+        case 0:
+            w->step3++;
+            w->countdown = 0xA;
+            fade_screen_out(0, 0xA);
+            break;
+        case 1:
+            if (--w->countdown < 0) {
+                w->step2++;
+                w->step3 = 0;
+                w->unk456 = 1;
+                func_0034AAE0();
+            }
+            break;
+        }
+        break;
+    case 1:
+        switch (w->step3) {
+        case 0:
+            clear_overlay_callback_pool();
+            memset(w->unk8D0, 0, sizeof(w->unk8D0));
+            w->step3++;
+            memset(SEL_LIST(w), -1, 0x40);
+            SEL_COUNT(w) = 0;
+            for (i = 0; i < 8; i++) {
+                if ((s8)resolve_current_selection_entry(i) >= 0) {
+                    *(s16 *)&w->unk49E[SEL_COUNT(w) * 2] = i;
+                    SEL_COUNT(w)++;
+                }
+            }
+            if (SEL_COUNT(w) == 0) {
+                w->step2 = 4;
+                w->unk962 = 0;
+                break;
+            }
+            w->unk8D0[7] = 0;
+            func_005421F0((u8 *)w);
+            w->countdown = 0xA;
+            fade_screen_in(0, 0xA);
+            break;
+        case 1:
+            if (--w->countdown < 0) {
+                w->step2++;
+                w->step3 = 0;
+            }
+            break;
+        }
+        break;
+    case 2:
+        w->unk962 = 1;
+        if (input_pressed(PAD_OK) != 0) {
+            w->step2 = 3;
+            request_bank12_sound_by_event(1);
+            w->unk962 = 0;
+            fade_screen_out(0, 0xA);
+            w->countdown = 0xA;
+            configure_stream_channel_level_ramp(0, 0, 8);
+        } else if (input_pressed(PAD_BACK) != 0) {
+            w->step2 = 4;
+            request_bank12_sound_by_event(2);
+            w->unk962 = 0;
+            fade_screen_out(0, 0xA);
+        } else {
+            cursor_nav_byte(&w->unk8D0[7], (u8)(SEL_COUNT(w) - 1), 2);
+        }
+        break;
+    case 3:
+        if (--w->countdown < 0) {
+            w->step2 = 5;
+            clear_overlay_callback_pool();
+            func_0034AAE0();
+            w->unkC = D_002F88B8[0] = SEL_LIST(w)[(s8)w->unk8D0[7]];
+            w->unk8 = D_002F88BC[0] = read_session_selection_count(w->unkC);
+            w->unk9 = 0;
+            choose_session_variant_avoiding_previous_choices_candidate(resolve_session_profile_blob_workspace());
+            w->unk6 = D_002F88B6[0];
+            D_002F88B6[0] = LobbyDialog_GetGrow();
+            D_002F88B3[0] = func_0034B0C0(LobbyDialog_GetGrow());
+        }
+        break;
+    case 4:
+        if (--w->countdown < 0) {
+            w->step = 0;
+            w->step2 = 0;
+            clear_overlay_callback_pool();
+            func_0034AA60();
+        }
+        break;
+    case 5:
+        fade_screen_in(0, 1);
+        func_005D4A10(1);
+        w->step2++;
+        break;
+    case 6:
+        if (func_005D4A70() != 0) {
+            fade_screen_out(0, 1);
+            w->unk456 = 0;
+            w->step2++;
+        }
+        break;
+    case 7:
+        w->step = 4;
+        w->step2 = 0;
+        load_named_assets_pair();
+        select_lobby_song((u8 *)w, w->unk6);
+        break;
+    }
+}
 /* A front end screen's task: asks yes or no (message -0x61); yes goes back to the room's settings and on through
    func_005D4A70, no and cancel leave for the first screen.
    File 1 only. */

@@ -4646,6 +4646,8 @@ on_room_entry_answer = 0x005D2F00; // type:func
 on_match_entry_answer = 0x005D33E0; // type:func
 // src: BEHAVIOUR File 1's plaza menu, run for the second screen's page 0 as File 2's PlazaMenu_Run is; the same role, its own steps
 PlazaMenu_Run = 0x005AB6A0; // type:func
+// src: BEHAVIOUR a front end screen task that lists the slots resolve_current_selection_entry finds, lets the player pick one and remembers it with its settings
+SessionSlot_RunPick = 0x00541750; // type:func
 // src: BEHAVIOUR the character screen's drawing, the same code as DEMO.BIN's character select drawing in title.c without the extra characters
 CharSelect_Draw = 0x005D46E0; // type:func
 // src: BEHAVIOUR the network boot screen's opening pictures: sets up four sprites, opens the second out, fades a copy, dims the first two, then draws the shown ones

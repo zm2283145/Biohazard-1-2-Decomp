@@ -1248,7 +1248,6 @@ extern u32 D_005EC740[];
 extern u32 D_005ECA20[];
 extern u32 D_005ECD00[];
 extern u32 D_005ED300[];
-extern u32 D_005ED5A0[];
 extern u32 D_005ED630[];
 extern u32 D_005ED740[];
 extern u32 D_005ED760[];
