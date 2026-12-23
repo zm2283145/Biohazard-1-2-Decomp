@@ -63,7 +63,7 @@ void func_00640860(void);
 void Char_StepStand(DrawObjFull *o);
 void Char_StepTurn(DrawObjFull *o);
 void Char_StepWalk(DrawObjFull *o);
-void func_006413B0(DrawObjFull *o);
+void Char_StepRun(DrawObjFull *o);
 void actor_action_one_states_09_0a_0b(DrawObjFull *o);
 void func_00641A80(ActorF2 *a);
 void func_00641C10(ActorF2 *a);

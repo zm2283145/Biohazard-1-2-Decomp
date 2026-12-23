@@ -912,7 +912,7 @@ extern u8 f2_D_00680066[];
 extern u8 f2_D_00680068[];
 extern u8 f2_D_006A00B8[];
 void func_0054C3B0();
-void func_0054F740();
+void animate_choice_arrow_visibility_and_alpha_phase();
 void _cnet_RecvFromLbs_AnswerBillEstimate();
 void func_005565B0();
 void func_00559300();

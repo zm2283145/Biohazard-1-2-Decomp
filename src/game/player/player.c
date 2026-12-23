@@ -4164,9 +4164,9 @@ void Char_StartWalkMotion(DrawObjFull *o, u8 n) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Action 1, steps 3-5: walking (turning left 4, right 5), its motion 0x2003 at the walking speed.
-   File 1 only. */
+   File 2 carries the stride over from motion kind 3 only, speeds up on status bit 0x20 and works the speed out again
+   on every step. Both games. */
 void Char_StepWalk(DrawObjFull *o) {
     f32 start = 0.0f;
     u8 r;
@@ -4209,7 +4209,9 @@ void Char_StepWalk(DrawObjFull *o) {
         if (r != 1) {
             switch (o->motionKind) {
             case 3:
-            case 4:
+#ifndef VERSION_F2
+            case 4: /* File 2 carries the stride over from motion kind 3 only */
+#endif
                 Char_StepWalkLayer(o);
                 start = Char_GetStrideFrame(o, 0x2003);
                 break;
@@ -4242,12 +4244,17 @@ void Char_StepWalk(DrawObjFull *o) {
             break;
         }
         activate_actor_animation_track_banks(o);
+#ifdef VERSION_F2
+    case 2: /* File 2 works the speed out again on every step */
+#endif
         o->motionSpeed = 1.0f;
-        if (o->status & 0x80) {
+        if (o->status & VER(0x80, 0x20)) {
             o->motionSpeed *= D_00239DFC;
         }
         o->motionSpeed *= o->walkScale;
+#ifndef VERSION_F2
     case 2:
+#endif
         Char_StepWalkLayer(o);
         tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         break;
@@ -4316,7 +4323,11 @@ void Char_StepTurnRound(DrawObjFull *o) {
     }
 }
 
-/* File 1 only. */
+/* Action 1, steps 6-8: running, its motion 0x2005. File 2 starts the motion banks before working out the speed,
+   works it out again on every step and slows down in water (0x188, below 0x184). Both games. */
+#ifdef VERSION_F2
+extern f32 D_00239D80;
+#endif
 void Char_StepRun(DrawObjFull *o) {
     f32 start = 0.0f;
     u8 r;
@@ -4393,6 +4404,18 @@ void Char_StepRun(DrawObjFull *o) {
             Char_ClearStart(o);
             break;
         }
+#ifdef VERSION_F2
+        activate_actor_animation_track_banks(o);
+    case 2: /* File 2 works the speed out again on every step, and slows down in water */
+        o->motionSpeed = 1.0f;
+        if (o->status & 0x20) {
+            o->motionSpeed *= D_00239DFC;
+        }
+        o->motionSpeed *= o->walkScale;
+        if (o->inWater && r != 1 && FIELD(o, u8, 0xBB2) < 2 && o->pos[1] < o->waterY) {
+            o->motionSpeed *= D_00239D80;
+        }
+#else
         o->motionSpeed = 1.0f;
         if (o->status & 0x80) {
             o->motionSpeed *= D_00239DFC;
@@ -4400,6 +4423,7 @@ void Char_StepRun(DrawObjFull *o) {
         o->motionSpeed *= o->walkScale;
         activate_actor_animation_track_banks(o);
     case 2:
+#endif
         Char_StepWalkLayer(o);
         tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         break;

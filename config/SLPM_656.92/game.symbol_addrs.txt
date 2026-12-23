@@ -993,3 +993,8 @@ Crow_DiveAndLand2 = 0x006F5DE0; // type:func guess
 Crow_WaitReleaseTakeOff2 = 0x006F6940; // type:func guess
 D_00719550 = 0x00719550;
 D_00719580 = 0x00719580;
+open_found_file = 0x006C6520; // type:func
+// src: BEHAVIOUR File 2 copy of File 1's Dog_StepBallisticRecoil, matched from C (dog_hurt_steps_f2.c)
+Dog_StepBallisticRecoilF2 = 0x005DCD90; // type:func
+// src: BEHAVIOUR File 2 copy of File 1's Dog_LieDownAndTwitch, matched from C (dog_hurt_steps_f2.c)
+Dog_LieDownAndTwitchF2 = 0x005DD0B0; // type:func

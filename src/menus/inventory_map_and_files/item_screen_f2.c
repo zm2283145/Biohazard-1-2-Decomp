@@ -102,7 +102,7 @@ void request_bank_zero_sound_event_zero(void);
 void close_status_menu(void);
 s32 close_menu_if_not_usable(void);
 s32 count_found_files(void);
-void func_006C6520(s32 n);
+void open_found_file(s32 n);
 void play_bank_sound_default(s32 a, s32 b);
 #ifdef NON_MATCHING
 /* One 0x98-byte item cell of the item screen's work block (at 0x20); bit 7 of its first byte marks a full-width
@@ -487,7 +487,7 @@ void update_file_pages_menu(void) {
             if (menu->pressed & 0x20) {
                 D_24B22C->unk307F = 0;
                 menu->step++;
-                func_006C6520(D_24B22C->unk3076 + D_24B22C->unk307C);
+                open_found_file(D_24B22C->unk3076 + D_24B22C->unk307C);
                 request_bank_zero_sound_event_zero();
                 return;
             }
@@ -604,5 +604,60 @@ void draw_yes_no_question(void) {
         func_1B5090(D_0070DDB0);
         set_active_font_packed_rgba(0x80000080);
         func_1B5090(get_plain_yes_no_label_unchecked(1));
+    }
+}
+
+s32 disabled_feature_query_zero(s32 id);
+s32 FlagBank_Test(s32 i);
+void decode_message_text_range(u8 *dst, u8 *base, s32 from, s32 to);
+extern s32 *D_0023BFB4;
+extern s32 D_0076A6B8[];
+
+/* Opens the n-th file found so far (its byte-bank flag set; the feature 0x5B query always returns 0, so that is the
+   branch that runs): keeps its number at 0x3077, its page text, its choice count and where its pages end. Nothing is
+   opened while no file list is loaded (D_0076A6B8).
+   File 2's copy of File 1's open_found_file. File 2 only. */
+void open_found_file(s32 n) {
+    s32 i;
+    s32 *p;
+    s32 k;
+    s32 len;
+    u8 *base;
+    u32 flags;
+    s32 from;
+
+    D_24B22C->unk307E = 0;
+    D_24B22C->unk307F = 0;
+    FIELD(D_24B22C, u8 *, 0x3100) = NULL;
+    D_24B22C->unk3077 = 0xFF;
+    if (D_0076A6B8[0] != 0 && (p = D_0023BFB4) != NULL) {
+        base = (u8 *)p;
+        p++;
+        if (disabled_feature_query_zero(0x5B) == 0) {
+            k = 0;
+            for (i = 0; i < FIELD(D_24B22C, s16, 0x3078); i++) {
+                if (FlagBank_Test(i) == 1) {
+                    if (k == n) {
+                        D_24B22C->unk3077 = i;
+                        break;
+                    }
+                    k++;
+                }
+                p = (s32 *)(base + *p);
+            }
+        } else {
+            for (i = 0; i < n; i++) {
+                p = (s32 *)(base + *p);
+            }
+            D_24B22C->unk3077 = n;
+        }
+        len = p[0];
+        flags = p[1];
+        from = p[2];
+        FIELD(D_24B22C, u8 *, 0x3100) = (u8 *)(p + 3);
+        decode_message_text_range((u8 *)D_24B22C + 0x3080, base, from, p[3]);
+        D_24B22C->unk307E = flags & 0xFFFF;
+        FIELD(D_24B22C, u8, 0x3108) = (flags & 0xFFFF0000) >> 16;
+        FIELD(D_24B22C, u8 *, 0x3104) = base + len;
     }
 }

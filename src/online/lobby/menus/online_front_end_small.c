@@ -6088,6 +6088,164 @@ u8 *alloc_menu_widget_obj(WidgetDef *d) {
     return t;
 }
 
+#ifdef VERSION_F2
+extern s8 D_0062E674[];
+extern u16 D_0062DCC2[];
+extern s8 D_0062DCBE[];
+extern s8 D_0062E676[];
+extern s8 D_0062EB05[], D_0062EB07[], D_0062EB08[];
+extern f32 kTwoPi;
+f32 flSin(f32);
+
+/* A list page's pulsing arrow (File 2): shown unless the list it watches is at its start (arrow 0, unk3 0) or its
+   end (arrow 1); its brightness follows a sine wave. Channel 8 watches the lobby list (D_0062DCC2 lobbies, five a
+   page), 6 the room list (D_0062DCBE, seven a page), 0xA and 0x11 the friend list (D_0062EB05, seven a page), 0x22
+   and 0x23 a page record (+8 the count, +0xE the first shown), 2 a choice whose last is unkB - 1, and the rest the
+   same through the byte unk10 points at. It closes itself once a dialog is up (D_0062E673).
+   File 2 only. */
+void animate_choice_arrow_visibility_and_alpha_phase(NetWidget *w) {
+    s8 *cur = w->unk10;
+    f32 s;
+    s32 n;
+    s32 c;
+    s8 last;
+    s16 *pg;
+
+    switch (w->step) {
+    case 0:
+        w->step++;
+        w->unk8 = 0x14;
+        w->unk9 = 0;
+        *(s8 *)&w->unkA = -1;
+        w->fadeSpeed = 0;
+        w->flags |= 0x80;
+    case 1:
+        w->drawn = 1;
+        if (D_0062E673[0] != 0) {
+            release_overlay_callback_record(w);
+            break;
+        }
+        switch (w->channel) {
+        case 8:
+            if (w->unk3 == 0) {
+                if (D_0062E674[0] == 0) {
+                    w->drawn = 0;
+                }
+            } else {
+                n = D_0062DCC2[0];
+                if (n >= 5) {
+                    if (D_0062E674[0] == n - 5) {
+                        w->drawn = 0;
+                    }
+                } else {
+                    w->drawn = 0;
+                }
+            }
+            break;
+        case 6:
+            if (w->unk3 == 0) {
+                if (D_0062E676[0] == 0) {
+                    w->drawn = 0;
+                }
+            } else {
+                n = *(u16 *)D_0062DCBE;
+                if (n >= 7) {
+                    if (D_0062E676[0] == n - 7) {
+                        w->drawn = 0;
+                    }
+                } else {
+                    w->drawn = 0;
+                }
+            }
+            break;
+        case 0x11:
+        case 0xA:
+            if (w->unk3 == 0) {
+                if (D_0062EB07[0] == 0) {
+                    w->drawn = 0;
+                }
+            } else {
+                n = D_0062EB05[0];
+                if (n >= 7) {
+                    if (D_0062EB07[0] == n - 7) {
+                        w->drawn = 0;
+                    }
+                } else {
+                    w->drawn = 0;
+                }
+            }
+            break;
+        case 0x23:
+            if (((s16 *)w->unk10)[4] < 7) {
+                w->drawn = 0;
+            }
+            break;
+        case 0x22:
+            pg = w->unk10;
+            if (w->unk3 == 0) {
+                if (pg[7] == 0) {
+                    w->drawn = 0;
+                }
+            } else {
+                n = pg[4];
+                if (n >= 7) {
+                    if (pg[7] == n - 7) {
+                        w->drawn = 0;
+                    }
+                } else {
+                    w->drawn = 0;
+                }
+            }
+            break;
+        case 2:
+            c = *cur;
+            last = w->unkB - 1;
+            if (w->unk3 == 0) {
+                if (c == 0) {
+                    w->drawn = 0;
+                }
+            } else if ((s8)c == last) {
+                w->drawn = 0;
+            }
+            if (D_0062EB08[0] == 0) {
+                w->drawn = 1;
+            } else {
+                w->drawn = 0;
+            }
+            break;
+        case 0x20:
+            break;
+        case 0x21:
+            w->unk30 = 0;
+        default:
+            c = *cur;
+            last = w->unkB - 1;
+            if (w->unk3 == 0) {
+                if (c == 0) {
+                    w->drawn = 0;
+                }
+            } else if ((s8)c == last) {
+                w->drawn = 0;
+            }
+            break;
+        }
+        *(u16 *)&w->fadeSpeed += 0x400;
+        *(u16 *)&w->fadeSpeed &= 0x7FFF;
+        if (w->unk9 != 0) {
+            w->fadeSpeed = 0x4000;
+            w->unk9 = 0;
+        }
+        s = flSin(kTwoPi * (s32)*(u16 *)&w->fadeSpeed / 65536.0f);
+        w->colour &= 0xFFFFFF;
+        w->colour |= (u32)(255.0f * s) << 24;
+        break;
+    case 2:
+        release_overlay_callback_record(w);
+        break;
+    }
+}
+#endif
+
 extern u8 D_0062E66F[];
 void func_005511B0(void);
 extern NetListLine *D_005DDBD0[];

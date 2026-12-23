@@ -1,5 +1,5 @@
 {
-  "inputs": "9d214a76b8667f3fa943f26f2e2bacc6f173cc7174725507122f1969246c0792",
+  "inputs": "1b3ee9ad4ad6f6759be2e92b87aef9fe38c64eaa223c7bc91c8fe248c82cb2ae",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "2bff954c797bba1e2f8c8d23250b9999c5c0da077f8be446f033bdf0f730dd6f",
-    "objects": "70576d35769e5d7f6bbd4abb1a2dfc53a2c4e4cf9c66bc59981186703e14e990",
-    "report": "495d92a80b1ea5009a70b62cf8fd7164bbf0920233d503e74bac96066d50a609",
+    "audit": "ab73f88a38014fe813539b2a051282cdb377e2bf42102d1264977b750a73e706",
+    "objects": "5afd1ba82e66243dc6d743b000ca2c490cf84fa52413017bfcd94727c25ad7c4",
+    "report": "11f6988bcbc4e6241f527c2d4d1ce09673ea637e93e54f1c9a33e793ce727878",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -719,11 +719,6 @@
         "size": 24
       },
       {
-        "name": "update_options_screen",
-        "address": 7613072,
-        "size": 48
-      },
-      {
         "name": "Npc65_Update",
         "address": 7613280,
         "size": 32
@@ -774,9 +769,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "bdbe93cb83366a5b7e739da7485240ec8ce5d2247e5fb72d4c5099b8305c8ad4",
-    "objects": "f3a950550bcc20bc5cbbc6cf8b193ab30be26d61566b820889d4fa8b5a118f6a",
-    "report": "4ec9ff98a6fdb1691fcfa604fde12aadd25487688c026e1dbfe8cbd76e90f9c6",
+    "audit": "b7eac995797803e3b4032c4a71b80fcc2cdd952b1302176aa331491ac44b0959",
+    "objects": "254bade77d949435d68cd06d58ce4217aa47acb147d0782d14bb5b57eb41e195",
+    "report": "8ec81a25caf55869295dc7bd9585427d5b38fdb7a7189d53b0adb9fc814038d3",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1484,11 +1479,6 @@
         "size": 24
       },
       {
-        "name": "update_options_screen",
-        "address": 7613840,
-        "size": 48
-      },
-      {
         "name": "Npc65_Update",
         "address": 7614048,
         "size": 32
@@ -1539,9 +1529,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "6a869879cfa79e0dff449cd7566c423b5187313be3508b6f284481b788bbf2ad",
-    "objects": "d7b62e5d10830cf44be47dcd8eb82a63bc398b9a935eb17cbe7582006a48a78c",
-    "report": "e014f0b51513dfd211bf7b5b1c66169621deef87091bed56e3047c3d5035aa62",
+    "audit": "228db34ecae7b91e21a6bded2d7cf2f779f40df196f7f387e9a37026bb69021a",
+    "objects": "4b55e5adad54b06b5e7125bf18754886855467dc4f95b505d85dce55c200979e",
+    "report": "1e9ddde0abf934c4439961ffaee4c7106ab2e6707990bd50365ba8222ee8353b",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -1856,6 +1846,16 @@
       {
         "name": "Char_StartWalkMotion",
         "address": 8005520,
+        "size": 24
+      },
+      {
+        "name": "Char_StepWalk",
+        "address": 8005552,
+        "size": 24
+      },
+      {
+        "name": "Char_StepRun",
+        "address": 8005584,
         "size": 24
       },
       {

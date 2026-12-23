@@ -1,5 +1,5 @@
 {
-  "inputs": "9d214a76b8667f3fa943f26f2e2bacc6f173cc7174725507122f1969246c0792",
+  "inputs": "1b3ee9ad4ad6f6759be2e92b87aef9fe38c64eaa223c7bc91c8fe248c82cb2ae",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -81689,8 +81689,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "dc4be7cfa80e50742f29e5d9a53c3c829ac3963ba145d38dd147b3bb194eaca1",
-    "audit": "7fae23ff89ffba61dc036d81cda20068e3a4ca6bfd09613721f1013b3f07bea7",
+    "report": "a45972470a21dfd5f07bd37be44475b930b79f9beaeff8204872d3651a98ecc7",
+    "audit": "cafc6b9f836adefc7f881e7ab33338775878759d61ea50c832a7e4f85d531bc4",
     "tables": {
       "main": [
         {
@@ -139274,10 +139274,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Dog_LieDownAndTwitchF2",
           "address": 7678000,
-          "size": 32
+          "size": 24
         },
         {
           "name": "Dog_CheckSavedPose",
@@ -139653,16 +139652,14 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_StepWalk",
           "address": 7680992,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_StepRun",
           "address": 7681024,
-          "size": 32
+          "size": 24
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",

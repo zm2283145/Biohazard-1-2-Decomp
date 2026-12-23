@@ -425,12 +425,12 @@ u32 D_005DD300[12] = {
 };
 
 u32 D_005DD330[12] = {
-    0x000F00D9U, 0x00000000U, (u32)func_0054F740, 0x001000DAU, 0x00000100U, (u32)func_0054F740, 0x0000FFFFU,
+    0x000F00D9U, 0x00000000U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x001000DAU, 0x00000100U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x0000FFFFU,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
 u32 D_005DD360[32] = {
-    0x002400D7U, 0x00000000U, (u32)func_0054F740, 0x002500D8U, 0x00000100U, (u32)func_0054F740, 0x00060041U,
+    0x002400D7U, 0x00000000U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x002500D8U, 0x00000100U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x00060041U,
     0x00000000U, (u32)show_unchosen_entry_marker, 0x00070041U, 0x00000100U, (u32)show_unchosen_entry_marker,
     0x00080041U, 0x00000200U, (u32)show_unchosen_entry_marker, 0x00090041U, 0x00000300U,
     (u32)show_unchosen_entry_marker, 0x000A0041U, 0x00000400U, (u32)show_unchosen_entry_marker, 0x000B0041U,
@@ -439,7 +439,7 @@ u32 D_005DD360[32] = {
 };
 
 u32 D_005DD3E0[12] = {
-    0x002200D7U, 0x00000000U, (u32)func_0054F740, 0x002300D8U, 0x00000100U, (u32)func_0054F740, 0x0000FFFFU,
+    0x002200D7U, 0x00000000U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x002300D8U, 0x00000100U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x0000FFFFU,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
@@ -450,7 +450,7 @@ u32 D_005DD410[12] = {
 };
 
 u32 D_005DD440[16] = {
-    0x002200D7U, 0x00000000U, (u32)func_0054F740, 0x002600D8U, 0x00000100U, (u32)func_0054F740, 0x002700D9U,
+    0x002200D7U, 0x00000000U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x002600D8U, 0x00000100U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x002700D9U,
     0x00000000U, (u32)animate_friend_cursor, 0x002800DAU, 0x00000100U,
     (u32)animate_friend_cursor, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
 };
@@ -480,7 +480,7 @@ u32 D_005DD520[16] = {
 };
 
 u32 D_005DD560[16] = {
-    0x002200D7U, 0x00000000U, (u32)func_0054F740, 0x002600D8U, 0x00000100U, (u32)func_0054F740, 0x003E0079U,
+    0x002200D7U, 0x00000000U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x002600D8U, 0x00000100U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x003E0079U,
     0x00000000U, (u32)show_unchosen_entry_marker, 0x003F0079U, 0x00000100U, (u32)show_unchosen_entry_marker,
     0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
 };
@@ -516,23 +516,23 @@ u32 f2_D_005DD660[16] = {
 };
 
 u32 D_005DD6A0[12] = {
-    0x003C0023U, 0x00000000U, (u32)func_0054F740, 0x003D0024U, 0x00000100U, (u32)func_0054F740, 0x0000FFFFU,
+    0x003C0023U, 0x00000000U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x003D0024U, 0x00000100U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x0000FFFFU,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
 u32 D_005DD6D0[12] = {
-    0x00000029U, 0x00000000U, (u32)func_0054F740, 0x0000002AU, 0x00000100U, (u32)func_0054F740, 0x0000FFFFU,
+    0x00000029U, 0x00000000U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x0000002AU, 0x00000100U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x0000FFFFU,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
 u32 f2_D_005DD700[16] = {
-    0x002200D7U, 0x00000000U, (u32)func_0054F740, 0x002600D8U, 0x00000100U, (u32)func_0054F740, 0x004000D9U,
+    0x002200D7U, 0x00000000U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x002600D8U, 0x00000100U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x004000D9U,
     0x00000000U, (u32)PlayerList_DrawCursorMark, 0x004100DAU, 0x00000100U, (u32)PlayerList_DrawCursorMark,
     0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
 u32 f2_D_005DD740[12] = {
-    0x004400D7U, 0x00000000U, (u32)func_0054F740, 0x004500D8U, 0x00000100U, (u32)func_0054F740, 0x0000FFFFU,
+    0x004400D7U, 0x00000000U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x004500D8U, 0x00000100U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x0000FFFFU,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
