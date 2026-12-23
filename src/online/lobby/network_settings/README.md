@@ -131,6 +131,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Net_McWorkInit` | Sets the memory card work up, with 1 |
 | `func_0058D760` | Empty |
 | `Net_demo_camera_set` | Empty |
+| `NetScreens_DrawField` | Draws text field id of the network settings screens: the name, the ID and a star for each character of the password, the mode, the ID number, the countdown, the server's message, the name being edited, the error code and the patch version |
 | `Ncm_spr_kill_all` | Draws nothing more |
 | `Ncm_spr_kill_all_ex_BG` | Draws nothing but the background |
 | `Ncm_spr_kill` | Stops drawing the parts in flag |
@@ -162,7 +163,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `end_net_fade` | Ends the screens' fade at once: the test it asks, is_fade_step_done, always says the fade is done |
 | `use_net_picture` | Makes picture i of the network screens the texture drawn with; returns 0 when it is not loaded |
 
-Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check screen, 1 word off), `func_0058D780`
+Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check screen, 1 word off)
 (the settings screens' text fields, 3 words long).
 
 ### [network_screens_f2.c](network_screens_f2.c)

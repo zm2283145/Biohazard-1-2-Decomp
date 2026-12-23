@@ -558,8 +558,9 @@ extern PngPicture D_006B8594;
    each colour opaque unless the transparency chunk gives it an alpha other than 0xFF (then fully clear); returns the
    slot's handle, 0 when none is free.
    File 1 only. */
-#ifdef NON_MATCHING /* 127 of 127 words, 37 differ: the loop counter and the palette pointer sit one register later, and the
-                       colour copy is scheduled before the slot address */
+/* Built at -O4,s, unlike the rest of the file. */
+#pragma optimization_level 4
+#pragma optimize_for_size on
 u32 upload_png_palette_with_clut_swizzle_and_binary_transparency(s32 mode) {
     Image img;
     u32 handle;
@@ -605,7 +606,8 @@ u32 upload_png_palette_with_clut_swizzle_and_binary_transparency(s32 mode) {
     Mem_Free(t->mem);
     return handle;
 }
-#endif
+#pragma optimize_for_size reset
+#pragma optimization_level reset
 #endif
 /* Makes a texture (and, for an 8-bit picture, a palette) from a BMP picture and returns its handle: -1 when none is
    free or the picture cannot be used, -2 when it is not a BMP, -3 when there is no texture information.

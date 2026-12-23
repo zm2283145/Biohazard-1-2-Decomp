@@ -58,7 +58,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `bmp_pixel_data_offset` | The pixels of the BMP at p; NULL when it is not one |
 | `copy_bmp_rows_bottom_up` | Copies a BMP's bottom-up pixels (24-bit BGR as RGB, or 8-bit indices) into img, rows padded to 4 bytes; zeros past the source's w by h |
 | `upload_bmp_palette_to_clut` | Copies a BMP picture's palette into a free palette slot in video memory; returns the slot's handle, 0 when none is free |
-
-Drafts that do not match the game yet: `upload_png_palette_with_clut_swizzle_and_binary_transparency` (File 1 only).
+| `upload_png_palette_with_clut_swizzle_and_binary_transparency` | As upload_bmp_palette_to_clut, for the PNG being read: each colour opaque unless the transparency chunk gives it an alpha other than 0xFF (then fully clear); File 1 only |
 
 Made by `tools/signs.py`.

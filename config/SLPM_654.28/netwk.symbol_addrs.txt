@@ -516,6 +516,8 @@ Layout_MergeColumns = 0x00587620; // type:func
 start_cancel_check = 0x0058B360; // type:func
 // src: MH2 0x007CEFB0
 LoginPad_Held = 0x0058D480; // type:func
+// src: BEHAVIOUR draws one text field of the network settings screens (name, ID, starred password, mode, countdown, server message, error code) at its place in D_005E4B30
+NetScreens_DrawField = 0x0058D780; // type:func
 // src: MH1 0x0026C3E0
 Ncm_spr_kill_all = 0x0058DAD0; // type:func
 // src: MH1 0x0026C3F0
@@ -3600,8 +3602,8 @@ switch_account_marker = 0x005BDA10; // type:func guess
 parse_png_chunks_and_construct_padded_image_descriptor = 0x005C5180; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 decode_png_rows_to_padded_rgb_alpha_or_eight_bit_indices = 0x005C5810; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-upload_png_palette_with_clut_swizzle_and_binary_transparency = 0x005C5CE0; // type:func guess
+// src: BEHAVIOUR copies the PNG's palette into a free palette slot, opaque unless the transparency chunk says otherwise, as upload_bmp_palette_to_clut does for BMP
+upload_png_palette_with_clut_swizzle_and_binary_transparency = 0x005C5CE0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 copy_bmp_rows_bottom_up = 0x005C6030; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)

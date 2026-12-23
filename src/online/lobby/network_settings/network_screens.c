@@ -2034,14 +2034,16 @@ void Net_demo_camera_set(void) {
 /* Where each of the settings screen's text fields is drawn, four halfwords a field: x (-1 to centre it), y, the
    font size and the colour. */
 extern s16 D_005E4B30[12 * 4];
-#define FIELD_X(k) D_005E4B30[(k) + 0]          /* k: the field number times 4 */
-#define FIELD_Y(k) D_005E4B30[(k) + 1]
-#define FIELD_SIZE(k) D_005E4B30[(k) + 2]
-#define FIELD_COLOR(k) D_005E4B30[(k) + 3]
+extern s16 D_005E4B32[], D_005E4B34[], D_005E4B36[];   /* the same table from its second, third and fourth halfword */
+#define FIELD_X(k) D_005E4B30[k]                /* k: the field number times 4 */
+#define FIELD_Y(k) D_005E4B32[k]
+#define FIELD_SIZE(k) D_005E4B34[k]
+#define FIELD_COLOR(k) D_005E4B36[k]
 extern s32 D_005E4B10[];         /* the colours */
 extern char D_005F4D00[];        /* "%s", then two of the screen's words */
 extern char D_005F4D10[];
 extern char D_005F4D20[];
+extern char D_005F4D08[], D_005F4D18[], D_005F4D28[], D_005F4D38[];   /* the words after them */
 extern char D_0068C606[];
 extern char D_0068C613[];
 extern char D_0068C678[];
@@ -2058,13 +2060,14 @@ s32 ncm_center_x(u8 *s, s32 width);
 void set_active_font_cursor_xy_second_entry(s32 x, s32 y);
 void draw_text_no_shadow(char *s);
 
-#ifdef NON_MATCHING /* 3 words long (212 against 209): the original keeps the field offset in the settings block's
-                       register and the size's address in id's; mine takes a third saved register */
+/* Built at -O4,s, unlike the rest of the file. */
+#pragma optimization_level 4
+#pragma optimize_for_size on
 /* Draws text field `id` of the network settings screens: the name, the settings block's ID and a star for each
    character of its password, the mode, the ID number, the countdown, the server's message, the name being edited,
    the error code and the patch version, each at its place in D_005E4B30.
    File 1 only. */
-void func_0058D780(s32 id) {
+void NetScreens_DrawField(s32 id) {
     s8 *cfg = (s8 *)CNFile;
     char text[0x80];
     char num[0x14];
@@ -2095,7 +2098,7 @@ void func_0058D780(s32 id) {
         break;
     case 3:
         if (gNetMode[0] == 0) {
-            strcpy(text, D_005F4D00 + 8);
+            strcpy(text, D_005F4D08);
         } else {
             strcpy(text, D_005F4D10);
         }
@@ -2109,7 +2112,7 @@ void func_0058D780(s32 id) {
         break;
     case 5:
         memset(count, 0, 0xA);
-        sprintf(count, D_005F4D10 + 8, net_common_w.wait);
+        sprintf(count, D_005F4D18, net_common_w.wait);
         Text_WidenToDoubleByte(count, text);
         strcat(text, D_005F4D20);
         break;
@@ -2120,14 +2123,14 @@ void func_0058D780(s32 id) {
         memcpy(text, D_0068C654, 0x15);
         break;
     case 8:
-        sprintf(text, D_005F4D20 + 8, D_0068C670[0]);
+        sprintf(text, D_005F4D28, D_0068C670[0]);
         break;
     case 9:
     case 10:
     case 11:
         memset(ver, 0, 0xB);
         strncpy(ver, D_00639ADC, 1);
-        strcat(ver, D_005F4D20 + 0x18);
+        strcat(ver, D_005F4D38);
         strncpy(ver + 2, D_00639ADC + 1, 3);
         Text_WidenToDoubleByte(ver, text);
         break;
@@ -2146,7 +2149,8 @@ void func_0058D780(s32 id) {
     draw_text_no_shadow(text);
     set_active_font_render_flag(0);
 }
-#endif
+#pragma optimize_for_size reset
+#pragma optimization_level reset
 #endif
 /* Draws nothing more.
    Both games. */
