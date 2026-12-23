@@ -341,6 +341,7 @@ Drafts that do not match the game yet: `offer_stored_settings`.
 
 | Function | What it does |
 |---|---|
+| `periph_async_poll_sm` | Polls the memory card work behind the network settings: starts it, reads its result into two flag bytes, then keeps checking the card is there |
 | `yn_mc_format` | Formats the card in the chosen slot: -2 while it runs or the card is busy, then the result's code |
 | `yn_mc_set_current` | Chooses the memory card slot |
 | `yn_mc_get_current` | The card slot that yn_mc_set_current chose |

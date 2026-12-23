@@ -4,6 +4,7 @@
 #define MemcardWork D_00308D74
 
 #include "capcom/common_9.h"
+#include "ver.h"
 #include "capcom/yn.h"
 #include "capcom/types_4.h"
 
@@ -31,6 +32,89 @@ extern char D_005FE6A8[];       /* "BWNETCNF" */
 void McActListSet(int, char *, u8 *);
 extern char lit_230_00541190[];     /* "BISLPM-65286NET" */
 
+extern s32 D_003065DC[];       /* File 2: D_003137FC */
+extern s32 D_003137FC[];
+void McActSave0Set(int slot, void *buf, int n);
+void McActCheckSet(void);
+s32 McActConChk(int slot);
+
+/* The memory card poll behind the network settings (mc[0] its state): starts the card work with save 0 set to the
+   shared buffer (+0x2FF000), waits for its result and sets bit 2 of mc[2] and mc[3] by it, then keeps checking that
+   the card is there. Returns -1 while busy or when the card went away, else mc[2] | mc[3].
+   Both games. */
+s32 periph_async_poll_sm(u8 *mc) {
+    s8 st = mc[0];
+    s32 r;
+
+    switch (st) {
+    case 0:
+        mc[0] = st + 1;
+        mc[4] = 0;
+        mc[2] = 0;
+        mc[3] = 0;
+        McActInit(1);
+        McActSave0Set(0, (void *)(VER_LABEL(D_003065DC, D_003137FC)[0] + 0x2FF000), 1);
+        break;
+    case 1:
+        McActMain();
+        r = McActResult();
+        /* match: MW tests a switch's cases in the reverse of their order here, so the labels are written backwards */
+        switch (r) {
+        case -0xFB:
+        case -0xFD:
+        case 0:
+            McActCheckSet();
+            mc[2] |= 2;
+            mc[0] = 2;
+            return mc[3] | mc[2];
+        case -0xFE:
+            McActCheckSet();
+            mc[2] |= 2;
+            mc[3] |= 2;
+            mc[0] = 2;
+            return mc[3] | mc[2];
+        case -0x100:
+            McActCheckSet();
+            mc[0] = 2;
+            return mc[3] | mc[2];
+        case -1:
+            goto busy;
+        default:
+            switch ((u8)r) {
+            case 1:
+                break;
+            case 2:
+                mc[2] |= 2;
+                mc[3] |= 2;
+                break;
+            case 3:
+            case 4:
+                mc[2] |= 2;
+                break;
+            }
+            McActCheckSet();
+            mc[0] = 2;
+            return mc[3] | mc[2];
+        }
+    case 2:
+        McActMain();
+        r = McActConChk(0);
+        if (mc[2] == 0) {
+            if (r != 0) {
+                mc[0] = 0;
+                break;
+            }
+            return mc[3] | mc[2];
+        }
+        if (r == 0) {
+            mc[0] = 0;
+            break;
+        }
+        return mc[3] | mc[2];
+    }
+busy:
+    return -1;
+}
 /* Formats the card in the chosen slot: -2 while it runs or the card is busy, then the result's code.
    Both games. */
 // src: MH1 0x0053AF00
