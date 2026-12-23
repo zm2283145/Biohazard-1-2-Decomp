@@ -10318,7 +10318,7 @@ netwk,func_00541340,0x541340,56,shared,src/online/lobby/menus/online_front_end_s
 netwk,func_00541380,0x541380,304,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_005414B0,0x5414b0,176,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_00541560,0x541560,492,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
-netwk,func_00541750,0x541750,980,original,,False,False,True
+netwk,SessionSlot_RunPick,0x541750,980,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_00541B30,0x541b30,556,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_00541D60,0x541d60,48,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_00541D90,0x541d90,312,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
@@ -10382,7 +10382,7 @@ netwk,run_avatar_turn_action,0x5448d0,116,shared,src/online/lobby/menus/online_f
 netwk,run_avatar_half_turn,0x544950,136,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,run_avatar_direction_action,0x5449e0,96,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,Avatar_ShowTextLines,0x544a40,416,version,src/online/lobby/rooms_and_floors/avatar_scene_f1.c,False,False,True
-netwk,place_or_walk_avatar_to_entry_position_and_face_camera,0x544be0,604,original,,False,False,True
+netwk,Avatar_RunEntry,0x544be0,604,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,select_avatar_walk_action,0x544e40,92,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,select_avatar_turn_action,0x544ea0,48,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,select_avatar_half_turn,0x544ed0,72,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
@@ -10394,7 +10394,7 @@ netwk,set_avatar_action,0x545080,280,shared,src/online/lobby/menus/online_front_
 netwk,change_avatar_anim_default,0x5451a0,76,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,change_avatar_anim,0x5451f0,64,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,update_avatar_anim_and_motion,0x545230,136,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
-netwk,dispatch_avatar_animation_frame_events_and_thresholds,0x5452c0,768,original,,False,False,True
+netwk,Avatar_PlayMotionEvents,0x5452c0,768,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,latch_anim_target_frame_cross,0x5455c0,56,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,apply_root_motion_to_position,0x545600,244,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,commit_avatar_displacement,0x545700,268,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
@@ -10461,7 +10461,7 @@ netwk,func_00549B30,0x549b30,104,shared,src/online/lobby/menus/online_front_end_
 netwk,func_00549BA0,0x549ba0,108,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_00549C10,0x549c10,204,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_00549CE0,0x549ce0,620,draft,src/online/lobby/menus/online_front_end_small.c,False,True,True
-netwk,func_00549F50,0x549f50,1844,original,,False,False,True
+netwk,Avatar_SlideOnGrid,0x549f50,1844,version,src/online/lobby/rooms_and_floors/avatar_grid_slide_f1.c,False,False,True
 netwk,AvatarGrid_CheckPosition,0x54a690,184,version,src/online/lobby/rooms_and_floors/avatar_scene_f1.c,False,False,True
 netwk,xz_to_grid_coords,0x54a750,260,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,load_scene_grid_header_and_fixed_bitmap,0x54a860,164,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
@@ -11670,7 +11670,7 @@ netwk,draw_menu_page_lines,0x5969d0,708,draft,src/online/lobby/menus/menu_page_l
 netwk,start_net_screens,0x596ca0,60,shared,src/online/lobby/network_settings/network_text.c,False,False,True
 netwk,run_net_screens,0x596ce0,152,shared,src/online/lobby/network_settings/network_text.c,False,False,True
 netwk,func_00596D80,0x596d80,8,shared,src/online/lobby/network_settings/network_front_end.c,False,False,True
-netwk,func_00596D90,0x596d90,1660,original,,False,False,True
+netwk,NetScreens_RunFrame,0x596d90,1660,shared,src/online/lobby/network_settings/network_front_end.c,False,False,True
 netwk,func_00597410,0x597410,344,version,src/online/lobby/network_settings/network_screens_start_and_close_f1.c,False,False,True
 netwk,func_00597570,0x597570,452,version,src/online/lobby/talking_to_the_server/cnf_work_f1.c,False,False,True
 netwk,run_net_settings_save_screen,0x597740,2944,version,src/online/lobby/network_settings/network_screens_start_and_close_f1.c,False,False,True
@@ -12638,7 +12638,7 @@ netwk,handle_room_count_answer,0x5d3320,88,shared,src/online/lobby/accounts_and_
 netwk,func_005D3380,0x5d3380,88,shared,src/online/lobby/menus/end_of_netwk_short.c,False,False,True
 netwk,on_match_entry_answer,0x5d33e0,112,shared,src/online/lobby/menus/end_of_netwk_short.c,False,False,True
 netwk,func_005D3450,0x5d3450,116,shared,src/online/lobby/menus/end_of_netwk_short.c,False,False,True
-netwk,initialize_eight_character_selection_ui_and_sixty_sprite_records,0x5d34d0,552,original,,False,False,True
+netwk,CharSelect_Init,0x5d34d0,552,shared,src/online/lobby/menus/end_of_netwk_short.c,False,False,True
 netwk,release_char_selection_assets,0x5d3700,44,shared,src/online/lobby/menus/end_of_netwk_short.c,False,False,True
 netwk,CharSelect_Step,0x5d3730,324,version,src/online/lobby/rooms_and_floors/character_portrait_f1.c,False,False,True
 netwk,init_sprite_layout,0x5d3880,180,shared,src/online/lobby/menus/end_of_netwk_short.c,False,False,True

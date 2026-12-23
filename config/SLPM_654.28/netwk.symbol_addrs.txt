@@ -3168,6 +3168,8 @@ create_overlay_draw_item_26 = 0x00549870; // type:func guess
 AvatarScene_LoadLights = 0x005498B0; // type:func guess
 // src: BEHAVIOUR reads the scene's fog record (type 2) from its file and sets render state 0x5A from it
 AvatarScene_LoadFog = 0x00549A30; // type:func guess
+// src: BEHAVIOUR update_lobby_avatars passes each avatar's new and previous position; it slides the move along the scene grid's blocked cells
+Avatar_SlideOnGrid = 0x00549F50; // type:func
 // src: BEHAVIOUR answers 2 outside the scene's grid, 1 on a blocked cell, 0 on a clear one
 AvatarGrid_CheckPosition = 0x0054A690; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)

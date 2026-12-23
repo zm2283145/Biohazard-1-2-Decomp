@@ -12,6 +12,14 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 Drafts that do not match the game yet: `RoomSearch_UpdateRanges`, `RoomSearch_StepChoice`.
 
+### [avatar_grid_slide_f1.c](avatar_grid_slide_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Avatar_SlideOnGrid` | Where an avatar may stand after moving from b to a on the scene's grid: a when that is clear, else the move slid along the blocked cells' edges |
+
 ### [avatar_scene_f1.c](avatar_scene_f1.c)
 
 **File 1 only.**

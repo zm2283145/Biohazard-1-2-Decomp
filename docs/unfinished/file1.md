@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-552 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+546 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -653,24 +653,20 @@ The lobby's menus and options.
 |---|---|---|---|---|
 | `lookup_grouped_obfuscated_item_label_or_scenario_item_literal` | `netwk` 00599D00 | 77 | [draft](../../src/online/lobby/menus/item_label.c#L30) | The label of item id: a fixed text from 10000 up, else the name found in the label file; 0 when the file is not loaded or has no such item |
 | `func_005BCE30` | `netwk` 005BCE30 | 82 | [draft](../../src/online/lobby/menus/mail_wait_f1.c#L34) | 11 words differ: the countdown and the two flag tests use $v0 where the original uses $v1; the rest is the same |
-| `choose_session_variant_avoiding_previous_choices_candidate` | `netwk` 00552C80 | 104 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6460) | Picks the next session variant into D\_002F88B6 for the selected slot list: with nothing chosen, D\_00306645 \* 16; at the list's last step, a random one of the chosen record's last ids; else a random ... |
+| `choose_session_variant_avoiding_previous_choices_candidate` | `netwk` 00552C80 | 104 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6757) | Picks the next session variant into D\_002F88B6 for the selected slot list: with nothing chosen, D\_00306645 \* 16; at the list's last step, a random one of the chosen record's last ids; else a random ... |
 | `run_auxiliary_resource_transition_and_restore_render_callback` | `netwk` 0054B250 | 138 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: run auxiliary resource transition and restore render callback |
-| `initialize_eight_character_selection_ui_and_sixty_sprite_records` | `netwk` 005D34D0 | 138 | [end_of_netwk_short.c](../../src/online/lobby/menus/end_of_netwk_short.c) | Its name says: initialize eight character selection ui and sixty sprite records |
-| `func_00549CE0` | `netwk` 00549CE0 | 155 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L4491) | {-1, -1}: no light picked Picks the two lights that shine most on p (func\_00549C10) among the eight in lights and hands them to the render state as lights 0x5B and 0x5C, their colours scaled so the ... |
+| `func_00549CE0` | `netwk` 00549CE0 | 155 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L4788) | {-1, -1}: no light picked Picks the two lights that shine most on p (func\_00549C10) among the eight in lights and hands them to the render state as lights 0x5B and 0x5C, their colours scaled so the ... |
 | `func_0054AFE0` | `netwk` 0054AFE0 | 155 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by run\_startup\_step. Calls test\_notice\_priority, start\_request\_timeout, cnLBS\_Answer\_LoginWarningMessage |
 | `func_005D22C0` | `netwk` 005D22C0 | 171 | [draft](../../src/online/lobby/menus/end_of_netwk_short.c#L209) | Called by func\_005D2210. Calls fade\_screen\_out, configure\_stream\_channel\_level\_ramp, start\_request\_timeout |
 | `draw_menu_page_lines` | `netwk` 005969D0 | 177 | [draft](../../src/online/lobby/menus/menu_page_lines.c#L30) | Draws a page's lines |
-| `split_text_into_segments` | `netwk` 0054F690 | 186 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L7052) | Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment |
-| `dispatch_avatar_animation_frame_events_and_thresholds` | `netwk` 005452C0 | 192 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: dispatch avatar animation frame events and thresholds |
+| `split_text_into_segments` | `netwk` 0054F690 | 186 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L7349) | Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment |
 | `Prim_Tri` | `netwk` 00599240 | 194 | [draft](../../src/online/lobby/menus/countdown_and_sprites.c#L183) | Draws a flat triangle at the far plane (zMax), x scaled to the screen's width; always 1 |
 | `enumerate_select_and_submit_configuration_identity_records_candidate` | `netwk` 0054B480 | 222 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: enumerate select and submit configuration identity records |
 | `animate_choice_arrow_visibility_and_alpha_phase` | `netwk` 00550500 | 222 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: animate choice arrow visibility and alpha phase |
 | `func_00566820` | `netwk` 00566820 | 230 | [draft](../../src/online/lobby/menus/quit_input.c#L35) | Takes the confirm, cancel and direction input of the quit menu; a held direction repeats every 8th frame |
-| `func_00541750` | `netwk` 00541750 | 245 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by func\_00541270. Calls fade\_screen\_out, clear\_overlay\_callback\_pool, memset |
 | `bootstrap_callback_registry_and_local_identity_request` | `netwk` 0054A9F0 | 245 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: bootstrap callback registry and local identity request |
 | `func_005D1CC0` | `netwk` 005D1CC0 | 256 | [end_of_netwk_short.c](../../src/online/lobby/menus/end_of_netwk_short.c) | Called by dispatch\_auto\_room\_search. Calls start\_request\_timeout, cnLbc\_CheckInFloorOrder, cnLBS\_RoomCreate |
-| `func_005D40A0` | `netwk` 005D40A0 | 400 | [draft](../../src/online/lobby/menus/end_of_netwk_short.c#L1115) | The original keeps the element pointer and count in a0 and a3 across init\_sprite\_layout, leaves some branch delays empty and shares one exit |
-| `func_00549F50` | `netwk` 00549F50 | 461 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by update\_lobby\_avatars. Calls flvecCalcLength, AvatarGrid\_CheckPosition, flvecNormalize |
+| `func_005D40A0` | `netwk` 005D40A0 | 400 | [draft](../../src/online/lobby/menus/end_of_netwk_short.c#L1191) | The original keeps the element pointer and count in a0 and a3 across init\_sprite\_layout, leaves some branch delays empty and shares one exit |
 | `func_005C04F0` | `netwk` 005C04F0 | 605 | [front_end_menu_widgets_f1.c](../../src/online/lobby/menus/front_end_menu_widgets_f1.c) | Calls ui\_draw\_set\_color, ui\_draw\_set\_size, resolve\_profile\_record\_name |
 | `func_005A9A20` | `netwk` 005A9A20 | 1,020 | [front_subscreen_f1.c](../../src/online/lobby/menus/front_subscreen_f1.c) | Called by func\_005A9930. Calls FriendData\_CopyToTemp, alloc\_message\_browser\_text\_cb, cursor\_nav\_byte |
 | `func_005511B0` | `netwk` 005511B0 | 1,079 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls widget\_channel\_matches, ui\_draw\_set\_color, ui\_draw\_set\_size |
@@ -687,7 +683,6 @@ Setting up the network connection.
 | `func_00596360` | `netwk` 00596360 | 226 | [network_text.c](../../src/online/lobby/network_settings/network_text.c) | Called by draw\_help\_page, draw\_short\_help\_page. Calls strchr, memset, ncm\_char\_length |
 | `draw_net_screens` | `netwk` 0058E290 | 327 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Its name says: draw net screens |
 | `func_0058B3D0` | `netwk` 0058B3D0 | 354 | [draft](../../src/online/lobby/network_settings/network_screens.c#L835) | The DNAS disc check screen: loads the overlay, fades in, shows the DNAS window and progress bar while func\_007437E0 runs the check (holding cancel stops it), then fades out |
-| `func_00596D90` | `netwk` 00596D90 | 415 | [network_front_end.c](../../src/online/lobby/network_settings/network_front_end.c) | Called by run\_net\_screens. Calls configure\_stream\_channel\_level\_ramp, stop\_frontend\_movie, set\_active\_font\_render\_flag |
 | `yn_netcnf_menu_move` | `netwk` 005C94F0 | 1,274 | [draft](../../src/online/lobby/network_settings/settings_menu_steps.c#L308) | One frame of the settings list screen |
 | `func_0058E810` | `netwk` 0058E810 | 3,250 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by draw\_net\_screens. Calls use\_net\_picture, memset, memcpy |
 
@@ -703,7 +698,6 @@ Choosing an area and a room, and waiting in it.
 | `AvatarScene_LoadLights` | `netwk` 005498B0 | 95 | [draft](../../src/online/lobby/rooms_and_floors/avatar_scene_f1.c#L198) | Its name says: AvatarScene LoadLights |
 | `QuickEntry_PickRoom` | `netwk` 005D1920 | 112 | [draft](../../src/online/lobby/rooms_and_floors/room_steps_f1.c#L116) | As in the other game: Picks the room to enter by itself: a waiting room (state 3) the player's kind may join, else an open one (state 1); after a set number of frames without either, gives up |
 | `periph_async_poll_sm` | `netwk` 005D0900 | 139 | [game_start.c](../../src/online/lobby/rooms_and_floors/game_start.c) | Its name says: periph async poll sm |
-| `place_or_walk_avatar_to_entry_position_and_face_camera` | `netwk` 00544BE0 | 151 | [avatar_scene_f1.c](../../src/online/lobby/rooms_and_floors/avatar_scene_f1.c) | Its name says: place or walk avatar to entry position and face camera |
 | `Room_AddJoiner` | `netwk` 0054DF50 | 180 | [draft](../../src/online/lobby/rooms_and_floors/member_leave_f1.c#L38) | The original keeps the member's record in a saved register and rereads the newcomer's id after each lookup; ours keeps the values themselves |
 | `animate_pulsing_arrows_beside_active_room_configuration_value` | `netwk` 005B0B50 | 199 | [room_list_and_entry_widgets.c](../../src/online/lobby/rooms_and_floors/room_list_and_entry_widgets.c) | Its name says: animate pulsing arrows beside active room configuration value |
 | `func_005B5000` | `netwk` 005B5000 | 203 | [joined_room_screens_f1.c](../../src/online/lobby/rooms_and_floors/joined_room_screens_f1.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, sprintf |

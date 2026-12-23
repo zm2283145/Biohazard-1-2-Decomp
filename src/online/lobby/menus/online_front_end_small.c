@@ -2879,7 +2879,7 @@ extern char D_005ED6F0[];
 void copy_mapped_input_to_actor();
 void Avatar_StickToButtons();
 void dispatch_avatar_init_or_action(u8 *w);
-void func_00549F50(f32 *, f32 *, f32 *, s32);
+void Avatar_SlideOnGrid(f32 *a, f32 *b, f32 *out, void *g);
 s32 disabled_feature_query_zero(s32);
 void disabled_positioned_debug_text_sink(s32 a, s32 line, const char *fmt, ...);
 void publish_avatar_scale_and_root();
@@ -2899,7 +2899,7 @@ void update_lobby_avatars(void) {
             Avatar_StickToButtons(o);
             dispatch_avatar_init_or_action((u8 *)o);
             if (o->act[0] != 1 || o->motionKind != 7) {
-                func_00549F50(o->pos, o->prevPos, pos, D_003065F4[0] + 0x14A40);
+                Avatar_SlideOnGrid(o->pos, o->prevPos, pos, (void *)(D_003065F4[0] + 0x14A40));
                 *(NetPos *)o->pos = *(NetPos *)pos;
             }
             if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x76) != 0) {
