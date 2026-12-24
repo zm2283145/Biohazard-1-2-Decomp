@@ -1,5 +1,5 @@
 program	address	instructions	name	kind	calls
-game	00540040	2	func_00540040	left	
+game	00540040	2	func_00540040	padding	
 game	00540080	5	TimedText_ShowMode2For60	C	540140
 game	005400A0	6	TimedText_ShowMode2Delayed	C	540140
 game	005400C0	5	TimedText_ShowMode2WithPriority	C	540140
@@ -291,7 +291,7 @@ game	00557D00	110	play_d2_d3_recovery_motion	C	635970 635920 55C520 5A4880 55C03
 game	00557EC0	151	play_d4_d5_two_stage_motion	C	635970 635920 55C520 5A4880 55C4E0 55C030 5A4490
 game	00558120	79	play_single_descriptor10_transition	C	635970 635920 55C520 5A4880 55C030
 game	00558260	118	classify_rotated_side_offset_forward_probe_surface_bits_candidate	left	5494C0
-game	00558440	118	func_00558440	left	5494C0
+game	00558440	118	Char_PushOffFrontWall	C	5494C0
 game	00558620	47	allocate_eight_moving_work_variants_only_in_scenario1_room17	C	620280
 game	005586E0	70	scroll_room_work_effect	C	620530
 game	00558800	9	set_cdd_metric_sixty_then_enter_primary_one_state_b9	C	635920
@@ -356,7 +356,7 @@ game	0055C6A0	194	bind_primary_whole_model_motion_with_frame_blend_flags_and_ini
 game	0055C9B0	96	tick_primary_animation_and_accumulate_root_motion_across_wrap_boundary	C	55BC80 55C3D0
 game	0055CB30	14	blend_actor_primary_and_secondary_channel_nodes_candidate	C	
 game	0055CB70	6	initialize_animation_channel	C	55CB90
-game	0055CB90	160	initialize_actor_animation_channel_in_selected_node_bank_candidate	left	
+game	0055CB90	160	initialize_actor_animation_channel_in_selected_node_bank_candidate	C	
 game	0055CE10	53	advance_and_evaluate_actor_animation_channel_in_bank_candidate	C	55BC80
 game	0055CEF0	87	lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate	left	
 game	0055D050	3	lookup_actor_motion_variant_through_current_descriptor_adapter_candidate	C	55CEF0
@@ -1926,7 +1926,7 @@ game	005E9CF0	44	Face_LinkBones	C
 game	005E9DA0	56	hit_cap_pk	C	
 game	005E9E80	21	hit_sphr_sphr	C	
 game	005E9EE0	353	Coll_SphereCapsule	C	5E9E80
-game	005EA470	269	Char_UpdateHangingBones	left	5E9DA0 5E9EE0
+game	005EA470	269	Char_UpdateHangingBones	C	5E9DA0 5E9EE0
 game	005EA8B0	233	func_005EA8B0	left	578DB0
 game	005EAC60	170	dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate	C	578DB0
 game	005EAF10	252	dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate	left	579AD0 5F3570 60EB00 5F0B50 5F0900 576690 5F0EF0 5F23E0 6031B0 577870 5F11F0 5F15A0 5F10B0
@@ -2594,7 +2594,7 @@ game	00633D80	309	Char_TiltToGround	left	5E5B40
 game	00634260	71	request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate	C	5C1240
 game	00634380	19	Char_GetDistance	C	
 game	006343D0	20	Char_GetFloorDistance	C	
-game	00634420	87	interpolate_position_smooth	left	
+game	00634420	87	interpolate_position_smooth	C	
 game	00634580	48	Angle_Ease	C	
 game	00634640	12	Char_IsOutOfGame	C	
 game	00634670	230	remap_actor_substate_after_surface_type_change_candidate	C	5E5B40 635920
@@ -2689,7 +2689,7 @@ game	0063BCB0	319	Char_SlideToDoorSpot	left	5A4490 5A3E60 5A3D10 55BB70 634420 6
 game	0063C1B0	583	Char_StepToDoorSpot	C	63BCB0 62DBC0 5A4490 55C4E0 55C030 5A4D20 5A3E60 5A3D10 55BB70 5A4F70 543410 55CE10 55CB30 55BE60
 game	0063CAD0	376	Char_StepDoor	left	635970 635920 63C1B0 55C520 5A4490 543460 540260 637B90 55C030 633D00 6373F0 55C4E0
 game	0063D0B0	146	actor_action_one_state18_align	C	635970 635920 63C1B0 55C520 5A4490 543460 540260 55C030 55C4E0
-game	0063D300	290	actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate	left	635970 62E0F0 635920 633CB0 5A4490 543460 540260 55C030 55C4E0
+game	0063D300	290	actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate	C	635970 62E0F0 635920 633CB0 5A4490 543460 540260 55C030 55C4E0
 game	0063D790	2	actor_action_one_state19_secondary_noop	C	
 game	0063D7A0	299	Char_AlignAndHoldForPickupConfirm	C	635970 635920 63C1B0 55C520 5A4490 634420 634580 55C030 64C620 55C4E0 5C3C70
 game	0063DC50	135	actor_action_one_state1b_root_distance	C	635970 635920 55C520 5A4490 55C4E0 55C030 589A70
@@ -2781,9 +2781,9 @@ game	0064C0A0	33	Net_SendFlagWord	C
 game	0064C130	258	Net_RecvFlagMsg	left	540370 5403A0 540670 540C00 540620 64E940 64E600 540A30 64FDD0 540CD0 585490
 game	0064C540	39	optionally_send_scene_ack_tuple_then_apply_local_ack_candidate	C	5C0DF0 5C0CF0
 game	0064C5E0	14	apply_received_scene_ack_tuple_for_packet_sender_candidate	C	5C0CF0
-game	0064C620	585	serialize_actor_state_message_candidate	left	6332D0 637150 634C00 636540
+game	0064C620	585	serialize_actor_state_message_candidate	C	6332D0 637150 634C00 636540
 game	0064CF50	124	Char_SendOwnState	C	637150
-game	0064D140	1159	func_0064D140	left	634C00 556BD0 631F50 632D80 650150 6371D0 5C1240 5810E0 635920 636C70 5A4490 55C4E0 581560 5813A0 5C4900 5C4730 5C4B00 581B30 5C13D0 5C15E0 581A00 583880 5823A0 5C4400 5C4FB0 5C5560 5C4EE0 5C4270 5C5A90 5C5C00 5C5D10 6AD4C0 64F5C0
+game	0064D140	1159	func_0064D140	C	634C00 556BD0 631F50 632D80 650150 6371D0 5C1240 5810E0 635920 636C70 5A4490 55C4E0 581560 5813A0 5C4900 5C4730 5C4B00 581B30 5C13D0 5C15E0 581A00 583880 5823A0 5C4400 5C4FB0 5C5560 5C4EE0 5C4270 5C5A90 5C5C00 5C5D10 6AD4C0 64F5C0
 game	0064E360	137	clear_actor_action_latches_and_send_compact_sequenced_event_candidate	C	
 game	0064E590	27	set_actor_room_object_reply_code	C	
 game	0064E600	102	request_or_release_timed_claim_slot_using_local_session_owner	C	
@@ -4060,7 +4060,7 @@ game	006A3530	19	below_freezing_wait_for_event_sound	C	5436F0
 game	006A3580	122	hive_play_height_sound	C	5436F0
 game	006A3770	53	hive_play_ambient_sound	C	5436F0
 game	006A3850	194	task_slide_door_slot_in_two_moves	C	5A79E0 5A7A60 5436F0
-game	006A3B60	711	rebuild_target_distance_bearing_admission_caches_and_sorted_lists_candidate	left	549860 54D4F0 6A4680
+game	006A3B60	711	rebuild_target_distance_bearing_admission_caches_and_sorted_lists_candidate	C	549860 54D4F0 6A4680
 game	006A4680	30	Rel_SortByDistance	C	
 game	006A4700	57	Npc67_Update	C	6A47F0 6A4890 6A4900 6A48D0 6A48B0 6A48C0 6A48E0 6A48F0 639CE0 5F4BE0 58DD50 5F4C10
 game	006A47F0	40	Npc67_Init	C	
@@ -4225,7 +4225,7 @@ game	006B3600	183	update_special_item_list_page	C	6AEF40 6AE930
 game	006B38E0	640	Map_RunScreen	C	6AE930 6A6D60 6B95C0 6A87D0 540A10 6A87F0
 game	006B42E0	72	draw_item_atlas_icon	C	
 game	006B4400	28	draw_item_icon_entry	C	6A71D0 6B42E0
-game	006B4470	306	func_006B4470	left	6B4400 6B4940
+game	006B4470	306	draw_player_item_grid	C	6B4400 6B4940
 game	006B4940	21	draw_local_extra_storage_icon	C	6B4400
 game	006B49A0	23	is_item_page_ready	C	
 game	006B4A00	56	item_shows_count	C	
@@ -4559,7 +4559,7 @@ game	006D4640	271	dispatch_actor_703300_motion_frame_audio_and_event_crossings_c
 game	006D4A80	18	enter_actor_action_one_substate_e1	C	635920 64C620
 game	006D4AD0	2	return_zero_o2_terminal_adapter	C	
 game	006D4AE0	126	Char_UseHandItemAtDoorSpot	C	635970 635920 5A4490 55C4E0 63C1B0 55C520 5A4880 585300 55C030
-main	00100000	2	func_00100000	left	
+main	00100000	2	func_00100000	padding	
 main	00100008	132	_start	assembly	11D648 1145E0 1A87F0 104FA0
 main	00100218	2	Newlib_SysExit_Thunk	C	11DA48
 main	00100220	2	thread_exit_syscall_with_embedded_cdvd_callback_registration_entry_candidate	assembly	
@@ -9920,7 +9920,7 @@ main	001D9790	30	PatchInitCS	C	107D08 10B338
 main	001D9810	99	apply_overlay_patch	C	10B180 10B338 1145E0
 main	001D99A0	5	PatchLoadinDNAS_Init	C	
 main	001D99C0	71	func_001D99C0	C	107B50 1D9810 1D9790
-netwk	00540040	2	func_00540040	left	
+netwk	00540040	2	func_00540040	padding	
 netwk	00540080	11	func_00540080	C	107D08
 netwk	005400B0	6	enter_lobby_screen_mode_4	C	
 netwk	005400D0	45	func_005400D0	C	5BB800 5BB810 548020 5BCA20 5480E0
@@ -12306,7 +12306,7 @@ netwk	005D5C70	96	collect_contact_identities	C	542E70 10ABB8 5BA240 10B338
 netwk	005D5DF0	39	upsert_pending_contact_rows	C	5AB210 5AB2F0
 netwk	005D5E90	49	show_notice_one_second	C	550EC0 551170
 netwk	005D5F60	43	presence_list_net_tick	C	542E30 595450 542E70 542E50
-demo	00540040	2	func_00540040	left	
+demo	00540040	2	func_00540040	padding	
 demo	00540080	19	func_00540080	C	5400D0 540220
 demo	005400D0	84	init_title_task	C	1A8B40 1D6CD0 107D08 5403B0 1B67A0 1D5400 1B39B0 540BB0
 demo	00540220	70	run_title_frame	C	540340 540450 540A50
@@ -12478,7 +12478,7 @@ demo	00557640	81	draw_collection_return	C	5578F0 1B3720
 demo	00557790	85	draw_collection_animated_modal_frame	C	5578F0
 demo	005578F0	128	draw_collection_layout_sprites	C	1D04D0 1AE430 1AE9C0 19CD60 1AAB10 1AAE10
 demo	00557AF0	61	func_00557AF0	C	1AB0A0
-single	00820040	2	func_00820040	left	
+single	00820040	2	func_00820040	padding	
 single	00820080	82	reset_offline_session	C	107D08
 single	008201D0	10	func_008201D0	C	820080
 single	00820200	204	func_00820200	C	1B6980 1B27B0 1B2600 820530 1AB8E0 107B50 8207B0 821760 820080
@@ -12807,7 +12807,7 @@ single	00838260	140	draw_single_sprites	C	1AE430 1AE9C0 19CD60 1AAB10 1AAE10
 single	00838490	134	draw_single_sprites_one_picture	C	1AE430 1AE9C0 19CD60 1AAB10 1AAE10
 single	008386B0	23	find_single_picture_index	C	
 single	00838710	33	draw_animated_cursor	C	838490 838260
-submain	00340040	2	func_00340040	left	
+submain	00340040	2	func_00340040	padding	
 submain	00340080	15	Angle_SinEighthTurns	C	191B60
 submain	003400C0	15	func_003400C0	C	191B60
 submain	00340100	15	func_00340100	C	191B70
@@ -12997,7 +12997,7 @@ submain	0034E1C0	518	capture_game_state	C	107D08 107B50
 submain	0034E9E0	119	restore_saved_players	C	107B50
 submain	0034EBC0	289	restore_saved_world	C	107B50
 submain	0034F050	225	func_0034F050	C	107B50
-netaq	00820040	2	func_00820040	left	
+netaq	00820040	2	func_00820040	padding	
 netaq	00820080	311	dispatch_received_gameplay_message	C	1B6980 1B27B0 820E90 8218F0 821130 8212F0
 netaq	00820560	29	set_other_data	C	107B50 820720
 netaq	008205E0	54	dispatch_received_control_channel	C	1B6980 1B27B0 820560
@@ -13065,7 +13065,7 @@ netaq	008243B0	14	count_free_name_rows	C
 netaq	008243F0	40	lookup_session_name	C	10B180
 netaq	00824490	21	MatchPlayer_SetFlag	C	
 netaq	008244F0	3	func_008244F0	C	
-nethttp	006C0040	2	func_006C0040	left	
+nethttp	006C0040	2	func_006C0040	padding	
 nethttp	006C0080	80	sceBASE64Encoder	C	
 nethttp	006C01C0	92	sceBASE64LineDecoder	C	
 nethttp	006C0330	2	lap_start	C	
@@ -14617,7 +14617,7 @@ nethttp	00714C10	3	http_test_17	C
 nethttp	00714C20	18	http_test_18	C	103820 1A9730
 nethttp	00714C70	4	http_test_19	C	
 nethttp	00714C80	3	http_test_20	C	
-netdnas	006C0040	2	func_006C0040	left	
+netdnas	006C0040	2	func_006C0040	padding	
 netdnas	006C0080	44	func_006C0080	C	1143A0 6C0198
 netdnas	006C0130	26	func_006C0130	C	6C0080 1143B0 1143A0 114380
 netdnas	006C0198	232	_sce_dnas2_symbol15	C	1143A0 114380

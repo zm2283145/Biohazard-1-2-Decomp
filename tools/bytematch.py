@@ -111,7 +111,9 @@ def inventory(label, texts, linked, cfg, tables):
                 source = next(iter(definitions[name]), "")
                 status = "original"
                 instructions = [(op, args) for _, op, args in functions.INSTRUCTION.findall(body)]
-                if instructions and functions.never_c(name, instructions):
+                if instructions and functions.padding(instructions):
+                    status = "padding"                     # nops before a program's first function: no function
+                elif instructions and functions.never_c(name, instructions):
                     status = "handwritten"
                 elif name in skipped:
                     status = "skipped"
@@ -261,7 +263,7 @@ def staged_rows(path, game):
         for row in reader:
             status, source = row["status"], row["source"]
             if (None in row or not re.fullmatch(r"[a-zA-Z_.$][\w.$]{0,255}", row["name"])
-                    or status not in CREDIT | {"handwritten", "original", "skipped", "draft"}
+                    or status not in CREDIT | {"handwritten", "padding", "original", "skipped", "draft"}
                     or (source and (not re.fullmatch(r"(?:src|libraries)/[\w./-]+\.[cs]", source)
                                     or ".." in source or not (ROOT / source).is_file()))
                     or (status in CREDIT and not source.endswith(".c"))

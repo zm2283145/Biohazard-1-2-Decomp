@@ -94,4 +94,12 @@ Drafts that do not match the game yet: `tick_secondary_three_surface_selected_fa
 | `Char_StepShoved4` | The shove step once more (0x0059FBD0): after the turn it also stores the angle at 0x114 of bone 0x824 |
 | `func_005A1EA0` | Char_StepShoved with the side picked at random and its own table of motions (D_007190E0) |
 
+### [struck_f2.c](struck_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `func_0059D490` | A character is hit |
+
 Made by `tools/signs.py`.

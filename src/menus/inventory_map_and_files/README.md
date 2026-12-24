@@ -222,14 +222,13 @@ Drafts that do not match the game yet: `place_inventory_cursor`, `draw_screen_ta
 | `show_local_player_obtained_item_text` | Shows the "obtained &lt;item>" line, centred, when the item went to the local player |
 | `draw_item_atlas_icon` | Draws one icon of the item atlas (five icons per row, 0x30 pixels each) from the icon id, n cells wide, at (x, y); mode 1 draws it fully opaque white, any ... |
 | `draw_item_icon_entry` | For an entry in use whose record (the pointer at 0x94) names an icon (its byte 1 is not 0xFF): draws that icon with append_consecutive_item_icon_uploads, or ... |
+| `draw_player_item_grid` | Draws a player's panel on the item screen, in panel slot `slot`: the player's name and its pockets, two to a row (a cell flagged 0x80 takes a whole row), ... |
 | `draw_item_count_digits` | Draws a row of digit sprites from a zero-terminated string of digit codes, skipping leading zeros; an all-zero string still draws one zero |
 | `draw_item_counts` | Draws, for the local player, the item count next to each of its listed slots (and the extra storage slot), marking the slot of the item in hand |
 | `draw_item_action_buttons` | Draws the item action popup: a background and a label for each action of the open menu, and a highlight behind the chosen one |
 | `draw_inventory_screen` | Draws the whole inventory screen (backdrop pieces, the player tabs and every list) when a player is selected |
 | `open_found_file` | Like open_file_by_number, but it counts only the entries whose byte-bank flag is set (the feature 0x5B query always returns 0 here, so that branch is the one ... |
 | `open_file_by_number` | Selects entry n of the bank at D_0023BFB4 (each entry holds the offset of the next) and hands its text range to decode_message_text_range; returns 0 when no ... |
-
-Drafts that do not match the game yet: `func_006B4470`.
 
 ### [files_and_map_13_f1.c](files_and_map_13_f1.c)
 

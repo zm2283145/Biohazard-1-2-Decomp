@@ -486,32 +486,6 @@ s32 func_00638E50(ActorD *a) {
 }
 #ifdef NON_MATCHING /* pointer registers: the original keeps the addresses of delta[1], delta[2], from[1] and from[2] in s3 to s6; 81 words off */
 
-/* Moves from `from` toward `to` along the straight line by the fraction x / y of the distance, eased by a Hermite curve.
-   File 2 only. */
-void interpolate_position_smooth(f32 *out, f32 *from, f32 *to, f32 x, f32 y) {
-    f32 delta[3];
-    f32 t;
-    f32 scale;
-
-    if (y == 0.0f) {
-        t = 1.0f;
-    } else {
-        t = x / y;
-    }
-    scale = plFCVFcurveInterpolateHermite(t, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f);
-    delta[0] = to[0] - from[0];
-    delta[1] = to[1] - from[1];
-    delta[2] = to[2] - from[2];
-    scale *= flAbs(flvecCalcLength(delta));
-    flvecNormalize(delta);
-    delta[0] *= scale;
-    delta[1] *= scale;
-    delta[2] *= scale;
-    out[0] = from[0] + delta[0];
-    out[1] = from[1] + delta[1];
-    out[2] = from[2] + delta[2];
-}
-
 /* The same movement with another Hermite curve (start slope 0, end slope 3).
    File 2 only. */
 void func_00639CF0(f32 *out, f32 *from, f32 *to, f32 x, f32 y) {

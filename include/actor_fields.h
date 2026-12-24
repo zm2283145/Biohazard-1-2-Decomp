@@ -56,7 +56,10 @@
     f32 hitDir[3];                   /* 0x12C: the direction of the hit */
     s32 damage;                      /* 0x138: this frame's damage */
     s8 hitStop;                      /* 0x13C: frames both stand still after the hit (the name is a guess) */
-    u8 unk13D;                       /* 0x13D: 0x80 and up: a strong hit (Char_TakePendingHit) */
+    union {
+        u8 unk13D;                   /* 0x13D: 0x80 and up: a strong hit (Char_TakePendingHit) */
+        u8 hurtStep;
+    };
     u8 hitMotion;                    /* 0x13E: which reaction (the name is a guess) */
     u8 hitPending;                   /* 0x13F: it has a hit to answer */
     u8 hitStrength;                  /* 0x140: 0 to 2: row of the reaction motions */
@@ -128,6 +131,7 @@
     union {
         s16 unk548;
         s16 hurtFlags;
+        s16 actionFlags;
     };                      /* 0x548 / 0x544: flags; actions clear bit 0 when they start */
     /* 0x54A / 0x546: for this frame: 1 no wall collision, 2 keep the floor, 4 cannot be hit, 8 its motion's
        move unscaled, 0x20 carried by carryMove */

@@ -11,7 +11,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [commands/](commands) | Starting, refusing and cancelling a character's actions | 79 |
-| [hurt/](hurt) | Falling, getting up, being shoved and dying | 34 |
+| [hurt/](hurt) | Falling, getting up, being shoved and dying | 35 |
 | [motion_events/](motion_events) | Sounds, attacks and effects that go with each character motion | 88 |
 | [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 80 |
 | [push_and_scripted/](push_and_scripted) | Pushing objects, holding and releasing others, scripted walking | 106 |
@@ -26,6 +26,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 ### [action_tables_f2.c](action_tables_f2.c)
 
 **File 2 only.**
+
+### [anim_channel_init_f1.c](anim_channel_init_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `initialize_actor_animation_channel_in_selected_node_bank_candidate` | Starts motion (a number in motion set `set`) on layer of o's first (which 0) or second model from frame start: clears the layer, sets its length and loop frame ... |
 
 ### [char_align_action30to_goal.c](char_align_action30to_goal.c)
 
@@ -83,6 +91,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [ground_vectors.c](ground_vectors.c)
 
+### [hanging_bones_f1.c](hanging_bones_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_UpdateHangingBones` | Cindy's hanging bones (kind 7 in her first costume): two pairs, each hung from two points on bones 0 and 2 toward the matching points on the other one, and ... |
+
 ### [interaction_marker_f1.c](interaction_marker_f1.c)
 
 **File 1 only.**
@@ -90,6 +106,19 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `InteractionJob_QueueMarker` | Sets where the character stands and which way to face, then queues the reaction once |
+
+### [interpolate_position_smooth.c](interpolate_position_smooth.c)
+
+| Function | What it does |
+|---|---|
+| `interpolate_position_smooth` |  |
+
+### [nearness_lists.c](nearness_lists.c)
+
+| Function | What it does |
+|---|---|
+| `get_enemy_target` | Written this way so it rebuilds the original exactly; the game plays the same |
+| `rebuild_target_distance_bearing_admission_caches_and_sorted_lists_candidate` | Works out who is how far from whom, in which direction and out of whose sight: the players from each other (offline), from the enemies and from the NPCs, and ... |
 
 ### [npc_dispatch_command_step.c](npc_dispatch_command_step.c)
 
@@ -183,7 +212,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepPickUp` | Action 1/0x16: picking up item unkC7A (Char_StartPickUp): (0-2) the motion for its height (or a carried one's), (3) until the frame it's taken, then asks for ... |
 | `Char_StepTakeInHand` | Action 1/0x2F: taking item unkC7F in hand (Char_StartUseItem): (0) the motion, the item into the hand (or put away if it's the one held), its effect's frames; ... |
 
-Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_UpdateHangingBones`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_GetStepTo`, `Char_TiltToGround`, `Char_StepNetPush`, `Char_PlaceHandItem`, `Char_GetTurnSpeed`, `Char_StepDoor`, `Char_SlideToDoorSpot`.
+Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_GetStepTo`, `Char_TiltToGround`, `Char_StepNetPush`, `Char_PlaceHandItem`, `Char_GetTurnSpeed`, `Char_StepDoor`, `Char_SlideToDoorSpot`.
 
 ### [player_f2.c](player_f2.c)
 
@@ -264,6 +293,8 @@ Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_UpdateHangingBon
 | `enter_primary_one_state_cd_when_f7c_bit4_is_set` | Letting go of right starts action 1, step 0xCD; returns 1 when it did |
 | `initialize_numeric_action27_contact` | Plays the looping motion of action 0x27 and ticks its animation |
 | `Char_StepSideRoll` | Rolls to one side (substate 0xD0 or 0xD1); by what the probe finds there it rolls on, stops after one of two distances and enters that follow-up substate, or ... |
+| `Wall_Set` |  |
+| `Char_PushOffFrontWall` | Moves a character off a wall ahead of it: a probe at height 10 from its position to 100 ahead along its facing, against every collision kind; on a hit it is ... |
 | `play_d2_d3_recovery_motion` | Plays the motion of step 0xD2 or 0xD3, turns a quarter turn to that step's side and goes back to step 0xCD |
 | `allocate_eight_moving_work_variants_only_in_scenario1_room17` | Makes the eight scrolling effects of scenario 1's room 0x17, when eight are free |
 | `scroll_room_work_effect` | An effect that starts at a position of the table by its number and moves along z; every 150 frames, if it has reached 0 or less, it jumps back to a fixed far z |
@@ -316,7 +347,7 @@ Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_UpdateHangingBon
 | `select_scripted_blend_duration_factor_one_or_two_from_b40` | The factor for blend times: 1, or 2 while byte 0xB40 is set |
 | `reset_room_entity_payload_and_owner_change_queue_counts` |  |
 
-Drafts that do not match the game yet: `Probe_Set`, `Probe_AddPos`, `classify_rotated_side_offset_forward_probe_surface_bits_candidate`, `Wall_Set`, `Wall_AddPos`, `func_00558440`, `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window`, `HitDir_Sub`, `emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate`.
+Drafts that do not match the game yet: `Probe_Set`, `Probe_AddPos`, `classify_rotated_side_offset_forward_probe_surface_bits_candidate`, `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window`, `HitDir_Sub`, `emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate`.
 
 ### [player_3.c](player_3.c)
 
@@ -385,8 +416,6 @@ Drafts that do not match the game yet: `Probe_Set`, `Probe_AddPos`, `classify_ro
 | `dispatch_idle_wander_secondary` | Runs the handler for the actor's current substate |
 | `roll_relocation_timers` | Rolls a percentage against the weighted wait table to set the record's wait time, then sets its resource refresh time |
 | `MotionEvents_006C5480` | Plays the sounds and applies the collision events of the 6f18a0 actor as its motions pass their listed frames; one placed by a variant other than 0 is left to ... |
-
-Drafts that do not match the game yet: `initialize_actor_animation_channel_in_selected_node_bank_candidate`.
 
 ### [player_4.c](player_4.c)
 
@@ -469,6 +498,9 @@ Drafts that do not match the game yet: `service_room_entity_owner_changes_and_fl
 | `Char_WalkThroughDoorAndLeave` | Action one, step 0x38 (going through a door on foot): walks to the door spot (opening the door for action 0x67), then after 30 frames (15 at half rate) walks ... |
 | `Net_SendFlagWord` | A flag word change of gRoomState (row, bit, on, col) told to the others (online) |
 | `classify_timed_claim_slot_against_local` | Mark i's state for us: 0 ours (online, only when its value is up to date), else 2 when gClaimTimes has it, 1 when not |
+| `State5f_Add` |  |
+| `State5f_VecAdd` |  |
+| `actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate` | Action one, step 0x5F: plays the door-opening motion at the stand spot, offsets the character's position by the first root travel and applies the inverse ... |
 
 Drafts that do not match the game yet: `Net_RecvFlagMsg`.
 
@@ -495,8 +527,6 @@ Drafts that do not match the game yet: `Net_RecvFlagMsg`.
 | `clear_actor_action_latches_and_send_compact_sequenced_event_candidate` | About item: online, our player tells the server (kinds 1, 3, 5 are new requests, answered in unkB34); offline those are granted at once |
 | `set_actor_room_object_reply_code` | The server's answer r (1 yes, 2 no) to player to's (1-based) item request req |
 | `classify_timed_claim_slot_with_explicit_owner_fallback` | Tells who holds a timed claim slot: 0 the owner (online: us, with its two values at 0x48AE50 and 0x48AE70 equal), 1 nobody (its value at 0x48AE30 is 0), 2 ... |
-
-Drafts that do not match the game yet: `serialize_actor_state_message_candidate`.
 
 ### [player_7.c](player_7.c)
 
@@ -596,7 +626,7 @@ Drafts that do not match the game yet: `serialize_actor_state_message_candidate`
 | `clear_four_pending_command_slots` | Clears the four session members' pending command slots |
 | `Rel_SortByDistance` | Sorts n distances, and their ids alike, nearest first |
 
-Drafts that do not match the game yet: `admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate`, `rebuild_target_distance_bearing_admission_caches_and_sorted_lists_candidate`.
+Drafts that do not match the game yet: `admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate`.
 
 ### [player_12.c](player_12.c)
 
@@ -739,7 +769,7 @@ Drafts that do not match the game yet: `Pick_Step`, `func_0070D990`.
 | `dispatch_record_relocation_queries_when_auxiliary_gate_zero_candidate` | While the gate byte is 0, mode 0 rolls the relocation timers and mode 1 runs func_0069C4C0; returns the result, or 0 |
 | `update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate` | Runs the giant spider for one frame: keeps its floor and ceiling heights, remembers where it was, measures its target, answers a hit, runs its action, moves it ... |
 
-Drafts that do not match the game yet: `Motion_IsLayoutCompatible`, `advance_actor_motion_with_temporary_node_track_ids_candidate`, `interpolate_position_smooth`, `initialize_custom_actor`, `func_0069C4C0`.
+Drafts that do not match the game yet: `Motion_IsLayoutCompatible`, `advance_actor_motion_with_temporary_node_track_ids_candidate`, `initialize_custom_actor`, `func_0069C4C0`.
 
 ### [player_26_f2.c](player_26_f2.c)
 
@@ -1057,7 +1087,7 @@ Drafts that do not match the game yet: `lookup_first_nonzero_actor_motion_varian
 | `func_006FD540` | Job: shows room camera args[0] for args[1] frames with the player held (reaction 5) and the status menu closed, then gives the camera and the player back and ... |
 | `func_006FD630` | Job: as func_006FD540, but at the end sets event flag args[2] as ours and leaves the camera forced |
 
-Drafts that do not match the game yet: `func_0062E1D0`, `interpolate_position_smooth`, `func_00639CF0`.
+Drafts that do not match the game yet: `func_0062E1D0`, `func_00639CF0`.
 
 ### [player_33_f1.c](player_33_f1.c)
 
@@ -1418,6 +1448,12 @@ Drafts that do not match the game yet: `func_00661020`.
 | `Actor_EnterStepB6` | Puts the character into step 0xB6 of action 1, saves where it starts and sends its state (message kind 1); it is not in the table, func_0061FFC0 calls it ... |
 | `Action1_RunStep12` | File 1 only |
 
+### [receive_char_update.c](receive_char_update.c)
+
+| Function | What it does |
+|---|---|
+| `Char_ReceiveUpdate` | Takes over a message another machine sent about character number `from` (1 to 4) or an NPC it runs, by kind: 1 its whole state, 2 where it is, 3 the door it ... |
+
 ### [recovery_prompt_f1.c](recovery_prompt_f1.c)
 
 **File 1 only.**
@@ -1442,6 +1478,12 @@ Drafts that do not match the game yet: `func_00661020`.
 | Function | What it does |
 |---|---|
 | `initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion` | Starts a scripted actor's motion on its first step and advances it afterwards, applying a pending second track motion |
+
+### [send_char_update.c](send_char_update.c)
+
+| Function | What it does |
+|---|---|
+| `serialize_actor_state_message_candidate` | Sends the other machines a message of a kind about a character this one runs (our player, or an NPC whose status says so): 1 its whole state, 2 where it is, 3 ... |
 
 ### [shoulder_partner.c](shoulder_partner.c)
 

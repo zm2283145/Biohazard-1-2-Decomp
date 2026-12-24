@@ -291,7 +291,7 @@ address,size,name,source
 0x544190,604,play_d4_d5_two_stage_motion,src/game/player/player_3.c
 0x5443f0,316,play_single_descriptor10_transition,src/game/player/player_4.c
 0x544530,480,,
-0x544710,496,,
+0x544710,484,Char_PushOffFrontWall,src/game/player/player_2.c
 0x544900,192,allocate_eight_moving_work_variants_only_in_scenario1_room17,src/game/player/player_2.c
 0x5449c0,284,scroll_room_work_effect,src/game/player/player_2.c
 0x544ae0,36,set_cdd_metric_sixty_then_enter_primary_one_state_b9,src/game/player/player_2.c
@@ -356,7 +356,7 @@ address,size,name,source
 0x548ca0,384,tick_primary_animation_and_accumulate_root_motion_across_wrap_boundary,src/game/player/player_3.c
 0x548e20,56,blend_actor_primary_and_secondary_channel_nodes_candidate,src/game/player/player_3.c
 0x548e60,24,initialize_animation_channel,src/game/player/player_2.c
-0x548e80,640,,
+0x548e80,640,initialize_actor_animation_channel_in_selected_node_bank_candidate,src/game/player/anim_channel_init_f1.c
 0x549100,212,advance_and_evaluate_actor_animation_channel_in_bank_candidate,src/game/player/player_3.c
 0x5491e0,352,,
 0x549340,12,lookup_actor_motion_variant_through_current_descriptor_adapter_candidate,src/game/player/player_2.c
@@ -2571,7 +2571,7 @@ address,size,name,source
 0x61e640,284,request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate,src/game/player/player_31_f1.c
 0x61e760,76,Char_GetDistance,src/game/player/player.c
 0x61e7b0,80,Char_GetFloorDistance,src/game/player/player.c
-0x61e800,352,,
+0x61e800,348,interpolate_position_smooth,src/game/player/interpolate_position_smooth.c
 0x61e960,192,Angle_Ease,src/game/player/player.c
 0x61ea20,48,Char_IsOutOfGame,src/game/player/player.c
 0x61ea50,920,remap_actor_substate_after_surface_type_change_candidate,src/game/player/player.c
@@ -2631,7 +2631,7 @@ address,size,name,source
 0x6226d0,264,publish_terminal_state,src/game/player/player_7.c
 0x6227e0,24,clear_actor_flag_200000_candidate,src/game/player/player_2.c
 0x622800,976,,
-0x622bd0,192,,
+0x622bd0,188,reset_player_frame_and_step,src/game/player/player_25_f1.c
 0x622c90,900,postprocess_eight_actor_slots_room_motion_state_and_authority_statistics_candidate,src/game/player/player_25_f1.c
 0x623020,32,,
 0x623040,1280,,
@@ -2664,7 +2664,7 @@ address,size,name,source
 0x626640,2332,Char_StepToDoorSpot,src/game/player/step_to_door_spot.c
 0x626f60,1504,,
 0x627540,584,actor_action_one_state18_align,src/game/player/player_5.c
-0x627790,1168,,
+0x627790,1160,actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate,src/game/player/player_5.c
 0x627c20,8,actor_action_one_state19_secondary_noop,src/game/player/player_2.c
 0x627c30,1200,Char_AlignAndHoldForPickupConfirm,src/game/player/player_5.c
 0x6280e0,540,actor_action_one_state1b_root_distance,src/game/player/player_5.c
@@ -2755,7 +2755,7 @@ address,size,name,source
 0x636570,132,Net_SendFlagWord,src/game/player/player_5.c
 0x636600,1040,,
 0x636a10,156,optionally_send_scene_ack_tuple_then_apply_local_ack_candidate,src/game/player/player_27_f1.c
-0x636ab0,2352,,
+0x636ab0,2352,serialize_actor_state_message_candidate,src/game/player/send_char_update.c
 0x6373e0,496,,
 0x6375d0,548,clear_actor_action_latches_and_send_compact_sequenced_event_candidate,src/game/player/player_6.c
 0x637800,108,set_actor_room_object_reply_code,src/game/player/player_6.c

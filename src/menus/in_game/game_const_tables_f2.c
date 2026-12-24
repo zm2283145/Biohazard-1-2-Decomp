@@ -246,9 +246,7 @@ char D_0070B950[32] = "FACE MOT NUM OVER";
 
 char D_0070B970[64] = "data\\rom\\motion\\face\\r%03d\\lip%02d_%02d_%01d.bin";
 
-char D_00753730[48] = "%08x : Res09 : nboStartMove    PLID %02d %s\n";
 
-char D_00753760[16] = "BOX MASTER";
 
 char D_0070BBD0[] = "NUMBER %d";
 

@@ -3173,7 +3173,7 @@ address,size,name,source
 0x6d5450,272,,
 0x6d5560,76,Char_GetDistance,src/game/player/player.c
 0x6d55b0,80,Char_GetFloorDistance,src/game/player/player.c
-0x6d5600,352,,
+0x6d5600,348,interpolate_position_smooth,src/game/player/interpolate_position_smooth.c
 0x6d5760,352,,
 0x6d58c0,192,Angle_Ease,src/game/player/player.c
 0x6d5980,48,Char_IsOutOfGame,src/game/player/player.c
@@ -3209,7 +3209,7 @@ address,size,name,source
 0x6d7900,164,actor_gauge_threshold,src/game/player/player_30_f2.c
 0x6d79b0,880,,
 0x6d7d20,308,roll_eight_chances,src/game/player/player_30_f2.c
-0x6d7e60,368,,
+0x6d7e60,356,func_0063C390,src/game/player/player_26_f2.c
 0x6d7fd0,452,Char_KnockDownF2,src/game/player/player.c
 0x6d81a0,120,request_off_room_actor_numeric_channel_mode_zero_or_action_two_pair_candidate,src/game/player/player_7.c
 0x6d8220,88,Char_TickAuxiliary,src/game/player/player.c
@@ -3280,7 +3280,7 @@ address,size,name,source
 0x6de830,2040,Char_StepToDoorSpot,src/game/player/step_to_door_spot.c
 0x6df030,1504,,
 0x6df610,584,actor_action_one_state18_align,src/game/player/player_5.c
-0x6df860,1168,,
+0x6df860,1160,actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate,src/game/player/player_5.c
 0x6dfcf0,1224,Char_AlignAndHoldForPickupConfirm,src/game/player/player_5.c
 0x6e01c0,540,func_00644680,src/game/player/player_34_f2.c
 0x6e03e0,8,func_006448A0,src/game/player/player_f2.c
@@ -3457,7 +3457,7 @@ address,size,name,source
 0x6f86a0,912,,
 0x6f8a30,156,optionally_send_scene_ack_tuple_then_apply_local_ack_candidate,src/game/player/player_39_f2.c
 0x6f8ad0,56,apply_received_scene_ack_tuple_for_packet_sender_candidate,src/game/player/player_3.c
-0x6f8b10,2608,,
+0x6f8b10,2596,serialize_actor_state_message_candidate,src/game/player/send_char_update.c
 0x6f9540,704,,
 0x6f9800,5456,,
 0x6fad50,548,clear_actor_action_latches_and_send_compact_sequenced_event_candidate,src/game/player/player_6.c

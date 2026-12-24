@@ -21,7 +21,8 @@ import folders  # noqa: E402
 
 GAMES = {"f1": "SLPM_654.28", "f2": "SLPM_656.92"}
 COLUMNS = ("program", "address", "instructions", "name", "kind", "calls")
-# kind: C (built from C when the table was made), left (not yet), assembly (written in assembly by its makers: never C).
+# kind: C (built from C when the table was made), left (not yet), assembly (written in assembly by its makers: never C),
+# padding (nops before a program's first function: no function at all).
 # calls: the addresses of the functions it calls, in its own program or in main
 LINKED = re.compile(r"^ \.text\.(\S+)\s+0x[0-9a-f]+\s+0x[0-9a-f]+\s+\S+", re.M)
 PIECE = re.compile(r"(?m)^(?=nonmatching )")
@@ -121,6 +122,16 @@ HAND_WRITTEN = {
 }
 
 
+# Owner's decision (2026-12-22, relayed by the lead): the all-nop entry the split makes at the start of each program
+# (func_xxxxx040 in the overlays, the first entry of main) is padding, not a function.
+PADDING = "nop padding before the program's first function: not a function"
+
+
+def padding(code):
+    """Whether a piece of the split is only nops: padding, not a function."""
+    return all(op == "nop" for op, _ in code)
+
+
 def never_c(name, code):
     """Whether its makers wrote a function in assembly: Sony's kernel calls, code using the kernel's registers, the start."""
     ops = [op for op, _ in code if op != "nop"]
@@ -151,7 +162,7 @@ def survey(elf):
                                              if op in ("jal", "j") and re.fullmatch(r"\w+", args.strip())))
         at = {name: address for name, address, _, _ in pieces}
         for name, address, length, code in sorted(pieces, key=lambda p: p[1]):
-            kind = "C" if name in built else "assembly" if never_c(name, code) else "left"
+            kind = "C" if name in built else "padding" if padding(code) else "assembly" if never_c(name, code) else "left"
             called = dict.fromkeys(f"{a:X}" for n in calls[name] if (a := at.get(n, main.get(n))) is not None and n != name)
             out.append(Row(target, f"{address:08X}", length, name, kind, " ".join(called)))
         if target == "main":

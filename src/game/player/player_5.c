@@ -1945,3 +1945,116 @@ s32 classify_timed_claim_slot_against_local(s32 i) {
     }
     return gClaimTimes[i] == 0 ? 1 : 2;
 }
+
+typedef struct {
+    void *anim;
+    void *root;
+    f32 *bones;
+} DoorModelAnim;
+
+void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *out);
+
+static inline f32 State5f_Add(f32 a, f32 b) {
+    return a + b;
+}
+
+static inline void State5f_VecAdd(Vec3 *a, const Vec3 *b) {
+    a->x += b->x;
+    a->y += b->y;
+    a->z += b->z;
+}
+
+/* Action one, step 0x5F: plays the door-opening motion at the stand spot, offsets the character's position by the
+   first root travel and applies the inverse scaled travel to the root and hip bones each frame until the motion ends.
+   Both games. */
+void actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate(DrawObjFull *o) {
+    f32 v[3];
+    f32 d[3];
+    Mat44 m;
+    DoorModelAnim *ma;
+    f32 *r;
+
+    o->moveFlags |= 0xD;
+    o->flags |= 0x10000;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        refresh_actor_b9b_class_from_flags_and_percentage_candidate(o);
+        o->motionKind = 0xA;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        start_actor_ce8_highbyte_increase(o, 0, gOptionsHalfRate[0] != 0 ? 0xF : 0x1E);
+        o->motionSpeed = 1.0f;
+        Char_StartMotion(o, D_006E78F0[o->doorAction].motion, 0.0f, 0.0f);
+        ma = (DoorModelAnim *)((u8 *)o->model + 0x820);
+        *(Vec3 *)o->pos = *(Vec3 *)o->standPos;
+        o->unk92 = o->standHeading;
+        flCalcTransVelocity(0.0f, *(f32 *)((u8 *)o + 0x1E8), o->moveSum, ma->root);
+        flmatInit((f32 *)&m);
+        func_00340310(0, o->unk92, 0, &m);
+        flvecApplyMat33(v, o->moveSum, (f32 *)&m);
+        State5f_VecAdd((Vec3 *)o->pos, (Vec3 *)v);
+        *(Vec3 *)o->prevPos = *(Vec3 *)o->pos;
+        o->moveSum[0] *= -1.0f;
+        o->moveSum[1] *= -1.0f;
+        o->moveSum[2] *= -1.0f;
+        ((Vec3 *)&d[0])->x = o->moveSum[0] * (1.0f / o->scale[1]);
+        ((Vec3 *)&d[0])->y = o->moveSum[1] * (1.0f / o->scale[1]);
+        ((Vec3 *)&d[0])->z = o->moveSum[2] * (1.0f / o->scale[1]);
+        r = ma->bones;
+        r[0x11C / 4] += d[0];
+        r = ma->bones;
+        r[0x120 / 4] += d[1];
+        r = ma->bones;
+        r[0x124 / 4] += d[2];
+        r = ma->bones;
+        r[0x70 / 4] += d[0];
+        r = ma->bones;
+        r[0x74 / 4] += d[1];
+        r = ma->bones;
+        r[0x78 / 4] += d[2];
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        break;
+    case 1:
+        if (animation_event_crosses_frame_candidate_00543460(o, 0, D_006E78F0[o->doorAction].frame[(u8)o->motionGroup],
+                o->motionSpeed)) {
+            Actor_StartDoorModelProgram(o, o->doorModel);
+        }
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
+            o->act[2] = 0xFF;
+        }
+        ma = (DoorModelAnim *)((u8 *)o->model + 0x820);
+        o->moveSum[0] += *(f32 *)&o->unk4E4[0];
+        o->moveSum[1] = State5f_Add(o->moveSum[1], *(f32 *)&o->unk4E4[1]);
+        o->moveSum[2] = State5f_Add(o->moveSum[2], *(f32 *)&o->unk4E4[2]);
+        ((Vec3 *)&d[0])->x = o->moveSum[0] * (1.0f / o->scale[1]);
+        ((Vec3 *)&d[0])->y = o->moveSum[1] * (1.0f / o->scale[1]);
+        ((Vec3 *)&d[0])->z = o->moveSum[2] * (1.0f / o->scale[1]);
+        r = ma->bones;
+        r[0x11C / 4] += d[0];
+        r = ma->bones;
+        r[0x120 / 4] += d[1];
+        r = ma->bones;
+        r[0x124 / 4] += d[2];
+        r = ma->bones;
+        r[0x70 / 4] += d[0];
+        r = ma->bones;
+        r[0x74 / 4] += d[1];
+        r = ma->bones;
+        r[0x78 / 4] += d[2];
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        break;
+    case 0xFF:
+        o->unk31[1] = gOptionsHalfRate[0] != 0 ? 0x1E : 0x3C;
+        RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
+        break;
+    }
+}

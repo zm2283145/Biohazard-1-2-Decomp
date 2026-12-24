@@ -17,9 +17,11 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `pick_exact_height` | The aim's height for guns, which only fire level at exactly level |
 | `take_motion_event` | Takes the motion's event byte: 0 none, 2 or more when no other event came with it, 1 otherwise |
 | `put_away_if_ours` | Puts the hand item away if the character is our own |
+| `start_step` | Starts a step of an action, from its first part |
 | `Char_StepAim` | Takes aim: readies the weapon in hand, holds the pose for the aim's height and plays the idle fidgets, which a change of height or elevation cuts short |
 | `Char_StepFire` | Fires: the volley's motion, then holds it for flagged weapons (one more volley per D_0023ACC8 frames) or goes back to aiming |
 | `Char_StepStyleShot` | Fires by hold style: steps 3 and 0xE. The motion's event byte sends some styles on to a second part, where the aim's height picks its motion; style 0 can go ... |
+| `Char_StepStyleShotF2` | Fires by hold style: steps 3 and 0xE. As in File 1, but a swing without a gun (style 0) that touches something stops with a motion of its own, the fists go ... |
 | `turn_to_target` | One frame of the turn toward the target; back to aiming once the last one is done |
 | `Char_StepAimAtTarget` | Turns toward the target over 10 frames (5 at 30 frames a second), with the motion for that side |
 | `Char_StepUseItem` | Uses the held item: plays its hold style's motion, uses the item at frame 32 (36 with the character's own motion set) for hold styles 0, 1, 4 and 5, then stands |

@@ -109,7 +109,7 @@ def left(files):
             if name in source[game].finished[program]:
                 after[program] = name
                 continue
-            if row.kind != "left":                          # built from C, or never C
+            if row.kind != "left":                          # built from C, never C, or padding
                 continue
             draft = source[game].drafts[program].get(name)
             before = source[game].finished[program].get(after.get(program))

@@ -226,7 +226,10 @@
     u8 unkD00[0x4];
 #endif
     void *motions2[3];               /* 0xD04 / 0xD08: (as motions) */
-    u8 unk_D10;                      /* 0xD10 / 0xD14: 1 while a special motion is started */
+    union {
+        u8 unk_D10;                  /* 0xD10 / 0xD14: 1 while a special motion is started */
+        u8 startingMotion;
+    };
     u8 unkD11[1];
     u16 unkD12;                      /* 0xD12 / 0xD16 */
     u16 unkD14;                      /* 0xD14 / 0xD18 */

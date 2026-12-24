@@ -9008,3 +9008,9 @@ Scissortail_StepOntoWall = 0x00629C30; // type:func
 
 // src: BEHAVIOUR runs the G-Mutant for a frame: actions, joint swelling, waiting G-Larva spawn, sounds and sync
 GMutant_Update = 0x00655B10; // type:func
+
+// src: BEHAVIOUR draws a player's item pockets or storage grid panel on the item screen
+draw_player_item_grid = 0x006B4470; // type:func
+
+// src: BEHAVIOUR probes ahead along facing and pushes the character 41 units back off a front wall
+Char_PushOffFrontWall = 0x00558440; // type:func

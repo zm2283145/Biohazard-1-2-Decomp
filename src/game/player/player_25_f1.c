@@ -358,34 +358,6 @@ s32 ready_held_item_use(DrawObjFull *o) {
     }
     return 0;
 }
-#ifdef NON_MATCHING   /* 35 words (the original keeps the element addresses of both vectors in saved registers); next: try pointer locals for the three components */
-
-/* Moves a point from one position toward another along a smooth curve: elapsed over total time picks the fraction along the line between them.
-   File 1 only. */
-void interpolate_position_smooth(f32 *out, f32 *from, f32 *to, f32 elapsed, f32 total) {
-    f32 delta[3];
-    f32 progress;
-    f32 dist;
-
-    if (total == 0.0f) {
-        progress = 1.0f;
-    } else {
-        progress = elapsed / total;
-    }
-    progress = plFCVFcurveInterpolateHermite(progress, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f);
-    delta[0] = to[0] - from[0];
-    delta[1] = to[1] - from[1];
-    delta[2] = to[2] - from[2];
-    dist = progress * flAbs(flvecCalcLength(delta));
-    flvecNormalize(delta);
-    delta[0] *= dist;
-    delta[1] *= dist;
-    delta[2] *= dist;
-    out[0] = from[0] + delta[0];
-    out[1] = from[1] + delta[1];
-    out[2] = from[2] + delta[2];
-}
-#endif
 
 /* Prepares an alignment target at the given radius from the contact point, facing the contact normal's direction; with a tolerance it refuses (returning 0) when the actor's heading is farther than that from the opposite direction.
    File 1 only. */

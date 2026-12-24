@@ -183,6 +183,8 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
             if source.endswith(".c"):
                 partial.add(source)
             key = "assembly/" + (source or "startup")
+        elif row["status"] == "padding":                   # its bytes are code, but it is no function
+            key = "padding"
         groups[key].append(row)
     if remaining < 0:
         raise ValueError(f"{module}: function bytes exceed text")
@@ -219,7 +221,7 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
             tags.add("data" if key.endswith("/data") else "unknown")
         functions = []
         matched = matches = 0
-        for row in members:
+        for row in (r for r in members if r["status"] != "padding"):
             ok = row["status"] in CREDIT
             matches += int(ok)
             matched += row["size"] if ok else 0
@@ -238,7 +240,7 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
             metadata["source_path"] = source
         else:
             metadata["auto_generated"] = True
-        count = measures(code, matched, data, len(members), matches, complete, linked_data)
+        count = measures(code, matched, data, len(functions), matches, complete, linked_data)
         sections = []
         if not data_only:
             sections.append(dict(name=".text" if code else ".data", size=str(code or data),

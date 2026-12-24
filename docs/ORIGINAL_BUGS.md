@@ -2,7 +2,7 @@
 
 The C keeps these bugs, because it has to rebuild the original games byte for byte. Each is marked in the code with an `@bug:` comment, and this page lists them all. `python3 -I tools/bugs.py --write` makes it again; please don't edit it by hand.
 
-143 bugs are marked so far.
+144 bugs are marked so far.
 
 | Where | Function | Game | What goes wrong |
 |---|---|---|---|
@@ -79,7 +79,7 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/partner_ai/talking_f2.c:64`](../src/game/partner_ai/talking_f2.c#L64) | `Partner_QueueAdLibEntry` | File 2 | when the third roll succeeds and the list has no third ad-lib, the first ad-lib is called again instead of keeping the second. File 2 only. |
 | [`game/player/commands/pair_steering.c:55`](../src/game/player/commands/pair_steering.c#L55) | `Char_SteerPair` | both | without a partner in the steps that go on, the partner's action is read all the same, from address 8. Both games. |
 | [`game/player/npc_dispatch_command_step.c:25`](../src/game/player/npc_dispatch_command_step.c#L25) | `Npc_DispatchCommandStep` | both | case 0 lacks a break and falls into case 1, and case 2's hurt/dead branch falls into case 3. Both games. |
-| [`game/player/player_2.c:1198`](../src/game/player/player_2.c#L1198) | `actor_gauge_threshold_adapter_for_zero_fifty_eighty_ninety_percent_candidate` | both | never set for a level above 3 |
+| [`game/player/player_2.c:1193`](../src/game/player/player_2.c#L1193) | `actor_gauge_threshold_adapter_for_zero_fifty_eighty_ninety_percent_candidate` | both | never set for a level above 3 |
 | [`game/player/player_28_f2.c:1712`](../src/game/player/player_28_f2.c#L1712) | `func_00709D40` | File 2 | For motion 2 of any other kind m is never set. |
 | [`game/player/player_36_f2.c:506`](../src/game/player/player_36_f2.c#L506) | `func_00651660` | File 2 | the list does not advance here, so an inactive actor in it would hang the game. |
 | [`game/player/player_8.c:522`](../src/game/player/player_8.c#L522) | `func_00651340` | both | an entry that is not active is skipped without moving to the next one, so the loop would never end. match: the floor byte is compared and passed on straight from the member. Both games. |
@@ -102,6 +102,7 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/talk/conditions/conditions_5_f2.c:95`](../src/game/talk/conditions/conditions_5_f2.c#L95) | `check_visible_actor_count_condition` | File 2 | tests greater, as case 3 does; the other conditions test not equal here |
 | [`game/talk/conditions/conditions_f2.c:187`](../src/game/talk/conditions/conditions_f2.c#L187) | `func_005CBB00` | File 2 | next is read only for an active one, so an inactive one in the list hangs the game here. |
 | [`game/talk/conditions/conditions_f2.c:222`](../src/game/talk/conditions/conditions_f2.c#L222) | `func_005CBBB0` | File 2 | next is read only for an active one, so an inactive one in the list hangs the game here. |
+| [`game/weapons/aiming_and_firing.c:659`](../src/game/weapons/aiming_and_firing.c#L659) | `Char_StepStyleShotF2` | both | another player's character starts aiming again after a stopped swing (sub-step 0x19), but is made to stand at once. File 2 only. |
 | [`menus/collection/lists_f2.c:480`](../src/menus/collection/lists_f2.c#L480) | `build_extra_item_lists` | File 2 | the loop that should empty the first list never moves its pointer, so only the list's first entry gets -1. File 2 only. |
 | [`menus/collection/lists_f2.c:3888`](../src/menus/collection/lists_f2.c#L3888) | `draw_quit_confirm_screen` | File 2 | the answers are also formatted into line, which is never drawn. File 2 only. |
 | [`menus/collection/listscreen_f2.c:1365`](../src/menus/collection/listscreen_f2.c#L1365) | `Shop_DrawBuyWindow` | File 2 | y is set only when the first line shows (the original's delay slot sets it either way). File 2 only. |

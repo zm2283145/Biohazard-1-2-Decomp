@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-145 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+127 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -56,7 +56,6 @@ Starting a game, changing rooms, event flags, record points, the results.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `func_00540040` | `game` 00540040 | 2 | a new file | Nothing known yet |
 | `CharModel_ClearSlot` | `game` 005BB710 | 42 | [draft](../../src/game/game_flow/game_setup/model_loading.c#L207) | Releases the model and the motion set held in a character slot and marks the slot empty |
 | `MsgSet_LoadMoves` | `game` 005BFE90 | 42 | [draft](../../src/game/game_flow/game_setup/event_message_scene_end.c#L128) | 20 of 42 words differ, registers and address order only: the original keeps the entry pointer in $t2 and reuses the slot offset for the output base Copies up to 15 (value, extra) entries of a ... |
 | `configure_scene_actor` | `game` 005C0720 | 102 | [draft](../../src/game/game_flow/game_setup/event_message_scene_end.c#L161) | Its name says: configure scene actor |
@@ -132,41 +131,33 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate` | `game` 00637740 | 52 | [draft](../../src/game/player/player_11.c#L138) | Its name says: admit resource disassociation action and clear matching current equipment |
 | `Motion_IsLayoutCompatible` | `game` 005A1550 | 74 | [draft](../../src/game/player/player_25_f1.c#L220) | Its name says: Motion IsLayoutCompatible |
 | `lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate` | `game` 0055CEF0 | 87 | [draft](../../src/game/player/player_29.c#L36) | Returns the first nonzero entry of an actor's motion variant list, or the entry read last |
-| `interpolate_position_smooth` | `game` 00634420 | 87 | [draft](../../src/game/player/player_25_f1.c#L365) | Moves a point from one position toward another along a smooth curve: elapsed over total time picks the fraction along the line between them |
-| `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window` | `game` 00558A60 | 94 | [draft](../../src/game/player/player_2.c#L607) | Its name says: choose phase three or four from scripted probability or frame120 to130 input window |
-| `initialize_custom_actor` | `game` 00637D30 | 104 | [draft](../../src/game/player/player_25_f1.c#L416) | Gives an NPC with a custom id its health, modifiers, size and speeds from the record of its id: the health is drawn at random from the record's band |
+| `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window` | `game` 00558A60 | 94 | [draft](../../src/game/player/player_2.c#L602) | Its name says: choose phase three or four from scripted probability or frame120 to130 input window |
+| `initialize_custom_actor` | `game` 00637D30 | 104 | [draft](../../src/game/player/player_25_f1.c#L388) | Gives an NPC with a custom id its health, modifiers, size and speeds from the record of its id: the health is drawn at random from the record's band |
 | `classify_rotated_side_offset_forward_probe_surface_bits_candidate` | `game` 00558260 | 118 | [draft](../../src/game/player/player_2.c#L354) | Which side wall a sideways roll would meet: a probe 10 to the given side (0x4000 or the other) at height 10, reaching 100 forward along the facing, against collision mask 0x700FFFF. 1, 2 or 3 for a ... |
-| `func_00558440` | `game` 00558440 | 118 | [draft](../../src/game/player/player_2.c#L414) | Moves a character off a wall ahead of it: a probe at height 10 from its position to 100 ahead along its facing, against every collision kind; on a hit it is put 41 back from the hit point towards ... |
-| `Char_GetStepTo` | `game` 00631F60 | 118 | [draft](../../src/game/player/player.c#L1464) | Its name says: Char GetStepTo |
+| `Char_GetStepTo` | `game` 00631F60 | 118 | [draft](../../src/game/player/player.c#L1386) | Its name says: Char GetStepTo |
 | `Char_DoZoneAction` | `game` 0061D7A0 | 126 | [draft](../../src/game/player/movement/action_checks.c#L421) | Does the action of a door or zone the character asked for (doorPending, doorAction): starts the step that D\_006DD9B0 gives for it (while a status flag is set only some actions are allowed) |
 | `service_room_entity_owner_changes_and_flush_queued_payloads` | `game` 0064F8C0 | 129 | [draft](../../src/game/player/player_4.c#L982) | Once a frame: sends the marks' changes (and the queued 5-byte messages) to the others |
-| `Char_UpdateFace` | `game` 005E9390 | 155 | [draft](../../src/game/player/player.c#L1315) | Its name says: Char UpdateFace |
-| `initialize_actor_animation_channel_in_selected_node_bank_candidate` | `game` 0055CB90 | 160 | [draft](../../src/game/player/player_3.c#L949) | Starts motion (a number in motion set `set`) on layer of o's first (which 0) or second model from frame start: clears the layer, sets its length and loop frame (not below 0), each rounded down to ... |
-| `emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate` | `game` 006319F0 | 172 | [draft](../../src/game/player/player_2.c#L1067) | A character's hit effect, at one of four model nodes picked at random for its reaction (D\_006E77F0), moved along the line from it to whoever hit it: the smoke cloud for hit kind 10; for a hit by a ... |
+| `Char_UpdateFace` | `game` 005E9390 | 155 | [draft](../../src/game/player/player.c#L1237) | Its name says: Char UpdateFace |
+| `emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate` | `game` 006319F0 | 172 | [draft](../../src/game/player/player_2.c#L1062) | A character's hit effect, at one of four model nodes picked at random for its reaction (D\_006E77F0), moved along the line from it to whoever hit it: the smoke cloud for hit kind 10; for a hit by a ... |
 | `MotEvent_Effect` | `game` 00565DA0 | 186 | [draft](../../src/game/player/motion_events/motion_events_2.c#L182) | A hit or effect at a frame of the players' motion events |
 | `initialize_actor_61c3e0_channels_surface_basis_and_saved_activation_candidate` | `game` 005EB300 | 221 | [player_3.c](../../src/game/player/player_3.c) | Its name says: initialize actor 61c3e0 channels surface basis and saved activation |
-| `Char_PlaceHandItem` | `game` 006313A0 | 231 | [draft](../../src/game/player/player.c#L2956) | Puts the item in o's hand on bone bone (15: the left hand, mirrored): its matrix from the bone's, turned and moved as the weapon table says for the character |
-| `func_005EA8B0` | `game` 005EA8B0 | 233 | [sphere_capsule.c](../../src/game/player/sphere_capsule.c) | Called by Enemy\_RunMotionEvents. Calls Enemy\_PlaySoundAtFrame |
+| `Char_PlaceHandItem` | `game` 006313A0 | 231 | [draft](../../src/game/player/player.c#L2878) | Puts the item in o's hand on bone bone (15: the left hand, mirrored): its matrix from the bone's, turned and moved as the weapon table says for the character |
+| `func_005EA8B0` | `game` 005EA8B0 | 233 | [hanging_bones_f1.c](../../src/game/player/hanging_bones_f1.c) | Called by Enemy\_RunMotionEvents. Calls Enemy\_PlaySoundAtFrame |
 | `dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate` | `game` 005EAF10 | 252 | [player_3.c](../../src/game/player/player_3.c) | Its name says: dispatch actor 61c3e0 root with surface modes and collision admission |
 | `create_traced_surface_mark_with_forward_and_downward_fallback_candidate` | `game` 005419D0 | 255 | [player_29.c](../../src/game/player/player_29.c) | Its name says: create traced surface mark with forward and downward fallback |
 | `Net_RecvFlagMsg` | `game` 0064C130 | 258 | [draft](../../src/game/player/player_5.c#L1845) | A flag message from another player (online): 0 an event flag, 1 a flag word, 2 / 3 a mark taken or given back (the server's word on it when we're it, is\_session\_up), 4 several flag words' values, 5 ... |
-| `Char_UpdateHangingBones` | `game` 005EA470 | 269 | [draft](../../src/game/player/player.c#L1213) | Cindy's hanging bones (kind 7 in her first costume): two pairs, each hung from two points on bones 0 and 2 toward the matching points on the other one, and kept out of the capsules between bones 0-1 ... |
 | `func_00601530` | `game` 00601530 | 275 | [push_and_scripted.c](../../src/game/player/push_and_scripted/push_and_scripted.c) | Called by func\_005FBF80. Calls Char\_GetLinked |
-| `actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate` | `game` 0063D300 | 290 | [player_5.c](../../src/game/player/player_5.c) | Its name says: actor action one state5f anchor motion and model root compensation |
 | `tick_actor_route_endpoint_and_room_transfer_sequence_candidate` | `game` 005F46A0 | 292 | [draft](../../src/game/player/commands/commands_f1.c#L38) | Its name says: tick actor route endpoint and room transfer sequence |
-| `Char_TiltToGround` | `game` 00633D80 | 309 | [draft](../../src/game/player/player.c#L2251) | Tilts o to the ground under it (when 0x548 bit 0 is on; players and NPCs start it when 0xBA0 bit 3 is set): three floor heights around it give the slope, and the matrix is blended toward it by unkB90 ... |
-| `Char_SlideToDoorSpot` | `game` 0063BCB0 | 319 | [draft](../../src/game/player/player.c#L4944) | (Char\_StepToDoorSpot's how 1, or when 0xBA0 & 0x80) Getting to a door's spot by sliding there: near enough (40) in 8 / 16 frames with the door's motion (0xF0), else walking the start motion's frames ... |
-| `func_0069C4C0` | `game` 0069C4C0 | 319 | [draft](../../src/game/player/player_25_f1.c#L893) | When the record's wait runs out, moves its leechman (type 0x1B) to another room on the list: the first try that finds rooms with fewer than two other leechmen, open, and with what the try's mask asks ... |
-| `Char_StepNetPush` | `game` 00632DC0 | 321 | [draft](../../src/game/player/player.c#L2814) | (Online) another player's push (0xD80 a frame for 0xD90 frames, ending at 0xD74 facing 0xD8C), while standing or walking: 2 while it lasts, 1 on its last frame, 0 when there's none (out of those ... |
-| `Char_GetTurnSpeed` | `game` 0062DBC0 | 330 | [draft](../../src/game/player/player.c#L3830) | How fast the character turns this frame (0x10000 a turn): by its action, condition and weapon, doubled at 30 fps; while aiming (0xBA0 & 0x2000) scaled by how far it has to turn |
-| `Char_StepDoor` | `game` 0063CAD0 | 376 | [draft](../../src/game/player/player.c#L4837) | Going through a door (collision\_proxy\_classify\_kind\_zero\_room\_mask\_contact\_and\_publish\_target\_candidate set it up): (0) stands where it should, (1-3) Char\_StepToDoorSpot until (4) the door motion ... |
+| `Char_TiltToGround` | `game` 00633D80 | 309 | [draft](../../src/game/player/player.c#L2173) | Tilts o to the ground under it (when 0x548 bit 0 is on; players and NPCs start it when 0xBA0 bit 3 is set): three floor heights around it give the slope, and the matrix is blended toward it by unkB90 ... |
+| `Char_SlideToDoorSpot` | `game` 0063BCB0 | 319 | [draft](../../src/game/player/player.c#L4866) | (Char\_StepToDoorSpot's how 1, or when 0xBA0 & 0x80) Getting to a door's spot by sliding there: near enough (40) in 8 / 16 frames with the door's motion (0xF0), else walking the start motion's frames ... |
+| `func_0069C4C0` | `game` 0069C4C0 | 319 | [draft](../../src/game/player/player_25_f1.c#L865) | When the record's wait runs out, moves its leechman (type 0x1B) to another room on the list: the first try that finds rooms with fewer than two other leechmen, open, and with what the try's mask asks ... |
+| `Char_StepNetPush` | `game` 00632DC0 | 321 | [draft](../../src/game/player/player.c#L2736) | (Online) another player's push (0xD80 a frame for 0xD90 frames, ending at 0xD74 facing 0xD8C), while standing or walking: 2 while it lasts, 1 on its last frame, 0 when there's none (out of those ... |
+| `Char_GetTurnSpeed` | `game` 0062DBC0 | 330 | [draft](../../src/game/player/player.c#L3752) | How fast the character turns this frame (0x10000 a turn): by its action, condition and weapon, doubled at 30 fps; while aiming (0xBA0 & 0x2000) scaled by how far it has to turn |
+| `Char_StepDoor` | `game` 0063CAD0 | 376 | [draft](../../src/game/player/player.c#L4759) | Going through a door (collision\_proxy\_classify\_kind\_zero\_room\_mask\_contact\_and\_publish\_target\_candidate set it up): (0) stands where it should, (1-3) Char\_StepToDoorSpot until (4) the door motion ... |
 | `instantiate_table_driven_render_effect_or_delayed_effect_spawner` | `game` 00650200 | 382 | [player_31_f1.c](../../src/game/player/player_31_f1.c) | Its name says: instantiate table driven render effect or delayed effect spawner |
 | `func_005FBF80` | `game` 005FBF80 | 395 | [draft](../../src/game/player/push_and_scripted/push_and_scripted_7_f1.c#L36) | Keeps two characters in a paired action together: ends it when the partner leaves, otherwise plays both motions |
 | `Face_UpdateEyes` | `game` 005E9600 | 444 | [draft](../../src/game/player/player.c#L1051) | Turns face n's eyes: each bone of each eye toward a point ahead of the head, pulled by its motion and drifting (0xE58), within its limits |
 | `tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_candidate` | `game` 00597DD0 | 455 | [draft](../../src/game/player/hurt/hurt_f1.c#L43) | Runs a character's drop onto a surface: it looks at the floor under it to choose a fall, a landing or a sinking motion, plays it, and ends with the character knocked down |
-| `serialize_actor_state_message_candidate` | `game` 0064C620 | 585 | [draft](../../src/game/player/player_6.c#L670) | Its name says: serialize actor state message |
-| `rebuild_target_distance_bearing_admission_caches_and_sorted_lists_candidate` | `game` 006A3B60 | 711 | [draft](../../src/game/player/player_11.c#L518) | Its name says: rebuild target distance bearing admission caches and sorted lists |
-| `func_0064D140` | `game` 0064D140 | 1,159 | [player_3.c](../../src/game/player/player_3.c) | Calls Effect\_SpawnPlayerFollowers, get\_actor\_d90\_unsigned\_halfword, set\_actor\_d90\_target\_xyz |
 
 ## Game: rooms
 
@@ -204,14 +195,6 @@ Spoken lines and when they are said.
 |---|---|---|---|---|
 | `Speech_Update` | `game` 00687420 | 405 | [draft](../../src/game/talk/speech/speech.c#L1086) | Plays speech s on channel ch (0 ours, 1 the other's): fades in each line of its text, shows it letter by letter (some letters garbled when the speaker's unkDB8 is set), holds it, fades it out, and ... |
 
-## Engine: not sorted yet
-
-Code whose place nobody has worked out yet.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_00340040` | `submain` 00340040 | 2 | a new file | Nothing known yet |
-
 ## Menus: inventory map and files
 
 The inventory screen, the item box, the map, the file reader and item messages.
@@ -233,27 +216,10 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `initialize_map_texture_three_palettes` | `game` 006A69F0 | 219 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L461) | Sets the map module up from the opened map: its tables, its palettes (the second colour lit in the two other copies) and its two draw packets after them in p |
 | `append_map_tile_sprite_packet_from_cached_uv_and_draw_state_candidate` | `game` 006A9620 | 220 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Its name says: append map tile sprite packet from cached uv and draw state |
 | `place_inventory_cursor` | `game` 006AEA40 | 268 | [draft](../../src/menus/inventory_map_and_files/files_and_map_9_f1.c#L44) | Works out where the item menu's cursor sits on screen for list entry `entry` of player `player` and stores it, with the entry's double-width flag, in one of the menu's two cursor records (`second` ... |
-| `func_006B4470` | `game` 006B4470 | 306 | [draft](../../src/menus/inventory_map_and_files/files_and_map_12_f1.c#L570) | Draws a player's panel on the item screen, in panel slot `slot`: the player's name and its pockets, two to a row (a cell flagged 0x80 takes a whole row), marking the cursor's cells when the panel is ... |
 | `init_files_background` | `game` 006A6140 | 311 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L255) | Sets the files screen's background up from its image file: 16 palettes after the image, two upload packets after them, and 32 sparks at random |
-| `func_006B5B60` | `game` 006B5B60 | 349 | [files_and_map_3.c](../../src/menus/inventory_map_and_files/files_and_map_3.c) | Called by draw\_inventory\_screen. Calls draw\_ui\_sprites, func\_006B4470 |
+| `func_006B5B60` | `game` 006B5B60 | 349 | [files_and_map_3.c](../../src/menus/inventory_map_and_files/files_and_map_3.c) | Called by draw\_inventory\_screen. Calls draw\_ui\_sprites, draw\_player\_item\_grid |
 | `func_006AA210` | `game` 006AA210 | 417 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Called by queue\_menu\_background. Calls append\_background\_sprite, write\_background\_scroll\_uv |
 | `func_006B4C70` | `game` 006B4C70 | 431 | [files_and_map_3.c](../../src/menus/inventory_map_and_files/files_and_map_3.c) | Called by draw\_inventory\_screen. Calls is\_item\_page\_ready, item\_shows\_count, is\_countable\_item |
-
-## Menus: title screen
-
-The title screen, the menus before a game, the demos.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_00540040` | `demo` 00540040 | 2 | a new file | Nothing known yet |
-
-## Online: game session
-
-An online game while it runs: joining it, passing messages, who owns which item.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_00820040` | `netaq` 00820040 | 2 | a new file | Nothing known yet |
 
 ## Online: game session, keeping players in step
 
@@ -263,40 +229,11 @@ Telling the other players of an online game what happens here, and acting on wha
 |---|---|---|---|---|
 | `Char_PickPlayerToHelp` | `game` 0061F060 | 105 | [draft](../../src/online/game_session/keeping_players_in_step/online.c#L149) | (file notes) players helped up Picks a player within 100 units that this player can help: one standing, walking or in motion kind 3 that is in danger or dying |
 
-## Online: lobby
-
-The online lobby: logging in, rooms, chat, mail.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_00540040` | `netwk` 00540040 | 2 | a new file | Nothing known yet |
-
-## Offline mode
-
-Playing offline: the game's messages without a network. The partners' AI is in game/partner_ai.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_00820040` | `single` 00820040 | 2 | a new file | Nothing known yet |
-
-## Libraries: disc check library
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_006C0040` | `netdnas` 006C0040 | 2 | a new file | Nothing known yet |
-
 ## Libraries: engine
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `func_00100000` | `main` 00100000 | 2 | a new file | Nothing known yet |
 | `memcpy` | `main` 00107B50 | 44 | [libc_125660.c](../../libraries/open_source/newlib/libc_125660.c) | Its name says: memcpy |
 | `Sofdec_latch_first_published_picture_baseline_with_B_reference_policy_candidate` | `main` 0016EF70 | 66 | [draft](../../libraries/cri/sofdec/sfmpv_scan5.c#L291) | Records the start offset of the video: the time code of the current picture less the stream's start time |
-
-## Libraries: secure web library
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_006C0040` | `nethttp` 006C0040 | 2 | a new file | Nothing known yet |
 
 Made by `tools/todo.py`.

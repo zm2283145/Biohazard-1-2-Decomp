@@ -148,7 +148,7 @@ extern u8 D_006D5988[];
 extern u8 D_0023AC60[];
 extern u16 D_0023A7F8;
 extern u8 D_006D5980[];
-void func_00558440(DrawObjFull *o);
+void Char_PushOffFrontWall(DrawObjFull *o);
 u8 classify_rotated_side_offset_forward_probe_surface_bits_candidate(DrawObjFull *o, s16 angle);
 void consume_motion_x_distance_budget_and_set_phase_when_nonpositive(Thing *t, s32 step);
 extern f32 D_0023BE50;

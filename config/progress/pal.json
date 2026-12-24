@@ -1,5 +1,5 @@
 {
-  "inputs": "f8ea694d055b18644e4ef01486b999c6874373169ba8468943bbdaebf0a88d7d",
+  "inputs": "18f3045a44d5fe5a40ff518959f454b6f59db6754ff799427d12d875296dfb34",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "fb158769ceba72c83f1ecd8a0da54ac1e0e3ed1225205695f0f14cb705d31b83",
-    "objects": "ddd0a7dab8e1aad498afeca2ae9febe8e34225d5b3e62e25ceccf08e5d4cb4ad",
+    "audit": "6ca25b3adfe2229c365445b7b6310e271dc7f6ea2f391255ad97bf3e0da8fc55",
+    "objects": "7215640556c0152ffbdcf00b42e996bf4214f03de50eefa342683699390a8479",
     "functions": "d7af5009639a834bda9308128ebed41513bac869ed2931cafa9bbd1a9703553c",
-    "report": "79f7f55a2fcb60c67118e8741b38d0aa86b6914aab28a12a7024ec7743819557",
+    "report": "1f9090bf38f6da69ea9067fd8f1e4803f1b959fcaf01522fe449c101247b08b2",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -501,6 +501,11 @@
         "size": 36
       },
       {
+        "name": "serialize_actor_state_message_candidate",
+        "address": 7300256,
+        "size": 64
+      },
+      {
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 7300320,
         "size": 28
@@ -736,10 +741,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "2daa979d650ea0dfea68c25725637589b533782a7b1c3c50769676a4f55a8b97",
-    "objects": "1d670a3f4de8ec0a191876e11d696ac22bbdf60ec8565b31a338520062c3aad4",
+    "audit": "51e386f26504e6f55b0a4ee931cf93954764b9d3ede466a63b098fddda4fef38",
+    "objects": "8d7c9b8bbb8c487f78543cde73cf32770861deeec8fa77a7b0ce7d4ab5c33542",
     "functions": "2a731f1b88128523d744fd943b06b59e2e3017075513982b9830a5f0054f92bc",
-    "report": "677b783210805586c9146d5e661ce6a57d239ee87b5f8d2a0f6e83a628f876dc",
+    "report": "4bfc8b273ec7025e1b2bf4b5ae27e50832c8557e7e35fe306b99506dc37df25c",
     "tables": [
       {
         "name": "Job_RunCountdownPuzzle",
@@ -1100,6 +1105,11 @@
         "name": "func_0065B580",
         "address": 8142048,
         "size": 56
+      },
+      {
+        "name": "serialize_actor_state_message_candidate",
+        "address": 8142272,
+        "size": 64
       },
       {
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",

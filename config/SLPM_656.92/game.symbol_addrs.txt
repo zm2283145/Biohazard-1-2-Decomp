@@ -1069,3 +1069,8 @@ Vec3_ZeroTinyParts = 0x00343810; // type:func
 // src: TWIN File 1's ResultScreen_DrawFrame (0x005D2DB0)
 ResultScreen_DrawFrame = 0x005D1BA0; // type:func
 D_00479736 = 0x00479736;
+
+// src: TWIN f1 Char_StepStyleShot
+Char_StepStyleShotF2 = 0x0064E5B0; // type:func
+// src: TWIN Char_StepStyleShotF2 counts in it where File 1's Char_StepStyleShot counts in D_00389658
+D_00389658 = 0x0038ADD8;

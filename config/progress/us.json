@@ -1,5 +1,5 @@
 {
-  "inputs": "f8ea694d055b18644e4ef01486b999c6874373169ba8468943bbdaebf0a88d7d",
+  "inputs": "18f3045a44d5fe5a40ff518959f454b6f59db6754ff799427d12d875296dfb34",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "90f6453db4809299f2fa10c526b41435e3002f2c9155732c67a922ce0338d25c",
-    "objects": "37ba02675868f3a847d1af4ffa2dcda1ca1266b1564397f548193d2b8ae5b455",
+    "audit": "72d7d0e418170d859755bf30ec48d3260905cdf617fd20092f479a284cf0bf8f",
+    "objects": "27e4a91b9a2b474ead95bb25c57cc301904e443110762a7e735c7b1df953927f",
     "functions": "d7e1e6bddbbf97f58887370977c08c885ceb8576bc8ccf3f963c70fe31adc5d0",
-    "report": "e6544d8edf806c046627356567188efbd9b9c1ce992020ecc91c319b9394fd3c",
+    "report": "322708b406dbc382e9452adaa376e3e9bf06dd5f365c2dac2c3b0d821c92f755",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -581,6 +581,11 @@
         "size": 36
       },
       {
+        "name": "serialize_actor_state_message_candidate",
+        "address": 7603216,
+        "size": 64
+      },
+      {
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 7603344,
         "size": 28
@@ -851,10 +856,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "89b3bf4124a88f22c2f77b21223ec97b6e33586d278b27c2b483f82aebfe4bcd",
-    "objects": "d3682e526c60f75587c5445d7aa58f1666134b22577c8f92d97a8bb9937ded86",
+    "audit": "0e288f3987edad35c1befd6e815f5db70ca93a0d323f2457c08efa368f79bd3e",
+    "objects": "00dcfab44e6c67b567d8366af6b45b0f6a31442c79732e95d214617c06026fef",
     "functions": "4e4defe7c23313d33463103ddb000dd892d6e418c07da2a16e64d9bbf0d55b66",
-    "report": "482e0c64f8fd52c13aff381510660c08540c344dd66b8ddd1c2d993001a7809e",
+    "report": "57bcf606b3685b2269762c3fd8c80e211e54926fdd1c1ff4278409e6b026b281",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1417,6 +1422,11 @@
         "size": 36
       },
       {
+        "name": "serialize_actor_state_message_candidate",
+        "address": 7603984,
+        "size": 64
+      },
+      {
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 7604112,
         "size": 28
@@ -1687,10 +1697,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "4fd748ee28ae09f040f424f70781f3ec3ae79241352d9b152a2b144c48f0dbed",
-    "objects": "b732e7de5c3b0e15a1fa65c43fd3f6da00dfefca549572ed78006ed5524c291f",
+    "audit": "24a49ac93e8473a4c4db7f9a3fdac913c6334cc107a09ced18766ae3f5ec1dc7",
+    "objects": "5f2e7dbaddd9938d4850d0a51cc42a8b8b6a9b7e7c65ebb2b0caf125ccb40b8b",
     "functions": "7d421298680a541917557f3ed6fb4aa644b58905205a0dfbcae0ff02b80eb6e3",
-    "report": "ef461c48227d1a12e0820c3f4f9482fbc01e5e95c47dc4bca4223c44140ccd2c",
+    "report": "d96aeb0fb122e5da8f95e5ccf006cf779dddb1a1f6e011f88f9b09b80bb3bb15",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -2076,6 +2086,11 @@
         "name": "func_0065B580",
         "address": 8006256,
         "size": 56
+      },
+      {
+        "name": "serialize_actor_state_message_candidate",
+        "address": 8006480,
+        "size": 64
       },
       {
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",

@@ -1,5 +1,5 @@
 {
-  "inputs": "f8ea694d055b18644e4ef01486b999c6874373169ba8468943bbdaebf0a88d7d",
+  "inputs": "18f3045a44d5fe5a40ff518959f454b6f59db6754ff799427d12d875296dfb34",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "98f6aae38ae7fc6a69e3ae083f5cc07dfe57fc2fd6c73c2ed6fdf43a0a4f88bd",
-    "audit": "6c71882f9c8628cd6cf56e1be7490031741754347284cbebe5a69463b9ddcc5d",
+    "report": "5439800ec34e66658a6a103eb260e31bbdab44a97ce7319fedb2adab4cd7e4b3",
+    "audit": "4123e70544c20967634483491a9d4da9a9743698fbde7b2fc9e5acf0abed2910",
     "tables": {
       "main": [
         {
@@ -47135,14 +47135,12 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "serialize_actor_state_message_candidate",
           "address": 7387616,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "func_0064D140",
           "address": 7387680,
           "size": 64
         },
@@ -81614,8 +81612,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "ed59b61ae4751cc949fb39aae105c3e7abb6f9c8ba0ee77d519c8e6944ad492a",
-    "audit": "76fbca1617252a658ad07103b6e0db5511630028f28776d349126168cf561762",
+    "report": "b9ef2e53639ce3e54a24210cd8bfe84d02e8dcbe7c90a9e898a7f7526ba7c2dd",
+    "audit": "0f82a929ec6b3c1a4efb4cfc57bec9cbf4d0896be3ef6d9faa767872f8537068",
     "tables": {
       "main": [
         {
@@ -139674,32 +139672,27 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "serialize_actor_state_message_candidate",
           "address": 7681776,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_const_tables_f2.c",
-          "section": ".data",
+          "name": "func_0065DE20",
           "address": 7681840,
-          "size": 48
+          "size": 45
         },
         {
-          "source": "src/menus/in_game/game_const_tables_f2.c",
-          "section": ".data",
+          "name": "func_0065DE20",
           "address": 7681888,
-          "size": 16
+          "size": 11
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
+          "name": "func_0065DE20",
           "address": 7681904,
-          "size": 16
+          "size": 5
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "func_0065DE20",
           "address": 7681920,
           "size": 64
         },

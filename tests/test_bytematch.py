@@ -330,9 +330,27 @@ class ReportTests(unittest.TestCase):
                 {"kernel_call": [], "unknown": []}, set(), set())):
             text = Path(d) / "text.s"
             text.write_text("nonmatching kernel_call, 0x4\n/* 0 00100000 00000000 */ syscall\n"
-                            "nonmatching unknown, 0x4\n/* 4 00100004 00000000 */ nop\n")
+                            "nonmatching unknown, 0x4\n/* 4 00100004 03E00008 */ jr $ra\n")
             rows, _, _ = bytematch.inventory("f2.main", [text], {}, cfg, [])
         self.assertEqual([r["status"] for r in rows], ["handwritten", "original"])
+
+    def test_nop_padding_is_no_function(self):
+        cfg = {"segments": [{"type": "code", "start": 0, "vram": 0x100000,
+                             "subsegments": [[0, "asm"], [16, "bss"]]}]}
+        with TemporaryDirectory() as d, patch.object(bytematch, "source_index", return_value=(
+                {"func_00100000": [], "unknown": []}, set(), set())):
+            text = Path(d) / "text.s"
+            text.write_text("nonmatching func_00100000, 0x8\n/* 0 00100000 00000000 */ nop\n"
+                            "/* 4 00100004 00000000 */ nop\n"
+                            "nonmatching unknown, 0x8\n/* 8 00100008 03E00008 */ jr $ra\n"
+                            "/* C 0010000C 00000000 */ nop\n")
+            rows, units, _ = bytematch.inventory("f2.main", [text], {}, cfg, [])
+        self.assertEqual([r["status"] for r in rows], ["padding", "original"])
+        doc = report(units)
+        bytematch.validate(doc)
+        self.assertEqual(doc["measures"]["total_functions"], 1)
+        self.assertEqual(doc["measures"]["total_code"], "16")
+        self.assertNotIn("func_00100000", [f["name"] for u in doc["units"] for f in u["functions"]])
 
     def test_file1_pal_keeps_a_single_layout_per_source(self):
         def entry(source, name, start, target):

@@ -67,7 +67,7 @@ void InteractionJob_FinishForPlayer(DrawObjFull *o);
 #ifdef VERSION_F2
 void func_00590380(DrawObjFull *o); /* File 2's InteractionJob_FinishForPlayer */
 #endif
-void func_00558440(DrawObjFull *o);
+void Char_PushOffFrontWall(DrawObjFull *o);
 void func_00590380(DrawObjFull *o);
 /* The character index, as a row number. */
 #define CHAR_KIND(o) ((u8)(o)->motionGroup)
@@ -225,7 +225,7 @@ void initialize_numeric_action27_contact(DrawObjFull *o) {
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        func_00558440(o);
+        Char_PushOffFrontWall(o);
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
@@ -393,25 +393,20 @@ u8 classify_rotated_side_offset_forward_probe_surface_bits_candidate(DrawObjFull
 }
 #endif
 
-#ifdef NON_MATCHING /* 2 words: the original stores hit.y before o->pos[0] at the end; stores in that order in C make it keep the address of hit.y in a register */
-/* Wall probe helpers. */
+#ifndef VERSION_F2
 static inline void Wall_Set(f32 *v, f32 x, f32 y, f32 z) {
     v[0] = x;
     v[1] = y;
     v[2] = z;
 }
 
-static inline void Wall_AddPos(f32 *v, f32 *p) {
-    v[0] += p[0];
-    v[1] += p[1];
-    v[2] += p[2];
-}
+extern f32 D_00239D30;
 
 /* Moves a character off a wall ahead of it: a probe at height 10 from its position to 100 ahead along its facing,
    against every collision kind; on a hit it is put 41 back from the hit point towards where it came from, at its own
    height.
    File 1 only. */
-void func_00558440(DrawObjFull *o) {
+void Char_PushOffFrontWall(DrawObjFull *o) {
     Vec3 hit;
     Vec3 normal;
     Vec3 a;
@@ -423,8 +418,8 @@ void func_00558440(DrawObjFull *o) {
 
     Wall_Set(&a.x, 0.0f, 10.0f, 0.0f);
     Wall_Set(&b.x, 0.0f, 10.0f, 100.0f);
-    flvecRotY(&a.x, kTwoPi * (s32)(u16)o->unk92 / 65536.0f);
-    flvecRotY(&b.x, kTwoPi * (s32)(u16)o->unk92 / 65536.0f);
+    flvecRotY(&a.x, D_00239D30 * (s32)(u16)o->unk92 / 65536.0f);
+    flvecRotY(&b.x, D_00239D30 * (s32)(u16)o->unk92 / 65536.0f);
     py = &o->pos[1];
     pz = &o->pos[2];
     a.x += o->pos[0];
@@ -433,12 +428,12 @@ void func_00558440(DrawObjFull *o) {
     b.x += o->pos[0];
     b.y += *py;
     b.z += *pz;
-    if (Grid_ShortenSegment(
-            &a.x, &b.x, &hit.x, &normal.x, -1, 0, &kind)) {
+    if (Grid_ShortenSegment(&a.x, &b.x, (f32 *)&hit, &normal.x, -1, 0, &kind)) {
         Wall_Set(&c.x, 0.0f, 0.0f, 41.0f);
-        flvecRotY(&c.x, kTwoPi * (s32)(u16)(o->unk92 + 0x8000) / 65536.0f);
+        flvecRotY(&c.x, D_00239D30 * (s32)(u16)(o->unk92 + 0x8000) / 65536.0f);
+        /* match: writing hit.y through a struct pointer invalidates o->pos[0] aliasing without promoting &hit.y */
+        ((Vec3 *)&hit)->y = o->pos[1];
         o->pos[0] = hit.x + c.x;
-        hit.y = o->pos[1];
         *py = hit.y + c.y;
         *pz = hit.z + c.z;
     }

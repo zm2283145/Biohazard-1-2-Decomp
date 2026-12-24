@@ -544,7 +544,6 @@ void draw_item_icon_entry(s32 unused, s32 x, s32 y, u8 *e, s32 unused2, s32 mode
     }
 }
 
-#ifdef NON_MATCHING /* the same 306 words, but the registers of six values are swapped in pairs */
 /* The cell an item screen cursor is on, for the code that draws its frame: set, the player and the cell. */
 typedef struct {
     s16 on;
@@ -567,18 +566,24 @@ void draw_local_extra_storage_icon(DrawObjFull *o);
    cell flagged 0x80 takes a whole row), marking the cursor's cells when the panel is the one shown. The local player
    in storage mode gets the room's storage instead (nine cells to a step for character 7).
    File 1 only. */
-void func_006B4470(s32 player, s32 slot) {
-    DrawObjFull *o = &gPlayers[player];
-    InvCell *c = D_0023BFBC->items[player];
-    CursorMark *mark = &D_00723EC8;
-    CursorMark *mark2 = &D_00723ED4;
-    s32 name;
-    s32 rows;
-    s32 row;
+void draw_player_item_grid(s32 player, s32 slot) {
+    s32 rows2;
     s32 col;
+    DrawObjFull *o;
+    CursorMark *mark2;
+    s32 row;
+    s32 rows;
     s32 i;
+    InvCell *c;
+    CursorMark *mark;
+    s32 name;
     s32 on;
     u8 n;
+
+    o = &gPlayers[player];
+    c = D_0023BFBC->items[player];
+    mark = &D_00723EC8;
+    mark2 = &D_00723ED4;
 
     set_font_square_size(15);
     set_active_font_palette_index(0);
@@ -612,7 +617,7 @@ void func_006B4470(s32 player, s32 slot) {
                         mark->player = player;
                         mark->cell = c;
                     }
-                    if (((UiTail *)D_0023BFBC)->unk3038 == 2 && D_0023BFBC->unk12[0] == i) {
+                    if (((UiTail *)D_0023BFBC)->unk3038 == 2 && D_0023BFBC->slot == i) {
                         on = 1;
                         mark2->on = on;
                         mark2->player = player;
@@ -631,7 +636,7 @@ void func_006B4470(s32 player, s32 slot) {
         draw_local_extra_storage_icon(o);
         return;
     }
-    rows = (D_006FFC21[o->character * 2] - 1) / 2;
+    rows2 = (D_006FFC21[o->character * 2] - 1) / 2;
     flSetRenderState(4, D_00723EB4[0]);
     set_font_square_size(0x12);
     set_active_font_palette_index(0);
@@ -639,7 +644,7 @@ void func_006B4470(s32 player, s32 slot) {
     c = D_0023BFBC->storage;
     c++;
     if (o->character != 7) {
-        for (row = 0, i = 0; row < rows; row++) {
+        for (row = 0, i = 0; row < rows2; row++) {
             for (col = 0;; col++, c++) {
                 on = 0;
                 if (i == D_0023BFBC->cursor) {
@@ -657,7 +662,7 @@ void func_006B4470(s32 player, s32 slot) {
             c++;
         }
     } else {
-        for (row = 0, i = 0; row < rows; row++) {
+        for (row = 0, i = 0; row < rows2; row++) {
             for (col = 0;; col++) {
                 on = 0;
                 if (i == D_0023BFBC->cursor) {
@@ -676,7 +681,6 @@ void func_006B4470(s32 player, s32 slot) {
         }
     }
 }
-#endif
 /* Draws a row of digit sprites from a zero-terminated string of digit codes, skipping leading
    zeros; an all-zero string still draws one zero. D_006FEDC0 and D_006FEDC2 hold the row's x and y
    per index.
