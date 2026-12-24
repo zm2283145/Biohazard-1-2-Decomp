@@ -4,6 +4,8 @@
 #include "common.h"
 #include "drawlist.h"
 #include "options.h"
+#include "game.h"
+#include "world_state.h"
 #include "pad.h"
 
 s32 ADXF_OpenAfs(s32, s32);
@@ -34,7 +36,7 @@ extern s32 D_00318334[];
 extern s32 D_00325930[];
 extern s32 D_0048A810[];
 extern s32 D_490C24[];
-s32 f2_func_001B2B50(s32);
+void f2_func_001B2B50(u8 group);
 extern s32 flFMS[];
 s32 flPS2ReleaseSystemMemory(s32);
 void flSetRenderState(s32 cmd, u32 arg);
@@ -196,6 +198,167 @@ void func_001B2A80(void) {
     memset(D_490C24, 0, 4);
     memset(D_0048A810, 0xFF, 0x600);
 }
+
+typedef struct {
+    u8 index;           /* 0x00: its row */
+    u8 obj;             /* 0x01: its enemy now (0xFF: none) */
+    u8 type;            /* 0x02: the enemy type */
+    u8 variant;         /* 0x03: which of the type's variants (ThingKind.defs) */
+    u8 flag;            /* 0x04: the scene flag it needs */
+    u8 unk5;
+    u8 unk6;
+    union { u8 target; u8 unk7; };  /* 0x07: who it goes for: & 0xF the number, 0x80 an NPC */
+    s32 rot[2];         /* 0x08 */
+    s32 pos[3];         /* 0x10 */
+    s16 hp;             /* 0x1C: -1 dead */
+    s16 maxHp;          /* 0x1E */
+    union { u8 posture; u8 unk20; };  /* 0x20: Enemy.posture */
+    s8 unk21;
+    u8 room;            /* 0x22 */
+    union {
+        struct {
+            u8 unk23a;
+            s8 place;   /* 0x24: which of the room's places it comes in at */
+            u8 unk25;
+        };
+        u8 unk23[3];
+    };
+    u8 always;          /* 0x26: placed whatever the scenario */
+    u8 unk27[2];
+    u8 unk29;
+    u8 hiddenStep;           /* 0x2A: (hidden enemies) the step of action 5 + 1; 0 not hidden. Told to the other
+                                players */
+    union { u8 scripted; u8 unk2B; };  /* 0x2B: Enemy.scripted */
+    u8 unk2C;
+    union { u8 groupNumber; u8 unk2D; };  /* 0x2D: its number among the rows that share flag */
+    union { u8 released; u8 unk2E; };  /* 0x2E: a waiting enemy may start */
+    union { u8 params[10]; u8 unk2F[10]; };  /* 0x2F: Enemy.params */
+    u8 unk39;
+    union { s8 routeGroup; u8 unk3A; };  /* 0x3A: Enemy.routeGroup */
+    union {
+        struct {
+            u8 unk3Ba[5];    /* (0x3C and 0x3E: two s16 a message carries) */
+            u8 routeNode; /* 0x40: the route node it was at (0xFF: off its route) */
+        };
+        u8 unk3B[0x41 - 0x3B];
+    };
+    union { u8 startDelay; u8 unk41; };  /* 0x41: seconds it waits once released */
+    u8 unk42;           /* 0x42: D_006FB4E0 row */
+    union {
+        struct {
+            u8 unk43a;
+            u8 staysDead; /* 0x44: 1: once dead it stays dead */
+        };
+        u8 unk43[2];
+    };
+    union { u8 dead; u8 unk45; };  /* 0x45: 1 dead, so not placed again (& 0x10 while its timer runs) */
+    u8 unk46;           /* 0x46: Enemy.unk4 */
+    u8 unk47;           /* 0x47: Enemy.unk5 */
+    u8 unk48;
+    u8 unk49;
+    union { u8 sightRangeRow; u8 unk4A; };  /* 0x4A: rows of gEnemySightRanges (distances) */
+    u8 unk4B;           /* 0x4B: (the same) Enemy.unkBD0 */
+    union { u8 sightAngleRow; u8 unk4C; };  /* 0x4C: row of gEnemySightAngles (angles) */
+    u8 unk4D;           /* 0x4D: row of gEnemySecondaryAngles (angles): Enemy.unkC90 */
+    u8 unk4E;
+    u8 unk4F;
+    union { u8 waitRow; u8 unk50; };  /* 0x50: Enemy.waitRow */
+    u8 unk51;
+    u8 unk52;
+    union { u8 speedRow; u8 unk53; };  /* 0x53: Enemy.speedRow */
+    union { u8 turnRow; u8 unk54; };  /* 0x54: row of gEnemyTurnSpeeds and gEnemyRouteTurnSpeeds */
+    u8 unk55;
+    u8 unk56;
+    u8 scale[3];        /* 0x57: % (0: the type's) */
+    union { u8 targetChoice; u8 unk5A; };  /* 0x5A: Enemy.targetChoice */
+    u8 unk5B[0x60 - 0x5B];
+} EnemySetView;
+
+typedef struct {
+    s32 kinds[3][32];
+    s32 models[3][32];
+    s32 prevKinds[3][32];
+    s32 prevModels[3][32];
+} RoomEnemyKindsF2View;
+
+extern u16 D_00490810[4][0x80];
+extern u8 D_0024AF3C[3];
+extern EnemySetView gEnemySets[];
+s8 Enemy_IsTypeAllowed(s32 id);
+
+/* Collects the enemy kinds and models one enemy group of the room's enemy sets has now.
+   File 2 only. */
+#pragma push
+/* match: level 4 (level 3 keeps group's row address out of a saved register: 46 words differ) */
+#pragma optimization_level 4
+void f2_func_001B2B50(u8 group) {
+    u8 g = group - 1;
+    s32 nk;
+    s32 nm;
+    EnemySetView *e;
+    s32 i;
+    s32 j;
+    s32 found;
+    u16 *area;
+    u16 cur;
+    u16 *type;
+
+    cur = D_00490810[group][gOptions.room];
+    if (cur != D_0048AC10.prevArea[group - 1]) {
+        D_0024AF3C[g] = 1;
+    }
+    for (i = 0; i < 32; i++) {
+        ((RoomEnemyKindsF2View *)D_0048A810)->prevKinds[g][i] = ((RoomEnemyKindsF2View *)D_0048A810)->kinds[g][i];
+        ((RoomEnemyKindsF2View *)D_0048A810)->prevModels[g][i] = ((RoomEnemyKindsF2View *)D_0048A810)->models[g][i];
+        ((RoomEnemyKindsF2View *)D_0048A810)->kinds[g][i] = -1;
+        ((RoomEnemyKindsF2View *)D_0048A810)->models[g][i] = -1;
+    }
+    nk = 0;
+    nm = 0;
+    for (e = gEnemySets, i = 0, type = &D_0048AC10.type[g]; i < gGame.enemySetCount; i++, e++) {
+        if (Enemy_IsTypeAllowed(e->type) == 0 || e->type != *type) {
+            continue;
+        }
+        if (D_0048AC10.area[group][e->room] != D_0048AC10.area[group][gOptions.room]) {
+            continue;
+        }
+        if (e->always == 0 && e->room != gOptions.room) {
+            continue;
+        }
+        if (!(D_0048AC10.setFlags[(u32)e->flag >> 5] & (1 << (e->flag & 0x1F)))) {
+            continue;
+        }
+        if (nk == 0) {
+            ((RoomEnemyKindsF2View *)D_0048A810)->kinds[g][nk++] = e->variant;
+        } else {
+            found = 0;
+            for (j = 0; j < nk; j++) {
+                if (((RoomEnemyKindsF2View *)D_0048A810)->kinds[g][j] == e->variant) {
+                    found = 1;
+                }
+            }
+            if (found == 0) {
+                ((RoomEnemyKindsF2View *)D_0048A810)->kinds[g][nk++] = e->variant;
+            }
+        }
+        if (nm == 0) {
+            ((RoomEnemyKindsF2View *)D_0048A810)->models[g][nm++] = D_0048AC10.model[g][D_0048AC10.area[group][gOptions.room]];
+        } else {
+            area = &D_0048AC10.area[group][gOptions.room];
+            found = 0;
+            for (j = 0; j < nm; j++) {
+                if (((RoomEnemyKindsF2View *)D_0048A810)->models[g][j] == D_0048AC10.model[g][*area]) {
+                    found = 1;
+                }
+            }
+            if (found == 0) {
+                ((RoomEnemyKindsF2View *)D_0048A810)->models[g][nm++] = D_0048AC10.model[g][*area];
+            }
+        }
+    }
+    D_0048AC10.prevArea[group - 1] = D_00490810[group][gOptions.room];
+}
+#pragma pop
 
 /* Runs a setup step for each of the three groups 1, 2 and 3.
    File 2 only. */

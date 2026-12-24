@@ -4466,7 +4466,7 @@ main,clear_two_shared_motion_bank_cursors,0x1b1d40,20,shared,src/engine/starting
 main,reload_motion_banks_on_room_change,0x1b1d60,124,shared,src/engine/starting_up/gamework.c,False,False,True
 main,clear_scene_resource_trackers,0x1b1de0,76,shared,src/engine/starting_up/gamedata.c,False,False,True
 main,clear_resource_selectors_reset_ids,0x1b1e30,52,shared,src/engine/starting_up/gamedata.c,False,False,True
-main,func_001B1E70,0x1b1e70,1232,draft,src/engine/starting_up/gamework.c,False,True,True
+main,func_001B1E70,0x1b1e70,1232,shared,src/engine/starting_up/gamework.c,False,False,True
 main,test_scene_record_in_active_group,0x1b2340,168,shared,src/engine/starting_up/gamework.c,False,False,True
 main,bind_render_resource_in_arrays,0x1b23f0,8,shared,src/engine/starting_up/frame.c,False,False,True
 main,draw_unit_axes,0x1b2400,392,shared,src/engine/starting_up/frame.c,False,False,True
@@ -5283,7 +5283,7 @@ main,load_model_materials,0x1d5700,536,shared,src/engine/starting_up/gamedata.c,
 main,load_model_parts,0x1d5920,540,shared,src/engine/starting_up/gamedata.c,False,False,True
 main,write_part_render_commands,0x1d5b40,496,shared,src/engine/starting_up/gamedata.c,False,False,True
 main,load_model_skeleton,0x1d5d30,172,shared,src/engine/models_and_animation/motionload.c,False,False,True
-main,load_door_skeleton_matrices,0x1d5de0,812,draft,src/engine/models_and_animation/motionload.c,False,True,True
+main,load_door_skeleton_matrices,0x1d5de0,812,shared,src/engine/models_and_animation/motionload.c,False,False,True
 main,load_effects_bone_matrices,0x1d6110,284,shared,src/engine/models_and_animation/motionload.c,False,False,True
 main,load_object_model_skeletons,0x1d6230,592,shared,src/engine/models_and_animation/motionload.c,False,False,True
 main,load_body_part_bone_ids,0x1d6480,492,shared,src/engine/models_and_animation/motionload.c,False,False,True
@@ -5437,7 +5437,7 @@ submain,draw_object_shadow,0x345020,324,shared,src/engine/drawing/ingame.c,False
 submain,draw_enemy_shadow,0x345170,152,shared,src/engine/drawing/ingame.c,False,False,True
 submain,draw_character_and_held_item,0x345210,376,shared,src/engine/drawing/ingame.c,False,False,True
 submain,draw_online_players_and_shadows,0x345390,228,shared,src/engine/drawing/ingame.c,False,False,True
-submain,Camera_SetDefaults,0x345480,412,draft,src/engine/drawing/ingame.c,False,True,True
+submain,Camera_SetDefaults,0x345480,412,shared,src/engine/drawing/ingame.c,False,False,True
 submain,Camera_MoveAndAim,0x345620,288,shared,src/engine/drawing/ingame.c,False,False,True
 submain,Camera_SendToRenderer,0x345740,180,shared,src/engine/drawing/ingame.c,False,False,True
 submain,Camera_SetFixedView,0x345800,100,shared,src/engine/drawing/ingame.c,False,False,True
@@ -5474,15 +5474,15 @@ submain,Movie_FreeGsMemory,0x347950,68,shared,src/engine/movies/movie.c,False,Fa
 submain,func_003479A0,0x3479a0,52,shared,src/engine/movies/movie.c,False,False,True
 submain,func_003479E0,0x3479e0,464,shared,src/engine/drawing/ingame.c,False,False,True
 submain,draw_drop_shadow,0x347bb0,428,shared,src/engine/drawing/ingame.c,False,False,True
-submain,func_00347D60,0x347d60,2324,original,,False,False,True
+submain,func_00347D60,0x347d60,2324,shared,src/engine/drawing/ingame.c,False,False,True
 submain,open_shadow_packet,0x348680,512,shared,src/engine/drawing/ingame.c,False,False,True
-submain,func_00348880,0x348880,1304,original,,False,False,True
+submain,func_00348880,0x348880,1304,shared,src/engine/drawing/ingame.c,False,False,True
 submain,Vram_DeleteAllTextures,0x348da0,8,shared,src/engine/movies/movie.c,False,False,True
 submain,alloc_movie_gs_memory,0x348db0,176,shared,src/engine/movies/movie.c,False,False,True
 submain,release_movie_gs_memory,0x348e60,92,shared,src/engine/movies/movie.c,False,False,True
 submain,build_movie_upload_packet,0x348ec0,428,shared,src/engine/movies/movie.c,False,False,True
 submain,point_movie_upload_at_frame,0x349070,120,shared,src/engine/movies/movie.c,False,False,True
-submain,build_movie_sprite_packet,0x3490f0,696,draft,src/engine/movies/movie.c,False,True,True
+submain,build_movie_sprite_packet,0x3490f0,696,shared,src/engine/movies/movie.c,False,False,True
 submain,rebuild_movie_packets,0x3493b0,380,shared,src/engine/movies/movie.c,False,False,True
 submain,upload_and_draw_movie_frame,0x349530,332,shared,src/engine/movies/movie.c,False,False,True
 submain,draw_movie_frame,0x349680,128,shared,src/engine/movies/movie.c,False,False,True
@@ -5544,7 +5544,7 @@ submain,func_0034D610,0x34d610,212,shared,src/menus/character_select/scores_stat
 submain,are_all_items_found,0x34d6f0,160,shared,src/menus/character_select/scores_stats_and_restore.c,False,False,True
 submain,get_play_time_factor,0x34d790,288,shared,src/menus/character_select/scores_stats_and_restore.c,False,False,True
 submain,copy_record_log,0x34d8b0,264,shared,src/menus/character_select/scores_stats_and_restore.c,False,False,True
-submain,func_0034D9C0,0x34d9c0,1540,original,,False,False,True
+submain,func_0034D9C0,0x34d9c0,1540,shared,src/menus/character_select/scores_stats_and_restore.c,False,False,True
 submain,add_found_documents_to_save,0x34dfd0,488,shared,src/menus/character_select/scores_stats_and_restore.c,False,False,True
 submain,capture_game_state,0x34e1c0,2072,shared,src/menus/character_select/scores_stats_and_restore.c,False,False,True
 submain,restore_saved_players,0x34e9e0,476,shared,src/menus/character_select/scores_stats_and_restore.c,False,False,True
@@ -5610,7 +5610,7 @@ demo,run_scenario_step,0x544620,1364,shared,src/menus/title_screen/title.c,False
 demo,draw_scenario_step,0x544b80,1044,shared,src/menus/title_screen/title.c,False,False,True
 demo,func_00544FA0,0x544fa0,748,shared,src/menus/title_screen/title.c,False,False,True
 demo,place_character_portraits,0x545290,180,shared,src/menus/title_screen/title.c,False,False,True
-demo,start_character_wheel_turn,0x545350,476,draft,src/menus/title_screen/title.c,False,True,True
+demo,start_character_wheel_turn,0x545350,476,shared,src/menus/title_screen/title.c,False,False,True
 demo,step_character_wheel_turn,0x545530,592,shared,src/menus/title_screen/title.c,False,False,True
 demo,reset_character_wheel,0x545780,188,shared,src/menus/title_screen/title.c,False,False,True
 demo,fade_character_arrow,0x545840,560,shared,src/menus/title_screen/title.c,False,False,True
@@ -5709,7 +5709,7 @@ demo,build_purchased_sound_collection_rows,0x5556a0,216,version,src/menus/collec
 demo,animate_collection_modal_open_or_close,0x555780,516,version,src/menus/collection/collection_f1.c,False,False,True
 demo,draw_collection_background_and_heading,0x555990,80,version,src/menus/collection/collection_f1.c,False,False,True
 demo,draw_collection_category_tabs,0x5559e0,336,version,src/menus/collection/collection_f1.c,False,False,True
-demo,draw_collection_sixteen_entry_grid_with_lock_and_price_state,0x555b30,1892,draft,src/menus/collection/collection_f1.c,False,True,True
+demo,draw_collection_sixteen_entry_grid_with_lock_and_price_state,0x555b30,1892,version,src/menus/collection/collection_f1.c,False,False,True
 demo,draw_collection_reward_points_decimal,0x5562a0,180,version,src/menus/collection/collection_f1.c,False,False,True
 demo,draw_collection_purchase_yes_no_price,0x556360,860,version,src/menus/collection/collection_f1.c,False,False,True
 demo,draw_record_page_fraction,0x5566c0,476,version,src/menus/collection/collection_f1.c,False,False,True
@@ -15995,7 +15995,7 @@ single,run_owned_item_reference_goal,0x825290,784,shared,src/game/partner_ai/hel
 single,run_flag8_reference_nav_goal,0x8255a0,576,shared,src/game/partner_ai/following_and_waiting.c,False,False,True
 single,run_state3b_reaction_goal,0x8257e0,192,shared,src/game/partner_ai/following_and_waiting.c,False,False,True
 single,run_char_reference_item_goal,0x8258a0,724,shared,src/game/partner_ai/helping_the_player.c,False,False,True
-single,select_position_node_query_mode,0x825b80,280,draft,src/game/partner_ai/places_and_zones.c,False,True,True
+single,select_position_node_query_mode,0x825b80,280,shared,src/game/partner_ai/places_and_zones.c,False,False,True
 single,roll_random_counter_times_30,0x825ca0,112,shared,src/game/partner_ai/following_and_waiting.c,False,False,True
 single,lookup_policy_value,0x825d10,136,shared,src/game/partner_ai/going_to_other_rooms.c,False,False,True
 single,single_actor_goal_support_no_op,0x825da0,8,shared,src/game/partner_ai/choosing_a_goal.c,False,False,True
@@ -16221,7 +16221,7 @@ single,combine_item_with_partner,0x834630,324,shared,src/game/partner_ai/using_i
 single,service_inventory_auto_actions,0x834780,60,shared,src/game/partner_ai/using_items.c,False,False,True
 single,service_inventory_combinations,0x8347c0,56,shared,src/game/partner_ai/using_items.c,False,False,True
 single,combine_preferred_pairs_and_stacks,0x834800,532,shared,src/game/partner_ai/using_items.c,False,False,True
-single,combine_char_specific_items,0x834a20,1076,draft,src/game/partner_ai/using_items.c,False,True,True
+single,combine_char_specific_items,0x834a20,1076,shared,src/game/partner_ai/using_items.c,False,False,True
 single,combine_inventory_pair,0x834e60,156,shared,src/game/partner_ai/using_items.c,False,False,True
 single,use_status_recovery_items,0x834f00,636,shared,src/game/partner_ai/using_items.c,False,False,True
 single,use_percent_recovery_items,0x835180,384,shared,src/game/partner_ai/using_items.c,False,False,True

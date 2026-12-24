@@ -344,11 +344,10 @@ Built into SINGLE.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or
 | `estimate_actor_travel_units` | How many frames motion takes the partner from `from` to `to`, by its speed for the motion's row (rows 0-6 also by unkB9B); half as many while gOptionsHalfRate |
 | `collect_actor_current_or_forward_regions` | collect_matching_region_objects at a point by the partner (by its action: where it stands, or ahead) |
 | `collect_matching_region_objects` | The zones (on, and not unk3D) at pos (kind 0x85: at the partner; 0x80/0x81 within r) whose top is near pos's height, into out by priority (unk32); how many |
+| `select_position_node_query_mode` | The place (of the room's, for id unk1E2) at pos: by mode 2, 1 or (0) as the partner's state says |
 | `find_chained_action_twelve_neighbor` | The place after place's first way on, along its kind 12 way; -1 when there is none |
 | `get_actor_destination_node` | The place the partner heads for: its own in this room, else the link's (unk10AA) |
 | `copy_actor_destination_xyz` | That place's position |
-
-Drafts that do not match the game yet: `select_position_node_query_mode`.
 
 ### [talking_f1.c](talking_f1.c)
 
@@ -389,8 +388,6 @@ Drafts that do not match the game yet: `select_position_node_query_mode`.
 | `apply_item_partner_operation` | apply_owned_resource_quantity_pair_operation_candidate of the item in hand with item; 3 also runs ... |
 | `repeat_item_operation_bounded` | Runs func_00581A00 on the item in hand up to n times (2: the item is used up); 1 when it did anything |
 | `combine_item_with_partner` | Combines item with at (apply_active_resource_pair_recipe_types_three_four_candidate; 2: its owner gives it up first); 1 when it did, noted in unkD92 |
-
-Drafts that do not match the game yet: `combine_char_specific_items`.
 
 ### [using_items_f2.c](using_items_f2.c)
 

@@ -2,6 +2,7 @@
 /* File 2's copies of File 1 functions of this overlay, whose bytes differ, and the functions only File 2 has. A
    function whose role is unknown keeps its address name. */
 #include "common.h"
+#include "boot_info.h"
 #include "world_state.h"
 #include "model.h"
 #include "object.h"
@@ -1002,6 +1003,287 @@ UnlockFile D_0035A080[94] = {
     { 0x03E7, { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 } },
 };
 
+extern u16 *D_0035DAE0[];
+extern BootInfo gBootInfo;
+extern u32 **D_0035DA40[];
+extern u16 D_0038AE28[];
+
+/* A stage's records from its hits on (0x90 bytes, so the last row runs into the next stage's), as the unlock
+   conditions read them: the four hits counts, then rows of four counts from clearsAs on. */
+typedef union {
+    u16 v[0x48];
+    struct {
+        u16 unk0[0x14];
+        u16 entry[13][4];   /* 0x28: clearsAs[8][4], then unk70 and on */
+    } e;
+} StageCounts;
+
+/* A player's results block from its first stage's hits on, as the unlock conditions read it. */
+typedef struct {
+    StageCounts stage[16];
+    u8 unk900[0x964 - 0x900];
+} PlayerCounts;
+
+/* The system save as the unlock conditions read it (SystemSave's File 2 layout). */
+typedef struct {
+    u8 unk0[8];
+    u8 flags[0x20];         /* 0x0008: bytes of flag bits (unk8 and unk10's bytes) */
+    u32 facts[10];          /* 0x0028: a bit per description */
+    u32 itemBits[20][2];    /* 0x0050: per scenario, a bit per item found */
+    PlayerCounts player0;   /* 0x00F0: player[0]'s stage records from the hits on */
+    StageCounts player1[16];    /* 0x0A54: player[1]'s */
+    u8 unk1354[0x13A8 - 0x1354];
+    u32 fresh[8][5];        /* 0x13A8: per list, a bit per entry unlocked and not yet shown (8 is not proven) */
+} UnlockSave;
+
+#define REC(at, member) (save->player1[at].member | save->player0.stage[at].member)
+
+/* Goes through every unlock list's entries (D_0035DA40: a mode word, then a condition per word: kind, a, b in its
+   bytes; kind 0xFF ends) and sets the save's fresh bit of each whose conditions hold (mode 0: all of them, else any),
+   noting the entry's kind in D_0038AE28 when the bit is new.
+   File 2 only.
+   match: the registers follow from which values are locals and in what order (read from the compiler's own
+   colouring rules, docs/MATCHING_HABITS.md): the lists' address is a local declared first; m, the scenario counter of
+   kind 8, is declared between mode and list and first used there; one byte local n does every count and every
+   or of counts; j and k are first used in kind 2, so their later uses are new lives.
+   match: the player's character is read through `(u32)` (form proven, spelling unknown): only a conversion
+   between the address and the read makes the compiler lift the whole address, + 0xBB0 included, out of the
+   conditions loop, as the original does; the plain member read keeps the offset in the load.
+   File 2 only. */
+void func_003512D0(SystemSave *sys) {
+    UnlockSave *save = (UnlockSave *)sys;
+    u32 ***lists;
+    u32 **entries;
+    u32 *p;
+    s32 mode;
+    s32 m;              /* the scenario in kinds 8 and 13 */
+    u8 list;
+    u8 i;
+    u8 all;
+    u8 ok;
+    u8 kind;
+    u8 b;
+    s32 j;              /* a scenario, an entry or a group of twenty: the outer or the entries' counter */
+    s32 k;              /* a difficulty, or a place in a group of twenty */
+    u8 n;               /* a count (kinds 2 and 14), or the or of the counts looked at (the others) */
+    u8 a;
+    s32 bit;
+    u16 *q;
+    u32 w;
+
+    lists = D_0035DA40;
+    for (list = 0; (entries = lists[list]) != NULL; list++) {
+        for (i = 0; (p = entries[i]) != NULL; i++) {
+            mode = *p++;
+            if (mode == 0) {
+                all = 1;
+            } else {
+                all = 0;
+            }
+            w = *p;
+            kind = w;
+            a = w >> 8;
+            b = w >> 16;
+            while (kind != 0xFF) {
+                ok = 0;
+                switch (kind) {
+                case 0:
+                    ok = 1;
+                    break;
+                case 1:
+                    if (save->flags[a] & (1 << b)) {
+                        ok = 1;
+                    }
+                    break;
+                case 2:
+                    n = 0;
+                    for (j = 1; j <= 5; j++) {
+                        for (k = 0; k < 4; k++) {
+                            if ((save->player0.stage[j].v[k] | save->player1[j].v[k]) != 0) {
+                                n++;
+                                break;
+                            }
+                        }
+                    }
+                    if (n >= a) {
+                        ok = 1;
+                    }
+                    break;
+                case 3:
+                    if (save->itemBits[a][b >> 5] & (1 << (b & 0x1F))) {
+                        ok = 1;
+                    }
+                    break;
+                case 4:
+                    n = 0;
+                    for (k = 0; k < 4; k++) {
+                        n |= REC(a, v[k]);
+                    }
+                    if (n) {
+                        ok = 1;
+                    }
+                    break;
+                case 5:
+                    q = D_0035DAE0[a];
+                    ok = 1;
+                    for (; (bit = *q) != 0xFFFF; q++) {
+                        if (!(save->facts[bit >> 5] & (1 << (bit & 0x1F)))) {
+                            ok = 0;
+                            break;
+                        }
+                    }
+                    break;
+                case 6:
+                    if (gBootInfo.file == a && (gScoreRecords.found[b >> 5] & (1 << (b & 0x1F)))) {
+                        ok = 1;
+                    }
+                    break;
+                case 7:
+                    ok = 1;
+                    for (k = 0; k < 4; k++) {
+                        n = 0;
+                        for (j = 0; j < 9; j++) {
+                            n |= REC(a, e.entry[j][k]);
+                        }
+                        if (n == 0) {
+                            ok = 0;
+                            break;
+                        }
+                    }
+                    break;
+                case 8:
+                    ok = 1;
+                    for (j = 0; j < 8; j++) {
+                        for (m = 1; m <= 5; m++) {
+                            n = 0;
+                            for (k = 0; k < 4; k++) {
+                                n |= REC(m, e.entry[j][k]);
+                            }
+                            if (n == 0) {
+                                ok = 0;
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                case 9:
+                    n = 0;
+                    for (k = 0; k < 4; k++) {
+                        n |= REC(b, e.entry[a][k]);
+                    }
+                    if (n) {
+                        ok = 1;
+                    }
+                    break;
+                case 10:
+                    n = 0;
+                    for (j = 0; j < 9; j++) {
+                        n |= REC(a, e.entry[j][b]);
+                    }
+                    if (n) {
+                        ok = 1;
+                    }
+                    break;
+                case 11:
+                    ok = 1;
+                    for (j = 0; j <= 12; j++) {
+                        for (k = 1; k <= 20; k++) {
+                            bit = k + j * 20 - 1;
+                            if (!(save->facts[bit >> 5] & (1 << (bit & 0x1F)))) {
+                                ok = 0;
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                case 12:
+                    ok = 1;
+                    for (k = 1; k <= 20; k++) {
+                        bit = k + a * 20 - 1;
+                        if (!(save->facts[bit >> 5] & (1 << (bit & 0x1F)))) {
+                            ok = 0;
+                            break;
+                        }
+                    }
+                    break;
+                case 13:
+                    ok = 1;
+                    for (m = 1; m <= 5; m++) {
+                        n = 0;
+                        for (j = 0; j < 9; j++) {
+                            n |= REC(m, e.entry[j][a]);
+                        }
+                        if (n == 0) {
+                            ok = 0;
+                            break;
+                        }
+                    }
+                    break;
+                case 14:
+                    n = 0;
+                    for (j = 1; j <= 5; j++) {
+                        for (k = 0; k < 4; k++) {
+                            if ((save->player0.stage[j].e.entry[a][k] | save->player1[j].e.entry[a][k]) != 0) {
+                                n++;
+                                break;
+                            }
+                        }
+                    }
+                    if (n >= b) {
+                        ok = 1;
+                    }
+                    break;
+                case 15:
+                    ok = 1;
+                    for (k = 0; k < 3; k++) {
+                        n = 0;
+                        for (j = 0; j < 9; j++) {
+                            n |= REC(a, e.entry[j][k]);
+                        }
+                        if (n == 0) {
+                            ok = 0;
+                            break;
+                        }
+                    }
+                    break;
+                case 16:
+                    if (a == *(u8 *)(u32)&gPlayers[gGame.playerNo].unkB98 && gScoreRecords.unk46 != 0) {
+                        ok = 1;
+                    }
+                    break;
+                case 17:
+                    if (gBootInfo.file == a && gScoreRecords.unk46 != 0) {
+                        ok = 1;
+                    }
+                    break;
+                case 18:
+                    if (a == *(u8 *)(u32)&gPlayers[gGame.playerNo].unkB98 && gBootInfo.file == b &&
+                        gScoreRecords.unk46 != 0) {
+                        ok = 1;
+                    }
+                    break;
+                }
+                if (mode == 0) {
+                    all &= ok;
+                } else {
+                    all |= ok;
+                }
+                p++;
+                w = *p;
+                kind = w;
+                a = w >> 8;
+                b = w >> 16;
+            }
+            if (all) {
+                if (!(save->fresh[list][i >> 5] & (1 << (i & 0x1F)))) {
+                    save->fresh[list][i >> 5] |= 1 << (i & 0x1F);
+                    D_0038AE28[0] |= 1 << a;
+                }
+            }
+        }
+    }
+}
+
 /* The record these entries are kept in, as far as they set it. */
 typedef struct EntryRecord {
     u8 unk0[0x8];
@@ -1019,7 +1301,6 @@ typedef struct EntryRecord {
 } EntryRecord;
 
 extern u8 D_002493F8[];             /* per kind, its number of entries */
-extern u32 **D_0035DA40[];          /* per kind, each entry's steps (0xFF in the low byte ends; the next its argument) */
 extern u8 D_0035DB00[][2];          /* kind 1's entries below 0x16: the byte of the record from 0x8 on ... */
 extern u8 D_0035DB01[][2];          /* ... and its bit (the same table, addressed by its own symbol) */
 extern u8 D_0035DB30[][5];          /* and from 0x16 on: up to five unlock files each (0xFF none) */

@@ -3,6 +3,7 @@
 /* SINGLE.BIN, the computer-controlled partner: what it does with the items it carries: healing itself, combining and
    reloading them, and taking one in hand. */
 #include "partner_ai.h"
+#include "enums/character.h"
 
 typedef struct {
     u16 v[5];
@@ -203,19 +204,28 @@ void combine_preferred_pairs_and_stacks(DrawObjFull *obj) {
    D_0083A248's, some only hurt or ...), character 4's 0x19A and pairs Item_GetCombineKind rates,
    character 7's 0x12C with 0x12E (in her extra slots).
    Both games. */
-#ifdef NON_MATCHING   /* not matching yet: registers and loop layout */
+/* match: the pair loops count with k, a local of their own (i and j count the loops above), and File 1 keeps the
+   outer slot in y, reads it again into a, and keeps the inner slot in x, the local George's loop used. The item
+   ids are read through gRoomItems[a] where they are tested; the compiler lifts that address out of the inner loop
+   itself (a pointer local for it takes the wrong register in File 2). */
 void combine_char_specific_items(DrawObjFull *obj) {
+#ifndef VERSION_F2
+    u8 y;
+#endif
+    ItemIds6 ids;
+    s32 j;
+    s32 i;
+    s32 k;
+    u8 x;
     u8 a = 0;
     u8 b = 0;
-    ItemIds6 ids;
-    s32 i;
-    s32 j;
-    u8 x;
-    u8 y;
     s32 ok;
-    u16 *id;
+#ifdef VERSION_F2
+    s8 r;
+#endif
+    u8 *e;
 
-    if (obj->character == 3) {
+    if (obj->character == CHARACTER_GEORGE) {
         ids = D_0083A248;
         if (gRoomItems[obj->extraItems[0]].itemId != 0x195) {
             return;
@@ -229,77 +239,143 @@ void combine_char_specific_items(DrawObjFull *obj) {
             }
             for (j = 0; j < 4; j++) {
                 x = obj->items[j];
-                if (x != 0 && gRoomItems[x].itemId == ids.v[i]) {
-                    b = x;
-                    a = obj->extraItems[0];
-                    combine_inventory_pair(obj, a, x);
-                }
-            }
-        }
-    } else if (obj->character == 4) {
-        a = Char_FindItemSlot(obj, 0x19A);
-        if (a != 0 && gRoomItems[a].count > 0) {
-            for (j = 0; j < 4; j++) {
-                x = obj->items[j];
                 if (x != 0) {
                     b = x;
-                    switch (gRoomItems[x].itemId) {
-                    case 0x1C6:
-                    case 0x1C8:
-                    case 0x1C5:
+                    if (gRoomItems[x].itemId == ids.v[i]) {
+                        a = obj->extraItems[0];
                         combine_inventory_pair(obj, a, x);
-                        break;
                     }
                 }
             }
         }
-        for (i = 0; i < 4; i++) {
-            x = obj->items[i];
-            if (x == 0 || x == obj->handItem) {
-                continue;
-            }
-            a = x;
-            id = &gRoomItems[x].itemId;
+    } else if (obj->character == CHARACTER_DAVID) {
+#ifdef VERSION_F2
+        a = Char_FindItemSlot(obj, 0x19A);
+        if (a != 0 && gRoomItems[a].count > 0) {
             for (j = 0; j < 4; j++) {
-                y = obj->items[j];
-                if (y == 0 || y == x) {
+                b = obj->items[j];
+                if (b == 0 || b == a) {
                     continue;
                 }
-                b = y;
+                /* match: 0x1C5 and 0x1C6 as one unsigned range test, as the original has it */
+                if (gRoomItems[b].itemId == 0x1C8 || (u32)(gRoomItems[b].itemId - 0x1C5) <= 1
+                    || gRoomItems[b].itemId == 0x2974) {
+                    combine_inventory_pair(obj, a, b);
+                }
+            }
+        }
+        x = Char_FindItemSlot(obj, 0x1C7);
+        if (x != 0) {
+            r = 0;
+            b = Char_FindItemSlot(obj, 0x67);
+            if (b != 0) {
+                r = combine_inventory_pair(obj, x, b);
+            }
+            if (r == 0) {
+                b = Char_FindItemSlot(obj, 0x19A);
+                if (b != 0) {
+                    combine_inventory_pair(obj, x, b);
+                }
+            }
+        }
+        for (j = 0; j < 4; j++) {
+            a = obj->items[j];
+            if (a == 0 || a == obj->handItem) {
+                continue;
+            }
+            for (k = 0; k < 4; k++) {
+                b = obj->items[k];
+                if (b == 0 || b == a) {
+                    continue;
+                }
                 ok = 0;
-                switch ((s16)Item_GetCombineKind(a, y)) {
+                switch ((s16)Item_GetCombineKind(a, b)) {
                 case 0x11:
                     ok = 1;
                     break;
                 case 5:
                 case 6:
-                    if (*id == 0x27A6 || *id == 0x1C3) {
+                    if (gRoomItems[a].itemId == 0x1C3 || gRoomItems[b].itemId == 0x1C3) {
                         ok = 1;
                     }
                     break;
                 case 9:
                 case 0xA:
-                    if (*id == 0x1C2 || *id == 0x1C4) {
+                    if (gRoomItems[a].itemId == 0x1C2 || gRoomItems[a].itemId == 0x1C4) {
                         ok = 1;
                     }
                     break;
                 }
                 if (ok) {
-                    combine_inventory_pair(obj, a, y);
+                    combine_inventory_pair(obj, a, b);
                 }
             }
         }
+#else
+        a = Char_FindItemSlot(obj, 0x19A);
+        if (a != 0 && gRoomItems[a].count > 0) {
+            for (i = 0; i < 4; i++) {
+                x = obj->items[i];
+                if (x != 0) {
+                    b = x;
+                    if (gRoomItems[x].itemId == 0x1C5 || gRoomItems[x].itemId == 0x1C8
+                        || gRoomItems[x].itemId == 0x1C6) {
+                        combine_inventory_pair(obj, a, x);
+                    }
+                }
+            }
+        }
+        for (j = 0; j < 4; j++) {
+            y = obj->items[j];
+            if (y == 0 || y == obj->handItem) {
+                continue;
+            }
+            a = obj->items[j];
+            for (k = 0; k < 4; k++) {
+                x = obj->items[k];
+                if (x == 0 || x == y) {
+                    continue;
+                }
+                b = x;
+                ok = 0;
+                switch ((s16)Item_GetCombineKind(a, x)) {
+                case 0x11:
+                    ok = 1;
+                    break;
+                case 5:
+                case 6:
+                    if (gRoomItems[a].itemId == 0x27A6 || gRoomItems[a].itemId == 0x1C3) {
+                        ok = 1;
+                    }
+                    break;
+                case 9:
+                case 0xA:
+                    if (gRoomItems[a].itemId == 0x1C2 || gRoomItems[a].itemId == 0x1C4) {
+                        ok = 1;
+                    }
+                    break;
+                }
+                if (ok) {
+                    combine_inventory_pair(obj, a, x);
+                }
+            }
+        }
+#endif
     }
-    if (obj->character == 7 && obj->extraItems[0x1C] == 0) {
+    if (obj->character == CHARACTER_CINDY) {
+        e = obj->extraItems;
+        if (obj->extraItems[0x1C] != 0) {
+            return;
+        }
         for (i = 0; i < 9; i++) {
-            x = obj->extraItems[i + 1];
+            x = e[i + 1];
             if (x != 0 && gRoomItems[x].itemId == 0x12C) {
                 a = x;
                 break;
             }
         }
         for (i = 0; i < 9; i++) {
-            x = obj->extraItems[i + 0x13];
+            x = e[i + 0x13];
             if (x != 0 && gRoomItems[x].itemId == 0x12E) {
                 b = x;
                 break;
@@ -311,7 +387,6 @@ void combine_char_specific_items(DrawObjFull *obj) {
         }
     }
 }
-#endif
 
 /* Combines the partner's items by preferred pair, by stack and by character (File 2 also reloads what it carries).
    Both games. */

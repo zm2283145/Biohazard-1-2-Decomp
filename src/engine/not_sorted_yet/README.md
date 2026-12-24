@@ -46,6 +46,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `Shots` | The player's shots over the sixteen stages |
 | `get_count_per_shot` | The player's unk920 count per shot, at most 100 |
 | `func_00350DC0` | The factor of the time played (frames) for mode and k, File 2's way: k picks a row of band times (rows 12-14, 0x18 bytes each, instead for k 2, 3 and 5 after ... |
+| `func_003512D0` | Goes through every unlock list's entries (D_0035DA40: a mode word, then a condition per word: kind, a, b in its bytes; kind 0xFF ends) and sets the save's ... |
 | `unlock_collection_entry` | Unlocks the collection entry func_7D4ED0 names (kind and number): sets its got bit and, if new, its fresh bit, then the flags that kind 1 (items, with unlock ... |
 
 ### [helpers_stubs_f2.c](helpers_stubs_f2.c)
@@ -77,6 +78,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `set_starting_flag_bits` | Sets the flag bits listed in three byte lists |
 | `pad0_is_dualshock2` | Whether pad 0 is a DualShock 2 (analog with pressure: flags 0x73) |
 | `func_001B2A80` | Clears five session values and fills a 0x600-byte table with 0xFF |
+| `f2_func_001B2B50` |  |
 | `func_001B2B20` | Runs a setup step for each of the three groups 1, 2 and 3 |
 | `free_image_buffer` | Frees the image buffer, if there is one |
 | `set_text_no_shadow` | Turns the shadow of the current draw list's text off (nonzero) or on |

@@ -283,19 +283,20 @@ void point_movie_upload_at_frame(u32 *p, u32 src, s32 w, s32 h) {
     }
 }
 
-#ifdef NON_MATCHING   /* the packet's last values are scheduled differently (39 instructions) */
 /* A GS vertex position: x, y (12.4) and z.
    Both games. */
 static inline u64 GsXyz(s32 x, s32 y, s32 z) {
-    return ((u64)z << 32) | ((s64)x | ((s64)y << 16));
+    return ((s64)z << 32) | ((s64)x | ((s64)y << 16));
 }
 
 /* The sprite packet: the picture at (x, y), w x h on screen.
+   match: the top edge's texture row is scaled into tv and u is then used again for the right edge's column, before
+   the packet's last six words are written.
    Both games. */
 u32 *build_movie_sprite_packet(u32 *p, s32 x, s32 y, s32 z, s32 w, s32 h) {
-    s32 x1;
     s32 x0;
     s32 y0;
+    s32 x1;
     s32 tw;
     s32 r;
     s32 y1;
@@ -303,6 +304,7 @@ u32 *build_movie_sprite_packet(u32 *p, s32 x, s32 y, s32 z, s32 w, s32 h) {
     s32 v;
     s32 th;
     s32 ox;
+    s32 tv;
 
     v = D_0023BD18;
     for (tw = 0; v >= 2; tw++) {
@@ -354,15 +356,16 @@ u32 *build_movie_sprite_packet(u32 *p, s32 x, s32 y, s32 z, s32 w, s32 h) {
     } else {
         u = 0;
     }
+    tv = u * 16;
+    u = D_0023BD18 * 16;
     ((u64 *)p)[16] = 0x116;
     ((u64 *)p)[17] = (0x80808080) | ((u64)0x3F800000 << 32);
-    ((u64 *)p)[18] = u * 16 << 16;
+    ((u64 *)p)[18] = (u64)tv << 16;
     ((u64 *)p)[19] = GsXyz(ox + x0, y0 + 0x7200, z);
-    ((u64 *)p)[20] = (D_0023BD18 * 16) | ((s64)(h * 16) << 16);
+    ((u64 *)p)[20] = u | ((u64)(h * 16) << 16);
     ((u64 *)p)[21] = GsXyz(ox + x1, y1 + 0x7200, z);
     return p + 44;
 }
-#endif
 
 /* (Re)builds the packets for the current picture size.
    Both games. */

@@ -613,3 +613,4 @@ Char_GetItemPlace = 0x005C5EC0; // type:func
 swap_owned_resource_contents_preserving_slot_ids_and_owners_candidate = 0x005863B0; // type:func
 D_00389690 = 0x0038AE10;
 kTwoPi = 0x002492E0;
+D_0083A248 = 0x007EFF88;

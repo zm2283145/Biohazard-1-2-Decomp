@@ -158,6 +158,5 @@ u32 D_0056B870[8] = {
 
 /* D_0056C480 is the jump table of func_00559050, built from C. */
 
-u32 D_0056C5F0[8] = {
-    0x0055E25CU, 0x0055E27CU, 0x0055E27CU, 0x0055E27CU, 0x0055E29CU, 0x0055E29CU, 0x30203A58U, 0x00000030U,
-};
+/* (func_0055DF80's switch table, 0x56C5F0, comes from its C; this is the string after it) */
+char D_0056C608[8] = "X: 00";

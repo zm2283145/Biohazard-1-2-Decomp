@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-260 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+249 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -184,15 +184,6 @@ Characters the computer plays.
 |---|---|---|---|---|
 | `Npc67_WalkToSpot` | `game` 006A4B50 | 70 | [draft](../../src/game/other_characters/commands/npc_model_0x67_walk_f1.c#L64) | Walks the character to a fixed position of the scenario; within 20 units it turns, starts motion 0xD and advances its scenario sequence |
 
-## Game: partner ai
-
-The partners the computer plays offline: choosing a goal, walking, fighting, using items, talking.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `select_position_node_query_mode` | `single` 00825B80 | 70 | [draft](../../src/game/partner_ai/places_and_zones.c#L621) | Its name says: select position node query mode |
-| `combine_char_specific_items` | `single` 00834A20 | 269 | [draft](../../src/game/partner_ai/using_items.c#L207) | The partner combines items its character knows how to: character 3's 0x195 (with D\_0083A248's, some only hurt or ...), character 4's 0x19A and pairs Item\_GetCombineKind rates, character 7's 0x12C ... |
-
 ## Game: player
 
 The players' characters: moving, getting hurt, struggling free, pushing things.
@@ -294,32 +285,6 @@ Spoken lines and when they are said.
 | `tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate` | `game` 00684600 | 201 | [draft](../../src/game/talk/speech/speech_5_f1.c#L204) | Its name says: tick four mode axis rotation curve task with packed sound and commit |
 | `Speech_Update` | `game` 00687420 | 405 | [draft](../../src/game/talk/speech/speech.c#L1086) | Plays speech s on channel ch (0 ours, 1 the other's): fades in each line of its text, shows it letter by letter (some letters garbled when the speaker's unkDB8 is set), holds it, fades it out, and ... |
 
-## Engine: drawing
-
-Setting up the screen and sending things to be drawn, the in-game scene among them.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `Camera_SetDefaults` | `submain` 00345480 | 103 | [draft](../../src/engine/drawing/ingame.c#L151) | The camera's defaults |
-| `func_00348880` | `submain` 00348880 | 326 | [ingame.c](../../src/engine/drawing/ingame.c) | Called by func\_003479E0 |
-| `func_00347D60` | `submain` 00347D60 | 581 | [ingame.c](../../src/engine/drawing/ingame.c) | Called by draw\_drop\_shadow. Calls sceVu0MulMatrix, sceVu0ApplyMatrix, sceVu0InnerProduct |
-
-## Engine: models and animation
-
-3D models and how they move.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `load_door_skeleton_matrices` | `main` 001D5DE0 | 203 | [draft](../../src/engine/models_and_animation/motionload.c#L658) | The room's door models (textures 0x1800-0x1FFF): for each skeleton root (door), its first bone, a number from the first unnumbered bone's scale, its position, and the world and pose matrices of its ... |
-
-## Engine: movies
-
-Playing the movies (CRI Sofdec).
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `build_movie_sprite_packet` | `submain` 003490F0 | 174 | [draft](../../src/engine/movies/movie.c#L295) | The sprite packet: the picture at (x, y), w x h on screen |
-
 ## Engine: not sorted yet
 
 Code whose place nobody has worked out yet.
@@ -327,30 +292,6 @@ Code whose place nobody has worked out yet.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_00340040` | `submain` 00340040 | 2 | a new file | Nothing known yet |
-
-## Engine: starting up
-
-Starting the game, the options and running each frame.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_001B1E70` | `main` 001B1E70 | 308 | [draft](../../src/engine/starting_up/gamework.c#L177) | The enemy kinds (and their models) the room's enemy sets have now, for the two enemy groups: the lists before are kept in prev\*, and D\_0023BD84/5 say the group's table changed |
-
-## Menus: character select
-
-Character select: the lookups behind the select screen and the record pages.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_0034D9C0` | `submain` 0034D9C0 | 385 | [scores_stats_and_restore.c](../../src/menus/character_select/scores_stats_and_restore.c) | Called by func\_0034BBC0. Calls memset, are\_all\_items\_found, add\_found\_documents\_to\_save |
-
-## Menus: collection
-
-The Collection menu, its list screens and unlock flags.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `draw_collection_sixteen_entry_grid_with_lock_and_price_state` | `demo` 00555B30 | 473 | [draft](../../src/menus/collection/collection_f1.c#L5616) | The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it is open), its number and its price, under the list's tabs, scroll bar and blinking ... |
 
 ## Menus: inventory map and files
 
@@ -393,7 +334,6 @@ The title screen, the menus before a game, the demos.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_00540040` | `demo` 00540040 | 2 | a new file | Nothing known yet |
-| `start_character_wheel_turn` | `demo` 00545350 | 119 | [draft](../../src/menus/title_screen/title.c#L4000) | Starts a turn of the character wheel (sub 0: to the right) |
 
 ## Online: game session
 

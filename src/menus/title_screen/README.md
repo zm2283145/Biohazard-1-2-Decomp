@@ -225,6 +225,7 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `step_character_wheel_turn` | One frame of the character wheel's turn |
 | `run_character_step` | The select screen's character step (state 9): turns the character wheel, goes on to the partner step on confirm and back to the scenario step on cancel |
 | `reset_character_wheel` |  |
+| `start_character_wheel_turn` | Starts a turn of the character wheel (sub 0: to the right) |
 | `draw_character_step` | Draws the character screen (or the item list, sel 6) |
 | `run_partner_step` | The select screen's partner step (state 10): chooses whether the player gets partners (((PartnerBootView \*)gBootInfo)->partnerCount is 0 or 2), goes on to the ... |
 | `go_to_difficulty_step` | Puts the title menu in state 11 with no selection |
@@ -255,8 +256,6 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_0054D050` | The sliding puzzle drawn: n by n tiles from the picture (-1: the hole), 32 or 40 pixels, and while frame is set the corner frame |
 | `slide_puzzle_tile` | Slides the tile next to the hole into it, from the side dir names (0 below, 1 above, 2 right, 3 left), with the sound when asked |
 | `run_sliding_puzzle` | The sliding puzzle's step: (0) starts at picture 0 on a 4 by 4 grid, (1) sets up the picture's corner and size and shuffles it, (2) slides by the pad until ... |
-
-Drafts that do not match the game yet: `start_character_wheel_turn`.
 
 ### [title_f2.c](title_f2.c)
 

@@ -615,9 +615,6 @@ s32 collect_matching_region_objects(f32 r, DrawObjFull *obj, f32 *pos, Zone **ou
 /* The place (of the room's, for id unk1E2) at pos: by mode 2, 1 or (0) as the partner's state
    says.
    Both games. */
-#ifdef NON_MATCHING   /* mode 1 and 2: the original copies the compare's register into m (two delay slots) */
-#pragma push
-#pragma opt_common_subs off
 s32 select_position_node_query_mode(DrawObjFull *obj, f32 *pos, s32 mode) {
     s32 m = 0;
 #ifdef VERSION_F2
@@ -629,6 +626,7 @@ s32 select_position_node_query_mode(DrawObjFull *obj, f32 *pos, s32 mode) {
     s32 r;
 
     switch (mode) {
+    case 0:
     default:
         if (obj->unk105B == 0) {
             if (test_single_actor_busy_state(obj)) {
@@ -665,8 +663,6 @@ s32 select_position_node_query_mode(DrawObjFull *obj, f32 *pos, s32 mode) {
     return r;
 }
 #undef PLACE_HOW
-#pragma pop
-#endif
 
 /* The place after place's first way on, along its kind 12 way; -1 when there is none.
    Both games. */

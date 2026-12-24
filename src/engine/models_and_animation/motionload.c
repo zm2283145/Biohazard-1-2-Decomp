@@ -654,56 +654,69 @@ void load_body_part_bone_ids(Slot1468 *m, void *motion, s32 kind) {
    bone, a number from the first unnumbered bone's scale, its position, and the world and pose
    matrices of its numbered bones (unk174) into world/pose.
    Both games. */
-#ifdef NON_MATCHING /* 48 words off: r, k, b and the saved pointers sit in each other's registers */
+/* match: (1) level 4, where the optimiser's passes run twice: r's index copy is then kept across the calls.
+   (2) The second bone loop starts from `first[r]` and tests against `*start`. With &first[r] worked out twice in
+   that block, the compiler works the address out again after flCalcTransSI; with `k = *start` it reuses the address
+   from the first bone loop's read of first[r] and keeps it in a saved register across the call (22 words differ).
+   (3) The order count, zero, b, start, pos before the loop. (4) Both upper bounds are addressed from first[1] by a
+   byte offset, as in load_body_part_bone_ids; worldOut and poseOut are set after flmatInit (their 16-byte slots). */
+#pragma push
+/* match: level 4 keeps r's index copy across the calls. */
+#pragma optimization_level 4
+/* The room's door models: per skeleton root its first bone, scale number, position and matrices.
+   Both games. */
 void load_door_skeleton_matrices(Slot1468 *m, void *motion, Mat44 *world, Mat44 *pose) {
-    u16 first[0x20];
-    Mat44 *poseOut = pose;
+    u16 first[32];
+    FlBone *buf;
     u32 hdr[4];
     f32 ident[4][4];
     u16 r;
-    FlBone *buf;
-    FlBone *b;
+    Mat44 *poseOut;
     u16 k;
     u16 j;
+    FlBone *b;
+    FlBone *c;
     u16 *start;
     u8 *count;
-    u16 *end;
     f32 *pos;
-    Mat44 *worldOut = world;
+    Mat44 *worldOut;
 
     m->nblocks = plAHIGetModelNum(motion);
     D_00470090.nroots = plAHIGetTreeNum(motion);
-    for (r = 0; r < D_00470090.nroots; r++) {
-        first[r] = plAHIGetTreeRootModel(motion, r);
-        D_00470090.firstBone[r] = first[r] - r * 2;
+    for (k = 0; k < D_00470090.nroots; k++) {
+        first[k] = plAHIGetTreeRootModel(motion, k);
+        D_00470090.firstBone[k] = first[k] - k * 2;
     }
-    first[r] = m->nblocks;
+    first[k] = m->nblocks;
     buf = (FlBone *)(gOptions.workMemory + 0x200000);
     flmatInit((f32 *)ident);
+    worldOut = world;
+    poseOut = pose;
     for (r = 0; r < D_00470090.nroots; r++) {
         create_init_motion_set(hdr, buf, motion, r);
         m->motionHandle = flCreateInitMotionSetHandle(hdr);
         add_memory_handle_in_use(m->motionHandle);
         build_bone_run_maya(buf, m->motionHandle);
-        end = (u16 *)((u8 *)&first[1] + (r << 1));
-        for (b = buf + 1, j = first[r] + 1; j < *end; j++, b++) {
-            if (b->modelDataId < 0) {
-                D_00470090.scale[r] = (u32)b->bind[0][0];
+        for (c = buf + 1, j = first[r] + 1; j < *(u16 *)((u8 *)&first[1] + (r << 1)); j++, c++) {
+            if (c->modelDataId < 0) {
+                D_00470090.scale[r] = (u32)c->bind[0][0];
                 break;
             }
         }
         flCalcTransSI(buf, (f32 *)ident);
-        start = &first[r];
         count = &D_00470090.count[r];
-        pos = (f32 *)D_00470090.pos[r];
         *count = 0;
-        for (k = *start, b = buf; k < *end; k++, b++) {
+        b = buf;
+        start = &first[r];
+        pos = (f32 *)D_00470090.pos[r];
+        for (k = first[r]; k < *(u16 *)((u8 *)&first[1] + (r << 1)); k++, b++) {
             if (k == *start) {
                 flmatGetTrans(pos, b);
             }
             if (b->modelDataId >= 0) {
                 worldOut[b->modelDataId] = *(Mat44 *)b->world;
-                poseOut[b->modelDataId] = *(Mat44 *)b->pose;
+                /* @bug: the world matrix again, not b->pose: both outputs get the same 0x40 bytes */
+                poseOut[b->modelDataId] = *(Mat44 *)b->world;
                 (*count)++;
             }
         }
@@ -712,7 +725,7 @@ void load_door_skeleton_matrices(Slot1468 *m, void *motion, Mat44 *world, Mat44 
         m->motionHandle = 0;
     }
 }
-#endif
+#pragma pop
 
 /* Models 0x2100-0x23FF: the world matrices of root 0's numbered bones (unk174) into
    Options.unk68.

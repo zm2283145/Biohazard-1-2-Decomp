@@ -1,5 +1,5 @@
 {
-  "inputs": "1dc66bc884218f9b87829978c0cf7f8482064c4a6cdd2990ae323db40c01592e",
+  "inputs": "f0630de4226d45ca68c1698950442017dd32768fb50fa9e7664f731a6de3717a",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "92ad21ac6af452a5af71d5eb047bd6c407935cb19e064d8230f56b39b0d699ed",
-    "audit": "c69615912af033b9b709db4af96c363042f36f927998e3ad61d9f74babb892ef",
+    "report": "f763a6dd9865f0ec23bacedbad4771249e6a38c363c6cde307652f129c9678b8",
+    "audit": "5d4ac3046cc3deeb12c52907c16ac34280a194a31e70eb330435f969446dc2c9",
     "tables": {
       "main": [
         {
@@ -81624,8 +81624,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "89cff6b99d8e70710782b82d2c2af043c028d1220da4ccd3a2a07e8249fe25f8",
-    "audit": "1e63c315b1bd6e8b791fe4b520c3e03beb4316b70545af813a615c455383792b",
+    "report": "ad751ce888217c757c475be235ab85a35ce30f0ae7b5624342f74e236c7d9a0a",
+    "audit": "b6e64aa7f9005e97b45d6201212f16207e984d80af4699e67513653ee100837f",
     "tables": {
       "main": [
         {
@@ -125891,10 +125891,9 @@
           "size": 68
         },
         {
-          "source": "src/menus/character_select/submain_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "func_003512D0",
           "address": 3537344,
-          "size": 80
+          "size": 76
         },
         {
           "name": "unlock_collection_entry",
@@ -127357,10 +127356,15 @@
           "size": 24
         },
         {
-          "source": "src/menus/collection/demo_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "func_0055DF80",
           "address": 5686768,
-          "size": 32
+          "size": 24
+        },
+        {
+          "source": "src/menus/collection/demo_ptr_tables_f2.c",
+          "section": ".sdata",
+          "address": 5686792,
+          "size": 8
         },
         {
           "source": "src/menus/collection/demo_table_data_f2.c",
@@ -127560,6 +127564,11 @@
         {
           "name": "fill_picked_list",
           "address": 5687856,
+          "size": 24
+        },
+        {
+          "name": "func_00562A20",
+          "address": 5687888,
           "size": 24
         }
       ],

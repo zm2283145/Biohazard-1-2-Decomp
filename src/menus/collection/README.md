@@ -106,9 +106,8 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `step_purchased_picture_pages` | Turns to the page before (up) or after, moving to the next record seen when the record's pages run out |
 | `build_purchased_movie_groups` | Groups the unlocked entries of D_0055BA50, and places the cursor on entry unk6's line, four groups and four lines shown |
 | `build_purchased_sound_collection_rows` | Lists the unlocked entries of D_0055BEF0 and places the cursor on unk6, four lines shown |
+| `draw_collection_sixteen_entry_grid_with_lock_and_price_state` | The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it is open), its number and its price, under ... |
 | `draw_collection_category_tabs` | The list tabs: all five dim, then the picked list's two pictures lit |
-
-Drafts that do not match the game yet: `draw_collection_sixteen_entry_grid_with_lock_and_price_state`.
 
 ### [collection_f2.c](collection_f2.c)
 
@@ -273,6 +272,7 @@ Drafts that do not match the game yet: `draw_collection_sixteen_entry_grid_with_
 | `Travel` | How far the brightness marker moves for v steps |
 | `func_0055D0C0` | The brightness screen: its boxes (the sixth lit brighter), the marker moved by the brightness being set (shown as it goes), seven lines of text (the first ... |
 | `step_data_screen` | The three-line data screen: Circle (0x10) leaves; 0x20 on line 0 or 1 asks about it (func_001C2A50), up and down move, and line 2 is a switch (gAutosaveOn) ... |
+| `func_0055DF80` | The sound screen: its boxes (the picked line's lit), the two volume bars (lit up to each volume), the last two boxes, then the lines (mono or stereo, as sound ... |
 | `draw_data_screen` | The data screen: in the menu steps its two answer boxes (the picked line's lit) and lines 0-2 and 6; in the asking steps the frame and the question for the ... |
 | `func_0055EF20` | The confirmation prompt: draws it (draw_file_source_prompt) once faded in, picks with left and right (gFilesFromHddOption), Circle (0x10) accepts; then fades ... |
 | `draw_file_source_prompt` | A confirmation prompt's boxes and lines (gFilesFromHddOption picks the second set) |
@@ -309,13 +309,15 @@ Drafts that do not match the game yet: `draw_collection_sixteen_entry_grid_with_
 | `SetScroll` | A scroll bar's knob (len long) and step for n entries, rows shown (most without scrolling) |
 | `fill_picked_list` | Fills the picked list (kind) and sets its scroll bar |
 | `func_005627B0` | The records menu: back, or one of the two lists (0x20), picked with 1 and 2 |
+| `func_00562A20` | A records list's controls, by the page it is on (RW->unk6): pages 0 to 2 are the lists (left and right change the page, up and down scroll or move the cursor, ... |
 | `draw_records_menu` | The records menu drawn: its boxes, the picked line lit, title and prompts |
 | `func_00563450` | The records list's last page drawn: its boxes, the title, the two prompts, six lines of the list from the top shown, the picked entry's text and the scroll knob |
+| `func_005638A0` | The record lists drawn: the frame, the tabs with the picked one lit, the scroll bar, the title, the prompts for the page, then the page's lines (the character ... |
 | `LeaveList` | Starts the entries sliding out: the last entry first, as many as the list has |
 | `step_main_menu_list` | Runs the main menu's list screen for one frame: the entries slide in one by one, up and down move the cursor, and a button slides them out and picks the next ... |
 | `func_00559050` | Select step 15: the wheel of the extra entries (eight places, each with a row of opened entries): turns it, moves along the row, and on confirm takes the ... |
 
-Drafts that do not match the game yet: `func_00552340`, `func_0055DF80`, `func_00562A20`, `func_005638A0`.
+Drafts that do not match the game yet: `func_00552340`.
 
 ### [listscreen_f2.c](listscreen_f2.c)
 
@@ -350,8 +352,6 @@ Drafts that do not match the game yet: `func_00552340`, `func_0055DF80`, `func_0
 | `Shop_LeaveStep` | The leaving prompt: yes fades out and leaves the shop, no goes back |
 | `Shop_ApplyAndLeave` | Leaving the shop: applies the bought items (rows 1 and 4), saves if anything changed, then fades out |
 | `Shop_DrawPictures` |  |
-
-Drafts that do not match the game yet: `func_0054C2F0`.
 
 ### [record_tables_f1.c](record_tables_f1.c)
 

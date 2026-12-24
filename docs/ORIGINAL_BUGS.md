@@ -2,7 +2,7 @@
 
 The C keeps these bugs, because it has to rebuild the original games byte for byte. Each is marked in the code with an `@bug:` comment, and this page lists them all. `python3 -I tools/bugs.py --write` makes it again; please don't edit it by hand.
 
-132 bugs are marked so far.
+133 bugs are marked so far.
 
 | Where | Function | Game | What goes wrong |
 |---|---|---|---|
@@ -16,8 +16,9 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`engine/memory_cards/save_data.c:35`](../src/engine/memory_cards/save_data.c#L35) | `pack_card_timestamp` | both | the weekday formula needs January and February counted as months 13 and 14 of the year before; they aren't, so their weekdays come out wrong. File 1 only. |
 | [`engine/models_and_animation/enemyload.c:257`](../src/engine/models_and_animation/enemyload.c#L257) | `load_model_textures` | both | the texture array holds 6 entries, so a seventh id and the end mark -1 are written past its end. Both games. |
 | [`engine/models_and_animation/mesh_packets.c:1103`](../src/engine/models_and_animation/mesh_packets.c#L1103) | `flPS2SetMaterialData_sub_mult` | both | with a second texture, its mipmap addresses go to context 1's registers (0x34, 0x36) instead of context 2's (0x35, 0x37), so they replace the first texture's. Both games. |
+| [`engine/models_and_animation/motionload.c:718`](../src/engine/models_and_animation/motionload.c#L718) | `load_door_skeleton_matrices` | both | the world matrix again, not b->pose: both outputs get the same 0x40 bytes |
 | [`engine/movies/movie_f2.c:234`](../src/engine/movies/movie_f2.c#L234) | `func_0034D0F0` | File 2 | the same extra copy of the unset rest[j] as in Msg_InsertTwoHeaders, and a count of 3 below that leaves the moved messages out. |
-| [`engine/not_sorted_yet/helpers_own1_f2.c:776`](../src/engine/not_sorted_yet/helpers_own1_f2.c#L776) | `get_count_percents` | File 2 | meant to find the largest share, it keeps the last one larger than its neighbour before it. |
+| [`engine/not_sorted_yet/helpers_own1_f2.c:777`](../src/engine/not_sorted_yet/helpers_own1_f2.c#L777) | `get_count_percents` | File 2 | meant to find the largest share, it keeps the last one larger than its neighbour before it. |
 | [`engine/pictures_and_textures/texture.c:52`](../src/engine/pictures_and_textures/texture.c#L52) | `flCreateTextureHandle` | both | Tex_FindFree gives 257 (0x101) when all 256 records are in use, not 0, so the test below never catches it and the record at index 256, past the end of gTexRecs, is overwritten. packet_tim2.c does not test at all. Both games. / |
 | [`engine/pictures_and_textures/vram.c:117`](../src/engine/pictures_and_textures/vram.c#L117) | `release_vram_block` | both | the search runs over 0x200 entries of the 6-entry table and only index 6 counts as "not found", so an address with no match clears memory past the table; and the signed halfword read never matches an address with bit 15 set. Both games. |
 | [`engine/text/font.c:827`](../src/engine/text/font.c#L827) | `read_tag` | both | this tests c, the '<' that opened the tag, not the byte just read (t), so a Shift JIS lead byte inside the tag never ends it early; the tag is cut at 3 bytes whatever it holds. |
@@ -93,7 +94,7 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/talk/conditions/conditions_5_f2.c:95`](../src/game/talk/conditions/conditions_5_f2.c#L95) | `check_visible_actor_count_condition` | File 2 | tests greater, as case 3 does; the other conditions test not equal here |
 | [`game/talk/conditions/conditions_f2.c:187`](../src/game/talk/conditions/conditions_f2.c#L187) | `func_005CBB00` | File 2 | next is read only for an active one, so an inactive one in the list hangs the game here. |
 | [`game/talk/conditions/conditions_f2.c:222`](../src/game/talk/conditions/conditions_f2.c#L222) | `func_005CBBB0` | File 2 | next is read only for an active one, so an inactive one in the list hangs the game here. |
-| [`menus/collection/lists_f2.c:3882`](../src/menus/collection/lists_f2.c#L3882) | `draw_quit_confirm_screen` | File 2 | the answers are also formatted into line, which is never drawn. File 2 only. |
+| [`menus/collection/lists_f2.c:3883`](../src/menus/collection/lists_f2.c#L3883) | `draw_quit_confirm_screen` | File 2 | the answers are also formatted into line, which is never drawn. File 2 only. |
 | [`menus/collection/listscreen_f2.c:1365`](../src/menus/collection/listscreen_f2.c#L1365) | `Shop_DrawBuyWindow` | File 2 | y is set only when the first line shows (the original's delay slot sets it either way). File 2 only. |
 | [`menus/inventory_map_and_files/files_and_map_5.c:237`](../src/menus/inventory_map_and_files/files_and_map_5.c#L237) | `close_menu_if_not_usable` | both | the test (D_0048C016[0] & (1 << me)) == 1 is true only for player 0, so for every other player the mask never closes the screen. Both games. |
 | [`menus/inventory_map_and_files/item_screen_control_f2.c:290`](../src/menus/inventory_map_and_files/item_screen_control_f2.c#L290) | `update_item_screen` | File 2 | the original compares against a register this path never loads; the draft uses the target before the move |

@@ -120,7 +120,6 @@ extern u32 D_0056C390[];
 extern u32 D_0056C400[];
 extern u32 D_0056C440[];
 extern u32 D_0056C480[];
-extern u32 D_0056C5F0[];
 extern u32 f2_D_00564580[];
 extern u32 f2_D_00564680[];
 extern u32 f2_D_00564780[];

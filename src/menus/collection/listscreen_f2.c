@@ -1481,16 +1481,22 @@ void func_0054BC60(ShopWork *w, s32 k) {
 /* Sorts the unlocked items of D_00564FC0 into the seven groups (by D_00567F00's group), keeping
    sel's item picked.
    File 2 only. */
-#ifdef NON_MATCHING   /* the group pointer and count the original keeps; registers */
+/* match: i counts the first loop and the outer loop, k the last one, and slot holds the found group and later
+   the group count; c points at the group's id in the group loop and at its count below. */
 void func_0054C2F0(ShopWork *w) {
     ShopUnlock *u;
     u16 count;
     u16 i;
     u16 j;
+    u16 k;
+    ShopGroup *g;
+    s16 slot;
+    s16 *c;
+    s16 n;
 
-    for (j = 0; j < 7; j++) {
-        w->groups[j].id = -1;
-        w->groups[j].n = 0;
+    for (i = 0; i < 7; i++) {
+        w->groups[i].id = -1;
+        w->groups[i].n = 0;
     }
     w->unk4C = 0;
     w->unk50 = 0;
@@ -1501,34 +1507,43 @@ void func_0054C2F0(ShopWork *w) {
     for (i = 0; i < count; i++, u++) {
         if (Collection_IsFlagSet(2, u->id) != 0) {
             for (j = 0; j < 7; j++) {
-                if (w->groups[j].id == D_00567F00[u->show].group || w->groups[j].id == -1) {
-                    w->groups[j].id = D_00567F00[u->show].group;
+                s8 grp;
+
+                c = &w->groups[j].id;
+                grp = D_00567F00[u->show].group;
+                if (*c == grp || *c == -1) {
+                    *c = grp;
                     break;
                 }
             }
-            if ((s16)j != 7) {
+            slot = (s16)j;
+            if (slot != 7) {
+                c = &w->groups[(s16)j].n;
+                n = *c;
                 if (i == w->sel) {
-                    w->unk4C = (s16)j;
-                    w->unk50 = w->groups[(s16)j].n;
+                    w->unk4C = slot;
+                    w->unk50 = n;
                 }
-                w->groups[(s16)j].rows[w->groups[(s16)j].n] = u->show;
-                w->groups[(s16)j].n++;
+                w->groups[slot].rows[n] = u->show;
+                *c = n + 1;
             }
         }
     }
-    for (j = 0; j < 7; j++) {
-        if (w->groups[j].id == -1) {
+    g = w->groups;
+    for (k = 0; k < 7; k++, g++) {
+        if (g->id == -1) {
             break;
         }
     }
-    if ((s16)j < 4) {
+    slot = k;
+    if (slot < 4) {
         w->unk54 = 0;
-    } else if ((s16)j - w->unk4C >= 4) {
+    } else if (slot - w->unk4C >= 4) {
         w->unk54 = w->unk4C;
     } else {
-        w->unk54 = (s16)j - 4;
+        w->unk54 = slot - 4;
     }
-    w->unk5C = (s16)j;
+    w->unk5C = slot;
     if (w->groups[w->unk4C].n < 4) {
         w->unk58 = 0;
     } else if (w->groups[w->unk4C].n - w->unk50 >= 4) {
@@ -1537,7 +1552,6 @@ void func_0054C2F0(ShopWork *w) {
         w->unk58 = w->groups[w->unk4C].n - 4;
     }
 }
-#endif
 
 /* The items' screen: opens, picks a group, then one of its rows, shows it, closes.
    File 2 only. */

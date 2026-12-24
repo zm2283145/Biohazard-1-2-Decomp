@@ -20,6 +20,8 @@ Built into SUBMAIN.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 | `release_movie_gs_memory` | Frees the movies' GS memory when it is held (File 2 first waits for the DMA); with gOptions.unk0 set it takes the full-width picture memory again |
 | `build_movie_upload_packet` | The upload packet: a w x h picture of psm to dbp, as 16x16 IMAGE transfers of 0x40 quadwords each, column by column (their source addresses are filled in per ... |
 | `point_movie_upload_at_frame` | Points the upload packet's macroblock transfers at a frame |
+| `GsXyz` | A GS vertex position: x, y (12.4) and z |
+| `build_movie_sprite_packet` | The sprite packet: the picture at (x, y), w x h on screen |
 | `rebuild_movie_packets` | (Re)builds the packets for the current picture size |
 | `upload_and_draw_movie_frame` | Uploads frame (unless it's 0, or justDraw) and draws the picture |
 | `draw_movie_frame` | Uploads movie frame `frame` and draws it at w x h, rebuilding the movie's packets first when the size changed |
@@ -51,8 +53,6 @@ Built into SUBMAIN.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 | `Movie_PlayGameOver` | Plays the game over movie PS2youdead.sfd (D_0035BB78) once, not while slot 0xE runs |
 | `Movie_PlayContinue` | The same for the continue movie PS2continue.sfd (D_0035BA50) |
 | `write_movie_frame_to_texture` | Writes a frame into texture h (1 up) and drops it from VRAM |
-
-Drafts that do not match the game yet: `GsXyz`, `build_movie_sprite_packet`.
 
 ### [movie_f2.c](movie_f2.c)
 

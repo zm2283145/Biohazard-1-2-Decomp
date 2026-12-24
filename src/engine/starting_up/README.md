@@ -300,10 +300,10 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `func_001B1D30` | (empty) |
 | `reload_motion_banks_on_room_change` | The scenario's player motions, when they differ from the ones loaded |
 | `trim_model_part_arena_tail` | Gives back every part buffer after the last one still owned |
+| `EnemyType_SharesModels` | Whether enemy type `type` shares its models (its bit in D_006D6150), as 0 or 1 |
+| `func_001B1E70` | The enemy kinds (and their models) the room's enemy sets have now, for the two enemy groups: the lists before are kept in prev\*, and D_0023BD84/5 say the ... |
 | `test_scene_record_in_active_group` | Whether an enemy set of a group's type is in the same area (by the group's table) as us |
 | `clear_model_part_arena` | Gives the game's work memory back, when it is taken |
-
-Drafts that do not match the game yet: `func_001B1E70`.
 
 ### [main.c](main.c)
 

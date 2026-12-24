@@ -118,7 +118,6 @@ extern u32 D_00358E80[];
 extern u32 D_00359AF0[];
 extern u16 *D_0035DAE0[];
 extern u32 D_0035F780[];
-extern u32 D_0035F9C0[];
 extern u32 f2_D_0035A520[];
 
 #endif

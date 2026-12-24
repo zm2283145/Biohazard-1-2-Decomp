@@ -1,5 +1,5 @@
 {
-  "inputs": "1dc66bc884218f9b87829978c0cf7f8482064c4a6cdd2990ae323db40c01592e",
+  "inputs": "f0630de4226d45ca68c1698950442017dd32768fb50fa9e7664f731a6de3717a",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -11,9 +11,9 @@
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
     "audit": "02b2e65564771d42b981f30926ef520356ab2467c9e18dfe978b3345dfad05f6",
-    "objects": "c21030841d5364b86fb936a242537d17fe3c16571a711eb988b32cf49b885972",
-    "functions": "e903e27911ca2b5542d4eff2e8edfc2cccbfb6a23474a81d8a15710c79025ff7",
-    "report": "67dea6fd3ea915bfedd3b53a298036edd4cd28c32e55930a0866901745391aad",
+    "objects": "9fea23c8dc54ff2d6416254b818e0bc159df15afc535860ab29ce62ddc4ff017",
+    "functions": "e97a4171904a544809ad963613f479ebb7adaefb27bdb1a3cf9b0144846b0aba",
+    "report": "628beecb40905b2d842aee51a8a6a9d200cb14fbb9e944ee3655cc53cbfef710",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -822,9 +822,9 @@
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
     "audit": "d54c0fcf0450935d8d614b6c732572cdff888deb35edcda3748547cda2def018",
-    "objects": "9a9ed04db0225a68148e82bd8fdd5eb780766e1f770d17f34c4e78a164c3199a",
-    "functions": "dbf251c3d1aa66fb5fde4aa5bb71d589c78d703efd6b5aa0ac672d22139aa153",
-    "report": "79746548012b8787c2b0c93879b9029a46780c529512e6adfb09aec6d09fc49c",
+    "objects": "d83432f9f63222aacc1349af8018a53da237f2b6bf6b38f124d927ae4d6d60b1",
+    "functions": "8ee149f11aaa183ffaa602d0e66ee4740f275e6332f60bd54cbc6a5a7529c98d",
+    "report": "d0caa3bc6a0907c2a17ee662fa35b0a03c00392ec1b989aaccede53a172ea8ba",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1627,10 +1627,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "8b41c58453ef7b982a7d2dd0d40c101a28f144d08209c52ba8b7f5aa3884db27",
-    "objects": "9a34ba8b238ec14fd628c64f772763089869ea7d42aa768df7b43e704e9442c3",
-    "functions": "73d6ec618c46b137f0adf58dde9340064ea9f04fa8152736b3ab2051e5dcda25",
-    "report": "31c2686864ca7b2d777d716240ba65a0bdb5c32dac7378a7267fe4b206b90960",
+    "audit": "aabe26df07f1514ff9fc395aee9039d8f2431ce38a951e684908740043b64cf8",
+    "objects": "6f18c829e2f93435e9fc48e8131e68a6c2734b160f5c402e6a9a38a668d95bb4",
+    "functions": "94cded18bb55f219d5905786376228aa08bf9f2ad808e31cd21161de619dc6ae",
+    "report": "08455d7001d28f9ff713cccab7ba26f9fe463ac67cf3d5db7478ba77960e0071",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

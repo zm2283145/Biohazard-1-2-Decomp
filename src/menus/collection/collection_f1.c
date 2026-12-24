@@ -5608,8 +5608,6 @@ MenuFont D_0055D420[179] = {
 
 void draw_collection_category_tabs(MenuState *m);
 
-#ifdef NON_MATCHING   /* 7 words: the list pointer's index and base take each other's registers in
-                         &gRecordLists[unk4][k] */
 /* The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it
    is open), its number and its price, under the list's tabs, scroll bar and blinking cursor.
    File 1 only. */
@@ -5676,7 +5674,11 @@ void draw_collection_sixteen_entry_grid_with_lock_and_price_state(MenuState *m) 
             price = gCollectionLayout[46];
             price.y += 0x48;
         }
-        e = &gRecordLists[m->unk4][k];
+        /* match: the entry's address in three steps, its byte offset in n (which holds the entry's number further
+           down): the offset then gets its register before the list's number and the table's address do. */
+        e = gRecordLists[m->unk4];
+        n = k * (s32)sizeof(RecordEntry);
+        e = (RecordEntry *)((s32)e + n);
         flag = &e->bit;
         if (test_collection_entry_available_bit(e->who, e->bit) || test_collection_entry_purchased_bit(e->who, *flag)) {
             icon.id = *flag;
@@ -5723,7 +5725,6 @@ void draw_collection_sixteen_entry_grid_with_lock_and_price_state(MenuState *m) 
         *px = left + 0x48;
     }
 }
-#endif
 
 extern u8 D_0055FBA0[2][5][2];     /* dim and lit tabs */
 

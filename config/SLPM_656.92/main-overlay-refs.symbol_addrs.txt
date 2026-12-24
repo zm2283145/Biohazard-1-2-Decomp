@@ -174,3 +174,7 @@ D_00363910 = 0x00365090;
 D_003632F0 = 0x00364A70;
 D_00363310 = 0x00364A90;
 D_0037B9B0 = 0x00380130;
+// f2_func_001B2B50 (main) reads the game overlay's enemy sets and calls its type test
+gEnemySets = 0x00760630;
+Enemy_IsTypeAllowed = 0x0057E6D0;
+D_00490810 = 0x00490810;

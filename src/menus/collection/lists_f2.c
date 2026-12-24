@@ -3593,10 +3593,6 @@ void step_data_screen(void *unused, u16 pressed, u16 held) {
     }
 }
 
-#ifdef NON_MATCHING   /* 11 words, registers only: in the text loop size and the line's address swap s1/s3 (the
-   original gives size the first loops' counter register and the line the box pointer's). Tried 2026-12-23: every
-   single move and swap of the declarations, block-scope locals in both orders, the line through p or msg[i] itself
-   (26 words: msg and the counter swap), where line is set, the ternary as if/else, level 4 */
 /* The sound screen: its boxes (the picked line's lit), the two volume bars (lit up to each volume), the last
    two boxes, then the lines (mono or stereo, as sound says).
    File 2 only. */
@@ -3606,10 +3602,10 @@ void func_0055DF80(void) {
     s32 i;
     ChoiceBox box;
     s32 w;
-    u8 *p;
-    char **line;
     s32 size;
     char **msg;
+    u8 *p;
+    char **line;
 
     msg = get_sound_settings_text();
     for (p = D_0056AB10, i = 0; i < 13; i++, p += 0xC) {
@@ -3648,7 +3644,13 @@ void func_0055DF80(void) {
     set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     for (i = 0; i < 12; i++) {
-        size = i == 0 ? 0x18 : 0x14;
+        /* match: an if / else (a ?: makes a new temporary that takes its register after msg), and size and
+           msg declared before p and line: saved registers go to the last declared first. */
+        if (i == 0) {
+            size = 0x18;
+        } else {
+            size = 0x14;
+        }
         if (i == 2 && SND->sound != 0) {
             continue;
         }
@@ -3679,7 +3681,6 @@ void func_0055DF80(void) {
         draw_text_at_cursor(*line);
     }
 }
-#endif
 
 char **get_save_load_settings_text(void);
 
@@ -5436,17 +5437,19 @@ void func_005627B0(void *p, u16 pad, u16 hold) {
     }
 }
 
-#ifdef NON_MATCHING   /* first draft (six-sweep s4; landed by big-noc): 384 instructions for 373; the two "fill again"
-   tails are written with two labels. Left: the original fills branch delay slots with the next call's argument and
-   keeps the pad in a1/a2 through cases 3 to 5 */
+/* match: level 4, as func_0055B3B0 above. At level 3 the work pointer read for the switch takes v1 (at level 4 the
+   optimiser shares it in its second pass, so it is numbered after the cases' own values and takes a2). */
+#pragma push
+#pragma optimization_level 4
 /* A records list's controls, by the page it is on (RW->unk6): pages 0 to 2 are the lists (left and right change the
    page, up and down scroll or move the cursor, the confirm button opens the picked character's pages), pages 3 and 4
    are a character's records and entries, page 5 the entries' own list. Cancel goes back a level.
    File 2 only. */
 void func_00562A20(void *p, u16 pad, u16 hold, s32 how) {
-    s32 keys;
+    s32 *at;
     s32 cursor;
     s32 top;
+    s32 keys;
 
     switch (RW->unk6) {
     case 0:
@@ -5483,45 +5486,43 @@ void func_00562A20(void *p, u16 pad, u16 hold, s32 how) {
                 RW->unk6--;
             }
         } else {
-        if (RW->unk6 == 2) {
-            keys = pad | hold;
-            if (keys & 1) {
-                if (RW->unk1E0 > 0) {
-                    RW->unk1E0--;
-                    request_bank_twelve_sound_by_event(2);
-                    return;
-                }
-                if (RW->unk1E4 != 0 && RW->unk1E0 == 0) {
-                    RW->unk1E4--;
-                    request_bank_twelve_sound_by_event(2);
-                    return;
-                }
-            }
-            if (keys & 2) {
-                if (RW->unk1E4 + RW->unk1E0 < RW->nList - 1) {
-                    if (RW->unk1E0 == 4) {
-                        RW->unk1E4++;
-                    } else {
-                        RW->unk1E0++;
+            if (RW->unk6 == 2) {
+                if ((pad | hold) & 1) {
+                    if (RW->unk1E0 > 0) {
+                        RW->unk1E0--;
+                        request_bank_twelve_sound_by_event(2);
+                        return;
                     }
+                    if (RW->unk1E4 != 0 && RW->unk1E0 == 0) {
+                        RW->unk1E4--;
+                        request_bank_twelve_sound_by_event(2);
+                        return;
+                    }
+                }
+                if ((pad | hold) & 2) {
+                    if (RW->unk1E4 + RW->unk1E0 < RW->nList - 1) {
+                        if (RW->unk1E0 == 4) {
+                            RW->unk1E4++;
+                        } else {
+                            RW->unk1E0++;
+                        }
+                        request_bank_twelve_sound_by_event(2);
+                        return;
+                    }
+                }
+            } else {
+                if (((pad | hold) & 1) && RW->unk8 > 0) {
                     request_bank_twelve_sound_by_event(2);
+                    RW->unk8--;
+                    return;
+                }
+                if (((pad | hold) & 2) && RW->unk8 + 0xD < RW->count) {
+                    request_bank_twelve_sound_by_event(2);
+                    RW->unk8++;
                     return;
                 }
             }
-        } else {
-            keys = pad | hold;
-            if ((keys & 1) && RW->unk8 > 0) {
-                request_bank_twelve_sound_by_event(2);
-                RW->unk8--;
-                return;
-            }
-            if ((keys & 2) && RW->unk8 + 0xD < RW->count) {
-                request_bank_twelve_sound_by_event(2);
-                RW->unk8++;
-                return;
-            }
-        }
-        return;
+            break;
         }
     refill:
         fill_picked_list(RW, RW->unk6, how);
@@ -5561,18 +5562,17 @@ void func_00562A20(void *p, u16 pad, u16 hold, s32 how) {
             }
             goto refill2;
         }
-        keys = pad | hold;
-        if ((keys & 1) && RW->unk8 > 0) {
+        if (((pad | hold) & 1) && RW->unk8 > 0) {
             request_bank_twelve_sound_by_event(2);
             RW->unk8--;
             return;
         }
-        if ((keys & 2) && RW->unk8 + 0xD < RW->count) {
+        if (((pad | hold) & 2) && RW->unk8 + 0xD < RW->count) {
             request_bank_twelve_sound_by_event(2);
             RW->unk8++;
             return;
         }
-        return;
+        break;
     refill2:
         fill_picked_list(RW, RW->unk6, how);
         RW->unk8 = 0;
@@ -5592,12 +5592,15 @@ void func_00562A20(void *p, u16 pad, u16 hold, s32 how) {
             }
             goto refill2;
         }
+        /* match: page 5 keeps the keys in a local and steps the cursor through a pointer; the other pages test
+           `pad | hold` in place. Any other mix moves this block's registers or the work pointer's. */
         keys = pad | hold;
         if (keys & 1) {
-            cursor = RW->unk1F0;
+            at = &RW->unk1F0;
+            cursor = *at;
             top = RW->unk1F4;
             if (cursor != 0) {
-                RW->unk1F0 = cursor - 1;
+                *at = cursor - 1;
             } else if (top != 0) {
                 RW->unk1F4 = top - 1;
             }
@@ -5609,11 +5612,11 @@ void func_00562A20(void *p, u16 pad, u16 hold, s32 how) {
         if (keys & 2) {
             cursor = RW->unk1F0;
             top = RW->unk1F4;
-            if (cursor + top < RW->nRows - 1) {
-                if (cursor < 5) {
-                    RW->unk1F0 = cursor + 1;
+            if (RW->unk1F0 + RW->unk1F4 < RW->nRows - 1) {
+                if (RW->unk1F0 < 5) {
+                    RW->unk1F0++;
                 } else {
-                    RW->unk1F4 = top + 1;
+                    RW->unk1F4++;
                 }
             }
             if (cursor != RW->unk1F0 || top != RW->unk1F4) {
@@ -5623,7 +5626,7 @@ void func_00562A20(void *p, u16 pad, u16 hold, s32 how) {
         break;
     }
 }
-#endif
+#pragma pop
 
 /* The records menu drawn: its boxes, the picked line lit, title and prompts.
    File 2 only. */
@@ -5769,26 +5772,21 @@ void func_00563450(RecordWork *w) {
 }
 
 
-#ifdef NON_MATCHING   /* first draft (six-sweep s4; landed by big-noc): 679 of 679 instructions; saved registers (the
-   knob's length, the two box member addresses, the title's index and line) and three temporaries in the picture loop */
 /* The record lists drawn: the frame, the tabs with the picked one lit, the scroll bar, the title, the prompts for
    the page, then the page's lines (the character list as pictures, the other pages as text) and the tabs' names.
    File 2 only. */
 void func_005638A0(void) {
     MenuText box;
     RecordWork *w;
-    s32 top;
     char **msg;
-    char **title;
-    char **names;
     s32 i;
-    s32 n;
     s32 x;
     s32 y;
-    s32 ty;
     s32 first;
     s32 width;
     s32 page;
+    s32 top;
+    s32 *entry;
 
     w = RW;
     if (w->unk6 == 5) {
@@ -5799,24 +5797,24 @@ void func_005638A0(void) {
     if (!((w->step == 2 || w->step == 3) && w->unk6 >= 4)) {
         if ((w->step == 2 || w->step == 3) && w->unk6 == 3) {
             func_0054BFF0((Item12 *)&D_0056B1E0[42], 4, -1);
-            n = RW->unk1AC;
-            if (n >= 4) {
-                n = 3;
+            first = RW->unk1AC;
+            if (first >= 4) {
+                first = 3;
             }
             for (i = 0; i < 4; i++) {
-                if (i == n) {
+                if (i == first) {
                     box = D_0056B1E0[46 + i];
                     func_0054BFF0((Item12 *)&box, 1, D_002496B4);
                 }
             }
         } else {
             func_0054BFF0((Item12 *)&D_0056B1E0[16], 3, -1);
-            n = RW->unk6;
-            if (n >= 3) {
-                n = 2;
+            first = RW->unk6;
+            if (first >= 3) {
+                first = 2;
             }
             for (i = 0; i < 3; i++) {
-                if (i == n) {
+                if (i == first) {
                     box = D_0056B1E0[21 + i];
                     func_0054BFF0((Item12 *)&box, 1, D_002496B4);
                 }
@@ -5829,8 +5827,8 @@ void func_005638A0(void) {
         func_0054BFF0((Item12 *)&D_0056B1E0[32], 3, -1);
     }
     box = D_0056B1E0[35];
-    n = (s32)RW->knob;
-    if (n >= 0) {
+    page = (s32)RW->knob;
+    if (page >= 0) {
         if (RW->unk6 == 2) {
             box.y = box.y + (s16)((f32)RW->unk1E4 * RW->per);
         } else {
@@ -5839,14 +5837,14 @@ void func_005638A0(void) {
         box.h = 0x10;
         for (;;) {
             func_0054BFF0((Item12 *)&box, 1, -1);
-            if (n - 0x10 <= 0) {
-                if (n <= 0) {
+            if (page - 0x10 <= 0) {
+                if (page <= 0) {
                     break;
                 }
-                box.h = n;
-                n = 0;
+                box.h = page;
+                page = 0;
             } else {
-                n -= 0x10;
+                page -= 0x10;
             }
             box.y += 0x10;
         }
@@ -5857,10 +5855,9 @@ void func_005638A0(void) {
     set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     i = RW->pick;
-    title = &msg[i] + 1;
-    width = measure_text_width(*title);
+    width = measure_text_width(msg[i + 1]);
     set_active_font_cursor_xy((0x280 - width * 12) / 2, D_0056B130[i + 12][1]);
-    draw_text_at_cursor(*title);
+    draw_text_at_cursor(msg[i + 1]);
     set_font_square_size(0x12);
     page = RW->unk6;
     if (page < 3) {
@@ -5917,12 +5914,15 @@ void func_005638A0(void) {
     }
     set_font_square_size(0x18);
     if (RW->unk6 == 2) {
+        /* match: the list's top in a local of its own, set in the test, and the entry through a pointer: the
+           loop's registers follow from both (first reused for the top, or RW->list[i] written twice, swaps them) */
         for (i = RW->unk1E4; i < (top = RW->unk1E4) + 5; i++) {
-            if (RW->list[i] == -1) {
+            entry = &RW->list[i];
+            if (*entry == -1) {
                 break;
             }
             box = D_0056B1E0[36 + (i - top)];
-            box.id = RW->list[i] + 0x3B;
+            box.id = *entry + 0x3B;
             if (RW->unk1E0 == i - RW->unk1E4) {
                 func_0054BFF0((Item12 *)&box, 1, -1);
             } else {
@@ -5931,67 +5931,67 @@ void func_005638A0(void) {
         }
     } else {
         set_font_square_size(0x14);
-        ty = 0x86;
-        set_active_font_cursor_xy(0x28, ty);
+        y = 0x86;
+        set_active_font_cursor_xy(0x28, y);
         set_active_font_packed_rgba(0x80808080);
-        draw_text_with_colour_tags(D_0056CA90[0], 0x28, ty, 0x14);
-        ty += 0x14;
+        draw_text_with_colour_tags(D_0056CA90[0], 0x28, y, 0x14);
+        y += 0x14;
         if (w->unk6 == 3 || w->unk6 == 4) {
-            set_active_font_cursor_xy(0x28, ty);
-            draw_text_with_colour_tags(D_0056CA90[1], 0x28, ty, 0x14);
-            ty += 0x14;
-            first = RW->unk8;
+            set_active_font_cursor_xy(0x28, y);
+            draw_text_with_colour_tags(D_0056CA90[1], 0x28, y, 0x14);
+            y += 0x14;
+            page = RW->unk8;
             for (i = 2; i < 13; i++) {
-                y = first + i;
-                if (!(y < w->count)) {
+                x = page + i;
+                if (!(x < w->count)) {
                     break;
                 }
-                set_active_font_cursor_xy(0x28, ty);
+                set_active_font_cursor_xy(0x28, y);
                 set_active_font_packed_rgba(0x80808080);
-                draw_text_with_colour_tags(D_0056CA90[y], 0x28, ty, 0x14);
-                ty += 0x14;
+                draw_text_with_colour_tags(D_0056CA90[x], 0x28, y, 0x14);
+                y += 0x14;
             }
         } else {
-            first = RW->unk8;
+            page = RW->unk8;
             for (i = 1; i < 13; i++) {
-                y = first + i;
-                if (!(y < w->count)) {
+                x = page + i;
+                if (!(x < w->count)) {
                     break;
                 }
-                set_active_font_cursor_xy(0x28, ty);
+                set_active_font_cursor_xy(0x28, y);
                 set_active_font_packed_rgba(0x80808080);
-                draw_text_with_colour_tags(D_0056CA90[y], 0x28, ty, 0x14);
-                ty += 0x14;
+                draw_text_with_colour_tags(D_0056CA90[x], 0x28, y, 0x14);
+                y += 0x14;
             }
         }
     }
     if (!((w->step == 2 || w->step == 3) && w->unk6 >= 4)) {
         if ((w->step == 2 || w->step == 3) && w->unk6 == 3) {
-            names = get_difficulty_names();
+            msg = get_difficulty_names();
             set_font_square_size(0x12);
             set_active_font_packed_rgba(0x80808080);
             for (i = 0; i < 4; i++) {
                 x = D_0056B120[i][0];
                 y = D_0056B120[i][1];
-                width = measure_text_width(names[i]);
-                set_active_font_cursor_xy(x + (0x68 - width * 9) / 2, y);
-                draw_text_at_cursor(names[i]);
+                width = (0x68 - measure_text_width(msg[i]) * 9) / 2;
+                set_active_font_cursor_xy(x + width, y);
+                draw_text_at_cursor(msg[i]);
             }
             return;
         }
-        names = get_character_log_tab_text();
+        msg = get_character_log_tab_text();
         set_font_square_size(0x12);
         set_active_font_packed_rgba(0x80808080);
         for (i = 0; i < 3; i++) {
             x = D_0056B108[i][0];
             y = D_0056B108[i][1];
-            width = measure_text_width(names[i]);
-            set_active_font_cursor_xy(x + (0x68 - width * 9) / 2, y);
-            draw_text_at_cursor(names[i]);
+            width = (0x68 - measure_text_width(msg[i]) * 9) / 2;
+            set_active_font_cursor_xy(x + width, y);
+            draw_text_at_cursor(msg[i]);
         }
     }
 }
-#endif
+
 
 void func_00554870(void);
 void configure_stream_channel_level_ramp(s32 a, s32 b, s32 c);

@@ -272,6 +272,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `load_model_motion_by_id` | Set a model's motion up by its texture id range: characters (0x1800-, 0x2000-, 0x2100-, 0x2400-), things 0x2A00-, others the plain way |
 | `load_object_model_skeletons` |  |
 | `load_body_part_bone_ids` | Builds, for each body part of a character, its root bone id and the list of bone ids it holds |
+| `load_door_skeleton_matrices` | The room's door models: per skeleton root its first bone, scale number, position and matrices |
 | `load_effects_bone_matrices` | Models 0x2100-0x23FF: the world matrices of root 0's numbered bones (unk174) into Options.unk68 |
 | `decode_motion_groups_8` | Another motion file layout: up to 8 groups {count, offset of count motion offsets}; group k's motions go to anims[base + k \* stride + i] |
 | `decode_motion_file_8_groups` | That file: {u16 count, u16 per, ...}, the groups at 8 |
@@ -280,8 +281,6 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `func_001D50F0` | Empty function |
 | `load_demo_bg_motion` | Reads the file D_00238490 names for (a, b) into the work buffer and decodes it into D_48C070 |
 | `load_model_picture_sets` | Reads the model's picture sets from data (a count, then from 0x10 one 8-byte record a set: id, part, number of materials, offset of the colours): makes a copy ... |
-
-Drafts that do not match the game yet: `load_door_skeleton_matrices`.
 
 ### [skel.c](skel.c)
 

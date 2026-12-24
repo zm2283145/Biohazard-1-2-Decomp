@@ -472,3 +472,11 @@ get_angles_between_bones = 0x0034A0E0; // type:func
 unlock_collection_entry = 0x00351B60; // type:func
 // src: BEHAVIOUR body: flPS2DmaWait, Frame_RunSystemFrames(1), flPS2DeleteAllVramList
 flush_dma_and_frames = 0x0034C200; // type:func
+// src: TWIN File 1's names for what capture_game_state calls and for the 0.001 Camera_SetDefaults reads: the same C builds both
+get_single_resource_variant_or_minus_one = 0x007D63E0; // type:func guess
+D_00239D9C = 0x00249130;
+// src: TWIN File 1 capture_game_state
+capture_game_state = 0x00351F10; // type:func
+func_006AB010 = 0x006BAC20; // type:func
+D_0048AEA4 = 0x00490104;
+D_0048AEA5 = 0x00490105;

@@ -9026,7 +9026,7 @@ main	001B1D40	5	clear_two_shared_motion_bank_cursors	C
 main	001B1D60	31	reload_motion_banks_on_room_change	C	1B0EC0 1D4CD0
 main	001B1DE0	19	clear_scene_resource_trackers	C	107D08
 main	001B1E30	13	clear_resource_selectors_reset_ids	C	107D08
-main	001B1E70	308	func_001B1E70	left	
+main	001B1E70	308	func_001B1E70	C	
 main	001B2340	42	test_scene_record_in_active_group	C	
 main	001B23F0	2	bind_render_resource_in_arrays	C	18C030
 main	001B2400	98	draw_unit_axes	C	1AE9C0 1919D0 194960
@@ -9843,7 +9843,7 @@ main	001D5700	134	load_model_materials	C	1A2800 1A2900 1B0400 1A29D0 1D0460 1D04
 main	001D5920	135	load_model_parts	C	1A2700 1A2A00 1A2A50 1AE9C0 1A25E0 1D5B40 18D680 1A32E0 189790 1B00D0 1A2540 18D6A0
 main	001D5B40	124	write_part_render_commands	C	1AE9C0
 main	001D5D30	43	load_model_skeleton	C	1D6670 191E50 1B01A0 1929B0 1B0330 192F20
-main	001D5DE0	203	load_door_skeleton_matrices	left	1A2050 1A2090 1A20C0 18F7C0 1D6670 191E50 1B01A0 192D20 192BE0 18FAB0 191F50 1B01F0
+main	001D5DE0	203	load_door_skeleton_matrices	C	1A2050 1A2090 1A20C0 18F7C0 1D6670 191E50 1B01A0 192D20 192BE0 18FAB0 191F50 1B01F0
 main	001D6110	71	load_effects_bone_matrices	C	1A2050 18F7C0 1D6670 191E50 1B01A0 192D20 192BE0 191F50 1B01F0
 main	001D6230	148	load_object_model_skeletons	C	1A2050 1A2090 1A20C0 18F7C0 1D6670 191E50 1B01A0 192D20 192BE0 191F50 1B01F0
 main	001D6480	123	load_body_part_bone_ids	C	1A2050 1A2090 1A20C0 1D6670 191E50 1B01A0 192D20 191F50 1B01F0
@@ -12366,7 +12366,7 @@ demo	00544620	341	run_scenario_step	C	543A40 1BA7A0 544430 1B6EF0 544370 1AD680 
 demo	00544B80	261	draw_scenario_step	C	548A00 1B4340 1B4370 1B4380 1B4300 1B4320 1B43C0 1C02A0 10A570 1C0260 1B6980
 demo	00544FA0	187	func_00544FA0	C	
 demo	00545290	45	place_character_portraits	C	
-demo	00545350	119	start_character_wheel_turn	left	
+demo	00545350	119	start_character_wheel_turn	C	
 demo	00545530	148	step_character_wheel_turn	C	191B60
 demo	00545780	47	reset_character_wheel	C	
 demo	00545840	140	fade_character_arrow	C	191B60
@@ -12465,7 +12465,7 @@ demo	005556A0	54	build_purchased_sound_collection_rows	C	554F30
 demo	00555780	129	animate_collection_modal_open_or_close	C	1B6EF0
 demo	00555990	20	draw_collection_background_and_heading	C	5578F0 1B3720
 demo	005559E0	84	draw_collection_category_tabs	C	5578F0
-demo	00555B30	473	draw_collection_sixteen_entry_grid_with_lock_and_price_state	left	5578F0 5559E0 557510 554EC0 554F30
+demo	00555B30	473	draw_collection_sixteen_entry_grid_with_lock_and_price_state	C	5578F0 5559E0 557510 554EC0 554F30
 demo	005562A0	45	draw_collection_reward_points_decimal	C	5578F0
 demo	00556360	215	draw_collection_purchase_yes_no_price	C	5578F0 1B3720 10AD00 10A8F8
 demo	005566C0	119	draw_record_page_fraction	C	5578F0
@@ -12543,7 +12543,7 @@ single	00825290	196	run_owned_item_reference_goal	C	823980 823C70 82A690 823340 
 single	008255A0	144	run_flag8_reference_nav_goal	C	823340 82A690 823090 823780 825B80 8267D0 829350 827130 826850 826BD0
 single	008257E0	48	run_state3b_reaction_goal	C	823340 82A690 823090
 single	008258A0	181	run_char_reference_item_goal	C	823980 823C70 82A690 823340 826850 835C50 826BD0 823B90 823780
-single	00825B80	70	select_position_node_query_mode	left	823B90 827180 827190
+single	00825B80	70	select_position_node_query_mode	C	823B90 827180 827190
 single	00825CA0	28	roll_random_counter_times_30	C	1ADEF0
 single	00825D10	34	lookup_policy_value	C	
 single	00825DA0	2	single_actor_goal_support_no_op	C	
@@ -12769,7 +12769,7 @@ single	00834630	81	combine_item_with_partner	C	1AF540
 single	00834780	15	service_inventory_auto_actions	C	8347C0 834F00 835180 8360B0
 single	008347C0	14	service_inventory_combinations	C	834800 834A20
 single	00834800	133	combine_preferred_pairs_and_stacks	C	8360C0 834E60 836BD0
-single	00834A20	269	combine_char_specific_items	left	834E60
+single	00834A20	269	combine_char_specific_items	C	834E60
 single	00834E60	39	combine_inventory_pair	C	
 single	00834F00	159	use_status_recovery_items	C	8360C0
 single	00835180	96	use_percent_recovery_items	C	8360C0
@@ -12884,7 +12884,7 @@ submain	00345020	81	draw_object_shadow	C	1B6980
 submain	00345170	38	draw_enemy_shadow	C	
 submain	00345210	94	draw_character_and_held_item	C	1AE9C0 1B6980 343E10
 submain	00345390	57	draw_online_players_and_shadows	C	345020 345170 3479E0 345210
-submain	00345480	103	Camera_SetDefaults	left	18F0E0 1AE9C0 345740
+submain	00345480	103	Camera_SetDefaults	C	18F0E0 1AE9C0 345740
 submain	00345620	72	Camera_MoveAndAim	C	18F7C0 340210 1913A0 345740
 submain	00345740	45	Camera_SendToRenderer	C	18F0E0 1AE9C0 345870
 submain	00345800	25	Camera_SetFixedView	C	18F0E0 190A40 1AE9C0
@@ -12921,15 +12921,15 @@ submain	00347950	17	Movie_FreeGsMemory	C	19C020
 submain	003479A0	13	func_003479A0	C	
 submain	003479E0	116	func_003479E0	C	1AE9C0 348680 347BB0 348880 18C9A0 197330
 submain	00347BB0	107	draw_drop_shadow	C	17F878 190ED0 347D60
-submain	00347D60	581	func_00347D60	left	17E868 17E7E8 17E968 17FAD0
+submain	00347D60	581	func_00347D60	C	17E868 17E7E8 17E968 17FAD0
 submain	00348680	128	open_shadow_packet	C	
-submain	00348880	326	func_00348880	left	
+submain	00348880	326	func_00348880	C	
 submain	00348DA0	2	Vram_DeleteAllTextures	C	19E4B0
 submain	00348DB0	44	alloc_movie_gs_memory	C	1B6980 1B9140 19C020 19BF60
 submain	00348E60	23	release_movie_gs_memory	C	19C020 3478F0
 submain	00348EC0	107	build_movie_upload_packet	C	
 submain	00349070	30	point_movie_upload_at_frame	C	
-submain	003490F0	174	build_movie_sprite_packet	left	
+submain	003490F0	174	build_movie_sprite_packet	C	
 submain	003493B0	95	rebuild_movie_packets	C	107D08 348EC0 3490F0
 submain	00349530	83	upload_and_draw_movie_frame	C	3493B0 349070 1145E0 18D0E0 103448 1131C8 1937B0
 submain	00349680	32	draw_movie_frame	C	3493B0 349530
@@ -12991,7 +12991,7 @@ submain	0034D610	53	func_0034D610	C
 submain	0034D6F0	40	are_all_items_found	C	
 submain	0034D790	72	get_play_time_factor	C	
 submain	0034D8B0	66	copy_record_log	C	107D08
-submain	0034D9C0	385	func_0034D9C0	left	107D08 34D6F0 34DFD0
+submain	0034D9C0	385	func_0034D9C0	C	107D08 34D6F0 34DFD0
 submain	0034DFD0	122	add_found_documents_to_save	C	107D08
 submain	0034E1C0	518	capture_game_state	C	107D08 107B50
 submain	0034E9E0	119	restore_saved_players	C	107B50

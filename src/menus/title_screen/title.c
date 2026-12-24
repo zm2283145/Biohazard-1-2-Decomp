@@ -3994,17 +3994,18 @@ void reset_character_wheel(TitleWork *w, SelectWork *s) {
 }
 #pragma pop
 
-#ifdef NON_MATCHING   /* not matching */
+/* match: level 4, as File 2's func_0055B3B0 and NETWK's init_char_carousel (the same code). */
+#pragma push
+#pragma optimization_level 4
 /* Starts a turn of the character wheel (sub 0: to the right).
    File 1 only. */
 void start_character_wheel_turn(TitleWork *w, SelectWork *s) {
+    s32 i;
     s32 last = 7;
     s32 n;
-    s32 i;
-    s32 from;
     s32 to;
+    UiElem *e;
     f32 d;
-    f32 right = 0x28A;
 
     if (s->extraCount != 0) {
         last = 8;
@@ -4013,33 +4014,35 @@ void start_character_wheel_turn(TitleWork *w, SelectWork *s) {
         n = 8;
     }
     for (i = 0; i < n; i++) {
-        from = s->wheel[i];
         if (s->sub == 0) {
-            to = from + 1;
+            to = s->wheel[i] + 1;
             if (last < to) {
                 to = 0;
             }
         } else {
-            to = from - 1;
+            to = s->wheel[i] - 1;
             if (to < 0) {
                 to = last;
             }
         }
-        s->cfx[i] = D_005594F0[from][0];
+        s->cfx[i] = D_005594F0[s->wheel[i]][0];
         s->ctx[i] = D_005594F0[to][0];
         s->cangle[i] = 0;
+        /* match: the wheel's pictures are counted from elems[128], entry i at 9: `i + 9` stays a sum of its own
+           (elems[128 + (i + 9)] folds to i + 137: two words differ) */
+        e = &s->elems[128] + (i + 9);
         if (s->sub == 0) {
             if (s->wheel[i] == last) {
+                d = (650.0f + e->w - s->cfx[i]) + (s->ctx[i] + e->w);
                 s->unk7 = 1;
-                d = (right + s->elems[137 + i].w - s->cfx[i]) + (s->ctx[i] + s->elems[137 + i].w);
             } else {
                 d = s->ctx[i] - s->cfx[i];
             }
             s->cdx[i] = 2.0f * (d / 8.0f);
         } else {
             if (s->wheel[i] == 0) {
+                d = s->cfx[i] + ((650.0f - s->ctx[i]) + e->w);
                 s->unk7 = 1;
-                d = s->cfx[i] + ((right - s->ctx[i]) + s->elems[137 + i].w);
             } else {
                 d = s->cfx[i] - s->ctx[i];
             }
@@ -4050,7 +4053,7 @@ void start_character_wheel_turn(TitleWork *w, SelectWork *s) {
     s->elems[151].visible = 0;
     s->elems[152].visible = 0;
 }
-#endif
+#pragma pop
 
 
 extern s16 D_00559520[2][5];    /* the costume arrows' places */

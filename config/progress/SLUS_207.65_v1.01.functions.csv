@@ -32,9 +32,7 @@ submain,0x377be0,64,original
 submain,0x377c20,528,original
 submain,0x377e30,480,original
 submain,0x378010,2544,original
-submain,0x378a00,640,original
 submain,0x378c80,1632,original
-submain,0x379650,720,original
 submain,0x379920,448,original
 submain,0x379ae0,368,original
 submain,0x37aa80,96,original
@@ -75,7 +73,6 @@ demo,0x579110,304,original
 demo,0x579240,304,original
 demo,0x579cb0,928,original
 demo,0x57c390,112,original
-demo,0x57d000,1904,original
 demo,0x57dd70,544,original
 demo,0x57df90,1088,original
 demo,0x57e3d0,1408,original
@@ -95,7 +92,6 @@ demo,0x581540,176,original
 demo,0x5816f0,2352,original
 demo,0x582100,2752,original
 demo,0x583d10,1056,original
-demo,0x5844e0,480,original
 demo,0x5846c0,608,original
 demo,0x584c60,2640,original
 demo,0x5856b0,2192,original
@@ -996,7 +992,6 @@ single,0x8120c0,176,original
 single,0x812170,320,original
 single,0x812460,224,original
 single,0x812ef0,480,original
-single,0x815bc0,288,original
 single,0x815df0,64,original
 single,0x815e70,400,original
 single,0x816810,128,original
@@ -1024,7 +1019,6 @@ single,0x8232b0,416,original
 single,0x823cf0,1072,original
 single,0x824250,752,original
 single,0x824690,336,original
-single,0x824a80,1088,original
 single,0x824ec0,160,original
 single,0x824f60,640,original
 single,0x825740,512,original
@@ -1728,7 +1722,6 @@ main,0x1d1860,272,original
 main,0x1d1970,48,original
 main,0x1d19a0,208,original
 main,0x1d20e0,528,original
-main,0x1d23a0,816,original
 main,0x1d2cc0,448,original
 main,0x1d3430,128,original
 main,0x1d3580,208,original

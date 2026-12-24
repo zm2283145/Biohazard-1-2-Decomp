@@ -35,9 +35,10 @@ extern u16 D_0048B9BC[];
 extern u16 D_0048B9BE[];
 extern s8 D_0023BD84;
 extern s8 D_0023BD85;
-extern u32 D_006D6150[];
+extern u16 gOptionsRoom[];
+extern s32 D_006D6150[];
 extern EnemySet gEnemySets[];
-#define BIT(a, n) ((1 << ((n) & 0x1F)) & (a)[(n) >> 5])
+#define BIT(a, n) ((1 << ((n) & 0x1F)) & (a)[(u32)(n) >> 5])
 void func_001B1E70(void);
 
 /* Takes the game's work memory (again), with room for count entries.
@@ -173,80 +174,143 @@ void trim_model_part_arena_tail(void) {
 /* The enemy kinds (and their models) the room's enemy sets have now, for the two enemy groups:
    the lists before are kept in prev*, and D_0023BD84/5 say the group's table changed.
    File 1 only. */
-#ifdef NON_MATCHING   /* two unrolled passes in the original */
+#ifndef VERSION_F2
+/* Whether enemy type `type` shares its models (its bit in D_006D6150), as 0 or 1.
+   File 1 only. */
+inline s8 EnemyType_SharesModels(s32 type) {
+    return BIT(D_006D6150, type) != 0;
+}
+
+/* The enemy kinds (and their models) the room's enemy sets have now, for the two enemy groups:
+   the lists before are kept in prev*, and D_0023BD84/5 say the group's table changed.
+   File 1 only. */
 void func_001B1E70(void) {
-    u16 id = gOptions.room;
-    u16 cur;
-    u16 model;
-    EnemySet *e;
+    u16 room;
+    s32 count;
     s32 nk;
     s32 nm;
-    s32 n = gGame.enemySetCount;
+    EnemySet *e;
+    s32 type0;
+    u16 *area0;
+    u16 cur;
+    s32 type1;
+    u16 *area1;
+    u16 id;
     s32 i;
     s32 j;
     s32 found;
-    s32 g;
 
-    for (g = 0; g < 2; g++) {
-        cur = g == 0 ? D_0048B7B0[id] : D_0048B8B0[id];
-        if (cur != (g == 0 ? D_0048B9BC[0] : D_0048B9BE[0])) {
-            if (g == 0) {
-                D_0023BD84 = 1;
-            } else {
-                D_0023BD85 = 1;
-            }
+    id = gOptions.room;
+    cur = D_0048AC10.areaA[id];
+    if (cur != D_0048AC10.prevType[0]) {
+        D_0023BD84 = 1;
+    }
+    for (i = 31; i >= 0; i--) {
+        D_0048A810.prevKinds[0][i] = D_0048A810.kinds[0][i];
+        D_0048A810.prevModels[0][i] = D_0048A810.models[0][i];
+        D_0048A810.kinds[0][i] = -1;
+        D_0048A810.models[0][i] = -1;
+    }
+    type0 = D_0048AC10.type[0];
+    nk = 0;
+    nm = 0;
+    for (e = gEnemySets, i = 0, area0 = &D_0048AC10.areaA[id], room = gOptionsRoom[0],
+         count = gGame.enemySetCount;
+         i < count; i++, e++) {
+        if (EnemyType_SharesModels(e->type) == 0 || e->type != type0) {
+            continue;
         }
-        for (i = 31; i >= 0; i--) {
-            D_0048A810.prevKinds[g][i] = D_0048A810.kinds[g][i];
-            D_0048A810.prevModels[g][i] = D_0048A810.models[g][i];
-            D_0048A810.kinds[g][i] = -1;
-            D_0048A810.models[g][i] = -1;
+        if (D_0048AC10.areaA[e->room] != *area0) {
+            continue;
         }
-        nk = 0;
-        nm = 0;
-        for (i = 0, e = gEnemySets; i < n; i++, e++) {
-            if (!BIT(D_006D6150, e->type) || e->type != (g == 0 ? D_0048B9B0[0] : D_0048B9B2[0])) {
-                continue;
-            }
-            if (g == 0) {
-                if (D_0048AC10.areaA[e->room] != D_0048AC10.areaA[id]) {
-                    continue;
-                }
-            } else if (D_0048AC10.areaB[e->room] != D_0048AC10.areaB[id]) {
-                continue;
-            }
-            if (e->always == 0 && e->room != id) {
-                continue;
-            }
-            if (!BIT(D_0048AC10.flags, e->flag)) {
-                continue;
-            }
+        if (e->always == 0 && e->room != room) {
+            continue;
+        }
+        if (!(D_0048AC10.flags[(u32)e->flag >> 5] & (1 << (e->flag & 0x1F)))) {
+            continue;
+        }
+        if (nk == 0) {
+            D_0048A810.kinds[0][nk++] = e->variant;
+        } else {
             found = 0;
             for (j = 0; j < nk; j++) {
-                if (D_0048A810.kinds[g][j] == e->variant) {
+                if (D_0048A810.kinds[0][j] == e->variant) {
                     found = 1;
                 }
             }
             if (found == 0) {
-                D_0048A810.kinds[g][nk++] = e->variant;
+                D_0048A810.kinds[0][nk++] = e->variant;
             }
-            model = g == 0 ? D_0048AC10.modelA[D_0048AC10.areaA[id]] : D_0048AC10.modelB[D_0048AC10.areaB[id]];
+        }
+        if (nm == 0) {
+            D_0048A810.models[0][nm++] = D_0048AC10.modelA[*area0];
+        } else {
             found = 0;
             for (j = 0; j < nm; j++) {
-                if (D_0048A810.models[g][j] == model) {
+                if (D_0048A810.models[0][j] == D_0048AC10.modelA[*area0]) {
                     found = 1;
                 }
             }
             if (found == 0) {
-                D_0048A810.models[g][nm++] = model;
+                D_0048A810.models[0][nm++] = D_0048AC10.modelA[*area0];
             }
         }
-        if (g == 0) {
-            D_0048B9BC[0] = cur;
+    }
+    D_0048AC10.prevType[0] = cur;
+    cur = D_0048AC10.areaB[room];
+    if (cur != D_0048AC10.prevType[1]) {
+        D_0023BD85 = 1;
+    }
+    for (i = 31; i >= 0; i--) {
+        D_0048A810.prevKinds[1][i] = D_0048A810.kinds[1][i];
+        D_0048A810.prevModels[1][i] = D_0048A810.models[1][i];
+        D_0048A810.kinds[1][i] = -1;
+        D_0048A810.models[1][i] = -1;
+    }
+    type1 = D_0048AC10.type[1];
+    nk = 0;
+    nm = 0;
+    for (e = gEnemySets, i = 0, area1 = &D_0048AC10.areaB[id]; i < count; i++, e++) {
+        if (EnemyType_SharesModels(e->type) == 0 || e->type != type1) {
+            continue;
+        }
+        if (D_0048AC10.areaB[e->room] != *area1) {
+            continue;
+        }
+        if (e->always == 0 && e->room != room) {
+            continue;
+        }
+        if (!(D_0048AC10.flags[(u32)e->flag >> 5] & (1 << (e->flag & 0x1F)))) {
+            continue;
+        }
+        if (nk == 0) {
+            D_0048A810.kinds[1][nk++] = e->variant;
         } else {
-            D_0048B9BE[0] = cur;
+            found = 0;
+            for (j = 0; j < nk; j++) {
+                if (D_0048A810.kinds[1][j] == e->variant) {
+                    found = 1;
+                }
+            }
+            if (found == 0) {
+                D_0048A810.kinds[1][nk++] = e->variant;
+            }
+        }
+        if (nm == 0) {
+            D_0048A810.models[1][nm++] = D_0048AC10.modelB[*area1];
+        } else {
+            found = 0;
+            for (j = 0; j < nm; j++) {
+                if (D_0048A810.models[1][j] == D_0048AC10.modelB[*area1]) {
+                    found = 1;
+                }
+            }
+            if (found == 0) {
+                D_0048A810.models[1][nm++] = D_0048AC10.modelB[*area1];
+            }
         }
     }
+    D_0048AC10.prevType[1] = cur;
 }
 #endif
 
