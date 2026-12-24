@@ -8504,7 +8504,7 @@ game,func_0062E6E0,0x62e6e0,944,original,,False,False,True
 game,accumulate_aligned_root_translation,0x62ea90,516,shared,src/game/enemies/scissortail/scissortail_8.c,False,False,True
 game,func_0062ECA0,0x62eca0,244,version,src/game/enemies/licker/licker_steps_f2.c,False,False,True
 game,func_0062EDA0,0x62eda0,860,original,,False,False,True
-game,func_0062F100,0x62f100,2352,original,,False,False,True
+game,Scissortail_FollowSurfaceEdge,0x62f100,2352,shared,src/game/enemies/scissortail/scissortail_4.c,False,False,True
 game,func_0062FA30,0x62fa30,796,original,,False,False,True
 game,Scissortail_ProbeNearestWall,0x62fd50,628,shared,src/game/enemies/scissortail/wall_probe.c,False,False,True
 game,func_0062FFD0,0x62ffd0,652,original,,False,False,True

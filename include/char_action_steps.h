@@ -29,27 +29,27 @@ void func_0064A660(void);
 void actor_dispatch_noop(void);
 
 /* Action 5, paired motions. */
-void update_actor_paired_contact_response_phases_and_partner_signals_candidate(DrawObjFull *o);
+void Char_StepPairedGrab3(DrawObjFull *o);
 void update_paired_actor_response_with_orientation_banks_terminal_loops_and_partner_offsets_candidate(DrawObjFull *o);
 void update_paired_response_wait62_active63_and_release4_sequence_candidate(DrawObjFull *o);
 void update_paired_timed_turn_wait62_response_with_three_release_branches_candidate(DrawObjFull *o);
-void func_00612710(DrawObjFull *o);
-void func_006180F0(DrawObjFull *o);
-void func_00612210(DrawObjFull *o);
-void func_00611B80(DrawObjFull *o);
+void Char_StepPairedGrab5(DrawObjFull *o);
+void Char_StepPairedGrab6(DrawObjFull *o);
+void Char_StepPairedGrab7(DrawObjFull *o);
+void Char_StepPairedGrab8(DrawObjFull *o);
 void update_paired_directional_health_escape_and_terminal_motion_variants_candidate(DrawObjFull *o);
-void update_paired_same_yaw_two62_stages_then63_release_candidate(DrawObjFull *o);
-void update_paired_opposite_yaw_one62_stage_then63_terminal_candidate(DrawObjFull *o);
+void Char_StepPairedGrab11(DrawObjFull *o);
+void Char_StepPairedGrab12(DrawObjFull *o);
 void func_006110B0(DrawObjFull *o);
-void func_00612EF0(DrawObjFull *o);
-void func_00613480(DrawObjFull *o);
-void update_paired_opposite_yaw_joint_alignment_then_recoil_and_directional_release_candidate(DrawObjFull *o);
+void Char_StepPairedGrab17(DrawObjFull *o);
+void Char_StepPairedGrab19(DrawObjFull *o);
+void Char_StepPairedGrab18(DrawObjFull *o);
 void func_006178C0(DrawObjFull *o);
-void update_paired_directional_offset_interpolation_yaw_and_health_events_candidate(DrawObjFull *o);
-void update_paired_same_yaw_two_descriptor_ground3_release_candidate(DrawObjFull *o);
+void Char_StepPairedGrab23(DrawObjFull *o);
+void Char_StepPairedGrab21(DrawObjFull *o);
 void func_00615CC0(DrawObjFull *o);
 void func_006168B0(DrawObjFull *o);
-void func_00617440(DrawObjFull *o);
+void Char_StepPairedGrab26(DrawObjFull *o);
 #else
 
 /* Actions. */

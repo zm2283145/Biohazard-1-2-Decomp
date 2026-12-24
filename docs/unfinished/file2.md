@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-996 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+995 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -159,7 +159,7 @@ One folder or file per enemy, and what they share.
 | `Dog_PitchToSlope` | `game` 005DEF10 | 198 | [dog_f2.c](../../src/game/enemies/dog/dog_f2.c) | As in the other game: Pitches rot[0] to the floor's slope 60 units ahead while the dog moves |
 | `func_00604870` | `game` 00612AE0 | 198 | [targeting_3.c](../../src/game/enemies/targeting/targeting_3.c) | Called by Enemy\_UpdatePlayerInterest. Calls func\_00612FE0, func\_00612E00, func\_00613180 |
 | `func_005EC680` | `game` 005EC680 | 199 | [alpha_hunter_door_and_stagger.c](../../src/game/enemies/alpha_hunter/alpha_hunter_door_and_stagger.c) | Calls AlphaHunter\_ChangeMotionF2, tick\_actor\_animation\_tracks\_candidate, AlphaHunter\_ChangeAction |
-| `func_0062FA30` | `game` 0062FA30 | 199 | [licker_steps_f2.c](../../src/game/enemies/licker/licker_steps_f2.c) | Called by Scissortail\_WalkRoute, func\_0062AAB0, func\_0062AC70. Calls Grid\_ShortenSegment, heading\_to\_target\_aligned, S16\_ClampAbs |
+| `func_0062FA30` | `game` 0062FA30 | 199 | [scissortail_4.c](../../src/game/enemies/scissortail/scissortail_4.c) | Called by Scissortail\_WalkRoute, func\_0062AAB0, func\_0062AC70. Calls Grid\_ShortenSegment, heading\_to\_target\_aligned, S16\_ClampAbs |
 | `func_006F04C0` | `game` 006F04C0 | 199 | [common_update.c](../../src/game/enemies/common_update/common_update.c) | Called by Enemy\_WriteRouteMsg59, Enemy\_WritePlaceActionMsg60, Enemy\_WriteTargetActionMsg87 |
 | `func_0069E9E0` | `game` 0069E9E0 | 200 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Called by Caterpillar\_WaitThenAppear, Caterpillar\_WaitThenRaise, Caterpillar\_WaitBeforeNextMove. Calls Caterpillar\_IsRoomOwner, Caterpillar\_SetGoalToNearestNode, Caterpillar\_TryCloseAttack |
 | `func_005E6D50` | `game` 005E6D50 | 205 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Calls activate\_actor\_animation\_track\_banks, Enemy\_TurnYawLimited, tick\_actor\_animation\_tracks\_candidate |
@@ -216,7 +216,6 @@ One folder or file per enemy, and what they share.
 | `func_0061E660` | `game` 0061E660 | 512 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
 | `func_00658830` | `game` 00669C30 | 515 | [g_mutant_set_motion_f2.c](../../src/game/enemies/g_mutant/g_mutant_set_motion_f2.c) | Called by func\_00666FE0 |
 | `func_0069BB50` | `game` 0069BB50 | 526 | [caterpillar_wait_and_hurt_f2.c](../../src/game/enemies/caterpillar/caterpillar_wait_and_hurt_f2.c) | Calls Caterpillar\_IsRoomOwner, Thing\_IsInView, Nav\_NeighbourToward |
-| `func_0062F100` | `game` 0062F100 | 588 | [licker_steps_f2.c](../../src/game/enemies/licker/licker_steps_f2.c) | Called by func\_00629A80. Calls probe\_sideways\_and\_turn, Grid\_ShortenSegment, Enemy\_ForgetTargets |
 | `func_0069FE70` | `game` 0069FE70 | 598 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Called by func\_006985B0. Calls Char\_FindFloor, Thing\_RotateVector |
 | `func_0061EE60` | `game` 0061EE60 | 660 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
 | `func_00619180` | `game` 00619180 | 689 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |

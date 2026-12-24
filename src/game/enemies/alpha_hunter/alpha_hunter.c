@@ -15,6 +15,9 @@
 #include "job.h"
 #include "relation.h"
 #include "alpha_hunter.h"
+#ifdef VERSION_F1
+#include "alpha_hunter_door_f1.h"
+#endif
 
 extern void (*jtbl_006DAEB0[])(Thing *t);
 extern void (*jtbl_006DAEE0[])(Thing *t);
@@ -366,3 +369,159 @@ void AlphaHunter_RunEntranceAction(Thing *t) {
 void AlphaHunter_RunResetAction(Thing *t) {
     (&jtbl_23AB48)[t->act[1]](t);
 }
+
+#ifdef VERSION_F1
+/* Action 7, step 0: places the alpha hunter at its room door, plays the door-opening or waiting motion for that door
+   kind, and enters idle or roam once inside.
+   File 1 only. */
+void AlphaHunter_StepDoor(Thing *t) {
+    AlphaHunterDoorView *v = (AlphaHunterDoorView *)t;
+    s32 id;
+    s32 status;
+
+    t->moveFlags = 0xF;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x201;
+    t->noFloor = 0;
+    switch (t->act[2]) {
+    case 0:
+        v->active1 = 1;
+        v->doorActive = 0;
+        v->doorKind = 0;
+        id = D_0071A054[t->set * 0x60];
+        dispatch_interaction_update_mode_zero_through_five_adapter_candidate(1, id, (DrawObjFull *)t);
+        t->rot[1] = v->doorYaw;
+        *(AlphaHunterVec3 *)t->pos = v->doorPos;
+        if (v->doorActive != 0) {
+            switch (v->doorKind) {
+            default:
+                return;
+            case 0:
+                break;
+            case 7:
+                t->act[2] = 1;
+                t->timer1 = 30;
+                AlphaHunter_ChangeMotionNoBlend(t, 1);
+                activate_actor_animation_track_banks(t);
+                break;
+            case 0x1A:
+            case 0x29:
+                switch (classify_interaction_status_from_room_masks_and_scene_slot_state_candidate((u8)id)) {
+                case 1:
+                case 6:
+                    t->act[2] = 1;
+                    t->timer1 = 30;
+                    AlphaHunter_ChangeMotionNoBlend(t, 1);
+                    activate_actor_animation_track_banks(t);
+                    break;
+                case 5:
+                    t->act[2] = 2;
+                    AlphaHunter_ChangeMotionNoBlend(t, 0);
+                    activate_actor_animation_track_banks(t);
+                    break;
+                case 4:
+                    t->act[2] = 3;
+                    t->timer1 = 30;
+                    Actor_StartDoorModelProgram(t, v->doorModel);
+                    AlphaHunter_ChangeMotionNoBlend(t, 0);
+                    activate_actor_animation_track_banks(t);
+                    break;
+                default:
+                    t->act[2] = 4;
+                    AlphaHunter_ChangeMotionNoBlend(t, 0x12);
+                    activate_actor_animation_track_banks(t);
+                    v->contactFlag &= ~1;
+                    break;
+                }
+                break;
+            case 1:
+            case 3:
+            case 2:
+            case 4:
+            case 5:
+            case 6:
+            case 0x27:
+            case 0x28:
+                t->act[2] = 4;
+                AlphaHunter_ChangeMotionNoBlend(t, 0x12);
+                activate_actor_animation_track_banks(t);
+                v->contactFlag &= ~1;
+                break;
+            }
+        }
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->timer1 <= 0) {
+            AlphaHunter_StartIdleOrRoam(t);
+        }
+        break;
+    case 2:
+        switch (classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(D_0071A054[t->set * 0x60])) {
+        case 1:
+        case 6:
+            t->act[2] = 1;
+            t->timer1 = 30;
+            AlphaHunter_ChangeMotion(t, 1);
+            activate_actor_animation_track_banks(t);
+            break;
+        case 4:
+            t->act[2] = 3;
+            t->timer1 = 30;
+            Actor_StartDoorModelProgram(t, v->doorModel);
+            AlphaHunter_ChangeMotion(t, 0);
+            activate_actor_animation_track_banks(t);
+            break;
+        case 5:
+            break;
+        }
+        break;
+    case 3:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->timer1 <= 0) {
+            t->act[2] = 1;
+            t->timer1 = 30;
+            AlphaHunter_ChangeMotion(t, 1);
+            activate_actor_animation_track_banks(t);
+        }
+        break;
+    case 4:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        v->doorActive = 0;
+        v->doorKind = 0;
+        id = D_0071A054[t->set * 0x60];
+        dispatch_interaction_update_mode_zero_through_five_adapter_candidate(1, id, (DrawObjFull *)t);
+        t->rot[1] = v->doorYaw;
+        *(AlphaHunterVec3 *)t->pos = v->doorPos;
+        status = classify_interaction_status_from_room_masks_and_scene_slot_state_candidate((u8)id);
+        if (status == 1 || status == 6) {
+            t->act[2]++;
+            v->contactFlag |= 1;
+        } else if (v->doorActive != 0) {
+            switch (v->doorKind) {
+            case 7:
+                t->act[2]++;
+                v->contactFlag |= 1;
+                break;
+            }
+        }
+        break;
+    case 5:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) == 1) {
+            t->act[2]++;
+            t->timer1 = 30;
+            AlphaHunter_ChangeMotion(t, 0);
+            activate_actor_animation_track_banks(t);
+        }
+        break;
+    case 6:
+        if (--t->timer1 <= 0) {
+            t->act[2] = 1;
+            t->timer1 = 30;
+            AlphaHunter_ChangeMotion(t, 1);
+            activate_actor_animation_track_banks(t);
+        }
+        break;
+    }
+}
+#endif

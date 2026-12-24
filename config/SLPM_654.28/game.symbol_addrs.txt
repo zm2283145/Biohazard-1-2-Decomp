@@ -3503,7 +3503,8 @@ AlphaHunter_RunEntranceAction = 0x005E2320; // type:func
 // src: BEHAVIOUR sets its heading and position from stored values and plays motion 1 for 30 frames; that it is a door is unproven
 AlphaHunter_AppearAtStoredPlace = 0x005E28B0; // type:func guess
 // src: COMMUNITY unverified community label (high)
-tick_actor_60f710_primary_seven_endpoint_or_point_selected_interaction_candidate = 0x005E29E0; // type:func
+// src: BEHAVIOUR (action 7 step 3: resolves a linked door or trigger endpoint and enters the room)
+AlphaHunter_StepLinkedDoor = 0x005E29E0; // type:func
 // src: BEHAVIOUR picks hurt step 0, 1, 2 or (in the air) 3 by hit strength (the community label was select_actor_60f710_primary_three_soft)
 AlphaHunter_StartHurt = 0x005E3590; // type:func
 // src: BEHAVIOUR answers a hit on the alpha hunter (AlphaHunter_Update calls it while a hit is pending), like Crow_TakeHit
@@ -3633,7 +3634,8 @@ Licker_PickStepVariant = 0x005F0730; // type:func
 // src: BEHAVIOUR probes ahead along velocity and moves the licker onto a hit wall
 Licker_StepOntoWallAhead = 0x005F11F0; // type:func
 // src: COMMUNITY unverified community label (high)
-probe_actor_61c3e0_surface_basis_boundaries_and_three_segment_continuation_candidate = 0x005F15A0; // type:func
+// src: BEHAVIOUR (probes floor/ceiling bounds and three wall segments to wrap around or leave a surface edge)
+Licker_FollowSurfaceEdge = 0x005F15A0; // type:func
 // src: BEHAVIOUR the same code as GiantBee_SteerOffSurface: turns the licker aside when its path leaves the height range on the floor or meets a wall
 Licker_SteerOffSurface = 0x005F1D90; // type:func
 // src: BEHAVIOUR Looks for a surface to hold on to: casts four short lines out from the licker (by the table), keeps the nearest wall, floor or ceiling hit, and returns how far it must turn to face it.
@@ -4060,7 +4062,8 @@ Enemy_IsInterestedInPlayerTarget = 0x0060F2D0; // type:func
 // src: BEHAVIOUR action 5 of a character: sets flags and runs the step from the table (the community label was actor_action_five_secondary_dispatch)
 Actor_RunActionFive = 0x0060F340; // type:func
 // src: COMMUNITY unverified community label (high)
-update_actor_paired_contact_response_phases_and_partner_signals_candidate = 0x0060F3F0; // type:func
+// src: BEHAVIOUR (action 5 paired grab response 3: aligns to licker facing angle and releases or knocks out)
+Char_StepPairedGrab3 = 0x0060F3F0; // type:func
 // src: COMMUNITY unverified community label (high)
 update_paired_actor_response_with_orientation_banks_terminal_loops_and_partner_offsets_candidate = 0x0060FBA0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -4068,17 +4071,22 @@ update_paired_response_wait62_active63_and_release4_sequence_candidate = 0x00610
 // src: COMMUNITY unverified community label (high)
 update_paired_timed_turn_wait62_response_with_three_release_branches_candidate = 0x00613AD0; // type:func
 // src: COMMUNITY unverified community label (high)
-update_paired_same_yaw_two62_stages_then63_release_candidate = 0x006142B0; // type:func
+// src: BEHAVIOUR (action 5 paired grab response 11: steps through two 0x62 stages at partner yaw then releases)
+Char_StepPairedGrab11 = 0x006142B0; // type:func
 // src: COMMUNITY unverified community label (high)
-update_paired_opposite_yaw_one62_stage_then63_terminal_candidate = 0x006149F0; // type:func
+// src: BEHAVIOUR (action 5 paired grab response 12: faces partner across one 0x62 stage then finishes or releases)
+Char_StepPairedGrab12 = 0x006149F0; // type:func
 // src: COMMUNITY unverified community label (high)
-update_paired_opposite_yaw_joint_alignment_then_recoil_and_directional_release_candidate = 0x00615080; // type:func
+// src: BEHAVIOUR (action 5 paired grab response 18: aligns to joint 29 opposite partner then recoils and knocks down)
+Char_StepPairedGrab18 = 0x00615080; // type:func
 // src: COMMUNITY unverified community label (high)
-update_paired_same_yaw_two_descriptor_ground3_release_candidate = 0x00615840; // type:func
+// src: BEHAVIOUR (action 5 paired grab response 21: plays paired motion at partner yaw and releases by floor kind)
+Char_StepPairedGrab21 = 0x00615840; // type:func
 // src: COMMUNITY unverified community label (high)
 update_paired_directional_health_escape_and_terminal_motion_variants_candidate = 0x00618750; // type:func
 // src: COMMUNITY unverified community label (high)
-update_paired_directional_offset_interpolation_yaw_and_health_events_candidate = 0x00618F60; // type:func
+// src: BEHAVIOUR (action 5 paired grab response 23: picks front or back offset and eases yaw during grab)
+Char_StepPairedGrab23 = 0x00618F60; // type:func
 // src: COMMUNITY unverified community label (high)
 transform_local_offset_by_actor_yaw = 0x00619630; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -6914,7 +6922,8 @@ Licker_FallDownStep = 0x005EEC80; // type:func
 Licker_WaitToComeOutStep = 0x005EF5A0; // type:func
 // src: BEHAVIOUR step 0 of jtbl_006DAE90: turns to face the target, motion 0x12
 AlphaHunter_TurnAroundStep0 = 0x005DFD40; // type:func
-func_005E2340 = 0x005E2340; // type:func
+// src: BEHAVIOUR (action 7 step 0: enters a room through its door slot and starts idle or roam)
+AlphaHunter_StepDoor = 0x005E2340; // type:func
 // src: BEHAVIOUR function: The gamma hunter plays one of two flinching motions and then picks what to do. (C name func_0057C040; table 6D62A0[0]; src/both_games/game/enemies/gamma_hunter/gamma_hunter.c:132)
 GammaHunter_Flinch = 0x0057C040; // type:func
 // src: BEHAVIOUR function: The downed gamma hunter lies there until its wait ends or it is told to get up. (C name func_0057C840; table 6D62B0[0]; src/both_games/game/enemies/gamma_hunter/gamma_hunter.c:185)
@@ -8905,4 +8914,21 @@ GamePhase_ScenarioEnd = 0x005CECA0; // type:func
 GamePhase_ScenarioEndOnline = 0x005CF250; // type:func
 // src: BEHAVIOUR flashes the room's ambient colour offset and pushes fog planes outward over 10 frames, then eases both back over 90 frames
 Effect_UpdateFogFlash = 0x00623570; // type:func
-
+// src: BEHAVIOUR (action 1 step 12: flies between route nodes avoiding walls until a target enters range)
+Crow_RoamFlyStep = 0x005B1900; // type:func
+// src: BEHAVIOUR (probes lower bound and three surface segments to wrap around an edge or return to support)
+Scissortail_FollowSurfaceEdge = 0x00629F70; // type:func
+// src: BEHAVIOUR (action 5 paired grab response 5: blends two grab motions by distance and tracks joint xz)
+Char_StepPairedGrab5 = 0x00612710; // type:func
+// src: BEHAVIOUR (action 5 paired grab response 6: eases into partner-local offset and turns to partner yaw)
+Char_StepPairedGrab6 = 0x006180F0; // type:func
+// src: BEHAVIOUR (action 5 paired grab response 7: plays paired grab and release motions at current pose)
+Char_StepPairedGrab7 = 0x00612210; // type:func
+// src: BEHAVIOUR (action 5 paired grab response 8: eases yaw opposite partner and plays release or escape)
+Char_StepPairedGrab8 = 0x00611B80; // type:func
+// src: BEHAVIOUR (action 5 paired grab response 17: holds elevated yaw offset until signal 0x63 then drops to floor)
+Char_StepPairedGrab17 = 0x00612EF0; // type:func
+// src: BEHAVIOUR (action 5 paired grab response 19: holds partner-offset pose then falls to floor into down action)
+Char_StepPairedGrab19 = 0x00613480; // type:func
+// src: BEHAVIOUR (action 5 paired grab response 26: snaps behind partner at 160 below prevPos y and awaits release)
+Char_StepPairedGrab26 = 0x00617440; // type:func

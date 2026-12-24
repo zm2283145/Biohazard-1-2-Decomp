@@ -28,7 +28,7 @@ void Crow_TakeOffStep(Thing *t);
 /* match: empty parameter list lets Crow_ChaseFlyStep take CrowChaseFlyView * without a cast CSE. */
 void Crow_ChaseFlyStep();
 void Crow_ClimbAwayStep(Thing *t);
-void func_005B1900(Thing *t);
+void Crow_RoamFlyStep(Thing *t);
 
 /* After a hit. */
 void Crow_TakeOffAfterHitStep(Thing *t);

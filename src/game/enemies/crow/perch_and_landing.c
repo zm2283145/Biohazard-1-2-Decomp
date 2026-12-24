@@ -2,6 +2,10 @@
 /* Perching, landing, take-off and recoil steps that both games' crows share. */
 
 #include "crow_actions.h"
+#ifdef VERSION_F1
+#include "crow_roam_f1.h"
+#include "vu0.h"
+#endif
 
 #ifdef VERSION_F2
 /* File 2's crow has its own routines for starting an action (which also handles action 10) and for taking off or
@@ -286,3 +290,138 @@ void Crow_WaitReleaseTakeOff(Thing *t) {
         break;
     }
 }
+
+#ifdef VERSION_F1
+/* Action 1, step 12: flies from route node to route node while banking around walls and holding cruising altitude,
+   switching to chase flight at step 8 as soon as a target enters range.
+   File 1 only. */
+void Crow_RoamFlyStep(Thing *t) {
+    CrowChaseFlyView *c = (CrowChaseFlyView *)t;
+    Thing *target = t->target;
+    s32 flag;
+    Vec3 hit;
+    Vec3 away;
+    Vec3 nrm;
+    s16 step;
+    f32 dx;
+    f32 dz;
+
+    switch (t->act[2]) {
+    default:
+        return;
+    case 0:
+        t->act[2]++;
+        c->noFloor = 1;
+        c->climbVec[0] = 0.0f;
+        c->climbVec[2] = 0.0f;
+        c->climbVec[1] = 3.5f;
+        t->timer2 = 180;
+        if (c->prevAct0 != 1 || c->prevAct1 != 12) {
+            c->prevTurnStep = 0;
+            c->avoidTimer = 0;
+        }
+        Crow_SetMotion(t, 7, 20.0f);
+        activate_actor_animation_track_banks((DrawObjFull *)t);
+        t->nextNode = flGetHierarchySI(t->pos, -1);
+        t->node = t->nextNode;
+        t->nextNode = Nav_NeighbourToward(t->goalPos, t->pos, (s8)t->node, 0, -1, t->rot[1]);
+    case 1:
+        c->pushActive = 1;
+        Crow_MoveByMotionStep(t);
+        c->turnStep = 0;
+        flag = 0;
+        if (c->avoidTimer > 0) {
+            if (--c->avoidTimer <= 0) {
+                c->avoidTimer = 0;
+            }
+            c->turnStep = c->prevTurnStep;
+        } else if (probe_variant_e_forward((DrawObjFull *)t, &nrm.x, &hit.x, 0, 100.0f) != 0) {
+            if ((step = c->prevTurnStep) != 0) {
+                if (step >= 0) {
+                    c->turnStep = gFrameStep * 0x555;
+                } else {
+                    c->turnStep = gFrameStep * -0x555;
+                }
+            } else {
+                Vec3_Scale(&away.x, &nrm.x, 300.0f);
+                func_003404F0(&away.x, &away.x, &hit.x);
+                if ((s16)(func_00346C50(t->pos, &away.x) - t->rot[1]) >= 0) {
+                    c->turnStep = gFrameStep * 0x555;
+                } else {
+                    c->turnStep = gFrameStep * -0x555;
+                }
+            }
+            c->avoidTimer = 4 / gFrameStep;
+        } else {
+            dx = t->goalPos[0] - t->pos[0];
+            dz = t->goalPos[2] - t->pos[2];
+            if (Math_SafeSqrt(dx * dx + dz * dz) <= 125.0f) {
+                t->node = t->nextNode;
+                t->nextNode = Nav_NeighbourToward(t->goalPos, t->pos, (s8)t->node, 0, -1, t->rot[1]);
+            }
+            c->turnStep = S16_ClampAbs(func_00346C50(t->pos, t->goalPos), t->turnSpeed2);
+            c->avoidTimer = 0;
+        }
+        if (c->turnStep > 0) {
+            flag = 2;
+        } else if (c->turnStep < 0) {
+            flag = 1;
+        }
+        t->rot[1] += c->turnStep;
+        c->prevTurnStep = c->turnStep;
+        if (flag != 0) {
+            if ((s8)flag == 1) {
+                if ((t->rot[2] += 0x400) >= 0x2000) {
+                    t->rot[2] = 0x2000;
+                }
+            } else {
+                if ((t->rot[2] -= 0x400) < -0x1FFF) {
+                    t->rot[2] = -0x2000;
+                }
+            }
+        } else if (t->rot[2] > 0) {
+            if ((t->rot[2] -= 0x400) <= 0) {
+                t->rot[2] = 0;
+            }
+        } else {
+            if ((t->rot[2] += 0x400) >= 0) {
+                t->rot[2] = 0;
+            }
+        }
+        flag = 0;
+        if (c->ceilingClamp != 0) {
+            if (D_0047092C[0] - 100.0f > t->pos[1]) {
+                func_003404F0(t->pos, t->pos, c->climbVec);
+                flag = 1;
+            } else if (D_0047092C[0] - 20.0f < t->pos[1]) {
+                Vec3_Sub(t->pos, t->pos, c->climbVec);
+            }
+        } else if (200.0f + c->groundY > t->pos[1] || 200.0f + target->pos[1] >= t->pos[1]) {
+            func_003404F0(t->pos, t->pos, c->climbVec);
+            flag = 1;
+        } else if (250.0f + c->groundY <= t->pos[1]) {
+            Vec3_Sub(t->pos, t->pos, c->climbVec);
+        }
+        if (flag != 0) {
+            if ((t->rot[0] -= 0x400) < -0xFFF) {
+                t->rot[0] = -0x1000;
+            }
+        } else {
+            if ((t->rot[0] += 0x400) >= 0) {
+                t->rot[0] = 0;
+            }
+        }
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
+        if (--t->timer2 <= 0) {
+            t->timer2 = 180;
+            if ((random_number(1) & 0xF) != 0) {
+                spawn_actor_effect_c6_with_random_mode_count_candidate(t, 2);
+            }
+        }
+        if (Thing_PickTarget(t, 0xFA)) {
+            Crow_StartAction(t, 1, 8);
+        }
+        break;
+    }
+}
+#endif

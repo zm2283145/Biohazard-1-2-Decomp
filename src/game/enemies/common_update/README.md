@@ -37,6 +37,19 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_RunFlagAction` | Passes the received flag to the zombie action |
 | `Enemy_IsInterestedInPlayerTarget` | Tells whether the enemy's interest in its target, a player, has reached 4000 (enemy type 1) or 250 (the others) |
 | `Actor_RunActionFive` | Action 5 of a character or NPC: sets its status flags, on the first frame lets go of the direction it kept since the camera cut when this machine plays it, and ... |
+| `Char_StepPairedGrab3` | Action 5, paired grab response 3: eases toward the licker facing angle across frame 12 and releases or knocks the character down |
+| `Char_StepPairedGrab5` | Action 5, paired grab response 5: blends two grab motions by horizontal distance, tracks the partner joint, and releases or knocks the character down |
+| `Char_StepPairedGrab6` | Action 5, paired grab response 6: eases into a partner-relative offset over 8 steps, turns to match the partner, and releases after signal 0x63 |
+| `Char_StepPairedGrab7` | Action 5, paired grab response 7: holds the character in place through a paired grab motion and plays the release motion on signal 0x63 |
+| `Char_StepPairedGrab8` | Action 5, paired grab response 8: eases the character opposite the partner yaw and finishes with either the release or escape motion |
+| `Char_StepPairedGrab11` | Action 5, paired grab response 11: advances through two 0x62 stages at the partner yaw before finishing or releasing on signal 0x63 |
+| `Char_StepPairedGrab12` | Action 5, paired grab response 12: faces the partner across one 0x62 stage before finishing or releasing on signal 0x63 |
+| `Char_StepPairedGrab17` | Action 5, paired grab response 17: holds the character at an elevated yaw offset from the partner until signal 0x63 drops them to the floor |
+| `Char_StepPairedGrab18` | Action 5, paired grab response 18: aligns to partner joint 29 while facing opposite, then recoils downward and knocks the character down |
+| `Char_StepPairedGrab19` | Action 5, paired grab response 19: holds the character at a partner-relative offset and drops them to the floor into action 4 |
+| `Char_StepPairedGrab21` | Action 5, paired grab response 21: runs a paired grab motion at the partner yaw and picks the release step from the floor kind |
+| `Char_StepPairedGrab23` | Action 5, paired grab response 23: chooses the front or back paired grab motion and offset, eases into place, and releases on signal 0x63 |
+| `Char_StepPairedGrab26` | Action 5, paired grab response 26: places the character 160 units below prevPos height at the partner back and releases by floor kind |
 
 ### [common_update_f2.c](common_update_f2.c)
 

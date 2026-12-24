@@ -240,6 +240,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_RestoreStepMotion` | Goes back to the motion of the given step after the licker has changed to another surface |
 | `Licker_GetHeadingToPoint` | Returns the heading from the licker to a point, as seen on the surface it holds on to |
 | `Licker_TakeHit` | Takes a hit, as Dog_TakeHit: frees a player it holds, applies the damage and marks its set dead, then picks the reaction |
+| `Licker_FollowSurfaceEdge` | Probes the floor and ceiling height bounds and three segment steps ahead of a clinging licker, wrapping onto the adjoining surface at step 15 or snapping back ... |
 
 ### [licker_turn_and_hidden_steps.c](licker_turn_and_hidden_steps.c)
 

@@ -26,7 +26,7 @@ EnemyStep D_006D7FB0[14] = {
     Crow_DescendAndLand,
     Crow_ClimbAwayStep,
     Crow_DropAndTakeOff,
-    func_005B1900,
+    Crow_RoamFlyStep,
     Crow_GlideToSentPose,
 };
 

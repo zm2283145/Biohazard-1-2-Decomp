@@ -1795,7 +1795,7 @@ address,size,name,source
 0x5c8260,28,Char_StartStep8,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5c8280,608,,
 0x5c84e0,736,,
-0x5c87c0,96,,
+0x5c87c0,84,AlphaHunter_RunMoveAction,src/game/enemies/alpha_hunter/alpha_hunter_move_action.c
 0x5c8820,148,AlphaHunter_Idle,src/game/enemies/alpha_hunter/alpha_hunter_steps.c
 0x5c88c0,264,AlphaHunter_IdleWatchForTarget,src/game/enemies/alpha_hunter/alpha_hunter.c
 0x5c89d0,384,AlphaHunter_Roam,src/game/enemies/alpha_hunter/alpha_hunter_2.c
@@ -1840,10 +1840,10 @@ address,size,name,source
 0x5cbc60,508,AlphaHunter_WaitForEventFlag,src/game/enemies/alpha_hunter/alpha_hunter_2.c
 0x5cbe60,868,AlphaHunter_RiseAndDropIn,src/game/enemies/alpha_hunter/hops.c
 0x5cc1d0,32,AlphaHunter_RunEntranceAction,src/game/enemies/alpha_hunter/alpha_hunter.c
-0x5cc1f0,1392,,
+0x5cc1f0,1384,AlphaHunter_StepDoor,src/game/enemies/alpha_hunter/alpha_hunter.c
 0x5cc760,276,AlphaHunter_AppearAtStoredPlace,src/game/enemies/alpha_hunter/alpha_hunter_door_and_stagger.c
 0x5cc880,8,AlphaHunter_EntranceStep2,src/game/enemies/alpha_hunter/alpha_hunter_move_action.c
-0x5cc890,1712,,
+0x5cc890,1700,AlphaHunter_StepLinkedDoor,src/game/enemies/alpha_hunter/alpha_hunter_move_action.c
 0x5ccf40,32,,
 0x5ccf60,320,AlphaHunter_ResetStep,src/game/not_sorted_yet/func_005E30B0_f1.c
 0x5cd0a0,944,AlphaHunter_TakeHit,src/game/enemies/alpha_hunter/hops.c
@@ -1976,7 +1976,7 @@ address,size,name,source
 0x5dafe0,440,Licker_ApplyMotionMovement,src/game/enemies/licker/licker_goal_and_heading_f1.c
 0x5db1a0,320,Licker_BuildMatrixAndMove,src/game/enemies/licker/licker_steps_2.c
 0x5db2e0,936,Licker_StepOntoWallAhead,src/game/enemies/licker/licker_steps_2.c
-0x5db690,2032,,
+0x5db690,2028,Licker_FollowSurfaceEdge,src/game/enemies/licker/licker_steps_2.c
 0x5dbe80,704,,
 0x5dc140,628,Licker_ProbeSurfaces,src/game/enemies/licker/probe_surfaces.c
 0x5dc3c0,268,Licker_SnapToSurface,src/game/enemies/licker/licker.c
@@ -2441,7 +2441,7 @@ address,size,name,source
 0x60f6e0,248,retreat_with_motion9_opposite_target,src/game/enemies/scissortail/scissortail_5_f1.c
 0x60f7e0,300,tick_motion_2f,src/game/enemies/scissortail/scissortail.c
 0x60f910,232,tick_motion_2e,src/game/enemies/scissortail/scissortail.c
-0x60fa00,704,,
+0x60fa00,696,Scissortail_StepSurfaceTurn,src/game/enemies/scissortail/reactions.c
 0x60fcc0,376,initialize_surface_alignment_from_cardinal_probe_then_run_timed_motion8_and_reselect_target,src/game/enemies/scissortail/scissortail_9_f1.c
 0x60fe40,456,Scissortail_GoToProbePoint,src/game/enemies/scissortail/actions.c
 0x610010,416,interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_state_tuple,src/game/enemies/scissortail/scissortail_7.c
@@ -2486,7 +2486,7 @@ address,size,name,source
 0x613c60,516,accumulate_aligned_root_translation,src/game/enemies/scissortail/scissortail_8.c
 0x613e70,244,Scissortail_BuildMatrixAndMove,src/game/enemies/scissortail/scissortail_4.c
 0x613f70,848,,
-0x6142c0,2384,,
+0x6142c0,2380,Scissortail_FollowSurfaceEdge,src/game/enemies/scissortail/scissortail_4.c
 0x614c10,768,Scissortail_TurnFromWallAhead,src/game/enemies/scissortail/scissortail_11.c
 0x614f10,640,,
 0x615190,632,Scissortail_PitchToSlope,src/game/enemies/scissortail/actions.c
@@ -2494,7 +2494,7 @@ address,size,name,source
 0x615500,512,Scissortail_ClingToWall,src/game/enemies/scissortail/actions.c
 0x615700,368,probe_sideways_and_turn,src/game/enemies/scissortail/scissortail_11.c
 0x615870,904,Scissortail_CanStepSideways,src/game/enemies/scissortail/scissortail_11.c
-0x615c00,208,,
+0x615c00,204,snap_actor_to_support,src/game/enemies/scissortail/scissortail_2.c
 0x615cd0,156,admit_room_owned_actor_record_flag_then_select_related_target_by_score,src/game/enemies/scissortail/scissortail_5_f1.c
 0x615d70,168,derive_actor_ballistic_duration_from_global_acceleration_height_and_initial_velocity,src/game/enemies/scissortail/scissortail_4.c
 0x615e20,388,select_category_motion_with_previous_state_blend_and_special_initial_frame_policy,src/game/enemies/scissortail/scissortail_4.c

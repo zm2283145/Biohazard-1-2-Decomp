@@ -2607,7 +2607,7 @@ address,size,name,source
 0x67fef0,516,accumulate_aligned_root_translation,src/game/enemies/scissortail/scissortail_8.c
 0x680100,244,func_0062ECA0,src/game/enemies/licker/licker_steps_f2.c
 0x680200,880,,
-0x680570,2384,,
+0x680570,2380,Scissortail_FollowSurfaceEdge,src/game/enemies/scissortail/scissortail_4.c
 0x680ec0,800,,
 0x6811e0,640,,
 0x681460,672,,

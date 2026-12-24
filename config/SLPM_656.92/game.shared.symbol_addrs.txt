@@ -5943,3 +5943,6 @@ D_006DC770 = 0x0071E300;
 D_006E0650 = 0x007213B0;
 D_006E065E = 0x007213BE;
 D_0071A060 = 0x00760660;
+// src: BEHAVIOUR (probes lower bound and three surface segments to wrap around an edge or return to support)
+Scissortail_FollowSurfaceEdge = 0x0062F100; // type:func
+D_00239E2C = 0x00249258;

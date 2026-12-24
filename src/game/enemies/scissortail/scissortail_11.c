@@ -65,7 +65,6 @@ void Scissortail_SetStepTimers(Thing *t);
 s32 Scissortail_TakeHit(Thing *t);
 void Scissortail_BuildMatrixAndMove(Thing *t);
 void func_00629C30(Thing *t);
-void func_00629F70(Thing *t);
 void Scissortail_PitchToSlope(Thing *t);
 s16 heading_to_target_aligned(void *v, f32 *target);
 void hide_c37_actor_and_periodically_request_state_e_under_room_owner_gate_candidate(Thing *t);
@@ -163,7 +162,7 @@ void update_aligned_actor(Thing *t) {
             func_00629C30(t);
             break;
         case 1:
-            func_00629F70(t);
+            Scissortail_FollowSurfaceEdge(t);
             break;
         }
     }
@@ -501,7 +500,7 @@ void select_variant_for_step(Thing *t) {
 /* Looks for a wall a quarter turn to one side of yaw. When there is one it starts step 8 of action 1 (from steps 4 to
    8) or step 3, turning to the other side, and returns 1.
    File 1 only. */
-s32 probe_sideways_and_turn(Thing *t, s32 yaw, s8 side) {
+s32 probe_sideways_and_turn(Thing *t, s16 yaw, s8 side) {
     s32 kind;
     Vec3 dir = D_006DE7B0;
     f32 hit[3];

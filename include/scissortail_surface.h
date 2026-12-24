@@ -55,11 +55,52 @@ extern u8 gEnemySetsDead[];
 extern u8 D_0071A050[];
 
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+/* match: empty parameter list preserves C89 integer promotion while agreeing with definition. */
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s8 alignKind);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void select_terminal_motion(Thing *t);
 /* match: empty parameter list agrees with scissortail_steps.h while taking ScissortailSurfaceView *. */
 void Scissortail_Init();
 s32 Scissortail_CanStepSideways(ScissortailSurfaceView *t, s16 yaw, s8 side, f32 *normal);
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} ScissortailVec3;
+
+typedef struct {
+    u8 pad0[0x38];
+    f32 pos[3];             /* 0x38 */
+    f32 prevPos[3];         /* 0x44 */
+    u8 pad50[0x6C];
+    f32 scale;              /* 0xBC */
+    ScissortailVec3 vel;    /* 0xC0 */
+    u8 padCC[0x454];
+    s16 motion;             /* 0x520 */
+    u8 pad522[ENM_VER(0xC38, 0xC56) - 0x522];
+    u8 curItem;             /* 0xC38 / 0xC56 */
+    u8 skipEdge;            /* 0xC39 */
+    u8 padC3A[ENM_VER(0xD00, 0xD18) - ENM_VER(0xC3A, 0xC58)];
+    ScissortailVec3 refVec; /* 0xD00 / 0xD18 */
+    ScissortailVec3 contact;/* 0xD0C / 0xD24 */
+    f32 alignQuat[4];       /* 0xD18 / 0xD30 */
+    f32 lowerHeight;        /* 0xD28 / 0xD40 */
+    s16 savedMotion;        /* 0xD2C / 0xD44 */
+} ScissortailEdgeView;
+
+extern f32 D_00239E2C;
+extern f32 D_00239E30;
+
+s16 func_00346C50(const f32 *a, const f32 *b);
+void func_003404F0(f32 *out, const f32 *a, const f32 *b);
+void Vec3_Sub(f32 *out, const f32 *a, const f32 *b);
+s32 Grid_ShortenSegment(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
+s32 probe_sideways_and_turn(Thing *t, s16 yaw, s8 side);
+void Enemy_ForgetTargets(Thing *t);
+void snap_actor_to_support();
+void build_direction_pair_quaternion_from_normalized_sum_candidate(f32 *a, f32 *b, f32 *out);
+void func_0062ECA0(Thing *t);
+void Scissortail_FollowSurfaceEdge(Thing *t);
 
 #endif

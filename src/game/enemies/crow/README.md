@@ -91,6 +91,7 @@ Drafts that do not match the game yet: `RandomTenths`, `spawn_actor_effect_c6_wi
 | `Crow_RecoilAndFlyOff` | Slides along glideYaw during the first half of hurt motion 0x12 and reverses direction for the second half, then starts motion 7 from frame 20 and enters ... |
 | `Crow_DiveAndLand` | Dives from motion 0x19, lands on groundY in motions 0x14 and 0x16, and resumes step 8 |
 | `Crow_WaitReleaseTakeOff` | Keeps the crow hidden until its enemy set is released and its start delay runs out, then sets its event flag, starts motion 7 from frame 20, picks a route ... |
+| `Crow_RoamFlyStep` | Action 1, step 12: flies from route node to route node while banking around walls and holding cruising altitude, switching to chase flight at step 8 as soon as ... |
 
 ### [step_tables_f1.c](step_tables_f1.c)
 

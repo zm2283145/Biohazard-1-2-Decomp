@@ -1,5 +1,5 @@
 {
-  "inputs": "68b953e25bec511e78eb010c77517e4735acdf41ed8daa2387e86f964bf18bf9",
+  "inputs": "39b9dfbbbc55efb2e5f6b962fc8dfcf79c471544516c2bfd9a1087553b493066",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "9c6206de4a6f84ae9acc0ddaae542ceb11576c9570bac3bfa6995e57db1cbd76",
-    "audit": "bd658f97956352ec30604382e0e442bf718753a7506e9962022d612fe1239e1a",
+    "report": "76230b5b5485e318f2515d57659d37ef12b52deb6092b1cfa295cc73b3e13d78",
+    "audit": "9e6f1c843b46c8a2fa910652bf4f4005d86d46907c223fd9847cf38dce89f03a",
     "tables": {
       "main": [
         {
@@ -46878,16 +46878,14 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "AlphaHunter_StepDoor",
           "address": 7385216,
-          "size": 32
+          "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "AlphaHunter_StepLinkedDoor",
           "address": 7385248,
-          "size": 32
+          "size": 28
         },
         {
           "name": "Licker_ChangeSurfaceStep",
@@ -81628,8 +81626,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "fabf6e8aaba6c463fa298e4e50f1d0014ab1c25dea6974a14e3be28825c84ea4",
-    "audit": "89f3d97e16326fae5faa62e3170127cb6810db31d1179dd62038054e4c389f81",
+    "report": "0e705779e965b49252ac26700d37d4954f5c9afb3722d19590ca12af2e152c14",
+    "audit": "2db268401307b9f8112a566054845238588a7c87ea6fb2452030c4f5370a28e0",
     "tables": {
       "main": [
         {

@@ -78,8 +78,8 @@ EnemyStep jtbl_006DAF00[5] = {
 
 /* Entering the room. */
 EnemyStep jtbl_006DAF30[4] = {
-    func_005E2340,
+    AlphaHunter_StepDoor,
     AlphaHunter_AppearAtStoredPlace,
     (EnemyStep)AlphaHunter_EntranceStep2,
-    tick_actor_60f710_primary_seven_endpoint_or_point_selected_interaction_candidate,
+    AlphaHunter_StepLinkedDoor,
 };

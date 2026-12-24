@@ -10,12 +10,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [alpha_hunter/](alpha_hunter) | Alpha hunter, MA-124 (type 22) | 117 |
+| [alpha_hunter/](alpha_hunter) | Alpha hunter, MA-124 (type 22) | 119 |
 | [caterpillar/](caterpillar) | Giant caterpillar (type 10) | 72 |
 | [cocoon/](cocoon) | Moth cocoon holding a victim (type 38) | 9 |
 | [common/](common) | What enemies share: distances, picking a target, getting up again | 50 |
-| [common_update/](common_update) | Turning, timers and which machine runs an enemy online | 115 |
-| [crow/](crow) | Crow (type 5) | 50 |
+| [common_update/](common_update) | Turning, timers and which machine runs an enemy online | 128 |
+| [crow/](crow) | Crow (type 5) | 51 |
 | [crowd/](crowd) | Flat zombies that fill out crowds (type 17) | 3 |
 | [dog/](dog) | Cerberus, the zombie dog (type 2) | 92 |
 | [g_mutant/](g_mutant) | G-Mutant (type 29) | 69 |
@@ -24,13 +24,13 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [giant_moth/](giant_moth) | Giant moth (type 9) | 35 |
 | [giant_spider/](giant_spider) | Giant spider (type 7) | 78 |
 | [leechman/](leechman) | Leechman (type 27) | 63 |
-| [licker/](licker) | Licker (type 0) | 125 |
+| [licker/](licker) | Licker (type 0) | 126 |
 | [neptune_shark/](neptune_shark) | Mutant shark Neptune (type 26) | 22 |
 | [placement/](placement) | Placing the room's enemies, and running them every frame | 20 |
 | [queen_leech/](queen_leech) | Queen leech (type 19) | 41 |
 | [regis_licker/](regis_licker) | Regis Licker (type 20) | 35 |
 | [rusted_rods/](rusted_rods) | Cluster of rusted steel rods (type 56) | 14 |
-| [scissortail/](scissortail) | Scissortail (type 36) | 85 |
+| [scissortail/](scissortail) | Scissortail (type 36) | 86 |
 | [severed_arms/](severed_arms) | Pair of severed arms (type 59) | 39 |
 | [targeting/](targeting) | Angles, distances and choosing who to attack | 43 |
 | [tentacle_tip/](tentacle_tip) | Severed tentacle tip (type 55) | 51 |

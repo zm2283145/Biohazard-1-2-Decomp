@@ -14,6 +14,9 @@
 #include "vu0.h"
 #include "enemy_knock.h"
 #include "licker_leap.h"
+#ifdef VERSION_F1
+#include "licker_edge_f1.h"
+#endif
 
 #ifdef VERSION_F2
 /* File 2's own versions of these. */
@@ -1036,5 +1039,166 @@ s32 Licker_TakeHit(Thing *t) {
     t->act[2] = 0;
     t->act[3] = 0;
     return 1;
+}
+
+/* Probes the floor and ceiling height bounds and three segment steps ahead of a clinging licker, wrapping onto the
+   adjoining surface at step 15 or snapping back to its previous spot when support ends.
+   File 1 only. */
+void Licker_FollowSurfaceEdge(Thing *t) {
+    LickerEdgeView *v = (LickerEdgeView *)t;
+    s32 kind;
+    Vec3 hit;
+    Vec3 normal;
+    Vec3 end;
+    Vec3 innerEnd;
+    Vec3 start;
+    Vec3 innerStart;
+    Vec3 step;
+    LickerEdgeVec3 origin = { 0.0f, 0.0f, 0.0f };
+    f32 matrix[16];
+    f32 q[4];
+    f32 length;
+    f32 radius;
+    f32 inset = 20.0f;
+    s16 angle;
+    u8 side;
+
+    length = flvecCalcLength(&v->vel.x);
+    if (length <= 0.0f) {
+        return;
+    }
+    *(LickerEdgeVec3 *)&end = v->vel;
+    if (v->motion == 10 || v->motion == 11) {
+        Vec3_Scale(&step.x, &end.x, 60.0f / length);
+        radius = 51.0f;
+    } else {
+        Vec3_Scale(&step.x, &end.x, 100.0f / length);
+        radius = 101.0f;
+    }
+    end.x += step.x + (t->pos[0] + v->refVec.x);
+    end.y += step.y + (t->pos[1] + v->refVec.y);
+    end.z += step.z + (t->pos[2] + v->refVec.z);
+    if (end.y < v->lowerHeight) {
+        t->prevAct[0] = t->act[0];
+        t->prevAct[1] = t->act[1];
+        v->savedMotion = v->motion;
+        t->act[3] = t->act[1];
+        t->act[1] = 15;
+        t->act[2] = 2;
+        if (v->motion == 10) {
+            t->rot[1] = (s16)func_00346C50(&origin.x, &v->refVec.x) + 0x4000;
+        } else if (v->motion == 11) {
+            t->rot[1] = (s16)func_00346C50(&origin.x, &v->refVec.x) - 0x4000;
+        } else {
+            t->rot[1] = func_00346C50(&origin.x, &v->refVec.x);
+        }
+        t->pos[1] = v->lowerHeight + radius;
+        Licker_BuildMatrixAndMove(t);
+        t->tellOthers = 7;
+        return;
+    }
+    if (!(end.y <= v->upperHeight)) {
+        t->prevAct[0] = t->act[0];
+        t->prevAct[1] = t->act[1];
+        v->savedMotion = v->motion;
+        t->act[3] = t->act[1];
+        t->act[1] = 15;
+        t->act[2] = 3;
+        if (v->motion == 10) {
+            t->rot[1] = (s16)func_00346C50(&v->refVec.x, &origin.x) + 0x4000;
+        } else if (v->motion == 11) {
+            t->rot[1] = (s16)func_00346C50(&v->refVec.x, &origin.x) - 0x4000;
+        } else {
+            t->rot[1] = func_00346C50(&v->refVec.x, &origin.x);
+        }
+        t->pos[1] = v->upperHeight - radius;
+        Licker_BuildMatrixAndMove(t);
+        t->tellOthers = 7;
+        return;
+    }
+    innerEnd.x = end.x - v->refVec.x * inset;
+    innerEnd.y = end.y - v->refVec.y * inset;
+    innerEnd.z = end.z - v->refVec.z * inset;
+    func_003404F0(&start.x, t->prevPos, &v->refVec.x);
+    innerStart.x = start.x - v->refVec.x * inset;
+    innerStart.y = start.y - v->refVec.y * inset;
+    innerStart.z = start.z - v->refVec.z * inset;
+    if (Grid_ShortenSegment(&start.x, &end.x, &hit.x, &normal.x, -1, 0, &kind)) {
+        if ((kind & 1) && (kind & 0x100000)) {
+            t->prevAct[0] = t->act[0];
+            t->prevAct[1] = t->act[1];
+            v->savedMotion = v->motion;
+            t->act[3] = t->act[1];
+            t->act[1] = 15;
+            t->act[2] = 0;
+            side = 2;
+            goto align;
+        }
+    }
+    if (Grid_ShortenSegment(&end.x, &innerEnd.x, &hit.x, &normal.x, -1, 0, &kind)) {
+        if ((kind & 1) && (kind & 0x100000)) {
+            side = 1;
+            goto align;
+        }
+    }
+    if (Grid_ShortenSegment(&innerEnd.x, &innerStart.x, &hit.x, &normal.x, -1, 0, &kind)) {
+        if ((kind & 1) && (kind & 0x100000)) {
+            t->prevAct[0] = t->act[0];
+            t->prevAct[1] = t->act[1];
+            v->savedMotion = v->motion;
+            t->act[3] = t->act[1];
+            t->act[1] = 15;
+            t->act[2] = 1;
+            side = 3;
+            goto align;
+        }
+    }
+    *(LickerEdgeVec3 *)t->pos = *(LickerEdgeVec3 *)t->prevPos;
+    Enemy_ForgetTargets(t);
+    Licker_SnapToSurface(t);
+    transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 1, 0);
+    return;
+
+align:
+    if (side == 1) {
+        Vec3_Sub(&v->contact.x, &hit.x, &step.x);
+        v->refVec = *(LickerEdgeVec3 *)&normal;
+        build_up_alignment_quaternion_for_one_or_two_modes_candidate(v->alignQuat, &v->refVec.x, (s8)t->posture);
+        return;
+    }
+    if (side == 2) {
+        if (v->motion == 10) {
+            t->rot[1] = (s16)func_00346C50(&normal.x, &origin.x) + 0x4000;
+        } else if (v->motion == 11) {
+            t->rot[1] = (s16)func_00346C50(&normal.x, &origin.x) - 0x4000;
+        } else {
+            t->rot[1] = func_00346C50(&normal.x, &origin.x);
+        }
+        t->pos[0] = hit.x + normal.x * radius;
+        t->pos[1] = hit.y + normal.y * radius;
+        t->pos[2] = hit.z + normal.z * radius;
+    } else if (side == 3) {
+        if (v->motion == 10) {
+            t->rot[1] = (s16)func_00346C50(&origin.x, &normal.x) + 0x4000;
+        } else if (v->motion == 11) {
+            t->rot[1] = (s16)func_00346C50(&origin.x, &normal.x) - 0x4000;
+        } else {
+            t->rot[1] = func_00346C50(&origin.x, &normal.x);
+        }
+        t->pos[0] = hit.x - (innerEnd.x - end.x) - normal.x * radius;
+        t->pos[1] = hit.y - (innerEnd.y - end.y) - normal.y * radius;
+        t->pos[2] = hit.z - (innerEnd.z - end.z) - normal.z * radius;
+    }
+    Licker_BuildMatrixAndMove(t);
+    build_direction_pair_quaternion_from_normalized_sum_candidate(&v->refVec.x, &normal.x, q);
+    flQuatCnv(q, matrix);
+    if (matrix[8] == 1.0f) {
+        matrix[8] = D_00239E30;
+    }
+    angle = (s16)(0.5f + 65536.0f * flArcSin(matrix[8]) / kTwoPi);
+    t->rot[1] += (s16)(angle & 0xFFFF);
+    v->contact = *(LickerEdgeVec3 *)&hit;
+    v->refVec = *(LickerEdgeVec3 *)&normal;
+    t->tellOthers = 7;
 }
 #endif

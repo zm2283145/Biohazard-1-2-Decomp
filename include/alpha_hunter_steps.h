@@ -71,10 +71,10 @@ void AlphaHunter_AppearAfterDelay(Thing *t);
 void AlphaHunter_WaitForEventFlag(Thing *t);
 
 /* Entering the room. */
-void func_005E2340(Thing *t);
+void AlphaHunter_StepDoor(Thing *t);
 void AlphaHunter_AppearAtStoredPlace(Thing *t);
 void AlphaHunter_EntranceStep2(void);
-void tick_actor_60f710_primary_seven_endpoint_or_point_selected_interaction_candidate(Thing *t);
+void AlphaHunter_StepLinkedDoor(Thing *t);
 #else
 
 /* Actions. */

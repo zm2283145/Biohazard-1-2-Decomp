@@ -1,5 +1,5 @@
 {
-  "inputs": "68b953e25bec511e78eb010c77517e4735acdf41ed8daa2387e86f964bf18bf9",
+  "inputs": "39b9dfbbbc55efb2e5f6b962fc8dfcf79c471544516c2bfd9a1087553b493066",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "d2255fa9c3483ef0012f36b39f178c427cfff8ce9b9d4649761ec982acee094c",
-    "objects": "4992523675cd4ee8e117f99d0629802c83a8eb1a1a88a267775f1e39aac03295",
+    "audit": "a2f89514e3127ffec9b1a4d30e4474a1ac56011b3345c7f2a88f98c4da3b3d2a",
+    "objects": "37fd0376e38b59629af7fb69cb6d54b145f9e308080ed71014d51f463e9f1ffb",
     "functions": "dd967800456cb8ae4b38a8272d5970f53efcdaf11a290226c4f15550fc38140e",
-    "report": "d05778ca024bf60ba4491023f5a5b78b0e8d27157c10f807bdd8248f6d58d96b",
+    "report": "9d90af608e0d92801f2a101fa69fe9be290f83471b2ba2ce2706b6ad12ae4b61",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -349,6 +349,16 @@
         "name": "AlphaHunter_AppearAfterDelay",
         "address": 7297360,
         "size": 24
+      },
+      {
+        "name": "AlphaHunter_StepDoor",
+        "address": 7297392,
+        "size": 28
+      },
+      {
+        "name": "AlphaHunter_StepLinkedDoor",
+        "address": 7297424,
+        "size": 28
       },
       {
         "name": "Licker_ChangeSurfaceStep",
@@ -701,10 +711,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "e895ce17941fb97c4541d3b3eae29837640e7b83e9d959195d45d8407142c511",
-    "objects": "dc765400e48b10f000a38c8885e68ad008c8a7ed5d6f2d05b88c133deb21c0b9",
+    "audit": "b1e8f0bb4cf98723feb984e8d21eca7596d8b256a17c3ae9da1539f056a09e7d",
+    "objects": "d4bd76d3bf694697fa46aac3b722ef0e28d268943c9f364d3bdc8b6b17f18a9a",
     "functions": "ec7f91985caaf709ee36925a868f533048cece1d0f2da10c79f7d8a5caa04f88",
-    "report": "548dcdcdc6ea2d1b36724fa54f5991acb4856af7178ebe69c43f0c6c7b41c4a5",
+    "report": "61ca30a0536123fe695e621130bdf8b2b764f22a30ec1cc97b88944364646cc0",
     "tables": [
       {
         "name": "func_007100D0",

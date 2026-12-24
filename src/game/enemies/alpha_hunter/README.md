@@ -38,6 +38,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `AlphaHunter_Hide` | Hides the alpha hunter: invisible, off the floor, and unhittable |
 | `AlphaHunter_RunEntranceAction` | Action 7 (entrance): runs the current step |
 | `AlphaHunter_RunResetAction` | Action 10 (reset): runs the current step |
+| `AlphaHunter_StepDoor` | Action 7, step 0: places the alpha hunter at its room door, plays the door-opening or waiting motion for that door kind, and enters idle or roam once inside |
 
 ### [alpha_hunter_f2.c](alpha_hunter_f2.c)
 
@@ -155,6 +156,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `AlphaHunter_ProbeForWall` | Looks for a wall within reach of o, yawOffset to the side of its heading |
 | `AlphaHunter_CountDownCooldowns` | Counts down the alpha hunter's two cooldowns |
 | `AlphaHunter_UnusedAction` | Actions 6, 8 and 9 |
+| `AlphaHunter_StepLinkedDoor` | Action 7, step 3: resolves the linked door or trigger-zone endpoint for the hunter's set, steps through the door sequence while reporting periodic updates, and ... |
 
 ### [alpha_hunter_steps.c](alpha_hunter_steps.c)
 

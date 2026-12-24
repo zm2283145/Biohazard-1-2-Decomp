@@ -7,11 +7,11 @@
 #include "options.h"
 #include "gamedecl.h"
 #include "vu0.h"
+#include "scissortail_surface.h"
 
 extern u8 gFrameStep;           /* frames per game frame (1, or 2 at 30 fps) */
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);   /* > 0: the motion has ended */
 void activate_actor_animation_track_banks(Thing *t);
-void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
 void Scissortail_SetStepTimers(Thing *t);
 #ifdef VERSION_F2
 void func_0062E560(Thing *t);
@@ -55,7 +55,7 @@ void Scissortail_BuildMatrixAndMove(Thing *t) {
     f32 q[16];
 
     flmatInit(m);
-    func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)m);
     if (t->posture) {
         flQuatCnv(&FIELD(t, f32, VER(0xD18, 0xD18)), q);
         flmatMul33_2(m, q);
@@ -258,4 +258,205 @@ void map_signed_response_kind_to_motion8_9_or_zero_and_activate(Thing *t, s8 k) 
         break;
     }
     activate_actor_animation_track_banks(t);
+}
+
+/* Probes the lower height bound and three surface segments ahead of a clinging scissortail, turning or wrapping around
+   corners at step 15 (File 2: step 11) or snapping back to support in step 4 when the surface ends.
+   Both games. */
+void Scissortail_FollowSurfaceEdge(Thing *t) {
+    ScissortailEdgeView *v = (ScissortailEdgeView *)t;
+    s32 kind;
+    ScissortailVec3 hit;
+    ScissortailVec3 normal;
+    ScissortailVec3 sideNrm;
+    Vec3 end;
+    Vec3 innerEnd;
+    Vec3 start;
+    Vec3 innerStart;
+    Vec3 step;
+    ScissortailVec3 origin = { 0.0f, 0.0f, 0.0f };
+    f32 matrix[16];
+    f32 q[4];
+    f32 length;
+    f32 radius;
+    f32 inset = 20.0f;
+    s16 yaw;
+    s16 diff;
+    s16 angle;
+    u8 side;
+
+#ifdef VERSION_F2
+    if (v->curItem & 2) {
+        return;
+    }
+#else
+    if (v->skipEdge == 1) {
+        return;
+    }
+#endif
+    length = flvecCalcLength(&v->vel.x);
+    if (length <= 0.0f) {
+        return;
+    }
+    radius = 101.0f * v->scale;
+    *(ScissortailVec3 *)&end = v->vel;
+    Vec3_Scale(&step.x, &end.x, radius / length);
+    end.x += step.x + (t->pos[0] + v->refVec.x);
+    end.y += step.y + (t->pos[1] + v->refVec.y);
+    end.z += step.z + (t->pos[2] + v->refVec.z);
+    if (end.y < v->lowerHeight) {
+        t->prevAct[0] = t->act[0];
+        t->prevAct[1] = t->act[1];
+        v->savedMotion = v->motion;
+        t->act[3] = t->act[1];
+        t->act[1] = VER(15, 11);
+        t->act[2] = 2;
+        yaw = func_00346C50(&origin.x, &v->refVec.x);
+        diff = yaw - t->rot[1];
+        if (diff >= -0x1000 && diff <= 0x1000) {
+            t->rot[1] = yaw;
+            t->pos[1] = v->lowerHeight + radius;
+            VER_LABEL(Scissortail_BuildMatrixAndMove, func_0062ECA0)(t);
+            t->tellOthers = 7;
+            return;
+        } else if (diff > -0x3000 && diff < -0x1000) {
+            if (probe_sideways_and_turn(t, yaw, 0)) {
+                return;
+            }
+            t->act[2] += 10;
+            t->rot[1] = yaw + 0x2000;
+            radius /= D_00239E2C;
+            t->pos[1] = v->lowerHeight + radius;
+            VER_LABEL(Scissortail_BuildMatrixAndMove, func_0062ECA0)(t);
+            t->tellOthers = 7;
+            return;
+        } else if (diff > 0x1000 && diff < 0x3000) {
+            if (probe_sideways_and_turn(t, yaw, 1)) {
+                return;
+            }
+            t->act[2] += 20;
+            t->rot[1] = yaw - 0x2000;
+            radius /= D_00239E2C;
+            t->pos[1] = v->lowerHeight + radius;
+            VER_LABEL(Scissortail_BuildMatrixAndMove, func_0062ECA0)(t);
+            t->tellOthers = 7;
+            return;
+        }
+    }
+    innerEnd.x = end.x - v->refVec.x * inset;
+    innerEnd.y = end.y - v->refVec.y * inset;
+    innerEnd.z = end.z - v->refVec.z * inset;
+    func_003404F0(&start.x, v->prevPos, &v->refVec.x);
+    innerStart.x = start.x - v->refVec.x * inset;
+    innerStart.y = start.y - v->refVec.y * inset;
+    innerStart.z = start.z - v->refVec.z * inset;
+    if (Grid_ShortenSegment(&start.x, &end.x, &hit.x, &normal.x, -1, 0, &kind)) {
+        if ((kind & 1) && (kind & 0x100000)) {
+            t->prevAct[0] = t->act[0];
+            t->prevAct[1] = t->act[1];
+            v->savedMotion = v->motion;
+            t->act[3] = t->act[1];
+            t->act[1] = VER(15, 11);
+            t->act[2] = 0;
+            side = 2;
+            goto align;
+        }
+    }
+    if (Grid_ShortenSegment(&end.x, &innerEnd.x, &hit.x, &normal.x, -1, 0, &kind)) {
+        if ((kind & 1) && (kind & 0x100000)) {
+            side = 1;
+            goto align;
+        }
+    }
+    if (Grid_ShortenSegment(&innerEnd.x, &innerStart.x, &hit.x, &normal.x, -1, 0, &kind)) {
+        if ((kind & 1) && (kind & 0x100000)) {
+            t->prevAct[0] = t->act[0];
+            t->prevAct[1] = t->act[1];
+            v->savedMotion = v->motion;
+            t->act[3] = t->act[1];
+            t->act[1] = VER(15, 11);
+            t->act[2] = 1;
+            side = 3;
+            goto align;
+        }
+    }
+    *(ScissortailVec3 *)t->pos = *(ScissortailVec3 *)v->prevPos;
+    Enemy_ForgetTargets(t);
+    snap_actor_to_support(t);
+    Scissortail_SetAction(t, 1, 4);
+    return;
+
+align:
+    if (side == 1) {
+        Vec3_Sub(&v->contact.x, &hit.x, &step.x);
+        v->refVec = normal;
+        build_up_alignment_quaternion_for_one_or_two_modes_candidate(v->alignQuat, &v->refVec.x, (s8)t->posture);
+        return;
+    }
+    if (side == 2) {
+        yaw = func_00346C50(&normal.x, &origin.x);
+        sideNrm = normal;
+        diff = yaw - t->rot[1];
+        if (diff >= -0x1000 && diff <= 0x1000) {
+            t->rot[1] = yaw;
+            t->pos[0] = hit.x + sideNrm.x * radius;
+            t->pos[2] = hit.z + sideNrm.z * radius;
+        } else if (diff > -0x4000 && diff < -0x1000) {
+            if (Scissortail_CanStepSideways((ScissortailSurfaceView *)t, yaw, 0, &normal.x)) {
+                return;
+            }
+            t->act[2] += 10;
+            t->rot[1] = yaw + 0x2000;
+            radius /= D_00239E2C;
+            t->pos[0] = hit.x + sideNrm.x * radius;
+            t->pos[2] = hit.z + sideNrm.z * radius;
+        } else if (diff > 0x1000 && diff < 0x4000) {
+            if (Scissortail_CanStepSideways((ScissortailSurfaceView *)t, yaw, 1, &normal.x)) {
+                return;
+            }
+            t->act[2] += 20;
+            t->rot[1] = yaw - 0x2000;
+            radius /= D_00239E2C;
+            t->pos[0] = hit.x + sideNrm.x * radius;
+            t->pos[2] = hit.z + sideNrm.z * radius;
+        }
+    } else if (side == 3) {
+        yaw = func_00346C50(&origin.x, &normal.x);
+        radius = 96.0f * v->scale;
+        diff = yaw - t->rot[1];
+        if (diff >= -0x1000 && diff <= 0x1000) {
+            t->rot[1] = yaw;
+            t->pos[0] = hit.x - (innerEnd.x - end.x) - normal.x * radius;
+            t->pos[2] = hit.z - (innerEnd.z - end.z) - normal.z * radius;
+        } else if (diff > -0x4000 && diff < -0x1000) {
+            if (Scissortail_CanStepSideways((ScissortailSurfaceView *)t, yaw, 2, &normal.x)) {
+                return;
+            }
+            t->act[2] += 10;
+            t->rot[1] = yaw + 0x2000;
+            radius /= D_00239E2C;
+            t->pos[0] = hit.x - (innerEnd.x - end.x) - normal.x * radius;
+            t->pos[2] = hit.z - (innerEnd.z - end.z) - normal.z * radius;
+        } else if (diff > 0x1000 && diff < 0x4000) {
+            if (Scissortail_CanStepSideways((ScissortailSurfaceView *)t, yaw, 3, &normal.x)) {
+                return;
+            }
+            t->act[2] += 20;
+            t->rot[1] = yaw - 0x2000;
+            radius /= D_00239E2C;
+            t->pos[0] = hit.x - (innerEnd.x - end.x) - normal.x * radius;
+            t->pos[2] = hit.z - (innerEnd.z - end.z) - normal.z * radius;
+        }
+    }
+    VER_LABEL(Scissortail_BuildMatrixAndMove, func_0062ECA0)(t);
+    build_direction_pair_quaternion_from_normalized_sum_candidate(&v->refVec.x, &normal.x, q);
+    flQuatCnv(q, matrix);
+    if (matrix[8] == 1.0f) {
+        matrix[8] = D_00239E30;
+    }
+    angle = (s16)(0.5f + 65536.0f * flArcSin(matrix[8]) / VER_LABEL(kTwoPi, D_00239D30));
+    t->rot[1] += (s16)(angle & 0xFFFF);
+    v->contact = hit;
+    v->refVec = normal;
+    t->tellOthers = 7;
 }

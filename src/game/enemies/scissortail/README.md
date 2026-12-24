@@ -106,6 +106,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `select_actor_base_state_with_scene_override_random_idle_and_previous_state_restore_phase` | Idles: action 1 at step 0 or, when it was already idling, at random step 0, 1, 3 or (mostly) 2; coming from a run (step 5) it starts at sub-step 10 |
 | `derive_actor_ballistic_duration_from_global_acceleration_height_and_initial_velocity` | Starts a jump or fall: from its upward speed v (0xAC), the height h to fall and the gravity step, works out how many frames it takes (unkE) |
 | `map_signed_response_kind_to_motion8_9_or_zero_and_activate` | Starts motion 8 (k 2, 6, 10 or 0x10), 9 (k 7 or 0xB) or 0 from its beginning |
+| `Scissortail_FollowSurfaceEdge` | Probes the lower height bound and three surface segments ahead of a clinging scissortail, turning or wrapping around corners at step 15 (File 2: step 11) or ... |
 
 ### [scissortail_5_f1.c](scissortail_5_f1.c)
 
