@@ -1,5 +1,5 @@
 {
-  "inputs": "332a8d475d03597e85aca3d2bbe50885e9f20125954eec432b19dc2664b04e20",
+  "inputs": "68b953e25bec511e78eb010c77517e4735acdf41ed8daa2387e86f964bf18bf9",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "aa6b219493c864f30a0b570c9293de1ce332a90a7dda444c5e2d753809a46434",
-    "objects": "550bac2eb38bdd6a9c4318164329f0be0c941cb811d193071f45f875b38d8896",
+    "audit": "7b19c5c7ebb9a8df0ef77ee47c91ae05edd576b427076006503441a9d306b01f",
+    "objects": "3fc890e282ab12e55a8f6cfc57bb214e0e5f09390809ee14dc804e903cf6c083",
     "functions": "029bdcfce053435ed243816a3c06955b07571e7171f03ee5908b03980f2c9d3e",
-    "report": "99be214f4824d15edb34a72666523825ce9fc3354c1525b5978c02f17ccce5c1",
+    "report": "c4e7765a900ad9a75271c5a064e5bdbcfacf6f4d7c7d9203f4055157c13d1b33",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -24,6 +24,11 @@
         "name": "Job_SlideTwoDoorSlots",
         "address": 7592784,
         "size": 28
+      },
+      {
+        "name": "Zone_PlaceActorAtKind1Pose",
+        "address": 7592976,
+        "size": 32
       },
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -124,6 +129,11 @@
         "name": "Item_Combine",
         "address": 7594480,
         "size": 96
+      },
+      {
+        "name": "Char_HasItemMatchingSelector",
+        "address": 7594576,
+        "size": 32
       },
       {
         "name": "dispatch_routed_resource_operation",
@@ -801,10 +811,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "eb470c170b756e41855e98f72c50212335c58469dc6fd28f3da2d3ab204d4183",
-    "objects": "86867668fe89df9c8dc5cf4c11acc5b2d50fc5ce7fc8f52f852374f955a445b5",
+    "audit": "f8d8d483df322f5e2d6ddc2230100f0c0806050e2b88cb7c3d506063d4902cca",
+    "objects": "30dec0d45f0b4a569cd7c7d80a77c2ee5972328a0815b953984282414ae08737",
     "functions": "d88d3f81c247ac3becf6e633b9ec7e90feace54380c822a471b8dc867047e7ef",
-    "report": "6f19c7785487f2e55a573a5e1bd34453c9d6aaa0a51dd74f634562fe8c29700a",
+    "report": "35e5132fa4b70b5748139476ec331d93652d4b20db77ba7a410b07e16665233d",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -815,6 +825,11 @@
         "name": "Job_SlideTwoDoorSlots",
         "address": 7593552,
         "size": 28
+      },
+      {
+        "name": "Zone_PlaceActorAtKind1Pose",
+        "address": 7593744,
+        "size": 32
       },
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -915,6 +930,11 @@
         "name": "Item_Combine",
         "address": 7595248,
         "size": 96
+      },
+      {
+        "name": "Char_HasItemMatchingSelector",
+        "address": 7595344,
+        "size": 32
       },
       {
         "name": "dispatch_routed_resource_operation",
@@ -1587,10 +1607,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "d43df3c08f9c9937dc3ba3d601aa81e83b613ac714d133c6208d78bcab035566",
-    "objects": "79d4c5a87420754936faba0c7c61394dd958cfd7c9b48be3a258257548097e57",
+    "audit": "fcd6f7dc61010b06690b43d8eb62a0d0b2adc4431c187f4bbd2a7767a36c3a0d",
+    "objects": "7fd1423361712b33a9c19b2c0d414433d35deb5198d4d86df445a60be14fab7e",
     "functions": "a2b2a682ee0d0c8fad33f550f2a5adb02ae6e6cefdf40338a6f38f13cc3289b9",
-    "report": "e3f38bddf3199fc5c28a917b5cfec56f9ee34085a5ed78f0bc0984e564c926e6",
+    "report": "4abedd4f0f7f5663e8eeec4fd897bbbec8ca084fa685cb9fddc90ba6b7963a4d",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -1656,6 +1676,11 @@
         "name": "func_00587840",
         "address": 7997264,
         "size": 52
+      },
+      {
+        "name": "Char_HasItemMatchingSelector",
+        "address": 7997328,
+        "size": 32
       },
       {
         "name": "func_0058A200",

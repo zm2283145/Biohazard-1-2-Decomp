@@ -36,7 +36,7 @@ void GamePhase_PlayMessage(void);
 void GamePhase_BeforeOnlineWait(void);
 void GamePhase_WaitForExitRequest(void);
 void GamePhase_WaitForOnlinePlayers(void);
-void func_005CECA0(void);
+void GamePhase_ScenarioEnd(void);
 void GamePhase_ShowResults(void);
 void GamePhase_ScenarioIntro(void);
 void func_001B69A0();
@@ -115,7 +115,7 @@ void GameTask_RunPhase(void) {
 #ifdef VERSION_F2
             func_005CFFF0();
 #else
-        func_005CECA0();
+        GamePhase_ScenarioEnd();
 #endif
         break;
     case GAME_PHASE_SHOW_RESULTS:

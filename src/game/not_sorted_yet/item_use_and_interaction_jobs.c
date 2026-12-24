@@ -134,7 +134,7 @@ void TimedText_ShowMode0WithPriority(u16 msg, s32 a, s32 b);
 void request_or_release_timed_claim_slot_using_local_session_owner(s32 slot, s32 a, s32 b);
 void create_text_message_unless_suppressed(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void func_005426E0(Obj250L *e);
-void func_00547AA0(Obj250L *e);
+void Effect_UpdateParentJointParts(Obj250L *e);
 s32 is_locally_controlled_actor(DrawObjFull *o);
 void publish_selected_notification_ID_duration_and_active_record_candidate(u8 id, u16 duration);
 void RoomCamera_ReleaseForced(void);
@@ -166,7 +166,9 @@ extern void *D_00707F30[];
 
 typedef struct {
     u32 flags;
-    u8 unk4[0x40];
+    u8 unk4;
+    u8 cls;
+    u8 unk6[0x44 - 6];
 } ActionWeaponRow;
 extern ActionWeaponRow gWeapons[];
 extern u8 gEffectMasks[];
@@ -213,7 +215,7 @@ s32 end_actor_phase4_when_f80_bit10_released_candidate(DrawObjFull *o);
 s32 actor_category_zero_transition_predicate_candidate_005F82E0(DrawObjFull *o);
 void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth);
 s16 Char_GetHeldWeaponKind(void *o);
-s32 select_resource_use_action_from_quantity_class_template_and_character_flags(DrawObjFull *o);
+s32 Item_SelectUseAction(DrawObjFull *o);
 s32 enter_character_specific_secondary_action_fourteen_to_twentyseven(DrawObjFull *o);
 s32 check_inventory_content_198_and_remove_inactive_first_match(DrawObjFull *o);
 void Char_StartMotionRef(DrawObjFull *o, void *m);
@@ -500,7 +502,7 @@ void Effect_StartWithNoMotion(Obj250L *e) {
     FIELD(e, s32, 0xC8) = 0;
     FIELD(e, s32, 0xC4) = 0;
     FIELD(e, s32, 0xC0) = 0;
-    func_00547AA0(e);
+    Effect_UpdateParentJointParts(e);
 }
 
 /* Creates a burst effect at a point, then drops the point down to the floor and emits a short delayed burst there.
@@ -794,7 +796,7 @@ s32 Char_ItemStepReady(DrawObjFull *o) {
     if (o->ctrl.pressed & 0x20) {
         if (!(gWeapons[(u16)o->weaponKind].flags & 2)) {
             update_local_actor_resource_pose_pitch_candidate(o, 0);
-            if (select_resource_use_action_from_quantity_class_template_and_character_flags(o)) {
+            if (Item_SelectUseAction(o)) {
                 return 1;
             }
         }
@@ -2042,3 +2044,229 @@ void Actor_PlaceFromRoomData(Thing *t, s16 id, void *rec, s32 kind) {
     FIELD(t, s16, 0x1E2) = id;
     refresh_single_actor_active_room_transition_candidate(t, 1);
 }
+
+#ifdef VERSION_F1
+s32 test_resource_below_capacity_and_available_compatible_inventory_quantity(DrawObjFull *o, u8 slot);
+ItemInfo *ItemSlot_GetInfo(u8 i);
+
+/* Chooses the character action (reload, melee, throw, heal or weapon use) for the held item and weapon flags, starts
+   it and saves the action start.
+   File 1 only. */
+s32 Item_SelectUseAction(DrawObjFull *o) {
+    u16 wid = o->weaponKind;
+    u8 slot = o->handItem;
+
+    if (wid == 0) {
+        o->act[0] = 2;
+        o->act[1] = 3;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        return 1;
+    }
+    if (gRoomItems[slot].count == 0) {
+        switch (o->type) {
+        case 1:
+            if (test_resource_below_capacity_and_available_compatible_inventory_quantity(o, slot)) {
+                o->act[0] = 1;
+                o->act[1] = 0x3F;
+                o->act[2] = 0;
+                o->act[3] = 0;
+                Char_SaveStart(o);
+                return 1;
+            }
+            break;
+        }
+        if (gWeapons[(u16)o->weaponKind].flags & 0x10) {
+            o->act[0] = 2;
+            o->act[1] = 2;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            return 1;
+        }
+        return 1;
+    }
+    if (o->character == 4) {
+        if (gWeapons[wid & 0xFFFF].flags & 0x400) {
+            o->act[0] = 2;
+            o->act[1] = 0xD;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            return 1;
+        }
+    }
+    if (gWeapons[wid].cls == 6) {
+        o->act[0] = 2;
+        o->act[1] = 0xB;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        return 1;
+    }
+    if (gWeapons[wid].flags & 0x40000) {
+        o->act[0] = 2;
+        o->act[1] = 0xC;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        return 1;
+    }
+    if (gWeapons[wid].flags & 0x10) {
+        o->act[0] = 2;
+        o->act[1] = 2;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        return 1;
+    }
+    if (ItemSlot_GetInfo(slot)->flags & 0x1000000) {
+        o->act[0] = 2;
+        o->act[1] = 4;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        return 1;
+    }
+    if (o->character == 1 && (gWeapons[(u16)o->weaponKind].flags & 0x10000) && (o->flags & 0x800)) {
+        o->act[0] = 2;
+        o->act[1] = 0xE;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        return 1;
+    }
+    o->act[0] = 2;
+    o->act[1] = 3;
+    o->act[2] = 0;
+    o->act[3] = 0;
+    Char_SaveStart(o);
+    return 1;
+}
+#endif
+
+typedef struct {
+    s16 a;
+    s16 b;
+    s32 c;
+} GlobalLightPart;
+
+typedef struct {
+    s32 first;
+    s32 n;
+} GlobalLightGroup;
+
+typedef struct {
+    u8 unk0[8];
+    GlobalLightGroup *groups;
+    GlobalLightPart *parts;
+    void *keys;
+    u8 unk14[4];
+    s32 unk18;
+} GlobalLightDef;
+
+typedef struct {
+    s8 active;
+    s8 visible;
+    u8 unk2[6];
+    u8 state;
+    u8 step;
+    u8 unkA[0x32 - 0xA];
+    u8 group;
+    u8 unk33[0x190 - 0x33];
+    f32 unk190;
+    f32 unk194;
+    u8 unk198[0x1F4 - 0x198];
+    GlobalLightDef *def;
+    s32 unk1F8;
+    u8 unk1FC[3];
+    s8 unk1FF;
+    u32 flags;
+    u8 unk204[4];
+    f32 col[4];
+} GlobalColorFx;
+
+#include "scene.h"
+extern s32 D_003AEF70[];
+
+void Effect_StepKeyedChannel(GlobalColorFx *p, GlobalLightDef *d, s32 ch, s32 n, s32 k);
+
+static inline s32 S32Val7680(s32 v) {
+    return v;
+}
+
+#pragma push
+#pragma optimization_level 4
+/* Steps the active channel group of a global scene colour effect and writes its scaled colour offsets to the global
+   scene lighting state while its script mask bit is set.
+   Both games. */
+void SceneColorProg_TickGlobal(Obj250L *p0) {
+    GlobalColorFx *p = (GlobalColorFx *)p0;
+    s32 i;
+    GlobalLightDef *d = p->def;
+    GlobalLightPart *e;
+
+    switch (p->state) {
+    case 0:
+        p->state++;
+        p->visible = 0;
+        p->unk1F8 = p->def->unk18;
+    case 1:
+        break;
+    default:
+        goto end;
+    }
+    switch (p->step) {
+    case 0:
+        p->step++;
+        p->col[3] = 1.0f;
+        p->col[0] = 1.0f;
+        p->col[1] = 1.0f;
+        p->col[2] = 1.0f;
+    case 1:
+        break;
+    default:
+        goto end;
+    }
+    if (p->group != 0) {
+        for (i = 0; i < d->groups[p->group - 1].n; i++) {
+            e = &d->parts[d->groups[p->group - 1].first + S32Val7680(i)];
+            Effect_StepKeyedChannel(p, d, e->c, e->b, e->a);
+        }
+    }
+end:
+    if (D_003AEF70[0] & (1 << p->unk1FF)) {
+        D_00305FA0.offset1[0] = 255.0f * (p->col[0] * p->unk190);
+        D_00305FA0.offset1[1] = 255.0f * (p->col[1] * p->unk190);
+        D_00305FA0.offset1[2] = 255.0f * (p->col[2] * p->unk190);
+        D_00305FA0.offset1[3] = 255.0f * (p->col[3] * p->unk190);
+        D_00305FA0.offset2[0] = 255.0f * (p->col[0] * p->unk190);
+        D_00305FA0.offset2[1] = 255.0f * (p->col[1] * p->unk190);
+        D_00305FA0.offset2[2] = 255.0f * (p->col[2] * p->unk190);
+        D_00305FA0.offset2[3] = 255.0f * (p->col[3] * p->unk190);
+        D_00305FA0.unk310.x = p->col[0] * p->unk190;
+        D_00305FA0.unk310.y = p->col[1] * p->unk190;
+        D_00305FA0.unk310.z = p->col[2] * p->unk190;
+        D_00305FA0.unk304.x = p->col[0] * p->unk194;
+        D_00305FA0.unk304.y = p->col[1] * p->unk194;
+        D_00305FA0.unk304.z = p->col[2] * p->unk194;
+    } else {
+        D_00305FA0.offset1[0] = 0;
+        D_00305FA0.offset1[1] = 0;
+        D_00305FA0.offset1[2] = 0;
+        D_00305FA0.offset1[3] = 0;
+        D_00305FA0.offset2[0] = 0;
+        D_00305FA0.offset2[1] = 0;
+        D_00305FA0.offset2[2] = 0;
+        D_00305FA0.offset2[3] = 0;
+        D_00305FA0.unk310.x = 0.0f;
+        D_00305FA0.unk310.y = 0.0f;
+        D_00305FA0.unk310.z = 0.0f;
+        D_00305FA0.unk304.x = 0.0f;
+        D_00305FA0.unk304.y = 0.0f;
+        D_00305FA0.unk304.z = 0.0f;
+    }
+}
+#pragma pop
+

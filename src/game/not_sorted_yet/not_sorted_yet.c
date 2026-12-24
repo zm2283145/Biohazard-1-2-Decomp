@@ -321,7 +321,7 @@ void instantiate_scene_render_program_work(s32 i);
 Obj250L *Effect_SpawnWithOwner(Obj250L *at, void *update, u8 list, s8 where);
 void func_00547530(Obj250L *p);
 void EffectMovie_Request(s32 a);
-void func_00547680(Obj250L *p);
+void SceneColorProg_TickGlobal(Obj250L *p);
 void Effect_ShowFromMask(Obj250L *p);
 void Effect_StepKeyedChannel(LightFx *p, LightDef *d, s32 ch, s32 n, s32 k);
 void func_00347040(f32 x, f32 y, f32 *v, f32 *a, f32 *b);
@@ -763,7 +763,7 @@ void instantiate_scene_global_color_program(void) {
     s32 k;
 
     for (i = 0, f = D_003632F0; i < D_003639A4[0]; i++, f++) {
-        p = Effect_SpawnWithOwner(NULL, func_00547680, 0, 1);
+        p = Effect_SpawnWithOwner(NULL, SceneColorProg_TickGlobal, 0, 1);
         if (p != NULL) {
             u8 *q = (u8 *)p;
 

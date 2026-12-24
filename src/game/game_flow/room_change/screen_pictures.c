@@ -3,6 +3,7 @@
 /* The sprites and pictures that the results, save notice and error screens draw. */
 
 #include "common.h"
+#include "scenarios.h"
 #include "ver.h"
 #include "options.h"
 #include "task.h"
@@ -242,3 +243,437 @@ void ErrorPicture_Load(void) {
         }
     }
 }
+
+#ifdef VERSION_F1
+extern u8 gBootInfo[];
+extern u32 gCtrl[];
+extern s8 D_0048C029[];
+extern char D_0070A7D0[];
+extern char D_0070A7F0[];
+
+void GamePhase_ScenarioEndOnline(void);
+void clear_frame_callbacks(void);
+void func_003419C0(void);
+void func_008244F0(s32 a);
+void ErrorPicture_Release(void);
+void ErrorPicture_Draw(void);
+void Movie_PlayGameOver(void);
+s32 Movie_GetState(void);
+void restore_channel_level_and_unpause(s32 a);
+s32 Movie_IsRunning(void);
+void Movie_Destroy(void);
+void Movie_PlayContinue(void);
+s32 query_stream_channel_start_ready(s32 a);
+void Movie_PlayEnding(s32 a);
+void conditionally_release_stream_start_wait(s32 a);
+
+/* Phase 12, how a scenario ends: online delegates to GamePhase_ScenarioEndOnline; offline plays the game-over,
+   continue or ending movies (skippable with a button press), stops sound and streams, and enters phase 13 (results).
+   File 1 only. */
+void GamePhase_ScenarioEnd(void) {
+    GameState *g;
+
+    if (get_session_mode_byte() == 1) {
+        GamePhase_ScenarioEndOnline();
+        return;
+    }
+    g = &gGame;
+    switch (gGame.step) {
+    case 0:
+        gOptions.scenario = gBootInfo[3];
+        if (g->unkA6 != 0 && g->unkA7 != 0) {
+            clear_frame_callbacks();
+            g->step = 3;
+            break;
+        }
+        if (gBootInfo[0x21] == 0) {
+            D_00306659[0] = 3;
+        }
+        clear_frame_callbacks();
+        switch (gOptions.scenario) {
+        case 0x29:
+            g->step = 10;
+            stop_three_stream_channels();
+            break;
+        case 0x23:
+            g->step = 6;
+            stop_three_stream_channels();
+            break;
+        default:
+            g->timer = 30;
+            g->step = 9;
+            break;
+        }
+        break;
+    case 1:
+        if (LevelFade_IsDone() != 0) {
+            set_background_colour(0);
+            g->step++;
+        }
+        break;
+    case 2:
+        flSndAllStop();
+        stop_three_stream_channels();
+        func_003419C0();
+        GamePhase_Enter(13);
+        break;
+    case 3:
+        gGame.msgCount = 1;
+        Movie_PlayGameOver();
+        g->timer = 150;
+        g->step++;
+        break;
+    case 4:
+        g->timer--;
+        if (Movie_GetState() == 2 || g->timer <= 0) {
+            restore_channel_level_and_unpause(1);
+            AreaFade_ResetAndClearPause();
+            g->timer = 0;
+            g->step++;
+        }
+        break;
+    case 5:
+        if (Movie_IsRunning() == 0) {
+            Movie_Destroy();
+            g->timer = 30;
+            g->step = 9;
+        } else if (gCtrl[0] & 0x8000) {
+            stop_three_stream_channels();
+            Movie_Destroy();
+            g->timer = 30;
+            g->step = 9;
+        }
+        break;
+    case 6:
+        Movie_PlayContinue();
+        g->timer = 150;
+        AreaFade_ResetAndClearPause();
+        g->step++;
+        break;
+    case 7:
+        g->timer--;
+        if (Movie_GetState() == 2 || g->timer <= 0) {
+            restore_channel_level_and_unpause(1);
+            g->timer = 0;
+            g->step++;
+        }
+        break;
+    case 8:
+        if (Movie_IsRunning() == 0) {
+            Movie_Destroy();
+            g->timer = 30;
+            g->step++;
+        } else if (gCtrl[0] & 0x8000) {
+            stop_three_stream_channels();
+            gOptions.unk3C = 0;
+            Movie_Destroy();
+            g->timer = 30;
+            g->step++;
+        }
+        break;
+    case 9:
+        if (--g->timer <= 0) {
+            flSndAllStop();
+            stop_three_stream_channels();
+            func_003419C0();
+            route_session_op_810AC0_or_812B80();
+            GamePhase_Enter(13);
+        }
+        break;
+    case 10:
+        prepare_stream_channel_afs_start(1, 0, (s32)D_0070A7D0, 0);
+        g->timer = 150;
+        g->step++;
+        /* fallthrough */
+    case 11:
+        g->timer--;
+        if (query_stream_channel_start_ready(1) != 0 || g->timer == 0) {
+            Movie_PlayEnding(0);
+            g->timer = 150;
+            g->step++;
+        }
+        break;
+    case 12:
+        g->timer--;
+        if (Movie_GetState() == 2 || g->timer == 0) {
+            conditionally_release_stream_start_wait(1);
+            g->step++;
+        }
+        break;
+    case 13:
+        if (Movie_IsRunning() == 0) {
+            gOptions.unk3C = 0;
+            Movie_Destroy();
+            g->timer = 10;
+            g->step++;
+        } else if (gCtrl[0] & 0x8000) {
+            stop_three_stream_channels();
+            gOptions.unk3C = 0;
+            Movie_Destroy();
+            g->timer = 10;
+            g->step++;
+        }
+        break;
+    case 14:
+        if (--g->timer == 0) {
+            prepare_stream_channel_afs_start(1, 0, (s32)D_0070A7F0, 0);
+            g->timer = 150;
+            g->step++;
+        }
+        break;
+    case 15:
+        g->timer--;
+        if (query_stream_channel_start_ready(1) == 1 || g->timer == 0) {
+            Movie_PlayEnding(1);
+            g->timer = 150;
+            g->step++;
+        }
+        break;
+    case 16:
+        g->timer--;
+        if (Movie_GetState() == 2 || g->timer == 0) {
+            conditionally_release_stream_start_wait(1);
+            g->step++;
+        }
+        break;
+    case 17:
+        if (Movie_IsRunning() == 0) {
+            gOptions.unk3C = 0;
+            Movie_Destroy();
+            g->timer = 30;
+            g->step = 9;
+        } else if (gCtrl[0] & 0x8000) {
+            gOptions.unk3C = 0;
+            Movie_Destroy();
+            g->timer = 30;
+            g->step = 9;
+        }
+        break;
+    }
+}
+
+/* Online scenario-end phase: handles disconnection error screens (Error.tm2) as well as the game-over, continue and
+   ending movies before advancing to results (phase 13) or leaving the game (phase 15).
+   File 1 only. */
+void GamePhase_ScenarioEndOnline(void) {
+    GameState *g = &gGame;
+
+    switch (gGame.step) {
+    case 0:
+        gOptions.scenario = gBootInfo[3];
+        if (D_0048C029[0] < 0) {
+            if ((s8)g->unk_C8[1] == -2) {
+                clear_frame_callbacks();
+                g->step = 3;
+                break;
+            }
+        } else {
+            func_008244F0(2);
+        }
+        if (g->unkA6 != 0 && g->unkA7 != 0) {
+            clear_frame_callbacks();
+            g->step = 3;
+            break;
+        }
+        clear_frame_callbacks();
+        switch (gOptions.scenario) {
+        case 0x29:
+            g->step = 13;
+            stop_three_stream_channels();
+            return;
+        case 0x23:
+            g->step = 6;
+            stop_three_stream_channels();
+            break;
+        default:
+            g->timer = 30;
+            g->step = 11;
+            break;
+        }
+        break;
+    case 1:
+        if (LevelFade_IsDone() != 0) {
+            set_background_colour(0);
+            g->step++;
+        }
+        break;
+    case 2:
+        flSndAllStop();
+        stop_three_stream_channels();
+        func_003419C0();
+        GamePhase_Enter(13);
+        break;
+    case 3:
+        if (D_0048C029[0] < 0) {
+            ErrorPicture_Load();
+            g->timer = 150;
+            g->step = 9;
+            AreaFade_Start(10);
+        } else {
+            gGame.msgCount = 1;
+            Movie_PlayGameOver();
+            g->timer = 150;
+            g->step++;
+        }
+        break;
+    case 4:
+        g->timer--;
+        if (Movie_GetState() == 2 || g->timer <= 0) {
+            restore_channel_level_and_unpause(1);
+            AreaFade_ResetAndClearPause();
+            g->timer = 0;
+            g->step++;
+        }
+        break;
+    case 5:
+        if (Movie_IsRunning() == 0) {
+            Movie_Destroy();
+            g->timer = 30;
+            g->step = 11;
+        } else if (gCtrl[0] & 0x8000) {
+            stop_three_stream_channels();
+            gOptions.unk3C = 0;
+            Movie_Destroy();
+            g->timer = 30;
+            g->step = 11;
+        }
+        break;
+    case 6:
+        Movie_PlayContinue();
+        g->timer = 150;
+        AreaFade_ResetAndClearPause();
+        g->step++;
+        break;
+    case 7:
+        g->timer--;
+        if (Movie_GetState() == 2 || g->timer <= 0) {
+            restore_channel_level_and_unpause(1);
+            g->timer = 0;
+            g->step++;
+        }
+        break;
+    case 8:
+        if (Movie_IsRunning() == 0) {
+            Movie_Destroy();
+            g->timer = 30;
+            g->step = 11;
+        } else if (gCtrl[0] & 0x8000) {
+            stop_three_stream_channels();
+            gOptions.unk3C = 0;
+            Movie_Destroy();
+            g->timer = 30;
+            g->step = 11;
+        }
+        break;
+    case 9:
+        if (g->timer != 0) {
+            g->timer--;
+        }
+        if (g->timer < 31 && ((gCtrl[0] & 0xFFF0) || g->timer == 0)) {
+            g->step++;
+            AreaFade_Start(9);
+            g->timer = 10;
+        }
+        ErrorPicture_Draw();
+        break;
+    case 10:
+        if (--g->timer == 0) {
+            ErrorPicture_Release();
+            g->step++;
+        } else {
+            ErrorPicture_Draw();
+        }
+        break;
+    case 11:
+        if (--g->timer <= 0) {
+            flSndAllStop();
+            stop_three_stream_channels();
+            func_003419C0();
+            g->timer = 0;
+            g->step++;
+        }
+        break;
+    case 12:
+        if (D_0048C029[0] == -2) {
+            LevelFade_Stop();
+            AreaFade_ResetAndClearPause();
+            Backdrop_Init(0);
+            Letterbox_Start(1, 1);
+            func_001CFC50();
+            GamePhase_Enter(15);
+        } else {
+            GamePhase_Enter(13);
+        }
+        break;
+    case 13:
+        prepare_stream_channel_afs_start(1, 0, (s32)D_0070A7D0, 0);
+        g->timer = 150;
+        g->step++;
+        /* fallthrough */
+    case 14:
+        g->timer--;
+        if (query_stream_channel_start_ready(1) != 0 || g->timer == 0) {
+            Movie_PlayEnding(0);
+            g->timer = 150;
+            g->step++;
+        }
+        break;
+    case 15:
+        g->timer--;
+        if (Movie_GetState() == 2 || g->timer == 0) {
+            conditionally_release_stream_start_wait(1);
+            g->step++;
+        }
+        break;
+    case 16:
+        if (Movie_IsRunning() == 0) {
+            gOptions.unk3C = 0;
+            Movie_Destroy();
+            g->timer = 10;
+            g->step++;
+        } else if (gCtrl[0] & 0x8000) {
+            stop_three_stream_channels();
+            gOptions.unk3C = 0;
+            Movie_Destroy();
+            g->timer = 10;
+            g->step++;
+        }
+        break;
+    case 17:
+        if (--g->timer == 0) {
+            prepare_stream_channel_afs_start(1, 0, (s32)D_0070A7F0, 0);
+            g->timer = 150;
+            g->step++;
+        }
+        break;
+    case 18:
+        if (--g->timer == 0) {
+            Movie_PlayEnding(1);
+            g->timer = 150;
+            g->step++;
+        }
+        break;
+    case 19:
+        g->timer--;
+        if (Movie_GetState() == 2 || g->timer == 0) {
+            conditionally_release_stream_start_wait(1);
+            g->step++;
+        }
+        break;
+    case 20:
+        if (Movie_IsRunning() == 0) {
+            gOptions.unk3C = 0;
+            Movie_Destroy();
+            g->timer = 30;
+            g->step = 11;
+        } else if (gCtrl[0] & 0x8000) {
+            gOptions.unk3C = 0;
+            Movie_Destroy();
+            g->timer = 30;
+            g->step = 11;
+        }
+        break;
+    }
+}
+#endif
+

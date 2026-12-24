@@ -337,7 +337,7 @@ void Char_TakeOutItem(ReadyActor *o, u8 item);
 u16 Char_GetHeldWeaponKind(ReadyActor *o);
 s32 Char_PickAimTarget(ReadyActor *o);
 s32 enter_character_specific_secondary_action_fourteen_to_twentyseven(ReadyActor *o);
-s32 select_resource_use_action_from_quantity_class_template_and_character_flags(ReadyActor *o);
+s32 Item_SelectUseAction(ReadyActor *o);
 void update_local_actor_resource_pose_pitch_candidate(ReadyActor *o, s32 aiming);
 
 #define START_ACTION(o, step) \
@@ -373,7 +373,7 @@ s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(Re
         o->item = 0;
     }
     o->weapon = Char_GetHeldWeaponKind(o);
-    if ((o->ctrl.pressed & 0x20) && select_resource_use_action_from_quantity_class_template_and_character_flags(o) != 0) {
+    if ((o->ctrl.pressed & 0x20) && Item_SelectUseAction(o) != 0) {
         return 1;
     }
     if ((o->ctrl.pressed & 0x10) && enter_character_specific_secondary_action_fourteen_to_twentyseven(o) != 0) {

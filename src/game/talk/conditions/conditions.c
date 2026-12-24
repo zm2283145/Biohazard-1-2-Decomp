@@ -22,7 +22,7 @@
 
 extern DrawObjFull *gNpcList;     /* the NPCs in use */
 
-s32 test_actor_inventory_resource_predicate_by_selector_candidate(DrawObjFull *p, s32 sel);
+s32 Char_HasItemMatchingSelector(DrawObjFull *p, s32 sel);
 s32 pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate(DrawObjFull *p);
 s32 pack_actor_health_d14_and_hundred(DrawObjFull *p);
 s32 pack_actor_health_d14_hundred(DrawObjFull *p);
@@ -562,13 +562,13 @@ s32 condition_compare_inventory_selector(TalkCond *c, DrawObjFull *p) {
     s32 r;
 
     if (c->val == 0) {
-        if (test_actor_inventory_resource_predicate_by_selector_candidate(p, (s8)c->arg) == 0) {
+        if (Char_HasItemMatchingSelector(p, (s8)c->arg) == 0) {
             r = c->not == 0;
         } else {
             r = c->not == 1;
         }
     } else {
-        if (test_actor_inventory_resource_predicate_by_selector_candidate(p, (s8)c->arg) != 0) {
+        if (Char_HasItemMatchingSelector(p, (s8)c->arg) != 0) {
             r = c->not == 0;
         } else {
             r = c->not == 1;
@@ -596,9 +596,9 @@ s32 condition_compare_actor_packed_status(TalkCond *c, DrawObjFull *p) {
     s32 r;
     s32 held;
 
-    held = (s8)test_actor_inventory_resource_predicate_by_selector_candidate(p, 2);
-    held |= (s8)test_actor_inventory_resource_predicate_by_selector_candidate(p, 3);
-    held |= (s8)test_actor_inventory_resource_predicate_by_selector_candidate(p, 4);
+    held = (s8)Char_HasItemMatchingSelector(p, 2);
+    held |= (s8)Char_HasItemMatchingSelector(p, 3);
+    held |= (s8)Char_HasItemMatchingSelector(p, 4);
     r = pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate(p);
     if (held) {
         r |= 0x40;
@@ -615,9 +615,9 @@ s32 condition_compare_actor_packed_bit(TalkCond *c, DrawObjFull *p) {
     s32 r;
     s32 held;
 
-    held = (s8)test_actor_inventory_resource_predicate_by_selector_candidate(p, 2);
-    held |= (s8)test_actor_inventory_resource_predicate_by_selector_candidate(p, 3);
-    held |= (s8)test_actor_inventory_resource_predicate_by_selector_candidate(p, 4);
+    held = (s8)Char_HasItemMatchingSelector(p, 2);
+    held |= (s8)Char_HasItemMatchingSelector(p, 3);
+    held |= (s8)Char_HasItemMatchingSelector(p, 4);
     r = pack_actor_health_d14_and_hundred(p);
     if (held) {
         r |= 0x40;
@@ -634,9 +634,9 @@ s32 condition_compare_actor_bit(TalkCond *c, DrawObjFull *p) {
     s32 r;
     s32 held;
 
-    held = (s8)test_actor_inventory_resource_predicate_by_selector_candidate(p, 2);
-    held |= (s8)test_actor_inventory_resource_predicate_by_selector_candidate(p, 3);
-    held |= (s8)test_actor_inventory_resource_predicate_by_selector_candidate(p, 4);
+    held = (s8)Char_HasItemMatchingSelector(p, 2);
+    held |= (s8)Char_HasItemMatchingSelector(p, 3);
+    held |= (s8)Char_HasItemMatchingSelector(p, 4);
     r = pack_actor_health_d14_hundred(p);
     if (held) {
         r |= 0x40;
@@ -653,9 +653,9 @@ s32 condition_compare_actor_packed_status_variant_three_with_inventory_bit_candi
     s32 r;
     s32 held;
 
-    held = (s8)test_actor_inventory_resource_predicate_by_selector_candidate(p, 2);
-    held |= (s8)test_actor_inventory_resource_predicate_by_selector_candidate(p, 3);
-    held |= (s8)test_actor_inventory_resource_predicate_by_selector_candidate(p, 4);
+    held = (s8)Char_HasItemMatchingSelector(p, 2);
+    held |= (s8)Char_HasItemMatchingSelector(p, 3);
+    held |= (s8)Char_HasItemMatchingSelector(p, 4);
     r = pack_actor_health_hundred(p);
     if (held) {
         r |= 0x40;

@@ -9,6 +9,7 @@
 #include "effect.h"
 #include "thing.h"
 #include "item.h"
+#include "shot.h"
 #include "game.h"
 #include "gamedecl.h"
 #include "vu0.h"
@@ -510,3 +511,267 @@ void spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work
         clear_pose_work_active_and_render_flags_then_return_pool_record(e);
     }
 }
+
+typedef struct EffectPartTable54 {
+    s16 ids[16];
+    void *parts[16];
+} EffectPartTable54;
+
+typedef struct {
+    s16 x, y, z, w;
+} Rot3s;
+
+typedef struct {
+    Vec3 trans;
+    Vec3 scale;
+    Rot3s rot;
+} PartSample54;
+
+typedef struct {
+    u8 pad0[4];
+    u32 flags;
+    u8 pad8[4];
+    Vec3 color;
+    u8 pad18[4];
+    s32 unk1C;
+    s32 unk20;
+    Vec3 pos;
+    Rot3s angle;
+    Vec3 scale;
+} EffectPiece54;
+
+void Effect_SampleTrackPose(Obj250L *e, PartSample54 *out, u16 group, s32 index);
+void Eff_SamplePieceChannels(Obj250L *e, EffectPiece54 *piece);
+void VER_LABEL(func_00547E10, Effect_StartSplashOnFloorHit)(Obj250L *e, f32 *pos);
+
+/* Copies or rebuilds a joint-bound effect's parent matrix, samples each part's track and piece channels, places the
+   parts in world space and hides the effect once its timer runs out.
+   Both games. */
+void Effect_UpdateParentJointParts(Obj250L *e) {
+    Vec3 ofs;
+    Mat44 m;
+    PartSample54 ch;
+    EffectPartTable54 *pt;
+    EffectPiece54 *piece;
+    Mat44 *src;
+    s32 i;
+    s32 id;
+
+    e->timer1 -= 2;
+    if (e->timer1 >= 0) {
+        src = (Mat44 *)e->target;
+        pt = (EffectPartTable54 *)e->partIds;
+        if (!(e->timer2 < 0x18)) {
+            flmatInit((f32 *)&m);
+            src = &m;
+            *(Vec3 *)m.m[0] = *(Vec3 *)((u8 *)e + 0x98);
+            *(Vec3 *)m.m[1] = *(Vec3 *)&e->scale;
+            *(Vec3 *)m.m[2] = *(Vec3 *)e->velocity;
+            *(Vec3 *)m.m[3] = *(Vec3 *)((u8 *)e + 0xCC);
+        } else {
+            *(Vec3 *)((u8 *)e + 0x98) = *(Vec3 *)src->m[0];
+            *(Vec3 *)&e->scale = *(Vec3 *)src->m[1];
+            *(Vec3 *)e->velocity = *(Vec3 *)src->m[2];
+            *(Vec3 *)((u8 *)e + 0xCC) = *(Vec3 *)src->m[3];
+        }
+        flvecApplyMat33(&ofs.x, e->ofs, (f32 *)src);
+        for (i = 0; i < e->nparts; i++) {
+            piece = pt->parts[i];
+            id = pt->ids[i];
+            if (i == 1) {
+                *(Vec3 *)&e->unk_C0 = piece->pos;
+            }
+            if (id != 0 && piece != NULL) {
+                ch.trans.x = ch.trans.y = ch.trans.z = 0.0f;
+                ch.scale.x = ch.scale.y = ch.scale.z = 1.0f;
+                ch.rot.x = ch.rot.y = ch.rot.z = 0;
+                Effect_SampleTrackPose(e, &ch, e->unk206, id - 1);
+                Eff_SamplePieceChannels(e, piece);
+                piece->pos.x = src->m[3][0] + (ofs.x + ch.trans.x);
+                piece->pos.y = src->m[3][1] + (ofs.y + ch.trans.y);
+                piece->pos.z = src->m[3][2] + (ofs.z + ch.trans.z);
+                piece->angle.x = ch.rot.x;
+                piece->angle.y = ch.rot.y;
+                if (!(piece->flags & 0x800)) {
+                    piece->angle.y += e->unk92;
+                }
+                piece->angle.z = ch.rot.z;
+                piece->scale = ch.scale;
+                piece->color.x = piece->color.y = piece->color.z = 1.0f;
+                piece->unk20 = 0;
+                piece->unk1C = 0;
+                e->unkF4[i] = 1;
+            } else {
+                e->unkF4[i] = 0;
+            }
+            if (i == 1) {
+                VER_LABEL(func_00547E10, Effect_StartSplashOnFloorHit)(e, &piece->pos.x);
+            }
+        }
+        e->timer2 += 2;
+    } else {
+        e->visible = 0;
+        e->act[0] = 2;
+    }
+}
+
+#ifdef VERSION_F1
+typedef struct {
+    u8 unk0[0x36];
+    u16 itemId;         /* 0x36 */
+    u8 unk38[0x200 - 0x38];
+    Vec3 pos;           /* 0x200 */
+    Vec3 initVel;       /* 0x20C */
+    u8 unk218[4];
+    s16 rot[3];         /* 0x21C */
+    u8 unk222[2];
+    Rot3s rotVel;       /* 0x224 */
+    u8 unk22C[0x23C - 0x22C];
+    u32 flags;          /* 0x23C */
+} HeldItemObj;
+
+typedef struct {
+    HeldItemObj *obj;
+    u8 pad[0x3C - 4];
+} HeldItemSlot;
+
+typedef struct {
+    s8 active;
+    s8 visible;         /* 0x01 */
+    u8 pad2;
+    u8 slot;            /* 0x03 */
+    u8 pad4[4];
+    u8 state;           /* 0x08 */
+    u8 pad9[3];
+    s16 timer;          /* 0x0C */
+    u8 padE[4];
+    s16 done;           /* 0x12 */
+    u8 pad14[0x28 - 0x14];
+    void *owner;        /* 0x28 */
+    u8 pad2C[0x38 - 0x2C];
+    Vec3 pos;           /* 0x38 */
+    u8 pad44[0x92 - 0x44];
+    s16 heading;        /* 0x92 */
+    u8 pad94[4];
+    Rot3s rotVel;       /* 0x98 */
+    u8 padA0[0xC0 - 0xA0];
+    Vec3 vel;           /* 0xC0 */
+    u8 padCC[0x114 - 0xCC];
+    u8 hitInfo[8];      /* 0x114: [1]=flags, [2]=hit, [3..6]=parts */
+    u8 pad11C[0x160 - 0x11C];
+    Vec3 normal;        /* 0x160 */
+} ThrownHeldWork;
+
+extern HeldItemSlot D_003967EC[];
+/* match: volatile so the contact byte is reloaded after clearing bit 0 of hitInfo[1]. */
+extern volatile u8 D_006D55F0[][3];
+extern f32 D_00239CF0;
+extern f32 D_00239D54;
+
+f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
+void construct_actor_surface_tagged_orange(void *owner, Vec3 *pos);
+void route_packed_sound_byte(void *w, u8 snd);
+void attach_contact_descriptor_from_three_banks_to_owner_packet(void *w, u8 a, s32 b);
+void Vec3_Scale(f32 *out, const f32 *v, f32 s);
+void Vec3_Sub(f32 *out, const f32 *a, const f32 *b);
+void func_003404F0(f32 *out, const f32 *a, const f32 *b);
+
+/* Steps a thrown held item's flight, wall bounce or break, sound/contact response and spin, updating its item object
+   until it settles.
+   File 1 only. */
+void PoseWork_TickThrownHeldItem(ThrownHeldWork *w) {
+    u8 kind;
+    u8 hit;
+    Vec3 floorPos;
+    Vec3 refl;
+    s32 i;
+    HeldItemObj *it = D_003967EC[w->slot].obj;
+    u8 *hi;
+
+    if (it == NULL || (it->flags & 0x20000)) {
+        w->state = 0xFF;
+    }
+    hi = w->hitInfo;
+    switch (w->state) {
+    case 0:
+        w->state++;
+        w->visible = 0;
+        w->timer = 60;
+        w->vel = it->initVel;
+        w->rotVel = it->rotVel;
+        it->rot[1] += w->heading;
+        /* fallthrough */
+    case 1:
+        w->timer -= (s16)(1 << gOptions.halfRate);
+        if (w->timer < 0) {
+            w->state++;
+        } else if ((hit = w->hitInfo[2]) != 0) {
+            switch (it->itemId) {
+            case 0x72:
+                floorPos = w->pos;
+                floorPos.y = 3.0f + Coll_GetFloorHeight(&floorPos.x, &kind, 0xFF);
+                if (kind != 0xFF) {
+                    create_shot(w->owner, 0, 0x14, 0x6A, 0, &floorPos.x, 2);
+                    construct_actor_surface_tagged_orange(w->owner, &floorPos);
+                }
+                /* fallthrough */
+            case 0x9C:
+            case 0x9F:
+            case 0x9D:
+            case 0x9E:
+            case 0x9B:
+                for (i = 0; i < 6; i++) {
+                    if (it->itemId == D_006D55F0[i][0]) {
+                        if (hi[3] == 0xFF && hi[4] == 0xFF && hi[5] == 0xFF && hi[6] == 0xFF &&
+                            (hi[2] == 1 || hi[2] == 2)) {
+                            route_packed_sound_byte(w, D_006D55F0[i][2]);
+                        }
+                        if (D_006D55F0[i][1] != 0) {
+                            w->hitInfo[1] &= 0xFE;
+                            attach_contact_descriptor_from_three_banks_to_owner_packet(w, D_006D55F0[i][1], 0);
+                        }
+                        break;
+                    }
+                }
+                w->state++;
+                break;
+            default:
+                if (w->hitInfo[3] == 0xFF && w->hitInfo[4] == 0xFF && w->hitInfo[5] == 0xFF && w->hitInfo[6] == 0xFF) {
+                    if (hit == 1) {
+                        flvecOuterProduct(&refl, &w->normal, &w->vel);
+                        Vec3_Scale(&refl.x, &refl.x, 2.0f);
+                        flvecOuterProduct(&refl, &refl, &w->normal);
+                        Vec3_Sub(&refl.x, &refl.x, &w->vel.x);
+                        w->vel.x = D_00239CF0 * refl.x;
+                        w->vel.z = D_00239CF0 * refl.z;
+                    } else {
+                        w->state++;
+                    }
+                } else {
+                    w->vel.x *= D_00239D54;
+                    w->vel.z *= D_00239D54;
+                }
+                break;
+            }
+            w->hitInfo[2] = 0;
+        }
+        w->vel.y -= (gOptions.halfRate != 0) ? 2.0f : 1.0f;
+        func_003404F0(&w->pos.x, &w->pos.x, &w->vel.x);
+        it->pos = w->pos;
+        it->rot[0] += w->rotVel.x;
+        it->rot[1] += w->rotVel.y;
+        it->rot[2] += w->rotVel.z;
+        break;
+    case 2:
+        if (it != NULL) {
+            it->flags |= 0x40000000;
+        }
+        /* fallthrough */
+    default:
+        w->hitInfo[1] |= 1;
+        w->done = 1;
+        break;
+    }
+}
+#endif
+

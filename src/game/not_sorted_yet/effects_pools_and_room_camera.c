@@ -61,7 +61,7 @@ void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 s32 Char_CheckZonesAndIdle(DrawObjFull *o);
 void allocate_eight_moving_work_variants_only_in_scenario1_room17(void);
 void spawn_seven_parentless_follow_work_variants_in_scenario1_room14(void);
-void func_005489B0(DrawObjFull *o);
+void Effect_UpdateRoomMotionTrack(Obj250L *e);
 void JointEffect_FadeOutWhenOwnerGone(DrawObjFull *o);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void set_scene_auxiliary_work_bit_by_signed_index_candidate(s32 n);
@@ -226,7 +226,7 @@ void func_00548970(DrawObjFull *o) {
     if (n < 0) {
         o->act[0] = 2;
         o->visible = 1;
-        func_005489B0(o);
+        Effect_UpdateRoomMotionTrack((Obj250L *)o);
     }
 }
 
@@ -1217,3 +1217,124 @@ void Enemy_Wither(Thing *t) {
    Both games. */
 void Overlay_EmptyStub(void) {
 }
+
+typedef struct EffectPartTable89B0 {
+    s16 ids[16];
+    void *parts[16];
+} EffectPartTable89B0;
+
+typedef struct {
+    u8 unk0;
+    u8 row;
+    u16 block;
+    u8 pad4[0x34 - 4];
+    s16 unk34;
+} ChildPiece89B0;
+
+typedef struct {
+    u8 pad0[0x18];
+    u8 *a;
+} PartTables89B0;
+
+f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
+void request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present(void *owner, s32 snd, f32 *pos);
+void Effect_SetTint(Obj250L *e, f32 r, f32 g, f32 b);
+Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
+void Eff_SpawnJitterBurst7B(void *owner, f32 *pos, s32 count, s32 mode);
+s8 Eff_SampleChildTrack(Obj250L *e, ChildPiece89B0 *p, s32 id, s32 arg);
+
+static inline f32 Value89B0(f32 x) {
+    return x;
+}
+
+/* Advances a falling effect along its rotated local velocity until it reaches the room floor (or its owner's landing
+   height for colour 0x13), spawning impact effects or sounds there; while airborne it samples its child tracks.
+   Both games. */
+void Effect_UpdateRoomMotionTrack(Obj250L *e) {
+    u8 floorKind;
+    Vec3 delta;
+    Mat44 m;
+    void *owner = e->unk_28;
+    Obj250L *target = (Obj250L *)e->target;
+    Obj250L *c;
+    EffectPartTable89B0 *pt;
+    ChildPiece89B0 *p;
+    f32 floorY;
+    s32 i;
+    u32 j;
+    u8 *a;
+    s32 off;
+
+    flmatInit((f32 *)&m);
+    if (target->unk4 != 0x12) {
+        func_00340310(*(s16 *)e->unk90, e->unk92, e->unk_94, (f32 *)&m);
+    }
+    flvecApplyMat33(&delta.x, (f32 *)&e->unk_C0, (f32 *)&m);
+    e->pos.x += delta.x;
+    e->pos.y = Value89B0(delta.y) + e->pos.y;
+    e->pos.z = Value89B0(delta.z) + e->pos.z;
+    *(f32 *)&e->unkC4 += e->unkD0;
+    *(f32 *)&e->unkC8 += *(f32 *)e->unkD4;
+    *(Vec3 *)e->ofs = e->pos;
+    floorY = Coll_GetFloorHeight(&e->pos.x, &floorKind, 0xFF);
+    if (e->unk32[0] == 0x13) {
+        if (e->act[1] == 0) {
+            if (target->act[0] == 3) {
+                e->act[1] = 1;
+                e->act[2] = target->act[3];
+                *(Vec3 *)((u8 *)e + 0xE4) = target->pos;
+            }
+        } else {
+            floorY = e->unkE8;
+        }
+    }
+    if (e->pos.y <= floorY) {
+        e->act[0] = 3;
+        e->pos.y = floorY;
+        e->visible = 0;
+        switch (e->unk32[0]) {
+        case 0x13:
+            if (e->act[2] != 1) {
+                request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present(owner, 0xE, &e->pos.x);
+            }
+            break;
+        case 7:
+        case 0xA:
+            if (e->unk5 == 0) {
+                c = Effect_Spawn(NULL, &e->pos.x, 0, 0x87, 0, 0x1A193, Effect_UpdateSimple);
+                if (c != NULL) {
+                    if (e->unk32[0] == 7) {
+                        Effect_SetTint(c, 0.6f, 0.6f, 0.45f);
+                        e->scale = 0.8f;
+                    } else {
+                        Effect_SetTint(c, 0.95f, 1.0f, 0.7f);
+                        e->scale = 1.0f;
+                    }
+                    *(Vec3 *)c->velocity = *(Vec3 *)e->velocity;
+                    e->unk23E = 0x104;
+                }
+            }
+            break;
+        case 0x1D:
+            if (e->unk5 == 0) {
+                Effect_SpawnStandard(NULL, &e->pos.x, 0, 0x7C, 1, 0x1A193);
+                Eff_SpawnJitterBurst7B(owner, &e->pos.x, 0, 0);
+            }
+            break;
+        }
+    } else if (e->timer1 >= 0) {
+        pt = (EffectPartTable89B0 *)e->partIds;
+        for (i = 0; i < e->nparts; i++) {
+            p = pt->parts[i];
+            e->unkF4[i] = Eff_SampleChildTrack(e, p, pt->ids[i], e->unk23E);
+            a = ((PartTables89B0 *)e->unk1F4)->a;
+            off = *(s16 *)(a + (p->block << 5) + (p->row << 1) + 0x1024) * 0x98;
+            for (j = 0; j < *(u32 *)(off + *(s32 *)(a + 0x808) + 4); j++) {
+                p->unk34 += (s16)e->unk234;
+            }
+        }
+        e->timer1 -= 2;
+        e->timer2 += 2;
+    }
+}
+

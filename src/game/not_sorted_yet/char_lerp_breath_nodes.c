@@ -81,7 +81,7 @@ Obj250L *Effect_FindFirstOfKind(s32 kind);
 Obj250L *Effect_Alloc(Obj250L *at, u8 list, s8 where);
 void Effect_UpdateSimple(Obj250L *p);
 void Effect_UpdateWithRandomPartRoll(Obj250L *p);
-void func_00623570(Obj250L *p);
+void Effect_UpdateFogFlash(Obj250L *p);
 
 /* Makes the effect group for a contact kind (below 0x44) at pos, by the resource D_006D7B30 gives it: none for -1;
    0x46 and 0x4B, 0x79 (with resource 0x2A), 0x50 (moving at 2 each way) and 0x49 (which also wakes or makes the
@@ -136,7 +136,7 @@ void spawn_contact_style_effect_group_with_special_resources_and_mutable_positio
             e->active = 1;
             e->visible = 0;
             e->kind = 0x1D;
-            e->update = func_00623570;
+            e->update = Effect_UpdateFogFlash;
         }
         break;
     case 0x32:

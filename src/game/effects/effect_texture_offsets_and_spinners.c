@@ -294,3 +294,93 @@ void Effect_UpdateThenFadeOnEventFlag(Obj250L *e) {
         }
     }
 }
+
+s32 Effect_SamplePartPose(Obj250L *e, void *part, s32 id);
+Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
+void Effect_SetTint(Obj250L *e, f32 r, f32 g, f32 b);
+
+/* Samples a parent-bound effect's parts until its timer expires, holds, then fades out and frees it; when bound to a
+   kind-0x1E parent it also spawns rising tinted particles around its offset.
+   Both games. */
+void Effect_UpdateParentBoundFadeAndEmit(Obj250L *e) {
+    Vec3 pos;
+    s16 rnd;
+    EffectPartTable *pt;
+    s32 i;
+    Obj250L *t = (Obj250L *)e->target;
+    Obj250L *c;
+
+    if (t == NULL) {
+        Effect_ReleaseParts(e);
+        Effect_Free(e);
+        return;
+    }
+    switch (e->act[0]) {
+    case 0:
+        e->act[0] = 1;
+        e->act[1] = 0;
+        e->visible = 1;
+        e->timer0 = 0x38;
+        e->timer3 = 0x1E;
+        if (t->kind == 0x37) {
+            e->unk5 = FIELD(t, u8, 0x188);
+        }
+        /* fallthrough */
+    case 1:
+        if (e->timer1 > 0) {
+            pt = (EffectPartTable *)e->partIds;
+            for (i = 0; i < e->nparts; i++) {
+                e->unkF4[i] = Effect_SamplePartPose(e, pt->parts[i], pt->ids[i]);
+            }
+            e->timer1 -= 2;
+            e->timer2 += 2;
+        } else {
+            e->act[0] = 2;
+            if (e->unk5 == 0) {
+                e->timer1 = 0x12C;
+            } else {
+                e->timer1 = 0x1E;
+            }
+        }
+        break;
+    case 2:
+        if (--e->timer1 < 0) {
+            e->act[0] = 3;
+            e->unkF0 = -0.01f;
+            e->timer1 = 0x64;
+        }
+        break;
+    case 3:
+        if (--e->timer1 < 0) {
+            Effect_ReleaseParts(e);
+            Effect_Free(e);
+        } else {
+            Effect_AdjustPartFade(e, e->unkF0);
+        }
+        break;
+    }
+    if (e->active != 0 && t->kind == 0x1E) {
+        if (e->act[1] == 1 && --e->timer3 < 0) {
+            e->act[1] = 2;
+        }
+        if (--e->timer0 < 0 && e->act[1] != 2) {
+            e->act[1] = 1;
+            rnd = random_number(1);
+            e->timer0 = (rnd & 3) + 6;
+            pos = *(Vec3 *)e->ofs;
+            pos.x += (f32)(rnd & 0x1F) - 15.0f;
+            pos.z += (f32)((rnd >> 8) & 0x1F) - 15.0f;
+            c = Effect_Spawn(NULL, &pos.x, 0, 0x73, 0, 0x1A193, Effect_UpdateSimple);
+            if (c != NULL) {
+                f32 s = 0.8f + (f32)((u16)random_number(1) % 4) / 10.0f;
+                c->velocity[2] = s;
+                c->velocity[1] = s;
+                c->velocity[0] = s;
+                c->unk23E = 4;
+                c->unk4 = 2;
+                Effect_SetTint(c, 0.2f, 0.0f, 0.0f);
+            }
+        }
+    }
+}
+

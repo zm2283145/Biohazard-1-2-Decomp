@@ -131,7 +131,7 @@ void add_rotated_local_velocity_to_pose_work_xyz(void *w);
 Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void Effect_SetTint(Obj250L *p, f32 r, f32 g, f32 b);
-void sample_parent_bound_effect_then_hold_fade_and_emit_type1e_parent_particles(Obj250L *e);
+void Effect_UpdateParentBoundFadeAndEmit(Obj250L *e);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(DrawObjFull *o, s32 a, s32 b);
 void func_00554740(Obj250L *p, s32 k, s32 b, DrawObjFull *owner);
 void set_three_model_instance_scale_fields(void *o, f32 x, f32 y, f32 z);
@@ -285,7 +285,7 @@ void spawn_linked_effects_72_73_74(DrawObjFull *o) {
     flmatInit(m.m[0]);
     func_00340310(0x4000, o->unk92, 0, &m);
     e = Effect_Spawn(
-        &m, at, 0xFF, 0x74, 0, 0x1A193, sample_parent_bound_effect_then_hold_fade_and_emit_type1e_parent_particles);
+        &m, at, 0xFF, 0x74, 0, 0x1A193, Effect_UpdateParentBoundFadeAndEmit);
     if (e != NULL) {
         e->unk4 = 0;
         e->target = o;
@@ -695,4 +695,278 @@ void Effect_UpdateModelWork(Obj250L *e) {
         }
     }
 }
+
+#ifdef VERSION_F1
+typedef struct Aot508A0 {
+    s32 corner[4][2];
+    s32 unk20[2];
+    struct Aot508A0 *prev;
+    struct Aot508A0 *next;
+    u8 type;
+    u8 unk31[0x40 - 0x31];
+    s32 id;         /* 0x40 */
+    s32 unk44;
+    s32 unk48;
+    Vec3 pos;       /* 0x4C */
+    s32 angle;      /* 0x58 */
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
+    s32 mode;       /* 0x6C */
+    u32 speed;      /* 0x70 */
+    s32 unk74;
+    s32 model;      /* 0x78 */
+} Aot508A0;
+
+extern u8 D_006D6D70[];
+extern f32 D_006D7720[][3];
+extern f32 D_006D7780[][3];
+
+void func_003404F0(f32 *out, const f32 *a, const f32 *b);
+void Actor_QueueReaction(DrawObjFull *o, s32 code);
+
+/* Places an actor at the last kind-1 interaction zone matching id according to the actor's type and the zone's mode,
+   applying any character offset and queuing reaction 0xB for mode 6.
+   File 1 only. */
+void Zone_PlaceActorAtKind1Pose(id, o)
+    u8 id;
+    DrawObjFull *o;
+{
+    Vec3 ofs;
+    Mat44 m;
+    Aot508A0 *found;
+    Aot508A0 *z;
+
+    if (gFreeZoneCount == 0x80) {
+        return;
+    }
+    z = (Aot508A0 *)gZoneList;
+    found = NULL;
+    while (z != NULL) {
+        if (z->type != 1) {
+            z = z->prev;
+            continue;
+        }
+        if (z->id != id) {
+            z = z->prev;
+            continue;
+        }
+        found = z;
+        z = z->prev;
+    }
+    if (found == NULL) {
+        return;
+    }
+    switch (o->type) {
+    case 0:
+        FIELD(o, u8, 0xAB9) = D_006D6D70[found->mode];
+        switch (found->mode) {
+        case 0:
+        case 7:
+            FIELD(o, s16, 0x92) = FIELD(o, s32, 0xAC8) = found->angle;
+            *(Vec3 *)((u8 *)o + 0xABC) = found->pos;
+            *(Vec3 *)o->pos = *(Vec3 *)((u8 *)o + 0xABC);
+            FIELD(o, f32, 0xACC) = (f32)found->speed;
+            break;
+        case 1:
+            FIELD(o, s16, 0x92) = FIELD(o, s32, 0xAC8) = found->angle - 0x8000;
+            func_00340310(0, FIELD(o, s16, 0x92), 0, &m);
+            flvecApplyMat33(&ofs.x, D_006D7720[FIELD(o, u8, 0xB99)], (f32 *)&m);
+            func_003404F0(o->pos, &found->pos.x, &ofs.x);
+            *(Vec3 *)((u8 *)o + 0xABC) = *(Vec3 *)o->pos;
+            FIELD(o, f32, 0xACC) = 0.0f;
+            FIELD(o, u8, 0xABB) = found->model;
+            break;
+        case 2:
+        case 4:
+            FIELD(o, s16, 0x92) = FIELD(o, s32, 0xAC8) = found->angle;
+            func_00340310(0, FIELD(o, s16, 0x92), 0, &m);
+            flvecApplyMat33(&ofs.x, D_006D7780[FIELD(o, u8, 0xB99)], (f32 *)&m);
+            func_003404F0(o->pos, &found->pos.x, &ofs.x);
+            *(Vec3 *)((u8 *)o + 0xABC) = *(Vec3 *)o->pos;
+            FIELD(o, f32, 0xACC) = (f32)found->speed;
+            break;
+        case 3:
+        case 5:
+            FIELD(o, s16, 0x92) = FIELD(o, s32, 0xAC8) = found->angle;
+            func_00340310(0, FIELD(o, s16, 0x92), 0, &m);
+            flvecApplyMat33(&ofs.x, D_006D7780[FIELD(o, u8, 0xB99)], (f32 *)&m);
+            func_003404F0(o->pos, &found->pos.x, &ofs.x);
+            *(Vec3 *)((u8 *)o + 0xABC) = *(Vec3 *)o->pos;
+            FIELD(o, f32, 0xACC) = (f32)found->speed;
+            break;
+        case 6:
+            FIELD(o, s16, 0x92) = FIELD(o, s32, 0xAC8) = found->angle;
+            *(Vec3 *)((u8 *)o + 0xABC) = found->pos;
+            *(Vec3 *)o->pos = *(Vec3 *)((u8 *)o + 0xABC);
+            Actor_QueueReaction(o, 0xB);
+            return;
+        }
+        break;
+    case 1:
+        switch (found->mode) {
+        case 0:
+        case 7:
+            FIELD(o, s16, 0x92) = FIELD(o, s32, 0xAC8) = found->angle;
+            *(Vec3 *)((u8 *)o + 0xABC) = found->pos;
+            *(Vec3 *)o->pos = *(Vec3 *)((u8 *)o + 0xABC);
+            break;
+        }
+        break;
+    case 2:
+        switch (found->mode) {
+        case 0:
+        case 7:
+            FIELD(o, s16, 0x92) = FIELD(o, s32, 0xAC8) = found->angle;
+            *(Vec3 *)((u8 *)o + 0xABC) = found->pos;
+            *(Vec3 *)o->pos = *(Vec3 *)((u8 *)o + 0xABC);
+            break;
+        }
+        break;
+    }
+    FIELD(o, u8, 0xAB8) = 1;
+}
+#endif
+
+typedef struct {
+    f32 x, y, z, w;
+} Vec4L;
+
+typedef struct {
+    s8 active;
+    s8 visible;
+    u8 pad2[3];
+    u8 turn;            /* 0x05 */
+    u8 pad6[2];
+    u8 state;           /* 0x08 */
+    u8 pad9[2];
+    u8 landedSpecial;   /* 0x0B */
+    s16 timer;          /* 0x0C */
+    u8 padE[0x28 - 0xE];
+    DrawObjFull *owner; /* 0x28 */
+    u8 pad2C[0x38 - 0x2C];
+    f32 pos[3];         /* 0x38 */
+    u8 pad44[0x90 - 0x44];
+    s16 angleX;         /* 0x90 */
+    s16 heading;        /* 0x92 */
+    s16 angleZ;         /* 0x94 */
+    u8 pad96[0xC0 - 0x96];
+    f32 vel[3];         /* 0xC0 */
+    f32 accel[3];       /* 0xCC */
+    u8 padD8[0x115 - 0xD8];
+    u8 flags;           /* 0x115 */
+    u8 hit;             /* 0x116 */
+    u8 pad117[0x170 - 0x117];
+    f32 floor;          /* 0x170 */
+    u8 pad174[0x1AC - 0x174];
+    Vec4L boxA;         /* 0x1AC */
+    Vec4L boxB;         /* 0x1BC */
+} ThrownItemWork;
+
+extern f32 D_006D5520[];
+extern f32 D_006D5530[];
+extern f32 D_006D5540[];
+extern f32 D_006D5550[];
+extern f32 D_006D5560[];
+extern f32 D_006D5578[];
+extern f32 D_006D5590[];
+extern f32 D_006D55A4[];
+extern f32 D_006D55C0[];
+extern f32 D_006D55D8[];
+
+/* Launches a thrown pose work along an arc chosen by its turn index (or its owner's counter when turn is 0xFF),
+   attaches its contact descriptor, lands it on the floor (noting kind-0x81 surfaces) and releases it after a delay.
+   Both games. */
+void PoseWork_TickThrownArc(ThrownItemWork *w) {
+    u8 kind;
+    f32 probe[3];
+    Mat44 unused;
+    s32 r;
+
+    flmatInit(unused.m[0]);
+    switch (w->state) {
+    case 0:
+        w->state++;
+        w->landedSpecial = 0;
+        if (w->turn != 0xFF) {
+            w->vel[0] = D_006D5520[(s32)w->turn % 4];
+            w->vel[1] = D_006D5540[(s32)w->turn % 4];
+            w->vel[2] = D_006D5560[(s32)w->turn % 6];
+            w->accel[0] = 0.0f;
+            w->accel[1] = D_006D5590[(s32)w->turn % 5];
+            w->accel[2] = D_006D55C0[(s32)w->turn % 6];
+            attach_contact_descriptor_from_three_banks_to_owner_packet((DrawObjFull *)w, 0x50, 1);
+            w->heading = 0;
+        } else {
+            r = ((u8 *)w->owner)[VER(0xCF2, 0xD0A)];
+            w->vel[0] = D_006D5530[r % 4];
+            w->vel[1] = D_006D5550[r % 4];
+            w->vel[2] = D_006D5578[r % 6];
+            w->accel[0] = 0.0f;
+            w->accel[1] = D_006D55A4[r % 5];
+            w->accel[2] = D_006D55D8[r % 6];
+            w->timer = 30 / gFrameStep;
+            w->heading = 0;
+        }
+        w->angleX = 0;
+        w->angleZ = 0;
+        if (w->turn == 0 || w->turn == 0xFF) {
+            func_00548520((s32)w->owner, w, 0, 0, 0);
+        }
+        func_00548520((s32)w->owner, w, 1, 0, 0);
+        w->boxA.w = 50.0f;
+        w->boxA.x = 0.0f;
+        w->boxA.y = 0.0f;
+        w->boxA.z = 0.0f;
+        w->boxB = w->boxA;
+        break;
+    case 1:
+        if (w->hit != 0) {
+            w->state = 3;
+            w->landedSpecial = 2;
+            w->flags |= 1;
+            break;
+        }
+        if (w->turn == 0xFF) {
+            if (--w->timer <= 0) {
+                attach_contact_descriptor_from_three_banks_to_owner_packet((DrawObjFull *)w, 0x50, 1);
+                w->turn = 0;
+            }
+        }
+        add_rotated_local_velocity_to_pose_work_xyz(w);
+        w->vel[0] += w->accel[0];
+        w->vel[1] += w->accel[1];
+        w->vel[2] += w->accel[2];
+        if (w->vel[1] <= 0.0f) {
+            *(Vec3 *)probe = *(Vec3 *)w->pos;
+            probe[1] += 200.0f;
+            w->floor = Coll_GetFloorHeight(probe, &kind, 0x81);
+            if (kind != 0x81) {
+                w->floor = Coll_GetFloorHeight(probe, &kind, 0xFF);
+            }
+            if (w->pos[1] < w->floor) {
+                w->state++;
+                w->pos[1] = w->floor;
+                w->timer = 180 / gFrameStep;
+                func_00548520((s32)w->owner, w, 2, 0, 0);
+                if (kind == 0x81) {
+                    w->landedSpecial = 1;
+                    func_00548520((s32)w->owner, w, 3, 0, 0);
+                }
+            }
+        }
+        break;
+    case 2:
+        if (--w->timer < 0) {
+            w->flags |= 1;
+            clear_pose_work_active_and_render_flags_then_return_pool_record(w);
+        }
+        break;
+    case 3:
+        clear_pose_work_active_and_render_flags_then_return_pool_record(w);
+        break;
+    }
+}
+
 

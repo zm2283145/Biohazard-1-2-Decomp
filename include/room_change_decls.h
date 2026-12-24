@@ -29,7 +29,7 @@ void GamePhase_ChangeRoom(void);
 void GamePhase_BeforeOnlineWait(void);
 void GamePhase_WaitForExitRequest(void);
 void GamePhase_WaitForOnlinePlayers(void);
-void func_005CECA0(void);
+void GamePhase_ScenarioEnd(void);
 void GamePhase_ShowResults(void);
 void GamePhase_ScenarioIntro(void);
 void func_001B69A0();

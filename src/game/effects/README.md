@@ -171,6 +171,7 @@ Drafts that do not match the game yet: `Effect_SampleTrackPose`.
 | `Effect_UpdateTrailAfterParent` | Update of an effect that copies the matrix and position of the effect it follows while that one is alive and of kind 0xF, adding effect 0x10 at the followed ... |
 | `Effect_UpdateSimple` | Updates an effect that samples its parts until its time is below 0 and then frees it; the first call places it at its offset and, with the random-yaw flag, ... |
 | `Effect_UpdateThenFadeOnEventFlag` | Waits for an event flag, plays a sound, then fades the effect out at an accelerating rate and releases it |
+| `Effect_UpdateParentBoundFadeAndEmit` | Samples a parent-bound effect's parts until its timer expires, holds, then fades out and frees it; when bound to a kind-0x1E parent it also spawns rising ... |
 
 ### [effect_update_with_sound_f2.c](effect_update_with_sound_f2.c)
 
@@ -194,6 +195,7 @@ Drafts that do not match the game yet: `Effect_SampleTrackPose`.
 | `request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present` | Plays sound a of the effects' sound bank at position b, for an owner that has a sound tag or variant set |
 | `Vec3_RotateAroundY` | Turns the vector v round the y axis by ang, where 0x10000 is a full turn |
 | `Effect_UpdateParts` | Updates an effect: samples every part's transform, advances its frame, ages it by 2 and goes to step 2 once its time has run out |
+| `Effect_UpdateFogFlash` | Flashes the room's ambient colour offset and pushes the fog planes outward over 10 frames, then eases both back to the room's light settings over 90 frames and ... |
 
 Drafts that do not match the game yet: `func_005B99B0`.
 

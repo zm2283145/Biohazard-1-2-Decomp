@@ -30,9 +30,9 @@ extern u8 D_00386650[0x100];
 
 void *memset(void *p, s32 c, u32 n);
 void func_00550220(u8 opener, s32 doorId, DrawObjFull *o);
-void func_005508A0(s32 id, DrawObjFull *o);
+void Zone_PlaceActorAtKind1Pose(s32 id, DrawObjFull *o);
 void Zone_PlaceActorAtLift(s32 id, DrawObjFull *o);
-s32 func_005510C0(u8 id, DrawObjFull *o, f32 *pos, s32 *angle);
+s32 Zone_FindEnemyTargetPose(u8 id, DrawObjFull *o, f32 *pos, s32 *angle);
 s32 find_fixed_interaction_pose(u8 id, DrawObjFull *o, f32 *pos, s32 *angle);
 #ifdef VERSION_F2
 void clear_push_walls(void);
@@ -146,9 +146,9 @@ void Pose_LaunchArc(Shot *s);
 void tick_falling_pose_work(Shot *s);
 void func_00553300(Shot *s);
 void tick_upward_falling_pose_work(Shot *s);
-void func_005534E0(Shot *s);
+void PoseWork_TickThrownArc(Shot *s);
 void func_00553990(Shot *s);
-void func_005539F0(Shot *s);
+void PoseWork_TickThrownHeldItem(Shot *s);
 void Shot_ReleaseWhenDone(Shot *s);
 void tick_rising_pose_work(Shot *s);
 void Shot_FlyStraightThenReplace(Shot *s);
@@ -356,7 +356,7 @@ s32 resolve_interaction_pose_through_two_id_banks_candidate(u8 id, DrawObjFull *
     if (id >= 0x10) {
         return find_fixed_interaction_pose(id - 0x10, o, pos, angle);
     }
-    return func_005510C0(id, o, pos, angle);
+    return Zone_FindEnemyTargetPose(id, o, pos, angle);
 }
 
 /* Starts a character on a door or pose by kind: 1 and 5 walk through the door, 2 and 4 use their own starts, 0 and
@@ -372,7 +372,7 @@ void dispatch_interaction_update_mode_zero_through_five_adapter_candidate(u8 mod
         func_00550220(mode, id, o);
         break;
     case 2:
-        func_005508A0(id, o);
+        Zone_PlaceActorAtKind1Pose(id, o);
         break;
     case 4:
         Zone_PlaceActorAtLift(id, o);
@@ -541,7 +541,7 @@ void Shot_Update(Shot *s) {
         tick_upward_falling_pose_work(s);
         break;
     case 17:
-        func_005534E0(s);
+        PoseWork_TickThrownArc(s);
         break;
     case 18:
         Shot_StepDropBelowFloor(s);
@@ -625,7 +625,7 @@ void Shot_Update(Shot *s) {
         break;
 
     case 9:
-        func_005539F0(s);
+        PoseWork_TickThrownHeldItem(s);
 
         break;
 
@@ -665,7 +665,7 @@ void Shot_Update(Shot *s) {
         break;
 
     case 17:
-        func_005534E0(s);
+        PoseWork_TickThrownArc(s);
 
         break;
 

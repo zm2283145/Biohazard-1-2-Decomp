@@ -1216,3 +1216,174 @@ Aot *Zone_CreateKind86(void *src, s32 b, s32 c) {
     a->on = 1;
     return a;
 }
+
+typedef struct {
+    s32 corner[4][2];
+    s32 unk20[2];       /* 0x20 */
+    void *prev;
+    void *next;
+    u8 type;
+    u8 unk31[3];
+    DrawObjFull *who;   /* 0x34 */
+    u8 unk38[0x48 - 0x38];
+    s32 dir;            /* 0x48 */
+    s32 state;          /* 0x4C */
+    u8 unk50[8];
+    s32 room2;          /* 0x58 */
+    s32 id2;            /* 0x5C */
+    s32 model;          /* 0x60 */
+} ZoneReact;
+
+extern Vec3 D_006D6D80;
+extern f32 D_006D77A0[3];
+extern f32 D_006D77B8[3];
+extern f32 D_006D77D0[3];
+void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
+
+/* Decides how a player or enemy that touches a room object's zone (kinds 2, 4, 5 and 6; kind 3 does nothing) reacts:
+   ladder or door route when motionKind is 0x1A, otherwise a stand position and facing when not walking away.
+   Both games. */
+void Zone_StartReactionOnTouch(ZoneReact *z) {
+    f32 ofs[3];
+    f32 dir[3];
+    f32 pos[3];
+    f32 stand[3];
+    Vec3 fwd = D_006D6D80;
+    Mat44 m;
+    DrawObjFull *o = z->who;
+
+    if (o->type != 0 && o->type != 1) {
+        return;
+    }
+    if (z->state == 3) {
+        return;
+    }
+    func_00340310(0, z->dir, 0, m.m[0]);
+    flmatGetTrans(pos, D_00470090.mats[z->model]);
+    switch (o->type) {
+    case 0:
+        if (o->motionKind == 0x1A) {
+            switch (z->state) {
+            case 2:
+            case 6:
+                return;
+            case 4:
+                if (is_locally_controlled_actor(o) != 0) {
+                    gGame.unk35 = z->id2 | 0x80;
+                    gGame.unk37 = 4;
+                    gOptions.unk20 = gOptions.scenario;
+                    gOptions.nextRoom = z->room2;
+                }
+                o->doorAction = 0xF;
+                o->atDoor = 1;
+                o->doorPending = 1;
+                return;
+            case 5:
+                if (is_locally_controlled_actor(o) != 0) {
+                    gGame.unk35 = z->id2;
+                    gGame.unk37 = 4;
+                    gOptions.unk20 = gOptions.scenario;
+                    gOptions.nextRoom = z->room2;
+                }
+                o->doorAction = 0x10;
+                o->atDoor = 1;
+                o->doorPending = 1;
+                return;
+            default:
+                o->doorAction = 0xE;
+                flvecCopy((Vec3 *)o->standPos, (Vec3 *)pos);
+                o->standPos[1] = z->unk20[0];
+                break;
+            }
+        } else {
+            switch (z->state) {
+            case 2:
+                flvecApplyMat33(ofs, D_006D77B8, m.m[0]);
+                break;
+            case 6:
+                flvecApplyMat33(ofs, D_006D77D0, m.m[0]);
+                break;
+            case 4:
+                return;
+            default:
+                flvecApplyMat33(ofs, D_006D77A0, m.m[0]);
+                break;
+            }
+            func_003404F0(stand, pos, ofs);
+            flvecNormalize((Vec3 *)ofs);
+            func_00340310(0, o->unk92, 0, m.m[0]);
+            flvecApplyMat33(dir, &fwd.x, m.m[0]);
+            if (flvecInnerProduct((Vec3 *)ofs, (Vec3 *)dir) > 0.0f) {
+                return;
+            }
+            flvecCopy((Vec3 *)o->standPos, (Vec3 *)stand);
+            switch (z->state) {
+            case 2:
+                o->doorAction = 0xD;
+                break;
+            case 6:
+                o->doorAction = 0x16;
+                break;
+            default:
+                o->doorAction = 0xB;
+                break;
+            }
+        }
+        break;
+    case 1:
+        if (o->motionKind == 0x1A) {
+            if (z->state == 2) {
+                return;
+            }
+            switch (z->state) {
+            case 2:
+                return;
+            case 4:
+                o->doorAction = 0xF;
+                o->doorPending = 1;
+                return;
+            case 5:
+                o->doorAction = 0x10;
+                o->doorPending = 1;
+                return;
+            default:
+                o->doorAction = 0xE;
+                flvecCopy((Vec3 *)o->standPos, (Vec3 *)pos);
+                o->standPos[1] = z->unk20[0];
+                break;
+            }
+        } else {
+            switch (z->state) {
+            default:
+                flvecApplyMat33(ofs, D_006D77A0, m.m[0]);
+                break;
+            case 2:
+                flvecApplyMat33(ofs, D_006D77B8, m.m[0]);
+                break;
+            case 4:
+                return;
+            }
+            func_003404F0(stand, pos, ofs);
+            flvecNormalize((Vec3 *)ofs);
+            func_00340310(0, o->unk92, 0, m.m[0]);
+            flvecApplyMat33(dir, &fwd.x, m.m[0]);
+            if (flvecInnerProduct((Vec3 *)ofs, (Vec3 *)dir) > 0.0f) {
+                return;
+            }
+            flvecCopy((Vec3 *)o->standPos, (Vec3 *)stand);
+            switch (z->state) {
+            default:
+                o->doorAction = 0xB;
+                break;
+            case 2:
+                o->doorAction = 0xD;
+                break;
+            }
+        }
+        break;
+    }
+    o->doorPending = 1;
+    o->standHeading = z->dir;
+    o->doorModel = z->model;
+}
+

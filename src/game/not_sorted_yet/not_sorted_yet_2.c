@@ -192,7 +192,7 @@ Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 fla
 void Effect_UpdateDelayed(Obj250L *e);
 void Effect_UpdateSimple(Obj250L *e);
 void func_00550220(s32 a, u8 b, s32 c);
-void func_005508A0(u8 a, s32 b);
+void Zone_PlaceActorAtKind1Pose(u8 a, s32 b);
 void restart_current_scene_program_curve_group_at_existing_cursor_candidate(u8 i);
 void restart_scene_slot_curve_from_direct_remap_selector_candidate(u8 v, u8 i);
 
@@ -221,7 +221,7 @@ void create_class_two_actor_callback(s32 frame, DrawObjFull *o, f32 speed);
 s32 Char_DoZoneAction(DrawObjFull *o, u8 b);
 void Char_RunSecondaryAction(DrawObjFull *o);
 
-void select_resource_use_action_from_quantity_class_template_and_character_flags(DrawObjFull *o);
+void Item_SelectUseAction(DrawObjFull *o);
 
 s32 classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(DrawObjFull *o, s16 ang, s16 w);
 
@@ -439,11 +439,11 @@ s32 unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(u8 id, u8 *ki
     return 0;
 }
 
-/* func_00550220 for a below 0x10, func_005508A0 for the rest (from 0).
+/* func_00550220 for a below 0x10, Zone_PlaceActorAtKind1Pose for the rest (from 0).
    Both games. */
 void route_encoded_interaction_id_to_kind0_or_kind1_actor_placement(u8 a, s32 b) {
     if (a >= 0x10) {
-        func_005508A0(a - 0x10, b);
+        Zone_PlaceActorAtKind1Pose(a - 0x10, b);
     } else {
         func_00550220(0, a, b);
     }
@@ -1237,7 +1237,7 @@ void tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate(DrawOb
     case 1:
         o->wayStep++;
         if (o->act[0] == 2) {
-            select_resource_use_action_from_quantity_class_template_and_character_flags(o);
+            Item_SelectUseAction(o);
             o->wayStep = 3;
         } else if (o->act[0] == 1) {
             o->act[0] = 2;
@@ -1252,7 +1252,7 @@ void tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate(DrawOb
     case 2:
         Char_RunSecondaryAction(o);
         if (o->act[1] == 1) {
-            select_resource_use_action_from_quantity_class_template_and_character_flags(o);
+            Item_SelectUseAction(o);
             o->wayStep++;
         }
         break;
@@ -1317,7 +1317,7 @@ void tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate(D
         if (o->act[0] == 2) {
             o->unk24 = Char_PickAimTarget(o);
             if (o->act[1] == 1) {
-                select_resource_use_action_from_quantity_class_template_and_character_flags(o);
+                Item_SelectUseAction(o);
                 o->wayStep = 3;
             } else {
                 o->act[0] = 2;
@@ -1346,7 +1346,7 @@ void tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate(D
 #endif
         Char_RunSecondaryAction(o);
         if (o->act[1] == 1) {
-            select_resource_use_action_from_quantity_class_template_and_character_flags(o);
+            Item_SelectUseAction(o);
             o->wayStep++;
         }
         break;
@@ -1367,7 +1367,7 @@ void tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate(D
     case 4:
         Char_RunSecondaryAction(o);
         if (--((Npc *)o)->unk113C != 0) {
-            select_resource_use_action_from_quantity_class_template_and_character_flags(o);
+            Item_SelectUseAction(o);
             o->wayStep = 3;
             o->unk24 = Char_PickAimTarget(o);
 #ifdef VERSION_F2

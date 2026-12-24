@@ -157,6 +157,7 @@ Drafts that do not match the game yet: `record_local_actor_resource_recipe`.
 | Function | What it does |
 |---|---|
 | `convert_item_3201_to_3200` | Turns a room item of id 0x3201 into an unowned item of id 0x3200 in the actor's room at a point (2 units above it) and, if that room is the one on screen, ... |
+| `Char_HasItemMatchingSelector` | Tests whether a character carries an item matching selector 0..7 across its four main slots (and Yoko's 32 extra slots when character == 6): herbs, medicines, ... |
 
 ### [inventory_6_f1.c](inventory_6_f1.c)
 

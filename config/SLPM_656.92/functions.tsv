@@ -72,12 +72,12 @@ game	00546870	74	initialize_scene_texture_frame_workers	C	626FB0
 game	005469A0	51	instantiate_scene_global_color_program	C	626FB0
 game	00546A70	288	tick_scene_render_program_channels_atlas	C	563D20 596F00 563C50
 game	00546EF0	84	func_00547530	C	
-game	00547040	207	func_00547680	left	563D20
+game	00547040	207	SceneColorProg_TickGlobal	C	563D20
 game	00547380	17	func_005479C0	C	559440 560370
 game	005473D0	14	func_00547A10	C	
 game	00547410	8	Effect_RunStepByType	C	
 game	00547430	12	Effect_StartWithNoMotion	C	547460
-game	00547460	208	func_00547AA0	left	5641B0 564560 5477D0
+game	00547460	208	Effect_UpdateParentJointParts	C	5641B0 564560 5477D0
 game	005477A0	11	Effect_FreePartsAndSlotAF2	C	627920 626970
 game	005477D0	71	Effect_StartSplashOnFloorHit	C	6296B0 54BAB0 627170
 game	005478F0	8	func_00547F30	C	
@@ -91,7 +91,7 @@ game	005481B0	45	Effect_InitScaledAndTinted	C	627B60
 game	00548270	8	func_005488B0	C	
 game	00548290	39	func_005488D0	C	548330
 game	00548330	16	func_00548970	C	548370
-game	00548370	229	func_005489B0	left	5F2B60 6296B0 627180 627B60 627170 547C60 627430
+game	00548370	229	Effect_UpdateRoomMotionTrack	C	5F2B60 6296B0 627180 627B60 627170 547C60 627430
 game	00548710	11	Effect_FreePartsAndSlotCF2	C	627920 626970
 game	00548740	48	Enemy_RunFrameByAction	C	57E4C0 57E520 57B350
 game	00548800	140	func_00548800	left	548D70 55E740 55EFB0
@@ -158,11 +158,11 @@ game	0054EAC0	72	Eff_StepBoneFollow65Children	C	627170 5F2BE0
 game	0054EBE0	312	update_child_resource65_delay_follow_and_detach_work_candidate	left	627920 626970 5641B0 564560 54EAC0 6278A0
 game	0054F0C0	82	update_camera_adjusted_effect	C	627920 626970 6272B0 6278A0
 game	0054F210	439	func_00550220	C	543730 597380
-game	0054F8F0	276	func_005508A0	left	543DC0
+game	0054F8F0	276	Zone_PlaceActorAtKind1Pose	left	543DC0
 game	0054FD40	103	Zone_PlaceActorAtLift	C	
 game	0054FEE0	32	Zone_GetKind6Value	C	
 game	0054FF60	105	Zone_CheckLiftFloor	C	54FEE0
-game	00550110	272	func_005510C0	left	
+game	00550110	272	Zone_FindEnemyTargetPose	left	
 game	00550550	64	find_fixed_interaction_pose	C	
 game	00550650	15	resolve_interaction_pose_through_two_id_banks_candidate	C	550550 550110
 game	00550690	27	dispatch_interaction_update_mode_zero_through_five_adapter_candidate	C	54F210 54F8F0 54FD40
@@ -210,7 +210,7 @@ game	00552BE0	31	add_rotated_local_velocity_to_pose_work_xyz	C
 game	00552C60	67	tick_falling_pose_work	C	552BE0 5F2B60 5525F0
 game	00552D70	34	func_00553300	C	5525F0
 game	00552E00	81	tick_upward_falling_pose_work	C	547EE0 552BE0 5F2B60 5525F0
-game	00552F50	299	func_005534E0	left	5ABDA0 547EE0 552BE0 5F2B60 5525F0
+game	00552F50	299	PoseWork_TickThrownArc	C	5ABDA0 547EE0 552BE0 5F2B60 5525F0
 game	00553400	24	func_00553990	C	
 game	00553460	314	func_00553460	left	5F2B60 551A30 68DF60 5ABDA0
 game	00553950	54	tick_rising_pose_work	C	5525F0
@@ -254,7 +254,7 @@ game	00556BE0	131	func_00556BE0	left	623E60 5551A0
 game	00556DF0	60	select_actor_inventory_slot_by_type_and_positive_quantity_candidate	C	
 game	00556EE0	74	select_actor_inventory_slot_compatible_with_resource_candidate	C	588B20 556DF0
 game	00557010	84	test_resource_below_capacity_and_available_compatible_inventory_quantity	C	5C5B00 588CC0 556EE0
-game	00557160	326	select_resource_use_action_from_quantity_class_template_and_character_flags	left	557B30 63B140 65D140 557010 588CC0
+game	00557160	326	Item_SelectUseAction	left	557B30 63B140 65D140 557010 588CC0
 game	00557680	54	func_00557680	C	63B140 557B30
 game	00557760	46	func_00557760	C	63E0D0
 game	00557820	72	func_00557820	left	
@@ -831,7 +831,7 @@ game	00589920	33	func_00589920	C
 game	005899B0	39	get_content_property_signed_half_six	C	
 game	00589A50	41	ItemSlot_GetClass	C	
 game	00589B00	67	collect_unowned_flagged_item_positions	C	6C9570
-game	00589C10	320	test_actor_inventory_resource_predicate_by_selector_candidate	left	588D30 588CC0
+game	00589C10	320	Char_HasItemMatchingSelector	C	588D30 588CC0
 game	0058A110	27	set_resource_instance_high_flag	C	
 game	0058A180	29	route_resource_operation_state_message_candidate	C	
 game	0058A200	74	func_0058A200	C	662190 588E90 588F90 589150 58A5D0 58A890 589220 58A9A0 58AB30
@@ -1003,7 +1003,7 @@ game	0059A1E0	145	Zone_SetFlagOnEntry	left	5433F0 543620 543120
 game	0059A430	226	collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate	left	5433F0 543620 588F20 5C8A10 543100 5C5E00 5890F0
 game	0059A7C0	14	reset_collision_proxy_type_five_contact_status_fields_candidate	C	
 game	0059A800	250	func_0059A800	left	543A40 543A10 58E0A0 5430A0 5439E0 5439A0 5433F0 543620 543120 5952D0
-game	0059ABF0	294	Zone_StartReactionOnTouch	left	
+game	0059ABF0	294	Zone_StartReactionOnTouch	C	
 game	0059B090	60	Script_CheckCharacterCondition	C	
 game	0059B180	583	func_0059B180	left	58E0A0 59B090 5433F0 543620 543DC0
 game	0059BAA0	19	Zone_SetRoomBitOnEntry	C	6928F0
@@ -2475,7 +2475,7 @@ game	00627BE0	85	Effect_UpdateStandard	C	627920 626970 6272B0
 game	00627D40	71	Effect_UpdateWithRandomPartAngle	C	627920 626970 6272B0
 game	00627E60	68	Effect_UpdateDelayed	C	627920 626970 6272B0 6278A0
 game	00627F70	162	Effect_UpdateFallingSpinner	C	627920 626970 627430
-game	00628200	213	sample_parent_bound_effect_then_hold_fade_and_emit_type1e_parent_particles	left	627920 626970 6272B0 628A00 627180 627B60
+game	00628200	213	Effect_UpdateParentBoundFadeAndEmit	C	627920 626970 6272B0 628A00 627180 627B60
 game	00628560	58	Effect_UpdateTrailAfterParent	C	627170 626970
 game	00628650	49	Effect_FollowParentAndPlaySound	C	627920 626970 628AD0
 game	00628720	69	Effect_UpdateSimple	C	627920 626970 627430

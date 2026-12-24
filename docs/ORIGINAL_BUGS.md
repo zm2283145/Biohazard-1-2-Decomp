@@ -2,7 +2,7 @@
 
 The C keeps these bugs, because it has to rebuild the original games byte for byte. Each is marked in the code with an `@bug:` comment, and this page lists them all. `python3 -I tools/bugs.py --write` makes it again; please don't edit it by hand.
 
-131 bugs are marked so far.
+132 bugs are marked so far.
 
 | Where | Function | Game | What goes wrong |
 |---|---|---|---|
@@ -54,8 +54,9 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/enemies/thanatos/thanatos_pick_calm_action.c:58`](../src/game/enemies/thanatos/thanatos_pick_calm_action.c#L58) | `Thanatos_SetTurnToPoint` | both | turning back takes 0x10000 - d, not d - 0x8000, so the count is right only for a quarter turn. |
 | [`game/enemies/zombie/zombie.c:1221`](../src/game/enemies/zombie/zombie.c#L1221) | `Zombie_AlignPoseToSlope` | both | clamps pushA.v against backAng[0] instead of frontAng[0] when frontAng[0] is positive. |
 | [`game/enemies/zombie/zombie_walk_and_grab_f1.c:401`](../src/game/enemies/zombie/zombie_walk_and_grab_f1.c#L401) | `Zombie_GoToTargetNodeLoop` | File 1 | keeps bit 0 and clears the rest; the same step elsewhere (Zombie_ApproachObstacleNext) clears bit 0. |
-| [`game/not_sorted_yet/item_use_and_interaction_jobs.c:458`](../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L458) | `func_00547530` | both | overwrites the time just taken from the table, which is then never used. |
-| [`game/not_sorted_yet/item_use_and_interaction_jobs.c:697`](../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L697) | `JointEffect_FadeOutWhenOwnerGone` | both | the owner's enemy set is read before the test that there is an owner. Both games. |
+| [`game/items/inventory/inventory_5.c:127`](../src/game/items/inventory/inventory_5.c#L127) | `Char_HasItemMatchingSelector` | both | tests character == 6 && character == 7, which can never both be true. |
+| [`game/not_sorted_yet/item_use_and_interaction_jobs.c:460`](../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L460) | `func_00547530` | both | overwrites the time just taken from the table, which is then never used. |
+| [`game/not_sorted_yet/item_use_and_interaction_jobs.c:699`](../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L699) | `JointEffect_FadeOutWhenOwnerGone` | both | the owner's enemy set is read before the test that there is an owner. Both games. |
 | [`game/not_sorted_yet/job_step_pair_vertical_curve.c:35`](../src/game/not_sorted_yet/job_step_pair_vertical_curve.c#L35) | `Job_StepPairVerticalCurve` | both | increments w->count for each spawned task, then overwrites w->count with 30. |
 | [`game/not_sorted_yet/job_step_prompt_wait.c:25`](../src/game/not_sorted_yet/job_step_prompt_wait.c#L25) | `Job_StepPromptWait` | both | calls display_indexed_task_message_without_extra_parameter_candidate without its second color argument. Both games. |
 | [`game/not_sorted_yet/not_sorted_yet_13.c:190`](../src/game/not_sorted_yet/not_sorted_yet_13.c#L190) | `select_actor_inventory_slot_compatible_with_resource_candidate` | both | mode is not set for any other kind. Both games. |

@@ -235,3 +235,96 @@ s32 Zone_CheckLiftFloor(s32 upper, DrawObjFull *actor) {
     }
     return 1;
 }
+
+#ifdef VERSION_F1
+extern f32 D_006D7600[][3];
+extern f32 D_006D7660[][3];
+extern f32 D_006D76F0[][3];
+
+/* Finds the last type-0 or type-2 door zone matching id (and sub for type 2) and writes the stand position and
+   heading for an NPC or supported enemy kind; returns 1 when found, else 0.
+   File 1 only. */
+s32 Zone_FindEnemyTargetPose(id, o, outPos, outAngle, sub)
+    u8 id;
+    DrawObjFull *o;
+    f32 *outPos;
+    s32 *outAngle;
+    u8 sub;
+{
+    Vec3 ofs;
+    Aot *found;
+    Aot *z;
+
+    if (gFreeZoneCount == 0x80) {
+        return 0;
+    }
+    z = gZoneList;
+    found = NULL;
+    while (z != NULL) {
+        if (z->type == 0) {
+            if (z->p.w[0] == id) {
+                found = z;
+            } else {
+                z = z->prev;
+                continue;
+            }
+        }
+        if (z->type == 2) {
+            if (z->p.w[0] == id && z->p.w[4] == sub) {
+                found = z;
+            } else {
+                z = z->prev;
+                continue;
+            }
+        }
+        z = z->prev;
+    }
+    if (found == NULL) {
+        return 0;
+    }
+    if (found->type == 0) {
+        flmatGetTrans(outPos, D_00470090.mats[found->p.w[3]]);
+    } else {
+        flmatGetTrans(outPos, D_00470090.mats[found->p.w[1]]);
+    }
+    switch (o->type) {
+    case 1:
+        if (found->type == 0) {
+            flvecApplyMat33(&ofs.x, D_006D7600[found->p.w[5]], D_00470090.mats[found->p.w[3]]);
+            *outAngle = (u16)(found->p.w[6] - 0x8000);
+        } else {
+            flvecApplyMat33(&ofs.x, D_006D7600[found->p.w[2]], D_00470090.mats[found->p.w[1]]);
+            *outAngle = found->p.h[6];
+        }
+        break;
+    case 2:
+        switch (o->kind) {
+        case 1:
+        case 0x16:
+        case 0x29:
+            if (found->type == 0) {
+                flvecApplyMat33(&ofs.x, D_006D7660[found->p.w[5]], D_00470090.mats[found->p.w[3]]);
+                *outAngle = (u16)(found->p.w[6] - 0x8000);
+            } else {
+                flvecApplyMat33(&ofs.x, D_006D7660[found->p.w[2]], D_00470090.mats[found->p.w[1]]);
+                *outAngle = found->p.h[6];
+            }
+            break;
+        case 0x2B:
+            if (found->type == 0) {
+                flvecApplyMat33(&ofs.x, D_006D76F0[found->p.w[5]], D_00470090.mats[found->p.w[3]]);
+                *outAngle = (u16)(found->p.w[6] - 0x8000);
+            } else {
+                flvecApplyMat33(&ofs.x, D_006D76F0[found->p.w[2]], D_00470090.mats[found->p.w[1]]);
+                *outAngle = found->p.h[6];
+            }
+            break;
+        }
+        break;
+    default:
+        return 0;
+    }
+    func_003404F0(outPos, outPos, &ofs.x);
+    return 1;
+}
+#endif

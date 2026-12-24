@@ -173,6 +173,8 @@ Drafts that do not match the game yet: `constrain_xz_movement_by_room_grid_footp
 | `func_005E8600` | Empties the list of the room objects' triangles |
 | `Enemy_Wither` | While its enemy set is flagged to wither, an enemy that is standing (action 1, or action 2 at step 7) loses 5 health a frame; when that would kill it, and this ... |
 | `Overlay_EmptyStub` | Does nothing; a function table of the overlay points at it |
+| `Value89B0` |  |
+| `Effect_UpdateRoomMotionTrack` | Advances a falling effect along its rotated local velocity until it reaches the room floor (or its owner's landing height for colour 0x13), spawning impact ... |
 
 Drafts that do not match the game yet: `RoomCamera_UpdateOverride`.
 
@@ -277,6 +279,9 @@ Drafts that do not match the game yet: `Enemy_RunKnockbacks`.
 | `Effect_SpawnWithCounter` | Makes effect number id on a matrix at an offset (or at its middle) and sets its counter |
 | `test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate` | Tells whether a character is too busy to use an item: not in action 1, or in one of ten steps; a partner in an offline game is free in steps 0 to 11 |
 | `Actor_PlaceFromRoomData` | When the room matches, places the actor from the room data of the given kind, then stores the room id and refreshes the actor's room |
+| `Item_SelectUseAction` | Chooses the character action (reload, melee, throw, heal or weapon use) for the held item and weapon flags, starts it and saves the action start |
+| `S32Val7680` |  |
+| `SceneColorProg_TickGlobal` | Steps the active channel group of a global scene colour effect and writes its scaled colour offsets to the global scene lighting state while its script mask ... |
 
 Drafts that do not match the game yet: `Map_AddTileSprite`, `func_00548520`, `Job_SpawnEffectOnRoomPlayers`.
 
@@ -495,7 +500,7 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `actor_phase_sequence_motion02fc` | Plays the motion D_006D54B0 of action 0x25 and stays in it |
 | `actor_phase_sequence_motion02fd` | Plays the motion D_006D54B8 of action 0x25 and stays in it |
 | `unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate` | Switch id's zone (ids from 0x10 are pooled objects, find_linked_interaction_proxy_kind_one_by_id_candidate): \*kind, \*room and \*bit as the switch flags take ... |
-| `route_encoded_interaction_id_to_kind0_or_kind1_actor_placement` | func_00550220 for a below 0x10, func_005508A0 for the rest (from 0) |
+| `route_encoded_interaction_id_to_kind0_or_kind1_actor_placement` | func_00550220 for a below 0x10, Zone_PlaceActorAtKind1Pose for the rest (from 0) |
 | `test_route_edge_bit_in_node_halfword_offset_six_candidate` | Whether bit of row's word 3 is set |
 | `test_route_edge_bit_in_node_halfword_offset_zero_candidate` | Whether bit of row's word 0 is set |
 | `classify_interaction_status_from_room_masks_and_scene_slot_state_candidate` | The state of the room's switch id: 1 / 2 / 3 by its flags (columns 2, 0, 3 of the room's row); else by its kind (4-6), 0 if the room has no such switch |
@@ -628,6 +633,7 @@ Drafts that do not match the game yet: `solve_two_link_model_constraint`, `const
 | `create_shot` | Creates a shot of the given kind and weapon item for an owner, with the optional position and matrix to start from and a life in frames, and attaches its ... |
 | `IdS32` |  |
 | `Effect_UpdateModelWork` | Steps one of the three model works create_three_model_works makes |
+| `PoseWork_TickThrownArc` | Launches a thrown pose work along an arc chosen by its turn index (or its owner's counter when turn is 0xFF), attaches its contact descriptor, lands it on the ... |
 
 ### [not_sorted_yet_13.c](not_sorted_yet_13.c)
 
@@ -718,6 +724,8 @@ Drafts that do not match the game yet: `Cloud_NextSeed`, `spawn_category_selecte
 | `func_00553300` | An effect's update: step 0 takes its owner's position as its offset and waits 10 frames in step 1, then ... |
 | `func_00553990` | An effect's update: step 0 lowers its z by 400; step 1 counts unkC down while unk116 is clear |
 | `spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work` | An effect's update: step 0 hides it, makes effect 0x55 at its position and tells its owner (create_orange_light_task); after 0x4B frames it sets bit 0 of ... |
+| `Effect_UpdateParentJointParts` | Copies or rebuilds a joint-bound effect's parent matrix, samples each part's track and piece channels, places the parts in world space and hides the effect ... |
+| `PoseWork_TickThrownHeldItem` | Steps a thrown held item's flight, wall bounce or break, sound/contact response and spin, updating its item object until it settles |
 
 ### [not_sorted_yet_18.c](not_sorted_yet_18.c)
 
@@ -1156,7 +1164,7 @@ Drafts that do not match the game yet: `Zone_OnDoorTouched`.
 
 **File 2 only.**
 
-Drafts that do not match the game yet: `record_hit_on_target`, `Hit_SweepSphereOnTargets`, `record_volume_hit`, `Hit_SweepAngularVolume`, `Zone_StartReactionOnTouch`.
+Drafts that do not match the game yet: `record_hit_on_target`, `Hit_SweepSphereOnTargets`, `record_volume_hit`, `Hit_SweepAngularVolume`.
 
 ### [not_sorted_yet_46_f2.c](not_sorted_yet_46_f2.c)
 
@@ -1297,6 +1305,7 @@ Drafts that do not match the game yet: `SoundSource_BoxContainsPoint`.
 | `set_missing_session_flag` | Sets flag n when it is not set yet: an event flag (which 0, told to the other players) or a bit of the first row of the player flags |
 | `Zone_GetKind6Value` | Gives the value (2 or 6) of the first kind-6 zone with this id that has one of those values; -1 when there is none |
 | `Zone_CreateKind86` | Makes a zone of kind 0x86 from a copy of a footprint and two heights; NULL when no zone is free |
+| `Zone_StartReactionOnTouch` | Decides how a player or enemy that touches a room object's zone (kinds 2, 4, 5 and 6; kind 3 does nothing) reacts: ladder or door route when motionKind is ... |
 
 Drafts that do not match the game yet: `Zone_LoadRoomZones`, `create_type84_proxy`, `Zone_SetFlagOnEntry`, `Zone_ShowMessageOnEntry`, `collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate`.
 

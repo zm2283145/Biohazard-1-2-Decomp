@@ -1304,9 +1304,7 @@ u32 D_00751610[12] = {
 /* D_00751640 is the jump table of GammaHunter_LeapStep, built from C. */
 /* D_007516A0 is the jump table of RegisLicker_FallToFloorStep, built from C. */
 
-u32 D_00751770[8] = {
-    0x00589C5CU, 0x00589CECU, 0x00589D7CU, 0x00589E44U, 0x00589F04U, 0x00589FC4U, 0x00589FD8U, 0x0058A068U,
-};
+/* D_00751770 is the jump table of Char_HasItemMatchingSelector, built from C. */
 
 u32 D_007517B0[8] = {
     0x0058B3F0U, 0x0058B420U, 0x0058B5DCU, 0x0058B5DCU, 0x0058B408U, 0x0058B3F0U, 0x0058B438U, 0x0058B438U,

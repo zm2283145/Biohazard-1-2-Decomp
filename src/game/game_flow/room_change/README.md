@@ -175,5 +175,7 @@ Drafts that do not match the game yet: `GamePhase_Playing`.
 | `ResultScreen_DrawCursor` | Draws the results screen's cursor picture and its two sprites and steps the cursor's animation |
 | `ResultScreen_DrawPictureCursor` | Draws a 32 by 32 picture of the picture table with the cursor's animation and steps it |
 | `ErrorPicture_Load` | Loads the error picture (Error.tm2) as resource 0x4000 unless it is loaded already |
+| `GamePhase_ScenarioEnd` | Phase 12, how a scenario ends: online delegates to GamePhase_ScenarioEndOnline; offline plays the game-over, continue or ending movies (skippable with a button ... |
+| `GamePhase_ScenarioEndOnline` | Online scenario-end phase: handles disconnection error screens (Error.tm2) as well as the game-over, continue and ending movies before advancing to results ... |
 
 Made by `tools/signs.py`.

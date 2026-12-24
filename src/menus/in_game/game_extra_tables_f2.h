@@ -12,11 +12,11 @@ extern u8 conditionally_set_actor_secondary_e0_from_type2b_and_state6d_candidate
 extern u8 enter_actor_action_one_d7[];
 extern u8 Effect_FreePartsAndSlotAF2[];
 extern u8 Effect_StartWithNoMotion[];
-extern u8 func_00547AA0[];
+extern u8 Effect_UpdateParentJointParts[];
 extern u8 Effect_FreePartsAndSlotCF2[];
 extern u8 func_005488D0[];
 extern u8 func_00548970[];
-extern u8 func_005489B0[];
+extern u8 Effect_UpdateRoomMotionTrack[];
 extern u8 Char_StartStepD9F2[];
 extern u8 Reaction23_EnterStepDA[];
 extern u8 Char_StartStepDBF2[];

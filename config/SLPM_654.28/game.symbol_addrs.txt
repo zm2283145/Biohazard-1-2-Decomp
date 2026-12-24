@@ -1291,8 +1291,8 @@ select_actor_inventory_slot_by_type_and_positive_quantity_candidate = 0x00555F80
 select_actor_inventory_slot_compatible_with_resource_candidate = 0x00556070; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 test_resource_below_capacity_and_available_compatible_inventory_quantity = 0x005561A0; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-select_resource_use_action_from_quantity_class_template_and_character_flags = 0x005562F0; // type:func
+// src: BEHAVIOUR chooses the character action for the held item and weapon flags, starts it and saves the action start
+Item_SelectUseAction = 0x005562F0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 check_inventory_content_198_and_remove_inactive_first_match = 0x00556610; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -2124,8 +2124,8 @@ get_content_property_unsigned_half_four = 0x00584B10; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 get_content_property_signed_half_six = 0x00584BA0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-// src: COMMUNITY unverified community label (probable)
-test_actor_inventory_resource_predicate_by_selector_candidate = 0x00584E00; // type:func
+// src: BEHAVIOUR tests whether a character carries an item matching selector 0..7 across its main slots and Yoko's 32 extra slots
+Char_HasItemMatchingSelector = 0x00584E00; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 set_resource_instance_high_flag = 0x00585300; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -4246,8 +4246,8 @@ Effect_SetTint = 0x00621770; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 // src: BEHAVIOUR waits 0 to 4 frames then spins and falls (effect_texture_offsets_and_spinners.c, effect_random_yaw_and_spinner_f2.c) (the community label was update_spinning_fall_effect)
 Effect_UpdateFallingSpinner = 0x00621EB0; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-sample_parent_bound_effect_then_hold_fade_and_emit_type1e_parent_particles = 0x00622140; // type:func
+// src: BEHAVIOUR samples a parent-bound effect's parts, holds, fades out and frees it, emitting rising tinted particles for kind-0x1E parents
+Effect_UpdateParentBoundFadeAndEmit = 0x00622140; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
 // src: BEHAVIOUR updates the effect and samples its parts; the yaw is random only when flag 0x80 is set (effects_3.c, effects_16_f2.c) (call sites: not_sorted_yet_14.c,not_sorted_yet_2.c,not_sorted_yet_28_f2.c,not_sor
@@ -8457,6 +8457,12 @@ Movie_StopPlayback = 0x00349DE0; // type:func
 Movie_PlayOpening = 0x00349D00; // type:func
 // src: BEHAVIOUR body: Sofdec state of the running movie, 2 when none (review-49)
 Movie_GetState = 0x0034A290; // type:func
+// src: BEHAVIOUR body: plays PS2ending.sfd or PS2end2.sfd (strings), once (review-49)
+Movie_PlayEnding = 0x0034A480; // type:func
+// src: BEHAVIOUR string: PS2youdead.sfd and demo\Died.adx
+Movie_PlayGameOver = 0x0034A600; // type:func guess
+// src: BEHAVIOUR string: PS2continue.sfd and demo/continue.adx
+Movie_PlayContinue = 0x0034A6F0; // type:func guess
 // src: BEHAVIOUR body: calls flPS2DeleteAllVramList (review-49)
 Vram_DeleteAllTextures = 0x00348DA0; // type:func
 // src: BEHAVIOUR comment+code: takes the first three players and the scene flags back from the saved game state; call site in room_change.c (review-49)
@@ -8878,3 +8884,25 @@ GMutant_StepBoneRecoil = 0x00659040; // type:func
 
 // src: BEHAVIOUR flies the crow after its target while avoiding obstacles and holding altitude
 Crow_ChaseFlyStep = 0x005B0F00; // type:func
+
+// src: BEHAVIOUR steps a global scene colour effect's active channel group and writes its scaled colour offsets while its script mask bit is set
+SceneColorProg_TickGlobal = 0x00547680; // type:func
+// src: BEHAVIOUR copies or rebuilds a joint-bound effect's parent matrix, samples each part's track and piece channels, and hides the effect when its timer runs out
+Effect_UpdateParentJointParts = 0x00547AA0; // type:func
+// src: BEHAVIOUR advances a falling effect along its rotated local velocity until it hits the floor, spawning impact effects or sampling child tracks
+Effect_UpdateRoomMotionTrack = 0x005489B0; // type:func
+// src: BEHAVIOUR places an actor at the last kind-1 interaction zone matching id according to the actor's type and the zone's mode
+Zone_PlaceActorAtKind1Pose = 0x005508A0; // type:func
+// src: BEHAVIOUR finds the last type-0 or type-2 door zone matching id and writes the stand position and heading for an NPC or supported enemy kind
+Zone_FindEnemyTargetPose = 0x005510C0; // type:func
+// src: BEHAVIOUR launches a thrown pose work along an arc from its turn index or owner counter, attaches its contact descriptor, lands on the floor and releases after a delay
+PoseWork_TickThrownArc = 0x005534E0; // type:func
+// src: BEHAVIOUR steps a thrown held item's flight, wall bounce or break, sound/contact response and spin until it settles
+PoseWork_TickThrownHeldItem = 0x005539F0; // type:func
+// src: BEHAVIOUR phase 12 scenario end state machine: plays game-over, continue or ending movies and advances to phase 13 (results)
+GamePhase_ScenarioEnd = 0x005CECA0; // type:func
+// src: BEHAVIOUR online scenario-end state machine: shows disconnection Error.tm2 or plays game-over, continue and ending movies before phase 13 or 15
+GamePhase_ScenarioEndOnline = 0x005CF250; // type:func
+// src: BEHAVIOUR flashes the room's ambient colour offset and pushes fog planes outward over 10 frames, then eases both back over 90 frames
+Effect_UpdateFogFlash = 0x00623570; // type:func
+

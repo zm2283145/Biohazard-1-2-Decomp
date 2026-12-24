@@ -25,13 +25,13 @@ u32 D_006D5300[12] = {
 
 u32 D_006D5390[20] = {
     0x0000001EU, 0x00190004U, 0x00040000U, 0x00000006U, 0x00160004U, 0x00050001U, 0x00000009U, 0x00220006U,
-    0x00020000U, 0x00000000U, (u32)Effect_StartWithNoMotion, (u32)func_00547AA0, (u32)Effect_FreePartsAndSlotA, 0x00000000U,
+    0x00020000U, 0x00000000U, (u32)Effect_StartWithNoMotion, (u32)Effect_UpdateParentJointParts, (u32)Effect_FreePartsAndSlotA, 0x00000000U,
     (u32)Eff_StepSpinShrinkFade, (u32)Effect_UpdateSpinParticle, (u32)Effect_FreePartsAndSlotC,
     0x00000000U, 0x00000000U, 0x00000000U,
 };
 
 u32 D_006D5480[4] = {
-    (u32)func_005488D0, (u32)func_00548970, (u32)func_005489B0, (u32)Effect_FreePartsAndSlotD,
+    (u32)func_005488D0, (u32)func_00548970, (u32)Effect_UpdateRoomMotionTrack, (u32)Effect_FreePartsAndSlotD,
 };
 
 u32 D_006D5D30[24] = {

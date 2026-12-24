@@ -86,12 +86,14 @@ initialize_scene_texture_frame_workers = 0x00546870; // type:func guess
 instantiate_scene_global_color_program = 0x005469A0; // type:func guess
 tick_scene_render_program_channels_atlas = 0x00546A70; // type:func guess
 func_00547530 = 0x00546EF0; // type:func
-func_00547680 = 0x00547040; // type:func
+// src: BEHAVIOUR steps a global scene colour effect's active channel group and writes its scaled colour offsets while its script mask bit is set
+SceneColorProg_TickGlobal = 0x00547040; // type:func
 func_005479C0 = 0x00547380; // type:func
 func_00547A10 = 0x005473D0; // type:func
 // src: BEHAVIOUR calls the step from the jump table of effects of this type
 Effect_RunStepByType = 0x00547410; // type:func
-func_00547AA0 = 0x00547460; // type:func
+// src: BEHAVIOUR copies or rebuilds a joint-bound effect's parent matrix, samples each part's track and piece channels, and hides the effect when its timer runs out
+Effect_UpdateParentJointParts = 0x00547460; // type:func
 // src: BEHAVIOUR Plays the effect's start sound once, then casts a short segment downward. On the first hit it marks the effect as landed and starts a splash effect there.
 Effect_StartSplashOnFloorHit = 0x005477D0; // type:func
 func_00547F30 = 0x005478F0; // type:func
@@ -146,13 +148,15 @@ Eff_StepBoneFollow65Children = 0x0054EAC0; // type:func
 update_child_resource65_delay_follow_and_detach_work_candidate = 0x0054EBE0; // type:func
 update_camera_adjusted_effect = 0x0054F0C0; // type:func guess
 func_00550220 = 0x0054F210; // type:func
-func_005508A0 = 0x0054F8F0; // type:func
+// src: BEHAVIOUR places an actor at the last kind-1 interaction zone matching id according to the actor's type and the zone's mode
+Zone_PlaceActorAtKind1Pose = 0x0054F8F0; // type:func
 Zone_PlaceActorAtLift = 0x0054FD40; // type:func
 // src: BEHAVIOUR the value (2 or 6) of the first kind-6 zone with this id; -1 when none
 Zone_GetKind6Value = 0x0054FEE0; // type:func
 // src: BEHAVIOUR checks whether actor reached matching type-6 lift floor zone
 Zone_CheckLiftFloor = 0x0054FF60; // type:func
-func_005510C0 = 0x00550110; // type:func
+// src: BEHAVIOUR finds the last type-0 or type-2 door zone matching id and writes the stand position and heading for an NPC or supported enemy kind
+Zone_FindEnemyTargetPose = 0x00550110; // type:func
 resolve_interaction_pose_through_two_id_banks_candidate = 0x00550650; // type:func
 dispatch_interaction_update_mode_zero_through_five_adapter_candidate = 0x00550690; // type:func
 // src: BEHAVIOUR searches the 16-byte table for the value, 0xFF when absent
@@ -191,7 +195,8 @@ Pose_FallForward = 0x00552860; // type:func
 Pose_LaunchArc = 0x00552A10; // type:func
 add_rotated_local_velocity_to_pose_work_xyz = 0x00552BE0; // type:func
 func_00553300 = 0x00552D70; // type:func
-func_005534E0 = 0x00552F50; // type:func
+// src: BEHAVIOUR launches a thrown pose work along an arc from its turn index or owner counter, attaches its contact descriptor, lands on the floor and releases after a delay
+PoseWork_TickThrownArc = 0x00552F50; // type:func
 func_00553990 = 0x00553400; // type:func
 // src: BEHAVIOUR moves 50 units a frame along its matrix; at the end of its life or on a hit picks the effect that replaces it or is released
 Shot_FlyStraightThenReplace = 0x00553A30; // type:func
@@ -218,7 +223,8 @@ f2_func_00556610 = 0x00556610; // type:func
 select_actor_inventory_slot_by_type_and_positive_quantity_candidate = 0x00556DF0; // type:func
 select_actor_inventory_slot_compatible_with_resource_candidate = 0x00556EE0; // type:func
 test_resource_below_capacity_and_available_compatible_inventory_quantity = 0x00557010; // type:func
-select_resource_use_action_from_quantity_class_template_and_character_flags = 0x00557160; // type:func
+// src: BEHAVIOUR chooses the character action for the held item and weapon flags, starts it and saves the action start
+Item_SelectUseAction = 0x00557160; // type:func
 check_inventory_content_198_and_remove_inactive_first_match = 0x00557940; // type:func
 enter_character_specific_secondary_action_fourteen_to_twentyseven = 0x005579B0; // type:func
 update_local_actor_resource_pose_pitch_candidate = 0x00557B30; // type:func
@@ -594,7 +600,8 @@ ItemSlot_GetFullCount = 0x00589750; // type:func
 get_content_property_zero_scaled = 0x005897C0; // type:func guess
 get_content_property_signed_half_six = 0x005899B0; // type:func guess
 ItemSlot_GetClass = 0x00589A50; // type:func
-test_actor_inventory_resource_predicate_by_selector_candidate = 0x00589C10; // type:func
+// src: BEHAVIOUR tests whether a character carries an item matching selector 0..7 across its main slots and Yoko's 32 extra slots
+Char_HasItemMatchingSelector = 0x00589C10; // type:func
 set_resource_instance_high_flag = 0x0058A110; // type:func guess
 route_resource_operation_state_message_candidate = 0x0058A180; // type:func
 ItemObj_FindNearestPickup = 0x0058A330; // type:func
@@ -1618,7 +1625,8 @@ build_render_work_matrix_from_short_angles_and_position_candidate = 0x00627B00; 
 Effect_SetTint = 0x00627B60; // type:func
 // src: BEHAVIOUR waits 0 to 4 frames then spins and falls (effect_texture_offsets_and_spinners.c, effect_random_yaw_and_spinner_f2.c)
 Effect_UpdateFallingSpinner = 0x00627F70; // type:func
-sample_parent_bound_effect_then_hold_fade_and_emit_type1e_parent_particles = 0x00628200; // type:func
+// src: BEHAVIOUR samples a parent-bound effect's parts, holds, fades out and frees it, emitting rising tinted particles for kind-0x1E parents
+Effect_UpdateParentBoundFadeAndEmit = 0x00628200; // type:func
 // src: BEHAVIOUR updates the effect and samples its parts; the yaw is random only when flag 0x80 is set (effects_3.c, effects_16_f2.c) (call sites: not_sorted_yet_14.c,not_sorted_yet_2.c,not_sorted_yet_28_f2.c,not_sor
 Effect_UpdateSimple = 0x00628720; // type:func guess
 // src: BEHAVIOUR counts timer0 down then installs update_effect_with_random_yaw (effects_2.c) (call sites: not_sorted_yet_28_f2.c,not_sorted_yet_35_f2.c) (review-15)
@@ -4402,7 +4410,9 @@ D_0048AEAA = 0x0049010A;
 D_0071A069 = 0x00760669;
 allocate_resource_instance_with_delayed_update_callback_candidate = 0x005650F0; // type:func
 func_00548970 = 0x00548330; // type:func
-func_005489B0 = 0x00548370; // type:func
+// src: BEHAVIOUR advances a falling effect along its rotated local velocity until it hits the floor, spawning impact effects or sampling child tracks
+Effect_UpdateRoomMotionTrack = 0x00548370; // type:func
+D_003AEF70 = 0x003B31F0;
 D_00249750 = 0x00249750;
 D_00249758 = 0x00249758;
 D_00475078 = 0x00475078;

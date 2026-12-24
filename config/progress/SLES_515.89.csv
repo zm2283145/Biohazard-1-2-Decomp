@@ -106,12 +106,12 @@ address,size,name,source
 0x5330c0,208,,
 0x533190,1152,tick_scene_render_program_channels_atlas,src/game/not_sorted_yet/not_sorted_yet.c
 0x533610,352,,
-0x533770,832,,
+0x533770,828,SceneColorProg_TickGlobal,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x533ab0,68,func_005479C0,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x533b00,60,func_00547A10,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x533b40,32,Effect_RunStepByType,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x533b60,48,Effect_StartWithNoMotion,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
-0x533b90,832,,
+0x533b90,832,Effect_UpdateParentJointParts,src/game/not_sorted_yet/not_sorted_yet_17.c
 0x533ed0,44,Effect_FreePartsAndSlotA,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x533f00,276,func_00547E10,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x534020,32,func_00547F30,src/game/not_sorted_yet/not_sorted_yet.c
@@ -183,9 +183,9 @@ address,size,name,source
 0x53ce90,416,Zone_PlaceActorAtLift,src/game/not_sorted_yet/not_sorted_yet_8.c
 0x53d030,136,Zone_GetKind6Value,src/game/not_sorted_yet/trigger_zones.c
 0x53d0c0,428,Zone_CheckLiftFloor,src/game/not_sorted_yet/not_sorted_yet_8.c
-0x53d270,928,,
+0x53d270,920,Zone_FindEnemyTargetPose,src/game/not_sorted_yet/not_sorted_yet_8.c
 0x53d610,248,find_fixed_interaction_pose,src/game/not_sorted_yet/not_sorted_yet_12.c
-0x53d710,64,,
+0x53d710,60,resolve_interaction_pose_through_two_id_banks_candidate,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x53d750,108,dispatch_interaction_update_mode_zero_through_five_adapter_candidate,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x53d7c0,80,Room_FindModelIndex,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x53d810,56,resolve_resource_byte_id_table16_00551650,src/game/not_sorted_yet/effects_pools_and_room_camera.c
@@ -222,9 +222,9 @@ address,size,name,source
 0x53f450,276,tick_falling_pose_work,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x53f570,136,func_00553300,src/game/not_sorted_yet/not_sorted_yet_17.c
 0x53f600,336,,
-0x53f750,1216,,
+0x53f750,1204,PoseWork_TickThrownArc,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x53fc10,96,func_00553990,src/game/not_sorted_yet/not_sorted_yet_17.c
-0x53fc70,1184,,
+0x53fc70,1172,PoseWork_TickThrownHeldItem,src/game/not_sorted_yet/not_sorted_yet_17.c
 0x540110,104,Shot_ReleaseWhenDone,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x540180,228,tick_rising_pose_work,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x540270,688,,
@@ -259,7 +259,7 @@ address,size,name,source
 0x542240,240,select_actor_inventory_slot_by_type_and_positive_quantity_candidate,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x542330,296,select_actor_inventory_slot_compatible_with_resource_candidate,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x542460,336,test_resource_below_capacity_and_available_compatible_inventory_quantity,src/game/not_sorted_yet/not_sorted_yet_17.c
-0x5425b0,800,,
+0x5425b0,788,Item_SelectUseAction,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5428d0,112,check_inventory_content_198_and_remove_inactive_first_match,src/game/not_sorted_yet/not_sorted_yet.c
 0x542940,380,enter_character_specific_secondary_action_fourteen_to_twentyseven,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x542ac0,512,,
@@ -828,7 +828,7 @@ address,size,name,source
 0x571110,156,get_content_property_signed_half_six,src/game/items/inventory/inventory.c
 0x5711b0,164,ItemSlot_GetClass,src/game/items/inventory/inventory_3.c
 0x571260,268,collect_unowned_flagged_item_positions,src/game/items/inventory/inventory_5.c
-0x571370,1280,,
+0x571370,1280,Char_HasItemMatchingSelector,src/game/items/inventory/inventory_5.c
 0x571870,108,set_resource_instance_high_flag,src/game/items/inventory/inventory_3.c
 0x5718e0,116,route_resource_operation_state_message_candidate,src/game/items/inventory/inventory_4.c
 0x571960,156,route_resource_operation_message_with_xyz_candidate,src/game/items/inventory/inventory.c
@@ -976,7 +976,7 @@ address,size,name,source
 0x5802b0,912,,
 0x580640,56,reset_collision_proxy_type_five_contact_status_fields_candidate,src/game/not_sorted_yet/trigger_zones.c
 0x580680,832,,
-0x5809c0,1184,,
+0x5809c0,1176,Zone_StartReactionOnTouch,src/game/not_sorted_yet/trigger_zones.c
 0x580e60,2304,,
 0x581760,76,Zone_SetRoomBitOnEntry,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5817b0,208,Zone_PlayCenterSound,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
