@@ -2416,7 +2416,7 @@ secondary_three_second_response_alias_to_directional_ballistic_handler_candidate
 // src: COMMUNITY unverified community label (confirmed)
 Char_StepSideDrop = 0x00598B40; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-tick_secondary_three_ballistic_response_using_parameter_rows_two_and_three_candidate = 0x005990B0; // type:func
+Char_StepBlownAway = 0x005990B0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 tick_related_actor_facing_alternate = 0x005998D0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -3778,7 +3778,7 @@ select_actor_secondary8a_when_f80_bit1_clear_candidate = 0x005F5FF0; // type:fun
 select_actor_secondary8a_from_second_f80_bit1_clear_adapter_candidate = 0x005F6050; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
-route_reciprocal_related_actor_control_states98_througha1_b5_dd_candidate = 0x005F61C0; // type:func
+Char_SteerPair = 0x005F61C0; // type:func
 // src: COMMUNITY unverified community label (high)
 route_related_actor_release = 0x005F6DB0; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -3866,7 +3866,7 @@ play_visual34_descriptor16d = 0x005FB3A0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 play_visual34_descriptor16e = 0x005FB500; // type:func guess
 // src: COMMUNITY unverified community label (high)
-enter_reciprocal_actor_pair_control_with_alignment_and_dual_motion_candidate = 0x005FB660; // type:func
+Char_ShoulderPartner = 0x005FB660; // type:func
 // src: COMMUNITY unverified community label (high)
 Char_StepReleasePair = 0x005FC5B0; // type:func guess
 // src: BEHAVIOUR steps 0xA3 to 0xAC of a character being helped up: waits on the partner's help steps 0x98 to 0xA2, revives a dying character
@@ -4408,7 +4408,7 @@ emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate = 0
 // src: COMMUNITY unverified community label (confirmed)
 get_actor_d90_unsigned_halfword = 0x00631F50; // type:func
 // src: COMMUNITY unverified community label (high)
-select_actor_numeric_locomotion_substate_from_target_delta_candidate = 0x006321D0; // type:func
+Char_ChoosePushStep = 0x006321D0; // type:func
 // src: COMMUNITY unverified community label (high)
 set_actor_d90_target_xyz = 0x00632D80; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -4586,9 +4586,9 @@ advance_actor_frame_request_and_select_completion_phase_b_candidate = 0x00642540
 // src: COMMUNITY unverified community label (probable)
 advance_actor_frame_request_and_select_completion_phase_c_candidate = 0x00642660; // type:func
 // src: COMMUNITY unverified community label (probable)
-actor_action_one_states38_3e_3f_resource_quantity_transition_candidate = 0x00642780; // type:func
+Char_StepReload = 0x00642780; // type:func
 // src: COMMUNITY unverified community label (probable)
-actor_action_one_state40_explicit_resource_pair_transition_candidate = 0x00643B50; // type:func
+Char_StepCombineItems = 0x00643B50; // type:func
 // src: COMMUNITY unverified community label (probable)
 actor_action_one_states48_49_direct = 0x00644AD0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -8937,3 +8937,22 @@ Char_StepPairedGrab26 = 0x00617440; // type:func
 Eff_UpdatePlayerWaterSplash = 0x005B9E50; // type:func
 // src: BEHAVIOUR releases non-participating players' models, cutscene NPC and thing models/motions, and resets room pools
 Msg_ReleaseSceneResources = 0x005BC7D0; // type:func
+// src: BEHAVIOUR menu screen function
+Map_DrawFloor = 0x006A7360; // type:func
+// src: BEHAVIOUR menu screen function
+Map_DrawDoors = 0x006A7D60; // type:func
+// src: BEHAVIOUR menu screen function
+ItemMenu_RunScreen = 0x006AFBE0; // type:func
+// src: BEHAVIOUR menu screen function
+ItemMenu_RunBox = 0x006B0A40; // type:func
+// src: BEHAVIOUR menu screen function
+ItemMenu_Run = 0x006B1D00; // type:func
+// src: BEHAVIOUR menu screen function
+Map_RunScreen = 0x006B38E0; // type:func
+// src: BEHAVIOUR menu screen function
+Map_DrawScreen = 0x006B72D0; // type:func
+// src: BEHAVIOUR player step function
+Char_StepStruck = 0x00596850; // type:func
+// src: BEHAVIOUR player step function
+Char_PushTogether = 0x005FD920; // type:func
+get_shorter_turn_direction = 0x00346EF0;

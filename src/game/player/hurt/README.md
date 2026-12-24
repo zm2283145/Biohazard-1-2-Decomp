@@ -52,8 +52,8 @@ Drafts that do not match the game yet: `tick_secondary_three_surface_selected_fa
 
 | Function | What it does |
 |---|---|
-| `secondary_three_response_alias_to_directional_ballistic_handler_candidate` | Only passes on to func_00596850 |
-| `secondary_three_second_response_alias_to_directional_ballistic_handler_candidate` | Only passes on to func_00596850 |
+| `secondary_three_response_alias_to_directional_ballistic_handler_candidate` | Only passes on to Char_StepStruck |
+| `secondary_three_second_response_alias_to_directional_ballistic_handler_candidate` | Only passes on to Char_StepStruck |
 | `hide_zero_health_actor_and_publish_authority_event_zero_for_action_four_variant_candidate` | Takes a dead character out of the game: hidden, health 0, its status set and its movement stopped |
 | `hide_zero_health_actor_and_publish_authority_event_zero_second_entry_candidate` | The same again |
 | `hide_zero_health_actor_and_publish_authority_event_zero_third_entry_candidate` | The same again |
@@ -75,6 +75,13 @@ Drafts that do not match the game yet: `tick_secondary_three_surface_selected_fa
 | `enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate` | A player dying without a motion: health 0, leaves the room, and our own player makes sound 0 |
 | `actor_action_three_secondary_dispatch` | Runs a character's action 3 (hurt or knocked about) by its step; at its first frame our own player stops keeping its old walking direction |
 | `actor_action_four_secondary_dispatch` | Runs a character's action 4 (dying) by its step: puts the item in hand away and drops what it carries first |
+
+### [hurt_blown_away.c](hurt_blown_away.c)
+
+| Function | What it does |
+|---|---|
+| `Char_StepStruck` | A character is hit: it turns to or from the hit and staggers, or for a hard hit (strength 2) falls and slides, or crawls when there is no room behind it |
+| `Char_StepBlownAway` | A character is knocked off its feet: it turns to or from the hit, flies by D_006D6DB0 (its rows 2 and 3), lands and slides until it lies there |
 
 ### [shove_copies_f2.c](shove_copies_f2.c)
 

@@ -2,7 +2,7 @@
 
 The C keeps these bugs, because it has to rebuild the original games byte for byte. Each is marked in the code with an `@bug:` comment, and this page lists them all. `python3 -I tools/bugs.py --write` makes it again; please don't edit it by hand.
 
-133 bugs are marked so far.
+136 bugs are marked so far.
 
 | Where | Function | Game | What goes wrong |
 |---|---|---|---|
@@ -73,12 +73,14 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/partner_ai/helping_the_player_f2.c:181`](../src/game/partner_ai/helping_the_player_f2.c#L181) | `pick_partner_item_for_request` | File 2 | tests the first slot instead of slot i. |
 | [`game/partner_ai/picking_up_items.c:88`](../src/game/partner_ai/picking_up_items.c#L88) | `plan_single_inventory_keep_or_replace` | both | r is read by the rules loop even when classify_single_item_combine_or_consume (File 2: find_weapon_taking_ammo) never set it. |
 | [`game/partner_ai/talking_f2.c:64`](../src/game/partner_ai/talking_f2.c#L64) | `Partner_QueueAdLibEntry` | File 2 | when the third roll succeeds and the list has no third ad-lib, the first ad-lib is called again instead of keeping the second. File 2 only. |
+| [`game/player/commands/pair_steering.c:55`](../src/game/player/commands/pair_steering.c#L55) | `Char_SteerPair` | both | without a partner in the steps that go on, the partner's action is read all the same, from address 8. Both games. |
 | [`game/player/npc_dispatch_command_step.c:25`](../src/game/player/npc_dispatch_command_step.c#L25) | `Npc_DispatchCommandStep` | both | case 0 lacks a break and falls into case 1, and case 2's hurt/dead branch falls into case 3. Both games. |
 | [`game/player/player_2.c:1198`](../src/game/player/player_2.c#L1198) | `actor_gauge_threshold_adapter_for_zero_fifty_eighty_ninety_percent_candidate` | both | never set for a level above 3 |
 | [`game/player/player_28_f2.c:1712`](../src/game/player/player_28_f2.c#L1712) | `func_00709D40` | File 2 | For motion 2 of any other kind m is never set. |
 | [`game/player/player_36_f2.c:506`](../src/game/player/player_36_f2.c#L506) | `func_00651660` | File 2 | the list does not advance here, so an inactive actor in it would hang the game. |
 | [`game/player/player_8.c:522`](../src/game/player/player_8.c#L522) | `func_00651340` | both | an entry that is not active is skipped without moving to the next one, so the loop would never end. match: the floor byte is compared and passed on straight from the member. Both games. |
 | [`game/player/recovery_prompt_f1.c:86`](../src/game/player/recovery_prompt_f1.c#L86) | `Room_StartPairCurveOnce` | File 1 | when no task can be made the sound call still reads the task's pose through a NULL pointer. File 1 only. |
+| [`game/player/reload_steps.c:335`](../src/game/player/reload_steps.c#L335) | `Char_StepReload` | both | with nothing to load, the parts from 0x32 on mean to end the step (0xFF) but go on into the next part, whose count turns 0xFF into 0, so the step starts again. Both games. |
 | [`game/rooms/door_init_slot_program.c:82`](../src/game/rooms/door_init_slot_program.c#L82) | `start_door_slot_program_from_zone` | both | leaves model and var uninitialized unless z->kind is 0 or 2, and s->prog unchanged for var 2. |
 | [`game/rooms/door_slot_motion_f1.c:28`](../src/game/rooms/door_slot_motion_f1.c#L28) | `start_door_slot_program_for_character` | File 1 | a door action that no case lists leaves the slot's program as it was and the script then runs from it; the draft's switch has no default, as the original's seems not to (not checked in the assembly). File 1 only. |
 | [`game/rooms/door_slot_motion_f2.c:88`](../src/game/rooms/door_slot_motion_f2.c#L88) | `task_swing_door_slot` | File 2 | for any other kind of zone the original does not stop; it goes on with whatever the model and set registers held (this draft returns instead). File 2 only. |
@@ -94,10 +96,11 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/talk/conditions/conditions_5_f2.c:95`](../src/game/talk/conditions/conditions_5_f2.c#L95) | `check_visible_actor_count_condition` | File 2 | tests greater, as case 3 does; the other conditions test not equal here |
 | [`game/talk/conditions/conditions_f2.c:187`](../src/game/talk/conditions/conditions_f2.c#L187) | `func_005CBB00` | File 2 | next is read only for an active one, so an inactive one in the list hangs the game here. |
 | [`game/talk/conditions/conditions_f2.c:222`](../src/game/talk/conditions/conditions_f2.c#L222) | `func_005CBBB0` | File 2 | next is read only for an active one, so an inactive one in the list hangs the game here. |
-| [`menus/collection/lists_f2.c:3883`](../src/menus/collection/lists_f2.c#L3883) | `draw_quit_confirm_screen` | File 2 | the answers are also formatted into line, which is never drawn. File 2 only. |
+| [`menus/collection/lists_f2.c:480`](../src/menus/collection/lists_f2.c#L480) | `build_extra_item_lists` | File 2 | the loop that should empty the first list never moves its pointer, so only the list's first entry gets -1. File 2 only. |
+| [`menus/collection/lists_f2.c:3888`](../src/menus/collection/lists_f2.c#L3888) | `draw_quit_confirm_screen` | File 2 | the answers are also formatted into line, which is never drawn. File 2 only. |
 | [`menus/collection/listscreen_f2.c:1365`](../src/menus/collection/listscreen_f2.c#L1365) | `Shop_DrawBuyWindow` | File 2 | y is set only when the first line shows (the original's delay slot sets it either way). File 2 only. |
-| [`menus/inventory_map_and_files/files_and_map_5.c:237`](../src/menus/inventory_map_and_files/files_and_map_5.c#L237) | `close_menu_if_not_usable` | both | the test (D_0048C016[0] & (1 << me)) == 1 is true only for player 0, so for every other player the mask never closes the screen. Both games. |
-| [`menus/inventory_map_and_files/item_screen_control_f2.c:290`](../src/menus/inventory_map_and_files/item_screen_control_f2.c#L290) | `update_item_screen` | File 2 | the original compares against a register this path never loads; the draft uses the target before the move |
+| [`menus/inventory_map_and_files/files_and_map_5.c:238`](../src/menus/inventory_map_and_files/files_and_map_5.c#L238) | `close_menu_if_not_usable` | both | the test (D_0048C016[0] & (1 << me)) == 1 is true only for player 0, so for every other player the mask never closes the screen. Both games. |
+| [`menus/inventory_map_and_files/item_screen_control.c:207`](../src/menus/inventory_map_and_files/item_screen_control.c#L207) | `ItemMenu_RunScreen` | both | `before` was only set when the cursor of the list below ran in this frame |
 | [`menus/title_screen/title.c:523`](../src/menus/title_screen/title.c#L523) | `func_00550AD0` | both | 5 bytes of the 10 |
 | [`menus/title_screen/title.c:2906`](../src/menus/title_screen/title.c#L2906) | `step_scenario_wheel_turn` | both | e stays on this element, so no later one moves either |
 | [`offline_mode/single.c:235`](../src/offline_mode/single.c#L235) | `mark_players_in_session` | both | unk38 holds 8 bytes and nothing limits D_0023BE14 to 8. match: written as returning the count, which keeps it in v0; as a void function it sits in a3. Both games. |

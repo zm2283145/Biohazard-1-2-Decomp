@@ -70,7 +70,7 @@ void enter_zero_health_action_four_and_publish_authority_event_zero_once_candida
 }
 
 #ifdef VERSION_F1
-s32 func_00596850(DrawObjFull *o);
+s32 Char_StepStruck(DrawObjFull *o);
 s32 enter_secondary_three_forced_zero_health(DrawObjFull *o);
 s32 Char_RestoreBaseMotion(DrawObjFull *o);
 s32 Char_StepGetUp(DrawObjFull *o);
@@ -79,7 +79,7 @@ s32 Char_StepDoorHit(DrawObjFull *o);
 s32 tick_secondary_three_motion_30C(DrawObjFull *o);
 s32 tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_candidate(DrawObjFull *o);
 s32 Char_StepShoved(DrawObjFull *o);
-s32 tick_secondary_three_ballistic_response_using_parameter_rows_two_and_three_candidate(DrawObjFull *o);
+s32 Char_StepBlownAway(DrawObjFull *o);
 s32 tick_related_actor_148_149_reverse(DrawObjFull *o);
 s32 tick_related_actor_14A_14B_facing(DrawObjFull *o);
 s32 tick_related_actor_facing_motion(DrawObjFull *o);
@@ -105,31 +105,31 @@ void actor_action_three_secondary_dispatch(DrawObjFull *o) {
     }
     switch (o->act[1]) {
     case 0x0:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0x1:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0x2:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0x3:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0x4:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0x5:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0x6:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0x7:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0x8:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0x9:
         enter_secondary_three_forced_zero_health(o);
@@ -138,19 +138,19 @@ void actor_action_three_secondary_dispatch(DrawObjFull *o) {
         Char_RestoreBaseMotion(o);
         break;
     case 0xB:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0xC:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0xD:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0xE:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0xF:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0x10:
         Char_StepGetUp(o);
@@ -171,13 +171,13 @@ void actor_action_three_secondary_dispatch(DrawObjFull *o) {
         tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_candidate(o);
         break;
     case 0x40:
-        func_00596850(o);
+        Char_StepStruck(o);
         break;
     case 0x41:
         Char_StepShoved(o);
         break;
     case 0x42:
-        tick_secondary_three_ballistic_response_using_parameter_rows_two_and_three_candidate(o);
+        Char_StepBlownAway(o);
         break;
     case 0x43:
         tick_related_actor_148_149_reverse(o);

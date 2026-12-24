@@ -27,7 +27,7 @@ void draw_inventory_screen(void);
 void draw_special_item_list_page(void);
 void draw_file_reader_page(void);
 void Inventory_DrawVirusPercent(void);
-void func_006B72D0(s32 a, u8 b);
+void Map_DrawScreen(s32 a, u8 b);
 void draw_options_screen(void);
 void draw_menu_border(void);
 s32 Sprite2D_FillScreenRect(u8 mode, u32 c);

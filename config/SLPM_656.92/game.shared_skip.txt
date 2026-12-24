@@ -178,3 +178,5 @@ Licker_SideStepTurnRepeatStep  # link: multiple definition of `Licker_SideStepTu
 Enemy_Alloc  # link: multiple definition of `Enemy_Alloc'; File 2 builds its own copy in placement_alloc_f2.c
 RustedRods_RunFirstStepTable  # link: multiple definition of `RustedRods_RunFirstStepTable'; File 2 builds its own copy in rusted_rods_f2.c
 RustedRods_Hide  # link: multiple definition of `RustedRods_Hide'; File 2 builds its own copy in rusted_rods_f2.c
+Char_UpdateHeadLook
+Char_TurnHead

@@ -82,7 +82,7 @@ s32 is_locally_controlled_actor(DrawObjFull *o);
 void request_class0_actor_sound(DrawObjFull *o, s32 a);
 void set_head_node_height_by_mode(DrawObjFull *o, s32 a);
 extern u8 D_006D6ED0[];
-void func_00596850(void *o);
+void Char_StepStruck(void *o);
 
 /* Sets up an actor forced to zero health: flags it, drops its held items and moves it to action 4.
    File 1 only. */
@@ -665,7 +665,7 @@ void Char_StepDeathFall(DrawObjFull *o) {
 }
 
 /* A player dying as if hit from behind: leaves its room, plays our own player's sound 0, sets the hit's direction to
-   half a turn off its heading and leaves the motion to func_00596850.
+   half a turn off its heading and leaves the motion to Char_StepStruck.
    File 1 only. */
 void delegate_terminal_actor_motion_to_directional_response_with_reverse_yaw_vector_candidate(DrawObjFull *o) {
     o->unk31[1] = 0xFF;
@@ -706,7 +706,7 @@ void delegate_terminal_actor_motion_to_directional_response_with_reverse_yaw_vec
             break;
         }
         if (o->act[2] != 0xFF) {
-            func_00596850(o);
+            Char_StepStruck(o);
         }
         o->motionKind = 0xA0;
         o->status |= 0x120;

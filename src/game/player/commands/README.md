@@ -140,6 +140,8 @@ Drafts that do not match the game yet: `tick_actor_route_endpoint_and_room_trans
 
 **File 1 only.**
 
+### [pair_steering.c](pair_steering.c)
+
 ### [tick_actor_saved_transform_restore_sequence_f1.c](tick_actor_saved_transform_restore_sequence_f1.c)
 
 **File 1 only.**

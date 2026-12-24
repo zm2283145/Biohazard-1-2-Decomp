@@ -62,8 +62,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `count_other_visual_state8_actors_sharing_room_object_id_candidate` | Counts the other players whose action code (unk54F) is 8 and whose unkCB0 is this actor's |
 | `play_visual33_exit_descriptors` | Plays the motion that ends an interaction (steps 0x92 to 0x95, another one when in danger), then stands; the first two also make a sound (kind 0 in File 1, 3 ... |
 
-Drafts that do not match the game yet: `func_005FD920`.
-
 ### [push_and_scripted_f1.c](push_and_scripted_f1.c)
 
 **File 1 only.**
@@ -202,5 +200,14 @@ Drafts that do not match the game yet: `func_005FBF80`.
 | Function | What it does |
 |---|---|
 | `Char_StepBeingRevived` | Steps 0xA3 to 0xAC of a character being helped up: while the partner is in its helping steps (0x98 to 0xA1) it holds motion kind 0x3B, logging event 6 with the ... |
+
+### [push_together_f1.c](push_together_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `count_helpers` | How many others push the same object with this character |
+| `Char_PushTogether` | Pushes an object of the room, together with whoever pushes it too: more hands push faster |
 
 Made by `tools/signs.py`.

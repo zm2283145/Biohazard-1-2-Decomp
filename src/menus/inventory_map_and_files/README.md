@@ -351,8 +351,17 @@ Drafts that do not match the game yet: `func_006AAE20`.
 | `set_item_icon_palette` | Sets the palette choice for item message packets |
 | `set_item_icon_color` | Sets the colour word for item message packets |
 | `get_item_icon_row` | Returns the address of row y of a texture's pixels |
-| `Value` |  |
 | `append_consecutive_item_icon_uploads` | Adds the packets for a run of item icons to the item message, one after the other |
+| `Map_DrawFloor` | Draws floor `floor` of the map at (x, y), its rooms' sizes times `scale` (`size` is not used): the rooms seen, the one we are in lit, and the others when the ... |
+
+### [item_menu_control.c](item_menu_control.c)
+
+| Function | What it does |
+|---|---|
+| `end_item_selection` | Ends the inventory screen's selection mode |
+| `reset_selected_player_if_unlisted` | Keeps the inventory screen's owner on the selected player, unless the current owner is still one of its four listed players |
+| `takes_two_cells` | Whether what is in a cell takes the next one as well |
+| `ItemMenu_Run` | Runs the item page of the in-game menu, a frame: the cursor over the carried items and over the bag, and the actions of the item chosen |
 
 ### [item_msg_step_background.c](item_msg_step_background.c)
 
@@ -403,11 +412,22 @@ Drafts that do not match the game yet: `draw_screen_tab_strip`, `place_inventory
 | `find_next_listed_player` | Returns the next player in the menu's player list after the selected one (forward when pad bit 8 is held, else backward, skipping empty entries), or -1 when ... |
 | `draw_item_screen_item_model` | While byte 0 of the work block is 0, draws the model of the selected item: the screen's extra cell when the local player's motion kind is 9, else the cell ... |
 
-### [item_screen_control_f2.c](item_screen_control_f2.c)
+### [item_screen_control.c](item_screen_control.c)
 
-**File 2 only.**
+### [map_doors_draw.c](map_doors_draw.c)
 
-Drafts that do not match the game yet: `store_item_in_free_slot`, `update_item_screen`, `end_item_command`, `update_item_box_screen`.
+### [map_screen_control.c](map_screen_control.c)
+
+| Function | What it does |
+|---|---|
+| `stick_speed` | How fast a stick moves the map |
+| `Map_RunScreen` | Runs the map screen, a frame: the buttons change the floor or the level and close it, one stick changes its size and the other moves it, not further than its ... |
+
+### [map_screen_draw.c](map_screen_draw.c)
+
+| Function | What it does |
+|---|---|
+| `Map_DrawScreen` | Draws the map screen, a frame: the lines through its middle, the floor shown with its doors and the icons on it, our player's arrow when it is on that floor, ... |
 
 ### [map_screen_loading_f2.c](map_screen_loading_f2.c)
 

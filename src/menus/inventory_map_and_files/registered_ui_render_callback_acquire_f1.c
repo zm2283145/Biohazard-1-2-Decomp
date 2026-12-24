@@ -23,7 +23,7 @@ void draw_menu_page(void) {
         draw_item_file_pages();
         break;
     case 2:
-        func_006B72D0();
+        Map_DrawScreen();
         break;
     case 4:
         draw_options_screen();

@@ -2094,7 +2094,7 @@ address,size,name,source
 0x627610,8,func_005F60C0,src/game/player/commands/commands.c
 0x627620,212,route_control_request,src/game/player/commands/commands_5_f1.c
 0x627700,8,func_005F61B0,src/game/player/commands/commands.c
-0x627710,3056,,
+0x627710,3048,Char_SteerPair,src/game/player/commands/pair_steering.c
 0x628300,488,route_related_actor_release,src/game/player/commands/commands_6_f1.c
 0x6284f0,1100,route_room_object_request_count_and_direction_states_candidate,src/game/player/push_and_scripted/push_and_scripted_8_f1.c
 0x628940,892,route_shared_room_object_flag_owner_and_phase3_direction_candidate,src/game/player/push_and_scripted/push_and_scripted_f1.c
@@ -2156,7 +2156,7 @@ address,size,name,source
 0x62e790,588,validate_room_object_play_descriptor21c,src/game/player/push_and_scripted/push_and_scripted.c
 0x62e9e0,732,request_room_object_sound,src/game/player/push_and_scripted/push_and_scripted.c
 0x62ecc0,480,send_object_action4_play_descriptor21d,src/game/player/push_and_scripted/push_and_scripted.c
-0x62eea0,2016,,
+0x62eea0,2004,Char_PushTogether,src/game/player/push_and_scripted/push_together_f1.c
 0x62f680,604,finish_shared_room_object_descriptor21b,src/game/player/push_and_scripted/push_and_scripted.c
 0x62f8e0,472,align_state64_play_two_descriptors_turn,src/game/player/push_and_scripted/push_and_scripted.c
 0x62fac0,516,play_visual36_descriptors125_126,src/game/player/push_and_scripted/push_and_scripted.c
@@ -2686,7 +2686,7 @@ address,size,name,source
 0x66cdd0,432,Char_StepTurnRound,src/game/player/player.c
 0x66cf80,2160,,
 0x66d7f0,1280,,
-0x66dcf0,2336,,
+0x66dcf0,2332,Char_StepToDoorSpot,src/game/player/step_to_door_spot.c
 0x66e610,1504,,
 0x66ebf0,584,actor_action_one_state18_align,src/game/player/player_5.c
 0x66ee40,1168,,
@@ -2725,8 +2725,8 @@ address,size,name,source
 0x673f80,288,advance_item_use_phase_a,src/game/player/player_25_f1.c
 0x6740a0,288,advance_actor_frame_request_and_select_completion_phase_b_candidate,src/game/player/player_27_f1.c
 0x6741c0,288,advance_actor_frame_request_and_select_completion_phase_c_candidate,src/game/player/player_27_f1.c
-0x6742e0,5072,,
-0x6756b0,3968,,
+0x6742e0,5072,Char_StepReload,src/game/player/reload_steps.c
+0x6756b0,3964,Char_StepCombineItems,src/game/player/reload_steps.c
 0x676630,340,actor_action_one_states48_49_direct,src/game/player/player_5.c
 0x676790,192,actor_action_one_state4a_motion1010_hold,src/game/player/player_5.c
 0x676850,332,actor_action_one_states4b_4c_turn,src/game/player/player_5.c
@@ -4118,7 +4118,7 @@ address,size,name,source
 0x6d9890,256,append_consecutive_item_icon_uploads,src/menus/inventory_map_and_files/item_icon_uploads.c
 0x6d9990,20,get_file_icon_row,src/menus/inventory_map_and_files/files_and_map_7.c
 0x6d99b0,112,append_file_icon_sprite,src/menus/inventory_map_and_files/files_and_map_7.c
-0x6d9a20,2304,,
+0x6d9a20,2292,Map_DrawFloor,src/menus/inventory_map_and_files/item_icon_uploads.c
 0x6da320,376,list_room_map_parts,src/menus/inventory_map_and_files/files_and_map.c
 0x6da4a0,2704,,
 0x6daf30,24,find_npc_floor,src/menus/inventory_map_and_files/files_and_map_2.c
@@ -4206,13 +4206,13 @@ address,size,name,source
 0x6e1a70,716,move_item_cursor,src/menus/inventory_map_and_files/files_and_map_5.c
 0x6e1d40,76,count_row_entries_in_use,src/menus/inventory_map_and_files/files_and_map.c
 0x6e1d90,24,start_item_selection,src/menus/inventory_map_and_files/files_and_map.c
-0x6e1db0,12,end_item_selection,src/menus/inventory_map_and_files/files_and_map_2.c
+0x6e1db0,12,end_item_selection,src/menus/inventory_map_and_files/item_menu_control.c
 0x6e1dc0,376,run_item_confirm_screen_a,src/menus/inventory_map_and_files/files_and_map_28.c
 0x6e1f40,328,run_item_confirm_screen_b,src/menus/inventory_map_and_files/files_and_map_28.c
 0x6e2090,800,,
 0x6e23b0,336,update_item_prompt,src/menus/inventory_map_and_files/files_and_map_15_f1.c
 0x6e2500,3616,,
-0x6e3320,168,find_free_extra_item_slot,src/menus/inventory_map_and_files/files_and_map_8.c
+0x6e3320,168,find_free_extra_item_slot,src/menus/inventory_map_and_files/item_menu_control.c
 0x6e33d0,4896,,
 0x6e46f0,72,reset_item_screen_state,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6e4740,68,selected_cell_differs,src/menus/inventory_map_and_files/files_and_map.c

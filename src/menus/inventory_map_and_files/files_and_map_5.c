@@ -72,7 +72,8 @@ extern u8 D_00720BE0[];
 
 void close_status_menu(void);
 void rebuild_menu_player_list(void);
-void func_006B1D00(void);
+void Menu_LoadPlayerItems(UiScreen *scr, s32 player, s32 reset);
+void ItemMenu_Run(void);
 s32 move_bounded_byte_cursor(UiScreen *s, u8 *cur, s32 limit);
 
 /* One slot of a player's item list. A slot with bit 7 of `present` set is two columns wide. */
@@ -276,7 +277,7 @@ void update_item_page(void) {
         }
         switch (page[0]) {
         case 0:
-            func_006B1D00();
+            ItemMenu_Run();
             break;
         case 1:
             break;

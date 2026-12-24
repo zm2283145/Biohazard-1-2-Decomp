@@ -2073,7 +2073,7 @@ address,size,name,source
 0x5e01e0,8,func_005F60C0,src/game/player/commands/commands.c
 0x5e01f0,212,route_control_request,src/game/player/commands/commands_5_f1.c
 0x5e02d0,8,func_005F61B0,src/game/player/commands/commands.c
-0x5e02e0,3056,,
+0x5e02e0,3048,Char_SteerPair,src/game/player/commands/pair_steering.c
 0x5e0ed0,488,route_related_actor_release,src/game/player/commands/commands_6_f1.c
 0x5e10c0,1100,route_room_object_request_count_and_direction_states_candidate,src/game/player/push_and_scripted/push_and_scripted_8_f1.c
 0x5e1510,896,,
@@ -2135,7 +2135,7 @@ address,size,name,source
 0x5e7360,588,validate_room_object_play_descriptor21c,src/game/player/push_and_scripted/push_and_scripted.c
 0x5e75b0,732,request_room_object_sound,src/game/player/push_and_scripted/push_and_scripted.c
 0x5e7890,480,send_object_action4_play_descriptor21d,src/game/player/push_and_scripted/push_and_scripted.c
-0x5e7a70,2016,,
+0x5e7a70,2004,Char_PushTogether,src/game/player/push_and_scripted/push_together_f1.c
 0x5e8250,604,finish_shared_room_object_descriptor21b,src/game/player/push_and_scripted/push_and_scripted.c
 0x5e84b0,472,align_state64_play_two_descriptors_turn,src/game/player/push_and_scripted/push_and_scripted.c
 0x5e8690,516,play_visual36_descriptors125_126,src/game/player/push_and_scripted/push_and_scripted.c
@@ -2661,7 +2661,7 @@ address,size,name,source
 0x625720,432,Char_StepTurnRound,src/game/player/player.c
 0x6258d0,2160,,
 0x626140,1280,,
-0x626640,2336,,
+0x626640,2332,Char_StepToDoorSpot,src/game/player/step_to_door_spot.c
 0x626f60,1504,,
 0x627540,584,actor_action_one_state18_align,src/game/player/player_5.c
 0x627790,1168,,
@@ -2700,8 +2700,8 @@ address,size,name,source
 0x62c8d0,288,advance_item_use_phase_a,src/game/player/player_25_f1.c
 0x62c9f0,288,advance_actor_frame_request_and_select_completion_phase_b_candidate,src/game/player/player_27_f1.c
 0x62cb10,288,advance_actor_frame_request_and_select_completion_phase_c_candidate,src/game/player/player_27_f1.c
-0x62cc30,5072,,
-0x62e000,3968,,
+0x62cc30,5072,Char_StepReload,src/game/player/reload_steps.c
+0x62e000,3964,Char_StepCombineItems,src/game/player/reload_steps.c
 0x62ef80,340,actor_action_one_states48_49_direct,src/game/player/player_5.c
 0x62f0e0,192,actor_action_one_state4a_motion1010_hold,src/game/player/player_5.c
 0x62f1a0,332,actor_action_one_states4b_4c_turn,src/game/player/player_5.c
@@ -4461,13 +4461,13 @@ address,size,name,source
 0x6b3920,716,move_item_cursor,src/menus/inventory_map_and_files/files_and_map_5.c
 0x6b3bf0,76,count_row_entries_in_use,src/menus/inventory_map_and_files/files_and_map.c
 0x6b3c40,24,start_item_selection,src/menus/inventory_map_and_files/files_and_map.c
-0x6b3c60,12,end_item_selection,src/menus/inventory_map_and_files/files_and_map_2.c
+0x6b3c60,16,,
 0x6b3c70,376,run_item_confirm_screen_a,src/menus/inventory_map_and_files/files_and_map_28.c
 0x6b3df0,328,run_item_confirm_screen_b,src/menus/inventory_map_and_files/files_and_map_28.c
 0x6b3f40,800,,
 0x6b4260,336,update_item_prompt,src/menus/inventory_map_and_files/files_and_map_15_f1.c
 0x6b43b0,3616,,
-0x6b51d0,168,find_free_extra_item_slot,src/menus/inventory_map_and_files/files_and_map_8.c
+0x6b51d0,168,find_free_extra_item_slot,src/menus/inventory_map_and_files/item_menu_control.c
 0x6b5280,4896,,
 0x6b65a0,72,reset_item_screen_state,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6b65f0,68,selected_cell_differs,src/menus/inventory_map_and_files/files_and_map.c

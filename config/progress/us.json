@@ -1,5 +1,5 @@
 {
-  "inputs": "8385873a047d90b777bbfbfbb84777dfa7af098b3fe84cd1bb6c0a7be2702f67",
+  "inputs": "5e98b88ce7eaecc62b63906aecc7180e2a3fd2b490535cdd4c567c00ffa53fae",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "19a6d007c75d91f373486b5cd7ea38fae3af71319847ab87bdf0d17e8b6bc543",
-    "objects": "2820730d921045da69905fb9ba44c45a262e8137bce228a0b9290e10e1c3e1a2",
+    "audit": "c2c2fe333a00a0ef22266dddba496abdb639494275e583704afaeafe8033bacd",
+    "objects": "2fe9ab8319bec1f2e600a1f0b49126dbb3af5c5988706ca571b4a8e8784a343b",
     "functions": "14e61aa2499a8c896770234e0a0905367c1ca469d813516aae38c39d5b18bfa9",
-    "report": "0929e9ef5f4c5863fa3acb8060219419a9cac34cce67a4e1b249f9de1c1dc848",
+    "report": "675e9638bef4948c05429687e39d165b475ae62c7ce404a51af109a575c883fe",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -461,6 +461,11 @@
         "size": 44
       },
       {
+        "name": "Char_SteerPair",
+        "address": 7600800,
+        "size": 44
+      },
+      {
         "name": "route_related_actor_release",
         "address": 7600848,
         "size": 36
@@ -549,6 +554,11 @@
         "name": "actor_action_one_state36_align",
         "address": 7602832,
         "size": 28
+      },
+      {
+        "name": "Char_StepCombineItems",
+        "address": 7602864,
+        "size": 40
       },
       {
         "name": "actor_action_one_state5a_halfturn",
@@ -826,10 +836,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "08d537bde5cbadd09c284cc993e87ab9e04cf0ddc6cc81f42cb08f29b6d92bcf",
-    "objects": "3a7282fd08588f99b5b767a9a067cf571283684119f042301c241afe4c0241a6",
+    "audit": "028b5a6be8ed6ac67aa3c58ee7131b4e1eeb7a295abc587a678cb6aaaec75be8",
+    "objects": "fa04efff82ac47fe81593f98b62e4ccc2b8871c70abccb8e403becc82d47a703",
     "functions": "55dec98932e5e77b5991361ecdba7d34850d394d040346fd2576a1b2b12eae9c",
-    "report": "54620a1e07af085b2efc5257994130e5d17ff9a3ed9382aa02f4f774e3562982",
+    "report": "7293e017a1b3e867afe70808dfdcdbdacd955e40c20188d4964aa3e6a6fd2352",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1272,6 +1282,11 @@
         "size": 44
       },
       {
+        "name": "Char_SteerPair",
+        "address": 7601568,
+        "size": 44
+      },
+      {
         "name": "route_related_actor_release",
         "address": 7601616,
         "size": 36
@@ -1360,6 +1375,11 @@
         "name": "actor_action_one_state36_align",
         "address": 7603600,
         "size": 28
+      },
+      {
+        "name": "Char_StepCombineItems",
+        "address": 7603632,
+        "size": 40
       },
       {
         "name": "actor_action_one_state5a_halfturn",
@@ -1637,10 +1657,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "30a1c873e3032c9fa568cec3a88a715906838ba2f9c6e22d2a705bf541ca07a2",
-    "objects": "99a9823d95dd05ed4dbdfbcc038ba16ccce8b731615902ab5495ad4aedee4c0e",
+    "audit": "7124c69444714298affc02c11a7f37848031086242a8498771c20adfc566457e",
+    "objects": "0fa4fc45a255a49142d0a6b29463b4a46cf3a1b1986005e568b4d168a2641cd6",
     "functions": "98f33ad9d441f7148957bf570311c50d1b37caf63e2a92d0752f6b63d25e13e6",
-    "report": "d753288c573a00f41f69765038c25cf2a1cf81d3bc7b83a5854686750a81fc26",
+    "report": "dd88b1982f3fa52ce5193d70779017719ab824b4a588fca3b1c00c1e4a10b1c0",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -1933,6 +1953,11 @@
         "size": 44
       },
       {
+        "name": "Char_SteerPair",
+        "address": 8002896,
+        "size": 44
+      },
+      {
         "name": "align_state64_play_two_descriptors_turn",
         "address": 8004080,
         "size": 28
@@ -1978,6 +2003,11 @@
         "size": 24
       },
       {
+        "name": "Char_StepPickUp",
+        "address": 8005616,
+        "size": 32
+      },
+      {
         "name": "actor_action_one_states21_22_motion",
         "address": 8005648,
         "size": 24
@@ -1991,6 +2021,11 @@
         "name": "Char_WalkThroughDoorForActions42And65",
         "address": 8005712,
         "size": 32
+      },
+      {
+        "name": "Char_StepCombineItems",
+        "address": 8005744,
+        "size": 40
       },
       {
         "name": "actor_action_one_state5a_halfturn",

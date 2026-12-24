@@ -285,7 +285,7 @@ extern f32 D_006E76F0[][4][6];  /* pick-up motions' frame to take the item (shar
 
 extern s16 D_006E77E0[];        /* the pick-up motions by height (0xC79) */
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
-s32 func_00346C50(const f32 *a, const f32 *b);
+s16 func_00346C50(const f32 *a, const f32 *b);
 Thing *Char_FindThingInView(DrawObjFull *o, s32 mode, s16 fov, u8 nth, f32 range);
 void flCalcTransSISub(FlBone *b, f32 *parent, f32 sx, f32 sy, f32 sz);
 void Char_TurnHead(DrawObjFull *o, s16 *ang);
@@ -354,7 +354,7 @@ void Char_SetStopStatus(DrawObjFull *o);
 void execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate(DrawObjFull *o);
 void clear_actor_action_latches_and_send_compact_sequenced_event_candidate(DrawObjFull *o, s32 a, u8 b);
 s32 test_actor_action_one_substate_admission_set_candidate(DrawObjFull *o);
-void select_actor_numeric_locomotion_substate_from_target_delta_candidate(DrawObjFull *o);
+void Char_ChoosePushStep(DrawObjFull *o);
 s32 Char_StepNetPush(DrawObjFull *o);
 u16 get_resource_action_class_as_signed_byte_adapter_candidate(u8 item);
 void Char_PlaceHandItem(DrawObjFull *o, u8 item, s32 bone);
@@ -401,7 +401,11 @@ void ItemSlot_Release(u8 slot, u8 owner);
 #else
 void ItemSlot_Release(u8 item, u8 who);
 #endif
+#ifdef VERSION_F2
+s32 pickup_confirmation_ui_service(DrawObjFull *o);
+#else
 s32 pickup_confirmation_ui_service(DrawObjFull *o, s32 a);
+#endif
 s32 execute_single_inventory_admission_result_candidate(DrawObjFull *o, u8 item, u8 at, s8 how);
 void Char_StepPickUp(DrawObjFull *o);
 void *ItemSlot_ShowInHand(u8 slot);
@@ -437,6 +441,7 @@ void Char_GetBonePos(DrawObjFull *o, u8 b, f32 *out) {
     *(Vec3 *)out = *p;
 }
 
+/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Turns the head toward ang (x, y; limited to +-0x17FF and +-0x1FFF) over the frames left in
    unkBD2, a step a call, and poses the head bone (its matrix kept at 0xBF0).
    match: without opt_common_subs the head bone is read again after the angles are stored, as the original does;
@@ -502,7 +507,17 @@ void Char_ReadHeadTurn(DrawObjFull *o) {
    along the room's point D_00477EE8 (170 up), 4 at 0xB48's target for 0xB60 frames, 5 by the
    left stick, 6 at the room's origin (170 up).
    Both games. */
-#ifdef NON_MATCHING   /* register allocation; ang[1] through a pointer in the original */
+#define ACTOR_BONES(o) OBJ_BONES(o)
+#define TWO_PI 6.2831855f
+#define ANG_LITERAL(r) ((s16)(0.5f + 65536.0f * (r) / TWO_PI) & 0xFFFF)
+
+/* NOT USED BY FILE 2: its own is in game/player/player_head_look_f2.c. */
+/* Where the head looks (mode, from the caller; forced to 0 while hurt (0xBA0 0x8038), and on
+   motions with 0x211 bits 0x18 it is taken as already done): 0 back to the motion's own turn,
+   1 at the nearest character in view within 1000 (0xBE0; another one after unkC30 frames), 2
+   along the room's point D_00477EE8 (170 up), 4 at 0xB48's target for 0xB60 frames, 5 by the
+   left stick, 6 at the room's origin (170 up).
+   File 1 only. */
 void Char_UpdateHeadLook(DrawObjFull *o, u8 mode) {
     f32 m[4][4];
     s16 ang[3];
@@ -512,10 +527,11 @@ void Char_UpdateHeadLook(DrawObjFull *o, u8 mode) {
     Vec3 d;
     Vec3 eye;
     Vec3 to;
-    s16 dir;
+    s32 dir;
     FlBone **bones;
     DrawObjFull *t;
     DrawObjFull *near;
+    DrawObjFull *at;
     f32 dist;
     f32 a;
     s16 hx;
@@ -526,7 +542,7 @@ void Char_UpdateHeadLook(DrawObjFull *o, u8 mode) {
     if (D_0023BB98 == 1 && D_0048BF88[0] == 0) {
         return;
     }
-    bones = OBJ_BONES(o);
+    bones = ACTOR_BONES(o);
     if (o->status & 0x8000) {
         mode = 0;
     }
@@ -538,8 +554,8 @@ void Char_UpdateHeadLook(DrawObjFull *o, u8 mode) {
         o->lookMode = 1;
     }
     t = o->lookAt;
-    hx = ANG(bones[0x15]->cur[1][0]);
-    hy = ANG(bones[0x15]->cur[1][1]);
+    hx = ANG_LITERAL(bones[0x15]->cur[1][0]);
+    hy = ANG_LITERAL(bones[0x15]->cur[1][1]);
     if (t != NULL && (t->active == 0 || t->model == NULL)) {
         o->lookAt = NULL;
     }
@@ -559,9 +575,9 @@ void Char_UpdateHeadLook(DrawObjFull *o, u8 mode) {
             }
         }
         if (o->lookMode == 0 && o->lookTime != 0) {
-            ang[0] = 0.5f + 65536.0f * bones[0x15]->cur[1][0] / kTwoPi;
-            ang[1] = 0.5f + 65536.0f * bones[0x15]->cur[1][1] / kTwoPi;
-            ang[2] = 0.5f + 65536.0f * bones[0x15]->cur[1][2] / kTwoPi;
+            ang[0] = 0.5f + 65536.0f * bones[0x15]->cur[1][0] / TWO_PI;
+            ang[1] = 0.5f + 65536.0f * bones[0x15]->cur[1][1] / TWO_PI;
+            ang[2] = 0.5f + 65536.0f * bones[0x15]->cur[1][2] / TWO_PI;
             Char_TurnHead(o, ang);
             if (o->lookTime == 0) {
                 Char_ReadHeadTurn(o);
@@ -588,20 +604,20 @@ void Char_UpdateHeadLook(DrawObjFull *o, u8 mode) {
                 break;
             }
         }
-        t = o->lookAt;
-        if (t != NULL) {
-            eye = *(Vec3 *)OBJ_BONES(o)[0x14]->world[3];
-            if (OBJ_BONES(t)[0] != NULL) {
-                to = *(Vec3 *)OBJ_BONES(t)[t->lookBone]->world[3];
+        at = o->lookAt;
+        if (at != NULL) {
+            eye = *(Vec3 *)ACTOR_BONES(o)[0x14]->world[3];
+            if (ACTOR_BONES(at)[0] != NULL) {
+                to = *(Vec3 *)ACTOR_BONES(at)[at->lookBone]->world[3];
             } else {
-                to = *(Vec3 *)t->pos;
+                to = *(Vec3 *)at->pos;
             }
             d.x = to.x - eye.x;
             d.y = to.y - eye.y;
             d.z = to.z - eye.z;
             dir = func_00346C50(&eye.x, &to.x);
             dist = flvecCalcLength(&d.x);
-            a = flAbs((s16)(dir - o->unk92));
+            a = flAbs((s16)((s16)dir - o->unk92));
             if (a > flAbs(16384.0f)) {
                 o->lookTime = 0;
                 o->lookWait = 0;
@@ -639,13 +655,13 @@ void Char_UpdateHeadLook(DrawObjFull *o, u8 mode) {
         from.y = bones[0x15]->cur[2][1];
         from.z = bones[0x15]->cur[2][2];
         flvecApplyMat33_2(&tgt.x, m[0]);
-        tgt.x += m[3][0];
-        tgt.y += m[3][1];
-        tgt.z += m[3][2];
+        tgt.x += ((Vec3 *)m[3])->x;
+        tgt.y += ((Vec3 *)m[3])->y;
+        tgt.z += ((Vec3 *)m[3])->z;
         Geom_PitchAndHeadingTo(ang, &from.x, &tgt.x);
         ang[0] = -ang[0];
-        ang[1] -= ANG(bones[0x15]->cur[1][1]);
-        ang[2] = 0.5f + 65536.0f * bones[0x15]->cur[1][2] / kTwoPi;
+        ang[1] = ang[1] - ANG_LITERAL(bones[0x15]->cur[1][1]);
+        ang[2] = 0.5f + 65536.0f * bones[0x15]->cur[1][2] / TWO_PI;
         if (o->lookMode != 1) {
             if (flAbs(ang[0] - o->headAngle[0]) > flAbs(ang[1] - o->headAngle[1])) {
                 o->lookTime = 1.0f + flAbs(ang[0] - o->headAngle[0]) / (6144.0f / rate);
@@ -663,7 +679,7 @@ void Char_UpdateHeadLook(DrawObjFull *o, u8 mode) {
             o->headAngle[1] += o->lookStep[1];
             ang[0] = o->headAngle[0];
             ang[1] = o->headAngle[1];
-            ang[2] = 0.5f + 65536.0f * bones[0x15]->bind[1][2] / kTwoPi;
+            ang[2] = 0.5f + 65536.0f * bones[0x15]->bind[1][2] / TWO_PI;
             apply_three_signed_angles_to_selected_model_node_matrix40(o, 0x15, ang);
             break;
         }
@@ -672,7 +688,7 @@ void Char_UpdateHeadLook(DrawObjFull *o, u8 mode) {
         Char_GetBonePos(o, 0x15, &from.x);
         Geom_PitchAndHeadingTo(ang, &from.x, &tgt.x);
         ang[0] = -ang[0];
-        ang[1] -= o->unk92;
+        ang[1] = ang[1] - o->unk92;
         o->lookMode = 2;
         break;
     case 4:
@@ -695,17 +711,17 @@ void Char_UpdateHeadLook(DrawObjFull *o, u8 mode) {
             Char_GetBonePos(o, 0x15, &from.x);
             flmatInvert(m[0], bones[0x14]->world[0]);
             flvecApplyMat33_2(&from.x, m[0]);
-            from.x += m[3][0];
-            from.y += m[3][1];
-            from.z += m[3][2];
+            from.x += ((Vec3 *)m[3])->x;
+            from.y += ((Vec3 *)m[3])->y;
+            from.z += ((Vec3 *)m[3])->z;
             flvecApplyMat33_2(&tgt.x, m[0]);
-            tgt.x += m[3][0];
-            tgt.y += m[3][1];
-            tgt.z += m[3][2];
+            tgt.x += ((Vec3 *)m[3])->x;
+            tgt.y += ((Vec3 *)m[3])->y;
+            tgt.z += ((Vec3 *)m[3])->z;
             Geom_PitchAndHeadingTo(ang, &from.x, &tgt.x);
             ang[0] = -ang[0];
-            ang[1] -= ANG(bones[0x15]->cur[1][1]);
-            ang[2] = 0.5f + 65536.0f * bones[0x15]->cur[1][2] / kTwoPi;
+            ang[1] = ang[1] - ANG_LITERAL(bones[0x15]->cur[1][1]);
+            ang[2] = 0.5f + 65536.0f * bones[0x15]->cur[1][2] / TWO_PI;
             Char_TurnHead(o, ang);
             break;
         }
@@ -720,7 +736,7 @@ void Char_UpdateHeadLook(DrawObjFull *o, u8 mode) {
         }
         ang[0] = hx + (s16)((f32)(o->ctrl.ly * 0x1800) / 127.0f);
         ang[1] = hy - (s16)((f32)(o->ctrl.lx << 13) / 127.0f);
-        ang[2] = 0.5f + 65536.0f * bones[0x15]->bind[1][2] / kTwoPi;
+        ang[2] = 0.5f + 65536.0f * bones[0x15]->bind[1][2] / TWO_PI;
         Char_TurnHead(o, ang);
         break;
     case 6:
@@ -730,18 +746,19 @@ void Char_UpdateHeadLook(DrawObjFull *o, u8 mode) {
             o->headAngle[1] += o->lookStep[1];
             ang[0] = o->headAngle[0];
             ang[1] = o->headAngle[1];
-            ang[2] = 0.5f + 65536.0f * bones[0x15]->bind[1][2] / kTwoPi;
+            ang[2] = 0.5f + 65536.0f * bones[0x15]->bind[1][2] / TWO_PI;
             Char_TurnHead(o, ang);
             break;
         }
         tgt.y = 0.0f;
         tgt.x = 0.0f;
         tgt.z = 0.0f;
-        tgt.y += 170.0f;
+        /* match: through the array, or the compiler keeps the address of tgt.y */
+        ((f32 *)&tgt)[1] += 170.0f;
         Char_GetBonePos(o, 0x15, &from.x);
         Geom_PitchAndHeadingTo(ang, &from.x, &tgt.x);
         ang[0] = -ang[0];
-        ang[1] -= o->unk92;
+        ang[1] = ang[1] - o->unk92;
         if (o->lookMode != 6) {
             if (flAbs(ang[0]) > flAbs(ang[1])) {
                 o->lookTime = 1.0f + flAbs(ang[0] - o->headAngle[0]) / (6144.0f / rate);
@@ -754,7 +771,6 @@ void Char_UpdateHeadLook(DrawObjFull *o, u8 mode) {
         break;
     }
 }
-#endif
 
 /* Runs advance_actor_ce8_highbyte_increase_candidate for flag 0x4000 (unkBA4), else advance_actor_ce8_highbyte_decrease_candidate for 0x8000.
    Both games. */
@@ -2901,7 +2917,7 @@ s32 Char_StepNetPush(DrawObjFull *o) {
             o->pos[1] += *vy;
             o->pos[2] += *vz;
             o->unk92 += o->pushTurn;
-            select_actor_numeric_locomotion_substate_from_target_delta_candidate(o);
+            Char_ChoosePushStep(o);
             if (o->pushTime == 0) {
                 return 0;
             }
@@ -4509,7 +4525,32 @@ void Char_StepWalkLayer(DrawObjFull *o) {
    in unkB34, 4), (5) partners wait and take it (execute_single_inventory_admission_result_candidate), players until pickup_confirmation_ui_service says,
    (6) the rest of the motion, (7) back to standing.
    File 1 only. */
-#ifdef NON_MATCHING /* a first draft (508 vs 526): the finishing block is shared in the original, registers differ */
+#define TAKE_ITEM_DONE(o) \
+    (o)->motionKind = 0; \
+    (o)->unk548 &= ~1; \
+    (o)->act[0] = 1; \
+    (o)->act[1] = 0; \
+    (o)->act[2] = 1; \
+    (o)->act[3] = 0; \
+    Char_SaveStart(o); \
+    Char_StartMotion(o, 0x2050, 0.0f, 10.0f); \
+    activate_actor_animation_track_banks(o)
+
+#ifdef VERSION_F2
+#define PICK_UP_TIME_IS_UP(o) ((o)->timer1 == 0 || (u32)(o)->virus >= gVirusMax[(o)->character])
+#define PICK_UP_ANSWERED(o) (pickup_confirmation_ui_service(o) != 0)
+#else
+#define PICK_UP_TIME_IS_UP(o) ((o)->timer1 == 0)
+#define PICK_UP_ANSWERED(o) (pickup_confirmation_ui_service(o, 0) != 0)
+#endif
+
+/* Action 1/0x16: picking up item unkC7A (Char_StartPickUp): (0-2) the motion for its height (or a
+   carried one's), (3) until the frame it's taken, then asks for it (online: the server answers
+   in unkB34, 4), (5) partners wait and take it (execute_single_inventory_admission_result_candidate),
+           players until pickup_confirmation_ui_service says,
+   (6) the rest of the motion, (7) back to standing.
+   In File 2 a character whose virus is at its limit stops waiting for the answer in (5).
+   Both games. */
 void Char_StepPickUp(DrawObjFull *o) {
     u8 cond = o->condition;
     u8 own;
@@ -4533,7 +4574,7 @@ void Char_StepPickUp(DrawObjFull *o) {
                 o->act[3] = 0;
                 Char_SaveStart(o);
                 serialize_actor_state_message_candidate(o, 1);
-                PICKUP_DONE(o);
+                TAKE_ITEM_DONE(o);
                 return;
             }
             o->act[2] = 6;
@@ -4541,14 +4582,14 @@ void Char_StepPickUp(DrawObjFull *o) {
         }
     }
     if (Char_TakeMotionChange(o) != 0) {
-        PICKUP_DONE(o);
+        TAKE_ITEM_DONE(o);
         return;
     }
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
         o->motionKind = 9;
-        o->unkD10[0] = 1;
+        o->unk_D10 = 1;
         Char_SaveStart(o);
         o->timer1 = gOptions.halfRate != 0 ? 900 : 1800;
         if (o->type == 0 && is_session_offline() == 1 && o->isNpc != 0) {
@@ -4575,7 +4616,7 @@ void Char_StepPickUp(DrawObjFull *o) {
         }
         break;
     case 3:
-        if (animation_event_crosses_frame_candidate_00543460(o, 0, D_006E76F0[o->motionGroup][cond][o->act[3]],
+        if (animation_event_crosses_frame_candidate_00543460(o, 0, D_006E76F0[(u8)o->motionGroup][cond][o->act[3]],
                 o->motionSpeed) != 0) {
             o->act[2]++;
             o->timer0 = gOptions.halfRate != 0 ? 600 : 1200;
@@ -4596,7 +4637,7 @@ void Char_StepPickUp(DrawObjFull *o) {
             break;
         }
         own = (u8)gRoomItems[o->pickUpItem].owner;
-        if (own != 0 && own != o->kind + 1) {
+        if (own && own != o->kind + 1) {
             if (own < 5) {
                 if (gPlayers[own - 1].motionKind != 0x15) {
                     o->act[2] = 6;
@@ -4608,8 +4649,17 @@ void Char_StepPickUp(DrawObjFull *o) {
                     break;
                 }
             } else {
-                q = Npc_FindByModel(own - 1);
-                if (q == NULL || q->motionKind != 0x15) {
+                q = (Character *)Npc_FindByModel(own - 1);
+                if (q == NULL) {
+                    o->act[2] = 6;
+                    serialize_actor_state_message_candidate(o, 1);
+                    if (is_session_offline() == 1) {
+                        o->serverAnswer = 0;
+                        ItemSlot_Release(o->pickUpItem, o->kind);
+                    }
+                    break;
+                }
+                if (q->motionKind != 0x15) {
                     o->act[2] = 6;
                     serialize_actor_state_message_candidate(o, 1);
                     if (is_session_offline() == 1) {
@@ -4657,16 +4707,16 @@ void Char_StepPickUp(DrawObjFull *o) {
         if (o->timer1 != 0) {
             o->timer1--;
         }
-        if (o->timer1 == 0) {
+        if (PICK_UP_TIME_IS_UP(o)) {
             o->ctrl.pressed = 0x10;
             o->ctrl.prev[0] = 0;
         }
         own = (u8)gRoomItems[o->pickUpItem].owner;
-        if (own != 0 && gPlayers[own - 1].motionKind != 0x15) {
+        if (own && gPlayers[own - 1].motionKind != 0x15) {
             o->ctrl.pressed = 0x10;
             o->ctrl.prev[0] = 0;
         }
-        if (pickup_confirmation_ui_service(o, 0) != 0) {
+        if (PICK_UP_ANSWERED(o)) {
             o->act[2]++;
             serialize_actor_state_message_candidate(o, 1);
         }
@@ -4674,18 +4724,17 @@ void Char_StepPickUp(DrawObjFull *o) {
     case 6:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
-        Char_StartMotion(o, D_006E77E0[o->act[3]], D_006E76F0[o->motionGroup][cond][o->act[3]], 10.0f);
+        Char_StartMotion(o, D_006E77E0[o->act[3]], D_006E76F0[(u8)o->motionGroup][cond][o->act[3]], 10.0f);
+        /* fall through */
+    case 7:
         o->unk31[1] = 0;
         if ((s8)tick_actor_animation_tracks_candidate(o, o->motionSpeed) <= 0) {
             break;
         }
-        /* fall through */
-    case 7:
-        PICKUP_DONE(o);
+        TAKE_ITEM_DONE(o);
         break;
     }
 }
-#endif
 void Task_HideTakenItem(HandTask *t);
 
 /* Action 1/0x2F: taking item unkC7F in hand (Char_StartUseItem): (0) the motion, the item into the
@@ -4885,186 +4934,7 @@ void Char_StepDoor(DrawObjFull *o) {
     }
 }
 #endif
-#ifdef NON_MATCHING /* first draft; File 1: 423 instructions differ (original: 583), File 2: 449 instructions differ (original: 510) */
 
-/* Getting o to the spot (unkC34) and heading (unkC4C) before a door's motion (how: 0 walking,
-   1 ..., 2 / 3 other motions): turning on the spot if it's near (0xF2: in unk12 frames), else
-   turning towards it (0xF0) and walking there (0xF1); 1 once it's there (0xF3).
-   Both games. */
-s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how) {
-    f32 d[3];
-    f32 a[3];
-    f32 b[3];
-    CmMotRef ref;
-    CmMotInfo info;
-    f32 sp;
-    f32 t;
-    f32 n;
-    s16 h;
-    s32 sgn;
-    s8 r;
-
-    if (gOptions.halfRate != 0) {
-        sp = 2.0f;
-    } else {
-        sp = 1.0f;
-    }
-    o->moveFlags |= 0x4000;
-    o->moveFlags &= ~2;
-    if (how == 1 || (o->status & 0x80)) {
-        return Char_SlideToDoorSpot(o);
-    }
-    switch (o->act[2]) {
-    case 0:
-        o->unk4E4[0] = 0;
-        o->unk4E4[1] = 0;
-        o->unk4E4[2] = 0;
-        o->stickHeading = o->moveHeading;
-        o->timer3 = 0;
-        a[0] = o->moveStart[0] - o->pos[0];
-        a[2] = o->moveStart[2] - o->pos[2];
-        if (!(Math_SafeSqrt(a[0] * a[0] + a[2] * a[2]) < 20.0f) && how != 2 && how != 3) {
-            o->act[2] = 0xF0;
-            Char_StartMotion(o, 0x2001, 0.0f, -20.0f);
-            break;
-        }
-        FIELD(o, s16, CHR(0xC4E)) = Char_GetTurnSpeed(o);
-        if (FIELD(o, s16, CHR(0xC4E)) == 0) {
-            o->timer3 = 0.0f;
-        } else {
-            o->timer3 = flAbs((s16)(o->moveHeading - o->unk92) / FIELD(o, s16, CHR(0xC4E)));
-        }
-        sgn = 1;
-        if ((s16)(o->moveHeading - o->unk92) < 0) {
-            sgn = -1;
-        }
-        switch (how) {
-        case 0:
-        case 1:
-            Char_StartMotion(o, 0x2003, 0.0f, 10.0f);
-            break;
-        case 2:
-            Char_StartMotion(o, 0x2021, 0.0f, 10.0f);
-            break;
-        case 3:
-            Char_StartMotion(o, 0x1011, 0.0f, 20.0f);
-            break;
-        }
-        if (sgn == -1) {
-            FIELD(o, s16, CHR(0xC4E)) = -FIELD(o, s16, CHR(0xC4E));
-        }
-        activate_actor_animation_track_banks(o);
-        o->unk4E4[0] = 0;
-        o->unk4E4[1] = 0;
-        o->unk4E4[2] = 0;
-        o->moveSum[0] = o->moveStart[0] - o->pos[0];
-        o->moveSum[1] = o->moveStart[1] - o->pos[1];
-        o->moveSum[2] = o->moveStart[2] - o->pos[2];
-        if (o->timer3 < 7) {
-            FIELD(o, s16, CHR(0xC4E)) = FIELD(o, s16, CHR(0xC4E)) * ((1.0f + o->timer3) / 6.0f);
-            o->timer3 = 6;
-        }
-        o->moveSum[0] /= o->timer3;
-        o->moveSum[1] /= o->timer3;
-        o->moveSum[2] /= o->timer3;
-        o->act[2] = 0xF2;
-        break;
-    case 0xF0:
-        tick_actor_animation_tracks_candidate(o, 1.0f);
-        if (o->motionTracks[0].event & 0x10) {
-            break;
-        }
-        o->act[2]++;
-        b[0] = func_003400C0(o->moveHeading);
-        b[2] = func_00340100(o->moveHeading);
-        b[1] = 0;
-        d[0] = o->moveStart[0] - o->pos[0];
-        d[1] = o->moveStart[1] - o->pos[1];
-        d[2] = o->moveStart[2] - o->pos[2];
-        d[1] = 0;
-        flvecNormalize(d);
-        h = flConvertRtoS(flArcTan2(d[0], d[2]));
-        t = flAbs(flvecInnerProduct(d, b));
-        select_primary_motion_and_secondary_motion_id_then_blend_both_channels_candidate(o,
-                (s16)(o->moveHeading - h) > 0 ? 0x201B : 0x201C, (s16)(o->moveHeading - h) > 0 ? 0x201B : 0x201C, t);
-        switch (how) {
-        case 0:
-            break;
-        case 1:
-            ref = *Char_GetMotionRef(o, D_006E78F0[o->doorAction].motion);
-            Char_UnpackMotionRef(o, &info, &ref);
-            configure_animation_from_actor_resource518_then_store_selected_motion_halfword(o, info.frame1, 1, 0.0f, -1.0f * o->motionTracks[0].endFrame);
-            FIELD(o, s32, 0x388) = 0;
-            break;
-        }
-        o->timer3 = (o->motionTracks[0].endFrame - 12.0f) / sp;
-        FIELD(o, s16, CHR(0xC4E)) = (s16)(o->moveHeading - o->unk92) / o->timer3;
-        o->moveSum[0] = o->pos[0];
-        o->moveSum[1] = o->pos[1];
-        o->moveSum[2] = o->pos[2];
-        break;
-    case 0xF1:
-        if (o->timer3 != 0) {
-            o->timer3--;
-            o->unk92 += FIELD(o, s16, CHR(0xC4E));
-            a[0] = o->moveStart[0] - o->moveSum[0];
-            a[1] = o->moveStart[1] - o->moveSum[1];
-            a[2] = o->moveStart[2] - o->moveSum[2];
-            n = (o->motionTracks[0].endFrame - 12.0f) / sp;
-            t = plFCVFcurveInterpolateHermite((n - o->timer3) / n, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f);
-            t *= flvecCalcLength(a);
-            flvecNormalize(a);
-            a[0] *= t;
-            a[1] *= t;
-            a[2] *= t;
-            o->pos[0] = o->moveSum[0] + a[0];
-            o->pos[1] = o->moveSum[1] + a[1];
-            o->pos[2] = o->moveSum[2] + a[2];
-        }
-        r = 0;
-        switch (how) {
-        case 0:
-            r = advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate(o,
-                    o->motionSpeed, o->motionTracks[0].weight);
-            break;
-        case 1:
-            dispatch_actor_category_cleanup_candidate(o, o->motionSpeed);
-            advance_and_evaluate_actor_animation_channel_in_bank_candidate(o, 0, 1, o->motionSpeed);
-            r = advance_and_evaluate_actor_animation_channel_in_bank_candidate(o, 0, 0, o->motionSpeed);
-            blend_actor_primary_and_secondary_channel_nodes_candidate(o, 0, o->motionTracks[0].weight, 1.0f - o->motionTracks[0].weight);
-            advance_actor_animation_track_and_extract_motion_candidate(o, 1, o->motionSpeed);
-            break;
-        }
-        if (r > 0) {
-            o->act[2] = 0xF3;
-        }
-        o->unk4E4[0] = 0;
-        o->unk4E4[1] = 0;
-        o->unk4E4[2] = 0;
-        break;
-    case 0xF2:
-        if (o->timer3-- != 0) {
-            tick_actor_animation_tracks_candidate(o, 1.0f);
-            o->unk4E4[0] = 0;
-            o->unk4E4[1] = 0;
-            o->unk4E4[2] = 0;
-            o->unk92 += FIELD(o, s16, CHR(0xC4E));
-            o->pos[0] += o->moveSum[0];
-            o->pos[1] += o->moveSum[1];
-            o->pos[2] += o->moveSum[2];
-            break;
-        }
-        /* fall through */
-    case 0xF3:
-        o->pos[0] = o->moveStart[0];
-        o->pos[1] = o->moveStart[1];
-        o->pos[2] = o->moveStart[2];
-        o->unk92 = o->moveHeading;
-        return 1;
-    }
-    return 0;
-}
-#endif
 #ifdef NON_MATCHING /* first draft; 184 instructions differ (original: 319) */
 
 /* (Char_StepToDoorSpot's how 1, or when 0xBA0 & 0x80) Getting to a door's spot by sliding there: near

@@ -89,7 +89,7 @@ s32 load_event_list(u8 *p);
 void load_select_pictures(s32 a, void *p, s32 n);
 
 /* Returns the masked word of bit n of a flag array: non-zero when the bit is set. Static in the original:
-   func_00552340 keeps values in registers over it.
+   build_extra_item_lists keeps values in registers over it.
    File 2 only. */
 static u32 CollectionFlagsD_Test(s32 n) {
     u32 w = D_00311D58[n / 32];
@@ -119,7 +119,7 @@ void func_00551840(void *task) {
 
 static void func_00552160(PickWork *w);
 static void build_row_entry_lists(SelectWork *s);
-void func_00552340(SelectWork *s);
+void build_extra_item_lists(SelectWork *s);
 
 extern u8 D_00312758[];             /* per player (0x964 apart): the entries' opened bits */
 /* A row's records (0x964 bytes): sixteen blocks of 0x90 bytes. */
@@ -223,7 +223,7 @@ void func_00551980(TitleWork *w) {
     }
     func_00552160((PickWork *)s);
     build_row_entry_lists(s);
-    func_00552340(s);
+    build_extra_item_lists(s);
     e = &s->elems[35];
     d = D_00568D74;
     for (i = 12; i < 128; e++, d++, i++) {
@@ -474,15 +474,12 @@ static void build_row_entry_lists(SelectWork *s) {
     }
 }
 
-#ifdef NON_MATCHING /* func_00552340: matched only through a loop of one pass round `*out = -1;`
-   (`for (i = 0; i < 1; i++)`). The original's code does keep that store in a block of its own at the function's end,
-   the shape of a loop the compiler unrolled, but no evidence names a count of 1 (File 1 has no such lists; the other
-   loops here count from file 1). This draft writes the plain statement: 184 for 187 instructions, the store in line */
 /* Fills each file's second item list: for files 1 to 11 the opened ones of its own twenty messages (from id 0xA0),
    then for files 1 to 5 every opened message of the first 160 that the file's table D_0056B870 names; and works
    out that list's scroll bar (height and step) for files 1 to 5.
+   @bug: the loop that should empty the first list never moves its pointer, so only the list's first entry gets -1.
    File 2 only. */
-void func_00552340(SelectWork *s) {
+void build_extra_item_lists(SelectWork *s) {
     s32 *out;
     s32 file;
     s32 id;
@@ -494,7 +491,15 @@ void func_00552340(SelectWork *s) {
     s32 *p;
 
     out = s->extraItems[0];
-    *out = -1;
+    /* match: a counted loop round this store: form proven, original spelling unknown. The store is the same every
+       pass, so the compiler lifts it into a block at the function's end (where the game has it) and drops the
+       empty loop. Counts of 1, 2, 3, 16, 20, 60 and 240 all give the game's code, so the count cannot be told;
+       60 is one list's length. A store that moves (`*out++`, `out[i]`) or a plain statement gives no such block.
+       As compiled, only the list's first entry is set. DrawCb_Reset (engine/drawing/pool.c) has a loop of the
+       same kind. */
+    for (i = 0; i < 60; i++) {
+        *out = -1;
+    }
     for (i = 0; i < 16; i++) {
         s->extraItemCount[i] = 0;
     }
@@ -548,7 +553,7 @@ void func_00552340(SelectWork *s) {
         }
     }
 }
-#endif
+
 
 /* The choice screen's view of the screen work. */
 typedef struct {

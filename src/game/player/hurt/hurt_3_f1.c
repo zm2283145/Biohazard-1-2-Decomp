@@ -13,22 +13,22 @@
 #include "zone.h"
 extern u8 D_0048C007[];
 void Char_SaveStart(DrawObjFull *o);
-void func_00596850(void *o);
+void Char_StepStruck(void *o);
 s32 Char_TakeMotionChange(DrawObjFull *o);
 void announce_own_player_left_room(s32 id);
 s32 is_locally_controlled_actor(DrawObjFull *o);
 void request_class0_actor_sound(DrawObjFull *o, s32 a);
 
-/* Only passes on to func_00596850.
+/* Only passes on to Char_StepStruck.
    File 1 only. */
 void secondary_three_response_alias_to_directional_ballistic_handler_candidate(void *o) {
-    func_00596850(o);
+    Char_StepStruck(o);
 }
 
-/* Only passes on to func_00596850.
+/* Only passes on to Char_StepStruck.
    File 1 only. */
 void secondary_three_second_response_alias_to_directional_ballistic_handler_candidate(void *o) {
-    func_00596850(o);
+    Char_StepStruck(o);
 }
 
 /* Takes a dead character out of the game: hidden, health 0, its status set and its movement stopped. A player leaves

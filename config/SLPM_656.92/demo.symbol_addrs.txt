@@ -5,3 +5,5 @@ step_main_menu_list = 0x005577A0; // type:func guess
 
 // src: BEHAVIOUR steps the Collection viewer's motion by d to the next track (objmot_f2.c)
 Viewer_StepMotion = 0x00549290; // type:func
+// src: BEHAVIOUR fills each file's second item list
+build_extra_item_lists = 0x00552340; // type:func

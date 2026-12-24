@@ -238,6 +238,7 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_00552120` | Flag n of D_00311D40 |
 | `func_00552160` | Empties the pick lists and, unless step 0xA with nothing, lists the opened entries |
 | `build_row_entry_lists` | Lists each character's costumes: 0 always, then 1 to 7 for the bits the system save's byte 8 + character has; all lists are first emptied, and state 10 keeps ... |
+| `build_extra_item_lists` | Fills each file's second item list: for files 1 to 11 the opened ones of its own twenty messages (from id 0xA0), then for files 1 to 5 every opened message of ... |
 | `func_00552B50` | Sends the select screen to state 8, the scenario step, at its first step |
 | `func_00552B70` | Sets a menu entry's step to 9 and clears its two counters |
 | `func_00552B90` | Sets a menu entry's step to 10 and clears its two counters |
@@ -316,8 +317,6 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `LeaveList` | Starts the entries sliding out: the last entry first, as many as the list has |
 | `step_main_menu_list` | Runs the main menu's list screen for one frame: the entries slide in one by one, up and down move the cursor, and a button slides them out and picks the next ... |
 | `func_00559050` | Select step 15: the wheel of the extra entries (eight places, each with a row of opened entries): turns it, moves along the row, and on confirm takes the ... |
-
-Drafts that do not match the game yet: `func_00552340`.
 
 ### [listscreen_f2.c](listscreen_f2.c)
 

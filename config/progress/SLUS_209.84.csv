@@ -2220,7 +2220,7 @@ address,size,name,source
 0x6539b0,16,,
 0x6539c0,288,,
 0x653ae0,16,,
-0x653af0,3824,,
+0x653af0,3812,Char_SteerPair,src/game/player/commands/pair_steering.c
 0x6549e0,592,,
 0x654c30,704,,
 0x654ef0,880,,
@@ -2660,7 +2660,7 @@ address,size,name,source
 0x6864c0,784,,
 0x6867d0,36,func_00635240,src/game/player/player_32_f2.c
 0x686800,3568,,
-0x6875f0,1852,Player_SetStickButtons,src/game/player/player.c
+0x6875f0,1856,,
 0x687d30,312,ready_held_item_use,src/game/player/player_30_f2.c
 0x687e70,148,calculate_actor_cdd_reduction_from_input_edges_or_owned_actor_gate_candidate,src/game/player/player_7.c
 0x687f10,176,reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate,src/game/player/player.c
@@ -2796,9 +2796,9 @@ address,size,name,source
 0x693140,388,func_00641A80,src/game/player/player_34_f2.c
 0x6932d0,388,func_00641C10,src/game/player/player_34_f2.c
 0x693460,432,Char_StepTurnRound,src/game/player/player.c
-0x693610,2144,,
+0x693610,2132,Char_StepPickUp,src/game/player/player.c
 0x693e70,1344,,
-0x6943b0,2048,,
+0x6943b0,2040,Char_StepToDoorSpot,src/game/player/step_to_door_spot.c
 0x694bb0,1504,,
 0x695190,584,actor_action_one_state18_align,src/game/player/player_5.c
 0x6953e0,1168,,
@@ -2832,8 +2832,8 @@ address,size,name,source
 0x69a680,288,func_00648FB0,src/game/player/player_32_f2.c
 0x69a7a0,288,func_006490D0,src/game/player/player_32_f2.c
 0x69a8c0,288,func_006491F0,src/game/player/player_32_f2.c
-0x69a9e0,5520,,
-0x69bf70,4400,,
+0x69a9e0,5512,Char_StepReload,src/game/player/reload_steps.c
+0x69bf70,4392,Char_StepCombineItems,src/game/player/reload_steps.c
 0x69d0a0,496,func_0064B9D0,src/game/player/player_34_f2.c
 0x69d290,192,actor_action_one_state4a_motion1010_hold,src/game/player/player_5.c
 0x69d350,332,actor_action_one_states4b_4c_turn,src/game/player/player_5.c
@@ -4310,7 +4310,7 @@ address,size,name,source
 0x70d670,192,get_or_mark_marker_group,src/menus/inventory_map_and_files/files_and_map_3.c
 0x70d730,368,,
 0x70d8a0,52,test_room_seen,src/menus/inventory_map_and_files/files_and_map_f2.c
-0x70d8e0,52,reload_map_if_loaded,src/menus/inventory_map_and_files/map_screen_loading_f2.c
+0x70d8e0,64,,
 0x70d920,112,,
 0x70d990,80,,
 0x70d9e0,80,,
@@ -4361,13 +4361,13 @@ address,size,name,source
 0x711490,720,,
 0x711760,76,count_row_entries_in_use,src/menus/inventory_map_and_files/files_and_map.c
 0x7117b0,24,start_item_selection,src/menus/inventory_map_and_files/files_and_map.c
-0x7117d0,12,end_item_selection,src/menus/inventory_map_and_files/files_and_map_2.c
+0x7117d0,12,end_item_selection,src/menus/inventory_map_and_files/item_menu_control.c
 0x7117e0,368,,
 0x711950,320,,
 0x711a90,800,,
 0x711db0,336,,
 0x711f00,3744,,
-0x712da0,168,find_free_extra_item_slot,src/menus/inventory_map_and_files/files_and_map_8.c
+0x712da0,168,find_free_extra_item_slot,src/menus/inventory_map_and_files/item_menu_control.c
 0x712e50,4896,,
 0x714170,72,reset_item_screen_state,src/menus/inventory_map_and_files/files_and_map_2.c
 0x7141c0,68,selected_cell_differs,src/menus/inventory_map_and_files/files_and_map.c

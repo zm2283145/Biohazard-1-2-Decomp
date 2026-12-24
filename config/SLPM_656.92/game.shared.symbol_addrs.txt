@@ -2824,7 +2824,7 @@ find_free_extra_item_slot = 0x006C0470; // type:func guess
 reset_item_screen_state = 0x006C1730; // type:func
 // src: BEHAVIOUR compares byte 0, byte 1 and the halfword at 2 of the cell D_00720B84 points at with its arguments (used flag, item id, content id)
 selected_cell_differs = 0x006C1780; // type:func
-func_006B1D00 = 0x006C17D0; // type:func
+ItemMenu_Run = 0x006C17D0; // type:func
 // src: BEHAVIOUR calls Item_Combine on the slot and the selected storage slot and reacts to its result
 combine_selected_items = 0x006C2AC0; // type:func
 // src: BEHAVIOUR walks the four listed players forward or backward from the selected one and returns the next in use
@@ -2871,7 +2871,7 @@ count_found_files = 0x006C67B0; // type:func
 draw_item_screen_item_model = 0x006C6A10; // type:func
 // src: BEHAVIOUR descriptions of both versions: draws the selected (File 2: local) player's virus percentage as sprite digits unless flag 0x1000 is set
 Inventory_DrawVirusPercent = 0x006C6B20; // type:func
-func_006B72D0 = 0x006C6DD0; // type:func
+Map_DrawScreen = 0x006C6DD0; // type:func
 // src: BEHAVIOUR names and descriptions come from func_006AB9D0 and func_006ABA20, which read the special item messages D_0023BFD0 (spitem.dat)
 draw_special_item_list_page = 0x006C81E0; // type:func
 draw_menu_page_five = 0x006C8DE0; // type:func
@@ -5481,9 +5481,9 @@ run_room_item_take_request = 0x006BF200; // type:func
 // src: BEHAVIOUR returns two bytes of the file screen state while a file is open on page 2 of the item page, else -1; a script condition reads it
 get_open_file_page = 0x006BBD10; // type:func
 // src: BEHAVIOUR steps the item screen's menu stack; the callers are the item screen task
-update_item_screen = 0x006BF640; // type:func
+ItemMenu_RunScreen = 0x006BF640; // type:func
 // src: BEHAVIOUR BOXSTEP_ steps over a storage box
-update_item_box_screen = 0x006C0520; // type:func
+ItemMenu_RunBox = 0x006C0520; // type:func
 // src: BEHAVIOUR dispatch_scene_record_operation (player_38_f2.c) calls it for scenario 10 (UNDERBELLY); same body as func_0070ADD0
 run_underbelly_enemy_set_operation = 0x0070AD40; // type:func
 // src: BEHAVIOUR dispatch_scene_record_operation (player_38_f2.c) calls it for scenario 15 (DESPERATE_TIMES); same body as func_0070AD40
@@ -5948,3 +5948,52 @@ D_0071A060 = 0x00760660;
 // src: BEHAVIOUR (probes lower bound and three surface segments to wrap around an edge or return to support)
 Scissortail_FollowSurfaceEdge = 0x0062F100; // type:func
 D_00239E2C = 0x00249258;
+// src: TWIN File 1 Map_DrawFloor
+Map_DrawFloor = 0x006B6B00; // type:func
+// src: TWIN File 1 Map_DrawDoors
+Map_DrawDoors = 0x006B74F0; // type:func
+// src: TWIN File 1 Map_RunScreen
+Map_RunScreen = 0x006C33A0; // type:func
+D_0023B228 = 0x0024A230;
+D_0023B230 = 0x0024A238;
+D_0048C000 = 0x00491340;
+D_006FE520 = 0x0073F330;
+D_006FEE10 = 0x0073FC20;
+D_006FEFF0 = 0x0073FE00;
+D_006FFE38 = 0x00740C48;
+D_006FFE48 = 0x00740C58;
+D_006FFE60 = 0x00740C70;
+D_00720B82 = 0x007671F2;
+D_00720B9F = 0x0076720F;
+D_00720BD5 = 0x00767245;
+D_00723F98 = 0x0076A608;
+D_00723F9C = 0x0076A60C;
+RoomItem_DrawF2 = 0x00345770;
+func_006AE0F0 = 0x006BDB50; // type:func
+func_006AEE70 = 0x006BE890; // type:func
+gMapFile = 0x0076A700;
+request_bank_zero_sound_event_four = 0x001B7FF0; // type:func
+// src: TWIN File 1 Char_StepBlownAway
+Char_StepBlownAway = 0x005A0960; // type:func
+// src: TWIN File 1 Char_SteerPair
+Char_SteerPair = 0x00602AD0; // type:func
+// src: TWIN File 1 Char_ShoulderPartner
+Char_ShoulderPartner = 0x00608450; // type:func
+// src: TWIN File 1 Char_ChoosePushStep
+Char_ChoosePushStep = 0x00637BE0; // type:func
+// src: TWIN File 1 Char_StepPickUp
+Char_StepPickUp = 0x00641F50; // type:func
+// src: TWIN File 1 Char_StepReload
+Char_StepReload = 0x00649310; // type:func
+// src: TWIN File 1 Char_StepCombineItems
+Char_StepCombineItems = 0x0064A8A0; // type:func
+Char_FindThingInView = 0x006328D0; // type:func
+Char_SlideToDoorSpot = 0x006427B0; // type:func
+D_00477EE8 = 0x0047CE68;
+execute_single_inventory_admission_result_candidate = 0x007E4BB0;
+pickup_confirmation_ui_service = 0x005C8600; // type:func
+get_shorter_turn_direction = 0x0034A1E0;
+D_002492A4 = 0x002492A4;
+D_006DC4F8 = 0x00249C60;
+D_006DC500 = 0x00249C64;
+D_0071DE00 = 0x0071DE00;

@@ -11,10 +11,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [commands/](commands) | Starting, refusing and cancelling a character's actions | 79 |
-| [hurt/](hurt) | Falling, getting up, being shoved and dying | 32 |
+| [hurt/](hurt) | Falling, getting up, being shoved and dying | 34 |
 | [motion_events/](motion_events) | Sounds, attacks and effects that go with each character motion | 88 |
 | [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 80 |
-| [push_and_scripted/](push_and_scripted) | Pushing objects, holding and releasing others, scripted walking | 104 |
+| [push_and_scripted/](push_and_scripted) | Pushing objects, holding and releasing others, scripted walking | 106 |
 | [struggle/](struggle) | Breaking free of a grab (button mashing) | 42 |
 
 ## Files here
@@ -112,6 +112,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_GetBonePos` | Where o's bone b is (its position when it has no skeleton) |
 | `Char_TurnHead` |  |
 | `Char_ReadHeadTurn` | The head's turn (from the skeleton's head bone) as angles |
+| `Char_UpdateHeadLook` | Where the head looks (mode, from the caller; forced to 0 while hurt (0xBA0 0x8038), and on motions with 0x211 bits 0x18 it is taken as already done): 0 back to ... |
 | `tick_actor_ce8_highbyte_direction_from_ba4_priority_adapter` | Runs advance_actor_ce8_highbyte_increase_candidate for flag 0x4000 (unkBA4), else advance_actor_ce8_highbyte_decrease_candidate for 0x8000 |
 | `Net_ReportHit` | o was hit by its attacker (unkB24) on behalf of player 0x149 (or 0x14B): an online hit counts (D_00389692) and is reported (messages 7 and 8) unless both are ... |
 | `Char_SetStopStatus` | o stops (unkBD0) with status 0x10000; for our own player D_003065A8 is set |
@@ -179,9 +180,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepTurnRound` | Action 1, step 0x15 (?): turning round on the spot (motion 0x200A, then 0x200B), then standing |
 | `Char_StepRun` |  |
 | `Char_StepWalkLayer` | Steps an extra motion layer along with the main one (twice as fast with gOptionsHalfRate set) |
+| `Char_StepPickUp` | Action 1/0x16: picking up item unkC7A (Char_StartPickUp): (0-2) the motion for its height (or a carried one's), (3) until the frame it's taken, then asks for ... |
 | `Char_StepTakeInHand` | Action 1/0x2F: taking item unkC7F in hand (Char_StartUseItem): (0) the motion, the item into the hand (or put away if it's the one held), its effect's frames; ... |
 
-Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`, `Char_UpdateHangingBones`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_GetStepTo`, `Char_TiltToGround`, `Char_StepNetPush`, `Char_PlaceHandItem`, `Char_GetTurnSpeed`, `Char_StepPickUp`, `Char_StepDoor`, `Char_StepToDoorSpot`, `Char_SlideToDoorSpot`.
+Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_UpdateHangingBones`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_GetStepTo`, `Char_TiltToGround`, `Char_StepNetPush`, `Char_PlaceHandItem`, `Char_GetTurnSpeed`, `Char_StepDoor`, `Char_SlideToDoorSpot`.
 
 ### [player_f2.c](player_f2.c)
 
@@ -1368,6 +1370,14 @@ Drafts that do not match the game yet: `func_00661020`.
 | `return_zero_o2_terminal_adapter` | Returns 0 |
 | `Char_UseHandItemAtDoorSpot` | The last entry of the player's scripted action table: walks to the door spot (standPos, standHeading), plays motion D_0023B3E8 with the top flag of the item in ... |
 
+### [player_head_look_f2.c](player_head_look_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_UpdateHeadLook` | Turns the head for a frame, by mode: 0 back to the motion's own turn, 1 at the nearest enemy in view within 1000, another one after a while, 2 at the room's ... |
+
 ### [player_helper_actor.c](player_helper_actor.c)
 
 | Function | What it does |
@@ -1381,6 +1391,12 @@ Drafts that do not match the game yet: `func_00661020`.
 ### [player_param_tables_f2.c](player_param_tables_f2.c)
 
 **File 2 only.**
+
+### [push_walk_steps.c](push_walk_steps.c)
+
+| Function | What it does |
+|---|---|
+| `Char_ChoosePushStep` | Picks the walking step that fits how a character is moved to a place (pushStep a frame, pushTurn for its heading): standing, turning on the spot, walking ... |
 
 ### [reaction_steps.c](reaction_steps.c)
 
@@ -1416,11 +1432,24 @@ Drafts that do not match the game yet: `func_00661020`.
 | `FlagCode_TestBit` |  |
 | `Job_RunCodeMenuForTwoFlags` | Runs the code menu while the room offers it (bit 22 of the second event flag word): confirm, edit, then compare the digits with the code picked by player flags ... |
 
+### [reload_steps.c](reload_steps.c)
+
+| Function | What it does |
+|---|---|
+| `Char_StepCombineItems` | Loads one item with another, both picked on the item screen (loadItem, loadWith; action 1, step 0x40) |
+| `Char_StepReload` | Loads the weapon in hand (action 1, steps 0x38, 0x3E and 0x3F) from what the character carries: a whole magazine if it has one, else round by round, with the ... |
+
 ### [scripted_actor_motion.c](scripted_actor_motion.c)
 
 | Function | What it does |
 |---|---|
 | `initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion` | Starts a scripted actor's motion on its first step and advances it afterwards, applying a pending second track motion |
+
+### [shoulder_partner.c](shoulder_partner.c)
+
+| Function | What it does |
+|---|---|
+| `Char_ShoulderPartner` | Action 1, step 0x97: waits for the partner, steps beside it while both turn, plays the motions that put its arm over the character's shoulder, and goes on to ... |
 
 ### [sphere_capsule.c](sphere_capsule.c)
 
@@ -1428,5 +1457,12 @@ Drafts that do not match the game yet: `func_00661020`.
 |---|---|
 | `hit_sphr_sphr` | Whether spheres (a, ra) and (b, rb) touch |
 | `Coll_SphereCapsule` | Whether a sphere at center of radius sphereRadius touches capsule cap; if so out is where the center is pushed out to (the capsule's radius from its axis, or ... |
+
+### [step_to_door_spot.c](step_to_door_spot.c)
+
+| Function | What it does |
+|---|---|
+| `turn_left` | How far a character still has to turn |
+| `Char_StepToDoorSpot` | Brings a character to the spot (moveStart) and heading (moveHeading) from which it goes through a door, a step a call; `how` is 0 when it walks, 1 to slide ... |
 
 Made by `tools/signs.py`.

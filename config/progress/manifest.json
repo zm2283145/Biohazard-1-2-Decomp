@@ -1,5 +1,5 @@
 {
-  "inputs": "8385873a047d90b777bbfbfbb84777dfa7af098b3fe84cd1bb6c0a7be2702f67",
+  "inputs": "5e98b88ce7eaecc62b63906aecc7180e2a3fd2b490535cdd4c567c00ffa53fae",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "5cd3cc57f01c241782fbd6b883109ee3486a8c8f9a3506ad309fdab6224d9144",
-    "audit": "f508b10219abe24ba3d3a436fd0c7c3a2cb3de6dd9c5576768c68ce3da4971c7",
+    "report": "ea1e890006e049b83965d71e8dd1a32627b6d5063af4cdcaa27470fbac97e07c",
+    "audit": "8ece6e5d6eaf332891744459f5bbd1d2fe45106a1882a49ae142c73c23cd5fbe",
     "tables": {
       "main": [
         {
@@ -46220,10 +46220,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Char_StepBlownAway",
           "address": 7380816,
-          "size": 32
+          "size": 24
         },
         {
           "name": "Leechman_GrabMotion15",
@@ -46910,10 +46909,9 @@
           "size": 44
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Char_SteerPair",
           "address": 7385568,
-          "size": 48
+          "size": 44
         },
         {
           "name": "route_related_actor_release",
@@ -47027,22 +47025,19 @@
           "size": 40
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Char_UpdateHeadLook",
           "address": 7386800,
-          "size": 32
+          "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Char_ChoosePushStep",
           "address": 7386832,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Char_ChoosePushStep",
           "address": 7386880,
-          "size": 48
+          "size": 36
         },
         {
           "name": "request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate",
@@ -47076,8 +47071,7 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Char_StepPickUp",
           "address": 7387120,
           "size": 32
         },
@@ -47102,10 +47096,9 @@
           "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Char_StepCombineItems",
           "address": 7387280,
-          "size": 48
+          "size": 40
         },
         {
           "name": "actor_action_one_state5a_halfturn",
@@ -50429,28 +50422,24 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "ItemMenu_RunScreen",
           "address": 7396512,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "ItemMenu_RunScreen",
           "address": 7396560,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "ItemMenu_RunBox",
           "address": 7396608,
-          "size": 48
+          "size": 44
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "ItemMenu_RunBox",
           "address": 7396656,
-          "size": 48
+          "size": 44
         },
         {
           "source": "src/menus/in_game/game_const_tables_f1.c",
@@ -81632,8 +81621,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "079f64937588a6b20c49152c1a56d313a2c7ec402a8cc642c05dceee16166349",
-    "audit": "2b53ad5516e378bedabb64ba63e0fb6d12ec3401d54a7028c5888ee692481286",
+    "report": "eed7d836bb0be3dd64d134a1f611ee0394ab8da3d64e5bc54cb2970607833cdb",
+    "audit": "720bf20c6ec6c2328ea7495dd093b070c10c738d3dbc9fa51376803a25e0ff65",
     "tables": {
       "main": [
         {
@@ -138776,10 +138765,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_StepBlownAway",
           "address": 7674928,
-          "size": 32
+          "size": 24
         },
         {
           "name": "Char_NoteMotionSource",
@@ -139318,10 +139306,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_SteerPair",
           "address": 7678704,
-          "size": 48
+          "size": 44
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -139556,22 +139543,19 @@
           "size": 40
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_UpdateHeadLook",
           "address": 7680688,
-          "size": 32
+          "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_ChoosePushStep",
           "address": 7680720,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_ChoosePushStep",
           "address": 7680768,
-          "size": 48
+          "size": 36
         },
         {
           "name": "request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate",
@@ -139612,8 +139596,7 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_StepPickUp",
           "address": 7681056,
           "size": 32
         },
@@ -139633,10 +139616,9 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_StepCombineItems",
           "address": 7681184,
-          "size": 48
+          "size": 40
         },
         {
           "name": "actor_action_one_state5a_halfturn",
@@ -142142,28 +142124,24 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "ItemMenu_RunScreen",
           "address": 7688432,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "ItemMenu_RunScreen",
           "address": 7688480,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "ItemMenu_RunBox",
           "address": 7688528,
-          "size": 48
+          "size": 44
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "ItemMenu_RunBox",
           "address": 7688576,
-          "size": 48
+          "size": 44
         },
         {
           "source": "src/menus/in_game/game_const_tables_f2.c",

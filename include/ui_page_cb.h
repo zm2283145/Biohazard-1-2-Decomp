@@ -16,7 +16,7 @@ extern s8 gGame[];
 s32 rescache_lookup_current(s32 id);
 void draw_menu_backdrop(void);
 void draw_item_file_pages(void);
-void func_006B72D0(void);
+void Map_DrawScreen(void);
 void draw_options_screen(void);
 void draw_menu_page_five(void);
 void Inventory_DrawVirusPercent(void);

@@ -8,7 +8,7 @@
         0 update_item_page, 1 update_special_item_list_page, 2 update_file_reader_page; any other page waits for cancel
         (closes it) or the
         two page buttons
-     2  func_006B38E0
+     2  Map_RunScreen
      3  nothing
      4  the options page: update_options_screen
      5  update_suspend_screen
@@ -154,7 +154,7 @@ void cycle_ui_subpage(void);
 void update_item_page(void);
 void update_special_item_list_page(void);
 void update_file_reader_page(void);
-void func_006B38E0(void);
+void Map_RunScreen(void);
 void update_options_screen(void);
 void update_suspend_screen(void);
 s32 FlagBank_Test(u32 n);
@@ -958,7 +958,7 @@ void gameplay_ui_update_dispatch(void) {
         }
         break;
     case 2:
-        func_006B38E0();
+        Map_RunScreen();
         break;
     case 3:
         break;
