@@ -10,7 +10,7 @@ Built into GAME.BIN, NETAQ.BIN. A file whose name ends in `_f1` or `_f2` is for 
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [keeping_players_in_step/](keeping_players_in_step) | Telling the other players of an online game what happens here, and acting on what they tell | 54 |
+| [keeping_players_in_step/](keeping_players_in_step) | Telling the other players of an online game what happens here, and acting on what they tell | 52 |
 
 ## Files here
 

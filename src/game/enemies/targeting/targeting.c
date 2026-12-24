@@ -17,8 +17,8 @@ typedef struct {
     f32 v[3];
 } SeePos;
 
-extern u8 gNpcPool[][0x1170];     /* the NPCs */
-extern u8 gPlayers[][0x10E0];     /* the players */
+extern u8 gNpcPool[][VER(0x1170, 0x1180)];     /* the NPCs */
+extern u8 gPlayers[][VER(0x10E0, 0x1100)];     /* the players */
 extern s8 gFrameStep;
 /* The best target found so far: kind (0 a player, 1 an NPC), index (0x7F none) and distance. */
 extern u8 D_0023BEEC;
@@ -112,10 +112,17 @@ void Thing_RotateVector(Thing *t, f32 *v, f32 *out) {
     *(ThingVec *)out = r;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Picks t's target among those it knows well enough (unkBF8 above range): a player (unkBA4 0), a player before an NPC
    (1) or an NPC before a player (2). Keeps its direction and distance; returns 0 when there is none.
    File 1 only. */
+#ifdef VERSION_F2
+void update_nearest_npc_choice(Thing *t, s32 limit);
+void Enemy_FadeAwareness(Thing *t, u32 dist, u8 kind, u8 row, u8 col);
+#define Enemy_PickNpcTarget update_nearest_npc_choice
+#define Enemy_DecayInterest Enemy_FadeAwareness
+void Enemy_PickEnemyTarget(Thing *t, s32 range);
+extern u8 gEnemyPool[][0xDB0];
+#endif
 s32 Thing_PickTarget(Thing *t, s32 range) {
     if (t->scripted == 1) {
         return 0;
@@ -139,12 +146,49 @@ s32 Thing_PickTarget(Thing *t, s32 range) {
             Enemy_PickBestPlayer(t, range);
         }
         break;
+#ifdef VERSION_F2
+    case 3:
+        Enemy_PickEnemyTarget(t, range);
+        break;
+    case 4:
+        Enemy_PickBestPlayer(t, range);
+        if (D_0023BEF0 == 0x7F) {
+            Enemy_PickEnemyTarget(t, range);
+        }
+        if (D_0023BEF0 == 0x7F) {
+            Enemy_PickNpcTarget(t, range);
+        }
+        break;
+    case 5:
+        Enemy_PickEnemyTarget(t, range);
+        if (D_0023BEF0 == 0x7F) {
+            Enemy_PickNpcTarget(t, range);
+        }
+        break;
+#endif
     }
     if (D_0023BEF0 == 0x7F) {
         return 0;
     }
     t->unkC25 = D_0023BEEC;
     t->targetIndex = D_0023BEF0;
+#ifdef VERSION_F2
+    switch (D_0023BEEC) {
+    case 0:
+        t->target = gPlayers[D_0023BEF0];
+        t->targetAngle = Enemy_GetPlayerAngleOrOverride(t, gPlayers[D_0023BEF0][3]);
+        t->targetDist = Thing_MeasurePlayerDistance(t, gPlayers[D_0023BEF0][3]);
+        break;
+    case 1:
+        t->target = gNpcPool[D_0023BEF0];
+        t->targetAngle = Enemy_GetAngleToPlayerOrOverride(t, gNpcPool[D_0023BEF0][3]);
+        t->targetDist = Thing_MeasureNpcDistance(t, gNpcPool[D_0023BEF0][3]);
+        break;
+    case 2:
+        t->target = gEnemyPool[D_0023BEF0];
+        break;
+    }
+#else
     if (D_0023BEEC == 0) {
         t->target = gPlayers[D_0023BEF0];
         t->targetAngle = Enemy_GetPlayerAngleOrOverride(t, gPlayers[D_0023BEF0][3]);
@@ -154,6 +198,7 @@ s32 Thing_PickTarget(Thing *t, s32 range) {
         t->targetAngle = Enemy_GetAngleToPlayerOrOverride(t, gNpcPool[D_0023BEF0][3]);
         t->targetDist = Thing_MeasureNpcDistance(t, gNpcPool[D_0023BEF0][3]);
     }
+#endif
     t->enemyFlags |= 0x800;
     return 1;
 }
@@ -172,17 +217,33 @@ void Enemy_ForgetTargets(Thing *t) {
     t->unkC30 = 0;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Whether the point to is inside t's view, range wide (0x10000: all round).
-   File 1 only. */
+   Both games. */
 s32 Thing_IsInView(Thing *t, f32 *to, u32 range) {
     s16 ang[4];
+#ifdef VERSION_F2
+    u32 half;
+    u16 d;
+#else
     u32 d;
+#endif
 
     if (range == 0x10000) {
         return 1;
     }
     Geom_PitchAndHeadingTo(ang, t->pos, to);
+#ifdef VERSION_F2
+    half = range >> 1;
+    d = ang[1];
+    d += 0x10000 - (u16)t->rot[1];
+    if (d < half) {
+        return 1;
+    }
+    if (d > 0x10000 - half) {
+        return -1;
+    }
+    return 0;
+#else
     if ((u32)(u16)t->rot[1] < (u16)ang[1]) {
         d = (u16)ang[1] - (u16)t->rot[1];
         if (d > 0x8000) {
@@ -195,6 +256,7 @@ s32 Thing_IsInView(Thing *t, f32 *to, u32 range) {
         }
     }
     return d <= range >> 1;
+#endif
 }
 
 /* How far t turns towards pos now: every `frames` calls, or at once when pos is out of its view (unkC83) or byte
@@ -391,4 +453,61 @@ s32 func_00605490(u8 i, u8 mask) {
 void write_length10_yaw_forward_xz_leaving_y_unchanged_candidate(f32 *out, s32 unused1, s32 unused2, s32 ang) {
     out[0] = 10.0f * func_003400C0(ang);
     out[2] = 10.0f * func_00340100(ang);
+}
+
+extern EnemySet gEnemySets[];
+extern s16 D_006DC770[];
+extern u8 D_0023BEFC;
+extern u8 D_0023BF00;
+extern s16 D_0023BF08;
+extern u8 D_0023BEF4;
+extern u8 D_0023BEF8;
+extern s16 D_0023BF04;
+s16 Enemy_GetAngleToPoint(void *t, f32 x, f32 z);
+void func_00605140(Thing *t, DrawObjFull *target, u32 dist, u8 a, u8 group, u8 slot, f32 scale);
+void Enemy_DecayInterest(Thing *t, u32 dist, u8 kind, u8 group, u8 slot);
+
+/* Updates t's interest in target from proximity, sight cone and close range, or decays it when unseen.
+   Both games. */
+void Enemy_ScoreTargetInView(Thing *t, Thing *target, f32 c, u32 a, f32 d, f32 *bonePos, u8 group, u8 slot) {
+    f32 dist;
+    s16 bonus;
+    s16 ang;
+
+    dist = Thing_MeasurePlayerDistance(t, target->kind);
+    if (dist <= 800.0f) {
+        if ((bonus = D_006DC770[((DrawObjFull *)target)->unkD10[0]]) != 0) {
+            t->interest[group][slot] += bonus * gEnemySets[t->set].unk5B[1];
+            if (t->interest[group][slot] > 0x1FFF) {
+                t->interest[group][slot] = 0x1FFF;
+            }
+        }
+    }
+    if (Enemy_IsHiddenFromPlayer(t, target->kind) == 0 &&
+        !(c < dist) &&
+        (u8)test_actor_category_two_substate_forty_one_candidate((DrawObjFull *)target) == 0 &&
+        !(((DrawObjFull *)target)->status & VER(0x20000000, 0x800))) {
+        ang = Enemy_GetAngleToPoint(t, target->pos[0], target->pos[2]);
+        if ((u16)((u16)ang + (u16)(a >> 1)) <= a) {
+            func_00605140(t, (DrawObjFull *)target, (u32)dist, t->unkC89, group, slot, 1.0f);
+            if ((u8)t->unkC23 & (group + 1)) {
+                if (D_0023BF08 < target->hp) {
+                    D_0023BF00 = group;
+                    D_0023BEFC = slot;
+                    D_0023BF08 = target->hp;
+                }
+                if (D_0023BF04 > target->hp) {
+                    D_0023BEF8 = group;
+                    D_0023BEF4 = slot;
+                    D_0023BF04 = target->hp;
+                }
+            }
+        } else if (!(d < dist)) {
+            func_00605140(t, (DrawObjFull *)target, (u32)dist, t->unkC89, group, slot, 2.0f);
+        } else {
+            Enemy_DecayInterest(t, (u32)dist, t->unkC8A, group, slot);
+        }
+    } else {
+        Enemy_DecayInterest(t, (u32)dist, t->unkC8A, group, slot);
+    }
 }

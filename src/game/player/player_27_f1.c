@@ -273,33 +273,6 @@ s32 func_00652820(s32 who) {
     return 0;
 }
 
-/* Sends the descriptor's position and id with two parameter bytes as message 9 (type 8), then publishes the actor
-   transition for the record carrying the same id.
-   File 1 only. */
-void route_auxiliary_descriptor_room_and_parameter_type_eight_message(AuxDesc *d, s8 a, s8 b) {
-    AuxMsg m;
-    s32 i;
-
-    m.unk3 = 0;
-    m.unk2 = 0;
-    m.kind = 8;
-    m.size = 0x1C;
-    m.pos[0] = d->pos[0];
-    m.pos[1] = d->pos[1];
-    m.pos[2] = d->pos[2];
-    m.id = d->id;
-    d->unk21 = b;
-    m.b = b;
-    d->unk1 = a;
-    m.a = a;
-    func_001AF000(9, (u8 *)&m, 0, 4);
-    for (i = 0; i < 64; i++) {
-        if (d->id == D_003614F0[i].id) {
-            publish_zero_actor_transition_payload_candidate(i);
-            return;
-        }
-    }
-}
 
 /* In room 0x64, runs the handler for the NPC's script phase (0x1150): phases 0 to 13 repeat a wait, a walk and a
    random motion for points 0 to 4, and 14, 20 and 21 have their own. Elsewhere it only runs the motion 8 wait.

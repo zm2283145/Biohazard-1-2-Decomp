@@ -518,3 +518,42 @@ void ModelSlot_RaiseAlongCurve(SlotTask *t) {
     }
 }
 #pragma pop
+
+#include "actor_f2.h"
+extern void (*jtbl_249820[1])(Thing *);
+
+void func_005B96A0(Thing *t);
+void Enemy_SetFullColour();
+
+/* Action 10: runs its step from jtbl_249820 (func_005B96C0).
+   File 2 only. */
+void func_005B96A0(Thing *t) {
+    jtbl_249820[t->act[1]](t);
+}
+
+/* Action 10, step 0: keeps the crow off the floor, unhittable and out of others' notice; shows it at full colour
+   flying (motion 7 from frame 20) for ten frames per unit of its parameter 8, then takes to the air (action 1,
+   step 8).
+   File 2 only. */
+void func_005B96C0(Thing *t) {
+    t->noFloor = 1;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x209;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->visible = 1;
+        t->timer1 = t->params[8] * 10;
+        t->unkD27 = 0;
+        Crow_SetMotion((DrawObjFull *)t, 7, 20.0f);
+        activate_actor_animation_track_banks((DrawObjFull *)t);
+        Enemy_SetFullColour((ActorF2 *)t);
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
+        if (--t->timer1 <= 0) {
+            Crow_StartActionF2((DrawObjFull *)t, 1, 8);
+        }
+        break;
+    }
+}

@@ -758,3 +758,55 @@ void *allocate_lighting_auxiliary_record(void *src, s32 b) {
     }
     return e;
 }
+
+typedef struct {
+    f32 color[4];
+    f32 unk10[4];
+    f32 pos[3];
+    f32 range;
+    f32 reach;
+} OrangeLightDef;
+
+typedef struct {
+    u8 pad0[0x24];
+    Enemy *owner; /* 0x24 */
+    void *light;  /* 0x28 */
+} OrangeLightTask;
+
+typedef struct {
+    u8 pad0[0x175];
+    u8 surfaceGroup; /* 0x175 */
+} OrangeSurfaceGroupView;
+
+#ifdef VERSION_F2
+extern OrangeLightDef D_0072DA00;
+s32 disabled_feature_query_zero(s32 id);
+#else
+extern OrangeLightDef D_006EC170;
+#endif
+void func_005A7D30(void);
+
+/* Builds an orange light placed at pos, binds it to the actor's surface group and starts the task that holds it.
+   Both games. */
+void create_orange_light_task(Enemy *t, Vec3 *pos) {
+#ifdef VERSION_F2
+    OrangeLightDef l = D_0072DA00;
+#else
+    OrangeLightDef l = D_006EC170;
+#endif
+    OrangeLightTask *task;
+
+#ifdef VERSION_F2
+    if (disabled_feature_query_zero(0xAE) != 0) {
+        return;
+    }
+#endif
+    if (t != NULL && (t->act[0] != 2 || t->act[1] != 0xB)) {
+        return;
+    }
+    *(Vec3 *)l.pos = *pos;
+    if ((task = create_callback_task(0, (void *)func_005A7D30)) != NULL) {
+        task->light = allocate_lighting_primary_record((void *)&l, ((OrangeSurfaceGroupView *)t)->surfaceGroup, 0);
+        task->owner = t;
+    }
+}

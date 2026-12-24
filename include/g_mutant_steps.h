@@ -33,10 +33,10 @@ void GMutant_Die(Thing *t);
 #else
 
 /* Actions. */
-void func_00667560(Thing *t);
+void GMutant_Init(Thing *t);
 
 /* After a hit. */
-void func_00668670(Thing *t);
+void GMutant_HeavyHitSequence(Thing *t);
 
 /* Death. */
 void GMutant_DieBySide(Thing *t);

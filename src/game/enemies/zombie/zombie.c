@@ -41,7 +41,6 @@ typedef struct {
 extern void (*D_006E49E0[])(Thing *t);
 #ifdef VERSION_F2
 /* File 2's own copies. */
-#define Zombie_ReactToHit func_00685F50
 void Zombie_SendEventOnceF2(Thing *t);
 extern void (*D_00726530[])(Thing *t); /* File 2's actions */
 extern KnockDef D_007267B8[2];
@@ -1155,4 +1154,45 @@ void Zombie_ApplyPushes(Thing *t) {
         t->pushA.v = 0;
         t->pushB.v = 0;
     }
+}
+
+void Enemy_SaveStateAndEndAction(Thing *t);
+void Enemy_UpdateRouteGoal(Thing *t, s32 restart, s8 group);
+void Enemy_TurnTowardPoint(Thing *t, f32 *pos, s16 a);
+s16 sample_factor_scaled_actor_timer_from_eight_value_row_candidate(u8 row);
+void Enemy_EnterState(Thing *t, s32 act, s32 step);
+s32 Zombie_PickRandomMotion(Thing *t);
+
+/* Turns the zombie toward its route goal while it walks; when its wait ends it picks what to do next and may start
+   another motion.
+   Both games. */
+void Zombie_WalkRouteTurnTimer(Thing *t) {
+    s32 r;
+
+    if (--t->timer1 < 0) {
+        Enemy_SaveStateAndEndAction(t);
+    } else {
+        Enemy_UpdateRouteGoal(t, 1, t->unkB9D);
+        Enemy_TurnTowardPoint(t, (f32 *)t->unkC44, t->turnSpeed);
+        if (t->enemyFlags & 0x800) {
+            t->act[2]++;
+            t->timer0 = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->waitRow);
+        } else {
+#ifndef VERSION_F2
+            if (t->unkD45 == 1) {
+                Enemy_EnterState(t, 1, 2);
+            } else if (t->unkD45 == -1) {
+                Enemy_EnterState(t, 1, 3);
+            } else
+#endif
+            if (t->timer1 == t->timer2) {
+                r = Zombie_PickRandomMotion(t);
+                if (r != 0) {
+                    t->act[2] = 3;
+                    Zombie_SetMotionBlend(t, r + VER(5, 2), 0);
+                }
+            }
+        }
+    }
+    tick_actor_animation_tracks_candidate(t, gEnemySpeeds[t->speedRow].speed);
 }

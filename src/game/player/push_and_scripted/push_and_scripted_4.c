@@ -179,10 +179,9 @@ void align_scripted_target_wait_then_move(DrawObjFull *o) {
     }
 }
 
-#ifdef VERSION_F1
-/* Plays the motion D_006E77E0 names, with sound 0x28 at the frame given for the character's motion set and
-   condition, then stands.
-   File 1 only. */
+/* Plays the motion D_006E77E0 names, with sound 0x28 (or 0x38 in File 2) at the frame given for the character's
+   motion set and condition, then stands.
+   Both games. */
 void play_visual3f_motion2034_and_emit_sound(DrawObjFull *o) {
     o->moveFlags |= 0x1F;
     if (Char_TakeMotionChange(o)) {
@@ -205,7 +204,21 @@ void play_visual3f_motion2034_and_emit_sound(DrawObjFull *o) {
     case 2:
         if (animation_event_crosses_frame_candidate_00543460(
                 o, 0, D_006E76F0[(u8)o->motionGroup].e[o->condition].frame, 1.0f)) {
+#ifdef VERSION_F2
+            switch (o->unkCAE) {
+            case 0x3201:
+            case 0x2B02:
+                request_bank1_sound_no_owner(o->pos, 0x28);
+                break;
+            case 0x2CF4:
+                request_bank1_sound_no_owner(o->pos, 0x38);
+                break;
+            case 0xA0:
+                break;
+            }
+#else
             request_bank1_sound_no_owner(o->pos, 0x28);
+#endif
         }
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
             o->act[2]++;
@@ -224,5 +237,4 @@ void play_visual3f_motion2034_and_emit_sound(DrawObjFull *o) {
         break;
     }
 }
-#endif
 

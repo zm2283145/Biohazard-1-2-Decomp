@@ -47,7 +47,7 @@ typedef struct {
     f32 velocity[3];    /* 0xD18 */
 } TurnView;
 
-void func_005B8020(TurnView *t);
+void func_005B8020(void *t);
 void Crow_StartActionF2(TurnView *t, s32 act, s32 step);
 s8 tick_actor_animation_tracks_candidate(TurnView *t, f32 speed);
 void Crow_SetMotion(TurnView *t, s32 a, f32 b);
@@ -1599,4 +1599,29 @@ void ScenarioTask_RunTypeHandlerB(Thing *t) {
 /* Does nothing: the handler of the job slots that need none.
    File 2 only. */
 void Job_DoNothing(void) {
+}
+
+#include "actor_f2.h"
+
+/* Keeps the crow at or above its floor limit, finds the floor 500 units above its position down to it, and starts
+   func_005B29C0 when it dropped through that floor (kind 0x81) this frame. The same as Actor_CheckSpecialFloor.
+   File 2 only. */
+void func_005B8020(void *arg) {
+    ActorF2 *a = arg;
+    u8 kind;
+    Vec3 probe;
+
+    if (a->floorKind != 0xFF) {
+        if (!(a->floorY < a->pos[1])) {
+            a->pos[1] = a->floorY;
+        }
+    }
+    probe = *(Vec3 *)a->pos;
+    probe.y += 500.0f;
+    a->unkD40 = Coll_GetFloorHeight(&probe.x, &kind, 0x81);
+    if (kind == 0x81) {
+        if (!(a->prevPos[1] <= a->unkD40) && a->pos[1] <= a->unkD40) {
+            func_005B29C0((Enemy *)a, 0);
+        }
+    }
 }

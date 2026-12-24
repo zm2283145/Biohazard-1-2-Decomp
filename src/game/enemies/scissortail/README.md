@@ -10,8 +10,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [actions.c](actions.c)
 
-**File 1 only.**
-
 | Function | What it does |
 |---|---|
 | `Scissortail_TurnAway` | Plays motion 6, then turns away from its target in motion 0x10 or 0x11 until its timer ends or it faces within 0x1000 of the opposite direction, before ... |
@@ -69,24 +67,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `select_terminal_motion` | Starts the motion that fits the current action: 0x27 in action 4, 0x29, 0x2B or 0 in action 5, otherwise the one kept in act[3] |
 | `heading_to_target_aligned` | Returns the heading from the actor to a point: in the world in alignment mode 0, or in the frame turned by the actor's alignment in mode 1 |
 
-### [scissortail_11.c](scissortail_11.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `update_aligned_actor` | The scissortail's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of its current action, moves it and keeps it ... |
-| `fade_actor_out_with_sound` | Fades it out over a second, with sound 0x11; then starts action 5, step 6, notes 7 in its enemy set and tells the others |
-| `relocate_actor_to_room_slot` | Hides it with full health, then, once gEnemySetTimer has no entry for its set, puts it at its respawn point (number 0xBB5) and starts the step of action 5 that ... |
-| `choose_state_from_response` | Picks the next action from what it can do to its target: come closer, wait near it or attack, at random for some of the answers |
-| `flinch_when_wounded` | On the floor with byte 0xC38 set, one that is ours to run sometimes starts action 1, step 0xD: 4, 8, 20 or 80 times in 100, more often the less health it has ... |
-| `select_variant_for_step` | Picks act[3], the variant of the current action and step: at random for most, by which side its target is on for action 1 step 9, by the distance to its target ... |
-| `probe_sideways_and_turn` | Looks for a wall a quarter turn to one side of yaw |
-| `enter_probe_state_by_distance` | When it has reached a probe point, starts action 1 at step 0x12 (within 100 of the point) or 0x11 and returns 1 |
-| `apply_item_use_result` | Character o uses an item |
-| `Scissortail_TakeHit` | Answers a hit: notes the attacker, plays the hit effect and sound and applies the damage, then starts a hurt or a knockback by its action; returns 0, 1 or 2 (nothing, new action, knockback) |
-| `Scissortail_TurnFromWallAhead` | Probes a segment ahead along its velocity (and one beside it); on a wall contact, or a drop while on a wall, turns it toward a point pushed off the wall, by its turning speed |
-
 ### [scissortail_2.c](scissortail_2.c)
 
 | Function | What it does |
@@ -95,9 +75,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `run_actor_motion7` | Starts motion 7, then picks the actor's base state when the animation ends, or reacts to a target |
 | `dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback` | On the first step shows the actor at full colour, then runs the handler for its sub-action from jtbl_006DE630 |
 | `play_target_motion_then_respond` | While the actor has a target, plays attack motion 0x12 with its contact descriptor, then picks its response |
-| `Scissortail_LeapDownAttack` | Attack step 2: springs down off a wall or ceiling, turning upright, grabs a target on the way and lands |
-| `Scissortail_GrabTarget` | Attack step 3: springs onto its target and holds on until it lets go, is thrown off or the target dies |
-| `Scissortail_LeapAttack` | Attack step 1: crouches, leaps 300 or 700 units toward where it faces, grabs a target on the way, lands and picks its response |
 | `mark_actor_record_status_bit10_dispatch_reaction_table_and_run_internal_variant_motion` | Sets bit 0x10 of the actor's set record, on the first step shows it at full colour, then runs the reaction handler for its sub-action |
 | `Scissortail_Flinch` | Plays a reaction motion (0x1C + act[3]), then picks the next action by health |
 | `dispatch_recovery_table712580_and_run_internal_motion25_hold_or_completion_path` | On the first step shows the actor at full colour and clears its alignment mode (0xBA3), then runs the recovery handler for its sub-action |
@@ -155,12 +132,13 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [scissortail_7.c](scissortail_7.c)
 
-**File 1 only.**
-
 | Function | What it does |
 |---|---|
 | `admit_near_actor_contact_target_and_cache_delta_bearing_and_close_range_flag` | Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (0 to 11), and neither its 0xBA3 nor its 0xCCB is set, ... |
 | `interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_state_tuple` | Glides an enemy to the pose another player sent over 20 frames, walking with motion 8 (9 when it is more than 200 away), then takes over the action and timers ... |
+| `Scissortail_LeapAttack` | Attack step 1: crouches (motion 0x13), and when its wait runs out leaps toward where it faces (motion 0x14), covering 300 or 700 units (act[3] 0 or 1) over the ... |
+| `Scissortail_LeapDownAttack` | Attack step 2, as Scissortail_LeapAttack from a wall or ceiling: waits out its crouch plus the motion's length, then springs off (motion 0x14) at 15.625 units ... |
+| `Scissortail_GrabTarget` | Attack step 3: grabs its target |
 
 ### [scissortail_8.c](scissortail_8.c)
 
@@ -181,6 +159,23 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 **File 1 only.**
 
 Drafts that do not match the game yet: `Char_FindAimTarget`.
+
+### [scissortail_11.c](scissortail_11.c)
+
+| Function | What it does |
+|---|---|
+| `update_aligned_actor` | The scissortail's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of its current action, moves it and keeps it ... |
+| `fade_actor_out_with_sound` | Fades it out over a second, with sound 0x11; then starts action 5, step 6, notes 7 in its enemy set and tells the others |
+| `relocate_actor_to_room_slot` | Hides it with full health, then, once gEnemySetTimer has no entry for its set, puts it at its respawn point (number 0xBB5) and starts the step of action 5 that ... |
+| `choose_state_from_response` | Picks the next action from what it can do to its target: come closer, wait near it or attack, at random for some of the answers |
+| `flinch_when_wounded` | On the floor with byte 0xC38 set, one that is ours to run sometimes starts action 1, step 0xD: 4, 8, 20 or 80 times in 100, more often the less health it has ... |
+| `select_variant_for_step` | Picks act[3], the variant of the current action and step: at random for most, by which side its target is on for action 1 step 9, by the distance to its target ... |
+| `probe_sideways_and_turn` | Looks for a wall a quarter turn to one side of yaw |
+| `enter_probe_state_by_distance` | When it has reached a probe point, starts action 1 at step 0x12 (within 100 of the point) or 0x11 and returns 1 |
+| `apply_item_use_result` | Character o uses an item |
+| `Scissortail_TakeHit` | Answers a hit on the scissortail: notes the attacker, plays the hit effect and sound and applies the damage (a kill or a knockdown marks its enemy set) |
+| `Scissortail_TurnFromWallAhead` | Turns the scissortail away from a wall or a drop ahead of it: probes a segment ahead along its velocity (and a parallel one set off by its side vector) and, on ... |
+| `func_00629C30` | On a wall contact ahead, starts climbing onto the wall: turns toward the wall's face (or an eighth turn to either side of it when the side probe is clear), ... |
 
 ### [step_tables_f1.c](step_tables_f1.c)
 

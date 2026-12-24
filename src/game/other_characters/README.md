@@ -12,7 +12,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|---|
 | [command_steps/](command_steps) | Steps of the commands of computer-run characters | 38 |
 | [commands/](commands) | Command states of computer-run characters | 99 |
-| [scripted_jobs/](scripted_jobs) | Scripted jobs of computer-run characters | 53 |
+| [scripted_jobs/](scripted_jobs) | Scripted jobs of computer-run characters | 51 |
 
 ## Files here
 
@@ -29,6 +29,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_006A09F0` | Steps the actor's retry sequence |
 | `func_006A0A90` | Sets flag 0x10000000 on the actor and runs func_006A0AB0 |
 | `func_00712E00` | Flags the actor's slot record, clears its counters and puts it in action 0 |
+| `func_00712EB0` | File 2's second copy of admit_and_publish_actor_command_state_two_then_route_motion_candidate (the shared one in scripted_jobs.c is at 0x6F8240): online, for ... |
 | `func_00712FA0` | Sets unk32 to 0xFF and steps its saved-position restore sequence |
 | `func_00712FD0` | Steps the actor's retry sequence |
 | `func_007131A0` | Clears the actor's transition bytes and counts one more transition |
@@ -41,7 +42,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_00713C90` | Shows the actor, sets its state to 2 and steps its retry sequence |
 | `func_00713CC0` | Calls func_00600A70 |
 | `func_00713CE0` | Steps the actor's retry sequence |
-| `func_00714160` | Moves the job to step 2 when test_selected_control_lock_byte_or_player_BA0_mask80000_candidate passes, sets D_0048C019 to 3 for a player who is not a partner, then runs the job's handler for its step |
+| `func_00714160` | Moves the job to step 2 when test_selected_control_lock_byte_or_player_BA0_mask80000_candidate passes, sets D_0048C019 to 3 for a player who is not a partner, ... |
 
 ### [other_characters_2_f2.c](other_characters_2_f2.c)
 

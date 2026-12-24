@@ -277,7 +277,6 @@ s32 MsgFile_Append(MsgFile *src, MsgFile *acc) {
     return 0;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Loads the files of the messages being shown (gGame.msgs, one file per message), merges their tables in work memory
    and copies them to the message data; mode 0 uses the room's work memory, mode 1 the scenario's buffer.
    File 1 only. */
@@ -317,7 +316,11 @@ s32 Msg_LoadShown(s32 mode) {
         if (gOptions.useArchives == 0) {
             sprintf(name, D_0070A1E0, gOptions.scenario, gGame.msgs[i][0], gGame.msgs[i][1],
                     gGame.msgs[i][2] + 'a');
+#ifdef VERSION_F2
+            if (gfx_decode_image_dispatch(name, buf, 1, 0) == 0) {
+#else
             if (gfx_decode_image_dispatch(name, buf, 1, flFileLength(name)) == 0) {
+#endif
                 continue;
             }
         } else {

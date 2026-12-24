@@ -92,16 +92,19 @@ typedef struct {
     s16 frame;          /* 0x0C */
     s16 key;            /* 0x0E: in D_006ED8D0[unk9] */
     s16 ev;             /* 0x10: in D_006EDD70[unk9] (-1 done) */
-    u8 unk12[0x20 - 0x12];
+    u8 unk12[3];
+    u8 unk15;           /* 0x15 */
+    s16 unk16;          /* 0x16 */
+    u8 unk18[0x20 - 0x18];
     Mat44 mtx;          /* 0x20 */
 } RoomSwitch;
 
 /* D_00470090 seen as the switches and the players' pending flags. */
 typedef struct {
-    u8 unk0[0x4730];
-    RoomSwitch sw[0x10];        /* 0x4730 */
-    u8 unk4D30[0x6D35 - 0x4D30];
-    u8 pend[8];                 /* 0x6D35: per player, func_00540750 to run */
+    u8 unk0[VER(0x4730, 0x4F40)];
+    RoomSwitch sw[0x10];        /* 0x4730 / 0x4F40 */
+    u8 unk4D30[VER(0x6D35 - 0x4D30, 0x7545 - 0x5540)];
+    u8 pend[8];                 /* 0x6D35 / 0x7545: per player, func_00540750 to run */
 } RoomSw;
 
 #define ROOMSW ((RoomSw *)D_00470090)
@@ -1950,6 +1953,14 @@ void service_deferred_actor_cleanup_and_sixteen_scripted_interactions_candidate(
     }
     for (i = 0; i < 16; i++) {
         tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate(i);
+#ifdef VERSION_F2
+        if (ROOMSW->sw[i].unk16 != 0) {
+            ROOMSW->sw[i].unk16--;
+            if (ROOMSW->sw[i].unk16 == 0) {
+                ROOMSW->sw[i].unk15 = 0;
+            }
+        }
+#endif
         if (ROOMSW->sw[i].state != 2) {
             continue;
         }

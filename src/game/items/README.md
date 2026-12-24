@@ -11,8 +11,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [inventory/](inventory) | Carried items: picking up, swapping, using up, sending to other players | 122 |
-| [item_actions/](item_actions) | Giving, taking and swapping items between characters and the room | 46 |
-| [room_items/](room_items) | Items lying in the room: setting them up, placing and drawing them | 49 |
+| [item_actions/](item_actions) | Giving, taking and swapping items between characters and the room | 47 |
+| [room_items/](room_items) | Items lying in the room: setting them up, placing and drawing them | 51 |
 
 ## Files here
 

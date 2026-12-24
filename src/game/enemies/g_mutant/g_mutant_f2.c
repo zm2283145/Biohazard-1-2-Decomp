@@ -308,3 +308,17 @@ void GMutant_StartGlide(Thing *t) {
     t->act[2] = 0;
     t->act[3] = 0;
 }
+
+#include "actord.h"
+#include "object.h"
+
+void Shot_Create(DrawObjFull *owner, f32 *matrix, f32 *pos, s16 *rot, s32 item, s32 variant);
+s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *a, u8 layer, f32 frame, f32 speed);
+
+/* For kinds 0x1F and 0x20, fires shot 9 from bone 21 once layer 0 of its motion passes the frame given.
+   File 2 only. */
+void func_00666F60(s32 frame, Thing *t, f32 speed) {
+    if ((t->def == 0x1F || t->def == 0x20) && animation_event_crosses_frame_candidate_00543460((DrawObjFull *)t, 0, frame, speed)) {
+        Shot_Create((DrawObjFull *)t, t->mtx, ((Mat44 **)t->model->blockTable)[21]->m[3], t->rot, 9, 0);
+    }
+}

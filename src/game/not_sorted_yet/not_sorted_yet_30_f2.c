@@ -1007,3 +1007,75 @@ void Task_StartTableEffect(ActorF2 *a) {
 void Enemy_Hide(ActorF2 *a) {
     a->visible = 0;
 }
+
+extern f32 D_00751970[][4];
+extern s32 D_0075197C[][4];
+
+void Job_Clear(void *j);
+void PlayerFlag_Put(u32 n, s32 on, u8 player);
+void TimedText_ShowMode0WithPriority(s32 text, s32 life, s32 prio);
+void request_or_release_timed_claim_slot_using_local_session_owner(s32 i, s32 take, s16 value);
+extern f32 D_0047092C[];
+s16 S16_ClampAbs(s16 v, s16 limit);
+void request_spatial_actor_sound_bank12(Thing *t, s32 id, s32 a);
+
+/* Completes an interaction job. With a count, the character is sent to the stand place of entry args[0] / 2 when
+   another player is busy (Job_IsOtherPlayerBusy), otherwise a real player sees text args[4]; the job then ends.
+   Without a count it releases its claim slot and goes to step 4. Job_End's steps with File 2's table and text.
+   File 2 only. */
+void func_00590010(Job *r, Thing *t) {
+    DrawObjFull *o = (DrawObjFull *)t;
+
+    if ((s8)r->unk7[0] == 0) {
+        Actor_QueueReaction(o, 0);
+    }
+    if (r->count != 0) {
+        if (Job_IsOtherPlayerBusy(r, o) == 1) {
+            *(Vec3 *)o->standPos = *(Vec3 *)D_00751970[(u32)r->args[0] / 2];
+            o->standHeading = D_0075197C[(u32)r->args[0] / 2][0];
+            Actor_QueueReaction(o, 0x15);
+        } else if (o->isNpc == 0) {
+            TimedText_ShowMode0WithPriority((u16)r->args[4], 0x3C, 4);
+        }
+        PlayerFlag_Put(r->args[1], 0, r->player);
+        Job_Clear(r);
+    } else {
+        if ((s8)r->unk7[1] != 0) {
+            request_or_release_timed_claim_slot_using_local_session_owner(r->args[2], 0, 0);
+            r->unk7[1] = 0;
+            r->unkC = 0x12C;
+        }
+        r->step = 4;
+    }
+}
+
+/* Attack sub-step 1 of the crow: rises by its speed (no root motion), kept 20 below the room's ceiling for variants
+   other than 0, and turns toward its target; when the countdown runs out it goes on to sub-step 2 with motion 0xA and
+   a cry.
+   File 2 only. */
+void func_005B7A30(Thing *t) {
+    t->unkC82 = 1;
+    t->pos[1] += t->unkD0;
+    if (t->unk_4 != 0 && D_0047092C[0] - 20.0f <= t->pos[1]) {
+        t->pos[1] = D_0047092C[0] - 20.0f;
+    }
+    t->rot[1] += S16_ClampAbs(t->targetAngle, t->turnSpeed2);
+    tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
+    if (--t->timer1 < 0) {
+        t->act[2]++;
+        Crow_SetMotion(t, 0xA, 0.0f);
+        activate_actor_animation_track_banks(t);
+        request_spatial_actor_sound_bank12(t, 8, 0);
+    }
+}
+
+/* Moves to the next action step, sets a blend length from the frame rate and spreads its velocity and the return to
+   level pitch over that time (the same function as Actor_BeginSlide).
+   File 2 only. */
+void func_005B7DE0(ActorF2 *a) {
+    a->act[2]++;
+    a->contactFlags |= 1;
+    a->timer1 = 0xA / gFrameStep;
+    Vec3_Scale(((ActorAltF2 *)a)->accel, &a->unkD18, 1.0f / (f32)(a->timer1 + 1));
+    a->unk98 = (f32)-a->rot[0] / (f32)a->timer1;
+}

@@ -784,3 +784,72 @@ s32 Enemy_ZeroHandlerC(Thing *t) {
    File 2 only. */
 void Enemy_EmptyHandlerD(Thing *t) {
 }
+
+extern u8 D_00760619[];
+extern u8 D_0076061A[];
+
+/* Writes the enemy's whole state as Enemy_WriteAllFieldsMsg does, with byte 0xD93 in the set's byte 0x39 in place of
+   its posture, and the set's bytes 0x43, 0x45 (dead) and 0x39 in the message.
+   File 2 only. */
+void func_006EB720(ActorF2 *a, EnemySet *set) {
+    u16 i;
+    u16 j;
+    s8 end;
+    u8 *next;
+    ActorAltF2 *alt = (ActorAltF2 *)a;
+    /* match: the later reads go through this second pointer, as in Enemy_WriteAllFieldsMsg. */
+    ActorF2 *self = (ActorF2 *)alt;
+
+    set->pos[0] = (s32)a->pos[0];
+    set->pos[1] = (s32)a->pos[1];
+    set->pos[2] = (s32)a->pos[2];
+    set->rot[1] = a->rot[1];
+    set->hp = a->hp;
+    set->unk39 = a->unkD93;
+    for (i = 0; i < 4; i++) {
+        gNetMsg.act[i] = self->act[i];
+    }
+    for (j = 0; j < 2; j++) {
+        gNetMsg.half[j] = ((ActorPairD *)self)->pair[j];
+    }
+    *(s16 *)D_0071A00C = self->rot[1];
+    D_0071A00E[0] = self->hp;
+    D_00760618[0] = set->unk43a;
+    D_00760619[0] = set->dead;
+    D_0076061A[0] = set->unk39;
+    end = 0;
+    next = encode_float_xyz(self->pos, D_00760610, 0, &end);
+    append_low_order_integer_bits(alt->unkBBB, next, end, 4, &end);
+}
+
+/* The same as func_006EB720 without the set's byte 0x39 in the message.
+   File 2 only. */
+void func_006EB9E0(ActorF2 *a, EnemySet *set) {
+    u16 i;
+    u16 j;
+    s8 end;
+    u8 *next;
+    ActorAltF2 *alt = (ActorAltF2 *)a;
+    /* match: the later reads go through this second pointer, as in Enemy_WriteAllFieldsMsg. */
+    ActorF2 *self = (ActorF2 *)alt;
+
+    set->pos[0] = (s32)a->pos[0];
+    set->pos[1] = (s32)a->pos[1];
+    set->pos[2] = (s32)a->pos[2];
+    set->rot[1] = a->rot[1];
+    set->hp = a->hp;
+    set->unk39 = a->unkD93;
+    for (i = 0; i < 4; i++) {
+        gNetMsg.act[i] = self->act[i];
+    }
+    for (j = 0; j < 2; j++) {
+        gNetMsg.half[j] = ((ActorPairD *)self)->pair[j];
+    }
+    *(s16 *)D_0071A00C = self->rot[1];
+    D_0071A00E[0] = self->hp;
+    D_00760618[0] = set->unk43a;
+    D_00760619[0] = set->dead;
+    end = 0;
+    next = encode_float_xyz(self->pos, D_00760610, 0, &end);
+    append_low_order_integer_bits(alt->unkBBB, next, end, 4, &end);
+}

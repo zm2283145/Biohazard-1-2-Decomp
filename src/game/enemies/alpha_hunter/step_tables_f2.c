@@ -4,7 +4,7 @@
 
 /* Actions. */
 EnemyStep D_0071CE80[11] = {
-    func_005EA340,
+    AlphaHunter_InitF2,
     AlphaHunter_RunMoveActionF2,
     (EnemyStep)AlphaHunter_RunTurnActionF2,
     (EnemyStep)AlphaHunter_RunHurtActionF2,
@@ -59,7 +59,7 @@ ActorDStep jtbl_0071CF00[10] = {
 
 /* Down. */
 ActorDStep jtbl_0071CF50[5] = {
-    func_005ED670,
+    AlphaHunter_LieDownPosture2F2,
     AlphaHunter_GetUpPosture2F2,
     AlphaHunter_LieDownPosture1F2,
     AlphaHunter_GetUpPosture1F2,

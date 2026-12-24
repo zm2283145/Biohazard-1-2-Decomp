@@ -69,7 +69,7 @@ extern AngleBlocks *D_24B10C;
 void compose_actor_model_node_basis_from_signed16_angle_triple_candidate(ActorD *a, u8 node, s16 *angle);
 
 s32 Enemy_IsRunByThisMachine(Thing *t);
-void func_005F0DD0(Thing *t);
+void AlphaHunter_SetStepTimers(Thing *t);
 
 void Enemy_StartMotionLayers(Thing *t, s16 motion, f32 start, f32 blend);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
@@ -277,11 +277,11 @@ void AlphaHunter_StartChase(Thing *t) {
     if (!Enemy_IsRunByThisMachine(t)) {
         t->act[0] = 1;
         t->act[1] = 0;
-        func_005F0DD0(t);
+        AlphaHunter_SetStepTimers(t);
     } else {
         t->act[0] = 1;
         t->act[1] = 3;
-        func_005F0DD0(t);
+        AlphaHunter_SetStepTimers(t);
         t->tellOthers = 1;
     }
 }

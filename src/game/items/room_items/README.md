@@ -66,6 +66,8 @@ Drafts that do not match the game yet: `publish_actor_resource_contact_candidate
 | `func_00565220` | Makes the thing of an item in a room: model id, update func_005677F0, its animation at `frame` (half of it at 30 frames a second), and x for func_005B1910 |
 | `func_005657C0` | Clears the room's item tables for a new scene: the items, the item type and combination tables, the 0x81 default values (0x32 each), and the fact words; then ... |
 | `func_00566D90` | Empty function |
+| `allocate_resource_instance_with_delayed_update_callback_candidate` | Makes the thing of an item that starts later: model id, update activate_delayed_resource_instance_only_at_exact_zero_counter_candidate, its animation at ... |
+| `rebind_resource_instance_content_and_indexed_blocks_candidate` | Points an item's thing at an item id: its update function, and its model's block set (File 1 finds the model's root and copies its bone matrices instead) |
 
 ### [room_items_2.c](room_items_2.c)
 

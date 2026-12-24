@@ -97,8 +97,6 @@ Drafts that do not match the game yet: `func_006F89F0`.
 | `func_006F80B0` | Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it |
 | `func_006F8380` | While the NPC is well, runs its own step and its retry record; otherwise sets its state (3 hurt, 4 dead, with event flag 0x50 and its health cleared) and tells ... |
 | `func_006F8DE0` | Sets bit 0 of the actor's flags at 0x546 |
-| `Npc_WalkTo` | Sets where an NPC walks: straight to a point, or by way of the next route point while the way is blocked |
 | `func_006F98C0` | Has the NPC stop following player unk103E - 1 (state 0) once the two are in different rooms; returns 1 |
-| `refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate` | Looks for the player the NPC follows, at most once in eight frames after a change; returns whether it has one |
 
 Made by `tools/signs.py`.

@@ -162,3 +162,57 @@ void func_005657C0(void) {
    File 2 only. */
 void func_00566D90(void) {
 }
+
+extern void *D_006D5C30[];
+
+void activate_delayed_resource_instance_only_at_exact_zero_counter_candidate(void *o);
+ItemInfo *ItemSlot_GetInfo(u8 item);
+
+/* Makes the thing of an item that starts later: model id, update activate_delayed_resource_instance_only_at_exact_zero_counter_candidate, its animation at
+   `frame` (half of it at 30 frames a second), and x for func_005B1910. Returns NULL when there is no thing free.
+   File 2 only. */
+ItemObj *allocate_resource_instance_with_delayed_update_callback_candidate(s32 id, s32 frame, void *x) {
+    ItemObj *o;
+
+    if ((o = ItemObj_Alloc(1)) == NULL) {
+        return NULL;
+    }
+    o->active = 1;
+    o->unk2 = 8;
+    o->id = id;
+    o->unk4 = 0;
+    o->draw = func_00341EB0;
+    o->unk238 = 0xFF;
+    o->update = activate_delayed_resource_instance_only_at_exact_zero_counter_candidate;
+    o->unk218 = 0.0f;
+    func_00345610(o, id);
+    o->modelLoaded = 0;
+    o->frame = gOptions.halfRate != 0 ? (s16)frame / 2 : (s16)frame;
+    o->pos[2] = 0.0f;
+    o->pos[1] = 0.0f;
+    o->pos[0] = 0.0f;
+    o->rot[2] = 0;
+    o->rot[1] = 0;
+    o->rot[0] = 0;
+    o->scale[2] = 1.0f;
+    o->scale[1] = 1.0f;
+    o->scale[0] = 1.0f;
+    flmatInit(o->mat);
+    func_005B1910(o, x);
+    return o;
+}
+
+/* Points an item's thing at an item id: its update function, and its model's block set (File 1 finds the model's
+   root and copies its bone matrices instead).
+   File 2 only. */
+void rebind_resource_instance_content_and_indexed_blocks_candidate(ItemObj *o, u16 id) {
+    if (o != NULL) {
+        o->id = id;
+        o->update = D_006D5C30[ItemSlot_GetInfo(o->index)->unk14];
+        if (func_00345610(o, id) >= 0) {
+            o->modelLoaded = 1;
+        } else {
+            o->modelLoaded = 0;
+        }
+    }
+}

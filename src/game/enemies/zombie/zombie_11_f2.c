@@ -891,33 +891,6 @@ void Zombie_PickStagger(Thing *t) {
     }
 }
 
-/* Returns 1 when the actor has a target no more than a hundred units above it, without any of the flags 0x8DC8 and with
-   a score (0xC00) of at least 4000, and is in neither action 0 nor 2; otherwise 0.
-   File 2 only. */
-s8 Zombie_CanAttackTarget(ActorF2 *a) {
-    ActorF2 *target;
-
-    target = a->target;
-    if (target == NULL) {
-        return 0;
-    }
-    /* match: the integer sum with an identity inline gives the original's operand order; the array member swaps two
-       operands. */
-    if (*(s16 *)(a->targetIndex * 2 + (a->unkC42 * 0x14 + IdS32((s32)a)) + 0xC00) < 0xFA0) {
-        return 0;
-    }
-    if (a->act[0] == 0) {
-        return 0;
-    }
-    if (a->act[0] == 2) {
-        return 0;
-    }
-    if ((s32)(100.0f + a->pos[1]) < (s32)target->pos[1]) {
-        return 0;
-    }
-    return !((target->unkBB8 & 0x8DC8) != 0);
-}
-
 /* Whether the actor is in action 3 at step 2, 3, 4, 5, 7 or 9 (File 2 numbers its steps one higher from step 5 on).
    File 2 only. */
 static s32 Zombie_IsInHitStep(Thing *t) {
@@ -998,4 +971,32 @@ void func_006883F0(ActorF2 *a) {
     a->act[0] = 1;
     a->act[1] = 0x25;
     a->act[2] = 0;
+}
+
+extern void (*jtbl_00726BE0[])(Thing *);
+
+/* Runs the step from jtbl_00726BE0: func_0067C1C0, func_0067C260, f2_func_0067C2D0, Zombie_TurnToSavedFacingFast and
+   Zombie_FinishMotionFast.
+   File 2 only. */
+void f2_func_0067C1A0(Thing *t) {
+    jtbl_00726BE0[t->act[2]](t);
+}
+
+/* Zombie_TurnAttackStart with motion 0x1B for the near turn: saves the heading to turn to, then starts motion 0x40
+   (far turn, next step) or 0x1B (three steps on).
+   File 2 only. */
+void func_0067C1C0(Thing *t) {
+    s16 yaw;
+
+    t->timer2 = t->targetAngle + t->rot[1];
+    yaw = t->targetAngle;
+    if (yaw >= 0x5000 || yaw < -0x4FFF) {
+        t->act[2]++;
+        Zombie_SetMotionBlend(t, 0x40, 0);
+    } else {
+        t->act[2] += 3;
+        Zombie_SetMotionBlend(t, 0x1B, 0);
+    }
+    t->parts[33] &= 0xFE;
+    t->enemyFlags &= ~0x20;
 }

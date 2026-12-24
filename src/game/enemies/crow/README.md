@@ -10,19 +10,19 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [actions.c](actions.c)
 
-**File 1 only.**
-
 | Function | What it does |
 |---|---|
-| `Crow_WaitReleaseTakeOff` | Keeps the crow hidden until its enemy set is released and its start delay runs out, then sets its event flag, starts motion 7 from frame 20, picks a route ... |
 | `Crow_TakeHit` | Applies incoming hit damage, spawns feathers, and routes the crow to hurt, knockdown, or death |
 | `Crow_PeckGrabbedPlayer` | Latches onto a player in motionKind 0xB0 near bone 0x15, pecks up to three cycles with feather effects (motions 14 and 9), releases with grabAnswer 0x63 in ... |
+| `Crow_DropToFloorAfterHit` | Step 7 of the hurt action: plays motion 0x13, and from its frame 16 falls (speed 8 down, gravity D_00239E48) to the floor straight below, or 2000 below its ... |
+
+Drafts that do not match the game yet: `RandomTenths`, `spawn_actor_effect_c6_with_random_mode_count_candidate`.
 
 ### [crow.c](crow.c)
 
 | Function | What it does |
 |---|---|
-| `Crow_Init` | Action 0 of the crow: sets up its matrix, collision and timers, then lies on the floor when its set is dead, waits at its waiting step, or stands or flies by the floor below it |
+| `Crow_Init` | Action 0 of the crow: sets up its matrix, collision and hit spheres and timers |
 | `Crow_RunMoveAction` | Action 1 of the crow, moving: looks for targets, then runs the step from the table |
 | `Crow_MoveStep0` | Action 1, step 0: stands in motion 0 until its timer runs out and then moves on to another step |
 | `Crow_MoveStep1` | Action 1, step 1: as step 0, but plays motion 1 once instead of waiting for a timer |
@@ -33,7 +33,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Crow_GlideToSentPose` | Action 1, step 13: glides over 20 frames to the pose another machine sent, then takes its position, heading, action and timers |
 | `Crow_Attack` | Action 2, attacking: runs the step from the table |
 | `Crow_TargetContactActor` | Takes the player or NPC that the crow's contact record names as its target; returns 0 when there is none |
-| `Crow_RunHurtAction` | Action 3, hurt: raises the hurt flag of its set and runs the step from the table |
+| `Crow_RunHurtAction` |  |
 | `Crow_TakeOffAfterHitStep` | Action 3, step 0: plays motion 0x10, then takes to the air (action 1, step 8) with motion 7 from frame 20 |
 | `Crow_HurtAndTakeOffStep` | Action 3, steps 1 and 2: plays motions 0x18, 0x14 and 0x16 one after another, then takes to the air like step 0 |
 | `Crow_Down` | Action 4, down: marks the crow as down and out of reach and runs the step from the table |
@@ -68,6 +68,16 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Crow_TakeOffOrChooseNextStep` | With a target, takes off (action 1, step 7), or goes on to the next move step when its interest in the target is under 250 and its timer is clear |
 | `Crow_StartAction` | Starts an action at a step, keeps the old pair and tells the other players |
 
+### [crow_second_copies_f2.c](crow_second_copies_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Crow_DescendAndLand2` | The second copy of Crow_DescendAndLand |
+| `Crow_DiveAndLand2` | The second copy of Crow_DiveAndLand |
+| `Crow_WaitReleaseTakeOff2` | The second copy of Crow_WaitReleaseTakeOff |
+
 ### [perch_and_landing.c](perch_and_landing.c)
 
 | Function | What it does |
@@ -77,6 +87,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Crow_DropAndTakeOff` | Drops to its recorded floor height during motion 0x1A while accelerating upward, then switches to motion 7 and climbs into action 1, step 8 once its upward ... |
 | `Crow_RecoilAndFlyOff` | Slides along glideYaw during the first half of hurt motion 0x12 and reverses direction for the second half, then starts motion 7 from frame 20 and enters ... |
 | `Crow_DiveAndLand` | Dives from motion 0x19, lands on groundY in motions 0x14 and 0x16, and resumes step 8 |
+| `Crow_WaitReleaseTakeOff` | Keeps the crow hidden until its enemy set is released and its start delay runs out, then sets its event flag, starts motion 7 from frame 20, picks a route ... |
 
 ### [step_tables_f1.c](step_tables_f1.c)
 

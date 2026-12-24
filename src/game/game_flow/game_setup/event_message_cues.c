@@ -264,3 +264,58 @@ void Msg_TickCue(void) {
         }
     }
 }
+
+extern u8 *D_0023A948[2];
+
+/* Same as Msg_StartDueCues, timed by the message work that gMsgWorkPtr points to and reading the lines from the
+   room's speech data.
+   Both games. */
+void MsgPlay_StartDueCues(void) {
+    MsgCue *e = gNextMsgCue;
+    u16 t;
+    u16 now;
+    s32 n;
+    s32 i;
+    u8 **pp;
+    u8 *base;
+    s32 *tab;
+
+    if (e == NULL) {
+        return;
+    }
+    now = gMsgWorkPtr->frames;
+    t = e->time;
+    if (gOptions.halfRate != 0) {
+        t >>= 1;
+        now >>= 1;
+    }
+    if (t == now) {
+        base = gOptions.speech;
+        tab = (s32 *)(base + 4);
+        memset(&gMsgCueFx, 0, sizeof(gMsgCueFx));
+        if (*tab != 0) {
+#ifdef VERSION_F2
+            if (gOptions.halfRate != 0) {
+                gMsgCueFx.dur = e->dur / 2;
+            } else {
+                gMsgCueFx.dur = e->dur;
+            }
+#else
+            gMsgCueFx.dur = e->dur / 2;
+#endif
+            gMsgCueFx.index = e->fx;
+            gMsgCueFx.data = (s32 *)(base + tab[gMsgCueFx.index * 2]);
+            n = tab[gMsgCueFx.index * 2 + 1];
+            pp = D_0023A948 + n - 1;
+            for (i = 0; i < n; i++) {
+                create_text_message_unless_suppressed(0, 0, *pp + i * 0x16, S32Val(gMsgCueFx.dur), 0x18,
+                        base + gMsgCueFx.data[i]);
+            }
+        }
+        e++;
+        if (e->time == 0xFFFF) {
+            e = NULL;
+        }
+    }
+    gNextMsgCue = e;
+}

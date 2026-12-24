@@ -117,7 +117,7 @@ extern NpcPlaceS32 D_00361518[0x40];    /* .unk28 */
 void *memset(void *p, s32 c, u32 n);
 void Player_Step(Npc *n);
 #ifdef VERSION_F2
-void func_00640410(Npc *n);
+void Player_Step(Npc *n);
 extern u8 func_00341EB0[];
 #endif
 void Npc_LoadModelSlot(u8 slot, u8 model, u8 a, u8 b);
@@ -208,7 +208,7 @@ Npc *construct_auxiliary_actor_from_owned_template_and_standard_callbacks(u16 mo
     n->unk4[0] = info->shared == 0 ? 3 : 5;
     n->type = 1;
 #ifdef VERSION_F2
-    n->update = func_00640410;   /* File 2 steps its NPCs with its own routine */
+    n->update = Player_Step;   /* File 2 steps its NPCs with its own routine */
 #else
     n->update = Player_Step;
 #endif

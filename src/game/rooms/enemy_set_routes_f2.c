@@ -196,3 +196,31 @@ s32 run_desperate_times_enemy_set_operation(void *set, void *work, u8 step, u8 v
     }
     return r;
 }
+
+void f2_func_006600E0(u8 node, u8 edge, s32 value);
+s8 func_005CDEB0(s8 from, s8 to, s8 *fwd, s8 *back);
+
+/* The gate of an enemy set at a two-way door to room `to`: 0 when the route has no door either way; when its wait has
+   run out, reloads the wait and puts the type's route value on both edges. Then 1 when neither of the forward
+   edge's two flags is set. poll_enemy_set_two_way_door in File 1, which finds the two edges with two calls.
+   File 2 only. */
+s32 func_006B2B60(EnemySet *rec, EnemySetRouteWork *place, s8 to) {
+    s8 edgeFwd;
+    s8 edgeBack;
+    s32 aux;
+    s32 r = 0;
+
+    if (func_005CDEB0(rec->room, to, &edgeFwd, &edgeBack) < 0) {
+        return 0;
+    }
+    if (--place->wait <= 0) {
+        aux = (s16)get_enemy_type_route_value(rec);
+        place->wait = read_record_type_route_wait_parameter_candidate(rec);
+        f2_func_006600E0(rec->room, edgeBack, aux);
+        f2_func_006600E0(to, edgeFwd, aux);
+    }
+    if (test_route_edge_bit_in_node_halfword_offset_six_candidate(to, edgeFwd) == 0 && test_route_edge_bit_in_node_halfword_offset_zero_candidate(to, edgeFwd) == 0) {
+        r = 1;
+    }
+    return r;
+}

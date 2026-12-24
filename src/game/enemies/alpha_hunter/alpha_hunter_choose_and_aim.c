@@ -23,7 +23,6 @@ extern WorkC *D_0023BEC0;
 s32 Enemy_IsRunByThisMachine(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);   /* > 0: the motion has ended */
 #ifdef VERSION_F2   /* File 2 has its own version of this function */
-#define AlphaHunter_SetStepTimers func_005F0DD0
 #endif
 s32 AlphaHunter_TryStartAttack(Thing *t);
 s16 func_00346C50(const f32 *from, const f32 *to);

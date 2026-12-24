@@ -24,7 +24,7 @@ typedef struct {
 typedef struct {
     u8 pad0[0x38];
     f32 pos[3];
-    u8 pad44[0x10E0 - 0x44];
+    u8 pad44[VER(0x10E0, 0x1100) - 0x44];
 } GMutantPlayerSlot;
 
 typedef struct {
@@ -50,20 +50,20 @@ typedef struct {
     f32 motionEnd;
     u8 pad1EC[0x1F2 - 0x1EC];
     u16 motionTag;
-    u8 pad1F4[0x553 - 0x1F4];
+    u8 pad1F4[VER(0x553, 0x54F) - 0x1F4];
     u8 drawReady;
-    u8 pad554[VER(0xC83, 0xC9F) - 0x554];
+    u8 pad554[VER(0xC83, 0xC9F) - VER(0x554, 0x550)];
 #ifdef VERSION_F2
     s8 narrowTurn;
 #else
     u8 narrowTurn;
 #endif
     s8 turnSide;
-    u8 padC85[0xCE8 - (VER(0xC83, 0xC9F) + 2)];
+    u8 padC85[VER(0xCE8, 0xD00) - (VER(0xC83, 0xC9F) + 2)];
     u8 swayA;
-    u8 padCE9[0xCFC - 0xCE9];
+    u8 padCE9[VER(0xCFC, 0xD14) - VER(0xCE9, 0xD01)];
     u8 swayB;
-    u8 padCFD[VER(0xD08, 0xD20) - 0xCFD];
+    u8 padCFD[VER(0xD08, 0xD20) - VER(0xCFD, 0xD15)];
     s32 cueValue;
     u16 *motionSeq;
     s16 timerCur;

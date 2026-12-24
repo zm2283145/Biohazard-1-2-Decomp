@@ -78,7 +78,7 @@ void tick_actor_60f710_primary_seven_endpoint_or_point_selected_interaction_cand
 #else
 
 /* Actions. */
-void func_005EA340(Thing *t);
+void AlphaHunter_InitF2(Thing *t);
 void AlphaHunter_RunMoveActionF2(Thing *t);
 void AlphaHunter_RunTurnActionF2(ActorD *a);
 void AlphaHunter_RunHurtActionF2(ActorD *a);
@@ -116,7 +116,7 @@ void func_005ED090(ActorD *a);
 void AlphaHunter_ResumeChaseF2(Thing *t);
 
 /* Down. */
-void func_005ED670(ActorD *a);
+void AlphaHunter_LieDownPosture2F2(ActorD *a);
 void AlphaHunter_GetUpPosture2F2(ActorD *a);
 void AlphaHunter_LieDownPosture1F2(ActorD *a);
 void AlphaHunter_GetUpPosture1F2(ActorD *a);

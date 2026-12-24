@@ -21,7 +21,7 @@ void Zombie_SlowRouteWalkStart(Thing *t);
 void Zombie_WalkRouteGoalUntilWait(Thing *t);
 void Zombie_SlowRouteWalkLoop(Thing *t);
 void Zombie_MoveKind7(Thing *t);
-void func_00675A60(Thing *t);
+void Zombie_WalkRouteTurnTimer(Thing *t);
 void Zombie_PatrolStart(ActorF2 *a);
 void Zombie_PatrolSetOff(ActorF2 *a);
 void Zombie_PatrolLoop(ActorF2 *a);

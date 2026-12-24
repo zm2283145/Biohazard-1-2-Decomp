@@ -232,30 +232,29 @@ s32 Enemy_IsPointInHeadingRange(ActorD *a, f32 *to, u32 range) {
     return range >= (u16)((u16)ang[1] + (u16)(range >> 1));
 }
 
-#ifdef NON_MATCHING   /* 11 of 41 instructions differ: the yaw, 0x10000 and the angle are in other registers */
 /* Where the direction from `from` to `to` lies in a's view, range wide: 0xFFFF for an all-round view (0x10000),
    0x8002 or 0x8001 in view on one side of its heading or the other, 2 or 1 out of view on those sides.
    File 2 only. */
 s32 Enemy_GetViewSide(ActorD *a, f32 *from, f32 *to, u32 range) {
-    u16 ang[4];
+    s16 ang[4];
     u32 half;
-    u32 d;
+    u16 d;
 
     if (range == 0x10000) {
         return 0xFFFF;
     }
-    Geom_PitchAndHeadingTo((s16 *)ang, from, to);
+    Geom_PitchAndHeadingTo(ang, from, to);
     half = range >> 1;
-    d = (u16)(ang[1] + (u16)(0x10000 - (u16)a->rot[1]));
+    d = ang[1];
+    d += 0x10000 - (u16)a->rot[1];
     if (d < half) {
         return 0x8002;
     }
-    if (0x10000 - half < d) {
+    if (d > 0x10000 - half) {
         return 0x8001;
     }
-    if ((s32)d >= 0x8000) {
+    if (d >= 0x8000) {
         return 1;
     }
     return 2;
 }
-#endif

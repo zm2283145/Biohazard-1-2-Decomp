@@ -33,6 +33,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `SeveredArms_HideStep` | Hides the actor and puts 0xFF in its byte 0x32 |
 | `SeveredArms_Reset` | Runs the handler for the actor's current substate |
 | `SeveredArms_ResetStep` | Hides the actor and starts motion 0, then puts it in action 1 |
+| `tick_actor_6edec0_primary_one_tracking` | Action 1: keeps track of its target and runs the function of its current step |
+| `tick_actor_6edec0_link_response` | Plays its motion until it touches someone, whom it then grabs (action 2, step 1) |
 
 ### [severed_arms_f1.c](severed_arms_f1.c)
 
@@ -40,8 +42,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `tick_actor_6edec0_primary_one_tracking` | Action 1: keeps track of its target and runs the function of its current step |
-| `tick_actor_6edec0_link_response` | Plays its motion until it touches someone, whom it then grabs (action 2, step 1) |
 | `tick_actor_6edec0_link_interaction` | Action 2, the grab: runs the function of its current sub-step, and gives up (action 3) when its target leaves motion 0xB0, being held, during sub-steps 2 to 4 |
 | `wait_actor_6edec0_link_state_b0` | Waits for its target to start motion 0xB0, being held, then starts its own motion 4 or 7 by the side it grabbed from |
 | `func_006BBBD0` | Sets how long the step it is starting waits: at random for action 1 step 0, 90 frames for step 1 |

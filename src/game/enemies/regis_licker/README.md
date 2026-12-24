@@ -26,7 +26,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `RegisLicker_PitchedAttackStep` | Action 2, step 0 |
 | `RegisLicker_RunHurtAction` | Action 3 (hurt): marks its enemy set as hurt and runs the step in act[1] |
 | `RegisLicker_Flinch` | Action 3, step 0 |
-| `RegisLicker_RunDownAction` | Action 4 (down): makes it unhittable and runs the step in act[1] |
+| `RegisLicker_RunDownAction` |  |
 
 ### [regis_licker_3_f1.c](regis_licker_3_f1.c)
 
@@ -45,8 +45,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `RegisLicker_TryCloseSnare` | Checks whether a target below the Regis Licker is within 100 units and starts the tongue snare (action 2, step 1) |
 
 ### [regis_licker_5.c](regis_licker_5.c)
-
-**File 1 only.**
 
 | Function | What it does |
 |---|---|
@@ -73,9 +71,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `RegisLicker_StartMotion` | Starts a motion from a frame, blending -16 into motion 6 and 10 frames in action 1; a motion that is playing already plays on |
 | `RegisLicker_StartFirstMotion` | Starts the motion of a Regis Licker that has just been set up: lying dead (motion 0x11) in action 4, else motion 0 |
 
-### [regis_licker_choose_next_action_f1.c](regis_licker_choose_next_action_f1.c)
-
-**File 1 only.**
+### [regis_licker_choose_next_action.c](regis_licker_choose_next_action.c)
 
 | Function | What it does |
 |---|---|
@@ -97,8 +93,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [regis_licker_tongue_snare.c](regis_licker_tongue_snare.c)
 
-**File 1 only.**
-
 | Function | What it does |
 |---|---|
 | `RegisLicker_TongueSnare` | Action 2, step 1: shoots its tongue toward the target's bone with motion 5, rotates the head bone toward the goal and switches to step 2 if the target is snared |
@@ -117,7 +111,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `RegisLicker_CollapseStep` | Action 4, step 0 |
 | `RegisLicker_Update` | Runs the Regis Licker for one frame: keeps its old angles, looks at its target, answers a hit, runs the function of its current action, moves it and tells the ... |
-| `RegisLicker_FallToFloorStep` | Action 4, step 0 (File 1) |
+| `RegisLicker_FallToFloorStep` | Action 4, step 0 |
 
 ### [step_tables_f1.c](step_tables_f1.c)
 

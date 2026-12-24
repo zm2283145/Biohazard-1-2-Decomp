@@ -273,7 +273,11 @@ void Char_LerpBreathNodes(Character *o, s32 step, u8 phase) {
 
 /* Spawns effect resId at room item slot's table offset rotated into world space.
    File 1 only. */
-#ifdef VERSION_F1
+#ifdef VERSION_F2
+void func_00563720(Obj250L *e);
+extern u8 D_003967F8[][0x3C];
+extern DrawObjFull gPlayers[];
+#endif
 void Eff_SpawnAtItemSlotOffset(ItemObj *item, s32 slot, s32 resId) {
     f32 world[3];
     Obj250L *e;
@@ -282,7 +286,11 @@ void Eff_SpawnAtItemSlotOffset(ItemObj *item, s32 slot, s32 resId) {
         Effect_SelectVariant(e, resId, 0);
         e->active = 1;
         e->visible = 0;
+#ifdef VERSION_F2
+        e->update = func_00563720;
+#else
         e->update = Effect_RunSparkStep;
+#endif
         e->draw = func_00341EB0;
         e->kind = 0x1B;
         e->unk4 = slot;
@@ -295,9 +303,16 @@ void Eff_SpawnAtItemSlotOffset(ItemObj *item, s32 slot, s32 resId) {
         e->mtx = &e->mtxCopy;
         e->flags = 0x8193;
         e->unk1F4 = D_00363950;
+#ifdef VERSION_F2
+        e->unk5 = *(u16 *)D_003967F8[item->index];
+        if (e->unk5 > 0 && e->unk5 < 5) {
+            e->unk_28 = &gPlayers[e->unk5 - 1];
+        } else {
+            e->unk_28 = NULL;
+        }
+#endif
     }
 }
-#endif
 
 /* Sets one of four fixed stand positions, headings, and walk radii from job args[0] (0x30..0x34) once.
    File 1 only. */

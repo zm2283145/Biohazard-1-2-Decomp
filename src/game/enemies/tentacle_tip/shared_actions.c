@@ -262,3 +262,60 @@ u8 TentacleTip_PickNearestPlayer(Thing *t) {
     }
     return found;
 }
+
+/* Restores full health, drops into the room in motion 0xF, lands in motion 0x10, clears its set's respawn byte, and
+   enters a random idle step of action 1.
+   Both games. */
+void TentacleTip_DropAndEnterRoom(Thing *t) {
+    TentacleTipActor *tt = (TentacleTipActor *)t;
+    f32 h;
+
+    t->noFloor = 1;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->visible = 1;
+        t->hp = t->maxHp;
+#ifdef VERSION_F2
+        conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 8);
+        t->knockDown = 0;
+#endif
+        gEnemySets[t->set].unk45 = 0;
+        TentacleTip_SelectMotion(t, 0xF, 0.0f);
+        tt->fallVel[2] = 0.0f;
+        tt->fallVel[0] = 0.0f;
+        h = t->pos[1] - (14.8f + t->floorY);
+        if (h <= 0.001f) {
+            h = 0.001f;
+        }
+        initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0(t, h, 1.0f);
+        if (t->timer1 > 0) {
+            f32 r = 16.0f;
+
+            r /= (u32)gFrameStep;
+            t->unkC40 = r / t->timer1;
+        } else {
+            t->unkC40 = 1.0f;
+        }
+        break;
+    case 1:
+        tt->fallVel[1] -= t->accel[1];
+        func_003404F0(t->pos, t->pos, tt->fallVel);
+        if (--t->timer1 < 0) {
+            t->act[2]++;
+            t->pos[1] = t->floorY;
+            TentacleTip_SelectMotion(t, 0x10, 0.0f);
+        } else {
+            tick_actor_animation_tracks_candidate((DrawObjFull *)t, t->unkC40);
+        }
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            t->unkC2B = 0;
+            gEnemySets[t->set].hiddenStep = 0;
+            conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
+            choose_variant_f_random_primary_one_state_zero_to_two_candidate(t);
+        }
+        break;
+    }
+}

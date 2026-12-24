@@ -52,22 +52,6 @@ Drafts that do not match the game yet: `choose_actor_6055e0_next_action_with_pol
 | `Dog_StartStepTimers` | Sets the timers that a step starts with, then picks its variant |
 | `Dog_StartJumpTimer` | Starts a jump: keeps its speed and gravity and sets its timer to the number of frames it takes to come down from the given height |
 
-### [dog_2.c](dog_2.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `Dog_Setup` | Action 0: sets a new dog up and starts the action its set asks for: hidden or asleep (action 5), down (action 4, step 1) or up and about (action 1) |
-| `Dog_ChaseStep` | Action 1, step 4: runs at its target, turning a little each frame |
-| `Dog_TumbleOffLedgeStep` | Action 3, step 5: falls over an edge in the target's direction, if there is one: rolls down along the floor with motion 0x24 until the floor ahead is level or ... |
-| `Dog_AmbushRestStep` | Action 5, step 4: rests, with motions 0x14 and 0x15 in turn, until its set may start |
-| `Dog_HiddenReturnStep` | Action 5, step 5: stays hidden after it died, with its health back, until its set's timer has run out; then it comes back at the room's place for it, resting ... |
-| `Dog_MoveByMotionStep` | Moves the dog by what its motion moves it this frame, turned and scaled as the dog is |
-| `Dog_IsPathBlocked` | Tells whether a wall is within the given distance of the dog in the direction it moves |
-| `Dog_CountWallTurnFrames` | Looks 120 units ahead for a wall |
-| `Dog_StartWallTurn` | Looks 150 units ahead for a wall |
-
 ### [dog_f2.c](dog_f2.c)
 
 **File 2 only.**
@@ -86,6 +70,21 @@ Drafts that do not match the game yet: `choose_actor_6055e0_next_action_with_pol
 | `Dog_PickIdleStepF2` | File 2's version of Dog_PickIdleStep: after step 4 of action 1 it goes to step 5, otherwise to step 0 (7 times in 10; its first stage becomes 10 when it comes ... |
 | `Dog_PickStepVariantF2` | File 2's version of Dog_PickStepVariant: the variant is 0 or 1 in action 1 and 0 to 2 in action 3 |
 | `Dog_IsPathBlockedF2` | File 2's version of Dog_IsPathBlocked: tests the segment on grid 0; false for no distance or no direction |
+
+### [dog_2.c](dog_2.c)
+
+| Function | What it does |
+|---|---|
+| `Dog_Setup` | Action 0: sets a new dog up and starts the action its set asks for: hidden or asleep (action 5), down (action 4, step 1) or up and about (action 1) |
+| `Dog_ChaseStep` | Action 1, step 4: runs at its target, turning a little each frame |
+| `Dog_TumbleOffLedgeStep` | Action 3, step 5: falls over an edge in the target's direction, if there is one: rolls down along the floor with motion 0x24 until the floor ahead is level or ... |
+| `Dog_AmbushRestStep` | Action 5, step 4: rests, with motions 0x14 and 0x15 in turn, until its set may start |
+| `Dog_HiddenReturnStep` | Action 5, step 5: stays hidden after it died, with its health back, until its set's timer has run out; then it comes back at the room's place for it, resting ... |
+| `Dog_MoveByMotionStep` | Moves the dog by what its motion moves it this frame, turned and scaled as the dog is |
+| `Dog_IsPathBlocked` | Tells whether a wall is within the given distance of the dog in the direction it moves |
+| `Dog_CountWallTurnFrames` | Looks 120 units ahead for a wall |
+| `Dog_StartWallTurn` | Looks 150 units ahead for a wall |
+| `Dog_PitchToSlope` | Pitches rot[0] to the floor's slope 60 units ahead while the dog moves |
 
 ### [dog_action_dispatchers.c](dog_action_dispatchers.c)
 
@@ -136,6 +135,8 @@ Drafts that do not match the game yet: `choose_actor_6055e0_next_action_with_pol
 |---|---|
 | `Dog_LieDownStepF2` | File 2: plays motion 0x23 with its flags set, then takes the exit that its health decides |
 | `Dog_ChooseAfterHitF2` | File 2's version of Dog_ChooseAfterHit |
+| `Dog_StepBallisticRecoilF2` | File 2's copy of Dog_StepBallisticRecoil: knocked away from the one who hit it (0x1D, then 0x1E in the air) at 10 a frame, the speed kept at 0xD24, and down on ... |
+| `Dog_LieDownAndTwitchF2` | File 2's copy of Dog_LieDownAndTwitch: lies down (motion 0x24, turned by the motion it fell with), twitching now and then (0x20) until its timer runs out, when ... |
 
 ### [dog_idle_steps_f2.c](dog_idle_steps_f2.c)
 
@@ -179,7 +180,7 @@ Drafts that do not match the game yet: `choose_actor_6055e0_next_action_with_pol
 | `Dog_RecoilStepF2` | File 2's version of Dog_RecoilStep: plays motion 0x1B, then picks what follows with Dog_ChooseAfterHitF2 |
 | `Dog_FallDownStepF2` | File 2's version of Dog_FallDownStep: plays motion 0x1C, then goes to action 4 |
 | `Dog_ChooseByDistance` | Picks the next action when the target is within 200 units; from further away it goes to action 1, step 2 |
-| `Dog_StartSetupMotion` | Starts the motion of a dog that has just been set up: lying down (from frame 102 of its lying motion) in action 4, else the motion in the action's fourth number |
+| `func_0058B640` | Dog_Update's copy for another enemy (its hit, timers and step tables are its own: func_0058D7B0, func_0058D640, D_007186C0): no slope pitch, a call to ... |
 
 ### [dog_wait_and_glide.c](dog_wait_and_glide.c)
 

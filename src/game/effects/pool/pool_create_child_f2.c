@@ -63,3 +63,111 @@ Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 fla
     }
     return p;
 }
+
+#include "effect_parts.h"
+#include "effect_child_pose.h"
+
+/* Samples one child part's scale, translation and angles from the effect's scene track and places them in the part's
+   transform (File 2 turns the translation in place); returns 1, or 0 when there is no part or no track id.
+   File 2 only. */
+s32 Effect_SamplePartPose(Obj250L *e, void *part, s32 id) {
+    ChildXform *p = part;
+    SampledXform x;
+    f32 inv[16];
+
+    if (id != 0) {
+        if (p != 0) {
+            x.trans.x = x.trans.y = x.trans.z = 0.0f;
+            x.scale.x = x.scale.y = x.scale.z = 1.0f;
+            x.rot.x = x.rot.y = x.rot.z = 0;
+            Effect_SampleTrackPose(e, &x, e->unk206, id - 1);
+            Eff_SamplePieceChannels(e, (PieceScalePart *)p);
+            if (e->mtx != 0) {
+                flvecApplyMat33_2((f32 *)&x.trans, (f32 *)e->mtx);
+            }
+            if (p->flags & 0x80000) {
+                flmatInvert(inv, &gViewMatrix);
+                flvecApplyMat33_2((f32 *)&x.trans, inv);
+            }
+            p->pos[0] = e->ofs[0] + x.trans.x;
+            p->pos[1] = e->ofs[1] + x.trans.y;
+            p->pos[2] = e->ofs[2] + x.trans.z;
+            p->rot = x.rot;
+            p->scale = x.scale;
+            p->origin[0] = ((ChildOriginView *)e)->origin[0];
+            p->origin[1] = ((ChildOriginView *)e)->origin[1];
+            p->origin[2] = ((ChildOriginView *)e)->origin[2];
+            p->unk20 = 0;
+            p->unk1C = 0;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* Samples a child part's tracks and applies the parent effect's offset, scale, angle and camera-offset flags (File 2
+   scales the translation too, before turning it in place).
+   File 2 only. */
+s32 Eff_SampleChildTrack(Obj250L *e, ChildTrackPart *p, s32 id, s32 flags) {
+    SampledXform x;
+    PieceTrackSetA *a;
+    s32 off;
+    u32 i;
+
+    if (id != 0) {
+        if (p != NULL) {
+            x.trans.x = x.trans.y = x.trans.z = 0.0f;
+            x.scale.x = x.scale.y = x.scale.z = 1.0f;
+            x.rot.x = x.rot.y = x.rot.z = 0;
+            Effect_SampleTrackPose(e, &x, e->unk206, id - 1);
+            if (flags & 8) {
+                a = ((PieceTrackSets *)e->unk1F4)->a;
+                off = a->table[p->block][p->row] * 0x98;
+                for (i = 0; i < ((PieceChanList *)(off + (s32)a->lists))->count; i++) {
+                    p->chan[i] = 1.0f;
+                }
+            } else if (flags & 0x100) {
+                Effect_SamplePartChannel11(
+                    (PieceOwner *)e, (PieceState *)p, e->scale);
+            } else {
+                Eff_SamplePieceChannels(e, (PieceScalePart *)p);
+            }
+            if (flags & 1) {
+                x.trans.x += *(f32 *)&e->unkC0[0x18];
+                x.trans.y += *(f32 *)&e->unkC0[0x1C];
+                x.trans.z += *(f32 *)&e->unkC0[0x20];
+            }
+            if (flags & 4) {
+                x.trans.x *= e->velocity[0];
+                x.trans.y *= e->velocity[1];
+                x.trans.z *= e->velocity[2];
+                x.scale.x *= e->velocity[0];
+                x.scale.y *= e->velocity[1];
+                x.scale.z *= e->velocity[2];
+            }
+            p->scale = x.scale;
+            if (e->mtx != NULL) {
+                flvecApplyMat33_2((f32 *)&x.trans, (f32 *)e->mtx);
+            }
+            p->pos[0] = e->ofs[0] + x.trans.x;
+            p->pos[1] = e->ofs[1] + x.trans.y;
+            p->pos[2] = e->ofs[2] + x.trans.z;
+            if (flags & 2) {
+                x.rot.x += *(s16 *)&e->unk90[0];
+                x.rot.y += e->unk92;
+                x.rot.z += *(s16 *)&e->unk94[0];
+            }
+            p->rot = x.rot;
+            if (!(p->flags & 0x40)) {
+                p->origin[0] = p->origin[1] = p->origin[2] = 1.0f;
+            }
+            p->clearB = 0;
+            p->clearA = 0;
+            if (flags & 0x20) {
+                Effect_PushPartTowardCamera(e, (EffectPart *)p, e->unkEC);
+            }
+            return 1;
+        }
+    }
+    return 0;
+}

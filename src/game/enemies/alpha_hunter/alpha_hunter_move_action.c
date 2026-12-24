@@ -100,11 +100,46 @@ void AlphaHunter_SetStepTimers(Thing *t) {
             break;
         }
         break;
+#ifdef VERSION_F2
+    case 2:
+        break;
+    case 3:
+        switch (t->act[1]) {
+        case 7:
+            if (t->hitWhere != 0) {
+                t->timer1 = 0x2A;
+            } else {
+                t->timer1 = 0x24;
+            }
+            break;
+        }
+        break;
+    case 4:
+        switch (t->act[1]) {
+        case 0:
+        case 2:
+        case 4:
+            if (t->prevAct[0] != 4) {
+                *(s16 *)t->unkC = 1;
+            }
+            break;
+        case 1:
+        case 3:
+            if (t->prevAct[0] != 4) {
+                *(s16 *)t->unkC = 1;
+            }
+            break;
+        }
+        break;
+    case 5:
+        break;
+#else
     case 2:
     case 3:
     case 4:
     case 5:
         break;
+#endif
     }
 }
 

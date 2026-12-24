@@ -10,18 +10,13 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [action_timers.c](action_timers.c)
 
-### [actions.c](actions.c)
+### [actions_f1.c](actions_f1.c)
 
 **File 1 only.**
 
 | Function | What it does |
 |---|---|
-| `GMutant_Init` | Initializes a G-Mutant instance: picks an active player target, builds its initial matrix and collision capsules, clears its work buffers, and starts action 4 ... |
-| `GMutant_HeavyHitSequence` | Plays the heavy-hit motion sequence from D_006E0650 or D_006E065E (by hit side) until sentinel 0x7FFF, clearing accumulated stun on recovery |
 | `GMutant_DeathSequence` | Records the kill, sets scenario 0x23 flag 28, zeroes hit points, and plays the two-part death motion sequence from D_006E0680 or D_006E0688 |
-| `GMutant_ChaseAlongRoute` | Follows its target along route waypoints, pivoting in place with motion 4 or 5 when the waypoint lies outside its forward cone and switching to action 2 when ... |
-| `GMutant_TakeHit` | Applies an incoming hit: determines the hit side, doubles weak-point damage, updates enemy set health, and selects death (action 4), flinch/stagger (action 3), ... |
-| `GMutant_RunPendingCues` | Services pending cue bits in cueMask: bit 0 spawns room-local pose work, bit 1 starts the next reaction motion from D_0023ACD8 or D_0023ACE0, and bit 2 ... |
 
 ### [g_mutant.c](g_mutant.c)
 
@@ -77,6 +72,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GMutant_CanGlideToSentPose` | Measures the vector from the G-Mutant to the stored point and the heading difference, and says whether it should glide there: yes when the point is less than ... |
 | `GMutant_GlideTestReturnsZero` | Returns 0: the test that would let the G-Mutant glide to its stored pose never says yes |
 | `GMutant_StartGlide` | Starts action 6, the glide to the stored pose |
+| `func_00666F60` | For kinds 0x1F and 0x20, fires shot 9 from bone 21 once layer 0 of its motion passes the frame given |
 
 ### [g_mutant_choose_next.c](g_mutant_choose_next.c)
 
@@ -168,6 +164,11 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `GMutant_WalkAlongRoute` | Walks along its route nodes, advancing to the next node within 40 units and turning toward its current waypoint until the pattern timer expires |
 | `GMutant_StaggerSequence` | Steps through the stagger motion pairs in D_006E0670 until sentinel 0x7FFF, holding on step 2 for a difficulty-scaled timer before resuming |
+| `GMutant_Init` | Initializes a G-Mutant instance: picks an active player target, builds its initial matrix and collision capsules, clears its work buffers, and starts action 4 ... |
+| `GMutant_HeavyHitSequence` | Plays the heavy-hit motion sequence from D_006E0650 or D_006E065E (by hit side) until sentinel 0x7FFF, clearing accumulated stun on recovery |
+| `GMutant_ChaseAlongRoute` | Follows its target along route waypoints, pivoting in place with motion 4 or 5 when the waypoint lies outside its forward cone and switching to action 2 when ... |
+| `GMutant_TakeHit` | Applies an incoming hit: determines the hit side, doubles weak-point damage, updates enemy set health, and selects death (action 4), flinch/stagger (action 3), ... |
+| `GMutant_RunPendingCues` | Services pending cue bits in cueMask: bit 0 spawns room-local pose work, bit 1 starts the next reaction motion from D_0023ACD8 or D_0023ACE0, and bit 2 ... |
 
 ### [step_tables_f1.c](step_tables_f1.c)
 

@@ -20,7 +20,6 @@ typedef struct {
 extern f32 D_00728450[];            /* File 2: the health scale by difficulty */
 s32 get_session_mode_byte(void);
 /* File 2's twins of these two keep their address names */
-#define Player_Step func_00640410
 #define initialize_custom_actor func_0063D860
 #endif
 

@@ -20,15 +20,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Msg_StartDueVibrations` | Starts the controller vibration of each vibration entry whose time has come, once |
 | `MsgPlay_StartDueVibrations` | Same as Msg_StartDueVibrations, timed by the message work that gMsgWorkPtr points to (no caller has been found yet) |
 | `Msg_TickCue` | Counts the running cue's duration down and clears the cue when it reaches 0 |
-
-### [event_message_cues_f1.c](event_message_cues_f1.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `S32Val` | Read through a call so the argument is loaded first |
-| `MsgPlay_StartDueCues` | Same as Msg_StartDueCues, timed by the message work that gMsgWorkPtr points to and reading the lines from the room's speech data (no caller has been found yet) |
+| `MsgPlay_StartDueCues` | Same as Msg_StartDueCues, timed by the message work that gMsgWorkPtr points to and reading the lines from the room's speech data |
 
 ### [event_message_scene.c](event_message_scene.c)
 
@@ -37,17 +29,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `MsgPlay_UpdateActors` | Links the faces and runs the frame step of the 8 actors of the player actor table (D_00360100) that are in use and of the NPCs in use; the argument is not used |
 | `MsgPlay_GetModelNode` | Returns model node `node` of entity `idx`: with `flag` set, from the model of the thing in the pool of 0x11A0 byte things (gMsgWork.things), otherwise from the ... |
 
-### [event_message_scene_f1.c](event_message_scene_f1.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `MsgPlay_End` | Ends a played message: releases the models of its characters, gives the room and our player back to the scenario and clears the staging, the text queue and the ... |
-| `Msg_MarkPlayerAcknowledged` | Marks a player's acknowledgement of the message that is up: our own player sets bit 0, any other the first free bit, but only when the record is the one being ... |
-
-Drafts that do not match the game yet: `MsgSet_LoadMoves`, `configure_scene_actor`.
-
 ### [event_message_scene_f2.c](event_message_scene_f2.c)
 
 **File 2 only.**
@@ -55,6 +36,15 @@ Drafts that do not match the game yet: `MsgSet_LoadMoves`, `configure_scene_acto
 | Function | What it does |
 |---|---|
 | `Msg_MarkPlayerAcknowledged` | Marks a player's acknowledgement of a message: finds the message's slot by its file name and sets the player's bit in the slot's byte (our own player bit 0, ... |
+
+Drafts that do not match the game yet: `MsgSet_LoadMoves`, `configure_scene_actor`.
+
+### [event_message_scene_end.c](event_message_scene_end.c)
+
+| Function | What it does |
+|---|---|
+| `MsgPlay_End` | Ends a played message: releases the models of its characters, gives the room and our player back to the scenario and clears the staging, the text queue and the ... |
+| `Msg_MarkPlayerAcknowledged` | Marks a player's acknowledgement of the message that is up: our own player sets bit 0, any other the first free bit, but only when the record is the one being ... |
 
 Drafts that do not match the game yet: `MsgSet_LoadMoves`, `configure_scene_actor`.
 
@@ -102,7 +92,7 @@ Drafts that do not match the game yet: `MsgSet_LoadMoves`, `configure_scene_acto
 
 | Function | What it does |
 |---|---|
-| `Players_SetUpFromBootInfo` | Sets up the players from the table the menus filled in: their characters, costumes and NPC models, and which are NPCs |
+| `Players_SetUpFromBootInfo` |  |
 | `Game_InitSession` |  |
 | `Scenario_LoadData` | Loads a scenario's data: sound bank, archive names, NPC set, enemy list, room script and single-player script |
 

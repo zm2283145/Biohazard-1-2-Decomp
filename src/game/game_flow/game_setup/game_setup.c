@@ -107,7 +107,7 @@ void func_006965E0(void);
 void func_00662DC0(void);
 void rebuild_target_distance_bearing_admission_caches_and_sorted_lists_candidate(void);
 void func_006897A0(void);
-void func_006402B0(void);
+void Players_RoomStart(void);
 void func_00688AE0(void);
 void func_00651340(void);
 void Players_Update(void);
@@ -381,7 +381,7 @@ void Room_FinishLoading(void) {
     Player_RunPendingInteraction();
     flCompact();
 #ifdef VERSION_F2
-    func_006402B0();
+    Players_RoomStart();
 #else
     Players_RoomStart();
 #endif

@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > dog > actions.c */
+/* FILE 1 ONLY | game > enemies > dog > actions_f1.c */
 /* Pinned bite, ballistic recoil, downed twitching, target action choice, and hit reaction for Cerberus (type 2). */
 
 #include "dog_f1.h"

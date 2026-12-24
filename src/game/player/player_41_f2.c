@@ -211,3 +211,78 @@ s32 func_007100D0(Thing *t) {
     }
     return r;
 }
+
+typedef struct {
+    s16 v[2][4];
+} Times8;
+typedef struct {
+    u8 pad0[4];
+    u8 id;
+    u8 delay;
+    u8 pad6[2];
+    u8 state;
+    u8 pad9[0xC - 0x9];
+    s16 timer;
+    u8 padE[0x24 - 0xE];
+    Obj250L *fx;
+    u8 pad28[0x74 - 0x28];
+    f32 speed;
+} SinkTask;
+extern Times8 D_0074FD60;
+
+extern f32 D_24923C;
+extern DrawObjFull gPlayers[];
+s32 Task_Free(void *t);
+Obj250L *func_005ABAA0(u8 id);
+extern s32 gScriptCounters[];
+s32 is_session_offline(void);
+
+/* A task that sinks an effect: after `delay` frames it finds the effect of kind `id` and moves it down by -200 / 60 a
+   frame for 60 frames, then ends. A delay of 0xFF puts the effect at -200 at once and ends.
+   File 2 only. */
+void func_006F7F80(void *task) {
+    SinkTask *t = task;
+    Obj250L *fx;
+
+    if (t->delay == 0xFF) {
+        fx = func_005ABAA0(t->id);
+        if (fx != NULL) {
+            fx->pos.y = fx->ofs[1] = -200.0f;
+        }
+        Task_Free(t);
+        return;
+    }
+    if (t->state == 0) {
+        if (t->delay != 0) {
+            t->delay--;
+            return;
+        }
+        t->state = 1;
+        t->timer = 60;
+        t->speed = D_24923C;
+        t->fx = func_005ABAA0(t->id);
+    }
+    if (t->fx != NULL) {
+        t->fx->pos.y += t->speed;
+    }
+    if (--t->timer < 0) {
+        Task_Free(t);
+    }
+}
+
+/* Job: ends at once for a computer partner; otherwise sets event flag args[0] as the player's when script counter 0
+   has reached the time D_0074FD60 gives for the difficulty (one row offline, the other online), then ends.
+   File 2 only. */
+void func_006FCFF0(Job *j) {
+    Times8 t = D_0074FD60;
+    DrawObjFull *p = &gPlayers[j->player];
+
+    if (p->isNpc != 0) {
+        Job_Clear(j);
+        return;
+    }
+    if (t.v[is_session_offline() != 1][gGame.difficulty % 4] <= gScriptCounters[0]) {
+        PlayerFlag_Put(j->args[0], 1, j->player);
+    }
+    Job_Clear(j);
+}

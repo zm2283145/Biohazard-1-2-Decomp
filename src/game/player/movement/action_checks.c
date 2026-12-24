@@ -717,12 +717,14 @@ s32 Char_CheckStandActions(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
     }
+#ifndef VERSION_F2
     if (o->type == 0 && Char_CheckNothingAfterZonesA(o)) {
         return 1;
     }
     if (o->type == 0 && Char_CheckNothingAfterZonesB(o)) {
         return 1;
     }
+#endif
     if (o->type == 0 && Char_CheckAim(o)) {
         return 1;
     }
@@ -772,7 +774,6 @@ s32 Char_CheckConditionChange(DrawObjFull *o) {
     return 0;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Takes a pending joint action request (unkC64 2; unkC65 says which of kinds 1 to 4) and reacts. Kind 1: from a
    moving step (0 to 0xE, 0x31, 0x32) starts step 0xAC, otherwise it only clears the request. Kind 2: ends the
    joint action and returns to step 0 with motion 0x2050 (the original starts step 0 twice, with the message to the
@@ -794,8 +795,14 @@ s32 Char_HandleJointRequest(DrawObjFull *o) {
             if ((gGame.unkB9 & 2) || (o->condition != 2 && !(o->status & 8)) || (o->flags & 0x10000) ||
                 o->unkBD0 != 0) {
                 Char_ClearJointRequest(o, k);
-                return 1;
+                return VER(1, 0);
             }
+#ifdef VERSION_F2
+            if (o->type == 0 && (k->act[0] != 1 || k->act[1] != 0xA1 || k->act[2] >= 2)) {
+                Char_ClearJointRequest(o, k);
+                return 0;
+            }
+#endif
             switch (o->act[0]) {
             case 1:
                 switch (o->act[1]) {
@@ -811,11 +818,15 @@ s32 Char_HandleJointRequest(DrawObjFull *o) {
                 case 9:
                 case 0xA:
                 case 0xB:
+#ifndef VERSION_F2
                 case 0xC:
                 case 0xD:
                 case 0xE:
+#endif
                 case 0x31:
+#ifndef VERSION_F2
                 case 0x32:
+#endif
                     if (is_session_submode_1_or_2() == 1) {
                         switch (o->type) {
                         case 0:
@@ -831,21 +842,21 @@ s32 Char_HandleJointRequest(DrawObjFull *o) {
                     o->unkC64 = 0;
                     o->unkC65 = 0;
                     o->unkC66 = Char_GetNetId(k);
-                    o->status |= 0x80000;
+                    o->status |= VER(0x80000, 0x8000000);
                     Char_StartAction(o, 1, 0xAC);
                     break;
                 default:
                     Char_ClearJointRequest(o, k);
-                    return 1;
+                    return VER(1, 0);
                 }
                 break;
             default:
                 Char_ClearJointRequest(o, k);
-                return 1;
+                return VER(1, 0);
             }
             break;
         case 2:
-            o->status &= ~0x80000;
+            o->status &= ~VER(0x80000, 0x8000000);
             Char_StartAction(o, 1, 0);
             serialize_actor_state_message_candidate(o, 1);
             o->motionKind = 0;

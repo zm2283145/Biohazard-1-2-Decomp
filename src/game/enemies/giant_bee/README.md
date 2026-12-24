@@ -8,16 +8,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
-### [actions.c](actions.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `GiantBee_WanderInAir` | Action 1, step 9 |
-| `GiantBee_DieInAir` | Action 3, step 10 |
-| `GiantBee_TakeHit` | Answers a hit, starts the hurt or death reaction, and marks its enemy set dead when killed |
-
 ### [flight.c](flight.c)
 
 | Function | What it does |
@@ -91,7 +81,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GiantBee_AppearOnWallStep` | Action 5, step 4: stays hidden until its set releases it and the set's wait is over, then appears on the nearest wall and goes to action 1, step 12; with no ... |
 | `GiantBee_StartApproach` | Starts the way to its target: action 1, step 3 from a wall, otherwise step 2; idles instead when the target holds too little of its interest |
 | `GiantBee_PickAttackOrMove` | Chooses what to do once its target is in reach: keep moving, or attack in one of two ways; keeps moving when the target holds too little of its interest |
-| `GiantBee_PickAttackNearPoint` | Chooses the next action of the bee type that stays near one point: attacks a target in reach in one of two ways (not a player in a state it leaves alone), ... |
 | `GiantBee_ReadStepOnly` | Does nothing: all that is left of it is a read of the bee's step |
 | `GiantBee_StartHitReaction` | Starts action 3 at the step for a hit it survives, by what the bee clings to and, on the floor or in the air, by how hard the hit was |
 
@@ -125,6 +114,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GiantBee_ChooseHitStep` | Starts action 3 at the step that fits what the bee clings to: step 9 on the floor, 7 on a wall, 10 in the air, and (an original bug) 10 on the ceiling instead ... |
 | `GiantBee_ChooseAttack` | Picks its next action toward its target, the way its type does |
 | `GiantBee_FlyOn` | Flies on: hovers near its point when its type is 1, otherwise chases (action 1, step 4) |
+| `GiantBee_PickAttackNearPoint` | Chooses the next action of the bee type that stays near one point: attacks a target in reach in one of two ways (not a player in a state it leaves alone), ... |
 
 Drafts that do not match the game yet: `GiantBee_SetStepTimers`.
 
@@ -213,11 +203,17 @@ Drafts that do not match the game yet: `GiantBee_SetStepTimers`.
 
 ### [update.c](update.c)
 
-**File 1 only.**
-
 | Function | What it does |
 |---|---|
 | `GiantBee_Update` | Runs one frame of the giant bee: updates target tracking, answers pending hits, dispatches the current action, clamps wall and ceiling height limits, commits ... |
 | `GiantBee_Init` | Places the giant bee in the room: sets its collision sphere, floor and ceiling bounds, posture alignment on walls or ceilings, or dead/hidden state from its ... |
+
+### [wander_in_air.c](wander_in_air.c)
+
+| Function | What it does |
+|---|---|
+| `GiantBee_WanderInAir` | Action 1, step 9 |
+| `GiantBee_DieInAir` | Action 3, step 10 |
+| `GiantBee_TakeHit` | Answers a hit, starts the hurt or death reaction, and marks its enemy set dead when killed |
 
 Made by `tools/signs.py`.

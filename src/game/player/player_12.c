@@ -301,8 +301,11 @@ void Player_RoomStart(DrawObjFull *p) {
     route_session_op_two_zero_args(p->kind);
 }
 
+#ifdef VERSION_F2
+void func_00640100(DrawObjFull *p);
+#endif
 /* The players when a room starts, then what goes with them.
-   File 1 only. */
+   Both games. */
 void Players_RoomStart(void) {
     DrawObjFull *p;
     Thing *t;
@@ -312,16 +315,22 @@ void Players_RoomStart(void) {
         func_00825E30(2);
     }
     for (i = 0; i < D_0023BE14; i++) {
+#ifdef VERSION_F2
+        func_00640100(&gPlayers[i]);
+#else
         Player_RoomStart(&gPlayers[i]);
+#endif
     }
     if (is_session_offline() == 1) {
         func_00825E30(0);
     }
     for (i = 0; i < D_0023BE14; i++) {
         p = &gPlayers[i];
+#ifndef VERSION_F2
         if (gOptions.room == p->room) {
             Effect_SpawnPlayerFollowers(p);
         }
+#endif
         if (p->status & 2) {
             construct_context_attached_type15_effect_with_random_counter_candidate(p);
         }
@@ -329,8 +338,8 @@ void Players_RoomStart(void) {
     p = &gPlayers[gGame.playerNo];
     for (t = gEnemyList; t != NULL; t = t->next) {
         if (t->active != 0 && t->visible != 0) {
-            if (*(u8 *)((s32)p + t->kind + 0xFB0) != 0xFF) {
-                (*(u8 *)((s32)p + t->kind + 0xFB0))++;
+            if (*(u8 *)((s32)p + t->kind + CHR_VER(0xFB0, 0xFCC)) != 0xFF) {
+                (*(u8 *)((s32)p + t->kind + CHR_VER(0xFB0, 0xFCC)))++;
             }
         }
     }
@@ -349,7 +358,6 @@ typedef struct {
 } AreaDef;
 
 extern AreaDef gRoomObjects[];
-void func_00640410(DrawObjFull *p);
 s32 func_00638990(DrawObjFull *p);
 void nudge_actor_by_surface_offset(DrawObjFull *p);
 s32 f2_func_0068B150(s8 *area, f32 *pos);
@@ -421,7 +429,7 @@ void Players_Update(void) {
             memset(&p->ctrl, 0, sizeof(Ctrl));
         }
         Player_StepHeldStill(p);
-        func_00640410(p);
+        Player_Step(p);
         if (func_00638990(p) != 0) {
             Char_UpdateMatrix(p);
             p->moveFlags |= 4;

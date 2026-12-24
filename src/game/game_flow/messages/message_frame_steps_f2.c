@@ -7,7 +7,7 @@ void (*D_0071AC20[16])(void) = {
     Msg_RunSetMoves,
     func_005C2DA0,
     Msg_RunEffects,
-    func_005C3440,
+    MsgPlay_StartDueCues,
     Msg_RunLightChanges,
     MsgPlay_RunDueActions,
     MsgPlay_StartDueVibrations,

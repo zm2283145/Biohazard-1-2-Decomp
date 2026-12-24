@@ -21,7 +21,7 @@ EnemyStep D_0071CC50[12] = {
 /* Movement. */
 EnemyStep D_0071CC80[9] = {
     (EnemyStep)Enemy45_Idle,
-    func_005E51D0,
+    (EnemyStep)Enemy45_WalkRoute,
     (EnemyStep)Enemy45_StandAndWatch,
     (EnemyStep)Enemy45_WalkAfterTarget,
     (EnemyStep)Enemy45_HurryAfterTarget,

@@ -12,7 +12,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|---|
 | [collision/](collision) | Floor heights, walls and triangles of the room | 16 |
 | [lights/](lights) | Room lighting and fog | 49 |
-| [objects/](objects) | Objects in the room, the grid they stand on, and pushing them | 101 |
+| [objects/](objects) | Objects in the room, the grid they stand on, and pushing them | 98 |
 
 ## Files here
 
@@ -91,6 +91,7 @@ Drafts that do not match the game yet: `set_door_slot_pose_from_first_key`.
 | `poll_enemy_set_door_gate` | The gate of an enemy set walking along a route to room `to`: counts its wait down |
 | `run_underbelly_enemy_set_operation` | The enemy set operation of Underbelly (scenario 10): for step 0 it starts the set's route the usual way (variant 0) or through func_006B2460 (variant 1) and ... |
 | `run_desperate_times_enemy_set_operation` | The enemy set operation of Desperate Times (scenario 15): for step 0 it starts the set's route the usual way (variant 0) or through func_006B2460 (variant 1), ... |
+| `func_006B2B60` | The gate of an enemy set at a two-way door to room `to`: 0 when the route has no door either way; when its wait has run out, reloads the wait and puts the ... |
 
 ### [model_keys_f1.c](model_keys_f1.c)
 

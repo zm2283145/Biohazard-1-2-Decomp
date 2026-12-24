@@ -121,37 +121,6 @@ void Enemy_PickRoutePoint(Vec3 *out, s32 node, s32 scen);
 s32 Enemy_SetScenarioEventFlag(s32 a, s32 b);
 void EnemySet_MoveThroughLinkAndTell(Thing *t, void *b, s32 c, s16 d);
 
-/* Turns the zombie toward its route goal while it walks; when its wait ends it picks what to do next and may start
-   another motion.
-   File 1 only. */
-void Zombie_WalkRouteTurnTimer(Thing *t) {
-    WalkView *v = (WalkView *)t;
-    s32 r;
-
-    if (--t->timer1 < 0) {
-        Enemy_SaveStateAndEndAction(t);
-    } else {
-        Enemy_UpdateRouteGoal(t, 1, t->unkB9D);
-        Enemy_TurnTowardPoint(t, (f32 *)t->unkC44, t->turnSpeed);
-        if (t->enemyFlags & 0x800) {
-            t->act[2]++;
-            t->timer0 = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->waitRow);
-        } else {
-            if (t->unkD45 == 1) {
-                Enemy_EnterState(t, 1, 2);
-            } else if (t->unkD45 == -1) {
-                Enemy_EnterState(t, 1, 3);
-            } else if (t->timer1 == v->mark) {
-                r = Zombie_PickRandomMotion(t);
-                if (r != 0) {
-                    t->act[2] = 3;
-                    Zombie_SetMotionBlend(t, r + 5, 0);
-                }
-            }
-        }
-    }
-    tick_actor_animation_tracks_candidate(t, gEnemySpeeds[t->speedRow].speed);
-}
 
 /* Action 1, step 0xA (patrol): turns toward its route goal while it walks and picks what to do next when its wait
    ends or it comes to a slope.

@@ -877,3 +877,135 @@ s32 func_0070F9B0(ActorF2 *a) {
     }
     return 0;
 }
+
+extern u8 D_00750050[][4];
+extern u8 D_00750053[];
+extern s16 D_24A598[4];
+extern u8 D_24B2C8;
+extern s16 D_24B2D0;
+void func_00702220(ActorF2 *a);
+s32 Char_IsOutOfGame(ActorF2 *a, s32 x);
+extern u8 D_00750240[][4];
+extern u8 D_00750243[];
+extern s16 D_24A5D0[4];
+extern u8 D_24B2F0;
+extern s16 D_24B2F8;
+extern u32 D_0023BE14;
+u16 Enemy_GetBearingToPlayer(Thing *t, s8 idx);
+
+/* Thanatos_PickSpottedAction's copy without the room check and with its own random pick (D_24B2C8) and counter
+   (D_24B2D0): picks one of sixteen actions at random from D_00750050, with its wait from D_24A598.
+   File 2 only. */
+void func_00702220(ActorF2 *a) {
+    s32 i;
+
+    D_24B2C8 = random_number(1) & 0xF;
+    for (D_24B2D0 = 0; (i = D_24B2D0) < 3; D_24B2D0++) {
+        a->act[i] = D_00750050[D_24B2C8][i];
+    }
+    a->act[2] = 0xFF;
+    a->act[3] = 0;
+    a->unkD6B = D_00750053[D_24B2C8 * 4];
+    a->timer1 = D_24A598[random_number(1) & 3];
+    a->timer1 = a->timer1 / gFrameStep;
+}
+
+/* 1 when the target in D_24B2EC should be dropped: a player or NPC who is out of the game, has bit 0x400 or 8 of
+   0xBB8 set or is in motion kind 0xA; any other target when the actor's flag 0xC4A is clear.
+   Caterpillar_ShouldDropTarget for this target.
+   File 2 only. */
+s32 func_00705AA0(ActorF2 *a) {
+    ActorF2 *t;
+
+    t = D_24B2EC;
+    switch (t->type) {
+    case 0:
+    case 1:
+        if (Char_IsOutOfGame(t, 0) == 0) {
+            t = D_24B2EC;
+            if (!(t->unkBB8 & 0x400)) {
+                if (t->motionKind != 0xA && !(t->unkBB8 & 8)) {
+                    break;
+                }
+            }
+        }
+        return 1;
+    default:
+        if (a->unkC4A == 0) {
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+
+/* Thanatos_PickSpottedAction's copy without the room check and with its own random pick (D_24B2F0) and counter
+   (D_24B2F8): picks one of sixteen actions at random from D_00750240, with its wait from D_24A5D0.
+   File 2 only. */
+void func_007086A0(ActorF2 *a) {
+    s32 i;
+
+    D_24B2F0 = random_number(1) & 0xF;
+    for (D_24B2F8 = 0; (i = D_24B2F8) < 3; D_24B2F8++) {
+        a->act[i] = D_00750240[D_24B2F0][i];
+    }
+    a->act[2] = 0xFF;
+    a->act[3] = 0;
+    a->unkD6B = D_00750243[D_24B2F0 * 4];
+    a->timer1 = D_24A5D0[random_number(1) & 3];
+    a->timer1 = a->timer1 / gFrameStep;
+}
+
+/* Whether, in motion 0 or 1, neither linked actor (kinds 0xF and 0x2A) is in motion 1 or 2 (a missing one counts as
+   not).
+   File 2 only. */
+s32 func_0070F8F0(ActorLinksF2 *a) {
+    s8 n;
+    ActorF2 *p;
+
+    if (a->motion == 0 || a->motion == 1) {
+        n = 0;
+        if ((p = a->unkD38) == NULL) {
+            n++;
+        } else if (p->motion != 1 && p->motion != 2) {
+            n++;
+        }
+        if ((p = a->unkD3C) == NULL) {
+            n++;
+        } else if (p->motion != 1 && p->motion != 2) {
+            n++;
+        }
+        if (n == 2) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* Wakes the first live actor of kind 0x3E whose unk4 is id: one frame less on its timer than this one, its angles
+   cleared and, when byte 0xC56 names a player in the game, its heading turned to that player; then action 3.
+   File 2 only. */
+void func_0070FDC0(ActorF2 *a, u8 id) {
+    ActorF2 *p;
+    ActorF2 *found = NULL;
+
+    for (p = gEnemyList; p != NULL; p = p->next) {
+        if (p->active != 0 && p->kind == 0x3E && p->unk4 == id) {
+            found = p;
+            break;
+        }
+    }
+    if (found != NULL) {
+        found->timer1 = a->timer1 - 1;
+        found->rot[2] = 0;
+        found->rot[1] = 0;
+        found->rot[0] = 0;
+        if (a->unkC56 < D_0023BE14) {
+            found->rot[1] = Enemy_GetBearingToPlayer((Thing *)a, a->unkC56);
+        }
+        found->act[0] = 3;
+        found->act[3] = 0;
+        found->act[2] = 0;
+        found->act[1] = 0;
+    }
+}

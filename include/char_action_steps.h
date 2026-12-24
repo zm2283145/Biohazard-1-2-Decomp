@@ -165,7 +165,7 @@ void func_0060EAF0(DrawObjFull *o);
 void finish_shared_room_object_descriptor21b(DrawObjFull *o);
 void play_visual36_descriptors125_126(DrawObjFull *o);
 void play_visual37_descriptorf6(DrawObjFull *o);
-void func_0060C890(DrawObjFull *o);
+void play_visual3f_motion2034_and_emit_sound(DrawObjFull *o);
 void func_0060ED50(DrawObjFull *o);
 void func_0060EF00(DrawObjFull *o);
 void Char_SlideIntoSpotThenEndState(DrawObjFull *o);

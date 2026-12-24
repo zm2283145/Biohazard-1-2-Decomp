@@ -25,7 +25,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `dispatch_selected_inventory_command` | Runs o's current effect (unkC84's entry D_00389740[0]) through its handler in D_006D8B30 and tells the others when o's unkD92 got set; 1 when there is no effect |
 | `func_005C2370` | Returns 1 |
 | `func_005C35C0` | Shows the text of the item in slot p[0] for 120 frames; 1 |
-| `sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate` | Uses an item at a spot: puts the item in hand away, starts sub-action 0x24, waits for the button or the server's answer, then sub-action 0x25 |
+| `sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate` | Uses \*item at a spot with the server's say: puts the item in hand away, starts action 1 sub-action 0x24 and sends the use; then waits for button 0x10 (online, ... |
 | `guard_mode_seven` | Returns 1 when the actor's flags block mode 7; otherwise lets the selected item's use command run |
 | `func_005C3950` | Does nothing |
 | `move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate` | Moves one of the item screen's cursors one step by the pad direction (1 less, 2 more): mode 0 the item (0 to 3), mode 1 the action (stopping at the last action ... |
@@ -35,15 +35,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `publish_unowned_item_position` | Publishes the position of an item that nobody holds (class not 0, no owner) so the map can show it |
 | `remove_resource_position_marker` | remove_first_position_record_id for item slot when it has no owner or o is its owner (a player's number + 1, an NPC's model + 5) |
 | `test_byte_membership_in_eight_entry_inventory_menu_row_candidate` | Whether value is one of the eight entries in a row of the table D_006D8AB0 |
-
-### [item_actions_8.c](item_actions_8.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `remap_item_content` | Remaps a special item's content and puts it away if it is the item in hand |
-| `report_item_transfer` | Counts an acquisition for statistics: when the owner is not in the excluded states, the local machine reports the item taken from it and the item given to the ... |
 
 ### [item_actions_f2.c](item_actions_f2.c)
 
@@ -105,5 +96,12 @@ Drafts that do not match the game yet: `take_from_owner`, `apply_resource_pair_q
 | Function | What it does |
 |---|---|
 | `assign_resource_owner_then_remove_previous_owner_references_candidate` | Player `o` picks up room item `item`, which player number `owner` (1-based, 0 nobody) was holding: the holder loses it |
+
+### [item_actions_8.c](item_actions_8.c)
+
+| Function | What it does |
+|---|---|
+| `remap_item_content` | Remaps a special item's content and puts it away if it is the item in hand |
+| `report_item_transfer` | Counts an acquisition for statistics: when the owner is not in the excluded states, the local machine reports the item taken from it and the item given to the ... |
 
 Made by `tools/signs.py`.

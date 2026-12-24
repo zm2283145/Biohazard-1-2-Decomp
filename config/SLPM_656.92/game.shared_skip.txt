@@ -21,7 +21,6 @@ Item_LoadRoomFile  # try.py: 52 of 66 instructions differ (68 here)
 Char_PlayMotionSet0Events  # try.py: 4622 of 4986 instructions differ (4255 here)
 Char_PlayMotionSet1Events  # try.py: 4870 of 5213 instructions differ (4321 here)
 MotionEvents_Set2  # try.py: 345 of 368 instructions differ (237 here)
-Msg_LoadShown  # try.py: 156 of 243 instructions differ (245 here)
 Npc_GetLifeState  # try.py: 15 of 20 instructions differ (15 here)
 Npc_UnplaceModel  # try.py: 24 of 28 instructions differ (25 here)
 Player_GetVirusPercent  # try.py: 43 of 9 instructions differ (44 here)
@@ -32,9 +31,7 @@ RoomObj_MakeThing  # try.py: 53 of 61 instructions differ (57 here)
 Scr_IfKindInGame  # link: multiple definition of `Scr_IfKindInGame'; build/SLPM_656.92/game/c/src_shared_game_scriptops.c.o:(.
 Scr_IfOurKind  # link: multiple definition of `Scr_IfOurKind'; build/SLPM_656.92/game/c/src_shared_game_scriptops.c.o:(.tex
 Talk_Update  # try.py: 180 of 203 instructions differ (140 here)
-Thing_IsInView  # try.py: 27 of 34 instructions differ (40 here)
 Thing_Notices  # try.py: 111 of 117 instructions differ (90 here)
-Thing_PickTarget  # try.py: 144 of 175 instructions differ (134 here)
 actor_action_one_states21_22_motion  # try.py: 10 of 141 instructions differ
 actor_gauge_threshold  # link: multiple definition of `actor_gauge_threshold'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_more
 adjust_actor_signed_health_with_mode_clamp_and_zero_result_candidate  # try.py: 67 of 76 instructions differ (45 here)
@@ -53,7 +50,6 @@ choose_variant_f_random_primary_one_state_zero_to_two_candidate  # try.py: 23 of
 classify_actor_command_target_active_and_saved_link_policy_candidate  # try.py: 1 of 21 instructions differ
 clear_actor_transient_command_and_restore_saved_word_candidate  # try.py: 16 of 17 instructions differ (18 here)
 Msg_ClearQueue  # try.py: 8 of 22 instructions differ (17 here)
-Char_HandleJointRequest  # try.py: 193 of 250 instructions differ (240 here)
 Enemy_CopyPoseAndAdvanceStep  # link: multiple definition of `Enemy_CopyPoseAndAdvanceStep'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_
 Effect_Spawn  # try.py: 49 of 75 instructions differ (69 here)
 destroy_first_matching_inventory_content  # try.py: 65 of 24 instructions differ (68 here)
@@ -79,7 +75,6 @@ Npc_FindWantedTarget  # try.py: 147 of 258 instructions differ (247 here)
 func_00651660  # try.py: 16 of 50 instructions differ (46 here)
 GMutant_SetMotion  # try.py: 52 of 52 instructions differ (51 here)
 GMutant_RunHitEffect  # try.py: 22 of 15 instructions differ (24 here)
-Zombie_SetMotionFromFrame  # try.py: 92 of 92 instructions differ (60 here)
 Enemy_PickIdleMotion  # try.py: 11 of 14 instructions differ (12 here)
 QueenLeech_StartMotion  # try.py: 29 of 30 instructions differ (25 here)
 reload_map_if_loaded  # try.py: 5 of 12 instructions differ
@@ -96,7 +91,6 @@ Licker_StartFirstMotion  # link: uses a discarded function
 RegisLicker_StartFirstMotion  # link: uses a discarded function
 Enemy_PlayLoopingMotion  # link: uses a discarded function
 initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate  # try.py: 47 of 58 instructions differ (67 here)
-Enemy_UpdateChaseGoal  # try.py: 163 of 177 instructions differ (182 here)
 map_signed_response_kind_to_motion8_9_or_zero_and_activate  # try.py: 34 of 33 instructions differ (42 here)
 mark_own_items_changed  # try.py: 15 of 18 instructions differ (20 here)
 motion_event_callback_5a09d0_no_op  # try.py: 24 of 24 instructions differ (2 here)

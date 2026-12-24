@@ -51,7 +51,7 @@ ZombieActorStep D_00726820[11] = {
 /* Zombie_WalkRoute */
 ZombieStep jtbl_006E5200[4] = {
     Zombie_WalkRouteStart,
-    func_00675A60,
+    Zombie_WalkRouteTurnTimer,
     tick_enemy_wait_step,
     Zombie_WalkRouteLoop,
 };

@@ -41,7 +41,6 @@ void Records_ClearForScenario(void);
 void func_00685280(void);
 void initialize_claim_owner_arrays(void);
 #ifdef VERSION_F2
-void func_005BEBF0(void);
 void func_00692AA0(void);
 void func_0065FDB0(void);
 extern u8 D_24AF3C[3];
@@ -50,6 +49,9 @@ extern u8 D_24AF3C[3];
 /* Sets up the players from the table the menus filled in: their characters, costumes and NPC models, and which are
    NPCs.
    File 1 only. */
+#ifdef VERSION_F2
+s32 func_0034E530(s32 scenario);
+#endif
 void Players_SetUpFromBootInfo(void) {
     Options *opt = &gOptions;
     GameState *g = &gGame;
@@ -57,11 +59,31 @@ void Players_SetUpFromBootInfo(void) {
     DrawObjFull *o;
     s32 i;
 
+#ifdef VERSION_F2
+    gGame.unkC6 = 0;
+    if (get_session_mode_byte() == 0) {
+        g->unk62 = 1;
+        if (func_0034E530(sel[3]) == 1) {
+            g->unkC6 |= 4;
+            sel[5] = 0;
+        }
+    } else if (get_session_mode_byte() == 1) {
+        g->unkC6 = sel[1];
+    }
+    if (sel[0x20] != 0) {
+        g->unkC6 |= 1;
+    }
+    if (sel[0x21] != 0) {
+        g->unkC6 |= 8;
+    }
+    o = gPlayers;
+#else
     if (get_session_mode_byte() == 0) {
         g->unk62 = 1;
     }
     o = gPlayers;
     g->unkC6 = sel[1];
+#endif
     opt->scenario = sel[3];
     for (i = 0; i < sel[4]; i++, o++) {
         o->character = sel[8 + i];
@@ -94,7 +116,7 @@ void Game_InitSession(void) {
     s32 i;
 
     Game_ClearAllSubsystems();
-    func_005BEBF0();
+    Players_SetUpFromBootInfo();
     func_00692AA0();
     for (i = 2; i >= 0; i--) {
         D_24AF3C[i] = 0;

@@ -24,7 +24,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Enemy_PublishNetMessage` | Sends the message at gNetMsg to the other players, when the enemy is ours to run: with its owner-check flag set (unknown, see unknowns.tsv) we must own the ... |
-| `Enemy_FindNextRouteDoorPose` | When the enemy's route of rooms leads out of the room it is in, gives the door it takes, and the frame and place to go through it from, and returns 1; 0 ... |
 
 ### [enemy_messages.c](enemy_messages.c)
 
@@ -104,7 +103,6 @@ Drafts that do not match the game yet: `Char_PickPlayerToHelp`.
 
 | Function | What it does |
 |---|---|
-| `Licker_CheckSavedPose` | Tells whether a licker can glide to the pose another player sent: it has one in action 1 with step 0 to 10 and is more than 10 and less than 500 units away |
 | `Reaction2B_EnterStepB9` | Reaction 0x2B: puts the character in step 0xB9 of action 1, saves where it starts, picks a random variant and sends its state to the other players |
 | `Scr_EndIfF2` | Scr_EndIfF2: room script command end if |
 

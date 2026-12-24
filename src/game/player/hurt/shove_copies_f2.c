@@ -268,3 +268,71 @@ void Char_StepShoved4(DrawObjFull *o) {
         break;
     }
 }
+
+extern u8 D_007190E0[];
+
+/* Char_StepShoved with the side picked at random and its own table of motions (D_007190E0).
+   File 2 only. */
+void func_005A1EA0(DrawObjFull *o) {
+    s16 side;
+    s16 yaw;
+    u8 *t;
+    s16 idx;
+
+    o->moveFlags |= 0x18;
+    o->noHitTimer = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        o->motionKind = 0x90;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        t = Char_Get(V(o)->contact[0], V(o)->contact[1]);
+        if (t == NULL) {
+            o->motionKind = 0;
+            o->unk548 &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+            return;
+        }
+        side = random_number(1) & 1;
+        yaw = func_346C50(o->pos, ((DrawObjFull *)t)->pos);
+        if (flAbs((f32)(s16)(yaw - o->rot[1])) < 16384.0f) {
+            side = !side;
+            idx = (side & 1) + CHAR_KIND(o) * 2;
+            o->rot[1] = yaw;
+        } else {
+            side = side ? 1 : 0;
+            idx = side + CHAR_KIND(o) * 2;
+            o->rot[1] = yaw + 0x8000;
+        }
+        Char_StartMotionRef(o, 0.0f, 10.0f, D_007190E0 + idx * 8);
+        request_random_actor_sound_variant(o);
+        emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(o);
+        o->act[3] = side;
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f)) {
+            o->act[2]++;
+        }
+        break;
+    case 2:
+        if (o->act[3] == 0) {
+            o->rot[1] += 0x4000;
+            flmatRotY33(((FlBone **)((Slot1468 *)o->model)->blockTable)[1]->local[0], D_00239DD8);
+        } else {
+            o->rot[1] -= 0x4000;
+            flmatRotY33(((FlBone **)((Slot1468 *)o->model)->blockTable)[1]->local[0], D_00239CDC);
+        }
+        Char_KnockDownF2(o, 1);
+        break;
+    }
+}

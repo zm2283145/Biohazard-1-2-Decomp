@@ -31,8 +31,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Sound_PlayMotionCrossings` | Plays the sounds of six motions of a related actor as their listed frames pass |
 | `animate_z_rotation_child_using_split_curve_and_time_tables_candidate` |  |
-| `RoomPart_SlideZWithAcks` | Slides a room part along Z by two curves with a wait between, telling its parent after each step |
-| `RoomPart_TurnXOnSignal` | Turns a room part around X by the curve its parent picks |
+| `RoomPart_SlideZWithAcks` | Task_MoveFourRoomParts' child: slides room model `model` along Z by curve D_006DA5C0[curve] (twice a pass at half rate), tells the parent, waits `wait` frames, ... |
+| `RoomPart_TurnXOnSignal` | A child task that turns room model `model` around X by curve D_006DA6E0[curve] once its parent sets curve below 3 (3 means idle) |
 | `dispatch_actor_key_1f2_frame_crossing_sound_and_collision_schedules_candidate` | Requests the sounds and effects of the actor's motions as their listed frames pass |
 | `dispatch_actor_61c3e0_secondary_motion_sound_crossings_candidate` | Plays the sounds of the 61c3e0 actor's secondary motions as their listed frames pass |
 | `request_sound_crossings_for_fourteen_primary_clip_ids_candidate` | Plays the sounds of fourteen primary motions as their listed frames pass |
@@ -41,18 +41,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_006999A0` | Plays the sounds of an actor motion list as their listed frames pass; motion 0x134 depends on its health |
 | `dispatch_actor_6ce_motion_sound_surface_and_event_crossings_candidate` | Plays the sounds, surface effects and events of the 6ce actor's motions as their listed frames pass |
 | `dispatch_actor_6d_motion_primary_track_sound_crossings_candidate` | Plays the sounds of the 6d actor's primary motions as their listed frames pass |
-
-### [sound_8.c](sound_8.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `repeat_npc_sound` | Finds the NPC whose model matches this effect's slot, then replays sound 5 on it every 120 frames until the NPC leaves or reaches state 7 or 4 |
-| `animate_y_translation_child_and_set_selector_scenario_flag_candidate` |  |
-| `request_60f710_clip_sounds` | Requests the sounds that go with the frames of the current clip of an actor of the 0x60F710 family, for the clips that have any |
-| `request_6509a0_clip_sounds` | Requests the sounds that go with the frames of the current clip of an actor of the 0x6509A0 family, for the clips that have any |
-| `request_651350_clip_sounds` | Requests the sounds that go with the frames of the current clip of an actor of the 0x651350 family, for the clips that have any, two of them only in some ... |
 
 ### [sound_f2.c](sound_f2.c)
 
@@ -122,6 +110,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `dispatch_actor_6edec0_motion_timed_sounds_and_collision_events_candidate` | For motions 0x64-0x66, 0x6F/0x72 and 0x70/0x73 requests the frame-crossing sounds and collision events with the given playback speed |
+
+### [sound_8.c](sound_8.c)
+
+| Function | What it does |
+|---|---|
+| `repeat_npc_sound` | Finds the NPC whose model matches this effect's slot, then replays sound 5 on it every 120 frames until the NPC leaves or reaches state 7 or 4 |
+| `animate_y_translation_child_and_set_selector_scenario_flag_candidate` |  |
+| `animate_y_translation_child_second_copy` | File 2's second copy of the lift above (0x006E59F0): it sounds 0xD at the start and 0xE at the last key, and sets no flag |
+| `request_60f710_clip_sounds` | Requests the sounds that go with the frames of the current clip of an actor of the 0x60F710 family, for the clips that have any |
+| `request_6509a0_clip_sounds` | Requests the sounds that go with the frames of the current clip of an actor of the 0x6509A0 family, for the clips that have any |
+| `request_651350_clip_sounds` | Requests the sounds that go with the frames of the current clip of an actor of the 0x651350 family, for the clips that have any, two of them only in some ... |
 
 ### [sound_tables.c](sound_tables.c)
 

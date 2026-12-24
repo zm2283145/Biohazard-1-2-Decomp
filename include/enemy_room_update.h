@@ -56,7 +56,7 @@ void func_0058B640(Thing *t);
 void func_006541C0(Thing *t);
 void QueenLeech_Update(Thing *t);
 void RegisLicker_Update(Thing *t);
-void func_005EA0E0(Thing *t);
+void AlphaHunter_Update(Thing *t);
 void func_0057E750(Thing *t);
 void func_00666FE0(Thing *t);
 void update_actor_frame(ActorD *a);

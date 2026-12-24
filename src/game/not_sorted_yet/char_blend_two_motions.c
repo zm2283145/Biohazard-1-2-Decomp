@@ -67,7 +67,61 @@ void Char_BlendTwoMotions(DrawObjFull *o, void *ref1, void *ref2, f32 w) {
     }
 }
 
-#ifdef VERSION_F1
+#ifdef VERSION_F2
+typedef struct {
+    u8 bone;
+    u8 first;
+    u8 dur;
+    u8 wait;
+} BloodDripDefF2;
+extern BloodDripDefF2 D_00719C80[];
+extern Vec3 D_00719BA0[];
+extern s16 D_00719C60[];
+
+void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Thing *o, u8 *counter) {
+    s8 *cnt = (s8 *)counter;
+    s32 kind;
+    u32 bone;
+    u16 idx;
+    Obj250L *e;
+
+    if (*cnt < 0) {
+        switch (o->kind) {
+        case 0:
+            kind = 0;
+            break;
+        case 2:
+            kind = 1;
+            break;
+        case 0x16:
+            kind = 2;
+            break;
+        case 0x21:
+            kind = 3;
+            break;
+        default:
+            return;
+        }
+        bone = D_00719C80[kind].bone;
+        idx = D_00719C80[kind].first + (random_number(1) & 3);
+        e = Effect_Spawn(NULL, &D_00719BA0[idx].x, 0xFFFE, 0x69, 0, 0x1A593, Effect_RunStepByType);
+        if (e != NULL) {
+            u32 bones = (u32)((Slot1468 *)o->model)->blockTable;
+            e->visible = 0;
+            e->unk4 = idx;
+            e->timer3 = D_00719C80[kind].dur;
+            e->target = *(void **)(bones + bone * 4);
+            *(Thing **)e->unk28 = o;
+            e->unk5 = bone;
+            e->unk92 = D_00719C60[e->unk4];
+            e->owner = (DrawObjFull *)o;
+        }
+        *cnt = (random_number(1) % 85) + D_00719C80[kind].wait;
+    } else {
+        (*cnt)--;
+    }
+}
+#else
 /* Counts down a signed byte timer on enemy o and spawns blood-drip effect 0x69 on one of its bones when negative.
    File 1 only. */
 void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Thing *o, u8 *counter) {

@@ -988,3 +988,61 @@ void func_0070BCC0(Thing *t) {
         break;
     }
 }
+
+s32 func_006B2460(void *set, void *work);
+s32 func_006F2270(void *set, void *work);
+s32 func_006F23F0(void *set, void *work);
+s32 func_006F2740(void *room, void *mark, u8 a, s32 b);
+s32 initialize_record_route_work_phase_from_flags_candidate(void *set, void *work);
+
+/* Wild Things' enemy-set operation: runs a route record of kind x 0 or 1; y 0 starts it, y 1 moves it on (as
+   Route_StepKind0Record, with a second kind). Other kinds return 0. y is read as a byte (the callers pass an int).
+   File 2 only. */
+s32 func_006F2740(void *a, void *b, u8 x, s32 y) {
+    s32 r = 0;
+
+    if ((u8)y == 0) {
+        switch (x) {
+        case 0:
+            r = initialize_record_route_work_phase_from_flags_candidate(a, b);
+            break;
+        case 1:
+            r = func_006F2270(a, b);
+            break;
+        }
+    }
+    if ((u8)y == 1) {
+        switch (x) {
+        case 0:
+            r = func_006B2460(a, b);
+            break;
+        case 1:
+            r = func_006F23F0(a, b);
+            break;
+        }
+    }
+    return r;
+}
+
+/* File 2's second copy of Crow_SetMotion, which this actor calls: changes motion only when it is playing a different
+   one; action 1 blends for five frames per game frame (the sign reversed in step 11), actions 0 and 5 start without
+   a blend.
+   File 2 only. */
+void func_006F7500(Thing *t, s32 motion, f32 start) {
+    f32 blend = 0.0f;
+
+    if (t->motion != motion) {
+        if (t->act[0] == 0) {
+            blend = 0.0f;
+        } else if (t->act[0] == 1) {
+            if (t->act[1] == 11) {
+                blend = -5.0f * gFrameStep;
+            } else {
+                blend = 5.0f * gFrameStep;
+            }
+        } else if (t->act[0] == 5) {
+            blend = 0.0f;
+        }
+        Enemy_StartMotionLayers(t, motion, start, blend);
+    }
+}

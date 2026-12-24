@@ -101,3 +101,41 @@ void Licker_StartFirstMotion(Thing *t) {
     }
     activate_actor_animation_track_banks(t);
 }
+
+/* Goes back to the motion of the given step after the licker has changed to another surface (File 2's step numbers:
+   File 1's 11 and 17 are 14 here, and 12 is gone).
+   File 2 only. */
+void Licker_RestoreStepMotion(Thing *t, s8 kind) {
+    switch (kind) {
+    case 1:
+    case 5:
+        request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40(t, 6, 0.0f);
+        break;
+    case 6:
+    case 14:
+        request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40(t, 7, 0.0f);
+        break;
+    case 7:
+    case 9:
+        if (t->motion == 14 || t->motion == 16) {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40(t, 0xA, 0.0f);
+        } else if (t->motion == 15 || t->motion == 17) {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40(t, 0xB, 0.0f);
+        }
+        break;
+    default:
+        switch (t->posture) {
+        case 0:
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40(t, 0, 0.0f);
+            break;
+        case 1:
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40(t, 0, 0.0f);
+            break;
+        case 2:
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40(t, 1, 0.0f);
+            break;
+        }
+        break;
+    }
+    activate_actor_animation_track_banks(t);
+}

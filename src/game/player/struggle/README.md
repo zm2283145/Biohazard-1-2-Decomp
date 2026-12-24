@@ -67,7 +67,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `actor_action_three_default_zero_stub` | (Does nothing.) |
-| `actor_action_three_primary_dispatch` | Action 3: a motion change from outside sets flag 4 and ends it; otherwise, unless a zone takes the character, runs the handler of its step. |
+| `actor_action_three_primary_dispatch` | Action 3: a motion change from outside sets flag 4 and ends it; otherwise, unless a zone takes the character, runs the handler of its step (act[1]) |
 | `actor_action_three_substate_two_flag` | For a character in sub-step 2 whose unkCE2 has 0x80 and 0x40: sets 0x20, a count of 60 (120 at 60 fps) in unk31[1], and starts action 1; returns whether it did |
 
 ### [struggle_4_f2.c](struggle_4_f2.c)

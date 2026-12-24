@@ -20,7 +20,12 @@ u8 Nav_NeighbourToward(u8 *route, f32 *pos, s8 from, s32 a, s8 group, s16 ang);
 s32 Nav_NextPoint(f32 *out, f32 *a, f32 *b);
 void Zone_Trigger(f32 r, f32 *pos, Thing *t, s32 kind);
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
+#ifdef VERSION_F2
+s32 func_005F3370(s32 hit);
+#define get_collision_header_dynamic_two_bit_state_candidate func_005F3370
+#else
 s32 get_collision_header_dynamic_two_bit_state_candidate(s32 hit);
+#endif
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 se);
 
 /* NOT USED BY FILE 2: its own is in game/enemies/common_update/enemy_hit_damage_f2.c. */
@@ -106,7 +111,6 @@ void Enemy_UpdateRouteGoal(Thing *t, s32 restart, s8 group) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Keeps the enemy on its way to its target. Restarting plans a route at once. After that, every fourth frame it checks
    the line to the target: in sight, it walks straight at the target; blocked, it plans a route, and plans on each time
    it is within 50 units of the point it walks to. Tells the other players of a new route.
@@ -127,6 +131,11 @@ void Enemy_UpdateChaseGoal(Thing *t, s32 restart) {
         t->lookTimer = 4;
         t->hasGoal = 0;
         t->nextNode = Nav_NextPoint((f32 *)t->unkC44, p->pos, t->pos);
+#ifdef VERSION_F2
+        if (t->nextNode != 0xFF) {
+            return;
+        }
+#else
         if (t->nextNode == 0xFF) {
             return;
         }
@@ -134,6 +143,7 @@ void Enemy_UpdateChaseGoal(Thing *t, s32 restart) {
             return;
         }
         conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x38);
+#endif
         return;
     }
     if (--t->lookTimer <= 0) {
@@ -155,7 +165,13 @@ void Enemy_UpdateChaseGoal(Thing *t, s32 restart) {
         ray = Coll_IsBlockedOnGrid0(from, to, 0x20FFFF, 0, &hit);
         if (ray == 1) {
             if (get_collision_header_dynamic_two_bit_state_candidate(hit) != 2) {
+#ifdef VERSION_F2
+                if (t->kind != 0x2D || !(((u32)(hit & 0xFFFF0000) >> 16) & 0x800)) {
+                    blocked = 1;
+                }
+#else
                 blocked = 1;
+#endif
             }
         }
         if (blocked || t->unkC9C) {
@@ -165,7 +181,9 @@ void Enemy_UpdateChaseGoal(Thing *t, s32 restart) {
                 if (t->nextNode == 0xFF) {
                     return;
                 }
+#ifndef VERSION_F2
                 conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x38);
+#endif
             }
         } else if (t->hasGoal == 0) {
             t->hasGoal = 1;
@@ -179,9 +197,15 @@ void Enemy_UpdateChaseGoal(Thing *t, s32 restart) {
         dz = ((f32 *)t->unkC44)[2] - t->pos[2];
         if (Math_SafeSqrt(dx * dx + dz * dz) <= 50.0f) {
             t->nextNode = Nav_NextPoint((f32 *)t->unkC44, p->pos, t->pos);
+#ifdef VERSION_F2
+            if (t->nextNode == 0xFF) {
+                return;
+            }
+#else
             if (t->nextNode != 0xFF && t->scripted != 1) {
                 conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x38);
             }
+#endif
         }
     }
 }
@@ -194,3 +218,62 @@ void Enemy_StartSetTimerByDifficulty(Thing *t, u8 kind) {
 
     gEnemySetTimer[t->set] = D_006F75E0[gGameDifficulty[0] & 3][kind][r];
 }
+
+typedef struct {
+    u8 pad0[0x40];
+    s8 routeIndex;
+} RouteView;
+
+typedef struct {
+    s8 prev;
+    s8 cur;
+    s8 next;
+} RouteTriple;
+
+extern EnemySet gEnemySets[];
+s8 *lookup_record_route_sequence_for_type_bank_and_selector_candidate(EnemySet *rec);
+void build_previous_current_next_route_node(EnemySet *rec, s8 *ring, s8 idx, s8 *out);
+s8 lookup_direct_or_recursive_route_neighbor_and_edge_candidate(s8 a, s8 b, s8 *out);
+s32 resolve_interaction_pose_through_two_id_banks_candidate(u8 edge, DrawObjFull *o, Vec3 *pos, s32 *frame, s32 mode);
+
+#pragma push
+#pragma optimization_level 4
+#pragma optimize_for_size on
+
+/* When the enemy's route of rooms leads out of the room it is in, gives the door it takes, and the frame and place to
+   go through it from, and returns 1; 0 otherwise.
+   Both games. */
+s32 Enemy_FindNextRouteDoorPose(DrawObjFull *o, s8 *edge, s16 *frame, Vec3 *pos) {
+    EnemySet *rec = &gEnemySets[o->character];
+    s8 *ring;
+    s8 next;
+    RouteTriple nodes;
+    s32 poseFrame;
+    Vec3 poseAt;
+
+    ring = lookup_record_route_sequence_for_type_bank_and_selector_candidate(rec);
+    if (ring == 0) {
+        return 0;
+    }
+    if (((RouteView *)rec)->routeIndex == 0xFF) {
+        return 0;
+    }
+    build_previous_current_next_route_node(rec, ring, ((RouteView *)rec)->routeIndex, (s8 *)&nodes);
+    if (nodes.cur != o->room) {
+        return 0;
+    }
+    if (nodes.cur == nodes.next) {
+        return 0;
+    }
+    if (lookup_direct_or_recursive_route_neighbor_and_edge_candidate(nodes.next, nodes.cur, &next) < 0) {
+        return 0;
+    }
+    if (resolve_interaction_pose_through_two_id_banks_candidate(next, o, &poseAt, &poseFrame, 0) == 0) {
+        return 0;
+    }
+    *edge = next;
+    *frame = poseFrame;
+    *pos = poseAt;
+    return 1;
+}
+#pragma pop

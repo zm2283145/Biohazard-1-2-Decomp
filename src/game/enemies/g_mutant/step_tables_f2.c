@@ -4,7 +4,7 @@
 
 /* Actions. */
 EnemyStep D_00721240[7] = {
-    func_00667560,
+    GMutant_Init,
     GMutant_Move,
     GMutant_Attack,
     GMutant_Hurt,
@@ -28,11 +28,11 @@ EnemyStep D_006E0500[7] = {
 EnemyStep jtbl_00721290[7] = {
     GMutant_Flinch,
     GMutant_HurtHard,
-    func_00668670,
+    GMutant_HeavyHitSequence,
     GMutant_StaggerSequence,
     GMutant_Stagger,
     GMutant_PlayMotion6Step,
-    func_00668670,
+    GMutant_HeavyHitSequence,
 };
 
 /* Death. */

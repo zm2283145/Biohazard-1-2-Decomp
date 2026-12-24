@@ -1195,3 +1195,117 @@ s32 func_00708D00(Thing *t) {
     }
     return 0;
 }
+
+#include "model.h"
+extern Material gMaterials[];
+extern ThingVec4 D_007202E0;
+extern ThingVec4 D_007202F0;
+extern f32 D_249148;
+
+s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(ActorF2 *a, u8 kind);
+void f2_func_0065B660(void *obj);
+void RoomCamera_ReleaseForced(void);
+void close_status_menu(void);
+void publish_selected_notification_ID_duration_and_active_record_candidate(u8 n, u16 v);
+
+/* Sets the timers of a new step: action 1 step 0 picks one of three variants and waits 300 to 479 frames; action 3
+   step 0 picks a variant; action 4 step 0 waits by the difficulty.
+   File 2 only. */
+void func_00562600(ActorF2 *a) {
+    a->timer1 = 0;
+    if (a->act[0] == 1 && a->act[1] == 0) {
+        a->act[3] = (u16)random_number(1) % 3;
+        a->timer1 = ((u16)random_number(1) % 180 + 300) / gFrameStep;
+    } else if (a->act[0] == 3 && a->act[1] == 0) {
+        a->act[3] = (u16)random_number(1) % 3;
+    } else if (a->act[0] == 4 && a->act[1] == 0) {
+        a->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(a, a->unkC47);
+    }
+}
+
+/* Sets the colours of the model's first material: for kind 0 with unk4 1 the first colour from D_007202E0 and the
+   second from D_007202F0, otherwise grey (0.1 first, 0.9 second, alpha unchanged).
+   File 2 only. */
+void f2_func_0065B660(void *obj) {
+    ActorF2 *a = obj;
+    Material *mat = &gMaterials[((Slot1468 *)a->model)->ids[0]];
+
+    if (a->unkBD2 == 0 && a->unk4 == 1) {
+        ThingVec4 col = D_007202F0;
+        *(ThingVec4 *)mat->col1 = D_007202E0;
+        *(ThingVec4 *)mat->col2 = col;
+        return;
+    }
+    mat->col1[0] = mat->col1[1] = mat->col1[2] = D_00239CD0;
+    mat->col2[0] = mat->col2[1] = mat->col2[2] = D_249148;
+}
+
+/* Once per job: for args[0] 0x1D or 0x1E, gives the character its stand position (4550, 0, 7740 facing 0x8000, or
+   4550, 0, 7550 facing 0) with a walk-on of 170, and queues reaction 0x18 (File 2's Job_InitFourTargetPoses).
+   File 2 only. */
+void func_006FC0F0(Job *j, Thing *o) {
+    if ((s8)j->unk5 == 0) {
+        j->unk5 = 1;
+        if (j->args[0] == 0x1D) {
+            o->standPos[0] = 4550;
+            o->standPos[1] = 0;
+            o->standPos[2] = 7740;
+            o->standHeading = 0x8000;
+            o->walkOn = 170.0f;
+            Actor_QueueReaction(o, 0x18);
+        }
+        if (j->args[0] == 0x1E) {
+            o->standPos[0] = 4550;
+            o->standPos[1] = 0;
+            o->standPos[2] = 7550;
+            o->standHeading = 0;
+            o->walkOn = 170.0f;
+            Actor_QueueReaction(o, 0x18);
+        }
+    }
+}
+
+/* Job: shows room camera args[0] for args[1] frames with the player held (reaction 5) and the status menu closed,
+   then gives the camera and the player back and ends.
+   File 2 only. */
+void func_006FD540(Job *j) {
+    s32 *args = j->args;
+
+    switch (j->step) {
+    case 0:
+        j->unkC = args[1];
+        Actor_QueueReaction((Thing *)&gPlayers[gGame.playerNo], 5);
+        publish_selected_notification_ID_duration_and_active_record_candidate((u8)args[0], 0xFFFE);
+        close_status_menu();
+        j->step++;
+    case 1:
+        if (--j->unkC <= 0) {
+            RoomCamera_ReleaseForced();
+            Actor_QueueReaction((Thing *)&gPlayers[gGame.playerNo], 0);
+            Job_Clear(j);
+        }
+        break;
+    }
+}
+
+/* Job: as func_006FD540, but at the end sets event flag args[2] as ours and leaves the camera forced.
+   File 2 only. */
+void func_006FD630(Job *j) {
+    s32 *args = j->args;
+
+    switch (j->step) {
+    case 0:
+        j->unkC = args[1];
+        Actor_QueueReaction((Thing *)&gPlayers[gGame.playerNo], 5);
+        publish_selected_notification_ID_duration_and_active_record_candidate((u8)args[0], 0xFFFE);
+        close_status_menu();
+        j->step++;
+    case 1:
+        if (--j->unkC <= 0) {
+            EvFlag_PutAsOurs(args[2], 1);
+            Actor_QueueReaction((Thing *)&gPlayers[gGame.playerNo], 0);
+            Job_Clear(j);
+        }
+        break;
+    }
+}

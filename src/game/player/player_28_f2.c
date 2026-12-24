@@ -1443,3 +1443,283 @@ void func_0070C2B0(Thing *t) {
         break;
     }
 }
+
+extern void (*jtbl_249724[1])(Thing *);
+extern void (*jtbl_249740[2])(Thing *);
+extern void (*jtbl_249798[2])(Thing *);
+extern void (*jtbl_2497A0[1])(Thing *);
+extern void *D_00718700[];
+extern f32 gEnemySpeeds[][3];
+
+void func_005B0270(Thing *t);
+extern void (*jtbl_00717C48[])(Thing *t);
+void Enemy_ForgetTargets();
+extern f32 D_0047092C[];
+s16 S16_ClampAbs(s16 v, s16 limit);
+void func_0055E640(DrawObjFull *o, s32 motion, u16 layer, f32 start, f32 blend);
+s32 func_00709D40(Thing *t, s32 motion, s32 layer);
+extern s32 D_00750300[];
+extern s32 D_00750310[];
+
+/* Shows the actor with full colour as its step 0 begins, then runs the step from jtbl_249724 (func_00561D90).
+   File 2 only. */
+void func_00561D50(Thing *t) {
+    if (t->act[2] == 0) {
+        t->visible = 1;
+        t->color[2] = 0xFF;
+        t->color[1] = 0xFF;
+        t->color[0] = 0xFF;
+        t->color[3] = 0xFF;
+    }
+    jtbl_249724[t->act[1]](t);
+}
+
+/* Starts motion 0xF0; once its frame reaches 100 it runs func_005B0270 once (flagged in hasGoal), joins hits and
+   collision again and plays sound 0xD; when the motion ends it returns to action 1, or with no health goes to
+   action 4, substate 2.
+   File 2 only. */
+void func_00561D90(Thing *t) {
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        func_005628D0(t, 0xF0);
+        t->hasGoal = 0;
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            if (t->hp > 0) {
+                func_005625B0(t, 1, 0);
+            } else {
+                func_005625B0(t, 4, 2);
+            }
+        } else if (!(t->layers[0].frame < 100.0f) && t->hasGoal == 0) {
+            t->hasGoal = 1;
+            func_005B0270(t);
+            t->contactFlags &= 0xFE;
+            attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0xD, 1);
+        }
+        break;
+    }
+}
+
+/* Runs the actor's step from jtbl_00717C48: func_00562110, func_00562250, func_005622F0.
+   File 2 only. */
+void func_005620F0(Thing *t) {
+    jtbl_00717C48[t->act[1]](t);
+}
+
+/* Step 0: starts motion 0x131, forgets its targets and plays sound 3, and waits its motion's length over the frame
+   step more; then plays the motion out, counts the wait down (holding the motion) and goes to action 4, step 1.
+   Substate 5 restarts motion 0x131 from frame 150 on all tracks and goes back to the wait.
+   File 2 only. */
+void func_00562110(Thing *t) {
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        func_005628D0(t, 0x131);
+        Enemy_ForgetTargets(t);
+        request_spatial_actor_sound_bank12(t, 3, 0);
+        t->timer1 += (s16)((s16)((MotionTrack *)&t->layers[0])->endFrame / gFrameStep);
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+        }
+        break;
+    case 2:
+        if (--t->timer1 < 0) {
+            func_005625B0(t, 4, 1);
+        }
+        tick_actor_animation_tracks_candidate(t, 0.0f);
+        break;
+    case 5:
+        t->act[2] = 2;
+        select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(t, 0x131, 150.0f, 0.0f);
+        break;
+    }
+}
+
+/* Action 2: runs its step from jtbl_249740 (two steps).
+   File 2 only. */
+void func_00569C70(Thing *t) {
+    jtbl_249740[t->act[1]](t);
+}
+
+/* Action 2: runs its step from D_00718700 (func_0058C590, func_0058C710, func_0058C850, func_0058C9F0,
+   func_0058CCC0).
+   File 2 only. */
+void func_0058C570(Thing *t) {
+    ((void (**)(Thing *))D_00718700)[t->act[1]](t);
+}
+
+/* Step 0 of action 2: plays motion 9 with two sounds and hides part 0 meanwhile, then comes up out of the water
+   (158 below the water line) with motion 2, standing for a second, and swims on at its speed until its next step.
+   File 2 only. */
+void func_0058C590(Thing *t) {
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->parts[33] &= 0xFE;
+        t->parts[33] &= 0xFE;
+        Char_StartMotionIfNew(t, 9, 0.0f);
+        attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x39, 1);
+        attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x3A, 1);
+        t->posture = 0;
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+            t->parts[33] |= 1;
+        }
+        break;
+    case 2:
+        t->act[2]++;
+        t->pos[1] = t->waterY - 158.0f;
+        Char_StartMotionIfNew(t, 2, 0.0f);
+        activate_actor_animation_track_banks(t);
+        t->timer1 = 0x3C / gFrameStep;
+        t->posture = 1;
+        break;
+    case 3:
+        if (--t->timer1 < 0) {
+            func_0058D2D0(t);
+        }
+        tick_actor_animation_tracks_candidate(t, gEnemySpeeds[t->speedRow][1]);
+        break;
+    }
+}
+
+/* Action 3 (hurt): cannot be hit once its health is gone, raises the hurt flag of its set and runs the step from
+   jtbl_249798 (func_0058D000, func_0058D080).
+   File 2 only. */
+void func_0058CFA0(Thing *t) {
+    if (t->hp <= 0) {
+        t->noHitTimer = 0xFF;
+    }
+    gEnemySets[t->set].dead |= 0x10;
+    jtbl_249798[t->act[1]](t);
+}
+
+/* Hurt step 0: starts motion 0xE (unless already playing) standing, then hands over to func_0058D2D0 when it ends.
+   File 2 only. */
+void func_0058D000(Thing *t) {
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        Char_StartMotionIfNew(t, 0xE, 0.0f);
+        t->posture = 0;
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            func_0058D2D0(t);
+        }
+        break;
+    }
+}
+
+/* Action 4 (dead): runs its step from jtbl_2497A0 (func_0058D150).
+   File 2 only. */
+void func_0058D130(Thing *t) {
+    jtbl_2497A0[t->act[1]](t);
+}
+
+/* Dead step 0: unhittable and out of others' notice; with no health left it starts motion 0x10 (turned back from
+   motion 0xF's heading), marks its set dead and stands, then plays the motion on; sub-step 5 starts it again.
+   File 2 only. */
+void func_0058D150(Thing *t) {
+    t->noHitTimer = 0xFF;
+    t->moveFlags |= 4;
+    t->enemyFlags |= 0x301;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->hp = 0;
+        if (t->motion == 0xF) {
+            t->rot[1] -= 0x416B;
+        }
+        Char_StartMotionIfNew(t, 0x10, 0.0f);
+        activate_actor_animation_track_banks(t);
+        gEnemySets[t->set].dead = 1;
+        t->posture = 0;
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        break;
+    case 5:
+        t->act[2] = 1;
+        Char_StartMotionIfNew(t, 0x10, 0.0f);
+        activate_actor_animation_track_banks(t);
+        break;
+    }
+}
+
+/* The same step as the crow's func_005B7A30 through its own copy of Crow_SetMotion: rises by its speed, kept 20
+   below the room's ceiling for variants other than 0, turning toward its target; when the countdown runs out, motion
+   0xA and a cry.
+   File 2 only. */
+void func_006F4E50(Thing *t) {
+    t->unkC82 = 1;
+    t->pos[1] += t->unkD0;
+    if (t->unk_4 != 0 && D_0047092C[0] - 20.0f <= t->pos[1]) {
+        t->pos[1] = D_0047092C[0] - 20.0f;
+    }
+    t->rot[1] += S16_ClampAbs(t->targetAngle, t->turnSpeed2);
+    tick_actor_animation_tracks_candidate(t, 1.0f);
+    if (--t->timer1 < 0) {
+        t->act[2]++;
+        func_006F7500(t, 0xA, 0.0f);
+        activate_actor_animation_track_banks(t);
+        request_spatial_actor_sound_bank12(t, 8, 0);
+    }
+}
+
+/* Starts `motion` on each of the thing's layers, each layer's motion picked by func_00709D40, blended over 8 frames
+   (no blend when no motion played yet), and records it as the thing's motion.
+   File 2 only. */
+void func_00709C60(Thing *t, s32 motion, f32 start) {
+    f32 blend = 8.0f * gFrameStep;
+    s32 i;
+
+    if (t->motion == -1) {
+        blend = 0.0f;
+    }
+    for (i = 0; i < (u8)t->layerCount; i++) {
+        func_0055E640((DrawObjFull *)t, func_00709D40(t, motion, i), i, start, blend);
+    }
+    t->motion = motion;
+    activate_actor_animation_track_banks(t);
+}
+
+/* The motion layer `layer` plays for func_00709C60's motion: 0x6A to 0x6D, and for motion 2 a random one of three
+   from the kind's row (kind 0xF D_00750300, kind 0x2A D_00750310).
+   File 2 only. */
+s32 func_00709D40(Thing *t, s32 motion, s32 layer) {
+    s32 m;
+
+    switch (motion) {
+    case 0:
+        m = 0x6A;
+        break;
+    case 1:
+        m = 0x6B;
+        break;
+    case 2:
+        if (t->kind == 0xF) {
+            m = D_00750300[layer] + (u16)random_number(1) % 3;
+        } else if (t->kind == 0x2A) {
+            m = D_00750310[layer] + (u16)random_number(1) % 3;
+        }
+        //! @bug For motion 2 of any other kind m is never set.
+        break;
+    case 3:
+        m = 0x6C;
+        break;
+    case 4:
+        m = 0x6D;
+        break;
+    default:
+        m = 0x6A;
+        break;
+    }
+    return m;
+}

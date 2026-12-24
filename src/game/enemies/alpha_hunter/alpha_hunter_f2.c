@@ -654,3 +654,149 @@ void AlphaHunter_SetMotion(ActorD *a, s32 motion, f32 start) {
     }
     tick_actor_animation_tracks_candidate(a, 1.0f);
 }
+
+#include "thing.h"
+
+typedef struct {
+    Vec4f *pose0;
+    Vec4f *pose;
+} HunterPoseSource;
+
+typedef struct {
+    u8 pad0[0x90];
+} HunterWorkBytes;
+
+void AlphaHunter_InitF2(Thing *t);
+void AlphaHunter_SetStepTimers(Thing *t);
+extern void *D_0023AB1C[];
+extern void *D_0023AB20[];
+extern HunterPoseSource *D_006F4CD8[];
+extern HunterWorkBytes *D_0023BEC0;
+extern u8 D_0071A052[];
+extern u8 D_249B38[8];
+extern u8 D_249B40[8];
+void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void *memset(void *p, s32 c, u32 n);
+
+/* Sets the alpha hunter up in File 2: as File 1's AlphaHunter_Init, but it starts off the floor and settles on it only
+   when it starts idling, sets two more bytes of its work block (3 at 0x71, 0xC at 0x83), and a hidden hunter skips
+   its root motion.
+   File 2 only. */
+void AlphaHunter_InitF2(Thing *t) {
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)t->mtx);
+    t->visible = 1;
+    t->moveScale = 1.0f;
+    t->unkC80 = 0;
+    t->motion = -1;
+    t->knockDown = 0;
+    t->noFloor = 1;
+    t->toldOthers = 0;
+    t->enemyFlags |= 0x201;
+    t->node = 0xFF;
+    t->nextNode = 0xFF;
+    t->shadowDef = D_0023AB1C[0];
+    t->hitShape = D_0023AB20[0];
+    t->unkC70 = *D_006F4CD8[0]->pose0;
+    *(ThingVec4 *)t->sphere = t->unkC70;
+    *(ThingVec4 *)t->prevSphere = *(ThingVec4 *)t->sphere;
+    t->collMask = 0x20FFFF;
+    t->collMask2 = 0;
+    t->lookBone = 0x18;
+    t->unk551 = 0xD;
+    AlphaHunter_ClearAim(t);
+    D_0023BEC0->pad0[0x10] = 0;
+    D_0023BEC0->pad0[0x24] = 0;
+    D_0023BEC0->pad0[0x71] = 3;
+    D_0023BEC0->pad0[0x83] = 0xC;
+    memset(t->prevAct, 0, 4);
+    memset(t->unkC, 0, 8);
+    if (gOptions.room != D_0071A052[t->set * 0x60]) {
+        t->act[0] = 5;
+        t->act[1] = 1;
+        t->act[2] = 0;
+        t->act[3] = 0;
+        t->visible = 0;
+        t->partShown[1] = 0;
+        t->unk_CA0 = -1;
+        t->unk_CA1 = 0xFF;
+        return;
+    }
+    if (gEnemySetsDead[t->set * 0x60] & 3) {
+        AlphaHunter_ChangeMotionF2(t, D_249B38[t->unkB9E]);
+        t->act[0] = 4;
+        t->act[1] = t->unkB9E;
+        t->act[2] = 3;
+        t->act[3] = 0;
+        t->hp = 0;
+        t->partShown[1] = 0;
+        t->unk_CA0 = -1;
+        t->unk_CA1 = 0xFF;
+        return;
+    }
+    if (t->unkC2B != 0) {
+        AlphaHunter_ChangeMotionF2(t, D_249B40[t->unkC2B & 0xFF]);
+        t->act[0] = 5;
+        t->act[1] = t->unkC2B;
+        t->act[2] = 0;
+        t->act[3] = 0;
+        t->visible = 0;
+        if (t->unkC2B != 2) {
+            t->partShown[1] = 0;
+            t->unk_CA0 = -1;
+            t->unk_CA1 = 0xFF;
+        }
+        t->unkC82 = 1;
+        return;
+    }
+    AlphaHunter_ChangeMotionF2(t, 0);
+    t->posture = 0;
+    t->act[0] = 1;
+    t->act[1] = 0;
+    t->act[2] = 0;
+    t->act[3] = 0;
+    t->partShown[1] = 0;
+    t->unk_CA0 = -1;
+    t->unk_CA1 = 0xFF;
+    t->noFloor = 0;
+    AlphaHunter_SetStepTimers(t);
+    t->tellOthers = 1;
+}
+
+/* Lying step with posture 2: step 0 plays motion 0xF; step 1 holds it until the enemy set's timer reads 0xFF, then
+   refills its health from the set's maximum and goes to action 4, step 1; step 3 plays motion 0xF again.
+   File 2 only. */
+void AlphaHunter_LieDownPosture2F2(ActorD *a) {
+    a->unkCB0 |= 1;
+    a->moveFlags = 4;
+    if (a->hp <= 0) {
+        a->noHitTimer = 0xFF;
+    }
+    switch (a->act[2]) {
+    case 0:
+        a->act[2]++;
+        a->unkBB8.byte[3] = 2;
+        if (a->timer0 == 0) {
+            AlphaHunter_ChangeMotionF2((Thing *)a, 0xF);
+        } else {
+            AlphaHunter_ChangeMotionNoBlendF2(a, 0xF);
+        }
+        activate_actor_animation_track_banks(a);
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(a, 0.0f);
+        if (gEnemySetTimer[a->unkBB0] == 0xFF) {
+            gEnemySets[a->unkBB0].dead = 0;
+            a->hp = gEnemySets[a->unkBB0].maxHp;
+            gEnemySets[a->unkBB0].hp = gEnemySets[a->unkBB0].maxHp;
+            AlphaHunter_ChangeAction(a, 4, 1);
+        }
+        break;
+    case 3:
+        a->act[2] = 1;
+        AlphaHunter_ChangeMotionF2((Thing *)a, 0xF);
+        a->unkBB8.byte[3] = 2;
+        func_005F1A50(a, 0, 1);
+        a->floorKind = 1;
+        break;
+    }
+}

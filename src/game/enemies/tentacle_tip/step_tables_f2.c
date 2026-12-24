@@ -35,6 +35,6 @@ EnemyStep D_006D8130[4] = {
 /* Hidden. */
 EnemyStep D_006D8150[3] = {
     TentacleTip_Respawn,
-    func_005BC1F0,
+    TentacleTip_DropAndEnterRoom,
     variant_f_hide_and_suppress_motion_terminal_action_candidate,
 };

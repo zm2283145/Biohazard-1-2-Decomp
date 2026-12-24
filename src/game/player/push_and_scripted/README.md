@@ -37,15 +37,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `align_then_play_descriptor399` | Goes to a spot, plays motion D_006DC1D0 without a shadow and goes on to step 0x81 |
 | `play_descriptors39c_39e_clear_mask2` | Plays motions D_006DC1F0 and D_006DC200 without a shadow, then stands |
 | `play_side_motion_and_classify_collision` | Moves sideways (step 0x82 to one side, others to the other) without a shadow; what the probe to that side finds stops the movement or sends o on to step 0x80 |
-| `Char_WalkToSpotThenPlayDoorEntry` | Walks to the door spot (unless within 40), plays the entry motion for the door type while sliding back onto the spot, then goes on to step 0x89 |
+| `Char_WalkToSpotThenPlayDoorEntry` | Starts an interaction at a door: walks to its spot (unless within 40), plays the entry motion (one for door type 0x18 and one for the others) while sliding ... |
 | `finish_interaction_then_loop_ab9_pair` | Ends an interaction and holds its waiting motion, one for door type 0x18 and one for the others |
 | `clear_interaction_flags_play_ab9_pair` | Leaves the zone it was using, plays the second motion of finish_interaction_then_loop_ab9_pair's two sets and stands |
 | `loop_ab9_pair_descriptor_plus_three` | Holds the third motion of the same two sets |
 | `play_ab9_pair_descriptor_plus_four` | Plays the fourth motion of the same two sets, then stands |
 | `func_005FABC0` | Plays motion D_0023AC48, then stands |
-| `align_states8e_8f` | Walks to the door spot, plays the motion for the alignment (by step and condition) and starts step 0x90 or 0x91 |
 | `Char_StepReleasePair` | Releases a paired actor: plays the release motion and clears the hold flag on both characters |
-| `Char_StepGetRevived` | Gets up after a partner's help: a dying character gets health back, then it plays the motion of action 0x3B and stands |
+| `Char_StepGetRevived` | Gets up after a partner's help: a dying character (status 8) becomes danger and, at 0 health, gets 10 to 19 back; the local player counts it in D_0038968C and ... |
 | `validate_room_object` | Turns o square to the grid and holds motion D_006DC360 at a room grid object; when the object is gone o stands |
 | `validate_room_object_play_descriptor21c` | Plays motion D_006DC368 at a room grid object; when the object is gone o stands |
 | `request_room_object_sound` | Plays the room grid object's sound and motion D_006DC370, sends request 4 about the object, then stands |
@@ -59,9 +58,11 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `actor_action_two_state19_short` | As actor_action_two_state1b, with motion D_006DC4D0 and 10 frames (24 in File 2; half at double speed) |
 | `actor_action_two_state1b` | Levels the gun and plays motion D_0023AC50, with 0x32 set to 60 frames (30 at double speed), then stands |
 | `play_visual_42_then_return` | Plays motion D_0023AC58, then stands |
-| `Char_PosePairNode13` | In a paired action, bends node 13 of the character as the pair's timer runs down |
+| `Char_PosePairNode13` | In a paired action, bends node 13 of the character o as the pair's timer runs down |
 | `count_other_visual_state8_actors_sharing_room_object_id_candidate` | Counts the other players whose action code (unk54F) is 8 and whose unkCB0 is this actor's |
 | `play_visual33_exit_descriptors` | Plays the motion that ends an interaction (steps 0x92 to 0x95, another one when in danger), then stands; the first two also make a sound (kind 0 in File 1, 3 ... |
+
+Drafts that do not match the game yet: `func_005FD920`.
 
 ### [push_and_scripted_f1.c](push_and_scripted_f1.c)
 
@@ -72,6 +73,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `StartObjectAction` | Starts action 1 with the given step |
 | `route_shared_room_object_flag_owner_and_phase3_direction_candidate` | Settles who owns a room object several players push: an actor without an object restarts action 1 in motion 0x2050; one next to another pusher of the same ... |
 | `arbitrate_shared_object` | Gives up a shared room object when another player holding the same one has a lower player number: an actor without an object restarts action 1 in motion ... |
+| `Char_JoinSharedObjectPush` | Joins a push of a shared room object: an actor without an object stands again in motion 0x2050, one whose flags word (0xF80) lacks bit 0 goes to step 0xB1 |
 
 ### [push_and_scripted_f2.c](push_and_scripted_f2.c)
 
@@ -120,13 +122,11 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [push_and_scripted_4.c](push_and_scripted_4.c)
 
-**File 1 only.**
-
 | Function | What it does |
 |---|---|
 | `actor_action_two_state17_frame40` | Plays the motion D_006DC4A0 names and goes on to step 0x10 when it ends; entered at sub-step 5, it goes on to step 0xF at frame 40 |
 | `align_scripted_target_wait_then_move` | Walks to a spot and heading, waits there for a set number of frames, then walks on for a set distance and stands |
-| `play_visual3f_motion2034_and_emit_sound` | Plays the motion D_006E77E0 names, with sound 0x28 at the frame given for the character's motion set and condition, then stands |
+| `play_visual3f_motion2034_and_emit_sound` | Plays the motion D_006E77E0 names, with sound 0x28 (or 0x38 in File 2) at the frame given for the character's motion set and condition, then stands |
 
 ### [push_and_scripted_5_f1.c](push_and_scripted_5_f1.c)
 

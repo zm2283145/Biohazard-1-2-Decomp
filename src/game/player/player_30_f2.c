@@ -127,7 +127,7 @@ s8 find_signed_byte(s8 room, s8 *list);
 void func_0057B590(ActorD *a, s32 x, s32 y, s32 z);
 void Scissortail_ChooseTargetAction(ActorD *a);
 void func_0062E560(ActorD *a);
-void func_00640410(ActorD *a);
+void Player_Step(ActorD *a);
 s8 Grid_FindOccupant(s8 x, s8 z);
 s32 world_position_to_grid_cell(s32 *out, f32 *pos);
 s32 get_first_room_owner(u16 room);
@@ -1315,7 +1315,7 @@ void reset_player_frame_and_step(ActorD *a) {
         }
     }
     a->noHitTimer = 0;
-    func_00640410(a);
+    Player_Step(a);
     Char_RotatedDisplacement(a);
     Char_UpdateMatrix(a);
 }
@@ -1548,4 +1548,73 @@ void func_00710190(ActorF2 *a) {
     a->act[1] = 8;
     a->act[2] = 0;
     a->act[3] = 0;
+}
+
+typedef struct {
+    s32 v[2][4];
+} Times16;
+extern Times16 D_0074EF10;
+
+void Char_StartMotionIfNew(Thing *t, s32 motion, f32 start);
+void func_0058D260(Thing *t);
+void func_0058D2D0(Thing *t);
+void request_spatial_actor_sound_bank12(Thing *t, s32 id, s32 a);
+extern u32 gScriptCounters[];
+
+/* Enemy_StepFollowRoute's walk step for another enemy: step 0 starts motion 1 (unless it is already playing) and sets
+   its route goal; step 1 hands over to func_0058D260 when the timer at 0xE runs out, or to func_0058D2D0 once a
+   target is picked (with sound 4 or 5 when it stands), and otherwise turns toward the goal at 0xC60.
+   File 2 only. */
+void func_0058BB30(ActorD *a) {
+    s16 left;
+
+    switch (a->act[2]) {
+    case 0:
+        a->act[2]++;
+        Char_StartMotionIfNew((Thing *)a, 1, 0.0f);
+        activate_actor_animation_track_banks(a);
+        if (gNavNodeCount > 0) {
+            if (a->unkBFC != 1 || a->unkBFD != 1) {
+                Enemy_UpdateRouteGoal(a, 0, a->unkBB5);
+            } else {
+                Enemy_UpdateRouteGoal(a, 1, a->unkBB5);
+            }
+        }
+        break;
+    case 1:
+        left = a->timer1 - 1;
+        a->timer1 = left;
+        if (left <= 0) {
+            func_0058D260((Thing *)a);
+        } else if (Thing_PickTarget(a, 0xFA) != 0) {
+            func_0058D2D0((Thing *)a);
+            if (a->unkBB8.byte[3] == 0) {
+                request_spatial_actor_sound_bank12((Thing *)a, (random_number(1) & 1) + 4, 0);
+            }
+        } else if (gNavNodeCount > 0) {
+            Enemy_UpdateRouteGoal(a, 1, a->unkBB5);
+            a->rot[1] += S16_ClampAbs(func_00346C50(a->pos, a->unkC60) - a->rot[1], a->unkBF6);
+        }
+        tick_actor_animation_tracks_candidate(a, gEnemySpeeds[a->unkBB8.byte[1]][0]);
+        break;
+    }
+}
+
+/* Job: ends at once for a computer partner; otherwise sets script counter 2 to the difficulty's entry of
+   D_0074EF10 (the first row offline, the second online), then ends.
+   File 2 only. */
+void func_006FB9F0(Job *j) {
+    Times16 t = D_0074EF10;
+    ActorD *p = &gPlayers[j->player];
+
+    if (p->unkBB4 != 0) {
+        Job_Clear(j);
+        return;
+    }
+    if (is_session_offline() == 1) {
+        gScriptCounters[2] = t.v[0][gGame.difficulty % 4];
+    } else {
+        gScriptCounters[2] = t.v[1][gGame.difficulty % 4];
+    }
+    Job_Clear(j);
 }

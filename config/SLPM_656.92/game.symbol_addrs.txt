@@ -275,7 +275,8 @@ dispatch_step_62C6B0 = 0x0062C6B0; // type:func guess
 dispatch_step_62CF20 = 0x0062CF20; // type:func guess
 update_pose_following_effect = 0x00629910; // type:func guess
 func_005E68C0 = 0x005E68C0; // type:func
-func_005ED670 = 0x005ED670; // type:func
+// src: BEHAVIOUR AlphaHunter_LieDownPosture1F2 with posture 2 and motion 0xF, beside AlphaHunter_GetUpPosture2F2 (twin-a)
+AlphaHunter_LieDownPosture2F2 = 0x005ED670; // type:func guess
 func_0062D590 = 0x0062D590; // type:func
 // src: BEHAVIOUR File 2 copy of Dog_HiddenReturnStep
 Dog_HiddenReturnStepF2 = 0x005DDE20; // type:func
@@ -998,3 +999,50 @@ open_found_file = 0x006C6520; // type:func
 Dog_StepBallisticRecoilF2 = 0x005DCD90; // type:func
 // src: BEHAVIOUR File 2 copy of File 1's Dog_LieDownAndTwitch, matched from C (dog_hurt_steps_f2.c)
 Dog_LieDownAndTwitchF2 = 0x005DD0B0; // type:func
+// src: BEHAVIOUR Caterpillar_CanKeepTarget's code on gThanatosTarget, the Thanatos's target (twin-a)
+Thanatos_CanKeepTarget = 0x006D2500; // type:func guess
+// src: BEHAVIOUR entry 0 of jtbl_00726BE0, after f2_func_0067C1A0 (twin-a)
+func_0067C1C0 = 0x0067C1C0; // type:func
+// src: BEHAVIOUR entry 0 of jtbl_007179C8, after func_0055FC40 (twin-a)
+func_0055FC60 = 0x0055FC60; // type:func
+// src: BEHAVIOUR entry 0 of jtbl_00717CE8, after func_00563720: File 1's Effect_InitSpark (twin-a)
+func_00563740 = 0x00563740; // type:func
+// src: BEHAVIOUR entry 0 of jtbl_00717C48, after func_005620F0 (twin-a)
+func_00562110 = 0x00562110; // type:func
+// src: BEHAVIOUR entry 0 of jtbl_249798, after func_0058CFA0 (twin-a)
+func_0058D000 = 0x0058D000; // type:func
+// src: BEHAVIOUR entry 0 of jtbl_249724, after func_00561D50 (twin-a)
+func_00561D90 = 0x00561D90; // type:func
+// src: BEHAVIOUR entry 0 of jtbl_249740, after func_00569C70 (f2-game-a)
+func_00569C90 = 0x00569C90; // type:func
+// src: BEHAVIOUR entry 0 of jtbl_2497A0, after func_0058D130 (f2-game-a)
+func_0058D150 = 0x0058D150; // type:func
+// src: BEHAVIOUR entry 0 of jtbl_249820, after func_005B96A0 (f2-game-a)
+func_005B96C0 = 0x005B96C0; // type:func
+// src: BEHAVIOUR entry 0 of D_00718700, after func_0058C570 (f2-game-a)
+func_0058C590 = 0x0058C590; // type:func
+GamePhase_ShowResultsOnline = 0x005D37A0; // type:func
+// src: BEHAVIOUR File 2 copy of AlphaHunter_Init: entry 0 of its action table, the same set-up with File 2 changes (f2-game-a)
+AlphaHunter_InitF2 = 0x005EA340; // type:func
+// src: BEHAVIOUR walks its route until its timer runs out, entry of the type-45 movement steps; AlphaHunter_Roam's shape (f2-game-a)
+Enemy45_WalkRoute = 0x005E51D0; // type:func
+D_0023AAD0 = 0x00249AC0;
+jtbl_249788 = 0x00249788;
+func_0034E530 = 0x0034E530; // type:func
+func_00563720 = 0x00563720; // type:func
+func_0057CD80 = 0x0057CD80; // type:func
+func_005C8A00 = 0x005C8A00; // type:func
+func_005EFDC0 = 0x005EFDC0; // type:func
+func_00613E30 = 0x00613E30; // type:func
+func_00638EE0 = 0x00638EE0; // type:func
+func_00640100 = 0x00640100; // type:func
+func_00688410 = 0x00688410; // type:func
+D_007190E0 = 0x007190E0;
+D_00719BA0 = 0x00719BA0;
+D_00719C60 = 0x00719C60;
+D_00719C80 = 0x00719C80;
+jtbl_0071A330 = 0x0071A330;
+D_0071A340 = 0x0071A340;
+D_0072DA00 = 0x0072DA00;
+func_005F3370 = 0x005F3370; // type:func
+func_0063AB00 = 0x0063AB00; // type:func

@@ -580,14 +580,82 @@ void Enemy_SetEventCode(Thing *t, s32 n) {
     t->tellOthers = m;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
-/* Starts a motion at a chosen frame, or lets it run on if it is already playing. File 1 only (File 2 has its own).
-   File 1 only. */
+#ifdef VERSION_F2
+#include "actor_f2.h"
+static inline s32 IdS32(s32 x) { return x; }
+
+/* Returns 1 when the actor has a target no more than a hundred units above it, without any of the flags 0x8DC8 and with
+   a score (0xC00) of at least 4000, and is in neither action 0 nor 2; otherwise 0.
+   File 2 only. */
+static s32 Zombie_CanAttackTarget(ActorF2 *a) {
+    ActorF2 *target;
+
+    target = a->target;
+    if (target == NULL) {
+        return 0;
+    }
+    if (*(s16 *)(a->targetIndex * 2 + (a->unkC42 * 0x14 + IdS32((s32)a)) + 0xC00) < 0xFA0) {
+        return 0;
+    }
+    if (a->act[0] == 0) {
+        return 0;
+    }
+    if (a->act[0] == 2) {
+        return 0;
+    }
+    if ((s32)(100.0f + a->pos[1]) < (s32)target->pos[1]) {
+        return 0;
+    }
+    return (s8)!((target->unkBB8 & 0x8DC8) != 0);
+}
+
+/* Returns 1 when the zombie may attack its target and has started the action that suits where the target is;
+   otherwise 0.
+   File 2 only. */
+s32 f2_func_00687AD0(ActorF2 *a) {
+    if (Zombie_CanAttackTarget(a) && Zombie_ChooseActionByTargetHeight((Thing *)a)) {
+        return 1;
+    }
+    return 0;
+}
+#endif
+
+#ifdef VERSION_F2
+void func_00688410(Thing *t);
+void func_0057CD80(Thing *t, s16 motion, s32 track, f32 start, f32 blend);
+void Enemy_StartMotionLayers(Thing *t, s16 motion, f32 start, f32 blend);
+#endif
+/* Starts a motion at a chosen frame, or lets it run on if it is already playing.
+   Both games. */
 void Zombie_SetMotionFromFrame(Thing *t, s32 motion, s8 mode, f32 start) {
     f32 blend = 10.0f * (f32)gFrameStep;
     s16 cur = t->motion;
 
     if (cur != motion) {
+#ifdef VERSION_F2
+        if (t->act[0] == 2) {
+            if (t->act[1] == 10) {
+                blend = 0.0f;
+            }
+        } else if (t->act[0] == 5) {
+            if (t->act[1] == 10) {
+                blend = 0.0f;
+            }
+        } else if (motion == 0x1B) {
+            blend = 6.0f;
+        }
+        if (blend != 0.0f) {
+            func_00688410(t);
+        }
+        switch (mode) {
+        case 1:
+            func_0057CD80(t, motion, 1, start, blend);
+            break;
+        default:
+            Enemy_StartMotionLayers(t, motion, start, blend);
+            break;
+        }
+#else
         if (t->act[0] == 2) {
             if (t->act[1] == 10) {
                 blend = 0.0f;
@@ -603,6 +671,7 @@ void Zombie_SetMotionFromFrame(Thing *t, s32 motion, s8 mode, f32 start) {
             configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, motion, start, blend);
             break;
         }
+#endif
     } else {
         tick_actor_animation_tracks_candidate(t, 1.0f);
     }

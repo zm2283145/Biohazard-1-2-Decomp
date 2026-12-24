@@ -566,3 +566,42 @@ void func_00703710(Npc *n) {
 s32 func_00708350(Thing *t) {
     return Enemy_IsRunByThisMachine(t);
 }
+
+#include "actord.h"
+
+s32 Char_CheckReload(DrawObjFull *o);
+void Char_RunAction(ActorD *a);
+void Char_StartMotion(DrawObjFull *o, s16 id, f32 a, f32 b);
+void activate_actor_animation_track_banks(ActorD *a);
+void serialize_actor_state_message_candidate(DrawObjFull *o, u8 kind);
+
+/* Tells whether the player breaks off its action: when the zone and idle checks or the reload check start another
+   one, or, once its motion passed its mark, when a control in mask 0xF3F is held: it then starts action 1 (sub-step
+   1) with motion 0x2050 and tells the others.
+   File 2 only. */
+s32 func_00555E80(DrawObjFull *o) {
+    if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
+        return 1;
+    }
+    if (o->type == 0 && Char_CheckReload(o)) {
+        return 1;
+    }
+    if (o->motionPassed & 0x80) {
+        if (o->ctrl.cur & 0xF3F) {
+            o->motionPassed |= 0x20;
+            o->motionKind = 0;
+            o->unk548 &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks((ActorD *)o);
+            serialize_actor_state_message_candidate(o, 1);
+            Char_RunAction((ActorD *)o);
+            return 1;
+        }
+    }
+    return 0;
+}

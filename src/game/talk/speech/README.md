@@ -12,7 +12,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `Talk_CheckInput` | Whether our player p asks for an ad-lib this frame (L2 or a right-stick direction), and which (the second set while R1 is held; online, not the 0x82 one) |
+| `Talk_CheckInput` |  |
 | `Talk_Update` | Each frame: our player (online: each) asks to talk or not (a computer partner by its unk1098), then the kind-3 entries, every character's talking, and the ... |
 | `Talk_FindTalker` | The one talking (which: 1 the player, 2 the NPC) as model, when its 0xDC7 >= 0 is a |
 | `S32Val` | Read through a call so the value is added last |

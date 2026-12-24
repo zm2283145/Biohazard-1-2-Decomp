@@ -126,3 +126,59 @@ void func_006F5C50(ActorF2 *a) {
         break;
     }
 }
+
+extern void *D_24B2EC;
+
+/* Returns 0 while the player record in D_24B2C4 is in play and not busy, else 1; for a record whose type is not 0 or
+   1, 1 when the actor's byte at 0xC4A is 0. Caterpillar_ShouldDropTarget is the same function with another gp
+   pointer.
+   File 2 only. */
+s32 func_006FFC20(ActorF2 *a) {
+    ActorF2 *player;
+
+    player = D_24B2C4;
+    switch (player->type) {
+    case 0:
+    case 1:
+        if (Char_IsOutOfGame(player, 0) == 0) {
+            player = D_24B2C4;
+            if (!(player->unkBB8 & 0x400)) {
+                if (player->motionKind != 0xA && !(player->unkBB8 & 8)) {
+                    break;
+                }
+            }
+        }
+        return 1;
+    default:
+        if (a->unkC4A == 0) {
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+
+/* Returns 1 when the player record in D_24B2EC is in play and not busy, or the actor's byte at 0xC4A when that
+   record's type is not 0 or 1. Caterpillar_CanKeepTarget is the same function with another gp pointer.
+   File 2 only. */
+u8 func_00705B40(ActorF2 *a) {
+    ActorF2 *player;
+
+    player = D_24B2EC;
+    switch (player->type) {
+    case 0:
+    case 1:
+        if (Char_IsOutOfGame(player, 0) == 0) {
+            player = D_24B2EC;
+            if (!(player->unkBB8 & 0x400)) {
+                if (player->motionKind != 0xA && !(player->unkBB8 & 8)) {
+                    return 1;
+                }
+            }
+        }
+        break;
+    default:
+        return a->unkC4A;
+    }
+    return 0;
+}

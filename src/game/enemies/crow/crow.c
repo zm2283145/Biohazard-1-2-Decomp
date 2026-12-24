@@ -493,13 +493,22 @@ s32 Crow_TargetContactActor(Thing *o) {
 
 /* Action 3, hurt: raises the hurt flag of its set and runs the step from the table.
    File 1 only. */
+#ifdef VERSION_F2
+extern void (*D_0071A1E0[])(Thing *t);
+extern void (*D_0071A200[])(Thing *t);
+void Crow_StartActionF2(Thing *t, s32 act, s32 step);
+#endif
 void Crow_RunHurtAction(Thing *t) {
     gEnemySets[t->set].dead |= 0x10;
+#ifdef VERSION_F2
+    D_0071A1E0[t->act[1]](t);
+#else
     jtbl_006D8000[t->act[1]](t);
+#endif
 }
 
 /* Action 3, step 0: plays motion 0x10, then takes to the air (action 1, step 8) with motion 7 from frame 20.
-   File 1 only. */
+   Both games. */
 void Crow_TakeOffAfterHitStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
@@ -510,7 +519,11 @@ void Crow_TakeOffAfterHitStep(Thing *t) {
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             Crow_SetMotion(t, 7, 20.0f);
             activate_actor_animation_track_banks(t);
+#ifdef VERSION_F2
+            Crow_StartActionF2(t, 1, 8);
+#else
             Crow_StartAction(t, 1, 8);
+#endif
         }
         break;
     }
@@ -578,7 +591,11 @@ void Crow_LieStep(Thing *t) {
 /* Action 5, away: runs the step from the table.
    File 1 only. */
 void Crow_Waiting(Thing *t) {
+#ifdef VERSION_F2
+    D_0071A200[t->act[1]](t);
+#else
     jtbl_006D8020[t->act[1]](t);
+#endif
 }
 
 /* Action 5, steps 0 and 1: hidden until its set starts, then flies in circles with motion 7, turning at the rate its

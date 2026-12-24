@@ -47,7 +47,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_FollowPendingTargetF2` | File 2's copy of Enemy_FollowPendingTarget |
 | `Enemy_HasActionTwoFlag` | Tells whether an enemy in action 2 has the flag its type tests |
 | `Enemy_CopyPoseAndAdvanceStep` | Starts the next step of one enemy with the position and angles of another, and writes the position to its enemy set |
-| `Enemy_FindFirstPlayerInPlay` | Returns the first of the four players listed for the enemy that is in play and neither dead nor fading out, or 0 |
 | `Enemy_SetFullColour` | Sets the enemy's colour to full white at full opacity |
 | `Enemy_CountKillForPlayer` | Counts a kill for a player when it is asked to and the enemy is not marked as exempt: adds one, up to 100, to the player's count, taking the killer from the ... |
 | `func_00615D30` | Clears the enemy's hidden step and its set's, and tells the other players: event 0x32, or with the flag set the nearest route point as its goal and event 0x1E |
@@ -90,6 +89,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_UnpackInterest` | Reads a given number of 13-bit values from the bit stream into one row of the enemy's interest table and returns where the stream ends |
 | `Enemy_ZeroHandlerC` | Reject a saved pose for types that do not slide |
 | `Enemy_EmptyHandlerD` | Do nothing for types without a slide |
+| `func_006EB720` | Writes the enemy's whole state as Enemy_WriteAllFieldsMsg does, with byte 0xD93 in the set's byte 0x39 in place of its posture, and the set's bytes 0x43, 0x45 ... |
+| `func_006EB9E0` | The same as func_006EB720 without the set's byte 0x39 in the message |
 
 ### [common_update_3.c](common_update_3.c)
 
@@ -114,6 +115,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_UpdateRouteGoal` | Moves the enemy along a route of the given group (any group when it is set to follow any): from the node at its feet when restarting, else on to the next node ... |
 | `Enemy_UpdateChaseGoal` | Keeps the enemy on its way to its target |
 | `Enemy_StartSetTimerByDifficulty` | Sets the timer of the enemy's set to one of eight values from the table of difficulty and enemy type, picked at random |
+| `Enemy_FindNextRouteDoorPose` | When the enemy's route of rooms leads out of the room it is in, gives the door it takes, and the frame and place to go through it from, and returns 1; 0 ... |
 
 ### [enemy_floor_slope_and_attacker.c](enemy_floor_slope_and_attacker.c)
 

@@ -1656,3 +1656,55 @@ void apply_auxiliary_actor_descriptor(NpcMsg *msg) {
         }
     }
 }
+
+typedef struct {
+    u8 kind;
+    u8 size;
+    u8 unk2;
+    u8 unk3;
+    u16 id;
+    u8 a;
+    u8 b;
+    u8 pad8[4];
+    f32 pos[3];
+    u8 tail[0x10];
+} AuxMsg8;
+
+void publish_zero_actor_transition_payload_candidate(s32 slot);
+
+#ifdef VERSION_F2
+#define SAME_BYTE3(a, b) ((a)->unk2[1] == (b)->unk2[1])
+#else
+#define SAME_BYTE3(a, b) 1
+#endif
+
+#pragma push
+#pragma optimization_level 4
+/* Sends the descriptor's position and id with two parameter bytes as message 9 (type 8), then publishes the actor
+   transition for the record carrying the same id.
+   Both games. */
+void route_auxiliary_descriptor_room_and_parameter_type_eight_message(ThingRec *d, u8 a, u8 b) {
+    AuxMsg8 m;
+    s32 i;
+
+    m.unk3 = 0;
+    m.unk2 = 0;
+    m.kind = 8;
+    m.size = 0x1C;
+    m.pos[0] = d->pos.x;
+    m.pos[1] = d->pos.y;
+    m.pos[2] = d->pos.z;
+    m.id = d->model;
+    d->unk21 = b;
+    m.b = b;
+    d->room = a;
+    m.a = a;
+    func_001AF000(9, (NetMsg *)&m, 0, 4);
+    for (i = 0; i < 64; i++) {
+        if (d->model == ((ThingRec *)D_003614F0)[i].model && SAME_BYTE3(d, &((ThingRec *)D_003614F0)[i])) {
+            publish_zero_actor_transition_payload_candidate(i);
+            return;
+        }
+    }
+}
+#pragma pop

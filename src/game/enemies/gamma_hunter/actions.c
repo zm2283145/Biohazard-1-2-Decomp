@@ -142,9 +142,8 @@ static inline f32 Gamma_F32Val(f32 v) {
     return v;
 }
 
-#ifdef VERSION_F1
 /* Scales and rotates rootMove into vel for the active action/step and advances pos.
-   File 1 only. */
+   Both games. */
 // src: BEHAVIOUR (root-motion step)
 void GammaHunter_ApplyRootMotion(Thing *t) {
     f32 py;
@@ -158,9 +157,11 @@ void GammaHunter_ApplyRootMotion(Thing *t) {
     if (t->act[0] == 1 && t->act[1] == 6) {
         flmatMakeScale(scaleMat, 1.0f, scaleTbl.s[t->unkC37][0], scaleTbl.s[t->unkC37][1]);
         flmatMul33_2(rotMat, scaleMat);
+#ifndef VERSION_F2 /* File 2 does not stretch step 7 */
     } else if (t->act[0] == 1 && t->act[1] == 7) {
         flmatMakeScale(scaleMat, 1.0f, 2.5f, 1.0f);
         flmatMul33_2(rotMat, scaleMat);
+#endif
     } else if (t->act[0] == 2 && t->act[1] == 0) {
         flmatMakeScale(scaleMat, 1.0f, t->unkC40, 1.0f);
         flmatMul33_2(rotMat, scaleMat);
@@ -179,8 +180,6 @@ void GammaHunter_ApplyRootMotion(Thing *t) {
     pz = Gamma_F32Val(t->pos[2]);
     t->pos[2] = pz + t->vel[2];
 }
-
-#endif
 
 /* Probes floor and water surfaces below the hunter and updates its water posture and collision sphere.
    File 1 only. */

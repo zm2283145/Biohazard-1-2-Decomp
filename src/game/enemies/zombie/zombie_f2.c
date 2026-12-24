@@ -1123,3 +1123,55 @@ void Zombie_WalkOutOfDoor(Thing *t) {
 void Zombie_ReturnToRoom(Thing *t) {
     jtbl_007267A0[t->act[1]](t);
 }
+
+extern f32 gEnemySpeeds[][3];
+
+void Enemy_UpdateRouteGoal(ActorD *a, s32 mode, s8 slot);
+
+/* Action 1, the walk: walks its route at its speed until its timer runs out (then idles); once it notices a target it
+   waits a random time and goes to watch it, else walks on. As the alpha hunter's AlphaHunter_Roam, but it shows
+   itself and keeps to its route while it waits.
+   File 2 only. */
+void Enemy45_WalkRoute(ActorD *a) {
+    s16 left;
+    s16 wait;
+
+    a->visible = 1;
+    switch (a->act[2]) {
+    case 0:
+        a->act[2]++;
+        func_005E94F0(a, 1, 0);
+        activate_actor_animation_track_banks(a);
+        Enemy_UpdateRouteGoal(a, 0, a->unkBB5);
+        break;
+    case 1:
+        left = a->timer1 - 1;
+        a->timer1 = left;
+        if (left <= 0) {
+            Enemy45_GoIdle(a);
+        } else {
+            Enemy_UpdateRouteGoal(a, 1, a->unkBB5);
+            Enemy_TurnTowardPoint(a, a->unkC60, a->unkBF6);
+            if (Thing_PickTarget(a, 0xFA) != 0) {
+                a->act[2]++;
+                a->timer0 = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(a->unkCA2);
+            }
+        }
+        tick_actor_animation_tracks_candidate(a, gEnemySpeeds[a->unkBB8.byte[1]][0]);
+        break;
+    case 2:
+        wait = a->timer0 - 1;
+        a->timer0 = wait;
+        if (wait <= 0) {
+            if (Thing_PickTarget(a, 0xFA) != 0) {
+                Enemy45_GoWatchTarget((Thing *)a);
+            } else {
+                a->act[2] = 1;
+            }
+        }
+        Enemy_UpdateRouteGoal(a, 1, a->unkBB5);
+        Enemy_TurnTowardPoint(a, a->unkC60, a->unkBF6);
+        tick_actor_animation_tracks_candidate(a, gEnemySpeeds[a->unkBB8.byte[1]][0]);
+        break;
+    }
+}

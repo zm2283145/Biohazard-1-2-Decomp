@@ -130,18 +130,19 @@ void RegisLicker_Update(Thing *t) {
 #endif
 }
 
-#ifdef VERSION_F1
-/* Action 4, step 0 (File 1). Falls: plays motions 0x12, 0x13 and 0x10 in turn (the last one on the floor), then
-   starts action 4, step 1. In room 0x23 of scenario 2 it first sets event flag 0x12E.
-   File 1 only. */
+/* Action 4, step 0. Falls: plays motions 0x12, 0x13 and 0x10 in turn (the last one on the floor), then
+   starts action 4, step 1. In File 1 room 0x23 of scenario 2 it first sets event flag 0x12E.
+   Both games. */
 void RegisLicker_FallToFloorStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         RegisLicker_StartMotion(t, 0x12, 0.0f);
+#ifndef VERSION_F2
         if (gOptionsScenario[0] == 2 && gOptionsScenario[1] == 0x23 && !(gEventFlags[9] & 0x4000)) {
             EvFlag_PutAsOurs(0x12E, 1);
         }
+#endif
         break;
     case 1:
         if ((s8)tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
@@ -169,4 +170,3 @@ void RegisLicker_FallToFloorStep(Thing *t) {
         break;
     }
 }
-#endif

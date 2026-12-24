@@ -39,15 +39,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `condition_compare_actor_signed_dcc_word` | Compares a word at 0xDCC of an actor with the condition's value, by the condition's operator |
 | `condition_compare_unbounded_byte_bank` | Tests a flag in the byte bank and compares it with the condition's value |
 
-### [conditions_f1.c](conditions_f1.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `AddHealthBand` | Adds the health band to a status class: nothing under 2 percent, then 3, 6 or 9 from 2, 20 and 50 percent |
-| `pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate` | Packs the actor's counter class (thresholds 300 and 700), health class (thresholds 2, 20 and 50) and status bits into one value |
-
 ### [conditions_f2.c](conditions_f2.c)
 
 **File 2 only.**
@@ -124,8 +115,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_005CCA80` | Talk condition: whether the distance to another character in the speaker's room compares with 800 units as `not` says; the other way round when val is 0 |
 | `func_005CCC30` | Talk condition: whether the distance to another character in the speaker's room compares with 200 units as `not` says; the other way round when val is 0 |
 
-Drafts that do not match the game yet: `pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate`.
-
 ### [conditions_5_f2.c](conditions_5_f2.c)
 
 **File 2 only.**
@@ -135,5 +124,12 @@ Drafts that do not match the game yet: `pack_actor_health_d14_and_ba0_status_wit
 | `check_health_percent_condition` | Script condition: compares the actor's health percentage with the record's value by the record's operator (equal, not equal, less, greater, at most, at least) |
 | `check_target_health_condition` | Script condition: compares the health percentage of the character the actor talks to (a player by its place, or an NPC) with the record's value by the record's ... |
 | `check_visible_actor_count_condition` | Script condition: counts the visible actors in the list that are not flagged 1 and compares the count with the record's value by the record's operator |
+
+### [pack_actor_health_status.c](pack_actor_health_status.c)
+
+| Function | What it does |
+|---|---|
+| `AddHealthBand` | Adds the health band to a status class: nothing under 2 percent, then 3, 6 or 9 from 2, 20 and 50 percent |
+| `pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate` | Packs the actor's counter class (thresholds 300 and 700), health class (thresholds 2, 20 and 50) and status bits into one value |
 
 Made by `tools/signs.py`.

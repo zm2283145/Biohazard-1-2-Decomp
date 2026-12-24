@@ -3484,9 +3484,16 @@ void periodically_serialize_selected_actor_substate_set_candidate(DrawObjFull *o
     }
 }
 
+#ifdef VERSION_F2
+void func_0063AB00(DrawObjFull *o);
+#define increment_actor_counter_d28_unless_disabled func_0063AB00
+void func_005C8A00(DrawObjFull *o);
+void func_00638EE0(DrawObjFull *o);
+extern void (*D_006DEC90[])(DrawObjFull *o);
+#endif
 /* A player's frame: the position and angles before the move kept, controls and the action's
    step (for those we run), then the after-step, breathing and 0xBA0 & 0x80's set_head_node_height_by_mode.
-   File 1 only. */
+   Both games. */
 void Player_Step(DrawObjFull *o) {
     sample_actor_surface_height_type81_candidate(o);
     Char_UpdateFloor(o);
@@ -3497,7 +3504,11 @@ void Player_Step(DrawObjFull *o) {
     if (o->type != 0 || (D_0048BF88[0] == 0 && (is_session_submode_1_or_2() != 1 || o->kind == gGamePlayerNo[0]))) {
         D_0023BF14 = o->act[0];
         D_0023BF10 = o->act[1];
+#ifdef VERSION_F2
+        func_005C8A00(o);
+#else
         func_005C41A0(o);
+#endif
         Char_UpdateBleedPoison(o);
         Char_CheckDeath(o);
         Char_TakePendingHit(o);
@@ -3507,15 +3518,29 @@ void Player_Step(DrawObjFull *o) {
         if (o->type == 0) {
             Char_StartReaction(o);
             Player_SetStickButtons(o);
+#ifdef VERSION_F2
+            if (Char_HandleJointRequest(o)) {
+                Char_CheckZonesAndIdle(o);
+            } else
+#else
             Char_HandleJointRequest(o);
+#endif
             if (is_locally_controlled_actor(o) == 1) {
                 if (D_0048BF7E[0] == 0) {
+#ifdef VERSION_F2
+                    D_006DEC90[o->act[0]](o);
+#else
                     jtbl_006DEC90[o->act[0]](o);
+#endif
                 } else {
                     Char_CheckZonesAndIdle(o);
                 }
             } else {
+#ifdef VERSION_F2
+                D_006DEC90[o->act[0]](o);
+#else
                 jtbl_006DEC90[o->act[0]](o);
+#endif
             }
             if (o->act[0] != D_0023BF14 || o->act[1] != D_0023BF10 || o->act[2] == 0xFF) {
                 if (o->act[2] == 0xFF) {
@@ -3534,10 +3559,14 @@ void Player_Step(DrawObjFull *o) {
                     break;
                 }
             }
+#ifdef VERSION_F2
+            func_00638EE0(o);
+#else
             periodically_serialize_selected_actor_substate_set_candidate(o);
+#endif
         }
     }
-    o->status &= ~0x800000;
+    o->status &= ~VER(0x800000, 0x2000);
     o->flags &= ~0x10100;
     if (is_session_submode_1_or_2() == 1) {
         if (o->room == gOptions.room || D_0048BF88[0] != 0) {
@@ -3551,7 +3580,7 @@ void Player_Step(DrawObjFull *o) {
         o->flags &= ~0x100;
     }
     Char_Breathe(o, 1.0f);
-    if (o->status & 0x80) {
+    if (o->status & VER(0x80, 0x20)) {
         set_head_node_height_by_mode(o, 3);
     }
 }

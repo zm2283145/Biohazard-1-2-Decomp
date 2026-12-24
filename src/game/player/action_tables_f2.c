@@ -218,7 +218,7 @@ CharStep jtbl_006DED10[226] = {
     Char_StepReleasePair,
     play_visual36_descriptors125_126,
     play_visual37_descriptorf6,
-    func_0060C890,
+    play_visual3f_motion2034_and_emit_sound,
     func_0060ED50,
     func_0060EF00,
     Char_StepStand,

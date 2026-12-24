@@ -844,7 +844,8 @@ Effect_StartPairAtPoint = 0x005B3980; // type:func
 Effect_LinkRandomPairToActor = 0x005B3B70; // type:func
 // src: BEHAVIOUR Starts effect 0x8B at one actor's position, turned to the other actor's heading, and links it to both actors.
 Effect_LinkTurnedToActor = 0x005B3E00; // type:func
-f2_func_005B92F0 = 0x005B92F0; // type:func
+// src: BEHAVIOUR File 1's Crow_Waiting: runs step act[1] of D_0071A200 (twin-a)
+Crow_Waiting = 0x005B92F0; // type:func
 // src: BEHAVIOUR rotation matrix for three angles, 0x10000 to a turn (call sites: not_sorted_yet_39_f2.c,player_41_f2.c) (review-17)
 Actor_BuildRotationFromTurns = 0x005BA2B0; // type:func
 variant_f_motion0_boundary_count = 0x005BAA60; // type:func
@@ -5855,3 +5856,69 @@ D_0023BDF0 = 0x0024AFA8;
 D_00386AD0 = 0x00388250;
 D_0023A950 = 0x00249838;
 D_007209A8 = 0x00767018;
+// src: BEHAVIOUR File 1's RegisLicker_RunDownAction: unhittable, flags 0x301, runs step act[1] of jtbl_249788 (twin-a)
+RegisLicker_RunDownAction = 0x00584E10; // type:func
+// src: BEHAVIOUR File 1's RegisLicker_FallToFloorStep, entry 0 of jtbl_249788 (twin-a)
+RegisLicker_FallToFloorStep = 0x00584E50; // type:func
+// src: BEHAVIOUR File 1's Crow_RunHurtAction: sets bit 0x10 of its set's dead byte and runs step act[1] of D_0071A1E0 (twin-a)
+Crow_RunHurtAction = 0x005B84D0; // type:func
+// src: BEHAVIOUR File 1's Crow_TakeOffAfterHitStep, entry 0 of D_0071A1E0 (twin-a)
+Crow_TakeOffAfterHitStep = 0x005B8520; // type:func
+Crow_Down = 0x005B8FD0; // type:func
+Crow_LieStep = 0x005B9010; // type:func
+// src: BEHAVIOUR File 1's Crow_CircleStep, entries 0 and 1 of D_0071A200 (twin-a)
+Crow_CircleStep = 0x005B9310; // type:func
+// src: BEHAVIOUR entry 0 of jtbl_0071A330: File 1's Effect_PlaceOnOwnerJoint, shown at once at height 10 (twin-a)
+Effect_PlaceOnOwnerJoint = 0x005BD7F0; // type:func
+AlphaHunter_SetStepTimers = 0x005F0DD0; // type:func
+D_0023AB1C = 0x00249B04;
+D_0023AB20 = 0x00249B08;
+D_0047092C = 0x0047507C;
+ItemObj_UpdateGlint = 0x005663B0; // type:func
+GammaHunter_ApplyRootMotion = 0x00582A40; // type:func
+InteractionJob_ResumeOrCancel = 0x005901D0; // type:func
+service_deferred_actor_cleanup_and_sixteen_scripted_interactions_candidate = 0x005A8A90; // type:func
+create_delayed_sample_effect = 0x005AF1F0; // type:func
+TentacleTip_DropAndEnterRoom = 0x005BC1F0; // type:func
+Players_SetUpFromBootInfo = 0x005BEBF0; // type:func
+MsgPlay_StartDueCues = 0x005C3440; // type:func
+func_005C1060 = 0x005C58F0; // type:func
+AlphaHunter_Update = 0x005EA0E0; // type:func
+play_visual3f_motion2034_and_emit_sound = 0x0060C890; // type:func
+Enemy_ScoreTargetInView = 0x006133F0; // type:func
+Char_CheckStandActions = 0x00620210; // type:func
+Players_RoomStart = 0x006402B0; // type:func
+Player_Step = 0x00640410; // type:func
+GMutant_Init = 0x00667560; // type:func
+GMutant_HeavyHitSequence = 0x00668670; // type:func
+GMutant_TakeHit = 0x0066A8D0; // type:func
+GMutant_RunPendingCues = 0x0066B020; // type:func
+Zombie_WalkRouteTurnTimer = 0x00675A60; // type:func
+Zombie_ReactToHit = 0x00685F50; // type:func
+GiantBee_PickAttackNearPoint = 0x006AA0B0; // type:func
+Enemy_PickBestPlayer = 0x00612410; // type:func
+Zone_Trigger = 0x005AE270; // type:func
+jtbl_23A930 = 0x00249818;
+D_0023A948 = 0x00249830;
+D_0023ACF8 = 0x00249D30;
+D_0023AD08 = 0x00249D40;
+D_0023AD28 = 0x00249D58;
+D_0023BEE0 = 0x0024B130;
+D_0023BEEC = 0x0024B144;
+D_0023BEF0 = 0x0024B148;
+D_0023BEF4 = 0x0024B14C;
+D_0023BEF8 = 0x0024B150;
+D_0023BEFC = 0x0024B154;
+D_0023BF00 = 0x0024B158;
+D_0023BF04 = 0x0024B15C;
+D_0023BF08 = 0x0024B160;
+D_0023BF10 = 0x0024B168;
+D_0023BF14 = 0x0024B16C;
+D_006D56A2 = 0x00717592;
+D_006D7DB0 = 0x00719D30;
+D_006DAE10 = 0x0071CE58;
+D_006DAE20 = 0x0071CE80;
+D_006DC770 = 0x0071E300;
+D_006E0650 = 0x007213B0;
+D_006E065E = 0x007213BE;
+D_0071A060 = 0x00760660;

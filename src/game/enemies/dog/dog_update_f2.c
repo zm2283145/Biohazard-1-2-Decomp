@@ -156,3 +156,65 @@ void Dog_ChooseByDistance(Thing *t) {
     }
 }
 
+typedef struct {
+    u8 thing[0xC0];
+    f32 vel[3];
+    u8 padCC[0xCF0 - 0xCC];
+    u8 slots[0x10];
+} DogF2Slots;
+
+void Char_RotatedDisplacement(DrawObjFull *a);
+extern void (*D_007186C0[])(Thing *);
+extern u8 D_00718718[];
+void func_0058B640(Thing *t);
+void func_0058D640(Thing *t);
+s32 func_0058D7B0(Thing *t);
+void func_0058DAC0(Thing *t);
+
+/* Dog_Update's copy for another enemy (its hit, timers and step tables are its own: func_0058D7B0, func_0058D640,
+   D_007186C0): no slope pitch, a call to func_0058DAC0 before its action, and while it lies (posture not 0) it is
+   kept still and cannot be hit.
+   File 2 only. */
+void func_0058B640(Thing *t) {
+    DogF2Slots *dog = (DogF2Slots *)t;
+    s32 result;
+
+    *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
+    *(Rot4 *)t->prevRot = *(Rot4 *)t->rot;
+    t->moveFlags = 0x10;
+    t->noFloor = 0;
+    t->unkC82 = 0;
+    t->noHitTimer = 0;
+    t->tellOthers = 0;
+    t->enemyFlags &= ~0x2100;
+    Thing_UpdateTargetRelation(t, t->target);
+    Enemy_DecayKnockDown(t);
+    if (t->hitPending != 0) {
+        result = func_0058D7B0(t) & 0xFF;
+        if (result != 0) {
+            if (result == 1) {
+                func_0058D640(t);
+            }
+            conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 2);
+        }
+    }
+    if (t->hp <= 0) {
+        t->enemyFlags |= 0x201;
+    } else {
+        t->enemyFlags &= ~0x201;
+    }
+    t->unkC29 = t->posture;
+    func_0058DAC0(t);
+    D_007186C0[t->act[0]](t);
+    if (t->unkC82 == 0) {
+        Char_RotatedDisplacement((DrawObjFull *)t);
+    }
+    enqueue_work_pointer_with_tags2_7(t);
+    Enemy_RunKnockbacks(t, D_00718718, dog->slots);
+    if (t->posture != 0) {
+        t->moveFlags |= 4;
+        t->noHitTimer = 0xFF;
+        t->enemyFlags |= 0x201;
+    }
+    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
+}

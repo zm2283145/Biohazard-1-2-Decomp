@@ -454,49 +454,6 @@ void GiantBee_PickAttackOrMove(Thing *t) {
     t->tellOthers = 1;
 }
 
-/* Chooses the next action of the bee type that stays near one point: attacks a target in reach in one of two ways
-   (not a player in a state it leaves alone), otherwise hovers, or flies on one time in 4.
-   File 1 only. */
-void GiantBee_PickAttackNearPoint(Thing *t) {
-    DrawObjFull *target;
-    s32 code;
-
-    if (Thing_PickTarget(t, 250) == 0) {
-        GiantBee_StartAction(t, 1, 0xE);
-        return;
-    }
-    target = t->target;
-    code = (s8)select_interaction_response_code_from_actor_policy_and_contact_candidate(t, 0x10000, 0x18, 400.0f);
-    switch (code) {
-    case 4:
-        if ((target->status & 0x02000178) || target->act[0] == 5) {
-            t->act[0] = 1;
-            t->act[1] = 0xE;
-        } else {
-            t->act[0] = 2;
-            if (random_number(1) & 1) {
-                t->act[1] = 0;
-            } else {
-                t->act[1] = 1;
-            }
-        }
-        break;
-    case 1:
-    case 2:
-    case 3:
-    default:
-        if (random_number(1) & 3) {
-            t->act[0] = 1;
-            t->act[1] = 0xE;
-        } else {
-            t->act[0] = 1;
-            t->act[1] = 0xF;
-        }
-        break;
-    }
-    GiantBee_SetStepTimers(t);
-    t->tellOthers = 1;
-}
 
 /* Does nothing: all that is left of it is a read of the bee's step.
    File 1 only. */

@@ -39,25 +39,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `AlphaHunter_RunEntranceAction` | Action 7 (entrance): runs the current step |
 | `AlphaHunter_RunResetAction` | Action 10 (reset): runs the current step |
 
-### [alpha_hunter_2.c](alpha_hunter_2.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `BitSet` | Whether flag `bit` of a word is set |
-| `AlphaHunter_Roam` | Action 1, step 1 |
-| `AlphaHunter_ChaseTarget` | Action 1, step 3 |
-| `AlphaHunter_ApproachTarget` | Action 1, step 4 |
-| `AlphaHunter_HopForward` | Action 1, step 6 |
-| `AlphaHunter_TurnAroundStep1` | Action 2, step 1 |
-| `AlphaHunter_TurnAroundStep3` | Action 2, step 3 |
-| `AlphaHunter_TurnAroundStep5` | Action 2, step 5 |
-| `AlphaHunter_RecoverFromHit` | Action 3, step 2 |
-| `AlphaHunter_FadeOutAndRelocate` | Action 4, step 4 |
-| `AlphaHunter_AppearAfterDelay` | Action 10, step 2 |
-| `AlphaHunter_WaitForEventFlag` | Action 10, step 3 |
-
 ### [alpha_hunter_f2.c](alpha_hunter_f2.c)
 
 **File 2 only.**
@@ -85,6 +66,32 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `AlphaHunter_RunResetActionF2` | Action 10 (reset): clears the actor's state byte (what it records is unknown, see unknowns.tsv) and runs the current step |
 | `AlphaHunter_ResetStep` | One-shot entry state: hides the actor, copies three bytes of its enemy set into its own fields, restarts its motion, looks up its route node and switches to ... |
 | `AlphaHunter_SetMotion` | Starts motion `motion` with a 10 frame blend (none when going from action 5 step 5 to motion 4) unless it is already the actor's motion, in which case it only ... |
+| `AlphaHunter_InitF2` | Sets the alpha hunter up in File 2: as File 1's AlphaHunter_Init, but it starts off the floor and settles on it only when it starts idling, sets two more bytes ... |
+| `AlphaHunter_LieDownPosture2F2` | Lying step with posture 2: step 0 plays motion 0xF; step 1 holds it until the enemy set's timer reads 0xFF, then refills its health from the set's maximum and ... |
+
+### [alpha_hunter_2.c](alpha_hunter_2.c)
+
+| Function | What it does |
+|---|---|
+| `BitSet` | Whether flag `bit` of a word is set |
+| `AlphaHunter_Roam` | Action 1, step 1 |
+| `AlphaHunter_ChaseTarget` | Action 1, step 3 |
+| `AlphaHunter_HopForward` | Action 1, step 6 |
+| `AlphaHunter_TurnAroundStep1` | Action 2, step 1 |
+| `AlphaHunter_TurnAroundStep3` | Action 2, step 3 |
+| `AlphaHunter_TurnAroundStep5` | Action 2, step 5 |
+| `AlphaHunter_RecoverFromHit` | Action 3, step 2 |
+| `AlphaHunter_HopFromHit` | Step 3 of the hurt action: turns to face whoever hit it (partner), or away from them when the hit landed behind (hitWhere), and hops away from them at 5 units ... |
+| `AlphaHunter_HopFromHitThenKnockDown` | Step 7 of the hurt action: the same hop, kept from being hit again (enemyFlags bit 0), ending in step 5 of the hurt action (AlphaHunter_KnockedDown) |
+| `AlphaHunter_FadeOutAndRelocate` | Action 4, step 4 |
+| `AlphaHunter_WaitForEventFlag` | Action 10, step 3 |
+
+### [alpha_hunter_approach.c](alpha_hunter_approach.c)
+
+| Function | What it does |
+|---|---|
+| `AlphaHunter_ApproachTarget` | Action 1, step 4 |
+| `AlphaHunter_AppearAfterDelay` | Action 10, step 2 |
 
 ### [alpha_hunter_choose_action_f2.c](alpha_hunter_choose_action_f2.c)
 
@@ -161,7 +168,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `AlphaHunter_GetUpPosture2` | Plays motions 0xF and 0x10 (the second replaces the first at once) with the counters cleared, then returns the actor to action 1, step 0 |
 | `AlphaHunter_GetUpPosture1` | The same with motions 0xE and 0x11, with posture 1 instead of 2 |
 | `AlphaHunter_KnockedDown` | Starts motion 0x1D, then goes to action 4: step 4 when a flag byte of its enemy set is 1, else step 2 |
-| `AlphaHunter_TakeHit` | Answers a hit: notes the attacker and the side the hit came from, plays the hit effect, applies the damage and starts a hurt, strong hurt, down or knockback by its action; on a kill marks its enemy set dead |
 | `AlphaHunter_StartHurt` | Puts the actor in action 3: step 3 when it is in the air, else the kind of hit |
 | `AlphaHunter_StartDown` | Puts the actor in action 4 and picks its substate from its health and its saved state |
 | `AlphaHunter_Idle` | Sets a wait and starts one of two idle motions at random |
@@ -175,7 +181,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `AlphaHunter_RunMoveActionF2` | Action 1: looks for its target and runs the step |
 | `AlphaHunter_IdleF2` | Action 1, step 0 |
 | `AlphaHunter_RunAfterTargetF2` | Action 1, step 5 |
-| `AlphaHunter_BackAwayStep` | Action 1, step 8 |
 | `AlphaHunter_GetTurnToTarget` | How far a must turn to face target (0 without one) |
 | `AlphaHunter_RecoilThenRecoverOrDie` | A step of action 3 |
 | `AlphaHunter_ResumeChaseF2` | Goes back to its target: action 1, step 3 |
@@ -200,10 +205,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [hops.c](hops.c)
 
-**File 1 only.**
-
 | Function | What it does |
 |---|---|
+| `AlphaHunter_TakeHit` | Answers a hit on the alpha hunter: notes the attacker and the side the hit came from (turning round first when it was in motion 0x1C and high enough), plays ... |
+| `AlphaHunter_Update` | Runs the alpha hunter for one frame: points D_0023BEC0 at its work block, remembers where it was, answers a hit, sets its collision sphere, runs its action ... |
 | `AlphaHunter_BackHop` | Hops backward (action 1, step 7) at frame 18 with speed 20 opposite its facing direction and 32 upward, falls to the floor, plays landing motion 5, and chooses ... |
 | `AlphaHunter_TurnAndPounce` | Turns toward its target during motion 0x16, leaps forward at frame 18, lands once the jump arc and motion finish, plays recovery motion 0x17, and picks its ... |
 | `AlphaHunter_RiseAndDropIn` | Waits for its enemy set to trigger and its start delay to expire, rises upward while playing motion 4, leaps forward along its facing direction, and lands with ... |

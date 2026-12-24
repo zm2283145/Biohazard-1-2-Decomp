@@ -229,3 +229,83 @@ void SaveNotice_ReleasePicture(void) {
     release_assets_by_key_range(9728, 1);
     flCompact();
 }
+
+void AreaFade_ResetAndClearPause(void);
+extern GameState *D_0023AAD0;
+void Letterbox_Start(s32 a, s32 b);
+void LevelFade_Stop(void);
+void SaveNotice_LoadPicture(void);
+void func_001C2A50(s32 mode, s32 kind);
+s32 func_001C2E20();
+void func_001CFC50(void);
+s32 func_005D0FE0(void);
+
+/* Phase 13 in session mode 1: loads the results files and pictures, shows the results screen and the save notice,
+   fades and goes on to phase 15. File 2 also logs event 0xD while unk2A is set and starts the second fade with 5.
+   File 2 only. */
+void GamePhase_ShowResultsOnline(void) {
+    switch (D_0023AAD0->step) {
+    case 0:
+        LevelFade_Stop();
+        AreaFade_ResetAndClearPause();
+        Backdrop_Init(0);
+        Letterbox_Start(1, 1);
+        func_001CFC50();
+        if (D_0023AAD0->unk2A != 0) {
+            Log_EventRecordWithValues(0xD, 0, 0);
+        }
+        D_0023AAD0->step++;
+        break;
+    case 1:
+        ResultScreen_Init();
+        D_0023AAD0->step++;
+    case 2:
+        if (func_005D0FE0() != 0) {
+            D_0023AAD0->step++;
+            D_0023AAD0->step2 = 1;
+        }
+        break;
+    case 3:
+        if (--D_0023AAD0->step2 == 0) {
+            D_0023AAD0->step++;
+            D_0023AAD0->step2 = 1;
+        }
+        break;
+    case 4:
+        if (--D_0023AAD0->step2 == 0) {
+            SaveNotice_LoadPicture();
+            AreaFade_Start(0xA);
+            D_0023AAD0->step2 = 0xA;
+            D_0023AAD0->step++;
+        }
+        break;
+    case 5:
+        if (--D_0023AAD0->step2 == 0) {
+            func_001C2A50(2, 5);
+            D_0023AAD0->step++;
+        }
+        SaveNotice_Draw();
+        break;
+    case 6:
+        if (func_001C2E20() == 0) {
+            D_0023AAD0->step++;
+            AreaFade_Start(9);
+            D_0023AAD0->step2 = 0xA;
+        }
+        SaveNotice_Draw();
+        break;
+    case 7:
+        if (--D_0023AAD0->step2 == 0) {
+            AreaFade_ResetAndClearPause();
+            SaveNotice_ReleasePicture();
+            D_0023AAD0->step2 = 0xA;
+            D_0023AAD0->step++;
+        } else {
+            SaveNotice_Draw();
+        }
+        break;
+    case 8:
+        GamePhase_Enter(15);
+        break;
+    }
+}

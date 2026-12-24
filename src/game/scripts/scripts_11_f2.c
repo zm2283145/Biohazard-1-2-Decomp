@@ -1101,3 +1101,60 @@ void func_006DEF10(ActorF2 *a) {
     Char_SaveStart(a);
     serialize_actor_state_message_candidate(a, 3);
 }
+
+extern Thing *D_0023BFF4;
+
+/* Whether the Thanatos should let go of its target (D_0023BFF4): a player or NPC that is out of the game, has bit
+   0x400 or 8 of 0xBB8, or is in motion kind 0xA; with any other target, whether the actor's flag 0xC4A is 0.
+   Caterpillar_ShouldDropTarget for the Thanatos's target.
+   File 2 only. */
+s32 func_006D2460(ActorF2 *a) {
+    ActorF2 *t;
+
+    t = (ActorF2 *)D_0023BFF4;
+    switch (t->type) {
+    case 0:
+    case 1:
+        if (Char_IsOutOfGame((DrawObjFull *)t, 0) == 0) {
+            t = (ActorF2 *)D_0023BFF4;
+            if (!(t->unkBB8 & 0x400)) {
+                if (t->motionKind != 0xA && !(t->unkBB8 & 8)) {
+                    break;
+                }
+            }
+        }
+        return 1;
+    default:
+        if (a->unkC4A == 0) {
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+
+/* 1 while the Thanatos's target (D_0023BFF4) is a player or NPC who is in the game, without bit 0x400 or 8 of
+   0xBB8 and not in motion kind 0xA; with any other target, the actor's flag 0xC4A. Caterpillar_CanKeepTarget for the
+   Thanatos's target.
+   File 2 only. */
+u8 Thanatos_CanKeepTarget(ActorF2 *a) {
+    ActorF2 *t;
+
+    t = (ActorF2 *)D_0023BFF4;
+    switch (t->type) {
+    case 0:
+    case 1:
+        if (Char_IsOutOfGame((DrawObjFull *)t, 0) == 0) {
+            t = (ActorF2 *)D_0023BFF4;
+            if (!(t->unkBB8 & 0x400)) {
+                if (t->motionKind != 0xA && !(t->unkBB8 & 8)) {
+                    return 1;
+                }
+            }
+        }
+        break;
+    default:
+        return a->unkC4A;
+    }
+    return 0;
+}

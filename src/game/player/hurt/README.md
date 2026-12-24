@@ -21,11 +21,11 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `enter_secondary_three_forced_zero_health` | Sets up an actor forced to zero health: flags it, drops its held items and moves it to action 4 |
 | `Char_RestoreBaseMotion` | Clears the character's status (Char_Recover 3) and puts it back in action 1, step 0 with motion 0x2050 |
 | `Char_StepGetUp` | Plays the get-up motion after a fall, cut short when in danger, and returns to the idle state |
-| `Char_StepFallAndKnockDown` | Jumps up, drops to the floor, plays the landing motion with its dust and knocks the character down |
+| `Char_StepFallAndKnockDown` | Jumps up (8 a frame, falling by 3 a frame each frame; both halved at the full frame rate), drops to 40 above the floor, plays the landing motion 0x1042 with ... |
 | `Char_StepDoorHit` | Walks to the door spot, plays the door motion and applies the knock and damage on its hit frame |
 | `Char_StepSideDrop` | Turns with or against the actor in contact, plays the drop motions for its front or back and ends in substate 0x4A |
 | `Char_StepShoved` | Turns to face the actor in contact, plays the shove reaction for its side, then knocks the character down |
-| `tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candidate` |  |
+| `tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candidate` | File 2 sets move flag 0x10 too, keeps its fields 0x18 later (two fewer at 0x544) and knocks down with its own routine |
 | `Char_StepDeathFall` | Plays the fall of a character without health, then its lying motion; our own also plays a sound |
 | `delegate_terminal_actor_motion_to_directional_response_with_reverse_yaw_vector_candidate` | A player dying as if hit from behind: leaves its room, plays our own player's sound 0, sets the hit's direction to half a turn off its heading and leaves the ... |
 
@@ -72,7 +72,7 @@ Drafts that do not match the game yet: `tick_secondary_three_surface_selected_fa
 | Function | What it does |
 |---|---|
 | `enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate` | A player dying without a motion: health 0, leaves the room, and our own player makes sound 0 |
-| `actor_action_three_secondary_dispatch` | Runs a character's action 3 (hurt or knocked about) by its step; unknown steps go back to standing |
+| `actor_action_three_secondary_dispatch` | Runs a character's action 3 (hurt or knocked about) by its step; at its first frame our own player stops keeping its old walking direction |
 | `actor_action_four_secondary_dispatch` | Runs a character's action 4 (dying) by its step: puts the item in hand away and drops what it carries first |
 
 ### [shove_copies_f2.c](shove_copies_f2.c)
@@ -83,5 +83,7 @@ Drafts that do not match the game yet: `tick_secondary_three_surface_selected_fa
 |---|---|
 | `Char_StepShoved2` | The shove step again (0x005A19E0) |
 | `Char_StepShoved3` | The shove step again (0x005A2130) |
+| `Char_StepShoved4` | The shove step once more (0x0059FBD0): after the turn it also stores the angle at 0x114 of bone 0x824 |
+| `func_005A1EA0` | Char_StepShoved with the side picked at random and its own table of motions (D_007190E0) |
 
 Made by `tools/signs.py`.

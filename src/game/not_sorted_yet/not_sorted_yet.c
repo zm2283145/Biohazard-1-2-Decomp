@@ -2713,22 +2713,32 @@ void create_delayed_sample_effect(Mat44 *basis, f32 *pos, u8 variant) {
     if ((p = Effect_AllocForId(1)) != NULL) {
         Effect_SelectVariant(p, 1, -1);
         Effect_FindDefinition((s32)p, table, (u16)p->unk206);
+#ifndef VERSION_F2
         def = table[0];
         parts = table[1];
+#endif
         p->active = 1;
         p->update = Effect_UpdateStandard;
         p->unk4 = variant;
         p->draw = Effect_DrawQueuedPart;
+#ifdef VERSION_F2
+        *(Vec3 *)p->ofs = *(Vec3 *)pos;
+#else
         p->ofs[0] = pos[0];
         p->ofs[1] = pos[1];
         p->ofs[2] = pos[2];
+#endif
         p->mtx = NULL;
         if (basis != NULL) {
             flmatCopy((f32 *)&p->mtxCopy, (f32 *)basis);
             p->mtx = &p->mtxCopy;
         }
         p->flags = 0x1A193;
+#ifdef VERSION_F2
+        Effect_InitParts(p, table[0], table[1], -0xF);
+#else
         Effect_InitParts(p, def, parts, -0xF);
+#endif
     }
 }
 

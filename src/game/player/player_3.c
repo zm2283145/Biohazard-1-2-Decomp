@@ -1162,19 +1162,29 @@ void advance_uv_grid(UvOwner *owner, UvGrid *grid) {
    0 no, 1 yes, 2 yes but hurt (status 0x480).
    File 1 only. */
 s32 func_005C1060(DrawObjFull *p) {
+#ifdef VERSION_F2
+    if (p->unkBD0 != 0 || gGame.unkBD != 0) {
+#else
     if (p->unkBD0 != 0) {
+#endif
         return 0;
     }
     if (gGame.unkB9 & 1) {
         return 0;
     }
-    if (p->status & 0x160) {
+    if (p->status & VER(0x160, 0x1C0)) {
         return 0;
     }
     if (p->act[0] != 1) {
         return 0;
     }
     switch (p->act[1]) {
+#ifdef VERSION_F2
+    case 0xA3:
+        if (p->ctrl.pressed & 0x200) {
+            return 2;
+        }
+#endif
     case 0:
     case 0x1A:
     case 0x34:
@@ -1183,10 +1193,18 @@ s32 func_005C1060(DrawObjFull *p) {
     case 0x74:
     case 0x81:
     case 0x98:
+#ifndef VERSION_F2
     case 0xA3:
+#endif
     case 0xC5:
     case 0xCD:
-        return (p->status & 0x480) != 0 ? 2 : 1;
+#ifdef VERSION_F2
+    case 0xBA:
+#endif
+        if (p->status & VER(0x480, 0x30)) {
+            return 2;
+        }
+        return 1;
     }
     return 0;
 }

@@ -10,16 +10,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [actions.c](actions.c)
 
-**File 1 only.**
-
 | Function | What it does |
 |---|---|
 | `GammaHunter_CheckWaterEdge` | When the gamma hunter touches a wall while following a route, probes the floor ahead and at its route goal and switches to step 6 (or step 7 at node 0xC in ... |
-| `GammaHunter_AlignToFloor` | Pitches the gamma hunter to the floor under it while it is hurt or down (actions 3 and 4) out of the water, at once or 200 a frame |
+| `GammaHunter_AlignToFloor` | Pitches the gamma hunter to the floor under it while it is hurt or down (actions 3 and 4) out of the water: the floor height behind and in front gives the slope |
 | `GammaHunter_ApplyRootMotion` | Scales and rotates rootMove into vel for the active action/step and advances pos |
 | `GammaHunter_UpdateWaterFloor` | Probes floor and water surfaces below the hunter and updates its water posture and collision sphere |
 | `GammaHunter_GrabSwallowFront` | Runs the 5-step standing grab-and-swallow sequence in motions 0x14..0x17 |
-| `GammaHunter_GrabSwallowJump` | Runs the 5-step leaping grab-and-swallow sequence in motions 0x19..0x1C |
+| `GammaHunter_GrabSwallowJump` | Runs the 5-step leaping grab-and-swallow sequence in motions 0x19..0x1C. File 2 also sets status bit 0x2000 |
 | `GammaHunter_StepSwallowPull` | Action 2, step 2 |
 | `GammaHunter_TakeHit` | Applies incoming hit damage, hit-quadrant flag, sound, target rebind, and recoil or knockback slot state to the gamma hunter |
 
@@ -29,7 +27,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `GammaHunter_IdleStep` | Action 1, step 3: idles (with the treading-water motion when it is in water) and, when the motion ends, chooses its next action toward its target |
 | `GammaHunter_Attack` | Action 2: runs the attack step the gamma hunter is in |
-| `GammaHunter_LungeFromWaterStep` | Action 2, step 1: comes up out of the water beside an obstacle, lunges at its target, then springs back under |
 | `GammaHunter_BehindAttackStep` | While it has a target, turns to the target's back and attacks with one motion, reaching as far as the target is tall (at most 2.5 times); then goes back to ... |
 | `GammaHunter_SwipeStep` | Action 2, step 7: swipes at the target with one attack motion and its hit sound, then goes back to action 1, step 3 |
 | `GammaHunter_Hurt` | Action 3, being hurt: sets bit 0x10 of its enemy set's dead byte (meaning not known) and runs the hurt step it is in |
@@ -38,14 +35,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GammaHunter_LieDownStep` | Action 4, step 0: lies on the ground until its wait ends and then gets up (action 4, step 1) |
 | `GammaHunter_FlinchBySide` | Action 3, step 1: flinches with one of four motions, chosen by whether it is in water and by the side the hit came from, then chooses its next action |
 | `GammaHunter_RollVariant` | Picks at random which of its two motion variants a step will use (in action 1 steps 0, 2, 6 and 7, and action 3 step 0) |
-
-### [gamma_hunter_2.c](gamma_hunter_2.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `GammaHunter_TurnInPlaceStep` | Action 1, step 2: turns on the spot to one side, with the motion for that side and way of moving, until its wait ends (then it idles) or it finds a target |
 
 ### [gamma_hunter_f2.c](gamma_hunter_f2.c)
 
@@ -56,6 +45,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GammaHunter_GetUpLastStep` | Action 4, step 7: gets up with the last of its three get-up motions, refilling its health if it had none; when the motion ends it chooses its next action |
 | `GammaHunter_StartMoving` | Starts action 1, step 0 or 1 by chance (File 2 tests the action it has just set, so the test only looks at the step) |
 | `GammaHunter_RollVariant` | Picks at random which of its two motion variants a step will use (action 1 steps 0, 2 and 6, and action 3 step 0) |
+
+### [gamma_hunter_2.c](gamma_hunter_2.c)
+
+| Function | What it does |
+|---|---|
+| `GammaHunter_TurnInPlaceStep` | Action 1, step 2: turns on the spot to one side, with the motion for that side and way of moving, until its wait ends (then it idles) or it finds a target |
+| `GammaHunter_LeapStep` | Action 1, steps 6 and 7 (File 2: one of them): leaps |
+| `GammaHunter_LungeFromWaterStep` | Action 2, step 1: lunges out of the water at its target |
 
 ### [gamma_hunter_choose_action.c](gamma_hunter_choose_action.c)
 
@@ -91,6 +88,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `GammaHunter_GetUpStep` | Gets up with the get-up motion, refilling its health if it had none and telling the other players; when the motion ends it chooses its next action |
 | `GammaHunter_GetUpTurnedStep` | Gets up as in the previous step, but first turns round when it was lying in the motion 0x2C, and uses the other get-up motion |
+| `func_005817F0` | Action 4, step 3: lies on the ground (motion 0x2F) until its wait ends, then gets up through action 4, step 4; sub-step 5 starts the motion again |
+| `func_00581BA0` | Action 4, step 6: lies face down (motion 0x32, turned round when it fell in motion 0x28) until its wait ends, then gets up through action 4, step 7; sub-step 5 ... |
 
 ### [gamma_hunter_move_f2.c](gamma_hunter_move_f2.c)
 
@@ -106,7 +105,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `GammaHunter_RestartMotion` | Starts again the motion the gamma hunter should be playing for its action and step (a lying-down motion in action 4, otherwise an idle one, the water one in ... |
-| `GammaHunter_LeapStep` | Action 1, steps 6 and 7: leaps, landing on its floor or diving under the water, then picks its next action |
 | `GammaHunter_SideStepTurnStep` | Action 1, step 5: turns toward its target with a side-step motion (which one depends on water and on the side the target is on) until its wait ends or the ... |
 
 ### [gamma_hunter_steps_f1.c](gamma_hunter_steps_f1.c)
@@ -118,6 +116,11 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GammaHunter_Move` | Action 1, moving about: updates how interested the gamma hunter is in each player, then runs the step it is in |
 | `GammaHunter_DieStep` | Action 4, step 5: dies: sets its health to 0, plays the fall, then lies still (action 4, step 3) |
 | `GammaHunter_DieInWaterStep` | Action 4, step 8: dies as in step 5 but with the other fall motion (the one used in water), then lies still (action 4, step 6) |
+
+### [grab_attack_steps.c](grab_attack_steps.c)
+
+| Function | What it does |
+|---|---|
 | `GammaHunter_GrabAttackStep` | Action 2, step 3: reaches for its target with one attack motion and its sound; when the motion ends it goes back to idling, and when the target answers the ... |
 | `GammaHunter_GrabAttackOtherStep` | Action 2, step 5: the same grab as step 3 with another motion and sound; when the target answers it takes the target and goes to action 2, step 6 |
 

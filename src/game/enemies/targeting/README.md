@@ -31,7 +31,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Enemy_PickBestPlayer` | Picks a player target in t->unkBB6 order, or locks onto a close unflagged player when unkC32 is 0 |
-| `Enemy_ScoreTargetInView` | Updates t's interest in target from proximity, sight cone and close range, or decays it when unseen |
 
 ### [random_waits.c](random_waits.c)
 
@@ -50,16 +49,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `S16_ClampAbs` | v limited to -lim..lim |
 | `Thing_Notices` | Whether t notices player or NPC p: within far, inside t's view of width range and not hidden (unless it is within 300 and has status 0x20000000) |
 | `Thing_RotateVector` | Turns v by t's angles into out |
-| `Thing_PickTarget` | Picks t's target among those it knows well enough (unkBF8 above range): a player (unkBA4 0), a player before an NPC (1) or an NPC before a player (2) |
+| `Thing_PickTarget` |  |
 | `Enemy_ForgetTargets` | Makes t forget everyone it knows about (unkBF8, and unkC30) |
 | `Thing_IsInView` | Whether the point to is inside t's view, range wide (0x10000: all round) |
 | `periodically_recompute_target_heading_and_return_limited_turn_step_candidate` | How far t turns towards pos now: every `frames` calls, or at once when pos is out of its view (unkC83) or byte 0x16C is set, a step that is smaller the further ... |
 | `gate_related_actor_admission_by_room_owner_authority_candidate` | Whether t notices p, when t is ours to run; 0 otherwise |
 | `flip_cached_target_bearing_half_turn_and_return_signed16_candidate` | The direction from player target to t: the relation table's, turned round |
-| `Enemy_ShowHitEffect` | (File 1; File 2's is in hit_effect_f2.c) Puts the hit effect on one of four places of the hit motion's part, turned back along the hit, and picks the effect by the enemy and the hit |
+| `Enemy_ShowHitEffect` | Puts the hit effect on one of four places of the hit motion's part (at random), turned to face back along the hit in the horizontal plane |
 | `Enemy_GetRandomLongWait` | One of D_006F78C0's waits at random, in game frames (at least 1) |
 | `func_00605490` | Whether entry i of D_0023AC78 has any of mask's bits |
 | `write_length10_yaw_forward_xz_leaving_y_unchanged_candidate` | Writes a step of 10 units in direction ang to out's x and z; y stays as it was |
+| `Enemy_ScoreTargetInView` | Updates t's interest in target from proximity, sight cone and close range, or decays it when unseen |
 
 ### [targeting_f1.c](targeting_f1.c)
 
@@ -86,15 +86,16 @@ Drafts that do not match the game yet: `Enemy_DecayInterest`.
 | `func_006128C0` | Whether enemy a can pick player slot: 1 when they are in the same room and the player is in the game, without status 8 or flag 0x10000, not in motion 10 or (as ... |
 | `Enemy_ListActive` | Lists the enemies in use: the numbers of the first ten at D_00766730, and 0xFF in the rest of its 40 bytes |
 | `Enemy_IsPointInHeadingRange` | Whether the direction from a to the point, plus half of range, is within range: a view range wide round heading 0 (a's own heading is left out) |
+| `Enemy_GetViewSide` | Where the direction from `from` to `to` lies in a's view, range wide: 0xFFFF for an all-round view (0x10000), 0x8002 or 0x8001 in view on one side of its ... |
 
-Drafts that do not match the game yet: `Enemy_FadeAwareness`, `Enemy_GetViewSide`.
+Drafts that do not match the game yet: `Enemy_FadeAwareness`.
 
 ### [targeting_2.c](targeting_2.c)
 
 | Function | What it does |
 |---|---|
-| `draw_signed_byte_row_value_divide_clock` | One of the eight waits in a row of D_006F7700 at random, in game frames (at least 1) |
 | `enqueue_work_pointer_with_tags2_7` | Queues the enemy for this frame's later work (request 2, 7), unless bit 2 of 0x54A says not |
+| `draw_signed_byte_row_value_divide_clock` | One of the eight waits in row of D_006F7700 at random, in game frames (at least 1) |
 | `rotate_xyz_by_three_packed_signed16_angles_candidate` | Turns the vector v by three angles into out |
 | `return_geometric_target_bearing_relative` | The direction from o to t, measured now, counted from a quarter turn before o's heading: under 0x8000 is in front of it |
 | `return_cached_target_bearing_relative` | The direction of player t from o, by the relation table, counted from an eighth of a turn before o's heading: under 0x4000 is within 45 degrees of it |

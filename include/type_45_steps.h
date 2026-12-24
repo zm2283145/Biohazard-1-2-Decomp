@@ -18,7 +18,7 @@ void dispatch_step_5E8AB0(ActorD *a);
 
 /* Movement. */
 void Enemy45_Idle(ActorD *a);
-void func_005E51D0(Thing *t);
+void Enemy45_WalkRoute(ActorD *a);
 void Enemy45_StandAndWatch(ActorD *a);
 void Enemy45_WalkAfterTarget(ActorD *a);
 void Enemy45_HurryAfterTarget(ActorD *a);

@@ -33,6 +33,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `publish_base_lighting_block` | Restores the renderer's first light (mode 2's, moved by unk304) |
 | `route_global_light_publication` | Publishes the global light settings, or picks the best of sixty-four auxiliary lights when the caller does not own the lights |
 | `allocate_lighting_auxiliary_record` | A new entry from func_00680880 with src's 0x34 bytes (when given) copied in at 4 and b at 1 |
+| `create_orange_light_task` | Builds an orange light placed at pos, binds it to the actor's surface group and starts the task that holds it |
 
 Drafts that do not match the game yet: `func_0067ED70`, `select_top_two_eligible_lights`.
 
@@ -46,10 +47,10 @@ Drafts that do not match the game yet: `func_0067ED70`, `select_top_two_eligible
 | `construct_dual_pool_white_transient_light_from_point_surface_query_candidate` | Same as the blue variant with the preset at D_006EC130 |
 | `construct_actor_surface_tagged_orange` | Builds a light from the preset at D_006EC1B0 placed at pos, binds it to the actor's surface group (byte 0x175) and creates the callback task that holds the ... |
 | `construct_dual_pool_blue_tinted_transient_light_from_surface_query_candidate` | Builds a light from the preset at D_006EC1F0 placed at pos, looks up the surface class under pos and creates the callback task holding its primary and ... |
-| `Task_FlickerThenFadeLight` | Flickers a light's red and green for a moment, fades it out, frees it and ends |
-| `Task_FadeOutRoomLights` | Fades a transient light's two records out over three frames along a curve, frees them and ends |
 | `func_006808F0` | Clears one 0x38-byte record and counts it off, when it exists and is in use |
 | `bind_cutscene_light_key_record_and_initialize_normalized_color_core_candidate` | Binds a light's key record in list 0 (or just remembers it for list 1): the colours as 0 to 1 values, the position, the floor class under it and a kind chosen ... |
+| `Task_FadeOutRoomLights` | The task the transient lights above make: it fades its two lights (primary at 0x28, auxiliary at 0x24) over three frames along a curve (bezier_point_xz through ... |
+| `Task_FlickerThenFadeLight` | The task of a flickering light (the one func_005A7D30 and func_005A7D70 pass on to): for 44 frames (22 at half rate) its red and green swing with a sine of the ... |
 
 ### [lights_f2.c](lights_f2.c)
 
@@ -94,10 +95,6 @@ Drafts that do not match the game yet: `func_0067ED70`, `select_top_two_eligible
 
 **File 1 only.**
 
-| Function | What it does |
-|---|---|
-| `create_orange_light_task` | Builds a light from the preset at D_006EC170 placed at pos, binds it to the actor's surface group and starts the task that holds it with the actor; an actor ... |
-
 Drafts that do not match the game yet: `interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate`.
 
 ### [lights_6_f2.c](lights_6_f2.c)
@@ -107,8 +104,6 @@ Drafts that do not match the game yet: `interpolate_cutscene_light_position_colo
 | Function | What it does |
 |---|---|
 | `RoomLightSet_LightOn` | Lights light i of the selected room light set again, when it has a range |
-| `RoomLightSet_LightOff` | Puts out light i of the selected room light set |
-| `RoomLightSet_Select` | Selects room light set n when it exists |
 
 ### [lights_7_f2.c](lights_7_f2.c)
 

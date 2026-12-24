@@ -444,7 +444,11 @@ Shot *Shot_Alloc(s32 last);
 void Shot_Update(Shot *s);
 extern s8 D_006D56A0[][VER(5, 4)];   /* File 2 rows are 4 bytes */
 extern s8 D_006D56A1[][VER(5, 4)];
+#ifdef VERSION_F2
+extern u8 D_006D56A2[][4];
+#else
 extern s8 D_006D56A2[][5];
+#endif
 extern u16 gOptionsRoom[];
 extern s16 gFreeShotCount;
 #ifdef VERSION_F2
@@ -452,20 +456,25 @@ extern s16 gFreeShotCount;
 #endif
 extern u8 D_00341EB0[];
 
-#ifdef VERSION_F1
 /* Creates a shot for a character in the current room: it flies from the given matrix, position and angles for 180
    frames. `item` picks the shot's kind and sound; `weapon` is stored in it. Does nothing when the character is in
    another room or no shot is free.
-   File 1 only. */
+   Both games. */
 void Shot_Create(DrawObjFull *owner, f32 *matrix, f32 *pos, s16 *rot, s32 item, s32 weapon) {
     Shot *s;
 
+#ifdef VERSION_F2
+    if (owner->room == gOptionsRoom[0] && (u8)item < 11 && (s = Shot_Alloc(1)) != NULL) {
+#else
     if (owner->room == gOptionsRoom[0] && (s = Shot_Alloc(1)) != NULL) {
+#endif
         s->active = 1;
         s->type = 9;
         s->item = item;
         s->kind = D_006D56A0[(u8)item][0];
+#ifndef VERSION_F2
         s->kind += 6;
+#endif
         s->weapon = weapon;
         s->unk30 = D_006D56A1[(u8)item][0];
         s->update = Shot_Update;
@@ -483,7 +492,6 @@ void Shot_Create(DrawObjFull *owner, f32 *matrix, f32 *pos, s16 *rot, s32 item, 
         attach_contact_descriptor_from_three_banks_to_owner_packet((DrawObjFull *)s, D_006D56A2[(u8)item][0], 1);
     }
 }
-#endif
 
 typedef struct WalkPose {
     u8 pad00;

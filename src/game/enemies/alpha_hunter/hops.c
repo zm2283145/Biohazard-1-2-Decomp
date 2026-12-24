@@ -138,29 +138,41 @@ s32 AlphaHunter_TakeHit(Thing *t) {
     }
     return 1;
 }
+#endif
+
+#ifdef VERSION_F2
+s32 func_005EFDC0(Thing *t);
+void AlphaHunter_ApplyAimTurns(void *t);
+#define AlphaHunter_TakeHitCheck func_005EFDC0
+#else
+#define AlphaHunter_TakeHitCheck AlphaHunter_TakeHit
+#endif
 
 /* Runs the alpha hunter for one frame: points D_0023BEC0 at its work block, remembers where it was, answers a hit,
    sets its collision sphere, runs its action (D_006DAE20), lets zones see it, moves it by its motion and tells the
    other players what changed. An active hunter whose enemy set is not in our room hides (action 5, step 1).
-   File 1 only. */
+   Both games. */
 void AlphaHunter_Update(Thing *t) {
-    D_0023BEC0 = (HunterWork *)((u8 *)t + ENM(0xCD8));
+    D_0023BEC0 = (HunterWork *)((u8 *)t + ENM_VER(0xCD8, 0xCF0));
     *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
     *(HunterRot4 *)t->prevRot = *(HunterRot4 *)t->rot;
     t->moveFlags = 0;
     t->unkC82 = 0;
     t->noHitTimer = 0;
     t->tellOthers = 0;
+#ifdef VERSION_F2
+    t->visible = 1;
+#endif
     Thing_UpdateTargetRelation(t, t->target);
     Enemy_DecayKnockDown(t);
-    if (t->hitPending != 0 && AlphaHunter_TakeHit(t) != 0) {
+    if (t->hitPending != 0 && AlphaHunter_TakeHitCheck(t) != 0) {
         AlphaHunter_SetStepTimers(t);
         conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 2);
     }
     t->unkC29 = t->posture;
     t->unkC70 = *D_006F4CD8[0]->pose0;
-    t->unk1AC = t->unkC70;
-    t->unk1BC = t->unk1AC;
+    *(ThingVec4 *)t->sphere = t->unkC70;
+    *(ThingVec4 *)t->prevSphere = *(ThingVec4 *)t->sphere;
     if (t->hp <= 0) {
         t->enemyFlags |= 0x201;
     } else {
@@ -169,13 +181,16 @@ void AlphaHunter_Update(Thing *t) {
     AlphaHunter_CountDownCooldowns(t);
     D_006DAE20[t->act[0]](t);
     if (t->visible == 1) {
-        Zone_Trigger(50.0f, t->pos, t, 1);
+        Zone_Trigger(50.0f, t->pos, t, VER(1, 4));
     }
     if (t->unkC82 == 0) {
         Char_RotatedDisplacement(t);
     }
     enqueue_work_pointer_with_tags2_7(t);
     Enemy_RunKnockbacks(t, D_006DAE10, D_0023BEC0);
+#ifdef VERSION_F2
+    AlphaHunter_ApplyAimTurns(t);
+#endif
     conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
     send_once_actor_event_from_four_scenario_tables_candidate(t, 0);
     if (t->act[0] != 0 && (t->act[0] != 5 || t->act[1] != 1) && gOptions.room != gEnemySets[t->set].room) {
@@ -185,7 +200,6 @@ void AlphaHunter_Update(Thing *t) {
         t->act[3] = 0;
     }
 }
-#endif
 
 extern void *D_0023AB1C[];               /* its shadow */
 extern void *D_0023AB20[];               /* where it can be hit */

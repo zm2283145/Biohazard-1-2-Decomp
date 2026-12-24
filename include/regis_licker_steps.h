@@ -24,7 +24,7 @@ void RegisLicker_RunDownAction(Thing *t);
 
 /* Actions. */
 void RegisLicker_Init(Thing *t);   /* takes its own view of the thing; see regis_licker_5.c */
-void func_00584E10(Thing *t);
+void RegisLicker_RunDownAction(Thing *t);
 
 /* Attacks. */
 void RegisLicker_TongueSnare(Thing *t);

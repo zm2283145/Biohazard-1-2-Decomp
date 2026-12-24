@@ -81,22 +81,6 @@ extern LightWork *D_0023BF58;
 extern u8 gOptionsHalfRate[];
 void bezier_point_xyz(f32 t, const f32 *a, const f32 *b, const f32 *c, f32 *out);
 
-/* Builds a light from the preset at D_006EC170 placed at pos, binds it to the actor's surface group and starts the task
-   that holds it with the actor; an actor that is not in step 0xB of its action 2 gets no light.
-   File 1 only. */
-void create_orange_light_task(Thing *t, f32 *pos) {
-    LightDef l = D_006EC170;
-    LightTask *task;
-
-    if (t != NULL && (t->act[0] != 2 || t->act[1] != 0xB)) {
-        return;
-    }
-    *(Vec3 *)l.pos = *(Vec3 *)pos;
-    if ((task = create_callback_task(0, func_005A7D30)) != NULL) {
-        task->light = allocate_lighting_primary_record(&l, ((SurfaceGroupView *)t)->surfaceGroup, 0);
-        task->owner = t;
-    }
-}
 
 /* Moves a cutscene light's work on by one frame: between its key and the next one (position by a curve, colours,
    radius and the last value in even steps), or fixed to the key when it is the last.

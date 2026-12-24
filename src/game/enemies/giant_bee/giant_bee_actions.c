@@ -204,3 +204,56 @@ void GiantBee_FlyOn(Thing *t) {
         GiantBee_StartAction(t, 1, 4);
     }
 }
+
+s32 Thing_PickTarget(Thing *t, s32 range);
+s32 select_interaction_response_code_from_actor_policy_and_contact_candidate(Thing *t, s32 range, s32 a, f32 far);
+
+#ifdef VERSION_F2
+#define GIANT_BEE_LEAVES_ALONE(p) ((p)->status & 0x8DC8)
+#else
+#define GIANT_BEE_LEAVES_ALONE(p) (((p)->status & 0x02000178) || (p)->act[0] == 5)
+#endif
+
+/* Chooses the next action of the bee type that stays near one point: attacks a target in reach in one of two ways
+   (not a player in a state it leaves alone), otherwise hovers, or flies on one time in 4.
+   Both games. */
+void GiantBee_PickAttackNearPoint(Thing *t) {
+    DrawObjFull *target;
+    s32 code;
+
+    if (Thing_PickTarget(t, 250) == 0) {
+        GiantBee_StartAction(t, 1, 0xE);
+        return;
+    }
+    target = t->target;
+    code = (s8)select_interaction_response_code_from_actor_policy_and_contact_candidate(t, 0x10000, 0x18, 400.0f);
+    switch (code) {
+    case 4:
+        if (GIANT_BEE_LEAVES_ALONE(target)) {
+            t->act[0] = 1;
+            t->act[1] = 0xE;
+        } else {
+            t->act[0] = 2;
+            if (random_number(1) & 1) {
+                t->act[1] = 0;
+            } else {
+                t->act[1] = 1;
+            }
+        }
+        break;
+    case 1:
+    case 2:
+    case 3:
+    default:
+        if (random_number(1) & 3) {
+            t->act[0] = 1;
+            t->act[1] = 0xE;
+        } else {
+            t->act[0] = 1;
+            t->act[1] = 0xF;
+        }
+        break;
+    }
+    GiantBee_SetStepTimers(t);
+    t->tellOthers = 1;
+}

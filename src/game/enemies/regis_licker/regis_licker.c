@@ -150,8 +150,18 @@ void RegisLicker_Flinch(Thing *t) {
 
 /* Action 4 (down): makes it unhittable and runs the step in act[1].
    File 1 only. */
+#ifdef VERSION_F2
+extern void (*jtbl_249788[2])(Thing *t);
+#endif
 void RegisLicker_RunDownAction(Thing *t) {
+#ifdef VERSION_F2
+    t->castsShadow = 1;
+#endif
     t->noHitTimer = 0xFF;
     t->enemyFlags |= 0x301;
+#ifdef VERSION_F2
+    jtbl_249788[t->act[1]](t);
+#else
     (&jtbl_23A850)[t->act[1]](t);
+#endif
 }

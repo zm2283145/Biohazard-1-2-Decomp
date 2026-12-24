@@ -64,6 +64,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Effect_Spawn` | Creates a effect for a child effect with its own offset and an optional parent matrix; a resource without a track header is dropped again |
+| `Effect_SamplePartPose` | Samples one child part's scale, translation and angles from the effect's scene track and places them in the part's transform (File 2 turns the translation in ... |
+| `Eff_SampleChildTrack` | Samples a child part's tracks and applies the parent effect's offset, scale, angle and camera-offset flags (File 2 scales the translation too, before turning ... |
 
 ### [pool_free_part_and_update.c](pool_free_part_and_update.c)
 

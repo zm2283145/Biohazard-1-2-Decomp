@@ -943,7 +943,18 @@ void ItemObj_UpdateGlint(ItemObj *o) {
     case 0x12C:
     case 0x12E:
     case 0x12D:
+#ifdef VERSION_F2
+    case 0x299A:
+    case 0x299B:
+    case 0x299C:
+    case 0x2B2A:
+    case 0x2B2B:
+    case 0x2B2C:
+    case 0x2CF5:
+    case 0x76:
+#else
     case 0x27A6:
+#endif
         break;
     default:
         switch (o->glint) {

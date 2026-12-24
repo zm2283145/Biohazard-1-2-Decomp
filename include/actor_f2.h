@@ -295,7 +295,7 @@ typedef struct ActorF2 {
     u8 unkD8B; /* 0xD8B */
     u8 padD8C[VER(0xD92, 0xD92) - VER(0xD8C, 0xD8C)];
     u8 unkD92; /* 0xD92 */
-    u8 padD93[0xD94 - 0xD93];
+    u8 unkD93; /* 0xD93 */
     u8 unkD94; /* 0xD94 */
     u8 padD95[0xDAC - 0xD95];
     s8 unkDAC; /* 0xDAC */
@@ -439,7 +439,9 @@ static inline void ActorF2_EnterState(ActorF2 *a, u8 state) {
 
 /* The actors of another kind link to two other actors at 0xD38 and 0xD3C (File 2 layout). */
 typedef struct ActorLinksF2 {
-    u8 pad000[VER(0xD38, 0xD38) - VER(0x0, 0x0)];
+    u8 pad000[0x520];
+    s16 motion; /* 0x520 */
+    u8 pad522[0xD38 - 0x522];
     void *unkD38; /* 0xD38 */
     void *unkD3C; /* 0xD3C */
 } ActorLinksF2;

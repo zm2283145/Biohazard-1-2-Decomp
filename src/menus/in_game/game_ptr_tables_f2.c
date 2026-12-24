@@ -98,7 +98,7 @@ u32 D_006D67D0[12] = {
 
 u32 D_007188F0[8] = {
     (u32)InteractionJob_BeginAtStep1, (u32)InteractionJob_ClaimItemSlot, (u32)Job_PlaceCharacterAtStandPoint, (u32)func_00590010,
-    (u32)InteractionJob_WaitForClaim, (u32)func_005901D0, 0x00000000U, 0x00000000U,
+    (u32)InteractionJob_WaitForClaim, (u32)InteractionJob_ResumeOrCancel, 0x00000000U, 0x00000000U,
 };
 
 u32 D_00718980[4] = {
@@ -254,7 +254,7 @@ u32 D_0071E3D0[40] = {
 };
 
 u32 D_0071ED30[296] = {
-    (u32)func_00620210, (u32)Char_ChooseActionTurningOnSpot,
+    (u32)Char_CheckStandActions, (u32)Char_ChooseActionTurningOnSpot,
     (u32)Char_ChooseActionTurningOnSpot, (u32)Char_ChooseActionWalking,
     (u32)Char_ChooseActionTurningWalking,
     (u32)Char_ChooseActionTurningWalking, (u32)Char_ChooseActionRunning,
@@ -1302,9 +1302,7 @@ u32 D_00751610[12] = {
 };
 
 /* D_00751640 is the jump table of GammaHunter_LeapStep, built from C. */
-u32 D_007516A0[8] = {
-    0x00584E88U, 0x00584EA4U, 0x00584ED4U, 0x00584EF0U, 0x00584F20U, 0x00584F44U, 0x00000000U, 0x00000000U,
-};
+/* D_007516A0 is the jump table of RegisLicker_FallToFloorStep, built from C. */
 
 u32 D_00751770[8] = {
     0x00589C5CU, 0x00589CECU, 0x00589D7CU, 0x00589E44U, 0x00589F04U, 0x00589FC4U, 0x00589FD8U, 0x0058A068U,
@@ -1419,10 +1417,7 @@ u32 D_00752610[12] = {
     0x005D296CU, 0x005D2978U, 0x005D2984U, 0x005D2990U,
 };
 
-u32 D_00752680[12] = {
-    0x005D37D4U, 0x005D3830U, 0x005D3848U, 0x005D3878U, 0x005D38B4U, 0x005D3900U, 0x005D3944U, 0x005D3988U,
-    0x005D39E4U, 0x00000000U, 0x00000000U, 0x00000000U,
-};
+/* D_00752680 is the jump table of GamePhase_ShowResultsOnline, built from C. */
 
 u32 D_007526B0[12] = {
     0x005D3A5CU, 0x005D3AE8U, 0x005D3B00U, 0x005D3B24U, 0x005D3B2CU, 0x005D3B4CU, 0x005D3B98U, 0x005D3BE8U,
@@ -1554,9 +1549,7 @@ u32 D_00753040[12] = {
     0x0060F4F0U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
-u32 D_00753070[8] = {
-    0x006121C4U, 0x006121D4U, 0x006121FCU, 0x00612224U, 0x00612234U, 0x00612274U, 0x00000000U, 0x00000000U,
-};
+/* D_00753070 is the jump table of Thing_PickTarget, built from C. */
 
 u32 D_00753090[8] = {
     0x00612D8CU, 0x00612D74U, 0x00612D74U, 0x00612DC4U, 0x00612D24U, 0x00612DACU, 0x00000000U, 0x00000000U,

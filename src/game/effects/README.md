@@ -10,7 +10,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [pool/](pool) | Creating, linking and updating effects | 33 |
+| [pool/](pool) | Creating, linking and updating effects | 35 |
 
 ## Files here
 
@@ -115,6 +115,17 @@ Drafts that do not match the game yet: `Effect_SampleTrackPose`.
 | `Effect_FollowParentAndPlaySound` | Follows the follow point of the effect's parent actor; on its first run sets its start mode by the target's type, or releases the effect when it has no parent |
 | `Effect_WaitThenStart` | Counts down an effect's delay and, when it ends, starts its random-yaw update |
 
+### [effect_sample_part_channel11.c](effect_sample_part_channel11.c)
+
+| Function | What it does |
+|---|---|
+| `Effect_InitSpinningParticle` | Sets up a spinning particle: random spin speeds, a delay of 5, and a random drift direction and push |
+| `Effect_Release` | Releases an effect's matrix records and returns its slot to the pool |
+| `Effect_ReleaseCopyB` | Releases an effect's matrix records and returns its slot to the pool |
+| `Effect_ReleaseCopyC` | Releases an effect's matrix records and returns its slot to the pool |
+| `Effect_SamplePartChannel11` | Samples each type-11 channel of a piece and stores one minus its value over 16, times scale |
+| `Effect_StartOwnerEffect` | Starts effect 0x23 on an owner, unless global flag 0x40000 is set or the current room has no height for it |
+
 ### [effect_sampled_update_f2.c](effect_sampled_update_f2.c)
 
 **File 2 only.**
@@ -139,7 +150,8 @@ Drafts that do not match the game yet: `Effect_SampleTrackPose`.
 | Function | What it does |
 |---|---|
 | `Effect_UpdateScatteredFragment` | One step of a scattering pose work: turns it by its spin, moves it by its speed (which accelerates), shrinks its scale once its time is up and ends it when the ... |
-| `Effect_PlaceOnOwnerJoint` | Places the effect on a joint of the actor it follows: the offset from the table (z -10 and the effect turned half a circle for kind 1) is turned by the actor's ... |
+| `func_005BD7D0` |  |
+| `Effect_PlaceOnOwnerJoint` |  |
 
 ### [effect_spark_start_f1.c](effect_spark_start_f1.c)
 
@@ -185,19 +197,6 @@ Drafts that do not match the game yet: `Effect_SampleTrackPose`.
 
 Drafts that do not match the game yet: `func_005B99B0`.
 
-### [effects_f1.c](effects_f1.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `Effect_InitSpinningParticle` | Sets up a spinning particle: random spin speeds, a delay of 5, and a random drift direction and push |
-| `Effect_Release` | Releases an effect's matrix records and returns its slot to the pool |
-| `Effect_ReleaseCopyB` | Releases an effect's matrix records and returns its slot to the pool |
-| `Effect_ReleaseCopyC` | Releases an effect's matrix records and returns its slot to the pool |
-| `Effect_SamplePartChannel11` | Samples each type-11 channel of a piece and stores one minus its value over 16, times scale |
-| `Effect_StartOwnerEffect` | Starts effect 0x23 on an owner, unless global flag 0x40000 is set or the current room has no height for it |
-
 ### [effects_f2.c](effects_f2.c)
 
 **File 2 only.**
@@ -210,6 +209,10 @@ Drafts that do not match the game yet: `func_005B99B0`.
 | `Effect_UpdateDriftingFragment` | Moves a drifting spark or fragment one frame (turning, moving and speeding up); after its life it fades out, and it ends when it has faded or hits the scene |
 | `func_00627AC0` | Sets a new effect's model and resets its three scale values, its colour, its two float parameters and the diagonal of its matrix to 1 |
 | `Effect_AdjustPartFade` | Adds delta to every channel of an effect's parts and keeps each channel between 0 and 1 |
+| `func_0055FC40` | Runs the effect's step from jtbl_007179C8: func_0055FC60, Effect_WaitThenFall, Effect_UpdateFalling |
+| `func_0055FC60` | Step 0: goes to step 1 hidden; with a count in byte 5, shrinks its scale by a fifth for each and sets bit 0x100 of 0x23E |
+| `func_00563720` | Runs the spark's step from jtbl_00717CE8: func_00563740, Effect_UpdateDriftingFragment, Effect_Release |
+| `func_00563740` | Starts a drifting spark, as File 1's Effect_InitSpark: shown at its start with two random spins, for 5 frames before it fades |
 
 ### [effects_5.c](effects_5.c)
 

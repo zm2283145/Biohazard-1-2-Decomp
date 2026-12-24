@@ -1,5 +1,5 @@
 // cc: mwcps2-3.0b52-030722 -O3 -sdatathreshold 0 -str readonly
-/* FILE 1 ONLY | game > player > player_35_f1.c */
+/* BOTH GAMES | game > player > player_helper_actor.c */
 /* GAME.BIN: the auxiliary actor (a partner's helper) constructor. Its own unit: it matches only with these flags. */
 #include "common.h"
 #include "ver.h"
@@ -42,6 +42,16 @@ typedef struct {
     void * unk514;          /* 0x514 */
     void * unk518;          /* 0x518 */
     void * unk51C;          /* 0x51C */
+#ifdef VERSION_F2
+    u8 pad520[0x522 - 0x520];
+    s8 unk524;              /* 0x522 */
+    u8 pad523[0x540 - 0x523];
+    s16 health;             /* 0x540 */
+    s16 healthMax;          /* 0x542 */
+    u8 pad544[0x549 - 0x544];
+    u8 mode;                /* 0x549 */
+    u8 pad54A[0xAA8 - 0x54A];
+#else
     u8 pad520[0x524 - 0x520];
     s8 unk524;              /* 0x524 */
     u8 pad525[0x544 - 0x525];
@@ -50,11 +60,28 @@ typedef struct {
     u8 pad548[0x54D - 0x548];
     u8 mode;                /* 0x54D */
     u8 pad54E[0xAA8 - 0x54E];
+#endif
     f32 unkAA8;             /* 0xAA8 */
     u8 padAAC[0xAB0 - 0xAAC];
     s32 unkAB0;             /* 0xAB0 */
     u8 padAB4[0xAEC - 0xAB4];
     u8 unkAEC[4];           /* 0xAEC */
+#ifdef VERSION_F2
+    u8 padAF0[0xBB0 - 0xAF0];
+    s8 character;           /* 0xBB0 */
+    u8 unkB99;              /* 0xBB1 */
+    u8 padBB2[0xBBC - 0xBB2];
+    u32 flagsBA4;           /* 0xBBC */
+    u8 padBC0[0xBC8 - 0xBC0];
+    s16 variant;            /* 0xBC8 */
+    u8 padBCA[0xCC8 - 0xBCA];
+    void * unkCB8;          /* 0xCC8 */
+    u8 padCCC[0xFD0 - 0xCCC];
+    u8 child;               /* 0xFD0 */
+    u8 padFD1[0xFF5 - 0xFD1];
+    s8 unkFD7;              /* 0xFF5 */
+    u8 padFF6[0x1000 - 0xFF6];
+#else
     u8 padAF0[CHR(0xB98) - CHR(0xAF0)];
     s8 character;           /* 0xB98 */
     u8 unkB99;              /* 0xB99 */
@@ -70,6 +97,7 @@ typedef struct {
     u8 padFB5[0xFD7 - 0xFB5];
     s8 unkFD7;              /* 0xFD7 */
     u8 padFD8[0xFE0 - 0xFD8];
+#endif
 } AuxActor;
 
 typedef struct {
@@ -88,10 +116,13 @@ extern AuxKind gNpcModelTable[];
 extern s32 D_006E2480[];
 extern s32 D_006E7C30[];
 extern Vec4 **D_006E7C50[];
+#ifdef VERSION_F2
+#define D_00341EB0 func_00341EB0
+#endif
 extern u8 D_00341EB0[];
 extern u8 D_003F3090[][0x1468];
 extern u8 D_0048D990[];
-extern u8 gCharacterMotionSets[][0x1F44];
+extern u8 gCharacterMotionSets[][VER(0x1F44, 0x1F48)];
 extern u8 D_004B7BA0[];
 extern u8 D_004B9AF0[];
 extern s32 D_0023AE88;
@@ -125,7 +156,9 @@ AuxActor *construct_auxiliary_actor_with_alternate_behavior_and_optional_child_s
     o->child = mode == 1 ? claim_first_of_four_auxiliary_actor_attachment_slots() : 0xFF;
     Npc_LoadModelSlot(o->slot, (u8)o->variant, o->mode, o->child);
     o->unkB99 = k->unk2;
+#ifndef VERSION_F2
     o->unkB9A = k->unk3;
+#endif
     o->health = k->health;
     o->healthMax = o->health;
     o->unkAA8 = k->unkC;

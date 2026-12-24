@@ -511,3 +511,22 @@ void func_00710C80(s32 frame, CharActor *o, s32 kind, s32 second, f32 speed) {
         }
     }
 }
+
+extern ThingVec4 D_00750AE0;
+
+void Effect_StartScaledAndTinted(s32 id, Mat44 *m, f32 *ofs, s16 life, f32 scale, f32 *tint);
+
+/* Starts effect `effect`, at full size and tinted by D_00750AE0, at the thing's bone `bone` (at its own
+   height) when its motion passes the frame.
+   File 2 only. */
+void func_00710D60(s32 frame, void *o, s32 effect, s32 bone, f32 speed) {
+    Thing *t = o;
+    Vec3 at;
+
+    if (animation_event_crosses_frame_candidate_00543460(t, 0, frame, speed)) {
+        ThingVec4 tint = D_00750AE0;
+        at = *(Vec3 *)((Mat44 **)t->model->blockTable)[bone]->m[3];
+        at.y = t->pos[1];
+        Effect_StartScaledAndTinted(effect, NULL, &at.x, 0, 1.0f, tint.v);
+    }
+}

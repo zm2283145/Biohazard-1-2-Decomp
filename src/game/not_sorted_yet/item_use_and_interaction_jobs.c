@@ -1111,18 +1111,28 @@ void InteractionJob_WaitForClaim(Job *j) {
 /* Moves an interaction job on to its saved step while the character is still valid; otherwise clears its flag,
    releases its claim and ends the job.
    File 1 only. */
-void InteractionJob_ResumeOrCancel(Job *j, DrawObjFull *a) {
-    if ((a->isNpc == 0 || a->room == gOptions.nextRoom) && D_0048BF50[0] == 0 && (a->flags & 0x40)) {
-        j->step = j->unk3;
-        j->unk3 = 5;
-        return;
-    }
+static inline void InteractionJob_CancelInline(Job *j) {
     PlayerFlag_Put(j->args[1], 0, j->player);
     if ((s8)j->unk7[1] != 0) {
         request_or_release_timed_claim_slot_using_local_session_owner(j->args[2], 0, 0);
         j->unk7[1] = 0;
     }
     Job_Clear(j);
+}
+
+void InteractionJob_ResumeOrCancel(Job *j, DrawObjFull *a) {
+#ifdef VERSION_F2
+    if (gOptions.scenario == 6 && a->isNpc != 0) {
+        InteractionJob_CancelInline(j);
+        return;
+    }
+#endif
+    if ((a->isNpc == 0 || a->room == gOptions.nextRoom) && D_0048BF50[0] == 0 && (a->flags & 0x40)) {
+        j->step = j->unk3;
+        j->unk3 = 5;
+        return;
+    }
+    InteractionJob_CancelInline(j);
 }
 
 /* Finishes this player's interaction job when it is the one of kind 6 in the third job slot, marking it as

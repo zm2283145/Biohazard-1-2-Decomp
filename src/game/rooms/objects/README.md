@@ -222,18 +222,9 @@ Drafts that do not match the game yet: `test_room_grid_object_direction_against_
 
 **File 2 only.**
 
-| Function | What it does |
-|---|---|
-| `RoomObj_LoadGrid` | Loads a room's extra grid definition into the work area and builds its blocked-cell grid |
-| `RoomObj_AddAllCollision` | Rebuilds the collision of this room's placed objects |
-
 ### [objects_15_f2.c](objects_15_f2.c)
 
 **File 2 only.**
-
-| Function | What it does |
-|---|---|
-| `RoomObj_FindById` | Returns the room object with the given id, or NULL |
 
 ### [place_shapes_f1.c](place_shapes_f1.c)
 
