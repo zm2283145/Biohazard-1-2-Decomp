@@ -13,9 +13,12 @@ typedef struct {
     char name[0x14];                /* 0x9 */
 } NetF2Target; /* 0x1D */
 
-/* a line of text being kept */
+/* a mail kept (0x9D bytes, as File 1's NetMailLine): one received, or the one being read or written */
 typedef struct {
-    char text[0x9D];
+    u8 unread;                      /* 0x00 */
+    char id[8];                     /* 0x01: the sender's id */
+    char name[0x14];                /* 0x09: the sender's name */
+    char text[0x80];                /* 0x1D: the body, four lines of 0x30 columns at most */
 } NetF2Line;
 
 /* a record of tmp_friend_data as File 2's lists read it */
@@ -105,7 +108,10 @@ typedef struct {
     u8 unk99C[5];
     s8 unk9A1;                       /* 0x9A1 / 0x9A1 */
     u8 unk9A2[2];
-    s8 unk9A4[0x26];                /* 0x9A4: one per listed room: set when it is to be skipped */
+    s8 unk9A4[0x1E];                /* 0x9A4: one per listed room: set when it is to be skipped */
+    u8 unk9C2[4];
+    u8 mailCount;                   /* 0x9C6: the received mails in line[] */
+    u8 unk9C7[3];
     NetF2Line line[8];              /* 0x9CA */
     NetF2Line edit;                 /* 0xEB2 */
     u8 unkF4F[0xF6C - 0xF4F];

@@ -576,3 +576,25 @@ kbd_han_moji = 0x005E7EC0;
 kbd_zen_dat = 0x005E7E90;
 moji_size = 0x005DE760;
 plt_index_tbl = 0x005E7EE0;
+// src: TWIN File 1's gNetNameFmt
+gNetNameFmt = 0x005F3B00;
+// src: TWIN File 1's gNetNameTextNone
+gNetNameTextNone = 0x005F3B08;
+// src: TWIN File 1's gNetNameTextSet
+gNetNameTextSet = 0x005F3B10;
+// src: TWIN File 1's gNetNamePercentFmt
+gNetNamePercentFmt = 0x005F3B18;
+// src: TWIN File 1's gNetNamePercentSign
+gNetNamePercentSign = 0x005F3B20;
+// src: TWIN File 1's gNetNameErrorFmt
+gNetNameErrorFmt = 0x005F3B28;
+// src: BEHAVIOUR sets up File 2's two lobby backdrop widgets (D_006357F0): clears them and gives them their depth and colour (read-names)
+Menu_SetUpBackdropWidgets = 0x005491C0; // type:func
+// src: BEHAVIOUR the player list's shown rows (F2SeenPlayer): PlayerList_BuildShown clears them, PlayerList_AddShown copies rows in, PlayerList_Step and PlayerList_Leave read them (read-names2)
+gPlayerListShown = 0x00695410;
+// src: BEHAVIOUR the plazas' records (NetPlazaInfo): PlazaList_TakeAnswer fills them, PlazaExplain_Draw draws one's explanation, PlazaRecord_ReadPlayerCount reads the joined users (read-names2)
+gPlazaInfo = 0x0062CAE0;
+// src: BEHAVIOUR the chat line's text (0x80 bytes): run_chat_line clears it and edits it with the soft keyboard, SendChat sends it (read-names2)
+gChatText = 0x0062E354;
+// src: BEHAVIOUR the x of the mail list's id, name and number columns, plain and chosen (func_005CDE80 draws them)
+gMailListColumnX = 0x005EBDE8;

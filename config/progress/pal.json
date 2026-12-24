@@ -1,5 +1,5 @@
 {
-  "inputs": "f0630de4226d45ca68c1698950442017dd32768fb50fa9e7664f731a6de3717a",
+  "inputs": "8385873a047d90b777bbfbfbb84777dfa7af098b3fe84cd1bb6c0a7be2702f67",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "9ca0c18b095cfea60311986b829f4574d58b5f3a5f6602983b3abc19c5c6da65",
-    "objects": "d1bfc81ad504969ba56d07eb8e4245558b29bd865f4d4bf45a81a92b0ba01ccb",
+    "audit": "1203c4f4f54498c586b27e7de7c597cd482ee4d1c3a2286d074eb7b3d6f59470",
+    "objects": "bc9314f32c6ab8a3619b5a22bec80d481fdb346d9d255082d5610ad78f5f2abd",
     "functions": "d7af5009639a834bda9308128ebed41513bac869ed2931cafa9bbd1a9703553c",
-    "report": "12fb68d5146bd96e08b43127b40c9b7b3fa9e77a32f5b83f1443658ee6040c04",
+    "report": "48b27349b4a860155a105736b8e428b44b3f975aeff67d595f88bf65e19d5541",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -149,6 +149,11 @@
         "name": "RoomCam_SetUp",
         "address": 7293280,
         "size": 40
+      },
+      {
+        "name": "admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate",
+        "address": 7293568,
+        "size": 28
       },
       {
         "name": "Leechman_GrabMotion15",
@@ -711,10 +716,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "0ed82fa85e41f75df9d37ab38b16c280cf87824e88f964bf1369abead0adffb1",
-    "objects": "d4a54948e577e8d548a934ab94a56abc1b6370b1364528976e899fcf194aabda",
-    "functions": "eb0f4293ec06fdac516c48500bba91e069de9919eddf0e695e778ecf7ac6665e",
-    "report": "093cc939df4426d1fb301bd62db63fed1d69ce42c939246d4d0b2458ea4a32d5",
+    "audit": "161441598f93a16793e5d92e4b7c486b39bb06404bf521b7142a68aedf41b86e",
+    "objects": "9dfc7a043373196e5b43d894e0fe29e74d943cf395b95a44b3e4f634006ae4b9",
+    "functions": "28fa7835aa9b76d79d648d1b48ec9696ceb08186b7a72812d3afec9876730957",
+    "report": "be8f0b261aadef51e908afd510326722675e5cec2d7afd07f0fe3cceaece741d",
     "tables": [
       {
         "name": "func_007100D0",

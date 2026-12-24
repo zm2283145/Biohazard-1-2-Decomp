@@ -146,7 +146,7 @@ void func_005AF8F0(NetWidget *w) {
         if ((u16)w->pic == 0x109 || (u16)w->pic == 0x10A) {
         count:
             for (i = 0, n = 0; i < D_0062EBB0[0]; i++) {
-                if ((u8)((NetF2Work *)gNetFront)->line[i].text[0] != 0) {
+                if ((u8)((NetF2Work *)gNetFront)->line[i].unread != 0) {
                     n++;
                 }
             }

@@ -13,7 +13,6 @@ void handle_lobby_enter_answer(NetResult res);
 void handle_plaza_list_answer(NetResult res);
 extern s8 gLobbyCount[];
 s32 RoomSearch_SettleCursor(u8, u8);
-void RoomSearch_UpdateRanges(void);
 void RoomSearch_StepChoice(u8);
 void RoomSettings_OnResult();
 void RoomAttributes_OnResult();

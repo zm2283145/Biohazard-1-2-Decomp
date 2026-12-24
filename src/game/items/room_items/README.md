@@ -51,10 +51,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `render_queued_resource_instance_with_position_state_candidate` | Draws a queued effect with the lighting it needs: a white copy of the first light, or the lights nearest it |
+| `publish_actor_resource_contact_candidate_and_height_band_candidate` | Sets the pending pick-up and its height band on the character in an item spot |
 | `allocate_resource_instance_with_delayed_update_callback_candidate` | Starts an item thing for model id with a delayed update, its animation frame halved at the game's slow speed |
 | `rebind_resource_instance_content_and_indexed_blocks_candidate` | Points an item's thing at an item id: its update function and its bone matrices from the room's model |
-
-Drafts that do not match the game yet: `publish_actor_resource_contact_candidate_and_height_band_candidate`.
 
 ### [room_items_f2.c](room_items_f2.c)
 

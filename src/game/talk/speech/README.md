@@ -113,7 +113,6 @@ Drafts that do not match the game yet: `Speech_Update`.
 | Function | What it does |
 |---|---|
 | `tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate` | After a delay, steps ten keyframe channels one frame at a time to turn and move a model slot's matrix; when every channel is past its last key it ends, writing ... |
-
-Drafts that do not match the game yet: `tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate`.
+| `tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate` |  |
 
 Made by `tools/signs.py`.

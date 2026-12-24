@@ -35,8 +35,8 @@ s32 Mailbox_StepAddSenderToFriends(NetF2Work *w, NetF2Dialog *d) {
     switch (d->step) {
     case 0:
         d->step++;
-        i = find_first_name_row(tmp_friend_data, 0x32, w->edit.text + 1);
-        if (i != -1 && strncmp(tmp_friend_data[i].name, w->edit.text + 9, 0x10) == 0) {
+        i = find_first_name_row(tmp_friend_data, 0x32, w->edit.id);
+        if (i != -1 && strncmp(tmp_friend_data[i].name, w->edit.name, 0x10) == 0) {
             d->step = 9;
             d->timer = 0x88;
             create_predefined_modal_text_callback(5);
@@ -84,7 +84,7 @@ s32 Mailbox_StepAddSenderToFriends(NetF2Work *w, NetF2Dialog *d) {
     case 5:
         if (--d->timer <= 0) {
             d->step++;
-            if (FriendList_PutName(tmp_friend_data, w->edit.text + 1, w->edit.text + 9) == -1) {
+            if (FriendList_PutName(tmp_friend_data, w->edit.id, w->edit.name) == -1) {
                 d->step = 9;
                 d->timer = 0x88;
                 create_predefined_modal_text_callback(0x16);

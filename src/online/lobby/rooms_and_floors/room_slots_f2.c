@@ -110,7 +110,6 @@ void RoomSlots_DrawBlinkMark(NetWidget *w) {
     }
 }
 
-#ifdef NON_MATCHING   /* the picture numbers are copied through a pointer in the original; 2 instructions more here */
 /* the slots' three picture numbers, as the data at f2_D_0024AB18 holds them (6 bytes) */
 typedef struct { u16 unk[3]; } F2SlotPics;
 extern F2SlotPics f2_D_0024AB18;
@@ -125,6 +124,7 @@ void RoomSlots_Build(void) {
     s32 j;
     NetWidget *w;
     u16 *row;
+    s32 pic;
 
     if (D_0062EE35[0] == 0) {
         D_0062EE35[0] = 1;
@@ -136,7 +136,9 @@ void RoomSlots_Build(void) {
             w->inUse = 1;
             w->drawn = 1;
             w->task = RoomSlots_DrawSlot;
-            w->pic = pics.unk[i];
+            pic = i * 2;
+            pic = *(u16 *)((u8 *)pics.unk + pic);
+            w->pic = pic;
             row = f2_D_005EBF90[i];
             w->x = row[0];
             w->y = row[1];
@@ -155,7 +157,6 @@ void RoomSlots_Build(void) {
     }
 }
 
-#endif
 
 /* Widget task of one of the three slots; the third slot blinks and moves to the chosen row.
    File 2 only. */

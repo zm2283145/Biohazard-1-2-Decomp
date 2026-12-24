@@ -222,6 +222,7 @@ Drafts that do not match the game yet: `func_005B99B0`.
 |---|---|
 | `Eff_SpawnWaterSplash` | Spawns scaled water-entry or wading surface effects at an actor's water height; match: built at -O3 |
 | `Effect_GetSpawnPoint` | Places an effect at a character's position, or at one of its model's joints, plus the offset turned by the character's heading and raised by 3 |
+| `Eff_UpdatePlayerWaterSplash` |  |
 
 ### [landing_effects_f2.c](landing_effects_f2.c)
 

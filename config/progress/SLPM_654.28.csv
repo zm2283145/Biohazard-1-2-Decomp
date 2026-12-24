@@ -5861,7 +5861,7 @@ game,Coll_Grid0CellsOnSegment,0x549610,580,shared,src/game/not_sorted_yet/collis
 game,Coll_IsBlockedOnGrid0,0x549860,208,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Coll_CellTriangleBlocksSegment,0x549930,232,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Hit_TestSegmentSphere,0x549a20,400,shared,src/game/combat/hit_shapes/hit_shapes_2.c,False,False,True
-game,find_segment_sphere_boundary_point_with_additional_admission_margin_candidate,0x549bb0,744,original,,False,False,True
+game,find_segment_sphere_boundary_point_with_additional_admission_margin_candidate,0x549bb0,744,shared,src/game/combat/hit_shapes/hit_shapes_margin.c,False,False,True
 game,func_00549EA0,0x549ea0,2976,original,,False,False,True
 game,step_toward_point,0x54aa40,236,shared,src/game/not_sorted_yet/not_sorted_yet_12.c,False,False,True
 game,func_0054AB30,0x54ab30,2532,original,,False,False,True
@@ -5899,7 +5899,7 @@ game,Char_WalkToSpotThenHoldMotionWithFlag,0x54f340,1264,shared,src/game/not_sor
 game,request_actor_bone_offset_child_resource64_with_callback580230_candidate,0x54f830,264,shared,src/game/not_sorted_yet/not_sorted_yet_31.c,False,False,True
 game,Eff_SpawnBoneFollow65,0x54f940,392,version,src/game/not_sorted_yet/eff_spawn_bone_follow65_f1.c,False,False,True
 game,Eff_StepBoneFollow65Children,0x54fad0,288,version,src/game/not_sorted_yet/eff_spawn_bone_follow65_f1.c,False,False,True
-game,update_child_resource65_delay_follow_and_detach_work_candidate,0x54fbf0,1248,original,,False,False,True
+game,update_child_resource65_delay_follow_and_detach_work_candidate,0x54fbf0,1248,shared,src/game/not_sorted_yet/eff_update_bone_follow65.c,False,False,True
 game,update_camera_adjusted_effect,0x5500d0,328,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,func_00550220,0x550220,1664,shared,src/game/not_sorted_yet/not_sorted_yet_51.c,False,False,True
 game,Zone_PlaceActorAtKind1Pose,0x5508a0,1104,shared,src/game/not_sorted_yet/not_sorted_yet_12.c,False,False,True
@@ -6175,7 +6175,7 @@ game,ItemPlace_PutBack,0x562ab0,188,shared,src/game/items/room_items/room_items.
 game,ItemObj_GetTypeFlags,0x562b70,124,shared,src/game/items/room_items/room_items.c,False,False,True
 game,test_resource_contact_actor_selector_and_expected_boolean_candidate,0x562bf0,144,shared,src/game/items/room_items/room_items.c,False,False,True
 game,Item_CanTake,0x562c80,396,shared,src/game/items/room_items/room_items.c,False,False,True
-game,publish_actor_resource_contact_candidate_and_height_band_candidate,0x562e10,248,draft,src/game/items/room_items/room_items_f1.c,False,True,True
+game,publish_actor_resource_contact_candidate_and_height_band_candidate,0x562e10,248,version,src/game/items/room_items/room_items_f1.c,False,False,True
 game,ItemObj_Update,0x562f10,596,shared,src/game/items/room_items/room_items.c,False,False,True
 game,activate_delayed_resource_instance_only_at_exact_zero_counter_candidate,0x563170,240,shared,src/game/items/room_items/room_items_2.c,False,False,True
 game,actor_action_three_default_zero_stub,0x563260,8,shared,src/game/player/struggle/struggle_3.c,False,False,True
@@ -6587,7 +6587,7 @@ game,Job_RollRandomScenarioChoices,0x587fc0,504,shared,src/game/not_sorted_yet/n
 game,tick_record_selected_transition_channel,0x5881c0,332,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,Job_SpawnEffectsOnPlayer,0x588310,136,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,set_flag28_only_for_scenario23,0x5883a0,64,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
-game,Job_SpawnEffectOnRoomPlayers,0x5883e0,400,draft,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,True,True
+game,Job_SpawnEffectOnRoomPlayers,0x5883e0,400,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,Job_SetPlayerFlagAfterRandomDelay,0x588570,176,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,consume_inventory_content34C2,0x588620,84,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,Job_RunKind1ZoneForLocalPlayer,0x588680,140,version,src/game/not_sorted_yet/not_sorted_yet_34_f1.c,False,False,True
@@ -6612,7 +6612,7 @@ game,test_selected_player_BA0_mask20000,0x589c20,112,shared,src/game/not_sorted_
 game,test_selected_control_lock_byte_or_player_BA0_mask80000_candidate,0x589c90,88,shared,src/game/not_sorted_yet/not_sorted_yet_11.c,False,False,True
 game,Job_StepPromptWait,0x589cf0,508,shared,src/game/not_sorted_yet/job_step_prompt_wait.c,False,False,True
 game,admit_flag68_timer_callback,0x589ef0,192,shared,src/game/not_sorted_yet/not_sorted_yet_11.c,False,False,True
-game,render_registered_timer_digits_or_pulsing_status_glyph_candidate,0x589fb0,928,original,,False,False,True
+game,render_registered_timer_digits_or_pulsing_status_glyph_candidate,0x589fb0,928,shared,src/game/not_sorted_yet/not_sorted_yet_11.c,False,False,True
 game,emit_timer_sprite,0x58a350,212,shared,src/game/not_sorted_yet/not_sorted_yet_11.c,False,False,True
 game,tick_item_ui_mode_three_confirmation_and_bounded_flag_publication_candidate,0x58a430,428,shared,src/game/not_sorted_yet/not_sorted_yet_24.c,False,False,True
 game,update_item_text_task,0x58a5e0,524,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
@@ -6689,13 +6689,13 @@ game,func_00590D90,0x590d90,864,original,,False,False,True
 game,dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate,0x5910f0,100,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate,0x591160,4164,draft,src/game/not_sorted_yet/trigger_zones.c,False,True,True
 game,Zone_StartDoorWalkFromKind1,0x5921b0,808,draft,src/game/not_sorted_yet/not_sorted_yet_51.c,False,True,True
-game,admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate,0x5924e0,564,original,,False,False,True
+game,admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate,0x5924e0,564,shared,src/game/not_sorted_yet/trigger_zone_item_checks.c,False,False,True
 game,DoorZone_TouchPrompt,0x592720,448,shared,src/game/not_sorted_yet/not_sorted_yet_51.c,False,False,True
 game,Zone_MarkUsedAndFlagPlayer,0x5928e0,248,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,Zone_OnDoorTouched,0x5929e0,3896,draft,src/game/not_sorted_yet/not_sorted_yet_34_f1.c,False,True,True
 game,set_missing_session_flag,0x593920,148,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,Zone_SetFlagOnEntry,0x5939c0,580,draft,src/game/not_sorted_yet/trigger_zones.c,False,True,True
-game,collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,0x593c10,904,original,,False,False,True
+game,collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,0x593c10,904,shared,src/game/not_sorted_yet/trigger_zone_item_checks.c,False,False,True
 game,reset_collision_proxy_type_five_contact_status_fields_candidate,0x593fa0,56,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,Zone_ShowMessageOnEntry,0x593fe0,820,draft,src/game/not_sorted_yet/trigger_zones.c,False,True,True
 game,Zone_StartReactionOnTouch,0x594320,1176,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
@@ -6819,7 +6819,7 @@ game,Leechman_UpdatePulses,0x5a0570,204,version,src/game/enemies/leechman/leechm
 game,admit_cached_steering_target_inside_five_hundred_and_update_distance_band,0x5a0640,192,shared,src/game/player/player_10.c,False,False,True
 game,Char_StartStepF,0x5a0700,28,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,choose_record_interaction_substate_or_prepare_route_relocation,0x5a0720,160,shared,src/game/rooms/rooms_2.c,False,False,True
-game,service_record_route_substates_waits_point_progress_and_pose_transitions,0x5a07c0,1028,original,,False,False,True
+game,service_record_route_substates_waits_point_progress_and_pose_transitions,0x5a07c0,1028,shared,src/game/rooms/rooms_2.c,False,False,True
 game,prepare_route_cursor,0x5a0bd0,296,shared,src/game/rooms/rooms_3.c,False,False,True
 game,admit_route_node_progress_from_numeric_node_and_scenario_flag_mask,0x5a0d00,196,shared,src/game/rooms/rooms_3.c,False,False,True
 game,lookup_route_point_progress_byte,0x5a0dd0,220,shared,src/game/rooms/rooms_3.c,False,False,True
@@ -6896,7 +6896,7 @@ game,Char_LerpBreathNodes,0x5a6460,456,shared,src/game/not_sorted_yet/char_lerp_
 game,set_head_node_height_by_mode,0x5a6630,228,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,Model_AdjustRootY,0x5a6720,280,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class,0x5a6840,356,draft,src/game/not_sorted_yet/not_sorted_yet_13.c,False,True,True
-game,select_actor_resource_pose_motion_and_secondary_channel_pair_candidate,0x5a69b0,1144,original,,False,False,True
+game,select_actor_resource_pose_motion_and_secondary_channel_pair_candidate,0x5a69b0,1144,version,src/game/not_sorted_yet/char_select_pose_motion_f1.c,False,False,True
 game,Char_StepDirectionalPose,0x5a6e30,440,shared,src/game/not_sorted_yet/not_sorted_yet_5.c,False,False,True
 game,Char_GetStrideFrame,0x5a6ff0,816,draft,src/game/not_sorted_yet/collision_and_npc_movement.c,False,True,True
 game,Char_TakeStepMove,0x5a7320,300,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
@@ -7113,7 +7113,7 @@ game,Effect_SpawnSurfaceEffectAtBone,0x5b9670,340,shared,src/game/effects/effect
 game,Effect_SpawnSurfaceEffect,0x5b97d0,192,shared,src/game/effects/effect_room_lights_and_followers.c,False,False,True
 game,Effect_GetSpawnPoint,0x5b9890,280,shared,src/game/effects/effects_5.c,False,False,True
 game,func_005B99B0,0x5b99b0,1176,draft,src/game/effects/effects.c,False,True,True
-game,func_005B9E50,0x5b9e50,1016,original,,False,False,True
+game,Eff_UpdatePlayerWaterSplash,0x5b9e50,1016,shared,src/game/effects/effects_5.c,False,False,True
 game,Effect_SetDefaultTint,0x5ba250,84,shared,src/game/effects/effects.c,False,False,True
 game,func_005BA2B0,0x5ba2b0,224,shared,src/game/game_flow/game_setup/game_setup.c,False,False,True
 game,Game_ClearAllSubsystems,0x5ba390,516,shared,src/game/game_flow/game_setup/game_setup.c,False,False,True
@@ -7151,10 +7151,10 @@ game,Msg_ClearQueue,0x5bbf30,68,shared,src/game/game_flow/game_setup/event_messa
 game,MsgPlay_UpdateActors,0x5bbf80,148,shared,src/game/game_flow/game_setup/event_message_scene.c,False,False,True
 game,Players_RunTransition,0x5bc020,92,shared,src/game/game_flow/game_setup/transition_players.c,False,False,True
 game,Players_FinishFaces,0x5bc080,180,shared,src/game/game_flow/game_setup/transition_players.c,False,False,True
-game,Msg_BeginNext,0x5bc140,740,draft,src/game/game_flow/messages/message_play.c,False,True,True
+game,Msg_BeginNext,0x5bc140,740,shared,src/game/game_flow/messages/message_play.c,False,False,True
 game,Msg_LoadResources,0x5bc430,608,shared,src/game/game_flow/messages/message_load.c,False,False,True
 game,Msg_ReleaseForNext,0x5bc690,312,shared,src/game/game_flow/messages/message_data.c,False,False,True
-game,func_005BC7D0,0x5bc7d0,1056,original,,False,False,True
+game,Msg_ReleaseSceneResources,0x5bc7d0,1056,shared,src/game/game_flow/messages/message_data.c,False,False,True
 game,MsgPlay_End,0x5bcbf0,388,shared,src/game/game_flow/game_setup/event_message_scene_end.c,False,False,True
 game,Msg_LoadEventFile,0x5bcd80,288,shared,src/game/game_flow/messages/message_data.c,False,False,True
 game,Msg_LoadShown,0x5bcea0,980,shared,src/game/game_flow/game_setup/event_messages.c,False,False,True
@@ -7233,7 +7233,7 @@ game,sequence_selected_resource_disassociation_request_reply_and_action_two_five
 game,guard_mode_seven,0x5c3900,76,shared,src/game/items/item_actions/item_actions.c,False,False,True
 game,func_005C3950,0x5c3950,8,shared,src/game/items/item_actions/item_actions.c,False,False,True
 game,move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate,0x5c3960,776,shared,src/game/items/item_actions/item_actions.c,False,False,True
-game,pickup_confirmation_ui_service,0x5c3c70,1316,original,,False,False,True
+game,pickup_confirmation_ui_service,0x5c3c70,1316,shared,src/game/items/item_actions/item_actions.c,False,False,True
 game,func_005C41A0,0x5c41a0,192,shared,src/game/items/item_actions/item_actions_3.c,False,False,True
 game,clear_gameplay_ui_owner_gate_and_close_candidate,0x5c4260,12,shared,src/game/items/item_actions/item_actions_3.c,False,False,True
 game,Char_UseItem,0x5c4270,392,shared,src/game/items/item_actions/item_actions_3.c,False,False,True
@@ -9383,7 +9383,7 @@ game,request_position_sound_with_scenario_slot_byte_or_event_half_candidate,0x68
 game,task_swing_door_slot,0x683d90,1028,version,src/game/rooms/door_slot_motion_f1.c,False,False,True
 game,task_slide_door_slot_along_z,0x6841a0,844,draft,src/game/rooms/door_slot_motion_f1.c,False,True,True
 game,tick_spk_text_task,0x6844f0,268,shared,src/game/talk/speech/speech_2.c,False,False,True
-game,tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate,0x684600,804,draft,src/game/talk/speech/speech_5_f1.c,False,True,True
+game,tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate,0x684600,804,version,src/game/talk/speech/speech_5_f1.c,False,False,True
 game,tick_delayed_ten_channel_matrix_curve_task_and_conditional_commit_candidate,0x684930,828,version,src/game/talk/speech/speech_f1.c,False,False,True
 game,tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate,0x684c70,848,version,src/game/talk/speech/speech_5_f1.c,False,False,True
 game,bind_actor_or_common_spk_subtables,0x684fc0,148,version,src/game/talk/speech/speech_f1.c,False,False,True
@@ -9765,7 +9765,7 @@ game,test_record_route_flag,0x6a20a0,80,shared,src/game/rooms/rooms_4.c,False,Fa
 game,start_enemy_set_route,0x6a20f0,328,version,src/game/rooms/enemy_set_routes_f1.c,False,False,True
 game,initialize_record_route_work,0x6a2240,240,shared,src/game/rooms/rooms_4.c,False,False,True
 game,initialize_record_route_work_phase_from_flags_candidate,0x6a2330,160,shared,src/game/rooms/rooms_4.c,False,False,True
-game,advance_record_route_work_phase_and_select_next_segment_candidate,0x6a23d0,1156,original,,False,False,True
+game,advance_record_route_work_phase_and_select_next_segment_candidate,0x6a23d0,1156,shared,src/game/rooms/rooms_2.c,False,False,True
 game,clear_record_route_cursor_and_publish_ff_candidate,0x6a2860,16,shared,src/game/rooms/rooms_2.c,False,False,True
 game,initialize_record_route_from_integer_xyz,0x6a2870,344,shared,src/game/rooms/rooms_2.c,False,False,True
 game,poll_enemy_set_door_gate,0x6a29d0,212,version,src/game/rooms/enemy_set_routes_f1.c,False,False,True
@@ -10153,7 +10153,7 @@ game,Job_RunSevenStopLiftMenu,0x6c7b30,1968,version,src/game/not_sorted_yet/not_
 game,Job_ClearViaTableEntry,0x6c82e0,8,version,src/game/not_sorted_yet/not_sorted_yet_36_f1.c,False,False,True
 game,Job_BlinkModelPairs,0x6c82f0,624,version,src/game/not_sorted_yet/not_sorted_yet_36_f1.c,False,False,True
 game,Job_RunLightPuzzle,0x6c8560,2900,version,src/game/not_sorted_yet/not_sorted_yet_36_f1.c,False,False,True
-game,Job_MoveRoomLift,0x6c90c0,772,draft,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,True,True
+game,Job_MoveRoomLift,0x6c90c0,772,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,Zone_StartKind1ForPlayer,0x6c93d0,180,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,Job_SpawnEffectTripleList,0x6c9490,152,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,Task_RunCodeEntryWithHint,0x6c9530,812,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
@@ -10572,7 +10572,7 @@ netwk,read_profile_record_byte_one_when_valid,0x552ba0,84,shared,src/online/lobb
 netwk,resolve_profile_label_record,0x552c00,56,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,read_profile_blob_signed_mode_byte,0x552c40,32,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,read_session_selection_count,0x552c60,32,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
-netwk,choose_session_variant_avoiding_previous_choices_candidate,0x552c80,416,draft,src/online/lobby/menus/online_front_end_small.c,False,True,True
+netwk,Session_PickVariant,0x552c80,416,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,resolve_current_selection_entry,0x552e20,92,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,read_first_selection_entry_signed_byte,0x552e80,40,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,classify_member_field,0x552eb0,276,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
@@ -10616,7 +10616,7 @@ netwk,sk_skb_exec,0x555800,24,shared,src/online/lobby/keyboard/f_sk.c,False,Fals
 netwk,sk_skb_kill,0x555820,24,shared,src/online/lobby/keyboard/f_sk.c,False,False,True
 netwk,sk_kbd_act_exec,0x555840,16,shared,src/online/lobby/keyboard/f_sk.c,False,False,True
 netwk,sk_kbd_act_kill,0x555850,12,shared,src/online/lobby/keyboard/f_sk.c,False,False,True
-netwk,palette_ng_sub,0x555860,464,draft,src/online/lobby/keyboard/palettes_and_boards.c,False,True,True
+netwk,palette_ng_sub,0x555860,464,shared,src/online/lobby/keyboard/palettes_and_boards.c,False,False,True
 netwk,palette_ng_sub2,0x555a30,268,shared,src/online/lobby/keyboard/palettes_and_boards.c,False,False,True
 netwk,sk_disp_palette_set,0x555b40,32,shared,src/online/lobby/keyboard/f_sk.c,False,False,True
 netwk,sk_daisyo_check,0x555b60,84,shared,src/online/lobby/keyboard/palettes_and_boards.c,False,False,True
@@ -11242,7 +11242,7 @@ netwk,DlgInput_Draw,0x572d30,1408,shared,src/online/lobby/web_pages/drawing/bars
 netwk,BsCursorTrans,0x5732b0,8,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
 netwk,DlgPointer_Create,0x5732c0,184,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
 netwk,DlgPointer_Update,0x573380,88,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
-netwk,DlgPointer_Draw,0x5733e0,2000,draft,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,True,True
+netwk,DlgPointer_Draw,0x5733e0,2000,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
 netwk,BsDialogTrans,0x573bb0,8,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
 netwk,DlgBox_Create,0x573bc0,160,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
 netwk,DlgBox_Update,0x573c60,488,shared,src/online/lobby/web_pages/drawing/windows_and_scroll_bars.c,False,False,True
@@ -11668,7 +11668,7 @@ netwk,ncm_center_x,0x5962b0,168,shared,src/online/lobby/network_settings/network
 netwk,ncm_str_disp_sub,0x596360,904,shared,src/online/lobby/network_settings/network_text.c,False,False,True
 netwk,draw_help_page,0x5966f0,368,shared,src/online/lobby/network_settings/network_text.c,False,False,True
 netwk,draw_short_help_page,0x596860,368,shared,src/online/lobby/network_settings/network_text.c,False,False,True
-netwk,draw_menu_page_lines,0x5969d0,708,draft,src/online/lobby/menus/menu_page_lines.c,False,True,True
+netwk,draw_menu_page_lines,0x5969d0,708,shared,src/online/lobby/menus/menu_page_lines.c,False,False,True
 netwk,start_net_screens,0x596ca0,60,shared,src/online/lobby/network_settings/network_text.c,False,False,True
 netwk,run_net_screens,0x596ce0,152,shared,src/online/lobby/network_settings/network_text.c,False,False,True
 netwk,func_00596D80,0x596d80,8,shared,src/online/lobby/network_settings/network_front_end.c,False,False,True
@@ -11742,7 +11742,7 @@ netwk,FAskRom_Close,0x59a770,8,shared,libraries/access/ask_kana_kanji/imef.c,Fal
 netwk,FAskRom_Read,0x59a780,120,shared,libraries/access/ask_kana_kanji/imef.c,False,False,True
 netwk,FAskRom_Write,0x59a800,112,shared,libraries/access/ask_kana_kanji/imef.c,False,False,True
 netwk,FAskRom_Seek,0x59a870,268,shared,libraries/access/ask_kana_kanji/imef.c,False,False,True
-netwk,func_0059A980,0x59a980,728,draft,libraries/access/ask_kana_kanji/kana_reset.c,False,True,True
+netwk,func_0059A980,0x59a980,728,shared,libraries/access/ask_kana_kanji/kana_reset.c,False,False,True
 netwk,disp_select,0x59ac60,208,shared,libraries/access/ask_kana_kanji/imeb_2.c,False,False,True
 netwk,current_makedisp,0x59ad30,156,shared,libraries/access/ask_kana_kanji/imeb_2.c,False,False,True
 netwk,first_makedisp,0x59add0,36,shared,libraries/access/ask_kana_kanji/imeb.c,False,False,True
@@ -11765,12 +11765,12 @@ netwk,srch_ucode,0x59b7e0,80,shared,libraries/access/ask_kana_kanji/imef.c,False
 netwk,getbit,0x59b830,52,shared,libraries/access/ask_kana_kanji/imef.c,False,False,True
 netwk,g2jodo,0x59b870,44,shared,libraries/access/ask_kana_kanji/imef.c,False,False,True
 netwk,test_character_pair_class_against_owned_compressed_bitset,0x59b8a0,288,shared,libraries/access/ask_kana_kanji/imef.c,False,False,True
-netwk,setu_end,0x59b9c0,524,draft,libraries/access/ask_kana_kanji/imef.c,False,True,True
+netwk,setu_end,0x59b9c0,524,shared,libraries/access/ask_kana_kanji/imef.c,False,False,True
 netwk,dic_open,0x59bbd0,228,shared,libraries/access/ask_kana_kanji/imef.c,False,False,True
 netwk,dic_close,0x59bcc0,100,shared,libraries/access/ask_kana_kanji/imeg.c,False,False,True
 netwk,func_0059BD30,0x59bd30,496,shared,libraries/access/ask_kana_kanji/synonym.c,False,False,True
 netwk,main_snssyn,0x59bf20,572,shared,libraries/access/ask_kana_kanji/ime_nm.c,False,False,True
-netwk,set_synref,0x59c160,284,draft,libraries/access/ask_kana_kanji/synref.c,False,True,True
+netwk,set_synref,0x59c160,284,shared,libraries/access/ask_kana_kanji/synref.c,False,False,True
 netwk,exist_synref,0x59c280,96,shared,libraries/access/ask_kana_kanji/imeh.c,False,False,True
 netwk,next_wd,0x59c2e0,52,shared,libraries/access/ask_kana_kanji/imeh.c,False,False,True
 netwk,dic_getsyn,0x59c320,320,shared,libraries/access/ask_kana_kanji/imeh_2.c,False,False,True
@@ -11854,7 +11854,7 @@ netwk,upd_record,0x59ef00,136,shared,libraries/access/ask_kana_kanji/imej.c,Fals
 netwk,tmp_touroku,0x59ef90,280,shared,libraries/access/ask_kana_kanji/imej_2.c,False,False,True
 netwk,tmp_snssyn,0x59f0b0,408,shared,libraries/access/ask_kana_kanji/ime_nm.c,False,False,True
 netwk,tmp_getsyn,0x59f250,260,shared,libraries/access/ask_kana_kanji/ime_nm.c,False,False,True
-netwk,shift_temp,0x59f360,272,draft,libraries/access/ask_kana_kanji/ime_nm.c,False,True,True
+netwk,shift_temp,0x59f360,272,shared,libraries/access/ask_kana_kanji/ime_nm.c,False,False,True
 netwk,update_nowtmp,0x59f470,12,shared,libraries/access/ask_kana_kanji/imek_2.c,False,False,True
 netwk,setkbuflen,0x59f480,92,shared,libraries/access/ask_kana_kanji/imek.c,False,False,True
 netwk,setkbuf,0x59f4e0,120,shared,libraries/access/ask_kana_kanji/imek.c,False,False,True
@@ -11869,7 +11869,7 @@ netwk,henkan,0x59f800,980,shared,libraries/access/ask_kana_kanji/ime_nm.c,False,
 netwk,func_0059FBE0,0x59fbe0,172,shared,libraries/access/ask_kana_kanji/ime_nm.c,False,False,True
 netwk,func_0059FC90,0x59fc90,104,shared,libraries/access/ask_kana_kanji/imek.c,False,False,True
 netwk,func_0059FD00,0x59fd00,160,shared,libraries/access/ask_kana_kanji/ime_nm.c,False,False,True
-netwk,func_0059FDA0,0x59fda0,1328,draft,libraries/access/ask_kana_kanji/ime_nm.c,False,True,True
+netwk,func_0059FDA0,0x59fda0,1328,shared,libraries/access/ask_kana_kanji/ime_nm.c,False,False,True
 netwk,build_base_chain,0x5a02d0,192,shared,libraries/access/ask_kana_kanji/imek.c,False,False,True
 netwk,append_base_chain_to_slot_word4,0x5a0390,68,shared,libraries/access/ask_kana_kanji/imek.c,False,False,True
 netwk,append_literal_base_with_all_ones_key,0x5a03e0,140,shared,libraries/access/ask_kana_kanji/imek.c,False,False,True
@@ -12028,7 +12028,7 @@ netwk,kbd_insert,0x5a74c0,192,shared,src/online/lobby/keyboard/f_hk.c,False,Fals
 netwk,sk_yn_check,0x5a7580,44,shared,src/online/lobby/keyboard/other_keys_and_romaji.c,False,False,True
 netwk,sk_set_yn_kigou_f,0x5a75b0,96,shared,src/online/lobby/keyboard/other_keys_and_romaji.c,False,False,True
 netwk,sk_yn_kigou_func,0x5a7610,76,shared,src/online/lobby/keyboard/other_keys_and_romaji.c,False,False,True
-netwk,kbd_disp_input,0x5a7660,1556,draft,src/online/lobby/keyboard/other_keys_and_romaji.c,False,True,True
+netwk,kbd_disp_input,0x5a7660,1556,shared,src/online/lobby/keyboard/other_keys_and_romaji.c,False,False,True
 netwk,Lb_mix_init_member,0x5a7c80,12,shared,src/online/lobby/chat/lb_mix.c,False,False,True
 netwk,open_chat_line_on_key,0x5a7c90,72,shared,src/online/lobby/accounts_and_records/online_results_and_rankings_short.c,False,False,True
 netwk,run_chat_line,0x5a7ce0,628,shared,src/online/lobby/accounts_and_records/online_results_and_rankings_short.c,False,False,True
@@ -12041,7 +12041,7 @@ netwk,ChatLog_SetLineColour,0x5a8490,444,shared,src/online/lobby/chat/chat_windo
 netwk,ChatWindow_DrawRows,0x5a8650,1096,version,src/online/lobby/chat/chat_window_draw_f1.c,False,False,True
 netwk,alloc_chat_row_marker_cbs,0x5a8aa0,128,version,src/online/lobby/chat/chat_window_f1.c,False,False,True
 netwk,update_chat_row_markers,0x5a8b20,196,shared,src/online/lobby/chat/chat_window.c,False,False,True
-netwk,mask_dictionary_terms,0x5a8bf0,468,draft,src/online/lobby/chat/chat_window.c,False,True,True
+netwk,mask_dictionary_terms,0x5a8bf0,468,shared,src/online/lobby/chat/chat_window.c,False,False,True
 netwk,Text_CensorEntry,0x5a8dd0,76,shared,src/online/lobby/chat/chat_window.c,False,False,True
 netwk,Chat_CanSend,0x5a8e20,152,shared,src/online/lobby/chat/chat_window.c,False,False,True
 netwk,enter_screen_mode,0x5a8ec0,164,shared,src/online/lobby/rooms_and_floors/connection_lost_steps.c,False,False,True
@@ -12094,8 +12094,8 @@ netwk,RoomEntryScreen_Run,0x5aca70,620,shared,src/online/lobby/rooms_and_floors/
 netwk,RoomSearch_EditText,0x5acce0,500,shared,src/online/lobby/rooms_and_floors/room_join_and_create_steps.c,False,False,True
 netwk,Room_Make,0x5acee0,488,shared,src/online/lobby/rooms_and_floors/room_join_and_create_steps.c,False,False,True
 netwk,RoomSearch_SettleCursor,0x5ad0d0,392,shared,src/online/lobby/rooms_and_floors/search_cursor.c,False,False,True
-netwk,RoomSearch_UpdateRanges,0x5ad260,272,shared,src/online/lobby/rooms_and_floors/arealist.c,False,False,True
-netwk,RoomSearch_StepChoice,0x5ad370,272,draft,src/online/lobby/rooms_and_floors/arealist.c,False,True,True
+netwk,RoomSearch_UpdateRanges,0x5ad260,272,shared,src/online/lobby/rooms_and_floors/room_join_and_create_steps.c,False,False,True
+netwk,RoomSearch_StepChoice,0x5ad370,272,shared,src/online/lobby/rooms_and_floors/room_join_and_create_steps.c,False,False,True
 netwk,cycle_scenario_choices,0x5ad480,324,shared,src/online/lobby/accounts_and_records/online_results_and_rankings_short.c,False,False,True
 netwk,dispatch_room_join_frontend_seven_phases,0x5ad5d0,172,shared,src/online/lobby/rooms_and_floors/room_join_and_create_steps.c,False,False,True
 netwk,func_005AD680,0x5ad680,764,shared,src/online/lobby/rooms_and_floors/room_join_and_create_steps.c,False,False,True
@@ -14406,7 +14406,7 @@ nethttp,get_content_length,0x6c1580,156,shared,libraries/sony/libhttp/scehttp_he
 nethttp,read_headers,0x6c1620,784,shared,libraries/sony/libhttp/scehttp.c,False,False,True
 nethttp,parse_keep_alive,0x6c1930,700,shared,libraries/sony/libhttp/scehttp.c,False,False,True
 nethttp,hashed_recv,0x6c1bf0,408,shared,libraries/sony/libhttp/scehttp.c,False,False,True
-nethttp,read_response,0x6c1d88,3896,draft,libraries/sony/libhttp/scehttp.c,False,True,True
+nethttp,read_response,0x6c1d88,3896,shared,libraries/sony/libhttp/scehttp.c,False,False,True
 nethttp,check_state,0x6c2cc0,80,shared,libraries/sony/libhttp/scehttp_http_status_is_redirect.c,False,False,True
 nethttp,transaction,0x6c2d10,376,shared,libraries/sony/libhttp/http_client.c,False,False,True
 nethttp,sceHTTPRequest,0x6c2e88,460,shared,libraries/sony/libhttp/http_client.c,False,False,True
@@ -15628,7 +15628,7 @@ nethttp,rsa_sign_ASN1_OCTET_STRING_cb,0x704c08,300,shared,libraries/rsa/sslc/fun
 nethttp,rsa_verify_ASN1_OCTET_STRING_cb,0x704d38,360,shared,libraries/rsa/sslc/func_00BD5818.c,False,False,True
 nethttp,SHA1_Setup,0x704ea0,12,shared,libraries/rsa/sslc/crypto/sha/sha1dgst.c,False,False,True
 nethttp,SHA1_Init,0x704eb0,100,shared,libraries/rsa/sslc/crypto/sha/sha1dgst.c,False,False,True
-nethttp,SHA1_Update,0x704f18,1476,original,,False,False,True
+nethttp,SHA1_Update,0x704f18,1476,shared,libraries/rsa/sslc/crypto/sha/sha1dgst.c,False,False,True
 nethttp,SHA1_Transform,0x7054e0,268,shared,libraries/rsa/sslc/crypto/sha/sha1dgst.c,False,False,True
 nethttp,sha1_block,0x7055f0,1312,shared,libraries/rsa/sslc/crypto/sha/sha1dgst.c,False,False,True
 nethttp,SHA1_Final,0x705b10,756,shared,libraries/rsa/sslc/func_00BD65F0.c,False,False,True

@@ -4,6 +4,9 @@
 #include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_widget.h"
+extern u8 gNetFront[];
+s32 sprintf(char *dst, const char *fmt, ...);
+void *memset(void *dst, int c, u32 n);
 #include "netwk_f2.h"
 #include "netwk_f2_mail.h"
 void List_BuildSearchRows(NetF2Dialog *, s32);
@@ -66,8 +69,8 @@ s32 MsgTarget_StepFriendPicker(NetF2Work *w, NetF2Dialog *d) {
         d->state++;
         d->step = 0;
         request_bank12_sound_by_event(1);
-        strncpy(w->edit.text + 1, tmp_friend_data[d->top + d->sel].id, 8);
-        strncpy(w->edit.text + 9, tmp_friend_data[d->top + d->sel].name, 0x10);
+        strncpy(w->edit.id, tmp_friend_data[d->top + d->sel].id, 8);
+        strncpy(w->edit.name, tmp_friend_data[d->top + d->sel].name, 0x10);
     } else if (input_pressed(PAD_BACK) != 0) {
         request_bank12_sound_by_event(2);
         return 1;
@@ -242,3 +245,196 @@ void name_entry_kbd_menu3(NetF2Work *w, NetF2Dialog *d) {
         break;
     }
 }
+
+#include "netwk_widget.h"
+extern u8 gNetFront[];
+s32 sprintf(char *dst, const char *fmt, ...);
+void *memset(void *dst, int c, u32 n);
+void draw_tagged_text_default_font(u8 *text, f32 x, f32 y, f32 z);
+void draw_lobby_text(s32 x, s32 y, s8 align, void *s);
+u32 strlen(const char *);
+void ui_draw_set_size(s32);
+void ui_draw_set_color(s16);
+extern char **D_005DCDC4[], **D_005DCDE8[], **D_005DCDEC[], **D_005DCE98[];
+extern DrawItem *D_005DC254[];
+extern s16 D_005EBDD8[3][2];
+extern s16 gMailListColumnX[2][3];
+extern s16 f2_D_005EBE00[2][20];
+extern char D_005FD0F0[], D_005FD0F8[], D_005FD108[], f2_D_005FD100[], D_005FD110[], D_005FD120[];
+
+#pragma push
+#pragma optimization_level 4
+/* Widget task of the mail screens' texts, by the widget's number: 0 the received list (number, sender's id and name,
+   the unread count and the two rows below), 1 the mail being read, 2 the mail being written (its targets, its body
+   and the send row), 3 its targets and the next row, 4 each target's lobby.
+   File 2 only.
+   match: built at optimisation level 4, as the original keeps a target's address (w + k * 29) from the id test for
+   the whole body and across the calls; at level 3 the body works it out again. The targets' lobby loop starts
+   `k = 0, line = 0` (level 4 copies the second zero in that order).
+   File 2 only. */
+void func_005CDE80(NetWidget *o) {
+    char buf[128];
+    s32 k;
+    NetF2Work *w = (NetF2Work *)gNetFront;
+    NetF2Dialog *d = o->unk10;
+    s16 *y;
+    s16 *x;
+    s32 on;
+    s32 n;
+    s32 len;
+    DrawItem *e;
+    s32 i;
+    s32 line;
+
+    switch (o->unk3) {
+    case 0:
+        ui_draw_set_size(0x12);
+        ui_draw_set_color(0);
+        if (w->mailCount == 0) {
+            draw_lobby_text(0xDD, 0xA7, 0, *D_005DCDC4[0]);
+        } else {
+            for (k = 0; k < w->mailCount; k++) {
+                if (d->sel == k) {
+                    on = 1;
+                    ui_draw_set_size(0x12);
+                    ui_draw_set_color(0xF);
+                } else {
+                    on = 0;
+                    ui_draw_set_size(0x10);
+                    ui_draw_set_color(0);
+                }
+                sprintf(buf, D_005FD0F0, k + 1);
+                y = &f2_D_005EBE00[on][k];
+                x = gMailListColumnX[on];
+                draw_lobby_text(x[2], *y, 0, buf);
+                ui_draw_set_size(0x14);
+                ui_draw_set_color(0x15);
+                draw_lobby_text(x[0], *y, 0, *D_005DCDE8[0]);
+                ui_draw_set_color(0x10);
+                draw_lobby_text(x[0] + 0x28, *y, 0, w->line[k].id);
+                ui_draw_set_color(0x15);
+                draw_lobby_text(gMailListColumnX[on][1], *y, 0, *D_005DCDEC[0]);
+                ui_draw_set_color(0xD);
+                draw_lobby_text(gMailListColumnX[on][1] + 0x28, *y, 0, w->line[k].name);
+            }
+        }
+        ui_draw_set_size(0x12);
+        ui_draw_set_color(0);
+        draw_lobby_text(0x1C8, 0x17, 2, *D_005DCE98[0]);
+        for (k = 0, n = 0; k < w->mailCount; k++) {
+            if (w->line[k].unread != 0) {
+                n++;
+            }
+        }
+        sprintf(buf, D_005FD0F8, n);
+        draw_lobby_text(0x1FE, 0x17, 2, buf);
+        e = D_005DC254[0];
+        for (i = 0; i < 2; i++) {
+            if (d->sel == i + 8) {
+                ui_draw_set_color(0xF);
+            } else {
+                ui_draw_set_color(0);
+            }
+            len = strlen(e->ptr);
+            draw_lobby_text(0x140 - (s32)((u32)len / 2 * 18) / 2, f2_D_005EBE00[0][i + 8], 0, e->ptr);
+            e++;
+        }
+        break;
+    case 1:
+        ui_draw_set_size(0x14);
+        ui_draw_set_color(0x15);
+        draw_lobby_text(D_005EBDD8[0][0], D_005EBDD8[0][1], 0, *D_005DCDE8[0]);
+        ui_draw_set_color(0x10);
+        draw_lobby_text(D_005EBDD8[0][0] + 0x28, D_005EBDD8[0][1], 0, w->edit.id);
+        ui_draw_set_color(0x15);
+        draw_lobby_text(D_005EBDD8[1][0], D_005EBDD8[1][1], 0, *D_005DCDEC[0]);
+        ui_draw_set_color(0xD);
+        draw_lobby_text(D_005EBDD8[1][0] + 0x28, D_005EBDD8[1][1], 0, w->edit.name);
+        ui_draw_set_size(0x14);
+        ui_draw_set_color(0);
+        len = strlen(w->edit.text);
+        for (i = 0; i < 4; i++) {
+            memset(buf, 0, sizeof(buf));
+            if (len <= 0) {
+                break;
+            }
+            if (len < 0x30) {
+                strncpy(buf, &w->edit.text[i * 0x30], len);
+            } else {
+                strncpy(buf, &w->edit.text[i * 0x30], 0x30);
+            }
+            len -= 0x30;
+            draw_lobby_text(D_005EBDD8[2][0], D_005EBDD8[2][1] + 22.0f * i, 0, buf);
+        }
+        break;
+    case 2:
+    case 3:
+        for (k = 0; k < 3; k++) {
+            if (w->target[k].id[0] != 0) {
+                ui_draw_set_size(0x14);
+                ui_draw_set_color(0x15);
+                draw_lobby_text(D_005EBDD8[0][0], D_005EBDD8[0][1] + k * 0x20, 0, *D_005DCDE8[0]);
+                ui_draw_set_color(0x10);
+                draw_lobby_text(D_005EBDD8[0][0] + 0x28, D_005EBDD8[0][1] + k * 0x20, 0, w->target[k].id);
+                ui_draw_set_color(0x15);
+                draw_lobby_text(D_005EBDD8[1][0], D_005EBDD8[1][1] + k * 0x20, 0, *D_005DCDEC[0]);
+                ui_draw_set_color(0xD);
+                strlen(w->target[k].name);
+                draw_lobby_text(D_005EBDD8[1][0] + 0x28, D_005EBDD8[1][1] + k * 0x20, 0, w->target[k].name);
+            }
+        }
+        if (o->unk3 == 2) {
+            ui_draw_set_size(0x14);
+            ui_draw_set_color(0);
+            len = strlen(w->unkF6C);
+            for (i = 0; i < 4; i++) {
+                memset(buf, 0, sizeof(buf));
+                if (len <= 0) {
+                    break;
+                }
+                if (len < 0x30) {
+                    strncpy(buf, &w->unkF6C[i * 0x30], len);
+                } else {
+                    strncpy(buf, &w->unkF6C[i * 0x30], 0x30);
+                }
+                len -= 0x30;
+                draw_lobby_text(D_005EBDD8[2][0], D_005EBDD8[2][1] + 22.0f * i, 0, buf);
+            }
+            sprintf(buf, f2_D_005FD100);
+            if (d->sel == 4) {
+                ui_draw_set_color(0xF);
+            } else {
+                ui_draw_set_color(0);
+            }
+        } else {
+            sprintf(buf, D_005FD108);
+            if (d->sel == 3) {
+                ui_draw_set_color(0xF);
+            } else {
+                ui_draw_set_color(0);
+            }
+        }
+        ui_draw_set_size(0x12);
+        draw_lobby_text(0x124, 0x168, 0, buf);
+        break;
+    case 4:
+        ui_draw_set_size(0x14);
+        ui_draw_set_color(0);
+        for (k = 0, line = 0; k < 3; k++) {
+            if (w->entry[k].name[0] != 0) {
+                ui_draw_set_size(0x12);
+                if (w->target[k].name[0] != 0) {
+                    sprintf(buf, D_005FD110, w->target[k].id, w->target[k].name);
+                } else {
+                    sprintf(buf, D_005FD120, w->target[k].id, w->target[k].name);
+                }
+                draw_lobby_text(D_005EBDD8[2][0], D_005EBDD8[2][1] + 22.0f * line, 0, buf);
+                draw_tagged_text_default_font((u8 *)w->entry[k].name, D_005EBDD8[2][0],
+                                              D_005EBDD8[2][1] + 22.0f * (line + 1), 0.0f);
+                line += 2;
+            }
+        }
+        break;
+    }
+}
+#pragma pop

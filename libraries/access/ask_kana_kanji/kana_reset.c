@@ -1,6 +1,6 @@
 /* BOTH GAMES | libraries > access > ask kana kanji > kana_reset.c */
 /* ACCESS's ASK kana-kanji engine (the game's Japanese typing): the kana-kanji engine's reset.
-   Build: every finished function here compiles to the game's bytes; the draft under NON_MATCHING do not yet.
+   Build: every finished function here compiles to the game's bytes.
    Library: not Capcom's code; the game's data holds ACCESS's notice "ASK Copyright (C) ACCESS CO.,LTD.". */
 #include "common.h"
 
@@ -8,8 +8,6 @@ extern s32 dic_fd;
 extern s32 D_0023B7C0;
 extern s32 dic_rw;
 extern s32 D_0023B7A0;
-extern s32 D_0023B7A4;
-extern s16 D_0023B7B8;
 extern s32 D_0023B7B4;
 extern s32 D_0023B7BC;
 extern s32 D_0023C1B0;
@@ -85,8 +83,18 @@ extern void *hash_tab[80];
 
 void *memset(void *, int, u32);
 
-#ifdef NON_MATCHING /* 9 words differ: the compiler moves the second flag store above the pointer store */
-/* Clears the engine's state, work buffers and dictionary tables before it is set up. */
+/* Clears the engine's state, work buffers and dictionary tables before it is set up.
+   match: two words that have no name of their own are set through the variable before them: the word after
+   entry2code (D_0023B7A0) and the 16-bit word after roman_japan (D_0023B7B4). The compiler keeps two stores in
+   source order only when they go through one name and reach past its declared size; the game keeps exactly these
+   stores in order (A0, A0 + 4; B4 + 4, B4) and moves the others. With a name for each word the compiler moves the
+   two stores of 1 up (6 instructions differ). Monster Hunter's copy of this library has no symbol at
+   entry2code + 4 either, and nothing else in the program reads or writes the two words.
+   A declared type that spans the words does not keep the order: with entry2code as an array of two, a struct, a
+   union, a bit-field or a wider object, and the same for roman_japan (20 forms tried on a cut-down copy), the
+   compiler knows the two stores cannot overlap and moves the 1 up again. Only an access past the name's declared
+   size is kept in place, so that is what the original wrote: most likely a reset routine reaching another file's
+   static variable through its neighbour. */
 void func_0059A980(void) {
     s32 i;
 
@@ -94,8 +102,8 @@ void func_0059A980(void) {
     D_0023B7C0 = 1;
     dic_rw = 0x8002;
     D_0023B7A0 = (s32)D_006907CE;
-    D_0023B7A4 = 1;
-    D_0023B7B8 = 0x4000;
+    (&D_0023B7A0)[1] = 1;
+    *(s16 *)(&D_0023B7B4 + 1) = 0x4000;
     D_0023B7B4 = 1;
     D_0023B7BC = 0x24;
     D_0023C1B0 = 0;
@@ -170,4 +178,3 @@ void func_0059A980(void) {
     D_0023C138 = 0;
     D_0023C134 = 0;
 }
-#endif

@@ -192,7 +192,6 @@ netwk,0x57e1e0,4416,original
 netwk,0x57f450,432,original
 netwk,0x57f7e0,192,original
 netwk,0x57f910,512,original
-netwk,0x57fd30,416,original
 netwk,0x57ff60,288,original
 netwk,0x5800d0,848,original
 netwk,0x580420,112,original
@@ -208,7 +207,6 @@ netwk,0x581510,400,original
 netwk,0x581880,288,original
 netwk,0x5819a0,272,original
 netwk,0x581d70,1760,original
-netwk,0x5826f0,480,original
 netwk,0x5828d0,240,original
 netwk,0x582b90,384,original
 netwk,0x582d10,80,original
@@ -462,7 +460,6 @@ netwk,0x59fb00,128,original
 netwk,0x5a0600,496,original
 netwk,0x5a16e0,464,original
 netwk,0x5a18b0,192,original
-netwk,0x5a22f0,2096,original
 netwk,0x5a31a0,272,original
 netwk,0x5a32b0,224,original
 netwk,0x5a3390,432,original
@@ -515,13 +512,10 @@ netwk,0x5baf90,416,original
 netwk,0x5bb3a0,960,original
 netwk,0x5bbb20,288,original
 netwk,0x5bbf60,224,original
-netwk,0x5bc510,528,original
-netwk,0x5bccc0,288,original
 netwk,0x5bd6a0,528,original
 netwk,0x5bdaa0,528,original
 netwk,0x5bedf0,80,original
 netwk,0x5bf3d0,80,original
-netwk,0x5bfff0,288,original
 netwk,0x5c04a0,1008,original
 netwk,0x5c0a50,1360,original
 netwk,0x5c1140,368,original
@@ -558,7 +552,6 @@ netwk,0x5c86a0,608,original
 netwk,0x5c8920,464,original
 netwk,0x5c8af0,976,original
 netwk,0x5c9010,480,original
-netwk,0x5c91f0,80,original
 netwk,0x5c9240,112,original
 netwk,0x5c92b0,176,original
 netwk,0x5c9360,128,original
@@ -892,7 +885,6 @@ netwk,0x609750,1280,original
 netwk,0x609c50,16,original
 netwk,0x609d60,384,original
 nethttp,0x6e0040,64,original
-nethttp,0x6e1d88,3896,original
 nethttp,0x6e5ba8,176,original
 nethttp,0x6e5c58,120,original
 nethttp,0x6e5e28,472,original
@@ -960,7 +952,6 @@ nethttp,0x717768,344,original
 nethttp,0x719760,280,original
 nethttp,0x71be10,264,original
 nethttp,0x720078,344,original
-nethttp,0x724f18,1480,original
 nethttp,0x7295d8,344,original
 nethttp,0x732860,224,original
 nethttp,0x732aa0,16,original

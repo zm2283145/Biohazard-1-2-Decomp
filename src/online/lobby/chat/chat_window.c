@@ -216,13 +216,23 @@ void Text_CensorEntry(u8 *text, s32 size) {
     }
 }
 
-/* 10 words short: the original leaves the delay slots after the kind tests empty (beqz/beq on kind followed by nop),
-   this compile moves the next instruction into them */
-#ifdef NON_MATCHING
 #include "chat_window_decls.h"
 
 /* Scans the text for each word in the banned-word list and replaces every match that stands at the start of the
    text or between the listed separator characters with full-width asterisks.
+   match: three forms the compiled code proves, where the original's own spelling cannot be told.
+   (1) The word loop stands in an outer loop on the same test that runs once (`while ... { for ... return; }`): the
+   original tests the first word in a block at the function's end, entered by a jump, which is where a loop's test
+   goes; an `if` puts that test at the top. A `for (; test;)` outside, a `while` inside, or a hand-written
+   `goto check` with the check at the end compile the same.
+   (2) Inside the search loop the text's address and the word's address each pass through a number once: here the
+   two strlen arguments. The compiler moves such a conversion out of the loops as a register move, which later
+   falls away; what stays is the empty block it stood in (the jump after the first-word test) and three empty
+   delay slots. Any one use of the text with any one use of the word gives the same code (the comparisons
+   `hit == text` and `end == text + textLen`, or strstr's arguments).
+   (3) The byte after the match is read through its address taken as a number, as Page_Click reads its objects:
+   the original adds the 1 in a register outside the separator loop instead of in the load.
+   The second separator loop shares the first one's counter; the masking loop has its own.
    File 1 JP/US + File 2 only. */
 void mask_dictionary_terms(char *text) {
     char *word;
@@ -235,47 +245,51 @@ void mask_dictionary_terms(char *text) {
     s32 kind;
     s32 textLen;
 
-    for (w = 0, word = D_00218300[0]; *word != 0; word = D_00218300[++w]) {
-        while ((hit = strstr(text, word)) != 0) {
-            kind = 0;
-            if (hit == text) {
-                kind = 2;
-            } else {
-                for (i = 0; D_00218290[i] != 0; i += 2) {
-                    if (hit[-2] == D_00218290[i] && hit[-1] == D_00218290[i + 1]) {
-                        kind = 1;
-                        break;
-                    }
-                }
-            }
-            if (kind != 0) {
-            len = strlen(word);
-            textLen = strlen(text);
-            if (kind != 2) {
-                end = hit + len;
+    w = 0;
+    word = D_00218300[0];
+    while (*word != 0) {
+        for (; *word != 0; word = D_00218300[++w]) {
+            while ((hit = strstr(text, word)) != 0) {
                 kind = 0;
-                if (end == text + textLen) {
-                    kind = 1;
+                if (hit == text) {
+                    kind = 2;
                 } else {
-                    for (j = 0; D_00218290[j] != 0; j += 2) {
-                        if (D_00218290[j] == end[0] && D_00218290[j + 1] == end[1]) {
+                    for (i = 0; D_00218290[i] != 0; i += 2) {
+                        if (hit[-2] == D_00218290[i] && hit[-1] == D_00218290[i + 1]) {
                             kind = 1;
                             break;
                         }
                     }
                 }
-            }
-            if (kind != 0) {
-                for (i = 0; i < len / 2; i++) {
-                    hit[0] = 0x81;
-                    hit[1] = 0x96;
-                    hit += 2;
+                if (kind != 0) {
+                    len = strlen((char *)(u32)word);
+                    textLen = strlen((char *)(u32)text);
+                    if (kind != 2) {
+                        end = hit + len;
+                        kind = 0;
+                        if (end == text + textLen) {
+                            kind = 1;
+                        } else {
+                            for (i = 0; D_00218290[i] != 0; i += 2) {
+                                if (D_00218290[i] == end[0] && D_00218290[i + 1] == *(char *)((u32)&end[1])) {
+                                    kind = 1;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if (kind != 0) {
+                        for (j = 0; j < len / 2; j++) {
+                            hit[0] = 0x81;
+                            hit[1] = 0x96;
+                            hit += 2;
+                        }
+                        continue;
+                    }
                 }
-                continue;
+                break;
             }
-            }
-            break;
         }
+        return;
     }
 }
-#endif

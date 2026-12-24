@@ -342,9 +342,6 @@ netwk,0x599b00,288,original
 netwk,0x599c20,272,original
 netwk,0x599ff0,1760,original
 netwk,0x59a840,48,original
-netwk,0x59a880,96,original
-netwk,0x59a960,16,original
-netwk,0x59a970,464,original
 netwk,0x59ab40,240,original
 netwk,0x59ae00,384,original
 netwk,0x59afe0,176,original
@@ -778,13 +775,10 @@ netwk,0x5d5630,32,original
 netwk,0x5d58a0,960,original
 netwk,0x5d6020,288,original
 netwk,0x5d6460,224,original
-netwk,0x5d6a10,528,original
-netwk,0x5d71c0,288,original
 netwk,0x5d7ba0,528,original
 netwk,0x5d7fa0,528,original
 netwk,0x5d92f0,80,original
 netwk,0x5d98d0,80,original
-netwk,0x5da4f0,288,original
 netwk,0x5da9a0,1008,original
 netwk,0x5daf50,1360,original
 netwk,0x5db640,368,original
@@ -1352,12 +1346,10 @@ netwk,0x622ac0,144,original
 netwk,0x622b50,128,original
 netwk,0x622c80,352,original
 netwk,0x622de0,384,original
-netwk,0x622f60,256,original
 netwk,0x623060,240,original
 netwk,0x623150,416,original
 netwk,0x623310,368,original
 nethttp,0x6ed040,64,original
-nethttp,0x6eed88,3896,original
 nethttp,0x6f2ba8,176,original
 nethttp,0x6f2c58,120,original
 nethttp,0x6f2e28,472,original
@@ -1427,7 +1419,6 @@ nethttp,0x724768,344,original
 nethttp,0x726760,280,original
 nethttp,0x728e10,264,original
 nethttp,0x72d078,344,original
-nethttp,0x731f18,1480,original
 nethttp,0x7365d8,344,original
 nethttp,0x73f860,224,original
 nethttp,0x73faa0,16,original

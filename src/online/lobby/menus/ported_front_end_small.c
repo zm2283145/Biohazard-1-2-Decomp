@@ -32,7 +32,6 @@ extern u8 D_008B90A7[];
 extern s16 D_008B90A8[];
 void cnLBS_Set_BattleResult(void *src);
 
-typedef struct { s8 end; s8 size; s8 color; s8 c; s16 x; s16 y; void *ptr; } DrawItem;
 
 typedef struct {
     u8 unk_0x0[0xE];

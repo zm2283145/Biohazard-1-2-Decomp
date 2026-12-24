@@ -41,50 +41,72 @@ static s8 sk_zen_han_check(u8 board) {
     return -1;
 }
 
-/* about 80 words off: the original keeps the switch value (andi v1) apart from the default value (andi t2). The goto
-   into the switch is the draft's try at the shared tail. */
-#ifdef NON_MATCHING
+/* match: a K&R definition with pal a u8, as palette_ng_sub2 is written (File 2 sets pal to 10 with daddiu, the sign
+   of a byte variable); each case's assignments in the order the original makes them; the barred tests nested, each
+   leaf storing and returning on its own; the default value set at the default label, which FREE and PHRASES jump to;
+   File 2's own cases. The last barred test jumps to one `return 1` after the stores (the original branches straight
+   to the epilogue on a barred d and falls into d's store); the locals in the order b, d, a, c (nm-3 and nm-3b). */
 /* Switches to palette pal (KBD_MODE_*) if the input mode allows one of its boards: the palette's own, then those
    tied to it (pal | 8, pal + 5, pal + 13 or the digit board); *palette gets pal and *board that board, and 0 comes
    back. 0 at once when pal is already shown; 1 when no board is allowed. The free-key and phrase palettes also need
    the entry kind to have texts for them.
    File 1 JP/US + File 2 only. */
-s32 palette_ng_sub(s32 pal, u8 *palette, u8 *board) {
+s32 palette_ng_sub(pal, palette, board)
+u8 pal;
+u8 *palette;
+u8 *board; {
     u8 dummy;
-    u8 a;
     u8 b;
-    u8 c;
     u8 d;
-    s32 barred;
+    u8 a;
+    u8 c;
 
     if (palette == 0) {
         palette = &dummy;
-    } else if ((u8)pal == *palette) {
+    } else if (pal == *palette) {
         return 0;
     }
     if (board == 0) {
         board = &dummy;
     }
+#ifdef VERSION_F2
     c = pal;
-    switch ((u8)pal) {
+#endif
+    switch (pal) {
     case KBD_MODE_HIRAGANA:
-        d = b = c = (u8)pal;
-        a = (u8)pal | 8;
+        b = pal;
+        d = pal;
+#ifndef VERSION_F2
+        c = pal;
+#endif
+        a = pal | 8;
         break;
     case KBD_MODE_KATAKANA:
-        a = (u8)pal | 8;
-        d = b = (u8)pal + 5;
-        c = (u8)pal + 13;
+        d = b = pal + 5;
+        a = pal | 8;
+        c = pal + 13;
         break;
     case KBD_MODE_ALNUM:
-        b = (u8)pal + 5;
+#ifdef VERSION_F2
+        /* File 2: the letters palette opens on the small full-width letters */
+        pal = KBD_SET_WIDE_LOWER;
+        b = KBD_SET_ASCII_LOWER;
         d = KBD_SET_DIGIT;
-        a = (u8)pal | 8;
-        c = (u8)pal + 13;
+        a = KBD_SET_WIDE_UPPER;
+        c = KBD_SET_ASCII_UPPER;
+#else
+        b = pal + 5;
+        d = KBD_SET_DIGIT;
+        a = pal | 8;
+        c = pal + 13;
+#endif
         break;
     case KBD_MODE_SYMBOL:
-        a = c = (u8)pal;
-        d = b = (u8)pal + 8;
+        a = pal;
+        d = b = pal + 8;
+#ifndef VERSION_F2
+        c = pal;
+#endif
         break;
     case SK_PALETTE_FREE:
         if (lpSKey->kindConf->freeSet == 0) {
@@ -95,41 +117,41 @@ s32 palette_ng_sub(s32 pal, u8 *palette, u8 *board) {
         if (lpSKey->kindConf->phraseSet == 0) {
             return 1;
         }
+    default:
     plain:
         c = pal;
-    default:
-        a = d = b = c;
+        b = d = a = c;
         break;
     }
-    barred = lpSKey->barredBoards;
-    if (!(barred & (1 << (u8)pal))) {
-        *palette = pal;
-        *board = pal;
-        return 0;
-    }
-    if (!(barred & (1 << a))) {
+    if (lpSKey->barredBoards & (1 << pal)) {
+        if (lpSKey->barredBoards & (1 << a)) {
+            if (lpSKey->barredBoards & (1 << b)) {
+                if (lpSKey->barredBoards & (1 << c)) {
+                    if (lpSKey->barredBoards & (1 << d)) {
+                        goto barred;
+                    }
+                    *palette = pal;
+                    *board = d;
+                    return 0;
+                }
+                *palette = pal;
+                *board = c;
+                return 0;
+            }
+            *palette = pal;
+            *board = b;
+            return 0;
+        }
         *palette = pal;
         *board = a;
         return 0;
     }
-    if (!(barred & (1 << b))) {
-        *palette = pal;
-        *board = b;
-        return 0;
-    }
-    if (!(barred & (1 << c))) {
-        *palette = pal;
-        *board = c;
-        return 0;
-    }
-    if (!(barred & (1 << d))) {
-        *palette = pal;
-        *board = d;
-        return 0;
-    }
+    *palette = pal;
+    *board = pal;
+    return 0;
+barred:
     return 1;
 }
-#endif
 
 /* match: an old-style definition, as Capcom's callers pass it different kinds of value. */
 /* A palette key's switch: for a palette (KBD_MODE_*, 0 to 5) it makes the switch through palette_ng_sub, writing

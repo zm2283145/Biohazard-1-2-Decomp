@@ -33,6 +33,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Eff_SpawnAtItemSlotOffset` |  |
 | `Job_InitFourTargetPoses` | Sets one of four fixed stand positions, headings, and walk radii from job args[0] (0x30..0x34) once |
 
+### [char_select_pose_motion_f1.c](char_select_pose_motion_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `select_actor_resource_pose_motion_and_secondary_channel_pair_candidate` |  |
+
 ### [character_common_work.c](character_common_work.c)
 
 | Function | What it does |
@@ -115,6 +123,12 @@ Drafts that do not match the game yet: `constrain_xz_movement_by_room_grid_footp
 | Function | What it does |
 |---|---|
 | `Eff_SpawnTurned5cPairs` | Spawns effect 0x5C at pos turned by yaw, three rotated pairs of effects 0x3C and 0x3D, and optional sound sfx |
+
+### [eff_update_bone_follow65.c](eff_update_bone_follow65.c)
+
+| Function | What it does |
+|---|---|
+| `update_child_resource65_delay_follow_and_detach_work_candidate` |  |
 
 ### [effects_pools_and_room_camera.c](effects_pools_and_room_camera.c)
 
@@ -264,6 +278,7 @@ Drafts that do not match the game yet: `Enemy_RunKnockbacks`.
 | `Enemy_AlignToFloorByType` | Sets an enemy upright on the floor below it and moves it, by a function of its own type (the licker, giant bee, giant spider and two more) |
 | `CodeInput_EditDigits` | Lets the player edit a four-digit code: up and down change the digit under the cursor (0 up to max, wrapping), left and right move the cursor, confirm moves on ... |
 | `Job_SpawnEffectsOnPlayer` | Spawns a group of contact effects at a fixed place on the selected player's character and ends the job |
+| `Job_SpawnEffectOnRoomPlayers` | Spawns bone-attached effect 0x1F on players in the current room when their per-slot timers expire |
 | `Job_SetPlayerFlagAfterRandomDelay` | Waits for one of eight random times and then sets a player flag; a time of 0 ends the job without the flag |
 | `Job_SetStepOfOwnJob` | Sets the step of this machine's player's first active job of a kind that still runs that kind's own function |
 | `Job_ForceRoomCameraUntilReleased` | Forces a room camera (the job's first argument) and holds it until another part of the game clears a flag, then releases it and ends the job |
@@ -283,7 +298,7 @@ Drafts that do not match the game yet: `Enemy_RunKnockbacks`.
 | `S32Val7680` |  |
 | `SceneColorProg_TickGlobal` | Steps the active channel group of a global scene colour effect and writes its scaled colour offsets to the global scene lighting state while its script mask ... |
 
-Drafts that do not match the game yet: `Map_AddTileSprite`, `func_00548520`, `Job_SpawnEffectOnRoomPlayers`.
+Drafts that do not match the game yet: `Map_AddTileSprite`, `func_00548520`.
 
 ### [job_step_pair_vertical_curve.c](job_step_pair_vertical_curve.c)
 
@@ -613,6 +628,7 @@ Drafts that do not match the game yet: `solve_two_link_model_constraint`, `const
 | `Job_Clear` | Clears a job, unhooking it first |
 | `Job_Hook` | Registers a job's draw callback in its hook slot |
 | `Job_Unhook` | Removes a hook slot's draw callback and clears the slot |
+| `render_registered_timer_digits_or_pulsing_status_glyph_candidate` |  |
 
 ### [not_sorted_yet_12.c](not_sorted_yet_12.c)
 
@@ -1238,6 +1254,7 @@ Drafts that do not match the game yet: `apply_ordered_action_two_control_resourc
 | `IsFlagged` |  |
 | `Actor_PlaceAtModelZone` | Places a character on the last kind-0 zone of a category: on its room model's pose, moved by the zone's spot offset, facing the zone's way |
 | `Actor_PlaceFromScenarioRecord` | Places a character where the last kind-1 zone of a category says (position, facing, action and timer by the zone's own kind) and sets the zone's event flag; ... |
+| `Job_MoveRoomLift` |  |
 | `Zone_StartKind1ForPlayer` | Starts the link between this actor and the player: closes the status menu, plays sound 184, stores the actor and the player in the zone of kind 1 with id 0, ... |
 | `Job_SpawnEffectTripleList` | Spawns the three-part effect at a table spot for each of the job's five numbers that is set (1 based), then ends the job |
 | `Task_RunCodeEntryWithHint` | Runs the four-digit code lock of camera 9: asks first, lets the player enter the digits (with a hint when event flag 7 is set), then compares them with one of ... |
@@ -1247,7 +1264,7 @@ Drafts that do not match the game yet: `apply_ordered_action_two_control_resourc
 | `Job_PlaySoundWhenFlagSet` | A job that waits for event flag 15 (bit 0x8000 of word 0), plays sound 56 once and ends |
 | `Job_WalkPlayerOutOfRoom` | Job: walks our player out of this room |
 
-Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_WatchRoomCounterWithBurstsB`, `Zone_StartInteractionForCharacter`, `Job_MoveRoomLift`.
+Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_WatchRoomCounterWithBurstsB`, `Zone_StartInteractionForCharacter`.
 
 ### [room_model_lift.c](room_model_lift.c)
 
@@ -1286,6 +1303,13 @@ Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_W
 | `attach_contact_descriptor_from_three_banks_to_owner_packet` | Starts sound id from one of three sound tables (0, 1 or 2) for an owner, in a free sound slot |
 
 Drafts that do not match the game yet: `SoundSource_BoxContainsPoint`.
+
+### [trigger_zone_item_checks.c](trigger_zone_item_checks.c)
+
+| Function | What it does |
+|---|---|
+| `collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate` |  |
+| `admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate` |  |
 
 ### [trigger_zones.c](trigger_zones.c)
 

@@ -25,9 +25,9 @@ extern u8 gMsgPlayerAcks[];
 extern u8 D_0048AE90[];
 extern u8 D_0048AE91[];
 extern u32 D_0023BE14;          /* how many players */
-void func_005BC7D0(void);
+void Msg_ReleaseSceneResources(void);
 #ifdef VERSION_F2
-void func_005C10C0(void);   /* File 2's version of func_005BC7D0 */
+void func_005C10C0(void);   /* File 2's version of Msg_ReleaseSceneResources */
 #endif
 void Letterbox_Start(s32 a, s32 b);
 extern u8 D_0035FFFF[];
@@ -87,7 +87,7 @@ void MsgPlay_End(void) {
     D_0048BF88[0] = 0;
     D_0048C02A[0] = 0;
     gMsgPlayerAcks[0] = 0;
-    VER(func_005BC7D0, func_005C10C0)();
+    VER(Msg_ReleaseSceneResources, func_005C10C0)();
     Letterbox_Start(1, 1);
     for (i = 0; i < 16; i++) {
         if (gMsgWork.sets[i].type == 0 && gMsgWork.sets[i].loaded != 0) {

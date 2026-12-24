@@ -38,8 +38,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Chat_CanSend` | Tells whether the text can be sent: 1 once its dictionary terms are masked (mask_dictionary_terms), unless it holds only full-width spaces |
 | `update_chat_row_markers` | Shows the row's button beside it, lower for the second kind, while the pad hint is up |
 | `Text_CensorEntry` | Clears a line that starts with a full-width space; keeps any other |
-
-Drafts that do not match the game yet: `mask_dictionary_terms`.
+| `mask_dictionary_terms` | Scans the text for each word in the banned-word list and replaces every match that stands at the start of the text or between the listed separator characters ... |
 
 ### [chat_window_f1.c](chat_window_f1.c)
 

@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-949 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+928 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -22,11 +22,10 @@ Hit shapes and damage.
 |---|---|---|---|---|
 | `push_players_behind_wall` | `game` 006CE480 | 76 | [draft](../../src/game/combat/hit_shapes/push_walls.c#L80) | Holds the players back from the wall at actor wall->obj: a player with y below -870 is moved to 200 units before the actor's z when it has got past that point |
 | `func_006CE5B0` | `game` 006CE5B0 | 175 | [push_walls.c](../../src/game/combat/hit_shapes/push_walls.c) | Calls Thanatos\_UpdateScripted, count\_frames\_in\_same\_cell, Thing\_GetPlayerDistance |
-| `find_segment_sphere_boundary_point_with_additional_admission_margin_candidate` | `game` 00549D50 | 186 | [hit_shapes_2.c](../../src/game/combat/hit_shapes/hit_shapes_2.c) | Its name says: find segment sphere boundary point with additional admission margin |
 | `push_actor_pair_apart` | `game` 006CC460 | 245 | [the other game's C](../../src/game/combat/hit_shapes/actor_pushing.c#L239) | Pushes registered actors ki and kj apart by `push` (the move that takes ki out of kj), and adds what they moved to gHitPushes |
 | `resolve_directed_angular_volume_contact_point_candidate` | `game` 006CDD10 | 274 | [overlap_tests.c](../../src/game/combat/hit_shapes/overlap_tests.c) | Its name says: resolve directed angular volume contact point |
 | `resolve_body_overlap` | `game` 006CBFB0 | 297 | [draft](../../src/game/combat/hit_shapes/actor_pushing.c#L104) | Finds the registered actor of the kinds in `mask` that actor o (registered as entry i, with hit shape `shape`) overlaps most, and pushes the pair apart (push\_actor\_pair\_apart) when o is a character, ... |
-| `func_0054A040` | `game` 0054A040 | 449 | [hit_shapes_2.c](../../src/game/combat/hit_shapes/hit_shapes_2.c) | Called by func\_005AC8E0, func\_005AD410. Calls Coll\_IsBlockedOnGrid0, find\_segment\_sphere\_boundary\_point\_with\_additional\_admission\_margin\_candidate, Hit\_TestSegmentSphere |
+| `func_0054A040` | `game` 0054A040 | 449 | [hit_shapes_margin.c](../../src/game/combat/hit_shapes/hit_shapes_margin.c) | Called by func\_005AC8E0, func\_005AD410. Calls Coll\_IsBlockedOnGrid0, find\_segment\_sphere\_boundary\_point\_with\_additional\_admission\_margin\_candidate, Hit\_TestSegmentSphere |
 | `test_capsule_capsule_overlap` | `game` 006CD060 | 692 | [draft](../../src/game/combat/hit_shapes/overlap_tests.c#L136) | Tests capsule A against capsule B (their radii added): returns 1 when they overlap, and writes in `push` the move that takes B out of A, as the draft below computes it |
 
 ## Game: effects
@@ -43,7 +42,6 @@ Smoke, sparks, blood and other effects.
 | `func_006E72F0` | `game` 006E72F0 | 136 | [effect_release_and_spawn_jobs_f2.c](../../src/game/effects/effect_release_and_spawn_jobs_f2.c) | Calls test\_selected\_player\_BA0\_mask20000, Actor\_QueueReaction, initialize\_confirmation\_selection\_and\_register\_draw\_callback\_candidate |
 | `func_006E75A0` | `game` 006E75A0 | 195 | [effect_release_and_spawn_jobs_f2.c](../../src/game/effects/effect_release_and_spawn_jobs_f2.c) | Calls Job\_Clear |
 | `Effect_SampleTrackPose` | `game` 005641B0 | 223 | [draft](../../src/game/effects/effect_part_track_readers_f2.c#L41) | Samples every channel of one part's tracks at the effect's frame into out: position and scale (the key's value over 16) and the three angles as 16-bit turns |
-| `func_005B9E50` | `game` 005BE4A0 | 254 | [effects_5.c](../../src/game/effects/effects_5.c) | Calls Effect\_Free, Coll\_GetFloorHeight, Effect\_Spawn |
 | `func_006E65C0` | `game` 006E65C0 | 280 | [effect_falling_and_delayed_spawn_f2.c](../../src/game/effects/effect_falling_and_delayed_spawn_f2.c) | Calls test\_selected\_player\_BA0\_mask20000, Actor\_QueueReaction, publish\_selected\_notification\_ID\_duration\_and\_active\_record\_candidate |
 | `func_005B99B0` | `game` 005BDFF0 | 298 | [draft](../../src/game/effects/effects.c#L197) | The splashes a character makes: for each of its bones in the table of splash bones (the effect's kind picks the set), one splash where the bone is in the water's band and one where it crosses the ... |
 
@@ -243,7 +241,7 @@ Starting a game, changing rooms, event flags, record points, the results.
 | `func_005D2B60` | `game` 005D2B60 | 136 | [results_f2.c](../../src/game/game_flow/room_change/results_f2.c) | Called by ResultScreen\_Update. Calls ScreenSprites\_Draw, ResultScreen\_DrawCursor, ResultScreen\_DecodeLine |
 | `func_00543A60` | `game` 00543A60 | 158 | [event_flags.c](../../src/game/game_flow/flags_and_messages/event_flags.c) | Called by apply\_pending\_route\_edge\_values, func\_0065CCD0, f2\_func\_006600E0. Calls Zone\_FindDoor, Effect\_StartNearMatrixTowardCamera, start\_switch\_anim\_1d |
 | `func_005CEED0` | `game` 005CEED0 | 175 | [game_phase_playing.c](../../src/game/game_flow/room_change/game_phase_playing.c) | Called by GameTask\_RunPhase. Calls gameplay\_ui\_update\_dispatch, Game\_UpdateFrame, Msg\_IsUp |
-| `Msg_BeginNext` | `game` 005C0A40 | 181 | [draft](../../src/game/game_flow/messages/message_play.c#L265) | Takes the next queued message: collects the players it is for (those in the room of its item's owner, or all), loads it and starts the fade |
+| `Msg_BeginNext` | `game` 005C0A40 | 181 | [transition_players.c](../../src/game/game_flow/game_setup/transition_players.c) | As in the other game: Takes the next queued message: collects the players it is for (those in the room of its item's owner, or all), loads it and starts the fade |
 | `func_005D3A00` | `game` 005D3A00 | 183 | [results_f2.c](../../src/game/game_flow/room_change/results_f2.c) | Called by GameTask\_RunPhase. Calls GamePhase\_ShowResultsOnline, GamePhase\_Enter, SaveNotice\_LoadPicture |
 | `func_005C2DA0` | `game` 005C2DA0 | 186 | [message_actors_f2.c](../../src/game/game_flow/messages/message_actors_f2.c) | Nothing known yet |
 | `func_005C1F60` | `game` 005C1F60 | 252 | [event_messages.c](../../src/game/game_flow/game_setup/event_messages.c) | Called by Msg\_PlayQueued. Calls prepare\_message\_demo\_stream\_f2, select\_demo\_streams\_for\_messages, StreamChannel0\_Resume |
@@ -400,7 +398,6 @@ Code whose place nobody has worked out yet.
 | `spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate` | `game` 005AF680 | 221 | [char_lerp_breath_nodes.c](../../src/game/not_sorted_yet/char_lerp_breath_nodes.c) | As in the other game: Makes the effect group for a contact kind (below 0x44) at pos, by the resource D\_006D7B30 gives it: none for -1; 0x46 and 0x4B, 0x79 (with resource 0x2A), 0x50 (moving at 2 each ... |
 | `CollisionProxy_LoadRoomRecords` | `game` 005975C0 | 224 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_30_f2.c#L397) | Builds one collision proxy for each record in the room's proxy list |
 | `func_00714800` | `game` 00714800 | 224 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Calls test\_selected\_control\_lock\_byte\_or\_player\_BA0\_mask80000\_candidate, Actor\_QueueReaction, display\_indexed\_task\_message\_without\_extra\_parameter\_candidate |
-| `collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate` | `game` 0059A430 | 226 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Its name says: collision proxy consume query or destroy inventory content and publish flag |
 | `solve_two_link_model_constraint` | `game` 005A5A20 | 239 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_2.c#L1607) | The chain's first bone: aims the two bones at the target (0xAC), bending at the middle by the cosine rule, or straight when it is out of reach; the up vector by mode (0 none, 1 in the parent's frame, ... |
 | `spawn_table_counted_directional_type19_effect_burst_candidate` | `game` 005B09F0 | 241 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Its name says: spawn table counted directional type19 effect burst |
 | `create_type84_proxy` | `game` 0059C120 | 243 | [draft](../../src/game/not_sorted_yet/trigger_zones.c#L400) | For a door zone (kind 0), makes a zone of kind 0x84: the same box in the door model's frame, with its two corners nearest the model's plane pushed half its depth out and the other two four depths in |
@@ -423,7 +420,6 @@ Code whose place nobody has worked out yet.
 | `func_0054ADF0` | `game` 0054ADF0 | 301 | [collision_and_npc_movement.c](../../src/game/not_sorted_yet/collision_and_npc_movement.c) | Called by func\_005AD9E0. Calls Coll\_IsBlockedOnGrid0, resolve\_directed\_angular\_volume\_contact\_point\_candidate, Hit\_RollReactionFlag |
 | `func_006B3030` | `game` 006B3030 | 305 | [not_sorted_yet_30_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_30_f2.c) | Calls Char\_IsAvailableToEnemy, rotate\_xyz\_by\_three\_packed\_signed16\_angles\_candidate, Effect\_StartThreeGroundEffects |
 | `func_005A7050` | `game` 005A7050 | 311 | [not_sorted_yet_31_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_31_f2.c) | Called by Char\_StepAim, Char\_StepFire, Char\_StepAimMotion. Calls Char\_StartMotion, Char\_GetMotionSet, initialize\_actor\_animation\_channel\_in\_selected\_node\_bank\_candidate |
-| `update_child_resource65_delay_follow_and_detach_work_candidate` | `game` 0054EBE0 | 312 | [eff_spawn_bone_follow65_f2.c](../../src/game/not_sorted_yet/eff_spawn_bone_follow65_f2.c) | Its name says: update child resource65 delay follow and detach work |
 | `func_0054A860` | `game` 0054A860 | 314 | [not_sorted_yet_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_f2.c) | Called by query\_cached\_owner\_point\_sweep\_with\_radius\_against\_actors\_and\_scene\_candidate. Calls Math\_PointTowardIfInReach, ... |
 | `func_00553460` | `game` 00553460 | 314 | [not_sorted_yet_17.c](../../src/game/not_sorted_yet/not_sorted_yet_17.c) | Called by Shot\_Update. Calls Coll\_GetFloorHeight, create\_shot, attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet |
 | `func_005AD9E0` | `game` 005AD9E0 | 315 | [not_sorted_yet_31_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_31_f2.c) | Called by service\_linked\_contact\_packets\_dispatch. Calls Grid\_ShortenSegment, Grid\_FirstTriangleHit, Eff\_SpawnPlayerHitByFloor |
@@ -1051,7 +1047,6 @@ An online game while it runs: joining it, passing messages, who owns which item.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_007D2040` | `netaq` 007D2040 | 2 | a new file | Nothing known yet |
-| `func_007D4B30` | `netaq` 007D4B30 | 225 | [draft](../../src/online/game_session/aq_msg.c#L1168) | Nothing known yet |
 
 ## Online: game session, keeping players in step
 
@@ -1080,49 +1075,6 @@ The online lobby: logging in, rooms, chat, mail.
 |---|---|---|---|---|
 | `func_00543040` | `netwk` 00543040 | 2 | a new file | Nothing known yet |
 
-## Online: lobby, chat
-
-Chat.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `mask_dictionary_terms` | `netwk` 005A3C50 | 117 | [draft](../../src/online/lobby/chat/chat_window.c#L227) | Scans the text for each word in the banned-word list and replaces every match that stands at the start of the text or between the listed separator characters with full-width asterisks |
-
-## Online: lobby, keyboard
-
-The on-screen and USB keyboards.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `palette_ng_sub` | `netwk` 00555080 | 112 | [draft](../../src/online/lobby/keyboard/palettes_and_boards.c#L52) | about 80 words off: the original keeps the switch value (andi v1) apart from the default value (andi t2) |
-| `kbd_disp_input` | `netwk` 005A2680 | 392 | [draft](../../src/online/lobby/keyboard/other_keys_and_romaji.c#L703) | Draws the line being typed at (x, y): scrolls it so the cursor stays in view (44 characters wide), masks a password with '\*', then draws the letters not yet converted, or while converting the clauses ... |
-
-## Online: lobby, menus
-
-The lobby's menus and options.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `draw_menu_page_lines` | `netwk` 005935D0 | 177 | [draft](../../src/online/lobby/menus/menu_page_lines.c#L30) | Draws a page's lines |
-| `func_005CDE80` | `netwk` 005CDE80 | 559 | [screen_widgets_f2.c](../../src/online/lobby/menus/screen_widgets_f2.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, draw\_lobby\_text |
-
-## Online: lobby, rooms and floors
-
-Choosing an area and a room, and waiting in it.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `RoomSlots_Build` | `netwk` 005D3B70 | 62 | [draft](../../src/online/lobby/rooms_and_floors/room_slots_f2.c#L122) | Opens the room screen's three slot widgets and then its two count widgets, once per visit |
-| `RoomSearch_StepChoice` | `netwk` 005A8060 | 68 | [draft](../../src/online/lobby/rooms_and_floors/arealist.c#L60) | Moves the cursor of list n one place left or right, keeping it between its range's ends |
-
-## Online: lobby, web pages
-
-The small web browser that shows the lobby's pages.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `DlgPointer_Draw` | `netwk` 00574480 | 500 | [draft](../../src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c#L431) | Draws the pointer, or the focus |
-
 ## Offline mode
 
 Playing offline: the game's messages without a network. The partners' AI is in game/partner_ai.
@@ -1136,7 +1088,6 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_006AF040` | `insdnas` 006AF040 | 2 | a new file | Nothing known yet |
-| `func_006AF5A8` | `insdnas` 006AF5A8 | 223 | [draft](../../libraries/open_source/newlib/copy_in_insdnas/pagealloc_f2.c#L191) | Hands out a block of the smallest power of two that holds size bytes, 16 at least |
 
 ## Libraries: disc check library
 
@@ -1157,23 +1108,11 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `Sofdec_latch_first_published_picture_baseline_with_B_reference_policy_candidate` | `main` 0016EEF0 | 66 | [draft](../../libraries/cri/sofdec/sfmpv_scan5.c#L291) | Records the start offset of the video: the time code of the current picture less the stream's start time |
 | `func_001840A8` | `main` 001840A8 | 157 | [draft](../../libraries/sony/not_identified/func_002B8260_f2.c#L23) | Called by func\_00184320. Calls strcmp, strlen, func\_00182B88 |
 
-## Libraries: online lobby
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `shift_temp` | `netwk` 0059A090 | 68 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L1438) | Moves a record out of the temporary page that is being replaced into the new page's free space |
-| `set_synref` | `netwk` 00596E90 | 71 | [draft](../../libraries/access/ask_kana_kanji/synref.c#L21) | Collects the dictionary record's entries into the reference list, without repeats and at most 32, keeping the longest reading length in \*longest |
-| `setu_end` | `netwk` 005966F0 | 131 | [draft](../../libraries/access/ask_kana_kanji/imef.c#L635) | MH1's setu\_end: a character code (a0) is tested against lists of codes, with the kind byte flag deciding the answer |
-| `func_0059A980` | `netwk` 005956B0 | 182 | [draft](../../libraries/access/ask_kana_kanji/kana_reset.c#L90) | Clears the engine's state, work buffers and dictionary tables before it is set up |
-| `func_0059FDA0` | `netwk` 0059AAD0 | 332 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L1050) | Finds the words that can start at character pos of the reading (up to end): a run of digits or letters, a bracket or a half-width character is a word of its own class; plain kana or katakana runs, ... |
-
 ## Libraries: secure web library
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_006AF040` | `nethttp` 006AF040 | 2 | a new file | Nothing known yet |
-| `parsei` | `nethttp` 006B73F0 | 310 | [draft](../../libraries/sony/libhttp/scehttpauth.c#L616) | Parses the parameters of an Authentication-Info header (nextnonce, cnonce, rspauth, qop, nc) |
-| `SHA1_Update` | `nethttp` 006F3F18 | 369 | [func_00BD5818.c](../../libraries/rsa/sslc/func_00BD5818.c) | Its name says: SHA1 Update |
-| `read_response` | `nethttp` 006B0D88 | 974 | [draft](../../libraries/sony/libhttp/scehttp.c#L688) | Reads the response: the status line and headers, Connection and Keep-Alive, then the body with a known length, up to the close, or chunked (handing each chunk to chunk\_cb) |
+| `parsei` | `nethttp` 006B73F0 | 310 | [draft](../../libraries/sony/libhttp/scehttpauth.c#L625) | Parses the parameters of an Authentication-Info header (nextnonce, cnonce, rspauth, qop, nc) |
 
 Made by `tools/todo.py`.

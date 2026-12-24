@@ -89,7 +89,6 @@ void RoomIcon_SetLabel(NetWidget *w);
 void RoomList_Enter(s32 n);
 s32 RoomSearch_SettleCursor(u8 at, u8 prev);
 void RoomSearch_StepChoice(u8 n);
-void RoomSearch_UpdateRanges(void);
 void RoomSlots_Build(void);
 void RoomSlots_DrawBlinkMark(NetWidget *w);
 void RoomSlots_DrawMember(NetWidget *w);

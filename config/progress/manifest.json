@@ -1,5 +1,5 @@
 {
-  "inputs": "f0630de4226d45ca68c1698950442017dd32768fb50fa9e7664f731a6de3717a",
+  "inputs": "8385873a047d90b777bbfbfbb84777dfa7af098b3fe84cd1bb6c0a7be2702f67",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "f763a6dd9865f0ec23bacedbad4771249e6a38c363c6cde307652f129c9678b8",
-    "audit": "5d4ac3046cc3deeb12c52907c16ac34280a194a31e70eb330435f969446dc2c9",
+    "report": "5cd3cc57f01c241782fbd6b883109ee3486a8c8f9a3506ad309fdab6224d9144",
+    "audit": "f508b10219abe24ba3d3a436fd0c7c3a2cb3de6dd9c5576768c68ce3da4971c7",
     "tables": {
       "main": [
         {
@@ -46210,10 +46210,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate",
           "address": 7380736,
-          "size": 32
+          "size": 28
         },
         {
           "name": "actor_action_four_secondary_dispatch",
@@ -60758,10 +60757,15 @@
           "size": 40
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "palette_ng_sub",
           "address": 6237696,
-          "size": 32
+          "size": 24
+        },
+        {
+          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
+          "section": ".sdata",
+          "address": 6237720,
+          "size": 8
         },
         {
           "source": "src/online/lobby/menus/lobby_param_tables_f1.c",
@@ -64861,10 +64865,9 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "draw_menu_page_lines",
           "address": 6258592,
-          "size": 64
+          "size": 52
         },
         {
           "name": "ms_network_sub",
@@ -64920,10 +64923,15 @@
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "func_0059FDA0",
           "address": 6259088,
-          "size": 32
+          "size": 24
+        },
+        {
+          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
+          "section": ".sdata",
+          "address": 6259112,
+          "size": 8
         },
         {
           "name": "setu_match",
@@ -81624,8 +81632,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "ad751ce888217c757c475be235ab85a35ce30f0ae7b5624342f74e236c7d9a0a",
-    "audit": "b6e64aa7f9005e97b45d6201212f16207e984d80af4699e67513653ee100837f",
+    "report": "079f64937588a6b20c49152c1a56d313a2c7ec402a8cc642c05dceee16166349",
+    "audit": "2b53ad5516e378bedabb64ba63e0fb6d12ec3401d54a7028c5888ee692481286",
     "tables": {
       "main": [
         {
@@ -152821,10 +152829,15 @@
           "size": 40
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "palette_ng_sub",
           "address": 6231776,
-          "size": 32
+          "size": 24
+        },
+        {
+          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
+          "section": ".sdata",
+          "address": 6231800,
+          "size": 8
         },
         {
           "source": "src/online/lobby/menus/lobby_param_tables_f2.c",
@@ -157153,10 +157166,15 @@
           "size": 16
         },
         {
+          "name": "draw_menu_page_lines",
+          "address": 6253536,
+          "size": 52
+        },
+        {
           "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
           "section": ".data",
-          "address": 6253536,
-          "size": 80
+          "address": 6253592,
+          "size": 12
         },
         {
           "source": "src/online/lobby/menus/lobby_param_tables_f2.c",
@@ -157189,10 +157207,15 @@
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "func_0059FDA0",
           "address": 6253776,
-          "size": 32
+          "size": 24
+        },
+        {
+          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
+          "section": ".sdata",
+          "address": 6253800,
+          "size": 8
         },
         {
           "name": "setu_match",

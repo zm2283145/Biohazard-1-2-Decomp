@@ -8933,3 +8933,7 @@ Char_StepPairedGrab17 = 0x00612EF0; // type:func
 Char_StepPairedGrab19 = 0x00613480; // type:func
 // src: BEHAVIOUR (action 5 paired grab response 26: snaps behind partner at 160 below prevPos y and awaits release)
 Char_StepPairedGrab26 = 0x00617440; // type:func
+// src: BEHAVIOUR tracks 11 limb bones of the target character against water height and spawns splash effects 0x36 and 0x33
+Eff_UpdatePlayerWaterSplash = 0x005B9E50; // type:func
+// src: BEHAVIOUR releases non-participating players' models, cutscene NPC and thing models/motions, and resets room pools
+Msg_ReleaseSceneResources = 0x005BC7D0; // type:func

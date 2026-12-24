@@ -30,7 +30,7 @@ s32 FrontEnd_ClearFade();
 s32 func_00542E90();
 extern s32 draw_overlay_pool_and_avatars[];
 s32 init_lobby_avatar_workspace();
-s32 func_005491C0();
+s32 Menu_SetUpBackdropWidgets();
 void Lobby_InitKeyboard(void);
 s32 func_0059A980();
 s32 AccountScreens_Restart();
@@ -117,7 +117,7 @@ void FrontEnd_Setup(void) {
     D_0062E237[0] = 1;
     init_lobby_avatar_workspace();
     clear_overlay_callback_pool();
-    func_005491C0();
+    Menu_SetUpBackdropWidgets();
     Loading_DrawPictureThrice();
     Lobby_LoadFontAndDictionary();
     reset_net_session_state();
@@ -143,7 +143,7 @@ void FrontEnd_Restart(void) {
     D_0062E237[0] = 1;
     init_lobby_avatar_workspace();
     clear_overlay_callback_pool();
-    func_005491C0();
+    Menu_SetUpBackdropWidgets();
     Loading_DrawPictureThrice();
     Lobby_LoadFontAndDictionary();
     reset_net_session_state();

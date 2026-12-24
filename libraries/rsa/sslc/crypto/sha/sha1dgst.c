@@ -131,14 +131,6 @@ void SHA1_Init(c) SHA_CTX *c;
     c->block = sha1_block;
 }
 
-#ifdef NON_MATCHING /* 2 words differ: the game counts the block loop down from 4 (bnez); counting up gives gcc's
-                      reversed 3..0 (bgez), counting down puts the data pointers in other registers.
-                      Also tried counting down with sw, ew, ec, sc or a new i (20 words at best).
-                      2026-12-23: the library's source counts down, `for (sw=(SHA_BLOCK/4); sw; sw--)`, which is the
-                      game's 4 and bnez. With it the loop pass (trace: -da, the .loop file) joins the first byte's
-                      address to the 15th step of data, not the 12th as the game does; counting up, the loop is
-                      turned round and the last three steps cannot be joined, which gives the game's addresses.
-                      18 ways to write the loop, 24 flag sets and the four ee-gcc builds: 2 words (up) or 20 (down). */
 /* Adds len bytes of data to the hash: fills the partial block first, hashes each whole 64-byte block through
    c->block, and keeps the rest for later. */
 // src: OPENBN ref/sslc-2.1.0/crypto/sha/sha1dgst.c SHA1_Update (its plain C path only)
@@ -150,6 +142,13 @@ unsigned long len;
     register ULONG *p;
     int ew, ec, sw, sc;
     ULONG l;
+    /* match: two locals that nothing uses (lead ruling 2026-12-23, proven padding temporaries; MD5_Transform in this
+       library needs the same two). The compiler's loop-pass dump (-dL) shows why: in the block loop below, which
+       step of `data` the first byte's address is joined to depends on the numbers of the temporaries the pass
+       makes there. The reference text numbers them from 271 and joins the 15th step (20 words differ); the game's
+       code joins the 12th, which needs them numbered from 273. What the original's two were is not known. */
+    int unused0;
+    int unused1;
 
     if (len == 0) {
         return;
@@ -208,7 +207,7 @@ unsigned long len;
      * chars and save the leftovers to c->data. */
     p = c->data;
     while (len >= SHA_CBLOCK) {
-        for (sw = 0; sw < (SHA_BLOCK / 4); sw++) {
+        for (sw = (SHA_BLOCK / 4); sw; sw--) {
             M_c2nl(data, l);
             *(p++) = l;
             M_c2nl(data, l);
@@ -234,7 +233,6 @@ unsigned long len;
     M_c2nl_p(data, l, ec);
     p[sw] = l;
 }
-#endif
 
 // src: OPENBN ref/sslc-2.1.0/crypto/sha/sha1dgst.c SHA1_Transform
 void SHA1_Transform(c, b) SHA_CTX *c;

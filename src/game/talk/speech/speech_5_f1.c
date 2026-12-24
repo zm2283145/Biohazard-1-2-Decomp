@@ -199,16 +199,15 @@ extern u8 D_0023AFA0[4];           /* per mode: write the matrix back to the slo
    back to the slot if the mode asks for it and the task is released. */
 #define MATS_SLOT(slot) ((f32 *)(mats + ((slot) << 6) + 0xB20))
 void tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate(SlotTask *t);
-#ifdef NON_MATCHING   /* 11 words differ, all registers: the key pointer and the loop count have each other's saved register (s0 and s1) */
 /* File 1 only. */
 void tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate(SlotTask *t) {
     f32 rot[16];
-    s32 count;
     u16 angle;
     f32 x;
     u8 *mats = D_00470090;
     s32 i;
     MoveKey *key;
+    s32 count;
 
     switch (t->step) {
     case 0:
@@ -216,8 +215,9 @@ void tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candid
         t->key = 0;
         t->step++;
         *(Mat4 *)t->pose = ((Mat4 *)(mats + 0xB20))[t->slot];
-        if (PACKED_BITS(D_006EF070[t->moveIndex][0].frame) != 0) {
-            request_bank2_sound_remapped(&t->pose[12], PACKED_SOUND(D_006EF070[t->moveIndex][0].frame));
+        key = &D_006EF070[t->moveIndex][0];
+        if (PACKED_BITS(key->frame) != 0) {
+            request_bank2_sound_remapped(&t->pose[12], PACKED_SOUND(key->frame));
         }
         /* fall through */
     case 1:
@@ -260,7 +260,7 @@ void tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candid
         break;
     }
 }
-#endif
+
 #undef MATS_SLOT
 void func_00340310(s32 x, s32 y, s32 z, f32 *m);
 extern u8 D_00470090[];

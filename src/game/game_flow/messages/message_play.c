@@ -27,7 +27,7 @@ s32 LevelFade_ToColour(s16 frames, u32 color);
 s32 LevelFade_IsDone(void);
 void stop_stream_channel(s32 n);
 void Letterbox_Start(s32 a, s32 b);
-void func_005BC7D0(void);
+void Msg_ReleaseSceneResources(void);
 #ifdef VERSION_F2
 void func_005C10C0(void);
 void func_005C1F60(void);   /* File 2's own Msg_Play */
@@ -240,7 +240,7 @@ s32 Msg_PlayQueued(void) {
             gMsgWork.owner = gEventFlagOwners[gMsgWork.item];
         }
         memset(gMsgWork.sets, 0, 0x9D8);
-        VER(func_005BC7D0, func_005C10C0)();
+        VER_LABEL(Msg_ReleaseSceneResources, func_005C10C0)();
         Room_ClearForLeaving();
         if (Msg_LoadResources() != 0) {
             gGame.unk28 = 0;
@@ -261,7 +261,7 @@ s32 Msg_PlayQueued(void) {
 /* Takes the next queued message: collects the players it is for (those in the room of its item's owner, or all),
    loads it and starts the fade.
    File 1 only. */
-#ifdef NON_MATCHING   /* regalloc in the player loop (11 differ) */
+#ifdef VERSION_F1
 void Msg_BeginNext(void) {
     s32 i;
     s32 n;
@@ -300,7 +300,7 @@ void Msg_BeginNext(void) {
             if (gMsgWork.owner == 0) {
                 continue;
             }
-            if (gPlayers[gMsgWork.owner - 1].room != o->room) {
+            if ((&gPlayers[-1])[gMsgWork.owner].room != o->room) {
                 continue;
             }
         } else if (gMsgWork.who2 == 6) {

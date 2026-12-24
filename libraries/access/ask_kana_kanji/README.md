@@ -12,7 +12,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 |---|---|---|
 | [ask_kana_kanji_engine_short.c](ask_kana_kanji_engine_short.c) | Both games | `alloc_base_from_comp_pool`, `alloc_temp_suffix_path` |
 | [ask_kana_kanji_engine_small.c](ask_kana_kanji_engine_small.c) | Both games | `kwin_length`, `AskRom_SetDictionary`, `FAskRom_Open` |
-| [ime_nm.c](ime_nm.c) | Both games | `tmp_getsyn`, `srch_pword`, `insert_extended_by_length`, `func_0059FBE0`, `func_0059FD00` and 11 more |
+| [ime_nm.c](ime_nm.c) | Both games | `tmp_getsyn`, `srch_pword`, `insert_extended_by_length`, `func_0059FBE0`, `func_0059FD00` and 13 more |
 | [ime_word.c](ime_word.c) | Both games |  |
 | [imeb.c](imeb.c) | Both games | `unify_khmem`, `select_tostr` |
 | [imeb_2.c](imeb_2.c) | Both games | `disp_select`, `select_subtostr` |
@@ -20,7 +20,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | [imed.c](imed.c) | Both games | `clear_prevwd`, `add_prevwd`, `raw_newwd`, `apiask_19_Henkan`, `apiask_20_PrevKouho` and 11 more |
 | [imed_2.c](imed_2.c) | Both games | `nwin_length`, `init_roman` |
 | [imee.c](imee.c) | Both games | `into_editing` |
-| [imef.c](imef.c) | Both games | `FAskRom_Close`, `to_zenkaku_spec`, `ext_jis`, `can_daku`, `can_handaku` and 5 more |
+| [imef.c](imef.c) | Both games | `FAskRom_Close`, `to_zenkaku_spec`, `ext_jis`, `can_daku`, `can_handaku` and 6 more |
 | [imeg.c](imeg.c) | Both games | `dic_close` |
 | [imeh.c](imeh.c) | Both games | `exist_synref`, `next_wd`, `main_getsyn`, `get1wd`, `getallwd` and 4 more |
 | [imeh_2.c](imeh_2.c) | Both games | `dic_getsyn`, `dic_get1wd`, `dic_getallwd`, `dic_learn`, `clear_rtime` |
@@ -46,9 +46,9 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | [imex.c](imex.c) | Both games | `api_henkan`, `get_kouhostr`, `api_movekh`, `api_moveblk`, `api_allfix` and 4 more |
 | [imey.c](imey.c) | Both games | `syn_2to3`, `apis_dicname` |
 | [imey_2.c](imey_2.c) | Both games | `api_khlong`, `api_khshort`, `api_backbunsetu`, `api_nextbunsetu`, `api_khhenkan` and 1 more |
-| [kana_reset.c](kana_reset.c) | Both games |  |
+| [kana_reset.c](kana_reset.c) | Both games | `func_0059A980` |
 | [romaji.c](romaji.c) | Both games | `convert_command_text_to_external_two_byte_romanization` |
 | [synonym.c](synonym.c) | Both games | `larger`, `func_0059BD30` |
-| [synref.c](synref.c) | Both games |  |
+| [synref.c](synref.c) | Both games | `set_synref` |
 
 Made by `tools/signs.py`.

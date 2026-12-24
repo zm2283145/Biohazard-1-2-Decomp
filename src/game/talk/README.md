@@ -11,6 +11,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [conditions/](conditions) | Conditions that decide which line or event is allowed | 83 |
-| [speech/](speech) | Choosing, saying and showing spoken lines | 56 |
+| [speech/](speech) | Choosing, saying and showing spoken lines | 57 |
 
 Made by `tools/signs.py`.

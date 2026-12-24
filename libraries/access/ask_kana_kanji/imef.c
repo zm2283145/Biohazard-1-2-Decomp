@@ -629,7 +629,10 @@ int dic_open(char *name)
     return 3;
 }
 
-#ifdef NON_MATCHING   /* about 6 words off: the compare chain of the second case group is scheduled with filled delay slots in the original; the callee g2jodo is static above (the original's register use) */
+/* match: every case group that answers 0 breaks to one `return 0` after the switch (the original's groups branch to
+   a single return-0 block at the end); each test spelled as the original compares: MWCC keeps the slt result of a
+   `>=` or `<` test in v0 and branches on a `>` or `<=` test through $at, so `>= 5`, `<= 8`, `>= 10` and
+   `(u32)(f - 7) <= 1` are the forms that give the original's registers (nm-3b, 24 Dec). */
 /* MH1's setu_end: a character code (a0) is tested against lists of codes, with the kind byte flag deciding the answer. */
 // src: MH1 main/ime/ime_nm.c setu_end
 int setu_end(int a0, int flag)
@@ -664,10 +667,10 @@ int setu_end(int a0, int flag)
     case 0xA7:
     case 0xA8:
     case 0xB1:
-        if (((flag & 0xFF) > 4 && (flag & 0xFF) <= 8) || (flag & 0xFF) >= 0xA) {
+        if (((flag & 0xFF) >= 5 && (flag & 0xFF) <= 8) || (flag & 0xFF) >= 10) {
             return 1;
         }
-        return 0;
+        break;
     case 0x97:
         if ((flag & 0xFF) == 8) {
             return 0;
@@ -678,15 +681,16 @@ int setu_end(int a0, int flag)
     case 0x95:
     case 0x98:
     case 0xA0:
-        if ((flag & 0xFF) > 4) {
+        if ((flag & 0xFF) >= 5) {
             return 1;
         }
-        return 0;
+        break;
     default:
-        if ((flag & 0xFF) == 4 || (u32)((flag & 0xFF) - 7) < 2 || (flag & 0xFF) > 0x9) {
+        if ((flag & 0xFF) == 4 || (u32)((flag & 0xFF) - 7) <= 1 || (flag & 0xFF) >= 10) {
             return 1;
         }
-        return 0;
+        break;
     }
+    return 0;
 }
-#endif
+

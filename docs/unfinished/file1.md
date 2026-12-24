@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-249 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+219 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -22,11 +22,10 @@ Hit shapes and damage.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `push_players_behind_wall` | `game` 006BE610 | 81 | [draft](../../src/game/combat/hit_shapes/push_walls.c#L80) | Holds the players back from the wall at actor wall->obj: a player with y below -870 is moved to 200 units before the actor's z when it has got past that point |
-| `find_segment_sphere_boundary_point_with_additional_admission_margin_candidate` | `game` 00549BB0 | 186 | [hit_shapes_2.c](../../src/game/combat/hit_shapes/hit_shapes_2.c) | Its name says: find segment sphere boundary point with additional admission margin |
 | `resolve_directed_angular_volume_contact_point_candidate` | `game` 006BDEA0 | 274 | [overlap_tests.c](../../src/game/combat/hit_shapes/overlap_tests.c) | Its name says: resolve directed angular volume contact point |
 | `resolve_body_overlap` | `game` 006BC150 | 297 | [draft](../../src/game/combat/hit_shapes/actor_pushing.c#L104) | Finds the registered actor of the kinds in `mask` that actor o (registered as entry i, with hit shape `shape`) overlaps most, and pushes the pair apart (push\_actor\_pair\_apart) when o is a character, ... |
 | `test_capsule_capsule_overlap` | `game` 006BD1F0 | 692 | [draft](../../src/game/combat/hit_shapes/overlap_tests.c#L136) | Tests capsule A against capsule B (their radii added): returns 1 when they overlap, and writes in `push` the move that takes B out of A, as the draft below computes it |
-| `func_00549EA0` | `game` 00549EA0 | 744 | [hit_shapes_2.c](../../src/game/combat/hit_shapes/hit_shapes_2.c) | Called by query\_owner\_bound\_segment\_against\_scene\_and\_actor\_regions\_with\_contact\_effects\_candidate, query\_owner\_bound\_segment\_with\_actor\_region\_margin\_and\_scene\_effects\_candidate. Calls ... |
+| `func_00549EA0` | `game` 00549EA0 | 744 | [hit_shapes_margin.c](../../src/game/combat/hit_shapes/hit_shapes_margin.c) | Called by query\_owner\_bound\_segment\_against\_scene\_and\_actor\_regions\_with\_contact\_effects\_candidate, query\_owner\_bound\_segment\_with\_actor\_region\_margin\_and\_scene\_effects\_candidate. Calls ... |
 
 ## Game: effects
 
@@ -35,7 +34,6 @@ Smoke, sparks, blood and other effects.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `Effect_SampleTrackPose` | `game` 00560080 | 223 | [draft](../../src/game/effects/effect_part_track_readers_f1.c#L46) | Samples every channel of one part's tracks at the effect's frame into out: position and scale (the key's value over 16) and the three angles as 16-bit turns |
-| `func_005B9E50` | `game` 005B9E50 | 254 | [effects_5.c](../../src/game/effects/effects_5.c) | Calls Effect\_Free, Coll\_GetFloorHeight, Effect\_Spawn |
 | `func_005B99B0` | `game` 005B99B0 | 294 | [draft](../../src/game/effects/effects.c#L197) | The splashes a character makes: for each of its bones in the table of splash bones (the effect's kind picks the set), one splash where the bone is in the water's band and one where it crosses the ... |
 | `update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate` | `game` 00622F00 | 390 | [effect_sampled_updates.c](../../src/game/effects/effect_sampled_updates.c) | Its name says: update resource bound render work parent identity child sampling and fade lifecycle |
 
@@ -94,9 +92,7 @@ Starting a game, changing rooms, event flags, record points, the results.
 | `configure_scene_actor` | `game` 005C0720 | 102 | [draft](../../src/game/game_flow/game_setup/event_message_scene_end.c#L161) | Its name says: configure scene actor |
 | `Msg_AttachThing` | `game` 005417C0 | 129 | [draft](../../src/game/game_flow/messages/message_attach_f1.c#L26) | Puts a thing on node n of what it attaches to (a set's or another thing's model; category 10 keeps its node matrices in another list) |
 | `GamePhase_Playing` | `game` 005CDB90 | 171 | [draft](../../src/game/game_flow/room_change/game_phase_playing_f1.c#L31) | Phase 2: plays the game, or the map while it is open: runs the frame, counts the play time, and leaves for the message (4), the room change (3), the end of the scenario (12) or the exit (15) when ... |
-| `Msg_BeginNext` | `game` 005BC140 | 185 | [draft](../../src/game/game_flow/messages/message_play.c#L265) | Takes the next queued message: collects the players it is for (those in the room of its item's owner, or all), loads it and starts the fade |
 | `Msg_RunThingMoves` | `game` 005BE4C0 | 248 | [draft](../../src/game/game_flow/messages/message_frame.c#L144) | Each frame of a message: runs the moves of the things that are due now |
-| `func_005BC7D0` | `game` 005BC7D0 | 264 | [message_data.c](../../src/game/game_flow/messages/message_data.c) | Called by MsgPlay\_End, Msg\_PlayQueued. Calls Effect\_FreeAllInList, Msg\_ClearActors, Npcs\_ReleaseModels |
 | `Msg_ReserveCharacters` | `game` 005C00E0 | 308 | [draft](../../src/game/game_flow/messages/message_actors_f1.c#L48) | When a message starts: reserves and sets up the characters its entries ask for (by id, or from the listed players) and tells the game which ids are taken |
 | `func_005BF950` | `game` 005BF950 | 336 | [event_messages.c](../../src/game/game_flow/game_setup/event_messages.c) | Called by Msg\_LoadResources. Calls Msg\_ReserveCharacters, Msg\_ReleasePlayerModels, publish\_actor\_category\_model\_variant\_and\_pose\_dirty\_bytes |
 | `func_005D04B0` | `game` 005D04B0 | 536 | [results_f1.c](../../src/game/game_flow/room_change/results_f1.c) | Called by func\_005CFB00. Calls ResultScreen\_DrawFrame, ScreenSprites\_Draw, ResultScreen\_DrawPictureCursor |
@@ -109,7 +105,6 @@ Items in the room and in the inventory.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `publish_actor_resource_contact_candidate_and_height_band_candidate` | `game` 00562E10 | 62 | [draft](../../src/game/items/room_items/room_items_f1.c#L96) | Its name says: publish actor resource contact candidate and height band |
 | `consume_or_transform_resource_by_template_flags_candidate` | `game` 00584150 | 83 | [draft](../../src/game/items/inventory/inventory_f1.c#L133) | Its name says: consume or transform resource by template flags |
 | `record_local_actor_resource_recipe` | `game` 005861E0 | 152 | [draft](../../src/game/items/inventory/inventory_3.c#L673) | After combining (kind, giving item arg), the file notes it unlocks for o's character (Log\_EventRecordWithValues): character 3's (kinds 15/16) and 4's (17-19), anyone's 0x19 |
 | `handle_selected_resource_self_or_near_actor_use_with_slot_cleanup_candidate` | `game` 005C2470 | 196 | [item_actions_4.c](../../src/game/items/item_actions/item_actions_4.c) | Its name says: handle selected resource self or near actor use with slot cleanup |
@@ -117,7 +112,6 @@ Items in the room and in the inventory.
 | `swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate` | `game` 005C4B00 | 248 | [item_actions_7.c](../../src/game/items/item_actions/item_actions_7.c) | Its name says: swap owned resource contents with peer claims and authority reporting |
 | `handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate` | `game` 005C3150 | 281 | [item_actions_4.c](../../src/game/items/item_actions/item_actions_4.c) | Its name says: handle selected resource pair immediate recipe or deferred action and cleanup |
 | `tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate` | `game` 00682230 | 281 | [draft](../../src/game/items/items_2.c#L31) | Its name says: tick owned weapon instance six parts six wmd channels and matrices |
-| `pickup_confirmation_ui_service` | `game` 005C3C70 | 329 | [item_actions.c](../../src/game/items/item_actions/item_actions.c) | Its name says: pickup confirmation ui service |
 | `consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate` | `game` 005C5560 | 329 | [item_actions.c](../../src/game/items/item_actions/item_actions.c) | Its name says: consume actor content one nine eight with parameterized instance paths |
 | `consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate` | `game` 005C4FB0 | 363 | [item_actions.c](../../src/game/items/item_actions/item_actions.c) | Its name says: consume current actor resource with cross room and parameterized instance paths |
 | `classify_ordered_resource_pair_deferred_action_and_reorder_id_bytes_candidate` | `game` 005C2940 | 513 | [item_actions_4.c](../../src/game/items/item_actions/item_actions_4.c) | Its name says: classify ordered resource pair deferred action and reorder id bytes |
@@ -130,26 +124,21 @@ Code whose place nobody has worked out yet.
 |---|---|---|---|---|
 | `Npc_WayStand` | `game` 0058C380 | 78 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1408) | Way 0 (standing about): after two frames, a character not busy with something (actions 3-5, 7) goes back to standing |
 | `select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class` | `game` 005A6840 | 89 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_13.c#L1080) | Its name says: select admitted response motion avoiding previous candidate from direction and impact class |
-| `Job_SpawnEffectOnRoomPlayers` | `game` 005883E0 | 100 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L1540) | Its name says: Job SpawnEffectOnRoomPlayers |
 | `apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate` | `game` 005427C0 | 134 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_51.c#L1132) | Fills a part of a joint effect from the effect's track at `index` (counted from 1): its position (with the effect's own offset), colour, angles and scale, pushed toward the camera unless the part ... |
-| `admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate` | `game` 005924E0 | 141 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Its name says: admit collision proxy by actor class policy and local identity |
 | `Zone_SetFlagOnEntry` | `game` 005939C0 | 145 | [draft](../../src/game/not_sorted_yet/trigger_zones.c#L692) | A zone of kind 3 that a character steps into: sets an event flag or a player flag that the zone names, and optionally shows a message, for the characters it is meant for |
 | `Job_WatchRoomCounterWithBurstsB` | `game` 005714D0 | 162 | [draft](../../src/game/not_sorted_yet/place_actor_from_scene_record.c#L429) | The same job as Job\_WatchRoomCounterWithBurstsA with another set of effects, sounds and event flags (0x105 at 80, 0x104 at 0) |
 | `Shot_FlyStraightThenReplace` | `game` 00553FD0 | 170 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_51.c#L695) | Flies a thrown pose effect forward 50 units a frame; when its time runs out or it hits, it is replaced by the effect a table names (a white flash for 0x6B) or is released |
 | `func_00548520` | `game` 00548520 | 179 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L541) | Spawns the hit effects of a shot fx owned by owner, by the owner's kind (byte 3) and the effect kind: kinds 0 and 2 one effect at pos (or fx's position), kind 3 the same dropped to a floor of kind ... |
 | `Job_WatchRoomCounterWithBurstsA` | `game` 005711F0 | 181 | [draft](../../src/game/not_sorted_yet/place_actor_from_scene_record.c#L355) | A job that watches one of the room's counters |
 | `tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candidate` | `game` 00589770 | 186 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_13.c#L990) | Job: asks for timed claim args[0] for our player (it waits, code 5); once it is ours, sets the character's standing place and heading from the spot args[1] (its part's matrix and the offset ... |
-| `Job_MoveRoomLift` | `game` 006C90C0 | 193 | [draft](../../src/game/not_sorted_yet/place_actor_from_scene_record.c#L1109) | Runs the lift of a puzzle room while a player is in room 62: it raises or lowers the room's models, and when its time is up sets its event flag and ends |
 | `Zone_StartDoorWalkFromKind1` | `game` 005921B0 | 202 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_51.c#L819) | Hands the character standing in a door's zone its door: the door's id, motion, facing and where to start; for this machine's own character it also notes the room it goes to, and raises the zone's ... |
 | `Char_GetStrideFrame` | `game` 005A6FF0 | 204 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1659) | The frame a switch to motion (0x2003, 0x2005, 0x2010, 0x2013) starts on, keeping the stride's phase from the current one; else Char\_MapFrameToMotion's |
 | `Zone_ShowMessageOnEntry` | `game` 00593FE0 | 205 | [draft](../../src/game/not_sorted_yet/trigger_zones.c#L763) | A zone of kind 5 that a character steps into: shows its message (picked by a flag, an item or an event, per character, or one of a run counted by visits), forces a room camera when the zone names ... |
 | `Char_FindThingInView` | `game` 0062D700 | 209 | [draft](../../src/game/not_sorted_yet/character_common_work.c#L87) | The nth enemy in o's view, nearest first, or NULL. It has to be up and about (0xC94 bit 0 clear), within range, at most 300 above and 100 below, in sight, and within half of fov of o's heading: by ... |
 | `Enemy_RunKnockbacks` | `game` 00577870 | 212 | [draft](../../src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c#L195) | Runs an enemy's two knockbacks (a push that fades out), with their strengths in defs |
 | `func_00590D90` | `game` 00590D90 | 216 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Calls Zone\_Alloc, create\_type84\_proxy, create\_inactive\_type85\_proxy |
-| `collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate` | `game` 00593C10 | 226 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Its name says: collision proxy consume query or destroy inventory content and publish flag |
 | `RoomCamera_UpdateOverride` | `game` 0058E420 | 228 | [draft](../../src/game/not_sorted_yet/effects_pools_and_room_camera.c#L678) | Once a frame, runs the room camera's special views: following a character who uses an item (kind 1) or goes through a door (kind 2), a timed forced camera (kinds 3 and 4) and a camera task with four ... |
 | `push_shape_contacts_outside_sliding_model_xz_rectangle_candidate` | `game` 00575980 | 229 | [item_use_and_interaction_jobs.c](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c) | Its name says: push shape contacts outside sliding model xz rectangle |
-| `render_registered_timer_digits_or_pulsing_status_glyph_candidate` | `game` 00589FB0 | 232 | [not_sorted_yet_11.c](../../src/game/not_sorted_yet/not_sorted_yet_11.c) | Its name says: render registered timer digits or pulsing status glyph |
 | `solve_two_link_model_constraint` | `game` 005A5380 | 239 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_2.c#L1607) | The chain's first bone: aims the two bones at the target (0xAC), bending at the middle by the cosine rule, or straight when it is out of reach; the up vector by mode (0 none, 1 in the parent's frame, ... |
 | `spawn_table_counted_directional_type19_effect_burst_candidate` | `game` 005ADE70 | 241 | [not_sorted_yet_2.c](../../src/game/not_sorted_yet/not_sorted_yet_2.c) | Its name says: spawn table counted directional type19 effect burst |
 | `create_type84_proxy` | `game` 00595710 | 243 | [draft](../../src/game/not_sorted_yet/trigger_zones.c#L400) | For a door zone (kind 0), makes a zone of kind 0x84: the same box in the door model's frame, with its two corners nearest the model's plane pushed half its depth out and the other two four depths in |
@@ -160,10 +149,8 @@ Code whose place nobody has worked out yet.
 | `query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate` | `game` 0054DB30 | 271 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1169) | As Coll\_NearestTriangleHitWithRadius over the first grid's cells along from-to, the 2 by 2 cells round `to` (the quarter it is in picks which, when r is under a cell) and the objects' triangles; ... |
 | `tick_channel_gated_actor_pose_action_with_retained_cleanup_phase_candidate` | `game` 00589320 | 275 | [not_sorted_yet_13.c](../../src/game/not_sorted_yet/not_sorted_yet_13.c) | Its name says: tick channel gated actor pose action with retained cleanup phase |
 | `construct_two_link_constraint_frames` | `game` 005A5740 | 279 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_2.c#L1715) | (angle goes in f12 wherever it is listed; listed third, callers load it first, as the original does) |
-| `select_actor_resource_pose_motion_and_secondary_channel_pair_candidate` | `game` 005A69B0 | 286 | [collision_and_npc_movement.c](../../src/game/not_sorted_yet/collision_and_npc_movement.c) | Its name says: select actor resource pose motion and secondary channel pair |
 | `Char_ApplyMotionRef` | `game` 005A4890 | 289 | [draft](../../src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c#L1521) | Starts motion reference m on a character: sets its move per frame and the motions of its tracks |
 | `integrate_type7_local_displacement_apply_two_contact_queries_and_throttle_sound` | `game` 0055E580 | 309 | [not_sorted_yet_27.c](../../src/game/not_sorted_yet/not_sorted_yet_27.c) | Its name says: integrate type7 local displacement apply two contact queries and throttle sound |
-| `update_child_resource65_delay_follow_and_detach_work_candidate` | `game` 0054FBF0 | 312 | [eff_spawn_bone_follow65_f1.c](../../src/game/not_sorted_yet/eff_spawn_bone_follow65_f1.c) | Its name says: update child resource65 delay follow and detach work |
 | `SoundSource_BoxContainsPoint` | `game` 00543F60 | 412 | [draft](../../src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c#L457) | Tells whether a point (10 units up) is inside a sound source's box (eight corners, tested face by face) |
 | `select_interaction_response_code_from_actor_policy_and_contact_candidate` | `game` 00575E40 | 475 | [not_sorted_yet_14.c](../../src/game/not_sorted_yet/not_sorted_yet_14.c) | Its name says: select interaction response code from actor policy and contact |
 | `Zone_StartInteractionForCharacter` | `game` 005947C0 | 574 | [draft](../../src/game/not_sorted_yet/place_actor_from_scene_record.c#L636) | Starts what a zone of a given kind asks of the character that steps into it: kinds 3 and 4 start a timed job; kinds 2, 13, 14, 26, 27, 31, 33 and 34 aim the character at the zone (some also set ... |
@@ -255,10 +242,8 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 | `set_door_slot_pose_from_first_key` | `game` 00682CC0 | 192 | [draft](../../src/game/rooms/door_slot_motion_f1.c#L273) | Sets a door slot's pose from the first segment of its curve at the slot's time, without stepping the slot: the model slot's matrix is turned, slid or lifted by the curve's value, as the slot's mode ... |
 | `task_slide_door_slot_along_z` | `game` 006841A0 | 211 | [draft](../../src/game/rooms/door_slot_motion_f1.c#L119) | Slides the door's model along its own z by the curve of the character's motion group, asking for the curve's sounds as the frames pass; at the end the task lets go of the slot |
 | `test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate` | `game` 0067D190 | 256 | [draft](../../src/game/rooms/objects/objects_10_f1.c#L115) | Its name says: test room grid object direction against padded static mask and cell owners |
-| `service_record_route_substates_waits_point_progress_and_pose_transitions` | `game` 005A07C0 | 257 | [rooms_2.c](../../src/game/rooms/rooms_2.c) | Its name says: service record route substates waits point progress and pose transitions |
 | `start_door_slot_program_for_character` | `game` 00682FC0 | 257 | [draft](../../src/game/rooms/door_slot_motion_f1.c#L32) | Claims the slot of the door model for the character going through it and starts the program the character's door action asks for |
 | `select_top_two_eligible_lights` | `game` 00680EF0 | 274 | [draft](../../src/game/rooms/lights/lights.c#L603) | The two strongest lights of the second set at p (of the group, or any with 0) become the characters' other two lights (Scene b[1], b[2]); kind 0 lights over D\_00239CE0 count 0.5, kind 4 1, kind 2 ... |
-| `advance_record_route_work_phase_and_select_next_segment_candidate` | `game` 006A23D0 | 289 | [rooms_4.c](../../src/game/rooms/rooms_4.c) | Its name says: advance record route work phase and select next segment |
 | `tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate` | `game` 00682810 | 297 | [draft](../../src/game/rooms/rooms_3.c#L374) | Runs switch i's animation: its matrix is its model's, turned or moved by the keyframed value as its kind (unkA) says, once or twice a frame (gOptions.unkC) |
 | `func_0067ED70` | `game` 0067ED70 | 325 | [draft](../../src/game/rooms/lights/lights.c#L80) | Called by Game\_ClearAllSubsystems |
 | `query_swept_sphere_grid_and_collect_contacts_candidate` | `game` 005E63E0 | 427 | [draft](../../src/game/rooms/collision/collision.c#L415) | A sphere of radius r moving from from to to against the walls (the triangles of the four cells round to, then the objects' own) that filter\_collision\_record\_by\_type\_masks says count for want, skip ... |
@@ -282,7 +267,6 @@ Spoken lines and when they are said.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate` | `game` 00684600 | 201 | [draft](../../src/game/talk/speech/speech_5_f1.c#L204) | Its name says: tick four mode axis rotation curve task with packed sound and commit |
 | `Speech_Update` | `game` 00687420 | 405 | [draft](../../src/game/talk/speech/speech.c#L1086) | Plays speech s on channel ch (0 ours, 1 the other's): fades in each line of its text, shows it letter by letter (some letters garbled when the speaker's unkDB8 is set), holds it, fades it out, and ... |
 
 ## Engine: not sorted yet
@@ -360,48 +344,6 @@ The online lobby: logging in, rooms, chat, mail.
 |---|---|---|---|---|
 | `func_00540040` | `netwk` 00540040 | 2 | a new file | Nothing known yet |
 
-## Online: lobby, chat
-
-Chat.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `mask_dictionary_terms` | `netwk` 005A8BF0 | 117 | [draft](../../src/online/lobby/chat/chat_window.c#L227) | Scans the text for each word in the banned-word list and replaces every match that stands at the start of the text or between the listed separator characters with full-width asterisks |
-
-## Online: lobby, keyboard
-
-The on-screen and USB keyboards.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `palette_ng_sub` | `netwk` 00555860 | 116 | [draft](../../src/online/lobby/keyboard/palettes_and_boards.c#L52) | about 80 words off: the original keeps the switch value (andi v1) apart from the default value (andi t2) |
-| `kbd_disp_input` | `netwk` 005A7660 | 389 | [draft](../../src/online/lobby/keyboard/other_keys_and_romaji.c#L703) | Draws the line being typed at (x, y): scrolls it so the cursor stays in view (44 characters wide), masks a password with '\*', then draws the letters not yet converted, or while converting the clauses ... |
-
-## Online: lobby, menus
-
-The lobby's menus and options.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `choose_session_variant_avoiding_previous_choices_candidate` | `netwk` 00552C80 | 104 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6852) | Picks the next session variant into D\_002F88B6 for the selected slot list: with nothing chosen, D\_00306645 \* 16; at the list's last step, a random one of the chosen record's last ids; else a random ... |
-| `draw_menu_page_lines` | `netwk` 005969D0 | 177 | [draft](../../src/online/lobby/menus/menu_page_lines.c#L30) | Draws a page's lines |
-
-## Online: lobby, rooms and floors
-
-Choosing an area and a room, and waiting in it.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `RoomSearch_StepChoice` | `netwk` 005AD370 | 68 | [draft](../../src/online/lobby/rooms_and_floors/arealist.c#L60) | Moves the cursor of list n one place left or right, keeping it between its range's ends |
-
-## Online: lobby, web pages
-
-The small web browser that shows the lobby's pages.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `DlgPointer_Draw` | `netwk` 005733E0 | 500 | [draft](../../src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c#L431) | Draws the pointer, or the focus |
-
 ## Offline mode
 
 Playing offline: the game's messages without a network. The partners' AI is in game/partner_ai.
@@ -424,23 +366,11 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `memcpy` | `main` 00107B50 | 44 | [libc_125660.c](../../libraries/open_source/newlib/libc_125660.c) | Its name says: memcpy |
 | `Sofdec_latch_first_published_picture_baseline_with_B_reference_policy_candidate` | `main` 0016EF70 | 66 | [draft](../../libraries/cri/sofdec/sfmpv_scan5.c#L291) | Records the start offset of the video: the time code of the current picture less the stream's start time |
 
-## Libraries: online lobby
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `shift_temp` | `netwk` 0059F360 | 68 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L1438) | Moves a record out of the temporary page that is being replaced into the new page's free space |
-| `set_synref` | `netwk` 0059C160 | 71 | [draft](../../libraries/access/ask_kana_kanji/synref.c#L21) | Collects the dictionary record's entries into the reference list, without repeats and at most 32, keeping the longest reading length in \*longest |
-| `setu_end` | `netwk` 0059B9C0 | 131 | [draft](../../libraries/access/ask_kana_kanji/imef.c#L635) | MH1's setu\_end: a character code (a0) is tested against lists of codes, with the kind byte flag deciding the answer |
-| `func_0059A980` | `netwk` 0059A980 | 182 | [draft](../../libraries/access/ask_kana_kanji/kana_reset.c#L90) | Clears the engine's state, work buffers and dictionary tables before it is set up |
-| `func_0059FDA0` | `netwk` 0059FDA0 | 332 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L1050) | Finds the words that can start at character pos of the reading (up to end): a run of digits or letters, a bracket or a half-width character is a word of its own class; plain kana or katakana runs, ... |
-
 ## Libraries: secure web library
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_006C0040` | `nethttp` 006C0040 | 2 | a new file | Nothing known yet |
-| `parsei` | `nethttp` 006C83F0 | 310 | [draft](../../libraries/sony/libhttp/scehttpauth.c#L616) | Parses the parameters of an Authentication-Info header (nextnonce, cnonce, rspauth, qop, nc) |
-| `SHA1_Update` | `nethttp` 00704F18 | 369 | [func_00BD5818.c](../../libraries/rsa/sslc/func_00BD5818.c) | Its name says: SHA1 Update |
-| `read_response` | `nethttp` 006C1D88 | 974 | [draft](../../libraries/sony/libhttp/scehttp.c#L688) | Reads the response: the status line and headers, Connection and Keep-Alive, then the body with a known length, up to the close, or chunked (handing each chunk to chunk\_cb) |
+| `parsei` | `nethttp` 006C83F0 | 310 | [draft](../../libraries/sony/libhttp/scehttpauth.c#L625) | Parses the parameters of an Authentication-Info header (nextnonce, cnonce, rspauth, qop, nc) |
 
 Made by `tools/todo.py`.

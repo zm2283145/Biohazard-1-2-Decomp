@@ -138,7 +138,7 @@ address,size,name,source
 0x579980,208,Coll_IsBlockedOnGrid0,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x579a50,232,Coll_CellTriangleBlocksSegment,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x579b40,400,Hit_TestSegmentSphere,src/game/combat/hit_shapes/hit_shapes_2.c
-0x579cd0,752,,
+0x579cd0,744,find_segment_sphere_boundary_point_with_additional_admission_margin_candidate,src/game/combat/hit_shapes/hit_shapes_margin.c
 0x579fc0,2992,,
 0x57ab70,236,step_toward_point,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x57ac60,2544,,
@@ -176,7 +176,7 @@ address,size,name,source
 0x57f990,264,request_actor_bone_offset_child_resource64_with_callback580230_candidate,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x57faa0,392,Eff_SpawnBoneFollow65,src/game/not_sorted_yet/eff_spawn_bone_follow65_f1.c
 0x57fc30,288,Eff_StepBoneFollow65Children,src/game/not_sorted_yet/eff_spawn_bone_follow65_f1.c
-0x57fd50,1248,,
+0x57fd50,1248,update_child_resource65_delay_follow_and_detach_work_candidate,src/game/not_sorted_yet/eff_update_bone_follow65.c
 0x580230,328,update_camera_adjusted_effect,src/game/not_sorted_yet/not_sorted_yet.c
 0x580380,1672,func_00550220,src/game/not_sorted_yet/not_sorted_yet_51.c
 0x580a10,1108,Zone_PlaceActorAtKind1Pose,src/game/not_sorted_yet/not_sorted_yet_12.c
@@ -452,7 +452,7 @@ address,size,name,source
 0x592f50,124,ItemObj_GetTypeFlags,src/game/items/room_items/room_items.c
 0x592fd0,144,test_resource_contact_actor_selector_and_expected_boolean_candidate,src/game/items/room_items/room_items.c
 0x593060,396,Item_CanTake,src/game/items/room_items/room_items.c
-0x5931f0,256,,
+0x5931f0,248,publish_actor_resource_contact_candidate_and_height_band_candidate,src/game/items/room_items/room_items_f1.c
 0x5932f0,596,ItemObj_Update,src/game/items/room_items/room_items.c
 0x593550,240,activate_delayed_resource_instance_only_at_exact_zero_counter_candidate,src/game/items/room_items/room_items_2.c
 0x593640,8,actor_action_three_default_zero_stub,src/game/player/struggle/struggle_3.c
@@ -864,7 +864,7 @@ address,size,name,source
 0x5b8700,332,tick_record_selected_transition_channel,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x5b8850,136,Job_SpawnEffectsOnPlayer,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5b88e0,64,set_flag28_only_for_scenario23,src/game/not_sorted_yet/not_sorted_yet.c
-0x5b8920,400,,
+0x5b8920,400,Job_SpawnEffectOnRoomPlayers,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5b8ab0,176,Job_SetPlayerFlagAfterRandomDelay,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5b8b60,84,consume_inventory_content34C2,src/game/not_sorted_yet/not_sorted_yet.c
 0x5b8bc0,148,Job_RunKind1ZoneForLocalPlayer,src/game/not_sorted_yet/not_sorted_yet_34_f1.c
@@ -889,7 +889,7 @@ address,size,name,source
 0x5ba1e0,88,test_selected_control_lock_byte_or_player_BA0_mask80000_candidate,src/game/not_sorted_yet/not_sorted_yet_11.c
 0x5ba240,508,Job_StepPromptWait,src/game/not_sorted_yet/job_step_prompt_wait.c
 0x5ba440,192,admit_flag68_timer_callback,src/game/not_sorted_yet/not_sorted_yet_11.c
-0x5ba500,928,,
+0x5ba500,928,render_registered_timer_digits_or_pulsing_status_glyph_candidate,src/game/not_sorted_yet/not_sorted_yet_11.c
 0x5ba8a0,212,emit_timer_sprite,src/game/not_sorted_yet/not_sorted_yet_11.c
 0x5ba980,428,tick_item_ui_mode_three_confirmation_and_bounded_flag_publication_candidate,src/game/not_sorted_yet/not_sorted_yet_24.c
 0x5bab30,528,,
@@ -966,13 +966,13 @@ address,size,name,source
 0x5c16e0,100,dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate,src/game/not_sorted_yet/trigger_zones.c
 0x5c1750,4176,,
 0x5c27a0,816,,
-0x5c2ad0,576,,
+0x5c2ad0,564,admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate,src/game/not_sorted_yet/trigger_zone_item_checks.c
 0x5c2d10,448,DoorZone_TouchPrompt,src/game/not_sorted_yet/not_sorted_yet_51.c
 0x5c2ed0,248,Zone_MarkUsedAndFlagPlayer,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5c2fd0,3904,,
 0x5c3f10,148,set_missing_session_flag,src/game/not_sorted_yet/trigger_zones.c
 0x5c3fb0,592,,
-0x5c4200,912,,
+0x5c4200,904,collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,src/game/not_sorted_yet/trigger_zone_item_checks.c
 0x5c4590,56,reset_collision_proxy_type_five_contact_status_fields_candidate,src/game/not_sorted_yet/trigger_zones.c
 0x5c45d0,832,,
 0x5c4910,1176,Zone_StartReactionOnTouch,src/game/not_sorted_yet/trigger_zones.c
@@ -1096,7 +1096,7 @@ address,size,name,source
 0x5d0d30,192,admit_cached_steering_target_inside_five_hundred_and_update_distance_band,src/game/player/player_10.c
 0x5d0df0,28,Char_StartStepF,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5d0e10,160,choose_record_interaction_substate_or_prepare_route_relocation,src/game/rooms/rooms_2.c
-0x5d0eb0,1040,,
+0x5d0eb0,1028,service_record_route_substates_waits_point_progress_and_pose_transitions,src/game/rooms/rooms_2.c
 0x5d12c0,296,prepare_route_cursor,src/game/rooms/rooms_3.c
 0x5d13f0,196,admit_route_node_progress_from_numeric_node_and_scenario_flag_mask,src/game/rooms/rooms_3.c
 0x5d14c0,224,,
@@ -1173,7 +1173,7 @@ address,size,name,source
 0x5d6ea0,228,set_head_node_height_by_mode,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5d6f90,288,Model_AdjustRootY,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x5d70b0,368,,
-0x5d7220,1152,,
+0x5d7220,1144,select_actor_resource_pose_motion_and_secondary_channel_pair_candidate,src/game/not_sorted_yet/char_select_pose_motion_f1.c
 0x5d76a0,440,Char_StepDirectionalPose,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x5d7860,816,,
 0x5d7b90,300,Char_TakeStepMove,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
@@ -1390,7 +1390,7 @@ address,size,name,source
 0x5ea2b0,192,Effect_SpawnSurfaceEffect,src/game/effects/effect_room_lights_and_followers.c
 0x5ea370,280,Effect_GetSpawnPoint,src/game/effects/effects_5.c
 0x5ea490,1200,,
-0x5ea940,1024,,
+0x5ea940,1016,Eff_UpdatePlayerWaterSplash,src/game/effects/effects_5.c
 0x5ead40,84,Effect_SetDefaultTint,src/game/effects/effects.c
 0x5eada0,224,func_005BA2B0,src/game/game_flow/game_setup/game_setup.c
 0x5eae80,544,,
@@ -1428,9 +1428,9 @@ address,size,name,source
 0x5ecab0,152,MsgPlay_UpdateActors,src/game/game_flow/game_setup/event_message_scene.c
 0x5ecb50,92,Players_RunTransition,src/game/game_flow/game_setup/transition_players.c
 0x5ecbb0,184,Players_FinishFaces,src/game/game_flow/game_setup/transition_players.c
-0x5ecc70,752,,
+0x5ecc70,752,Msg_BeginNext,src/game/game_flow/messages/message_play.c
 0x5ecf60,624,,
-0x5ed1d0,320,,
+0x5ed1d0,312,Msg_ReleaseForNext,src/game/game_flow/messages/message_data.c
 0x5ed310,1072,,
 0x5ed740,392,MsgPlay_End,src/game/game_flow/game_setup/event_message_scene_end.c
 0x5ed8d0,320,,
@@ -1510,7 +1510,7 @@ address,size,name,source
 0x5f4630,76,guard_mode_seven,src/game/items/item_actions/item_actions.c
 0x5f4680,8,func_005C3950,src/game/items/item_actions/item_actions.c
 0x5f4690,776,move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate,src/game/items/item_actions/item_actions.c
-0x5f49a0,1328,,
+0x5f49a0,1316,pickup_confirmation_ui_service,src/game/items/item_actions/item_actions.c
 0x5f4ed0,196,func_005C41A0,src/game/items/item_actions/item_actions_3.c
 0x5f4fa0,12,clear_gameplay_ui_owner_gate_and_close_candidate,src/game/items/item_actions/item_actions_3.c
 0x5f4fb0,392,Char_UseItem,src/game/items/item_actions/item_actions_3.c
@@ -2613,7 +2613,7 @@ address,size,name,source
 0x666d00,48,increment_actor_counter_d2c_unless_disabled,src/game/player/player.c
 0x666d30,32,clear_nonnull_class_zero_actor_d28_word,src/game/player/player_2.c
 0x666d50,48,increment_actor_counter_d28_unless_disabled,src/game/player/player.c
-0x666d80,192,,
+0x666d80,184,select_actor_attached_resource_candidate,src/game/player/player_8.c
 0x666e40,168,check_yaw_opposite_heading,src/game/player/player_3.c
 0x666ef0,268,prepare_contact_alignment,src/game/player/player_25_f1.c
 0x667000,368,Net_ReportHit,src/game/player/player.c
@@ -3660,7 +3660,7 @@ address,size,name,source
 0x6b60c0,1040,,
 0x6b64d0,848,,
 0x6b6820,268,tick_spk_text_task,src/game/talk/speech/speech_2.c
-0x6b6930,816,,
+0x6b6930,808,tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate,src/game/talk/speech/speech_5_f1.c
 0x6b6c60,828,tick_delayed_ten_channel_matrix_curve_task_and_conditional_commit_candidate,src/game/talk/speech/speech_f1.c
 0x6b6fa0,848,tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate,src/game/talk/speech/speech_5_f1.c
 0x6b72f0,148,bind_actor_or_common_spk_subtables,src/game/talk/speech/speech_f1.c
@@ -4042,7 +4042,7 @@ address,size,name,source
 0x6d4760,328,start_enemy_set_route,src/game/rooms/enemy_set_routes_f1.c
 0x6d48b0,240,initialize_record_route_work,src/game/rooms/rooms_4.c
 0x6d49a0,160,initialize_record_route_work_phase_from_flags_candidate,src/game/rooms/rooms_4.c
-0x6d4a40,1168,,
+0x6d4a40,1156,advance_record_route_work_phase_and_select_next_segment_candidate,src/game/rooms/rooms_2.c
 0x6d4ed0,16,clear_record_route_cursor_and_publish_ff_candidate,src/game/rooms/rooms_2.c
 0x6d4ee0,344,initialize_record_route_from_integer_xyz,src/game/rooms/rooms_2.c
 0x6d5040,212,poll_enemy_set_door_gate,src/game/rooms/enemy_set_routes_f1.c
@@ -4195,7 +4195,7 @@ address,size,name,source
 0x6e0c40,52,func_006AE3D0,src/menus/inventory_map_and_files/files_and_map_13_f1.c
 0x6e0c80,16,func_006AE410,src/menus/inventory_map_and_files/files_and_map_13_f1.c
 0x6e0c90,1344,,
-0x6e11d0,32,,
+0x6e11d0,20,show_obtained_file,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6e11f0,268,close_status_menu,src/menus/inventory_map_and_files/files_and_map.c
 0x6e1300,1088,,
 0x6e1740,168,func_006AEE70,src/menus/inventory_map_and_files/files_and_map_13_f1.c
@@ -4429,7 +4429,7 @@ address,size,name,source
 0x6fb560,8,Job_ClearViaTableEntry,src/game/not_sorted_yet/not_sorted_yet_36_f1.c
 0x6fb570,624,Job_BlinkModelPairs,src/game/not_sorted_yet/not_sorted_yet_36_f1.c
 0x6fb7e0,2900,Job_RunLightPuzzle,src/game/not_sorted_yet/not_sorted_yet_36_f1.c
-0x6fc340,784,,
+0x6fc340,784,Job_MoveRoomLift,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x6fc650,180,Zone_StartKind1ForPlayer,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x6fc710,152,Job_SpawnEffectTripleList,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x6fc7b0,812,Task_RunCodeEntryWithHint,src/game/not_sorted_yet/place_actor_from_scene_record.c

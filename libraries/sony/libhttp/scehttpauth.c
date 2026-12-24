@@ -609,7 +609,16 @@ static __inline__ int http_hexval(unsigned char c) {
 #ifdef NON_MATCHING /* parsei: matched only through HTTP_EXPECT_EQ, a do/while(0) macro used in four of the five
    places that do the same thing (the qop branch had to be written out): nothing shows the library had such a macro, and
    the challenge parser above writes the same lines out in full 7 times. Tried: the macro in all five places (38 words
-   differ), openbn's HTTP_SKIP_EQ with the second skip inside (44), a plain block (102) */
+   differ), openbn's HTTP_SKIP_EQ with the second skip inside (44), a plain block (102).
+   KNOWN GAP, CAUSE PROVEN 2026-12-24 (fb-gaps), from the compiler's register dumps (-dl -dg): the plain text is the
+   game's code with p and q in each other's registers (s0 and s1), and nothing else. ee-gcc 2.9 hands out saved
+   registers by floor(log2(uses)) * uses / live length, where a use inside a loop counts one more per loop level.
+   Plain text: p has 122 uses over 186 instructions (3.94), q 80 over 117 (4.10), so q is served first. The game
+   served p first, which needs p at 128 uses or more (7 * 128 / 186 = 4.82): six more counted uses, that is three
+   uses of p one loop level deeper than the plain text has them, with the same instructions. All 32 mixes of the
+   macro agree: every mix with three or four of the non-qop places matches, no other does. So the original had
+   some loop construct round at least three of the "=" checks (or round other uses of p in those branches); what
+   it was cannot be told from the code, so any spelling stays a guess. This draft keeps the macro form. */
 /* Parses the parameters of an Authentication-Info header (nextnonce, cnonce, rspauth, qop, nc). Returns 0, or -1
    freeing what was copied. */
 // src: OPENBN src/http/scehttpauth.c http_parse_authinfo_value

@@ -11,7 +11,7 @@ Built into the main executable, NETWK.BIN, NETDNAS.BIN, the disc check installer
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [libgcc/](libgcc) | The compiler's own helpers (GNU) | 43 |
-| [newlib/](newlib) | The C library (newlib) | 149 |
+| [newlib/](newlib) | The C library (newlib) | 151 |
 | [zlib/](zlib) | zlib: unpacking compressed data, for the lobby's PNG pictures | 19 |
 
 Made by `tools/signs.py`.

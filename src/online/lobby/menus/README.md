@@ -268,7 +268,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `widget_alpha_fade_out` | Once the row is left, fades the highlight out over 16 frames |
 | `widget_alpha_fade_in` | Once the row is chosen, fades the highlight in over 16 frames |
 | `func_00547640` | Widget task: the backdrop, scrolled up one line every frame |
-| `func_005491C0` | Sets up File 2's two backdrop widgets at D_006357F0 |
+| `Menu_SetUpBackdropWidgets` | Sets up File 2's two backdrop widgets at D_006357F0 |
 | `func_005499C0` | Widget task: scrolls its texture by D_0024A630 for its row each frame, back to 0 past 0x200 |
 
 ### [menu_input_f2.c](menu_input_f2.c)
@@ -281,7 +281,9 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 ### [menu_page_lines.c](menu_page_lines.c)
 
-Drafts that do not match the game yet: `draw_menu_page_lines`.
+| Function | What it does |
+|---|---|
+| `draw_menu_page_lines` | Draws a page's lines |
 
 ### [menu_screens_f2.c](menu_screens_f2.c)
 
@@ -573,7 +575,7 @@ Drafts that do not match the game yet: `draw_menu_page_lines`.
 | `create_modal_for_tagged_text` |  |
 | `Widget_ChannelMatches` |  |
 | `draw_tagged_text_modal` | A widget showing the page at w->unk10 (w->channel == 1: with the received handle above it) until the page's channel changes |
-| `draw_text_items` |  |
+| `draw_text_items` | Draws the text items starting at e one after another up to the item marked as last |
 | `draw_text_item` | Draws the text item e with the string p in place of its own |
 | `spawn_room_header_widget` | Adds an overlay entry on channel chan that draws the room header label |
 | `draw_header_label` | NOT USED BY FILE 2: its own is in online/lobby/rooms_and_floors/room_header_f2.c |
@@ -610,8 +612,6 @@ Drafts that do not match the game yet: `draw_menu_page_lines`.
 | `draw_popup_menu_and_help` | Draws the popup menu's list of items, the chosen one highlighted, and item n's two lines of help |
 | `draw_text_segments` | Draws the parsed segments (up to 30): applies each one's layout flags (alignment, size, colour, line breaks), then the text |
 | `draw_id_and_handle_windowsF2` | Draws the windows for choosing and confirming the player's ID and handle name (File 1's draw_id_and_handle_windows, with the chosen row at the selection's byte ... |
-
-Drafts that do not match the game yet: `choose_session_variant_avoiding_previous_choices_candidate`.
 
 ### [option_screen_f2.c](option_screen_f2.c)
 

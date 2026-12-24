@@ -191,6 +191,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `MsgDialog_DrawLineFrame` | Widget task: places the frame on the chosen line of the dialog; the fourth line has a different, faint frame |
 | `func_005D0380` | Takes the name entry's result for the user search's ids, as func_005CF030 does for the message screen |
 | `name_entry_kbd_menu3` | Steps the yes or no question about the picked target's lobby, by pad or USB keyboard; yes waits 8 frames and shows its message |
+| `func_005CDE80` | Widget task of the mail screens' texts, by the widget's number: 0 the received list (number, sender's id and name, the unread count and the two rows below), 1 ... |
 
 ### [player_list_f2.c](player_list_f2.c)
 

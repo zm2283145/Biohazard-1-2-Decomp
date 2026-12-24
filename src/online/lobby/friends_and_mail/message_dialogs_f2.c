@@ -161,8 +161,8 @@ s32 FriendPage_StepDelete(NetF2Work *w, NetF2Dialog *d) {
         d->timer = 0x10;
         spawn_message_widget_with_data(0x3C, &w->yesNoCursor, &tmp_friend_data[d->top + d->sel]);
         memset(&w->edit, 0, 0x9D);
-        strncpy((char *)&w->edit + 1, tmp_friend_data[d->top + d->sel].id, 8);
-        strncpy((char *)&w->edit + 9, tmp_friend_data[d->top + d->sel].name, 0x10);
+        strncpy(w->edit.id, tmp_friend_data[d->top + d->sel].id, 8);
+        strncpy(w->edit.name, tmp_friend_data[d->top + d->sel].name, 0x10);
         break;
     case 1:
         if (--d->timer <= 0) {
@@ -405,8 +405,8 @@ void LobbyChoice_TakeEntry(NetF2Work *w, NetF2Dialog *d) {
     w->cur.unk6 = w->entry[d->sel].unk6;
     w->cur.kind = w->entry[d->sel].kind;
     memcpy(w->cur.name, w->entry[d->sel].name, 0x81);
-    memcpy(w->edit.text + 1, w->target[d->sel].id, 8);
-    memcpy(w->edit.text + 9, w->target[d->sel].name, 0x10);
+    memcpy(w->edit.id, w->target[d->sel].id, 8);
+    memcpy(w->edit.name, w->target[d->sel].name, 0x10);
     w->yesNoCursor = 1;
     w->questionUp = 0;
     create_modal_with_choice_cursor(-0x50, &w->yesNoCursor);

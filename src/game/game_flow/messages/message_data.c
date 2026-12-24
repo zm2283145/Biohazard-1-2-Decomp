@@ -289,3 +289,125 @@ s32 Msg_AllSeenToEnd(void) {
    File 1 only. */
 void Msg_RunNothing(void) {
 }
+
+#ifdef VERSION_F1
+extern DrawObjFull gPlayers[];
+extern u8 D_004B9AF0[];
+extern u8 D_004B9AF4[];
+void release_model_parts_and_motion(void *m);
+void func_0064A670(void);
+void CharModel_ClearSlot(s32 slot, DrawObjFull *obj);
+
+/* Releases models of players outside the message's room, frees cutscene NPC and thing models/motions, and resets room pools.
+   File 1 only. */
+void Msg_ReleaseSceneResources(void) {
+    s32 i;
+    u8 *workModel;
+    MsgThing *t;
+    s32 n;
+    s32 cnt;
+    s32 st;
+    DrawObjFull *o;
+
+    release_asset_key_range_from_pair_table(0xC);
+    workModel = (u8 *)(0x2FF000 + gOptions.workMemory);
+    release_model_parts_and_motion(workModel);
+    if (*(void **)(workModel + 0x808) != NULL) {
+        clear_model_part_span(*(void **)(workModel + 0x808));
+        *(void **)(workModel + 0x808) = NULL;
+    }
+    Effect_FreeAllInList(0);
+    D_0023BDBC = 0x100;
+    memset(gOptions.unk84, 0, 0x10000);
+    t = D_00360104[0];
+    if (t != NULL) {
+        for (i = 0; i < gMsgWork.unk18; i++, t++) {
+            destroy_model_nodes_and_parts(t->model);
+        }
+    }
+    cnt = D_0023BE14;
+    gMsgWork.n = 0;
+    for (i = 0, n = 0; i < cnt; i++) {
+        o = &gPlayers[i];
+        o->visible = 0;
+        st = o->status;
+        if (st & 0x5E0) {
+            continue;
+        }
+        if (gMsgWork.who2 == 4 || gMsgWork.who2 == 5) {
+            if (gMsgWork.owner == 0) {
+                continue;
+            }
+            if ((&gPlayers[-1])[gMsgWork.owner].room != o->room) {
+                continue;
+            }
+        } else if (gMsgWork.who2 == 6) {
+            if (gMsgWork.owner - 1 != i && D_0048AC10.players[gMsgWork.owner - 1][1] != o->room) {
+                continue;
+            }
+        }
+        gMsgWork.chr[n] = o->character;
+        gMsgWork.status[n] = st;
+        gMsgWork.pl[n] = o->kind;
+        n++;
+        gMsgWork.n++;
+    }
+    if (gOptions.scenario == 0x23 && gMsgWork.who2 == 6 && gMsgWork.n == 1) {
+        for (i = 0; i < cnt; i++) {
+            if (gPlayers[i].room == 0x13) {
+                gMsgWork.chr[1] = gPlayers[i].character;
+                gMsgWork.status[1] = gPlayers[i].status;
+                gMsgWork.pl[1] = gPlayers[i].kind;
+                gMsgWork.n++;
+                break;
+            }
+        }
+    }
+    if (gMsgWork.owner != 0) {
+        for (i = 0; i < gMsgWork.n; i++) {
+            if (gMsgWork.pl[i] == gMsgWork.owner - 1) {
+                gMsgWork.owner = i + 1;
+                break;
+            }
+        }
+    }
+    release_asset_key_range_from_pair_table(0x10);
+    {
+        s32 j;
+        MsgThing *t2 = D_00360104[0];
+        if (t2 != NULL) {
+            for (j = 0; j < 16; j++, t2++) {
+                if (t2->modelLoaded != 0) {
+                    release_model_and_node_ownership(t2->model);
+                }
+                {
+                    s32 h = t2->motionHandle;
+                    if (h != 0) {
+                        flReleaseMotionSetHandle(h);
+                    }
+                }
+            }
+        }
+    }
+    release_all_char_motion_families();
+    release_all_motion_handles(D_004B9AF4);
+    D_004B9AF0[0] = 0;
+    D_004B9AF0[1] = 0;
+    release_all_motion_handles(D_0048D994);
+    D_0048D990[0] = 0;
+    D_0048D990[1] = 0;
+    release_all_motion_handles(D_0048CD04);
+    D_0048CD00[0] = 0;
+    D_0048CD00[1] = 0;
+    release_all_motion_handles(D_0048C074);
+    D_0048C070[0] = 0;
+    D_0048C070[1] = 0;
+    Msg_ClearActors();
+    Npcs_ReleaseModels(0);
+    if (D_0023BB98 == 1) {
+        Room_ReleaseModelsForChange(0);
+    }
+    trim_model_part_arena_tail();
+    func_0064A670();
+}
+#endif

@@ -174,6 +174,8 @@ Drafts that do not match the game yet: `set_door_slot_pose_from_first_key`.
 | `request_position_sound_with_scenario_slot_byte_or_event_half_candidate` | Plays a sound at a position: its number is the scenario's byte for the slot, with the extra bits added |
 | `clear_record_route_cursor_and_publish_ff_candidate` | Takes an enemy set off its route and tells the other players |
 | `initialize_record_route_from_integer_xyz` | Starts an enemy set on its route: finds its room in the route, picks its first point and publishes its position |
+| `service_record_route_substates_waits_point_progress_and_pose_transitions` |  |
+| `advance_record_route_work_phase_and_select_next_segment_candidate` |  |
 
 ### [rooms_3.c](rooms_3.c)
 

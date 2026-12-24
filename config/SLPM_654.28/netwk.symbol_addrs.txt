@@ -3304,7 +3304,8 @@ read_profile_blob_signed_mode_byte = 0x00552C40; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 read_session_selection_count = 0x00552C60; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
-choose_session_variant_avoiding_previous_choices_candidate = 0x00552C80; // type:func guess
+// src: BEHAVIOUR picks the next session variant into D_002F88B6 avoiding previously chosen ids
+Session_PickVariant = 0x00552C80; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 resolve_current_selection_entry = 0x00552E20; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)

@@ -1104,15 +1104,15 @@ void Task_SlideRoomModelAlongY(CurveTask *task) {
 /* Runs the lift of a puzzle room while a player is in room 62: it raises or lowers the room's models, and when its
    time is up sets its event flag and ends. A draft: the same instructions, other registers.
    File 1 only. */
-#ifdef NON_MATCHING /* REG-ONLY, 17 words off: same 193 instructions; in the group loop the original keeps the group counter in a2, the constant 5 in a1 and the model offset in a0, mine uses t0, a0 and a1 */
 #ifdef VERSION_F1
+#pragma push
+#pragma optimization_level 4
 void Job_MoveRoomLift(LiftJob *job) {
     s32 *args = job->args;
     u8 *scene = D_00470090;
     s32 i;
     s32 occupied = 0;
     s32 j;
-    s32 g;
 
     for (i = 0; i < D_0023BE14; i++) {
         if (gPlayers[i].room == 0x3E && (Char_IsOutOfGame(&gPlayers[i], 0) & 0xFF) == 0) {
@@ -1147,8 +1147,8 @@ void Job_MoveRoomLift(LiftJob *job) {
                 job->offset = -0xBB8;
             }
         }
-        for (g = 0; g < scene[3]; g++) {
-            u8 *group = scene + g;
+        for (i = 0; i < scene[3]; i++) {
+            u8 *group = scene + i;
             u8 *first = group + 0x2B20;
             u8 *count = group + 4;
 
@@ -1156,7 +1156,7 @@ void Job_MoveRoomLift(LiftJob *job) {
                 s32 model = *first + j;
 
                 if (model != 5) {
-                    ((f32 *)(scene + (model << 6) + 0xB20))[13] = ((f32 *)(scene + (model << 6) + 0x4D30))[13] + job->offset;
+                    { f32 base = ((f32 *)(scene + (model << 6) + 0x4D30))[13]; ((f32 *)(scene + (model << 6) + 0xB20))[13] = base + job->offset; }
                 }
             }
         }
@@ -1176,7 +1176,7 @@ void Job_MoveRoomLift(LiftJob *job) {
         break;
     }
 }
-#endif
+#pragma pop
 #endif
 
 #ifdef VERSION_F1

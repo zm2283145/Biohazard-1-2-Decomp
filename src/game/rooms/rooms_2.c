@@ -486,3 +486,282 @@ void initialize_record_route_from_integer_xyz(EnemySet *rec, RouteEdgeWork *w) {
     write_record_position_flags(rec, pos, 0, (u8)at);
     w->unk18 = 0;
 }
+
+#ifdef VERSION_F1
+s8 admit_route_node_progress_from_numeric_node_and_scenario_flag_mask(s8 node);
+void EnemySet_MoveAndTell(EnemySet *rec, f32 *pos);
+u8 lookup_route_point_progress_byte(void *w, s8 cur);
+void write_record39_and_optionally_send(EnemySet *rec, u8 val);
+s8 wait_for_route_edge_then_transition_or_return_blocked_with_type_wait(EnemySet *rec, void *w, s8 next);
+s32 service_bidirectional_route_edge_auxiliary_updates_before_node_transition(EnemySet *rec, void *w, s8 next);
+s32 test_record_route_flag(EnemySet *rec);
+void start_enemy_set_route(EnemySet *rec, void *w);
+void initialize_record_route_work(EnemySet *rec, void *w, s16 a, u8 b, s8 *nodes, u8 idx);
+extern u8 gEnemySetTimer[];
+extern u32 D_0048AD90[];
+
+typedef struct {
+    u8 pad0[0x10];
+    u16 unk10;
+    s16 unk12;
+    u8 pad14[2];
+    s16 unk16;
+    u8 unk18;
+} RouteSubWork;
+
+s32 service_record_route_substates_waits_point_progress_and_pose_transitions(void *arg0, RouteSubWork *w) {
+    EnemySet *rec = arg0;
+    s8 tri[3];
+    f32 pos[3];
+    s32 ret = 0;
+    s8 *seq;
+    s8 at;
+    s8 *p1;
+    u8 prog;
+
+    if ((seq = lookup_record_route_sequence_for_type_bank_and_selector_candidate(rec)) == NULL) {
+        return 0;
+    }
+    at = find_signed_byte((s8)rec->room, seq);
+    if (at < 0) {
+        return 0;
+    }
+    build_previous_current_next_route_node(rec, seq, at, tri);
+    switch (w->unk18) {
+    case 0:
+        if (rec->released == 0) {
+            w->unk18 = 8;
+            break;
+        }
+        if (rec->dead & 1) {
+            if (test_record_byte44_equals_one(rec)) {
+                w->unk18 = 0x14;
+            } else {
+                w->unk18 = 0x15;
+            }
+            break;
+        }
+        if (rec->dead & 2) {
+            w->unk18 = 0x16;
+            break;
+        }
+        if (D_0048BF88[0] != 0) {
+            w->unk18 = 0xA;
+            break;
+        }
+        if (w->unk16 < 0) {
+            return 0;
+        }
+        p1 = &tri[1];
+        if (admit_route_node_progress_from_numeric_node_and_scenario_flag_mask(*p1)) {
+            if (--w->unk12 <= 0) {
+                w->unk12 = FIELD(rec, s16, 0x3C) * 30;
+                if (w->unk16 == 0) {
+                    w->unk10++;
+                    w->unk16 = sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(
+                        pos, *p1, tri[2], tri[0], (s8)w->unk10);
+                    EnemySet_MoveAndTell(rec, pos);
+                    prog = lookup_route_point_progress_byte(w, *p1);
+                    if (rec->unk39 < prog) {
+                        rec->unk39 = prog;
+                        write_record39_and_optionally_send(rec, rec->unk39);
+                    }
+                } else {
+                    w->unk18++;
+                    w->unk12 = 0x96;
+                }
+            }
+        }
+        break;
+    case 1:
+        switch (wait_for_route_edge_then_transition_or_return_blocked_with_type_wait(rec, w, tri[2])) {
+        case 1:
+            ret = 1;
+            if (tri[1] == 0xB) {
+                if (!(D_0048AD90[0] & 0x1000) && !(D_0048AD90[0] & 0x2000)) {
+                    EvFlag_PutAsOurs(0xC, 1);
+                    EvFlag_PutAsOurs(0xD, 1);
+                }
+            }
+            break;
+        case -1:
+            w->unk18++;
+            break;
+        }
+        break;
+    case 2:
+        if (service_bidirectional_route_edge_auxiliary_updates_before_node_transition(rec, w, tri[2])) {
+            ret = 1;
+            if (tri[1] == 0xB) {
+                if (!(D_0048AD90[0] & 0x1000) && !(D_0048AD90[0] & 0x2000)) {
+                    EvFlag_PutAsOurs(0xC, 1);
+                    EvFlag_PutAsOurs(0xD, 1);
+                }
+            }
+        }
+        break;
+    case 8:
+        if (rec->released != 0) {
+            prepare_route_cursor(rec, (u8 *)w, 1);
+        }
+        break;
+    case 0xA:
+        if (D_0048BF88[0] == 0) {
+            w->unk18 = 0;
+        }
+        break;
+    case 0x14:
+        if (test_record_route_flag(rec)) {
+            w->unk18 = 0;
+            start_enemy_set_route(rec, w);
+        }
+        break;
+    case 0x15:
+        if (gEnemySetTimer[rec->index] == 0xFF) {
+            initialize_record_route_work(rec, w, rec->maxHp, 0, tri, at);
+            w->unk18 = 0;
+        }
+        break;
+    case 0x16:
+        initialize_record_route_work(rec, w, rec->hp, rec->dead & ~2, tri, at);
+        w->unk18 = 0;
+        break;
+    }
+    return ret;
+}
+
+s8 poll_enemy_set_door_gate(EnemySet *rec, void *w, s8 next);
+void advance_enemy_set_route(EnemySet *rec, void *w, s8 next, s8 *seq);
+s32 poll_enemy_set_two_way_door(EnemySet *rec, void *w, s8 next);
+
+s32 advance_record_route_work_phase_and_select_next_segment_candidate(void *arg0, RouteSubWork *w) {
+    s8 tri[3];
+    f32 pos[3];
+    EnemySet *rec = arg0;
+    s32 ret = 0;
+    s8 *p2;
+    s8 at;
+    s8 *seq;
+
+    if ((seq = lookup_record_route_sequence_for_type_bank_and_selector_candidate(rec)) == NULL) {
+        return 0;
+    }
+    switch (w->unk18) {
+    case 0:
+        if (rec->released == 0) {
+            w->unk18 = 8;
+            break;
+        }
+        if (rec->dead & 1) {
+            if (test_record_byte44_equals_one(rec)) {
+                w->unk18 = 0x14;
+            } else {
+                w->unk18 = 0x15;
+            }
+            break;
+        }
+        if (rec->dead & 2) {
+            w->unk18 = 0x16;
+            break;
+        }
+        if (D_0048BF88[0] != 0) {
+            w->unk18 = 0xA;
+            break;
+        }
+        if (w->unk16 < 0) {
+            return 0;
+        }
+        if (rec->routeNode == 0xFF) {
+            return 0;
+        }
+        build_previous_current_next_route_node(rec, seq, (s8)rec->routeNode, tri);
+        if (--w->unk12 <= 0) {
+            seed_record_route_work_timer(rec, (u8 *)w);
+            if (w->unk16 == 0) {
+                w->unk10++;
+                w->unk16 = sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(
+                    pos, tri[1], tri[2], tri[0], (s8)w->unk10);
+                EnemySet_MoveAndTell(rec, pos);
+            } else {
+                w->unk18++;
+                w->unk12 = 0x5A;
+            }
+        }
+        break;
+    case 1:
+        build_previous_current_next_route_node(rec, seq, (s8)rec->routeNode, tri);
+        p2 = &tri[2];
+        switch (poll_enemy_set_door_gate(rec, w, *p2)) {
+        case 1:
+            advance_enemy_set_route(rec, w, *p2, seq);
+            w->unk18 = 0;
+            ret = 1;
+            break;
+        case -1:
+            w->unk18++;
+            break;
+        }
+        break;
+    case 2:
+        build_previous_current_next_route_node(rec, seq, (s8)rec->routeNode, tri);
+        p2 = &tri[2];
+        if (poll_enemy_set_two_way_door(rec, w, *p2)) {
+            advance_enemy_set_route(rec, w, *p2, seq);
+            w->unk18 = 0;
+            ret = 1;
+        }
+        break;
+    case 8:
+        if (rec->released != 0) {
+            initialize_record_route_from_integer_xyz(rec, (RouteEdgeWork *)w);
+        }
+        break;
+    case 0xA:
+        if (D_0048BF88[0] == 0) {
+            initialize_record_route_from_integer_xyz(rec, (RouteEdgeWork *)w);
+        }
+        break;
+    case 0x14:
+        if (test_record_route_flag(rec)) {
+            w->unk18 = 0;
+            start_enemy_set_route(rec, w);
+        }
+        break;
+    case 0x15:
+        if ((seq = lookup_record_route_sequence_for_type_bank_and_selector_candidate(rec)) == NULL) {
+            return 0;
+        }
+        at = find_signed_byte((s8)rec->room, seq);
+        if (at < 0) {
+            return 0;
+        }
+        build_previous_current_next_route_node(rec, seq, (s8)rec->routeNode, tri);
+        if (rec->room == tri[1]) {
+            at = (s8)rec->routeNode;
+        }
+        build_previous_current_next_route_node(rec, seq, at, tri);
+        if (gEnemySetTimer[rec->index] == 0xFF) {
+            initialize_record_route_work(rec, w, rec->maxHp, 0, tri, at);
+            w->unk18 = 0;
+        }
+        break;
+    case 0x16:
+        if ((seq = lookup_record_route_sequence_for_type_bank_and_selector_candidate(rec)) == NULL) {
+            return 0;
+        }
+        at = find_signed_byte((s8)rec->room, seq);
+        if (at < 0) {
+            return 0;
+        }
+        build_previous_current_next_route_node(rec, seq, (s8)rec->routeNode, tri);
+        if (rec->room == tri[1]) {
+            at = (s8)rec->routeNode;
+        }
+        build_previous_current_next_route_node(rec, seq, at, tri);
+        initialize_record_route_work(rec, w, rec->hp, rec->dead & ~2, tri, at);
+        w->unk18 = 0;
+        break;
+    }
+    return ret;
+}
+#endif

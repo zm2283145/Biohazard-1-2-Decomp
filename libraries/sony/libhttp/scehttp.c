@@ -621,9 +621,6 @@ int hashed_recv(struct sceHTTPClient *conn, void *buf, int len, int flags, long 
     return len - remaining;
 }
 
-#ifdef NON_MATCHING /* 31 words differ (37 while lap_start was declared long; http_access.c defines it void): two
-                       spilled values take each other's stack slots (sp+0x64/0x68), and two spots are scheduled
-                       otherwise; declaration orders tried */
 extern char D_0071A170[];
 extern char D_0071A180[];
 extern char D_0071A270[];
@@ -670,20 +667,30 @@ static __inline__ int http_is_xdigit(unsigned char c) {
 }
 
 static __inline__ int http_xdigit_val(unsigned char c) {
+    int v;
+
     if (c >= '0' && c <= '9') {
-        return c - '0';
+        v = c - '0';
+    } else if (c >= 'A' && c <= 'F') {
+        v = c - 'A' + 10;
+    } else if (c >= 'a' && c <= 'f') {
+        v = c - 'a' + 10;
+    } else {
+        v = -1;
     }
-    if (c >= 'A' && c <= 'F') {
-        return c - 'A' + 10;
-    }
-    if (c >= 'a' && c <= 'f') {
-        return c - 'a' + 10;
-    }
-    return -1;
+    return v;
 }
 /* Reads the response: the status line and headers, Connection and Keep-Alive, then the body with a known length,
    up to the close, or chunked (handing each chunk to chunk_cb). The body goes to memory, or to out_fd through
-   write_fn when out_fd is not -1. Returns 0, or -1 with the error set. */
+   write_fn when out_fd is not -1. Returns 0, or -1 with the error set.
+   match: the two read_headers failures free the buffer, clean up and return in place, like the aborted exits
+   beside them, instead of jumping to `fail`. The compiler joins the copies again, so the code is the same either
+   way, but the function is then 10 instructions longer when the compiler's gcse pass runs, and that pass sizes its
+   table from the instruction count (485 buckets, not 479), which decides the order of two of its temporaries on
+   the stack (sp+0x64 and sp+0x68: the response's address and &next). With every failure through `fail`, 25 words
+   differ. Other pairs of failure sites written out give the same code (9 of the 33 pairs that reach 485); these
+   two are the ones that stand beside exits already written out. Proof: api-run/rewrite/reports/nm-3.md and
+   fb-net.md. */
 // src: OPENBN src/http/scehttp.c http_read_response
 int read_response(struct sceHTTPClient *conn) {
     char *data;
@@ -714,7 +721,6 @@ int read_response(struct sceHTTPClient *conn) {
     int rc2;
     int cont;
     int tmo;
-    char cr;
 
     next = 0;
     chunked = 0;
@@ -731,7 +737,9 @@ int read_response(struct sceHTTPClient *conn) {
     }
     rc = read_headers(conn, buf, bufsize, 0, &data, &line, &linelen, 1);
     if (rc < 0) {
-        goto fail;
+        xfree(buf);
+        sceHTTPCleanUpResponse(conn);
+        return -1;
     }
     if (io_interrupted(conn)) {
         if (line != 0) {
@@ -848,10 +856,9 @@ te:
     } else {
         remaining = 0;
 next_chunk:
-        cont = 0;
         line = 0;
+        cont = 0;
         linelen = 0;
-        cr = crlf[0];
         for (;;) {
             if (avail > 0) {
                 rc2 = getline(&line, linelen, data, avail, &consumed, cont);
@@ -867,7 +874,7 @@ next_chunk:
                     HTTP_SET_ERROR(conn, SCE_HTTP_ERR_NOMEM);
                     goto fail;
                 }
-                cont = data[avail] == cr;
+                cont = data[avail] == crlf[0];
                 linelen += consumed;
             }
             data = buf;
@@ -902,7 +909,9 @@ next_chunk:
             xfree(line);
             rc = read_headers(conn, buf, bufsize, avail, &data, &line, &linelen, 0);
             if (rc < 0) {
-                goto fail;
+                xfree(buf);
+                sceHTTPCleanUpResponse(conn);
+                return -1;
             }
             if (io_interrupted(conn)) {
                 if (line != 0) {
@@ -1075,7 +1084,6 @@ fail:
     sceHTTPCleanUpResponse(conn);
     return -1;
 }
-#endif
 
 /* Sets the stack size and priority (1..127) of the three internal
    threads. */

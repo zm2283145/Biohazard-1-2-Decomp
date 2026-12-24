@@ -76,11 +76,10 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `BsCursorTrans` | Draws layer 8's objects: the pointer |
 | `DlgPointer_Create` | Makes the pointer (mode 1): 20 by 20 at 150, 100 |
 | `DlgPointer_Update` | The pointer's step: its look follows the state dlgPointerState |
+| `DlgPointer_Draw` | Draws the pointer, or the focus |
 | `BsDialogTrans` | Draws the dialog box's layer of page objects |
 | `DlgBox_Create` | Makes the dialog box (mode 1): 213 by 128 at 213, 128 |
 | `DlgInput_Draw` | Draws the text box of the keyboard dialog and, when the keyboard closes, takes what was typed: into the page's text or password box, or, for a registration ... |
-
-Drafts that do not match the game yet: `DlgPointer_Draw`.
 
 ### [border_and_fade.c](border_and_fade.c)
 

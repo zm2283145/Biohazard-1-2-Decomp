@@ -111,7 +111,7 @@ address,size,name,source
 0x593b20,208,Coll_IsBlockedOnGrid0,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x593bf0,232,Coll_CellTriangleBlocksSegment,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x593ce0,400,Hit_TestSegmentSphere,src/game/combat/hit_shapes/hit_shapes_2.c
-0x593e70,752,,
+0x593e70,744,find_segment_sphere_boundary_point_with_additional_admission_margin_candidate,src/game/combat/hit_shapes/hit_shapes_margin.c
 0x594160,1808,,
 0x594870,260,Math_PointTowardIfInReach,src/game/not_sorted_yet/not_sorted_yet_f2.c
 0x594980,1264,,
@@ -155,7 +155,7 @@ address,size,name,source
 0x598980,264,Effect_StartAtTargetBone,src/game/not_sorted_yet/not_sorted_yet_33_f2.c
 0x598a90,392,Eff_SpawnBoneFollow65,src/game/not_sorted_yet/eff_spawn_bone_follow65_f2.c
 0x598c20,288,Eff_StepBoneFollow65Children,src/game/not_sorted_yet/eff_spawn_bone_follow65_f2.c
-0x598d40,1248,,
+0x598d40,1248,update_child_resource65_delay_follow_and_detach_work_candidate,src/game/not_sorted_yet/eff_update_bone_follow65.c
 0x599220,328,update_camera_adjusted_effect,src/game/not_sorted_yet/not_sorted_yet_31_f2.c
 0x599370,1776,,
 0x599a60,272,,
@@ -1005,7 +1005,7 @@ address,size,name,source
 0x5e3ad0,3872,,
 0x5e49f0,148,set_missing_session_flag,src/game/not_sorted_yet/trigger_zones.c
 0x5e4a90,592,,
-0x5e4ce0,912,,
+0x5e4ce0,904,collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,src/game/not_sorted_yet/trigger_zone_item_checks.c
 0x5e5070,56,reset_collision_proxy_type_five_contact_status_fields_candidate,src/game/not_sorted_yet/trigger_zones.c
 0x5e50b0,1008,,
 0x5e54a0,1176,Zone_StartReactionOnTouch,src/game/not_sorted_yet/trigger_zones.c
@@ -1350,7 +1350,7 @@ address,size,name,source
 0x608920,184,Effect_SpawnSurfaceEffect,src/game/not_sorted_yet/not_sorted_yet_f2.c
 0x6089e0,280,Effect_GetSpawnPoint,src/game/effects/effects_5.c
 0x608b00,1200,,
-0x608fb0,1024,,
+0x608fb0,1016,Eff_UpdatePlayerWaterSplash,src/game/effects/effects_5.c
 0x6093b0,84,Effect_SetDefaultTint,src/game/effects/effects.c
 0x609410,224,func_005BA2B0,src/game/game_flow/game_setup/game_setup.c
 0x6094f0,544,,

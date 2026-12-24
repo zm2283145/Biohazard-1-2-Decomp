@@ -16,6 +16,7 @@
 #include "cri/string_2.h"
 #include "netwk_f2_screens.h"
 #include "bars_menu_and_pointer_externs.h"
+#include "netwk_ver.h"
 
 u32 strlen(const char *);
 s32 SoftKeyboard_move(u8 *, s32, s32);
@@ -418,14 +419,19 @@ void DlgPointer_Update(BrowserObj *obj) {
 
 /* Draws layer 6's objects: the dialog box.
    File 1 JP/US + File 2 only. */
-#ifdef NON_MATCHING /* DlgPointer_Draw: 495 instructions for 500, 84 places differ when the two are lined up. Mostly
-   registers: the game keeps gBrowserState in v1 and gBrowserWork in t1 across the whole test, this draft in a1 and t0.
-   A state pointer local at the top made it worse (fable-3). */
 #define PAGE_OBJ(i) ((BrowserObj *)gBrowserWork->pageObj[i])
+/* object i again, through the address of its slot taken as a number (see DlgPointer_Draw's match: note) */
+#define PAGE_OBJ_BY_SLOT(i) (*(BrowserObj **)((u32)&gBrowserWork->pageObj[i]))
+#define POINTER_GLOW_STEP BY_GAME(15, 40)   /* how fast the frame's glow pulses (File 2's is faster) */
 /* Draws the pointer, or the focus. Nothing on a plain page, nor while the browser's first page is requested, parsed
    or fading in. Without a free pointer the focused object's frame pulses. With one, the pointer is tested against
    the page's links and form fields: the one under it is framed and becomes the focus, and the pointer is drawn
    active.
+   match: between the x test and the width test the object is read again through the address of its slot, taken as
+   a number, into `target`, and the width test spells that read out once more (the compiler joins the two); the
+   height is read through `target`, x and y through the plain list. The original works this one address out apart
+   from the list's other reads (lui/ori, then a load at offset 0), as it does in Page_Click and Page_PointAt, which
+   have the same form. The glow's step is 40 in File 2.
    File 1 JP/US + File 2 only. */
 // src: MH2 src/lobby/browser_dialogs.c DlgPointer_Draw (mh2-decomp, CC0), with Outbreak's status bar test
 void DlgPointer_Draw(BrowserObj *obj) {
@@ -471,10 +477,10 @@ void DlgPointer_Draw(BrowserObj *obj) {
                 gBrowserWork->cursorOnLink = 0;
             }
             if (obj->blink <= 0) {
-                obj->glow = 15;
+                obj->glow = POINTER_GLOW_STEP;
             }
             if (obj->blink >= 255) {
-                obj->glow = -15;
+                obj->glow = -POINTER_GLOW_STEP;
             }
             obj->blink += obj->glow;
             if (gBrowserWork->dlgBoxKind != BDLG_KIND_NONE) {
@@ -547,8 +553,8 @@ void DlgPointer_Draw(BrowserObj *obj) {
                     if (pointerX < x) {
                         continue;
                     }
-                    target = PAGE_OBJ(i);
-                    if (!(pointerX <= target->w + x)) {
+                    target = PAGE_OBJ_BY_SLOT(i);
+                    if (!(pointerX <= PAGE_OBJ_BY_SLOT(i)->w + x)) {
                         continue;
                     }
                     y = PAGE_OBJ(i)->y - (f32)gBrowserState->y;
@@ -564,10 +570,10 @@ void DlgPointer_Draw(BrowserObj *obj) {
                         gBrowserWork->cursorOnLink = 0;
                     }
                     if (obj->blink <= 0) {
-                        obj->glow = 15;
+                        obj->glow = POINTER_GLOW_STEP;
                     }
                     if (obj->blink >= 255) {
-                        obj->glow = -15;
+                        obj->glow = -POINTER_GLOW_STEP;
                     }
                     obj->blink += obj->glow;
                     color = obj->glow > 0 ? 0xFF808080 : 0xFF0A0A0A;
@@ -611,7 +617,6 @@ done:
         break;
     }
 }
-#endif
 
 /* Draws the dialog box's layer of page objects.
    File 1 JP/US + File 2 only. */

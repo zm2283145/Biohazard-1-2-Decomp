@@ -25,6 +25,6 @@ extern NetMenuPos D_005E8BA8[];
 extern s32 f2_D_005F94A8[];
 extern u8 *D_005DC3AC[];
 void draw_text_items();
-extern s32 func_005CDE80[];
+void func_005CDE80(NetWidget *o);
 
 #endif

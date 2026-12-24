@@ -175,7 +175,7 @@ void func_00547640(NetWidget *w) {
 
 /* Sets up File 2's two backdrop widgets at D_006357F0.
    File 2 only. */
-void func_005491C0(void) {
+void Menu_SetUpBackdropWidgets(void) {
     memset(D_006357F0, 0, sizeof(D_006357F0));
     D_006357F0[0].w.unk3 = 0;
     D_006357F0[0].w.unk34 = -0x4A;

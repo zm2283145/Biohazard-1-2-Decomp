@@ -1031,7 +1031,7 @@ s8 func_0034B0C0(u8);
 void Movie_PlaySmallLoop(void);
 void Movie_EndAndLoadFont(void);
 s32 resolve_session_profile_blob_workspace(void);
-void choose_session_variant_avoiding_previous_choices_candidate(s32);
+void Session_PickVariant(s32);
 void select_lobby_song(u8 *, s32);
 void start_music_if_idle(s32);
 
@@ -1067,7 +1067,7 @@ void func_00541560(NetFrontWork *w) {
                 w->unkC = D_002F88B8[0];
                 w->unk8 = D_002F88BC[0];
                 w->unk9 = 0;
-                choose_session_variant_avoiding_previous_choices_candidate(resolve_session_profile_blob_workspace());
+                Session_PickVariant(resolve_session_profile_blob_workspace());
                 w->unk6 = D_002F88B6[0];
                 D_002F88B6[0] = LobbyDialog_GetGrow();
                 D_002F88B3[0] = func_0034B0C0(LobbyDialog_GetGrow());
@@ -1117,7 +1117,7 @@ s8 func_0034B0C0(u8);
 void Movie_PlaySmallLoop(void);
 void Movie_EndAndLoadFont(void);
 s32 resolve_session_profile_blob_workspace(void);
-void choose_session_variant_avoiding_previous_choices_candidate(s32);
+void Session_PickVariant(s32);
 void select_lobby_song(u8 *, s32);
 void fade_screen_out(s32, s32);
 void fade_screen_in(s32, s32);
@@ -1214,7 +1214,7 @@ void CharList_RunTask(NetFrontWork *w) {
             w->unkC = D_002F88B8[0] = SEL_LIST(w)[(s8)w->unk8D0[7]];
             w->unk8 = D_002F88BC[0] = read_session_selection_count(w->unkC);
             w->unk9 = 0;
-            choose_session_variant_avoiding_previous_choices_candidate(resolve_session_profile_blob_workspace());
+            Session_PickVariant(resolve_session_profile_blob_workspace());
             w->unk6 = D_002F88B6[0];
             D_002F88B6[0] = LobbyDialog_GetGrow();
             D_002F88B3[0] = func_0034B0C0(LobbyDialog_GetGrow());
@@ -1283,7 +1283,7 @@ void RoomSettings_AskReturn(NetFrontWork *w) {
         D_002F88B8[0] = w->unkC;
         D_002F88BC[0] = w->unk8;
         w->unk9 = 0;
-        choose_session_variant_avoiding_previous_choices_candidate(resolve_session_profile_blob_workspace());
+        Session_PickVariant(resolve_session_profile_blob_workspace());
         w->unk6 = D_002F88B6[0];
         D_002F88B6[0] = LobbyDialog_GetGrow();
         D_002F88B3[0] = func_0034B0C0(LobbyDialog_GetGrow());
@@ -6550,7 +6550,6 @@ void draw_tagged_text_modal(NetWidget *w) {
 
 /* Draws the text items starting at e one after another up to the item marked as last.
    Both games. */
-typedef struct { s8 end; s8 size; s8 color; s8 c; s16 x; s16 y; void *ptr; } DrawItem;
 void draw_text_items(DrawItem *e) {
     for (;;) {
         ui_draw_set_color(e->color);
@@ -6848,11 +6847,11 @@ u16 random_number(s32 n);
    at the list's last step, a random one of the chosen record's last ids; else a random id of the record not chosen
    before (any of its ids when all were).
    File 1 only. */
-#ifdef NON_MATCHING   /* right length, 21 of 104 words differ: the chosen index sits in v1 and the slot list in a0, the original has a2/v1. Declaration orders, types and access forms searched */
-void choose_session_variant_avoiding_previous_choices_candidate(s32 blob) {
+/* match: the chosen index is read as e->sel at each use, with no local for it: the compiler shares the reads
+   itself and gives the shared value a2; a `sel` local sits in v1 and moves the slot list to a0. */
+void Session_PickVariant(s32 blob) {
     s32 k;
     SlotList *e;
-    s32 sel;
     VariantRec *rec;
     s32 n;
     s8 *ids;
@@ -6862,24 +6861,23 @@ void choose_session_variant_avoiding_previous_choices_candidate(s32 blob) {
     s8 left[16];
 
     k = get_selected_room_field(0);
-    sel = ((SlotWork *)gSystemSave)->slots[k].sel;
     e = &((SlotWork *)gSystemSave)->slots[k];
-    if (sel == 0) {
+    if (e->sel == 0) {
         r = D_00306645[0] << 4;
     } else {
-        rec = &((VariantRec *)blob)[e->list[sel]];
-        if (e->unk0[1] - 1 <= sel) {
+        rec = &((VariantRec *)blob)[e->list[e->sel]];
+        if (e->unk0[1] - 1 <= e->sel) {
             r = rec->last[random_number(1) % rec->nlast] - 1;
         } else {
             ids = rec->ids;
             n = 0;
             for (i = 0; i < rec->n; i++) {
-                for (j = 0; j < sel; j++) {
+                for (j = 0; j < e->sel; j++) {
                     if (e->list[1 + j] == ids[i] - 1) {
                         break;
                     }
                 }
-                if (j == sel) {
+                if (j == e->sel) {
                     left[n++] = ids[i] - 1;
                 }
             }
@@ -6892,7 +6890,6 @@ void choose_session_variant_avoiding_previous_choices_candidate(s32 blob) {
     }
     D_002F88B6[0] = r;
 }
-#endif
 
 /* Returns a signed byte of selection entry i in the system save.
    File 1 only. */

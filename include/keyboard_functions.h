@@ -163,7 +163,7 @@ void SoftKeyboard_exit(void);
 void SoftKeyboard_pos_set(f32 x, s16 y);
 void sk_skb_exec(void);
 void sk_kbd_act_exec(void);
-s32 palette_ng_sub(s32 palette, u8 *mode, u8 *board);
+s32 palette_ng_sub();             /* K&R: (u8 palette, u8 *mode, u8 *board) */
 void sk_disp_palette_set(void);
 s8 sk_daisyo_check(u8 board);
 void sk_daisyo_chg(void);

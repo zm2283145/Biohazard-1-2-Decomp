@@ -256,7 +256,7 @@ void append_base_chain_to_slot_word4(s32 i, CH *c) {
 
 /* Adds a word of len characters that is not in the dictionary (id -1), of class kind, to the words found at character
    pos; x17 becomes len + 1. */
-void append_literal_base_with_all_ones_key(s32 pos, s32 len, s32 kind) {
+void append_literal_base_with_all_ones_key(s32 pos, s32 len, u8 kind) {
     CH *c;
 
     if ((c = alloc_base_from_comp_pool()) != 0) {

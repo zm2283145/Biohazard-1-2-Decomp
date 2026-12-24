@@ -43,7 +43,7 @@ Built into NETHTTP.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 | [obj_001504F0.gcc.c](obj_001504F0.gcc.c) | Both games | `sceHTTPLibInitIO` |
 | [obj_001504F0.gcc_1.c](obj_001504F0.gcc_1.c) | Both games | `sceHTTPLibTerminateIO` |
 | [scebase64.c](scebase64.c) | Both games | `sceBASE64Encoder`, `sceBASE64LineDecoder` |
-| [scehttp.c](scehttp.c) | Both games | `istoken`, `sceHTTPLibSkipToken`, `sceHTTPLibSkipWS`, `delete_auto_headers`, `send_request` and 12 more |
+| [scehttp.c](scehttp.c) | Both games | `istoken`, `sceHTTPLibSkipToken`, `sceHTTPLibSkipWS`, `delete_auto_headers`, `send_request` and 15 more |
 | [scehttp_assemble.c](scehttp_assemble.c) | Both games | `assemble_request` |
 | [scehttp_cleanup_response.c](scehttp_cleanup_response.c) | Both games | `cleanup_response` |
 | [scehttp_headers.c](scehttp_headers.c) | Both games | `prepare_headers`, `get_content_length` |

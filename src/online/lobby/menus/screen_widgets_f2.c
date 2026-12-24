@@ -41,7 +41,7 @@ NetWidget *alloc_menu_widget_obj(WidgetDef *);
 extern s32 f2_D_005F94A8[];
 extern u8 *D_005DC3AC[];
 void draw_text_items();
-extern s32 func_005CDE80[];
+void func_005CDE80(NetWidget *o);
 
 extern u8 D_0062E66E[], D_0062E66F[];
 NetWidget *allocate_first_free_overlay_callback(void);

@@ -144,7 +144,7 @@ void GiantSpider_AlignAndMove(void *a);
 void refresh_scripted_actor_up_alignment_and_commit_local_world_motion(void *a);
 void refresh_actor_up_alignment_quaternion_then_consume_local_world_motion_and_commit_matrix(void *a);
 Obj250L *Effect_Alloc(Obj250L *at, u8 list, s8 where);
-void func_005B9E50(void);
+void Eff_UpdatePlayerWaterSplash(Obj250L *e);
 #ifdef VERSION_F2
 void func_00341EB0(DrawObjFull *obj);
 #endif
@@ -1530,17 +1530,14 @@ void Job_SpawnEffectsOnPlayer(Job *j) {
     Job_Clear(j);
 }
 
-#ifdef NON_MATCHING /* 6 words off: the job and py swap s1 and s3 (this declaration order fixes the rest; py and pz as pointers fix the stores) */
-/* For each player in this room (unk1E2 the room's id) not flagged 0x160, counts its timer in the job (unkC, one
-   s16 a player) down; past 0 it spawns effect 0x1F at (0, -10, 20) turned by the player's model matrix and
-   following the player, and sets the timer again to half the effect's unk240 plus 0 to 15 frames.
+#ifdef VERSION_F1
+/* Spawns bone-attached effect 0x1F on players in the current room when their per-slot timers expire.
    File 1 only. */
-u16 random_number(s32 n);
-
-void Job_SpawnEffectOnRoomPlayers(Job *j) {
+void Job_SpawnEffectOnRoomPlayers(void *arg) {
     Vec3 at;
-    f32 *pz = &at.z;
     f32 *py = &at.y;
+    f32 *pz = &at.z;
+    Job *j = arg;
     DrawObjFull *p;
     f32 *m;
     s32 i;
@@ -1576,9 +1573,6 @@ void Job_SpawnEffectOnRoomPlayers(Job *j) {
         }
     }
 }
-
-/* Waits for one of eight random times and then sets a player flag; a time of 0 ends the job without the flag.
-   File 1 only. */
 #endif
 
 /* Waits for one of eight random times and then sets a player flag; a time of 0 ends the job without the flag.
@@ -1943,7 +1937,7 @@ void construct_type17_effect_for_each_fixed_actor_candidate(void) {
         if (e != NULL) {
             e->active = 1;
             e->visible = 0;
-            e->update = func_005B9E50;
+            e->update = Eff_UpdatePlayerWaterSplash;
 #ifdef VERSION_F2
             e->draw = func_00341EB0;
 #else

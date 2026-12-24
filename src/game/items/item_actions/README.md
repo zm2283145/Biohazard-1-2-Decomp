@@ -35,6 +35,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `publish_unowned_item_position` | Publishes the position of an item that nobody holds (class not 0, no owner) so the map can show it |
 | `remove_resource_position_marker` | remove_first_position_record_id for item slot when it has no owner or o is its owner (a player's number + 1, an NPC's model + 5) |
 | `test_byte_membership_in_eight_entry_inventory_menu_row_candidate` | Whether value is one of the eight entries in a row of the table D_006D8AB0 |
+| `pickup_confirmation_ui_service` | Runs the item pick-up confirmation prompt, partner/NPC handoff checks, and pack-slot placement |
 
 ### [item_actions_f2.c](item_actions_f2.c)
 

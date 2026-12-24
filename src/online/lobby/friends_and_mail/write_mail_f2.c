@@ -371,14 +371,14 @@ s32 MsgTarget_TakeFriend(NetF2Work *work, NetF2Dialog *dlg) {
         dlg->state = 6;
         dlg->step = 0;
         WriteMail_Open();
-        strncpy(work->target[0].id, work->edit.text + 1, 8);
-        strncpy(work->target[0].name, work->edit.text + 9, 0x10);
+        strncpy(work->target[0].id, work->edit.id, 8);
+        strncpy(work->target[0].name, work->edit.name, 0x10);
     } else {
         dlg->state = 5;
         dlg->step = 0;
         UserSearch_Open();
-        strncpy(work->target[0].id, work->edit.text + 1, 8);
-        strncpy(work->target[0].name, work->edit.text + 9, 0x10);
+        strncpy(work->target[0].id, work->edit.id, 8);
+        strncpy(work->target[0].name, work->edit.name, 0x10);
     }
     memset(&work->target[1], 0, 0x1D);
     memset(&work->target[2], 0, 0x1D);

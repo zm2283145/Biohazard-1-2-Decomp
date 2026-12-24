@@ -37,7 +37,7 @@ s32 Mailbox_StepBlockSender(NetF2Work *w, NetF2Dialog *d) {
     switch (d->step) {
     case 0:
         d->step++;
-        if (find_first_name_row(D_008B5440, 0x1E, w->edit.text + 1) != -1) {
+        if (find_first_name_row(D_008B5440, 0x1E, w->edit.id) != -1) {
             d->step = 7;
             d->timer = 0x13C;
             create_predefined_modal_text_callback(5);
@@ -76,7 +76,7 @@ s32 Mailbox_StepBlockSender(NetF2Work *w, NetF2Dialog *d) {
                 d->step = 5;
                 d->timer = 6;
                 request_modal_close_by_id_or_all_marker(0x5D);
-                if (add_name_to_first_free_slot(D_008B5440, w->edit.text + 1) != 0) {
+                if (add_name_to_first_free_slot(D_008B5440, w->edit.id) != 0) {
                     d->step = 6;
                 }
             } else {

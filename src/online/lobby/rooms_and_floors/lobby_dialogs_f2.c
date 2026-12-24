@@ -104,7 +104,7 @@ s32 Mailbox_StepList(NetF2Work *w, NetF2Dialog *d) {
             d->timer = 8;
             request_bank12_sound_by_event(1);
             w->edit = w->line[d->sel];
-            w->line[d->sel].text[0] = 0;
+            w->line[d->sel].unread = 0;
             break;
         }
     } else if (input_pressed(PAD_BACK) != 0) {
@@ -134,8 +134,8 @@ s32 Mailbox_StepMessageMenu(NetF2Work *w, NetF2Dialog *d) {
             memset(&w->target[0], 0, sizeof(NetF2Target));
             memset(&w->target[1], 0, sizeof(NetF2Target));
             memset(&w->target[2], 0, sizeof(NetF2Target));
-            strcpy(w->target[0].id, w->edit.text + 1);
-            strcpy(w->target[0].name, w->edit.text + 9);
+            strcpy(w->target[0].id, w->edit.id);
+            strcpy(w->target[0].name, w->edit.name);
             WriteMail_Open(w);
             break;
         case 2:

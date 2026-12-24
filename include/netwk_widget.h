@@ -5,6 +5,17 @@
    offset. */
 #include "common.h"
 
+/* One text of a list draw_text_items draws (0xC bytes); the list ends at the item whose `end` is set. */
+typedef struct {
+    s8 end;
+    s8 size;
+    s8 color;
+    s8 c;
+    s16 x;
+    s16 y;
+    void *ptr;
+} DrawItem;
+
 typedef struct NetWidget {
     u8 inUse;                    /* 0x00: set when in use */
     u8 drawn;                    /* 0x01: set when drawn */

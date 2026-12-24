@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fno-strict-aliasing
 /* FILE 2 ONLY | libraries > open source > newlib > copy in insdnas > pagealloc_f2.c */
 /* INSDNAS.BIN (File 2): the page allocator under the installer's heap. */
 #include "http/types_5.h"
@@ -114,10 +114,6 @@ done:
     return addr;
 }
 
-#ifdef NON_MATCHING
-/* func_006AF5A8: 11 words differ, the header size computation takes other registers. The match also needs
-   -fno-strict-aliasing on this file, which keeps the free and total counts in memory in the loop that uses up the
-   header's own blocks. */
 /* One page cut into blocks of one size. */
 typedef struct Slab {
     struct Slab *next; /* 0x00 */
@@ -131,54 +127,54 @@ typedef struct Slab {
 
 void *func_006AF928(u32 size);
 
+/* Bits in one map word (unsigned, as phkmalloc's MALLOC_BITS: the map index divides unsigned). */
+#define MAP_BITS (8 * sizeof(u32))
+
 /* Takes a page and makes it a slab of 1 << shift byte blocks, at the head of its size's list (the list heads are
-   the first entries of the page state table). */
-static inline s32 slab_new(u32 shift) {
-    u32 page;
-    s32 size;
-    s32 head;
-    u32 count;
-    u32 n;
-    s32 i;
+   the first entries of the page state table): phkmalloc's malloc_make_chunks. */
+static inline s32 slab_new(s32 shift) {
     Slab *slab;
+    u32 page;
+    s32 i;
+    s32 count;
+    s32 head;
 
     page = func_006AF398(D_006E0A8C);
     if (page == 0) {
         return 0;
     }
-    size = 1 << shift;
     D_006E0AFC -= D_006E0A8C;
-    n = (u32)D_006E0A8C >> shift;
-    head = ((n + 31) >> 5) * 4 + 16;
-    if (head * 2 < size) {
+    /* the header: the fixed part, then one map word for every 32 blocks */
+    head = 16;
+    head += sizeof slab->map[0] * ((((u32)D_006E0A8C >> shift) + MAP_BITS - 1) / MAP_BITS);
+    if ((1 << shift) <= head + head) {
+        slab = (Slab *)page;
+    } else {
         slab = func_006AF928(head);
         if (slab == NULL) {
             func_006B01C8((PageSpan *)page);
             return 0;
         }
-    } else {
-        slab = (Slab *)page;
     }
-    slab->shift = shift;
     slab->size = 1 << shift;
+    slab->shift = shift;
+    slab->total = slab->left = (u32)D_006E0A8C >> shift;
     slab->addr = page;
-    n = D_006E0A8C;
-    n >>= shift;
-    slab->total = n;
-    slab->left = n;
-    count = (u16)n;
-    for (i = 0; count - i >= 32; i += 32) {
-        slab->map[i / 32U] = 0xFFFFFFFF;
+    count = slab->total;
+    i = 0;
+    for (; count - i >= MAP_BITS; i += MAP_BITS) {
+        slab->map[i / MAP_BITS] = ~0;
     }
-    for (; i < (s32)count; i++) {
-        slab->map[i / 32U] |= 1 << (i % 32U);
+    for (; i < count; i++) {
+        slab->map[i / MAP_BITS] |= 1 << (i % MAP_BITS);
     }
     if ((u32)slab == slab->addr) {
-        for (i = 0; (s32)head > 0; i++) {
-            slab->map[i / 32U] &= ~(1 << (i % 32U));
-            head -= 1 << shift;
+        /* a header inside the page uses up its own first blocks */
+        for (i = 0; head > 0; i++) {
+            slab->map[i / MAP_BITS] &= ~(1 << (i % MAP_BITS));
             slab->left--;
             slab->total--;
+            head -= 1 << shift;
         }
     }
     D_006E0AAC[((page + D_006E0AA0) >> D_006E0A90) - D_006E0AA4] = (u32)slab;
@@ -226,4 +222,3 @@ u32 func_006AF5A8(u32 size) {
     D_006E0AFC += slab->size;
     return slab->addr + n;
 }
-#endif

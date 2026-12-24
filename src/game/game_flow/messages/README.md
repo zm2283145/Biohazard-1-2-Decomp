@@ -53,6 +53,7 @@ Drafts that do not match the game yet: `Msg_AngleToRadians`, `Msg_AttachThing`.
 | `Msg_FindCameraChunk` | Returns the address of record idx in the table D_0023BE88 of 32 length-prefixed records, or 0 |
 | `Msg_AllSeenToEnd` | Returns 1 when every player has seen the message to its end (offline: when we have) |
 | `Msg_RunNothing` | Does nothing; called when a message ends in a split-screen or network session |
+| `Msg_ReleaseSceneResources` | Releases models of players outside the message's room, frees cutscene NPC and thing models/motions, and resets room pools |
 
 ### [message_frame.c](message_frame.c)
 
@@ -89,7 +90,6 @@ Drafts that do not match the game yet: `Msg_RunSetMoves`, `Msg_RunThingMoves`.
 | `Msg_CheckSkipRequest` | Each frame of a message: START, pressed outside its first and last 32 frames, asks to skip the message |
 | `Msg_Play` | Plays a message, one step per call: (0) starts the stream or movie, (1) waits for the stream, (2) waits for the movie to start, (3) runs each frame until the ... |
 | `Msg_PlayQueued` | During a room change: plays the queued messages one after the other |
-
-Drafts that do not match the game yet: `Msg_BeginNext`.
+| `Msg_BeginNext` |  |
 
 Made by `tools/signs.py`.

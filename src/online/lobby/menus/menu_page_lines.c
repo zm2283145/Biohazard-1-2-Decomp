@@ -24,13 +24,16 @@ void set_second_font_clut(s32);
 void set_second_font_color(u32);
 void draw_formatted_default_font_text(char *);
 
-#ifdef NON_MATCHING /* right length, 31 of 177 words differ: three registers in the row loads */
 /* Draws a page's lines. On page 1 the lines of options the player does not have are greyed.
-   Both games. */
+   match: the line's text is read at its byte offset in the page's list (`off = i * 4`, worked out with the row),
+   which is how the original has i * 4 ready before page 1's tests and the list's address only after them; with
+   `D_005E67F0[page][i]` the index and the row's registers change places.
+   File 1 JP/US + File 2 only. */
 void draw_menu_page_lines(u32 page) {
     NetPageRow *row;
     char *text;
     s32 i;
+    s32 off;
     s16 x;
     s16 y;
     s16 size;
@@ -55,9 +58,10 @@ void draw_menu_page_lines(u32 page) {
             y = row->y;
             size = row->size;
             color = row->color;
-            text = D_005E67F0[page][i];
+            off = i * 4;
+            text = *(char **)((u8 *)D_005E67F0[page] + off);
             if (x == -1) {
-                x = ncm_center_x(text, (s16)size);
+                x = ncm_center_x((u8 *)text, (s16)size);
             }
             set_font_glyph_sizes((s16)size, (s16)size - 2);
             set_active_font_cursor_xy_second_entry((s16)x, (s16)y + 1);
@@ -76,6 +80,7 @@ void draw_menu_page_lines(u32 page) {
             y = row->y;
             size = row->size;
             color = row->color;
+            off = i * 4;
             if (i == 1) {
                 if (D_0035EEEE[0] == 0) {
                     color = 4;
@@ -85,9 +90,9 @@ void draw_menu_page_lines(u32 page) {
                     color = 4;
                 }
             }
-            text = D_005E67F0[page][i];
+            text = *(char **)((u8 *)D_005E67F0[page] + off);
             if (x == -1) {
-                x = ncm_center_x(text, (s16)size);
+                x = ncm_center_x((u8 *)text, (s16)size);
             }
             set_font_glyph_sizes((s16)size, (s16)size - 2);
             set_active_font_cursor_xy_second_entry((s16)x, (s16)y + 1);
@@ -101,4 +106,3 @@ void draw_menu_page_lines(u32 page) {
         break;
     }
 }
-#endif

@@ -391,7 +391,7 @@ s32 guard_mode_seven(DrawObjFull *o, s32 a) {
 
 /* Does nothing.
    Both games. */
-void func_005C3950(void) {
+void func_005C3950(DrawObjFull *o, s32 a) {
 }
 
 /* Moves one of the item screen's cursors one step by the pad direction (1 less, 2 more): mode 0 the
@@ -637,3 +637,170 @@ u8 test_byte_membership_in_eight_entry_inventory_menu_row_candidate(u8 row, u8 v
     }
     return found;
 }
+
+#ifdef VERSION_F1
+extern u8 D_0048BF7D[];
+extern u8 D_0048BF7E[];
+extern u8 D_0048C014[];
+extern u8 D_0048C015[];
+extern u8 D_00389740[];
+extern u8 D_003967F8[];
+extern DrawObjFull gPlayers[];
+s32 func_006AE410(void);
+void close_status_menu(void);
+DrawObjFull *Npc_FindByModel(s32 i);
+void play_bank_sound_default(s32 id, s32 bank);
+s32 Item_TakeConfirmed(DrawObjFull *o, u8 held);
+
+/* Runs the item pick-up confirmation prompt, partner/NPC handoff checks, and pack-slot placement.
+   File 1 only. */
+s32 pickup_confirmation_ui_service(DrawObjFull *o, s32 blocked) {
+    s32 i;
+    u8 owner;
+    DrawObjFull *npc;
+    u16 itemId;
+    u8 slot;
+
+    is_session_submode_1_or_2();
+    func_006AE420(0, o->kind);
+    if (func_006AC490() == 0) {
+        return 0;
+    }
+    if (func_006AE410() == 1) {
+        if (o->ctrl.pressed & 0x10) {
+            close_status_menu();
+            return 1;
+        }
+        return 0;
+    }
+    if (D_0048BF7E[0] == D_0048BF7D[0] + 1 && o->motionKind != 9 && (o->ctrl.pressed & 0xF30) == 0x200) {
+        close_status_menu();
+        func_006AE420(1, o->kind);
+        return 0;
+    }
+    switch (blocked) {
+    case 0:
+    publish_unowned_item_position(o, o->pickUpItem);
+    func_005C3950(o, 0);
+    if (D_0048C014[0] < 2) {
+        if (!(o->ctrl.pressed & 0x20)) {
+            if (o->ctrl.pressed & 0x10) {
+                clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
+                close_status_menu();
+                return 1;
+            }
+            return 0;
+        }
+    }
+    if (D_0048C014[0] != 0) {
+        if (D_0048C014[0] < 2) {
+            D_0048C014[0]++;
+            return 0;
+        }
+        {
+            s32 rawOwner = D_003967F8[o->pickUpItem * 60];
+            if (rawOwner != 0) {
+                owner = rawOwner;
+            if (owner < 5) {
+                if ((&gPlayers[-1])[owner].act[0] != 1 || (&gPlayers[-1])[owner].act[1] != 0x24) {
+                    clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
+                    close_status_menu();
+                    return 1;
+                }
+            } else {
+                npc = Npc_FindByModel(owner - 5);
+                if (npc == NULL) {
+                    clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
+                    close_status_menu();
+                    return 1;
+                }
+                if (npc->act[0] != 1 || npc->act[1] != 0x24) {
+                    clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
+                    close_status_menu();
+                    return 1;
+                }
+            }
+            }
+        }
+        if (o->ctrl.pressed & 0x10) {
+            clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
+            close_status_menu();
+            return 1;
+        }
+        if (!(o->ctrl.pressed & 0x20)) {
+            return 0;
+        }
+        if (D_0048C015[0] == 1) {
+            play_bank_sound_default(5, 0);
+        } else {
+            play_bank_sound_default(8, 0);
+        }
+    }
+    if (D_00389740[0] < 4) {
+        Item_TakeConfirmed(o, o->items[D_00389740[0]]);
+    } else {
+        if (o->character == 6) {
+            for (i = 0; i < 4; i++) {
+                slot = o->extraItems[1 + i];
+                if (slot == 0) {
+                    Item_TakeConfirmed(o, slot);
+                    break;
+                }
+            }
+            if (i == 4) {
+                clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
+            }
+        }
+        if (o->character == 7) {
+            itemId = gRoomItems[o->pickUpItem].itemId;
+            if (itemId >= 0x12C && itemId <= 0x12E) {
+                switch (itemId) {
+                case 0x12C:
+                    for (i = 0; i < 3; i++) {
+                        slot = o->extraItems[1 + i];
+                        if (slot == 0) {
+                            Item_TakeConfirmed(o, slot);
+                            break;
+                        }
+                    }
+                    if (i == 3) {
+                        clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
+                    }
+                    break;
+                case 0x12D:
+                    for (i = 0; i < 3; i++) {
+                        slot = o->extraItems[10 + i];
+                        if (slot == 0) {
+                            Item_TakeConfirmed(o, slot);
+                            break;
+                        }
+                    }
+                    if (i == 3) {
+                        clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
+                    }
+                    break;
+                case 0x12E:
+                    for (i = 0; i < 3; i++) {
+                        slot = o->extraItems[19 + i];
+                        if (slot == 0) {
+                            Item_TakeConfirmed(o, slot);
+                            break;
+                        }
+                    }
+                    if (i == 3) {
+                        clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
+                    }
+                    break;
+                }
+            } else {
+                clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
+            }
+        }
+    }
+    D_0048C014[0] = 0;
+    close_status_menu();
+    return 1;
+    }
+    return 0;
+}
+#endif

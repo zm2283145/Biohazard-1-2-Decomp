@@ -39,6 +39,12 @@ Drafts that do not match the game yet: `resolve_body_overlap`.
 |---|---|
 | `Hit_TestSegmentSphere` | Finds the entry contact point of segment (a, b) against the sphere at center of given radius; returns 1 on hit |
 
+### [hit_shapes_margin.c](hit_shapes_margin.c)
+
+| Function | What it does |
+|---|---|
+| `find_segment_sphere_boundary_point_with_additional_admission_margin_candidate` | Finds the boundary contact point of segment (a, b) against the sphere at center within radius + margin; returns 1 when within margin |
+
 ### [overlap_tests.c](overlap_tests.c)
 
 | Function | What it does |

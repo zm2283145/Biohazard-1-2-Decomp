@@ -91,17 +91,18 @@ void TimedText_ShowMode0WithPriority(u16 msg, s32 a, s32 b);
 
 /* Sets the pending pick-up and its height band on the character in an item spot.
    File 1 only. */
-void publish_actor_resource_contact_candidate_and_height_band_candidate(ItemSpotActor *a);
-#ifdef NON_MATCHING   /* 4 words in the prologue: the original tests a0 for NULL and copies it to s1 after loading a->who; this copies first and tests s1 */
-void publish_actor_resource_contact_candidate_and_height_band_candidate(ItemSpotActor *a) {
+void publish_actor_resource_contact_candidate_and_height_band_candidate(void *arg);
+void publish_actor_resource_contact_candidate_and_height_band_candidate(void *arg) {
+    ItemSpotActor *a;
     DrawObjFull *o;
     s32 i;
     f32 h;
 
-    if (a == NULL) {
+    if (arg == NULL) {
         return;
     }
-    o = a->who;
+    o = ((ItemSpotActor *)arg)->who;
+    a = arg;
     if (!test_resource_contact_actor_selector_and_expected_boolean_candidate(a, o)) {
         if (a->msg != 0xFFFF) {
             TimedText_ShowMode0WithPriority(a->msg, 0x3C, 3);
@@ -121,7 +122,7 @@ void publish_actor_resource_contact_candidate_and_height_band_candidate(ItemSpot
         o->pickUpAsked = 3;
     }
 }
-#endif
+
 
 #include "game.h"
 #include "item.h"

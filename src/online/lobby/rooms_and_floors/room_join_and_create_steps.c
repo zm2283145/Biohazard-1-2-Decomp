@@ -1,5 +1,4 @@
 /* BOTH GAMES | online > lobby > rooms and floors > room_join_and_create_steps.c */
-/* BOTH GAMES | online > lobby > rooms and floors > room_join_and_create_steps.c */
 /* NETWK.BIN: the steps for joining and making a room: the area choice, the room status checks and the leave
    question. */
 #include "common.h"
@@ -12,6 +11,7 @@
 #include "netwk_lobby_screens.h"
 extern u8 D_005FFF94[];
 extern u8 gNetAreaList[];
+static void RoomSearch_UpdateRanges(void);
 
 #ifdef VERSION_F2
 extern u8 gLobbyRowScenarios[8];
@@ -337,7 +337,6 @@ void select_room_status_route(NetFrontWork *w) {
 }
 
 s32 RoomSearch_SettleCursor(u8, u8);
-void RoomSearch_UpdateRanges(void);
 void RoomSearch_StepChoice(u8);
 void cycle_scenario_choices(NetFrontWork *);
 
@@ -605,6 +604,94 @@ void RoomJoin_EnterText();
 void func_005AE130();
 void check_room_scenario_matches();
 void check_room_mode_compat();
+
+#define gNetAreaList gNetAreaList_StructDecl
+#include "netwk_arealist.h"
+#undef gNetAreaList
+#include "arealist_decls.h"
+
+/* Sets each list's range from its length, then lets the chosen place of each list narrow the range and place of the
+   lists it links to.
+   File 1 JP/US + File 2 only.
+   match: static, and above RoomSearch_StepChoice: the compiler then knows this function when it builds that one
+   and keeps v0 free there before the calls (every temporary one register up); as an ordinary function, 17
+   instructions of RoomSearch_StepChoice differ. RoomEntryScreen_Run, higher in this file, calls it too.
+   File 1 JP/US + File 2 only. */
+static void RoomSearch_UpdateRanges(void) {
+    s32 i;
+    s32 k;
+    u8 last;
+    u8 lo;
+    u8 hi;
+    NetAreaList *a;
+    u8 cur;
+    u8 row;
+    u8 count;
+
+    for (i = 0; i < 32; i++) {
+        a = &((NetAreaList *)gNetAreaList)[i];
+        a->lo = 0;
+        last = a->count - 1;
+        if ((s8)last < 0) {
+            last = 0;
+        }
+        a->hi = last;
+    }
+    for (i = 0; i < D_005FFF94[0]; i++) {
+        a = &((NetAreaList *)gNetAreaList)[i];
+        cur = a->cur;
+        if ((count = a->linkCount[cur]) != 0) {
+            for (k = 0; k < count; k++) {
+                lo = a->link[cur][k].lo;
+                hi = a->link[cur][k].hi;
+                row = a->link[cur][k].row;
+                /* match: the linked list is reached through the table each time; through a pointer to it the
+                   count, the link row and the cursor's address take each other's registers */
+                ((NetAreaList *)gNetAreaList)[row].lo = lo;
+                ((NetAreaList *)gNetAreaList)[row].hi = hi;
+                if (((NetAreaList *)gNetAreaList)[row].cur < lo) {
+                    ((NetAreaList *)gNetAreaList)[row].cur = lo;
+                } else if (hi < ((NetAreaList *)gNetAreaList)[row].cur) {
+                    ((NetAreaList *)gNetAreaList)[row].cur = hi;
+                }
+            }
+        }
+    }
+}
+
+/* Moves the cursor of list n one place left or right, keeping it between its range's ends.
+   File 1 JP/US + File 2 only. */
+void RoomSearch_StepChoice(u8 n) {
+    s32 k;
+    u8 c;
+    u8 lov;
+    u8 hiv;
+    u8 *cur;
+
+    k = n * 0x14A8;
+    cur = &D_005FFFDA[k];
+    c = *cur;
+    lov = D_005FFFDB[k];
+    hiv = D_005FFFDC[k];
+
+    if (D_005FFFD8[k] != 0) {
+        if (input_pressed(0x40004) != 0) {
+            c--;
+            if ((s8)c < (s32)lov) {
+                c = hiv;
+            }
+            request_bank12_sound_by_event(0);
+        } else if (input_pressed(0x80008) != 0) {
+            c++;
+            if ((s8)c > hiv) {
+                c = lov;
+            }
+            request_bank12_sound_by_event(0);
+        }
+    }
+    *cur = c;
+    RoomSearch_UpdateRanges();
+}
 
 /* Runs the joining step the front end's third byte names: 0 the chosen room's page, 1 the scenario list, 2 the
    next page, 3 entering the room, 4 a message, 5 the scenario file check, 6 the mode check; File 2 adds two more

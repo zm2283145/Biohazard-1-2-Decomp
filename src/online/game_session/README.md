@@ -112,10 +112,9 @@ Built into GAME.BIN, NETAQ.BIN. A file whose name ends in `_f1` or `_f2` is for 
 | `receive_session_packets` | Receives once: marks the host's table once, then handles what the library reports: 1 packets (each handed to its sender's work, stopping if one cannot be), 4 a ... |
 | `process_received_messages` | Takes one queued block for each of the nine senders (aqwork[0..8]) and hands it on: with mode 1 whole, to dispatch_received_control_channel, else its data (8 ... |
 | `enqueue_outgoing_net_message` | Queues a message on a channel (1-9): a 0x10-byte head and the message |
+| `func_007D4B30` | File 2's version of build_play_statistics (func_007D4B30): fills the summary sent for the tally at gSystemSave |
 | `build_play_statistics` | Fills the summary sent for the tally at gSystemSave: totals, percentages and the best (lowest nonzero) time of each of the first 16 records |
 | `get_result_text_line` | Writes line `n` of the text of the results at r: walks the records, counting each one's lines, until the line is reached; an unknown record kind gives an empty ... |
-
-Drafts that do not match the game yet: `func_007D4B30`.
 
 ### [lb_by89_f1.c](lb_by89_f1.c)
 

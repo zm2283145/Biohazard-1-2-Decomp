@@ -138,7 +138,7 @@ game	00549610	145	Coll_Grid0CellsOnSegment	C
 game	00549860	52	Coll_IsBlockedOnGrid0	C	549610 549930
 game	00549930	58	Coll_CellTriangleBlocksSegment	C	5E6050 5491E0 5E61E0
 game	00549A20	100	Hit_TestSegmentSphere	C	
-game	00549BB0	186	find_segment_sphere_boundary_point_with_additional_admission_margin_candidate	left	
+game	00549BB0	186	find_segment_sphere_boundary_point_with_additional_admission_margin_candidate	C	
 game	00549EA0	744	func_00549EA0	left	549860 549BB0 549A20 54B520 636990 578300 5785B0 548D80 548E40 548DF0 5419D0
 game	0054AA40	59	step_toward_point	C	
 game	0054AB30	633	func_0054AB30	left	54AA40 549BB0 54B520 636990 578300 5785B0 548D80 548E40 548DF0
@@ -176,7 +176,7 @@ game	0054F340	316	Char_WalkToSpotThenHoldMotionWithFlag	C	635970 635920 5A4490 5
 game	0054F830	66	request_actor_bone_offset_child_resource64_with_callback580230_candidate	C	620DB0
 game	0054F940	98	Eff_SpawnBoneFollow65	C	620B70 621600 560400 620C50
 game	0054FAD0	72	Eff_StepBoneFollow65Children	C	620DA0 5E5BC0
-game	0054FBF0	312	update_child_resource65_delay_follow_and_detach_work_candidate	left	621540 620530 560080 560430 54FAD0 6214C0
+game	0054FBF0	312	update_child_resource65_delay_follow_and_detach_work_candidate	C	621540 620530 560080 560430 54FAD0 6214C0
 game	005500D0	82	update_camera_adjusted_effect	C	621540 620530 620ED0 6214C0
 game	00550220	416	func_00550220	C	540700 590B40
 game	005508A0	276	Zone_PlaceActorAtKind1Pose	C	540CC0
@@ -452,7 +452,7 @@ game	00562AB0	47	ItemPlace_PutBack	C	562520 561050
 game	00562B70	31	ItemObj_GetTypeFlags	C	583D60
 game	00562BF0	36	test_resource_contact_actor_selector_and_expected_boolean_candidate	C	
 game	00562C80	99	Item_CanTake	C	651300 583EA0 5C14C0
-game	00562E10	62	publish_actor_resource_contact_candidate_and_height_band_candidate	left	562BF0 540120 562C80
+game	00562E10	62	publish_actor_resource_contact_candidate_and_height_band_candidate	C	562BF0 540120 562C80
 game	00562F10	149	ItemObj_Update	C	651300 581560 5621E0 562390
 game	00563170	60	activate_delayed_resource_instance_only_at_exact_zero_counter_candidate	C	561270 5614B0
 game	00563260	2	actor_action_three_default_zero_stub	C	
@@ -864,7 +864,7 @@ game	00587FC0	126	Job_RollRandomScenarioChoices	C	5405F0 5403E0 588E30
 game	005881C0	83	tick_record_selected_transition_channel	C	589C20 540CC0 64E600 64EC30 5405F0 588E30
 game	00588310	34	Job_SpawnEffectsOnPlayer	C	5ACD50 588E30
 game	005883A0	16	set_flag28_only_for_scenario23	C	5403E0
-game	005883E0	100	Job_SpawnEffectOnRoomPlayers	left	620DA0
+game	005883E0	100	Job_SpawnEffectOnRoomPlayers	C	620DA0
 game	00588570	44	Job_SetPlayerFlagAfterRandomDelay	C	588E30 5405F0
 game	00588620	21	consume_inventory_content34C2	C	5842A0 588E30
 game	00588680	35	Job_RunKind1ZoneForLocalPlayer	C	551950 5910F0 588E30
@@ -889,7 +889,7 @@ game	00589C20	28	test_selected_player_BA0_mask20000	C	589C90
 game	00589C90	22	test_selected_control_lock_byte_or_player_BA0_mask80000_candidate	C	
 game	00589CF0	127	Job_StepPromptWait	C	589B70 58EB70 574ED0 574C10 574C00 574F30 5405F0 588E30
 game	00589EF0	48	admit_flag68_timer_callback	C	588E30 58A880
-game	00589FB0	232	render_registered_timer_digits_or_pulsing_status_glyph_candidate	left	58A350
+game	00589FB0	232	render_registered_timer_digits_or_pulsing_status_glyph_candidate	C	58A350
 game	0058A350	53	emit_timer_sprite	C	
 game	0058A430	107	tick_item_ui_mode_three_confirmation_and_bounded_flag_publication_candidate	C	589B70 574ED0 574F30 574E70 540CC0 6AE910 540970 5400C0 588E30
 game	0058A5E0	131	update_item_text_task	C	589B70 574ED0 574F30 574E70 6AB9D0 540CC0 5400C0 588E30
@@ -966,13 +966,13 @@ game	00590D90	216	func_00590D90	left	590BF0 595710 595AE0 593FA0 5960A0
 game	005910F0	25	dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate	C	
 game	00591160	1041	collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate	left	5406B0 5C4260 590B40 5400A0 540700 583F10 540F40 540ED0 540100 64F3F0 540E10 593920
 game	005921B0	202	Zone_StartDoorWalkFromKind1	left	593920
-game	005924E0	141	admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate	left	
+game	005924E0	141	admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate	C	
 game	00592720	112	DoorZone_TouchPrompt	C	593920
 game	005928E0	62	Zone_MarkUsedAndFlagPlayer	C	
 game	005929E0	974	Zone_OnDoorTouched	left	5406B0 5C4260 590B40 5400A0 540700 583F10 540F40 540ED0 540100 64F3F0 540E10 593920
 game	00593920	37	set_missing_session_flag	C	5403E0
 game	005939C0	145	Zone_SetFlagOnEntry	left	5403E0 5405F0 540120
-game	00593C10	226	collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate	left	5403E0 5405F0 584090 5C4260 540100 5C14C0 5842A0
+game	00593C10	226	collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate	C	5403E0 5405F0 584090 5C4260 540100 5C14C0 5842A0
 game	00593FA0	14	reset_collision_proxy_type_five_contact_status_fields_candidate	C	
 game	00593FE0	205	Zone_ShowMessageOnEntry	left	540A10 5409E0 588D30 5409B0 540970 5403E0 5405F0 540120 58EB70
 game	00594320	294	Zone_StartReactionOnTouch	C	
@@ -1096,7 +1096,7 @@ game	005A0570	51	Leechman_UpdatePulses	C
 game	005A0640	48	admit_cached_steering_target_inside_five_hundred_and_update_distance_band	C	
 game	005A0700	7	Char_StartStepF	C	
 game	005A0720	40	choose_record_interaction_substate_or_prepare_route_relocation	C	6A2080 5A0BD0
-game	005A07C0	257	service_record_route_substates_waits_point_progress_and_pose_transitions	left	6A1ED0 6A1F80 6A2D30 6A2080 5A0D00 5CD130 576CC0 5A0DD0 576E30 5A1000 5403E0 5A1100 5A0BD0 6A20A0 6A20F0 6A2240
+game	005A07C0	257	service_record_route_substates_waits_point_progress_and_pose_transitions	C	6A1ED0 6A1F80 6A2D30 6A2080 5A0D00 5CD130 576CC0 5A0DD0 576E30 5A1000 5403E0 5A1100 5A0BD0 6A20A0 6A20F0 6A2240
 game	005A0BD0	74	prepare_route_cursor	C	5CD380 5CD130 577180 5770F0
 game	005A0D00	49	admit_route_node_progress_from_numeric_node_and_scenario_flag_mask	C	
 game	005A0DD0	55	lookup_route_point_progress_byte	C	5403E0
@@ -1173,7 +1173,7 @@ game	005A6460	114	Char_LerpBreathNodes	C
 game	005A6630	57	set_head_node_height_by_mode	C	
 game	005A6720	70	Model_AdjustRootY	C	
 game	005A6840	89	select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class	left	55D060
-game	005A69B0	286	select_actor_resource_pose_motion_and_secondary_channel_pair_candidate	left	5A4490 5A3FB0 55CB90 55CB30
+game	005A69B0	286	select_actor_resource_pose_motion_and_secondary_channel_pair_candidate	C	5A4490 5A3FB0 55CB90 55CB30
 game	005A6E30	110	Char_StepDirectionalPose	C	543410 55CE10 55CB30 55C3D0
 game	005A6FF0	204	Char_GetStrideFrame	left	5A42B0 5A40D0
 game	005A7320	75	Char_TakeStepMove	C	
@@ -1390,7 +1390,7 @@ game	005B9670	85	Effect_SpawnSurfaceEffectAtBone	C	5E5B40 5B97D0
 game	005B97D0	48	Effect_SpawnSurfaceEffect	C	620DB0 5BA250
 game	005B9890	70	Effect_GetSpawnPoint	C	6215A0
 game	005B99B0	294	func_005B99B0	left	620530 5E5B40 620DB0 5BA250
-game	005B9E50	254	func_005B9E50	left	620530 5E5B40 620DB0 5BA250
+game	005B9E50	254	Eff_UpdatePlayerWaterSplash	C	620530 5E5B40 620DB0 5BA250
 game	005BA250	21	Effect_SetDefaultTint	C	621770
 game	005BA2B0	56	func_005BA2B0	C	5BA390 64F600
 game	005BA390	129	Game_ClearAllSubsystems	C	638BE0 651040 687E90 560880 551DB0 5A9740 590B60 5A74C0 6AC300 6200C0 543580 588A80 543C80 67ED70 601F60 543D00 67B520 6631B0 651DF0 651E10 5BBF30
@@ -1428,10 +1428,10 @@ game	005BBF30	17	Msg_ClearQueue	C
 game	005BBF80	37	MsgPlay_UpdateActors	C	5E9220 638790
 game	005BC020	23	Players_RunTransition	C	
 game	005BC080	45	Players_FinishFaces	C	64A530 5E9390
-game	005BC140	185	Msg_BeginNext	left	5BF6E0 5C05B0 5BAD50 5BC690 5BC430
+game	005BC140	185	Msg_BeginNext	C	5BF6E0 5C05B0 5BAD50 5BC690 5BC430
 game	005BC430	152	Msg_LoadResources	C	5BCEA0 5BCD80 5903A0 681540 5907A0 64A670 5BB250 5BB2D0 5BF950 5A74C0 546E30 64A6F0
 game	005BC690	78	Msg_ReleaseForNext	C	5BAFB0 651040 687E90 551DB0 5A9740 590B60 5A74C0 6AC300 6200C0 543580 543C80 5A9C70
-game	005BC7D0	264	func_005BC7D0	left	6201F0 5C05B0 5BAFB0 5BB0C0 64A670
+game	005BC7D0	264	Msg_ReleaseSceneResources	C	6201F0 5C05B0 5BAFB0 5BB0C0 64A670
 game	005BCBF0	97	MsgPlay_End	C	5BC7D0 5BB710
 game	005BCD80	72	Msg_LoadEventFile	C	5C08C0
 game	005BCEA0	245	Msg_LoadShown	C	5BD4C0 5BD280
@@ -1510,7 +1510,7 @@ game	005C3610	187	sequence_selected_resource_disassociation_request_reply_and_ac
 game	005C3900	19	guard_mode_seven	C	5C0F30 5C2470
 game	005C3950	2	func_005C3950	C	
 game	005C3960	194	move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate	C	
-game	005C3C70	329	pickup_confirmation_ui_service	left	6AE420 6AC490 6AE410 6AE930 5C5FB0 5C3950 64E360 651300 5C1E20
+game	005C3C70	329	pickup_confirmation_ui_service	C	6AE420 6AC490 6AE410 6AE930 5C5FB0 5C3950 64E360 651300 5C1E20
 game	005C41A0	48	func_005C41A0	C	6AC490 6AE930
 game	005C4260	3	clear_gameplay_ui_owner_gate_and_close_candidate	C	6AE930
 game	005C4270	98	Char_UseItem	C	583140 5C1430 5C15E0
@@ -3660,7 +3660,7 @@ game	00683D50	13	request_position_sound_with_scenario_slot_byte_or_event_half_ca
 game	00683D90	257	task_swing_door_slot	C	5436F0 5A7A60
 game	006841A0	211	task_slide_door_slot_along_z	left	5A7A60 5436F0
 game	006844F0	67	tick_spk_text_task	C	687BD0 687B60 5436F0
-game	00684600	201	tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate	left	5A7A60 5436F0
+game	00684600	201	tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate	C	5A7A60 5436F0
 game	00684930	207	tick_delayed_ten_channel_matrix_curve_task_and_conditional_commit_candidate	C	5A7A60 5436F0
 game	00684C70	212	tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate	C	5A7A60 5436F0
 game	00684FC0	37	bind_actor_or_common_spk_subtables	C	
@@ -4042,7 +4042,7 @@ game	006A20A0	20	test_record_route_flag	C
 game	006A20F0	82	start_enemy_set_route	C	6A1ED0 6A1F80 6A2D30 602EA0 5CD380 5CD130 577270
 game	006A2240	60	initialize_record_route_work	C	5CD380 5CD130 6A2010 5773B0
 game	006A2330	40	initialize_record_route_work_phase_from_flags_candidate	C	6A2080 6A2870
-game	006A23D0	289	advance_record_route_work_phase_and_select_next_segment_candidate	left	6A1ED0 6A2080 6A2D30 6A2010 5CD130 576CC0 6A29D0 6A2BE0 6A2AB0 6A2870 6A20A0 6A20F0 6A1F80 6A2240
+game	006A23D0	289	advance_record_route_work_phase_and_select_next_segment_candidate	C	6A1ED0 6A2080 6A2D30 6A2010 5CD130 576CC0 6A29D0 6A2BE0 6A2AB0 6A2870 6A20A0 6A20F0 6A1F80 6A2240
 game	006A2860	4	clear_record_route_cursor_and_publish_ff_candidate	C	576DA0
 game	006A2870	86	initialize_record_route_from_integer_xyz	C	6A1ED0 6A2860 6A1F80 6A2D30 5CD380 5CD130 6A2010 5774D0
 game	006A29D0	53	poll_enemy_set_door_gate	C	5CCE40 551BA0 551BE0 6A2040
@@ -4430,7 +4430,7 @@ game	006C7B30	492	Job_RunSevenStopLiftMenu	C	588E30 6AE930 551950 637BD0 540CC0 
 game	006C82E0	2	Job_ClearViaTableEntry	C	588E30
 game	006C82F0	156	Job_BlinkModelPairs	C	551690
 game	006C8560	725	Job_RunLightPuzzle	C	5A7AF0 5A7AB0 551690 5A79E0 574C00 574ED0 574F30 574C10 5405F0 5403E0 588E30
-game	006C90C0	193	Job_MoveRoomLift	left	634640 5403E0 588E30
+game	006C90C0	193	Job_MoveRoomLift	C	634640 5403E0 588E30
 game	006C93D0	45	Zone_StartKind1ForPlayer	C	6AE930 551950 5405F0 5910F0
 game	006C9490	38	Job_SpawnEffectTripleList	C	5AE470 588E30
 game	006C9530	203	Task_RunCodeEntryWithHint	C	589C90 58EBC0 540CC0 58EB70 574ED0 6C9A60 574C10 574F30 574C00 574D30 5400E0 6C9AE0 6C98C0 6C9860 5403E0
@@ -10210,7 +10210,7 @@ netwk	00552BA0	21	read_profile_record_byte_one_when_valid	C	552A60
 netwk	00552C00	14	resolve_profile_label_record	C	552A60
 netwk	00552C40	8	read_profile_blob_signed_mode_byte	C	552A60
 netwk	00552C60	8	read_session_selection_count	C	
-netwk	00552C80	104	choose_session_variant_avoiding_previous_choices_candidate	left	540BD0 1ADEF0
+netwk	00552C80	104	Session_PickVariant	C	540BD0 1ADEF0
 netwk	00552E20	23	resolve_current_selection_entry	C	
 netwk	00552E80	10	read_first_selection_entry_signed_byte	C	
 netwk	00552EB0	69	classify_member_field	C	107D08 107B50
@@ -10254,7 +10254,7 @@ netwk	00555800	6	sk_skb_exec	C
 netwk	00555820	6	sk_skb_kill	C	
 netwk	00555840	4	sk_kbd_act_exec	C	
 netwk	00555850	3	sk_kbd_act_kill	C	
-netwk	00555860	116	palette_ng_sub	left	
+netwk	00555860	116	palette_ng_sub	C	
 netwk	00555A30	67	palette_ng_sub2	C	555860 554260 555B60
 netwk	00555B40	8	sk_disp_palette_set	C	
 netwk	00555B60	21	sk_daisyo_check	C	
@@ -10880,7 +10880,7 @@ netwk	00572D30	352	DlgInput_Draw	C	576240 572B30 56C9C0 56C930 56C790 10AE98 107
 netwk	005732B0	2	BsCursorTrans	C	576340
 netwk	005732C0	46	DlgPointer_Create	C	576160
 netwk	00573380	22	DlgPointer_Update	C	
-netwk	005733E0	500	DlgPointer_Draw	left	576240 57ABD0 577E20 10ABB8 576900
+netwk	005733E0	500	DlgPointer_Draw	C	576240 57ABD0 577E20 10ABB8 576900
 netwk	00573BB0	2	BsDialogTrans	C	576340
 netwk	00573BC0	40	DlgBox_Create	C	576160
 netwk	00573C60	122	DlgBox_Update	C	
@@ -11306,7 +11306,7 @@ netwk	005962B0	42	ncm_center_x	C	596240
 netwk	00596360	226	ncm_str_disp_sub	C	10AA28 107D08 596210 10AFD0 1B5F60 1B5F90 1B5FA0 1B6180 10AD00 1B6310 10A570
 netwk	005966F0	92	draw_help_page	C	1B5F40 5962B0 596360
 netwk	00596860	92	draw_short_help_page	C	1B5F40 5962B0 596360
-netwk	005969D0	177	draw_menu_page_lines	left	5962B0 1B5F40 1B5F60 1B5F90 1B5FA0 1B6180
+netwk	005969D0	177	draw_menu_page_lines	C	5962B0 1B5F40 1B5F60 1B5F90 1B5FA0 1B6180
 netwk	00596CA0	15	start_net_screens	C	107D08 599930
 netwk	00596CE0	38	run_net_screens	C	596CA0 596D90 58D6E0
 netwk	00596D80	2	func_00596D80	C	
@@ -11380,7 +11380,7 @@ netwk	0059A770	2	FAskRom_Close	C
 netwk	0059A780	30	FAskRom_Read	C	107B50
 netwk	0059A800	28	FAskRom_Write	C	107B50
 netwk	0059A870	67	FAskRom_Seek	C	
-netwk	0059A980	182	func_0059A980	left	107D08
+netwk	0059A980	182	func_0059A980	C	107D08
 netwk	0059AC60	52	disp_select	C	59AD30 5A24D0 59ADD0 5A08C0
 netwk	0059AD30	39	current_makedisp	C	5A1CD0 5A1F50
 netwk	0059ADD0	9	first_makedisp	C	5A1F50
@@ -11403,12 +11403,12 @@ netwk	0059B7E0	20	srch_ucode	C
 netwk	0059B830	13	getbit	C	
 netwk	0059B870	11	g2jodo	C	
 netwk	0059B8A0	72	test_character_pair_class_against_owned_compressed_bitset	C	59B870 59B830
-netwk	0059B9C0	131	setu_end	left	59B870
+netwk	0059B9C0	131	setu_end	C	59B870
 netwk	0059BBD0	57	dic_open	C	59DB20 59DB30 59DC70 59DB80 59DE90 59DC40 59E720
 netwk	0059BCC0	25	dic_close	C	59DD60 59E770 59E3C0 59DB80
 netwk	0059BD30	124	func_0059BD30	C	10B338 59BF20 59F0B0 59C160 59E440
 netwk	0059BF20	143	main_snssyn	C	59E010 59E0E0 59E2F0 59E130 59E1A0 59DA70
-netwk	0059C160	71	set_synref	left	59C280 59C2E0
+netwk	0059C160	71	set_synref	C	59C280 59C2E0
 netwk	0059C280	24	exist_synref	C	
 netwk	0059C2E0	13	next_wd	C	
 netwk	0059C320	80	dic_getsyn	C	10B338 59C460 59F250 59C160 59E440
@@ -11492,7 +11492,7 @@ netwk	0059EF00	34	upd_record	C	59F4E0
 netwk	0059EF90	70	tmp_touroku	C	59E940 59DA70 59EB70 59E6D0 59E8D0 59E890 59ED80 59E8E0 59EE30
 netwk	0059F0B0	102	tmp_snssyn	C	59E860 59E1A0 59DA70 59EB70
 netwk	0059F250	65	tmp_getsyn	C	59E860 59DA70 59EB70
-netwk	0059F360	68	shift_temp	left	59EBB0 59E8E0 10B338 59E940 59E6D0
+netwk	0059F360	68	shift_temp	C	59EBB0 59E8E0 10B338 59E940 59E6D0
 netwk	0059F470	3	update_nowtmp	C	
 netwk	0059F480	23	setkbuflen	C	59F610
 netwk	0059F4E0	30	setkbuf	C	59F610
@@ -11507,7 +11507,7 @@ netwk	0059F800	245	henkan	C	59FD00 59FDA0 5A0470 5A2D30 5A2FD0 5A0840 5A0EF0 59F
 netwk	0059FBE0	43	func_0059FBE0	C	
 netwk	0059FC90	26	func_0059FC90	C	5A0D90
 netwk	0059FD00	40	func_0059FD00	C	5A0960
-netwk	0059FDA0	332	func_0059FDA0	left	5A39E0 5A3A00 5A39C0 5A3A20 5A26D0 5A03E0 5A2710 5A2720 59BD30 59D6F0 5A02D0 5A0390 59C320
+netwk	0059FDA0	332	func_0059FDA0	C	5A39E0 5A3A00 5A39C0 5A3A20 5A26D0 5A03E0 5A2710 5A2720 59BD30 59D6F0 5A02D0 5A0390 59C320
 netwk	005A02D0	48	build_base_chain	C	5A2AB0
 netwk	005A0390	17	append_base_chain_to_slot_word4	C	
 netwk	005A03E0	35	append_literal_base_with_all_ones_key	C	5A2AB0 5A0390
@@ -11666,7 +11666,7 @@ netwk	005A74C0	48	kbd_insert	C	10AE98 10AD00 10A8F8
 netwk	005A7580	11	sk_yn_check	C	
 netwk	005A75B0	24	sk_set_yn_kigou_f	C	5A7580
 netwk	005A7610	19	sk_yn_kigou_func	C	5556C0 5BE590 5BE610 1B6F00
-netwk	005A7660	389	kbd_disp_input	left	1B5F40 10AE98 5BF430 10B338 1B5F90 542D50 1B5F60 1B5F80 1B6180 554BB0 10AD00
+netwk	005A7660	389	kbd_disp_input	C	1B5F40 10AE98 5BF430 10B338 1B5F90 542D50 1B5F60 1B5F80 1B6180 554BB0 10AD00
 netwk	005A7C80	3	Lb_mix_init_member	C	5A8470
 netwk	005A7C90	18	open_chat_line_on_key	C	543F50
 netwk	005A7CE0	157	run_chat_line	C	107D08 5557E0 553470 1B70B0 555770 553820 10AE98 560AF0 555780 5A8E20 543D20 1B6F00
@@ -11679,7 +11679,7 @@ netwk	005A8490	111	ChatLog_SetLineColour	C	542D50 10ABB8
 netwk	005A8650	274	ChatWindow_DrawRows	C	542D70 5A7FF0 5A80E0 5A8490 542BF0 542D50 10AE98
 netwk	005A8AA0	32	alloc_chat_row_marker_cbs	C	548050
 netwk	005A8B20	49	update_chat_row_markers	C	5432C0
-netwk	005A8BF0	117	mask_dictionary_terms	left	10AE98 10B548
+netwk	005A8BF0	117	mask_dictionary_terms	C	10AE98 10B548
 netwk	005A8DD0	19	Text_CensorEntry	C	107D08 5A8BF0
 netwk	005A8E20	38	Chat_CanSend	C	10AE98 5A8BF0
 netwk	005A8EC0	41	enter_screen_mode	C	555780 547940 5BC4A0 5BC460
@@ -11733,7 +11733,7 @@ netwk	005ACCE0	125	RoomSearch_EditText	C	5557E0 553470 553820 5A8E20 555780
 netwk	005ACEE0	122	Room_Make	C	54ECE0 107D08 556620 10AD00 55AE60 55B230 5B1820 54ED00
 netwk	005AD0D0	98	RoomSearch_SettleCursor	C	
 netwk	005AD260	68	RoomSearch_UpdateRanges	C	
-netwk	005AD370	68	RoomSearch_StepChoice	left	543D20 1B6F00 5AD260
+netwk	005AD370	68	RoomSearch_StepChoice	C	543D20 1B6F00 5AD260
 netwk	005AD480	81	cycle_scenario_choices	C	543D20 1B6F00
 netwk	005AD5D0	43	dispatch_room_join_frontend_seven_phases	C	5AD680 5AD980 5ADDF0 5AE130 5AC220 5AE300 5AE450
 netwk	005AD680	191	func_005AD680	C	5B16C0 107D08 540B80 10AD00 550EC0 54ECE0 55B4C0 54ED00 55C0C0 55B990 55BA20
@@ -13093,7 +13093,7 @@ nethttp	006C1580	39	get_content_length	C	6C4BF8 6C0408 6C4D10
 nethttp	006C1620	196	read_headers	C	6C49F8 6C1340 6CA7F8 6C1190 6C0338 6C6050 6C0340
 nethttp	006C1930	175	parse_keep_alive	C	10AE98 6C0408 6C03B0 10AA28 6C4B90
 nethttp	006C1BF0	102	hashed_recv	C	6C6050 6C0338
-nethttp	006C1D88	974	read_response	left	6CA7C0 6C1620 6C0340 6CA7F8 6C7180 6C0448 6C4B90 6C1930 6C14E0 6C1580 6C0330 107B50 6C0338 6C6050 6C1190 10AA28 6C0408 6C1BF0 6CA830 6C0350 6C05F8
+nethttp	006C1D88	974	read_response	C	6CA7C0 6C1620 6C0340 6CA7F8 6C7180 6C0448 6C4B90 6C1930 6C14E0 6C1580 6C0330 107B50 6C0338 6C6050 6C1190 10AA28 6C0408 6C1BF0 6CA830 6C0350 6C05F8
 nethttp	006C2CC0	20	check_state	C	
 nethttp	006C2D10	94	transaction	C	6C0588 1C7850 6C06B8 6C0330 6C0CA0 6C0EA0 6CA7F8 6C10D0 6C1D88 6C2CC0 6C0B68
 nethttp	006C2E88	115	sceHTTPRequest	C	6CBC50 1141B0 114170 6CA7F8 6CA7C0 114160 114180 6C2D10
@@ -14315,7 +14315,7 @@ nethttp	00704C08	75	rsa_sign_ASN1_OCTET_STRING_cb	C	6D0F88 6F5DF0 6EFF58 6E4230 
 nethttp	00704D38	90	rsa_verify_ASN1_OCTET_STRING_cb	C	6F5DF0 6E4230 6EFF58 6F6218 6D0FA8 107AB8 6D0540 107D08 6EFFA8
 nethttp	00704EA0	3	SHA1_Setup	C	
 nethttp	00704EB0	25	SHA1_Init	C	
-nethttp	00704F18	369	SHA1_Update	left	
+nethttp	00704F18	369	SHA1_Update	C	
 nethttp	007054E0	67	SHA1_Transform	C	
 nethttp	007055F0	328	sha1_block	C	
 nethttp	00705B10	189	SHA1_Final	C	

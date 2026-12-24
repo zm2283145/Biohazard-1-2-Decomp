@@ -90,7 +90,10 @@ s32 func_006AF1D0(s8 *step, s32 unused, void *arg2, void *arg3, s32 limit) {
         break;
     case 11:
         *step = 15;
-        D_0024B50C = func_006CA128(handle, D_0024B508);
+        /* match: the game loads the unset local from its stack slot, so it lived in memory: proven from its code.
+           Read here through a cast of its own address, the smallest form that does it (lead ruling 2026-12-24);
+           the original's spelling (a cast, a union or a volatile) is not known. */
+        D_0024B50C = func_006CA128(*(s32 *)&handle, D_0024B508);
         if (D_0024B50C < 0) {
             *step = 99;
         }

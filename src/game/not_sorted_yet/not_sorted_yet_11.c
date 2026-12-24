@@ -329,3 +329,88 @@ void Job_Unhook(s32 a) {
     }
     memset(h, 0, sizeof(JobHook));
 }
+
+#ifdef VERSION_F1
+extern s16 D_0048BF18[];
+void emit_timer_sprite(s8 col, s8 pic, u32 color);
+void flSetRenderState(s32 state, s32 val);
+void SetFilterMode(s32 mode);
+
+void render_registered_timer_digits_or_pulsing_status_glyph_candidate(Job *unused) {
+    Job *j = gJobHooks[1].j;
+    u32 tex;
+    s32 v;
+    s32 min;
+    s32 sec;
+    s32 cs;
+
+    if (j != NULL && gJobHooks[1].unk0 != 0) {
+        tex = rescache_lookup_current(0x2500);
+        flSetRenderState(0x6C, 1);
+        set_blend_mode(4, 5);
+        flReloadTexture(1, &tex);
+        flSetRenderState(4, tex);
+        SetFilterMode(0);
+        if (!BIT_TEST(D_0048AC10, j->args[4])) {
+            v = (BIT_TEST(D_0048AC10, j->args[3]) == 0) ? j->args[0] : j->args[1];
+            if (v >= 8) {
+                return;
+            }
+            min = D_0048BF18[v] / 1800;
+            sec = (D_0048BF18[v] % 1800) / 30;
+            cs = ((D_0048BF18[v] % 30) * 100) / 30;
+            if (min > 99) {
+                min = 99;
+            }
+            if (min < 0) {
+                min = 0;
+            }
+            if (sec > 59) {
+                sec = 59;
+            }
+            if (sec < 0) {
+                sec = 0;
+            }
+            if (cs > 99) {
+                cs = 99;
+            }
+            if (cs < 0) {
+                cs = 0;
+            }
+            emit_timer_sprite(0, min / 10, 0xC0FFFFFF);
+            emit_timer_sprite(1, min % 10, 0xC0FFFFFF);
+            emit_timer_sprite(2, 10, 0xC0FFFFFF);
+            emit_timer_sprite(3, sec / 10, 0xC0FFFFFF);
+            emit_timer_sprite(4, sec % 10, 0xC0FFFFFF);
+            emit_timer_sprite(5, 10, 0xC0FFFFFF);
+            emit_timer_sprite(6, cs / 10, 0xC0FFFFFF);
+            emit_timer_sprite(7, cs % 10, 0xC0FFFFFF);
+        } else {
+            u32 color;
+
+            if ((s8)j->unk5 == 0) {
+                j->unkC += 0x10;
+                if (j->unkC > 0xFF) {
+                    j->unk5 = 1;
+                    j->unkC = 0xFF;
+                }
+            } else {
+                j->unkC -= 0x10;
+                if (j->unkC < 0) {
+                    j->unk5 = 0;
+                    j->unkC = 0;
+                }
+            }
+            color = (j->unkC << 24) | 0x00E01010;
+            j->unkC += *(s16 *)j->unkE;
+            if (j->unkC & 0x100) {
+                *(s16 *)j->unkE = -*(s16 *)j->unkE;
+                j->unkC += *(s16 *)j->unkE;
+            }
+            emit_timer_sprite(0, 11, color);
+        }
+        flSetRenderState(0x6C, 0);
+    }
+    gJobHooks[1].unk0 = 0;
+}
+#endif
