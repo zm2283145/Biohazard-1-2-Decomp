@@ -13,9 +13,17 @@ Built into GAME.BIN, SUBMAIN.BIN. A file whose name ends in `_f1` or `_f2` is fo
 | [flags_and_messages/](flags_and_messages) | Event flags, and asking for a line of text | 36 |
 | [game_setup/](game_setup) | Starting a game, loading and releasing models, messages | 57 |
 | [messages/](messages) | Messages (the cutscenes that play when players change rooms): loading, playing and their actors | 29 |
-| [room_change/](room_change) | Changing rooms, and the results screen | 68 |
+| [room_change/](room_change) | Changing rooms, and the results screen | 73 |
 
 ## Files here
+
+### [door_zones.c](door_zones.c)
+
+| Function | What it does |
+|---|---|
+| `has_bit` | Tells whether a word of door flags has a door's bit |
+| `Zone_OnDoorTouched` | Works out what a door without another side does when someone touches it: the character's action, whether the door opens, and where the character stands |
+| `collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate` | Works out what a door between two rooms does when someone steps up to it: like Zone_OnDoorTouched, but the lock is changed on both sides, and a player who ... |
 
 ### [record_log.c](record_log.c)
 

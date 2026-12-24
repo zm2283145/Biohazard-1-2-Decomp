@@ -51,7 +51,7 @@ Built into NETHTTP.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 | [scehttp_http_status_has_no_body.c](scehttp_http_status_has_no_body.c) | Both games | `must_without_content` |
 | [scehttp_http_status_is_redirect.c](scehttp_http_status_is_redirect.c) | Both games | `check_state` |
 | [scehttp_mem.c](scehttp_mem.c) | Both games | `xcalloc`, `pool_init`, `sceHTTPInitMemory`, `pool_malloc`, `pool_realloc` and 8 more |
-| [scehttpauth.c](scehttpauth.c) | Both games | `cvthex`, `digest_skey`, `digest_entity`, `digest_response`, `addlist` and 7 more |
+| [scehttpauth.c](scehttpauth.c) | Both games | `cvthex`, `digest_skey`, `digest_entity`, `digest_response`, `addlist` and 8 more |
 | [scehttpauth_basic.c](scehttpauth_basic.c) | Both games | `sceHTTPSetBasicAuth` |
 | [scehttpauth_parse.c](scehttpauth_parse.c) | Both games | `sceHTTPParseAuth`, `sceHTTPParseAuthInfo`, `sceHTTPVerifyAuthInfo` |
 | [scehttpauth_setdigest.c](scehttpauth_setdigest.c) | Both games | `sceHTTPSetDigestAuth` |

@@ -235,4 +235,12 @@ Drafts that do not match the game yet: `record_local_actor_resource_recipe`.
 |---|---|
 | `Item_FindCombine` | Finds how items a and b combine: returns the kind, with its argument in arg, or 0 |
 
+### [item_pair_action_f1.c](item_pair_action_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `classify_ordered_resource_pair_deferred_action_and_reorder_id_bytes_candidate` | What comes of combining the items in two slots, when it takes an action of the character's: 0 nothing, 0xFF it can't be done now (the item to fill is full, ... |
+
 Made by `tools/signs.py`.

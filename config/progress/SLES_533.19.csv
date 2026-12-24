@@ -15,7 +15,7 @@ address,size,name,source
 0x5ae1d0,432,,
 0x5ae380,640,,
 0x5ae600,976,,
-0x5ae9d0,7552,,
+0x5ae9d0,7548,Job_RunCountdownPuzzle,src/game/not_sorted_yet/room_puzzle_jobs_f2.c
 0x5b0750,768,,
 0x5b0a50,592,,
 0x5b0ca0,1280,,
@@ -630,7 +630,7 @@ address,size,name,source
 0x5e28f0,288,Eff_StepBoneFollow65Children,src/game/not_sorted_yet/eff_spawn_bone_follow65_f2.c
 0x5e2a10,1184,,
 0x5e2eb0,328,update_camera_adjusted_effect,src/game/not_sorted_yet/not_sorted_yet_31_f2.c
-0x5e3000,1776,,
+0x5e3000,1764,func_00550220,src/game/not_sorted_yet/not_sorted_yet_51.c
 0x5e36f0,272,,
 0x5e3800,1120,,
 0x5e3c60,416,Zone_PlaceActorAtLift,src/game/not_sorted_yet/not_sorted_yet_8.c
@@ -1480,7 +1480,7 @@ address,size,name,source
 0x62d5c0,592,,
 0x62d810,448,DoorZone_TouchPrompt,src/game/not_sorted_yet/not_sorted_yet_31_f2.c
 0x62d9d0,256,,
-0x62dad0,3872,,
+0x62dad0,3864,Zone_OnDoorTouched,src/game/game_flow/door_zones.c
 0x62e9f0,148,set_missing_session_flag,src/game/not_sorted_yet/trigger_zones.c
 0x62ea90,592,,
 0x62ece0,904,collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,src/game/not_sorted_yet/trigger_zone_item_checks.c
@@ -1488,7 +1488,7 @@ address,size,name,source
 0x62f0b0,1008,,
 0x62f4a0,1176,Zone_StartReactionOnTouch,src/game/not_sorted_yet/trigger_zones.c
 0x62f940,240,Script_CheckCharacterCondition,src/game/not_sorted_yet/not_sorted_yet_41_f2.c
-0x62fa30,2336,,
+0x62fa30,2332,Zone_StartInteractionForCharacter,src/game/scripts/start_zone_interaction.c
 0x630350,76,Zone_SetRoomBitOnEntry,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x6303a0,208,Zone_PlayCenterSound,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x630470,8,CollisionProxy_DoNothingForType10,src/game/not_sorted_yet/not_sorted_yet_28_f2.c
@@ -2523,7 +2523,7 @@ address,size,name,source
 0x68ee40,2064,,
 0x68f650,3824,,
 0x690540,656,,
-0x6907d0,212,func_005E8410,src/game/rooms/collision/collision.c
+0x6907d0,212,Coll_GrowPushBox,src/game/rooms/collision/collision.c
 0x6908b0,464,,
 0x690a80,32,,
 0x690aa0,3032,GammaHunter_PlayMotionEvents,src/game/enemies/gamma_hunter/motion_sounds.c

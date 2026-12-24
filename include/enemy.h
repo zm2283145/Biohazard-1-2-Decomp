@@ -113,14 +113,13 @@ typedef struct {
     u8 always;          /* 0x26: placed whatever the scenario */
     u8 unk27[2];
     u8 unk29;
-    u8 hiddenStep;           /* 0x2A: (hidden enemies) the step of action 5 + 1; 0 not hidden. Told to the other
-                                players */
+    union { u8 hiddenStep; u8 owner; }; /* 0x2A */
     union { u8 scripted; u8 unk2B; };  /* 0x2B: Enemy.scripted */
     u8 unk2C;
     union { u8 groupNumber; u8 unk2D; };  /* 0x2D: its number among the rows that share flag */
     union { u8 released; u8 unk2E; };  /* 0x2E: a waiting enemy may start */
     union { u8 params[10]; u8 unk2F[10]; };  /* 0x2F: Enemy.params */
-    u8 unk39;
+    union { u8 scriptStep; u8 unk39; };
     union { s8 routeGroup; u8 unk3A; };  /* 0x3A: Enemy.routeGroup */
     union {
         struct {
@@ -354,10 +353,10 @@ typedef struct Enemy {
     u8 unkC67[1];
     f32 unkC68;                      /* 0xC68 / 0xC84 */
     u8 unkC6C[4];
-    ThingVec4 unkC70;                /* 0xC70 / 0xC8C: a quaternion: how posture turns it */
+    union { ThingVec4 postureQuat; ThingVec4 unkC70; }; /* 0xC70 / 0xC8C */
     u8 unkC80;                       /* 0xC80 / 0xC9C */
     u8 unkC81;
-    u8 unkC82;                       /* 0xC82 / 0xC9E: 1 each frame it is hidden and out of play */
+    union { u8 skipRootMotion; u8 unkC82; }; /* 0xC82 / 0xC9E */
     u8 targetHidden;                 /* 0xC83 / 0xC9F: its target is out of view */
     s8 unkC84;                       /* 0xC84 / 0xCA0 */
     u8 unkC85;                       /* 0xC85 / 0xCA1 */
@@ -396,8 +395,8 @@ typedef struct Enemy {
     s16 slideHeading;                /* 0xCBE / 0xCD6: the heading to restore */
     s16 slideTurn;                   /* 0xCC0 / 0xCD8: per frame */
     u8 slideAct[4];                  /* 0xCC2 / 0xCDA: act to restore */
-    s16 unkCC6;                      /* 0xCC6 / 0xCDE */
-    s16 unkCC8;                      /* 0xCC8 / 0xCE0 */
+    union { s16 slideTimer0; s16 unkCC6; }; /* 0xCC6 / 0xCDE */
+    union { s16 slideTimer1; s16 unkCC8; }; /* 0xCC8 / 0xCE0 */
     u8 unkCCA[1];
     u8 slideBlock;                   /* 0xCCB / 0xCE3: nonzero blocks a slide for the giant spider and scissortail */
     u8 color[4];                     /* 0xCCC / 0xCE4: r, g, b, opacity */

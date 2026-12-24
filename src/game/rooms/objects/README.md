@@ -8,6 +8,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [grid_constrain_move_f1.c](grid_constrain_move_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `constrain_xz_movement_by_room_grid_footprint_and_bounded_slide_candidate` | Holds a character's move from one place to another against the objects of the room, and gives where it ends |
+
 ### [objects.c](objects.c)
 
 | Function | What it does |

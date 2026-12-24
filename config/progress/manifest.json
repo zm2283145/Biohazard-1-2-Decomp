@@ -1,5 +1,5 @@
 {
-  "inputs": "4fac64ca5541d27a45ac440eb2d989b36fa47121b6d58e2737eb5923ec7a696e",
+  "inputs": "4764415da298a12e274fa7acc30531439deb56c33ef483b7d174e57c082e73bb",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "3c4a05affba28936d7cc80ce902f1d0a6cc83334b5f3818934349a9fae404f2d",
-    "audit": "5c26056f003a24d1ba7f3fbe4eddf3caf8a84015087c26519e348adae735dd6c",
+    "report": "0c42c7c05e2ba428c6de3771935986cd7c5c39033feb176ccd5d99b56ac2e082",
+    "audit": "1d5e0226988cb76a6e1ba51c9205eb1ca619898b1db12e27da645fefb415fa10",
     "tables": {
       "main": [
         {
@@ -46682,10 +46682,9 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "ResultScreen_DrawPlayersDifficulty",
           "address": 7383920,
-          "size": 32
+          "size": 24
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -46969,22 +46968,19 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate",
           "address": 7386048,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate",
           "address": 7386080,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate",
           "address": 7386112,
-          "size": 368
+          "size": 360
         },
         {
           "source": "src/menus/in_game/game_const_tables_f1.c",
@@ -50648,10 +50644,9 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Job_RunThreePieces",
           "address": 7397728,
-          "size": 48
+          "size": 44
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f1.c",
@@ -81621,8 +81616,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "51bf362b4c473cab3baea4c5f006de0ee0043b166c34f3bcb386c9cbbd2f66ac",
-    "audit": "c1ef9e27ce95f803173d73a35b92d09e9d10627f080702365d96b08231b2d579",
+    "report": "4813970e95aa40d64359920f80ea63d5967a028f1dd437d94c074fc8546897a0",
+    "audit": "04b302c9f83cc4f1a182aece3410c63c9109f17ca9d98cd42d816f6014fb191b",
     "tables": {
       "main": [
         {
@@ -139125,10 +139120,9 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "ResultScreen_DrawPlayersDifficulty",
           "address": 7677424,
-          "size": 32
+          "size": 24
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -142274,10 +142268,9 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_RunCountdownPuzzle",
           "address": 7689232,
-          "size": 48
+          "size": 36
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",

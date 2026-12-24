@@ -788,15 +788,11 @@ extern u32 D_00709C60[];
 extern u32 D_00709C90[];
 extern u32 D_00709E90[];
 extern u32 D_00709ED0[];
-extern u32 D_0070AB70[];
 extern u32 D_0070B240[];
 extern u32 D_0070B270[];
 extern u32 D_0070B2A0[];
 extern u32 D_0070B360[];
 extern u32 D_0070B390[];
-extern u32 D_0070B3C0[];
-extern u32 D_0070B3E0[];
-extern u32 D_0070B400[];
 extern u32 D_0070B590[];
 extern u32 D_0070B5B0[];
 extern u32 D_0070B770[];
@@ -806,7 +802,6 @@ extern u32 D_0070BA20[];
 extern u32 D_0070BA80[];
 extern u32 D_0070DBD0[];
 extern u32 D_0070E080[];
-extern u32 D_0070E160[];
 extern u32 D_0070E190[];
 
 #endif

@@ -139,12 +139,12 @@ game	00549860	52	Coll_IsBlockedOnGrid0	C	549610 549930
 game	00549930	58	Coll_CellTriangleBlocksSegment	C	5E6050 5491E0 5E61E0
 game	00549A20	100	Hit_TestSegmentSphere	C	
 game	00549BB0	186	find_segment_sphere_boundary_point_with_additional_admission_margin_candidate	C	
-game	00549EA0	744	func_00549EA0	left	549860 549BB0 549A20 54B520 636990 578300 5785B0 548D80 548E40 548DF0 5419D0
+game	00549EA0	744	Hit_SweepLine	C	549860 549BB0 549A20 54B520 636990 578300 5785B0 548D80 548E40 548DF0 5419D0
 game	0054AA40	59	step_toward_point	C	
-game	0054AB30	633	func_0054AB30	left	54AA40 549BB0 54B520 636990 578300 5785B0 548D80 548E40 548DF0
+game	0054AB30	633	Hit_SweepBall	C	54AA40 549BB0 54B520 636990 578300 5785B0 548D80 548E40 548DF0
 game	0054B520	38	Coll_GetPairKind	C	
-game	0054B5C0	619	func_0054B5C0	left	549860 6BDEA0 54B520 636990 578300 5785B0 548D80 548E40 548DF0
-game	0054BF70	994	constrain_xz_movement_by_room_grid_footprint_and_bounded_slide_candidate	left	67E490 67E570 67D8B0 67DA50 67E790
+game	0054B5C0	619	Hit_SweepAngle	C	549860 6BDEA0 54B520 636990 578300 5785B0 548D80 548E40 548DF0
+game	0054BF70	994	constrain_xz_movement_by_room_grid_footprint_and_bounded_slide_candidate	C	67E490 67E570 67D8B0 67DA50 67E790
 game	0054CF00	145	Coll_Grid1CellsOnSegment	C	
 game	0054D150	132	Coll_FindNearestTriHit	C	5491E0
 game	0054D360	48	Coll_AnyTriangleBlocksSegment	C	5491E0
@@ -964,19 +964,19 @@ game	00590BF0	49	Zone_Alloc	C
 game	00590CC0	49	Zone_Free	C	
 game	00590D90	216	func_00590D90	left	590BF0 595710 595AE0 593FA0 5960A0
 game	005910F0	25	dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate	C	
-game	00591160	1041	collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate	left	5406B0 5C4260 590B40 5400A0 540700 583F10 540F40 540ED0 540100 64F3F0 540E10 593920
+game	00591160	1041	collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate	C	5406B0 5C4260 590B40 5400A0 540700 583F10 540F40 540ED0 540100 64F3F0 540E10 593920
 game	005921B0	202	Zone_StartDoorWalkFromKind1	left	593920
 game	005924E0	141	admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate	C	
 game	00592720	112	DoorZone_TouchPrompt	C	593920
 game	005928E0	62	Zone_MarkUsedAndFlagPlayer	C	
-game	005929E0	974	Zone_OnDoorTouched	left	5406B0 5C4260 590B40 5400A0 540700 583F10 540F40 540ED0 540100 64F3F0 540E10 593920
+game	005929E0	974	Zone_OnDoorTouched	C	5406B0 5C4260 590B40 5400A0 540700 583F10 540F40 540ED0 540100 64F3F0 540E10 593920
 game	00593920	37	set_missing_session_flag	C	5403E0
 game	005939C0	145	Zone_SetFlagOnEntry	left	5403E0 5405F0 540120
 game	00593C10	226	collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate	C	5403E0 5405F0 584090 5C4260 540100 5C14C0 5842A0
 game	00593FA0	14	reset_collision_proxy_type_five_contact_status_fields_candidate	C	
 game	00593FE0	205	Zone_ShowMessageOnEntry	left	540A10 5409E0 588D30 5409B0 540970 5403E0 5405F0 540120 58EB70
 game	00594320	294	Zone_StartReactionOnTouch	C	
-game	005947C0	574	Zone_StartInteractionForCharacter	left	588D30 5403E0 5405F0 540CC0
+game	005947C0	574	Zone_StartInteractionForCharacter	C	588D30 5403E0 5405F0 540CC0
 game	005950C0	19	Zone_SetRoomBitOnEntry	C	6850F0
 game	00595110	52	Zone_PlayCenterSound	C	
 game	005951E0	2	collision_proxy_type_ten_empty_original	C	
@@ -1503,7 +1503,7 @@ game	005C2370	2	func_005C2370	C
 game	005C2380	59	start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate	C	5C0F30 5C11E0 635920 64C620
 game	005C2470	196	handle_selected_resource_self_or_near_actor_use_with_slot_cleanup_candidate	left	583EA0 5C0F30 635920 64C620 634F10 5C1270 5C15E0 582220 5C0E20 619760 5C4260
 game	005C2780	111	sequence_selected_resource_pre_action_then_actor_substate_three_e_candidate	C	5C0F30 5561A0 635920 64C620
-game	005C2940	513	classify_ordered_resource_pair_deferred_action_and_reorder_id_bytes_candidate	left	583E30 583EA0 5C0F30 584800
+game	005C2940	513	classify_ordered_resource_pair_deferred_action_and_reorder_id_bytes_candidate	C	583E30 583EA0 5C0F30 584800
 game	005C3150	281	handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate	left	583880 5C2940 635920 64C620 581560 5823A0 6B99B0 5C15E0
 game	005C35C0	19	func_005C35C0	C	6AEF10 6B98C0
 game	005C3610	187	sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate	C	5C0F30 581560 635920 64C620 64E360 5810E0 61AE30 5C4EE0
@@ -1660,10 +1660,10 @@ game	005CECA0	362	GamePhase_ScenarioEnd	C	5CF250 5CE710
 game	005CF250	442	GamePhase_ScenarioEndOnline	C	5CE710 5CEB60 5CEBF0 5CEBC0
 game	005CF940	57	ResultScreen_LoadPictures	C	6AB4E0
 game	005CFA30	51	ResultScreen_Init	C	5CF940
-game	005CFB00	537	func_005CFB00	left	5D2170 5D04B0 5D0D10 5D15C0 5D1940
+game	005CFB00	537	ResultScreen_RunOnline	C	5D2170 5D04B0 5D0D10 5D15C0 5D1940
 game	005D0370	78	ResultScreen_DrawFrame	C	5D1B20 6B9420
-game	005D04B0	536	func_005D04B0	left	5D0370 5D1B20 5D20E0 5D2050 5D1FF0
-game	005D0D10	553	func_005D0D10	left	5D0370 5D1B20 5D20E0 5D2050 5D1FF0
+game	005D04B0	536	ResultScreen_DrawPlayersPage	C	5D0370 5D1B20 5D20E0 5D2050 5D1FF0
+game	005D0D10	553	ResultScreen_DrawPlayersDifficulty	C	5D0370 5D1B20 5D20E0 5D2050 5D1FF0
 game	005D15C0	222	ResultScreen_DrawStatsPage	C	5D0370 5D1B20 5D2050 636540 6AB9D0
 game	005D1940	120	ResultScreen_DrawEventList	C	5D0370 5D1B20 5D2050 5D1F70
 game	005D1B20	140	ScreenSprites_Draw	C	
@@ -1911,10 +1911,10 @@ game	005E61E0	7	convert_collision_header_to_type_bit	C
 game	005E6200	90	query_actor_rotated_probe_and_dynamic_two_bit_state_candidate	C	5494C0
 game	005E6370	26	get_collision_header_dynamic_two_bit_state_candidate	C	
 game	005E63E0	427	query_swept_sphere_grid_and_collect_contacts_candidate	left	5E51F0 5E5040 5E5490 5E6050 5E6A90 5E7280
-game	005E6A90	507	func_005E6A90	left	5E55D0 5E57F0
-game	005E7280	959	func_005E7280	left	5E8180 5E8410
-game	005E8180	163	func_005E8180	left	
-game	005E8410	53	func_005E8410	C	
+game	005E6A90	507	Coll_SphereVsTriangle	C	5E55D0 5E57F0
+game	005E7280	959	Coll_ResolveHits	C	5E8180 5E8410
+game	005E8180	163	Coll_PushOutVector	left	
+game	005E8410	53	Coll_GrowPushBox	C	
 game	005E84F0	65	Coll_AddObjectTriangle	C	
 game	005E8600	5	func_005E8600	C	
 game	005E8620	736	GammaHunter_PlayMotionEvents	C	578DB0
@@ -2248,7 +2248,7 @@ game	00606430	28	Thing_TurnBy	C
 game	006064A0	22	Actor_TurnTowardPoint	C	606430
 game	00606500	3045	Enemy_WriteMessage	C	60E700 605BA0 60E940 60EB40
 game	006094A0	59	Enemy_PublishNetMessage	C	64FD50
-game	00609590	4152	decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate	left	60E9D0 60E830 60D670 60F1E0 60F200 60D780 605A10 605D80 577EE0 602250 578910 554600 60EE50 60EF90 551550 60F230 5CD370 60F260 60DD00 60F290 602EA0
+game	00609590	4152	decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate	C	60E9D0 60E830 60D670 60F1E0 60F200 60D780 605A10 605D80 577EE0 602250 578910 554600 60EE50 60EF90 551550 60F230 5CD370 60F260 60DD00 60F290 602EA0
 game	0060D670	66	Enemy_FindActiveOfSet	C	
 game	0060D780	38	Enemy_SetTargetById	C	
 game	0060D820	231	Enemy_SavesActionInSet	C	
@@ -4329,7 +4329,7 @@ game	006BCAA0	136	get_shape_point	C
 game	006BCCC0	140	build_hit_shape	C	6BCAA0
 game	006BCEF0	47	test_sphere_overlap	C	
 game	006BCFB0	142	test_capsule_sphere_overlap	C	
-game	006BD1F0	692	test_capsule_capsule_overlap	left	6BDD20 6BDCC0
+game	006BD1F0	692	test_capsule_capsule_overlap	C	6BDD20 6BDCC0
 game	006BDCC0	21	scale_push_to_depth	C	
 game	006BDD20	51	find_closest_point_on_segment	C	
 game	006BDDF0	42	get_push_past_sphere	C	
@@ -4439,7 +4439,7 @@ game	006C98C0	104	CodeEntry_EditDigitsAndWriteGlyphs	C	6C9A60 574C00 574D30
 game	006C9A60	30	CodeEntry_WriteGlyphs	C	
 game	006C9AE0	45	Job_ReleaseCameraAndPlayerFlag	C	540CC0 5405F0 588E30
 game	006C9BA0	53	signal_category_nine_variant	C	5405F0 588E30
-game	006C9C80	744	tick_actor_category_ten_three_condition_model_reveal_sequence_candidate	left	551690 5403E0 58EB70 543800 58EBC0
+game	006C9C80	744	Job_RunThreePieces	C	551690 5403E0 58EB70 543800 58EBC0
 game	006CA820	72	Job_StepPairVerticalCurve	C	543800 551690 5403E0 588E30
 game	006CA940	695	tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate	left	589C90 540CC0 58EB70 551690 5A79E0 574C00 5403E0 5405F0 574F30 574C10 5A7A60 543800 58EBC0 588E30
 game	006CB420	381	Job_PickOneOfTwoModels	C	589C90 540CC0 58EB70 574C00 551690 5405F0 543800 5403E0 58EBC0 588E30
@@ -13183,7 +13183,7 @@ nethttp	006C7A90	79	parseb	C	10AE98 6C0408 6C03B0 6C4B90 6C4970
 nethttp	006C7BD0	53	addvec	C	6CA7C0 6CA830
 nethttp	006C7CA8	25	freevec	C	6CA7F8
 nethttp	006C7D10	440	parse	C	10AE98 6C0408 6C03B0 10AA28 6C4B90 6C4970 6C7BD0 6CA7F8 6C7CA8
-nethttp	006C83F0	310	parsei	left	10AE98 6C0408 6C03B0 10AA28 6C4B90 6C4970 6CA7F8
+nethttp	006C83F0	310	parsei	C	10AE98 6C0408 6C03B0 10AA28 6C4B90 6C4970 6CA7F8
 nethttp	006C88C8	38	sceHTTPFreeAuthList	C	6CA7F8 6C7CA8
 nethttp	006C8960	104	sceHTTPParseAuth	C	6C4B90 6C4BF8 107D08 6C7A90 6C7D10 6C79B8 6C88C8
 nethttp	006C8B00	225	sceHTTPSetDigestAuth	C	6C4AC0 10A570 6C74E0 6C7688 6C7710 6C39F8 6CA7F8 6C3BB0

@@ -16,7 +16,7 @@ Built into the main executable, NETWK.BIN, NETHTTP.BIN, NETDNAS.BIN, the disc ch
 | [libdev/](libdev) | The vector units' debug access | 50 |
 | [libdma/](libdma) | Moving data by DMA | 31 |
 | [libgraph/](libgraph) | The graphics synthesiser | 23 |
-| [libhttp/](libhttp) | Sony's web pages library (HTTP) | 180 |
+| [libhttp/](libhttp) | Sony's web pages library (HTTP) | 181 |
 | [libipu/](libipu) | The image processing unit | 7 |
 | [libkernl/](libkernl) | The PlayStation 2 kernel: threads, interrupts, modules, files | 301 |
 | [libmc/](libmc) | Memory cards | 10 |

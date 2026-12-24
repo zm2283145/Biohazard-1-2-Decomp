@@ -96,7 +96,7 @@ Drafts that do not match the game yet: `Char_FindThingInView`.
 | `Char_StepAlwaysZero` | Always answers no (the entry of a step table that has nothing to do) |
 | `Char_TryZoneOrIdleAction` | Tells whether a player's character started a zone action or an idle action |
 
-Drafts that do not match the game yet: `constrain_xz_movement_by_room_grid_footprint_and_bounded_slide_candidate`, `query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate`, `Npc_WayStand`, `Char_GetStrideFrame`, `Zone_Trigger`.
+Drafts that do not match the game yet: `query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate`, `Npc_WayStand`, `Char_GetStrideFrame`, `Zone_Trigger`.
 
 ### [eff_spawn_bone_follow65_f1.c](eff_spawn_bone_follow65_f1.c)
 
@@ -1060,8 +1060,6 @@ Drafts that do not match the game yet: `CollisionProxy_LoadRoomRecords`.
 | `CodeEntry_WriteCellsWithLetters` | Fills the four cells of the code line: the selected one in the highlight style, each with the glyph code of its digit (digits from 10 up use the second table) |
 | `Job_GiveEventToPlayer` | A job that decides which player an event belongs to and sets the event and player flags for that player; then, if another player is still in the game in room ... |
 
-Drafts that do not match the game yet: `Zone_OnDoorTouched`.
-
 ### [not_sorted_yet_35_f2.c](not_sorted_yet_35_f2.c)
 
 **File 2 only.**
@@ -1264,9 +1262,27 @@ Drafts that do not match the game yet: `apply_ordered_action_two_control_resourc
 | `Job_PlaySoundWhenFlagSet` | A job that waits for event flag 15 (bit 0x8000 of word 0), plays sound 56 once and ends |
 | `Job_WalkPlayerOutOfRoom` | Job: walks our player out of this room |
 
-Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_WatchRoomCounterWithBurstsB`, `Zone_StartInteractionForCharacter`.
+Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_WatchRoomCounterWithBurstsB`.
 
 ### [room_model_lift.c](room_model_lift.c)
+
+### [room_puzzle_jobs_f1.c](room_puzzle_jobs_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_RunThreePieces` | The puzzle of the three pieces: shows each piece in its place once its event flag is set, or sets that flag and shows it when a player has just put it there |
+
+Drafts that do not match the game yet: `Job_RunDialPuzzle`.
+
+### [room_puzzle_jobs_f2.c](room_puzzle_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_RunCountdownPuzzle` | Runs a room's counting puzzle: a digit shows how many are left, and when none are, a sound plays, the round's event flag goes up (0x2D, then 0x2E) and its ... |
 
 ### [shot_step_drop_below_floor.c](shot_step_drop_below_floor.c)
 
@@ -1331,7 +1347,7 @@ Drafts that do not match the game yet: `SoundSource_BoxContainsPoint`.
 | `Zone_CreateKind86` | Makes a zone of kind 0x86 from a copy of a footprint and two heights; NULL when no zone is free |
 | `Zone_StartReactionOnTouch` | Decides how a player or enemy that touches a room object's zone (kinds 2, 4, 5 and 6; kind 3 does nothing) reacts: ladder or door route when motionKind is ... |
 
-Drafts that do not match the game yet: `Zone_LoadRoomZones`, `create_type84_proxy`, `Zone_SetFlagOnEntry`, `Zone_ShowMessageOnEntry`, `collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate`.
+Drafts that do not match the game yet: `Zone_LoadRoomZones`, `create_type84_proxy`, `Zone_SetFlagOnEntry`, `Zone_ShowMessageOnEntry`.
 
 ### [variant_e_motion_chain.c](variant_e_motion_chain.c)
 

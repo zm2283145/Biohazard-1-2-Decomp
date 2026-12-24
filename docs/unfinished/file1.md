@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-182 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+165 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -24,8 +24,6 @@ Hit shapes and damage.
 | `push_players_behind_wall` | `game` 006BE610 | 81 | [draft](../../src/game/combat/hit_shapes/push_walls.c#L80) | Holds the players back from the wall at actor wall->obj: a player with y below -870 is moved to 200 units before the actor's z when it has got past that point |
 | `resolve_directed_angular_volume_contact_point_candidate` | `game` 006BDEA0 | 274 | [overlap_tests.c](../../src/game/combat/hit_shapes/overlap_tests.c) | Its name says: resolve directed angular volume contact point |
 | `resolve_body_overlap` | `game` 006BC150 | 297 | [draft](../../src/game/combat/hit_shapes/actor_pushing.c#L104) | Finds the registered actor of the kinds in `mask` that actor o (registered as entry i, with hit shape `shape`) overlaps most, and pushes the pair apart (push\_actor\_pair\_apart) when o is a character, ... |
-| `test_capsule_capsule_overlap` | `game` 006BD1F0 | 692 | [draft](../../src/game/combat/hit_shapes/overlap_tests.c#L136) | Tests capsule A against capsule B (their radii added): returns 1 when they overlap, and writes in `push` the move that takes B out of A, as the draft below computes it |
-| `func_00549EA0` | `game` 00549EA0 | 744 | [hit_shapes_margin.c](../../src/game/combat/hit_shapes/hit_shapes_margin.c) | Called by query\_owner\_bound\_segment\_against\_scene\_and\_actor\_regions\_with\_contact\_effects\_candidate, query\_owner\_bound\_segment\_with\_actor\_region\_margin\_and\_scene\_effects\_candidate. Calls ... |
 
 ## Game: effects
 
@@ -79,9 +77,6 @@ Starting a game, changing rooms, event flags, record points, the results.
 | `Msg_RunThingMoves` | `game` 005BE4C0 | 248 | [draft](../../src/game/game_flow/messages/message_frame.c#L144) | Each frame of a message: runs the moves of the things that are due now |
 | `Msg_ReserveCharacters` | `game` 005C00E0 | 308 | [draft](../../src/game/game_flow/messages/message_actors_f1.c#L48) | When a message starts: reserves and sets up the characters its entries ask for (by id, or from the listed players) and tells the game which ids are taken |
 | `func_005BF950` | `game` 005BF950 | 336 | [event_messages.c](../../src/game/game_flow/game_setup/event_messages.c) | Called by Msg\_LoadResources. Calls Msg\_ReserveCharacters, Msg\_ReleasePlayerModels, publish\_actor\_category\_model\_variant\_and\_pose\_dirty\_bytes |
-| `func_005D04B0` | `game` 005D04B0 | 536 | [results_f1.c](../../src/game/game_flow/room_change/results_f1.c) | Called by func\_005CFB00. Calls ResultScreen\_DrawFrame, ScreenSprites\_Draw, ResultScreen\_DrawPictureCursor |
-| `func_005CFB00` | `game` 005CFB00 | 537 | [results_f1.c](../../src/game/game_flow/room_change/results_f1.c) | Called by GamePhase\_ShowResultsOnline. Calls ResultScreen\_CountEntries, ResultScreen\_DrawStatsPage, ResultScreen\_DrawEventList |
-| `func_005D0D10` | `game` 005D0D10 | 553 | [results_f1.c](../../src/game/game_flow/room_change/results_f1.c) | Called by func\_005CFB00. Calls ResultScreen\_DrawFrame, ScreenSprites\_Draw, ResultScreen\_DrawPictureCursor |
 
 ## Game: items
 
@@ -94,11 +89,10 @@ Items in the room and in the inventory.
 | `handle_selected_resource_self_or_near_actor_use_with_slot_cleanup_candidate` | `game` 005C2470 | 196 | [item_actions_4.c](../../src/game/items/item_actions/item_actions_4.c) | Its name says: handle selected resource self or near actor use with slot cleanup |
 | `apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate` | `game` 005C4400 | 204 | [draft](../../src/game/items/item_actions/item_actions_5.c#L161) | Combines the room item `item` with the carried item `held`. `mode` 0 is our own character's request and 1 another player's |
 | `swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate` | `game` 005C4B00 | 248 | [item_actions_7.c](../../src/game/items/item_actions/item_actions_7.c) | Its name says: swap owned resource contents with peer claims and authority reporting |
-| `handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate` | `game` 005C3150 | 281 | [item_actions_4.c](../../src/game/items/item_actions/item_actions_4.c) | Its name says: handle selected resource pair immediate recipe or deferred action and cleanup |
+| `handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate` | `game` 005C3150 | 281 | [item_pair_action_f1.c](../../src/game/items/inventory/item_pair_action_f1.c) | Its name says: handle selected resource pair immediate recipe or deferred action and cleanup |
 | `tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate` | `game` 00682230 | 281 | [draft](../../src/game/items/items_2.c#L31) | Its name says: tick owned weapon instance six parts six wmd channels and matrices |
 | `consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate` | `game` 005C5560 | 329 | [item_actions.c](../../src/game/items/item_actions/item_actions.c) | Its name says: consume actor content one nine eight with parameterized instance paths |
 | `consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate` | `game` 005C4FB0 | 363 | [item_actions.c](../../src/game/items/item_actions/item_actions.c) | Its name says: consume current actor resource with cross room and parameterized instance paths |
-| `classify_ordered_resource_pair_deferred_action_and_reorder_id_bytes_candidate` | `game` 005C2940 | 513 | [item_actions_4.c](../../src/game/items/item_actions/item_actions_4.c) | Its name says: classify ordered resource pair deferred action and reorder id bytes |
 
 ## Game: not sorted yet
 
@@ -106,7 +100,7 @@ Code whose place nobody has worked out yet.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `Npc_WayStand` | `game` 0058C380 | 78 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1408) | Way 0 (standing about): after two frames, a character not busy with something (actions 3-5, 7) goes back to standing |
+| `Npc_WayStand` | `game` 0058C380 | 78 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1125) | Way 0 (standing about): after two frames, a character not busy with something (actions 3-5, 7) goes back to standing |
 | `select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class` | `game` 005A6840 | 89 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_13.c#L1080) | Its name says: select admitted response motion avoiding previous candidate from direction and impact class |
 | `apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate` | `game` 005427C0 | 134 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_51.c#L1132) | Fills a part of a joint effect from the effect's track at `index` (counted from 1): its position (with the effect's own offset), colour, angles and scale, pushed toward the camera unless the part ... |
 | `Zone_SetFlagOnEntry` | `game` 005939C0 | 145 | [draft](../../src/game/not_sorted_yet/trigger_zones.c#L692) | A zone of kind 3 that a character steps into: sets an event flag or a player flag that the zone names, and optionally shows a message, for the characters it is meant for |
@@ -116,7 +110,7 @@ Code whose place nobody has worked out yet.
 | `Job_WatchRoomCounterWithBurstsA` | `game` 005711F0 | 181 | [draft](../../src/game/not_sorted_yet/place_actor_from_scene_record.c#L355) | A job that watches one of the room's counters |
 | `tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candidate` | `game` 00589770 | 186 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_13.c#L990) | Job: asks for timed claim args[0] for our player (it waits, code 5); once it is ours, sets the character's standing place and heading from the spot args[1] (its part's matrix and the offset ... |
 | `Zone_StartDoorWalkFromKind1` | `game` 005921B0 | 202 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_51.c#L819) | Hands the character standing in a door's zone its door: the door's id, motion, facing and where to start; for this machine's own character it also notes the room it goes to, and raises the zone's ... |
-| `Char_GetStrideFrame` | `game` 005A6FF0 | 204 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1659) | The frame a switch to motion (0x2003, 0x2005, 0x2010, 0x2013) starts on, keeping the stride's phase from the current one; else Char\_MapFrameToMotion's |
+| `Char_GetStrideFrame` | `game` 005A6FF0 | 204 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1376) | The frame a switch to motion (0x2003, 0x2005, 0x2010, 0x2013) starts on, keeping the stride's phase from the current one; else Char\_MapFrameToMotion's |
 | `Zone_ShowMessageOnEntry` | `game` 00593FE0 | 205 | [draft](../../src/game/not_sorted_yet/trigger_zones.c#L763) | A zone of kind 5 that a character steps into: shows its message (picked by a flag, an item or an event, per character, or one of a run counted by visits), forces a room camera when the zone names ... |
 | `Char_FindThingInView` | `game` 0062D700 | 209 | [draft](../../src/game/not_sorted_yet/character_common_work.c#L87) | The nth enemy in o's view, nearest first, or NULL. It has to be up and about (0xC94 bit 0 clear), within range, at most 300 above and 100 below, in sight, and within half of fov of o's heading: by ... |
 | `Enemy_RunKnockbacks` | `game` 00577870 | 212 | [draft](../../src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c#L195) | Runs an enemy's two knockbacks (a push that fades out), with their strengths in defs |
@@ -129,22 +123,15 @@ Code whose place nobody has worked out yet.
 | `apply_ordered_action_two_control_resource_target_and_repeat_timing_policy` | `game` 00555210 | 256 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_51.c#L358) | The standing ready-weapon action of a player: takes the weapon out, starts the aim, the fire or the reload from the buttons, and counts down the repeat delay |
 | `spawn_category_selected_effect8f_and_seeded90_cloud_candidate` | `game` 005AF890 | 256 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_14.c#L232) | A smoke cloud on a character: effect 0x8F at model node 10 (kind 0 owners) or the node D\_006D7E10 gives its kind (kind 2, at that entry's size), with a light there, and a number of puffs of effect ... |
 | `Job_AskThreeChoicesThenReply` | `game` 00545050 | 266 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_27.c#L349) | A job that asks a three-answer question |
-| `Zone_Trigger` | `game` 005ABBE0 | 268 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1834) | Sets off the trigger zone that a character or enemy of the given kind steps into at a position (the first by its order number, within 200 units below to its bottom); r is the reach for the round zones |
-| `query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate` | `game` 0054DB30 | 271 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1169) | As Coll\_NearestTriangleHitWithRadius over the first grid's cells along from-to, the 2 by 2 cells round `to` (the quarter it is in picks which, when r is under a cell) and the objects' triangles; ... |
+| `Zone_Trigger` | `game` 005ABBE0 | 268 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1551) | Sets off the trigger zone that a character or enemy of the given kind steps into at a position (the first by its order number, within 200 units below to its bottom); r is the reach for the round zones |
+| `query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate` | `game` 0054DB30 | 271 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L886) | As Coll\_NearestTriangleHitWithRadius over the first grid's cells along from-to, the 2 by 2 cells round `to` (the quarter it is in picks which, when r is under a cell) and the objects' triangles; ... |
 | `tick_channel_gated_actor_pose_action_with_retained_cleanup_phase_candidate` | `game` 00589320 | 275 | [not_sorted_yet_13.c](../../src/game/not_sorted_yet/not_sorted_yet_13.c) | Its name says: tick channel gated actor pose action with retained cleanup phase |
 | `construct_two_link_constraint_frames` | `game` 005A5740 | 279 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_2.c#L1715) | (angle goes in f12 wherever it is listed; listed third, callers load it first, as the original does) |
 | `Char_ApplyMotionRef` | `game` 005A4890 | 289 | [draft](../../src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c#L1521) | Starts motion reference m on a character: sets its move per frame and the motions of its tracks |
 | `integrate_type7_local_displacement_apply_two_contact_queries_and_throttle_sound` | `game` 0055E580 | 309 | [not_sorted_yet_27.c](../../src/game/not_sorted_yet/not_sorted_yet_27.c) | Its name says: integrate type7 local displacement apply two contact queries and throttle sound |
 | `SoundSource_BoxContainsPoint` | `game` 00543F60 | 412 | [draft](../../src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c#L457) | Tells whether a point (10 units up) is inside a sound source's box (eight corners, tested face by face) |
 | `select_interaction_response_code_from_actor_policy_and_contact_candidate` | `game` 00575E40 | 475 | [not_sorted_yet_14.c](../../src/game/not_sorted_yet/not_sorted_yet_14.c) | Its name says: select interaction response code from actor policy and contact |
-| `Zone_StartInteractionForCharacter` | `game` 005947C0 | 574 | [draft](../../src/game/not_sorted_yet/place_actor_from_scene_record.c#L636) | Starts what a zone of a given kind asks of the character that steps into it: kinds 3 and 4 start a timed job; kinds 2, 13, 14, 26, 27, 31, 33 and 34 aim the character at the zone (some also set ... |
-| `func_0054B5C0` | `game` 0054B5C0 | 619 | [collision_and_npc_movement.c](../../src/game/not_sorted_yet/collision_and_npc_movement.c) | Called by query\_owner\_bound\_angular\_contact\_volume\_with\_scene\_length\_clipping\_candidate. Calls Coll\_IsBlockedOnGrid0, resolve\_directed\_angular\_volume\_contact\_point\_candidate, Coll\_GetPairKind |
-| `func_0054AB30` | `game` 0054AB30 | 633 | [not_sorted_yet_12.c](../../src/game/not_sorted_yet/not_sorted_yet_12.c) | Called by query\_cached\_owner\_point\_sweep\_with\_radius\_against\_actors\_and\_scene\_candidate. Calls step\_toward\_point, find\_segment\_sphere\_boundary\_point\_with\_additional\_admission\_margin\_candidate, ... |
 | `tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate` | `game` 006CA940 | 695 | [job_step_pair_vertical_curve.c](../../src/game/not_sorted_yet/job_step_pair_vertical_curve.c) | Its name says: tick actor category twelve two stage twelve position rotation puzzle |
-| `tick_actor_category_ten_three_condition_model_reveal_sequence_candidate` | `game` 006C9C80 | 744 | [not_sorted_yet_22.c](../../src/game/not_sorted_yet/not_sorted_yet_22.c) | Its name says: tick actor category ten three condition model reveal sequence |
-| `Zone_OnDoorTouched` | `game` 005929E0 | 974 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_34_f1.c#L407) | Works out what a door zone does when a character touches it: the character's door action (open, locked, needs a key, lock-picking, breakable and so on), whether it answers, and where it stands to go ... |
-| `constrain_xz_movement_by_room_grid_footprint_and_bounded_slide_candidate` | `game` 0054BF70 | 994 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L574) | Moves a point from one place toward another against the room's boxes (doors, crates): the result stops at the boxes' sides (radius 49.5) or, where floors lie above 50, slides along them cell by cell ... |
-| `collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate` | `game` 00591160 | 1,041 | [draft](../../src/game/not_sorted_yet/trigger_zones.c#L851) | A door zone that someone steps into: works out the character's door action (open, locked, needs a key, lock- picking and so on), whether it is waiting at the door, where to stand to go through, and ... |
 
 ## Game: other characters
 
@@ -205,10 +192,10 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `filter_collision_record_by_type_masks` | `game` 005E6050 | 97 | [draft](../../src/game/rooms/collision/collision.c#L190) | Whether triangle t counts: its kind (low byte) is one of the bits of want's low half, its flags (high half) meet want's, it isn't one of skip's kinds or flags nor switched off (gCollGrids.unk40[0]), ... |
+| `filter_collision_record_by_type_masks` | `game` 005E6050 | 97 | [draft](../../src/game/rooms/collision/collision.c#L191) | Whether triangle t counts: its kind (low byte) is one of the bits of want's low half, its flags (high half) meet want's, it isn't one of skip's kinds or flags nor switched off (gCollGrids.unk40[0]), ... |
 | `commit_admitted_scene_program_terminal_first_segment_matrix_candidate` | `game` 00683A80 | 131 | [draft](../../src/game/rooms/rooms_3.c#L522) | Starts switch n (when the room has it) as its zone says |
-| `classify_segment_plane_crossing` | `game` 005E55D0 | 133 | [draft](../../src/game/rooms/collision/collision.c#L552) | Where sweep s crosses the plane through p with normal n (out): 1 when it starts behind it and ends in front, 2 the other way round; 0 when it doesn't cross (or stays on it) |
-| `func_005E8180` | `game` 005E8180 | 163 | [draft](../../src/game/rooms/collision/collision.c#L758) | The push off wall touch i for sweep s, into out (1; 0 when there is none): a face's out along its normal from the touch, an edge's away from the edge point; either as far as the sphere's centre then ... |
+| `classify_segment_plane_crossing` | `game` 005E55D0 | 133 | [draft](../../src/game/rooms/collision/collision.c#L553) | Where sweep s crosses the plane through p with normal n (out): 1 when it starts behind it and ends in front, 2 the other way round; 0 when it doesn't cross (or stays on it) |
+| `Coll_PushOutVector` | `game` 005E8180 | 163 | [draft](../../src/game/rooms/collision/collision.c#L807) | The push off wall touch i for sweep s, into out (1; 0 when there is none): a face's out along its normal from the touch, an edge's away from the edge point; either as far as the sphere's centre then ... |
 | `set_door_slot_pose_from_first_key` | `game` 00682CC0 | 192 | [draft](../../src/game/rooms/door_slot_motion_f1.c#L273) | Sets a door slot's pose from the first segment of its curve at the slot's time, without stepping the slot: the model slot's matrix is turned, slid or lifted by the curve's value, as the slot's mode ... |
 | `task_slide_door_slot_along_z` | `game` 006841A0 | 211 | [draft](../../src/game/rooms/door_slot_motion_f1.c#L119) | Slides the door's model along its own z by the curve of the character's motion group, asking for the curve's sounds as the frames pass; at the end the task lets go of the slot |
 | `test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate` | `game` 0067D190 | 256 | [draft](../../src/game/rooms/objects/objects_10_f1.c#L115) | Its name says: test room grid object direction against padded static mask and cell owners |
@@ -216,10 +203,8 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 | `select_top_two_eligible_lights` | `game` 00680EF0 | 274 | [draft](../../src/game/rooms/lights/lights.c#L603) | The two strongest lights of the second set at p (of the group, or any with 0) become the characters' other two lights (Scene b[1], b[2]); kind 0 lights over D\_00239CE0 count 0.5, kind 4 1, kind 2 ... |
 | `tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate` | `game` 00682810 | 297 | [draft](../../src/game/rooms/rooms_3.c#L374) | Runs switch i's animation: its matrix is its model's, turned or moved by the keyframed value as its kind (unkA) says, once or twice a frame (gOptions.unkC) |
 | `func_0067ED70` | `game` 0067ED70 | 325 | [draft](../../src/game/rooms/lights/lights.c#L80) | Called by Game\_ClearAllSubsystems |
-| `query_swept_sphere_grid_and_collect_contacts_candidate` | `game` 005E63E0 | 427 | [draft](../../src/game/rooms/collision/collision.c#L415) | A sphere of radius r moving from from to to against the walls (the triangles of the four cells round to, then the objects' own) that filter\_collision\_record\_by\_type\_masks says count for want, skip ... |
+| `query_swept_sphere_grid_and_collect_contacts_candidate` | `game` 005E63E0 | 427 | [draft](../../src/game/rooms/collision/collision.c#L416) | A sphere of radius r moving from from to to against the walls (the triangles of the four cells round to, then the objects' own) that filter\_collision\_record\_by\_type\_masks says count for want, skip ... |
 | `interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate` | `game` 00681820 | 473 | [draft](../../src/game/rooms/lights/lights_5_f1.c#L89) | Moves a cutscene light's work on by one frame: between its key and the next one (position by a curve, colours, radius and the last value in even steps), or fixed to the key when it is the last |
-| `func_005E6A90` | `game` 005E6A90 | 507 | [draft](../../src/game/rooms/collision/collision.c#L636) | Whether sweep s touches triangle t (from its front): noted in D\_0070EE50 on (the plane at the sphere, or where the move crosses it; then the nearest point of an edge when that isn't in the triangle) |
-| `func_005E7280` | `game` 005E7280 | 959 | [draft](../../src/game/rooms/collision/collision.c#L885) | Turns this frame's wall touches (D\_0070EE50 on) into one push for sweep s, added to push (no longer than D\_00239E70 of the move): faces each push; edges only when no face already covers them (the ... |
 
 ## Game: scripts
 
@@ -297,7 +282,6 @@ Telling the other players of an online game what happens here, and acting on wha
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `Char_PickPlayerToHelp` | `game` 0061F060 | 105 | [draft](../../src/online/game_session/keeping_players_in_step/online.c#L149) | (file notes) players helped up Picks a player within 100 units that this player can help: one standing, walking or in motion kind 3 that is in danger or dying |
-| `decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate` | `game` 00609590 | 4,152 | [enemy_message_send_f1.c](../../src/online/game_session/keeping_players_in_step/enemy_message_send_f1.c) | Its name says: decode inbound actor snapshot events and apply resolved entity updates |
 
 ## Online: lobby
 
@@ -334,6 +318,5 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_006C0040` | `nethttp` 006C0040 | 2 | a new file | Nothing known yet |
-| `parsei` | `nethttp` 006C83F0 | 310 | [draft](../../libraries/sony/libhttp/scehttpauth.c#L625) | Parses the parameters of an Authentication-Info header (nextnonce, cnonce, rspauth, qop, nc) |
 
 Made by `tools/todo.py`.

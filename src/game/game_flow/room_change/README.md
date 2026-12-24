@@ -155,6 +155,25 @@ Drafts that do not match the game yet: `GamePhase_Playing`.
 | `SaveNotice_ReleasePicture` | Releases the save picture (resource 0x2600) |
 | `GamePhase_ShowResultsOnline` | Phase 13 in session mode 1: loads the results files and pictures, shows the results screen and the save notice, fades and goes on to phase 15 |
 
+### [results_players_f1.c](results_players_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `ResultScreen_RunOnline` | Runs an online game's results screen, a step a call: 0 sets the work up (time, events, players) and starts the music; 1 runs the pages (players, stats, events) ... |
+| `ResultScreen_DrawPlayersPage` | Draws the first page of an online game's results: our name, the share of events found, the time with its rank, the facts and the points, with a mark on a new ... |
+| `ResultScreen_DrawPlayersDifficulty` | Draws the first page of an online game's results as ResultScreen_DrawPlayersPage does, with a row more for the mode and the difficulty |
+
+### [results_players_f2.c](results_players_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `ResultScreen_RunOnline` | Runs an online game's results screen, a step a call: 0 sets the work up (time, events, players) and starts the music and the drawing; 1 runs the pages ... |
+| `ResultScreen_DrawPlayersDifficulty` | Draws the first page of an online game's results: our name, the mode and difficulty, the share of events found, the time with its rank, the facts and the ... |
+
 ### [results_sprites.c](results_sprites.c)
 
 ### [room_change.c](room_change.c)

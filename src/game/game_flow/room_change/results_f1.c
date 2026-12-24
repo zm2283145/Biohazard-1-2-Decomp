@@ -70,7 +70,7 @@ void set_active_font_packed_rgba(u32 a);
 void draw_text_at_cursor(char *s);
 void draw_menu_backdrop_and_border(void);
 void set_active_font_draw_order(s32 a);
-s32 func_005CFB00(void);
+s32 ResultScreen_RunOnline(void);
 void load_item_message_files(s32 a);
 void func_1D6CF0(void);
 void func_34BBC0(s32 a);
@@ -309,7 +309,7 @@ void GamePhase_ShowResultsOnline(void) {
         ResultScreen_Init();
         D_0023AAD0->step++;
     case 2:
-        if (func_005CFB00() != 0) {
+        if (ResultScreen_RunOnline() != 0) {
             D_0023AAD0->step++;
             D_0023AAD0->step2 = 1;
         }

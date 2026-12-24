@@ -2,7 +2,7 @@
 
 The C keeps these bugs, because it has to rebuild the original games byte for byte. Each is marked in the code with an `@bug:` comment, and this page lists them all. `python3 -I tools/bugs.py --write` makes it again; please don't edit it by hand.
 
-137 bugs are marked so far.
+143 bugs are marked so far.
 
 | Where | Function | Game | What goes wrong |
 |---|---|---|---|
@@ -26,6 +26,9 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`engine/text/font.c:1087`](../src/engine/text/font.c#L1087) | `expand_glyph_2bit_to_4bit` | both | the font, glyph size and upload size come from the main list (gDrawList), not from dl. Its one caller, expand_glyph_pictures, passes the picture list (D_0029CCD0), which set_up_picture_font_list set up over its own font file, so the glyphs come out right only while both lists use the same font (the original's loading-message code starts the picture list with font 6). |
 | [`engine/text/font.c:1389`](../src/engine/text/font.c#L1389) | `lookup_font_codepoint` | both | a font that maps all of Unicode but has no '?' glyph makes this call itself for ever (its page table has no entry for '?', so every miss lands here again). No shipped font is known to lack it. |
 | [`game/combat/hit_shapes/hit_shapes.c:73`](../src/game/combat/hit_shapes/hit_shapes.c#L73) | `Hit_RecordActorPair` | both | checks tp->kind == 2, then records atk's set/id and kind instead of tp's. |
+| [`game/combat/hit_sweeps_f1.c:110`](../src/game/combat/hit_sweeps_f1.c#L110) | `Hit_SweepBall` | File 1 | the damage of the nearest target is added, but the last target's is the one kept in range. File 1 only. |
+| [`game/combat/hit_sweeps_f1.c:208`](../src/game/combat/hit_sweeps_f1.c#L208) | `Hit_SweepAngle` | File 1 | as in Hit_SweepBall, the last target's damage is kept in range instead of the nearest's. File 1 only. |
+| [`game/combat/hit_sweeps_f1.c:302`](../src/game/combat/hit_sweeps_f1.c#L302) | `Hit_SweepLine` | File 1 | as in Hit_SweepBall, the last target's damage is kept in range instead of the nearest's; and `nearest` is not set before the first hit. File 1 only. |
 | [`game/effects/effect_on_floor_81_and_heights.c:27`](../src/game/effects/effect_on_floor_81_and_heights.c#L27) | `Effect_SpawnSurfaceEffectOnFloor` | both | the spawn returns NULL when the effect pool is full; the write below has no test. |
 | [`game/effects/effect_spark_start_f1.c:54`](../src/game/effects/effect_spark_start_f1.c#L54) | `Effect_InitSpark` | File 1 | the random drift along z is overwritten at once. |
 | [`game/effects/effect_texture_offsets_and_spinners.c:129`](../src/game/effects/effect_texture_offsets_and_spinners.c#L129) | `Effect_SpawnSurfaceEffectAtBone` | both | the spawn returns NULL when the effect pool is full; the write below has no test. |
@@ -82,6 +85,8 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/player/player_8.c:522`](../src/game/player/player_8.c#L522) | `func_00651340` | both | an entry that is not active is skipped without moving to the next one, so the loop would never end. match: the floor byte is compared and passed on straight from the member. Both games. |
 | [`game/player/recovery_prompt_f1.c:86`](../src/game/player/recovery_prompt_f1.c#L86) | `Room_StartPairCurveOnce` | File 1 | when no task can be made the sound call still reads the task's pose through a NULL pointer. File 1 only. |
 | [`game/player/reload_steps.c:335`](../src/game/player/reload_steps.c#L335) | `Char_StepReload` | both | with nothing to load, the parts from 0x32 on mean to end the step (0xFF) but go on into the next part, whose count turns 0xFF into 0, so the step starts again. Both games. |
+| [`game/rooms/collision/collision.c:1055`](../src/game/rooms/collision/collision.c#L1055) | `Coll_ResolveHits` | both | an edge that is dropped already is looked for, but not skipped. |
+| [`game/rooms/collision/collision.c:1109`](../src/game/rooms/collision/collision.c#L1109) | `Coll_ResolveHits` | both | tries the corner against face[i], though i counts res here. |
 | [`game/rooms/door_init_slot_program.c:82`](../src/game/rooms/door_init_slot_program.c#L82) | `start_door_slot_program_from_zone` | both | leaves model and var uninitialized unless z->kind is 0 or 2, and s->prog unchanged for var 2. |
 | [`game/rooms/door_slot_motion_f1.c:28`](../src/game/rooms/door_slot_motion_f1.c#L28) | `start_door_slot_program_for_character` | File 1 | a door action that no case lists leaves the slot's program as it was and the script then runs from it; the draft's switch has no default, as the original's seems not to (not checked in the assembly). File 1 only. |
 | [`game/rooms/door_slot_motion_f2.c:88`](../src/game/rooms/door_slot_motion_f2.c#L88) | `task_swing_door_slot` | File 2 | for any other kind of zone the original does not stop; it goes on with whatever the model and set registers held (this draft returns instead). File 2 only. |
@@ -113,6 +118,7 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`online/disc_check/inetdnas_f2.c:67`](../src/online/disc_check/inetdnas_f2.c#L67) | `func_006AF1D0` | File 2 | step 11 passes `handle`, which nothing sets. File 2 only. |
 | [`online/disc_check/installer_steps_f1.c:61`](../src/online/disc_check/installer_steps_f1.c#L61) | `func_00743F50` | File 1 | step 11 passes `handle`, which nothing sets. File 1 only. |
 | [`online/game_session/aq_msg.c:757`](../src/online/game_session/aq_msg.c#L757) | `func_00821B50` | both | with host 0 the address string is passed without having been written. Both games. |
+| [`online/game_session/keeping_players_in_step/enemy_message_write_f1.c:432`](../src/online/game_session/keeping_players_in_step/enemy_message_write_f1.c#L432) | `Enemy_WriteMessage` | File 1 | the target is in byte 0x25, so a target that is an NPC is not marked |
 | [`online/game_session/keeping_players_in_step/enemy_messages_f2.c:300`](../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c#L300) | `Enemy_ApplyInterestMsg25` | File 2 | copies four halfwords where the sender writes two; the last two are packed values. |
 | [`online/lobby/friends_and_mail/friend_list_screens.c:252`](../src/online/lobby/friends_and_mail/friend_list_screens.c#L252) | `animate_friend_cursor` | both | n is a free row (0 to 49) or -1 for a full list, and -1 was shown above; 50 - n is never 0, so this test never hides the cursor. |
 | [`online/lobby/friends_and_mail/message_lines_f2.c:54`](../src/online/lobby/friends_and_mail/message_lines_f2.c#L54) | `MsgLine_SetColour` | File 2 | any other kind passes an unset colour. |

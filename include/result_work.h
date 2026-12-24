@@ -1,3 +1,4 @@
+/* BOTH GAMES | include > result_work.h */
 #ifndef RESULT_WORK_H
 #define RESULT_WORK_H
 
@@ -25,7 +26,11 @@ typedef struct {
 
 /* File 1's results screen. */
 typedef struct {
-    u8 pad00[0xC];
+    u8 step;                /* 0x000: (online) */
+    u8 view;                /* 0x001: (online) 0 the players, 1 the stats, 2 the events */
+    u8 pad02[6];
+    u16 pressed;            /* 0x008: the pad's buttons */
+    u16 repeat;             /* 0x00A: the same, repeated while held */
     s32 tex[6];             /* 0x00C: resources 0x2600 to 0x2605 */
     u8 pad24[0x4C - 0x24];
     u8 *eventText;          /* 0x04C: evelist.dat (the list of events), */
@@ -35,17 +40,29 @@ typedef struct {
     u8 *noteText;           /* 0x0B4: and newfact.dat, one after the other */
     s32 count;              /* 0x0B8: the entries of the list */
     s32 first;              /* 0x0BC: the first entry shown */
-    s32 items[67];          /* 0x0C0 */
+    s32 items[64];          /* 0x0C0 */
+    s32 hours;              /* 0x1C0: the time played */
+    s32 minutes;            /* 0x1C4 */
+    s32 seconds;            /* 0x1C8 */
     s32 page;               /* 0x1CC: the page; also the row of the picture table */
-    u8 pad1D0[0x31C - 0x1D0];
+    s32 notes[16];          /* 0x1D0: (File 2, online) 1 for each note to show, else -1 */
+    s32 noteCount;          /* 0x210: how many are left */
+    s32 noteIndex;          /* 0x214: the note that is drawn */
+    char noteLine[0x100];   /* 0x218: the decoded note */
+    s32 fadeFrames;         /* 0x318: (online) frames left before it closes */
     u16 cursorFrame;        /* 0x31C: counts 0 to 0x1F, a step per sprite drawn */
-    u8 pad31E[2];
+    s16 holdFrames;         /* 0x31E: (online) frames before it can be closed */
     char lineA[0x40];       /* 0x320: two lines of text */
     char lineB[0x40];       /* 0x360 */
-    u8 pad3A0[0x525 - 0x3A0];
+    char nameB[3][0x40];    /* 0x3A0: (online) the other players' names: handles */
+    char nameA[3][0x40];    /* 0x460: and ids */
+    s8 playerCount;         /* 0x520: (online) how many other players */
+    s8 playerNo[3];         /* 0x521: their player numbers */
+    s8 cursor;              /* 0x524: (online) the player the cursor is on; 3: the button below */
     u8 entryBits;           /* 0x525: a bit per entry */
     s8 entryCount;          /* 0x526: how many entries count */
-    u8 pad527[0x530 - 0x527];
+    s32 idleFrames;         /* 0x528: (online) frames without a button */
+    s32 freeEntries;        /* 0x52C: (online) room left in the address book */
     s32 entryState[3];      /* 0x530: per entry (2: does not count) */
     u8 pad53C[4];
 } ResultWork;

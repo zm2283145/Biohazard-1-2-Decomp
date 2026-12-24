@@ -1,3 +1,4 @@
+/* BOTH GAMES | include > zone_interaction.h */
 #ifndef ZONE_INTERACTION_H
 #define ZONE_INTERACTION_H
 
@@ -21,6 +22,19 @@ typedef struct {
     s32 pose;               /* 0x78 */
 } ProxyCmd;
 
+/* The condition record of a script check: which test to run, and its two arguments. */
+typedef struct {
+    u8 pad0[0x10];
+    s32 mode;           /* 0x10 */
+    s32 value;          /* 0x14 */
+    s32 expect;         /* 0x18 */
+} CheckRec;
+
 extern void (*gZoneInteractionJob[])(Job *j);
+#ifdef VERSION_F2
+extern void (*D_00718810[])(Job *j);
+#else
+extern void (*D_006D67B0[])(Job *j);
+#endif /* File 1: the jobs a command of kind 3 starts (game_ptr_tables_f1.c) */
 
 #endif

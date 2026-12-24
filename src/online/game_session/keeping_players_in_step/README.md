@@ -17,6 +17,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_WriteStepHealthMsg72` | Message 72, write: puts the enemy's action, step and health in the message; its set keeps the health too |
 | `Enemy_ApplyStepHealthMsg72` | Message 72, apply: puts a set's enemy in the action and step of the message with its health, and the step starts anew |
 
+### [enemy_message_apply_f1.c](enemy_message_apply_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate` | Takes over a message of another player's machine about an enemy: what it says of place, health and target goes to the enemy's set, and, when that enemy is out ... |
+
 ### [enemy_message_send_f1.c](enemy_message_send_f1.c)
 
 **File 1 only.**
@@ -24,6 +32,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Enemy_PublishNetMessage` | Sends the message at gNetMsg to the other players, when the enemy is ours to run: with its owner-check flag set (unknown, see unknowns.tsv) we must own the ... |
+
+### [enemy_message_write_f1.c](enemy_message_write_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy_WriteMessage` | Writes the message of a kind (0x00 to 0x59) about an enemy into the outgoing message, after its kind, length and set, and keeps in the enemy's set what the ... |
 
 ### [enemy_messages.c](enemy_messages.c)
 

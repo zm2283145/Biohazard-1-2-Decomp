@@ -38,7 +38,7 @@ s32 Sprite2D_DrawTexRectScreen();
 void func_001DAC80(void);
 void func_0034F0B0(s32 x);
 void ResultScreen_LoadPictures(void);
-void func_005D1D60(void);
+void ResultScreen_DrawPlayersDifficulty(void);
 void func_005D2710(void);
 void func_005D2B60(void);
 void ResultScreen_DrawNote(void);
@@ -108,7 +108,7 @@ void ResultScreen_Update(void) {
         if (w->mode == 1) {
             switch (w->step) {
             case 0:
-                func_005D1D60();
+                ResultScreen_DrawPlayersDifficulty();
                 return;
             case 1:
                 func_005D2710();
@@ -238,7 +238,7 @@ void SaveNotice_LoadPicture(void);
 void func_001C2A50(s32 mode, s32 kind);
 s32 func_001C2E20();
 void func_001CFC50(void);
-s32 func_005D0FE0(void);
+s32 ResultScreen_RunOnline(void);
 
 /* Phase 13 in session mode 1: loads the results files and pictures, shows the results screen and the save notice,
    fades and goes on to phase 15. File 2 also logs event 0xD while unk2A is set and starts the second fade with 5.
@@ -260,7 +260,7 @@ void GamePhase_ShowResultsOnline(void) {
         ResultScreen_Init();
         D_0023AAD0->step++;
     case 2:
-        if (func_005D0FE0() != 0) {
+        if (ResultScreen_RunOnline() != 0) {
             D_0023AAD0->step++;
             D_0023AAD0->step2 = 1;
         }

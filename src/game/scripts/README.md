@@ -724,4 +724,10 @@ Drafts that do not match the game yet: `task_slide_door_slot_along_z`.
 | `Thanatos_ScriptedPatrolWalkStep` | A scripted Thanatos's patrol walk: it walks (motion 3) from route node to node, each time taking the neighbour most nearly ahead, steering at its own turn ... |
 | `Thanatos_ScriptedLeapAlongRoute` | A scripted Thanatos's run of leaps: like Thanatos_ScriptedJumpAtTarget it crouches, leaps up and comes down, but each time it comes down on the next waypoint ... |
 
+### [start_zone_interaction.c](start_zone_interaction.c)
+
+| Function | What it does |
+|---|---|
+| `Zone_StartInteractionForCharacter` | Starts what a zone of a given kind asks of the character that steps into it: kinds 3 and 4 start a timed job; kinds 2, 13, 14, 26, 27, 31, 33 and 34 aim the ... |
+
 Made by `tools/signs.py`.

@@ -6784,8 +6784,8 @@ Job_ReleaseCameraAndPlayerFlag = 0x006C9AE0; // type:func
 Job_PickOneOfTwoModels = 0x006CB420; // type:func
 // src: COMMUNITY unverified community label (high)
 signal_category_nine_variant = 0x006C9BA0; // type:func guess
-// src: COMMUNITY unverified community label (high)
-tick_actor_category_ten_three_condition_model_reveal_sequence_candidate = 0x006C9C80; // type:func
+// src: BEHAVIOUR room job 10: shows three pieces as their flags are set, then turns and lifts what they open
+Job_RunThreePieces = 0x006C9C80; // type:func
 // src: BEHAVIOUR steps two category-11 actors along vertical curves and sets event flag 0x83
 Job_StepPairVerticalCurve = 0x006CA820; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -8970,3 +8970,35 @@ Char_HeldInLeapingJaws = 0x006168B0; // type:func
 Char_BittenByPattern = 0x006178C0; // type:func
 // src: BEHAVIOUR advances one G-Mutant joint's three-axis scale tracks and scales its bone
 GMutant_SwellJoint = 0x00658830; // type:func
+
+// src: BEHAVIOUR follows a line or a ball along it and hits the first of each target or the nearest
+Hit_SweepLine = 0x00549EA0; // type:func
+
+// src: BEHAVIOUR moves a ball between two points past the targets and hits those it touches
+Hit_SweepBall = 0x0054AB30; // type:func
+
+// src: BEHAVIOUR hits the targets within a distance and two opening angles of a direction
+Hit_SweepAngle = 0x0054B5C0; // type:func
+
+// src: BEHAVIOUR called once a frame by GamePhase_ShowResultsOnline: sets the results screen up, runs its pages and closes it
+ResultScreen_RunOnline = 0x005CFB00; // type:func
+
+// src: BEHAVIOUR called by ResultScreen_RunOnline for the first page: our result, and the other players
+ResultScreen_DrawPlayersPage = 0x005D04B0; // type:func
+
+// src: BEHAVIOUR called by ResultScreen_RunOnline for the first page: as ResultScreen_DrawPlayersPage, with the mode and difficulty
+ResultScreen_DrawPlayersDifficulty = 0x005D0D10; // type:func
+
+// src: BEHAVIOUR tests the moving sphere against one triangle (blind reading round 2)
+Coll_SphereVsTriangle = 0x005E6A90; // type:func
+
+// src: BEHAVIOUR turns the frame's wall touches into one push (blind reading round 2)
+Coll_ResolveHits = 0x005E7280; // type:func
+
+// src: BEHAVIOUR the push off one wall touch (blind reading round 2)
+Coll_PushOutVector = 0x005E8180; // type:func
+
+D_006D98C0 = 0x006D98C0; // size:0x28
+D_006D9C20 = 0x006D9C20; // size:0x38
+// src: BEHAVIOUR widens the six-float min/max push box by a vector
+Coll_GrowPushBox = 0x005E8410; // type:func

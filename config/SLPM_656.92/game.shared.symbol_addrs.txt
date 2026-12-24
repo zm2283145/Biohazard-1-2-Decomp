@@ -1300,10 +1300,12 @@ filter_collision_record_by_type_masks = 0x005F3070; // type:func guess
 convert_collision_header_to_type_bit = 0x005F31F0; // type:func guess
 query_actor_rotated_probe_and_dynamic_two_bit_state_candidate = 0x005F3210; // type:func
 query_swept_sphere_grid_and_collect_contacts_candidate = 0x005F33D0; // type:func
-func_005E6A90 = 0x005F3A80; // type:func
-func_005E7280 = 0x005F4270; // type:func
-func_005E8180 = 0x005F5160; // type:func
-func_005E8410 = 0x005F53F0; // type:func
+// src: BEHAVIOUR tests the moving sphere against one triangle (blind reading round 2)
+Coll_SphereVsTriangle = 0x005F3A80; // type:func
+// src: BEHAVIOUR turns the frame's wall touches into one push (blind reading round 2)
+Coll_ResolveHits = 0x005F4270; // type:func
+Coll_PushOutVector = 0x005F5160; // type:func
+Coll_GrowPushBox = 0x005F53F0; // type:func
 f2_func_005F54D0 = 0x005F54D0; // type:func
 func_005E8600 = 0x005F5690; // type:func
 func_005E91A0 = 0x005F62B0; // type:func
@@ -6023,3 +6025,21 @@ Zombie_PlayMotionEvents = 0x00664A90; // type:func
 Placement_CreateRoomEnemies = 0x00696610; // type:func
 // src: TWIN Placement_CreateRoomEnemies reads it by room as File 1's reads D_007200B0
 D_007200B0 = 0x007666B0;
+
+collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate = 0x005979B0; // type:func
+
+// src: TWIN File 1's Zone_OnDoorTouched (0x005929E0)
+Zone_OnDoorTouched = 0x00599220; // type:func
+
+// src: TWIN File 1's Zone_StartInteractionForCharacter (0x005947C0)
+Zone_StartInteractionForCharacter = 0x0059B180; // type:func
+
+// src: TWIN File 1's ResultScreen_RunOnline (0x005CFB00)
+ResultScreen_RunOnline = 0x005D0FE0; // type:func
+
+// src: TWIN File 1's ResultScreen_DrawPlayersDifficulty (0x005D0D10)
+ResultScreen_DrawPlayersDifficulty = 0x005D1D60; // type:func
+
+
+D_0070EF90 = 0x00756A40;
+D_0023BED0 = 0x0024B120;

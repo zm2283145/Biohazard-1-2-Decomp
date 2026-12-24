@@ -54,7 +54,7 @@ typedef struct {
     s8 unkD;            /* 0x0D: (D_007175A0's entry) */
     s8 weapon;          /* 0x0E: the weapon sound bank (-1: none) */
     s8 unkF;            /* 0x0F */
-    s8 unk_10;                       /* 0x10 / 0x10 */
+    union { s8 loadKind; s8 unk_10; }; /* 0x10 / 0x10 */
     u8 unk11[1];
     u16 id;             /* 0x12 */
     s8 unk14;           /* 0x14: its kind (D_006D5C30: the thing's update) */

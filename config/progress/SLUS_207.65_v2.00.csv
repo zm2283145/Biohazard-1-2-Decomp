@@ -964,19 +964,19 @@ address,size,name,source
 0x5c12a0,232,Zone_Free,src/game/not_sorted_yet/trigger_zones.c
 0x5c1390,896,,
 0x5c1710,100,dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate,src/game/not_sorted_yet/trigger_zones.c
-0x5c1780,4176,,
+0x5c1780,4164,collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate,src/game/game_flow/door_zones.c
 0x5c27d0,816,,
 0x5c2b00,564,admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate,src/game/not_sorted_yet/trigger_zone_item_checks.c
 0x5c2d40,448,DoorZone_TouchPrompt,src/game/not_sorted_yet/not_sorted_yet_51.c
 0x5c2f00,248,Zone_MarkUsedAndFlagPlayer,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
-0x5c3000,3904,,
+0x5c3000,3896,Zone_OnDoorTouched,src/game/game_flow/door_zones.c
 0x5c3f40,148,set_missing_session_flag,src/game/not_sorted_yet/trigger_zones.c
 0x5c3fe0,592,,
 0x5c4230,904,collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,src/game/not_sorted_yet/trigger_zone_item_checks.c
 0x5c45c0,56,reset_collision_proxy_type_five_contact_status_fields_candidate,src/game/not_sorted_yet/trigger_zones.c
 0x5c4600,832,,
 0x5c4940,1176,Zone_StartReactionOnTouch,src/game/not_sorted_yet/trigger_zones.c
-0x5c4de0,2304,,
+0x5c4de0,2296,Zone_StartInteractionForCharacter,src/game/scripts/start_zone_interaction.c
 0x5c56e0,76,Zone_SetRoomBitOnEntry,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5c5730,208,Zone_PlayCenterSound,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5c5800,8,collision_proxy_type_ten_empty_original,src/game/not_sorted_yet/not_sorted_yet.c
@@ -1221,7 +1221,7 @@ address,size,name,source
 0x5dbd30,1144,query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x5dc1b0,236,transform_terminated_model_joint_collision_points_into_world_xyz_candidate,src/game/not_sorted_yet/not_sorted_yet_18.c
 0x5dc2a0,248,transform_terminated_collision_points_by_actor_matrix50_candidate,src/game/not_sorted_yet/not_sorted_yet_18.c
-0x5dc3a0,144,,
+0x5dc3a0,144,reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate,src/game/not_sorted_yet/not_sorted_yet_18.c
 0x5dc430,124,reset_and_transform_collision_points_for_eight_active_primary_actors_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5dc4b0,68,func_005ABB40,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5dc500,100,func_005ABB80,src/game/not_sorted_yet/not_sorted_yet_2.c
@@ -1503,7 +1503,7 @@ address,size,name,source
 0x5f30d0,236,start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate,src/game/items/item_actions/item_actions_4.c
 0x5f31c0,784,,
 0x5f34d0,444,sequence_selected_resource_pre_action_then_actor_substate_three_e_candidate,src/game/items/item_actions/item_actions_6.c
-0x5f3690,2064,,
+0x5f3690,2052,classify_ordered_resource_pair_deferred_action_and_reorder_id_bytes_candidate,src/game/items/inventory/item_pair_action_f1.c
 0x5f3ea0,1136,,
 0x5f4310,88,func_005C35C0,src/game/items/item_actions/item_actions.c
 0x5f4370,748,sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate,src/game/items/item_actions/item_actions.c
@@ -1914,7 +1914,7 @@ address,size,name,source
 0x617e70,2064,,
 0x618680,3904,,
 0x6195c0,656,,
-0x619850,212,func_005E8410,src/game/rooms/collision/collision.c
+0x619850,212,Coll_GrowPushBox,src/game/rooms/collision/collision.c
 0x619930,288,,
 0x619a50,24,func_005E8600,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x619a70,2984,GammaHunter_PlayMotionEvents,src/game/enemies/gamma_hunter/motion_sounds.c
@@ -2246,7 +2246,7 @@ address,size,name,source
 0x6379d0,368,Enemy_ClassifySlopeFacing,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c
 0x637b40,112,Thing_TurnBy,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c
 0x637bb0,88,Actor_TurnTowardPoint,src/game/enemies/common_update/common_update.c
-0x637c10,12180,Enemy_WriteMessage,src/game/enemies/common_update/enemy_message_write_f1.c
+0x637c10,12180,Enemy_WriteMessage,src/online/game_session/keeping_players_in_step/enemy_message_write_f1.c
 0x63abb0,236,Enemy_PublishNetMessage,src/online/game_session/keeping_players_in_step/enemy_message_send_f1.c
 0x63aca0,16608,,
 0x63ed80,264,Enemy_FindActiveOfSet,src/online/game_session/keeping_players_in_step/enemy_messages.c
@@ -4438,7 +4438,7 @@ address,size,name,source
 0x6fcf20,128,CodeEntry_WriteGlyphs,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x6fcfa0,180,Job_ReleaseCameraAndPlayerFlag,src/game/not_sorted_yet/not_sorted_yet_38_f1.c
 0x6fd060,212,signal_category_nine_variant,src/game/not_sorted_yet/not_sorted_yet_22.c
-0x6fd140,2976,,
+0x6fd140,2976,Job_RunThreePieces,src/game/not_sorted_yet/room_puzzle_jobs_f1.c
 0x6fdce0,288,Job_StepPairVerticalCurve,src/game/not_sorted_yet/job_step_pair_vertical_curve.c
 0x6fde00,2784,,
 0x6fe8e0,1524,Job_PickOneOfTwoModels,src/game/not_sorted_yet/not_sorted_yet_38_f1.c

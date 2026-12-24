@@ -245,7 +245,7 @@ extern u8 steer_states7a_7b_7c[];
 extern u8 Task_RunCodeEntryWithHint[];
 extern u8 Job_MoveRoomLift[];
 extern u8 Job_RunLightPuzzle[];
-extern u8 tick_actor_category_ten_three_condition_model_reveal_sequence_candidate[];
+extern u8 Job_RunThreePieces[];
 extern u8 Job_PickOneOfTwoModels[];
 extern u8 Job_BlinkModelPairs[];
 extern u8 tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate[];

@@ -10,9 +10,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [collision/](collision) | Floor heights, walls and triangles of the room | 16 |
+| [collision/](collision) | Floor heights, walls and triangles of the room | 18 |
 | [lights/](lights) | Room lighting and fog | 49 |
-| [objects/](objects) | Objects in the room, the grid they stand on, and pushing them | 98 |
+| [objects/](objects) | Objects in the room, the grid they stand on, and pushing them | 99 |
 
 ## Files here
 

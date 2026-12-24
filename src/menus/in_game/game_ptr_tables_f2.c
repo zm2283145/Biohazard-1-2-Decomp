@@ -126,11 +126,11 @@ u32 D_00718D40[4] = {
 };
 
 u32 D_006D6D00[16] = {
-    (u32)func_005979B0, (u32)func_00598990, (u32)func_00599220,
+    (u32)collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate, (u32)func_00598990, (u32)Zone_OnDoorTouched,
     (u32)Zone_SetFlagOnEntry,
     (u32)collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,
     (u32)func_0059A800, (u32)Zone_StartReactionOnTouch,
-    (u32)func_0059B180, (u32)Zone_SetRoomBitOnEntry,
+    (u32)Zone_StartInteractionForCharacter, (u32)Zone_SetRoomBitOnEntry,
     (u32)Zone_PlayCenterSound, (u32)CollisionProxy_DoNothingForType10,
     (u32)Zone_SetOrClearRoomBit, (u32)CollisionProxy_ClearTouch,
     (u32)Zone_StepShutterHit, 0x00000000U, 0x00000000U,
@@ -949,7 +949,7 @@ u32 D_0074DAD0[4] = {
 u32 D_0074DE40[24] = {
     (u32)func_006DF220, (u32)func_006DF670, (u32)func_006DF8C0, (u32)func_006DFFC0, (u32)func_006E0340,
     (u32)func_006E07A0, (u32)func_006E09D0, (u32)func_006E0C20, (u32)func_006E1080, (u32)func_006E1230,
-    (u32)func_006E14B0, (u32)func_006E1880, (u32)func_006E3600, (u32)func_006E3900, (u32)func_006E3B50,
+    (u32)func_006E14B0, (u32)Job_RunCountdownPuzzle, (u32)func_006E3600, (u32)func_006E3900, (u32)func_006E3B50,
     (u32)func_006E4050, (u32)func_006E4290, (u32)func_006E4390, (u32)func_006E4480, (u32)func_006E4500,
     (u32)func_006E46F0, (u32)func_006E4B50, (u32)func_006E4F50, (u32)func_006E5030,
 };
@@ -1403,9 +1403,7 @@ u32 D_007524C0[24] = {
     0x005D0C28U, 0x005D0C98U, 0x005D0CFCU, 0x005D0D68U, 0x005D0DB0U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
-u32 D_007525F0[8] = {
-    0x005D2120U, 0x005D21B8U, 0x005D21DCU, 0x005D2234U, 0x005D2288U, 0x005D2304U, 0x00643325U, 0x00000000U,
-};
+/* D_007525F0 retired: jump table built from C. */
 
 u32 D_00752610[12] = {
     0x005D2914U, 0x005D291CU, 0x005D2924U, 0x005D292CU, 0x005D2934U, 0x005D293CU, 0x005D2954U, 0x005D2960U,
@@ -1690,10 +1688,7 @@ u32 D_007553F0[8] = {
     0x006E156CU, 0x006E15F4U, 0x006E166CU, 0x006E16C0U, 0x006E172CU, 0x006E1754U, 0x006E17D8U, 0x00000000U,
 };
 
-u32 D_00755410[12] = {
-    0x006E18DCU, 0x006E1B20U, 0x006E2648U, 0x006E2970U, 0x006E2AE8U, 0x006E2BF4U, 0x006E30E4U, 0x006E3520U,
-    0x006E35D4U, 0x00000000U, 0x00000000U, 0x00000000U,
-};
+/* D_00755410 retired: jump table built from C. */
 
 u32 D_00755440[8] = {
     0x006E36CCU, 0x006E3740U, 0x006E3780U, 0x006E3800U, 0x006E3828U, 0x006E38A0U, 0x00000000U, 0x00000000U,

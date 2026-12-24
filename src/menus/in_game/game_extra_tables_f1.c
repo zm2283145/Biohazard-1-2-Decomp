@@ -240,7 +240,7 @@ u32 D_00708230[24] = {
     (u32)Job_MoveRoomLift,
     (u32)Zone_StartKind1ForPlayer, (u32)Job_SpawnEffectTripleList,
     (u32)Task_RunCodeEntryWithHint, (u32)signal_category_nine_variant,
-    (u32)tick_actor_category_ten_three_condition_model_reveal_sequence_candidate,
+    (u32)Job_RunThreePieces,
     (u32)Job_StepPairVerticalCurve,
     (u32)tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate,
     (u32)Job_PickOneOfTwoModels,
