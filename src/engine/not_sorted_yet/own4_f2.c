@@ -125,41 +125,33 @@ void load_demo_common_pictures(s32 *entries) {
     }
 }
 
-#ifdef NON_MATCHING /* OTHER, 21 words: the original copies buf to a3 in the delay slot of the mode test and walks the data with a0 */
-
-s32 unscramble_save_image(u16 *s);
-
-/* Decodes a profile container in place: each halfword after the 16-byte header is xored with a running key (the key
-   starts at the halfword at 2 and steps by x * 0xB0 mod 65363), and their sum has to equal the halfword at 4. 0 when
-   it does, -2 when it doesn't. Mode 5 is a fixed-length container with a decoder of its own.
-   File 2 only. */
 s32 Profile_DecodeInPlace(u8 *buf, s32 len, s32 mode) {
-    u16 *p;
+    s32 i;
     u16 key;
     u16 sum;
-    s32 i;
     s32 n;
+    u16 *head = (u16 *)buf;
 
-    switch (mode) {
-    case 5:
-        return unscramble_save_image(buf);
+    if (mode == 5) {
+        return unscramble_save_image((u16 *)buf);
     }
-    key = *(u16 *)(buf + 2);
-    p = (u16 *)(buf + 0x10);
+    key = head[1];
+    /* match: the length of the data is taken before the pointer moves and halved after the sum is cleared */
+    n = len - 0x10;
+    buf = (u8 *)(head + 8);
     sum = 0;
-    n = (len - 0x10) / 2;
+    n /= 2;
     for (i = 0; i < n; i++) {
-        *p ^= key;
-        sum += *p;
-        p++;
+        *(u16 *)buf ^= key;
+        sum += *(u16 *)buf;
+        buf += 2;
         if (key == 0) {
             key = 1;
         }
         key = (key * 0xB0) % 65363;
     }
-    return *(u16 *)(buf + 4) != sum ? -2 : 0;
+    return head[2] != sum ? -2 : 0;
 }
-#endif
 
 s32 is_session_offline(void);
 void func_543780(void *p);
@@ -235,30 +227,25 @@ void update_following_room_sound(u8 *o) {
     }
 }
 
-#ifdef NON_MATCHING /* 38 differ: the original reads gOptionsScenario once and lays the two branches out differently
-                       (permuter best: 6 words) */
-extern u16 gOptionsScenario[];
-extern s16 D_47C270[];
-extern s16 D_47C272[];
-void request_bank1_sound_no_owner();
-
-/* Asks for a sound effect from bank 0: 0x50 or 0x51 in three of the game's modes, else 0 or 1, plus 2 when the
-   player's first counter is under 40 percent of the second. flag picks the variant of each pair.
-   File 2 only. */
+extern u16 D_003137BA[];
+extern s16 D_47C270[], D_47C272[];
+void request_bank1_sound_no_owner(s32 bank, s32 snd);
 void request_bank0_event_sound(s32 flag, s32 unused, u8 who) {
     s32 snd;
     s32 off;
     s32 mode;
 
-    if ((*(s32 *)0x48FE70 & 0x40000) && ((mode = gOptionsScenario[0]) == 0x1B || mode == 0x1D || mode == 0x1E)) {
-        snd = 0x51;
+    if ((*(s32 *)0x48FE70 & 0x40000) && ((mode = D_003137BA[0]) == 0x1B || mode == 0x1D || mode == 0x1E)) {
         if (flag == 0) {
             snd = 0x50;
+        } else {
+            snd = 0x51;
         }
     } else {
-        snd = 1;
         if (flag == 0) {
             snd = 0;
+        } else {
+            snd = 1;
         }
         who = *(u8 *)0x4912BD;
         off = who * 0x1100;
@@ -266,10 +253,8 @@ void request_bank0_event_sound(s32 flag, s32 unused, u8 who) {
             snd += 2;
         }
     }
-    request_bank1_sound_no_owner(0, snd, who);
+    request_bank1_sound_no_owner(0, snd);
 }
-
-#endif
 
 extern s8 D_00247710[];
 extern char D_00247720[];
@@ -497,46 +482,44 @@ void end_room_sounds_and_clear_twin(void) {
 u16 random_number(s32 which);
 void scramble_save_image();
 
-#ifdef NON_MATCHING /* 33 differ: the original keeps buf in s1 and len in s0, here the other way round */
-/* Encodes a profile container in place (the decoder is Profile_DecodeInPlace): 16 random bytes, the header halfwords,
-   then each
-   halfword of the rest is added to the checksum at 4 and xored with a running key (the key at 2). Mode 5 has an encoder
-   of its own.
-   File 2 only. */
 void encode_profile_container(u8 *buf, s32 len, s32 mode) {
-    u8 *p = buf;
-    u16 *w;
-    u16 *sum;
-    u16 key;
     s32 k;
-    s32 i;
+    u8 *p = buf;
+    u16 *head = (u16 *)buf;
+    s32 left = len;
+    u16 r;
+    u16 key;
+    u16 *sum;
     s32 n;
+    s32 i;
 
     if (mode == 5) {
-        scramble_save_image();
+        scramble_save_image((u16 *)buf);
         return;
     }
     for (k = 0; k < 16; k++) {
-        *p++ = (u16)random_number(1);
-        len--;
+        r = random_number(1);
+        *p++ = r;
+        left--;
     }
-    *(u16 *)buf = 0x9012;
-    sum = (u16 *)(buf + 4);
+    head[0] = 0x9012;
+    buf = p;
+    sum = head + 2;
     *sum = 0;
-    key = *(u16 *)(buf + 2);
-    n = len / 2;
-    w = (u16 *)p;
-    for (i = 0; i < n; i++) {
-        *sum += *w;
-        *w ^= key;
-        w++;
+    /* match: the counter is cleared before the key is read */
+    i = 0;
+    key = head[1];
+    n = left / 2;
+    for (; i < n; i++) {
+        *sum += *(u16 *)buf;
+        *(u16 *)buf ^= key;
+        buf += 2;
         if (key == 0) {
             key = 1;
         }
         key = (key * 0xB0) % 65363;
     }
 }
-#endif
 
 extern s32 D_0021C954[];
 extern u8 D_48C001[];
@@ -598,69 +581,31 @@ extern s32 gLabelFile[];
 void *memcpy();
 s32 sprintf();
 
-#ifdef NON_MATCHING /* about 40 differ: the saved registers of dst, the total and the entry pointer are allocated differently */
-/* Loads the last picture of one archive and the fourth of the language's own archive into the memory at dst
-   (the second one 0x40-aligned after the first); the total size.
-   File 2 only. */
-s32 load_archive_pictures_to_memory(s32 dst) {
-    char name[0x100];
-    u8 *buf = gOptionsWorkMemory[0];
-    F2BundleEntry *e;
-    s32 total = 0;
-    s32 n;
-    s32 i;
 
-    gLabelFile[0] = dst;
-    if (gfx_decode_image_dispatch(D_002474D0, buf, 1, 0) != 0) {
-        e = (F2BundleEntry *)(buf + 8);
-        for (i = 0; i < *(s32 *)(buf + 4) - 1; i++) {
-            e++;
-        }
-        n = e->size;
-        total = n;
-        memcpy((void *)dst, buf + e->offset, n);
-        dst = (n + dst + 0x3F) & ~0x3F;
-    }
-    D_00313868[0] = dst;
-    sprintf(name, D_00247500, gOptionsScenario[0]);
-    if (gfx_decode_image_dispatch(name, buf, 0x10001, 0) != 0) {
-        e = (F2BundleEntry *)(buf + 8);
-        for (i = 0; i < 3; i++) {
-            e++;
-        }
-        n = e->size;
-        total += n;
-        memcpy((void *)dst, buf + e->offset, n);
-    }
-    return total;
-}
-#endif
 
-#ifdef NON_MATCHING   /* 52 of 52 words, 6 differ: the picture count and the loop counter are in each other's registers */
 extern char D_002478D0[];
+s32 rescache_lookup_current(s32 id);
 void set_current_asset_registry_key(s32 key);
-
-/* Loads the pictures of the third picture bundle under the ids 0x4200 up and stores each one's cache entry in the
-   array given.
-   File 2 only. */
 void load_select_pictures(s32 unused, s32 *entries) {
     u8 *buf;
     u8 *out;
     InitTexEntry *p;
-    s32 i;
+    s32 offset;
     s32 n;
 
     set_current_asset_registry_key(0x4200);
     buf = gOptionsWorkMemory[0];
     out = (u8 *)((u32)buf + 0x100000); /* match: added as an integer, so the constant is built in a register first */
     if (gfx_decode_image_dispatch(D_002478D0, buf, 1, 0) != 0) {
+        s32 i; /* match: declared here, and offset kept apart, or i and n swap registers */
+
         p = (InitTexEntry *)(buf + 8);
         n = *(s32 *)(buf + 4);
         for (i = 0; i < n; i++) {
-            lz_decompress_halfwords(buf + p++->offset, out);
+            offset = p++->offset;
+            lz_decompress_halfwords(buf + offset, out);
             rescache_alloc_load_variantA(0x4200 + i, out);
             *entries++ = rescache_lookup_current(0x4200 + i);
         }
     }
 }
-#endif

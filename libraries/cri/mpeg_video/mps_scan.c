@@ -287,13 +287,10 @@ void mpsdec_DecPketHd(MpsPesInf *pes, unsigned char *pos, int *len, int pesSw) {
     pes->dataSize = pes->packetLength + headerBase - *len;
 }
 
-#ifdef NON_MATCHING   /* 7 words off: the loads after the header call are scheduled in another order */
-/* Decodes a chunk of a system stream: its headers in turn, remembering the last system header of its kind. */
-// src: DW4 src/cri/mpsdmx.c MPS_DecodeChunk and mpsdmx_Decode
-int MPS_DecodeChunk(MpsHn *mps, unsigned char *pos, int n, int *len, int *flags) {
-    int unit[2];
+int MPS_DecodeChunk(MpsHn *mps, unsigned char *pos, int n, int *len, MpsScKind *flags) {
+    int size;
+    int kinds;
     int more;
-    int found;
     int kind;
     MpsSysHd *sysHd;
 
@@ -303,12 +300,11 @@ int MPS_DecodeChunk(MpsHn *mps, unsigned char *pos, int n, int *len, int *flags)
         return MPSLIB_SetErr(0, 0xFF020301);
     }
     while (n >= 4) {
-        more = mpsdec_DecOneHd(mps, pos, n, &unit[0], &unit[1]);
-        found = *flags | unit[1];
-        pos += unit[0];
-        n -= unit[0];
-        *len += unit[0];
-        *flags = found;
+        more = mpsdec_DecOneHd(mps, pos, n, &size, &kinds);
+        pos += size;
+        n -= size;
+        *flags |= kinds;
+        *len += size;
         if (more == 0) {
             break;
         }
@@ -323,4 +319,3 @@ int MPS_DecodeChunk(MpsHn *mps, unsigned char *pos, int n, int *len, int *flags)
     }
     return 0;
 }
-#endif

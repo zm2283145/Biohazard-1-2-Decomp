@@ -322,7 +322,6 @@ extern char D_00232358[];
 extern char D_002323A8[];
 extern char D_00234678[];
 extern char D_00234C68[];
-extern unsigned int D_00234E10[];
 extern char D_00237F28[];
 extern char kTexSuffix[];
 extern char D_00238008[];
@@ -2536,9 +2535,6 @@ unsigned int gPadButtonBits[28] = {
     0x00000000U,
 };
 
-unsigned int D_00223830[8] = {
-    0x0018AFE4U, 0x0018B0B0U, 0x0018B1A4U, 0x0018B374U, 0x0018B3F4U, 0x0018B4A0U, 0x00000000U, 0x00000000U,
-};
 
 unsigned int D_00223890[8] = {
     0x0018CDB0U, 0x0018CDB0U, 0x0018CE28U, 0x0018CDB0U, 0x0018CDB0U, 0x0018CDB0U, 0x00000000U, 0x00000000U,
@@ -2617,11 +2613,6 @@ unsigned int gCardTagSlot[2] = {
 char gSaveIconPackName[24] = "CNICON.BIN";
 
 char D_00234C68[24] = "Conexant";
-
-unsigned int D_00234E10[12] = {
-    0x001CDDA4U, 0x001CDCE4U, 0x001CDD14U, 0x001CDD40U, 0x001CDD6CU, 0x001CDDA4U, 0x001CDDA4U, 0x001CDDA4U,
-    0x001CDDA4U, 0x001CDDA4U, 0x00000000U, 0x00000000U,
-};
 
 char D_00237F28[24] = "DATA\\ROM\\TEX\\";
 

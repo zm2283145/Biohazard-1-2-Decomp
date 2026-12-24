@@ -26,7 +26,7 @@ s32 sceVibSetActParam(s32 socket, s32 n, u8 *mode, s32 len, u8 *data); /* libdbc
 extern PadMap gDigitalPadMap[16]; /* map for a digital pad */
 extern PadMap gAnalogPadMap[16]; /* map for an analog pad */
 void read_pad_socket(s32 port);
-s32 scale_stick_axis(u32 v);
+static s32 scale_stick_axis(u32 v);
 
 /* Updates a pad's button state: previous, current, newly pressed, newly released and changed.
    Both games. */
@@ -88,7 +88,7 @@ void poll_port0_pad(void) {
 
 /* A stick axis (0-255) to -127..127; the bytes 87 to 168 give 0 (the dead zone).
    Both games. */
-s32 scale_stick_axis(u32 v) {
+static s32 scale_stick_axis(u32 v) {
     f32 f = v;
 
     if (f >= 128.0f) {
@@ -180,131 +180,164 @@ void read_pad_port0(void) {
 }
 #pragma pop
 
-#ifdef NON_MATCHING /* not matching, and not checked instruction by instruction: some offsets, constants or calls read
-   differently from the original (the original unrolls the copies) */
+#pragma push
+#pragma optimization_level 4
 /* Read a socket: connect, read the button profile once, then the buttons and sticks every frame.
+   Ported from Monster Hunter 2's decomp (mh2-decomp, CC0): Pad_ReadPort.
    Both games. */
+// src: MH2 0x0018B800
+/* match: built at optimization level 4, as MH2's pad code is; at level 3 the registers differ. */
 void read_pad_socket(s32 port) {
-    PadData *raw = &gPadRawData[port];
-    PadPort *pp;
-    u8 prof[4];
-    u8 info[4];
-    u8 d[0x20];
+    u8 data[40];
+    u8 buttonProfile[4];
+    u8 vibBytes[4];
     s32 i;
 
-    *raw = ps2pad_backup[port];
-    pp = &ps2slot[port];
-    switch (scePad2GetState(pp->socket)) {
+    gPadRawData[port] = ps2pad_backup[port];
+    /* scePad2GetState: 1 goes on to read; 0 and the rest read as no pad */
+    switch (scePad2GetState(ps2slot[port].socket)) {
     case 1:
-        pp->state = 2;
-        if (pp->tries == 0) {
-            *raw = ps2pad_clear;
-            if (scePad2GetButtonProfile(pp->socket, prof) < 0) {
-                return;
-            }
-            pp->profile = prof[0] | (prof[1] << 8) | ((prof[3] << 24) | (prof[2] << 16));
-            if (sceVibGetProfile(pp->socket, info) >= 0) {
-                pp->actuators = info[0];
-            }
-            if (pp->profile & 0xFFFF0000) {
-                if (pp->profile & 0xFFF00000) {
-                    pp->kind = 2;
-                } else {
-                    pp->kind = 1;
-                }
+        ps2slot[port].state = 2;
+        break;
+    case 0:
+        ps2slot[port].state = 1;
+        ps2slot[port].tries = 0;
+        ps2slot[port].unk4 = 0;
+        ps2slot[port].vibrate = 0;
+        ps2slot[port].profile = 0;
+        ps2slot[port].actuators = 0;
+        gPadRawData[port] = ps2pad_clear;
+        gPadStates[port].type = 0;
+        gPadStates[port].flags = 0;
+        gPadStates[port].status = ps2slot[port].state;
+        return;
+    case 2:
+    case 3:
+    default:
+        ps2slot[port].state = 2;
+        ps2slot[port].tries = 0;
+        ps2slot[port].unk4 = 0;
+        ps2slot[port].vibrate = 0;
+        ps2slot[port].profile = 0;
+        ps2slot[port].actuators = 0;
+        gPadRawData[port] = ps2pad_clear;
+        gPadStates[port].type = 0;
+        gPadStates[port].flags = 0;
+        gPadStates[port].status = ps2slot[port].state;
+        return;
+    }
+    if (ps2slot[port].tries == 0) {
+        gPadRawData[port] = ps2pad_clear;
+        if (scePad2GetButtonProfile(ps2slot[port].socket, buttonProfile) < 0) {
+            return;
+        }
+        ps2slot[port].profile =
+            (buttonProfile[3] << 24) | (buttonProfile[2] << 16) | (buttonProfile[1] << 8) | buttonProfile[0];
+        if (sceVibGetProfile(ps2slot[port].socket, vibBytes) >= 0) {
+            ps2slot[port].actuators = vibBytes[0];
+        }
+        /* the profile's high half lists the analog parts: the sticks from bit
+         * 16, the pressures from bit 20 */
+        if (ps2slot[port].profile & 0xFFFF0000) {
+            if (ps2slot[port].profile & 0xFFF00000) {
+                ps2slot[port].kind = 2;
             } else {
-                pp->kind = 0;
+                ps2slot[port].kind = 1;
             }
-            switch (pp->kind) {
-            case 0:
-                gPadStates[port].type = 1;
-                gPadStates[port].flags = 0;
-                for (i = 0; i < 16; i++) {
-                    gPadButtonMaps[port][i] = gDigitalPadMap[i];
-                }
-                break;
-            case 1:
-                gPadStates[port].type = 1;
-                gPadStates[port].flags = 0x60;
-                for (i = 0; i < 16; i++) {
-                    gPadButtonMaps[port][i] = gAnalogPadMap[i];
-                }
-                break;
-            case 2:
-                gPadStates[port].type = 1;
-                gPadStates[port].flags = 0x73;
-                for (i = 0; i < 16; i++) {
-                    gPadButtonMaps[port][i] = gAnalogPadMap[i];
-                }
-                break;
-            }
-            if (!(pp->actuators & 3)) {
-                pp->vibrate = 0;
-            } else {
-                pp->vibrate = 1;
-            }
-            pp->tries++;
         } else {
-            if (scePad2Read(pp->socket, d) < 0) {
-                return;
+            ps2slot[port].kind = 0;
+        }
+        switch (ps2slot[port].kind) {
+        case 0:
+            gPadStates[port].type = 1;
+            gPadStates[port].flags = 0;
+            for (i = 0; i < 16; i++) {
+                gPadButtonMaps[port][i].mask = gDigitalPadMap[i].mask;
+                gPadButtonMaps[port][i].unk4 = gDigitalPadMap[i].unk4;
             }
-            pp->state = 1;
-            raw->status = 0;
-            raw->unk1 = 0;
-            raw->buttons = (d[0] << 8) | d[1];
-            switch (pp->kind) {
-            case 2:
-                raw->stick[0] = d[2];
-                raw->stick[1] = d[3];
-                raw->stick[2] = d[4];
-                raw->stick[3] = d[5];
-                for (i = 0; i < 12; i++) {
-                    raw->pressure[i] = d[6 + i];
-                }
-                break;
-            case 1:
-                raw->stick[0] = d[2];
-                raw->stick[1] = d[3];
-                raw->stick[2] = d[4];
-                raw->stick[3] = d[5];
-                break;
-            case 0:
-                break;
-            default:
-                *raw = ps2pad_clear;
-                break;
+            break;
+        case 1:
+            gPadStates[port].type = 1;
+            gPadStates[port].flags = 0x60;
+            for (i = 0; i < 16; i++) {
+                gPadButtonMaps[port][i].mask = gAnalogPadMap[i].mask;
+                gPadButtonMaps[port][i].unk4 = gAnalogPadMap[i].unk4;
             }
-            if (pp->vibTimer != 0 && --pp->vibTimer == 0) {
+            break;
+        case 2:
+            gPadStates[port].type = 1;
+            gPadStates[port].flags = 0x73;
+            for (i = 0; i < 16; i++) {
+                gPadButtonMaps[port][i].mask = gAnalogPadMap[i].mask;
+                gPadButtonMaps[port][i].unk4 = gAnalogPadMap[i].unk4;
+            }
+            break;
+        }
+        if ((ps2slot[port].actuators & 3) == 0) {   /* neither motor */
+            ps2slot[port].vibrate = 0;
+        } else {
+            ps2slot[port].vibrate = 1;
+        }
+        ps2slot[port].tries++;
+    } else {
+        if (scePad2Read(ps2slot[port].socket, data) < 0) {
+            return;
+        }
+        ps2slot[port].state = 1;
+        gPadRawData[port].status = 0;
+        gPadRawData[port].unk1 = 0;
+        gPadRawData[port].buttons = (data[0] << 8) | data[1];
+        switch (ps2slot[port].kind) {
+        case 0:
+            break;
+        case 1:
+            gPadRawData[port].stick[0] = data[2];
+            gPadRawData[port].stick[1] = data[3];
+            gPadRawData[port].stick[2] = data[4];
+            gPadRawData[port].stick[3] = data[5];
+            break;
+        case 2:
+            gPadRawData[port].stick[0] = data[2];
+            gPadRawData[port].stick[1] = data[3];
+            gPadRawData[port].stick[2] = data[4];
+            gPadRawData[port].stick[3] = data[5];
+            gPadRawData[port].pressure[0] = data[6];
+            gPadRawData[port].pressure[1] = data[7];
+            gPadRawData[port].pressure[2] = data[8];
+            gPadRawData[port].pressure[3] = data[9];
+            gPadRawData[port].pressure[4] = data[10];
+            gPadRawData[port].pressure[5] = data[11];
+            gPadRawData[port].pressure[6] = data[12];
+            gPadRawData[port].pressure[7] = data[13];
+            gPadRawData[port].pressure[8] = data[14];
+            gPadRawData[port].pressure[9] = data[15];
+            gPadRawData[port].pressure[10] = data[16];
+            gPadRawData[port].pressure[11] = data[17];
+            break;
+        default:
+            gPadRawData[port] = ps2pad_clear;
+            break;
+        }
+        if (ps2slot[port].vibTimer != 0) {
+            if (--ps2slot[port].vibTimer == 0) {
                 flPADShockSet(port, 0, 0);
             }
         }
-        gPadStates[port].status = pp->state;
-        return;
-    case 0:
-        pp->state = 1;
-        break;
-    default:
-        pp->state = 2;
-        break;
     }
-    pp->tries = 0;
-    pp->unk4 = 0;
-    pp->vibrate = 0;
-    pp->profile = 0;
-    pp->actuators = 0;
-    *raw = ps2pad_clear;
-    gPadStates[port].type = 0;
-    gPadStates[port].flags = 0;
-    gPadStates[port].status = pp->state;
+    gPadStates[port].status = ps2slot[port].state;
 }
-#endif
+#pragma pop
 
+#pragma push
+#pragma optimization_level 4
 /* Reads a port's data for this frame: flips the active-low buttons, maps the hardware bits to the game's bits through
    the pad's map, and scales the sticks.
    Both games. */
-#ifdef NON_MATCHING   /* not matching: 153 of 205 words differ. With scale_stick_axis static the frame, calls and copy loop agree; what is left is register choice (the original keeps port*32 in a2 and the PadData pointer in a3, ours uses v1/a1) and the original shares one 'return 1' tail */
+/* match: optimization level 4, as read_pad_socket (MH2 builds its pad code so). */
 s32 decode_controller_packet(s32 port) {
+    u16 *btn;
     s32 i;
+    PadMap *map;
     u32 b;
 
     if (ps2slot[port].state == 0) {
@@ -330,9 +363,11 @@ s32 decode_controller_packet(s32 port) {
     case 0x08:
     case 0x10:
     case 0x20:
+        map = gPadButtonMaps[port];
         b = 0;
+        btn = &gPadRawData[port].buttons;
         for (i = 0; i < 16; i++) {
-            if (gPadRawData[port].buttons & gPadButtonMaps[port][i].mask) {
+            if (*btn & map[i].mask) {
                 b |= gPadButtonBits[i];
             }
         }
@@ -358,7 +393,7 @@ s32 decode_controller_packet(s32 port) {
     }
     return 1;
 }
-#endif
+#pragma pop
 
 /* Stores the switch that locks the pads to analog mode.
    Both games. */

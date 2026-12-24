@@ -1841,7 +1841,6 @@ MenuText D_00559D70[20] = {
     { 53, 0, 0, 272, 418, 40, 16 },
 };       /* the brightness screen's boxes */
 
-#ifdef NON_MATCHING   /* 7 words: below 0x80 the marker's x is loaded after the multiply, not before it */
 extern MenuPos D_00559E60[];        /* each line's place */
 extern char *D_0055B160[];          /* the lines */
 extern f32 D_00239CC4;              /* how far the marker moves per step */
@@ -1851,7 +1850,7 @@ void Movie_StopAndDestroy(void);
 
 /* How far the brightness marker moves for v steps.
    File 1 only. */
-static inline s16 MarkerTravel(s32 v) {
+static inline s32 MarkerTravel(s32 v) {
     return D_00239CC4 * v;
 }
 
@@ -2004,7 +2003,6 @@ void step_brightness_screen(DemoTask *w, u16 pressed, u16 held) {
     draw_text_at_cursor(buf);
     Brightness_DrawTint();
 }
-#endif
 
 MenuText D_00559E80[22] = {
     { 2, 0, 0, 0, 0, 0, 0 },
@@ -4214,7 +4212,82 @@ typedef struct {
 
 #define RECORDS ((RecordsScreenWork *)D_0023BE40)
 
-void func_00552840(void *work);
+typedef union {
+    MenuList list;
+    RecordsScreenWork records;
+} DemoScreenWork;
+
+extern MenuText D_0055A660[];
+void draw_text_with_colour_tags(const char *s, s32 x, s32 y, s32 size);
+
+void func_00552840(DemoScreenWork *work) {
+    MenuText box;
+    s32 line;
+    s32 n;
+    s32 y;
+    s32 j;
+    s32 first;
+    s16 down;
+    s32 i;
+
+    func_0054BFF0(D_0055A660, 0x14, -1);
+    for (i = 0; i < 5; i++) {
+        if (i == (&((DemoScreenWork *)D_0023BE40)->records)->page) {
+            box = D_0055A660[i + 0x14];
+            func_0054BFF0(&box, 1, D_0023A44C);
+        }
+    }
+    func_0054BFF0(&D_0055A660[25], 0xA, -1);
+    box = D_0055A660[35];
+    n = (s32)((DemoScreenWork *)D_0023BE40)->list.bar;
+    if (n >= 0) {
+        down = (f32)(u32)(&((DemoScreenWork *)D_0023BE40)->records)->scroll * ((DemoScreenWork *)D_0023BE40)->list.step;
+        box.y = box.y + down;
+        box.h = 0x10;
+        for (;;) {
+            func_0054BFF0(&box, 1, -1);
+            if (n - 0x10 <= 0) {
+                if (n <= 0) {
+                    break;
+                }
+                box.h = n;
+                n = 0;
+            } else {
+                n -= 0x10;
+            }
+            box.y += 0x10;
+        }
+    }
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x18);
+    set_active_font_palette_index(0);
+    set_active_font_packed_rgba(0x80808080);
+    i = (&((DemoScreenWork *)D_0023BE40)->records)->kind;
+    set_active_font_cursor_xy(D_0055A5A0[i + 8].x, D_0055A5A0[i + 8].y);
+    draw_text_at_cursor(D_0055A5D0[i + 1]);
+    set_font_square_size(0x14);
+    for (i = 4; i < 6; i++) {
+        set_active_font_cursor_xy(D_0055A5A0[i].x, D_0055A5A0[i].y);
+        draw_text_at_cursor(D_0055A5D0[i]);
+    }
+    set_font_square_size(0x14);
+    y = 0x86;
+    first = (&((DemoScreenWork *)D_0023BE40)->records)->scroll;
+    set_active_font_cursor_xy(0x28, y);
+    set_active_font_packed_rgba(0x80808080);
+    draw_text_with_colour_tags(gRecordPageLines[0], 0x28, y, 0x14);
+    y += 0x14;
+    for (j = 1; j < 13; j++) {
+        line = first + j;
+        if (!(line < work->records.lines)) {
+            break;
+        }
+        set_active_font_cursor_xy(0x28, y);
+        set_active_font_packed_rgba(0x80808080);
+        draw_text_with_colour_tags(gRecordPageLines[line], 0x28, y, 0x14);
+        y += 0x14;
+    }
+}
 void set_active_font_no_shadow(s32 a);
 
 /* The records screen: the menu of the three record kinds (left and right pick, 0x20 opens, Circle (0x10) leaves),
@@ -4294,7 +4367,7 @@ void func_00551F80(DemoTask *w, u16 pressed, u16 held) {
                 RECORDS->scroll++;
             }
         }
-        func_00552840(D_0023BE40);
+        func_00552840((DemoScreenWork *)D_0023BE40);
         break;
     case 3:
         if (pressed & PAD_BACK) {
@@ -4328,13 +4401,13 @@ void func_00551F80(DemoTask *w, u16 pressed, u16 held) {
                 RECORDS->scroll++;
             }
         }
-        func_00552840(D_0023BE40);
+        func_00552840((DemoScreenWork *)D_0023BE40);
         break;
     case 4:
         if (pressed & PAD_BACK) {
             *step = 1;
         }
-        func_00552840(D_0023BE40);
+        func_00552840((DemoScreenWork *)D_0023BE40);
         break;
     }
 }

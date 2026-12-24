@@ -554,9 +554,45 @@ def non_rodata_symbols(path):
     return out
 
 
+def _name_duplicate_sections(path, kind):
+    d = bytearray(Path(path).read_bytes())
+    e_shoff, = struct.unpack_from("<I", d, 0x20)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    sh = [list(struct.unpack_from("<10I", d, e_shoff + i * e_shentsize)) for i in range(e_shnum)]
+    names = bytes(d[sh[e_shstrndx][4]:sh[e_shstrndx][4] + sh[e_shstrndx][5]])
+    nm = [names[s[0]:names.index(b"\0", s[0])].decode() for s in sh]
+    idxs = [i for i, n in enumerate(nm) if n == kind and sh[i][5] > 0]
+    if len(idxs) < 2:
+        return False
+    first = {}
+    for s in sh:
+        if s[1] == SHT_SYMTAB:
+            str_so = sh[s[6]][4]
+            for k in range(s[5] // 16):
+                st_name, st_val, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", d, s[4] + k * 16)
+                if st_shndx in idxs and st_val == 0 and (st_info & 0xF) == STT_OBJECT and (st_info >> 4) != 0 and st_name:
+                    first.setdefault(st_shndx, d[str_so + st_name:d.index(b"\0", str_so + st_name)].decode())
+    if any(i not in first for i in idxs):
+        return False
+    new_names = bytearray(names)
+    for i in idxs:
+        sh[i][0] = len(new_names)
+        new_names.extend(f"{kind}.{first[i]}".encode() + b"\0")
+    if len(d) % 4:
+        d.extend(b"\0" * (4 - len(d) % 4))
+    sh[e_shstrndx][4], sh[e_shstrndx][5] = len(d), len(new_names)
+    d.extend(new_names)
+    for i, s in enumerate(sh):
+        struct.pack_into("<10I", d, e_shoff + i * e_shentsize, *s)
+    Path(path).write_bytes(d)
+    return True
+
+
 def rename_gnu_data(path, kind):
     """Rename GNU section `kind` (.data, .sdata, or unreferenced .rodata) to `<kind>.<first_symbol>`,
     or split a pure-data GNU object with multiple global STT_OBJECT symbols into per-symbol sections."""
+    if _name_duplicate_sections(path, kind):
+        return True
     objs = defined_objects(path, kind)
     if objs and objs[0][0] == 0:
         first = objs[0][1]

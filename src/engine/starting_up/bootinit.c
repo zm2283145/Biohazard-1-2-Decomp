@@ -1108,10 +1108,39 @@ char *func_001D08F0(s32 n, s32 kind) {
     return gAssetFileName;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* The file name for texture id (kind 0) or model (kind 1); arg is the id's argument (low 16
    bits a number, high 16 bits a sub-number).
    File 1 only. */
+#ifdef VERSION_F2
+extern char D_002472E8[], D_002472F8[], D_00247300[], D_00247310[], D_00247318[], D_00247320[], D_00247330[], D_00247338[], D_00247348[];
+extern char *D_0021F420[], *D_0021F710[], *D_0021F680[], *D_0021F9A0[];
+extern char *D_00249570[1], *D_00249574[1], *D_00249578[1], *D_0024957C[1], *D_00249580[1], *D_00249584[1], *D_00249588[1], *D_0024958C[1];
+extern char *D_00249590[1], *D_00249594[1], *D_00249598[1], *D_0024959C[1], *D_002495A0[1], *D_002495A4[1], *D_002495A8[1], *D_002495AC[1];
+extern char *D_002495B0[1], *D_002495B4[1], *D_002495B8[1], *D_002495BC[1];
+extern char *D_002495C0[1], *D_002495C4[1], *D_002495C8[1], *D_002495CC[1], *D_002495D0[1], *D_002495D4[1], *D_002495D8[1], *D_002495DC[1];
+extern char *D_002495E0[1], *D_002495E4[1], *D_002495E8[1], *D_002495EC[1], *D_002495F0[1], *D_002495F4[1], *D_002495F8[1], *D_002495FC[1];
+extern char *D_00249600[1], *D_00249604[1], *D_00249608[1];
+char *func_001D4060(s32 n, s32 kind);
+char *func_001D40D0(s32 n, s32 kind);
+#define D_0023A09C D_002495B8
+#define D_0023A0C0 D_00249608
+#define D_00238008 D_002472E8
+#define D_00238018 D_002472F8
+#define D_00238020 D_00247300
+#define D_00238030 D_00247310
+#define D_00238038 D_00247318
+#define D_00238040 D_00247320
+#define D_00238050 D_00247330
+#define D_002187F0 D_0021F420
+#define D_00218AB0 D_0021F710
+#define D_00218A30 D_0021F680
+#define D_00218D20 D_0021F9A0
+#define D_00238058 D_00247338
+#define D_00238068 D_00247348
+#define func_001D0880 func_001D4060
+#define func_001D08F0 func_001D40D0
+#define D_0023A0A0 D_002495BC
+#endif
 char *build_texture_file_name(s32 id, u32 arg, s32 kind, s32 alt) {
     u32 sub = (arg & 0xFFFF0000) >> 16;
 
@@ -1179,6 +1208,94 @@ char *build_texture_file_name(s32 id, u32 arg, s32 kind, s32 alt) {
         return func_001D08F0(arg & 0xFFFF, kind);
     }
     if (id >= 0x2A00 && id < 0x3000) {
+#ifdef VERSION_F2
+        if (kind == 0) {
+            switch (sub) {
+            case 0:
+                return D_002495B0[arg & 0xFFFF];
+            case 1:
+                return D_00249570[arg & 0xFFFF];
+            case 2:
+                return D_00249574[arg & 0xFFFF];
+            case 6:
+                return D_00249578[arg & 0xFFFF];
+            case 10:
+                return D_0024957C[arg & 0xFFFF];
+            case 15:
+                return D_00249580[arg & 0xFFFF];
+            case 20:
+                return D_00249584[arg & 0xFFFF];
+            case 21:
+                return D_00249588[arg & 0xFFFF];
+            case 22:
+                return D_0024958C[arg & 0xFFFF];
+            case 23:
+                return D_00249590[arg & 0xFFFF];
+            case 24:
+                return D_00249594[arg & 0xFFFF];
+            case 26:
+                return D_00249598[arg & 0xFFFF];
+            case 27:
+                return D_0024959C[arg & 0xFFFF];
+            case 28:
+                return D_002495A0[arg & 0xFFFF];
+            case 29:
+                return D_002495A4[arg & 0xFFFF];
+            case 30:
+                return D_002495A8[arg & 0xFFFF];
+            case 35:
+                return D_002495AC[arg & 0xFFFF];
+            case 40:
+                return D_002495B0[arg & 0xFFFF];
+            case 41:
+                return D_002495B4[arg & 0xFFFF];
+            default:
+                return D_00249594[arg & 0xFFFF];
+            }
+        }
+        switch (sub) {
+        case 0:
+            return D_00249600[arg & 0xFFFF];
+        case 1:
+            return D_002495C0[arg & 0xFFFF];
+        case 2:
+            return D_002495C4[arg & 0xFFFF];
+        case 6:
+            return D_002495C8[arg & 0xFFFF];
+        case 10:
+            return D_002495CC[arg & 0xFFFF];
+        case 15:
+            return D_002495D0[arg & 0xFFFF];
+        case 20:
+            return D_002495D4[arg & 0xFFFF];
+        case 21:
+            return D_002495D8[arg & 0xFFFF];
+        case 22:
+            return D_002495DC[arg & 0xFFFF];
+        case 23:
+            return D_002495E0[arg & 0xFFFF];
+        case 24:
+            return D_002495E4[arg & 0xFFFF];
+        case 26:
+            return D_002495E8[arg & 0xFFFF];
+        case 27:
+            return D_002495EC[arg & 0xFFFF];
+        case 28:
+            return D_002495F0[arg & 0xFFFF];
+        case 29:
+            return D_002495F4[arg & 0xFFFF];
+        case 30:
+            return D_002495F8[arg & 0xFFFF];
+        case 35:
+            return D_002495FC[arg & 0xFFFF];
+        case 40:
+            return D_00249600[arg & 0xFFFF];
+        case 41:
+            return D_00249604[arg & 0xFFFF];
+        default:
+            return D_002495E4[arg & 0xFFFF];
+        }
+#else
         if (kind == 0) {
             switch (sub) {
             case 0:
@@ -1221,6 +1338,7 @@ char *build_texture_file_name(s32 id, u32 arg, s32 kind, s32 alt) {
         default:
             return D_0023A0AC[arg & 0xFFFF];
         }
+#endif
     }
     if (id >= 0x3000 && id < 0x3100) {
         if (kind == 0) {

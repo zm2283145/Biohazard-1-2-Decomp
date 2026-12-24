@@ -122,7 +122,6 @@ u8 choose_partner_item_for_lead(DrawObjFull *o, u8 *slots, s32 n) {
 /* For a lead's request item (0x136, 0x137, 0x13A, 0x13C), picks the partner's item among its 0xF-0x12
    (the one asked for first, an empty one at once) into *out; 1 when the item picked isn't needed.
    File 2 only. */
-#ifdef NON_MATCHING   /* registers: the element pointer and the id take each other's (a2/t0); the .lit4 constants are fine now */
 u8 pick_partner_item_for_request(DrawObjFull *o, u8 item, u8 *out) {
     u8 r = 0;
     u8 state = 3;
@@ -131,9 +130,10 @@ u8 pick_partner_item_for_request(DrawObjFull *o, u8 item, u8 *out) {
     u8 slots[8];
     s32 n;
     s32 i;
+    s32 want;
     DrawObjFull *lead;
-    ItemSlot *e;
     u8 slot;
+    ItemSlot *e;
     u16 id;
 
     switch (*(u16 *)gRoomItemId[item]) {
@@ -176,6 +176,7 @@ u8 pick_partner_item_for_request(DrawObjFull *o, u8 item, u8 *out) {
         break;
     }
     n = flatten_single_actor_carried_item_ids(o, slots, 8);
+    want = kind;    /* match: the original masks kind to 16 bits once here, into its own register */
     for (i = 0; i < n; i++) {
         /* @bug: tests the first slot instead of slot i. */
         if (slots[0] != 0) {
@@ -187,10 +188,10 @@ u8 pick_partner_item_for_request(DrawObjFull *o, u8 item, u8 *out) {
                     *out = slot;
                     state = 0;
                     break;
-                } else if (state > 1 && kind == id) {
+                } else if (state > 1 && want == id) {
                     *out = slot;
                     state = 1;
-                } else if (state > 2 && kind != id) {
+                } else if (state > 2 && want != id) {
                     *out = slot;
                     state = 2;
                 }
@@ -247,7 +248,6 @@ u8 pick_partner_item_for_request(DrawObjFull *o, u8 item, u8 *out) {
     }
     return r;
 }
-#endif
 
 /* The partner's step bringing the lead his item (unk10AC): walks to him (and back to where he was), waits
    within 200, and hands over; gives up when the lead is busy or gone or the item is.

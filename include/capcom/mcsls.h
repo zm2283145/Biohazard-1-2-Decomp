@@ -10,6 +10,7 @@
 typedef struct CNMSGB {
     CCnNetMsg m;
     u8 x18[10];
+    u16 code;           /* 0x22: a health message's code (mcsls_recv) */
 } CNMSGB;
 
 typedef struct MCSPL {
@@ -110,7 +111,13 @@ extern s32 D_0024955C;
 #else
 #define MCSLS_STALL_LIMIT 900
 #endif
-extern f32 DROP_TIMEOUT;
+/* The seconds a player may stay silent before mcsls_recv drops them: 20 in File 1; a variable in File 2. */
+#ifdef VERSION_F2
+extern f32 D_00249558;
+#define MCSLS_DROP_TIMEOUT D_00249558
+#else
+#define MCSLS_DROP_TIMEOUT 20.0f
+#endif
 extern s32 send_health_ans;
 
 #endif

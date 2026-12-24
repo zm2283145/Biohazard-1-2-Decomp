@@ -1,5 +1,5 @@
 {
-  "inputs": "07c6bd40abdf94035ade92fdf1905b8b4dff4258b1fa1b984378f177b5c80b85",
+  "inputs": "2a76088d1ef3cb8e51cd39da8874c30f277e1e513bded33dedc250881e3f260b",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "4b021bf9b0562763677475f9c71f44d94b4a5cd1eb3a04a2b03efe3827bf2bfb",
-    "objects": "61b73e414be390e3ad5efbc3c3bb7b8dc5a1ef266243d982a8c93798b57b3662",
-    "functions": "fb108e931f69300e5b0341a53b24f161c9ec93dbe851a4320536984aa3353309",
-    "report": "45246581dadc1c49711ee433ff101a8241f0455480239b436681361ce1142f88",
+    "audit": "5f00fb6e895946beef8587582dea7f5e8e3ace0589a16900895fa463c1af729b",
+    "objects": "3e69dcb1d73c968b6e22fd0caf6610bb1a8fbd913c72793d3c94ae258230f2d4",
+    "functions": "dd967800456cb8ae4b38a8272d5970f53efcdaf11a290226c4f15550fc38140e",
+    "report": "e4295a5806fb8d82cfbd9445e716fe882ad936de96dc3058f1aa531b4a5e1f6c",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -692,9 +692,9 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "bdd7dc3c60b763f66f1c38b75cf6444f8c574fcd21aaddbcd481efbb6e6759a8",
-    "objects": "2fced2fae990f96962b4c48e9c214ac4e0492943e101b23f2d08a0fa0a385181",
-    "functions": "22cf1b4eac5a6cb06e99b9c473554ff1a8a1ae0ca5b4b0b0af8188b387912cf4",
-    "report": "c2b8a5c657420b3d5854c53778aaac08257a04ad26421305a58601797209eecd",
+    "objects": "b6f5b9989f90c9f869832ef8da772829397e7642fb9980f925b56261ce736394",
+    "functions": "fd578dc472cf66b5ae6969e2589a005ada4a5ad45fbad43996fa47823affe657",
+    "report": "e21db9a02c1fb450635817f42639362470882ac8843c226f26ca158201c5f0e3",
     "tables": [
       {
         "name": "func_007100D0",

@@ -1321,42 +1321,43 @@ void Shop_DrawBuyWindow(ShopWork *w) {
 /* One of the yes/no window's boxes (D_00568890[k]) growing open: across over unk70, down over
    unk74, faded by unk78.
    File 2 only. */
-#ifdef NON_MATCHING   /* the load order of the box's fields; one mask short */
+#pragma push
+#pragma optimization_level 4
 void func_0054BC60(ShopWork *w, s32 k) {
-    MenuText2 rec;
-    u16 width;
+    u16 cw;
+    s32 m;
+    u16 ch;
+    u16 x;
     u16 dw;
-    u16 height;
-    u16 dh;
-    u16 cx;
-    u16 cy;
+    MenuText2 t;
+    u16 h;
 
     if (w->unk78 != 0) {
-        width = D_00568890[k].w;
+        cw = D_00568890[k].w;
         if (w->unk70 >= 4) {
             dw = 0;
         } else {
-            dw = width - (u16)(width / 4 * w->unk70);
+            dw = cw - (u16)(((u32)cw >> 2) * w->unk70);
         }
-        cx = D_00568890[k].x + width / 2;
-        rec.x = cx - dw / 2;
-        height = D_00568890[k].h;
-        if (w->unk74 >= 3) {
-            dh = 2;
+        x = (u16)(((u32)cw >> 1) + D_00568890[k].x) - ((u32)dw >> 1);
+        ch = D_00568890[k].h;
+        m = w->unk74;
+        if (m >= 3) {
+            h = 2;
         } else {
-            dh = height - (u16)(height / 3 * w->unk74);
+            h = ch - (u16)(ch / 3 * m);
         }
-        cy = D_00568890[k].y + height / 2;
-        rec.y = cy - dh / 2;
-        rec.w = dw;
-        rec.h = dh;
-        rec.id = 0;
-        rec.kind = 1;
-        rec.flip = 0;
-        func_0054BDB0(&rec, gCollectionFonts, 1, (w->unk78 << 24) | 0xFFFFFF);
+        t.y = (u16)(((u32)ch >> 1) + D_00568890[k].y) - ((u32)h >> 1);
+        t.w = dw;
+        t.x = x;
+        t.h = h;
+        t.id = 0;
+        t.kind = 1;
+        t.flip = 0;
+        func_0054BDB0(&t, gCollectionFonts, 1, (w->unk78 << 24) | 0xFFFFFF);
     }
 }
-#endif
+#pragma pop
 
 /* Sorts the unlocked items of D_00564FC0 into the seven groups (by D_00567F00's group), keeping
    sel's item picked.

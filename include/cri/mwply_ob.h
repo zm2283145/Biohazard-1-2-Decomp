@@ -4,13 +4,14 @@
 #define DW4_CRI_MWPLY_H
 
 #include "cri/sj.h"
+#include "cri/sfmpv_ob.h"
 
 typedef struct MwsfdPly MwsfdPly;
 
 /* the player's function table (mwply_vtbl); CRI's mwPly* calls on a handle go through it */
 typedef struct MwsfdPlyVtbl {
     void *reserved0[3];
-    void (*vsyncProc)(void);                                  /* 12: mwsfsvr_VsyncProc */
+    void (*vsyncProc)(void);                                  /* 12: mwSfdVsync */
     int (*execSvrHndl)(MwsfdPly *ply);                        /* 16: mwPlyExecSvrHndl */
     void (*destroy)(MwsfdPly *ply);                           /* 20: mwSfdDestroy */
     void (*startFname)(MwsfdPly *ply, char *fname);           /* 24: mwPlyStartFname */
@@ -61,10 +62,9 @@ typedef struct MwsfdMemPool {
     int used;
 } MwsfdMemPool;
 
-typedef enum MwsfdChromaPos {
-    MWSFD_CHROMA_POS_0,
-    MWSFD_CHROMA_POS_1
-} MwsfdChromaPos;
+/* Where the chroma samples sit: SFD's own type. The compiler treats the frame's two positions and the picture
+   information's as one type (mwsffrm_SaveFrmDetail's loads wait for the stores). */
+typedef SfdChromaPos MwsfdChromaPos;
 
 /* The transparence key of the luminance alpha. */
 typedef enum MwsfdLumiKey {
@@ -106,10 +106,10 @@ typedef struct MwsfdFrm {
     MwsfdFrmTail tail;        /* 80 */
 } MwsfdFrm;
 
-/* The picture information of the frame handed out, as SFX takes it (mwsfsfx_SetPicFmtToSfx). */
+/* The picture information of the frame handed out, as SFX takes it (mwsfsfx_SetFrmDetail). */
 typedef struct MwsfdPicInf {
-    unsigned int pictureStructure; /* 0 */
-    unsigned int chromaFormat;     /* 4 */
+    M2vPicStruct pictureStructure; /* 0 */
+    M2vChromaFormat chromaFormat;  /* 4 */
     int progressiveFrame;          /* 8 */
     int topFieldFirst;             /* 12 */
     int repeatFirstField;          /* 16 */
@@ -174,7 +174,7 @@ typedef struct MwsfdColAdj {
 
 struct MwsfdPly {
     MwsfdPlyVtbl *vtbl;             /* 0 */
-    int used;                       /* 4 */
+    volatile int used;              /* 4: 1 while in use; read by the server thread (mwPlyExecSvrHndl) */
     MwsfdStat stat;                 /* 8 */
     MwsfdCreInf cre;                /* 12 */
     int rsvMade;                    /* 60: set to 1 when the player is made; nothing reads it (RE4 leaves it unnamed, x3c) */

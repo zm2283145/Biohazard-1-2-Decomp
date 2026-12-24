@@ -345,6 +345,8 @@ int MPVM2V_DecodePicAtr(MpvHn *hn, SfdSj *sj) {
     return -1;
 }
 
+void mpv_GetLowerInf(MpvHn *hn);
+
 #ifdef NON_MATCHING /* 16 of 85 instructions differ, in load order only: the original copies picInf as 21 words
                        (lw/sw, three more saved registers); a struct copy here uses ldl/ldr, and field-by-field
                        copies with every order of the five stores get no closer than 16 */

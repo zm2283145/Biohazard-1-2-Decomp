@@ -221,7 +221,7 @@ typedef struct M2vPicAtr {
     int progressive_frame;  /* +64 */
     int top_field_first;  /* +68 */
     int repeat_first_field;  /* +72 */
-    int rsv[2];  /* +76: not written by m2vhdec_SetPicAtr */
+    M2vChromaPos rsv[2];  /* +76: not written by m2vhdec_SetPicAtr */
 } M2vPicAtr;
 /* called with the header level (MPV_UDLVL_*) after user data was put to its stream joint */
 typedef void (*M2vUsrDatFn)(void *obj, int level);

@@ -75,15 +75,8 @@ u32 D_0083A1D0[8] = {
     (u32)select_single_mask_218_index_by_priority, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
-u32 D_0083B370[16] = {
-    0x00829768U, 0x00829768U, 0x00829768U, 0x00829768U, 0x00829758U, 0x00829758U, 0x00829768U, 0x00829768U,
-    0x00829758U, 0x00829758U, 0x00829768U, 0x00829760U, 0x00829760U, 0x00829768U, 0x00000000U, 0x00000000U,
-};
+/* D_0083B370 is the jump table of classify_single_node_reverse_edge_action, built from C. */
 
-u32 D_0083B590[8] = {
-    0x00832828U, 0x0083283CU, 0x00832854U, 0x00832828U, 0x00832830U, 0x00832848U, 0x00832860U, 0x00000000U,
-};
+/* D_0083B590 is the jump table of send_partner_near_enemy, built from C. */
 
-u32 D_0083B5B0[8] = {
-    0x00832804U, 0x00832804U, 0x00832804U, 0x00832950U, 0x00832804U, 0x00832804U, 0x00832804U, 0x00000000U,
-};
+/* D_0083B5B0 is the jump table of send_partner_near_enemy, built from C. */

@@ -652,6 +652,120 @@ int htci_load_flist(const char *name, void *buf)  {
     return 1;
 }
 
+extern char htg_rbuf[0x1000];
+extern char D_0021EEC8[], D_0021EEF8[], D_0021EF28[], D_0021EF50[];
+int close_file_all(void);
+int open_file_all(char *buf, int n);
+
+extern char D_0021EDD8[], D_0021EE00[], D_0021EE20[], D_0021EE38[];
+extern int htg_ci_dbg_out_lv;
+
+/* Opens up to 13 of the cached files by their listed names, recording each one's handle and size; the count
+   opened. */
+// src: DW4 src/cri/htci.c open_file_all
+int open_file_all(char *buf, int n) {
+    HtCiFileLoc *files = (HtCiFileLoc *)buf;
+    char path[256];
+    char *name;
+    int i;
+    int fd;
+    int opened;
+    int failed;
+
+    opened = 0;
+    failed = 0;
+    memset(path, 0, 256);
+    if (n > 13) {
+        n = 13;
+    }
+    for (i = 0; i < n; i++) {
+        name = (char *)files + (htci_dir_table.nent * 8 + (htci_dir_table.namelen + 1) * i);
+        htci_conv_fname(name, path);
+        if (name[0] == 0) {
+            continue;
+        }
+        SRD_SetHistory(0x6600);
+        fd = SRD_SceOpen(path, 1);
+        SRD_SetHistory(0x6601);
+        if (fd < 0) {
+            if (htg_ci_dbg_out_lv == 0) {
+                scePrintf(D_0021EDD8, path);
+            }
+            failed++;
+            continue;
+        }
+        files[i].fd = fd;
+        opened++;
+        files[i].size = htci_get_fsize_opened(fd);
+        if (htg_ci_dbg_out_lv == 0) {
+            scePrintf(D_0021EE00, name);
+        }
+        SRD_SetHistory(0x6800);
+        SRD_SceClose(fd);
+        SRD_SetHistory(0x6801);
+        SRD_SetHistory(0x6700);
+        SRD_SceOpen(path, htci_open_mode);
+        SRD_SetHistory(0x6701);
+    }
+    if (htg_ci_dbg_out_lv == 0) {
+        scePrintf(D_0021EE20, opened);
+    }
+    if (failed > 0) {
+        if (htg_ci_dbg_out_lv != 2) {
+            scePrintf(D_0021EE38, 10);
+        }
+    }
+    return opened;
+}
+
+extern char D_0021EE68[], D_0021EE90[], D_0021EEB0[];
+
+/* Closes the cached files and empties the list; 0 when there is no list. */
+/* match: defined above htci_init_flist, as in the game: the compiler treats a call to a function it has
+   already compiled differently, and the last print's delay slot shows it. */
+// src: DW4 src/cri/htci.c close_file_all
+int close_file_all(void) {
+    char path[256];
+    HtCiFileLoc *files;
+    char *name;
+    unsigned int i;
+    unsigned int n;
+    int closed;
+    int ret;
+
+    closed = 0;
+    files = (HtCiFileLoc *)htci_dir_table.files;
+    if (files == 0) {
+        return 0;
+    }
+    n = htci_dir_table.nfiles;
+    for (i = 0; i < n; i++) {
+        name = (char *)files + (htci_dir_table.nent * 8 + (htci_dir_table.namelen + 1) * i);
+        htci_conv_fname(name, path);
+        if (name[0] == 0) {
+            continue;
+        }
+        SRD_SetHistory(0x6900);
+        ret = SRD_SceClose(files[i].fd);
+        SRD_SetHistory(0x6901);
+        if (ret < 0) {
+            if (htg_ci_dbg_out_lv != 2) {
+                scePrintf(D_0021EE68, path);
+            }
+        } else {
+            closed++;
+            if (htg_ci_dbg_out_lv != 2) {
+                scePrintf(D_0021EE90, path);
+            }
+        }
+    }
+    if (htg_ci_dbg_out_lv != 2) {
+        scePrintf(D_0021EEB0, closed);
+    }
+    htci_init_flist();
+    return 1;
+}
+
 /* match: the address sum */
 // src: DW4 src/cri/htci.c get_fstate
 void get_fstate(HtCiFileLoc *out, const char *name, HtCiFileLoc *entries, int n)  {
@@ -765,125 +879,13 @@ void htCiStopTr(HtCiFile *h)  {
     h->done = 0;
 }
 
-extern char htg_rbuf[0x1000];
-extern char D_0021EEC8[], D_0021EEF8[], D_0021EF28[], D_0021EF50[];
-int close_file_all(void);
-int open_file_all(char *buf, int n);
-
-extern char D_0021EDD8[], D_0021EE00[], D_0021EE20[], D_0021EE38[];
-extern int htg_ci_dbg_out_lv;
-
-/* Opens up to 13 of the cached files by their listed names, recording each one's handle and size; the count
-   opened. */
-// src: DW4 src/cri/htci.c open_file_all
-int open_file_all(char *buf, int n) {
-    HtCiFileLoc *files = (HtCiFileLoc *)buf;
-    char path[256];
-    char *name;
-    int i;
-    int fd;
-    int opened;
-    int failed;
-
-    opened = 0;
-    failed = 0;
-    memset(path, 0, 256);
-    if (n > 13) {
-        n = 13;
-    }
-    for (i = 0; i < n; i++) {
-        name = (char *)files + (htci_dir_table.nent * 8 + (htci_dir_table.namelen + 1) * i);
-        htci_conv_fname(name, path);
-        if (name[0] == 0) {
-            continue;
-        }
-        SRD_SetHistory(0x6600);
-        fd = SRD_SceOpen(path, 1);
-        SRD_SetHistory(0x6601);
-        if (fd < 0) {
-            if (htg_ci_dbg_out_lv == 0) {
-                scePrintf(D_0021EDD8, path);
-            }
-            failed++;
-            continue;
-        }
-        files[i].fd = fd;
-        opened++;
-        files[i].size = htci_get_fsize_opened(fd);
-        if (htg_ci_dbg_out_lv == 0) {
-            scePrintf(D_0021EE00, name);
-        }
-        SRD_SetHistory(0x6800);
-        SRD_SceClose(fd);
-        SRD_SetHistory(0x6801);
-        SRD_SetHistory(0x6700);
-        SRD_SceOpen(path, htci_open_mode);
-        SRD_SetHistory(0x6701);
-    }
-    if (htg_ci_dbg_out_lv == 0) {
-        scePrintf(D_0021EE20, opened);
-    }
-    if (failed > 0) {
-        if (htg_ci_dbg_out_lv != 2) {
-            scePrintf(D_0021EE38, 10);
-        }
-    }
-    return opened;
-}
-
-extern char D_0021EE68[], D_0021EE90[], D_0021EEB0[];
-
-/* Closes the cached files and empties the list; 0 when there is no list. */
-// src: DW4 src/cri/htci.c close_file_all
-#ifdef NON_MATCHING /* 2 differ: the last print loads the format's high half before the count */
-int close_file_all(void) {
-    char path[256];
-    HtCiFileLoc *files;
-    char *name;
-    unsigned int i;
-    unsigned int n;
-    int closed;
-    int ret;
-
-    closed = 0;
-    files = (HtCiFileLoc *)htci_dir_table.files;
-    if (files == 0) {
-        return 0;
-    }
-    n = htci_dir_table.nfiles;
-    for (i = 0; i < n; i++) {
-        name = (char *)files + (htci_dir_table.nent * 8 + (htci_dir_table.namelen + 1) * i);
-        htci_conv_fname(name, path);
-        if (name[0] == 0) {
-            continue;
-        }
-        SRD_SetHistory(0x6900);
-        ret = SRD_SceClose(files[i].fd);
-        SRD_SetHistory(0x6901);
-        if (ret < 0) {
-            if (htg_ci_dbg_out_lv != 2) {
-                scePrintf(D_0021EE68, path);
-            }
-        } else {
-            closed++;
-            if (htg_ci_dbg_out_lv != 2) {
-                scePrintf(D_0021EE90, path);
-            }
-        }
-    }
-    if (htg_ci_dbg_out_lv != 2) {
-        scePrintf(D_0021EEB0, closed);
-    }
-    htci_init_flist();
-    return 1;
-}
-#endif
-
-/* Reads the file list flist and fills the file cache in fcbuf (dvCiLoadFcache's shape); the bytes used. */
-#ifdef NON_MATCHING /* 19 differ: the buffer and the name length swap registers */
+/* Reads the file list flist and fills the file cache in fcbuf (dvCiLoadFcache's shape); the bytes used.
+   Both games. */
+// src: DW4 src/cri/htci.c htCiLoadFcache
 int htCiLoadFcache(const char *flist, void *fcbuf, unsigned int fcsize, int maxflen)  {
-    int nent;
     int n;
+    int found;
+    int stride;
 
     memset(htg_rbuf, 0, sizeof(htg_rbuf));
     if (htci_dir_table.files == 0) {
@@ -913,11 +915,11 @@ int htCiLoadFcache(const char *flist, void *fcbuf, unsigned int fcsize, int maxf
         htci_call_errfn(0, D_0021EF50);
         return 0;
     }
-    nent = (unsigned int)fcsize / (maxflen + 9);
-    n = htci_analysis_flist(fcbuf, htg_rbuf, nent, maxflen);
-    return nent * 8 + open_file_all(fcbuf, n) * (maxflen + 1);
+    n = htci_analysis_flist(fcbuf, htg_rbuf, fcsize / (maxflen + 9), maxflen);
+    stride = maxflen + 1;
+    found = open_file_all(fcbuf, n);
+    return fcsize / (maxflen + 9) * 8 + found * stride;
 }
-#endif
 
 extern char D_0021EAD8[], D_0021EB08[], D_0021EB28[], D_0021EB50[]; /* the error messages */
 extern char D_0021EB88[], D_0021EBB0[], D_0021EBE8[], D_0021EC18[];

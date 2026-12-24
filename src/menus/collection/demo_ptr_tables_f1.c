@@ -234,15 +234,10 @@ u32 D_0055FB80[8] = {
     (u32)finish_collection_purchase_close_delay, (u32)close_collection_purchase_modal,
 };
 
-u32 D_005606C0[16] = {
-    0x00543154U, 0x005431F8U, 0x00543224U, 0x00543278U, 0x00543420U, 0x005434C4U, 0x00543524U, 0x005435B8U,
-    0x00543614U, 0x005436E0U, 0x005437ACU, 0x00543878U, 0x0054388CU, 0x005438ACU, 0x005438CCU, 0x00000000U,
-};
+/* D_005606C0 is the jump table of run_select_state_machine, built from C. */
 
 u32 D_005608F0[8] = {
     0x005479A8U, 0x00547AB4U, 0x00547AE4U, 0x00547B14U, 0x00547BFCU, 0x00547C2CU, 0x00547C5CU, 0x00000000U,
 };
 
-u32 D_00560EA0[8] = {
-    0x0054A140U, 0x0054A174U, 0x0054A198U, 0x0054A1C0U, 0x0054A310U, 0x0054A334U, 0x00000000U, 0x00000000U,
-};
+/* D_00560EA0 is the jump table of step_brightness_screen, built from C. */

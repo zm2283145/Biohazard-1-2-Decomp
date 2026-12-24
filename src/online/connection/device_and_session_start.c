@@ -30,8 +30,9 @@ void InetSramInitialize();
 f32 CngNetTimeGet(void);
 void CnInetNetworkInitialize_online(void);
 extern s8 InetGame[];
-extern u8 ConnWork[];            /* +4: the session's socket */
-void mcsls_init(int sock, s8 me, u8 num);
+extern u8 ConnWork[];
+extern s32 D_0031E814[];            /* +4: the session's socket */
+void mcsls_init();
 void mcsls_run_game_move(void);
 
 void DeviceSelectInitialize();
@@ -97,9 +98,12 @@ void CngNetMcsP2PInit(CNGP2P *p) {
    Joins the session the server set up: the members in order, ourselves, and the mcs session on its socket.
    Both games. */
 // src: MH1 0x0022E350
-#ifdef NON_MATCHING /* 3 differ: the original sets the host flag with li and movn, this compiles to a compare */
 #pragma push
 #pragma opt_common_subs off
+/* CngSessionStart_online: in-game network library, session start online.
+   Joins the session the server set up: the members in order, ourselves, and the mcs session on its socket.
+   Both games. */
+// src: MH1 0x0022E350
 void CngSessionStart_online(CNGP2P *p) {
     int i;
 
@@ -112,12 +116,11 @@ void CngSessionStart_online(CNGP2P *p) {
     for (i = 0; i < ((char *)InetGame)[0]; i++) {
         p->order[i] = i;
     }
-    p->isHost = (InetGame[1] != 0) ? 0 : 1;
+    p->isHost = (InetGame[1] == 0) ? CNG_TRUE : CNG_FALSE;
     p->start = CngNetTimeGet();
     p->elapsed = 0;
-    mcsls_init(*(s32 *)(ConnWork + 4), InetGame[1], InetGame[0]);
+    mcsls_init(D_0031E814[0], InetGame[1], InetGame[0]);
     mcsls_run_game_move();
     p->state = 3;
 }
 #pragma pop
-#endif

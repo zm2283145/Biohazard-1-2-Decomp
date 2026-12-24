@@ -3070,7 +3070,7 @@ address,size,name,source
 0x649f50,204,script_op_set_type_five_indexed_halfword,src/game/scripts/scripts.c
 0x64a020,208,script_op_restart_type_five_three,src/game/scripts/scripts.c
 0x64a0f0,40,script_op_halfword_adapter_570120,src/game/scripts/scripts_2.c
-0x64a120,592,,
+0x64a120,584,ScriptOp_DrawTickTimer,src/game/scripts/script_op_draw_tick_timer.c
 0x64a370,216,emit_table_selected_timer_digit,src/game/scripts/scripts.c
 0x64a450,212,func_00660F70,src/game/scripts/scripts_24.c
 0x64a530,520,script_op_random_filtered_type_five,src/game/scripts/scripts.c

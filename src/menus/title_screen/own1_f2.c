@@ -376,28 +376,6 @@ void func_0054D970(u32 n) {
     }
 }
 
-/* Sends the title screen to sub-state 3 and clears its steps and timers.
-   File 2 only. */
-void func_0054F1C0(TitleHead *w) {
-    w->sub = 3;
-    w->step = 0;
-    w->unk3 = 0;
-    w->unk8 = 0;
-    w->unkA = 0;
-    w->unk60 = 0;
-}
-
-/* Sends the title screen to sub-state 1 and clears its steps, timers and the skip flag.
-   File 2 only. */
-void func_0054F1E0(TitleHead *w) {
-    w->sub = 1;
-    w->step = 0;
-    w->unk3 = 0;
-    w->unk8 = 0;
-    w->unkA = 0;
-    w->unk60 = 0;
-    w->skip = 0;
-}
 
 /* Sends the title screen to sub-state 2 and clears its steps and timers.
    File 2 only. */
@@ -439,14 +417,6 @@ void func_0054FAA0(void) {
     }
 }
 
-/* Bit `bit` of row `row` of a bit table (0x964 bytes a row).
-   File 2 only. */
-s32 func_00551690(s32 row, s32 bit) {
-    u32 w = D_00312758[row][bit >> 5];
-
-    return w & (1 << (bit % 32));
-}
-
 /* Returns bit n of the second unlock byte.
    File 2 only. */
 s32 func_005516E0(s32 n) {
@@ -463,30 +433,6 @@ s32 func_00551810(void) {
    File 2 only. */
 s32 func_00551830(void) {
     return D_00311D53[0] & 4;
-}
-
-/* Sends the list screen to state 8, at its first step.
-   File 2 only. */
-void func_00552B50(ListWork *w) {
-    w->state = 8;
-    w->unk9 = 0;
-    w->unkA = 0;
-}
-
-/* Sends the list screen to state 0xB, at its first step.
-   File 2 only. */
-void func_00552BB0(ListWork *w) {
-    w->state = 0xB;
-    w->unk9 = 0;
-    w->unkA = 0;
-}
-
-/* Sends the list screen to state 0xF, at its first step.
-   File 2 only. */
-void func_00552C60(ListWork *w) {
-    w->state = 0xF;
-    w->unk9 = 0;
-    w->unkA = 0;
 }
 
 /* Removes four draw callbacks, runs three system frames, cancels the profile fade and runs the exit step.

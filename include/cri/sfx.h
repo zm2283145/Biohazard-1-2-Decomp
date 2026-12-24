@@ -1,3 +1,5 @@
+/* (Outbreak's layout of the SFX handles, from DW4's cri/sfx.h: no fxtype, 24 more bytes at the end. The only copy:
+ * DW4's layout, once beside it as cri/sfx.h, was folded in on 2026-12-23.) */
 /* CRI SFX: the frame effects of Sofdec (Z conversion, alpha and luminance keys, colour tables). */
 #ifndef SFX_H
 #define SFX_H
@@ -15,7 +17,7 @@ typedef struct SfxChunk {
 } SfxChunk;
 
 typedef struct SfxPlane {
-    int addr;
+    char *addr; /* a pointer: the compiler keeps its loads apart from the int stores around them */
     int pitch;
     int height;
     int pad12;
@@ -58,7 +60,7 @@ typedef struct SfxFrame {
 typedef void (*SfxZCbFn)(unsigned int *, unsigned int *, float, float);
 
 typedef struct SfxZHn {
-    int used;
+    volatile int used;  /* 1 while in use (as MwsfdPly's, cri/mwply_ob.h) */
     int zbit;
     SfxChunk info;
     int pad20;
@@ -66,11 +68,10 @@ typedef struct SfxZHn {
     int pad36;
     SfxChunk vfrm;
     int pad52[2];
-    float zmin;
-    float zmax;
-    SfxZCbFn cbfn;
-    int cbarg;
-} SfxZHn;
+    float zmin;         /* 60 (SFXZ_SetZclip and the table builders) */
+    float zmax;         /* 64 */
+} SfxZHn;               /* 68 bytes in Outbreak (the handle search steps by 68): DW4's callback and its argument
+                           are not after the range */
 
 typedef struct SfxaPrm {
     int mode;
@@ -80,39 +81,39 @@ typedef struct SfxaPrm {
 
 /* An alpha handle: the parameters of the colour conversion table and the three alpha levels. */
 typedef struct SfxaHn {
-    int used;
+    volatile int used;  /* 1 while in use (as MwsfdPly's, cri/mwply_ob.h) */
     int changed;              /* the parameters differ from the last colour table built */
     SfxaPrm prm;
-    unsigned char alpha[3];
-} SfxaHn;
+} SfxaHn;                     /* 20 bytes in Outbreak: no alpha levels after the parameters */
 
 /* An SFX handle: the stream's component mode, the output layout and size, the tag block, the Z and
  * alpha handles, the conversion tables carved from the work, the picture user data and the field and
  * bottom-up switches. */
-typedef struct SfxHn {
-    int used;
+typedef struct SfxHn {        /* 144 bytes in Outbreak */
+    volatile int used;  /* 1 while in use (as MwsfdPly's, cri/mwply_ob.h) */
     int compo;          /* 4: the component mode of the stream */
-    int fxtype;         /* 8: the output layout (17: YCC 4:2:0 planar) */
-    int width;          /* 12: the output buffer size */
-    int height;         /* 16 */
-    int unitWidth;      /* 20: 1, the width is in pixels; 0, a byte pitch */
-    SfxChunk zinf;      /* 24: the tag block */
-    int pad36;
-    SfxZHn *zhn;        /* 40 */
-    int zscale;         /* 44 */
-    int zoffset;        /* 48 */
-    void *ahn;          /* 52 */
-    int colAdj;         /* 56 */
-    int tblPtn;         /* 60: the kind of table in tbl[0] (100: given by SFX_SetCnvTable) */
-    int tbl[4];         /* 64: four 1 KB buffers carved from the work */
-    int pad80[2];
-    int work;           /* 88 */
-    int wksize;         /* 92 */
-    int sud[2];         /* 96: the picture user data and its size */
+    int width;          /* 8: the output buffer size (no output layout, DW4's fxtype, before it) */
+    int height;         /* 12 */
+    int unitWidth;      /* 16: 1, the width is in pixels; 0, a byte pitch */
+    SfxChunk zinf;      /* 20: the tag block */
+    int pad32;
+    SfxZHn *zhn;        /* 36 */
+    int zscale;         /* 40 */
+    int zoffset;        /* 44 */
+    void *ahn;          /* 48 */
+    int colAdj;         /* 52 */
+    int tblPtn;         /* 56: the kind of table in tbl[0] (100: given by SFX_SetCnvTable) */
+    int tbl[4];         /* 60: four 1 KB buffers carved from the work */
+    int pad76[2];
+    int work;           /* 84 */
+    int wksize;         /* 88 */
+    int sud[2];         /* 92: the picture user data and its size */
+    int f100;
     int splitField;     /* 104 */
     int progOut;        /* 108 */
     int pad112;
     int cnvBottomUp;    /* 116 */
+    char f120[24];
 } SfxHn;
 
 /* The conversion-table builders' view of an SFX handle. */

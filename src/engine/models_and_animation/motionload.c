@@ -394,10 +394,73 @@ void load_model_motion_by_id(s32 id, Slot1468 *m, void *motion) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* The room objects' bones (a skeleton root each): for each, its root bone's id and the world and
    bind-pose matrices of the bones under it.
    File 1 only. */
+#ifdef VERSION_F2
+typedef struct {
+    u16 id;
+    s8 mat;
+    s8 n;
+} PictureSet;
+
+typedef union {
+    Slot1468 slot;
+    struct {
+        u8 hdr[0x820];
+        Mat44 world[0x60][6];   /* 0x00820 */
+        Mat44 pose[0x60][6];    /* 0x09820 */
+        s16 nsets;              /* 0x12820 */
+        u8 unk12822[2];
+        s16 count[0x60];        /* 0x12824 */
+        PictureSet sets[0x60];  /* 0x128E4 */
+        s32 mats[0x60][32];     /* 0x12A64 */
+    };
+} PictureModel;
+extern PictureModel D_39B740;
+
+#pragma push
+#pragma optimization_level 4
+void load_object_model_skeletons(Slot1468 *m, void *motion) {
+    u16 first[97];
+    u32 hdr[4];
+    f32 ident[4][4];
+    u16 k;
+    FlBone *b;
+    FlBone *buf;
+    u16 r;
+    s32 nroots;
+
+    m->nblocks = plAHIGetModelNum(motion);
+    nroots = plAHIGetTreeNum(motion);
+    for (r = 0; r < nroots; r++) {
+        first[r] = plAHIGetTreeRootModel(motion, r);
+    }
+    first[r] = m->nblocks;
+    buf = (FlBone *)(gOptions.workMemory + 0x200000);
+    flmatInit((f32 *)ident);
+    for (r = 0; r < nroots; r++) {
+        create_init_motion_set(hdr, buf, motion, r);
+        m->motionHandle = flCreateInitMotionSetHandle(hdr);
+        add_memory_handle_in_use(m->motionHandle);
+        build_bone_run_maya(buf, m->motionHandle);
+        flCalcTransSI(buf, (f32 *)ident);
+        D_39B740.count[r] = 0;
+        b = buf;
+        for (k = first[r]; k < first[r + 1]; k++, b++) {
+            if (k != first[r]) {
+                D_39B740.world[r][D_39B740.count[r]] = *(Mat44 *)b->world;
+                D_39B740.pose[r][D_39B740.count[r]] = *(Mat44 *)b->pose;
+                D_39B740.count[r]++;
+            }
+        }
+        flReleaseInitMotionSetHandle(m->motionHandle);
+        remove_memory_handle_in_use(m->motionHandle);
+        m->motionHandle = 0;
+    }
+}
+#pragma pop
+#else
 void load_object_model_skeletons(Slot1468 *m, void *motion) {
     u16 first[0x61];
     u32 hdr[4];
@@ -437,6 +500,7 @@ void load_object_model_skeletons(Slot1468 *m, void *motion) {
         m->motionHandle = 0;
     }
 }
+#endif
 
 /* Builds, for each body part of a character, its root bone id and the list of bone ids it holds.
    Both games. */
@@ -703,24 +767,6 @@ void load_demo_bg_motion(s32 a, s32 b) {
 }
 
 #ifdef VERSION_F2
-/* One set of pictures a model's materials can be switched to. */
-typedef struct {
-    u16 id;
-    s8 mat;             /* the model's part the materials are taken from */
-    s8 n;               /* how many materials */
-} PictureSet;
-
-/* A model with up to 0x60 picture sets, and the materials built for each. */
-typedef struct {
-    Slot1468 slot;
-    u8 unk1468[0x12820 - 0x1468];
-    s16 nsets;              /* 0x12820 */
-    u8 unk12822[0x128E4 - 0x12822];
-    PictureSet sets[0x60];  /* 0x128E4 */
-    s32 mats[0x60][32];     /* 0x12A64 */
-} PictureModel;
-
-extern PictureModel D_39B740;
 extern Material gMaterials[];
 u16 take_material_slot(void);
 

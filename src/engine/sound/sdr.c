@@ -313,15 +313,17 @@ extern SdrQueueHalf D_00292DC6[];
 /* 1 when a volume or pan argument is given (not negative). */
 #define SDR_GIVEN(x) (((x) < 0 ^ 1) & 1)
 
-#ifdef NON_MATCHING /* 10 words off: the two given bits are built one after the other; the original computes both
-                       first */
+#define CheckCmdReq(vol, pan, pitch) (0x00 | 0 | ((vol) & 1) | (((pan) & 1) << 1) | (((pitch) & 1) << 2))
+#define CheckCmdChg(vol, pan, pitch) (0x00 | 8 | ((vol) & 1) | (((pan) & 1) << 1) | (((pitch) & 1) << 2))
+#pragma push
+#pragma optimization_level 4
 /* SdrSeReq: sound driver, sound effect request.
    Queues a request to play sound key (bank << 16 | sound << 8 | ...); a negative volume, pan or pitch means the
    bank's own.
-   match: -O4 is what the original was built with; the plain flags give another word order.
+   match: -O4 is what the original was built with; the flags made with CheckCmdReq from `? 1 : 0` tests, as in
+   Code: Veronica X's SdrSeReq (recvx-decomp src/ps2/veronica/prog/ps2_snddrv.c, MIT; Outbreak's adds the flag).
    Both games. */
-#pragma push
-#pragma optimization_level 4
+// src: RECVX src/ps2/veronica/prog/ps2_snddrv.c SdrSeReq
 s32 SdrSeReq(u32 key, s8 vol, s8 pan, s16 pitch, s8 flag) {
     s32 w = sque_w_idx[0];
     s8 op;
@@ -330,7 +332,7 @@ s32 SdrSeReq(u32 key, s8 vol, s8 pan, s16 pitch, s8 flag) {
         SDR_WARN(gSdrSeReqOverflowMsg);
         return -1;
     }
-    op = ((SDR_GIVEN(pan) << 1) | SDR_GIVEN(vol)) | ((pitch >= 0) << 2);
+    op = CheckCmdReq((vol >= 0) ? 1 : 0, (pan >= 0) ? 1 : 0, (pitch >= 0) ? 1 : 0);
     sndque_tbl[w].id = (op << 24) | (key & 0xFFFFFF);
     D_00292DC4[w].v = vol;
     D_00292DC5[w].v = pan;
@@ -340,7 +342,6 @@ s32 SdrSeReq(u32 key, s8 vol, s8 pan, s16 pitch, s8 flag) {
     return 0;
 }
 #pragma pop
-#endif
 
 /* SdrSeCancel: sound driver, sound effect cancel.
    SdrSeCancel: drop queued requests for the sound and queue a stop (opcode 8), once.
@@ -375,13 +376,14 @@ s32 SdrSeCancel(u32 key) {
     return 0;
 }
 
-#ifdef NON_MATCHING /* not matching: the given bits are built as in SdrSeReq */
-/* SdrSeChg: sound driver, change sound effect.
-   Queues a change of a playing sound's volume, pan or pitch (negative: leave it); returns 1 when none is given.
-   match: -O4 as in SdrSeReq.
-   Both games. */
 #pragma push
 #pragma optimization_level 4
+/* SdrSeChg: sound driver, change sound effect.
+   Queues a change of a playing sound's volume, pan or pitch (negative: leave it); returns 1 when none is given.
+   match: -O4 as in SdrSeReq; CheckCmdChg and the slot reached by index each time, as in Code: Veronica X's SdrSeChg
+   (recvx-decomp, MIT).
+   Both games. */
+// src: RECVX src/ps2/veronica/prog/ps2_snddrv.c SdrSeChg
 s32 SdrSeChg(u32 key, s8 vol, s8 pan, s16 pitch) {
     s32 w = sque_w_idx[0];
     s8 op;
@@ -390,8 +392,8 @@ s32 SdrSeChg(u32 key, s8 vol, s8 pan, s16 pitch) {
         SDR_WARN(gSdrSeChgOverflowMsg);
         return -1;
     }
-    op = ((SDR_GIVEN(pan) << 1) | SDR_GIVEN(vol)) | 8 | ((pitch >= 0) << 2);
-    if (op == 8) {
+    op = CheckCmdChg((vol >= 0) ? 1 : 0, (pan >= 0) ? 1 : 0, (pitch >= 0) ? 1 : 0);
+    if (op == (0 | 8)) {
         return 1;
     }
     sndque_tbl[w].id = (op << 24) | (key & 0xFFFFFF);
@@ -403,7 +405,6 @@ s32 SdrSeChg(u32 key, s8 vol, s8 pan, s16 pitch) {
     return 0;
 }
 #pragma pop
-#endif
 
 /* Queues a change of the sound effects' master volume.
    Both games. */
@@ -782,35 +783,38 @@ s32 SdrPortClr(s32 port) {
     return 0;
 }
 
-#ifdef NON_MATCHING /* 45 words off: the original masks the size field with 64-bit shifts and keeps the index in t4 */
-/* Queues the three blocks of a sound bank (command 0x4F); the driver reads each from EE memory. The queue index is
-   read once and written back at the end.
-   Both games. */
-// src: MH1-SYM 0x002145D0
-/* match: this draft was built with opt_propagation off to get closer to the original; it still does not match. */
-#pragma push
-#pragma opt_propagation off
+typedef struct SdrDmaCmd {
+    u32 id;
+    u32 addr;
+    u32 pad;
+} SdrDmaCmd;
 void sdr_dmaadr_set(u32 a0, s32 n0, u32 a1, s32 n1, u32 a2, s32 n2) {
-    SdrSlot *q = sndque_tbl;
-    s32 i;
+    s32 i = sque_w_idx[0];
+    SdrDmaCmd *s;
+    SdrDmaCmd *q = (SdrDmaCmd *)sndque_tbl;
+    u32 cmd;
 
     n0 = (n0 + 15) & ~15;
-    i = sque_w_idx[0];
-    q[i].id = 0x4F000000 | ((u32)(n0 >> 4) & 0xFFFFFF);
-    q[i].a = a0 | (n0 >> 20);
+    s = &q[i];
+    /* match: the first command word is built in two steps (it keeps its own register); the other two in one */
+    cmd = n0 >> 4;
+    cmd = 0x4F000000 | (cmd & 0xFFFFFF);
+    s->id = cmd;
+    s->addr = a0 | (n0 >> 20);
     i = (i + 1) % 32;
     n1 = (n1 + 15) & ~15;
-    q[i].id = 0x4F000000 | ((u32)(n1 >> 4) & 0xFFFFFF);
-    q[i].a = a1 | (n1 >> 20);
+    s = &q[i];
+    cmd = 0x4F000000 | ((u32)(n1 >> 4) & 0xFFFFFF);
+    s->id = cmd;
+    s->addr = a1 | (n1 >> 20);
     i = (i + 1) % 32;
     n2 = (n2 + 15) & ~15;
-    q[i].id = 0x4F000000 | ((u32)(n2 >> 4) & 0xFFFFFF);
-    q[i].a = a2 | (n2 >> 20);
-    i = (i + 1) % 32;
-    sque_w_idx[0] = i;
+    s = &q[i];
+    cmd = 0x4F000000 | ((u32)(n2 >> 4) & 0xFFFFFF);
+    s->id = cmd;
+    s->addr = a2 | (n2 >> 20);
+    sque_w_idx[0] = (i + 1) % 32;
 }
-#pragma pop
-#endif
 
 /* SdrDmaLoadReq: sound driver, DMA copy load request.
    SdrDmaLoadReq: queue the load of sound bank `bank` (header, wave table, waves; each 16-byte aligned).

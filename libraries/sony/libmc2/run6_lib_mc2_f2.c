@@ -87,7 +87,7 @@ s32 sceDbcSearchPortSpecific(DbcPortQuery *query);
 s32 func_00181E00(s32 a, s32 b);
 s32 func_00182858(s32 socket);
 s32 func_001877C0(void);
-s32 func_001885A0(Mc2SocketParam *param);
+s32 func_001885A0(Mc2SocketParam *param, void *work);
 s32 func_001886F0(s32 socket);
 s32 func_00188758(s32 port);
 s32 func_001887A0(s32 socket);
@@ -186,8 +186,6 @@ s32 sceMc2End(void) {
 }
 
 /* Takes a socket for a memory card port and returns its handle. */
-/* NON_MATCHING: 3 words off; the original reads the initialised flag into $v1, this into $v0. */
-#ifdef NON_MATCHING
 s32 sceMc2CreateSocket(Mc2SocketParam *param, void *work) {
     s32 socket;
 
@@ -197,14 +195,13 @@ s32 sceMc2CreateSocket(Mc2SocketParam *param, void *work) {
     if ((u32)(param->unk4 - 2) >= 2 || param->unk8 != 0) {
         return MC2_ERR_BAD_PARAMETER;
     }
-    socket = func_001885A0(param);
+    socket = func_001885A0(param, work);
     if (socket < 0) {
         return MC2_ERR_NO_FREE_SOCKET;
     }
     func_00182858(socket);
     return func_001887A0(socket);
 }
-#endif
 
 /* Gives back the socket of the port with handle `port`. */
 s32 sceMc2DeleteSocket(s32 port) {

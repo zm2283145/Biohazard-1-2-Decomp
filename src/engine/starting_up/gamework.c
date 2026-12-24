@@ -87,10 +87,6 @@ u8 owner;
     return NULL;
 }
 
-#ifdef NON_MATCHING   /* registers/scheduling of the stores */
-/* A part buffer of count entries for owner.
-   Both games. */
-// src: PAL-SERVER 0x001AB460 GUESS (confidence: medium)
 u8 *record_pool_reserve(s32 count, s32 owner) {
     GameWork *w;
     u8 *p;
@@ -109,7 +105,9 @@ u8 *record_pool_reserve(s32 count, s32 owner) {
     if (w->count - w->used < count) {
         cScriptBase_sm_printf(D_00231CA0);
     }
-    p = w->unk10 + w->used * 0x98;
+    n = w->used;
+    p = w->unk10;
+    p += n * 0x98;
     n = w->nbufs;
     w->bufs[n] = p;
     w->counts[n] = count;
@@ -118,7 +116,6 @@ u8 *record_pool_reserve(s32 count, s32 owner) {
     w->nbufs++;
     return p;
 }
-#endif
 
 /* Resets the two shared motion bank cursors to zero.
    File 1 only. */

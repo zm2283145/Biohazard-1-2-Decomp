@@ -42,7 +42,6 @@ int CngSendMsg(CNGP2P *s, int a1, CNGMSG *msg) {
    list (4), game data is appended (1); 32 after a session error.
    Both games. */
 // src: MH1 0x0022E690
-#ifdef NON_MATCHING /* 4 differ: the original sets the host flag through one store after a branch */
 int CngRecvMsg(CNGP2P *s, u8 *id, CNGMSG *out) {
     u8 *buf;
     int kind;
@@ -71,11 +70,7 @@ int CngRecvMsg(CNGP2P *s, u8 *id, CNGMSG *out) {
                     s->order[i] = s->order[j];
                 }
                 s->num = s->num - 1;
-                if (s->order[0] == s->me) {
-                    s->isHost = 1;
-                } else {
-                    s->isHost = 0;
-                }
+                s->isHost = (s->order[0] == s->me) ? CNG_TRUE : CNG_FALSE;
                 ret = 4;
                 break;
             }
@@ -91,4 +86,3 @@ int CngRecvMsg(CNGP2P *s, u8 *id, CNGMSG *out) {
     }
     return ret;
 }
-#endif

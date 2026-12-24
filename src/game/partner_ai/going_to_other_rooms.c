@@ -308,10 +308,12 @@ s32 lookup_policy_value(s32 key, s32 a, s32 b, s32 col) {
     return WayValue(r, a, b, col);
 }
 
+/* match: only -O4 hoists this function's loop values as the original does. */
+#pragma push
+#pragma optimization_level 4
 /* What the way into place of room is: 4, 5, 8, 9 or 11 from the ways of the places it leads to, else by its
    switch; -1 when nothing.
    Both games. */
-#ifdef NON_MATCHING   /* registers in the address arithmetic differ (50 words off, 100 instructions for 101) */
 s32 classify_single_node_reverse_edge_action(s32 room, s32 place) {
     s32 i;
     s32 j;
@@ -319,6 +321,7 @@ s32 classify_single_node_reverse_edge_action(s32 room, s32 place) {
     SglPlace *p = &gPartnerRooms[room].places[place];
     SglPlace *q;
     SglSwitch *sw;
+    s32 kind;
 
     if (p->n <= 0) {
         return -1;
@@ -328,28 +331,31 @@ s32 classify_single_node_reverse_edge_action(s32 room, s32 place) {
             break;
         }
         q = &gPartnerRooms[room].places[p->next[i]];
-        for (j = 0; j < q->n; j++) {
-            if (q->next[j] == place) {
-                switch ((u8)q->kind[j]) {
-                case 4:
-                case 5:
-                case 8:
-                case 9:
-                    r = q->kind[j];
-                    break;
-                case 11:
-                case 12:
-                    return 11;
-                /* the jump table covers 0 to 13 */
-                case 0:
-                case 1:
-                case 2:
-                case 3:
-                case 6:
-                case 7:
-                case 10:
-                case 13:
-                    break;
+        if (q->n > 0) {
+            for (j = 0; j < q->n; j++) {
+                if (q->next[j] == place) {
+                    kind = q->kind[j];
+                    switch ((u8)kind) {
+                    case 4:
+                    case 5:
+                    case 8:
+                    case 9:
+                        r = kind;
+                        break;
+                    case 11:
+                    case 12:
+                        return 11;
+                    /* the jump table covers 0 to 13 */
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 6:
+                    case 7:
+                    case 10:
+                    case 13:
+                        break;
+                    }
                 }
             }
         }
@@ -374,7 +380,7 @@ s32 classify_single_node_reverse_edge_action(s32 room, s32 place) {
     }
     return r;
 }
-#endif
+#pragma pop
 
 /* Takes the way from the partner's place by what it is (classify_single_node_reverse_edge_action: 4 and 5 doors, 8 and 9 passages,
    11 a pair of places): how 1 goes through it into the other room, how 0 only asks. The room it leads to,

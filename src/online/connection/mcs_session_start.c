@@ -8,8 +8,43 @@
 #include "capcom/types_4.h"
 #include "capcom/mcsls.h"
 
-
 extern f32 D_00239C90;
+void CCnNetMsg_CnWriteU16(CCnNetMsg *m, u16 v);
+void CCnNetMsg_Construct(void *dst, void *src);
+void mcsls_send_command_app_data(u8 *data, int n, int tag);
+void CCnNetMsg_CnReadTop(CCnNetMsg *m);
+void CCnNetMsg_CnClear(CCnNetMsg *m);
+void mcsls_syssend_command_drop2(int dropped, int master);
+int mcsls_send_size_get(CCnNetMsg *q);
+int CCnNetMsg_CnGetBuffSizeLeft();
+int CCnNetMsg_CnGetMsgSize();
+int CCnNetMsg_CnGetReadSize();
+u8 *CCnNetMsg_CnGetReadTopPtr(CCnNetMsg *m);
+void CCnNetMsg_CnPurgeData(CCnNetMsg *m, int n);
+int CnInetMcsReceive(s8 *out, s16 max);
+f32 CCnNetMsg_CnReadNetTime();
+void CCnNetMsg_CnRead();
+void CCnNetMsg_CnReadSeek(CCnNetMsg *m, int n);
+int CCnNetMsg_CnReadU16();
+void mcsls_send_command_syncfrag(int flag);
+void mcsls_set_status(int st);
+void mcsls_set_error(int err, int errA, int errB);
+void CCnNetMsg_CnWriteU8(CCnNetMsg *m, int v);
+int CCnNetMsg_CnReadU8();
+int CpInetTcpSend();
+int mcsls_check_syncflag(int flag);
+#ifdef VERSION_F2
+extern s32 D_0024AE1C;
+extern s32 D_00325940[];
+extern u8 gOptionsRoom[], gOptionsScenario[], D_003137BD[], D_003137BB[];
+#endif
+
+extern CCnNetMsg mcs_recv_que[];
+void CngNet_MSG_Write(void *m, u8 *src, int n);
+void *memmove(void *, const void *, u32);
+void *memcpy(void *, const void *, u32);
+
+
 int mcsls_app_que_send(void);
 
 #define MCSLS_ERR_SYNC()                                                                                               \
@@ -21,37 +56,7 @@ int mcsls_app_que_send(void);
         }                                                                                                              \
     } while (0)
 
-extern CCnNetMsg mcs_recv_que[];
-#ifdef VERSION_F2
-extern s32 D_0024AE1C;
-extern s32 D_00325940[];
-extern u8 gOptionsRoom[], gOptionsScenario[], D_003137BD[], D_003137BB[];
-#endif
-void mcsls_set_error(int err, int errA, int errB);
-void CCnNetMsg_CnWriteU16(CCnNetMsg *m, u16 v);
 int CCnNetMsg_CnWrite();
-void CCnNetMsg_CnWriteU8(CCnNetMsg *m, int v);
-void CCnNetMsg_Construct(void *dst, void *src);
-void mcsls_send_command_app_data(u8 *data, int n, int tag);
-int CCnNetMsg_CnReadTop();
-int CCnNetMsg_CnReadU8();
-int CCnNetMsg_CnClear();
-void mcsls_syssend_command_drop2(int dropped, int master);
-int mcsls_send_size_get(CCnNetMsg *q);
-int CpInetTcpSend();
-void *memmove(void *, void *, u32);
-void *memcpy(void *, const void *, u32);
-
-int CCnNetMsg_CnGetBuffSizeLeft();
-int CCnNetMsg_CnGetMsgSize();
-int CCnNetMsg_CnGetReadSize();
-u8 *CCnNetMsg_CnGetReadTopPtr(CCnNetMsg *m);
-int CCnNetMsg_CnPurgeData();
-int CCnNetMsg_CnReadSeek();
-int CCnNetMsg_CnReadU16();
-void mcsls_send_command_syncfrag(int flag);
-int mcsls_check_syncflag(int flag);
-void mcsls_set_status(int st);
 
 /* Once the start hold is released (mcsls_run_game_move, called straight after mcsls_init), tells the others once
    (sync flag 2), then waits until every live player has said the same.
@@ -433,3 +438,150 @@ void mcsls_send(void) {
         }
     }
 }
+
+/* Reads what came in on the session's socket: each message's head byte gives its length and the next its sender (low
+   4 bits) and kind (high 4). Pings are answered and timed, sync flags noted, health checks answered, the game's data
+   queued for mcsls_app_pull; a bad sender ends the session with error 0x15. Then drops each player silent for
+   MCSLS_DROP_TIMEOUT seconds and passes the master on, and hands the queued data on to the game.
+   Both games. */
+// src: MH1 mcsls_recv (mh1-xbox mcsls_r0_nm.c): the same steps; Outbreak's differences written from the assembly
+void mcsls_recv(void) {
+    CCnNetMsg *rb = &tcp_recv_buff;
+    CNMSGB msg;
+    int v;
+    int l;
+    int cmd;
+    int id;
+    int k;
+    int n;
+    int i;
+    int pid;
+    f32 f;
+    CCnNetMsg *q;
+
+    if (mcsls_w.state == MCSLS_ST_ERROR) {
+        return;
+    }
+    for (;;) {
+        v = rb->size;
+        if (v == 0) {
+            v = CnInetMcsReceive((s8 *)rb->buf, rb->cap);
+            if (v > 0) {
+                mcsls_w.pl[mcsls_w.me].t_recv = mcsls_w.time;
+            }
+        }
+        if (v == 0) {
+            break;
+        }
+        if (v > 0) {
+        rb->size = v;
+        mcsls_w.nrecv += v;
+        mcsls_w.nrecv16 += v;
+        CCnNetMsg_CnReadTop(&tcp_recv_buff);
+        while (CCnNetMsg_CnGetReadSize(&tcp_recv_buff) != 0) {
+            CCnNetMsg_Construct(&msg, &tcp_recv_buff);
+            l = CCnNetMsg_CnReadU8(&msg) & 0xFF;
+            v = CCnNetMsg_CnReadU8(&msg) & 0xFF;
+            id = v & 0xF;
+            cmd = v & 0xF0;
+            if (id < 0 || id >= mcsls_w.num) {
+                MCSLS_ERR_SYNC();
+                return;
+            }
+            if (cmd != 0x60) {
+                if (id == mcsls_w.me) {
+                    MCSLS_ERR_SYNC();
+                    return;
+                }
+                if (mcsls_w.pl[id].alive == 0) {
+                    CCnNetMsg_CnReadSeek(&tcp_recv_buff, l & 0xFF);
+                    continue;
+                }
+            }
+            if (cmd != 0x60) {
+                mcsls_w.pl[id].nrecv++;
+                mcsls_w.pl[id].t_recv = mcsls_w.time;
+            }
+            switch (cmd) {
+            case 0xF0:
+                break;
+            case 0x60:
+                CCnNetMsg_CnRead(&msg, &msg.code, 2);
+                CCnNetMsg_CnRead(&msg, &msg.code, 2);
+                switch (((msg.code << 8) & 0xFF00) | ((msg.code >> 8) & 0xFF)) {
+                case 0x1032:
+                    break;
+                case 0x1021:
+                    send_health_ans = 1;
+                    break;
+                }
+                break;
+            case 0x90:
+                k = CCnNetMsg_CnReadU8(&msg) & 0xFF;
+                switch (k) {
+                case 4:
+                    mcsls_w.pl[id].sync_lv++;
+                    break;
+                case 0:
+                    mcsls_send_command_syncfrag(1);
+                    break;
+                default:
+                    mcsls_w.pl[id].sync |= (1 << k) & 0xFF;
+                    break;
+                }
+                break;
+            case 0x20:
+                CCnNetMsg_CnWriteU8(&tcp_send_buff, ((l & 0xFF) + 1) & 0xFF);
+                CCnNetMsg_CnWriteU8(&tcp_send_buff, ((mcsls_w.me & 0xF) | 0x30) & 0xFF);
+                CCnNetMsg_CnWriteU8(&tcp_send_buff, id & 0xFF);
+                CngNet_MSG_Write(&tcp_send_buff, CCnNetMsg_CnGetReadTopPtr(&msg.m), (l & 0xFF) - 2);
+                break;
+            case 0x30:
+                if (mcsls_w.me == (CCnNetMsg_CnReadU8(&msg) & 0xFF)) {
+                    pid = CCnNetMsg_CnReadU8(&msg) & 0xFF;
+                    f = mcsls_w.time - CCnNetMsg_CnReadNetTime(&msg);
+                    mcsls_w.pl[id].ping[pid] = (u32)(1000.0f * f);
+                    mcsls_w.pl[id].ping_id = pid;
+                }
+                break;
+            case 0x40:
+            case 0x50:
+                mcsls_w.pl[id].sent++;
+                CCnNetMsg_CnWrite(&mcs_recv_que[id], CCnNetMsg_CnGetReadTopPtr(&tcp_recv_buff), l & 0xFF);
+                mcsls_w.pl[id].stock++;
+                break;
+            case 0x70:
+            case 0x80:
+                n = l & 0xFF;
+                mcsls_w.pl[id].sent++;
+                q = &mcs_recv_que[id];
+                CCnNetMsg_CnWriteU8(q, (n - 1) & 0xFF);
+                CCnNetMsg_CnWriteU8(q, ((cmd - 0x30) | id) & 0xFF);
+                CCnNetMsg_CnWrite(q, CCnNetMsg_CnGetReadTopPtr(&tcp_recv_buff) + 2, n - 3);
+                mcsls_w.pl[id].stock++;
+                break;
+            }
+            CCnNetMsg_CnReadSeek(&tcp_recv_buff, l & 0xFF);
+        }
+        CCnNetMsg_CnPurgeData(&tcp_recv_buff, -1);
+        } else {
+            mcsls_set_error(2, v, 0);
+            mcsls_w.code = 3;
+            if (mcsls_w.stallFrames >= MCSLS_STALL_LIMIT) {
+                mcsls_w.code = 0x10;
+            }
+            break;
+        }
+    }
+    for (i = 0; i < mcsls_w.num; i++) {
+        if (i != mcsls_w.me && mcsls_w.pl[i].alive == 1 && (mcsls_w.time - mcsls_w.pl[i].t_recv) > MCSLS_DROP_TIMEOUT) {
+            mcsls_w.pl[i].alive = 0;
+            mcsls_w.alive--;
+            mcsls_w.master = mcsls_calc_master_id();
+            mcsls_syssend_command_drop2(i & 0xFF, mcsls_w.master);
+        }
+    }
+    while (mcsls_app_que_recv_rot() != 0) {
+    }
+}
+

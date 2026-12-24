@@ -34,7 +34,6 @@ s32 func_007E3A20(DrawObjFull *o) {
     return random_number(1) % 100 < 50;
 }
 
-#ifdef NON_MATCHING   /* the 10000 range is converted at run time and the walk is entered at its test (15) */
 /* Whether height y is within zone z (200 under it at most).
    File 2 only. */
 static inline s32 ZoneAtHeight(Zone *z, f32 y) {
@@ -56,8 +55,6 @@ static inline s32 ZoneAtHeight(Zone *z, f32 y) {
 
 /* The nearest on kind 7 zone of id 4 at pos's height (within 10000); pos moves to its centre.
    File 2 only. */
-#pragma push
-#pragma optimize_for_size off
 Zone *find_nearest_kind7_zone(f32 *pos) {
     Zone *z;
     Zone *found = NULL;
@@ -65,9 +62,13 @@ Zone *find_nearest_kind7_zone(f32 *pos) {
     Vec3 at;
     Vec3 best;
     f32 d;
+    f32 *py;
+    f32 *pz;
 
     best = *(Vec3 *)pos;
     z = gZoneList;
+    py = &at.y;     /* match: the original writes the centre's y and z through two pointers it sets up here */
+    pz = &at.z;
     while (z != NULL) {
         if (z->on == 0) {
             z = z->next;
@@ -87,8 +88,8 @@ Zone *find_nearest_kind7_zone(f32 *pos) {
         }
         if (ZoneAtHeight(z, pos[1])) {
             at.x = (z->corner[0][0] + z->corner[1][0] + z->corner[2][0] + z->corner[3][0]) / 4;
-            at.y = z->top;
-            at.z = (z->corner[0][1] + z->corner[1][1] + z->corner[2][1] + z->corner[3][1]) / 4;
+            *py = z->top;
+            *pz = (z->corner[0][1] + z->corner[1][1] + z->corner[2][1] + z->corner[3][1]) / 4;
             d = flvecCalcDistance(pos, &at.x);
             if (d <= min) {
                 min = d;
@@ -101,5 +102,3 @@ Zone *find_nearest_kind7_zone(f32 *pos) {
     *(Vec3 *)pos = best;
     return found;
 }
-#pragma pop
-#endif

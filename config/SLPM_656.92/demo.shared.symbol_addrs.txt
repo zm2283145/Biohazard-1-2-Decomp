@@ -480,3 +480,4 @@ Shop_ReadPickedEntry = 0x0054A190; // type:func
 Shop_DrawTitle = 0x0054B0A0; // type:func
 // src: BEHAVIOUR body: as the scrolling background but not on page 5 steps 2 and 3 (review-60)
 draw_scrolling_menu_background_part = 0x00564340; // type:func
+Movie_PlayDemo = 0x0034E3E0; // type:func

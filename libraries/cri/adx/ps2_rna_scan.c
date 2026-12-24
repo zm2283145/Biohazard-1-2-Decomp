@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -DDEBUG
+// cc: ee-gcc2.96 -O2 -G0 -DTARGET_PS2
 /* BOTH GAMES | libraries > cri > adx > ps2_rna_scan.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/ps2_rna.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the
@@ -307,3 +307,153 @@ ADXRNA PS2RNA_Create(SJ* sjo, Sint32 maxnch) {
     rna->used = 1;
     return rna;
 }
+
+typedef struct {
+    Sint16 unk0;
+    void* unk4;
+    Sint32 unk8;
+    Sint32 unkC;
+} PS2RNA_UNK_Item;
+
+typedef struct {
+    Sint32 count;
+    char pad4[0xC];
+    PS2RNA_UNK_Item items[0];
+} PS2RNA_UNK_Header;
+
+extern Sint32 D_00202A18[];             /* ps2rna_dbtbl: the IOP volume for each attenuation */
+
+/* The DTX send callback: writes, for every handle in use, a command for each setting that changed since the last
+   send (pause, play, ..., channels, frequency, volume, pans), at most 128 commands. */
+// src: SF3 src/anniversary/cri/libadxe/ps2_rna.c ps2rna_sndcbf
+void serialize_PS2RNA_group_control_deltas_into_DTX_command_block_candidate(void* object, void* arg1, Sint32 arg2) {
+    ADXRNA rna;
+    Sint32 i;
+    Sint32 j;
+    Sint32 k;
+    PS2RNA_UNK_Header* head = (PS2RNA_UNK_Header*)arg1;
+    PS2RNA_UNK_Item* items = head->items;
+
+    j = 0;
+
+    for (i = 0; i < 16; i++) {
+        rna = &ps2rna_obj[i];
+
+        if (rna->used != 1) {
+            continue;
+        }
+
+        if (j == 0x80) {
+            goto end;
+        }
+
+        if (rna->unk5F != rna->unk5E) {
+            items[j].unk0 = 8;
+            items[j].unk4 = rna->unk20;
+            items[j].unk8 = rna->unk5F;
+            rna->unk5E = rna->unk5F;
+            j += 1;
+        }
+
+        if (j == 0x80) {
+            goto end;
+        }
+
+        if (rna->unk30 == 0 && rna->unk31 == 1) {
+            items[j].unk0 = 2;
+            items[j].unk4 = rna->unk20;
+            items[j].unk8 = rna->unk30;
+            rna->unk31 = rna->unk30;
+            j += 1;
+        }
+
+        if (j == 0x80) {
+            goto end;
+        }
+
+        if (rna->unk54 != rna->unk58) {
+            items[j].unk0 = 0xA;
+            items[j].unk4 = rna->unk20;
+            items[j].unk8 = rna->unk54;
+            rna->unk58 = rna->unk54;
+            j += 1;
+        }
+
+        if (j == 0x80) {
+            goto end;
+        }
+
+        if (rna->num_chan != rna->unk33) {
+            items[j].unk0 = 3;
+            items[j].unk4 = rna->unk20;
+            items[j].unk8 = rna->num_chan;
+            rna->unk33 = rna->num_chan;
+            j += 1;
+        }
+
+        if (j == 0x80) {
+            goto end;
+        }
+
+        if (rna->sfreq != rna->unk38) {
+            items[j].unk0 = 4;
+            items[j].unk8 = rna->sfreq;
+            rna->unk38 = rna->sfreq;
+            items[j].unk4 = rna->unk20;
+            j += 1;
+        }
+
+        if (j == 0x80) {
+            goto end;
+        }
+
+        if (rna->out_vol != rna->unk40) {
+            int y = D_00202A18[-rna->out_vol];
+            items[j].unk0 = 5;
+            items[j].unk4 = rna->unk20;
+            items[j].unk8 = 0;
+            items[j].unkC = y;
+            rna->unk40 = rna->out_vol;
+            j += 1;
+        }
+
+        if (j == 0x80) {
+            goto end;
+        }
+
+        if (j == 0x7F) {
+            goto end;
+        }
+
+        for (k = 0; k < rna->num_chan; k++) {
+            if (rna->pan[k] != rna->unk4C[k]) {
+                items[j].unk0 = 9;
+                items[j].unk4 = rna->unk20;
+                items[j].unk8 = k;
+                items[j].unkC = rna->pan[k];
+                rna->unk4C[k] = rna->pan[k];
+                j += 1;
+            }
+        }
+
+        if (j == 0x80) {
+            goto end;
+        }
+
+        if (rna->unk30 == 1 && rna->unk31 == 0) {
+            items[j].unk0 = 2;
+            items[j].unk4 = rna->unk20;
+            items[j].unk8 = rna->unk30;
+            rna->unk31 = rna->unk30;
+            j += 1;
+        }
+
+        if (j == 0x80) {
+            goto end;
+        }
+    }
+
+end:
+    head->count = j;
+}
+

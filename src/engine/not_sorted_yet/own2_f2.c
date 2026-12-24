@@ -2,6 +2,7 @@
 /* File 2's own functions of the engine section (no File 1 twin). Names marked as guesses in the symbol list; the rest
    keep their address names until someone works out what they do. */
 #include "common.h"
+#include "model.h"
 #include "vu0.h"
 #include "options.h"
 
@@ -395,27 +396,25 @@ extern f32 gViewMatrix[4][4];
 
 /* Plays the actor's sound of one kind at the actor or at one of its bones, on a second channel too when the place
    asks for one. */
-#ifdef NON_MATCHING
-/* 1 instruction short: the original holds &at and the bone position in registers and allocates s0-s2 differently.
-   File 2 only. */
+extern f32 gViewMatrix[4][4];
+s32 func_001B87B0(u8 *obj);
 void Actor_PlayKindSound(u8 *obj, s32 kind, s32 part) {
     f32 inverse[4][4];
-    SoundPos at;
     SoundPos from;
-    f32 *p;
-    s32 style;
-    u16 inverted;
-    u16 high;
+    SoundPos at;
     u16 sound;
     u16 id;
     u16 channels;
+    u16 inverted;
+    f32 *p;
+    s32 style;
 
     if (part == 0) {
         p = (f32 *)(obj + 0x38);
     } else {
         p = ((f32 (**)[4])(*(u8 **)(obj + 0x34) + 0x820))[part][3];
     }
-    set_sound_pos(&at, p[0], p[1], p[2]);
+    at = *(SoundPos *)p;
     style = (s8)kind;
     switch (style) {
     case 0:
@@ -451,12 +450,10 @@ void Actor_PlayKindSound(u8 *obj, s32 kind, s32 part) {
         from = at;
     }
     attenuate_spatial_sound_and_request(3, id, obj[3], &from, 1, 0, channels & 0xFF);
-    high = channels >> 8;
-    if (high) {
-        attenuate_spatial_sound_and_request(3, id, obj[3], &from, 1, 0, high);
+    if ((u16)(channels >> 8)) {
+        attenuate_spatial_sound_and_request(3, id, obj[3], &from, 1, 0, (u16)(channels >> 8));
     }
 }
-#endif
 
 extern char gSuspendedGame[];
 extern char gSystemSave[][20];
@@ -1019,7 +1016,7 @@ void load_character_voice_bank(u8 *obj) {
 }
 
 void *flFindGroupRoot(void *g);
-void func_00193270(void *root, s32 a, f32 t, f32 inv);
+s32 func_00193270(FlBone *n, f32 t, f32 inv, s32 id);
 
 /* Blends one layer's motion with weight t and 1 minus t.
    File 2 only. */
@@ -1027,7 +1024,7 @@ s32 blend_layer_motion(void *g, s32 a, f32 t) {
     void *root = flFindGroupRoot(g);
 
     if (root != NULL) {
-        func_00193270(root, a, t, 1.0f - t);
+        func_00193270(root, t, 1.0f - t, a);
     }
     return 1;
 }
@@ -1045,3 +1042,30 @@ void f2_func_001B1E30(char *p) {
     *(u16 *)(p + 0x810) = 0xFFFF;
 }
 
+s32 func_00193270(FlBone *n, f32 t, f32 inv, s32 id) {
+    f32 y[3];
+    f32 x[3];
+
+    if (n->layer == (u16)id) {
+        n->cur[0][0] = n->cur[0][0] * t + n->savedScale[0] * inv;
+        n->cur[0][1] = n->cur[0][1] * t + n->savedScale[1] * inv;
+        n->cur[0][2] = n->cur[0][2] * t + n->savedScale[2] * inv;
+        x[0] = n->local[0][0] * t + n->savedAxisX[0] * inv;
+        x[1] = n->local[0][1] * t + n->savedAxisX[1] * inv;
+        x[2] = n->local[0][2] * t + n->savedAxisX[2] * inv;
+        y[0] = n->local[1][0] * t + n->savedAxisY[0] * inv;
+        y[1] = n->local[1][1] * t + n->savedAxisY[1] * inv;
+        y[2] = n->local[1][2] * t + n->savedAxisY[2] * inv;
+        Mat_MakeBasisXAxisXY(n->local, x, y);
+        n->local[3][0] = n->local[3][0] * t + n->savedPos[0] * inv;
+        n->local[3][1] = n->local[3][1] * t + n->savedPos[1] * inv;
+        n->local[3][2] = n->local[3][2] * t + n->savedPos[2] * inv;
+        if (n->child != NULL) {
+            func_00193270(n->child, t, inv, id);
+        }
+    }
+    if (n->next != NULL) {
+        func_00193270(n->next, t, inv, id);
+    }
+    return 1;
+}

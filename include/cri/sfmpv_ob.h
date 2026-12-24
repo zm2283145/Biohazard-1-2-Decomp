@@ -184,9 +184,9 @@ typedef struct SfdMpv {
     SfdPtsComp ptscomp;      /* 236 */
     int refidx_fwd;          /* 260: the forward and backward reference planes */
     int refidx_bwd;          /* 264 */
-    SfdPlanes planes[2];     /* 268: Outbreak's work has no first or second frame (sfmpv_InitInf) */
-    int skipret;             /* 300 */
-    int dlmwait;             /* 304 */
+    SfdPlanes planes[2];     /* 268 */
+    SfdSlot *first;          /* 300: the two reference frames of the frame-buffer mode (the picture set-up below pendfrm uses); */
+    SfdSlot *second;         /* 304: Outbreak's work has no skipret or dlmwait after pendfrm as DW4's has */
     SfdSlot *pendfrm;        /* 308: the frame whose second field has not come yet (sfmpv_DecodeFrm sets it, sfmpv_IsSkip tests it) */
     int slotCount;           /* 312 */
     SfdSlot slots[16];       /* 316 */
@@ -257,12 +257,12 @@ typedef struct SfdFrameInfo {
     int time_per_file;       /* 48 */
     int cat_time;            /* 52 */
     SfdSjChunk *picUsr;      /* 56 */
-    int picture_structure;   /* 60: the picture attributes from picture_structure on */
-    int chroma_format;       /* 64 */
+    M2vPicStruct picture_structure;  /* 60: the picture attributes from picture_structure on */
+    M2vChromaFormat chroma_format;   /* 64 */
     int progressive_frame;   /* 68 */
     int top_field_first;     /* 72 */
     int repeat_first_field;  /* 76 */
-    int rsv[2];              /* 80 */
+    SfdChromaPos rsv[2];     /* 80: the chroma sample positions, across and down (MwsfdPicInf takes them) */
 } SfdFrameInfo;
 
 /* A frame of the handle's frame buffer: whether it is handed out, and the information handed out with it. */

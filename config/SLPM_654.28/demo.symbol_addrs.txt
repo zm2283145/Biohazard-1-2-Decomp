@@ -314,3 +314,4 @@ Vram_DeleteAllTextures = 0x00348DA0; // type:func
 is_demo_cutscene_done = 0x00549470; // type:func
 // src: BEHAVIOUR it tells whether the cutscene stream is ready (used by collection_f1.c) (review-61)
 is_demo_stream_ready = 0x00549550; // type:func
+D_005595D0 = 0x005595D0; // size:0x10

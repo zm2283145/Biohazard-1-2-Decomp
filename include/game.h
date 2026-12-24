@@ -89,18 +89,28 @@ typedef struct {
             u32 unk_C0;              /* 0xC0 / 0xC0 */
         };
     };
-    u8 mapOpen;           /* 0xC4: the offline overlay's per-frame work is paused */
-    u8 unkC5;
-    u8 unkC6;           /* 0xC6: (game start byte 1) */
     union {
-        u8 unkC7[0x3];
         struct {
-            u8 unk_C7;               /* 0xC7 / 0xC7 */
-            u8 unk_C8[2];
+            u8 mapOpen;           /* 0xC4: the offline overlay's per-frame work is paused */
+            u8 unkC5;
+            u8 unkC6;           /* 0xC6: (game start byte 1) */
+            union {
+                u8 unkC7[0x3];
+                struct {
+                    u8 unk_C7;               /* 0xC7 / 0xC7 */
+                    u8 unk_C8[2];
+                };
+            };
+            s8 unkCA;           /* 0xCA */
+            u8 unkCB;           /* 0xCB: (online) a bit per player */
         };
+#ifdef VERSION_F2
+        struct {
+            u8 unkC4[4];
+            s32 unkC8;          /* 0xC8: (File 2) frames; Results_AddToSystemSave adds them to the block's time */
+        };
+#endif
     };
-    s8 unkCA;           /* 0xCA */
-    u8 unkCB;           /* 0xCB: (online) a bit per player */
     u8 unkCC[0xD0 - 0xCC];
 } GameState;
 

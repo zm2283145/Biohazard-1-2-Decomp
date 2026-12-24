@@ -35,16 +35,16 @@ void ItemSlot_Release(u8 item, u8 who);
 /* Whether the partner can take item: 1 when it has room, 3 when character 6's extra slots have room, 4 when it
    combines with a carried item (stored in *at), 2 when dropping one of its items would make room, 0 when it cannot.
    Both games. */
-#ifdef NON_MATCHING   /* 6 words off: the original gives the first loop's counter at's saved register and keeps its slot pointer in k's */
-static inline s32 S32Val(s32 v) { return v; }
-/* Both games. */
 s32 classify_item_capacity_or_combine(DrawObjFull *obj, u8 item, u8 *at) {
-    s32 need = ItemSlot_TestFlags(item, 0x20000) != 0 ? 2 : 1;
-    s32 room = Char_GetItemRoom(obj);
+    s32 need;
+    s32 i;      /* match: declared before room; any later and the saved registers come out in another order */
+    s32 room;
     s32 extra;
-    s32 i;
     u8 k;
+    u8 *p;
 
+    need = ItemSlot_TestFlags(item, 0x20000) != 0 ? 2 : 1;
+    room = Char_GetItemRoom(obj);
     if (room >= need) {
         return 1;
     }
@@ -60,22 +60,30 @@ s32 classify_item_capacity_or_combine(DrawObjFull *obj, u8 item, u8 *at) {
         return 4;
     }
     for (i = 0; i < 4; i++) {
-        if (obj->items[i] != 0 && ItemSlot_GetInfo(obj->items[i])[0x15] <= 0 &&
-            S32Val((ItemSlot_TestFlags(obj->items[i], 0x20000) != 0 ? 2 : 1)) + S32Val(room) >= need) {
-            return 2;
+        p = &obj->items[i];
+        if (*p != 0 && ItemSlot_GetInfo(*p)[0x15] <= 0) {
+            s32 n;
+
+            n = ItemSlot_TestFlags(*p, 0x20000) != 0 ? 2 : 1;
+            if (n + room >= need) {
+                return 2;
+            }
         }
     }
     if (obj->character == 6) {
         for (i = 0; i < 4; i++) {
-            if (obj->items[i] != 0 && ItemSlot_GetInfo(obj->extraItems[i + 1])[0x15] <= 0 &&
-                S32Val((ItemSlot_TestFlags(obj->extraItems[i + 1], 0x20000) != 0 ? 2 : 1)) + S32Val(extra) >= need) {
-                return 2;
+            if (obj->items[i] != 0 && ItemSlot_GetInfo(obj->extraItems[i + 1])[0x15] <= 0) {
+                s32 n;
+
+                n = ItemSlot_TestFlags(obj->extraItems[i + 1], 0x20000) != 0 ? 2 : 1;
+                if (n + extra >= need) {
+                    return 2;
+                }
             }
         }
     }
     return 0;
 }
-#endif
 
 /* @bug: r is read by the rules loop even when classify_single_item_combine_or_consume (File 2: find_weapon_taking_ammo) never set it. */
 /* match: only -O4 keeps this function's local array addresses as the original does. */
@@ -625,12 +633,17 @@ s32 find_weapon_taking_ammo(DrawObjFull *obj, u8 item, u8 *ammo, u8 *at) {
 /* File 1 only. */
 static inline u16 U16Val(u16 v) { return v; }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* The partner takes item (at 0) or combines it with at: from the floor or from the player who
    holds it (unkD92 says which, for the others online).
    File 1 only. */
 /* match: the result is an s8 (callers cast it anyway), the owner is read through U16Val (a load before the item's other
    reads), and Log_EventRecordWithValues takes its second argument as u16. */
+#ifdef VERSION_F2
+#define LOG_WHO(o) ((u16)((((o)->character & 0xF) << 12) | ((o)->npcModel & 0xFFF)))
+#else
+#define LOG_WHO(o) ((o)->character)
+#endif
+
 s8 acquire_or_replace_single_inventory_item(DrawObjFull *obj, u8 item, u8 at) {
     s8 r = 0;
     u16 own = U16Val(gRoomItems[item].owner);
@@ -646,7 +659,7 @@ s8 acquire_or_replace_single_inventory_item(DrawObjFull *obj, u8 item, u8 at) {
                 Char_TidyItems(p);
                 if (is_locally_controlled_actor(p) == 1) {
                     D_0038968E[0]++;
-                    Log_EventRecordWithValues(10, gRoomItems[item].itemId, obj->character);
+                    Log_EventRecordWithValues(10, gRoomItems[item].itemId, LOG_WHO(obj));
                 }
             }
             r = 1;
@@ -684,9 +697,9 @@ s8 acquire_or_replace_single_inventory_item(DrawObjFull *obj, u8 item, u8 at) {
             obj->itemHolder = own;
             if (is_locally_controlled_actor(&gPlayers[own - 1]) == 1) {
                 D_0038968E[0]++;
-                Log_EventRecordWithValues(10, gRoomItems[at].itemId, obj->character);
+                Log_EventRecordWithValues(10, gRoomItems[at].itemId, LOG_WHO(obj));
                 D_00389690[0]++;
-                Log_EventRecordWithValues(11, gRoomItems[item].itemId, obj->character);
+                Log_EventRecordWithValues(11, gRoomItems[item].itemId, LOG_WHO(obj));
             }
         }
     }
@@ -781,7 +794,137 @@ s32 select_item_partner_action(DrawObjFull *obj, u8 *item, u8 *at) {
     return r;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
+#ifdef VERSION_F2
+s8 func_007E74C0(DrawObjFull *o, u8 item, u8 *out);
+u8 pick_partner_item_for_request(DrawObjFull *o, u8 item, u8 *out);
+s8 apply_owned_resource_effect_by_exact_template_mask_candidate(u8 slot, DrawObjFull *o);
+void Char_TakeOutItem(DrawObjFull *obj, u8 slot);
+s32 combine_inventory_pair(DrawObjFull *obj, u8 a, u8 b);
+
+/* The partner's requests (inventoryEvents: 1..0x20), each taken once: 1 when one starts its thinking step
+   (7, 8, 9 or 0x10); none while test_single_actor_busy_state.
+   File 2 only. */
+s32 service_inventory_event_mask(DrawObjFull *obj) {
+    s32 busy = 0;
+    u8 with = 0;
+    u32 say = 0;
+    Zone *found;
+
+    if (test_single_actor_busy_state(obj)) {
+        busy = 1;
+    }
+    if (busy) {
+        obj->inventoryEvents = 0;
+        return 0;
+    }
+    if (obj->inventoryEvents & 0x40) {
+        obj->inventoryEvents &= ~0x40;
+    } else {
+        obj->itemPlace = 0;
+    }
+    if (obj->inventoryEvents & 0x20) {
+        if (Char_GetItemPlace(obj, obj->f2_unk10B6) != 0xFF) {
+            switch ((s8)func_007E74C0(obj, obj->f2_unk10B6, &with)) {
+            case 0:
+            default:
+                obj->inventoryEvents &= ~0x20;
+                say = 0xF;
+                break;
+            case 1:
+                obj->inventoryEvents &= ~0x20;
+                say = 0x89;
+                break;
+            case 2:
+                obj->inventoryEvents |= 4;
+                say = 0x89;
+                obj->wantItem = obj->f2_unk10B6;
+                break;
+            case 3:
+                obj->inventoryEvents = 8;
+                say = 0x89;
+                obj->wantItem = with;
+                obj->itemPlace = obj->f2_unk10B6;
+                break;
+            case 4:
+                obj->inventoryEvents &= ~0x20;
+                say = 0x89;
+                break;
+            case 5:
+                obj->inventoryEvents = 0x10;
+                say = 0x89;
+                obj->wantItem = obj->f2_unk10B6;
+                break;
+            case 6:
+                obj->inventoryEvents = 0x6C;
+                say = 0x89;
+                obj->wantItem = with;
+                obj->itemPlace = obj->f2_unk10B6;
+                break;
+            }
+        }
+        Partner_QueueAdLib(obj, say);
+    }
+    if (obj->inventoryEvents & 4) {
+        obj->inventoryEvents &= ~4;
+        if (!(obj->status & 8) && obj->act[0] == 1) {
+            if (obj->inventoryEvents & 0x20) {
+                obj->inventoryEvents &= ~0x20;
+                obj->f2_unk10B8 = gOptions.halfRate ? (s32)((u16)random_number(1) % 0x708 + 0x1770) / 2
+                                                    : (u16)random_number(1) % 0x708 + 0x1770;
+                set_single_actor_goal_and_clear_nested_state_candidate(obj, 8);
+                return 1;
+            }
+            if (obj->f2_unk10B8 == 0 && (s8)select_single_current_inventory_item(obj, &obj->wantItem)) {
+                obj->inventoryEvents &= ~0x20;
+                set_single_actor_goal_and_clear_nested_state_candidate(obj, 8);
+                return 1;
+            }
+        }
+    }
+    if (obj->inventoryEvents & 8) {
+        obj->inventoryEvents &= ~8;
+        if (!(obj->status & 8) && obj->act[0] == 1 && (s8)select_item_partner_action(obj, &obj->wantItem,
+                &obj->itemPlace)) {
+            set_single_actor_goal_and_clear_nested_state_candidate(obj, 9);
+            return 1;
+        }
+    }
+    if (obj->inventoryEvents & 1) {
+        obj->inventoryEvents &= ~1;
+        if (!(obj->status & 8) && obj->act[0] == 1) {
+            if (obj->unk105B == 0) {
+                obj->itemFound = select_single_inventory_from_region_list(obj, D_0084E0A0, D_0023C264, &found,
+                        &obj->itemPlace);
+                if (obj->itemFound) {
+                    obj->wantItem = found->u.id;
+                    set_single_actor_goal_and_clear_nested_state_candidate(obj, 7);
+                    return 1;
+                }
+            } else {
+                select_nearby_unclaimed_room_record(obj);
+                if (obj->itemFound) {
+                    set_single_actor_goal_and_clear_nested_state_candidate(obj, 7);
+                    return 1;
+                }
+            }
+        }
+    }
+    if (obj->inventoryEvents & 2) {
+        obj->inventoryEvents &= ~2;
+        if (obj->act[0] == 1) {
+            service_inventory_auto_actions(obj);
+        }
+    }
+    if (obj->inventoryEvents & 0x10) {
+        obj->inventoryEvents &= ~0x10;
+        if (!(obj->status & 8) && obj->act[0] == 1) {
+            set_single_actor_goal_and_clear_nested_state_candidate(obj, 0x10);
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 /* The partner's requests (0x1096: 1 pick up an item, 2 ..., 4, 8 items), each taken once: 1 when
    one starts its thinking step (7, 8, 9); none while test_single_actor_busy_state.
    File 1 only. */
@@ -840,6 +983,7 @@ s32 service_inventory_event_mask(DrawObjFull *obj) {
     }
     return 0;
 }
+#endif
 
 /* Thinking step 0 (idle): on first entry set_single_actor_action_and_clear_substates 4; when it isn't moving, service_inventory_event_mask
    on unk1096 (1 if that acted), else back to step 0.
@@ -1047,3 +1191,159 @@ s32 acquire_char6_extra_item(DrawObjFull *obj, u8 item, u8 at) {
     }
     return r;
 }
+
+#ifdef VERSION_F2
+/* What the partner does with its item when the player asks about it: 0 nothing, 1 it used or combined it itself, 2 it
+   takes it in hand, 3 or 6 it combines it with *out (3 when that one is in hand), 4 for an item with flag 0x10, 5 it
+   used one of the scenario's own items (ids 0xA0, 0x2B02, 0x2CF4).
+   File 2 only. */
+s8 func_007E74C0(DrawObjFull *o, u8 item, u8 *out) {
+    s8 r = 0;
+    s8 found = 0;
+    u8 pick = 0;
+    u8 slots[8];
+    s16 count;
+    u16 id;
+    s32 n;
+    s32 i;
+    s16 kind;
+    s16 best;
+    s16 best2;
+    s16 low;
+    s16 low2;
+
+    if (o->flags & 0x2000000) {
+        return 0;
+    }
+    if (o->unk10BA & 0x80) {
+        return 0;
+    }
+    if (item == 0) {
+        return 0;
+    }
+    count = gRoomItems[item].count;
+    id = gRoomItems[item].itemId;
+    if (ItemSlot_TestFlags(item, 2)) {
+        ItemSlot *e;
+        u8 *p;
+
+        best = -1;
+        best2 = -1;
+        n = flatten_single_actor_carried_item_ids(o, slots, 8);
+        for (i = 0; i < n; i++) {
+            if (slots[i] != 0 && slots[i] != item) {
+                p = &slots[i];      /* match: set once the slot is known to hold another item */
+                e = &gRoomItems[*p];
+                if (e != NULL && e->active != 0 && ItemSlot_TestFlags(*p, 0xC01)) {
+                    if (e->count < (s16)ItemSlot_GetFullCount(*p)) {
+                        kind = Item_GetCombineKind(item, *p);
+                        if ((kind == 2 || kind == 0x17) && e->count > best) {
+                            *out = *p;
+                            best = e->count;
+                            if (o->handItem != *p) {
+                                r = 6;
+                            } else {
+                                r = 3;
+                            }
+                            found = 1;
+                        } else if (found == 0 && kind == 0xE && best2 < e->count) {
+                            best2 = e->count;
+                            r = 1;
+                            pick = *p;
+                        }
+                    }
+                }
+            }
+        }
+        if (r == 1) {
+            combine_inventory_pair(o, item, pick);
+        }
+    } else if (ItemSlot_TestFlags(item, 0xC00)) {
+        u8 *p;
+        ItemSlot *e;
+
+        low = 0x100;
+        low2 = 0x100;
+        n = flatten_single_actor_carried_item_ids(o, slots, 8);
+        for (i = 0; i < n; i++) {
+            p = &slots[i];
+            if (*p != 0 && *p != item) {
+                e = &gRoomItems[*p];
+                if (e != NULL && e->active != 0 && ItemSlot_TestFlags(*p, 3)) {
+                    kind = Item_GetCombineKind(item, *p);
+                    if (kind == 0xD && count < (s16)ItemSlot_GetFullCount(item) && e->count < low) {
+                        r = 1;
+                        low = e->count;
+                        found = 1;
+                        pick = *p;
+                    } else if (found == 0 && kind == 0xB && e->count < low2) {
+                        *out = *p;
+                        low2 = e->count;
+                        if (o->handItem != *p) {
+                            r = 6;
+                        } else {
+                            r = 3;
+                        }
+                    }
+                }
+            }
+        }
+        if (r == 1) {
+            combine_inventory_pair(o, item, pick);
+        }
+    } else if (id == 0x2CF4 || id == 0x2B02 || id == 0xA0) {
+        if (id == 0x2CF4 && !(((u32 *)D_0048AC10.unk0)[(o->room + 0x40) >> 5] & (1 << ((o->room + 0x40) & 0x1F)))) {
+            return 0;
+        }
+        if (apply_owned_resource_effect_by_exact_template_mask_candidate(item, o) == 2) {
+            r = 5;
+            Char_TakeOutItem(o, item);
+        }
+    } else if ((u32)(id - 0x136) <= 1 || id == 0x13A || id == 0x13C) {
+        if ((u8)pick_partner_item_for_request(o, item, &pick) == 0) {
+            switch (apply_owned_resource_effect_by_exact_template_mask_candidate(item, o)) {
+            case 1:
+            case 3:
+                r = 1;
+                break;
+            case 2:
+                r = 1;
+                Char_TakeOutItem(o, item);
+                break;
+            }
+        } else {
+            *out = pick;
+            if (o->handItem != pick) {
+                r = 6;
+            } else {
+                r = 3;
+            }
+        }
+    } else if ((s8)func_00584800(item) == 0 || id == 0x135 || id == 0x1C2) {
+        switch (apply_owned_resource_effect_by_exact_template_mask_candidate(item, o)) {
+        case 1:
+        case 3:
+            r = 1;
+            break;
+        case 2:
+            r = 1;
+            Char_TakeOutItem(o, item);
+            break;
+        }
+    } else if (ItemSlot_TestFlags(item, 1) && count > 0) {
+        if (id == 0x13) {
+            return 0;
+        }
+        if (id == 0x6C) {
+            return 0;
+        }
+        if (o->handItem != item) {
+            r = 2;
+        }
+    } else if (ItemSlot_TestFlags(item, 0x10)) {
+        r = 4;
+    }
+    Char_TidyItems(o);
+    return r;
+}
+#endif

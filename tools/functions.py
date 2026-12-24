@@ -104,10 +104,27 @@ def listing(elf, program):
 
 # ---- from the disc ----
 
+MMI = "hand-written assembly: uses 128-bit EE instructions ee-gcc cannot emit"
+TIMER = ("hand-written assembly: the timer read is one fixed block (the same registers and movz in both functions); "
+         "iGetTimerSystemTime leaves its jr $ra delay slot empty, which ee-gcc never does for C")
+SA_MMI = "hand-written assembly: uses the EE's shift-amount register (mtsab, qfsrv) and 128-bit instructions ee-gcc cannot emit"
+HAND_WRITTEN = {
+    "Libc_Memchr": MMI, "memcmp": MMI, "memset": MMI, "strcat": MMI, "strchr": MMI, "strcmp": MMI, "strcpy": MMI,
+    "strlen": MMI, "strncat": MMI, "strncmp": MMI, "strncpy": MMI, "_copyRefImage": MMI,
+    "sceSifWriteBackDCache": "hand-written assembly: a loop of cache instructions, which ee-gcc cannot emit",
+    "func_00116DBC": "hand-written assembly: a lone jr $ra whose delay slot is the next function's first instruction",
+    **{f"_ri{kind}_{bits:03b}": SA_MMI for kind in "x0" for bits in range(8)},
+    "_copyAddRefImage": MMI,
+    "cftraw_CnvMbRAW8toARGB": MMI, "cftraw_CnvMbRAW8toPlaneARGB": MMI,
+    "iGetTimerSystemTime": TIMER, "GetTimerSystemTime": TIMER,
+    "InitTLB32MB": "hand-written assembly: keeps a counter in t9 (caller-saved) across calls, and writes COP0 (mtc0)",
+}
+
+
 def never_c(name, code):
     """Whether its makers wrote a function in assembly: Sony's kernel calls, code using the kernel's registers, the start."""
     ops = [op for op, _ in code if op != "nop"]
-    return name == "_start" or "eret" in ops or ("syscall" in ops and len(ops) <= 4) or \
+    return name == "_start" or name in HAND_WRITTEN or "eret" in ops or ("syscall" in ops and len(ops) <= 4) or \
         any(re.search(r"\$k[01]\b", args) for _, args in code)
 
 

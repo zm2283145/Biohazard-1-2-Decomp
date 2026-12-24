@@ -1,0 +1,60 @@
+// cc: mwcps2-3.0.3-020716 -O3 -str readonly
+/* FILE 2 ONLY | engine > not sorted yet > archive_pictures_f2.c */
+#include "common.h"
+#include "options.h"
+
+typedef struct F2BundleEntry {
+    s32 offset;
+    s32 size;
+} F2BundleEntry;
+
+extern u8 *gLabelFile[];
+extern s32 D_00313868[];
+extern u16 D_003137BA[];
+extern char D_002474D0[];
+extern char D_00247500[];
+s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 unused);
+void *memcpy(void *dst, const void *src, u32 n);
+s32 sprintf(char *buf, const char *fmt, ...);
+
+s32 load_archive_pictures_to_memory(u32 where) {
+    char name[256];
+    s32 dst;
+    s32 total;
+    u8 *buf;
+    F2BundleEntry *e;
+    s32 n;
+    s32 i;
+    s32 j;
+
+    total = 0;
+    buf = (u8 *)gOptions.workMemory;
+    dst = where;
+
+    gLabelFile[0] = (u8 *)dst;
+    if (gfx_decode_image_dispatch(D_002474D0, buf, 1, 0) != 0) {
+        e = (F2BundleEntry *)(buf + 8);
+        for (i = 0; i < *(s32 *)(buf + 4) - 1; i++) {
+            e++;
+        }
+        n = e->size;
+        total += n;
+        memcpy((void *)dst, buf + e->offset, n);
+        dst = (n + dst + 0x3F) & ~0x3F;
+    }
+    D_00313868[0] = dst;
+    sprintf(name, D_00247500, D_003137BA[0]);
+    if (gfx_decode_image_dispatch(name, buf, 0x10001, 0) == 0) {
+        return total;
+    }
+    e = (F2BundleEntry *)(buf + 8);
+    j = 0;
+    do {
+        j++;
+        e++;
+    } while (j < 3);
+    n = e->size;
+    total += n;
+    memcpy((void *)dst, buf + e->offset, n);
+    return total;
+}

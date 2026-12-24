@@ -787,10 +787,14 @@ s32 copy_enemy_motion_slot(EnemyMotions *dst, u16 type, s32 kind, u16 a) {
     return 1;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Loads type's motion file kind into a free buffer.
    File 1 only. */
-void load_enemy_motion_variant(u16 type, s16 sub, u8 kind) {
+#ifdef VERSION_F2
+typedef u16 EnemyMotionKind;
+#else
+typedef u8 EnemyMotionKind;
+#endif
+void load_enemy_motion_variant(u16 type, s16 sub, const EnemyMotionKind kind) {
     EnemyMotionSlot *s;
     char name[0x100];
     s32 size;

@@ -618,7 +618,7 @@ s32 run_single_actor_timed_local_wander_goal(DrawObjFull *obj) {
         }
         obj->thinkStep[0]++;
 #ifdef VERSION_F2
-        if (obj->unk10D0[0] >= 0xFA) {   /* (0x10F8) */
+        if (obj->weights[4] >= 0xFA) {   /* (0x10F8) */
             set_single_actor_goal_and_clear_nested_state_candidate(obj, 0);
             return 0;
         }

@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | engine > sound > sebank.c */
 /* Sound effect banks and playing their sounds. A .snd file (in partition 3 of the game's disc archive) is a sound
    bank: a header, the sample data and a table of sounds. In the order of the file:
@@ -351,32 +352,29 @@ void cmdring_push_byte(slot) u8 slot;
     SdrPortClr(slot);
 }
 
-#ifdef NON_MATCHING   /* 29 words off: the original keeps slot in s0 and snd in s5; here the two are swapped */
-/* Send a loaded .snd file to the driver as bank `slot`; keeps its sound table for the game.
-   Both games. */
-/* match: written with opt_propagation off, the closest the draft got; it still does not match. */
-#pragma push
-#pragma opt_propagation off
 s32 queue_sound_bank_transfers(u8 *snd, u32 slot) {
     s32 r;
+    s32 i;
+    u32 n;
+    s8 *base;
     SndHead *h;
     s8 *src;
     SeInfo *dst;
     SeInfo *tbl;
-    u8 *base;
-    s32 i;
-    u32 n;
 
     if (slot >= 14) {
         return -1;
     }
-    base = snd;
+    base = (s8 *)snd;
     h = (SndHead *)snd;
-    src = (s8 *)(snd + h->tblOff + 0x10);
+    src = (s8 *)(base + h->tblOff + 0x10);
     tbl = gBankSoundTable[slot];
     dst = tbl;
     memset(tbl, 0, sizeof(gBankSoundTable[0]));
-    for (i = 0, n = (u32)h->tblSize >> 4; i < 128 && (u32)i < (u32)(h->tblSize - 0x10) >> 4; i++) {
+    n = (u32)h->tblSize >> 4;
+    i = 0;
+    while (i < 128 && (u32)i < (u32)(h->tblSize - 0x10) >> 4) {
+        i++;
         dst->b0 = src[0];
         dst->b5 = src[9];
         dst->b4 = src[8];
@@ -398,8 +396,6 @@ s32 queue_sound_bank_transfers(u8 *snd, u32 slot) {
     SdrSendReq(1);
     return n;
 }
-#pragma pop
-#endif
 
 /* Once a frame: work on the bank queue.
    File 1 only. */
@@ -1850,3 +1846,75 @@ s32 is_owner_active(OwnerRef *r) {
     }
     return 1;
 }
+
+#ifdef VERSION_F2
+extern char D_0023DB30[];
+s32 lookup_room_part_name(const char *path);
+s32 func_001AD1B0(void) {
+    SoundBankQueue *q = &gSoundBankQueue;
+    char path[256];
+    s32 slot;
+    s32 fid;
+
+    switch (q->state) {
+    case 0:
+        break;
+    case 1:
+        q->cur = pop_sound_bank_queue_slot(q);
+        if (q->cur < 0) {
+            return;
+        }
+        slot = q->slot[q->cur];
+        if (slot < 15 && q->loaded[slot] != NULL && strcmp(q->name[q->cur], q->loaded[slot]) == 0) {
+            memcpy(q->loaded[slot], q->name[q->cur], sizeof(q->loaded[0]));
+            return;
+        }
+        cmdring_push_byte(slot);
+        sprintf(path, D_0023DB30, q->name[q->cur]);
+        fid = lookup_room_part_name(path);
+        if (fid < 0) {
+            return;
+        }
+        q->adxf = ADXF_OpenAfs(0xB, fid);
+        if (q->adxf == NULL) {
+            return;
+        }
+        ADXF_ReadNw(q->adxf, ADXF_GetFsizeSct(q->adxf), q->buffer);
+        q->state++;
+        q->slotState[slot] = 1;
+        q->slotUsed[slot] = 1;
+        return;
+    case 2:
+        if (ADXF_GetStat(q->adxf) != 3) {
+            return;
+        }
+        ADXF_Close(q->adxf);
+        q->adxf = NULL;
+        slot = q->slot[q->cur];
+        q->result[q->cur] = queue_sound_bank_transfers(q->buffer, slot);
+        if (q->result[q->cur] < 0) {
+            q->state = 1;
+            q->slotState[slot] = 0;
+            return;
+        }
+        if (slot < 16) {
+            memcpy(q->loaded[slot], q->name[q->cur], sizeof(q->loaded[0]));
+        }
+        q->state++;
+    case 3:
+        if (SdrChkSendReq(1) > 0) {
+            return;
+        }
+        q->state++;
+    case 4:
+        if (SdrGetState(0x8000000C, 1) > 0) {
+            return;
+        }
+        q->state++;
+    case 5:
+        q->slotState[q->slot[q->cur]] = 2;
+        q->state = 1;
+        break;
+    }
+}
+#endif

@@ -7,30 +7,65 @@
 #include "capcom/net_tcp.h"
 #include "capcom/arena.h"
 #include "capcom/net_connection.h"
+/* BOTH GAMES | include > net_connection_decls.h */
 
-void *memset(void *p, s32 c, u32 n);
-
-extern s32 gNetHostCacheNext;
 
 extern NetDevice *CurDevice;
-
+extern NetMsgState InetSys;
+extern struct NetAuthCfg Ppp_dial_param;
+extern NetDialArg Ppp_start_param;
+extern NetModemCfg Ppp_serial_param;
+extern NetDialCfg Ppp_open_param;
+extern s16 Ppp_connection_param[8];
+extern NetConnInfo PppStatusv;
+extern s8 MyEtherInitMode;
+extern u8 NdgNegoMode, PppRecognize;
+extern u8 MyDialType;
+extern s32 MyIPAddr, MyNetmask, MyGateway;
+extern s32 D_0023BC08[2];
+extern s32 D_0023BC10; /* prot_01: the Ethernet interface's status word, which must not be 0 */
+extern char MyDialOutline[], MyDialNumber[], MyUserName[], MyPassword[];
+extern char D_00234E08[]; /* "": the dial prefix when MyDialOutline is empty */
+int CpInetTcpInitialize(int devType, int driver);
+int CpInetPppStart(NetDialArg *arg);
+s32 CpInetPppGetStatus(NetConnInfo *o);
+int _reset_dialtype(void);
+int _reset_recognize(void);
+int _decide_dialtype(void);
+int InetDisconnectAll(s8 *step, s16 *timer);
+/* match: prot_00 and prot_01 were built against these declarations, which differ from the functions' own: they test
+   the s16 results without sign-extending them, and pass 0 to CpInetPppIfUp and CpInetNdgIfUp. */
+int CpInetPppInitialize(void);
+s32 CpInetPppIfUp(s32 unused);
+int CpInetNdgInitialize(void);
+int CpInetNdgPolling(void);
+int CpInetNdgIfUp(s32 unused);
+int CpInetDhcpInitialize(void);
+int CpInetDhcpRequestNb(s32 a, s32 b);
+int CpInetDhcpGetGateway(s32 *out);
+void *strncpy(void *dst, const void *src, u32 n);
 typedef struct HostEntry {
-    s8 name[256];             /* 0x000 */
-    s32 addr;                   /* 0x100 */
+s8 name[256];
+s32 addr;
 } HostEntry;
-
 extern HostEntry gNetHostCache[8];
+
+s32 InetDnsCacheInitialize(void);
+s32 InetDnsGetIPAddress(s8 *state, s16 *timer, u32 *addr, char *name);
+void InetDnsSetAll(void);
+s32 CpInetDnsReleaseTicket(s16 id);
+u32 parse_ipv4_string(char *s);
+int CpInetInterfaceGetStatus(void);
+extern s16 gNetDnsReq;
+extern s32 gNetHostCacheNext;
+extern char lit_365_0036CF10[33];
+#include "collection_f2.h"
+
 
 typedef s32 (*NetMsgFn)(s8 *handler, s8 *step, s8 *discStep, s16 *timer, u16 *cancelHold, u16 *retries, u16 *retries2,
                         s8 *err);
 
-u32 parse_ipv4_string(const char *s);
 int strncmp(const char *a, const char *b, u32 n);
-void *strncpy(void *dst, const void *src, u32 n);
-s32 CpInetDnsGetTicket(const char *name);
-void CpInetDnsReleaseTicket(s32 ticket);
-extern s16 D_0023BC5C;    /* the DNS query's ticket */
-extern char lit_365_0036CF10[33];   /* "%03x NETR:%02d %02d %02d  ERR:%d" */
 extern NetMsgFn gNetMsgHandlers[4];
 
 /* Empties the cache of the last eight host names InetDnsGetIPAddress looked up. Returns 0.
@@ -70,27 +105,27 @@ s32 InetDnsGetIPAddress(s8 *state, s16 *timer, u32 *addr, char *name) {
                 return 1;
             }
         }
-        D_0023BC5C = CpInetDnsGetTicket(name);
-        if (D_0023BC5C == -1) {
+        gNetDnsReq = CpInetDnsGetTicket(name);
+        if (gNetDnsReq == -1) {
             return -1;
         }
         (*state)++;
         *timer = 0;
         break;
     case 1:
-        r = CpInetDnsLookUp(D_0023BC5C, &ip);
+        r = CpInetDnsLookUp(gNetDnsReq, &ip);
         switch (r) {
         case -3:
             return 0;
         default:
         case -2:
         case -1:
-            CpInetDnsReleaseTicket(D_0023BC5C);
+            CpInetDnsReleaseTicket(gNetDnsReq);
             *state = 0;
             *timer = 0;
             return -1;
         case 1:
-            CpInetDnsReleaseTicket(D_0023BC5C);
+            CpInetDnsReleaseTicket(gNetDnsReq);
             *state = 0;
             *timer = 0;
             *addr = ip;
@@ -150,4 +185,562 @@ s32 InetConnectAllCore(s8 *handler, s8 *step, s8 *discStep, s16 *timer, u16 *can
                     s8 *err) {
     InetDbgPrint(1, 27, 1, lit_365_0036CF10, *timer, *handler, *step, *discStep, *err);
     return gNetMsgHandlers[*handler](handler, step, discStep, timer, cancelHold, retries, retries2, err);
+}
+
+#define NET_RESET(e)                                                                                                   \
+    *err = (e);                                                                                                        \
+    *handler = NET_HANDLER_DISCONNECT;                                                                                 \
+    *step = 0;                                                                                                         \
+    *discStep = 0;                                                                                                     \
+    *timer = 0;                                                                                                        \
+    *cancelHold = 0;                                                                                                   \
+    *retries = 0;                                                                                                      \
+    *retries2 = 0
+
+/* One frame of the dial-up (PPP) connection, a modem or PPPoE on an Ethernet adaptor; a static or DHCP Ethernet
+   connection is handed to prot_01. Sets up the dial settings, brings TCP and PPP up, dials and follows the PPP phase,
+   raising the progress bar. PPP errors 1, 2, 5 and 12 redial (after the retries, the other dial type or the next line
+   mode); any other failure, or *cancelHold past NET_CANCEL_AT, puts the error in *err and hands over to prot_02.
+   Returns 0 while busy, else NET_STEP_CONNECTED, NET_STEP_STOPPED (no device) or NET_STEP_REDIAL.
+   Both games. */
+// src: MH2 Net_ConnectPppStep (mh2-decomp net_connection.c, CC0): the same steps
+s32 prot_00(s8 *handler, s8 *step, s8 *discStep, s16 *timer, s16 *cancelHold, s16 *retries, s16 *retries2, s8 *err) {
+    char *chat[2];
+    s32 opt;
+
+    if (_device_check() < 0) {
+        NET_RESET(NET_ERR_NO_DEVICE);
+        return 0;
+    }
+    InetSys.progress[1] = (InetSys.progress[1] < InetSys.progress[0]) ? InetSys.progress[1] + 1 : InetSys.progress[0];
+    switch (*step) {
+    case 0:
+        if (CurDevice == NULL) {
+            *err = NET_ERR_NO_DEVICE;
+            return NET_STEP_STOPPED;
+        }
+        InetSys.unkE = 10;
+        InetSys.progress[0] = 0;
+        InetSys.progress[1] = 0;
+        *discStep = 0;
+        *timer = 0;
+        *cancelHold = 0;
+        *retries = 3;
+        *retries2 = 2;
+        if (CurDevice->type == NET_DEV_ETHERNET) {
+            switch (MyEtherInitMode) {
+            case NET_LAN_PPPOE:
+                *step = 10;
+                break;
+            case NET_LAN_DHCP:
+            case NET_LAN_STATIC:
+                *handler = NET_HANDLER_LAN;
+                break;
+            }
+        } else {
+            *step = 10;
+        }
+        return 0;
+    case 10:
+        CpInetPppGetATScript(CurDevice->type, CurDevice->driver, 0, 2, chat);
+        *step = 1;
+        Ppp_start_param.cfg = &Ppp_open_param;
+        Ppp_open_param.modem = &Ppp_serial_param;
+        Ppp_open_param.auth = &Ppp_dial_param;
+        Ppp_open_param.lineMode = Ppp_connection_param;
+        Ppp_open_param.confText = MyDialNumber;
+        Ppp_open_param.authName = MyUserName;
+        Ppp_open_param.authKey = MyPassword;
+        Ppp_serial_param.opt[0] = 4;
+        Ppp_start_param.unk4 = 0;
+        Ppp_serial_param.opt[1] = 0;
+        Ppp_serial_param.opt[2] = 0;
+        Ppp_serial_param.opt[3] = 1;
+        Ppp_serial_param.opt[4] = 1;
+        Ppp_start_param.isPppoe = MyEtherInitMode == NET_LAN_PPPOE;
+        Ppp_start_param.phyMode = NdgNegoMode;
+        Ppp_open_param.chat0 = chat[0];
+        Ppp_open_param.chat1 = chat[1];
+        Ppp_dial_param.flag = MyDialType;
+        if (MyDialOutline[0] == 0) {
+            Ppp_dial_param.authKind = 0;
+            Ppp_dial_param.authText = D_00234E08;
+        } else {
+            Ppp_dial_param.authKind = 1;
+            Ppp_dial_param.authText = MyDialOutline;
+        }
+        memset(Ppp_connection_param, 0, 16);
+        Ppp_connection_param[0] = PppRecognize;
+        return 0;
+    case 1:
+        if (0 < (*timer)--) {
+            return 0;
+        }
+        *timer = 0;
+        InetSys.progress[0] = 2;
+        if (CpInetTcpInitialize(CurDevice->type, CurDevice->driver) < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        (*step)++;
+        return 0;
+    case 2:
+        InetSys.progress[0] = 4;
+        if (CpInetPppInitialize() < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        opt = 10;
+        CpInetPppSetOption(&opt);
+        (*step)++;
+        *timer = 0;
+        return 0;
+    case 3:
+        InetSys.progress[0] = 6;
+        if (CurDevice->type == NET_DEV_MODEM || CurDevice->type == NET_DEV_PPP_OTHER) {
+            CurDevice->status = CpInetPppGetUsbDeviceID();
+            if (CurDevice->status < 0) {
+                NET_RESET(NET_ERR_NO_DEVICE);
+                return 0;
+            }
+        }
+        if (CpInetPppStart(&Ppp_start_param) < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        memset(&PppStatusv, 0, 20);
+        *step += 2;
+        *timer = 59;
+        return 0;
+    case 4:
+        if (*cancelHold > NET_CANCEL_AT) {
+            NET_RESET(NET_ERR_CANCELED);
+            return 0;
+        }
+        (*step)++;
+        *timer = 29;
+        return 0;
+    case 5:
+        if (*cancelHold > NET_CANCEL_AT) {
+            NET_RESET(NET_ERR_CANCELED);
+            return 0;
+        }
+        if (*timer % 30 == 0) {
+            InetSys.progress[0] = (InetSys.progress[0] < InetSys.unkE) ? InetSys.progress[0] + 1 : InetSys.unkE;
+        }
+        if (0 < (*timer)--) {
+            return 0;
+        }
+        *timer = 0;
+        if (CpInetPppGetStatus(&PppStatusv) < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        switch (PppStatusv.phase) {
+        case 1:
+            InetSys.unkE = 12;
+            if (InetSys.progress[0] < 11) {
+                InetSys.progress[0] = 11;
+            }
+            break;
+        case 2:
+            InetSys.unkE = 60;
+            if (InetSys.progress[0] < 12) {
+                InetSys.progress[0] = 12;
+            }
+            break;
+        case 3:
+            InetSys.unkE = 70;
+            if (InetSys.progress[0] < 60) {
+                InetSys.progress[0] = 60;
+            }
+            break;
+        case NET_PPP_PHASE_UP:
+            InetSys.unkE = 80;
+            if (InetSys.progress[0] < 70) {
+                InetSys.progress[0] = 70;
+            }
+            (*step)++;
+            break;
+        case NET_PPP_PHASE_DOWN:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            switch (PppStatusv.error) {
+            case NET_PPP_ERR_FLAG:
+                if (_reset_dialtype() == 0) {
+                    *step = 99;
+                } else {
+                    NET_RESET(NET_ERR_PPP_FLAG);
+                }
+                break;
+            case NET_PPP_ERR_BUSY:
+                if (--(*retries2) == 0) {
+                    NET_RESET(NET_ERR_PPP_LINE);
+                } else {
+                    *step = 99;
+                }
+                break;
+            case NET_PPP_ERR_RETRY:
+                if (--(*retries) == 0) {
+                    NET_RESET(NET_ERR_FAILED);
+                } else {
+                    *step = 99;
+                }
+                break;
+            case NET_PPP_ERR_LINEMODE:
+                if (_reset_recognize() == 0) {
+                    *step = 99;
+                } else {
+                    NET_RESET(NET_ERR_FAILED);
+                }
+                break;
+            case 3:
+                NET_RESET(NET_ERR_PPP_E3);
+                break;
+            case 6:
+                NET_RESET(NET_ERR_PPP_E6);
+                break;
+            case 13:
+                NET_RESET(NET_ERR_PPP_LINE);
+                break;
+            default:
+                NET_RESET(NET_ERR_FAILED);
+                break;
+            }
+            return 0;
+        default:
+            NET_RESET(NET_ERR_FAILED);
+            break;
+        }
+        *timer = 29;
+        return 0;
+    case 6:
+        InetSys.unkE = 100;
+        InetSys.progress[0] = 100;
+        (*step)++;
+        _decide_dialtype();
+        InetDnsSetAll();
+        CpInetPppIfUp(0);
+        MyIPAddr = PppStatusv.localAddr;
+        return 0;
+    case 7:
+        if (InetSys.progress[1] == 100) {
+            *handler = NET_HANDLER_PPP;
+            *step = 0;
+            *timer = 0;
+            *cancelHold = 0;
+            *retries = 0;
+            *retries2 = 0;
+            return NET_STEP_CONNECTED;
+        }
+        return 0;
+    case 99:
+        (*step)++;
+        *discStep = 0;
+        *timer = 0;
+        return 0;
+    case 100:
+        if (InetDisconnectAll(discStep, timer) != 0) {
+            InetSys.progress[0] = 0;
+            InetSys.unkE = 10;
+            *step = 1;
+            *discStep = 0;
+            *timer = 90;
+            *cancelHold = 0;
+            return NET_STEP_REDIAL;
+        }
+        return 0;
+    default:
+        return 0;
+    }
+}
+
+/* One frame of the Ethernet connection, static or DHCP: brings TCP and Ethernet up, sets the address (static) or waits
+   for DHCP's lease, adds the default route, starts the resolver and checks the interface's status. No link for 450
+   frames, or a failed DHCP, redials up to 3 times. Failures and *cancelHold past NET_CANCEL_AT put the error in *err
+   and hand over to prot_02. Returns 0 while busy, NET_STEP_CONNECTED or NET_STEP_REDIAL.
+   Both games. */
+// src: MH2 Net_ConnectLanStep (mh2-decomp net_connection.c, CC0): the same steps
+s32 prot_01(s8 *handler, s8 *step, s8 *discStep, s16 *timer, s16 *cancelHold, s16 *retries, s16 *retries2, s8 *err) {
+    s32 dhcpState;
+
+    if (_device_check() < 0) {
+        NET_RESET(NET_ERR_NO_DEVICE);
+        return 0;
+    }
+    InetSys.progress[1] = (InetSys.progress[1] < InetSys.progress[0]) ? InetSys.progress[1] + 1 : InetSys.progress[0];
+    switch (*step) {
+    case 0:
+        (*step)++;
+        *discStep = 0;
+        *timer = 0;
+        *cancelHold = 0;
+        *retries = 0;
+        *retries2 = 0;
+        return 0;
+    case 1:
+        if (0 < (*timer)--) {
+            return 0;
+        }
+        *timer = 0;
+        InetSys.unkE = 10;
+        InetSys.progress[0] = 0;
+        (*step)++;
+        return 0;
+    case 2:
+        InetSys.progress[0] = 2;
+        if (CpInetTcpInitialize(CurDevice->type, CurDevice->driver) < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        (*step)++;
+        return 0;
+    case 3:
+        InetSys.progress[0] = 6;
+        if (CpInetNdgInitialize() < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        switch (MyEtherInitMode) {
+        case NET_LAN_DHCP:
+            *step = 20;
+            break;
+        case NET_LAN_STATIC:
+            *step = 10;
+            break;
+        }
+        return 0;
+    case 10:
+        InetSys.unkE = 20;
+        if (InetSys.progress[0] < 10) {
+            InetSys.progress[0] = 10;
+        }
+        D_0023BC08[0] = MyIPAddr;
+        D_0023BC08[1] = MyNetmask;
+        if (CpInetNdgSetConfig(D_0023BC08) < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        (*step)++;
+        return 0;
+    case 11:
+        if (CpInetNdgStart(NdgNegoMode) < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        (*step)++;
+        *timer = 0;
+        return 0;
+    case 12:
+        if (*cancelHold > NET_CANCEL_AT) {
+            NET_RESET(NET_ERR_CANCELED);
+            return 0;
+        }
+        if (*timer % 30 == 0) {
+            InetSys.progress[0] = (InetSys.progress[0] < InetSys.unkE) ? InetSys.progress[0] + 1 : InetSys.unkE;
+        }
+        (*timer)++;
+        if (CpInetNdgPolling() != 0) {
+            InetSys.unkE = 70;
+            if (InetSys.progress[0] < 20) {
+                InetSys.progress[0] = 20;
+            }
+            (*step)++;
+            *timer = 150;
+            *retries = 0;
+            return 0;
+        }
+        if (*timer > 450) {
+            if (*retries >= 3) {
+                NET_RESET(NET_ERR_FAILED);
+            } else {
+                *step = 99;
+                (*retries)++;
+            }
+        }
+        return 0;
+    case 13:
+        if (*cancelHold > NET_CANCEL_AT) {
+            NET_RESET(NET_ERR_CANCELED);
+            return 0;
+        }
+        if (*timer % 30 == 0) {
+            InetSys.progress[0] = (InetSys.progress[0] < InetSys.unkE) ? InetSys.progress[0] + 1 : InetSys.unkE;
+        }
+        if (0 < (*timer)--) {
+            return 0;
+        }
+        *timer = 0;
+        InetSys.unkE = 100;
+        if (InetSys.progress[0] < 70) {
+            InetSys.progress[0] = 70;
+        }
+        InetDnsSetAll();
+        if (CpInetRouteAdd(0, MyGateway) < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        *step = 30;
+        return 0;
+    case 20:
+        InetSys.unkE = 20;
+        if (InetSys.progress[0] < 11) {
+            InetSys.progress[0] = 11;
+        }
+        if (CpInetNdgStart(NdgNegoMode) < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        (*step)++;
+        *timer = 0;
+        return 0;
+    case 21:
+        if (*cancelHold > NET_CANCEL_AT) {
+            NET_RESET(NET_ERR_CANCELED);
+            return 0;
+        }
+        if (*timer % 30 == 0) {
+            InetSys.progress[0] = (InetSys.progress[0] < InetSys.unkE) ? InetSys.progress[0] + 1 : InetSys.unkE;
+        }
+        (*timer)++;
+        if (CpInetNdgPolling() != 0) {
+            InetSys.unkE = 60;
+            if (InetSys.progress[0] < 20) {
+                InetSys.progress[0] = 20;
+            }
+            (*step)++;
+            *timer = 0;
+            return 0;
+        }
+        if (*timer > 450) {
+            if (*retries >= 3) {
+                NET_RESET(NET_ERR_FAILED);
+            } else {
+                *step = 99;
+                (*retries)++;
+            }
+        }
+        return 0;
+    case 22:
+        if (CpInetDhcpInitialize() < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        if (CpInetDhcpRequestNb(0, 5) < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        (*step)++;
+        *timer = 0;
+        return 0;
+    case 23:
+        if (*cancelHold > NET_CANCEL_AT) {
+            CpInetDhcpDispose();
+            NET_RESET(NET_ERR_CANCELED);
+            return 0;
+        }
+        if (*timer % 30 == 0) {
+            InetSys.progress[0] = (InetSys.progress[0] < InetSys.unkE) ? InetSys.progress[0] + 1 : InetSys.unkE;
+        }
+        (*timer)++;
+        dhcpState = CpInetDhcpTimer();
+        if (dhcpState < 0) {
+            if (*retries >= 3) {
+                CpInetDhcpDispose();
+                NET_RESET(NET_ERR_DHCP);
+            } else {
+                CpInetDhcpDispose();
+                *step = 99;
+                (*retries)++;
+            }
+            return 0;
+        }
+        switch (dhcpState) {
+        case 3:
+            InetSys.unkE = 70;
+            if (InetSys.progress[0] < 60) {
+                InetSys.progress[0] = 60;
+            }
+            CpInetDhcpGetIfInfo(D_0023BC08);
+            MyIPAddr = D_0023BC08[0];
+            MyNetmask = D_0023BC08[1];
+            CpInetNdgSetConfig(D_0023BC08);
+            (*step)++;
+            *timer = 90;
+            break;
+        }
+        return 0;
+    case 24:
+        if (*timer % 30 == 0) {
+            InetSys.progress[0] = (InetSys.progress[0] < InetSys.unkE) ? InetSys.progress[0] + 1 : InetSys.unkE;
+        }
+        if (0 < --(*timer)) {
+            return 0;
+        }
+        *timer = 0;
+        InetSys.unkE = 100;
+        if (InetSys.progress[0] < 70) {
+            InetSys.progress[0] = 70;
+        }
+        InetDnsSetAll();
+        if (CpInetDhcpGetGateway(D_0023BC08) < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        MyGateway = D_0023BC08[0];
+        if (CpInetRouteAdd(0, MyGateway) < 0) {
+            NET_RESET(NET_ERR_FAILED);
+            return 0;
+        }
+        *step = 30;
+        return 0;
+    case 30:
+        CpInetNdgIfUp(0);
+        D_0023BC10 = 0;
+        if (CpInetNdgGetStatus(&D_0023BC10) < 0 || D_0023BC10 == 0) {
+            NET_RESET(NET_ERR_IF_OPT8);
+            return 0;
+        }
+        InetSys.unkE = 100;
+        InetSys.progress[0] = 100;
+        (*step)++;
+        *discStep = 0;
+        *timer = 0;
+        *cancelHold = 0;
+        *retries = 0;
+        *retries2 = 0;
+        return 0;
+    case 31:
+        if (InetSys.progress[1] == 100) {
+            *handler = NET_HANDLER_PPP;
+            *step = 0;
+            *timer = 0;
+            *cancelHold = 0;
+            *retries = 0;
+            *retries2 = 0;
+            return NET_STEP_CONNECTED;
+        }
+        return 0;
+    case 99:
+        (*step)++;
+        *discStep = 0;
+        *timer = 0;
+        return 0;
+    case 100:
+        if (InetDisconnectAll(discStep, timer) != 0) {
+            InetSys.progress[0] = 0;
+            InetSys.unkE = 10;
+            *step = 1;
+            *discStep = 0;
+            *timer = 90;
+            *cancelHold = 0;
+            return NET_STEP_REDIAL;
+        }
+        return 0;
+    default:
+        return 0;
+    }
 }

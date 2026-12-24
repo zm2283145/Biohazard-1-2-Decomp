@@ -163,7 +163,9 @@ typedef struct Character {
 #ifdef VERSION_F2
     u16 f2_unk_10B2;                 /* 0x10B2 */
     u16 unk10B4;                     /* 0x10B4 (File 2 only): set: busy */
-    u8 f2_unk10B6[0x4];
+    u8 f2_unk10B6;                   /* 0x10B6 (File 2 only): (partners) the item of request 0x20 */
+    u8 f2_unk10B7;
+    u16 f2_unk10B8;                  /* 0x10B8 (File 2 only): (partners) frames, set when request 0x20 starts goal 8 */
     u16 unk10BA;                     /* 0x10BA (File 2 only): 0x100: no healing */
 #endif
     u8 unk1098;                      /* 0x1098 / 0x10BC */
@@ -178,13 +180,17 @@ typedef struct Character {
     s8 unk10A8;                      /* 0x10A8 / 0x10D0 */
     u8 unk10A9;                      /* 0x10A9 / 0x10D1 */
     s16 unk10AA;                     /* 0x10AA / 0x10D2 */
-    void *modeInfo;                  /* 0x10AC / 0x10D4: &D_00838860[mode] */
-    u8 weightsMode[8];               /* 0x10B0 / 0x10D8: how much each goal counts: from modeInfo, */
-    u8 weightsNow[8];                /* 0x10B8 / 0x10E0: for the moment */
-    u8 weightsItem[8];               /* 0x10C0 / 0x10E8: and a third set; (the name is a guess) */
-    u8 weights[8];                   /* 0x10C8 / 0x10F0: their sum */
 #ifdef VERSION_F2
-    u8 unk10D0[8];
+    u16 f2_unk10D4;                  /* 0x10D4 (File 2 only): (partners) frames in which it does not roll to help */
+    u16 f2_unk10D6;                  /* 0x10D6 (File 2 only) */
+#endif
+    void *modeInfo;                  /* 0x10AC / 0x10D8: &D_00838860[mode] */
+    u8 weightsMode[8];               /* 0x10B0 / 0x10DC: how much each goal counts: from modeInfo, */
+    u8 weightsNow[8];                /* 0x10B8 / 0x10E4: for the moment */
+    u8 weightsItem[8];               /* 0x10C0 / 0x10EC: and a third set; (the name is a guess) */
+    u8 weights[8];                   /* 0x10C8 / 0x10F4: their sum */
+#ifdef VERSION_F2
+    u8 unk10D0[4];
 #else
     u8 unk10D0[4];
     u16 unk10D4;                     /* 0x10D4 */

@@ -140,8 +140,8 @@ typedef char MeshDesc_size_check[(sizeof(MeshDesc) == 0x24) ? 1 : -1];
 #define MESH_FORMAT_UV 0x10         /* with MESH_FORMAT_COLOR: MeshVtxTex, texture coordinates added */
 #define MESH_FORMAT_SKIN 0x100      /* with both: MeshVtxSkin, bones and weights added */
 
-/* The mesh keys Vu1_SelectProgram picks a VU1 program by: ModelEntry.used
- * (the MeshDesc flags) | ModelEntry.vtxFormat, for the meshes the builders make with
+/* The mesh keys Vu1_SelectProgram picks a VU1 program by: ModelEntry.desc
+ * (the MeshDesc flags) | ModelEntry.ver_desc, for the meshes the builders make with
  * texture coordinates. */
 #define MESH_KEY_RIGID (MESH_BUILT | MESH_INDEXED | MESH_FORMAT_COLOR | MESH_FORMAT_UV)
 #define MESH_KEY_RIGID_MATS (MESH_KEY_RIGID | MESH_STRIP_MAT)
@@ -381,7 +381,7 @@ typedef struct SkelFileNode {
  * bytes in all. It is built in a buffer (gLoadBuf), and the header is
  * copied to the caller's, whose `block` then points at the buffer;
  * Skeleton_CopyData copies the block into a memory handle,
- * from which Bone_InitTree sets up a model's bones.
+ * from which Nav_NearestNodeFiltered sets up a model's bones.
  */
 typedef struct SkelHeader {
     s16 unk0;                   /* 0x0: not set by SkelFile_BuildPart */
@@ -448,41 +448,42 @@ typedef char Vu1ProgInfo_size_check[(sizeof(Vu1ProgInfo) == 0x30) ? 1 : -1];
  * An entry of the draw model pool gModelPool (384 entries of 384 bytes;
  * a draw model's handle is its index + 1): a model file part set up for
  * drawing (Model_Create, Model_Setup), with its VU1 program
- * and its materials' textures.
+ * and its materials' textures. Member names are Capcom's (the same struct in Capcom
+ * Fighting Evolution's debug build; flPS2GetClaySize reads it alike).
  */
 typedef struct ModelEntry {
-    u32 flags;                  /* 0x00: MODEL_* (Model_Create's flags) */
-    s32 used;                   /* 0x04: the file header's flags (MeshDesc.flags), 0 free */
-    s32 vtxFormat;              /* 0x08: the file header's vertex format; with used, the key of Vu1_SelectProgram */
-    s32 renderFlags;            /* 0x0C: gRenderFlags2 when the data was built; Model_Draw rebuilds it when they differ */
-    s32 size;                   /* 0x10: of the copy at 0x14 */
-    void *file;                 /* 0x14: a handle, the copied file */
-    s32 vifSize;                /* 0x18: bytes of VIF data (flPS2GetClaySize; flPS2ConvClayData checks it) */
-    void *data;                 /* 0x1C: a handle: the VIF data, the chain table, the part packets */
-    u8 *dataAddr;               /* 0x20 */
-    s32 pktOfs;                 /* 0x24: the part packets' offset in data */
-    s32 pktSize;                /* 0x28 */
-    s32 chainTblOfs;            /* 0x2C: the chain table's offset in data (vifSize rounded up to 16): per material, its VIF chain's offset */
-    s32 chainTblSize;           /* 0x30: the chain table's bytes (partCount words, rounded up to 16) */
-    s32 partCount;              /* 0x34 */
-    s32 texCount;               /* 0x38 */
-    s32 triCount;               /* 0x3C: triangles of the strips */
-    s32 stripVtxCount;          /* 0x40: vertices of the strips */
-    s32 matRunCount;            /* 0x44: changes of material between strips */
-    s32 prog;                   /* 0x48: VU1 program (Vu1_SelectProgram), -1 none */
-    Vu1ProgInfo *progInfo;      /* 0x4C: its program's descriptor */
-    s32 radius;                  /* 0x50: only cleared (Model_Create) */
-    s32 boneMask;               /* 0x54: a bit per bone the skinned strips use (flPS2ConvClayData); the VU1 packets copy those matrix slots */
+    u32 flag;                   /* 0x00: MODEL_* (Model_Create's flags) */
+    s32 desc;                   /* 0x04: the file header's flags (MeshDesc.flags), 0 free */
+    s32 ver_desc;               /* 0x08: the file header's vertex format; with desc, the key of Vu1_SelectProgram */
+    s32 render_state;           /* 0x0C: gRenderFlags2 when the data was built; Model_Draw rebuilds it when they differ */
+    s32 mlclay_data_size;       /* 0x10: of the copy at 0x14 */
+    void *mlclay_handle;        /* 0x14: a handle, the copied file */
+    s32 model_size;             /* 0x18: bytes of VIF data (flPS2GetClaySize; flPS2ConvClayData checks it) */
+    void *model_handle;         /* 0x1C: a handle: the VIF data, the chain table, the part packets */
+    u8 *model_data_adrs;        /* 0x20 */
+    s32 send_data_offset;       /* 0x24: the part packets' offset in model_handle */
+    s32 send_data_size;         /* 0x28 */
+    s32 vertex_tag_offset;      /* 0x2C: the chain table's offset in model_handle (model_size rounded up to 16): per material, its VIF chain's offset */
+    s32 vertex_tag_size;        /* 0x30: the chain table's bytes (material_list_num words, rounded up to 16) */
+    s32 material_list_num;      /* 0x34: parts */
+    s32 texture_reload_num;     /* 0x38: textures */
+    s32 all_poly_num;           /* 0x3C: triangles of the strips */
+    s32 all_vert_num;           /* 0x40: vertices of the strips */
+    s32 all_material_num;       /* 0x44: changes of material between strips */
+    s32 micro_code_no;          /* 0x48: VU1 program (Vu1_SelectProgram), -1 none */
+    Vu1ProgInfo *shader_ptr;    /* 0x4C: its program's descriptor */
+    s32 radius;                 /* 0x50: only cleared (Model_Create) */
+    s32 matrix_use_flag;        /* 0x54: a bit per bone the skinned strips use (flPS2ConvClayData); the VU1 packets copy those matrix slots */
     u8 pad58[0x60 - 0x58];
-    u8 mat[0x20];               /* 0x60: per part, a material of gRsMaterials */
-    s32 partTex[0x20];          /* 0x80: per part, its material's texture */
-    s32 tex[0x20];              /* 0x100: the distinct textures */
+    u8 material_list[0x20];     /* 0x60: per part, a material of gRsMaterials */
+    s32 material_tex_list[0x20];/* 0x80: per part, its material's texture */
+    s32 texture_list[0x20];     /* 0x100: the distinct textures */
 } ModelEntry;
 typedef char ModelEntry_size_check[(sizeof(ModelEntry) == 0x180) ? 1 : -1];
 
 #define DRAW_MODEL_COUNT 0x180      /* gModelPool's entries */
 
-/* ModelEntry.flags, Model_Create's flags (gMatSetModelKinds gives
+/* ModelEntry.flag, Model_Create's flags (gMatSetModelKinds gives
  * them per kind of model). */
 #define MODEL_PREBUILT 0x2          /* the part packets are built into data (pktOfs) once, not each frame */
 #define MODEL_NO_COPY 0x4           /* no copy of the file is kept, so the data is never rebuilt */

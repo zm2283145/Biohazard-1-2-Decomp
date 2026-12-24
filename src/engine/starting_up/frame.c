@@ -319,37 +319,43 @@ void func_001B97C0(void) {
 void func_001B28C0(void) {
 }
 
-#ifdef NON_MATCHING /* instruction scheduling of the loads: 26 words off when built with mwcps2 3.0.3, far more with this
-   file's compiler, so the function probably belongs to a 3.0.3 file */
+#define SCE_GS_SET_RGBAQ(r, g, b, a, q) \
+    ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
+#define SCE_GS_SET_XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
+#define SCE_GS_SET_SCISSOR(scax0, scax1, scay0, scay1) \
+    ((u64)(scax0) | ((u64)(scax1) << 16) | ((u64)(scay0) << 32) | ((u64)(scay1) << 48))
+
+#pragma push
+#pragma optimization_level 4
 /* flPS2DrawPreparation: Capcom's PS2 hardware code, draw preparation.
    Start the next frame: clear it (a full-screen sprite in the clear colour) and set the GS state.
+   match: -O4, with the register values packed by Sony's macros in the packet's own order (the same library in
+   Street Fighter III 3rd Strike, SF3, writes them so); at the file's plain flags the loads come in another order.
    Both games. */
 // src: MH1-SYM 0x0018D5F0
 void flPS2DrawPreparation(void) {
-    u32 p;
+    u32 *dst;
 
-    flPs2DrawStart.reg[1].data = ((s64)(flWidth - 1) << 16) | ((s64)(flHeight - 1) << 48);
+    flPs2DrawStart.reg[1].data = SCE_GS_SET_SCISSOR(0, flWidth - 1, 0, flHeight - 1);
     flPs2DrawStart.reg[4].data =
-        ((u64)((flPs2State.clearColor >> 24) & 0xFF) << 24) |
-        ((u64)((flPs2State.clearColor >> 16) & 0xFF) | ((u64)((flPs2State.clearColor >> 8) & 0xFF) << 8) |
-         ((u64)(flPs2State.clearColor & 0xFF) << 16)) |
-        ((u64)1 << 32);
+        SCE_GS_SET_RGBAQ((flPs2State.clearColor >> 16) & 0xFF, (flPs2State.clearColor >> 8) & 0xFF,
+                         flPs2State.clearColor & 0xFF, (flPs2State.clearColor >> 24) & 0xFF, 1);
+    flPs2DrawStart.reg[5].data = SCE_GS_SET_XYZ(flPs2State.offsetX << 4, flPs2State.offsetY << 4, 0);
     flPs2DrawStart.reg[6].data =
-        (u64)((flPs2State.offsetX + flWidth) << 4) | ((s64)((flPs2State.offsetY + flHeight) << 4) << 16);
+        SCE_GS_SET_XYZ((flPs2State.offsetX + flWidth) << 4, (flPs2State.offsetY + flHeight) << 4, 0);
     flPs2DrawStart.reg[7].data = flPs2State.scissor1;
     flPs2DrawStart.reg[8].data = flPs2State.scissor2;
-    flPs2DrawStart.reg[5].data = (flPs2State.offsetX << 4) | ((u64)(flPs2State.offsetY << 4) << 16);
     flPs2DrawStart.reg[9].data = flPs2State.test[0];
     flPs2DrawStart.reg[10].data = flPs2State.test[1];
     flPs2DrawStart.reg[11].data = flPs2State.zbuf[0];
     flPs2DrawStart.reg[12].data = flPs2State.zbuf[1];
     flPs2DrawStart.reg[13].data = flPs2FBA;
     flPs2DrawStart.reg[14].data = flPs2FBA;
-    p = flPS2GetSystemTmpBuff(sizeof(GsClearPacket), 16);
-    flPS2_Mem_move16_16A(&flPs2DrawStart, (void *)p, sizeof(GsClearPacket) / 16);
-    DmaQueue_AddChain(0, p & 0x0FFFFFFF, (u32 *)p, &flPs2VIF1Control);
+    dst = (u32 *)flPS2GetSystemTmpBuff(sizeof(GsClearPacket), 16);
+    flPS2_Mem_move16_16A((u128 *)&flPs2DrawStart, (u128 *)dst, sizeof(GsClearPacket) / 16);
+    DmaQueue_AddChain(0, (u32)dst & 0x0FFFFFFF, dst, &flPs2VIF1Control);
 }
-#endif
+#pragma pop
 
 /* Binds texture tex to entry i of render resource list n.
    Both games. */

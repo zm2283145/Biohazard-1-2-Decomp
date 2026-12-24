@@ -2,6 +2,7 @@
 /* SUBMAIN.BIN, File 2: its own movie starts, as File 1's Movie_PlayGameOver (src/engine/movies/movie.c). */
 #include "common.h"
 #include "cri.h"
+#include "options.h"
 #include "game.h"
 
 /* The player (movie.c's Movie), as far as these use it. */
@@ -146,8 +147,7 @@ extern u16 gOptionsScenario[];        /* the stage */
 extern s32 D_00249690;
 s32 get_stage_list_value(char *name);
 s32 sprintf(char *buf, const char *fmt, ...);
-void func_0034CFD0(s32 first, s32 n);
-void func_0034D0F0(s32 first, s32 n);
+extern s32 D_0024B044;
 
 /* Starts the title movie: PS2title1_jpn.sfd, then PS2title2_jpn.sfd five times, without looping.
    File 2 only. */
@@ -183,16 +183,67 @@ void play_title_movie(void) {
     mwPlyStartSeamless(gMovie->ply);
 }
 
-#ifdef NON_MATCHING   /* the file number is not moved to a2 before it is tested (6) */
-/* File 2 only. */
-static inline s32 IsOnline(void) {
-    return gOptions.inGame != 0;
+static void func_0034CFD0(s32 first, s32 n) {
+    u8 rest[16][3];
+    s32 i;
+    s32 j;
+    u8 who;
+
+    for (j = 0, i = first + 1; i < n; i++, j++) {
+        rest[j][0] = gGame.msgs[i][0];
+        rest[j][1] = gGame.msgs[i][1];
+        rest[j][2] = gGame.msgs[i][2];
+    }
+    who = gGame.msgs[first][2];
+    gGame.msgs[0][0] = 0x1E;
+    gGame.msgs[0][1] = 0;
+    gGame.msgs[0][2] = 0;
+    gGame.msgs[1][0] = 0x16;
+    gGame.msgs[1][1] = 0;
+    gGame.msgs[1][2] = who;
+    for (i = 0; i < j + 1; i++) {
+        gGame.msgs[i + 2][0] = rest[i][0];
+        gGame.msgs[i + 2][1] = rest[i][1];
+        gGame.msgs[i + 2][2] = rest[i][2];
+    }
+    gGame.msgCount = 2;
+    D_0024B044 = 1;
 }
 
-/* Queues the voice file of every shown message (D_0035F730 names it from the message's bytes) and starts
-   them; online, in stage 6, a message 0x16 or 0x17 without a number is first replaced (func_0034CFD0,
-   func_0034D0F0).
-   File 2 only. */
+static void func_0034D0F0(s32 first, s32 n) {
+    u8 rest[16][3];
+    s32 i;
+    s32 j;
+    u8 who;
+
+    for (j = 0, i = first + 1; i < n; i++, j++) {
+        rest[j][0] = gGame.msgs[i][0];
+        rest[j][1] = gGame.msgs[i][1];
+        rest[j][2] = gGame.msgs[i][2];
+    }
+    who = gGame.msgs[first][2];
+    gGame.msgs[0][0] = 0x1E;
+    gGame.msgs[0][1] = 0;
+    gGame.msgs[0][2] = 0;
+    gGame.msgs[1][0] = 0x16;
+    gGame.msgs[1][1] = 0;
+    gGame.msgs[1][2] = who;
+    gGame.msgs[2][0] = 0x1E;
+    gGame.msgs[2][1] = 1;
+    gGame.msgs[2][2] = 0;
+    /* @bug: the same extra copy of the unset rest[j] as in Msg_InsertTwoHeaders, and a count of 3 below that leaves
+       the moved messages out. */
+    for (i = 0; i < j + 1; i++) {
+        gGame.msgs[i + 3][0] = rest[i][0];
+        gGame.msgs[i + 3][1] = rest[i][1];
+        gGame.msgs[i + 3][2] = rest[i][2];
+    }
+    D_0024B044 = 0;
+    gGame.msgCount = 3;
+}
+
+static inline s32 IsInGame(void) { return gOptions.inGame != 0; }
+
 void func_0034D220(void) {
     u8 number;
     s32 i;
@@ -225,7 +276,7 @@ void func_0034D220(void) {
     queued = 0;
     replaced = 0;
 again:
-    if (!(IsOnline() ^ 1)) {
+    if (!(IsInGame() ^ 1)) {
         for (i = 0; i < gGame.msgCount; i++) {
             text = gGame.msgs[i][0];
             number = gGame.msgs[i][1];
@@ -261,7 +312,6 @@ again:
     gMovie->unk91 = 0;
     set_background_colour(0);
 }
-#endif
 
 extern char D_0035F860[], D_0035F878[], D_0035F880[];
 extern s32 D_0024B044;

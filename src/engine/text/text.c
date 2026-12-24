@@ -282,30 +282,25 @@ char *func_001C1850(s32 n) {
     return D_0021ECE0[LANGUAGE][n];
 }
 
-#ifdef NON_MATCHING   /* 6 words differ: the table and the index take each other's registers (a0, a1) */
-/* A numbered entry's place in the text table, by id; the list ends at id 999. */
 typedef struct {
     u16 id;
     u16 unk2[5];
 } NumberedTextId;
-
 extern NumberedTextId D_35A080[];
 extern char *D_00249550;
 
-/* The string for number: kind's own line when number is 0, else the numbered entry listed under number - 1.
-   File 2 only. */
 char *func_001C18D0(s32 kind, u16 number) {
     u16 i;
     u16 found = 999;
     s32 want;
-    NumberedTextId *list;
+    s32 id;
 
     if (number == 0) {
         return get_default_character_name_unchecked((s8)kind);
     }
     want = number - 1;
-    for (i = 0, list = D_35A080; list[i].id != 999; i++) {
-        if (want == list[i].id) {
+    for (i = 0; (id = D_35A080[i].id) != 999; i++) {
+        if (want == id) {
             found = i;
             break;
         }
@@ -315,5 +310,4 @@ char *func_001C18D0(s32 kind, u16 number) {
     }
     return D_00249550;
 }
-#endif
 #endif

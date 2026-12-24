@@ -60,19 +60,13 @@ typedef struct Mc2Send {
 extern Mc2Send D_0027D0C0;
 extern s32 D_00216324;
 
-/* A two-byte tag copied whole. */
-typedef struct Mc2Tag {
-    char c[2];
-} Mc2Tag;
-
 /* One of D_002772C8's 0x898-byte entries; the members are set to the values of a new one. */
 typedef struct Mc2Slot {
     s32 unk0[0x100];
     s32 unk400[0x100];
     s32 unk800;
     s32 unk804;
-    Mc2Tag unk808;
-    char unk80A[0x7E];
+    char cwd[0x80];     /* 0x808: the current directory; "/" for a new card (Syphon's libmc2 names it cwd) */
     s32 unk888;
     s32 unk88C;
     s32 unk890;
@@ -80,7 +74,7 @@ typedef struct Mc2Slot {
 } Mc2Slot;
 
 extern Mc2Slot D_002772C8[];
-extern Mc2Tag D_00229F78;
+extern char D_00229F78[];   /* "/" */
 
 /* The one request the card worker takes (D_0026AC80): the handle, the operation number, the result and up to
    three argument words, then up to two path strings. */

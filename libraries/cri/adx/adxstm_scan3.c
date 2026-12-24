@@ -1,9 +1,8 @@
 // cc: ee-gcc2.96 -O2 -G0
+#define adxstmf_stat_exec service_CRI_file_stream_read_completion_and_reserve_next_sector_chunk_candidate
 /* BOTH GAMES | libraries > cri > adx > adxstm_scan3.c */
 /* CRI ADX file streams (ADXSTM): taking a handle on an open file, and the server step of a stream.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxstm.c. */
-/* likely: adxstmf_stat_exec (high; DW4's code calls it here) */
-#define adxstmf_stat_exec service_CRI_file_stream_read_completion_and_reserve_next_sector_chunk_candidate
 #include "cri/adxstm_ob.h" /* Outbreak's layout */
 #include "cri/svm.h"
 #include "cri/adxcrs.h"
@@ -17,6 +16,8 @@ extern AdxStmObj adxstmf_obj[ADXSTM_MAX_OBJ];
 extern char D_0021CA90[]; /* "E02110501 adxstmf_stat_exec: can't open " */
 
 void adxstmf_stat_exec(AdxStmObj *stm);
+void adxstm_sj_internal_error(void);
+extern int adxstm_max_retry;
 
 /* Fills in a stream handle for the fsize bytes of fd from sector fofst, read into sj; the end is the byte count in
    sectors, rounded up. */
@@ -90,6 +91,109 @@ AdxStmObj *ADXSTMF_CreateCvfsRt(CvFsHandle *fd, int fofst, int fsize, SfdSj *sj)
     }
     ADXSTMF_SetupHandleMember(stm, fd, fofst, fsize, sj);
     return stm;
+}
+
+/* The read step of a stream being played: when the read in flight has finished, hands its sectors to the SJ (and
+   ends the stream at its last sector or its sector limit); on a read error, gives the chunk back and counts a retry;
+   with no read in flight, asks cvFs for as many sectors as the SJ has room for. */
+// src: DW4 src/cri/adxstm.c adxstmf_stat_exec
+void adxstmf_stat_exec(AdxStmObj *stm) {
+    SfdSj *sj;
+    int fsstat;
+    int nbyte;
+    int nsct;
+    int fsctsz;
+    SfdSjChunk ckrd;
+    SfdSjChunk ck;
+
+    sj = stm->sj;
+    fsstat = cvFsGetStat(stm->fd);
+    SVM_Lock();
+    if (stm->rdflg == 1) {
+        if (fsstat == 1) {
+            stm->rdflg = 0;
+            SVM_Unlock();
+            nbyte = stm->rdsct << 11;
+            SJ_SplitChunk(&stm->rdck, nbyte, &ckrd, &ck);
+            sj->vtbl->putChunk(sj, 1, &ckrd);
+            sj->vtbl->ungetChunk(sj, 0, &ck);
+            stm->curpos += stm->rdsct;
+            stm->rdbyte += nbyte;
+            stm->rdck.data = 0;
+            stm->rdck.len = 0;
+            fsctsz = stm->fsize / ADXSTM_SCT_LEN + (stm->fsize % ADXSTM_SCT_LEN > 0);
+            if (stm->curpos == stm->eos && stm->eosfunc != 0) {
+                stm->eosfunc(stm->eosobj);
+            }
+            if (stm->curpos >= fsctsz
+                || ((unsigned int)stm->rdbyte / ADXSTM_SCT_LEN >= (unsigned int)stm->maxsct
+                    && (unsigned int)stm->maxsct < ADXSTM_NO_MAXSCT)) {
+                stm->stat = ADXSTM_STAT_READEND;
+            }
+            stm->rtrycnt = 0;
+            return;
+        }
+        if (fsstat == 3) {
+            stm->rdflg = 0;
+            SVM_Unlock();
+            sj->vtbl->ungetChunk(sj, 0, &stm->rdck);
+            stm->rdck.data = 0;
+            stm->rdck.len = 0;
+            goto retry;
+        }
+        SVM_Unlock();
+        return;
+    }
+    stm->rdflg = 1;
+    stm->rdck.data = 0;
+    stm->rdck.len = 0;
+    SVM_Unlock();
+    if (stm->pause == 1 || stm->stop_req == 1) {
+        stm->rdflg = 0;
+        return;
+    }
+    if (stm->fsize == 0) {
+        stm->rdsct = 0;
+        stm->stat = ADXSTM_STAT_READEND;
+        stm->rdflg = 0;
+        return;
+    }
+    if (sj == 0 || sj->vtbl == 0) {
+        stm->rdflg = 0;
+        adxstm_sj_internal_error();
+        return;
+    }
+    if (stm->buflen - sj->vtbl->getNumData(sj, 0) >= stm->minrdsz) {
+        stm->rdflg = 0;
+        return;
+    }
+    sj->vtbl->getChunk(sj, 0, stm->maxrdsz, &ck);
+    nsct = ck.len / ADXSTM_SCT_LEN;
+    nsct = (nsct < stm->eos - stm->curpos) ? nsct : stm->eos - stm->curpos;
+    nsct = (nsct < stm->fsize / ADXSTM_SCT_LEN - stm->curpos) ? nsct : stm->fsize / ADXSTM_SCT_LEN - stm->curpos;
+    nsct = (nsct < stm->reqrdsct) ? nsct : stm->reqrdsct;
+    cvFsSeek(stm->fd, stm->fofst + stm->curpos, 0);
+    stm->rdsct = cvFsReqRd(stm->fd, nsct, ck.data);
+    stm->rdck.data = ck.data;
+    stm->rdck.len = ck.len;
+    if (stm->rdsct > 0) {
+        return;
+    }
+    sj->vtbl->ungetChunk(sj, 0, &stm->rdck);
+    stm->rdck.data = 0;
+    stm->rdck.len = 0;
+    stm->rdflg = 0;
+    if (cvFsGetStat(stm->fd) != 3) {
+        return;
+    }
+retry:
+    if (adxstm_max_retry >= 0) {
+        if (stm->rtrycnt >= adxstm_max_retry) {
+            stm->stat = ADXSTM_STAT_ERROR;
+        } else {
+            stm->rtrycnt++;
+        }
+    }
 }
 
 /* The server's step for one stream handle: carries out the requested stop, close, open (finding the file's size

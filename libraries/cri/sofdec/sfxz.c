@@ -2,7 +2,7 @@
 /* BOTH GAMES | libraries > cri > sofdec > sfxz.c */
 /* CRI SFX, depth part (SFXZ): its handles, the depth range and the tables from brightness to depth.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfxz.c. */
-#include "cri/sfx.h"
+#include "cri/sfx_ob.h" /* Outbreak's layout */
 #include "cri/sj.h"
 
 typedef struct SfxZLib {
@@ -40,10 +40,11 @@ SfxZHn *SFXZ_Create(void) {
     return zhn;
 }
 
+/* match: the in-use word is `volatile int used` in the handle (cri/sfx_ob.h): its store keeps an empty
+   delay slot after the test. See sfx.c sfx_SearchFreeHn. */
 /* Frees a depth handle. */
-/* match: the in-use word is written through a volatile pointer; the game leaves the delay slot of the branch empty. */
 // src: DW4 src/cri/sfxz.c SFXZ_Destroy
-void SFXZ_Destroy(volatile SfxZHn *zhn) {
+void SFXZ_Destroy(SfxZHn *zhn) {
     if (zhn != 0) {
         zhn->used = 0;
         sfxz_work.nhn--;
@@ -142,6 +143,59 @@ void sfxzmv_MakeOrgZ32TblByDirect(SfxZHn *zhn, int lo, int hi, unsigned int *tbl
         tbl[i] = 0x7FFFFFFF;
     }
 }
+/* Makes the table from brightness to the stream's own 32-bit depth through video levels: brightness 16-235 is
+   stretched to 0-255 (x 1.164), below is 0 and above 255; each entry is then the even-step depth of that level
+   (the table sfxzmv_MakeOrgZ32TblByDirect makes, kept at buf + 0x400). Nothing in the game calls it. */
+void func_0017D988(SfxZHn *zhn, int lo, int hi, unsigned int *buf) {
+    unsigned char *lvl;
+    unsigned int *tbl;
+    int i;
+    unsigned char *p;
+
+    tbl = buf + 0x100;
+    lvl = (unsigned char *)(buf + 0x200);
+
+    for (i = 15, p = lvl + 15; i >= 0; i--) {
+        *p-- = 0;
+    }
+    for (i = 16; i < 236; i++) {
+        lvl[i] = (unsigned int)((i - 16) * 1.164f);
+    }
+    for (i = 236; i < 256; i++) {
+        lvl[i] = 0xFF;
+    }
+    if (hi == (int)0x80000000) {
+        hi = 0x7FFFFFFF;
+    }
+    if (lo == (int)0x80000000) {
+        lo = 0x7FFFFFFF;
+    }
+    for (i = 8; i >= 0; i--) {
+        tbl[i] = 0;
+    }
+    for (i = 9; i < 17; i++) {
+        tbl[i] = lo;
+    }
+    if (lo == hi) {
+        for (i = 17; i < 224; i++) {
+            tbl[i] = lo;
+        }
+    } else {
+        for (i = 17; i < 224; i++) {
+            tbl[i] = (unsigned int)(hi - lo) / 207 * (i - 17) + lo;
+        }
+    }
+    for (i = 224; i < 240; i++) {
+        tbl[i] = hi;
+    }
+    for (i = 240; i < 256; i++) {
+        tbl[i] = 0x7FFFFFFF;
+    }
+    for (i = 0; i < 256; i++) {
+        buf[i] = tbl[lvl[i]];
+    }
+}
+
 
 /* Turns the stream's own depths into 32-bit values of the Z buffer: scaled directly for buffer type 1, else by
    1/depth against the farthest depth set. */

@@ -2,6 +2,8 @@ _start = 0x00100008; // type:func
 
 // Names from other decomps' C for the same code, added by a script that is not part of this repository
 // src: MH1-SYM 0x00196390
+// src: CVX src/ps2/veronica/prog/gcc_wrapper.c _dpfne
+_dpfne = 0x00100230; // type:func
 sceCdCallback = 0x00100250; // type:func
 // src: PAL-SERVER 0x001AE3E0 GUESS (confidence: low)
 measure_text_width = 0x001B6150; // type:func
@@ -889,3 +891,4 @@ D_003137FC = 0x003137FC;
 D_00490104 = 0x00490104;
 D_004912D6 = 0x004912D6;
 D_00491370 = 0x00491370;
+D_002491B4 = 0x002491B4;

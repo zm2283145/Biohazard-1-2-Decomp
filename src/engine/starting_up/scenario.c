@@ -89,7 +89,7 @@ typedef struct {
     s8 unk1E;
     s8 unk1F;
     u8 unk20[2];
-    s16 unk22;
+    u16 unk22;
     u8 unk24[4];
     s32 unk28;          /* 0x28 */
     u8 unk2C[4];
@@ -330,17 +330,24 @@ typedef struct {
 
 /* The room's NPC placements (r%03d.npc).
    Both games. */
-#ifdef NON_MATCHING /* 40 words off: the group and record counters sit in each other's register and -1 is loaded later */
+#ifdef VERSION_F2
+extern char D_00247C80[], D_00247C90[], D_00247CA8[];
+extern NpcSet D_00362C70[0x40];
+#define D_002388D0 D_00247C80
+#define D_002388E0 D_00247C90
+#define D_002388F8 D_00247CA8
+#define D_003614F0 D_00362C70
+#endif
 void decode_npc_set_file_to_spawns(void) {
     NpcEntry *e;
-    char name[0x100];
+    char name[256];
     u32 *grp;
     u32 ngroups;
     u32 count;
     u32 *file = (u32 *)gOptions.workMemory;
-    u32 k;
-    u32 j;
     u32 g;
+    u32 j;
+    u32 k;
     NpcSet *s;
     s32 *params;
 
@@ -356,7 +363,7 @@ void decode_npc_set_file_to_spawns(void) {
         }
     }
     ngroups = (u32)(file[0] >> 1) >> 2;
-    for (g = 0, k = 0; g < ngroups; g++) {
+    for (k = 0, g = 0; g < ngroups; g++) {
         grp = (u32 *)((u8 *)file + file[g * 2]);
         count = grp[0];
         for (j = 0; j < count; j++, k++) {
@@ -365,24 +372,32 @@ void decode_npc_set_file_to_spawns(void) {
             }
             e = (NpcEntry *)((u8 *)grp + grp[1 + j]);
             s = &D_003614F0[k];
-            s->a = e->a;
-            s->b = e->b;
-            s->c = e->c;
-            s->d = e->d;
-            s->type = e->type;
-            s->mode = e->mode;
-            *(NpcPos *)s->pos = *(NpcPos *)e->pos;
-            s->unk14 = e->unk1C;
-            s->unk16 = e->unk48;
-            s->unk22 = e->unk4C;
-            s->unk1E = 0;
-            s->unk34 = e->unk50;
-            s->unk28 = -1;
-            s->unk30 = -1;
-            if (s->type != 0x1D) {
-                e->mode = 0;
-                s->mode = 0;
+            D_003614F0[k].a = e->a;
+            D_003614F0[k].b = e->b;
+            D_003614F0[k].c = e->c;
+            D_003614F0[k].d = e->d;
+            D_003614F0[k].type = e->type;
+            D_003614F0[k].mode = e->mode;
+            *(NpcPos *)D_003614F0[k].pos = *(NpcPos *)e->pos;
+            D_003614F0[k].unk14 = e->unk1C;
+            D_003614F0[k].unk16 = e->unk48;
+            D_003614F0[k].unk22 = e->unk4C;
+            D_003614F0[k].unk1E = 0;
+            D_003614F0[k].unk34 = e->unk50;
+            D_003614F0[k].unk28 = -1;
+            D_003614F0[k].unk30 = -1;
+#ifdef VERSION_F2
+            if (D_003614F0[k].type != 0x37 && D_003614F0[k].type != 0x2F) {
+                D_003614F0[k].mode = e->mode = 0;
             }
+            if (D_003614F0[k].unk22 & 0x10) {
+                D_003614F0[k].unk7 |= 0x10;
+            }
+#else
+            if (D_003614F0[k].type != 0x1D) {
+                D_003614F0[k].mode = e->mode = 0;
+            }
+#endif
             switch (e->mode) {
             case 0:
                 s->unk54 = e->unk2C;
@@ -404,7 +419,6 @@ void decode_npc_set_file_to_spawns(void) {
         }
     }
 }
-#endif
 
 /* The character's weapon sound bank (slot kind + 8) and voice bank (slot kind + 4).
    File 1 only. */

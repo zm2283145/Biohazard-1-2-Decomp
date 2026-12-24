@@ -238,7 +238,7 @@ void draw_character_and_held_item(void *obj);
 void draw_visible_auxiliary_actor_callbacks(void);
 void walk_actor_list_tail_to_head(void);
 void render_or_enqueue_active_resource(void);
-void Shot_DrawAll(void);
+void func_552030(void);
 void Actor_DrawSecondaryList(void);
 void Effect_QueueBothLists(void);
 void DrawCb_RunFrame(void);
@@ -246,16 +246,17 @@ void func_003419D0(void);
 void Brightness_DrawTint(void);
 void Backdrop_DrawBarsAndFade(void);
 
-#ifdef NON_MATCHING   /* a constant add is folded and registers differ */
-/* File 1 only. */
 void func_00341B80(void) {
-    DrawObj *a;
-    DrawObj *b;
-    u8 *p;
     s8 i;
+    DrawObj *enemy;
+    u8 *p;
+    DrawObj *npc;
+    s32 area;
 
     begin_render_pass_once();
-    D_0023BCC4 = gOptions.workMemory + 0x2BF000 + 0x10000;
+    /* match: the second offset is added to a byte pointer, so the two constants are not folded into one */
+    area = gOptions.workMemory + 0x2BF000;
+    D_0023BCC4 = (u32)((u8 *)area + 0x10000);
     D_0023BCC8 = 0;
     memset((void *)D_0023BCC4, 0, 0x6000);
     D_0023BCC0 = 0;
@@ -272,19 +273,19 @@ void func_00341B80(void) {
     select_cached_render_pipeline_mode(2);
     flSetRenderState(0x6C, 1);
     if (D_0048BF88[0] == 0) {
-        b = gEnemyList;
-        a = gNpcList;
+        enemy = gEnemyList;
+        npc = gNpcList;
         p = gPlayers[0];
         for (i = 0; i < 8; i++, p += 0x10E0) {
             draw_object_shadow(p);
         }
-        while (a != NULL) {
-            draw_object_shadow(a);
-            a = a->next;
+        while (npc != NULL) {
+            draw_object_shadow(npc);
+            npc = npc->next;
         }
-        while (b != NULL) {
-            draw_enemy_shadow(b);
-            b = b->next;
+        while (enemy != NULL) {
+            draw_enemy_shadow(enemy);
+            enemy = enemy->next;
         }
     }
     func_003479E0();
@@ -302,7 +303,7 @@ void func_00341B80(void) {
     set_model_render_defaults();
     render_or_enqueue_active_resource();
     Camera_SendToRenderer();
-    Shot_DrawAll();
+    func_552030();
     Actor_DrawSecondaryList();
     flSetRenderState(0x6C, 1);
     if (D_0048BF88[0] != 0) {
@@ -329,7 +330,6 @@ void func_00341B80(void) {
     Backdrop_DrawBarsAndFade();
     flSetRenderState(0x5E, 1);
 }
-#endif
 
 /* Drawing one object by its type (the player, enemies, the room...). */
 
@@ -394,23 +394,25 @@ void reset_texture_matrix(void);
 /* Draws an item thing: its bones (into world matrices from the room's object model's poses),
    then its model part.
    File 1 only. */
-#ifdef NON_MATCHING   /* the original keeps the stores of an unused point (p); stack layout */
+#pragma push
+#pragma optimization_level 4
 void func_003424B0(void *obj) {
     ItemObj *o = obj;
+    Slot1468 *t;
     s16 model = o->model;
-    s16 n;
     s16 i;
-    s32 k;
-    Mat44 m;
-    Mat44 b;
+    s32 j;
+    s16 n;
+    s32 g;
     f32 v[4];
     f32 w[4];
-    f32 p[4];
-    ModelPart *part;
+    Mat44 m;
+    Mat44 b;
 
     if (model == -1) {
         return;
     }
+    t = (Slot1468 *)&D_0039A3D0;
     n = D_0039A3D0.count[model];
     flmatInit(&m);
     reset_texture_matrix();
@@ -419,22 +421,21 @@ void func_003424B0(void *obj) {
         flmatGetTrans(v, &o->parts[i]);
         v[0] -= o->unk218;
         flvecApplyMat33(w, v, o->mat);
-        p[0] = o->pos[0] + w[0];
-        p[1] = o->pos[1] + w[1];
-        p[2] = o->pos[2] + w[2];
+        m.m[3][0] = o->pos[0] + w[0];
+        m.m[3][1] = o->pos[1] + w[1];
+        m.m[3][2] = o->pos[2] + w[2];
         flmatMul(&b, &D_0039A3D0.pose[model][i], &m);
         flSetRenderState((u8)(i + 0x1A), (u32)&b);
     }
-    part = &((ModelPart *)((Slot1468 *)&D_0039A3D0)->buf)[model];
-    if (part->group == -1 || part->group == 0) {
-        return;
+    g = ((ModelPart *)t->buf)[model].group;
+    if (g != -1 && g != 0) {
+        for (j = 0; j < ((ModelPart *)t->buf)[model].nmats; j++) {
+            flSetRenderState((u8)(j + 0x3A), (u32)gMaterials[t->ids[((ModelPart *)t->buf)[model].mats[j]]]);
+        }
+        flExecuteClay(((ModelPart *)t->buf)[model].group, 0);
     }
-    for (k = 0; k < part->nmats; k++) {
-        flSetRenderState((u8)(k + 0x3A), (u32)gMaterials[((Slot1468 *)&D_0039A3D0)->ids[part->mats[k]]]);
-    }
-    flExecuteClay(part->group, 0);
 }
-#endif
+#pragma pop
 
 void apply_part_render_state(RoomPart *p, s32 *a);
 /* The glow pass n's 8 KiB of the work area (0xFF: the current pass); 0 past 8.
@@ -663,7 +664,6 @@ void Character_QueueHeldItemParts(s8 *held, void *tbl, void *obj) {
    room and items through their own routines, and objects with their own model (type 10) through
    draw_own_model_object.
    File 1 only. */
-#ifdef NON_MATCHING   /* delay slots filled differently */
 void func_00341EB0(void *obj) {
     DrawObjFull *o = obj;
     f32 m[4];
@@ -718,14 +718,14 @@ void func_00341EB0(void *obj) {
         }
         break;
     case 3:
-        break;
+        return;
     case 4:
         draw_room_parts(o);
         break;
     case 5:
-        break;
+        return;
     case 6:
-        break;
+        return;
     case 10:
         draw_own_model_object(o);
         break;
@@ -734,10 +734,9 @@ void func_00341EB0(void *obj) {
         func_003424B0(o);
         break;
     case 13:
-        break;
+        return;
     }
 }
-#endif
 
 /* Drawing the room: every shown part of every group with its matrix and textures. */
 
@@ -1000,7 +999,11 @@ void draw_picture_with_texture(u8 *p, s32 tex) {
     }
 }
 
-void func_00345E50(void *o);
+void func_00345E50(DrawCb *cb);
+void Points_RotateAboutCenter(Vec3 *pts, const Vec3 *center, s32 n, const f32 *angles, s32 world);
+f32 truncate_float(f32 x);
+void *memcpy(void *dst, const void *src, u32 n);
+void set_blend_mode(s32 a, s32 b);
 s32 DrawCb_AddByDistance(void *fn, void *arg, f32 dist);
 void PointToPoint(f32 *out, const f32 *a, const f32 *b);
 void Vec3_AddScaledDirection(f32 s, const f32 *dir, const f32 *p, f32 *out);
@@ -1040,6 +1043,320 @@ void Effect_QueuePictureDraw(Obj250L *o) {
         DrawCb_AddByCameraDistance(func_00345E50, o, pos);
         break;
     }
+}
+
+/* One frame of a picture effect's strip: its texture, size in pixels and texture corners. */
+typedef struct PictureFrame {
+    s32 tex;            /* 0x00 */
+    s32 w;              /* 0x04 */
+    s32 h;              /* 0x08 */
+    f32 u0;             /* 0x0C */
+    f32 v0;             /* 0x10 */
+    f32 u1;             /* 0x14 */
+    f32 v1;             /* 0x18 */
+    u32 flags;          /* 0x1C: bits 0-1 anchor across, 2-3 anchor down, 0x10 mirrored, 0x20 upside down */
+} PictureFrame;
+
+/* What draw_picture_with_texture draws: a kind byte, then the corners in the form that kind wants. */
+typedef struct PicturePacket {
+    u8 kind;            /* 0x00 */
+    u8 blend;           /* 0x01 */
+    u16 tex;            /* 0x02 */
+    f32 depth;          /* 0x04 */
+    union PictureBody {
+        struct {
+            f32 v[8];
+            u32 colour;
+            f32 uv[4];
+        } screen;
+        struct {
+            Vec3 a;
+            Vec3 b;
+            u32 colour;
+            f32 uv[4];
+        } world;
+        struct {
+            Vec3 p[3];
+            u32 colour[3];
+            f32 uv[6];
+        } tri;
+        u8 pad[0x48];
+    } u;
+} PicturePacket;
+
+void func_00345E50(DrawCb *cb) {
+    Vec3 a;
+    Vec3 b;
+    Vec3 center;
+    f32 angles[3];
+    Mat44 m;
+    PicturePacket buf[2];
+    Vec3 pts[4];
+    PicturePacket *pic;
+    union PictureBody *body;
+    PictureFrame *fr;
+    u32 colour;
+    s32 n;
+    s32 i;
+    Obj250L *o;
+    u32 frFlags;
+    u32 flags;
+    f32 flip;
+    f32 sx;
+    f32 sy;
+    f32 r;
+    f32 g;
+    f32 bl;
+    f32 al;
+    s32 turned;
+    s32 world;
+    u8 kind;
+
+    pic = buf;
+    o = cb->arg;
+    fr = (PictureFrame *)o->unk1F8;
+    fr += o->unk30;
+    buf[0].tex = fr->tex;
+    buf[0].depth = o->pos.z;
+    buf[0].kind = o->flags & 0x1F;
+    buf[0].kind |= 0x20;
+    n = 1;
+    if (o->flags & 0x400) {
+        pic->blend = 1;
+    } else {
+        pic->blend = 0;
+    }
+    kind = pic->kind;
+    if ((kind & 1) == 0) {
+        flip = 1.0f;
+    } else {
+        flip = -1.0f;
+    }
+    flags = o->flags;
+    if (flags & 0x100) {
+        sx = o->velocity[0];
+        sy = o->velocity[1];
+    } else {
+        sy = sx = 1.0f;
+    }
+    frFlags = fr->flags;
+    switch (frFlags & 3) {
+    case 0:
+    case 1:
+        if (frFlags & 0x10) {
+            a.x = o->unk1E4[0] - (f32)fr->w * sx;
+            b.x = o->unk1E4[0];
+        } else {
+            a.x = o->unk1E4[0];
+            b.x = a.x + (f32)fr->w * sx;
+        }
+        break;
+    case 2: {
+        f32 w = (f32)fr->w * sx;
+
+        a.x = o->unk1E4[0] - w / 2.0f;
+        b.x = a.x + w;
+        break;
+    }
+    case 3:
+        if (frFlags & 0x10) {
+            a.x = o->unk1E4[0];
+            b.x = a.x + (f32)fr->w * sx;
+        } else {
+            a.x = o->unk1E4[0] - (f32)fr->w * sx;
+            b.x = o->unk1E4[0];
+        }
+        break;
+    }
+    switch ((s32)(frFlags & 0xC) >> 2) {
+    case 0:
+    case 1:
+        if (frFlags & 0x20) {
+            a.y = o->unk1E4[1] + flip * (-1.0f * ((f32)fr->h * sy));
+            b.y = o->unk1E4[1];
+        } else {
+            a.y = o->unk1E4[1];
+            b.y = a.y + flip * ((f32)fr->h * sy);
+        }
+        break;
+    case 2: {
+        f32 h = (f32)fr->h * sy;
+
+        a.y = o->unk1E4[1] + flip * (-1.0f * (h / 2.0f));
+        b.y = a.y + flip * h;
+        break;
+    }
+    case 3:
+        if (frFlags & 0x20) {
+            a.y = o->unk1E4[1];
+            b.y = a.y + flip * ((f32)fr->h * sy);
+        } else {
+            a.y = o->unk1E4[1] + flip * (-1.0f * ((f32)fr->h * sy));
+            b.y = o->unk1E4[1];
+        }
+        break;
+    }
+    a.z = b.z = o->unk1E4[2];
+    if (flags & 0x40) {
+        r = o->unk_208;
+        g = o->unk20C;
+        bl = o->unk210;
+    } else {
+        bl = g = r = 1.0f;
+    }
+    if (flags & 0x80) {
+        al = o->unk214;
+    } else {
+        al = 1.0f;
+    }
+    colour = ((u32)(255.0f * al) << 24) | ((((u32)(255.0f * r) << 16) | ((u32)(255.0f * g) << 8)) | (u32)(255.0f * bl));
+    switch (kind & 3) {
+    case 0: {
+        union PictureBody *q = &pic->u;
+
+        q->screen.v[0] = truncate_float(a.x);
+        q->screen.v[1] = truncate_float(a.y);
+        q->screen.v[2] = a.z;
+        q->screen.v[3] = 1.0f;
+        q->screen.v[4] = truncate_float(b.x);
+        q->screen.v[5] = truncate_float(b.y);
+        q->screen.v[6] = b.z;
+        q->screen.v[7] = 1.0f;
+        q->screen.colour = colour;
+        break;
+    }
+    case 1:
+        pic->u.world.a = a;
+        pic->u.world.b = b;
+        pic->u.world.colour = colour;
+        break;
+    case 2: {
+        union PictureBody *q = &pic->u;
+        f32 u0;
+        f32 u1;
+        f32 v0;
+        f32 v1;
+
+        q->screen.v[0] = truncate_float(a.x);
+        q->screen.v[1] = truncate_float(a.y);
+        q->screen.v[2] = a.z;
+        q->screen.v[3] = 1.0f;
+        q->screen.v[4] = truncate_float(b.x);
+        q->screen.v[5] = truncate_float(b.y);
+        q->screen.v[6] = b.z;
+        q->screen.v[7] = 1.0f;
+        q->screen.colour = colour;
+        if (fr->flags & 0x10) {
+            u0 = fr->u1;
+            u1 = fr->u0;
+        } else {
+            u0 = fr->u0;
+            u1 = fr->u1;
+        }
+        if (fr->flags & 0x20) {
+            v0 = fr->v1;
+            v1 = fr->v0;
+        } else {
+            v0 = fr->v0;
+            v1 = fr->v1;
+        }
+        q->screen.uv[0] = u0;
+        q->screen.uv[1] = v0;
+        q->screen.uv[2] = u1;
+        q->screen.uv[3] = v1;
+        break;
+    }
+    case 3: {
+        f32 u0;
+        f32 u1;
+        f32 v0;
+        f32 v1;
+
+        if (frFlags & 0x10) {
+            u0 = fr->u1;
+            u1 = fr->u0;
+        } else {
+            u0 = fr->u0;
+            u1 = fr->u1;
+        }
+        if (frFlags & 0x20) {
+            v0 = fr->v1;
+            v1 = fr->v0;
+        } else {
+            v0 = fr->v0;
+            v1 = fr->v1;
+        }
+        if (flags & 0x200) {
+            u0 += ((f32 *)o->unk218)[0];
+            u1 += ((f32 *)o->unk218)[0];
+            v0 += ((f32 *)o->unk218)[1];
+            v1 += ((f32 *)o->unk218)[1];
+        }
+        turned = 0;
+        if ((flags & 0x800) && !(flags & 0x10)) {
+            o->flags |= 0x10;
+            turned = 1;
+            o->unk_94 = 0;
+            o->unk92 = 0;
+            *(s16 *)o->unk90 = 0;
+        }
+        if ((o->flags & 0x10) || turned) {
+            body = &pic->u;
+            center.x = o->unk1E4[0];
+            center.y = o->unk1E4[1];
+            center.z = o->unk1E4[2];
+            pts[0] = a;
+            pts[1] = b;
+            pts[1].y = a.y;
+            pts[2] = a;
+            pts[2].y = b.y;
+            pts[3] = b;
+            world = o->flags & 0x800;
+            angles[0] = *(s16 *)o->unk90;
+            angles[1] = o->unk92;
+            angles[2] = o->unk_94;
+            Points_RotateAboutCenter(pts, &center, 4, angles, world);
+            body->tri.p[0] = pts[0];
+            body->tri.p[1] = pts[1];
+            body->tri.p[2] = pts[2];
+            body->tri.colour[0] = body->tri.colour[1] = body->tri.colour[2] = colour;
+            body->tri.uv[0] = u0;
+            body->tri.uv[1] = v0;
+            body->tri.uv[2] = u1;
+            body->tri.uv[3] = v0;
+            body->tri.uv[4] = u0;
+            body->tri.uv[5] = v1;
+            memcpy(pic + 1, pic, sizeof(PicturePacket));
+            pic++;
+            n++;
+            pic->u.tri.p[0] = pts[1];
+            pic->u.tri.p[1] = pts[2];
+            pic->u.tri.p[2] = pts[3];
+            pic->u.tri.uv[0] = u1;
+            pic->u.tri.uv[1] = v0;
+            pic->u.tri.uv[2] = u0;
+            pic->u.tri.uv[3] = v1;
+            pic->u.tri.uv[4] = u1;
+            pic->u.tri.uv[5] = v1;
+        } else {
+            pic->u.world.a = a;
+            pic->u.world.b = b;
+            pic->u.world.colour = colour;
+            pic->u.world.uv[0] = u0;
+            pic->u.world.uv[1] = v0;
+            pic->u.world.uv[2] = u1;
+            pic->u.world.uv[3] = v1;
+        }
+        break;
+    }
+    }
+    flmatInit(&m);
+    flSetRenderState(0x1A, (u32)&m);
+    for (i = 0; i < n; i++) {
+        draw_picture_with_texture((u8 *)&buf[i], pic->tex);
+    }
+    set_blend_mode(4, 5);
+    SetFilterMode(1);
 }
 
 /* Screen effects: a GS packet built in the frame's scratch area and sent straight to the GS. */
@@ -1526,18 +1843,17 @@ void func_00343330(DrawCb *cb) {
 /* Draws a character's blob shadow (a draw callback): the shadow model's part scaled to the
    shadow's size and length, turned its way, on the floor under its shadow point.
    Both games. */
-void Character_DrawBlobShadow(DrawCb *cb);
-#ifdef NON_MATCHING   /* the original keeps the stores of an unused copy of the point; scheduling */
 void Character_DrawBlobShadow(DrawCb *cb) {
     DrawObjFull *o = cb->arg;
     Mat44 m;
-    f32 q[4];
     f32 p[3];
     u8 kind;
     s16 size;
     s16 id;
+    Slot1468 *t;
     s32 k;
-    ModelPart *part;
+    f32 a;
+    f32 b;
 
     set_shadow_from_shadow_def(o);
     p[0] = o->shadowX;
@@ -1546,32 +1862,34 @@ void Character_DrawBlobShadow(DrawCb *cb) {
     p[1] = 3.0f + Coll_GetFloorHeight(p, &kind, 0xFF);
     flmatInit(&m);
     size = ((s16 *)o->unk1A8)[1];
-    flmatScaleFactor33(&m, 2.0f * size / 100.0f + D_00239D14, 1.0f,
-                  ((f32)(u32)o->shadowLength + 2.0f * size) / 100.0f + D_00239D14);
-    Mtx_RotAngles(0, o->shadowHeading, 0, &m);
-    q[0] = p[0];
-    q[1] = p[1];
-    q[2] = p[2];
+    a = 2.0f * (f32)size / 100.0f;
+    b = (u32)o->shadowLength;
+    b = (b + 2.0f * size) / 100.0f;
+    a += 0.4f;
+    b += 0.4f;
+    flmatScaleFactor33(&m, a, 1.0f, b);
+    Mtx_RotAngles(0, (u16)o->shadowHeading, 0, &m);
+    m.m[3][0] = p[0];
+    m.m[3][1] = p[1];
+    m.m[3][2] = p[2];
     reset_texture_matrix();
+    t = &D_00389750;
     id = D_0038A774[Effect_FindModelIndex(5)][0];
     flSetRenderState(0x1A, (u32)&m);
-    part = &((ModelPart *)D_00389750.buf)[id];
-    if (part->group == -1 || part->group == 0) {
-        return;
+    if (((ModelPart *)D_00389750.buf)[id].group != -1 && ((ModelPart *)t->buf)[id].group != 0) {
+        for (k = 0; k < ((ModelPart *)t->buf)[id].nmats; k++) {
+            flSetRenderState((u8)(k + 0x3A), (u32)gMaterials[t->ids[((ModelPart *)t->buf)[id].mats[k]]]);
+        }
+        if ((u8)((ModelPart *)t->buf)[id].lit != 0) {
+            apply_part_render_state((RoomPart *)&((ModelPart *)t->buf)[id], NULL);
+        } else {
+            set_model_render_defaults();
+        }
+        flSetRenderState(0x6C, 0);
+        flExecuteClay(((ModelPart *)t->buf)[id].group, 0);
+        flSetRenderState(0x6C, 1);
     }
-    for (k = 0; k < part->nmats; k++) {
-        flSetRenderState((u8)(k + 0x3A), (u32)gMaterials[D_00389750.ids[part->mats[k]]]);
-    }
-    if (part->lit) {
-        apply_part_render_state((RoomPart *)part, NULL);
-    } else {
-        set_model_render_defaults();
-    }
-    flSetRenderState(0x6C, 0);
-    flExecuteClay(part->group, 0);
-    flSetRenderState(0x6C, 1);
 }
-#endif
 
 /* Draws an effect: its model part (from its def's model, by frame unless flag 0x4000) with
    its colour, texture scroll (0x200) and matrix: its own or the one it follows, facing the

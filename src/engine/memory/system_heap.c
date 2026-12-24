@@ -7,7 +7,12 @@
 s32 mflRegisterS(u32 size);
 s32 mflRegister(u32 size);
 u32 mflRetrieve(s32 handle);
+#ifdef VERSION_F2
+s32 release_system_block(s32 handle);
+#define mflRelease release_system_block
+#else
 s32 mflRelease(s32 handle);
+#endif
 u32 mflCompact(void);
 void flPS2DmaTerminate(void);
 void flPS2ClayRetouchMaterialTag(void);
@@ -60,7 +65,6 @@ s32 flPS2GetSystemMemoryHandle(u32 size, s32 unused) {
     return handle;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* flPS2ReleaseSystemMemory: Capcom's PS2 hardware code, release system memory.
    Releases a block of movable system memory by handle.
    File 1 only. */
@@ -126,9 +130,14 @@ u32 mflRetrieve(s32 handle) {
 /* mflRelease: engine memory allocator, release.
    Frees a block of the system allocator.
    File 1 only. */
+#ifdef VERSION_F2
+s32 release_system_block(s32 handle);
+#define mflRelease release_system_block
+#else
 s32 mflRelease(s32 handle) {
     return plmemRelease(&sysmemmgr, handle);
 }
+#endif
 
 /* mflCompact: engine memory allocator, compact.
    Compacts the system heap and returns where its next block goes.

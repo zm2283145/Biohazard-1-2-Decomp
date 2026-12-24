@@ -67,7 +67,11 @@ typedef struct FlBone {
     f32 bind[3][3];     /* 0x0DC: scale, rotation, translation from the file */
     u8 unk100[4];
     f32 cur[3][3];      /* 0x104: the same, as posed */
-    u8 unk128[0x15C - 0x128];
+    u8 unk128[4];
+    f32 savedScale[3];
+    f32 savedAxisX[3];
+    f32 savedPos[3];
+    f32 savedAxisY[3];
     u16 lastKey[12];    /* 0x15C: per motion channel: the key flFCVGetValue2 found last */
     s32 modelDataId;         /* 0x174 */
     s32 cnsFunc;

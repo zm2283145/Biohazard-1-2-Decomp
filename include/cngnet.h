@@ -5,6 +5,11 @@
    them out. Include after the project's types. */
 
 /* A message buffer: bytes are appended at wr and read back from rd. */
+typedef enum CngBool {
+    CNG_FALSE,
+    CNG_TRUE
+} CngBool;
+
 typedef struct CNGMSG {
     s8 x00;             /* cleared by CngNet_MSG_Clear */
     u8 pad01[3];

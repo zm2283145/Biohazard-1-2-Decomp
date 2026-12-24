@@ -109,62 +109,62 @@ void apply_stick_dead_zone(s32 player, s32 which, PadStick *out) {
     out->y = rescale_axis_past_dead_zone(scale, out->y, dead);
 }
 
-#ifdef NON_MATCHING /* 4 words fewer than the original: it keeps the address of the second stick in s0 and the loop counter in s1, and reuses s3 for both Ctrl pointers; here the counter is in s0 and the pointers differ */
-/* Clears a controller's buttons, stick magnitudes, angles and positions.
-   Both games. */
-static inline void ctrl_clear(Ctrl *c) {
-    c->cur = 0;
-    c->pressed = 0;
-    c->released = 0;
-    c->rmag = 0;
-    c->lmag = 0;
-    c->rangle = 0;
-    c->langle = 0;
-    c->rx = 0;
-    c->ry = 0;
-    c->lx = 0;
-    c->ly = 0;
-}
+#define CTRL_CLEAR(c)   \
+    (c).cur = 0;        \
+    (c).pressed = 0;    \
+    (c).released = 0;   \
+    (c).rmag = 0;       \
+    (c).lmag = 0;       \
+    (c).rangle = 0;     \
+    (c).langle = 0;     \
+    (c).rx = 0;         \
+    (c).ry = 0;         \
+    (c).lx = 0;         \
+    (c).ly = 0;
 
-/* Shifts the controller's button history and copies the new input into it.
-   Both games. */
-static inline void ctrl_update(Ctrl *c, Input *in) {
-    c->prev[2] = c->prev[1];
-    c->prev[1] = c->prev[0];
-    c->prev[0] = c->cur;
-    c->cur = in->cur;
-    c->pressed = in->pressed;
-    c->released = in->released;
-    c->rx = in->right.x;
-    c->ry = in->right.y;
-    c->lx = in->left.x;
-    c->ly = in->left.y;
-    c->rmag = in->right.mag;
-    c->lmag = in->left.mag;
-    c->rangle = (flConvertRtoS(in->right.rad) & 0xFFFF) - 0x4000;
-    c->langle = (flConvertRtoS(in->left.rad) & 0xFFFF) - 0x4000;
-}
+/* Shifts the controller's button history and copies the new input into it; the angles turn from radians into the
+   game's units, a quarter turn back. A macro for the same reason as CTRL_CLEAR. */
+#define CTRL_UPDATE(c, in)                                                  \
+    (c).prev[2] = (c).prev[1];                                              \
+    (c).prev[1] = (c).prev[0];                                              \
+    (c).prev[0] = (c).cur;                                                  \
+    (c).cur = (in).cur;                                                     \
+    (c).pressed = (in).pressed;                                             \
+    (c).released = (in).released;                                           \
+    (c).rx = (in).right.x;                                                  \
+    (c).ry = (in).right.y;                                                  \
+    (c).lx = (in).left.x;                                                   \
+    (c).ly = (in).left.y;                                                   \
+    (c).rmag = (in).right.mag;                                              \
+    (c).lmag = (in).left.mag;                                               \
+    (c).rangle = (flConvertRtoS((in).right.rad) & 0xFFFF) - 0x4000;         \
+    (c).langle = (flConvertRtoS((in).left.rad) & 0xFFFF) - 0x4000;
 
+#pragma push
+/* match: the function needs -O4 (as padread.c's pad readers); at -O3 the input's index is not kept across the
+   if. */
+#pragma optimization_level 4
 /* Updates every player's Ctrl from the pad input; a pad that is not connected is cleared first, but its fields are
    overwritten from the empty port right after, so only the button history ends up zero. The two apply_stick_dead_zone
    calls fill a local array that nothing reads (an oddity of the original, kept for the match).
    Both games. */
 void update_player_ctrls(void) {
     s32 i;
-    PadStick st[2];
+    PadStick sticks[2];
+    PadStick *left = &sticks[1];
 
     for (i = 0; i < gPlayerCount; i++) {
         if (gPadInputPorts[i].status != 1) {
-            ctrl_clear(&gCtrl[i]);
-            ctrl_clear(&D_00306410[i]);
+            CTRL_CLEAR(gCtrl[i]);
+            CTRL_CLEAR(D_00306410[i]);
         }
-        ctrl_update(&gCtrl[i], &gPadInputPorts[i]);
-        apply_stick_dead_zone(i, 0, &st[0]);
-        apply_stick_dead_zone(i, 1, &st[1]);
-        ctrl_update(&D_00306410[i], &D_0023BABC[i]);
+        CTRL_UPDATE(gCtrl[i], gPadInputPorts[i]);
+        apply_stick_dead_zone(i, 0, &sticks[0]);
+        apply_stick_dead_zone(i, 1, left);
+        CTRL_UPDATE(D_00306410[i], D_0023BABC[i]);
     }
 }
-#endif
+#pragma pop
 
 /* Menu auto-repeat for the directions (0xF000F): 13 frames after the press, then every 3.
    Both games. */

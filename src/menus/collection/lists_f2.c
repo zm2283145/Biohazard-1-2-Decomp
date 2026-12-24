@@ -7,16 +7,16 @@
 #include "demopages.h"
 #include "demoui.h"
 #include "game.h"
-void *memset(void *p, s32 c, u32 n);
+#include "collection_f2.h"
 #include "options.h"
 #include "thing.h"
-
-/* The unlock files (D_0035A080, id 999 ends them). */
-typedef struct {
-    u16 id;
-    u8 unk2[0xA];
-} UnlockFile;               /* 0xC */
-extern UnlockFile D_0035A080[];
+#include "actor_step.h"
+#include "collection_f2.h"
+#include "src/menus/collection/f2_lists_decls.h"
+#include "sdk/sif.h"
+#include "libc/string_4.h"
+#include "partner_ai_file2.h"
+#include "cri/eeKernel_3.h"
 
 /* Each of eight rows' ids picked so far. */
 typedef struct {
@@ -24,19 +24,6 @@ typedef struct {
     s32 list[8][0x20];      /* 0x8740 */
     s32 count[8];           /* 0x8B40 */
 } PickWork;
-
-typedef struct {
-    u8 unk0[0x14];
-    u8 sound;               /* 0x14 */
-    u8 bgmVol;              /* 0x15 */
-    u8 seVol;               /* 0x16 */
-    u8 unk2C;               /* 0x17 */
-    u8 vibration;           /* 0x18 */
-    u8 brightness;          /* 0x19 */
-    s8 adjustX;             /* 0x1A */
-    s8 adjustY;             /* 0x1B */
-    s8 unk3D;               /* 0x1C */
-} SavedOptions;
 
 typedef struct {
     u8 unk0[4];
@@ -58,17 +45,8 @@ typedef struct {
 } ScreenWork;                /* 0xAD00 */
 
 extern ScreenWork *D_0024B080;
-extern s32 D_0024B084;
 extern u8 gSystemSave[];         /* the system save */
-extern s32 gCollectionFonts[];
-extern s16 D_00569F70[][2];   /* the wheel's places: position, and another value */
-s32 Movie_IsRunning(void);
-void stop_stream_channel_after_backend_noop(s32 n);
-void stop_stream_channel(s32 n);
 void func_0054BDB0(void *items, void *font, s32 n, u32 color);
-extern SavedOptions *D_0023BE40;
-extern u8 *D_0023BE34;
-extern DemoPages *D_0024B090;
 UiDef D_00569AC0[5] = {
     { 21, 2, 0, 0, 184, 72, 56, 32, 0, 0, 56, 32 },
     { 27, 4, 0, 0, 160, 76, 106, 18, 0, 190, 96, 18 },
@@ -103,20 +81,21 @@ static void func_005518F0(UiElem *e, const UiDef *d, u32 color) {
     e->bh = e->h;
     e->color = color;
 }
-void func_00555450(void *w);
 void copy_options_from_screen(void);
-void func_005548E0(void *w);
 void draw_install_prompt(void);
 void draw_install_progress(void);
-void func_0054D050(void);
 
-extern u8 *D_0031381C[];
-extern u8 D_0030809A[];
-extern u8 D_00308071[];
-void set_background_colour(s32 a);
 s32 load_event_list(u8 *p);
 void load_select_pictures(s32 a, void *p, s32 n);
-void set_current_asset_registry_key(s32 id);
+
+/* Returns the masked word of bit n of a flag array: non-zero when the bit is set. Static in the original:
+   func_00552340 keeps values in registers over it.
+   File 2 only. */
+static u32 CollectionFlagsD_Test(s32 n) {
+    u32 w = D_00311D58[n / 32];
+
+    return w & (1 << (n % 32));
+}
 
 /* Makes the screen's work (0xAD00 bytes, 64-byte aligned past the loaded file), with task's pointer
    and two saved values, and starts its textures.
@@ -138,39 +117,263 @@ void func_00551840(void *task) {
 }
 
 
-extern u8 D_00308076[];
+static void func_00552160(PickWork *w);
+static void build_row_entry_lists(SelectWork *s);
+void func_00552340(SelectWork *s);
+
+extern u8 D_00312758[];             /* per player (0x964 apart): the entries' opened bits */
+/* A row's records (0x964 bytes): sixteen blocks of 0x90 bytes. */
+typedef union {
+    u16 v[0x48];
+    struct {
+        u16 unk0[0x14];
+        u16 entry[13][4];   /* 0x28 */
+    } e;
+} RecordBlock;
+
+typedef struct {
+    RecordBlock block[16];
+    u8 unk900[0x964 - 0x900];
+} FlagsRecordRow;
+
+extern FlagsRecordRow D_00311E20[];
+
+/* Bit `bit` of row `row` of a bit table (0x964 bytes a row). Static in the original, as the three after it: only the
+   set-up below calls them, and it keeps values in registers over the calls.
+   File 2 only. */
+static s32 func_00551690(s32 row, s32 bit) {
+    u32 w = ((u32 (*)[0x259])D_00312758)[row][bit >> 5];
+
+    return w & (1 << (bit % 32));
+}
+
+/* Returns the masked word of bit n of a row of the third flag table: non-zero when the bit is set.
+   File 2 only. */
+static u32 CollectionFlagsC_Test(s32 row, s32 n) {
+    u32 w = D_00311D80[row][n >> 5];
+
+    return w & (1 << (n & 0x1F));
+}
+
+/* Returns a halfword from a record, picked by row, block, entry and index.
+   File 2 only. */
+static s32 CollectionRecord_GetEntryValue(s32 row, s32 block, s32 i, s32 k) {
+    return D_00311E20[row].block[block].e.entry[i][k];
+}
+
+/* Returns a value from a record, picked by row, block and index.
+   File 2 only. */
+static s32 CollectionRecord_GetValue(s32 row, s32 block, s32 i) {
+    return D_00311E20[row].block[block].v[i];
+}
+
+/* Sets the select screen up: clears the picks in gBootInfo, reads three unlock bits, builds the pick, costume and
+   item lists, sets the screen's elements up from their tables, and lists the twelve scenarios the save has opened
+   with their scores, items and item scroll bars. File 2's build_select_lists. It sits before the list builders it
+   calls, as in the original (it sets their argument again after each call).
+   File 2 only. */
+void func_00551980(TitleWork *w) {
+    SelectWork *s;
+    BootInfo *opt;
+    UiElem *e;
+    UiDef *d;
+    s32 i;
+    s32 j;
+    SelectWork *list;
+    s32 k;
+    s32 n;
+    s32 m;
+    s32 c;
+    s32 v;
+    f32 f;
+    s32 cnt;
+    /* match: file, score and count are local pointers to the place's entries (ordinary C); the original keeps
+       those addresses in registers */
+    s32 *file;
+    SelectWork *col;
+    s32 *score;
+    s32 *count;
+
+    gBootInfo.scenario = 0;
+    opt = &gBootInfo;
+    s = (SelectWork *)D_0024B080;
+    for (i = 0; i < 4; i++) {
+        opt->playerCharacter[i] = 0;
+        opt->playerModel[i] = 0;
+        opt->playerCostume[i] = 0;
+    }
+    opt->playerCount = 1;
+    opt->partnerCount = 0;
+    opt->extraChoice[0] = 0;
+    opt->extraChoice[1] = 0;
+    if (func_00551830() != 0) {
+        s->f2_unk759C = 1;
+    } else {
+        s->f2_unk759C = 0;
+    }
+    if (func_00551810() == 0) {
+        s->f2_unkACEC = 0;
+    } else {
+        s->f2_unkACEC = 1;
+    }
+    if (func_00551820() == 0) {
+        s->f2_unkACF0 = 0;
+    } else {
+        s->f2_unkACF0 = 1;
+    }
+    func_00552160((PickWork *)s);
+    build_row_entry_lists(s);
+    func_00552340(s);
+    e = &s->elems[35];
+    d = D_00568D74;
+    for (i = 12; i < 128; e++, d++, i++) {
+        if (d->page == 0xFF) {
+            break;
+        }
+        e->used = 1;
+        func_005518F0(e, d, -1);
+    }
+    e = &s->elems[128];
+    d = D_005692A0;
+    for (i = 0; i < 94; e++, d++, i++) {
+        if (d->page == 0xFF) {
+            break;
+        }
+        e->used = 1;
+        func_005518F0(e, d, -1);
+    }
+    d = D_00569AC0;
+    for (i = 0; i < 4; e++, d++, i++) {
+        if (d->page == 0xFF) {
+            break;
+        }
+        e->used = 1;
+        func_005518F0(e, d, -1);
+    }
+    e = &s->elems[234];
+    /* match: the table is read through a cast from another declared type (const here; which type the original's
+       declaration had is not known). With the plain UiDef type the address is not kept in a register and the
+       function is 402 for 400 instructions; as a one-pass loop like its neighbours, 405 to 407 */
+    d = (UiDef *)D_00569A98;
+    if (d->page != 0xFF) {
+        e->used = 1;
+        func_005518F0(e, d, -1);
+    }
+    e = &s->elems[256];
+    d = D_00569B90;
+    for (i = 0; i < 27; e++, d++, i++) {
+        if (d->page == 0xFF) {
+            break;
+        }
+        e->used = 1;
+        func_005518F0(e, d, -1);
+    }
+    for (i = 0; i < 35; i++) {
+        s->file[i] = -1;
+        s->score[i] = 0;
+        s->unk1D0[i] = -1;
+    }
+    n = 0;
+    m = 0;
+    for (i = 0; i <= 11; i++, m++) {
+        if (func_00551690(1, i) != 0) {
+            /* match: col views place n's entries as the first column of a SelectWork moved n words on (File 1's matched
+               build_select_lists reaches them the same way, through its SelectColumn view) */
+            col = (SelectWork *)((s32 *)s + n);
+            col->file[0] = i;
+            file = &col->file[0];
+            col->unk1D0[0] = func_34E4F0(i);
+            col->score[0] = 0;
+            score = &col->score[0];
+            count = &s->itemCount[m];
+            *count = 0;
+            v = 0;
+            for (j = 0; j < 4; j++) {
+                v += CollectionRecord_GetValue(1, i, j);
+            }
+            if (v > 9999) {
+                v = 9999;
+            }
+            *score = v;
+            *count = 0;
+            k = 0;
+            /* match: the scenario's item row reached from a pointer of its own, set in the loop's first part */
+            for (j = 0, list = (SelectWork *)((u8 *)s + m * 64); j < 64; j++) {
+                if (CollectionFlagsC_Test(i, j) != 0) {
+                    list->items[0][k] = j;
+                    k++;
+                    (*count)++;
+                }
+            }
+            c = *file;
+            cnt = s->itemCount[c];
+            if (cnt < 13) {
+                f = 0.0f;
+            } else {
+                f = 12.0f / (f32)*count;
+            }
+            if (cnt - 12 <= 0) {
+                s->itemBarStep[c] = 0;
+                s->itemBarHeight[col->file[0]] = 0;
+            } else {
+                s->itemBarHeight[c] = 200.0f * f;
+                s->itemBarStep[col->file[0]] =
+                    (200 - s->itemBarHeight[col->file[0]]) / (s16)(s->itemCount[col->file[0]] - 12);
+                s->itemBarHeight[col->file[0]] +=
+                    (s16)(200 - (s->itemBarHeight[col->file[0]]
+                                 + s->itemBarStep[col->file[0]] * (s->itemCount[col->file[0]] - 12)));
+            }
+            n++;
+        }
+        s->unk83AC[i] = func_00350CE0(i) & 0xFF;
+        for (j = 0; j < 8; j++) {
+            if (CollectionRecord_GetEntryValue(1, i, j, 0) != 0
+                    || CollectionRecord_GetEntryValue(1, i, j, 1) != 0
+                    || CollectionRecord_GetEntryValue(1, i, j, 2) != 0
+                    || CollectionRecord_GetEntryValue(1, i, j, 3) != 0) {
+                s->unk8438[i][j] = 1;
+            } else {
+                s->unk8438[i][j] = 0;
+            }
+        }
+    }
+    s->files = n;
+    s->cur = 0;
+    m = 0;
+    for (j = 0; j < 35; j++) {
+        col = (SelectWork *)((s32 *)s + j);
+        c = col->file[0];
+        if (c != -1 && c < 12) {
+            d = &D_00568C70[c];
+            e = &s->elems[m];
+            e->used = 1;
+            if (m == 0) {
+                func_005518F0(e, d, -1);
+            } else {
+                func_005518F0(e, d, 0xFF808080);
+            }
+            m++;
+            col->shown[0] = 1;
+        }
+    }
+}
+
 
 /* The wheel screen's view of the screen work: its step direction, the ten entries' places and moves
    and each row's pick count. */
-typedef struct {
-    u8 unk0[8];
-    s8 state;               /* 0x8 */
-    u8 unk9;
-    s8 back;                /* 0xA: nonzero steps to the previous row or entry */
-    s8 wrapped;             /* 0xB: set when an entry moves around the end */
-    u8 unkC[0x14 - 0xC];
-    s32 unk14;              /* 0x14 */
-    u8 unk18[0x2D98 - 0x18];
-    UiElem elems[0x1A];     /* 0x2D98 */
-    u8 unk34E8[0x759C - 0x34E8];
-    s32 unk759C;            /* 0x759C */
-    u8 unk75A0[0x77CC - 0x75A0];
-    s32 place[10];          /* 0x77CC: each entry's place on the wheel */
-    f32 from[10];           /* 0x77F4: where its move starts */
-    f32 to[10];             /* 0x781C: and ends */
-    s32 phase[10];          /* 0x7844: each move's easing angle */
-    f32 angle[10];          /* 0x786C */
-    s32 phaseStep[10];      /* 0x7894 */
-    f32 step[10];           /* 0x78BC: per frame */
-    s32 near[10];           /* 0x78E4: the move is shorter than 100 */
-    s32 n;                  /* 0x790C: entries */
-    s32 unk7910;            /* 0x7910 */
-    u8 unk7914[0x8B40 - 0x7914];
-    s32 count[8];           /* 0x8B40: as PickWork's */
-    s32 shown;              /* 0x8B60: the row's count on show */
-    u8 unk8B64[0xACF4 - 0x8B64];
-    s32 unkACF4;            /* 0xACF4: as RowsWork's */
-} WheelListWork;
+
+/* The sum of the eight counters at 0x8B40. Static in the original (its callers keep registers over it); the
+   callers still in asm reach it at its address.
+   File 2 only. */
+static s32 func_00552060(u8 *w) {
+    s32 sum = 0;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        sum += ((PickWork *)w)->count[i];
+    }
+    return sum;
+}
 
 /* Adds id to row's picked list unless it is there; full lists stay.
    File 2 only. */
@@ -191,32 +394,819 @@ static void func_005520A0(PickWork *w, s32 row, s32 id) {
     }
 }
 
-/* Returns 1 or 2 for list modes 3 and 6, and 0 otherwise.
+/* The list screen's record of what is open (as func_00552160 reads PickWork's start). */
+typedef struct {
+    u8 unk0[8];
+    s8 step;                /* 0x0008 */
+    u8 unk9[0x7598 - 9];
+    s32 nOpen;              /* 0x7598 */
+    s32 unk759C;
+    s32 open[0x80];         /* 0x75A0 */
+} UnlockWork;
+
+/* Flag n of D_00311D40. Static, as func_005520A0: func_00552160 keeps values in registers over both.
    File 2 only. */
-s32 func_005533E0(s8 *w) {
-    if (w[9] == 3) {
+static u32 func_00552120(s32 n) {
+    u32 w = D_00311D40[n >> 5];
+
+    return w & (1 << (n % 32));
+}
+
+/* Empties the pick lists and, unless step 0xA with nothing, lists the opened entries. Static: rebuild_pick_lists
+   keeps its mode in t4 over it.
+   File 2 only. */
+static void func_00552160(PickWork *w) {
+    UnlockWork *u = (UnlockWork *)w;
+    s32 i;
+    s32 j;
+    s32 n;
+
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < 32; j++) {
+            w->list[0][i * 0x20 + j] = -1;   /* match: the lists indexed as one array */
+        }
+        w->count[i] = 0;
+    }
+    u->nOpen = 0;
+    if (u->step != 0xA || u->unk759C != 0) {
+        UnlockFile *files = D_0035A080;
+
+        for (i = 0; i < 128; i++) {
+            if (func_00552120(i) != 0) {
+                n = files[i].unk2[0];            /* match: read before the stores */
+                u->open[u->nOpen] = i;
+                u->nOpen++;
+                func_005520A0(w, n, i);
+            }
+        }
+    }
+}
+
+/* Lists each character's costumes: 0 always, then 1 to 7 for the bits the system save's byte 8 + character has; all
+   lists are first emptied, and state 10 keeps them so until f2_unk759C is set. Static in the original: the steps
+   that call it keep a register over it.
+   File 2 only. */
+static void build_row_entry_lists(SelectWork *s) {
+    s32 i;
+    s32 k;
+    s32 n;
+    u8 bits;
+
+    for (i = 0; i < 8; i++) {
+        for (k = 0; k < 8; k++) {
+            s->costume[i][k] = -1;
+        }
+        s->costumes[i] = 1;
+    }
+    if (s->state != 10 || s->f2_unk759C != 0) {
+        for (i = 0; i < 8; i++) {
+            n = 0;
+            s->costume[i][n++] = 0;
+            bits = gSystemSave[i + 8];
+            for (k = 1; k < 8; k++) {
+                if (bits & (1 << (k - 1))) {
+                    s->costume[i][n] = k;
+                    n++;
+                }
+            }
+            s->costumes[i] = n;
+        }
+    }
+}
+
+#ifdef NON_MATCHING /* func_00552340: matched only through a loop of one pass round `*out = -1;`
+   (`for (i = 0; i < 1; i++)`). The original's code does keep that store in a block of its own at the function's end,
+   the shape of a loop the compiler unrolled, but no evidence names a count of 1 (File 1 has no such lists; the other
+   loops here count from file 1). This draft writes the plain statement: 184 for 187 instructions, the store in line */
+/* Fills each file's second item list: for files 1 to 11 the opened ones of its own twenty messages (from id 0xA0),
+   then for files 1 to 5 every opened message of the first 160 that the file's table D_0056B870 names; and works
+   out that list's scroll bar (height and step) for files 1 to 5.
+   File 2 only. */
+void func_00552340(SelectWork *s) {
+    s32 *out;
+    s32 file;
+    s32 id;
+    s32 j;
+    s32 *list;
+    f32 f;
+    s32 i;
+    s32 *cnt;
+    s32 *p;
+
+    out = s->extraItems[0];
+    *out = -1;
+    for (i = 0; i < 16; i++) {
+        s->extraItemCount[i] = 0;
+    }
+    for (file = 1; file <= 11; file++) {
+        out = s->extraItems[file];
+        j = (file - 1) * 20 + 0xA0;     /* match: j holds the file's first id here and counts the twenties below */
+        for (id = j; id < j + 20; id++) {
+            if (CollectionFlagsD_Test(id)) {
+                *out++ = id;
+                s->extraItemCount[file]++;
+            }
+        }
+    }
+    for (file = 1; file <= 5; file++) {
+        s32 *q;     /* match: this loop's own pointer; with `out` the inner locals swap registers */
+
+        list = D_0056B870[file];
+        cnt = &s->extraItemCount[file];
+        q = s->extraItems[file];
+        q += *cnt;
+        for (j = 0; j < 8; j++) {
+            s32 first = j * 20;
+
+            for (id = first; id < first + 20; id++) {
+                if (CollectionFlagsD_Test(id)) {
+                    for (p = list; *p != -1; p++) {
+                        if (*p == id) {
+                            *q++ = id;
+                            (*cnt)++;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    for (file = 1; file <= 5; file++) {
+        cnt = &s->extraItemCount[file];
+        if (*cnt < 13) {
+            f = 0.0f;
+        } else {
+            f = 12.0f / *cnt;
+        }
+        if (*cnt - 12 <= 0) {
+            s->extraBarStep[file] = 0;
+            s->extraBarHeight[file] = 0;
+        } else {
+            s->extraBarHeight[file] = 200.0f * f;
+            s->extraBarStep[file] = (200 - s->extraBarHeight[file]) / (s16)(*cnt - 12);
+            s->extraBarHeight[file] += (s16)(200 - (s->extraBarHeight[file] + s->extraBarStep[file] * (*cnt - 12)));
+        }
+    }
+}
+#endif
+
+/* The choice screen's view of the screen work. */
+typedef struct {
+    u8 unk0[0xBC];
+    s32 rank[0x6A];         /* 0x00BC: per entry; 6 and up hides entry 0x39 and shifts two others */
+    s32 cur;                /* 0x0264 */
+    u8 unk268[0x998 - 0x268];
+    UiElem elems[0x80];     /* 0x0998: the screen's own */
+    UiElem choice[0x6B];    /* 0x2D98: the choice screen's */
+    u8 unk4BB0[0x845C - 0x4BB0];
+    s16 height[0x8C];       /* 0x845C: element 0x3E's start height by rank */
+    s32 unk8574;            /* 0x8574 */
+} RankWork;
+
+void rebuild_pick_lists(PickWork *w, s32 mode);
+void setup_wheel_element(UiElem *e, s32 n);
+void place_wheel_entries(WheelState *s, WheelListWork *w);
+void move_wheel_entries(WheelState *s, WheelListWork *w);
+void set_choice_picture(RankWork *w, s32 k);
+void setup_choice_rank_elements(RankWork *w);
+void func_00554870(void);
+void func_00545A70(WheelListWork *w);
+void func_0055B3B0(WheelState *s, WheelListWork *w);
+
+/* Sends the select screen to state 8, the scenario step, at its first step. Static, as File 1's go_to_scenario_step
+   is: only this file's steps call it.
+   File 2 only. */
+static void func_00552B50(SelectWork *w) {
+    w->state = 8;
+    w->sel = 0;
+    w->sub = 0;
+}
+
+/* Sets a menu entry's step to 9 and clears its two counters.
+   File 2 only. */
+static void func_00552B70(void *w) {
+    *(s8 *)((u8 *)w + 8) = 9;
+    *(s8 *)((u8 *)w + 9) = 0;
+    *(s8 *)((u8 *)w + 0xA) = 0;
+}
+
+/* Sets a menu entry's step to 10 and clears its two counters.
+   File 2 only. */
+static void func_00552B90(void *w) {
+    *(s8 *)((u8 *)w + 8) = 0xA;
+    *(s8 *)((u8 *)w + 9) = 0;
+    *(s8 *)((u8 *)w + 0xA) = 0;
+}
+
+/* Sends the select screen to state 0xB, the mode list, at its first step. Static, as the setters beside it: only
+   this file's steps call it.
+   File 2 only. */
+static void func_00552BB0(SelectWork *w) {
+    w->state = 0xB;
+    w->sel = 0;
+    w->sub = 0;
+}
+
+/* Sets a menu entry's step to 12 and clears its two counters.
+   File 2 only. */
+static void func_00552BD0(void *w) {
+    *(s8 *)((u8 *)w + 8) = 0xC;
+    *(s8 *)((u8 *)w + 9) = 0;
+    *(s8 *)((u8 *)w + 0xA) = 0;
+}
+
+/* Puts the actor in action 13, substate 0.
+   File 2 only. */
+static void func_00552BF0(void *w) {
+    Thing *t = w;
+
+    t->act[0] = 0xD;
+    t->act[1] = 0;
+    t->act[2] = 0;
+}
+
+/* Sends the list screen to state 0xF, at its first step. Static in the original: the character step sets its
+   argument before the last store, not in the call's delay slot.
+   File 2 only. */
+static void func_00552C60(SelectWork *w) {
+    w->state = 0xF;
+    w->sel = 0;
+    w->sub = 0;
+}
+
+/* Which item list the scenario step shows: 1 for the first (select step 3), 2 for the second (step 6), else 0.
+   File 2 only. */
+static s32 func_005533E0(SelectWork *w) {
+    if (w->sel == 3) {
         return 1;
     }
-    if (w[9] == 6) {
+    if (w->sel == 6) {
         return 2;
     }
     return 0;
 }
 
-/* Returns 1 or 2 for list modes 6 and 7, and 0 otherwise.
+/* Draws the scenario step (a render callback): the wheel of files, and either the picked file's description or one
+   of its two item lists with their scroll bars. File 2's twin of draw_scenario_step.
    File 2 only. */
-s32 func_00554830(s8 *w) {
-    if (w[9] == 6) {
+void func_00553420(void) {
+    UiElem tmp;
+    char buf[16];
+    SelectWork *s;
+    UiElem *e;
+    char **lines;
+    s32 mode;
+    s32 file;
+    s32 t;
+    s32 i;
+    s32 y;
+    s32 c;
+    s32 id;
+    UiDef *d;
+    s16 *x;
+
+    s = *(SelectWork **)&D_0024B080;
+    if ((mode = func_005533E0(s)) != 0) {
+        if (mode == 1) {
+            s->elems[67].visible = 1;
+            s->elems[67].bh = s->itemBarHeight[s->file[s->cur]];
+            e = &s->elems[67];
+            /* match: a goto, not an if around the two lines below; the original's bh == 0 branch jumps past
+               the second list's test (an if, a switch or an else-if do not) */
+            if (s->elems[67].bh == 0) {
+                goto bar_done;
+            }
+            e->by = s->itemBarStep[s->file[s->cur]] * s->scroll + 0x9A;
+            draw_select_pictures(s, e, 1);
+        }
+        if (mode == 2) {
+            s->elems[67].visible = 1;
+            s->elems[67].bh = s->extraBarHeight[s->file[s->cur]];
+            e = &s->elems[67];
+            if (s->elems[67].bh != 0) {
+                e->by = s->extraBarStep[s->file[s->cur]] * s->extraScroll + 0x9A;
+                draw_select_pictures(s, e, 1);
+            }
+        }
+    bar_done:
+        s->elems[67].visible = 0;
+        for (e = &s->elems[90], i = 0; i < 8; i++, e++) {
+            if (s->unk8438[s->file[s->cur]][i] != 0) {
+                e->color = -1;
+            } else {
+                e->color = 0xFF404040;
+            }
+        }
+        draw_select_pictures(s, &s->elems[99], 1);
+    }
+    t = s->cur - 2;
+    if (t < 0) {
+        t += 35;
+    }
+    for (i = 0; i < 6; i++) {
+        e = &s->elems[t];
+        if (func_005533E0(s) != 0) {
+            e->visible = 0;
+        } else {
+            if (e->page == 0) {
+                e->frame = (e->frame + 1) & 7;
+                tmp = *e;
+                tmp.page = e->frame + 0xC;
+                draw_select_pictures(s, &tmp, 1);
+            } else {
+                draw_select_pictures(s, e, 1);
+            }
+            if (++t == 35) {
+                t = 0;
+            }
+        }
+    }
+    if (func_005533E0(s) == 0) {
+        if (s->file[s->cur] == 0) {
+            x = D_00569FBE;
+            for (e = &s->elems[38], d = D_00568DB0, i = 0; i < 4; i++, x++, e++, d++) {
+                func_005518F0(e, d, -1);
+                e->used = 1;
+                if (*x != 0) {
+                    e->bx = *x;
+                    e->visible = 1;
+                } else {
+                    e->visible = 0;
+                }
+            }
+        } else {
+            for (e = &s->elems[38], d = D_00568DB0, i = 0; i < 4; i++, e++, d++) {
+                func_005518F0(e, d, -1);
+                e->used = 1;
+                e->visible = 1;
+            }
+        }
+    }
+    draw_select_pictures(s, &s->elems[35], 0x41);
+    if (s->cur < 12) {
+        set_active_font_draw_order(-2);
+        set_active_font_palette_index(0);
+        set_font_square_size(0x14);
+        set_active_font_packed_rgba(0x80808080);
+        if (func_005533E0(s) != 0) {
+            set_active_font_packed_rgba(0x80806080);
+            set_font_square_size(0x20);
+            set_active_font_cursor_xy(0x38, 0x48);
+            file = s->file[s->cur];
+            draw_text_at_cursor(func_1C1EC0(file));
+            draw_text_at_cursor(D_0056C360);
+            set_font_square_size(0x14);
+            set_active_font_cursor_xy(measure_text_width(func_1C1EC0(file)) * 16 + 0x42, 0x50);
+            draw_text_at_cursor(func_1C1EF0(file));
+            set_font_square_size(0x14);
+            set_active_font_packed_rgba(0x80808080);
+            if (s->sel == 3) {
+                if (s->itemCount[s->file[s->cur]] == 0) {
+                    set_font_square_size(0x14);
+                    set_active_font_cursor_xy(0x90, 0xEA);
+                    draw_text_at_cursor(get_achievement_list_text()[0]);
+                } else {
+                    set_font_square_size(0x14);
+                    for (i = s->scroll, y = 0x90; i < s->itemCount[s->file[s->cur]]; y += 0x14, i++) {
+                        if (i - s->scroll > 11) {
+                            break;
+                        }
+                        set_active_font_cursor_xy(0x90, y);
+                        file = s->file[s->cur];
+                        draw_text_at_cursor(decode_event_list_text(file, (u8)s->items[file][i]));
+                    }
+                    set_active_font_cursor_xy(0x1F4, 0x6E);
+                    sprintf(buf, D_0056C368, s->unk83AC[s->file[s->cur]]);
+                    draw_text_at_cursor(buf);
+                }
+            } else {
+                set_font_square_size(0x16);
+                set_active_font_packed_rgba(0x80808080);
+                set_active_font_cursor_xy(0x40, 0x6C);
+                draw_text_at_cursor(get_achievement_list_text()[1]);
+                set_font_square_size(0x14);
+                if (s->extraItemCount[s->file[s->cur]] == 0) {
+                    set_active_font_cursor_xy(0x90, 0xEA);
+                    draw_text_at_cursor(get_achievement_list_text()[2]);
+                } else {
+                    for (i = s->extraScroll, y = 0x90; i < s->extraItemCount[s->file[s->cur]]; y += 0x14, i++) {
+                        if (i - s->extraScroll > 11) {
+                            break;
+                        }
+                        id = s->extraItems[s->file[s->cur]][i];
+                        if (id == -1) {
+                            break;
+                        }
+                        set_active_font_cursor_xy(0x90, y);
+                        draw_text_at_cursor(get_message_table_entry_text(id));
+                    }
+                }
+            }
+            return;
+        }
+        set_font_square_size(0x14);
+        set_active_font_cursor_xy(0x54, 0x12A);
+        lines = func_1C1A40(s->file[s->cur]);
+        if (lines != NULL) {
+            file = s->file[s->cur];
+            if (file > 0 && file < 6) {
+                c = 0;
+            } else {
+                c = 1;
+            }
+            set_active_font_packed_rgba(D_00569FC8[c]);
+            while (*lines != NULL) {
+                draw_text_at_cursor(*lines++);
+                if (c) {
+                    set_active_font_packed_rgba(D_00569FC8[0]);
+                }
+            }
+            set_active_font_packed_rgba(0x80808080);
+        }
+        if (disabled_feature_query_zero(0) != 0) {
+            draw_text_at_cursor(D_00568C40[s->file[s->cur]]);
+        }
+    }
+}
+
+
+
+#pragma push
+#pragma optimization_level 4
+/* The select screen's character step (state 9): turns the character wheel, picks a costume, shows the scenario's two
+   item lists, goes on with the picked character and back to the scenario step on cancel. File 2's run_character_step.
+   Built at optimization level 4.
+   File 2 only. */
+void func_00553C30(TitleWork *w, SelectWork *s) {
+    s32 c;
+    s32 v;
+    s32 n;
+    UiElem *e;
+    UiDef *d;
+    s32 i;
+
+    s->blink--;
+    if (s->blink < 0) {
+        s->blink += 0x20;
+    }
+    s->frames++;
+    switch (s->sel) {
+    case 0:
+        s->f2_unkACF4 = 0;
+        build_row_entry_lists(s);
+        rebuild_pick_lists((PickWork *)s, 0);
+        if (gBootInfo.file == 0) {
+            s->wheelCount = 8;
+            s->extraEntry = -1;
+        } else {
+            s->wheelCount = 8;
+            if (func_00552060((u8 *)s) != 0) {
+                s->extraEntry = s->wheelCount;
+                s->wheelCount++;
+            } else {
+                s->extraEntry = -1;
+            }
+        }
+        gBootInfo.playerCount = 1;
+        s->unk24 = 0;
+        w->cursor = 0;
+        w->subSel = 0;
+        if (s->back != 0) {
+            if (gBootInfo.playerModel[0] != 0) {
+                gBootInfo.playerModel[0] = 0;
+            }
+            func_00545A70((WheelListWork *)s);
+            for (e = &s->elems[137], d = D_00569354, i = 9; i <= 18; i++, e++, d++) {
+                func_005518F0(e, d, -1);
+                e->visible = 0;
+            }
+            for (e = &s->elems[137], i = 9; i < 57; i++, e++) {
+                setup_wheel_element(e, i);
+            }
+            /* never runs: i is 57 here; File 1's step shows these elements at this point */
+            for (; i < 57; i++, e++) {
+                e->visible = 1;
+            }
+            gBootInfo.playerModel[0] = 0;
+            gBootInfo.partnerCount = 0;
+            s->back = 0;
+            fill_wheel_pictures((WheelState *)w, (WheelListWork *)s);
+            place_wheel_entries((WheelState *)w, (WheelListWork *)s);
+            s->timer2 = 4;
+            s->frames = 0;
+            s->sel++;
+        } else {
+            for (e = &s->elems[128], i = 0; i < 57; i++, e++) {
+                setup_wheel_element(e, i);
+            }
+            fill_wheel_pictures((WheelState *)w, (WheelListWork *)s);
+            place_wheel_entries((WheelState *)w, (WheelListWork *)s);
+            s->sel++;
+            s->frames = 0;
+            func_34C200();
+            s->timer2 = 0x14;
+            AreaFade_Start(8);
+        }
+        set_choice_picture((RankWork *)s, 0);
+        unregister_render_callback(func_00557110);
+        register_unique_render_callback_up(func_00554870);
+        return;
+    case 1:
+        if (s->timer2 != 0) {
+            s->timer2--;
+            return;
+        }
+        s->f2_unkACF8 = 0;
+        if ((s->pressed & 0x200) && s->cur != 0) {
+            s->sel = 6;
+            setup_choice_rank_elements((RankWork *)s);
+            request_bank_twelve_sound_by_event(2);
+            return;
+        }
+        n = s->wheelCount;
+        c = w->cursor;
+        if (s->nav & 4) {
+            c++;
+            if (n - 1 < c) {
+                c = 0;
+            }
+            s->sub = 0;
+        } else if (s->nav & 8) {
+            c--;
+            if (c < 0) {
+                c = n - 1;
+            }
+            s->sub = 1;
+        }
+        if (c != w->cursor) {
+            func_00545A70((WheelListWork *)s);
+            request_bank_twelve_sound_by_event(5);
+            s->unk7 = 0;
+            func_0055B3B0((WheelState *)w, (WheelListWork *)s);
+            s->timer = 8;
+            s->sel++;
+            s->frames = 0;
+            return;
+        }
+        if (gBootInfo.file != 0 && (s->extraEntry == -1 || w->cursor != s->extraEntry) && w->cursor != s->wheelCount) {
+            v = s->costumes[w->cursor];
+            if (v != 1) {
+                if (s->nav & 1) {
+                    if (w->subSel != 0) {
+                        w->subSel--;
+                    } else {
+                        w->subSel = v - 1;
+                    }
+                    request_bank_twelve_sound_by_event(2);
+                }
+                if (s->nav & 2) {
+                    if (w->subSel != v - 1) {
+                        w->subSel++;
+                    } else {
+                        w->subSel = 0;
+                    }
+                    request_bank_twelve_sound_by_event(2);
+                }
+            }
+        }
+        if (s->pressed & 0x10) {
+            func_00545A70((WheelListWork *)s);
+            request_bank_twelve_sound_by_event(1);
+            s->unk24 = 1;
+            s->sel = 4;
+            s->timer2 = 0x14;
+            AreaFade_Start(7);
+            return;
+        }
+        if (s->pressed & 0x20) {
+            func_00545A70((WheelListWork *)s);
+            if (s->extraEntry != -1 && w->cursor == s->extraEntry) {
+                request_bank_twelve_sound_by_event(7);
+                s->sel = 5;
+                AreaFade_Start(4);
+                s->timer2 = 1;
+                return;
+            }
+            if (w->cursor < 8) {
+                request_bank_twelve_sound_by_event(w->cursor + 8);
+            }
+            s->sel = 3;
+            AreaFade_Start(4);
+            s->timer2 = 1;
+            return;
+        }
+        if (s->sel == 1) {
+            func_0055B870(&s->elems[152], 0x18);
+            func_0055B870(&s->elems[153], 0x19);
+            s->elems[152].visible = 1;
+            s->elems[153].visible = 1;
+            /* match: indexed from element 128's address, as File 1's step does; elems[128 + n] comes out longer */
+            for (n = 0; n < 8; n++) {
+                func_0055B870(&(&s->elems[128])[n], n);
+                (&s->elems[128])[n].visible = 1;
+            }
+            return;
+        }
+        break;
+    case 2: {
+        /* match: this step's own locals, declared in its block, and the place reached through a pointer */
+        s32 *wp;
+        s32 places;
+        s32 to;
+        s32 k;
+
+        places = s->wheelCount;
+        if (--s->timer == 0) {
+            if (s->sub == 0) {
+                to = w->cursor - 1;
+                if (to < 0) {
+                    to += places;
+                }
+                w->cursor = to;
+                for (k = 0; k < places; k++) {
+                    wp = &s->wheel[k];
+                    (*wp)++;
+                    if (places - 1 < *wp) {
+                        *wp = 0;
+                    }
+                }
+            } else {
+                to = w->cursor + 1;
+                if (to >= places) {
+                    to = 0;
+                }
+                w->cursor = to;
+                for (k = 0; k < places; k++) {
+                    s->wheel[k]--;
+                    if (s->wheel[k] < 0) {
+                        s->wheel[k] += places;
+                    }
+                }
+            }
+            w->subSel = 0;
+            s->sel--;
+            return;
+        }
+        move_wheel_entries((WheelState *)w, (WheelListWork *)s);
+        return;
+    }
+    case 3:
+        if (--s->timer2 == 0) {
+            if (s->unk24 == 1) {
+                s->timer2 = 0x14;
+                AreaFade_Start(7);
+                s->sel++;
+                return;
+            }
+            s->timer2 = 1;
+            s->sel = 5;
+            return;
+        }
+        if (s->unk24 != 1) {
+            for (e = &s->elems[128], i = 0; i < 128; i++, e++) {
+                switch (i) {
+                case 19:
+                    break;
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                    e->visible = 1;
+                    break;
+                default:
+                    e->visible = 0;
+                    break;
+                }
+            }
+            return;
+        }
+        break;
+    case 4:
+        if (--s->timer2 == 0) {
+            if (s->unk24 == 1) {
+                s->timer2 = 1;
+            } else if (disabled_feature_query_zero(0xE) != 0) {
+                s->timer2 = 1;
+            } else {
+                Movie_Destroy();
+                s->timer2 = 10;
+            }
+            s->sel++;
+            return;
+        }
+        break;
+    case 5:
+        if (--s->timer2 == 0) {
+            if (s->unk24 == 1) {
+                func_00552B50(s);
+                unregister_render_callback(func_00554870);
+            } else {
+                if (s->extraEntry != -1 && w->cursor == s->extraEntry) {
+                    s->f2_unk8B64 = 0;
+                    func_00552C60(s);
+                    return;
+                }
+                gBootInfo.playerCharacter[0] = w->cursor;
+                v = s->costume[w->cursor][w->subSel];
+                if (v < 0) {
+                    v = 0;
+                }
+                gBootInfo.playerCostume[0] = v;
+                s->pickPlace[0] = w->cursor;
+                s->pickRow[0] = w->subSel;
+                if (gBootInfo.playerCharacter[0] == 6) {
+                    s->f2_unkACF4 = 1;
+                }
+                gBootInfo.partnerCount = 0;
+                for (i = 0; i < 4; i++) {
+                    gBootInfo.partnerCharacter[i] = 0;
+                    gBootInfo.partnerCostume[i] = 0;
+                    gBootInfo.partnerModel[i] = 0;
+                }
+                if (func_34E530(gBootInfo.scenario) == 1) {
+                    func_00552BB0(s);
+                } else {
+                    func_00552B90(s);
+                }
+                return;
+            }
+        }
+        return;
+    case 6:
+        v = func_34E4F0(s->file[s->cur]);
+        if ((s->pressed & 0x200) && s->cur != 0 && func_34E530(v) == 0) {
+            s->sel = 7;
+            s->extraScroll = 0;
+            func_0055AF40(s);
+            request_bank_twelve_sound_by_event(2);
+            return;
+        }
+        if (s->pressed & 0x10) {
+            s->sel = 1;
+            func_0055ADC0(s);
+            request_bank_twelve_sound_by_event(1);
+            return;
+        }
+        if (s->nav & 1) {
+            if (s->scroll > 0) {
+                s->scroll--;
+                request_bank_twelve_sound_by_event(2);
+                return;
+            }
+        } else if (s->nav & 2) {
+            if (s->scroll + 12 < s->itemCount[s->file[s->cur]]) {
+                s->scroll++;
+                request_bank_twelve_sound_by_event(2);
+                return;
+            }
+        }
+        break;
+    case 7:
+        if ((s->pressed & 0x200) && s->cur != 0) {
+            s->sel = 6;
+            func_0055AF50(s);
+            request_bank_twelve_sound_by_event(2);
+            return;
+        }
+        if (s->pressed & 0x10) {
+            s->sel = 1;
+            func_0055ADC0(s);
+            request_bank_twelve_sound_by_event(1);
+            return;
+        }
+        if (s->nav & 1) {
+            if (s->extraScroll > 0) {
+                s->extraScroll--;
+                request_bank_twelve_sound_by_event(2);
+                return;
+            }
+        } else if (s->nav & 2) {
+            if (s->extraScroll + 12 < s->extraItemCount[s->file[s->cur]]) {
+                s->extraScroll++;
+                request_bank_twelve_sound_by_event(2);
+            }
+        }
+        break;
+    default:
+        return;
+    }
+}
+#pragma pop
+
+/* Which item list the character and partner steps show: 1 for the first (select step 6), 2 for the second
+   (step 7), else 0. Static in the original: the draw steps keep a register over it.
+   File 2 only. */
+static s32 func_00554830(SelectWork *s) {
+    if (s->sel == 6) {
         return 1;
     }
-    if (w[9] == 7) {
+    if (s->sel == 7) {
         return 2;
     }
     return 0;
 }
 
-#ifdef NON_MATCHING   /* the work pointer and the step swap registers */
-/* Runs the list screen's draw step when it is at step 9, 10 or 15.
+/* Runs the list screen's draw step when it is at step 9, 10 or 15; both steps take the task and the screen work.
    File 2 only. */
 void func_00554870(void) {
     ScreenWork *s = D_0024B080;
@@ -225,18 +1215,290 @@ void func_00554870(void) {
 
     if (step == 9 || step == 10 || step == 15) {
         if (s->step == 15) {
-            func_00555450(w);
+            func_00555450(w, (SelectWork *)s);
         } else {
-            func_005548E0(w);
+            func_005548E0(w, (SelectWork *)s);
         }
     }
 }
-#endif
 
-/* Returns entry i of a row of a list.
+/* Draws the character step and the partner step (select states 9 and 10): the wheel with the entry at the cursor lit,
+   that character's profile lines and costume name, or one of the scenario's two item lists.
    File 2 only. */
-s32 get_pick_list_entry(PickWork *w, s32 row, s32 i) {
-    return w->list[0][row * 32 + i];    /* match: the index is formed in one piece */
+void func_005548E0(TitleWork *w, SelectWork *s) {
+    char buf[16];
+    s32 mode;
+    s32 file;
+    s32 y;
+    s32 id;
+    s16 *x;
+    s32 t;
+    UiDef *d;
+    s32 n;
+    s32 many;
+    s32 row;
+    s32 i;
+    u32 white;
+    UiElem *e;
+
+    white = -1;
+    if (s->state != 10) {
+        func_005518F0(&s->elems[151], &D_00569B60, white);
+    } else {
+        func_005518F0(&s->elems[151], &D_00569B74, white);
+    }
+    if ((mode = func_00554830(s)) != 0) {
+        s->elems[190].visible = 1;
+        e = &s->elems[190];
+        if (mode == 1) {
+            e->bh = s->itemBarHeight[s->file[s->cur]];
+            /* match: a goto, as in func_00553420: both lists' empty bars jump past the bar's drawing */
+            if (e->bh == 0) {
+                goto bar_done;
+            }
+            e->by = s->itemBarStep[s->file[s->cur]] * s->scroll + 0x9A;
+        }
+        if (mode == 2) {
+            e->bh = s->extraBarHeight[s->file[s->cur]];
+            if (e->bh == 0) {
+                goto bar_done;
+            }
+            e->by = s->extraBarStep[s->file[s->cur]] * s->extraScroll + 0x9A;
+        }
+        draw_select_pictures(s, e, 1);
+    bar_done:
+        s->elems[190].visible = 0;
+        for (e = &s->elems[185], i = 57; i < 94; i++, e++) {
+            if (i < 85 || i > 92) {
+                draw_select_pictures(s, e, 1);
+            }
+        }
+        /* match: the list mode's variable counts this loop (a counter of its own puts the twin's registers wrong) */
+        for (e = &s->elems[213], mode = 0; mode < 8; mode++, e++) {
+            if (s->unk8438[s->cur][mode] != 0) {
+                e->color = -1;
+            } else {
+                e->color = 0xFF404040;
+            }
+            draw_select_pictures(s, e, 1);
+        }
+        draw_select_pictures(s, &s->elems[234], 1);
+        set_active_font_packed_rgba(0x80806080);
+        set_font_square_size(0x20);
+        set_active_font_cursor_xy(0x38, 0x48);
+        file = s->file[s->cur];
+        draw_text_at_cursor(func_1C1EC0(file));
+        draw_text_at_cursor(D_0056C360);
+        set_font_square_size(0x14);
+        set_active_font_cursor_xy(measure_text_width(func_1C1EC0(file)) * 16 + 0x42, 0x50);
+        draw_text_at_cursor(func_1C1EF0(file));
+        set_font_square_size(0x14);
+        set_active_font_packed_rgba(0x80808080);
+        if (s->sel == 6) {
+            if (s->itemCount[s->file[s->cur]] == 0) {
+                set_font_square_size(0x14);
+                set_active_font_cursor_xy(0x90, 0xEA);
+                draw_text_at_cursor(get_achievement_list_text()[0]);
+            } else {
+                set_font_square_size(0x14);
+                for (i = s->scroll, y = 0x90; i < s->itemCount[s->file[s->cur]]; y += 0x14, i++) {
+                    if (i - s->scroll > 11) {
+                        break;
+                    }
+                    set_active_font_cursor_xy(0x90, y);
+                    file = s->file[s->cur];
+                    draw_text_at_cursor(decode_event_list_text(file, (u8)s->items[file][i]));
+                }
+                set_active_font_cursor_xy(0x1F4, 0x6E);
+                sprintf(buf, D_0056C368, s->unk83AC[s->file[s->cur]]);
+                draw_text_at_cursor(buf);
+            }
+        } else {
+            set_font_square_size(0x16);
+            set_active_font_packed_rgba(0x80808080);
+            set_active_font_cursor_xy(0x40, 0x6C);
+            draw_text_at_cursor(get_achievement_list_text()[1]);
+            set_font_square_size(0x14);
+            if (s->extraItemCount[s->file[s->cur]] == 0) {
+                set_active_font_cursor_xy(0x90, 0xEA);
+                draw_text_at_cursor(get_achievement_list_text()[2]);
+            } else {
+                for (i = s->extraScroll, y = 0x90; i < s->extraItemCount[s->file[s->cur]]; y += 0x14, i++) {
+                    if (i - s->extraScroll > 11) {
+                        break;
+                    }
+                    id = s->extraItems[s->file[s->cur]][i];
+                    if (id == -1) {
+                        break;
+                    }
+                    set_active_font_cursor_xy(0x90, y);
+                    draw_text_at_cursor(get_message_table_entry_text(id));
+                }
+            }
+        }
+        return;
+    }
+    for (i = 0, many = 0; i < 8; i++) {
+        if (s->costumes[i] > 1) {
+            many = 1;
+            break;
+        }
+    }
+    if (func_00552060((u8 *)s) > 1) {
+        many = 1;
+    }
+    {
+        s32 j;
+        UiElem *el;
+
+        el = &s->elems[154];
+        if (gBootInfo.file == 0) {
+            x = D_00569FB4;
+        } else if (many == 0) {
+            x = D_00569FA0;
+        } else {
+            x = D_00569FAA;
+        }
+        for (j = 0; j < 5; j++, el++, x++) {
+            if (*x == 0) {
+                el->visible = 0;
+            } else {
+                el->bx = *x;
+            }
+        }
+    }
+    if ((s->unk24 != 1 && s->sel >= 3) || s->sel == 0) {
+        e = &s->elems[147];
+        if (s->f2_unkACF8 == 0) {
+            draw_select_pictures(s, e, 1);
+        }
+        draw_select_pictures(s, &s->elems[148], 1);
+        draw_select_pictures(s, &s->elems[149], 1);
+        draw_select_pictures(s, &s->elems[150], 1);
+        draw_select_pictures(s, &s->elems[151], 1);
+        return;
+    }
+    n = s->wheelCount;
+    e = &s->elems[147];
+    if (w->cursor < 8) {
+        e->page = D_0056941C[0];
+        e->page += w->cursor;
+        e->visible = 1;
+    } else {
+        e->visible = 0;
+    }
+    if (s->f2_unkACF8 != 0) {
+        e->visible = 0;
+    }
+    {
+        s32 j;
+        UiElem *el;
+
+        for (el = &s->elems[128], j = 0; j < 9; j++, el++) {
+            el->visible = 0;
+        }
+    }
+    {
+        s32 j;
+        UiElem *el;
+
+        for (el = &s->elems[137], j = 0; j < n; j++, el++) {
+            el->bx = (s16)s->cshown[j] - 0x23;
+            el->visible = 1;
+            if (el->bx >= 0x2A8) {
+                el->visible = 0;
+            }
+            if (el->bx < -0x27) {
+                el->visible = 0;
+            }
+            if (s->sel == 2) {
+                el->color = 0xFF808080;
+            } else {
+                t = j - 2;
+                if (t < 0) {
+                    t += n;
+                }
+                if (t == w->cursor) {
+                    el->color = white;
+                    if (w->cursor < 9) {
+                        s->elems[128 + w->cursor].visible = 1;
+                    }
+                    if (el->page == 0x16) {
+                        if (w->cursor < 9) {
+                            s->elems[128 + w->cursor].visible = 0;
+                        }
+                        d = &D_00569E00[1];
+                        if (s->f2_unk873C != 0) {
+                            el->u0 = d->u0;
+                            el->v0 = d->v0;
+                        }
+                    }
+                } else {
+                    el->color = 0xFF808080;
+                }
+            }
+        }
+    }
+    draw_select_pictures(s, &s->elems[128], 0x37);
+    set_active_font_draw_order(-2);
+    set_active_font_palette_index(0);
+    row = w->cursor;
+    {
+        char **lines;
+        s32 k;
+        s32 px;
+        ProfileLine *p;
+        s32 py;
+        s32 size;
+
+        p = D_00568C20;
+        if (row == 8 && func_00552060((u8 *)s) == 0) {
+            row = 9;
+        }
+        for (k = 0; k < 5; k++) {
+            px = p->x;
+            py = p->y;
+            size = p->size;
+            p++;
+            set_font_square_size(size);
+            lines = get_character_profile_text();
+            set_active_font_packed_rgba(0x80000000);
+            set_active_font_cursor_xy(px + 2, py + 2);
+            lines += row * 5 + k;
+            draw_text_at_cursor(*lines);
+            set_active_font_packed_rgba(0x80808080);
+            set_active_font_cursor_xy(px, py);
+            draw_text_at_cursor(*lines);
+        }
+    }
+    s->elems[222].visible = 1;
+    s->elems[225].visible = 1;
+    draw_select_pictures(s, &s->elems[222], 1);
+    e = &s->elems[225];
+    e->v0 = s->blink;
+    draw_select_pictures(s, e, 1);
+    s->elems[223].visible = 1;
+    draw_select_pictures(s, &s->elems[223], 1);
+    flSetRenderState(0x6C, 0);
+    if (s->sel != 2 && gBootInfo.file != 0) {
+        /* match: the original makes the first test twice */
+        if ((s->extraEntry == -1 || w->cursor < s->extraEntry) && (s->extraEntry == -1 || w->cursor < s->extraEntry)
+            && w->cursor < (s->extraEntry != -1 ? s->extraEntry + 1 : 8) && s->costumes[w->cursor] > 1) {
+            draw_select_pictures(s, &s->elems[183], 2);
+            set_active_font_cursor_xy(D_002496A8[0], D_002496A8[1]);
+            set_font_square_size(0x12);
+            id = s->costume[w->cursor][w->subSel];
+            if (id >= 0) {
+                draw_text_at_cursor(get_costume_names()[id]);
+            }
+        }
+    }
+}
+
+/* Returns entry i of a row of the picked lists. Static in the original: the steps that call it keep registers over it.
+   File 2 only. */
+static s32 get_pick_list_entry(SelectWork *s, s32 row, s32 i) {
+    return s->pickList[0][row * 32 + i];    /* match: the index is formed in one piece */
 }
 
 /* Which unlock file's id is n - 1 (-1: none).
@@ -258,15 +1520,684 @@ s32 find_unlock_file_index(void *unused, s32 n) {
     return -1;
 }
 
-extern s32 D_0024B084;
-extern s32 D_0024B088;
-s32 Movie_GetState(void);
-void restore_channel_level_and_unpause(s32 a);
-s32 query_stream_channel_start_ready(s32 a);
-void conditionally_release_stream_start_wait(s32 a);
+/* Draws select step 15 (the extra characters): the wheel, the picked character's name over the profile lines and
+   under the wheel, or one of the scenario's two item lists. A near twin of func_005548E0.
+   File 2 only. */
+void func_00555450(TitleWork *w, SelectWork *s) {
+    char buf[16];
+    s32 mode;
+    s32 file;
+    s32 y;
+    s32 id;
+    s16 *x;
+    s32 many;
+    s32 i;
+    u32 white;
+    UiElem *e;
 
-/* Waits until the scene's music or movie has loaded and can start, by D_0024B084 (0 or 1: until Movie_GetState gives
-   2; 2: until the stream's start is ready, then releases the held start); 1 once it can.
+    white = -1;
+    if (s->state != 10) {
+        func_005518F0(&s->elems[151], &D_00569B60, white);
+    } else {
+        func_005518F0(&s->elems[151], &D_00569B74, white);
+    }
+    if ((mode = func_00554830(s)) != 0) {
+        s->elems[190].visible = 1;
+        e = &s->elems[190];
+        if (mode == 1) {
+            e->bh = s->itemBarHeight[s->file[s->cur]];
+            /* match: a goto, as in func_00553420 */
+            if (e->bh == 0) {
+                goto bar_done;
+            }
+            e->by = s->itemBarStep[s->file[s->cur]] * s->scroll + 0x9A;
+        }
+        if (mode == 2) {
+            e->bh = s->extraBarHeight[s->file[s->cur]];
+            if (e->bh == 0) {
+                goto bar_done;
+            }
+            e->by = s->extraBarStep[s->file[s->cur]] * s->extraScroll + 0x9A;
+        }
+        draw_select_pictures(s, e, 1);
+    bar_done:
+        s->elems[190].visible = 0;
+        for (e = &s->elems[185], i = 57; i < 94; i++, e++) {
+            if (i < 85 || i > 92) {
+                draw_select_pictures(s, e, 1);
+            }
+        }
+        /* match: the list mode's variable counts this loop; with a counter of its own, white and the counters
+           swap registers */
+        for (e = &s->elems[213], mode = 0; mode < 8; mode++, e++) {
+            if (s->unk8438[s->cur][mode] != 0) {
+                e->color = -1;
+            } else {
+                e->color = 0xFF404040;
+            }
+            draw_select_pictures(s, e, 1);
+        }
+        draw_select_pictures(s, &s->elems[234], 1);
+        set_active_font_packed_rgba(0x80806080);
+        set_font_square_size(0x20);
+        set_active_font_cursor_xy(0x38, 0x48);
+        file = s->file[s->cur];
+        draw_text_at_cursor(func_1C1EC0(file));
+        draw_text_at_cursor(D_0056C360);
+        set_font_square_size(0x14);
+        set_active_font_cursor_xy(measure_text_width(func_1C1EC0(file)) * 16 + 0x42, 0x50);
+        draw_text_at_cursor(func_1C1EF0(file));
+        set_font_square_size(0x14);
+        set_active_font_packed_rgba(0x80808080);
+        if (s->sel == 6) {
+            if (s->itemCount[s->file[s->cur]] == 0) {
+                set_font_square_size(0x14);
+                set_active_font_cursor_xy(0x90, 0xEA);
+                draw_text_at_cursor(get_achievement_list_text()[0]);
+            } else {
+                set_font_square_size(0x14);
+                for (i = s->scroll, y = 0x90; i < s->itemCount[s->file[s->cur]]; y += 0x14, i++) {
+                    if (i - s->scroll > 11) {
+                        break;
+                    }
+                    set_active_font_cursor_xy(0x90, y);
+                    file = s->file[s->cur];
+                    draw_text_at_cursor(decode_event_list_text(file, (u8)s->items[file][i]));
+                }
+                set_active_font_cursor_xy(0x1F4, 0x6E);
+                sprintf(buf, D_0056C368, s->unk83AC[s->file[s->cur]]);
+                draw_text_at_cursor(buf);
+            }
+        } else {
+            set_font_square_size(0x16);
+            set_active_font_packed_rgba(0x80808080);
+            set_active_font_cursor_xy(0x40, 0x6C);
+            draw_text_at_cursor(get_achievement_list_text()[1]);
+            set_font_square_size(0x14);
+            if (s->extraItemCount[s->file[s->cur]] == 0) {
+                set_active_font_cursor_xy(0x90, 0xEA);
+                draw_text_at_cursor(get_achievement_list_text()[2]);
+            } else {
+                for (i = s->extraScroll, y = 0x90; i < s->extraItemCount[s->file[s->cur]]; y += 0x14, i++) {
+                    if (i - s->extraScroll > 11) {
+                        break;
+                    }
+                    id = s->extraItems[s->file[s->cur]][i];
+                    if (id == -1) {
+                        break;
+                    }
+                    set_active_font_cursor_xy(0x90, y);
+                    draw_text_at_cursor(get_message_table_entry_text(id));
+                }
+            }
+        }
+        return;
+    }
+    for (i = 0, many = 0; i < 8; i++) {
+        if (s->costumes[i] > 1) {
+            many = 1;
+            break;
+        }
+    }
+    if (func_00552060((u8 *)s) > 1) {
+        many = 1;
+    }
+    {
+        s32 j;
+        UiElem *el;
+
+        el = &s->elems[154];
+        if (gBootInfo.file == 0) {
+            x = D_00569FB4;
+        } else if (many == 0) {
+            x = D_00569FA0;
+        } else {
+            x = D_00569FAA;
+        }
+        for (j = 0; j < 5; j++, el++, x++) {
+            if (*x == 0) {
+                el->visible = 0;
+            } else {
+                el->bx = *x;
+            }
+        }
+    }
+    if ((s->unk24 != 1 && s->sel >= 3) || s->sel == 0) {
+        draw_select_pictures(s, &s->elems[148], 1);
+        draw_select_pictures(s, &s->elems[149], 1);
+        draw_select_pictures(s, &s->elems[150], 1);
+        draw_select_pictures(s, &s->elems[151], 1);
+        return;
+    }
+    s->elems[147].visible = 0;
+    {
+        s32 j;
+        UiElem *el;
+
+        for (el = &s->elems[128], j = 0; j < 9; j++, el++) {
+            el->visible = 0;
+        }
+    }
+    {
+        s32 j;
+        UiElem *el;
+        s32 t;
+
+        for (el = &s->elems[137], j = 0; j < 8; j++, el++) {
+            el->bx = (s16)s->cshown[j] - 0x23;
+            el->visible = 1;
+            if (el->bx >= 0x2A8) {
+                el->visible = 0;
+            }
+            if (el->bx < -0x27) {
+                el->visible = 0;
+            }
+            /* every entry gets the same black here; func_005548E0 lights the one at the cursor */
+            if (s->sel == 2) {
+                el->color = 0xFF000000;
+            } else {
+                t = j - 2;
+                if (t < 0) {
+                    t += 8;
+                }
+                if (t == w->cursor) {
+                    el->color = 0xFF000000;
+                    if (w->cursor < 9) {
+                        s->elems[128 + w->cursor].visible = 1;
+                    }
+                } else {
+                    el->color = 0xFF000000;
+                }
+            }
+        }
+    }
+    draw_select_pictures(s, &s->elems[128], 0x37);
+    set_active_font_draw_order(-2);
+    set_active_font_palette_index(0);
+    {
+        char **lines;
+        s32 k;
+        s32 px;
+        s32 py;
+        ProfileLine *p;
+        s32 size;
+
+        p = D_00568C20;
+        id = get_pick_list_entry(s, w->cursor, w->subSel);
+        if (id != -1) {
+            for (k = 0; k < 5; k++) {
+                px = p->x;
+                py = p->y;
+                size = p->size;
+                p++;
+                set_font_square_size(size);
+                lines = get_character_profile_text();
+                if (k == 0) {
+                    set_active_font_packed_rgba(0x80000000);
+                    set_active_font_cursor_xy(px + 2, py + 2);
+                    draw_text_at_cursor(get_alternate_character_name(id));
+                    set_active_font_packed_rgba(0x80808080);
+                    set_active_font_cursor_xy(px, py);
+                    draw_text_at_cursor(get_alternate_character_name(id));
+                }
+                set_active_font_packed_rgba(0x80000000);
+                set_active_font_cursor_xy(px + 2, py + 2);
+                draw_text_at_cursor(lines[50 + k]);
+                set_active_font_packed_rgba(0x80808080);
+                set_active_font_cursor_xy(px, py);
+                draw_text_at_cursor(lines[50 + k]);
+            }
+        }
+    }
+    s->elems[222].visible = 1;
+    s->elems[225].visible = 1;
+    draw_select_pictures(s, &s->elems[222], 1);
+    e = &s->elems[225];
+    e->v0 = s->blink;
+    draw_select_pictures(s, e, 1);
+    s->elems[223].visible = 1;
+    draw_select_pictures(s, &s->elems[223], 1);
+    flSetRenderState(0x6C, 0);
+    if (s->sel != 2 && gBootInfo.file != 0) {
+        s32 tx;
+        s32 ty;
+
+        id = get_pick_list_entry(s, w->cursor, w->subSel);
+        if (s->pickCount[w->cursor] > 1) {
+            draw_select_pictures(s, &s->elems[183], 2);
+        }
+        tx = D_002496A8[0];
+        ty = D_002496A8[1];
+        i = measure_text_width(get_alternate_character_name(id));
+        tx -= 9;
+        i = (0x48 - i * 9) / 2;
+        tx += i;
+        set_active_font_cursor_xy(tx, ty);
+        set_font_square_size(0x12);
+        draw_text_at_cursor(get_alternate_character_name(id));
+    }
+}
+
+s32 step_wheel_off_entry(WheelState *s, WheelListWork *w);
+void f2_func_00552C10(void *w);
+
+/* Runs select state 10, the partners' step: the character step's wheel again, once for the second character and once
+   for the third (gBootInfo.partnerCount counts the partners picked). It builds the wheel without the characters already
+   taken, turns it, changes costume, shows the item lists, and on a pick stores the partner and goes on; cancel goes
+   back one pick. File 2's run_partner_step.
+   File 2 only. */
+void func_005562C0(TitleWork *w, SelectWork *s) {
+    s32 c;
+    s32 n;
+    s32 v;
+    UiElem *e;
+    UiDef *d;
+    s32 i;
+    s32 costume;
+    s16 id;
+
+    s->blink--;
+    if (s->blink < 0) {
+        s->blink += 0x20;
+    }
+    s->frames++;
+    switch (s->sel) {
+    case 0:
+        build_row_entry_lists(s);
+        s->f2_unk873C = 0;
+        if (gBootInfo.file != 0) {
+            s->wheelCount = 8;
+            if (func_00552060((u8 *)s) != 0 && s->f2_unk759C != 0) {
+                s->extraEntry = s->wheelCount;
+                s->wheelCount++;
+            } else {
+                s->extraEntry = -1;
+            }
+            if (s->f2_unk759C != 0) {
+                s->wheelCount++;
+            }
+        } else {
+            s->wheelCount = 8;
+            s->extraEntry = -1;
+        }
+        s->unk24 = 0;
+        w->cursor = 0;
+        w->subSel = 0;
+        if (s->back2 == 0 && s->back3 == 0) {
+            func_00545A70((WheelListWork *)s);
+            for (e = &s->elems[137], d = D_00569354, i = 9; i <= 18; i++, e++, d++) {
+                func_005518F0(e, d, -1);
+                e->visible = 0;
+            }
+            for (e = &s->elems[137], i = 9; i < 57; i++, e++) {
+                setup_wheel_element(e, i);
+            }
+            for (e = &s->elems[128], i = 0; i < 57; i++, e++) {
+                setup_wheel_element(e, i);
+            }
+            s->back2 = 0;
+            s->back3 = 0;
+            fill_wheel_pictures((WheelState *)w, (WheelListWork *)s);
+            place_wheel_entries((WheelState *)w, (WheelListWork *)s);
+            s->timer2 = 4;
+            s->frames = 0;
+            func_34C200();
+            rebuild_pick_lists((PickWork *)s, gBootInfo.partnerCount + 1);
+        } else {
+            func_00545A70((WheelListWork *)s);
+            for (e = &s->elems[137], i = 9; i < 57; i++, e++) {
+                e->visible = 1;
+            }
+            if (s->back2 != 0) {
+                s->back2 = 0;
+                gBootInfo.partnerCount = 0;
+                if (gBootInfo.partnerCharacter[0] == 6) {
+                    s->f2_unkACF4 = 0;
+                }
+            }
+            if (s->back3 != 0) {
+                s->back3 = 0;
+                gBootInfo.partnerCount = 1;
+                if (gBootInfo.partnerCharacter[1] == 6) {
+                    s->f2_unkACF4 = 0;
+                }
+            }
+            rebuild_pick_lists((PickWork *)s, gBootInfo.partnerCount + 1);
+            id = D_0030808C[gBootInfo.partnerCount];
+            if (id != 0) {
+                if (id == 0x5B) {
+                    s->f2_unkACF4 = 0;
+                }
+                D_0030808C[gBootInfo.partnerCount] = 0;
+            }
+            fill_wheel_pictures((WheelState *)w, (WheelListWork *)s);
+            place_wheel_entries((WheelState *)w, (WheelListWork *)s);
+            s->timer2 = 4;
+            s->frames = 0;
+        }
+        s->sub = 1;
+        s->sel++;
+        if (step_wheel_off_entry((WheelState *)w, (WheelListWork *)s) != 0) {
+            s->sel++;
+        }
+        set_choice_picture((RankWork *)s, gBootInfo.partnerCount + 1);
+        unregister_render_callback(func_00557110);
+        register_unique_render_callback_up(func_00554870);
+        return;
+    case 1:
+        if (s->timer2 != 0) {
+            s->timer2--;
+            return;
+        }
+        s->f2_unkACF8 = 0;
+        if ((s->pressed & 0x200) && s->cur != 0) {
+            s->sel = 6;
+            setup_choice_rank_elements((RankWork *)s);
+            request_bank_twelve_sound_by_event(2);
+            return;
+        }
+        n = s->wheelCount;
+        c = w->cursor;
+        if (s->nav & 4) {
+            c++;
+            if (n - 1 < c) {
+                c = 0;
+            }
+            s->sub = 0;
+        } else if (s->nav & 8) {
+            c--;
+            if (c < 0) {
+                c = n - 1;
+            }
+            s->sub = 1;
+        }
+        if (c != w->cursor) {
+            func_00545A70((WheelListWork *)s);
+            request_bank_twelve_sound_by_event(5);
+            s->unk7 = 0;
+            func_0055B3B0((WheelState *)w, (WheelListWork *)s);
+            s->timer = 8;
+            s->sel++;
+            s->frames = 0;
+            return;
+        }
+        if (gBootInfo.file != 0 && (s->extraEntry == -1 || w->cursor != s->extraEntry)) {
+            if (w->cursor < (s->extraEntry != -1 ? s->extraEntry + 1 : 8) && w->cursor != s->wheelCount) {
+                i = s->costumes[w->cursor];
+                if (i != 1) {
+                    if (s->nav & 1) {
+                        if (w->subSel != 0) {
+                            w->subSel--;
+                        } else {
+                            w->subSel = i - 1;
+                        }
+                        request_bank_twelve_sound_by_event(2);
+                    }
+                    if (s->nav & 2) {
+                        if (w->subSel != i - 1) {
+                            w->subSel++;
+                        } else {
+                            w->subSel = 0;
+                        }
+                        request_bank_twelve_sound_by_event(2);
+                    }
+                }
+            }
+        }
+        if (s->pressed & 0x10) {
+            func_00545A70((WheelListWork *)s);
+            request_bank_twelve_sound_by_event(1);
+            s->unk24 = 1;
+            s->sel = 4;
+            s->timer2 = 8;
+            return;
+        }
+        if (s->pressed & 0x20) {
+            func_00545A70((WheelListWork *)s);
+            if (w->cursor == 9 || (w->cursor == 8 && s->extraEntry == -1)) {
+                request_bank_twelve_sound_by_event(0x18);
+                s->unk24 = 1;
+                s->sel = 4;
+                s->f2_unk873C = 1;
+                s->timer2 = 8;
+                return;
+            }
+            if (s->extraEntry != -1 && w->cursor == s->extraEntry) {
+                request_bank_twelve_sound_by_event(7);
+                AreaFade_Start(4);
+                s->sel = 5;
+                s->timer2 = 1;
+                return;
+            }
+            request_bank_twelve_sound_by_event(w->cursor + 8);
+            s->sel = 3;
+            AreaFade_Start(4);
+            s->timer2 = 1;
+            return;
+        }
+        if (s->sel == 1) {
+            func_0055B870(&s->elems[152], 0x18);
+            func_0055B870(&s->elems[153], 0x19);
+            s->elems[152].visible = 1;
+            s->elems[153].visible = 1;
+            for (i = 0; i < 8; i++) {
+                func_0055B870(&(&s->elems[128])[i], i);
+                (&s->elems[128])[i].visible = 1;
+            }
+            return;
+        }
+        break;
+    case 2:
+        n = s->wheelCount;
+        if (--s->timer == 0) {
+            if (s->sub == 0) {
+                v = w->cursor - 1;
+                if (v < 0) {
+                    v += n;
+                }
+                w->cursor = v;
+                for (i = 0; i < n; i++) {
+                    s32 *place = &s->wheel[i];    /* match: each loop's own pointer to the place */
+
+                    (*place)++;
+                    if (n - 1 < *place) {
+                        *place = 0;
+                    }
+                }
+            } else {
+                v = w->cursor + 1;
+                if (v >= n) {
+                    v = 0;
+                }
+                w->cursor = v;
+                for (i = 0; i < n; i++) {
+                    s32 *place = &s->wheel[i];
+
+                    (*place)--;
+                    if (*place < 0) {
+                        *place += n;
+                    }
+                }
+            }
+            if (step_wheel_off_entry((WheelState *)w, (WheelListWork *)s) == 0) {
+                s->sel--;
+                return;
+            }
+        } else {
+            move_wheel_entries((WheelState *)w, (WheelListWork *)s);
+            return;
+        }
+        break;
+    case 3:
+        if (--s->timer2 == 0) {
+            if (s->unk24 == 1) {
+                s->timer2 = 0x14;
+                AreaFade_Start(7);
+                s->sel++;
+                return;
+            }
+            s->timer2 = 1;
+            s->sel = 5;
+            return;
+        }
+        if (s->unk24 != 1) {
+            for (e = &s->elems[128], i = 0; i < 128; i++, e++) {
+                switch (i) {
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                    e->visible = 1;
+                    break;
+                default:
+                    e->visible = 0;
+                    break;
+                }
+            }
+            return;
+        }
+        break;
+    case 4:
+        if (--s->timer2 == 0) {
+            if (s->unk24 == 1) {
+                s->timer2 = 1;
+            } else if (disabled_feature_query_zero(0xE) != 0) {
+                s->timer2 = 1;
+            } else {
+                Movie_Destroy();
+                s->timer2 = 10;
+            }
+            s->sel++;
+            return;
+        }
+        break;
+    case 5:
+        if (--s->timer2 == 0) {
+            if (s->unk24 == 1) {
+                if (s->f2_unk873C == 1) {
+                    func_00552BB0(s);
+                    return;
+                }
+                if (gBootInfo.partnerCount == 0) {
+                    s->back = 1;
+                    func_00552B70(s);
+                } else {
+                    s->back2 = 1;
+                    func_00552B90(s);
+                }
+            } else {
+                if (s->extraEntry != -1 && w->cursor == s->extraEntry) {
+                    s->f2_unk8B64 = gBootInfo.partnerCount + 1;
+                    func_00552C60(s);
+                    return;
+                }
+                gBootInfo.partnerCount++;
+                n = gBootInfo.partnerCount - 1;
+                gBootInfo.partnerCharacter[n] = w->cursor;
+                costume = s->costume[w->cursor][w->subSel];
+                if (costume < 0) {
+                    costume = 0;
+                }
+                gBootInfo.partnerCostume[n] = costume;
+                if (gBootInfo.partnerCharacter[n] == 6) {
+                    s->f2_unkACF4 = 1;
+                }
+                s->pickPlace[n + 1] = w->cursor;
+                s->pickRow[n + 1] = w->subSel;
+                if (gBootInfo.partnerCount == 2) {
+                    if (gBootInfo.file == 0) {
+                        s->timer2 = 0x14;
+                        AreaFade_Start(7);
+                        s->sel = 10;
+                    } else {
+                        func_00552BB0(s);
+                        return;
+                    }
+                } else {
+                    func_00552B90(s);
+                }
+            }
+        }
+        return;
+    case 6:
+        v = func_34E4F0(s->file[s->cur]);
+        if ((s->pressed & 0x200) && s->cur != 0 && func_34E530(v) == 0) {
+            s->sel = 7;
+            s->extraScroll = 0;
+            func_0055AF40(s);
+            request_bank_twelve_sound_by_event(2);
+            return;
+        }
+        if (s->pressed & 0x10) {
+            s->sel = 1;
+            func_0055ADC0(s);
+            request_bank_twelve_sound_by_event(1);
+            return;
+        }
+        if (s->nav & 1) {
+            if (s->scroll > 0) {
+                s->scroll--;
+                request_bank_twelve_sound_by_event(2);
+                return;
+            }
+        } else if (s->nav & 2) {
+            if (s->scroll + 12 < s->itemCount[s->file[s->cur]]) {
+                s->scroll++;
+                request_bank_twelve_sound_by_event(2);
+                return;
+            }
+        }
+        break;
+    case 7:
+        if ((s->pressed & 0x200) && s->cur != 0) {
+            s->sel = 6;
+            func_0055AF50(s);
+            request_bank_twelve_sound_by_event(2);
+            return;
+        }
+        if (s->pressed & 0x10) {
+            s->sel = 1;
+            func_0055ADC0(s);
+            request_bank_twelve_sound_by_event(1);
+            return;
+        }
+        if (s->nav & 1) {
+            if (s->extraScroll > 0) {
+                s->extraScroll--;
+                request_bank_twelve_sound_by_event(2);
+                return;
+            }
+        } else if (s->nav & 2) {
+            if (s->extraScroll + 12 < s->extraItemCount[s->file[s->cur]]) {
+                s->extraScroll++;
+                request_bank_twelve_sound_by_event(2);
+                return;
+            }
+        }
+        break;
+    case 10:
+        if (--s->timer2 == 0) {
+            Movie_Destroy();
+            s->timer2 = 5;
+            s->sel++;
+            return;
+        }
+        break;
+    case 11:
+        if (--s->timer2 == 0) {
+            f2_func_00552C10(w);
+        }
+        break;
+    default:
+        return;
+    }
+}
+
+s32 Movie_GetState(void);
+
+/* Waits until the scene's music or movie has loaded and can start, by D_0024B084 (0 or 1: until Movie_GetState
+   gives 2; 2: until the stream's start is ready, then releases the held start); 1 once it can.
    File 2 only. */
 s32 wait_scene_stream_ready(void) {
     switch (D_0024B084) {
@@ -299,54 +2230,54 @@ s32 wait_scene_stream_ready(void) {
     return 0;
 }
 
-/* Saves the options for the screen (File 2's func_00549A50 puts them back), keeping them in range,
+/* Saves the options for the screen (File 2's Title_RestoreDemoOptions puts them back), keeping them in range,
    then puts them back.
    File 2 only. */
 void func_0055C590(void) {
-    D_0023BE40->unk2C = gOptions.buttonType;
-    D_0023BE40->vibration = gOptions.vibration;
-    D_0023BE40->sound = gOptions.sound;
-    D_0023BE40->seVol = gOptions.seVol;
-    D_0023BE40->bgmVol = gOptions.bgmVol;
-    D_0023BE40->adjustX = gOptions.adjustX;
-    D_0023BE40->adjustY = gOptions.adjustY;
-    D_0023BE40->brightness = gOptions.brightness;
-    D_0023BE40->unk3D = gOptions.unk3D;
-    if (D_0023BE40->unk2C > 5) {
-        D_0023BE40->unk2C = 0;
+    D_0023BE40->saved.unk2C = gOptions.buttonType;
+    D_0023BE40->saved.vibration = gOptions.vibration;
+    D_0023BE40->saved.sound = gOptions.sound;
+    D_0023BE40->saved.seVol = gOptions.seVol;
+    D_0023BE40->saved.bgmVol = gOptions.bgmVol;
+    D_0023BE40->saved.adjustX = gOptions.adjustX;
+    D_0023BE40->saved.adjustY = gOptions.adjustY;
+    D_0023BE40->saved.brightness = gOptions.brightness;
+    D_0023BE40->saved.unk3D = gOptions.unk3D;
+    if (D_0023BE40->saved.unk2C > 5) {
+        D_0023BE40->saved.unk2C = 0;
     }
-    D_0023BE40->vibration &= 1;
-    D_0023BE40->sound &= 1;
-    if (D_0023BE40->bgmVol > 7) {
-        D_0023BE40->bgmVol = 7;
+    D_0023BE40->saved.vibration &= 1;
+    D_0023BE40->saved.sound &= 1;
+    if (D_0023BE40->saved.bgmVol > 7) {
+        D_0023BE40->saved.bgmVol = 7;
     }
-    if (D_0023BE40->seVol > 7) {
-        D_0023BE40->seVol = 7;
+    if (D_0023BE40->saved.seVol > 7) {
+        D_0023BE40->saved.seVol = 7;
     }
-    if (D_0023BE40->adjustX < -10 || D_0023BE40->adjustX > 10) {
-        D_0023BE40->adjustX = 0;
+    if (D_0023BE40->saved.adjustX < -10 || D_0023BE40->saved.adjustX > 10) {
+        D_0023BE40->saved.adjustX = 0;
     }
-    if (D_0023BE40->adjustY < -10 || D_0023BE40->adjustY > 10) {
-        D_0023BE40->adjustY = 0;
+    if (D_0023BE40->saved.adjustY < -10 || D_0023BE40->saved.adjustY > 10) {
+        D_0023BE40->saved.adjustY = 0;
     }
-    if (D_0023BE40->brightness < 0x38 || D_0023BE40->brightness > 0xA4) {
-        D_0023BE40->brightness = 0x80;
+    if (D_0023BE40->saved.brightness < 0x38 || D_0023BE40->saved.brightness > 0xA4) {
+        D_0023BE40->saved.brightness = 0x80;
     }
     copy_options_from_screen();
 }
 
-/* Puts the options the screen saved back (File 2's func_00549A50).
+/* Puts the options the screen saved back (File 2's Title_RestoreDemoOptions).
    File 2 only. */
 void copy_options_from_screen(void) {
-    gOptions.buttonType = D_0023BE40->unk2C;
-    gOptions.vibration = D_0023BE40->vibration;
-    gOptions.sound = D_0023BE40->sound;
-    gOptions.seVol = D_0023BE40->seVol;
-    gOptions.bgmVol = D_0023BE40->bgmVol;
-    gOptions.adjustX = D_0023BE40->adjustX;
-    gOptions.adjustY = D_0023BE40->adjustY;
-    gOptions.brightness = D_0023BE40->brightness;
-    gOptions.unk3D = D_0023BE40->unk3D;
+    gOptions.buttonType = D_0023BE40->saved.unk2C;
+    gOptions.vibration = D_0023BE40->saved.vibration;
+    gOptions.sound = D_0023BE40->saved.sound;
+    gOptions.seVol = D_0023BE40->saved.seVol;
+    gOptions.bgmVol = D_0023BE40->saved.bgmVol;
+    gOptions.adjustX = D_0023BE40->saved.adjustX;
+    gOptions.adjustY = D_0023BE40->saved.adjustY;
+    gOptions.brightness = D_0023BE40->saved.brightness;
+    gOptions.unk3D = D_0023BE40->saved.unk3D;
 }
 
 /* Draws the hard disk install screens: runs one of two draw steps, by the list's page, when the title screen is past
@@ -367,7 +2298,7 @@ typedef struct {
     u8 unk0;
     s8 sub;             /* 0x01 */
     u8 unk2[0x18 - 2];
-    s32 unk18;          /* 0x18: the textures */
+    s32 tex;            /* 0x18: the textures */
     s32 unk1C;
     s32 unk20;
     s32 unk24;
@@ -376,57 +2307,18 @@ typedef struct {
     u8 unk34[0x58 - 0x34];
     u16 pressed;        /* 0x58: buttons pressed */
     u8 unk5A[0x228 - 0x5A];
-    u8 menu[0x624];     /* 0x228: D_0024B08C */
+    u8 menu[0x624];     /* 0x228: D_0023BE40 */
 } PageTask;
 
-typedef struct {
-    u8 unk0;
-    u8 step;            /* 0x01 */
-    s8 unk2;
-    u8 unk3;
-    u16 cursor;         /* 0x04: the picked line */
-    u8 unk6[0x20 - 6];
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 unk30[4];
-    s32 unk34;
-    u8 unk38[0x60 - 0x38];
-    s32 unk60;
-    u8 unk64[4];
-    s32 unk68;
-    u8 unk6C[0x15C - 0x6C];
-    s32 wait;           /* 0x15C */
-    u8 unk160[0x624 - 0x160];
-} PageMenu;
-
-extern PageMenu *D_0024B08C;
-extern f32 D_0024B098;
-extern f32 D_0024B09C;
-extern f32 D_00249198;
 extern f32 D_002491EC;
-extern u8 *gOptionsWorkMemory[];
-void load_font_and_start_text_list(s32 n);
-void register_unique_render_callback_up(void (*fn)(void));
-void unregister_render_callback(void (*fn)(void));
-void AreaFade_Start(s32 n);
-void request_bank_twelve_sound_by_event(s32 id);
-void func_001DAC70(void);
 void flSndAllStop(void);
-void AreaFade_ResetAndClearPause(void);
-void func_001DAC60(void);
-void func_001AEDF0(void);
-void return_to_main_menu();
-void func_0055F720(void);
-void draw_scrolling_menu_background(void);
 
-/* The options screen's task and its work (at 0x228, D_0024B08C). */
+/* The options screen's task and its work (at 0x228, D_0023BE40). */
 typedef struct {
     u8 unk0;
     s8 sub;             /* 0x01 */
     u8 unk2[0x18 - 2];
-    s32 unk18;          /* 0x18: the textures */
+    s32 tex;            /* 0x18: the textures */
     s32 unk1C;
     s32 unk20;
     s32 unk24;
@@ -440,45 +2332,17 @@ typedef struct {
     u8 menu[0x624];     /* 0x228 */
 } OptionTask;
 
-typedef struct {
-    u8 unk0;
-    u8 step;            /* 0x01 */
-    s8 unk2;
-    u8 unk3;
-    u16 cursor;         /* 0x04: the picked line */
-    u8 unk6[0x20 - 6];
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    u8 unk38[0x15C - 0x38];
-    s32 timer;          /* 0x15C: frames left in the step */
-    u8 unk160[0x170 - 0x160];
-    s32 itemCount;      /* 0x170: lines to pick from */
-    s32 extended;       /* 0x174: set when the longer list is shown */
-    u8 unk178[0x184 - 0x178];
-    s32 unk184;
-    s32 unk188;
-    u8 unk18C[4];
-    s32 unk190;
-    s32 unk194;
-} OptionMenu;
 
-#define OPT ((OptionMenu *)D_0024B08C)
+#define OPT (&D_0023BE40->optionMenu)
 
-extern u8 gOptionsUnsaved[];
-extern u8 D_003137B1[];
-extern u8 D_003137DD[];
 s32 disabled_feature_query_zero(s32 id);
-void func_001C2A50(s32 a, s32 b);
 s32 func_001C2E20(void);
 void func_0055C590(void);
 void step_options_menu(OptionTask *w, u16 pressed, u16 held);
 
-/* File 2's options screen: sets its work up from the task (keeping the option unk3D and picking itemCount and extended by
-   flag 0x52 and D_003137B1), runs it (step_options_menu), then leaves, through func_001C2A50 when gOptionsUnsaved
+/* File 2's options screen: sets its work up from the task (keeping the option language and picking itemCount and
+   extended by flag 0x52 and D_003137B1), runs it (step_options_menu), then leaves, through func_001C2A50 when
+      gOptionsUnsaved
    is set; the background scrolls meanwhile.
    File 2 only. */
 void func_00549690(OptionTask *w) {
@@ -497,11 +2361,11 @@ void func_00549690(OptionTask *w) {
     default:
         return;
     case 0:
-        D_0024B08C = (PageMenu *)w->menu;
+        D_0023BE40 = (DemoScreenWork *)w->menu;
         gOptionsUnsaved[0] = 0;
-        memset(D_0024B08C, 0, sizeof(w->menu));
+        memset(D_0023BE40, 0, sizeof(w->menu));
         func_0055C590();
-        OPT->unk20 = w->unk18;
+        OPT->unk20 = w->tex;
         OPT->unk24 = w->unk1C;
         OPT->unk28 = w->unk24;
         OPT->unk2C = w->unk28;
@@ -563,26 +2427,26 @@ void func_0054CBB0(PageTask *w) {
     switch (w->sub) {
     case 0:
         load_font_and_start_text_list(7);
-        D_0024B08C = (PageMenu *)w->menu;
-        memset(D_0024B08C, 0, sizeof(PageMenu));
-        D_0024B08C->unk20 = w->unk18;
-        D_0024B08C->unk24 = w->unk1C;
-        D_0024B08C->unk28 = w->unk20;
-        D_0024B08C->unk2C = w->unk24;
-        D_0024B08C->unk34 = w->unk30;
-        D_0024B08C->unk60 = 0;
-        D_0024B08C->unk68 = 0;
+        D_0023BE40 = (DemoScreenWork *)w->menu;
+        memset(D_0023BE40, 0, sizeof(PageMenu));
+        D_0023BE40->page.unk20 = w->tex;
+        D_0023BE40->page.unk24 = w->unk1C;
+        D_0023BE40->page.unk28 = w->unk20;
+        D_0023BE40->page.unk2C = w->unk24;
+        D_0023BE40->page.unk34 = w->unk30;
+        D_0023BE40->page.unk60 = 0;
+        D_0023BE40->page.unk68 = 0;
         register_unique_render_callback_up(draw_scrolling_menu_background);
         register_unique_render_callback_up(draw_install_overlay);
         AreaFade_Start(10);
-        D_0024B08C->wait = 10;
+        D_0023BE40->page.wait = 10;
         w->sub++;
         break;
     case 1:
-        if (--D_0024B08C->wait == 0) {
-            func_001DAC70();
+        if (--D_0023BE40->page.wait == 0) {
+            func_1DAC70();
             request_bank_twelve_sound_by_event(0);
-            D_0024B090 = (DemoPages *)gOptionsWorkMemory[0];
+            D_0024B090 = (DemoPages *)D_003137FC[0];
             memset(D_0024B090, 0, sizeof(DemoPages));
             w->sub++;
         }
@@ -596,18 +2460,18 @@ void func_0054CBB0(PageTask *w) {
         break;
     case 3:
         AreaFade_Start(9);
-        D_0024B08C->wait = 10;
+        D_0023BE40->page.wait = 10;
         w->sub++;
         break;
     case 4:
-        if (--D_0024B08C->wait == 0) {
+        if (--D_0023BE40->page.wait == 0) {
             unregister_render_callback(draw_scrolling_menu_background);
             unregister_render_callback(draw_install_overlay);
             load_font_and_start_text_list(6);
             flSndAllStop();
             AreaFade_ResetAndClearPause();
             func_001DAC60();
-            func_001AEDF0();
+            func_1AEDF0();
             return_to_main_menu(w);
             func_0055F720();
             return;
@@ -630,16 +2494,14 @@ void step_screen_position_screen(void *unused, u16 pressed, u16 held);
 void step_data_screen(void *unused, u16 pressed, u16 held);
 void func_0055EF20(void *unused, u16 pressed);
 void step_quit_confirm_screen(void *unused, u16 pad);
-void draw_scrolling_menu_background_part(void);
-void Frame_RunSystemFrames(s32 n);
 
+#pragma push
+#pragma optimization_level 4
 /* File 2's options screen step: fades in and registers the drawing, lets the player pick a line
    (0x20 opens the picked line, 0x10 jumps to the last line, Exit, and leaves from there, up and down move), fades
    out, then runs the picked line's own screen.
    File 2 only. */
 /* match: level 4 for the delay slots; the empty last cases make the jump tables one entry longer. */
-#pragma push
-#pragma optimization_level 4
 void step_options_menu(OptionTask *w, u16 pressed, u16 held) {
     switch (OPT->step) {
     case 0:
@@ -766,10 +2628,6 @@ void step_options_menu(OptionTask *w, u16 pressed, u16 held) {
 
 #pragma pop
 
-typedef struct {
-    s16 v[6];
-} Item12;
-
 Item12 D_0056ADC0[16] = {
     { { 59, 0, 0, 0, 640, 448 } },
     { { 3, 0, 0, 32, 144, 56 } },
@@ -787,60 +2645,20 @@ Item12 D_0056ADC0[16] = {
     { { 26, 0, 80, 296, 480, 16 } },
     { { 29, 0, 80, 112, 480, 184 } },
     { { 0, 0, 0, 0, 0, 0 } },
-};     /* the page's boxes */
+};
 void func_0054BFF0(Item12 *t, s32 n, u32 color);
-void set_font_square_size(s32 a);
-void set_active_font_cursor_xy(s32 x, s32 y);
-void set_active_font_draw_order(s32 a);
-void set_active_font_palette_index(s32 a);
-void set_active_font_packed_rgba(u32 color);
-void draw_text_at_cursor(char *s);
 s32 measure_text_width(char *s);
 char **get_hdd_install_msg_group(s32 a);
 
-/* The list screen's record of what is open (as func_00552160 reads PickWork's start). */
-typedef struct {
-    u8 unk0[8];
-    s8 step;                /* 0x0008 */
-    u8 unk9[0x7598 - 9];
-    s32 nOpen;              /* 0x7598 */
-    s32 unk759C;
-    s32 open[0x80];         /* 0x75A0 */
-} UnlockWork;
 
-/* A yes/no step in the screen's work (D_0023BE40). */
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 step;                /* 0x2 */
-    u8 yes;                 /* 0x3 */
-    u8 unk4[2];
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u8 unkC[0x164 - 0xC];
-    s32 unk164;
-    s32 timer;              /* 0x168 */
-} ConfirmWork;
 
-#define CW ((ConfirmWork *)D_0023BE40)
+#define CW (&D_0023BE40->confirm)
 
-extern s16 D_0056B010[][2];     /* the four prompts' places */
-extern u8 D_0056B020[];
-extern u8 D_0056B068[];
 Item12 D_0056B074[] __attribute__((aligned(4))) = {
     { { 20, 0, 236, 144, 16, 16 } },
 };
-extern u8 D_0056B080[];
-extern u8 D_0056B08C[];
-extern u32 D_002496B4;
-extern u8 gFilesFromHddOption[];         /* (File 2's options, +0xC7) */
 char **get_hdd_settings_text(void);
 void stop_three_stream_channels(void);
-void AreaFade_Start(s32 a);
-void register_unique_render_callback_up(void (*fn)(void));
-void unregister_render_callback(void (*fn)(void));
-void request_bank_twelve_sound_by_event(s32 a);
 
 /* Clears the screen work's counters (the same function as in the shared title.c, which File 2 leaves out). It is
  * static and defined before its callers, as in the original unit: the compiler then knows it only writes v1, and
@@ -858,27 +2676,14 @@ static void func_00549AC0(void) {
 void yn_scecom_reboot(void);
 void draw_quit_confirm_screen(void);
 
-/* The choice screen's view of the screen work (D_0023BE40). */
-typedef struct {
-    u8 unk0;
-    u8 chosen;              /* 0x1: sel's box is lit */
-    u8 unk2[2];
-    u16 sel;                /* 0x4 */
-    u8 unk6[0x170 - 6];
-    s32 nChoices;           /* 0x170 */
-    s32 other;              /* 0x174: the second layout */
-} ChoiceWork;
+#define CHW (&D_0023BE40->choice)
 
-#define CHW ((ChoiceWork *)D_0023BE40)
-
-extern u8 D_0056A4C0[];
 typedef struct {
     s16 a, b;
 } ChoicePair;
 typedef struct {
     ChoicePair p[3];
 } ChoiceBox;
-extern u8 D_0056A508[];          /* a choice's box, as three pairs */
 typedef struct {
     s16 x, y, w, h;
 } ChoicePos;
@@ -891,7 +2696,7 @@ ChoicePos D_0056A520[8] = {
     { 214, 316, 208, 32 },
     { 240, 356, 160, 32 },
     { 0, 0, 0, 0 },
-};  /* each choice's box: y and h */
+};
 ChoicePos D_0056A570[8] = {
     { 192, 106, 256, 32 },
     { 208, 146, 224, 32 },
@@ -902,17 +2707,14 @@ ChoicePos D_0056A570[8] = {
     { 240, 346, 160, 32 },
     { 240, 386, 160, 32 },
 };
-extern s16 D_0056A560[];        /* each line's y */
-extern s16 D_0056A5B0[];
-extern u32 D_002496B0;
 char **get_options_menu_text(void);
 
+#pragma push
+#pragma optimization_level 4
 /* Draws the options menu: its frame, then the title and under it each option's line in a box (sel's lit while
    chosen). In the first layout the question has an extra line before it when there are no choices.
    File 2 only. */
 /* match: level 4 for the loop bound's register order */
-#pragma push
-#pragma optimization_level 4
 void draw_options_menu(void) {
     ChoicePos *pos;
     ChoiceBox box;
@@ -969,23 +2771,10 @@ void draw_options_menu(void) {
 }
 #pragma pop
 
-/* The screen position screen's view of the screen work (D_0023BE40). */
-typedef struct {
-    u8 unk0[2];
-    u8 step;                /* 0x2 */
-    u8 unk3[0x1A - 3];
-    s8 adjustX;             /* 0x1A */
-    s8 adjustY;             /* 0x1B */
-    u8 unk1C[0x164 - 0x1C];
-    s32 unk164;             /* 0x164 */
-    s32 timer;              /* 0x168 */
-} AdjustWork;
 
-#define AW ((AdjustWork *)D_0023BE40)
+#define AW (&D_0023BE40->adjust)
 
-extern u8 gOptionsUnsaved[];
 void set_screen_adjust(s32 x, s32 y);
-void func_0054A0C0(void);
 void draw_screen_position_screen(void);
 
 /* The screen position screen: Circle (0x10) accepts, 0x4000 centres; held left and right (4, 8) move it across,
@@ -1071,49 +2860,14 @@ void step_screen_position_screen(void *unused, u16 pressed, u16 held) {
     }
 }
 
-/* The sound settings screen's view of the screen work (D_0023BE40). */
-typedef struct {
-    u8 unk0[2];
-    u8 step;                /* 0x2 */
-    u8 unk3[3];
-    u16 line;               /* 0x6: the picked line */
-    u8 unk8[0x17 - 8];
-    u8 unk17;               /* 0x17: below 6 */
-    u8 vibration;           /* 0x18 */
-    u8 unk19[0x168 - 0x19];
-    s32 timer;              /* 0x168 */
-} SettingWork;
 
-#define SW_ ((SettingWork *)D_0023BE40)
+#define SW_ (&D_0023BE40->setting)
 
-s32 func_0055D3C0(u16 pad, s32 cur, s32 n, s32 step);
-s32 func_0055D4B0(u16 pad, s32 cur, s32 n, s32 step);
-s32 func_0054A680(u16 pad, s32 cur, s32 n, s32 step);
-void start_vibration_pattern_ungated(s32 a, s32 b);
-void func_0055D7A0(void);
+#define SND (&D_0023BE40->sound)
 
-/* The sound screen's view of the screen work (D_0023BE40). */
-typedef struct {
-    u8 unk0[2];
-    u8 step;                /* 0x2 */
-    u8 unk3[3];
-    u16 line;               /* 0x6 */
-    u8 unk8[0x14 - 8];
-    u8 sound;               /* 0x14 */
-    u8 bgmVol;              /* 0x15 */
-    u8 seVol;               /* 0x16 */
-    u8 unk17[0x168 - 0x17];
-    s32 timer;              /* 0x168 */
-} SoundWork;
-
-#define SND ((SoundWork *)D_0023BE40)
-
-void request_stream_or_prior_transition(s32 a, s32 b, s32 c);
+s32 request_stream_or_prior_transition(s32 a, s32 b, s32 c);
 void stop_three_stream_channels(void);
 void apply_stereo_mono_option(s32 sound);
-void apply_bgm_volume(s32 vol);
-void apply_se_volume(s32 vol);
-void start_voice_member_5_stream(s32 a, s32 b);
 void func_0055DF80(void);
 
 /* The sound screen: Circle (0x10) accepts, 0x4000 restores the defaults; up and down pick output, music and
@@ -1330,17 +3084,117 @@ LitBox D_0056A9F0[22] = {
 };
 /* Positions of the three title lines. */
 s16 D_0056AAF8[][2] = { { 242, 50 }, { 130, 414 }, { 320, 414 } };
-extern char D_0056C608[], D_0056C610[], D_0056C618[], D_0056C620[], D_0056C628[], D_0056C630[];
 char **get_screen_adjust_text(void);
-char *strcpy(char *dst, const char *src);
-s32 sprintf(char *buf, const char *fmt, ...);
+
+/* func_0055D7A0: draw controller settings screen.
+   Draws the controller settings screen (a render callback): its boxes (the picked line lit, the button rows in the
+   layout's colour, the vibration on or off picture), the action names, the picked layout's three button lines, and
+   the layout's letter. File 2's twin of the drawing in File 1's step_pad_settings_screen.
+   File 2 only. */
+/* match: the declaration order and the width temporary in the last loop give the original registers. */
+void func_0055D7A0(void) {
+    s32 x;
+    s32 y;
+    char **names;
+    char *s;
+    s32 i;
+    s32 width;
+    char **buttons;
+    char **line;
+    s32 off;
+    s32 k;
+    MenuText *t;
+    char ***layouts;
+    char letter[8];
+    s32 size;
+
+    for (k = 0, t = D_0056A650; k < 52; k++, t++) {
+        if (k == 0x2C || k == 0x2E || (k == 0xD && SW_->vibration == 0) || (k == 0xE && SW_->vibration == 1)) {
+            continue;
+        }
+        if (t->kind == 0) {
+            func_0054BFF0((Item12 *)t, 1, -1);
+        } else if (k >= 7 && k < 9) {
+            if (k - 7 == SW_->line) {
+                func_0054BFF0((Item12 *)t, 1, D_002496B4);
+            } else {
+                func_0054BFF0((Item12 *)t, 1, D_002496B0);
+            }
+        } else if (k >= 0x11 && k < 0x1E) {
+            func_0054BFF0((Item12 *)t, 1, D_0056A8C0[SW_->unk17]);
+        } else {
+            func_0054BFF0((Item12 *)t, 1, D_002496B0);
+        }
+    }
+    names = get_button_action_names();
+    layouts = get_button_layout_lists();
+    set_active_font_draw_order(-2);
+    set_active_font_palette_index(0);
+    set_font_square_size(0x14);
+    set_active_font_packed_rgba(0x80808080);
+    for (i = 0; i < 8; i++) {
+        s = names[i];
+        x = D_0056A5D0[i].x;
+        y = D_0056A5D0[i].y;
+        width = D_0056A5D0[i].w;
+        off = (width - measure_text_width(s) * 10) / 2;
+        set_active_font_cursor_xy(x + off, y + 2);
+        draw_text_at_cursor(s);
+    }
+    buttons = layouts[SW_->unk17];
+    for (; i < 11; i++) {
+        x = D_0056A5D0[i].x;
+        y = D_0056A5D0[i].y;
+        width = D_0056A5D0[i].w;
+        line = &buttons[i] - 8;   /* match: entry i - 8, with the offset applied after the index */
+        off = (width - measure_text_width(*line) * 10) / 2;
+        set_active_font_cursor_xy(x + off, y + 2);
+        draw_text_at_cursor(*line);
+    }
+    for (; i < 13; i++) {
+        s = names[i - 3];
+        x = D_0056A5D0[i].x;
+        y = D_0056A5D0[i].y;
+        width = D_0056A5D0[i].w;
+        off = (width - measure_text_width(s) * 10) / 2;
+        set_active_font_cursor_xy(x + off, y + 2);
+        draw_text_at_cursor(s);
+    }
+    for (; i < 21; i++) {
+        s = names[i - 3];
+        if (i == 0x11 && SW_->vibration == 0) {
+            continue;
+        }
+        if (i == 0x12 && SW_->vibration == 1) {
+            continue;
+        }
+        x = D_0056A5D0[i].x;
+        y = D_0056A5D0[i].y;
+        if (i - 3 == 10) {
+            size = 0x18;
+            width = measure_text_width(s);
+            x = (0x280 - width * 12) / 2;
+        } else {
+            size = 0x14;
+        }
+        set_font_square_size(size);
+        set_active_font_cursor_xy(x, y);
+        if (i == 0xF) {
+            letter[0] = (s8)SW_->unk17 + 'A';
+            letter[1] = '\0';
+            draw_text_at_cursor(letter);
+        } else {
+            draw_text_at_cursor(s);
+        }
+    }
+}
 
 /* The screen position screen: its boxes, a centred title and two lines, then the position across and down (down
    shown halved).
    File 2 only. */
 void draw_screen_position_screen(void) {
     s32 y;
-    char buf[0x10];
+    char buf[16];
     s32 i;
     char **msg;
     LitBox *b;
@@ -1374,7 +3228,7 @@ void draw_screen_position_screen(void) {
         draw_text_at_cursor(msg[i]);
     }
     set_active_font_cursor_xy(0x120, 0xE8);
-    v = D_0023BE40->adjustX;
+    v = D_0023BE40->saved.adjustX;
     if (v == 0) {
         strcpy(buf, D_0056C608);
     } else if (v > 0) {
@@ -1384,7 +3238,7 @@ void draw_screen_position_screen(void) {
     }
     draw_text_at_cursor(buf);
     set_active_font_cursor_xy(0x120, 0x108);
-    v = D_0023BE40->adjustY;
+    v = D_0023BE40->saved.adjustY;
     if (v == 0) {
         strcpy(buf, D_0056C620);
     } else if (v > 0) {
@@ -1395,21 +3249,8 @@ void draw_screen_position_screen(void) {
     draw_text_at_cursor(buf);
 }
 
-/* The brightness screen's view of the screen work (D_0023BE40). */
-typedef struct {
-    u8 unk0[2];
-    u8 step;                /* 0x2 */
-    u8 unk3[0x19 - 3];
-    u8 brightness;          /* 0x19: the value being set */
-    u8 unk1A[0x1D - 0x1A];
-    u8 previous;            /* 0x1D: the value on entry */
-    u8 unk1E;
-    u8 unk1F[0x164 - 0x1F];
-    s32 unk164;             /* 0x164 */
-    s32 timer;              /* 0x168 */
-} BrightnessWork;
 
-#define BW ((BrightnessWork *)D_0023BE40)
+#define BW (&D_0023BE40->brightness)
 
 /* One step down or up for a value off (its distance from 0x80), kept within 0x39..0xA3: below the centre a step is
    two, above it one; at the centre down is two and up one.
@@ -1428,7 +3269,8 @@ static inline void LowerBrightness(u8 *v, s32 off) {
     }
 }
 
-/* File 2 only. */
+/* Raises the brightness in *v by 1, or by 2 when off is negative, never going past 0xA4 unless off is 0.
+   File 2 only. */
 static inline void RaiseBrightness(u8 *v, s32 off) {
     if (off == 0) {
         *v += 1;
@@ -1545,25 +3387,18 @@ LitBox D_0056A8E0[20] = {
     { 53, 0, 0, 272, 418, 40, 16 },
 };       /* the brightness screen's boxes */
 
-#ifdef NON_MATCHING   /* below 0x80 the marker's old place is loaded one instruction later (7) */
-/* The brightness screen's view of D_0024B08C. */
-typedef struct {
-    u8 unk0[0x19];
-    u8 brightness;          /* 0x19: being set */
-} BrightMenu;
 
-#define BRIGHT ((BrightMenu *)D_0024B08C)
+#define BRIGHT (&D_0023BE40->brightMenu)
 
 extern s16 D_0056A9D0[][2];     /* the text lines' places */
 extern f32 D_00249220;          /* the marker's travel per step */
 extern char D_0056C5B8[], D_0056C5C0[], D_0056C5C8[];
 char **get_brightness_screen_text(void);
-void func_0054C240(void);
 void draw_brightness_overlay(void);
 
 /* How far the brightness marker moves for v steps.
    File 2 only. */
-static inline s16 Travel(s32 v) {
+static inline s32 Travel(s32 v) {
     return D_00249220 * v;
 }
 
@@ -1576,7 +3411,7 @@ void func_0055D0C0(void) {
     Item12 box;
     s32 v;
     char **msg;
-    char buf[0x10];
+    char buf[16];
 
     msg = get_brightness_screen_text();
     gOptions.brightness = BRIGHT->brightness;
@@ -1638,34 +3473,15 @@ void func_0055D0C0(void) {
     draw_brightness_overlay();
 }
 #undef BRIGHT
-#endif
 
-/* The save-data screen's view of the screen work (D_0023BE40). */
-typedef struct {
-    u8 unk0[2];
-    u8 step;                /* 0x2 */
-    u8 yes;                 /* 0x3: which answer func_001C2A50's question starts on */
-    u8 unk4[2];
-    u16 line;               /* 0x6: 0 and 1 ask, 2 the setting */
-    u8 unk8[0x164 - 8];
-    s32 unk164;             /* 0x164 */
-    s32 timer;              /* 0x168 */
-    u8 unk16C[0x190 - 0x16C];
-    s32 unk190;             /* 0x190 */
-} DataWork;
 
-#define DW ((DataWork *)D_0023BE40)
+#define DW (&D_0023BE40->data)
 
-extern u8 gAutosaveOn[];         /* (File 2's options, +0xC6) */
-extern u8 D_003137DD[];
 extern s32 gCurrentUpdatePatch[], gCurrentUpdatePatchWork[], gCurrentUpdatePatchInfo[];
-void func_001C2A50();
 s32 func_001C2E20(void);
 void func_0055C590(void);
 void draw_data_screen(void);
-void reset_data_check_state(void);
 s32 step_dnas_data_check(s32 a, s32 b, s32 c);
-void reset_update_patch_pointers(void);
 
 /* The three-line data screen: Circle (0x10) leaves; 0x20 on line 0 or 1 asks about it (func_001C2A50), up and
    down move, and line 2 is a switch (gAutosaveOn) that 8 and 4 turn.
@@ -1777,23 +3593,23 @@ void step_data_screen(void *unused, u16 pressed, u16 held) {
     }
 }
 
-extern u8 D_0056AB10[];         /* the sound screen's boxes (0xC apart) */
-extern s16 D_0056AC20[][2];     /* each line's place */
-char **get_sound_settings_text(void);
-
-#ifdef NON_MATCHING   /* the counter and the message pointer swap s-registers (31 to 57) */
+#ifdef NON_MATCHING   /* 11 words, registers only: in the text loop size and the line's address swap s1/s3 (the
+   original gives size the first loops' counter register and the line the box pointer's). Tried 2026-12-23: every
+   single move and swap of the declarations, block-scope locals in both orders, the line through p or msg[i] itself
+   (26 words: msg and the counter swap), where line is set, the ternary as if/else, level 4 */
 /* The sound screen: its boxes (the picked line's lit), the two volume bars (lit up to each volume), the last
    two boxes, then the lines (mono or stereo, as sound says).
    File 2 only. */
 void func_0055DF80(void) {
-    char **msg;
-    u8 *p;
-    ChoiceBox box;
-    s32 i;
-    s32 size;
     s32 x;
     s32 y;
+    s32 i;
+    ChoiceBox box;
     s32 w;
+    u8 *p;
+    char **line;
+    s32 size;
+    char **msg;
 
     msg = get_sound_settings_text();
     for (p = D_0056AB10, i = 0; i < 13; i++, p += 0xC) {
@@ -1841,7 +3657,9 @@ void func_0055DF80(void) {
         }
         x = D_0056AC20[i][0];
         y = D_0056AC20[i][1];
-        w = measure_text_width(msg[i]) * (size / 2);
+        line = &msg[i];
+        w = measure_text_width(*line);
+        w *= size / 2;
         switch (i) {
         case 0:
             x = (0x280 - w) / 2;
@@ -1858,15 +3676,11 @@ void func_0055DF80(void) {
         }
         set_font_square_size(size);
         set_active_font_cursor_xy(x, y);
-        draw_text_at_cursor(msg[i]);
+        draw_text_at_cursor(*line);
     }
 }
 #endif
 
-extern u8 D_0056AC50[], D_0056ACD4[], D_0056ACE0[];
-extern u8 D_0056AC98[];         /* the two answers' boxes (0xC apart) */
-extern s16 D_0056ADA0[][2];     /* each line's place */
-extern s16 D_0056ADA2[];        /* the first line's y */
 char **get_save_load_settings_text(void);
 
 /* The data screen: in the menu steps its two answer boxes (the picked line's lit) and lines 0-2 and 6; in the
@@ -1967,7 +3781,6 @@ void draw_data_screen(void) {
 }
 
 void draw_file_source_prompt(void);
-void switch_file_source_hdd_or_disc(s32 yes);
 
 /* The confirmation prompt: draws it (draw_file_source_prompt) once faded in, picks with left and right
    (gFilesFromHddOption),
@@ -2057,11 +3870,6 @@ void draw_file_source_prompt(void) {
     draw_text_at_cursor(msg[gFilesFromHddOption[0] * 2 + 5]);
 }
 
-extern char D_0056C6C0[];       /* a format with two answers */
-extern char D_00560F68[];       /* between the answers */
-char *get_plain_yes_no_label_unchecked(s32 n);
-s32 sprintf(char *buf, const char *fmt, ...);
-
 /* Where msg starts to stand centred, 10 pixels a character.
    File 2 only. */
 static inline s32 CentreX(char *msg) {
@@ -2074,7 +3882,7 @@ static inline s32 CentreX(char *msg) {
    @bug: the answers are also formatted into line, which is never drawn.
    File 2 only. */
 void draw_quit_confirm_screen(void) {
-    char line[0x80];
+    char line[128];
     u32 x;
     char **msg;
     s32 y;
@@ -2170,27 +3978,10 @@ void step_quit_confirm_screen(void *unused, u16 pad) {
 }
 
 extern s32 flPs2VIF1Control[];            /* the DMA channel and handler to remove */
-extern s32 D_0028FCB8[];
-extern s32 D_0024AC78;              /* the interrupt handler to remove */
 char D_0056C6F0[] = "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1";           /* the program to load */
-extern char *D_002496D0;
-void func_001A83F0(void);
-void flPS2DmaWait(void);
-void sceGsSyncPath(s32 mode, u16 timeout);
-void close_card_sockets(void);
-void flPADDestroy(void);
-void end_power_off_thread(void);
-void DIntr(void);
-void DisableDmac(s32 ch);
-void RemoveDmacHandler(s32 ch, s32 id);
-void DisableIntc(s32 ch);
+s32 flPS2DmaWait(void);
 void RemoveIntcHandler(s32 ch, s32 id);
-void EIntr(void);
-void end_movie_playback(void);
-void sceGsSyncVCallback(s32 fn);
-void sceCdInit(s32 mode);
-void sceSifExitCmd(void);
-void LoadExecPS2(const char *name, s32 argc, char **argv);
+s32 sceGsSyncVCallback(s32 fn);
 
 /* Leaves the game: shuts the machine's services down and loads another program (the disc's guide,
    cdrom0:\NTGUI2\YN_FILEJ).
@@ -2267,11 +4058,9 @@ Item12 D_0056AF40[4] = {
     { { 30, 256, 560, 200, 16, 16 } },
     { { 32, 0, 68, 204, 0, 8 } },
 };
-extern f32 D_00249224;
-extern s16 D_002496B8[2][2];
 
 /* An install page: its boxes, the progress bar (page 10 has none), the two prompts and the heading (as File 1's
-   func_0054CEC0).
+   HddInstall_DrawProgress).
    File 2 only. */
 void draw_install_progress(void) {
     Item12 bar;
@@ -2312,7 +4101,6 @@ void draw_install_progress(void) {
     draw_text_at_cursor(msg[0]);
 }
 
-extern MenuText2 gCollectionLayout[];
 
 typedef struct {
     u8 unk0[0x24];
@@ -2337,57 +4125,6 @@ void Shop_DrawPoints(ValueWork *w) {
         v /= 10;
     } while (v > 0);
 }
-
-typedef struct {
-    u8 unk0[8];
-    s8 step;                /* 0x8 */
-    u8 unk9[0x759C - 9];
-    s32 picked;             /* 0x759C */
-    u8 unk75A0[0x7914 - 0x75A0];
-    s32 has[8][8];          /* 0x7914 */
-    s32 n[8];               /* 0x7A14 */
-} RowWork;
-
-/* Lists, per row, the entries (1-7) whose bit the system save's byte 8 + row has; all rows are first
-   emptied, and step 10 keeps them empty until something was picked.
-   File 2 only. */
-void build_row_entry_lists(RowWork *w) {
-    s32 i;
-    s32 k;
-    s32 n;
-    u8 bits;
-
-    for (i = 0; i < 8; i++) {
-        for (k = 0; k < 8; k++) {
-            w->has[i][k] = -1;
-        }
-        w->n[i] = 1;
-    }
-    if (w->step != 10 || w->picked != 0) {
-        for (i = 0; i < 8; i++) {
-            n = 0;
-            w->has[i][n++] = 0;
-            bits = gSystemSave[i + 8];
-            for (k = 1; k < 8; k++) {
-                if (bits & (1 << (k - 1))) {
-                    w->has[i][n] = k;
-                    n++;
-                }
-            }
-            w->n[i] = n;
-        }
-    }
-}
-
-typedef struct {
-    u8 unk0[0xC];
-    u8 first;               /* 0xC */
-    u8 unkD;                /* 0xD */
-} WheelState;
-
-void func_00545A70(WheelListWork *w);
-void request_bank_twelve_sound_by_event(s32 a);
-void func_0055B3B0(WheelState *s, WheelListWork *w);
 
 /* Starts the wheel moving to the new entry.
    File 2 only. */
@@ -2436,7 +4173,7 @@ s32 skip_empty_wheel_row(WheelState *s, WheelListWork *w) {
 
 /* Takes id out of row's picked list, closing the gap.
    File 2 only. */
-void remove_picked_id(PickWork *w, s32 row, s32 unused, s32 id) {
+static void remove_picked_id(PickWork *w, s32 row, s32 unused, s32 id) {
     s32 n = w->count[row];
     s32 *p;
     s32 i;
@@ -2459,15 +4196,12 @@ void remove_picked_id(PickWork *w, s32 row, s32 unused, s32 id) {
     }
 }
 
-extern f32 D_002491B4;          /* a turn of 0x10000 in radians */
-f32 flSin(f32 x);       /* sin */
-
+#pragma push
+#pragma optimization_level 4
 /* Moves each wheel entry a frame, eased by a sine: past the end it comes back round (forward at 680 to -40,
    back the other way); entries stop on their new place.
    File 2 only. */
 /* match: level 4, or the entry's element addresses are not kept in registers */
-#pragma push
-#pragma optimization_level 4
 void move_wheel_entries(WheelState *s, WheelListWork *w) {
     s32 i;
     s32 n;
@@ -2524,9 +4258,7 @@ void move_wheel_entries(WheelState *s, WheelListWork *w) {
 }
 #pragma pop
 
-extern s16 D_00569F72[][2];     /* D_00569F70's second column, addressed on its own */
-
-/* Sets wheel element n up (as func_00544FA0 for File 2's list screen): entries 0-8 hidden off the wheel's
+/* Sets wheel element n up (as CharScreen_PlacePictures for File 2's list screen): entries 0-8 hidden off the wheel's
    third place, 9-0x12 hidden on their own places, and the rest of its pieces shown or sized.
    File 2 only. */
 void setup_wheel_element(UiElem *e, s32 n) {
@@ -2614,12 +4346,12 @@ void setup_wheel_element(UiElem *e, s32 n) {
     }
 }
 
-/* Puts the wheel's n entries at their places from entry 0.
-   File 2 only. */
-/* match: level 4 with lifetimes off gives the original's registers in the two loops */
 #pragma push
 #pragma optimization_level 4
 #pragma opt_lifetimes off
+/* Puts the wheel's n entries at their places from entry 0.
+   File 2 only. */
+/* match: level 4 with lifetimes off gives the original's registers in the two loops */
 void place_wheel_entries(WheelState *s, WheelListWork *w) {
     s32 i;
     s32 j;
@@ -2658,9 +4390,7 @@ UiDef D_005692A0[9] = {
     { 1, 0, 0, 0, 0, 0, 60, 128, 336, 128, 56, 128 },
     { 1, 0, 0, 0, 0, 0, 60, 128, 392, 128, 56, 128 },
     { 1, 0, 0, 0, 0, 0, 60, 128, 448, 128, 56, 128 },
-};      /* the wheel's entry pictures, from entry 9 */
-extern UiDef D_00569E00[];
-extern u8 D_0056941C[];
+};
 SpriteBox D_0056A030[15] = {
     { 68, 76, 32, 32, 0xFFFFFFFFU, 64, 192, 32, 32 },
     { 540, 76, 32, 32, 0xFFFFFFFFU, 96, 192, 32, 32 },
@@ -2677,20 +4407,7 @@ SpriteBox D_0056A030[15] = {
     { 540, 108, 32, 232, 0xFFFFFFFFU, 32, 224, 32, 16 },
     { 100, 76, 440, 32, 0xFFFFFFFFU, 24, 192, 16, 32 },
     { 100, 340, 440, 32, 0xFFFFFFFFU, 24, 256, 16, 32 },
-};  /* the screen's 15 pieces */
-
-/* The choice screen's view of the screen work. */
-typedef struct {
-    u8 unk0[0xBC];
-    s32 rank[0x6A];         /* 0x00BC: per entry; 6 and up hides entry 0x39 and shifts two others */
-    s32 cur;                /* 0x0264 */
-    u8 unk268[0x998 - 0x268];
-    UiElem elems[0x80];     /* 0x0998: the screen's own */
-    UiElem choice[0x6B];    /* 0x2D98: the choice screen's */
-    u8 unk4BB0[0x845C - 0x4BB0];
-    s16 height[0x8C];       /* 0x845C: element 0x3E's start height by rank */
-    s32 unk8574;            /* 0x8574 */
-} RankWork;
+};
 
 /* Sets choice element 0x5F's picture for kind k from its definition, when that element is in use.
    File 2 only. */
@@ -2742,7 +4459,7 @@ UiDef D_00568C70[13] = {
 /* As setup_choice_rank_elements, for the screen's own elements (from D_00568C70): hides 0x23-0x3D, 0-0xC and
    0x24-0x3A, then sets 0x3E-0x62 and 0x63 up for the picked entry's rank.
    File 2 only. */
-void setup_rank_elements(RankWork *w) {
+void setup_rank_elements(SelectWork *w) {
     UiElem *e;
     s32 i;
     s32 k;
@@ -2764,7 +4481,7 @@ void setup_rank_elements(RankWork *w) {
             func_005518F0(e, &d[0x29], -1);
             e->used = 1;
         }
-        if (w->rank[w->cur] >= 6) {
+        if (w->file[w->cur] >= 6) {
             if (i == 0x3E) {
                 e->visible = 0;
             } else if (i == 0x3F) {
@@ -2781,14 +4498,14 @@ void setup_rank_elements(RankWork *w) {
     func_005518F0(e, &d[0x4D], -1);
     e->used = 1;
     e->visible = 1;
-    if (w->rank[w->cur] >= 6) {
+    if (w->file[w->cur] >= 6) {
         e->bx -= 0x50;
     }
     for (e = &w->elems[83], i = 83; i < 88; i++, e++) {
         e->visible = 0;
     }
-    w->elems[67].bh = w->height[w->rank[w->cur]];
-    w->unk8574 = 0;
+    w->elems[67].bh = w->itemBarHeight[w->file[w->cur]];
+    w->scroll = 0;
 }
 
 /* Sets the choice screen's elements 0x39-0x5D and 0x6A up for the picked entry's rank, and hides
@@ -2831,88 +4548,38 @@ void setup_choice_rank_elements(RankWork *w) {
     w->unk8574 = 0;
 }
 
-/* Fills the wheel's pictures, elements 9 on, from two entries before the picked one around to it, and
-   the one in the middle (element 19); hides elements 0-8.
-   File 2 only. */
-void fill_wheel_pictures(WheelState *s, WheelListWork *w) {
-    UiElem *e;
-    UiDef *d;
-    s32 i;
-    s32 first = s->first - 2;
-    s32 end;
-    s32 n = w->n;
-    s32 k;
-
-    end = n + 9;
-    if (first < 0) {
-        first += n;
-    }
-    e = &w->elems[9];
-    /* match: element 9 is hidden from the loop's condition; as a statement before the body the original's jump
-       to the end of the function and back is lost */
-    while (e->visible = 0, 1) {
-        for (i = 9; i < end; i++) {
-            /* match: the byte read as volatile, or it is read once before the loop */
-            if (w->unk759C != 0 && w->n - 1 == first && w->state == 10 && *(volatile u8 *)D_00308076 != 0) {
-                d = D_00569E00;
-            } else {
-                d = &D_005692A0[first + 9];
-            }
-            if (d->page == 0xFF) {
-                break;
-            }
-            e->page = d->page;
-            first++;
-            e->w = d->w;
-            e->h = d->h;
-            e->u0 = d->u0;
-            e->v0 = d->v0;
-            e->u1 = d->u1;
-            e->v1 = d->v1;
-            e++;
-            if (first >= n) {
-                first = 0;
-            }
-            k = i - 9;
-            w->place[k] = k;
-        }
-        w->elems[19].page = D_0056941C[0];
-        for (i = 0; i < 9; i++) {
-            w->elems[i].anim = 0;
-            w->elems[i].visible = 0;
-        }
-        return;
-    }
-}
-
-#ifdef NON_MATCHING   /* the float constants are loaded in another order and i and n - 1 swap registers */
+/* match: only -O4 hoists this function's constants and its last index as the original does. */
+#pragma push
+#pragma optimization_level 4
 /* Starts each wheel entry's move to the next place (back: the previous one): from and to on the wheel
    (680 around, entries 40 apart past the end), the step per frame, and whether it's a short one.
    File 2 only. */
 void func_0055B3B0(WheelState *s, WheelListWork *w) {
-    s32 i;
     s32 next;
+    s32 i;
+    s32 last;
     s32 n;
     f32 d;
 
     n = w->n;
+    last = n - 1;
     for (i = 0; i < n; i++) {
         if (w->back == 0) {
             next = w->place[i] + 1;
-            if (next > n - 1) {
+            if (next > last) {
                 next = 0;
             }
         } else {
             next = w->place[i] - 1;
             if (next < 0) {
-                next = n - 1;
+                next = last;
             }
         }
         w->from[i] = D_00569F70[w->place[i]][0];
         w->to[i] = D_00569F70[next][0];
         w->phase[i] = 0;
         if (w->back == 0) {
-            if (w->place[i] == n - 1) {
+            if (w->place[i] == last) {
                 d = (680.0f - w->from[i]) + (40.0f + w->to[i]);
                 w->wrapped = 1;
             } else {
@@ -2928,35 +4595,17 @@ void func_0055B3B0(WheelState *s, WheelListWork *w) {
             }
             w->step[i] = -1.0f * (2.0f * (d / 8.0f));
         }
-        if (d < 100.0f) {
-            w->near[i] = 1;
-        } else {
+        if (d >= 100.0f) {
             w->near[i] = 0;
+        } else {
+            w->near[i] = 1;
         }
         w->phaseStep[i] = 0x1000;
     }
     w->elems[24].visible = 0;
     w->elems[25].visible = 0;
 }
-#endif
-
-extern u8 D_00308075[];
-extern u8 D_00308078[];
-extern s16 D_00308080[];
-extern u8 D_00308088[];
-extern s16 D_0030808C[];
-/* The sum of the eight counters at 0x8B40. Static in the original (its callers keep registers over it); the
-   callers still in asm reach it at its address.
-   File 2 only. */
-static s32 func_00552060(u8 *w) {
-    s32 sum = 0;
-    s32 i;
-
-    for (i = 0; i < 8; i++) {
-        sum += ((PickWork *)w)->count[i];
-    }
-    return sum;
-}
+#pragma pop
 
 /* Steps the wheel off an entry that shouldn't stay picked (9 never moves; 8 only with picks): off one of
    the two entries the options name once their ids are gone, and off 6 while unkACF4 is set. 1 when it moved.
@@ -3005,13 +4654,7 @@ s32 step_wheel_off_entry(WheelState *s, WheelListWork *w) {
     return 0;
 }
 
-void draw_transition_panel_10(void);
-u32 rescache_lookup_current(s32 n);
-void begin_render_pass_once(void);
 s32 flReloadTexture(s32 n, s32 *handles);
-void set_blend_mode(s32 a, s32 b);
-void flSetRenderState(s32 cmd, u32 arg);
-s32 Sprite2D_DrawTexRectScreen();
 
 /* Draws D_0056A030's pieces (u1 and v1 given as sizes) with the resource cache's picture 0xC.
    File 2 only. */
@@ -3043,27 +4686,18 @@ void draw_screen_pieces(void) {
     }
 }
 
-extern u8 gOptionsMovieKind[];         /* movie kind (File 1's gOptionsMovieKind) */
 extern void *gAdxt[];      /* ADXT handles */
 char D_0056C4A0[] = "demo/opening.adx";       /* the music's file names */
 char D_0056C4C0[] = "demo/Staffroll.adx";
 char D_0056C4E0[] = "demo\\s400000a.adx";
 char D_0056C500[] = "demo\\s060103a.adx";
-void prepare_stream_channel_afs_start(s32 stream, s32 a, s32 name, s32 b);
-void func_0034E310(void);
-void func_0034DC50(s32 n);
-void Movie_PlayOpening(s32 english);
-s32 lookup_sound_archive_name(const char *name);
 void ADXT_EntryAfs(void *adxt, s32 patid, s32 fid);
-void restart_stream_backend(s32 n);
-void pause_ADXT_channel(s32 n);
-char *strcpy(char *dst, const char *src);
 
 /* Starts the music for kind (0 and 1 under the movie, 2 an ADX file picked by pick[1]'s language) and notes
    how in D_0024B084 (for finish_scene_when_movie_ends).
    File 2 only. */
 void start_scene_music(s32 kind, s8 *pick) {
-    char path[0x80];
+    char path[128];
     s32 id;
 
     gOptionsMovieKind[0] = 2;
@@ -3076,9 +4710,9 @@ void start_scene_music(s32 kind, s8 *pick) {
     case 1:
         if (pick[1] == 1) {
             prepare_stream_channel_afs_start(0, 0, (s32)D_0056C4C0, 0);
-            func_0034DC50(0);
+            func_34DC50(0);
         } else {
-            func_0034DC50(pick[3] + 1);
+            func_34DC50(pick[3] + 1);
         }
         D_0024B084 = 2;
         break;
@@ -3102,25 +4736,19 @@ void start_scene_music(s32 kind, s8 *pick) {
     }
 }
 
-extern s32 D_003063E8[];        /* the pad: held, and (D_003063F8) repeating */
-extern s32 gMenuPad[];
-extern u16 D_003063F8[];
-extern u8 gSaveJustLoaded[];
-extern u8 D_00308092[];
-void func_001C2A50();
 s32 func_001C2E20(void);
 void draw_screen_pieces(void);
 
-#ifdef NON_MATCHING   /* the button combination loads in the other order; the step takes another register */
 /* The pick screen's task step: fades in, runs func_001C2A50 until func_001C2E20 is done, then leaves (or, with
-   gSaveJustLoaded set, sets D_00308092 and the task's unk70).
+   gSaveJustLoaded set, sets D_00308092 and the task's launch flag, as the select screen does to start a game).
    File 2 only. */
 void func_0055BC70(u8 *task) {
     ScreenWork *w = D_0024B080;
 
     w->held = D_003063E8[0];
-    w->pressed = gMenuPad[0];
-    w->nav = D_003063F8[0] | w->pressed;
+    w->pressed = gMenuPad.pressed;
+    /* match: the repeat word is read as 16 bits */
+    w->nav = (u16)D_003063F8[0] | w->pressed;
     switch (w->step) {
     default:
         return;
@@ -3133,7 +4761,7 @@ void func_0055BC70(u8 *task) {
         break;
     case 1:
         if (--w->wait == 0) {
-            func_001C2A50();
+            func_001C2A50(3, 2);
             w->step++;
         }
         break;
@@ -3158,44 +4786,33 @@ void func_0055BC70(u8 *task) {
             } else {
                 gSaveJustLoaded[0] = 0;
                 D_00308092[0] = 1;
-                *(s32 *)(task + 0x70) = 1;
+                ((TitleWork *)task)->launch = 1;
             }
         }
         break;
     }
 }
-#endif
-
-extern u16 gOptionsScenario[];        /* the stage */
-extern s32 D_0024B088;
-extern char D_0056C520[], D_0056C538[];
-s32 func_0034E4B0(u16 stage);
-void load_scenario_movie_archive(void);
-void load_scenario_env_archive(s32 scenario);
-void func_0034D220(void);
-u32 strlen(const char *s);
-char *strcat(char *dst, const char *src);
 
 /* Starts a recorded scene (rec: stage, two numbers, a letter; stage -1: none, -1): early stages play their
    music (start_scene_music), later ones show the line's message (stage 6's 9-2 and 10 add a second) and its voice
    file.
    File 2 only. */
 s32 start_recorded_scene(s8 *rec) {
-    char path[0x80];
+    char path[128];
     s32 id;
 
     D_0024B088 = 0;
     if (rec[0] == -1) {
         return -1;
     }
-    gOptionsScenario[0] = rec[0];
-    if (func_0034E4B0(gOptionsScenario[0]) == -1 || gOptionsScenario[0] < 6) {
-        start_scene_music(gOptionsScenario[0], rec);
+    D_003137BA[0] = rec[0];
+    if (func_0034E4B0(D_003137BA[0]) == -1 || D_003137BA[0] < 6) {
+        start_scene_music(D_003137BA[0], rec);
         return 0;
     }
     load_scenario_movie_archive();
-    load_scenario_env_archive(gOptionsScenario[0]);
-    if (gOptionsScenario[0] == 6 && rec[1] == 9 && rec[2] == 2) {
+    load_scenario_env_archive(D_003137BA[0]);
+    if (D_003137BA[0] == 6 && rec[1] == 9 && rec[2] == 2) {
         gGame.msgCount = 2;
         gGame.msgs[0][0] = rec[1];
         gGame.msgs[0][1] = rec[2];
@@ -3203,7 +4820,7 @@ s32 start_recorded_scene(s8 *rec) {
         gGame.msgs[1][0] = 0x17;
         gGame.msgs[1][1] = 0;
         gGame.msgs[1][2] = rec[3];
-    } else if (gOptionsScenario[0] == 6 && rec[1] == 10) {
+    } else if (D_003137BA[0] == 6 && rec[1] == 10) {
         gGame.msgCount = 2;
         gGame.msgs[0][0] = rec[1];
         gGame.msgs[0][1] = rec[2];
@@ -3219,7 +4836,7 @@ s32 start_recorded_scene(s8 *rec) {
     }
     gOptions.inGame = 1;
     gOptionsMovieKind[0] = 1;
-    func_0034D220();
+    func_34D220();
     D_0024B084 = 0;
     sprintf(path, D_0056C520, rec[0], rec[1], rec[2]);
     {
@@ -3263,46 +4880,6 @@ s32 finish_scene_when_movie_ends(void) {
     return 0;
 }
 
-extern u32 D_00311D40[];
-
-/* Flag n of D_00311D40. Static, as func_005520A0: func_00552160 keeps values in registers over both.
-   File 2 only. */
-static u32 func_00552120(s32 n) {
-    u32 w = D_00311D40[n >> 5];
-
-    return w & (1 << (n % 32));
-}
-
-/* Empties the pick lists and, unless step 0xA with nothing, lists the opened entries. Static: rebuild_pick_lists
-   keeps its mode in t4 over it.
-   File 2 only. */
-static void func_00552160(PickWork *w) {
-    UnlockWork *u = (UnlockWork *)w;
-    s32 i;
-    s32 j;
-    s32 n;
-
-    for (i = 0; i < 8; i++) {
-        for (j = 0; j < 32; j++) {
-            w->list[0][i * 0x20 + j] = -1;   /* match: the lists indexed as one array */
-        }
-        w->count[i] = 0;
-    }
-    u->nOpen = 0;
-    if (u->step != 0xA || u->unk759C != 0) {
-        UnlockFile *files = D_0035A080;
-
-        for (i = 0; i < 128; i++) {
-            if (func_00552120(i) != 0) {
-                n = files[i].unk2[0];            /* match: read before the stores */
-                u->open[u->nOpen] = i;
-                u->nOpen++;
-                func_005520A0(w, n, i);
-            }
-        }
-    }
-}
-
 /* The list screen's rows and counts (views of the screen work). */
 typedef struct {
     u8 unk0[0x759C];
@@ -3314,13 +4891,6 @@ typedef struct {
     u8 unk8B84[0xACF4 - 0x8B84];
     s32 unkACF4;            /* 0xACF4 */
 } RowsWork;
-
-extern u8 D_00308076[];
-extern u8 D_00308078[];
-extern s16 D_00308080[];
-extern u8 D_00308088[];
-extern s16 D_0030808C[];
-extern s16 D_0030808E[];
 
 /* Eight rows, and one more for the picked entries' total when there are any.
    File 2 only. */
@@ -3389,38 +4959,8 @@ void rebuild_pick_lists(PickWork *w, s32 mode) {
     }
 }
 
-/* The records screen's view of the screen work (D_0023BE40). */
-typedef struct {
-    u8 unk0;
-    u8 step;                /* 0x1 */
-    u8 unk2[2];
-    u16 pick;               /* 0x4 */
-    u16 unk6;
-    u16 unk8;
-    u8 unkA[0x160 - 0xA];
-    s32 count;              /* 0x160 */
-    u8 unk164[0x178 - 0x164];
-    f32 knob;               /* 0x178 */
-    f32 per;                /* 0x17C */
-    u8 unk180[0x1A8 - 0x180];
-    s32 unk1A8;
-    s32 unk1AC;
-    s32 list[0xB];          /* 0x1B0: the player's opened entries */
-    s32 nList;              /* 0x1DC */
-    s32 unk1E0;
-    s32 unk1E4;
-    u8 unk1E8[4];
-    s32 nRows;              /* 0x1EC */
-    s32 unk1F0;
-    s32 unk1F4;
-    u8 unk1F8[4];
-    s32 rows[0x104];        /* 0x1FC: the items listed */
-    u8 unk60C[4];
-    s32 unk610;
-    s32 unk614;
-} RecordWork;
 
-#define RW ((RecordWork *)D_0023BE40)
+#define RW (&D_0023BE40->record)
 
 /* A player's entries in the system save: bits from 0xA28. */
 typedef struct {
@@ -3438,32 +4978,16 @@ Item12 D_0056B170[9] = {
     { { 37, 0, 272, 418, 18, 16 } },
     { { 0, 1, 160, 176, 320, 32 } },
     { { 0, 1, 160, 216, 320, 32 } },
-};     /* the records menu's boxes */
-extern s16 D_0056B130[][2];     /* its lines' places */
-extern s16 D_0056B148[];
-extern s16 D_0056B14A[];
-extern u32 D_002496B0;
+};
 char **get_character_log_menu_text(void);
-s32 func_00561230(s32 a);
 s32 fill_player_records_menu(s32 a);
 s32 fill_character_records_menu(s32 id, s32 entry, s32 player);
 s32 fill_character_entries_menu(s32 id, s32 player);
 s32 func_00561E20(s32 id, s32 player);
-void return_to_main_menu();
-void set_text_no_shadow(s32 a);
-void load_font_and_start_text_list(s32 a);
-void draw_scrolling_menu_background(void);
 s32 list_opened_entries(s32 player);
 void fill_picked_list(RecordWork *w, u32 kind, s32 b);
-void func_00562A20(void *p, u16 pad, u16 hold, s32 how);
 void draw_records_menu(void);
-void func_005638A0(void);
 
-extern char D_0056CA90[][0x100];    /* the menu's text lines */
-extern char D_0056CB90[];           /* line 1 */
-extern char D_0056CC90[];           /* line 2 */
-extern char D_0056C8C8[];           /* formats */
-extern char D_0056C8D0[];
 char D_0056C8D8[] = "<c3>%s %s<c0>";
 char D_0056C8F0[] = "    %4d%s/%4d%s";
 char D_0056C900[] = "KEVIN =%4d%s  MARK  =%4d%s  JIM   =%4d%s";
@@ -3474,31 +4998,12 @@ char D_0056C9A8[] = "    %7d%s";
 char D_0056C9B8[] = "    %d%s";
 char D_0056C9D0[] = "<c3>%s %s<c0>\x81@\x81@\x81@\x81@%d\x81\x93";
 char D_0056C9F0[] = "<c3>%s %s<c0>        %d%%";
-extern char D_0056CA10[];
-extern char D_0056CA18[];
-extern char D_0056CA20[];
-extern u8 D_00312758[];             /* per player (0x964 apart): the entries' opened bits */
-extern u8 D_003137DD[];
-extern s32 *D_0056B870[];           /* per character, the items listed under it (-1 ends) */
 char **get_character_log_scenario_text(void);
 char **get_character_log_battle_text(void);
 char **get_character_log_achievement_text(void);
-char **get_character_log_sp_item_text(void);
-char *func_001C1EC0(s32 id);
-char *func_001C1EF0(s32 id);
-char *get_message_table_entry_text(s32 i);
-char *decode_event_list_text(s32 id, s32 i);
-u8 func_00350CE0(u8 id);
-void func_00350A70(u8 player, u8 *out);
 
 /* The system save keeps a block per player (0x964 apart) with a table per character (0x90 apart); each
    column of it has its own symbol. */
-extern u8 D_00311E18[];
-extern u8 D_00311E20[];
-extern u8 D_00311E28[];
-extern u8 D_00311E38[];
-extern u8 D_00311E98[];
-extern u8 D_00311EA0[];
 
 /* A column's value for the function's player, id and entry. */
 #define PERCHAR(type, base) (((type *)((base) + player * 0x964 + id * 0x90))[entry])
@@ -3508,14 +5013,6 @@ typedef struct {
     u8 unk0[0x118];
     u16 count[9][4];
 } CharTable;
-
-/* A player's record counts in the system save (0x964 apart). */
-typedef struct {
-    u16 count[6];
-    u8 unkC[0x964 - 0xC];
-} PlayCounts;
-
-extern PlayCounts D_0031274C[];
 
 #define CAP9999(n) ((n) > 9999 ? 9999 : (n))
 
@@ -3537,6 +5034,84 @@ static inline u32 HasBit(u32 w, s32 i) {
     return w & (1 << (i % 32));
 }
 
+/* Fills the menu with the player's play time, the points held, nine shares of the counts, the distance, two values
+   the records screen keeps and five shares of the shots; how many lines.
+   File 2 only. */
+s32 func_00561230(s32 player) {
+    u8 pct[9];
+    s32 line;
+    char **msg;
+    u32 t;
+    s32 h;
+    s32 m;
+    u32 money;
+    f32 dist;
+
+    msg = get_character_log_basic_text();
+    memset(D_0056CA90, 0, 0x40000);
+    line = 0;
+    strcpy(D_0056CA90[line], msg[0]);
+    strcpy(D_0056CA90[line + 1], msg[1]);
+    t = *(u32 *)(D_00311E10 + player * 0x964);
+    t = t > 0x405F7DFFU ? 0x405F7DFF : t;
+    h = (s32)t / 108000;
+    m = (s32)(t - h * 108000) / 1800;
+    sprintf(D_0056CA90[line + 2], D_0056C730, h, msg[8], m, msg[9]);
+    strcpy(D_0056CA90[line + 4], msg[2]);
+    money = *(u32 *)gSystemSave;
+    money = money > 999999999U ? 999999999 : money;
+    sprintf(D_0056CA90[line + 5], D_0056C740, money, msg[10]);
+    strcpy(D_0056CA90[line + 7], msg[3]);
+    func_350920(player, pct);
+    if (D_003137DD[0] == 0) {
+        sprintf(D_0056CA90[line + 8], D_0056C750, pct[0], pct[1], pct[2]);
+        sprintf(D_0056CA90[line + 9], D_0056C790, pct[3], pct[4], pct[5]);
+        line += 10;
+        sprintf(D_0056CA90[line], D_0056C7D0, pct[6], pct[7], msg[17], pct[8]);
+    } else {
+        sprintf(D_0056CA90[line + 8], D_0056C800, pct[0], pct[1], pct[2]);
+        sprintf(D_0056CA90[line + 9], D_0056C840, pct[3], pct[4], pct[5]);
+        line += 10;
+        sprintf(D_0056CA90[line], D_0056C880, pct[6], pct[7], msg[17], pct[8]);
+    }
+    strcpy(D_0056CA90[line + 2], msg[4]);
+    dist = (f32)*(s32 *)(D_00311E14 + player * 0x964) / (f32)100000;
+    if (dist > 9999.999f) {
+        dist = 9999.999f;
+    }
+    sprintf(D_0056CA90[line + 3], D_0056C8B0, dist, msg[11]);
+    strcpy(D_0056CA90[line + 5], msg[5]);
+    if (D_003137DD[0] == 0) {
+        sprintf(D_0056CA90[line + 6], D_0056C8B8, RW->unk198[player]);
+    } else {
+        sprintf(D_0056CA90[line + 6], D_0056C8C0, RW->unk198[player]);
+    }
+    strcpy(D_0056CA90[line + 8], msg[6]);
+    func_350770(player, pct);
+    if (D_003137DD[0] == 0) {
+        sprintf(D_0056CA90[line + 9], D_0056C8C8, msg[12], pct[0]);
+        sprintf(D_0056CA90[line + 10], D_0056C8C8, msg[13], pct[1]);
+        sprintf(D_0056CA90[line + 11], D_0056C8C8, msg[14], pct[2]);
+        sprintf(D_0056CA90[line + 12], D_0056C8C8, msg[15], pct[3]);
+        line += 13;
+        sprintf(D_0056CA90[line], D_0056C8C8, msg[16], pct[4]);
+    } else {
+        sprintf(D_0056CA90[line + 9], D_0056C8D0, msg[12], pct[0]);
+        sprintf(D_0056CA90[line + 10], D_0056C8D0, msg[13], pct[1]);
+        sprintf(D_0056CA90[line + 11], D_0056C8D0, msg[14], pct[2]);
+        sprintf(D_0056CA90[line + 12], D_0056C8D0, msg[15], pct[3]);
+        line += 13;
+        sprintf(D_0056CA90[line], D_0056C8D0, msg[16], pct[4]);
+    }
+    strcpy(D_0056CA90[line + 2], msg[7]);
+    if (D_003137DD[0] == 0) {
+        sprintf(D_0056CA90[line + 3], D_0056C8B8, RW->unk1A0[player]);
+    } else {
+        sprintf(D_0056CA90[line + 3], D_0056C8C0, RW->unk1A0[player]);
+    }
+    return line + 5;
+}
+
 /* match: the records menu functions down to the reset below are compiled at level 4 to match. */
 #pragma optimization_level 4
 
@@ -3553,9 +5128,9 @@ s32 fill_character_records_menu(s32 id, s32 entry, s32 player) {
     msg = get_character_log_scenario_text();
     memset(D_0056CA90, 0, 0x40000);
     strcpy(D_0056CA90[0], msg[0]);
-    sprintf(D_0056CA90[1], D_0056C8D8, func_001C1EC0(id), func_001C1EF0(id));
+    sprintf(D_0056CA90[1], D_0056C8D8, func_1C1EC0(id), func_1C1EF0(id));
     strcpy(D_0056CA90[2], msg[1]);
-    h = CAP9999(PERCHAR(u16, D_00311E20));
+    h = CAP9999(PERCHAR(u16, (u8 *)D_00311E20));
     m = CAP9999(PERCHAR(u16, D_00311E18));
     sprintf(D_0056CA90[3], D_0056C8F0, h, msg[7], m, msg[7]);
     strcpy(D_0056CA90[5], msg[2]);
@@ -3604,12 +5179,12 @@ s32 fill_character_entries_menu(s32 id, s32 player) {
     strcpy(D_0056CA90[0], title[0]);
     n++;
     if (D_003137DD[0] == 0) {
-        a = func_001C1EC0(id);
-        b = func_001C1EF0(id);
+        a = func_1C1EC0(id);
+        b = func_1C1EF0(id);
         sprintf(D_0056CA90[n], D_0056C9D0, a, b, func_00350CE0(id));
     } else {
-        a = func_001C1EC0(id);
-        b = func_001C1EF0(id);
+        a = func_1C1EC0(id);
+        b = func_1C1EF0(id);
         sprintf(D_0056CA90[n], D_0056C9F0, a, b, func_00350CE0(id));
     }
     if (HasBit(((u32 (*)[0x259])D_00312758)[player][id >> 5], id)) {
@@ -3625,21 +5200,21 @@ s32 fill_character_entries_menu(s32 id, s32 player) {
     return n + 1;
 }
 
-#ifdef NON_MATCHING   /* 7 instructions differ: two registers swapped in the second pass */
 /* Fills the menu with the opened items of character id's range and those listed under it, and picks them
    into the work's rows; how many lines.
    File 2 only. */
 s32 func_00561E20(s32 id, s32 player) {
+    s32 first;
+    s32 i;
+    s32 *only;
+    s32 **row;
+    s32 n;
+    char **title;
+    s32 k;
+    s32 g;
     char *a;
     s32 *p;
-    s32 *only;
-    char **title;
-    s32 first;
     s32 base;
-    s32 n;
-    s32 g;
-    s32 i;
-    s32 k;
 
     memset(D_0056CA90, 0, 0x40000);
     title = get_character_log_sp_item_text();
@@ -3649,8 +5224,8 @@ s32 func_00561E20(s32 id, s32 player) {
     }
     n = 0;
     strcpy(D_0056CA90[0], title[0]);
-    a = func_001C1EC0(id);
-    sprintf(D_0056CB90, D_0056C8D8, a, func_001C1EF0(id));
+    a = func_1C1EC0(id);
+    sprintf(D_0056CB90, D_0056C8D8, a, func_1C1EF0(id));
     k = id - 1;
     if (k < 0) {
         k = 0;
@@ -3664,8 +5239,9 @@ s32 func_00561E20(s32 id, s32 player) {
             RW->rows[RW->nRows++] = i;
         }
     }
+    row = &D_0056B870[id];  /* match: a local, and this order of declarations: together they give the saved registers */
     for (g = 0; g < 8; g++) {
-        only = D_0056B870[id];
+        only = *row;
         base = g * 20;
         for (i = base; i < base + 20; i++) {
             if (((SaveBits *)gSystemSave)->got[i / 32] & (1 << (i % 32))) {
@@ -3682,9 +5258,8 @@ s32 func_00561E20(s32 id, s32 player) {
     }
     return n;
 }
-#endif
 
-/* Fills the menu with the player's record counts and the four values of func_00350A70; how many lines.
+/* Fills the menu with the player's record counts and the four values of func_350A70; how many lines.
    File 2 only. */
 s32 fill_player_records_menu(s32 player) {
     u8 got[4];
@@ -3698,7 +5273,7 @@ s32 fill_player_records_menu(s32 player) {
     strcpy(D_0056CA90[line + 1], msg[1]);
     sprintf(D_0056CA90[line + 2], D_0056CA18, CAP9999(D_0031274C[player].count[0]), msg[7]);
     strcpy(D_0056CA90[line + 4], msg[2]);
-    func_00350A70(player, got);
+    func_350A70(player, got);
     if (D_003137DD[0] == 0) {
         sprintf(D_0056CA90[line + 5], D_0056C8C8, msg[8], got[0]);
         sprintf(D_0056CA90[line + 6], D_0056C8C8, msg[9], got[1]);
@@ -3826,7 +5401,7 @@ void func_005627B0(void *p, u16 pad, u16 hold) {
                 RW->unk1E0 = 0;
                 RW->unk1E4 = 0;
                 RW->step = 2;
-                fill_picked_list((RecordWork *)D_0023BE40, RW->unk6, 1);
+                fill_picked_list(&D_0023BE40->record, RW->unk6, 1);
                 unregister_render_callback(draw_records_menu);
                 register_unique_render_callback_up(func_005638A0);
                 break;
@@ -3835,7 +5410,7 @@ void func_005627B0(void *p, u16 pad, u16 hold) {
                 RW->unk1E0 = 0;
                 RW->unk1E4 = 0;
                 RW->step = 3;
-                fill_picked_list((RecordWork *)D_0023BE40, RW->unk6, 0);
+                fill_picked_list(&D_0023BE40->record, RW->unk6, 0);
                 unregister_render_callback(draw_records_menu);
                 register_unique_render_callback_up(func_005638A0);
                 break;
@@ -3860,6 +5435,195 @@ void func_005627B0(void *p, u16 pad, u16 hold) {
         break;
     }
 }
+
+#ifdef NON_MATCHING   /* first draft (six-sweep s4; landed by big-noc): 384 instructions for 373; the two "fill again"
+   tails are written with two labels. Left: the original fills branch delay slots with the next call's argument and
+   keeps the pad in a1/a2 through cases 3 to 5 */
+/* A records list's controls, by the page it is on (RW->unk6): pages 0 to 2 are the lists (left and right change the
+   page, up and down scroll or move the cursor, the confirm button opens the picked character's pages), pages 3 and 4
+   are a character's records and entries, page 5 the entries' own list. Cancel goes back a level.
+   File 2 only. */
+void func_00562A20(void *p, u16 pad, u16 hold, s32 how) {
+    s32 keys;
+    s32 cursor;
+    s32 top;
+
+    switch (RW->unk6) {
+    case 0:
+    case 1:
+    case 2:
+        if (pad & 0x10) {
+            RW->step = 1;
+            request_bank_twelve_sound_by_event(1);
+            unregister_render_callback(func_005638A0);
+            register_unique_render_callback_up(draw_records_menu);
+        }
+        if (pad & 0x20) {
+            if (RW->unk6 == 2) {
+                RW->unk1A8 = RW->list[RW->unk1E4 + RW->unk1E0];
+                if (RW->unk1A8 != -1) {
+                    request_bank_twelve_sound_by_event(4);
+                    RW->unk6 = 3;
+                    RW->unk1AC = 1;
+                    goto refill;
+                }
+            }
+        }
+        if (pad & 0x400) {
+            request_bank_twelve_sound_by_event(2);
+            RW->unk6++;
+            if (RW->unk6 >= 3) {
+                RW->unk6 = 0;
+            }
+        } else if (pad & 0x800) {
+            request_bank_twelve_sound_by_event(2);
+            if (RW->unk6 == 0) {
+                RW->unk6 = 2;
+            } else {
+                RW->unk6--;
+            }
+        } else {
+        if (RW->unk6 == 2) {
+            keys = pad | hold;
+            if (keys & 1) {
+                if (RW->unk1E0 > 0) {
+                    RW->unk1E0--;
+                    request_bank_twelve_sound_by_event(2);
+                    return;
+                }
+                if (RW->unk1E4 != 0 && RW->unk1E0 == 0) {
+                    RW->unk1E4--;
+                    request_bank_twelve_sound_by_event(2);
+                    return;
+                }
+            }
+            if (keys & 2) {
+                if (RW->unk1E4 + RW->unk1E0 < RW->nList - 1) {
+                    if (RW->unk1E0 == 4) {
+                        RW->unk1E4++;
+                    } else {
+                        RW->unk1E0++;
+                    }
+                    request_bank_twelve_sound_by_event(2);
+                    return;
+                }
+            }
+        } else {
+            keys = pad | hold;
+            if ((keys & 1) && RW->unk8 > 0) {
+                request_bank_twelve_sound_by_event(2);
+                RW->unk8--;
+                return;
+            }
+            if ((keys & 2) && RW->unk8 + 0xD < RW->count) {
+                request_bank_twelve_sound_by_event(2);
+                RW->unk8++;
+                return;
+            }
+        }
+        return;
+        }
+    refill:
+        fill_picked_list(RW, RW->unk6, how);
+        RW->unk8 = 0;
+        break;
+    case 3:
+        if (pad & 0x400) {
+            request_bank_twelve_sound_by_event(2);
+            RW->unk1AC++;
+            RW->unk1AC &= 3;
+            goto refill2;
+        }
+        if (pad & 0x800) {
+            request_bank_twelve_sound_by_event(2);
+            RW->unk1AC--;
+            RW->unk1AC &= 3;
+            goto refill2;
+        }
+    case 4:
+        if (pad & 0x10) {
+            request_bank_twelve_sound_by_event(1);
+            RW->unk6 = 2;
+            goto refill2;
+        }
+        if (pad & 0x200) {
+            request_bank_twelve_sound_by_event(4);
+            if (RW->unk6 == 5) {
+                RW->unk6 = 3;
+            } else if (RW->unk1A8 >= 6) {
+                if (RW->unk6 == 4) {
+                    RW->unk6 = 3;
+                } else {
+                    RW->unk6 = 4;
+                }
+            } else {
+                RW->unk6++;
+            }
+            goto refill2;
+        }
+        keys = pad | hold;
+        if ((keys & 1) && RW->unk8 > 0) {
+            request_bank_twelve_sound_by_event(2);
+            RW->unk8--;
+            return;
+        }
+        if ((keys & 2) && RW->unk8 + 0xD < RW->count) {
+            request_bank_twelve_sound_by_event(2);
+            RW->unk8++;
+            return;
+        }
+        return;
+    refill2:
+        fill_picked_list(RW, RW->unk6, how);
+        RW->unk8 = 0;
+        break;
+    case 5:
+        if (pad & 0x10) {
+            request_bank_twelve_sound_by_event(1);
+            RW->unk6 = 2;
+            goto refill2;
+        }
+        if (pad & 0x200) {
+            request_bank_twelve_sound_by_event(4);
+            if (RW->unk6 == 5) {
+                RW->unk6 = 3;
+            } else {
+                RW->unk6++;
+            }
+            goto refill2;
+        }
+        keys = pad | hold;
+        if (keys & 1) {
+            cursor = RW->unk1F0;
+            top = RW->unk1F4;
+            if (cursor != 0) {
+                RW->unk1F0 = cursor - 1;
+            } else if (top != 0) {
+                RW->unk1F4 = top - 1;
+            }
+            if (cursor != RW->unk1F0 || top != RW->unk1F4) {
+                request_bank_twelve_sound_by_event(2);
+                return;
+            }
+        }
+        if (keys & 2) {
+            cursor = RW->unk1F0;
+            top = RW->unk1F4;
+            if (cursor + top < RW->nRows - 1) {
+                if (cursor < 5) {
+                    RW->unk1F0 = cursor + 1;
+                } else {
+                    RW->unk1F4 = top + 1;
+                }
+            }
+            if (cursor != RW->unk1F0 || top != RW->unk1F4) {
+                request_bank_twelve_sound_by_event(2);
+            }
+        }
+        break;
+    }
+}
+#endif
 
 /* The records menu drawn: its boxes, the picked line lit, title and prompts.
    File 2 only. */
@@ -3899,75 +5663,337 @@ void draw_records_menu(void) {
     draw_text_at_cursor(msg[6]);
 }
 
-typedef struct {
-    u8 unk0[0xE];
-    u8 cursor;              /* 0xE */
-    u8 count;               /* 0xF: entries in the list */
-} ModeListTask;
+#ifdef NON_MATCHING   /* first draft (six-sweep s3, fable-6, fable-hard; landed by big-noc) */
+/* The records list's last page drawn: its boxes, the title, the two prompts, six lines of the list from the top shown,
+   the picked entry's text and the scroll knob.
+   File 2 only. */
+void func_00563450(RecordWork *w) {
+    MenuText box;
+    char **msg;
+    s32 i;
+    s32 x;
+    s32 y;
+    s32 ty;
+    s32 first;
+    s32 n;
+    s32 id;
+    s32 width;
+    s16 down;
 
-typedef struct {
-    u8 unk0[8];
-    s8 screen;              /* 0x8 */
-    s8 step;                /* 0x9 */
-    u8 unkA[4];
-    u16 pressed;            /* 0xE */
-    u16 nav;                /* 0x10: pressed or repeating */
-    u8 unk12[0x24 - 0x12];
-    s32 wait;               /* 0x24 */
-    s32 confirmed;          /* 0x28 */
-    u8 unk2C[0x998 - 0x2C];
-    UiElem elems[0x108];    /* 0x998 */
-    u8 unk53D8[0x7A34 - 0x53D8];
-    s32 anim[0x14];         /* 0x7A34 */
-    u8 unk7A84[0xACEC - 0x7A84];
-    s32 unkACEC;            /* 0xACEC */
-    s32 unkACF0;            /* 0xACF0 */
-    s32 unkACF4;
-    s32 unkACF8;            /* 0xACF8 */
-} ModeListWork;
+    func_0054BFF0((Item12 *)D_0056B440, 24, -1);
+    func_0054BFF0((Item12 *)&D_0056B440[25], 3, -1);
+    set_active_font_draw_order(-2);
+    set_active_font_palette_index(0);
+    set_active_font_packed_rgba(0x80808080);
+    msg = get_character_log_menu_text();
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x18);
+    set_active_font_palette_index(0);
+    set_active_font_packed_rgba(0x80808080);
+    i = RW->pick;
+    width = measure_text_width(msg[i + 1]);
+    set_active_font_cursor_xy((0x280 - width * 12) / 2, D_0056B130[i + 12][1]);
+    draw_text_at_cursor(msg[i + 1]);
+    set_font_square_size(0x12);
+    x = D_002496C8[0][0];
+    y = D_002496C8[0][1];
+    box = D_0056B440[24];
+    box.x = x - 0x14;
+    box.y = y + 1;
+    func_0054BFF0((Item12 *)&box, 1, -1);
+    set_active_font_cursor_xy(x, y);
+    draw_text_at_cursor(msg[10]);
+    x = D_002496C8[1][0];
+    y = D_002496C8[1][1];
+    box = D_0056B1E0[31];
+    box.x = x - 0x14;
+    box.y = y + 1;
+    func_0054BFF0((Item12 *)&box, 1, -1);
+    set_active_font_cursor_xy(x, y);
+    draw_text_at_cursor(msg[5]);
+    set_font_square_size(0x14);
+    ty = 0x86;
+    set_active_font_cursor_xy(0x28, ty);
+    set_active_font_packed_rgba(0x80808080);
+    draw_text_with_colour_tags(D_0056CA90[0], 0x28, ty, 0x14);
+    set_active_font_cursor_xy(0x28, 0x9A);
+    draw_text_with_colour_tags(D_0056CA90[1], 0x28, 0x9A, 0x14);
+    ty += 0x28;
+    first = w->unk1F4 + 2;
+    for (x = 0; x < 6; x++) {
+        y = first + x;
+        if (!(y < w->count)) {
+            break;
+        }
+        set_active_font_cursor_xy(0x28, ty);
+        if (x == w->unk1F0) {
+            set_active_font_packed_rgba(0x80008000);
+        } else {
+            set_active_font_packed_rgba(0x80808080);
+        }
+        draw_text_with_colour_tags(D_0056CA90[y], 0x28, ty, 0x14);
+        ty += 0x14;
+    }
+    for (; x < 6; x++) {
+        ty += 0x14;
+    }
+    set_active_font_packed_rgba(0x80808080);
+    if (w->unk1F0 + w->unk1F4 < w->nRows) {
+        id = RW->rows[w->unk1F0 + w->unk1F4];
+        if (id != -1) {
+            set_active_font_cursor_xy(0x28, ty + 0x1E);
+            draw_text_at_cursor(get_message_string_second(id));
+        }
+    }
+    box = D_0056B440[28];
+    n = (s32)RW->knob;
+    if (n >= 0) {
+        down = (f32)RW->unk1F4 * RW->per;
+        box.y = box.y + down;
+        box.h = 0x10;
+        for (;;) {
+            func_0054BFF0((Item12 *)&box, 1, -1);
+            if (n - 0x10 <= 0) {
+                if (n <= 0) {
+                    break;
+                }
+                box.h = n;
+                n = 0;
+            } else {
+                n -= 0x10;
+            }
+            box.y += 0x10;
+        }
+    }
+}
+#endif
+
+#ifdef NON_MATCHING   /* first draft (six-sweep s4; landed by big-noc): 679 of 679 instructions; saved registers (the
+   knob's length, the two box member addresses, the title's index and line) and three temporaries in the picture loop */
+/* The record lists drawn: the frame, the tabs with the picked one lit, the scroll bar, the title, the prompts for
+   the page, then the page's lines (the character list as pictures, the other pages as text) and the tabs' names.
+   File 2 only. */
+void func_005638A0(void) {
+    MenuText box;
+    RecordWork *w;
+    s32 top;
+    char **msg;
+    char **title;
+    char **names;
+    s32 i;
+    s32 n;
+    s32 x;
+    s32 y;
+    s32 ty;
+    s32 first;
+    s32 width;
+    s32 page;
+
+    w = RW;
+    if (w->unk6 == 5) {
+        func_00563450(w);
+        return;
+    }
+    func_0054BFF0((Item12 *)D_0056B1E0, 15, -1);
+    if (!((w->step == 2 || w->step == 3) && w->unk6 >= 4)) {
+        if ((w->step == 2 || w->step == 3) && w->unk6 == 3) {
+            func_0054BFF0((Item12 *)&D_0056B1E0[42], 4, -1);
+            n = RW->unk1AC;
+            if (n >= 4) {
+                n = 3;
+            }
+            for (i = 0; i < 4; i++) {
+                if (i == n) {
+                    box = D_0056B1E0[46 + i];
+                    func_0054BFF0((Item12 *)&box, 1, D_002496B4);
+                }
+            }
+        } else {
+            func_0054BFF0((Item12 *)&D_0056B1E0[16], 3, -1);
+            n = RW->unk6;
+            if (n >= 3) {
+                n = 2;
+            }
+            for (i = 0; i < 3; i++) {
+                if (i == n) {
+                    box = D_0056B1E0[21 + i];
+                    func_0054BFF0((Item12 *)&box, 1, D_002496B4);
+                }
+            }
+        }
+    }
+    if (RW->unk6 < 3) {
+        func_0054BFF0((Item12 *)&D_0056B1E0[30], 5, -1);
+    } else {
+        func_0054BFF0((Item12 *)&D_0056B1E0[32], 3, -1);
+    }
+    box = D_0056B1E0[35];
+    n = (s32)RW->knob;
+    if (n >= 0) {
+        if (RW->unk6 == 2) {
+            box.y = box.y + (s16)((f32)RW->unk1E4 * RW->per);
+        } else {
+            box.y = box.y + (s16)((f32)(u32)RW->unk8 * RW->per);
+        }
+        box.h = 0x10;
+        for (;;) {
+            func_0054BFF0((Item12 *)&box, 1, -1);
+            if (n - 0x10 <= 0) {
+                if (n <= 0) {
+                    break;
+                }
+                box.h = n;
+                n = 0;
+            } else {
+                n -= 0x10;
+            }
+            box.y += 0x10;
+        }
+    }
+    msg = get_character_log_menu_text();
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x18);
+    set_active_font_palette_index(0);
+    set_active_font_packed_rgba(0x80808080);
+    i = RW->pick;
+    title = &msg[i] + 1;
+    width = measure_text_width(*title);
+    set_active_font_cursor_xy((0x280 - width * 12) / 2, D_0056B130[i + 12][1]);
+    draw_text_at_cursor(*title);
+    set_font_square_size(0x12);
+    page = RW->unk6;
+    if (page < 3) {
+        for (i = 4; i < 6; i++) {
+            set_active_font_cursor_xy(D_0056B130[i][0], D_0056B130[i][1]);
+            draw_text_at_cursor(msg[i]);
+        }
+    } else if (page == 3) {
+        x = D_0056B130[8][0];
+        y = D_0056B130[8][1];
+        box = D_0056B440[24];
+        box.x = x - 0x14;
+        box.y = y + 1;
+        func_0054BFF0((Item12 *)&box, 1, -1);
+        set_active_font_cursor_xy(x, y);
+        draw_text_at_cursor(msg[8]);
+        x = D_0056B130[9][0];
+        y = D_0056B130[9][1];
+        box = D_0056B1E0[30];
+        box.x = x - 0x26;
+        box.y = y + 1;
+        func_0054BFF0((Item12 *)&box, 1, -1);
+        set_active_font_cursor_xy(x, y);
+        draw_text_at_cursor(msg[7]);
+        x = D_0056B130[10][0];
+        y = D_0056B130[10][1];
+        box = D_0056B1E0[31];
+        box.x = x - 0x14;
+        box.y = y + 1;
+        func_0054BFF0((Item12 *)&box, 1, -1);
+        set_active_font_cursor_xy(x, y);
+        draw_text_at_cursor(msg[5]);
+    } else if (page == 4) {
+        x = D_002496C8[0][0];
+        y = D_002496C8[0][1];
+        box = D_0056B440[24];
+        box.x = x - 0x14;
+        box.y = y + 1;
+        func_0054BFF0((Item12 *)&box, 1, -1);
+        set_active_font_cursor_xy(x, y);
+        if (RW->unk1A8 > 5) {
+            draw_text_at_cursor(msg[10]);
+        } else {
+            draw_text_at_cursor(msg[9]);
+        }
+        x = D_002496C8[1][0];
+        y = D_002496C8[1][1];
+        box = D_0056B1E0[31];
+        box.x = x - 0x14;
+        box.y = y + 1;
+        func_0054BFF0((Item12 *)&box, 1, -1);
+        set_active_font_cursor_xy(x, y);
+        draw_text_at_cursor(msg[5]);
+    }
+    set_font_square_size(0x18);
+    if (RW->unk6 == 2) {
+        for (i = RW->unk1E4; i < (top = RW->unk1E4) + 5; i++) {
+            if (RW->list[i] == -1) {
+                break;
+            }
+            box = D_0056B1E0[36 + (i - top)];
+            box.id = RW->list[i] + 0x3B;
+            if (RW->unk1E0 == i - RW->unk1E4) {
+                func_0054BFF0((Item12 *)&box, 1, -1);
+            } else {
+                func_0054BFF0((Item12 *)&box, 1, 0xFF404040);
+            }
+        }
+    } else {
+        set_font_square_size(0x14);
+        ty = 0x86;
+        set_active_font_cursor_xy(0x28, ty);
+        set_active_font_packed_rgba(0x80808080);
+        draw_text_with_colour_tags(D_0056CA90[0], 0x28, ty, 0x14);
+        ty += 0x14;
+        if (w->unk6 == 3 || w->unk6 == 4) {
+            set_active_font_cursor_xy(0x28, ty);
+            draw_text_with_colour_tags(D_0056CA90[1], 0x28, ty, 0x14);
+            ty += 0x14;
+            first = RW->unk8;
+            for (i = 2; i < 13; i++) {
+                y = first + i;
+                if (!(y < w->count)) {
+                    break;
+                }
+                set_active_font_cursor_xy(0x28, ty);
+                set_active_font_packed_rgba(0x80808080);
+                draw_text_with_colour_tags(D_0056CA90[y], 0x28, ty, 0x14);
+                ty += 0x14;
+            }
+        } else {
+            first = RW->unk8;
+            for (i = 1; i < 13; i++) {
+                y = first + i;
+                if (!(y < w->count)) {
+                    break;
+                }
+                set_active_font_cursor_xy(0x28, ty);
+                set_active_font_packed_rgba(0x80808080);
+                draw_text_with_colour_tags(D_0056CA90[y], 0x28, ty, 0x14);
+                ty += 0x14;
+            }
+        }
+    }
+    if (!((w->step == 2 || w->step == 3) && w->unk6 >= 4)) {
+        if ((w->step == 2 || w->step == 3) && w->unk6 == 3) {
+            names = get_difficulty_names();
+            set_font_square_size(0x12);
+            set_active_font_packed_rgba(0x80808080);
+            for (i = 0; i < 4; i++) {
+                x = D_0056B120[i][0];
+                y = D_0056B120[i][1];
+                width = measure_text_width(names[i]);
+                set_active_font_cursor_xy(x + (0x68 - width * 9) / 2, y);
+                draw_text_at_cursor(names[i]);
+            }
+            return;
+        }
+        names = get_character_log_tab_text();
+        set_font_square_size(0x12);
+        set_active_font_packed_rgba(0x80808080);
+        for (i = 0; i < 3; i++) {
+            x = D_0056B108[i][0];
+            y = D_0056B108[i][1];
+            width = measure_text_width(names[i]);
+            set_active_font_cursor_xy(x + (0x68 - width * 9) / 2, y);
+            draw_text_at_cursor(names[i]);
+        }
+    }
+}
+#endif
 
 void func_00554870(void);
-extern u8 D_00308072[];
-extern u8 D_00311D55[];
-s32 func_005516E0(s32 n);
-void f2_func_00552C10(void *w);
-void Movie_Destroy(void);
 void configure_stream_channel_level_ramp(s32 a, s32 b, s32 c);
-void func_00557110(void);
-
-/* Sets a menu entry's step to 9 and clears its two counters.
-   File 2 only. */
-static void func_00552B70(void *w) {
-    *(s8 *)((u8 *)w + 8) = 9;
-    *(s8 *)((u8 *)w + 9) = 0;
-    *(s8 *)((u8 *)w + 0xA) = 0;
-}
-
-/* Sets a menu entry's step to 10 and clears its two counters.
-   File 2 only. */
-static void func_00552B90(void *w) {
-    *(s8 *)((u8 *)w + 8) = 0xA;
-    *(s8 *)((u8 *)w + 9) = 0;
-    *(s8 *)((u8 *)w + 0xA) = 0;
-}
-
-/* Sets a menu entry's step to 12 and clears its two counters.
-   File 2 only. */
-static void func_00552BD0(void *w) {
-    *(s8 *)((u8 *)w + 8) = 0xC;
-    *(s8 *)((u8 *)w + 9) = 0;
-    *(s8 *)((u8 *)w + 0xA) = 0;
-}
-
-/* Puts the actor in action 13, substate 0.
-   File 2 only. */
-static void func_00552BF0(void *w) {
-    Thing *t = w;
-
-    t->act[0] = 0xD;
-    t->act[1] = 0;
-    t->act[2] = 0;
-}
 
 /* Starts the entries sliding out: the last entry first, as many as the list has.
    File 2 only. */
@@ -3994,6 +6020,127 @@ static inline void LeaveList(ModeListTask *list, ModeListWork *w) {
         w->wait = 3;
         w->step++;
         break;
+    }
+}
+
+/* 204 words, 18 by shape: registers only (the tmp field addresses kept in s4/s5/s7 and 1.0f in f3) */
+/* Draws the difficulty step (a render callback): its pictures opening and closing, the rows, the cursor, and the
+   difficulty names. File 2's twin of draw_difficulty_step; the third row's name skips to the fourth when only the
+   second unlock (bit 3 of D_00311D55) added it.
+   File 2 only. */
+/* match: the copy's members are written through pointers set up once, as the original keeps their addresses in saved
+   registers; the declarations' order gives each its register. */
+void func_00557110(void) {
+    UiElem tmp;
+    TitleWork *w;
+    SelectWork *s;
+    UiElem *e;
+    s32 y;
+    char **names;
+    char **p;
+    s32 i;
+    s32 x;
+    UiDef *d;
+    s32 *page;
+    s16 *vis;
+    u32 *color;
+    s16 *bw;
+    s32 len;
+    s32 *an;
+
+    s = *(SelectWork **)&D_0024B080;
+    w = s->title;
+    for (i = 0; i < 8; i++) {
+        an = &s->anim[i];
+        if (*an == 1 && s->open[i] < 1.0f) {
+            if (!((s->open[i] += D_002491B0) < 1.0f)) {
+                s->open[i] = 1.0f;
+            }
+        }
+        if (*an == 2 && s->open[i] > 0.0f) {
+            if ((s->open[i] -= D_002491B0) <= 0.0f) {
+                s->open[i] = 0.0f;
+            }
+        }
+    }
+    s->blink2--;
+    if (s->blink2 < 0) {
+        s->blink2 += 0x20;
+    }
+    e = &s->elems[256];
+    for (i = 0, page = &tmp.page; i < 5; i++, e++) {
+        if ((gBootInfo.playerModel[0] == 0 || i != 0) && e->visible != 0) {
+            if (i == 0) {
+                tmp = *e;
+                *page += gBootInfo.playerCharacter[0];
+                draw_select_pictures(s, &tmp, 1);
+            } else {
+                draw_select_pictures(s, e, 1);
+            }
+        }
+    }
+    e = &s->elems[270];
+    d = D_00569CBC;
+    for (i = 14, vis = &tmp.visible, color = &tmp.color, bw = &tmp.bw; i < 17; i++, e++) {
+        if (i - 14 == 1 || i - 14 == 2) {
+            func_005518F0(e, d++, -1);
+            tmp = *e;
+            *vis = 1;
+            *color = ((u32)(255.0f * s->open[i - 14]) << 24) | 0xFFFFFF;
+        } else {
+            tmp = *e;
+            *vis = 1;
+            *bw = (f32)*bw * s->open[i - 14];
+        }
+        draw_select_pictures(s, &tmp, 1);
+    }
+    if (s->sel == 5) {
+        tmp = s->elems[264];
+        *vis = 1;
+        tmp.by = s->elems[275 + w->rowSel * 2].by + 4;
+        *color = 0xFF804000;
+        tmp.b = 1;
+        tmp.u0 = s->blink2;
+        draw_select_pictures(s, &tmp, 1);
+    }
+    tmp = s->elems[275];
+    *vis = 1;
+    *bw = (f32)*bw * s->open[3];
+    draw_select_pictures(s, &tmp, 1);
+    tmp = s->elems[277];
+    *vis = 1;
+    *bw = (f32)*bw * s->open[4];
+    draw_select_pictures(s, &tmp, 1);
+    tmp = s->elems[279];
+    *vis = 1;
+    *bw = (f32)*bw * s->open[5];
+    draw_select_pictures(s, &tmp, 1);
+    tmp = s->elems[281];
+    *vis = 1;
+    *bw = (f32)*bw * s->open[6];
+    draw_select_pictures(s, &tmp, 1);
+    if (s->sel == 5) {
+        tmp = s->elems[265];
+        *vis = 1;
+        tmp.by = s->elems[275 + w->rowSel * 2].by;
+        draw_select_pictures(s, &tmp, 1);
+    }
+    names = get_difficulty_names();
+    if (s->sel == 5) {
+        set_active_font_draw_order(-2);
+        set_active_font_palette_index(0);
+        set_font_square_size(0x18);
+        set_active_font_packed_rgba(0x80808080);
+        for (y = 0xB0, i = 0; i < w->rows; y += 0x30, i++) {
+            if (i == w->rows - 1 && w->rows == 3 && (D_00311D55[0] & 8)) {
+                i++;
+            }
+            p = &names[i];
+            len = measure_text_width(*p);
+            x = (0x100 - len * 12) / 2;
+            set_active_font_cursor_xy(x + 0x38, y + 6);
+            draw_text_at_cursor(*p);
+        }
     }
 }
 
@@ -4163,6 +6310,722 @@ void step_main_menu_list(ModeListTask *list, ModeListWork *w) {
     case 12:
         if (--w->wait == 0) {
             f2_func_00552C10(list);
+        }
+        break;
+    default:
+        return;
+    }
+}
+
+/* draft */
+/* Draws the partner or extra step (a render callback): like func_00557110, with the two rows' names from the text
+   table and the fading pictures' definitions picked by the select state (0xC or not).
+   File 2 only. */
+/* match: the copy's members are written through pointers set up once, as the original keeps their addresses in saved
+   registers; the declarations' order gives each its register. */
+void func_00557DC0(void) {
+    s32 y;
+    UiElem *e;
+    s32 i;
+    UiElem tmp;
+    u32 *color;
+    UiDef *d;
+    s32 *page;
+    s32 x;
+    SelectWork *s;
+    s16 *vis;
+    char *name;
+    s16 *bw;
+    TitleWork *w;
+    s32 len;
+    s32 *an;
+
+    s = *(SelectWork **)&D_0024B080;
+    w = s->title;
+    for (i = 0; i < 8; i++) {
+        an = &s->anim[i];
+        if (*an == 1 && s->open[i] < 1.0f) {
+            if (!((s->open[i] += D_002491B0) < 1.0f)) {
+                s->open[i] = 1.0f;
+            }
+        }
+        if (*an == 2 && s->open[i] > 0.0f) {
+            if ((s->open[i] -= D_002491B0) <= 0.0f) {
+                s->open[i] = 0.0f;
+            }
+        }
+    }
+    s->blink2--;
+    if (s->blink2 < 0) {
+        s->blink2 += 0x20;
+    }
+    e = &s->elems[256];
+    for (i = 0, page = &tmp.page; i < 5; i++, e++) {
+        if ((gBootInfo.playerModel[0] == 0 || i != 0) && e->visible != 0) {
+            if (i == 0) {
+                tmp = *e;
+                *page += gBootInfo.playerCharacter[0];
+                draw_select_pictures(s, &tmp, 1);
+            } else {
+                draw_select_pictures(s, e, 1);
+            }
+        }
+    }
+    e = &s->elems[270];
+    if (s->state == 0xC) {
+        d = D_00569DAC;
+    } else {
+        d = D_00569DD4;
+    }
+    for (i = 14, vis = &tmp.visible, color = &tmp.color, bw = &tmp.bw; i < 17; i++, e++) {
+        if (i - 14 == 1 || i - 14 == 2) {
+            func_005518F0(e, d++, -1);
+            tmp = *e;
+            *vis = 1;
+            *color = ((u32)(255.0f * s->open[i - 14]) << 24) | 0xFFFFFF;
+        } else {
+            tmp = *e;
+            *vis = 1;
+            *bw = (f32)*bw * s->open[i - 14];
+        }
+        draw_select_pictures(s, &tmp, 1);
+    }
+    if (s->sel == 5) {
+        tmp = s->elems[264];
+        *vis = 1;
+        tmp.by = s->elems[275 + w->rowSel * 2].by + 4;
+        *color = 0xFF804000;
+        tmp.b = 1;
+        tmp.u0 = s->blink2;
+        draw_select_pictures(s, &tmp, 1);
+    }
+    tmp = s->elems[275];
+    *vis = 1;
+    *bw = (f32)*bw * s->open[3];
+    draw_select_pictures(s, &tmp, 1);
+    tmp = s->elems[277];
+    *vis = 1;
+    *bw = (f32)*bw * s->open[4];
+    draw_select_pictures(s, &tmp, 1);
+    tmp = s->elems[279];
+    *vis = 1;
+    *bw = (f32)*bw * s->open[5];
+    draw_select_pictures(s, &tmp, 1);
+    tmp = s->elems[281];
+    *vis = 1;
+    *bw = (f32)*bw * s->open[6];
+    draw_select_pictures(s, &tmp, 1);
+    if (s->sel == 5) {
+        tmp = s->elems[265];
+        *vis = 1;
+        tmp.by = s->elems[275 + w->rowSel * 2].by;
+        draw_select_pictures(s, &tmp, 1);
+    }
+    if (s->sel == 5) {
+        set_active_font_draw_order(-2);
+        set_active_font_palette_index(0);
+        set_font_square_size(0x18);
+        set_active_font_packed_rgba(0x80808080);
+        for (y = 0xB0, i = 0; i < w->rows; y += 0x30, i++) {
+            name = func_1C17A0(i);
+            len = measure_text_width(name);
+            x = (0x100 - len * 12) / 2;
+            set_active_font_cursor_xy(x + 0x38, y + 6);
+            draw_text_at_cursor(name);
+        }
+    }
+}
+
+/* Runs the partner step's two-row list for one frame (with a partner or without): the rows slide in, up and down move
+   the cursor, cancel goes back to the difficulty step and a choice sets gBootInfo.extraChoice[0], then fades out to the
+   game or, when unkACF0 is set, goes on to action 13. Drawn by func_00557DC0.
+   File 2 only. */
+/* match: the switch ends with `default: return;`, as step_main_menu_list's does; without it the compiler fills
+   the delay slots after the count tests. */
+void func_00558430(ModeListTask *list, ModeListWork *w) {
+    UiElem *e;
+    s32 i;
+
+    switch (w->step) {
+    case 0:
+        w->confirmed = 0;
+        list->cursor = 1;
+        list->count = 2;
+        e = &w->elems[256];
+        for (i = 0; i < 8; i++) {
+            e->visible = 1;
+            e++;
+        }
+        for (i = 0; i < 8; i++) {
+            w->anim[i] = 0;
+            w->anim[i + 8] = 0;
+        }
+        w->anim[0] = 1;
+        w->wait = 3;
+        w->step++;
+        unregister_render_callback(func_00557110);
+        register_unique_render_callback_up(func_00557DC0);
+        return;
+    case 1:
+        if (--w->wait == 0) {
+            w->anim[3] = 1;
+            w->wait = 3;
+            w->step++;
+        }
+        break;
+    case 2:
+        if (--w->wait == 0) {
+            w->anim[4] = 1;
+            w->anim[1] = 1;
+            w->anim[2] = 1;
+            w->wait = 3;
+            w->step++;
+            if (list->count < 3) {
+                w->step = 5;
+            }
+        }
+        break;
+    case 3:
+        if (--w->wait == 0) {
+            w->anim[5] = 1;
+            w->wait = 3;
+            w->step++;
+            if (list->count < 4) {
+                w->step = 5;
+            }
+        }
+        break;
+    case 4:
+        if (--w->wait == 0) {
+            w->anim[6] = 1;
+            w->step++;
+        }
+        break;
+    case 5:
+        if ((w->nav & 1) && list->cursor != 0) {
+            list->cursor--;
+            request_bank_twelve_sound_by_event(2);
+        } else if ((w->nav & 2) && list->cursor != list->count - 1) {
+            list->cursor++;
+            request_bank_twelve_sound_by_event(2);
+        } else if (w->pressed & 0x20) {
+            request_bank_twelve_sound_by_event(4);
+            LeaveList(list, w);
+        } else if (w->pressed & 0x10) {
+            request_bank_twelve_sound_by_event(1);
+            w->confirmed = 1;
+            LeaveList(list, w);
+        }
+        break;
+    case 6:
+        if (--w->wait == 0) {
+            w->anim[5] = 2;
+            w->wait = 3;
+            w->step++;
+        }
+        break;
+    case 7:
+        if (--w->wait == 0) {
+            w->anim[4] = 2;
+            w->wait = 3;
+            w->step++;
+        }
+        break;
+    case 8:
+        if (--w->wait == 0) {
+            w->anim[3] = 2;
+            w->wait = 3;
+            w->step++;
+        }
+        break;
+    case 9:
+        if (--w->wait == 0) {
+            w->anim[0] = 2;
+            w->wait = 3;
+            w->step++;
+        }
+        break;
+    case 10:
+        if (--w->wait == 0) {
+            if (w->confirmed != 0) {
+                func_00552BB0((SelectWork *)w);
+                unregister_render_callback(func_00557DC0);
+                register_unique_render_callback_up(func_00557110);
+            } else {
+                gBootInfo.extraChoice[0] = list->cursor ^ 1;
+                if (w->unkACF0 == 0) {
+                    configure_stream_channel_level_ramp(0, 0, 0x1C);
+                    w->wait = 0x14;
+                    AreaFade_Start(7);
+                    w->step = 0xB;
+                } else {
+                    func_00552BF0(w);
+                }
+            }
+        }
+        break;
+    case 11:
+        if (--w->wait == 0) {
+            unregister_render_callback(func_00557DC0);
+            Movie_Destroy();
+            w->wait = 5;
+            w->step++;
+        }
+        break;
+    case 12:
+        if (--w->wait == 0) {
+            f2_func_00552C10(list);
+        }
+        break;
+    default:
+        return;
+    }
+}
+
+/* Runs the second two-row list like func_00558430 for one frame: its choice goes to gBootInfo.extraChoice[1] and always
+   fades out to the game; cancel goes back to the difficulty step, or to step 12 when unkACEC is set.
+   File 2 only. */
+/* match: `default: return;`, as in func_00558430. */
+void func_00558970(ModeListTask *list, ModeListWork *w) {
+    UiElem *e;
+    s32 i;
+
+    switch (w->step) {
+    case 0:
+        w->confirmed = 0;
+        list->cursor = 1;
+        list->count = 2;
+        e = &w->elems[256];
+        for (i = 0; i < 8; i++) {
+            e->visible = 1;
+            e++;
+        }
+        for (i = 0; i < 8; i++) {
+            w->anim[i] = 0;
+            w->anim[i + 8] = 0;
+        }
+        w->anim[0] = 1;
+        w->wait = 3;
+        w->step++;
+        unregister_render_callback(func_00557110);
+        register_unique_render_callback_up(func_00557DC0);
+        return;
+    case 1:
+        if (--w->wait == 0) {
+            w->anim[3] = 1;
+            w->wait = 3;
+            w->step++;
+        }
+        break;
+    case 2:
+        if (--w->wait == 0) {
+            w->anim[4] = 1;
+            w->anim[1] = 1;
+            w->anim[2] = 1;
+            w->wait = 3;
+            w->step++;
+            if (list->count < 3) {
+                w->step = 5;
+            }
+        }
+        break;
+    case 3:
+        if (--w->wait == 0) {
+            w->anim[5] = 1;
+            w->wait = 3;
+            w->step++;
+            if (list->count < 4) {
+                w->step = 5;
+            }
+        }
+        break;
+    case 4:
+        if (--w->wait == 0) {
+            w->anim[6] = 1;
+            w->step++;
+        }
+        break;
+    case 5:
+        if ((w->nav & 1) && list->cursor != 0) {
+            list->cursor--;
+            request_bank_twelve_sound_by_event(2);
+        } else if ((w->nav & 2) && list->cursor != list->count - 1) {
+            list->cursor++;
+            request_bank_twelve_sound_by_event(2);
+        } else if (w->pressed & 0x20) {
+            request_bank_twelve_sound_by_event(4);
+            configure_stream_channel_level_ramp(0, 0, 0x1C);
+            LeaveList(list, w);
+        } else if (w->pressed & 0x10) {
+            request_bank_twelve_sound_by_event(1);
+            w->confirmed = 1;
+            LeaveList(list, w);
+        }
+        break;
+    case 6:
+        if (--w->wait == 0) {
+            w->anim[5] = 2;
+            w->wait = 3;
+            w->step++;
+        }
+        break;
+    case 7:
+        if (--w->wait == 0) {
+            w->anim[4] = 2;
+            w->wait = 3;
+            w->step++;
+        }
+        break;
+    case 8:
+        if (--w->wait == 0) {
+            w->anim[3] = 2;
+            w->wait = 3;
+            w->step++;
+        }
+        break;
+    case 9:
+        if (--w->wait == 0) {
+            w->anim[0] = 2;
+            w->wait = 3;
+            w->step++;
+        }
+        break;
+    case 10:
+        if (--w->wait == 0) {
+            if (w->confirmed != 0) {
+                if (w->unkACEC == 0) {
+                    func_00552BB0((SelectWork *)w);
+                    unregister_render_callback(func_00557DC0);
+                    register_unique_render_callback_up(func_00557110);
+                } else {
+                    func_00552BD0(w);
+                }
+            } else {
+                gBootInfo.extraChoice[1] = list->cursor ^ 1;
+                w->wait = 0x14;
+                AreaFade_Start(7);
+                w->step++;
+            }
+        }
+        break;
+    case 11:
+        if (--w->wait == 0) {
+            unregister_render_callback(func_00557DC0);
+            Movie_Destroy();
+            w->wait = 5;
+            w->step++;
+        }
+        break;
+    case 12:
+        if (--w->wait == 0) {
+            f2_func_00552C10(list);
+        }
+        break;
+    default:
+        return;
+    }
+}
+
+/* Select step 15: the wheel of the extra entries (eight places, each with a row of opened entries): turns it, moves
+   along the row, and on confirm takes the picked entry as this pick's character, then goes on by which pick it was.
+   File 2 only. */
+void func_00559050(TitleWork *w, SelectWork *s) {
+    s32 row;
+    s32 v;
+    s32 c;
+    s32 i;
+    s32 which;
+    s32 id;
+
+    s->blink--;
+    if (s->blink < 0) {
+        s->blink += 0x20;
+    }
+    s->frames++;
+    switch (s->sel) {
+    case 0:
+        s->wheelCount = 8;
+        s->extraEntry = -1;
+        s->unk24 = 0;
+        w->cursor = 0;
+        w->subSel = 0;
+        func_00545A70((WheelListWork *)s);
+        {
+            /* match: this loop's own locals, declared in its block */
+            s32 j;
+            UiElem *e;
+
+            for (e = &s->elems[137], j = 9; j <= 18; j++, e++) {
+                e->visible = 0;
+            }
+            for (; j < 57; j++, e++) {
+                e->visible = 1;
+            }
+        }
+        s->back = 0;
+        fill_wheel_pictures((WheelState *)w, (WheelListWork *)s);
+        place_wheel_entries((WheelState *)w, (WheelListWork *)s);
+        s->timer2 = 8;
+        s->frames = 0;
+        s->sub = 1;
+        s->sel++;
+        if (skip_empty_wheel_row((WheelState *)w, (WheelListWork *)s) != 0) {
+            s->sel++;
+            return;
+        }
+        break;
+    case 1:
+        if (s->timer2 != 0) {
+            s->timer2--;
+            return;
+        }
+        if (s->pressed & 0x200) {
+            s->sel = 6;
+            setup_choice_rank_elements((RankWork *)s);
+            request_bank_twelve_sound_by_event(2);
+            return;
+        }
+        c = w->cursor;
+        if (s->nav & 4) {
+            c++;
+            if (c > 7) {
+                c = 0;
+            }
+            s->sub = 0;
+        } else if (s->nav & 8) {
+            c--;
+            if (c < 0) {
+                c = 7;
+            }
+            s->sub = 1;
+        }
+        if (c != w->cursor) {
+            func_00545A70((WheelListWork *)s);
+            request_bank_twelve_sound_by_event(5);
+            s->unk7 = 0;
+            func_0055B3B0((WheelState *)w, (WheelListWork *)s);
+            s->timer = 8;
+            s->sel++;
+            s->frames = 0;
+            return;
+        }
+        v = s->f2_unk8B60;
+        if (s->nav & 1) {
+            row = w->subSel;
+            if (row != 0) {
+                w->subSel = row - 1;
+            } else {
+                w->subSel = v - 1;
+            }
+            if (row != w->subSel) {
+                request_bank_twelve_sound_by_event(2);
+                return;
+            }
+        }
+        if (s->nav & 2) {
+            row = w->subSel;
+            if (row != v - 1) {
+                w->subSel = row + 1;
+            } else {
+                w->subSel = 0;
+            }
+            if (row != w->subSel) {
+                request_bank_twelve_sound_by_event(2);
+                return;
+            }
+        }
+        if (s->pressed & 0x10) {
+            func_00545A70((WheelListWork *)s);
+            request_bank_twelve_sound_by_event(1);
+            s->unk24 = 1;
+            s->sel = 4;
+            s->timer2 = 1;
+            return;
+        }
+        if (s->pressed & 0x20) {
+            func_00545A70((WheelListWork *)s);
+            request_bank_twelve_sound_by_event(0x19);
+            s->sel = 4;
+            AreaFade_Start(4);
+            s->timer2 = 1;
+            return;
+        }
+        if (s->sel == 1) {
+            func_0055B870(&s->elems[152], 0x18);
+            func_0055B870(&s->elems[153], 0x19);
+            s->elems[152].visible = 1;
+            s->elems[153].visible = 1;
+            for (i = 0; i < 8; i++) {
+                func_0055B870(&(&s->elems[128])[i], i);
+                (&s->elems[128])[i].visible = 1;
+            }
+            return;
+        }
+        break;
+    case 2: {
+        s32 places;
+        s32 to;
+
+        places = s->wheelCount;
+        if (--s->timer == 0) {
+            if (s->sub == 0) {
+                to = w->cursor - 1;
+                if (to < 0) {
+                    to += places;
+                }
+                w->cursor = to;
+                for (i = 0; i < places; i++) {
+                    s32 *place = &s->wheel[i];
+
+                    (*place)++;
+                    if (places - 1 < *place) {
+                        *place = 0;
+                    }
+                }
+            } else {
+                to = w->cursor + 1;
+                if (to >= places) {
+                    to = 0;
+                }
+                w->cursor = to;
+                for (i = 0; i < places; i++) {
+                    s32 *place = &s->wheel[i];
+
+                    (*place)--;
+                    if (*place < 0) {
+                        *place += places;
+                    }
+                }
+            }
+            if (skip_empty_wheel_row((WheelState *)w, (WheelListWork *)s) == 0) {
+                s->sel--;
+                return;
+            }
+        } else {
+            move_wheel_entries((WheelState *)w, (WheelListWork *)s);
+            return;
+        }
+        break;
+    }
+    case 3:
+    case 4:
+        s->f2_unkACF8 = 1;
+        if (--s->timer2 == 0) {
+            if (s->unk24 == 1) {
+                switch (s->f2_unk8B64) {
+                case 0:
+                    s->back = 1;
+                    func_00552B70(s);
+                    break;
+                case 1:
+                    s->back2 = 1;
+                    func_00552B90(s);
+                    break;
+                case 2:
+                    s->back3 = 1;
+                    func_00552B90(s);
+                    break;
+                }
+            } else {
+                which = s->f2_unk8B64;
+                id = get_pick_list_entry(s, w->cursor, w->subSel);
+                remove_picked_id((PickWork *)s, w->cursor, w->subSel, id);
+                if (which == 0) {
+                    gBootInfo.playerCharacter[which] = D_0035A080[id].unk2[0];
+                    gBootInfo.playerCostume[which] = 0;
+                    D_00308080[which] = D_0035A080[id].id + 1;
+                    gBootInfo.partnerCount = 0;
+                    if (D_00308080[which] == 0x5B) {
+                        s->f2_unkACF4 = 1;
+                    }
+                    for (i = 0; i < 4; i++) {
+                        gBootInfo.partnerCharacter[i] = 0;
+                        gBootInfo.partnerCostume[i] = 0;
+                        gBootInfo.partnerModel[i] = 0;
+                    }
+                } else {
+                    gBootInfo.partnerCount++;
+                    D_00308088[which - 1] = D_0035A080[id].unk2[0];
+                    gBootInfo.partnerCostume[which - 1] = 0;
+                    D_0030808C[which - 1] = D_0035A080[id].id + 1;
+                    if (D_0030808C[which - 1] == 0x5B) {
+                        s->f2_unkACF4 = 1;
+                    }
+                }
+                s->pickPlace[which] = w->cursor;
+                s->pickRow[which] = w->subSel;
+                switch (which) {
+                case 0:
+                    if (func_34E530(gBootInfo.scenario) == 1) {
+                        func_00552BB0(s);
+                    } else {
+                        func_00552B90(s);
+                    }
+                    break;
+                case 1:
+                    func_00552B90(s);
+                    break;
+                case 2:
+                    func_00552BB0(s);
+                    break;
+                }
+                return;
+            }
+        }
+        return;
+    case 6:
+        v = func_34E4F0(s->file[s->cur]);
+        if ((s->pressed & 0x200) && s->cur != 0 && func_34E530(v) == 0) {
+            s->sel = 7;
+            s->extraScroll = 0;
+            func_0055AF40(s);
+            request_bank_twelve_sound_by_event(2);
+            return;
+        }
+        if (s->pressed & 0x10) {
+            s->sel = 1;
+            func_0055ADC0(s);
+            request_bank_twelve_sound_by_event(1);
+            return;
+        }
+        if (s->nav & 1) {
+            if (s->scroll > 0) {
+                s->scroll--;
+                request_bank_twelve_sound_by_event(2);
+                return;
+            }
+        } else if (s->nav & 2) {
+            if (s->scroll + 12 < s->itemCount[s->file[s->cur]]) {
+                s->scroll++;
+                request_bank_twelve_sound_by_event(2);
+                return;
+            }
+        }
+        break;
+    case 7:
+        if ((s->pressed & 0x200) && s->cur != 0) {
+            s->sel = 6;
+            func_0055AF50(s);
+            request_bank_twelve_sound_by_event(2);
+            return;
+        }
+        if (s->pressed & 0x10) {
+            s->sel = 1;
+            func_0055ADC0(s);
+            request_bank_twelve_sound_by_event(1);
+            return;
+        }
+        if (s->nav & 1) {
+            if (s->extraScroll > 0) {
+                s->extraScroll--;
+                request_bank_twelve_sound_by_event(2);
+                return;
+            }
+        } else if (s->nav & 2) {
+            if (s->extraScroll + 12 < s->extraItemCount[s->file[s->cur]]) {
+                s->extraScroll++;
+                request_bank_twelve_sound_by_event(2);
+            }
         }
         break;
     default:

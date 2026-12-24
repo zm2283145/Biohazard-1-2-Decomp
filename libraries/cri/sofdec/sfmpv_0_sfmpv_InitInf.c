@@ -32,8 +32,8 @@ int sfmpv_InitInf(SfdPly *player, SfdMpv *mpv) {
     mpv->refidx_fwd = 0;
     mpv->termflg = 0;
     mpv->gopstat = 0;
-    mpv->skipret = 0;
-    mpv->dlmwait = 0;
+    mpv->first = 0;
+    mpv->second = 0;
     mpv->pendfrm = 0;
     sfmpv_InitFrmObj(mpv->slots, mpv->bufs.w, 16);
     mpv->nskip = 0;

@@ -148,9 +148,6 @@ void set_active_font_packed_rgba(u32 color) {
     gTextDrawList->color = color;
 }
 
-#ifdef NON_MATCHING /* 94 of 94 words, 6 differ: the original sets nibbles = 8 before the first compare, ours in its delay slot */
-/* GS packet: an image upload of w x h pixels from src to (dx, dy) in the buffer at dbp.
-   Both games. */
 u32 *append_gs_image_upload_dma_packet(u32 *p, u32 src, s32 dbp, s32 dbw, s32 psm, s32 dx, s32 dy, s32 w, s32 h) {
     s32 nibbles;
     u32 qwc;
@@ -158,6 +155,9 @@ u32 *append_gs_image_upload_dma_packet(u32 *p, u32 src, s32 dbp, s32 dbw, s32 ps
 
     f = psm & 7;
     nibbles = 8;
+    if (f == 0) {
+        nibbles = 8;
+    }
     if (f == 1) {
         nibbles = 6;
     }
@@ -199,7 +199,6 @@ u32 *append_gs_image_upload_dma_packet(u32 *p, u32 src, s32 dbp, s32 dbw, s32 ps
     p[35] = qwc | 0x51000000;
     return p + 36;
 }
-#endif
 
 /* GS packet at the start of a list: sets the blend mode (register 0x42) and clamps texture coordinates to the
    glyph size (register 0x08).
@@ -378,19 +377,15 @@ s32 set_up_picture_font_list(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
     return (s32)dl->font;
 }
 
-#ifdef NON_MATCHING   /* 159 of 159 words, 28 differ: the two palette loop counters are in each other's registers and the packet size is scheduled differently */
-/* Sets the main draw list up for font mode over the font file at font, with its packet buffers in the memory after the
-   glyph buffers instead of the fixed ones.
-   Both games. */
 void set_up_main_list_in_own_memory(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
-    DrawList *dl = &gDrawList;
+    s32 i;
+    s32 j;
     u32 *c;
     u8 *src;
-    s32 j;
-    u32 i;
-    s32 b;
     FontInfo *f;
     u32 packetBytes;
+    u32 *pp;
+    DrawList *dl = &gDrawList;
 
     memset(dl, 0, sizeof(DrawList) - 8);
     gDrawList.mode = mode;
@@ -407,29 +402,31 @@ void set_up_main_list_in_own_memory(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) 
     gDrawList.maxGlyphs = maxGlyphs;
     gDrawList.font = font;
     font = (u8 *)(((u32)font + f->fontSize + 0x3F) & ~0x3F);
-    for (b = 0; b < 2; b++) {
-        dl->glyphBuf[b] = font;
+    for (i = 0; i < 2; i++) {
+        dl->glyphBuf[i] = font;
         font = (u8 *)(((u32)font + dl->uploadBytes * dl->maxGlyphs + 0x3F) & ~0x3F);
     }
     dl->clut = (u32 *)font;
-    src = f->clutData;
     c = dl->clut;
+    src = f->clutData;
     for (i = 0; i < (u32)dl->cluts; i++) {
         for (j = 0; j < 16; j++) {
-            ((u8 *)c)[3] = src[0];
-            ((u8 *)c)[0] = ((u8 *)c)[1] = ((u8 *)c)[2] = src[1];
-            src += 2;
+            ((u8 *)c)[3] = *src++;
+            ((u8 *)c)[0] = ((u8 *)c)[1] = ((u8 *)c)[2] = *src++;
             c++;
         }
     }
-    font += dl->cluts << 6;
+    font += dl->cluts * 64;
     packetBytes = (dl->cluts * 144 + 0x8F + dl->maxGlyphs * 288) & ~0x3F;
     dl->tbp = tbp;
     dl->cbp = tbp + 2;
-    for (b = 0; b < 2; b++) {
-        dl->buf[b] = append_font_palette_uploads(dl, append_font_blend_and_clamp_packet((u32 *)(dl->head[b] =
-                (u32)font), dl->glyphSize));
+    for (i = 0; i < 2; i++) {
+        dl->head[i] = (u32)font;
+        pp = (u32 *)font;
         font += packetBytes;
+        pp = append_font_blend_and_clamp_packet(pp, dl->glyphSize);
+        pp = append_font_palette_uploads(dl, pp);
+        dl->buf[i] = pp;
     }
     dl->cur = 0;
     dl->ptr = dl->buf[0];
@@ -443,7 +440,6 @@ void set_up_main_list_in_own_memory(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) 
     dl->unk88 = 0;
     select_draw_list(0);
 }
-#endif
 
 #ifdef VERSION_F2
 extern s32 D_0024AD48;          /* the second font's memory handle */

@@ -2,6 +2,7 @@
 /* File 2's copies of File 1 functions of this overlay, whose bytes differ, and the functions only File 2 has. A
    function whose role is unknown keeps its address name. */
 #include "common.h"
+#include "world_state.h"
 #include "model.h"
 #include "object.h"
 #include "syssave.h"
@@ -317,12 +318,201 @@ s32 func_0034FD70(void) {
 
 /* The item records, as far as File 2's scores read them. */
 typedef struct {
-    u8 unk0[0x44];
+    s32 unk0;
+    u32 total;
+    u32 unk8[4];
+    u32 slotTally[8];
+    u16 unk38[6];
     u8 unk44;
     u8 unk45;
+    u8 unk46;
+    u8 unk47;
+    s32 found[2];
+    u32 points;
+    u8 itemKinds;
+    u8 unk55;
+    u8 unk56;
+    u8 unk57;
+    u16 unk58;
 } ScoreRecords;
 
 extern ScoreRecords gScoreRecords;
+extern u32 D_0023BE14;
+extern DrawObjFull gPlayers[];
+s32 get_session_mode_byte(void);
+s32 can_show_player(DrawObjFull *p);
+void func_7D6B80(u8 state, u16 code, s8 kind);
+s32 func_003501F0(u8 k);
+s32 func_0034FDF0(u8 k);
+void func_7D4EF0(s32 t);
+void func_7D4F10(s32 t);
+f32 func_63BD60(void);
+void func_00351000(void);
+struct EntryRecord;
+void unlock_collection_entry(struct EntryRecord *r);
+
+#pragma push
+#pragma optimization_level 4
+void func_0034F0B0(u8 block) {
+    DrawObjFull *p;
+    s32 i;
+    GameState *g = &gGame;
+    SystemSave *save = &gSystemSave;
+    ScoreRecords *rec = &gScoreRecords;
+    u16 stage;
+    s32 k;
+    s32 any;
+    s32 all;
+    s32 bit;
+    s32 j;
+    StageRecords *r;
+
+    gScoreRecords.unk55 = 0;
+    gScoreRecords.unk56 = 0;
+    gScoreRecords.unk58 = 0;
+    stage = D_00308076[0];
+    if (block == 0 && get_session_mode_byte() == 1) {
+        for (i = 0; i < D_0023BE14; i++) {
+            p = &gPlayers[i];
+            func_7D6B80(can_show_player(p) & 0xFF, p->unkBB4, (s8)p->unkB98);
+        }
+    }
+    if (block == 0) {
+        rec->total = func_003501F0(stage);
+        if (get_session_mode_byte() == 1) {
+            func_7D4EF0(rec->total);
+        }
+    } else {
+        rec->total = func_0034FDF0(stage);
+    }
+    save->player[block].time += g->unkC8;
+    save->player[block].time = AT_MOST(save->player[block].time, 0x405F76F8);
+    save->player[block].unk4 += rec->unk0;
+    save->player[block].unk4 = AT_MOST(save->player[block].unk4, 0x3B9AC99C);
+    for (i = 0; i < 8; i++) {
+        save->player[block].unk908[i] += rec->slotTally[i];
+        save->player[block].unk908[i] = AT_MOST(save->player[block].unk908[i], 0x405F76F8);
+    }
+    for (i = 0; i < 4; i++) {
+        save->player[block].unk92C[i] += rec->unk8[i];
+        save->player[block].unk92C[i] = AT_MOST(save->player[block].unk92C[i], 99999999);
+    }
+    save->player[block].unk928 += (s32)func_63BD60();
+    save->player[block].unk928 = AT_MOST(save->player[block].unk928, 999999999);
+    save->player[block].unk93C[0] += rec->unk38[0];
+    save->player[block].unk93C[0] = FROM_0_TO(save->player[block].unk93C[0], 9999);
+    save->player[block].unk93C[1] += rec->unk38[1];
+    save->player[block].unk93C[1] = FROM_0_TO(save->player[block].unk93C[1], 9999);
+    save->player[block].unk93C[2] += rec->unk38[2];
+    save->player[block].unk93C[2] = FROM_0_TO(save->player[block].unk93C[2], 9999);
+    save->player[block].unk93C[3] += rec->unk38[3];
+    save->player[block].unk93C[3] = FROM_0_TO(save->player[block].unk93C[3], 9999);
+    save->player[block].unk93C[4] += rec->unk38[4];
+    save->player[block].unk93C[4] = FROM_0_TO(save->player[block].unk93C[4], 9999);
+    save->player[block].unk93C[5] += rec->unk38[5];
+    save->player[block].unk93C[5] = FROM_0_TO(save->player[block].unk93C[5], 9999);
+    if (gPlayers[gGame.playerNo].unkBB4 != 0) {
+        save->player[block].unk950[8]++;
+        save->player[block].unk950[8] = FROM_0_TO(save->player[block].unk950[8], 9999);
+    } else {
+        save->player[block].unk950[gPlayers[gGame.playerNo].unkB98]++;
+        save->player[block].unk950[gPlayers[gGame.playerNo].unkB98] =
+            FROM_0_TO(save->player[block].unk950[gPlayers[gGame.playerNo].unkB98], 9999);
+    }
+    for (i = 0; i < D_0048AC10.fileCount; i++) {
+        u16 id = D_0048AC10.files[i];
+
+        save->facts[id / 32] |= 1 << (id % 32);
+    }
+    save->itemBits[stage][0] |= rec->found[0];
+    save->itemBits[stage][1] |= rec->found[1];
+    save->itemCount[stage] = gScoreRecords.itemKinds;
+    save->unk4 += rec->total;
+    save->unk4 = AT_MOST(save->unk4, 999999999);
+    save->unk0 += rec->total;
+    save->unk0 = AT_MOST(save->unk0, 999999999);
+    r = &save->player[block].stage[stage];
+    r->shots[gGame.difficulty % 4]++;
+    r->shots[gGame.difficulty % 4] = FROM_0_TO(r->shots[gGame.difficulty % 4], 9999);
+    if (block == 0 && get_session_mode_byte() == 1) {
+        func_7D4F10(0);
+    }
+    if (rec->unk46 != 0) {
+        r->hits[gGame.difficulty % 4]++;
+        r->hits[gGame.difficulty % 4] = FROM_0_TO(r->hits[gGame.difficulty % 4], 9999);
+        j = stage;
+        bit = 1 << (j & 0x1F);
+        save->player[1].cleared[j >> 5] |= bit;
+        save->player[0].cleared[j >> 5] |= bit;
+        if (j >= 6 && j < 12) {
+            bit = 0x20 << (j - 6);
+            save->fresh[4][0] |= bit;
+            save->got[4][0] |= bit;
+        }
+        if (!(save->player[1].cleared[0] & 0x20) || !(save->player[0].cleared[0] & 0x20)) {
+            all = 1;
+            for (j = 1; j < 5; j++) {
+                any = 0;
+                for (k = 0; k < 4; k++) {
+                    any |= save->player[1].stage[j].hits[k] | save->player[0].stage[j].hits[k];
+                }
+                if (any == 0) {
+                    all = 0;
+                    j = 5;
+                }
+            }
+            if (all != 0) {
+                save->player[1].cleared[0] |= 0x20;
+                save->player[0].cleared[0] |= 0x20;
+                rec->unk58 |= 0x10;
+            }
+        }
+        if (rec->unk44 == 0) {
+            r->unk80[gGame.difficulty % 4]++;
+        }
+        r->unk80[gGame.difficulty % 4] = FROM_0_TO(r->unk80[gGame.difficulty % 4], 9999);
+        if (rec->unk45 == 0) {
+            r->unk88[gGame.difficulty % 4]++;
+        }
+        r->unk88[gGame.difficulty % 4] = FROM_0_TO(r->unk88[gGame.difficulty % 4], 9999);
+        if (r->bestTime[gGame.difficulty % 4] != 0) {
+            if (g->playFrames < r->bestTime[gGame.difficulty % 4]) {
+                r->bestTime[gGame.difficulty % 4] = g->playFrames;
+                r->bestTime[gGame.difficulty % 4] = AT_MOST(r->bestTime[gGame.difficulty % 4], 0x405F76F8);
+                rec->unk56 = 1;
+            }
+        } else {
+            r->bestTime[gGame.difficulty % 4] = g->playFrames;
+            r->bestTime[gGame.difficulty % 4] = AT_MOST(r->bestTime[gGame.difficulty % 4], 0x405F76F8);
+            rec->unk56 = 1;
+        }
+        if (block == 0 && get_session_mode_byte() == 1) {
+            func_7D4F10(g->playFrames);
+        }
+        if (gPlayers[gGame.playerNo].unkBB4 != 0) {
+            r->unk70[gGame.difficulty % 4]++;
+            r->unk70[gGame.difficulty % 4] = FROM_0_TO(r->unk70[gGame.difficulty % 4], 9999);
+        } else {
+            r->clearsAs[gPlayers[gGame.playerNo].unkB98][gGame.difficulty % 4]++;
+            r->clearsAs[gPlayers[gGame.playerNo].unkB98][gGame.difficulty % 4] =
+                FROM_0_TO(r->clearsAs[gPlayers[gGame.playerNo].unkB98][gGame.difficulty % 4], 9999);
+        }
+    } else {
+        rec->unk44 = rec->unk45 = 1;
+    }
+    if (r->bestScore[gGame.difficulty % 4] < rec->total) {
+        r->bestScore[gGame.difficulty % 4] = rec->total;
+        rec->unk55 = 1;
+    }
+    if (block == 0 && get_session_mode_byte() == 1) {
+        func_00351000();
+    }
+    func_003512D0(save);
+    if (block == 0 && get_session_mode_byte() == 1 && rec->unk46 != 0) {
+        unlock_collection_entry((struct EntryRecord *)save);
+    }
+}
+#pragma pop
 extern u32 D_003896A0[];            /* (inside gScoreRecords) the points scored */
 extern u8 D_00490109[];             /* facts collected */
 extern f32 f2_D_0035B6D0[];         /* per gGame.unkBA % 4 */
@@ -546,12 +736,12 @@ void get_shot_tally_percents(u8 player, u8 *out) {
     if (ShotsShort(player) != 0) {
         total = 0;
         for (i = 0; i < 8; i++) {
-            total += save->player[player].unk900[i];
+            total += save->player[player].unk908[i];
         }
         rest = 100;
         if (total != 0) {
             for (i = 1; i < 8; i++) {
-                out[i] = save->player[player].unk900[i] * 100 / total;
+                out[i] = save->player[player].unk908[i] * 100 / total;
                 rest -= out[i];
             }
             rest = PERCENT(rest);
@@ -571,7 +761,7 @@ void get_count_percents(u8 player, u8 *out) {
     u8 k;
 
     for (i = 0; i < 9; i++) {
-        total += save->player[player].unk948[i];
+        total += save->player[player].unk950[i];
     }
     memset(out, 0, 9);
     if (total != 0) {
@@ -579,7 +769,7 @@ void get_count_percents(u8 player, u8 *out) {
         for (i = 0; i < 9; i++) {
             u8 *p = &out[i];
 
-            *p = save->player[player].unk948[i] * 100 / total;
+            *p = save->player[player].unk950[i] * 100 / total;
             *p = PERCENT(*p);
             rest -= *p;
         }
@@ -603,7 +793,7 @@ void func_00350A70(u8 player, u8 *out) {
     u8 rest;
 
     for (i = 0; i < 4; i++) {
-        total += save->player[player].unk924[i];
+        total += save->player[player].unk92C[i];
     }
     memset(out, 0, 4);
     if (total != 0) {
@@ -611,7 +801,7 @@ void func_00350A70(u8 player, u8 *out) {
         for (i = 0; i < 3; i++) {
             u8 *p = &out[i];
 
-            *p = save->player[player].unk924[i] * 100 / total;
+            *p = save->player[player].unk92C[i] * 100 / total;
             *p = PERCENT(*p);
             rest -= *p;
         }
@@ -642,7 +832,7 @@ u8 get_count_per_shot(u8 player) {
     u8 r = 0;
 
     if (shots != 0) {
-        r = gSystemSave.player[player].unk920 / shots;
+        r = gSystemSave.player[player].unk928 / shots;
         r = PERCENT(r);
     }
     return r;
@@ -709,73 +899,6 @@ f32 func_00350DC0(u8 mode, u8 k) {
     return mode == 1 ? f2_D_0035B700[D_003896A7[0]] : f2_D_0035B720[D_003896A7[0]];
 }
 
-extern s32 D_0024B044;          /* which message set these two leave behind */
-
-/* Replaces the shown messages before first with two headers (0x1E, then 0x16 with first's speaker) and moves
-   those after first up behind them.
-   @bug: the copy loop runs one time too many, so it also copies rest[j], which nothing set (the stack's old bytes), to
-   the entry after the last moved one. The count is then set to 2, so the moved messages are not counted either.
-   File 2 only. */
-void func_0034CFD0(s32 first, s32 n) {
-    u8 rest[16][3];
-    s32 i;
-    s32 j;
-    u8 who;
-
-    for (j = 0, i = first + 1; i < n; i++, j++) {
-        rest[j][0] = gGame.msgs[i][0];
-        rest[j][1] = gGame.msgs[i][1];
-        rest[j][2] = gGame.msgs[i][2];
-    }
-    who = gGame.msgs[first][2];
-    gGame.msgs[0][0] = 0x1E;
-    gGame.msgs[0][1] = 0;
-    gGame.msgs[0][2] = 0;
-    gGame.msgs[1][0] = 0x16;
-    gGame.msgs[1][1] = 0;
-    gGame.msgs[1][2] = who;
-    for (i = 0; i < j + 1; i++) {
-        gGame.msgs[i + 2][0] = rest[i][0];
-        gGame.msgs[i + 2][1] = rest[i][1];
-        gGame.msgs[i + 2][2] = rest[i][2];
-    }
-    gGame.msgCount = 2;
-    D_0024B044 = 1;
-}
-
-/* The same with a third header: 0x1E, 0x16 (first's speaker) and 0x1E.
-   File 2 only. */
-void func_0034D0F0(s32 first, s32 n) {
-    u8 rest[16][3];
-    s32 i;
-    s32 j;
-    u8 who;
-
-    for (j = 0, i = first + 1; i < n; i++, j++) {
-        rest[j][0] = gGame.msgs[i][0];
-        rest[j][1] = gGame.msgs[i][1];
-        rest[j][2] = gGame.msgs[i][2];
-    }
-    who = gGame.msgs[first][2];
-    gGame.msgs[0][0] = 0x1E;
-    gGame.msgs[0][1] = 0;
-    gGame.msgs[0][2] = 0;
-    gGame.msgs[1][0] = 0x16;
-    gGame.msgs[1][1] = 0;
-    gGame.msgs[1][2] = who;
-    gGame.msgs[2][0] = 0x1E;
-    gGame.msgs[2][1] = 1;
-    gGame.msgs[2][2] = 0;
-    /* @bug: the same extra copy of the unset rest[j] as in func_0034CFD0, and a count of 3 below that leaves the moved
-       messages out. */
-    for (i = 0; i < j + 1; i++) {
-        gGame.msgs[i + 3][0] = rest[i][0];
-        gGame.msgs[i + 3][1] = rest[i][1];
-        gGame.msgs[i + 3][2] = rest[i][2];
-    }
-    D_0024B044 = 0;
-    gGame.msgCount = 3;
-}
 
 /* The unlock files (D_0035A080, id 999 ends them). */
 typedef struct {
@@ -880,7 +1003,7 @@ UnlockFile D_0035A080[94] = {
 };
 
 /* The record these entries are kept in, as far as they set it. */
-typedef struct {
+typedef struct EntryRecord {
     u8 unk0[0x8];
     u8 unk8[0x23 - 0x8];
     u8 unk23;               /* 0x023 */
@@ -906,7 +1029,7 @@ void func_7D4ED0(s8 *kind, s8 *num);
 /* Unlocks the collection entry func_7D4ED0 names (kind and number): sets its got bit and, if new, its fresh bit,
    then the flags that kind 1 (items, with unlock files) and kind 4 give. Does nothing when no entry is named.
    File 2 only. */
-void unlock_collection_entry(EntryRecord *r) {
+void unlock_collection_entry(struct EntryRecord *r) {
     u8 arg;
     s8 kind;
     s8 num;

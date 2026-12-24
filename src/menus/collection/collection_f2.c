@@ -626,9 +626,6 @@ static inline void PullBack(f32 *v, f32 by) {
     *v -= by;
 }
 
-#ifdef NON_MATCHING   /* DELAY-SLOT: three delay slots the original leaves empty are filled; 91 words at -O3,p */
-/* Zooms the picture (640 x 402) from shown toward zoom about its middle, keeping it over the screen.
-   File 2 only. */
 void CollectionPicture_ZoomAboutCentre(void) {
     f32 d;
     f32 right;
@@ -648,19 +645,16 @@ void CollectionPicture_ZoomAboutCentre(void) {
         if (bottom < 425) {
             gCollectionWork->y -= bottom - 425;
         }
-    } else if (!(gCollectionWork->shown <= gCollectionWork->zoom)) {
+        return;
+    }
+    if (!(gCollectionWork->shown <= gCollectionWork->zoom)) {
         d = gCollectionWork->shown - gCollectionWork->zoom;
         gCollectionWork->x -= 640.0f * d / 2.0f;
         gCollectionWork->y -= 402.0f * d / 2.0f;
-        if (640.0f * gCollectionWork->shown + gCollectionWork->x < 640.0f) {
-            gCollectionWork->x = 640.0f - 640.0f * gCollectionWork->shown;
-        }
-        if (402.0f * gCollectionWork->shown + gCollectionWork->y < 425) {
-            gCollectionWork->y = 425 - 402.0f * gCollectionWork->shown;
-        }
+        KeepCovered(&gCollectionWork->x, 640.0f * gCollectionWork->shown, 640.0f);
+        KeepCovered(&gCollectionWork->y, 402.0f * gCollectionWork->shown, 425);
     }
 }
-#endif
 
 extern f32 D_00249210;          /* the zoom's step */
 /* The alpha byte of a packed colour. */

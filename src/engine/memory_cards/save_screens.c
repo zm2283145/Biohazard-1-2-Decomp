@@ -150,6 +150,227 @@ void func_001C2A50(s32 mode, s32 kind) {
         break;
     }
 }
+
+s32 func_001C4810(SaveScreenWork *w);
+s32 func_001C50A0(void *w);
+void unregister_render_callback(void (*fn)(void));
+void register_unique_render_callback_up(void (*fn)(void));
+s32 save_screen_checked_save(SaveScreenWork *w);
+s32 save_screen_load_take_over(SaveScreenWork *w);
+s32 save_screen_overwrite(SaveScreenWork *w);
+s32 card_confirm_msg37(SaveScreenWork *w);
+s32 card_confirm_msg38(SaveScreenWork *w);
+s32 save_screen_rewrite(SaveScreenWork *w);
+s32 save_screen_load_flags(SaveScreenWork *w);
+s32 card_confirm_msg37_twin(SaveScreenWork *w);
+s32 card_confirm_msg38_twin(SaveScreenWork *w);
+s32 card_confirm_msg47_with_list(SaveScreenWork *w);
+void draw_card_screen_message(void);
+void draw_save_yes_no_choice(void);
+s32 func_001C2E20(void) {
+    SaveScreenWork *w = gSaveScreenWorkF2;
+    char *name;
+
+    w->held = D_003063E8[0];
+    w->pressed = gMenuPad[0];
+    w->trigger = D_003063F8[0] | w->pressed;
+    switch (w->state) {
+    case 0:
+        switch (w->mode) {
+        case 0:
+            switch (w->kind) {
+            case 0:
+                w->state = 1;
+                break;
+            default:
+                return 0;
+            }
+            break;
+        case 1:
+            switch (w->kind) {
+            case 1:
+                w->state = 2;
+                break;
+            case 2:
+                w->state = 3;
+                break;
+            case 3:   /* match: named, though it does what the others do */
+            default:
+                return 0;
+            }
+            break;
+        case 2:
+            switch (w->kind) {
+            case 1:
+                w->state = 2;
+                break;
+            case 2:
+                w->state = 3;
+                break;
+            case 5:
+                w->state = 14;
+                break;
+            default:
+                return 0;
+            }
+            break;
+        case 3:
+            switch (w->kind) {
+            case 1:
+                w->state = 7;
+                break;
+            case 2:
+                w->state = 6;
+                break;
+            default:
+                return 0;
+            }
+            break;
+        case 4:
+            switch (w->kind) {
+            case 1:
+                w->state = 5;
+                break;
+            case 2:
+                w->state = 4;
+                break;
+            default:
+                return 0;
+            }
+            break;
+        case 5:
+            switch (w->kind) {
+            case 1:
+                w->state = 10;
+                break;
+            case 2:
+                w->state = 11;
+                break;
+            default:
+                return 0;
+            }
+            break;
+        }
+        w->wait = 0;
+        w->lastPoll = 0;
+        w->port = 0;
+        if (w->state != 14) {
+            if (w->mode == 5) {
+                name = "MCICON1.BIN";
+            } else {
+                name = "MCICON2.BIN";
+            }
+            read_card_icon_asset(w, w->buf3, name);
+        }
+        register_unique_render_callback_up(draw_card_screen_message);
+        register_unique_render_callback_up(draw_save_yes_no_choice);
+        break;
+    case 1:
+        if (save_screen_check_memory_card(w) == 0) {
+            goto end;
+        }
+        break;
+    case 2:
+        if (func_001C4810(w) == 0) {
+            if (w->wide == 0) {
+                goto end;
+            }
+            if (McActResult() == 0 && w->cardRemoved == 0) {
+                goto end;
+            }
+            w->state = 8;
+            w->step = 0;
+        }
+        break;
+    case 3:
+        if (save_screen_loading(w) == 0) {
+            if (w->wide == 0) {
+                goto end;
+            }
+            if (McActResult() == 0 && w->cardRemoved == 0) {
+                goto end;
+            }
+            w->state = 9;
+            w->step = 0;
+        }
+        break;
+    case 4:
+        if (func_001C50A0(w) == 0) {
+            goto end;
+        }
+        break;
+    case 5:
+        if (save_screen_checked_save(w) == 0) {
+            goto end;
+        }
+        break;
+    case 6:
+        if (save_screen_load_take_over(w) == 0) {
+            goto end;
+        }
+        break;
+    case 7:
+        if (save_screen_overwrite(w) == 0) {
+            goto end;
+        }
+        break;
+    case 8:
+        if (card_confirm_msg37(w) == 0) {
+            goto end;
+        }
+        break;
+    case 9:
+        if (card_confirm_msg38(w) == 0) {
+            goto end;
+        }
+        break;
+    case 10:
+        if (save_screen_rewrite(w) == 0) {
+            if (w->wide == 0) {
+                goto end;
+            }
+            if (McActResult() == 0 && w->cardRemoved == 0) {
+                goto end;
+            }
+            w->state = 12;
+            w->step = 0;
+        }
+        break;
+    case 11:
+        if (save_screen_load_flags(w) == 0) {
+            if (w->wide == 0) {
+                goto end;
+            }
+            if (McActResult() == 0 && w->cardRemoved == 0) {
+                goto end;
+            }
+            w->state = 13;
+            w->step = 0;
+        }
+        break;
+    case 12:
+        if (card_confirm_msg37_twin(w) == 0) {
+            goto end;
+        }
+        break;
+    case 13:
+        if (card_confirm_msg38_twin(w) == 0) {
+            goto end;
+        }
+        break;
+    case 14:
+        if (card_confirm_msg47_with_list(w) == 0) {
+            goto end;
+        }
+        return 1;
+    }
+    McActMain();
+    return 1;
+end:
+    unregister_render_callback(draw_card_screen_message);
+    unregister_render_callback(draw_save_yes_no_choice);
+    return 0;
+}
 #else
 /* Clears the card work area in the load buffer and lays out its sub-buffers.
    File 1 only. */

@@ -346,7 +346,6 @@ int sfmpv_IsEmptyBpic(SfdPly *player, int type, SfdSjChunk *chunk) {
     return empty;
 }
 
-#ifdef NON_MATCHING /* 17 words: the last seven picture members are loaded and stored in another order */
 /* Fills the frame information handed to the application from the decoded frame and marks it as handed out. */
 void sfmpv_SetFrmInf(SfdPly *player, SfdSlot *slot, SfdFrameInfo **out) {
     SfdMpv *mpv = player->trn[2].hn.mpv;
@@ -380,4 +379,3 @@ void sfmpv_SetFrmInf(SfdPly *player, SfdSlot *slot, SfdFrameInfo **out) {
     (*out)->rsv[0] = pic->rsv[0];
     (*out)->rsv[1] = pic->rsv[1];
 }
-#endif

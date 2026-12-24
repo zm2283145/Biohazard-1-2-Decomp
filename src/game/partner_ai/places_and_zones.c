@@ -14,7 +14,7 @@ s32 get_single_resource_variant_or_minus_one(s32 room, s32 variant);
 f32 func_003400C0(s16 a);
 f32 func_00340100(s16 a);
 s32 collect_matching_region_objects(f32 r, DrawObjFull *obj, f32 *pos, Zone **out);
-s32 Polygon_IsPointInsideOrNear(s32 (*pts)[2], const s32 *p, s32 n, f32 r); /* float first: loaded before n */
+s32 Polygon_IsPointInsideOrNear(s32 (*pts)[2], const s32 *p, f32 r, s32 n); /* float first: loaded before n */
 s32 Polygon_ContainsPointInt(s32 (*pts)[2], const s32 *p, s32 n);
 
 #pragma push
@@ -386,12 +386,13 @@ s32 test_nav_segment_collision(f32 *from, f32 *to, u16 *hit) {
     return 0;
 }
 
-#ifdef NON_MATCHING   /* 6 instructions short: the original keeps a test for case 1 beside the same default */
 extern f32 D_00839280[][8];     /* by the partner's motion row and its unkB98: how far it gets a frame */
 extern u8 gOptionsHalfRate[];
 
 /* How many frames motion takes the partner from `from` to `to`, by its speed for the motion's row
    (rows 0-6 also by unkB9B); half as many while gOptionsHalfRate.
+   match: each condition switch names Fine and Caution beside its default; with that the compiler keeps the
+   test for Caution that the original has.
    Both games. */
 u32 estimate_actor_travel_units(DrawObjFull *obj, s32 motion, const f32 *from, const f32 *to) {
     f32 d;
@@ -403,6 +404,7 @@ u32 estimate_actor_travel_units(DrawObjFull *obj, s32 motion, const f32 *from, c
     switch (motion) {
     case 1:
         switch (obj->condition) {
+        case 0:
         case 1:
         default:
             row = 0;
@@ -417,6 +419,7 @@ u32 estimate_actor_travel_units(DrawObjFull *obj, s32 motion, const f32 *from, c
         break;
     case 2:
         switch (obj->condition) {
+        case 0:
         case 1:
         default:
             row = 3;
@@ -431,6 +434,7 @@ u32 estimate_actor_travel_units(DrawObjFull *obj, s32 motion, const f32 *from, c
         break;
     case 3:
         switch (obj->condition) {
+        case 0:
         case 1:
         default:
             row = 6;
@@ -479,7 +483,6 @@ u32 estimate_actor_travel_units(DrawObjFull *obj, s32 motion, const f32 *from, c
     }
     return t;
 }
-#endif
 
 /* collect_matching_region_objects at a point by the partner (by its action: where it stands, or ahead).
    Both games. */
@@ -527,7 +530,6 @@ s32 collect_actor_current_or_forward_regions(DrawObjFull *obj, Zone **a) {
 /* The zones (on, and not unk3D) at pos (kind 0x85: at the partner; 0x80/0x81 within r) whose
    top is near pos's height, into out by priority (unk32); how many.
    Both games. */
-#ifdef NON_MATCHING   /* 5 words: in the sort, the entry pointer and the second zone swap registers (t0/a2) */
 s32 collect_matching_region_objects(f32 r, DrawObjFull *obj, f32 *pos, Zone **out) {
     s32 ok;
     Zone *z;
@@ -538,8 +540,9 @@ s32 collect_matching_region_objects(f32 r, DrawObjFull *obj, f32 *pos, Zone **ou
     f32 top;
     s32 i;
     s32 j;
-    Zone *b;
+    Zone **pi;
     Zone *a;
+    Zone *b;
 
     z = gZoneList;
     p[0] = pos[0];
@@ -553,7 +556,7 @@ s32 collect_matching_region_objects(f32 r, DrawObjFull *obj, f32 *pos, Zone **ou
             switch (z->kind) {
             case 0x80:
             case 0x81:
-                if (Polygon_IsPointInsideOrNear(z, p, r, 4) == 0) {
+                if (Polygon_IsPointInsideOrNear(z->corner, p, r, 4) == 0) {
                     z = z->next;
                     continue;
                 }
@@ -561,13 +564,13 @@ s32 collect_matching_region_objects(f32 r, DrawObjFull *obj, f32 *pos, Zone **ou
             case 0x85:
                 q[0] = obj->pos[0];
                 q[1] = obj->pos[2];
-                if (Polygon_ContainsPointInt(z, q, 4) == 0) {
+                if (Polygon_ContainsPointInt(z->corner, q, 4) == 0) {
                     z = z->next;
                     continue;
                 }
                 break;
             default:
-                if (Polygon_ContainsPointInt(z, p, 4) == 0) {
+                if (Polygon_ContainsPointInt(z->corner, p, 4) == 0) {
                     z = z->next;
                     continue;
                 }
@@ -594,18 +597,18 @@ s32 collect_matching_region_objects(f32 r, DrawObjFull *obj, f32 *pos, Zone **ou
         }
     }
     for (i = 0; i < n - 1; i++) {
+        pi = &out[i];   /* match: a local declared before a and b, so the three take the original's registers */
         for (j = i + 1; j < n - 1; j++) {
-            a = out[i];
+            a = *pi;
             b = out[j];
             if (a->unk32 > b->unk32) {
-                out[i] = b;
+                *pi = b;
                 out[j] = a;
             }
         }
     }
     return n;
 }
-#endif
 
 /* The place (of the room's, for id unk1E2) at pos: by mode 2, 1 or (0) as the partner's state
    says.

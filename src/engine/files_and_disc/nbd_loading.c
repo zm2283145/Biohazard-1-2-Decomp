@@ -471,3 +471,82 @@ void build_model_from_nbd_header(Slot1468 *m, void *buf, u8 mode, s16 *tex) {
     flCompact();
 }
 #pragma pop
+
+#ifdef VERSION_F2
+void func_001AA1F0(s32 file, DrawObjFull *obj) {
+    NbdBundleHeader hdr;
+    char name[256];
+    s32 i;
+    u8 *buf;
+    u8 *out;
+    u8 *p;
+    s32 id;
+    s32 size;
+    s32 n;
+    s32 ntex;
+    s32 tex;
+    s32 *motion;
+    s32 *model;
+
+    if (obj->kind >= 0x14) {
+        ((Slot1468 *)obj->model)->unk1460 = NULL;
+        ((Slot1468 *)obj->model)->unk1464 = NULL;
+    }
+    buf = gOptionsWorkMemory[0];
+    if (obj->npcModel != 0) {
+        switch (obj->form) {
+        case 1:
+            sprintf(name, gPlayerHpNbdFmt, gCommonFolder, obj->unk30);
+            break;
+        default:
+            n = obj->npcModel - 1;
+            if (n < 10) {
+                sprintf(name, gNpcNbdFmt, gCommonFolder, n);
+            } else {
+                sprintf(name, gNpcNbdShortFmt, gCommonFolder, n);
+            }
+            break;
+        }
+    } else {
+        switch (obj->form) {
+        case 1:
+            sprintf(name, gPlayerHpNbdFmt, gCommonFolder, obj->unk30);
+            break;
+        case 0:
+            sprintf(name, gPlayerNbdFmt, gCommonFolder, obj->unk30, obj->costume);
+            break;
+        default:
+            sprintf(name, gPlayerExtraNbdFmt, gCommonFolder, obj->unk30, obj->costume);
+            break;
+        }
+    }
+    if (read_default_archive_member(name, buf) <= 0) {
+        return;
+    }
+    memcpy(&hdr, buf, sizeof(hdr));
+    id = get_current_asset_registry_key();
+    tex = hdr.tex;
+    ntex = hdr.ntex;
+    if (tex != 0) {
+        p = buf + tex;
+        out = (u8 *)((u32)gOptionsWorkMemory[0] + 0x180000);
+        for (i = 0; i < ntex; i++) {
+            size = *(s32 *)p;
+            lz_decompress_halfwords(p + 4, out);
+            register_texture_bytes((u32)out, id);
+            id++;
+            p = (u8 *)((u32)(p + 4) + size);
+        }
+        flCompact();
+        model = &hdr.model;
+        if (*model != 0) {
+            motion = &hdr.motion;
+            if (*motion != 0) {
+                load_character_model(obj, obj->unk30, obj->costume);
+                build_model_from_raw_sections(&gCharacterModelSlots[obj->kind], 2, buf + *model, buf + *motion, NULL);
+            }
+        }
+    }
+    flCompact();
+}
+#endif

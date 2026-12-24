@@ -608,3 +608,8 @@ ItemSlot_UseUp = 0x005860C0; // type:func
 Char_AddItem = 0x005C63C0; // type:func
 // src: BEHAVIOUR the same address is named ItemPlace_Take in File 2's game list (review-51)
 ItemPlace_Take = 0x00566860; // type:func
+exchange_world_and_owned_resource_metadata_candidate = 0x005861C0; // type:func
+Char_GetItemPlace = 0x005C5EC0; // type:func
+swap_owned_resource_contents_preserving_slot_ids_and_owners_candidate = 0x005863B0; // type:func
+D_00389690 = 0x0038AE10;
+kTwoPi = 0x002492E0;

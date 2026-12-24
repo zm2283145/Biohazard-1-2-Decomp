@@ -220,3 +220,8 @@ void mcsls_init(int sock, s8 me, u8 num) {
     }
     mcsls_w.byteTime = mcsls_byte_send_time;
 }
+
+#ifdef VERSION_F2
+void f2_func_001CC130(void) {
+}
+#endif

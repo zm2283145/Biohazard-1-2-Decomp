@@ -39,6 +39,16 @@ void Newlib_SysExit_Thunk(int a0) {
     Exit(a0);
 }
 
+#ifdef VERSION_F2
+int dpcmp(double a, double b);
+
+/* Metrowerks' wrapper for "not equal" on doubles: whether dpcmp says they differ. File 2 only. */
+// src: CVX src/ps2/veronica/prog/gcc_wrapper.c _dpfne
+int _dpfne(double a, double b) {
+    return dpcmp(a, b) != 0;
+}
+#endif
+
 // src: DW4 src/sony/libcdvd/cdvd000.c _sceCd_cd_callback
 void _sceCd_cd_callback(void *reason)  {
     sceCdCbfunc_num = *(int *)reason;
@@ -55,6 +65,66 @@ void _sceCd_cd_callback(void *reason)  {
         }
         sceCdCbfunc_num = 0;
     }
+}
+
+extern void *D_0023C484;    /* sceCdCb_Gp: the $gp sceCdCallback recorded */
+extern volatile int D_0023C494;   /* sceCdPoffCbfunc_num */
+extern char D_00219100[];   /* "sceCdCbfunc= %d sceCdCbfunc_num= %d\n" */
+extern int my_thid;
+extern struct ThreadParam my_th_info;
+extern struct ThreadParam D_0023C4D0;   /* cb_tp: the callback thread's parameters */
+int StartThread(int thread, void *arg);
+void scePrintf(const char *format, ...);
+
+/* The callback thread: waits for a finished command and calls the game's callback with its reason, on the $gp the
+   game had when it set the callback. Ends itself when cdvd_exit asks (reason -1). Both games. */
+// src: DW4 src/sony/libcdvd/cdvd000.c _sceCd_cbLoop
+void _sceCd_cbLoop(void *arg) {
+    void *gp;
+
+    while (1) {
+        WaitSema(cb_semid);
+        if (sceCdCbfunc_num == -1) {
+            _sceCd_c_cb_sem = 0;
+            sceCdCbfunc_num = 0;
+            cb_thid = 0;
+            D_0023C494 = 0;
+            ExitDeleteThread();
+        }
+        if (SCE_CD_debug > 0) {
+            scePrintf(D_00219100, sceCdCbfunc, sceCdCbfunc_number);
+        }
+        if (sceCdCbfunc != 0 && sceCdCbfunc_number != 0) {
+            /* the $gp switch has no C form */
+            __asm__ volatile("move %0, $28\n\tlw $28, %1" : "=&r"(gp) : "m"(D_0023C484));
+            sceCdCbfunc(sceCdCbfunc_number);
+            __asm__("move $28, %0" : : "r"(gp));
+        }
+        _sceCd_c_cb_sem = 0;
+    }
+}
+
+/* Starts the callback thread with the given priority and stack (1), or only changes its priority when it runs (0).
+   Both games. */
+// src: DW4 src/sony/libcdvd/cdvd000.c sceCdInitEeCB
+int sceCdInitEeCB(int cb_prio, void *stack_addr, int stack_size) {
+    int ret = 1;
+
+    if (cb_thid == 0) {
+        my_thid = GetThreadId();
+        ReferThreadStatus(my_thid, &my_th_info);
+        D_0023C4D0.stackSize = stack_size;
+        D_0023C4D0.entry = _sceCd_cbLoop;
+        D_0023C4D0.stack = stack_addr;
+        D_0023C4D0.gpReg = 0;
+        D_0023C4D0.initPriority = cb_prio;
+        cb_thid = CreateThread(&D_0023C4D0);
+        StartThread(cb_thid, 0);
+    } else {
+        ChangeThreadPriority(cb_thid, cb_prio);
+        ret = 0;
+    }
+    return ret;
 }
 
 // src: DW4 src/sony/libcdvd/cdvd000.c cmd_sem_init

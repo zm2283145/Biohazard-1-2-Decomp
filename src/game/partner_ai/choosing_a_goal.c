@@ -115,7 +115,199 @@ u16 D_00838CC0[8] = { 5400, 2700, 600, 3600, 1800, 1200, 9000, 3600 };        /*
 extern u8 D_0023B900[4];        /* by unk106C */
 f32 flConvertStoR(u32 a);
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
+#ifdef VERSION_F2
+extern s8 D_007F1EB0[][3];
+u8 choose_partner_item_to_load(DrawObjFull *o);
+s32 func_007EE0E0(DrawObjFull *o, u8 *p);
+void func_006370E0(DrawObjFull *o, s32 a, s32 b);
+
+typedef enum {
+    HELP_ROW_OTHER,
+    HELP_ROW_DYING
+} HelpRow;
+
+/* The row of the chance table D_007F1EB0 for how the player needs help: the dying row for 1, else the other.
+   File 2 only. */
+static inline u8 HelpChanceRow(u8 how) {
+    /* match: enum arms compile to a branch; 1 and 0 would become a compare */
+    return how == 1 ? HELP_ROW_DYING : HELP_ROW_OTHER;
+}
+
+/* The partner picks what to think about (set_single_actor_goal_and_clear_nested_state_candidate's step) when it may:
+   the urgent cases first, then its strongest wish (weights). File 2 adds character 5's kind-0xD zone item check,
+   dying/danger help chances (D_007F1EB0), item-request servicing, and weapon-reload goal 12.
+   File 2 only. */
+void reevaluate_goal_from_weights(DrawObjFull *obj) {
+    DrawObjFull *me;
+    u8 how;
+    DrawObjFull *other;
+    s32 i;
+    Zone *z;
+    u8 item;
+    u8 row;
+    u8 best;
+    u8 sel;
+
+    how = 0;
+    me = &gPlayers[0];
+    if (obj->kind == 1) {
+        other = &gPlayers[2];
+    } else {
+        other = &gPlayers[1];
+    }
+    if (obj->unk1074 == 0) {
+        return;
+    }
+    switch (obj->motionKind) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 5:
+    case 0x1A:
+    case 0x27:
+    case 0x31:
+    case 0x21:
+    case 0x22:
+    case 0x23:
+    case 0x24:
+    case 0x2D:
+    case 0x2E:
+    case 0x2F:
+    case 0x3B:
+        break;
+    default:
+        return;
+    }
+    if (obj->flags & 0x4010000) {
+        return;
+    }
+    if (get_single_room_node_count(obj->room) == 0) {
+        return;
+    }
+    if (obj->character == 5 && obj->motionKind != 0x33) {
+        for (i = 0; i < D_0023C264; i++) {
+            z = D_0084E0A0[i];
+            if (z != NULL && z->kind == 0xD) {
+                item = func_007EE0E0(obj, (u8 *)z);
+                if (item == 0) {
+                    break;
+                }
+                obj->usedSlot = item;
+                obj->useItem = item;
+                func_006370E0(obj, 1, 2);
+                set_single_actor_goal_and_clear_nested_state_candidate(obj, 0);
+                return;
+            }
+        }
+    }
+    obj->unk1083 = 0;
+    if (!(obj->f2_unk10BA & 0x200) && (obj->status & 8)) {
+        set_single_actor_goal_and_clear_nested_state_candidate(obj, 13);
+        return;
+    }
+    if (obj->motionKind == 0x3B) {
+        set_single_actor_goal_and_clear_nested_state_candidate(obj, 14);
+        return;
+    }
+    if (me->room == obj->room && obj->unk1081 == 0 && other->goal != 10) {
+        if (me->status & 8) {
+            how = 1;
+        }
+        if (me->condition == 2) {
+            how = 4;
+        }
+        if (me->status & 0x1F0) {
+            how = 0;
+        }
+        if (how) {
+            if (me->unk1075 == 5 && obj->unk1084 != 0) {
+                set_single_actor_goal_and_clear_nested_state_candidate(obj, 10);
+                obj->thinkStep[3] = how - 1;
+                return;
+            }
+            if (obj->f2_unk10D4 == 0) {
+                row = HelpChanceRow(how);
+                if ((f32)(random_number(1) % 100) < (f32)*(D_007F1EB0[0] + obj->inDanger + row * 3)) {
+                    set_single_actor_goal_and_clear_nested_state_candidate(obj, 10);
+                    obj->thinkStep[3] = how - 1;
+                    return;
+                }
+            }
+        }
+        if (me->motionKind == 0x30 && (me->flags & 0x1000000)) {
+            set_single_actor_goal_and_clear_nested_state_candidate(obj, 10);
+            obj->thinkStep[3] = 1;
+            return;
+        }
+        if (me->motionKind == 0x25) {
+            set_single_actor_goal_and_clear_nested_state_candidate(obj, 10);
+            obj->thinkStep[3] = 2;
+            return;
+        }
+    }
+    if (obj->unk1080 == 1) {
+        obj->wantItem = me->useItem;
+        set_single_actor_goal_and_clear_nested_state_candidate(obj, 11);
+        return;
+    }
+    if (obj->unk108A != 0 && obj->room == me->room) {
+        obj->unk108A = 0;
+        if (!(obj->f2_unk10BA & 0x40)) {
+            set_single_actor_goal_and_clear_nested_state_candidate(obj, 12);
+            return;
+        }
+    }
+    if (obj->unk10B4 != 0 && obj->room == me->room) {
+        obj->unk10B4 = 0;
+        obj->inventoryEvents = 0x20;
+        if (service_inventory_event_mask(obj) != 0) {
+            return;
+        }
+    }
+    if (obj->f2_unk_10B2 == 0 && obj->room == me->room &&
+        (f32)(random_number(1) % 100) < (f32)D_007F1EB0[2][obj->inDanger]) {
+        obj->unk108A = 0;
+        obj->f2_unk10AC[0] = choose_partner_item_to_load(obj);
+        set_single_actor_goal_and_clear_nested_state_candidate(obj, 12);
+        return;
+    }
+    if (obj->character == 7 && me->room == obj->room &&
+        select_single_character_seven_item_for_other_actor_candidate(obj, me, &obj->wantItem) != 0) {
+        set_single_actor_goal_and_clear_nested_state_candidate(obj, 15);
+        return;
+    }
+    sel = 0xFF;
+    best = 0;
+    for (i = 0; i < 8; i++) {
+        if (best < obj->weights[i]) {
+            best = obj->weights[i];
+            sel = i;
+        }
+    }
+    switch (sel) {
+    case 0:
+        set_single_actor_goal_and_clear_nested_state_candidate(obj, 3);
+        break;
+    case 1:
+        set_single_actor_goal_and_clear_nested_state_candidate(obj, 4);
+        break;
+    case 2:
+        set_single_actor_goal_and_clear_nested_state_candidate(obj, 2);
+        break;
+    case 3:
+        if (single_actor_dynamic_state_busy(obj) == 0) {
+            set_single_actor_goal_and_clear_nested_state_candidate(obj, 5);
+        } else {
+            set_single_actor_goal_and_clear_nested_state_candidate(obj, 2);
+        }
+        break;
+    case 4:
+        set_single_actor_goal_and_clear_nested_state_candidate(obj, 1);
+        break;
+    }
+}
+#else
 /* The partner picks what to think about (set_single_actor_goal_and_clear_nested_state_candidate's step) when it may: the urgent cases
    first, then its strongest wish (unk10C8).
    File 1 only. */
@@ -233,6 +425,7 @@ void reevaluate_goal_from_weights(DrawObjFull *obj) {
         break;
     }
 }
+#endif
 
 /* Whether something in `mask` happened that should stop the partner's thinking step (0: it
    is busy and can't be stopped).

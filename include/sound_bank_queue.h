@@ -1,3 +1,4 @@
+/* BOTH GAMES | include > sound_bank_queue.h */
 #ifndef SOUND_BANK_QUEUE_H
 #define SOUND_BANK_QUEUE_H
 
@@ -15,9 +16,10 @@ typedef struct {
     u8 slot[8];         /* 0x00C: each request's bank slot */
     s16 result[8];      /* 0x014 */
     char name[8][16];   /* 0x024 */
-    char *loaded[16];   /* 0x0A4: name of the bank in each slot */
 #ifdef VERSION_F2
-    u8 laterNotDecoded[0xC0];   /* 0x0E4: File 2 only, not decoded */
+    char loaded[16][16];    /* 0x0A4: name of the bank in each slot (File 2 keeps a copy of the name) */
+#else
+    char *loaded[16];   /* 0x0A4: name of the bank in each slot */
 #endif
     u8 slotState[16];   /* 1 loading, 2 loaded */
     u8 slotUsed[16];

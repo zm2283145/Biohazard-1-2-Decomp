@@ -44,7 +44,7 @@ s32 Player_GetVirusLevel(s32 player);
 u16 random_number(s32 n);
 extern u16 gOptionsRoom[];        /* the room we're in */
 u8 *ItemSlot_GetInfo(u8 item);
-s32 Item_GetCombineKind(u8 a, u8 b);
+s16 Item_GetCombineKind(u8 a, u8 b);
 s32 ItemSlot_TestFlags(u8 item, s32 flag);
 
 #ifdef VERSION_F2
@@ -100,7 +100,7 @@ extern u8 D_00839AB0[];         /* each enemy kind's class */
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
 s32 Char_FindItemSlot(DrawObjFull *obj, u16 a);
 s32 remove_actor_inventory_reference_and_detach_selected_instances_candidate(DrawObjFull *obj, u8 slot);
-s32 ItemSlot_GetFullCount(u8 slot);
+s16 ItemSlot_GetFullCount(u8 slot);
 
 typedef struct {
     s16 v[6];

@@ -50,30 +50,26 @@ typedef struct {
 
 /* The pitch (x) and heading (y) from a point to another, z 0.
    Both games. */
-void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to);
-#ifdef NON_MATCHING   /* the original's frame is 0x60 with d at sp+0x50 and &d[2] in s1, set after the first test (like func_00346C50) */
 void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to) {
-    f32 d[4];
+    Vec3 d;
     Ang a;
     f32 h;
-    f32 *p = d;
 
-    d[0] = to[0] - from[0];
-    d[1] = to[1] - from[1];
-    d[2] = to[2] - from[2];
-    if (d[0] == 0.0f) {
-        d[0] = kTinyX;
+    d.x = to[0] - from[0];
+    d.y = to[1] - from[1];
+    d.z = to[2] - from[2];
+    if (d.x == 0.0f) {
+        d.x = kTinyX;
     }
-    h = Math_SafeSqrt(p[0] * p[0] + p[2] * p[2]);
+    h = Math_SafeSqrt(((f32 *)&d)[0] * ((f32 *)&d)[0] + ((f32 *)&d)[2] * ((f32 *)&d)[2]);
     if (h == 0.0f) {
         h = kTinyX;
     }
-    a.y = flConvertRtoS(flArcTan2(p[0], p[2]));
-    a.x = flConvertRtoS(flArcTan2(p[1], h));
+    a.y = flConvertRtoS(flArcTan2(((f32 *)&d)[0], ((f32 *)&d)[2]));
+    a.x = flConvertRtoS(flArcTan2(((f32 *)&d)[1], h));
     a.z = 0;
     *(Ang *)ang = a;
 }
-#endif
 
 /* The angles from one character to another.
    File 1 only. */

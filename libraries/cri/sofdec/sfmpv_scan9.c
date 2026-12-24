@@ -28,6 +28,8 @@ int Sofdec_reserve_or_reuse_picture_record_and_prepare_reference_request_candida
                                                                                    SfdFrmPara *para, SfdSlot **frm);
 void sfmpv_CopyPicUsr(SfdSjChunk *dst, SfdSjChunk *src);
 void Sofdec_latch_first_published_picture_baseline_with_B_reference_policy_candidate(SfdPly *player);
+SfdSlot *Sofdec_reserve_first_idle_unreferenced_picture_descriptor_candidate(SfdPly *player);
+void SFMPVF_EndRefFrm(SfdSlot *slot);
 void SFMPVF_FreeFrm(SfdSlot *slot);
 void SFMPVF_StbyFrm(SfdSlot *slot);
 void SFMPVF_RefStbyFrm(SfdSlot *slot);
@@ -185,6 +187,66 @@ int sfmpv_DecodeFrm(SfdPly *player, SfdSj *sj) {
     } else if (mpv->pendfrm == 0) {
         SFMPVF_FreeFrm(frm);
     }
+    return 0;
+}
+
+int Sofdec_reserve_or_reuse_picture_record_and_prepare_reference_request_candidate(SfdPly *player, M2vPicAtr *pic, SfdFrmPara *para, SfdSlot **out) {
+    SfdMpv *mpv = player->trn[2].hn.mpv;
+    SfdPlyInf *decode = &player->plyInf;
+    SfdPlanes *planes;
+    int columns;
+    int rows;
+    int lumaBlocks;
+    int chromaBlocks;
+    int lumaSize;
+    int chromaSize;
+
+    if (mpv->pendfrm != 0) {
+        *out = mpv->pendfrm;
+    } else {
+        *out = Sofdec_reserve_first_idle_unreferenced_picture_descriptor_candidate(player);
+        if (*out == 0) {
+            decode->noFreeFrm = 1;
+            return -1;
+        }
+    }
+    (*out)->info = *pic;
+    if (player->cre.bufFmt == 3) {
+        if ((pic->picture_coding_type == 1 || pic->picture_coding_type == 2) && mpv->pendfrm == 0) {
+            SFMPVF_EndRefFrm(mpv->first);
+            mpv->first = mpv->second;
+            mpv->second = *out;
+        }
+        columns = (pic->horizontal_size + 15) / 16;
+        lumaBlocks = (columns * 16 + 63) / 64;
+        rows = (pic->vertical_size + 15) / 16;
+        chromaBlocks = (columns * 8 + 63) / 64;
+        lumaSize = (lumaBlocks * rows) << 10;
+        chromaSize = (chromaBlocks * rows) << 9;
+        para->ref[0].lumaStride = lumaBlocks << 6;
+        para->ref[0].chromaStride = chromaBlocks << 6;
+        para->ref[0].base = mpv->first->buf;
+        para->ref[0].luma = para->ref[0].base + lumaSize;
+        para->ref[0].chroma = para->ref[0].luma + chromaSize;
+        para->ref[1].lumaStride = lumaBlocks << 6;
+        para->ref[1].chromaStride = chromaBlocks << 6;
+        para->ref[1].base = mpv->second->buf;
+        para->ref[1].luma = para->ref[1].base + lumaSize;
+        para->ref[1].chroma = para->ref[1].luma + chromaSize;
+    } else {
+        if (pic->picture_coding_type == 1 || pic->picture_coding_type == 2) {
+            mpv->refidx_fwd ^= 1;
+            mpv->refidx_bwd ^= 1;
+        }
+        planes = mpv->planes;
+        para->ref[0] = planes[mpv->refidx_fwd];
+        para->ref[1] = planes[mpv->refidx_bwd];
+    }
+    para->dst = (*out)->buf;
+    para->pic = &(*out)->info;
+    para->errcnt = 0;
+    para->rcvcnt = 0;
+    decode->noFreeFrm = 0;
     return 0;
 }
 

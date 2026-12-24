@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | engine > models and animation > chunk.c */
 /* Model files: a header {flags, count, ?} and count chunks {u8 type, ..., count at 4, size at 8,
    data at 0xC}. Type 0 holds the bone tree's roots, the others bones ({?, ?, child, sibling, ...})
@@ -5,6 +6,7 @@
    is defined before the caller, so the functions stay in address order. */
 #include "common.h"
 #include "system.h"
+#include "options.h"
 
 typedef struct {
     u8 type;
@@ -175,8 +177,8 @@ typedef struct MeshVertex {
 static s32 ConvertModelMeshAMO(MeshOut *out, WChunkFile *m);
 s32 plAMOCreateClayFromImage(MeshOut *out, void *p, u32 n);
 static s32 CheckMaterialChangeAMO(WChunkFile *m);
-static s32 ConvertModelMeshAMO_NormalModel(MeshOut *out, WChunkFile *m);
-static s32 ConvertModelMeshAMO_WeightModel(MeshOut *out, WChunkFile *m);
+s32 ConvertModelMeshAMO_NormalModel(MeshOut *out, WChunkFile *m);
+s32 ConvertModelMeshAMO_WeightModel(MeshOut *out, WChunkFile *m);
 extern s32 D_0023BAC8;          /* the biggest converted mesh part so far (bytes) */
 extern u8 *gOptionsWorkMemory;          /* Options.unk4C: work memory */
 
@@ -1369,34 +1371,43 @@ static s32 CheckMaterialChangeAMO(WChunkFile *m) {
    (colours to bytes, weights to 0-255 over at most 4 bones, the strongest last one taking what the
    rounding left). 0 when a part is too big (over 0x40000 bytes) or there's no work memory.
    Both games. */
-#ifdef NON_MATCHING /* not matching (register use and layout); checked against the original's instructions: same behaviour */
-static s32 ConvertModelMeshAMO_WeightModel(MeshOut *out, WChunkFile *m) {
-    s32 bones[4];
-    s32 w[4];
-    MeshVertex *v;
-    u16 *p;
-    f32 *f;
-    s32 *wt;
-    s32 nstrips;
-    s32 nprims;
-    s32 len;
-    s32 type;
-    s32 size;
-    s32 total;
-    s32 last;
-    s32 n;
+#pragma push
+#pragma optimization_level 4
+/* ConvertModelMeshAMO_WeightModel: convert model mesh AMO (model file), weight model.
+   Convert a mesh with vertex weights: its primitives to a u16 list, its vertices to MeshVertex
+   (colours to bytes, weights to 0-255 over at most 4 bones, the strongest last one taking what the
+   rounding left). 0 when a part is too big (over 0x40000 bytes) or there's no work memory.
+   Both games. */
+/* match: optimisation level 4 for this function and compiler 3.0b38 for the file (every function of the file
+   matches there; at 3.0b52 this one does not). One byte cursor for the strips and the vertices, the skin kind as a
+   switch (case 0x30000 first) and the locals in Monster Hunter 2's order (Mesh_BuildSkinned in mh2-decomp's
+   src/sub_main/model_file.c, CC0); the work memory read as gOptions.workMemory. */
+s32 ConvertModelMeshAMO_WeightModel(MeshOut *out, WChunkFile *m) {
     s32 i;
     s32 k;
     s32 j;
+    s32 nprims;
+    s32 n;
+    u8 *c;
+    s32 type;
+    s32 total;
+    s32 size;
+    s32 last;
+    s32 len;
+    s32 w[4];
+    f32 *f;
+    s32 *wt;
+    s32 bones[4];
+    s32 nstrips;
 
     SearchDirectoryAMO(m, 0xA0000);
     out->flags = 0x221000;
     nstrips = GetIndexListNumAMOModelMesh(m);
     out->count = GetAllPrimitiveNumAMOModelMesh(m);
-    total = 0;
     if (CheckMaterialChangeAMO(m) == 1) {
         out->flags |= 0x100000;
     }
+    total = 0;
     for (i = 0; i < nstrips; i++) {
         nprims = GetPrimitiveNumAMOModelMesh(m, i);
         for (k = 0; k < nprims; k++) {
@@ -1416,38 +1427,43 @@ static s32 ConvertModelMeshAMO_WeightModel(MeshOut *out, WChunkFile *m) {
     if (size > 0x40000) {
         return 0;
     }
-    if (gOptionsWorkMemory == NULL) {
+    if (gOptions.workMemory == 0) {
         return 0;
     }
-    out->prims = (u16 *)(gOptionsWorkMemory + 0x200000);
+    out->prims = (u16 *)(gOptions.workMemory + 0x200000);
     out->primSize = size;
-    p = out->prims;
+    c = (u8 *)out->prims;
     for (i = 0; i < nstrips; i++) {
         nprims = GetPrimitiveNumAMOModelMesh(m, i);
         type = GetIndexListDescAMOModelMesh(m, i);
         for (k = 0; k < nprims; k++) {
             len = GetPrimVertexNumAMOModelMesh(m, i, k);
-            *p = len;
+            *(u16 *)c = len;
             if (GetPrimCullTypeAMOModelMesh(m, i, k) != 0) {
-                *p |= 0x8000;
+                *(u16 *)c |= 0x8000;
             } else {
-                *p |= 0x4000;
+                *(u16 *)c |= 0x4000;
             }
-            p++;
+            c += 2;
             if (out->flags & 0x100000) {
-                *p++ = GetMaterialIndexAMOModelMesh(m, i, k);
+                *(u16 *)c = GetMaterialIndexAMOModelMesh(m, i, k);
+                c += 2;
             }
             if (out->flags & 0x200000) {
-                if (type == 0x40000) {
-                    *p = 1;
-                } else if (type == 0x30000) {
-                    *p = 0;
+                switch (type) {
+                case 0x30000:
+                    *(u16 *)c = 0;
+                    break;
+                case 0x40000:
+                    *(u16 *)c = 1;
+                    break;
                 }
-                p++;
+                c += 2;
             }
             if (out->flags & 0x1000) {
                 for (j = 0; j < len; j++) {
-                    *p++ = GetPrimVertexIndexAMOModelMesh(m, i, k, j);
+                    *(u16 *)c = GetPrimVertexIndexAMOModelMesh(m, i, k, j);
+                    c += 2;
                 }
             }
         }
@@ -1462,41 +1478,47 @@ static s32 ConvertModelMeshAMO_WeightModel(MeshOut *out, WChunkFile *m) {
     if (size > 0x40000) {
         return 0;
     }
-    if (gOptionsWorkMemory == NULL) {
+    if (gOptions.workMemory == 0) {
         return 0;
     }
-    out->verts = (MeshVertex *)(gOptionsWorkMemory + 0x240000);
+    out->verts = (MeshVertex *)(gOptions.workMemory + 0x240000);
     out->vertSize = size;
-    v = out->verts;
-    for (i = 0; i < out->nverts; i++, v++) {
+    c = (u8 *)out->verts;
+    for (i = 0; i < out->nverts; i++) {
         f = GetVertexAMOModelMesh(m, i);
-        v->pos[0] = f[0];
-        v->pos[1] = f[1];
-        v->pos[2] = f[2];
+        ((MeshVertex *)c)->pos[0] = f[0];
+        ((MeshVertex *)c)->pos[1] = f[1];
+        ((MeshVertex *)c)->pos[2] = f[2];
         f = GetNormalAMOModelMesh(m, i);
-        v->normal[0] = f[0];
-        v->normal[1] = f[1];
-        v->normal[2] = f[2];
+        ((MeshVertex *)c)->normal[0] = f[0];
+        ((MeshVertex *)c)->normal[1] = f[1];
+        ((MeshVertex *)c)->normal[2] = f[2];
         f = GetStAMOModelMesh(m, i);
-        v->uv[0] = f[0];
-        v->uv[1] = f[1];
+        ((MeshVertex *)c)->uv[0] = f[0];
+        ((MeshVertex *)c)->uv[1] = f[1];
         f = GetVertexColorAMOModelMesh(m, i);
-        v->color = ((u32)f[3] << 24) | ((u32)f[0] << 16) | ((u32)f[1] << 8) | (u32)f[2];
-        v->bones = 0;
-        v->weights = 0;
+        ((MeshVertex *)c)->color = ((u32)f[3] << 24) | ((u32)f[0] << 16) | ((u32)f[1] << 8) | (u32)f[2];
+        ((MeshVertex *)c)->bones = 0;
+        ((MeshVertex *)c)->weights = 0;
         n = GetWeightNumAMOModelMesh(m, i);
-        w[0] = w[1] = w[2] = w[3] = 0;
-        bones[0] = bones[1] = bones[2] = bones[3] = 0;
+        w[0] = 0;
+        w[1] = 0;
+        w[2] = 0;
+        w[3] = 0;
         last = 0;
+        bones[0] = 0;
+        bones[1] = 0;
+        bones[2] = 0;
+        bones[3] = 0;
         for (k = 0; k < n; k++) {
             wt = GetWeightAMOModelMesh(m, i, k);
             w[k] = (s32)(255.0f * *(f32 *)&wt[1] / 100.0f) & 0xFF;
-            if (w[k] > 0) {
+            if (0 < w[k]) {
                 last = k;
             }
             bones[k] = *(u8 *)wt;
         }
-        w[last] += 0xFF - w[0] - w[1] - w[2] - w[3];
+        w[last] += 255 - w[0] - w[1] - w[2] - w[3];
         for (k = 0; k < n - 1; k++) {
             if (w[k] == 0) {
                 w[k] = w[k + 1];
@@ -1504,43 +1526,45 @@ static s32 ConvertModelMeshAMO_WeightModel(MeshOut *out, WChunkFile *m) {
                 w[k + 1] = 0;
             }
         }
-        v->weights = (w[0] << 24) | (w[1] << 16) | (w[2] << 8) | w[3];
-        v->bones = (bones[0] << 24) | (bones[1] << 16) | (bones[2] << 8) | bones[3];
+        ((MeshVertex *)c)->weights = (w[0] << 24) | (w[1] << 16) | (w[2] << 8) | w[3];
+        ((MeshVertex *)c)->bones = (bones[0] << 24) | (bones[1] << 16) | (bones[2] << 8) | bones[3];
+        c += sizeof(MeshVertex);
     }
     return 1;
 }
-#endif
+#pragma pop
 
 /* ConvertModelMeshAMO_NormalModel: convert model mesh AMO (model file), normal model.
    Convert a mesh without vertex weights: primitives as ConvertModelMeshAMO_WeightModel's (no type), vertices of
    position, normal, colour and (when the mesh has UVs) UV: 0x24 bytes, or 0x1C without UVs (the
    buffer is sized for 0x24 either way).
    Both games. */
-#ifdef NON_MATCHING /* not matching (register use and layout); checked against the original's instructions: same behaviour */
-static s32 ConvertModelMeshAMO_NormalModel(MeshOut *out, WChunkFile *m) {
-    u8 *v;
-    u16 *p;
-    f32 *f;
-    s32 uv = 0;
-    s32 nstrips;
-    s32 nprims;
-    s32 len;
+s32 ConvertModelMeshAMO_NormalModel(MeshOut *out, WChunkFile *m) {
+    s32 vi;
     s32 size;
-    s32 total;
+    s32 nstrips;
     s32 i;
     s32 k;
+    u16 *p;
+    s32 nprims;
+    s32 len;
+    s32 total;
+    s32 uv;
     s32 j;
+    u8 *v;
+    f32 *f;
 
+    uv = 0;
     if (SearchDirectoryAMO(m, 0xA0000) == 0) {
         uv = 1;
     }
     out->flags = 0x21000;
     nstrips = GetIndexListNumAMOModelMesh(m);
     out->count = GetAllPrimitiveNumAMOModelMesh(m);
-    total = 0;
     if (CheckMaterialChangeAMO(m) == 1) {
         out->flags |= 0x100000;
     }
+    total = 0;
     for (i = 0; i < nstrips; i++) {
         nprims = GetPrimitiveNumAMOModelMesh(m, i);
         for (k = 0; k < nprims; k++) {
@@ -1557,10 +1581,10 @@ static s32 ConvertModelMeshAMO_NormalModel(MeshOut *out, WChunkFile *m) {
     if (size > 0x40000) {
         return 0;
     }
-    if (gOptionsWorkMemory == NULL) {
+    if (gOptions.workMemory == 0) {
         return 0;
     }
-    out->prims = (u16 *)(gOptionsWorkMemory + 0x200000);
+    out->prims = (u16 *)(gOptions.workMemory + 0x200000);
     out->primSize = size;
     p = out->prims;
     for (i = 0; i < nstrips; i++) {
@@ -1596,30 +1620,41 @@ static s32 ConvertModelMeshAMO_NormalModel(MeshOut *out, WChunkFile *m) {
     if (size > 0x40000) {
         return 0;
     }
-    if (gOptionsWorkMemory == NULL) {
+    if (gOptions.workMemory == 0) {
         return 0;
     }
-    out->verts = (MeshVertex *)(gOptionsWorkMemory + 0x240000);
+    out->verts = (MeshVertex *)(gOptions.workMemory + 0x240000);
     out->vertSize = size;
     v = (u8 *)out->verts;
-    for (i = 0; i < out->nverts; i++) {
-        f = GetVertexAMOModelMesh(m, i);
-        ((f32 *)v)[0] = f[0];
-        ((f32 *)v)[1] = f[1];
-        ((f32 *)v)[2] = f[2];
-        f = GetNormalAMOModelMesh(m, i);
-        ((f32 *)v)[3] = f[0];
-        ((f32 *)v)[4] = f[1];
-        ((f32 *)v)[5] = f[2];
+    for (vi = 0; vi < out->nverts; vi++) {
         if (uv) {
-            f = GetStAMOModelMesh(m, i);
+            f = GetVertexAMOModelMesh(m, vi);
+            ((f32 *)v)[0] = f[0];
+            ((f32 *)v)[1] = f[1];
+            ((f32 *)v)[2] = f[2];
+            f = GetNormalAMOModelMesh(m, vi);
+            ((f32 *)v)[3] = f[0];
+            ((f32 *)v)[4] = f[1];
+            ((f32 *)v)[5] = f[2];
+            f = GetStAMOModelMesh(m, vi);
             ((f32 *)v)[7] = f[0];
             ((f32 *)v)[8] = f[1];
+            f = GetVertexColorAMOModelMesh(m, vi);
+            ((u32 *)v)[6] = ((u32)f[3] << 24) | ((u32)f[0] << 16) | ((u32)f[1] << 8) | (u32)f[2];
+            v += 0x24;
+        } else {
+            f = GetVertexAMOModelMesh(m, vi);
+            ((f32 *)v)[0] = f[0];
+            ((f32 *)v)[1] = f[1];
+            ((f32 *)v)[2] = f[2];
+            f = GetNormalAMOModelMesh(m, vi);
+            ((f32 *)v)[3] = f[0];
+            ((f32 *)v)[4] = f[1];
+            ((f32 *)v)[5] = f[2];
+            f = GetVertexColorAMOModelMesh(m, vi);
+            ((u32 *)v)[6] = ((u32)f[3] << 24) | ((u32)f[0] << 16) | ((u32)f[1] << 8) | (u32)f[2];
+            v += 0x1C;
         }
-        f = GetVertexColorAMOModelMesh(m, i);
-        ((u32 *)v)[6] = ((u32)f[3] << 24) | ((u32)f[0] << 16) | ((u32)f[1] << 8) | (u32)f[2];
-        v += uv ? 0x24 : 0x1C;
     }
     return 1;
 }
-#endif

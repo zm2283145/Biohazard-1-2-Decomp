@@ -5,6 +5,46 @@
 #include "ps2mem.h"
 #include "capcom/fllight.h"
 
+#include "common.h"
+#include "motion.h"
+
+extern s8 D_00239F90[8];
+extern u8 *D_0023BCD0;
+extern s32 D_0024AC1C;
+extern s32 D_0024ADC0;
+extern s32 D_0024B044;
+extern u32 D_0030662C[];
+extern MotionSet D_004B7BA0;
+extern MotionSet D_004B9AF0;
+extern u8 D_48C001[];
+extern s32 flClayNum;
+extern f32 flFogEnd;
+extern f32 flFogStart;
+extern f32 flPS2ATTENUATION1[3];
+extern f32 flPS2Ambient[4];
+extern Mat44 flPS2CLIPPROJ;
+extern f32 flPS2FadeColor[4];
+extern s32 gAssetKeyBase;
+extern s32 ps2_v_counter;
+
+
+#include "common.h"
+
+extern f32 flViewportLY;
+extern f32 flViewportLX;
+extern f32 flViewportDH;
+extern f32 flViewportDW;
+extern Mat44 flPS2VIEWPROJ;
+extern Mat44 flACRVIEWPORT;
+extern f32 flViewportCY;
+extern f32 flViewportCX;
+extern f32 flViewportDY;
+extern f32 flViewportDX;
+extern s32 flHeight; /* frame buffer height */
+extern s32 flWidth; /* frame buffer width */
+s32 flPS2SendRenderState_SCISSOR(s32 dx, s32 dy, s32 dw, s32 dh, u32 context);
+
+
 
 extern u8 gVu1ProgInfo00[], gVu1ProgInfo01[], gVu1ProgInfo02[], gVu1ProgInfo03[], gVu1ProgInfo04[], gVu1ProgInfo05[],
           gVu1ProgInfo06[], gVu1ProgInfo07[], gVu1ProgInfo08[], gVu1ProgInfo09[], gVu1ProgInfo0A[], gVu1ProgInfo0B[],
@@ -15,14 +55,7 @@ extern u8 gVu1ProgInfo00[], gVu1ProgInfo01[], gVu1ProgInfo02[], gVu1ProgInfo03[]
 #define SKIN_BONES_MAX 32 /* matrices one skinned model entry can use */
 
 extern FLLight flLIGHT[3];
-extern f32 flPS2ATTENUATION1[3];
-extern Mat44 flPS2VIEWPROJ;
 extern Mat44 flPS2VIEWPORT;
-extern Mat44 flPS2CLIPPROJ;
-extern f32 flPS2FadeColor[4];
-extern f32 flPS2Ambient[4];
-extern f32 flFogEnd;
-extern f32 flFogStart;
 
 u32 flPS2GetSystemTmpBuff(u32 size, s32 align);
 
@@ -98,9 +131,9 @@ typedef struct {
     (h)->start.nop = 0;                                                                         \
     (h)->start.cycle = VIF_STCYCL_4_4;                                                          \
     (h)->start.unpack = VIF_UNPACK_V4_32 | ((sizeof(*(h)) / 16 - 3) << 16);                     \
-    (h)->start.ambient[0] = flPS2Ambient[0] * (clay)->progInfo->colorScale;                            \
-    (h)->start.ambient[1] = flPS2Ambient[1] * (clay)->progInfo->colorScale;                            \
-    (h)->start.ambient[2] = flPS2Ambient[2] * (clay)->progInfo->colorScale;                            \
+    (h)->start.ambient[0] = flPS2Ambient[0] * (clay)->shader_ptr->colorScale;                            \
+    (h)->start.ambient[1] = flPS2Ambient[1] * (clay)->shader_ptr->colorScale;                            \
+    (h)->start.ambient[2] = flPS2Ambient[2] * (clay)->shader_ptr->colorScale;                            \
     (h)->start.ambient[3] = flPS2Ambient[3]
 
 #define END_HEADER(h, program)                                                                  \
@@ -129,7 +162,7 @@ typedef struct {
 /* Each bone's matrix to the view, and the same for normals. */
 #define SET_BONES(h, clay, i)                                                                               \
     for (i = 0; i < SKIN_BONES_MAX; i++) {                                                                  \
-        if ((clay)->boneMask & (1 << i)) {                                                                  \
+        if ((clay)->matrix_use_flag & (1 << i)) {                                                                  \
             flPS2matMulNormalize33((h)->bones.normals[i][0], (h)->bones.matrices[i].m[0],                   \
                                    (f32 *)WORLD_MATRICES + i * 16, VIEW_MATRIX);                            \
         }                                                                                                   \
@@ -162,153 +195,243 @@ typedef struct {
     (v)[2][2] = flLIGHT[2].position.z;                                                         \
     (v)[2][3] = 1.0f
 
-#define PICK(n, d)              \
-    {                           \
-        g->prog = (n);         \
-        g->progInfo = (Vu1ProgInfo *)(d);         \
-        return;                 \
-    }
+/* A mesh with colours but no texture coordinates (MESH_KEY_RIGID without MESH_FORMAT_UV). */
+#define MESH_KEY_PLAIN (MESH_BUILT | MESH_INDEXED | MESH_FORMAT_COLOR)
+#define MESH_KEY_PLAIN_MATS (MESH_KEY_PLAIN | MESH_STRIP_MAT)
 
-/* The VU1 program for the group: by its drawing flags (the low 24 bits; none above) and its mesh
-   (flags | format: 0x21035/0x121035 plain, 0x221135/0x321135 with bone weights). unk48 stays -1
-   when there's none.
+/* The VU1 program for the group: by its drawing flags (the low 24 bits; none above) and its mesh's
+   flags and format (meshKey). prog stays -1 when there's none.
+   Ported from Monster Hunter 2's decomp (mh2-decomp, CC0): Vu1_SelectProgram, with this game's table.
    Both games. */
-#ifdef NON_MATCHING /* not matching, and not checked instruction by instruction: some offsets, constants or calls read
-   differently from the original */
+// src: MH2 0x002F06F0
 void Vu1_SelectProgram(ModelEntry *g) {
     u32 flags;
-    u32 fmt;
+    u32 renderKey;
+    s32 meshKey;
 
-    g->prog = -1;
-    g->progInfo = NULL;
-    flags = g->renderFlags;
-    fmt = g->used | g->vtxFormat;
-    if (flags & 0xFF000000) {
-        return;
-    }
-    switch (flags & 0xFFFFFF) {
-    case 0x20080:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(0, gVu1ProgInfo00);
+    g->micro_code_no = -1;
+    g->shader_ptr = NULL;
+    flags = g->render_state;
+    meshKey = g->desc | g->ver_desc;
+    renderKey = flags & 0xFFFFFF;
+    switch (flags & 0xFF000000) {
+    case 0:
+        switch (renderKey) {
+        case 0x20080:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 0;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo00;
+                break;
+            }
+            break;
+        case 0x8802:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 1;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo01;
+                break;
+            case MESH_KEY_SKINNED_MATS:
+            case MESH_KEY_SKINNED:
+                g->micro_code_no = 2;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo02;
+                break;
+            }
+            break;
+        case 0x2:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 3;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo03;
+                break;
+            case MESH_KEY_PLAIN:
+            case MESH_KEY_PLAIN_MATS:
+                g->micro_code_no = 4;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo04;
+                break;
+            }
+            break;
+        case 0x20000:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 5;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo05;
+                break;
+            case MESH_KEY_PLAIN:
+            case MESH_KEY_PLAIN_MATS:
+                g->micro_code_no = 6;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo06;
+                break;
+            }
+            break;
+        case 0x4202:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 7;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo07;
+                break;
+            }
+            break;
+        case 0x4002:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 8;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo08;
+                break;
+            }
+            break;
+        case 0x4000:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 9;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo09;
+                break;
+            }
+            break;
+        case 0x24000:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 0xA;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo0A;
+                break;
+            }
+            break;
+        case 0xC202:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 0xB;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo0B;
+                break;
+            case MESH_KEY_SKINNED_MATS:
+            case MESH_KEY_SKINNED:
+                g->micro_code_no = 0xC;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo0C;
+                break;
+            }
+            break;
+        case 0x2C000:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 0xD;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo0D;
+                break;
+            }
+            break;
+        case 0x2C080:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 0xE;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo0E;
+                break;
+            }
+            break;
+        case 0x8882:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 0xF;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo0F;
+                break;
+            case MESH_KEY_SKINNED_MATS:
+            case MESH_KEY_SKINNED:
+                g->micro_code_no = 0x10;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo10;
+                break;
+            }
+            break;
+        case 0xC802:
+            switch (meshKey) {
+            case MESH_KEY_SKINNED_MATS:
+            case MESH_KEY_SKINNED:
+                g->micro_code_no = 0x11;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo11;
+                break;
+            }
+            break;
+        case 0x2C822:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 0x12;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo12;
+                break;
+            case MESH_KEY_SKINNED_MATS:
+            case MESH_KEY_SKINNED:
+                g->micro_code_no = 0x13;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo13;
+                break;
+            }
+            break;
+        case 0x2C802:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 0x14;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo14;
+                break;
+            case MESH_KEY_SKINNED_MATS:
+            case MESH_KEY_SKINNED:
+                g->micro_code_no = 0x15;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo15;
+                break;
+            }
+            break;
+        case 0x28802:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 0x16;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo16;
+                break;
+            case MESH_KEY_SKINNED_MATS:
+            case MESH_KEY_SKINNED:
+                g->micro_code_no = 0x17;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo17;
+                break;
+            }
+            break;
+        case 0x2C380:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 0x18;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo18;
+                break;
+            }
+            break;
+        case 0x24380:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 0x19;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo19;
+                break;
+            }
+            break;
+        case 0x24080:
+            switch (meshKey) {
+            case MESH_KEY_RIGID:
+            case MESH_KEY_RIGID_MATS:
+                g->micro_code_no = 0x1A;
+                g->shader_ptr = (Vu1ProgInfo *)gVu1ProgInfo1A;
+                break;
+            }
+            break;
         }
-        return;
-    case 0x8802:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(1, gVu1ProgInfo01);
-        }
-        if (fmt == 0x221135 || fmt == 0x321135) {
-            PICK(2, gVu1ProgInfo02);
-        }
-        return;
-    case 0x2:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(3, gVu1ProgInfo03);
-        }
-        if (fmt == 0x121025 || fmt == 0x21025) {
-            PICK(4, gVu1ProgInfo04);
-        }
-        return;
-    case 0x20000:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(5, gVu1ProgInfo05);
-        }
-        if (fmt == 0x121025 || fmt == 0x21025) {
-            PICK(6, gVu1ProgInfo06);
-        }
-        return;
-    case 0x4202:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(7, gVu1ProgInfo07);
-        }
-        return;
-    case 0x4002:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(8, gVu1ProgInfo08);
-        }
-        return;
-    case 0x4000:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(9, gVu1ProgInfo09);
-        }
-        return;
-    case 0x24000:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(0xA, gVu1ProgInfo0A);
-        }
-        return;
-    case 0xC202:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(0xB, gVu1ProgInfo0B);
-        }
-        if (fmt == 0x221135 || fmt == 0x321135) {
-            PICK(0xC, gVu1ProgInfo0C);
-        }
-        return;
-    case 0x2C000:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(0xD, gVu1ProgInfo0D);
-        }
-        return;
-    case 0x2C080:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(0xE, gVu1ProgInfo0E);
-        }
-        return;
-    case 0x8882:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(0xF, gVu1ProgInfo0F);
-        }
-        if (fmt == 0x221135 || fmt == 0x321135) {
-            PICK(0x10, gVu1ProgInfo10);
-        }
-        return;
-    case 0xC802:
-        if (fmt == 0x221135 || fmt == 0x321135) {
-            PICK(0x11, gVu1ProgInfo11);
-        }
-        return;
-    case 0x2C822:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(0x12, gVu1ProgInfo12);
-        }
-        if (fmt == 0x221135 || fmt == 0x321135) {
-            PICK(0x13, gVu1ProgInfo13);
-        }
-        return;
-    case 0x2C802:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(0x14, gVu1ProgInfo14);
-        }
-        if (fmt == 0x221135 || fmt == 0x321135) {
-            PICK(0x15, gVu1ProgInfo15);
-        }
-        return;
-    case 0x28802:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(0x16, gVu1ProgInfo16);
-        }
-        if (fmt == 0x221135 || fmt == 0x321135) {
-            PICK(0x17, gVu1ProgInfo17);
-        }
-        return;
-    case 0x2C380:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(0x18, gVu1ProgInfo18);
-        }
-        return;
-    case 0x24380:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(0x19, gVu1ProgInfo19);
-        }
-        return;
-    case 0x24080:
-        if (fmt == 0x121035 || fmt == 0x21035) {
-            PICK(0x1A, gVu1ProgInfo1A);
-        }
-        return;
+        break;
     }
 }
-#endif
 #undef PICK
 
 /* clang-format on */
@@ -589,7 +712,7 @@ static void PS2SHADER_ADD_LIGHTVECP1(f32 *out, f32 *f, const f32 *m, const f32 *
 /* Three lights into m's frame, as columns: the first a direction (normalized, through the transpose of the
    3x3 part), the other two through m's inverse; f the lighting constants.
    Both games. */
-// src: MH1-SYM 0x0017C3E0 GUESS (confidence: high; PS2SHADER_ADD_LIGHTVECD1P2_2 with an inverse)
+// src: MH1-SYM 0x0017C360 (the symbol list's place; an older guess put it at 0x0017C3E0)
 static void PS2SHADER_ADD_LIGHTVECD1P2(f32 *out, f32 *f, const f32 *m, const f32 *l) {
     f32 inv[16];
     f32 *p;
@@ -710,7 +833,7 @@ static void PS2SHADER_ADD_LIGHTVECD1P2_2(f32 *out, f32 *f, const f32 *m, const f
 /* The three lights' colours folded into one: the ambient parts (w 0), then the ambient plus light times s, at
    most s (alpha 128).
    Both games. */
-// src: MH1-SYM 0x0017C8A0 GUESS (confidence: medium; PS2SHADER_ADD_LIGHTCOL3_2's one-colour form)
+// src: MH1-SYM 0x0017C7F0 (the symbol list's place; an older guess put it at 0x0017C8A0)
 static void PS2SHADER_ADD_LIGHTCOL3(f32 *out, f32 s) {
     FLColor v[6];
     FLColor *p = v;
@@ -908,7 +1031,7 @@ u32 Vu1Pkt_Dir3Scroll(ModelEntry *g, u32 start, u32 buf) {
     SET_MATRICES(h, modelView);
     SET_LIGHT_DIRECTIONS(dirs);
     PS2SHADER_ADD_LIGHTVECD3(h->lights.vectors[0], (f32 *)WORLD_MATRICES, dirs[0]);
-    PS2SHADER_ADD_LIGHTCOL3(h->lights.diffuse[0], g->progInfo->colorScale);
+    PS2SHADER_ADD_LIGHTCOL3(h->lights.diffuse[0], g->shader_ptr->colorScale);
     PS2SHADER_ADD_UVSCROLL(h->scroll[0]);
     END_HEADER(h, start);
     return (u32)h;
@@ -955,7 +1078,7 @@ u32 Vu1Pkt_Dir3ScrollFog(ModelEntry *g, u32 start, u32 buf) {
     SET_MATRICES(h, modelView);
     SET_LIGHT_DIRECTIONS(dirs);
     PS2SHADER_ADD_LIGHTVECD3(h->lights.vectors[0], (f32 *)WORLD_MATRICES, dirs[0]);
-    PS2SHADER_ADD_LIGHTCOL3(h->lights.diffuse[0], g->progInfo->colorScale);
+    PS2SHADER_ADD_LIGHTCOL3(h->lights.diffuse[0], g->shader_ptr->colorScale);
     PS2SHADER_ADD_UVSCROLL(h->scroll[0]);
     SET_FOG(h);
     END_HEADER(h, start);
@@ -1102,7 +1225,7 @@ u32 Vu1Pkt_LitFog(ModelEntry *g, u32 start, u32 buf) {
     SET_MATRICES(h, modelView);
     SET_LIGHT_VECTORS(vectors);
     PS2SHADER_ADD_LIGHTVECD1P2(h->lights.vectors[0], h->lights.attenuation, (f32 *)WORLD_MATRICES, vectors[0]);
-    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->progInfo->colorScale);
+    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->shader_ptr->colorScale);
     END_HEADER(h, start);
     return (u32)h;
 }
@@ -1131,7 +1254,7 @@ u32 Vu1Pkt_LitFogBones(ModelEntry *g, u32 start, u32 buf) {
     SET_BONES(h, g, i);
     SET_LIGHT_VECTORS(vectors);
     PS2SHADER_ADD_LIGHTVECD1P2_2(h->lights.vectors[0], h->lights.attenuation, (f32 *)VIEW_MATRIX, vectors[0]);
-    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->progInfo->colorScale);
+    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->shader_ptr->colorScale);
     END_HEADER(h, start);
     return (u32)h;
 }
@@ -1159,7 +1282,7 @@ u32 Vu1Pkt_LitFogView(ModelEntry *g, u32 start, u32 buf) {
     h->viewport = flPS2VIEWPORT;
     SET_LIGHT_VECTORS(vectors);
     PS2SHADER_ADD_LIGHTVECD1P2(h->lights.vectors[0], h->lights.attenuation, (f32 *)WORLD_MATRICES, vectors[0]);
-    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->progInfo->colorScale);
+    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->shader_ptr->colorScale);
     END_HEADER(h, start);
     return (u32)h;
 }
@@ -1190,7 +1313,7 @@ u32 Vu1Pkt_LitFogViewBones(ModelEntry *g, u32 start, u32 buf) {
     SET_BONES(h, g, i);
     SET_LIGHT_VECTORS(vectors);
     PS2SHADER_ADD_LIGHTVECD1P2_2(h->lights.vectors[0], h->lights.attenuation, (f32 *)VIEW_MATRIX, vectors[0]);
-    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->progInfo->colorScale);
+    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->shader_ptr->colorScale);
     END_HEADER(h, start);
     return (u32)h;
 }
@@ -1218,7 +1341,7 @@ u32 Vu1Pkt_LitFadeFog(ModelEntry *g, u32 start, u32 buf) {
     SET_MATRICES(h, modelView);
     SET_LIGHT_VECTORS(vectors);
     PS2SHADER_ADD_LIGHTVECD1P2(h->lights.vectors[0], h->lights.attenuation, (f32 *)WORLD_MATRICES, vectors[0]);
-    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->progInfo->colorScale);
+    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->shader_ptr->colorScale);
     END_HEADER(h, start);
     return (u32)h;
 }
@@ -1249,7 +1372,7 @@ u32 Vu1Pkt_LitFadeFogBones(ModelEntry *g, u32 start, u32 buf) {
     SET_BONES(h, g, i);
     SET_LIGHT_VECTORS(vectors);
     PS2SHADER_ADD_LIGHTVECD1P2_2(h->lights.vectors[0], h->lights.attenuation, (f32 *)VIEW_MATRIX, vectors[0]);
-    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->progInfo->colorScale);
+    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->shader_ptr->colorScale);
     END_HEADER(h, start);
     return (u32)h;
 }
@@ -1279,7 +1402,7 @@ u32 Vu1Pkt_LitFadeFogScroll(ModelEntry *g, u32 start, u32 buf) {
     PS2SHADER_ADD_UVSCROLL(h->scroll[0]);
     SET_LIGHT_VECTORS(vectors);
     PS2SHADER_ADD_LIGHTVECD1P2(h->lights.vectors[0], h->lights.attenuation, (f32 *)WORLD_MATRICES, vectors[0]);
-    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->progInfo->colorScale);
+    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->shader_ptr->colorScale);
     END_HEADER(h, start);
     return (u32)h;
 }
@@ -1313,7 +1436,7 @@ u32 Vu1Pkt_LitFadeFogScrollBones(ModelEntry *g, u32 start, u32 buf) {
     PS2SHADER_ADD_UVSCROLL(h->scroll[0]);
     SET_LIGHT_VECTORS(vectors);
     PS2SHADER_ADD_LIGHTVECD1P2_2(h->lights.vectors[0], h->lights.attenuation, (f32 *)VIEW_MATRIX, vectors[0]);
-    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->progInfo->colorScale);
+    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->shader_ptr->colorScale);
     END_HEADER(h, start);
     return (u32)h;
 }
@@ -1349,7 +1472,7 @@ u32 Vu1Pkt_PointFadeFogScrollView(ModelEntry *g, u32 start, u32 buf) {
     position[1] = flLIGHT[0].position.y;
     position[2] = flLIGHT[0].position.z;
     PS2SHADER_ADD_LIGHTVECP1(h->light.position[0], h->light.attenuation, WORLD_MATRICES, position);
-    PS2SHADER_ADD_LIGHTCOL1(h->light.diffuse, h->light.ambient, g->progInfo->colorScale);
+    PS2SHADER_ADD_LIGHTCOL1(h->light.diffuse, h->light.ambient, g->shader_ptr->colorScale);
     END_HEADER(h, start);
     return (u32)h;
 }
@@ -1382,7 +1505,7 @@ u32 Vu1Pkt_PointFadeScrollView(ModelEntry *g, u32 start, u32 buf) {
     position[1] = flLIGHT[0].position.y;
     position[2] = flLIGHT[0].position.z;
     PS2SHADER_ADD_LIGHTVECP1(h->light.position[0], h->light.attenuation, WORLD_MATRICES, position);
-    PS2SHADER_ADD_LIGHTCOL1(h->light.diffuse, h->light.ambient, g->progInfo->colorScale);
+    PS2SHADER_ADD_LIGHTCOL1(h->light.diffuse, h->light.ambient, g->shader_ptr->colorScale);
     END_HEADER(h, start);
     return (u32)h;
 }
@@ -1406,8 +1529,8 @@ u32 Vu1Pkt_Dir3ScrollFogBones(ModelEntry *g, u32 start, u32 buf) {
     flPS2matMul(h->toScreen.m[0], (f32 *)VIEW_MATRIX, flPS2VIEWPROJ.m[0]);
     flPS2matMul(h->toClip.m[0], (f32 *)VIEW_MATRIX, flPS2CLIPPROJ.m[0]);
     SET_LIGHT_DIRECTIONS(h->lights.vectors);
-    PS2SHADER_FLMATRIX_COPY((u128 *)h->bones.matrices, g->boneMask);
-    PS2SHADER_ADD_LIGHTCOL3(h->lights.diffuse[0], g->progInfo->colorScale);
+    PS2SHADER_FLMATRIX_COPY((u128 *)h->bones.matrices, g->matrix_use_flag);
+    PS2SHADER_ADD_LIGHTCOL3(h->lights.diffuse[0], g->shader_ptr->colorScale);
     SET_FOG(h);
     PS2SHADER_ADD_UVSCROLL(h->scroll[0]);
     END_HEADER(h, start);
@@ -1440,7 +1563,7 @@ u32 Vu1Pkt_LitFogScrollBones(ModelEntry *g, u32 start, u32 buf) {
     PS2SHADER_ADD_UVSCROLL(h->scroll[0]);
     SET_LIGHT_VECTORS(vectors);
     PS2SHADER_ADD_LIGHTVECD1P2_2(h->lights.vectors[0], h->lights.attenuation, (f32 *)VIEW_MATRIX, vectors[0]);
-    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->progInfo->colorScale);
+    PS2SHADER_ADD_LIGHTCOL3_2(h->lights.diffuse[0], g->shader_ptr->colorScale);
     END_HEADER(h, start);
     return (u32)h;
 }

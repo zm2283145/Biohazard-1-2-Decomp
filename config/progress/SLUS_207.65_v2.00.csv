@@ -1461,7 +1461,7 @@ address,size,name,source
 0x5f0110,64,Msg_TickCue,src/game/game_flow/game_setup/event_message_cues.c
 0x5f0150,216,Msg_Queue,src/game/game_flow/game_setup/event_messages.c
 0x5f0230,332,Msg_GetSpeaker,src/game/game_flow/game_setup/event_messages.c
-0x5f0380,656,,
+0x5f0380,648,Msg_ShowNext,src/game/game_flow/game_setup/event_messages.c
 0x5f0610,1344,,
 0x5f0b50,176,,
 0x5f0c00,96,Msg_ReleasePlayerModels,src/game/game_flow/messages/message_load.c
@@ -1648,7 +1648,7 @@ address,size,name,source
 0x5ff140,104,Room_Reload,src/game/game_flow/room_change/game_phases.c
 0x5ff1b0,1056,,
 0x5ff5d0,44,GamePhase_Enter,src/game/game_flow/room_change/game_task.c
-0x5ff600,160,,
+0x5ff600,148,GamePhase_BeforeOnlineWait,src/game/game_flow/room_change/game_phases.c
 0x5ff6a0,60,GamePhase_WaitForExitRequest,src/game/game_flow/room_change/game_phases.c
 0x5ff6e0,112,OnlineStart_SendPlayerInfo,src/game/game_flow/room_change/game_phases.c
 0x5ff750,108,OnlineStart_SendRandomSeed,src/game/game_flow/room_change/game_phases.c
@@ -2836,7 +2836,7 @@ address,size,name,source
 0x682f80,68,Npc_FindByModel,src/game/player/player_8.c
 0x682fd0,796,func_00651340,src/game/player/player_8.c
 0x6832f0,196,func_00651660,src/game/player/player_8.c
-0x6833c0,240,,
+0x6833c0,236,draw_visible_auxiliary_actor_callbacks,src/game/player/player_15.c
 0x6834b0,772,construct_auxiliary_actor_from_owned_template_and_standard_callbacks,src/game/player/player_8.c
 0x6837c0,712,construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot,src/game/player/player_helper_actor.c
 0x683a90,20,clear_sixty_four_auxiliary_actor_persistent_descriptors,src/game/player/player_14.c
@@ -3100,7 +3100,7 @@ address,size,name,source
 0x692a40,204,script_op_set_type_five_indexed_halfword,src/game/scripts/scripts.c
 0x692b10,208,script_op_restart_type_five_three,src/game/scripts/scripts.c
 0x692be0,40,script_op_halfword_adapter_570120,src/game/scripts/scripts_2.c
-0x692c10,592,,
+0x692c10,584,ScriptOp_DrawTickTimer,src/game/scripts/script_op_draw_tick_timer.c
 0x692e60,216,emit_table_selected_timer_digit,src/game/scripts/scripts.c
 0x692f40,212,func_00660F70,src/game/scripts/scripts_24.c
 0x693020,520,script_op_random_filtered_type_five,src/game/scripts/scripts.c

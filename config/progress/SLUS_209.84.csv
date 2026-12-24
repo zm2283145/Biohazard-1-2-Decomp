@@ -3312,7 +3312,7 @@ address,size,name,source
 0x6c4030,204,script_op_set_type_five_indexed_halfword,src/game/scripts/scripts.c
 0x6c4100,260,func_006723F0,src/game/scripts/scripts_f2.c
 0x6c4210,40,script_op_halfword_adapter_570120,src/game/scripts/scripts_2.c
-0x6c4240,592,,
+0x6c4240,584,ScriptOp_DrawTickTimer,src/game/scripts/script_op_draw_tick_timer.c
 0x6c4490,216,emit_table_selected_timer_digit,src/game/scripts/scripts.c
 0x6c4570,212,func_00660F70,src/game/scripts/scripts_f2.c
 0x6c4650,480,,

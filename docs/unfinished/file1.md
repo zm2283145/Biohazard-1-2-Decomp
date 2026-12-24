@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-531 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+459 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -140,7 +140,6 @@ Starting a game, changing rooms, event flags, record points, the results.
 | `func_005D04B0` | `game` 005D04B0 | 536 | [results_f1.c](../../src/game/game_flow/room_change/results_f1.c) | Called by func\_005CFB00. Calls ResultScreen\_DrawFrame, ScreenSprites\_Draw, ResultScreen\_DrawPictureCursor |
 | `func_005CFB00` | `game` 005CFB00 | 537 | [results_f1.c](../../src/game/game_flow/room_change/results_f1.c) | Called by GamePhase\_ShowResultsOnline. Calls ResultScreen\_CountEntries, ResultScreen\_DrawStatsPage, ResultScreen\_DrawEventList |
 | `func_005D0D10` | `game` 005D0D10 | 553 | [results_f1.c](../../src/game/game_flow/room_change/results_f1.c) | Called by func\_005CFB00. Calls ResultScreen\_DrawFrame, ScreenSprites\_Draw, ResultScreen\_DrawPictureCursor |
-| `func_0034BBC0` | `submain` 0034BBC0 | 940 | [records.c](../../src/game/game_flow/records.c) | Calls get\_session\_mode\_byte, can\_show\_player, random\_number |
 
 ## Game: items
 
@@ -239,12 +238,7 @@ The partners the computer plays offline: choosing a goal, walking, fighting, usi
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `select_position_node_query_mode` | `single` 00825B80 | 70 | [draft](../../src/game/partner_ai/places_and_zones.c#L616) | Its name says: select position node query mode |
-| `classify_single_node_reverse_edge_action` | `single` 00829690 | 101 | [draft](../../src/game/partner_ai/going_to_other_rooms.c#L315) | What the way into place of room is: 4, 5, 8, 9 or 11 from the ways of the places it leads to, else by its switch; -1 when nothing |
-| `classify_item_capacity_or_combine` | `single` 00833530 | 130 | [draft](../../src/game/partner_ai/picking_up_items.c#L41) | Its name says: classify item capacity or combine |
-| `collect_matching_region_objects` | `single` 00829D50 | 147 | [draft](../../src/game/partner_ai/places_and_zones.c#L531) | The zones (on, and not unk3D) at pos (kind 0x85: at the partner; 0x80/0x81 within r) whose top is near pos's height, into out by priority (unk32); how many |
-| `estimate_actor_travel_units` | `single` 0082A420 | 155 | [draft](../../src/game/partner_ai/places_and_zones.c#L396) | How many frames motion takes the partner from `from` to `to`, by its speed for the motion's row (rows 0-6 also by unkB9B); half as many while gOptionsHalfRate |
-| `send_partner_near_enemy` | `single` 008327C0 | 156 | [draft](../../src/game/partner_ai/aiming_and_keeping_distance.c#L65) | The partner heads for a place by the watched enemy: kinds 0-2 and 4-6 by its danger distance 0-2, toward it or (4-6) away; kind 3 by the player's position, in the player's room |
+| `select_position_node_query_mode` | `single` 00825B80 | 70 | [draft](../../src/game/partner_ai/places_and_zones.c#L619) | Its name says: select position node query mode |
 | `choose_weighted_admitted_room_node` | `single` 008264F0 | 181 | [draft](../../src/game/partner_ai/places_and_zones.c#L152) | A place of room `room` to go to (not `not`; with check 1 only ones find\_single\_cross\_room\_link\_by\_triplet allows) that the partner can reach, picked at random by the places' weights; -1 none |
 | `combine_char_specific_items` | `single` 00834A20 | 269 | [draft](../../src/game/partner_ai/using_items.c#L207) | The partner combines items its character knows how to: character 3's 0x195 (with D\_0083A248's, some only hurt or ...), character 4's 0x19A and pairs Item\_GetCombineKind rates, character 7's 0x12C ... |
 
@@ -360,17 +354,6 @@ Spoken lines and when they are said.
 | `tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate` | `game` 00684600 | 201 | [draft](../../src/game/talk/speech/speech_5_f1.c#L204) | Its name says: tick four mode axis rotation curve task with packed sound and commit |
 | `Speech_Update` | `game` 00687420 | 405 | [draft](../../src/game/talk/speech/speech.c#L1086) | Plays speech s on channel ch (0 ours, 1 the other's): fades in each line of its text, shows it letter by letter (some letters garbled when the speaker's unkDB8 is set), holds it, fades it out, and ... |
 
-## Engine: controllers and keyboard
-
-Controllers, vibration and USB keyboards.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `advance_vibration_pattern` | `main` 001B8F90 | 49 | [draft](../../src/engine/controllers_and_keyboard/vibe.c#L86) | Counts the current step down and sends the next step's motor bytes when it ends; stops the pattern after its last step |
-| `update_player_ctrls` | `main` 001AF820 | 156 | [draft](../../src/engine/controllers_and_keyboard/ctrl.c#L152) | Updates every player's Ctrl from the pad input; a pad that is not connected is cleared first, but its fields are overwritten from the empty port right after, so only the button history ends up zero |
-| `decode_controller_packet` | `main` 001A5600 | 205 | [draft](../../src/engine/controllers_and_keyboard/padread.c#L306) | Reads a port's data for this frame: flips the active-low buttons, maps the hardware bits to the game's bits through the pad's map, and scales the sticks |
-| `read_pad_socket` | `main` 001A5C20 | 521 | [draft](../../src/engine/controllers_and_keyboard/padread.c#L187) | Read a socket: connect, read the button profile once, then the buttons and sticks every frame |
-
 ## Engine: drawing
 
 Setting up the screen and sending things to be drawn, the in-game scene among them.
@@ -378,17 +361,11 @@ Setting up the screen and sending things to be drawn, the in-game scene among th
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `Camera_SetDefaults` | `submain` 00345480 | 103 | [draft](../../src/engine/drawing/ingame.c#L151) | The camera's defaults |
-| `func_003424B0` | `submain` 003424B0 | 140 | [draft](../../src/engine/drawing/ingame.c#L398) | Draws an item thing: its bones (into world matrices from the room's object model's poses), then its model part |
-| `Character_DrawBlobShadow` | `submain` 00343340 | 169 | [draft](../../src/engine/drawing/ingame.c#L1531) | Its name says: Character DrawBlobShadow |
 | `flPS2DmaInterrupt` | `main` 0018CC10 | 191 | [draft](../../src/engine/drawing/dmaq.c#L231) | The DMA-end interrupt of the queue's channel: once the packet just sent has finished, sends the next queued entry |
-| `func_00341EB0` | `submain` 00341EB0 | 200 | [draft](../../src/engine/drawing/ingame.c#L667) | Draws one object by its kind: players, NPCs and enemies through their model parts (with their lights), the room and items through their own routines, and objects with their own model (type 10) ... |
-| `func_00341B80` | `submain` 00341B80 | 204 | [draft](../../src/engine/drawing/ingame.c#L251) | Calls begin\_render\_pass\_once, memset, Camera\_SendToRenderer |
-| `Backdrop_UpdateColour` | `main` 001BA180 | 240 | [draft](../../src/engine/drawing/fade.c#L492) | The backdrop's colour: blended toward the next kind-2 action's by the time between them |
 | `func_00348880` | `submain` 00348880 | 326 | [ingame.c](../../src/engine/drawing/ingame.c) | Called by func\_003479E0 |
-| `func_003435F0` | `submain` 003435F0 | 520 | [draft](../../src/engine/drawing/ingame.c#L485) | Draws a model: each shown part with its materials and render state, or queued for sorted drawing (anim's alpha and glow parts), the env-mapped ones with their matrix; extra(obj, part) after each |
-| `func_00342740` | `submain` 00342740 | 570 | [draft](../../src/engine/drawing/ingame.c#L1640) | Called by func\_00343330. Calls reset\_texture\_matrix, flmatInit, flSetRenderState |
+| `func_003435F0` | `submain` 003435F0 | 520 | [draft](../../src/engine/drawing/ingame.c#L486) | Draws a model: each shown part with its materials and render state, or queued for sorted drawing (anim's alpha and glow parts), the env-mapped ones with their matrix; extra(obj, part) after each |
+| `func_00342740` | `submain` 00342740 | 570 | [draft](../../src/engine/drawing/ingame.c#L1958) | Called by func\_00343330. Calls reset\_texture\_matrix, flmatInit, flSetRenderState |
 | `func_00347D60` | `submain` 00347D60 | 581 | [ingame.c](../../src/engine/drawing/ingame.c) | Called by draw\_drop\_shadow. Calls sceVu0MulMatrix, sceVu0ApplyMatrix, sceVu0InnerProduct |
-| `func_00345E50` | `submain` 00345E50 | 621 | [ingame.c](../../src/engine/drawing/ingame.c) | Calls truncate\_float, Points\_RotateAboutCenter, memcpy |
 
 ## Engine: files and disc
 
@@ -398,33 +375,16 @@ Reading files from the disc and the hard drive.
 |---|---|---|---|---|
 | `load_nbd_bundle_by_name` | `main` 001A9DA0 | 145 | [draft](../../src/engine/files_and_disc/nbd_loading.c#L278) | Loads the NBD bundle NAME.NBD (from the room archive with flag 0x10000, else from COMMON\ in ROMDATA.AFS), or with no name the bundle of entry id, then takes in its textures and model |
 
-## Engine: maths
-
-Angles, vectors and matrices.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `Geom_PitchAndHeadingTo` | `submain` 00346CD0 | 65 | [draft](../../src/engine/maths/geom.c#L55) | Its name says: Geom PitchAndHeadingTo |
-
 ## Engine: models and animation
 
 3D models and how they move.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `flPS2ClayRetouchMaterialTag_sub` | `main` 0018BB50 | 62 | [draft](../../src/engine/models_and_animation/mesh_packets.c#L965) | Moves a group's chains after its memory moved: each NEXT tag's address follows the new base |
-| `load_room_collision_files` | `main` 001D15D0 | 95 | [draft](../../src/engine/models_and_animation/charload.c#L568) | Its name says: load room collision files |
 | `decode_motion_groups_20` | `main` 001D4880 | 157 | [draft](../../src/engine/models_and_animation/motionload.c#L115) | Reads a roster file's motion groups and builds the table of motion rows in a motion set |
-| `flPS2GetClaySize` | `main` 00189A40 | 197 | [draft](../../src/engine/models_and_animation/mesh_packets.c#L264) | The mesh's primitives batched for the group's VU1 program: the counts, the materials used and the packet memory (its size and layout) for them |
-| `flExecuteClay` | `main` 0018BC50 | 198 | [draft](../../src/engine/models_and_animation/mesh_packets.c#L1014) | Draws packet group n (1-based): its matrices (rebuilt when the drawing flags changed, copied or rebuilt when the group keeps none), its textures, then its VU1 program's packets, queued for DMA (the ... |
-| `load_door_skeleton_matrices` | `main` 001D5DE0 | 203 | [draft](../../src/engine/models_and_animation/motionload.c#L496) | The room's door models (textures 0x1800-0x1FFF): for each skeleton root (door), its first bone, a number from the first unnumbered bone's scale, its position, and the world and pose matrices of its ... |
-| `load_room_effects` | `main` 001D3E40 | 233 | [draft](../../src/engine/models_and_animation/charload.c#L452) | Reads the room's effects file (e%03d%02d%02d.bin) into a RoomEffects block; prints "ROOM EFFECT OVER!!" when it is too big |
-| `reconcile_enemy_asset_caches` | `main` 001D2DC0 | 268 | [draft](../../src/engine/models_and_animation/enemyload.c#L887) | Loads what the room's enemy groups need for the scenario and lets go of what they no longer do |
-| `flPS2SetMaterialData` | `main` 0018AF90 | 381 | [draft](../../src/engine/models_and_animation/mesh_packets.c#L698) | A material's part of the group's packet: a DMA call of its chain (chain) after the material's registers and colours for the VU program (by matKind), ending in an MSCNT. |
-| `ConvertModelMeshAMO_NormalModel` | `main` 001A34C0 | 389 | [draft](../../src/engine/models_and_animation/chunk.c#L1520) | Convert a mesh without vertex weights: primitives as ConvertModelMeshAMO\_WeightModel's (no type), vertices of position, normal, colour and (when the mesh has UVs) UV: 0x24 bytes, or 0x1C without UVs ... |
-| `ConvertModelMeshAMO_WeightModel` | `main` 001A3AE0 | 430 | [draft](../../src/engine/models_and_animation/chunk.c#L1373) | Convert a mesh with vertex weights: its primitives to a u16 list, its vertices to MeshVertex (colours to bytes, weights to 0-255 over at most 4 bones, the strongest last one taking what the rounding ... |
-| `Vu1_SelectProgram` | `main` 001983E0 | 448 | [draft](../../src/engine/models_and_animation/vu1_headers.c#L178) | The VU1 program for the group: by its drawing flags (the low 24 bits; none above) and its mesh (flags \| format: 0x21035/0x121035 plain, 0x221135/0x321135 with bone weights) |
-| `flPS2ConvClayData` | `main` 00189D60 | 1,043 | [draft](../../src/engine/models_and_animation/mesh_packets.c#L383) | Build the group's packets: per material, a DMA chain of batches (UNPACK of a header and up to vp->bufSize bytes of vertices, then MSCNT), each vertex as the VU program wants it (position with the ADC ... |
+| `load_door_skeleton_matrices` | `main` 001D5DE0 | 203 | [draft](../../src/engine/models_and_animation/motionload.c#L560) | The room's door models (textures 0x1800-0x1FFF): for each skeleton root (door), its first bone, a number from the first unnumbered bone's scale, its position, and the world and pose matrices of its ... |
+| `reconcile_enemy_asset_caches` | `main` 001D2DC0 | 268 | [draft](../../src/engine/models_and_animation/enemyload.c#L891) | Loads what the room's enemy groups need for the scenario and lets go of what they no longer do |
+| `flPS2ConvClayData` | `main` 00189D60 | 1,043 | [draft](../../src/engine/models_and_animation/mesh_packets.c#L440) | Build the group's packets: per material, a DMA chain of batches (UNPACK of a header and up to vp->bufSize bytes of vertices, then MSCNT), each vertex as the VU program wants it (position with the ADC ... |
 
 ## Engine: movies
 
@@ -448,7 +408,6 @@ Pictures, textures and video memory.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `locate_tim2_mip_pixels` | `main` 001A4E60 | 53 | [draft](../../src/engine/pictures_and_textures/tim2.c#L232) | The image of a mipmap level |
 | `load_effect_movie` | `main` 001CF620 | 98 | [draft](../../src/engine/pictures_and_textures/ipu.c#L113) | Loads picture id's file (gEffectMovieFileFmt) into the work area and lays out the movie's buffers after it |
 
 ## Engine: sound
@@ -457,12 +416,8 @@ Sound effects and music.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `SdrSeReq` | `main` 001A67B0 | 72 | [draft](../../src/engine/sound/sdr.c#L325) | Its name says: SdrSeReq |
-| `sdr_dmaadr_set` | `main` 001A6C70 | 73 | [draft](../../src/engine/sound/sdr.c#L793) | Its name says: sdr dmaadr set |
-| `SdrSeChg` | `main` 001A69F0 | 78 | [draft](../../src/engine/sound/sdr.c#L385) | Its name says: SdrSeChg |
-| `queue_sound_bank_transfers` | `main` 001AC250 | 103 | [draft](../../src/engine/sound/sebank.c#L360) | Its name says: queue sound bank transfers |
 | `sending_req` | `main` 001A7A20 | 243 | [sdr.c](../../src/engine/sound/sdr.c) | Its name says: sending req |
-| `merge_sound_bank_metadata` | `main` 001BCA40 | 938 | [draft](../../src/engine/sound/sebank.c#L1315) | Combines the headers of several sound banks into the single header of the merged bank |
+| `merge_sound_bank_metadata` | `main` 001BCA40 | 938 | [draft](../../src/engine/sound/sebank.c#L1311) | Combines the headers of several sound banks into the single header of the merged bank |
 
 ## Engine: starting up
 
@@ -470,12 +425,9 @@ Starting the game, the options and running each frame.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `record_pool_reserve` | `main` 001B1AD0 | 69 | [draft](../../src/engine/starting_up/gamework.c#L94) | A part buffer of count entries for owner |
 | `func_001AE160` | `main` 001AE160 | 76 | [draft](../../src/engine/starting_up/gameinit.c#L303) | Clears the game state and sets the starting flags of a new game |
-| `flPS2DrawPreparation` | `main` 0019FEE0 | 103 | [draft](../../src/engine/starting_up/frame.c#L328) | Start the next frame: clear it (a full-screen sprite in the clear colour) and set the GS state |
-| `decode_npc_set_file_to_spawns` | `main` 001D7720 | 159 | [draft](../../src/engine/starting_up/scenario.c#L334) | The room's NPC placements (r%03d.npc) |
-| `refresh_spk_spm_resource_tables` | `main` 001D7320 | 222 | [draft](../../src/engine/starting_up/scenario.c#L604) | The room's speech data for the scene variant lookup\_scene\_auxiliary\_resource\_index picks: per character (and a shared one, slot 4) sp%02d%02d%02d.bin and spm...bin |
-| `func_001B1E70` | `main` 001B1E70 | 308 | [draft](../../src/engine/starting_up/gamework.c#L180) | The enemy kinds (and their models) the room's enemy sets have now, for the two enemy groups: the lists before are kept in prev\*, and D\_0023BD84/5 say the group's table changed |
+| `refresh_spk_spm_resource_tables` | `main` 001D7320 | 222 | [draft](../../src/engine/starting_up/scenario.c#L618) | The room's speech data for the scene variant lookup\_scene\_auxiliary\_resource\_index picks: per character (and a shared one, slot 4) sp%02d%02d%02d.bin and spm...bin |
+| `func_001B1E70` | `main` 001B1E70 | 308 | [draft](../../src/engine/starting_up/gamework.c#L177) | The enemy kinds (and their models) the room's enemy sets have now, for the two enemy groups: the lists before are kept in prev\*, and D\_0023BD84/5 say the group's table changed |
 
 ## Engine: text
 
@@ -483,9 +435,7 @@ Fonts and writing text on the screen.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `append_gs_image_upload_dma_packet` | `main` 001B56E0 | 94 | [draft](../../src/engine/text/font.c#L154) | GS packet: an image upload of w x h pixels from src to (dx, dy) in the buffer at dbp |
-| `set_up_main_list_in_own_memory` | `main` 001B3DB0 | 159 | [draft](../../src/engine/text/font.c#L385) | Sets the main draw list up for font mode over the font file at font, with its packet buffers in the memory after the glyph buffers instead of the fixed ones |
-| `draw_expanded_glyphs_with_shadow` | `main` 001B5C40 | 162 | [draft](../../src/engine/text/font.c#L1618) | Its name says: draw expanded glyphs with shadow |
+| `draw_expanded_glyphs_with_shadow` | `main` 001B5C40 | 162 | [draft](../../src/engine/text/font.c#L1614) | Its name says: draw expanded glyphs with shadow |
 
 ## Menus: character select
 
@@ -494,7 +444,7 @@ Character select: the lookups behind the select screen and the record pages.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_0034D9C0` | `submain` 0034D9C0 | 385 | [scores_stats_and_restore.c](../../src/menus/character_select/scores_stats_and_restore.c) | Called by func\_0034BBC0. Calls memset, are\_all\_items\_found, add\_found\_documents\_to\_save |
-| `capture_game_state` | `submain` 0034E1C0 | 518 | [draft](../../src/menus/character_select/scores_stats_and_restore.c#L1215) | Puts the whole game state into gSuspendedGame: the flags, the rooms' entry states and timers, the records, the first three players, the room's things, the enemies, the items, the doors and ... |
+| `capture_game_state` | `submain` 0034E1C0 | 518 | [draft](../../src/menus/character_select/scores_stats_and_restore.c#L1435) | Puts the whole game state into gSuspendedGame: the flags, the rooms' entry states and timers, the records, the first three players, the room's things, the enemies, the items, the doors and ... |
 
 ## Menus: collection
 
@@ -502,9 +452,8 @@ The Collection menu, its list screens and unlock flags.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `build_purchased_movie_groups` | `demo` 00555390 | 193 | [draft](../../src/menus/collection/collection_f1.c#L5373) | Its name says: build purchased movie groups |
-| `step_brightness_screen` | `demo` 0054A100 | 322 | [draft](../../src/menus/collection/collection_f1.c#L1861) | The brightness screen: left and right (4, 8) set the brightness (two a step below 0x80 and from it, one above), shown as it goes; Circle (0x10) keeps it, 0x4000 resets it to 0x80 |
-| `draw_collection_sixteen_entry_grid_with_lock_and_price_state` | `demo` 00555B30 | 473 | [draft](../../src/menus/collection/collection_f1.c#L5667) | The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it is open), its number and its price, under the list's tabs, scroll bar and blinking ... |
+| `build_purchased_movie_groups` | `demo` 00555390 | 193 | [draft](../../src/menus/collection/collection_f1.c#L5446) | Its name says: build purchased movie groups |
+| `draw_collection_sixteen_entry_grid_with_lock_and_price_state` | `demo` 00555B30 | 473 | [draft](../../src/menus/collection/collection_f1.c#L5740) | The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it is open), its number and its price, under the list's tabs, scroll bar and blinking ... |
 
 ## Menus: inventory map and files
 
@@ -548,13 +497,9 @@ The title screen, the menus before a game, the demos.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_00540040` | `demo` 00540040 | 2 | a new file | Nothing known yet |
-| `start_character_wheel_turn` | `demo` 00545350 | 119 | [draft](../../src/menus/title_screen/title.c#L3981) | Starts a turn of the character wheel (sub 0: to the right) |
-| `func_00552840` | `demo` 00552840 | 205 | [title.c](../../src/menus/title_screen/title.c) | Called by func\_00551F80. Calls set\_active\_font\_draw\_order, set\_font\_square\_size, set\_active\_font\_palette\_index |
-| `draw_partner_step` | `demo` 00546D40 | 340 | [draft](../../src/menus/title_screen/title.c#L4786) | Its name says: draw partner step |
-| `draw_difficulty_step` | `demo` 00547CF0 | 382 | [draft](../../src/menus/title_screen/title.c#L4872) | Draws the difficulty screen |
-| `draw_character_step` | `demo` 00546500 | 528 | [draft](../../src/menus/title_screen/title.c#L4048) | Draws the character screen (or the item list, sel 6) |
-| `run_partner_step` | `demo` 00547340 | 619 | [draft](../../src/menus/title_screen/title.c#L4250) | The select screen's partner step (state 10): chooses whether the player gets partners (gBootInfo[5] is 0 or 2), goes on to the difficulty step on confirm and back to the character step on cancel |
-| `run_select_state_machine` | `demo` 00543050 | 636 | [draft](../../src/menus/title_screen/title.c#L2014) | The select screen: first the save data question, then the screens of the select itself |
+| `start_character_wheel_turn` | `demo` 00545350 | 119 | [draft](../../src/menus/title_screen/title.c#L4000) | Starts a turn of the character wheel (sub 0: to the right) |
+| `draw_character_step` | `demo` 00546500 | 528 | [draft](../../src/menus/title_screen/title.c#L4067) | Draws the character screen (or the item list, sel 6) |
+| `run_partner_step` | `demo` 00547340 | 619 | [draft](../../src/menus/title_screen/title.c#L4269) | The select screen's partner step (state 10): chooses whether the player gets partners (gBootInfo[5] is 0 or 2), goes on to the difficulty step on confirm and back to the character step on cancel |
 
 ## Online: connection
 
@@ -562,13 +507,7 @@ Talking to the online servers: the network connection itself.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `CngSessionStart_online` | `main` 001CBC30 | 50 | [draft](../../src/online/connection/device_and_session_start.c#L103) | Its name says: CngSessionStart online |
 | `DeviceUpdateStatus` | `main` 001CB8D0 | 88 | [draft](../../src/online/connection/session_exit_f1.c#L44) | draft: 12 words differ; count is kept in s0 and the product id pointer in s4, the original has them the other way round |
-| `CngRecvMsg` | `main` 001CBF40 | 100 | [draft](../../src/online/connection/session_traffic.c#L46) | The next message from the session into out, with its sender in \*id: a member leaving is taken out of the member list (4), game data is appended (1); 32 after a session error |
-| `InetDisconnectAll` | `main` 001CEE40 | 381 | [connect_disconnect_step.c](../../src/online/connection/connect_disconnect_step.c) | Its name says: InetDisconnectAll |
-| `mcsls_recv` | `main` 001C9D60 | 468 | [mcs_session_start.c](../../src/online/connection/mcs_session_start.c) | Its name says: mcsls recv |
-| `prot_00` | `main` 001CD6B0 | 659 | [net_connection.c](../../src/online/connection/net_connection.c) | Its name says: prot 00 |
-| `prot_01` | `main` 001CE100 | 782 | [net_connection.c](../../src/online/connection/net_connection.c) | Its name says: prot 01 |
 
 ## Online: game session
 
@@ -776,42 +715,17 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_00100000` | `main` 00100000 | 2 | a new file | Nothing known yet |
-| `func_00116DBC` | `main` 00116DBC | 2 | [_sceSifCmdIntrHdlr.c](../../libraries/sony/libkernl/_sceSifCmdIntrHdlr.c) | Nothing known yet |
-| `mwsffrm_SaveFrmDetail` | `main` 0015DBA0 | 17 | [draft](../../libraries/cri/sofdec/mwsffrm_scan2.c#L44) | Keeps the picture attributes of the frame handed out (its structure, chroma format, field order and chroma positions) for SFX. |
 | `sfxzmv_GetZfrmInf` | `main` 0017D7B0 | 32 | [draft](../../libraries/cri/sofdec/sfxz_scan2.c#L51) | The entry between tag and endtag in the depth frames' tag group, or none and size 0 when there is no group |
-| `memcmp` | `main` 00107AB8 | 37 | [libc_125660.c](../../libraries/open_source/newlib/libc_125660.c) | Its name says: memcmp |
-| `sfxcnv_CnvAlpFul2Ycc420plnToArgb8888` | `main` 0017ABA0 | 38 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L63) | Converts the two alpha planes of a mode 241 frame with CFT's ARGB420 converter |
-| `sceSifWriteBackDCache` | `main` 00116D10 | 43 | [_sceSifCmdIntrHdlr.c](../../libraries/sony/libkernl/_sceSifCmdIntrHdlr.c) | Its name says: sceSifWriteBackDCache |
 | `memcpy` | `main` 00107B50 | 44 | [libc_125660.c](../../libraries/open_source/newlib/libc_125660.c) | Its name says: memcpy |
-| `memset` | `main` 00107D08 | 48 | [newlib_2.c](../../libraries/open_source/newlib/newlib_2.c) | Its name says: memset |
 | `sfxcnv_CnvAlphFulYcc420mbToArgb8888mb` | `main` 0017B6A0 | 48 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L197) | The macroblock frame with alpha in its lower half, to macroblock ARGB8888 |
 | `sfxcnv_CnvOpeqYcc420plnToY84C44` | `main` 0017BD70 | 51 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L271) | Converts planar YCC to Y84C44: a luma buffer and a chroma buffer |
-| `sfxcnv_CnvYcc420mbToArgb8888` | `main` 0017AFC8 | 54 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L119) | Converts a macroblock YCC frame to linear ARGB8888 |
-| `sfxcnv_CnvYcc420mbToArgb8888mb` | `main` 0017B5C8 | 54 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L171) | The same conversion with a macroblock output |
 | `sfxcnv_CnvYcc420plnToYuv422` | `main` 0017BAD8 | 59 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L237) | Converts a planar YCC frame to YUV422 |
 | `sfxcnv_CnvYcc420plnToArgb8888` | `main` 0017A9A8 | 60 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L30) | Converts a planar YCC frame to ARGB8888 |
 | `CFT_Ycc420mbToArgb8888mbUserTable` | `main` 0014F410 | 61 | [cft.c](../../libraries/cri/sofdec/cft.c) | Its name says: CFT Ycc420mbToArgb8888mbUserTable |
 | `sfxcnv_CnvYcc420plnToRgb888` | `main` 0017CA58 | 61 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L302) | Converts a planar YCC frame to RGB888 |
 | `sfxcnv_CnvAlphFulYcc420mbToArgb8888` | `main` 0017B0A0 | 63 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L145) | The macroblock frame with alpha in its lower half, to linear ARGB8888 |
 | `Sofdec_latch_first_published_picture_baseline_with_B_reference_policy_candidate` | `main` 0016EF70 | 66 | [draft](../../libraries/cri/sofdec/sfmpv_scan5.c#L291) | Records the start offset of the video: the time code of the current picture less the stream's start time |
-| `sfmpv_SetFrmInf` | `main` 0016FD00 | 68 | [draft](../../libraries/cri/sofdec/sfmpv_scan.c#L351) | Fills the frame information handed to the application from the decoded frame and marks it as handed out |
-| `strcpy` | `main` 0010AD00 | 69 | [newlib_3.c](../../libraries/open_source/newlib/newlib_3.c) | Its name says: strcpy |
-| `sfxcnv_CnvAlphFulYcc420plnToArgb8888` | `main` 0017AC38 | 70 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L86) | Converts a frame whose lower half holds alpha: the colour from the upper half, then the alpha over it |
 | `CFT_Ycc420mbToArgb8888UserTable` | `main` 0014F528 | 71 | [cft.c](../../libraries/cri/sofdec/cft.c) | Its name says: CFT Ycc420mbToArgb8888UserTable |
-| `strlen` | `main` 0010AE98 | 78 | [strcspn.c](../../libraries/open_source/newlib/strcspn.c) | Its name says: strlen |
-| `MPS_DecodeChunk` | `main` 00156140 | 82 | [draft](../../libraries/cri/mpeg_video/mps_scan.c#L293) | Decodes a chunk of a system stream: its headers in turn, remembering the last system header of its kind |
-| `mpv_GetLowerInf` | `main` 0015B650 | 85 | [draft](../../libraries/cri/mpeg_video/mpvhdr_scan.c#L354) | Copies the lower decoder's picture attributes, bit rate, VBV buffer size (in 2048-byte units) and delay and the GOP's closed and broken-link flags into the handle |
-| `close_file_all` | `main` 0013C2D0 | 89 | [draft](../../libraries/cri/files/htci.c#L839) | Closes the cached files and empties the list; 0 when there is no list |
-| `htCiLoadFcache` | `main` 0013C578 | 98 | [draft](../../libraries/cri/files/htci.c#L884) | Reads the file list flist and fills the file cache in fcbuf (dvCiLoadFcache's shape); the bytes used |
-| `func_00100338` | `main` 00100338 | 103 | [cdvd000.c](../../libraries/sony/libcdvd/cdvd000.c) | Calls WaitSema, ExitDeleteThread, scePrintf |
-| `strncat` | `main` 0010AFD0 | 107 | [strcspn.c](../../libraries/open_source/newlib/strcspn.c) | Its name says: strncat |
-| `strncmp` | `main` 0010B180 | 110 | [strcspn.c](../../libraries/open_source/newlib/strcspn.c) | Its name says: strncmp |
-| `func_0017D988` | `main` 0017D988 | 134 | [sfxz.c](../../libraries/cri/sofdec/sfxz.c) | Nothing known yet |
-| `serialize_PS2RNA_group_control_deltas_into_DTX_command_block_candidate` | `main` 0013DD40 | 174 | [ps2_rna.c](../../libraries/cri/adx/ps2_rna.c) | Its name says: serialize PS2RNA group control deltas into DTX command block |
-| `Sofdec_reserve_or_reuse_picture_record_and_prepare_reference_request_candidate` | `main` 0016EC58 | 198 | [sfmpv_scan9.c](../../libraries/cri/sofdec/sfmpv_scan9.c) | Its name says: Sofdec reserve or reuse picture record and prepare reference request |
-| `service_CRI_file_stream_read_completion_and_reserve_next_sector_chunk_candidate` | `main` 00130540 | 222 | [adxstm.c](../../libraries/cri/adx/adxstm.c) | Its name says: service CRI file stream read completion and reserve next sector chunk |
-| `cftraw_CnvMbRAW8toPlaneARGB` | `main` 0014CCF8 | 2,494 | [cft.c](../../libraries/cri/sofdec/cft.c) | Its name says: cftraw CnvMbRAW8toPlaneARGB |
-| `cftraw_CnvMbRAW8toARGB` | `main` 0014A590 | 2,521 | [cft.c](../../libraries/cri/sofdec/cft.c) | Its name says: cftraw CnvMbRAW8toARGB |
 
 ## Libraries: online lobby
 

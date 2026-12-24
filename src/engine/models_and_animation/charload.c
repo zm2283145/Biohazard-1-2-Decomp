@@ -87,7 +87,7 @@ extern u8 D_00363910[];
 extern u8 D_003632F0[];
 extern u8 D_00363310[];
 extern u8 D_0037B9B0[];
-extern char *D_0023A0F8;
+extern char *D_0023A0F8[];
 extern char D_00238230[];   /* "%sr%03d\\e%03d%02d%02d.bin" */
 extern char D_00238250[];   /* "e%03d%02d%02d.bin" */
 extern char D_00238270[];   /* "ROOM EFFECT OVER!! (num %d)" */
@@ -102,6 +102,21 @@ void set_background_colour(s32 a);
 void printf_at_in_color(s32 x, s32 y, s32 color, s32 a, const char *fmt, ...);
 void Frame_RunSystemFrames(s32 a);
 void RoomData_CopyThreeTables(void *data, RoomEffects *fx, u8 *out);
+#ifdef VERSION_F2
+extern char D_00247560[];
+#define D_00238230 D_00247560
+extern char D_00247580[];
+#define D_00238250 D_00247580
+extern char D_002475C0[];
+#define D_00238290 D_002475C0
+extern char D_002475A0[];
+#define D_00238270 D_002475A0
+extern char D_002475E0[];
+#define D_002382B0 D_002475E0
+extern char D_002475F0[];
+#define D_002382C0 D_002475F0
+#endif
+
 void load_room_effects(u8 room, u8 a, u8 b);
 extern char D_002380C0[]; /* "%03d%02d%02d.bin" */
 extern char D_002380E0[]; /* "DATA\\ROM\\MODEL\\ST_HIT\\r%03d\\w%s" */
@@ -444,17 +459,25 @@ void load_room_objects(u8 room, u8 a, u8 b) {
 }
 #pragma pop
 
-#ifdef NON_MATCHING /* not matching, and not checked instruction by instruction: some offsets, constants or calls read
-   differently from the original */
+#pragma push
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
 /* Reads the room's effects file (e%03d%02d%02d.bin) into a RoomEffects block; prints "ROOM EFFECT OVER!!" when it is
-   too big.
+   too big (File 1: more than 0x8000 bytes, File 2: 0x5000).
+   Both games.
+   match: two optimiser switches for this function (the original needs both): with propagation on, the compiler
+   writes &D_0036397C's members absolutely (the original keeps the block's address in s4); with loop invariants on, it
+   moves the START mask out of the wait loop into a saved register (the original tests it with andi). The model
+   pointer is stored twice, once by its absolute address and once through e, as the original does.
    Both games. */
 void load_room_effects(u8 room, u8 a, u8 b) {
-    char name[0x100];
-    s32 *p;
-    u32 size;
+    char name[272];
+    RoomEffects *e;
+    u8 *p;
     s32 n1;
     s32 n3;
+    u32 size;
+    Slot1468 *m;
 
     set_current_asset_registry_key(D_0023BE2C * 0x30 + 0x2100);
     flSetRenderState(0x15, 0);
@@ -464,20 +487,22 @@ void load_room_effects(u8 room, u8 a, u8 b) {
     flSetRenderState(0xC, 0);
     flSetRenderState(0x66, 1);
     flSetRenderState(2, 0);
+    m = &D_0038E774;
     if (gOptions.useArchives == 0) {
-        D_0038E774.buf = record_pool_reserve(0x400, 7);
-        D_0038E774.unk818 = NULL;
-        load_model_by_file_name((room << 16) | (a << 8) | b, -1, &D_0038E774, 2);
+        m->buf = record_pool_reserve(0x400, 7);
+        m->unk818 = NULL;
+        load_model_by_file_name((room << 16) | (a << 8) | b, -1, m, 2);
     }
-    D_00363994 = &D_0038E774;
     D_0036397C.model = &D_0038E774;
-    D_0036397C.n1 = 0;
-    p = (s32 *)(gOptionsWorkMemory + 0x200000);
-    D_0036397C.n3 = 0;
-    D_0036397C.n2 = 0;
-    memset(name, 0, sizeof(name));
+    e = &D_0036397C;
+    e->model = &D_0038E774;
+    p = (u8 *)(gOptions.workMemory + 0x200000);
+    e->n1 = 0;
+    e->n3 = 0;
+    e->n2 = 0;
+    memset(name, 0, 0x100);
     if (gOptions.useArchives == 0) {
-        sprintf(name, D_00238230, D_0023A0F8, gOptions.scenario, gOptions.scenario,
+        sprintf(name, D_00238230, D_0023A0F8[0], gOptions.scenario, gOptions.scenario,
             gOptions.room, gOptions.roomVariant);
         size = gfx_decode_image_dispatch(name, p, 1, 0);
     } else {
@@ -487,15 +512,18 @@ void load_room_effects(u8 room, u8 a, u8 b) {
     if (size == 0) {
         return;
     }
-    n1 = *p++;
+    n1 = *(s32 *)p;
+    p += 4;
     memcpy(D_00363910, p, n1 * 8);
-    p = (s32 *)((u8 *)p + ((n1 * 8) & ~3));
-    D_0036397C.n2 = *p++;
-    memcpy(D_003632F0, p, D_0036397C.n2 * 12);
-    p = (s32 *)((u8 *)p + ((D_0036397C.n2 * 12) & ~3));
-    n3 = *p++;
+    p += (n1 * 8) & ~3;
+    e->n2 = *(s32 *)p;
+    p += 4;
+    memcpy(D_003632F0, p, e->n2 * 12);
+    p += (e->n2 * 12) & ~3;
+    n3 = *(s32 *)p;
+    p += 4;
     if (D_0023BB98 != 0) {
-        if (n3 > 0x20 || size > 0x8000) {
+        if (n3 > 0x20 || size > VER(0x8000, 0x5000)) {
             while (!(gCtrl[0] & 0x8000)) {
                 update_player_ctrls();
                 set_background_colour(1);
@@ -509,14 +537,15 @@ void load_room_effects(u8 room, u8 a, u8 b) {
                 Frame_RunSystemFrames(1);
             }
         }
-        set_background_colour(0);
+        set_background_colour(VER(0, 0xC));
     }
     memcpy(D_00363310, p, n3 * 0x30);
-    RoomData_CopyThreeTables((u8 *)p + ((n3 * 0x30) & ~3), &D_0036397C, D_0037B9B0);
-    D_0036397C.n1 = n1;
-    D_0036397C.n3 = n3;
+    p += (n3 * 0x30) & ~3;
+    RoomData_CopyThreeTables(p, e, D_0037B9B0);
+    e->n1 = n1;
+    e->n3 = n3;
 }
-#endif
+#pragma pop
 
 /* The room's hit data (w%03d%02d%02d.bin walls, g... ground); 1 and 2 say which loaded. */
 /* The model slot of what a character holds. */
@@ -562,58 +591,55 @@ void load_held_item_model(u8 held, u8 model) {
     }
 }
 
-#ifdef NON_MATCHING /* 1 word off: the original loads 1 into the result (li); ++ is what keeps the registers */
-/* Both games. */
-// src: PAL-SERVER 0x001CD160 GUESS (confidence: high)
 s32 load_room_collision_files(u8 room, u8 a, u8 b) {
-    char id[0x100];
-    char name[0x100];
-    u8 *buf;
-    u32 off;
+    char id[256];
+    char name[256];
+    u8 *walls;
     s32 r;
+    u32 off;
+    u8 *floor;
     s32 n;
 
     sprintf(id, D_002380C0, room, a, b);
     r = 0;
     off = 0;
-    buf = D_003065FC[0];
+    walls = D_003065FC[0];
     /* match: each pair of branches ends in one shared block, reached by goto from the other. */
     if (gOptions.useArchives == 0) {
         sprintf(name, D_002380E0, room, id);
-        n = gfx_decode_image_dispatch(name, buf, 1, 0);
+        n = gfx_decode_image_dispatch(name, walls, 1, 0);
         if (n > 0) {
             off = (n + 0x3F) & ~0x3F;
-            goto walls;
+            goto set_up_walls;
         }
     } else {
         sprintf(name, D_00238100, id);
-        n = read_room_file(name, buf);
+        n = read_room_file(name, walls);
         if (n > 0) {
             off = (n + 0x3F) & ~0x3F;
-        walls:
-            initialize_and_relocate_collision_grid(buf);
-            r++;
+        set_up_walls:
+            initialize_and_relocate_collision_grid(walls);
+            r = 1;
         }
     }
-    buf += off;
+    floor = walls + off;
     if (gOptions.useArchives == 0) {
         sprintf(name, D_00238110, room, id);
-        n = gfx_decode_image_dispatch(name, buf, 1, 0);
+        n = gfx_decode_image_dispatch(name, floor, 1, 0);
         if (n > 0) {
-            goto floor;
+            goto set_up_floor;
         }
     } else {
         sprintf(name, D_00238130, id);
-        n = read_room_file(name, buf);
+        n = read_room_file(name, floor);
         if (n > 0) {
-        floor:
-            initialize_and_relocate_floor_grid_b(buf);
+        set_up_floor:
+            initialize_and_relocate_floor_grid_b(floor);
             r += 2;
         }
     }
     return r;
 }
-#endif
 
 /* Loads a room's paired data files (collision data).
    Both games. */

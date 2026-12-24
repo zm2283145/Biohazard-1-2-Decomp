@@ -226,41 +226,54 @@ static Tim2Picture *get_tim2_picture_header(Tim2File *tim, s32 index) {
 }
 #pragma pop
 
-#ifdef NON_MATCHING   /* 4 words off: the picture pointer and its copy sit in each other's register */
-/* The image of a mipmap level.
-   Both games. */
+#pragma push
+#pragma optimization_level 4
 u8 *locate_tim2_mip_pixels(Tim2File *tim, s32 index, s32 mip) {
+    s32 headerSize;
+    s32 mipHeaderSize;
     s32 i;
-    u32 *sizes[8];
-    Tim2Picture *ph;
+    s32 imageSize;
+    u8 *data;
+    u8 *image;
+    u8 *picture;
     s32 k;
     s32 n;
-    s32 hsize;
-    u8 *p;
-    s32 off;
-    Tim2MipHeader *pm;
+    u8 *sizes[7];
+    u32 size;
 
-    ph = (Tim2Picture *)get_tim2_picture_header(tim, 0);
-    n = ph->mipmaps;
-    p = (u8 *)ph;
-    hsize = 0x30;
-    if (n > 1) {
-        for (i = 0, k = n - 1, pm = (Tim2MipHeader *)(ph + 1); i < k; i++) {
-            sizes[i] = &pm->sizes[i];
+    data = (u8 *)get_tim2_picture_header(tim, 0);
+    picture = data;
+    headerSize = sizeof(Tim2Picture);
+    data += headerSize;
+    if (picture[0x11] > 1) { /* Tim2Picture.mipmaps */
+        n = picture[0x11];
+        for (i = 0, k = n - 1; i < k; i++) {
+            /* the address of size i in the mipmap header: the offset of its sizes member is added last */
+            sizes[i] = (u8 *)((u32)data + (i << 2) + (u32)&((Tim2MipHeader *)0)->sizes);
         }
-        hsize += n < 5 ? 0x20 : 0x30;
+        if (n < 5) {
+            mipHeaderSize = 0x20;
+        } else {
+            mipHeaderSize = 0x30;
+        }
+        data += mipHeaderSize;
+        headerSize += mipHeaderSize;
     }
-    p += InputTim2AlignRegulation(tim, hsize);
-    if (ph->mipmaps > 1) {
-        off = 0;
+    data = picture + InputTim2AlignRegulation(tim, headerSize);
+    if (picture[0x11] > 1) {
+        imageSize = 0;
         for (i = 0; i < mip; i++) {
-            off += InputTim2AlignRegulation(tim, *sizes[i]);
+            size = *(u32 *)sizes[i];
+            size = InputTim2AlignRegulation(tim, size);
+            imageSize += size;
         }
-        p += off;
+        image = data + imageSize;
+    } else {
+        image = data;
     }
-    return p;
+    return image;
 }
-#endif
+#pragma pop
 
 /* The palette, or NULL.
    Both games. */

@@ -652,9 +652,10 @@ s32 select_single_empty_record_fallback_task(DrawObjFull *obj) {
     return 0;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
-/* File 2: 23 instructions differ (saved registers), so File 2 still links its assembly.
-   File 1 only. */
+/* Which carried item reloads weapon w: the fullest ammunition that holds more than the weapon does, else the
+   fullest box that combines with it; File 2 lets Partner_ChooseCapsuleMedicine pick for the capsule shooters.
+   0 when the weapon is full or nothing fits.
+   Both games. */
 u8 find_compatible_partner_id(DrawObjFull *obj, u8 w) {
     u8 slots[8];
     s16 have;
@@ -681,7 +682,9 @@ u8 find_compatible_partner_id(DrawObjFull *obj, u8 w) {
 #endif
 #ifdef VERSION_F2   /* File 2 handles items 0xF to 0x12 apart */
     if (gRoomItems[w].itemId >= 0xF && gRoomItems[w].itemId < 0x13) {
-        return Partner_ChooseCapsuleMedicine(obj, w);
+        /* match: the pick goes through gun, which gives the original its registers */
+        gun = Partner_ChooseCapsuleMedicine(obj, w);
+        return gun;
     }
 #endif
     for (i = 0; i < n; i++) {

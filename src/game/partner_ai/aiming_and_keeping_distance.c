@@ -46,7 +46,6 @@ s32 poll_navigation_status(DrawObjFull *obj, s32 quick) {
     return 0;
 }
 
-#ifdef NON_MATCHING   /* the original does not form the addresses of the point's parts; the outer switch shares its index */
 extern f32 kTwoPi;          /* 2 pi */
 extern s8 D_00838D60[][4];
 extern u8 D_00839AB0[];
@@ -57,11 +56,12 @@ static inline f32 AngleRad(s16 a) {
     return kTwoPi * (s32)(u16)a / 65536.0f;
 }
 
-#pragma opt_common_subs off
 /* The partner heads for a place by the watched enemy: kinds 0-2 and 4-6 by its danger distance 0-2,
    toward it or (4-6) away; kind 3 by the player's position, in the player's room. File 2's kind 7 walks
    straight to the player. 0 when it starts walking (step 2), 1 when there is no way or it is there.
    Both games. */
+/* match: the point is zeroed through the array and the enemy's place added through its struct view (as the copies
+   below use); with one view for both, the compiler keeps the addresses of at[1] and at[2]. */
 s32 send_partner_near_enemy(DrawObjFull *obj, s32 kind) {
     DrawObjFull *t = obj->watched;
     f32 at[3];
@@ -113,9 +113,9 @@ s32 send_partner_near_enemy(DrawObjFull *obj, s32 kind) {
             ang = (s16)(ang - 0x8000);
         }
         flvecRotY(at, AngleRad(ang));
-        at[0] += t->pos[0];
-        at[1] += t->pos[1];
-        at[2] += t->pos[2];
+        ((F3 *)at)->v[0] += t->pos[0];
+        ((F3 *)at)->v[1] += t->pos[1];
+        ((F3 *)at)->v[2] += t->pos[2];
         break;
     case 3:
         if (obj->room != gOptionsRoom[0]) {
@@ -152,8 +152,6 @@ s32 send_partner_near_enemy(DrawObjFull *obj, s32 kind) {
     set_single_actor_action_and_clear_substates(obj, 2);
     return 0;
 }
-#pragma opt_common_subs reset
-#endif
 
 /* The moving step: runs the table entry for the thinking step's next state (unk103B), then ends it (flag 4).
    Both games. */

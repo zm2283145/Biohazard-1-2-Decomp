@@ -651,8 +651,26 @@ extern char D_0055FC70[];       /* "demo/battle.adx" */
 extern char D_0055FC80[];       /* "demo/hint.adx" */
 #ifdef VERSION_F2
 void register_unique_render_callback_up(void (*fn)(void));
-void func_0054F1C0(TitleWork *w);
-void func_0054F1E0(TitleWork *w);
+/* match: static, as File 1's restart_intro_at_sub_0 is: run_attract_movies only picks the original's registers for
+   its skip test when the compiler knows this function is the file's own. */
+static void func_0054F1C0(TitleWork *w) {
+    w->sub = 3;
+    w->step = 0;
+    w->unk3 = 0;
+    w->timer = 0;
+    w->unkA = 0;
+    w->pulsePhase = 0;
+}
+
+void func_0054F1E0(TitleWork *w) {
+    w->sub = 1;
+    w->step = 0;
+    w->unk3 = 0;
+    w->timer = 0;
+    w->unkA = 0;
+    w->pulsePhase = 0;
+    w->skip = 0;
+}
 void func_0054F3D0(void);
 extern char D_0056C0B0[];
 extern char D_0056C0D0[];
@@ -663,7 +681,6 @@ extern char D_0056C0D0[];
 #define ATTRACT_ADX1 D_0055FC80
 #endif
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Attract mode: plays the two demo movies in turn, each with its own sound, then goes back to the intro. It is sub 1
    in File 1 and sub 2 in File 2; both games compile this copy.
    File 1 only. */
@@ -1971,9 +1988,9 @@ void load_select_screen(TitleWork *w) {
     }
 }
 
-extern s32 D_003063E8;          /* menu controls: held */
-extern s32 gMenuPad;          /* pressed */
-extern u16 D_003063F8;          /* repeating */
+extern s32 D_003063E8[];          /* menu controls: held */
+extern s32 gMenuPad[];          /* pressed */
+extern u16 D_003063F8[];          /* repeating */
 extern u8 gHasSuspendedGame[];         /* (Options) */
 extern char *D_005595D0[4];     /* the question's lines */
 extern char D_005606A0[], D_005606A8[], D_005606B0[], D_005606B8[];   /* yes / no, highlighted or not */
@@ -2008,15 +2025,15 @@ void run_difficulty_step(TitleWork *w, SelectWork *s);
         }                                               \
     } while (0)
 
-#ifdef NON_MATCHING   /* not matching */
+#ifndef VERSION_F2
 /* The select screen: first the save data question, then the screens of the select itself.
    File 1 only. */
 void run_select_state_machine(TitleWork *w) {
     SelectWork *s = D_003065FC[0];
 
-    s->held = D_003063E8;
-    s->pressed = gMenuPad;
-    s->nav = D_003063F8 | s->pressed;
+    s->held = D_003063E8[0];
+    s->pressed = gMenuPad[0];
+    s->nav = D_003063F8[0] | s->pressed;
     if (s->state >= 8 && s->state < 12) {
         s->idle++;
         if (s->held != 0) {
@@ -2109,15 +2126,17 @@ void run_select_state_machine(TitleWork *w) {
         break;
     case 4:
         if (func_001C0C20() == 0) {
-            if (McActResult() != 0) {
-                gBootInfo[0x20] = 0;
-                gBootInfo[0x22] = 0;
-            } else if (gBootInfo[0x22] == 1) {
-                if (s->sel == 1) {
+            if (McActResult() == 0) {
+                if (gBootInfo[0x22] == 1) {
+                    if (s->sel == 1) {
+                        gBootInfo[0x20] = 0;
+                        gBootInfo[0x22] = 0;
+                    } else {
+                        gBootInfo[0x20] = 1;
+                    }
+                } else {
                     gBootInfo[0x20] = 0;
                     gBootInfo[0x22] = 0;
-                } else {
-                    gBootInfo[0x20] = 1;
                 }
             } else {
                 gBootInfo[0x20] = 0;
@@ -4777,43 +4796,61 @@ static inline void SelectOpen(SelectWork *s, s32 n) {
     }
 }
 
-#ifdef NON_MATCHING   /* same 340 words as the original; only register pairs differ (i against the pointer to tmp, f2 against f3); built with optimization level 4, size */
-/* Draws the partner screen.
-   File 1 only. */
+#ifndef VERSION_F2
 #pragma push
 #pragma optimization_level 4
 #pragma optimize_for_size on
+/* Draws the partner screen.
+   File 1 only. */
 void draw_partner_step(TitleWork *w, SelectWork *s) {
-    UiElem tmp;
     UiElem *e;
-    s32 i;
     s32 x;
+    s16 *bw;
     s32 len;
+    s32 *page;
+    UiElem tmp;
+    s32 i;
+    u32 *color;
+    s32 *an;
 
-    SelectOpen(s, 5);
+    for (i = 0; i < 5; i++) {
+        an = &s->anim[i];
+        if (*an == 1 && s->open[i] < 1.0f) {
+            if (!((s->open[i] += D_00239CBC) < 1.0f)) {
+                s->open[i] = 1.0f;
+            }
+        }
+        if (*an == 2 && s->open[i] > 0.0f) {
+            if ((s->open[i] -= D_00239CBC) <= 0.0f) {
+                s->open[i] = 0.0f;
+            }
+        }
+    }
     s->blink2--;
     if (s->blink2 < 0) {
         s->blink2 += 0x20;
     }
     e = &s->elems[256];
-    for (i = 0; i < 5; i++, e++) {
+    for (i = 0, page = &tmp.page; i < 5; i++, e++) {
         if ((*(s16 *)(gBootInfo + 0x10) == 0 || i != 0) && e->visible != 0) {
             if (i == 0) {
                 tmp = *e;
-                tmp.page += gBootInfo[8];
+                *page += gBootInfo[8];
                 draw_select_pictures(s, &tmp, 1);
             } else {
                 draw_select_pictures(s, e, 1);
             }
         }
     }
+    color = &tmp.color;
+    bw = &tmp.bw;
     for (; i < 8; i++, e++) {
         if (e->visible != 0) {
             tmp = *e;
             if (i - 5 == 1 || i - 5 == 2) {
-                tmp.color = ((u32)(255.0f * s->open[i - 5]) << 24) | 0xFFFFFF;
+                *color = ((u32)(255.0f * s->open[i - 5]) << 24) | 0xFFFFFF;
             } else {
-                tmp.bw = (f32)tmp.bw * s->open[i - 5];
+                *bw = (f32)*bw * s->open[i - 5];
             }
             draw_select_pictures(s, &tmp, 1);
         }
@@ -4864,28 +4901,48 @@ void draw_partner_step(TitleWork *w, SelectWork *s) {
         draw_text_at_cursor((u8 *)D_0023A440[1]);
     }
 }
-#endif
+#pragma pop
 
-#ifdef NON_MATCHING   /* not matching */
+/* match: as draw_partner_step: the copied element's members are written through pointers set up once, and the rows'
+   opening loop is written out. */
 /* Draws the difficulty screen.
    File 1 only. */
 void draw_difficulty_step(TitleWork *w, SelectWork *s) {
     UiElem tmp;
     UiElem *e;
+    s32 y;
     s32 i;
     s32 x;
-    s32 y;
+    s32 *page;
+    s16 *vis;
+    u32 *color;
+    s16 *bw;
+    s32 len;
+    s32 *an;
 
-    SelectOpen(s, 8);
-    if (--s->blink2 < 0) {
+    for (i = 0; i < 8; i++) {
+        an = &s->anim[i];
+        if (*an == 1 && s->open[i] < 1.0f) {
+            if (!((s->open[i] += D_00239CBC) < 1.0f)) {
+                s->open[i] = 1.0f;
+            }
+        }
+        if (*an == 2 && s->open[i] > 0.0f) {
+            if ((s->open[i] -= D_00239CBC) <= 0.0f) {
+                s->open[i] = 0.0f;
+            }
+        }
+    }
+    s->blink2--;
+    if (s->blink2 < 0) {
         s->blink2 += 0x20;
     }
     e = &s->elems[256];
-    for (i = 0; i < 5; i++, e++) {
+    for (i = 0, page = &tmp.page; i < 5; i++, e++) {
         if ((*(s16 *)(gBootInfo + 0x10) == 0 || i != 0) && e->visible != 0) {
             if (i == 0) {
                 tmp = *e;
-                tmp.page += gBootInfo[8];
+                *page += gBootInfo[8];
                 draw_select_pictures(s, &tmp, 1);
             } else {
                 draw_select_pictures(s, e, 1);
@@ -4893,34 +4950,44 @@ void draw_difficulty_step(TitleWork *w, SelectWork *s) {
         }
     }
     e = &s->elems[270];
-    for (i = 0; i < 3; i++, e++) {
+    for (i = 14, vis = &tmp.visible, color = &tmp.color, bw = &tmp.bw; i < 17; i++, e++) {
         tmp = *e;
-        tmp.visible = 1;
-        if (i == 1 || i == 2) {
-            tmp.color = ((u32)(255.0f * s->open[i]) << 24) | 0xFFFFFF;
+        *vis = 1;
+        if (i - 14 == 1 || i - 14 == 2) {
+            *color = ((u32)(255.0f * s->open[i - 14]) << 24) | 0xFFFFFF;
         } else {
-            tmp.bw = (f32)tmp.bw * s->open[i];
+            *bw = (f32)*bw * s->open[i - 14];
         }
         draw_select_pictures(s, &tmp, 1);
     }
     if (s->sel == 5) {
         tmp = s->elems[264];
-        tmp.visible = 1;
+        *vis = 1;
         tmp.by = s->elems[275 + w->unkD[1] * 2].by + 4;
-        tmp.color = 0xFF804000;
+        *color = 0xFF804000;
         tmp.b = 1;
         tmp.u0 = s->blink2;
         draw_select_pictures(s, &tmp, 1);
     }
-    for (i = 0; i < 4; i++) {
-        tmp = s->elems[275 + i * 2];
-        tmp.visible = 1;
-        tmp.bw = (f32)tmp.bw * s->open[3 + i];
-        draw_select_pictures(s, &tmp, 1);
-    }
+    tmp = s->elems[275];
+    *vis = 1;
+    *bw = (f32)*bw * s->open[3];
+    draw_select_pictures(s, &tmp, 1);
+    tmp = s->elems[277];
+    *vis = 1;
+    *bw = (f32)*bw * s->open[4];
+    draw_select_pictures(s, &tmp, 1);
+    tmp = s->elems[279];
+    *vis = 1;
+    *bw = (f32)*bw * s->open[5];
+    draw_select_pictures(s, &tmp, 1);
+    tmp = s->elems[281];
+    *vis = 1;
+    *bw = (f32)*bw * s->open[6];
+    draw_select_pictures(s, &tmp, 1);
     if (s->sel == 5) {
         tmp = s->elems[265];
-        tmp.visible = 1;
+        *vis = 1;
         tmp.by = s->elems[275 + w->unkD[1] * 2].by;
         draw_select_pictures(s, &tmp, 1);
     }
@@ -4929,15 +4996,15 @@ void draw_difficulty_step(TitleWork *w, SelectWork *s) {
         set_active_font_palette_index(0);
         set_font_square_size(0x18);
         set_active_font_packed_rgba(0x80808080);
-        for (i = 0, y = 0xB0; i < w->unkD[2]; i++, y += 0x30) {
-            x = (0x100 - (s32)strlen(D_00559620[i]) * 12) / 2;
+        for (y = 0xB0, i = 0; i < w->unkD[2]; y += 0x30, i++) {
+            len = strlen(D_00559620[i]);
+            x = (0x100 - len * 12) / 2;
             set_active_font_cursor_xy(x + 0x38, y + 6);
             draw_text_at_cursor((u8 *)D_00559620[i]);
         }
     }
 }
 #endif
-
 
 extern s16 D_0023BB98;
 extern u8 D_003065C2[];         /* (Options) */

@@ -1,5 +1,5 @@
 {
-  "inputs": "07c6bd40abdf94035ade92fdf1905b8b4dff4258b1fa1b984378f177b5c80b85",
+  "inputs": "2a76088d1ef3cb8e51cd39da8874c30f277e1e513bded33dedc250881e3f260b",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "ecaa32063f654677f4bae56b4a94246b4564c9fc2467c2132cd052c13a264abf",
-    "audit": "dd6391477d07bc90ae142f26516d6ef22dc27f25d5cd813045a5a2d9e7ad290f",
+    "report": "4eba154105de448eab60d288d9dbf41f3959c5b67bfd1fac364cf20df436a37c",
+    "audit": "f3b6aa8059637a219409929a3f9b755e0bd313d78d6535c9dfd0ad4e506d7419",
     "tables": {
       "main": [
         {
@@ -8043,10 +8043,9 @@
           "size": 48
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
-          "section": ".data",
+          "name": "flPS2SetMaterialData",
           "address": 2242608,
-          "size": 32
+          "size": 24
         },
         {
           "name": "flPS2RetouchMaterialTexData",
@@ -22346,10 +22345,9 @@
           "size": 8
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
-          "section": ".data",
+          "name": "prot_00",
           "address": 2313744,
-          "size": 48
+          "size": 40
         },
         {
           "source": "src/engine/starting_up/engine_const_tables_f1.c",
@@ -30031,10 +30029,9 @@
           "size": 7
         },
         {
-          "source": "src/menus/character_select/submain_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "func_00341EB0",
           "address": 3521040,
-          "size": 64
+          "size": 56
         },
         {
           "source": "src/menus/character_select/submain_const_tables_f1.c",
@@ -33278,10 +33275,9 @@
           "size": 16
         },
         {
-          "source": "src/menus/collection/demo_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "run_select_state_machine",
           "address": 5637824,
-          "size": 64
+          "size": 60
         },
         {
           "name": "run_scenario_step",
@@ -33848,10 +33844,9 @@
           "size": 16
         },
         {
-          "source": "src/menus/collection/demo_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "step_brightness_screen",
           "address": 5639840,
-          "size": 32
+          "size": 24
         },
         {
           "name": "step_sound_settings_screen",
@@ -81010,10 +81005,9 @@
           "size": 56
         },
         {
-          "source": "src/offline_mode/single_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "classify_single_node_reverse_edge_action",
           "address": 8631152,
-          "size": 64
+          "size": 56
         },
         {
           "name": "query_or_execute_single_cross_room_action_candidate",
@@ -81071,16 +81065,14 @@
           "size": 28
         },
         {
-          "source": "src/offline_mode/single_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "send_partner_near_enemy",
           "address": 8631696,
-          "size": 32
+          "size": 28
         },
         {
-          "source": "src/offline_mode/single_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "send_partner_near_enemy",
           "address": 8631728,
-          "size": 32
+          "size": 28
         },
         {
           "name": "single_actor_dynamic_state_busy",
@@ -81684,8 +81676,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "b1b573bf499118af4c9f4bdd027c91aea03b058542bc6c2e971f87a4cae6185f",
-    "audit": "6800612a8e5d1593ac3e0df31041e6d23a9b80b3eb3fed4fac05fd8fe986596a",
+    "report": "4563575f81e5444d36c16f38c79dd39fa410573694ee0b6a0bd988e1b2952a8b",
+    "audit": "3628aa3eb603c5858b757acc8aac4c8f1e4ab87e85db064caa2299677811e34e",
     "tables": {
       "main": [
         {
@@ -90433,10 +90425,9 @@
           "size": 48
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
-          "section": ".data",
+          "name": "flPS2SetMaterialData",
           "address": 2270064,
-          "size": 32
+          "size": 24
         },
         {
           "name": "flPS2RetouchMaterialTexData",
@@ -110501,10 +110492,9 @@
           "size": 48
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
-          "section": ".data",
+          "name": "func_001AD1B0",
           "address": 2349920,
-          "size": 32
+          "size": 24
         },
         {
           "source": "src/engine/starting_up/options.c",
@@ -115954,28 +115944,24 @@
           "size": 24
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
-          "section": ".data",
+          "name": "func_001C2E20",
           "address": 2373416,
-          "size": 16
+          "size": 12
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
-          "section": ".data",
+          "name": "func_001C2E20",
           "address": 2373432,
+          "size": 12
+        },
+        {
+          "name": "func_001C2E20",
+          "address": 2373456,
           "size": 24
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
-          "section": ".data",
-          "address": 2373456,
-          "size": 32
-        },
-        {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
-          "section": ".data",
+          "name": "func_001C2E20",
           "address": 2373488,
-          "size": 64
+          "size": 60
         },
         {
           "name": "save_screen_check_memory_card",
@@ -116138,10 +116124,9 @@
           "size": 8
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
-          "section": ".data",
+          "name": "prot_00",
           "address": 2374416,
-          "size": 48
+          "size": 40
         },
         {
           "source": "src/engine/starting_up/engine_const_tables_f2.c",
@@ -118755,9 +118740,15 @@
         },
         {
           "source": "src/engine/starting_up/engine_table_data_f2.c",
-          "section": ".data",
+          "section": ".sdata",
           "address": 2388752,
-          "size": 16
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/engine_table_data_f2.c",
+          "section": ".sdata",
+          "address": 2388760,
+          "size": 8
         },
         {
           "source": "src/engine/starting_up/engine_const_tables_f2.c",
@@ -118766,10 +118757,22 @@
           "size": 16
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f2.c",
+          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
           "section": ".data",
           "address": 2388784,
-          "size": 32
+          "size": 8
+        },
+        {
+          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
+          "section": ".data",
+          "address": 2388792,
+          "size": 16
+        },
+        {
+          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
+          "section": ".data",
+          "address": 2388808,
+          "size": 8
         },
         {
           "source": "src/engine/starting_up/bootinit.c",
@@ -127185,10 +127188,9 @@
           "size": 32
         },
         {
-          "source": "src/menus/collection/demo_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "run_attract_movies",
           "address": 5685488,
-          "size": 32
+          "size": 24
         },
         {
           "source": "src/menus/title_screen/demo_param_tables_f2.c",
@@ -127289,16 +127291,14 @@
           "size": 32
         },
         {
-          "source": "src/menus/collection/demo_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "func_00552660",
           "address": 5685984,
-          "size": 96
+          "size": 92
         },
         {
-          "source": "src/menus/collection/demo_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "f2_func_00552CF0",
           "address": 5686080,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/collection/demo_table_data_f2.c",
@@ -127307,14 +127307,12 @@
           "size": 16
         },
         {
-          "source": "src/menus/collection/demo_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "func_00553C30",
           "address": 5686128,
           "size": 32
         },
         {
-          "source": "src/menus/collection/demo_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "func_005562C0",
           "address": 5686160,
           "size": 48
         },
@@ -127324,20 +127322,17 @@
           "size": 52
         },
         {
-          "source": "src/menus/collection/demo_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "func_00558430",
           "address": 5686272,
-          "size": 64
+          "size": 52
         },
         {
-          "source": "src/menus/collection/demo_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "func_00558970",
           "address": 5686336,
-          "size": 64
+          "size": 52
         },
         {
-          "source": "src/menus/collection/demo_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "func_00559050",
           "address": 5686400,
           "size": 32
         },
@@ -174169,10 +174164,9 @@
           "size": 56
         },
         {
-          "source": "src/offline_mode/single_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "classify_single_node_reverse_edge_action",
           "address": 8333552,
-          "size": 64
+          "size": 56
         },
         {
           "name": "query_or_execute_single_cross_room_action_candidate",
@@ -174230,14 +174224,12 @@
           "size": 28
         },
         {
-          "source": "src/offline_mode/single_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "send_partner_near_enemy",
           "address": 8334096,
-          "size": 32
+          "size": 28
         },
         {
-          "source": "src/offline_mode/single_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "send_partner_near_enemy",
           "address": 8334128,
           "size": 32
         },
@@ -174247,10 +174239,9 @@
           "size": 48
         },
         {
-          "source": "src/offline_mode/single_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "service_inventory_event_mask",
           "address": 8334208,
-          "size": 32
+          "size": 28
         },
         {
           "name": "run_partner_bring_item_step",

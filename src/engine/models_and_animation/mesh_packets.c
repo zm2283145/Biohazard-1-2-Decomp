@@ -1,9 +1,83 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | engine > models and animation > mesh_packets.c */
-/* Mesh packets. */
+/* Mesh packets: a model ("clay") from its mesh file to the screen. A clay is set up once (its VU1 program chosen,
+   packet memory sized and filled, textures collected), repaired when the engine moves its memory, and drawn by
+   queueing its packets for DMA. Monster Hunter 2's model_draw.c is the same file; several functions are ported
+   from that decomp (mh2-decomp, CC0), as their src: lines say. */
 #include "system.h"
 #include "ps2mem.h"
 
 #include "capcom/model_2.h"
+#include "gamedecl.h"
+
+#include "common.h"
+#include "system.h"
+
+void flPS2_Mem_move16_16A(u128 *src, u128 *dst, s32 n);
+void flPS2_Mem_move64(u128 *src, u128 *dst, s32 count);
+void flReleaseFrame(u32 *mark);
+u32 fmsAllocMemory(LinearHeap *heap, u32 size, s32 fromTop);
+void flPS2_Clear_Mem16_16A(u128 *dst, s32 count); /* asm: clear 16-byte units */
+s32 flPS2DmaTerminate(void);
+
+
+#include "common.h"
+#include "fltex.h"
+#include "tim2.h"
+
+void decode_effect_movie_picture(void);
+u32 flCreateTextureFromBMP_mem(u8 *bmp, u32 flag);
+void flFCVSetBaseAddress(void *p);
+s32 flPS2DeleteAllVramList(void);
+s32 flPS2DeleteVramList(FlTexture *t);
+u128 * flPS2DmaAddCallTag(u128 *p, s32 qwc, u32 addr, s32 irq, s32 unused);
+u128 * flPS2DmaAddCntTag(u128 *p, s32 qwc, s32 irq, s32 unused);
+u128 * flPS2DmaAddNextTag(u128 *p, s32 qwc, u128 *next, s32 irq, s32 unused);
+u128 * flPS2DmaAddRetTag(u128 *p, s32 qwc, s32 irq, s32 unused);
+s16 flPS2GetTextureBuffWidth(s16 width);
+s16 flPS2GetTextureVramBlock(FlTexture *t);
+s32 flPS2ReloadTexture(s32 n, s32 *handles);
+u128 * flPS2VIF1CodeAddDirectHL(u128 *p, s32 n);
+u128 * flPS2VIF1CodeAddMscnt(u128 *p);
+u32 * flPS2VIF1CodeAddUnpackr(u128 *p, s32 qwc, s32 addr);
+s32 flReleasePaletteHandle_NOWAITDMA(u32 pal);
+s32 flRetrieveTextureInfo(PixFormat *fmt, s32 handle);
+void load_effect_movie(s32 id);
+void release_effect_movie(void);
+void release_vram_block(u32 addr);
+extern s32 gTexCount; /* textures registered */
+extern s32 gPalCount; /* palettes registered */
+s32 flPS2GetSystemMemoryHandle(u32 size, s32 unused);
+u32 flPS2GetSystemTmpBuff(u32 size, s32 align);
+s32 flPS2Conv4_8_32(s32 w, s32 h, u8 *src, u8 *dst, s32 is8bit);
+void flPS2VramTrans(FlTexture *t);
+s32 flPS2DmaTerminate(void);
+extern void *gMotionData;
+extern char gTextureBitDepthMsg[]; /* "Not supported texture bit depth @flPS2ConvertTextureFromContext" */
+extern u8 gPaletteEntryOrder[32]; /* a 256-colour palette's entry order in GS memory (CSM1) */
+extern char D_00223AF0[]; /* the report when the picture is not "BM" */
+extern char D_00223B30[]; /* the report when it is not 24-bit */
+extern char gEffectMovieFileFmt[];
+
+
+#include "common.h"
+#include "capcom/model_2.h"
+#include "system.h"
+
+extern s32 flClayNum;
+extern u32 flSystemRenderState;
+extern s32 gVu1ProgLayouts[][2]; /* {bytes per vertex, VTX_ bits} */
+extern s32 gVu1GifInfos[][3]; /* {GS PRIM, GIF REGS, registers per vertex} */
+extern f32 flPS2FrameTexScaleY;
+extern f32 flPS2FrameTexScaleX;
+extern char gMeshSizeMismatchMsg[];
+void flPS2GetMLCLAY(ModelEntry *entry, MeshDesc *mesh);
+s32 flPS2CreateClay(ModelEntry *entry, MeshDesc *mesh);
+s32 DmaQueue_AddChain(s32 mode, u32 entry, u32 *tag, DmaQueue *q);
+s32 Gs_BuildTexRegisters(u32 h, u64 *texa, u64 *tex1, u64 *tex0, u64 *clamp, u64 *mip1, u64 *mip2, u32 flags);
+
+
+#pragma optimization_level 4
 
 /* Bits of a vertex layout: what each vertex in the packets has. */
 #define VTX_POSITION 0x1
@@ -86,35 +160,13 @@ typedef struct {
 #define TEX_REGS2(r) &(r).tex1, &(r).tex0, &(r).clamp, &(r).mip1, &(r).mip2
 
 extern ModelEntry *gClays;
-extern s32 flClayNum;
-extern u32 flSystemRenderState;
 extern u32 flSystemRenderOperation;
 extern s32 flTextureStage[2];
 extern s32 gModelPktSteps[];            /* bytes of each kind of material block */
-extern s32 gVu1ProgLayouts[][2];        /* {bytes per vertex, VTX_ bits} */
-extern s32 gVu1GifInfos[][3];           /* {GS PRIM, GIF REGS, registers per vertex} */
 extern ModelMat gRsMaterials[];
-extern f32 flPS2FrameTexScaleY;
-extern f32 flPS2FrameTexScaleX;
-extern char gMeshSizeMismatchMsg[];
 
-void flPS2DmaTerminate(void);
-void flCompact(void);
-void flPS2GetMLCLAY(ModelEntry *entry, MeshDesc *mesh);
-s32 flPS2CreateClay(ModelEntry *entry, MeshDesc *mesh);
-void Model_CollectTextures(ModelEntry *entry, s32 unused);
 s32 flLogOut(const char *fmt, ...);
-u128 *flPS2DmaAddCntTag(u128 *p, s32 qwc, s32 irq, s32 unused);
-u128 *flPS2DmaAddNextTag(u128 *p, s32 qwc, u128 *next, s32 irq);
-u128 *flPS2DmaAddRetTag(u128 *p, s32 qwc, s32 irq, s32 unused);
-u128 *flPS2DmaAddCallTag(u128 *p, s32 qwc, u32 addr, s32 irq);
-u128 *flPS2VIF1CodeAddMscnt(u128 *p);
-u32 *flPS2VIF1CodeAddUnpackr(u128 *p, s32 qwc, s32 addr);
-s32 DmaQueue_AddChain(s32 mode, u32 entry, u32 *tag, DmaQueue *q);
 u32 flPS2GetSystemTmpBuff(u32 size, s32 align);
-s32 flPS2ReloadTexture(s32 n, s32 *handles);
-void flPS2_Mem_move16_16A(u128 *src, u128 *dst, s32 n);
-s32 Gs_BuildTexRegisters(u32 h, u64 *texa, u64 *tex1, u64 *tex0, u64 *clamp, u64 *mip1, u64 *mip2, u32 flags);
 f32 flPS2HalfColorSub(u32 c, s32 unit);
 void flPS2SetMaterialData_sub_mult(s32 tex, GsReg *texa, GsReg *tex1, GsReg *tex0, GsReg *clamp, GsReg *mip1,
                                    GsReg *mip2, s32 tex2, GsReg *tex1b, GsReg *tex0b, GsReg *clampb, GsReg *mip1b,
@@ -123,58 +175,9 @@ void flPS2SetMaterialData_sub(s32 tex, GsReg *texa, GsReg *tex1, GsReg *tex0, Gs
 void flPS2ClayRetouchMaterialTag(void);
 void flPS2ClayRetouchMaterialTag_sub(ModelEntry *entry);
 s32 flReleaseClayHandle(u32 n);
-
-/* Close the open batch: its UNPACK and header ({kind, size} and the GIF tag for n vertices), then
-   an MSCNT. */
-#define END_BATCH()                                                                                 \
-    {                                                                                               \
-        u32 *h_ = flPS2VIF1CodeAddUnpackr((u128 *)unpack, size >> 4, 0);                                      \
-        u32 qw_;                                                                                    \
-        switch (type) {                                                                             \
-        case 0:                                                                                     \
-            h_[0] = 1;                                                                              \
-            break;                                                                                  \
-        case 1:                                                                                     \
-            h_[0] = 2;                                                                              \
-            break;                                                                                  \
-        }                                                                                           \
-        qw_ = stride * (n + 2);                                                                     \
-        h_[1] = (qw_ >> 4) + 1;                                                                     \
-        *(u64 *)&h_[2] = 0;                                                                         \
-        *(u64 *)&h_[4] = nreg | ((s64)n | (0x8000 | ((u64)0x4000 << 32)) | prim);                   \
-        h_[6] = regs;                                                                               \
-        h_[7] = 0;                                                                                  \
-        q = (u8 *)flPS2VIF1CodeAddMscnt((u128 *)q);                                                         \
-    }
-
-/* Close the chain for material idx at q: the material's first chain ends in a RET; a later one is
-   linked from the end of the ones before (their RET made a NEXT). */
-#define END_CHAIN(idx)                                                                              \
-    {                                                                                               \
-        u32 *t_ = (u32 *)first[idx];                                                                \
-        if ((u8 *)t_ == chain) {                                                                    \
-            flPS2DmaAddRetTag((u128 *)chain, ((u32)(q - chain) >> 4) - 1, 0, 0);                        \
-            starts[idx] = chain - base;                                                             \
-        } else {                                                                                    \
-            do {                                                                                    \
-                u32 tag_ = *t_;                                                                     \
-                switch (tag_ & DMA_TAG_ID) {                                                        \
-                case DMA_CNT:                                                                       \
-                case DMA_NEXT:                                                                      \
-                    t_ = (u32 *)((u8 *)t_ + ((tag_ & DMA_TAG_QWC) + 1) * 16);                            \
-                    break;                                                                          \
-                case DMA_RET:                                                                       \
-                    flPS2DmaAddNextTag((u128 *)t_, tag_ & DMA_TAG_QWC, (u128 *)chain, 0);                     \
-                    t_ = NULL;                                                                      \
-                    break;                                                                          \
-                }                                                                                   \
-            } while (t_ != NULL);                                                                   \
-            flPS2DmaAddRetTag((u128 *)chain, ((u32)(q - chain) >> 4) - 1, 0, 0);                        \
-        }                                                                                           \
-    }
-
-/* A colour channel as the VU program wants it. */
-#define CHANNEL(c, raw) ((raw) ? (f32)(u32)(c) : flPS2HalfColorSub((c), 1))
+/* match: static, and defined above flExecuteClay: only then does the compiler order the last branch of
+   flExecuteClay as the original does (it keeps the buffer in the callee's delay slot). */
+static void Model_CollectTextures(ModelEntry *entry, s32 unused);
 
 /* Starts a material block: nothing for the first two quadwords, then a GIF tag for n register writes. */
 #define AD_HEADER(p, n)                                                                             \
@@ -225,30 +228,30 @@ s32 flCreateClayHandle(MeshDesc *mesh, u32 flags) {
     u8 *copy;
 
     for (i = 0; i < CLAY_MAX; i++) {
-        if (gClays[i].used == 0) {
+        if (gClays[i].desc == 0) {
             break;
         }
     }
     entry = &gClays[i];
     flMemset(entry, 0, sizeof(ModelEntry));
-    entry->used = mesh->flags;
-    entry->vtxFormat = mesh->format;
-    entry->flags = flags;
+    entry->desc = mesh->flags;
+    entry->ver_desc = mesh->format;
+    entry->flag = flags;
     entry->radius = 0;
-    entry->boneMask = 0;
+    entry->matrix_use_flag = 0;
     if (!(flags & MODEL_NO_COPY)) {
-        entry->size = MESH_COPY_HEADER;
-        entry->size += ALIGN16(mesh->stripsSize);
-        entry->size += ALIGN16(mesh->vertsSize);
-        entry->file = (void *)flPS2GetSystemMemoryHandle(entry->size, 3);
-        copy = (u8 *)flPS2GetSystemBuffAdrs((s32)entry->file);
+        entry->mlclay_data_size = MESH_COPY_HEADER;
+        entry->mlclay_data_size += ALIGN16(mesh->stripsSize);
+        entry->mlclay_data_size += ALIGN16(mesh->vertsSize);
+        entry->mlclay_handle = (void *)flPS2GetSystemMemoryHandle(entry->mlclay_data_size, 3);
+        copy = (u8 *)flPS2GetSystemBuffAdrs((s32)entry->mlclay_handle);
         flMemcpy((s8 *)copy, (s8 *)mesh, sizeof(MeshDesc));
         copy += MESH_COPY_HEADER;
         flMemcpy((s8 *)copy, (s8 *)mesh->strips, U32Val(mesh->stripsSize));
         copy += ALIGN16(mesh->stripsSize);
         flMemcpy((s8 *)copy, (s8 *)mesh->verts, U32Val(mesh->vertsSize));
     }
-    entry->renderFlags = flSystemRenderState;
+    entry->render_state = flSystemRenderState;
     if (flPS2CreateClay(entry, mesh) == 0) {
         flReleaseClayHandle(i + 1);
         return 0;
@@ -256,56 +259,102 @@ s32 flCreateClayHandle(MeshDesc *mesh, u32 flags) {
     return i + 1;
 }
 
+/* flPS2CreateClay: Capcom's PS2 hardware code, create clay.
+   Sets a clay up from its mesh: picks the VU1 program, sizes and allocates its data, builds the VIF and part
+   packets and collects the textures. Returns 1, or 0 when no program fits. Counts the clays (flClayNum).
+   Both games. */
+// src: MH2 0x002E88E0
+// src: MH1 0x0016B060
+s32 flPS2CreateClay(ModelEntry *entry, MeshDesc *hdr) {
+    Vu1_SelectProgram(entry, hdr);
+    if (entry->micro_code_no != -1) {
+        flPS2GetClaySize(hdr, entry, 0);
+        flPS2ConvClayData(hdr, entry);
+        Model_CollectTextures(entry, 0);
+        Model_BuildPartPackets(entry, entry->material_list_num, entry->shader_ptr->pktKind,
+                               entry->send_data_offset + flPS2GetSystemBuffAdrs((s32)entry->model_handle),
+                               entry->material_list);
+    } else {
+        return 0;
+    }
+    flClayNum++;
+    return 1;
+}
+
+/* flPS2GetMLCLAY: Capcom's PS2 hardware code, get the clay's mesh.
+   Rebuilds the mesh description from the clay's copy of the file: its 36-byte header, with strips and verts
+   pointed into the copy (the strips at +0x30, the vertices after them, 16-aligned).
+   Both games. */
+// src: MH2 0x002E89A0
+// src: MH1 0x0016B110
+void flPS2GetMLCLAY(ModelEntry *entry, MeshDesc *hdr) {
+    MeshDesc *base;
+    u8 *data;
+
+    data = (u8 *)flPS2GetSystemBuffAdrs((s32)entry->mlclay_handle);
+    base = (MeshDesc *)data;
+    data += 48;
+    flMemcpy(hdr, base, 36);
+    hdr->strips = (u16 *)data;
+    data += (base->stripsSize + 15) & ~0xF;
+    hdr->verts = data;
+}
+
 /* flPS2GetClaySize: Capcom's PS2 hardware code, get clay size.
    The mesh's primitives batched for the group's VU1 program: the counts, the materials used and the
    packet memory (its size and layout) for them.
+   Ported from Monster Hunter 2's decomp (mh2-decomp, CC0): Model_SetupEntry.
    Both games. */
-#ifdef NON_MATCHING /* not matching: register use or instruction order differ; same calls, offsets and constants */
+// src: MH2 0x002E8A10
 void flPS2GetClaySize(MeshDesc *mesh, ModelEntry *g, s32 unused) {
     s8 used[CLAY_MATERIALS_MAX];
-    u32 limit;
-    s32 type;
+    s32 i;
+    s32 total;
+    s32 chunk;
+    Vu1ProgInfo *vp;
+    u16 len;
     s32 cur;
-    s32 count;
-    u16 *p;
+    s32 vsize;
+    s32 limit;
     s32 lastIdx;
     s32 idx;
     s32 n;
-    Vu1ProgInfo *vp = g->progInfo;
-    s32 chunk;
-    s32 total;
-    s32 lastType;
     u32 flags;
-    u16 len;
-    s32 vsize;
-    s32 i;
+    s32 lastType;
+    s32 type;
+    s32 count;
+    u16 *p;
+    s32 size;
 
     total = 0;
+    vp = g->shader_ptr;
     chunk = 0;
     flMemset(used, 0, sizeof(used));
     p = mesh->strips;
     count = mesh->count;
     lastIdx = -1;
     idx = 0;
-    lastType = -1;
+    lastType = lastIdx;
     type = 0;
     cur = 0;
     n = 0;
-    g->stripVtxCount = 0;
-    g->triCount = 0;
-    g->matRunCount = 0;
+    g->all_vert_num = 0;
+    g->all_poly_num = 0;
+    g->all_material_num = 0;
     limit = vp->bufSize + 0x20;
     for (i = 0; i < count; i++) {
         len = *p & MESH_STRIP_LEN;
-        g->stripVtxCount += len;
-        g->triCount += len - 2;
+        g->all_vert_num += len;
+        g->all_poly_num += len - 2;
         flags = mesh->flags;
         p++;
         if (flags & MESH_STRIP_MAT) {
-            idx = *p++;
+            idx = *p;
+            p++;
         }
         if (flags & MESH_STRIP_SKIN) {
-            type = *p++;
+            type = *p;
+            p++;
         }
         if (flags & MESH_INDEXED) {
             p += len;
@@ -316,20 +365,20 @@ void flPS2GetClaySize(MeshDesc *mesh, ModelEntry *g, s32 unused) {
                 n = 0;
                 total += chunk;
             }
-            lastIdx = idx;
             used[idx] = 1;
+            lastIdx = idx;
             lastType = type;
-            g->matRunCount++;
             chunk = 0x30;
             cur = 0x20;
+            g->all_material_num++;
         } else if (lastType != type) {
             if (n != 0) {
                 chunk += cur;
-                n = 0;
-                if (chunk + limit >= DMA_TRANSFER_MAX) {
+                if ((u32)(chunk + limit) >= DMA_TRANSFER_MAX) {
                     total += chunk;
                     chunk = 0x10;
                 }
+                n = 0;
             }
             lastType = type;
             chunk += 0x20;
@@ -338,9 +387,9 @@ void flPS2GetClaySize(MeshDesc *mesh, ModelEntry *g, s32 unused) {
         if (len > 0) {
             vsize = gVu1ProgLayouts[vp->layout][0];
             do {
-                if ((u32)(cur + vsize) >= vp->bufSize) {
+                if ((u32)(cur + vsize) >= (u32)vp->bufSize) {
                     chunk += cur;
-                    if (chunk + limit >= DMA_TRANSFER_MAX) {
+                    if ((u32)(chunk + limit) >= DMA_TRANSFER_MAX) {
                         total += chunk;
                         chunk = 0x10;
                     }
@@ -356,305 +405,439 @@ void flPS2GetClaySize(MeshDesc *mesh, ModelEntry *g, s32 unused) {
     }
     chunk += cur;
     total += chunk;
-    g->vifSize = total;
-    g->partCount = 0;
+    g->model_size = total;
+    g->material_list_num = 0;
     for (i = 0; i < CLAY_MATERIALS_MAX; i++) {
-        if (used[i]) {
-            g->mat[g->partCount++] = i;
+        if (used[i] != 0) {
+            g->material_list[g->material_list_num++] = i;
         }
     }
-    g->chainTblSize = ALIGN16(g->partCount * 4);
-    g->pktSize = ALIGN16(gModelPktSteps[vp->pktKind] * g->partCount);
-    g->pktSize += 0x20;
-    g->chainTblOfs = ALIGN16(g->vifSize);
-    g->pktOfs = g->chainTblOfs + ALIGN16(g->chainTblSize);
-    g->data = (void *)flPS2GetSystemMemoryHandle(ALIGN16(total) + ALIGN16(g->chainTblSize) + ALIGN16(g->pktSize), 3);
-    g->dataAddr = (u8 *)flPS2GetSystemBuffAdrs((s32)g->data);
+    g->vertex_tag_size = ALIGN16(g->material_list_num * 4);
+    g->send_data_size = ALIGN16(g->material_list_num * gModelPktSteps[vp->pktKind]);
+    g->send_data_size += 0x20;
+    g->vertex_tag_offset = ALIGN16(g->model_size);
+    g->send_data_offset = g->vertex_tag_offset + ALIGN16(g->vertex_tag_size);
+    size = ALIGN16(total);
+    size += ALIGN16(g->vertex_tag_size);
+    size += ALIGN16(g->send_data_size);
+    g->model_handle = (void *)flPS2GetSystemMemoryHandle(size, 3);
+    g->model_data_adrs = (u8 *)flPS2GetSystemBuffAdrs((s32)g->model_handle);
 }
-#endif
 
+#ifdef NON_MATCHING   /* first honest draft (big-noc): Monster Hunter 2's Model_BuildVifPackets (mh2-decomp
+   src/sub_main/model_draw.c, CC0; the same function, by the same debug string) on this game's names: 1,037 instructions
+   for 1,043, 230 aligned differences at the game's 3.0b52; with the file at 3.0b38 (all its other functions match there
+   too) 1,043 of 1,043 and 207; 35 after a climb over the declaration order. The draft before was 862: it had other
+   loops and half the colour reads */
+/* A GIF tag for nloop vertices: EOP, PRE, the program's PRIM and NREG registers per vertex. */
+#define GIF_TAG(nloop, prim, nreg)                                                                                    \
+    ((u64)(nloop) | ((u64)1 << 15) | ((u64)1 << 46) | ((u64)(prim) << 47) | ((u64)(nreg) << 60))
 /* Build the group's packets: per material, a DMA chain of batches (UNPACK of a header and up to
    vp->bufSize bytes of vertices, then MSCNT), each vertex as the VU program wants it (position with
    the ADC bit on a strip's first two, normal with an alternating sign, colour, UV, matrices and
    weights).
    Both games. */
-#ifdef NON_MATCHING /* not matching, and not checked instruction by instruction: some offsets, constants or calls read
-   differently from the original */
-void flPS2ConvClayData(MeshDesc *mesh, ModelEntry *g) {
-    s32 bone[4];
-    s32 weight[4];
-    u8 *first[32];
-    Vu1ProgInfo *vp = g->progInfo;
-    u32 has = gVu1ProgLayouts[vp->layout][1];
-    u8 *base;
-    u32 *starts;
-    u8 *q;
-    u8 *chain = NULL;
-    u8 *unpack = NULL;
-    MeshVtxCol *v0 = NULL;
-    MeshVtxTex *v1 = NULL;
-    MeshVtxSkin *v2 = NULL;
-    u16 *p;
-    u32 primBits;
-    u64 prim;
-    u64 nreg;
-    u32 regs;
-    s32 stride;
-    u32 limit;
-    s32 lastIdx;
-    s32 idx;
-    s32 type;
-    s32 newType;
-    s32 n;
-    u32 size;
-    s32 vsize;
-    s32 sign;
+void flPS2ConvClayData(MeshDesc *mesh, ModelEntry *entry) {
+    Vu1ProgInfo *info = entry->shader_ptr;
+    s32 bits = gVu1ProgLayouts[info->layout][1];
+    s32 boneIdx[4] = {0};
+    s32 boneWt[4] = {0};
+    u32 starts[32];
+    u32 unpackPos;
+    s32 cnt;
+    s32 lastA;
+    s32 curA;
+    s32 lastB;
+    s32 curB;
+    u32 step;
+    u32 vtxBytes;
     s32 count;
+    u32 raw;
+    s32 *offs;
+    u32 prim;
+    u32 regs;
+    u32 nreg;
+    s32 j;
+    u32 base;
+    s32 toggle;
+    u32 limit;
     s32 i;
     s32 k;
-    s32 b;
-    u32 len;
-    u32 c;
+    u32 out;
+    u32 tag;
+    u16 *stream;
+    u32 *walk;
+    u32 *w;
+    f32 *weightOut;
+    u32 *lastQw;
+    MeshVtxCol *colVtx;
+    MeshVtxTex *texVtx;
+    MeshVtxSkin *skinVtx;
 
-    for (i = 0; i < 4; i++) {
-        bone[i] = 0;
-        weight[i] = 0;
+    for (i = 0; i < 32; i++) {
+        starts[i] = 0;
     }
-    for (i = 31; i >= 0; i--) {
-        first[i] = NULL;
+    prim = gVu1GifInfos[info->gifInfo][0];
+    regs = gVu1GifInfos[info->gifInfo][1];
+    nreg = gVu1GifInfos[info->gifInfo][2];
+    if ((entry->render_state & 0x18000) == 0x8000) {
+        prim |= 0x20;
     }
-    primBits = gVu1GifInfos[vp->gifInfo][0];
-    regs = gVu1GifInfos[vp->gifInfo][1];
-    nreg = gVu1GifInfos[vp->gifInfo][2];
-    if ((g->renderFlags & 0x18000) == 0x8000) {
-        primBits |= 0x20;
-    }
-    base = (u8 *)flPS2GetSystemBuffAdrs((s32)g->data);
-    q = base;
-    prim = (u64)primBits << 47;
-    n = 0;
-    p = mesh->strips;
-    lastIdx = -1;
+    base = (u32)flPS2GetSystemBuffAdrs((s32)entry->model_handle);
+    out = base;
+    stream = mesh->strips;
     count = mesh->count;
-    idx = 0;
-    newType = 0;
-    type = -1;
-    stride = nreg * 16;
-    limit = vp->bufSize + 0x20;
-    starts = (u32 *)(base + g->chainTblOfs);
-    nreg <<= 60;
-    size = 0;
+    limit = info->bufSize + 32;
+    lastA = -1;
+    lastB = lastA;
+    curA = 0;
+    curB = 0;
+    cnt = 0;
+    offs = (s32 *)(base + entry->vertex_tag_offset);
     for (i = 0; i < count; i++) {
-        len = *p++;
-        sign = 0;
+        raw = *stream;
+        toggle = 0;
+        stream++;
         if (mesh->flags & MESH_STRIP_MAT) {
-            idx = *p++;
+            curA = *stream;
+            stream++;
         }
         if (mesh->flags & MESH_STRIP_SKIN) {
-            newType = *p++;
+            curB = *stream;
+            stream++;
         }
-        if (lastIdx != idx) {
-            if (n != 0) {
-                END_BATCH();
-                END_CHAIN(lastIdx);
-                n = 0;
-            }
-            lastIdx = idx;
-            type = newType;
-            chain = q;
-            if (first[idx] == NULL) {
-                first[idx] = q;
-            }
-            unpack = q + 0x10;
-            size = 0x20;
-            q += 0x40;
-        } else if (type != newType) {
-            if (n != 0) {
-                END_BATCH();
-                n = 0;
-                if (limit + (u32)(q - chain) >= DMA_TRANSFER_MAX) {
-                    flPS2DmaAddCntTag((u128 *)chain, ((u32)(q - chain) >> 4) - 1, 0, 0);
-                    chain = q;
-                    q += 0x10;
-                    n = 0;
+        if (lastA != curA) {
+            if (cnt != 0) {
+                unpackPos = (u32)flPS2VIF1CodeAddUnpackr((u128 *)unpackPos, step >> 4, 0);
+                switch (lastB) {
+                case 0:
+                    ((u32 *)unpackPos)[0] = 1;
+                    break;
+                case 1:
+                    ((u32 *)unpackPos)[0] = 2;
+                    break;
                 }
+                ((u32 *)unpackPos)[1] = ((nreg << 4) * (cnt + 2) >> 4) + 1;
+                ((u64 *)unpackPos)[1] = 0;
+                ((u64 *)unpackPos)[2] = GIF_TAG(cnt, prim, nreg);
+                ((u32 *)unpackPos)[6] = regs;
+                ((u32 *)unpackPos)[7] = 0;
+                out = (u32)flPS2VIF1CodeAddMscnt((u128 *)out);
+                if (tag == starts[lastA]) {
+                    flPS2DmaAddRetTag((u128 *)tag, ((out - tag) >> 4) - 1, 0, 0);
+                    offs[lastA] = tag - base;
+                } else {
+                    walk = (u32 *)starts[lastA];
+                    do {
+                        switch (walk[0] & DMA_TAG_ID) {
+                        case DMA_CNT:
+                        case DMA_NEXT:
+                            walk = (u32 *)((u8 *)walk + ((walk[0] & 0xFFFF) + 1) * 16);
+                            break;
+                        case DMA_RET:
+                            flPS2DmaAddNextTag((u128 *)walk, walk[0] & 0xFFFF, (u128 *)tag, 0, 0);
+                            walk = NULL;
+                            break;
+                        }
+                    } while (walk != NULL);
+                    flPS2DmaAddRetTag((u128 *)tag, ((out - tag) >> 4) - 1, 0, 0);
+                }
+                cnt = 0;
             }
-            unpack = q;
-            q += 0x30;
-            type = newType;
-            size = 0x20;
+            tag = out;
+            lastA = curA;
+            lastB = curB;
+            if (starts[curA] == 0) {
+                starts[curA] = out;
+            }
+            unpackPos = out + 16;
+            out += 64;
+            step = 32;
+        } else if (lastB != curB) {
+            if (cnt != 0) {
+                w = (u32 *)flPS2VIF1CodeAddUnpackr((u128 *)unpackPos, step >> 4, 0);
+                switch (lastB) {
+                case 0:
+                    w[0] = 1;
+                    break;
+                case 1:
+                    w[0] = 2;
+                    break;
+                }
+                w[1] = ((nreg << 4) * (cnt + 2) >> 4) + 1;
+                ((u64 *)w)[1] = 0;
+                ((u64 *)w)[2] = GIF_TAG(cnt, prim, nreg);
+                w[6] = regs;
+                w[7] = 0;
+                out = (u32)flPS2VIF1CodeAddMscnt((u128 *)out);
+                if (out - tag + limit >= 0x100000) {
+                    flPS2DmaAddCntTag((u128 *)tag, ((out - tag) >> 4) - 1, 0, 0);
+                    tag = out;
+                    out += 16;
+                }
+                cnt = 0;
+            }
+            unpackPos = out;
+            out += 48;
+            lastB = curB;
+            step = 32;
         }
-        len &= MESH_STRIP_LEN;
-        for (k = 0; (u32)k < len; k++) {
-            vsize = gVu1ProgLayouts[vp->layout][0];
-            if (size + vsize >= vp->bufSize) {
-                END_BATCH();
-                unpack = q;
-                if (limit + (u32)(q - chain) >= DMA_TRANSFER_MAX) {
-                    flPS2DmaAddCntTag((u128 *)chain, ((u32)(q - chain) >> 4) - 1, 0, 0);
-                    chain = q;
-                    q += 0x10;
-                    unpack = q;
+        for (j = 0; j < (raw & MESH_STRIP_LEN); j++) {
+            vtxBytes = gVu1ProgLayouts[info->layout][0];
+            if (step + vtxBytes >= (u32)info->bufSize) {
+                w = (u32 *)flPS2VIF1CodeAddUnpackr((u128 *)unpackPos, step >> 4, 0);
+                switch (lastB) {
+                case 0:
+                    w[0] = 1;
+                    break;
+                case 1:
+                    w[0] = 2;
+                    break;
                 }
-                size = 0x20;
-                q += 0x30;
-                n = 0;
+                w[1] = ((nreg << 4) * (cnt + 2) >> 4) + 1;
+                ((u64 *)w)[1] = 0;
+                ((u64 *)w)[2] = GIF_TAG(cnt, prim, nreg);
+                w[6] = regs;
+                w[7] = 0;
+                out = (u32)flPS2VIF1CodeAddMscnt((u128 *)out);
+                if (out - tag + limit >= 0x100000) {
+                    flPS2DmaAddCntTag((u128 *)tag, ((out - tag) >> 4) - 1, 0, 0);
+                    tag = out;
+                    out += 16;
+                }
+                unpackPos = out;
+                step = 32;
+                out += 48;
+                cnt = 0;
             }
-            size += vsize;
-            n++;
+            step += vtxBytes;
+            cnt++;
             switch (mesh->format) {
-            case MESH_FORMAT_COLOR:
+            case 37:
                 if (mesh->flags & MESH_INDEXED) {
-                    v0 = (MeshVtxCol *)mesh->verts + *p++;
+                    colVtx = &((MeshVtxCol *)mesh->verts)[*stream];
+                    stream++;
                 } else {
-                    v0++;
+                    colVtx++;
                 }
-                if (has & VTX_POSITION) {
-                    ((f32 *)q)[0] = v0->pos[0];
-                    ((f32 *)q)[1] = v0->pos[1];
-                    ((f32 *)q)[2] = v0->pos[2];
-                    ((u32 *)q)[3] = k < 2 ? 0x8000 : 0;
-                    q += 0x10;
+                if (bits & VTX_POSITION) {
+                    ((f32 *)out)[0] = colVtx->pos[0];
+                    ((f32 *)out)[1] = colVtx->pos[1];
+                    ((f32 *)out)[2] = colVtx->pos[2];
+                    if (j < 2) {
+                        ((u32 *)out)[3] = 32768;
+                    } else {
+                        ((u32 *)out)[3] = 0;
+                    }
+                    out += 16;
                 }
-                if (has & VTX_NORMAL) {
-                    ((f32 *)q)[0] = v0->nrm[0];
-                    ((f32 *)q)[1] = v0->nrm[1];
-                    ((f32 *)q)[2] = v0->nrm[2];
-                    ((u32 *)q)[3] = sign == 0 ? 0x3F800000 : 0xBF800000;
-                    q += 0x10;
+                if (bits & VTX_NORMAL) {
+                    ((f32 *)out)[0] = colVtx->nrm[0];
+                    ((f32 *)out)[1] = colVtx->nrm[1];
+                    ((f32 *)out)[2] = colVtx->nrm[2];
+                    if (toggle == 0) {
+                        ((f32 *)out)[3] = 1.0f;
+                    } else {
+                        ((f32 *)out)[3] = -1.0f;
+                    }
+                    out += 16;
                 }
-                if (has & VTX_COLOUR) {
-                    c = v0->col;
-                    ((f32 *)q)[0] = CHANNEL((c >> 16) & 0xFF, !(g->renderFlags & 0xF00));
-                    ((f32 *)q)[1] = CHANNEL((c >> 8) & 0xFF, !(g->renderFlags & 0xF00));
-                    ((f32 *)q)[2] = CHANNEL(c & 0xFF, !(g->renderFlags & 0xF00));
-                    ((f32 *)q)[3] = flPS2HalfColorSub((c >> 24) & 0xFF, 0);
-                    q += 0x10;
+                if (bits & VTX_COLOUR) {
+                    if (!(entry->render_state & 0xF00)) {
+                        ((f32 *)out)[0] = (colVtx->col >> 16) & 0xFF;
+                        ((f32 *)out)[1] = (colVtx->col >> 8) & 0xFF;
+                        ((f32 *)out)[2] = colVtx->col & 0xFF;
+                    } else {
+                        ((f32 *)out)[0] = flPS2HalfColorSub((colVtx->col >> 16) & 0xFF, 1);
+                        ((f32 *)out)[1] = flPS2HalfColorSub((colVtx->col >> 8) & 0xFF, 1);
+                        ((f32 *)out)[2] = flPS2HalfColorSub(colVtx->col & 0xFF, 1);
+                    }
+                    ((f32 *)out)[3] = flPS2HalfColorSub((colVtx->col >> 24) & 0xFF, 0);
+                    out += 16;
                 }
                 break;
-            case MESH_FORMAT_COLOR | MESH_FORMAT_UV:
+            case 53:
                 if (mesh->flags & MESH_INDEXED) {
-                    v1 = (MeshVtxTex *)mesh->verts + *p++;
+                    texVtx = &((MeshVtxTex *)mesh->verts)[*stream];
+                    stream++;
                 } else {
-                    v1++;
+                    texVtx++;
                 }
-                if (has & VTX_POSITION) {
-                    ((f32 *)q)[0] = v1->pos[0];
-                    ((f32 *)q)[1] = v1->pos[1];
-                    ((f32 *)q)[2] = v1->pos[2];
-                    ((u32 *)q)[3] = k < 2 ? 0x8000 : 0;
-                    q += 0x10;
-                }
-                if (has & VTX_NORMAL) {
-                    ((f32 *)q)[0] = v1->nrm[0];
-                    ((f32 *)q)[1] = v1->nrm[1];
-                    ((f32 *)q)[2] = v1->nrm[2];
-                    ((u32 *)q)[3] = sign == 0 ? 0x3F800000 : 0xBF800000;
-                    q += 0x10;
-                }
-                if (has & VTX_COLOUR) {
-                    c = v1->col;
-                    ((f32 *)q)[0] = flPS2HalfColorSub((c >> 16) & 0xFF, (g->renderFlags & 0xF00) != 0);
-                    ((f32 *)q)[1] = flPS2HalfColorSub((c >> 8) & 0xFF, (g->renderFlags & 0xF00) != 0);
-                    ((f32 *)q)[2] = flPS2HalfColorSub(c & 0xFF, (g->renderFlags & 0xF00) != 0);
-                    ((f32 *)q)[3] = flPS2HalfColorSub((c >> 24) & 0xFF, 0);
-                    q += 0x10;
-                }
-                if (has & VTX_UV) {
-                    ((f32 *)q)[0] = v1->uv[0];
-                    ((f32 *)q)[1] = v1->uv[1];
-                    ((u32 *)q)[2] = 0x3F800000;
-                    ((u32 *)q)[3] = 0;
-                    if (g->flags & MODEL_SCALE_UV) {
-                        ((f32 *)q)[0] *= flPS2FrameTexScaleX;
-                        ((f32 *)q)[1] *= flPS2FrameTexScaleY;
+                if (bits & VTX_POSITION) {
+                    ((f32 *)out)[0] = texVtx->pos[0];
+                    ((f32 *)out)[1] = texVtx->pos[1];
+                    ((f32 *)out)[2] = texVtx->pos[2];
+                    if (j < 2) {
+                        ((u32 *)out)[3] = 32768;
+                    } else {
+                        ((u32 *)out)[3] = 0;
                     }
-                    q += 0x10;
+                    out += 16;
+                }
+                if (bits & VTX_NORMAL) {
+                    ((f32 *)out)[0] = texVtx->nrm[0];
+                    ((f32 *)out)[1] = texVtx->nrm[1];
+                    ((f32 *)out)[2] = texVtx->nrm[2];
+                    if (toggle == 0) {
+                        ((f32 *)out)[3] = 1.0f;
+                    } else {
+                        ((f32 *)out)[3] = -1.0f;
+                    }
+                    out += 16;
+                }
+                if (bits & VTX_COLOUR) {
+                    if (!(entry->render_state & 0xF00)) {
+                        ((f32 *)out)[0] = flPS2HalfColorSub((texVtx->col >> 16) & 0xFF, 0);
+                        ((f32 *)out)[1] = flPS2HalfColorSub((texVtx->col >> 8) & 0xFF, 0);
+                        ((f32 *)out)[2] = flPS2HalfColorSub(texVtx->col & 0xFF, 0);
+                    } else {
+                        ((f32 *)out)[0] = flPS2HalfColorSub((texVtx->col >> 16) & 0xFF, 1);
+                        ((f32 *)out)[1] = flPS2HalfColorSub((texVtx->col >> 8) & 0xFF, 1);
+                        ((f32 *)out)[2] = flPS2HalfColorSub(texVtx->col & 0xFF, 1);
+                    }
+                    ((f32 *)out)[3] = flPS2HalfColorSub((texVtx->col >> 24) & 0xFF, 0);
+                    out += 16;
+                }
+                if (bits & VTX_UV) {
+                    lastQw = (u32 *)out;
+                    ((f32 *)out)[0] = texVtx->uv[0];
+                    ((f32 *)out)[1] = texVtx->uv[1];
+                    ((f32 *)out)[2] = 1.0f;
+                    ((u32 *)out)[3] = 0;
+                    out += 16;
+                    if (entry->flag & MODEL_SCALE_UV) {
+                        ((f32 *)lastQw)[0] = ((f32 *)lastQw)[0] * flPS2FrameTexScaleX;
+                        ((f32 *)lastQw)[1] = ((f32 *)lastQw)[1] * flPS2FrameTexScaleY;
+                    }
                 }
                 break;
-            case MESH_FORMAT_COLOR | MESH_FORMAT_UV | MESH_FORMAT_SKIN:
+            case 309:
                 if (mesh->flags & MESH_INDEXED) {
-                    v2 = (MeshVtxSkin *)mesh->verts + *p++;
+                    skinVtx = &((MeshVtxSkin *)mesh->verts)[*stream];
+                    stream++;
                 } else {
-                    v2++;
+                    skinVtx++;
                 }
-                if (has & VTX_POSITION) {
-                    ((f32 *)q)[0] = v2->pos[0];
-                    ((f32 *)q)[1] = v2->pos[1];
-                    ((f32 *)q)[2] = v2->pos[2];
-                    ((u32 *)q)[3] = k < 2 ? 0x8000 : 0;
-                    q += 0x10;
-                }
-                if (has & VTX_NORMAL) {
-                    ((f32 *)q)[0] = v2->nrm[0];
-                    ((f32 *)q)[1] = v2->nrm[1];
-                    ((f32 *)q)[2] = v2->nrm[2];
-                    ((u32 *)q)[3] = sign == 0 ? 0x3F800000 : 0xBF800000;
-                    q += 0x10;
-                }
-                if (has & VTX_COLOUR) {
-                    c = v2->col;
-                    ((f32 *)q)[0] = flPS2HalfColorSub((c >> 16) & 0xFF, (g->renderFlags & 0xF00) != 0);
-                    ((f32 *)q)[1] = flPS2HalfColorSub((c >> 8) & 0xFF, (g->renderFlags & 0xF00) != 0);
-                    ((f32 *)q)[2] = flPS2HalfColorSub(c & 0xFF, (g->renderFlags & 0xF00) != 0);
-                    ((f32 *)q)[3] = flPS2HalfColorSub((c >> 24) & 0xFF, 0);
-                    q += 0x10;
-                }
-                if (has & VTX_UV) {
-                    ((f32 *)q)[0] = v2->uv[0];
-                    ((f32 *)q)[1] = v2->uv[1];
-                    ((u32 *)q)[2] = 0x3F800000;
-                    ((u32 *)q)[3] = 0;
-                    if (g->flags & MODEL_SCALE_UV) {
-                        ((f32 *)q)[0] *= flPS2FrameTexScaleX;
-                        ((f32 *)q)[1] *= flPS2FrameTexScaleY;
+                if (bits & VTX_POSITION) {
+                    ((f32 *)out)[0] = skinVtx->pos[0];
+                    ((f32 *)out)[1] = skinVtx->pos[1];
+                    ((f32 *)out)[2] = skinVtx->pos[2];
+                    if (j < 2) {
+                        ((u32 *)out)[3] = 32768;
+                    } else {
+                        ((u32 *)out)[3] = 0;
                     }
-                    q += 0x10;
+                    out += 16;
                 }
-                if ((has & VTX_BONES) && (has & VTX_WEIGHTS)) {
-                    u32 *mq = (u32 *)q;
-                    f32 *wq = (f32 *)((u128 *)q + 1);   /* the next quadword: the weights */
-
-                    c = v2->bones;
-                    bone[0] = (c >> 24) & 0xFF;
-                    bone[1] = (c >> 16) & 0xFF;
-                    bone[2] = (c >> 8) & 0xFF;
-                    bone[3] = c & 0xFF;
-                    c = v2->weights;
-                    weight[0] = (c >> 24) & 0xFF;
-                    weight[1] = (c >> 16) & 0xFF;
-                    weight[2] = (c >> 8) & 0xFF;
-                    weight[3] = c & 0xFF;
-                    ((u128 *)q)[0] = U128_ZERO;
-                    ((u128 *)q)[1] = U128_ZERO;
-                    q += 0x20;
-                    switch (type) {
-                    case MESH_SKIN_ONE_BONE:
-                        mq[0] = (s32)(vp->bones->base + bone[0]);
-                        g->boneMask |= 1 << bone[0];
-                        mq[1] = (s32)(vp->bones->base + vp->bones->off) + bone[0] * vp->bones->size;
-                        ((u32 *)wq)[0] = 0x42C80000; /* 100.0f */
+                if (bits & VTX_NORMAL) {
+                    ((f32 *)out)[0] = skinVtx->nrm[0];
+                    ((f32 *)out)[1] = skinVtx->nrm[1];
+                    ((f32 *)out)[2] = skinVtx->nrm[2];
+                    if (toggle == 0) {
+                        ((f32 *)out)[3] = 1.0f;
+                    } else {
+                        ((f32 *)out)[3] = -1.0f;
+                    }
+                    out += 16;
+                }
+                if (bits & VTX_COLOUR) {
+                    if (!(entry->render_state & 0xF00)) {
+                        ((f32 *)out)[0] = flPS2HalfColorSub((skinVtx->col >> 16) & 0xFF, 0);
+                        ((f32 *)out)[1] = flPS2HalfColorSub((skinVtx->col >> 8) & 0xFF, 0);
+                        ((f32 *)out)[2] = flPS2HalfColorSub(skinVtx->col & 0xFF, 0);
+                    } else {
+                        ((f32 *)out)[0] = flPS2HalfColorSub((skinVtx->col >> 16) & 0xFF, 1);
+                        ((f32 *)out)[1] = flPS2HalfColorSub((skinVtx->col >> 8) & 0xFF, 1);
+                        ((f32 *)out)[2] = flPS2HalfColorSub(skinVtx->col & 0xFF, 1);
+                    }
+                    ((f32 *)out)[3] = flPS2HalfColorSub((skinVtx->col >> 24) & 0xFF, 0);
+                    out += 16;
+                }
+                if (bits & VTX_UV) {
+                    lastQw = (u32 *)out;
+                    ((f32 *)out)[0] = skinVtx->uv[0];
+                    ((f32 *)out)[1] = skinVtx->uv[1];
+                    ((f32 *)out)[2] = 1.0f;
+                    ((u32 *)out)[3] = 0;
+                    out += 16;
+                    if (entry->flag & MODEL_SCALE_UV) {
+                        ((f32 *)lastQw)[0] = ((f32 *)lastQw)[0] * flPS2FrameTexScaleX;
+                        ((f32 *)lastQw)[1] = ((f32 *)lastQw)[1] * flPS2FrameTexScaleY;
+                    }
+                }
+                if ((bits & VTX_BONES) && (bits & VTX_WEIGHTS)) {
+                    lastQw = (u32 *)out;
+                    weightOut = (f32 *)(out + 16);
+                    out += 32;
+                    boneIdx[0] = (skinVtx->bones >> 24) & 0xFF;
+                    boneIdx[1] = (skinVtx->bones >> 16) & 0xFF;
+                    boneIdx[2] = (skinVtx->bones >> 8) & 0xFF;
+                    boneIdx[3] = skinVtx->bones & 0xFF;
+                    boneWt[0] = (skinVtx->weights >> 24) & 0xFF;
+                    boneWt[1] = (skinVtx->weights >> 16) & 0xFF;
+                    boneWt[2] = (skinVtx->weights >> 8) & 0xFF;
+                    boneWt[3] = skinVtx->weights & 0xFF;
+                    *(u128 *)lastQw = 0;
+                    *(u128 *)weightOut = 0;
+                    switch (lastB) {
+                    case 0:
+                        lastQw[0] = (u32)&(info->bones)->base[boneIdx[0]];
+                        entry->matrix_use_flag |= 1 << boneIdx[0];
+                        lastQw[1] = (u32)&(info->bones)->base[(info->bones)->off] + boneIdx[0] * (info->bones)->size;
+                        weightOut[0] = 100.0f;
                         break;
-                    case MESH_SKIN_FOUR_BONES:
-                        for (b = 0; b < 4; b++) {
-                            mq[b] = (s32)(vp->bones->base + bone[b]);
-                            g->boneMask |= 1 << bone[b];
-                            wq[b] = weight[b] / 255.0f;
+                    case 1:
+                        for (k = 0; k < 4; k++) {
+                            lastQw[k] = (u32)&(info->bones)->base[boneIdx[k]];
+                            entry->matrix_use_flag |= 1 << boneIdx[k];
+                            weightOut[k] = boneWt[k] / 255.0f;
                         }
                         break;
                     }
                 }
                 break;
             }
-            sign ^= 1;
+            toggle ^= 1;
         }
     }
-    if (n != 0) {
-        END_BATCH();
+    if (cnt != 0) {
+        w = (u32 *)flPS2VIF1CodeAddUnpackr((u128 *)unpackPos, step >> 4, 0);
+        switch (lastB) {
+        case 0:
+            w[0] = 1;
+            break;
+        case 1:
+            w[0] = 2;
+            break;
+        }
+        w[1] = ((nreg << 4) * (cnt + 2) >> 4) + 1;
+        ((u64 *)w)[1] = 0;
+        ((u64 *)w)[2] = GIF_TAG(cnt, prim, nreg);
+        w[6] = regs;
+        w[7] = 0;
+        out = (u32)flPS2VIF1CodeAddMscnt((u128 *)out);
     }
-    END_CHAIN(lastIdx);
-    if (g->vifSize != q - base) {
-        flLogOut(gMeshSizeMismatchMsg, base, q, g->vifSize);
+    if (tag == starts[lastA]) {
+        flPS2DmaAddRetTag((u128 *)tag, ((out - tag) >> 4) - 1, 0, 0);
+        offs[lastA] = tag - base;
+    } else {
+        walk = (u32 *)starts[lastA];
+        do {
+            switch (walk[0] & DMA_TAG_ID) {
+            case DMA_CNT:
+            case DMA_NEXT:
+                walk = (u32 *)((u8 *)walk + ((walk[0] & 0xFFFF) + 1) * 16);
+                break;
+            case DMA_RET:
+                flPS2DmaAddNextTag((u128 *)walk, walk[0] & 0xFFFF, (u128 *)tag, 0, 0);
+                walk = NULL;
+                break;
+            }
+        } while (walk != NULL);
+        flPS2DmaAddRetTag((u128 *)tag, ((out - tag) >> 4) - 1, 0, 0);
+    }
+    if (entry->model_size != out - base) {
+        flLogOut("A = %x B = %x, %x @flPS2ConvClayData", base, out, entry->model_size);
     }
 }
 #endif
@@ -690,21 +873,48 @@ f32 flPS2HalfColorSub(u32 c, s32 unit) {
     return f;
 }
 
+/* Writes the DMA packets of the n parts mat[] of a clay from dst (flPS2SetMaterialData, a step of
+   gModelPktSteps[prog] bytes each), closed by an END tag.
+   Both games. */
+// src: MH2 0x002EA030
+void Model_BuildPartPackets(ModelEntry *entry, s32 n, s32 prog, s32 dst, u8 *mat) {
+    s32 i;
+    s32 step;
+    s32 *parts;
+    u8 *base;
+
+    step = gModelPktSteps[prog];
+    base = entry->model_data_adrs;
+    parts = (s32 *)(base + entry->vertex_tag_offset);
+    for (i = 0; i < n; i++) {
+        flPS2SetMaterialData(base + parts[mat[i]], (u32 *)dst, prog, mat[i]);
+        dst += step;
+    }
+    flPS2DmaAddEndTag((u128 *)dst, 1, 1, 0);
+    ((u32 *)dst)[2] = 0;
+    ((u32 *)dst)[3] = 0;
+    ((u32 *)dst)[4] = 0;
+    ((u32 *)dst)[5] = 0;
+    ((u32 *)dst)[6] = 0;
+    ((u32 *)dst)[7] = 0;
+}
+
 /* flPS2SetMaterialData: Capcom's PS2 hardware code, set material data.
    A material's part of the group's packet: a DMA call of its chain (chain) after the material's
    registers and colours for the VU program (by matKind), ending in an MSCNT.
+   Ported from Monster Hunter 2's decomp (mh2-decomp, CC0): Model_BuildPartPacket.
    Both games. */
-#ifdef NON_MATCHING /* not matching: register use or instruction order differ; same calls, offsets and constants */
+// src: MH2 0x002EA130
 void flPS2SetMaterialData(u8 *chain, u32 *dst, s32 kind, s32 mat) {
-    MaterialBlock *p = (MaterialBlock *)dst;
     ModelMat *m = &gRsMaterials[mat];
-    s32 power;
+    MaterialBlock *p;
     s32 shift;
     s32 exact;
 
     switch (kind) {
     case MAT_TEXTURE_COLOURS:
-        flPS2DmaAddCallTag(&p->dmaTag, 0xC, (u32)chain, 0);
+        p = (MaterialBlock *)dst;
+        flPS2DmaAddCallTag(&p->dmaTag, 0xC, (u32)chain, 0, 0);
         flPS2VIF1CodeAddUnpackr(&p->unpack, 0xA, 0);
         AD_HEADER(p, 6);
         flPS2SetMaterialData_sub(m->tex, TEX_REGS(p->tex));
@@ -713,7 +923,8 @@ void flPS2SetMaterialData(u8 *chain, u32 *dst, s32 kind, s32 mat) {
         flPS2VIF1CodeAddMscnt((u128 *)p->more.colours[2]);
         break;
     case MAT_COLOURS:
-        flPS2DmaAddCallTag(&p->dmaTag, 0xC, (u32)chain, 0);
+        p = (MaterialBlock *)dst;
+        flPS2DmaAddCallTag(&p->dmaTag, 0xC, (u32)chain, 0, 0);
         flPS2VIF1CodeAddUnpackr(&p->unpack, 0xA, 0);
         AD_HEADER(p, 6);
         AD_ZERO(p->tex.texa, GS_TEXA);
@@ -727,24 +938,19 @@ void flPS2SetMaterialData(u8 *chain, u32 *dst, s32 kind, s32 mat) {
         flPS2VIF1CodeAddMscnt((u128 *)p->more.colours[2]);
         break;
     case MAT_TEXTURE_SHINE:
-        flPS2DmaAddCallTag(&p->dmaTag, 0xE, (u32)chain, 0);
+        p = (MaterialBlock *)dst;
+        flPS2DmaAddCallTag(&p->dmaTag, 0xE, (u32)chain, 0, 0);
         flPS2VIF1CodeAddUnpackr(&p->unpack, 0xC, 0);
         AD_HEADER(p, 6);
         flPS2SetMaterialData_sub(m->tex, TEX_REGS(p->tex));
         COLOURS(p->more.colours[0], m->rgb, m->alpha);
         COLOURS4(p->more.colours[1], m->ambient);
         COLOURS4(p->more.colours[2], m->specular);
-        power = m->size;
-        switch (power) {
-        default:
-            shift = power - 1;
-            exact = 0;
-            break;
+        switch (m->size) {
         case 0:
         case 1:
         case 2:
-            shift = 1;
-            exact = 1;
+            exact = shift = 1;
             break;
         case 4:
             shift = 2;
@@ -774,6 +980,10 @@ void flPS2SetMaterialData(u8 *chain, u32 *dst, s32 kind, s32 mat) {
             shift = 8;
             exact = 1;
             break;
+        default:
+            shift = m->size - 1;
+            exact = 0;
+            break;
         }
         ((s32 *)p->more.colours[3])[0] = shift;
         ((s32 *)p->more.colours[3])[1] = exact;
@@ -782,14 +992,16 @@ void flPS2SetMaterialData(u8 *chain, u32 *dst, s32 kind, s32 mat) {
         flPS2VIF1CodeAddMscnt((u128 *)p->more.colours[4]);
         break;
     case MAT_TEXTURE:
-        flPS2DmaAddCallTag(&p->dmaTag, 0xA, (u32)chain, 0);
+        p = (MaterialBlock *)dst;
+        flPS2DmaAddCallTag(&p->dmaTag, 0xA, (u32)chain, 0, 0);
         flPS2VIF1CodeAddUnpackr(&p->unpack, 8, 0);
         AD_HEADER(p, 6);
         flPS2SetMaterialData_sub(m->tex, TEX_REGS(p->tex));
         flPS2VIF1CodeAddMscnt((u128 *)p->more.colours[0]);
         break;
     case MAT_NOTHING:
-        flPS2DmaAddCallTag(&p->dmaTag, 0xB, (u32)chain, 0);
+        p = (MaterialBlock *)dst;
+        flPS2DmaAddCallTag(&p->dmaTag, 0xB, (u32)chain, 0, 0);
         flPS2VIF1CodeAddUnpackr(&p->unpack, 9, 0);
         AD_HEADER(p, 6);
         AD_ZERO(p->tex.texa, GS_TEXA);
@@ -802,7 +1014,8 @@ void flPS2SetMaterialData(u8 *chain, u32 *dst, s32 kind, s32 mat) {
         flPS2VIF1CodeAddMscnt((u128 *)p->more.colours[1]);
         break;
     case MAT_TWO_TEXTURES:
-        flPS2DmaAddCallTag(&p->dmaTag, 0x10, (u32)chain, 0);
+        p = (MaterialBlock *)dst;
+        flPS2DmaAddCallTag(&p->dmaTag, 0x10, (u32)chain, 0, 0);
         flPS2VIF1CodeAddUnpackr(&p->unpack, 0xE, 0);
         AD_HEADER(p, 0xB);
         flPS2SetMaterialData_sub_mult(m->tex, TEX_REGS(p->tex), flTextureStage[1], TEX_REGS2(p->more.tex2));
@@ -811,7 +1024,6 @@ void flPS2SetMaterialData(u8 *chain, u32 *dst, s32 kind, s32 mat) {
         break;
     }
 }
-#endif
 
 // src: MH1 0x0016CEC0
 /* Writes the registers of count textures into the material blocks at pkt, one texture to a block.
@@ -944,6 +1156,31 @@ void flPS2SetMaterialData_sub_mult(s32 tex, GsReg *texa, GsReg *tex1, GsReg *tex
     }
 }
 
+/* Collects a clay's textures: partTex[i] = the texture of part i's material, tex[] the distinct ones.
+   Both games. */
+// src: MH2 0x002EAC30
+static void Model_CollectTextures(ModelEntry *entry, s32 unused) {
+    s32 i;
+    s32 j;
+    ModelMat *material;
+
+    entry->texture_reload_num = 0;
+    for (i = 0; i < entry->material_list_num; i++) {
+        material = &gRsMaterials[entry->material_list[i]];
+        entry->material_tex_list[i] = 0;
+        if (material->tex != 0) {
+            entry->material_tex_list[i] = material->tex;
+            for (j = 0; j < entry->texture_reload_num; j++) {
+                if (entry->texture_list[j] == material->tex) {
+                    goto next;
+                }
+            }
+            entry->texture_list[entry->texture_reload_num++] = material->tex;
+        }
+    next:;
+    }
+}
+
 /* flPS2ClayRetouchMaterialTag: Capcom's PS2 hardware code, clay retouch material tag.
    Repairs the DMA links of every clay after the engine has moved its memory.
    Both games. */
@@ -953,7 +1190,7 @@ void flPS2ClayRetouchMaterialTag(void) {
     for (i = 0; i < CLAY_MAX; i++) {
         ModelEntry *entry = &gClays[i];
 
-        if (entry->used != 0 && entry->data != NULL) {
+        if (entry->desc != 0 && entry->model_handle != NULL) {
             flPS2ClayRetouchMaterialTag_sub(entry);
         }
     }
@@ -961,21 +1198,21 @@ void flPS2ClayRetouchMaterialTag(void) {
 
 /* Moves a group's chains after its memory moved: each NEXT tag's address follows the new base.
    Both games. */
-#ifdef NON_MATCHING   /* not matching: register use or instruction order differ; same calls, offsets and constants */
 void flPS2ClayRetouchMaterialTag_sub(ModelEntry *g) {
-    u32 old = (u32)g->dataAddr;
+    u32 old = (u32)g->model_data_adrs;
     u32 i;
     u32 *start;
-    u32 base = flPS2GetSystemBuffAdrs((s32)g->data);
-    u32 t;
-    u32 chain;
+    u32 base = flPS2GetSystemBuffAdrs((s32)g->model_handle);
+    u32 next;
     u8 *head;
+    u32 chain;
+    u32 t;
     u32 *tag;
 
-    g->dataAddr = (u8 *)base;
-    start = (u32 *)(base + g->chainTblOfs);
-    head = (u8 *)(base + g->pktOfs);
-    for (i = 0; i < g->partCount; i++) {
+    g->model_data_adrs = (u8 *)base;
+    start = (u32 *)(base + g->vertex_tag_offset);
+    head = (u8 *)(base + g->send_data_offset);
+    for (i = 0; i < g->material_list_num; i++) {
         chain = base + *start;
         ((u32 *)head)[1] = chain;
         tag = (u32 *)chain;
@@ -987,10 +1224,10 @@ void flPS2ClayRetouchMaterialTag_sub(ModelEntry *g) {
                 tag = (u32 *)((u8 *)tag + ((t & DMA_TAG_QWC) + 1) * 16);
                 break;
             case DMA_NEXT:
-                t = tag[1] - old;
-                t += base;
-                tag[1] = t;
-                tag = (u32 *)t;
+                next = tag[1] - old;
+                next += base;
+                tag[1] = next;
+                tag = (u32 *)next;
                 break;
             case DMA_RET:
                 chain = 0;
@@ -1000,91 +1237,85 @@ void flPS2ClayRetouchMaterialTag_sub(ModelEntry *g) {
         start++;
     }
 }
-#endif
 
 /* Draws packet group n (1-based): its matrices (rebuilt when the drawing flags changed, copied
    or rebuilt when the group keeps none), its textures, then its VU1 program's packets, queued
    for DMA (the program itself first when it changed). */
 /* flExecuteClay: Capcom's low-level library, execute clay.
-   13 words differ: in the last else branch the move of the temp buffer into s1 is not placed in the delay slot of the
-   Model_CollectTextures call; the DMA tag constant 0x50000001 is built in a0 instead of v1, which shifts 3 later
-   instruction slots
+   Ported from Monster Hunter 2's decomp (mh2-decomp, CC0): Model_Draw.
    Both games. */
-#ifdef NON_MATCHING
 s32 flExecuteClay(u32 n, s32 unused) {
-    MeshDesc mesh;
     ModelEntry *g = &gClays[n - 1];
-    u32 buf;
-    u32 base = (u32)g->dataAddr;
-    u32 out;
-    u32 end;
+    MeshDesc mesh;
+    u8 *top;
     u32 *q;
-    Vu1ProgInfo *vp;
+    u32 *last;
+    u8 *end;
+    u8 *buf;
+    u8 *base = g->model_data_adrs;
 
     if (flPs2State.drawOff != 0) {
         return 1;
     }
-    if (!(g->flags & MODEL_NO_COPY)) {
-        if (g->renderFlags != flSystemRenderState) {
+    if (!(g->flag & MODEL_NO_COPY)) {
+        if (g->render_state != flSystemRenderState) {
             flPS2DmaTerminate();
-            g->renderFlags = flSystemRenderState;
-            if (g->data != NULL) {
-                flPS2ReleaseSystemMemory((s32)g->data);
+            g->render_state = flSystemRenderState;
+            if (g->model_handle != NULL) {
+                flPS2ReleaseSystemMemory((s32)g->model_handle);
             }
             flPS2GetMLCLAY(g, &mesh);
             if (flPS2CreateClay(g, &mesh) == 0) {
                 return 0;
             }
             flCompact();
-            buf = (u32)g->dataAddr + g->pktOfs;
-        } else if (g->flags & MODEL_PREBUILT) {
-            buf = base + g->pktOfs;
+            buf = g->model_data_adrs + g->send_data_offset;
+        } else if (g->flag & MODEL_PREBUILT) {
+            buf = base + g->send_data_offset;
         } else {
-            buf = flPS2GetSystemTmpBuff(g->pktSize, 0x10);
-            Model_BuildPartPackets(g, g->partCount, g->progInfo->pktKind, buf, g->mat);
+            buf = (u8 *)flPS2GetSystemTmpBuff(g->send_data_size, 0x10);
+            Model_BuildPartPackets(g, g->material_list_num, g->shader_ptr->pktKind, (s32)buf, g->material_list);
             Model_CollectTextures(g, 0);
         }
-        if (g->texCount != 0) {
-            flPS2ReloadTexture(g->texCount, g->tex);
-            flPS2RetouchMaterialTexData(g->partCount, g->progInfo->pktKind, buf, g->partTex);
+        if (g->texture_reload_num != 0) {
+            flPS2ReloadTexture(g->texture_reload_num, g->texture_list);
+            flPS2RetouchMaterialTexData(g->material_list_num, g->shader_ptr->pktKind, (u32)buf, g->material_tex_list);
         }
-    } else if (g->flags & MODEL_PREBUILT) {
-        buf = flPS2GetSystemTmpBuff(g->pktSize, 0x10);
-        flPS2_Mem_move16_16A((u128 *)(base + g->pktOfs), (u128 *)buf, (u32)g->pktSize >> 4);
-        if (g->texCount != 0) {
-            flPS2ReloadTexture(g->texCount, g->tex);
-            flPS2RetouchMaterialTexData(g->partCount, g->progInfo->pktKind, buf, g->partTex);
+    } else if (g->flag & MODEL_PREBUILT) {
+        buf = (u8 *)flPS2GetSystemTmpBuff(g->send_data_size, 0x10);
+        flPS2_Mem_move16_16A((u128 *)(base + g->send_data_offset), (u128 *)buf, (u32)g->send_data_size >> 4);
+        if (g->texture_reload_num != 0) {
+            flPS2ReloadTexture(g->texture_reload_num, g->texture_list);
+            flPS2RetouchMaterialTexData(g->material_list_num, g->shader_ptr->pktKind, (u32)buf, g->material_tex_list);
         }
     } else {
-        buf = flPS2GetSystemTmpBuff(g->pktSize, 0x10);
+        buf = (u8 *)flPS2GetSystemTmpBuff(g->send_data_size, 0x10);
         Model_CollectTextures(g, 0);
-        if (g->texCount != 0) {
-            flPS2ReloadTexture(g->texCount, g->tex);
+        if (g->texture_reload_num != 0) {
+            flPS2ReloadTexture(g->texture_reload_num, g->texture_list);
         }
-        Model_BuildPartPackets(g, g->partCount, g->progInfo->pktKind, buf, g->mat);
+        Model_BuildPartPackets(g, g->material_list_num, g->shader_ptr->pktKind, (s32)buf, g->material_list);
     }
-    vp = g->progInfo;
-    end = buf + gModelPktSteps[vp->pktKind] * g->partCount;
-    flPs2State.unk3F0 = (vp->codeEnd - vp->codeStart) >> 3;
-    vp = g->progInfo;
-    out = (u32)vp->build(g, (vp->start - vp->codeStart) >> 3, (u8 *)buf);
-    if (flPs2State.unk3EC != g->prog) {
-        flPs2State.unk3EC = g->prog;
+    end = buf + g->material_list_num * gModelPktSteps[g->shader_ptr->pktKind];
+    flPs2State.unk3F0 = (u32)(g->shader_ptr->codeEnd - g->shader_ptr->codeStart) >> 3;
+    top = g->shader_ptr->build(g, (u32)(g->shader_ptr->start - g->shader_ptr->codeStart) >> 3, buf);
+    if (flPs2State.unk3EC != g->micro_code_no) {
+        flPs2State.unk3EC = g->micro_code_no;
         q = (u32 *)flPS2GetSystemTmpBuff(0x40, 0x10);
         q[0] = 0x50000001;
-        q[1] = (u32)g->progInfo->upload;
-        ((u64 *)q)[1] = 0;
-        q[8] = 0xF0000001;
-        q[9] = 0;
-        ((u64 *)q)[5] = 0;
-        ((u128 *)q)[3] = U128_ZERO;
-        ((u128 *)q)[1] = U128_ZERO;
-        DmaQueue_AddChain(0, (u32)q & 0x0FFFFFFF, q + 8, &flPs2VIF1Control);
+        q[1] = (u32)g->shader_ptr->upload;
+        *(u64 *)&q[2] = 0;
+        last = q + 8;
+        last[0] = 0xF0000001;
+        last[1] = 0;
+        *(u64 *)&last[2] = 0;
+        *(u128 *)&q[12] = U128_ZERO;
+        *(u128 *)&q[4] = U128_ZERO;
+        DmaQueue_AddChain(0, (u32)q & 0x0FFFFFFF, last, &flPs2VIF1Control);
     }
-    DmaQueue_AddChain(0, (out & 0x0FFFFFFF) | 0x50000000, (u32 *)end, &flPs2VIF1Control);
+    DmaQueue_AddChain(0, ((u32)top & 0x0FFFFFFF) | 0x50000000, (u32 *)end, &flPs2VIF1Control);
     return 1;
 }
-#endif
 
 /* flReleaseClayHandle: Capcom's low-level library, release clay handle.
    Frees a clay and its memory, once the packets being sent are finished. Returns 0 when the handle holds nothing.
@@ -1098,16 +1329,16 @@ s32 flReleaseClayHandle(u32 handle) {
     if (handle > CLAY_MAX) {
         return 0;
     }
-    if (entry->used == 0) {
+    if (entry->desc == 0) {
         return 0;
     }
     flPS2DmaTerminate();
-    entry->used = 0;
-    if (entry->file != NULL) {
-        flPS2ReleaseSystemMemory((s32)entry->file);
+    entry->desc = 0;
+    if (entry->mlclay_handle != NULL) {
+        flPS2ReleaseSystemMemory((s32)entry->mlclay_handle);
     }
-    if (entry->data != NULL) {
-        flPS2ReleaseSystemMemory((s32)entry->data);
+    if (entry->model_handle != NULL) {
+        flPS2ReleaseSystemMemory((s32)entry->model_handle);
     }
     flMemset(entry, 0, sizeof(ModelEntry));
     flClayNum--;
@@ -1129,8 +1360,8 @@ void set_clay_texture(u32 handle, s32 material, s32 tex) {
         return;
     }
     entry = &gClays[handle - 1];
-    if (entry->partTex[material] != tex) {
-        entry->partTex[material] = tex;
-        entry->tex[material] = tex;
+    if (entry->material_tex_list[material] != tex) {
+        entry->material_tex_list[material] = tex;
+        entry->texture_list[material] = tex;
     }
 }
