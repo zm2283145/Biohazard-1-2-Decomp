@@ -18,7 +18,7 @@ void Dog_BiteHeldTarget(Thing *t) {
     case 0:
         t->moveFlags |= 1;
         if (target->motionKind != 0xB0) {
-            choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(t);
+            Dog_ChooseNextAction(t);
         } else {
             t->act[2]++;
             Dog_ChangeMotion(t, 0x18, 0.0f);
@@ -266,18 +266,16 @@ f32 flAbs(f32 x);
 void Dog_PickIdleStep(Thing *t);
 void Dog_StartStepTimers(Thing *t);
 
-#ifdef NON_MATCHING   /* 12 of 315 words, all register choice: the original keeps the contact code in s2 and the
-                         angle difference in s0 (here the other way round) */
 /* Starts the dog's next action: idles while it wants its target less than 250 (unless it was in action 1, step 5),
    else by what its target's contact asks: circles (1), side steps (2), bites, leaps or circles by distance and facing
    (3), the target action choice (4); when it was circling (step 9) or stalking (step 5) it turns to its target first
    (step 12, or step 6). It then starts the step's timers and tells the other machines.
    File 1 only. */
-void choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(Thing *t) {
-    s32 code;
-    s8 near;
-    s16 diff;
+void Dog_ChooseNextAction(Thing *t) {
+    s8 code;
     Thing *target = t->target;
+    s16 diff;
+    s8 near;
 
     if (target == NULL) {
         return;
@@ -291,7 +289,7 @@ void choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interpos
         return;
     }
     code = select_interaction_response_code_from_actor_policy_and_contact_candidate(t, 0x2AA8, 0x11, 500.0f);
-    switch (code = (s8)code) {
+    switch (code) {
     case 1:
         t->act[0] = 1;
         if (target->motionKind == 3) {
@@ -388,7 +386,6 @@ void choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interpos
     Dog_StartStepTimers(t);
     t->tellOthers = 1;
 }
-#endif
 /* Applies incoming hit damage, sound, and enemy-set death state to the dog and selects its recoil, knockdown, or
    knockback slot response.
    File 1 only. */

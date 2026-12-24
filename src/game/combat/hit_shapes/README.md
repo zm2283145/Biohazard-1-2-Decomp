@@ -13,10 +13,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `update_all_hit_shapes` | Runs once a frame, after every actor has registered itself: gives each registered actor its hit shape and shadow, pushes the actors that overlap apart, keeps ... |
+| `resolve_body_overlap` |  |
 | `push_actor_pair_apart` | Pushes registered actors ki and kj apart by `push` (the move that takes ki out of kj), and adds what they moved to gHitPushes |
 | `get_actor_weight` | Gives how heavy an actor is: of two overlapping actors the lighter is pushed away |
-
-Drafts that do not match the game yet: `resolve_body_overlap`.
 
 ### [hit_shape_building.c](hit_shape_building.c)
 
@@ -63,8 +62,7 @@ Drafts that do not match the game yet: `resolve_body_overlap`.
 | `set_push_wall` | Turns on a wall of the given kind where actor \*obj stands |
 | `clear_push_wall` | Turns the wall off when it is of the given kind |
 | `clear_push_walls` |  |
+| `push_players_behind_wall` | Holds the players back from the wall at actor wall->obj: a player with y below -870 is moved to 200 units before the actor's z when it has got past that point |
 | `run_push_wall` | Runs the wall once a frame: keeps the players behind it while it is on |
-
-Drafts that do not match the game yet: `push_players_behind_wall`.
 
 Made by `tools/signs.py`.

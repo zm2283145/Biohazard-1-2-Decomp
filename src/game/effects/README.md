@@ -60,13 +60,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `Effect_SampleTrackPose`.
+| Function | What it does |
+|---|---|
+| `Effect_SampleTrackPose` | Samples every channel of one part's tracks at the effect's frame into out: position and scale (the key's value over 16) and the three angles as 16-bit turns |
 
 ### [effect_part_track_readers_f2.c](effect_part_track_readers_f2.c)
 
 **File 2 only.**
 
-Drafts that do not match the game yet: `Effect_SampleTrackPose`.
+| Function | What it does |
+|---|---|
+| `Effect_SampleTrackPose` | Samples every channel of one part's tracks at the effect's frame into out: position and scale (the key's value over 16) and the three angles as 16-bit turns |
 
 ### [effect_random_angle_and_follow_f2.c](effect_random_angle_and_follow_f2.c)
 
@@ -191,13 +195,12 @@ Drafts that do not match the game yet: `Effect_SampleTrackPose`.
 | `Effect_SelectVariant` | Sets an effect's kind and its variant (-1: a random one of the kind's) |
 | `Effect_FindDefinition` | The definition (and its parts) of effect n |
 | `Effect_SpawnPlayerFollowers` | In scenario 0x18, makes three of effect 0x21 that follow a player, each a different joint |
+| `func_005B99B0` | The splashes a character makes: for each of its bones in the table of splash bones (the effect's kind picks the set), one splash where the bone is in the ... |
 | `Effect_ShowFromMask` | Shows effect p while its bit in the global effect mask is set, and hides it otherwise |
 | `request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present` | Plays sound a of the effects' sound bank at position b, for an owner that has a sound tag or variant set |
 | `Vec3_RotateAroundY` | Turns the vector v round the y axis by ang, where 0x10000 is a full turn |
 | `Effect_UpdateParts` | Updates an effect: samples every part's transform, advances its frame, ages it by 2 and goes to step 2 once its time has run out |
 | `Effect_UpdateFogFlash` | Flashes the room's ambient colour offset and pushes the fog planes outward over 10 frames, then eases both back to the room's light settings over 90 frames and ... |
-
-Drafts that do not match the game yet: `func_005B99B0`.
 
 ### [effects_f2.c](effects_f2.c)
 

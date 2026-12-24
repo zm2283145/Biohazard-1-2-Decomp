@@ -6129,7 +6129,7 @@ game,Effect_ReleaseCopyB,0x55faf0,44,shared,src/game/effects/effect_sample_part_
 game,Effect_ShowFromMask,0x55fb20,52,shared,src/game/effects/effects.c,False,False,True
 game,RoomData_CopyThreeTables,0x55fb60,140,shared,src/game/rooms/table_copy.c,False,False,True
 game,Effect_StepKeyedChannel,0x55fbf0,1164,shared,src/game/effects/effect_room_lights_and_followers.c,False,False,True
-game,Effect_SampleTrackPose,0x560080,892,draft,src/game/effects/effect_part_track_readers_f1.c,False,True,True
+game,Effect_SampleTrackPose,0x560080,892,version,src/game/effects/effect_part_track_readers_f1.c,False,False,True
 game,Effect_FindDefinition,0x560400,44,shared,src/game/effects/effects.c,False,False,True
 game,Eff_SamplePieceChannels,0x560430,284,shared,src/game/effects/eff_sample_piece_channels.c,False,False,True
 game,Effect_SamplePartChannel11,0x560550,296,shared,src/game/effects/effect_sample_part_channel11.c,False,False,True
@@ -7112,7 +7112,7 @@ game,Effect_SpawnSurfaceEffectOnFloor,0x5b95c0,164,shared,src/game/effects/effec
 game,Effect_SpawnSurfaceEffectAtBone,0x5b9670,340,shared,src/game/effects/effect_texture_offsets_and_spinners.c,False,False,True
 game,Effect_SpawnSurfaceEffect,0x5b97d0,192,shared,src/game/effects/effect_room_lights_and_followers.c,False,False,True
 game,Effect_GetSpawnPoint,0x5b9890,280,shared,src/game/effects/effects_5.c,False,False,True
-game,func_005B99B0,0x5b99b0,1176,draft,src/game/effects/effects.c,False,True,True
+game,func_005B99B0,0x5b99b0,1176,shared,src/game/effects/effects.c,False,False,True
 game,Eff_UpdatePlayerWaterSplash,0x5b9e50,1016,shared,src/game/effects/effects_5.c,False,False,True
 game,Effect_SetDefaultTint,0x5ba250,84,shared,src/game/effects/effects.c,False,False,True
 game,func_005BA2B0,0x5ba2b0,224,shared,src/game/game_flow/game_setup/game_setup.c,False,False,True
@@ -7464,7 +7464,7 @@ game,Dog_HiddenReturnStep,0x5d7b10,416,shared,src/game/enemies/dog/dog_2.c,False
 game,Dog_PickIdleStep,0x5d7cb0,168,shared,src/game/enemies/dog/dog.c,False,False,True
 game,Dog_StartMoveStep3,0x5d7d60,112,shared,src/game/enemies/dog/dog.c,False,False,True
 game,Dog_ChooseTargetAction,0x5d7dd0,656,version,src/game/enemies/dog/actions_f1.c,False,False,True
-game,choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate,0x5d8060,1260,draft,src/game/enemies/dog/actions_f1.c,False,True,True
+game,Dog_ChooseNextAction,0x5d8060,1260,version,src/game/enemies/dog/actions_f1.c,False,False,True
 game,Dog_ChooseAfterHit,0x5d8550,136,shared,src/game/enemies/dog/dog.c,False,False,True
 game,Dog_StartDown,0x5d85e0,104,shared,src/game/enemies/dog/dog_motion_and_actions.c,False,False,True
 game,Dog_StartAction,0x5d8650,76,shared,src/game/enemies/dog/dog_motion_and_actions.c,False,False,True
@@ -7933,7 +7933,7 @@ game,sample_factor_scaled_actor_timer_from_eight_value_row_candidate,0x6033a0,12
 game,Enemy_GetRandomLongWait,0x603420,96,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,Enemy_RandomWaitFrames,0x603480,96,shared,src/game/enemies/targeting/targeting_3.c,False,False,True
 game,S16_ClampAbs,0x6034e0,80,shared,src/game/enemies/targeting/targeting.c,False,False,True
-game,choose_unit_turn_step_inside_signed_limit_or_limit_step_outside_candidate,0x603530,144,draft,src/game/enemies/targeting/targeting_2.c,False,True,True
+game,Enemy_ClampTurnOrUnit,0x603530,144,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,gate_related_actor_admission_by_room_owner_authority_candidate,0x6035c0,124,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,Thing_Notices,0x603640,360,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,Thing_RotateVector,0x6037b0,128,shared,src/game/enemies/targeting/targeting.c,False,False,True
@@ -8229,7 +8229,7 @@ game,Scissortail_SetStepTimers,0x629340,624,shared,src/game/enemies/scissortail/
 game,Scissortail_TakeHit,0x6295b0,868,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,accumulate_aligned_root_translation,0x629920,516,shared,src/game/enemies/scissortail/scissortail_8.c,False,False,True
 game,Scissortail_BuildMatrixAndMove,0x629b30,244,shared,src/game/enemies/scissortail/scissortail_4.c,False,False,True
-game,func_00629C30,0x629c30,832,draft,src/game/enemies/scissortail/scissortail_11.c,False,True,True
+game,Scissortail_StepOntoWall,0x629c30,832,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,Scissortail_FollowSurfaceEdge,0x629f70,2352,shared,src/game/enemies/scissortail/scissortail_4.c,False,False,True
 game,Scissortail_TurnFromWallAhead,0x62a8a0,768,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,Scissortail_ProbeNearestWall,0x62aba0,628,shared,src/game/enemies/scissortail/wall_probe.c,False,False,True
@@ -8258,7 +8258,7 @@ game,Actor_QueueTagged,0x62cc50,176,shared,src/game/not_sorted_yet/character_com
 game,Char_StepCollSphere,0x62cd00,160,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
 game,Player_PutAwayHandItem,0x62cda0,64,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
 game,apply_item_use_result,0x62cde0,296,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
-game,func_0062CF10,0x62cf10,944,original,,False,False,True
+game,func_0062CF10,0x62cf10,944,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,Char_UpdateHeldItem,0x62d2c0,232,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
 game,Char_FindAimTarget,0x62d3b0,752,draft,src/game/enemies/scissortail/scissortail_10_f1.c,False,True,True
 game,Char_PickAimTarget,0x62d6a0,92,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
@@ -8581,7 +8581,7 @@ game,route_auxiliary_descriptor_position,0x653090,96,shared,src/game/player/play
 game,route_auxiliary_descriptor_room_and_parameter_type_eight_message,0x6530f0,200,shared,src/game/player/player_4.c,False,False,True
 game,apply_auxiliary_actor_descriptor,0x6531c0,1700,shared,src/game/player/player_4.c,False,False,True
 game,Zombie_PlayMotionEvents,0x653870,8852,version,src/game/enemies/zombie/zombie_motion_events_f1.c,False,False,True
-game,func_00655B10,0x655b10,1216,original,,False,False,True
+game,GMutant_Update,0x655b10,1216,shared,src/game/enemies/g_mutant/g_mutant_update.c,False,False,True
 game,GMutant_CanAct,0x655fd0,104,shared,src/game/enemies/g_mutant/g_mutant_choose_next.c,False,False,True
 game,GMutant_IdleIfNotRoomOwner,0x656040,76,shared,src/game/enemies/g_mutant/g_mutant.c,False,False,True
 game,GMutant_Init,0x656090,672,shared,src/game/enemies/g_mutant/shared_actions.c,False,False,True
@@ -8858,7 +8858,7 @@ game,script_op_file1_return_only,0x662e40,32,shared,src/game/scripts/scripts.c,F
 game,script_op_call_1b3c40,0x662e60,32,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_secondary_noop_192,0x662e80,8,version,src/game/scripts/scripts_f1.c,False,False,True
 game,script_op_call_681c70,0x662e90,32,version,src/game/scripts/scripts_f1.c,False,False,True
-game,Crowd_Update,0x662eb0,420,draft,src/game/enemies/crowd/crowd_update_f1.c,False,True,True
+game,Crowd_Update,0x662eb0,420,version,src/game/enemies/crowd/crowd_update_f1.c,False,False,True
 game,Crowd_SwayFigures,0x663060,324,version,src/game/enemies/crowd/crowd_figures_f1.c,False,False,True
 game,Crowd_ClearFigures,0x6631b0,136,shared,src/game/enemies/crowd/crowd.c,False,False,True
 game,Crowd_TakeFigure,0x663240,132,version,src/game/enemies/crowd/crowd_figures_f1.c,False,False,True
@@ -9147,7 +9147,7 @@ game,Zombie_HideThenGetUp,0x671a30,472,version,src/game/enemies/zombie/zombie_hi
 game,Zombie_RunMotionChain,0x671c10,820,version,src/game/enemies/zombie/zombie_hidden_waits_f1.c,False,False,True
 game,Zombie_EnterHoldPose,0x671f50,100,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_ShowAndWalk,0x671fc0,160,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
-game,Zombie_WaitForEventThenLeave,0x672060,716,draft,src/game/enemies/zombie/zombie.c,False,True,True
+game,Zombie_WaitForEventThenLeave,0x672060,716,shared,src/game/enemies/zombie/zombie.c,False,False,True
 game,Zombie_HideThenWalkForAWhile,0x672330,452,version,src/game/enemies/zombie/zombie_hidden_waits_f1.c,False,False,True
 game,Zombie_WaitHiddenThenLieStill,0x672500,408,version,src/game/enemies/zombie/zombie_walk_and_grab_f1.c,False,False,True
 game,Zombie_WalkToRoutePoint,0x6726a0,424,version,src/game/enemies/zombie/zombie_hidden_waits_f1.c,False,False,True
@@ -10045,7 +10045,7 @@ game,SeveredArms_SetMotion,0x6bbf30,144,shared,src/game/enemies/severed_arms/sev
 game,enter_actor_6edec0_primary_three_and_classify_byte140_candidate,0x6bbfc0,72,shared,src/game/enemies/severed_arms/severed_arms_2.c,False,False,True
 game,enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate,0x6bc010,20,shared,src/game/enemies/severed_arms/severed_arms_2.c,False,False,True
 game,update_all_hit_shapes,0x6bc030,276,shared,src/game/combat/hit_shapes/actor_pushing.c,False,False,True
-game,resolve_body_overlap,0x6bc150,1188,draft,src/game/combat/hit_shapes/actor_pushing.c,False,True,True
+game,resolve_body_overlap,0x6bc150,1188,shared,src/game/combat/hit_shapes/actor_pushing.c,False,False,True
 game,push_actor_pair_apart,0x6bc600,976,shared,src/game/combat/hit_shapes/actor_pushing.c,False,False,True
 game,get_actor_weight,0x6bc9d0,196,shared,src/game/combat/hit_shapes/actor_pushing.c,False,False,True
 game,get_shape_point,0x6bcaa0,544,shared,src/game/combat/hit_shapes/hit_shape_building.c,False,False,True
@@ -10063,7 +10063,7 @@ game,set_push_wall,0x6be520,56,shared,src/game/combat/hit_shapes/push_walls.c,Fa
 game,clear_push_wall,0x6be560,52,shared,src/game/combat/hit_shapes/push_walls.c,False,False,True
 game,clear_push_walls,0x6be5a0,20,shared,src/game/combat/hit_shapes/push_walls.c,False,False,True
 game,run_push_wall,0x6be5c0,68,shared,src/game/combat/hit_shapes/push_walls.c,False,False,True
-game,push_players_behind_wall,0x6be610,324,draft,src/game/combat/hit_shapes/push_walls.c,False,True,True
+game,push_players_behind_wall,0x6be610,324,shared,src/game/combat/hit_shapes/push_walls.c,False,False,True
 game,Thanatos_Update,0x6be760,652,shared,src/game/enemies/thanatos/thanatos_5.c,False,False,True
 game,Thanatos_TurnHeadToTarget,0x6be9f0,800,shared,src/game/enemies/thanatos/thanatos_turn_head.c,False,False,True
 game,count_frames_in_same_cell,0x6bed10,168,shared,src/game/enemies/thanatos/thanatos.c,False,False,True

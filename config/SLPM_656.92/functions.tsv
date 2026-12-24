@@ -427,7 +427,7 @@ game	00563A60	122	func_00563A60	left	626F40 6279E0 626970
 game	00563C50	13	Effect_ShowFromMask	C	
 game	00563C90	35	RoomData_CopyThreeTables	C	
 game	00563D20	291	Effect_StepKeyedChannel	C	5648E0
-game	005641B0	223	Effect_SampleTrackPose	left	5648E0
+game	005641B0	223	Effect_SampleTrackPose	C	5648E0
 game	00564530	11	Effect_FindDefinition	C	
 game	00564560	71	Eff_SamplePieceChannels	C	5648E0
 game	00564680	74	Effect_SamplePartChannel11	C	5648E0
@@ -1344,7 +1344,7 @@ game	005BDC00	43	Effect_SpawnSurfaceEffectOnFloor	C	5F2B60 5BDE10
 game	005BDCB0	85	Effect_SpawnSurfaceEffectAtBone	C	5F2B60 5BDE10
 game	005BDE10	46	Effect_SpawnSurfaceEffect	C	627180 5BE8A0
 game	005BDED0	70	Effect_GetSpawnPoint	C	627980
-game	005BDFF0	298	func_005B99B0	left	626970 5F2B60 627180 5BE8A0
+game	005BDFF0	298	func_005B99B0	C	626970 5F2B60 627180 5BE8A0
 game	005BE4A0	254	Eff_UpdatePlayerWaterSplash	C	626970 5F2B60 627180 5BE8A0
 game	005BE8A0	21	Effect_SetDefaultTint	C	627B60
 game	005BE900	56	func_005BA2B0	C	5BE9E0 660530
@@ -1720,7 +1720,7 @@ game	005DDE20	78	Dog_HiddenReturnStepF2	C	610F90 57B350 5DE620
 game	005DDF60	55	Dog_PickIdleStepF2	C	5DE700
 game	005DE040	30	Dog_ChooseByDistance	C	5DE340 5DE700
 game	005DE0C0	159	func_005DE0C0	left	57E0D0 57B050 57E660
-game	005DE340	109	choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate	left	5DDF60 5DE0C0 5DE700
+game	005DE340	109	Dog_ChooseNextAction	left	5DDF60 5DE0C0 5DE700
 game	005DE500	41	Dog_ChooseAfterHitF2	C	5DE620 5DE340
 game	005DE5B0	26	Dog_StartDown	C	5DE620
 game	005DE620	19	Dog_StartAction	C	5DE700
@@ -2988,7 +2988,7 @@ game	00664300	54	route_auxiliary_descriptor_room_and_parameter_type_eight_messag
 game	006643E0	428	func_006643E0	left	594380
 game	00664A90	2354	Zombie_PlayMotionEvents	C	612150 57D7B0 57DDB0 57DC40 57DCF0 57DB70 666F60 57DD40
 game	00666F60	31	func_00666F60	C	545580 551EA0
-game	00666FE0	303	func_00666FE0	left	57DE40 615980 66A810 6129C0 66A8D0 66B020 669A30 611280 66A440 669C30 6674A0 66B1E0 5E4960 5E49D0 547E30 66B3A0
+game	00666FE0	303	GMutant_Update	C	57DE40 615980 66A810 6129C0 66A8D0 66B020 669A30 611280 66A440 669C30 6674A0 66B1E0 5E4960 5E49D0 547E30 66B3A0
 game	006674A0	26	GMutant_CanAct	C	
 game	00667510	19	GMutant_IdleIfNotRoomOwner	C	6159E0
 game	00667560	166	GMutant_Init	C	615170 66AD20
@@ -3522,7 +3522,7 @@ game	006801B0	118	Zombie_HideThenGetUp	C	687CA0 686670 55EFB0 55EB00 685980
 game	00680390	205	Zombie_RunMotionChain	C	686670 55EFB0 55EB00 5433F0 687CA0 685980
 game	006806D0	25	Zombie_EnterHoldPose	C	687CA0
 game	00680740	40	Zombie_ShowAndWalk	C	686670 55EFB0 55EB00
-game	006807E0	179	Zombie_WaitForEventThenLeave	left	686A90 55EFB0 55EB00 686670
+game	006807E0	179	Zombie_WaitForEventThenLeave	C	686A90 55EFB0 55EB00 686670
 game	00680AB0	116	Zombie_WaitStandingThenWalkIn	C	686670 55EFB0 687CA0 5B1F90 55EB00 684C50
 game	00680C80	102	Zombie_WaitHiddenThenLieStill	C	686A90 55EFB0 55EB00 687CA0
 game	00680E20	98	Zombie_WalkToRoutePoint	C	610320 686670 55EFB0 614D70 55EB00 615C30
@@ -4408,7 +4408,7 @@ game	006CBD70	36	SeveredArms_SetMotion	C	57CB50 55EB00
 game	006CBE00	7	enter_actor_6edec0_primary_three_and_classify_byte140_candidate	C	
 game	006CBE20	5	enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate	C	
 game	006CBE40	89	update_all_hit_shapes	C	6CC840 6CCB30 6CE160 6CBFB0 6CE430 5AC0E0
-game	006CBFB0	297	resolve_body_overlap	left	6CC910 6CCB30 6CCD60 6CCE20 6CD060 6CC460
+game	006CBFB0	297	resolve_body_overlap	C	6CC910 6CCB30 6CCD60 6CCE20 6CD060 6CC460
 game	006CC460	245	push_actor_pair_apart	left	
 game	006CC840	49	get_actor_weight	C	
 game	006CC910	136	get_shape_point	C	
@@ -4426,7 +4426,7 @@ game	006CE390	14	set_push_wall	C
 game	006CE3D0	13	clear_push_wall	C	
 game	006CE410	5	clear_push_walls	C	
 game	006CE430	17	run_push_wall	C	6CE480
-game	006CE480	76	push_players_behind_wall	left	
+game	006CE480	76	push_players_behind_wall	C	
 game	006CE5B0	175	func_006CE5B0	left	6D9E50 6CEB90 57DE40 6129C0 6D5130 615980 6D5370 57B7B0 6D5090 614F60 6318E0 6CE870 611280 6151F0 6CF0B0 57B350
 game	006CE870	200	Thanatos_TurnHeadToTarget	C	55EF50
 game	006CEB90	42	count_frames_in_same_cell	C	

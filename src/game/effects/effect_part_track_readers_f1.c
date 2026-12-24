@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O4,s -str readonly
 /* FILE 1 ONLY | game > effects > effect_part_track_readers_f1.c */
 /* Effects: reading where a part is, how big it is and how it is turned from its tracks. */
 
@@ -30,8 +31,6 @@ typedef struct {
     f32 color[3];           /* 0x208 */
 } JointProgram;
 
-f32 Key_Interpolate(void *keys, s32 frame, s32 n);
-
 /* One animation channel of a track: where its keys are, how many and which quantity it drives. */
 typedef struct {
     s32 keys;               /* 0x00: offset of its keys from the data base */
@@ -39,54 +38,54 @@ typedef struct {
     s16 kind;               /* 0x06: 0 to 2 scale, 3 to 5 angles, 6 to 8 position */
 } TrackChannel;
 
+f32 Key_Interpolate(void *keys, s32 frame, s32 n);
+void Effect_SampleTrackPose(JointProgram *p, PieceChannels *out, u16 group, s32 index);
+
 /* Samples every channel of one part's tracks at the effect's frame into out: position and scale (the key's value over
    16) and the three angles as 16-bit turns.
    File 1 only. */
-#ifdef NON_MATCHING   /* 72 words: the original converts each of the three angles with its own unsigned conversion */
-void Effect_SampleTrackPose(JointProgram *p, PieceChannels *out,
-    u16 group, s32 index) {
+void Effect_SampleTrackPose(JointProgram *p, PieceChannels *out, u16 group, s32 index) {
     u8 *base = (u8 *)p->tracks[28 / 4];
-    u8 *track = base + *(s32 *)(base + group * 20) + index * 8;
-    TrackChannel *ch = (TrackChannel *)(base + *(s32 *)track);
+    u8 *track = base + *(s32 *)(base + group * 20);
+    TrackChannel *ch;
+    u8 *keys;
     s32 i;
 
+    track += index * 8;
+    ch = (TrackChannel *)(base + *(s32 *)track);
     for (i = 0; i < track[7]; i++, ch++) {
-        f32 v;
-        s32 angle;
-
-        if ((u16)ch->kind > 8) {
-            continue;
-        }
-        v = Key_Interpolate(base + ch->keys, p->frame, ch->count);
+        keys = base + ch->keys;
         switch (ch->kind) {
         case 0:
-            out->scale[0] = v / 16.0f;
+            out->scale[0] = Key_Interpolate(keys, p->frame, ch->count) / 16.0f;
             break;
         case 1:
-            out->scale[1] = v / 16.0f;
+            out->scale[1] = Key_Interpolate(keys, p->frame, ch->count) / 16.0f;
             break;
         case 2:
-            out->scale[2] = v / 16.0f;
+            out->scale[2] = Key_Interpolate(keys, p->frame, ch->count) / 16.0f;
             break;
         case 3:
-            out->angle[0] = (u32)(0.5f + 65536.0f * (0.02197265625f * v) / 360.0f);
+            out->angle[0] =
+                (u32)(0.5f + 65536.0f * (0.02197265625f * Key_Interpolate(keys, p->frame, ch->count)) / 360.0f);
             break;
         case 4:
-            out->angle[1] = (u32)(0.5f + 65536.0f * (0.02197265625f * v) / 360.0f);
+            out->angle[1] =
+                (u32)(0.5f + 65536.0f * (0.02197265625f * Key_Interpolate(keys, p->frame, ch->count)) / 360.0f);
             break;
         case 5:
-            out->angle[2] = (u32)(0.5f + 65536.0f * (0.02197265625f * v) / 360.0f);
+            out->angle[2] =
+                (u32)(0.5f + 65536.0f * (0.02197265625f * Key_Interpolate(keys, p->frame, ch->count)) / 360.0f);
             break;
         case 6:
-            out->translation[0] = v / 16.0f;
+            out->translation[0] = Key_Interpolate(keys, p->frame, ch->count) / 16.0f;
             break;
         case 7:
-            out->translation[1] = v / 16.0f;
+            out->translation[1] = Key_Interpolate(keys, p->frame, ch->count) / 16.0f;
             break;
         case 8:
-            out->translation[2] = v / 16.0f;
+            out->translation[2] = Key_Interpolate(keys, p->frame, ch->count) / 16.0f;
             break;
         }
     }
 }
-#endif

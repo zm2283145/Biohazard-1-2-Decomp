@@ -60,7 +60,7 @@ void Dog_ChooseAfterHitF2(Thing *t) {
         if (t->targetDist > 300.0f) {
             Dog_StartAction(t, 1, 4);
         } else {
-            choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(t);
+            Dog_ChooseNextAction(t);
         }
     }
 }

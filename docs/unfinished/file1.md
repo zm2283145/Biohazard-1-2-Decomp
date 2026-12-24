@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-156 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+145 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -21,9 +21,7 @@ Hit shapes and damage.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `push_players_behind_wall` | `game` 006BE610 | 81 | [draft](../../src/game/combat/hit_shapes/push_walls.c#L80) | Holds the players back from the wall at actor wall->obj: a player with y below -870 is moved to 200 units before the actor's z when it has got past that point |
 | `resolve_directed_angular_volume_contact_point_candidate` | `game` 006BDEA0 | 274 | [overlap_tests.c](../../src/game/combat/hit_shapes/overlap_tests.c) | Its name says: resolve directed angular volume contact point |
-| `resolve_body_overlap` | `game` 006BC150 | 297 | [draft](../../src/game/combat/hit_shapes/actor_pushing.c#L104) | Finds the registered actor of the kinds in `mask` that actor o (registered as entry i, with hit shape `shape`) overlaps most, and pushes the pair apart (push\_actor\_pair\_apart) when o is a character, ... |
 
 ## Game: effects
 
@@ -31,8 +29,6 @@ Smoke, sparks, blood and other effects.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `Effect_SampleTrackPose` | `game` 00560080 | 223 | [draft](../../src/game/effects/effect_part_track_readers_f1.c#L46) | Samples every channel of one part's tracks at the effect's frame into out: position and scale (the key's value over 16) and the three angles as 16-bit turns |
-| `func_005B99B0` | `game` 005B99B0 | 294 | [draft](../../src/game/effects/effects.c#L197) | The splashes a character makes: for each of its bones in the table of splash bones (the effect's kind picks the set), one splash where the bone is in the water's band and one where it crosses the ... |
 | `update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate` | `game` 00622F00 | 390 | [effect_sampled_updates.c](../../src/game/effects/effect_sampled_updates.c) | Its name says: update resource bound render work parent identity child sampling and fade lifecycle |
 
 ## Game: enemies
@@ -42,23 +38,16 @@ One folder or file per enemy, and what they share.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `Enemy_DecayInterest` | `game` 006054B0 | 34 | [draft](../../src/game/enemies/targeting/targeting_f1.c#L100) | Lowers how well t knows a player (group 0) or NPC (group 1), by a step that shrinks as the divisor grows; it goes back to 0 when it leaves 0 to 0x1FFF. |
-| `choose_unit_turn_step_inside_signed_limit_or_limit_step_outside_candidate` | `game` 00603530 | 36 | [draft](../../src/game/enemies/targeting/targeting_2.c#L55) | How far to turn from one angle towards another this time: limit, or a single unit once less than limit is left; 0 when they are equal |
 | `Neptune_PickStartPosition` | `game` 0069A6E0 | 52 | [draft](../../src/game/enemies/neptune_shark/neptune_shark.c#L23) | Puts the shark at its start position: x 450 with the target's z, facing a quarter turn; two times in three it moves z to 5700 plus 100 times a roll of 0 to 19 |
 | `Zombie_ChooseStateByHomeDistance` | `game` 00676E30 | 53 | [draft](../../src/game/enemies/zombie/zombie_choose_by_home_f1.c#L39) | Picks its next step by how far it is from home: idling when it is within its circle, going back home when it is outside it |
 | `func_006C0BE0` | `game` 006C0BE0 | 89 | [draft](../../src/game/enemies/thanatos/thanatos_6.c#L735) | Compares where it stands with the door it is heading for, by Thanatos\_GetRoomFloorBand's number for a place in the room |
-| `Crowd_Update` | `game` 00662EB0 | 105 | [draft](../../src/game/enemies/crowd/crowd_update_f1.c#L31) | Runs the crowd enemy for a frame: the first time it takes a figure for each place in its row of the table and starts each at a random point of its sway; after that it only sways them |
 | `func_006897A0` | `game` 006897A0 | 117 | [draft](../../src/game/enemies/placement/placement.c#L502) | Runs every enemy of the room for one frame: its step function, its move and its hit, in list order |
 | `func_00663560` | `game` 00663560 | 125 | [draft](../../src/game/enemies/low_detail_zombie_f1.c#L58) | Debug tool for the crowd: unless the session is in submode 1 or 2, the held pad bits 4/8 and 1/2 move the chosen figure's place in D\_00710A80 by 10 along x and z, a press of 0x20 picks the next ... |
 | `GiantBee_SetStepTimers` | `game` 006979D0 | 174 | [draft](../../src/game/enemies/giant_bee/giant_bee_actions.c#L65) | Sets the wait (timer1) and the heading to keep that each step of action 1 starts with |
-| `Zombie_WaitForEventThenLeave` | `game` 00672060 | 179 | [draft](../../src/game/enemies/zombie/zombie.c#L1061) | An enemy waiting for event flag 0xBB1 (in its own time, 0xBB2 tenths of a second): it idles (motion 0x58 from a random frame) until the flag is set, then starts motion 0x25 or 0x10 (or, in step 2, ... |
 | `Char_FindAimTarget` | `game` 0062D3B0 | 188 | [draft](../../src/game/enemies/scissortail/scissortail_10_f1.c#L18) | per character: how far off its heading an enemy can be Aims at the nearest enemy o can see within range, ahead of it and at about its height, and returns it (0: none) |
 | `Moth_StayOutsideWalls` | `game` 005CCA50 | 195 | [draft](../../src/game/enemies/giant_moth/moth_f1.c#L909) | In scenario 0x23, room 0x18, pushes the moth back out when its step crossed one of three fixed walls |
-| `func_00629C30` | `game` 00629C30 | 208 | [draft](../../src/game/enemies/scissortail/scissortail_11.c#L858) | On a wall contact ahead, starts climbing onto the wall: turns toward the wall's face (or an eighth turn to either side of it when the side probe is clear), sets it just off the contact point and ... |
 | `func_00605140` | `game` 00605140 | 211 | [targeting.c](../../src/game/enemies/targeting/targeting.c) | Called by Enemy\_ScoreTargetInView. Calls func\_00605490 |
 | `tick_six_node_curve_phases_and_random_heading_wander` | `game` 00663A40 | 224 | [draft](../../src/game/enemies/low_zombie_update_crowd_f1.c#L63) | The crowd's frame step: advances each of its low-detail zombies' six node curves (twice a frame at half rate, wrapping where a curve ends), and wanders them: when its timer runs out it picks a new ... |
-| `func_0062CF10` | `game` 0062CF10 | 236 | [scissortail_11.c](../../src/game/enemies/scissortail/scissortail_11.c) | Called by Char\_UpdateHeldItem. Calls request\_authority\_actor\_controller\_vibration\_pattern\_from\_selector\_or\_resource\_candidate, construct\_positioned\_dual\_pool\_transient, Effect\_SpawnContactStyle |
-| `func_00655B10` | `game` 00655B10 | 304 | [zombie_motion_events_f1.c](../../src/game/enemies/zombie/zombie_motion_events_f1.c) | Calls Thing\_GetPlayerDistance, Enemy\_DecayKnockDown, GMutant\_NextStaggerMotion |
-| `choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate` | `game` 005D8060 | 315 | [draft](../../src/game/enemies/dog/actions_f1.c#L276) | Starts the dog's next action: idles while it wants its target less than 250 (unless it was in action 1, step 5), else by what its target's contact asks: circles (1), side steps (2), bites, leaps or ... |
 | `load_scenario_emd_records_and_expand_selected_spawn_group_candidate` | `game` 00688640 | 369 | [draft](../../src/game/enemies/placement/placement_enemy_list.c#L130) | Loads the scenario's list of enemies from the disc (e%03d.emd, or sgl\_e%03d.emd offline) and copies the enemies of this difficulty and game variant into the table of enemy sets, noting where each ... |
 
 ## Game: game flow

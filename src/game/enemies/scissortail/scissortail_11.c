@@ -22,8 +22,13 @@ typedef struct {
 
 /* A kind of weapon (0x44 bytes): its flags. */
 typedef struct {
-    u32 flags;
-    u8 unk4[0x40];
+    u32 flags;          /* 0x00 */
+    u8 unk4;            /* 0x04 */
+    u8 unk5;            /* 0x05 */
+    u8 unk6;            /* 0x06 */
+    u8 unk7;            /* 0x07 */
+    u8 pad8[0x38 - 0x08];
+    f32 muzzleOfs[3];   /* 0x38 */
 } ActionWeaponRow;
 
 /* Where an enemy comes back into a room, from the room's respawn points (.epp). */
@@ -64,7 +69,7 @@ void Enemy_RunKnockbacks();
 void Scissortail_SetStepTimers(Thing *t);
 s32 Scissortail_TakeHit(Thing *t);
 void Scissortail_BuildMatrixAndMove(Thing *t);
-void func_00629C30(Thing *t);
+void Scissortail_StepOntoWall(Thing *t);
 void Scissortail_PitchToSlope(Thing *t);
 s16 heading_to_target_aligned(void *v, f32 *target);
 void hide_c37_actor_and_periodically_request_state_e_under_room_owner_gate_candidate(Thing *t);
@@ -159,7 +164,7 @@ void update_aligned_actor(Thing *t) {
         t->act[2] != 0) {
         switch (t->posture) {
         case 0:
-            func_00629C30(t);
+            Scissortail_StepOntoWall(t);
             break;
         case 1:
             Scissortail_FollowSurfaceEdge(t);
@@ -847,15 +852,15 @@ void Scissortail_TurnFromWallAhead(Thing *t) {
 }
 #endif
 
-#if defined(VERSION_F1) && defined(NON_MATCHING) /* 210 instructions to the original 208: the original keeps
-   the yaw in a1 for the side probes and a copy in s0, where ours moves it from s0 before each probe */
+#ifdef VERSION_F1
 extern f32 D_00239E24;
 extern f32 D_00239E28;
+s16 func_346C50(f32 *a, f32 *b);
 
 /* On a wall contact ahead, starts climbing onto the wall: turns toward the wall's face (or an eighth turn to either
    side of it when the side probe is clear), sets it just off the contact point and starts action 1, step 0xF.
-   A draft. File 1 only. */
-void func_00629C30(Thing *t) {
+   File 1 only. */
+void Scissortail_StepOntoWall(Thing *t) {
     MoveView *m = (MoveView *)t;
     s32 kind;
     Vec3 hit;
@@ -866,7 +871,7 @@ void func_00629C30(Thing *t) {
     Vec3 dir;
     f32 len;
     f32 d;
-    s32 yaw;
+    s16 yaw;
     s16 ang;
     s8 n;
 
@@ -893,9 +898,9 @@ void func_00629C30(Thing *t) {
     if (!(kind & 0x100000)) {
         return;
     }
-    yaw = (s16)func_346C50(&nrm.x, &zero.x);
-    dir = nrm;
+    yaw = func_346C50(&nrm.x, &zero.x);
     ang = yaw - t->rot[1];
+    dir = nrm;
     if (ang >= -0x1000 && ang <= 0x1000) {
         t->rot[1] = yaw;
         n = 0;
@@ -936,5 +941,93 @@ void func_00629C30(Thing *t) {
     FIELD(t, u8, 0xC36) = 7;
     FIELD(t, Vec3, 0xD0C) = hit;
     FIELD(t, Vec3, 0xD00) = nrm;
+}
+
+typedef struct {
+    u8 pad0[0x1C0];
+    f32 mtx1C0[16];     /* 0x1C0 */
+    f32 pos200[3];      /* 0x200 */
+} WeaponBoneObj;
+
+typedef struct {
+    WeaponBoneObj *bone;
+    u8 pad4[0x3C - 0x04];
+} HeldBoneSlot3C;
+
+extern HeldBoneSlot3C D_003967EC[];
+extern f32 D_00239E94;
+extern f32 D_00239CDC;
+extern f32 D_006E6D30[][8];
+
+void request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate(DrawObjFull *o, s32 a);
+void request_actor_sound_or_class1_remap(DrawObjFull *o, s32 n);
+void construct_positioned_dual_pool_transient(DrawObjFull *o, f32 *pos);
+void Effect_SpawnContactStyle(DrawObjFull *o, f32 *m, f32 *pos, u8 style);
+void Effect_StartLocalFlight(DrawObjFull *o, f32 *m, s32 style);
+void Weapon_SelectMotionSet(DrawObjFull *o, s32 a);
+void Shot_Fire(DrawObjFull *o, f32 *m, f32 *pos, u8 slot);
+void func_0062CF10(DrawObjFull *o, u8 slot);
+
+/* Fires the character's held firearm from its bone matrix: applies muzzle offset and per-character spread, spawns the
+   shot, muzzle flash, shell ejection, sound and controller vibration, and selects motion set 0.
+   File 1 only. */
+void func_0062CF10(DrawObjFull *o, u8 slot) {
+    f32 shotPos[3];
+    f32 muzzle[3];
+    f32 spread[3] = {0};
+    Mat44 m2;
+    Mat44 m1;
+    WeaponBoneObj *bone;
+
+    if (!(gWeapons[(u16)o->weaponKind].flags & 0x10)) {
+        return;
+    }
+    bone = D_003967EC[slot].bone;
+    if (bone == NULL) {
+        return;
+    }
+    request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate(o, 5);
+    flvecApplyMat33(muzzle, gWeapons[(u16)o->weaponKind].muzzleOfs, bone->mtx1C0);
+    ((Vec3 *)muzzle)->x += bone->pos200[0];
+    ((Vec3 *)muzzle)->y += bone->pos200[1];
+    ((Vec3 *)muzzle)->z += bone->pos200[2];
+    flmatInit((f32 *)&m1);
+    flmatRotY33((f32 *)&m1, D_00239E94);
+    flmatRotX33((f32 *)&m1, D_00239CDC);
+    flmatMul33_2((f32 *)&m1, bone->mtx1C0);
+    flmatInit((f32 *)&m2);
+    flmatCopy((f32 *)&m2, (f32 *)&m1);
+    shotPos[0] = muzzle[0];
+    shotPos[1] = muzzle[1];
+    shotPos[2] = muzzle[2];
+    if (o->act[0] == 5) {
+        if ((u16)o->weaponKind != 0 && (gWeapons[(u16)o->weaponKind].flags & 0x800)) {
+            request_actor_sound_or_class1_remap(o, 0);
+            if (!(gWeapons[(u16)o->weaponKind].flags & 0x20000)) {
+                construct_positioned_dual_pool_transient(o, bone->pos200);
+                Effect_SpawnContactStyle(o, (f32 *)&m1, muzzle, gWeapons[(u16)o->weaponKind].unk7);
+                Effect_StartLocalFlight(o, bone->mtx1C0, (u16)o->weaponKind - 1);
+            }
+            Weapon_SelectMotionSet(o, 0);
+        }
+    } else {
+        spread[2] = D_006E6D30[gWeapons[(u16)o->weaponKind].unk5][o->character];
+        flvecApplyMat33_2(spread, (f32 *)&m2);
+        ((Vec3 *)shotPos)->x += ((Vec3 *)spread)->x;
+        ((Vec3 *)shotPos)->y += ((Vec3 *)spread)->y;
+        ((Vec3 *)shotPos)->z += ((Vec3 *)spread)->z;
+        Shot_Fire(o, (f32 *)&m2, shotPos, slot);
+        request_actor_sound_or_class1_remap(o, 0);
+        if (!(gWeapons[(u16)o->weaponKind].flags & 0x20000)) {
+            construct_positioned_dual_pool_transient(o, bone->pos200);
+            if ((u16)o->weaponKind != 12) {
+                Effect_StartLocalFlight(o, bone->mtx1C0, (u16)o->weaponKind - 1);
+            }
+            if (o->act[0] == 2 && (o->act[1] == 2 || o->act[1] == 12) && o->act[3] == 0) {
+                Effect_SpawnContactStyle(o, (f32 *)&m1, muzzle, gWeapons[(u16)o->weaponKind].unk7);
+            }
+        }
+        Weapon_SelectMotionSet(o, 0);
+    }
 }
 #endif

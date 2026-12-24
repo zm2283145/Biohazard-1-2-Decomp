@@ -36,11 +36,11 @@ void Dog_IdleWaitStepF2(Thing *t) {
             left = t->timer1 - 1;
             t->timer1 = left;
             if ((s16)left <= 0) {
-                choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(t);
+                Dog_ChooseNextAction(t);
             } else {
                 facing = t->targetAngle;
                 if (facing >= 0x4001 || facing < -0x4000) {
-                    choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(t);
+                    Dog_ChooseNextAction(t);
                 }
             }
         }

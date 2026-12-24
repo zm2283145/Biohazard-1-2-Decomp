@@ -1,6 +1,6 @@
 # What is left to do
 
-**1,032 functions are unfinished: 156 in File 1 and 876 in File 2.** 216 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**1,015 functions are unfinished: 145 in File 1 and 870 in File 2.** 202 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -13,9 +13,9 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Subject | Left in File 1 | Left in File 2 | With C to start from | Finished C | Readable |
 |---|---|---|---|---|---|
 | Game: camera | [2](unfinished/file1.md#game-camera) | [1](unfinished/file2.md#game-camera) | 3 | 13 | 38% |
-| Game: combat | [3](unfinished/file1.md#game-combat) | [6](unfinished/file2.md#game-combat) | 5 | 26 | 42% |
-| Game: effects | [3](unfinished/file1.md#game-effects) | [10](unfinished/file2.md#game-effects) | 4 | 117 | 23% |
-| Game: enemies | [19](unfinished/file1.md#game-enemies) | [155](unfinished/file2.md#game-enemies) | 25 | 2,292 | 34% |
+| Game: combat | [1](unfinished/file1.md#game-combat) | [4](unfinished/file2.md#game-combat) | 1 | 28 | 39% |
+| Game: effects | [1](unfinished/file1.md#game-effects) | [8](unfinished/file2.md#game-effects) | 0 | 120 | 24% |
+| Game: enemies | [12](unfinished/file1.md#game-enemies) | [153](unfinished/file2.md#game-enemies) | 19 | 2,300 | 34% |
 | Game: game flow | [7](unfinished/file1.md#game-game-flow) | [24](unfinished/file2.md#game-game-flow) | 9 | 221 | 24% |
 | Game: items | [8](unfinished/file1.md#game-items) | [18](unfinished/file2.md#game-items) | 6 | 245 | 32% |
 | Game: not sorted yet | [29](unfinished/file1.md#game-not-sorted-yet) | [153](unfinished/file2.md#game-not-sorted-yet) | 40 | 906 | 23% |
@@ -40,7 +40,7 @@ to understand the game.
 
 A shared function that both games build counts once under *Finished C*.
 
-Over the whole game: 4,755 of the games' own 12,418 finished functions are readable (38.3%).
+Over the whole game: 4,758 of the games' own 12,431 finished functions are readable (38.3%).
 
 To search this list on your own computer, without a disc: `python3 -I tools/todo.py enemies`.
 

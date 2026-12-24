@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-876 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+870 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -20,11 +20,9 @@ Hit shapes and damage.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `push_players_behind_wall` | `game` 006CE480 | 76 | [draft](../../src/game/combat/hit_shapes/push_walls.c#L80) | Holds the players back from the wall at actor wall->obj: a player with y below -870 is moved to 200 units before the actor's z when it has got past that point |
 | `func_006CE5B0` | `game` 006CE5B0 | 175 | [push_walls.c](../../src/game/combat/hit_shapes/push_walls.c) | Calls Thanatos\_UpdateScripted, count\_frames\_in\_same\_cell, Thing\_GetPlayerDistance |
-| `push_actor_pair_apart` | `game` 006CC460 | 245 | [the other game's C](../../src/game/combat/hit_shapes/actor_pushing.c#L239) | Pushes registered actors ki and kj apart by `push` (the move that takes ki out of kj), and adds what they moved to gHitPushes |
+| `push_actor_pair_apart` | `game` 006CC460 | 245 | [the other game's C](../../src/game/combat/hit_shapes/actor_pushing.c#L241) | Pushes registered actors ki and kj apart by `push` (the move that takes ki out of kj), and adds what they moved to gHitPushes |
 | `resolve_directed_angular_volume_contact_point_candidate` | `game` 006CDD10 | 274 | [overlap_tests.c](../../src/game/combat/hit_shapes/overlap_tests.c) | Its name says: resolve directed angular volume contact point |
-| `resolve_body_overlap` | `game` 006CBFB0 | 297 | [draft](../../src/game/combat/hit_shapes/actor_pushing.c#L104) | Finds the registered actor of the kinds in `mask` that actor o (registered as entry i, with hit shape `shape`) overlaps most, and pushes the pair apart (push\_actor\_pair\_apart) when o is a character, ... |
 | `func_0054A040` | `game` 0054A040 | 449 | [hit_shapes_margin.c](../../src/game/combat/hit_shapes/hit_shapes_margin.c) | Called by func\_005AC8E0, func\_005AD410. Calls Coll\_IsBlockedOnGrid0, find\_segment\_sphere\_boundary\_point\_with\_additional\_admission\_margin\_candidate, Hit\_TestSegmentSphere |
 
 ## Game: effects
@@ -40,9 +38,7 @@ Smoke, sparks, blood and other effects.
 | `func_006E63C0` | `game` 006E63C0 | 128 | [effect_falling_and_delayed_spawn_f2.c](../../src/game/effects/effect_falling_and_delayed_spawn_f2.c) | Calls test\_selected\_player\_BA0\_mask20000, initialize\_confirmation\_selection\_and\_register\_draw\_callback\_candidate, display\_indexed\_task\_message\_and\_two\_confirmation\_strings\_candidate |
 | `func_006E72F0` | `game` 006E72F0 | 136 | [effect_release_and_spawn_jobs_f2.c](../../src/game/effects/effect_release_and_spawn_jobs_f2.c) | Calls test\_selected\_player\_BA0\_mask20000, Actor\_QueueReaction, initialize\_confirmation\_selection\_and\_register\_draw\_callback\_candidate |
 | `func_006E75A0` | `game` 006E75A0 | 195 | [effect_release_and_spawn_jobs_f2.c](../../src/game/effects/effect_release_and_spawn_jobs_f2.c) | Calls Job\_Clear |
-| `Effect_SampleTrackPose` | `game` 005641B0 | 223 | [draft](../../src/game/effects/effect_part_track_readers_f2.c#L41) | Samples every channel of one part's tracks at the effect's frame into out: position and scale (the key's value over 16) and the three angles as 16-bit turns |
 | `func_006E65C0` | `game` 006E65C0 | 280 | [effect_falling_and_delayed_spawn_f2.c](../../src/game/effects/effect_falling_and_delayed_spawn_f2.c) | Calls test\_selected\_player\_BA0\_mask20000, Actor\_QueueReaction, publish\_selected\_notification\_ID\_duration\_and\_active\_record\_candidate |
-| `func_005B99B0` | `game` 005BDFF0 | 298 | [draft](../../src/game/effects/effects.c#L197) | The splashes a character makes: for each of its bones in the table of splash bones (the effect's kind picks the set), one splash where the bone is in the water's band and one where it crosses the ... |
 
 ## Game: enemies
 
@@ -89,7 +85,7 @@ One folder or file per enemy, and what they share.
 | `func_005DC920` | `game` 005DC920 | 107 | [dog_wait_and_glide.c](../../src/game/enemies/dog/dog_wait_and_glide.c) | Calls Dog\_ChangeMotion, attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet, tick\_actor\_animation\_tracks\_candidate |
 | `func_00613180` | `game` 00613180 | 107 | [targeting_3.c](../../src/game/enemies/targeting/targeting_3.c) | Called by Enemy\_ScoreAllTargets. Calls Coll\_IsBlockedOnGrid0, Thing\_IsInView |
 | `func_005DC3B0` | `game` 005DC3B0 | 109 | [dog_wait_and_glide.c](../../src/game/enemies/dog/dog_wait_and_glide.c) | Calls Dog\_ChangeMotion, tick\_actor\_animation\_tracks\_candidate, S16\_ClampAbs |
-| `choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate` | `game` 005DE340 | 109 | [dog_update_f2.c](../../src/game/enemies/dog/dog_update_f2.c) | Its name says: choose actor 6055e0 next action with policy cached target and turn interposition |
+| `Dog_ChooseNextAction` | `game` 005DE340 | 109 | [dog_update_f2.c](../../src/game/enemies/dog/dog_update_f2.c) | As in the other game: Starts the dog's next action: idles while it wants its target less than 250 (unless it was in action 1, step 5), else by what its target's contact asks: circles (1), side steps ... |
 | `func_005DB170` | `game` 005DB170 | 110 | [dog_idle_steps_f2.c](../../src/game/enemies/dog/dog_idle_steps_f2.c) | Calls Dog\_ChangeMotion, activate\_actor\_animation\_track\_banks, Enemy\_UpdateRouteGoal |
 | `func_00581630` | `game` 00581630 | 112 | [gamma_hunter_get_up_f2.c](../../src/game/enemies/gamma_hunter/gamma_hunter_get_up_f2.c) | Calls GammaHunter\_PlayMotion, Enemy\_ForgetTargets, tick\_actor\_animation\_tracks\_candidate |
 | `func_00682BC0` | `game` 00682BC0 | 113 | [zombie_11_f2.c](../../src/game/enemies/zombie/zombie_11_f2.c) | Calls Thing\_RotateVector, Zone\_Trigger, classify\_interaction\_status\_from\_room\_masks\_and\_scene\_slot\_state\_candidate |
@@ -125,7 +121,7 @@ One folder or file per enemy, and what they share.
 | `func_006ECF10` | `game` 006ECF10 | 151 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, read\_low\_order\_integer\_bits, Enemy\_FindActiveOfSet |
 | `func_005E78B0` | `game` 005E78B0 | 152 | [zombie_11_f2.c](../../src/game/enemies/zombie/zombie_11_f2.c) | Calls Thing\_RotateVector, Zone\_Trigger, Enemy45\_SetStep |
 | `func_005E9800` | `game` 005E9800 | 156 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Called by Enemy45\_StandAndWatch, Enemy45\_WalkAfterTarget, Enemy45\_HurryAfterTarget. Calls Enemy\_IsRunByThisMachine, Thing\_Notices, Enemy45\_SetStep |
-| `func_005DE0C0` | `game` 005DE0C0 | 159 | [dog_update_f2.c](../../src/game/enemies/dog/dog_update_f2.c) | Called by choose\_actor\_6055e0\_next\_action\_with\_policy\_cached\_target\_and\_turn\_interposition\_candidate. Calls Enemy\_GetRawPlayerAngle, test\_and\_apply\_related\_actor\_interaction\_admission\_candidate, ... |
+| `func_005DE0C0` | `game` 005DE0C0 | 159 | [dog_update_f2.c](../../src/game/enemies/dog/dog_update_f2.c) | Called by Dog\_ChooseNextAction. Calls Enemy\_GetRawPlayerAngle, test\_and\_apply\_related\_actor\_interaction\_admission\_candidate, test\_actor\_and\_related\_flag176\_bit\_zero\_candidate |
 | `func_005DDB90` | `game` 005DDB90 | 162 | [dog_wait_and_glide.c](../../src/game/enemies/dog/dog_wait_and_glide.c) | Calls Dog\_ChangeMotion, conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate, tick\_actor\_animation\_tracks\_candidate |
 | `func_005E9D30` | `game` 005E9D30 | 162 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Called by aim\_actor\_turn\_at\_target |
 | `func_0062FFD0` | `game` 0062FFD0 | 163 | [wall_probe.c](../../src/game/enemies/scissortail/wall_probe.c) | Called by func\_00629A80. Calls Coll\_GetFloorHeight |
@@ -139,7 +135,6 @@ One folder or file per enemy, and what they share.
 | `func_005EE6E0` | `game` 005EE6E0 | 176 | [hops.c](../../src/game/enemies/alpha_hunter/hops.c) | Calls AlphaHunter\_SetMotion, tick\_actor\_animation\_tracks\_candidate, EvFlag\_PutAsOurs |
 | `func_0069E4E0` | `game` 0069E4E0 | 177 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Called by func\_006985B0. Calls Caterpillar\_IsRoomOwner, Enemy\_FindAttacker, Enemy\_ApplyHitDamage |
 | `TentacleTip_PickAttachNode` | `game` 005BCF40 | 178 | [tentacle_tip_3.c](../../src/game/enemies/tentacle_tip/tentacle_tip_3.c) | As in the other game: Picks the nearest unoccupied gTentacleAttachNodes attachment node on t->target and claims it |
-| `Zombie_WaitForEventThenLeave` | `game` 006807E0 | 179 | [draft](../../src/game/enemies/zombie/zombie.c#L1061) | An enemy waiting for event flag 0xBB1 (in its own time, 0xBB2 tenths of a second): it idles (motion 0x58 from a random frame) until the flag is set, then starts motion 0x25 or 0x10 (or, in step 2, ... |
 | `func_0069F110` | `game` 0069F110 | 179 | [caterpillar_wait_and_hurt_f2.c](../../src/game/enemies/caterpillar/caterpillar_wait_and_hurt_f2.c) | Called by func\_006985B0. Calls Caterpillar\_CanGoForPlayer, apply\_three\_signed\_angles\_to\_selected\_model\_node\_matrix40 |
 | `func_005FE090` | `game` 005FE090 | 181 | [licker_follow_surface_f2.c](../../src/game/enemies/licker/licker_follow_surface_f2.c) | Called by Licker\_WalkRouteStep, Licker\_ChaseWalkStep, Licker\_ChaseRunStep. Calls Grid\_ShortenSegment, Licker\_GetHeadingToPoint, S16\_ClampAbs |
 | `func_0069CDF0` | `game` 0069CDF0 | 182 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Caterpillar\_SetMotion, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate |
@@ -168,7 +163,7 @@ One folder or file per enemy, and what they share.
 | `func_0069B1C0` | `game` 0069B1C0 | 220 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Caterpillar\_SetMotion, tick\_actor\_animation\_tracks\_candidate, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks |
 | `func_005E68C0` | `game` 005E68C0 | 226 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Calls resolve\_interaction\_pose\_through\_two\_id\_banks\_candidate, Enemy45\_SetStep, activate\_actor\_animation\_track\_banks |
 | `func_005EBF50` | `game` 005EBF50 | 228 | [alpha_hunter_f2.c](../../src/game/enemies/alpha_hunter/alpha_hunter_f2.c) | Calls AlphaHunter\_GetTurnToTarget, AlphaHunter\_ChangeMotionF2, tick\_actor\_animation\_tracks\_candidate |
-| `func_005DC570` | `game` 005DC570 | 233 | [dog_wait_and_glide.c](../../src/game/enemies/dog/dog_wait_and_glide.c) | Calls choose\_actor\_6055e0\_next\_action\_with\_policy\_cached\_target\_and\_turn\_interposition\_candidate, Dog\_ChangeMotion, activate\_actor\_animation\_track\_banks |
+| `func_005DC570` | `game` 005DC570 | 233 | [dog_wait_and_glide.c](../../src/game/enemies/dog/dog_wait_and_glide.c) | Calls Dog\_ChooseNextAction, Dog\_ChangeMotion, activate\_actor\_animation\_track\_banks |
 | `TentacleTip_FollowAttachNode` | `game` 005BD210 | 234 | [tentacle_tip_3.c](../../src/game/enemies/tentacle_tip/tentacle_tip_3.c) | As in the other game: Positions and orients the tentacle tip at its claimed gTentacleAttachNodes bone or limb bone pair |
 | `func_00687210` | `game` 00687210 | 234 | [zombie.c](../../src/game/enemies/zombie/zombie.c) | Called by func\_0067C5D0, func\_0067C710, func\_0067C850. Calls Zombie\_HasAltBody, Char\_FindFloor |
 | `func_0062E6E0` | `game` 0062E6E0 | 236 | [scissortail_11.c](../../src/game/enemies/scissortail/scissortail_11.c) | Called by func\_00629A80. Calls Enemy\_FindAttacker, clear\_class\_zero\_actor\_d2c\_word\_candidate, Enemy\_ApplyHitDamage |
@@ -186,7 +181,6 @@ One folder or file per enemy, and what they share.
 | `func_0061C440` | `game` 0061C440 | 283 | [held_and_dragged_f2.c](../../src/game/enemies/common_update/held_and_dragged_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
 | `func_00699010` | `game` 00699010 | 290 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Caterpillar\_IsRoomOwner, tick\_actor\_animation\_tracks\_candidate, flGetHierarchySI |
 | `func_0069B530` | `game` 0069B530 | 291 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Coll\_IsBlockedOnGrid0, Nav\_NextPoint, Caterpillar\_SetMotion |
-| `func_00666FE0` | `game` 00666FE0 | 303 | [g_mutant_f2.c](../../src/game/enemies/g_mutant/g_mutant_f2.c) | Calls Thing\_GetPlayerDistance, Enemy\_DecayKnockDown, GMutant\_NextStaggerMotion |
 | `func_005ED090` | `game` 005ED090 | 306 | [alpha_hunter_f2.c](../../src/game/enemies/alpha_hunter/alpha_hunter_f2.c) | Calls flip\_cached\_target\_bearing\_half\_turn\_and\_return\_signed16\_candidate, AlphaHunter\_ChangeMotionF2, tick\_actor\_animation\_tracks\_candidate |
 | `func_005FCD30` | `game` 005FCD30 | 311 | [licker.c](../../src/game/enemies/licker/licker.c) | Called by func\_005F8070. Calls Enemy\_FindAttacker, clear\_class\_zero\_actor\_d2c\_word\_candidate, Enemy\_ApplyHitDamage |
 | `func_0061A2F0` | `game` 0061A2F0 | 314 | [held_by_leechman.c](../../src/game/enemies/common_update/held_by_leechman.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |

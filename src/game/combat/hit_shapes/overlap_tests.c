@@ -72,7 +72,7 @@ u8 test_sphere_overlap(f32 radiusA, f32 radiusB, f32 *centerA, f32 *centerB, f32
 #ifdef VERSION_F2
 s32 test_capsule_sphere_overlap(HitShape *capsule, const f32 *center, f32 *push, f32 radius) {
 #else
-u8 test_capsule_sphere_overlap(f32 radius, HitShape *capsule, const f32 *center, f32 *push) {
+u8 test_capsule_sphere_overlap(HitShape *capsule, const f32 *center, f32 *push, f32 radius) {
 #endif
     f32 axis[3];
     f32 toCenter[3];

@@ -143,7 +143,7 @@ void Dog_FallDownStepF2(Thing *t) {
    File 2 only. */
 void Dog_ChooseByDistance(Thing *t) {
     if (t->targetDist < 200.0f) {
-        choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(t);
+        Dog_ChooseNextAction(t);
     } else {
         t->prevAct[0] = t->act[0];
         t->prevAct[1] = t->act[1];

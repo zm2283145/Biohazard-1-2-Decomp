@@ -74,7 +74,7 @@ EnemyStep D_00719220[47] = {
     /* Regis licker */          RegisLicker_Update,
     /* Alpha hunter */          AlphaHunter_Update,
     /* Gamma hunter */          func_0057E750,
-    /* G mutant */              func_00666FE0,
+    /* G mutant */              GMutant_Update,
     /* Type 30 */               (EnemyStep)update_actor_frame,
     /* Type 32 */               func_005D4540,
     /* Type 33 */               func_006985B0,

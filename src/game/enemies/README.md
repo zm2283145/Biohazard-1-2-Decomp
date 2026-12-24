@@ -16,9 +16,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [common/](common) | What enemies share: distances, picking a target, getting up again | 50 |
 | [common_update/](common_update) | Turning, timers and which machine runs an enemy online | 146 |
 | [crow/](crow) | Crow (type 5) | 52 |
-| [crowd/](crowd) | Flat zombies that fill out crowds (type 17) | 3 |
-| [dog/](dog) | Cerberus, the zombie dog (type 2) | 92 |
-| [g_mutant/](g_mutant) | G-Mutant (type 29) | 70 |
+| [crowd/](crowd) | Flat zombies that fill out crowds (type 17) | 4 |
+| [dog/](dog) | Cerberus, the zombie dog (type 2) | 93 |
+| [g_mutant/](g_mutant) | G-Mutant (type 29) | 71 |
 | [gamma_hunter/](gamma_hunter) | Gamma hunter (type 23) | 55 |
 | [giant_bee/](giant_bee) | Giant bee (type 6) | 106 |
 | [giant_moth/](giant_moth) | Giant moth (type 9) | 35 |
@@ -30,15 +30,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [queen_leech/](queen_leech) | Queen leech (type 19) | 41 |
 | [regis_licker/](regis_licker) | Regis Licker (type 20) | 35 |
 | [rusted_rods/](rusted_rods) | Cluster of rusted steel rods (type 56) | 14 |
-| [scissortail/](scissortail) | Scissortail (type 36) | 86 |
+| [scissortail/](scissortail) | Scissortail (type 36) | 87 |
 | [severed_arms/](severed_arms) | Pair of severed arms (type 59) | 39 |
-| [targeting/](targeting) | Angles, distances and choosing who to attack | 45 |
+| [targeting/](targeting) | Angles, distances and choosing who to attack | 46 |
 | [tentacle_tip/](tentacle_tip) | Severed tentacle tip (type 55) | 51 |
 | [thanatos/](thanatos) | Thanatos Tyrant (type 43) | 65 |
 | [type_30/](type_30) | Enemy type 30, not identified | 64 |
 | [type_58/](type_58) | Enemy type 58, not identified | 17 |
 | [type_60/](type_60) | Enemy type 60, not identified | 12 |
-| [zombie/](zombie) | Zombie (type 1) | 631 |
+| [zombie/](zombie) | Zombie (type 1) | 633 |
 
 ## Files here
 

@@ -96,6 +96,7 @@ Drafts that do not match the game yet: `Enemy_FadeAwareness`.
 |---|---|
 | `enqueue_work_pointer_with_tags2_7` | Queues the enemy for this frame's later work (request 2, 7), unless bit 2 of 0x54A says not |
 | `draw_signed_byte_row_value_divide_clock` | One of the eight waits in row of D_006F7700 at random, in game frames (at least 1) |
+| `Enemy_ClampTurnOrUnit` | How far to turn from one angle towards another this time: limit, or a single unit once less than limit is left; 0 when they are equal |
 | `rotate_xyz_by_three_packed_signed16_angles_candidate` | Turns the vector v by three angles into out |
 | `return_geometric_target_bearing_relative` | The direction from o to t, measured now, counted from a quarter turn before o's heading: under 0x8000 is in front of it |
 | `return_cached_target_bearing_relative` | The direction of player t from o, by the relation table, counted from an eighth of a turn before o's heading: under 0x4000 is within 45 degrees of it |
@@ -103,8 +104,6 @@ Drafts that do not match the game yet: `Enemy_FadeAwareness`.
 | `Enemy_NoHitEffect` | No effect for hit kind zero |
 | `func_00604690` | Whether enemy a can pick player idx: 1 when they are in the same room and the player is in the game, without status 8 and not in motion 10 or (as character 2) ... |
 | `derive_positive_counter` | How far to turn at once towards something at distance base: half of angle, less factor times a fifth of the distance (kept between 10 and 1000), at least 1 |
-
-Drafts that do not match the game yet: `choose_unit_turn_step_inside_signed_limit_or_limit_step_outside_candidate`.
 
 ### [targeting_3.c](targeting_3.c)
 

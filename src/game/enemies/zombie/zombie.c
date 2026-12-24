@@ -1054,9 +1054,17 @@ void Zombie_HideInPlace(Thing *t) {
 /* An enemy waiting for event flag 0xBB1 (in its own time, 0xBB2 tenths of a second): it idles
    (motion 0x58 from a random frame) until the flag is set, then starts motion 0x25 or 0x10 (or,
    in step 2, walks out of view); with the flag already set it stays hidden. */
-#ifdef NON_MATCHING   /* the event flag tests (the original masks the flag number first) */
+void flvecRotY(f32 *v, f32 rad);
+
+static inline s32 EvFlag_IsSet(s32 id) {
+    u8 flag = id;
+    u32 word = gEventFlags[flag >> 5];
+
+    return word & (1 << (flag & 0x1F));
+}
+
 /* Action 5, step 0x18: stands in its waiting motion, from a random frame and at its own speed, until the event flag
-   of its enemy set is set; then it walks off and hides. The original masks the flag number first.
+   of its enemy set is set; then it walks off and hides.
    Both games. */
 void Zombie_WaitForEventThenLeave(Thing *t) {
     Vec3f d;
@@ -1069,33 +1077,33 @@ void Zombie_WaitForEventThenLeave(Thing *t) {
     t->enemyFlags |= 8;
     switch (t->act[2]) {
     case 0:
-        if (t->params[5] != 0 && BIT(gEventFlags, t->params[5])) {
+        if (t->params[5] != 0 && EvFlag_IsSet(t->params[5])) {
             t->act[2] = 3;
             t->visible = 0;
             break;
         }
         t->act[2]++;
-        if ((t->unkCC = (f32)(u32)t->params[6] / 10.0f) <= 0.0f) {
+        if ((t->unkCC = (f32)(u32)t->params[VER(6, 7)] / 10.0f) <= 0.0f) {
             t->unkCC = 1.0f;
         }
         t->unkD0 = t->unkCC / 2.5f;
-        Zombie_SetMotionFromFrame(t, 0x58, 0, (random_number(1) & 0xFFFF) % 80);
+        Zombie_SetMotionFromFrame(t, VER(0x58, 0x33), 0, (random_number(1) & 0xFFFF) % 80);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, t->unkD0);
-        if (t->params[5] != 0 && BIT(gEventFlags, t->params[5])) {
+        if (t->params[5] != 0 && EvFlag_IsSet(t->params[5])) {
             t->act[2]++;
             if (random_number(1) & 0xFFFF & 1) {
-                Zombie_SetMotionBlend(t, 0x25, 0);
+                Zombie_SetMotionBlend(t, VER(0x25, 0x3E), 0);
             } else {
-                Zombie_SetMotionBlend(t, 0x10, 0);
+                Zombie_SetMotionBlend(t, VER(0x10, 0x36), 0);
             }
         }
         break;
     case 2:
         d = D_006E5670;
-        flvecRotY(&d.x, kTwoPi * (u16)t->rot[1] / 65536.0f);
+        flvecRotY(&d.x, kTwoPi * (s32)(u16)t->rot[1] / 65536.0f);
         t->pos[0] += d.x;
         t->pos[2] += d.z;
         if (tick_actor_animation_tracks_candidate(t, t->unkCC) > 0) {
@@ -1108,7 +1116,6 @@ void Zombie_WaitForEventThenLeave(Thing *t) {
         break;
     }
 }
-#endif
 
 /* Action 7 (door): runs the function of its current step.
    Both games. */

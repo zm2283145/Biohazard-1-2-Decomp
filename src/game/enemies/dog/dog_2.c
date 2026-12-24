@@ -150,13 +150,13 @@ void Dog_ChaseStep(Thing *t) {
             frames = t->timer1 - 1;
             t->timer1 = frames;
             if ((s16)frames < 0) {
-                choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(t);
+                Dog_ChooseNextAction(t);
             } else if (!(Thing_IsPlayerHidden(t, target->kind) & 0xFF) && t->targetAngle < 0x2000
                     && t->targetAngle > -0x2000 &&
                        t->targetDist < 300.0f) {
-                choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(t);
+                Dog_ChooseNextAction(t);
             } else if (!(t->targetDist <= 800.0f)) {
-                choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(t);
+                Dog_ChooseNextAction(t);
             } else {
                 t->rot[1] += S16_ClampAbs(t->targetAngle, 0x5B);
             }
@@ -196,13 +196,13 @@ void Dog_RushTargetStep(DogRushView *t) {
             break;
         }
         if (--t->e.timer1 < 0) {
-            choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate((Thing *)t);
+            Dog_ChooseNextAction((Thing *)t);
             break;
         }
         if (!(Thing_IsPlayerHidden((Thing *)t, target->kind) & 0xFF) &&
             !(t->e.targetAngle >= 0x2000 || t->e.targetAngle <= -0x2000) &&
             t->e.targetDist < 500.0f) {
-            choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate((Thing *)t);
+            Dog_ChooseNextAction((Thing *)t);
             break;
         }
         if (t->e.targetAngle >= 0x4001 || t->e.targetAngle < -0x4000) {

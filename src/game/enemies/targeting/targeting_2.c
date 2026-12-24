@@ -48,29 +48,28 @@ s16 draw_signed_byte_row_value_divide_clock(u8 row) {
     return v;
 }
 
-#ifdef NON_MATCHING   /* 15 of 36 instructions differ: the difference and its absolute value swap v0 and a0 */
+#ifdef VERSION_F1
+s32 Enemy_ClampTurnOrUnit(s16 from, s16 to, s32 limit);
+
 /* How far to turn from one angle towards another this time: limit, or a single unit once less than limit is left; 0
    when they are equal.
    File 1 only. */
-s16 choose_unit_turn_step_inside_signed_limit_or_limit_step_outside_candidate(s16 from, s16 to, s16 limit) {
-    s16 d = to - from;
-    s16 ad;
+s32 Enemy_ClampTurnOrUnit(s16 from, s16 to, s32 limit) {
+    s16 ad = to - from;
+    s32 sign = ad;
 
-    if (d == 0) {
+    if (ad == 0) {
         return 0;
     }
-    ad = d;
-    if (ad < 0) {
-        ad = -ad;
-    }
-    if (ad < limit) {
-        if (d >= 0) {
+    ad = (ad < 0) ? (s16)-ad : ad;
+    if ((s32)ad < (s16)limit) {
+        if (!(sign < 0)) {
             return 1;
         }
         return -1;
     }
-    if (d < 0) {
-        limit = -limit;
+    if (sign < 0) {
+        limit = (s16)-limit;
     }
     return limit;
 }

@@ -55,7 +55,7 @@ EnemyStep D_006D7110[30] = {
     /* Gamma hunter */          GammaHunter_Update,
     /* Neptune */               Neptune_Update,
     /* Leechman */              Leechman_Update,
-    /* G mutant */              func_00655B10,
+    /* G mutant */              GMutant_Update,
     /* Type 30 */               tick_enemy_updated_by_action,
     /* Scissortail */           update_aligned_actor,
     /* Low detail zombie */     LowZombie_UpdateCrowd,

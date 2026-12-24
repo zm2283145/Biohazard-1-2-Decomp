@@ -10,7 +10,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [hit_shapes/](hit_shapes) | Hit shapes: overlaps and pushing apart | 20 |
+| [hit_shapes/](hit_shapes) | Hit shapes: overlaps and pushing apart | 22 |
 
 ## Files here
 

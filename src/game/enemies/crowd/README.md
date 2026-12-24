@@ -37,6 +37,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `Crowd_Update`.
+| Function | What it does |
+|---|---|
+| `Crowd_Update` | Runs the crowd enemy for a frame: the first time it takes a figure for each place in its row of the table and starts each at a random point of its sway; after ... |
 
 Made by `tools/signs.py`.

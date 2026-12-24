@@ -131,6 +131,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Zombie_WaitForSetThenStand` | Action 5, step 6: stays still in its waiting motion until its enemy set may start, then, after that set's delay in seconds, starts action 4, step 5 |
 | `Zombie_WaitLyingThenRise` | Action 5, step 9: hidden until its enemy set may start; then it lies in its lying motion, from a random frame, for that set's delay and gets up (action 4, step ... |
 | `Zombie_HideInPlace` | Action 5, step 0x11: stays hidden and out of play |
+| `EvFlag_IsSet` |  |
+| `Zombie_WaitForEventThenLeave` | Action 5, step 0x18: stands in its waiting motion, from a random frame and at its own speed, until the event flag of its enemy set is set; then it walks off ... |
 | `Zombie_UseDoor` | Action 7 (door): runs the function of its current step |
 | `Zombie_DoorDelay` | Action 7, step 2 (waiting by a door): makes the zombie unhittable and runs the function of its current sub-step |
 | `Zombie_DoorDelayStart` | Action 7, step 2, sub-step 0: starts its idle motion and a wait of two seconds |
@@ -138,8 +140,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Zombie_ApplyPushes` | Applies the zombie's two pushes (body rotations); they last only one frame unless it is on a slope |
 | `Zombie_AlignPoseToSlope` | Samples the floor height under two body bones of the zombie (preserving its own floor fields) and steps its two slope push angles toward the incline between ... |
 | `Zombie_WalkRouteTurnTimer` | Turns the zombie toward its route goal while it walks; when its wait ends it picks what to do next and may start another motion |
-
-Drafts that do not match the game yet: `Zombie_WaitForEventThenLeave`.
 
 ### [zombie_f2.c](zombie_f2.c)
 

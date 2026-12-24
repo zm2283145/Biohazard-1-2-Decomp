@@ -406,7 +406,7 @@ address,size,name,source
 0x54bea0,52,Effect_ShowFromMask,src/game/effects/effects.c
 0x54bee0,140,RoomData_CopyThreeTables,src/game/rooms/table_copy.c
 0x54bf70,1168,Effect_StepKeyedChannel,src/game/effects/effect_room_lights_and_followers.c
-0x54c400,896,,
+0x54c400,892,Effect_SampleTrackPose,src/game/effects/effect_part_track_readers_f1.c
 0x54c780,44,Effect_FindDefinition,src/game/effects/effects.c
 0x54c7b0,284,Eff_SamplePieceChannels,src/game/effects/eff_sample_piece_channels.c
 0x54c8d0,296,Effect_SamplePartChannel11,src/game/effects/effect_sample_part_channel11.c
@@ -494,7 +494,7 @@ address,size,name,source
 0x551f30,140,emit_model_node_audio_selected_by_kind_and_surface_table_candidate,src/game/player/motion_events/motion_events.c
 0x551fc0,84,emit_model_node_audio_selector_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x552020,84,emit_position_audio_event_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
-0x552080,288,,
+0x552080,280,MotEvent_Attack,src/game/player/motion_events/motion_events_2.c
 0x5521a0,752,,
 0x552490,216,dispatch_actor_6b4420_control_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x552570,72,spawn_node41_effect_on_bank_one_animation_crossing_candidate,src/game/player/motion_events/motion_events_2.c
@@ -2189,7 +2189,7 @@ address,size,name,source
 0x5ed5a0,100,Enemy_GetRandomLongWait,src/game/enemies/targeting/targeting.c
 0x5ed610,100,Enemy_RandomWaitFrames,src/game/enemies/targeting/targeting_3.c
 0x5ed680,80,S16_ClampAbs,src/game/enemies/targeting/targeting.c
-0x5ed6d0,144,,
+0x5ed6d0,144,Enemy_ClampTurnOrUnit,src/game/enemies/targeting/targeting_2.c
 0x5ed760,124,gate_related_actor_admission_by_room_owner_authority_candidate,src/game/enemies/targeting/targeting.c
 0x5ed7e0,360,Thing_Notices,src/game/enemies/targeting/targeting.c
 0x5ed950,128,Thing_RotateVector,src/game/enemies/targeting/targeting.c
@@ -2859,7 +2859,7 @@ address,size,name,source
 0x6418a0,272,,
 0x6419b0,296,GMutant_MoveByMotionStep,src/game/enemies/g_mutant/g_mutant_f1.c
 0x641ae0,220,GMutant_SetMotion,src/game/enemies/g_mutant/g_mutant_pattern_choice.c
-0x641bc0,2064,,
+0x641bc0,2060,GMutant_SwellJoint,src/game/enemies/g_mutant/g_mutant_swell_joints.c
 0x6423d0,972,GMutant_StepBoneRecoil,src/game/enemies/g_mutant/g_mutant_pattern_choice.c
 0x6427a0,188,GMutant_NextStaggerMotion,src/game/enemies/g_mutant/g_mutant.c
 0x642860,1052,GMutant_TakeHit,src/game/enemies/g_mutant/shared_actions.c
@@ -3105,7 +3105,7 @@ address,size,name,source
 0x64c380,32,,
 0x64c3a0,8,script_op_secondary_noop_192,src/game/scripts/scripts_f1.c
 0x64c3b0,32,script_op_call_681c70,src/game/scripts/scripts_f1.c
-0x64c3d0,432,,
+0x64c3d0,428,Crowd_Update,src/game/enemies/crowd/crowd_update_f1.c
 0x64c580,324,Crowd_SwayFigures,src/game/enemies/crowd/crowd_figures_f1.c
 0x64c6d0,160,,
 0x64c770,148,Crowd_TakeFigure,src/game/enemies/crowd/crowd_figures_f1.c
@@ -3394,7 +3394,7 @@ address,size,name,source
 0x65b2b0,828,Zombie_RunMotionChain,src/game/enemies/zombie/zombie_hidden_waits_f1.c
 0x65b5f0,100,Zombie_EnterHoldPose,src/game/enemies/zombie/zombie_steps.c
 0x65b660,160,Zombie_ShowAndWalk,src/game/enemies/zombie/zombie_steps.c
-0x65b700,720,,
+0x65b700,720,Zombie_WaitForEventThenLeave,src/game/enemies/zombie/zombie.c
 0x65b9d0,456,Zombie_HideThenWalkForAWhile,src/game/enemies/zombie/zombie_hidden_waits_f1.c
 0x65bba0,412,Zombie_WaitHiddenThenLieStill,src/game/enemies/zombie/zombie_walk_and_grab_f1.c
 0x65bd40,432,Zombie_WalkToRoutePoint,src/game/enemies/zombie/zombie_hidden_waits_f1.c
@@ -4112,8 +4112,8 @@ address,size,name,source
 0x690c40,148,SeveredArms_SetMotion,src/game/enemies/severed_arms/severed_arms_4.c
 0x690ce0,72,enter_actor_6edec0_primary_three_and_classify_byte140_candidate,src/game/enemies/severed_arms/severed_arms_2.c
 0x690d30,20,enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate,src/game/enemies/severed_arms/severed_arms_2.c
-0x690d50,288,,
-0x690e70,1200,,
+0x690d50,288,update_all_hit_shapes,src/game/combat/hit_shapes/actor_pushing.c
+0x690e70,1196,resolve_body_overlap,src/game/combat/hit_shapes/actor_pushing.c
 0x691320,976,push_actor_pair_apart,src/game/combat/hit_shapes/actor_pushing.c
 0x6916f0,208,,
 0x6917c0,544,get_shape_point,src/game/combat/hit_shapes/hit_shape_building.c
@@ -4130,8 +4130,8 @@ address,size,name,source
 0x693260,56,set_push_wall,src/game/combat/hit_shapes/push_walls.c
 0x6932a0,52,clear_push_wall,src/game/combat/hit_shapes/push_walls.c
 0x6932e0,20,clear_push_walls,src/game/combat/hit_shapes/push_walls.c
-0x693300,80,,
-0x693350,336,,
+0x693300,68,run_push_wall,src/game/combat/hit_shapes/push_walls.c
+0x693350,328,push_players_behind_wall,src/game/combat/hit_shapes/push_walls.c
 0x6934a0,672,Thanatos_Update,src/game/enemies/thanatos/thanatos_5.c
 0x693740,816,Thanatos_TurnHeadToTarget,src/game/enemies/thanatos/thanatos_turn_head.c
 0x693a70,168,count_frames_in_same_cell,src/game/enemies/thanatos/thanatos.c

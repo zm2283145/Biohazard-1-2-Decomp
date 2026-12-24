@@ -40,7 +40,7 @@ s16 Enemy_GetPlayerAngleOrOverride(Thing *t, s8 p);
 u16 Enemy_GetAngleToPlayerOrOverride(Thing *o, s8 k);
 void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to);
 s16 derive_positive_counter(f32 dist, f32 rate, s32 a);
-s32 choose_unit_turn_step_inside_signed_limit_or_limit_step_outside_candidate(s16 from, s16 to, s16 step);
+s32 Enemy_ClampTurnOrUnit(s16 from, s16 to, s16 step);
 s32 Enemy_IsRunByThisMachine(Thing *t);
 s8 Thing_Notices(Thing *t, void *p, s32 a, s32 b, f32 c);
 u16 Enemy_GetRawPlayerAngle(Thing *t, s8 p);
@@ -287,7 +287,7 @@ s32 periodically_recompute_target_heading_and_return_limited_turn_step_candidate
         step = derive_positive_counter(d, D_00239CD0, a);
         Geom_PitchAndHeadingTo(ang, t->pos, p.v);
         t->targetAngle = ang[1];
-        return choose_unit_turn_step_inside_signed_limit_or_limit_step_outside_candidate(t->rot[1], t->targetAngle,
+        return Enemy_ClampTurnOrUnit(t->rot[1], t->targetAngle,
                 step);
     }
     return 0;

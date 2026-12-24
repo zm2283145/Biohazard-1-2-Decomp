@@ -149,6 +149,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `GMutant_SwellJoint` | Advances one G-Mutant joint's three-axis scale tracks by a frame and scales its bone |
 
+### [g_mutant_update.c](g_mutant_update.c)
+
+| Function | What it does |
+|---|---|
+| `GMutant_Update` | Runs the G-Mutant for a frame: refreshes its target distance and player interest, runs its current action and frame cues, swells its joints, spawns a waiting ... |
+
 ### [hit_shapes.c](hit_shapes.c)
 
 ### [joint_scale.c](joint_scale.c)

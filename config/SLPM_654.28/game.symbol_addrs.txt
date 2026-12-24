@@ -3341,8 +3341,8 @@ Dog_PickIdleStep = 0x005D7CB0; // type:func
 Dog_StartMoveStep3 = 0x005D7D60; // type:func
 // src: COMMUNITY unverified community label (high)
 Dog_ChooseTargetAction = 0x005D7DD0; // type:func guess
-// src: COMMUNITY unverified community label (high)
-choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate = 0x005D8060; // type:func
+// src: BEHAVIOUR picks the dog's next action and step from its target contact, interest and facing
+Dog_ChooseNextAction = 0x005D8060; // type:func
 // src: BEHAVIOUR after a hit goes down or back to action 1 (the community label was select_health_or_counter_reaction_transition_candidate)
 Dog_ChooseAfterHit = 0x005D8550; // type:func
 // src: BEHAVIOUR goes to action 4 step 5 when dead, else step 1 (the community label was select_health_and_runtime_slot_flag_terminal_transition_candidate)
@@ -3944,8 +3944,8 @@ draw_signed_byte_row_value_divide_clock = 0x006031E0; // type:func guess
 Enemy_ScaleDifficultyWait = 0x00603260; // type:func
 // src: COMMUNITY unverified community label (high)
 sample_factor_scaled_actor_timer_from_eight_value_row_candidate = 0x006033A0; // type:func
-// src: COMMUNITY unverified community label (high)
-choose_unit_turn_step_inside_signed_limit_or_limit_step_outside_candidate = 0x00603530; // type:func
+// src: BEHAVIOUR turns toward an angle by the signed limit, or by 1 unit once within the limit
+Enemy_ClampTurnOrUnit = 0x00603530; // type:func
 // src: COMMUNITY unverified community label (high)
 gate_related_actor_admission_by_room_owner_authority_candidate = 0x006035C0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -9002,3 +9002,9 @@ D_006D98C0 = 0x006D98C0; // size:0x28
 D_006D9C20 = 0x006D9C20; // size:0x38
 // src: BEHAVIOUR widens the six-float min/max push box by a vector
 Coll_GrowPushBox = 0x005E8410; // type:func
+
+// src: BEHAVIOUR starts the scissortail climbing onto a wall ahead, turning to the face or a clear side
+Scissortail_StepOntoWall = 0x00629C30; // type:func
+
+// src: BEHAVIOUR runs the G-Mutant for a frame: actions, joint swelling, waiting G-Larva spawn, sounds and sync
+GMutant_Update = 0x00655B10; // type:func

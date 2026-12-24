@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b52-030722 -O4,s -str readonly
 /* BOTH GAMES | game > combat > hit shapes > push_walls.c */
 /* The wall that keeps the players behind the Queen Leech.
 
@@ -76,35 +77,26 @@ void clear_push_walls(void) {
    only our own player; each one it moves is marked in unk10A9 (set to 1; what that byte is for is not known).
    Draft: the registers differ (the original keeps the address of the player's z for the store).
    Both games. */
-#ifdef NON_MATCHING   /* registers; the original keeps &p->unk38[2] for the store */
 void push_players_behind_wall(PushWall *wall) {
     DrawObjFull *o = wall->obj;
-    DrawObjFull *p;
     u32 i;
     f32 z;
-    u16 room;
-    u32 n;
 
     if (is_session_offline() == 1) {
-        room = gOptions.room;
-        n = D_0023BE14;
-        for (i = 0; i < n; i++) {
-            p = &gPlayers[i];
-            z = o->pos[2] - 200.0f;
-            if (z < p->pos[2] && p->pos[1] < -870.0f && room == p->room) {
-                p->pos[2] = z;
-                p->unk10A9 = 1;
+        for (i = 0; i < D_0023BE14; i++) {
+            if ((z = o->pos[2] - 200.0f) < gPlayers[i].pos[2] && gPlayers[i].pos[1] < -870.0f &&
+                gOptions.room == gPlayers[i].room) {
+                gPlayers[i].pos[2] = z;
+                gPlayers[i].unk10A9 = 1;
             }
         }
     } else {
-        z = o->pos[2] - 200.0f;
-        if (z < gPlayers[gGame.playerNo].pos[2] && gPlayers[gGame.playerNo].pos[1] < -870.0f) {
+        if ((z = o->pos[2] - 200.0f) < gPlayers[gGame.playerNo].pos[2] && gPlayers[gGame.playerNo].pos[1] < -870.0f) {
             gPlayers[gGame.playerNo].pos[2] = z;
             gPlayers[gGame.playerNo].unk10A9 = 1;
         }
     }
 }
-#endif
 
 /* Runs the wall once a frame: keeps the players behind it while it is on.
    Both games. */

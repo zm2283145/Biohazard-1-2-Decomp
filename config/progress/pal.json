@@ -1,5 +1,5 @@
 {
-  "inputs": "f9871a065a265052b34e90eade26cf70f1aacf93bad9db2aa10462aaaeed1c5f",
+  "inputs": "f8ea694d055b18644e4ef01486b999c6874373169ba8468943bbdaebf0a88d7d",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "41dc6eaf7b55ba5d9f817c407499c67e7198416a25626ecf5754ae6fd253d2a7",
-    "objects": "db3d56a9ae3c4b0c2ade8524fd1fb16075c0b98c92d0fefcdf3ce4903b8c4c01",
+    "audit": "fb158769ceba72c83f1ecd8a0da54ac1e0e3ed1225205695f0f14cb705d31b83",
+    "objects": "ddd0a7dab8e1aad498afeca2ae9febe8e34225d5b3e62e25ceccf08e5d4cb4ad",
     "functions": "d7af5009639a834bda9308128ebed41513bac869ed2931cafa9bbd1a9703553c",
-    "report": "8ea3fce3c910a030594af200976b529430b5feeb0e434131f77945fb5836ca96",
+    "report": "79f7f55a2fcb60c67118e8741b38d0aa86b6914aab28a12a7024ec7743819557",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -44,6 +44,11 @@
         "name": "Effect_StepKeyedChannel",
         "address": 7291456,
         "size": 72
+      },
+      {
+        "name": "Effect_SampleTrackPose",
+        "address": 7291536,
+        "size": 36
       },
       {
         "name": "actor_action_five_primary_dispatch",
@@ -731,10 +736,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "0f4b3d06971e6925dc0c736359fe48c511638575810aafd2649d922df8693f3c",
-    "objects": "3280128bf3209b4155b2c33ed51db32dfb4213d482e814e6e5ac3bde2baa60c5",
+    "audit": "2daa979d650ea0dfea68c25725637589b533782a7b1c3c50769676a4f55a8b97",
+    "objects": "1d670a3f4de8ec0a191876e11d696ac22bbdf60ec8565b31a338520062c3aad4",
     "functions": "2a731f1b88128523d744fd943b06b59e2e3017075513982b9830a5f0054f92bc",
-    "report": "7e33fe43dc0b3752eedc8257797917e99fb235b13bfc18a82cbf735e2e9e8a65",
+    "report": "677b783210805586c9146d5e661ce6a57d239ee87b5f8d2a0f6e83a628f876dc",
     "tables": [
       {
         "name": "Job_RunCountdownPuzzle",
@@ -765,6 +770,11 @@
         "name": "Effect_StepKeyedChannel",
         "address": 8134032,
         "size": 72
+      },
+      {
+        "name": "Effect_SampleTrackPose",
+        "address": 8134112,
+        "size": 36
       },
       {
         "name": "actor_action_five_primary_dispatch",

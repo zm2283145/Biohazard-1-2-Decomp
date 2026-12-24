@@ -36,7 +36,7 @@ extern EnemySet gEnemySets[];
 
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s32 Enemy_ApplyHitDamage(Thing *t, void *src, s16 cap);
-void choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(Thing *t);
+void Dog_ChooseNextAction(Thing *t);
 void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
 void PointToPoint(f32 *out, f32 *a, f32 *b);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);

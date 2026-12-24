@@ -1,4 +1,4 @@
-// cc: mwcps2-3.0b38-030307 -O3 -str readonly
+// cc: mwcps2-3.0b38-030307 -O4,s -str readonly
 /* BOTH GAMES | game > effects > effects.c */
 /* Effects: choosing their model and colour, the splashes a character makes in water, and the steps some of them share.
    */
@@ -65,7 +65,8 @@ extern s8 D_00363BB0[];
 extern f32 D_0048BE14[4];
 extern u8 *D_0036396C[];        /* match: one pointer; declared as an array so it is not gp-addressed */
 extern u8 Effect_DrawQueuedPart[];
-extern s8 D_0023A940[4][2];     /* per kind: its first SplashBone, how many */
+#include "ver.h"
+extern s8 D_0023A940[VER(4, 8)][2];     /* per kind: its first SplashBone, how many */
 extern SplashBone D_006D8220[];
 extern f32 D_006D8580[][3];
 extern u16 D_0048AEAA[];
@@ -189,15 +190,21 @@ void Effect_SpawnPlayerFollowers(DrawObjFull *player) {
 }
 Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id,
     s32 variant, s32 flags, void *update);
-#ifdef NON_MATCHING   /* s-register numbering; the original reads p[1] through an address register */
+void func_005B99B0(Obj250L *e);
+
 /* The splashes a character makes: for each of its bones in the table of splash bones (the effect's kind picks the
    set), one splash where the bone is in the water's band and one where it crosses the surface or moves along it,
    each with its own wait.
    Both games. */
 void func_005B99B0(Obj250L *e) {
     DrawObjFull *o = e->target;
+#ifdef VERSION_F2
+    SplashBone *d;
+    SplashState *st = (SplashState *)&e->partIds;
+#else
     SplashState *st = (SplashState *)&e->partIds;
     SplashBone *d;
+#endif
     Mat44 *m;
     Obj250L *x;
     s32 i;
@@ -233,11 +240,11 @@ void func_005B99B0(Obj250L *e) {
     if (k != 0x81) {
         return;
     }
-    top = 3.0f + w;
     d = &D_006D8220[D_0023A940[e->unk4][0]];
-    for (i = 0; i < n; i++, d++) {
+    top = 3.0f + w;
+    for (i = 0; i < n; d++, i++) {
         fl = 0;
-        m = ((Mat44 **)((u8 *)o->model + 0x820))[d->bone];
+        m = *(Mat44 **)((u8 *)o->model + d->bone * 4 + 0x820);
         *(Vec3 *)p = *(Vec3 *)m->m[3];
         lo = w + d->lo;
         hi = w + d->hi;
@@ -257,8 +264,9 @@ void func_005B99B0(Obj250L *e) {
             if ((st->prev[i][1] <= hi && !(p[1] <= hi)) || (!(st->prev[i][1] < hi) && p[1] < hi)) {
                 fl |= 2;
             } else if (fl & 4) {
-                if (!(Math_SafeSqrt((p[0] - st->prev[i][0]) * (p[0] - st->prev[i][0]) +
-                                    (p[2] - st->prev[i][2]) * (p[2] - st->prev[i][2])) < 8.0f)) {
+                lo = p[0] - st->prev[i][0];
+                hi = p[2] - st->prev[i][2];
+                if (!(Math_SafeSqrt(lo * lo + hi * hi) < 8.0f)) {
                     fl |= 2;
                 }
             }
@@ -299,7 +307,6 @@ void func_005B99B0(Obj250L *e) {
         }
     }
 }
-#endif
 
 /* Shows effect p while its bit in the global effect mask is set, and hides it otherwise.
    Both games. */

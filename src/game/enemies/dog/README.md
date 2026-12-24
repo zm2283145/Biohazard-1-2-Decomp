@@ -20,9 +20,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Dog_StepBallisticRecoil` | Action 3, step 4 |
 | `Dog_LieDownAndTwitch` | Action 4, step 1 |
 | `Dog_ChooseTargetAction` | Chooses the dog's next chase, circle, or leap-attack step from target status, distance, relative facing, and RNG |
+| `Dog_ChooseNextAction` | Starts the dog's next action: idles while it wants its target less than 250 (unless it was in action 1, step 5), else by what its target's contact asks: ... |
 | `Dog_TakeHit` | Applies incoming hit damage, sound, and enemy-set death state to the dog and selects its recoil, knockdown, or knockback slot response |
-
-Drafts that do not match the game yet: `choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate`.
 
 ### [dog.c](dog.c)
 

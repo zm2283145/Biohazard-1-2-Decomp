@@ -905,7 +905,7 @@ address,size,name,source
 0x5f7ee0,52,Effect_ShowFromMask,src/game/effects/effects.c
 0x5f7f20,160,,
 0x5f7fc0,1168,Effect_StepKeyedChannel,src/game/effects/effect_room_lights_and_followers.c
-0x5f8450,896,,
+0x5f8450,892,Effect_SampleTrackPose,src/game/effects/effect_part_track_readers_f2.c
 0x5f87d0,44,Effect_FindDefinition,src/game/effects/effects.c
 0x5f8800,284,Eff_SamplePieceChannels,src/game/effects/eff_sample_piece_channels.c
 0x5f8920,296,Effect_SamplePartChannel11,src/game/effects/effect_sample_part_channel11.c
@@ -4971,8 +4971,8 @@ address,size,name,source
 0x76b3e0,56,set_push_wall,src/game/combat/hit_shapes/push_walls.c
 0x76b420,52,clear_push_wall,src/game/combat/hit_shapes/push_walls.c
 0x76b460,20,clear_push_walls,src/game/combat/hit_shapes/push_walls.c
-0x76b480,80,,
-0x76b4d0,320,,
+0x76b480,68,run_push_wall,src/game/combat/hit_shapes/push_walls.c
+0x76b4d0,308,push_players_behind_wall,src/game/combat/hit_shapes/push_walls.c
 0x76b610,720,,
 0x76b8e0,816,Thanatos_TurnHeadToTarget,src/game/enemies/thanatos/thanatos_turn_head.c
 0x76bc10,168,count_frames_in_same_cell,src/game/enemies/thanatos/thanatos.c

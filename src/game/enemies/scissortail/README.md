@@ -178,7 +178,8 @@ Drafts that do not match the game yet: `Char_FindAimTarget`.
 | `apply_item_use_result` | Character o uses an item |
 | `Scissortail_TakeHit` | Answers a hit on the scissortail: notes the attacker, plays the hit effect and sound and applies the damage (a kill or a knockdown marks its enemy set) |
 | `Scissortail_TurnFromWallAhead` | Turns the scissortail away from a wall or a drop ahead of it: probes a segment ahead along its velocity (and a parallel one set off by its side vector) and, on ... |
-| `func_00629C30` | On a wall contact ahead, starts climbing onto the wall: turns toward the wall's face (or an eighth turn to either side of it when the side probe is clear), ... |
+| `Scissortail_StepOntoWall` | On a wall contact ahead, starts climbing onto the wall: turns toward the wall's face (or an eighth turn to either side of it when the side probe is clear), ... |
+| `func_0062CF10` | Fires the character's held firearm from its bone matrix: applies muzzle offset and per-character spread, spawns the shot, muzzle flash, shell ejection, sound ... |
 
 ### [step_tables_f1.c](step_tables_f1.c)
 

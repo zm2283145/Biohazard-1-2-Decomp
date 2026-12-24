@@ -1162,7 +1162,8 @@ Dog_GlideToSentPose = 0x005DBD10; // type:func
 Dog_WakeUpStep = 0x005DD920; // type:func
 // src: BEHAVIOUR function: The dog stays hidden until it may start, waits out its delay and then moves on to appear. (C name func_005D74E0; table 6DA950[2]; src/both_games/game/enemies/dog/dog_4.c:42)
 Dog_WaitOutDelayStep = 0x005DDA30; // type:func
-choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate = 0x005DE340; // type:func
+// src: BEHAVIOUR picks the dog's next action and step from its target contact, interest and facing
+Dog_ChooseNextAction = 0x005DE340; // type:func
 // src: BEHAVIOUR goes to action 4 step 5 when dead, else step 1
 Dog_StartDown = 0x005DE5B0; // type:func
 // src: BEHAVIOUR starts an action at a step, keeping the old pair
@@ -6043,3 +6044,9 @@ ResultScreen_DrawPlayersDifficulty = 0x005D1D60; // type:func
 
 D_0070EF90 = 0x00756A40;
 D_0023BED0 = 0x0024B120;
+
+// src: BEHAVIOUR runs the G-Mutant for a frame: actions, joint swelling, waiting G-Larva spawn, sounds and sync
+GMutant_Update = 0x00666FE0; // type:func
+D_006D8220 = 0x0071A370;
+D_006D8580 = 0x0071A790;
+D_0023A940 = 0x0071A7F0;

@@ -406,7 +406,7 @@ address,size,name,source
 0x58fe80,52,Effect_ShowFromMask,src/game/effects/effects.c
 0x58fec0,140,RoomData_CopyThreeTables,src/game/rooms/table_copy.c
 0x58ff50,1168,Effect_StepKeyedChannel,src/game/effects/effect_room_lights_and_followers.c
-0x5903e0,896,,
+0x5903e0,892,Effect_SampleTrackPose,src/game/effects/effect_part_track_readers_f1.c
 0x590760,44,Effect_FindDefinition,src/game/effects/effects.c
 0x590790,284,Eff_SamplePieceChannels,src/game/effects/eff_sample_piece_channels.c
 0x5908b0,296,Effect_SamplePartChannel11,src/game/effects/effect_sample_part_channel11.c
@@ -494,7 +494,7 @@ address,size,name,source
 0x595f10,140,emit_model_node_audio_selected_by_kind_and_surface_table_candidate,src/game/player/motion_events/motion_events.c
 0x595fa0,84,emit_model_node_audio_selector_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x596000,84,emit_position_audio_event_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
-0x596060,288,,
+0x596060,280,MotEvent_Attack,src/game/player/motion_events/motion_events_2.c
 0x596180,752,,
 0x596470,216,dispatch_actor_6b4420_control_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x596550,72,spawn_node41_effect_on_bank_one_animation_crossing_candidate,src/game/player/motion_events/motion_events_2.c
@@ -1741,7 +1741,7 @@ address,size,name,source
 0x608ea0,168,Dog_PickIdleStep,src/game/enemies/dog/dog.c
 0x608f50,112,Dog_StartMoveStep3,src/game/enemies/dog/dog.c
 0x608fc0,656,Dog_ChooseTargetAction,src/game/enemies/dog/actions_f1.c
-0x609250,1264,,
+0x609250,1260,Dog_ChooseNextAction,src/game/enemies/dog/actions_f1.c
 0x609740,136,Dog_ChooseAfterHit,src/game/enemies/dog/dog.c
 0x6097d0,104,Dog_StartDown,src/game/enemies/dog/dog_motion_and_actions.c
 0x609840,76,Dog_StartAction,src/game/enemies/dog/dog_motion_and_actions.c
@@ -2210,7 +2210,7 @@ address,size,name,source
 0x634a40,100,Enemy_GetRandomLongWait,src/game/enemies/targeting/targeting.c
 0x634ab0,100,Enemy_RandomWaitFrames,src/game/enemies/targeting/targeting_3.c
 0x634b20,80,S16_ClampAbs,src/game/enemies/targeting/targeting.c
-0x634b70,144,,
+0x634b70,144,Enemy_ClampTurnOrUnit,src/game/enemies/targeting/targeting_2.c
 0x634c00,124,gate_related_actor_admission_by_room_owner_authority_candidate,src/game/enemies/targeting/targeting.c
 0x634c80,360,Thing_Notices,src/game/enemies/targeting/targeting.c
 0x634df0,128,Thing_RotateVector,src/game/enemies/targeting/targeting.c
@@ -2506,7 +2506,7 @@ address,size,name,source
 0x65aed0,888,Scissortail_TakeHit,src/game/enemies/scissortail/scissortail_11.c
 0x65b250,516,accumulate_aligned_root_translation,src/game/enemies/scissortail/scissortail_8.c
 0x65b460,244,Scissortail_BuildMatrixAndMove,src/game/enemies/scissortail/scissortail_4.c
-0x65b560,848,,
+0x65b560,840,Scissortail_StepOntoWall,src/game/enemies/scissortail/scissortail_11.c
 0x65b8b0,2380,Scissortail_FollowSurfaceEdge,src/game/enemies/scissortail/scissortail_4.c
 0x65c200,768,Scissortail_TurnFromWallAhead,src/game/enemies/scissortail/scissortail_11.c
 0x65c500,640,,
@@ -2858,7 +2858,7 @@ address,size,name,source
 0x684db0,200,route_auxiliary_descriptor_room_and_parameter_type_eight_message,src/game/player/player_4.c
 0x684e80,1704,apply_auxiliary_actor_descriptor,src/game/player/player_4.c
 0x685530,8852,Zombie_PlayMotionEvents,src/game/enemies/zombie/zombie_motion_events_f1.c
-0x6877d0,1264,,
+0x6877d0,1260,GMutant_Update,src/game/enemies/g_mutant/g_mutant_update.c
 0x687cc0,104,GMutant_CanAct,src/game/enemies/g_mutant/g_mutant_choose_next.c
 0x687d30,76,GMutant_IdleIfNotRoomOwner,src/game/enemies/g_mutant/g_mutant.c
 0x687d80,696,GMutant_Init,src/game/enemies/g_mutant/shared_actions.c
@@ -3135,7 +3135,7 @@ address,size,name,source
 0x694e70,32,,
 0x694e90,8,script_op_secondary_noop_192,src/game/scripts/scripts_f1.c
 0x694ea0,32,script_op_call_681c70,src/game/scripts/scripts_f1.c
-0x694ec0,432,,
+0x694ec0,428,Crowd_Update,src/game/enemies/crowd/crowd_update_f1.c
 0x695070,324,Crowd_SwayFigures,src/game/enemies/crowd/crowd_figures_f1.c
 0x6951c0,160,,
 0x695260,148,Crowd_TakeFigure,src/game/enemies/crowd/crowd_figures_f1.c
@@ -3424,7 +3424,7 @@ address,size,name,source
 0x6a3da0,828,Zombie_RunMotionChain,src/game/enemies/zombie/zombie_hidden_waits_f1.c
 0x6a40e0,100,Zombie_EnterHoldPose,src/game/enemies/zombie/zombie_steps.c
 0x6a4150,160,Zombie_ShowAndWalk,src/game/enemies/zombie/zombie_steps.c
-0x6a41f0,720,,
+0x6a41f0,720,Zombie_WaitForEventThenLeave,src/game/enemies/zombie/zombie.c
 0x6a44c0,456,Zombie_HideThenWalkForAWhile,src/game/enemies/zombie/zombie_hidden_waits_f1.c
 0x6a4690,412,Zombie_WaitHiddenThenLieStill,src/game/enemies/zombie/zombie_walk_and_grab_f1.c
 0x6a4830,432,Zombie_WalkToRoutePoint,src/game/enemies/zombie/zombie_hidden_waits_f1.c
@@ -4320,8 +4320,8 @@ address,size,name,source
 0x6ef040,148,SeveredArms_SetMotion,src/game/enemies/severed_arms/severed_arms_4.c
 0x6ef0e0,72,enter_actor_6edec0_primary_three_and_classify_byte140_candidate,src/game/enemies/severed_arms/severed_arms_2.c
 0x6ef130,20,enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate,src/game/enemies/severed_arms/severed_arms_2.c
-0x6ef150,288,,
-0x6ef270,1200,,
+0x6ef150,288,update_all_hit_shapes,src/game/combat/hit_shapes/actor_pushing.c
+0x6ef270,1196,resolve_body_overlap,src/game/combat/hit_shapes/actor_pushing.c
 0x6ef720,976,push_actor_pair_apart,src/game/combat/hit_shapes/actor_pushing.c
 0x6efaf0,208,,
 0x6efbc0,544,get_shape_point,src/game/combat/hit_shapes/hit_shape_building.c
@@ -4338,8 +4338,8 @@ address,size,name,source
 0x6f1660,56,set_push_wall,src/game/combat/hit_shapes/push_walls.c
 0x6f16a0,52,clear_push_wall,src/game/combat/hit_shapes/push_walls.c
 0x6f16e0,20,clear_push_walls,src/game/combat/hit_shapes/push_walls.c
-0x6f1700,80,,
-0x6f1750,336,,
+0x6f1700,68,run_push_wall,src/game/combat/hit_shapes/push_walls.c
+0x6f1750,328,push_players_behind_wall,src/game/combat/hit_shapes/push_walls.c
 0x6f18a0,672,Thanatos_Update,src/game/enemies/thanatos/thanatos_5.c
 0x6f1b40,816,Thanatos_TurnHeadToTarget,src/game/enemies/thanatos/thanatos_turn_head.c
 0x6f1e70,168,count_frames_in_same_cell,src/game/enemies/thanatos/thanatos.c
