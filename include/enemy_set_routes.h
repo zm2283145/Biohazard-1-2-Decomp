@@ -38,9 +38,9 @@ RelocRecord *lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(
 /* Two views of one function: files that define ROUTE_TARGET_WIDE pass the target room as s32, the others as s8 (the
    original's callers differ), so the prototype is chosen at compile time and is not a duplicate. */
 #ifdef ROUTE_TARGET_WIDE
-s8 find_nearest_route_point_index_for_neighbor_filters_candidate(f32 *pos, s32 to, s8 a, s8 b);
+s8 Route_FindNearestLinkPoint(f32 *pos, s32 to, s8 a, s8 b);
 #else
-s8 find_nearest_route_point_index_for_neighbor_filters_candidate(f32 *pos, s8 to, s8 a, s8 b);
+s8 Route_FindNearestLinkPoint(f32 *pos, s8 to, s8 a, s8 b);
 #endif
 s8 sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(f32 *pos, ROUTE_TARGET_TYPE to, s8 a, s8 b,
                                                                           s32 c);

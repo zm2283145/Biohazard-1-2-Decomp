@@ -1047,3 +1047,17 @@ D_0072DA00 = 0x0072DA00;
 func_005F3370 = 0x005F3370; // type:func
 func_0063AB00 = 0x0063AB00; // type:func
 func_005C8600 = 0x005C8600;
+// src: BEHAVIOUR brings the Alpha Hunter into the room through its set door
+AlphaHunter_ComeThroughDoor = 0x005EF370; // type:func
+// src: BEHAVIOUR holds a character at bone 20 of the grabbing enemy until released
+Char_HeldAtBoneF2 = 0x0061A7E0; // type:func
+// src: BEHAVIOUR drags a held character along with the grabbing enemy until released or dead
+Char_HeldAndDragged = 0x0061AF90; // type:func
+// src: BEHAVIOUR pulls a held character into the enemy's carry spot and finishes them
+Char_HeldAndTakenAway = 0x0061EE60; // type:func
+// src: BEHAVIOUR chases the caterpillar's target along direct sight or route nodes
+Caterpillar_ChaseTarget = 0x0069A390; // type:func
+// src: BEHAVIOUR crawls far along route nodes while healing and watching for targets
+Caterpillar_CrawlFarAlongRoute = 0x0069BB50; // type:func
+// src: BEHAVIOUR tilts and bends the caterpillar's body to match floor slopes
+Caterpillar_TiltToFloor = 0x0069FE70; // type:func

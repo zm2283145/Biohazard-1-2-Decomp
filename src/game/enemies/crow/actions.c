@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | game > enemies > crow > actions.c */
 /* Perching, landing, recoil, and delayed release actions for the File 1 crow (type 5). */
 
@@ -10,12 +11,10 @@ static inline u32 CrowFlagBit(u32 word, u32 mask) {
     return word & mask;
 }
 
-#ifdef NON_MATCHING   /* 128 of 181 words differ: the original sets the two offset pointers in a block after the
-                         loop (the compiler's own hoisting), so the blocks are laid out in another order */
 /* The members of the feathers' effect that this sets. */
 typedef struct {
     u8 pad0[4];
-    u8 mode;            /* 0x04 */
+    u8 kind;            /* 0x04 */
     u8 count;           /* 0x05 */
     u8 pad6[0xB - 6];
     u8 unkB;            /* 0x0B */
@@ -28,29 +27,21 @@ extern f32 D_00239E6C;
 void Effect_UpdateFallingSpinner(void *p);
 void *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
 
-/* A random offset from -half to about 102 - half, in tenths. */
-static inline void RandomTenths(f32 *p, f32 half) {
-    *p = (f32)(random_number(1) & 0xFFFF & 0x3FF) / 10.0f - half;
-}
-
-#ifdef VERSION_F1
 /* Spawns the crow's feathers (effect 0xC6) at random places around its matrix: 2 to 4 on a hit (mode 0, flying out
    along its glide heading and slowing), 0 or 1 (mode 1) or 1 or 2 (mode 2) that only fall.
    File 1 only. */
-void spawn_actor_effect_c6_with_random_mode_count_candidate(Thing *t, s32 mode) {
+void Crow_SpawnFeatherBurst(Thing *t, s32 kind) {
     Vec3 ofs = {0};
-    f32 *py;
-    f32 *pz;
     CrowWork *cw = (CrowWork *)t;
-    FeatherFx *fx;
     s32 n;
+    FeatherFx *fx;
     f32 c;
     f32 s;
     f32 sp;
 
     c = func_003400C0(cw->glideYaw);
     s = func_00340100(cw->glideYaw);
-    switch (mode) {
+    switch (kind) {
     case 0:
         n = (random_number(1) & 0xFFFF) % 3 + 2;
         break;
@@ -63,17 +54,15 @@ void spawn_actor_effect_c6_with_random_mode_count_candidate(Thing *t, s32 mode) 
     default:
         return;
     }
-    py = &ofs.y;
-    pz = &ofs.z;
     while (n != 0) {
         ofs.x = (f32)(random_number(1) & 0xFFFF & 0x3FF) / 10.0f - D_00239E68;
-        *py = (f32)(random_number(1) & 0xFFFF & 0x3FF) / 10.0f - D_00239E6C;
-        *pz = (f32)(random_number(1) & 0xFFFF & 0x3FF) / 10.0f - D_00239E6C;
+        ofs.y = (f32)(random_number(1) & 0xFFFF & 0x3FF) / 10.0f - D_00239E6C;
+        ofs.z = (f32)(random_number(1) & 0xFFFF & 0x3FF) / 10.0f - D_00239E6C;
         fx = (FeatherFx *)Effect_Spawn((Mat44 *)t->mtx, &ofs.x, 0xFFFF, 0xC6, 0, 0x1A193, Effect_UpdateFallingSpinner);
         if (fx != NULL) {
-            fx->mode = mode;
+            fx->kind = kind;
             fx->count = n;
-            if (mode == 0) {
+            if (kind == 0) {
                 sp = 1.0f + (f32)(random_number(1) & 0xFFFF & 3);
                 fx->vel[0] = sp * c;
                 fx->vel[1] = sp / 2.0f;
@@ -95,8 +84,6 @@ void spawn_actor_effect_c6_with_random_mode_count_candidate(Thing *t, s32 mode) 
         n--;
     }
 }
-#endif
-#endif
 
 #ifdef VERSION_F1
 /* Applies incoming hit damage, spawns feathers, and routes the crow to hurt, knockdown, or death.
@@ -134,7 +121,7 @@ s32 Crow_TakeHit(Thing *t) {
     t->shadowDef = D_0023AC68[0];
     t->rot[2] = 0;
     t->rot[0] = 0;
-    spawn_actor_effect_c6_with_random_mode_count_candidate(t, 0);
+    Crow_SpawnFeatherBurst(t, 0);
     if (t->act[0] == 2) {
         if (t->found != NULL) {
             ((Thing *)t->found)->grabAnswer = 6;
@@ -222,7 +209,7 @@ void Crow_PeckGrabbedPlayer(Thing *t) {
             t->timer1 = 2;
             Crow_SetMotion(t, 14, 0.0f);
             activate_actor_animation_track_banks((DrawObjFull *)t);
-            spawn_actor_effect_c6_with_random_mode_count_candidate(t, 1);
+            Crow_SpawnFeatherBurst(t, 1);
         } else if (--t->timer2 <= 0) {
             Crow_StartAction(t, 1, 8);
             CROW_PECK_DONE(t);
@@ -240,7 +227,7 @@ void Crow_PeckGrabbedPlayer(Thing *t) {
                 t->act[2]++;
                 Crow_SetMotion(t, 9, 0.0f);
                 activate_actor_animation_track_banks((DrawObjFull *)t);
-                spawn_actor_effect_c6_with_random_mode_count_candidate(t, 1);
+                Crow_SpawnFeatherBurst(t, 1);
             }
         }
         break;

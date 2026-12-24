@@ -253,7 +253,7 @@ void func_005B7E40(Thing *t) {
         break;
     case 5:
         if (t->act[1] == 0) {
-            t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(t,
+            t->timer1 = Enemy_ScaleDifficultyWait(t,
                     t->unkC2A);
         }
         break;

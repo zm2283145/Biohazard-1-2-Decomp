@@ -12,11 +12,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
+| `Crow_SpawnFeatherBurst` | Spawns the crow's feathers (effect 0xC6) at random places around its matrix: 2 to 4 on a hit (mode 0, flying out along its glide heading and slowing), 0 or 1 ... |
 | `Crow_TakeHit` | Applies incoming hit damage, spawns feathers, and routes the crow to hurt, knockdown, or death |
 | `Crow_PeckGrabbedPlayer` | Latches onto a player in motionKind 0xB0 near bone 0x15, pecks up to three cycles with feather effects (motions 14 and 9), releases with grabAnswer 0x63 in ... |
 | `Crow_DropToFloorAfterHit` | Step 7 of the hurt action: plays motion 0x13, and from its frame 16 falls (speed 8 down, gravity D_00239E48) to the floor straight below, or 2000 below its ... |
-
-Drafts that do not match the game yet: `RandomTenths`, `spawn_actor_effect_c6_with_random_mode_count_candidate`.
 
 ### [crow.c](crow.c)
 

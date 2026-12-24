@@ -30,25 +30,25 @@ void actor_dispatch_noop(void);
 
 /* Action 5, paired motions. */
 void Char_StepPairedGrab3(DrawObjFull *o);
-void update_paired_actor_response_with_orientation_banks_terminal_loops_and_partner_offsets_candidate(DrawObjFull *o);
-void update_paired_response_wait62_active63_and_release4_sequence_candidate(DrawObjFull *o);
-void update_paired_timed_turn_wait62_response_with_three_release_branches_candidate(DrawObjFull *o);
+void Char_HeldByZombie(DrawObjFull *o);
+void Char_StepPairedGrab2(DrawObjFull *o);
+void Char_HeldByNeptune(DrawObjFull *o);
 void Char_StepPairedGrab5(DrawObjFull *o);
 void Char_StepPairedGrab6(DrawObjFull *o);
 void Char_StepPairedGrab7(DrawObjFull *o);
 void Char_StepPairedGrab8(DrawObjFull *o);
-void update_paired_directional_health_escape_and_terminal_motion_variants_candidate(DrawObjFull *o);
+void Char_HeldByDog(DrawObjFull *o);
 void Char_StepPairedGrab11(DrawObjFull *o);
 void Char_StepPairedGrab12(DrawObjFull *o);
-void func_006110B0(DrawObjFull *o);
+void Char_HeldByLeechman(DrawObjFull *o);
 void Char_StepPairedGrab17(DrawObjFull *o);
 void Char_StepPairedGrab19(DrawObjFull *o);
 void Char_StepPairedGrab18(DrawObjFull *o);
-void func_006178C0(DrawObjFull *o);
+void Char_BittenByPattern(DrawObjFull *o);
 void Char_StepPairedGrab23(DrawObjFull *o);
 void Char_StepPairedGrab21(DrawObjFull *o);
-void func_00615CC0(DrawObjFull *o);
-void func_006168B0(DrawObjFull *o);
+void Char_HeldInJaws(DrawObjFull *o);
+void Char_HeldInLeapingJaws(DrawObjFull *o);
 void Char_StepPairedGrab26(DrawObjFull *o);
 #else
 
@@ -203,23 +203,23 @@ void Char_UseHandItemAtDoorSpot(DrawObjFull *o);
 
 /* Action 5, paired motions. */
 void func_00617530(ActorD *a);
-void func_00617CA0(ActorD *a);
+void Char_HeldByZombie(ActorD *a);
 void func_00618BA0(ActorD *a);
 void Char_ReturnToStanding(DrawObjFull *t);
-void func_0061A7E0(ActorD *a);
+void Char_HeldAtBoneF2(ActorD *a);
 void func_0061E030(ActorD *a);
 void func_0061A2F0(ActorD *a);
 void func_00619C50(ActorD *a);
-void func_0061E660(ActorD *a);
-void func_00619180(ActorD *a);
-void func_0061AF90(ActorD *a);
+void Char_HeldByDog(ActorD *a);
+void Char_HeldByLeechman(ActorD *a);
+void Char_HeldAndDragged(ActorD *a);
 void func_0061B760(ActorD *a);
 void func_0061BC80(ActorD *a);
 void func_0061F8B0(ActorD *a);
 void func_0061C440(ActorD *a);
-void func_0061C8B0(ActorD *a);
-void func_0061D4A0(ActorD *a);
-void func_0061EE60(ActorD *a);
+void Char_HeldInJaws(ActorD *a);
+void Char_HeldInLeapingJaws(ActorD *a);
+void Char_HeldAndTakenAway(ActorD *a);
 #endif
 
 #endif

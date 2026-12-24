@@ -17,7 +17,7 @@ extern void (*jtbl_006D62B0[])(Thing *t);
 void refresh_actor_control_and_snapshot_current_substate_candidate(Thing *t);
 extern void (*jtbl_006D6280[])(Thing *t);
 u16 Enemy_GetBearingToPlayer(Thing *t, s8 p);
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 p);
+s16 Enemy_ScaleDifficultyWait(Thing *t, u8 p);
 s32 GammaHunter_TryStartWaterJump(Thing *t);
 void func_0057CC60(Thing *t, s16 motion, f32 start, f32 blend);
 s32 func_00583150(Thing *t); /* File 2's own version of the surface variant selection */

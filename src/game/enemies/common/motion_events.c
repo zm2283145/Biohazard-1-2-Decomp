@@ -18,7 +18,7 @@ f32 D_006F4D80[3] = { 0.0f, 100.0f, 90.0f };
 
 extern s8 D_0023A828[8];        /* x offsets the hit marks take in turn */
 void request_651350_clip_sounds(Thing *t, f32 speed);
-void request_auxiliary_actor_animation_sound_schedule_by_primary_motion(Thing *t, f32 speed);
+void Zombie_PlayMotionEvents(Thing *t, f32 speed);
 void request_6509a0_clip_sounds(Thing *t, f32 speed);
 void dispatch_motion66_audio_with_520_duplicate_marker_candidate(Thing *t, f32 speed);
 void request_sound_crossings_for_fourteen_primary_clip_ids_candidate(Thing *t, f32 speed);
@@ -30,7 +30,7 @@ void request_sound_crossings_for_primary_clip67d440_family_candidate(Thing *t, f
 void dispatch_motion66_68_6e_6f_c8_c9_ca_d2_d3_d4_crossing_events_candidate(Thing *t, f32 speed);
 void dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate(Thing *t, f32 speed);
 void dispatch_actor_key_1f2_frame_crossing_sound_and_collision_schedules_candidate(Thing *t, f32 speed);
-void func_005E8620(Thing *t, f32 speed);
+void GammaHunter_PlayMotionEvents(Thing *t, f32 speed);
 void dispatch_actor_6ce_motion_sound_surface_and_event_crossings_candidate(Thing *t, f32 speed);
 void dispatch_thirty_seven_motion_audio_schedules_and_periodic_event11_candidate(Thing *t, f32 speed);
 void dispatch_actor_67ce70_primary_motion_sound_variant_and_collision_crossings_candidate(Thing *t, f32 speed);
@@ -64,7 +64,7 @@ void Enemy_RunMotionEvents(Thing *t, f32 speed) {
             request_651350_clip_sounds(t, speed);
             break;
         case 0x1:
-            request_auxiliary_actor_animation_sound_schedule_by_primary_motion(t, speed);
+            Zombie_PlayMotionEvents(t, speed);
             break;
         case 0x2:
             request_6509a0_clip_sounds(t, speed);
@@ -100,7 +100,7 @@ void Enemy_RunMotionEvents(Thing *t, f32 speed) {
             dispatch_actor_key_1f2_frame_crossing_sound_and_collision_schedules_candidate(t, speed);
             break;
         case 0x17:
-            func_005E8620(t, speed);
+            GammaHunter_PlayMotionEvents(t, speed);
             break;
         case 0x1A:
             dispatch_actor_6ce_motion_sound_surface_and_event_crossings_candidate(t, speed);

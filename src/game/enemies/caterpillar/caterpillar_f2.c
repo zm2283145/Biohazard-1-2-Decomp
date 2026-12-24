@@ -53,7 +53,7 @@ void or_primary_animation_track_flags_82(ActorF2 *a);
 void Enemy_RunHitReaction();
 void Player_CountHit(ActorF2 *o);
 s32 Enemy_SwitchTargetToAttacker();
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(ActorF2 *a, u8 kind);
+s16 Enemy_ScaleDifficultyWait(ActorF2 *a, u8 kind);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 
 /* match: an identity inline, so that the divisor is read first, as in the original.
@@ -476,7 +476,7 @@ void Caterpillar_KnockedDown(ActorF2 *a) {
         or_primary_animation_track_flags_82(a);
         Caterpillar_SetMotion(a, 0x1A, 0, 0.0f, 10.0f);
         clear_active_byte_zero_for_both_actor_animation_track_banks(a);
-        a->timer2 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(a, a->unkC47);
+        a->timer2 = Enemy_ScaleDifficultyWait(a, a->unkC47);
         if (a->act[2] == 0xFF) {
             a->unkC54 = 0x3E;
         }

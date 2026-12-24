@@ -102,6 +102,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Licker_FallFromSurfaceStep` | Action 3, step 4 |
 
+### [licker_follow_surface_f2.c](licker_follow_surface_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `start_surface_turn` | Remembers what the licker was doing and starts turning onto another surface, at the given sub-step |
+| `face_along` | Turns the licker along the line between two points; when it crawls sideways, a quarter turn off it |
+
 ### [licker_goal_and_heading_f1.c](licker_goal_and_heading_f1.c)
 
 **File 1 only.**

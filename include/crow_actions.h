@@ -60,7 +60,7 @@ void Net_ReportHit(DrawObjFull *o);
 void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, s32 keep);
 /* match: empty parameter list passes the third zero argument ignored by sebank.c while agreeing with its definition. */
 void request_spatial_actor_sound_bank12();
-void spawn_actor_effect_c6_with_random_mode_count_candidate(Thing *t, s32 mode);
+void Crow_SpawnFeatherBurst(Thing *t, s32 mode);
 void *Enemy_FindAttacker(Thing *t);
 
 void Crow_IdlePeckOrLook(Thing *t);

@@ -1,5 +1,5 @@
 {
-  "inputs": "5e98b88ce7eaecc62b63906aecc7180e2a3fd2b490535cdd4c567c00ffa53fae",
+  "inputs": "4fac64ca5541d27a45ac440eb2d989b36fa47121b6d58e2737eb5923ec7a696e",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "8ce0d73225de7e5cbf1479c0fc96bdc9cce8da419f9fa94754f915874ea1e061",
-    "objects": "51140fedba8a2876f44416f8ec6931494f9e166f5aedd446e5176f64fdaa8a25",
+    "audit": "f0bf763b5b22170afcbafe6dcb12643cb2970234da5b4450c460c632e58fe8a1",
+    "objects": "54f1a3306ed3e8346c4ade3035a92e9eae334cf56721f59c75f6dbd3ac5e4fa9",
     "functions": "d7af5009639a834bda9308128ebed41513bac869ed2931cafa9bbd1a9703553c",
-    "report": "cb40e9be6cefbc7c94f5af4d96ba20e575bc40f1dac00e4ec99f789c132e503b",
+    "report": "08e44f7fbecaa96b2d97dc0939e3c5ce617434d9312cee5bb872339d07cbe750",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -726,10 +726,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "2f971013a870317874d02fcf0c19504b424fa2a0e5698c445bc469ffae461269",
-    "objects": "3602fd6a817a13b7736c8324de60a5e6f05586f572dfdca20315c1134b3e0e47",
+    "audit": "e674cdbc6ac37dec3d139864285f6657f6b31ebc654ce41460f40c63145619d8",
+    "objects": "ceeef430d6b260c7be459f4a1a3b724c95b66b37d9486a229304e452e1aeac81",
     "functions": "28fa7835aa9b76d79d648d1b48ec9696ceb08186b7a72812d3afec9876730957",
-    "report": "7e4d5b3a0a0623c2dd17e4fc1a32557df253986a3b56c80ff9a454ae40bfcd9a",
+    "report": "f771de17cbd2be9c0e54e0acf1137551585a1301344819502626abf7fd444a1f",
     "tables": [
       {
         "name": "func_007100D0",

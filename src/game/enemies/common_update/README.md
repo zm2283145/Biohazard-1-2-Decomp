@@ -50,6 +50,13 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepPairedGrab21` | Action 5, paired grab response 21: runs a paired grab motion at the partner yaw and picks the release step from the floor kind |
 | `Char_StepPairedGrab23` | Action 5, paired grab response 23: chooses the front or back paired grab motion and offset, eases into place, and releases on signal 0x63 |
 | `Char_StepPairedGrab26` | Action 5, paired grab response 26: places the character 160 units below prevPos height at the partner back and releases by floor kind |
+| `Enemy_PackInterestRows` | Keeps the four highest player and NPC interest scores on an enemy and packs their slot and kind bits |
+| `Char_StepPairedGrab2` | Action 5, paired grab step 2: faces the grabber through signal 0x62, takes hits 8 and 9, and releases on 0x63 |
+| `Char_HeldByNeptune` | Action 5, Neptune shark grab: turns toward the shark, eases along its jaw bone, and releases or dies |
+| `Char_BittenByPattern` | Action 5, pattern bite grab: steps through D_006DD1C0 bite motions and releases on signal 0x63 |
+| `Char_HeldByDog` | Action 5, dog pin grab: plays front or back pin motions and escapes, kicks off, or dies |
+| `Char_HeldInJaws` | Action 5, Gamma Hunter jaws grab: pulls the character into the jaws and swallows or drops them |
+| `Char_HeldInLeapingJaws` | Action 5, Gamma Hunter leaping jaws grab: catches the character mid-leap and swallows or drops them |
 
 ### [common_update_f2.c](common_update_f2.c)
 
@@ -162,6 +169,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Enemy_ApplyHitDamage` | Takes the hit's damage off the enemy's health unless it cannot die |
 
+### [enemy_message_write_f1.c](enemy_message_write_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy_WriteMessage` | Writes the message of a kind (0x00 to 0x59) about an enemy into the outgoing message, after its kind, length and set, and keeps in the enemy's set what the ... |
+
 ### [enemy_packed_place_messages_f2.c](enemy_packed_place_messages_f2.c)
 
 **File 2 only.**
@@ -219,6 +234,61 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Enemy_SwitchTargetToAttacker` | With a chance of the given number in 32, an enemy that this machine runs turns on whoever hit it: if that is a player or NPC in its room, in the game and not ... |
+
+### [held_and_dragged_f2.c](held_and_dragged_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_HeldAndDragged` | Action 5, step 13: the character is drawn to a spot in front of the enemy and turned round to face it, hurt there again and again, and when the enemy finishes ... |
+
+### [held_and_taken_away_f2.c](held_and_taken_away_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_HeldAndTakenAway` | Action 5, step 22: the character stands in front of the enemy until it is reached, then is hurt over and over; it is let go, or taken: drawn to the enemy, ... |
+
+### [held_at_bone_f2.c](held_at_bone_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_HeldAtBoneF2` | Action 5, step 4: the character is drawn under bone HOLD_BONE of the enemy over a few frames, blending in by how far it was, and hurt there; when the enemy ... |
+
+### [held_by_dog_f2.c](held_by_dog_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_HeldByDog` | Action 5, step 8: a dog has jumped at the character: it falls on its back or its face, is bitten while it struggles with the dog, and gets up, kicks the dog ... |
+
+### [held_by_gamma_hunter_f2.c](held_by_gamma_hunter_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `hang_from_jaws` | Puts the character in the jaws (bone 19), at an offset in their space |
+| `Char_HeldInJaws` | Action 5, step 19: caught by a gamma hunter from the front |
+| `Char_HeldInLeapingJaws` | Action 5, step 20: caught by a gamma hunter that leapt at it; otherwise as Char_HeldInJaws, but a hunter that is hurt before it bites lets the character go ... |
+
+### [held_by_leechman.c](held_by_leechman.c)
+
+| Function | What it does |
+|---|---|
+| `Char_HeldByLeechman` | Action 5, step 11: a Leechman has hold of the character: it is pulled into place, squeezed, and lets itself go or falls dead |
+
+### [held_by_zombie.c](held_by_zombie.c)
+
+| Function | What it does |
+|---|---|
+| `by_side` | Picks a number by whether the zombie holds the character from the front or from behind |
+| `Char_HeldByZombie` | Action 5, step 1: a zombie has hold of the character |
 
 ### [knockdown_f1.c](knockdown_f1.c)
 

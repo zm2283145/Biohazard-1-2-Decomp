@@ -106,7 +106,7 @@ void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Th
 void Enemy_ForgetTargets(Thing *t);
 void refresh_actor_control_and_snapshot_current_substate_candidate(Thing *t);
 s16 Enemy_RandomWaitFrames(void);
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 p);
+s16 Enemy_ScaleDifficultyWait(Thing *t, u8 p);
 void Licker_PickStepVariant(Thing *t);
 void func_3404F0(f32 *out, f32 *a, f32 *b);
 void consume_model_root_translation_delta(DrawObjFull *o, ObjAnim *a);
@@ -478,7 +478,7 @@ void Licker_SetStepTimers(Thing *t) {
     case 4:
         if (t->act[1] == 3 || t->act[1] == 7) {
             if (t->hp > 0) {
-                t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
+                t->timer1 = Enemy_ScaleDifficultyWait(
                     t, t->unkC2A);
             } else {
                 t->timer1 = -1;

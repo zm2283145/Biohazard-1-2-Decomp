@@ -24,7 +24,7 @@ void Thing_RotateVector(Thing *t, f32 *v, f32 *out);
 s8 gate_related_actor_admission_by_room_owner_authority_candidate(Thing *t, void *p, s32 a, s32 b, f32 c);
 
 /* from targeting_3.c */
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 kind);
+s16 Enemy_ScaleDifficultyWait(Thing *t, u8 kind);
 s16 sample_factor_scaled_actor_timer_from_eight_value_row_candidate(u8 kind);
 s16 Enemy_RandomWaitFrames(void);
 

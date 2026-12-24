@@ -19,13 +19,13 @@ EnemyStep D_0073C5D0[9] = {
 EnemyStep jtbl_0073C600[9] = {
     func_006994C0,
     func_00699BD0,
-    func_0069A390,
+    Caterpillar_ChaseTarget,
     (EnemyStep)Caterpillar_ClimbAway,
     (EnemyStep)Caterpillar_ClimbAway,
     func_0069B1C0,
     func_0069B530,
     (EnemyStep)Caterpillar_WaitThenRaise,
-    func_0069BB50,
+    Caterpillar_CrawlFarAlongRoute,
 };
 
 /* Attacks. */

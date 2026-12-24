@@ -49,7 +49,7 @@ void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v
 void *memset(void *p, s32 c, u32 n);
 extern u8 gFrameStep;
 s16 Enemy_RandomWaitFrames(void);
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 p);
+s16 Enemy_ScaleDifficultyWait(Thing *t, u8 p);
 void select_variant_for_step(Thing *t);
 
 /* The direction an actor leans on its support. */
@@ -304,7 +304,7 @@ void Scissortail_SetStepTimers(Thing *t) {
     case 4:
         if (t->act[1] == 0 || t->act[1] == 3) {
             if (t->hp > 0) {
-                t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
+                t->timer1 = Enemy_ScaleDifficultyWait(
                     t, t->unkC2A);
             } else {
                 t->timer1 = -1;
@@ -313,7 +313,7 @@ void Scissortail_SetStepTimers(Thing *t) {
         break;
     case 5:
         if (t->act[1] == 6) {
-            t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
+            t->timer1 = Enemy_ScaleDifficultyWait(
                 t, t->unkC2A);
         }
         break;

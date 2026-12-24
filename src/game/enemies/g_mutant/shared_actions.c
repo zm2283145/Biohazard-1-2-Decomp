@@ -103,7 +103,7 @@ void GMutant_StaggerSequence(Thing *t) {
     switch (t->act[2]) {
     case 0xFF:
         *(s16 *)t->unk10 =
-            sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(t, t->unkC2A);
+            Enemy_ScaleDifficultyWait(t, t->unkC2A);
         t->unkC36 = 0x11;
     case 0:
         D_0023BF24 = Enemy_FindAttacker(t);
@@ -246,7 +246,7 @@ void GMutant_HeavyHitSequence(Thing *t) {
     switch (t->act[2]) {
     case 0xFF:
         *(s16 *)t->unk10 =
-            sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(t, t->unkC2A);
+            Enemy_ScaleDifficultyWait(t, t->unkC2A);
         t->tellOthers = 0x11;
     case 0:
 #ifndef VERSION_F2

@@ -2,7 +2,7 @@
 
 The C keeps these bugs, because it has to rebuild the original games byte for byte. Each is marked in the code with an `@bug:` comment, and this page lists them all. `python3 -I tools/bugs.py --write` makes it again; please don't edit it by hand.
 
-136 bugs are marked so far.
+137 bugs are marked so far.
 
 | Where | Function | Game | What goes wrong |
 |---|---|---|---|
@@ -32,8 +32,9 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/effects/pool/pool_reset_free_and_queue.c:58`](../src/game/effects/pool/pool_reset_free_and_queue.c#L58) | `Effect_ResetPool` | both | 256 parts are counted as free, but the loop clears only as many as there are effects. |
 | [`game/enemies/caterpillar/caterpillar_f2.c:779`](../src/game/enemies/caterpillar/caterpillar_f2.c#L779) | `Caterpillar_ChooseMoveFromTable2` | File 2 | the flag comes from the other table instead of this move's row. |
 | [`game/enemies/common/common.c:221`](../src/game/enemies/common/common.c#L221) | `test_actor_and_related_flag176_bit_zero_candidate` | both | reads t->target before t is checked for NULL (never NULL in practice) |
-| [`game/enemies/common_update/common_update.c:124`](../src/game/enemies/common_update/common_update.c#L124) | `Enemy_CopyPoseAndAdvanceStep` | both | the x coordinate is stored three times; y and z never reach the set. |
+| [`game/enemies/common_update/common_update.c:125`](../src/game/enemies/common_update/common_update.c#L125) | `Enemy_CopyPoseAndAdvanceStep` | both | the x coordinate is stored three times; y and z never reach the set. |
 | [`game/enemies/common_update/common_update_f2.c:169`](../src/game/enemies/common_update/common_update_f2.c#L169) | `Enemy_CopyPoseAndAdvanceStep` | File 2 | the x coordinate is stored three times; y and z never reach the set. |
+| [`game/enemies/common_update/enemy_message_write_f1.c:433`](../src/game/enemies/common_update/enemy_message_write_f1.c#L433) | `Enemy_WriteMessage` | File 1 | the target is in byte 0x25, so a target that is an NPC is not marked |
 | [`game/enemies/common_update/enemy_place_messages_f2.c:255`](../src/game/enemies/common_update/enemy_place_messages_f2.c#L255) | `Enemy_WriteTargetActionMsg87` | File 2 | overwritten at once by the next line. |
 | [`game/enemies/crow/crow.c:538`](../src/game/enemies/crow/crow.c#L538) | `Crow_ClimbAwayStep` | both | the limit is tested against 0 and not against the height, so it never levels out before the end. |
 | [`game/enemies/crow/crow.c:686`](../src/game/enemies/crow/crow.c#L686) | `Crow_DivePeckStep` | both | scales accel by +1 / (timer1 + 1) instead of -1 / (timer1 + 1), speeding up during the pull-out. |
@@ -53,7 +54,7 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/enemies/queen_leech/queen_leech_helpers_f2.c:63`](../src/game/enemies/queen_leech/queen_leech_helpers_f2.c#L63) | `QueenLeech_FindNearestPlayer` | File 2 | the flag 8 test reads the best player so far instead of the one being looked at; until one is found that is entry 0xFF, past the table. |
 | [`game/enemies/tentacle_tip/actions_f1.c:355`](../src/game/enemies/tentacle_tip/actions_f1.c#L355) | `TentacleTip_PickAttachNode` | File 1 | checks t->act[1] == 1 instead of other->act[1] == 1 when scanning other tentacle tips. |
 | [`game/enemies/thanatos/thanatos_pick_calm_action.c:58`](../src/game/enemies/thanatos/thanatos_pick_calm_action.c#L58) | `Thanatos_SetTurnToPoint` | both | turning back takes 0x10000 - d, not d - 0x8000, so the count is right only for a quarter turn. |
-| [`game/enemies/zombie/zombie.c:1221`](../src/game/enemies/zombie/zombie.c#L1221) | `Zombie_AlignPoseToSlope` | both | clamps pushA.v against backAng[0] instead of frontAng[0] when frontAng[0] is positive. |
+| [`game/enemies/zombie/zombie.c:1217`](../src/game/enemies/zombie/zombie.c#L1217) | `Zombie_AlignPoseToSlope` | both | clamps pushA.v against backAng[0] instead of frontAng[0] when frontAng[0] is positive. |
 | [`game/enemies/zombie/zombie_walk_and_grab_f1.c:401`](../src/game/enemies/zombie/zombie_walk_and_grab_f1.c#L401) | `Zombie_GoToTargetNodeLoop` | File 1 | keeps bit 0 and clears the rest; the same step elsewhere (Zombie_ApproachObstacleNext) clears bit 0. |
 | [`game/items/inventory/inventory_5.c:127`](../src/game/items/inventory/inventory_5.c#L127) | `Char_HasItemMatchingSelector` | both | tests character == 6 && character == 7, which can never both be true. |
 | [`game/not_sorted_yet/item_use_and_interaction_jobs.c:460`](../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L460) | `func_00547530` | both | overwrites the time just taken from the table, which is then never used. |

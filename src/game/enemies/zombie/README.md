@@ -77,6 +77,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate` | Puts pos on point c of the link out of room `to`'s route record for neighbour b (coming from a, or any when a is -1), moved up to 70 units in a random ... |
 | `Enemy_PickRoutePoint` | Picks a point on its route between two route nodes, with no next node asked for |
+| `Route_FindNearestLinkPoint` | Of the points on the link out of room `to`'s record for neighbour `a` (coming from b, or any when to == b), the index of the one nearest pos; -1 when there is ... |
 | `Zombie_Update` | The zombie's frame: it keeps its old position and angles, looks at its target, answers a hit, runs the function of its current action, moves, applies pushes ... |
 | `Zombie_SendEventOnce` | Tells the other players about the zombie once, with a message number that depends on its kind and the room |
 | `Zombie_Init` | Sets the zombie up when it appears: its gravity, shadow and collision sphere by its variant, then its first action |
@@ -138,7 +139,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Zombie_AlignPoseToSlope` | Samples the floor height under two body bones of the zombie (preserving its own floor fields) and steps its two slope push angles toward the incline between ... |
 | `Zombie_WalkRouteTurnTimer` | Turns the zombie toward its route goal while it walks; when its wait ends it picks what to do next and may start another motion |
 
-Drafts that do not match the game yet: `find_nearest_route_point_index_for_neighbor_filters_candidate`, `Zombie_WaitForEventThenLeave`.
+Drafts that do not match the game yet: `Zombie_WaitForEventThenLeave`.
 
 ### [zombie_f2.c](zombie_f2.c)
 
@@ -637,7 +638,9 @@ Drafts that do not match the game yet: `IdF32`, `Zombie_ChooseStateByHomeDistanc
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `Zombie_SetWait`.
+| Function | What it does |
+|---|---|
+| `Zombie_SetWait` | Sets an enemy's wait before its next move from its action and step: a fixed, random or difficulty-scaled number of frames (-1 when a downed fighter should not ... |
 
 ### [zombie_lie_and_walk_waits.c](zombie_lie_and_walk_waits.c)
 
@@ -645,6 +648,22 @@ Drafts that do not match the game yet: `Zombie_SetWait`.
 |---|---|
 | `Zombie_LieForTenUpdates` | Plays its lying motion for ten updates, then picks what to do next |
 | `Zombie_WalkRouteGoalUntilWait` | Walks the zombie toward its route goal until its wait ends, then picks what to do next; when it has a target it goes on to the next sub-step |
+
+### [zombie_motion_events_f1.c](zombie_motion_events_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Zombie_PlayMotionEvents` | The zombie's frame events: sounds (steps and the like) on frames of its motions; standing in water picks the other set |
+
+### [zombie_motion_events_f2.c](zombie_motion_events_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Zombie_PlayMotionEvents` | Plays the zombie's sounds (steps and the like) on the frames of its motions, and starts its shots there; standing in water picks the other set |
 
 ### [zombie_patrol_and_hit_f1.c](zombie_patrol_and_hit_f1.c)
 

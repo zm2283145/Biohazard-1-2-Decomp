@@ -4,7 +4,7 @@
 
 u16 D_006E0670[7] = { 23, 10, 24, 10, 25, 10, 0x7FFF };
 
-/* func_00658830 runs once for each of 22 joints. The first byte selects a
+/* GMutant_SwellJoint runs once for each of 22 joints. The first byte selects a
    group of entries in D_006DF170. The second indexes the model's joint matrices. */
 typedef struct {
     u8 group;

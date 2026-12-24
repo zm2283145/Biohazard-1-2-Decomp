@@ -1240,7 +1240,7 @@ address,size,name,source
 0x5dd9d0,668,Effect_SpawnTableHitWithSound,src/game/not_sorted_yet/char_lerp_breath_nodes.c
 0x5ddc70,348,spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5dddd0,384,Effect_Spawn82Cluster,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
-0x5ddf50,736,,
+0x5ddf50,736,Crow_SpawnFeatherBurst,src/game/enemies/crow/actions.c
 0x5de230,424,tick_signed_byte_counter_and_emit_actor_node_effect69_candidate,src/game/not_sorted_yet/char_blend_two_motions.c
 0x5de3e0,216,spawn_scaled_effect_by_table,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5de4c0,120,spawn_effect41_at_actor_node_xz_and_actor_height_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
@@ -1627,7 +1627,7 @@ address,size,name,source
 0x5fde90,116,test_scene_route_node_edges_for_signed_byte_neighbor_candidate,src/game/rooms/rooms_5.c
 0x5fdf10,572,sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate,src/game/enemies/zombie/zombie.c
 0x5fe150,16,Enemy_PickRoutePoint,src/game/enemies/zombie/zombie.c
-0x5fe160,512,,
+0x5fe160,512,Route_FindNearestLinkPoint,src/game/enemies/zombie/zombie.c
 0x5fe360,96,GameTask_Run,src/game/game_flow/room_change/game_task.c
 0x5fe3c0,124,GameTask_Init,src/game/game_flow/room_change/game_task_f1.c
 0x5fe440,304,,
@@ -1917,7 +1917,7 @@ address,size,name,source
 0x619850,212,func_005E8410,src/game/rooms/collision/collision.c
 0x619930,288,,
 0x619a50,24,func_005E8600,src/game/not_sorted_yet/effects_pools_and_room_camera.c
-0x619a70,2992,,
+0x619a70,2984,GammaHunter_PlayMotionEvents,src/game/enemies/gamma_hunter/motion_sounds.c
 0x61a620,120,func_005E91A0,src/game/player/player_8.c
 0x61a6a0,384,,
 0x61a820,640,,
@@ -2205,7 +2205,7 @@ address,size,name,source
 0x6346c0,268,initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate,src/game/enemies/targeting/targeting_3.c
 0x6347d0,48,enqueue_work_pointer_with_tags2_7,src/game/enemies/targeting/targeting_2.c
 0x634800,120,draw_signed_byte_row_value_divide_clock,src/game/enemies/targeting/targeting_2.c
-0x634880,320,,
+0x634880,308,Enemy_ScaleDifficultyWait,src/game/enemies/targeting/targeting_3.c
 0x6349c0,124,sample_factor_scaled_actor_timer_from_eight_value_row_candidate,src/game/enemies/targeting/targeting_3.c
 0x634a40,100,Enemy_GetRandomLongWait,src/game/enemies/targeting/targeting.c
 0x634ab0,100,Enemy_RandomWaitFrames,src/game/enemies/targeting/targeting_3.c
@@ -2246,7 +2246,7 @@ address,size,name,source
 0x6379d0,368,Enemy_ClassifySlopeFacing,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c
 0x637b40,112,Thing_TurnBy,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c
 0x637bb0,88,Actor_TurnTowardPoint,src/game/enemies/common_update/common_update.c
-0x637c10,12192,,
+0x637c10,12180,Enemy_WriteMessage,src/game/enemies/common_update/enemy_message_write_f1.c
 0x63abb0,236,Enemy_PublishNetMessage,src/online/game_session/keeping_players_in_step/enemy_message_send_f1.c
 0x63aca0,16608,,
 0x63ed80,264,Enemy_FindActiveOfSet,src/online/game_session/keeping_players_in_step/enemy_messages.c
@@ -2273,7 +2273,7 @@ address,size,name,source
 0x6400e0,164,decode_int_xyz,src/online/game_session/keeping_players_in_step/enemy_messages.c
 0x640190,124,Enemy_AddKnockDown,src/game/enemies/common_update/common_update.c
 0x640210,56,Enemy_DecayKnockDown,src/game/enemies/common_update/common_update.c
-0x640250,784,,
+0x640250,784,Enemy_PackInterestRows,src/game/enemies/common_update/common_update.c
 0x640560,188,Enemy_UnpackInterestRows,src/game/enemies/common_update/common_update.c
 0x640620,28,test_actor_c94_bit8_clear,src/online/game_session/keeping_players_in_step/enemy_messages.c
 0x640640,84,Enemy_IsRunByThisMachine,src/online/game_session/keeping_players_in_step/enemy_messages.c
@@ -2294,15 +2294,15 @@ address,size,name,source
 0x6409e0,112,Enemy_IsInterestedInPlayerTarget,src/game/enemies/common_update/common_update.c
 0x640a50,168,Actor_RunActionFive,src/game/enemies/common_update/common_update.c
 0x640b00,1968,Char_StepPairedGrab3,src/game/enemies/common_update/common_update.c
-0x6412b0,3872,,
-0x6421d0,1520,,
+0x6412b0,3868,Char_HeldByZombie,src/game/enemies/common_update/held_by_zombie.c
+0x6421d0,1508,Char_StepPairedGrab2,src/game/enemies/common_update/common_update.c
 0x6427c0,2784,,
 0x6432a0,1668,Char_StepPairedGrab8,src/game/enemies/common_update/common_update.c
 0x643930,1268,Char_StepPairedGrab7,src/game/enemies/common_update/common_update.c
 0x643e30,2028,Char_StepPairedGrab5,src/game/enemies/common_update/common_update.c
 0x644620,1428,Char_StepPairedGrab17,src/game/enemies/common_update/common_update.c
 0x644bc0,1620,Char_StepPairedGrab19,src/game/enemies/common_update/common_update.c
-0x645220,2016,,
+0x645220,2016,Char_HeldByNeptune,src/game/enemies/common_update/common_update.c
 0x645a00,1844,Char_StepPairedGrab11,src/game/enemies/common_update/common_update.c
 0x646140,1672,Char_StepPairedGrab12,src/game/enemies/common_update/common_update.c
 0x6467d0,1980,Char_StepPairedGrab18,src/game/enemies/common_update/common_update.c
@@ -2310,9 +2310,9 @@ address,size,name,source
 0x647410,3072,,
 0x648010,2960,,
 0x648ba0,1140,Char_StepPairedGrab26,src/game/enemies/common_update/common_update.c
-0x649020,2096,,
+0x649020,2092,Char_BittenByPattern,src/game/enemies/common_update/common_update.c
 0x649850,1636,Char_StepPairedGrab6,src/game/enemies/common_update/common_update.c
-0x649ec0,2064,,
+0x649ec0,2060,Char_HeldByDog,src/game/enemies/common_update/common_update.c
 0x64a6d0,1740,Char_StepPairedGrab23,src/game/enemies/common_update/common_update.c
 0x64ada0,176,transform_local_offset_by_actor_yaw,src/game/enemies/common_update/common_update_5_f1.c
 0x64ae50,120,Char_StartReaction,src/game/player/player.c
@@ -2857,7 +2857,7 @@ address,size,name,source
 0x684d50,96,route_auxiliary_descriptor_position,src/game/player/player_3.c
 0x684db0,200,route_auxiliary_descriptor_room_and_parameter_type_eight_message,src/game/player/player_4.c
 0x684e80,1704,apply_auxiliary_actor_descriptor,src/game/player/player_4.c
-0x685530,8864,,
+0x685530,8852,Zombie_PlayMotionEvents,src/game/enemies/zombie/zombie_motion_events_f1.c
 0x6877d0,1264,,
 0x687cc0,104,GMutant_CanAct,src/game/enemies/g_mutant/g_mutant_choose_next.c
 0x687d30,76,GMutant_IdleIfNotRoomOwner,src/game/enemies/g_mutant/g_mutant.c
@@ -2889,7 +2889,7 @@ address,size,name,source
 0x68a390,272,GMutant_ChooseNext,src/game/enemies/g_mutant/g_mutant_choose_next.c
 0x68a4a0,296,GMutant_MoveByMotionStep,src/game/enemies/g_mutant/g_mutant_f1.c
 0x68a5d0,220,GMutant_SetMotion,src/game/enemies/g_mutant/g_mutant_pattern_choice.c
-0x68a6b0,2064,,
+0x68a6b0,2060,GMutant_SwellJoint,src/game/enemies/g_mutant/g_mutant_swell_joints.c
 0x68aec0,972,GMutant_StepBoneRecoil,src/game/enemies/g_mutant/g_mutant_pattern_choice.c
 0x68b290,188,GMutant_NextStaggerMotion,src/game/enemies/g_mutant/g_mutant.c
 0x68b350,1052,GMutant_TakeHit,src/game/enemies/g_mutant/shared_actions.c
@@ -3507,7 +3507,7 @@ address,size,name,source
 0x6aa340,116,Zombie_ChooseAfterGetUp,src/game/enemies/zombie/zombie_state.c
 0x6aa3c0,244,Enemy_EnterState,src/game/enemies/zombie/zombie_state.c
 0x6aa4c0,112,Zombie_RandomiseChaseWait,src/game/enemies/zombie/zombie_steps.c
-0x6aa530,1136,,
+0x6aa530,1132,Zombie_SetWait,src/game/enemies/zombie/zombie_hit_and_wait_f1.c
 0x6aa9a0,1844,Zombie_ReactToHit,src/game/enemies/zombie/zombie_hit_and_wait.c
 0x6ab0e0,1048,Zombie_SetMotionBlend,src/game/enemies/zombie/zombie_state.c
 0x6ab500,244,Zombie_SetMotionFromFrame,src/game/enemies/zombie/zombie_state.c

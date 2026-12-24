@@ -120,6 +120,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `AlphaHunter_IsDead` | Whether t is in action 4 at step 0 or 2, the steps it takes when it has no health left |
 | `AlphaHunter_IsGettingUpLate` | Whether t, in action 4, is past frame 56 of motion 0x10 (step 1) or frame 50 of motion 0x11 (step 3) |
 
+### [alpha_hunter_door_f2.c](alpha_hunter_door_f2.c)
+
+**File 2 only.**
+
 ### [alpha_hunter_door_and_stagger.c](alpha_hunter_door_and_stagger.c)
 
 | Function | What it does |

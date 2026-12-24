@@ -127,6 +127,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [motion_data.c](motion_data.c)
 
+### [motion_sounds.c](motion_sounds.c)
+
+| Function | What it does |
+|---|---|
+| `GammaHunter_PlayMotionEvents` | Plays the sounds of the motion the Gamma Hunter is in as their frames pass |
+
 ### [route_walk.c](route_walk.c)
 
 | Function | What it does |

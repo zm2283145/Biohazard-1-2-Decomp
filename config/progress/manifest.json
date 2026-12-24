@@ -1,5 +1,5 @@
 {
-  "inputs": "5e98b88ce7eaecc62b63906aecc7180e2a3fd2b490535cdd4c567c00ffa53fae",
+  "inputs": "4fac64ca5541d27a45ac440eb2d989b36fa47121b6d58e2737eb5923ec7a696e",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "ea1e890006e049b83965d71e8dd1a32627b6d5063af4cdcaa27470fbac97e07c",
-    "audit": "8ece6e5d6eaf332891744459f5bbd1d2fe45106a1882a49ae142c73c23cd5fbe",
+    "report": "3c4a05affba28936d7cc80ce902f1d0a6cc83334b5f3818934349a9fae404f2d",
+    "audit": "5c26056f003a24d1ba7f3fbe4eddf3caf8a84015087c26519e348adae735dd6c",
     "tables": {
       "main": [
         {
@@ -81621,8 +81621,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "eed7d836bb0be3dd64d134a1f611ee0394ab8da3d64e5bc54cb2970607833cdb",
-    "audit": "720bf20c6ec6c2328ea7495dd093b070c10c738d3dbc9fa51376803a25e0ff65",
+    "report": "51bf362b4c473cab3baea4c5f006de0ee0043b166c34f3bcb386c9cbbd2f66ac",
+    "audit": "c1ef9e27ce95f803173d73a35b92d09e9d10627f080702365d96b08231b2d579",
     "tables": {
       "main": [
         {
@@ -139273,10 +139273,9 @@
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "AlphaHunter_ComeThroughDoor",
           "address": 7678432,
-          "size": 64
+          "size": 52
         },
         {
           "name": "Licker_ChangeSurfaceStep",

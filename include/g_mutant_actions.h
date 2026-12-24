@@ -144,7 +144,7 @@ void Player_CountHit(DrawObjFull *o);
 /* match: declared u32 so G-Mutant comparisons use sltu without a 16-bit mask. */
 u32 return_cached_target_bearing_relative_to_source_yaw_minus4000_candidate();
 u32 return_geometric_target_bearing_relative();
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 a);
+s16 Enemy_ScaleDifficultyWait(Thing *t, u8 a);
 void GMutant_StartFollowPattern(Thing *t);
 void GMutant_StartNextPatternStep(Thing *t);
 void set_flag28_only_for_scenario23();

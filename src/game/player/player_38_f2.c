@@ -22,7 +22,7 @@ s32 Angle_TurnToward(s16 *cur, s16 to, s16 step);
 Thing *func_0063E0D0(u8 slot);
 void Geom_PitchAndHeadingTo(s16 *angle, f32 *from, f32 *to);
 void Angle_Ease(s16 *out, s16 *v, s16 *to, f32 a, f32 b);
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 id);
+s16 Enemy_ScaleDifficultyWait(Thing *t, u8 id);
 extern u8 D_0048C026[];
 s32 func_00545410(void *room, void *mark, u8 a, s32 b);
 s32 run_underbelly_enemy_set_operation(void *room, void *mark, u8 a, s32 b);
@@ -184,7 +184,7 @@ void func_00579BE0(Thing *t) {
 void func_0057A4D0(Thing *t) {
     t->timer1 = 0;
     if (t->act[0] == 4 && t->act[1] == 0) {
-        t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(t, t->unkC2A);
+        t->timer1 = Enemy_ScaleDifficultyWait(t, t->unkC2A);
     }
 }
 

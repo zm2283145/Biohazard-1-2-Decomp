@@ -829,7 +829,8 @@ Eff_SpawnPlayerHitByFloor = 0x005AF510; // type:func
 spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate = 0x005AF680; // type:func
 Effect_SpawnTableHitWithSound = 0x005AFA00; // type:func
 spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate = 0x005AFCA0; // type:func
-spawn_actor_effect_c6_with_random_mode_count_candidate = 0x005AFF90; // type:func
+// src: BEHAVIOUR spawns feather effects (0xC6) around the crow on hit or flight steps
+Crow_SpawnFeatherBurst = 0x005AFF90; // type:func
 tick_signed_byte_counter_and_emit_actor_node_effect69_candidate = 0x005B0370; // type:func
 spawn_effect41_at_actor_node_xz_and_actor_height_candidate = 0x005B0620; // type:func
 spawn_table_counted_directional_type19_effect_burst_candidate = 0x005B09F0; // type:func
@@ -1086,7 +1087,8 @@ test_scene_route_node_edges_for_signed_byte_neighbor_candidate = 0x005CE1C0; // 
 sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate = 0x005CE240; // type:func
 // src: BEHAVIOUR one call that samples a route point with no following node (-1)
 Enemy_PickRoutePoint = 0x005CE480; // type:func
-find_nearest_route_point_index_for_neighbor_filters_candidate = 0x005CE490; // type:func
+// src: BEHAVIOUR finds the nearest route point on the link between two rooms
+Route_FindNearestLinkPoint = 0x005CE490; // type:func
 // src: BEHAVIOUR the game task's callback: step 0 GameTask_Init, step 1 GameTask_RunPhase each frame
 GameTask_Run = 0x005CE690; // type:func
 // src: BEHAVIOUR clears the scene blocks, sets in-game flags, state 0 and the cleanup callback of the game task
@@ -1433,7 +1435,8 @@ write_length10_yaw_forward_xz_leaving_y_unchanged_candidate = 0x00611120; // typ
 initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate = 0x00611190; // type:func
 enqueue_work_pointer_with_tags2_7 = 0x00611280; // type:func guess
 draw_signed_byte_row_value_divide_clock = 0x006112B0; // type:func guess
-sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate = 0x00611330; // type:func
+// src: BEHAVIOUR picks a random difficulty wait scaled by hit-weapon percentage
+Enemy_ScaleDifficultyWait = 0x00611330; // type:func
 sample_factor_scaled_actor_timer_from_eight_value_row_candidate = 0x00611470; // type:func
 // src: BEHAVIOUR function: Returns one of eight waits of one to seven seconds, picked at random. (C name func_00603420; called by tick_actor_60f710_secondary_eight_backstep_toward_required_target_candidate; src/both_g
 Enemy_GetRandomLongWait = 0x006114F0; // type:func
@@ -1451,7 +1454,8 @@ emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate = 0x0
 Thing_PickTarget = 0x00612150; // type:func
 // src: BEHAVIOUR body: updates how well the enemy knows its target player
 Enemy_UpdatePlayerInterest = 0x006129C0; // type:func
-func_00604870 = 0x00612AE0; // type:func
+// src: BEHAVIOUR updates an enemy's interest scores across active players and NPCs
+Enemy_ScoreAllTargets = 0x00612AE0; // type:func
 // src: BEHAVIOUR body: clears the enemy's interest in every player and NPC
 Enemy_ForgetTargets = 0x00613780; // type:func
 func_00605140 = 0x006137F0; // type:func
@@ -1904,7 +1908,8 @@ GMutant_ChooseNext = 0x00669920; // type:func
 GMutant_MoveByMotionStep = 0x00669A30; // type:func
 // src: BEHAVIOUR body: starts a motion with one variation's motion banks
 GMutant_SetMotion = 0x00669B60; // type:func
-func_00658830 = 0x00669C30; // type:func
+// src: BEHAVIOUR advances one G-Mutant joint's three-axis scale tracks and scales its bone
+GMutant_SwellJoint = 0x00669C30; // type:func
 // src: BEHAVIOUR steps the G-mutant's two bone-recoil slots from the local hit direction
 GMutant_StepBoneRecoil = 0x0066A440; // type:func
 // src: BEHAVIOUR steps through the eight motions of a stagger
@@ -3045,7 +3050,8 @@ dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate = 0x006DE
 CodeInput_EditDigits = 0x006DFD40; // type:func
 // src: BEHAVIOUR callback task turning a bound room model slot around Y along D_0023AAF0 keyframes
 ModelSlot_TurnYByCurve = 0x006E5E70; // type:func
-construct_actor_state_message_by_opcode_and_update_snapshot_candidate = 0x006E7E20; // type:func
+// src: BEHAVIOUR writes outgoing enemy network packets and updates enemy-set fields
+Enemy_WriteMessage = 0x006E7E20; // type:func
 append_low_order_integer_bits = 0x006EFF90; // type:func guess
 read_low_order_integer_bits = 0x006F00C0; // type:func guess
 encode_float_xyz = 0x006F01D0; // type:func guess
@@ -5997,3 +6003,23 @@ D_002492A4 = 0x002492A4;
 D_006DC4F8 = 0x00249C60;
 D_006DC500 = 0x00249C64;
 D_0071DE00 = 0x0071DE00;
+// src: BEHAVIOUR plays Gamma Hunter step, fall, and cry sounds at motion frames
+GammaHunter_PlayMotionEvents = 0x005F56B0; // type:func
+// src: BEHAVIOUR follows a clung surface edge round a corner or snaps back
+Licker_FollowSurfaceEdge = 0x005FD890; // type:func
+// src: BEHAVIOUR runs a character held and bitten by a zombie in action 5, step 1
+Char_HeldByZombie = 0x00617CA0; // type:func
+// src: BEHAVIOUR runs a character held and squeezed by a Leechman in action 5, step 11
+Char_HeldByLeechman = 0x00619180; // type:func
+// src: BEHAVIOUR runs a character caught in the Gamma Hunter's standing jaws
+Char_HeldInJaws = 0x0061C8B0; // type:func
+// src: BEHAVIOUR runs a character caught in the Gamma Hunter's leaping jaws
+Char_HeldInLeapingJaws = 0x0061D4A0; // type:func
+// src: BEHAVIOUR runs a character pinned and bitten by a dog in action 5, step 8
+Char_HeldByDog = 0x0061E660; // type:func
+// src: BEHAVIOUR plays zombie step, voice, and attack sounds at motion frames
+Zombie_PlayMotionEvents = 0x00664A90; // type:func
+// src: BEHAVIOUR creates the room's and active remote enemy sets and loads their sounds
+Placement_CreateRoomEnemies = 0x00696610; // type:func
+// src: TWIN Placement_CreateRoomEnemies reads it by room as File 1's reads D_007200B0
+D_007200B0 = 0x007666B0;

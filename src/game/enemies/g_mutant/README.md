@@ -143,6 +143,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GMutant_FollowTarget` | Action 5, following: sets where it walks to and runs the step: straight at its target, or to the next route point toward it while the target is hidden (a new ... |
 | `GMutant_CanGlideToSentPose` | Measures the vector from the G-Mutant to the stored point and the heading difference, and says whether it should glide there: yes when the point is less than ... |
 
+### [g_mutant_swell_joints.c](g_mutant_swell_joints.c)
+
+| Function | What it does |
+|---|---|
+| `GMutant_SwellJoint` | Advances one G-Mutant joint's three-axis scale tracks by a frame and scales its bone |
+
 ### [hit_shapes.c](hit_shapes.c)
 
 ### [joint_scale.c](joint_scale.c)

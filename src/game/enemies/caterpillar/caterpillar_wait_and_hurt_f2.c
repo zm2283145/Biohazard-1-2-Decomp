@@ -23,7 +23,7 @@ void func_0069E9E0(ActorF2 *a, s32 x);
 void Enemy_RunHitReaction();
 void or_primary_animation_track_flags_82(ActorF2 *a);
 void clear_active_byte_zero_for_both_actor_animation_track_banks(ActorF2 *a);
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(ActorF2 *a, u8 row);
+s16 Enemy_ScaleDifficultyWait(ActorF2 *a, u8 row);
 s32 Caterpillar_SetGoalToNearestNode(ActorF2 *a, s8 x);
 s32 Caterpillar_IsPlayerNearAfterFrame(ActorF2 *a, f32 frame);
 
@@ -160,7 +160,7 @@ void Caterpillar_ReactToHit(ActorF2 *a) {
             a->unkC54 = 0x3E;
         }
         a->act[2] = 1;
-        a->timer2 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(a, a->unkC47);
+        a->timer2 = Enemy_ScaleDifficultyWait(a, a->unkC47);
         break;
     case 1:
         tick_actor_animation_tracks_candidate(a, 1.0f);

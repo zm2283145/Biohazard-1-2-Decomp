@@ -37,11 +37,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_Alloc` | Takes a free enemy from the pool, clears it and links it first in the list (last with back) |
 | `Enemy_LoadAssets` | Loads the textures, model and motions of an enemy's type for its model slot |
 | `test_current_session_mode_equals_one_candidate` | Tells whether this is an offline game (a one-line wrapper of is_session_offline) |
+| `Placement_CreateRoomEnemies` |  |
 | `Enemy_LoadTargetPriorities` | Copies the four numbers that say which players an enemy prefers to target from the table, by its enemy set's row and its choice |
 | `Enemy_SetUpFromSet` | Sets an enemy up from its enemy set: health, place and direction, size, target and the numbers that say how it behaves |
 | `EnemySet_ApplyToEnemy` | Loads an enemy set entry's state into its enemy when the entry is in the current room (health, posture and the action its type starts in); otherwise hides the ... |
 
-Drafts that do not match the game yet: `instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_candidate`, `func_006897A0`.
+Drafts that do not match the game yet: `func_006897A0`.
 
 ### [placement_5_f1.c](placement_5_f1.c)
 
@@ -58,6 +59,15 @@ Drafts that do not match the game yet: `instantiate_current_room_and_admitted_re
 | Function | What it does |
 |---|---|
 | `Enemy_Alloc` | Takes a free enemy from the pool, clears it and links it first in the list (last with back) |
+
+### [placement_create_f2.c](placement_create_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `is_set_wanted` |  |
+| `Placement_CreateRoomEnemies` | Creates the enemies of the room the players have entered from its enemy sets, loading their assets and sounds, and the enemies of the types that go from room ... |
 
 ### [placement_draw_f2.c](placement_draw_f2.c)
 

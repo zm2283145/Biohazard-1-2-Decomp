@@ -39,7 +39,7 @@ void Thanatos_SetTurnToPoint(Thing *t, Vec3 *p, s16 rate);
 #ifdef VERSION_F1
 s32 func_006C4DA0(Thing *t);
 #endif
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 param);
+s16 Enemy_ScaleDifficultyWait(Thing *t, u8 param);
 void *Enemy_FindAttacker(Thing *t);
 s32 Thing_IsInView(Thing *t, f32 *pos, u32 halfFov);
 

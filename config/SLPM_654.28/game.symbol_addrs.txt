@@ -2724,8 +2724,8 @@ spawn_contact_style_effect_group_with_special_resources_and_mutable_position_can
 spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate = 0x005AD2D0; // type:func
 // src: BEHAVIOUR effect 0x82 on the character; mode 2 adds two more at half size
 Effect_Spawn82Cluster = 0x005AD430; // type:func
-// src: COMMUNITY unverified community label (probable)
-spawn_actor_effect_c6_with_random_mode_count_candidate = 0x005AD5B0; // type:func
+// src: BEHAVIOUR spawns feather effects (0xC6) around the crow on hit or flight steps
+Crow_SpawnFeatherBurst = 0x005AD5B0; // type:func
 // src: COMMUNITY unverified community label (probable)
 tick_signed_byte_counter_and_emit_actor_node_effect69_candidate = 0x005AD890; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -3211,8 +3211,8 @@ test_scene_route_node_edges_for_signed_byte_neighbor_candidate = 0x005CD0B0; // 
 sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate = 0x005CD130; // type:func
 // src: BEHAVIOUR one call that samples a route point with no following node (-1)
 Enemy_PickRoutePoint = 0x005CD370; // type:func
-// src: COMMUNITY unverified community label (high)
-find_nearest_route_point_index_for_neighbor_filters_candidate = 0x005CD380; // type:func
+// src: BEHAVIOUR finds the nearest route point on the link between two rooms
+Route_FindNearestLinkPoint = 0x005CD380; // type:func
 // src: COMMUNITY unverified community label (probable)
 // src: BEHAVIOUR the game task's callback: step 0 GameTask_Init, step 1 GameTask_RunPhase each frame
 GameTask_Run = 0x005CD580; // type:func
@@ -3940,8 +3940,8 @@ initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candid
 enqueue_work_pointer_with_tags2_7 = 0x006031B0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 draw_signed_byte_row_value_divide_clock = 0x006031E0; // type:func guess
-// src: COMMUNITY unverified community label (high)
-sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate = 0x00603260; // type:func
+// src: BEHAVIOUR picks a random difficulty wait scaled by hit-weapon percentage
+Enemy_ScaleDifficultyWait = 0x00603260; // type:func
 // src: COMMUNITY unverified community label (high)
 sample_factor_scaled_actor_timer_from_eight_value_row_candidate = 0x006033A0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -3981,8 +3981,8 @@ Enemy_UpdateFloorAndSlope = 0x00606150; // type:func
 Enemy_ClassifySlopeFacing = 0x006062C0; // type:func
 // src: BEHAVIOUR one call to Thing_TurnBy with the heading to a point and a step limit (the community label was turn_actor_toward_xyz_via_signed_heading_error_and_bounded_step_candidate)
 Actor_TurnTowardPoint = 0x006064A0; // type:func
-// src: COMMUNITY unverified community label (high)
-construct_actor_state_message_by_opcode_and_update_snapshot_candidate = 0x00606500; // type:func
+// src: BEHAVIOUR writes outgoing enemy network packets and updates enemy-set fields
+Enemy_WriteMessage = 0x00606500; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate = 0x00609590; // type:func
@@ -4030,8 +4030,8 @@ decode_int_xyz = 0x0060E9D0; // type:func
 Enemy_AddKnockDown = 0x0060EA80; // type:func
 // src: BEHAVIOUR counts the knock-down counter down every other frame (call sites: leechman_f1.c,queen_leech.c,scissortail_f1.c,severed_arms_3.c,type_30_f1.c,type_30_f2.c,zombie.c) (review-17)
 Enemy_DecayKnockDown = 0x0060EB00; // type:func guess
-// src: COMMUNITY unverified community label (high)
-retain_top_four_target_scores_and_emit_compact_rank_words_candidate = 0x0060EB40; // type:func
+// src: BEHAVIOUR keeps the top four interest scores on an enemy and packs rank words
+Enemy_PackInterestRows = 0x0060EB40; // type:func
 // src: BEHAVIOUR rebuilds the interest table from four packed words of a message (the community label was restore_sparse_target_score_rows_from_four_compact_rank_words_candidate)
 Enemy_UnpackInterestRows = 0x0060EE50; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -4065,12 +4065,12 @@ Actor_RunActionFive = 0x0060F340; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: BEHAVIOUR (action 5 paired grab response 3: aligns to licker facing angle and releases or knocks out)
 Char_StepPairedGrab3 = 0x0060F3F0; // type:func
-// src: COMMUNITY unverified community label (high)
-update_paired_actor_response_with_orientation_banks_terminal_loops_and_partner_offsets_candidate = 0x0060FBA0; // type:func
-// src: COMMUNITY unverified community label (high)
-update_paired_response_wait62_active63_and_release4_sequence_candidate = 0x00610AC0; // type:func
-// src: COMMUNITY unverified community label (high)
-update_paired_timed_turn_wait62_response_with_three_release_branches_candidate = 0x00613AD0; // type:func
+// src: BEHAVIOUR runs a character held and bitten by a zombie in action 5, step 1
+Char_HeldByZombie = 0x0060FBA0; // type:func
+// src: BEHAVIOUR runs paired grab response 2 through signal 0x62 and release 0x63
+Char_StepPairedGrab2 = 0x00610AC0; // type:func
+// src: BEHAVIOUR runs a character caught in Neptune's jaws in action 5, step 3
+Char_HeldByNeptune = 0x00613AD0; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: BEHAVIOUR (action 5 paired grab response 11: steps through two 0x62 stages at partner yaw then releases)
 Char_StepPairedGrab11 = 0x006142B0; // type:func
@@ -4083,8 +4083,8 @@ Char_StepPairedGrab18 = 0x00615080; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: BEHAVIOUR (action 5 paired grab response 21: plays paired motion at partner yaw and releases by floor kind)
 Char_StepPairedGrab21 = 0x00615840; // type:func
-// src: COMMUNITY unverified community label (high)
-update_paired_directional_health_escape_and_terminal_motion_variants_candidate = 0x00618750; // type:func
+// src: BEHAVIOUR runs a character pinned and bitten by a dog in action 5, step 8
+Char_HeldByDog = 0x00618750; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: BEHAVIOUR (action 5 paired grab response 23: picks front or back offset and eases yaw during grab)
 Char_StepPairedGrab23 = 0x00618F60; // type:func
@@ -4804,8 +4804,8 @@ route_auxiliary_descriptor_position = 0x00653090; // type:func guess
 route_auxiliary_descriptor_room_and_parameter_type_eight_message = 0x006530F0; // type:func
 // src: COMMUNITY unverified community label (high)
 apply_auxiliary_actor_descriptor = 0x006531C0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-request_auxiliary_actor_animation_sound_schedule_by_primary_motion = 0x00653870; // type:func
+// src: BEHAVIOUR plays zombie step, voice, and attack sounds at motion frames
+Zombie_PlayMotionEvents = 0x00653870; // type:func
 // src: COMMUNITY unverified community label (high)
 GMutant_IsInDeathRouteStep = 0x006598D0; // type:func guess
 // src: BEHAVIOUR starts action 1 at the next step of its pattern (the community label was select_actor_state_one_pattern_with_health_weighted_rejection)
@@ -5863,8 +5863,8 @@ ScriptedEnemy_Update = 0x00688480; // type:func guess
 load_scenario_emd_records_and_expand_selected_spawn_group_candidate = 0x00688640; // type:func
 // src: COMMUNITY unverified community label (high)
 test_current_session_mode_equals_one_candidate = 0x00688C10; // type:func
-// src: COMMUNITY unverified community label (high)
-instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_candidate = 0x00688C40; // type:func
+// src: BEHAVIOUR creates the room's and active remote enemy sets and loads their sounds
+Placement_CreateRoomEnemies = 0x00688C40; // type:func
 // src: BEHAVIOUR Copies the four numbers that say which players an enemy prefers to target from the table, by its enemy set's row and its choice.
 Enemy_LoadTargetPriorities = 0x006895F0; // type:func guess
 // src: BEHAVIOUR Stores the position of the enemy's room in its route list, or -1 when it has no route.
@@ -7633,7 +7633,7 @@ gPartnerRooms = 0x0084E2B0;
 Enemy_UpdatePlayerInterest = 0x00604750; // type:func
 // src: BEHAVIOUR body: the zombie motion change without the blend
 Zombie_SetMotion = 0x00679370; // type:func
-// src: BEHAVIOUR body: sets the wait timer from the current action
+// src: BEHAVIOUR sets a zombie's wait frames from its action, step, and difficulty
 Zombie_SetWait = 0x006782F0; // type:func
 // src: BEHAVIOUR the message being built before the send function
 gNetMsg = 0x0071A000;
@@ -8956,3 +8956,17 @@ Char_StepStruck = 0x00596850; // type:func
 // src: BEHAVIOUR player step function
 Char_PushTogether = 0x005FD920; // type:func
 get_shorter_turn_direction = 0x00346EF0;
+// src: BEHAVIOUR plays Gamma Hunter step, fall, and cry sounds at motion frames
+GammaHunter_PlayMotionEvents = 0x005E8620; // type:func
+// src: BEHAVIOUR updates an enemy's interest scores across active players and NPCs
+Enemy_ScoreAllTargets = 0x00604870; // type:func
+// src: BEHAVIOUR runs a character held and squeezed by a Leechman in action 5, step 11
+Char_HeldByLeechman = 0x006110B0; // type:func
+// src: BEHAVIOUR runs a character caught in the Gamma Hunter's standing jaws
+Char_HeldInJaws = 0x00615CC0; // type:func
+// src: BEHAVIOUR runs a character caught in the Gamma Hunter's leaping jaws
+Char_HeldInLeapingJaws = 0x006168B0; // type:func
+// src: BEHAVIOUR runs a character bitten along D_006DD1C0 pattern motions
+Char_BittenByPattern = 0x006178C0; // type:func
+// src: BEHAVIOUR advances one G-Mutant joint's three-axis scale tracks and scales its bone
+GMutant_SwellJoint = 0x00658830; // type:func

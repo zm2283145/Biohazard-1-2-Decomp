@@ -216,10 +216,8 @@ s8 Enemy_PickRoutePoint(f32 *pos, s8 a, s8 c) {
 /* Of the points on the link out of room `to`'s record for neighbour `a` (coming from b, or any when to == b), the index
    of the one nearest pos; -1 when there is none.
    Both games. */
-s8 find_nearest_route_point_index_for_neighbor_filters_candidate(f32 *pos, s8 to, s8 a, s8 b);
-#ifdef NON_MATCHING   /* 3 of 128 words, all register choice: the original keeps the table pointer in a0 (here v1, with the
-                         key list in a0) */
-s8 find_nearest_route_point_index_for_neighbor_filters_candidate(f32 *pos, s8 to, s8 a, s8 b) {
+s8 Route_FindNearestLinkPoint(f32 *pos, s8 to, s8 a, s8 b);
+s8 Route_FindNearestLinkPoint(f32 *pos, s8 to, s8 a, s8 b) {
     s32 *tbl = D_00306634[0];
     u16 *keys;
     s32 n;
@@ -234,11 +232,10 @@ s8 find_nearest_route_point_index_for_neighbor_filters_candidate(f32 *pos, s8 to
     f32 d;
     f32 min;
 
-    n = tbl[0];
-    keys = (u16 *)(tbl + 1);
-    if (n == 0) {
+    if ((n = *tbl++) == 0) {
         return -1;
     }
+    keys = (u16 *)tbl;
     key = ((u16)to << 8) | gRoomVariant[to];
     i = 0;
     do {
@@ -280,7 +277,6 @@ s8 find_nearest_route_point_index_for_neighbor_filters_candidate(f32 *pos, s8 to
     }
     return best;
 }
-#endif
 /* The zombie's frame: it keeps its old position and angles, looks at its target, answers a hit, runs the function
    of its current action, moves, applies pushes and tells the other players what it did; a zombie whose enemy set is
    in another room goes to its out-of-room action.

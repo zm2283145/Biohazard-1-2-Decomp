@@ -137,7 +137,7 @@ s8 *lookup_record_route_sequence_for_type_bank_and_selector_candidate(EnemySet *
 void clear_record_route_cursor_and_publish_ff_candidate(EnemySet *rec);
 s8 find_signed_byte(s8 room, s8 *list);
 void build_previous_current_next_route_node(EnemySet *o, s8 *ring, s8 at, s8 *out);
-s8 find_nearest_route_point_index_for_neighbor_filters_candidate(f32 *pos, s8 to, s8 a, s8 b);
+s8 Route_FindNearestLinkPoint(f32 *pos, s8 to, s8 a, s8 b);
 s8 sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(f32 *pos, s8 to, s8 a, s8 b, s32 c);
 void seed_record_route_work_timer(EnemySet *rec, u8 *place);
 void write_record_position_flags(EnemySet *rec, f32 *pos, s32 a, s32 b);
@@ -479,7 +479,7 @@ void initialize_record_route_from_integer_xyz(EnemySet *rec, RouteEdgeWork *w) {
     pos[0] = rec->pos[0];
     pos[1] = rec->pos[1];
     pos[2] = rec->pos[2];
-    w->unk10 = find_nearest_route_point_index_for_neighbor_filters_candidate(pos, *p1, *p2, tri[0]);
+    w->unk10 = Route_FindNearestLinkPoint(pos, *p1, *p2, tri[0]);
     w->unk16 = sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(pos, *p1, *p2, tri[0],
                                                                                       (s8)w->unk10);
     seed_record_route_work_timer(rec, (u8 *)w);

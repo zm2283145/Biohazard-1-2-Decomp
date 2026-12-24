@@ -65,7 +65,7 @@ s32 is_session_submode_1_or_2();
 #else
 s32 is_session_submode_1_or_2(void);
 #endif
-void construct_actor_state_message_by_opcode_and_update_snapshot_candidate(Thing *t, s8 se, u8 *done);
+void Enemy_WriteMessage(Thing *t, s8 se, u8 *done);
 void Enemy_PublishNetMessage(Thing *t);
 void enqueue_four_byte_entity_payload_for_matching_registry_owner(s32 type, s32 id, u8 *b, s32 player);
 s32 test_registry_kind_two_actor_id_owned_locally(Thing *t);
@@ -87,7 +87,7 @@ void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing 
 
     if (is_session_submode_1_or_2() == 1 && se != 0) {
         done = 0;
-        construct_actor_state_message_by_opcode_and_update_snapshot_candidate(t, se, &done);
+        Enemy_WriteMessage(t, se, &done);
         if (done) {
             Enemy_PublishNetMessage(t);
         }

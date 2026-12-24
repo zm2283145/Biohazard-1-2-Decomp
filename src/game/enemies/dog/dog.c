@@ -516,7 +516,7 @@ void Dog_StartStepTimers(Thing *t) {
     case 4:
         if (t->act[1] == 1) {
             if (t->hp > 0) {
-                t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
+                t->timer1 = Enemy_ScaleDifficultyWait(
                     t, FIELD(t, u8, 0xC47));
             } else {
                 t->timer1 = -1;
@@ -554,7 +554,7 @@ void Dog_StartStepTimers(Thing *t) {
     case 4:
         if (t->act[1] == 1) {
             if (t->hp > 0) {
-                t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
+                t->timer1 = Enemy_ScaleDifficultyWait(
                     t, t->unkC2A);
             } else {
                 t->timer1 = -1;

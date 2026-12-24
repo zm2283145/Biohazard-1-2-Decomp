@@ -64,7 +64,7 @@ void Thanatos_StaggerAndHold(Thing *t) {
     case 2:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) != 0) {
             t->act[2]++;
-            v->holdTimer = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
+            v->holdTimer = Enemy_ScaleDifficultyWait(
                 t, v->diffParam);
             func_006C4300(t, 0x19, 0, 0.0f, 10.0f);
         }

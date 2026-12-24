@@ -79,7 +79,7 @@ extern DrawObjFull *D_0023C024;   /* who hit it last */
 extern u8 D_0023B3A8;
 extern void (*gHitEffects[])(Thing *, s32);
 void *Enemy_FindAttacker(Thing *t);
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 kind);
+s16 Enemy_ScaleDifficultyWait(Thing *t, u8 kind);
 void func_00346DE0(DrawObjFull *a, DrawObjFull *b, s16 *out);
 void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
 s32 Enemy_ApplyHitDamage(Thing *t, void *src, s16 cap);
@@ -104,7 +104,7 @@ s32 Thanatos_TakeHitB(Thing *t) {
     if (Enemy_IsRunByThisMachine(t) && t->unk13D == 0xB) {
         t->hp = 1;
     }
-    sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(t, t->unkC2A);
+    Enemy_ScaleDifficultyWait(t, t->unkC2A);
     D_0023C024 = Enemy_FindAttacker(t);
     t->partner = D_0023C024;
     func_00346DE0((DrawObjFull *)t, D_0023C024, ang);

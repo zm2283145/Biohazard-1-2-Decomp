@@ -115,7 +115,7 @@ extern u8 gEnemySetTimer[0x100];
 extern s8 **D_006FD570[];           /* by scenario: by model index: by unk5D: rooms (-1 ends) */
 extern s16 D_006FD620[];        /* per enemy type */
 extern s8 D_0048BF88[];
-s8 find_nearest_route_point_index_for_neighbor_filters_candidate(f32 *pos, s8 a, s8 b, s8 c);
+s8 Route_FindNearestLinkPoint(f32 *pos, s8 a, s8 b, s8 c);
 s8 sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(f32 *pos, s8 a, s8 b, s8 c, s8 d);
 void write_record_pose(EnemyRec *e, f32 *pos, s32 a, s32 b, s8 c);
 void initialize_record_route_from_integer_xyz(void);
@@ -218,7 +218,7 @@ s8 test_record_byte44_equals_one(EnemySlot *e) {
     return r;
 }
 
-/* Places t from record e: its unk10 and unk16 from the record's position and v (find_nearest_route_point_index_for_neighbor_filters_candidate,
+/* Places t from record e: its unk10 and unk16 from the record's position and v (Route_FindNearestLinkPoint,
    sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate), its countdown, then write_record_pose.
    Both games. */
 void initialize_record_route_work(EnemyRec *e, EnemyPlace *t, s32 a, s32 b, s8 *v, s32 c) {
@@ -227,7 +227,7 @@ void initialize_record_route_work(EnemyRec *e, EnemyPlace *t, s32 a, s32 b, s8 *
     pos[0] = e->pos[0];
     pos[1] = e->pos[1];
     pos[2] = e->pos[2];
-    t->unk10 = find_nearest_route_point_index_for_neighbor_filters_candidate(pos, v[1], v[2], v[0]);
+    t->unk10 = Route_FindNearestLinkPoint(pos, v[1], v[2], v[0]);
     t->unk16 = sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(pos, v[1], v[2], v[0], (s8)t->unk10);
     seed_record_route_work_timer((EnemySlot *)e, t);
     write_record_pose(e, pos, a, b, (s8)c);

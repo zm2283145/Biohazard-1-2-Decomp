@@ -108,6 +108,14 @@ extern MotRef D_006DD610[];
 extern MotRef D_006DD6F0[];
 extern MotRef D_006DD7B0[];
 extern MotRef D_006DD830[];
+extern Vec3 D_006DD8F8;
+extern Vec3 D_006DD8E8;
+extern Vec3 D_006DD8D8;
+extern Vec3 D_006DD8C8;
+extern u8 D_006DD1C0[];
+extern MotRef D_006DD7D0[];
+extern MotRef D_006DD690[];
+extern MotRef D_006DD630[];
 extern Vec3 D_006DD910[];
 extern f32 D_00239DD0;
 extern f32 D_0023AC8C;
@@ -121,13 +129,13 @@ void Char_StartMotion(DrawObjFull *o, s16 id, f32 a, f32 b);
 typedef void CharStartMotionRefFn(DrawObjFull *o, f32 a, f32 b, MotRef *m);
 extern CharStartMotionRefFn Char_StartMotionRef;
 void Char_BlendTwoMotions(DrawObjFull *o, void *ref1, void *ref2, f32 w);
-void Char_TakeHitByKind(DrawObjFull *o, u8 kind);
+void Char_TakeHitByKind(DrawObjFull *o, s32 kind);
 s32 Char_DropHeldItems(DrawObjFull *o, s32 a);
 void Char_PickEndAction(DrawObjFull *o, s32 step);
 void Char_KnockDown(DrawObjFull *o);
 void *Char_Get(u8 type, u8 n);
 s32 Char_IsInFrontOf(DrawObjFull *o, DrawObjFull *p, s8 how);
-s32 Enemy_SavesActionInSet();
+u8 Enemy_SavesActionInSet(Thing *t);
 void serialize_actor_state_message_candidate(DrawObjFull *o, u8 kind);
 void or_primary_animation_track_flags_82(DrawObjFull *o);
 void activate_actor_animation_track_banks(DrawObjFull *o);
@@ -142,5 +150,29 @@ f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 typedef struct SndOwner SndOwner;
 void attach_contact_descriptor_from_three_banks_to_owner_packet(SndOwner *owner, s32 id, u8 table);
 void spawn_effect41_at_actor_node_xz_and_actor_height_candidate(DrawObjFull *o);
+
+void play_footstep_sound(DrawObjFull *o, s32 kind);
+
+
+typedef struct {
+    u8 pad0[ENM(0xBF8)];
+    s16 interest[2][10];
+    u8 playerSight;
+    u8 npcSight;
+} EnemyRankInterestView;
+
+typedef struct {
+    f32 world[4][4];
+    f32 local[4][4];
+} GrabBoneMtxPair;
+
+typedef struct {
+    u8 pad0[0x820];
+    GrabBoneMtxPair *bones[32];
+} GrabModelBones;
+
+extern MotRef D_006DD4E0[];
+extern MotRef D_006DD710[];
+extern MotRef D_006DD760[];
 
 #endif

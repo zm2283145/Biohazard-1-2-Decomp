@@ -112,6 +112,18 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Caterpillar_ChooseNext` | Picks what to do next (Caterpillar_ChooseMoveStep) and resets two of its pointers and its four floats to their starting values |
 
+### [caterpillar_chase_f2.c](caterpillar_chase_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `show_itself` |  |
+| `start_crawl_motion` | Starts the motion it chases with, or goes on with it |
+| `stop_crawling` | Comes to rest, out of reach of hits |
+| `next_route_node` | Goes on to the next node of the route to its target |
+| `measure_goal_distance` | How far it is from the next place of its route, on the floor |
+
 ### [caterpillar_crawl_along_route_f1.c](caterpillar_crawl_along_route_f1.c)
 
 **File 1 only.**
@@ -138,6 +150,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Caterpillar_Init` | Action 0 |
 
+### [caterpillar_long_crawl_f2.c](caterpillar_long_crawl_f2.c)
+
+**File 2 only.**
+
 ### [caterpillar_saved_pose_f2.c](caterpillar_saved_pose_f2.c)
 
 **File 2 only.**
@@ -146,6 +162,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Caterpillar_SetGoalToNearestNode` | When node is positive and we have authority over the actor, looks up the group 2 route node nearest to it, keeps the node and its position as the actor's goal ... |
 | `Caterpillar_MeasureSavedPoseDistance` | When the saved action is 1 or 5, measures how far the actor is from its saved place and heading; returns 1 within 500 units and notes whether it is more than ... |
+
+### [caterpillar_tilt_f2.c](caterpillar_tilt_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Caterpillar_TiltToFloor` | Tilts and bends the caterpillar's body to match the floor slope ahead and behind it |
 
 ### [caterpillar_wait_and_hurt_f2.c](caterpillar_wait_and_hurt_f2.c)
 

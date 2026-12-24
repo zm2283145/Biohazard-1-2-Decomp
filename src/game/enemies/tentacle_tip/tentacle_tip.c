@@ -32,7 +32,7 @@ void choose_variant_f_target_action_or_turn_from_relationship_candidate(Thing *t
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 void set_variant_f_action_state_and_initialize_counters_candidate(Thing *t, s32 act, s32 step);
 s16 Enemy_RandomWaitFrames(void);
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 p);
+s16 Enemy_ScaleDifficultyWait(Thing *t, u8 p);
 void initialize_variant_f_turn_or_effect_nibble_phase_byte_candidate(Thing *t);
 
 /* Action 1: keeps track of the players, looks for a target in steps 3 to 6, makes sure it is visible at full size
@@ -223,7 +223,7 @@ void func_005B7E40(Thing *t) {
         break;
     case 5:
         if (t->act[1] == 8) {
-            t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
+            t->timer1 = Enemy_ScaleDifficultyWait(
                 t, t->unkC2A);
         }
         break;

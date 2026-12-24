@@ -74,7 +74,7 @@ void Zombie_SetWait();
 void Enemy_SetEventCode(Thing *t, s32 a);
 void Enemy_EnterState(Thing *t, s32 act, s32 step);
 s32 Enemy_IsRunByThisMachine(Thing *t);
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 a);
+s16 Enemy_ScaleDifficultyWait(Thing *t, u8 a);
 u16 random_number(s32 n);
 extern f32 kTwoPi;
 extern u8 D_0071A054[];
@@ -250,7 +250,7 @@ void Zombie_LieDowned(Thing *t) {
         break;
     case 6:
         t->act[2] = 1;
-        t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(t, t->unkC2A);
+        t->timer1 = Enemy_ScaleDifficultyWait(t, t->unkC2A);
         t->timer0 = (random_number(1) % 120 + 0x3C) / gFrameStep;
         Zombie_SetMotionBlend(t, 0x32, 0);
         t->posture = 2;

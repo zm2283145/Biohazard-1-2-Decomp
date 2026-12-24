@@ -9,7 +9,7 @@ typedef struct CharActor CharActor;
 typedef void (*EnemyMotionEvent)(Thing *t, f32 speed);
 
 void func_00625FE0(MotionActor *t, f32 speed);
-void func_00664A90(Thing *t, f32 speed);
+void Zombie_PlayMotionEvents(Thing *t, f32 speed);
 void func_00625620(MotionActor *t, f32 speed);
 void dispatch_motion66_audio_with_520_duplicate_marker_candidate(Thing *t, f32 speed);
 void request_sound_crossings_for_fourteen_primary_clip_ids_candidate(MotionActor *t, f32 speed);
@@ -22,7 +22,7 @@ void func_0065BE00(MotionActor *t, f32 speed);
 void dispatch_motion66_68_6e_6f_c8_c9_ca_d2_d3_d4_crossing_events_candidate(MotionActor *t, f32 speed);
 void dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate(MotionActor *t, f32 speed);
 void func_005E05A0(MotionActor *t, f32 speed);
-void func_005F56B0(Thing *t, f32 speed);
+void GammaHunter_PlayMotionEvents(Thing *t, f32 speed);
 void func_0065B730(MotionActor *t, f32 speed);
 void dispatch_actor_61c3e0_secondary_motion_sound_crossings_candidate(MotionActor *t, f32 speed);
 void Enemy32_PlayMotionEvents(MotionActor *t, f32 speed);

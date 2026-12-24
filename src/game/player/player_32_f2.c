@@ -1202,7 +1202,7 @@ extern ThingVec4 D_007202E0;
 extern ThingVec4 D_007202F0;
 extern f32 D_249148;
 
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(ActorF2 *a, u8 kind);
+s16 Enemy_ScaleDifficultyWait(ActorF2 *a, u8 kind);
 void f2_func_0065B660(void *obj);
 void RoomCamera_ReleaseForced(void);
 void close_status_menu(void);
@@ -1219,7 +1219,7 @@ void func_00562600(ActorF2 *a) {
     } else if (a->act[0] == 3 && a->act[1] == 0) {
         a->act[3] = (u16)random_number(1) % 3;
     } else if (a->act[0] == 4 && a->act[1] == 0) {
-        a->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(a, a->unkC47);
+        a->timer1 = Enemy_ScaleDifficultyWait(a, a->unkC47);
     }
 }
 

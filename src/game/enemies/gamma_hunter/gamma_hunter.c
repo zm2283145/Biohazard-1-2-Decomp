@@ -291,7 +291,7 @@ void GammaHunter_SetStepTimers(Thing *t) {
     case 4:
         if (t->act[1] == 0 || t->act[1] == 3 || t->act[1] == 6) {
             if (t->hp > 0) {
-                t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
+                t->timer1 = Enemy_ScaleDifficultyWait(
                     t, t->unkC2A);
             } else {
                 t->timer1 = -1;

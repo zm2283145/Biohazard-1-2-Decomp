@@ -4,6 +4,7 @@
 #include "common.h"
 #include "enemy_motion.h"
 #include "thing.h"
+#include "object.h"
 #include "gamedecl.h"
 
 typedef struct {
@@ -20,9 +21,9 @@ extern u8 D_006F79E0[];
 
 void configure_actor_animation_track_candidate(Thing *t, MotionSet *ms, s32 frame, u16 layer, f32 start, f32 blend);
 s32 test_current_session_mode_equals_one_candidate(Thing *t);
-void func_00604870(Thing *t, f32 c, s32 a, f32 d, s32 b);
+void Enemy_ScoreAllTargets(Thing *t, f32 c, u32 a, f32 d, s32 b);
 
-/* Runs func_00604870, which works out how well t knows each player (unkBF8). Offline, a zombie (type 1) gets to know
+/* Runs Enemy_ScoreAllTargets, which works out how well t knows each player (unkBF8). Offline, a zombie (type 1) gets to know
    player unkC26 well (4000 or more) three times at most; after that it forgets the player each time.
    Both games. */
 void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b) {
@@ -32,36 +33,41 @@ void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b) {
             if (D_0023BF84[t->targetIndex] >= 3) {
                 t->interest[0][t->targetIndex] = 0;
             } else {
-                func_00604870(t, c, a, d, b);
+                Enemy_ScoreAllTargets(t, c, a, d, b);
                 if (t->interest[0][t->targetIndex] >= 4000) {
                     D_0023BF84[t->targetIndex]++;
                 }
             }
             break;
         default:
-            func_00604870(t, c, a, d, b);
+            Enemy_ScoreAllTargets(t, c, a, d, b);
             break;
         }
     } else {
-        func_00604870(t, c, a, d, b);
+        Enemy_ScoreAllTargets(t, c, a, d, b);
     }
 }
 
-#ifdef NON_MATCHING   /* 7 of 77 instructions differ: the two factors' float registers (f1 and f2) are swapped */
-/* One of kind's eight waits at random, by the difficulty (D_006F7740, in seconds), scaled by the percentage the
-   weapon that hit t has in D_006F79E0, in game frames (at least 1).
+/* Picks one of kind's eight waits at random by difficulty, scaled by the hit-weapon percentage, in game frames.
    Both games. */
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 kind) {
+s16 Enemy_ScaleDifficultyWait(Thing *t, u8 kind) {
     u16 r = random_number(1) & 7;
-    s16 n = (s16)(s32)(D_006F7740[gGameDifficulty[0] & 3][kind][r] * 60.0f * (D_006F79E0[t->parts2[2]] / 100.0f));
+    f32 b;
+    f32 a;
+    s16 n;
 
+    a = D_006F7740[gGameDifficulty[0] & 3][kind][r];
+    a *= 60.0f;
+    b = D_006F79E0[t->parts2[2]];
+    b /= 100.0f;
+    a *= b;
+    n = a;
     n /= gFrameStep;
     if (n == 0) {
         n = 1;
     }
     return n;
 }
-#endif
 
 /* One of kind's eight frame counts (D_006F7840) at random, in game frames (at least 1).
    Both games. */
@@ -104,3 +110,93 @@ void initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_c
         }
     }
 }
+
+#ifdef VERSION_F1
+
+typedef struct { u8 pad[0x820]; Mat44 *bones[1]; } EnemyBoneModelView;
+extern s16 D_0023BF04;
+extern s16 D_0023BF08;
+extern s16 D_0070F540[2][10];
+extern DrawObjFull gPlayers[];
+extern Npc gNpcPool[];
+u8 Char_IsOutOfGame(void *o, s32 a);
+f32 Thing_MeasurePlayerDistance(Thing *t, s8 p);
+f32 Thing_MeasureNpcDistance(Thing *t, s8 n);
+void Enemy_DecayInterest(Thing *t, u32 dist, u8 kind, u8 group, u8 slot);
+void Enemy_ScoreTargetInView(Thing *t, Thing *target, f32 c, u32 a, f32 d, f32 *bonePos, u8 group, u8 slot);
+
+void Enemy_ScoreAllTargets(Thing *t, f32 c, u32 a, f32 d, s32 b) {
+    s8 i;
+    s8 j;
+    Mat44 boneMtx;
+    f32 bonePos[3];
+    DrawObjFull *p;
+
+    if ((u8)t->scripted == 1 || a == 0) {
+        return;
+    }
+    if (t->enemyFlags & 0x20) {
+        if (--t->unkC30 >= 0) {
+            for (i = 0; i < 4; i++) {
+                t->interest[0][i] = 0;
+            }
+            for (i = 0; i < 10; i++) {
+                t->interest[1][i] = 0;
+            }
+            t->interest[0][t->targetIndex & 3] = 0x1FFF;
+            if (--t->unkC32 < 0) {
+                t->unkC32 = 0;
+            }
+            return;
+        }
+        t->enemyFlags &= ~0x20;
+        t->unkC30 = 0;
+    }
+    t->unkC32 = 0;
+    boneMtx = *((Mat44 **)((u8 *)t->model + 0x820))[(u8)b];
+    bonePos[0] = boneMtx.m[3][0];
+    D_0023BF08 = -1;
+    bonePos[1] = boneMtx.m[3][1];
+    bonePos[2] = boneMtx.m[3][2];
+    D_0023BF04 = 0x7FFF;
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 10; j++) {
+            D_0070F540[i][j] = 0;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        p = &gPlayers[i];
+        if (Char_IsOutOfGame(p, 0) || p->motionKind == 10 || (p->status & 8)) {
+            t->interest[0][i] = 0;
+        } else if (p->room != t->scenario || p->visible == 0) {
+            if ((u8)t->unkB9A != 0) {
+                Enemy_DecayInterest(t, (u32)Thing_MeasurePlayerDistance(t, i), t->unkC8A, 0, i);
+            } else {
+                t->interest[0][i] = 0;
+            }
+        } else {
+            Enemy_ScoreTargetInView(t, (Thing *)p, c, a, d, bonePos, 0, i);
+        }
+    }
+    if ((u8)t->unkBA4 != 0) {
+        for (i = 0; i < 10; i++) {
+            p = (DrawObjFull *)&gNpcPool[i];
+            if (p->active == 0 || (p->status & 0x80)) {
+                t->interest[1][i] = 0;
+            } else if (p->room != t->scenario || p->visible == 0) {
+                if ((u8)t->unkB9A != 0) {
+                    Enemy_DecayInterest(t, (u32)Thing_MeasureNpcDistance(t, i), t->unkC8A, 1, i);
+                } else {
+                    t->interest[1][i] = 0;
+                }
+            } else {
+                if (Char_IsOutOfGame(p, 0)) {
+                    return;
+                }
+                Enemy_ScoreTargetInView(t, (Thing *)p, c, a, d, bonePos, 1, i);
+            }
+        }
+    }
+}
+
+#endif

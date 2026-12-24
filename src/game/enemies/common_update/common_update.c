@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* BOTH GAMES | game > enemies > common update > common_update.c */
 /* What every enemy shares: holding on to a target, the knock-down counter, moving by a motion's step, unpacking
  * messages from other machines, and the per-type handler tables.
@@ -2461,6 +2462,1365 @@ void Char_StepPairedGrab26(DrawObjFull *o) {
         } else {
             *(PairedGrabVec3 *)o->pos = *(PairedGrabVec3 *)partner->pos;
             o->rot[1] = partner->rot[1];
+        }
+        break;
+    case 0xFF:
+        cg->hitOffTimer = gOptions.halfRate ? 30 : 60;
+        Coll_GetFloorHeight(o->pos, &floorKind, 3);
+        if (floorKind == 3) {
+            o->act[0] = 1;
+            o->act[1] = 0x4A;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        } else {
+            cg->grabLock = 0;
+            cg->hurtFlags &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+        }
+        break;
+    }
+}
+
+#endif
+
+#ifdef VERSION_F1
+/* Keeps the four highest player and NPC interest scores on an enemy and packs their slot and kind bits.
+   File 1 only. */
+void Enemy_PackInterestRows(Thing *t, u16 *out) {
+    EnemyRankInterestView *e = (EnemyRankInterestView *)t;
+    u16 score[4];
+    u16 group[4];
+    u16 slot[4];
+    s16 i;
+    s16 j;
+    s16 k;
+
+    for (i = 0; i < 4; i++) {
+        score[i] = 0;
+        group[i] = 0;
+        slot[i] = 0;
+    }
+    if (e->playerSight != 0) {
+        for (i = 0; i < 4; i++) {
+            if (e->interest[0][i] != 0) {
+                for (j = 0; j < 4; j++) {
+                    if (score[j] <= e->interest[0][i]) {
+                        for (k = 3; k > j; k--) {
+                            score[k] = score[k - 1];
+                            group[k] = group[k - 1];
+                            slot[k] = slot[k - 1];
+                        }
+                        score[j] = e->interest[0][i];
+                        group[j] = 0;
+                        slot[j] = i;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if (e->npcSight != 0) {
+        for (i = 0; i < 10; i++) {
+            if (e->interest[1][i] != 0) {
+                for (j = 0; j < 4; j++) {
+                    if (score[j] <= e->interest[1][i]) {
+                        for (k = 3; k > j; k--) {
+                            score[k] = score[k - 1];
+                            group[k] = group[k - 1];
+                            slot[k] = slot[k - 1];
+                        }
+                        score[j] = e->interest[1][i];
+                        group[j] = 1;
+                        slot[j] = i;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    for (i = 0; i < 10; i++) {
+        e->interest[0][i] = 0;
+        e->interest[1][i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        if (score[i] != 0) {
+            e->interest[group[i]][slot[i]] = (u16)(score[i] & 0xFFFF) & 0x1FF0;
+            score[i] &= 0x1FF0;
+            score[i] |= slot[i];
+            group[i] <<= 13;
+            score[i] |= group[i];
+            *out = score[i];
+        }
+        out++;
+    }
+}
+
+
+/* Action 5, paired grab step 2: faces the grabber through signal 0x62, takes hits 8 and 9, and releases on 0x63.
+   File 1 only. */
+void Char_StepPairedGrab2(DrawObjFull *o) {
+    CharPairedGrabView *cg = (CharPairedGrabView *)o;
+    Thing *partner = NULL;
+    u8 prevStep = o->act[2];
+
+    cg->moveFlags |= 0xC;
+    cg->hitOffTimer = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        cg->grabLock = 0;
+        cg->hurtFlags &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+    if (o->act[2] != 0) {
+        partner = &gEnemyPool[gEnemySets[cg->grabEnemySet].obj];
+        if (partner == NULL) {
+            o->act[2] = 0xFF;
+        }
+        if (!Enemy_SavesActionInSet(partner) || cg->grabSignal == 6) {
+            switch (o->act[2]) {
+            case 11:
+                break;
+            default:
+                o->act[2] = 0xFF;
+                break;
+            }
+        }
+        if (o->type == 0 && ((EnemyGrabSlotView *)partner)->targetSlot != o->kind) {
+            o->act[2] = 0xFF;
+        }
+    }
+    if (o->act[2] != prevStep) {
+        serialize_actor_state_message_candidate(o, 1);
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        cg->grabLock = 0xB0;
+        cg->grabInitFlag = 1;
+        Char_SaveStart(o);
+        cg->grabTimer = 0;
+        cg->grabSignal = 0;
+        cg->grabSubFlag = 0;
+        partner = Char_Get(cg->grabReqType, cg->grabReqSlot);
+        if (partner == NULL) {
+            cg->grabLock = 0;
+            cg->hurtFlags &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+            return;
+        }
+        cg->grabPartner = partner;
+        cg->grabEnemySet = ((CharPairedGrabView *)partner)->charId;
+        ((CharPairedGrabView *)partner)->grabActive = 1;
+        ((CharPairedGrabView *)partner)->grabSignal = 1;
+        ((CharPairedGrabView *)partner)->grabEnemySet = o->kind;
+        ((CharPairedGrabView *)partner)->grabPartner = o;
+        ((CharPairedGrabView *)partner)->partnerOfs.v[0] = 0.0f;
+        ((CharPairedGrabView *)partner)->partnerOfs.v[1] = 0.0f;
+        ((CharPairedGrabView *)partner)->partnerOfs.v[2] = 0.0f;
+        o->act[3] = Char_IsInFrontOf(o, (DrawObjFull *)partner, 0) != 0;
+        o->rot[1] = func_00346C50(o->pos, partner->pos);
+        ((CharPairedGrabView *)partner)->grabDir = o->act[3];
+        ((CharPairedGrabView *)partner)->grabResponseKind = 2;
+        o->timer0 = gOptions.halfRate ? 30 : 60;
+        cg->vel[0] = 0.0f;
+        cg->vel[1] = 0.0f;
+        cg->vel[2] = 0.0f;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotion(o, 0x2051, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 1:
+        o->rot[1] = func_00346C50(o->pos, partner->pos);
+        if (cg->grabSignal == 0x62) {
+            o->act[2]++;
+            cg->grabSignal = 0;
+            Char_StartMotionRef(o, 0.0f, 0.0f, &D_006DD340[cg->sex * 5]);
+            activate_actor_animation_track_banks(o);
+        } else {
+            tick_actor_animation_tracks_candidate(o, 1.0f);
+            cg->vel[0] = 0.0f;
+            cg->vel[1] = 0.0f;
+            cg->vel[2] = 0.0f;
+        }
+        break;
+    case 2:
+        o->rot[1] = func_00346C50(o->pos, partner->pos);
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[2]++;
+        }
+        break;
+    case 3:
+        o->act[2]++;
+        Char_StartMotionRef(o, 0.0f, 0.0f, &D_006DD340[cg->sex * 5 + 1]);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 4:
+        o->act[2]++;
+        Char_TakeHitByKind(o, 8);
+        tick_actor_animation_tracks_candidate(o, 1.0f);
+        break;
+    case 5:
+        if (cg->grabSignal == 0x63) {
+            cg->grabSignal = 0;
+            o->act[2] = 10;
+        }
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 2) {
+            Char_TakeHitByKind(o, 9);
+        }
+        break;
+    case 10:
+        o->act[2]++;
+        ((CharPairedGrabView *)partner)->grabSignal = 4;
+        Char_StartMotionRef(o, 0.0f, 0.0f, &D_006DD340[cg->sex * 5 + 3]);
+        break;
+    case 11:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[2] = 0xFF;
+        }
+        break;
+    case 0xFF:
+        cg->hitOffTimer = gOptions.halfRate ? 30 : 60;
+        cg->grabLock = 0;
+        cg->hurtFlags &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 15.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+    if (partner != NULL) {
+        ((CharPairedGrabView *)partner)->partnerOfs = cg->grabExportOfs;
+    }
+}
+
+/* Action 5, Neptune shark grab: turns toward the shark, eases along its jaw bone, and releases or dies.
+   File 1 only. */
+void Char_HeldByNeptune(DrawObjFull *o) {
+    CharPairedGrabView *cg = (CharPairedGrabView *)o;
+    Thing *partner = NULL;
+    u8 prevStep = o->act[2];
+
+    cg->moveFlags |= 0xC;
+    cg->hitOffTimer = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        cg->grabLock = 0;
+        cg->hurtFlags &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+    if (o->act[2] != 0) {
+        partner = &gEnemyPool[gEnemySets[cg->grabEnemySet].obj];
+        if (partner == NULL) {
+            o->act[2] = 0xFF;
+        }
+        if (o->type == 0 && ((EnemyGrabSlotView *)partner)->targetSlot != o->kind) {
+            o->act[2] = 0xFF;
+        }
+        if (!Enemy_SavesActionInSet(partner) || cg->grabSignal == 6) {
+            switch (o->act[2]) {
+            case 0:
+            case 1:
+                o->act[2] = 0xFF;
+                break;
+            case 3:
+            case 4:
+                if (cg->grabSignal != 0x63) {
+                    Char_KnockDown(o);
+                    return;
+                }
+                break;
+            }
+        }
+    }
+    if (o->act[2] != prevStep) {
+        serialize_actor_state_message_candidate(o, 1);
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        cg->grabLock = 0xB0;
+        cg->grabInitFlag = 1;
+        Char_SaveStart(o);
+        cg->grabTimer = 0;
+        cg->grabSignal = 0;
+        cg->grabSubFlag = 0;
+        o->timer1 = gOptions.halfRate ? 5 : 10;
+        cg->easeStepYaw = (s16)((u16)(partner->rot[1] + 0x8000) - (u16)o->rot[1]) / o->timer1;
+        partner = Char_Get(cg->grabReqType, cg->grabReqSlot);
+        if (partner == NULL) {
+            cg->grabLock = 0;
+            cg->hurtFlags &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+            return;
+        }
+        cg->grabPartner = partner;
+        cg->grabEnemySet = ((CharPairedGrabView *)partner)->charId;
+        ((CharPairedGrabView *)partner)->grabActive = 1;
+        ((CharPairedGrabView *)partner)->grabSignal = 1;
+        ((CharPairedGrabView *)partner)->grabEnemySet = o->kind;
+        ((CharPairedGrabView *)partner)->grabPartner = o;
+        ((CharPairedGrabView *)partner)->grabResponseKind = 4;
+        ((CharPairedGrabView *)partner)->partnerOfs.v[0] = 0.0f;
+        ((CharPairedGrabView *)partner)->partnerOfs.v[1] = 0.0f;
+        ((CharPairedGrabView *)partner)->partnerOfs.v[2] = 0.0f;
+        o->timer2 = gOptions.halfRate ? 8 : 16;
+        cg->vel[0] = 0.0f;
+        cg->vel[1] = 0.0f;
+        cg->vel[2] = 0.0f;
+        break;
+    case 1:
+        if (o->timer2-- == 0) {
+            o->act[2]++;
+            o->rot[1] = partner->rot[1] + 0x8000;
+            or_primary_animation_track_flags_82(o);
+            Char_StartMotionRef(o, 0.0f, 10.0f, &D_006DD4E0[cg->sex * 5]);
+        } else if (o->timer1 != 0) {
+            o->timer1--;
+            o->rot[1] += cg->easeStepYaw;
+            if (o->timer1 == 0) {
+                o->rot[1] = partner->rot[1] + 0x8000;
+            }
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(o, 1.0f);
+        if (cg->grabSignal == 0x62 || (o->motionTracks[0].event & 0x40)) {
+            cg->grabSignal = 0;
+            o->act[2]++;
+            o->timer0 = 0;
+            or_primary_animation_track_flags_82(o);
+            Char_StartMotionRef(o, 0.0f, 10.0f, &D_006DD4E0[cg->sex * 5 + 1]);
+            activate_actor_animation_track_banks(o);
+        }
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 2) {
+            Char_TakeHitByKind(o, 0x12);
+            o->act[2]++;
+        }
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 2) {
+            Char_TakeHitByKind(o, 0x13);
+        }
+        if (o->hp < 2) {
+            o->act[2] = 9;
+        } else if (cg->grabSignal == 0x63) {
+            cg->grabSignal = 0;
+            o->act[2]++;
+        }
+        break;
+    case 5:
+        o->act[2]++;
+        ((CharPairedGrabView *)partner)->grabSignal = 4;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, -8.0f, &D_006DD4E0[cg->sex * 5 + 3]);
+        break;
+    case 6:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[2] = 0xFF;
+        }
+        break;
+    case 7:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, -8.0f, &D_006DD4E0[cg->sex * 5 + 4]);
+        ((CharPairedGrabView *)partner)->grabSignal = 5;
+        break;
+    case 8:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[2] = 0xFF;
+        }
+        break;
+    case 9:
+        o->act[2]++;
+        cg->hp = 0;
+        ((CharPairedGrabView *)partner)->grabSignal = 4;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 10.0f, &D_006DD4E0[cg->sex * 5 + 2]);
+        break;
+    case 10:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            cg->netStatusFlags &= ~0x40000;
+            if (o->type == 1) {
+                Char_DropHeldItems(o, 0);
+                cg->grabLock = 0xA0;
+                o->act[0] = 4;
+                o->act[1] = 0;
+                o->act[2] = 10;
+                o->act[3] = 0;
+                Char_SaveStart(o);
+                serialize_actor_state_message_candidate(o, 1);
+            } else {
+                Char_PickEndAction(o, 10);
+            }
+        }
+        break;
+    case 0xFF:
+        cg->hitOffTimer = gOptions.halfRate ? 30 : 60;
+        cg->grabLock = 0;
+        cg->hurtFlags &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+    if (partner != NULL) {
+        ((CharPairedGrabView *)partner)->partnerOfs = ((CharPairedGrabView *)o)->grabExportOfs;
+    }
+}
+
+
+/* Action 5, pattern bite grab: steps through D_006DD1C0 bite motions and releases on signal 0x63.
+   File 1 only. */
+void Char_BittenByPattern(DrawObjFull *o) {
+    CharPairedGrabView *cg = (CharPairedGrabView *)o;
+    Thing *partner = NULL;
+    u8 prevStep = o->act[2];
+
+    cg->moveFlags |= 0xC;
+    cg->hitOffTimer = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        cg->grabLock = 0;
+        cg->hurtFlags &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+    if (o->act[2] != 0) {
+        partner = &gEnemyPool[gEnemySets[cg->grabEnemySet].obj];
+        if (partner == NULL) {
+            o->act[2] = 0xFF;
+        }
+        if (!Enemy_SavesActionInSet(partner) || cg->grabSignal == 6) {
+            switch (o->act[2]) {
+            case 1:
+                if (is_session_offline() == 1) {
+                    o->act[2] = 0xFF;
+                }
+                break;
+            case 11:
+                break;
+            default:
+                o->act[2] = 0xFF;
+                break;
+            }
+        }
+        if (o->type == 0 && ((EnemyGrabSlotView *)partner)->targetSlot != o->kind) {
+            if (o->act[2] > 1) {
+                o->act[2] = 0xFF;
+            }
+        }
+    }
+    if (o->act[2] != prevStep) {
+        serialize_actor_state_message_candidate(o, 1);
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        cg->grabLock = 0xB0;
+        cg->grabInitFlag = 1;
+        Char_SaveStart(o);
+        cg->grabTimer = 0;
+        cg->grabSignal = 0;
+        cg->grabSubFlag = 0;
+        partner = Char_Get(cg->grabReqType, cg->grabReqSlot);
+        if (partner == NULL) {
+            cg->grabLock = 0;
+            cg->hurtFlags &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+            return;
+        }
+        cg->grabPartner = partner;
+        cg->grabEnemySet = ((CharPairedGrabView *)partner)->charId;
+        ((CharPairedGrabView *)partner)->grabActive = 1;
+        ((CharPairedGrabView *)partner)->grabSignal = 1;
+        ((CharPairedGrabView *)partner)->grabEnemySet = o->kind;
+        ((CharPairedGrabView *)partner)->grabPartner = o;
+        ((CharPairedGrabView *)partner)->partnerOfs.v[0] = 0.0f;
+        ((CharPairedGrabView *)partner)->partnerOfs.v[1] = 0.0f;
+        ((CharPairedGrabView *)partner)->partnerOfs.v[2] = 0.0f;
+        o->act[3] = Char_IsInFrontOf(o, (DrawObjFull *)partner, 0) != 0;
+        o->rot[1] = func_00346C50(o->pos, partner->pos) + (o->act[3] ? 0x8000 : 0);
+        ((CharPairedGrabView *)partner)->grabDir = o->act[3];
+        ((CharPairedGrabView *)partner)->grabResponseKind = 0x14;
+        o->timer0 = gOptions.halfRate ? 30 : 60;
+        cg->vel[0] = 0.0f;
+        cg->vel[1] = 0.0f;
+        cg->vel[2] = 0.0f;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotion(o, 0x2051, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 1:
+        o->rot[1] = func_00346C50(o->pos, partner->pos) + (o->act[3] ? 0x8000 : 0);
+        if (o->timer0 == 0) {
+            o->act[2] = 0xFF;
+            break;
+        }
+        o->timer0--;
+        if (cg->grabSignal == 0x62) {
+            o->act[2]++;
+            cg->grabSignal = 0;
+            if (o->act[3] == 0) {
+                Char_StartMotionRef(o, 0.0f, 10.0f, &D_006DD710[cg->sex * 5]);
+            } else {
+                Char_StartMotionRef(o, 0.0f, 10.0f, &D_006DD760[cg->sex * 5]);
+            }
+            activate_actor_animation_track_banks(o);
+        } else {
+            tick_actor_animation_tracks_candidate(o, 1.0f);
+            cg->vel[0] = 0.0f;
+            cg->vel[1] = 0.0f;
+            cg->vel[2] = 0.0f;
+        }
+        break;
+    case 2:
+        o->rot[1] = func_00346C50(o->pos, partner->pos) + (o->act[3] ? 0x8000 : 0);
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[2]++;
+            o->timer1 = D_006DD1C0[0];
+            o->timer2 = 1;
+        }
+        break;
+    case 3:
+    case 5:
+        o->act[2]++;
+        if (o->act[3] == 0) {
+            Char_StartMotionRef(o, 0.0f, 0.0f, &D_006DD710[(D_006DD1C0[o->timer2] ? 2 : 1) + cg->sex * 5]);
+        } else {
+            Char_StartMotionRef(o, 0.0f, 0.0f, &D_006DD760[(D_006DD1C0[o->timer2] ? 2 : 1) + cg->sex * 5]);
+        }
+        activate_actor_animation_track_banks(o);
+        break;
+    case 4:
+        o->act[2] = 6;
+        Char_TakeHitByKind(o, o->act[3] ? 0x26 : 0x24);
+    case 6:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->timer2++;
+            o->act[2] = 5;
+            Char_TakeHitByKind(o, o->act[3] ? 0x27 : 0x25);
+        }
+        if (o->hp < 2) {
+            o->act[2] = 10;
+        }
+        if (cg->grabSignal == 0x63) {
+            cg->grabSignal = 0;
+            o->act[2] = 10;
+        }
+        if (is_session_submode_1_or_2() == 1) {
+            switch (o->act[2]) {
+            case 10:
+                if (o->type == 1) {
+                    cg->netStatusFlags |= 0x10000000;
+                    serialize_actor_state_message_candidate(o, 1);
+                    cg->netStatusFlags &= ~0x10000000;
+                } else {
+                    serialize_actor_state_message_candidate(o, 1);
+                }
+                break;
+            }
+        }
+        break;
+    case 10:
+        o->act[2]++;
+        ((CharPairedGrabView *)partner)->grabSignal = 4;
+        if (o->act[3] == 0) {
+            Char_StartMotionRef(o, 0.0f, 10.0f, &D_006DD710[cg->sex * 5 + 3]);
+        } else {
+            Char_StartMotionRef(o, 0.0f, 10.0f, &D_006DD760[cg->sex * 5 + 3]);
+        }
+        break;
+    case 11:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[2] = 0xFF;
+        }
+        break;
+    case 0xFF:
+        cg->hitOffTimer = gOptions.halfRate ? 30 : 60;
+        cg->grabLock = 0;
+        cg->hurtFlags &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 15.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+    if (partner != NULL) {
+        ((CharPairedGrabView *)partner)->partnerOfs = ((CharPairedGrabView *)o)->grabExportOfs;
+    }
+}
+
+
+/* Action 5, dog pin grab: plays front or back pin motions and escapes, kicks off, or dies.
+   File 1 only. */
+void Char_HeldByDog(DrawObjFull *o) {
+    CharPairedGrabView *cg = (CharPairedGrabView *)o;
+    Thing *partner = NULL;
+    u8 prevStep = o->act[2];
+    s32 bad;
+    CharPairedGrabView *grabber;
+
+    cg->moveFlags |= 0xC;
+    cg->hitOffTimer = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        cg->grabLock = 0;
+        cg->hurtFlags &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+    if (o->act[2] != 0) {
+        partner = &gEnemyPool[gEnemySets[cg->grabEnemySet].obj];
+        bad = 0;
+        if (partner == NULL) {
+            bad = 1;
+        } else {
+            if (partner->active == 0) {
+                bad = 1;
+            }
+            if (!Enemy_SavesActionInSet(partner) || cg->grabSignal == 6) {
+                bad = 1;
+            }
+            if (o->type == 0 && ((EnemyGrabSlotView *)partner)->targetSlot != o->kind && o->act[2] > 1) {
+                bad = 1;
+            }
+        }
+        if (bad) {
+            switch (o->act[2]) {
+            case 2:
+                o->act[2] = 0xFF;
+                break;
+            case 4:
+                if ((cg->sex == 0 && o->motionTracks[0].motion == 1) ||
+                    (cg->sex == 1 && o->motionTracks[0].motion == 0x33)) {
+                    o->act[0] = 3;
+                    o->act[1] = 0x10;
+                    o->act[2] = 0;
+                    o->act[3] = 0;
+                    Char_SaveStart(o);
+                    serialize_actor_state_message_candidate(o, 1);
+                    return;
+                }
+                break;
+            }
+        }
+    }
+    if (o->act[2] != prevStep) {
+        serialize_actor_state_message_candidate(o, 1);
+    }
+    switch (o->act[2]) {
+    default:
+        return;
+    case 0:
+        o->act[2]++;
+        cg->grabLock = 0xB0;
+        cg->grabInitFlag = 1;
+        Char_SaveStart(o);
+        cg->grabTimer = 0;
+        cg->grabSignal = 0;
+        cg->grabSubFlag = 0;
+        grabber = (CharPairedGrabView *)Char_Get(cg->grabReqType, cg->grabReqSlot);
+        if (grabber == NULL) {
+            cg->grabLock = 0;
+            cg->hurtFlags &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+            break;
+        }
+        cg->grabPartner = grabber;
+        cg->grabEnemySet = grabber->charId;
+        grabber->grabActive = 1;
+        grabber->grabSignal = 1;
+        grabber->grabEnemySet = o->kind;
+        grabber->grabPartner = o;
+        grabber->grabResponseKind = 10;
+        cg->vel[0] = 0.0f;
+        cg->vel[1] = 0.0f;
+        cg->vel[2] = 0.0f;
+        break;
+    case 1:
+        o->act[2]++;
+    case 2:
+        o->act[2]++;
+        o->timer1 = 0;
+        o->timer2 = 0;
+        or_primary_animation_track_flags_82(o);
+        o->act[3] = Char_IsInFrontOf(o, (DrawObjFull *)partner, 0) != 0;
+        o->rot[1] = partner->rot[1] + (o->act[3] ? 0 : 0x8000);
+        Char_StartMotionRef(o, 0.0f, 10.0f, &D_006DD7D0[(u8)(o->act[3] ? 5 : 0) + cg->sex * 6]);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
+            if (o->act[3] == 0) {
+                Char_StartMotionRef(o, 0.0f, 10.0f, &D_006DD7D0[cg->sex * 6 + 1]);
+            } else {
+                o->rot[1] += 0x8000;
+                Char_StartMotionRef(o, 0.0f, 0.0f, &D_006DD7D0[cg->sex * 6 + 1]);
+            }
+            activate_actor_animation_track_banks(o);
+            o->act[2]++;
+            Char_TakeHitByKind(o, 0x1A);
+        }
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 2) {
+            Char_TakeHitByKind(o, 0x1B);
+        }
+        if (o->hp == 1) {
+            cg->grabSignal = 0;
+            o->act[2] = 9;
+            Char_StartMotionRef(o, 0.0f, 10.0f, &D_006DD7D0[cg->sex * 6 + 3]);
+        } else if (cg->grabSignal == 0x63) {
+            cg->grabSignal = 0;
+            o->act[2]++;
+        }
+        break;
+    case 5:
+        if (partner != NULL) {
+            ((CharPairedGrabView *)partner)->grabSignal = 4;
+        }
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 10.0f, &D_006DD7D0[cg->sex * 6 + 2]);
+        o->act[2]++;
+        break;
+    case 6:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[2] = 0xFF;
+        }
+        break;
+    case 7:
+        o->act[2]++;
+        if (partner != NULL) {
+            ((CharPairedGrabView *)partner)->grabSignal = 5;
+        }
+        Char_StartMotionRef(o, 0.0f, 10.0f, &D_006DD7D0[cg->sex * 6 + 4]);
+        break;
+    case 8:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[2] = 0xFF;
+        }
+        break;
+    case 9:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[2]++;
+        }
+        break;
+    case 10:
+        cg->netStatusFlags &= ~0x40000;
+        o->hp = 0;
+        if (o->type == 1) {
+            Char_DropHeldItems(o, 0);
+            cg->grabLock = 0xA0;
+            o->act[0] = 4;
+            o->act[1] = 0;
+            o->act[2] = 10;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            serialize_actor_state_message_candidate(o, 1);
+        } else {
+            Char_PickEndAction(o, 10);
+        }
+        break;
+    case 0xFF:
+        cg->hitOffTimer = gOptions.halfRate ? 30 : 60;
+        cg->grabLock = 0;
+        cg->hurtFlags &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    }
+}
+
+
+/* Action 5, Gamma Hunter jaws grab: pulls the character into the jaws and swallows or drops them.
+   File 1 only. */
+void Char_HeldInJaws(DrawObjFull *o) {
+    CharPairedGrabView *cg = (CharPairedGrabView *)o;
+    Thing *partner = NULL;
+    u8 floorKind = 0;
+    u8 prevStep = o->act[2];
+    CharPairedGrabView *grabber;
+    s16 goalYaw;
+    Vec3 ofsA;
+    Vec3 ofsB;
+    f32 floorY;
+
+    cg->moveFlags |= 0x1F;
+    cg->hitOffTimer = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        cg->grabLock = 0;
+        cg->hurtFlags &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        return;
+    }
+    if (o->act[2] != 0) {
+        partner = &gEnemyPool[gEnemySets[cg->grabEnemySet].obj];
+        if (partner == NULL) {
+            o->act[2] = 0xFF;
+        }
+        if (o->type == 0 && ((EnemyGrabSlotView *)partner)->targetSlot != o->kind) {
+            switch (o->act[2]) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                o->act[2] = 0xFF;
+                break;
+            case 4:
+                o->act[2] = 5;
+                break;
+            }
+        }
+        if (!Enemy_SavesActionInSet(partner) || cg->grabSignal == 6) {
+            switch (o->act[2]) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+                o->act[2] = 5;
+                break;
+            }
+        }
+    }
+    if (o->act[2] >= 5) {
+        cg->moveFlags &= ~1;
+    }
+    if (o->act[2] != prevStep) {
+        serialize_actor_state_message_candidate(o, 1);
+    }
+    switch (o->act[2]) {
+    default:
+        return;
+    case 0:
+        o->act[2]++;
+        cg->grabLock = 0xB0;
+        cg->grabInitFlag = 1;
+        Char_SaveStart(o);
+        cg->grabTimer = 0;
+        cg->grabSignal = 0;
+        cg->grabSubFlag = 0;
+        grabber = (CharPairedGrabView *)Char_Get(cg->grabReqType, cg->grabReqSlot);
+        if (grabber == NULL) {
+            cg->grabLock = 0;
+            cg->hurtFlags &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+            break;
+        }
+        cg->grabPartner = grabber;
+        cg->grabEnemySet = grabber->charId;
+        grabber->grabActive = 1;
+        grabber->grabSignal = 1;
+        grabber->grabEnemySet = o->kind;
+        grabber->grabPartner = o;
+        grabber->grabResponseKind = 0x18;
+        goalYaw = ((Thing *)grabber)->rot[1] + 0x8000;
+        Angle_Ease(&o->rot[1], &o->rot[1], &goalYaw, 1.0f, 2.0f);
+        cg->vel[0] = 0.0f;
+        cg->vel[1] = 0.0f;
+        cg->vel[2] = 0.0f;
+        break;
+    case 1:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 10.0f, &D_006DD630[cg->sex * 6]);
+        goalYaw = partner->rot[1] + 0x8000;
+        Angle_Ease(&o->rot[1], &o->rot[1], &goalYaw, 1.0f, 2.0f);
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[2]++;
+        }
+        goalYaw = partner->rot[1] + 0x8000;
+        Angle_Ease(&o->rot[1], &o->rot[1], &goalYaw, 1.0f, 2.0f);
+        break;
+    case 3:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, -8.0f, &D_006DD630[cg->sex * 6 + 1]);
+        activate_actor_animation_track_banks(o);
+        o->rot[1] = partner->rot[1] + 0x8000;
+        ofsA = D_006DD8C8;
+        flvecApplyMat33_2(&ofsA.x, ((GrabModelBones *)partner->model)->bones[19]->world);
+        o->pos[0] = ofsA.x + ((GrabModelBones *)partner->model)->bones[19]->world[3][0];
+        o->pos[1] = ofsA.y + ((GrabModelBones *)partner->model)->bones[19]->world[3][1];
+        o->pos[2] = ofsA.z + ((GrabModelBones *)partner->model)->bones[19]->world[3][2];
+        o->pos[0] -= ((GrabModelBones *)o->model)->bones[2]->local[3][0];
+        o->pos[1] -= ((GrabModelBones *)o->model)->bones[2]->local[3][1];
+        o->pos[2] -= ((GrabModelBones *)o->model)->bones[2]->local[3][2];
+        Char_TakeHitByKind(o, 0x2A);
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 2) {
+            Char_TakeHitByKind(o, 0x2B);
+        }
+        if (cg->grabSignal == 0x63) {
+            cg->grabSignal = 0;
+            o->act[2] = 10;
+        } else {
+            ofsB = D_006DD8D8;
+            flvecApplyMat33_2(&ofsB.x, ((GrabModelBones *)partner->model)->bones[19]->world);
+            o->pos[0] = ofsB.x + ((GrabModelBones *)partner->model)->bones[19]->world[3][0];
+            o->pos[1] = ofsB.y + ((GrabModelBones *)partner->model)->bones[19]->world[3][1];
+            o->pos[2] = ofsB.z + ((GrabModelBones *)partner->model)->bones[19]->world[3][2];
+            o->pos[0] -= ((GrabModelBones *)o->model)->bones[2]->local[3][0];
+            o->pos[1] -= ((GrabModelBones *)o->model)->bones[2]->local[3][1];
+            o->pos[2] -= ((GrabModelBones *)o->model)->bones[2]->local[3][2];
+        }
+        break;
+    case 5:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 0.0f, &D_006DD630[cg->sex * 6 + 3]);
+        activate_actor_animation_track_banks(o);
+        if (partner != NULL) {
+            ((CharPairedGrabView *)partner)->grabSignal = 4;
+            o->rot[1] = partner->rot[1] + 0x8000;
+        }
+        break;
+    case 6:
+        tick_actor_animation_tracks_candidate(o, 1.0f);
+        floorKind = 0;
+        if (o->inWater != 0) {
+            floorY = Coll_GetFloorHeight(o->pos, &floorKind, 0xFF) - 0.1f;
+            if (floorKind == 2 || floorKind == 0) {
+                if (o->pos[1] + cg->vel[1] < floorY) {
+                    o->act[2]++;
+                    cg->vel[1] = 0.0f;
+                    o->pos[1] = floorY;
+                }
+            } else {
+                if (o->pos[1] + cg->vel[1] < o->waterY - 220.0f) {
+                    o->act[2] = 0x14;
+                    cg->vel[1] = 0.0f;
+                    o->pos[1] = o->waterY - 220.0f;
+                }
+                if (!(o->pos[1] <= o->waterY) && o->pos[1] + cg->vel[1] <= o->waterY) {
+                    play_footstep_sound(o, 2);
+                }
+            }
+        } else {
+            floorY = Coll_GetFloorHeight(o->pos, &floorKind, 0xFF) - 0.1f;
+            if (o->pos[1] + cg->vel[1] < floorY) {
+                o->act[2]++;
+                cg->vel[1] = 0.0f;
+                o->pos[1] = floorY;
+            }
+        }
+        break;
+    case 7:
+        o->act[2]++;
+        if (o->inWater == 0) {
+            spawn_effect41_at_actor_node_xz_and_actor_height_candidate(o);
+        }
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 0.0f, &D_006DD630[cg->sex * 6 + 4]);
+        break;
+    case 8:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[0] = 3;
+            o->act[1] = 0x10;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        }
+        break;
+    case 10:
+        o->act[2]++;
+        o->hp = 0;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 0.0f, &D_006DD630[cg->sex * 6 + 2]);
+        o->rot[1] = partner->rot[1] + 0x8000;
+        break;
+    case 11:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            cg->netStatusFlags |= 0x120;
+            Char_DropHeldItems(o, 0);
+            cg->grabLock = 0xA0;
+            o->act[0] = 4;
+            o->act[1] = 8;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            cg->netStatusFlags |= 0x1000;
+            serialize_actor_state_message_candidate(o, 1);
+            cg->vel[0] = 0.0f;
+            cg->vel[1] = 0.0f;
+            cg->vel[2] = 0.0f;
+        }
+        if (!(o->motionTracks[0].frame < 124.0f)) {
+            o->visible = 0;
+        }
+        break;
+    case 0x14:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, -32.0f, &D_006DD630[cg->sex * 6 + 5]);
+        break;
+    case 0x15:
+        if (o->motionTracks[0].event & 0x10) {
+            cg->vel[0] = 0.0f;
+            cg->vel[1] = 0.0f;
+            cg->vel[2] = 0.0f;
+            o->pushLocal[1] = 60.0f / (gOptions.halfRate ? 16.0f : 32.0f);
+        }
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[0] = 1;
+            o->act[1] = 0x4A;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        }
+        break;
+    case 0xFF:
+        cg->hitOffTimer = gOptions.halfRate ? 30 : 60;
+        Coll_GetFloorHeight(o->pos, &floorKind, 3);
+        if (floorKind == 3) {
+            o->act[0] = 1;
+            o->act[1] = 0x4A;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        } else {
+            cg->grabLock = 0;
+            cg->hurtFlags &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+        }
+        break;
+    }
+}
+
+
+/* Action 5, Gamma Hunter leaping jaws grab: catches the character mid-leap and swallows or drops them.
+   File 1 only. */
+void Char_HeldInLeapingJaws(DrawObjFull *o) {
+    CharPairedGrabView *cg = (CharPairedGrabView *)o;
+    Thing *partner = NULL;
+    u8 floorKind = 0;
+    u8 prevStep = o->act[2];
+    CharPairedGrabView *grabber;
+    s16 goalYaw;
+    Vec3 ofsA;
+    Vec3 ofsB;
+    f32 floorY;
+
+    cg->moveFlags |= 0x1F;
+    cg->hitOffTimer = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[0] = 1;
+        o->act[1] = 0x4A;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        return;
+    }
+    if (o->act[2] != 0) {
+        partner = &gEnemyPool[gEnemySets[cg->grabEnemySet].obj];
+        if (partner == NULL) {
+            o->act[2] = 0xFF;
+        }
+        if (o->type == 0 && ((EnemyGrabSlotView *)partner)->targetSlot != o->kind) {
+            switch (o->act[2]) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+                o->act[2] = 5;
+                break;
+            }
+        }
+        if (!Enemy_SavesActionInSet(partner) || cg->grabSignal == 6) {
+            switch (o->act[2]) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                o->act[2] = 0xFF;
+                break;
+            case 4:
+                o->act[2] = 5;
+                break;
+            }
+        }
+    }
+    if (o->act[2] >= 5) {
+        cg->moveFlags &= ~1;
+    }
+    if (o->act[2] != prevStep) {
+        serialize_actor_state_message_candidate(o, 1);
+    }
+    switch (o->act[2]) {
+    default:
+        return;
+    case 0:
+        o->act[2]++;
+        cg->grabLock = 0xB0;
+        cg->grabInitFlag = 1;
+        Char_SaveStart(o);
+        cg->grabTimer = 0;
+        cg->grabSignal = 0;
+        cg->grabSubFlag = 0;
+        grabber = (CharPairedGrabView *)Char_Get(cg->grabReqType, cg->grabReqSlot);
+        if (grabber == NULL) {
+            o->act[0] = 1;
+            o->act[1] = 0x4A;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            break;
+        }
+        cg->grabPartner = grabber;
+        cg->grabEnemySet = grabber->charId;
+        grabber->grabActive = 1;
+        grabber->grabSignal = 1;
+        grabber->grabEnemySet = o->kind;
+        grabber->grabPartner = o;
+        grabber->grabResponseKind = 0x19;
+        goalYaw = ((Thing *)grabber)->rot[1] + 0x8000;
+        Angle_Ease(&o->rot[1], &o->rot[1], &goalYaw, 1.0f, 2.0f);
+        cg->vel[0] = 0.0f;
+        cg->vel[1] = 0.0f;
+        cg->vel[2] = 0.0f;
+        break;
+    case 1:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 0.0f, &D_006DD690[cg->sex * 6]);
+        goalYaw = partner->rot[1] + 0x8000;
+        Angle_Ease(&o->rot[1], &o->rot[1], &goalYaw, 1.0f, 2.0f);
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[2]++;
+        }
+        goalYaw = partner->rot[1] + 0x8000;
+        Angle_Ease(&o->rot[1], &o->rot[1], &goalYaw, 1.0f, 2.0f);
+        break;
+    case 3:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, -8.0f, &D_006DD690[cg->sex * 6 + 1]);
+        activate_actor_animation_track_banks(o);
+        o->rot[1] = partner->rot[1] + 0x8000;
+        ofsA = D_006DD8E8;
+        flvecApplyMat33_2(&ofsA.x, ((GrabModelBones *)partner->model)->bones[19]->world);
+        o->pos[0] = ofsA.x + ((GrabModelBones *)partner->model)->bones[19]->world[3][0];
+        o->pos[1] = ofsA.y + ((GrabModelBones *)partner->model)->bones[19]->world[3][1];
+        o->pos[2] = ofsA.z + ((GrabModelBones *)partner->model)->bones[19]->world[3][2];
+        o->pos[0] -= ((GrabModelBones *)o->model)->bones[2]->local[3][0];
+        o->pos[1] -= ((GrabModelBones *)o->model)->bones[2]->local[3][1];
+        o->pos[2] -= ((GrabModelBones *)o->model)->bones[2]->local[3][2];
+        Char_TakeHitByKind(o, 0x2C);
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 2) {
+            Char_TakeHitByKind(o, 0x2D);
+        }
+        if (cg->grabSignal == 0x63) {
+            cg->grabSignal = 0;
+            o->act[2] = 10;
+        } else {
+            ofsB = D_006DD8F8;
+            flvecApplyMat33_2(&ofsB.x, ((GrabModelBones *)partner->model)->bones[19]->world);
+            o->pos[0] = ofsB.x + ((GrabModelBones *)partner->model)->bones[19]->world[3][0];
+            o->pos[1] = ofsB.y + ((GrabModelBones *)partner->model)->bones[19]->world[3][1];
+            o->pos[2] = ofsB.z + ((GrabModelBones *)partner->model)->bones[19]->world[3][2];
+            o->pos[0] -= ((GrabModelBones *)o->model)->bones[2]->local[3][0];
+            o->pos[1] -= ((GrabModelBones *)o->model)->bones[2]->local[3][1];
+            o->pos[2] -= ((GrabModelBones *)o->model)->bones[2]->local[3][2];
+        }
+        break;
+    case 5:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 0.0f, &D_006DD690[cg->sex * 6 + 3]);
+        activate_actor_animation_track_banks(o);
+        if (partner != NULL) {
+            ((CharPairedGrabView *)partner)->grabSignal = 4;
+            o->rot[1] = partner->rot[1] + 0x8000;
+        }
+        break;
+    case 6:
+        tick_actor_animation_tracks_candidate(o, 1.0f);
+        floorKind = 0;
+        if (o->inWater != 0) {
+            floorY = Coll_GetFloorHeight(o->pos, &floorKind, 0xFF) - 0.1f;
+            if (floorKind == 2 || floorKind == 0) {
+                if (o->pos[1] + cg->vel[1] < floorY) {
+                    o->act[2]++;
+                    cg->vel[1] = 0.0f;
+                    o->pos[1] = floorY;
+                }
+            } else {
+                if (o->pos[1] + cg->vel[1] < o->waterY - 220.0f) {
+                    o->act[2] = 0x14;
+                    cg->vel[1] = 0.0f;
+                    o->pos[1] = o->waterY - 220.0f;
+                }
+                if (!(o->pos[1] <= o->waterY) && o->pos[1] + cg->vel[1] <= o->waterY) {
+                    play_footstep_sound(o, 2);
+                }
+            }
+        } else {
+            floorY = Coll_GetFloorHeight(o->pos, &floorKind, 0xFF) - 0.1f;
+            if (o->pos[1] + cg->vel[1] < floorY) {
+                o->act[2]++;
+                cg->vel[1] = 0.0f;
+                o->pos[1] = floorY;
+            }
+        }
+        break;
+    case 7:
+        o->act[2]++;
+        if (o->inWater == 0) {
+            spawn_effect41_at_actor_node_xz_and_actor_height_candidate(o);
+        }
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 0.0f, &D_006DD690[cg->sex * 6 + 4]);
+        break;
+    case 8:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[0] = 3;
+            o->act[1] = 0x10;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        }
+        break;
+    case 10:
+        o->act[2]++;
+        o->hp = 0;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 0.0f, &D_006DD690[cg->sex * 6 + 2]);
+        o->rot[1] = partner->rot[1] + 0x8000;
+        break;
+    case 11:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            cg->netStatusFlags |= 0x120;
+            Char_DropHeldItems(o, 0);
+            cg->grabLock = 0xA0;
+            o->act[0] = 4;
+            o->act[1] = 8;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            cg->netStatusFlags |= 0x1000;
+            serialize_actor_state_message_candidate(o, 1);
+            cg->vel[0] = 0.0f;
+            cg->vel[1] = 0.0f;
+            cg->vel[2] = 0.0f;
+        }
+        if (!(o->motionTracks[0].frame < 124.0f)) {
+            o->visible = 0;
+        }
+        break;
+    case 0x14:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, -32.0f, &D_006DD690[cg->sex * 6 + 5]);
+        break;
+    case 0x15:
+        if (o->motionTracks[0].event & 0x10) {
+            cg->vel[0] = 0.0f;
+            cg->vel[1] = 0.0f;
+            cg->vel[2] = 0.0f;
+            o->pushLocal[1] = 60.0f / (gOptions.halfRate ? 16.0f : 32.0f);
+        }
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[0] = 1;
+            o->act[1] = 0x4A;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
         }
         break;
     case 0xFF:

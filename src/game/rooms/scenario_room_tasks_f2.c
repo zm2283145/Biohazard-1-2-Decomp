@@ -55,7 +55,7 @@ s32 advance_enemy_set_route(EnemySet *rec, EnemySetRouteWork *place, ROUTE_TARGE
     }
     place->endPoint = Enemy_PickRoutePoint(pos, to, from);
     if (place->endPoint >= 0) {
-        place->nearestPoint = find_nearest_route_point_index_for_neighbor_filters_candidate(pos, to, a, from);
+        place->nearestPoint = Route_FindNearestLinkPoint(pos, to, a, from);
         place->endPoint = sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(
             pos, to, a, from, (s8)place->nearestPoint);
     }

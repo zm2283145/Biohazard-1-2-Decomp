@@ -63,6 +63,7 @@ u8 get_actor_weight(void *actor);
 void func_001D5100(u8 n, u8 slot, u8 type, u8 def);
 void load_thing_slot_model(u8 n, u8 slot, u8 type, u8 def, s32 shared);
 void assign_enemy_motion_banks(u8 slot, u8 type, u8 def);
+void Enemy_LoadAssets(u8 n, u8 slot, u8 type, u8 def, s32 shared);
 s32 test_scene_record_in_active_group(EnemySet *e);
 s32 test_thing_def_flag_nonzero(Thing *t);
 s8 read_thing_variant_signed(Thing *t);
@@ -137,19 +138,20 @@ u8 test_current_session_mode_equals_one_candidate(void) {
 /* Creates the enemies of the room the players have entered from its enemy sets, loading their assets and sounds,
    and the enemies other players' consoles have admitted.
    File 1 only. */
-#ifdef NON_MATCHING /* 194 of 617 instructions differ: the counters and the set are in other registers */
-void instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_candidate(void) {
+#ifdef VERSION_F1
+void Placement_CreateRoomEnemies(void) {
+    Thing *t;
     u8 seen[0x100];
     u8 types[8];
+    s32 j;
     EnemySet *e;
-    Thing *t;
     s8 slot = 0;
     u8 group;
     s8 i;
-    s32 j;
     s32 n;
     s32 has;
     s8 k;
+    s8 count;
 
     if (gGame.unk28 != 0) {
         return;
@@ -161,7 +163,7 @@ void instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_
     group = 0;
     for (i = 0; i < n; i++, e++) {
         e->obj = 0xFF;
-        if (!BIT(D_0048AC10.flags, e->flag)) {
+        if (!BIT(D_0048AC10.flags, (u32)e->flag)) {
             continue;
         }
         if (e->type == 0x3D && (gGame.unkC6 & 1)) {
@@ -184,8 +186,7 @@ void instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_
         if (e->always != 0) {
             continue;
         }
-        t = Enemy_Alloc(1);
-        if (t == NULL) {
+        if ((t = Enemy_Alloc(1)) == NULL) {
             return;
         }
         t->active = 1;
@@ -193,7 +194,7 @@ void instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_
         t->kind = e->type;
         e->obj = t->index;
         t->update = D_006D7110[D_006D7040[e->type]];
-        t->draw = D_00341EB0;
+        t->draw = (void (*)(Thing *))D_00341EB0;
         t->slot = slot;
         t->model = &D_0042A2C0[slot];
         slot++;
@@ -227,10 +228,10 @@ void instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_
             }
         }
         Enemy_LoadAssets(t->form, t->slot, t->kind, t->def,
-                                                                                   BIT(D_006D6150, t->kind) != 0);
+                                                                                   BIT(D_006D6150, (u32)t->kind) != 0);
         t->model->unk1464 = NULL;
         t->model->unk1460 = NULL;
-        if (Character_LoadDataBlock(t, 2, t->kind) != 0) {
+        if (Character_LoadDataBlock((DrawObjFull *)t, 2, t->kind) != 0) {
             func_00347580(t, t->slot + 4);
         }
         for (k = 0; k < t->model->nparts; k++) {
@@ -263,14 +264,13 @@ void instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_
             continue;
         }
         e->obj = 0xFF;
-        if (!BIT(D_0048AC10.flags, e->flag)) {
+        if (!BIT(D_0048AC10.flags, (u32)e->flag)) {
             continue;
         }
         if (test_scene_record_in_active_group(e) == 0) {
             continue;
         }
-        t = Enemy_Alloc(1);
-        if (t == NULL) {
+        if ((t = Enemy_Alloc(1)) == NULL) {
             return;
         }
         t->active = 1;
@@ -278,7 +278,7 @@ void instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_
         t->kind = e->type;
         e->obj = t->index;
         t->update = D_006D7110[D_006D7040[e->type]];
-        t->draw = D_00341EB0;
+        t->draw = (void (*)(Thing *))D_00341EB0;
         t->slot = slot;
         t->model = &D_0042A2C0[slot];
         slot++;
@@ -311,16 +311,16 @@ void instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_
                 t->variant = seen[t->kind];
             }
         }
-        if (e->room == gOptions.room) {
+        if (gOptions.room == e->room) {
             e->unk6 = 1;
         } else {
             clear_entity_control_and_assign_category_reset_code_candidate(t);
         }
         Enemy_LoadAssets(t->form, t->slot, t->kind, t->def,
-                                                                                   BIT(D_006D6150, t->kind) != 0);
+                                                                                   BIT(D_006D6150, (u32)t->kind) != 0);
         t->model->unk1464 = NULL;
         t->model->unk1460 = NULL;
-        if (Character_LoadDataBlock(t, 2, t->kind) != 0) {
+        if (Character_LoadDataBlock((DrawObjFull *)t, 2, t->kind) != 0) {
             func_00347580(t, t->slot + 4);
         }
         for (k = 0; k < t->model->nparts; k++) {
@@ -339,32 +339,32 @@ void instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_
         switch (seen[j]) {
         case 0:
             break;
+        case 2:
+        case 3:
+            has |= 4;
+            break;
         case 0x59:
             has |= 2;
-            break;
-        case 3:
-        case 2:
-            has |= 4;
             break;
         default:
             has |= 1;
             break;
         }
     }
-    for (k = 0, j = 0; j < 256; j++) {
+    for (j = 0, count = 0; j < 256; j++) {
         if (seen[j] != 0) {
             if (j == 1) {
                 if (has & 2) {
-                    types[k] = 2;
+                    types[count] = 2;
                 } else if (has & 1) {
-                    types[k] = 3;
+                    types[count] = 3;
                 } else {
-                    types[k] = 4;
+                    types[count] = 4;
                 }
             } else {
-                types[k] = seen[j];
+                types[count] = seen[j];
             }
-            k++;
+            count++;
         }
     }
     load_enemy_type_sounds(types);

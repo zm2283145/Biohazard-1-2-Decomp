@@ -125,7 +125,10 @@
     u8 unk541[0x3];
     s16 hp;                          /* 0x544 / 0x540: health */
     s16 maxHp;                       /* 0x546 / 0x542 */
-    s16 unk548;                      /* 0x548 / 0x544: flags; actions clear bit 0 when they start */
+    union {
+        s16 unk548;
+        s16 hurtFlags;
+    };                      /* 0x548 / 0x544: flags; actions clear bit 0 when they start */
     /* 0x54A / 0x546: for this frame: 1 no wall collision, 2 keep the floor, 4 cannot be hit, 8 its motion's
        move unscaled, 0x20 carried by carryMove */
     u16 moveFlags;

@@ -1,5 +1,18 @@
 /* What Character and Npc share after actor_fields.h (0xB1C to 0xDA1). Included inside those two structs only. */
-#if defined(VERSION_F2) || defined(PAL_CHARACTER)
+#if defined(PAL_CHARACTER)
+    union {
+        struct {
+#include "person_grab_fields.h"
+        };
+        struct {
+            u8 unk_B1C_2;            /* 0xB1C */
+            u8 unkB1D[7];
+        };
+    };
+    u8 pad_pal_B24[0x18];            /* 0xB24..0xB3B */
+    struct Character *unkB24;        /* 0xB3C */
+    u8 unk_B40[12];
+#elif defined(VERSION_F2)
     u8 unk_B1C_2;                    /* 0xB1C */
     u8 unkB1D[23];
     union {

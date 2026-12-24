@@ -204,7 +204,7 @@ Drafts that do not match the game yet: `tick_scene_slot_matrix_curve_and_schedul
 | `seed_record_route_work_timer` | Sets t's countdown (unk12) to ten times the slot's unk3C, or 150 when that is not positive |
 | `read_record_type_route_wait_parameter_candidate` | The slot's type's entry in D_006FD620 |
 | `test_record_byte44_equals_one` | Whether the slot's unk44 is 1 |
-| `initialize_record_route_work` | Places t from record e: its unk10 and unk16 from the record's position and v (find_nearest_route_point_index_for_neighbor_filters_candidate, ... |
+| `initialize_record_route_work` | Places t from record e: its unk10 and unk16 from the record's position and v (Route_FindNearestLinkPoint, ... |
 | `initialize_record_route_work_phase_from_flags_candidate` | Sets t's unk18 from record e: 8 when its unk2E is 0; 0x14 or 0x15 (by test_record_byte44_equals_one) with bit 0 of unk45, 0x16 with bit 1; otherwise 10 when ... |
 | `advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate` | Steps e's unk40 through list; back to 0 at a negative entry |
 | `test_record_route_flag` | Whether record e has bit 0 of unk45, unk44 at 1 and its set's timer off (0xFF) |

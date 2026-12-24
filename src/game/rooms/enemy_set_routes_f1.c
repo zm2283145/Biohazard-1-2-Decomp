@@ -74,7 +74,7 @@ void start_enemy_set_route(EnemySet *rec, EnemySetRouteWork *place) {
                 pos[1] = r->pos[1];
                 pos[2] = r->pos[2];
                 place->nearestPoint =
-                    find_nearest_route_point_index_for_neighbor_filters_candidate(pos, *p1, *p2, node[0]);
+                    Route_FindNearestLinkPoint(pos, *p1, *p2, node[0]);
                 place->endPoint = sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(
                     pos, *p1, *p2, node[0], (s8)place->nearestPoint);
                 place->wait = *(s16 *)&rec->unk3Ba[1] * 30;

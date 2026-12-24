@@ -5,7 +5,7 @@
 
 EnemyMotionEvent D_00718320[66] = {
     [ENEMY_LICKER] = (EnemyMotionEvent)func_00625FE0,
-    [ENEMY_ZOMBIE] = func_00664A90,
+    [ENEMY_ZOMBIE] = Zombie_PlayMotionEvents,
     [ENEMY_DOG] = (EnemyMotionEvent)func_00625620,
     [ENEMY_RAT] = dispatch_motion66_audio_with_520_duplicate_marker_candidate,
     [ENEMY_CROW] = (EnemyMotionEvent)request_sound_crossings_for_fourteen_primary_clip_ids_candidate,
@@ -18,7 +18,7 @@ EnemyMotionEvent D_00718320[66] = {
     [ENEMY_QUEEN_LEECH] = (EnemyMotionEvent)dispatch_motion66_68_6e_6f_c8_c9_ca_d2_d3_d4_crossing_events_candidate,
     [ENEMY_REGIS_LICKER] = (EnemyMotionEvent)dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate,
     [ENEMY_ALPHA_HUNTER] = (EnemyMotionEvent)func_005E05A0,
-    [ENEMY_GAMMA_HUNTER] = func_005F56B0,
+    [ENEMY_GAMMA_HUNTER] = GammaHunter_PlayMotionEvents,
     [ENEMY_G_MUTANT] = (EnemyMotionEvent)func_0065B730,
     [30] = (EnemyMotionEvent)dispatch_actor_61c3e0_secondary_motion_sound_crossings_candidate,
     [32] = (EnemyMotionEvent)Enemy32_PlayMotionEvents,

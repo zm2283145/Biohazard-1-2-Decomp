@@ -28,7 +28,7 @@ typedef struct RouteCursor {
     s16 unk16;          /* 0x16 */
     u8 unk18;           /* 0x18 */
 } RouteCursor;
-s8 find_nearest_route_point_index_for_neighbor_filters_candidate(f32 *pos, s8 to, s8 a, s8 b);
+s8 Route_FindNearestLinkPoint(f32 *pos, s8 to, s8 a, s8 b);
 s8 sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(f32 *pos, s8 to, s8 a, s8 b, s32 c);
 void write_record2a_and_optionally_send(EnemySet *rec, u8 value);
 extern s8 D_006D71B0[];
@@ -163,7 +163,7 @@ void prepare_route_cursor(EnemySet *rec, RouteCursor *w, s32 publish) {
         pos[0] = rec->pos[0];
         pos[1] = rec->pos[1];
         pos[2] = rec->pos[2];
-        w->unk10 = find_nearest_route_point_index_for_neighbor_filters_candidate(pos, rec->room, count, from);
+        w->unk10 = Route_FindNearestLinkPoint(pos, rec->room, count, from);
         w->unk16 = sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(pos, rec->room, count, from,
                                                                                           (s8)w->unk10);
         w->unk12 = FIELD(rec, s16, 0x3C) * 30;
@@ -261,7 +261,7 @@ s32 publish_next_route_node_transition_after_edge_lookup_and_optional_resampling
     a = D_006D71B0[to];
     w->unk16 = Enemy_PickRoutePoint(pos, to, from);
     if (a >= 0 && w->unk16 >= 0) {
-        w->unk10 = find_nearest_route_point_index_for_neighbor_filters_candidate(pos, to, a, from);
+        w->unk10 = Route_FindNearestLinkPoint(pos, to, a, from);
         w->unk16 = sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(
             pos, to, a, from, (s8)w->unk10);
     }

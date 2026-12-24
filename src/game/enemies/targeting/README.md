@@ -110,12 +110,12 @@ Drafts that do not match the game yet: `choose_unit_turn_step_inside_signed_limi
 
 | Function | What it does |
 |---|---|
-| `Enemy_UpdatePlayerInterest` | Runs func_00604870, which works out how well t knows each player (unkBF8) |
+| `Enemy_UpdatePlayerInterest` | Runs Enemy_ScoreAllTargets, which works out how well t knows each player (unkBF8) |
+| `Enemy_ScaleDifficultyWait` | Picks one of kind's eight waits at random by difficulty, scaled by the hit-weapon percentage, in game frames |
 | `sample_factor_scaled_actor_timer_from_eight_value_row_candidate` | One of kind's eight frame counts (D_006F7840) at random, in game frames (at least 1) |
 | `Enemy_RandomWaitFrames` | One of D_006F78D0's frame counts at random, in game frames (at least 1) |
 | `initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate` | Starts motion from frame start on every layer of t that isn't held (byte 0x1B of the layer), blending by blend |
-
-Drafts that do not match the game yet: `sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate`.
+| `Enemy_ScoreAllTargets` |  |
 
 ### [targeting_4_f2.c](targeting_4_f2.c)
 

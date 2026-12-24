@@ -364,7 +364,7 @@ void Room_FinishLoading(void) {
 #ifdef VERSION_F2
     func_006965E0();
 #else
-    instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_candidate();
+    Placement_CreateRoomEnemies();
 #endif
     flCompact();
     load_room_npc_models();

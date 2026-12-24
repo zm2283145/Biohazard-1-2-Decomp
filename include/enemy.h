@@ -234,16 +234,16 @@ typedef struct Enemy {
     u8 unk_B1C[2];
     s8 f2_unkB1E;                    /* 0xB1E */
     u8 f2_unkB1F;                    /* 0xB1F */
-    u8 unk_B20[21];
+    u8 unk_B20[20];
 #elif defined(VERSION_F1_PAL)
-    u8 unk_B1C[1 + 0x18];            /* SLES_515.89 moves the File 1 fields after 0xB1C by 0x18 */
-#else
-    u8 unk_B1C[1];
+    u8 unk_B1C[0x18];                /* SLES_515.89 moves the File 1 fields after 0xB1C by 0x18 */
 #endif
-    u8 foundIndex;                  /* 0xB1D / 0xB35: a target it was offered this frame: number */
+    u8 grabHeld;                     /* 0xB1C / 0xB34: 1 while it holds a character */
+    u8 foundIndex;                   /* 0xB1D / 0xB35: a target it was offered this frame: number */
     u8 grabAnswer;                   /* 0xB1E / 0xB36: (holding a player) how the player's struggle goes */
     u8 hitWhere;                     /* 0xB1F / 0xB37: 8: where the hit landed (the name is a guess) */
-    u8 unkB20[0x4];
+    u8 grabKind;                     /* 0xB20 / 0xB38: (holding a player) which hold it is */
+    u8 unkB21[3];
     void *found;                     /* 0xB24 / 0xB3C: the target it was offered */
     f32 carryMove[3];                /* 0xB28 / 0xB40: moved by this while moveFlags has 0x20 */
     u8 unkB34[3];
@@ -329,7 +329,10 @@ typedef struct Enemy {
 #endif
     s8 tellOthers;                   /* 0xC36 / 0xC54: event code to send (online; -1 none) */
     u8 unkC37;                       /* 0xC37 / 0xC55 */
-    u8 pickup;                       /* 0xC38 / 0xC56: the pickup it is heading for */
+    union {
+        u8 pickup;                   /* 0xC38 / 0xC56: the item it is heading for */
+        u8 underfoot;                /* 0xC38 / 0xC56: surface kind under it (0x81 water) */
+    };
     u8 hasGoal;                      /* 0xC39 / 0xC57: goalPos is set */
 #ifdef VERSION_F1
     u8 unkC3A[0x2];
@@ -513,7 +516,10 @@ typedef struct Enemy {
 #else
     u8 unkD7C;
 #endif
-    u8 unkD7D;                       /* 0xD7D / 0xD95: it stands in water (floor kind 0x81) */
+    union {
+        u8 unkD7D;
+        u8 standsInWater;            /* 0xD7D / 0xD95: the floor under it is kind 0x81, water */
+    };
 #ifdef VERSION_F1_PAL
     u8 unkD7E[0x12 + 0x8];           /* SLES_515.89 steps through gEnemyPool by 0xDB0 */
 #else

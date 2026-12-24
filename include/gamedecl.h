@@ -181,7 +181,7 @@ void Talk_Update(void);
 void set_or_clear_auxiliary_spk_bit(s32 n, s32 on);
 void func_00687E90(void);
 void load_scenario_emd_records_and_expand_selected_spawn_group_candidate(void);
-void instantiate_current_room_and_admitted_remote_emd_actor_nodes_and_sound_set_candidate(void);
+void Placement_CreateRoomEnemies(void);
 void func_006897A0(void);
 void rebuild_target_distance_bearing_admission_caches_and_sorted_lists_candidate(void);
 void set_item_icon_drawing(s32 a);

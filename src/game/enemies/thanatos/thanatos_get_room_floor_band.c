@@ -77,7 +77,7 @@ s32 Thanatos_TakeHit(Thing *t) {
     u16 diff;
     s8 resp;
 
-    sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(t, v->diffParam);
+    Enemy_ScaleDifficultyWait(t, v->diffParam);
     D_0023BFF0 = Enemy_FindAttacker(t);
     v->hitBy = D_0023BFF0;
     func_00346DE0((DrawObjFull *)t, (DrawObjFull *)D_0023BFF0, angles);

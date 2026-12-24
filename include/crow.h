@@ -72,7 +72,7 @@ s16 func_00346C50(const f32 *from, const f32 *to);
 void Vec3_Sub(f32 *out, const f32 *a, const f32 *b);
 s32 probe_variant_e_forward(DrawObjFull *o, f32 *normal, f32 *hit, s16 yawOffset, f32 length);
 u16 random_number(s32 n);
-void spawn_actor_effect_c6_with_random_mode_count_candidate(Thing *t, s32 a);
+void Crow_SpawnFeatherBurst(Thing *t, s32 a);
 void Crow_ChooseAction(Thing *t);
 f32 Crow_FindFloorBelow(DrawObjFull *o);
 void SetVector(Vec3 *v, f32 x, f32 y, f32 z);

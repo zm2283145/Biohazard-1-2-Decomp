@@ -36,7 +36,7 @@ void Char_RotatedDisplacement(ActorScript *a);
 void Char_UpdateMatrix(ActorScript *a);
 void func_00340310(s16 rx, s16 ry, s16 rz, f32 *m);
 void Enemy_ListActive(void);
-void func_00696610(void);
+void Placement_CreateRoomEnemies(void);
 void initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion(ActorScript *a);
 void *memset(void *p, s32 c, u32 n);
 
@@ -102,12 +102,12 @@ void ScriptedEnemy_Update(ActorScript *a) {
     }
 }
 
-/* Runs func_00696610, then lists the active enemies again. */
+/* Runs Placement_CreateRoomEnemies, then lists the active enemies again. */
 // src: MH1 0x00194DF0
 /* Runs the room's enemies for one frame: updates them, then lists the active ones.
    File 2 only. */
 void func_006965E0(void) {
-    func_00696610();
+    Placement_CreateRoomEnemies();
     Enemy_ListActive();
 }
 

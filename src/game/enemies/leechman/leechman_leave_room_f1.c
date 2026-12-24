@@ -51,7 +51,7 @@ typedef struct {
     s16 v[8];
 } Delays8;
 Delays8 D_006D7020 = { { 1, 1, 1, 1, 1, 1, 2, 2 } };
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 p);
+s16 Enemy_ScaleDifficultyWait(Thing *t, u8 p);
 void Leechman_RollTurnSide(Thing *t);
 
 /* Action 1, step 2: turns on the spot while idle, 1.5 degrees a frame, until its wait runs out (then it picks an
@@ -179,7 +179,7 @@ void Leechman_SetStepTimers(Thing *t) {
     case 4:
         if (t->act[1] < 8) {
             if ((t->act[1] & 1) == 0) {
-                t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
+                t->timer1 = Enemy_ScaleDifficultyWait(
                     t, t->unkC2A);
             }
         }

@@ -623,8 +623,6 @@ Drafts that do not match the game yet: `postprocess_eight_actor_slots_room_motio
 | `Motion_StartWithLayout` |  |
 | `Motion_StepWithLayout` | Steps o's motion by tick: single-layer sets with a compatible node layout advance layer 0 while its part track ids are cleared and restored; incompatible ... |
 
-Drafts that do not match the game yet: `request_auxiliary_actor_animation_sound_schedule_by_primary_motion`.
-
 ### [player_14.c](player_14.c)
 
 | Function | What it does |
