@@ -29,9 +29,12 @@ Drafts that do not match the game yet: `RandomTenths`, `spawn_actor_effect_c6_wi
 | `Crow_MoveStep2` | Action 1, step 2: as step 1, with motion 2 |
 | `Crow_MoveStep6` | Action 1, step 6: as step 0, with motion 6 |
 | `Crow_TakeOffStep` | Action 1, step 7: the crow takes off |
+| `Crow_ChaseFlyStep` | Action 1, step 8: flies after its target (or the last spot where it saw one), banking around walls and holding its height until its step timer runs out and it ... |
 | `Crow_ClimbAwayStep` | Action 1, step 10: climbs away, nose up, until it is 1500 units above its floor value, then goes to action 5, step 3 (hidden) |
 | `Crow_GlideToSentPose` | Action 1, step 13: glides over 20 frames to the pose another machine sent, then takes its position, heading, action and timers |
 | `Crow_Attack` | Action 2, attacking: runs the step from the table |
+| `Crow_DivePeckStep` | Action 2, step 0: climbs, dives at the target's upper body to peck on contact, levels out, and returns to chasing in action 1, step 8 |
+| `Crow_DiveLatchStep` | Action 2, step 1: climbs, dives at the target to latch on in action 2, step 2 when grabAnswer confirms contact, or pulls out and returns to chasing in action ... |
 | `Crow_TargetContactActor` | Takes the player or NPC that the crow's contact record names as its target; returns 0 when there is none |
 | `Crow_RunHurtAction` |  |
 | `Crow_TakeOffAfterHitStep` | Action 3, step 0: plays motion 0x10, then takes to the air (action 1, step 8) with motion 7 from frame 20 |

@@ -31,7 +31,7 @@ typedef struct {
 
 typedef struct {
     f32 speed;
-    f32 unk4;
+    f32 runSpeed;
     f32 unk8;
 } SpeedRow;
 
@@ -163,9 +163,118 @@ void Dog_ChaseStep(Thing *t) {
             tick_actor_animation_tracks_candidate(t, gEnemySpeeds[t->speedRow].speed);
             break;
         }
-        select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 1);
+        Dog_UpdateHeadTrack(t, 1);
     }
 }
+
+#ifdef VERSION_F1
+/* Action 1, step 5: rushes toward the target in motion 8, steering around walls or turning around when the target is
+   behind it, and chooses the next action once close and facing it.
+   File 1 only. */
+void Dog_RushTargetStep(DogRushView *t) {
+    s16 turnStep;
+    Thing *target = t->e.target;
+    s8 wall;
+
+    if (target == NULL) {
+        return;
+    }
+    switch (t->e.act[2]) {
+    case 0:
+        t->e.act[2]++;
+        if (t->e.motion == 0xF || t->e.motion == 0xE) {
+            t->e.rot[1] += -0x8000;
+        }
+        Dog_ChangeMotion((Thing *)t, 8, 0.0f);
+        activate_actor_animation_track_banks((Thing *)t);
+        t->seqByte = (u32)t->trackEndFrame;
+        t->e.timer0 = 60 / gFrameStep;
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate((Thing *)t, gEnemySpeeds[t->e.speedRow].runSpeed);
+        if (--t->e.timer0 > 0) {
+            break;
+        }
+        if (--t->e.timer1 < 0) {
+            choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate((Thing *)t);
+            break;
+        }
+        if (!(Thing_IsPlayerHidden((Thing *)t, target->kind) & 0xFF) &&
+            !(t->e.targetAngle >= 0x2000 || t->e.targetAngle <= -0x2000) &&
+            t->e.targetDist < 500.0f) {
+            choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate((Thing *)t);
+            break;
+        }
+        if (t->e.targetAngle >= 0x4001 || t->e.targetAngle < -0x4000) {
+            if (t->e.targetDist > 300.0f) {
+                if (t->e.targetAngle >= 0x6001 || t->e.targetAngle < -0x6000) {
+                    t->e.act[2] = 4;
+                    Dog_StartTurnToTarget((Thing *)t);
+                    break;
+                }
+                t->e.act[2] = 3;
+                Dog_StartTurnToTargetSide((Thing *)t);
+                break;
+            }
+        }
+        wall = Dog_StartWallTurn((Thing *)t, &turnStep);
+        if (wall != 0) {
+            if (wall == 2) {
+                if (t->e.interest[t->e.targetIsNpc][t->e.targetIndex] < 0xFA) {
+                    Dog_PickIdleStep((Thing *)t);
+                    break;
+                }
+                t->e.act[2] = 5;
+                t->turnRate = turnStep;
+                break;
+            }
+            if (t->e.targetAngle >= 0x6001 || t->e.targetAngle < -0x6000) {
+                t->e.act[2] = 4;
+                Dog_StartTurnToTarget((Thing *)t);
+                break;
+            }
+            if (t->e.targetAngle >= 0x4001 || t->e.targetAngle < -0x4000) {
+                t->e.act[2] = 3;
+                Dog_StartTurnToTargetSide((Thing *)t);
+                break;
+            }
+        } else {
+            t->e.rot[1] += S16_ClampAbs(t->e.targetAngle, t->e.turnSpeed2);
+        }
+        break;
+    case 3:
+        t->e.rot[1] += t->turnRate;
+        if (!(t->e.targetAngle >= 0x1000 || t->e.targetAngle <= -0x1000)) {
+            t->e.act[2] = 1;
+            Dog_ChangeMotion((Thing *)t, 8, 30.0f);
+            activate_actor_animation_track_banks((Thing *)t);
+        } else {
+            tick_actor_animation_tracks_candidate((Thing *)t, 1.0f);
+        }
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate((Thing *)t, gEnemySpeeds[t->e.speedRow].runSpeed) > 0) {
+            t->e.act[2] = 1;
+            t->e.rot[1] += -0x8000;
+            t->pushActive = 1;
+            Dog_ChangeMotion((Thing *)t, 8, 30.0f);
+            activate_actor_animation_track_banks((Thing *)t);
+        }
+        break;
+    case 5:
+        t->e.rot[1] += t->turnRate;
+        if (--t->e.timer3 < 0) {
+            t->e.act[2] = 1;
+            Dog_ChangeMotion((Thing *)t, 8, 30.0f);
+            activate_actor_animation_track_banks((Thing *)t);
+        } else {
+            tick_actor_animation_tracks_candidate((Thing *)t, 1.0f);
+        }
+        break;
+    }
+    Dog_UpdateHeadTrack((Thing *)t, 1);
+}
+#endif
 
 /* Action 3, step 5: falls over an edge in the target's direction, if there is one: rolls down along the floor with
    motion 0x24 until the floor ahead is level or a wall stops it, then comes to rest with motion 0x25 and goes to
@@ -515,14 +624,14 @@ void Dog_MoveStep1(Thing *t) {
     }
     if (t->act[2] == 3 || t->act[2] == 4) {
         if (t->unk9A > 0) {
-            select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 2);
+            Dog_UpdateHeadTrack(t, 2);
         } else if (t->unk9A < 0) {
-            select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 3);
+            Dog_UpdateHeadTrack(t, 3);
         } else {
-            select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 0);
+            Dog_UpdateHeadTrack(t, 0);
         }
     } else {
-        select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 0);
+        Dog_UpdateHeadTrack(t, 0);
     }
 }
 #endif

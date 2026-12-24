@@ -224,6 +224,83 @@ void GammaHunter_UpdateWaterFloor(Thing *t) {
     }
 }
 
+#ifdef VERSION_F1
+/* Checks where the gamma hunter and its target stand relative to the water and starts its jump out of the water
+   (action 2, step 0 or 1) or into/across the room (action 1, step 6) when the geometry allows it.
+   File 1 only. */
+s32 GammaHunter_TryStartWaterJump(Thing *t) {
+    Vec3 to;
+    s32 hit;
+    GammaTargetView *target = t->target;
+    s32 started = 0;
+    s8 targetWhere;
+    s32 blockedRoom;
+
+    if (target == NULL) {
+        return 0;
+    }
+    if (t->targetAngle >= 0x4001 || t->targetAngle < -0x4000) {
+        return 0;
+    }
+    if (target->climbKind == 0x31) {
+        targetWhere = 2;
+    } else if (target->c.inWater != 0 && target->c.floorKind == 3) {
+        targetWhere = 1;
+    } else {
+        targetWhere = 0;
+    }
+    if (t->inWater != 0 && targetWhere != 1) {
+        if (t->targetDist < 200.0f) {
+            f32 dy = target->c.pos[1] - t->waterY;
+            blockedRoom = 0;
+            if (target->c.status & 0x2000000) {
+                return 0;
+            }
+            if (gOptions.scenario == 0x29 && gOptions.room == 6) {
+                blockedRoom = 1;
+            }
+            if (gOptions.scenario == 0x29 && gOptions.room == 0xA) {
+                GammaHunter_StartAction(t, 2, 0);
+                started = 1;
+            } else if (dy > 50.0f && !blockedRoom) {
+                GammaHunter_StartAction(t, 2, 0);
+                started = 1;
+            } else if (dy < 50.0f) {
+                if (!(target->c.status & 0x800000)) {
+                    GammaHunter_StartAction(t, 2, 1);
+                    started = 1;
+                }
+            }
+        } else if (t->timer2 > 360 / gFrameStep) {
+            GammaHunter_StartAction(t, 1, 6);
+            started = 1;
+        }
+    } else if (t->inWater == 0 && targetWhere == 1) {
+        if (!(t->targetAngle >= 0x2000 || t->targetAngle <= -0x2000)) {
+            to = *(Vec3 *)target->c.pos;
+            to.y = t->pos[1];
+            Coll_IsBlockedOnGrid0(t->pos, &to.x, 0x20FFFF, 0, &hit);
+            if (hit & 0x848) {
+                GammaHunter_StartAction(t, 1, 6);
+                started = 1;
+            }
+        }
+    } else if (t->inWater == 0) {
+        if (t->timer2 > 120 / gFrameStep && t->targetDist > 200.0f && (random_number(1) & 1)) {
+            GammaHunter_StartAction(t, 1, 6);
+            started = 1;
+        }
+    } else if (t->inWater == 0 && targetWhere == 0 && ((GammaWaterJumpView *)t)->canJump != 0) {
+        if (!(flAbs(target->c.pos[1] - t->pos[1]) < 50.0f) &&
+            !(t->targetAngle >= 0x2000 || t->targetAngle <= -0x2000)) {
+            GammaHunter_StartAction(t, 1, 6);
+            started = 1;
+        }
+    }
+    return started;
+}
+#endif
+
 
 /* Runs the 5-step standing grab-and-swallow sequence in motions 0x14..0x17.
    File 2 also sets status bit 0x2000.

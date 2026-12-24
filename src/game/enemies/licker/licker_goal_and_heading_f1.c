@@ -47,7 +47,7 @@ extern f32 gEnemySpeedsColumn2[][3];
 extern u8 D_006DBCB0[];
 extern u32 gEventFlags[];
 void func_340310(s32 x, s32 y, s32 z, f32 *m);
-void prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate(DrawObjFull *o, void *goal);
+#include "licker_leap.h"
 void Licker_PickIdleStep(DrawObjFull *o, s32 a);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 u8 Licker_TickBlendedMotion(DrawObjFull *o, f32 speed);
@@ -76,7 +76,7 @@ void Licker_ReachForGoalStep(DrawObjFull *o) {
     case 0:
         o->act[2]++;
         t->pickup = o->act[3];
-        prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate(
+        Licker_StartPitchBlendedLeap(
             o, D_006DBCB0 + (t->pickup - 0x85) * 0xC);
         break;
     case 1:

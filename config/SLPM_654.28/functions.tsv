@@ -695,7 +695,7 @@ game	0057BFF0	18	GammaHunter_Hurt	C
 game	0057C040	44	GammaHunter_Flinch	C	57DE60 55C030 57D340
 game	0057C0F0	56	GammaHunter_FlinchBySide	C	57DE60 55C030 57D340
 game	0057C1D0	110	GammaHunter_FinishFall	C	57DE60 55C030 57D650 57E760
-game	0057C390	290	primary_three_state3_ballistic_response_away_from_bound_entity_candidate	left	579590 57DE60 55C4E0 55C030 57D650 57E760
+game	0057C390	290	GammaHunter_KnockbackFlyStep	C	579590 57DE60 55C4E0 55C030 57D650 57E760
 game	0057C820	8	GammaHunter_Down	C	
 game	0057C840	103	GammaHunter_LieDownStep	C	57DE60 55C4E0 6050D0 577BC0 57D650 55C030 57E760
 game	0057C9E0	75	GammaHunter_GetUpTurnedStep	C	57DE60 55C030 57D340 57E760
@@ -716,7 +716,7 @@ game	0057DC60	126	GammaHunter_ApplyRootMotion	C
 game	0057DE60	149	GammaHunter_PlayMotion	C	55C520 578150 55C030
 game	0057E0C0	72	GammaHunter_RestartMotion	C	578150 55C4E0
 game	0057E1E0	126	GammaHunter_UpdateWaterFloor	C	5E5B40
-game	0057E3E0	224	select_actor_surface_variant_transition_from_target_geometry_candidate	left	57D650 549860
+game	0057E3E0	224	GammaHunter_TryStartWaterJump	C	57D650 549860
 game	0057E760	255	GammaHunter_AlignToFloor	C	5E5B40
 game	0057EB60	123	GammaHunter_CheckWaterEdge	C	5E5B40 57D650
 game	0057ED50	48	GammaHunter_CheckSavedPose	C	
@@ -1282,15 +1282,15 @@ game	005B09F0	85	Crow_MoveStep4	C	5B4600 55C4E0 5B3F70 55C030 5B3E00 604000 6033
 game	005B0B50	99	Crow_IdlePeckOrLook	C	5B4600 55C4E0 5B3F70 55C030 5B3E00 604000 6033A0
 game	005B0CE0	95	Crow_MoveStep6	C	603480 5B4600 55C4E0 5B3F70 55C030 5B3E00 604000 6033A0
 game	005B0E60	40	Crow_TakeOffStep	C	5B4600 55C4E0 55C030 5B4140
-game	005B0F00	347	func_005B0F00	left	55C030 604000 5B4600 55C4E0 5B47F0 5B4A70 6034E0 5AD5B0 5B4030
+game	005B0F00	347	Crow_ChaseFlyStep	C	55C030 604000 5B4600 55C4E0 5B47F0 5B4A70 6034E0 5AD5B0 5B4030
 game	005B1470	100	Crow_DescendAndLand	C	5B47E0 55C030 5E5B40 5B4600 55C4B0 5B4140
 game	005B1600	95	Crow_ClimbAwayStep	C	5B47F0 55C030
 game	005B1780	94	Crow_DropAndTakeOff	C	5B4600 55C4E0 55C030 5B4140
 game	005B1900	345	func_005B1900	left	5B4600 55C4E0 6022A0 602480 5B47F0 5B4A70 6034E0 55C030 5AD5B0 604000 5B4140
 game	005B1E70	97	Crow_GlideToSentPose	C	5B4600 55C4E0 55C030
 game	005B2000	8	Crow_Attack	C	
-game	005B2020	366	func_005B2020	left	5B4600 55C4E0 6034E0 55C030 5A9960 5B2B40 5780F0 5B4A70 5B47E0 5B4140
-game	005B25E0	341	actor_variant_e_six_phase_related_node_approach_and_rebound_candidate	left	5B4600 55C4E0 6034E0 55C030 5A9960 5B2B40 5B2EF0 5B4140 5B4A70 5B47E0
+game	005B2020	366	Crow_DivePeckStep	C	5B4600 55C4E0 6034E0 55C030 5A9960 5B2B40 5780F0 5B4A70 5B47E0 5B4140
+game	005B25E0	341	Crow_DiveLatchStep	C	5B4600 55C4E0 6034E0 55C030 5A9960 5B2B40 5B2EF0 5B4140 5B4A70 5B47E0
 game	005B2B40	33	Crow_FindFloorBelow	C	54D4F0 5E5B40
 game	005B2BD0	197	Crow_PeckGrabbedPlayer	C	5B4140 62F740 5B4600 55C4E0 5AD5B0 55C030
 game	005B2EF0	39	Crow_TargetContactActor	C	
@@ -1702,7 +1702,7 @@ game	005D49A0	180	Dog_MoveStep1	C	5D8D50 55C4E0 55C030 5D7CB0 604000 5D7D60 5D8F
 game	005D4C70	34	Dog_MoveStep2	C	5D8D50 55C030 5D8650
 game	005D4D00	34	Dog_MoveStep3	C	5D8D50 55C4E0 55C030 5D8060
 game	005D4D90	89	Dog_ChaseStep	C	5D8D50 55C4E0 5D8060 579740 6034E0 55C030 5D98E0
-game	005D4F00	290	tick_actor_6055e0_secondary_five_approach_obstacle_and_reversal_candidate	left	5D8D50 55C4E0 55C030 5D8060 579740 5DA290 5DA220 5D9190 5D7CB0 6034E0 5D98E0
+game	005D4F00	290	Dog_RushTargetStep	C	5D8D50 55C4E0 55C030 5D8060 579740 5DA290 5DA220 5D9190 5D7CB0 6034E0 5D98E0
 game	005D5390	39	Dog_MoveStep6	C	5D8D50 55C030 5D8650
 game	005D5430	65	Dog_MoveStep7	C	5D8D50 55C4E0 5D8060 6034E0 55C030
 game	005D5540	35	Dog_MoveStep8	C	5D8D50 55C030 5D8060
@@ -1714,7 +1714,7 @@ game	005D5A00	2	Dog_EmptyMoveStep13	C
 game	005D5A10	2	Dog_EmptyMoveStep14	C	
 game	005D5A20	106	Dog_GlideToSentPose	C	5D8D50 55C4E0 55C030
 game	005D5BD0	17	Dog_Attack	C	
-game	005D5C20	272	func_005D5C20	left	5D8D50 5A9960 55C030 5780F0 5D8E90 5D8650
+game	005D5C20	272	Dog_LeapAttackStep	C	5D8D50 5A9960 55C030 5780F0 5D8E90 5D8650
 game	005D6060	82	Dog_LungeAndGrabStep	C	5D8D50 5A9960 55C030 579C10 5D8650 5D8060
 game	005D61B0	175	Dog_BiteHeldTarget	C	5D8060 5D8D50 55C4E0 55C030 5D8650 5D85E0
 game	005D6470	27	Dog_RunHurtAction	C	
@@ -1758,7 +1758,7 @@ game	005D9380	192	Dog_PitchToSlope	C	5E5B40
 game	005D9680	70	Dog_ClassifyFloorAhead	C	5E5B40
 game	005D97A0	70	Dog_IsDropAheadTowardTarget	C	5796E0 5E5B40
 game	005D98C0	7	Dog_StraightenUpperBody	C	
-game	005D98E0	358	select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate	left	5D9E80 5D98C0
+game	005D98E0	358	Dog_UpdateHeadTrack	C	5D9E80 5D98C0
 game	005D9E80	183	Dog_StepHeadTrack	C	
 game	005DA160	48	Dog_StartJumpTimer	C	
 game	005DA220	27	Dog_StartTurnToTargetSide	C	5D8D50 55C4E0
@@ -1996,7 +1996,7 @@ game	005F0900	146	Licker_SetStepTimers	C	603480 603260 5F0730
 game	005F0B50	229	Licker_TakeHit	C	605D80 6352F0 60F0C0 635610 5777B0
 game	005F0EF0	110	Licker_ApplyMotionMovement	C	
 game	005F10B0	80	Licker_BuildMatrixAndMove	C	
-game	005F11F0	234	probe_actor_61c3e0_forward_surface_transition_and_reposition_candidate	left	5494C0 5F10B0
+game	005F11F0	234	Licker_StepOntoWallAhead	C	5494C0 5F10B0
 game	005F15A0	506	probe_actor_61c3e0_surface_basis_boundaries_and_three_segment_continuation_candidate	left	5F10B0 5494C0 6050D0 5F22D0 5F06E0 577E00 577D80
 game	005F1D90	176	Licker_SteerOffSurface	C	5494C0 5F3570 6034E0
 game	005F2050	157	Licker_ProbeSurfaces	C	5494C0
@@ -2005,7 +2005,7 @@ game	005F23E0	153	Licker_PitchToSlope	C	5E5B40
 game	005F2650	64	start_room23_mask_action	C	5F06E0
 game	005F2750	45	Licker_StartFall	C	
 game	005F2810	53	request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810	C	578150 55C030
-game	005F28F0	225	prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate	left	577D80 5F2810 55CB70 55CB30
+game	005F28F0	225	Licker_StartPitchBlendedLeap	C	577D80 5F2810 55CB70 55CB30
 game	005F2C80	41	Licker_TickBlendedMotion	C	543410 55CE10 55BE60 55CB30 55C3D0
 game	005F2D30	34	Licker_StartFirstMotion	C	578150 55C4E0
 game	005F2DC0	91	Licker_RestoreStepMotion	C	5F2810 55C4E0
@@ -2251,7 +2251,7 @@ game	006094A0	59	Enemy_PublishNetMessage	C	64FD50
 game	00609590	4152	decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate	left	60E9D0 60E830 60D670 60F1E0 60F200 60D780 605A10 605D80 577EE0 602250 578910 554600 60EE50 60EF90 551550 60F230 5CD370 60F260 60DD00 60F290 602EA0
 game	0060D670	66	Enemy_FindActiveOfSet	C	
 game	0060D780	38	Enemy_SetTargetById	C	
-game	0060D820	231	classify_actor_state_tuple_for_snapshot_policy_candidate	left	
+game	0060D820	231	Enemy_SavesActionInSet	C	
 game	0060DBC0	39	Enemy_CopyPoseAndAdvanceStep	C	
 game	0060DC60	6	store_shared_control_byte_by_low8_index_candidate	C	
 game	0060DC80	32	Enemy_StartSetTimerByDifficulty	C	
@@ -2446,7 +2446,7 @@ game	00623570	296	func_00623570	left	67FEB0 620530
 game	00623A10	130	Eff_StepFacingParts	C	621540 620530 620ED0
 game	00623C20	63	Effect_UpdateThenFadeOnEventFlag	C	6217F0 621540 620530 622960
 game	00623D20	211	update_aligned_actor	C	579AD0 62C0E0 60EB00 6295B0 629340 576690 629920 62AE20 62B090 6031B0 577870 629C30 629F70 629B30
-game	00624070	287	initialize_actor_655560_variant_resources_bounds_support_and_entry_state_candidate	left	62ABA0 577E00 5E5B40 629340 62BC30
+game	00624070	287	Scissortail_Init	C	62ABA0 577E00 5E5B40 629340 62BC30
 game	006244F0	44	dispatch_actor_655d40_substates	C	604750 604000 62BE40
 game	006245A0	66	tick_motion_variant_loop	C	62BAA0 55C4E0 55C030 628880 604000 6289C0 62BDC0
 game	006246B0	50	run_actor_motion7	C	62BAA0 55C4E0 55C030 628880 604000 6289C0 62BDC0
@@ -2514,7 +2514,7 @@ game	0062AE20	155	Scissortail_PitchToSlope	C	5E5B40
 game	0062B090	57	hide_c37_actor_and_periodically_request_state_e_under_room_owner_gate_candidate	C	6290E0
 game	0062B180	127	Scissortail_ClingToWall	C	5494C0 577E00 629B30
 game	0062B380	91	probe_sideways_and_turn	C	5494C0 6290E0
-game	0062B4F0	225	probe_oriented_lateral_segment_and_admit_turn_on_height_or_missing_contact_candidate	left	6290E0 5494C0
+game	0062B4F0	225	Scissortail_CanStepSideways	C	6290E0 5494C0
 game	0062B880	51	snap_actor_to_support	C	5494C0
 game	0062B950	39	admit_room_owned_actor_record_flag_then_select_related_target_by_score	C	604000
 game	0062B9F0	41	derive_actor_ballistic_duration_from_global_acceleration_height_and_initial_velocity	C	
@@ -2889,7 +2889,7 @@ game	00658520	68	GMutant_ChooseNext	C	659AE0 6050D0 659930
 game	00658630	74	GMutant_MoveByMotionStep	C	
 game	00658760	51	GMutant_SetMotion	C	6030A0 55C4E0
 game	00658830	515	func_00658830	left	
-game	00659040	243	func_00659040	left	55C450
+game	00659040	243	GMutant_StepBoneRecoil	C	55C450
 game	00659410	45	GMutant_NextStaggerMotion	C	659FB0 659BF0 658760
 game	006594D0	254	GMutant_TakeHit	C	605D80 6038B0 603900 60F0C0 543570 6352F0 60EF30 5758E0 6598D0 60DF00 5777B0
 game	006598D0	24	GMutant_IsInDeathRouteStep	C	
@@ -3520,7 +3520,7 @@ game	00679700	52	Zombie_EnterHitReaction	C	679510
 game	006797D0	55	Zombie_EnterDown	C	67A830
 game	006798B0	13	Zombie_HasAltBody	C	
 game	006798F0	25	Zombie_ApplyPushes	C	55C450
-game	00679960	221	sample_two_actor_joint_surface_heights_and_approach_incline_angles_candidate	left	6798B0 5E5AF0
+game	00679960	221	Zombie_AlignPoseToSlope	C	6798B0 5E5AF0
 game	00679CE0	35	Zombie_DecayPushes	C	
 game	00679D70	57	Zombie_FinishRouteToDoor	C	67A2F0 6A1ED0 6A1FE0 5CD370 576820 678180
 game	00679E60	28	Enemy_TurnYawLimited	C	
@@ -4403,7 +4403,7 @@ game	006C4B00	40	func_006C4B00	C
 game	006C4BA0	127	Thanatos_TakeHit	C	603260 605D80 60F0C0 6352F0 6C4DA0 5403E0 6057B0
 game	006C4DA0	4	func_006C4DA0	C	
 game	006C4DB0	73	Thanatos_CountTargetApartFrames	C	6C4850
-game	006C4EE0	161	func_006C4EE0	left	60EF30 6C4850 6022A0 602250
+game	006C4EE0	161	Thanatos_ShouldLeaveForTarget	C	60EF30 6C4850 6022A0 602250
 game	006C5170	38	test_actor_6f18a0_cached_target_range	C	6C5210
 game	006C5210	30	test_actor_6f18a0_target_class_is_one	C	
 game	006C5290	11	enter_actor_6f18a0_primary_four_or_seven	C	

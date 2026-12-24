@@ -119,6 +119,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `GMutant_SetMotion` | Starts a motion with the motion banks of one variation on its layers |
+| `GMutant_StepBoneRecoil` | Steps up to two active bone-recoil slots on the G-mutant, tilting each bone away from the local hit direction and decaying the angles back to zero |
 | `GMutant_RunHitEffect` | Runs the effect of the hit it took and resets the record the attacker keeps for the hit |
 | `GMutant_StartNextPatternStep` | Starts the next pattern step with a random wait and a route node ahead |
 | `GMutant_IsInDeathRouteStep` | Tells whether it is in step 2 at phase 2 or 3, or in step 4 at phase 0 or 1 |

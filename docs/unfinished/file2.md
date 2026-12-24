@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,017 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,012 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -119,7 +119,7 @@ One folder or file per enemy, and what they share.
 | `func_00663560` | `game` 00674640 | 125 | [low_detail_zombie.c](../../src/game/enemies/low_detail_zombie.c) | Called by apply\_model\_style\_override\_and\_advance\_interaction\_records\_candidate |
 | `func_0069C390` | `game` 0069C390 | 125 | [caterpillar_wait_and_hurt_f2.c](../../src/game/enemies/caterpillar/caterpillar_wait_and_hurt_f2.c) | Called by func\_0069B530 |
 | `Licker_SetStepTimersF2` | `game` 005FCB30 | 126 | [licker.c](../../src/game/enemies/licker/licker.c) | Its name says: Licker SetStepTimersF2 |
-| `find_nearest_route_point_index_for_neighbor_filters_candidate` | `game` 005CE490 | 128 | [draft](../../src/game/enemies/zombie/zombie.c#L218) | Its name says: find nearest route point index for neighbor filters |
+| `find_nearest_route_point_index_for_neighbor_filters_candidate` | `game` 005CE490 | 128 | [draft](../../src/game/enemies/zombie/zombie.c#L222) | Its name says: find nearest route point index for neighbor filters |
 | `func_006EC2A0` | `game` 006EC2A0 | 128 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, read\_low\_order\_integer\_bits, Enemy\_FindActiveOfSet |
 | `func_0062AF50` | `game` 0062AF50 | 131 | [scissortail.c](../../src/game/enemies/scissortail/scissortail.c) | Calls conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate, select\_category\_motion\_with\_previous\_state\_blend\_and\_special\_initial\_frame\_policy, Enemy\_ForgetTargets |
 | `func_0069DD90` | `game` 0069DD90 | 139 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Enemy\_RunHitReaction, or\_primary\_animation\_track\_flags\_82, Caterpillar\_SetMotion |
@@ -144,7 +144,7 @@ One folder or file per enemy, and what they share.
 | `func_005EE6E0` | `game` 005EE6E0 | 176 | [hops.c](../../src/game/enemies/alpha_hunter/hops.c) | Calls AlphaHunter\_SetMotion, tick\_actor\_animation\_tracks\_candidate, EvFlag\_PutAsOurs |
 | `func_0069E4E0` | `game` 0069E4E0 | 177 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Called by func\_006985B0. Calls Caterpillar\_IsRoomOwner, Enemy\_FindAttacker, Enemy\_ApplyHitDamage |
 | `TentacleTip_PickAttachNode` | `game` 005BCF40 | 178 | [tentacle_tip_3.c](../../src/game/enemies/tentacle_tip/tentacle_tip_3.c) | As in the other game: Picks the nearest unoccupied gTentacleAttachNodes attachment node on t->target and claims it |
-| `Zombie_WaitForEventThenLeave` | `game` 006807E0 | 179 | [draft](../../src/game/enemies/zombie/zombie.c#L1061) | An enemy waiting for event flag 0xBB1 (in its own time, 0xBB2 tenths of a second): it idles (motion 0x58 from a random frame) until the flag is set, then starts motion 0x25 or 0x10 (or, in step 2, ... |
+| `Zombie_WaitForEventThenLeave` | `game` 006807E0 | 179 | [draft](../../src/game/enemies/zombie/zombie.c#L1065) | An enemy waiting for event flag 0xBB1 (in its own time, 0xBB2 tenths of a second): it idles (motion 0x58 from a random frame) until the flag is set, then starts motion 0x25 or 0x10 (or, in step 2, ... |
 | `func_0069F110` | `game` 0069F110 | 179 | [caterpillar_wait_and_hurt_f2.c](../../src/game/enemies/caterpillar/caterpillar_wait_and_hurt_f2.c) | Called by func\_006985B0. Calls Caterpillar\_CanGoForPlayer, apply\_three\_signed\_angles\_to\_selected\_model\_node\_matrix40 |
 | `func_005FE090` | `game` 005FE090 | 181 | [licker_steps_f2.c](../../src/game/enemies/licker/licker_steps_f2.c) | Called by Licker\_WalkRouteStep, Licker\_ChaseWalkStep, Licker\_ChaseRunStep. Calls Grid\_ShortenSegment, Licker\_GetHeadingToPoint, S16\_ClampAbs |
 | `func_0069CDF0` | `game` 0069CDF0 | 182 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Caterpillar\_SetMotion, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate |
@@ -171,7 +171,6 @@ One folder or file per enemy, and what they share.
 | `func_006B0F80` | `game` 006B0F80 | 217 | [giant_spider_f2.c](../../src/game/enemies/giant_spider/giant_spider_f2.c) | Called by func\_006ACB10. Calls Coll\_GetFloorHeight |
 | `func_00683880` | `game` 00683880 | 219 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Calls construct\_actor\_attached\_type32\_effect\_unless\_definition\_excludes\_candidate, create\_three\_model\_works, unpack\_linked\_interaction\_proxy\_endpoint\_bank\_and\_id\_candidate |
 | `func_0069B1C0` | `game` 0069B1C0 | 220 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Caterpillar\_SetMotion, tick\_actor\_animation\_tracks\_candidate, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks |
-| `prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate` | `game` 005FEB20 | 225 | [licker_motion_and_heading_f2.c](../../src/game/enemies/licker/licker_motion_and_heading_f2.c) | Its name says: prepare actor 61c3e0 goal distance scale and pitch blended action |
 | `func_005E68C0` | `game` 005E68C0 | 226 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Calls resolve\_interaction\_pose\_through\_two\_id\_banks\_candidate, Enemy45\_SetStep, activate\_actor\_animation\_track\_banks |
 | `func_005EBF50` | `game` 005EBF50 | 228 | [alpha_hunter_f2.c](../../src/game/enemies/alpha_hunter/alpha_hunter_f2.c) | Calls AlphaHunter\_GetTurnToTarget, AlphaHunter\_ChangeMotionF2, tick\_actor\_animation\_tracks\_candidate |
 | `func_005DC570` | `game` 005DC570 | 233 | [dog_wait_and_glide.c](../../src/game/enemies/dog/dog_wait_and_glide.c) | Calls choose\_actor\_6055e0\_next\_action\_with\_policy\_cached\_target\_and\_turn\_interposition\_candidate, Dog\_ChangeMotion, activate\_actor\_animation\_track\_banks |
@@ -180,7 +179,6 @@ One folder or file per enemy, and what they share.
 | `func_0062E6E0` | `game` 0062E6E0 | 236 | [scissortail_11.c](../../src/game/enemies/scissortail/scissortail_11.c) | Called by func\_00629A80. Calls Enemy\_FindAttacker, clear\_class\_zero\_actor\_d2c\_word\_candidate, Enemy\_ApplyHitDamage |
 | `func_005FD4D0` | `game` 005FD4D0 | 238 | [licker_steps_f2.c](../../src/game/enemies/licker/licker_steps_f2.c) | Called by func\_005F8070. Calls Grid\_ShortenSegment, Licker\_BuildMatrixAndMove |
 | `func_006825F0` | `game` 006825F0 | 242 | [zombie_11_f2.c](../../src/game/enemies/zombie/zombie_11_f2.c) | Calls Zombie\_SetMotion, tick\_actor\_animation\_tracks\_candidate, spawn\_random\_resource\_periodic\_effect\_and\_update\_packed\_cycle\_candidate |
-| `func_00659040` | `game` 0066A440 | 243 | [g_mutant_set_motion_f2.c](../../src/game/enemies/g_mutant/g_mutant_set_motion_f2.c) | Called by func\_00666FE0. Calls compose\_actor\_model\_node\_basis\_from\_signed16\_angle\_triple\_candidate |
 | `func_0067D020` | `game` 0067D020 | 243 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Calls Enemy\_ForgetTargets, Zombie\_SetMotionBlend, Zombie\_SetMotion |
 | `func_0067D4E0` | `game` 0067D4E0 | 244 | [zombie_steps.c](../../src/game/enemies/zombie/zombie_steps.c) | Calls Enemy\_ForgetTargets, Zombie\_SetMotionBlend, Zombie\_SetMotion |
 | `func_005DB5B0` | `game` 005DB5B0 | 247 | [dog.c](../../src/game/enemies/dog/dog.c) | Calls Dog\_ChangeMotion, activate\_actor\_animation\_track\_banks, Enemy\_UpdateChaseGoal |
@@ -191,7 +189,6 @@ One folder or file per enemy, and what they share.
 | `Zombie_SetWait` | `game` 00685AF0 | 280 | [zombie_steps.c](../../src/game/enemies/zombie/zombie_steps.c) | Its name says: Zombie SetWait |
 | `func_005825D0` | `game` 005825D0 | 283 | [gamma_hunter.c](../../src/game/enemies/gamma_hunter/gamma_hunter.c) | Called by func\_0057E750. Calls Enemy\_FindAttacker, Thing\_GetPlayerAngleFromFacing, clear\_class\_zero\_actor\_d2c\_word\_candidate |
 | `func_0061C440` | `game` 0061C440 | 283 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
-| `primary_three_state3_ballistic_response_away_from_bound_entity_candidate` | `game` 00580F10 | 290 | [shared_actions.c](../../src/game/enemies/gamma_hunter/shared_actions.c) | Its name says: primary three state3 ballistic response away from bound entity |
 | `func_00699010` | `game` 00699010 | 290 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Caterpillar\_IsRoomOwner, tick\_actor\_animation\_tracks\_candidate, flGetHierarchySI |
 | `func_0069B530` | `game` 0069B530 | 291 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Coll\_IsBlockedOnGrid0, Nav\_NextPoint, Caterpillar\_SetMotion |
 | `func_00666FE0` | `game` 00666FE0 | 303 | [g_mutant_f2.c](../../src/game/enemies/g_mutant/g_mutant_f2.c) | Calls Thing\_GetPlayerDistance, Enemy\_DecayKnockDown, GMutant\_NextStaggerMotion |
@@ -200,7 +197,6 @@ One folder or file per enemy, and what they share.
 | `func_0061A2F0` | `game` 0061A2F0 | 314 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
 | `func_005DBEC0` | `game` 005DBEC0 | 315 | [dog_wait_and_glide.c](../../src/game/enemies/dog/dog_wait_and_glide.c) | Calls Dog\_ChangeMotion, attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet, tick\_actor\_animation\_tracks\_candidate |
 | `func_0061B760` | `game` 0061B760 | 328 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Enemy\_HasActionTwoFlag |
-| `select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate` | `game` 005DF250 | 358 | [dog_motion_and_actions.c](../../src/game/enemies/dog/dog_motion_and_actions.c) | Its name says: select target or fixed upper body turn and interpolation count |
 | `func_005B71A0` | `game` 005B71A0 | 364 | [perch_and_landing.c](../../src/game/enemies/crow/perch_and_landing.c) | Calls Crow\_SetMotion, activate\_actor\_animation\_track\_banks, flGetHierarchySI |
 | `func_00618BA0` | `game` 00618BA0 | 374 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
 | `load_scenario_emd_records_and_expand_selected_spawn_group_candidate` | `game` 00695FB0 | 383 | [draft](../../src/game/enemies/placement/placement_enemy_list.c#L130) | Loads the scenario's list of enemies from the disc (e%03d.emd, or sgl\_e%03d.emd offline) and copies the enemies of this difficulty and game variant into the table of enemy sets, noting where each ... |
@@ -731,7 +727,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_00709870` | `game` 00709870 | 221 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Calls animation\_event\_crosses\_frame\_candidate\_00543460, Effect\_StartScaledAndTinted, func\_00709C60 |
 | `func_00658700` | `game` 00658700 | 222 | [player_26_f2.c](../../src/game/player/player_26_f2.c) | Calls Enemy\_UpdatePlayerInterest, conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate, lookup\_record\_relocation\_descriptor\_by\_two\_keys\_and\_slot\_candidate |
 | `service_action_five_secondary_one_two_metric_and_extended_recovery_states` | `game` 00568200 | 225 | [struggle_f2.c](../../src/game/player/struggle/struggle_f2.c) | Its name says: service action five secondary one two metric and extended recovery states |
-| `probe_oriented_lateral_segment_and_admit_turn_on_height_or_missing_contact_candidate` | `game` 006304E0 | 225 | [player_32_f2.c](../../src/game/player/player_32_f2.c) | Its name says: probe oriented lateral segment and admit turn on height or missing contact |
 | `func_006FFD50` | `game` 006FFD50 | 225 | [player_43_f2.c](../../src/game/player/player_43_f2.c) | Calls attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet, tick\_actor\_animation\_tracks\_candidate, Thing\_PickTarget |
 | `func_006FB080` | `game` 006FB080 | 226 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Calls test\_selected\_player\_BA0\_mask20000, test\_inventory\_resource\_ID\_low\_byte, Actor\_QueueReaction |
 | `func_006FC580` | `game` 006FC580 | 226 | [player_41_f2.c](../../src/game/player/player_41_f2.c) | Called by func\_006FC2D0 |

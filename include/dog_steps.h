@@ -33,7 +33,8 @@ void Dog_MoveStep0(Thing *t);
 void Dog_MoveStep1(Thing *t);
 void Dog_MoveStep2(Thing *t);
 void Dog_ChaseStep(Thing *t);
-void tick_actor_6055e0_secondary_five_approach_obstacle_and_reversal_candidate(Thing *t);
+/* match: empty parameter list lets Dog_RushTargetStep take DogRushView * without a cast CSE. */
+void Dog_RushTargetStep();
 void Dog_MoveStep7(Thing *t);
 void Dog_MoveStep8(Thing *t);
 void Dog_CircleTargetStep(Thing *t);
@@ -103,7 +104,8 @@ void Dog_HiddenReturnStepF2(ActorD *a);
 
 /* Attacking. */
 #ifdef VERSION_F1
-void func_005D5C20(Thing *t);
+/* match: empty parameter list lets Dog_LeapAttackStep take DogLeapView * without a cast CSE. */
+void Dog_LeapAttackStep();
 void Dog_LungeAndGrabStep(Thing *t);
 #endif
 

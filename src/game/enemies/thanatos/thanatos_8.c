@@ -20,7 +20,7 @@ extern u8 gFrameStep;
 void func_006C4300(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 void func_006C4410(Thing *t);
 s32 func_006C0BE0(Thing *t);
-s32 func_006C4EE0(Thing *t);
+s32 Thanatos_ShouldLeaveForTarget(Thing *t);
 
 extern u8 *D_0023BFF4;
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
@@ -66,7 +66,7 @@ void Thanatos_WaitStep(Thing *t) {
             case 2:
             case 3:
                 v->timer = 0x12C / gFrameStep;
-                if (func_006C4EE0(t) != 0) {
+                if (Thanatos_ShouldLeaveForTarget(t) != 0) {
                     t->act[0] = 1;
                     t->act[1] = 4;
                     t->act[2] = 0xFF;

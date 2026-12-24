@@ -2,7 +2,7 @@
 
 The C keeps these bugs, because it has to rebuild the original games byte for byte. Each is marked in the code with an `@bug:` comment, and this page lists them all. `python3 -I tools/bugs.py --write` makes it again; please don't edit it by hand.
 
-128 bugs are marked so far.
+131 bugs are marked so far.
 
 | Where | Function | Game | What goes wrong |
 |---|---|---|---|
@@ -34,7 +34,9 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/enemies/common_update/common_update.c:120`](../src/game/enemies/common_update/common_update.c#L120) | `Enemy_CopyPoseAndAdvanceStep` | both | the x coordinate is stored three times; y and z never reach the set. |
 | [`game/enemies/common_update/common_update_f2.c:169`](../src/game/enemies/common_update/common_update_f2.c#L169) | `Enemy_CopyPoseAndAdvanceStep` | File 2 | the x coordinate is stored three times; y and z never reach the set. |
 | [`game/enemies/common_update/enemy_place_messages_f2.c:255`](../src/game/enemies/common_update/enemy_place_messages_f2.c#L255) | `Enemy_WriteTargetActionMsg87` | File 2 | overwritten at once by the next line. |
-| [`game/enemies/crow/crow.c:392`](../src/game/enemies/crow/crow.c#L392) | `Crow_ClimbAwayStep` | both | the limit is tested against 0 and not against the height, so it never levels out before the end. |
+| [`game/enemies/crow/crow.c:538`](../src/game/enemies/crow/crow.c#L538) | `Crow_ClimbAwayStep` | both | the limit is tested against 0 and not against the height, so it never levels out before the end. |
+| [`game/enemies/crow/crow.c:686`](../src/game/enemies/crow/crow.c#L686) | `Crow_DivePeckStep` | both | scales accel by +1 / (timer1 + 1) instead of -1 / (timer1 + 1), speeding up during the pull-out. |
+| [`game/enemies/crow/crow.c:808`](../src/game/enemies/crow/crow.c#L808) | `Crow_DiveLatchStep` | both | scales accel by +1 / (timer1 + 1) instead of -1 / (timer1 + 1), speeding up during the pull-out. |
 | [`game/enemies/g_mutant/g_mutant.c:335`](../src/game/enemies/g_mutant/g_mutant.c#L335) | `GMutant_StepPatternCursor` | both | the test is the wrong way round: a cursor below 5 goes back to 0, so it never reaches 5. |
 | [`game/enemies/g_mutant/g_mutant_hurt_and_glide_f1.c:121`](../src/game/enemies/g_mutant/g_mutant_hurt_and_glide_f1.c#L121) | `GMutant_StartFollowPattern` | File 1 | the test is the wrong way round: a step below 6 goes back to 0, so a pattern is not played through. |
 | [`game/enemies/g_mutant/g_mutant_hurt_and_glide_f2.c:201`](../src/game/enemies/g_mutant/g_mutant_hurt_and_glide_f2.c#L201) | `GMutant_StartFollowPattern` | File 2 | the test is the wrong way round: a step below 6 goes back to 0, so a pattern is not played through. |
@@ -50,6 +52,7 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/enemies/queen_leech/queen_leech_helpers_f2.c:63`](../src/game/enemies/queen_leech/queen_leech_helpers_f2.c#L63) | `QueenLeech_FindNearestPlayer` | File 2 | the flag 8 test reads the best player so far instead of the one being looked at; until one is found that is entry 0xFF, past the table. |
 | [`game/enemies/tentacle_tip/actions_f1.c:355`](../src/game/enemies/tentacle_tip/actions_f1.c#L355) | `TentacleTip_PickAttachNode` | File 1 | checks t->act[1] == 1 instead of other->act[1] == 1 when scanning other tentacle tips. |
 | [`game/enemies/thanatos/thanatos_pick_calm_action.c:58`](../src/game/enemies/thanatos/thanatos_pick_calm_action.c#L58) | `Thanatos_SetTurnToPoint` | both | turning back takes 0x10000 - d, not d - 0x8000, so the count is right only for a quarter turn. |
+| [`game/enemies/zombie/zombie.c:1221`](../src/game/enemies/zombie/zombie.c#L1221) | `Zombie_AlignPoseToSlope` | both | clamps pushA.v against backAng[0] instead of frontAng[0] when frontAng[0] is positive. |
 | [`game/enemies/zombie/zombie_walk_and_grab_f1.c:401`](../src/game/enemies/zombie/zombie_walk_and_grab_f1.c#L401) | `Zombie_GoToTargetNodeLoop` | File 1 | keeps bit 0 and clears the rest; the same step elsewhere (Zombie_ApproachObstacleNext) clears bit 0. |
 | [`game/not_sorted_yet/item_use_and_interaction_jobs.c:458`](../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L458) | `func_00547530` | both | overwrites the time just taken from the table, which is then never used. |
 | [`game/not_sorted_yet/item_use_and_interaction_jobs.c:697`](../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L697) | `JointEffect_FadeOutWhenOwnerGone` | both | the owner's enemy set is read before the test that there is an owner. Both games. |

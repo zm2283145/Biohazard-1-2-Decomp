@@ -43,7 +43,7 @@ u8 flGetHierarchySI(f32 *pos, s32 idx);
 void Nav_GetNodePos(f32 *out, u8 node);
 u8 Nav_RandomNeighbour(f32 *out, f32 *pos, s8 from, s32 a);
 void func_006C4410(Thing *t);
-s32 func_006C4EE0(Thing *t);
+s32 Thanatos_ShouldLeaveForTarget(Thing *t);
 s16 periodically_recompute_target_heading_and_return_limited_turn_step_candidate(Thing *t, void *pos, s32 a, u16 view,
                                                                                  s8 frames);
 s8 Enemy_FindNextRouteDoorPose(Thing *t, u8 *id, s32 *yaw, Vec3 *pos);

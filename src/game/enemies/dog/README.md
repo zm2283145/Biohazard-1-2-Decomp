@@ -77,6 +77,7 @@ Drafts that do not match the game yet: `choose_actor_6055e0_next_action_with_pol
 |---|---|
 | `Dog_Setup` | Action 0: sets a new dog up and starts the action its set asks for: hidden or asleep (action 5), down (action 4, step 1) or up and about (action 1) |
 | `Dog_ChaseStep` | Action 1, step 4: runs at its target, turning a little each frame |
+| `Dog_RushTargetStep` | Action 1, step 5: rushes toward the target in motion 8, steering around walls or turning around when the target is behind it, and chooses the next action once ... |
 | `Dog_TumbleOffLedgeStep` | Action 3, step 5: falls over an edge in the target's direction, if there is one: rolls down along the floor with motion 0x24 until the floor ahead is level or ... |
 | `Dog_AmbushRestStep` | Action 5, step 4: rests, with motions 0x14 and 0x15 in turn, until its set may start |
 | `Dog_HiddenReturnStep` | Action 5, step 5: stays hidden after it died, with its health back, until its set's timer has run out; then it comes back at the room's place for it, resting ... |
@@ -97,6 +98,7 @@ Drafts that do not match the game yet: `choose_actor_6055e0_next_action_with_pol
 | `Dog_Flinch` | Plays a flinch motion (0x1C plus the variant), then picks the next action by its health |
 | `Dog_PlayFallMotion` | Plays the dog's fall motion 0x26 (File 2's copy, in dog_f2.c, plays 0x22), then goes down with Dog_StartDown, which picks the step by its health and its set's ... |
 | `Dog_Attack` | Action 2 of the dog, attacking: on the first step shows it at full colour, then runs the step from the table |
+| `Dog_LeapAttackStep` | Action 2, step 0: leaps at the target with motion 0x14, rebounds off a hit character or blocking wall in motion 0xC, lands in motion 0x15, and returns to ... |
 | `Dog_MoveStep0` | Action 1, step 0: idles in the motion the variant gives until its wait ends or a target comes into range; steps 5 and 6 play motion 0x10 first |
 | `Dog_MoveStep7` | Action 1, step 7: moves with motion 7, turning toward the target, until the wait ends or the target is more than 500 units away |
 | `Dog_TurnToTargetStep` | Action 1, step 12: plays motion 0x13, turning toward the target between frames 6 and 30, and from frame 34 moves to the step saved with it |
@@ -155,6 +157,7 @@ Drafts that do not match the game yet: `choose_actor_6055e0_next_action_with_pol
 | `Dog_StartDown` | Goes to action 4: step 5 when the dog is dead and its set says so, else step 1 |
 | `Dog_StartAction` | Starts an action at a step, keeping the previous pair |
 | `Dog_StraightenUpperBody` | Puts the dog's upper body straight by clearing its turn offsets |
+| `Dog_UpdateHeadTrack` | Aims the dog's upper body straight ahead (0), toward its target (1), or 34 degrees left/right (2/3), sets the interpolation frame count when switching, and ... |
 | `Dog_StartTurnToTarget` | Starts to turn round to its target, with the motion for that side from frame 12, and keeps the angle |
 | `Dog_StartTurnToTargetSide` | Starts to turn toward the side its target is on, by a set angle a game frame |
 | `Dog_StartSetupMotion` | Starts the motion of a dog that has just been set up: lying down (from frame 102 of its lying motion) in action 4, else the motion in the action's fourth number |

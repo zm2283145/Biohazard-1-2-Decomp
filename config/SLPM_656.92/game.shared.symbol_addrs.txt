@@ -496,7 +496,8 @@ GammaHunter_SwipeStep = 0x00580AC0; // type:func guess
 GammaHunter_FlinchBySide = 0x00580C70; // type:func
 // src: BEHAVIOUR finishes knockdown motion and picks down action by health and water
 GammaHunter_FinishFall = 0x00580D50; // type:func
-primary_three_state3_ballistic_response_away_from_bound_entity_candidate = 0x00580F10; // type:func
+// src: BEHAVIOUR flies the gamma hunter backward along a ballistic arc after a hit until landing
+GammaHunter_KnockbackFlyStep = 0x00580F10; // type:func
 f2_func_00581A00 = 0x00581A00; // type:func
 // src: BEHAVIOUR goes to action 1, step 0 or 1 by chance
 GammaHunter_StartMoving = 0x00581F40; // type:func
@@ -1165,11 +1166,12 @@ Dog_StartSetupMotion = 0x005DEDF0; // type:func
 Dog_PitchToSlope = 0x005DEF10; // type:func
 // src: BEHAVIOUR puts its upper body straight
 Dog_StraightenUpperBody = 0x005DF230; // type:func
-select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate = 0x005DF250; // type:func
+// src: BEHAVIOUR aims the dog's head at its target, to the side, or straight ahead and steps its neck/head bones
+Dog_UpdateHeadTrack = 0x005DF250; // type:func
 Dog_StepHeadTrack = 0x005DF7F0; // type:func
 // src: BEHAVIOUR sets the speed, gravity and frames of a jump
 Dog_StartJumpTimer = 0x005DFAD0; // type:func
-// src: BEHAVIOUR function: The dog starts turning toward the side its target is on. (C name func_005DA220; called by tick_actor_6055e0_secondary_five_approach_obstacle_and_reversal_candidate; src/both_games/game/enemi
+// src: BEHAVIOUR function: The dog starts turning toward the side its target is on. (C name func_005DA220; called by Dog_RushTargetStep; src/both_games/game/enemi
 Dog_StartTurnToTargetSide = 0x005DFB90; // type:func
 // src: BEHAVIOUR starts to turn round to its target
 Dog_StartTurnToTarget = 0x005DFC00; // type:func
@@ -1332,7 +1334,8 @@ Licker_ApplyMotionMovement = 0x005FD210; // type:func
 Licker_ProbeSurfaces = 0x005FE370; // type:func
 // src: BEHAVIOUR Starts a fall: stores the fall speed and the gravity for one frame, and sets timer1 to the number of frames the fall of the given height takes.
 Licker_StartFall = 0x005FE980; // type:func
-prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate = 0x005FEB20; // type:func
+// src: BEHAVIOUR scales the licker's leap distance to a goal and blends motions 0x1A and 0x1B by pitch
+Licker_StartPitchBlendedLeap = 0x005FEB20; // type:func
 // src: BEHAVIOUR Plays one frame of the licker's motion with two layers: both advance, layer 0 is mixed in by its blend position, and the model's root movement is used up. Returns layer 0's result.
 Licker_TickBlendedMotion = 0x005FEEB0; // type:func
 // src: BEHAVIOUR Stages 10 to 13 of act[2] that several steps share: motion 0x15 leaves the resting crouch, and motion 0x16 (0x17 on the ceiling) takes it up again, then the step itself starts.
@@ -1636,7 +1639,8 @@ Scissortail_StepBackAndFall = 0x0062CD00; // type:func
 select_actor_target_response_then_adjust_approach_turn_and_restore_phase = 0x0062DBE0; // type:func
 // src: BEHAVIOUR body: saves the old action, starts the new one, tells the others
 Scissortail_SetAction = 0x0062E320; // type:func
-probe_oriented_lateral_segment_and_admit_turn_on_height_or_missing_contact_candidate = 0x006304E0; // type:func
+// src: BEHAVIOUR probes a sideways segment on the scissortail's surface and turns when blocked or unsupported
+Scissortail_CanStepSideways = 0x006304E0; // type:func
 derive_actor_ballistic_duration_from_global_acceleration_height_and_initial_velocity = 0x00630990; // type:func
 select_category_motion_with_previous_state_blend_and_special_initial_frame_policy = 0x00630A40; // type:func
 map_signed_response_kind_to_motion8_9_or_zero_and_activate = 0x00630C60; // type:func
@@ -1889,7 +1893,8 @@ GMutant_MoveByMotionStep = 0x00669A30; // type:func
 // src: BEHAVIOUR body: starts a motion with one variation's motion banks
 GMutant_SetMotion = 0x00669B60; // type:func
 func_00658830 = 0x00669C30; // type:func
-func_00659040 = 0x0066A440; // type:func
+// src: BEHAVIOUR steps the G-mutant's two bone-recoil slots from the local hit direction
+GMutant_StepBoneRecoil = 0x0066A440; // type:func
 // src: BEHAVIOUR steps through the eight motions of a stagger
 GMutant_NextStaggerMotion = 0x0066A810; // type:func
 GMutant_IsInDeathRouteStep = 0x0066ACC0; // type:func guess

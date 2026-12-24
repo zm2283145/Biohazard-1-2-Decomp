@@ -6663,7 +6663,7 @@ game,GammaHunter_Hurt,0x580b60,88,shared,src/game/enemies/gamma_hunter/gamma_hun
 game,GammaHunter_Flinch,0x580bc0,176,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_FlinchBySide,0x580c70,224,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_FinishFall,0x580d50,440,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
-game,primary_three_state3_ballistic_response_away_from_bound_entity_candidate,0x580f10,1160,original,,False,False,True
+game,GammaHunter_KnockbackFlyStep,0x580f10,1160,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
 game,GammaHunter_Down,0x5813a0,48,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_LieDownStep,0x5813d0,280,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_GetUpTurnedStep,0x5814f0,312,version,src/game/enemies/gamma_hunter/gamma_hunter_get_up_f2.c,False,False,True
@@ -7697,7 +7697,7 @@ game,Dog_StartSetupMotion,0x5dedf0,108,shared,src/game/enemies/dog/dog_motion_an
 game,Dog_IsPathBlockedF2,0x5dee60,176,version,src/game/enemies/dog/dog_f2.c,False,False,True
 game,Dog_PitchToSlope,0x5def10,792,original,,False,False,True
 game,Dog_StraightenUpperBody,0x5df230,28,shared,src/game/enemies/dog/dog_motion_and_actions.c,False,False,True
-game,select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate,0x5df250,1432,original,,False,False,True
+game,Dog_UpdateHeadTrack,0x5df250,1432,shared,src/game/enemies/dog/dog_motion_and_actions.c,False,False,True
 game,Dog_StepHeadTrack,0x5df7f0,732,shared,src/game/enemies/dog/dog_2.c,False,False,True
 game,Dog_StartJumpTimer,0x5dfad0,192,shared,src/game/enemies/dog/dog.c,False,False,True
 game,Dog_StartTurnToTargetSide,0x5dfb90,108,shared,src/game/enemies/dog/dog_motion_and_actions.c,False,False,True
@@ -8025,7 +8025,7 @@ game,Licker_SnapToSurface,0x5fe5f0,268,version,src/game/enemies/licker/licker_mo
 game,Licker_PitchToSlope,0x5fe700,628,shared,src/game/enemies/licker/licker_choose_close_attack.c,False,False,True
 game,Licker_StartFall,0x5fe980,180,shared,src/game/enemies/licker/licker.c,False,False,True
 game,request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40,0x5fea40,212,version,src/game/enemies/licker/licker_motion_and_heading_f2.c,False,False,True
-game,prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate,0x5feb20,900,original,,False,False,True
+game,Licker_StartPitchBlendedLeap,0x5feb20,900,shared,src/game/enemies/licker/licker_choose_and_start.c,False,False,True
 game,Licker_TickBlendedMotion,0x5feeb0,164,shared,src/game/enemies/licker/licker.c,False,False,True
 game,Licker_StartFirstMotion,0x5fef60,136,version,src/game/enemies/licker/licker_start_and_recoil_f2.c,True,False,True
 game,Licker_RestoreStepMotion,0x5feff0,344,version,src/game/enemies/licker/licker_start_and_recoil_f2.c,False,False,True
@@ -8510,7 +8510,7 @@ game,Scissortail_ProbeNearestWall,0x62fd50,628,shared,src/game/enemies/scissorta
 game,func_0062FFD0,0x62ffd0,652,original,,False,False,True
 game,func_00630260,0x630260,268,version,src/game/player/player_30_f2.c,False,False,True
 game,probe_sideways_and_turn,0x630370,364,version,src/game/player/player_32_f2.c,False,False,True
-game,probe_oriented_lateral_segment_and_admit_turn_on_height_or_missing_contact_candidate,0x6304e0,900,original,,False,False,True
+game,Scissortail_CanStepSideways,0x6304e0,900,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,snap_actor_to_support,0x630870,204,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,func_00630940,0x630940,76,version,src/game/player/player_f2.c,False,False,True
 game,derive_actor_ballistic_duration_from_global_acceleration_height_and_initial_velocity,0x630990,164,shared,src/game/enemies/scissortail/scissortail_4.c,False,False,True
@@ -8983,7 +8983,7 @@ game,GMutant_ChooseNext,0x669920,272,shared,src/game/enemies/g_mutant/g_mutant_c
 game,GMutant_MoveByMotionStep,0x669a30,296,version,src/game/enemies/g_mutant/g_mutant_f2.c,False,False,True
 game,GMutant_SetMotion,0x669b60,208,version,src/game/enemies/g_mutant/g_mutant_set_motion_f2.c,True,False,True
 game,func_00658830,0x669c30,2060,original,,False,False,True
-game,func_00659040,0x66a440,972,original,,False,False,True
+game,GMutant_StepBoneRecoil,0x66a440,972,shared,src/game/enemies/g_mutant/g_mutant_pattern_choice.c,False,False,True
 game,GMutant_NextStaggerMotion,0x66a810,180,shared,src/game/enemies/g_mutant/g_mutant.c,False,False,True
 game,GMutant_TakeHit,0x66a8d0,1004,shared,src/game/enemies/g_mutant/shared_actions.c,False,False,True
 game,GMutant_IsInDeathRouteStep,0x66acc0,96,shared,src/game/enemies/g_mutant/g_mutant_pattern_choice.c,False,False,True

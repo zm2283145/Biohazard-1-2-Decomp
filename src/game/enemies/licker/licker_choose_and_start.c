@@ -12,6 +12,7 @@
 #include "object.h"
 #include "effect.h"
 #include "gamedecl.h"
+#include "licker_leap.h"
 
 s8 Licker_PickResponseAction(Thing *t);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start,
@@ -100,8 +101,93 @@ void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F
                                                                                      f32 start);
 #endif
 /* Each game has its own function that starts a licker's motion. */
-#define START_MOTION VER(request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810, \
-                         request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40)
+#define START_MOTION VER_LABEL(request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810, \
+                               request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40)
+
+/* Scales the licker's leap distance toward goal and starts motion 0x1A, motion 0x1B, or a pitch-weighted blend of the
+   two across its active motion tracks.
+   Both games. */
+void Licker_StartPitchBlendedLeap(LickerLeapView *t, f32 *goal) {
+    s16 pitch = 0;
+    s16 ang[4];
+    Vec3 targetPos;
+    Vec3 dir;
+    Vec3 up = D_006DBD60;
+    Vec3 off = D_006DBD70;
+    Vec3 zero = { 0 };
+    f32 q[4];
+    f32 m[16];
+    f32 dist;
+    f32 w;
+    s16 i;
+
+    switch (t->e.posture) {
+    case 0:
+        func_003404F0(&targetPos.x, t->e.pos, &off.x);
+        break;
+    case 1:
+        Vec3_Scale(&off.x, t->normal, 50.0f);
+        func_003404F0(&targetPos.x, t->e.pos, &off.x);
+        break;
+    case 2:
+        Vec3_Sub(&targetPos.x, t->e.pos, &off.x);
+        break;
+    }
+    Geom_PitchAndHeadingTo(ang, goal, &targetPos.x);
+    dist = flvecCalcDistance(goal, &targetPos.x);
+    PointToPoint(&dir.x, goal, &targetPos.x);
+    dist += 100.0f;
+    if (dist > 600.0f) {
+        t->leapScale = D_00239E84;
+    } else {
+        t->leapScale = dist / 450.0f;
+    }
+    switch (t->e.posture) {
+    case 0:
+        pitch = ang[0] - t->e.rot[0];
+        break;
+    case 1:
+        build_direction_pair_quaternion_from_normalized_sum_candidate(t->normal, &up.x, q);
+        flQuatCnv(q, m);
+        flvecApplyMat33_2(&dir.x, m);
+        Geom_PitchAndHeadingTo(ang, &dir.x, &zero.x);
+        pitch = ang[0];
+        break;
+    case 2:
+        pitch = -ang[0];
+        break;
+    }
+    if (pitch == -0x4000) {
+        START_MOTION((Thing *)t, 0x1B, 0.0f);
+        return;
+    } else if (pitch == 0) {
+        START_MOTION((Thing *)t, 0x1A, 0.0f);
+        return;
+    } else if (pitch > -0x4000 && pitch < 0) {
+        s32 idx;
+
+        w = 1.0f - (f32)(-pitch) / 16384.0f;
+        START_MOTION((Thing *)t, 0x1A, 0.0f);
+        for (i = 0; (idx = i) < (u8)t->e.layerCount; i++) {
+            t->savedRootMove = *(Vec3 *)t->e.rootMove;
+            t->tracks[idx].event |= 8;
+            t->tracks[idx].blendKind = 2;
+            t->tracks[idx].blendStep = 0;
+            t->tracks[idx].weight = w;
+        }
+        initialize_animation_channel(0.0f, (DrawObjFull *)t, 0xFD, 0, 1);
+        blend_actor_primary_and_secondary_channel_nodes_candidate(
+            (DrawObjFull *)t, 0, t->tracks[0].weight, 1.0f - t->tracks[0].weight);
+        t->e.act[2] = 2;
+        return;
+    }
+    if (t->e.posture == 2) {
+        START_MOTION((Thing *)t, 0x1B, 0.0f);
+    } else {
+        START_MOTION((Thing *)t, 0x1A, 0.0f);
+    }
+    t->leapScale = 1.0f;
+}
 
 /* Stages 10 to 13 of act[2] that several steps share: motion 0x15 leaves the resting crouch, and motion 0x16 (0x17
    on the ceiling) takes it up again, then the step itself starts.

@@ -165,12 +165,14 @@ Drafts that do not match the game yet: `Char_FindAimTarget`.
 | Function | What it does |
 |---|---|
 | `update_aligned_actor` | The scissortail's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of its current action, moves it and keeps it ... |
+| `Scissortail_Init` | Action 0 of the scissortail: sets up its model matrix, collision spheres, wall or floor posture, and starting action (hidden in action 5, dead in action 4, or ... |
 | `fade_actor_out_with_sound` | Fades it out over a second, with sound 0x11; then starts action 5, step 6, notes 7 in its enemy set and tells the others |
 | `relocate_actor_to_room_slot` | Hides it with full health, then, once gEnemySetTimer has no entry for its set, puts it at its respawn point (number 0xBB5) and starts the step of action 5 that ... |
 | `choose_state_from_response` | Picks the next action from what it can do to its target: come closer, wait near it or attack, at random for some of the answers |
 | `flinch_when_wounded` | On the floor with byte 0xC38 set, one that is ours to run sometimes starts action 1, step 0xD: 4, 8, 20 or 80 times in 100, more often the less health it has ... |
 | `select_variant_for_step` | Picks act[3], the variant of the current action and step: at random for most, by which side its target is on for action 1 step 9, by the distance to its target ... |
 | `probe_sideways_and_turn` | Looks for a wall a quarter turn to one side of yaw |
+| `Scissortail_CanStepSideways` | Probes a sideways segment on the scissortail's surface; when the probe drops below its floor height or misses a supporting surface, starts a turn or retreat ... |
 | `enter_probe_state_by_distance` | When it has reached a probe point, starts action 1 at step 0x12 (within 100 of the point) or 0x11 and returns 1 |
 | `apply_item_use_result` | Character o uses an item |
 | `Scissortail_TakeHit` | Answers a hit on the scissortail: notes the attacker, plays the hit effect and sound and applies the damage (a kill or a knockdown marks its enemy set) |

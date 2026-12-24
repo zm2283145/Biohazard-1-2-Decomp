@@ -112,6 +112,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Enemy_ApplyHitDamage` | Takes the hit's damage off the enemy's health unless it cannot die |
 | `Enemy_SetTargetById` | Makes a player or NPC the enemy's target from one id: bit 7 set means an NPC, otherwise a player |
+| `Enemy_SavesActionInSet` | Returns 1 when an enemy's current attack action and step should be written back to its enemy set |
 | `Enemy_UpdateRouteGoal` | Moves the enemy along a route of the given group (any group when it is set to follow any): from the node at its feet when restarting, else on to the next node ... |
 | `Enemy_UpdateChaseGoal` | Keeps the enemy on its way to its target |
 | `Enemy_StartSetTimerByDifficulty` | Sets the timer of the enemy's set to one of eight values from the table of difficulty and enemy type, picked at random |

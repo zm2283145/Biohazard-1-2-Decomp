@@ -10,6 +10,8 @@
 #include "gamedecl.h"
 #include "dog.h"
 #include "enemy_update.h"
+#include "model.h"
+#include "vu0.h"
 
 extern u8 gEnemySetsDead[];
 extern void (*jtbl_006DA910[])(Thing *t);
@@ -148,6 +150,111 @@ void Dog_Attack(Thing *t) {
     jtbl_006DA900[t->act[1]](t);
 }
 
+#ifdef VERSION_F1
+/* Action 2, step 0: leaps at the target with motion 0x14, rebounds off a hit character or blocking wall in motion
+   0xC, lands in motion 0x15, and returns to chasing in action 1, step 5.
+   File 1 only. */
+void Dog_LeapAttackStep(DogLeapView *t) {
+    Vec3 push;
+    Thing *target = t->e.target;
+    f32 floorY;
+    f32 boneY;
+    f32 groundY;
+
+    if (target == NULL) {
+        return;
+    }
+    t->e.moveFlags |= 8;
+    t->e.noFloor = 1;
+    switch (t->e.act[2]) {
+    case 0:
+        t->e.act[2]++;
+        t->hitOff &= ~1;
+        Dog_ChangeMotion((Thing *)t, 0x14, 0.0f);
+        attach_contact_descriptor_from_three_banks_to_owner_packet((SndOwner *)t, 8, 1);
+        break;
+    case 1:
+        floorY = t->e.floorY;
+        boneY = ((FlBone **)((Slot1468 *)t->e.model)->blockTable)[2]->world[3][1];
+        if (tick_actor_animation_tracks_candidate((Thing *)t, 1.0f) > 0) {
+            t->e.act[2] = 10;
+        } else if (boneY - floorY > 122.0f) {
+            if (Enemy_HasTouchedCharacter((Thing *)t)) {
+                push = D_006DA978;
+                t->e.act[2] = 2;
+                t->hitOff |= 1;
+                flvecRotY(&push.x, kTwoPi * (f32)(s32)(u16)t->e.rot[1] / 65536.0f);
+                t->e.pos[0] = target->pos[0] + push.x;
+                t->e.pos[1] = boneY;
+                t->e.pos[2] = target->pos[2] + push.z;
+                t->e.rot[1] += -0x8000;
+                t->dropStepY = (f32)gFrameStep * ((122.0f - (t->e.pos[1] - floorY)) / 36.0f);
+                if (t->dropStepY > 0.0f) {
+                    t->dropStepY = 0.0f;
+                }
+                t->pushActive = 1;
+                t->e.moveFlags |= 4;
+                Dog_ChangeMotion((Thing *)t, 0xC, 0.0f);
+            } else if (Dog_IsPathBlocked((Thing *)t, 120.0f)) {
+                t->e.act[2] = 3;
+                t->hitOff |= 1;
+                t->e.rot[1] += -0x8000;
+                t->e.pos[1] = boneY;
+                t->dropStepY = (f32)gFrameStep * ((122.0f - (t->e.pos[1] - floorY)) / 36.0f);
+                if (t->dropStepY > 0.0f) {
+                    t->dropStepY = 0.0f;
+                }
+                t->pushActive = 1;
+                Dog_ChangeMotion((Thing *)t, 0xC, 0.0f);
+            }
+        }
+        if (t->e.pos[1] < floorY) {
+            t->e.pos[1] = floorY;
+        }
+        break;
+    case 2:
+        t->e.moveFlags |= 4;
+        /* fallthrough */
+    case 3:
+        t->e.pos[1] += t->dropStepY;
+        if (tick_actor_animation_tracks_candidate((Thing *)t, 1.0f) > 0) {
+            t->e.act[2] = 4;
+        }
+        break;
+    case 4:
+        t->e.act[2]++;
+        t->e.pos[1] = t->e.floorY;
+        Dog_ChangeMotion((Thing *)t, 0x15, 0.0f);
+        break;
+    case 5:
+        groundY = t->e.floorY;
+        if (tick_actor_animation_tracks_candidate((Thing *)t, 1.0f) > 0) {
+            t->e.pos[1] = groundY;
+            Dog_StartAction((Thing *)t, 1, 5);
+        }
+        if (t->e.pos[1] < groundY) {
+            t->e.pos[1] = groundY;
+        }
+        break;
+    case 10:
+        t->e.act[2]++;
+        Dog_ChangeMotion((Thing *)t, 0x15, 0.0f);
+        break;
+    case 11:
+        groundY = t->e.floorY;
+        if (tick_actor_animation_tracks_candidate((Thing *)t, 1.0f) > 0) {
+            t->e.pos[1] = groundY;
+            t->hitOff |= 1;
+            Dog_StartAction((Thing *)t, 1, 5);
+        }
+        if (t->e.pos[1] < groundY) {
+            t->e.pos[1] = groundY;
+        }
+        break;
+    }
+}
+#endif
+
 /* Action 1, step 0: idles in the motion the variant gives until its wait ends or a target comes into range; steps 5
    and 6 play motion 0x10 first.
    File 1 only. */
@@ -177,7 +284,7 @@ void Dog_MoveStep0(Thing *t) {
         }
         break;
     }
-    select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 0);
+    Dog_UpdateHeadTrack(t, 0);
 }
 
 s16 S16_ClampAbs(s16 v, s16 limit);
@@ -231,7 +338,7 @@ void Dog_TurnToTargetStep(Thing *t) {
             }
             break;
         }
-        select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 0);
+        Dog_UpdateHeadTrack(t, 0);
     }
 }
 extern f32 gEnemySpeedsColumn1[][3];
@@ -288,6 +395,6 @@ void Dog_CircleTargetStep(Thing *t) {
             tick_actor_animation_tracks_candidate(t, gEnemySpeeds[t->speedRow][0]);
             break;
         }
-        select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 1);
+        Dog_UpdateHeadTrack(t, 1);
     }
 }

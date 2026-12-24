@@ -16,6 +16,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GammaHunter_AlignToFloor` | Pitches the gamma hunter to the floor under it while it is hurt or down (actions 3 and 4) out of the water: the floor height behind and in front gives the slope |
 | `GammaHunter_ApplyRootMotion` | Scales and rotates rootMove into vel for the active action/step and advances pos |
 | `GammaHunter_UpdateWaterFloor` | Probes floor and water surfaces below the hunter and updates its water posture and collision sphere |
+| `GammaHunter_TryStartWaterJump` | Checks where the gamma hunter and its target stand relative to the water and starts its jump out of the water (action 2, step 0 or 1) or into/across the room ... |
 | `GammaHunter_GrabSwallowFront` | Runs the 5-step standing grab-and-swallow sequence in motions 0x14..0x17 |
 | `GammaHunter_GrabSwallowJump` | Runs the 5-step leaping grab-and-swallow sequence in motions 0x19..0x1C. File 2 also sets status bit 0x2000 |
 | `GammaHunter_StepSwallowPull` | Action 2, step 2 |
@@ -139,6 +140,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GammaHunter_IdleCycle` | Cycles between the gamma hunter's base idle motion and the alternate motion pair in D_006D62F0 until its loop count runs out or it picks a target |
 | `GammaHunter_ChaseTarget` | Pursues the gamma hunter's target along route nodes in motion 6 (or 5 in water) until its timer expires, it closes within 120 units, or its water flag changes |
 | `GammaHunter_FinishFall` | Chooses the knockdown motion by hit side and whether the hunter is in water |
+| `GammaHunter_KnockbackFlyStep` | Action 3, step 3: launches the gamma hunter backward from its attacker along a ballistic arc until it reaches the floor or water bed, then plays its landing ... |
 | `GammaHunter_GlideToSavedSpot` | Glides the gamma hunter over 20 frames to slideEnd/slideHeading while matching land or water motion |
 
 ### [step_tables_f1.c](step_tables_f1.c)

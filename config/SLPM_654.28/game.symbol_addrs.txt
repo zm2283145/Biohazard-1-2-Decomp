@@ -1947,8 +1947,8 @@ GammaHunter_Hurt = 0x0057BFF0; // type:func
 GammaHunter_FlinchBySide = 0x0057C0F0; // type:func
 // src: BEHAVIOUR finishes knockdown motion and picks down action by health and water
 GammaHunter_FinishFall = 0x0057C1D0; // type:func
-// src: COMMUNITY unverified community label (probable)
-primary_three_state3_ballistic_response_away_from_bound_entity_candidate = 0x0057C390; // type:func
+// src: BEHAVIOUR flies the gamma hunter backward along a ballistic arc after a hit until landing
+GammaHunter_KnockbackFlyStep = 0x0057C390; // type:func
 // src: BEHAVIOUR action 4 table: runs the down step
 GammaHunter_Down = 0x0057C820; // type:func
 // src: BEHAVIOUR action 4 step 1 (jtbl_006D62B0): the File 2 twin of this name gets up with motion 0x2E and turns round first from 0x2C
@@ -1982,8 +1982,8 @@ GammaHunter_PlayMotion = 0x0057DE60; // type:func
 // src: COMMUNITY unverified community label (probable)
 // src: COMMUNITY unverified community label (probable)
 GammaHunter_UpdateWaterFloor = 0x0057E1E0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-select_actor_surface_variant_transition_from_target_geometry_candidate = 0x0057E3E0; // type:func
+// src: BEHAVIOUR checks water/land target geometry and starts the gamma hunter's jump in or out
+GammaHunter_TryStartWaterJump = 0x0057E3E0; // type:func
 // src: BEHAVIOUR switches route walk to water-crossing step when floor ahead changes
 GammaHunter_CheckWaterEdge = 0x0057EB60; // type:func
 // src: BEHAVIOUR slot 23 of the per-type table (ENEMY_GAMMA_HUNTER)
@@ -2792,8 +2792,8 @@ Crow_IdlePeckOrLook = 0x005B0B50; // type:func
 Crow_MoveStep6 = 0x005B0CE0; // type:func
 // src: BEHAVIOUR step 7 of action 1: plays motion 7 to frame 20 and goes on to step 8 (the community label was variant_e_motion7_frame20_pause)
 Crow_TakeOffStep = 0x005B0E60; // type:func
-// src: COMMUNITY unverified community label (probable)
-actor_variant_e_six_phase_related_node_approach_and_rebound_candidate = 0x005B25E0; // type:func
+// src: BEHAVIOUR climbs and dives the crow at its target to latch on or rebound
+Crow_DiveLatchStep = 0x005B25E0; // type:func
 // src: BEHAVIOUR floor height under the crow when the line down is blocked, else -1 (the community label was query_variant_e_support_below_actor)
 Crow_FindFloorBelow = 0x005B2B40; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -3284,8 +3284,8 @@ Dog_MoveStep2 = 0x005D4C70; // type:func
 // src: BEHAVIOUR step 3 of action 1: plays motion 4, then chooses the next action (the community label was tick_actor_6055e0_secondary_three)
 Dog_MoveStep3 = 0x005D4D00; // type:func
 // src: COMMUNITY unverified community label (high)
-// src: COMMUNITY unverified community label (high)
-tick_actor_6055e0_secondary_five_approach_obstacle_and_reversal_candidate = 0x005D4F00; // type:func
+// src: BEHAVIOUR rushes the dog toward its target, steering around walls or starting turns
+Dog_RushTargetStep = 0x005D4F00; // type:func
 // src: BEHAVIOUR step 6 of action 1: plays motion 0xD and goes on (the community label was tick_actor_6055e0_secondary_six_motion_d)
 Dog_MoveStep6 = 0x005D5390; // type:func
 // src: BEHAVIOUR step 7 of action 1: moves in motion 7 turning toward the target (the community label was tick_actor_6055e0_secondary_seven_short_range_target_motion_candidate)
@@ -3365,8 +3365,8 @@ Dog_IsPathBlocked = 0x005D8E90; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: BEHAVIOUR puts its upper body straight (the community label was clear_actor_upper_body_turn_interpolation_offsets_candidate)
 Dog_StraightenUpperBody = 0x005D98C0; // type:func
-// src: COMMUNITY unverified community label (high)
-select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate = 0x005D98E0; // type:func
+// src: BEHAVIOUR aims the dog's head at its target, to the side, or straight ahead and steps its neck/head bones
+Dog_UpdateHeadTrack = 0x005D98E0; // type:func
 // src: BEHAVIOUR steps the dog's head track and turns its neck and head bones
 Dog_StepHeadTrack = 0x005D9E80; // type:func
 // src: BEHAVIOUR starts to turn round to its target (the community label was copy_cached_bearing_step_and_select_twelve_unit_motion_transition_candidate)
@@ -3630,8 +3630,8 @@ transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0 
 Licker_PickStepVariant = 0x005F0730; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
-// src: COMMUNITY unverified community label (high)
-probe_actor_61c3e0_forward_surface_transition_and_reposition_candidate = 0x005F11F0; // type:func
+// src: BEHAVIOUR probes ahead along velocity and moves the licker onto a hit wall
+Licker_StepOntoWallAhead = 0x005F11F0; // type:func
 // src: COMMUNITY unverified community label (high)
 probe_actor_61c3e0_surface_basis_boundaries_and_three_segment_continuation_candidate = 0x005F15A0; // type:func
 // src: BEHAVIOUR the same code as GiantBee_SteerOffSurface: turns the licker aside when its path leaves the height range on the floor or meets a wall
@@ -3646,8 +3646,8 @@ start_room23_mask_action = 0x005F2650; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 // src: COMMUNITY unverified community label (high)
 request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810 = 0x005F2810; // type:func
-// src: COMMUNITY unverified community label (high)
-prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate = 0x005F28F0; // type:func
+// src: BEHAVIOUR scales the licker's leap distance to a goal and blends motions 0x1A and 0x1B by pitch
+Licker_StartPitchBlendedLeap = 0x005F28F0; // type:func
 // src: BEHAVIOUR Plays one frame of the licker's motion with two layers: both advance, layer 0 is mixed in by its blend position, and the model's root movement is used up. Returns layer 0's result.
 Licker_TickBlendedMotion = 0x005F2C80; // type:func
 // src: BEHAVIOUR Starts the motion of a licker that has just been set up: lying down in action 4 (0x2C in step 3, else 0x30), else motion 0.
@@ -3987,8 +3987,8 @@ decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate
 Enemy_FindActiveOfSet = 0x0060D670; // type:func
 // src: BEHAVIOUR sets the target from a player or NPC id (bit 7 means NPC) (the community label was bind_actor_target_from_packed_group_and_slot_byte_candidate)
 Enemy_SetTargetById = 0x0060D780; // type:func
-// src: COMMUNITY unverified community label (high)
-classify_actor_state_tuple_for_snapshot_policy_candidate = 0x0060D820; // type:func
+// src: BEHAVIOUR returns whether an enemy's current attack action and step should be saved to its enemy set
+Enemy_SavesActionInSet = 0x0060D820; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 store_shared_control_byte_by_low8_index_candidate = 0x0060DC60; // type:func
@@ -4263,8 +4263,8 @@ Effect_WaitThenStart = 0x00622D80; // type:func guess
 update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate = 0x00622F00; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present = 0x00623520; // type:func
-// src: COMMUNITY unverified community label (high)
-initialize_actor_655560_variant_resources_bounds_support_and_entry_state_candidate = 0x00624070; // type:func
+// src: BEHAVIOUR sets up a File 1 scissortail's collision, surface alignment, health, and initial action
+Scissortail_Init = 0x00624070; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 dispatch_actor_655d40_substates = 0x006244F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -4333,8 +4333,8 @@ hide_c37_actor_and_periodically_request_state_e_under_room_owner_gate_candidate 
 // src: BEHAVIOUR type 36 action 5 step 0 probe: traces forward for a 0x100001 wall and aligns pose to its normal
 Scissortail_ClingToWall = 0x0062B180; // type:func
 // src: COMMUNITY unverified community label (high)
-// src: COMMUNITY unverified community label (high)
-probe_oriented_lateral_segment_and_admit_turn_on_height_or_missing_contact_candidate = 0x0062B4F0; // type:func
+// src: BEHAVIOUR probes a sideways segment on the scissortail's surface and turns when blocked or unsupported
+Scissortail_CanStepSideways = 0x0062B4F0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 // src: COMMUNITY unverified community label (confirmed)
 admit_room_owned_actor_record_flag_then_select_related_target_by_score = 0x0062B950; // type:func
@@ -5610,8 +5610,8 @@ Zombie_EnterHitReactionByKind = 0x006795C0; // type:func
 Zombie_EnterHitReaction = 0x00679700; // type:func
 // src: BEHAVIOUR puts it in action 4 at the step its kind, parameter and health decide
 Zombie_EnterDown = 0x006797D0; // type:func
-// src: COMMUNITY unverified community label (high)
-sample_two_actor_joint_surface_heights_and_approach_incline_angles_candidate = 0x00679960; // type:func
+// src: BEHAVIOUR samples floor heights under two zombie joints and steps its slope angles
+Zombie_AlignPoseToSlope = 0x00679960; // type:func
 // src: BEHAVIOUR brings both pushes back toward 0 by 200
 Zombie_DecayPushes = 0x00679CE0; // type:func
 // src: BEHAVIOUR advances its route, publishes a random door transition and enters (7,2)
@@ -6945,12 +6945,14 @@ GammaHunter_BehindAttackStep = 0x0057B040; // type:func guess
 GammaHunter_LungeFromWaterStep = 0x0057B140; // type:func
 // src: BEHAVIOUR crawls toward the target with motion 4
 Caterpillar_CrawlToTarget = 0x005A2900; // type:func
-func_005B2020 = 0x005B2020; // type:func
+// src: BEHAVIOUR climbs and dives the crow at its target to peck on contact, then brakes and resumes flying
+Crow_DivePeckStep = 0x005B2020; // type:func
 // src: BEHAVIOUR Moth_DiveAttack (giant moth action 2 step 0 diving attack)
 Moth_DiveAttack = 0x005CA8B0; // type:func
 // src: BEHAVIOUR function: Puts the alpha hunter back to its starting state: hidden, with its first motion, on the nearest route point. (C name func_005E30B0; table 23AB48[0]; src/both_games/game/enemies/alpha_hunter/
 AlphaHunter_ResetStep = 0x005E30B0; // type:func
-func_005D5C20 = 0x005D5C20; // type:func
+// src: BEHAVIOUR runs the dog's leap attack step, rebound, landing, and return to chasing
+Dog_LeapAttackStep = 0x005D5C20; // type:func
 // src: BEHAVIOUR function: The downed crow lies where it is, repeating one motion. (C name func_005B39C0; table 23A930[0] 23A934[0]; src/both_games/game/enemies/crow/crow.c:444)
 Crow_LieStep = 0x005B39C0; // type:func
 // src: BEHAVIOUR function: The crow stays hidden until it may start and then flies in circles. (C name func_005B3A80; table 6D8020[0] 6D8020[1]; src/both_games/game/enemies/crow/crow.c:469)
@@ -7802,7 +7804,7 @@ Crow_SetMotion = 0x005B4600; // type:func
 Dog_Attack = 0x005D5BD0; // type:func
 // src: BEHAVIOUR function: The dog stays hidden until it may start, waits out its delay and then moves on to appear. (C name func_005D74E0; table 6DA950[2]; src/both_games/game/enemies/dog/dog_4.c:42)
 Dog_WaitOutDelayStep = 0x005D74E0; // type:func
-// src: BEHAVIOUR function: The dog starts turning toward the side its target is on. (C name func_005DA220; called by tick_actor_6055e0_secondary_five_approach_obstacle_and_reversal_candidate; src/both_games/game/enemi
+// src: BEHAVIOUR function: The dog starts turning toward the side its target is on. (C name func_005DA220; called by Dog_RushTargetStep; src/both_games/game/enemi
 Dog_StartTurnToTargetSide = 0x005DA220; // type:func
 // src: BEHAVIOUR function: Unidentified enemy type 30 moves toward its target for a while and then picks what to do. (C name func_005DB530; table 6DACD0[5]; src/both_games/game/enemies/type_30/type_30.c:109)
 Enemy30_ApproachStep = 0x005DB530; // type:func
@@ -7838,7 +7840,7 @@ Enemy_GetRandomLongWait = 0x00603420; // type:func
 Enemy_PickNpcTarget = 0x00604520; // type:func
 // src: BEHAVIOUR pool.c description: a free effect in the list (where: 0 first, 1 last, 2 after, 3 before); body takes it from the free stack; Effect_Free is its counterpart
 Effect_Alloc = 0x00620280; // type:func
-// src: BEHAVIOUR function: Sets how long the scissortail's new step lasts. (C name func_00629340; called by update_aligned_actor, initialize_actor_655560_variant_resources_bounds_support_and_entry_state_candidate; src
+// src: BEHAVIOUR function: Sets how long the scissortail's new step lasts. (C name func_00629340; called by update_aligned_actor, Scissortail_Init; src
 Scissortail_SetStepTimers = 0x00629340; // type:func
 // src: BEHAVIOUR answers a hit on the scissortail (update_aligned_actor calls it while a hit is pending), like Crow_TakeHit
 Scissortail_TakeHit = 0x006295B0; // type:func
@@ -8862,3 +8864,12 @@ gInteractionReactions = 0x0023A818;
 gPoseShotPosition = 0x006D5DE8;
 InteractionJob_ClaimItemSlot = 0x00571820; // type:func guess
 Thing_StepCameraSequence = 0x006D0030; // type:func guess
+
+// src: BEHAVIOUR checks if Thanatos has been apart from its target across floor bands and picks a jump node
+Thanatos_ShouldLeaveForTarget = 0x006C4EE0; // type:func
+
+// src: BEHAVIOUR steps the G-mutant's two bone-recoil slots from the local hit direction
+GMutant_StepBoneRecoil = 0x00659040; // type:func
+
+// src: BEHAVIOUR flies the crow after its target while avoiding obstacles and holding altitude
+Crow_ChaseFlyStep = 0x005B0F00; // type:func

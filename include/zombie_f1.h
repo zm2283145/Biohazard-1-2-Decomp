@@ -73,7 +73,8 @@ u16 random_number(s32 n);
 void request_spatial_actor_sound_bank12();
 s32 resolve_interaction_pose_through_two_id_banks_candidate(u8 id, Character *t, f32 *pos, s32 *yaw, s32 mode);
 void Enemy_EndAction(Thing *t);
-void sample_two_actor_joint_surface_heights_and_approach_incline_angles_candidate();
+/* match: empty parameter list lets callers pass s8 or s32 while the definition takes s8 reverse. */
+void Zombie_AlignPoseToSlope(Thing *t, s8 reverse);
 void Enemy_EnterState(
     Thing *t, s32 act, s32 step);
 s32 Zombie_ChooseActionByTargetHeight(Enemy *t);

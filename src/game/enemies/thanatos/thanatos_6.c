@@ -360,12 +360,13 @@ u32 func_006C21E0(Thing *t);
 s32 Thanatos_IsPathToTargetBlocked(Thing *t, u8 kind); /* match: called with the target's kind too, which it ignores */
 s8 resolve_actor_route_goal(Thing *t, s32 slot, f32 *out, f32 *a, f32 *b);
 void Thanatos_PickAttack(Thing *t);
-s32 func_006C4EE0(Thing *t);
+s32 Thanatos_ShouldLeaveForTarget(Thing *t);
 
 #ifdef VERSION_F1
 /* Action 6, step 0: walks after its target. It starts running (step 1, with a random sub-step from D_0023B2D0) as
    soon as func_006C21E0 gives a speed; it stops (func_006C4410) once its interest in the target drops under 0xFA,
-   attacks a target within 170 and goes home (action 1, step 4) when func_006C4EE0 says so. It heads straight for the
+   attacks a target within 170 and goes home (action 1, step 4) when Thanatos_ShouldLeaveForTarget says so. It heads
+   straight for the
    target, or by the route map while something blocks the way, taking a new route point within 100 and every 600
    frames. Sub-steps 2 and 3 turn it half round when the target starts out of view.
    File 1 only. */
@@ -410,7 +411,7 @@ void Thanatos_ChaseWalkStep(Thing *t) {
             Thanatos_PickAttack(t);
             return;
         }
-        if (func_006C4EE0(t)) {
+        if (Thanatos_ShouldLeaveForTarget(t)) {
             t->act[0] = 1;
             t->act[1] = 4;
             t->act[2] = 0xFF;
@@ -489,7 +490,8 @@ extern f32 D_00239D54;
 
 #ifdef VERSION_F1
 /* Action 6, step 1: runs after its target. It switches to any other player in reach (sub-step 5), goes home
-   (action 1, step 4) when func_006C4EE0 says so, and stops to swipe (sub-step 2, then action 1) or leaps (sub-step 5)
+   (action 1, step 4) when Thanatos_ShouldLeaveForTarget says so, and stops to swipe (sub-step 2, then action 1) or
+   leaps (sub-step 5)
    as filter_kind_by_distance allows its planned attack. Sub-step 5 leaps on frame 14, 30 or 44 of the run with
    sound 0x33; sub-step 6 rises while the leap is under way and ends it (func_006C4410) on the motion's event. It
    steers like the walk step, by the route map while something blocks the way.
@@ -533,7 +535,7 @@ void Thanatos_ChaseRunStep(Thing *t) {
                 return;
             }
         }
-        if (func_006C4EE0(t)) {
+        if (Thanatos_ShouldLeaveForTarget(t)) {
             t->act[0] = 1;
             t->act[1] = 4;
             t->act[2] = 0xFF;

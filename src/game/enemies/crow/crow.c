@@ -24,6 +24,7 @@
 #include "vu0.h"
 #include "crow.h"
 #include "enemy_update.h"
+#include "model.h"
 
 extern void (*D_006D7FB0[])(Thing *t);
 void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b);
@@ -365,6 +366,151 @@ void Crow_TakeOffStep(Thing *t) {
     }
 }
 
+#ifdef VERSION_F1
+/* Action 1, step 8: flies after its target (or the last spot where it saw one), banking around walls and holding its
+   height until its step timer runs out and it chooses the next action.
+   File 1 only. */
+void Crow_ChaseFlyStep(CrowChaseFlyView *t) {
+    Vec3 hit;
+    Vec3 away;
+    Vec3 nrm;
+    Thing *target = t->e.target;
+    s32 flag;
+    f32 dist;
+    s32 diff;
+    s16 step;
+    f32 dx;
+    f32 dz;
+
+    tick_actor_animation_tracks_candidate((Thing *)t, 1.0f);
+    if (Thing_PickTarget((Thing *)t, 0xFA)) {
+        t->lostTarget = 0;
+    } else {
+        if (t->lostTarget == 0) {
+            *(Vec3 *)t->savedPos = *(Vec3 *)t->e.pos;
+        }
+        t->lostTarget = 1;
+    }
+    switch (t->e.act[2]) {
+    case 0:
+        t->e.act[2]++;
+        t->noFloor = 1;
+        t->climbVec[0] = 0.0f;
+        t->climbVec[2] = 0.0f;
+        t->climbVec[1] = 3.5f;
+        t->e.timer2 = 180;
+        if (!(t->prevAct0 == 1 && t->prevAct1 == 8)) {
+            t->prevTurnStep = 0;
+            t->avoidTimer = 0;
+        }
+        Crow_SetMotion((Thing *)t, 7, 20.0f);
+        activate_actor_animation_track_banks((Thing *)t);
+        /* fallthrough */
+    case 1:
+        t->pushActive = 1;
+        Crow_MoveByMotionStep((Thing *)t);
+        t->turnStep = 0;
+        flag = 0;
+        if (t->avoidTimer > 0) {
+            if (--t->avoidTimer <= 0) {
+                t->avoidTimer = 0;
+            }
+            t->turnStep = t->prevTurnStep;
+        } else if (probe_variant_e_forward((DrawObjFull *)t, &nrm.x, &hit.x, 0, 100.0f) != 0) {
+            if ((step = t->prevTurnStep) != 0) {
+                if (step >= 0) {
+                    t->turnStep = gFrameStep << 10;
+                } else {
+                    t->turnStep = (-gFrameStep) << 10;
+                }
+            } else {
+                Vec3_Scale(&away.x, &nrm.x, 300.0f);
+                func_003404F0(&away.x, &away.x, &hit.x);
+                if ((s16)(func_00346C50(t->e.pos, &away.x) - t->e.rot[1]) >= 0) {
+                    t->turnStep = gFrameStep << 10;
+                } else {
+                    t->turnStep = (-gFrameStep) << 10;
+                }
+            }
+            t->avoidTimer = 4 / gFrameStep;
+        } else {
+            if (t->lostTarget != 0) {
+                dx = t->savedPos[0] - t->e.pos[0];
+                dz = t->savedPos[2] - t->e.pos[2];
+                dist = Math_SafeSqrt(dx * dx + dz * dz);
+                diff = (s16)(func_00346C50(t->e.pos, t->savedPos) - t->e.rot[1]);
+            } else {
+                dist = t->e.targetDist;
+                diff = t->e.targetAngle;
+            }
+            if (dist > 125.0f && ((s16)diff >= 0x38F || (s16)diff < -0x38E)) {
+                t->turnStep = S16_ClampAbs(diff, t->e.turnSpeed2);
+            }
+            t->avoidTimer = 0;
+        }
+        if (t->turnStep > 0) {
+            flag = 2;
+        } else if (t->turnStep < 0) {
+            flag = 1;
+        }
+        t->e.rot[1] += t->turnStep;
+        t->prevTurnStep = t->turnStep;
+        if (flag != 0) {
+            if ((s8)flag == 1) {
+                if ((t->e.rot[2] += 0x400) >= 0x2000) {
+                    t->e.rot[2] = 0x2000;
+                }
+            } else {
+                if ((t->e.rot[2] -= 0x400) < -0x1FFF) {
+                    t->e.rot[2] = -0x2000;
+                }
+            }
+        } else if (t->e.rot[2] > 0) {
+            if ((t->e.rot[2] -= 0x400) <= 0) {
+                t->e.rot[2] = 0;
+            }
+        } else {
+            if ((t->e.rot[2] += 0x400) >= 0) {
+                t->e.rot[2] = 0;
+            }
+        }
+        flag = 0;
+        if (t->ceilingClamp != 0) {
+            if (D_0047092C[0] - 100.0f > t->e.pos[1]) {
+                func_003404F0(t->e.pos, t->e.pos, t->climbVec);
+                flag = 1;
+            } else if (D_0047092C[0] - 20.0f < t->e.pos[1]) {
+                Vec3_Sub(t->e.pos, t->e.pos, t->climbVec);
+            }
+        } else if (200.0f + t->groundY > t->e.pos[1] || 200.0f + target->pos[1] >= t->e.pos[1]) {
+            func_003404F0(t->e.pos, t->e.pos, t->climbVec);
+            flag = 1;
+        } else if (250.0f + t->groundY <= t->e.pos[1]) {
+            Vec3_Sub(t->e.pos, t->e.pos, t->climbVec);
+        }
+        if (flag != 0) {
+            if ((t->e.rot[0] -= 0x400) < -0xFFF) {
+                t->e.rot[0] = -0x1000;
+            }
+        } else {
+            if ((t->e.rot[0] += 0x400) >= 0) {
+                t->e.rot[0] = 0;
+            }
+        }
+        if (--t->e.timer2 <= 0) {
+            t->e.timer2 = 180;
+            if ((random_number(1) & 0xF) != 0) {
+                spawn_actor_effect_c6_with_random_mode_count_candidate((Thing *)t, 2);
+            }
+        }
+        if (--t->e.timer1 <= 0) {
+            Crow_ChooseAction((Thing *)t);
+        }
+        break;
+    }
+}
+#endif
+
 /* Action 1, step 10: climbs away, nose up, until it is 1500 units above its floor value, then goes to action 5, step 3
    (hidden).
    File 1 only. */
@@ -463,6 +609,247 @@ void Crow_GlideToSentPose(Thing *t) {
 void Crow_Attack(Thing *t) {
     jtbl_006D7FE8[t->act[1]](t);
 }
+
+#ifdef VERSION_F1
+/* match: -O4,s schedules direct stack float loads and omits redundant reloads in both dive attack steps. */
+#pragma optimization_level 4
+#pragma optimize_for_size on
+
+/* Action 2, step 0: climbs, dives at the target's upper body to peck on contact, levels out, and returns to chasing
+   in action 1, step 8.
+   File 1 only. */
+void Crow_DivePeckStep(CrowDiveView *t) {
+    Vec3 vec;
+    s16 ang[4];
+    Vec3 nrm;
+    Vec3 hit;
+    Thing *target = t->e.target;
+    f32 floorY;
+    f32 d;
+
+    if (target == NULL) {
+        return;
+    }
+    switch (t->e.act[2]) {
+    case 0:
+        t->e.act[2]++;
+        t->e.rot[2] = 0;
+        t->e.rot[0] = 0;
+        t->e.timer1 = 30 / gFrameStep;
+        t->accel[1] = 4.0f;
+        Crow_SetMotion((Thing *)t, 9, 0.0f);
+        activate_actor_animation_track_banks((Thing *)t);
+        break;
+    case 1:
+        t->pushActive = 1;
+        t->e.pos[1] += t->accel[1];
+        if (t->ceilingClamp != 0 && D_0047092C[0] - 20.0f <= t->e.pos[1]) {
+            t->e.pos[1] = D_0047092C[0] - 20.0f;
+        }
+        t->e.rot[1] = t->e.rot[1] + S16_ClampAbs(t->e.targetAngle, t->e.turnSpeed2);
+        tick_actor_animation_tracks_candidate((Thing *)t, 1.0f);
+        if (--t->e.timer1 < 0) {
+            t->e.act[2]++;
+            Crow_SetMotion((Thing *)t, 10, 0.0f);
+            activate_actor_animation_track_banks((Thing *)t);
+        }
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate((Thing *)t, 1.0f) == 1) {
+            t->e.act[2]++;
+            PointToPoint(&vec.x, ((FlBone **)((Slot1468 *)target->model)->blockTable)[11]->world[3], t->e.pos);
+            d = Math_SafeSqrt(vec.x * vec.x + vec.y * vec.y + vec.z * vec.z);
+            Vec3_Scale(t->speed, &vec.x, 20.0f / d);
+            vec = *(Vec3 *)((FlBone **)((Slot1468 *)target->model)->blockTable)[11]->world[3];
+            Geom_PitchAndHeadingTo(ang, t->e.pos, &vec.x);
+            t->e.rot[1] = ang[1];
+            if ((t->e.rot[0] = ang[0]) < 0) {
+                t->e.rot[0] = 0x10000 - t->e.rot[0];
+            }
+            Crow_SetMotion((Thing *)t, 11, 0.0f);
+            activate_actor_animation_track_banks((Thing *)t);
+            t->hitOff &= ~1;
+            attach_contact_descriptor_from_three_banks_to_owner_packet((SndOwner *)t, 0x10, 1);
+        }
+        break;
+    case 3:
+        tick_actor_animation_tracks_candidate((Thing *)t, 1.0f);
+        func_003404F0(t->e.pos, t->e.pos, t->speed);
+        floorY = Crow_FindFloorBelow((DrawObjFull *)t);
+        if (!(floorY < t->e.pos[1])) {
+            t->e.pos[1] = floorY;
+        }
+        if (Enemy_HasTouchedCharacter((Thing *)t)) {
+            t->e.act[2]++;
+            t->hitOff |= 1;
+            t->e.timer1 = 10 / gFrameStep;
+            /* @bug: scales accel by +1 / (timer1 + 1) instead of -1 / (timer1 + 1), speeding up during the pull-out. */
+            Vec3_Scale(t->accel, t->speed, 1.0f / (f32)(t->e.timer1 + 1));
+            t->pitchStep = (s16)(s32)((f32)(-t->e.rot[0]) / (f32)t->e.timer1);
+        } else if (t->e.pos[1] <= ((FlBone **)((Slot1468 *)target->model)->blockTable)[21]->world[3][1] ||
+                   probe_variant_e_forward((DrawObjFull *)t, &nrm.x, &hit.x, 0, 70.0f) != 0) {
+            t->e.act[2]++;
+            t->hitOff |= 1;
+            t->e.timer1 = 10 / gFrameStep;
+            Vec3_Scale(t->accel, t->speed, 1.0f / (f32)(t->e.timer1 + 1));
+            t->pitchStep = (s16)(s32)((f32)(-t->e.rot[0]) / (f32)t->e.timer1);
+            Crow_SetMotion((Thing *)t, 13, 0.0f);
+            activate_actor_animation_track_banks((Thing *)t);
+        }
+        break;
+    case 4:
+        func_003404F0(t->e.pos, t->e.pos, t->speed);
+        func_003404F0(t->speed, t->speed, t->accel);
+        floorY = Crow_FindFloorBelow((DrawObjFull *)t);
+        if (!(floorY < t->e.pos[1])) {
+            t->e.pos[1] = floorY;
+        }
+        t->e.rot[0] += t->pitchStep;
+        if (--t->e.timer1 <= 0) {
+            t->e.act[2]++;
+            t->e.rot[0] = 0;
+            SetVector((Vec3 *)t->accel, 0.0f, 0.2f, 0.0f);
+            SetVector((Vec3 *)t->speed, 0.0f, 0.0f, 0.0f);
+            Crow_SetMotion((Thing *)t, 12, 0.0f);
+            activate_actor_animation_track_banks((Thing *)t);
+        }
+        break;
+    case 5:
+        func_003404F0(t->e.pos, t->e.pos, t->speed);
+        func_003404F0(t->speed, t->speed, t->accel);
+        floorY = Crow_FindFloorBelow((DrawObjFull *)t);
+        if (!(floorY < t->e.pos[1])) {
+            t->e.pos[1] = floorY;
+        }
+        if (tick_actor_animation_tracks_candidate((Thing *)t, 1.0f) == 1) {
+            t->e.rot[1] -= 0x8000;
+            Crow_SetMotion((Thing *)t, 7, 20.0f);
+            activate_actor_animation_track_banks((Thing *)t);
+            Crow_StartAction((Thing *)t, 1, 8);
+        }
+        break;
+    }
+}
+
+/* Action 2, step 1: climbs, dives at the target to latch on in action 2, step 2 when grabAnswer confirms contact, or
+   pulls out and returns to chasing in action 1, step 8.
+   File 1 only. */
+void Crow_DiveLatchStep(CrowDiveView *t) {
+    Vec3 vec;
+    s16 ang[4];
+    Vec3 nrm;
+    Vec3 hit;
+    Thing *target = t->e.target;
+    f32 floorY;
+    f32 d;
+
+    if (target == NULL) {
+        return;
+    }
+    switch (t->e.act[2]) {
+    case 0:
+        t->e.act[2]++;
+        t->e.rot[2] = 0;
+        t->e.rot[0] = 0;
+        t->e.timer1 = 30 / gFrameStep;
+        t->accel[1] = 4.0f;
+        Crow_SetMotion((Thing *)t, 9, 0.0f);
+        activate_actor_animation_track_banks((Thing *)t);
+        break;
+    case 1:
+        t->pushActive = 1;
+        t->e.pos[1] += t->accel[1];
+        if (t->ceilingClamp != 0 && D_0047092C[0] - 20.0f <= t->e.pos[1]) {
+            t->e.pos[1] = D_0047092C[0] - 20.0f;
+        }
+        t->e.rot[1] = t->e.rot[1] + S16_ClampAbs(t->e.targetAngle, t->e.turnSpeed2);
+        tick_actor_animation_tracks_candidate((Thing *)t, 1.0f);
+        if (--t->e.timer1 < 0) {
+            t->e.act[2]++;
+            Crow_SetMotion((Thing *)t, 10, 0.0f);
+            activate_actor_animation_track_banks((Thing *)t);
+        }
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate((Thing *)t, 1.0f) == 1) {
+            t->e.act[2]++;
+            PointToPoint(&vec.x, ((FlBone **)((Slot1468 *)target->model)->blockTable)[21]->world[3], t->e.pos);
+            d = Math_SafeSqrt(vec.x * vec.x + vec.y * vec.y + vec.z * vec.z);
+            Vec3_Scale(t->speed, &vec.x, 20.0f / d);
+            vec = *(Vec3 *)((FlBone **)((Slot1468 *)target->model)->blockTable)[11]->world[3];
+            Geom_PitchAndHeadingTo(ang, t->e.pos, &vec.x);
+            t->e.rot[1] = ang[1];
+            if ((t->e.rot[0] = ang[0]) < 0) {
+                t->e.rot[0] = 0x10000 - t->e.rot[0];
+            }
+            Crow_SetMotion((Thing *)t, 11, 0.0f);
+            activate_actor_animation_track_banks((Thing *)t);
+            t->e.grabAnswer = 0;
+            t->hitOff &= ~1;
+            attach_contact_descriptor_from_three_banks_to_owner_packet((SndOwner *)t, 0x11, 1);
+        }
+        break;
+    case 3:
+        tick_actor_animation_tracks_candidate((Thing *)t, 1.0f);
+        func_003404F0(t->e.pos, t->e.pos, t->speed);
+        floorY = Crow_FindFloorBelow((DrawObjFull *)t);
+        if (!(floorY < t->e.pos[1])) {
+            t->e.pos[1] = floorY;
+        }
+        if (t->e.grabAnswer == 1) {
+            if (Crow_TargetContactActor((Thing *)t)) {
+                Crow_StartAction((Thing *)t, 2, 2);
+            }
+        } else if (t->e.pos[1] <= ((FlBone **)((Slot1468 *)target->model)->blockTable)[21]->world[3][1] ||
+                   probe_variant_e_forward((DrawObjFull *)t, &nrm.x, &hit.x, 0, 70.0f) != 0) {
+            t->e.act[2]++;
+            t->hitOff |= 1;
+            t->e.timer1 = 10 / gFrameStep;
+            /* @bug: scales accel by +1 / (timer1 + 1) instead of -1 / (timer1 + 1), speeding up during the pull-out. */
+            Vec3_Scale(t->accel, t->speed, 1.0f / (f32)(t->e.timer1 + 1));
+            t->pitchStep = (s16)(s32)((f32)(-t->e.rot[0]) / (f32)t->e.timer1);
+            Crow_SetMotion((Thing *)t, 13, 10.0f);
+            activate_actor_animation_track_banks((Thing *)t);
+        }
+        break;
+    case 4:
+        tick_actor_animation_tracks_candidate((Thing *)t, 1.0f);
+        func_003404F0(t->e.pos, t->e.pos, t->speed);
+        func_003404F0(t->speed, t->speed, t->accel);
+        floorY = Crow_FindFloorBelow((DrawObjFull *)t);
+        if (!(floorY < t->e.pos[1])) {
+            t->e.pos[1] = floorY;
+        }
+        t->e.rot[0] += t->pitchStep;
+        if (--t->e.timer1 <= 0) {
+            t->e.act[2]++;
+            t->e.rot[0] = 0;
+            SetVector((Vec3 *)t->accel, 0.0f, 0.2f, 0.0f);
+            SetVector((Vec3 *)t->speed, 0.0f, 0.0f, 0.0f);
+            Crow_SetMotion((Thing *)t, 12, 0.0f);
+            activate_actor_animation_track_banks((Thing *)t);
+        }
+        break;
+    case 5:
+        func_003404F0(t->e.pos, t->e.pos, t->speed);
+        func_003404F0(t->speed, t->speed, t->accel);
+        floorY = Crow_FindFloorBelow((DrawObjFull *)t);
+        if (!(floorY < t->e.pos[1])) {
+            t->e.pos[1] = floorY;
+        }
+        if (tick_actor_animation_tracks_candidate((Thing *)t, 1.0f) == 1) {
+            t->e.rot[1] -= 0x8000;
+            Crow_SetMotion((Thing *)t, 7, 20.0f);
+            activate_actor_animation_track_banks((Thing *)t);
+            Crow_StartAction((Thing *)t, 1, 8);
+        }
+        break;
+    }
+}
+
+#pragma optimize_for_size reset
+#pragma optimization_level reset
+#endif
 
 /* Takes the player or NPC that the crow's contact record names as its target; returns 0 when there is none. The name
    is a guess.

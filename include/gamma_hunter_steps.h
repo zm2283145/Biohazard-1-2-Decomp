@@ -26,7 +26,8 @@ void GammaHunter_SwipeStep(Thing *t);
 /* After a hit. */
 void GammaHunter_Flinch(Thing *t);
 void GammaHunter_FlinchBySide(Thing *t);
-void primary_three_state3_ballistic_response_away_from_bound_entity_candidate(Thing *t);
+/* match: empty parameter list lets the definition take GammaBallisticView * without a cast CSE. */
+void GammaHunter_KnockbackFlyStep();
 
 #ifdef VERSION_F1
 

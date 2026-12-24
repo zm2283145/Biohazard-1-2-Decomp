@@ -13,6 +13,7 @@
 #include "options.h"
 #include "vu0.h"
 #include "enemy_knock.h"
+#include "licker_leap.h"
 
 #ifdef VERSION_F2
 /* File 2's own versions of these. */
@@ -80,7 +81,6 @@ extern EnemySet gEnemySets[];
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s32 mode);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 void func_340310(s16 x, s16 y, s16 z, f32 *m);
-void func_003404F0(f32 *out, f32 *a, f32 *b);
 s32 func_00346C50(f32 *a, f32 *b);
 RelocRecord *lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(u16 a, u16 b, u16 slot);
 void Char_BounceHeadingOffWall(Thing *t, f32 *v);
@@ -749,6 +749,96 @@ void Licker_BuildMatrixAndMove(Thing *t) {
     mtx[12] = t->pos[0];
     mtx[13] = t->pos[1];
     mtx[14] = t->pos[2];
+}
+
+/* Probes ahead along the licker's velocity vector; when a climbable wall blocks the segment, aligns its heading and
+   position to the wall normal and enters surface-change step 0xF.
+   File 1 only. */
+void Licker_StepOntoWallAhead(LickerLeapView *t) {
+    s32 kind;
+    Vec3 hit;
+    Vec3 nrm;
+    Vec3 end;
+    Vec3 step;
+    Vec3 zero = { 0 };
+    s32 flip;
+    f32 len;
+    f32 d;
+
+    len = flvecCalcLength(t->e.vel);
+    if (len <= 0.0f) {
+        return;
+    }
+    if (t->e.motion == 0xA || t->e.motion == 0xB) {
+        Vec3_Scale(&step.x, t->e.vel, 60.0f / len);
+    } else {
+        Vec3_Scale(&step.x, t->e.vel, 100.0f / len);
+    }
+    func_003404F0(&end.x, &step.x, t->e.pos);
+    if (Grid_ShortenSegment(t->e.pos, &end.x, &hit.x, &nrm.x, -1, 0, &kind) == 0) {
+        return;
+    }
+    if (!(kind & 1)) {
+        return;
+    }
+    if (!(kind & 0x100000)) {
+        return;
+    }
+    t->e.prevAct[0] = t->e.act[0];
+    t->e.prevAct[1] = t->e.act[1];
+    t->savedMotion = t->e.motion;
+    t->e.act[3] = t->e.act[1];
+    t->e.act[1] = 0xF;
+    flip = 0;
+    if (t->e.posture == 0) {
+        t->e.act[2] = 2;
+    } else {
+        t->e.act[2] = 3;
+    }
+    if (t->e.posture == 2) {
+        if (flvecInnerProduct(t->normal, &nrm.x) == 0.0f) {
+            if (t->e.motion == 0xA) {
+                t->e.rot[1] = (s16)func_00346C50(&nrm.x, &zero.x) + 0x4000;
+            } else if (t->e.motion == 0xB) {
+                t->e.rot[1] = (s16)func_00346C50(&nrm.x, &zero.x) - 0x4000;
+            } else {
+                t->e.rot[1] = func_00346C50(&nrm.x, &zero.x);
+            }
+            flip = 1;
+        } else {
+            if (t->e.motion == 0xA) {
+                t->e.rot[1] = (s16)func_00346C50(&zero.x, &nrm.x) + 0x4000;
+            } else if (t->e.motion == 0xB) {
+                t->e.rot[1] = (s16)func_00346C50(&zero.x, &nrm.x) - 0x4000;
+            } else {
+                t->e.rot[1] = func_00346C50(&zero.x, &nrm.x);
+            }
+        }
+    } else {
+        if (t->e.motion == 0xA) {
+            t->e.rot[1] = (s16)func_00346C50(&nrm.x, &zero.x) + 0x4000;
+        } else if (t->e.motion == 0xB) {
+            t->e.rot[1] = (s16)func_00346C50(&nrm.x, &zero.x) - 0x4000;
+        } else {
+            t->e.rot[1] = func_00346C50(&nrm.x, &zero.x);
+        }
+    }
+    if (t->e.motion == 0xA || t->e.motion == 0xB) {
+        d = 51.0f;
+    } else {
+        d = 101.0f;
+    }
+    t->e.moveFlags |= 1;
+    t->e.pos[0] = hit.x + nrm.x * d;
+    t->e.pos[1] = hit.y + nrm.y * d;
+    t->e.pos[2] = hit.z + nrm.z * d;
+    Licker_BuildMatrixAndMove((Thing *)t);
+    if (flip != 0) {
+        t->e.rot[1] += -0x8000;
+    }
+    t->e.tellOthers = 7;
+    t->wallHit = hit;
+    *(Vec3 *)t->normal = nrm;
 }
 
 /* Goes back to the motion of the given step after the licker has changed to another surface.

@@ -14,6 +14,7 @@
 #include "gamedecl.h"
 #include "g_mutant.h"
 #include "g_mutant_pattern.h"
+#include "vu0.h"
 
 extern void *gHitEffects[];
 extern s16 gLoopIndex; /* a shared loop counter */
@@ -35,6 +36,84 @@ void GMutant_SetMotion(Thing *t, s32 motion, u8 set, f32 start, f32 blend) {
     }
     initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(t, motion, blend, start);
     activate_actor_animation_track_banks(t);
+}
+
+/* Steps up to two active bone-recoil slots on the G-mutant, tilting each bone away from the local hit direction and
+   decaying the angles back to zero.
+   Both games. */
+void GMutant_StepBoneRecoil(GMutantRecoilView *t) {
+    Vec3 localDir;
+    f32 inv[16];
+    s8 i;
+    f32 ax;
+    f32 az;
+    f32 *pz;
+
+    for (i = 0, pz = &localDir.z; i < 2; i++) {
+        switch (t->recoil[i].phase) {
+        case 0:
+            return;
+        case 1:
+            if (--t->recoil[i].timer == 0) {
+                t->recoil[i].phase++;
+            }
+            break;
+        case 2:
+            flmatInvert(inv, t->e.mtx);
+            flvecApplyMat33(&localDir.x, t->e.hitDir, inv);
+            t->recoil[i].phase++;
+            ax = localDir.x;
+            az = *pz;
+            if (ax < 0.0f) {
+                ax *= -1.0f;
+            }
+            if (az < 0.0f) {
+                az *= -1.0f;
+            }
+            t->recoil[i].angX = D_006E0580[t->recoil[i].boneIdx].a;
+            t->recoil[i].angY = D_006E0580[t->recoil[i].boneIdx].b;
+            if (ax > az) {
+                t->recoil[i].angX = (s16)(s32)((f32)t->recoil[i].angX * localDir.x);
+                t->recoil[i].angY = (s16)(s32)((f32)t->recoil[i].angY * *pz);
+            } else {
+                t->recoil[i].angY = (s16)(s32)((f32)t->recoil[i].angY * localDir.x);
+                t->recoil[i].angX = (s16)(s32)((f32)t->recoil[i].angX * *pz);
+            }
+            t->recoil[i].stepX = -(t->recoil[i].angX / D_006E0580[t->recoil[i].boneIdx].frames);
+            t->recoil[i].stepY = -(t->recoil[i].angY / D_006E0580[t->recoil[i].boneIdx].frames);
+            t->recoil[i].stepX /= (s16)gFrameStep;
+            t->recoil[i].stepY /= (s16)gFrameStep;
+            break;
+        case 3:
+            t->recoil[i].angX += t->recoil[i].stepX;
+            t->recoil[i].angY += t->recoil[i].stepY;
+            if (t->recoil[i].stepX > 0) {
+                if (t->recoil[i].angX >= 0) {
+                    t->recoil[i].angX = 0;
+                }
+            } else {
+                if (t->recoil[i].angX <= 0) {
+                    t->recoil[i].angX = 0;
+                }
+            }
+            if (t->recoil[i].stepY > 0) {
+                if (t->recoil[i].angY >= 0) {
+                    t->recoil[i].angY = 0;
+                }
+            } else {
+                if (t->recoil[i].angY <= 0) {
+                    t->recoil[i].angY = 0;
+                }
+            }
+            if (t->recoil[i].angX == 0 && t->recoil[i].angY == 0) {
+                t->recoil[i].phase = 0;
+                return;
+            }
+            break;
+        }
+        compose_actor_model_node_basis_from_signed16_angle_triple_candidate(
+            (Thing *)t, t->recoil[i].boneIdx, &t->recoil[i].angX);
+    }
 }
 
 /* NOT USED BY FILE 2: its own is in game/enemies/g_mutant/g_mutant_hit_effect_f2.c. */

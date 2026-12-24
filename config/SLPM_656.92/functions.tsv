@@ -699,7 +699,7 @@ game	00580B60	22	GammaHunter_Hurt	C
 game	00580BC0	44	GammaHunter_Flinch	C	582BF0 55EB00 582030
 game	00580C70	56	GammaHunter_FlinchBySide	C	582BF0 55EB00 582030
 game	00580D50	110	GammaHunter_FinishFall	C	582BF0 55EB00 582310 583460
-game	00580F10	290	primary_three_state3_ballistic_response_away_from_bound_entity_candidate	left	57DF80 582BF0 55EFB0 55EB00 582310 583460
+game	00580F10	290	GammaHunter_KnockbackFlyStep	C	57DF80 582BF0 55EFB0 55EB00 582310 583460
 game	005813A0	12	GammaHunter_Down	C	
 game	005813D0	70	GammaHunter_LieDownStep	C	582BF0 55EFB0 613780 582310 55EB00 583460
 game	005814F0	78	GammaHunter_GetUpTurnedStep	C	582BF0 57B350 55EB00 582030 583460
@@ -1733,7 +1733,7 @@ game	005DEDF0	27	Dog_StartSetupMotion	C	57CC60 55EFB0
 game	005DEE60	44	Dog_IsPathBlockedF2	C	549A00
 game	005DEF10	198	Dog_PitchToSlope	left	5F2B60
 game	005DF230	7	Dog_StraightenUpperBody	C	
-game	005DF250	358	select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate	left	5DF7F0 5DF230
+game	005DF250	358	Dog_UpdateHeadTrack	C	5DF7F0 5DF230
 game	005DF7F0	183	Dog_StepHeadTrack	C	
 game	005DFAD0	48	Dog_StartJumpTimer	C	
 game	005DFB90	27	Dog_StartTurnToTargetSide	C	5DECC0 55EFB0
@@ -2061,7 +2061,7 @@ game	005FE5F0	67	Licker_SnapToSurface	C	549660
 game	005FE700	157	Licker_PitchToSlope	C	5F2B60
 game	005FE980	45	Licker_StartFall	C	
 game	005FEA40	53	request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40	C	57CC60 55EB00
-game	005FEB20	225	prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate	left	57C7A0 5FEA40 55F640 55F600
+game	005FEB20	225	Licker_StartPitchBlendedLeap	C	57C7A0 5FEA40 55F640 55F600
 game	005FEEB0	41	Licker_TickBlendedMotion	C	545530 55F8F0 55E930 55F600 55EEA0
 game	005FEF60	34	Licker_StartFirstMotion	C	57CC60 55EFB0
 game	005FEFF0	86	Licker_RestoreStepMotion	C	5FEA40 55EFB0
@@ -2546,7 +2546,7 @@ game	0062FD50	157	Scissortail_ProbeNearestWall	C	549660
 game	0062FFD0	163	func_0062FFD0	left	5F2B60
 game	00630260	67	func_00630260	C	612150 62E320
 game	00630370	91	probe_sideways_and_turn	C	549660 62E320
-game	006304E0	225	probe_oriented_lateral_segment_and_admit_turn_on_height_or_missing_contact_candidate	left	62E320 549660
+game	006304E0	225	Scissortail_CanStepSideways	C	62E320 549660
 game	00630870	51	snap_actor_to_support	C	549660
 game	00630940	19	func_00630940	C	612150
 game	00630990	41	derive_actor_ballistic_duration_from_global_acceleration_height_and_initial_velocity	C	
@@ -3019,7 +3019,7 @@ game	00669920	68	GMutant_ChooseNext	C	66AED0 613780 66AD20
 game	00669A30	74	GMutant_MoveByMotionStep	C	
 game	00669B60	52	GMutant_SetMotion	C	611190 55EFB0 55EB00
 game	00669C30	515	func_00658830	left	
-game	0066A440	243	func_00659040	left	55EF20
+game	0066A440	243	GMutant_StepBoneRecoil	C	55EF20
 game	0066A810	45	GMutant_NextStaggerMotion	C	66B370 66AFE0 669B60
 game	0066A8D0	251	GMutant_TakeHit	C	614680 611DF0 611E40 615A40 63AA90 6159E0 66ACC0 6150D0 57C2B0
 game	0066ACC0	24	GMutant_IsInDeathRouteStep	C	

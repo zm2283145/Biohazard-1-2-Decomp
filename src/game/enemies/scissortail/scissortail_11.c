@@ -13,6 +13,7 @@
 #include "thing.h"
 #include "gamedecl.h"
 #include "vu0.h"
+#include "scissortail_surface.h"
 
 /* Four angles copied as one value. */
 typedef struct {
@@ -183,6 +184,95 @@ void update_aligned_actor(Thing *t) {
         flmatScale33(((FlBone **)t->model->blockTable)[41]->local[0], D_00239E34);
         flmatScale33(((FlBone **)t->model->blockTable)[42]->local[0], D_00239E34);
     }
+}
+
+/* Action 0 of the scissortail: sets up its model matrix, collision spheres, wall or floor posture, and starting
+   action (hidden in action 5, dead in action 4, or active in action 1).
+   File 1 only. */
+void Scissortail_Init(ScissortailSurfaceView *t) {
+    u8 floorKind;
+
+    func_00340310(t->e.rot[0], t->e.rot[1], t->e.rot[2], (Mat44 *)t->e.mtx);
+    t->e.visible = 1;
+    t->shadowReady = 1;
+    t->drawAlpha = 1.0f;
+    t->routeDone = 0;
+    t->e.motion = -1;
+    if (t->e.def == 0) {
+        t->e.shadowDef = D_006DE8A8[0];
+        t->e.hitShape = D_006DE960[0];
+        *(ThingVec4 *)t->e.prevSphere = *(ThingVec4 *)t->e.sphere = t->baseSphere = *D_006DE9A0[0];
+    } else if (t->e.def == 1) {
+        t->e.shadowDef = D_006DE8A8[1];
+        t->e.hitShape = D_006DE960[1];
+        *(ThingVec4 *)t->e.prevSphere = *(ThingVec4 *)t->e.sphere = t->baseSphere = *D_006DE9A0[1];
+    } else {
+        t->e.shadowDef = D_006DE8A8[2];
+        t->e.hitShape = D_006DE960[2];
+        *(ThingVec4 *)t->e.prevSphere = *(ThingVec4 *)t->e.sphere = t->baseSphere = *D_006DE9A0[2];
+    }
+    t->e.enemyFlags |= 4;
+    t->e.enemyFlags |= 0x201;
+    t->e.collMask = 0x20FFFF;
+    t->floorFlags = 0;
+    t->shadowKind = 3;
+    t->shadowAlpha = 0x19;
+    t->recoilFlag = 0;
+    t->extraFlag = 0;
+    t->e.chaseRange = 180.0f;
+    t->farRange = 700.0f;
+    memset(t->e.prevAct, 0, 4);
+    memset(t->timersClear, 0, 8);
+    t->curItem = 0;
+    t->e.timer3 = 600 / gFrameStep;
+    if (gOptions.scenario == 1 && gOptions.room == 0x12) {
+        *(ThingVec4 *)t->e.prevSphere = *(ThingVec4 *)t->e.sphere = t->baseSphere = *D_006DE9A0[3];
+        t->e.enemyFlags &= ~0xC0;
+        t->e.hasGoal = 1;
+    } else {
+        t->e.enemyFlags |= 0xC0;
+        t->e.hasGoal = 0;
+    }
+    t->e.turnSpeed = 0x16C;
+    t->e.turnSpeed2 = 0x2D8;
+    if (t->e.posture == 1) {
+        if (Scissortail_ProbeNearestWall((Thing *)t, (Vec3 *)t->normal, (Vec3 *)t->point) != 0) {
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(t->tilt, t->normal, (s8)t->e.posture);
+            func_003404F0(t->e.pos, t->point, t->normal);
+        } else {
+            t->e.posture = 0;
+        }
+    } else {
+        t->normal[0] = 0.0f;
+        t->normal[1] = 1.0f;
+        t->normal[2] = 0.0f;
+    }
+    t->floorY2 = Coll_GetFloorHeight(t->e.pos, &floorKind, 0xFF);
+    if (t->startHidden != 0) {
+        t->e.act[0] = 5;
+        t->e.act[1] = t->startHidden - 1;
+        t->e.act[2] = 0;
+        t->e.act[3] = 0;
+        t->e.visible = 0;
+    } else if (gEnemySetsDead[t->e.set * 0x60] & 3) {
+        D_0071A050[t->e.set * 0x60] = 0;
+        t->e.posture = 0;
+        t->e.act[0] = 4;
+        t->e.act[1] = 3;
+        t->e.act[2] = 5;
+        t->e.act[3] = 0;
+    } else {
+        t->e.act[0] = 1;
+        t->e.act[1] = 0;
+        t->e.act[2] = 0;
+        t->e.act[3] = 0;
+        if (t->e.hp <= 0) {
+            t->e.hp = t->e.maxHp;
+        }
+        Scissortail_SetStepTimers((Thing *)t);
+        t->e.tellOthers = 7;
+    }
+    select_terminal_motion((Thing *)t);
 }
 
 /* Fades it out over a second, with sound 0x11; then starts action 5, step 6, notes 7 in its enemy set and tells the
@@ -440,7 +530,74 @@ s32 probe_sideways_and_turn(Thing *t, s32 yaw, s8 side) {
     }
     return 0;
 }
+#endif
 
+/* Probes a sideways segment on the scissortail's surface; when the probe drops below its floor height or misses a
+   supporting surface, starts a turn or retreat step and returns 1.
+   Both games. */
+s32 Scissortail_CanStepSideways(ScissortailSurfaceView *t, s16 yaw, s8 side, f32 *normal) {
+    s32 kind;
+    Vec3 dir = D_006DE7C0;
+    Vec3 end;
+    Vec3 hit;
+    Vec3 nrm;
+    f32 m[16];
+    s16 turn;
+
+    Vec3_Scale(&dir.x, &dir.x, t->scaleZ);
+    switch (side) {
+    case 0:
+        turn = yaw + 0x4000;
+        break;
+    case 1:
+        turn = yaw - 0x4000;
+        break;
+    case 2:
+        turn = yaw + 0x4000;
+        break;
+    case 3:
+        turn = yaw - 0x4000;
+        break;
+    }
+    flvecRotY(&dir.x, VER_LABEL(kTwoPi, D_00239D30) * (f32)(turn & 0xFFFF) / 65536.0f);
+    flQuatCnv(t->tilt, m);
+    flvecApplyMat33_2(&dir.x, m);
+    func_003404F0(&dir.x, &dir.x, t->e.pos);
+    if (dir.y < t->floorY2) {
+        if (t->e.act[1] >= 4 && t->e.act[1] < 8) {
+            Scissortail_SetAction((Thing *)t, 1, 8);
+        } else {
+            Scissortail_SetAction((Thing *)t, 1, 3);
+            t->e.act[3] = (side & 1) ^ 1;
+        }
+        return 1;
+    }
+    if (side < 2) {
+        dir.x += t->normal[0] * (150.0f * t->scaleX);
+        dir.z += t->normal[2] * (150.0f * t->scaleZ);
+        end = dir;
+        end.x -= normal[0] * (150.0f * t->scaleX);
+        end.z -= normal[2] * (150.0f * t->scaleZ);
+    } else {
+        dir.x -= t->normal[0] * (150.0f * t->scaleX);
+        dir.z -= t->normal[2] * (150.0f * t->scaleZ);
+        end = dir;
+        dir.x += normal[0] * (150.0f * t->scaleX);
+        dir.z += normal[2] * (150.0f * t->scaleZ);
+    }
+    if (Grid_ShortenSegment(&dir.x, &end.x, &hit.x, &nrm.x, -1, 0, &kind) != 1) {
+        if (t->e.act[1] >= 4 && t->e.act[1] < 8) {
+            Scissortail_SetAction((Thing *)t, 1, 8);
+        } else {
+            Scissortail_SetAction((Thing *)t, 1, 3);
+            t->e.act[3] = (side & 1) ^ 1;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+#ifdef VERSION_F1
 /* When it has reached a probe point, starts action 1 at step 0x12 (within 100 of the point) or 0x11 and returns 1.
    File 1 only. */
 s32 enter_probe_state_by_distance(Thing *t) {

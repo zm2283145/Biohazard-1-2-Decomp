@@ -59,6 +59,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_ChooseNextAction` | Picks the next action toward its target when a step has finished, unless scenario 2 wants it elsewhere |
 | `transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0` | Starts an action at a step: remembers the old action, clears act[2] and act[3], sets the step's timers and tells the others |
 | `request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810` | Starts a motion from a frame, blending -6 into motions 0x15 to 0x17 and 10 frames in action 1 (not from a few motions); a motion that is playing already plays ... |
+| `Licker_StartPitchBlendedLeap` | Scales the licker's leap distance toward goal and starts motion 0x1A, motion 0x1B, or a pitch-weighted blend of the two across its active motion tracks |
 | `Licker_LeaveRestingPoseStep` | Stages 10 to 13 of act[2] that several steps share: motion 0x15 leaves the resting crouch, and motion 0x16 (0x17 on the ceiling) takes it up again, then the ... |
 | `Licker_PickIdleStep` | Starts an idle step of action 1: from the plain idle it picks at random one of four idle steps (0 to 3), leaving its resting crouch first, then sets the step's ... |
 | `Licker_ClearLookHistory` | Clears the numbers the look-around step keeps between frames |
@@ -235,6 +236,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_PickResponseAction` | The licker picks how to answer its target (keep its distance, go for it, or attack when close), seeing 300 units all round from the ceiling and 600 units ... |
 | `Licker_ReactToTarget` | The licker picks its next action toward its target unless scenario 2 sends it elsewhere first, idling when the target interests it too little and turning to ... |
 | `Licker_BuildMatrixAndMove` | Builds the licker's matrix from its rotation (and the tilt of the wall or ceiling it holds), moves it by its own movement and the outside push stored for this ... |
+| `Licker_StepOntoWallAhead` | Probes ahead along the licker's velocity vector; when a climbable wall blocks the segment, aligns its heading and position to the wall normal and enters ... |
 | `Licker_RestoreStepMotion` | Goes back to the motion of the given step after the licker has changed to another surface |
 | `Licker_GetHeadingToPoint` | Returns the heading from the licker to a point, as seen on the surface it holds on to |
 | `Licker_TakeHit` | Takes a hit, as Dog_TakeHit: frees a player it holds, applies the damage and marks its set dead, then picks the reaction |

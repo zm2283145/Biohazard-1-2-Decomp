@@ -65,7 +65,7 @@ u8 flGetHierarchySI(f32 *pos, s32 idx);
 void Nav_GetNodePos(f32 *out, u8 node);
 u8 Nav_RandomNeighbour(f32 *out, f32 *pos, s8 from, s32 a);
 void func_006C4410(Thing *t);
-s32 func_006C4EE0(Thing *t);
+s32 Thanatos_ShouldLeaveForTarget(Thing *t);
 s16 periodically_recompute_target_heading_and_return_limited_turn_step_candidate(Thing *t, void *pos, s32 a, u16 view,
                                                                                  s8 frames);
 s8 Enemy_FindNextRouteDoorPose(Thing *t, u8 *id, s32 *yaw, Vec3 *pos);
@@ -383,7 +383,8 @@ void Thanatos_Roam(Thing *t) {
 }
 
 /* Action 1, step 0: wanders from node to node of the room's route map, turning to the next one when it is within 100.
-   Goes for a target as soon as it has one; now and then stops to wait (action 5), and starts step 4 when func_006C4EE0
+   Goes for a target as soon as it has one; now and then stops to wait (action 5), and starts step 4 when
+   Thanatos_ShouldLeaveForTarget
    says so. Sub-steps 2 and 3 turn it half round when the first node is behind it.
    File 1 only. */
 void Thanatos_WanderStep(Thing *t) {
@@ -476,7 +477,7 @@ void Thanatos_WanderStep(Thing *t) {
                 t->turnSpeed, 0x6AA4, t->unkC84);
         }
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        if (func_006C4EE0(t) != 0) {
+        if (Thanatos_ShouldLeaveForTarget(t) != 0) {
             t->act[0] = 1;
             t->act[1] = 4;
             t->act[2] = 0xFF;

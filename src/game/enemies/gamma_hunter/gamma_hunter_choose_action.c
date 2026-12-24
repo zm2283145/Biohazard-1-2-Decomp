@@ -43,7 +43,7 @@ void GammaHunter_ChooseAction(Thing *t) {
         return;
     }
 #else
-    if (select_actor_surface_variant_transition_from_target_geometry_candidate(t)) {
+    if (GammaHunter_TryStartWaterJump(t)) {
         return;
     }
 #endif

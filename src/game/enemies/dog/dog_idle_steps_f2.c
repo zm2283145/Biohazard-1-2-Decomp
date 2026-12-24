@@ -46,7 +46,7 @@ void Dog_IdleWaitStepF2(Thing *t) {
         }
         break;
     }
-    select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 1);
+    Dog_UpdateHeadTrack(t, 1);
 }
 
 /* File 2: idles looking for a target. While its motion plays it tries each frame to pick one within 250 units and
@@ -82,5 +82,5 @@ void Dog_SearchIdleStepF2(Thing *t) {
         }
         break;
     }
-    select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 0);
+    Dog_UpdateHeadTrack(t, 0);
 }

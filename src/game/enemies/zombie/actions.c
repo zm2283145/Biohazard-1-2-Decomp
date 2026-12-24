@@ -114,7 +114,7 @@ void Zombie_StandUp(Thing *t) {
                 }
             }
         } else if (t->unkD45 != 0 && !(t->motionTracks[0].frame <= 100.0f)) {
-            sample_two_actor_joint_surface_heights_and_approach_incline_angles_candidate(t, (s8)(t->act[3] & 1));
+            Zombie_AlignPoseToSlope(t, (s8)(t->act[3] & 1));
         }
         break;
     }

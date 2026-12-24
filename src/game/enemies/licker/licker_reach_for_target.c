@@ -36,7 +36,7 @@ s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(DrawObjFull *t, s32 a, s32 b);
 
 extern f32 gEnemySpeedsColumn2[][3];
-void prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate(DrawObjFull *o, void *ptr);
+#include "licker_leap.h"
 u8 Licker_TickBlendedMotion(DrawObjFull *o, f32 speed);
 /* Action 2, step 1. Reaches for its target: starts a motion chosen by the distance to the target, stretches one
    bone of its model by the scale it works out, and goes back to action 1 when the motion ends.
@@ -51,7 +51,7 @@ void Licker_ReachForTargetStep(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate(
+        Licker_StartPitchBlendedLeap(
             o, ((ModelBones *)target->model)->unk82C + 0x30);
         activate_actor_animation_track_banks(o);
         v->unk115 &= 0xFE;

@@ -84,4 +84,6 @@ typedef struct {
     u32 flagsC94;       /* 0xC94 / 0xCB0: Thanatos behavior flags */
 } ThanatosHitView;
 
+s32 Thanatos_ShouldLeaveForTarget(Thing *t);
+
 #endif

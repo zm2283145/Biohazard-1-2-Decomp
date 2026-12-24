@@ -41,5 +41,5 @@ EnemyStep jtbl_006D62A0[4] = {
     GammaHunter_Flinch,
     GammaHunter_FlinchBySide,
     GammaHunter_FinishFall,
-    primary_three_state3_ballistic_response_away_from_bound_entity_candidate,
+    GammaHunter_KnockbackFlyStep,
 };

@@ -4,7 +4,7 @@
 
 /* Actions. */
 EnemyStep D_006DE5C0[6] = {
-    initialize_actor_655560_variant_resources_bounds_support_and_entry_state_candidate,
+    Scissortail_Init,
     dispatch_actor_655d40_substates,
     dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback,
     mark_actor_record_status_bit10_dispatch_reaction_table_and_run_internal_variant_motion,

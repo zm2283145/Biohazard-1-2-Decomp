@@ -98,7 +98,6 @@ void request_spatial_actor_sound_bank12(Thing *t, s32 id, s32 a);
 s32 Enemy_TurnYawLimited(Thing *t, s16 turn, s16 step);
 void Zombie_SetMotionFromFrame(Thing *t, s32 motion, s8 mode, f32 frame);
 s32 Enemy_HasNoHealthAndSetFlagged(Thing *t);
-void sample_two_actor_joint_surface_heights_and_approach_incline_angles_candidate(Thing *t, s32 a);
 void Zombie_SetWait();
 void Enemy_SetEventCode(Thing *t, s32 a);
 
@@ -449,7 +448,7 @@ void Zombie_RecoverFromHit(Thing *t) {
             break;
         }
         if (t->unkD45 != 0 && !(t->layers[0].frame <= 100.0f)) {
-            sample_two_actor_joint_surface_heights_and_approach_incline_angles_candidate(t, 1);
+            Zombie_AlignPoseToSlope(t, 1);
         }
         break;
     }
@@ -487,7 +486,7 @@ void Zombie_ReactByHitSide(Thing *t) {
             break;
         }
         if (t->unkD45 != 0 && !(t->layers[0].frame <= 100.0f)) {
-            sample_two_actor_joint_surface_heights_and_approach_incline_angles_candidate(t, 1);
+            Zombie_AlignPoseToSlope(t, 1);
         }
         break;
     }

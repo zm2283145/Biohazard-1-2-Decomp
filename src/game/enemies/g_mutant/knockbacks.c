@@ -1,5 +1,5 @@
 /* BOTH GAMES | game > enemies > g mutant > knockbacks.c */
-/* func_00659040 uses the slot's arg byte to pick the push and decay time.
+/* GMutant_StepBoneRecoil uses the slot's arg byte to pick the push and decay time.
    Entries 12 and 16 reverse the push and have a larger X component. */
 #include "enemy_knock.h"
 

@@ -19,7 +19,7 @@ EnemyStep D_006DA8C0[16] = {
     Dog_MoveStep2,
     Dog_MoveStep3,
     Dog_ChaseStep,
-    tick_actor_6055e0_secondary_five_approach_obstacle_and_reversal_candidate,
+    Dog_RushTargetStep,
     Dog_MoveStep6,
     Dog_MoveStep7,
     Dog_MoveStep8,
@@ -64,7 +64,7 @@ EnemyStep jtbl_006DA950[6] = {
 
 /* Attacking. */
 EnemyStep jtbl_006DA900[3] = {
-    func_005D5C20,
+    Dog_LeapAttackStep,
     Dog_LungeAndGrabStep,
     Dog_BiteHeldTarget,
 };

@@ -1,5 +1,5 @@
 {
-  "inputs": "b8a9a68a7efa217d371521a9ff46978df3fb296c495298e6b682a4cbc5d2fd35",
+  "inputs": "de9f9c24cac03bd24898fe5a69d85a4b4ed2640e5f532c1909a72a99083cb5ba",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "0da75b5767810c828d4c67bc372aede85e58d68b386f3b73efc0664efe6e13ab",
-    "objects": "a5bc96b5d55a76253bfa0075bc27f4c462ce617735f7b3d9c20f509b5efd700f",
+    "audit": "88becec603f7cbbe16fd7ae0373e5128efac1f6ac981287bba3960606cdc714b",
+    "objects": "6da1723d350291974174108fb4d87d0e3e2f55d05c975f63850ce074500569e6",
     "functions": "029bdcfce053435ed243816a3c06955b07571e7171f03ee5908b03980f2c9d3e",
-    "report": "2cb5410c4374448861a73a8f20f9b7c4e520be079d70f259797a6ad6af8a441a",
+    "report": "e259a5c2de130f8c790c96a687eafdea82c14fa95be01054bca086c9956263bd",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -369,6 +369,11 @@
         "name": "GamePhase_ScenarioIntro",
         "address": 7599904,
         "size": 40
+      },
+      {
+        "name": "Dog_LeapAttackStep",
+        "address": 7599952,
+        "size": 48
       },
       {
         "name": "Dog_LieDownAndTwitch",
@@ -791,10 +796,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "5b18ab44fae5c5baba8d6e9f7619ecdd7d469f98a37d48ae7808af1f7874cce7",
-    "objects": "50b752358639eed0dca614098bf886f957ec16b24342ad76efb549d8585aba47",
+    "audit": "de3f3b5e52a313b9540af258676f5d35161bd2227c51f74b74a8b2e666a55857",
+    "objects": "7efc9e59496c0ccda84ca3ed43085de7b5e5dd2ae85bc193b5511e74f0d941bf",
     "functions": "d88d3f81c247ac3becf6e633b9ec7e90feace54380c822a471b8dc867047e7ef",
-    "report": "c1d5c9f25f73f3e7dc71df0738842ef1a3a2e61547118af69521c5a04581b4aa",
+    "report": "c6446bac876b850b6ac2ec5a51343b5dd7eb757033001b82c6603ede870301d9",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1145,6 +1150,11 @@
         "name": "GamePhase_ChangeRoom",
         "address": 7598752,
         "size": 32
+      },
+      {
+        "name": "Dog_LeapAttackStep",
+        "address": 7600720,
+        "size": 48
       },
       {
         "name": "Dog_LieDownAndTwitch",
@@ -1567,10 +1577,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "af4bdbc417ba0687351cac301bf7684929ec3f6ff2bb3cba0bb193f36950705e",
-    "objects": "740db2830c044319beb42ad75c4e0bf34c29b045191b9bb85856940dc8bedaa3",
+    "audit": "60b3862e5fbe58243d9cf8f7321f51a54ff8c925b6d2e2f510f3b85abffe19df",
+    "objects": "a7ac2070053ad981dac8c4c678e98c9a813a0d8b6520b2d01a5b2769d519a70c",
     "functions": "a2b2a682ee0d0c8fad33f550f2a5adb02ae6e6cefdf40338a6f38f13cc3289b9",
-    "report": "adc0f5595955fa30d773bd9e3d1376515b1c2c8114d3fb85760f49fb3acaf515",
+    "report": "562c0baeeaf60d87e04f0eadac90a2a62961999b1caddbd5b689258b86996c7e",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

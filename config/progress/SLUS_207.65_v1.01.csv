@@ -695,7 +695,7 @@ address,size,name,source
 0x5ac4f0,176,GammaHunter_Flinch,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5ac5a0,224,GammaHunter_FlinchBySide,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5ac680,440,GammaHunter_FinishFall,src/game/enemies/gamma_hunter/shared_actions.c
-0x5ac840,1168,,
+0x5ac840,1164,GammaHunter_KnockbackFlyStep,src/game/enemies/gamma_hunter/shared_actions.c
 0x5accd0,32,GammaHunter_Down,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5accf0,412,GammaHunter_LieDownStep,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5ace90,300,GammaHunter_GetUpTurnedStep,src/game/enemies/gamma_hunter/gamma_hunter_get_up_f1.c
@@ -716,7 +716,7 @@ address,size,name,source
 0x5ae330,596,GammaHunter_PlayMotion,src/game/enemies/gamma_hunter/gamma_hunter_choose_action.c
 0x5ae590,288,GammaHunter_RestartMotion,src/game/enemies/gamma_hunter/gamma_hunter_resume_and_turn.c
 0x5ae6b0,504,GammaHunter_UpdateWaterFloor,src/game/enemies/gamma_hunter/actions.c
-0x5ae8b0,896,,
+0x5ae8b0,896,GammaHunter_TryStartWaterJump,src/game/enemies/gamma_hunter/actions.c
 0x5aec30,1036,GammaHunter_AlignToFloor,src/game/enemies/gamma_hunter/actions.c
 0x5af040,496,GammaHunter_CheckWaterEdge,src/game/enemies/gamma_hunter/actions.c
 0x5af230,192,GammaHunter_CheckSavedPose,src/game/enemies/common/saved_pose_checks.c
@@ -1282,7 +1282,7 @@ address,size,name,source
 0x5e1520,396,Crow_IdlePeckOrLook,src/game/enemies/crow/perch_and_landing.c
 0x5e16b0,380,Crow_MoveStep6,src/game/enemies/crow/crow.c
 0x5e1830,160,Crow_TakeOffStep,src/game/enemies/crow/crow.c
-0x5e18d0,1408,,
+0x5e18d0,1396,Crow_ChaseFlyStep,src/game/enemies/crow/crow.c
 0x5e1e50,400,Crow_DescendAndLand,src/game/enemies/crow/perch_and_landing.c
 0x5e1fe0,380,Crow_ClimbAwayStep,src/game/enemies/crow/crow.c
 0x5e2160,380,Crow_DropAndTakeOff,src/game/enemies/crow/perch_and_landing.c
@@ -1702,7 +1702,7 @@ address,size,name,source
 0x605dd0,136,Dog_MoveStep2,src/game/enemies/dog/dog.c
 0x605e60,136,Dog_MoveStep3,src/game/enemies/dog/dog.c
 0x605ef0,356,Dog_ChaseStep,src/game/enemies/dog/dog_2.c
-0x606060,1168,,
+0x606060,1164,Dog_RushTargetStep,src/game/enemies/dog/dog_2.c
 0x6064f0,156,Dog_MoveStep6,src/game/enemies/dog/dog.c
 0x606590,260,Dog_MoveStep7,src/game/enemies/dog/dog_action_dispatchers.c
 0x6066a0,140,Dog_MoveStep8,src/game/enemies/dog/dog.c
@@ -1714,7 +1714,7 @@ address,size,name,source
 0x606b70,8,Dog_EmptyMoveStep14,src/game/enemies/dog/dog.c
 0x606b80,424,Dog_GlideToSentPose,src/game/enemies/dog/dog_wait_and_glide.c
 0x606d30,68,Dog_Attack,src/game/enemies/dog/dog_action_dispatchers.c
-0x606d80,1104,,
+0x606d80,1100,Dog_LeapAttackStep,src/game/enemies/dog/dog_action_dispatchers.c
 0x6071d0,328,Dog_LungeAndGrabStep,src/game/enemies/dog/dog.c
 0x607320,704,Dog_BiteHeldTarget,src/game/enemies/dog/actions_f1.c
 0x6075e0,108,Dog_RunHurtAction,src/game/enemies/dog/dog_action_dispatchers.c
@@ -1758,7 +1758,7 @@ address,size,name,source
 0x60a830,280,Dog_ClassifyFloorAhead,src/game/enemies/dog/dog_update_f1.c
 0x60a950,280,Dog_IsDropAheadTowardTarget,src/game/enemies/dog/dog_update_f1.c
 0x60aa70,28,Dog_StraightenUpperBody,src/game/enemies/dog/dog_motion_and_actions.c
-0x60aa90,1440,,
+0x60aa90,1432,Dog_UpdateHeadTrack,src/game/enemies/dog/dog_motion_and_actions.c
 0x60b030,752,,
 0x60b320,200,Dog_StartJumpTimer,src/game/enemies/dog/dog.c
 0x60b3f0,116,Dog_StartTurnToTargetSide,src/game/enemies/dog/dog_motion_and_actions.c
@@ -1996,7 +1996,7 @@ address,size,name,source
 0x622060,932,Licker_TakeHit,src/game/enemies/licker/licker_steps_2.c
 0x622410,440,Licker_ApplyMotionMovement,src/game/enemies/licker/licker_goal_and_heading_f1.c
 0x6225d0,320,Licker_BuildMatrixAndMove,src/game/enemies/licker/licker_steps_2.c
-0x622710,944,,
+0x622710,936,Licker_StepOntoWallAhead,src/game/enemies/licker/licker_steps_2.c
 0x622ac0,2032,,
 0x6232b0,704,Licker_SteerOffSurface,src/game/enemies/licker/licker_goal_and_heading_f1.c
 0x623570,628,Licker_ProbeSurfaces,src/game/enemies/licker/probe_surfaces.c
@@ -2005,7 +2005,7 @@ address,size,name,source
 0x623b70,256,start_room23_mask_action,src/game/enemies/licker/licker_6_f1.c
 0x623c70,184,Licker_StartFall,src/game/enemies/licker/licker.c
 0x623d30,212,request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810,src/game/enemies/licker/licker_choose_and_start.c
-0x623e10,912,,
+0x623e10,904,Licker_StartPitchBlendedLeap,src/game/enemies/licker/licker_choose_and_start.c
 0x6241a0,164,Licker_TickBlendedMotion,src/game/enemies/licker/licker.c
 0x624250,136,Licker_StartFirstMotion,src/game/enemies/licker/licker.c
 0x6242e0,364,Licker_RestoreStepMotion,src/game/enemies/licker/licker_steps_2.c
@@ -2251,7 +2251,7 @@ address,size,name,source
 0x63ac40,16608,,
 0x63ed20,264,Enemy_FindActiveOfSet,src/online/game_session/keeping_players_in_step/enemy_messages.c
 0x63ee30,152,Enemy_SetTargetById,src/game/enemies/common_update/enemy_damage_and_route_goal.c
-0x63eed0,928,,
+0x63eed0,924,Enemy_SavesActionInSet,src/game/enemies/common_update/enemy_damage_and_route_goal.c
 0x63f270,156,Enemy_CopyPoseAndAdvanceStep,src/game/enemies/common_update/common_update.c
 0x63f310,32,,
 0x63f330,128,Enemy_StartSetTimerByDifficulty,src/game/enemies/common_update/enemy_damage_and_route_goal.c
@@ -2446,7 +2446,7 @@ address,size,name,source
 0x6551e0,524,Eff_StepFacingParts,src/game/effects/eff_sample_piece_channels.c
 0x6553f0,260,Effect_UpdateThenFadeOnEventFlag,src/game/effects/effect_texture_offsets_and_spinners.c
 0x655500,864,,
-0x655860,1152,,
+0x655860,1148,Scissortail_Init,src/game/enemies/scissortail/scissortail_11.c
 0x655ce0,176,dispatch_actor_655d40_substates,src/game/enemies/scissortail/scissortail_2.c
 0x655d90,264,tick_motion_variant_loop,src/game/enemies/scissortail/scissortail.c
 0x655ea0,200,run_actor_motion7,src/game/enemies/scissortail/scissortail_2.c
@@ -2514,7 +2514,7 @@ address,size,name,source
 0x65c9a0,232,hide_c37_actor_and_periodically_request_state_e_under_room_owner_gate_candidate,src/game/enemies/scissortail/scissortail_5_f1.c
 0x65ca90,512,Scissortail_ClingToWall,src/game/enemies/scissortail/actions.c
 0x65cc90,368,probe_sideways_and_turn,src/game/enemies/scissortail/scissortail_11.c
-0x65ce00,912,,
+0x65ce00,904,Scissortail_CanStepSideways,src/game/enemies/scissortail/scissortail_11.c
 0x65d190,204,snap_actor_to_support,src/game/enemies/scissortail/scissortail_2.c
 0x65d260,156,admit_room_owned_actor_record_flag_then_select_related_target_by_score,src/game/enemies/scissortail/scissortail_5_f1.c
 0x65d300,168,derive_actor_ballistic_duration_from_global_acceleration_height_and_initial_velocity,src/game/enemies/scissortail/scissortail_4.c
@@ -2890,7 +2890,7 @@ address,size,name,source
 0x68a440,296,GMutant_MoveByMotionStep,src/game/enemies/g_mutant/g_mutant_f1.c
 0x68a570,220,GMutant_SetMotion,src/game/enemies/g_mutant/g_mutant_pattern_choice.c
 0x68a650,2064,,
-0x68ae60,976,,
+0x68ae60,972,GMutant_StepBoneRecoil,src/game/enemies/g_mutant/g_mutant_pattern_choice.c
 0x68b230,188,GMutant_NextStaggerMotion,src/game/enemies/g_mutant/g_mutant.c
 0x68b2f0,1052,GMutant_TakeHit,src/game/enemies/g_mutant/shared_actions.c
 0x68b710,96,GMutant_IsInDeathRouteStep,src/game/enemies/g_mutant/g_mutant_pattern_choice.c
@@ -3521,7 +3521,7 @@ address,size,name,source
 0x6aba40,220,Zombie_EnterDown,src/game/enemies/zombie/zombie_enter_down.c
 0x6abb20,52,Zombie_HasAltBody,src/game/enemies/zombie/zombie.c
 0x6abb60,100,Zombie_ApplyPushes,src/game/enemies/zombie/zombie.c
-0x6abbd0,896,,
+0x6abbd0,884,Zombie_AlignPoseToSlope,src/game/enemies/zombie/zombie.c
 0x6abf50,140,Zombie_DecayPushes,src/game/enemies/zombie/zombie_state.c
 0x6abfe0,228,Zombie_FinishRouteToDoor,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c
 0x6ac0d0,112,Enemy_TurnYawLimited,src/game/enemies/zombie/zombie_state.c
@@ -4403,7 +4403,7 @@ address,size,name,source
 0x6f7db0,528,Thanatos_TakeHit,src/game/enemies/thanatos/thanatos_get_room_floor_band.c
 0x6f7fc0,16,func_006C4DA0,src/game/enemies/thanatos/thanatos_5.c
 0x6f7fd0,308,Thanatos_CountTargetApartFrames,src/game/enemies/thanatos/thanatos_count_apart_frames.c
-0x6f8110,672,,
+0x6f8110,660,Thanatos_ShouldLeaveForTarget,src/game/enemies/thanatos/thanatos_count_apart_frames.c
 0x6f83b0,152,test_actor_6f18a0_cached_target_range,src/game/enemies/thanatos/thanatos_6.c
 0x6f8450,120,test_actor_6f18a0_target_class_is_one,src/game/enemies/thanatos/thanatos_5.c
 0x6f84d0,44,enter_actor_6f18a0_primary_four_or_seven,src/game/enemies/thanatos/thanatos.c

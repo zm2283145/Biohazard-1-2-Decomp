@@ -2,6 +2,8 @@
 #define GAMMA_HUNTER_ACTIONS_H
 
 #include "common.h"
+#include "options.h"
+#include "game.h"
 #include "ver.h"
 #include "thing.h"
 #include "enemy.h"
@@ -87,5 +89,47 @@ u16 Thing_GetPlayerAngleFromFacing(Thing *t, s8 player);
 void GammaHunter_CheckWaterEdge(Thing *t);
 s32 GammaHunter_TakeHit(Thing *t);
 void GammaHunter_StepSwallowPull(Thing *t);
+
+typedef struct {
+    union {
+        DrawObjFull c;
+        struct {
+            u8 pad0[0x54F];
+            u8 climbKind;   /* 0x54F */
+        };
+    };
+} GammaTargetView;
+
+typedef struct {
+    union {
+        Thing e;
+        struct {
+            u8 pad0[0x16C];
+            u8 canJump;     /* 0x16C */
+        };
+    };
+} GammaWaterJumpView;
+
+typedef struct {
+    union {
+        Thing e;
+        struct {
+            u8 pad0[0xD0];
+            f32 grav;       /* 0xD0 */
+            u8 padD4[ENM_VER(0xD04, 0xD1C) - 0xD4];
+            f32 pullVel[3]; /* 0xD04 / 0xD1C */
+        };
+    };
+} GammaBallisticView;
+
+extern Vec3 D_006D6350;
+extern u8 gFrameStep;
+s8 Coll_IsBlockedOnGrid0(f32 *from, f32 *to, s32 mask, s32 a, s32 *hit);
+u16 random_number(s32 n);
+u16 Enemy_GetBearingToPlayer(Thing *t, s8 p);
+void PointToPoint(f32 *out, const f32 *from, const f32 *to);
+s32 GammaHunter_TryStartWaterJump(Thing *t);
+/* match: empty parameter list agrees with gamma_hunter_steps.h while taking GammaBallisticView *. */
+void GammaHunter_KnockbackFlyStep();
 
 #endif

@@ -704,7 +704,7 @@ address,size,name,source
 0x5cb330,176,GammaHunter_Flinch,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5cb3e0,224,GammaHunter_FlinchBySide,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5cb4c0,440,GammaHunter_FinishFall,src/game/enemies/gamma_hunter/shared_actions.c
-0x5cb680,1168,,
+0x5cb680,1164,GammaHunter_KnockbackFlyStep,src/game/enemies/gamma_hunter/shared_actions.c
 0x5cbb10,48,GammaHunter_Down,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5cbb40,280,GammaHunter_LieDownStep,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5cbc60,312,GammaHunter_GetUpTurnedStep,src/game/enemies/gamma_hunter/gamma_hunter_get_up_f2.c
@@ -1738,8 +1738,8 @@ address,size,name,source
 0x629bc0,108,Dog_StartSetupMotion,src/game/enemies/dog/dog_motion_and_actions.c
 0x629c30,176,Dog_IsPathBlockedF2,src/game/enemies/dog/dog_f2.c
 0x629ce0,816,,
-0x62a010,32,,
-0x62a030,1440,,
+0x62a010,28,Dog_StraightenUpperBody,src/game/enemies/dog/dog_motion_and_actions.c
+0x62a030,1432,Dog_UpdateHeadTrack,src/game/enemies/dog/dog_motion_and_actions.c
 0x62a5d0,752,,
 0x62a8c0,200,Dog_StartJumpTimer,src/game/enemies/dog/dog.c
 0x62a990,116,Dog_StartTurnToTargetSide,src/game/enemies/dog/dog_motion_and_actions.c
@@ -2081,7 +2081,7 @@ address,size,name,source
 0x64b080,424,Licker_GlideToSavedPointStep,src/game/enemies/licker/licker_steps_f2.c
 0x64b230,80,Licker_RunAttackAction,src/game/enemies/licker/licker_steps_f2.c
 0x64b280,272,Licker_MeleeAttackStep,src/game/enemies/licker/licker_steps_f2.c
-0x64b390,448,,
+0x64b390,444,Licker_ReachForTargetStep,src/game/enemies/licker/licker_reach_for_target.c
 0x64b550,508,Licker_PounceStep,src/game/enemies/licker/licker_pounce.c
 0x64b750,848,Licker_HoldTargetStep,src/game/enemies/licker/licker_steps_2.c
 0x64baa0,136,Licker_RunHurtAction,src/game/enemies/licker/licker_steps_f2.c
@@ -2128,7 +2128,7 @@ address,size,name,source
 0x64f6e0,640,Licker_PitchToSlope,src/game/enemies/licker/licker_choose_close_attack.c
 0x64f960,184,Licker_StartFall,src/game/enemies/licker/licker.c
 0x64fa20,212,request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40,src/game/enemies/licker/licker_motion_and_heading_f2.c
-0x64fb00,912,,
+0x64fb00,904,Licker_StartPitchBlendedLeap,src/game/enemies/licker/licker_choose_and_start.c
 0x64fe90,164,Licker_TickBlendedMotion,src/game/enemies/licker/licker.c
 0x64ff40,136,Licker_StartFirstMotion,src/game/enemies/licker/licker_start_and_recoil_f2.c
 0x64ffd0,344,Licker_RestoreStepMotion,src/game/enemies/licker/licker_start_and_recoil_f2.c
@@ -2613,7 +2613,7 @@ address,size,name,source
 0x681460,672,,
 0x681700,272,func_00630260,src/game/player/player_30_f2.c
 0x681810,368,,
-0x681980,912,,
+0x681980,904,Scissortail_CanStepSideways,src/game/enemies/scissortail/scissortail_11.c
 0x681d10,204,snap_actor_to_support,src/game/enemies/scissortail/scissortail_2.c
 0x681de0,76,func_00630940,src/game/player/player_f2.c
 0x681e30,168,derive_actor_ballistic_duration_from_global_acceleration_height_and_initial_velocity,src/game/enemies/scissortail/scissortail_4.c
@@ -3088,7 +3088,7 @@ address,size,name,source
 0x6bb5c0,296,GMutant_MoveByMotionStep,src/game/enemies/g_mutant/g_mutant_f2.c
 0x6bb6f0,224,,
 0x6bb7d0,2064,,
-0x6bbfe0,976,,
+0x6bbfe0,972,GMutant_StepBoneRecoil,src/game/enemies/g_mutant/g_mutant_pattern_choice.c
 0x6bc3b0,188,GMutant_NextStaggerMotion,src/game/enemies/g_mutant/g_mutant.c
 0x6bc470,1040,GMutant_TakeHit,src/game/enemies/g_mutant/shared_actions.c
 0x6bc880,96,GMutant_IsInDeathRouteStep,src/game/enemies/g_mutant/g_mutant_pattern_choice.c

@@ -23,7 +23,8 @@ void play_reaction_motion20_until_completion_then_select_health_dependent_recove
 #ifdef VERSION_F1
 
 /* Actions. */
-void initialize_actor_655560_variant_resources_bounds_support_and_entry_state_candidate(Thing *t);
+/* match: empty parameter list lets Scissortail_Init take ScissortailSurfaceView * without a cast CSE. */
+void Scissortail_Init();
 void dispatch_actor_655d40_substates(Thing *t);
 void mark_actor_record_status_bit10_dispatch_reaction_table_and_run_internal_variant_motion(Thing *t);
 void dispatch_recovery_table712580_and_run_internal_motion25_hold_or_completion_path(Thing *t);

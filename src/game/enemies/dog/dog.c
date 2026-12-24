@@ -50,7 +50,6 @@ void Dog_StartStepTimers(Thing *t);
 extern u8 gFrameStep;
 extern EnemySet gEnemySets[];
 extern u8 gEnemySetTimer[]; /* per enemy set: a timer (0xFF: off) */
-void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, s32 a, s32 b);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 
 /* Action 1 of the dog, moving: looks at the players and the enemies, picks a target in steps 4 to 12, shows the dog on
@@ -164,7 +163,7 @@ void Dog_WatchTargetStep(Thing *t) {
         }
         break;
     }
-    select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 1);
+    Dog_UpdateHeadTrack(t, 1);
 }
 
 /* Action 1, step 11: the same as step 10 with motion 3, which loops.
@@ -189,7 +188,7 @@ void Dog_WatchTargetLoopStep(Thing *t) {
         }
         break;
     }
-    select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 1);
+    Dog_UpdateHeadTrack(t, 1);
 }
 
 /* Action 1, step 13: does nothing.
@@ -212,7 +211,7 @@ void Dog_LungeAndGrabStep(Thing *t) {
             t->act[2]++;
             Dog_ChangeMotion(t, 0x16, 0.0f);
             t->contactFlags &= 0xFE;
-            attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x12, 1);
+            attach_contact_descriptor_from_three_banks_to_owner_packet((SndOwner *)t, 0x12, 1);
             break;
         case 1:
             if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
