@@ -10,12 +10,12 @@
 
 int Ncm_spr_kill_all();
 void Ncm_spr_set_diarog_b(void);
-extern u8 D_0068C5F1[], D_0068C5F2[];
+extern u8 gNetCommonStep[], gNetCommonSub[];
 extern s16 D_0031F866[], D_0031F868[];
 void InetConnectInitialize(void);
 void Ncm_spr_CON_AN_set(s32 unused);
-extern s16 D_0068C5F4[];
-extern s16 D_003063E8[];
+extern s16 gNetCommonTimer[];
+extern s16 gMenuPadHeld[];
 s32 InetConnectAll(void);
 extern u8 D_0031F86D[];
 s32 func_00598B80(void);
@@ -27,24 +27,24 @@ void Net_fade_kill(void);
 extern s32 gOptionsWorkMemory[];
 void *memset(void *, int, int);
 void Browser_SetWorkArea();
-extern char D_0068C4A0[];
+extern char gBrowserStartUrl[];
 extern char D_005F80B0[];
-extern s8 D_0023BD3C;
+extern s8 gBrowserKeepAccount;
 extern s8 gBrowserTopMode;
 void Browser_Start(u8 mode);
 s32 Browser_RunFrame(void);
-extern u8 *D_0023C090;
+extern u8 *gBrowserState;
 void close_browser_and_restore_font(void);
 char *strcpy(char *, const char *);
 void empty_adjacent_archive_startup_hook(void);
 void clr_set_work(void);
-void func_00540190(void);
+void FrontEnd_Reset(void);
 s32 Lobby_RunFrame(void);
 void AreaFade_ResetAndClearPause(void);
 void AreaFade_Start(s32);
-extern s16 D_0068C5F6[];
+extern s16 gNetCountdown[];
 void stop_frontend_movie(void);
-void func_005BC160();
+void InetDisconnect_ClearState();
 s32 InetDisconnect_Poll();
 int McActInit();
 int McActSave0Set();
@@ -73,10 +73,10 @@ void func_00540080(void);
 void load_lobby_dictionary_into_workspace(void);
 extern u8 clear_effect_work_callback[];
 extern s32 D_0023C270;
-extern u8 D_0068BA70[];
+extern u8 gAccountList[];
 extern u8 D_00306659[];
-extern s32 D_0023C0EC;
-extern s32 D_0023C0E8;
+extern s32 gFrontMovieOn;
+extern s32 gFrontMovieFrames;
 void pause_frontend_movie(void);
 void restart_frontend_movie(void);
 void kbdExecServer_flag_clear(void);
@@ -107,7 +107,7 @@ extern u8 D_002F88B2[], D_002F88B3[], D_002F88B6[], D_002F88B8[], D_002F88BC[];
 extern s16 D_002F88C0[];
 extern u8 D_003065C2[];
 extern s16 D_0023BB98;
-int func_0034AA60();
+int Movie_PlaySmallLoop();
 void Movie_Destroy(void);
 
 /* Always 1.
@@ -117,8 +117,8 @@ s32 func_00596D80(void) {
 }
 
 extern u8 net_common_w[];
-extern s8 D_0068C601[];
-extern s16 D_0068C5F8[];
+extern s8 gNetReadyFlag[];
+extern s16 gNetCommonCursor[];
 extern u8 D_0068C5FE[];
 extern s8 D_0035EEEE[];
 extern u32 D_005E6AC0[];            /* each network screen's step function */
@@ -131,13 +131,13 @@ void Net_trans_set(s32 a);
 void start_frontend_movie(void);
 
 #define NET_SCREEN (net_common_w[0])
-#define NET_GO(n) (D_0068C5F1[0] = 0, NET_SCREEN = (n), D_0068C601[0] = 0)
+#define NET_GO(n) (gNetCommonStep[0] = 0, NET_SCREEN = (n), gNetReadyFlag[0] = 0)
 
 /* One frame of the network screens: runs the current screen's step (D_005E6AC0), and when it ends picks the next
    screen from its result; then moves and draws the menus unless bits 0 and 1 of D_0068C5FE stop them. Returns 1
    once the screens are done (screen 39), -1 or 0 when they are left, else 0.
    File 1 only. */
-s32 NetScreens_RunFrame(void) {
+s32 ms_network_sub(void) {
     s32 ret = 0;
     s32 r;
 
@@ -145,36 +145,36 @@ s32 NetScreens_RunFrame(void) {
     if (r != 0) {
         switch (NET_SCREEN) {
         case 0:
-            D_0068C601[0] = 1;
+            gNetReadyFlag[0] = 1;
             NET_SCREEN = 1;
             break;
         case 1:
             if (r == 1) {
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 2;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
             } else {
                 configure_stream_channel_level_ramp(0, 0, 8);
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 0x2B;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
             }
             break;
         case 2:
             if (r == 1) {
                 D_0023C0B0 = 1;
                 NET_SCREEN = 4;
-                D_0068C5F1[0] = 0;
-                D_0068C601[0] = 0;
+                gNetCommonStep[0] = 0;
+                gNetReadyFlag[0] = 0;
                 if (D_0035EEEE[0] == 0) {
-                    D_0068C5F8[0] = 0;
+                    gNetCommonCursor[0] = 0;
                 } else {
-                    D_0068C5F8[0] = 1;
+                    gNetCommonCursor[0] = 1;
                 }
             } else {
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 0x2B;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
             }
             break;
         case 3:
@@ -182,23 +182,23 @@ s32 NetScreens_RunFrame(void) {
             case 1:
                 NET_SCREEN = 4;
                 D_0023C0B0 = 1;
-                D_0068C5F1[0] = 0;
-                D_0068C601[0] = 0;
+                gNetCommonStep[0] = 0;
+                gNetReadyFlag[0] = 0;
                 break;
             case 2:
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 D_0023C0B0 = 0;
                 NET_SCREEN = 9;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
                 break;
             case 3:
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 0x1A;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
                 break;
             default:
-                D_0068C5F1[0] = 0;
-                D_0068C601[0] = 0;
+                gNetCommonStep[0] = 0;
+                gNetReadyFlag[0] = 0;
                 NET_SCREEN = 0x2A;
                 ret = -1;
                 break;
@@ -207,24 +207,24 @@ s32 NetScreens_RunFrame(void) {
         case 4:
             switch (r) {
             case 1:
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 5;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
                 break;
             case 3:
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 8;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
                 break;
             case 2:
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 0x1A;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
                 break;
             default:
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 0x2A;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
                 break;
             }
             break;
@@ -232,23 +232,23 @@ s32 NetScreens_RunFrame(void) {
             switch (r) {
             case 1:
                 stop_frontend_movie();
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 6;
                 D_0068C5FE[0] = 3;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
                 Movie_Destroy();
                 break;
             default:
                 if (D_0068C600[0] == 0) {
-                    D_0068C5F1[0] = 0;
+                    gNetCommonStep[0] = 0;
                     NET_SCREEN = 4;
-                    D_0068C601[0] = 0;
-                    D_0068C5F8[0] = 0;
+                    gNetReadyFlag[0] = 0;
+                    gNetCommonCursor[0] = 0;
                 } else {
-                    D_0068C5F8[0] = 1;
+                    gNetCommonCursor[0] = 1;
                     NET_SCREEN = 4;
-                    D_0068C5F1[0] = 0;
-                    D_0068C601[0] = 0;
+                    gNetCommonStep[0] = 0;
+                    gNetReadyFlag[0] = 0;
                 }
                 break;
             }
@@ -256,48 +256,48 @@ s32 NetScreens_RunFrame(void) {
         case 6:
             if (r == 1) {
                 set_active_font_render_flag(0);
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 7;
-                D_0068C601[0] = 1;
+                gNetReadyFlag[0] = 1;
                 D_0068C5FE[0] = 0;
             } else {
                 set_active_font_render_flag(0);
                 start_frontend_movie();
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 4;
-                D_0068C601[0] = 1;
+                gNetReadyFlag[0] = 1;
                 D_0068C5FE[0] = 0;
                 request_stream_or_prior_transition(0, 0x3B, 0);
             }
             break;
         case 7:
             if (r == 1) {
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 0x1F;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
             } else {
                 start_frontend_movie();
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 4;
-                D_0068C601[0] = 1;
+                gNetReadyFlag[0] = 1;
                 request_stream_or_prior_transition(0, 0x3B, 0);
             }
             break;
         case 8:
             if (r == 1) {
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 4;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
                 if (D_0068C600[0] == 0) {
-                    D_0068C5F8[0] = 0;
+                    gNetCommonCursor[0] = 0;
                 } else {
-                    D_0068C5F8[0] = 1;
+                    gNetCommonCursor[0] = 1;
                 }
             } else {
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 4;
-                D_0068C5F8[0] = 2;
-                D_0068C601[0] = 0;
+                gNetCommonCursor[0] = 2;
+                gNetReadyFlag[0] = 0;
             }
             break;
         case 9: case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18: case 19:
@@ -306,50 +306,50 @@ s32 NetScreens_RunFrame(void) {
             break;
         case 26:
             if (r == 1) {
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 5;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
             } else {
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 0x10;
-                D_0068C601[0] = 0;
+                gNetReadyFlag[0] = 0;
             }
             break;
         case 31:
             stop_frontend_movie();
-            D_0068C5F1[0] = 0;
+            gNetCommonStep[0] = 0;
             NET_SCREEN = 0x21;
-            D_0068C601[0] = 1;
+            gNetReadyFlag[0] = 1;
             break;
         case 33:
             if (r == 1) {
-                D_0068C601[0] = 1;
+                gNetReadyFlag[0] = 1;
                 NET_SCREEN = 0x23;
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
             } else {
-                D_0068C601[0] = 1;
+                gNetReadyFlag[0] = 1;
                 NET_SCREEN = 0x28;
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
             }
             break;
         case 35:
             if (r == 1) {
-                D_0068C601[0] = 1;
+                gNetReadyFlag[0] = 1;
                 NET_SCREEN = 0x25;
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
             } else {
-                D_0068C601[0] = 1;
+                gNetReadyFlag[0] = 1;
                 NET_SCREEN = 0x28;
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
             }
             break;
         case 37:
             if (r == 1) {
                 stop_three_stream_channels();
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 0x27;
             } else {
-                D_0068C5F1[0] = 0;
+                gNetCommonStep[0] = 0;
                 NET_SCREEN = 0x28;
             }
             break;
@@ -357,11 +357,11 @@ s32 NetScreens_RunFrame(void) {
             ret = 1;
             break;
         case 40:
-            D_0068C5F1[0] = 0;
+            gNetCommonStep[0] = 0;
             NET_SCREEN = 0x2A;
             return 0;
         case 41:
-            D_0068C5F1[0] = 0;
+            gNetCommonStep[0] = 0;
             NET_SCREEN = 0x2A;
             return 0;
         case 42:
@@ -383,30 +383,30 @@ s32 connect_to_network(void) {
     s32 result = 0;
     s32 state;
 
-    switch (D_0068C5F1[0]) {
+    switch (gNetCommonStep[0]) {
     case 0:
         InetConnectInitialize();
         Ncm_spr_CON_AN_set(0);
         Ncm_spr_PRG_BAR_set();
         Ncm_spr_set_diarog_b();
-        D_0068C5F4[0] = 0;
-        D_0068C5F1[0]++;
+        gNetCommonTimer[0] = 0;
+        gNetCommonStep[0]++;
         break;
     case 1:
-        if (*(u32 *)D_003063E8 & 0x8000) {
+        if (*(u32 *)gMenuPadHeld & 0x8000) {
             D_0031F866[0] += 2;
         } else {
             D_0031F866[0] = 0;
         }
         state = InetConnectAll();
-        D_0068C5F4[0] = D_0031F86D[0];
+        gNetCommonTimer[0] = D_0031F86D[0];
         switch (state) {
         case 2:
-            D_0068C5F1[0]++;
+            gNetCommonStep[0]++;
             break;
         case 4:
-            D_0068C5F2[0] = 0;
-            D_0068C5F1[0] = 3;
+            gNetCommonSub[0] = 0;
+            gNetCommonStep[0] = 3;
             break;
         }
         result = 0;
@@ -417,7 +417,7 @@ s32 connect_to_network(void) {
         break;
     case 3:
         if (func_00598B80() != 0) {
-            D_0068C5F1[0]++;
+            gNetCommonStep[0]++;
         }
         break;
     case 4:
@@ -454,42 +454,42 @@ s32 set_network_start_flags(void) {
 s32 open_portal_page(void) {
     s32 result = 0;
 
-    switch (D_0068C5F1[0]) {
+    switch (gNetCommonStep[0]) {
     case 0:
-        D_0068C5F1[0]++;
-        D_0068C5F4[0] = 0xA;
+        gNetCommonStep[0]++;
+        gNetCommonTimer[0] = 0xA;
     case 1:
-        if (--D_0068C5F4[0] == 0) {
+        if (--gNetCommonTimer[0] == 0) {
             Net_fade_kill();
-            D_0068C5F1[0]++;
+            gNetCommonStep[0]++;
         }
         break;
     case 2:
         Browser_SetWorkArea(gOptionsWorkMemory[0] + 0x2FF000);
-        memset(D_0068C4A0, 0, 0x100);
-        strcpy(D_0068C4A0, D_005F80B0);
-        D_0023BD3C = 0;
+        memset(gBrowserStartUrl, 0, 0x100);
+        strcpy(gBrowserStartUrl, D_005F80B0);
+        gBrowserKeepAccount = 0;
         gBrowserTopMode = 0;
         Browser_Start(0);
-        D_0068C5F1[0]++;
+        gNetCommonStep[0]++;
         break;
     case 3:
         switch (Browser_RunFrame()) {
         case 0:
             break;
         case 1:
-            if (D_0023C090[0x2E] == 0) {
-                D_0023BD3C = 0;
+            if (gBrowserState[0x2E] == 0) {
+                gBrowserKeepAccount = 0;
                 close_browser_and_restore_font();
                 result = 2;
             } else {
-                D_0023BD3C = 1;
+                gBrowserKeepAccount = 1;
                 close_browser_and_restore_font();
                 result = 1;
             }
             break;
         case -1:
-            D_0023BD3C = 0;
+            gBrowserKeepAccount = 0;
             close_browser_and_restore_font();
             result = -1;
             break;
@@ -505,16 +505,16 @@ s32 open_portal_page(void) {
 s32 go_to_lobby(void) {
     s32 r = 0;
 
-    switch (D_0068C5F1[0]) {
+    switch (gNetCommonStep[0]) {
     case 0:
-        D_0068C5F1[0]++;
+        gNetCommonStep[0]++;
         empty_adjacent_archive_startup_hook();
         break;
     case 1:
-        if (--D_0068C5F2[0] == 0) {
+        if (--gNetCommonSub[0] == 0) {
             clr_set_work();
-            D_0068C5F1[0]++;
-            func_00540190();
+            gNetCommonStep[0]++;
+            FrontEnd_Reset();
         }
         break;
     case 2:
@@ -536,30 +536,30 @@ s32 func_00598800(void) {
 s32 disconnect_from_network(void) {
     s32 result = 0;
 
-    switch (D_0068C5F1[0]) {
+    switch (gNetCommonStep[0]) {
     case 0:
         AreaFade_Start(7);
-        D_0068C5F6[0] = 0x14;
-        D_0068C5F1[0]++;
+        gNetCountdown[0] = 0x14;
+        gNetCommonStep[0]++;
         break;
     case 1:
-        if (--D_0068C5F6[0] == 0) {
+        if (--gNetCountdown[0] == 0) {
             stop_frontend_movie();
-            D_0068C5F6[0] = 0xA;
-            D_0068C5F1[0]++;
+            gNetCountdown[0] = 0xA;
+            gNetCommonStep[0]++;
         }
         break;
     case 2:
-        if (--D_0068C5F6[0] == 0) {
+        if (--gNetCountdown[0] == 0) {
             AreaFade_ResetAndClearPause();
             Net_work_init_all();
-            func_005BC160();
-            D_0068C5F1[0]++;
+            InetDisconnect_ClearState();
+            gNetCommonStep[0]++;
         }
         break;
     case 3:
         if (InetDisconnect_Poll() == 1) {
-            D_0068C5F1[0]++;
+            gNetCommonStep[0]++;
         }
         break;
     case 4:
@@ -575,21 +575,21 @@ s32 disconnect_from_network(void) {
 s32 leave_net_menus(void) {
     s32 result = 0;
 
-    switch (D_0068C5F1[0]) {
+    switch (gNetCommonStep[0]) {
     case 0:
         AreaFade_Start(7);
-        D_0068C5F6[0] = 0x14;
-        D_0068C5F1[0]++;
+        gNetCountdown[0] = 0x14;
+        gNetCommonStep[0]++;
         break;
     case 1:
-        if (--D_0068C5F6[0] == 0) {
+        if (--gNetCountdown[0] == 0) {
             stop_frontend_movie();
-            D_0068C5F6[0] = 0xA;
-            D_0068C5F1[0]++;
+            gNetCountdown[0] = 0xA;
+            gNetCommonStep[0]++;
         }
         break;
     case 2:
-        if (--D_0068C5F6[0] == 0) {
+        if (--gNetCountdown[0] == 0) {
             AreaFade_ResetAndClearPause();
             result = 1;
         }
@@ -693,7 +693,7 @@ void init_front_end_task(Task *t) {
     Lobby_InitKeyboard();
     func_00540080();
     load_lobby_dictionary_into_workspace();
-    memset(D_0068BA70, 0, 0xA28);
+    memset(gAccountList, 0, 0xA28);
     memset(CNFile, 0, NET_SAVE_SIZE);
     Browser_SetWorkArea(gOptionsWorkMemory[0] + 0x2FF000);
     D_00306659[0] = 1;
@@ -703,12 +703,12 @@ void init_front_end_task(Task *t) {
    paused after 108000 frames (half an hour) and started again ten frames later.
    File 1 only. */
 void run_front_end_frame(void *a) {
-    if (D_0023C0EC == 1) {
-        D_0023C0E8++;
-        if (D_0023C0E8 == 108000) {
+    if (gFrontMovieOn == 1) {
+        gFrontMovieFrames++;
+        if (gFrontMovieFrames == 108000) {
             pause_frontend_movie();
         }
-        if (D_0023C0E8 == 108000 + 10) {
+        if (gFrontMovieFrames == 108000 + 10) {
             restart_frontend_movie();
         }
     }
@@ -739,7 +739,7 @@ void init_net_frontend_reentry(Task *t) {
     case 0:
         t->sub++;
         gOptionsScenario[0] = 0xFFFF;
-        memset(D_0068BA70, 0, 0xA28);
+        memset(gAccountList, 0, 0xA28);
     case 1:
         set_callback_slot_cleanup(4, clear_effect_work_callback);
         load_font_and_start_text_list(7);
@@ -757,7 +757,7 @@ void init_net_frontend_reentry(Task *t) {
             t->sub = 0;
             D_0031F866[0] = 0x64;
             D_0031F868[0] = r;
-            func_00540190();
+            FrontEnd_Reset();
         }
         break;
     }
@@ -882,28 +882,28 @@ void start_game_from_lobby(void) {
 /* Starts the small movie behind the menus, unless it is on.
    File 1 only. */
 void start_frontend_movie(void) {
-    if (D_0023C0EC == 0) {
-        func_0034AA60();
-        D_0023C0EC = 1;
-        D_0023C0E8 = 1;
+    if (gFrontMovieOn == 0) {
+        Movie_PlaySmallLoop();
+        gFrontMovieOn = 1;
+        gFrontMovieFrames = 1;
     }
 }
 
 /* Starts the small movie behind the menus and its frame count.
    File 1 only. */
 void restart_frontend_movie(void) {
-    func_0034AA60();
-    D_0023C0EC = 1;
-    D_0023C0E8 = 1;
+    Movie_PlaySmallLoop();
+    gFrontMovieOn = 1;
+    gFrontMovieFrames = 1;
 }
 
 /* Stops the small movie, if it is on.
    File 1 only. */
 void stop_frontend_movie(void) {
-    if (D_0023C0EC != 0) {
+    if (gFrontMovieOn != 0) {
         Movie_Destroy();
-        D_0023C0EC = 0;
-        D_0023C0E8 = 0;
+        gFrontMovieOn = 0;
+        gFrontMovieFrames = 0;
     }
 }
 
@@ -911,8 +911,8 @@ void stop_frontend_movie(void) {
    clears its frame count.
    File 1 only. */
 void pause_frontend_movie(void) {
-    if (D_0023C0EC == 0) {
-        D_0023C0E8 = 0;
+    if (gFrontMovieOn == 0) {
+        gFrontMovieFrames = 0;
         return;
     }
     Movie_Destroy();

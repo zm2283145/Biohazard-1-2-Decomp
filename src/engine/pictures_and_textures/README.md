@@ -143,9 +143,8 @@ Drafts that do not match the game yet: `load_effect_movie`.
 | `validate_single_picture_tim2_header` | A TIM2 file with one picture? |
 | `InputTim2AlignRegulation` | n rounded up to the file's alignment |
 | `get_tim2_picture_header` | Picture header `index` of a TIM2 file (built with opt_lifetimes off: p and ph stay apart) |
+| `locate_tim2_mip_pixels` |  |
 | `locate_tim2_palette` | The palette, or NULL |
-
-Drafts that do not match the game yet: `locate_tim2_mip_pixels`.
 
 ### [vr01.c](vr01.c)
 

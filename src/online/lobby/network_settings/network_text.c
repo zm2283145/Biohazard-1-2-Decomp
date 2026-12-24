@@ -3,36 +3,16 @@
    Shift-JIS strings, the help pages, and starting and running the screens. */
 #include "common.h"
 #include "netwk_ver.h"
+#include "online_lobby_network_settings_decls.h"
+#include "network_text_decls.h"
 
 s32 func_001B5ED0(s32);
-extern u8 net_common_w[];
-extern u8 D_0068C704[], D_0068C740[];
 void *memset(void *, int, int);
-void load_net_pictures(s32 *a, s32 *b);
-extern s32 D_0068C6F8[];            /* the step of run_net_screens */
-extern void *D_0023C0E0;
-s32 NetScreens_RunFrame(void);
-void load_text_page(void);
 
 /* Where a page's text goes. */
-typedef struct NcmPage {
-    s16 x;                          /* -1 centres each line */
-    s16 y;
-    s16 font;
-    s16 width;
-    s16 height;
-    s16 spacing;
-} NcmPage;
-
-extern NcmPage D_005E5E90[];        /* the help pages and their lines, each list ended by a null pointer */
-extern u8 **D_005E5C20[];
-void func_00596360();               /* (line, x, y, width, height, font) */
-void set_font_glyph_sizes();
-extern NcmPage D_005E69E0[];        /* the same for the short pages */
-extern u8 **D_005E69A0[];
 
 /* The bytes of the first character of s: 2 for a double-byte one, 1 for others, 0 at the end.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x002702D0
 u8 ncm_char_length(u8 *s) {
     u8 c = *s;
@@ -49,7 +29,7 @@ u8 ncm_char_length(u8 *s) {
 }
 
 /* Counts the two-byte and the one-byte characters of s, looking at no more than 128 characters.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void ncm_get_char_size_num(u8 *s, s32 *wide, s32 *single) {
     s32 i;
 
@@ -71,7 +51,7 @@ void ncm_get_char_size_num(u8 *s, s32 *wide, s32 *single) {
 
 /* The x that centres s on the 640-dot screen, where a two-byte character is `width` dots wide and a one-byte one
    half of that. The two-thirds branch never runs: the font test it asks always answers 1.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 ncm_center_x(u8 *s, s32 width) {
     s32 wide = 0;
     s32 single = 0;
@@ -86,48 +66,164 @@ s32 ncm_center_x(u8 *s, s32 width) {
     return (s16)((0x280 - width * wide - single * half) / 2);
 }
 
+/* Draws str at x, y in text colour col. Each two-character code that starts with % is drawn in colour col2 instead:
+   %s the chosen slot's name, %y a number from net_common_w, %1 and %2 slot 1's and slot 2's names (File 2 adds %v);
+   any other code draws a full-width %. A two-byte character is size dots wide and a one-byte one half of that.
+   File 1 JP/US + File 2 only. */
+// src: MH1 ncm_str_disp_sub (mh1-xbox src/main/ncm/ncm_nm.c, MIT)
+void ncm_str_disp_sub(u8 *str, s32 x, s32 y, s32 col, s32 col2, s32 size) {
+    u8 buf[128];
+    u8 text[128];
+    u8 wide[128];
+    s32 w;
+    u8 *p;
+    u8 *s = str;
+    s32 len;
+    s32 half;
+    s32 guard = 0;
+
+    if (func_001B5ED0(0) != 0) {
+        half = size / 2;
+    } else {
+        half = (size * 2) / 3;
+    }
+    for (;;) {
+        guard++;
+        if (guard >= 200) {
+            return;
+        }
+        p = (u8 *)strchr((char *)s, '%');
+        if (p == NULL) {
+            break;
+        }
+        memset(buf, 0, sizeof(buf));
+        w = 0;
+        while (p > s) {
+            len = ncm_char_length(s);
+            if (len == 0) {
+                break;
+            }
+            strncat((char *)buf, (char *)s, len);
+            s += len;
+            if (len == 2) {
+                w += size;
+            } else {
+                w += half;
+            }
+        }
+#ifdef VERSION_F2
+        if (strstr((char *)str, D_005F6BB8) != NULL) {
+            x -= half * 4;
+        }
+#endif
+        set_active_font_cursor_xy_second_entry((s16)x, (s16)y);
+        set_second_font_clut(0);
+        if (col > 4) {
+            col = 4;
+        }
+        set_second_font_color(D_005E6AA0[col]);
+        draw_formatted_default_font_text((char *)buf);
+        x += w;
+        set_active_font_cursor_xy_second_entry((s16)x, (s16)y);
+        if (col2 > 4) {
+            col2 = 4;
+        }
+        set_second_font_color(D_005E6AA0[col2]);
+        switch ((s8)p[1]) {
+        case 's':
+            strcpy((char *)text, D_005E6A88[(s8)net_common_w.unk79 + 1]);
+            Text_WidenToDoubleByte(text, wide);
+            draw_formatted_default_font_text((char *)wide);
+            x += half * 2;
+            break;
+#ifdef VERSION_F2
+        case 'v':
+            sprintf((char *)text, f2_D_005F6BC0, D_006357DC[0], D_006357DD);
+            Text_WidenToDoubleByte(text, wide);
+            draw_formatted_default_font_text((char *)wide);
+            x += half * measure_text_width(wide);
+            break;
+#endif
+        case 'y':
+            sprintf((char *)text, D_005F7F88, BY_GAME(net_common_w.unk7A, net_common_w.unk17C));
+            Text_WidenToDoubleByte(text, wide);
+            draw_formatted_default_font_text((char *)wide);
+            x += half * 6;
+            break;
+        case '1':
+            strcpy((char *)text, D_005E6A88[1]);
+            Text_WidenToDoubleByte(text, wide);
+            draw_formatted_default_font_text((char *)wide);
+            x += half * 2;
+            break;
+        case '2':
+            strcpy((char *)text, D_005E6A88[2]);
+            Text_WidenToDoubleByte(text, wide);
+            draw_formatted_default_font_text((char *)wide);
+            x += half * 2;
+            break;
+        default:
+            if (col > 4) {
+                col = 4;
+            }
+            set_second_font_color(D_005E6AA0[col]);
+            draw_formatted_default_font_text(D_005F7F90);
+            x += half * 2;
+            p--;
+            break;
+        }
+        s = p + 2;
+    }
+    set_active_font_cursor_xy_second_entry((s16)x, (s16)y);
+    if (col > 4) {
+        col = 4;
+    }
+    set_second_font_color(D_005E6AA0[col]);
+    draw_formatted_default_font_text((char *)s);
+}
+
 #ifdef VERSION_F1   /* File 2's is in network_screens.c */
 /* Clears the network screens' work and loads their pictures.
-   File 1 only. */
+   File 1 JP/US only. */
 void start_net_screens(void) {
-    memset(net_common_w, 0, US_F1(0x160, 0x15C));
-    load_net_pictures((s32 *)D_0068C704, (s32 *)D_0068C740);
+    memset(&net_common_w, 0, US_F1(0x160, sizeof(NetCommonWork)));
+    load_net_pictures(D_0068C704, D_0068C740);
 }
 #else
 void start_net_screens(void);
 #endif
 
-/* One frame of the network screens: the first call sets them up for task a, the next ones run NetScreens_RunFrame
-   until it returns non-zero (the screens are done or left), and after that each frame loads the text font's page.
-   File 1 only. */
+/* One frame of the network screens: the first call sets them up for task a, the next ones run the network menus
+   (ms_network_sub) until they end or are left, and after that each frame loads the text font's page.
+   File 1 JP/US only. */
 void run_net_screens(void *a) {
-    switch (D_0068C6F8[0]) {
+    switch (gNetScreensStep[0]) {
     case 0:
         D_0023C0E0 = a;
         start_net_screens();
-        D_0068C6F8[0]++;
+        gNetScreensStep[0]++;
         break;
     case 1:
-        if (NetScreens_RunFrame() != 0) {
-            D_0068C6F8[0]++;
+        if (ms_network_sub() != 0) {
+            gNetScreensStep[0]++;
         }
         break;
     case 2:
     case 3:
-        load_text_page();
+        Net_ReturnToFrontEnd();
         break;
     }
 }
 
 /* Draws help page n's lines.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void draw_help_page(s32 n) {
     s16 at;
     s16 y;
     s16 spacing;
     u8 **line;
-    s16 width;
-    s16 height;
+    s16 col;
+    s16 col2;
     s16 x;
     s32 font;
 
@@ -137,8 +233,8 @@ void draw_help_page(s32 n) {
     at = D_005E5E90[n].x;
     y = D_005E5E90[n].y;
     font = D_005E5E90[n].font;
-    width = D_005E5E90[n].width;
-    height = D_005E5E90[n].height;
+    col = D_005E5E90[n].col;
+    col2 = D_005E5E90[n].col2;
     spacing = D_005E5E90[n].spacing;
     line = D_005E5C20[n];
     set_font_glyph_sizes(font, font - 2);
@@ -147,20 +243,20 @@ void draw_help_page(s32 n) {
         if (x == -1) {
             at = (s16)ncm_center_x(*line, font);
         }
-        func_00596360(*line, at, y, width, height, font);
+        ncm_str_disp_sub(*line, at, y, col, col2, font);
         y += spacing;
     }
 }
 
 /* Draws the lines of short help page n (1 to 13), each at the page's x, or centred when the page gives no x.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void draw_short_help_page(s32 n) {
     s16 at;
     s16 y;
     s16 spacing;
     u8 **line;
-    s16 width;
-    s16 height;
+    s16 col;
+    s16 col2;
     s16 x;
     s32 font;
 
@@ -169,8 +265,8 @@ void draw_short_help_page(s32 n) {
     }
     at = D_005E69E0[n].x;
     y = D_005E69E0[n].y;
-    width = D_005E69E0[n].width;
-    height = D_005E69E0[n].height;
+    col = D_005E69E0[n].col;
+    col2 = D_005E69E0[n].col2;
     spacing = D_005E69E0[n].spacing;
     line = D_005E69A0[n];
     font = D_005E69E0[n].font;
@@ -180,7 +276,7 @@ void draw_short_help_page(s32 n) {
         if (x == -1) {
             at = (s16)ncm_center_x(*line, font);
         }
-        func_00596360(*line, at, y, width, height, font);
+        ncm_str_disp_sub(*line, at, y, col, col2, font);
         y += spacing;
     }
 }

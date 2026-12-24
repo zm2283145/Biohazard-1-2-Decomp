@@ -4,7 +4,6 @@
    From Monster Hunter 2's decomp (mh2-decomp, CC0): src/lobby/layout_cells.c.
 
    Some names are still listed by address or under another name; a #define gives each the name used here. */
-#define gHtml D_0023C0A8
 
 #include "capcom/common_9.h"
 #include "capcom/html.h"
@@ -15,11 +14,12 @@
 
 void Layout_SpreadColumns(HtmlCell *table, HtmlCol *minCols, HtmlCol *maxCols, s32 n);
 
+/* match: built at optimization level 4; without the pragma this function compiles differently. */
 #pragma push
 #pragma optimization_level 4
 /* The cell of the row above in the same column that spans down into this
  * row (ROWSPAN >= 2), or NULL.
- * Both games. */
+ * File 1 JP/US + File 2 only. */
 // src: MH2 0x0074D9C0
 // src: MH1 0x00606000
 HtmlCell *Layout_CellAbove(HtmlCell *cell) {
@@ -45,7 +45,7 @@ HtmlCell *Layout_CellAbove(HtmlCell *cell) {
 
 /* Merges a row's column edges into the table's (both n long): a fixed
  * (WIDTH) edge wins, and the columns after a moved edge move with it.
- * Both games. */
+ * File 1 JP/US + File 2 only. */
 // src: MH2 0x0074EDD0
 void Layout_MergeColumns(HtmlCol *acc, HtmlCol *row, s32 n) {
     s32 i;
@@ -129,7 +129,7 @@ void Layout_MergeColumns(HtmlCol *acc, HtmlCol *row, s32 n) {
 
 /* From a table's first row, on the pass given by measure: works out the column widths from what is in the cells, sets
    each cell's place and width, and returns the columns' total width; else returns 0.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 u16 Layout_MeasureColumns(HtmlCell *row, s32 measure) {
     HtmlCol minCols[HTML_COLS];
     HtmlCol maxCols[HTML_COLS];
@@ -264,7 +264,7 @@ u16 Layout_MeasureColumns(HtmlCell *row, s32 measure) {
 
 /* Places a form field w wide in the current table cell: while the page is measured, adds the field's box to the cell's
    widest and narrowest widths; after that, lays the field out.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Layout_CellInput(u16 w) {
     u16 base = 0;
     u16 x;
@@ -325,16 +325,13 @@ void Layout_CellInput(u16 w) {
     }
 }
 
-#ifdef NON_MATCHING   /* 12 words differ: the third and fourth loops take other registers for the two width pointers */
 /* MH2's Layout_SpreadColumns: gives a table's spare width to its columns by their widest and narrowest content.
-   Both games. */
-void Layout_SpreadColumns(HtmlCell *table, HtmlCol *minCols, HtmlCol *maxCols, s32 n)
-{
+   File 1 JP/US + File 2 only. */
+void Layout_SpreadColumns(HtmlCell *table, HtmlCol *minCols, HtmlCol *maxCols, s32 n) {
     u16 widest;
     u16 least;
     u8 cnt;
     u16 room;
-    s32 w;
     u16 minW[HTML_COLS];
     u16 share;
     u16 used;
@@ -388,12 +385,13 @@ void Layout_SpreadColumns(HtmlCell *table, HtmlCol *minCols, HtmlCol *maxCols, s
         widest = maxW[i];
         if (minW[i] <= widest) {
             share = room - (total - widest) * room / total;
-            w = share + minW[i];
-            if (widest <= w) {
-                used += (u16)(w - widest);
+            /* match: the new width is written out each time; kept in a local, the two stores to minW[i] take the
+               same address register (here and in the loop below) */
+            if (widest <= share + minW[i]) {
+                used += (u16)(share + minW[i] - widest);
                 minW[i] = widest;
             } else if (share != 0) {
-                minW[i] = w;
+                minW[i] += share;
                 cnt++;
                 given += widest;
             }
@@ -412,12 +410,11 @@ void Layout_SpreadColumns(HtmlCell *table, HtmlCol *minCols, HtmlCol *maxCols, s
             widest = maxW[i];
             if (minW[i] < widest) {
                 share = room - (total - widest) * room / total;
-                w = share + minW[i];
-                if (widest <= w) {
-                    used += (u16)(w - widest);
+                if (widest <= share + minW[i]) {
+                    used += (u16)(share + minW[i] - widest);
                     minW[i] = widest;
                 } else if (share != 0) {
-                    minW[i] = w;
+                    minW[i] += share;
                     cnt++;
                     given += widest;
                 }
@@ -445,6 +442,5 @@ void Layout_SpreadColumns(HtmlCell *table, HtmlCol *minCols, HtmlCol *maxCols, s
         minCols[i].x = total;
     }
 }
-#endif
 
 #pragma pop

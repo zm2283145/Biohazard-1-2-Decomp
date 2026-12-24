@@ -1,4 +1,5 @@
 /* BOTH GAMES | online > lobby > rooms and floors > room_join_and_create_steps.c */
+/* BOTH GAMES | online > lobby > rooms and floors > room_join_and_create_steps.c */
 /* NETWK.BIN: the steps for joining and making a room: the area choice, the room status checks and the leave
    question. */
 #include "common.h"
@@ -9,12 +10,14 @@
 #include "netwk_widget.h"
 #include "netwk_ver.h"
 #include "netwk_lobby_screens.h"
+extern u8 D_005FFF94[];
+extern u8 gNetAreaList[];
 
 #ifdef VERSION_F2
-extern u8 D_0024B480[8];
+extern u8 gLobbyRowScenarios[8];
 /* Goes to the front end's second screen and clears its steps, the chosen floor and the lobby selection.
    File 2 only. */
-void func_005AB530(void) {
+void FrontEnd_ResetToSecondScreen(void) {
     gNetFrontStep[0] = 0;
     gNetFrontStep2[0] = 0;
     gNetFront[0] = 2;
@@ -23,12 +26,12 @@ void func_005AB530(void) {
     NetFront_ResetBackground((u8 *)gNetFront);
     gLobbyFloor[0] = 0;
     memset(gLobbySelection, 0, 0x20);
-    memset(D_0024B480, 0xFF, 8);
+    memset(gLobbyRowScenarios, 0xFF, 8);
 }
 #else
 /* Goes to the front end's second screen and clears its steps, the chosen floor and the lobby selection.
    File 1 only. */
-void func_005AB530(void) {
+void FrontEnd_ResetToSecondScreen(void) {
     gNetFrontStep2[0] = 0;
     gNetFrontStep3[0] = 0;
     gNetFront[0] = 2;
@@ -37,7 +40,7 @@ void func_005AB530(void) {
     NetFront_ResetBackground((u8 *)gNetFront);
     gLobbyArea[0] = 0;
     gLobbyFloor[0] = 0;
-    memset(D_0062BED0, 0, 0x1B30);
+    memset(gLobbyList, 0, 0x1B30);
     memset(gLobbySelection, 0, 0x20);
 }
 #endif
@@ -47,7 +50,7 @@ extern u8 D_0062EE36[];
 extern s8 D_0062EB06[];
 /* Goes to the front end's second screen (File 1 uses another screen when a flag is clear) and clears its steps.
    File 2 only. */
-void func_005AB5C0(void) {
+void FrontEnd_GoToScreen2(void) {
     gNetFront[0] = 2;
     D_0062E231[0] = 0;
     gNetFrontStep[0] = 0;
@@ -59,8 +62,8 @@ void func_005AB5C0(void) {
 #else
 /* Goes to the front end's second screen (File 1 uses another screen when a flag is clear) and clears its steps.
    File 1 only. */
-void func_005AB5C0(void) {
-    if (((s8 *)D_008B90A0)[3] == 0) {
+void FrontEnd_GoToScreen2(void) {
+    if (((s8 *)gLobbyRecord)[3] == 0) {
         gNetFront[0] = 0xC;
     } else {
         gNetFront[0] = 2;
@@ -73,30 +76,31 @@ void func_005AB5C0(void) {
 }
 #endif
 
+void PlazaMenu_RunSteps();
 void PlazaMenu_Run();
 
 #ifdef VERSION_F2
 /* File 2's room screens use its own steps. */
-s32 func_00542890(u8 *w);
+s32 FrontEnd_HandleRequests(u8 *w);
 void PlayerList_Leave();
-void PlazaMenu_Run();
+void PlazaMenu_RunSteps();
 void MemberPage_Run();
 s32 UserSearch_Step();
 void UserSearch_Close();
 s32 Mailbox_Run(u8 *w);
 void Mailbox_Close();
 void FriendPage_Run();
-s32 playerlist_ui_dispatch(void);
+s32 PlayerList_UiDispatch(void);
 /* Runs the screen the front end's second byte names: 0 the plaza menu, 1 the member page, 2 the user search and 3 the
    mailbox; File 2 adds the friend page (9) and the player list (10).
    File 2 only. */
-void func_005AB620(u8 *o) {
+void FrontEnd_RunSecondScreen(u8 *o) {
     s32 r;
 
-    if (func_00542890(o) == 0) {
+    if (FrontEnd_HandleRequests(o) == 0) {
         switch (*(s8 *)(o + 0x1)) {
         case 0:
-            PlazaMenu_Run(o);
+            BY_GAME(PlazaMenu_RunSteps, PlazaMenu_Run)(o);
             break;
         case 2:
             if (UserSearch_Step(o) != 0) {
@@ -116,7 +120,7 @@ void func_005AB620(u8 *o) {
             FriendPage_Run(o);
             break;
         case 10:
-            if (playerlist_ui_dispatch() != 0) {
+            if (PlayerList_UiDispatch() != 0) {
                 PlayerList_Leave(o);
             }
             break;
@@ -127,10 +131,10 @@ void func_005AB620(u8 *o) {
 /* Runs the screen the front end's second byte names: 0 the plaza menu, 1 the member page, 2 the user search and 3 the
    mailbox; File 2 adds the friend page (9) and the player list (10).
    File 1 only. */
-void func_005AB620(u8 *o) {
+void FrontEnd_RunSecondScreen(u8 *o) {
     switch (*(s8 *)(o + 0x1)) {
     case 0:
-        PlazaMenu_Run(o);
+        BY_GAME(PlazaMenu_RunSteps, PlazaMenu_Run)(o);
         break;
     case 2:
         service_member_lookup_modal(o);
@@ -147,21 +151,21 @@ void func_005AB620(u8 *o) {
 s32 run_chat_line(void);
 s32 open_chat_line_on_key(void);
 void screen_obj_init_kind7(NetFrontWork *w);
-void func_005C10D0(NetFrontWork *w);
-void func_00559DC0(s32 a, s32 b, void (*cb)());
+void FrontEnd_GoToScreen10(NetFrontWork *w);
+void Lbs_RefreshLobbyList(s32 a, s32 b, void (*cb)());
 void handle_lobby_list_answer();
 void func_005ABC10(NetFrontWork *w);
 void handle_lobby_enter_answer();
-void func_005596D0(s32 a, s32 b, void (*cb)());
+void Lbs_StartPlazaBurst(s32 a, s32 b, void (*cb)());
 void handle_plaza_list_answer();
 void func_005AB9D0(NetFrontWork *w);
-extern u8 D_0062DCBE[];             /* the lobbies listed */
+extern u8 gLobbyCount[];             /* the lobbies listed */
 
 /* The plaza menu (step): fades in and shows its three entries; the first asks for the lobby list and goes on to pick a
    lobby (5) and enter it, the second opens the member search and the third the mail; back from the lobby list asks
    for the plazas again (9).
    File 1 only. */
-void PlazaMenu_Run(NetFrontWork *w) {
+void PlazaMenu_RunSteps(NetFrontWork *w) {
     w->unk456 = 1;
     switch (w->step) {
     case 0:
@@ -210,13 +214,13 @@ void PlazaMenu_Run(NetFrontWork *w) {
             w->step++;
             start_request_timeout();
             w->awaitedRequest = 7;
-            func_00559DC0(0, 0xB, handle_lobby_list_answer);
+            Lbs_RefreshLobbyList(0, 0xB, handle_lobby_list_answer);
             break;
         case 1:
             screen_obj_init_kind7(w);
             break;
         case 2:
-            func_005C10D0(w);
+            FrontEnd_GoToScreen10(w);
             break;
         }
         break;
@@ -232,7 +236,7 @@ void PlazaMenu_Run(NetFrontWork *w) {
         /* fallthrough */
     case 5:
         w->unk962 = 1;
-        if (Menu_MoveListCursor(&w->unk446[0], &w->unk446[1], D_0062DCBE[0], 7, 0) != 0) {
+        if (Menu_MoveListCursor(&w->unk446[0], &w->unk446[1], gLobbyCount[0], 7, 0) != 0) {
             break;
         }
         if (input_pressed(PAD_OK) != 0) {
@@ -257,7 +261,7 @@ void PlazaMenu_Run(NetFrontWork *w) {
         w->step++;
         start_request_timeout();
         w->awaitedRequest = 7;
-        func_00559DC0(0, 0xB, handle_lobby_list_answer);
+        Lbs_RefreshLobbyList(0, 0xB, handle_lobby_list_answer);
         break;
     case 8:
         wait_request_or_leave();
@@ -265,7 +269,7 @@ void PlazaMenu_Run(NetFrontWork *w) {
     case 9:
         start_request_timeout();
         w->awaitedRequest = 3;
-        func_005596D0(0, 3, handle_plaza_list_answer);
+        Lbs_StartPlazaBurst(0, 3, handle_plaza_list_answer);
         break;
     case 10:
         wait_request_or_leave();
@@ -341,7 +345,7 @@ void cycle_scenario_choices(NetFrontWork *);
    none is typed; then moves the cursor over its fields (name, password, the area ranges, the page controls and the
    search button). Confirm on the name, the password or the search button goes on, cancel goes back.
    Both games. */
-void func_005ACA70(NetFrontWork *w) {
+void RoomEntryScreen_Run(NetFrontWork *w) {
     u8 old;
     s32 cur;
 
@@ -410,7 +414,7 @@ void func_005ACA70(NetFrontWork *w) {
 /* Opens the soft keyboard on the room name or the password, whichever the cursor is on, runs it and goes back to the
    search screen when it closes; the search button goes on to the next step.
    Both games. */
-void func_005ACCE0(NetFrontWork *w) {
+void RoomSearch_EditText(NetFrontWork *w) {
     switch (w->step3) {
     case 0:
         w->countdown--;
@@ -442,7 +446,7 @@ void func_005ACCE0(NetFrontWork *w) {
             break;
         case 1:
         case -1:
-            func_005A8E20((char *)D_005FFF52);
+            Chat_CanSend((char *)D_005FFF52);
             w->step2 = 2;
             w->step3 = 0;
             SoftKeyboard_exit();
@@ -465,10 +469,9 @@ void func_005ACCE0(NetFrontWork *w) {
 }
 
 /* a room to make, as create_slot_sm_arm copies it (0x6A bytes) */
-typedef struct { char name[0x41]; char pass[9]; u8 pick[0x20]; } NetRoomMake;
 void build_play_statistics();
-void func_005AF9F0();
-void func_005AFA40();
+void RoomSettings_OnResult();
+void RoomAttributes_OnResult();
 void handle_short_record_send_answer();
 s32 create_slot_sm_arm();
 int cnLBS_Set_RoomProperty(int, int);
@@ -477,14 +480,14 @@ int cnLBS_Send_UserMiniData();
 
 #ifdef VERSION_F2
 /* File 2 sends the attributes before it makes the room. */
-void func_00555FB0(void *, s32, void (*)());
+void PersonalData_RequestSendF2(void *, s32, void (*)());
 void Room_EnterScreen(void);
 void func_005AA770();
 void func_005AA7C0();
 /* Makes a room: sends our short record, makes the room from the name, password and choices of the entry screen, sets
    its attributes (the disc and the mode), waits for the answers and enters the room screen.
    File 2 only. */
-void func_005ACEE0(NetFrontWork *w) {
+void Room_Make(NetFrontWork *w) {
     NetListView *v = (NetListView *)w;
     NetMiniData *d;
     NetRoomMake make;
@@ -504,7 +507,7 @@ void func_005ACEE0(NetFrontWork *w) {
         d->kind = (s8)v->e[*(s16 *)&gNetFront[4]].kind;
         d->sub = (s8)v->e[*(s16 *)&gNetFront[4]].sub;
         d->scenario = D_00306645[0];
-        func_00555FB0(d, sizeof(NetMiniData), handle_short_record_send_answer);
+        PersonalData_RequestSendF2(d, sizeof(NetMiniData), handle_short_record_send_answer);
         break;
     case 2:
         start_request_timeout();
@@ -539,7 +542,7 @@ void func_005ACEE0(NetFrontWork *w) {
 /* Makes a room: sends our short record, makes the room from the name, password and choices of the entry screen, sets
    its attributes (the disc and the mode), waits for the answers and enters the room screen.
    File 1 only. */
-void func_005ACEE0(NetFrontWork *w) {
+void Room_Make(NetFrontWork *w) {
     NetListView *v = (NetListView *)w;
     NetMiniData *d;
     NetRoomMake make;
@@ -574,14 +577,14 @@ void func_005ACEE0(NetFrontWork *w) {
         for (i = 0; i < D_005FFF94[0]; i++) {
             make.pick[i] = ((NetFoundRoom *)(gNetAreaList + i * 0x14A8))->unk9A;
         }
-        create_slot_sm_arm(&make, func_005AF9F0);
+        create_slot_sm_arm(&make, RoomSettings_OnResult);
         break;
     case 4:
         start_request_timeout();
         w->awaitedRequest = 0xD;
         attr = D_003065A1[0] == 2 ? 0x20000 : 0x10000;
         attr |= D_00306645[0] << 20;
-        cnLBS_Set_RoomProperty(attr | w->unk6, (int)func_005AFA40);
+        cnLBS_Set_RoomProperty(attr | w->unk6, (int)RoomAttributes_OnResult);
         w->step3 = 5;
         break;
     case 6:
@@ -598,7 +601,7 @@ void func_005ACEE0(NetFrontWork *w) {
 
 void func_005AD680();
 void func_005AD980();
-void func_005ADDF0();
+void RoomJoin_EnterText();
 void func_005AE130();
 void check_room_scenario_matches();
 void check_room_mode_compat();
@@ -616,7 +619,7 @@ void dispatch_room_join_frontend_seven_phases(s8 *w) {
         func_005AD980();
         break;
     case 2:
-        func_005ADDF0();
+        RoomJoin_EnterText();
         break;
     case 3:
         func_005AE130();
@@ -657,7 +660,7 @@ void func_005AD680(NetFrontWork *w) {
     NetSnapList list;
     s32 i;
     s32 k;
-    NetSnapRoom *s;
+    OriginSnapRoom *s;
     NetFoundRoom *r;
     u8 *n;
 
@@ -730,7 +733,7 @@ void CharChoice_MoveCursor(NetFrontWork *, s16);
 /* File 2 opens the chosen room's page at once (CharChoice_AllTaken) and reads both shoulder buttons apart. */
 s32 guard_selected_room_status(void);
 s32 CharChoice_AllTaken();
-void func_005A8B70(NetFrontWork *w);
+void CharChoice_MoveCursorF2(NetFrontWork *w);
 /* The scenario list screen: moves its entry cursor and tabs (the shoulder buttons switch the tab, a side button opens
    the details page); cancel goes back to the room list. File 2 skips the screen when every entry is taken.
    File 2 only. */
@@ -746,7 +749,7 @@ void func_005AD980(NetFrontWork *w) {
             w->step2 = 8;
             w->step3 = 0;
         } else {
-            func_005A8B70(w);
+            CharChoice_MoveCursorF2(w);
         }
         break;
     case 1:
@@ -778,7 +781,7 @@ void func_005AD980(NetFrontWork *w) {
                         spawn_room_entry_widgets(3);
                     }
                 } else {
-                    func_005A8B70(w);
+                    CharChoice_MoveCursorF2(w);
                 }
             } else if (input_pressed(PAD_OK) != 0) {
                 w->step2++;
@@ -868,17 +871,17 @@ void func_005AD980(NetFrontWork *w) {
 }
 #endif
 
-/* the id table D_00358F00 ends with id 999; ids there are stored minus 1
+/* the id table gNpcIdRecords ends with id 999; ids there are stored minus 1
    Both games. */
 s32 lookup_id_to_byte(s32 id) {
     s32 i = 0;
 
     for (;;) {
-        if (D_00358F00[i].id == 999) {
+        if (gNpcIdRecords[i].id == 999) {
             return 999;
         }
-        if (id - 1 == D_00358F00[i].id) {
-            return D_00358F00[i].val;
+        if (id - 1 == gNpcIdRecords[i].id) {
+            return gNpcIdRecords[i].val;
         }
         i++;
     }
@@ -902,7 +905,7 @@ void func_005AFCC0();
 #ifdef VERSION_F2
 /* File 2 sends the record with its own call and has more steps. */
 s32 guard_selected_room_status(void);
-void func_00555FB0(void *, s32, void (*)());
+void PersonalData_RequestSendF2(void *, s32, void (*)());
 void Room_EnterScreen(void);
 void Match_TakeEntryAnswer();
 s32 cnLbc_CheckInFloorOrder(s32);
@@ -927,7 +930,7 @@ void func_005AE130(u8 *b) {
         d->kind = (s8)v->e[*(s16 *)&gNetFront[4]].kind;
         d->sub = (s8)v->e[*(s16 *)&gNetFront[4]].sub;
         d->scenario = D_00306645[0];
-        func_00555FB0(d, sizeof(NetMiniData), handle_short_record_send_answer);
+        PersonalData_RequestSendF2(d, sizeof(NetMiniData), handle_short_record_send_answer);
         /* fallthrough */
     case 1:
         wait_request_or_leave();
@@ -971,7 +974,7 @@ void func_005AE130(u8 *b) {
         start_request_timeout();
         w->awaitedRequest = 0x14;
         NET_ROOMS_STEP(w);
-        func_0055B020(Match_TakeEntryAnswer);
+        Room_RequestLeave(Match_TakeEntryAnswer);
         break;
     case 7:
         w->step2 = 0;
@@ -1048,7 +1051,7 @@ void func_005AE130(u8 *b) {
         start_request_timeout();
         w->awaitedRequest = 0x13;
         NET_ROOMS_STEP(w);
-        func_0055B020(func_005AFCC0);
+        Room_RequestLeave(func_005AFCC0);
         break;
     }
 }
@@ -1212,7 +1215,7 @@ void confirm_resident_mode_switch(NetFrontWork *w, s32 kind) {
         w->step4 = 0;
         w->unk456 = 1;
         if (w->unk966 == 0) {
-            func_0034AA60();
+            Movie_PlaySmallLoop();
             start_music_if_idle(BY_GAME(0x3D, 0x3));
         }
         return;
@@ -1229,13 +1232,13 @@ void confirm_resident_mode_switch(NetFrontWork *w, s32 kind) {
         }
         break;
     case 1:
-        if (input_pressed(0x40004) != 0 || D_0062DCEA[0] == 0x50 ||
-            (D_0062DCEA[0] == 0x2B && (D_0062DCEB[0] & 0x22))) {
+        if (input_pressed(0x40004) != 0 || gNetUsbKey[0] == 0x50 ||
+            (gNetUsbKey[0] == 0x2B && (gNetUsbMods[0] & 0x22))) {
             if (w->unk43C != 0) {
                 request_bank12_sound_by_event(0);
             }
             w->unk43C = 0;
-        } else if (input_pressed(0x80008) != 0 || D_0062DCEA[0] == 0x4F || D_0062DCEA[0] == 0x2B) {
+        } else if (input_pressed(0x80008) != 0 || gNetUsbKey[0] == 0x4F || gNetUsbKey[0] == 0x2B) {
             if (w->unk43C == 0) {
                 request_bank12_sound_by_event(0);
             }
@@ -1278,7 +1281,7 @@ void confirm_resident_mode_switch(NetFrontWork *w, s32 kind) {
             break;
         case 0:
             w->unk966 = 1;
-            func_0034AA60();
+            Movie_PlaySmallLoop();
             start_music_if_idle(BY_GAME(0x3D, 0x3));
             if (kind != 0) {
                 create_predefined_modal_text_callback(-0x5C);
@@ -1290,7 +1293,7 @@ void confirm_resident_mode_switch(NetFrontWork *w, s32 kind) {
             break;
         case -1:
             w->step4 = 5;
-            func_0034AA60();
+            Movie_PlaySmallLoop();
             start_music_if_idle(BY_GAME(0x3D, 0x3));
             create_predefined_modal_text_callback(-0x53);
             w->countdown = 0x1E;
@@ -1346,7 +1349,7 @@ s32 guard_selected_room_status(void) {
 #endif
     clear_task_busy_flag((u8 *)gNetFront);
     D_0062E66E[0] = 0;
-    D_0062E66D[0] = 0x4C;
+    gModalCloseId[0] = 0x4C;
     SoftKeyboard_exit();
     request_modal_close_by_id_or_all_marker(0x4C);
     return 1;
@@ -1471,7 +1474,7 @@ void acknowledge_room_error(NetFrontWork *w) {
 
 void func_005AFC50();
 
-/* Like schedule_leave_after_error, but asks to leave with func_0055B020.
+/* Like schedule_leave_after_error, but asks to leave with Room_RequestLeave.
    Both games. */
 void func_005AEDA0(s8 *w) {
     switch (w[0x10]) {
@@ -1490,7 +1493,7 @@ void func_005AEDA0(s8 *w) {
         start_request_timeout();
         w[0x42B] = BY_GAME(0x12, 0x13);
         NET_ROOMS_STEP(w);
-        func_0055B020(func_005AFC50);
+        Room_RequestLeave(func_005AFC50);
         break;
     case 3:
         wait_request_or_leave();

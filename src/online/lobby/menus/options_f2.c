@@ -27,10 +27,6 @@ s32 cnLBS_Answer_PatchFinish(s32 unused) {
 /* tagAct_103: web page, handle HTML tag 103.
    The server's layout tag 103: has the layout draw an image.
    File 2 only. */
-s32 tagAct_103(s32 unused) {
-    Layout_Image();
-    return 0;
-}
 
 /* tagAct_140: web page, handle HTML tag 140.
    The server's layout tag 140: tells the layout an input field ends.

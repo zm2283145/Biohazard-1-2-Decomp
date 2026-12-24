@@ -26,7 +26,7 @@ extern u8 f2_D_006354A0[];
 s32 PlazaTable_IsChanged(void);
 extern s32 D_005DE070[][2], D_005DE090[][2];
 extern s8 f2_D_0062E230[];
-s32 widget_channel_matches(NetWidget *);
+s32 Widget_ChannelMatches(NetWidget *);
 void release_overlay_callback_record(NetWidget *);
 void clock_widget_cb(void);
 extern u32 D_0062E210[];
@@ -45,7 +45,7 @@ extern s32 func_005CDE80[];
 
 extern u8 D_0062E66E[], D_0062E66F[];
 NetWidget *allocate_first_free_overlay_callback(void);
-extern s8 D_0062E66D[];
+extern s8 gModalCloseId[];
 void func_005511B0();
 
 /* Widget callback: the plaza list's title, "AREA select" (Japanese on screen).
@@ -116,7 +116,7 @@ void PlazaSettings_TakeChanged(NetResult res) {
 void draw_yes_no_cursor(NetWidget *w) {
     s8 *page = w->unk10;
 
-    if (widget_channel_matches(w) != 0) {
+    if (Widget_ChannelMatches(w) != 0) {
         release_overlay_callback_record(w);
         return;
     }
@@ -308,7 +308,7 @@ void spawn_message_widget_with_data(s32 id, s32 arg, void *data) {
     u8 k;
 
     D_0062E66F[0] = 0;
-    D_0062E66D[0] = -1;
+    gModalCloseId[0] = -1;
     D_0062E66E[0] = 1;
     w = allocate_first_free_overlay_callback();
     if (w != NULL) {

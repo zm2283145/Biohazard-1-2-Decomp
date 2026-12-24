@@ -82,13 +82,13 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `load_room_object_model` | The room's object model (objS%02d, textures 0x2A00) |
 | `load_room_texture_list` | Loads the room's texture list from loose files into buffer a or b; load_room_objects loads the rest |
 | `load_room_objects` | Loads the models and textures of a room's objects, or the saved ones when the session flag is set |
+| `load_room_effects` | Reads the room's effects file (e%03d%02d%02d.bin) into a RoomEffects block; prints "ROOM EFFECT OVER!!" when it is too big (File 1: more than 0x8000 bytes, ... |
 | `load_held_item_model` | Load the model of what a character holds into that character's slot |
+| `load_room_collision_files` |  |
 | `room_collision_load_adapter` | Loads a room's paired data files (collision data) |
 | `load_held_item_model_file` |  |
 | `load_file_list_screen_model` | Sets up the screen that lists the files: its model and picture in the work area after the frame's buffers |
 | `load_object_model_with_pictures` | Loads model n (by number, or by name when the named files are in use) into its slot, then its picture file |
-
-Drafts that do not match the game yet: `load_room_effects`, `load_room_collision_files`.
 
 ### [chunk.c](chunk.c)
 
@@ -150,8 +150,7 @@ Drafts that do not match the game yet: `load_room_effects`, `load_room_collision
 | `plAMOCreateClayFromImage` | Mesh n of the file, converted (only type 4 meshes; 3, 6, 7, 8 are skipped) |
 | `ConvertModelMeshAMO` | Converts a model mesh to mesh output data, as a plain or a weighted (skinned) model |
 | `CheckMaterialChangeAMO` | 1 when the strips' indices aren't all the same as strip 0's first |
-
-Drafts that do not match the game yet: `ConvertModelMeshAMO_WeightModel`, `ConvertModelMeshAMO_NormalModel`.
+| `ConvertModelMeshAMO_NormalModel` | Convert a mesh without vertex weights: primitives as ConvertModelMeshAMO_WeightModel's (no type), vertices of position, normal, colour and (when the mesh has ... |
 
 ### [enemyload.c](enemyload.c)
 
@@ -183,7 +182,7 @@ Drafts that do not match the game yet: `ConvertModelMeshAMO_WeightModel`, `Conve
 | `find_enemy_motion_slot` | Finds the loaded enemy motion slot with the given type and kind |
 | `find_enemy_motion_slot_by_type` | Finds the loaded enemy motion slot with the given type, whatever its kind |
 | `copy_enemy_motion_slot` | A copy of type's motions |
-| `load_enemy_motion_variant` | Loads type's motion file kind into a free buffer |
+| `load_enemy_motion_variant` |  |
 | `enemy_motion_is_cached` | Whether a motion handle is in a buffer |
 | `collect_enemy_cache_ids` | What the scenario holds now: model kinds, texture kinds and motion buffers {type, kind} |
 | `collect_npc_cache_ids` | The model and texture ids of the entries in group 2 |
@@ -219,24 +218,23 @@ Drafts that do not match the game yet: `reconcile_enemy_asset_caches`.
 | Function | What it does |
 |---|---|
 | `flCreateClayHandle` | Makes a clay from a mesh and returns its handle (its number, from 1), or 0 when its packets couldn't be built |
+| `flPS2CreateClay` | Sets a clay up from its mesh: picks the VU1 program, sizes and allocates its data, builds the VIF and part packets and collects the textures |
+| `flPS2GetMLCLAY` | flPS2GetMLCLAY: Capcom's PS2 hardware code, get the clay's mesh |
+| `flPS2GetClaySize` | The mesh's primitives batched for the group's VU1 program: the counts, the materials used and the packet memory (its size and layout) for them |
 | `flPS2HalfColorSub` | Converts one colour component to the range a lit program wants: a half-intensity value in units of 1 (0xFF gives 128), or a fraction of 255 clamped to 0..1 |
+| `Model_BuildPartPackets` | Writes the DMA packets of the n parts mat[] of a clay from dst (flPS2SetMaterialData, a step of gModelPktSteps[prog] bytes each), closed by an END tag |
+| `flPS2SetMaterialData` | A material's part of the group's packet: a DMA call of its chain (chain) after the material's registers and colours for the VU program (by matKind), ending in ... |
 | `flPS2RetouchMaterialTexData` | Writes the registers of count textures into the material blocks at pkt, one texture to a block |
 | `flPS2SetMaterialData_sub` | Writes one texture's GS registers into a material block, or zeros when it has none |
 | `flPS2SetMaterialData_sub_mult` | Writes the GS registers of two textures into a material block: the first for drawing context 1, the second for context 2 |
+| `Model_CollectTextures` | Collects a clay's textures: partTex[i] = the texture of part i's material, tex[] the distinct ones |
 | `flPS2ClayRetouchMaterialTag` | Repairs the DMA links of every clay after the engine has moved its memory |
+| `flPS2ClayRetouchMaterialTag_sub` | Moves a group's chains after its memory moved: each NEXT tag's address follows the new base |
+| `flExecuteClay` | Ported from Monster Hunter 2's decomp (mh2-decomp, CC0): Model_Draw |
 | `flReleaseClayHandle` | Frees a clay and its memory, once the packets being sent are finished |
 | `set_clay_texture` | Gives one of a clay's materials another texture |
 
-Drafts that do not match the game yet: `flPS2GetClaySize`, `flPS2ConvClayData`, `flPS2SetMaterialData`, `flPS2ClayRetouchMaterialTag_sub`, `flExecuteClay`.
-
-### [model_draw.c](model_draw.c)
-
-| Function | What it does |
-|---|---|
-| `Model_Setup` | Sets up model entry from its mesh hdr: picks the VU1 program, sizes and allocates its data, builds the VIF and part packets and collects the textures |
-| `Model_ReadHeader` | Rebuilds the mesh hdr from model entry's copy of the file: its 36-byte header, with strips and verts pointed into the copy (the strips at +0x30, the vertices ... |
-| `Model_BuildPartPackets` | The DMA packets of the n parts mat[] of model e (flPS2SetMaterialData, a step of gModelPktSteps[prog] bytes each) from dst, closed by an END tag |
-| `Model_CollectTextures` | The textures of e: partTex[i] = the texture of part i's material, tex[] the distinct ones |
+Drafts that do not match the game yet: `flPS2ConvClayData`.
 
 ### [model_file.c](model_file.c)
 
@@ -273,7 +271,7 @@ Drafts that do not match the game yet: `flPS2GetClaySize`, `flPS2ConvClayData`, 
 | `load_model_skeleton` | The model's skeleton from its motion file (kept in memory of its own), and a 0x190-byte block per bone for it |
 | `load_model_skeleton_second_set` | Blocks for the model's second set too |
 | `load_model_motion_by_id` | Set a model's motion up by its texture id range: characters (0x1800-, 0x2000-, 0x2100-, 0x2400-), things 0x2A00-, others the plain way |
-| `load_object_model_skeletons` | The room objects' bones (a skeleton root each): for each, its root bone's id and the world and bind-pose matrices of the bones under it |
+| `load_object_model_skeletons` |  |
 | `load_body_part_bone_ids` | Builds, for each body part of a character, its root bone id and the list of bone ids it holds |
 | `load_effects_bone_matrices` | Models 0x2100-0x23FF: the world matrices of root 0's numbered bones (unk174) into Options.unk68 |
 | `decode_motion_groups_8` | Another motion file layout: up to 8 groups {count, offset of count motion offsets}; group k's motions go to anims[base + k \* stride + i] |
@@ -341,6 +339,7 @@ Drafts that do not match the game yet: `decode_motion_groups_20`, `load_door_ske
 
 | Function | What it does |
 |---|---|
+| `Vu1_SelectProgram` | The VU1 program for the group: by its drawing flags (the low 24 bits; none above) and its mesh's flags and format (meshKey) |
 | `flPS2matMul` | out = a \* b (4x4, rows) |
 | `flPS2matMul2` | ab = a \* b, dst = ab \* c (4x4): the model-view matrix and model to clip space in one |
 | `flPS2matMulNormalize33` | m = a \* b; n = m's 3x3 rows normalized (w 0) |
@@ -375,7 +374,5 @@ Drafts that do not match the game yet: `decode_motion_groups_20`, `load_door_ske
 | `Vu1Pkt_Dir3ScrollFogBones` | Skinned, three directional lights: the bones' matrices, light directions and colour, fog and UV scroll |
 | `Vu1Pkt_LitFogScrollBones` | The same as Vu1Pkt_LitFogBones with UV scroll |
 | `Vu1Pkt_FadeScrollView` | The same for the unlit programs: the matrices only |
-
-Drafts that do not match the game yet: `Vu1_SelectProgram`.
 
 Made by `tools/signs.py`.

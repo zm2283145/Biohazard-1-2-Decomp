@@ -4,7 +4,7 @@
  * decoders use zlib.h.
  *
  * The browser's globals (.bss):
- *   gBrowserWork  BrowserWork *: the work area, &gBrowserWorkMem (119488 bytes)
+ *   gBrowserWork  NetBrowserWork *: the work area (netwk_browser.h); its urlWork block is a BrowserWork
  *   gBrowserState  BrowserState *: &work->state
  *   gBrowserSub  BrowserSub *: &work->sub
  *   gMmbbData  MmbbData *: the MMBB data, kept across lobby visits in
@@ -20,7 +20,7 @@
 #include "browser_calls.h"
 #include "capcom/prim.h"              /* PrimTri, PrimLine (Prim_Tri, Prim_Rect) */
 #include "capcom/sprite.h"            /* Sprite (Prim_Sprite: x, y, w, h) */
-#include "capcom/arena.h"             /* Arena (BrowserWork.heap) */
+#include "capcom/arena.h"             /* Arena (MH2's BrowserWork.heap) */
 
 /* URL schemes: BsUrlSchemeGet's table (gUrlSchemes, UrlScheme entries). */
 #define URL_OTHER 0
@@ -164,8 +164,11 @@ typedef struct BrowserState {
     char loginIdSave[0x11];     /* 0x5A1: a login id copy (restored into loginId) */
     char field3[0x11];          /* 0x5B2: form field 3's */
     s8 styleMode;               /* 0x5C3: Page_SetStyle's mode */
+    s8 itemsReady;              /* 0x5C4: Outbreak only: set when AppendWork adds a page item; Dialog_PageStep opens
+                                   the page's menu only once it is set */
 } BrowserState;
-typedef char BrowserState_size_check[(sizeof(BrowserState) == 0x5C4) ? 1 : -1];
+/* Outbreak's is 4 bytes longer than MH2's (0x5C4): Browser_SetWorkArea puts gBrowserSub 0x5C8 after gBrowserState. */
+typedef char BrowserState_size_check[(sizeof(BrowserState) == 0x5C8) ? 1 : -1];
 
 struct BrowserObj;
 /* A page object's update or draw function (BrowserObj.update, .draw). */
@@ -203,7 +206,7 @@ typedef struct BrowserObj {
     s32 unk50;                  /* 0x050: seen: only cleared, as unkE */
     u8 unk054[0x058 - 0x054];
     s32 color;                  /* 0x058: the draw command's color (Draw_Cmd); the draws test it signed: negative, none */
-    u8 unk05C;                  /* 0x05C: seen: Page_DrawObj passes it to Page_DrawTextLine, which doesn't read it */
+    u8 palette;                 /* 0x05C: the font palette of a text's colour: 13 + its Browser_ColorSlot (AppendWork); Page_DrawObj passes it to Page_DrawTextLine, which doesn't read it */
     u8 field;                   /* 0x05D: by kind: a text box's login field (1 the id, 2 the password, 3 ...; Form_Submit keeps their values); text's bold flag; a table's or cell's border width; an image button's kind (low 4 bits, 0x10 its second highlight, 0x80 no frame while it loads) */
     u8 group;                   /* 0x05E: a drop-down list's number, from 1, and its options' (Draw_Cmd) */
     u8 tex;                     /* 0x05F: texture slot; a drop-down option's index in its list (from 1) */
@@ -252,7 +255,7 @@ enum BrowserLoadKind {
     BLOAD_RELOAD = 6        /* BrowserReq_Reload; no cache */
 };
 
-/* BrowserWork.lastNav: the last navigation, which BrowserHist_Undo undoes. */
+/* MH2's BrowserWork.lastNav: the last navigation, which BrowserHist_Undo undoes. */
 enum BrowserNav {
     BNAV_NONE = 0,
     BNAV_PAGE = 1,
@@ -294,14 +297,14 @@ enum BrowserResultCode {
 #define REQ_COUNT 20
 #define CONN_BUF_SIZE 0x4000    /* the reply buffer of each HttpReq slot */
 
-/* The page's objects: BrowserWork.obj's length (Draw_Cmd takes the first
+/* The page's objects: MH2's BrowserWork.obj's length (Draw_Cmd takes the first
  * free one; the draws walk them in order). */
 #define PAGE_OBJ_COUNT 500
-/* The size of BrowserWork.cmdBuf, where Draw_Cmd keeps its objects'
+/* The size of NetBrowserWork.cmdBuf, where Draw_Cmd keeps its objects'
  * strings; a command that doesn't fit is dropped. */
 #define BROWSER_CMD_BUF_SIZE 32768
 
-/* A page object's kind (BrowserObj.kind of the objects in BrowserWork.obj):
+/* A page object's kind (BrowserObj.kind of the objects in MH2's BrowserWork.obj):
  * the draw command that made it (Draw_Cmd, from the Draw_* makers the
  * HTML layout calls). For these objects BrowserObj.active holds the
  * command's sub-kind (PAGE_IMG_*, PAGE_SELECT_*; nonzero: the slot is
@@ -406,7 +409,7 @@ enum PageWidget {
 #define BMOVE_LIST_UP 5
 #define BMOVE_LIST_DOWN 6
 
-/* The dialog box shown over the page (BrowserWork.dlgBoxKind; DlgBox_Update
+/* The dialog box shown over the page (NetBrowserWork.dlgBoxKind; DlgBox_Update
  * picks the box object's state from it). */
 #define BDLG_KIND_NONE 1            /* no box (the loading mark while images load) */
 #define BDLG_KIND_LOADING 2         /* the loading mark */
@@ -429,7 +432,7 @@ enum PageWidget {
 #define BDLG_MODE_OK 6              /* Dialog_Ok */
 #define BDLG_MODE_EXIT 7            /* Dialog_Exit */
 
-/* The dialog objects' states: the pointer (BrowserWork.dlgPointerState), the
+/* The dialog objects' states: the pointer (NetBrowserWork.dlgPointerState), the
  * keyboard (dlgInputState), the menu (dlgMenuState), the background image
  * (dlgBackImgState). Each object's last state frees it. */
 #define BDLG_POINTER_SHOWN 1
@@ -456,7 +459,7 @@ enum PageWidget {
 #define BRDATA_CERT1 0x85
 #define BROWSER_HEAP_RECS 0x400
 
-/* The lobby's image heap (gImgHeap): BrowserWork.buf64k, and its block
+/* The lobby's image heap (gImgHeap): MH2's BrowserWork.buf64k, and its block
  * records (gImgBlocks). */
 #define IMG_HEAP_SIZE 0x10000
 #define IMG_HEAP_RECS 0x40
@@ -467,7 +470,7 @@ enum PageWidget {
 #define PAGE_VIEW_W 584
 #define PAGE_VIEW_H 380
 
-/* BrowserWork.stickTilt and stick2Tilt: a stick tilted fully (Page_ScrollInput
+/* NetBrowserWork.stickTilt and stick2Tilt: a stick tilted fully (Page_ScrollInput
  * scrolls twice as fast). */
 #define BROWSER_STICK_FULL 3
 
@@ -482,7 +485,7 @@ enum PageWidget {
 #define BLAYER_POINTER 8
 #define BLAYER_COUNT 9
 
-/* The page's texture slots (BrowserWork.tex; PageTex_Add). */
+/* The page's texture slots (MH2's BrowserWork.tex; PageTex_Add). */
 #define PAGE_TEX_SLOTS 24
 
 /* The page object's state (dlgPageState), the scroll bars' (dlgVScrollState,
@@ -542,7 +545,7 @@ extern RegRecord gRegRecord;
  * the parse of its HTML (Html_LoadStep), then its images. */
 enum PageLoad {
     PAGE_LOAD_NONE = 0,             /* nothing loaded yet (the browser's start) */
-    PAGE_LOAD_REQUESTED = 1,        /* seen: only tested, with the request still out (BrowserWork.reqBusy) */
+    PAGE_LOAD_REQUESTED = 1,        /* seen: only tested, with the request still out (MH2's BrowserWork.reqBusy) */
     PAGE_LOAD_STOPPED = 2,          /* the pad stopped the load before the page came */
     PAGE_LOAD_PARSING = 3,          /* the page came; its HTML is being parsed */
     PAGE_LOAD_PARSE_STOPPED = 4,    /* the pad stopped the parse: the history goes back a page */
@@ -569,7 +572,7 @@ enum PageKind {
     PAGE_KIND_MMBB_CANCAN = 9       /* the other MMBB page: Page_SetKind does nothing for it */
 };
 
-/* What the login dialog's answer keeps (BrowserWork.loginSave): the page's
+/* What the login dialog's answer keeps (NetBrowserWork.loginSave): the page's
  * kind times 10 plus the answer, LOGIN_SAVE(kind, answer). Browser_KeepLogin
  * copies the login id and password it says into the kept login. */
 #define LOGIN_SAVE(kind, answer) ((kind) * 10 + (answer))
@@ -617,11 +620,11 @@ enum PageKind {
 #define DROPLIST_PAGE (DROPLIST_ROWS - 1)   /* a page of the list: the rows shown less one */
 #define DROPLIST_TRACK_H 144    /* its scroll bar's track: the rows' height less the two arrows */
 
-/* BrowserWork.pressTimer's start: the frames a pressed arrow or button is
+/* NetBrowserWork.pressTimer's start: the frames a pressed arrow or button is
  * drawn pressed. */
 #define BROWSER_PRESS_FRAMES 3
 
-/* A node of the work area's name lists (heads BrowserWork.pageList, imgList,
+/* A node of the work area's name lists (heads NetBrowserWork.pageList, imgList,
  * histList and reqList; each head is a node too). The entries of a list extend it. */
 typedef struct BrowserNode {
     struct BrowserNode *next; /* 0x000 */
@@ -630,14 +633,14 @@ typedef struct BrowserNode {
     BrowserNodeFlags tag;          /* 0x108 */
 } BrowserNode;                /* 0x10C */
 
-/* An entry of the list BrowserWork.pageList. */
+/* An entry of the list NetBrowserWork.pageList. */
 typedef struct BrowserPageNode {
     BrowserNode node; /* 0x000 */
     u8 *buf;       /* 0x10C: PAGE_BUF_SIZE bytes */
     s32 size;      /* 0x110: the page's length (BrowserReq_Poll); the download node: its buffer's size */
 } BrowserPageNode;
 
-/* An entry of the list BrowserWork.imgList. */
+/* An entry of the list NetBrowserWork.imgList. */
 typedef struct BrowserImgNode {
     BrowserNode node; /* 0x000 */
     char *data;    /* 0x10C: the image data (a reply buffer) */
@@ -647,7 +650,7 @@ typedef struct BrowserImgNode {
     u16 h;         /* 0x11A */
 } BrowserImgNode;
 
-/* An entry of the list BrowserWork.reqList. */
+/* An entry of the list NetBrowserWork.reqList. */
 typedef struct BrowserReqNode {
     BrowserNode node; /* 0x000 */
     s8 loadKind;   /* 0x10C: enum BrowserLoadKind */
@@ -661,7 +664,7 @@ typedef struct BrowserReqNode {
     s8 errStep;     /* 0x125: the connection step that failed (0 none) */
 } BrowserReqNode;
 
-/* The result BrowserReq_Poll returns (BrowserWork.reqResult). */
+/* The result BrowserReq_Poll returns (MH2's BrowserWork.reqResult). */
 typedef struct BrowserResult {
     void *data; /* 0x0 */
     s8 result;  /* 0x4: enum BrowserResultCode */
@@ -671,126 +674,18 @@ typedef struct BrowserResult {
     s32 size;   /* 0xC */
 } BrowserResult;
 
+/* The block at NetBrowserWork.urlWork (0x5F0 bytes): the start of MH2's BrowserWork. MH2's goes on with the page's
+   objects, textures, dialogs, request lists and buffers (mh2-decomp include/browser.h); Outbreak keeps those in
+   NetBrowserWork (netwk_browser.h). Comments here name NetBrowserWork.x, or MH2's BrowserWork.x where Outbreak's
+   member has not been found yet. */
 typedef struct BrowserWork {
     char *url;                  /* 0x000: the page's URL (Browser_SetUrl) */
     BrowserState state;         /* 0x004: gBrowserState */
-    BrowserSub sub;             /* 0x5C8: gBrowserSub */
-    struct BrowserObj *obj[500];/* 0x5EC: the page's objects, in draw-command order */
-    u8 unkDBC[0xDEC - 0xDBC];
-    u8 freedObjs;               /* 0xDEC: objects freed by their update (state 99; cleared when the dialogs close) */
-    u8 unkDED[0xDF0 - 0xDED];
-    s32 texHandle[20];          /* 0xDF0: the page textures (0: none), for Prim_DrawSprite */
-    u16 texW[20];               /* 0xE40: the page textures' widths (by BrowserObj.tex) */
-    u16 texH[20];               /* 0xE68: and heights */
-    u16 focus;                  /* 0xE90 */
-    s8 loginSave;               /* 0xE92: what the login dialog's answer keeps: LOGIN_SAVE(the page's kind, LOGIN_KEEP_* or LOGIN_CLEAR); Browser_KeepLogin */
-    s8 keepLoginStep;           /* 0xE93 */
-    s8 endReason;               /* 0xE94: why the browser ends: 1 network error, 2 left by the user, 3 the retry failed (>0: only the dialog boxes draw) */
-    u8 netError;                /* 0xE95 */
-    s8 endGoOn;                 /* 0xE96: 1: the end goes on to gMmbbData->nextUrl (PortalEnd_Start), 0: Browser_Exit(-1) */
-    u8 formGoLink;              /* 0xE97: set: a form goes to its link object's URL and skips fields named URL (only cleared in the C so far) */
-    s8 result;                  /* 0xE98: Browser_Update's result: 0 running, -1 ... */
-    u8 atMmbbUrl;               /* 0xE99 */
-    u8 loginPosted;             /* 0xE9A */
-    s8 gameMenuNo;              /* 0xE9B */
-    u8 firstPage;               /* 0xE9C: 1 until the first page is shown (Browser_GoStart only then) */
-    u8 tries;                   /* 0xE9D: page tries: the second failure gives up (Browser_Retry, Browser_GoStart; 2: give up) */
-    u8 startPosts;              /* 0xE9E: posts to gMmbbData->sessionUrl (more than 1 gives up) */
-    u8 texFailOnce;             /* 0xE9F: 1: a failed image may fail the page once (Browser_Init's mode 1) */
-    u8 texCount;                /* 0xEA0: page textures in texHandle/texW/texH */
-    u8 cmdBuf[0x8000];          /* 0xEA1: the draw commands' strings (BROWSER_CMD_BUF_SIZE) */
-    u8 unk8EA1[0x8EA4 - 0x8EA1];
-    char *pageData;             /* 0x8EA4: the reply data: the page HTML (Html_StartLoad) */
-    u8 *cmdPtr;                 /* 0x8EA8: write position in cmdBuf */
-    u8 stickReleased;           /* 0x8EAC: 1: the left stick came back to neutral */
-    u8 stickFirst;              /* 0x8EAD: 1: this is the first frame of a tilt (moves at once, then every 8 frames) */
-    u8 reqBusy;                 /* 0x8EAE: 1 from a request (BrowserReq_Page, _Post) until its reply (BrowserReq_Poll) */
-    u8 dlgBackImgState;         /* 0x8EAF: the page's background image object (DlgBackImg_Update): BDLG_BACK_* */
-    u8 dlgPageState;            /* 0x8EB0: dialog kind 1's state (DlgPage_Update; 5 close) */
-    u8 dlgVScrollState;         /* 0x8EB1: dialog kind 2's (DlgVScroll_Update) */
-    u8 dlgHScrollState;         /* 0x8EB2: dialog kind 3's (DlgHScroll_Update) */
-    u8 dlgStatusState;          /* 0x8EB3: dialog kind 4's (DlgStatus_Update) */
-    u8 dlgMenuState;            /* 0x8EB4: the menu of three (DlgMenu_Update): BDLG_MENU_* */
-    u8 dlgPointerState;         /* 0x8EB5: the pointer and focus (DlgPointer_Update): BDLG_POINTER_* */
-    u8 dlgInputState;           /* 0x8EB6: the software keyboard (DlgInput_Update): BDLG_INPUT_* */
-    u8 dlgBoxKind;              /* 0x8EB7: the dialog box shown (Browser_OpenDialog's kind): BDLG_KIND_* */
-    u8 errorKind;               /* 0x8EB8: Browser_SetErrorState's kind */
-    s8 cursorOnLink;            /* 0x8EB9: 1: the selection moved onto a link (restarts the cursor blink) */
-    u8 unk8EBA[0x8EC0 - 0x8EBA];
-    char kbdText[0x100];        /* 0x8EC0: the software keyboard's text */
-    void *memPages;             /* 0x8FC0: the name lists (browser_cache.c: pages, images, history, requests): the page nodes' memory */
-    void *memBufs;              /* 0x8FC4 */
-    void *memImgs;              /* 0x8FC8 */
-    void *memConnBufs;          /* 0x8FCC */
-    void *memHist;              /* 0x8FD0 */
-    void *memReqs;              /* 0x8FD4 */
-    BrowserPageNode *pages;     /* 0x8FD8 */
-    BrowserImgNode *imgs;       /* 0x8FDC */
-    BrowserPageNode download;   /* 0x8FE0: the one node of downloads (BrowserReq_StartDownload) */
-    BrowserNode *hist;          /* 0x90F4 */
-    BrowserReqNode *reqs;       /* 0x90F8 */
-    u8 *connBuf[8];             /* 0x90FC */
-    BrowserNode pageList;       /* 0x911C */
-    BrowserNode imgList;        /* 0x9228 */
-    BrowserNode histList;       /* 0x9334 */
-    BrowserNode *histCur;       /* 0x9440 */
-    BrowserNode reqList;        /* 0x9444 */
-    u8 lastNav;                 /* 0x9550: the last navigation, enum BrowserNav (BrowserHist_Undo undoes it) */
-    u8 unk9551[0x9554 - 0x9551];
-    BrowserResult reqResult;    /* 0x9554: BrowserReq_Poll result */
-    u8 loadSerial;              /* 0x9564: counts the page loads; a node's tag keeps it (BrowserNodeFlags.serial) */
-    u8 unk9565[0x9568 - 0x9565];
-    ArenaBlk heapBlk[0x400];    /* 0x9568: the records of heap */
-    Arena heap;                 /* 0xC568: the page heap, on buf512k */
-    BrowserObj objPool[512];    /* 0xC590: PageObj_Alloc's pool */
-    u32 tex[24];                /* 0x1A590: textures and palettes (Tex_Add) */
-    s8 nTex;                    /* 0x1A5F0 */
-    u8 unk1A5F1[0x1A5F4 - 0x1A5F1];
-    struct BrowserObj *freeObj; /* 0x1A5F4: PageObj_Alloc's free list */
-    struct BrowserObj *layerHead[9];/* 0x1A5F8 */
-    struct BrowserObj *layerTail[9];/* 0x1A61C */
-    s32 unk1A640;               /* 0x1A640: seen: only cleared, by PageObj_InitPool */
-    s32 unk1A644;               /* 0x1A644: seen: only cleared, as unk1A640 */
-    u16 padHeld;                /* 0x1A648: gPadState[0], copied each frame (Browser_ReadPad) */
-    u16 padPrevHeld;            /* 0x1A64A: the buttons held the frame before (Browser_ReadPad) */
-    u16 padPressed;             /* 0x1A64C */
-    u16 padReleased;            /* 0x1A64E */
-    u8 stickTilt;               /* 0x1A650: the left stick: tilt (0 to 3) */
-    u8 stickDir;                /* 0x1A651: and direction (16 steps) */
-    u8 stick2Tilt;              /* 0x1A652: the right stick */
-    u8 stick2Dir;               /* 0x1A653 */
-    u8 unk1A654[0x1A660 - 0x1A654];
-    u8 *buf64k;                 /* 0x1A660: 65536 bytes (flPS2GetSystemMemoryHandle) */
-    u8 *buf512k;                /* 0x1A664: 524288 bytes (flPS2GetSystemMemoryHandle) */
-    void *mem64k;               /* 0x1A668: the flPS2GetSystemMemoryHandle handle of buf64k */
-    void *mem512k;              /* 0x1A66C: the flPS2GetSystemMemoryHandle handle of buf512k */
-    char formData[0x1000];      /* 0x1A670: the form's query: name=value pairs joined by & (BrowserForm_Add escapes them), cleared before a page's fields are added */
-    char baseUrl[0x100];        /* 0x1B670: the base for relative URLs (Url_SetBase) */
-    char urlLower[0x100];       /* 0x1B770: the URL in lower case (Url_SpecialScheme) */
-    char errorText[0x200];      /* 0x1B870: a failed request's message (BrowserReq_Poll copies Browser_GetText(2, k) there: the result's data) */
-    u8 errorPage[0x800];        /* 0x1BA70: the error page built in memory (Browser_BuildErrorPage), the memory:// page 0 */
-    u8 *memPage[3];             /* 0x1C270: the pages of memory://N URLs (HttpReq_Open, URL_MEMORY); [0] is errorPage, [1] and [2] are cleared */
-    u8 unk1C27C[0x1C27D - 0x1C27C];
-    u8 exitArgs;                /* 0x1C27D: the arguments of mmbb://EXIT:n (n: 0-9) */
-    s16 refreshTimer;           /* 0x1C27E: frames until the META REFRESH URL loads (Html_Refresh) */
-    s16 pressTimer;             /* 0x1C280: 3 after a move (Browser_Move, form buttons): the pressed arrow or button is drawn pressed until it ends, and gBrowserSub->moveKind is then cleared */
-    char savedId[0xB];          /* 0x1C282: the kept login id before Browser_SaveLogin wrote it (restored on failure) */
-    char savedPass[9];          /* 0x1C28D: and its password */
-    s8 dlgQuestion;             /* 0x1C296: the question the message box asked last: 1 dialog kind 4's, 2 kind 6's (BrowserDlg_DrawMsgBox; Browser_OpenDialog clears it) */
-    u8 unk1C297[0x1C298 - 0x1C297];
-    s32 loadState;              /* 0x1C298: 1 while a page is being parsed (Html_StartLoad) */
-    s16 loadResult;             /* 0x1C29C: what Html_LoadStep returns a pointer to: 0, 1 parsing, 2 done, 3 failed */
-    u8 unk1C29E[0x1C2A0 - 0x1C29E];
-    char *loadSrc;              /* 0x1C2A0: the page's HTML */
-    s32 loadPos;                /* 0x1C2A4 */
-    u8 *cert0;                  /* 0x1C2A8: certificate BRDATA_CERT0 (func_8FD770), Http_Init passes it with Http_GetCertSize(0) */
-    u8 *cert1;                  /* 0x1C2AC: certificate BRDATA_CERT1, BROWSER_CERT_SIZE bytes after cert0 (Http_GetCertSize(1)) */
-    u8 unk1C2B0[0x1C2C0 - 0x1C2B0];
-    u8 afsPartInfo[0x1000];     /* 0x1C2C0: the info area of AFS partition 5, the browser's data files (Http_LoadAfsPartition) */
+    BrowserSub sub;             /* 0x5CC: gBrowserSub */
 } BrowserWork;
-typedef char BrowserWork_size_check[(sizeof(BrowserWork) == 0x1D2C0) ? 1 : -1];
+typedef char BrowserWork_size_check[(sizeof(BrowserWork) == 0x5F0) ? 1 : -1];
 
-extern BrowserWork *gBrowserWork;
+/* gBrowserWork, the pointer to Outbreak's browser work, is declared in netwk_browser.h as a NetBrowserWork. */
 extern BrowserState *gBrowserState;
 extern BrowserSub *gBrowserSub;
 extern MmbbData *gMmbbData;
@@ -833,8 +728,8 @@ enum PageStep {
 
 /* The portal's end steps (BrowserState.step in BMODE_END; gPortalEndSteps). */
 enum PortalEndStep {
-    PORTAL_END_START = 0,       /* reset_page_object_states (MH2: PortalEnd_Start): sets the dialog objects' states, then step 1 */
-    PORTAL_END_DRAW_LAST = 1,   /* move_layers_before_quit (MH2: PortalEnd_DrawLast): the frame's objects a last time */
+    PORTAL_END_START = 0,       /* Browser_CloseAllDialogs (MH2: PortalEnd_Start): sets the dialog objects' states, then step 1 */
+    PORTAL_END_DRAW_LAST = 1,   /* BsQuit01_Push1 (MH2: PortalEnd_DrawLast): the frame's objects a last time */
     PORTAL_END_FREE = 2,        /* free_page_objects_on_quit (MH2: PortalEnd_FreeObjs): the page's objects freed */
     PORTAL_END_FINISH = 3,      /* release_page_for_quit (MH2: PortalEnd_Finish): the browser's result */
     PORTAL_END_WAIT_POST = 4    /* PortalEnd_WaitPost: the post's answer, then the frame closes */
@@ -898,15 +793,15 @@ extern IdFieldNames gIdFieldNames;
 #define CONN_LOST_SHOWN 2       /* the browser has gone to the failure (or cancel) step */
 #define CONN_LOST_ENDED 3       /* the page ended with the link lost */
 
-/* Browser_Update's result (BrowserWork.result; Browser_Exit sets it as the
- * browser ends). A page's game menu number (BrowserWork.gameMenuNo) is
+/* Browser_Update's result (MH2's BrowserWork.result; Browser_Exit sets it as the
+ * browser ends). A page's game menu number (NetBrowserWork.gameMenuNo) is
  * returned as it is, from 2 on. */
 #define BROWSER_RUNNING 0
 #define BROWSER_DONE 1          /* the browser was left */
-#define BROWSER_FAILED -1       /* it ended on an error (BrowserWork.endReason) */
-#define BROWSER_LOGIN -100      /* the page posted the login (BrowserWork.loginPosted), or the lobby's pages ended after a quit to the portal */
+#define BROWSER_FAILED -1       /* it ended on an error (NetBrowserWork.endReason) */
+#define BROWSER_LOGIN -100      /* the page posted the login (NetBrowserWork.loginPosted), or the lobby's pages ended after a quit to the portal */
 
-/* Why the browser ends (BrowserWork.endReason; above 0 only the dialog
+/* Why the browser ends (NetBrowserWork.endReason; above 0 only the dialog
  * boxes draw). */
 #define BROWSER_END_NONE 0
 #define BROWSER_END_NET_ERROR 1     /* the network interface reported an error (Browser_CheckNetwork) */
@@ -975,9 +870,9 @@ void Url_SetBase(char *url);
 void Url_ClearBase(void);
 char *Url_Resolve(char *base, char *url);
 void Str_ToLower(char *str);
-s32 Url_SpecialScheme(const char *url);
+s32 Url_FindScheme(const char *url);
 s32 BsUrlSchemeGet(const char *url);
-s32 url_ext_to_content_type(char *url);
+s32 Url_ExtToContentType(char *url);
 s32 Url_Escape(char *dst, u8 *src);
 void Str_SjisToEuc(u8 *str);
 void Str_EucToSjis(u8 *str);
@@ -1050,7 +945,7 @@ void PortalEnd_DrawLast(void);
 void PortalEnd_FreeObjs(void);
 void PortalEnd_Finish(void);
 void PortalEnd_WaitPost(void);
-void run_dialog_step(void);
+void BsCsMain(void);
 void Dialog_Reset(void);
 void Dialog_RunStep(void);
 void Dialog_PageStep(void);

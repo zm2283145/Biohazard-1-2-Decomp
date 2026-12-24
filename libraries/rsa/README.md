@@ -10,7 +10,7 @@ Built into NETHTTP.BIN, NETDNAS.BIN, the disc check installer (File 2). A file w
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [rcom/](rcom) | RSA's certificates and encryption | 1,274 |
-| [sslc/](sslc) | RSA SSL-C: secure connections, derived from SSLeay and OpenSSL | 914 |
+| [rcom/](rcom) | RSA's certificates and encryption | 1,276 |
+| [sslc/](sslc) | RSA SSL-C: secure connections, derived from SSLeay and OpenSSL | 918 |
 
 Made by `tools/signs.py`.

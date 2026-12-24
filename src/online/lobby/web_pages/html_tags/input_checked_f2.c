@@ -5,7 +5,6 @@
    From Monster Hunter 2's decomp (mh2-decomp, CC0): src/lobby/html_form_tags.c.
 
    Some names are still listed by address or under another name; a #define gives each the name used here. */
-#define gHtml D_0023C0A8
 
 #include "capcom/common_9.h"
 #include "capcom/html.h"

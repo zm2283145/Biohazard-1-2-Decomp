@@ -1,4 +1,3 @@
-/* FILE 1 ONLY | online > game session > netaq_ptr_tables_f1.h */
 /* External symbol declarations for netaq_ptr_tables_f1.c. */
 #ifndef NETAQ_PTR_TABLES_F1_H
 #define NETAQ_PTR_TABLES_F1_H
@@ -16,7 +15,5 @@ extern u8 D_008246D0[];
 extern u8 D_008246D8[];
 
 extern u32 D_00824580[];
-extern u32 D_008246F0[];
-extern u32 D_00824720[];
 
 #endif

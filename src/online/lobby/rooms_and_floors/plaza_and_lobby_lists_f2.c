@@ -9,48 +9,28 @@
 #include "common.h"
 #include "capcom/types_4.h"
 #include "netwk_f2_screens.h"
+#include "online_lobby_menus_decls.h"
+#include "netwk_ext_decls.h"
+#include "lobby_rooms_and_floors_f2_decls.h"
+#include "plaza_and_lobby_lists_f2_decls.h"
 
 void PlazaList_Step();
 void PlazaList_StepRequest();
-void PlazaList_StepChoose();
-void Lobby_StepEnter();
-void PlazaList_StepEnterChosen();
-extern NetPlazaInfo gLobbyRecords[];
-void Lb_mix_init_member(void);
-void fade_screen_in(s32, s32);
-void func_0034AA60();
-void start_music_if_idle(s32);
-void func_005596D0(s32, s32, void *);
+void Lbs_StartPlazaBurst(s32, s32, void *);
 void PlazaList_TakeAnswer(NetResult res);
-extern u16 D_0062D87A[];
-extern NetPlazaInfo D_0062CAE0[];
-void func_005592E0(u16 *);
 void Lobby_ReadPlazaJoinedUsers(u16, u16 *);
 void Cnet_GetPlazaName(u16, u8 *);
 void Cnet_GetPlazaExplanation(u16, u8 *);
-void init_dir3_room_frontend(void);
-extern u16 D_0062DCBE[];
-void Lbs_GetLobbyCount(u16 *);
 void Cnet_GetLobbyStatus(u16, u8 *);
 void Lobby_ReadLobbyJoinedUsers(u16, u16 *);
 void Cnet_GetLobbyExplanation(u16, u8 *);
-extern s8 D_0062E231[];
-extern u8 D_0062EE36[];
 void draw_tagged_text_default_font(f32, f32, f32, u8 *);
-void NetFront_ResetBackground();
 void Cnet_GetLobbyName(u16, u8 *);
 void Lobby_TakeEnterAnswer(NetResult res);
 void reset_to_frontend_mode_11(NetF2Work *);
-void LobbyReq_EnterLevels(u16, u16, s32, void *);
-void CharChoice_Build(u8 *w);
-void func_005D1B80(NetResult res);
 void RoomList_Open(NetF2Work *w);
 void QuickEntry_PickRoom(NetF2Work *w);
 void Room_StepMakeAndEnter(NetF2Work *w);
-void func_005D2140(NetF2Work *w);
-void show_notice_then_return_to_menu();
-extern NetPlazaInfo PlazaInfo[];
-void func_005D2B60();
 
 /* Goes to the plaza list with plaza cls selected.
    File 2 only. */
@@ -106,20 +86,20 @@ void PlazaList_StepRequest(NetFrontWork *w) {
         ClassInfo_by39[0] = 0;
         gLobbyArea[0] = 0;
         gLobbyFloor[0] = 0;
-        memset(f2_D_0062CAE0, 0, 10 * sizeof(NetPlazaInfo));
+        memset(gPlazaInfo, 0, 10 * sizeof(NetPlazaInfo));
         memset(gLobbyRecords, 0, 0x1464);
         for (i = 9; i >= 0; i--) {
-            ((NetPlazaInfo *)f2_D_0062CAE0)[i].unkE = 0;
+            ((NetPlazaInfo *)gPlazaInfo)[i].status = 0;
         }
         w->step2++;
-        func_0034AA60();
+        Movie_PlaySmallLoop();
         start_music_if_idle(3);
         w->unk962 = 0;
         break;
     case 1:
         start_request_timeout();
         w->awaitedRequest = 3;
-        func_005596D0(0, 0xF, PlazaList_TakeAnswer);
+        Lbs_StartPlazaBurst(0, 0xF, PlazaList_TakeAnswer);
         w->step2++;
         break;
     case 2:
@@ -141,14 +121,14 @@ void PlazaList_TakeAnswer(NetResult res) {
 
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 3 && res.val != 2) {
         if (res.val == 0) {
-            func_005592E0(D_0062D87A);
+            Cnet_GetPlazaCountF2(D_0062D87A);
             for (i = 0; i < D_0062D87A[0]; i++) {
-                plaza = &D_0062CAE0[i];
-                plaza->unk0 = i + 1;
-                cnLBS_Get_PlazaStatus((u16)(i + 1), &plaza->unkE);
-                Lobby_ReadPlazaJoinedUsers(i + 1, &plaza->unk2);
-                Cnet_GetPlazaName(i + 1, plaza->unk18);
-                Cnet_GetPlazaExplanation(i + 1, plaza->unk18 + 0x41);
+                plaza = &gPlazaInfo[i];
+                plaza->number = i + 1;
+                cnLBS_Get_PlazaStatus((u16)(i + 1), &plaza->status);
+                Lobby_ReadPlazaJoinedUsers(i + 1, &plaza->joined);
+                Cnet_GetPlazaName(i + 1, plaza->name);
+                Cnet_GetPlazaExplanation(i + 1, plaza->explain);
             }
             gNetFrontAwaitedRequest[0] = 0;
             gNetFrontStep3[0] = 0;
@@ -173,7 +153,7 @@ void PlazaList_TakeEntryAnswer(NetResult res) {
             gNetFrontStep2[0] = 6;
             gNetFrontStep3[0] = 0;
             gNetFrontStep4[0] = 0;
-            D_0062E242[0] = 0;
+            gNetFrontSubStep[0] = 0;
             cnLBS_Get_ServerMessage(gNetFrontServerMessage);
         }
     }
@@ -187,13 +167,13 @@ void LobbyList_TakeAnswerTexts(NetResult res) {
 
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 7 && res.val != 2) {
         if (res.val == 0) {
-            Lbs_GetLobbyCount(D_0062DCBE);
-            for (i = 0; i < D_0062DCBE[0]; i++) {
+            Lbs_GetLobbyCount(gLobbyCount);
+            for (i = 0; i < gLobbyCount[0]; i++) {
                 lobby = &gLobbyRecords[i];
-                lobby->unk0 = i + 1;
-                Cnet_GetLobbyStatus(i + 1, &lobby->unkE);
-                Lobby_ReadLobbyJoinedUsers(i + 1, &lobby->unk2);
-                Cnet_GetLobbyExplanation(i + 1, lobby->unk18 + 0x41);
+                lobby->number = i + 1;
+                Cnet_GetLobbyStatus(i + 1, &lobby->status);
+                Lobby_ReadLobbyJoinedUsers(i + 1, &lobby->joined);
+                Cnet_GetLobbyExplanation(i + 1, lobby->explain);
             }
             gNetFrontAwaitedRequest[0] = 0;
             gNetFrontStep3[0] = 0;
@@ -236,7 +216,7 @@ void PlazaScreen_Open(void) {
    File 2 only. */
 void PlazaExplain_Draw(NetWidget *w) {
     w->pic = 0x136;
-    draw_tagged_text_default_font(40.0f, 350.0f, 0.0f, D_0062CAE0[gLobbySelection.m.unk7].unk18 + 0x41);
+    draw_tagged_text_default_font(40.0f, 350.0f, 0.0f, gPlazaInfo[gLobbySelection.m.unk7].explain);
 }
 
 /* Puts the plaza list back to its first step.
@@ -264,13 +244,13 @@ void LobbyList_TakeAnswer(NetResult res) {
 
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 7 && res.val != 2) {
         if (res.val == 0) {
-            Lbs_GetLobbyCount(D_0062DCBE);
-            for (i = 0; i < D_0062DCBE[0]; i++) {
+            Lbs_GetLobbyCount(gLobbyCount);
+            for (i = 0; i < gLobbyCount[0]; i++) {
                 lobby = &gLobbyRecords[i];
-                lobby->unk0 = i + 1;
-                Cnet_GetLobbyStatus(i + 1, &lobby->unkE);
-                Lobby_ReadLobbyJoinedUsers(i + 1, &lobby->unk2);
-                Cnet_GetLobbyName(i + 1, lobby->unk18);
+                lobby->number = i + 1;
+                Cnet_GetLobbyStatus(i + 1, &lobby->status);
+                Lobby_ReadLobbyJoinedUsers(i + 1, &lobby->joined);
+                Cnet_GetLobbyName(i + 1, lobby->name);
             }
             gNetFrontAwaitedRequest[0] = 0;
             gNetFrontStep3[0] = 0;
@@ -280,6 +260,71 @@ void LobbyList_TakeAnswer(NetResult res) {
             cnLBS_Get_ServerMessage(gNetFrontServerMessage);
             gNetFrontStep3[0] = 0;
             gNetFrontStep2[0]++;
+        }
+    }
+}
+
+/* The plaza menu's cursor step: with the chat line closed, moves the cursor between the lobby rows (up to six) and
+   the five entries beside them; confirm picks the entry (a lobby row whose scenario is unset buzzes), cancel goes back.
+   File 2 only. */
+void PlazaMenu_StepChoose(NetF2Work *w) {
+    s32 rows;
+    s32 c;
+
+    softkbd_try_open();
+    if (run_chat_line() == 0) {
+        w->unk98A = 1;
+        rows = gLobbyCount[0];
+        if (rows > 6) {
+            rows = 6;
+        }
+        if (input_pressed(0x20) != 0) {
+            c = w->menuCursor;
+            if (c > 0 && c < rows && (gLobbyRowScenarios[c] == 0xFF || gLobbyRowScenarios[c] == 0)) {
+                request_bank12_sound_by_event(5);
+                return;
+            }
+            w->step = 2;
+            w->step2 = 0;
+            w->unk98A = 0;
+            request_bank12_sound_by_event(1);
+        } else if (input_pressed(0x10) != 0) {
+            request_bank12_sound_by_event(2);
+            PlazaMenu_Return(w, 0);
+        } else if (w->menuCursor >= 0 && w->menuCursor < rows) {
+            if (input_pressed(0x40004) != 0) {
+                if (w->menuCursor == 0) {
+                    w->menuCursor = 0;
+                } else {
+                    w->menuCursor--;
+                    request_bank12_sound_by_event(0);
+                }
+            } else if (input_pressed(0x80008) != 0) {
+                w->menuCursor++;
+                request_bank12_sound_by_event(0);
+            }
+        } else if (w->menuCursor >= rows + 1 && w->menuCursor <= rows + 5) {
+            if (input_pressed(0x10001) != 0) {
+                if (w->menuCursor == rows + 5) {
+                    w->menuCursor = rows + 5;
+                } else {
+                    w->menuCursor++;
+                    request_bank12_sound_by_event(0);
+                }
+            } else if (input_pressed(0x20002) != 0) {
+                w->menuCursor--;
+                request_bank12_sound_by_event(0);
+            }
+        } else if (input_pressed(0x40004) != 0) {
+            w->menuCursor--;
+            request_bank12_sound_by_event(0);
+        } else if (input_pressed(0x80008) != 0) {
+            w->menuCursor = rows;
+        } else if (input_pressed(0x10001) != 0) {
+            w->menuCursor = rows + 1;
+            request_bank12_sound_by_event(0);
+        } else if (input_pressed(0x20002) != 0) {
+            w->menuCursor = rows;
         }
     }
 }
@@ -360,7 +405,7 @@ void Room_StepEnterPickedLobby(NetF2Work *w) {
         gLobbyArea[0] = w->picks + 1;
         start_request_timeout();
         w->request = 5;
-        cnLBS_LobbyEntry((u16)cnLbc_CheckInFloorOrder(1), func_005D1B80);
+        cnLBS_LobbyEntry((u16)cnLbc_CheckInFloorOrder(1), LobbyEnter_TakeAnswerF2);
         w->step2++;
         w->unk4AF = 0;
         w->unk998 = 0x708;
@@ -386,7 +431,7 @@ void RoomEntry_Run(NetF2Work *w) {
         Room_StepMakeAndEnter(w);
         break;
     case 3:
-        func_005D2140(w);
+        QuickEntry_MakeRoom((u8 *)w);
         break;
     case 4:
         show_notice_then_return_to_menu(w);
@@ -412,11 +457,11 @@ void RoomList_Open(NetF2Work *w) {
         memset(PlazaInfo, 0, 0x28C8);
         memset(w->unk9A4, 0, 0x1E);
         for (i = 29; i >= 0; i--) {
-            PlazaInfo[i].unk0 = i + 1;
+            PlazaInfo[i].number = i + 1;
         }
         start_request_timeout();
         w->request = 9;
-        cnLBS_Read_RoomAllocation(0, 0xB7, func_005D2B60);
+        cnLBS_Read_RoomAllocation(0, 0xB7, PlazaList_OnResult);
         break;
     case 2:
         wait_request_or_leave();

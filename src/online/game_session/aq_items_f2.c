@@ -123,10 +123,10 @@ void repeat_room_announcement(void) {
 /* 1 when the code's low 12 bits are not zero and a used coded shop slot holds the code's low byte; the result text
    then reads the slot's values. 0 otherwise. For a code whose low bits are zero it searches the used uncoded slots
    for the player in the top 4 bits but gives 0 whether it finds one or not: the loop changes nothing, and the code
-   matches only this way. Its sibling copy_shop_slot_data_by_code returns 1 for the same test, so the original may have
+   matches only this way. Its sibling MatchPlayer_GetNamesByCode returns 1 for the same test, so the original may have
    meant 1 here; that is not proven, so it is not marked as a bug.
    File 2 only. */
-s32 is_item_code_in_shop(u16 code) {
+s32 MatchPlayer_HasCode(u16 code) {
     s8 player = (code & 0xF000) >> 12;
     u16 item = code & 0xFFF;
     s32 i;
@@ -150,7 +150,7 @@ s32 is_item_code_in_shop(u16 code) {
 /* Copies the name and the 0x10 bytes after it from the used shop slot found by code (by player id when code is 0);
    1 when found.
    File 2 only. */
-s32 copy_shop_slot_data_by_code(s32 id, s32 code, void *name, void *second) {
+s32 MatchPlayer_GetNamesByCode(s32 id, s32 code, void *name, void *second) {
     s32 i;
 
     if ((u16)code == 0) {
@@ -175,7 +175,7 @@ s32 copy_shop_slot_data_by_code(s32 id, s32 code, void *name, void *second) {
 
 /* Writes the state of every used shop slot found by code (by player id when code is 0).
    File 2 only. */
-void set_shop_slot_state_by_code(s32 state, s32 code, s32 id) {
+void MatchPlayer_SetStateByCode(s32 state, s32 code, s32 id) {
     s32 i;
 
     if ((u16)code == 0) {
@@ -201,7 +201,7 @@ void set_shop_slot_state_by_code(s32 state, s32 code, s32 id) {
 
 /* The state of the used shop slot found by code (by player id when code is 0), or 0.
    File 2 only. */
-s32 get_shop_slot_state_by_code(s32 id, s32 code) {
+s32 MatchPlayer_GetStateByCode(s32 id, s32 code) {
     s32 i;
 
     if ((u16)code == 0) {

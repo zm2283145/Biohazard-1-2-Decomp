@@ -87,7 +87,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [func_00139390_f2.c](func_00139390_f2.c) | File 2 only | `dvCiExecHndl` |
 | [func_00139988_f2.c](func_00139988_f2.c) | File 2 only | `dvCiTell` |
 | [htCiGetStat_f2.c](htCiGetStat_f2.c) | File 2 only | `htCiGetStat` |
-| [htci.c](htci.c) | Both games | `htCiGetFileSystem64`, `htCiSetLockHost`, `htCiGetLockHost`, `htCiGetInterface`, `htci_wait` and 36 more |
+| [htci.c](htci.c) | Both games | `htCiGetFileSystem64`, `htCiSetLockHost`, `htCiGetLockHost`, `htCiGetInterface`, `htci_wait` and 37 more |
 | [htci_f2.c](htci_f2.c) | File 2 only | `htci_alloc` |
 | [htci_0_htci_conv_fname.c](htci_0_htci_conv_fname.c) | Both games | `htci_is_bgn_host`, `htci_conv_fname` |
 | [htci_call_errfn_f2.c](htci_call_errfn_f2.c) | File 2 only | `htci_call_errfn` |

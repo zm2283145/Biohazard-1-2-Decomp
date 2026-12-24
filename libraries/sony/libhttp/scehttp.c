@@ -16,6 +16,7 @@
 #include <time.h>
 #include <unistd.h>
 #include "http/scehttp_2.h"
+#include "nethttp/libhttp_gp.h"
 
 /* the kernel's semaphore parameters (include/kernel.h, which ee-gcc can't take) */
 struct SemaParam {
@@ -326,6 +327,133 @@ int process_header(struct sceHTTPClient *conn, char *line, unsigned int len, int
     return 0;
 }
 
+extern const char crlf[3];
+int io_interrupted(struct sceHTTPClient *conn);
+int getline(char **pbuf, int len, const char *data, int datalen, int *consumed, int cont);
+
+/* Reads the status line and the header lines of the response, receiving more data as needed within the timeout; a
+   line starting with a space or tab continues the previous header. Stops at the empty line. Returns the size of the
+   last receive, or -1 with the error set. */
+// src: OPENBN src/http/scehttp.c http_read_header_lines
+int read_headers(struct sceHTTPClient *conn, char *buf, int bufsize, int avail, char **pdata, char **pline,
+                 int *plinelen, int status_line) {
+    char *line;
+    char *data;
+    char *nv;
+    struct sceHTTPHeaderList *node;
+    struct sceHTTPHeaderList *p;
+    int consumed;
+    int cont;
+    int rc;
+    char cr;
+    int len;
+    int n;
+    int r;
+    int tmo;
+    int blank;
+
+    len = 0;
+    n = avail;
+    cont = 0;
+    rc = 0;
+    line = 0;
+    cr = crlf[0];
+
+    for (;;) {
+        if (avail == 0) {
+            data = buf;
+            if (conn->timeout != -1) {
+                tmo = conn->timeout - http_time_elapsed(conn);
+                if (tmo <= 0) {
+                    HTTP_SET_ERROR(conn, SCE_HTTP_ERR_TIMEOUT);
+                    goto free_line;
+                }
+            } else {
+                tmo = -1;
+            }
+            n = sceHTTPLibRecv(conn, buf, bufsize, tmo, 1);
+            if (n <= 0) {
+                break;
+            }
+            avail = n;
+        } else {
+            data = *pdata;
+        }
+        while ((r = getline(&line, len, data, avail, &consumed, cont)) == 1) {
+            len += consumed;
+            if (status_line != 0) {
+                goto parse;
+            }
+            blank = (line[0] == ' ' || line[0] == '\t');
+            if (!blank) {
+                goto parse;
+            }
+            p = conn->response.headers;
+            if (p == 0) {
+                node = 0;
+            } else {
+                while (p->next != 0) {
+                    p = p->next;
+                }
+                node = p;
+            }
+            if (node != 0) {
+                nv = sceHTTPLibStrcatsave(node->value, line);
+                if (nv == 0) {
+                    HTTP_SET_ERROR(conn, SCE_HTTP_ERR_NOMEM);
+                    goto free_line;
+                }
+                node->value = nv;
+            }
+            goto after;
+        parse:
+            rc = process_header(conn, line, len, status_line);
+        after:
+            if (rc < 0) {
+                HTTP_SET_ERROR(conn, SCE_HTTP_ERR_INVALID);
+                goto free_line;
+            }
+            status_line = 0;
+            xfree(line);
+            line = 0;
+            len = 0;
+            data += consumed;
+            avail -= consumed;
+        }
+        if (r == 2) {
+            xfree(line);
+            line = 0;
+            data += consumed;
+            break;
+        }
+        if (r != 3) {
+            HTTP_SET_ERROR(conn, SCE_HTTP_ERR_NOMEM);
+            goto free_line;
+        }
+        avail = 0;
+        cont = (buf[n - 1] == cr);
+        len += consumed;
+    }
+    if (conn->response.status_code == 0) {
+        if (io_interrupted(conn) == 0 && conn->client_error == 0) {
+            HTTP_SET_ERROR(conn, SCE_HTTP_ERR_INVALID);
+        }
+        goto free_line;
+    }
+    *pdata = data;
+    *pline = line;
+    *plinelen = len;
+    return n;
+free_line:
+    if (line != 0) {
+        xfree(line);
+    }
+    *pdata = data;
+    *pline = 0;
+    *plinelen = 0;
+    return -1;
+}
+
 /* Parses a Keep-Alive header value "timeout=<n>, max=<n>" into the two
    out-parameters. Returns 0, or -1 if malformed. */
 extern char D_0071A260[];
@@ -414,6 +542,540 @@ int parse_keep_alive(char *value, int *out_timeout, int *out_max) {
 bad:
     return -1;
 }
+
+/* The progress callback runs with the global pointer saved with it. */
+#define CALL_PROGRESS(conn, bytes) \
+    { \
+        GET_GP(gp); \
+        SET_GP((conn)->progress_gp); \
+        (conn)->progress_cb((conn), (bytes), (conn)->progress_arg); \
+        SET_GP(gp); \
+    }
+
+/* Calls progress_cb for each block boundary *pnext that the received total has passed (not on a PUT), then moves
+   *pnext past the total. */
+// src: OPENBN src/http/scehttp.c http_notify_progress (with the global pointer switch of the PS2 library)
+static __inline__ void http_notify_progress(struct sceHTTPClient *conn, long long *pnext) {
+    struct sceHTTPResponse *y = &conn->response;
+    long long next = *pnext;
+    void *gp;
+
+    if (conn->block_size != -1) {
+        while (y->length >= next) {
+            if (conn->progress_cb != 0 && conn->method != SCE_HTTP_METHOD_PUT) {
+                long long done;
+
+                if (y->length < next + conn->block_size) {
+                    done = y->length;
+                } else {
+                    done = next;
+                }
+                CALL_PROGRESS(conn, done)
+            }
+            next += conn->block_size;
+        }
+        *pnext = next;
+    }
+}
+
+/* Receives up to len bytes in blocks of block_size within the transfer timeout, adding to response.length and
+   reporting progress at each block. Sets response.timed_out on a timeout. Returns the bytes read, or the failing
+   receive's result. */
+// src: OPENBN src/http/scehttp.c http_recv_progress
+int hashed_recv(struct sceHTTPClient *conn, void *buf, int len, int flags, long long *pnext) {
+    struct sceHTTPResponse *x = &conn->response;
+    int remaining = len;
+    int timeout;
+    int n;
+    int r;
+
+    for (;;) {
+        if (remaining <= 0) {
+            break;
+        }
+        if (conn->transfer_timeout != -1) {
+            timeout = conn->transfer_timeout - http_time_elapsed(conn);
+            if (timeout <= 0) {
+                x->timed_out = 1;
+                break;
+            }
+        } else {
+            timeout = -1;
+        }
+        n = remaining;
+        if (conn->block_size != -1) {
+            n = conn->block_size < remaining ? conn->block_size : remaining;
+        }
+        r = sceHTTPLibRecv(conn, buf, n, timeout, flags);
+        if (r < 0) {
+            return r;
+        }
+        if (r == 0) {
+            break;
+        }
+        remaining -= r;
+        buf = (char *)buf + r;
+        x->length += r;
+        http_notify_progress(conn, pnext);
+    }
+    return len - remaining;
+}
+
+#ifdef NON_MATCHING /* 31 words differ (37 while lap_start was declared long; http_access.c defines it void): two
+                       spilled values take each other's stack slots (sp+0x64/0x68), and two spots are scheduled
+                       otherwise; declaration orders tried */
+extern char D_0071A170[];
+extern char D_0071A180[];
+extern char D_0071A270[];
+extern char D_0071A278[];
+extern char D_0071A288[];
+extern char D_0071A2A0[];
+extern const char crlf[3];
+int read_headers(struct sceHTTPClient *conn, char *buf, int bufsize, int avail, char **pdata, char **pline,
+                 int *plinelen, int status_line);
+int io_interrupted(struct sceHTTPClient *conn);
+int io_aborted(struct sceHTTPClient *conn);
+void lap_start(struct sceHTTPClient *conn);
+int must_without_content(struct sceHTTPClient *conn);
+long long get_content_length(struct sceHTTPClient *conn);
+struct sceHTTPHeaderList *search(struct sceHTTPHeaderList *list, const char *name);
+int parse_keep_alive(char *value, int *out_timeout, int *out_max);
+int getline(char **pbuf, int len, const char *data, int datalen, int *consumed, int cont);
+long long sceHTTPLibGetTime(void);
+
+/* The PS2 library calls write_fn and chunk_cb with their saved global pointer. */
+#define WRITE_FN(conn, fd, buf, len) \
+    ({ \
+        void *gp; \
+        int r_; \
+        const void *b_ = (buf); \
+        http_write_fn f_ = (conn)->write_fn; \
+        GET_GP(gp); \
+        SET_GP((conn)->write_gp); \
+        r_ = f_((fd), b_, (len), (conn)->write_arg); \
+        SET_GP(gp); \
+        r_; \
+    })
+#define CHUNK_CB(conn, data, len) \
+    { \
+        void *gp; \
+        GET_GP(gp); \
+        SET_GP((conn)->chunk_gp); \
+        (conn)->chunk_cb((conn), (data), (len), (conn)->chunk_arg); \
+        SET_GP(gp); \
+    }
+
+static __inline__ int http_is_xdigit(unsigned char c) {
+    return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'F') || (c >= 'a' && c <= 'f');
+}
+
+static __inline__ int http_xdigit_val(unsigned char c) {
+    if (c >= '0' && c <= '9') {
+        return c - '0';
+    }
+    if (c >= 'A' && c <= 'F') {
+        return c - 'A' + 10;
+    }
+    if (c >= 'a' && c <= 'f') {
+        return c - 'a' + 10;
+    }
+    return -1;
+}
+/* Reads the response: the status line and headers, Connection and Keep-Alive, then the body with a known length,
+   up to the close, or chunked (handing each chunk to chunk_cb). The body goes to memory, or to out_fd through
+   write_fn when out_fd is not -1. Returns 0, or -1 with the error set. */
+// src: OPENBN src/http/scehttp.c http_read_response
+int read_response(struct sceHTTPClient *conn) {
+    char *data;
+    char *line;
+    int linelen;
+    int ka_timeout;
+    int ka_max;
+    long long next;
+    int consumed;
+    char *buf;
+    char *body;
+    struct sceHTTPResponse *resp;
+    int bufsize;
+    unsigned int body_len;
+    long long clen;
+    int chunked;
+    int fd;
+    long long remaining;
+    struct sceHTTPHeaderList *h;
+    unsigned int alloc;
+    unsigned int size;
+    unsigned int space;
+    char *chunk;
+    char *nb;
+    char *p;
+    int avail;
+    int rc;
+    int rc2;
+    int cont;
+    int tmo;
+    char cr;
+
+    next = 0;
+    chunked = 0;
+    bufsize = conn->block_size > 511 ? conn->block_size : 512;
+    resp = &conn->response;
+    if (bufsize > 0x8000) {
+        bufsize = 0x8000;
+    }
+    fd = conn->out_fd;
+    buf = (char *)xmalloc(bufsize);
+    if (buf == 0) {
+        HTTP_SET_ERROR(conn, SCE_HTTP_ERR_NOMEM);
+        return -1;
+    }
+    rc = read_headers(conn, buf, bufsize, 0, &data, &line, &linelen, 1);
+    if (rc < 0) {
+        goto fail;
+    }
+    if (io_interrupted(conn)) {
+        if (line != 0) {
+            xfree(line);
+        }
+        xfree(buf);
+        HTTP_SET_ERROR(conn, SCE_HTTP_ERR_ABORTED);
+        return -1;
+    }
+    if (line != 0) {
+        remaining = 0;
+        body = line;
+        body_len = linelen;
+        clen = remaining;
+        goto done;
+    }
+    resp->date = sceHTTPLibGetTime();
+    conn->ka_timeout = 0;
+    conn->ka_max = 0;
+    h = search(resp->headers, D_0071A170 /* "Connection" */);
+    if (h != 0) {
+        if (sceHTTPLibStrcasecmp(h->value, D_0071A270 /* "close" */) == 0) {
+            conn->sock_flags |= 0x10;
+        } else if (sceHTTPLibStrcasecmp(h->value, D_0071A278 /* "keep-alive" */) == 0) {
+            h = search(resp->headers, D_0071A180 /* "Keep-Alive" */);
+            if (h == 0) {
+                goto ka_default;
+            }
+            if (parse_keep_alive(h->value, &ka_timeout, &ka_max) == 0) {
+                conn->ka_timeout = ka_timeout;
+                conn->ka_max = ka_max;
+            }
+        }
+    } else if (conn->http11 == 1 && resp->version_major == 1 && resp->version_minor == 1) {
+ka_default:
+        conn->ka_timeout = -1;
+        conn->ka_max = -1;
+    }
+    if (conn->method == SCE_HTTP_METHOD_HEAD) {
+        goto out;
+    }
+    if (must_without_content(conn)) {
+        goto out;
+    }
+    clen = get_content_length(conn);
+    if (clen == 0) {
+        goto out;
+    }
+te:
+    h = search(resp->headers, D_0071A288 /* "Transfer-Encoding" */);
+    if (h != 0) {
+        if (sceHTTPLibStrcasecmp(h->value, D_0071A2A0 /* "chunked" */) != 0) {
+            goto te;
+        }
+        chunked = 1;
+        clen = 0;
+    }
+    if (fd != -1 && clen > (unsigned int)conn->max_body) {
+        HTTP_SET_ERROR(conn, SCE_HTTP_ERR_NOMEM);
+        goto fail;
+    }
+    lap_start(conn);
+    body_len = 0;
+    resp->content_length = chunked == 0 ? clen : -1;
+    resp->length = body_len;
+    http_notify_progress(conn, &next);
+    body = 0;
+    alloc = clen > 0 ? clen : bufsize;
+    avail = rc - (data - buf);
+    if (chunked == 0) {
+        if (fd == -1) {
+            body = (char *)xmalloc(alloc);
+            if (body == 0) {
+                HTTP_SET_ERROR(conn, SCE_HTTP_ERR_NOMEM);
+                goto fail;
+            }
+        } else {
+            body = 0;
+        }
+        if (clen > 0 && avail >= clen) {
+            body_len = clen;
+            if (fd != -1) {
+                if (body_len != WRITE_FN(conn, fd, data, clen)) {
+                    HTTP_SET_ERROR(conn, SCE_HTTP_ERR_WRITE);
+                    goto fail;
+                }
+            } else {
+                memcpy(body, data, clen);
+            }
+            remaining = clen - avail;
+            goto done;
+        }
+        if (avail > 0) {
+            body_len = avail;
+            resp->length = body_len;
+            http_notify_progress(conn, &next);
+            if (fd != -1) {
+                if (avail != WRITE_FN(conn, fd, data, avail)) {
+                    HTTP_SET_ERROR(conn, SCE_HTTP_ERR_WRITE);
+                    goto fail;
+                }
+            } else {
+                memcpy(body, data, avail);
+            }
+        }
+        if (conn->max_body != -1) {
+            remaining = clen > 0 ? clen : (unsigned int)conn->max_body;
+            remaining -= avail;
+        } else if (clen > 0) {
+            remaining = clen - avail;
+        } else {
+            remaining = -1;
+        }
+    } else {
+        remaining = 0;
+next_chunk:
+        cont = 0;
+        line = 0;
+        linelen = 0;
+        cr = crlf[0];
+        for (;;) {
+            if (avail > 0) {
+                rc2 = getline(&line, linelen, data, avail, &consumed, cont);
+                if (rc2 == 1) {
+                    linelen += consumed;
+                    data += consumed;
+                    break;
+                }
+                if (rc2 == 2) {
+                    goto line_fail;
+                }
+                if (rc2 != 3) {
+                    HTTP_SET_ERROR(conn, SCE_HTTP_ERR_NOMEM);
+                    goto fail;
+                }
+                cont = data[avail] == cr;
+                linelen += consumed;
+            }
+            data = buf;
+            if (conn->timeout != -1) {
+                tmo = conn->timeout - http_time_elapsed(conn);
+                if (tmo <= 0) {
+                    if (line != 0) {
+                        xfree(line);
+                    }
+                    HTTP_SET_ERROR(conn, SCE_HTTP_ERR_TIMEOUT);
+                    goto fail;
+                }
+            } else {
+                tmo = -1;
+            }
+            rc = sceHTTPLibRecv(conn, buf, bufsize, tmo, 1);
+            avail = rc;
+            if (rc <= 0) {
+                if (line != 0) {
+                    xfree(line);
+                }
+                goto fail;
+            }
+        }
+        avail -= consumed;
+        p = strchr(line, ';');
+        if (p != 0) {
+            *p = 0;
+        }
+        p = sceHTTPLibSkipWS(line);
+        if (*p == '0') {
+            xfree(line);
+            rc = read_headers(conn, buf, bufsize, avail, &data, &line, &linelen, 0);
+            if (rc < 0) {
+                goto fail;
+            }
+            if (io_interrupted(conn)) {
+                if (line != 0) {
+                    xfree(line);
+                }
+                xfree(buf);
+                HTTP_SET_ERROR(conn, SCE_HTTP_ERR_ABORTED);
+                return -1;
+            }
+            line = 0;
+            goto done;
+        }
+        size = 0;
+        while (http_is_xdigit(*p)) {
+            size = size * 16 + http_xdigit_val(*p++);
+        }
+        xfree(line);
+        line = 0;
+        if (size == 0) {
+            resp->timed_out = 1;
+            goto done;
+        }
+        if ((unsigned int)conn->max_body < body_len + size && conn->max_body != -1) {
+            goto too_big;
+        }
+        chunk = (char *)xmalloc(size + 2);
+        if (chunk == 0) {
+            HTTP_SET_ERROR(conn, SCE_HTTP_ERR_NOMEM);
+            goto fail;
+        }
+        if (avail < size + 2) {
+            if (avail > 0) {
+                memcpy(chunk, data, avail);
+            }
+            rc = hashed_recv(conn, chunk + avail, size + 2 - avail, 0, &next);
+            if (resp->timed_out) {
+                goto done;
+            }
+            avail = 0;
+            data = buf;
+            if (rc <= 0) {
+                xfree(chunk);
+                if (io_interrupted(conn)) {
+too_big:
+                    resp->timed_out = 1;
+                }
+                goto done;
+            }
+        } else {
+            avail -= size + 2;
+            memcpy(chunk, data, size + 2);
+            data += size + 2;
+        }
+        if (conn->chunk_cb != 0) {
+            CHUNK_CB(conn, chunk, size)
+            goto next_chunk;
+        }
+        if (fd == -1) {
+            if (body_len == 0) {
+                body = (char *)xmalloc(size);
+            } else {
+                nb = (char *)xrealloc(body, body_len + size);
+                if (nb == 0) {
+                    resp->timed_out = 1;
+                    goto done;
+                }
+                body = nb;
+            }
+            memcpy(body + body_len, chunk, size);
+            body_len += size;
+            resp->length = body_len;
+            http_notify_progress(conn, &next);
+        } else {
+            if (size != WRITE_FN(conn, fd, chunk, size)) {
+                xfree(chunk);
+                HTTP_SET_ERROR(conn, SCE_HTTP_ERR_WRITE);
+                goto fail;
+            }
+            body_len += size;
+            resp->length = body_len;
+            http_notify_progress(conn, &next);
+        }
+        xfree(chunk);
+        goto next_chunk;
+    }
+    while (remaining > 0 || remaining == -1) {
+        space = remaining != -1 && remaining < bufsize - avail ? remaining : bufsize - avail;
+        rc = hashed_recv(conn, buf, space, 1, &next);
+        if (resp->timed_out) {
+            break;
+        }
+        avail = 0;
+        if (rc <= 0) {
+            break;
+        }
+        if (alloc < body_len + rc) {
+            space = alloc - body_len;
+            if (clen > 0) {
+                if (fd != -1) {
+                    if (space != WRITE_FN(conn, fd, buf, space)) {
+                        HTTP_SET_ERROR(conn, SCE_HTTP_ERR_WRITE);
+                        goto fail;
+                    }
+                } else {
+                    memcpy(body + body_len, buf, space);
+                }
+                if (remaining != -1) {
+                    remaining -= rc;
+                }
+                break;
+            }
+            alloc *= 2;
+            if (fd == -1) {
+                nb = (char *)xrealloc(body, alloc);
+                if (nb == 0) {
+                    memcpy(body + body_len, buf, space);
+                    if (remaining != -1) {
+                        remaining -= rc;
+                    }
+                    break;
+                }
+                body = nb;
+            }
+        }
+        if (fd != -1) {
+            if (rc != WRITE_FN(conn, fd, buf, rc)) {
+                HTTP_SET_ERROR(conn, SCE_HTTP_ERR_WRITE);
+                goto fail;
+            }
+        } else {
+            memcpy(body + body_len, buf, rc);
+        }
+        body_len += rc;
+        resp->length = body_len;
+        http_notify_progress(conn, &next);
+        if (remaining != -1) {
+            remaining -= rc;
+        }
+    }
+    if (io_interrupted(conn)) {
+        resp->timed_out = 1;
+    }
+done:
+    if (clen > 0 && remaining > 0 && rc >= 0 && resp->timed_out == 0) {
+        HTTP_SET_ERROR(conn, SCE_HTTP_ERR_LENGTH);
+        rc = -1;
+    }
+    if (remaining < -1) {
+        HTTP_SET_ERROR(conn, SCE_HTTP_ERR_LENGTH);
+        rc = -1;
+    }
+    resp->body = body;
+    resp->length = body_len;
+    http_notify_progress(conn, &next);
+out:
+    xfree(buf);
+    if (resp->timed_out) {
+        if (io_aborted(conn)) {
+            HTTP_SET_ERROR(conn, SCE_HTTP_ERR_ABORTED);
+        } else {
+            HTTP_SET_ERROR(conn, SCE_HTTP_ERR_TIMEOUT);
+        }
+        return -1;
+    }
+    return rc < 0 ? -1 : 0;
+line_fail:
+    xfree(line);
+fail:
+    xfree(buf);
+    sceHTTPCleanUpResponse(conn);
+    return -1;
+}
+#endif
 
 /* Sets the stack size and priority (1..127) of the three internal
    threads. */

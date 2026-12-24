@@ -11,14 +11,14 @@ s32 find_first_name_row(void *, s32, char *);
 int strncmp(const char *, const char *, unsigned int);
 void create_predefined_modal_text_callback(s32);
 void create_modal_with_choice_cursor(s32, void *);
-void func_00543610(u8 *, s32, s32);
+void Cursor_NavRepeat(u8 *, s32, s32);
 s32 input_confirm_pressed(void);
 s32 input_cancel_pressed(void);
 void request_bank12_sound_by_event(s32);
 void request_modal_close_by_id_or_all_marker(s32);
-s32 func_005AB210(void *, char *, char *);
+s32 FriendList_PutName(void *, char *, char *);
 void copy_temp_friends_to_cnfile(void);
-s32 save_net_settings_lobby_screen(void);
+s32 SaveNetFile_ForLobby(void);
 void FriendData_CopyToTemp(void);
 void restore_friends_from_temp(void);
 void FriendMarks_Update(NetF2Friend *list);
@@ -55,7 +55,7 @@ s32 Mailbox_StepAddSenderToFriends(NetF2Work *w, NetF2Dialog *d) {
         }
         break;
     case 3:
-        func_00543610((u8 *)&w->yesNoCursor, 1, 3);
+        Cursor_NavRepeat((u8 *)&w->yesNoCursor, 1, 3);
         if (input_confirm_pressed() != 0) {
             d->step++;
             w->questionUp = 1;
@@ -84,7 +84,7 @@ s32 Mailbox_StepAddSenderToFriends(NetF2Work *w, NetF2Dialog *d) {
     case 5:
         if (--d->timer <= 0) {
             d->step++;
-            if (func_005AB210(tmp_friend_data, w->edit.text + 1, w->edit.text + 9) == -1) {
+            if (FriendList_PutName(tmp_friend_data, w->edit.text + 1, w->edit.text + 9) == -1) {
                 d->step = 9;
                 d->timer = 0x88;
                 create_predefined_modal_text_callback(0x16);
@@ -99,7 +99,7 @@ s32 Mailbox_StepAddSenderToFriends(NetF2Work *w, NetF2Dialog *d) {
     case 7:
         switch (d->sub) {
         case 0:
-            r = save_net_settings_lobby_screen();
+            r = SaveNetFile_ForLobby();
             if (r != 0) {
                 if (r < 0) {
                     FriendData_CopyToTemp();

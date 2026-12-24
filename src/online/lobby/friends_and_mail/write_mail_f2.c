@@ -27,7 +27,7 @@ s32 input_pressed(s32);
 void request_bank12_sound_by_event(s32);
 void SoftKeyboard_pos_set(f32, s32);
 void SoftKeyboard_set();
-extern s32 gNetPad[], D_0062DCD8[], D_0062DCE0[];
+extern s32 gNetPad[], gNetPadPressed[], gNetPadRepeat[];
 extern u8 D_0062E673[];
 s32 SoftKeyboard_move(char *, s32, s32);
 void SoftKeyboard_exit(void);
@@ -166,7 +166,7 @@ s32 WriteMail_TypeText(NetF2Work *w, NetF2Dialog *d) {
         d->step++;
         break;
     case 1:
-        switch ((s8)SoftKeyboard_move(w->unkF6C, gNetPad[0], D_0062DCD8[0] | D_0062DCE0[0])) {
+        switch ((s8)SoftKeyboard_move(w->unkF6C, gNetPad[0], gNetPadPressed[0] | gNetPadRepeat[0])) {
         case 0:
             break;
         case 1:

@@ -293,7 +293,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [adxstm_f2.c](adxstm_f2.c) | File 2 only | `ADXSTMF_CreateCvfs` |
 | [adxstm_scan.c](adxstm_scan.c) | Both games | `ADXSTM_Init`, `ADXSTM_Destroy`, `ADXSTM_BindFile`, `ADXSTM_Start`, `ADXSTM_Start2` and 3 more |
 | [adxstm_scan2.c](adxstm_scan2.c) | Both games | `ADXSTM_ReleaseFileNw`, `ADXSTM_ReleaseFile`, `ADXSTM_GetStat`, `ADXSTM_Tell`, `adxstm_start_sub` and 10 more |
-| [adxstm_scan3.c](adxstm_scan3.c) | Both games | `ADXSTMF_SetupHandleMember`, `ADXSTMF_CreateCvfs`, `ADXSTMF_CreateCvfsRt`, `ADXSTMF_ExecHndl` |
+| [adxstm_scan3.c](adxstm_scan3.c) | Both games | `ADXSTMF_SetupHandleMember`, `ADXSTMF_CreateCvfs`, `ADXSTMF_CreateCvfsRt`, `adxstmf_stat_exec`, `ADXSTMF_ExecHndl` |
 | [adxstm_scan4.c](adxstm_scan4.c) | Both games | `ADXSTM_Seek`, `ADXSTM_SetEos` |
 | [adxt.c](adxt.c) | Both games | `ADXT_Destroy`, `ADXT_SetSvrFreq`, `ADXT_SetOutputMono`, `ADXT_SetKeyString`, `ADXT_StartAfs` and 5 more |
 | [adxt_f2.c](adxt_f2.c) | File 2 only | `ADXT_GetHdrLen`, `ADXT_GetFmtBps`, `ADXT_GetOutBalance`, `ADXT_GetOutVol`, `ADXT_GetLpCnt` and 3 more |
@@ -408,7 +408,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [obj_0015E830.gcc_g8_1.c](obj_0015E830.gcc_g8_1.c) | Both games | `MWSFLIB_SetErrCode`, `PS2RNA_GetTime` |
 | [obj_001498E0.gcc.c](obj_001498E0.gcc.c) | Both games | `func_00149940`, `func_00149948`, `func_00149988`, `func_00149998` |
 | [ps2_rna.c](ps2_rna.c) | Both games | `ps2rna_get_psj`, `ps2rna_release_psj`, `ps2rna_rcvcbf`, `PS2RNA_FinishIopSnd`, `PS2RNA_Finish` and 7 more |
-| [ps2_rna_scan.c](ps2_rna_scan.c) | Both games | `PS2RNA_SetTransSw`, `PS2RNA_SetPlaySw`, `PS2RNA_SetDiscardSw`, `PS2RNA_ExecHndl`, `PS2RNA_ExecServer` and 10 more |
+| [ps2_rna_scan.c](ps2_rna_scan.c) | Both games | `PS2RNA_SetTransSw`, `PS2RNA_SetPlaySw`, `PS2RNA_SetDiscardSw`, `PS2RNA_ExecHndl`, `PS2RNA_ExecServer` and 11 more |
 | [ps2_rna_scan2.c](ps2_rna_scan2.c) | Both games | `PS2RNA_FinishIopSnd` |
 | [ps2rna.c](ps2rna.c) | Both games | `PS2RNA_SetupVoice`, `ps2rna_init_psj`, `ps2rna_finish_psj` |
 | [ps2rna_scan.c](ps2rna_scan.c) | Both games | `PS2RNA_Flush` |

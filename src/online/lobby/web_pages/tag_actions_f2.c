@@ -9,16 +9,14 @@
      ignore_tag             a tag the reader skips
      ignore_tag_end         a closing tag the reader skips
      read_image_alt_attribute  <IMG ALT=...>
-     read_area_alt_attribute   <AREA ALT=...>
-     read_font_color_attribute <FONT COLOR=...> */
-#define gHtml D_0023C0A8
+     tagAct_714   <AREA ALT=...>
+     tagAct_191 <FONT COLOR=...> */
 
 #include "common.h"
 #include "capcom/html.h"
 #include "html_tag_handlers.h"
 #include "netwk_f2.h"
-
-void text_token_expand(u8 *);
+#include "online_lobby_web_pages_f2_decls.h"
 
 /* A tag that the page reader reads and ignores.
    File 2 only. */
@@ -34,9 +32,10 @@ s32 read_image_alt_attribute(void *tag) {
     return 0;
 }
 
-/* <AREA ALT=...>: keeps the area's alternative text.
+/* tagAct_714: web page, handle HTML tag 714.
+   <AREA ALT=...>: keeps the area's alternative text.
    File 2 only. */
-s32 read_area_alt_attribute(void *tag) {
+s32 tagAct_714(void *tag) {
     get_tag_in_parameter(tag, gHtml->area.alt, sizeof(gHtml->area.alt));
     return 0;
 }
@@ -47,9 +46,10 @@ s32 ignore_tag_end(void) {
     return 0;
 }
 
-/* <FONT COLOR=...>: keeps the font colour as text.
+/* tagAct_191: web page, handle HTML tag 191.
+   <FONT COLOR=...>: keeps the font colour as text.
    File 2 only. */
-s32 read_font_color_attribute(void *tag) {
+s32 tagAct_191(void *tag) {
     get_tag_in_parameter(tag, gHtml->fontAttr.color, sizeof(gHtml->fontAttr.color));
     return 0;
 }

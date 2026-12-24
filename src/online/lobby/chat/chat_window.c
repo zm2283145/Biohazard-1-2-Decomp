@@ -7,11 +7,15 @@
 #include "netwk_widget.h"
 #include "netwk_ver.h"
 #include "netwk_lobby_screens.h"
+#include "chat_window_decls.h"
+
+/* The chat log, kept in the work memory (gScreenWorkMem). */
+#define CHAT_LOG ((NetChatLog *)(gScreenWorkMem[0] + BY_GAME(0xD7640, 0xC2100)))
 
 /* Reads the scroll-down keys of the chat and message lists: down on the pad or the down arrow key gives 1 and the page
    down key gives 5; it repeats after 20 frames and then every 4.
-   Both games. */
-s32 func_005A80E0(void) {
+   File 1 JP/US + File 2 only. */
+s32 Chat_ReadScrollKeys(void) {
     NetPadState *pad = &gNetPad;
 
     if (gNetPad.unk8 & 0x20002) {
@@ -45,17 +49,83 @@ s32 func_005A80E0(void) {
     return 0;
 }
 
+#ifdef VERSION_F2
+/* Whether the byte starts a two-byte Japanese (Shift-JIS) character.
+   File 2 only. */
+static inline s32 IsLead0(s8 c) {
+    return ((u8)c >= 0x80 && (u8)c < 0xA0) || ((u8)c >= 0xE0 && (u8)c < 0x100);
+}
+
+inline s32 IsLead0(s8 c);
+
+/* Adds a chat message to the window, unless PlayerList_MarkSeen says to leave this sender out: a line of at most 66
+   columns counting the sender's name, the rest on the next line. File 1's copy is in chat_window_f1.c (64 columns,
+   no player list).
+   File 2 only. */
+void ChatLog_AddMessage(char *from, char *name, char *text, s32 a, s32 b, s32 c, s32 d) {
+    char buf[48];
+    NetChatLog *log = CHAT_LOG;
+    s32 width;
+    s32 room;
+    s32 n;
+
+    if (PlayerList_MarkSeen(from, name, b) != 0) {
+        return;
+    }
+    strcpy(log->from[log->next], from);
+    strcpy(log->name[log->next], name);
+    log->unkE80[log->next] = a;
+    log->unkEB2[log->next] = b;
+    log->unkEE4[log->next] = c;
+    log->unkF16[log->next] = d;
+    if (*from != 0) {
+        width = strlen(name) + 7 + strlen(text);
+        room = 0x42 - (strlen(name) + 0xD);
+    } else {
+        width = strlen(name) + 1 + strlen(text);
+        room = 0x42 - (strlen(name) + 1);
+    }
+    n = 0;
+    if (width > 0x42) {
+        do {
+            if (IsLead0(*text)) {
+                if (n + 1 >= room) {
+                    break;
+                }
+                buf[n] = *text;
+                buf[n + 1] = text[1];
+                n += 2;
+                text += 2;
+            } else {
+                buf[n] = *text;
+                text++;
+                n++;
+            }
+        } while (n < room);
+        buf[n] = 0;
+        strcpy(log->line[log->next], buf);
+        advance_chat_window_line();
+        log->name[log->next][0] = 0;
+        strcpy(log->line[log->next], text);
+        advance_chat_window_line();
+    } else {
+        strcpy(log->line[log->next], text);
+        advance_chat_window_line();
+    }
+}
+#endif
+
 /* Empties the chat log.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void clear_chat_log(void) {
-    memset((void *)(D_003065F4[0] + BY_GAME(0xD7640, 0xC2100)), 0, 0xF48);
+    memset(CHAT_LOG, 0, 0xF48);
 }
 
 /* Sets the text colour for one line of the chat log: kind 0 the sender's mark, kind 1 the name (our own stands out),
    kind 2 the message. A digit in the mark picks one of eight colours.
-   Both games. */
-void func_005A8490(s32 i, u8 kind) {
-    u8 *work = (u8 *)(D_003065F4[0] + BY_GAME(0xD7640, 0xC2100));
+   File 1 JP/US + File 2 only. */
+void ChatLog_SetLineColour(s32 i, u8 kind) {
+    u8 *work = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD7640, 0xC2100));
     s32 c;                          /* match: held unmasked, each use takes its byte */
 
     switch (kind) {
@@ -81,8 +151,8 @@ void func_005A8490(s32 i, u8 kind) {
         break;
     case 2:
         c = work[i + 0xF16];
-        if (c == 0 || !(D_002193E9[(u8)c] & 4) || D_0062E777[0] != 0) {
-            if (D_0062E777[0] == 0) {
+        if (c == 0 || !(D_002193E9[(u8)c] & 4) || gChatFocus[0] != 0) {
+            if (gChatFocus[0] == 0) {
                 ui_draw_set_color(0);
             } else {
                 ui_draw_set_color(0x14);
@@ -98,8 +168,8 @@ void mask_dictionary_terms(char *text);
 
 /* Tells whether the text can be sent: 1 once its dictionary terms are masked (mask_dictionary_terms), unless it
    holds only full-width spaces.
-   Both games. */
-s32 func_005A8E20(char *text) {
+   File 1 JP/US + File 2 only. */
+s32 Chat_CanSend(char *text) {
     u16 c;
     s32 i;
     s32 found;
@@ -122,7 +192,7 @@ s32 func_005A8E20(char *text) {
 }
 
 /* Shows the row's button beside it, lower for the second kind, while the pad hint is up.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void update_chat_row_markers(s8 *w) {
     if (D_0062EB40[w[3]] == 0) {
         w[1] = 0;
@@ -137,8 +207,8 @@ void update_chat_row_markers(s8 *w) {
 }
 
 /* Clears a line that starts with a full-width space; keeps any other.
-   Both games. */
-void text_censor_entry(u8 *text, s32 size) {
+   File 1 JP/US + File 2 only. */
+void Text_CensorEntry(u8 *text, s32 size) {
     if (text[0] == 0x81 && text[1] == 0x40) {
         memset(text, 0, size);
     } else {
@@ -146,14 +216,14 @@ void text_censor_entry(u8 *text, s32 size) {
     }
 }
 
-#ifdef NON_MATCHING /* 10 words short: the original leaves the delay slots after the kind tests empty (beqz/beq on kind followed by nop), this compile moves the next instruction into them */
-/* Blanks out each listed word found in text with full-width marks, when the word stands at a boundary (text start,
-   end, or next to a listed two-byte pair). */
-extern s8 D_00218290[];
-extern char *D_00218300[];
-char *strstr(const char *, const char *);
+/* 10 words short: the original leaves the delay slots after the kind tests empty (beqz/beq on kind followed by nop),
+   this compile moves the next instruction into them */
+#ifdef NON_MATCHING
+#include "chat_window_decls.h"
 
-/* Both games. */
+/* Scans the text for each word in the banned-word list and replaces every match that stands at the start of the
+   text or between the listed separator characters with full-width asterisks.
+   File 1 JP/US + File 2 only. */
 void mask_dictionary_terms(char *text) {
     char *word;
     char *hit;

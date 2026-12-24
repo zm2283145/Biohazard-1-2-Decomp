@@ -13,13 +13,13 @@
 void request_dir2_then_join_option();
 void dispatch_auto_room_search();
 void func_005D2210();
-s32 func_00542890(void *);
+s32 FrontEnd_HandleRequests(void *);
 void dispatch_auto_room_flow(u8 *);
 
 /* Each frame while nothing else holds the screen: runs the automatic room choice.
    Both games. */
 void service_auto_room_flow(u8 *w) {
-    if (func_00542890(w) == 0) {
+    if (FrontEnd_HandleRequests(w) == 0) {
         switch (((s8 *)w)[1]) {
         case 0:
             dispatch_auto_room_flow(w);
@@ -128,7 +128,7 @@ void update_lobby_avatars(void);
    players.
    File 1 only. */
 void func_005D2210(u8 *w) {
-    if (func_00542890(w) == 0) {
+    if (FrontEnd_HandleRequests(w) == 0) {
         switch (*(s8 *)(w + 0xF)) {
         case 0:
             func_005D22C0(w);

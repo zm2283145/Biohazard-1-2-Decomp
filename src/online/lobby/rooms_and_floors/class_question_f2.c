@@ -5,7 +5,7 @@
 #include "netwk_front.h"
 #include "netwk_f2.h"
 
-extern u8 D_0062DCEA[], D_0062DCEB[];
+extern u8 gNetUsbKey[], gNetUsbMods[];
 
 s32 input_pressed(s32);
 s32 input_confirm_pressed(void);
@@ -36,12 +36,12 @@ s32 FloorEntry_AskQuestion(NetF2Work *w, s32 kind) {
         }
         break;
     case 1:
-        if (input_pressed(0x40004) != 0 || D_0062DCEA[0] == 0x50 || (D_0062DCEA[0] == 0x2B && (D_0062DCEB[0] & 0x22))) {
+        if (input_pressed(0x40004) != 0 || gNetUsbKey[0] == 0x50 || (gNetUsbKey[0] == 0x2B && (gNetUsbMods[0] & 0x22))) {
             if (w->yesNoCursor != 0) {
                 request_bank12_sound_by_event(0);
             }
             w->yesNoCursor = 0;
-        } else if (input_pressed(0x80008) != 0 || D_0062DCEA[0] == 0x4F || D_0062DCEA[0] == 0x2B) {
+        } else if (input_pressed(0x80008) != 0 || gNetUsbKey[0] == 0x4F || gNetUsbKey[0] == 0x2B) {
             if (w->yesNoCursor == 0) {
                 request_bank12_sound_by_event(0);
             }

@@ -2,25 +2,20 @@
 /* NETWK.BIN, File 1: steps of the room screens (File 2 has the same steps in its room_steps_f2.c, with other data). */
 #include "common.h"
 #include "capcom/types_4.h"
+#include "collection_f2.h"
+#include "keyboard_functions.h"
+#include "netwk_f2_screens.h"
+#include "netwk_message_boxes.h"
+#include "lobby_accounts_and_records_decls.h"
+#include "online_lobby_menus_decls.h"
+#include "netwk_ext_decls.h"
+#include "online_lobby_rooms_and_floors_decls.h"
+#include "netwk_ext_decls.h"
+#include "lobby_rooms_and_floors_f1_decls.h"
+#include "options.h"
+#include "room_steps_f1_decls.h"
 
-extern s32 D_0062EB84[], D_0062EB88[], D_0062EB80[];
-extern u8 D_0062EB7D[], D_0062EB7F[];
-extern s8 D_0062E680[];
-void handle_room_member_slots_answer();
-void func_005D3210();
-void func_005D32A0();
-void handle_room_count_answer();
-void func_005D3380();
-void Lb_mix_init_member(void);
-void NetFront_ResetBackground(u8 *);
-extern s8 gNetFront[], gNetFrontStep[], gNetFrontStep2[], gNetFrontStep3[], gNetFrontStep4[];
-extern u8 gLobbyFloor[];
 void cnLBS_Read_RoomMemberList(u8, void (*)());
-extern u16 D_0062E682[], D_0062E684[];
-void func_005B3DB0();
-void handle_room_user_count_answer();
-void handle_match_entry_answer();
-void handle_room_join_info_answer();
 void Lobby_AskRoomTimeLeft(u16, void (*)());
 void LobbyReq_Level2Name(u16, void (*)());
 void cnLBS_Read_MatchEntryJoinUser(u16, void (*)());
@@ -28,7 +23,7 @@ void cnLBS_Read_RoomJoinInfo(u16, void (*)());
 
 /* Enters the room screen (screen 4) and asks the server for the chosen room's members, its name and three more
    lists.
-   File 1 only. */
+   File 1 JP/US only. */
 void Room_EnterScreen(void) {
     s32 id;
 
@@ -45,7 +40,7 @@ void Room_EnterScreen(void) {
     D_0062EB84[0] = 0x3C;
     D_0062EB88[0] = 0x14;
     D_0062E680[0] = 1;
-    D_0062EB80[0] = 0;
+    gRoomRestTime[0] = 0;
     D_0062EB7F[0] = 0;
     id = gLobbyFloor[0];
     cnLBS_Read_RoomMemberList(id, handle_room_member_slots_answer);
@@ -56,7 +51,7 @@ void Room_EnterScreen(void) {
 }
 
 /* Moves to screen part 2 and asks for the room's lists: members, name and two more.
-   File 1 only. */
+   File 1 JP/US only. */
 void Room_RequestLists(void) {
     s32 id;
 
@@ -71,99 +66,78 @@ void Room_RequestLists(void) {
     D_0062EB84[0] = 0x3C;
     D_0062EB88[0] = 0x14;
     D_0062E680[0] = 1;
-    D_0062EB80[0] = 0;
+    gRoomRestTime[0] = 0;
     D_0062EB7F[0] = 0;
     id = gLobbyFloor[0];
-    cnLBS_Read_RoomMemberList(id, func_005D3210);
-    LobbyReq_Level2Name(id, func_005D32A0);
+    cnLBS_Read_RoomMemberList(id, RoomMembers_TakeAllRooms);
+    LobbyReq_Level2Name(id, RoomMembers_TakeAnswer);
     Lobby_AskRoomTimeLeft(id, handle_room_count_answer);
-    cnLBS_Read_MatchEntryJoinUser(id, func_005D3380);
+    cnLBS_Read_MatchEntryJoinUser(id, MatchEntry_TakeJoinAnswer);
 }
 
-typedef struct RoomSlot {
-    u16 id;
-    u16 count;
-    u8 pad4[10];
-    u8 state;
-    u8 padf[5];
-    u32 flags;
-    u8 pad18[0x15C - 0x18];
-} RoomSlot;
-
-typedef struct RoomStepWork {
-    u8 pad0[0xC];
-    s16 wanted;
-    u8 padE;
-    s8 step;
-    s8 sub;
-    s8 sub2;
-    u8 pad12[0x456 - 0x12];
-    s8 searching;
-    u8 pad457[0x970 - 0x457];
-    s32 retries;
-} RoomStepWork;
-
-extern RoomSlot PlazaInfo[];
-extern u16 D_0062DCC2[];
-extern s32 D_0062EAFC[];
-extern u8 D_00306645[];
-extern u8 D_003065A1[];
-
-/* Picks the first open room that suits the player and moves to the next step; with none, counts down the retries.
-   File 1 only. */
-void QuickEntry_PickRoom(RoomStepWork *w);
-#ifdef NON_MATCHING   /* same instructions and control flow; 13 of 112 words differ, only registers (the original keeps the record count in s0 and the record pointer in t9) */
-void QuickEntry_PickRoom(RoomStepWork *w) {
+/* Picks the room to enter by itself: a waiting room (state 3) with the chosen scenario's bits whose mark (attribute
+   bit 16 or 17) fits options byte 0x11, and where none of the members' 4-bit values in the attribute's low 12 bits
+   equals the work's unkC; else an open room (state 1). After a set number of frames without either, gives up.
+   File 1 JP/US only. */
+void QuickEntry_PickRoom(NetFrontWork *w) {
     s32 i;
     s32 j;
     s32 found;
     u32 bits;
-    RoomSlot *r;
+    NetPlazaInfo *r;
 
     D_0062EAFC[0] = 0;
-    w->searching = 1;
+    w->unk456 = 1;
     for (i = 0; i < D_0062DCC2[0]; i++) {
         r = &PlazaInfo[i];
-        if (r->state != 3) continue;
-        if (D_00306645[0] != ((r->flags & 0xF00000) >> 20)) continue;
-        if (r->flags & 0x20000) {
-            if (D_003065A1[0] != 2) continue;
-        } else if ((r->flags & 0x10000) && D_003065A1[0] == 2) {
+        if (r->status != 3) {
             continue;
         }
-        bits = r->flags & 0xFFF;
-        for (j = 0, found = 0; j < r->count; j++) {
-            if ((bits & 0xF) == w->wanted) {
+        if (gOptions.unkB5 != ((u32)(r->prop & 0xF00000) >> 20)) {
+            continue;
+        }
+        if (r->prop & 0x20000) {
+            if (gOptions.unk10[1] != 2) {
+                continue;
+            }
+        } else if ((r->prop & 0x10000) && gOptions.unk10[1] == 2) {
+            continue;
+        }
+        bits = r->prop & 0xFFF;
+        /* match: the test reads the count through the table, not through r; with r->joined the count and r swap
+           registers */
+        for (j = 0, found = 0; j < PlazaInfo[i].joined; j++) {
+            if ((bits & 0xF) == w->unkC) {
                 found = 1;
                 break;
             }
             bits >>= 4;
         }
-        if (found) continue;
-        gLobbyFloor[0] = r->id;
-        w->step = 2;
-        w->sub = 0;
-        w->searching = 0;
+        if (found) {
+            continue;
+        }
+        gLobbyFloor[0] = r->number;
+        w->step2 = 2;
+        w->step3 = 0;
+        w->unk456 = 0;
         return;
     }
     for (i = 0; i < D_0062DCC2[0]; i++) {
-        r = &PlazaInfo[i];
-        if (r->state == 1) {
-            gLobbyFloor[0] = r->id;
-            w->step = 3;
-            w->sub = 0;
-            w->searching = 0;
+        if (PlazaInfo[i].status == 1) {
+            gLobbyFloor[0] = PlazaInfo[i].number;
+            w->step2 = 3;
+            w->step3 = 0;
+            w->unk456 = 0;
             return;
         }
     }
-    if (--w->retries < 0) {
-        w->step = 4;
-        w->sub = 0;
-        w->sub2 = 0;
-        w->searching = 0;
+    if (--w->unk970 < 0) {
+        w->step2 = 4;
+        w->step3 = 0;
+        w->step4 = 0;
+        w->unk456 = 0;
     }
 }
-#endif
 
 typedef struct {
     s8 screen;                      /* 0x00 */
@@ -178,45 +152,19 @@ typedef struct {
     s32 wait;                       /* 0x18 */
 } SavedMemberMenu;
 
-typedef struct {
-    char id[8];
-    char name[0x10];
-    u8 unk18[0x18];
-} SavedMember;
-
-extern SavedMember tmp_friend_data[];
-extern SavedMember D_005FF530;
-void *memset(void *, s32, u32);
-void *memcpy(void *, const void *, u32);
-void *strncpy(void *dst, const void *src, u32 n);
-void create_modal_with_payload(s32, u8 *, SavedMember *);
-void create_predefined_modal_text_callback(s32);
-void request_modal_close_by_id_or_all_marker(s32);
-void request_bank12_sound_by_event(s32);
-s32 input_confirm_pressed(void);
-s32 input_cancel_pressed(void);
-void func_00543610(u8 *, s32, s32);
-void copy_temp_friends_to_cnfile();
-void restore_friends_from_temp();
-void FriendData_CopyToTemp();
-s32 save_net_settings_lobby_screen();
-void MatchEntry_Reset();
-s32 MatchEntry_Cancel(u8 *, SavedMemberMenu *);
-s32 MatchEntry_Enter(u8 *, SavedMemberMenu *);
-void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m);
-#ifdef NON_MATCHING   /* 1 word: the sum of top and cursor adds in the other order */
 /* The delete question of the friend list: asks, removes the friend, saves, and moves the cursor back.
-   File 1 only. */
+   File 1 JP/US only. */
 void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m) {
     s32 r;
     s32 pos;
+    s32 next;
 
     switch (m->sub) {
     case 0:
         m->sub++;
         w[0x43C] = 1;
         m->wait = 0x10;
-        create_modal_with_payload(0x3C, w + 0x43C, &tmp_friend_data[m->top + m->cursor]);
+        create_modal_with_payload(0x3C, &w[0x43C], &tmp_friend_data[m->top + m->cursor]);
         memset(w + 0xE6C, 0, 0x9D);
         strncpy((char *)w + 0xE6D, tmp_friend_data[m->top + m->cursor].id, 8);
         strncpy((char *)w + 0xE75, tmp_friend_data[m->top + m->cursor].name, 0x10);
@@ -240,7 +188,7 @@ void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m) {
             m->wait = 8;
             request_bank12_sound_by_event(1);
         } else {
-            func_00543610(w + 0x43C, 1, 3);
+            Cursor_NavRepeat((s8 *)&w[0x43C], 1, 3);
         }
         break;
     case 3:
@@ -258,8 +206,10 @@ void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m) {
         }
         break;
     case 4:
-        memcpy(&tmp_friend_data[m->top + m->cursor], &tmp_friend_data[m->top + m->cursor + 1],
-               (0x32 - (m->cursor + m->top + 1)) * 0x30);
+        /* match: the row and the one after it as two locals (in one expression the sum adds the other way) */
+        pos = m->top + m->cursor;
+        next = pos + 1;
+        memcpy(&tmp_friend_data[pos], &tmp_friend_data[next], (0x32 - next) * 0x30);
         memset(&D_005FF530, 0, 0x30);
         m->sub++;
         w[0x456] = 0;
@@ -286,7 +236,7 @@ void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m) {
             break;
         }
         case 2: {
-            if ((r = save_net_settings_lobby_screen()) != 0) {
+            if ((r = SaveNetFile_ForLobby()) != 0) {
                 MatchEntry_Reset(w, m);
                 if (r < 0) {
                     m->part = 10;
@@ -361,4 +311,3 @@ void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m) {
         break;
     }
 }
-#endif

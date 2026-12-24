@@ -1,5 +1,5 @@
 {
-  "inputs": "2a76088d1ef3cb8e51cd39da8874c30f277e1e513bded33dedc250881e3f260b",
+  "inputs": "b8a9a68a7efa217d371521a9ff46978df3fb296c495298e6b682a4cbc5d2fd35",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "4eba154105de448eab60d288d9dbf41f3959c5b67bfd1fac364cf20df436a37c",
-    "audit": "f3b6aa8059637a219409929a3f9b755e0bd313d78d6535c9dfd0ad4e506d7419",
+    "report": "605ec23d3a9779596084d837c481f09277908a9d66570367e2ec21ac20be424f",
+    "audit": "a1a738e80c36ddc62e704efd68d20aadda70acd6fade43fd1406dce989937ab0",
     "tables": {
       "main": [
         {
@@ -54327,12 +54327,6 @@
         {
           "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
           "section": ".data",
-          "address": 6156816,
-          "size": 192
-        },
-        {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
           "address": 6157008,
           "size": 192
         },
@@ -54543,12 +54537,6 @@
         {
           "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
           "section": ".data",
-          "address": 6165824,
-          "size": 992
-        },
-        {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
           "address": 6166816,
           "size": 16
         },
@@ -54557,30 +54545,6 @@
           "section": ".data",
           "address": 6166832,
           "size": 16
-        },
-        {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
-          "address": 6166848,
-          "size": 16
-        },
-        {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
-          "address": 6166864,
-          "size": 32
-        },
-        {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
-          "address": 6166896,
-          "size": 16
-        },
-        {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
-          "address": 6166912,
-          "size": 32
         },
         {
           "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
@@ -55246,7 +55210,13 @@
           "source": "src/online/lobby/menus/lobby_table_data_f1.c",
           "section": ".data",
           "address": 6181056,
-          "size": 48
+          "size": 24
+        },
+        {
+          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
+          "section": ".data",
+          "address": 6181080,
+          "size": 12
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
@@ -56125,12 +56095,6 @@
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
-          "address": 6187712,
-          "size": 176
-        },
-        {
           "source": "src/online/lobby/menus/countdown_and_sprites.c",
           "section": ".data",
           "address": 6187888,
@@ -56279,12 +56243,6 @@
           "section": ".data",
           "address": 6198112,
           "size": 48
-        },
-        {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
-          "address": 6198160,
-          "size": 32
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f1.c",
@@ -57007,12 +56965,6 @@
           "size": 40
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
-          "address": 6211392,
-          "size": 240
-        },
-        {
           "source": "src/online/lobby/network_settings/settings_line_tables_f1.c",
           "section": ".data",
           "address": 6211632,
@@ -57280,7 +57232,7 @@
           "size": 36
         },
         {
-          "name": "func_00540FA0",
+          "name": "LobbyPage_RunBrowserStep",
           "address": 6214976,
           "size": 28
         },
@@ -57295,12 +57247,12 @@
           "size": 24
         },
         {
-          "name": "SessionSlot_RunPick",
+          "name": "CharList_RunTask",
           "address": 6215072,
           "size": 32
         },
         {
-          "name": "func_00541B30",
+          "name": "RoomSettings_AskReturn",
           "address": 6215104,
           "size": 28
         },
@@ -57393,22 +57345,22 @@
           "size": 32
         },
         {
-          "name": "Avatar_PlayMotionEvents",
+          "name": "Avatar_RunMotionEvents",
           "address": 6215488,
           "size": 32
         },
         {
-          "name": "Avatar_PlayMotionEvents",
+          "name": "Avatar_RunMotionEvents",
           "address": 6215520,
           "size": 32
         },
         {
-          "name": "Avatar_PlayMotionEvents",
+          "name": "Avatar_RunMotionEvents",
           "address": 6215552,
           "size": 32
         },
         {
-          "name": "Avatar_PlayMotionEvents",
+          "name": "Avatar_RunMotionEvents",
           "address": 6215584,
           "size": 32
         },
@@ -60645,31 +60597,22 @@
           "size": 23
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "LoginWarning_RunStep",
           "address": 6236352,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "LobbyPatch_RunStep",
           "address": 6236384,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "AccountChoice_RunStep",
           "address": 6236416,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
-          "address": 6236464,
-          "size": 32
-        },
-        {
-          "name": "coordinate_profile_dictionary_and_avatar_scene_entry",
+          "name": "LoginFinish_RunStep",
           "address": 6236496,
           "size": 32
         },
@@ -60910,14 +60853,12 @@
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "AppendWork",
           "address": 6238208,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "CheckHTMLSource",
           "address": 6238256,
           "size": 48
         },
@@ -60940,10 +60881,9 @@
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Page_Click",
           "address": 6238400,
-          "size": 64
+          "size": 36
         },
         {
           "source": "src/online/lobby/menus/lobby_const_tables_f1.c",
@@ -61012,14 +60952,12 @@
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f1.c",
-          "section": ".data",
+          "name": "Portal_HandleData",
           "address": 6238784,
-          "size": 16
+          "size": 3
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Portal_HandleData",
           "address": 6238800,
           "size": 32
         },
@@ -61135,14 +61073,12 @@
           "size": 84
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "BsRequestCheck",
           "address": 6239248,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "BsRequestCheck",
           "address": 6239296,
           "size": 48
         },
@@ -61179,10 +61115,9 @@
           "size": 40
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "DlgInput_Draw",
           "address": 6239568,
-          "size": 48
+          "size": 36
         },
         {
           "name": "DlgBox_Update",
@@ -61243,8 +61178,7 @@
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Page_DrawWidget",
           "address": 6240096,
           "size": 96
         },
@@ -61254,16 +61188,14 @@
           "size": 28
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f1.c",
-          "section": ".data",
+          "name": "Page_DrawObj",
           "address": 6240224,
-          "size": 16
+          "size": 9
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Page_DrawObj",
           "address": 6240240,
-          "size": 80
+          "size": 76
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f1.c",
@@ -61985,13 +61917,18 @@
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f1.c",
-          "section": ".data",
+          "section": ".sdata",
           "address": 6242720,
-          "size": 16
+          "size": 8
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
+          "section": ".sdata",
+          "address": 6242728,
+          "size": 8
+        },
+        {
+          "name": "Html_Csv",
           "address": 6242736,
           "size": 32
         },
@@ -63035,30 +62972,54 @@
           "size": 32
         },
         {
-          "name": "run_net_patch_screen",
+          "name": "ms_net_patch_set",
           "address": 6245328,
           "size": 304
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
-          "section": ".data",
+          "source": "src/online/lobby/network_settings/net_name_display.c",
+          "section": ".sdata",
           "address": 6245632,
-          "size": 16
+          "size": 3
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
-          "section": ".data",
+          "source": "src/online/lobby/network_settings/net_name_display.c",
+          "section": ".sdata",
+          "address": 6245640,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/network_settings/net_name_display.c",
+          "section": ".sdata",
           "address": 6245648,
-          "size": 16
+          "size": 5
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
-          "section": ".data",
+          "source": "src/online/lobby/network_settings/net_name_display.c",
+          "section": ".sdata",
+          "address": 6245656,
+          "size": 4
+        },
+        {
+          "source": "src/online/lobby/network_settings/net_name_display.c",
+          "section": ".sdata",
           "address": 6245664,
-          "size": 32
+          "size": 3
         },
         {
-          "name": "NetScreens_DrawField",
+          "source": "src/online/lobby/network_settings/net_name_display.c",
+          "section": ".data",
+          "address": 6245672,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/network_settings/net_name_display.c",
+          "section": ".sdata",
+          "address": 6245688,
+          "size": 2
+        },
+        {
+          "name": "Net_disp_net_name",
           "address": 6245696,
           "size": 48
         },
@@ -63083,46 +63044,45 @@
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "disp_spr_sub",
           "address": 6246544,
-          "size": 64
+          "size": 52
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "disp_spr_sub",
           "address": 6246608,
-          "size": 64
+          "size": 52
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "disp_spr_sub",
           "address": 6246672,
-          "size": 64
+          "size": 52
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "disp_spr_sub",
           "address": 6246736,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "disp_spr_sub",
           "address": 6246784,
-          "size": 64
+          "size": 52
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "disp_spr_sub",
           "address": 6246848,
-          "size": 64
+          "size": 52
+        },
+        {
+          "name": "disp_spr_sub",
+          "address": 6246912,
+          "size": 52
         },
         {
           "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
           "section": ".data",
-          "address": 6246912,
-          "size": 96
+          "address": 6246976,
+          "size": 32
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f1.c",
@@ -64919,7 +64879,7 @@
           "size": 64
         },
         {
-          "name": "NetScreens_RunFrame",
+          "name": "ms_network_sub",
           "address": 6258656,
           "size": 176
         },
@@ -69811,7 +69771,7 @@
           "size": 32
         },
         {
-          "name": "func_005A9050",
+          "name": "ConnEnded_RunSteps",
           "address": 6267232,
           "size": 32
         },
@@ -69853,32 +69813,27 @@
           "size": 24
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "func_005A9A20",
           "address": 6267504,
-          "size": 48
+          "size": 44
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "func_005A9A20",
           "address": 6267552,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "func_005A9A20",
           "address": 6267584,
-          "size": 48
+          "size": 44
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "func_005A9A20",
           "address": 6267632,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "func_005A9A20",
           "address": 6267680,
           "size": 32
         },
@@ -69889,7 +69844,7 @@
           "size": 16
         },
         {
-          "name": "PlazaMenu_Run",
+          "name": "PlazaMenu_RunSteps",
           "address": 6267728,
           "size": 44
         },
@@ -69911,7 +69866,7 @@
           "size": 36
         },
         {
-          "name": "func_005ACEE0",
+          "name": "Room_Make",
           "address": 6267856,
           "size": 28
         },
@@ -69926,10 +69881,9 @@
           "size": 24
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "RoomJoin_EnterText",
           "address": 6267952,
-          "size": 48
+          "size": 40
         },
         {
           "name": "func_005AE130",
@@ -69992,7 +69946,7 @@
           "size": 24
         },
         {
-          "name": "send_match_data_to_members",
+          "name": "Room_SendMatchData",
           "address": 6268320,
           "size": 48
         },
@@ -70085,10 +70039,9 @@
           "size": 28
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "SavedMembers_StepDelete",
           "address": 6268736,
-          "size": 32
+          "size": 28
         },
         {
           "name": "func_005B7970",
@@ -70112,10 +70065,9 @@
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "MemberPage_AddFriends",
           "address": 6268912,
-          "size": 64
+          "size": 24
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f1.c",
@@ -70130,7 +70082,7 @@
           "size": 32
         },
         {
-          "name": "func_005BC1E0",
+          "name": "InetDisconnect_Run",
           "address": 6269024,
           "size": 24
         },
@@ -70146,10 +70098,15 @@
           "size": 32
         },
         {
+          "name": "AccountScreens_Leave",
+          "address": 6269120,
+          "size": 48
+        },
+        {
           "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
           "section": ".data",
-          "address": 6269120,
-          "size": 112
+          "address": 6269168,
+          "size": 64
         },
         {
           "source": "src/online/lobby/menus/lobby_param_tables_f1.c",
@@ -70610,32 +70567,56 @@
           "size": 33
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
-          "section": ".data",
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
+          "address": 6271272,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
           "address": 6271280,
-          "size": 16
+          "size": 8
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f1.c",
-          "section": ".data",
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
+          "address": 6271288,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
           "address": 6271296,
-          "size": 16
+          "size": 8
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f1.c",
-          "section": ".data",
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
+          "address": 6271304,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
           "address": 6271312,
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f1.c",
-          "section": ".data",
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
           "address": 6271328,
           "size": 56
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f1.c",
-          "section": ".data",
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
+          "address": 6271384,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
           "address": 6271392,
           "size": 64
         },
@@ -72287,14 +72268,12 @@
           "size": 24
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "offer_stored_settings",
           "address": 6282064,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Yn_NetcnfMenuMove",
           "address": 6282096,
           "size": 80
         },
@@ -72517,7 +72496,7 @@
           "size": 16
         },
         {
-          "name": "service_six_phase_legacy_blob_chunk_controller",
+          "name": "Download_RunJob",
           "address": 6285008,
           "size": 24
         },
@@ -72527,14 +72506,12 @@
           "size": 36
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "QuickEntry_MakeRoom",
           "address": 6285088,
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "MatchStart_Run",
           "address": 6285136,
           "size": 32
         },
@@ -72784,13 +72761,12 @@
           "size": 240
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "CharSelect_RunChoice",
           "address": 6286272,
-          "size": 32
+          "size": 24
         },
         {
-          "name": "NetBoot_AnimatePictures",
+          "name": "DemoWork_StepPictures",
           "address": 6286304,
           "size": 24
         }
@@ -78816,34 +78792,9 @@
           "size": 608
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f1.c",
-          "section": ".data",
+          "name": "scefd_ctrl",
           "address": 7452544,
-          "size": 48
-        },
-        {
-          "source": "src/online/secure_web/nethttp_table_data_f1.c",
-          "section": ".data",
-          "address": 7452592,
-          "size": 16
-        },
-        {
-          "source": "src/online/secure_web/nethttp_table_data_f1.c",
-          "section": ".data",
-          "address": 7452608,
-          "size": 16
-        },
-        {
-          "source": "src/online/secure_web/nethttp_table_data_f1.c",
-          "section": ".data",
-          "address": 7452624,
-          "size": 64
-        },
-        {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
-          "section": ".data",
-          "address": 7452688,
-          "size": 544
+          "size": 688
         },
         {
           "source": "src/online/secure_web/nethttp_table_data_f1.c",
@@ -81231,16 +81182,20 @@
           "size": 32
         },
         {
-          "source": "src/online/game_session/netaq_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "dispatch_received_gameplay_message",
           "address": 8537840,
-          "size": 48
+          "size": 36
+        },
+        {
+          "name": "dispatch_received_gameplay_message",
+          "address": 8537888,
+          "size": 40
         },
         {
           "source": "src/online/game_session/netaq_ptr_tables_f1.c",
-          "section": ".data",
-          "address": 8537888,
-          "size": 48
+          "section": ".sdata",
+          "address": 8537928,
+          "size": 8
         },
         {
           "name": "dispatch_received_control_channel",
@@ -81659,6 +81614,11 @@
           "section": ".data",
           "address": 8540960,
           "size": 32
+        },
+        {
+          "name": "Result_FormatRecordLines",
+          "address": 8540992,
+          "size": 156
         }
       ]
     }
@@ -81676,8 +81636,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "4563575f81e5444d36c16f38c79dd39fa410573694ee0b6a0bd988e1b2952a8b",
-    "audit": "3628aa3eb603c5858b757acc8aac4c8f1e4ab87e85db064caa2299677811e34e",
+    "report": "37b148f7f41b78719b78504b2f7eb165b5616a6adefa32aa8f1ce63f587cbbc2",
+    "audit": "b206e7394472338277f29ab583515e9bd86136bb98d761689aa60e930c0adf91",
     "tables": {
       "main": [
         {
@@ -147402,7 +147362,13 @@
           "source": "src/online/lobby/menus/lobby_table_data_f2.c",
           "section": ".data",
           "address": 6175648,
-          "size": 48
+          "size": 24
+        },
+        {
+          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
+          "section": ".data",
+          "address": 6175672,
+          "size": 12
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
@@ -149469,7 +149435,7 @@
           "size": 36
         },
         {
-          "name": "func_00540FA0",
+          "name": "LobbyPage_RunBrowserStep",
           "address": 6209808,
           "size": 28
         },
@@ -152640,22 +152606,19 @@
           "size": 23
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "LoginWarning_RunStep",
           "address": 6230304,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "LobbyPatch_RunStep",
           "address": 6230336,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "AccountChoice_RunStep",
           "address": 6230368,
-          "size": 48
+          "size": 36
         },
         {
           "name": "TopInfo_StepNotice",
@@ -152663,7 +152626,7 @@
           "size": 32
         },
         {
-          "name": "coordinate_profile_dictionary_and_avatar_scene_entry",
+          "name": "LoginFinish_RunStep",
           "address": 6230448,
           "size": 32
         },
@@ -152953,14 +152916,12 @@
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "AppendWork",
           "address": 6232336,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "CheckHTMLSource",
           "address": 6232384,
           "size": 48
         },
@@ -152983,10 +152944,9 @@
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Page_Click",
           "address": 6232528,
-          "size": 64
+          "size": 36
         },
         {
           "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
@@ -153055,14 +153015,12 @@
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
-          "section": ".data",
+          "name": "Portal_HandleData",
           "address": 6232912,
-          "size": 16
+          "size": 3
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Portal_HandleData",
           "address": 6232928,
           "size": 32
         },
@@ -153178,14 +153136,12 @@
           "size": 84
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "BsRequestCheck",
           "address": 6233376,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "BsRequestCheck",
           "address": 6233424,
           "size": 48
         },
@@ -153222,10 +153178,9 @@
           "size": 40
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "DlgInput_Draw",
           "address": 6233696,
-          "size": 48
+          "size": 36
         },
         {
           "name": "DlgBox_Update",
@@ -153538,28 +153493,24 @@
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Page_DrawWidget",
           "address": 6235696,
           "size": 96
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "draw_page_frame_and_fade",
           "address": 6235792,
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
-          "section": ".data",
+          "name": "Page_DrawObj",
           "address": 6235824,
-          "size": 16
+          "size": 9
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Page_DrawObj",
           "address": 6235840,
-          "size": 80
+          "size": 76
         },
         {
           "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
@@ -154299,13 +154250,18 @@
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f2.c",
-          "section": ".data",
+          "section": ".sdata",
           "address": 6238400,
-          "size": 16
+          "size": 8
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
+          "section": ".sdata",
+          "address": 6238408,
+          "size": 8
+        },
+        {
+          "name": "Html_Csv",
           "address": 6238416,
           "size": 32
         },
@@ -155367,26 +155323,43 @@
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
-          "section": ".data",
+          "source": "src/online/lobby/network_settings/net_name_display.c",
+          "section": ".sdata",
           "address": 6241024,
-          "size": 16
+          "size": 3
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "source": "src/online/lobby/network_settings/net_name_display.c",
+          "section": ".sdata",
+          "address": 6241032,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/network_settings/net_name_display.c",
+          "section": ".sdata",
           "address": 6241040,
-          "size": 16
+          "size": 5
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
-          "section": ".data",
+          "source": "src/online/lobby/network_settings/net_name_display.c",
+          "section": ".sdata",
+          "address": 6241048,
+          "size": 4
+        },
+        {
+          "source": "src/online/lobby/network_settings/net_name_display.c",
+          "section": ".sdata",
           "address": 6241056,
-          "size": 32
+          "size": 3
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
+          "source": "src/online/lobby/network_settings/net_name_display.c",
           "section": ".data",
+          "address": 6241064,
+          "size": 11
+        },
+        {
+          "name": "Net_disp_net_name",
           "address": 6241088,
           "size": 48
         },
@@ -155411,46 +155384,45 @@
           "size": 48
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "disp_spr_sub",
           "address": 6241936,
-          "size": 64
+          "size": 52
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "disp_spr_sub",
           "address": 6242000,
-          "size": 64
+          "size": 52
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "disp_spr_sub",
           "address": 6242064,
-          "size": 64
+          "size": 52
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "disp_spr_sub",
           "address": 6242128,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "disp_spr_sub",
           "address": 6242176,
-          "size": 64
+          "size": 52
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "disp_spr_sub",
           "address": 6242240,
-          "size": 64
+          "size": 52
+        },
+        {
+          "name": "disp_spr_sub",
+          "address": 6242304,
+          "size": 52
         },
         {
           "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
           "section": ".data",
-          "address": 6242304,
-          "size": 96
+          "address": 6242368,
+          "size": 32
         },
         {
           "source": "src/online/lobby/network_settings/help_page_tables_f2.c",
@@ -162104,7 +162076,7 @@
           "size": 32
         },
         {
-          "name": "func_005A9050",
+          "name": "ConnEnded_RunSteps",
           "address": 6261984,
           "size": 32
         },
@@ -162160,7 +162132,7 @@
           "size": 36
         },
         {
-          "name": "func_005ACEE0",
+          "name": "Room_Make",
           "address": 6262352,
           "size": 28
         },
@@ -162175,10 +162147,9 @@
           "size": 24
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "RoomJoin_EnterText",
           "address": 6262464,
-          "size": 48
+          "size": 40
         },
         {
           "name": "func_005AE130",
@@ -162230,13 +162201,12 @@
           "size": 24
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "RoomListMenu_RunF2",
           "address": 6262800,
-          "size": 32
+          "size": 24
         },
         {
-          "name": "send_match_data_to_members",
+          "name": "Room_SendMatchData",
           "address": 6262832,
           "size": 48
         },
@@ -162306,10 +162276,9 @@
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "MemberPage_AddFriends",
           "address": 6263184,
-          "size": 64
+          "size": 24
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f2.c",
@@ -162324,7 +162293,7 @@
           "size": 32
         },
         {
-          "name": "func_005BC1E0",
+          "name": "InetDisconnect_Run",
           "address": 6263296,
           "size": 24
         },
@@ -162340,8 +162309,7 @@
           "size": 32
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "AccountScreens_Leave",
           "address": 6263392,
           "size": 48
         },
@@ -162798,32 +162766,56 @@
           "size": 33
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
-          "section": ".data",
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
+          "address": 6265480,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
           "address": 6265488,
-          "size": 16
+          "size": 8
         },
         {
-          "source": "src/online/lobby/menus/lobby_table_data_f2.c",
-          "section": ".data",
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
+          "address": 6265496,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
           "address": 6265504,
-          "size": 16
+          "size": 8
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
-          "section": ".data",
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
+          "address": 6265512,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
           "address": 6265520,
           "size": 16
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
-          "section": ".data",
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
           "address": 6265536,
           "size": 56
         },
         {
-          "source": "src/online/lobby/menus/lobby_const_tables_f2.c",
-          "section": ".data",
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
+          "address": 6265592,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".rodata",
           "address": 6265600,
           "size": 64
         },
@@ -164445,14 +164437,12 @@
           "size": 24
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "offer_stored_settings",
           "address": 6276112,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Yn_NetcnfMenuMove",
           "address": 6276144,
           "size": 80
         },
@@ -164693,7 +164683,7 @@
           "size": 16
         },
         {
-          "name": "service_six_phase_legacy_blob_chunk_controller",
+          "name": "Download_RunJob",
           "address": 6279072,
           "size": 24
         },
@@ -164715,10 +164705,9 @@
           "size": 28
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "FriendPage_StepDelete",
           "address": 6279216,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f2.c",
@@ -164855,8 +164844,7 @@
           "size": 36
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "QuickEntry_MakeRoom",
           "address": 6279920,
           "size": 48
         },
@@ -171073,34 +171061,9 @@
           "size": 608
         },
         {
-          "source": "src/online/secure_web/nethttp_table_data_f2.c",
-          "section": ".data",
+          "name": "scefd_ctrl",
           "address": 7382912,
-          "size": 48
-        },
-        {
-          "source": "src/online/secure_web/nethttp_table_data_f2.c",
-          "section": ".data",
-          "address": 7382960,
-          "size": 16
-        },
-        {
-          "source": "src/online/secure_web/nethttp_table_data_f2.c",
-          "section": ".data",
-          "address": 7382976,
-          "size": 16
-        },
-        {
-          "source": "src/online/secure_web/nethttp_table_data_f2.c",
-          "section": ".data",
-          "address": 7382992,
-          "size": 64
-        },
-        {
-          "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
-          "section": ".data",
-          "address": 7383056,
-          "size": 544
+          "size": 688
         },
         {
           "source": "src/online/secure_web/nethttp_table_data_f2.c",
@@ -174317,16 +174280,20 @@
           "size": 32
         },
         {
-          "source": "src/online/game_session/netaq_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "dispatch_received_gameplay_message",
           "address": 8220784,
-          "size": 48
+          "size": 36
+        },
+        {
+          "name": "dispatch_received_gameplay_message",
+          "address": 8220832,
+          "size": 40
         },
         {
           "source": "src/online/game_session/netaq_ptr_tables_f2.c",
-          "section": ".data",
-          "address": 8220832,
-          "size": 48
+          "section": ".sdata",
+          "address": 8220872,
+          "size": 8
         },
         {
           "name": "dispatch_received_control_channel",
@@ -174439,6 +174406,11 @@
           "section": ".data",
           "address": 8222112,
           "size": 16
+        },
+        {
+          "name": "Result_FormatRecordLinesFromTexts",
+          "address": 8222128,
+          "size": 160
         }
       ]
     }

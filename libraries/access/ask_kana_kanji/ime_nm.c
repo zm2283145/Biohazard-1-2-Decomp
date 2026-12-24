@@ -13,6 +13,11 @@
 #define ikkatsu_mode D_0023C164
 #define ch_check func_0059FDA0
 #define fl_check func_0059FD00
+#define make_chmem build_base_chain
+#define hchar_addchmem append_base_chain_to_slot_word4
+#define add_dummy_chmem append_literal_base_with_all_ones_key
+#define dic_snssyn func_0059BD30
+#define entbuf D_00694580
 #define concat_bslen func_0059FBE0
 #define goku_connect test_character_pair_class_against_owned_compressed_bitset
 #define pluswd D_005E7A70
@@ -248,6 +253,11 @@ int is_jiskig();
 int is_kanji();
 void add_dummy_chmem();
 CH *make_chmem();
+void hchar_addchmem();
+int dic_snssyn();
+int dic_getsyn();
+int dic_freeentid();
+int is_kata();
 int muhenkan();
 void *srch_pword();
 PWM *pword_list(int pos, int end, int cls, int form);
@@ -385,6 +395,8 @@ typedef struct SYNR {
     s16 x14;
     SYN syn[32];    /* 0x16 */
 } SYNR;
+
+extern SYNR entbuf;     /* the entry the dictionary lookups fill */
 
 typedef struct SRCH {
     s16 page;       /* 0x00 */
@@ -750,14 +762,18 @@ u8 D_005E7B70[1536] = {
 extern s16 D_005E8170[];       /* per first kana: its first and last entry */
 extern s16 D_005E8172[];
 void *srch_pword(u8 *key, int n, int *hit);
-#ifdef NON_MATCHING   /* 7 words differ: the pattern pointer and the table's lower end swap registers (t8/t4) in the loop */
 /* Finds the word of the prefix table that the typed kana start with, searching the entries for the first kana from the
    last; *hit gets the longest part that matched. Returns the entry, or 0; -1 when the kana end mid-word while
    converting in the modes from 3 up. */
 void *srch_pword(u8 *key, int n, int *hit) {
     int best = 1;
     u8 *p;
+    u8 *pat;
+    u8 *s;
+    int m;
+    int left;
     u8 *lo;
+    int len;
     int c = *key;
     u8 idx;
 
@@ -769,11 +785,10 @@ void *srch_pword(u8 *key, int n, int *hit) {
     p = D_005E7B70 + D_005E8172[idx] * 4 - 4;
     lo = D_005E7B70 + D_005E8170[idx] * 4;
     for (; p >= lo; p -= 4) {
-        u8 *s = key + 1;
-        int m;
-        int left = n - 1;
-        u8 *pat = D_005E7A70 + p[2];
-        int len = 1;
+        s = key + 1;
+        left = n - 1;
+        pat = D_005E7A70 + p[2];
+        len = 1;
 
         m = *pat++ - 1;
 
@@ -807,7 +822,6 @@ void *srch_pword(u8 *key, int n, int *hit) {
     *hit = best;
     return 0;
 }
-#endif
 
 PWM *pword_list(int pos, int end, int a2, int a3);
 
@@ -1026,6 +1040,156 @@ void func_0059FD00(int pos, int end)
         h++;
     }
 }
+
+#ifdef NON_MATCHING   /* first draft (ng-C, from m2c's goto graph; landed by big-noc): 327 of 332 instructions, 172
+   aligned differences. MH1's ch_check as it is: 314 instructions, 217 (Outbreak's counts are unsigned: sltu) */
+/* Finds the words that can start at character pos of the reading (up to end): a run of digits or letters, a bracket
+   or a half-width character is a word of its own class; plain kana or katakana runs, kanji and symbols are words
+   not in the dictionary; else the dictionary gives every word from the longest reading down. 1 when words were
+   added, 0 when nothing was (or the run reaches end in the third mode). */
+int ch_check(int start, int end) {
+    u32 len;
+    u8 *s;
+    s32 kind;
+    HCHAR *h;
+    u32 n;
+    u32 k;
+    s32 i;
+    s32 cls;
+    u16 *c;
+    u8 *p;
+
+    len = end - start;
+    if (len == 0) {
+        return 0;
+    }
+    s = &kana_ustr[start];
+    kind = 0;
+    h = &hchar[start];
+    if (is_num(*s)) {
+        kind = 0x1F;
+        for (n = 1; n < len; n++) {
+            if (!is_num(s[n])) {
+                break;
+            }
+        }
+        if (henkan_mode >= 3 && n >= len) {
+            return 0;
+        }
+    } else if (is_alpha(*s)) {
+        kind = 0x19;
+        for (n = 1; n < len; n++) {
+            if (!is_alphanum(s[n])) {
+                break;
+            }
+        }
+        if (henkan_mode >= 3 && n >= len) {
+            return 0;
+        }
+    } else if (is_paren(*s)) {
+        if (henkan_mode >= 3 && len < 2) {
+            return 0;
+        }
+        kind = 0x19;
+        n = 1;
+        k = 1;
+        goto words;
+    } else if ((s8)*s != 0 && *s < 0xA0) {
+        if (henkan_mode >= 3 && len < 2) {
+            return 0;
+        }
+        kind = 0x29;
+        n = 1;
+        k = 1;
+        goto words;
+    } else {
+        if ((s8)*s == 0 && !(kana_buf[start].ch & 0xFF00)) {
+            for (i = start + 1; i < end; i++) {
+                if (kana_buf[i].ch & 0xFF00) {
+                    break;
+                }
+            }
+            cls = 0x19;
+        } else if ((s8)*s == 0 && is_kata(kana_buf[start].ch, 0)) {
+            for (i = start + 1; i < end; i++) {
+                if (!is_kata(kana_buf[i].ch, 1)) {
+                    break;
+                }
+            }
+            cls = 0x19;
+        } else {
+            n = 1;
+            if (*s == 0) {
+                p = s;
+                for (i = start + 1; i < end; i++) {
+                    if (*++p != 0) {
+                        break;
+                    }
+                }
+                c = &kana_buf[i - 1].ch;
+                if (is_jisknj(*c)) {
+                    cls = 0x28;
+                } else if (is_jiskig(*c)) {
+                    cls = 0x29;
+                } else {
+                    cls = 0x19;
+                }
+                goto literal;
+            }
+            goto lookup;
+        }
+    literal:
+        if (henkan_mode >= 3 && i == end) {
+            return 0;
+        }
+        add_dummy_chmem(start, i - start, cls);
+        return 1;
+    }
+lookup:
+    for (p = s, k = 0; k < len; k++) {
+        if (*++p == 0) {
+            break;
+        }
+    }
+    switch (dic_snssyn(s, (s16)k, &entbuf)) {
+    case 2:
+        if (henkan_mode >= 3) {
+            return 0;
+        }
+        break;
+    case 1:
+        if (kind != 0 && (s32)n >= entbuf.x00) {
+            dic_freeentid(entbuf.id);
+            k = n;
+        } else {
+            hchar_addchmem(start, make_chmem(start, &entbuf));
+            k = entbuf.x00 - 1;
+        }
+        h->x17 = entbuf.x10;
+        break;
+    default:
+        if (kind == 0) {
+            h->ch = (void *)-1;
+            return -1;
+        }
+        k = n;
+        break;
+    }
+words:
+    for (; k >= n; k--) {
+        if (kind != 0 && k == n) {
+            add_dummy_chmem(start, n, kind);
+        }
+        if (dic_getsyn(s, (s16)k, &entbuf) == 1) {
+            if (h->x17 == -1) {
+                h->x17 = entbuf.x10;
+            }
+            hchar_addchmem(start, make_chmem(start, &entbuf));
+        }
+    }
+    return 1;
+}
+#endif
 
 typedef struct { BS *head; u8 unk_0x4[0x18]; } BSBUCKET;
 extern BSBUCKET D_00694668[];
@@ -1264,27 +1428,30 @@ int setmean(u16 *out, u16 c, int kind) {
     return 2;
 }
 
-#ifdef NON_MATCHING   /* 23 words off: only the saved registers differ (the original keeps dst, src, len, the key length and off in s0 to s4 and the record in s5) */
+#ifdef NON_MATCHING   /* 4 words off (23 before 2026-12-23): the page number's shift is worked out in a1 and temp_page read
+   into v1; the original has v1 and a1. What brought it from 23 to 4: pg as an int with the 16-bit narrowing written at
+   both assignments (a narrow local always took s0), src set from load_temp with old as its copy, and the locals in
+   the order pg, len, src, dst, old, nd (960 orders tried). Tried on the last 4: the compare's sides swapped, a
+   second local for the first page number (24 forms), `!(a == b)`, an early return */
 /* Moves a record out of the temporary page that is being replaced into the new page's free space. */
 // src: MH1 main/ime/ime_nm.c shift_temp
 void shift_temp(s32 off)
 {
-    u8 *dst;
-    s16 pg;
-    u8 *src;
-    NODE *nd;
+    int pg;
     s32 len;
+    u8 *src;
+    u8 *dst;
     u8 *old;
+    NODE *nd;
     u8 key[0x50];
 
-    pg = off >> 12;
+    pg = (s16)(off >> 12);
     if (temp_page != pg) {
-        old = load_temp(off);
-        src = old;
-        len = ELEN(old);
+        old = src = load_temp(off);
+        len = ELEN(src);
         dst = alloc_record(len);
         if (pg != temp_page) {
-            pg = src[2];
+            pg = (s16)src[2];
             strncpy(key, src + 3, pg);
             key[(s16)pg] = 0;
             srch_node(key, pg, &nd);

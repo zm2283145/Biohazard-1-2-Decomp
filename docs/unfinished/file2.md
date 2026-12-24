@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,145 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,017 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -1187,8 +1187,6 @@ An online game while it runs: joining it, passing messages, who owns which item.
 |---|---|---|---|---|
 | `func_007D2040` | `netaq` 007D2040 | 2 | a new file | Nothing known yet |
 | `func_007D4B30` | `netaq` 007D4B30 | 225 | [draft](../../src/online/game_session/aq_msg.c#L1168) | Nothing known yet |
-| `func_00820080` | `netaq` 007D2080 | 326 | a new file | Called by process\_received\_messages. Calls disabled\_feature\_query\_zero, draw\_debug\_text\_at\_cursor, unpack\_bundled\_messages |
-| `func_007D5210` | `netaq` 007D5210 | 1,295 | [stubs_f2.c](../../src/online/game_session/stubs_f2.c) | Called by func\_00823050. Calls sprintf, copy\_record\_label\_one\_line, is\_item\_code\_in\_shop |
 
 ## Online: game session, keeping players in step
 
@@ -1217,37 +1215,13 @@ The online lobby: logging in, rooms, chat, mail.
 |---|---|---|---|---|
 | `func_00543040` | `netwk` 00543040 | 2 | a new file | Nothing known yet |
 
-## Online: lobby, accounts and records
-
-Accounts, players' records and results.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_005BCE30` | `netwk` 005B52F0 | 81 | [mail_account_screens.c](../../src/online/lobby/accounts_and_records/mail_account_screens.c) | Called by run\_account\_screens\_frame. Calls CpInetGetStatus, set\_substate5\_with\_val, run\_account\_menu\_step |
-| `func_005BD010` | `netwk` 005B54C0 | 173 | [mail_account_screens.c](../../src/online/lobby/accounts_and_records/mail_account_screens.c) | Called by run\_account\_screens\_frame. Calls fade\_screen\_out, is\_fade\_idle, stop\_music |
-| `func_005AC750` | `netwk` 005A7490 | 179 | [online_results_and_rankings_short.c](../../src/online/lobby/accounts_and_records/online_results_and_rankings_short.c) | Called by run\_room\_entry\_steps. Calls cnLbc\_CheckInFloorOrder, create\_predefined\_modal\_text\_callback, start\_request\_timeout |
-| `func_005B31B0` | `netwk` 005AE350 | 483 | [online_results_and_rankings_short_f2.c](../../src/online/lobby/accounts_and_records/online_results_and_rankings_short_f2.c) | Called by room\_subpage\_dispatcher. Calls memcpy, strcmp, softkbd\_try\_open |
-
 ## Online: lobby, chat
 
 Chat.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `mask_dictionary_terms` | `netwk` 005A3C50 | 117 | [draft](../../src/online/lobby/chat/chat_window.c#L157) | Its name says: mask dictionary terms |
-| `func_005A31F0` | `netwk` 005A31F0 | 171 | [chat_window.c](../../src/online/lobby/chat/chat_window.c) | Called by func\_0054C9F0. Calls PlayerList\_MarkSeen, strcpy, strlen |
-| `func_00594900` | `netwk` 00594900 | 205 | [pl78.c](../../src/online/lobby/chat/pl78.c) | Called by func\_005C9870. Calls flPS2\_Mem\_move16\_16A, convert\_color\_to\_half\_intensity, flPS2psAddQueue |
-| `func_005A3680` | `netwk` 005A3680 | 276 | [chat_window.c](../../src/online/lobby/chat/chat_window.c) | Called by PlazaMenu\_DrawPlayerCounts, service\_room\_ready\_menu, func\_005AFB20. Calls ui\_draw\_set\_size, read\_list\_next\_key, draw\_lobby\_text |
-
-## Online: lobby, friends and mail
-
-Friend lists and messages.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `MailScreen_NextAccount` | `netwk` 005B5130 | 103 | [draft](../../src/online/lobby/friends_and_mail/mail_next.c#L24) | Moves the mail screen on to the next stored account, by why the screen opened: tries the next account, opens the account menu when there is a choice, or ends the screen when none is left |
-| `func_005CC360` | `netwk` 005CC360 | 285 | [message_dialogs_f2.c](../../src/online/lobby/friends_and_mail/message_dialogs_f2.c) | Called by FriendPage\_Run. Calls spawn\_message\_widget\_with\_data, memset, strncpy |
-| `f2_func_005B1E90` | `netwk` 005B1E90 | 377 | [member_list.c](../../src/online/lobby/friends_and_mail/member_list.c) | Called by MemberPage\_Run. Calls Menu\_MoveListCursor, cursor\_nav\_byte, request\_bank12\_sound\_by\_event |
+| `mask_dictionary_terms` | `netwk` 005A3C50 | 117 | [draft](../../src/online/lobby/chat/chat_window.c#L227) | Scans the text for each word in the banned-word list and replaces every match that stands at the start of the text or between the listed separator characters with full-width asterisks |
 
 ## Online: lobby, keyboard
 
@@ -1255,12 +1229,8 @@ The on-screen and USB keyboards.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `palette_ng_sub` | `netwk` 00555080 | 112 | [draft](../../src/online/lobby/keyboard/f_sk_2.c#L59) | about 80 words off: the original keeps the switch value (andi v1) apart from the default value (andi t2) |
-| `roma_ck_sub` | `netwk` 005A1ED0 | 191 | [draft](../../src/online/lobby/keyboard/f_hk_2.c#L550) | Takes the romaji typed just before the cursor and, when it spells a syllable in roma\_tbl, replaces it in the letters typed with that syllable's kana in the form asked for (KBD\_KANA\_\*) |
-| `SoftKeyboard_move` | `netwk` 00552F10 | 278 | [draft](../../src/online/lobby/keyboard/f_sk.c#L786) | Runs the keyboard for one frame: the USB keyboard, then the pad (held: the buttons held; pressed: those newly pressed) |
-| `func_005A5610` | `netwk` 005A04B0 | 379 | [f_hk_2.c](../../src/online/lobby/keyboard/f_hk_2.c) | Called by sk\_cmd\_input. Calls cmd\_kakutei\_all, hk\_shift\_key\_ck, sk\_zenkaku\_ck |
-| `func_005A2680` | `netwk` 005A2680 | 392 | [f_hk_2.c](../../src/online/lobby/keyboard/f_hk_2.c) | Called by func\_00554E60. Calls set\_font\_glyph\_sizes, strlen, sk\_letlenU |
-| `func_00554E60` | `netwk` 005546F0 | 420 | [f_sk_d.c](../../src/online/lobby/keyboard/f_sk_d.c) | Called by draw\_overlay\_pool\_and\_avatars, Browser\_RunKeyboard, run\_settings\_screens. Calls Browser\_EmitSolidRect, SetFilterMode, hk\_cursor\_check |
+| `palette_ng_sub` | `netwk` 00555080 | 112 | [draft](../../src/online/lobby/keyboard/palettes_and_boards.c#L52) | about 80 words off: the original keeps the switch value (andi v1) apart from the default value (andi t2) |
+| `kbd_disp_input` | `netwk` 005A2680 | 392 | [draft](../../src/online/lobby/keyboard/other_keys_and_romaji.c#L703) | Draws the line being typed at (x, y): scrolls it so the cursor stays in view (44 characters wide), masks a password with '\*', then draws the letters not yet converted, or while converting the clauses ... |
 
 ## Online: lobby, menus
 
@@ -1268,45 +1238,8 @@ The lobby's menus and options.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `lookup_grouped_obfuscated_item_label_or_scenario_item_literal` | `netwk` 005947C0 | 77 | [draft](../../src/online/lobby/menus/item_label.c#L30) | The label of item id: a fixed text from 10000 up, else the name found in the label file; 0 when the file is not loaded or has no such item |
-| `NetScreens_LoadTextures` | `netwk` 00594410 | 96 | [draft](../../src/online/lobby/menus/netwk_textures_f2.c#L33) | Loads netwk.tex (D\_005F6C50) into the work memory, unpacks its nine pictures into the resource cache (ids from 0x4000 on) and gives the first seven handles to a and the last two to b |
-| `load_png_texture` | `netwk` 005BD980 | 134 | [front_end_setup_f2.c](../../src/online/lobby/menus/front_end_setup_f2.c) | Its name says: load png texture |
-| `func_005BDBA0` | `netwk` 005BDBA0 | 134 | [front_end_setup_f2.c](../../src/online/lobby/menus/front_end_setup_f2.c) | Called by load\_png\_texture. Calls Pal\_FindFree, flPS2GetPaletteInfoFromContext, flPS2GetSystemMemoryHandle |
-| `run_auxiliary_resource_transition_and_restore_render_callback` | `netwk` 0054A4B0 | 137 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: run auxiliary resource transition and restore render callback |
-| `func_0054AFE0` | `netwk` 0054A270 | 142 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by run\_startup\_step. Calls test\_notice\_priority, start\_request\_timeout, cnLBS\_Answer\_LoginWarningMessage |
-| `func_0054D040` | `netwk` 0054D040 | 163 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls cnLBS\_Get\_RoomLeaveUser, LobbyReq\_ChatData, memcpy |
 | `draw_menu_page_lines` | `netwk` 005935D0 | 177 | [draft](../../src/online/lobby/menus/menu_page_lines.c#L30) | Draws a page's lines |
-| `split_text_into_segments` | `netwk` 0054E8D0 | 186 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L7530) | Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment |
-| `Prim_Tri` | `netwk` 00593D20 | 194 | [draft](../../src/online/lobby/menus/countdown_and_sprites.c#L183) | Draws a flat triangle at the far plane (zMax), x scaled to the screen's width; always 1 |
-| `func_005B01C0` | `netwk` 005B01C0 | 199 | [menu_screens_f2.c](../../src/online/lobby/menus/menu_screens_f2.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, sprintf |
-| `f2_func_00553370` | `netwk` 00553370 | 200 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by SoftKeyboard\_move. Calls sk\_get\_key\_code, cmd\_prev\_bun, cmd\_next\_bun |
-| `f2_func_0054DE90` | `netwk` 0054DE90 | 206 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by bootstrap\_callback\_registry\_and\_local\_identity\_request. Calls memset, memcpy, get\_session\_status\_code |
-| `enumerate_select_and_submit_configuration_identity_records_candidate` | `netwk` 0054A6E0 | 222 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: enumerate select and submit configuration identity records |
-| `func_00566820` | `netwk` 00566980 | 230 | [draft](../../src/online/lobby/menus/quit_input.c#L35) | Takes the confirm, cancel and direction input of the quit menu; a held direction repeats every 8th frame |
-| `bootstrap_callback_registry_and_local_identity_request` | `netwk` 00549C70 | 249 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: bootstrap callback registry and local identity request |
-| `func_0054C3B0` | `netwk` 0054C3B0 | 340 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, draw\_lobby\_text |
 | `func_005CDE80` | `netwk` 005CDE80 | 559 | [screen_widgets_f2.c](../../src/online/lobby/menus/screen_widgets_f2.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, draw\_lobby\_text |
-| `func_005B8390` | `netwk` 005B8390 | 575 | [screen_widgets_f2.c](../../src/online/lobby/menus/screen_widgets_f2.c) | Calls Widget\_DrawTitle, ui\_draw\_set\_color, ui\_draw\_set\_size |
-| `func_005511B0` | `netwk` 005505B0 | 991 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls widget\_channel\_matches, MsgPage\_DrawCentred, ui\_draw\_set\_color |
-
-## Online: lobby, network settings
-
-Setting up the network connection.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_00591AE0` | `netwk` 00591540 | 72 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by func\_0058E630. Calls Sprite2D\_DrawTexRectScreen |
-| `offer_stored_settings` | `netwk` 005C0750 | 134 | [draft](../../src/online/lobby/network_settings/settings_list.c#L104) | Looks on the memory card for the settings used last time and, when found, applies them without asking and waits for confirm; returns 1 then |
-| `draw_sprites` | `netwk` 005C4D40 | 156 | [draft](../../src/online/lobby/network_settings/settings_drawing.c#L1480) | Draws count sprites moved by x and y in one colour, mirroring each one's picture as its flip asks |
-| `func_0058D6A0` | `netwk` 0058D6A0 | 190 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by draw\_net\_screens. Calls memset, sprintf, Text\_WidenToDoubleByte |
-| `run_net_start_menu` | `netwk` 0058AE90 | 214 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | As in the other game: The network start screen's three-way menu: opens once the screens are ready, moves the cursor up and down over the entries that are on (the second needs the network to have been ... |
-| `func_00596360` | `netwk` 00592EE0 | 258 | [network_text.c](../../src/online/lobby/network_settings/network_text.c) | Called by draw\_help\_page, draw\_short\_help\_page. Calls strchr, memset, ncm\_char\_length |
-| `draw_net_screens` | `netwk` 0058E0C0 | 322 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Its name says: draw net screens |
-| `func_0058B1F0` | `netwk` 0058B1F0 | 326 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by func\_005C99F0. Calls Ncm\_spr\_TITLE\_set, Ncm\_mssage\_disp\_req, close\_net\_screens\_when\_ready |
-| `func_0058BA80` | `netwk` 0058BA80 | 370 | [network_screens_f2.c](../../src/online/lobby/network_settings/network_screens_f2.c) | Called by func\_005C99F0. Calls net\_screens\_start\_stop, Net\_setBGcolor, Net\_fade\_kill |
-| `func_0058C250` | `netwk` 0058C250 | 1,095 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by run\_auxiliary\_resource\_transition\_and\_restore\_render\_callback. Calls reset\_net\_screens, Net\_work\_init\_all, Net\_setBGcolor |
-| `yn_netcnf_menu_move` | `netwk` 005C0970 | 1,307 | [draft](../../src/online/lobby/network_settings/settings_menu_steps.c#L308) | One frame of the settings list screen |
-| `func_0058E630` | `netwk` 0058E630 | 3,012 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by draw\_net\_screens. Calls use\_net\_picture, memset, memcpy |
 
 ## Online: lobby, rooms and floors
 
@@ -1314,32 +1247,8 @@ Choosing an area and a room, and waiting in it.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `func_005A8B70` | `netwk` 005A8B70 | 38 | [character_choice_f2.c](../../src/online/lobby/rooms_and_floors/character_choice_f2.c) | Called by func\_005AD980. Calls input\_pressed, wrap\_index\_mod, CharChoice\_IsTaken |
 | `RoomSlots_Build` | `netwk` 005D3B70 | 62 | [draft](../../src/online/lobby/rooms_and_floors/room_slots_f2.c#L122) | Opens the room screen's three slot widgets and then its two count widgets, once per visit |
-| `RoomSearch_UpdateRanges` | `netwk` 005A7F50 | 68 | [draft](../../src/online/lobby/rooms_and_floors/arealist.c#L16) | Sets each list's range from its length, then lets the chosen place of each list narrow the range and place of the lists it links to |
-| `RoomSearch_StepChoice` | `netwk` 005A8060 | 68 | [draft](../../src/online/lobby/rooms_and_floors/arealist.c#L67) | Moves the cursor of list n one place left or right, keeping it between its range's ends |
-| `CharChoice_Build` | `netwk` 005AC570 | 107 | [draft](../../src/online/lobby/rooms_and_floors/character_choice_f2.c#L117) | As in the other game: Lists the characters a player can pick for a room: the eight characters, each followed by its unlocked costumes (up to two), then the unlocked extra characters |
-| `func_005A5EC0` | `netwk` 005A5EC0 | 169 | [plaza_and_lobby_lists_f2.c](../../src/online/lobby/rooms_and_floors/plaza_and_lobby_lists_f2.c) | Called by PlazaMenu\_Run. Calls softkbd\_try\_open, run\_chat\_line, input\_pressed |
-| `animate_pulsing_arrows_beside_active_room_configuration_value` | `netwk` 005AB8C0 | 198 | [room_list_and_entry_widgets.c](../../src/online/lobby/rooms_and_floors/room_list_and_entry_widgets.c) | Its name says: animate pulsing arrows beside active room configuration value |
-| `func_005ADDF0` | `netwk` 005A8C40 | 207 | [room_join_and_create_steps.c](../../src/online/lobby/rooms_and_floors/room_join_and_create_steps.c) | Called by dispatch\_room\_join\_frontend\_seven\_phases. Calls guard\_selected\_room\_status, cnLbc\_CheckInFloorOrder, create\_overlay\_layout\_lists |
-| `func_005D0330` | `netwk` 005C7C20 | 226 | [draft](../../src/online/lobby/rooms_and_floors/game_start.c#L666) | Draws the selected player's name, id, ranks and counts at the slot's positions |
-| `func_005D2140` | `netwk` 005D2140 | 264 | [room_entry_f2.c](../../src/online/lobby/rooms_and_floors/room_entry_f2.c) | Called by RoomEntry\_Run. Calls start\_request\_timeout, cnLbc\_CheckInFloorOrder, cnLBS\_RoomCreate |
-| `func_005AFB20` | `netwk` 005AFB20 | 273 | [joined_room_screens.c](../../src/online/lobby/rooms_and_floors/joined_room_screens.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, cnLbc\_CheckInFloorOrder |
-| `draw_room_browser_rows_status_details_and_selection_highlight` | `netwk` 005A9DF0 | 298 | [room_list_and_entry_widgets.c](../../src/online/lobby/rooms_and_floors/room_list_and_entry_widgets.c) | Its name says: draw room browser rows status details and selection highlight |
-| `func_005AD3A0` | `netwk` 005AD3A0 | 302 | [joined_room_screens.c](../../src/online/lobby/rooms_and_floors/joined_room_screens.c) | Called by func\_005B2040. Calls cursor\_nav\_byte, input\_pressed, request\_bank12\_sound\_by\_event |
-| `func_005ABC60` | `netwk` 005ABC60 | 466 | [room_list_and_entry_widgets.c](../../src/online/lobby/rooms_and_floors/room_list_and_entry_widgets.c) | Calls release\_overlay\_callback\_record, resolve\_profile\_record\_name, ui\_draw\_set\_size |
-| `func_005B05D0` | `netwk` 005B05D0 | 1,037 | [joined_room_screens.c](../../src/online/lobby/rooms_and_floors/joined_room_screens.c) | Called by func\_005B2040, func\_005B31B0. Calls sprintf, emit\_display\_list\_line, memset |
-
-## Online: lobby, talking to the server
-
-The messages to and from the lobby server.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_00557500` | `netwk` 00556E90 | 128 | [the other game's C](../../src/online/lobby/talking_to_the_server/lobby_record.c#L63) | Copies the player's record, as cnLBS\_Read\_PersonalRecord asked for it, into table: the number of entries, each entry's two parts (kind, values and state), then the players listed under each entry's ... |
-| `func_005BF8E0` | `netwk` 005B7FE0 | 187 | [the other game's C](../../src/online/lobby/talking_to_the_server/front_end_menu_screen.c#L102) | The menu screen's second step: moves the cursor; confirming takes the entry and goes on, cancelling returns -2 |
-| `func_005C99F0` | `netwk` 005C99F0 | 380 | [cnf_work_f2.c](../../src/online/lobby/talking_to_the_server/cnf_work_f2.c) | Called by func\_005C97B0. Calls run\_net\_start\_menu, run\_join\_yes\_no, set\_active\_font\_render\_flag |
-| `func_005CADF0` | `netwk` 005CADF0 | 649 | [cnf_work_f2.c](../../src/online/lobby/talking_to_the_server/cnf_work_f2.c) | Called by func\_005CAD30. Calls McActSave0Set, McActResult, McActCheckSet |
+| `RoomSearch_StepChoice` | `netwk` 005A8060 | 68 | [draft](../../src/online/lobby/rooms_and_floors/arealist.c#L60) | Moves the cursor of list n one place left or right, keeping it between its range's ends |
 
 ## Online: lobby, web pages
 
@@ -1347,53 +1256,7 @@ The small web browser that shows the lobby's pages.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `func_0056B5B0` | `netwk` 0056C660 | 79 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by func\_0056A2F0 |
-| `Browser_ColorSlot` | `netwk` 005633F0 | 80 | [draft](../../src/online/lobby/web_pages/drawing/text_colours.c#L28) | The browser's text colour as a palette slot: finds the one already made for color (0 means 1) and flag, else makes one in a free slot (2 to 15); 1 if none is free |
-| `Page_DrawTextLine` | `netwk` 00575450 | 108 | [draft](../../src/online/lobby/web_pages/drawing/one_line_of_text.c#L32) | Draws one line of text at (x, y) in half the brightness of the colour (0xAARRGGBB; the alpha is replaced), at the given size |
-| `MoveAndTransSet` | `netwk` 00563140 | 128 | [draft](../../src/online/lobby/web_pages/drawing/queueing_the_passes.c#L38) | Each frame: sets the background colour (the page's own, or black while a dialog or fade has the screen) and queues the browser's draw layers in order: background, page objects, scroll bars and title, ... |
-| `func_00568010` | `netwk` 00568010 | 133 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by func\_00568230. Calls play\_cursor\_sound |
-| `func_005678E0` | `netwk` 005678E0 | 136 | [dialog_steps.c](../../src/online/lobby/web_pages/dialogs/dialog_steps.c) | Calls strcmp, List\_MoveCursor, play\_confirm\_sound |
-| `func_00567DD0` | `netwk` 00567DD0 | 141 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by func\_00568230. Calls play\_cursor\_sound |
-| `Browser_WaitForPage` | `netwk` 00562270 | 142 | [draft](../../src/online/lobby/web_pages/browser_steps/waiting_for_the_page.c#L41) | One frame of waiting for the requested page: asks CheckHTMLSource what has arrived and acts on its answer |
-| `func_0056C450` | `netwk` 0056D500 | 156 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by lay\_out\_arrived\_page, retry\_page\_load. Calls strncmp, clear\_form\_query, strcmp |
-| `Page_PointAt` | `netwk` 00569E30 | 160 | [draft](../../src/online/lobby/web_pages/input_and_focus/item_under_the_pointer.c#L17) | Puts the focus on the page item under the pointer; over a scroll bar or over no item the focus stays as it was |
-| `Page_DrawFocus` | `netwk` 0057BD70 | 167 | [draft](../../src/online/lobby/web_pages/input_and_focus/drawing_the_focus.c#L36) | Marks the focused item: a button gets its skin piece, anything else a blinking frame cut off at the foot |
-| `decode_png_rows_to_padded_rgb_alpha_or_eight_bit_indices` | `netwk` 005BD670 | 175 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Its name says: decode png rows to padded rgb alpha or eight bit indices |
-| `DlgBox_Draw` | `netwk` 00574EF0 | 179 | [the other game's C](../../src/online/lobby/web_pages/drawing/windows_and_scroll_bars.c#L143) | File 2 has a different copy of this function that is not matched yet |
-| `Portal_ShowErrorPage` | `netwk` 0056DD90 | 182 | [the other game's C](../../src/online/lobby/web_pages/dialogs/signin_error.c#L52) | Turns the sign-in error code into an error page and makes it the next page: returns 1 when it did, 0 when the page is a session or account data page (it leaves those alone), -1 when there is no code ... |
-| `func_0057C8D0` | `netwk` 0057C8D0 | 185 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Called by DlgBox\_Draw. Calls drawDialogMenu, PageTex\_Get, Prim\_DrawSprite |
-| `png_decode_idat` | `netwk` 005BCB80 | 192 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Its name says: png decode idat |
-| `CheckHTMLSource` | `netwk` 00565200 | 195 | [text_colours.c](../../src/online/lobby/web_pages/drawing/text_colours.c) | Its name says: CheckHTMLSource |
-| `CheckAllImages` | `netwk` 00565640 | 220 | [asking_for_page_images.c](../../src/online/lobby/web_pages/pictures/asking_for_page_images.c) | Its name says: CheckAllImages |
-| `DlgVScroll_Draw` | `netwk` 00572CC0 | 231 | [draft](../../src/online/lobby/web_pages/drawing/windows_and_scroll_bars.c#L202) | Draws the vertical scroll bar: its two arrows, its track and, when the page can scroll, its thumb |
-| `Browser_Start` | `netwk` 00560E40 | 239 | [the other game's C](../../src/online/lobby/web_pages/browser_steps/starting.c#L45) | Clears the browser's work and loads its first pictures |
-| `Layout_SpreadColumns` | `netwk` 005887C0 | 242 | [draft](../../src/online/lobby/web_pages/page_layout/cell_widths.c#L331) | MH2's Layout\_SpreadColumns: gives a table's spare width to its columns by their widest and narrowest content |
-| `Page_ScrollToItem` | `netwk` 00567370 | 244 | [draft](../../src/online/lobby/web_pages/input_and_focus/moving_the_focus.c#L20) | Draft: two instructions long, 167 of 244 words differ; the float to int scroll steps are written differently |
-| `lay_out_arrived_page` | `netwk` 005627D0 | 245 | [draft](../../src/online/lobby/web_pages/browser_steps/page_has_arrived.c#L26) | Takes the fetch result, then lays the new page out and scrolls to the anchor its address named |
-| `func_00568600` | `netwk` 005690D0 | 254 | [back_forward_and_reload.c](../../src/online/lobby/web_pages/input_and_focus/back_forward_and_reload.c) | Called by func\_00566160. Calls ScrollXY |
-| `func_0057C4C0` | `netwk` 0057C4C0 | 258 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Called by DlgBox\_Draw. Calls drawDialogMenu, PageTex\_Get, Prim\_DrawSprite |
-| `func_0057CBC0` | `netwk` 0057CBC0 | 273 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Called by DlgBox\_Draw. Calls drawDialogMenu, PageTex\_Get, Prim\_DrawSprite |
-| `func_0057C010` | `netwk` 0057C010 | 299 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Called by DlgBox\_Draw. Calls drawDialogMenu, Draw\_RectClipped, BsStrtblGet |
-| `Html_Csv` | `netwk` 0057E460 | 331 | [list_cursor_and_entries.c](../../src/online/lobby/web_pages/input_and_focus/list_cursor_and_entries.c) | Its name says: Html Csv |
-| `Page_TileImage` | `netwk` 0057D620 | 337 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Its name says: Page TileImage |
-| `DlgInput_Draw` | `netwk` 00573DD0 | 352 | [bars_menu_and_pointer.c](../../src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c) | Its name says: DlgInput Draw |
-| `func_0056ED60` | `netwk` 0056FE00 | 379 | [request_queue.c](../../src/online/lobby/web_pages/loading_and_cache/request_queue.c) | Called by wait\_for\_post\_answer, wait\_for\_last\_post\_answer, wait\_for\_answer\_then\_show\_error. Calls strncmp, bs\_route\_commit, ImgCache\_MakeTexture |
-| `Dialog_ChoiceStep` | `netwk` 00566D60 | 382 | [dialog_steps.c](../../src/online/lobby/web_pages/dialogs/dialog_steps.c) | Its name says: Dialog ChoiceStep |
-| `func_0057D010` | `netwk` 0057D010 | 388 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Called by DlgBox\_Draw. Calls strcmp, drawDialogMenu, PageTex\_Get |
-| `func_00568A00` | `netwk` 005694D0 | 406 | [back_forward_and_reload.c](../../src/online/lobby/web_pages/input_and_focus/back_forward_and_reload.c) | Called by func\_00566160 |
-| `draw_page_frame_and_fade` | `netwk` 00579690 | 413 | [the other game's C](../../src/online/lobby/web_pages/drawing/border_and_fade.c#L25) | Draws the frame around the page: plain borders, or the title bar and its buttons, then any fade |
-| `parse_png_chunks_and_construct_padded_image_descriptor` | `netwk` 005BCFE0 | 419 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Its name says: parse png chunks and construct padded image descriptor |
-| `func_00566160` | `netwk` 00566160 | 497 | [scrolling_and_pointer.c](../../src/online/lobby/web_pages/input_and_focus/scrolling_and_pointer.c) | Calls Page\_Clamp, play\_confirm\_sound, BsRouteReloadCheck |
-| `DlgPointer_Draw` | `netwk` 00574480 | 500 | [bars_menu_and_pointer.c](../../src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c) | Its name says: DlgPointer Draw |
-| `func_0056BBF0` | `netwk` 0056BBF0 | 668 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by func\_0056A2F0. Calls strlen, memcmp, strstr |
-| `Page_DrawObj` | `netwk` 0057A550 | 689 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Its name says: Page DrawObj |
-| `func_0056A2F0` | `netwk` 0056A2F0 | 790 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by func\_00566160. Calls check\_pointer\_move\_allowed, play\_confirm\_sound, Browser\_OpenKeyboard |
-| `func_0056AF50` | `netwk` 0056AF50 | 806 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by func\_0056A2F0. Calls move\_page\_by\_pad, play\_confirm\_sound |
-| `func_00568230` | `netwk` 00568230 | 841 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by func\_00566160. Calls sinf, cosf, close\_open\_select\_list |
-| `Page_DrawDropList` | `netwk` 0057B020 | 850 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Its name says: Page DrawDropList |
-| `func_0056C7A0` | `netwk` 0056C7A0 | 855 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by func\_0056A2F0. Calls SetNextURL, Browser\_ResetToModeOne, memset |
-| `draw_browser_atlas_skin_piece_or_composite_by_selector` | `netwk` 00577E00 | 901 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Its name says: draw browser atlas skin piece or composite by selector |
-| `AppendWork` | `netwk` 00563530 | 1,842 | [text_colours.c](../../src/online/lobby/web_pages/drawing/text_colours.c) | Its name says: AppendWork |
+| `DlgPointer_Draw` | `netwk` 00574480 | 500 | [draft](../../src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c#L431) | Draws the pointer, or the focus |
 
 ## Offline mode
 
@@ -1443,38 +1306,19 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `sceNetcnfifDataInit` | `netwk` 005C6818 | 29 | [func_001A7420.c](../../libraries/sony/libkernl/copy_in_netwk/func_001A7420.c) | Its name says: sceNetcnfifDataInit |
-| `shift_temp` | `netwk` 0059A090 | 68 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L1270) | Moves a record out of the temporary page that is being replaced into the new page's free space |
+| `shift_temp` | `netwk` 0059A090 | 68 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L1438) | Moves a record out of the temporary page that is being replaced into the new page's free space |
 | `set_synref` | `netwk` 00596E90 | 71 | [draft](../../libraries/access/ask_kana_kanji/synref.c#L21) | Collects the dictionary record's entries into the reference list, without repeats and at most 32, keeping the longest reading length in \*longest |
-| `srch_pword` | `netwk` 0059B690 | 74 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L757) | Finds the word of the prefix table that the typed kana start with, searching the entries for the first kana from the last; \*hit gets the longest part that matched |
-| `func_0059BD30` | `netwk` 00596A60 | 124 | [draft](../../libraries/access/ask_kana_kanji/synonym.c#L54) | Fills result with the synonyms of the first len bytes of key: 1 when there are some, 0 when there are none, 2 on a read error and -3 with no dictionary |
 | `setu_end` | `netwk` 005966F0 | 131 | [draft](../../libraries/access/ask_kana_kanji/imef.c#L635) | MH1's setu\_end: a character code (a0) is tested against lists of codes, with the kind byte flag deciding the answer |
-| `inflate_trees_dynamic` | `netwk` 005BBEF0 | 133 | [draft](../../libraries/open_source/zlib/inflate.c#L762) | inflate\_trees\_dynamic: the literal/length and distance trees of a dynamic block |
 | `func_0059A980` | `netwk` 005956B0 | 182 | [draft](../../libraries/access/ask_kana_kanji/kana_reset.c#L90) | Clears the engine's state, work buffers and dictionary tables before it is set up |
-| `huft_build` | `netwk` 005BB8B0 | 329 | [inflate.c](../../libraries/open_source/zlib/inflate.c) | Its name says: huft build |
-| `func_0059FDA0` | `netwk` 0059AAD0 | 332 | [ime_nm.c](../../libraries/access/ask_kana_kanji/ime_nm.c) | Called by henkan. Calls is\_num, is\_alpha, is\_alphanum |
+| `func_0059FDA0` | `netwk` 0059AAD0 | 332 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L1050) | Finds the words that can start at character pos of the reading (up to end): a run of digits or letters, a bracket or a half-width character is a word of its own class; plain kana or katakana runs, ... |
 
 ## Libraries: secure web library
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_006AF040` | `nethttp` 006AF040 | 2 | a new file | Nothing known yet |
-| `MD5_Transform` | `nethttp` 006D73B8 | 64 | [draft](../../libraries/rsa/sslc/crypto/md5/run6_so_md5_digest.c#L112) | Hashes one 64 byte block given as bytes |
-| `sceHTTPParseAuthInfo` | `nethttp` 006B7E88 | 70 | [draft](../../libraries/sony/libhttp/scehttpauth_parse.c#L123) | The first Authentication-Info or Proxy-Authenticate-Info header of resp as a structure, or 0 |
-| `hashed_recv` | `nethttp` 006B0BF0 | 102 | [scehttp.c](../../libraries/sony/libhttp/scehttp.c) | Its name says: hashed recv |
-| `bn_div_words` | `nethttp` 006C8E90 | 119 | [func_00BA8FA8.c](../../libraries/rsa/sslc/func_00BA8FA8.c) | Its name says: bn div words |
-| `open_connection` | `nethttp` 006B4158 | 172 | [http_connect.c](../../libraries/sony/libhttp/http_connect.c) | Its name says: open connection |
-| `scefd_ctrl` | `nethttp` 006C9740 | 178 | [func_00BA9810.c](../../libraries/rsa/sslc/func_00BA9810.c) | Its name says: scefd ctrl |
-| `BN_bnme_set` | `nethttp` 006C6D60 | 184 | [bn_bnme.c](../../libraries/rsa/rcom/bn_bnme.c) | Its name says: BN bnme set |
-| `read_headers` | `nethttp` 006B0620 | 196 | [scehttp_headers.c](../../libraries/sony/libhttp/scehttp_headers.c) | Its name says: read headers |
-| `md5_block_small` | `nethttp` 006D6E88 | 221 | [draft](../../libraries/rsa/sslc/crypto/md5/run6_so_md5_digest.c#L137) | The 64 steps of MD5 over one block, with the constants and message order from tables |
-| `lfree` | `nethttp` 006B9F00 | 262 | [scehttp_mem.c](../../libraries/sony/libhttp/scehttp_mem.c) | Its name says: lfree |
-| `parsei` | `nethttp` 006B73F0 | 310 | [http_vectors.c](../../libraries/sony/libhttp/http_vectors.c) | Its name says: parsei |
-| `sha1_block` | `nethttp` 006F45F0 | 328 | [func_00BD5818.c](../../libraries/rsa/sslc/func_00BD5818.c) | Its name says: sha1 block |
-| `verify_cert_expiration` | `nethttp` 006BBE10 | 350 | [scehttps_https_ssl_setup.c](../../libraries/sony/libhttp/scehttps_https_ssl_setup.c) | Its name says: verify cert expiration |
+| `parsei` | `nethttp` 006B73F0 | 310 | [draft](../../libraries/sony/libhttp/scehttpauth.c#L616) | Parses the parameters of an Authentication-Info header (nextnonce, cnonce, rspauth, qop, nc) |
 | `SHA1_Update` | `nethttp` 006F3F18 | 369 | [func_00BD5818.c](../../libraries/rsa/sslc/func_00BD5818.c) | Its name says: SHA1 Update |
-| `BN_div` | `nethttp` 006C3630 | 418 | [func_00BA3648.c](../../libraries/rsa/sslc/func_00BA3648.c) | Its name says: BN div |
-| `parse` | `nethttp` 006B6D10 | 440 | [http_vectors.c](../../libraries/sony/libhttp/http_vectors.c) | Its name says: parse |
-| `read_response` | `nethttp` 006B0D88 | 974 | [scehttp.c](../../libraries/sony/libhttp/scehttp.c) | Its name says: read response |
+| `read_response` | `nethttp` 006B0D88 | 974 | [draft](../../libraries/sony/libhttp/scehttp.c#L688) | Reads the response: the status line and headers, Connection and Keep-Alive, then the body with a known length, up to the close, or chunked (handing each chunk to chunk\_cb) |
 
 Made by `tools/todo.py`.

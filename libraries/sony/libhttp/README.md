@@ -27,7 +27,7 @@ Built into NETHTTP.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 | [func_00C09670.c](func_00C09670.c) | Both games | `open_thread` |
 | [http_access.c](http_access.c) | Both games | `lap_start`, `laptime`, `io_interrupted`, `io_aborted`, `sceHTTPGetResponse` and 2 more |
 | [http_client.c](http_client.c) | Both games | `sceHTTPCreate`, `hashed_send`, `transaction`, `sceHTTPRequest`, `readline` |
-| [http_connect.c](http_connect.c) | Both games | `connect_proxy`, `http_open` |
+| [http_connect.c](http_connect.c) | Both games | `connect_proxy`, `open_connection`, `http_open` |
 | [http_date_to_time.c](http_date_to_time.c) | Both games | `sceHTTPLibDateToTime` |
 | [http_get_option.c](http_get_option.c) | Both games | `sceHTTPGetOption` |
 | [http_gettime.c](http_gettime.c) | Both games | `sceHTTPLibGetTime` |
@@ -43,17 +43,17 @@ Built into NETHTTP.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 | [obj_001504F0.gcc.c](obj_001504F0.gcc.c) | Both games | `sceHTTPLibInitIO` |
 | [obj_001504F0.gcc_1.c](obj_001504F0.gcc_1.c) | Both games | `sceHTTPLibTerminateIO` |
 | [scebase64.c](scebase64.c) | Both games | `sceBASE64Encoder`, `sceBASE64LineDecoder` |
-| [scehttp.c](scehttp.c) | Both games | `istoken`, `sceHTTPLibSkipToken`, `sceHTTPLibSkipWS`, `delete_auto_headers`, `send_request` and 9 more |
+| [scehttp.c](scehttp.c) | Both games | `istoken`, `sceHTTPLibSkipToken`, `sceHTTPLibSkipWS`, `delete_auto_headers`, `send_request` and 12 more |
 | [scehttp_assemble.c](scehttp_assemble.c) | Both games | `assemble_request` |
 | [scehttp_cleanup_response.c](scehttp_cleanup_response.c) | Both games | `cleanup_response` |
 | [scehttp_headers.c](scehttp_headers.c) | Both games | `prepare_headers`, `get_content_length` |
 | [scehttp_http_line_accum.c](scehttp_http_line_accum.c) | Both games | `getline` |
 | [scehttp_http_status_has_no_body.c](scehttp_http_status_has_no_body.c) | Both games | `must_without_content` |
 | [scehttp_http_status_is_redirect.c](scehttp_http_status_is_redirect.c) | Both games | `check_state` |
-| [scehttp_mem.c](scehttp_mem.c) | Both games | `xcalloc`, `pool_init`, `sceHTTPInitMemory`, `pool_malloc`, `pool_realloc` and 7 more |
-| [scehttpauth.c](scehttpauth.c) | Both games | `cvthex`, `digest_skey`, `digest_entity`, `digest_response`, `addlist` and 4 more |
+| [scehttp_mem.c](scehttp_mem.c) | Both games | `xcalloc`, `pool_init`, `sceHTTPInitMemory`, `pool_malloc`, `pool_realloc` and 8 more |
+| [scehttpauth.c](scehttpauth.c) | Both games | `cvthex`, `digest_skey`, `digest_entity`, `digest_response`, `addlist` and 7 more |
 | [scehttpauth_basic.c](scehttpauth_basic.c) | Both games | `sceHTTPSetBasicAuth` |
-| [scehttpauth_parse.c](scehttpauth_parse.c) | Both games | `sceHTTPParseAuth`, `sceHTTPVerifyAuthInfo` |
+| [scehttpauth_parse.c](scehttpauth_parse.c) | Both games | `sceHTTPParseAuth`, `sceHTTPParseAuthInfo`, `sceHTTPVerifyAuthInfo` |
 | [scehttpauth_setdigest.c](scehttpauth_setdigest.c) | Both games | `sceHTTPSetDigestAuth` |
 | [scehttpdate.c](scehttpdate.c) | Both games | `digit2`, `digit4`, `maketime` |
 | [scehttpdate_http_parse_month.c](scehttpdate_http_parse_month.c) | Both games | `month3` |
@@ -66,7 +66,7 @@ Built into NETHTTP.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 | [scehttpredirect_free.c](scehttpredirect_free.c) | Both games | `sceHTTPFreeLocations` |
 | [scehttpredirect_parse.c](scehttpredirect_parse.c) | Both games | `sceHTTPParseLocations` |
 | [scehttps.c](scehttps.c) | Both games | `ssl_info_cb`, `https_alert_cb`, `bio_dump_cb`, `sceHTTPSTerminate` |
-| [scehttps_https_ssl_setup.c](scehttps_https_ssl_setup.c) | Both games | `https_init_common`, `create_cert_time`, `signal_output`, `print_cert_info`, `print_name_info` |
+| [scehttps_https_ssl_setup.c](scehttps_https_ssl_setup.c) | Both games | `https_init_common`, `create_cert_time`, `verify_cert_expiration`, `signal_output`, `print_cert_info` and 1 more |
 | [scehttps_open.c](scehttps_open.c) | Both games | `sceHTTPSOpen` |
 | [scehttps_scehttpsinit.c](scehttps_scehttpsinit.c) | Both games | `sceHTTPSInit`, `sceHTTPSInitCertFromMemory` |
 | [scehttps_verify.c](scehttps_verify.c) | Both games | `ssl_verify_cb` |

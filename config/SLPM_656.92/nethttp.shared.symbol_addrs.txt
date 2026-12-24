@@ -2244,6 +2244,7 @@ BsMemAlloc = 0x00575F10;
 BsMemFree = 0x00575FE0;
 BsMemRealloc = 0x00576050;
 BsUrlCopy_SS = 0x005763B0;
+// src: BEHAVIOUR clears the browser's base URL scratch buffer
 clear_browser_base_url_scratch_buffer = 0x00576430;
 BsUrlParse = 0x00576930;
 BsUrlSchemeGet = 0x00576D50;
@@ -2260,3 +2261,4 @@ D_0062EB70 = 0x0062E758;
 D_0068B534 = 0x00672254;
 D_0068B535 = 0x00672255;
 D_0068B538 = 0x00672258;
+gBrowserWork = 0x0024B358;

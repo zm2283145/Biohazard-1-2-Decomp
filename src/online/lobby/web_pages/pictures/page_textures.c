@@ -10,69 +10,68 @@
 #include "capcom/nethttp.h"
 #include "netwk_browser.h"
 #include "capcom/html.h"
+#include "netwk_ext_decls.h"
+#include "netwk_lobby_screens.h"
+#include "ui_page_cb.h"
+#include "page_textures_decls.h"
 
-void rescache2_release_by_handle(s32);
-extern s32 gOptionsWorkMemory[];            /* the loading buffer */
 s32 gfx_decode_image_dispatch(char *name, s32 work, s32 format, s32 d);
 void rescache_alloc_load_variantA(s32 id, s32 work);
 void rescache_alloc_load_variantB(s32 id, s32 work);
-u32 rescache_lookup_current(s32 id);
-/* the static pictures' names */
-extern char gPathNowConnecting[], gPathNowConnectingB[], gPathBrowserSkin[], gPathBrowserFocus[], gPathBrowserFrame[];
 
 #pragma push
 /* match: the function below comes out at optimisation level 4 only. */
 #pragma optimization_level 4
 /* Releases the cached textures the page holds.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void release_page_textures(void) {
     s32 i;
 
-    for (i = 0; i < D_0023C08C->pageTexCount; i++) {
-        if (D_0023C08C->pageTex[i] != 0) {
-            rescache2_release_by_handle(D_0023C08C->pageTex[i]);
-            D_0023C08C->pageTex[i] = 0;
+    for (i = 0; i < gBrowserWork->pageTexCount; i++) {
+        if (gBrowserWork->pageTex[i] != 0) {
+            rescache2_release_by_handle(gBrowserWork->pageTex[i]);
+            gBrowserWork->pageTex[i] = 0;
         }
     }
-    D_0023C08C->pageTexCount = 0;
+    gBrowserWork->pageTexCount = 0;
 }
 
 #pragma pop
 
 /* Page texture i, or -1 when there is no such one.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 u32 PageTex_Get(s8 i) {
-    if (i < 0 || D_0023C08C->pageTexCount <= i) {
+    if (i < 0 || gBrowserWork->pageTexCount <= i) {
         return -1;
     }
-    return D_0023C08C->pageTex[i];
+    return gBrowserWork->pageTex[i];
 }
 
 /* Decodes the picture name into the work buffer and files it as the next page texture (up to 0x80), kind 0 or 1.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void PageTex_Add(char *name, s32 kind) {
     s32 work;
     u32 tex;
 
-    if (D_0023C08C->pageTexCount != 0x80) {
+    if (gBrowserWork->pageTexCount != 0x80) {
         work = gOptionsWorkMemory[0];
         gfx_decode_image_dispatch(name, work, 0x10001, 0);
         switch (kind) {
         case 0:
-            rescache_alloc_load_variantA(D_0023C08C->pageTexCount + 0x5000, work);
+            rescache_alloc_load_variantA(gBrowserWork->pageTexCount + 0x5000, work);
             break;
         case 1:
-            rescache_alloc_load_variantB(D_0023C08C->pageTexCount + 0x5000, work);
+            rescache_alloc_load_variantB(gBrowserWork->pageTexCount + 0x5000, work);
             break;
         }
-        tex = rescache_lookup_current(D_0023C08C->pageTexCount + 0x5000);
-        D_0023C08C->pageTex[D_0023C08C->pageTexCount] = tex;
-        D_0023C08C->pageTexCount++;
+        tex = rescache_lookup_current(gBrowserWork->pageTexCount + 0x5000);
+        gBrowserWork->pageTex[gBrowserWork->pageTexCount] = tex;
+        gBrowserWork->pageTexCount++;
     }
 }
 
 /* Loads the browser's own pictures: the pair every page needs (mode 1 or 2), or one of the two further sets.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void load_browser_static_graphics(s32 mode) {
     switch (mode) {
     case 1:

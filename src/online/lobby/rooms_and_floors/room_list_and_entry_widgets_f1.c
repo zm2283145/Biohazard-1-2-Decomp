@@ -10,7 +10,7 @@
 
 /* Builds the widgets of a front end screen kind from its table (picture, place, task) and adds the screen's header.
    File 1 only. */
-void func_005AAA10(s8 kind) {
+void Screen_BuildKindWidgets(s8 kind) {
     NetRowDef *d;
     NetWidget *o;
 
@@ -106,7 +106,7 @@ void func_005AB9D0(u8 *w) {
         o->task = func_005ABAB0;
     }
     spawn_menu_widgets_from_table(1, 0, w + NFU(0x8D6), 3);
-    func_0054F080(4, 2, w + NFU(0x8D6));
+    Caption_Spawn(4, 2, w + NFU(0x8D6));
     func_005AB360();
     spawn_room_header_widget(5);
     alloc_chat_row_marker_cbs(0);
@@ -148,7 +148,7 @@ void func_005ABAB0(NetWidget *o) {
             draw_lobby_text(line[1].x, line[1].y, line[1].align, buf);
             func_005A8650(0);
         } else if ((u8)(s32)kind == 1) {
-            if (D_0062E777[0] != 0) {
+            if (gChatFocus[0] != 0) {
                 o->drawn = 0;
             } else {
                 o->drawn = 1;

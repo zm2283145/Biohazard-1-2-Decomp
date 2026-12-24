@@ -11,28 +11,29 @@
 #include "capcom/lobby_globals.h"
 #include "capcom/nethttp.h"
 #include "netwk_browser.h"
+#include "collection_f2.h"
 
-void *memset(void *dst, s32 c, u32 n);
 
 /* Strings the browser's work objects into the free list.
-   Both games. */
-void link_browser_free_node_pool(void) {
+   File 1 JP/US + File 2 only. */
+void BrowserWork_InitFreeList(void) {
     NetBsWork *w;
     s32 i;
 
-    D_0023C08C->freeWorks = D_0023C08C->works;
-    w = D_0023C08C->works;
+    gBrowserWork->freeWorks = gBrowserWork->works;
+    w = gBrowserWork->works;
     for (i = 0; i < 511; i++, w++) {
         w->next = w + 1;
     }
 }
 
 /* Takes the first work object off the browser's free list and returns it.
-   Both games. */
-/* match: static, so that PageObj_Alloc keeps its arguments in a1 and a2 across the call.
-   Both games. */
-static NetBsWork *pop_browser_fixed_node_pool_head(void) {
-    NetBsWork **head = &D_0023C08C->freeWorks;
+   File 1 JP/US + File 2 only. */
+/* Takes the first work object off the browser's free list; NULL when none is left.
+   match: static, so that PageObj_Alloc keeps its arguments in a1 and a2 across the call.
+   File 1 JP/US + File 2 only. */
+static NetBsWork *BrowserWork_TakeFree(void) {
+    NetBsWork **head = &gBrowserWork->freeWorks;
     NetBsWork *w = *head;
 
     if (w != 0) {
@@ -42,17 +43,17 @@ static NetBsWork *pop_browser_fixed_node_pool_head(void) {
 }
 
 /* Clears work object w and puts it back on the browser's free list.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void PageObj_ReturnToPool(NetBsWork *w) {
     memset(w, 0, sizeof(NetBsWork));
-    w->next = D_0023C08C->freeWorks;
-    D_0023C08C->freeWorks = w;
+    w->next = gBrowserWork->freeWorks;
+    gBrowserWork->freeWorks = w;
 }
 
 /* Takes a free work object and puts it on layer's list, at the front or (atTail != 0) at the end.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 BrowserObj *PageObj_Alloc(s32 layer, s32 atTail) {
-    NetBsWork *w = pop_browser_fixed_node_pool_head();
+    NetBsWork *w = BrowserWork_TakeFree();
     NetBsWork *old;
 
     if (w == 0) {
@@ -60,22 +61,22 @@ BrowserObj *PageObj_Alloc(s32 layer, s32 atTail) {
     }
     w->layer = layer;
     if (atTail == 0) {
-        old = D_0023C08C->layers[layer];
+        old = gBrowserWork->layers[layer];
         w->next = old;
-        D_0023C08C->layers[layer] = w;
+        gBrowserWork->layers[layer] = w;
         w->prev = 0;
         if (old == 0) {
-            D_0023C08C->tails[layer] = w;
+            gBrowserWork->tails[layer] = w;
         } else {
             old->prev = w;
         }
     } else {
-        old = D_0023C08C->tails[layer];
+        old = gBrowserWork->tails[layer];
         w->prev = old;
-        D_0023C08C->tails[layer] = w;
+        gBrowserWork->tails[layer] = w;
         w->next = 0;
         if (old == 0) {
-            D_0023C08C->layers[layer] = w;
+            gBrowserWork->layers[layer] = w;
         } else {
             old->next = w;
         }
@@ -84,7 +85,7 @@ BrowserObj *PageObj_Alloc(s32 layer, s32 atTail) {
 }
 
 /* Takes work object w off its layer's list and gives it back to the free list.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void PageObj_Free(BrowserObj *obj) {
     NetBsWork *w = (NetBsWork *)obj;
     NetBsWork *prev = w->prev;
@@ -92,14 +93,14 @@ void PageObj_Free(BrowserObj *obj) {
     if (prev == 0) {
         NetBsWork *next = w->next;
 
-        D_0023C08C->layers[w->layer] = next;
+        gBrowserWork->layers[w->layer] = next;
         if (next == 0) {
-            D_0023C08C->tails[w->layer] = 0;
+            gBrowserWork->tails[w->layer] = 0;
         } else {
             next->prev = 0;
         }
     } else if (w->next == 0) {
-        D_0023C08C->tails[w->layer] = prev;
+        gBrowserWork->tails[w->layer] = prev;
         prev->next = 0;
     } else {
         prev->next = w->next;
@@ -109,9 +110,9 @@ void PageObj_Free(BrowserObj *obj) {
 }
 
 /* Runs the step of every active work object of a layer.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void BsWorkMove(s32 layer) {
-    NetBsWork *w = D_0023C08C->layers[layer];
+    NetBsWork *w = gBrowserWork->layers[layer];
 
     while (w != 0) {
         NetBsWork *next = w->next;
@@ -124,9 +125,9 @@ void BsWorkMove(s32 layer) {
 }
 
 /* Draws every visible work object of a layer.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void PageObj_DrawLayer(s32 layer) {
-    NetBsWork *w = D_0023C08C->layers[layer];
+    NetBsWork *w = gBrowserWork->layers[layer];
 
     while (w != 0) {
         NetBsWork *next = w->next;

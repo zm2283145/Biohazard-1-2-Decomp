@@ -1,5 +1,6 @@
 #ifndef YN_H
 #define YN_H
+#include "netwk_yn.h"
 #include "capcom/net_mode.h"
 #include "capcom/net_state.h"
 #include "capcom/net_save.h"
@@ -28,15 +29,7 @@ extern s32 gCardTaskTypes[2]; /* gCardTask.type, as its own symbol: the current 
 #define MC_SLOT gCardTask.slot
 #define MC_TYPE gCardTask.type
 
-/* A memory card check in progress: of both slots, of the current slot, or of its settings directory. */
-typedef struct YnCardCheck {
-    s8 state;       /* 0x0: the step of the slot checks */
-    s8 loadState;   /* 0x1: the step of the directory listing */
-    u8 okSlots;     /* 0x2: bit slot + 1 for each slot with card type 1 or 2 */
-    u8 slots3;      /* 0x3: bit slot + 1 for each slot with card type 3 */
-    s8 slot0Done;   /* 0x4: 1 once slot 0's card type is known (the check goes on to slot 1) */
-    s8 slot;        /* 0x5: yn_mc_set_current / yn_mc_get_current */
-} YnCardCheck;
+/* YnCardCheck, a memory card check in progress: netwk_yn.h. */
 
 /* One entry of a network configuration file, as Sony's netcnfif library
  * fills it (sceNetcnfifData_t, 4928 bytes). */

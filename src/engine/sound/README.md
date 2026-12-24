@@ -62,7 +62,9 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `clear_sound_bank_queue` | Clears the sound bank load queue and points its buffer into the load area |
 | `query_sound_bank_request_state` | Bank i's load state: 0 when no load was ever queued for it (its sounds play at once), 1 when its load has finished (slotState 2), else -1 (still loading) |
 | `close_sound_bank_loader` | Closes the sound bank file that is being read (the queue's adxf) and clears the queue |
+| `SdrSeReq` | Queues a request to play sound key (bank &lt;&lt; 16 \| sound &lt;&lt; 8 \| ...); a negative volume, pan or pitch means the bank's own |
 | `SdrSeCancel` | SdrSeCancel: drop queued requests for the sound and queue a stop (opcode 8), once |
+| `SdrSeChg` | Queues a change of a playing sound's volume, pan or pitch (negative: leave it); returns 1 when none is given |
 | `SdrSeMasterVol` | Queues a change of the sound effects' master volume |
 | `SdrMasterVol` | Queues a change of channel ch's master volume |
 | `SdrAllStop` | Queues a command that stops every sound |
@@ -76,13 +78,14 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `SdrSendReq` | SdrSendReq: pack the queued commands and send them (nowait: give up if the last send is still going) |
 | `flSndControll` | Sends the queued sound commands to the driver |
 | `SdrPortClr` | Queues a command that clears sound port `port` |
+| `sdr_dmaadr_set` |  |
 | `SdrDmaLoadReq` | SdrDmaLoadReq: queue the load of sound bank `bank` (header, wave table, waves; each 16-byte aligned) |
 | `SdrChkSendReq` | Has the last send finished? (nowait: 1 if it hasn't) |
 | `SdrGetStateReceive` | The driver state asked for with SdrGetStateSend |
 | `SdrGetState` | Ask for a state value and read it |
 | `SdrSetRev` | SdrSetRev: reverb of an SPU2 core |
 
-Drafts that do not match the game yet: `SdrSeReq`, `SdrSeChg`, `sending_req`, `sdr_dmaadr_set`.
+Drafts that do not match the game yet: `sending_req`.
 
 ### [sebank.c](sebank.c)
 
@@ -93,6 +96,7 @@ Drafts that do not match the game yet: `SdrSeReq`, `SdrSeChg`, `sending_req`, `s
 | `find_sound_archive_member` | Looks a sound archive member name up in partition 3's table of 420 names |
 | `enqueue_sound_bank_load` | Queues loading sound bank name into slot (-1 if it can't now) |
 | `pop_sound_bank_queue_slot` | Take the next request |
+| `queue_sound_bank_transfers` |  |
 | `service_sound_bank_load_phases` | Once a frame: work on the bank queue |
 | `adxm_lock_counted` | Takes the ADXM lock on the first call and counts each nested call |
 | `adxm_unlock_counted` | Counts one nested lock down and releases the ADXM lock on the last one |
@@ -152,8 +156,9 @@ Drafts that do not match the game yet: `SdrSeReq`, `SdrSeChg`, `sending_req`, `s
 | `load_shop_sound_bank` | Loads front-end sound bank 3 |
 | `service_room_sound_retrigger` | Runs one looping room sound: plays it, then replays it at fixed intervals until it is cleared |
 | `is_owner_active` | Returns 1 when the actor the reference names exists and is not hidden or disabled: 0 when it is missing, has status bit 8 set (types 0 and 1), or has ... |
+| `func_001AD1B0` |  |
 
-Drafts that do not match the game yet: `queue_sound_bank_transfers`, `pad_sound_data_to_16_bytes`, `offset_to_pointer`, `merge_sound_bank_metadata`.
+Drafts that do not match the game yet: `pad_sound_data_to_16_bytes`, `offset_to_pointer`, `merge_sound_bank_metadata`.
 
 ### [sebank_f2.c](sebank_f2.c)
 

@@ -65,12 +65,11 @@ Drafts that do not match the game yet: `flPS2DmaInterrupt`.
 | `LevelFade_Stop` | Stops the level fade at once and clears its wait |
 | `LevelFade_IsDone` | Whether the level fade has reached its end (its wait is LEVEL_FADE_DONE) |
 | `Backdrop_RememberColourKey` | Remembers a message action of kind 2 (a colour key) as the one the backdrop's colour starts from; other kinds are ignored |
+| `Backdrop_UpdateColour` | The backdrop's colour: blended toward the next kind-2 action's by the time between them |
 | `Backdrop_Init` | Clears the backdrop and sets it up as a 640x480 rectangle of this colour with no colour key |
 | `Backdrop_DrawBarsAndFade` | Draws, unless the feature is off: the backdrop rectangle (when the game is running, the byte at 0x48BF88 is set and its colour is not transparent), the ... |
 | `LevelFade_Draw` | Draws the level fade's cover over the screen in its colour, with the level as the alpha, when it has a wait set and the level is not zero |
 | `FullFade_Start` | Starts the full-screen fade over `frames` steps in `color`. toColour == 0: the cover starts fully opaque and fades away, so the picture appears; otherwise the ... |
-
-Drafts that do not match the game yet: `Backdrop_UpdateColour`.
 
 ### [flps2_screen_coords.c](flps2_screen_coords.c)
 
@@ -151,9 +150,12 @@ Drafts that do not match the game yet: `Backdrop_UpdateColour`.
 | `build_view_matrix` | The view matrix from the camera |
 | `Camera_SendToRenderer` | Hands the camera to the renderer |
 | `AdxDelete__Fv` | Clears the effect work and starts the in-game screen's per-frame work: registers its render callbacks and resets the user interface |
+| `func_00341B80` |  |
+| `func_003424B0` |  |
 | `Model_GetSkinWorkArea` | The glow pass n's 8 KiB of the work area (0xFF: the current pass); 0 past 8 |
 | `Camera_SetFixedView` | A fixed camera (D_00358B90 looking at D_00358B9C) |
 | `Character_QueueHeldItemParts` | Queues what a character holds (held + 4) for sorted drawing: each part with a packet group, placed by the bone of the character that anim->alphaXf names for it |
+| `func_00341EB0` | Draws one object by its kind: players, NPCs and enemies through their model parts (with their lights), the room and items through their own routines, and ... |
 | `reset_texture_matrix` | Resets the texture matrix (render state 0x19) to the identity |
 | `apply_part_render_state` | Sets the render states a room part is drawn with: its blend, fog and lighting values, and a's value as the tint (-1 without a) |
 | `draw_room_parts` | Draws a room's shown parts, group by group, each lit at its group's place, with its textures and through its own matrix (or the override pointer's), moved by ... |
@@ -162,6 +164,7 @@ Drafts that do not match the game yet: `Backdrop_UpdateColour`.
 | `Points_RotateAboutCenter` | Turns n points about center by the three angles (0x10000 per turn); with camera set, relative to the view |
 | `draw_picture_with_texture` | Draws the picture p, textured with resource tex when its kind is 2 or 3 |
 | `Effect_QueuePictureDraw` | Queues a light or shadow object's drawing (func_00345E50) unless flag 0x8000: flat ones by depth, the others by place, with flag 0x800 pushed out toward the ... |
+| `func_00345E50` |  |
 | `queue_drop_shadow` | Makes obj's shadow normals, then queues its shadow at D_003062C0 (func_003479E0 draws the frame's); 0 when 0x10 are queued |
 | `func_003479E0` | Once a frame: draws the queued drop shadows into a packet of their own and queues it |
 | `PutGsReg` | Writes one GS register (A+D data, then its number) at the end of the packet |
@@ -175,6 +178,7 @@ Drafts that do not match the game yet: `Backdrop_UpdateColour`.
 | `Math_SafeSqrt` | sqrt that's 0 for 0 |
 | `sqrt_abs` | sqrt of \|x\|, 0 for 0 |
 | `func_00343330` | Draws an effect (a draw callback) |
+| `Character_DrawBlobShadow` | Draws a character's blob shadow (a draw callback): the shadow model's part scaled to the shadow's size and length, turned its way, on the floor under its ... |
 | `Effect_DrawQueuedPart` | Draws one queued part of an effect: its scroll, materials and matrix |
 | `func_003419C0` | Lets go of the movie playing (release_effect_movie) |
 | `build_zyx_rotation_matrix` | A rotation matrix from three 16-bit angles, applied z, y, x (func_00340310 with flmatSetZYX33) |
@@ -188,7 +192,7 @@ Drafts that do not match the game yet: `Backdrop_UpdateColour`.
 | `draw_object_model` | Draws an object's own model with its skin matrices, the parts with a render block environment mapped |
 | `draw_object_model_cb` | A drawing callback's wrapper for draw_object_model |
 
-Drafts that do not match the game yet: `Camera_SetDefaults`, `func_00341B80`, `func_003424B0`, `func_003435F0`, `func_00341EB0`, `Character_DrawBlobShadow`, `func_00342740`.
+Drafts that do not match the game yet: `Camera_SetDefaults`, `func_003435F0`, `func_00342740`.
 
 ### [ingame_f2.c](ingame_f2.c)
 
@@ -202,6 +206,9 @@ Drafts that do not match the game yet: `Camera_SetDefaults`, `func_00341B80`, `f
 | `Mtx_RotAnglesZYX` | Rotates m by three 16-bit angles (File 2's copy of Mtx_RotAnglesZYX) |
 | `func_00343310` | A rotation matrix from three 16-bit angles (File 2's copy of func_00340310) |
 | `func_003466B0` | Render callback: runs func_00342740 on the callback's argument |
+| `func_00344CB0` |  |
+| `func_00345030` |  |
+| `func_00345770` |  |
 
 ### [logo.c](logo.c)
 

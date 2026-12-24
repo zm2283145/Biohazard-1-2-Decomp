@@ -11,7 +11,7 @@
 /* Restarts the front end's second screen: resets the member list, clears the steps, the chosen area and floor and the
    lobby selection (File 1 only).
    File 1 only. */
-void func_005AB490(void) {
+void FrontEnd_RestartSecondScreen(void) {
     Lb_mix_init_member();
     D_0062E231[0] = 0;
     gNetFront[0] = 2;
@@ -22,6 +22,6 @@ void func_005AB490(void) {
     NetFront_ResetBackground((u8 *)gNetFront);
     gLobbyArea[0] = 0;
     gLobbyFloor[0] = 0;
-    memset(D_0062BED0, 0, 0x1B30);
+    memset(gLobbyList, 0, 0x1B30);
     memset(gLobbySelection, 0, 0x20);
 }

@@ -19,7 +19,7 @@ typedef struct {
 #define LOBBY_WORK_SIZE 32768   /* D_00672AB0's size: what it holds is not known (unknowns.tsv) */
 
 extern s32 D_0023C270;
-extern u8 D_0068BA70[], CNFile[], D_00672AB0[], D_00313879[];
+extern u8 gAccountList[], CNFile[], D_00672AB0[], D_00313879[];
 void Effect_ClearWork(void);
 void set_session_byte_3243CD(void);
 void set_callback_slot_cleanup(s32, void (*)(void));
@@ -60,7 +60,7 @@ void Lobby_WaitThenStartOnline(F2StartTask *t) {
             Lobby_InitKeyboard();
             func_00540080();
             load_lobby_dictionary_into_workspace();
-            memset(D_0068BA70, 0, ACCOUNT_LIST_SIZE);
+            memset(gAccountList, 0, ACCOUNT_LIST_SIZE);
             memset(CNFile, 0, NET_CNF_FILE_SIZE);
             Browser_SetWorkArea((u8 *)(gOptions.workMemory + BROWSER_AREA_OFFSET));
             D_00313879[0] = 1;

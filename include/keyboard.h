@@ -1,3 +1,4 @@
+/* BOTH GAMES | include > keyboard.h */
 #ifndef KEYBOARD_H
 #define KEYBOARD_H
 
@@ -7,7 +8,7 @@
 
 /*
  * The on-screen keyboard of the online lobby: what is typed, where the cursor is, the kanji conversion and the USB
- * keyboard's keys. There is one, reached through the pointer lpSKey (Capcom's name, D_0023C050).
+ * keyboard's keys. There is one, reached through the pointer lpSKey (Capcom's name).
  *
  * Offsets are File 1's, then File 2's where they differ. Monster Hunter 2's KbdEntry (capcom/kbd.h) is the same design
  * at other offsets and gives most member names; each one here was checked in Outbreak's own code (the keyboard and
@@ -19,7 +20,7 @@ typedef struct SoftKeyboard {
     KbdKeyPos *keyPos;      /* 0x004: where the key under the cursor is drawn */
     KbdKey *key;            /* 0x008: the key under the cursor */
     u8 *keyInfo;            /* 0x00C: the key under the cursor's entry in the layout's extra table */
-    u8 *kindConf;           /* 0x010: the settings of the kind of text being typed */
+    struct SoftKeyboardSetup *kindConf; /* 0x010: the settings of the kind of text being typed (keyboard_functions.h) */
     f32 keyScale;           /* 0x014: the keys' width scale (disp_keybase, kbd_Disp_KouhoGun) */
     u16 frame;              /* 0x018: counts the frames the keyboard runs (SoftKeyboard_move) */
     u8 unk1A[2];

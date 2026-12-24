@@ -39,7 +39,7 @@ void func_007D66D0(s32 flags) {
 
 /* Clears the lobby shop slots and the buffers beside them.
    File 2 only. */
-void reset_lobby_shop(void) {
+void MatchPlayer_ClearAll(void) {
     memset(lbShop, 0, 0x90);
     D_0024B53C = 0;
     D_0024B538 = 0;

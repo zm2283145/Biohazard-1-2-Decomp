@@ -1,5 +1,4 @@
 /* FILE 1 ONLY | online > lobby > menus > plaza_scene_tables_f1.c */
-/* FILE 1 | online > lobby > menus > plaza_scene_tables_f1.c */
 /* NETWK.BIN: 3D lobby plaza camera, boundary, area spot, and caption tables. */
 #include "common.h"
 

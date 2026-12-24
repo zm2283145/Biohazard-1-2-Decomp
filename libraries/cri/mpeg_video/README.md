@@ -26,7 +26,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [m2verr_1.c](m2verr_1.c) | Both games | `MPVERR_Init`, `MPVERR_InitErrInf` |
 | [m2vget.c](m2vget.c) | Both games | `m2v_GetBitRate`, `m2v_GetVbvBufSiz`, `m2v_GetLinkFlg`, `copy_M2V_public_metadata_record_after_handle_validation_candidate` |
 | [m2vhdec.c](m2vhdec.c) | Both games | `calcNumberOfFrameCentreOffsets`, `calcDarSar` |
-| [m2vhdec_scan.c](m2vhdec_scan.c) | Both games | `resetQuantiserMatrix`, `calcHvSize`, `calcPictureCodingExt`, `m2vhdec_SetPicAtr`, `m2vhdec_ParseSj` and 8 more |
+| [m2vhdec_scan.c](m2vhdec_scan.c) | Both games | `resetQuantiserMatrix`, `calcHvSize`, `calcPictureCodingExt`, `m2vhdec_SetPicAtr`, `m2vhdec_ParseSj` and 9 more |
 | [m2vhdec_scan3.c](m2vhdec_scan3.c) | Both games | `M2VHDEC_InitHn`, `set_M2V_user_data_stream_completion_callback_and_userdata_at_unchecked_index_candidate`, `set_M2V_user_data_copy_buffer_capacity_and_clear_length_candidate`, `copy_optional_M2V_user_data_buffer_pointer_and_copied_length_candidate` |
 | [m2vlib.c](m2vlib.c) | Both games | `M2V_GetVersionStr`, `M2V_Init`, `m2vlib_InitWork`, `M2V_Finish`, `M2V_Create` and 6 more |
 | [m2vlib_f2.c](m2vlib_f2.c) | File 2 only | `m2vlib_SearchFreeHn` |
@@ -35,7 +35,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [mps.c](mps.c) | Both games | `MPS_Init`, `mpslib_InitErr`, `MPSLIB_InitErrInf`, `MPSLIB_SetErr`, `mpslib_SetErrSub` and 7 more |
 | [mps_1.c](mps_1.c) | Both games | `mpslib_InitPket` |
 | [mps_get.c](mps_get.c) | Both games | `MPS_GetLastSysHd`, `MPS_GetSysHd`, `MPS_GetPketHd` |
-| [mps_scan.c](mps_scan.c) | Both games | `MPS_GetPackHd`, `MPS_Finish`, `mpslib_SearchFreeHn`, `mpslib_InitPack`, `mpslib_InitHn` and 4 more |
+| [mps_scan.c](mps_scan.c) | Both games | `MPS_GetPackHd`, `MPS_Finish`, `mpslib_SearchFreeHn`, `mpslib_InitPack`, `mpslib_InitHn` and 5 more |
 | [mps_scan2.c](mps_scan2.c) | Both games | `mpslib_InitLibWork` |
 | [mpsdel.c](mpsdel.c) | Both games | `MPSDEL_CheckDelim` |
 | [mpsdmx.c](mpsdmx.c) | Both games | `MPS_SetPesSw` |
@@ -64,8 +64,9 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [mpvapi_0_mpv_InitLibErr_f1.c](mpvapi_0_mpv_InitLibErr_f1.c) | File 1 only | `mpv_InitLibErr` |
 | [mpvapi_0_mpv_ReportError.c](mpvapi_0_mpv_ReportError.c) | Both games | `MPVERR_SetCode` |
 | [mpvhdr.c](mpvhdr.c) | Both games | `mpvhdec_GetCurDelim`, `MPV_DecodePicAtr`, `MPVHDEC_GoNextDelim`, `MPV_GoNextDelimSj`, `MPV_MoveChunk` |
-| [mpvhdr_scan.c](mpvhdr_scan.c) | Both games | `MPV_SetUsrSj`, `MPV_GetPicUsr`, `MPV_DecodePicAtrSj`, `mpvhdec_GetCodec`, `mpvhdec_AnalyUd` and 5 more |
+| [mpvhdr_scan.c](mpvhdr_scan.c) | Both games | `MPV_SetUsrSj`, `MPV_GetPicUsr`, `MPV_DecodePicAtrSj`, `mpvhdec_GetCodec`, `mpvhdec_AnalyUd` and 8 more |
 | [mpvhdr_scan2.c](mpvhdr_scan2.c) | Both games | `MPV_SetPicUsrBuf` |
+| [mpvhdr_scan3.c](mpvhdr_scan3.c) | Both games | `mpv_GetLowerInf` |
 | [mpvhook.c](mpvhook.c) | Both games | `mpvhook_IsInstalled`, `mpvhook_GetVersionStr`, `mpvhook_Init`, `mpvhook_Finish`, `mpvhook_Create` and 7 more |
 | [mpvinst.c](mpvinst.c) | Both games | `mpv_InstallHooks` |
 | [startcode.c](startcode.c) | Both games | `MPV_CheckDelim`, `MPV_BsearchDelim`, `MPV_SearchDelim`, `MPV_CopyStm`, `MPV_IsEmptyBpic` |

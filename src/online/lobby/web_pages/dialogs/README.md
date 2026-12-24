@@ -12,14 +12,17 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
+| `Dialog_PageStep` | No dialog: the page has the pad |
+| `Dialog_ChoiceStep` | The message boxes' choices (BDLG_MODE_CHOICE): the kept login's question (dialog kind 4), yes or no (kind 5) and keep or clear the kept login (kind 6) |
 | `Dialog_InputStep` | Puts the soft keyboard in state 1 |
 | `Dialog_CloseMenu` | Closes the menu of three choices: back to dialog step 0 with the pointer in state 1 |
 | `Dialog_ResetBoxState` | Closes the account dialog: back to dialog step 0 with the box and the pointer in state 1 |
 | `Dialog_SaveLogin` | Dialog step: saves the changed account |
 | `BsCsMove05_CapRegist` | Dialog step with two choices: 1 leaves the browser (a page still loading is stopped first), 2 and cancel close it |
 | `Dialog_Ok` | Dialog step with nothing to choose: confirm and cancel both close it |
+| `QuitPage_Run` | Quit page: on the quit request, plays the sound, then leaves or waits for the open requests to stop |
 | `Dialog_NoStep` | Empty |
-| `Browser_ClearKeepAccount` | Clears D_0023BD3C |
+| `Browser_ClearKeepAccount` | Clears gBrowserKeepAccount |
 | `To_NetErrorDialog` | Puts up the network error dialog (dialog step 7) |
 | `Dialog_RunStep` | Runs the current dialog step through its table, indexed by BrowserSub.dlgMode |
 
@@ -34,7 +37,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `run_dialog_step` | Runs the dialogs' step (BrowserSub.dlgStep, DLG_STEP_\*) |
+| `BsCsMain` | Runs the dialogs' step (BrowserSub.dlgStep, DLG_STEP_\*) |
 | `Dialog_Close` | Closes the dialog with the sound of its answer (1 yes, 0 no) and gives the pad back to the page |
 | `Form_SetLoginId` | Keeps the login id a sign-up page gives in its comment (MH2's Form_SetLoginId, without the second copy) |
 | `Browser_OpenDialog` | Opens the dialog box of a kind (BDLG_KIND_\*) with the choice cursor on choice number cursor (MH2's Browser_OpenDialog) |

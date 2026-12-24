@@ -19,7 +19,7 @@ void advance_screen_sub_step();
 int cnLBS_Send_ChatBinaryTU();
 int strcmp(const char *, const char *);
 
-#define HANDOFF_RECS ((NetPlayerRec *)(D_003065F4[0] + VER(0xD8588, 0xC3048)))
+#define HANDOFF_RECS ((NetPlayerRec *)(gScreenWorkMem[0] + VER(0xD8588, 0xC3048)))
 #define HANDOFF_MSG VER(0x17640, 0x2100)                /* the message being sent */
 /* The match data goes out in blocks of 0x40 bytes (0x20 in US File 1, whose chat binary is smaller). */
 #define HANDOFF_CHUNK US_F1(0x20, 0x40)
@@ -29,7 +29,7 @@ int strcmp(const char *, const char *);
    them the next block of our record by cnLBS_Send_ChatBinaryTU until all 0x800 bytes are gone, then marks them done
    (state 4). p is our own record and q the member's.
    Both games. */
-void send_match_data_to_members(NetFrontWork *w) {
+void Room_SendMatchData(NetFrontWork *w) {
     NetListedView *l = (NetListedView *)w;
     s32 i;
     NetPlayerRec *p;
@@ -86,7 +86,7 @@ void send_match_data_to_members(NetFrontWork *w) {
             break;
         }
         start_request_timeout();
-        msg = (s32 *)(D_003065F4[0] + HANDOFF_MSG);    /* the block: 1, more to come, its size, its 0x40 bytes */
+        msg = (s32 *)(gScreenWorkMem[0] + HANDOFF_MSG);    /* the block: 1, more to come, its size, its 0x40 bytes */
         msg[0] = 1;
         src = p->unk20;
         src += q->sent;
@@ -102,7 +102,7 @@ void send_match_data_to_members(NetFrontWork *w) {
         }
         msg[0] = HANDOFF_CHUNK;
         memcpy(msg + 1, src, HANDOFF_CHUNK);
-        cnLBS_Send_ChatBinaryTU(q->name + NET_KEY_OFS, D_003065F4[0] + HANDOFF_MSG, 0xC + HANDOFF_CHUNK,
+        cnLBS_Send_ChatBinaryTU(q->name + NET_KEY_OFS, gScreenWorkMem[0] + HANDOFF_MSG, 0xC + HANDOFF_CHUNK,
                                 advance_screen_sub_step);
         break;
     case 4:

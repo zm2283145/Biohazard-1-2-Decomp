@@ -1,3 +1,4 @@
+/* BOTH GAMES | include > netwk_f2_mail.h */
 #ifndef NETWK_F2_MAIL_H
 #define NETWK_F2_MAIL_H
 /* NETWK.BIN, File 2 only: what write mail (write_mail_f2.c) and the user search (user_search_f2.c) share. */

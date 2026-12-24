@@ -13,51 +13,46 @@
 #include "netwk_ver.h"
 #include "web_pages.h"
 #include "capcom/browser.h"
+#include "netwk_lobby_screens.h"
+#include "netwk_ext_decls.h"
+#include "online_lobby_network_settings_decls.h"
 
-#define gBrowserState ((BrowserState *)D_0023C090)
-#define gBrowserSub ((BrowserSub *)D_0023C094)
 
-extern s32 gNetCommonFlags[];
-void reset_net_screens(s32);
-void Net_work_init_all(void);
-s32 func_0058E1D0(void);
-void load_netdnas_overlay(void);
-void load_overlay_5_and_record(void);
 
 /* Empty.
-   File 1 only. */
+   File 1 JP/US only. */
 void BsRetValOnly(void) {
 }
 
 /* Empty.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Dialog_EmptyStep(void) {
 }
 
 /* Sends the browser to mode 1, step 0, with no object in use.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Browser_ResetToModeOne(void) {
     gBrowserSub->activeObj = 0;
-    D_0023C08C->refreshTimer = 0;
+    gBrowserWork->refreshTimer = 0;
     gBrowserState->mode = 1;
     gBrowserState->step = 0;
     gBrowserState->sub = 0;
 }
 
 /* Sends the browser to the step that receives a page's source (mode 1, step 1).
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void To_BodyMain_RcvSrc(void) {
     gBrowserState->histDir = 0;
     gBrowserState->page = 1;
     gBrowserSub->activeObj = 0;
-    D_0023C08C->refreshTimer = 0;
+    gBrowserWork->refreshTimer = 0;
     gBrowserState->mode = 1;
     gBrowserState->step = 1;
     gBrowserState->sub = 0;
-    if (D_0023C08C->atMmbbUrl == 0) {
+    if (gBrowserWork->atMmbbUrl == 0) {
         gBrowserState->fade = -0x10;
     }
-    if (D_0023C08C->pageObj[0] == 0) {
+    if (gBrowserWork->pageObj[0] == 0) {
         gBrowserState->fade = 0;
         if (gBrowserState->initMode != 0) {
             gBrowserState->bgColor = 0xFF000000;
@@ -66,17 +61,17 @@ void To_BodyMain_RcvSrc(void) {
 }
 
 /* Sends the browser to the step that shows the page (mode 1, step 5).
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void To_BodyMain_ActDsp(void) {
     gBrowserState->page = PAGE_LOAD_DONE;
-    D_0023C08C->dlgBoxKind = 1;
+    gBrowserWork->dlgBoxKind = 1;
     gBrowserState->mode = 1;
     gBrowserState->step = 5;
 }
 
 /* To_QuitMain_Init: web browser, go to step quit main set up.
    Sends the browser to its end (mode 2), with mode telling why.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void To_QuitMain_Init(u8 mode) {
     gBrowserState->page = mode;
     gBrowserState->mode = 2;
@@ -86,12 +81,12 @@ void To_QuitMain_Init(u8 mode) {
 }
 
 /* Empty.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void empty_network_screen_step(void) {
 }
 
 /* Leaves the network screens for overlay 5 (mode 0) or 4 (mode 1) once func_0058E1D0 is 0; returns 1 when done.
-   File 1 only. */
+   File 1 JP/US only. */
 s32 Net_LoadOverlay(s32 mode) {
     s32 done = 0;
 

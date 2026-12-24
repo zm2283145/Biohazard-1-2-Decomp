@@ -3,28 +3,22 @@
 #include "common.h"
 #include "capcom/types_4.h"
 #include "netwk_arealist.h"
+#include "keyboard_functions.h"
+#include "arealist_decls.h"
 
-extern u8 D_005FFFD8[], D_005FFFDA[], D_005FFFDB[], D_005FFFDC[];
-
-s32 input_pressed(s32);
-void request_bank12_sound_by_event(s32);
-
-#ifdef NON_MATCHING   /* the temporaries take other registers */
 /* Sets each list's range from its length, then lets the chosen place of each list narrow the range and place of the
    lists it links to.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void RoomSearch_UpdateRanges(void) {
     s32 i;
-    s32 j;
     s32 k;
     u8 last;
-    u8 cnt;
     u8 lo;
     u8 hi;
     NetAreaList *a;
-    NetAreaList *b;
-    NetAreaLink *l;
-    u8 *p;
+    u8 cur;
+    u8 row;
+    u8 count;
 
     for (i = 0; i < 32; i++) {
         a = &gNetAreaList[i];
@@ -35,35 +29,34 @@ void RoomSearch_UpdateRanges(void) {
         }
         a->hi = last;
     }
-    for (j = 0; j < D_005FFF94[0]; j++) {
-        a = &gNetAreaList[j];
-        cnt = a->linkCount[a->cur];
-        if (cnt != 0) {
-            l = a->link[a->cur];
-            for (k = 0; k < cnt; k++) {
-                lo = l[k].lo;
-                hi = l[k].hi;
-                b = &gNetAreaList[l[k].row];
-                b->lo = lo;
-                b->hi = hi;
-                p = &b->cur;
-                if (*p < lo) {
-                    *p = lo;
-                } else if (hi < *p) {
-                    *p = hi;
+    for (i = 0; i < D_005FFF94[0]; i++) {
+        a = &gNetAreaList[i];
+        cur = a->cur;
+        if ((count = a->linkCount[cur]) != 0) {
+            for (k = 0; k < count; k++) {
+                lo = a->link[cur][k].lo;
+                hi = a->link[cur][k].hi;
+                row = a->link[cur][k].row;
+                /* match: the linked list is reached through the table each time; through a pointer to it the
+                   count, the link row and the cursor's address take each other's registers */
+                gNetAreaList[row].lo = lo;
+                gNetAreaList[row].hi = hi;
+                if (gNetAreaList[row].cur < lo) {
+                    gNetAreaList[row].cur = lo;
+                } else if (hi < gNetAreaList[row].cur) {
+                    gNetAreaList[row].cur = hi;
                 }
             }
         }
     }
 }
 
-#endif
-
-void RoomSearch_UpdateRanges(void);
-
-#ifdef NON_MATCHING   /* 15 words: n and the offset take other registers, so the four addresses do too */
+#ifdef NON_MATCHING   /* 15 words: n and the offset take other registers, so the four addresses do too. The original
+   masks n in a0 itself. Also tried: gNetAreaList[n] members (15), k assigned twice, every declaration order and
+   statement order (15 at best). 2026-12-23: 536 more forms (the list's members or a pointer to it, the cursor as a
+   pointer or not, the enabled flag as a local, seven parameter forms, level 4): 15 every time. */
 /* Moves the cursor of list n one place left or right, keeping it between its range's ends.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void RoomSearch_StepChoice(u8 n) {
     s32 k;
     u8 c;

@@ -51,6 +51,7 @@ See also:
 |---|---|
 | `func_0034B080` | Finds the pair in D_00358EE8 whose second byte is x and returns its first byte; -1 when there is none |
 | `func_0034B0C0` | Finds the pair in D_00358EE8 whose first byte is x and returns its second byte; -1 when there is none |
+| `func_0034BBC0` |  |
 | `func_0034CA70` | 0 only while D_00389696 is set, record 4 is chosen and file 1's second count for it is 1 |
 | `func_0034CAD0` | The other score: calc_scenario_score's sum scaled by D_00359B50, D_00359B70, the flags, the time factor of k, and D_00239CF0 while gGame.unkC6 bit 0, rounded |
 | `calc_scenario_score` | The scenario's score: points, 10 a fact (and 500 while D_00389696), scaled by D_00359B60, the time factor of k and a bonus, rounded |

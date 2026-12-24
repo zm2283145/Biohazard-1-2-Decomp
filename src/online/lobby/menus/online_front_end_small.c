@@ -1,6 +1,7 @@
 /* BOTH GAMES | online > lobby > menus > online_front_end_small.c */
 /* NETWK.BIN: short functions of the online front end. */
 #include "common.h"
+#include "netwk_config_list.h"
 #include "menu_ver.h"
 #include "capcom/types_4.h"
 #include "object.h"
@@ -13,33 +14,33 @@
 #include "netwk_widget.h"
 #include "netwk_ver.h"
 #include "vu0.h"
-#define lpSKey D_0023C050
+#define lpSKey lpSKey
 typedef struct { s16 unk0; u8 unk2[2]; f32 unk4[3]; f32 unk10; } NetArea;
 struct NetCamSpot;
 typedef struct { u8 unk0[4]; struct NetCamSpot *unk4; f32 *unk8; NetArea *unkC; } NetAreaList;
 extern NetAreaList *D_0062EAF8[];
 #define NULL 0
-extern s32 D_003065F4[];
+extern s32 gScreenWorkMem[];
 
-extern s8 D_0062E64A[];
-extern s8 D_0062E64B[];
+extern s8 gLobbyScreen[];
+extern s8 gLobbyScreenStep[];
 void func_00540500();
-void func_005407F0(u8 *o);
+void FrontEnd_RunFirstStep(u8 *o);
 int func_00541270();
 int reset_to_frontend_mode_11();
 void clear_fade_work(void);
 extern s32 gNetPad[];
 extern s32 D_0062EB70[];
 extern s32 D_0062EB74[];
-extern s8 D_0062EBA8[];
-/* match: volatile makes func_00552880 reload the progress after each use, as the original does. */
+extern s8 gNetBlackOverlay[];
+/* match: volatile makes ProgressBar_Draw reload the progress after each use, as the original does. */
 extern volatile f32 D_0062EB9C[];
 
 void *memset(void *, s32, u32);
 void *memcpy(void *, const void *, u32);
-extern u8 D_008B90A0[];
+extern u8 gLobbyRecord[];
 extern s8 D_0023C290;
-extern s8 D_0023C0BC;
+extern s8 gBrowserLeaving;
 extern u8 D_008B5440[];
 extern u8 CNFile[], tmp_friend_data[], Friend_data[];
 extern s32 D_005D6080[];
@@ -54,40 +55,40 @@ s32 Net_fade_execute(s16, s32, s16);
 int Net_fade_check(void);
 s32 read_profile_blob_signed_mode_byte(void);
 extern u8 *D_0062EAFC[];
-extern s8 D_0062EBA8[], D_0062E66E[], D_0062E66D[];
+extern s8 gNetBlackOverlay[], D_0062E66E[], gModalCloseId[];
 #ifdef VERSION_F2
 extern s8 D_0062E237[];
 #endif
 extern u8 D_005DB040[][24];
-extern u8 D_0062DCE8[], D_006294A2[], softkeyboard[];
+extern u8 D_0062DCE8[], gAnnexPlayerCount[], softkeyboard[];
 extern u8 gSystemSave[];
-extern u8 *D_0023C050;
+extern u8 *lpSKey;
 void dispatch_eight_lobby_avatar_action_modes(u8 *);
 void set_avatar_action(s8 *, s32);
 void run_chosen_popup_item(s8 *);
 void load_lobby_sound_bank(s32);
 void hk_get_key_state(u8 *);
 void stop_stream_channel(s32);
-void func_0055EC90(void *);
+void Cnet_GetAnnexPlayerCount(void *);
 
 char *strcpy(char *, const char *);
 void FlushCache(s32);
 extern s8 gNetFront[], gNetFrontStep[];
 extern u8 gNetFrontServerMessage[];
 extern s8 gBrowserTopMode;
-extern s32 gOptionsWorkMemory[], D_003065F4[];
-extern s32 D_0062DCD8[], D_0062DCE0[];
-extern u8 D_0062DCEA[];
+extern s32 gOptionsWorkMemory[], gScreenWorkMem[];
+extern s32 gNetPadPressed[], gNetPadRepeat[];
+extern u8 gNetUsbKey[];
 void cnLBS_Get_ServerMessage(void *);
 void clear_overlay_callback_pool(void);
 void stop_music(void);
-void func_0034AAE0(void);
+void Movie_EndAndLoadFont(void);
 void Browser_SetWorkArea();
 void Browser_Start(u8 mode);
 void fade_screen_in(s32 id, s32 a1);
 s32 is_fade_idle(void);
 s32 load_lobby_dictionary_into_workspace(void);
-void func_0059A740(s32, s32);
+void AskRom_SetDictionary(s32, s32);
 void cnLBS_Init_LobbyBgProcess(void);
 void cnLBS_Init_LobbyBgBurstProcess(void);
 s32 rescache_lookup_current(s32);
@@ -136,8 +137,8 @@ extern NetCamVec gCameraPos[], gCameraTarget[];
 typedef struct MenuTask { s8 active; s8 unk1; u8 pad2[0xA]; void (*fn)(struct MenuTask *); u8 pad10[0x1C]; s32 unk2C; u8 pad30[4]; s32 unk34; u8 pad38[BY_GAME(0x14, 0x1C)]; } MenuTask;
 extern MenuTask D_00639AF0[];
 char D_005ED800[] = "data/rom/netwk/biodic.dic";
-extern u8 D_0063ADF0[][0x1F44];
-extern s8 gNetFront[], D_0062E681[], D_0062E776[];
+extern u8 gAvatarMotions[][0x1F44];
+extern s8 gNetFront[], gServerMessageBlocked[], gServerNoticeFlag[];
 s32 sprintf(char *, const char *, ...);
 s32 gfx_decode_image_dispatch(char *, s32, s32, s32);
 void release_char_motion_record(void *);
@@ -149,24 +150,24 @@ void cnLBS_Get_ChatMessage(ChatMsg *);
 void ChatLog_AddMessage(char *, char *, char *, s32, s32, s32, s32);
 
 extern u8 D_006397AC[], D_006397AD[], D_006397BE[];
-extern s8 gNetFront[], D_0062EB91[], D_0062E776[], D_0062E688[];
-extern u8 D_0062DA00[], D_0062BED0[], PlazaInfo[];
+extern s8 gNetFront[], D_0062EB91[], gServerNoticeFlag[], D_0062E688[];
+extern u8 gPlazaList[], gLobbyList[], PlazaInfo[];
 void cnLBS_Get_RecvMessage(void *, void *, void *);
 void cnetGet_Room_LastRecvNumber(u16 *);
 s32 Lobby_ReadPlazaJoinedUsers(u16, void *);
 s32 Lobby_ReadLobbyJoinedUsers(u16, void *);
 s32 Lobby_ReadRoomName(u16, void *);
 s32 Lobby_ReadRoomJoinedUsers(u16, void *);
-s32 cnLBS_Get_LobbyStatus(u16, void *);
+s32 cnLBS_Get_RoomPasswordInfo(u16, void *);
 
-extern s8 gNetFront[], D_0062E681[], D_0062E689[], gNetFrontStep2[], D_0062EBA9[];
+extern s8 gNetFront[], gServerMessageBlocked[], D_0062E689[], gNetFrontStep2[], D_0062EBA9[];
 extern u8 D_0062E682[], D_0062E684[];
 extern s32 D_0062EB70[], D_0062EB74[];
 void cnLBS_Get_MatchEntryJoinUser(u16, void *, void *);
 typedef struct { s32 kind; s32 val; } ChatBinHead;
 typedef struct { u8 head[8]; ChatBinHead h; u8 rest[0x300]; } ChatBin;
 void cnLBS_Get_ChatBinary(ChatBin *);
-void func_005B30A0(ChatBin *);
+void Chat_AppendChunk(ChatBin *);
 void enter_screen_mode(s32);
 void func_0054F0E0(u8 *);
 
@@ -181,12 +182,11 @@ void create_two_modal_choice_cursor_callbacks(s32, s32, s32);
 void draw_header_label(u8 *);
 
 void draw_lobby_text(s32, s32, s8, void *);
-typedef struct { s8 end; s8 size; s8 color; s8 c; s16 x; s16 y; void *ptr; } DrawItem;
 typedef struct { u8 pad0; s8 unk1; s8 unk2; char name[0x41]; s32 key; } LbEntry;
 
 /* Both games. */
 void func_00540080(void) {
-    memset(D_008B90A0, 0, BY_GAME(0x9C, 0xA4));
+    memset(gLobbyRecord, 0, BY_GAME(0x9C, 0xA4));
     D_0023C290 = 0;
 }
 
@@ -199,14 +199,14 @@ typedef struct {
     f32 unkB4[3];   /* 0xB4 scale */
 } LbPlayerView;
 
-/* Sets the lobby screen mode (D_0062E64A, the one Lobby_RunFrame switches on) to 4 and clears D_0062E64B.
+/* Sets the lobby screen mode (gLobbyScreen, the one Lobby_RunFrame switches on) to 4 and clears gLobbyScreenStep.
    Both games. */
 void enter_lobby_screen_mode_4(void) {
-    D_0062E64B[0] = 0;
-    D_0062E64A[0] = 4;
+    gLobbyScreenStep[0] = 0;
+    gLobbyScreen[0] = 4;
 }
 
-extern s8 D_0062E64B[], gNetFront[];
+extern s8 gLobbyScreenStep[], gNetFront[];
 void LobbyConnect_Reset(void);
 s32 poll_lobby_connect(void);
 void arm_screen_state1_mode7(void);
@@ -217,7 +217,7 @@ void func_005400D0(void) {
     s8 *w = gNetFront;
     s32 r;
 
-    switch (D_0062E64B[0]) {
+    switch (gLobbyScreenStep[0]) {
     case 0:
         LobbyConnect_Reset();
         w[0x41B]++;
@@ -243,11 +243,11 @@ void func_005400D0(void) {
 
 void *memset(void *, int, unsigned int);
 extern s8 gNetFront[];
-void func_00542DD0(void);
+void FrontEnd_ClearFade(void);
 void set_background_colour(s32);
 void init_lobby_avatar_workspace(void);
 void Loading_DrawPictureThrice(void);
-void func_00540240(void);
+void Lobby_LoadFontAndDictionary(void);
 void reset_net_session_state(void);
 void clear_frame_callbacks(void);
 void register_unique_render_callback_up(void (*)(void));
@@ -259,15 +259,15 @@ void cpn_GetCNData(void);
 void func_005BC9E0(void);
 
 /* File 1 only. */
-void func_00540190(void) {
+void FrontEnd_Reset(void) {
     *(u8 *)&gOptions = 0;
     memset(gNetFront, 0, US_F1(0x6130, 0xB8B4));
-    func_00542DD0();
+    FrontEnd_ClearFade();
     set_background_colour(0);
     init_lobby_avatar_workspace();
     clear_overlay_callback_pool();
     Loading_DrawPictureThrice();
-    func_00540240();
+    Lobby_LoadFontAndDictionary();
     reset_net_session_state();
     clear_frame_callbacks();
     register_unique_render_callback_up(draw_overlay_pool_and_avatars);
@@ -287,19 +287,19 @@ void func_005404A0(void) {
     func_00540500();
 }
 
-extern s32 D_0031E814[];
+extern s32 gConnSocket[];
 s32 cnLBS_RecvData(s32);
-s32 func_005429B0();
+s32 FrontEnd_WaitTimers();
 void func_00542B70();
 s32 func_005423E0();
 void invoke_overlay_callbacks(void);
 void update_camera(void);
 void run_startup_step();
 void func_005407D0();
-void func_005AB620();
+void FrontEnd_RunSecondScreen();
 void run_lobby_subscreen();
 void dispatch_joined_room_modes();
-void func_005BF710();
+void FrontMenu_Run();
 void run_game_start_screen();
 void func_00540CC0();
 void dispatch_handoff_frontend();
@@ -310,29 +310,29 @@ void enter_lobby_levels();
 void func_005407E0();
 void service_auto_room_flow();
 void open_popup_menu_on_button();
-s32 func_00542890();
+s32 FrontEnd_HandleRequests();
 void clear_task_busy_flag();
 void run_popup_item_if_chosen();
 
 #ifdef VERSION_F2
 void PlazaList_RunStep(s32 w);
-void lobby_page_dispatcher(u8 *w);
+void RoomScreen_Run(u8 *w);
 s32 DownloadDialog_Run();
 s32 NoticeDialog_Run();
 void tick_minute_flag(u8 *w);
 void FriendTimers_CountDown(void);
 #endif
 
-/* The online front end's frame: waits on the network (func_005429B0), runs the screen's task (w->unk0) or, while a
+/* The online front end's frame: waits on the network (FrontEnd_WaitTimers), runs the screen's task (w->unk0) or, while a
    dialog is up (unk42C), the dialog's, and counts down the message timer.
    Both games. */
 void func_00540500(void) {
     NetFrontWork *w = (NetFrontWork *)gNetFront;
 
-    if (cnLBS_RecvData(D_0031E814[0]) != 0) {
+    if (cnLBS_RecvData(gConnSocket[0]) != 0) {
         w->unk53C = 0xE10;
     }
-    if (func_005429B0(w) == 0) {
+    if (FrontEnd_WaitTimers(w) == 0) {
         func_00542B70(w);
 #ifdef VERSION_F2
         tick_minute_flag((u8 *)w);
@@ -368,7 +368,7 @@ void func_00540500(void) {
 #endif
                     break;
                 case 2:
-                    func_005AB620(w);
+                    FrontEnd_RunSecondScreen(w);
                     break;
                 case 3:
                     run_lobby_subscreen(w);
@@ -377,7 +377,7 @@ void func_00540500(void) {
                     dispatch_joined_room_modes(w);
                     break;
                 case 10:
-                    func_005BF710(w);
+                    FrontMenu_Run(w);
                     break;
                 case 5:
                     run_game_start_screen(w);
@@ -387,7 +387,7 @@ void func_00540500(void) {
                     break;
 #ifdef VERSION_F2
                 case 12:
-                    lobby_page_dispatcher((u8 *)w);
+                    RoomScreen_Run((u8 *)w);
                     break;
                 case 14:
                     service_auto_room_flow(w);
@@ -437,7 +437,7 @@ void func_00540500(void) {
                 case 13:
 #endif
                 case 5:
-                    if (func_00542890(w) != 0) {
+                    if (FrontEnd_HandleRequests(w) != 0) {
                         clear_task_busy_flag(w);
                         invoke_overlay_callbacks();
                     } else {
@@ -472,7 +472,7 @@ void reset_screen_object_and_close_keyboard(u8 *o) {
 
 /* File 1 only. */
 void func_005407D0(u8 *o) {
-    func_005407F0(o);
+    FrontEnd_RunFirstStep(o);
 }
 
 /* File 1 only. */
@@ -481,7 +481,7 @@ void func_005407E0(void) {
 }
 
 /* Both games. */
-void func_005407F0(u8 *o) {
+void FrontEnd_RunFirstStep(u8 *o) {
     switch (((s8 *)o)[BY_GAME(0xE, 0xF)]) {
     case 0:
 #ifdef VERSION_F2
@@ -496,26 +496,26 @@ void func_005407F0(u8 *o) {
 extern s8 gNetFrontStep2[];
 extern s8 gNetFrontStep3[];
 extern s8 gNetFrontStep4[];
-extern s8 D_0062E242[];
+extern s8 gNetFrontSubStep[];
 extern u8 gNetFrontAwaitedRequest[];
 extern s8 D_008B90A3[];
 void init_auto_frontend_mode12(void);
-void func_005AB490(void);
+void FrontEnd_RestartSecondScreen(void);
 void fade_screen_in(s32, s32);
 
-extern u16 D_0062DCBA[];
+extern u16 gPlazaCount[];
 extern u8 gNetFrontServerMessage[];
-s32 func_005597A0(u16 *count);
+s32 Cnet_GetPlazaCount(u16 *count);
 s32 cnLBS_Get_PlazaStatus(u16 n, void *status);
 s32 Lobby_ReadPlazaJoinedUsers(u16, void *);
 
-/* The plaza list's reply: on success reads the count and each plaza's status and name into D_0062DA00 (0x15C bytes
+/* The plaza list's reply: on success reads the count and each plaza's status and name into gPlazaList (0x15C bytes
    each); on failure keeps the server's message. */
 extern u8 ClassInfo_by39[], gLobbyArea[], gLobbyFloor[];
 extern s8 D_008B90A3[];
 void clear_lobby_avatar_slots(void);
-void func_0034AA60(void);
-void func_005596D0();
+void Movie_PlaySmallLoop(void);
+void Lbs_StartPlazaBurst();
 void func_00540AD0();
 void func_005409C0();
 s32 cnLbc_CheckInFloorOrder(s32);
@@ -539,18 +539,18 @@ void func_00540820(NetFrontWork *w) {
         ClassInfo_by39[0] = 0;
         gLobbyArea[0] = 0;
         gLobbyFloor[0] = 0;
-        memset(D_0062DA00, 0, 2 * sizeof(NetPlazaInfo));
+        memset(gPlazaList, 0, 2 * sizeof(NetPlazaInfo));
         for (i = 1; i >= 0; i--) {
-            ((NetPlazaInfo *)D_0062DA00)[i].unkE = 0;
+            ((NetPlazaInfo *)gPlazaList)[i].unkE = 0;
         }
         w->step2++;
-        func_0034AA60();
+        Movie_PlaySmallLoop();
         start_music_if_idle(0x3D);
         break;
     case 1:
         start_request_timeout();
         w->awaitedRequest = 3;
-        func_005596D0(0, 3, func_005409C0);
+        Lbs_StartPlazaBurst(0, 3, func_005409C0);
         w->step2++;
         break;
     case 2:
@@ -580,9 +580,9 @@ void func_005409C0(NET_RES(res)) {
 
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 3 && res.val != 2) {
         if (res.val == 0) {
-            func_005597A0(D_0062DCBA);
-            for (i = 0; i < D_0062DCBA[0]; i++) {
-                u8 *e = D_0062DA00 + i * 0x15C;
+            Cnet_GetPlazaCount(gPlazaCount);
+            for (i = 0; i < gPlazaCount[0]; i++) {
+                u8 *e = gPlazaList + i * 0x15C;
 
                 *(u16 *)e = i + 1;
                 cnLBS_Get_PlazaStatus(i + 1, e + 0xE);
@@ -609,14 +609,14 @@ void func_00540AD0(NET_RES(res)) {
             if (D_008B90A3[0] == 0) {
                 init_auto_frontend_mode12();
             } else {
-                func_005AB490();
+                FrontEnd_RestartSecondScreen();
             }
             fade_screen_in(0, 0xA);
         } else {
             gNetFrontStep2[0] = 0;
             gNetFrontStep3[0] = 0;
             gNetFrontStep4[0] = 0;
-            D_0062E242[0] = 0;
+            gNetFrontSubStep[0] = 0;
         }
     }
 }
@@ -638,7 +638,7 @@ void return_to_front_end_mode_11(void) {
     reset_to_frontend_mode_11();
 }
 
-extern char D_0068C4A0[], D_005ED4F0[];
+extern char gBrowserStartUrl[], D_005ED4F0[];
 char *strcpy(char *, const char *);
 s32 memcmp(const void *, const void *, u32);
 void cnLBS_RegistPersonalData();
@@ -648,7 +648,7 @@ void return_to_front_end_mode_11(void);
 void PlazaScreen_Open(void);
 #endif
 void func_00540F30();
-int func_00540FA0();
+int LobbyPage_RunBrowserStep();
 void fade_screen_out(s32, s32);
 void configure_stream_channel_level_ramp(s32, s32, s32);
 s32 is_fade_idle(void);
@@ -658,7 +658,7 @@ s32 input_pressed(s32);
 void start_request_timeout();
 s32 wait_request_or_leave();
 
-/* The personal data screen: saves a copy of the data, runs its steps (func_00540FA0) and, if the data changed, sends
+/* The personal data screen: saves a copy of the data, runs its steps (LobbyPage_RunBrowserStep) and, if the data changed, sends
    it to the server; then shows message 0x14 for up to 300 frames.
    Both games. */
 void func_00540CC0(NetFrontWork *w) {
@@ -676,14 +676,14 @@ void func_00540CC0(NetFrontWork *w) {
 #ifdef VERSION_F2
             D_0062E237[0] = 0;
 #endif
-            D_0064A810 = D_008B59E0;
-            memset(D_0068C4A0, 0, 0x100);
-            strcpy(D_0068C4A0, D_005ED4F0);
+            D_0064A810 = gPersonalData;
+            memset(gBrowserStartUrl, 0, 0x100);
+            strcpy(gBrowserStartUrl, D_005ED4F0);
             w->unk963 = 0;
         }
         break;
     case 2:
-        switch (func_00540FA0(w)) {
+        switch (LobbyPage_RunBrowserStep(w)) {
         case 0:
             break;
         case 1:
@@ -694,10 +694,10 @@ void func_00540CC0(NetFrontWork *w) {
         }
         break;
     case 3:
-        if (memcmp(&D_0064A810, &D_008B59E0, sizeof(NetPersonalData)) != 0) {
+        if (memcmp(&D_0064A810, &gPersonalData, sizeof(NetPersonalData)) != 0) {
             start_request_timeout();
             w->step++;
-            cnLBS_RegistPersonalData(&D_008B59E0, func_00540F30);
+            cnLBS_RegistPersonalData(&gPersonalData, func_00540F30);
         } else {
             w->step = 8;
         }
@@ -755,7 +755,7 @@ int advance_screen_step();
 int func_00541210();
 /* Runs the step byte 0x963 of o selects.
    Both games. */
-int func_00540FA0(u8 *o) {
+int LobbyPage_RunBrowserStep(u8 *o) {
     switch (*(s8 *)(o + BY_GAME(NFU(0x963), 0x98B))) {
     case 0:
         return func_00541050(o);
@@ -779,7 +779,7 @@ int func_00540FA0(u8 *o) {
 s32 func_00541050(u8 *w) {
     ((s8 *)w)[BY_GAME(0x963, 0x98B)]++;
     w[BY_GAME(0x456, 0x45A)] = 0;
-    D_0023C0BC = 0;
+    gBrowserLeaving = 0;
     w[BY_GAME(0x449, 0x44D)] = 1;
     return 0;
 }
@@ -787,7 +787,7 @@ s32 func_00541050(u8 *w) {
 /* Both games. */
 s32 func_00541080(u8 *w) {
     clear_overlay_callback_pool();
-    func_0034AAE0();
+    Movie_EndAndLoadFont();
     stop_music();
 #ifdef VERSION_F2
     ((s8 *)w)[0x447] = 0;
@@ -824,7 +824,7 @@ void set_active_font_render_flag(s32);
 
 #ifdef VERSION_F2
 void LobbyPage_RequestReload(void);
-void screen_gfx_reset(void);   /* File 2's own routine here, not close_browser_and_restore_font */
+void Screen_GfxReset(void);   /* File 2's own routine here, not close_browser_and_restore_font */
 /* File 2 only. */
 s32 func_00541180(NetFrontWork *w) {
     switch (Browser_RunFrame()) {
@@ -832,13 +832,13 @@ s32 func_00541180(NetFrontWork *w) {
         break;
     case 1:
     case -1:
-        screen_gfx_reset();
+        Screen_GfxReset();
         w->unk963++;
         break;
     case -0x64:
     default:
         LobbyPage_RequestReload();
-        screen_gfx_reset();
+        Screen_GfxReset();
         w->unk963++;
         break;
     }
@@ -877,9 +877,9 @@ s32 func_00541210(u8 *w) {
     w[BY_GAME(0x449, 0x44D)] = 0;
     r = load_lobby_dictionary_into_workspace();
     if (r != 0) {
-        func_0059A740(D_003065F4[0] + BY_GAME(0x47640, 0x32100), r);
+        AskRom_SetDictionary(gScreenWorkMem[0] + BY_GAME(0x47640, 0x32100), r);
     } else {
-        func_0059A740(0, 0);
+        AskRom_SetDictionary(0, 0);
     }
     return 1;
 }
@@ -888,8 +888,8 @@ void func_00541340();
 void func_00541380(u8 *w);
 void func_005414B0();
 void func_00541560();
-void SessionSlot_RunPick();
-void func_00541B30();
+void CharList_RunTask();
+void RoomSettings_AskReturn();
 void load_lobby_scene_files();
 void init_auto_frontend_mode13();
 /* Runs the step byte 0xe of o selects.
@@ -916,10 +916,10 @@ int func_00541270(u8 *o) {
         init_auto_frontend_mode13(o);
         break;
     case 6:
-        SessionSlot_RunPick(o);
+        CharList_RunTask(o);
         break;
     case 7:
-        func_00541B30(o);
+        RoomSettings_AskReturn(o);
         break;
     }
 }
@@ -943,18 +943,18 @@ void stop_three_stream_channels(void);
 
 void func_00541ED0(u8 *w);
 void screen_obj_init_kind7(u8 *o);
-void func_005C10D0(u8 *w);
+void FrontEnd_GoToScreen10(u8 *w);
 void *memset(void *, int, unsigned int);
 void func_00541380(u8 *w);
-void func_00542DD0(void);
+void FrontEnd_ClearFade(void);
 void enable_special_black_overlay_pass(void);
-void func_0054F080(s32, s32, void *);
+void Caption_Spawn(s32, s32, void *);
 s32 func_00541D60(u8 *w);
 void fade_screen_in(s32, s32);
 void clear_overlay_callback_pool(void);
 
 /* The front end's top menu: step 0 opens its four-entry list (at 0x8D0); step 1 waits for func_00541D60 and goes to
-   screen 2 or 6, func_005C10D0 or screen_obj_init_kind7 by the entry chosen (0x8D6).
+   screen 2 or 6, FrontEnd_GoToScreen10 or screen_obj_init_kind7 by the entry chosen (0x8D6).
    File 1 only. */
 void func_00541380(u8 *w) {
     switch ((s8)w[0xF]) {
@@ -963,11 +963,11 @@ void func_00541380(u8 *w) {
         memset(w + 0x8D0, 0, 0x20);
         ((s8 *)w)[0xF]++;
         func_00541ED0(w);
-        func_0054F080(3, 1, w + 0x8D6);
+        Caption_Spawn(3, 1, w + 0x8D6);
         enable_special_black_overlay_pass();
         w[0x456] = 1;
         w[0x450] = 1;
-        func_00542DD0();
+        FrontEnd_ClearFade();
         fade_screen_in(0, 1);
         break;
     case 1:
@@ -986,7 +986,7 @@ void func_00541380(u8 *w) {
                 w[0x456] = 0;
                 break;
             case 2:
-                func_005C10D0(w);
+                FrontEnd_GoToScreen10(w);
                 break;
             case 3:
                 w[0x456] = 0;
@@ -1012,7 +1012,7 @@ void func_005414B0(NetFrontWork *w) {
             w->step = 3;
             w->step2 = 0;
             stop_three_stream_channels();
-            func_0034AAE0();
+            Movie_EndAndLoadFont();
             clear_overlay_callback_pool();
         }
         break;
@@ -1023,13 +1023,13 @@ extern u8 D_002F88B3[], D_002F88B6[], D_002F88B8[], D_002F88BC[];
 void stop_music(void);
 s32 CharSelect_Step(void);
 void CharSelect_Init(void);
-void func_005D4A10(s32);
+void DemoWork_Setup(s32);
 s32 func_005D4A70(void);
 void load_named_assets_pair(void);
 u8 LobbyDialog_GetGrow(void);
 s8 func_0034B0C0(u8);
-void func_0034AA60(void);
-void func_0034AAE0(void);
+void Movie_PlaySmallLoop(void);
+void Movie_EndAndLoadFont(void);
 s32 resolve_session_profile_blob_workspace(void);
 void choose_session_variant_avoiding_previous_choices_candidate(s32);
 void select_lobby_song(u8 *, s32);
@@ -1047,7 +1047,7 @@ void func_00541560(NetFrontWork *w) {
         clear_overlay_callback_pool();
         memset(w->unk8D0, 0, sizeof(w->unk8D0));
         w->step2++;
-        func_0034AAE0();
+        Movie_EndAndLoadFont();
         stop_music();
         D_002F88B3[0] = func_0034B0C0(LobbyDialog_GetGrow());
         w->step3 = 0;
@@ -1075,7 +1075,7 @@ void func_00541560(NetFrontWork *w) {
         }
         break;
     case 2:
-        func_005D4A10(0);
+        DemoWork_Setup(0);
         w->step2++;
         break;
     case 3:
@@ -1096,7 +1096,7 @@ void func_00541560(NetFrontWork *w) {
             w->step = 1;
             w->step2 = 0;
             load_named_assets_pair();
-            func_0034AA60();
+            Movie_PlaySmallLoop();
             start_music_if_idle(0x3D);
             w->unk456 = 0;
         }
@@ -1109,13 +1109,13 @@ void request_bank12_sound_by_event(s32);
 void stop_three_stream_channels(void);
 void create_modal_with_choice_cursor(s32, void *);
 void stop_music(void);
-void func_005D4A10(s32);
+void DemoWork_Setup(s32);
 s32 func_005D4A70(void);
 void load_named_assets_pair(void);
 u8 LobbyDialog_GetGrow(void);
 s8 func_0034B0C0(u8);
-void func_0034AA60(void);
-void func_0034AAE0(void);
+void Movie_PlaySmallLoop(void);
+void Movie_EndAndLoadFont(void);
 s32 resolve_session_profile_blob_workspace(void);
 void choose_session_variant_avoiding_previous_choices_candidate(s32);
 void select_lobby_song(u8 *, s32);
@@ -1127,7 +1127,7 @@ s32 input_pressed(s32);
 s32 resolve_current_selection_entry(s8 i);
 s32 cursor_nav_byte(u8 *, s32, s32);
 u8 read_session_selection_count(s32);
-void func_005421F0(u8 *w);
+void SubMenu_BuildWidgets(u8 *w);
 #define SEL_LIST(w) ((s16 *)(w)->unk49E)                  /* 0x49E: the slots that can be chosen */
 #define SEL_COUNT(w) (*(s16 *)&(w)->unk49E[0x80])         /* 0x51E: how many */
 
@@ -1135,7 +1135,7 @@ void func_005421F0(u8 *w);
    the first screen) and lets the player pick one; the pick is remembered with its settings and goes on through
    func_005D4A70's screen to the room, cancel leaves for the first screen.
    File 1 only. */
-void SessionSlot_RunPick(NetFrontWork *w) {
+void CharList_RunTask(NetFrontWork *w) {
     s32 i;
 
     switch (w->step2) {
@@ -1151,7 +1151,7 @@ void SessionSlot_RunPick(NetFrontWork *w) {
                 w->step2++;
                 w->step3 = 0;
                 w->unk456 = 1;
-                func_0034AAE0();
+                Movie_EndAndLoadFont();
             }
             break;
         }
@@ -1176,7 +1176,7 @@ void SessionSlot_RunPick(NetFrontWork *w) {
                 break;
             }
             w->unk8D0[7] = 0;
-            func_005421F0((u8 *)w);
+            SubMenu_BuildWidgets((u8 *)w);
             w->countdown = 0xA;
             fade_screen_in(0, 0xA);
             break;
@@ -1210,7 +1210,7 @@ void SessionSlot_RunPick(NetFrontWork *w) {
         if (--w->countdown < 0) {
             w->step2 = 5;
             clear_overlay_callback_pool();
-            func_0034AAE0();
+            Movie_EndAndLoadFont();
             w->unkC = D_002F88B8[0] = SEL_LIST(w)[(s8)w->unk8D0[7]];
             w->unk8 = D_002F88BC[0] = read_session_selection_count(w->unkC);
             w->unk9 = 0;
@@ -1225,12 +1225,12 @@ void SessionSlot_RunPick(NetFrontWork *w) {
             w->step = 0;
             w->step2 = 0;
             clear_overlay_callback_pool();
-            func_0034AA60();
+            Movie_PlaySmallLoop();
         }
         break;
     case 5:
         fade_screen_in(0, 1);
-        func_005D4A10(1);
+        DemoWork_Setup(1);
         w->step2++;
         break;
     case 6:
@@ -1251,10 +1251,10 @@ void SessionSlot_RunPick(NetFrontWork *w) {
 /* A front end screen's task: asks yes or no (message -0x61); yes goes back to the room's settings and on through
    func_005D4A70, no and cancel leave for the first screen.
    File 1 only. */
-void func_00541B30(NetFrontWork *w) {
+void RoomSettings_AskReturn(NetFrontWork *w) {
     switch (w->step2) {
     case 0:
-        func_0034AA60();
+        Movie_PlaySmallLoop();
         stop_music();
         w->step2++;
         w->unk43C = 0;
@@ -1279,7 +1279,7 @@ void func_00541B30(NetFrontWork *w) {
         }
         break;
     case 2:
-        func_0034AAE0();
+        Movie_EndAndLoadFont();
         D_002F88B8[0] = w->unkC;
         D_002F88BC[0] = w->unk8;
         w->unk9 = 0;
@@ -1302,7 +1302,7 @@ void func_00541B30(NetFrontWork *w) {
         break;
     case 4:
         fade_screen_in(0, 1);
-        func_005D4A10(1);
+        DemoWork_Setup(1);
         w->step2++;
         break;
     case 5:
@@ -1521,7 +1521,7 @@ void func_00542140(NetBlinkMark *m) {
 }
 
 /* File 1 only. */
-void func_005421F0(u8 *w) {
+void SubMenu_BuildWidgets(u8 *w) {
     WidgetDef *d;
 
     for (d = D_005D60F0; d->kind >= 0; d++) {
@@ -1743,7 +1743,7 @@ void switch_front_subscreen(u8 *w, s32 kind);
 void enter_room_leave_flow(void);
 void RoomEntry_Restart(u8 *w, s32 kind);
 /* File 2 only. */
-s32 func_00542890(u8 *w) {
+s32 FrontEnd_HandleRequests(u8 *w) {
     if ((s8)w[0x45A] != 0) {
         if ((s8)w[0x455] != 0) {
             start_game_start_screen();
@@ -1791,7 +1791,7 @@ s32 func_00542890(u8 *w) {
     return 0;
 }
 #else
-s32 func_00542890(u8 *w) {
+s32 FrontEnd_HandleRequests(u8 *w) {
     if ((s8)w[0x456] != 0) {
         if ((s8)w[0x451] != 0) {
             start_game_start_screen();
@@ -1835,18 +1835,18 @@ s32 func_00542890(u8 *w) {
 #endif
 
 s32 CpInetGetStatus(void);
-void func_005BE050(s32 *);
+void Lobby_GetTimeLimit(s32 *);
 
 /* Counts down the screen's two timers while it waits on the network: leaves for another screen mode (returning 1)
-   once one runs out, the connection drops or D_0023C0BC asks; before the request is sent (unk456), only flags
-   D_0023C0BC.
+   once one runs out, the connection drops or gBrowserLeaving asks; before the request is sent (unk456), only flags
+   gBrowserLeaving.
    Both games. */
-s32 func_005429B0(NetFrontWork *w) {
+s32 FrontEnd_WaitTimers(NetFrontWork *w) {
     w->unk53C--;
     if (w->unk0 != 6) {
         if ((s8)w->unk456 != 0) {
             if (gNetPad[0] != 0 || D_0062DCE8[0] != 0) {
-                func_005BE050(&w->unk540);
+                Lobby_GetTimeLimit(&w->unk540);
             }
 #ifdef VERSION_F2
             if (w->unk544 != 0 && --w->unk540 < 0) {
@@ -1856,7 +1856,7 @@ s32 func_005429B0(NetFrontWork *w) {
                 enter_screen_mode(3);
                 return 1;
             }
-            if (CpInetGetStatus() != 0 || *(u8 *)&D_0023C0BC != 0) {
+            if (CpInetGetStatus() != 0 || *(u8 *)&gBrowserLeaving != 0) {
                 enter_screen_mode(6);
                 return 1;
             }
@@ -1873,23 +1873,23 @@ s32 func_005429B0(NetFrontWork *w) {
                 return 1;
             }
         } else if (w->unk449 == 1) {
-            if (*(u8 *)&D_0023C0BC == 0) {
+            if (*(u8 *)&gBrowserLeaving == 0) {
                 if (gNetPad[0] != 0 || D_0062DCE8[0] != 0) {
-                    func_005BE050(&w->unk540);
+                    Lobby_GetTimeLimit(&w->unk540);
                 }
                 if (w->unk53C < 0) {
-                    D_0023C0BC = 1;
+                    gBrowserLeaving = 1;
 #ifndef VERSION_F2
                 } else if (--w->unk540 < 0) {
-                    D_0023C0BC = 1;
+                    gBrowserLeaving = 1;
 #endif
                 } else if (w->unk546 == 1 || w->unk546 == 2) {
-                    D_0023C0BC = 1;
+                    gBrowserLeaving = 1;
                 } else if (CpInetGetStatus() != 0) {
-                    D_0023C0BC = 1;
+                    gBrowserLeaving = 1;
 #ifdef VERSION_F2
                 } else if (w->unk544 != 0 && --w->unk540 < 0) {
-                    D_0023C0BC = 1;
+                    gBrowserLeaving = 1;
 #endif
                 }
             }
@@ -2019,7 +2019,7 @@ s32 is_fade_idle(void) {
 }
 
 /* Both games. */
-void func_00542DD0(void) {
+void FrontEnd_ClearFade(void) {
     clear_fade_work();
 }
 
@@ -2184,16 +2184,18 @@ s32 func_005431D0(u8 *w) {
 
 /* Makes the texture of resource 0x4100 the current render texture.
    File 1 only. */
-void bind_resource_4100_texture(void) {
+#ifndef VERSION_F2
+void SoftkeyTextureSet(void) {
     s32 tex = rescache_lookup_current(0x4100);
 
     flReloadTexture(1, &tex);
     flSetRenderState(4, tex);
 }
+#endif
 
 /* A lobby hook that does nothing.
    File 1 only. */
-void empty_lobby_hook(void) {
+void SetBlendingMode(void) {
 }
 
 /* Lb_eat_to_eat: lobby code from Monster Hunter, eat to eat.
@@ -2209,10 +2211,10 @@ s8 read_profile_signed_mode_byte(void) {
     return read_profile_blob_signed_mode_byte();
 }
 
-extern u8 D_0062DCEA[];
+extern u8 gNetUsbKey[];
 
 /* Moves the cursor of a list of entries 0 to max with the pad (axis 0 and 2: up and down, else left and right; the
-   key codes of D_0062DCEA too): axis 0 and 1 wrap, 2 and 3 stop at the ends. 1 when it moved (sound 0).
+   key codes of gNetUsbKey too): axis 0 and 1 wrap, 2 and 3 stop at the ends. 1 when it moved (sound 0).
    Both games. */
 s32 cursor_nav_byte(u8 *cursor, s32 max, s32 which) {
     u8 axis = which;
@@ -2232,7 +2234,7 @@ s32 cursor_nav_byte(u8 *cursor, s32 max, s32 which) {
         backKey = 0x50;
         forwardKey = 0x4F;
     }
-    if (input_pressed(back) != 0 || D_0062DCEA[0] == backKey) {
+    if (input_pressed(back) != 0 || gNetUsbKey[0] == backKey) {
         if (axis < 2) {
             if (*(s8 *)cursor == 0) {
                 *cursor = max;
@@ -2248,7 +2250,7 @@ s32 cursor_nav_byte(u8 *cursor, s32 max, s32 which) {
         request_bank12_sound_by_event(0);
         return 1;
     }
-    if (input_pressed(forward) != 0 || D_0062DCEA[0] == forwardKey) {
+    if (input_pressed(forward) != 0 || gNetUsbKey[0] == forwardKey) {
         if (axis < 2) {
             if (*(s8 *)cursor == (u8)max) {
                 *cursor = 0;
@@ -2287,7 +2289,7 @@ s32 cursor_nav_short(s16 *cursor, s32 max, s32 which) {
         backKey = 0x50;
         forwardKey = 0x4F;
     }
-    if (input_pressed(back) != 0 || D_0062DCEA[0] == backKey) {
+    if (input_pressed(back) != 0 || gNetUsbKey[0] == backKey) {
         if (axis < 2) {
             if (*cursor == 0) {
                 *cursor = max;
@@ -2303,7 +2305,7 @@ s32 cursor_nav_short(s16 *cursor, s32 max, s32 which) {
         request_bank12_sound_by_event(0);
         return 1;
     }
-    if (input_pressed(forward) != 0 || D_0062DCEA[0] == forwardKey) {
+    if (input_pressed(forward) != 0 || gNetUsbKey[0] == forwardKey) {
         if (axis < 2) {
             if (*cursor == (u16)max) {
                 *cursor = 0;
@@ -2327,7 +2329,7 @@ extern u16 D_0023C03A;
 extern u16 D_0023C03C;
 extern u16 D_0023C03E;
 extern u8 D_0062DCE8[];
-extern u8 D_0062DCEB[];
+extern u8 gNetUsbMods[];
 s32 test_requested_held_menu_input_mask();
 s32 input_pressed(s32);
 void request_bank12_sound_by_event(s32);
@@ -2337,7 +2339,7 @@ void request_bank12_sound_by_event(s32);
 /* cursor_nav_byte with auto repeat: a fresh press waits 0x14 frames, a held one steps every 10 (D_0023C038 counts
    the up and down axis, D_0023C03A the other).
    Both games. */
-s32 func_00543610(s8 *cursor, s8 max, s32 which) {
+s32 Cursor_NavRepeat(s8 *cursor, s8 max, s32 which) {
     u8 axis = which;
     u16 *rep;
     u16 t;
@@ -2359,11 +2361,11 @@ s32 func_00543610(s8 *cursor, s8 max, s32 which) {
         forwardKey = 0x4F;
         rep = &D_0023C03A;
     }
-    if (input_pressed(back) != 0 || D_0062DCEA[0] == backKey) {
+    if (input_pressed(back) != 0 || gNetUsbKey[0] == backKey) {
         *rep = 0x14;
         goto stepBack;
     }
-    if (input_pressed(forward) != 0 || D_0062DCEA[0] == forwardKey) {
+    if (input_pressed(forward) != 0 || gNetUsbKey[0] == forwardKey) {
         *rep = 0x14;
         goto stepForward;
     }
@@ -2413,7 +2415,7 @@ stepBack:
 }
 
 /* Both games. */
-s32 func_00543840(s8 *cursor, s8 max, s32 which) {
+s32 Cursor_NavRepeatKeyboard(s8 *cursor, s8 max, s32 which) {
     u8 axis = which;
     u16 *rep;
     u16 t;
@@ -2435,11 +2437,11 @@ s32 func_00543840(s8 *cursor, s8 max, s32 which) {
         forwardKey = 0x4F;
         rep = &D_0023C03E;
     }
-    if (input_pressed(back) != 0 || D_0062DCEA[0] == backKey || (D_0062DCEA[0] == 0x2B && (D_0062DCEB[0] & 0x22))) {
+    if (input_pressed(back) != 0 || gNetUsbKey[0] == backKey || (gNetUsbKey[0] == 0x2B && (gNetUsbMods[0] & 0x22))) {
         *rep = 0x14;
         goto stepBack;
     }
-    if (input_pressed(forward) != 0 || D_0062DCEA[0] == forwardKey || D_0062DCEA[0] == 0x2B) {
+    if (input_pressed(forward) != 0 || gNetUsbKey[0] == forwardKey || gNetUsbKey[0] == 0x2B) {
         *rep = 0x14;
         goto stepForward;
     }
@@ -2448,7 +2450,7 @@ s32 func_00543840(s8 *cursor, s8 max, s32 which) {
         return 0;
     }
     if (test_requested_held_menu_input_mask(back) != 0 || D_0062DCE8[0] == backKey
-        || (D_0062DCE8[0] == 0x2B && (D_0062DCEB[0] & 0x22))) {
+        || (D_0062DCE8[0] == 0x2B && (gNetUsbMods[0] & 0x22))) {
         *rep = 10;
         goto stepBack;
     }
@@ -2489,7 +2491,7 @@ stepBack:
     return 1;
 }
 
-extern u16 D_0023C040;
+extern u16 gListCursorDelay;
 s32 test_requested_held_menu_input_mask();
 s32 input_pressed(s32);
 void request_bank12_sound_by_event(s32);
@@ -2504,23 +2506,23 @@ s32 Menu_MoveListCursor(s8 *top, u8 *row, u8 count, s32 lines, s32 mode) {
     s32 n;
 
     if (input_pressed(0x10001) != 0) {
-        D_0023C040 = 0x14;
+        gListCursorDelay = 0x14;
         goto up;
     }
     if (input_pressed(0x20002) != 0) {
-        D_0023C040 = 0x14;
+        gListCursorDelay = 0x14;
         goto down;
     }
-    if (D_0023C040 != 0) {
-        D_0023C040--;
+    if (gListCursorDelay != 0) {
+        gListCursorDelay--;
         return 0;
     }
     if (test_requested_held_menu_input_mask(0x10001) != 0) {
-        D_0023C040 = 5;
+        gListCursorDelay = 5;
         goto up;
     }
     if (test_requested_held_menu_input_mask(0x20002) != 0) {
-        D_0023C040 = 5;
+        gListCursorDelay = 5;
         goto down;
     }
     return 0;
@@ -2589,23 +2591,23 @@ s32 Menu_MoveListCursor(s8 *top, u8 *row, s32 count, s32 lines) {
     s32 last;
 
     if (input_pressed(0x10001) != 0) {
-        D_0023C040 = 0x14;
+        gListCursorDelay = 0x14;
         goto up;
     }
     if (input_pressed(0x20002) != 0) {
-        D_0023C040 = 0x14;
+        gListCursorDelay = 0x14;
         goto down;
     }
-    if (D_0023C040 != 0) {
-        D_0023C040--;
+    if (gListCursorDelay != 0) {
+        gListCursorDelay--;
         return 0;
     }
     if (test_requested_held_menu_input_mask(0x10001) != 0) {
-        D_0023C040 = 5;
+        gListCursorDelay = 5;
         goto up;
     }
     if (test_requested_held_menu_input_mask(0x20002) != 0) {
-        D_0023C040 = 5;
+        gListCursorDelay = 5;
         goto down;
     }
     return 0;
@@ -2645,7 +2647,7 @@ down:
 /* 1 when the confirm button (pad 0x20) or the Enter key is pressed.
    Both games. */
 s32 input_confirm_pressed(void) {
-    if ((D_0062DCE0[0] | D_0062DCD8[0]) & US_F1(0x10, 0x20) || D_0062DCEA[0] == 0x28) {
+    if ((gNetPadRepeat[0] | gNetPadPressed[0]) & US_F1(0x10, 0x20) || gNetUsbKey[0] == 0x28) {
         return 1;
     }
     return 0;
@@ -2654,14 +2656,14 @@ s32 input_confirm_pressed(void) {
 /* 1 when the cancel button (pad 0x10) or the Escape key is pressed.
    Both games. */
 s32 input_cancel_pressed(void) {
-    if (((D_0062DCE0[0] & 0xF000F) | D_0062DCD8[0]) & PAD_BACK || D_0062DCEA[0] == 0x29) {
+    if (((gNetPadRepeat[0] & 0xF000F) | gNetPadPressed[0]) & PAD_BACK || gNetUsbKey[0] == 0x29) {
         return 1;
     }
     return 0;
 }
 
-extern s32 D_0062DCD8[], D_0062DCE0[];
-extern u8 D_0062DCEA[];
+extern s32 gNetPadPressed[], gNetPadRepeat[];
+extern u8 gNetUsbKey[];
 
 /* 1 when one of the pad bits in mask was pressed, or the keyboard key that stands for the first of them.
    @bug: the keyboard is tried only for the first button group of mask in the else-if chain below, but callers pass two
@@ -2669,55 +2671,55 @@ extern u8 D_0062DCEA[];
    counts, only Return.
    Both games. */
 s32 input_pressed(s32 mask) {
-    if (((D_0062DCE0[0] & 0xF000F) | D_0062DCD8[0]) & mask) {
+    if (((gNetPadRepeat[0] & 0xF000F) | gNetPadPressed[0]) & mask) {
         return 1;
     }
     if (mask & PAD_OK) {
-        if (D_0062DCEA[0] == 0x28) {
+        if (gNetUsbKey[0] == 0x28) {
             return 1;
         }
     } else if (mask & PAD_BACK) {
-        if (D_0062DCEA[0] == 0x29) {
+        if (gNetUsbKey[0] == 0x29) {
             return 1;
         }
     } else if (mask & 0x40004) {
-        if (D_0062DCEA[0] == 0x50) {
+        if (gNetUsbKey[0] == 0x50) {
             return 1;
         }
     } else if (mask & 0x80008) {
-        if (D_0062DCEA[0] == 0x4F) {
+        if (gNetUsbKey[0] == 0x4F) {
             return 1;
         }
     } else if (mask & 0x10001) {
-        if (D_0062DCEA[0] == 0x52) {
+        if (gNetUsbKey[0] == 0x52) {
             return 1;
         }
     } else if (mask & 0x20002) {
-        if (D_0062DCEA[0] == 0x51) {
+        if (gNetUsbKey[0] == 0x51) {
             return 1;
         }
     } else if (mask & 0x800) {
-        if (D_0062DCEA[0] == 0x4E) {
+        if (gNetUsbKey[0] == 0x4E) {
             return 1;
         }
     } else if (mask & 0x400) {
-        if (D_0062DCEA[0] == 0x4B) {
+        if (gNetUsbKey[0] == 0x4B) {
             return 1;
         }
     } else if (mask & 0x80) {
-        if (D_0062DCEA[0] == 0x4D) {
+        if (gNetUsbKey[0] == 0x4D) {
             return 1;
         }
     } else if (mask & 0x40) {
-        if (D_0062DCEA[0] == 0x4A) {
+        if (gNetUsbKey[0] == 0x4A) {
             return 1;
         }
     } else if (mask & 0x8000) {
-        if (D_0062DCEA[0] == 0x3A) {
+        if (gNetUsbKey[0] == 0x3A) {
             return 1;
         }
     } else if (mask & 0x100) {
-        if (D_0062DCEA[0] == 0x3B) {
+        if (gNetUsbKey[0] == 0x3B) {
             return 1;
         }
     }
@@ -2730,8 +2732,8 @@ s32 test_requested_held_menu_input_mask(s32 arg0) {
     return (gNetPad[0] & arg0) != 0;
 }
 
-extern s32 D_0062DCD8[];
-extern u8 D_0062DCEA[];
+extern s32 gNetPadPressed[];
+extern u8 gNetUsbKey[];
 
 /* 1 when a typed key is a character: not a control key (below 4), not a function or editing key, or on the pad's
    0x200.
@@ -2739,10 +2741,10 @@ extern u8 D_0062DCEA[];
 s32 is_typing_key_pressed(void) {
     u8 key;
 
-    if (D_0062DCD8[0] & 0x200) {
+    if (gNetPadPressed[0] & 0x200) {
         return 1;
     }
-    key = D_0062DCEA[0];
+    key = gNetUsbKey[0];
     if (key < 4 || (key >= 0x3A && key <= 0x48) || (key >= 0x53 && key <= 0x86) || key >= 0x8C) {
         return 0;
     }
@@ -2774,7 +2776,7 @@ s32 is_typing_key_pressed(void) {
 /* File 1 only. */
 void clear_lobby_avatar_slots(void) {
     s32 i;
-    u8 *p = (u8 *)D_003065F4[0];
+    u8 *p = (u8 *)gScreenWorkMem[0];
 
     for (i = 0; i < 8; i++) {
         memset(p, 0, 0x10E0);
@@ -2833,7 +2835,7 @@ void init_lobby_avatar(u8 *o, u8 slot, s32 kind) {
     *(f32 *)(o + 0x3C) = p[1];
     *(f32 *)(o + 0x40) = p[2];
     flmatInit((f32 *)(o + 0x50));
-    *(s32 *)(o + 0x34) = D_003065F4[0] + 0x8700 + kind * 0x1468;
+    *(s32 *)(o + 0x34) = gScreenWorkMem[0] + 0x8700 + kind * 0x1468;
     o[0x30] = kind;
     if (o[0xB98] == D_0062E23C[0]) {
         set_object_pad(o, slot);
@@ -2883,7 +2885,7 @@ extern char D_005ED6F0[];
 void copy_mapped_input_to_actor();
 void Avatar_StickToButtons();
 void dispatch_avatar_init_or_action(u8 *w);
-void Avatar_SlideOnGrid(f32 *a, f32 *b, f32 *out, void *g);
+void AvatarGrid_SlideStep(f32 *a, f32 *b, f32 *out, void *g);
 s32 disabled_feature_query_zero(s32);
 void disabled_positioned_debug_text_sink(s32 a, s32 line, const char *fmt, ...);
 void publish_avatar_scale_and_root();
@@ -2897,13 +2899,13 @@ void update_lobby_avatars(void) {
     DrawObjFull *o;
     f32 pos[4];
 
-    for (i = 0, o = (DrawObjFull *)D_003065F4[0]; i < 8; i++, o = (DrawObjFull *)((u8 *)o + 0x10E0)) {
+    for (i = 0, o = (DrawObjFull *)gScreenWorkMem[0]; i < 8; i++, o = (DrawObjFull *)((u8 *)o + 0x10E0)) {
         if (o->active != 0) {
             copy_mapped_input_to_actor(o);
             Avatar_StickToButtons(o);
             dispatch_avatar_init_or_action((u8 *)o);
             if (o->act[0] != 1 || o->motionKind != 7) {
-                Avatar_SlideOnGrid(o->pos, o->prevPos, pos, (void *)(D_003065F4[0] + 0x14A40));
+                AvatarGrid_SlideStep(o->pos, o->prevPos, pos, (void *)(gScreenWorkMem[0] + 0x14A40));
                 *(NetPos *)o->pos = *(NetPos *)pos;
             }
             if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x76) != 0) {
@@ -2994,7 +2996,7 @@ void run_avatar_turn_action();
 void run_avatar_half_turn();
 void run_avatar_direction_action();
 void Avatar_ShowTextLines();
-void Avatar_RunEntry();
+void Avatar_WalkToPlace();
 /* Runs the step byte 0x54f of o selects.
    File 1 only. */
 void dispatch_eight_lobby_avatar_action_modes(u8 *o) {
@@ -3019,7 +3021,7 @@ void dispatch_eight_lobby_avatar_action_modes(u8 *o) {
         Avatar_ShowTextLines(o);
         break;
     case 7:
-        Avatar_RunEntry(o);
+        Avatar_WalkToPlace(o);
         break;
     }
 }
@@ -3117,7 +3119,7 @@ typedef struct {
    walks to its own place (slot) and then turns to the camera over 16 frames; any other is put at its place facing
    the camera.
    File 1 only. */
-void Avatar_RunEntry(LobbyWalker *o) {
+void Avatar_WalkToPlace(LobbyWalker *o) {
     f32 *p;
 
     switch (o->step) {
@@ -3291,7 +3293,7 @@ void change_avatar_anim(u8 *o, s32 mot, f32 a, f32 b) {
     }
 }
 
-void Avatar_PlayMotionEvents(u8 *);
+void Avatar_RunMotionEvents(u8 *);
 void apply_root_motion_to_position(DrawObjFull *);
 s32 advance_avatar_tracks(u8 *, f32);
 void commit_avatar_displacement(DrawObjFull *o);
@@ -3301,7 +3303,7 @@ void update_avatar_anim_and_motion(u8 *w) {
     if (w[0xB9B] != 0) {
         w[0xB9D] = 1;
     }
-    Avatar_PlayMotionEvents(w);
+    Avatar_RunMotionEvents(w);
     if (w[0xB9D] == 0 || w[0xB9B] == 0) {
         advance_avatar_tracks(w, *(f32 *)(w + 0xBA8));
     }
@@ -3320,7 +3322,7 @@ void play_random_sound_at_frame(s32 n, u8 *o);
 /* Plays the avatar's step sounds for its walk and turn motions (by character kind at 0xB98) and latches the event
    frame 30 of motions 0xC1, 0xC4 and 0xC7.
    File 1 only. */
-void Avatar_PlayMotionEvents(u8 *o) {
+void Avatar_RunMotionEvents(u8 *o) {
     switch (F(u16, o, 0x1F2)) {
     case 0x64:
         break;
@@ -3520,7 +3522,7 @@ void flBlendMotionEx(void *anim, void *other, u16 layer, f32 w, f32 inv);
 /* The same code as GAME.BIN's blend_actor_animation_track: advances layer's blend, mixing the motion in (and, on layer
    0, the root position). Returns the blend frames left (0 when not blending).
    File 1 only. */
-u8 blend_avatar_anim_track(DrawObjFull *o, u16 layer) {
+u8 blend_actor_motion_track(DrawObjFull *o, u16 layer) {
     void **m;
     ObjLayer *l;
     f32 w;
@@ -3654,7 +3656,7 @@ s8 advance_anim_track_frame(ObjLayer *l, f32 speed) {
 
 s32 Anim_PoseLayer(FlBone *root, u16 id, f32 frame);
 void flCalcTransVelocity(f32 from, f32 to, f32 *out, AnimRoot *root);
-u8 blend_avatar_anim_track(DrawObjFull *o, u16 layer);
+u8 blend_actor_motion_track(DrawObjFull *o, u16 layer);
 
 /* Returns x unchanged.
    File 1 only. */
@@ -3691,7 +3693,7 @@ s32 advance_avatar_anim_track(DrawObjFull *o, u16 layer, f32 speed) {
             (*m)->root->delta.x = 0.0f;
             (*m)->root->delta.y = 0.0f;
             (*m)->root->delta.z = 0.0f;
-            blend_avatar_anim_track(o, layer);
+            blend_actor_motion_track(o, layer);
             return r;
         }
         R(o)[9] = 0.0f;
@@ -3702,7 +3704,7 @@ s32 advance_avatar_anim_track(DrawObjFull *o, u16 layer, f32 speed) {
     if (layer == 0) {
         consume_model_root_translation_delta(o, *m);
     }
-    blend_avatar_anim_track(o, layer);
+    blend_actor_motion_track(o, layer);
     return r;
 }
 
@@ -3908,11 +3910,11 @@ void clear_task_busy_flag(u8 *o) {
 }
 
 #ifdef VERSION_F2
-extern u8 D_0023C0C0;
+extern u8 gAccountCount;
 extern u8 D_005D4220[][16], D_005D4310[][15];
 /* File 2 only. */
 u8 *select_popup_menu_items(void) {
-    if (D_0023C0C0 > 1) {
+    if (gAccountCount > 1) {
         return D_005D4220[gNetFront[0]];
     }
     return D_005D4310[gNetFront[0]];
@@ -4041,12 +4043,12 @@ void msgbox_task_yesno(NetFrontWork *w) {
 
 /* Both games. */
 void clear_overlay_callback_pool(void) {
-    D_0062EBA8[0] = 0;
+    gNetBlackOverlay[0] = 0;
     D_0062E66E[0] = 0;
 #ifdef VERSION_F2
     D_0062E237[0] = 1;
 #endif
-    D_0062E66D[0] = -1;
+    gModalCloseId[0] = -1;
     memset(D_00639AF0, 0, BY_GAME(0x1300, 0x1500));
 }
 
@@ -4110,7 +4112,7 @@ void Browser_EmitSolidRect(NetBoxQuad *q, s32 z);
 
 #pragma push
 #pragma optimize_for_size off
-extern s8 D_0062EBA8[];
+extern s8 gNetBlackOverlay[];
 extern s16 D_0062EB94[];
 void begin_render_pass_once(void);
 void flSetRenderState();
@@ -4119,7 +4121,7 @@ void draw_overlay_rectangles(MenuTask *t);
 void submit_visible_lobby_avatars(void);
 void draw_black_overlay_chain(void);
 s32 SoftKeyboard_alive_check(void);
-void func_00554E60(s32 mode);
+void DispSoftkeyboard(s32 mode);
 
 /* Draws the menu tasks: first those with an own layer (0x30), then the others, then the boxes and the software
    keyboard.
@@ -4155,7 +4157,7 @@ void draw_overlay_pool_and_avatars(void) {
             draw_overlay_rectangles(u);
         }
     }
-    if (D_0062EBA8[0] != 0) {
+    if (gNetBlackOverlay[0] != 0) {
         draw_black_overlay_chain();
     }
     for (v = D_00639AF0, m = 0; m < 64; m++, v++) {
@@ -4166,7 +4168,7 @@ void draw_overlay_pool_and_avatars(void) {
     flSetRenderState(0x63, 0);
     flSetRenderState(0x6C, 1);
     if (SoftKeyboard_alive_check() != 0 && D_0062E77C[0] == 0) {
-        func_00554E60(0);
+        DispSoftkeyboard(0);
     }
     if (f2_D_0062E23E[0] != 0) {
         Loading_DrawPicture();
@@ -4198,11 +4200,11 @@ void draw_overlay_pool_and_avatars(void) {
     }
     flSetRenderState(0x63, 0);
     flSetRenderState(0x6C, 1);
-    if (D_0062EBA8[0] != 0) {
+    if (gNetBlackOverlay[0] != 0) {
         draw_black_overlay_chain();
     }
     if (SoftKeyboard_alive_check() != 0 && D_0062EB94[0] == 0) {
-        func_00554E60(0);
+        DispSoftkeyboard(0);
     }
 }
 #endif
@@ -4251,7 +4253,7 @@ typedef struct {
 } NetSpriteDesc;
 extern NetOverlayEntry *D_005D9FC0[];
 s32 Sprite2D_DrawTexRectGame();
-void emit_scaled_browser_textured_sprite_packet_with_caller_depth(NetSpriteDesc *d, s32 z);
+void emit_scaled_sprite_with_depth(NetSpriteDesc *d, s32 z);
 
 /* Draws the entries of an overlay's list as textured sprites or solid rectangles.
    Both games. */
@@ -4324,7 +4326,7 @@ void draw_overlay_rectangles(MenuTask *task) {
                 Sprite2D_DrawTexRectGame(&d);
             } else {
                 flSetRenderState(0x6C, 1);
-                emit_scaled_browser_textured_sprite_packet_with_caller_depth(&d, t->z);
+                emit_scaled_sprite_with_depth(&d, t->z);
             }
         } else {
             NetBoxQuad q;
@@ -4390,7 +4392,7 @@ void submit_visible_lobby_avatars(void) {
         s8 *o = (s8 *)Avatar_Get(i);
 
         if (o[0] != 0 && o[1] != 0 && D_0062E67A[0] == 0) {
-            func_00549CE0((u8 *)o + 0x38, D_003065F4[0] + 0x15370);
+            func_00549CE0((u8 *)o + 0x38, gScreenWorkMem[0] + 0x15370);
             prepare_avatar_bone_matrices_and_submit_visible_submeshes(o, (u8 *)o + 0xF4);
         }
     }
@@ -4420,7 +4422,7 @@ void prepare_avatar_bone_matrices_and_submit_visible_submeshes(void *obj, u8 *sh
     flSetRenderState(0x19, (u32)&m);
     flSetRenderState(0x5E, 0x32);
     if (model->unk818 != NULL) {
-        flSetSkinTransMatrixList(D_003065F4[0] + 0x12A40, *model->blocks);
+        flSetSkinTransMatrixList(gScreenWorkMem[0] + 0x12A40, *model->blocks);
     } else {
         flSetSkinTrans(*model->blocks);
     }
@@ -4433,7 +4435,7 @@ void prepare_avatar_bone_matrices_and_submit_visible_submeshes(void *obj, u8 *sh
             flSetRenderState((u8)(j + 0x3A), (u32)gMaterials[model->ids[((ModelPart *)model->buf)[i].mats[j]]]);
         }
         if (model->unk818 != NULL) {
-            flSetMatrixList(model->unk818 + i * 0x42, D_003065F4[0] + 0x12A40);
+            flSetMatrixList(model->unk818 + i * 0x42, gScreenWorkMem[0] + 0x12A40);
         }
         flExecuteClay(((ModelPart *)model->buf)[i].group, 0);
     }
@@ -4449,9 +4451,9 @@ s32 load_lobby_dictionary_into_workspace(void) {
 
     sprintf(path, D_005ED800);
 #ifdef VERSION_F2
-    dst = D_003065F4[0] + 0x32100;
+    dst = gScreenWorkMem[0] + 0x32100;
 #else
-    dst = D_003065F4[0] + 0x47640;
+    dst = gScreenWorkMem[0] + 0x47640;
 #endif
     /* match: the chained assignment through a local nothing reads makes the compiler form the buffer's address after the offset constants */
     dead = file = path;
@@ -4480,9 +4482,9 @@ void load_lobby_scene_files(void) {
     replace_lobby_room_texture_key(0, 0, gLobbyDialogGrow[0]);
     n = *(s32 *)((u8 *)D_0062EAF8[0] + 0x14);
     sprintf(text, D_005ED820, n);
-    load_scene_grid_header_and_fixed_bitmap((u8 *)(D_003065F4[0] + 0x14A40), text);
+    load_scene_grid_header_and_fixed_bitmap((u8 *)(gScreenWorkMem[0] + 0x14A40), text);
     sprintf(text, D_005ED828, n);
-    AvatarScene_LoadLights((u8 *)(D_003065F4[0] + 0x15370), text);
+    AvatarScene_LoadLights((u8 *)(gScreenWorkMem[0] + 0x15370), text);
     sprintf(text, D_005ED830, n);
     AvatarScene_LoadFog(text);
 }
@@ -4508,13 +4510,13 @@ void init_lobby_avatar_workspace(void) {
     func_001B02B0();
     Camera_SetDefaults();
 #ifndef VERSION_F2
-    p = (u8 *)D_003065F4[0];
+    p = (u8 *)gScreenWorkMem[0];
     for (i = 0; i < 8; i++, p += 0x10E0) {
         memset(p, 0, 0x10E0);
         p[3] = i;
         p[0xB98] = i;
     }
-    memset((void *)((u32)D_003065F4[0] + 0x14A40), 0, 0x930);
+    memset((void *)((u32)gScreenWorkMem[0] + 0x14A40), 0, 0x930);
 #endif
 }
 
@@ -4523,7 +4525,7 @@ void func_00548CD0(void) {
     s8 i;
 
     for (i = 0; i < 8; i++) {
-        release_char_motion_record(D_0063ADF0[i]);
+        release_char_motion_record(gAvatarMotions[i]);
     }
     flCompact();
 }
@@ -4572,7 +4574,7 @@ void load_avatar_model_resources(u8 *w) {
     flSetRenderState(0x62, 1);
     flSetRenderState(0, 0);
     flSetRenderState(2, 0);
-    m = (Slot1468 *)((u32)D_003065F4[0] + 0x8700);
+    m = (Slot1468 *)((u32)gScreenWorkMem[0] + 0x8700);
     m += w[3];
     m->buf = record_pool_reserve(0x20, 0);
     m->blocks = (u32 *)m->blockTable;
@@ -4595,16 +4597,16 @@ void load_mp80_motion_table(u8 *w) {
     sprintf(name, D_005ED8C0, w[0xB98]);
     r = gfx_decode_image_dispatch(name, (s32)s, 1, 0);
     if (r != 0) {
-        release_char_motion_record(D_0063ADF0[w[3]]);
+        release_char_motion_record(gAvatarMotions[w[3]]);
         flCompact();
-        D_0063ADF0[w[3]][0] = s[0];
-        D_0063ADF0[w[3]][1] = s[1];
-        decode_motion_groups_20(s, D_0063ADF0[w[3]], s + 2, r, 2);
+        gAvatarMotions[w[3]][0] = s[0];
+        gAvatarMotions[w[3]][1] = s[1];
+        decode_motion_groups_20(s, gAvatarMotions[w[3]], s + 2, r, 2);
     }
 }
 
 /* File 1 only. */
-void func_00549200(void) {
+void LobbyCamera_LoadSpot(void) {
     NetCamSpot *s = D_0062EAF8[0]->unk4;
 
     gCameraPos[0] = s->unk0;
@@ -4680,21 +4682,21 @@ f32 flCos(f32 x);
 extern f32 D_00239CDC;
 
 typedef struct { u8 used; u8 unk1[0x37]; } ObNode38;
-extern s8 D_0023C044;
+extern s8 gNodePoolCount;
 
 /* File 1 only. */
 ObNode38 *func_00549B30(ObNode38 *pool) {
     ObNode38 *n = NULL;
     s32 i;
 
-    if (D_0023C044 >= 8) {
+    if (gNodePoolCount >= 8) {
         return n;
     }
     for (i = 0; i < 8; i++) {
         if (pool[i].used == 0) {
             n = &pool[i];
             pool[i].used = 1;
-            D_0023C044++;
+            gNodePoolCount++;
             break;
         }
     }
@@ -4705,7 +4707,7 @@ ObNode38 *func_00549B30(ObNode38 *);
 void *memcpy(void *, const void *, unsigned int);
 
 /* File 1 only. */
-ObNode38 *func_00549BA0(void *src, u8 a, u8 b, ObNode38 *pool) {
+ObNode38 *NodePool_AddRecord(void *src, u8 a, u8 b, ObNode38 *pool) {
     ObNode38 *n;
 
     if ((n = func_00549B30(pool)) != 0) {
@@ -4744,7 +4746,7 @@ f32 func_00549C10(f32 *l, f32 *p) {
     return r;
 }
 
-/* One of the eight scene lights (0x38 bytes, filled by func_00549BA0): its colour, a second colour, its position and
+/* One of the eight scene lights (0x38 bytes, filled by NodePool_AddRecord): its colour, a second colour, its position and
    its range. */
 typedef struct {
     u8 used;
@@ -4784,84 +4786,15 @@ typedef struct { s8 k[2]; } LightPick;
 extern LightPick D_0023B588;
 typedef struct { f32 v[2]; } LightWeights;      /* {-1, -1}: no light picked */
 
-#ifdef NON_MATCHING /* 2 words long (157 against 155): the second loop indexes the picks with a separate add and
-                       recounts the light number after the memset, where the original reuses it */
-/* Picks the two lights that shine most on p (func_00549C10) among the eight in lights and hands them to the render
-   state as lights 0x5B and 0x5C, their colours scaled so the brightest channel is the light's weight there.
-   File 1 only. */
-void func_00549CE0(f32 *p, NetSceneLight *lights) {
-    NetRenderLight out[2];
-    LightWeights w;
-    LightPick pick;
-    s8 i;
-    NetSceneLight *l;
-    f32 d;
-    f32 m;
-    f32 s;
-    f32 *w1;
-    f32 *wp;
-    s8 *k1;
-
-    Light_ClearBytes(&w, sizeof(w));
-    pick = D_0023B588;
-    if (p == NULL) {
-        return;
-    }
-    i = 0;
-    w1 = &w.v[1];
-    k1 = &pick.k[1];
-    for (; i < 8; i++) {
-        l = &lights[i];
-        if (l->used != 0 && !(l->range <= 0.0f)) {
-            d = func_00549C10(l->col, p);
-            if (!(d <= w.v[0])) {
-                *w1 = w.v[0];
-                w.v[0] = d;
-                *k1 = pick.k[0];
-                pick.k[0] = i;
-            } else if (!(d <= *w1)) {
-                *w1 = d;
-                *k1 = i;
-            }
-        }
-    }
-    for (i = 0; i < 2; i++) {
-        memset(&out[i], 0, sizeof(NetRenderLight));
-        if (pick.k[i] >= 0) {
-            f32 *v = lights[pick.k[i]].col;
-
-            m = v[0];
-            if (m < v[1]) {
-                m = v[1];
-            }
-            if (m < v[2]) {
-                m = v[2];
-            }
-            wp = &w.v[i];
-            s = *wp = *wp / m;
-            out[i].col2[0] = v[4] * s;
-            out[i].col2[1] = v[5] * s;
-            out[i].col2[2] = v[6] * s;
-            out[i].col[0] = v[0] * s;
-            out[i].col[1] = v[1] * s;
-            out[i].col[2] = v[2] * s;
-            out[i].pos = *(Vec3 *)&v[8];
-            out[i].range = v[11];
-        }
-    }
-    flSetRenderState(0x5B, (u32)&out[0]);
-    flSetRenderState(0x5C, (u32)&out[1]);
-}
-#endif
-void bootstrap_callback_registry_and_local_identity_request();
+void LobbyLogin_RunStep();
 void show_three_line_notice(u8 *w);
-void func_0054AFE0();
-void run_auxiliary_resource_transition_and_restore_render_callback();
-void enumerate_select_and_submit_configuration_identity_records_candidate();
+void LoginWarning_RunStep();
+void LobbyPatch_RunStep();
+void AccountChoice_RunStep();
 void show_timed_message();
 void choose_connection_mode(u8 *obj);
 void TopInfo_StepNotice();
-void coordinate_profile_dictionary_and_avatar_scene_entry();
+void LoginFinish_RunStep();
 void save_personal_data_and_load_dictionary();
 typedef struct { f32 x, y, z; } NetShopVec;
 extern char D_005F2818[], D_005F2820[];
@@ -4916,16 +4849,16 @@ void load_scene_grid_header_and_fixed_bitmap(u8 *dst, char *name) {
 void run_startup_step(u8 *o) {
     switch (*(s8 *)(o + 0xe)) {
     case 0:
-        bootstrap_callback_registry_and_local_identity_request(o);
+        LobbyLogin_RunStep(o);
         break;
     case 1:
         show_three_line_notice(o);
         break;
     case 2:
-        func_0054AFE0(o);
+        LoginWarning_RunStep(o);
         break;
     case 3:
-        enumerate_select_and_submit_configuration_identity_records_candidate(o);
+        AccountChoice_RunStep(o);
         break;
     case 4:
         show_timed_message(o);
@@ -4937,13 +4870,13 @@ void run_startup_step(u8 *o) {
         TopInfo_StepNotice(o);
         break;
     case 7:
-        coordinate_profile_dictionary_and_avatar_scene_entry(o);
+        LoginFinish_RunStep(o);
         break;
     case 9:
         save_personal_data_and_load_dictionary(o);
         break;
     case 8:
-        run_auxiliary_resource_transition_and_restore_render_callback(o);
+        LobbyPatch_RunStep(o);
         break;
     }
 }
@@ -4952,11 +4885,11 @@ s32 init_config_chooser(u8 *, s8 *);
 s32 run_named_configuration_confirmation_and_name_edit_candidate(u8 *, s8 *);
 s32 run_default_configuration_name_and_confirmation_candidate(u8 *, s8 *);
 
-extern u8 D_008B90A5[];
+extern u8 gLobbyEntryKind[];
 
 char D_005F2860[] = "\215\305\220V\227\230\227p\213K\226\361\202\314\202\302\202\340\202\350";
 char D_005F2880[] = "\202\305\202\340DOD\202\252\202\310\202\242\202\314\202\305\202\310\202\265";
-char D_005F28A0[] = "\201\233\203{\203^\203\223\202\360\211\237\202\265\202\304\211\272\202\263\202\242";
+char gPressCircleText[] = "\201\233\203{\203^\203\223\202\360\211\237\202\265\202\304\211\272\202\263\202\242";
 
 /* Steps of a three-line notice: waits for the confirm button (0x20) while drawing the three lines at 0x104, 0x11B and
    0x132, then moves the start-up flow on to its step 2. */
@@ -4977,7 +4910,7 @@ void show_three_line_notice(u8 *obj) {
         ui_draw_set_color(0);
         draw_lobby_text(US_F1(0x10E, 0xDC), 0x104, 2, D_005F2860);
         draw_lobby_text(US_F1(0x109, 0xD2), 0x11B, 2, D_005F2880);
-        draw_lobby_text(US_F1(0x109, 0xD2), 0x132, 2, D_005F28A0);
+        draw_lobby_text(US_F1(0x109, 0xD2), 0x132, 2, gPressCircleText);
         break;
     case 2:
         w->step++;
@@ -4989,7 +4922,7 @@ void show_three_line_notice(u8 *obj) {
     }
 }
 
-/* Whether a notice of the given level (0 to 4) may be shown for the account state in D_008B90A5 (0 to 3): level 0
+/* Whether a notice of the given level (0 to 4) may be shown for the account state in gLobbyEntryKind (0 to 3): level 0
    always, level 4 for every state, the levels between for the states listed in each case. What the states mean is not
    known.
    Both games. */
@@ -4998,40 +4931,40 @@ s32 test_notice_priority(u8 level) {
     case 0:
         return 1;
     case 1:
-        if (D_008B90A5[0] == 0) {
+        if (gLobbyEntryKind[0] == 0) {
             return 1;
         }
         break;
     case 2:
-        if (D_008B90A5[0] == 0) {
+        if (gLobbyEntryKind[0] == 0) {
             return 1;
         }
-        if (D_008B90A5[0] == 3) {
+        if (gLobbyEntryKind[0] == 3) {
             return 1;
         }
         break;
     case 3:
-        if (D_008B90A5[0] == 0) {
+        if (gLobbyEntryKind[0] == 0) {
             return 1;
         }
-        if (D_008B90A5[0] == 3) {
+        if (gLobbyEntryKind[0] == 3) {
             return 1;
         }
-        if (D_008B90A5[0] == 2) {
+        if (gLobbyEntryKind[0] == 2) {
             return 1;
         }
         break;
     case 4:
-        if (D_008B90A5[0] == 0) {
+        if (gLobbyEntryKind[0] == 0) {
             return 1;
         }
-        if (D_008B90A5[0] == 3) {
+        if (gLobbyEntryKind[0] == 3) {
             return 1;
         }
-        if (D_008B90A5[0] == 2) {
+        if (gLobbyEntryKind[0] == 2) {
             return 1;
         }
-        if (D_008B90A5[0] == 1) {
+        if (gLobbyEntryKind[0] == 1) {
             return 1;
         }
         break;
@@ -5080,10 +5013,10 @@ void cnLbc_Init_NgServerId(void);
 s32 func_0054EFD0(void);
 
 /* Leaves the lobby's connect screen: step 1 records from func_0054EFD0 which way it was reached (D_008B90A3,
-   D_008B90A5), then enters screen mode 0 the first time, else sends the widget on to state 6.
+   gLobbyEntryKind), then enters screen mode 0 the first time, else sends the widget on to state 6.
    File 1 only. */
 #ifdef VERSION_F2
-extern u8 D_0023C0C0;
+extern u8 gAccountCount;
 /* File 2 only. */
 void choose_connection_mode(u8 *obj) {
     switch (((s8 *)obj)[0xF]) {
@@ -5093,9 +5026,9 @@ void choose_connection_mode(u8 *obj) {
         clear_overlay_callback_pool();
         enable_special_black_overlay_pass();
         cnLbc_Init_NgServerId();
-        if (D_008B90A5[0] == 0) {
-            D_008B90A5[0] = 1;
-            if (D_0023C0C0 != 1) {
+        if (gLobbyEntryKind[0] == 0) {
+            gLobbyEntryKind[0] = 1;
+            if (gAccountCount != 1) {
                 enter_screen_mode(0);
             }
         } else {
@@ -5122,11 +5055,11 @@ void choose_connection_mode(u8 *obj) {
                 D_008B90A3[0] = 1;
             }
         }
-        if (D_008B90A5[0] == 0 && func_0054EFD0() != 3) {
-            D_008B90A5[0] = 1;
+        if (gLobbyEntryKind[0] == 0 && func_0054EFD0() != 3) {
+            gLobbyEntryKind[0] = 1;
         }
-        if (D_008B90A5[0] == 0) {
-            D_008B90A5[0] = 1;
+        if (gLobbyEntryKind[0] == 0) {
+            gLobbyEntryKind[0] = 1;
             enter_screen_mode(0);
         } else {
             obj[0xE] = 6;
@@ -5156,10 +5089,9 @@ s32 dispatch_config_selection_modes(u8 *w) {
     return -1;
 }
 
-extern u8 D_0062DCF0[];
 void create_overlay_layout_lists(s8);
 void spawn_room_header_widget(s32);
-void func_0054F080(s32, s32, void *);
+void Caption_Spawn(s32, s32, void *);
 
 /* Both games. */
 s32 init_config_chooser(u8 *w, s8 *step) {
@@ -5167,7 +5099,7 @@ s32 init_config_chooser(u8 *w, s8 *step) {
         step[0] = 3;
         step[1] = 0;
         step[BY_GAME(6, 7)] = 0;
-    } else if (D_0062DCF0[0] == 0) {
+    } else if (((u8 *)&gLoginUsers)[0] == 0) {
         step[0] = 3;
         step[1] = 0;
         step[BY_GAME(6, 7)] = 0;
@@ -5178,7 +5110,7 @@ s32 init_config_chooser(u8 *w, s8 *step) {
         spawn_menu_widgets_from_table(0xB, 0, (u8 *)step + BY_GAME(6, 7), 3);
         enable_special_black_overlay_pass();
         w[BY_GAME(0x450, 0x454)] = 1;
-        func_0054F080(2, 1, 0);
+        Caption_Spawn(2, 1, 0);
         step[0] = 1;
         step[1] = 0;
         step[BY_GAME(6, 7)] = 0;
@@ -5200,7 +5132,7 @@ s32 choose_config_and_route(void *w, s8 *s) {
             s[1]++;
             *(s32 *)(s + 0x18) = 2;
             request_bank12_sound_by_event(1);
-            strcpy(D_0062E124, (char *)(D_0062DCF0 + s[BY_GAME(6, 7)] * 0x14 + JP_US(0x24, 0x44)));
+            strcpy(D_0062E124, (char *)((u8 *)&gLoginUsers + s[BY_GAME(6, 7)] * 0x14 + JP_US(0x24, 0x44)));
         }
         break;
     case 1:
@@ -5209,7 +5141,7 @@ s32 choose_config_and_route(void *w, s8 *s) {
         }
         break;
     case 2: {
-        s8 *host = (s8 *)D_0062DCF0;
+        s8 *host = (s8 *)&gLoginUsers;
 
         if (D_0062DCF4[s[BY_GAME(6, 7)] * JP_US(8, 16)] == 0) {
             if (host[s[BY_GAME(6, 7)] * 0x14 + JP_US(0x24, 0x44)] == 0) {
@@ -5260,7 +5192,7 @@ s32 show_notice_then_finish(NetNotice *n) {
 
 extern WidgetDef *D_005DE3F0[], *D_005DE4C0[];
 extern NetMenuPos D_005DE4F0[];
-extern s8 D_0062E66D[];
+extern s8 gModalCloseId[];
 
 /* the confirm box's own state: its step and wait */
 typedef struct { u8 unk0[3]; s8 step; u8 unk4[0x14]; s32 wait; } NetConfirm;
@@ -5335,7 +5267,7 @@ void create_overlay_layout_lists(s8 id) {
     WidgetDef *d;
     NetWidget *o;
 
-    D_0062E66D[0] = -1;
+    gModalCloseId[0] = -1;
     for (d = D_005DE3F0[id]; d->kind >= 0; d++) {
         o = (NetWidget *)alloc_menu_widget_obj(d);
         if (o == 0) {
@@ -5365,7 +5297,7 @@ void create_overlay_layout_lists(s8 id) {
 }
 
 /* Both games. */
-void func_0054D8D0(NET_RES(res)) {
+void FrontEnd_OnAnswerSubStepOn(NET_RES(res)) {
     NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0xC, 0xD)) {
         if (res.val == 0 || res.val == -1) {
@@ -5377,27 +5309,27 @@ void func_0054D8D0(NET_RES(res)) {
 }
 
 /* File 1 only. */
-void func_0054D940(void) {
-    if (((s8 *)D_008B90A0)[3] == 0) {
+void ServerMessage_BlockOnScreens(void) {
+    if (((s8 *)gLobbyRecord)[3] == 0) {
         if (gNetFront[0] == 0xB || gNetFront[0] == 0xD) {
-            D_0062E681[0] = 1;
+            gServerMessageBlocked[0] = 1;
         }
     } else if (gNetFront[0] == 4) {
-        D_0062E681[0] = 1;
+        gServerMessageBlocked[0] = 1;
     }
 }
 
-/* The answer to a request: sets D_0062E776 to 1 and reads the server's message.
+/* The answer to a request: sets gServerNoticeFlag to 1 and reads the server's message.
    Both games. */
 void flag_server_notice_1(CNET_RES res) {
     if (gNetFront[0] != 6) {
-        D_0062E776[0] = 1;
+        gServerNoticeFlag[0] = 1;
         cnLBS_Get_ServerMessage(gNetFrontServerMessage);
     }
 }
 
 /* File 1 only. */
-void func_0054D9E0(CNET_RES res) {
+void Chat_FetchMessage(CNET_RES res) {
     ChatMsg m;
 
     cnLBS_Get_ChatMessage(&m);
@@ -5421,11 +5353,11 @@ void mark_mode5_notice_state2(CNET_RES res) {
     }
 }
 
-/* The answer to a request: sets D_0062E776 to 2 and reads the server's message.
+/* The answer to a request: sets gServerNoticeFlag to 2 and reads the server's message.
    Both games. */
 void flag_server_notice_2(CNET_RES res) {
     if (gNetFront[0] != 6) {
-        D_0062E776[0] = 2;
+        gServerNoticeFlag[0] = 2;
         cnLBS_Get_ServerMessage(gNetFrontServerMessage);
     }
 }
@@ -5436,7 +5368,7 @@ void store_plaza_joined_users(void) {
     u16 n;
 
     cnetGet_Room_LastRecvNumber(&n);
-    Lobby_ReadPlazaJoinedUsers(n, D_0062DA00 + (n - 1) * 0x15C + 2);
+    Lobby_ReadPlazaJoinedUsers(n, gPlazaList + (n - 1) * 0x15C + 2);
 }
 
 /* Stores the joined-users record of the room just received in the lobby list.
@@ -5445,7 +5377,7 @@ void store_lobby_joined_users(void) {
     u16 n;
 
     cnetGet_Room_LastRecvNumber(&n);
-    Lobby_ReadLobbyJoinedUsers(n, D_0062BED0 + (n - 1) * 0x15C + 2);
+    Lobby_ReadLobbyJoinedUsers(n, gLobbyList + (n - 1) * 0x15C + 2);
 }
 
 /* Stores the name of the room just received in its PlazaInfo entry.
@@ -5472,7 +5404,7 @@ void store_lobby_status(void) {
     u16 n;
 
     cnetGet_Room_LastRecvNumber(&n);
-    cnLBS_Get_LobbyStatus(n, PlazaInfo + (n - 1) * 0x15C + 0xF);
+    cnLBS_Get_RoomPasswordInfo(n, PlazaInfo + (n - 1) * 0x15C + 0xF);
 }
 
 /* A session callback that does nothing.
@@ -5492,7 +5424,7 @@ void latch_mode3_event(CNET_RES res) {
 void latch_mode_3_4_13_event(CNET_RES res) {
     if (gNetFront[0] != 6) {
         if ((u32)(gNetFront[0] - 3) <= 1 || gNetFront[0] == BY_GAME(0xD, 0xE)) {
-            if (D_0062E681[0] == 0 && D_0062E689[0] == 0) {
+            if (gServerMessageBlocked[0] == 0 && D_0062E689[0] == 0) {
                 D_0062E689[0] = 1;
                 cnLBS_Get_ServerMessage(gNetFrontServerMessage);
             }
@@ -5501,7 +5433,7 @@ void latch_mode_3_4_13_event(CNET_RES res) {
 }
 
 /* File 1 only. */
-void func_0054E470(CNET_RES res) {
+void MatchEntry_ReadJoin(CNET_RES res) {
     u16 n;
 
     if (gNetFront[0] == 4) {
@@ -5511,7 +5443,7 @@ void func_0054E470(CNET_RES res) {
 }
 
 /* Both games. */
-void func_0054E4C0(CNET_RES res) {
+void ChatBinary_OnReceive(CNET_RES res) {
     ChatBin b;
     ChatBinHead *h;
 
@@ -5521,7 +5453,7 @@ void func_0054E4C0(CNET_RES res) {
         if (h->kind == 0) {
             D_0062EBA9[0] = h->val;
         } else if (h->kind == 1 && gNetFront[0] == BY_GAME(0xE, 0xC)) {
-            func_005B30A0(&b);
+            Chat_AppendChunk(&b);
         }
     }
 }
@@ -5530,7 +5462,7 @@ void func_0054E4C0(CNET_RES res) {
 extern u8 D_0063449C[], D_0062FC0C[], D_0062FA1C[], D_0062FA30[], D_008B9120[], D_008B9128[];
 extern s8 D_0062E762[];
 extern s32 D_0062E344[], D_0062E348[], D_0062E34C[];
-void func_00557750(s32 *out);
+void ServerNotice_GetFirst(s32 *out);
 void func_00557760(s32 *out);
 #define LOGIN_WARNING D_0063449C
 #define LOGIN_HANDLE D_0062FA1C
@@ -5551,10 +5483,10 @@ extern s8 D_0062EB7A[];
 void enter_screen_mode(s32 mode);
 
 /* The lobby server's answers while logging in (res.val -1 for a refusal, res.id which answer). Answer 4 asks for the
-   login warning, 1 moves on to step 3 (straight on, or by step 7 when the account state D_008B90A5 is set), 2 keeps
+   login warning, 1 moves on to step 3 (straight on, or by step 7 when the account state gLobbyEntryKind is set), 2 keeps
    the decided user ID, handle and mini data and copies the ID and handle aside, 5, 3 and 0 move to steps 1, 8 and 5.
    File 2 also takes answer 12: the two values of the server's notice, as counts of half seconds (x 30 frames, not
-   below 0), around func_005BE050. A refusal with id 7 or 8 shows the server's message (the notice kind 1 or 2) and
+   below 0), around Lobby_GetTimeLimit. A refusal with id 7 or 8 shows the server's message (the notice kind 1 or 2) and
    id 9 goes to screen mode 4.
    Both games: File 2 adds answer 12, which makes its switch a chain of tests instead of a jump table. */
 void CallBack_Event_Login(CNET_RES res) {
@@ -5570,7 +5502,7 @@ void CallBack_Event_Login(CNET_RES res) {
             cnLBS_Get_LoginWarningMessage(LOGIN_WARNING);
             break;
         case 1:
-            if (D_008B90A5[0] == 0) {
+            if (gLobbyEntryKind[0] == 0) {
                 gNetFrontStep2[0] = 0;
                 gNetFrontStep[0] = 3;
                 gNetFrontStep3[0] = 0;
@@ -5601,12 +5533,12 @@ void CallBack_Event_Login(CNET_RES res) {
             break;
 #ifdef VERSION_F2
         case 12:
-            func_00557750(&t);
+            ServerNotice_GetFirst(&t);
             D_0062E348[0] = t * 30;
             if (D_0062E348[0] < 0) {
                 D_0062E348[0] = 0;
             }
-            func_005BE050(D_0062E344);
+            Lobby_GetTimeLimit(D_0062E344);
             func_00557760(&t);
             D_0062E34C[0] = t * 30;
             if (D_0062E34C[0] < 0) {
@@ -5637,7 +5569,7 @@ void CallBack_Event_Login(CNET_RES res) {
 }
 
 /* Both games. */
-void func_0054E750(CNET_RES res) {
+void FrontEnd_OnAnswerSubStepOr7(CNET_RES res) {
     if (gNetFront[0] != 6) {
         if (res.val == 0) {
             gNetFrontStep2[0]++;
@@ -5648,20 +5580,20 @@ void func_0054E750(CNET_RES res) {
 }
 
 /* File 1 only. */
-void func_0054E8D0(void) {
-    func_0055EC90(D_006294A2);
+void Annex_ReadPlayerCount(void) {
+    Cnet_GetAnnexPlayerCount(gAnnexPlayerCount);
 }
 
 extern s8 gNetFrontStep3[], gNetFrontStep2[];
 extern u8 gNetFrontServerMessage[], D_00633E24[];
-void func_00557500(void *);
+void LobbyRecord_CopyPersonal(void *);
 
 typedef struct { char id[8]; char handle[0x14]; u8 prop[0xF0]; } NetLeaver;
 void cnLBS_Get_RoomLeaveUser(NetLeaver *);
 
 /* A lobby callback: someone else left the room. It does not read the result.
    Both games. */
-void func_0054E8E0(NET_RES(r)) {
+void Room_OtherLeftCallback(NET_RES(r)) {
     NET_RES_TAKE(r)
     NetLeaver u;
     s32 i;
@@ -5680,7 +5612,7 @@ void func_0054E8E0(NET_RES(r)) {
             break;
         }
     }
-    for (i = 0, e = (u8 *)(D_003065F4[0] + BY_GAME(0xD8588, 0xC3048)); i < 4; i++, e += 0x820) {
+    for (i = 0, e = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048)); i < 4; i++, e += 0x820) {
         if (*(s8 *)(e + 4) == 0) {
             strcpy((char *)e + 4, u.id);
             e[0] = 1;
@@ -5691,13 +5623,13 @@ void func_0054E8E0(NET_RES(r)) {
 }
 
 /* Both games. */
-void func_0054EBE0(NET_RES(res)) {
+void PersonalRecord_OnAnswer(NET_RES(res)) {
     NET_RES_TAKE(res)
     if (gNetFront[0] != 6) {
         if (res.val == 0) {
             gNetFrontStep3[0] = 0;
             gNetFrontStep2[0]++;
-            func_00557500(D_00633E24);
+            LobbyRecord_CopyPersonal(D_00633E24);
         } else {
             cnLBS_Get_ServerMessage(gNetFrontServerMessage);
             gNetFrontStep3[0] = 0;
@@ -5707,7 +5639,7 @@ void func_0054EBE0(NET_RES(res)) {
 }
 
 /* Both games. */
-void func_0054EC70(CNET_RES res) {
+void FrontEnd_OnAnswerSubStep8(CNET_RES res) {
     if (gNetFront[0] != 6) {
         if (res.val == 0) {
             gNetFrontStep2[0] = 8;
@@ -5741,7 +5673,7 @@ s32 wait_request_or_leave(void) {
 /* The record of a finished match that the lobby server asks for: played when there is a stored time, the stage
    numbers, the session's name, the memory card error and, for the other players in the four shop slots (not this
    player's ID), each one's character slot (+8 for a second costume, with the costume's base slot looked up in
-   D_00358F00, which ends at 999), whether that slot is in use, ID and handle. */
+   gNpcIdRecords, which ends at 999), whether that slot is in use, ID and handle. */
 typedef struct BattleResult {
     u8 played;
     s8 unk1;
@@ -5761,7 +5693,7 @@ typedef struct BattleResult {
 } BattleResult;
 typedef struct SlotMap { u16 from; u8 to; u8 pad[9]; } SlotMap;
 typedef struct ResultScreen { u8 pad0[8]; u8 unk8; s8 unk9; u8 padA[2]; s16 unkC; u8 padE[0x42B]; u8 unk439; } ResultScreen;
-extern SlotMap D_00358F00[];
+extern SlotMap gNpcIdRecords[];
 extern s32 D_008B910C[];
 extern u8 D_008B9110[], D_008B9120[];
 extern s8 D_008B90AA[], D_008B90AB[];
@@ -5773,7 +5705,7 @@ extern s16 D_008B90A8[];
 #define get_shop_slot_state_by_id func_8242F0
 #define get_network_auxiliary_flag_byte func_824370
 void get_stored_times(s32 *a, u32 *b);
-s32 read_shop_slot(s8 id, s8 *a, s8 *b, void *name, void *second);
+s32 MatchPlayer_Get(s8 id, s8 *a, s8 *b, void *name, void *second);
 s8 get_shop_slot_state_by_id(s8 id);
 s32 get_network_auxiliary_flag_byte(void);
 s16 mcsls_get_error_code(void);
@@ -5810,18 +5742,18 @@ void record_battle_result(ResultScreen *w) {
     for (i = 0, n = 0; i < 4; i++) {
         memset(id, 0, 9);
         memset(handle, 0, 17);
-        read_shop_slot(i, &a, &b, id, handle);
+        MatchPlayer_Get(i, &a, &b, id, handle);
         if (id[0] != 0 && strcmp(id, (char *)D_008B9120) != 0) {
             r.slot[n] = a;
             if (b != 0) {
                 r.slot[n] += 8;
                 k = 0;
                 while (1) {
-                    if (D_00358F00[k].from == 999) {
+                    if (gNpcIdRecords[k].from == 999) {
                         break;
                     }
-                    if (a - 1 == D_00358F00[k].from) {
-                        a = D_00358F00[k].to;
+                    if (a - 1 == gNpcIdRecords[k].from) {
+                        a = gNpcIdRecords[k].to;
                         break;
                     }
                     k++;
@@ -5839,7 +5771,7 @@ void record_battle_result(ResultScreen *w) {
     }
     cnLBS_Set_BattleResult(&r);
     w->unk439 = 0;
-    if (D_008B90A5[0] == 3) {
+    if (gLobbyEntryKind[0] == 3) {
         if (r.time0 == 0) {
             w->unk439 = 0;
         } else if (get_network_auxiliary_flag_byte() == 0) {
@@ -5852,26 +5784,26 @@ void record_battle_result(ResultScreen *w) {
 #undef get_shop_slot_state_by_id
 #undef get_network_auxiliary_flag_byte
 
-extern u8 D_0023C0C0;
-extern u8 D_0068BA70[];
+extern u8 gAccountCount;
+extern u8 gAccountList[];
 
-/* Which kinds the accounts (D_0068BA70, 0x104 bytes each, D_0023C0C0 of them) have: 1 for state 1 or 3, 2 for
+/* Which kinds the accounts (gAccountList, 0x104 bytes each, gAccountCount of them) have: 1 for state 1 or 3, 2 for
    state 2 or 3.
    File 1 only. */
 s32 func_0054EFD0(void) {
-    u8 n = D_0023C0C0;
+    u8 n = gAccountCount;
     s32 r = 0;
     s32 i;
     s32 state;
 
-    for (i = 0; i < D_0023C0C0; i++) {
-        state = *(s32 *)(D_0068BA70 + i * 0x104 + 0x100);
+    for (i = 0; i < gAccountCount; i++) {
+        state = *(s32 *)(gAccountList + i * 0x104 + 0x100);
         if (state == 1 || state == 3) {
             r |= 1;
         }
     }
     for (i = 0; i < n; i++) {
-        state = *(s32 *)(D_0068BA70 + i * 0x104 + 0x100);
+        state = *(s32 *)(gAccountList + i * 0x104 + 0x100);
         if (state == 2 || state == 3) {
             r |= 2;
         }
@@ -5880,7 +5812,7 @@ s32 func_0054EFD0(void) {
 }
 
 /* Both games. */
-void func_0054F080(s32 a, s32 b, void *c) {
+void Caption_Spawn(s32 a, s32 b, void *c) {
     u8 *t = allocate_first_free_overlay_callback();
 
     if (t != NULL) {
@@ -5974,7 +5906,7 @@ typedef struct {
     u16 count;                      /* 0x24 */
     u8 unk26;                       /* 0x26 */
 } NetTextDraw;
-extern NetTextDraw D_0064AF60;
+extern NetTextDraw gNetTextDraw;
 s32 split_text_into_segments(void);
 void draw_text_segments(s32, f32, f32);
 
@@ -5990,21 +5922,21 @@ void draw_tagged_text_default_font(u8 *text, f32 x, f32 y, f32 unk8) {
     s32 i;
 
     if (!IsSjisLead(*text)) {
-        D_0064AF60.unk8 = unk8;
-        D_0064AF60.unk18 = 5;
-        D_0064AF60.unk26 = 6;
-        D_0064AF60.x = x;
-        D_0064AF60.curX = x;
-        D_0064AF60.y = y;
-        D_0064AF60.curY = y;
-        D_0064AF60.unk14 = 0;
-        D_0064AF60.text = text;
-        D_0064AF60.unk20 = 0;
-        D_0064AF60.end = 0;
+        gNetTextDraw.unk8 = unk8;
+        gNetTextDraw.unk18 = 5;
+        gNetTextDraw.unk26 = 6;
+        gNetTextDraw.x = x;
+        gNetTextDraw.curX = x;
+        gNetTextDraw.y = y;
+        gNetTextDraw.curY = y;
+        gNetTextDraw.unk14 = 0;
+        gNetTextDraw.text = text;
+        gNetTextDraw.unk20 = 0;
+        gNetTextDraw.end = 0;
         ui_draw_set_color(0);
         for (i = 0; i < 26; i++) {
             draw_text_segments(split_text_into_segments(), 0.0f, 0.0f);
-            if (D_0064AF60.end != 0) {
+            if (gNetTextDraw.end != 0) {
                 break;
             }
         }
@@ -6018,21 +5950,21 @@ void draw_tagged_text_sized(f32 x, f32 y, f32 unk8, f32 a, f32 b, u8 *text) {
     s32 i;
 
     if (!IsSjisLead(*text)) {
-        D_0064AF60.unk8 = unk8;
-        D_0064AF60.unk18 = 5;
-        D_0064AF60.unk26 = 6;
-        D_0064AF60.x = x;
-        D_0064AF60.curX = x;
-        D_0064AF60.y = y;
-        D_0064AF60.curY = y;
-        D_0064AF60.unk14 = 0;
-        D_0064AF60.text = text;
-        D_0064AF60.unk20 = 0;
-        D_0064AF60.end = 0;
+        gNetTextDraw.unk8 = unk8;
+        gNetTextDraw.unk18 = 5;
+        gNetTextDraw.unk26 = 6;
+        gNetTextDraw.x = x;
+        gNetTextDraw.curX = x;
+        gNetTextDraw.y = y;
+        gNetTextDraw.curY = y;
+        gNetTextDraw.unk14 = 0;
+        gNetTextDraw.text = text;
+        gNetTextDraw.unk20 = 0;
+        gNetTextDraw.end = 0;
         ui_draw_set_color(0);
         for (i = 0; i < 26; i++) {
             draw_text_segments(split_text_into_segments(), a, b);
-            if (D_0064AF60.end != 0) {
+            if (gNetTextDraw.end != 0) {
                 break;
             }
         }
@@ -6094,7 +6026,7 @@ u8 *alloc_menu_widget_obj(WidgetDef *d) {
 
 extern s8 D_0062E674[];
 extern u16 D_0062DCC2[];
-extern s8 D_0062DCBE[];
+extern s8 gLobbyCount[];
 extern s8 D_0062E676[];
 extern s8 D_0062EB05[], D_0062EB07[], D_0062EB08[];
 extern f32 kTwoPi;
@@ -6102,7 +6034,7 @@ f32 flSin(f32);
 
 /* A list page's pulsing arrow: shown unless the list it watches is at its start (arrow 0, unk3 0) or its end (arrow
    1); its brightness follows a sine wave. Channel 8 watches the lobby list (D_0062DCC2 lobbies, five a page), 6 the
-   room list (D_0062DCBE, seven a page), 0xA and 0x11 the friend list (D_0062EB05, seven a page), 0x22 and 0x23 (File
+   room list (gLobbyCount, seven a page), 0xA and 0x11 the friend list (D_0062EB05, seven a page), 0x22 and 0x23 (File
    2 only) a page record (+8 the count, +0xE the first shown), 2 a choice whose last is unkB - 1, and the rest the
    same through the byte unk10 points at. It closes itself once a dialog is up (D_0062E673).
    Both games. */
@@ -6151,7 +6083,7 @@ void animate_choice_arrow_visibility_and_alpha_phase(NetWidget *w) {
                     w->drawn = 0;
                 }
             } else {
-                n = *(u16 *)D_0062DCBE;
+                n = *(u16 *)gLobbyCount;
                 if (n >= 7) {
                     if (D_0062E676[0] == n - 7) {
                         w->drawn = 0;
@@ -6253,13 +6185,13 @@ void animate_choice_arrow_visibility_and_alpha_phase(NetWidget *w) {
 extern u8 D_0062E66F[];
 void func_005511B0(void);
 extern NetListLine *D_005DDBD0[];
-extern s8 D_0062DCBE[];
+extern s8 gLobbyCount[];
 extern s8 D_0062E673[];
 extern s8 D_0062E677[], D_0062E676[];
 extern char D_005F2AF0[];
 
 /* A line of a list page (w->channel the page, w->unk3 the line), lit while the page has chosen it; page 8 only has
-   D_0062DCBE lines.
+   gLobbyCount lines.
    Both games. */
 void draw_choice_row(NetWidget *w) {
     s8 *page = w->unk10;
@@ -6286,7 +6218,7 @@ void draw_choice_row(NetWidget *w) {
         } else if (D_0062E673[0] == 1) {
             release_overlay_callback_record(w);
         } else {
-            if (w->channel == 8 && w->unk3 >= *(u16 *)D_0062DCBE) {
+            if (w->channel == 8 && w->unk3 >= *(u16 *)gLobbyCount) {
                 return;
             }
             line = D_005DDBD0[w->channel];
@@ -6334,7 +6266,7 @@ void draw_scrolled_choice_row(s8 *w) {
             w[5] = 0;
         } else if (D_0062E673[0] == 1) {
             release_overlay_callback_record(w);
-        } else if (w[3] < *(u16 *)D_0062DCBE) {
+        } else if (w[3] < *(u16 *)gLobbyCount) {
             line = D_005DDBD0[(u8)w[2]];
             line += w[3];
             chosen = D_0062E677[0];
@@ -6494,7 +6426,7 @@ void create_modal_with_payload(s32 kind, s32 arg, s32 obj) {
     u8 *t;
 
     D_0062E66F[0] = 0;
-    D_0062E66D[0] = -1;
+    gModalCloseId[0] = -1;
     D_0062E66E[0] = 1;
     t = allocate_first_free_overlay_callback();
     if (t != 0) {
@@ -6549,7 +6481,7 @@ void create_modal_for_tagged_text(u8 kind, void *arg) {
     u8 *t;
 
     D_0062E66F[0] = 0;
-    D_0062E66D[0] = -1;
+    gModalCloseId[0] = -1;
     D_0062E66E[0] = 1;
     t = allocate_first_free_overlay_callback();
     if (t != 0) {
@@ -6563,8 +6495,8 @@ void create_modal_for_tagged_text(u8 kind, void *arg) {
 }
 
 /* Both games. */
-s32 widget_channel_matches(u8 *o) {
-    s8 v = D_0062E66D[0];
+s32 Widget_ChannelMatches(u8 *o) {
+    s8 v = gModalCloseId[0];
     if (v == o[2]) {
         return 1;
     }
@@ -6572,7 +6504,7 @@ s32 widget_channel_matches(u8 *o) {
 }
 
 void draw_tagged_text_default_font(u8 *, f32, f32, f32);
-s32 widget_channel_matches(u8 *o);
+s32 Widget_ChannelMatches(u8 *o);
 extern u8 D_00639AC7[];
 
 /* A widget showing the page at w->unk10 (w->channel == 1: with the received handle above it) until the page's channel
@@ -6586,8 +6518,8 @@ void draw_tagged_text_modal(NetWidget *w) {
         if (w->channel == 1) {
             D_00639AC7[0] = 1;
         }
-        if (widget_channel_matches((u8 *)w) != 0) {
-            if (D_0062E66D[0] != -1) {
+        if (Widget_ChannelMatches((u8 *)w) != 0) {
+            if (gModalCloseId[0] != -1) {
                 D_0062E66E[0] = 0;
             }
             w->step = 2;
@@ -6596,8 +6528,8 @@ void draw_tagged_text_modal(NetWidget *w) {
     case 1:
         if (w->unk10 == NULL) {
             w->step = 2;
-        } else if (widget_channel_matches((u8 *)w) != 0) {
-            if (D_0062E66D[0] != -1) {
+        } else if (Widget_ChannelMatches((u8 *)w) != 0) {
+            if (gModalCloseId[0] != -1) {
                 D_0062E66E[0] = 0;
             }
             w->step = 2;
@@ -6618,6 +6550,7 @@ void draw_tagged_text_modal(NetWidget *w) {
 
 /* Draws the text items starting at e one after another up to the item marked as last.
    Both games. */
+typedef struct { s8 end; s8 size; s8 color; s8 c; s16 x; s16 y; void *ptr; } DrawItem;
 void draw_text_items(DrawItem *e) {
     for (;;) {
         ui_draw_set_color(e->color);
@@ -6689,12 +6622,12 @@ void draw_header_label(u8 *obj) {
 
 /* Both games. */
 void enable_special_black_overlay_pass(void) {
-    D_0062EBA8[0] = 1;
+    gNetBlackOverlay[0] = 1;
 }
 
 extern s16 D_0023B58C[2];
 extern f32 D_0062EB98[];
-void func_00552880(NetWidget *w);
+void ProgressBar_Draw(NetWidget *w);
 
 /* Both games. */
 void create_progress_overlay(s32 total) {
@@ -6707,7 +6640,7 @@ void create_progress_overlay(s32 total) {
             return;
         }
         t[0] = 1;
-        *(void (**)(NetWidget *))(t + 0xC) = func_00552880;
+        *(void (**)(NetWidget *))(t + 0xC) = ProgressBar_Draw;
         t[2] = i;
         *(s16 *)(t + 0x22) = D_0023B58C[i];
         *(f32 **)(t + 0x10) = (f32 *)D_0062EB9C;
@@ -6730,7 +6663,7 @@ void Han2zen(char *, char *);
 /* The bar and percentage shown while D_0062EB9C counts up to 200: widget 0 the frame, widget 1 the bar, its width
    D_00239EB4 per unit, and the number in full width digits below.
    Both games. */
-void func_00552880(NetWidget *w) {
+void ProgressBar_Draw(NetWidget *w) {
     char text[0x20];
     char zen[0x20];
     s32 len;
@@ -6770,11 +6703,11 @@ void func_00552880(NetWidget *w) {
     }
 }
 
-/* Returns the work area at D_003065F4[0] + 0x15540, which the functions below read as 0x48-byte records with names and
+/* Returns the work area at gScreenWorkMem[0] + 0x15540, which the functions below read as 0x48-byte records with names and
    labels. "Profile" is a guess: the same area also holds a file the lobby downloads (see unknowns.tsv).
    File 1 only. */
 s32 resolve_session_profile_blob_workspace(void) {
-    return D_003065F4[0] + 0x15540;
+    return gScreenWorkMem[0] + 0x15540;
 }
 
 typedef struct { u8 unk0[3]; char unk3[0x41]; s32 unk44; } ObRec48;
@@ -7033,8 +6966,8 @@ int sceUsbKbClearRbuf();
 #endif
 /* Both games. */
 void Lobby_InitKeyboard(void) {
-    D_0023C050 = softkeyboard;
-    D_0023C050[0x3B] = 0;
+    lpSKey = softkeyboard;
+    lpSKey[0x3B] = 0;
 #ifdef VERSION_F2
     sceUsbKbSetRepeat(0, 0x14, 4);
     sceUsbKbClearRbuf(0);
@@ -7042,7 +6975,7 @@ void Lobby_InitKeyboard(void) {
 }
 
 void sk_yn_kigou_func();
-void func_005A5610(u8 *);
+void hk_kbd_input_sub(u8 *);
 extern u8 *lpSKey;
 #define SKB(o) (*(u8 *)(lpSKey + SKO(o)))
 #define SKS8(o) (*(s8 *)(lpSKey + SKO(o)))
@@ -7078,9 +7011,9 @@ u32 sk_key_repeat(u32 held, u32 trig) {
 
 /* Types a key: while the pad has the keyboard (skbActive 1), the on-screen key goes to the symbol list's own input
    (symbolMode), or to sk_moji_input while converting or while the cursor is on the grid; while the USB keyboard has
-   it, func_005A5610 types the USB key instead. Offsets: skbActive, symbolMode, converting, offGrid (keyboard.h).
+   it, hk_kbd_input_sub types the USB key instead. Offsets: skbActive, symbolMode, converting, offGrid (keyboard.h).
    Both games. */
-// src: MH1 0x00209B80 (the code of sk_cmd_input; calls sk_key_repeat, sk_moji_input, func_005A5610, sk_yn_kigou_func)
+// src: MH1 0x00209B80 (the code of sk_cmd_input; calls sk_key_repeat, sk_moji_input, hk_kbd_input_sub, sk_yn_kigou_func)
 void sk_cmd_input(u8 *key) {
     s8 m = SKS8(BY_GAME(0x30, 0x34));
 
@@ -7098,7 +7031,7 @@ void sk_cmd_input(u8 *key) {
             sk_moji_input(key);
         }
     } else {
-        func_005A5610(key);
+        hk_kbd_input_sub(key);
     }
 }
 
@@ -7116,16 +7049,16 @@ void sk_reibun_input(void) {
     char *src;
     s32 n;
 
-    if (((NetReibunRef *)D_0023C050)->unkC != 0) {
+    if (((NetReibunRef *)lpSKey)->unkC != 0) {
         cmd_kakutei_all();
-        src = (char *)((NetReibunRef *)D_0023C050)->unkC->unkC;
+        src = (char *)((NetReibunRef *)lpSKey)->unkC->unkC;
         if (src == 0) {
             request_bank12_sound_by_event(5);
         } else {
             strcpy(text, src);
-            n = kbd_insert(D_0023C050 + 0x4C, text, *(u16 *)(D_0023C050 + 0x2E), *(u16 *)(D_0023C050 + 0x3E));
-            *(u16 *)(D_0023C050 + 0x2E) = *(u16 *)(D_0023C050 + 0x2E) + n;
-            D_0023C050[0x2D] = (*(u8 **)D_0023C050)[0x10] & 0x7F;
+            n = kbd_insert(lpSKey + 0x4C, text, *(u16 *)(lpSKey + 0x2E), *(u16 *)(lpSKey + 0x3E));
+            *(u16 *)(lpSKey + 0x2E) = *(u16 *)(lpSKey + 0x2E) + n;
+            lpSKey[0x2D] = (*(u8 **)lpSKey)[0x10] & 0x7F;
             request_bank12_sound_by_event(1);
         }
     }
@@ -7140,19 +7073,19 @@ void sk_reibun_input(void) {
     char text[0x100];
     s32 n;
 
-    if (((NetReibunRef *)D_0023C050)->unkC != 0) {
+    if (((NetReibunRef *)lpSKey)->unkC != 0) {
         cmd_kakutei_all();
-        strcpy(text, ((NetReibunRef *)D_0023C050)->unkC->unkC);
-        n = kbd_insert(D_0023C050 + 0x48, text, *(u16 *)(D_0023C050 + 0x2E), *(u16 *)(D_0023C050 + 0x3E));
-        *(u16 *)(D_0023C050 + 0x2E) = *(u16 *)(D_0023C050 + 0x2E) + n;
-        D_0023C050[0x2D] = (*(u8 **)D_0023C050)[0x10] & 0x7F;
+        strcpy(text, ((NetReibunRef *)lpSKey)->unkC->unkC);
+        n = kbd_insert(lpSKey + 0x48, text, *(u16 *)(lpSKey + 0x2E), *(u16 *)(lpSKey + 0x3E));
+        *(u16 *)(lpSKey + 0x2E) = *(u16 *)(lpSKey + 0x2E) + n;
+        lpSKey[0x2D] = (*(u8 **)lpSKey)[0x10] & 0x7F;
         request_bank12_sound_by_event(1);
     }
 }
 #endif
 
 extern s8 D_0062E673[];
-extern s8 D_0062DCBE[];
+extern s8 gLobbyCount[];
 /* A marker beside a list line: set up, then each frame shown (drawn flag 1) while the watched page's chosen line
    (page[0]) is not this widget's line (w[3]), and hidden when it is; on page 6 also hidden for lines past the list's
    end.
@@ -7186,7 +7119,7 @@ void show_unchosen_entry_marker(s8 *w) {
             }
             switch ((u8)w[2]) {
             case 6:
-                if (w[3] >= *(u16 *)D_0062DCBE) {
+                if (w[3] >= *(u16 *)gLobbyCount) {
                     w[1] = 0;
                 }
                 break;
@@ -7275,7 +7208,7 @@ void set_avatar_action(s8 *w, s32 kind) {
 
 void set_screen_page_1();
 void reset_frontend_phases_and_set_mode_two();
-void func_005A9900();
+void FrontEnd_SetMode3();
 void msgbox_task_notice();
 void msgbox_task_yesno();
 void set_screen_page_6();
@@ -7350,7 +7283,7 @@ void run_chosen_popup_item(s8 *w) {
         reset_frontend_phases_and_set_mode_two(w);
         break;
     case 4:
-        func_005A9900(w);
+        FrontEnd_SetMode3(w);
         break;
     case 5:
     case 10:
@@ -7424,7 +7357,7 @@ extern s8 D_0062E670[];
 void update_modal_choice_cursor(s8 *w) {
     s8 *page = *(s8 **)(w + 0x10);
 
-    if (widget_channel_matches((u8 *)w) != 0) {
+    if (Widget_ChannelMatches((u8 *)w) != 0) {
         release_overlay_callback_record(w);
         return;
     }
@@ -7526,86 +7459,6 @@ void read_markup_tags(NetTextSeg *);
 
 /* Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment.
    Both games. */
-#ifdef NON_MATCHING   /* 7 words: the lead byte and its unsigned copy sit in v1/a0, the original has a0/v1; the last branch loads the cursor after bumping the count */
-s32 split_text_into_segments(void) {
-    NetTextSeg *seg;
-    NetTextSeg *last;
-    u8 n;
-    u8 st;
-    s8 ch;
-
-    memset(D_0064AD00, 0, 0x258);
-    D_0064AF60.count = 0;
-    seg = D_0064AD00;
-    last = D_0064AD00;
-    D_0064AF60.unk22[0] = 0;
-    n = 0;
-    while (D_0064AF60.unk22[0] != 4 && D_0064AF60.unk22[0] != 8 && D_0064AF60.unk22[0] != 9) {
-        for (;;) {
-        if (n > 30) {
-            D_0064AF60.end = 1;
-            return (s32)seg;
-        }
-        ch = *D_0064AF60.text;
-        if (!IsSjisLead(ch)) {
-            if ((s8)*D_0064AF60.text == 0) {
-                D_0064AF60.end = 1;
-                return (s32)seg;
-            }
-            D_0064AF60.unk22[0] = 0;
-            read_markup_tags(seg);
-            st = D_0064AF60.unk22[0];
-            if (st == 0) {
-                D_0064AF60.count += 1;
-                if ((s8)*D_0064AF60.text == 0x5C) {
-                    D_0064AF60.text += 1;
-                    seg->flags = 1;
-                    n++;
-                    last = seg;
-                    seg->start = (s8 *)D_0064AF60.text;
-                    seg->len = 1;
-                    seg++;
-                } else {
-                    D_0064AF60.text += 1;
-                    last->len += 1;
-                }
-            } else if (st == 8 || st == 4 || st == 9) {
-                if (D_0064AF60.end != 2 && st == 8) {
-                    D_0064AF60.end = 1;
-                }
-                return (s32)seg;
-            } else {
-                if ((s8)*D_0064AF60.text == 0x5C) {
-                    D_0064AF60.text += 1;
-                    seg->len = 1;
-                    D_0064AF60.count += 1;
-                } else {
-                    seg->len = 0;
-                }
-                seg->start = (s8 *)D_0064AF60.text;
-                n++;
-                last = seg;
-                seg++;
-            }
-            continue;
-        } else {
-            if (D_0064AF60.unk20 == 2) {
-                D_0064AF60.unk20 = 1;
-                last = seg;
-                seg->flags = 1;
-                seg->start = (s8 *)D_0064AF60.text;
-                seg->len = 0;
-                seg++;
-            }
-            D_0064AF60.text += 2;
-            last->len += 2;
-            D_0064AF60.count += 2;
-        }
-        }
-    }
-    return (s32)seg;
-}
-#endif
 
 extern u8 D_005DE560[];
 extern f32 D_005DE570[];
@@ -7620,7 +7473,7 @@ void draw_text_segments(s32 n, f32 sizeArg, f32 lineArg) {
     u32 flags;
     s32 size;
 
-    if (D_0064AF60.end != 2) {
+    if (gNetTextDraw.end != 2) {
         size = sizeArg;
         seg = D_0064AD00;
         for (i = 0; i < 30; seg++, i++) {
@@ -7630,7 +7483,7 @@ void draw_text_segments(s32 n, f32 sizeArg, f32 lineArg) {
             flags = seg->flags;
             for (bit = 0; bit < 16; bit++) {
                 if (seg->flags & 2) {
-                    D_0064AF60.unk18 = seg->size;
+                    gNetTextDraw.unk18 = seg->size;
                 }
                 if (flags & 1) {
                     flags >>= 1;
@@ -7638,50 +7491,50 @@ void draw_text_segments(s32 n, f32 sizeArg, f32 lineArg) {
                     case -1:
                         break;
                     case 0:
-                        switch (D_0064AF60.unk26) {
+                        switch (gNetTextDraw.unk26) {
                         case 5:
-                            D_0064AF60.x = D_0064AF60.curX + (198.0f - (f32)((s32)((u32)D_0064AF60.count >> 1) * 10) * D_005DE570[D_0064AF60.unk18]);
+                            gNetTextDraw.x = gNetTextDraw.curX + (198.0f - (f32)((s32)((u32)gNetTextDraw.count >> 1) * 10) * D_005DE570[gNetTextDraw.unk18]);
                             break;
                         case 6:
-                            D_0064AF60.x = D_0064AF60.curX;
+                            gNetTextDraw.x = gNetTextDraw.curX;
                             break;
                         case 7:
-                            D_0064AF60.x = D_0064AF60.curX + (396.0f - D_0064AF60.count * (20.0f * D_005DE570[D_0064AF60.unk18] / 2.0f));
+                            gNetTextDraw.x = gNetTextDraw.curX + (396.0f - gNetTextDraw.count * (20.0f * D_005DE570[gNetTextDraw.unk18] / 2.0f));
                             break;
                         }
                         break;
                     case 3:
-                        D_0064AF60.x = D_0064AF60.curX;
+                        gNetTextDraw.x = gNetTextDraw.curX;
                         if (!lineArg) {
-                            D_0064AF60.y += 24.0f * D_005DE570[D_0064AF60.unk18];
+                            gNetTextDraw.y += 24.0f * D_005DE570[gNetTextDraw.unk18];
                         } else {
-                            D_0064AF60.y += lineArg;
+                            gNetTextDraw.y += lineArg;
                         }
                         break;
                     case 4:
-                        D_0064AF60.unk26 = 5;
-                        D_0064AF60.x = D_0064AF60.curX + (198.0f - 10.0f * (s32)((u32)D_0064AF60.count >> 1) * D_005DE570[D_0064AF60.unk18]);
+                        gNetTextDraw.unk26 = 5;
+                        gNetTextDraw.x = gNetTextDraw.curX + (198.0f - 10.0f * (s32)((u32)gNetTextDraw.count >> 1) * D_005DE570[gNetTextDraw.unk18]);
                         break;
                     case 5:
-                        D_0064AF60.unk26 = 6;
-                        D_0064AF60.x = D_0064AF60.curX;
+                        gNetTextDraw.unk26 = 6;
+                        gNetTextDraw.x = gNetTextDraw.curX;
                         break;
                     case 6:
-                        D_0064AF60.unk26 = 7;
-                        D_0064AF60.x = D_0064AF60.curX + (396.0f - D_0064AF60.count * (20.0f * D_005DE570[D_0064AF60.unk18] / 2.0f));
+                        gNetTextDraw.unk26 = 7;
+                        gNetTextDraw.x = gNetTextDraw.curX + (396.0f - gNetTextDraw.count * (20.0f * D_005DE570[gNetTextDraw.unk18] / 2.0f));
                         break;
                     case 7:
                         return;
                     case 1:
-                        D_0064AF60.unk18 = seg->size;
+                        gNetTextDraw.unk18 = seg->size;
                         break;
                     case 2:
                     case 9:
                         ui_draw_set_color(D_005DE560[seg->color]);
                         break;
                     case 8:
-                        D_0064AF60.x = D_0064AF60.curX;
-                        D_0064AF60.y += seg->lines * (24.0f * D_005DE570[D_0064AF60.unk18]);
+                        gNetTextDraw.x = gNetTextDraw.curX;
+                        gNetTextDraw.y += seg->lines * (24.0f * D_005DE570[gNetTextDraw.unk18]);
                         break;
                     }
                 } else {
@@ -7696,12 +7549,12 @@ void draw_text_segments(s32 n, f32 sizeArg, f32 lineArg) {
                 memcpy(D_0064AA00, seg->start, seg->len);
                 D_0064AA00[seg->len] = 0;
                 if (!sizeArg) {
-                    ui_draw_set_size(20.0f * D_005DE570[D_0064AF60.unk18]);
+                    ui_draw_set_size(20.0f * D_005DE570[gNetTextDraw.unk18]);
                 } else {
                     ui_draw_set_size(size);
                 }
-                draw_lobby_text(D_0064AF60.x, D_0064AF60.y, D_0064AF60.unk8, D_0064AA00);
-                D_0064AF60.x += seg->len * (20.0f * D_005DE570[D_0064AF60.unk18] / 2.0f);
+                draw_lobby_text(gNetTextDraw.x, gNetTextDraw.y, gNetTextDraw.unk8, D_0064AA00);
+                gNetTextDraw.x += seg->len * (20.0f * D_005DE570[gNetTextDraw.unk18] / 2.0f);
             }
         }
     }
@@ -7750,4 +7603,130 @@ u8 D_005D4310[16][15] = {
 };
 #else
 extern u8 D_005D4310[16][15];
+#endif
+
+#ifdef VERSION_F2
+extern void *D_005DBD90[];             /* the ID and handle windows' text items, by window kind */
+extern char **D_005DCDE8[], **D_005DCD80[], **D_005DCDEC[];
+extern char f2_D_005F1268[];
+extern char D_005FFF42[];
+#endif
+#ifdef VERSION_F2
+/* Draws the windows for choosing and confirming the player's ID and handle name (File 1's
+   draw_id_and_handle_windows, with the chosen row at the selection's byte 7 and the windows of kinds 3, 5 and 8
+   moved by -0x1A): their rows of text ("ID:", "HN:", and the text for an empty one), then the status line.
+   File 2 only. */
+void draw_id_and_handle_windowsF2(NetWidget *w) {
+    char buf[80];
+    s8 *sel;
+    ConfigList *rec;
+    s32 i;
+    DrawItem *e;
+    s32 c;
+    s32 x;
+
+    switch (w->step) {
+    case 0:
+        w->step++;
+        if ((u16)w->pic == 0x25) {
+            w->colour = 0xFF000000;
+        }
+        switch (w->channel) {
+        case 5:
+        case 8:
+        case 3:
+            w->unk34 = -0x1A;
+            w->unk30 = 0;
+            break;
+        default:
+            w->unk30 = 1;
+            break;
+        }
+    case 1:
+        if ((*(volatile s8 *)gModalCloseId) == 0x4C) {
+            w->step++;
+            w->unk5[0] = 0;
+            /* match: the answer is read again here because it is volatile (declared as File 1's file does) */
+            if ((*(volatile s8 *)gModalCloseId) != -1) {
+                (*(volatile s8 *)D_0062E66E) = 0;
+            }
+            return;
+        } else if (w->unk3 != 0) {
+            for (e = (DrawItem *)D_005DBD90[w->channel];; e++) {
+                ui_draw_set_size(e->size);
+                ui_draw_set_color(e->color);
+                draw_lobby_text(e->x, e->y, 2, e->ptr);
+                if (e->end != 0) {
+                    break;
+                }
+            }
+            sel = (s8 *)&gLobbySelection;
+            rec = &gLoginUsers;
+            switch (w->channel) {
+            case 9:
+                w->drawn = 0;
+                ui_draw_set_size(0x14);
+                for (i = 0; i < 3; i++) {
+                    c = sel[7] == i ? 0xF : 0xE;
+                    ui_draw_set_color((s16)c);
+                    draw_lobby_text(0xA0, i * 0x38 + 0x5E, 2, *D_005DCDE8[0]);
+                    ui_draw_set_color(0x10);
+                    if (rec->ids[i][0] == 0) {
+                        draw_lobby_text(0xC8, i * 0x38 + 0x5E, 2, *D_005DCD80[0]);
+                    } else {
+                        draw_lobby_text(0xC8, i * 0x38 + 0x5E, 2, rec->ids[i]);
+                    }
+                    ui_draw_set_color((s16)c);
+                    draw_lobby_text(0x118, i * 0x38 + 0x5E, 2, *D_005DCDEC[0]);
+                    ui_draw_set_color(0x11);
+                    if (rec->names[i][0] == 0) {
+                        draw_lobby_text(0x140, i * 0x38 + 0x5E, 2, *D_005DCD80[0]);
+                    } else {
+                        draw_lobby_text(0x140, i * 0x38 + 0x5E, 2, rec->names[i]);
+                    }
+                }
+                break;
+            case 1:
+                ui_draw_set_size(0x14);
+                ui_draw_set_color(0);
+                Text_WidenToDoubleByte(rec->ids[sel[7]], buf);
+                draw_lobby_text(0xC5, 0x5E, 2, buf);
+                ui_draw_set_color(0x11);
+                draw_lobby_text(0xC5, 0x86, 2, rec->names[sel[7]]);
+                break;
+            case 2:
+                ui_draw_set_size(0x14);
+                ui_draw_set_color(0);
+                Text_WidenToDoubleByte(rec->ids[sel[7]], buf);
+                draw_lobby_text(0xC5, 0x5E, 2, buf);
+                ui_draw_set_color(0x11);
+                Text_WidenToDoubleByte(rec->names[sel[7]], buf);
+                draw_lobby_text(0xC5, 0x86, 2, buf);
+                break;
+            case 3:
+                ui_draw_set_color(0);
+                draw_lobby_text(0xC0, 0x90, 2, rec->names[sel[7]]);
+                break;
+            case 7:
+                ui_draw_set_color(0);
+                draw_lobby_text(0xC0, 0x90, 2, rec->names[sel[7]]);
+                break;
+            case 8:
+                ui_draw_set_color(e[1].color);
+                ui_draw_set_size(e[1].size);
+                sprintf(buf, f2_D_005F1268, e[1].ptr, D_005FFF42);
+                x = 0x140 - (s32)((u32)strlen(buf) >> 1) * 0x14 / 2;
+                draw_lobby_text(x, 0xD3, 2, e[1].ptr);
+                x += e[1].size / 2 * 0xB;
+                ui_draw_set_color(0x12);
+                draw_lobby_text(x, 0xD3, 2, D_005FFF42);
+                break;
+            }
+        }
+        break;
+    case 2:
+        release_overlay_callback_record(w);
+        return;
+    }
+}
 #endif

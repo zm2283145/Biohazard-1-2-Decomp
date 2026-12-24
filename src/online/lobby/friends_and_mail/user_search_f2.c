@@ -29,7 +29,7 @@ s32 f2_func_005CFBF0(NetF2Work *w, u8 *step);
 s32 func_005D0380(NetF2Work *w, u8 *step);
 s32 JoinFound_Run(s32 unused, NetF2Dialog *dlg);
 void JoinFound_StepCheckEntry();
-extern u8 ClassInfo_by39[], gLobbyArea[], gLobbyFloor[], f2_D_0062CAE0[], gLobbyRecords[];
+extern u8 ClassInfo_by39[], gLobbyArea[], gLobbyFloor[], gLobbyRecords[];
 void UserSearch_StepAsk();
 void UserSearch_StepKeepPlace();
 void UserSearch_StepStartSearch(NetF2Work *, NetF2Dialog *);

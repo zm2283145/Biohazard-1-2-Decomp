@@ -65,9 +65,11 @@ Drafts that do not match the game yet: `GsXyz`, `build_movie_sprite_packet`.
 | `play_survivor_movie` | Plays the survivor movie (PS2ys.sfd) once, full size, with its sound (Survive.adx) |
 | `func_0034E310` | As File 1's Movie_StartOptionsLoop, without looping |
 | `play_title_movie` | Starts the title movie: PS2title1_jpn.sfd, then PS2title2_jpn.sfd five times, without looping |
+| `func_0034CFD0` |  |
+| `func_0034D0F0` |  |
+| `IsInGame` |  |
+| `func_0034D220` |  |
 | `play_ending_movie` | Plays an ending movie once, full size: n picks PS2end02NN.sfd by number (9 after D_0024B044 is set), 0 the default PS2ending.sfd |
-
-Drafts that do not match the game yet: `IsOnline`, `func_0034D220`.
 
 ### [room_movie_tables_f1.c](room_movie_tables_f1.c)
 

@@ -12,7 +12,7 @@
    symbol, yn_ = Capcom's prefix on the keyboard's name and symbol checks (docs/GLOSSARY.md), zenkaku = full-width,
    inbuf = the keyboard's input text. */
 #define gKbdSymbolCands yn_kigou_tbl
-#define lpSKey D_0023C050
+#define lpSKey lpSKey
 #include "common.h"
 #include "libc/string_3.h"
 #include "src/online/lobby/japanese_typing/ask_engine.h"

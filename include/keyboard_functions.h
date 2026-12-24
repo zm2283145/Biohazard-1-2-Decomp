@@ -1,3 +1,4 @@
+/* BOTH GAMES | include > keyboard_functions.h */
 /* NETWK.BIN: the functions of the lobby's keyboard (keyboard/ and japanese_typing/kanji_candidates.c), with the
    constants they use. The keyboard's state is SoftKeyboard (keyboard.h). The names are Capcom's, from Monster
    Hunter's symbol list, where the same functions come in the same order. */
@@ -7,8 +8,14 @@
 
 /* A kind of text entry, softkey_setup[type] (SoftKeyboard_set's type): SoftKeyboard.kindConf points at one. */
 typedef struct SoftKeyboardSetup {
-    u32 boxColor;               /* 0x00: the candidate box's colour (kbd_Disp_KouhoGun) */
-    u8 unk4[0x19];
+    u32 boxColor;               /* 0x00: the keyboard's frame and the candidate box (kbd_Disp_KouhoGun) */
+    u32 keyColor;               /* 0x04: the key boxes (DispSoftkeyboard) */
+    u32 lineColor;              /* 0x08: the text line's box (DispSoftkeyboard) */
+    u32 glyphColor;             /* 0x0C: a key's glyph */
+    u32 barredGlyphColor;       /* 0x10: a barred key's glyph */
+    u32 cursorColor;            /* 0x14: the key cursor, the palette's key mark, the text line while typing on it */
+    u32 barredCursorColor;      /* 0x18: the key cursor on a barred key */
+    u8 unk1C;
     u8 board;                   /* 0x1D: the board it opens on (SoftKeyboard_set) */
     u8 unk1E[2];
     s32 freeSet;                /* 0x20: its free-key boards (free_rw_tbl); 0: it has no free-key palette */
@@ -36,9 +43,6 @@ typedef struct SkKeySize {
     s16 pad;
 } SkKeySize;
 extern SkKeySize key_size_tbl[];
-
-/* The kind of entry the keyboard is open for. */
-#define SK_SETUP ((SoftKeyboardSetup *)lpSKey->kindConf)
 
 /* The palettes (SoftKeyboard.mode, capcom/kbd.h's KBD_MODE_*) that have no boards of characters of their own. */
 #define SK_PALETTE_FREE KBD_MODE_PHRASE1    /* the free keys: texts the entry kind brings (setup_rw_sub) */
@@ -108,7 +112,7 @@ void hk_key_f4(void);
 void hk_key_home(void);
 void hk_key_delete(void);
 
-/* f_hk_2.c and f_hk.c: the other keys, romaji to kana */
+/* other_keys_and_romaji.c and f_hk.c: the other keys, romaji to kana */
 void hk_kbd_input(char *unused);
 void hk_key_eisuu(void);
 void hk_key_f6(void);
@@ -136,7 +140,7 @@ s32 sk_yn_check(void);
 void sk_set_yn_kigou_f(void);
 void sk_yn_kigou_func(void);
 
-/* f_sk.c, f_sk_2.c, f_sk_d.c, f_sk_p.c and kbd.c: the on-screen keyboard */
+/* f_sk.c, palettes_and_boards.c, f_sk_d.c, f_sk_p.c and kbd.c: the on-screen keyboard */
 void SoftKeyboard_set(s32 type, u8 mode, u16 maxLen, char *text);
 void sk_init_mode(u8 mode);
 s8 SoftKeyboard_move(char *out, s32 held, s32 pressed);

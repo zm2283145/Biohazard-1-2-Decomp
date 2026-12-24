@@ -10,7 +10,7 @@
 
 /* Sets the front end's second byte to 3 and clears its four step bytes (File 1 only).
    File 1 only. */
-void func_005A9900(u8 *o) {
+void FrontEnd_SetMode3(u8 *o) {
     o[1] = 3;
     o[0xE] = 0;
     o[0xF] = 0;
@@ -20,6 +20,6 @@ void func_005A9900(u8 *o) {
 
 /* Returns the result byte of the last member request (File 1 only).
    File 1 only. */
-s8 func_005A9920(void) {
-    return D_0062F1D7[0];
+s8 MemberRequest_GetResult(void) {
+    return gMemberRequestResult[0];
 }

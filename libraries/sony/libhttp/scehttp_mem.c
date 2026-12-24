@@ -64,6 +64,12 @@ struct PoolEntry {
     int count;
 };
 
+/* Head of a free piece in a split page; next and prev are offsets in the page. */
+struct PoolChunk {
+    int next;
+    int prev;
+};
+
 extern struct PoolEntry *pool_table;
 
 extern char *pool_data;
@@ -311,6 +317,124 @@ void *pool_realloc(void *p, size_t size) {
         pool_free(p);
     }
     return q;
+}
+
+
+/* Gives a piece or a run of pages back to the pool: a piece goes on its page's free list, and a page whose pieces
+   are all free becomes a free page again; free pages join the free runs before and after them. Returns 0, or -1 if
+   p is not an allocated block of the pool. */
+// src: OPENBN src/http/scehttp_mem.c pool_free
+int pool_free(void *p) {
+    unsigned int i, next, prev, link, j, head;
+    size_t size = 0;
+    char *page;
+    int shift, old, off, merged, count, cnt;
+
+    i = (unsigned int)((char *)p - pool_data) >> 12;
+    if (i >= pool_npages) {
+        return -1;
+    }
+    if (pool_table[i].type == 2) {
+        return -1;
+    }
+    if (pool_table[i].type == 0) {
+        return -1;
+    }
+    WaitSema(pool_lock);
+    shift = pool_table[i].type;
+    if (shift != 1) {
+        size = 1 << shift;
+        page = pool_data + (i << 12);
+        old = pool_table[i].prev;
+        off = (char *)p - page;
+        pool_table[i].prev = off;
+        pool_table[i].count++;
+        if (old == -1) {
+            pool_table[i].next = pool_free_list[shift - 4];
+            pool_free_list[shift - 4] = i;
+        } else {
+            ((struct PoolChunk *)(page + old))->prev = off;
+        }
+        ((struct PoolChunk *)(page + off))->next = old;
+        ((struct PoolChunk *)(page + off))->prev = -1;
+        if ((pool_table[i].count << shift) == 4096) {
+            link = pool_table[i].next;
+            if (i == pool_free_list[shift - 4]) {
+                pool_free_list[shift - 4] = link;
+            } else {
+                j = pool_free_list[shift - 4];
+                while (j != -1 && pool_table[j].next != i) {
+                    j = pool_table[j].next;
+                }
+                if (j == -1) {
+                    SignalSema(pool_lock);
+                    return -1;
+                }
+                pool_table[j].next = link;
+            }
+            pool_table[i].type = 2;
+            pool_table[i].count = 1;
+        }
+    } else {
+        pool_table[i].type = 2;
+    }
+    if (pool_table[i].type == 2) {
+        count = pool_table[i].count;
+        if (size == 0) {
+            size = count << 12;
+        }
+        merged = 0;
+        if (i + count < pool_npages && pool_table[i + count].type == 2) {
+            pool_table[i].next = pool_table[i + count].next;
+            pool_table[i].prev = pool_table[i + count].prev;
+            next = pool_table[i].next;
+            prev = pool_table[i].prev;
+            if (next != -1) {
+                pool_table[next].prev = i;
+            }
+            if (prev == -1) {
+                pool_head = i;
+            } else {
+                pool_table[prev].next = i;
+            }
+            cnt = pool_table[i + count].count;
+            pool_table[i].count += cnt;
+            merged = 1;
+        }
+        if (i != 0 && (pool_table[i - 1].type == 2 || pool_table[i - 1].type == 0)) {
+            head = *(int *)(pool_data + ((i - 1) << 12));
+            if (merged) {
+                next = pool_table[i].next;
+                prev = pool_table[i].prev;
+                if (next != -1) {
+                    pool_table[next].prev = prev;
+                }
+                if (prev == -1) {
+                    pool_head = next;
+                } else {
+                    pool_table[prev].next = next;
+                }
+            }
+            count = pool_table[i].count;
+            pool_table[head].count += count;
+            i = head;
+            merged = 1;
+        }
+        count = pool_table[i].count;
+        pool_table[i + count - 1].type = 2;
+        *(int *)(pool_data + ((i + count - 1) << 12)) = i;
+        if (!merged) {
+            pool_table[i].next = pool_head;
+            pool_table[i].prev = -1;
+            if (pool_head != -1) {
+                pool_table[pool_head].prev = i;
+            }
+            pool_head = i;
+        }
+    }
+    pool_avail += size;
+    SignalSema(pool_lock);
+    return 0;
 }
 
 /* Reports the pool's free bytes and their lowest value; -1 unless the library allocates from its own pool. */

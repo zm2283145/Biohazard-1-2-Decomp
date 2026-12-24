@@ -11,14 +11,14 @@
 #include "capcom/lbnet_proto.h"
 #include "netwk_f2_screens.h"
 
-extern s8 D_0062DE03[], D_0062DE04[], D_0062E777[];
+extern s8 D_0062DE03[], D_0062DE04[], gChatFocus[];
 extern char D_0062E354[];
-extern s32 gNetPad[], D_0062DCD8[], D_0062DCE0[];
+extern s32 gNetPad[], gNetPadPressed[], gNetPadRepeat[];
 s8 SoftKeyboard_alive_check(void);
 void SoftKeyboard_pos_set(f32, s16);
 void SoftKeyboard_set(s32, u8, u16, char *);
 s32 SoftKeyboard_move();
-s32 func_005A8E20(char *);
+s32 Chat_CanSend(char *);
 void Chat_Send(u8, char *, s32);
 void SoftKeyboard_exit(void);
 void request_bank1_sound_no_owner(s32, s32);
@@ -53,7 +53,7 @@ s32 run_chat_line(void) {
                 D_0062DE04[0] = 0;
                 return 1;
             }
-            switch ((s8)SoftKeyboard_move(D_0062E354, gNetPad[0], D_0062DCD8[0] | D_0062DCE0[0])) {
+            switch ((s8)SoftKeyboard_move(D_0062E354, gNetPad[0], gNetPadPressed[0] | gNetPadRepeat[0])) {
             case 0:
                 if (strlen(D_0062E354) != 0) {
                     SendChat();
@@ -64,7 +64,7 @@ s32 run_chat_line(void) {
                 }
                 break;
             case 1:
-                if (func_005A8E20(D_0062E354) != 0 && strlen(D_0062E354) != 0) {
+                if (Chat_CanSend(D_0062E354) != 0 && strlen(D_0062E354) != 0) {
                     SendChat();
                 }
                 D_0062DE03[0] = 0;
@@ -78,23 +78,23 @@ s32 run_chat_line(void) {
         return 1;
     }
     if (input_pressed(0x100) != 0) {
-        D_0062E777[0] ^= 1;
-        if (D_0062E777[0] == 0) {
+        gChatFocus[0] ^= 1;
+        if (gChatFocus[0] == 0) {
             request_bank12_sound_by_event(2);
         } else {
             request_bank12_sound_by_event(1);
         }
-    } else if (D_0062E777[0] != 0 && input_pressed(PAD_BACK) != 0) {
-        D_0062E777[0] = 0;
+    } else if (gChatFocus[0] != 0 && input_pressed(PAD_BACK) != 0) {
+        gChatFocus[0] = 0;
         request_bank12_sound_by_event(2);
         return 1;
     }
-    return D_0062E777[0];
+    return gChatFocus[0];
 }
 
 /* Makes the chat log's line widgets: 10, 5 or 11 by side.
    File 2 only. */
-void chatlog_spawn_line_objs(s32 side) {
+void ChatLog_SpawnLineObjs(s32 side) {
     NetWidget *w;
     s32 i;
     s32 n;

@@ -1,9 +1,10 @@
 /* FILE 1 ONLY | online > lobby > network settings > isp_label_tables_f1.c */
-/* File 1 ISP setup screen prompt string table. */
+/* File 1's soft keyboard table kbd_zen_dat (named by Monster Hunter's keyboard code, used by hk_kbd_input_sub): the
+   full-width (two-byte) characters of each key row. The file's name is older than the table's name. */
 
 #include "common.h"
 
-char *D_005E9360[12] = {
+char *kbd_zen_dat[12] = {
     "\202\353\201\133\201\100\201\100\202\277\202\261\202\273\202\265\202\242\202\315\202\253"
     "\202\255\202\311\202\334\202\314\202\350\202\340\202\335\202\347\202\271\202\275\202\267"
     "\202\306\202\251\202\310\202\320\202\304\202\263\202\361\202\302\202\312\202\323\202\240"

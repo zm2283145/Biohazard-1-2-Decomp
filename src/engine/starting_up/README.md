@@ -67,7 +67,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `build_room_asset_name` | Builds the file name for a room and a 16-bit number split into its two bytes |
 | `func_001D0880` | Builds the file name of asset n of the given kind in a shared text buffer and returns it |
 | `func_001D08F0` | Builds the file name of asset n of the given kind, with another format, in a shared text buffer and returns it |
-| `build_texture_file_name` | The file name for texture id (kind 0) or model (kind 1); arg is the id's argument (low 16 bits a number, high 16 bits a sub-number) |
+| `build_texture_file_name` |  |
 | `classify_asset_extension` | Movie textures: 0x40 for MOVIE64.TM2, 0x80 for MOVIE128.TM2, else -1 |
 | `load_texture_list_file` | Loads the textures a list file names (one per line, from build_texture_file_name(id, arg)) as ids id, id + 1, ...; movie textures become placeholders |
 | `load_effect_texture_list` | The room's textures (only with loose files; the release has them in its models) |
@@ -172,6 +172,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `read_vblank_counter` | Returns the number of vertical blanks counted so far |
 | `func_001B97C0` | Empty function |
 | `func_001B28C0` | Empty function |
+| `flPS2DrawPreparation` | Start the next frame: clear it (a full-screen sprite in the clear colour) and set the GS state |
 | `bind_render_resource_in_arrays` | Binds texture tex to entry i of render resource list n |
 | `set_debug_font_cell_width_and_height` | Sets the cell width and height of the debug text, once its font exists |
 | `set_debug_text_color` | The clear colour from an RGBA word (halved channels, red and blue swapped), when D_003065E4 is set |
@@ -182,8 +183,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `draw_debug_text_colored` | printf at (x, y) in color, in the debug text's 8x12 font (then back to 8x8 and white) |
 | `printf_at_in_color` | printf at (x, y) in color in font size `size` (then back to 8x8 and white) |
 | `draw_debug_text_at_cursor` | printf at (x, y) in the 8x12 font, white |
-
-Drafts that do not match the game yet: `flPS2DrawPreparation`.
 
 ### [g_mutant_motions.c](g_mutant_motions.c)
 
@@ -297,6 +296,7 @@ Drafts that do not match the game yet: `init_new_game_state`.
 | Function | What it does |
 |---|---|
 | `initialize_model_part_record_arena` | Takes the game's work memory (again), with room for count entries |
+| `record_pool_reserve` |  |
 | `clear_two_shared_motion_bank_cursors` | Resets the two shared motion bank cursors to zero |
 | `func_001B1D30` | (empty) |
 | `reload_motion_banks_on_room_change` | The scenario's player motions, when they differ from the ones loaded |
@@ -304,7 +304,7 @@ Drafts that do not match the game yet: `init_new_game_state`.
 | `test_scene_record_in_active_group` | Whether an enemy set of a group's type is in the same area (by the group's table) as us |
 | `clear_model_part_arena` | Gives the game's work memory back, when it is taken |
 
-Drafts that do not match the game yet: `record_pool_reserve`, `func_001B1E70`.
+Drafts that do not match the game yet: `func_001B1E70`.
 
 ### [main.c](main.c)
 
@@ -425,6 +425,7 @@ Drafts that do not match the game yet: `record_pool_reserve`, `func_001B1E70`.
 | `load_scenario_movie_archive` | The scenario's movie archive: partition 2, one of five |
 | `load_room_script` | The room script, from loose files or (the release) the AFS archives |
 | `load_single_player_script` | Offline: the scenario's single-player script |
+| `decode_npc_set_file_to_spawns` |  |
 | `load_actor_weapon_sound_bank_sync` | The character's weapon sound bank (slot kind + 8) and voice bank (slot kind + 4) |
 | `queue_actor_weapon_sound_bank` | The same, loaded at once (enqueue_sound_bank_load) |
 | `load_actor_voice_bank_slot4_plus` | Loads the actor's voice sound bank (named by its voice number) into bank slot 4 plus the actor's kind |
@@ -438,7 +439,7 @@ Drafts that do not match the game yet: `record_pool_reserve`, `func_001B1E70`.
 | `load_named_assets_pair` | Loads two fixed sound banks, into slots 1 and 12 |
 | `load_lobby_sound_bank` | Loads the selected lobby sound bank into slot 12, then starts the reverb effect with the 0x2500 setting |
 
-Drafts that do not match the game yet: `decode_npc_set_file_to_spawns`, `refresh_spk_spm_resource_tables`.
+Drafts that do not match the game yet: `refresh_spk_spm_resource_tables`.
 
 ### [sys.c](sys.c)
 

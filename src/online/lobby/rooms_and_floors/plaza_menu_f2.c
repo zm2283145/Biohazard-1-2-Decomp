@@ -17,9 +17,9 @@ extern u16 D_005E81D0[], D_005E81E8[], D_005E81F8[], D_005E8218[];
 extern s16 D_005E8208[];
 extern char f2_D_005F8E08[], f2_D_005F8E10[];  /* "%4d人" ("%4d people"), "???" */
 extern s8 gNetFront[];
-extern s8 D_0062E777[];
-extern u16 D_0062DCBE[];
-extern u8 D_0024B480[8];
+extern s8 gChatFocus[];
+extern u16 gLobbyCount[];
+extern u8 gLobbyRowScenarios[8];
 extern u8 ClassInfo_by39[];
 extern F2DetailDef D_005E8150[3];
 extern NetListLine *D_005DC700[];
@@ -67,12 +67,12 @@ void PlazaMenu_TakeChoice(NetF2Work *w) {
         w->step3 = 0;
         return;
     }
-    n = D_0062DCBE[0];
+    n = gLobbyCount[0];
     if (n > 6) {
         n = 6;
     }
     if ((s8)w->menuCursor < n) {
-        w->unk6 = D_0024B480[(s8)w->menuCursor];
+        w->unk6 = gLobbyRowScenarios[(s8)w->menuCursor];
         w->picks = w->menuCursor;
         LobbyListScreen_Open(w);
     } else {
@@ -178,7 +178,7 @@ void PlazaMenu_DrawPlayerCounts(NetWidget *w) {
             draw_lobby_text(l->x, l->y, l->align, buf);
             func_005A3680(0);
         } else if ((u8)k == 1) {
-            if (D_0062E777[0] == 0 && (gNetFront[0] == 2 || gNetFront[0] == 0xE)) {
+            if (gChatFocus[0] == 0 && (gNetFront[0] == 2 || gNetFront[0] == 0xE)) {
                 w->drawn = 1;
                 w->pic = 0x37;
             } else {
@@ -223,7 +223,7 @@ void PlazaMenu_DrawLobbyTab(NetWidget *w) {
             }
         }
         if (w->unk3 < 6) {
-            if (D_0024B480[w->unk3] != 0xFF && D_0024B480[w->unk3] != 0) {
+            if (gLobbyRowScenarios[w->unk3] != 0xFF && gLobbyRowScenarios[w->unk3] != 0) {
                 if (gLobbyFloor[0] != 0 && gLobbyArea[0] - 1 == w->unk3) {
                     w->x = D_005E8208[w->unk3] + 6;
                     w->y = 0x146;
@@ -248,7 +248,7 @@ void PlazaMenu_DrawLobbyTab(NetWidget *w) {
                         ui_draw_set_size(0x12);
                         ui_draw_set_color(0);
                         if (gLobbyArea[0] - 1 != w->unk3) {
-                            draw_lobby_text(D_005E8218[w->unk3], 0x172, 0, func_001C1EC0(D_0024B480[w->unk3]));
+                            draw_lobby_text(D_005E8218[w->unk3], 0x172, 0, func_001C1EC0(gLobbyRowScenarios[w->unk3]));
                         } else {
                             draw_lobby_text(D_005E8218[w->unk3], 0x172, 0, f2_D_005F8E10);
                         }

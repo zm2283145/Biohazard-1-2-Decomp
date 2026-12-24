@@ -1,3 +1,4 @@
+/* BOTH GAMES | include > netwk_message_boxes.h */
 #ifndef NETWK_MESSAGE_BOXES_H
 #define NETWK_MESSAGE_BOXES_H
 /* NETWK.BIN: the lobby's predefined message boxes (src/online/lobby/menus/message_boxes.c). */

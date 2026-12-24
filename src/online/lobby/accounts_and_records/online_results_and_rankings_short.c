@@ -19,11 +19,11 @@ extern s8 gNetFrontStep[];
 extern s8 gNetFrontStep2[];
 extern s8 gNetFrontStep3[];
 extern s8 gNetFrontStep4[];
-extern s8 D_0062E245[];
+extern s8 gLobbyMessage[];
 extern s8 gNetFront[];
-extern s8 D_0062E242[];
-extern s8 D_0062E64A[];
-extern u8 D_0023BD3C;
+extern s8 gNetFrontSubStep[];
+extern s8 gLobbyScreen[];
+extern u8 gBrowserKeepAccount;
 int clr_move_work();
 int is_typing_key_pressed();
 #ifdef VERSION_F2
@@ -42,11 +42,11 @@ s32 open_chat_line_on_key(void) {
     return 0;
 }
 
-extern u32 D_003065F4[];
-extern s8 D_0062E777[];
+extern u32 gScreenWorkMem[];
+extern s8 gChatFocus[];
 typedef struct { u8 pad[0xE74]; s32 unkE74; s32 unkE78; s32 unkE7C; } NetScroll;
 
-extern s8 D_0062E777[], D_0062E243[], D_0062E244[];
+extern s8 gChatFocus[], D_0062E243[], D_0062E244[];
 extern char D_0062E778[];
 extern u8 D_00306645[];
 s8 SoftKeyboard_alive_check(void);
@@ -110,25 +110,25 @@ s32 run_chat_line(void) {
         return 1;
     }
     if (input_pressed(0x100) != 0) {
-        D_0062E777[0] ^= 1;
-        if (D_0062E777[0] == 0) {
+        gChatFocus[0] ^= 1;
+        if (gChatFocus[0] == 0) {
             request_bank12_sound_by_event(2);
         } else {
             request_bank12_sound_by_event(1);
         }
-    } else if (D_0062E777[0] != 0 && input_pressed(PAD_BACK) != 0) {
-        D_0062E777[0] = 0;
+    } else if (gChatFocus[0] != 0 && input_pressed(PAD_BACK) != 0) {
+        gChatFocus[0] = 0;
         request_bank12_sound_by_event(2);
         return 1;
     }
-    return D_0062E777[0];
+    return gChatFocus[0];
 }
 
 /* Goes on to the next of the chat window's 50 lines, dropping the oldest when they are used up. A window that is
    shown and at its end moves along.
    Both games. */
 void advance_chat_window_line(void) {
-    NetScroll *s = (NetScroll *)(D_003065F4[0] + BY_GAME(0xD7640, 0xC2100));
+    NetScroll *s = (NetScroll *)(gScreenWorkMem[0] + BY_GAME(0xD7640, 0xC2100));
 
     s->unkE74++;
     if (s->unkE74 >= 0x32) {
@@ -141,7 +141,7 @@ void advance_chat_window_line(void) {
         if (s->unkE7C >= 0x32) {
             s->unkE7C -= 0x32;
         }
-        if (D_0062E777[0] != 0 && old == s->unkE78) {
+        if (gChatFocus[0] != 0 && old == s->unkE78) {
             s->unkE78 = s->unkE7C;
         }
     }
@@ -151,7 +151,7 @@ extern u8 D_0023C1BC;
 
 /* The list's "next" key with key repeat: 1 for a step of one, 5 for a page, 0 for nothing.
    Both games. */
-s32 read_list_next_key(void) {
+s32 List_ReadUpKey(void) {
     NetPadState *pad = &gNetPad;
 
     if (gNetPad.unk8 & 0x10001) {
@@ -201,7 +201,7 @@ void request_modal_close_by_id_or_all_marker(s32);
 
 u8 *allocate_first_free_overlay_callback();
 void func_005ABC90(NetWidget *o);
-extern s8 D_0062DCBE[];
+extern s8 gLobbyCount[];
 extern u8 D_0062E677[];
 void spawn_menu_widgets_from_table(s32, s32, void *, s32);
 void spawn_room_header_widget(s32);
@@ -219,7 +219,7 @@ void func_005ABC10(void) {
         *(s32 *)(t + 0x30) = 1;
         t[2] = 0;
         *(void **)(t + 0xC) = (void *)func_005ABC90;
-        spawn_menu_widgets_from_table(6, 0, D_0062E677, D_0062DCBE[0]);
+        spawn_menu_widgets_from_table(6, 0, D_0062E677, gLobbyCount[0]);
         spawn_room_header_widget(6);
         enable_special_black_overlay_pass();
     }
@@ -263,7 +263,7 @@ void func_005ABC90(NetWidget *o) {
         /* fallthrough */
     case 1:
         o->drawn = 0;
-        if (o->unk3 < *(u16 *)D_0062DCBE) {
+        if (o->unk3 < *(u16 *)gLobbyCount) {
             o->drawn = 1;
             if (o->channel == 0) {
                 line = D_005DDFC4[0];
@@ -386,7 +386,7 @@ void switch_front_subscreen(s8 *w, s32 how) {
 /* Shows a dialog (unk15) in step 4 of the room list.
    Both games. */
 void show_lobby_message(s8 message) {
-    D_0062E245[0] = message;
+    gLobbyMessage[0] = message;
     gNetFrontStep3[0] = 0;
     gNetFrontStep[0] = 4;
     gNetFrontStep2[0] = 1;
@@ -398,7 +398,7 @@ void select_room_status_route();
 void dispatch_room_join_frontend_seven_phases();
 void dispatch_room_leave_modal();
 void run_room_entry_steps();
-s32 func_00542890(u8 *);
+s32 FrontEnd_HandleRequests(u8 *);
 void run_room_list_phase(u8 *);
 void run_member_page(u8 *);
 void service_member_lookup_modal(u8 *);
@@ -412,10 +412,10 @@ s32 Mailbox_Run(u8 *w);
 void Mailbox_Close();
 void FriendPage_Run();
 #endif
-/* A frame of the room list: unless func_00542890 takes it, runs the screen unk1 names.
+/* A frame of the room list: unless FrontEnd_HandleRequests takes it, runs the screen unk1 names.
    Both games. */
 void run_lobby_subscreen(u8 *w) {
-    if (func_00542890(w) == 0) {
+    if (FrontEnd_HandleRequests(w) == 0) {
         switch (*(s8 *)(w + 1)) {
         case 0:
             run_room_list_phase(w);
@@ -478,10 +478,10 @@ void run_room_list_phase(u8 *o) {
 }
 
 void select_room_as_host();
-void func_005AC750();
-void func_005ACA70();
-void func_005ACCE0();
-void func_005ACEE0();
+void RoomEntry_ReadRules();
+void RoomEntryScreen_Run();
+void RoomSearch_EditText();
+void Room_Make();
 /* Runs the step unkF of step 3 of the room list.
    Both games. */
 void run_room_entry_steps(u8 *o) {
@@ -490,16 +490,16 @@ void run_room_entry_steps(u8 *o) {
         select_room_as_host(o);
         break;
     case 1:
-        func_005AC750(o);
+        RoomEntry_ReadRules(o);
         break;
     case 2:
-        func_005ACA70(o);
+        RoomEntryScreen_Run(o);
         break;
     case 3:
-        func_005ACCE0(o);
+        RoomSearch_EditText(o);
         break;
     case 4:
-        func_005ACEE0(o);
+        Room_Make(o);
         break;
     }
 }
@@ -569,7 +569,7 @@ void func_005AF970(NET_RES(res)) {
 
 /* The answer to sending the new room's settings: goes on to the next step.
    File 1 only. */
-void func_005AF9F0(void) {
+void RoomSettings_OnResult(void) {
     if ((gNetFront[0] != 6) && (gNetFrontAwaitedRequest[0] == 0xB)) {
         gNetFrontAwaitedRequest[0] = 0;
         gNetFrontStep3[0] += 1;
@@ -578,7 +578,7 @@ void func_005AF9F0(void) {
 
 /* The answer to setting the room's attributes: goes on to the next step.
    File 1 only. */
-void func_005AFA40(void) {
+void RoomAttributes_OnResult(void) {
     if ((gNetFront[0] != 6) && (gNetFrontAwaitedRequest[0] == 0xD)) {
         gNetFrontAwaitedRequest[0] = 0;
         gNetFrontStep3[0] += 1;
@@ -625,7 +625,7 @@ void handle_room_members_answer(void) {
 
 void enter_screen_mode(s32);
 
-void func_005AB530(void);
+void FrontEnd_ResetToSecondScreen(void);
 
 /* The answer to leaving the lobby: goes back to the lobby list, or to the first step when it failed.
    Both games. */
@@ -634,7 +634,7 @@ void handle_leave_lobby_answer(NET_RES(r)) {
     if (gNetFront[0] != 6 && (u8)gNetFrontAwaitedRequest[0] == BY_GAME(0x11, 0x12)) {
         gNetFrontAwaitedRequest[0] = 0;
         if (r.val == 0) {
-            func_005AB530();
+            FrontEnd_ResetToSecondScreen();
         } else {
             gNetFrontStep2[0] = 0;
             gNetFrontStep3[0] = 0;
@@ -701,7 +701,7 @@ void handle_room_enter_answer(NET_RES(res)) {
    File 1 only. */
 void advance_screen_sub_step(void) {
     if (gNetFront[0] != 6) {
-        D_0062E242[0] += 1;
+        gNetFrontSubStep[0] += 1;
     }
 }
 
@@ -713,7 +713,7 @@ typedef struct { u16 unk0; u8 unk2[0x15A]; } NetPlazaMark;
 extern NetPlazaMark D_006294A6[];
 void Lobby_ReadRoomJoinedUsers(u16, u8 *);
 
-extern u8 D_00630BD4[];
+extern u8 gRoomMembers[];
 void cnLBS_Get_RoomMemberList(u16, u8 *, u8 *, u8 *);
 
 typedef struct { char name[0x3A8]; } NetSlotName;
@@ -724,7 +724,7 @@ int strcmp(const char *, const char *);
 /* The next room slot from i that is listed and is not D_00631CF4's, going up when dir is set and down when not; i
    itself when there is none.
    Both games. */
-s32 func_005B3900(s32 i, s32 dir) {
+s32 RoomSlot_FindNextListed(s32 i, s32 dir) {
     s32 n = 0;
     s32 start = i;
 
@@ -749,7 +749,7 @@ found:
 void reset_screen_object_and_close_keyboard(u8 *);
 void create_modal_for_tagged_text();
 void complete_handoff_exit();
-s32 cnLBS_Read_CurrentPlace();
+s32 Annex_RequestExit();
 
 /* Shows message 0x14 for 0x4C frames and then runs reset_screen_object_and_close_keyboard; its third step leaves the
    annex (request 0x6211)
@@ -772,7 +772,7 @@ void func_005B3B30(s8 *w) {
         w[0xF]++;
         start_request_timeout();
         w[0x42B] = BY_GAME(0x21, 0x22);
-        cnLBS_Read_CurrentPlace(complete_handoff_exit);
+        Annex_RequestExit(complete_handoff_exit);
         break;
     case 3:
         wait_request_or_leave();
@@ -787,7 +787,7 @@ void handle_room_member_slots_answer(NET_RES(res)) {
     s32 i;
 
     if (gNetFront[0] != 6) {
-        memset(D_00630BD4, 0, 0xEA0);
+        memset(gRoomMembers, 0, 0xEA0);
         if (res.val == 0) {
             for (i = 0; i < 4; i++) {
                 u8 *r = (u8 *)gNetFront + i * 0x3A8;
@@ -900,7 +900,7 @@ void handle_room_join_info_answer(NET_RES(res)) {
 
 /* The answer to asking for the room's rules: goes on to the next step, whether it came or not.
    Both games. */
-void func_005B3FE0(NET_RES(res)) {
+void Room_TakeRulesAnswer(NET_RES(res)) {
     NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x15, 0x16)) {
         if (res.val == 0) {
@@ -915,7 +915,7 @@ void func_005B3FE0(NET_RES(res)) {
 
 /* The answer to setting the room's property to 1: goes on to the next step, or to step 2 of unkF 7 when it failed.
    Both games. */
-void func_005B4060(NET_RES(res)) {
+void RoomPropertyOn_OnResult(NET_RES(res)) {
     NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x16, 0x17)) {
         gNetFrontAwaitedRequest[0] = 0;
@@ -932,7 +932,7 @@ extern s8 gNetFront[], gNetFrontStep2[], gNetFrontStep3[];
 
 /* The answer to setting the room's property to 0: goes on to the next step, or to unkF 6 when it failed.
    Both games. */
-void func_005B40E0(NET_RES(res)) {
+void RoomPropertyOff_OnResult(NET_RES(res)) {
     NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x17, 0x18)) {
         gNetFrontAwaitedRequest[0] = 0;
@@ -947,7 +947,7 @@ void func_005B40E0(NET_RES(res)) {
 
 /* The answer to leaving the room: opens the room list again, or goes back to the first step when it failed.
    Both games. */
-void func_005B4150(NET_RES(res)) {
+void Room_TakeLeaveAnswer(NET_RES(res)) {
     NET_RES_TAKE(res)
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x18, 0x19)) {
         gNetFrontAwaitedRequest[0] = 0;
@@ -980,7 +980,7 @@ void handle_timing_value_answer(NET_RES(res)) {
             cnLBS_Get_ServerMessage(gNetFrontServerMessage);
             gNetFrontStep2[0] = 0;
             gNetFrontStep[0] = 4;
-            D_0062E245[0] = 0x14;
+            gLobbyMessage[0] = 0x14;
             gNetFrontStep3[0] = 0;
             gNetFrontStep4[0] = 0;
         }
@@ -992,15 +992,15 @@ void handle_timing_value_answer(NET_RES(res)) {
 void go_to_screen_9(void) {
     gNetFrontStep[0] = 0;
     gNetFrontStep2[0] = 0;
-    D_0062E64A[0] = 9;
+    gLobbyScreen[0] = 9;
     gNetFrontStep3[0] = 0;
     gNetFrontStep4[0] = 0;
 }
 
-/* Screen 9: goes on to screen 6 when D_0023BD3C is set, else releases the pictures, effects, shells and items.
+/* Screen 9: goes on to screen 6 when gBrowserKeepAccount is set, else releases the pictures, effects, shells and items.
    Both games. */
 void func_005BC370(void) {
-    if (D_0023BD3C != 0) {
+    if (gBrowserKeepAccount != 0) {
         AccountPage_Start();
         return;
     }
@@ -1070,12 +1070,12 @@ void start_room_list_request(s8 *w) {
 }
 #endif
 
-extern u16 D_0062DCBA[];
-extern u8 D_0062DA00[];
-void func_005597A0(u16 *);
+extern u16 gPlazaCount[];
+extern u8 gPlazaList[];
+void Cnet_GetPlazaCount(u16 *);
 void cnLBS_Get_PlazaStatus(u16, u8 *);
 void Lobby_ReadPlazaJoinedUsers(u16, u8 *);
-void func_0055EDC0(u16, u8 *, u8 *, u8 *);
+void Cnet_GetAnnexMember(u16, u8 *, u8 *, u8 *);
 char *strcpy(char *, const char *);
 /* The answer to asking for the plazas: numbers them and takes their status and name, or the server's message.
    File 1 only. */
@@ -1086,9 +1086,9 @@ void handle_plaza_list_answer(NET_RES(res)) {
 
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 3 && res.val != 2) {
         if (res.val == 0) {
-            func_005597A0(D_0062DCBA);
-            for (i = 0; i < D_0062DCBA[0]; i++) {
-                plaza = D_0062DA00 + i * 0x15C;
+            Cnet_GetPlazaCount(gPlazaCount);
+            for (i = 0; i < gPlazaCount[0]; i++) {
+                plaza = gPlazaList + i * 0x15C;
                 *(u16 *)plaza = i + 1;
                 cnLBS_Get_PlazaStatus(i + 1, plaza + 0xE);
                 Lobby_ReadPlazaJoinedUsers(i + 1, plaza + 2);
@@ -1116,12 +1116,12 @@ void handle_room_member_names_answer(NET_RES(res)) {
     u8 *slot;
 
     if (gNetFront[0] != 6) {
-        memset(D_00630BD4, 0, 0xEA0);
+        memset(gRoomMembers, 0, 0xEA0);
         if (res.val == 0) {
-            row = (u8 *)(D_003065F4[0] + 0xD8588);
+            row = (u8 *)(gScreenWorkMem[0] + 0xD8588);
             for (i = 0; i < 4; i++, row += 0x820) {
                 slot = (u8 *)gNetFront + i * 0x3A8;
-                func_0055EDC0(i, slot + 0x2C24, slot + 0x2C2C, slot + 0x2C40);
+                Cnet_GetAnnexMember(i, slot + 0x2C24, slot + 0x2C2C, slot + 0x2C40);
                 memset(row, 0, 0x820);
                 strcpy((char *)row + 4, (char *)slot + 0x2C24);
                 if ((s8)row[4] != 0) {
@@ -1134,11 +1134,11 @@ void handle_room_member_names_answer(NET_RES(res)) {
     }
 }
 
-void func_00559E90();
-extern u8 D_0062BED0[];
-void func_0055A1D0(u16, u8 *);
+void Cnet_GetLobbyCount();
+extern u8 gLobbyList[];
+void Cnet_GetLobbyStatusAt(u16, u8 *);
 void Lobby_ReadLobbyJoinedUsers(u16, u8 *);
-void func_0055A310(u16, u8 *);
+void Lobby_CopyExplanation(u16, u8 *);
 /* The answer to asking for the lobbies: numbers them and takes their status, name and explanation, or the server's
    message.
    File 1 only. */
@@ -1149,13 +1149,13 @@ void handle_lobby_list_answer(NET_RES(res)) {
 
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 7 && res.val != 2) {
         if (res.val == 0) {
-            func_00559E90(D_0062DCBE);
-            for (i = 0; i < *(u16 *)D_0062DCBE; i++) {
-                lobby = D_0062BED0 + i * 0x15C;
+            Cnet_GetLobbyCount(gLobbyCount);
+            for (i = 0; i < *(u16 *)gLobbyCount; i++) {
+                lobby = gLobbyList + i * 0x15C;
                 *(u16 *)lobby = i + 1;
-                func_0055A1D0(i + 1, lobby + 0xE);
+                Cnet_GetLobbyStatusAt(i + 1, lobby + 0xE);
                 Lobby_ReadLobbyJoinedUsers(i + 1, lobby + 2);
-                func_0055A310(i + 1, lobby + 0x59);
+                Lobby_CopyExplanation(i + 1, lobby + 0x59);
             }
             gNetFrontAwaitedRequest[0] = 0;
             gNetFrontStep[0] = 4;
@@ -1221,11 +1221,11 @@ void cycle_scenario_choices(u8 *w) {
 #undef ROW_FIRST
 #undef ROW_LAST
 
-extern s32 D_0062EB80[];
-void func_0055C7C0(u16, u16 *);
+extern s32 gRoomRestTime[];
+void Room_GetRestTime(u16, u16 *);
 
 /* A room's number request (Lobby_AskRoomTimeLeft's callback): asks for the count of gLobbyFloor's room into
-   D_0062EB80, or
+   gRoomRestTime, or
    clears it.
    Both games. */
 void handle_room_count_answer(NET_RES(res)) {
@@ -1234,9 +1234,9 @@ void handle_room_count_answer(NET_RES(res)) {
         s32 id = gLobbyFloor[0];
 
         if (res.val == 0) {
-            func_0055C7C0(id, (u16 *)D_0062EB80);
+            Room_GetRestTime(id, (u16 *)gRoomRestTime);
         } else {
-            D_0062EB80[0] = 0;
+            gRoomRestTime[0] = 0;
         }
     }
 }

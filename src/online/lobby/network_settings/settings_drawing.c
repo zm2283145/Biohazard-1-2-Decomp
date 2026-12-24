@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | online > lobby > network settings > settings_drawing.c */
 /* NETWK.BIN: drawing the network settings screens: the title, each screen's fields and
    lines, the dialogs and their buttons, the soft keyboard and the sprites; then putting the chosen settings into the
@@ -9,12 +10,19 @@
 #include "capcom/common_9.h"
 #include "capcom/yn.h"
 #include "netwk_ver.h"
+#include "kernel.h"
+#include "netwk_ext_decls.h"
+#include "netwk_ext_decls.h"
+#include "online_connection_decls.h"
+#include "online_lobby_network_settings_decls.h"
+#include "online_lobby_network_settings_types.h"
+#include "capcom/lobby_a.h"
+#include "netwk_ext_decls.h"
+#include "sdk/libmc2.h"
+#include "netwk_ext_decls.h"
+#include "netwk_f2_screens.h"
+#include "settings_drawing_externs.h"
 
-extern char *D_005EBD30[];  /* the button legends */
-void yn_set_pal(u32 color);
-s32 yn_mc_get_current(YnCardCheck *card);
-extern char *D_005EBD70[];
-extern char D_005FDC50[], D_005FDC70[], D_005FDC90[], D_005FDCB0[];  /* the text fields' labels */
 void yn_adname_font_sub(u8 *text, char *label, s16 x, s16 y, s32 w);
 void yn_message_font_sub(void);
 void yn_hard_more_font_sub(void);
@@ -22,47 +30,24 @@ void yn_memcard_font_sub(void);
 void yn_prname_font_sub(u8 *src, s32 n, s16 x, s16 y, s32 len);
 void yn_connect_font_sub(void);
 void yn_hard_font_sub(void);
-void yn_userid_font_sub(void);
+void Yn_UseridFontSub(void);
 void yn_ipadrs_font_sub(u8 *ip, s16 x, s16 y);
 void yn_port_font_sub(u16 *port, s16 x, s16 y);
 
-/* File 2 prints the screens' own lines with yn_print_slot_line, which also puts the card slot's number in them. */
+/* File 2 prints the screens' own lines with Yn_PrintSlotLine, which also puts the card slot's number in them. */
 #ifdef VERSION_F2
-#define Yn_PrintLine yn_print_slot_line
+#define Yn_PrintLine Yn_PrintSlotLine
 #else
 #define Yn_PrintLine yn_printf
 #endif
 
-extern YnLine *D_005EC000[];    /* each screen's lines */
-extern s8 D_005EC070[];         /* and how many */
 void Yn_PrintLine(s16 x, s16 y, char *text);
 s16 yn_center_x(char *str, s32 w);
-extern char D_005FDD38[];   /* shown for an unusable entry */
-extern char D_005FDD48[];   /* "%d.%s" */
-extern char D_005FDD50[];   /* shown when the chosen entry is empty */
-extern char D_005FDD68[];   /* the chosen entry's two strings */
-int sprintf();
 char *strcpy();
-void yn_utf8_to_sjis(char *dst, char *src);
 
-typedef struct DEVW {
-    s32 state;          /* -1: no device in this slot; 1: ready */
-    s32 unk04;
-    s32 unk08;          /* 0x08: US File 1 draws the device bright when this is 1 */
-    u8 unk0C[0x14 - 0xC];
-    char *vendor;
-    char *product;
-} DEVW;
 
-extern DEVW DeviceWork[35];
-extern char D_005FDD78[];   /* two strings joined: a device's vendor and product */
-extern char *D_005EBD50[];      /* the kinds of connection */
-extern char *D_005EBD18[];      /* the devices: the PlayStation BB Unit and the two memory card slots */
 char D_005FDD80[] = "[ ----- USER ID ------ ]";   /* shown when no user ID is set */
 char D_005FDDA0[] = "[ ----- PASSWORD ----- ]";   /* shown when no password is set */
-void sceNetcnfifConvAuthname(char *src, char *dst, s32 len);
-extern char D_005FDDC0[];   /* "%d" */
-extern char D_005FDDC8[];       /* shown for an entry without a name: "not set" */
 void Yn_CopyForPrint(char *dst, u8 *src, s32 max);
 void yn_sprite_draw_sub(s32 part, s32 x, s32 y);
 void yn_set_z();
@@ -71,43 +56,20 @@ void yn_dialog_font_once(s32 line);
 void yn_dialog_font_setting(void);
 void print_message_lines(void);
 void yn_dialog_font_memcard(s32 sel);
-extern YnLine *D_005EC740[];    /* each message's lines */
-extern s8 D_005EC830[];
 
-/* File 2 prints the dialogs' own lines with yn_print_slot_line, which also puts the card slot's number in them. */
+/* File 2 prints the dialogs' own lines with Yn_PrintSlotLine, which also puts the card slot's number in them. */
 #ifdef VERSION_F2
-#define yn_print_line yn_print_slot_line
+#define yn_print_line Yn_PrintSlotLine
 #else
 #define yn_print_line yn_printf
 #endif
 
 s16 yn_center_x(char *str, s32 w);
 void yn_print_line(s16 x, s16 y, char *text);
-extern char D_005FB9F0[];   /* shown for an unset field */
-extern char D_005FDFB0[], D_005FDFD0[], D_005FDFF0[], D_005FE010[], D_005FE030[];   /* the summary's lines */
-extern char D_005FE050[], D_005FE070[], D_005FE090[], D_005FE0B0[], D_005FE0D0[];
-extern YnLine *D_005ECA20[];    /* each help text's lines */
-extern s8 D_005ECAC0[];
-void set_active_font_cursor_xy_second_entry(s16 x, s16 y);
-void draw_formatted_default_font_text(char *s);
-void set_second_font_clut(s32 clut);
-void set_second_font_color(u32 color);
-void set_font_glyph_sizes(s32 a, s32 b);
-void set_active_font_draw_order_second_entry(s32 z);
-int func_001B5F00();
-s32 strlen(char *s);
 typedef struct { u8 unk00[0x18]; s32 unk18; } ObUnk18;
 char D_005FE0E8[] = "%d : %s\n";       /* "%d : %s" */
-void *memset();
-int printf();
-void SoftKeyboard_pos_set(f32 x, s16 y);
-void SoftKeyboard_set(s32 type, u8 mode, u16 maxLength, char *text);
 s32 SoftKeyboard_move(u8 *, s32, s32);
-void SoftKeyboard_exit(void);
 void to_half_width(u8 *src, u8 *dst);
-extern u32 gMenuPad[];
-extern s16 D_003063E8[];
-extern s32 D_0023C228;
 u8 D_005ECAF0[120] = {
     0x20, 0x20, 0x20, 0x2C, 0x2E, 0x20, 0x3A, 0x3B, 0x3F, 0x21, 0x20, 0x20, 0x20, 0x20, 0x20, 0x5E,
     0x20, 0x5F, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x2F, 0x5C,
@@ -117,14 +79,10 @@ u8 D_005ECAF0[120] = {
     0x24, 0x20, 0x20, 0x25, 0x23, 0x26, 0x2A, 0x40, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x50, 0x73, 0x49, 0x49, 0x6E, 0x65, 0x74, 0x63,
     0x6E, 0x66, 0x69, 0x66, 0x32, 0x38, 0x31, 0x30,
-};    /* the half-width form of each full-width symbol from 0x8140 */
-void flSetRenderState(s32 cmd, u32 arg);
+};
 void func_005CD370(void);
 void set_yn_state(s32 z);
-s32 flReloadTexture(s32 n, s32 *handles);
 void yn_sprite_draw_sub(s32 part, s32 x, s32 y);
-void draw_settings_screen(void);
-void draw_step_part(void);
 void yn_dialog_draw(void);
 
 /* One sprite: where it goes and which picture it takes. */
@@ -138,12 +96,6 @@ typedef struct YnSprite {
 } YnSprite;
 
 /* One screen part: its sprites and the ones that pulse over them. */
-typedef struct YnPart {
-    u8 first;
-    u8 count;
-    u8 pulseFirst;
-    u8 pulseCount;
-} YnPart;
 
 YnSprite D_005EB380[193] = {
     { 264, 400, 20, 20, 46, 0 },
@@ -340,9 +292,6 @@ YnSprite D_005EB380[193] = {
     { 510, 78, 10, 104, 44, 1 },
     { 510, 182, 10, 104, 44, 3 },
 };
-extern YnPart D_005EBC90[];
-extern f32 D_00239EB0;          /* pi, kept as data in small data */
-f32 flSin(f32 angle);
 void draw_sprites(YnSprite *sprite, s32 count, s32 x, s32 y, s32 colour);
 
 typedef struct YnRect {
@@ -384,8 +333,8 @@ s16 D_005EB1E0[208] = {
     1, 129, 20, 20, 23, 129, 20, 20,
     45, 129, 20, 20, 67, 129, 20, 20,
     0, 0, 511, 447, 0, 0, 0, 0,
-};        /* each picture's left, top, width and height in the texture */
-void emit_scaled_browser_textured_sprite_packet_with_caller_depth(YnRect *rect, s32 arg);
+};
+void emit_scaled_sprite_with_depth(YnRect *rect, s32 arg);
 
 /* The proxy settings, kept at 0xED0 in the network settings work area. */
 typedef struct ObProxy {
@@ -396,64 +345,23 @@ typedef struct ObProxy {
     u8 secureHost[0x100];
 } ObProxy;
 
-extern char MyPassword[], MyUserName[], MyDomain[];     /* the connection's password, user name and DHCP host name */
-extern char MyDialOutline[], MyDialNumber[], SrvDomain[];
-extern s32 MyGateway, MyNetmask, MyIPAddr;      /* the fixed gateway, netmask and address */
-extern s8 PppRecognize;
-extern s8 NdgNegoMode;                               /* the kind of connection */
-extern s32 MyDns2, MyDns1;                  /* the second and first name servers */
-extern s8 MyDialType;
-extern s8 MyEtherInitMode;                               /* how the address is got: 0 fixed, 1 DHCP, 2 PPPoE */
-extern s16 SrvPort;
-extern s32 SrvIPAddress;
-extern s8 SrvType;
-extern s8 D_0023C0B8;                               /* BsProxyUseFlag: 1 use the proxy, 2 and the secure one */
-extern char BsProxyUrlstr[0x100], BsProxyUrlstr_S[0x100];
-extern char D_005FE0F8[], D_005FE108[];             /* "http://%s:%d", "https://%s:%d" */
-s32 parse_ipv4_string(char *text);
-typedef struct { u32 a[0x82]; } NetYnProxy;
-extern u8 D_0035EF00[];
-extern NetYnProxy D_0035F920[];
-typedef struct { u32 a[0x82]; } NetYnProxy2;
-extern NetYnProxy2 D_0035EBE4[];
-extern s32 flPs2VIF1Control[];        /* the DMA channel's handler record */
-extern s32 D_0023BA70;          /* the GS handler's ID */
-extern char *D_0023B8E0[2];     /* the next program's arguments */
-char D_005FE140[] = "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1";       /* "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;       /* "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1" */
-void stop_three_stream_channels(void);
-void func_001A83F0(void);
-void flPS2DmaWait(void);
-int sceGsSyncPath(s32 mode, u16 timeout);
-void close_card_sockets(void);
-void flPADDestroy(void);
-void end_power_off_thread(void);
-void end_movie_playback(void);
-int DIntr(void);
-int EIntr(void);
-int DisableDmac(s32 channel);
-int DisableIntc(s32 cause);
-int RemoveDmacHandler(s32 channel, s32 id);
-int RemoveIntcHandler(s32 cause, s32 id);
-int sceGsSyncVCallback(void *func);
-int sceCdInit(s32 mode);
-void sceSifExitCmd(void);
-void LoadExecPS2(char *path, s32 argc, char **argv);
+char D_005FE140[] = "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1";       /* "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1" */
 
 /* match: the name the card's setting n was read under, netcnf.data[n].attachIfc, added up in this order (the member
    access adds in another order) */
-#define SETTING_NAME(n) ((char *)D_0023C224 + (n) * 0x1340 + 0xAF00)
+#define SETTING_NAME(n) ((char *)gNetSettingsWork + (n) * 0x1340 + 0xAF00)
 
 /* match: two of the screens' proxy settings (a YnEntryKey kept at 0xED0 of the work), by their place in the work */
-#define PROXY_HTTPS_PORT ((u16 *)((u8 *)D_0023C224 + 0xED6))
-#define PROXY_HTTPS_NAME ((u8 *)D_0023C224 + 0xFD8)
+#define PROXY_HTTPS_PORT ((u16 *)((u8 *)gNetSettingsWork + 0xED6))
+#define PROXY_HTTPS_NAME ((u8 *)gNetSettingsWork + 0xFD8)
 
 /* Prints the names of the buttons the screen shows.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 yn_button_font
 void yn_button_font(void) {
     char **tbl = D_005EBD30;
 
-    switch (D_0023C224->buttonSet) {
+    switch (gNetSettingsWork->buttonSet) {
     case 1:
         yn_printf(0x122, 0x190, tbl[0]);
         break;
@@ -481,24 +389,24 @@ void yn_button_font(void) {
 }
 
 /* Draws the current screen's title, centred at the top in the title colour.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_title_font(void) {
     char *s;
 
     yn_set_pal(0x80008080);
-    s = D_005EBD70[*(s8 *)((u8 *)D_0023C224 + 0x4C)];
+    s = D_005EBD70[*(s8 *)((u8 *)gNetSettingsWork + 0x4C)];
     yn_printf(yn_center_x(s, 0x16), 0x20, s);
     yn_set_pal(0x80808080);
 }
 
 /* Draws the current screen's fields, chosen by the screen's number (the work's byte 0x4D), then that screen's own
    lines.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_message_font(void) {
     s32 n;
     s32 i;
 
-    switch (D_0023C224->unk4D) {
+    switch (gNetSettingsWork->screen) {
     case 1:
         yn_connect_font_sub();
         yn_message_font_sub();
@@ -513,32 +421,32 @@ void yn_message_font(void) {
         break;
     case 9:
         yn_message_font_sub();
-        yn_userid_font_sub();
+        Yn_UseridFontSub();
         break;
     case 11:
-        yn_ipadrs_font_sub(&D_0023C224->addrs[0], 0x157, 0xC4);
-        yn_ipadrs_font_sub(&D_0023C224->addrs[4], 0x157, 0xE0);
-        yn_ipadrs_font_sub(&D_0023C224->addrs[8], 0x157, 0xFC);
+        yn_ipadrs_font_sub(&gNetSettingsWork->addrs[0], 0x157, 0xC4);
+        yn_ipadrs_font_sub(&gNetSettingsWork->addrs[4], 0x157, 0xE0);
+        yn_ipadrs_font_sub(&gNetSettingsWork->addrs[8], 0x157, 0xFC);
         yn_message_font_sub();
         break;
     case 13:
-        yn_ipadrs_font_sub(&D_0023C224->addrs[12], 0x157, 0xC4);
-        yn_ipadrs_font_sub(&D_0023C224->addrs[16], 0x157, 0xFC);
+        yn_ipadrs_font_sub(&gNetSettingsWork->addrs[12], 0x157, 0xC4);
+        yn_ipadrs_font_sub(&gNetSettingsWork->addrs[16], 0x157, 0xFC);
         yn_message_font_sub();
         break;
     case 14:
-        yn_adname_font_sub((u8 *)D_0023C224 + 0x8BC, D_005FDC50, 0x115, 0xE0, 0x18);
+        yn_adname_font_sub((u8 *)gNetSettingsWork + 0x8BC, D_005FDC50, 0x115, 0xE0, 0x18);
         yn_message_font_sub();
         break;
     case 15:
-        yn_adname_font_sub(&D_0023C224->unkAD0, D_005FDC70, 0x115, 0xE0, 0x18);
+        yn_adname_font_sub(&gNetSettingsWork->unkAD0, D_005FDC70, 0x115, 0xE0, 0x18);
         yn_message_font_sub();
         break;
     case 16: case 17: case 18:
         for (i = 0; i < 3; i++) {
-            n = D_0023C224->unk1E + i;
-            if (n < D_0023C224->unk24) {
-                yn_prname_font_sub((u8 *)yn_netcnf_search_usr_name((YnNetcnf *)D_0023C224->unk1180,
+            n = gNetSettingsWork->unk1E + i;
+            if (n < gNetSettingsWork->entryCount) {
+                yn_prname_font_sub((u8 *)yn_netcnf_search_usr_name((YnNetcnf *)gNetSettingsWork->unk1180,
                                                               SETTING_NAME(n)),
                               n, 0x65, i * 0x1C + 0xC4, 0x26);
             }
@@ -546,9 +454,9 @@ void yn_message_font(void) {
         yn_message_font_sub();
         break;
     case 23:
-        yn_adname_font_sub(&D_0023C224->unkED8, D_005FDC90, 0x157, 0xBA, 0x12);
+        yn_adname_font_sub(&gNetSettingsWork->proxyHttp, D_005FDC90, 0x157, 0xBA, 0x12);
         yn_adname_font_sub(PROXY_HTTPS_NAME, D_005FDCB0, 0x157, 0xEA, 0x12);
-        yn_port_font_sub(&D_0023C224->unkED4, 0x157, 0xD2);
+        yn_port_font_sub(&gNetSettingsWork->proxyHttpPort, 0x157, 0xD2);
         yn_port_font_sub(PROXY_HTTPS_PORT, 0x157, 0x102);
         yn_message_font_sub();
         break;
@@ -565,17 +473,15 @@ void yn_message_font(void) {
     }
 }
 
-#pragma push
-#pragma optimization_level 4
 /* Prints the current screen's lines.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_message_font_sub(void) {
     YnLine *l;
     s8 n;
     s8 i;
 
-    l = D_005EC000[D_0023C224->unk4D];
-    n = D_005EC070[D_0023C224->unk4D];
+    l = D_005EC000[gNetSettingsWork->screen];
+    n = D_005EC070[gNetSettingsWork->screen];
     for (i = 0; i < n; i++, l++) {
         s16 x = l->x;
 
@@ -586,57 +492,56 @@ void yn_message_font_sub(void) {
     }
 }
 
-#pragma pop
 
 /* NOT USED BY FILE 2: its own is in online/lobby/network_settings/settings_drawing_f2.c. */
 /* The rows of the connection settings list, and the entry in use.
-   File 1 only. */
+   File 1 JP/US only. */
 // src: MH1 yn_connect_font_sub
 void yn_connect_font_sub(void) {
-    char name[0x100];
-    char text[0x100];
+    char name[256];
+    char text[256];
     char *found;
     s32 i;
 
     yn_set_pal(0x80808080);
     for (i = 0; i < 2; i++) {
-        if (D_0023C224->unk1E + i >= D_0023C224->unk24) {
+        if (gNetSettingsWork->unk1E + i >= gNetSettingsWork->entryCount) {
             break;
         }
-        if (D_0023C224->entries[D_0023C224->unk14 + i].id == -1) {
+        if (gNetSettingsWork->entries[gNetSettingsWork->listTop + i].id == -1) {
             yn_set_pal(0x80000080);
-        } else if (D_0023C224->entries[D_0023C224->unk14 + i].state == 2) {
+        } else if (gNetSettingsWork->entries[gNetSettingsWork->listTop + i].state == 2) {
             yn_set_pal(0x80404040);
         }
-        found = yn_netcnf_search_usr_name((YnNetcnf *)D_0023C224->unk1180,
-                                          SETTING_NAME(D_0023C224->unk14 + i));
-        if (found == 0 || D_0023C224->entries[D_0023C224->unk14 + i].state == 2) {
+        found = yn_netcnf_search_usr_name((YnNetcnf *)gNetSettingsWork->unk1180,
+                                          SETTING_NAME(gNetSettingsWork->listTop + i));
+        if (found == 0 || gNetSettingsWork->entries[gNetSettingsWork->listTop + i].state == 2) {
             yn_set_pal(0x80000080);
             strcpy(name, D_005FDD38);
         } else {
             Yn_CopyForPrint(text, (u8 *)found, 0x2C);
             yn_utf8_to_sjis(name, text);
         }
-        sprintf(text, D_005FDD48, (i + 1) + D_0023C224->unk14, name);
+        sprintf(text, D_005FDD48, (i + 1) + gNetSettingsWork->listTop, name);
         yn_printf(0x2C, i * 0x1A + 0xCC, text);
         yn_set_pal(0x80808080);
     }
-    if (D_0023C224->unk10 >= 2) {
-        if (D_0023C224->entries[D_0023C224->unk13].state == 0) {
+    if (gNetSettingsWork->listDetail >= 2) {
+        if (gNetSettingsWork->entries[gNetSettingsWork->cursor].state == 0) {
             strcpy(name, D_005FDD50);
         } else {
-            sprintf(name, D_005FDD68, D_0023C224->entries[D_0023C224->unk13].name,
-                    D_0023C224->entries[D_0023C224->unk13].vendor);
+            sprintf(name, D_005FDD68, gNetSettingsWork->entries[gNetSettingsWork->cursor].name,
+                    gNetSettingsWork->entries[gNetSettingsWork->cursor].vendor);
         }
         yn_printf(0x2C, 0x109, name);
     }
 }
 
 /* Prints the network devices from the first one shown, the ones that are ready.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 yn_hard_font_sub
 void yn_hard_font_sub(void) {
-    char text[0x100];
+    char text[256];
     s32 i;
     s32 line = 0;
     s32 ready = 0;
@@ -651,7 +556,7 @@ void yn_hard_font_sub(void) {
             } else {
                 yn_set_pal(0x80404040);
             }
-            if (d->state == 1 && ready >= D_0023C224->unk1D) {
+            if (d->state == 1 && ready >= gNetSettingsWork->unk1D) {
                 sprintf(text, D_005FDD78, d->vendor, d->product);
                 yn_printf(0x65, line * 0x1C + 0xC4, text);
                 line++;
@@ -662,25 +567,26 @@ void yn_hard_font_sub(void) {
     yn_set_pal(0x80808080);
 }
 
+/* match: built at optimization level 4; without the pragma this function compiles differently. */
 #pragma push
 #pragma optimization_level 4
 /* Prints the three kinds of connection the list shows.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_hard_more_font_sub(void) {
     s8 i;
 
     for (i = 0; i < 3; i++) {
-        yn_printf(0x65, i * 0x1C + 0xC4, D_005EBD50[D_0023C224->unk1C + i]);
+        yn_printf(0x65, i * 0x1C + 0xC4, D_005EBD50[gNetSettingsWork->unk1C + i]);
     }
 }
 
 /* Prints the two memory card slots, dark when no card is in them.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_memcard_font_sub(void) {
     s8 i;
 
     for (i = 0; i < 2; i++) {
-        if (D_0023C224->unk25 & (1 << i)) {
+        if (gNetSettingsWork->cardSlots & (1 << i)) {
             yn_set_pal(0x80808080);
         } else {
             yn_set_pal(0x80404040);
@@ -693,25 +599,25 @@ void yn_memcard_font_sub(void) {
 #pragma pop
 
 /* Prints the user ID, and the password as asterisks, each cut at 22 characters with two dots.
-   Both games. */
-// src: MH1 yn_userid_font_sub
-void yn_userid_font_sub(void) {
-    char shown[0x40];
-    char name[0x40];
+   File 1 JP/US + File 2 only. */
+// src: MH1 Yn_UseridFontSub
+void Yn_UseridFontSub(void) {
+    char shown[64];
+    char name[64];
     s32 i;
     s32 n;
 
-    if (D_0023C224->unk4BC == 0) {
+    if (gNetSettingsWork->unk4BC == 0) {
         yn_printf(0x115, 0xC4, D_005FDD80);
     } else {
-        sceNetcnfifConvAuthname((char *)&D_0023C224->unk4BC, name, 0x20);
+        sceNetcnfifConvAuthname((char *)&gNetSettingsWork->unk4BC, name, 0x20);
         Yn_CopyForPrint(shown, (u8 *)name, 0x18);
         yn_printf(0x115, 0xC4, shown);
     }
-    if (D_0023C224->unk6BC == 0) {
+    if (gNetSettingsWork->unk6BC == 0) {
         yn_printf(0x115, 0xFC, D_005FDDA0);
     } else {
-        n = yn_strlen((char *)&D_0023C224->unk6BC);
+        n = Yn_Strlen((char *)&gNetSettingsWork->unk6BC);
         if (n > 0x18) {
             for (i = 21; i >= 0; i--) {
                 shown[i] = '*';
@@ -730,10 +636,10 @@ void yn_userid_font_sub(void) {
 }
 
 /* The four numbers of an address, each in three columns with leading blanks, separated by dots.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 yn_ipadrs_font_sub
 void yn_ipadrs_font_sub(u8 *ip, s16 x, s16 y) {
-    char text[0x40];
+    char text[64];
     s32 i;
     char *p = text;
     s32 v;
@@ -767,11 +673,11 @@ void yn_ipadrs_font_sub(u8 *ip, s16 x, s16 y) {
 }
 
 /* Prints a port number: right-aligned, or all five digits while it is being edited.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 yn_port_font_sub
 void yn_port_font_sub(u16 *port, s16 x, s16 y) {
     s8 d[8];
-    char text[0x48];
+    char text[72];
     s32 i;
     s32 div;
     s32 started;
@@ -794,7 +700,7 @@ void yn_port_font_sub(u16 *port, s16 x, s16 y) {
     if (count == 0) {
         count++;
     }
-    if (D_0023C224->numEditing == 0 || D_0023C224->numTarget != port) {
+    if (gNetSettingsWork->numEditing == 0 || gNetSettingsWork->numTarget != port) {
         n = 0x12 - count;
         for (i = 0; i < n; i++) {
             text[i] = ' ';
@@ -813,13 +719,11 @@ void yn_port_font_sub(u16 *port, s16 x, s16 y) {
     yn_printf(x, y, text);
 }
 
-#pragma push
-#pragma optimization_level 4
 /* Prints row n of the settings list: its number and name (cut to len bytes), or that it is not set.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_prname_font_sub(u8 *src, s32 n, s16 x, s16 y, s32 len) {
-    char text[0x100];
-    char line[0x100];
+    char text[256];
+    char line[256];
 
     if (src == NULL) {
         yn_set_pal(0x80000080);
@@ -836,7 +740,7 @@ void yn_prname_font_sub(u8 *src, s32 n, s16 x, s16 y, s32 len) {
 }
 
 /* Prints text at (x, y) cut to w bytes, or label when text is empty.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x00ACCB70
 // src: MH1 0x00539140
 void yn_adname_font_sub(u8 *text, char *label, s16 x, s16 y, s32 w) {
@@ -850,13 +754,12 @@ void yn_adname_font_sub(u8 *text, char *label, s16 x, s16 y, s32 w) {
     yn_printf(x, y, buf);
 }
 
-#pragma pop
 
 /* Draws the current dialog's box and, where it has a choice, the cursor on it.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 yn_dialog_draw
 void yn_dialog_draw(void) {
-    switch ((u8)D_0023C224->unk4E) {
+    switch ((u8)gNetSettingsWork->msg) {
     case 2: case 5: case 6: case 7: case 8: case 9: case 11: case 12: case 13: case 14: case 15: case 19: case 20:
     case 21: case 22: case 23: case 25: case 27: case 28: case 29: case 30: case 31: case 32: case 33: case 34:
     case 36: case 42: case 43: case 44: case 45: case 46: case 47: case 50: case 51: case 52: case 54: case 56:
@@ -864,12 +767,12 @@ void yn_dialog_draw(void) {
         break;
     case 1: case 3: case 4: case 10: case 24: case 26: case 48: case 49: case 53: case 55:
         yn_sprite_draw_sub(0x1B, 0, 0);
-        yn_sprite_draw_sub(0x1A, 0, (s16)(-D_0023C224->unk1F * 30));
+        yn_sprite_draw_sub(0x1A, 0, (s16)(-gNetSettingsWork->unk1F * 30));
         break;
     case 16: case 17: case 18: case 37: case 38: case 39: case 40: case 41:
         yn_sprite_draw_sub(0x1B, 0, 0);
-        if (D_0023C224->unk23 != 3) {
-            yn_sprite_draw_sub(0x1A, 0, (s16)(-D_0023C224->unk1F * 30));
+        if (gNetSettingsWork->unk23 != 3) {
+            yn_sprite_draw_sub(0x1A, 0, (s16)(-gNetSettingsWork->unk1F * 30));
         }
         break;
     case 35:
@@ -882,11 +785,11 @@ void yn_dialog_draw(void) {
 }
 
 /* Prints the current dialog's text; yn_dialog_font_memcard gets the line that names the memory card slot.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 yn_dialog_font_sub
 void yn_dialog_font_sub(void) {
     yn_set_z(-0x10);
-    switch ((u8)D_0023C224->unk4E) {
+    switch ((u8)gNetSettingsWork->msg) {
     case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 12: case 13: case 14: case 15: case 19: case 20:
     case 21: case 22: case 23: case 24: case 26: case 27: case 30: case 35: case 43: case 44: case 45: case 47:
     case 48: case 49: case 50: case 53: case 54: case 55: case 56:
@@ -921,7 +824,7 @@ void yn_dialog_font_sub(void) {
         yn_dialog_font_memcard(0);
         break;
     case 16: case 17: case 18: case 37: case 38: case 39: case 40: case 41:
-        if (D_0023C224->unk23 == 3) {
+        if (gNetSettingsWork->unk23 == 3) {
             yn_dialog_font_without_yesno();
         } else {
             print_message_lines();
@@ -934,7 +837,7 @@ void yn_dialog_font_sub(void) {
     case 36: case 42:
         yn_dialog_font_once(0);
         yn_dialog_font_once(1);
-        if (D_0023C224->unk29 & 0x20) {
+        if (gNetSettingsWork->timer & 0x20) {
             yn_dialog_font_once(2);
         }
         break;
@@ -944,17 +847,15 @@ void yn_dialog_font_sub(void) {
     yn_set_z(-0x20);
 }
 
-#pragma push
-#pragma optimization_level 4
 /* Prints the current message's lines.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void print_message_lines(void) {
     YnLine *l;
     s8 n;
     s8 i;
 
-    l = D_005EC740[(u8)D_0023C224->unk4E];
-    n = D_005EC830[(u8)D_0023C224->unk4E];
+    l = gNetSettingsMsgLines[(u8)gNetSettingsWork->msg];
+    n = gNetSettingsMsgLineCounts[(u8)gNetSettingsWork->msg];
     for (i = 0; i < n; i++, l++) {
         s16 x = l->x;
 
@@ -965,14 +866,13 @@ void print_message_lines(void) {
     }
 }
 
-#pragma pop
 
 /* Prints the dialog's lines without the last three, its buttons.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 yn_dialog_font_without_yesno
 void yn_dialog_font_without_yesno(void) {
-    YnLine *l = D_005EC740[(u8)D_0023C224->unk4E];
-    s8 n = D_005EC830[(u8)D_0023C224->unk4E] - 3;
+    YnLine *l = gNetSettingsMsgLines[(u8)gNetSettingsWork->msg];
+    s8 n = gNetSettingsMsgLineCounts[(u8)gNetSettingsWork->msg] - 3;
     s8 i;
     s16 x;
 
@@ -986,10 +886,10 @@ void yn_dialog_font_without_yesno(void) {
 }
 
 /* Prints one line of the dialog.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 yn_dialog_font_once
 void yn_dialog_font_once(s32 line) {
-    YnLine *l = D_005EC740[(u8)D_0023C224->unk4E];
+    YnLine *l = gNetSettingsMsgLines[(u8)gNetSettingsWork->msg];
     s16 x;
 
     l += line;
@@ -1000,10 +900,8 @@ void yn_dialog_font_once(s32 line) {
     yn_print_line(x, l->y, l->text);
 }
 
-#pragma push
-#pragma optimization_level 4
 /* Prints the current message's lines; File 1 puts the memory card slot's number (1 or 2) in line sel.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_dialog_font_memcard(s32 sel) {
 #ifndef VERSION_F2
     char buf[256];
@@ -1013,8 +911,8 @@ void yn_dialog_font_memcard(s32 sel) {
     s8 i;
     s16 x;
 
-    l = D_005EC740[(u8)D_0023C224->unk4E];
-    count = D_005EC830[(u8)D_0023C224->unk4E];
+    l = gNetSettingsMsgLines[(u8)gNetSettingsWork->msg];
+    count = gNetSettingsMsgLineCounts[(u8)gNetSettingsWork->msg];
     for (i = 0; i < count; i++, l++) {
         x = l->x;
         if (x == -1) {
@@ -1022,7 +920,7 @@ void yn_dialog_font_memcard(s32 sel) {
         }
 #ifndef VERSION_F2
         if (i == sel) {
-            sprintf(buf, l->text, yn_mc_get_current((YnCardCheck *)((u8 *)D_0023C224 + 0x10D8)) + 1);
+            sprintf(buf, l->text, yn_mc_get_current((YnCardCheck *)((u8 *)gNetSettingsWork + 0x10D8)) + 1);
             yn_printf(x, l->y, buf);
             continue;
         }
@@ -1031,22 +929,21 @@ void yn_dialog_font_memcard(s32 sel) {
     }
 }
 
-#pragma pop
 
 /* NOT USED BY FILE 2: its own is in online/lobby/network_settings/settings_drawing_f2.c. */
 /* The summary of the chosen connection settings: its name, kind, login or addresses.
-   File 1 only. */
+   File 1 JP/US only. */
 // src: MH1 yn_dialog_font_setting
 void yn_dialog_font_setting(void) {
-    char raw[0x200];
-    char text[0x200];
+    char raw[512];
+    char text[512];
     YnEntry *e;
     NetcnfData *config;
     s32 kind;
     s32 y;
 
     y = 0x82;
-    e = &D_0023C224->entries[D_0023C224->unk13];
+    e = &gNetSettingsWork->entries[gNetSettingsWork->cursor];
     config = (NetcnfData *)e->config;
     if (e->state == 1) {
         sprintf(raw, D_005FDFB0, e->name, e->vendor);
@@ -1130,10 +1027,8 @@ void yn_dialog_font_setting(void) {
     }
 }
 
-#pragma push
-#pragma optimization_level 4
 /* Copies the dotted address src to dst with each of its four numbers right-aligned in three characters.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x00ACD840
 // src: MH1 0x00539B60
 void yn_dialog_font_ip_sub(u8 *dst, u8 *src) {
@@ -1159,14 +1054,14 @@ void yn_dialog_font_ip_sub(u8 *dst, u8 *src) {
 }
 
 /* Prints the current help text's lines.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_help_font(void) {
     YnLine *l;
     s8 n;
     s8 i;
 
-    l = D_005ECA20[(s8)D_0023C224->unk4F + (s8)D_0023C224->unk50];
-    n = D_005ECAC0[(s8)D_0023C224->unk4F + (s8)D_0023C224->unk50];
+    l = D_005ECA20[(s8)gNetSettingsWork->help + (s8)gNetSettingsWork->helpVariant];
+    n = D_005ECAC0[(s8)gNetSettingsWork->help + (s8)gNetSettingsWork->helpVariant];
     for (i = 0; i < n; i++, l++) {
         s16 x = l->x;
 
@@ -1177,38 +1072,35 @@ void yn_help_font(void) {
     }
 }
 
-#pragma pop
 
 
 /* Sets the width and height of the glyphs printed after it.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_set_size(s16 a, s16 b) {
     set_font_glyph_sizes(a, b);
 }
 
 /* Sets the draw order of the text printed after it.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_set_z(s32 z) {
     set_active_font_draw_order_second_entry(z);
 }
 
 /* Takes a half-width type and ignores it: it only runs a font routine that does nothing.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_set_halftype(s32 type) {
     func_001B5F00();
 }
 
 /* Always 1: the half-width type the text routines ask for.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 yn_get_halftype(void) {
     return 1;
 }
 
-#pragma push
-#pragma optimization_level 4
 /* The x that centres the Shift-JIS string str on the 640-pixel screen: w pixels for each two-byte character and w / 2
    for each one-byte character.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s16 yn_center_x(char *str, s32 w) {
     u8 *text;
     s32 i;
@@ -1233,20 +1125,17 @@ s16 yn_center_x(char *str, s32 w) {
     return (640 - w * full - w * half / 2) / 2;
 }
 
-#pragma pop
 
 /* The length of s.
-   Both games. */
-s32 yn_strlen(char *s) {
+   File 1 JP/US + File 2 only. */
+s32 Yn_Strlen(char *s) {
     return strlen(s);
 }
 
-#pragma push
-#pragma optimization_level 4
 /* Copies src to dst for printing: doubles each % sign, keeps two-byte characters whole and, when src is over max
    bytes, cuts it near max - 3 and ends it with dots: File 1 fills up to max, File 2 (as in MH2) puts two. A NULL
    src gives an empty dst.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x00ACDBF0
 void Yn_CopyForPrint(char *dst, u8 *src, s32 max) {
     s32 cut;
@@ -1296,7 +1185,7 @@ void Yn_CopyForPrint(char *dst, u8 *src, s32 max) {
 }
 
 /* strcpy that gives an empty dst when src is NULL.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x00ACDD00
 // src: MH1 0x0053A100
 void yn_strcpy(char *dst, char *src) {
@@ -1307,30 +1196,29 @@ void yn_strcpy(char *dst, char *src) {
     strcpy(dst, src);
 }
 
-#pragma pop
 
 /* Starts editing a port number: keeps a pointer to it and a copy of its value, with the cursor on the first digit.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_port_init(u16 *value) {
-    D_0023C224->numTarget = value;
-    D_0023C224->numBackup = *value;
-    D_0023C224->numStep = 1;
-    D_0023C224->numDigitPos = 0;
+    gNetSettingsWork->numTarget = value;
+    gNetSettingsWork->numBackup = *value;
+    gNetSettingsWork->numStep = 1;
+    gNetSettingsWork->numDigitPos = 0;
 }
 
 /* Keeps this frame's repeating button presses in the settings screens' work (what for is not worked out).
-   Both games. */
-void yn_keep_repeat(ObUnk18 *p) {
-    D_0023C224->unk30 = p->unk18;
+   File 1 JP/US + File 2 only. */
+void Yn_KeepRepeat(ObUnk18 *p) {
+    gNetSettingsWork->unk30 = p->unk18;
 }
 
 /* Opens the soft keyboard on a copy of text; kind picks its character set.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_keyboard_init(s32 kind, char *text) {
-    char *copy = (char *)D_0023C224 + 0x58;
+    char *copy = (char *)gNetSettingsWork + 0x58;
 
     memset(copy, 0, 0x200);
-    *(char **)((u8 *)D_0023C224 + 0x54) = text;
+    *(char **)((u8 *)gNetSettingsWork + 0x54) = text;
     strcpy(copy, text);
     printf(D_005FE0E8, strlen(text), text);
     printf(D_005FE0E8, strlen(copy), copy);
@@ -1350,15 +1238,15 @@ void yn_keyboard_init(s32 kind, char *text) {
 
 /* One frame of the on-screen keyboard over the settings screens. Returns 1 once it is closed, writing what was typed
    back in half-width characters when it was entered, and 0 while it is up.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 run_soft_keyboard(void) {
-    switch ((s8)SoftKeyboard_move((u8 *)D_0023C224 + 0x58, D_003063E8[0], (s16)(gMenuPad[0] % 0xFFFF))) {
+    switch ((s8)SoftKeyboard_move((u8 *)gNetSettingsWork + 0x58, gMenuPadHeld[0], (s16)(gMenuPad.pressed % 0xFFFF))) {
     case 0:
         D_0023C228 = 1;
         break;
     case 1:
         SoftKeyboard_exit();
-        to_half_width((u8 *)D_0023C224 + 0x58, *(u8 **)((u8 *)D_0023C224 + 0x54));
+        to_half_width((u8 *)gNetSettingsWork + 0x58, *(u8 **)((u8 *)gNetSettingsWork + 0x54));
         return 1;
     case -1:
         SoftKeyboard_exit();
@@ -1368,13 +1256,13 @@ s32 run_soft_keyboard(void) {
 }
 
 /* Marks the on-screen keyboard as not up, so that it is not drawn this frame.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void clear_keyboard_shown(void) {
     D_0023C228 = 0;
 }
 
 /* Full-width symbols, digits and letters become their half-width forms; the long-vowel dash and others stay.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void to_half_width(u8 *src, u8 *dst) {
     u8 c2;
     s32 c;
@@ -1418,7 +1306,7 @@ void to_half_width(u8 *src, u8 *dst) {
 }
 
 /* Draws the current screen's picture parts: the backdrop (File 1), the parts and buttons, and the dialog over them.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void draw_screen_pictures(void) {
     flSetRenderState(0x61, 0x01000000);
     flSetRenderState(0x5E, 0x32);
@@ -1429,12 +1317,12 @@ void draw_screen_pictures(void) {
     func_005CD370();
     set_yn_state(-0x30);
 #ifndef VERSION_F2
-    flReloadTexture(1, &D_0023C224->unkC);
-    flSetRenderState(4, D_0023C224->unkC);
+    flReloadTexture(1, &gNetSettingsWork->unkC);
+    flSetRenderState(4, gNetSettingsWork->unkC);
     yn_sprite_draw_sub(0x20, 0, -0x20);
 #endif
-    flReloadTexture(1, &D_0023C224->unk8);
-    flSetRenderState(4, D_0023C224->unk8);
+    flReloadTexture(1, &gNetSettingsWork->unk8);
+    flSetRenderState(4, gNetSettingsWork->unk8);
     draw_settings_screen();
     draw_step_part();
     set_yn_state(-0x18);
@@ -1443,18 +1331,18 @@ void draw_screen_pictures(void) {
 }
 
 /* Sets the work's state.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void set_yn_state(s32 state) {
-    D_0023C224->state = state;
+    gNetSettingsWork->state = state;
 }
 
 /* Does nothing: an empty function the sprite step calls.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void func_005CD370(void) {
 }
 
 /* A screen part: its sprites, then the ones that pulse.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_sprite_draw_sub(s32 part, s32 x, s32 y) {
     YnSprite *sprite;
     u32 frame;
@@ -1467,16 +1355,15 @@ void yn_sprite_draw_sub(s32 part, s32 x, s32 y) {
     if (count != 0) {
         flSetRenderState(0x5E, 0x12);
         sprite = &D_005EB380[D_005EBC90[part].pulseFirst];
-        frame = D_0023C224->unk29;
+        frame = gNetSettingsWork->timer;
         level = 128.0f + 127.0f * flSin(D_00239EB0 * (f32)frame / 2.0f / 16.0f);
         draw_sprites(sprite, count, x, y, ((u8)(u32)level << 24) | 0xFFFFFF);
         flSetRenderState(0x5E, 0x32);
     }
 }
 
-#ifdef NON_MATCHING   /* 10 instructions short: the original stores the rectangle's members through computed addresses */
 /* Draws count sprites moved by x and y in one colour, mirroring each one's picture as its flip asks.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void draw_sprites(YnSprite *sprite, s32 count, s32 x, s32 y, s32 colour) {
     YnRect rect;
     s32 i;
@@ -1525,17 +1412,16 @@ void draw_sprites(YnSprite *sprite, s32 count, s32 x, s32 y, s32 colour) {
         rect.u1 = right;
         rect.v1 = bottom;
         rect.colour = colour;
-        emit_scaled_browser_textured_sprite_packet_with_caller_depth(&rect, D_0023C224->state);
+        emit_scaled_sprite_with_depth(&rect, gNetSettingsWork->state);
         sprite++;
     }
 }
-#endif
 
 /* Clears the start-up's settings, then copies the chosen ones: how the address is got with its login, host name or
    fixed addresses, the name servers, the kind of connection, and the proxy's addresses when it is used.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_setup_allwork(NetcnfData *config) {
-    ObProxy *proxy = (ObProxy *)((u8 *)D_0023C224 + 0xED0);
+    ObProxy *proxy = (ObProxy *)((u8 *)gNetSettingsWork + 0xED0);
 
     SrvType = 0;
     memset(SrvDomain, 0, 0x100);
@@ -1604,31 +1490,31 @@ void yn_setup_allwork(NetcnfData *config) {
 }
 
 /* Copies the chosen settings, with their proxy settings, into the work the start-up code keeps.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_backup_allwork(NetcnfData *data) {
     char err[4];
 
     err[0] = 0;
     yn_netcnf_ifc_to_work((YnConfig *)D_0035EF00, data, err);
     yn_netcnf_dev_to_work((YnConfig *)D_0035EF00, data);
-    D_0035F920[0] = *(NetYnProxy *)((u8 *)D_0023C224 + 0xED0);
+    D_0035F920[0] = *(NetYnProxy *)((u8 *)gNetSettingsWork + 0xED0);
 }
 
 /* Copies the saved proxy settings into the settings screens' work.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_proxy_wk_load(void) {
-    *(NetYnProxy2 *)((u8 *)D_0023C224 + 0xED0) = D_0035EBE4[0];
+    *(NetYnProxy2 *)((u8 *)gNetSettingsWork + 0xED0) = D_0035EBE4[0];
 }
 
 /* Copies the screens' proxy settings back into the saved ones.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_proxy_wk_save(void) {
-    D_0035EBE4[0] = *(NetYnProxy2 *)((u8 *)D_0023C224 + 0xED0);
+    D_0035EBE4[0] = *(NetYnProxy2 *)((u8 *)gNetSettingsWork + 0xED0);
 }
 
 /* Shuts the game down (sound, pads, card sockets, interrupts, movies, the IOP link) and starts the disc's guide to the
    network settings.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void yn_scecom_reboot(void) {
     stop_three_stream_channels();
     func_001A83F0();

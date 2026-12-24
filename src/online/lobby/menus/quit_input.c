@@ -3,65 +3,61 @@
 #include "common.h"
 #include "netwk_browser.h"
 #include "netwk_ver.h"
+#include "browser_calls.h"
+#include "online_lobby_decls.h"
+#include "online_lobby_network_settings_decls.h"
+#include "lobby_talking_to_the_server_decls.h"
+#include "lobby_web_pages_input_and_focus_decls.h"
+#include "capcom/browser.h"
+#include "web_pages.h"
+#include "quit_input_decls.h"
+#include "keyboard.h"
 
-extern u8 *D_0023C050;              /* the pad and keyboard state */
-extern u8 *D_0023C090;              /* the browser's state */
-extern u8 *D_0023C094;              /* the menus' state */
-extern s8 D_0023C0C4;
 
 /* What a held direction adds to the choice, by direction number. */
-typedef struct {
-    s8 step[16];
-} NetQuitSteps;
 
-extern NetQuitSteps D_005E1A30;
 
-void Dialog_CloseMenu(void);
-void Page_ReloadOrShow(void);
-void play_cursor_sound(void);
-void play_confirm_sound(void);
-void func_0058D450(void);
-void To_QuitMain_Init(s32);
+#define PRESSED (*(u16 *)((u8 *)gBrowserWork + 0x4F8A4))
+#define HELD (*((u8 *)gBrowserWork + 0x4F8A8))
+#define HELD_DIR (*((u8 *)gBrowserWork + 0x4F8A9))
+#define REPEAT_TIMER (gBrowserSub->stickRepeat)
+#define KEY (lpSKey->usbKey)
 
-#define PRESSED (*(u16 *)((u8 *)D_0023C08C + 0x4F8A4))
-#define HELD (*((u8 *)D_0023C08C + 0x4F8A8))
-#define HELD_DIR (*((u8 *)D_0023C08C + 0x4F8A9))
-#define REPEAT_TIMER (*(s16 *)(D_0023C094 + 0xE))
-#define KEY (D_0023C050[BY_GAME(0x65C, 0x660)])
-
-#ifdef NON_MATCHING /* 228 of 230 instructions: the direction flags' register use differs */
 /* Takes the confirm, cancel and direction input of the quit menu; a held direction repeats every 8th frame.
-   Both games. */
-void func_00566820(void) {
+   File 1 JP/US + File 2 only. */
+// src: MH2 src/lobby/dialog_steps.c Dialog_MenuStep (mh2-decomp, CC0): the shape of the direction tests
+void QuitMenu_ReadInput(void) {
     NetQuitSteps steps = D_005E1A30;
     s8 choice;
     u8 i;
+    s32 pad;
+    u8 k;
     u8 *sel;
 
     if ((PRESSED & 0x8000) || KEY == 0x29) {
-        func_0058D450();
-        D_0023C08C->dlgMenuState = 0;
-        D_0023C094[1] = 0;
-        D_0023C08C->dlgPointerState = 1;
+        Lobby_PlayCancelSound();
+        gBrowserWork->dlgMenuState = 0;
+        gBrowserSub->dlgMode = 0;
+        gBrowserWork->dlgPointerState = 1;
     }
     if ((PRESSED & 0x20) || KEY == 0x28) {
         play_confirm_sound();
-        if (D_0023C090[0x2E] == 8) {
+        if (gBrowserState->page == 8) {
             return;
         }
-        sel = &D_0023C094[2];
+        sel = &gBrowserSub->dlgCursor;
         for (i = 0; i < 3; i++) {
             if (i == *sel - 1) {
                 switch (i) {
                 case 0:
-                    if (D_0023C090[0x38] != 0) {
+                    if (gBrowserState->styleWait != 0) {
                         return;
                     }
                     Dialog_CloseMenu();
                     Page_ReloadOrShow();
                     return;
                 case 1:
-                    D_0023C0C4 = 0;
+                    bs_end_type = 0;
                     To_QuitMain_Init(0);
                     return;
                 case 2:
@@ -71,49 +67,55 @@ void func_00566820(void) {
             }
         }
     }
-    choice = D_0023C094[2];
+    choice = gBrowserSub->dlgCursor;
     if (HELD != 0) {
-        if (D_0023C08C->unk68E7C[1] == 1) {
-            D_0023C08C->unk68E7C[0] = 1;
+        if (gBrowserWork->stickReleased == 1) {
+            gBrowserWork->stickFirst = 1;
         } else {
-            D_0023C08C->unk68E7C[0] = 0;
+            gBrowserWork->stickFirst = 0;
         }
-        D_0023C08C->unk68E7C[1] = 0;
+        gBrowserWork->stickReleased = 0;
         if (REPEAT_TIMER > 1000) {
             REPEAT_TIMER = 0;
         }
-        if (++REPEAT_TIMER % 8 != 0 && D_0023C08C->unk68E7C[0] == 0) {
+        if (++REPEAT_TIMER % 8 == 0 || gBrowserWork->stickFirst != 0) {
+            choice += steps.step[HELD_DIR];
+            REPEAT_TIMER = 0;
+            gBrowserSub->dlgCursor = choice;
+        } else {
             return;
         }
-        REPEAT_TIMER = 0;
-        choice += steps.step[HELD_DIR];
-        D_0023C094[2] = choice;
-    } else if ((PRESSED & 1) || (PRESSED & 2)) {
-        if (PRESSED & 1) {
-            choice--;
-        }
-        if (PRESSED & 2) {
-            choice++;
-        }
-    } else if (KEY == 0x52 || KEY == 0x51) {
-        if (KEY == 0x52) {
-            choice--;
-        }
-        if (KEY == 0x51) {
-            choice++;
-        }
     } else {
-        D_0023C08C->unk68E7C[1] = 1;
-        REPEAT_TIMER = 0;
-        return;
+        pad = PRESSED;
+        if ((pad & 1) || (pad & 2)) {
+            if (pad & 1) {
+                choice--;
+            }
+            if (pad & 2) {
+                choice++;
+            }
+        } else {
+            k = KEY;
+            if (k == 0x52 || k == 0x51) {
+                if (k == 0x52) {
+                    choice--;
+                }
+                if (k == 0x51) {
+                    choice++;
+                }
+            } else {
+                gBrowserWork->stickReleased = 1;
+                REPEAT_TIMER = 0;
+                return;
+            }
+        }
     }
     if (choice <= 0) {
         choice = 3;
     }
-    if (choice >= 4) {
+    if (choice > 3) {
         choice = 1;
     }
     play_cursor_sound();
-    D_0023C094[2] = choice;
+    gBrowserSub->dlgCursor = choice;
 }
-#endif

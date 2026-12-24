@@ -21,9 +21,9 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | Function | What it does |
 |---|---|
 | `update_unread_marker` | Shows the mark beside a row (one of two pictures by the row's flag) when the list has that row, otherwise hides it |
-| `func_005AB210` | Puts name and comment in a list of 50 rows: 0 if the name was there, 1 if a free row was taken, -1 if none |
-| `func_005AB2F0` | Adds one to the counter of the friend with this name unless it is at -1; returns 1 if the friend is in the list, else -1 |
-| `func_005BA160` | Returns 0 when the name is among the 50 pending names or is our own name, otherwise 1 |
+| `FriendList_PutName` | Puts name and comment in a list of 50 rows: 0 if the name was there, 1 if a free row was taken, -1 if none |
+| `FriendList_CountName` | Adds one to the counter of the friend with this name unless it is at -1; returns 1 if the friend is in the list, else -1 |
+| `FriendList_IsNewName` | Returns 0 when the name is among the 50 pending names or is our own name, otherwise 1 |
 | `count_nonempty_names` | Counts the rows in use from the start of a list; it stops at the first unused row |
 | `find_first_name_row` | Returns the first row whose name matches the first 8 characters of the given name, or -1 |
 | `find_empty_name_slot` | Returns the first unused row of the list, or -1 when every row is in use |
@@ -39,12 +39,13 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `alloc_message_browser_text_cb` | Makes the widget that draws the message list (func_005AACC0) for a channel |
+| `alloc_message_browser_text_cb` | Makes the widget that draws the message list (MailList_DrawTexts) for a channel |
 | `draw_message_browser_resource` | Draws the message list's display list |
-| `func_005B8DD0` | Draws a message's screen: the sender, the date and subject, then the body, four lines of 48 columns or the page draw_tagged_text_default_font draws |
-| `func_005B9040` | Draws the friend list's saved friends: its title and up to seven rows of number, name, comment and counter from the row shown first, the chosen row lit |
+| `MailList_DrawTexts` | The mail list's texts, by the widget's kind: 0 the list (each mail's sender id and name, the chosen one larger and lit; "no mail" when empty) with the count of ... |
+| `MailView_Draw` | Draws a message's screen: the sender, the date and subject, then the body, four lines of 48 columns or the page draw_tagged_text_default_font draws |
+| `FriendList_DrawSaved` | Draws the friend list's saved friends: its title and up to seven rows of number, name, comment and counter from the row shown first, the chosen row lit |
 | `func_005B9290` | Places the friend list's cursor widgets: the arrow and the shine at the chosen row, and a mark at each row's place; hidden when the list is empty |
-| `func_005B93E0` | Lights the widget when the lobby selection is on its entry (widget 0 for selection 3 and 1, widget 2 for 4, 2 and 1) |
+| `FriendWidget_Light` | Lights the widget when the lobby selection is on its entry (widget 0 for selection 3 and 1, widget 2 for 4, 2 and 1) |
 | `update_friend_selection_frame` | Places the row's cursor beside the chosen row and scrolls its shine |
 
 ### [friend_picker_f2.c](friend_picker_f2.c)
@@ -73,10 +74,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 |---|---|
 | `cpn_GetCNData` | Copies the friend list from the save data into the lobby's list and into a second copy to edit |
 
-### [mail_next.c](mail_next.c)
-
-Drafts that do not match the game yet: `MailScreen_NextAccount`.
-
 ### [mailbox_f2.c](mailbox_f2.c)
 
 **File 2 only.**
@@ -98,7 +95,8 @@ Drafts that do not match the game yet: `MailScreen_NextAccount`.
 
 | Function | What it does |
 |---|---|
-| `func_005B98C0` | Fills the member list with everyone who has a line in the chat window, once each, leaving the player out, then draws its rows |
+| `MemberList_FillFromChat` | Fills the member list with everyone who has a line in the chat window, once each, leaving the player out, then draws its rows |
+| `MemberPage_AddFriends` | The member page's steps: the player marks listed members to add as friends (left and right on a row; a full friend list refuses), cancel asks whether to add ... |
 
 ### [member_lookup_screens_f1.c](member_lookup_screens_f1.c)
 
@@ -164,11 +162,12 @@ Drafts that do not match the game yet: `MailScreen_NextAccount`.
 | `FriendCheck_Run` | Asks the server where a friend is (the picker starts this for a shown row with no answer from the last 90 seconds) and marks the row with the result |
 | `FriendPage_Run` | Runs the friends page (unk1 9): its state picks the part to run (start, friend picker, menu, and four more), and a part that returns 1 closes it |
 | `MsgDialog_StepMenu` | Dialog part: shows the dialog's menu; confirm goes on to part 4 after 8 frames, cancel goes back to the start |
+| `FriendPage_StepDelete` | Dialog part: the question whether to delete the chosen friend |
 | `MsgDialog_DrawList` | Widget task of the dialog's list: the first two widgets mark the chosen line (the second one scrolls), the others are the lines, hidden past the end of the ... |
 | `f2_func_005CFBF0` | Starts the user search: clears where the user was found and the kept results, reloads the friend list copy, builds the screen's widgets and moves on |
 | `UserSearch_StepAsk` | Target search step: asks the server which lobby the next of the three targets is in, then marks the target's row by the answer; with no target left it goes ... |
 | `UserSearch_StepKeepPlace` | Keeps the place the server found for the current target and goes on to the next target |
-| `func_005D05E0` | Takes the picked entry back as the chosen lobby with its target, and asks the yes/no question |
+| `LobbyChoice_TakeEntry` | Takes the picked entry back as the chosen lobby with its target, and asks the yes/no question |
 
 ### [message_lines_f2.c](message_lines_f2.c)
 
@@ -178,9 +177,8 @@ Drafts that do not match the game yet: `MailScreen_NextAccount`.
 |---|---|
 | `MsgPage_DrawShifted` | Draws message page id moved down by dy, for the pages listed |
 | `MsgLine_Draw` | Draws a message line |
-| `MsgPage_DrawCentred` |  |
-| `MsgPage_DrawCentredShifted` |  |
 | `MessageLine_SetDrawOrder` | Sets the second font's draw order by kind: 0 at -0x22, 1 at -0x12, 2 at -2 |
+| `func_005511B0` | Widget task: a message box's text |
 
 ### [message_targets_f2.c](message_targets_f2.c)
 
@@ -212,7 +210,7 @@ Drafts that do not match the game yet: `MailScreen_NextAccount`.
 | `SeenName` |  |
 | `PlayerList_MarkSeen` |  |
 | `PlayerList_Reset` | Puts the player list screen back to its first step and clears its state |
-| `playerlist_ui_dispatch` | Runs one frame of the player list screen: the step it is on |
+| `PlayerList_UiDispatch` | Runs one frame of the player list screen: the step it is on |
 | `FriendPage_Open` | Makes the friends page the plaza screen's page |
 | `FriendPage_BuildRows` | Builds the friend list page's rows |
 | `FriendRows_Build` | Builds the widgets of a friend list or recipient list, under header 0 or 1 |

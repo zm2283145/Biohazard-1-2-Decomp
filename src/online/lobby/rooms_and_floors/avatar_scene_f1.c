@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* FILE 1 ONLY | online > lobby > rooms and floors > avatar_scene_f1.c */
 /* NETWK.BIN, File 1: the 3D lobby where eight avatars stand and walk.
    AvatarScene_StepStart sets the scene up: Avatar_LoadAll loads the eight models (Avatar_LoadModelFile), and
@@ -11,22 +12,25 @@
 #include "object.h"
 #include "model.h"
 #include "vu0.h"
-
-/* A scene's grid header (load_scene_grid_header_and_fixed_bitmap): the origin, the size in cells and one bit per
-   cell, 96 columns of 3 words. */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    s16 w;
-    s16 h;
-    u32 blocked[96][3];             /* 0x10 */
-} NetGridMap;
-
-s32 xz_to_grid_coords(s32 *cell, f32 *pos, NetGridMap *g);
+#include "actor_step.h"
+#include "alpha_hunter_actions.h"
+#include "collection_f2.h"
+#include "gamedecl.h"
+#include "netwk_f2_screens.h"
+#include "room_change_decls.h"
+#include "cam_height_step.h"
+#include "netwk_ext_decls.h"
+#include "netwk_ext_decls.h"
+#include "netwk_ext_decls.h"
+#include "online_lobby_decls.h"
+#include "netwk_ext_decls.h"
+#include "netwk_ext_decls.h"
+#include "netwk_ext_decls.h"
+#include "avatar_scene_f1_decls.h"
+#include "lobby_lights_and_grid_f1_decls.h"
 
 /* The cell at pos: 2 outside the grid, 1 blocked, 0 clear; -1 without a cell or position.
-   File 1 only. */
+   File 1 JP/US only. */
 s8 AvatarGrid_CheckPosition(s32 *cell, f32 *pos, NetGridMap *g) {
     s8 r = 0;
 
@@ -44,12 +48,6 @@ s8 AvatarGrid_CheckPosition(s32 *cell, f32 *pos, NetGridMap *g) {
 }
 
 typedef struct {
-    s32 type;
-    s32 count;
-    s32 offset;
-} NetSceneFogHead;
-
-typedef struct {
     s32 pad0;
     f32 color[4];       /* 0x4 */
     f32 pad14[8];
@@ -57,52 +55,36 @@ typedef struct {
     f32 pad40[11];
 } NetFogState;
 
-extern Vec3 D_005DE368;
-extern char D_005F2800[];
-extern char D_005F2808[];
-extern NetSceneFogHead *gOptionsWorkMemory[];
-
-s32 sprintf(char *buf, const char *fmt, ...);
-s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 unused);
-void *memset(void *p, s32 c, u32 n);
-void *memcpy(void *d, const void *s, u32 n);
-void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
-void flSetRenderState(s32 cmd, u32 arg);
 
 /* Loads a scene's fog file and applies its first record to the render state.
-   File 1 only. */
-void AvatarScene_LoadFog(s32 scene);
-#ifdef NON_MATCHING   /* 9 words: the original tests the type with bne and the record count with bnez then b (as AvatarScene_LoadLights does), and loads the offset before the base */
+   File 1 JP/US only. */
 void AvatarScene_LoadFog(s32 scene) {
     Vec3 axis = D_005DE368;
     char name[64];
     NetSceneFogHead *head = gOptionsWorkMemory[0];
-    f32 mat[16];
+    Mat44 mat;
     NetFogState fog;
     u8 *rec;
+    s32 count;
 
     sprintf(name, D_005F2800, D_005F2808, scene);
     if (gfx_decode_image_dispatch(name, head, 0x10001, 0) != 0) {
-        switch (head->type) {
-        case 2:
-            if (head->count == 0) {
-                return;
-            }
-            {
-                u8 *data = (u8 *)gOptionsWorkMemory[0] + head->offset;
-
-                memset(&fog, 0, 0x68);
-                rec = data + 0x24;
-            }
-            memcpy(fog.color, rec, 0x10);
-            func_00340310(*(s32 *)(rec + 0x30), *(s32 *)(rec + 0x34), 0, mat);
-            flvecApplyMat33(fog.dir, &axis.x, mat);
-            flSetRenderState(0x5A, (u32)&fog);
-            break;
+        count = head->count;
+        if (head->type != 2 || count == 0) {
+            return;
         }
+        {
+            u8 *data = (u8 *)((u32)gOptionsWorkMemory[0] + (u32)head->offset);
+
+            memset(&fog, 0, 0x68);
+            rec = data + 0x24;
+        }
+        memcpy(fog.color, rec, 0x10);
+        Mtx_SetAngles(*(s32 *)(rec + 0x30), *(s32 *)(rec + 0x34), 0, &mat);
+        flvecApplyMat33(fog.dir, &axis.x, &mat);
+        flSetRenderState(0x5A, (u32)&fog);
     }
 }
-#endif
 
 /* The avatar scene's step state: the step at 0x11 and the delay counter at 0x16. */
 typedef struct {
@@ -112,18 +94,10 @@ typedef struct {
     s16 delay;
 } AvatarSceneStep;
 
-void configure_stream_channel_level_ramp(s32 a, s32 b, s32 c);
-void clear_overlay_callback_pool(void);
-void func_34AAE0(void);
-void stop_music(void);
-extern s8 D_008B90A3[];
-void fade_screen_in(s32 a, s32 b);
-void fade_screen_out(s32 a, s32 b);
-void Loading_DrawPictureThrice(void);
 void Avatar_LoadAll(void);
 
 /* One step of the avatar scene start-up: audio ramp, short delays, sprites and models; 1 once the last step ran.
-   File 1 only. */
+   File 1 JP/US only. */
 s32 AvatarScene_StepStart(AvatarSceneStep *s) {
     switch (s->step) {
     case 0:
@@ -163,12 +137,10 @@ s32 AvatarScene_StepStart(AvatarSceneStep *s) {
     return 0;
 }
 
-extern s32 D_003065F4[];
-
 /* Returns where a lobby avatar's record is (the eight records are 4,320 bytes each).
-   File 1 only. */
+   File 1 JP/US only. */
 s32 Avatar_Get(s32 slot) {
-    s32 record = D_003065F4[0];
+    s32 record = gScreenWorkMem[0];
     record += slot * 0x10E0;
     return record;
 }
@@ -188,67 +160,50 @@ typedef struct {
     NetSceneLightRec recs[1];   /* 0x74 */
 } NetSceneLightHead;
 
-extern s8 D_0023C044;
-void *func_00549BA0(void *src, u8 a, u8 b, void *pool);
+void *NodePool_AddRecord(void *src, u8 a, u8 b, void *pool);
 
 /* Loads a scene's light file and adds each of its records to the pool of eight.
-   File 1 only. */
-void AvatarScene_LoadLights(void *pool, s32 scene);
-#ifdef NON_MATCHING   /* 21 words, same size: the type test is a beq where the original has bne then bnez/nop/b on the record count, and the saved registers of the loop rotate */
+   File 1 JP/US only. */
 void AvatarScene_LoadLights(void *pool, s32 scene) {
     NetSceneLightHead *head;
     char name[64];
     NetSceneLightRec rec;
-    f32 *pb;
-    f32 *pc;
-    f32 *pd;
-    f32 *pe;
-    NetSceneLightRec *src;
     u32 i;
     NetSceneLightHead *base;
+    NetSceneLightRec *src;
+    s32 count;
 
     memset(pool, 0, 0x1C0);
     head = (NetSceneLightHead *)gOptionsWorkMemory[0];
-    D_0023C044 = 0;
+    gNodePoolCount = 0;
     sprintf(name, D_005F2800, D_005F2808, scene);
     if (gfx_decode_image_dispatch(name, head, 0x10001, 0) != 0) {
-        switch (head->type) {
-        case 4:
-            if (head->count == 0) {
-                return;
-            }
-            base = (NetSceneLightHead *)((u8 *)gOptionsWorkMemory[0] + head->offset);
-            i = 0;
-            pb = rec.b;
-            pd = &rec.d;
-            pe = &rec.e;
-            pc = rec.c;
-            for (; i < base->count; i++) {
-                src = &base->recs[i];
-                memcpy(rec.a, src->a, 0x10);
-                memcpy(pb, src->b, 0x10);
-                memcpy(pc, src->c, 0xC);
-                *pd = src->d;
-                *pe = src->e;
-                func_00549BA0(&rec, 0, 1, pool);
-            }
-            break;
+        count = head->count;
+        if (head->type != 4 || count == 0) {
+            return;
+        }
+        /* match: both sides of the sum cast to unsigned (here and in AvatarScene_LoadFog) */
+        base = (NetSceneLightHead *)((u32)gOptionsWorkMemory[0] + (u32)head->offset);
+        for (i = 0; i < base->count; i++) {
+            src = &base->recs[i];
+            memcpy(rec.a, src->a, 0x10);
+            memcpy(rec.b, src->b, 0x10);
+            memcpy(rec.c, src->c, 0xC);
+            rec.d = src->d;
+            rec.e = src->e;
+            NodePool_AddRecord(&rec, 0, 1, pool);
         }
     }
 }
-#endif
 
-extern s32 D_008B90EC[];
-void load_avatar_model_resources(u8 *w);
-void load_mp80_motion_table(u8 *w);
 /* Adds two numbers; Avatar_LoadAll uses it to keep the original's order of address sums.
-   File 1 only. */
+   File 1 JP/US only. */
 static inline s32 Sum(s32 a, s32 b) {
     return a + b;
 }
 
 /* Sets up the lobby's eight avatars once: loads each model and motion table and places them in a row.
-   File 1 only. */
+   File 1 JP/US only. */
 void Avatar_LoadAll(void) {
     s32 i;
     s32 j;
@@ -256,13 +211,13 @@ void Avatar_LoadAll(void) {
     Slot1468 *m;
 
     if (D_008B90EC[0] == 0) {
-        o = (DrawObjFull *)D_003065F4[0];
+        o = (DrawObjFull *)gScreenWorkMem[0];
         for (i = 0; i < 8; i++, o = (DrawObjFull *)((u8 *)o + 0x10E0)) {
             load_avatar_model_resources((u8 *)o);
             load_mp80_motion_table((u8 *)o);
             /* The model slots follow the eight avatars.
                match: Sum keeps the address arithmetic in the original's registers. */
-            m = &((Slot1468 *)Sum(D_003065F4[0], 8 * 0x10E0))[((u8 *)o)[3]];
+            m = &((Slot1468 *)Sum(gScreenWorkMem[0], 8 * 0x10E0))[((u8 *)o)[3]];
             o->model = (ObjModel *)m;
             o->unk30 = o->character;
             for (j = 0; j < ((Slot1468 *)o->model)->nparts; j++) {
@@ -291,27 +246,14 @@ typedef struct {
     s32 unk28[22];
 } NbdHeader;
 
-extern char D_005ED840[];   /* "%sPL\\HP%02d.NBD" */
-extern char D_005ED850[];   /* "COMMON\\" */
-extern char D_005ED860[];   /* "%sNPC\\N%02d.NBD" */
-extern char D_005ED870[];   /* "%sNPC\\N%d.NBD" */
-extern char D_005ED880[];   /* "%sPL\\P%02d_%02d.NBD" */
-extern char D_005ED8A0[];   /* "%sPL\\EP%02d_%02d.NBD" */
-void *memcpy(void *dst, const void *src, u32 n);
-s32 read_default_archive_member(const char *name, void *buf);
-void lz_decompress_halfwords(void *src, void *dst);
-s32 register_texture_bytes(u32 tim, s32 id);
-void flCompact(void);
-void set_model_load_render_state(void);
-s32 build_model_from_raw_sections(Slot1468 *m, s32 mode, void *model, void *motion, s16 *tex);
 /* Loads an avatar's model file from the COMMON folder (a player character by character and costume, or an NPC),
    unpacks its textures and builds its model and motions.
-   File 1 only. */
+   File 1 JP/US only. */
 void Avatar_LoadModelFile(s32 slot, DrawObjFull *obj, Slot1468 *m) {
     NbdHeader hdr;
     s32 *motion;
     s32 i;
-    char name[0x100];
+    char name[256];
     u8 *buf;
     u8 *out;
     s32 n;
@@ -391,23 +333,9 @@ void Avatar_LoadModelFile(s32 slot, DrawObjFull *obj, Slot1468 *m) {
     flCompact();
 }
 
-typedef struct {
-    u8 pad0[0x80];
-    u32 buttons;
-} DebugCameraPad;
-
-extern f32 gCameraPos[], D_0030633C[], D_00306340[], gCameraTarget[], D_00306348[], D_0030634C[];
-extern f32 D_00306350[], D_00306354[], D_00306358[];
-extern f32 D_00306368[], D_0030636C[], D_00306370[], D_00306374[], D_00306378[], D_00306380[];
-extern s32 D_00306384[], D_00306388[], D_0030638C[];
-extern u32 D_00306500[];
-extern u32 D_00306508[];
-extern DebugCameraPad *gPadInputPorts;
-s32 disabled_feature_query_zero(s32 id);
-#ifdef NON_MATCHING   /* 5 words: the original loads 1.0 and 500.0 into v0 and v1 ahead of 27.0; here the two registers are taken in another order */
 /* A developer camera: with the camera pad's buttons it moves and turns the lobby camera, faster with one button
    held and slower with another; one button combination puts it back where it started.
-   File 1 only. */
+   File 1 JP/US only. */
 void AvatarScene_MoveDebugCamera(void) {
     f32 step;
     f32 turn;
@@ -416,15 +344,14 @@ void AvatarScene_MoveDebugCamera(void) {
     D_00306354[0] = 0.0f;
     D_00306350[0] = 0.0f;
     if (D_00306508[0] == 0x330) {
-        /* D_0030634C and D_00306348 written as addresses: by name the draft is four instructions further off */
-        *(f32 *)D_0030634C = 0.0f;
-        *(f32 *)D_00306348 = 0.0f;
-        D_0030636C[0] = 1.0f;
-        D_00306380[0] = 27.0f;
+        gCameraTarget[2] = 0.0f;
+        gCameraTarget[1] = 0.0f;
         gCameraTarget[0] = 0.0f;
         D_00306374[0] = 500.0f;
-        D_00306340[0] = 500.0f;
-        D_0030633C[0] = 0.0f;
+        gCameraPos[2] = 500.0f;
+        D_0030636C[0] = 1.0f;
+        D_00306380[0] = 27.0f;
+        gCameraPos[1] = 0.0f;
         gCameraPos[0] = 0.0f;
         D_00306384[0] = 0;
         D_00306388[0] = 0;
@@ -498,20 +425,12 @@ void AvatarScene_MoveDebugCamera(void) {
         D_00306354[0] = -step;
     }
 }
-#endif
-
-extern u8 D_0063ADF0[][0x1F44];     /* per avatar slot: its motion rows */
-
-void bind_avatar_animation_track_and_prepare_root_blend(u8 *avatar, u8 *motion, u16 track, f32 frame, s32 layer,
-                                                        f32 blend);
-void find_and_clear_animation_track_links(void *anim, u16 layer);
-void *memset(void *, int, u32);
 
 /* Puts the lobby avatar's five animation layers on a new motion from its own motion rows.
-   File 1 only. */
+   File 1 JP/US only. */
 void Avatar_SetMotion(u8 *avatar, s16 track, f32 frame, f32 blend) {
-    bind_avatar_animation_track_and_prepare_root_blend(avatar, D_0063ADF0[avatar[0xB98]], track, frame, 1, blend);
-    bind_avatar_animation_track_and_prepare_root_blend(avatar, D_0063ADF0[avatar[0xB98]], track, frame, 0, blend);
+    Avatar_StartMotionTrack(avatar, gAvatarMotions[avatar[0xB98]], track, frame, 1, blend);
+    Avatar_StartMotionTrack(avatar, gAvatarMotions[avatar[0xB98]], track, frame, 0, blend);
     *(s16 *)(avatar + 0x212) = track;
     *(s16 *)(avatar + 0x1F2) = track;
     find_and_clear_animation_track_links(*(void **)(*(u8 **)(avatar + 0x34) + 0x820), 2);
@@ -520,19 +439,18 @@ void Avatar_SetMotion(u8 *avatar, s16 track, f32 frame, f32 blend) {
     memset(avatar + 0x224, 0, 0x20);
     memset(avatar + 0x244, 0, 0x20);
     memset(avatar + 0x264, 0, 0x20);
-    bind_avatar_animation_track_and_prepare_root_blend(avatar, D_0063ADF0[avatar[0xB98]], track, frame, 2, blend);
-    bind_avatar_animation_track_and_prepare_root_blend(avatar, D_0063ADF0[avatar[0xB98]], track, frame, 3, blend);
-    bind_avatar_animation_track_and_prepare_root_blend(avatar, D_0063ADF0[avatar[0xB98]], track, frame, 4, blend);
+    Avatar_StartMotionTrack(avatar, gAvatarMotions[avatar[0xB98]], track, frame, 2, blend);
+    Avatar_StartMotionTrack(avatar, gAvatarMotions[avatar[0xB98]], track, frame, 3, blend);
+    Avatar_StartMotionTrack(avatar, gAvatarMotions[avatar[0xB98]], track, frame, 4, blend);
 }
 
 typedef struct { u8 unk0[3]; s8 unk3; s8 unk4; s8 unk5; u8 unk6[2]; s8 unk8; u8 unk9[7]; void *unk10; } NetBubble;
-void play_actor_sound_unless_dialog();
 
 /* Holds an avatar action for at least 30 frames: a new request starts it (play_actor_sound_unless_dialog(target, 0)),
    the
    30-frame timer starts over whenever the request changes, and when it runs out the action ends
    (play_actor_sound_unless_dialog(target, 1)).
-   File 1 only. */
+   File 1 JP/US only. */
 void Avatar_HoldAction(NetBubble *b) {
     switch (b->unk4) {
     case 0:
@@ -561,14 +479,9 @@ void Avatar_HoldAction(NetBubble *b) {
     }
 }
 
-s32 func_00346C50(f32 *from, f32 *to);
-extern f32 gCameraPos[];
-extern f32 gCameraTarget[];
-extern u16 D_005D61C0[][2];
-
 /* Turns the stick's camera-relative heading into a forward button plus a left or right one in the controls,
    then refreshes the newly pressed and released masks.
-   File 1 only. */
+   File 1 JP/US only. */
 void Avatar_StickToButtons(DrawObjFull *o) {
     u32 buttons = 0;
     u16 i;
@@ -608,24 +521,23 @@ void Avatar_StickToButtons(DrawObjFull *o) {
     }
 }
 
-typedef struct { char *text; s16 frames; s16 last; } LobbyTextLine;
-typedef struct { u8 pad0[0xC]; s32 unkC; LobbyTextLine **unk10; } LobbyTextSet;
+/* A lobby avatar, as this file's two action steps read it. */
 typedef struct {
-    u8 pad0[0xA]; u8 unkA; s16 unkC; u8 pad1[0x28 - 0xE]; s32 unk28; LobbyTextLine *unk2C;
-    u8 pad2[0xB98 - 0x30]; u8 unkB98; u8 padB99[2]; s8 unkB9B; u8 padB9C[0xBB4 - 0xB9C]; u16 unkBB4;
-    u8 padBB6[0xF78 - 0xBB6]; s32 unkF78;
+    u8 pad0[3]; u8 unk3; u8 unk4; u8 pad5[5]; u8 unkA; s16 unkC; u8 pad1[0x28 - 0xE]; s32 unk28; LobbyTextLine *unk2C;
+    u8 pad30[8];
+    f32 pos[3];                     /* 0x38: where it stands */
+    u8 pad44[0x92 - 0x44]; s16 unk92; u8 pad94[6]; s16 unk9A; u8 pad9C[0x1F1 - 0x9C]; s8 unk1F1;
+    u8 pad1F2[0xB98 - 0x1F2]; u8 unkB98; u8 padB99[2]; s8 unkB9B; u8 padB9C[0xBB4 - 0xB9C]; u16 unkBB4;
+    u8 padBB6[0xC34 - 0xBB6];
+    f32 target[3];                  /* 0xC34: where it walks to */
+    u8 padC40[0xF78 - 0xC40]; s32 unkF78;
 } LobbyAvatar;
-extern LobbyTextSet *D_0062EAF8[];
-void latch_anim_target_frame_cross(u8 *o, f32 a);
 void change_avatar_anim_default(void *, s32);
-void ui_draw_set_color(s32);
-void ui_draw_set_size(s32);
-void set_avatar_action(s8 *w, s32 kind);
 
 /* Plays a lobby avatar's text lines one after another: each is drawn centred near the bottom of the screen until
    its frame count runs out, or at once when the avatar's skip flag is set; after the last line the avatar's
    action is cleared.
-   File 1 only. */
+   File 1 JP/US only. */
 void Avatar_ShowTextLines(LobbyAvatar *a) {
     LobbyTextLine *line;
     LobbyTextSet *set;
@@ -678,3 +590,9 @@ void Avatar_ShowTextLines(LobbyAvatar *a) {
         break;
     }
 }
+
+/* An avatar's entry action. With unk4 clear it is put at its place (the scene's point after the first, by unk3) facing
+   the camera, and the action ends. Otherwise it starts at the scene's first point, waits 8 frames, walks to its
+   place, and once within 10 units turns to face the camera over 16 frames; then the action ends.
+   File 1 JP/US only. */
+void Avatar_WalkToPlace(LobbyAvatar *a);

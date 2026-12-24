@@ -159,39 +159,39 @@ u8 gPathKanjiDictionary[32] = {
     99, 0, 0, 0, 0, 0, 0, 0,
 };
 
-char D_005F2F70[16] = "connection-id";
+char gConnectionIdField[16] = "connection-id";
 
-char D_005F3290[16] = "102-0002";
+char gSignInErr102_0002[16] = "102-0002";
 
-char D_005F32A0[16] = "103-0002";
+char gSignInErr103_0002[16] = "103-0002";
 
-char D_005F32B0[16] = "102-4000";
+char gSignInErr102_4000[16] = "102-4000";
 
-char D_005F32C0[16] = "103-4000";
+char gSignInErr103_4000[16] = "103-4000";
 
-char D_005F32D0[16] = "102-4201";
+char gSignInErr102_4201[16] = "102-4201";
 
-char D_005F32E0[16] = "103-4201";
+char gSignInErr103_4201[16] = "103-4201";
 
-char D_005F32F0[16] = "102-4204";
+char gSignInErr102_4204[16] = "102-4204";
 
-char D_005F3300[16] = "103-4204";
+char gSignInErr103_4204[16] = "103-4204";
 
-char D_005F3310[16] = "102-4205";
+char gSignInErr102_4205[16] = "102-4205";
 
-char D_005F3320[16] = "103-4205";
+char gSignInErr103_4205[16] = "103-4205";
 
-char D_005F3330[16] = "102-4206";
+char gSignInErr102_4206[16] = "102-4206";
 
-char D_005F3340[16] = "103-4206";
+char gSignInErr103_4206[16] = "103-4206";
 
-char D_005F3350[16] = "102-4200";
+char gSignInErr102_4200[16] = "102-4200";
 
-char D_005F3360[16] = "102-4203";
+char gSignInErr102_4203[16] = "102-4203";
 
-char D_005F3370[16] = "102-8001";
+char gSignInErr102_8001[16] = "102-8001";
 
-char D_005F3380[16] = "memory://%03d";
+char gMemoryPageUrlFormat[16] = "memory://%03d";
 
 s8 gHexDigits[32] = {
     48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66,

@@ -14,8 +14,8 @@
    same order. Capcom's words: henkan = convert, muhenkan = no conversion, kouho = candidate, kigou = symbol, yn_ =
    Capcom's prefix on the keyboard's name and symbol checks (docs/GLOSSARY.md), kakutei = settle, kata = katakana,
    hira = hiragana, bun (bunsetu) = clause. */
-#define lpSKey D_0023C050
-#define gSymbolStartText D_005FAA90
+#define lpSKey lpSKey
+#define gSymbolStartText gSymbolStartText
 #include "common.h"
 #include "libc/string_3.h"
 #include "src/online/lobby/japanese_typing/ask_engine.h"

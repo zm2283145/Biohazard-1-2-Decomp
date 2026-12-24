@@ -4,7 +4,8 @@
 func_00540080 = 0x005430B0; // type:func
 // src: BEHAVIOUR read the code and its callers (review 57 fixes) (review-57)
 enter_lobby_screen_mode_4 = 0x005430E0; // type:func guess
-func_00540240 = 0x00543370; // type:func
+// src: BEHAVIOUR loads the lobby's font, its textures and the soft keyboard's dictionary
+Lobby_LoadFontAndDictionary = 0x00543370; // type:func
 // src: BEHAVIOUR the lobby's frame: reads the pad, then runs the current lobby screen (b20)
 Lobby_RunFrame = 0x005434C0; // type:func guess
 // src: BEHAVIOUR code: kind 1, counters cleared, SoftKeyboard_exit (review-57)
@@ -12,7 +13,8 @@ reset_screen_object_and_close_keyboard = 0x00543960; // type:func
 cnLbc_CheckInFloorOrder = 0x00544BE0; // type:func
 get_selected_room_field = 0x00544C30; // type:func guess
 LobbyDialog_GetGrow = 0x00544CE0; // type:func
-func_00540FA0 = 0x00545060; // type:func
+// src: BEHAVIOUR PersonalData_Run's steps: begin, prepare, start the browser, wait for the fade, LobbyPage_RunBrowserFrame
+LobbyPage_RunBrowserStep = 0x00545060; // type:func
 func_00541050 = 0x00545110; // type:func
 func_00541080 = 0x00545140; // type:func
 // src: BEHAVIOUR code: Browser_SetWorkArea, Browser_Start(1) after a fade
@@ -25,7 +27,8 @@ advance_screen_step = 0x005452D0; // type:func
 func_00541210 = 0x005452F0; // type:func
 // src: BEHAVIOUR body: clears the front end's step bytes and calls cnLBS_Init_LobbyBgProcess and cnLBS_Init_LobbyBgBurstProcess
 NetFront_ResetBackground = 0x00545B60; // type:func
-func_00542890 = 0x00545BB0; // type:func
+// src: BEHAVIOUR acts on the front end's request flags: game start, a member's notice, or leaving the plaza, lobby or room
+FrontEnd_HandleRequests = 0x00545BB0; // type:func
 func_00542B70 = 0x00545EE0; // type:func
 // src: BEHAVIOUR its align parameter picks one of three text layers (draw order), no alignment is done (review-57)
 draw_lobby_text = 0x00545FA0; // type:func
@@ -54,8 +57,10 @@ read_profile_signed_mode_byte = 0x00546630; // type:func
 PlazaExplain_Draw = 0x00546C60; // type:func guess
 cursor_nav_byte = 0x005477B0; // type:func guess
 cursor_nav_short = 0x00547940; // type:func guess
-func_00543610 = 0x00547AD0; // type:func
-func_00543840 = 0x00547D00; // type:func
+// src: BEHAVIOUR cursor_nav_byte with auto repeat (0x14 frames, then every 10)
+Cursor_NavRepeat = 0x00547AD0; // type:func
+// src: BEHAVIOUR cursor_nav_byte with auto repeat that also reads the USB keyboard's arrows and Tab
+Cursor_NavRepeatKeyboard = 0x00547D00; // type:func
 // src: BEHAVIOUR read the code and its callers (review 57 fixes) (review-57)
 input_confirm_pressed = 0x00548200; // type:func guess
 // src: BEHAVIOUR read the code and its callers (review 57 fixes) (review-57)
@@ -95,18 +100,19 @@ start_music_if_idle = 0x00549B30; // type:func guess
 stop_music = 0x00549B80; // type:func guess
 // src: BEHAVIOUR read the code and its callers (review 57 fixes)
 run_startup_step = 0x00549B90; // type:func guess
-bootstrap_callback_registry_and_local_identity_request = 0x00549C70; // type:func guess
+LobbyLogin_RunStep = 0x00549C70; // type:func guess
 // src: BEHAVIOUR read the code and its callers (review 57 fixes)
 show_three_line_notice = 0x0054A060; // type:func guess
 test_notice_priority = 0x0054A150; // type:func guess
-func_0054AFE0 = 0x0054A270; // type:func
-run_auxiliary_resource_transition_and_restore_render_callback = 0x0054A4B0; // type:func guess
-enumerate_select_and_submit_configuration_identity_records_candidate = 0x0054A6E0; // type:func guess
+// src: BEHAVIOUR start-up step 2 (run_startup_step): shows the server's login warning by its level, then cnLBS_Answer_LoginWarningMessage
+LoginWarning_RunStep = 0x0054A270; // type:func
+LobbyPatch_RunStep = 0x0054A4B0; // type:func guess
+AccountChoice_RunStep = 0x0054A6E0; // type:func guess
 show_timed_message = 0x0054AA60; // type:func guess
 choose_connection_mode = 0x0054AB80; // type:func guess
 // src: BEHAVIOUR reads the server's top information (cnLBS_Read_TopInformation), and when its level asks for it shows the text until the player presses a button
 TopInfo_StepNotice = 0x0054AC20; // type:func guess
-coordinate_profile_dictionary_and_avatar_scene_entry = 0x0054ADF0; // type:func guess
+LoginFinish_RunStep = 0x0054ADF0; // type:func guess
 // src: MH1-SYM check_top_information_level in MH1 lb_cli.c: the same switch on the level's low byte (b19-wanted)
 check_top_information_level = 0x0054B140; // type:func
 dispatch_config_selection_modes = 0x0054B200; // type:func guess
@@ -122,7 +128,8 @@ run_confirm_choice_box = 0x0054BE30; // type:func guess
 // src: BEHAVIOUR code and comment talk about NetPersonalData, not prefs
 save_personal_data_and_load_dictionary = 0x0054C020; // type:func
 create_overlay_layout_lists = 0x0054C290; // type:func guess
-func_0054D8D0 = 0x0054C900; // type:func
+// src: BEHAVIOUR answer callback: on success or -1 clears the awaited request and moves the second step on
+FrontEnd_OnAnswerSubStepOn = 0x0054C900; // type:func
 capture_session_text_notice = 0x0054CC10; // type:func guess
 mark_mode_five_session_notice_state_one = 0x0054CC60; // type:func guess
 mark_mode5_notice_state2 = 0x0054CC90; // type:func guess
@@ -130,16 +137,22 @@ CallBack_Event_RoomCapacity = 0x0054CE60; // type:func
 latch_mode_3_4_13_event = 0x0054CFD0; // type:func guess
 // src: BEHAVIOUR the lobby client's login callback: answers 0 to 5 and refusals 7 to 9 move the login steps, ask for the login warning and keep the decided user ID and handle
 CallBack_Event_Login = 0x0054D5A0; // type:func
-func_0054E4C0 = 0x0054D4D0; // type:func
-func_0054E750 = 0x0054D840; // type:func
-func_0054E8E0 = 0x0054DA20; // type:func
-func_0054E9D0 = 0x0054DB10; // type:func
-func_0054EBE0 = 0x0054DD20; // type:func
+// src: BEHAVIOUR reads a received chat binary: kind 0 into D_0062EBA9, kind 1 to Chat_AppendChunk
+ChatBinary_OnReceive = 0x0054D4D0; // type:func
+// src: BEHAVIOUR answer callback: on success moves the second step on, else sets it to 7
+FrontEnd_OnAnswerSubStepOr7 = 0x0054D840; // type:func
+// src: BEHAVIOUR lobby callback: someone else left the room
+Room_OtherLeftCallback = 0x0054DA20; // type:func
+// src: BEHAVIOUR a member leaving the room: removes it from the member list and the records
+RoomMember_Leave = 0x0054DB10; // type:func
+// src: BEHAVIOUR answer callback: with 0 copies the personal record (LobbyRecord_CopyPersonal), else the server message
+PersonalRecord_OnAnswer = 0x0054DD20; // type:func
 // src: BEHAVIOUR read the code and its callers (review 57 fixes) (review-57)
 start_request_timeout = 0x0054DE20; // type:func guess
 // src: BEHAVIOUR read the code and its callers (review 57 fixes) (review-57)
 wait_request_or_leave = 0x0054DE40; // type:func guess
-f2_func_0054DE90 = 0x0054DE90; // type:func
+// src: TWIN File 1's record_battle_result: the same record, plus the boot-flag check and more fields
+BattleResult_RecordF2 = 0x0054DE90; // type:func
 // src: BEHAVIOUR read the code and its callers (review 57 fixes) (review-57)
 draw_caption_text = 0x0054E350; // type:func
 // src: BEHAVIOUR menus: the comment above it and the body say what it does
@@ -167,7 +180,7 @@ create_predefined_modal_text_callback = 0x00550180; // type:func guess
 create_modal_with_choice_cursor = 0x00550230; // type:func guess
 create_modal_for_tagged_text = 0x005504F0; // type:func guess
 request_modal_close_by_id_or_all_marker = 0x00550570; // type:func guess
-widget_channel_matches = 0x00550580; // type:func guess
+Widget_ChannelMatches = 0x00550580; // type:func guess
 draw_tagged_text_modal = 0x00551680; // type:func guess
 // src: BEHAVIOUR read the code and its callers (review 57 fixes) (review-57)
 draw_text_items = 0x00551830; // type:func guess
@@ -179,7 +192,8 @@ enable_special_black_overlay_pass = 0x00551B40; // type:func guess
 create_progress_overlay = 0x00551CC0; // type:func guess
 progress_gauge_advance = 0x00551D80; // type:func guess
 progress_gauge_dismiss = 0x00551DE0; // type:func guess
-func_00552880 = 0x00551DF0; // type:func
+// src: BEHAVIOUR the bar and percentage shown while the count goes up to 200
+ProgressBar_Draw = 0x00551DF0; // type:func
 resolve_profile_record_name = 0x00551FF0; // type:func guess
 read_profile_record_byte_one_when_valid = 0x00552060; // type:func guess
 read_profile_blob_signed_mode_byte = 0x00552080; // type:func guess
@@ -191,7 +205,7 @@ Lobby_InitKeyboard = 0x00552AD0; // type:func
 SoftKeyboard_set = 0x00552B10; // type:func
 sk_key_repeat = 0x00552E80; // type:func
 SoftKeyboard_move = 0x00552F10; // type:func
-f2_func_00553370 = 0x00553370; // type:func
+sk_cursor_mv = 0x00553370; // type:func
 sk_cmd_input = 0x00553690; // type:func
 sk_moji_input = 0x00553720; // type:func
 sk_reibun_input = 0x005539D0; // type:func
@@ -207,7 +221,8 @@ dakuten_ck = 0x00554370; // type:func
 Han2zen = 0x00554440; // type:func
 disp_keybase = 0x005544D0; // type:func
 disp_keybase2 = 0x005545A0; // type:func
-func_00554E60 = 0x005546F0; // type:func
+// src: MH1 DispSoftkeyboard (mh1-xbox src/main/sk/sk_nm.c, MIT): the same frame, key boxes, cursor, glyph and phrase drawing, called at the same places
+DispSoftkeyboard = 0x005546F0; // type:func
 kbd_plt1_move = 0x00554D80; // type:func
 sk_set_etc_data = 0x00554EE0; // type:func
 dakuten_ck_sub = 0x00554F10; // type:func
@@ -253,11 +268,13 @@ __cnet_SendReq_TopInformation = 0x005563F0; // type:func
 _cnet_RecvFromLbs_AnswerTopInformation = 0x00556440; // type:func guess
 __cnet_Login_Return = 0x00556550; // type:func
 cnLBS_Set_BattleResult = 0x005565C0; // type:func guess
-func_00556C90 = 0x00556620; // type:func
+// src: BEHAVIOUR answers the server's 0x6138 with the match record
+Lbs_AnswerMatchRecord = 0x00556620; // type:func
 cnLBS_Read_PersonalRecord = 0x005568C0; // type:func
 __cnet_SendReq_PersonalRecord = 0x005569C0; // type:func
 _cnet_RecvFromLbs_AnswerPersonalRecordHeader = 0x00556A40; // type:func
-func_00557500 = 0x00556E90; // type:func
+// src: BEHAVIOUR copies the player's record into a table
+LobbyRecord_CopyPersonal = 0x00556E90; // type:func
 __cnet_bgProg_ReadPersonalRecord = 0x00557090; // type:func
 __cnet_SendSet_ConnectionPair = 0x00557190; // type:func
 __cnet_SendSet_FirstData = 0x00557250; // type:func
@@ -329,12 +346,13 @@ cnLBS_Read_PlazaCount = 0x00559270; // type:func
 cnLBS_PlazaEntry = 0x005598F0; // type:func
 cnLBS_LobbyEntry = 0x0055A080; // type:func
 cnLBS_Read_RoomCount = 0x0055A250; // type:func
-func_0055A630 = 0x0055A2C0; // type:func
+// src: BEHAVIOUR copies out the number of rooms
+Cnet_GetRoomCount = 0x0055A2C0; // type:func
 LobbyReq_Level2Name = 0x0055A320; // type:func
 // src: BEHAVIOUR cnlbs.c description: joined users of a room from its table entry (n - 1); body copies CnetSys_w.room[idx - 1].ja
 Lobby_ReadRoomJoinedUsers = 0x0055A390; // type:func
 cnLBS_Read_RoomStatus = 0x0055A480; // type:func
-cnLBS_Read_PlazaName = 0x0055A4F0; // type:func
+cnLBS_Get_RoomStatus = 0x0055A4F0; // type:func
 cnLBS_Read_RoomName = 0x0055A5C0; // type:func
 // src: BEHAVIOUR cnlbs.c description: copies a room's name from its table entry (n - 1); body strcpy's CnetSys_w.room[idx - 1].name
 Lobby_ReadRoomName = 0x0055A630; // type:func
@@ -347,7 +365,8 @@ cnLBS_RoomCreate = 0x0055AA50; // type:func
 create_slot_sm_arm = 0x0055AB10; // type:func guess
 cnLBS_Set_RoomRuleFinish = 0x0055AB90; // type:func
 cnLBS_RoomEntry = 0x0055AC00; // type:func
-func_0055B020 = 0x0055ACD0; // type:func
+// src: BEHAVIOUR sends request 0x6501, which leaves the room
+Room_RequestLeave = 0x0055ACD0; // type:func
 // src: BEHAVIOUR MH1 code 98% alike, 28 words as cnLBS_Read_RoomProperty (lobby 0x5A5590); 1 named caller(s) call it at the same place; same calls __cnetSub_Set_BgProcess,__cnet_SendReq_RoomProperty; 4 neighbours in t
 cnLBS_Read_RoomProperty = 0x0055AD40; // type:func
 cnLBS_Get_RoomProperty = 0x0055ADB0; // type:func
@@ -360,7 +379,7 @@ cnLBS_Read_RoomNamePermission = 0x0055B240; // type:func
 cnLBS_Read_RoomPasswordPermission = 0x0055B370; // type:func
 __cnet_SendReq_RoomPasswordPermission = 0x0055B430; // type:func
 cnLBS_Read_RoomPasswordInfo = 0x0055B4A0; // type:func
-cnLBS_Get_LobbyStatus = 0x0055B510; // type:func
+cnLBS_Get_RoomPasswordInfo = 0x0055B510; // type:func
 _cnet_RecvFromLbs_BothRoomPasswordInfo = 0x0055B5B0; // type:func
 cnLBS_Read_RoomMemberList = 0x0055B640; // type:func
 // src: BEHAVIOUR MH1 code 100% alike, 31 words as cnLBS_Get_RoomMemberList (lobby 0x5A6060); 3 neighbours in the same order
@@ -370,12 +389,16 @@ LobbyReq_EnterLevels = 0x0055B840; // type:func
 _cnet_RecvFromLbs_AnswerAppointJump = 0x0055B8F0; // type:func
 __cnet_SendReq_AppointJump = 0x0055B940; // type:func
 _cnet_RecvFromLbs_AnswerTopPageJump = 0x0055B9E0; // type:func
-func_0055BD80 = 0x0055BA30; // type:func
-func_0055BE00 = 0x0055BAB0; // type:func
-func_0055BE80 = 0x0055BB30; // type:func
+// src: BEHAVIOUR asks for the caption of one of a room's rules
+RoomRule_RequestCaption = 0x0055BA30; // type:func
+// src: BEHAVIOUR asks how many choices one of a room's rules has
+RoomRule_RequestChoiceCount = 0x0055BAB0; // type:func
+// src: BEHAVIOUR asks which choice one of a room's rules has now
+RoomRule_RequestChoice = 0x0055BB30; // type:func
 LobbyReq_Level1SetGroupInfo = 0x0055BBB0; // type:func
 LobbyReq_TownMsgTo = 0x0055BC30; // type:func
-func_0055C010 = 0x0055BCC0; // type:func
+// src: BEHAVIOUR asks for the values of one choice of a room's rule (0x660E)
+RoomRule_RequestChoiceValues = 0x0055BCC0; // type:func
 cnetGet_Room_LastRecvNumber = 0x0055BD50; // type:func
 snapshot_area_data_block = 0x0055BD70; // type:func guess
 _cnet_RecvFromLbs_BothGameJoin = 0x0055BDB0; // type:func
@@ -385,7 +408,8 @@ _cnet_RecvFromLbs_AnswerRuleControl = 0x0055C0F0; // type:func
 // src: BEHAVIOUR cnlbs.c description: asks the server how much time a room has left; the callback gets the answer; returns the request slot or -1
 Lobby_AskRoomTimeLeft = 0x0055C350; // type:func
 _cnet_RecvFromLbs_AnswerRoomRestTime = 0x0055C430; // type:func
-func_0055C7C0 = 0x0055C470; // type:func
+// src: BEHAVIOUR copies out CnetSys_w.resttime
+Room_GetRestTime = 0x0055C470; // type:func
 _cnet_CallBack_Result_Room_NumOfRoom = 0x0055CC50; // type:func
 _cnet_CallBack_Result_RoomJoinJoinUser = 0x0055CC90; // type:func
 __cnet_bgProg_ReadRoomAllocation = 0x0055CCF0; // type:func
@@ -399,7 +423,8 @@ __cnet_SendReq_PieceCount = 0x0055D970; // type:func
 __cnet_SendReq_PieceEntry = 0x0055DD10; // type:func
 __cnet_SendReq_RoomEntry = 0x0055DDD0; // type:func
 __cnet_Recv_GameJoin = 0x0055E2F0; // type:func
-f2_func_0055E350 = 0x0055E350; // type:func
+// src: BEHAVIOUR reads an id, then n 16-bit values, from the lobby server's reply (GetRecvData16) (read-names)
+Reply_ReadIdAndValues = 0x0055E350; // type:func
 __cnet_Recv_RuleControl = 0x0055E450; // type:func
 __cnet_SendReq_RoomCreate = 0x0055E4A0; // type:func
 __cnet_SendReq_RoomSetName = 0x0055E510; // type:func
@@ -407,10 +432,12 @@ __cnet_SendReq_RoomSetPassword = 0x0055E590; // type:func
 __cnet_SendReq_RoomSetRule = 0x0055E610; // type:func
 _cnet_RecvFromLbs_AnswerLobbyMatchEntryUser = 0x0055E700; // type:func guess
 cnLBS_Read_TimingValue = 0x0055E770; // type:func
-cnLBS_Read_CurrentPlace = 0x0055E840; // type:func
-func_0055EC90 = 0x0055E980; // type:func
+Annex_RequestExit = 0x0055E840; // type:func
+// src: BEHAVIOUR copies out the number of players in the annex
+Cnet_GetAnnexPlayerCount = 0x0055E980; // type:func
 _cnet_RecvFromLbs_BothAnnexJoinUser = 0x0055E9F0; // type:func
-func_0055ED40 = 0x0055EA30; // type:func
+// src: BEHAVIOUR clears the annex's member list and asks for it
+Annex_RequestMemberList = 0x0055EA30; // type:func
 __cnet_SendReq_AnnexMember = 0x0055EB30; // type:func guess
 __cnet_Recv_MemberSub = 0x0055ECA0; // type:func
 // src: BEHAVIOUR MH1 code 98% alike, 28 words as cnLBS_Read_MatchEntryJoinUser (lobby 0x5A9880); 1 named caller(s) call it at the same place; same calls __cnetSub_Set_BgProcess; 4 neighbours in the same order
@@ -515,18 +542,19 @@ Page_CreateFrame = 0x00565AE0; // type:func
 // src: MH1-SYM MH1 proven match; Capcom's name replaces the job's own
 BsQuitMain = 0x00565B50; // type:func
 // src: BEHAVIOUR browser step: the comment above it and its body say what the step waits for and does
-move_layers_before_quit = 0x00565D80; // type:func
+BsQuit01_Push1 = 0x00565D80; // type:func
 // src: BEHAVIOUR MH1 the same C function as f1 0x00565E90: function pointer list lines up with MH1's (4 named entries nearby agree, 0 disagree); code 76% alike
 free_page_objects_on_quit = 0x00565E50; // type:func
 // src: BEHAVIOUR browser step: the comment above it and its body say what the step waits for and does
-run_dialog_step = 0x005660F0; // type:func
+BsCsMain = 0x005660F0; // type:func
 // src: BEHAVIOUR browser step: the comment above it and its body say what the step waits for and does
 reset_pointer_and_dialog = 0x00566120; // type:func
 // src: BEHAVIOUR the code and callers do what MH2 Dialog_InputStep does
 Dialog_InputStep = 0x00566930; // type:func
 // src: BEHAVIOUR closes the menu of three choices
 Dialog_CloseMenu = 0x00566950; // type:func
-func_00566820 = 0x00566980; // type:func
+// src: BEHAVIOUR takes the quit menu's confirm, cancel and direction input
+QuitMenu_ReadInput = 0x00566980; // type:func
 // src: BEHAVIOUR the code and callers do what MH2 Dialog_ResetBoxState does
 Dialog_ResetBoxState = 0x00566D20; // type:func
 // src: MH2 Dialog_ChoiceStep (include/capcom/browser.h BDLG_MODE_CHOICE): it is entry 3 of gDialogModeSteps (0x005E1A00, read from the linked ELF) and its calls are the box's answer: Dialog_ResetBoxState, historyBack, To_ReqCancelWait
@@ -543,15 +571,18 @@ historyForward = 0x00568F60; // type:func
 historyBack = 0x00568FD0; // type:func
 // src: BEHAVIOUR reloads the page if it may, else shows it as it is
 Page_ReloadOrShow = 0x00569040; // type:func
-func_00568600 = 0x005690D0; // type:func
-func_00568A00 = 0x005694D0; // type:func
+// src: MH2 Page_ScrollInput: the same body (scroll at the view's edges, by the right stick, the buttons and the keys)
+Page_ScrollInput = 0x005690D0; // type:func
+// src: MH2 Page_DragScroll: the same body (a thumb dragged while confirm is held)
+Page_DragScroll = 0x005694D0; // type:func
 // src: MH2 Page_PointerScroll does the same: a click on a scroll bar scrolls by an arrow or a page (the file's own comment); same prototype and callee move_page_by_pad
 Page_PointerScroll = 0x00569B30; // type:func guess
 // src: BEHAVIOUR finds what the pointer rests on
 Page_PointAt = 0x00569E30; // type:func
 Page_Clamp = 0x0056A0B0; // type:func
-func_0056B5B0 = 0x0056C660; // type:func
-func_0056C450 = 0x0056D500; // type:func
+// src: MH2 Form_Reset (mh2-decomp src/lobby/page_input.c, CC0): the same two loops; Page_Click calls it for a reset button
+Form_Reset = 0x0056C660; // type:func
+Portal_HandleData = 0x0056D500; // type:func
 // src: BEHAVIOUR posts the user ID and connection ID to the page's address
 Browser_PostLogin = 0x0056D770; // type:func
 // src: BEHAVIOUR changing_step.c description: sends the browser to mode 1, step 0, with no object in use
@@ -610,8 +641,10 @@ BsRouteReloadCheck = 0x0056EFA0; // type:func
 BsRouteCurrent = 0x0056EFF0; // type:func
 // src: BEHAVIOUR the code and callers do what MH2 BrowserReq_Page does
 BrowserReq_Page = 0x0056F000; // type:func
-func_0056DFE0 = 0x0056F080; // type:func
-func_0056E070 = 0x0056F110; // type:func
+// src: MH2 mh2-decomp src/lobby/browser_cache.c: sends the form's query as a POST (history_and_cache.c defines it under this name)
+BrowserReq_Post = 0x0056F080; // type:func
+// src: MH2 mh2-decomp src/lobby/browser_cache.c: adds a name=value pair to the form's query (history_and_cache.c defines it under this name)
+BrowserForm_Add = 0x0056F110; // type:func
 // src: BEHAVIOUR body memsets the 0x1000-byte block at unk4BF5C that page_poster.c fills for a form; called before each new page
 clear_form_query = 0x0056F320; // type:func
 // src: BEHAVIOUR the code and callers do what MH2 BrowserReq_Image does
@@ -620,7 +653,7 @@ BrowserReq_Image = 0x0056F340; // type:func
 PageCache_Get = 0x0056F3E0; // type:func
 // src: BEHAVIOUR the code and callers do what MH2 ImgCache_Get does
 ImgCache_Get = 0x0056F550; // type:func
-drain_used_browser_decoded_resource = 0x0056F650; // type:func guess
+ImgCache_FreeUsed = 0x0056F650; // type:func guess
 // src: BEHAVIOUR the code and callers do what MH2 ImgCache_MakeTexture does
 ImgCache_MakeTexture = 0x0056F6A0; // type:func guess
 // src: BEHAVIOUR the code and callers do what MH2 BrowserReq_TakeHttpResult does
@@ -630,7 +663,8 @@ start_page_request = 0x0056FA70; // type:func
 bs_request_set_task_image = 0x0056FBE0; // type:func
 // src: BEHAVIOUR the code and callers do what MH2 BrowserReq_UpdateAll does
 BrowserReq_UpdateAll = 0x0056FD20; // type:func
-func_0056ED60 = 0x0056FE00; // type:func
+// src: MH1 BsRequestCheck (mh1-xbox src/lobby/f/lb_tu_browser.c): the same calls and error texts (BsStrtblGet(2, 0) to (2, 8)); returns the answer once the request has one
+BsRequestCheck = 0x0056FE00; // type:func
 BsRequestCancelHtml = 0x005703F0; // type:func
 BsRequestCancelAll = 0x005704B0; // type:func
 Html_NewPage = 0x00570540; // type:func
@@ -762,7 +796,7 @@ Browser_SetWorkArea = 0x00575C40; // type:func
 BsStrtblGet = 0x00575CB0; // type:func
 // src: BEHAVIOUR the code and callers do what MH2 Browser_InitHeap does
 Browser_InitHeap = 0x00575D90; // type:func
-find_free_browser_arena_desc = 0x00575E60; // type:func guess
+BrowserHeap_FindFreeCell = 0x00575E60; // type:func guess
 _inet_mem_get_this_cell = 0x00575EC0; // type:func
 BsMemAlloc = 0x00575F10; // type:func
 BsMemFree = 0x00575FE0; // type:func
@@ -773,31 +807,31 @@ BsUrlCompare_SS = 0x005763A0; // type:func
 BsUrlCopy_SS = 0x005763B0; // type:func
 BsUrlSet = 0x005763E0; // type:func
 BsUrlBaseSet = 0x005763F0; // type:func
-clear_browser_base_url_scratch_buffer = 0x00576430; // type:func guess
+Url_ClearBase = 0x00576430; // type:func guess
 bs_url_end = 0x00576450; // type:func
-url_find_last_slash = 0x00576490; // type:func guess
+Url_FindLastSlash = 0x00576490; // type:func guess
 bs_url_extension = 0x005764D0; // type:func
 bs_url_path = 0x00576520; // type:func
 bs_url_slash = 0x00576610; // type:func
 bs_url_slash_slash = 0x00576650; // type:func
 bs_url_dot_slash = 0x005766A0; // type:func
 bs_url_dot_dot_slash = 0x00576700; // type:func
-url_resolve_relative = 0x00576760; // type:func guess
+Url_ResolveRelative = 0x00576760; // type:func guess
 BsUrlParse = 0x00576930; // type:func
 _my_tolower = 0x00576BE0; // type:func
 // src: BEHAVIOUR the code and callers do what MH2 Url_SpecialScheme does
-Url_SpecialScheme = 0x00576C20; // type:func
+Url_FindScheme = 0x00576C20; // type:func
 bs_url_cmp_list = 0x00576CD0; // type:func
 BsUrlSchemeGet = 0x00576D50; // type:func
-url_ext_to_content_type = 0x00576D80; // type:func guess
+Url_ExtToContentType = 0x00576D80; // type:func guess
 // src: BEHAVIOUR loading and cache: the comment above it and the body say what it does
 percent_encode_text = 0x00577060; // type:func guess
 sjis_pair_to_euc_row_cell = 0x005770D0; // type:func guess
 euc2sjis_sub = 0x00577150; // type:func
 sjis_string_to_euc_in_place = 0x005771B0; // type:func guess
 euc_string_to_sjis_in_place = 0x00577270; // type:func guess
-link_browser_free_node_pool = 0x00577330; // type:func guess
-pop_browser_fixed_node_pool_head = 0x00577390; // type:func guess
+BrowserWork_InitFreeList = 0x00577330; // type:func guess
+BrowserWork_TakeFree = 0x00577390; // type:func guess
 // src: BEHAVIOUR clears an object and puts it on the free list
 PageObj_ReturnToPool = 0x005773C0; // type:func
 // src: BEHAVIOUR the code and callers do what MH2 PageObj_Alloc does
@@ -817,9 +851,9 @@ run_browser_draw_callbacks = 0x005779D0; // type:func guess
 Draw_RectClipped = 0x00577A80; // type:func
 Draw_TriClipped = 0x00577B50; // type:func
 Page_DrawMark = 0x00577BB0; // type:func
-draw_browser_atlas_skin_piece_or_composite_by_selector = 0x00577E00; // type:func guess
+Page_DrawWidget = 0x00577E00; // type:func guess
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
-draw_page_image = 0x00578C20; // type:func guess
+Page_DrawImage = 0x00578C20; // type:func guess
 drawDialogMenu = 0x00578CB0; // type:func
 Draw_VLineClipped = 0x00578FF0; // type:func guess
 Draw_HLineClipped = 0x00579070; // type:func
@@ -867,9 +901,9 @@ Html_TagEndB = 0x0057FFB0; // type:func
 // src: BEHAVIOUR tag handler of the line and paragraph tags; the comment above it names the tag
 start_center_tag = 0x00580100; // type:func
 // src: BEHAVIOUR tag handler of the line and paragraph tags; the comment above it names the tag
-end_center_tag = 0x005801C0; // type:func
+tagAct_044 = 0x005801C0; // type:func
 // src: BEHAVIOUR tag handler of the text tags; the comment above it names the tag; offsets checked against HtmlState
-start_heading_tag = 0x00580260; // type:func
+tagAct_042 = 0x00580260; // type:func
 // src: BEHAVIOUR tag handler of the line and paragraph tags; the comment above it names the tag
 start_definition_list_tag = 0x00580320; // type:func
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
@@ -887,20 +921,20 @@ start_term_tag = 0x00580600; // type:func
 // src: BEHAVIOUR tag handler of the link and image tags; the comment above it names the tag; offsets checked against HtmlState
 start_image_tag = 0x00580690; // type:func
 // src: BEHAVIOUR tag handler of the link and image tags; the comment above it names the tag; offsets checked against HtmlState
-start_map_tag = 0x00580830; // type:func
+tagAct_700 = 0x00580830; // type:func
 // src: BEHAVIOUR tag handler of the link and image tags; the comment above it names the tag; offsets checked against HtmlState
-end_map_tag = 0x00580860; // type:func
+tagAct_701 = 0x00580860; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (8 named entries nearby agree, 0 disagree); name table: same entry 'HREF' beside the pointer in both games; code 85% alike, 117 words as read_area_coords_attribute (lobby
 read_area_coords_attribute = 0x005808F0; // type:func
 Html_TagAreaEnd = 0x00580B30; // type:func
 // src: BEHAVIOUR tag handler of the document tags; the comment above it names the tag and the body does what it says
-start_body_tag = 0x00580BA0; // type:func
+tagAct_125 = 0x00580BA0; // type:func
 // src: BEHAVIOUR tag handler of the document tags; the comment above it names the tag and the body does what it says
-finish_body_tag = 0x00580C90; // type:func
+tagAct_120 = 0x00580C90; // type:func
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
 finish_form_tag = 0x00580D70; // type:func
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
-read_input_size_attribute = 0x00580EA0; // type:func
+tagAct_144 = 0x00580EA0; // type:func
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
 read_input_maxlength_attribute = 0x00580EF0; // type:func
 Option_tag_close_check = 0x00581090; // type:func
@@ -909,11 +943,11 @@ start_option_tag = 0x005810D0; // type:func
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
 start_option_with_attributes_tag = 0x00581130; // type:func
 // src: BEHAVIOUR tag handler of the link and image tags; the comment above it names the tag; offsets checked against HtmlState
-start_link_tag = 0x005811F0; // type:func
+tagAct_031 = 0x005811F0; // type:func
 // src: BEHAVIOUR tag handler of the link and image tags; the comment above it names the tag; offsets checked against HtmlState
 read_link_href_attribute = 0x00581220; // type:func
 // src: BEHAVIOUR tag handler of the link and image tags; the comment above it names the tag; offsets checked against HtmlState
-read_link_name_attribute = 0x005812A0; // type:func
+tagAct_172 = 0x005812A0; // type:func
 // src: MH1-SYM MH1 proven match; Capcom's name replaces the job's own
 end_link_tag = 0x005812F0; // type:func
 // src: BEHAVIOUR tag handler of the line and paragraph tags; the comment above it names the tag
@@ -925,31 +959,31 @@ finish_rule_tag = 0x005813E0; // type:func
 // src: BEHAVIOUR tag handler of the line and paragraph tags; the comment above it names the tag
 read_rule_size_attribute = 0x00581430; // type:func
 // src: BEHAVIOUR tag handler of the line and paragraph tags; the comment above it names the tag
-read_rule_width_attribute = 0x00581490; // type:func
+tagAct_182 = 0x00581490; // type:func
 // src: BEHAVIOUR tag handler of the text tags; the comment above it names the tag; offsets checked against HtmlState
-start_font_tag = 0x005814F0; // type:func
+tagAct_193 = 0x005814F0; // type:func
 // src: BEHAVIOUR tag handler of the text tags; the comment above it names the tag; offsets checked against HtmlState
 start_font_with_attributes_tag = 0x00581530; // type:func
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
-start_select_tag = 0x00581610; // type:func
+tagAct_203 = 0x00581610; // type:func
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
-end_select_tag = 0x005816E0; // type:func
+tagAct_201 = 0x005816E0; // type:func
 // src: BEHAVIOUR tag handler of the document tags; the comment above it names the tag and the body does what it says
 read_meta_content_attribute = 0x005817A0; // type:func
 // src: BEHAVIOUR tag handler of the document tags; the comment above it names the tag and the body does what it says
-read_meta_url_attribute = 0x005817E0; // type:func
+tagAct_304 = 0x005817E0; // type:func
 // src: BEHAVIOUR tag handler of the document tags; the comment above it names the tag and the body does what it says
 finish_meta_tag = 0x00581810; // type:func
 Html_TagPre = 0x00581880; // type:func
 Html_TagEndPre = 0x00581920; // type:func
 // src: BEHAVIOUR tag handler of the line and paragraph tags; the comment above it names the tag
-start_div_tag = 0x005819A0; // type:func
+tagAct_604 = 0x005819A0; // type:func
 Html_AttrDivAlign = 0x00581A00; // type:func
 Html_TagEndDiv = 0x00581B40; // type:func
 // src: BEHAVIOUR tag handler of the text tags; the comment above it names the tag; offsets checked against HtmlState
-start_small_tag = 0x00581C80; // type:func
+tagAct_602 = 0x00581C80; // type:func
 // src: BEHAVIOUR tag handler of the text tags; the comment above it names the tag; offsets checked against HtmlState
-start_big_tag = 0x00581CF0; // type:func
+tagAct_603 = 0x00581CF0; // type:func
 // src: BEHAVIOUR tag handler of the table tags; the comment above it names the tag; offsets checked against HtmlState
 start_table_with_attributes_tag = 0x00582000; // type:func
 // src: BEHAVIOUR tag handler of the table tags; the comment above it names the tag; offsets checked against HtmlState
@@ -969,19 +1003,19 @@ finish_row_tag = 0x00582960; // type:func
 read_row_bgcolor_attribute = 0x00582A80; // type:func
 Html_TagEndTr = 0x00582AD0; // type:func
 // src: BEHAVIOUR tag handler of the table tags; the comment above it names the tag; offsets checked against HtmlState
-start_heading_cell_with_attributes_tag = 0x00582C70; // type:func
+tagAct_052 = 0x00582C70; // type:func
 // src: BEHAVIOUR tag handler of the table tags; the comment above it names the tag; offsets checked against HtmlState
 start_heading_cell_tag = 0x00582D10; // type:func
 // src: BEHAVIOUR tag handler of the table tags; the comment above it names the tag; offsets checked against HtmlState
-start_cell_with_attributes_tag = 0x00582DC0; // type:func
+tagAct_053 = 0x00582DC0; // type:func
 finish_cell_tag = 0x00582EA0; // type:func
 // src: BEHAVIOUR tag handler of the table tags; the comment above it names the tag; offsets checked against HtmlState
 read_cell_nowrap_attribute = 0x00583350; // type:func
 Html_TagEndTd = 0x005833B0; // type:func
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
-set_font_widths = 0x00583760; // type:func
+DispFontSize = 0x00583760; // type:func
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
-lower_page_bottom = 0x005837C0; // type:func
+set_MAX_Y_SIZE = 0x005837C0; // type:func
 get_tag_in_parameter = 0x00583800; // type:func
 get_tag_in_parameter2 = 0x00583950; // type:func
 get_tag_in_parameter3 = 0x00583A60; // type:func
@@ -995,7 +1029,7 @@ Html_SkipSpaces = 0x00583EE0; // type:func
 Html_LookupKeyword = 0x00583F50; // type:func
 Layout_DrawRun = 0x00584040; // type:func
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
-get_centre_offset = 0x005844F0; // type:func
+get_center_data = 0x005844F0; // type:func
 Set_AnchorName = 0x00584540; // type:func
 Disp_Text = 0x005846D0; // type:func
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
@@ -1035,11 +1069,11 @@ place_line_text = 0x00586050; // type:func
 tagoutprintf_cr = 0x005860E0; // type:func
 tagoutprintf2 = 0x00586190; // type:func
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
-lay_out_text = 0x00586280; // type:func
+tagoutprintf3 = 0x00586280; // type:func
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
-lay_out_text_and_end_line = 0x00586340; // type:func
+tagoutprintf4 = 0x00586340; // type:func
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
-lay_out_text_and_end_nonempty_line = 0x005863D0; // type:func
+tagoutprintf6 = 0x005863D0; // type:func
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
 reset_input_record = 0x00586480; // type:func
 font_data_clear = 0x005864D0; // type:func
@@ -1087,7 +1121,7 @@ Layout_SpreadColumns = 0x005887C0; // type:func guess
 Layout_MergeColumns = 0x00588B90; // type:func
 Layout_MeasureColumns = 0x00588EB0; // type:func
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
-draw_cell_box_from_stack = 0x00589300; // type:func
+Disp_TABLE_Line = 0x00589300; // type:func
 Layout_DrawCellBox = 0x00589380; // type:func
 Layout_CellSkipSpaces = 0x005894C0; // type:func
 Layout_CellRule = 0x00589550; // type:func
@@ -1104,25 +1138,26 @@ tagprintf_t = 0x0058A450; // type:func
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
 place_line_text_in_cell = 0x0058A920; // type:func
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
-end_line_in_cell = 0x0058A9B0; // type:func
+tagoutprintf_cr_t = 0x0058A9B0; // type:func
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
-lay_out_text_in_cell = 0x0058AA80; // type:func
+Layout_TextInCell = 0x0058AA80; // type:func
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
-lay_out_text_and_end_cell_line = 0x0058AB60; // type:func
+tagoutprintf4_t = 0x0058AB60; // type:func
 // src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
-lay_out_text_and_end_nonempty_cell_line = 0x0058AC50; // type:func
+Layout_TextAndEndNonemptyCellLine = 0x0058AC50; // type:func
 // src: BEHAVIOUR empty body; only called from the network screens switch (network_screens.c)
 empty_network_screen_step = 0x0058AD60; // type:func
 close_net_screens_when_ready = 0x0058AE10; // type:func
-net_ready_flag_get = 0x0058AE70; // type:func guess
-run_net_start_menu = 0x0058AE90; // type:func
+Net_ReadyFlagGet = 0x0058AE70; // type:func guess
+NetMenu_Run = 0x0058AE90; // type:func
 run_join_yes_no = 0x0058B710; // type:func guess
 run_network_start_steps = 0x0058C050; // type:func
 ms_net_patch_set_init = 0x0058C230; // type:func
 is_fade_step_done = 0x0058D370; // type:func
 play_cursor_sound = 0x0058D380; // type:func
 play_confirm_sound = 0x0058D390; // type:func
-func_0058D450 = 0x0058D3A0; // type:func
+// src: BEHAVIOUR plays sound 2 of bank 12, the cancel sound
+Lobby_PlayCancelSound = 0x0058D3A0; // type:func
 read_pad_presses = 0x0058D3B0; // type:func guess
 net_shot_ok_ck = 0x0058D3D0; // type:func
 is_confirm_pressed = 0x0058D450; // type:func
@@ -1132,7 +1167,7 @@ net_yesno_operation_move = 0x0058D4C0; // type:func guess
 Net_fade_check = 0x0058D570; // type:func
 Net_fade_kill = 0x0058D5A0; // type:func
 Net_fade_execute = 0x0058D5C0; // type:func
-load_text_page = 0x0058D610; // type:func guess
+Net_ReturnToFrontEnd = 0x0058D610; // type:func guess
 reset_net_screens = 0x0058D650; // type:func
 Net_work_init_all = 0x0058D660; // type:func
 Net_setBGcolor = 0x0058D670; // type:func
@@ -1154,15 +1189,16 @@ Ncm_mssage_disp_req = 0x0058DD40; // type:func
 Ncm_err_mssage_disp_req = 0x0058DE10; // type:func
 Ncm_menu_disp_req = 0x0058DE90; // type:func guess
 end_net_fade = 0x0058E060; // type:func
-func_00591AE0 = 0x00591540; // type:func
+// src: BEHAVIOUR draws count sprite definitions shifted down by dy
+Sprites_DrawShifted = 0x00591540; // type:func
 func_00593730 = 0x00591660; // type:func
-dnas_connect_state_machine = 0x00591670; // type:func guess
+SaveNetFile = 0x00591670; // type:func guess
 dialog_open_set = 0x00591D60; // type:func
 dialog_close_set = 0x00591DA0; // type:func
 // src: BEHAVIOUR draws the countdown in two full-width digits
 Net_DrawCountdown = 0x00591DC0; // type:func
-save_net_settings_lobby_screen = 0x00591EF0; // type:func
-save_net_settings_card_screen = 0x005925D0; // type:func
+SaveNetFile_ForLobby = 0x00591EF0; // type:func
+SaveNetFileBr = 0x005925D0; // type:func
 mc_bs_chg = 0x00592C20; // type:func
 init_card_work = 0x00592CB0; // type:func
 start_card_save = 0x00592CC0; // type:func
@@ -1173,11 +1209,12 @@ step_card_check = 0x00592D60; // type:func guess
 ncm_char_length = 0x00592D90; // type:func
 ncm_get_char_size_num = 0x00592DC0; // type:func
 ncm_center_x = 0x00592E30; // type:func
-func_00596360 = 0x00592EE0; // type:func
+// src: MH1 ncm/ncm_nm.c ncm_str_disp_sub (mh1-xbox, MIT): the same % codes, loop guard and steps
+ncm_str_disp_sub = 0x00592EE0; // type:func
 draw_help_page = 0x005932F0; // type:func
 draw_short_help_page = 0x00593460; // type:func
 draw_menu_page_lines = 0x005935D0; // type:func
-emit_scaled_browser_textured_sprite_packet_with_caller_depth = 0x005938A0; // type:func guess
+emit_scaled_sprite_with_depth = 0x005938A0; // type:func guess
 // src: HAB3X upstream decomp's name (7755d1c1)
 Browser_EmitSolidRect = 0x00593B20; // type:func
 Prim_Tri = 0x00593D20; // type:func
@@ -1188,7 +1225,7 @@ clr_set_work = 0x00594590; // type:func
 clr_move_work = 0x00594690; // type:func
 Text_DecodeInverted = 0x005946D0; // type:func guess
 Map_FindLabel = 0x00594740; // type:func guess
-lookup_grouped_obfuscated_item_label_or_scenario_item_literal = 0x005947C0; // type:func guess
+lookup_item_label = 0x005947C0; // type:func guess
 apiask_19_Henkan = 0x00594C40; // type:func
 apiask_20_PrevKouho = 0x00594C70; // type:func
 apiask_21_NextKouho = 0x00594CA0; // type:func
@@ -1208,7 +1245,8 @@ init_edit0 = 0x00594EF0; // type:func
 trans_roman = 0x00594F30; // type:func
 into_editing = 0x00595270; // type:func
 roman_makedisp = 0x005952E0; // type:func
-func_0059A740 = 0x00595470; // type:func
+// src: BEHAVIOUR keeps the loaded dictionary's address and size for FAskRom_Open (0, 0 when it did not load); the lobby's font and dictionary loaders call it (read-names2)
+AskRom_SetDictionary = 0x00595470; // type:func
 FAskRom_Open = 0x00595480; // type:func
 FAskRom_Read = 0x005954B0; // type:func
 FAskRom_Write = 0x00595530; // type:func
@@ -1455,7 +1493,8 @@ kbdExecServer = 0x0059FD60; // type:func
 hk_get_key_state = 0x0059FE20; // type:func
 HardKeyboard_move = 0x0059FE70; // type:func
 hk_kbd_input = 0x0059FEF0; // type:func
-func_005A5610 = 0x005A04B0; // type:func
+// src: MH1-SYM hk_kbd_input_sub at MH1 0x002647B0 (mh1-xbox symbol table, MIT): next after hk_kbd_input in the same order, the same code
+hk_kbd_input_sub = 0x005A04B0; // type:func
 hk_alt_key_ck = 0x005A0AA0; // type:func
 hk_shift_key_ck = 0x005A0AB0; // type:func
 hk_ctrl_key_ck = 0x005A0AC0; // type:func
@@ -1494,17 +1533,20 @@ Lb_mix_init_member = 0x005A2CA0; // type:func
 advance_chat_window_line = 0x005A2F80; // type:func
 // src: BEHAVIOUR empties the chat log
 clear_chat_log = 0x005A34A0; // type:func
-func_005A8490 = 0x005A34C0; // type:func
+// src: BEHAVIOUR sets the text colour for one line of the chat log
+ChatLog_SetLineColour = 0x005A34C0; // type:func
 update_chat_row_markers = 0x005A3B80; // type:func guess
 mask_dictionary_terms = 0x005A3C50; // type:func guess
-text_censor_entry = 0x005A3E30; // type:func guess
-func_005A8E20 = 0x005A3E80; // type:func
+Text_CensorEntry = 0x005A3E30; // type:func guess
+// src: BEHAVIOUR whether the text can be sent: masked dictionary terms, not only spaces
+Chat_CanSend = 0x005A3E80; // type:func
 enter_screen_mode = 0x005A4C80; // type:func guess
 // src: BEHAVIOUR shows the message for why the connection ended; plays no sound
 show_connection_ended_message = 0x005A4D30; // type:func guess
 // src: BEHAVIOUR routes the connection ended steps by the step byte
 route_connection_ended_steps = 0x005A4DB0; // type:func guess
-func_005A9050 = 0x005A4E10; // type:func
+// src: BEHAVIOUR the connection ended steps for reasons 0 to 2
+ConnEnded_RunSteps = 0x005A4E10; // type:func
 func_005A9280 = 0x005A5040; // type:func
 reset_wait_overlay_state = 0x005A5390; // type:func guess
 func_005A9570 = 0x005A53A0; // type:func
@@ -1513,18 +1555,22 @@ ConnectionEnded_RunLeaveSteps = 0x005A54D0; // type:func
 // src: BEHAVIOUR polls InetDisconnectAll and returns 1 once the network is down; reads no input
 poll_lobby_network_down = 0x005A56B0; // type:func guess
 handle_logout_answer = 0x005A5700; // type:func guess
-func_005AB530 = 0x005A5860; // type:func
-func_005AB5C0 = 0x005A58E0; // type:func
+// src: BEHAVIOUR goes to the front end's second screen and clears its steps, the chosen floor and the lobby selection (read-names2)
+FrontEnd_ResetToSecondScreen = 0x005A5860; // type:func
+// src: BEHAVIOUR goes to the front end's second screen and clears its steps
+FrontEnd_GoToScreen2 = 0x005A58E0; // type:func
 PlazaMenu_StepEnter = 0x005A5B40; // type:func guess
 LobbyList_TakeAnswer = 0x005A5D90; // type:func guess
-func_005407F0 = 0x005A6280; // type:func
+// src: BEHAVIOUR runs the front end's first step: PlazaList_RunTask in File 1, the enter-levels step in File 2
+FrontEnd_RunFirstStep = 0x005A6280; // type:func
 PlazaMenu_DrawPlayerCounts = 0x005A66F0; // type:func guess
 // src: BEHAVIOUR callers (5, how 0 to 3) switch the lobby sub-screen; nothing in it is an error
 switch_front_subscreen = 0x005A6E40; // type:func
 // src: BEHAVIOUR stores the message number and moves the lobby to its message step
 show_lobby_message = 0x005A6F20; // type:func
 select_room_as_host = 0x005A7400; // type:func guess
-func_005ACA70 = 0x005A7760; // type:func
+// src: BEHAVIOUR the room entry screen used to search for a room or make one
+RoomEntryScreen_Run = 0x005A7760; // type:func
 // src: BEHAVIOUR steps the search screen's cursor (name field, password field, rows 2 to 7) past rows that cannot be chosen
 RoomSearch_SettleCursor = 0x005A7DC0; // type:func guess
 // src: BEHAVIOUR sets each search row's first and last choice from its length, then lets each row's choice narrow the rows it links to; run after every cursor move of the search screen (func_005ACA70)
@@ -1535,15 +1581,15 @@ cycle_scenario_choices = 0x005A8170; // type:func guess
 func_005AD680 = 0x005A83A0; // type:func
 lookup_id_to_byte = 0x005A8A10; // type:func guess
 wrap_index_mod = 0x005A8C10; // type:func guess
-func_005ADDF0 = 0x005A8C40; // type:func
+RoomJoin_EnterText = 0x005A8C40; // type:func
 check_room_mode_compat = 0x005A9230; // type:func guess
 confirm_resident_mode_switch = 0x005A9440; // type:func guess
 guard_selected_room_status = 0x005A9840; // type:func guess
 alloc_room_browser_rows = 0x005A9C50; // type:func guess
-draw_room_browser_rows_status_details_and_selection_highlight = 0x005A9DF0; // type:func guess
+RoomList_DrawRow = 0x005A9DF0; // type:func guess
 // src: BEHAVIOUR picks the picture from attribute bits 20-23, the scenario bits
 update_room_scenario_icon = 0x005AA2A0; // type:func guess
-roomlist_row_marker_widget_cb = 0x005AA3C0; // type:func guess
+RoomList_RowMarkerWidgetCb = 0x005AA3C0; // type:func guess
 consume_room_browse_results = 0x005AA480; // type:func guess
 // src: BEHAVIOUR same file: the answer to making a room; goes on as its host or shows the server's message
 handle_room_create_answer = 0x005AA650; // type:func
@@ -1563,8 +1609,9 @@ place_scenario_icon_in_config = 0x005AAE80; // type:func guess
 // src: BEHAVIOUR draws the room entry dialog's page
 draw_room_entry_page = 0x005AAF50; // type:func guess
 place_room_config_field_frames = 0x005AB670; // type:func guess
-animate_pulsing_arrows_beside_active_room_configuration_value = 0x005AB8C0; // type:func guess
-func_005B0E70 = 0x005ABBE0; // type:func
+RoomEntry_PulseArrows = 0x005AB8C0; // type:func guess
+// src: BEHAVIOUR shows the picture of the character a member picked, or hides it for an empty slot
+MemberIcon_Show = 0x005ABBE0; // type:func
 place_scenario_icon_in_summary = 0x005AC3B0; // type:func guess
 // src: BEHAVIOUR fills the character choice list (draft)
 CharChoice_Build = 0x005AC570; // type:func guess
@@ -1581,10 +1628,14 @@ func_005B2660 = 0x005AD860; // type:func
 func_005B2730 = 0x005AD930; // type:func
 enter_room_leave_flow = 0x005ADA00; // type:func guess
 init_handoff_frontend_14 = 0x005ADAA0; // type:func guess
-func_005B2AD0 = 0x005ADC60; // type:func
-func_005B2C10 = 0x005ADDC0; // type:func
-func_005B30A0 = 0x005AE240; // type:func
-func_005B3900 = 0x005AEAE0; // type:func
+// src: BEHAVIOUR asks the server for its timing value and clears the player records
+Room_RequestTiming = 0x005ADC60; // type:func
+// src: BEHAVIOUR finds our entry among the four members and fills our player record
+Room_FillOwnRecord = 0x005ADDC0; // type:func
+// src: BEHAVIOUR appends a received chunk to the slot with this name
+Chat_AppendChunk = 0x005AE240; // type:func
+// src: BEHAVIOUR the next listed room slot from i that is not ours, up or down
+RoomSlot_FindNextListed = 0x005AEAE0; // type:func
 func_005B3B30 = 0x005AED30; // type:func
 // src: BEHAVIOUR same file: reads the four slots' ids, names and records
 handle_room_member_slots_answer = 0x005AEE00; // type:func
@@ -1599,17 +1650,24 @@ handle_match_entry_answer = 0x005AF010; // type:func
 handle_room_name_answer = 0x005AF070; // type:func
 // src: BEHAVIOUR same file: keeps our room's five join counts
 handle_room_join_info_answer = 0x005AF100; // type:func
-func_005B3FE0 = 0x005AF1E0; // type:func
-func_005B4060 = 0x005AF260; // type:func
-func_005B40E0 = 0x005AF2E0; // type:func
-func_005B4150 = 0x005AF350; // type:func
+// src: BEHAVIOUR the answer to asking for the room's rules: goes on to the next step
+Room_TakeRulesAnswer = 0x005AF1E0; // type:func
+// src: BEHAVIOUR the answer callback of setting the room's property to 1: goes on, or to step 2 of unkF 7 when it failed (read-names)
+RoomPropertyOn_OnResult = 0x005AF260; // type:func
+// src: BEHAVIOUR the answer callback of setting the room's property to 0: goes on, or to unkF 6 when it failed (read-names)
+RoomPropertyOff_OnResult = 0x005AF2E0; // type:func
+// src: BEHAVIOUR the answer to leaving the room: the room list again, or back to the first step
+Room_TakeLeaveAnswer = 0x005AF350; // type:func
 // src: BEHAVIOUR same file: the answer to asking for the timing value
 handle_timing_value_answer = 0x005AF3E0; // type:func
-func_005B4390 = 0x005AF570; // type:func
+// src: BEHAVIOUR the answer callback of the annex player count request: unless the front end is on screen 6, keeps the count (Cnet_GetAnnexPlayerCount) or clears it on failure (read-names)
+AnnexCount_OnResult = 0x005AF570; // type:func
 complete_handoff_exit = 0x005AF5C0; // type:func guess
 draw_room_time_or_short_time_warning = 0x005AFA10; // type:func guess
-func_005B4D60 = 0x005AFF70; // type:func
-func_005B5330 = 0x005B04E0; // type:func
+// src: BEHAVIOUR the room detail page after choosing a room
+RoomDetail_Build = 0x005AFF70; // type:func
+// src: BEHAVIOUR picks the widget's picture from four, by its kind and a flag
+Widget_PickPicture = 0x005B04E0; // type:func
 // src: BEHAVIOUR pads the name to 36 spaces (0x24)
 pad_name_to_36 = 0x005B0540; // type:func guess
 emit_display_list_line = 0x005B1610; // type:func guess
@@ -1620,15 +1678,19 @@ set_screen_page_7 = 0x005B1A50; // type:func guess
 // src: BEHAVIOUR sets the front end's second byte to 6 and clears its step bytes
 set_screen_page_6 = 0x005B1A70; // type:func guess
 restore_frontend_after_member_modes = 0x005B1A90; // type:func guess
-func_005B98C0 = 0x005B1C30; // type:func
-f2_func_005B1E90 = 0x005B1E90; // type:func
-func_005BA160 = 0x005B2480; // type:func
+// src: BEHAVIOUR fills the member list with everyone who has a chat line
+MemberList_FillFromChat = 0x005B1C30; // type:func
+MemberPage_AddFriends = 0x005B1E90; // type:func
+// src: BEHAVIOUR 0 when the name is among the 50 pending names or is our own, else 1
+FriendList_IsNewName = 0x005B2480; // type:func
 count_nonempty_names = 0x005B2510; // type:func guess
 find_first_name_row = 0x005B2560; // type:func guess
 find_empty_name_slot = 0x005B25F0; // type:func guess
 classify_pending_names = 0x005B2640; // type:func guess
-func_005AB210 = 0x005B26B0; // type:func
-func_005AB2F0 = 0x005B2790; // type:func
+// src: BEHAVIOUR puts name and comment in a list of 50 rows
+FriendList_PutName = 0x005B26B0; // type:func
+// src: BEHAVIOUR adds one to the counter of the friend with this name; 1 if listed
+FriendList_CountName = 0x005B2790; // type:func
 // src: BEHAVIOUR builds the friend list's frame, rows, captions and menu
 spawn_friend_list_widgets = 0x005B2800; // type:func guess
 // src: BEHAVIOUR draws the friend list's captions and counts
@@ -1669,10 +1731,12 @@ LobbyConnect_StepStartGame = 0x005B4550; // type:func
 LobbyConnect_StepFailed = 0x005B4560; // type:func
 // src: BEHAVIOUR closes the socket and returns 2
 close_lobby_socket = 0x005B45C0; // type:func
-func_005BC160 = 0x005B45F0; // type:func
+// src: BEHAVIOUR clears the two values InetDisconnect_Poll uses
+InetDisconnect_ClearState = 0x005B45F0; // type:func
 // src: BEHAVIOUR returns 1 once InetDisconnectAll finished
 InetDisconnect_Poll = 0x005B4600; // type:func
-func_005BC1B0 = 0x005B4640; // type:func
+// src: BEHAVIOUR starts the lobby's disconnect task: screen state 8 and cleared values
+InetDisconnect_Start = 0x005B4640; // type:func
 // src: BEHAVIOUR clears the four steps and sets the screen number to 9
 go_to_screen_9 = 0x005B47F0; // type:func
 func_005BC370 = 0x005B4820; // type:func
@@ -1684,30 +1748,40 @@ cnLbc_Set_NgServerId = 0x005B4950; // type:func
 AccountList_Build = 0x005B49B0; // type:func
 // src: BEHAVIOUR makes the chosen account current; 0 when total is zero
 AccountList_ChooseCurrent = 0x005B4D10; // type:func
-func_005BC990 = 0x005B4E40; // type:func
-func_005BC9E0 = 0x005B4E90; // type:func
+// src: BEHAVIOUR clears the lobby's work and goes to lobby screen 3, which connects to the lobby server again (read-names)
+Lobby_StartOver = 0x005B4E40; // type:func
+// src: BEHAVIOUR starts the account screens again from their first state
+AccountScreens_Restart = 0x005B4E90; // type:func
 arm_screen_state1_mode7 = 0x005B4ED0; // type:func guess
-func_005BCA60 = 0x005B4F10; // type:func
+// src: BEHAVIOUR starts the account web page in its second mode
+AccountPage_StartSecondMode = 0x005B4F10; // type:func
 set_substate5_with_val = 0x005B4F40; // type:func guess
-func_005BCAB0 = 0x005B4F60; // type:func
+// src: BEHAVIOUR the account screens' first state, by why they were opened
+AccountScreens_FirstState = 0x005B4F60; // type:func
 // src: BEHAVIOUR moves the mail screen on to the next stored account
 MailScreen_NextAccount = 0x005B5130; // type:func guess
-func_005BCE10 = 0x005B52D0; // type:func
-func_005BCE30 = 0x005B52F0; // type:func
-func_005BCF80 = 0x005B5440; // type:func
-func_005BD010 = 0x005B54C0; // type:func
+// src: BEHAVIOUR moves the account screens on and starts a wait
+AccountScreens_NextAndWait = 0x005B52D0; // type:func
+AccountScreens_RunMenu = 0x005B52F0; // type:func
+// src: BEHAVIOUR waits for the sound, clears the widgets and opens the account web page
+AccountScreens_OpenPage = 0x005B5440; // type:func
+AccountScreens_Leave = 0x005B54C0; // type:func
 // src: BEHAVIOUR runs the account menu's current step
 run_account_menu_step = 0x005B5780; // type:func guess
-func_005BD3A0 = 0x005B5830; // type:func
-func_005BD4D0 = 0x005B5880; // type:func
-func_005BD590 = 0x005B5940; // type:func
+// src: BEHAVIOUR starts the account menu: lists the accounts of each kind, then builds its widgets
+AccountMenu_Start = 0x005B5830; // type:func
+// src: BEHAVIOUR account menu step 1: builds the menu's widgets, then moves on
+AccountMenu_BuildStep = 0x005B5880; // type:func
+// src: BEHAVIOUR the account folder menu: moves through the accounts, opens the chosen one
+AccountFolder_RunMenu = 0x005B5940; // type:func
 // src: BEHAVIOUR waits about five seconds for the account notice, then recovers
 wait_for_account_notice = 0x005B5AA0; // type:func guess
 // src: BEHAVIOUR asks the leave question of the account menu
 confirm_leave_account_menu = 0x005B5B70; // type:func guess
 build_menu_node_list = 0x005B5D20; // type:func guess
 register_render_callback = 0x005B5E40; // type:func guess
-func_005BDAC0 = 0x005B5E80; // type:func
+// src: BEHAVIOUR draws the chosen account's page: its text, name and two amounts
+AccountPage_Draw = 0x005B5E80; // type:func
 func_005BE100 = 0x005B64B0; // type:func
 sk_conv_init = 0x005B6830; // type:func
 kata_kouho_set = 0x005B6880; // type:func
@@ -1732,9 +1806,12 @@ sk_letlenB = 0x005B7A80; // type:func
 sk_letlenU = 0x005B7B20; // type:func
 sk_zenkaku_ck = 0x005B7D50; // type:func
 lbs_encode_ex = 0x005B7D90; // type:func
-func_005BF710 = 0x005B7E00; // type:func
-func_005BF760 = 0x005B7E50; // type:func
-func_005BF7B0 = 0x005B7EA0; // type:func
+// src: BEHAVIOUR runs front-end screen 10: set-up, then the menu
+FrontMenu_Run = 0x005B7E00; // type:func
+// src: BEHAVIOUR sets the screen-10 menu up: clears widgets and work, runs its first step
+FrontMenu_Setup = 0x005B7E50; // type:func
+// src: BEHAVIOUR screen 10's running step: the menu's current step, leaving on back
+FrontMenu_RunStep = 0x005B7EA0; // type:func
 func_005BF800 = 0x005B7EF0; // type:func
 inflate_blocks_reset = 0x005B8F50; // type:func
 inflate_blocks_new = 0x005B9010; // type:func
@@ -1767,11 +1844,11 @@ _png_read_chunk = 0x005BC770; // type:func
 Png_FilterRow = 0x005BC7D0; // type:func
 _png_read_start_row = 0x005BCA40; // type:func
 _png_read_finish_row = 0x005BCB30; // type:func
-png_decode_idat = 0x005BCB80; // type:func guess
+Png_DecodeIdat = 0x005BCB80; // type:func guess
 Img_TexWidth = 0x005BCE80; // type:func
 Img_TexSize = 0x005BCF30; // type:func
-parse_png_chunks_and_construct_padded_image_descriptor = 0x005BCFE0; // type:func guess
-decode_png_rows_to_padded_rgb_alpha_or_eight_bit_indices = 0x005BD670; // type:func guess
+plPNGSetContextFromImage = 0x005BCFE0; // type:func guess
+Png_ReadImage = 0x005BD670; // type:func guess
 plBMPSetContextFromImage = 0x005BDDC0; // type:func
 copy_bmp_rows_bottom_up = 0x005BDF10; // type:func guess
 bmp_pixel_data_offset = 0x005BE2D0; // type:func guess
@@ -1810,7 +1887,7 @@ run_settings_screens = 0x005BFD40; // type:func guess
 end_settings_screens = 0x005C03E0; // type:func
 read_settings_list = 0x005C0410; // type:func
 offer_stored_settings = 0x005C0750; // type:func
-yn_netcnf_menu_move = 0x005C0970; // type:func guess
+Yn_NetcnfMenuMove = 0x005C0970; // type:func guess
 go_to_settings_screen = 0x005C1DE0; // type:func
 is_card_slot_lost = 0x005C1E10; // type:func
 draw_settings_screen = 0x005C1E90; // type:func
@@ -1823,7 +1900,7 @@ yn_connect_font_sub = 0x005C2D70; // type:func
 yn_hard_font_sub = 0x005C3060; // type:func
 yn_hard_more_font_sub = 0x005C3180; // type:func
 yn_memcard_font_sub = 0x005C3200; // type:func
-yn_userid_font_sub = 0x005C32C0; // type:func guess
+Yn_UseridFontSub = 0x005C32C0; // type:func guess
 yn_ipadrs_font_sub = 0x005C33E0; // type:func
 yn_port_font_sub = 0x005C34D0; // type:func
 yn_prname_font_sub = 0x005C3660; // type:func
@@ -1843,11 +1920,11 @@ yn_set_z = 0x005C4480; // type:func guess
 yn_set_halftype = 0x005C4490; // type:func guess
 yn_get_halftype = 0x005C44A0; // type:func guess
 yn_center_x = 0x005C44B0; // type:func
-yn_strlen = 0x005C4540; // type:func guess
+Yn_Strlen = 0x005C4540; // type:func guess
 Yn_CopyForPrint = 0x005C4550; // type:func
 yn_strcpy = 0x005C4710; // type:func
 yn_port_init = 0x005C4740; // type:func
-yn_keep_repeat = 0x005C4770; // type:func guess
+Yn_KeepRepeat = 0x005C4770; // type:func guess
 yn_keyboard_init = 0x005C4780; // type:func
 run_soft_keyboard = 0x005C4890; // type:func
 clear_keyboard_shown = 0x005C4950; // type:func guess
@@ -1916,17 +1993,18 @@ leave_member_notice_late = 0x005C79C0; // type:func guess
 open_member_notice_screen = 0x005C79D0; // type:func guess
 enter_lobby_levels = 0x005C7A40; // type:func
 spawn_screen_widgets = 0x005C7BA0; // type:func
-func_005D0330 = 0x005C7C20; // type:func
+// src: BEHAVIOUR draws the selected player's name, id, ranks and counts
+PlayerSlot_DrawDetails = 0x005C7C20; // type:func
 draw_big_text = 0x005C7FB0; // type:func
 on_match_info_answer = 0x005C8090; // type:func
 on_enter_levels_answer = 0x005C8160; // type:func
 reset_card_screen = 0x005C81D0; // type:func guess
-periph_async_poll_sm = 0x005C81F0; // type:func guess
-yn_mc_format = 0x005C8420; // type:func guess
+yn_mc_device_check_all = 0x005C81F0; // type:func guess
+Yn_McFormat = 0x005C8420; // type:func guess
 yn_mc_set_current = 0x005C84D0; // type:func
 yn_mc_get_current = 0x005C84E0; // type:func
 yn_mc_ynfile_check = 0x005C84F0; // type:func guess
-yn_mc_gmfile_check = 0x005C85C0; // type:func guess
+Yn_McGmfileCheck = 0x005C85C0; // type:func guess
 yn_mc_error_conv = 0x005C86A0; // type:func
 request_net_menu_sound_2b = 0x005C8760; // type:func guess
 request_net_menu_sound_0a = 0x005C8770; // type:func guess
@@ -1945,10 +2023,11 @@ _cnet_RecvFromLbs_AnswerDlData = 0x005C8A80; // type:func guess
 __cnet_CallBack_Result_DlFileList = 0x005C8BF0; // type:func guess
 // src: guess in Capcom's pattern: the download job's callback for each file part (burst[11]) (read-09a F116)
 __cnet_CallBack_Result_DlData = 0x005C8C30; // type:func guess
-service_six_phase_legacy_blob_chunk_controller = 0x005C8C70; // type:func guess
+Download_RunJob = 0x005C8C70; // type:func guess
 // src: BEHAVIOUR MH1 code 95% alike, 110 words as BsMcSetupIDPW (lobby 0x5E5990); nothing else to check it
 BsMcSetupIDPW = 0x005C8ED0; // type:func
-func_005D5960 = 0x005C9090; // type:func
+// src: BEHAVIOUR writes the changed account into the save file, keeping the old fields on failure
+Account_SaveChanged = 0x005C9090; // type:func
 func_005D5B30 = 0x005C9260; // type:func
 // src: BEHAVIOUR read the code and its callers (review 57 fixes)
 do_nothing_b = 0x005C9290; // type:func guess
@@ -1959,7 +2038,8 @@ upsert_pending_contact_rows = 0x005C9520; // type:func guess
 // src: BEHAVIOUR read the code and its callers (review 57 fixes)
 show_notice_one_second = 0x005C95F0; // type:func guess
 presence_list_net_tick = 0x005C96C0; // type:func guess
-f2_func_005CA910 = 0x005CA910; // type:func
+// src: BEHAVIOUR modes 0x28, 0x2A, 0x2B of NetFront_RunModes: fades out and leaves the front end
+NetFront_ModeLeave = 0x005CA910; // type:func
 UserSearch_TakeResults = 0x005CBE00; // type:func guess
 // src: BEHAVIOUR widget task: the message dialog's list
 MsgDialog_DrawList = 0x005CCD20; // type:func guess
@@ -1970,12 +2050,14 @@ service_auto_room_flow = 0x005D18C0; // type:func guess
 dispatch_auto_room_flow = 0x005D1910; // type:func guess
 Room_StepEnterPickedLobby = 0x005D1AE0; // type:func guess
 Room_StepReturnToPlaza = 0x005D29E0; // type:func guess
-func_005D2B60 = 0x005D2C80; // type:func
+// src: BEHAVIOUR the answer to the plaza-list request: fills the plaza list (blind reading round 2)
+PlazaList_OnResult = 0x005D2C80; // type:func
 // src: BEHAVIOUR the callback func_005D1AE0 passes to cnLBS_RoomEntry (review-57)
 on_room_entry_answer = 0x005D2F40; // type:func
 func_005D2F90 = 0x005D2FD0; // type:func
 func_005D3010 = 0x005D33D0; // type:func
-func_005D30D0 = 0x005D3490; // type:func
+// src: BEHAVIOUR the answer to request 0xA/0xB, the room's rules (blind reading round 2)
+RoomRules_OnResult = 0x005D3490; // type:func
 // src: BEHAVIOUR the callback passed to Lobby_AskMatchEntry (review-57)
 on_match_entry_answer = 0x005D3680; // type:func
 func_005D3450 = 0x005D36F0; // type:func
@@ -2207,9 +2289,9 @@ f2_D_005E0060 = 0x005E0060;
 lbs_command_tbl_l = 0x005E0130;
 f2_D_005E0180 = 0x005E0180;
 f2_D_005E01F0 = 0x005E01F0;
-D_005E1340 = 0x005E0230;
+gLobbyCmdKind = 0x005E0230;
 lbs_category_tbl = 0x005E0330;
-D_005E1540 = 0x005E0430;
+gLobbyCmdHandler = 0x005E0430;
 gBrowserTopModes = 0x005E0828;
 normal_browser_jmp_383 = 0x005E0840;
 jtbl_005E1940 = 0x005E0850;
@@ -2248,7 +2330,7 @@ BFontSizeN = 0x005E34D0;
 BFontSizeH = 0x005E34E0;
 D_005E4A10 = 0x005E34F0;
 f2_D_005E3670 = 0x005E3670;
-f2_D_005E36C0 = 0x005E36C0;
+f2_D_005E36C0 = 0x005E36C0; // size:0x14
 f2_D_005E36E0 = 0x005E36E0;
 f2_D_005E38F0 = 0x005E38F0;
 f2_D_005E3950 = 0x005E3950;
@@ -2327,7 +2409,7 @@ D_005E824D = 0x005E6D5D;
 rmtype = 0x005E6D70;
 D_0034ABEC = 0x005E6E6C;
 tab_2to3 = 0x005E6F70;
-D_005E8480 = 0x005E6F90;
+roma_tbl = 0x005E6F90;
 D_005E8484 = 0x005E6F94;
 yn_spell_tbl_2236 = 0x005E7F00;
 f2_D_005E8170 = 0x005E8170;
@@ -2376,8 +2458,8 @@ D_005EC070 = 0x005EAC80;
 f2_D_005EB1C0 = 0x005EB1C0;
 f2_D_005EB1E0 = 0x005EB1E0;
 f2_D_005EB380 = 0x005EB380;
-D_005EC740 = 0x005EB3B0;
-D_005EC830 = 0x005EB4A0;
+gNetSettingsMsgLines = 0x005EB3B0;
+gNetSettingsMsgLineCounts = 0x005EB4A0;
 D_005ECA20 = 0x005EB6C0;
 D_005ECAC0 = 0x005EB760;
 D_005ECAF0 = 0x005EB790;
@@ -2587,7 +2669,7 @@ f2_D_005F1070 = 0x005F1070;
 jtbl_005F2830 = 0x005F1090;
 D_005F2860 = 0x005F10C0;
 D_005F2880 = 0x005F10E0;
-D_005F28A0 = 0x005F1100;
+gPressCircleText = 0x005F1100;
 jtbl_005F2900 = 0x005F1160;
 jtbl_005F2970 = 0x005F11D0;
 jtbl_005F29A0 = 0x005F1200;
@@ -2622,16 +2704,16 @@ jtbl_005F2E50 = 0x005F1730;
 jtbl_005F2EB0 = 0x005F1790;
 jtbl_005F2ED0 = 0x005F17B0;
 jtbl_005F2F20 = 0x005F1800;
-D_005F2F60 = 0x005F1840;
+gOwnPagePrefix = 0x005F1840;
 D_005F2F80 = 0x005F1860;
 jtbl_005F3000 = 0x005F1910;
-f2_D_005F19A0 = 0x005F19A0;
-f2_D_005F1A30 = 0x005F1A30;
-f2_D_005F1A70 = 0x005F1A70;
-f2_D_005F1AD0 = 0x005F1AD0;
+gPortalTopUrl = 0x005F19A0;
+gTermsPageUrl = 0x005F1A30;
+gLinkNewReguOk = 0x005F1A70;
+gLinkButtonOk = 0x005F1AD0;
 jtbl_005F3270 = 0x005F1B80;
-f2_D_005F1BA0 = 0x005F1BA0;
-f2_D_005F1BD0 = 0x005F1BD0;
+gSignInErr102_0002 = 0x005F1BA0;
+gSignInErr103_4000 = 0x005F1BD0;
 jtbl_005F3390 = 0x005F1CA0;
 jtbl_005F33B0 = 0x005F1CC0;
 jtbl_005F3410 = 0x005F1D20;
@@ -2723,8 +2805,8 @@ gStrEquals = 0x005F3070;
 gStrOn = 0x005F3078;
 gStrSemicolon = 0x005F3080;
 jtbl_005F4170 = 0x005F3090;
-D_005F41A0 = 0x005F30C0;
-D_005F41A8 = 0x005F30C8;
+gStrOk = 0x005F30C0;
+gStr00 = 0x005F30C8;
 jtbl_005F41B0 = 0x005F30D0;
 gStrFlagPass = 0x005F30F0;
 gStrFlagPassEnd = 0x005F3100;
@@ -2809,12 +2891,12 @@ gHtmlMapNoSrc = 0x005F3A90;
 jtbl_005F4B60 = 0x005F3AA0;
 jtbl_005F4B90 = 0x005F3AC0;
 jtbl_005F4BB0 = 0x005F3AE0;
-f2_D_005F3B00 = 0x005F3B00;
-f2_D_005F3B08 = 0x005F3B08;
-f2_D_005F3B10 = 0x005F3B10;
-f2_D_005F3B18 = 0x005F3B18;
-f2_D_005F3B20 = 0x005F3B20;
-f2_D_005F3B28 = 0x005F3B28;
+gNetNameFmt = 0x005F3B00;
+gNetNameTextNone = 0x005F3B08;
+gNetNameTextSet = 0x005F3B10;
+gNetNamePercentFmt = 0x005F3B18;
+gNetNamePercentSign = 0x005F3B20;
+gNetNameErrorFmt = 0x005F3B28;
 jtbl_005F4D70 = 0x005F3B70;
 jtbl_005F4FE0 = 0x005F3DE0;
 f2_D_005F4060 = 0x005F4060;
@@ -2958,9 +3040,9 @@ f2_D_005F7600 = 0x005F7600;
 f2_D_005F7630 = 0x005F7630;
 f2_D_005F7660 = 0x005F7660;
 f2_D_005F7680 = 0x005F7680;
-D_005F8B60 = 0x005F76A0;
-D_005F8B68 = 0x005F76A8;
-D_005F8B70 = 0x005F76B0;
+small_tsu_hira = 0x005F76A0;
+small_tsu_kata = 0x005F76A8;
+small_tsu_half = 0x005F76B0;
 f2_D_005F76C8 = 0x005F76C8;
 f2_D_005F76E0 = 0x005F76E0;
 f2_D_005F7710 = 0x005F7710;
@@ -3198,7 +3280,7 @@ jtbl_005FA480 = 0x005F8F20;
 f2_D_005F8F40 = 0x005F8F40;
 f2_D_005F8F48 = 0x005F8F48;
 f2_D_005F8F50 = 0x005F8F50;
-f2_D_005F8F58 = 0x005F8F58;
+D_005FA4B8 = 0x005F8F58;
 D_005FA4D0 = 0x005F8F60;
 D_005FA4D8 = 0x005F8F68;
 D_005FA4F0 = 0x005F8F80;
@@ -3272,7 +3354,7 @@ f2_D_005F93E0 = 0x005F93E0;
 f2_D_005F93E8 = 0x005F93E8;
 f2_D_005F93F0 = 0x005F93F0;
 f2_D_005F93F8 = 0x005F93F8;
-D_005FAA90 = 0x005F9400;
+gSymbolStartText = 0x005F9400;
 D_005FAA98 = 0x005F9408;
 // src: BEHAVIOUR the string "%s" kbd_Disp_KouhoGun prints candidates with (#define in f_sk.c)
 fmt_text = 0x005F9410;
@@ -3320,15 +3402,15 @@ D_005FB0A0 = 0x005F9A00;
 D_005FB0C0 = 0x005F9A20;
 D_005FB0E0 = 0x005F9A40;
 D_005FB100 = 0x005F9A60;
-D_005FB128 = 0x005F9A88;
-D_005FB130 = 0x005F9A90;
-D_005FB138 = 0x005F9A98;
-D_005FB140 = 0x005F9AA0;
-D_005FB148 = 0x005F9AA8;
-D_005FB150 = 0x005F9AB0;
-D_005FB160 = 0x005F9AC0;
-D_005FB198 = 0x005F9AF8;
-D_005FB1A0 = 0x005F9B00;
+gPngIHDR = 0x005F9A88;
+gPngIDAT = 0x005F9A90;
+gPngIEND = 0x005F9A98;
+gPngtRNS = 0x005F9AA0;
+gPngSignature = 0x005F9AA8;
+gPngPLTE = 0x005F9AB0;
+gMsgNotPng = 0x005F9AC0;
+gZlibVersion = 0x005F9AF8;
+gMsgPngFormat = 0x005F9B00;
 gMsgNotBmp = 0x005F9B40;
 gMsgBmpDepth = 0x005F9B80;
 D_005FB260 = 0x005F9BC0;
@@ -3572,7 +3654,7 @@ f2_D_0061797A = 0x0061797A;
 f2_D_0062002E = 0x0062002E;
 f2_D_00620061 = 0x00620061;
 f2_D_00620481 = 0x00620481;
-D_006294A2 = 0x00628C42;
+gAnnexPlayerCount = 0x00628C42;
 D_006294B8 = 0x00628C58;
 PlazaInfo = 0x00628DA0;
 D_00629604 = 0x00628DA4;
@@ -3587,18 +3669,18 @@ f2_D_00629564 = 0x00629564;
 ClassInfo_by39 = 0x0062D878;
 // src: BEHAVIOUR the chosen area (include/netwk_f2.h)
 gLobbyArea = 0x0062D87C;
-D_0062DCBE = 0x0062D87E;
+gLobbyCount = 0x0062D87E;
 // src: BEHAVIOUR the chosen floor (include/netwk_f2.h)
 gLobbyFloor = 0x0062D880;
 D_0062DCC2 = 0x0062D882;
 // src: BEHAVIOUR NetPadState read by the lobby screens
 gNetPad = 0x0062D890;
-D_0062DCD8 = 0x0062D898;
-D_0062DCE0 = 0x0062D8A0;
+gNetPadPressed = 0x0062D898;
+gNetPadRepeat = 0x0062D8A0;
 D_0062DCE8 = 0x0062D8A8;
-D_0062DCEA = 0x0062D8AA;
-D_0062DCEB = 0x0062D8AB;
-D_0062DCF0 = 0x0062D8B0;
+gNetUsbKey = 0x0062D8AA;
+gNetUsbMods = 0x0062D8AB;
+gLoginUsers = 0x0062D8B0;
 D_0062DCF4 = 0x0062D8B4;
 D_0062DD14 = 0x0062D8D4;
 D_0062E124 = 0x0062DCE4;
@@ -3617,20 +3699,20 @@ gNetFrontStep2 = 0x0062DDFF;
 gNetFrontStep3 = 0x0062DE00;
 // src: BEHAVIOUR NetFrontWork+0x11, switched on as a step counter
 gNetFrontStep4 = 0x0062DE01;
-D_0062E245 = 0x0062DE05;
+gLobbyMessage = 0x0062DE05;
 D_0062E246 = 0x0062DE06;
 D_0062E24A = 0x0062DE0A;
 D_0062E24B = 0x0062DE0B;
 D_0062E24C = 0x0062DE0C;
-D_0062E64A = 0x0062E20A;
-D_0062E64B = 0x0062E20B;
+gLobbyScreen = 0x0062E20A;
+gLobbyScreenStep = 0x0062E20B;
 D_0062E659 = 0x0062E219;
 D_0062E65A = 0x0062E21A;
 // src: BEHAVIOUR NetFrontWork+0x42B, the request awaited
 gNetFrontAwaitedRequest = 0x0062E21B;
 D_0062E65F = 0x0062E21F;
 D_0062E66A = 0x0062E22A;
-D_0062E66D = 0x0062E22D;
+gModalCloseId = 0x0062E22D;
 D_0062E66E = 0x0062E22E;
 D_0062E66F = 0x0062E22F;
 f2_D_0062E230 = 0x0062E230;
@@ -3644,7 +3726,7 @@ f2_D_0062E23C = 0x0062E23C;
 f2_D_0062E23E = 0x0062E23E;
 f2_D_0062E23F = 0x0062E23F;
 D_0062E680 = 0x0062E244;
-D_0062E681 = 0x0062E245;
+gServerMessageBlocked = 0x0062E245;
 D_0062E682 = 0x0062E246;
 D_0062E684 = 0x0062E248;
 f2_D_0062E24B = 0x0062E24B;
@@ -3654,7 +3736,7 @@ D_0062E6C9 = 0x0062E28D;
 D_0062E6CA = 0x0062E28E;
 D_0062E752 = 0x0062E326;
 D_0062E774 = 0x0062E350;
-D_0062E777 = 0x0062E353;
+gChatFocus = 0x0062E353;
 // src: BEHAVIOUR cnLBS_Get_ServerMessage writes its text here
 gNetFrontServerMessage = 0x0062E3D4;
 // src: BEHAVIOUR the lobby's chosen entry, cleared and filled on choosing
@@ -3671,14 +3753,14 @@ D_0062EB70 = 0x0062E758;
 D_0062EB74 = 0x0062E75C;
 D_0062EB7B = 0x0062E763;
 D_0062EB7E = 0x0062E766;
-D_0062EB80 = 0x0062E768;
-D_0062EB90 = 0x0062E778;
+gRoomRestTime = 0x0062E768;
+gNetFrontVars = 0x0062E778; // size:0x10
 D_0062EB91 = 0x0062E779;
 D_0062EB98 = 0x0062E780;
 D_0062EB9C = 0x0062E784;
 D_0062EBA0 = 0x0062E788;
 D_0062EBA9 = 0x0062E791;
-D_0062EBAA = 0x0062E792;
+gMemberLineCount = 0x0062E792;
 D_0062EBAE = 0x0062E7B4;
 D_0062EBB0 = 0x0062E7B6;
 D_0062EBB4 = 0x0062E7BA;
@@ -3711,7 +3793,7 @@ D_0064A9E5 = 0x00636FF5;
 D_0064A9E6 = 0x00636FF6;
 D_0064AA00 = 0x00637010;
 D_0064AD00 = 0x00637310;
-D_0064AF60 = 0x00637570;
+gNetTextDraw = 0x00637570;
 D_0064AF64 = 0x00637574;
 D_0064AF68 = 0x00637578;
 D_0064AF6C = 0x0063757C;
@@ -3933,9 +4015,9 @@ D_006853D8 = 0x0066C114;
 D_006856D8 = 0x0066C414;
 D_006876D8 = 0x0066E414;
 D_006876D9 = 0x0066E415;
-D_0068770C = 0x0066E420;
-D_00687714 = 0x0066E428;
-D_00687718 = 0x0066E42C;
+gDownloadBase = 0x0066E420;
+gDlFileCount = 0x0066E428;
+gDlFiles = 0x0066E42C;
 D_0068771C = 0x0066E430;
 D_00687898 = 0x0066E5AC;
 D_0068789C = 0x0066E5B0;
@@ -3948,7 +4030,7 @@ f2_D_006700E7 = 0x006700E7;
 f2_D_00670199 = 0x00670199;
 f2_D_00670491 = 0x00670491;
 BcCurrentPage = 0x00671A30;
-D_0068AD14 = 0x00671A34;
+BcCurrentPageResult = 0x00671A34;
 D_0068AD18 = 0x00671A38;
 D_0068AD19 = 0x00671A39;
 D_0068AD1A = 0x00671A3A;
@@ -3972,7 +4054,7 @@ D_0068B54B = 0x0067226B;
 D_0068B550 = 0x00672270;
 BsProxyUrlstr_S = 0x00672570;
 BsProxyUrlstr = 0x00672680;
-D_0068C4A0 = 0x00672790;
+gBrowserStartUrl = 0x00672790;
 gItemLabel = 0x006728B0;
 D_0068C850 = 0x006729B0;
 f2_D_00672D27 = 0x00672D27;
@@ -4048,7 +4130,7 @@ f2_D_00696863 = 0x00696863;
 f2_D_00696864 = 0x00696864;
 f2_D_00696873 = 0x00696873;
 f2_D_00696874 = 0x00696874;
-D_006A7D60 = 0x00696DF0;
+gAccountScreensState = 0x00696DF0;
 kouho_work = 0x00696E00;
 gKbdCandText = 0x00696E01;
 f2_D_00697374 = 0x00697374;
@@ -4147,23 +4229,23 @@ f2_D_006AB367 = 0x006AB367;
 D_006BF0C0 = 0x006AE140;
 D_006BF0D0 = 0x006AE150;
 D_006BF0E0 = 0x006AE160;
-D_0068C5F1 = 0x006AE221;
-D_0068C5F2 = 0x006AE222;
+gNetCommonStep = 0x006AE221;
+gNetCommonSub = 0x006AE222;
 D_0068C5F3 = 0x006AE223;
-D_0068C5F4 = 0x006AE224;
-D_0068C5F6 = 0x006AE226;
-D_0068C5F8 = 0x006AE228;
+gNetCommonTimer = 0x006AE224;
+gNetCountdown = 0x006AE226;
+gNetCommonCursor = 0x006AE228;
 D_0068C5FA = 0x006AE22A;
 D_0068C5FD = 0x006AE22D;
 D_0068C600 = 0x006AE230;
-D_0068C601 = 0x006AE231;
-D_0068C618 = 0x006AE248;
-D_0068C619 = 0x006AE249;
-D_0068C61A = 0x006AE24A;
-D_0068C61B = 0x006AE24B;
+gNetReadyFlag = 0x006AE231;
+gNetcnfSessionOpen = 0x006AE248;
+gNetCommonYesNo = 0x006AE249;
+gNetCommonBlink = 0x006AE24A;
+gNetCommonCursorFrame = 0x006AE24B;
 // src: BEHAVIOUR flag bits set and tested; MH1 net_common_w+0x2C
 gNetCommonFlags = 0x006AE24C;
-D_0068C620 = 0x006AE250;
+gNetMsgQueues = 0x006AE250;
 D_0068C622 = 0x006AE252;
 D_0068C623 = 0x006AE253;
 D_0068C624 = 0x006AE254;
@@ -4184,16 +4266,18 @@ D_0068C640 = 0x006AE270;
 D_0068C648 = 0x006AE278;
 D_0068C669 = 0x006AE299;
 D_0068C66A = 0x006AE29A;
-D_0068C66C = 0x006AE29C;
-D_0068C66D = 0x006AE29D;
+gNetCommonDialogStep = 0x006AE29C;
+gNetCommonDialogKind = 0x006AE29D;
 D_0068C66E = 0x006AE29E;
 D_0068C740 = 0x006AE370;
 D_0068C744 = 0x006AE374;
 D_0068C749 = 0x006AE37D;
 D_0068C74A = 0x006AE37E;
-func_0034AA60 = 0x0034E2F0;
-func_0034AAE0 = 0x0034E300;
-D_00358F00 = 0x0035A080;
+// src: BEHAVIOUR plays the small 256 by 224 movie, looping AFS file 5 of archive 2
+Movie_PlaySmallLoop = 0x0034E2F0;
+// src: BEHAVIOUR ends the movie, then loads the font and starts the text list
+Movie_EndAndLoadFont = 0x0034E300;
+gNpcIdRecords = 0x0035A080;
 D_00358F02 = 0x0035A082;
 // src: BEHAVIOUR MH1-SYM CNFile (2 paired instructions, high); the table of 50 friend names saved with the account: memcpy 0x960, memset 0x1BEC
 CNFile = 0x0035FA80;
@@ -4211,8 +4295,8 @@ HttpTaskPush = 0x00701A30;
 build_play_statistics = 0x007D4B30; // type:func
 func_00822DC0 = 0x007D4F70;
 // src: BEHAVIOUR body: copies a shop slot's code, coded, name and 0x10 bytes out, returns its flag; call site in end_of_netwk_short.c (review-53)
-read_shop_slot = 0x007D6990; // type:func
-D_008B59E0 = 0x00867C60;
+MatchPlayer_Get = 0x007D6990; // type:func
+gPersonalData = 0x00867C60;
 gAccountTexts = 0x00867E30;
 D_008B5BC1 = 0x00867E41;
 D_008B5BCC = 0x00867E4C;
@@ -4220,12 +4304,12 @@ D_008B8EE0 = 0x0086BB90;
 D_008B8F00 = 0x0086BBB0;
 D_008B8FD0 = 0x0086BC80;
 D_008B8FE0 = 0x0086BC90;
-D_008B90A0 = 0x0086BD50;
+gLobbyRecord = 0x0086BD50;
 D_008B90AC = 0x0086BD5C;
 D_008B9120 = 0x0086BDD0;
 D_008B9128 = 0x0086BDD8;
 // File 2 twins a link asked for
-D_0062EBA8 = 0x0062E790;
+gNetBlackOverlay = 0x0062E790;
 D_0064AFCB = 0x006375DB;
 PageObj_DrawLayer = 0x005775F0;
 __cnet_SendReq_PieceJoinUser = 0x0055DAD0;
@@ -4239,7 +4323,7 @@ D_0023C038 = 0x0024B2FC;
 D_0023C03A = 0x0024B2FE;
 D_0023C03C = 0x0024B300;
 D_0023C03E = 0x0024B302;
-D_0023C040 = 0x0024B304;
+gListCursorDelay = 0x0024B304;
 func_00540F30 = 0x00544FF0; // type:func
 func_00542E90 = 0x005461E0; // type:func
 // src: BEHAVIOUR read the code and its callers (review 57 fixes)
@@ -4247,7 +4331,8 @@ flag_server_notice_1 = 0x0054C9B0; // type:func
 // src: BEHAVIOUR read the code and its callers (review 57 fixes)
 flag_server_notice_2 = 0x0054CCE0; // type:func guess
 latch_mode3_event = 0x0054CF80; // type:func guess
-func_0054EC70 = 0x0054DDB0; // type:func
+// src: BEHAVIOUR answer callback: on success jumps the second step to 8, else on one and the server's message
+FrontEnd_OnAnswerSubStep8 = 0x0054DDB0; // type:func
 _cnet_RecvFromLbs_AnswerMiniDataRegist = 0x00556030; // type:func
 // src: MH1-SYM __cnet_SendAns_WarningMessage 0x005AAAA0 (answers 0x6105)
 __cnet_SendAns_WarningMessage = 0x00556210; // type:func
@@ -4262,7 +4347,8 @@ __cnet_SendReq_PersonalDataChange = 0x00558BB0;
 _cnet_RecvFromLbs_AnswerPersonalDataChange = 0x00558C00; // type:func
 __cnet_SendSet_PersonalDataAge = 0x00558E70;
 _cnet_RecvFromLbs_AnswerPersonalDataRegisted = 0x00558F80; // type:func
-func_005596D0 = 0x00559210; // type:func
+// src: BEHAVIOUR starts burst job 2, which reads what val asks for about every plaza
+Lbs_StartPlazaBurst = 0x00559210; // type:func
 LobbyReq_Level0Kind = 0x00559340; // type:func
 cnLBS_Read_PlazaJoinUser = 0x005594B0; // type:func
 // src: BEHAVIOUR cnlbs.c description: copies out the number of players in a plaza; body copies CnetSys_w.plaza[idx - 1].ja
@@ -4271,7 +4357,8 @@ cnLBS_Read_PlazaStatus = 0x00559660; // type:func
 cnLBS_Get_PlazaStatus = 0x005596D0; // type:func
 _cnet_RecvFromLbs_BothPlazaStatus = 0x00559700; // type:func
 cnLBS_Read_PlazaExplain = 0x005597A0; // type:func
-func_00559DC0 = 0x005599F0; // type:func
+// src: BEHAVIOUR refreshes the lobby list: starts burst job 3 for the items the mask asks for
+Lbs_RefreshLobbyList = 0x005599F0; // type:func
 _cnet_RecvFromLbs_AnswerLobbyNumOfLobby = 0x00559AE0; // type:func
 cnLBS_Read_LobbyName = 0x00559B20; // type:func
 cnLBS_Read_LobbyJoinUser = 0x00559C90; // type:func
@@ -4325,9 +4412,11 @@ __cnet_SendReq_AnnexEntry = 0x0055E7E0;
 _cnet_RecvFromLbs_AnswerAnnexEntry = 0x0055E830; // type:func
 __cnet_SendReq_AnnexExit = 0x0055E8B0;
 _cnet_RecvFromLbs_AnswerAnnexExit = 0x0055E900; // type:func
-func_0055EC20 = 0x0055E910; // type:func
+// src: BEHAVIOUR asks how many players are in the annex; the callback gets the answer
+Annex_RequestPlayerCount = 0x0055E910; // type:func
 __cnet_SendReq_AnnexJoinUser = 0x0055E9A0;
-func_0055EDC0 = 0x0055EAB0; // type:func
+// src: BEHAVIOUR copies member idx of the annex's list: id, handle name and mini data
+Cnet_GetAnnexMember = 0x0055EAB0; // type:func
 __cnet_Recv_AnnexMember = 0x0055EBC0; // type:func
 _cnet_RecvFromLbs_NoticeAnnexLeaver = 0x0055EC00; // type:func
 _cnet_RecvFromLbs_NoticeAnnexCommer = 0x0055EC10; // type:func
@@ -4354,11 +4443,11 @@ _cnet_RecvFromLbs_NoticeChatMessageTU = 0x00560BE0; // type:func
 _cnet_RecvFromLbs_AnswerChatBinaryTU = 0x00560DD0; // type:func
 func_00561BF0 = 0x00561B10; // type:func
 // src: BEHAVIOUR tag handler of the document tags; the comment above it names the tag and the body does what it says
-end_title_tag = 0x0057FEC0; // type:func
+tagAct_210 = 0x0057FEC0; // type:func
 // src: BEHAVIOUR tag handler of the text tags; the comment above it names the tag; offsets checked against HtmlState
 finish_font_tag = 0x005815C0; // type:func
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
-finish_select_tag = 0x005816C0; // type:func
+tagAct_200 = 0x005816C0; // type:func
 net_shot_ng_ck = 0x0058D410;
 Net_all_reset = 0x0058D640; // type:func
 Ncm_spr_set_diarog_m = 0x0058DAC0; // type:func guess
@@ -4370,12 +4459,14 @@ run_room_list_phase = 0x005A7040; // type:func
 start_room_list_request = 0x005A70E0;
 select_room_status_route = 0x005A71D0;
 run_room_entry_steps = 0x005A7360; // type:func guess
-func_005AC750 = 0x005A7490;
-func_005ACCE0 = 0x005A79D0;
-func_005ACEE0 = 0x005A7BD0;
+RoomEntry_ReadRules = 0x005A7490;
+// src: BEHAVIOUR opens the soft keyboard on the room name or the password
+RoomSearch_EditText = 0x005A79D0;
+// src: BEHAVIOUR makes a room from the entry screen's name, password and choices
+Room_Make = 0x005A7BD0;
 dispatch_room_join_frontend_seven_phases = 0x005A82C0;
 dispatch_room_leave_modal = 0x005A98E0;
-func_005B31B0 = 0x005AE350;
+Handoff_RunMemberScreen = 0x005AE350;
 // src: BEHAVIOUR shows a friend list row's picture
 show_friend_row = 0x005B2D90; // type:func guess
 // src: BEHAVIOUR clears the state of the connect steps; lobby_server_connect.c
@@ -4385,13 +4476,15 @@ LobbyConnect_ResetRetries = 0x005B4010; // type:func
 yn_printf = 0x005C43F0;
 sceNetcnfifDeleteEntry = 0x005C6070; // type:func
 sceNetcnfifSetLatestEntry = 0x005C60F0; // type:func
-func_005D10B0 = 0x005C89A0;
+// src: BEHAVIOUR sends request 0x6881, the list of files to download; returns the packet's sequence number
+Lbs_RequestFileList = 0x005C89A0;
 // src: guess in Capcom's pattern: sends 0x6882 with an offset and a length
 __cnet_SendReq_DlData = 0x005C8B50; // type:func guess
-func_005D3380 = 0x005D3370; // type:func
+// src: BEHAVIOUR on success reads the last received number and the joining user, else clears both
+MatchEntry_TakeJoinAnswer = 0x005D3370; // type:func
 D_0062E664 = 0x0062E224;
 D_0062E688 = 0x0062E24C;
-D_0062E776 = 0x0062E352;
+gServerNoticeFlag = 0x0062E352;
 D_0064C510 = 0x00638B20;
 D_0064C514 = 0x00638B24;
 D_0064C528 = 0x00638B38;
@@ -4432,7 +4525,8 @@ D_008B5440 = 0x008676C0;
 // src: BEHAVIOUR same file: the answer to entering a lobby; opens the room list or goes back to the first step
 handle_lobby_enter_answer = 0x00544B50; // type:func
 init_dir3_room_frontend = 0x005A5740;
-func_005D32A0 = 0x005D3290; // type:func
+// src: BEHAVIOUR on success reads who has joined the current floor's room, else clears it
+RoomMembers_TakeAnswer = 0x005D3290; // type:func
 D_006294A6 = 0x00628C46;
 D_0064C55C = 0x00638B6C;
 D_0064C57A = 0x00638B8A;
@@ -4471,19 +4565,20 @@ moji_tbl_abn_h = 0x005DF5C0;
 moji_tbl_abn_sh = 0x005DF920;
 han_zen_tbl_671 = 0x005DFFD0;
 daisyo_tbl_1423 = 0x005E0010;
-D_0062E242 = 0x0062DE02;
+gNetFrontSubStep = 0x0062DE02;
 D_0062E65E = 0x0062E21E;
 D_0062E75C = 0x0062E338;
-D_00630BD4 = 0x006309DC;
+gRoomMembers = 0x006309DC;
 D_0064B420 = 0x00637A30;
 gNetMode = 0x006AE234;
-D_008B90A5 = 0x0086BD55;
+gLobbyEntryKind = 0x0086BD55;
 D_008B90A6 = 0x0086BD56;
 D_008B910C = 0x0086BDBC;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
 D_0023C1BC = 0x0024B474;
 D_0023C1C0 = 0x0024B478;
-func_0054F080 = 0x0054E1D0; // type:func
+// src: BEHAVIOUR allocates an overlay callback that draws a caption (Caption_DrawFromTable)
+Caption_Spawn = 0x0054E1D0; // type:func
 func_0054F0E0 = 0x0054E290; // type:func
 dakuten_ck_ten = 0x00554F70; // type:func
 dakuten_ck_han = 0x00554F80; // type:func
@@ -4502,8 +4597,9 @@ hk_key_handakuten = 0x005A0D50; // type:func
 hk_key_u_cursor = 0x005A1AB0; // type:func
 hk_key_d_cursor = 0x005A1B10; // type:func
 // src: BEHAVIOUR same file: reads the list's next key with key repeat, 1 for a line, 5 for a page
-read_list_next_key = 0x005A3010; // type:func
-func_005A80E0 = 0x005A3100; // type:func
+List_ReadUpKey = 0x005A3010; // type:func
+// src: BEHAVIOUR reads the scroll-down keys of the chat and message lists, with repeat
+Chat_ReadScrollKeys = 0x005A3100; // type:func
 schedule_leave_after_error = 0x005A9960; // type:func guess
 func_005AEDA0 = 0x005A9B80; // type:func
 func_005AF970 = 0x005AA6F0; // type:func
@@ -4514,7 +4610,8 @@ cmd_dakuten = 0x005B7C30; // type:func
 cmd_handakuten = 0x005B7CC0; // type:func
 // src: BEHAVIOUR the callback func_005D1AE0 passes to cnLBS_Send_UserMiniData (review-57)
 on_user_mini_data_answer = 0x005D2E30; // type:func
-func_005D3210 = 0x005D3200; // type:func
+// src: BEHAVIOUR answer to the room-member request: reads the four rooms' member lists
+RoomMembers_TakeAllRooms = 0x005D3200; // type:func
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
 _cnet_RecvFromLbs_AnswerPlazaName = 0x005593F0; // type:func
 _cnet_RecvFromLbs_BothPlazaExplain = 0x00559850; // type:func
@@ -4530,7 +4627,7 @@ f2_D_0024AB1C = 0x0024AB1C;
 kbd_wait_timer = 0x0024B308;
 f2_D_0024B30C = 0x0024B30C;
 f2_D_0024B310 = 0x0024B310;
-f2_D_0024B328 = 0x0024B328;
+gBrowserAwaitingAnswer = 0x0024B328;
 gUrlLocalIndexF2 = 0x005F18E0;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
 wait_for_post_answer = 0x00561770; // type:func
@@ -4551,8 +4648,8 @@ gUrlDiscIndex = 0x005F1868;
 gUrlLocalIndex = 0x005F1880;
 gUrlLocalIndexHtml = 0x005F18B0;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
-D_0023B5A0 = 0x0024A7E0;
-D_0023B5A4 = 0x0024A7E4;
+ten_moji = 0x0024A7E0;
+maru_moji = 0x0024A7E4;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
 Html_AttrOptionSelected = 0x005811A0; // type:func
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
@@ -4571,19 +4668,20 @@ free_image_buffer = 0x001B4710;
 load_eighth_font_into_own_block = 0x001B4750;
 func_001C1EC0 = 0x001C1EC0;
 func_001C1EF0 = 0x001C1EF0;
-D_0024B480 = 0x0024B480;
+gLobbyRowScenarios = 0x0024B480;
 D_0023C1E4 = 0x0024B49C;
 // src: BEHAVIOUR ingame.c description 'the camera's defaults'; body sets D_00306320's target, position, fov and height to fixed values
 Camera_SetDefaults = 0x00348800; // type:func
-func_00542DD0 = 0x00546120; // type:func
+// src: BEHAVIOUR only calls clear_fade_work
+FrontEnd_ClearFade = 0x00546120; // type:func
 func_005511B0 = 0x005505B0; // type:func
 func_005AD980 = 0x005A86A0; // type:func
 func_005AE130 = 0x005A8F80; // type:func
 D_005D4220 = 0x005D4220;
 D_005D4310 = 0x005D4310;
 D_005ECB80 = 0x005EB820;
-D_005F2F68 = 0x005F1848;
-D_005F2F70 = 0x005F1850;
+gUserIdField = 0x005F1848;
+gConnectionIdField = 0x005F1850;
 D_0062960E = 0x00628DAE;
 D_0062E231 = 0x0062DDF1;
 D_0062E237 = 0x0062E237;
@@ -4597,8 +4695,9 @@ gStatusBarLabels = 0x0024A800;
 cnLBS_Read_RoomAllocation = 0x0055A1F0; // type:func
 // src: BEHAVIOUR same file: while the keyboard is up sends the line on OK; button 0x100 toggles the chat window, 0x10 closes it
 run_chat_line = 0x005A2D10; // type:func
-func_005BF880 = 0x005B7F40; // type:func guess
-func_005BF8E0 = 0x005B7FE0; // type:func
+FrontMenu_FirstStep = 0x005B7F40; // type:func guess
+// src: BEHAVIOUR the menu screen's second step: moves the cursor, takes or cancels
+FrontMenu_MoveCursor = 0x005B7FE0; // type:func
 func_005CD370 = 0x005C4B60; // type:func
 gErrorPageHtml = 0x005E1430;
 gBrowserMenuLabels = 0x005E1498;
@@ -4609,7 +4708,7 @@ gNetErrorDialogTexts = 0x005E1A00;
 // src: BEHAVIOUR LobbyList_TakeAnswerTexts indexes it per lobby for the names and explanations; init clears 0x1464 bytes
 gLobbyRecords = 0x0062B670;
 D_0086BDEC = 0x0086BDEC;
-D_0023C0A8 = 0x0024B37C;
+gHtml = 0x0024B37C;
 pl_infoget_ctr = 0x0024B31C;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
 func_00540CC0 = 0x00544D80; // type:func
@@ -4627,7 +4726,7 @@ D_005ED6D0 = 0x005EC1C0;
 D_0064A810 = 0x00636DA0;
 D_008B90A3 = 0x0086BD53;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
-D_0068BA70 = 0x0086B160;
+gAccountList = 0x0086B160;
 D_0068BB70 = 0x0086B260;
 D_008B90A4 = 0x0086BD54;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
@@ -4637,20 +4736,24 @@ AccountPage_Run = 0x005B60C0; // type:func
 D_005FA930 = 0x005F92A0;
 D_008B5CCD = 0x00867F4D;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
-func_005BC1E0 = 0x005B4670; // type:func
+// src: BEHAVIOUR the lobby's disconnect task: drops the connection, waits, shows the message
+InetDisconnect_Run = 0x005B4670; // type:func
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
 // src: BEHAVIOUR every declaration says 2 pi; used as the turn in radians
 kTwoPi = 0x002492E0;
-D_0023C0C0 = 0x0024B54C;
+gAccountCount = 0x0024B54C;
 func_00540500 = 0x005436B0; // type:func
-func_005429B0 = 0x00545D00; // type:func
-func_005AB620 = 0x005A5990; // type:func
+// src: BEHAVIOUR counts down the screen's two timers while it waits on the network
+FrontEnd_WaitTimers = 0x00545D00; // type:func
+// src: BEHAVIOUR runs the screen the front end's second byte names (plaza menu, member page, user search, mailbox)
+FrontEnd_RunSecondScreen = 0x005A5990; // type:func
 // src: BEHAVIOUR runs the sub-screen w[1] names: room list, member page, user search, mailbox, friend page
 run_lobby_subscreen = 0x005A6F60; // type:func
 dispatch_joined_room_modes = 0x005AC880; // type:func guess
 // src: BEHAVIOUR the friend list's pulsing cursor beside the chosen row
 animate_friend_cursor = 0x005B29A0; // type:func guess
-func_005BE050 = 0x005B6400; // type:func
+// src: BEHAVIOUR stores the lobby's time limit through its argument (File 1: 54,000 frames)
+Lobby_GetTimeLimit = 0x005B6400; // type:func
 D_005E9C40 = 0x005E8920;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
 handle_room_count_answer = 0x005D3310; // type:func guess
@@ -4669,7 +4772,8 @@ net_common_w = 0x006AE220;
 Menu_MoveListCursor = 0x00547F80; // type:func
 D_005E97D8 = 0x005E8228;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
-func_005BE060 = 0x005B6410; // type:func
+// src: BEHAVIOUR hands the room's member data, list settings and rule to the match
+Match_TakeRoomMembers = 0x005B6410; // type:func
 func_823FD0 = 0x007D67E0;
 func_823FF0 = 0x007D6830;
 D_008B90A7 = 0x0086BD57;
@@ -4689,7 +4793,7 @@ D_0086BDF0 = 0x0086BDF0;
 D_0086BDF1 = 0x0086BDF1;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
 sk_init_mode = 0x00552D20; // type:func
-D_005DF450 = 0x005DE340;
+inp_mask_tbl = 0x005DE340;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
 // src: BEHAVIOUR code: shows modal -0x52, waits 0x708 frames or a button, closes it, back to screen 11 (review-57)
 show_notice_then_return_to_menu = 0x005D2560; // type:func
@@ -4714,7 +4818,7 @@ f2_D_006AE420 = 0x006AE420;
 // src: BEHAVIOUR the symbol list already has this name
 load_overlay_4_or_6 = 0x001A9030; // type:func
 f2_D_005FF660 = 0x005FF660;
-f2_D_0062CAE0 = 0x0062CAE0;
+gPlazaInfo = 0x0062CAE0;
 f2_D_005E88B0 = 0x005E88B0;
 D_0066A802 = 0x0066A802;
 D_0066A803 = 0x0066A803;
@@ -4781,16 +4885,16 @@ cnLBS_Read_LobbyCount = 0x00559A50; // type:func
 __cnet_SendSet_LoginFinish = 0x005573E0; // type:func
 // src: MH1-SYM MH1 name table: same entry '</U>' beside the pointer in both games; function pointer list lines up with MH1's (7 named entries nearby agree, 0 disagree); same instructions, 11 words as start_underline_tag (lob
 // src: BEHAVIOUR tag handler of the text tags; the comment above it names the tag; offsets checked against HtmlState
-start_underline_tag = 0x00580040; // type:func
+tagAct_028 = 0x00580040; // type:func
 // src: MH1-SYM MH1 name table: same entry '<STRONG>' beside the pointer in both games; function pointer list lines up with MH1's (6 named entries nearby agree, 0 disagree); same instructions, 10 words as end_underline_tag 
 // src: BEHAVIOUR tag handler of the text tags; the comment above it names the tag; offsets checked against HtmlState
-end_underline_tag = 0x00580070; // type:func
+tagAct_029 = 0x00580070; // type:func
 // src: MH1-SYM MH1 name table: same entry '</STRIKE>' beside the pointer in both games; function pointer list lines up with MH1's (11 named entries nearby agree, 0 disagree); same instructions, 11 words as tagAct_03
 // src: BEHAVIOUR tag handler of the text tags; the comment above it names the tag; offsets checked against HtmlState
-start_strike_tag = 0x005800A0; // type:func
+tagAct_038 = 0x005800A0; // type:func
 // src: MH1-SYM MH1 name table: same entry '<U>' beside the pointer in both games; function pointer list lines up with MH1's (10 named entries nearby agree, 0 disagree); same instructions, 10 words as end_strike_tag (lob
 // src: BEHAVIOUR tag handler of the text tags; the comment above it names the tag; offsets checked against HtmlState
-end_strike_tag = 0x005800D0; // type:func
+tagAct_039 = 0x005800D0; // type:func
 // src: MH1-SYM MH1 name table: same entry '<MAP' beside the pointer in both games; code 100% alike; function pointer list lines up with MH1's (9 named entries nearby agree, 0 disagree)
 // src: BEHAVIOUR tag handler of the line and paragraph tags; the comment above it names the tag
 lay_out_text_for_tag = 0x00580670; // type:func
@@ -4799,51 +4903,51 @@ lay_out_text_for_tag = 0x00580670; // type:func
 start_image_with_attributes_tag = 0x005806C0; // type:func
 // src: MH1-SYM MH1 name table: same entry 'WIDTH' beside the pointer in both games; function pointer list lines up with MH1's (8 named entries nearby agree, 0 disagree); same instructions, 10 words as read_image_src_attribute (lo
 // src: BEHAVIOUR tag handler of the link and image tags; the comment above it names the tag; offsets checked against HtmlState
-read_image_src_attribute = 0x005806F0; // type:func
+tagAct_100 = 0x005806F0; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (7 named entries nearby agree, 0 disagree); same instructions, 13 words as read_image_width_attribute (lobby 0x5FE630); same calls get_numeric_parameter2,get_tag_in_param
 // src: BEHAVIOUR tag handler of the link and image tags; the comment above it names the tag; offsets checked against HtmlState
-read_image_width_attribute = 0x00580720; // type:func
+tagAct_101 = 0x00580720; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (6 named entries nearby agree, 0 disagree); same instructions, 13 words as read_image_height_attribute (lobby 0x5FE670); same calls get_numeric_parameter2,get_tag_in_param
 // src: BEHAVIOUR tag handler of the link and image tags; the comment above it names the tag; offsets checked against HtmlState
-read_image_height_attribute = 0x00580760; // type:func
+tagAct_102 = 0x00580760; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (5 named entries nearby agree, 0 disagree); same instructions, 10 words as read_image_usemap_attribute (lobby 0x5FE6F0); same calls get_tag_in_parameter; 4 neighbours in t
 // src: BEHAVIOUR tag handler of the link and image tags; the comment above it names the tag; offsets checked against HtmlState
-read_image_usemap_attribute = 0x005807E0; // type:func
+tagAct_106 = 0x005807E0; // type:func
 // src: MH1-SYM MH1 name table: same entry 'SRC' beside the pointer in both games; code 100% alike; function pointer list lines up with MH1's (10 named entries nearby agree, 0 disagree)
 tagAct_103 = 0x00580810; // type:func
 // src: MH1-SYM MH1 name table: same entry 'COORDS' beside the pointer in both games; function pointer list lines up with MH1's (4 named entries nearby agree, 0 disagree); same instructions, 10 words as read_area_shape_attribute (l
 // src: BEHAVIOUR tag handler of the link and image tags; the comment above it names the tag; offsets checked against HtmlState
-read_area_shape_attribute = 0x005808C0; // type:func
+tagAct_711 = 0x005808C0; // type:func
 // src: MH1-SYM MH1 name table: same entry 'ALT' beside the pointer in both games; function pointer list lines up with MH1's (6 named entries nearby agree, 0 disagree); same instructions, 10 words as read_area_href_attribute (lobb
 // src: BEHAVIOUR tag handler of the link and image tags; the comment above it names the tag; offsets checked against HtmlState
-read_area_href_attribute = 0x00580AD0; // type:func
+tagAct_713 = 0x00580AD0; // type:func
 // src: MH1-SYM MH1 name table: same entry 'BACKGROUND' beside the pointer in both games; function pointer list lines up with MH1's (10 named entries nearby agree, 0 disagree); same instructions, 10 words as tagAct_1
 // src: BEHAVIOUR tag handler of the document tags; the comment above it names the tag and the body does what it says
-read_body_bgcolor_attribute = 0x00580BD0; // type:func
+tagAct_121 = 0x00580BD0; // type:func
 // src: MH1-SYM MH1 name table: same entry 'TEXT' beside the pointer in both games; function pointer list lines up with MH1's (10 named entries nearby agree, 0 disagree); same instructions, 10 words as read_body_background_attribute (lo
 // src: BEHAVIOUR tag handler of the document tags; the comment above it names the tag and the body does what it says
-read_body_background_attribute = 0x00580C00; // type:func
+tagAct_122 = 0x00580C00; // type:func
 // src: MH1-SYM MH1 name table: same entry 'LINK' beside the pointer in both games; function pointer list lines up with MH1's (10 named entries nearby agree, 0 disagree); same instructions, 10 words as read_body_text_color_attribute (lo
 // src: BEHAVIOUR tag handler of the document tags; the comment above it names the tag and the body does what it says
-read_body_text_color_attribute = 0x00580C30; // type:func
+tagAct_123 = 0x00580C30; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (11 named entries nearby agree, 0 disagree); same instructions, 10 words as read_body_link_color_attribute (lobby 0x5FEC70); same calls get_tag_in_parameter; 4 neighbours in 
 // src: BEHAVIOUR tag handler of the document tags; the comment above it names the tag and the body does what it says
-read_body_link_color_attribute = 0x00580C60; // type:func
+tagAct_124 = 0x00580C60; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (8 named entries nearby agree, 0 disagree); same instructions, 13 words as start_form_with_attributes_tag (lobby 0x5FECC0); same calls lay_out_text_and_end_nonempty_line; 4 neighbours in the same
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
-start_form_with_attributes_tag = 0x00580CB0; // type:func
+tagAct_133 = 0x00580CB0; // type:func
 // src: MH1-SYM MH1 name table: same entry 'METHOD' beside the pointer in both games; function pointer list lines up with MH1's (10 named entries nearby agree, 0 disagree); same instructions, 10 words as read_form_action_attribute (
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
-read_form_action_attribute = 0x00580CF0; // type:func
+tagAct_130 = 0x00580CF0; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (11 named entries nearby agree, 0 disagree); code 97% alike
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
 read_form_method_attribute = 0x00580D20; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (9 named entries nearby agree, 0 disagree); same instructions, 16 words as read_input_type_attribute (lobby 0x5FEE00); same calls get_tag_in_parameter; 4 neighbours in t
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
-read_input_type_attribute = 0x00580DF0; // type:func
+tagAct_141 = 0x00580DF0; // type:func
 // src: MH1-SYM MH1 name table: same entry 'VALUE' beside the pointer in both games; function pointer list lines up with MH1's (9 named entries nearby agree, 0 disagree); same instructions, 10 words as read_input_name_attribute (lo
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
-read_input_name_attribute = 0x00580E30; // type:func
+tagAct_142 = 0x00580E30; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (10 named entries nearby agree, 0 disagree); same instructions, 13 words as read_input_value_attribute (lobby 0x5FEE70); same calls get_tag_in_parameter; 4 neighbours in 
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
 read_input_value_attribute = 0x00580E60; // type:func
@@ -4851,28 +4955,28 @@ read_input_value_attribute = 0x00580E60; // type:func
 tagAct_140 = 0x00580F80; // type:func
 // src: MH1-SYM MH1 name table: same entry 'WIDTH' beside the pointer in both games; function pointer list lines up with MH1's (11 named entries nearby agree, 0 disagree); same instructions, 10 words as read_input_src_attribute (
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
-read_input_src_attribute = 0x00580FA0; // type:func
+tagAct_1401 = 0x00580FA0; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (11 named entries nearby agree, 0 disagree); same instructions, 13 words as read_input_width_attribute (lobby 0x5FEFE0); same calls get_numeric_parameter2,get_tag_in_par
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
-read_input_width_attribute = 0x00580FD0; // type:func
+tagAct_1402 = 0x00580FD0; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (10 named entries nearby agree, 0 disagree); same instructions, 13 words as read_input_height_attribute (lobby 0x5FF020); same calls get_numeric_parameter2,get_tag_in_par
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
-read_input_height_attribute = 0x00581010; // type:func
+tagAct_1403 = 0x00581010; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (10 named entries nearby agree, 0 disagree); same instructions, 13 words as read_input_alt_attribute (lobby 0x5FF060); same calls get_tag_in_parameter; 4 neighbours in
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
 read_input_alt_attribute = 0x00581050; // type:func
 // src: MH1-SYM MH1 name table: same entry 'SELECTED' beside the pointer in both games; function pointer list lines up with MH1's (10 named entries nearby agree, 0 disagree); same instructions, 10 words as read_option_value_attribute
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
-read_option_value_attribute = 0x00581170; // type:func
+tagAct_160 = 0x00581170; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (10 named entries nearby agree, 0 disagree); same instructions, 10 words as read_font_size_attribute (lobby 0x5FF5B0); same calls get_tag_in_parameter; 4 neighbours in 
 // src: BEHAVIOUR tag handler of the text tags; the comment above it names the tag; offsets checked against HtmlState
-read_font_size_attribute = 0x00581590; // type:func
+tagAct_192 = 0x00581590; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (10 named entries nearby agree, 0 disagree); same instructions, 10 words as read_select_name_attribute (lobby 0x5FF6B0); same calls get_tag_in_parameter; 4 neighbours in 
 // src: BEHAVIOUR tag handler of the form tags; the comment above it names the tag; offsets checked against HtmlState
-read_select_name_attribute = 0x00581690; // type:func
+tagAct_150 = 0x00581690; // type:func
 // src: MH1-SYM MH1 name table: same entry '<TITLE>' beside the pointer in both games; function pointer list lines up with MH1's (8 named entries nearby agree, 0 disagree); same instructions, 11 words as start_meta_tag (
 // src: BEHAVIOUR tag handler of the document tags; the comment above it names the tag and the body does what it says
-start_meta_tag = 0x00581720; // type:func
+tagAct_300 = 0x00581720; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (10 named entries nearby agree, 0 disagree); code 97% alike; name table: same entry 'CONTENT' beside the pointer in both games
 // src: BEHAVIOUR tag handler of the document tags; the comment above it names the tag and the body does what it says
 read_meta_http_equiv_attribute = 0x00581750; // type:func
@@ -4905,13 +5009,13 @@ read_table_height_attribute = 0x00582300; // type:func
 read_table_bgcolor_attribute = 0x00582350; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (6 named entries nearby agree, 0 disagree); same instructions, 10 words as read_table_background_attribute (lobby 0x600430); same calls get_tag_in_parameter; 4 neighbours in t
 // src: BEHAVIOUR tag handler of the table tags; the comment above it names the tag; offsets checked against HtmlState
-read_table_background_attribute = 0x00582410; // type:func
+tagAct_319 = 0x00582410; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (5 named entries nearby agree, 0 disagree); same instructions, 16 words as read_row_align_attribute (lobby 0x600A60); same calls get_tag_in_parameter; 4 neighbours in t
 // src: BEHAVIOUR tag handler of the table tags; the comment above it names the tag; offsets checked against HtmlState
-read_row_align_attribute = 0x00582A00; // type:func
+tagAct_321 = 0x00582A00; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (5 named entries nearby agree, 0 disagree); same instructions, 16 words as read_row_valign_attribute (lobby 0x600AA0); same calls get_tag_in_parameter; 4 neighbours in t
 // src: BEHAVIOUR tag handler of the table tags; the comment above it names the tag; offsets checked against HtmlState
-read_row_valign_attribute = 0x00582A40; // type:func
+tagAct_322 = 0x00582A40; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (6 named entries nearby agree, 0 disagree); code 88% alike; name table: same entry 'VALIGN' beside the pointer in both games
 // src: BEHAVIOUR tag handler of the table tags; the comment above it names the tag; offsets checked against HtmlState
 read_cell_align_attribute = 0x00583060; // type:func
@@ -4935,33 +5039,33 @@ read_cell_colspan_attribute = 0x00583270; // type:func
 read_cell_bgcolor_attribute = 0x005832E0; // type:func
 // src: MH1-SYM MH1 function pointer list lines up with MH1's (5 named entries nearby agree, 0 disagree); same instructions, 10 words as read_cell_background_attribute (lobby 0x601460); same calls get_tag_in_parameter; 4 neighbours in 
 // src: BEHAVIOUR tag handler of the table tags; the comment above it names the tag; offsets checked against HtmlState
-read_cell_background_attribute = 0x00583380; // type:func
+tagAct_3401 = 0x00583380; // type:func
 // src: BEHAVIOUR MH1 code pairs with ours and names it; the keyword table of the tr tag's vertical alignment
 tr_valign_dat = 0x005E2BD0;
 // src: BEHAVIOUR MH1 function pointer list lines up with MH1's (4 named entries nearby agree, 0 disagree); code 100% alike
 _cnet_RecvFromLbs_AnswerBillEstimate = 0x00556290; // type:func
 // src: BEHAVIOUR MH1 function pointer list lines up with MH1's (5 named entries nearby agree, 0 disagree); same instructions, 11 words as start_area_tag (lobby 0x5FE7A0); 4 neighbours in the same order
-start_area_tag = 0x00580890; // type:func
+tagAct_710 = 0x00580890; // type:func
 // src: BEHAVIOUR MH1 name table: same entry '</BODY>' beside the pointer in both games; code 98% alike, 27 words as add_apostrophe_entity (lobby 0x5FFF50); same calls tagoutprintf2; 3 neighbours in the same order
 add_apostrophe_entity = 0x00581F90; // type:func
 // src: BEHAVIOUR tag handler of the text tags; the comment above it names the tag; offsets checked against HtmlState
 end_heading_tag = 0x005802F0;  // type:func
 // src: BEHAVIOUR same code as the shared handler named in the row; File 2 had it under its address only
-end_html_tag = 0x0057FE60;  // type:func
+tagAct_040 = 0x0057FE60;  // type:func
 // src: BEHAVIOUR same code as the shared handler named in the row; File 2 had it under its address only
-end_line_tag = 0x0057FE80;  // type:func
+tagAct_047 = 0x0057FE80;  // type:func
 // src: BEHAVIOUR same code as the shared handler named in the row; File 2 had it under its address only
-start_input_tag = 0x00580DC0;  // type:func
+tagAct_034 = 0x00580DC0;  // type:func
 // src: BEHAVIOUR same code as the shared handler named in the row; File 2 had it under its address only
-end_option_tag = 0x005811C0;  // type:func
+tagAct_202 = 0x005811C0;  // type:func
 // src: BEHAVIOUR same code as the shared handler named in the row; File 2 had it under its address only
-start_select_with_attributes_tag = 0x00581650;  // type:func
+tagAct_037 = 0x00581650;  // type:func
 // src: BEHAVIOUR same code as the shared handler named in the row; File 2 had it under its address only
 start_row_tag = 0x005828E0;  // type:func
 // src: BEHAVIOUR same code as the shared handler named in the row; File 2 had it under its address only
 start_cell_tag = 0x00582E20;  // type:func
 // src: BEHAVIOUR same code as the shared handler named in the row; File 2 had it under its address only
-end_font_tag = 0x005815E0;  // type:func
+tagAct_033 = 0x005815E0;  // type:func
 // src: BEHAVIOUR browser step: the comment above it and its body say what the step waits for and does
 wait_for_cancel_then_quit_one = 0x00562F70;  // type:func
 // src: BEHAVIOUR browser step: the comment above it and its body say what the step waits for and does
@@ -4976,4 +5080,119 @@ input_type_dat = 0x005E2B60;
 Lobby_WaitThenStartOnline = 0x005940A0; // type:func
 // src: BEHAVIOUR File 2's twin of File 1's Lobby_RunScrollBar (applied in File 1): the same code, 0x005B8CF0 in netwk (review-58)
 Lobby_RunScrollBar = 0x005B8CF0; // type:func
-send_match_data_to_members = 0x005ADF40; // type:func
+Room_SendMatchData = 0x005ADF40; // type:func
+BcImageBuf = 0x0024B330;
+D_003226C0 = 0x0032FE00;
+D_005E1A50 = 0x005E0970;
+Dialog_PageStep = 0x00566190; // type:func guess
+Dialog_RunStep = 0x00566160; // type:func
+// src: BEHAVIOUR its body is empty; the message and browser dialog drawing calls it between draws (read-names)
+Font_DoNothing = 0x001B7090; // type:func
+Font_EndText = 0x001B70A0; // type:func
+// src: BEHAVIOUR does nothing in the retail game; yn_set_halftype's only call, and the text lines call it with 1 before they draw (read-names2)
+Font_SetHalfType = 0x001B7080; // type:func
+Font_SetSlotColours = 0x001B7070; // type:func
+// src: MH2 Form_Submit (mh2-decomp src/lobby/page_input.c, CC0): Page_Click, which matches as MH2's port, calls it where MH2's calls Form_Submit (a form's submit button or picture)
+Form_Submit = 0x0056C7A0; // type:func
+// src: MH2 Link_Follow (mh2-decomp src/lobby/page_input.c, CC0): Page_Click, which matches as MH2's port, calls it where MH2's calls Link_Follow (follows a link or a picture map)
+Link_Follow = 0x0056BBF0; // type:func
+Page_Click = 0x0056A2F0; // type:func guess
+Page_Navigate = 0x00568230; // type:func guess
+ParseArg = 0x0024B34C;
+ParseRet = 0x0024B348;
+// src: MH2 Select_ListClick (mh2-decomp src/lobby/page_input.c, CC0): Page_Click, which matches as MH2's port, calls it where MH2's calls Select_ListClick (a click on the open drop-down list)
+Select_ListClick = 0x0056AF50; // type:func
+bs_end_type = 0x0024B390;
+gAnchorMark = 0x005F1B08;
+gBrowserAccount = 0x0024B364;
+gBrowserKeepAccount = 0x0024AEF8;
+gBrowserLeaving = 0x0024B38C;
+gBrowserState = 0x0024B35C;
+gBrowserSub = 0x0024B360;
+gBrowserWork = 0x0024B358;
+gCtrlCur = 0x003136E8;
+gDlgQuestion = 0x0024B344;
+gLinkArgSeparator = 0x005F1A08;
+gLinkBackToMenu = 0x005F1AF0;
+gLinkExit = 0x005F19F8;
+gLinkGameMenu = 0x005F1AB0;
+gLinkNewReguNg = 0x005F1A90;
+gLinkRegistCheck = 0x005F1A50;
+gLinkTerms = 0x005F1A10;
+gOptionsFontLoaded = 0x003137CB;
+gPageCancelLink = 0x005F1970;
+gPageFocusBackKey = 0x005F1990;
+gQueryAnd = 0x005F1B20;
+gQueryEquals = 0x005F1B18;
+gQueryMark = 0x005F1B10;
+gSchemeFile = 0x005F1B28;
+gSchemeHttp = 0x005F1B30;
+gSchemeHttps = 0x005F1B38;
+gUrlFieldName = 0x005F1B48;
+lpSKey = 0x0024B314;
+D_0023B7E0 = 0x0024AA08;
+D_0036397C = 0x003650FC;
+D_005DE1F8 = 0x005DCD98;
+D_005DE258 = 0x005DCDF8;
+D_005DE25C = 0x005DCDFC;
+D_005DE260 = 0x005DCE00;
+D_005E6A88 = 0x005E55D8;
+D_005E9AB0 = 0x005E8500;
+D_005F7F88 = 0x005F6BC8;
+D_005F7F90 = 0x005F6BD0;
+D_0062E74E = 0x0062E322;
+// src: BEHAVIOUR resets the area fade to idle and clears the full-screen fade (clear_fullscreen_fade) (blind reading round 3)
+Fade_ResetAll = 0x001BBAB0; // type:func
+FriendPage_StepDelete = 0x005CC360; // type:func guess
+// src: BEHAVIOUR geom.c: the heading (0x10000 a turn) from a to b in the x-z plane
+Geom_HeadingTo = 0x00349ED0; // type:func
+InetDNAS2ConnectGetError = 0x006AF080; // type:func
+InetDNAS2ConnectInstall = 0x006AF0A0; // type:func
+InetDNAS2ConnectNetStart = 0x006AF090; // type:func
+Materials_Clear = 0x001B0F40; // type:func guess
+MemberList_DrawTexts = 0x005AFB20; // type:func guess
+NetMenu_EraseLogin = 0x0058B1F0; // type:func guess
+NodeBlocks_Reset = 0x001B0EC0; // type:func guess
+PlayRecord_FillPage = 0x005B05D0; // type:func guess
+PlazaMenu_StepChoose = 0x005A5EC0; // type:func guess
+Prim_ScrollSprite = 0x00594900; // type:func guess
+QuickEntry_MakeRoom = 0x005D2140; // type:func guess
+RoomListMenu_RunF2 = 0x005AD3A0; // type:func guess
+RoomSummary_DrawTexts = 0x005ABC60; // type:func guess
+// src: TWIN File 2's SaveScreen_Run (blind reading round 2)
+SaveScreen_RunF2 = 0x001C2E20; // type:func
+func_001C1A40 = 0x001C1A40;
+func_006AF1D0 = 0x006AF1D0; // type:func
+func_00822DD0 = 0x007D4F80;
+gClampedTime = 0x0024B538;
+gConnErrorKind = 0x0032CEAF;
+gConnSocket = 0x0032BE54;
+gCtrlRepeat = 0x003136F8;
+gLobbyRecvGot = 0x0024B4C0;
+gLobbyRecvHdrDone = 0x0024B4CC;
+gLobbyRecvPart = 0x0024B4C8;
+gLobbyRecvSize = 0x0024B4C4;
+gLobbyTcpStatus = 0x0032BE74;
+gMainLoadBuffer = 0x00313828;
+gMenuPadHeld = 0x003135F8;
+gMenuPadRepeat = 0x00313608;
+gNetDhcpBuf = 0x0024AE40;
+gNetDnsReq = 0x0024AE98;
+gNetFadeRunning = 0x0024B39C;
+gNetSettingsStep = 0x0024B4DC;
+gNetSettingsWork = 0x0024B4D0;
+gScreenWorkMem = 0x00313814;
+gSessionTime = 0x0024B53C;
+get_result_text_line = 0x007D4FF0; // type:func
+// src: MH1 symbols, next after sk_yn_kigou_func (mh1-xbox hk/hk_nm.c line 1253, the same drawing of the typed line)
+kbd_disp_input = 0x005A2680; // type:func
+keep_mmbb_id = 0x006728A0;
+keep_mmbb_password = 0x00672890;
+ms_net_patch_set = 0x0058C250; // type:func
+gMenuPad = 0x003135F0;
+// src: TWIN File 2's copy of File 1's Card_SetUpScreen (blind reading round 2)
+Card_SetUpScreenF2 = 0x001C2A50; // type:func
+num_tbl = 0x0024A9F4;
+gMcsPeakQueueSize = 0x0024AE1C;
+gMcsSendPeaks = 0x00325940;
+

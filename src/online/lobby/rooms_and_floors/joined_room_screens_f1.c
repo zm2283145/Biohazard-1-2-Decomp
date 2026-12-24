@@ -12,7 +12,7 @@
 /* The room list's menu (4 entries when the room list has a fourth, else 3): joining checks the room has a free place,
    "turn" swaps the member and detail views and the cancel button jumps to the back entry.
    File 1 only. */
-void func_005B2380(NetFrontWork *w) {
+void RoomListMenu_Run(NetFrontWork *w) {
     NetListedView *l = (NetListedView *)w;
     s32 n;
 
@@ -44,7 +44,7 @@ void func_005B2380(NetFrontWork *w) {
                 w->step4 ^= 1;
                 l->unk8D8 = l->choice;
                 w->unk962 = 0;
-                memcpy((void *)(D_003065F4[0] + BY_GAME(US_F1(0xDD740, 0xDD6C0), 0xC9180)), l->rec[l->cur].info, 0xD0);
+                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(US_F1(0xDD740, 0xDD6C0), 0xC9180)), l->rec[l->cur].info, 0xD0);
                 memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
                 break;
             }
@@ -73,7 +73,7 @@ void func_005B2380(NetFrontWork *w) {
                 w->step3 = 0;
                 w->step4 ^= 1;
                 l->unk8D8 = l->choice;
-                memcpy((void *)(D_003065F4[0] + BY_GAME(US_F1(0xDD740, 0xDD6C0), 0xC9180)), l->rec[l->cur].info, 0xD0);
+                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(US_F1(0xDD740, 0xDD6C0), 0xC9180)), l->rec[l->cur].info, 0xD0);
                 memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
                 break;
             }
@@ -104,13 +104,13 @@ void init_joined_room_frontend_plain(void) {
 }
 
 void dispatch_handoff_phases(u8 *);
-void send_match_data_to_members(NetFrontWork *);
+void Room_SendMatchData(NetFrontWork *);
 
 /* Runs the hand-over screen the front end's second byte names: 0 its phases, 1 the member page, 2 the user search; then
-   send_match_data_to_members when its timer is set. Does nothing while func_00542890 says so.
+   Room_SendMatchData when its timer is set. Does nothing while FrontEnd_HandleRequests says so.
    File 1 only. */
 void dispatch_handoff_frontend(u8 *w) {
-    if (func_00542890(w) == 0) {
+    if (FrontEnd_HandleRequests(w) == 0) {
         switch (*(s8 *)(w + 1)) {
         case 0:
             dispatch_handoff_phases(w);
@@ -123,7 +123,7 @@ void dispatch_handoff_frontend(u8 *w) {
             break;
         }
         if (*(s16 *)(w + 0x43A) != 0) {
-            send_match_data_to_members((NetFrontWork *)w);
+            Room_SendMatchData((NetFrontWork *)w);
         }
     }
 }
@@ -132,19 +132,19 @@ void func_005B2B70();
 void func_005B31B0();
 void func_005B3B30();
 
-/* Runs the hand-over phase the front end's step byte names: 0 func_005B2AD0, 1 func_005B2B70, 2 func_005B2C10,
+/* Runs the hand-over phase the front end's step byte names: 0 Room_RequestTiming, 1 func_005B2B70, 2 Room_FillOwnRecord,
    3 func_005B31B0, 4 func_005B3B30.
    File 1 only. */
 void dispatch_handoff_phases(u8 *o) {
     switch (*(s8 *)(o + 0xe)) {
     case 0:
-        func_005B2AD0(o);
+        Room_RequestTiming(o);
         break;
     case 1:
         func_005B2B70(o);
         break;
     case 2:
-        func_005B2C10(o);
+        Room_FillOwnRecord(o);
         break;
     case 3:
         func_005B31B0(o);
@@ -156,17 +156,17 @@ void dispatch_handoff_phases(u8 *o) {
 }
 
 void handle_room_member_names_answer();
-void func_0055ED40(void (*)());
-void func_0055EC20(void (*)());
+void Annex_RequestMemberList(void (*)());
+void Annex_RequestPlayerCount(void (*)());
 
-/* Asks the server for two lists (func_0055ED40 and func_0055EC20), waits for the answers and moves on.
+/* Asks the server for two lists (Annex_RequestMemberList and Annex_RequestPlayerCount), waits for the answers and moves on.
    File 1 only. */
 void func_005B2B70(s8 *w) {
     switch (w[0xF]) {
     case 0:
         start_request_timeout();
-        func_0055ED40(handle_room_member_names_answer);
-        func_0055EC20(func_005B4390);
+        Annex_RequestMemberList(handle_room_member_names_answer);
+        Annex_RequestPlayerCount(AnnexCount_OnResult);
         w[0xF]++;
         break;
     case 1:
@@ -179,45 +179,45 @@ void func_005B2B70(s8 *w) {
     }
 }
 
-s32 func_005B3900(s32 i, s32 dir);
+s32 RoomSlot_FindNextListed(s32 i, s32 dir);
 
 /* Steps the shown member with the page buttons through the listed members; returns 1 when the member shown changed or
    is not the one picked.
    File 1 only. */
-s32 func_005B39B0(NetListedView *w) {
+s32 MemberView_Step(NetListedView *w) {
     s32 moved = 0;
     s8 cur;
     s32 i;
 
     if (input_pressed(0x800) != 0) {
         cur = w->cur;
-        i = (u8)func_005B3900(cur, 0);
+        i = (u8)RoomSlot_FindNextListed(cur, 0);
         if ((u8)cur != i) {
             w->cur = i;
             moved = 1;
             request_bank12_sound_by_event(0);
         } else if (w->rec[w->cur].name[0] == 0) {
-            w->cur = func_005B3900(w->cur, 0);
+            w->cur = RoomSlot_FindNextListed(w->cur, 0);
             moved = 1;
         } else if (strcmp(w->picked.name, w->rec[w->cur].name) != 0) {
             moved = 1;
         }
     } else if (input_pressed(0x400) != 0) {
         cur = w->cur;
-        i = (u8)func_005B3900(cur, 1);
+        i = (u8)RoomSlot_FindNextListed(cur, 1);
         if ((u8)cur != i) {
             w->cur = i;
             moved = 1;
             request_bank12_sound_by_event(0);
         } else if (w->rec[w->cur].name[0] == 0) {
-            w->cur = func_005B3900(w->cur, 1);
+            w->cur = RoomSlot_FindNextListed(w->cur, 1);
             moved = 1;
         } else if (strcmp(w->picked.name, w->rec[w->cur].name) != 0) {
             moved = 1;
         }
     }
     if (w->picked.name[0] == 0) {
-        w->cur = func_005B3900(w->cur, 0);
+        w->cur = RoomSlot_FindNextListed(w->cur, 0);
     }
     w->unk448 = w->cur;
     return moved;
@@ -253,10 +253,10 @@ void build_joined_room_summary(NetFrontWork *w) {
     menu->drawn = 1;
     if (w->unk94E != 0) {
         menu->pic = 0x51;
-        func_0054F080(9, 2, &l->choice);
+        Caption_Spawn(9, 2, &l->choice);
     } else {
         menu->pic = 0x52;
-        func_0054F080(0xA, 2, &l->choice);
+        Caption_Spawn(0xA, 2, &l->choice);
     }
     menu->unk30 = 1;
     if (w->unk94E != 0) {
@@ -275,7 +275,7 @@ void build_joined_room_summary(NetFrontWork *w) {
     o->pic = 0x35;
     o->unk30 = 0;
     o->unk34 = -0x1A;
-    o->task = (void *)func_005B5330;
+    o->task = (void *)Widget_PickPicture;
     o->unk3 = 0;
     o = (NetWidget *)allocate_first_free_overlay_callback();
     if (o == NULL) {
@@ -337,10 +337,10 @@ void build_joined_room_detail_panels_and_menu(NetFrontWork *w) {
     menu->drawn = 1;
     if (w->unk94E != 0) {
         menu->pic = 0x51;
-        func_0054F080(7, 2, &l->choice);
+        Caption_Spawn(7, 2, &l->choice);
     } else {
         menu->pic = 0x52;
-        func_0054F080(8, 2, &l->choice);
+        Caption_Spawn(8, 2, &l->choice);
     }
     menu->unk30 = 1;
     if (w->unk94E != 0) {
@@ -370,7 +370,7 @@ void build_joined_room_detail_panels_and_menu(NetFrontWork *w) {
 
 /* The match details page: its text, the two panels and the 3 entry menu.
    File 1 only. */
-void func_005B4EB0(NetFrontWork *w) {
+void MatchDetails_Build(NetFrontWork *w) {
     NetListedView *l = (NetListedView *)w;
     NetWidget *o;
     NetWidget *menu;
@@ -414,7 +414,7 @@ void func_005B4EB0(NetFrontWork *w) {
     menu->inUse = 1;
     menu->drawn = 1;
     menu->pic = 0x52;
-    func_0054F080(0xD, 2, &l->choice);
+    Caption_Spawn(0xD, 2, &l->choice);
     menu->unk30 = 1;
     l->choice = 0;
     spawn_menu_widgets_from_table(0x1C, 0, (u8 *)&l->choice, 3);
@@ -434,7 +434,7 @@ void func_005B4EB0(NetFrontWork *w) {
    of the room detail page.
    File 1 only. */
 void select_preview_icon(s8 *w) {
-    NetMiniData *info = (NetMiniData *)(D_003065F4[0] + BY_GAME(US_F1(0xDD740, 0xDD6C0), 0xC9180));
+    NetMiniData *info = (NetMiniData *)(gScreenWorkMem[0] + BY_GAME(US_F1(0xDD740, 0xDD6C0), 0xC9180));
     s32 kind;
     s32 side;
     s16 x;
@@ -519,7 +519,7 @@ void func_005B6540(u8 *w) {
     if (w[2] != 0) {
         *(u16 *)(w + 0x24) |= 0x200;
         *(s16 *)(w + 0x3C) = D_0023B7F0;
-        count = D_0062EBAA[0];
+        count = gMemberLineCount[0];
         length = (s32)(160.0f * (count < 10 ? 1.0f : 9.0f / count));
         over = count - 9;
         if (over <= 0) {

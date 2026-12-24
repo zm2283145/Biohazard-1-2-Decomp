@@ -5,7 +5,7 @@
 #include "capcom/version.h"
 #include "capcom/types_4.h"
 #include "capcom/pl.h"
-#include "capcom/game_3.h"
+#include "netwk_ext_decls.h"
 #include "vu0.h"
 
 extern u8 *cw;                 /* client work (D_6DD7E0, 0xBF40 bytes): u8 accessed by offset */

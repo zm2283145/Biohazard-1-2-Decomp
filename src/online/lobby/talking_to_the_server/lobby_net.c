@@ -2,9 +2,9 @@
 /* NETWK.BIN: the lobby client's callbacks, request slots and message helpers, with Monster Hunter 2's types: the
  * game registers a callback per event (cnLBS_Set_CallBackNoticeEvent), a request books a slot
  * (__cnetSub_Set_BgProcess) and its answer runs the slot's callback. Also the request to leave the annex
- * (cnLBS_Read_CurrentPlace, under a name that does not fit it yet). Start at __cnetSub_Set_BgProcess.
+ * (Annex_RequestExit, under a name that does not fit it yet). Start at __cnetSub_Set_BgProcess.
  *
- * From Monster Hunter 2's decomp (mh2-decomp, CC0): src/lobby/lobby_net.c, and cnLBS_Read_CurrentPlace from its
+ * From Monster Hunter 2's decomp (mh2-decomp, CC0): src/lobby/lobby_net.c, and Annex_RequestExit from its
  * src/lobby/net_level1_users_reply.c. */
 #define LobbyMsg_GetU16 GetRecvData16
 #define LobbyMsg_GetU32 GetRecvData32
@@ -346,9 +346,9 @@ void LobbyPkt_PutBytes(LobbyPkt *pkt, void *src, u16 n) {
 }
 
 #define gLobbyCmdFlag lbs_category_tbl
-#define gLobbyCmdHandler D_005E1540
+#define gLobbyCmdHandler gLobbyCmdHandler
 #define gLobbyCmdHi lbs_command_tbl_h
-#define gLobbyCmdKind D_005E1340
+#define gLobbyCmdKind gLobbyCmdKind
 #define gLobbyCmdLo lbs_command_tbl_l
 #define gLobbyNet CnetSys_w
 #include "capcom/lobby_net.h"
@@ -547,13 +547,13 @@ s32 LobbyReq_LobbyLeave(void (*onReply)(NetMsg, NetMsg *)) {
     return -1;
 }
 
-/* cnLBS_Read_CurrentPlace: lobby server request, read current place.
+/* Annex_RequestExit: lobby server request, read current place.
    Leaves the annex (message 0x6211); onReply gets the server's answer. Returns the request's slot, -1 if none is
    free. The name is MH1's for a function of the same shape that asks something else; the right name waits for the
    callers' owner.
    Both games. */
 // src: MH2 0x00705130
-s32 cnLBS_Read_CurrentPlace(void (*onReply)(NetMsg, NetMsg *)) {
+s32 Annex_RequestExit(void (*onReply)(NetMsg, NetMsg *)) {
     s32 i;
 
     i = __cnetSub_Set_BgProcess(1, NULL, onReply);

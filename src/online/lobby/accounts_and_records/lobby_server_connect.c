@@ -21,26 +21,26 @@ s32 receive_lobby_packet(s32 sock, u8 *hdr, u8 *data, u32 max) {
     s32 n;
     s32 r;
 
-    if (CpInetTcpGetStatus(sock, D_0031E834) < 0) {
+    if (CpInetTcpGetStatus(sock, gLobbyTcpStatus) < 0) {
         return -1;
     }
-    if (D_0031E834[0] != 4) {
+    if (gLobbyTcpStatus[0] != 4) {
         return -1;
     }
-    if (D_0023C214 == 0 && D_0031E83A[0] >= 0xCU) {
+    if (gLobbyRecvHdrDone == 0 && D_0031E83A[0] >= 0xCU) {
         if (CpInetTcpRecv(sock, hdr, 0xC) != 0xC) {
             return -1;
         }
-        D_0023C214 = 1;
-        D_0023C20C = (u16)(hdr[4] << 8);
-        D_0023C20C += hdr[5];
-        D_0023C20C = (u16)D_0023C20C;
+        gLobbyRecvHdrDone = 1;
+        gLobbyRecvSize = (u16)(hdr[4] << 8);
+        gLobbyRecvSize += hdr[5];
+        gLobbyRecvSize = (u16)gLobbyRecvSize;
         D_0031E83A[0] -= 0xC;
-        D_0023C208 = 0;
+        gLobbyRecvGot = 0;
     }
-    if (D_0023C214 != 0) {
-        got = D_0023C208;
-        n = D_0023C20C - got;
+    if (gLobbyRecvHdrDone != 0) {
+        got = gLobbyRecvGot;
+        n = gLobbyRecvSize - got;
         if (n == 0) {
             LobbyRecv_Reset();
             return 1;
@@ -56,15 +56,15 @@ s32 receive_lobby_packet(s32 sock, u8 *hdr, u8 *data, u32 max) {
             if (r < 0) {
                 return -1;
             }
-            D_0023C208 += r;
-            if (D_0023C20C == D_0023C208) {
+            gLobbyRecvGot += r;
+            if (gLobbyRecvSize == gLobbyRecvGot) {
                 LobbyRecv_Reset();
                 return 1;
             }
-            if (D_0023C208 == max) {
-                D_0023C208 = 0;
-                D_0023C20C -= max;
-                return ++D_0023C210;
+            if (gLobbyRecvGot == max) {
+                gLobbyRecvGot = 0;
+                gLobbyRecvSize -= max;
+                return ++gLobbyRecvPart;
             }
         }
     }
@@ -98,7 +98,7 @@ s32 poll_lobby_connect(void) {
 s32 InetDnsGetIPAddress();
 s32 connect_ps2(u32, u16, s32);
 #ifdef VERSION_F2
-extern u8 D_008B90AC[], D_0068BA70[];
+extern u8 D_008B90AC[], gAccountList[];
 #endif
 
 /* Connects to the lobby server of the chosen account: reads the account's "host:port" text, looks the host up, opens
@@ -121,7 +121,7 @@ s32 LobbyServer_Connect(s32 unused) {
             if (strncmp((char *)D_008B8EE0, gAccountTexts + i * 0x101 + 0x603, 0xC) == 0) {
                 strncpy((char *)D_006A7C90, gAccountTexts + i * 0x62 + 0x22F, 0x40);
 #ifdef VERSION_F2
-                memcpy(D_008B90AC, D_0068BA70 + i * 0x104 + 0xD, 0x40);
+                memcpy(D_008B90AC, gAccountList + i * 0x104 + 0xD, 0x40);
 #endif
                 break;
             }
@@ -154,7 +154,7 @@ s32 LobbyServer_Connect(s32 unused) {
             D_0023C206 = 0;
             return -1;
         }
-        if ((D_0031E814[0] = connect_ps2(addr, (u16)(((D_0023C1D4 << 8) & 0xFF00) | ((D_0023C1D4 >> 8) & 0xFF)), 0)) < 0) {
+        if ((gConnSocket[0] = connect_ps2(addr, (u16)(((D_0023C1D4 << 8) & 0xFF00) | ((D_0023C1D4 >> 8) & 0xFF)), 0)) < 0) {
             return -1;
         }
         D_0023C204 = 0;
@@ -168,18 +168,18 @@ s32 LobbyServer_Connect(s32 unused) {
         D_0023C202 = 0x3C;
         D_0023C204++;
         if (D_0023C204 > 0x14) {
-            CpInetTcpAbort(D_0031E814[0]);
-            CpInetTcpDelete(D_0031E814);
+            CpInetTcpAbort(gConnSocket[0]);
+            CpInetTcpDelete(gConnSocket);
             D_0023C202 = 0;
             D_0023C204 = 0;
             return -1;
         }
-        if (CpInetTcpGetStatus(D_0031E814[0], D_0031E834) < 0) {
-            CpInetTcpAbort(D_0031E814[0]);
-            CpInetTcpDelete(D_0031E814);
+        if (CpInetTcpGetStatus(gConnSocket[0], gLobbyTcpStatus) < 0) {
+            CpInetTcpAbort(gConnSocket[0]);
+            CpInetTcpDelete(gConnSocket);
             return -1;
         }
-        if (D_0031E834[0] != 4) {
+        if (gLobbyTcpStatus[0] != 4) {
             return -2;
         }
         D_0023C202 = 0;
@@ -202,8 +202,8 @@ void LobbyConnect_StepStart(void) {
     gInetRetry.a++;
     gInetRetry.b = 0;
     gInetRetry.c = 0;
-    CpInetTcpAbort(D_0031E814[0]);
-    CpInetTcpDelete(D_0031E814);
+    CpInetTcpAbort(gConnSocket[0]);
+    CpInetTcpDelete(gConnSocket);
 }
 
 void cnLBS_Get_GameServerAddress(u32 *, u16 *);
@@ -225,7 +225,7 @@ void LobbyConnect_StepOpenSocket(void) {
             gInetRetry.c = 0;
         } else {
             cnLBS_Get_GameServerAddress(&addr, &port);
-            if ((D_0031E814[0] = connect_ps2(addr, port, 0)) < 0) {
+            if ((gConnSocket[0] = connect_ps2(addr, port, 0)) < 0) {
                 gInetRetry.b = 0x12C;
             } else {
                 gInetRetry.a++;
@@ -243,8 +243,8 @@ void LobbyToMcsInitSocket(s32);
    Both games. */
 void LobbyConnect_StepStartMessages(void) {
     gInetRetry.a++;
-    LobbyToMcsInit(D_0062EB90[0], D_0023C0B4, D_0062E752);
-    LobbyToMcsInitSocket(D_0031E814[0]);
+    LobbyToMcsInit(gNetFrontVars.playerCount, D_0023C0B4, D_0062E752);
+    LobbyToMcsInitSocket(gConnSocket[0]);
     gInetRetry.b = 0x708;
 }
 
@@ -269,7 +269,7 @@ void LobbyConnect_StepAnswerChallenge(void) {
         D_31F843[0] = 5;
         return;
     }
-    switch (receive_lobby_packet(D_0031E814[0], recv_header, recv_work, 0x600)) {
+    switch (receive_lobby_packet(gConnSocket[0], recv_header, recv_work, 0x600)) {
     case 1:
     default:
         break;
@@ -292,7 +292,7 @@ void LobbyConnect_StepAnswerChallenge(void) {
         memcpy(out, send_work.head, 0xC);
         memcpy(out + 0xC, send_work.body, send_work.len);
         size = send_work.len + 0xC;
-        if (CpInetTcpSend(D_0031E814[0], out, size) != size) {
+        if (CpInetTcpSend(gConnSocket[0], out, size) != size) {
             gInetRetry.a = 0x63;
             D_31F843[0] = 5;
         } else {
@@ -321,7 +321,7 @@ void init_lobby_avatar_workspace(void);
 void register_unique_render_callback_up(void (*)(void));
 void draw_overlay_pool_and_avatars(void);
 void Lobby_InitKeyboard(void);
-void func_00540240(void);
+void Lobby_LoadFontAndDictionary(void);
 
 /* Connection failed (step 99): sets the lobby's avatars, widgets and keyboard up again and returns the account screens
    to their first state.
@@ -334,8 +334,8 @@ void LobbyConnect_StepFailed(void) {
     clear_overlay_callback_pool();
     register_unique_render_callback_up(draw_overlay_pool_and_avatars);
     Lobby_InitKeyboard();
-    func_00540240();
-    func_005BC9E0();
+    Lobby_LoadFontAndDictionary();
+    AccountScreens_Restart();
 }
 
 void LobbyConnect_StepStart(void);
@@ -385,14 +385,14 @@ void func_005BBD90(void) {
     if (--gInetRetry.b <= 0) {
         gInetRetry.a--;
         gInetRetry.b = 0xA;
-        CpInetTcpAbort(D_0031E814[0]);
-        CpInetTcpDelete(D_0031E814);
-    } else if (CpInetTcpGetStatus(D_0031E814[0], D_0031E834) < 0) {
+        CpInetTcpAbort(gConnSocket[0]);
+        CpInetTcpDelete(gConnSocket);
+    } else if (CpInetTcpGetStatus(gConnSocket[0], gLobbyTcpStatus) < 0) {
         gInetRetry.a--;
         gInetRetry.b += 0xA;
-        CpInetTcpAbort(D_0031E814[0]);
-        CpInetTcpDelete(D_0031E814);
-    } else if (D_0031E834[0] == 4) {
+        CpInetTcpAbort(gConnSocket[0]);
+        CpInetTcpDelete(gConnSocket);
+    } else if (gLobbyTcpStatus[0] == 4) {
         gInetRetry.b = 0;
         gInetRetry.c = 0;
         gInetRetry.a++;

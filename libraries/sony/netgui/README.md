@@ -29,7 +29,7 @@ Built into the main executable, NETWK.BIN. A file whose name ends in `_f1` or `_
 | [func_002DA938.c](func_002DA938.c) | Both games | `sceNetcnfifFreeWorkarea` |
 | [func_002DAAE8.c](func_002DAAE8.c) | Both games | `func_002DAAE8` |
 | [func_002DAC08.c](func_002DAC08.c) | Both games | `func_002DAC08` |
-| [func_002DAC60_f1.c](func_002DAC60_f1.c) | File 1 only |  |
+| [func_002DAC60.c](func_002DAC60.c) | Both games | `sceNetcnfifDataInit` |
 | [func_002DACD8.c](func_002DACD8.c) | Both games | `func_002DACD8` |
 | [func_002DAFD0.c](func_002DAFD0.c) | Both games | `func_002DAFD0` |
 | [func_002DB028.c](func_002DB028.c) | Both games | `func_002DB028` |

@@ -26,7 +26,7 @@
    after the rows shown, slot 5 the row above the chosen one. The line follows the list's chosen row and scale (the
    part 0 does the drawing, the others only follow). It draws the record's profile name, its rank, the character and,
    by the screen's view, the points (view 2) or the time. A row with no record is handed to func_005C0490.
-   File 1 only. */
+   File 1 JP/US only. */
 void Lobby_RunRankingLine(NetWidget *w) {
     char buf[RANK_TEXT_SIZE];
     char *nm;
@@ -186,51 +186,27 @@ void Lobby_RunRankingLine(NetWidget *w) {
     }
 }
 
-/* A record's three team members, for one of the team list's two views (NetRankRow's team). */
-typedef struct {
-    u8 state[3];                    /* 0 none, 1 the first word, else the second (D_005DE2E8, D_005DE2EC) */
-    u8 chara[3];                    /* the character each played */
-    char id[3][8];                  /* each one's ID */
-    char name[3][17];               /* each one's handle name */
-} NetRankTeam;
-
-typedef struct {
-    u8 unk0[0x20];
-    NetRankTeam team[2];            /* 0x20: the points view's team, then the time view's */
-} NetRankTeamRow;
-
-extern s16 D_23B820[2];             /* the widest a line's part gets (main's data) */
-extern s16 D_23B828[2];             /* each part's x */
-extern s16 D_005E9FB0[][3];         /* where each slot's parts sit when the list is not scaled */
-extern char D_005FAB30[];           /* "OUT OF" */
-extern char D_005FAB38[];           /* "RANKING" */
-extern char D_005FAB40[];           /* "HN:%s" */
-extern char D_005FAB48[];           /* "ID:%s" */
-void func_005C0E70();
-
-#define TEAM_ROWS 48                /* the team list's records follow the first 48 records of the ranking list */
-#define TROW(i) (&v->row[TEAM_ROWS])[i]
-#define TEAM(i, k) (((NetRankTeamRow *)&TROW(i))->team[k])
-
-/* Widget task: one line of the team ranking list, by slot, as Lobby_RunRankingLine: the record's profile name, its
-   rank (or OUT OF RANKING), the character, the flag word and the points (view 3) or the time; then each of the
-   team's three members with its flag word, character, handle name and ID. A row with no record is handed to
-   func_005C0E70.
-   File 1 only. */
-#ifdef NON_MATCHING /* 621 against 605 words: the record offset (i * 196) is worked out again for the rank and value, and the registers differ */
+#pragma push
+/* match: built at optimisation level 4, as Lobby_RunRankingLine above is the same at 3 and 4. */
+#pragma optimization_level 4
+/* Widget task: one line of the full ranking list, by slot as Lobby_RunRankingLine. It draws the record's profile
+   name, its rank (or OUT OF RANKING), the character, the points (view 3) or the time, and under them up to three
+   other players: a word by their state, their character, "HN:" with the handle and "ID:" with the id. A row with
+   no record is handed to func_005C0E70.
+   File 1 JP/US only. */
 void func_005C04F0(NetWidget *w) {
-    char buf[RANK_TEXT_SIZE];
+    s32 value;
+    char buf[64];
     char *nm;
     s32 i;
-    s32 j;
-    s32 rank;
-    s32 value;
-    s32 chara;
+    s32 a;
     s16 x;
     s16 y;
-    s16 tx;
-    s16 ty;
-    NetRankTeamRow *tr;
+    s32 rank;
+    s32 chr;
+    s32 j;
+    NetRankRow *row;
+    u8 st;
     NetRankView *v = gNetFront;
 
     switch (w->step) {
@@ -252,33 +228,34 @@ void func_005C04F0(NetWidget *w) {
             w->y = (s16)(144.0f * ((f32)v->scale / 100.0f)) + D_005E9FB0[(u8)w->unk38][w->unk3];
             w->unk44 = v->scale;
         }
-        if (w->unk3 != RANK_PART_DRAWS) {
-            return;
+        if (w->unk3 != 0) {
+            break;
         }
-        if ((u8)w->unk38 == RANK_SLOT_ABOVE) {
+        if ((u8)w->unk38 == 5) {
+            if (v->choice - 1 < 0) {
+                break;
+            }
             i = v->choice - 1;
-            if (i < 0) {
-                return;
+        } else if ((u8)w->unk38 == 4) {
+            a = v->shown;
+            if (v->choice > v->total - a - 1) {
+                break;
             }
-        } else if ((u8)w->unk38 == RANK_SLOT_BELOW) {
-            if (v->choice > v->total - v->shown - 1) {
-                return;
-            }
-            i = v->choice + v->shown;
+            i = v->choice + a;
         } else {
             i = v->choice + (u8)w->unk38;
         }
         if (i >= v->total) {
-            return;
+            break;
         }
         if (v->view == 3) {
-            if (TROW(i).points == 0) {
-                func_005C0E70(&TROW(i), w, i);
-                return;
+            if (v->fullRow[i].points == 0) {
+                func_005C0E70(&v->fullRow[i], w, i, v->view);
+                break;
             }
-        } else if (TROW(i).flag == 0 && TROW(i).frames == 0) {
-            func_005C0E70(&TROW(i), w, i);
-            return;
+        } else if (v->fullRow[i].flag == 0 && v->fullRow[i].frames == 0) {
+            func_005C0E70(&v->fullRow[i], w, i, v->view);
+            break;
         }
         ui_draw_set_color(0);
         ui_draw_set_size(24);
@@ -288,19 +265,19 @@ void func_005C04F0(NetWidget *w) {
         if (nm != NULL) {
             draw_lobby_text(x, y, 0, nm);
         } else {
-            func_005C0E70(&TROW(i), w, i, v->view);
-            return;
+            func_005C0E70(&v->fullRow[i], w, i, v->view);
+            break;
         }
         ui_draw_set_color(10);
         ui_draw_set_size(24);
         if (v->view == 3) {
-            rank = TROW(i).pointsRank;
-            value = TROW(i).points;
-            chara = TROW(i).pointsChar;
+            rank = v->fullRow[i].pointsRank;
+            value = v->fullRow[i].points;
+            chr = v->fullRow[i].pointsChar;
         } else {
-            rank = TROW(i).timeRank;
-            value = TROW(i).frames;
-            chara = TROW(i).timeChar;
+            rank = v->fullRow[i].timeRank;
+            value = v->fullRow[i].frames;
+            chr = v->fullRow[i].timeChar;
         }
         if (rank != 0) {
             switch (rank) {
@@ -317,90 +294,91 @@ void func_005C04F0(NetWidget *w) {
                 sprintf(buf, gRankFormatOther, rank);
                 break;
             }
-            draw_lobby_text(x, y + 0x4D, 0, buf);
+            draw_lobby_text(x, y + 77, 0, buf);
         } else {
-            draw_lobby_text(x + 0x15, y + 0x2F, 0, D_005FAB30);
-            draw_lobby_text(x + 0x10, y + 0x4D, 0, D_005FAB38);
+            draw_lobby_text(x + 21, y + 47, 0, D_005FAB30);
+            draw_lobby_text(x + 16, y + 77, 0, D_005FAB38);
         }
         ui_draw_set_size(20);
         ui_draw_set_color(0);
-        if (chara >= RANK_CHAR_OTHER) {
-            nm = get_alternate_character_name(lookup_id_to_index(chara - RANK_CHAR_OTHER));
+        if (chr >= 8) {
+            nm = get_alternate_character_name(lookup_id_to_index(chr - 8));
             if (nm != NULL) {
-                draw_lobby_text(x + 0x90, y + 0x20, 0, nm);
+                draw_lobby_text(x + 144, y + 32, 0, nm);
             }
         } else {
-            draw_lobby_text(x + 0x90, y + 0x20, 0, get_scenario_name(chara));
+            draw_lobby_text(x + 144, y + 32, 0, get_scenario_name(chr));
         }
-        if (TROW(i).flag != 0) {
-            draw_lobby_text(x + 0xF4, y + 0x20, 0, *D_005DE2E8[0]);
+        if (v->fullRow[i].flag != 0) {
+            draw_lobby_text(x + 244, y + 32, 0, *D_005DE2E8[0]);
         } else {
-            draw_lobby_text(x + 0xF4, y + 0x20, 0, *D_005DE2EC[0]);
+            draw_lobby_text(x + 244, y + 32, 0, *D_005DE2EC[0]);
         }
         if (v->view == 3) {
             sprintf(buf, gPointsFormat, value);
         } else {
-            sprintf(buf, gTimeFormat, (s16)(value / (FRAMES_PER_SECOND * 3600)),
-                    (s16)(value / (FRAMES_PER_SECOND * 60) % 60), (s16)(value / FRAMES_PER_SECOND % 60));
+            sprintf(buf, gTimeFormat, (s16)(value / 108000), (s16)(value / 1800 % 60), (s16)(value / 30 % 60));
         }
-        draw_lobby_text(x + 0x18A, y + 0x20, 0, buf);
-        ty = y + 0x40;
-        tr = (NetRankTeamRow *)&TROW(i);
+        draw_lobby_text(x + 394, y + 32, 0, buf);
+        row = &v->fullRow[i];
+        y += 64;
         ui_draw_set_size(16);
-        tx = x + 0x90;
-        for (j = 0; j < 3; j++) {
+        x += 144;
+        for (j = 0; j < RANK_MATES; j++) {
             if (v->view == 3) {
-                if (tr->team[0].state[j] == 0) {
+                st = row->pointsMates.state[j];
+                if (!st) {
                     ui_draw_set_color(0);
                     continue;
                 }
-                if (tr->team[0].state[j] == 1) {
+                if (st == 1) {
                     ui_draw_set_color(0);
-                    draw_lobby_text(tx + 0x5A, ty, 0, *D_005DE2E8[0]);
+                    draw_lobby_text(x + 90, y, 0, *D_005DE2E8[0]);
                 } else {
                     ui_draw_set_color(7);
-                    draw_lobby_text(tx + 0x5A, ty, 0, *D_005DE2EC[0]);
+                    draw_lobby_text(x + 90, y, 0, *D_005DE2EC[0]);
                 }
-                if (tr->team[0].chara[j] >= RANK_CHAR_OTHER) {
-                    nm = get_alternate_character_name(lookup_id_to_index(tr->team[0].chara[j] - RANK_CHAR_OTHER));
+                if (row->pointsMates.character[j] >= 8) {
+                    nm = get_alternate_character_name(lookup_id_to_index(row->pointsMates.character[j] - 8));
                     if (nm != NULL) {
-                        draw_lobby_text(tx, ty, 0, nm);
+                        draw_lobby_text(x, y, 0, nm);
                     }
                 } else {
-                    draw_lobby_text(tx, ty, 0, get_scenario_name(tr->team[0].chara[j]));
+                    draw_lobby_text(x, y, 0, get_scenario_name(row->pointsMates.character[j]));
                 }
-                sprintf(buf, D_005FAB40, tr->team[0].name[j]);
-                draw_lobby_text(tx + 0x96, ty, 0, buf);
-                sprintf(buf, D_005FAB48, tr->team[0].id[j]);
-                draw_lobby_text(tx + 0x12C, ty, 0, buf);
+                sprintf(buf, D_005FAB40, row->pointsMates.handle[j]);
+                draw_lobby_text(x + 150, y, 0, buf);
+                sprintf(buf, D_005FAB48, row->pointsMates.id[j]);
+                draw_lobby_text(x + 300, y, 0, buf);
             } else {
-                if (tr->team[1].state[j] == 0) {
+                st = row->timeMates.state[j];
+                if (!st) {
                     ui_draw_set_color(0);
                     continue;
                 }
-                if (tr->team[1].state[j] == 1) {
+                if (st == 1) {
                     ui_draw_set_color(0);
-                    draw_lobby_text(tx + 0x5A, ty, 0, *D_005DE2E8[0]);
+                    draw_lobby_text(x + 90, y, 0, *D_005DE2E8[0]);
                 } else {
                     ui_draw_set_color(7);
-                    draw_lobby_text(tx + 0x5A, ty, 0, *D_005DE2EC[0]);
+                    draw_lobby_text(x + 90, y, 0, *D_005DE2EC[0]);
                 }
-                if (tr->team[1].chara[j] >= RANK_CHAR_OTHER) {
-                    nm = get_alternate_character_name(lookup_id_to_index(tr->team[1].chara[j] - RANK_CHAR_OTHER));
+                if (row->timeMates.character[j] >= 8) {
+                    nm = get_alternate_character_name(lookup_id_to_index(row->timeMates.character[j] - 8));
                     if (nm != NULL) {
-                        draw_lobby_text(tx, ty, 0, nm);
+                        draw_lobby_text(x, y, 0, nm);
                     }
                 } else {
-                    draw_lobby_text(tx, ty, 0, get_scenario_name(tr->team[1].chara[j]));
+                    draw_lobby_text(x, y, 0, get_scenario_name(row->timeMates.character[j]));
                 }
-                sprintf(buf, D_005FAB40, tr->team[1].name[j]);
-                draw_lobby_text(tx + 0x96, ty, 0, buf);
-                sprintf(buf, D_005FAB48, tr->team[1].id[j]);
-                draw_lobby_text(tx + 0x12C, ty, 0, buf);
+                sprintf(buf, D_005FAB40, row->timeMates.handle[j]);
+                draw_lobby_text(x + 150, y, 0, buf);
+                sprintf(buf, D_005FAB48, row->timeMates.id[j]);
+                draw_lobby_text(x + 300, y, 0, buf);
             }
-            ty += 0x12;
+            y += 18;
         }
         break;
     }
 }
-#endif
+#pragma pop

@@ -17,7 +17,7 @@
    File 1 only. */
 /* match: static in the same file, so its callers keep the step pointer in a1 across the call. */
 static s8 get_member_lookup_async_result_byte() {
-    return D_0062F1D7[0];
+    return gMemberRequestResult[0];
 }
 
 void FriendData_CopyToTemp(void);
@@ -248,12 +248,12 @@ void func_005B7970(s8 *w, s8 *p) {
         }
         break;
     case 2:
-        if (input_pressed(0x40004) != 0 || D_0062DCEA[0] == 'P' || (D_0062DCEA[0] == '+' && (D_0062DCEB[0] & 0x22) != 0)) {
+        if (input_pressed(0x40004) != 0 || gNetUsbKey[0] == 'P' || (gNetUsbKey[0] == '+' && (gNetUsbMods[0] & 0x22) != 0)) {
             if (w[0x43C] != 0) {
                 request_bank12_sound_by_event(0);
             }
             w[0x43C] = 0;
-        } else if (input_pressed(0x80008) != 0 || D_0062DCEA[0] == 'O' || D_0062DCEA[0] == '+') {
+        } else if (input_pressed(0x80008) != 0 || gNetUsbKey[0] == 'O' || gNetUsbKey[0] == '+') {
             if (w[0x43C] == 0) {
                 request_bank12_sound_by_event(0);
             }
@@ -731,7 +731,7 @@ void validate_found_member_room(NetFrontWork *w, RoomEnterStep *s) {
             start_request_timeout();
             w->awaitedRequest = 0x13;
             NET_ROOMS_STEP(w);
-            func_0055B020(func_005B8890);
+            Room_RequestLeave(func_005B8890);
         }
         break;
     case 6:
@@ -808,7 +808,7 @@ s32 UserSearch_IsIdLengthValid(u8 *o) {
 }
 
 void func_005B89C0(NET_RES_T);
-void func_0055F540(char *, char *, void (*)(NET_RES_T));
+void Mail_RequestSend(char *, char *, void (*)(NET_RES_T));
 
 /* Sends the typed message to the typed member ID (request 0x1C) and waits for the answer.
    File 1 only. */
@@ -818,7 +818,7 @@ void UserSearch_SendMessage(NetFrontWork *w) {
     w->unkFA7 = 0;
     start_request_timeout();
     w->awaitedRequest = 0x1C;
-    func_0055F540(w->unkF0A, w->unkF26, func_005B89C0);
+    Mail_RequestSend(w->unkF0A, w->unkF26, func_005B89C0);
 }
 
 /* Answer to the send message request: records success or failure and, on failure, the server's message.
@@ -830,9 +830,9 @@ void func_005B89C0(NET_RES(res)) {
         gNetFrontStep[0] = 1;
         gNetFrontStep2[0] = 0;
         if (res.val == 0) {
-            D_0062F1D7[0] = 2;
+            gMemberRequestResult[0] = 2;
         } else {
-            D_0062F1D7[0] = 1;
+            gMemberRequestResult[0] = 1;
             cnLBS_Get_ServerMessage(gNetFrontServerMessage);
         }
     }
@@ -866,11 +866,11 @@ void func_005B8AA0(NET_RES(res)) {
         gNetFrontStep[0] = 1;
         gNetFrontStep2[0] = 0;
         if (res.val == 0) {
-            D_0062F1D7[0] = 2;
+            gMemberRequestResult[0] = 2;
             cnLBS_Get_SerchUserPlace(D_0062F1D8, D_0062F1DA, D_0062F1DC, D_0062F1DF);
             cnLBS_Get_SerchUserPlaceMessage(D_0062F1E0);
         } else {
-            D_0062F1D7[0] = 1;
+            gMemberRequestResult[0] = 1;
             cnLBS_Get_ServerMessage(gNetFrontServerMessage);
         }
     }
@@ -903,12 +903,12 @@ void func_005B8BC0(NET_RES(res)) {
         gNetFrontStep[0] = 1;
         gNetFrontStep2[0] = 0;
         if (res.val == 0) {
-            D_0062F1D7[0] = 2;
+            gMemberRequestResult[0] = 2;
             ClassInfo_by39[0] = D_0062F1D8[0];
             gLobbyArea[0] = D_0062F1DA[0];
             gLobbyFloor[0] = D_0062F1DC[0];
         } else {
-            D_0062F1D7[0] = 1;
+            gMemberRequestResult[0] = 1;
             cnLBS_Get_ServerMessage(gNetFrontServerMessage);
         }
     }

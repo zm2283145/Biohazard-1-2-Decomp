@@ -20,7 +20,7 @@ Built into NETHTTP.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 | [evp/](evp) | EVP: one interface to the ciphers and digests | 7 |
 | [hmac/](hmac) | HMAC message authentication | 0 |
 | [lhash/](lhash) | Hash tables | 0 |
-| [md5/](md5) | MD5 digests | 2 |
+| [md5/](md5) | MD5 digests | 5 |
 | [objects/](objects) | Object identifiers and their names | 1 |
 | [pem/](pem) | PEM: keys and certificates as text | 0 |
 | [rc2/](rc2) | RC2 encryption | 0 |

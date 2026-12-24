@@ -15,7 +15,7 @@ typedef struct {
     u32 base;                       /* where it goes */
 } NetPiece;
 
-/* A view of the files at D_00687718 from the start of the lobby work. */
+/* A view of the files at gDlFiles from the start of the lobby work. */
 typedef struct {
     u8 unk0[BY_GAME(0x3C068, 0x3676C)];
     NetPiece piece[1];

@@ -11,7 +11,7 @@ Built into NETHTTP.BIN, NETDNAS.BIN. A file whose name ends in `_f1` or `_f2` is
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [copy_in_netdnas/](copy_in_netdnas) | The copy of this library that is built into NETDNAS.BIN | 82 |
-| [crypto/](crypto) | SSL-C's cryptography: the extra data slots here, and a folder for each other part | 47 |
+| [crypto/](crypto) | SSL-C's cryptography: the extra data slots here, and a folder for each other part | 50 |
 | [ssl/](ssl) | The SSL and TLS protocol: contexts, connections, handshakes | 16 |
 
 ## Files here
@@ -24,7 +24,7 @@ Built into NETHTTP.BIN, NETDNAS.BIN. A file whose name ends in `_f1` or `_f2` is
 | [SSL_EVP_PKEY_new.c](SSL_EVP_PKEY_new.c) | Both games | `SSL_EVP_PKEY_reference_inc`, `SSL_EVP_PKEY_assign` |
 | [SSL_SESSION_get_master_key_length.c](SSL_SESSION_get_master_key_length.c) | Both games | `SSL_SESSION_get_master_key_length`, `EVP_MD_block_size`, `EVP_MD_pkey_type`, `SSL_SESSION_get_peer_certificate`, `EVP_MD_size` |
 | [SSL_get_rbio.c](SSL_get_rbio.c) | Both games | `SSL_get_rbio`, `SSL_get_wbio` |
-| [bio_scefd.c](bio_scefd.c) | Both games | `scefd_gets` |
+| [bio_scefd.c](bio_scefd.c) | Both games | `scefd_ctrl`, `scefd_gets` |
 | [bio_set.c](bio_set.c) | Both games | `BIO_set` |
 | [bn_access.c](bn_access.c) | Both games | `BN_value_one` |
 | [bn_mod_word.c](bn_mod_word.c) | Both games | `BN_mod_word` |

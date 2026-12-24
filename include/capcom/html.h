@@ -136,7 +136,7 @@ typedef char HtmlKeyword_size_check[(sizeof(HtmlKeyword) == HTML_KEYWORD_SIZE) ?
  * MOUSE to CHOICE_MV turn the page style bits on or off in bit order
  * (PAGE_STYLE_POINTER ... PAGE_STYLE_NO_MSG_ICON); "KEY=ON" sets a bit. */
 enum GameStyleKeyword {
-    GAME_STYLE_EXIT = 0,        /* EXIT=..:n: the exit number (BrowserWork.exitArgs) */
+    GAME_STYLE_EXIT = 0,        /* EXIT=..:n: the exit number (NetBrowserWork.exitArgs) */
     GAME_STYLE_MOUSE = 1,
     GAME_STYLE_SCROLL = 2,      /* also the scroll setting after a ':' */
     GAME_STYLE_TITLE = 3,
@@ -545,12 +545,12 @@ extern PngState gPng;
 
 void restart_html_parse(void);
 void Html_DecodeEntities(char *str);
-s32 Html_TagIgnore(u8 **cur, u8 *text);
+s32 tagAct_000(u8 **cur, u8 *text);
 
 s32 Html_AttrTdBackground(u8 **cur, u8 *text);
 s32 Html_TagEndTd(u8 **cur, u8 *text);
-void set_font_widths(u8 bold);
-void lower_page_bottom(HtmlPen *pen);
+void DispFontSize(u8 bold);
+void set_MAX_Y_SIZE(HtmlPen *pen);
 void get_tag_in_parameter(u8 **cur, char *buf, s32 size);
 void Html_ReadAttrKeyword(u8 **cur, char *buf, s32 size);
 void get_tag_in_parameter3(u8 **cur, char *buf, s32 size);
@@ -585,9 +585,9 @@ s32 Layout_Text(u8 *text, HtmlLine **linePtr);
 void Layout_FlushRun(HtmlLine *line);
 void Layout_EndLine(HtmlLine **linePtr);
 void tagoutprintf2(u8 *text);
-void lay_out_text(u8 *text);
-void lay_out_text_and_end_line(u8 *text); /* Layout_FlushBreak */
-void lay_out_text_and_end_nonempty_line(u8 *text);
+void tagoutprintf3(u8 *text);
+void tagoutprintf4(u8 *text); /* Layout_FlushBreak */
+void tagoutprintf6(u8 *text);
 void Html_ClearInputAttrs(void);
 void font_data_clear(void);
 void Html_PushFont(void);
@@ -611,7 +611,7 @@ s32 chack_TableTagClose(u8 **cur, u8 *text, u8 kind);
 s32 Layout_BeforeClose(u8 **cur, u8 *text, u8 kind);
 s32 Html_CloseTables(u8 **cur, u8 *text); /* Html_CloseTables */
 u16 Layout_MeasureColumns(HtmlCell *row, s32 measure);
-void draw_cell_box_from_stack(HtmlCell *cell);
+void Disp_TABLE_Line(HtmlCell *cell);
 void Layout_DrawCellBox(HtmlCell *cell);
 u8 *Layout_CellSkipSpaces(u8 *text);
 void Layout_CellRule(s32 center);
@@ -684,7 +684,7 @@ s32 Html_AttrImgWidth(u8 **cur, u8 *text);
 s32 Html_AttrImgHeight(u8 **cur, u8 *text);
 s32 Html_AttrImgAlt(u8 **cur, u8 *text);
 s32 Html_AttrImgUsemap(u8 **cur, u8 *text);
-s32 Html_TagImgEnd(u8 **cur, u8 *text);
+s32 tagAct_103(u8 **cur, u8 *text);
 s32 Html_AttrMapName(u8 **cur, u8 *text);
 s32 Html_TagEndMap(u8 **cur, u8 *text);
 s32 Html_TagArea(u8 **cur, u8 *text);
@@ -699,7 +699,7 @@ s32 Html_AttrInputValue(u8 **cur, u8 *text);
 s32 Html_AttrInputSize(u8 **cur, u8 *text);
 s32 Html_AttrInputMaxlength(u8 **cur, u8 *text);
 s32 read_input_checked_attribute(u8 **cur, u8 *text);
-s32 Html_TagInputEnd(u8 **cur, u8 *text);
+s32 tagAct_140(u8 **cur, u8 *text);
 s32 Html_AttrInputSrc(u8 **cur, u8 *text);
 s32 Html_AttrInputWidth(u8 **cur, u8 *text);
 s32 Html_AttrInputHeight(u8 **cur, u8 *text);
@@ -712,7 +712,7 @@ s32 Html_TagEndOption(u8 **cur, u8 *text);
 s32 Html_TagA(u8 **cur, u8 *text);
 s32 Html_AttrAHref(u8 **cur, u8 *text);
 s32 Html_AttrAName(u8 **cur, u8 *text);
-s32 Html_TagAEnd(u8 **cur, u8 *text);
+s32 tagAct_170(u8 **cur, u8 *text);
 s32 end_link_tag(u8 **cur, u8 *text);
 s32 Html_TagHr(u8 **cur, u8 *text);
 s32 Html_TagHrAttrs(u8 **cur, u8 *text);
@@ -724,7 +724,7 @@ s32 start_font_with_attributes_tag(u8 **cur, u8 *text);
 s32 Html_AttrFontColor(u8 **cur, u8 *text);
 s32 Html_AttrFontSize(u8 **cur, u8 *text);
 s32 Html_TagFontEnd(u8 **cur, u8 *text);
-s32 end_font_tag(u8 **cur, u8 *text);
+s32 tagAct_033(u8 **cur, u8 *text);
 s32 Html_TagSelect(u8 **cur, u8 *text);
 s32 Html_TagSelectAttrs(u8 **cur, u8 *text);
 s32 Html_AttrSelectName(u8 **cur, u8 *text);

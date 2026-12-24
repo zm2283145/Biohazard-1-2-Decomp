@@ -17,15 +17,15 @@ extern F2DlRow f2_D_005FF660[];
 extern s32 D_003065F4[];
 s32 cnLBS_Get_FileDownloadInfo();
 int memcpy();           /* declared this way: the original loads the source before the length */
-extern s32 D_006294A2[];
-s32 func_0055EC90(s32 *);
+extern s32 gAnnexPlayerCount[];
+s32 Cnet_GetAnnexPlayerCount(s32 *);
 extern s32 D_0064C69E[];
 void func_00557670(void);
 extern u16 D_0064C6DC[], D_0064C6DE[], D_00638E5C[];
 extern u8 D_0064C6E0[];
 void func_00557770(void);
 extern u8 D_0064C4E8[];
-s32 func_00556C90();
+s32 Lbs_AnswerMatchRecord();
 extern u8 D_0064C608[], D_0064C60A[];
 extern u16 D_0064C696[], D_0064C69A[];
 extern s8 D_0064C69C[];
@@ -85,10 +85,10 @@ void Download_TakeFiles(NetResult res) {
     }
 }
 
-/* Copies a halfword of the lobby work to D_006294A2.
+/* Copies a halfword of the lobby work to gAnnexPlayerCount.
    File 2 only. */
 void copy_lobby_halfword(void) {
-    func_0055EC90(D_006294A2);
+    Cnet_GetAnnexPlayerCount(gAnnexPlayerCount);
 }
 
 /* Reads the connection pair from the reply, sends it back and asks for the next step.
@@ -139,7 +139,7 @@ void func_005565B0(void) {
    File 2 only. */
 void Lbs_SendMatchRecord(void) {
     if (D_0064C4E8[0] != 0) {
-        func_00556C90();
+        Lbs_AnswerMatchRecord();
     }
 }
 
@@ -226,7 +226,7 @@ void Notice_Read(void) {
 
 /* Gives the first value of the last server notice.
    File 2 only. */
-void func_00557750(s32 *out) {
+void ServerNotice_GetFirst(s32 *out) {
     *out = D_00671A20[0];
 }
 
@@ -245,7 +245,7 @@ void Lbs_RecvServerMsg(void) {
 
 /* Records the result of a send request.
    File 2 only. */
-void func_005587F0(void *request, s8 result) {
+void Request_SetResult(void *request, s8 result) {
     FIELD(request, s8, 0xC) = result;
 }
 
@@ -372,7 +372,7 @@ void func_0055C230(void) {
 
 /* Reads an id and then n values from the reply.
    File 2 only. */
-void f2_func_0055E350(u16 n, u16 *id, u16 *vals) {
+void Reply_ReadIdAndValues(u16 n, u16 *id, u16 *vals) {
     int r = GetRecvData16(id, recv_work);
     s32 i;
 

@@ -4,6 +4,7 @@
 #include "common.h"
 #include "capcom/types_4.h"
 #include "aq_shop.h"
+#include "online_game_session_decls.h"
 
 /* the AQ session's state at gAqState (aq_msg.c's AQSTATE), as far as these functions reach it */
 typedef struct { u8 pad0[0x28]; s32 unk28; u8 pad2C[0x14]; s32 unk40; } AQState;
@@ -443,9 +444,346 @@ void copy_record_label_one_line(char *dst, s32 id) {
     }
 }
 
+extern char D_00824BE0[];
+extern char D_00824BF8[];
+extern char D_00824C08[];
+extern char D_00824C10[];
+extern char D_00824C30[];
+extern char D_00824C50[];
+extern char D_00824C70[];
+extern char D_00824C90[];
+extern char D_00824CB0[];
+extern char D_00824CD0[];
+extern char D_00824D00[];
+extern char D_00824D20[];
+extern char D_00824D30[];
+extern char D_00824D50[];
+extern char D_00824D70[];
+extern char D_00824D90[];
+extern char D_00824DB0[];
+extern char D_00824DC8[];
+extern char D_00824DE0[];
+extern char D_00824E00[];
+extern char D_00824E20[];
+extern char D_00824E40[];
+extern char D_00824E60[];
+extern char D_00824E80[];
+extern char D_00824EA0[];
+extern char D_00824EC0[];
+extern char D_00824EF0[];
+extern char D_00824F10[];
+extern char D_00824F40[];
+extern char D_00824F60[];
+extern char D_00824F90[];
+extern char D_00824FC0[];
+extern char D_00824FE0[];
+extern char D_00825000[];
+extern char D_00825020[];
+extern char D_00825050[];
+extern char D_00825080[];
+extern char D_008250A0[];
+extern char D_008250C0[];
+extern char D_008250E0[];
+extern char D_00825110[];
+extern char D_00825130[];
+extern char D_00825160[];
+extern char D_00825180[];
+extern char D_008251A0[];
+extern char D_008251C0[];
+extern char D_008251E0[];
+extern char D_00825210[];
+extern char D_00825230[];
+extern char D_00825240[];
+extern char D_00825260[];
+extern char D_00825280[];
+extern char D_008252A0[];
+extern char D_008252C0[];
+extern char D_008252E0[];
+extern char D_00825300[];
+extern char D_00825320[];
+char *func_599D00(s32 id);
+char *get_default_character_name_unchecked(s32 id);
+s32 MatchPlayer_IsCoded(u8 id);
+
+#ifndef VERSION_F2   /* File 2 has its own (stubs_f2.c) */
+/* Writes the three lines of text of result record r: the time (hours, at most 99, and minutes) and what happened,
+   by its id, with the names and map label it carries. Ids 12 and 13 and unknown ones write nothing.
+   File 1 JP/US only. */
+void Result_FormatRecordLines(AQRESULT *r, char *line1, char *line2, char *line3) {
+    char label[64];
+    u16 h;
+    u16 min;
+    u32 t = r->time;
+
+    h = t / 108000;
+    t -= h * 108000;
+    if (h > 99) {
+        h = 99;
+    }
+    min = t / 1800;
+    switch (r->id) {
+    case 1:
+        sprintf(line1, D_00824BE0, h, min, func_599D00(r->who));
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 2:
+        sprintf(line1, D_00824BE0, h, min, func_599D00(r->who));
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 3:
+        sprintf(line1, D_00824C10, h, min, func_599D00(r->who));
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 4:
+        sprintf(line1, D_00824C30, h, min, func_599D00(r->who));
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 5:
+        if (MatchPlayer_IsCoded((u8)r->who) != 0) {
+            sprintf(line1, D_00824C50, h, min);
+        } else {
+            sprintf(line1, D_00824C70, h, min, get_default_character_name_unchecked(r->who));
+        }
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 6:
+        if (MatchPlayer_IsCoded((u8)r->who) != 0) {
+            sprintf(line1, D_00824C90, h, min);
+        } else {
+            sprintf(line1, D_00824CB0, h, min, get_default_character_name_unchecked(r->who));
+        }
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 7:
+        if (MatchPlayer_IsCoded((u8)r->who) != 0) {
+            sprintf(line1, D_00824CD0, h, min);
+        } else {
+            sprintf(line1, D_00824D00, h, min, get_default_character_name_unchecked(r->who));
+        }
+        sprintf(line2, D_00824D20);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 8:
+        sprintf(line1, D_00824D30, h, min);
+        if (MatchPlayer_IsCoded((u8)r->who) != 0) {
+            sprintf(line2, D_00824D50);
+        } else {
+            sprintf(line2, D_00824D70, get_default_character_name_unchecked(r->who));
+        }
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 9:
+        if (MatchPlayer_IsCoded((u8)r->who) != 0) {
+            sprintf(line1, D_00824D90, h, min);
+        } else {
+            sprintf(line1, D_00824DB0, h, min, get_default_character_name_unchecked(r->who));
+        }
+        sprintf(line2, D_00824D20);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 10:
+        sprintf(line1, D_00824DC8, h, min, func_599D00(r->who));
+        if (MatchPlayer_IsCoded(r->other) != 0) {
+            sprintf(line2, D_00824DE0);
+        } else {
+            sprintf(line2, D_00824E00, get_default_character_name_unchecked(r->other));
+        }
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 11:
+        sprintf(line1, D_00824DC8, h, min, func_599D00(r->who));
+        if (MatchPlayer_IsCoded(r->other) != 0) {
+            sprintf(line2, D_00824E20);
+        } else {
+            sprintf(line2, D_00824E40, get_default_character_name_unchecked(r->other));
+        }
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 14:
+        sprintf(line1, D_00824E60, h, min);
+        if (MatchPlayer_IsCoded((u8)r->who) != 0) {
+            sprintf(line2, D_00824D50);
+        } else {
+            sprintf(line2, D_00824D70, get_default_character_name_unchecked(r->who));
+        }
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 15:
+        sprintf(line1, D_00824E80, h, min);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 16:
+        sprintf(line1, D_00824EA0, h, min);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 17:
+        sprintf(line1, D_00824EC0, h, min);
+        sprintf(line2, D_00824EF0);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 18:
+        sprintf(line1, D_00824F10, h, min);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 19:
+        sprintf(line1, D_00824F40, h, min, func_599D00(r->who));
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 20:
+        sprintf(line1, D_00824F60, h, min);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 21:
+        sprintf(line1, D_00824F90, h, min);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 22:
+        sprintf(line1, D_00824FC0, h, min);
+        sprintf(line2, D_00824FE0);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 23:
+        sprintf(line1, D_00824FC0, h, min);
+        sprintf(line2, D_00825000);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 24:
+        sprintf(line1, D_00824FC0, h, min);
+        sprintf(line2, D_00825020);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 25:
+        sprintf(line1, D_00825050, h, min);
+        sprintf(line2, D_00825080);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 26:
+        sprintf(line1, D_008250A0, h, min);
+        sprintf(line2, D_008250C0);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 27:
+        sprintf(line1, D_008250E0, h, min);
+        sprintf(line2, D_00825110);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 28:
+        sprintf(line1, D_00825130, h, min);
+        sprintf(line2, D_00825160);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 29:
+        sprintf(line1, D_00825180, h, min);
+        sprintf(line2, D_008251A0);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 30:
+        sprintf(line1, D_00825180, h, min);
+        sprintf(line2, D_008251C0);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 31:
+        if (MatchPlayer_IsCoded((u8)r->who) != 0) {
+            sprintf(line1, D_008251E0, h, min);
+        } else {
+            sprintf(line1, D_00825210, h, min, get_default_character_name_unchecked(r->who));
+        }
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 32:
+        sprintf(line1, D_00824DC8, h, min, func_599D00(r->who));
+        sprintf(line2, D_00825230);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 33:
+        sprintf(line1, D_00825240, h, min);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 34:
+        sprintf(line1, D_00825260, h, min);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 35:
+        sprintf(line1, D_00825280, h, min);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 36:
+        sprintf(line1, D_008252A0, h, min);
+        sprintf(line2, D_008252C0);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line3, D_00824BF8, label);
+        break;
+    case 37:
+        if (MatchPlayer_IsCoded((u8)r->who) != 0) {
+            sprintf(line1, D_008252E0, h, min);
+        } else {
+            sprintf(line1, D_00825300, h, min, get_default_character_name_unchecked(r->who));
+        }
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+        break;
+    case 38:
+        sprintf(line1, D_00825320, h, min);
+        copy_record_label_one_line(label, r->label);
+        sprintf(line2, D_00824BF8, label);
+        sprintf(line3, D_00824C08);
+    }
+}
+#endif
+
 /* 1 if the shop slot (of 4) whose id byte is id is in use and coded.
    File 1 only. */
-s32 is_lb_shop_entry_ready(u8 id) {
+s32 MatchPlayer_IsCoded(u8 id) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -462,7 +800,7 @@ s32 is_lb_shop_entry_ready(u8 id) {
 /* Fills shop slot id (0 to 3): marks it used, with state 1, its code, the name and the 0x14 bytes after it. Its id
    byte is the code, or, with `coded` set, the byte D_00358F00 lists for code - 1.
    Both games. */
-void func_00823FF0(int id, int code, int coded, void *name, void *second) {
+void MatchPlayer_Set(int id, int code, int coded, void *name, void *second) {
     s32 n = (s8)id;
     u16 i;
     AQSHOPSLOT *e;
@@ -496,7 +834,7 @@ void func_00823FF0(int id, int code, int coded, void *name, void *second) {
 
 /* Copies shop slot id's code and coded bytes, its name and the 0x10 bytes after it out; returns its flag.
    Both games. */
-s32 read_shop_slot(s8 id, s8 *a, s8 *b, void *name, void *second) {
+s32 MatchPlayer_Get(s8 id, s8 *a, s8 *b, void *name, void *second) {
     *a = lbShop[id].code;
     *b = lbShop[id].coded;
     memcpy(name, lbShop[id].name, 8);
@@ -506,7 +844,7 @@ s32 read_shop_slot(s8 id, s8 *a, s8 *b, void *name, void *second) {
 
 /* Finds the shop slot (of 4) in use by id and copies its name and 0x10 bytes out; 0 when there is none.
    File 1 only. */
-s32 copy_shop_slot_data_by_id(s8 id, void *a, void *b) {
+s32 MatchPlayer_GetNames(s8 id, void *a, void *b) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -521,7 +859,7 @@ s32 copy_shop_slot_data_by_id(s8 id, void *a, void *b) {
 
 /* Writes the state of the in-use shop slot (of 4) whose id byte is id.
    File 1 only. */
-void set_shop_slot_state_by_id(s32 kind, s32 id) {
+void MatchPlayer_SetState(s32 kind, s32 id) {
     s32 i;
     s8 k = kind;
     s32 want = (u8)id;
@@ -535,7 +873,7 @@ void set_shop_slot_state_by_id(s32 kind, s32 id) {
 
 /* The state of the in-use shop slot whose id byte is id, or 0 when there is none.
    File 1 only. */
-s32 get_shop_slot_state_by_id(s8 id) {
+s32 MatchPlayer_GetState(s8 id) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -596,7 +934,7 @@ s32 lookup_session_name(const char *name, const char *second) {
 
 /* Sets the flag of the shop slot (of 4) whose id byte is id.
    Both games. */
-void set_shop_slot_flag(s32 id) {
+void MatchPlayer_SetFlag(s32 id) {
     s32 i;
 
     for (i = 0; i < 4; i++) {

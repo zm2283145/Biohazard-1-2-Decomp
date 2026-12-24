@@ -74,7 +74,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `mflRegister` | Takes a block of the given size from the system heap, at the end of the used area (plmemRegister), and returns its handle |
 | `mflTemporaryUse` | Takes temporary memory from the system allocator |
 | `mflRetrieve` | Returns the address of a block in the system allocator |
-| `mflRelease` | Frees a block of the system allocator |
+| `mflRelease` |  |
 | `mflCompact` | Compacts the system heap and returns where its next block goes |
 
 Made by `tools/signs.py`.

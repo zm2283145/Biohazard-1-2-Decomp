@@ -50,7 +50,7 @@ void copy_track_node_transforms(DrawObjFull *o, u16 layer);
 void flSetMotionEx(void *anim, s32 id, u16 layer);
 void Anim_PoseLayer(void *anim, f32 frame, u16 layer); /* frame before layer: the order the call evaluates them in */
 void flCalcTransVelocity(f32 from, f32 to, f32 *out, AnimRoot *root);
-u8 blend_avatar_anim_track(DrawObjFull *o, u16 layer);
+u8 blend_actor_motion_track(DrawObjFull *o, u16 layer);
 void consume_model_root_translation_delta(DrawObjFull *o, ObjAnim *a);
 s8 flGetMotionSetLoopInfo(s32 motion, f32 *out);
 f32 flGetMotionSetTime(s32 motion);
@@ -60,7 +60,7 @@ f32 flGetMotionSetTime(s32 motion);
    cleared). The root's travel is scaled by 0xBA8 for the two character kinds, and the odd frame counts are not
    evened while 0x23BB98 is 1.
    File 1 only. */
-s32 bind_avatar_animation_track_and_prepare_root_blend(DrawObjFull *o, MotionSet *ms, s32 motion, u16 layer, f32 start, f32 blend) {
+s32 Avatar_StartMotionTrack(DrawObjFull *o, MotionSet *ms, s32 motion, u16 layer, f32 start, f32 blend) {
     ObjLayer *l = (ObjLayer *)((s32)o + ((u32)layer << 5) + 0x1E4);
     ObjAnim *a = *(ObjAnim **)o->model;
     f32 speed;
@@ -138,7 +138,7 @@ s32 bind_avatar_animation_track_and_prepare_root_blend(DrawObjFull *o, MotionSet
         }
         *(Vec3f *)&R(o)[3] = *(Vec3f *)&R(o)[0];
     }
-    blend_avatar_anim_track(o, layer);
+    blend_actor_motion_track(o, layer);
     l->unk4 = flGetMotionSetTime(id);
     l->unkC = flGetMotionSetLoopInfo(id, &l->unk8);
     if (l->unk8 < 0.0f) {

@@ -25,17 +25,17 @@ s32 connect_ps2(u32 addr, u16 port, s32 openArg) {
     LobbyRecv_Reset();
 }
 
-extern s32 D_0023C208;           /* bytes of the payload received */
-extern s32 D_0023C20C;          /* its size still to come */
-extern s8 D_0023C210;           /* the part's number, from 1 */
-extern s8 D_0023C214;        /* 1 once the header is in */
+extern s32 gLobbyRecvGot;           /* bytes of the payload received */
+extern s32 gLobbyRecvSize;          /* its size still to come */
+extern s8 gLobbyRecvPart;           /* the part's number, from 1 */
+extern s8 gLobbyRecvHdrDone;        /* 1 once the header is in */
 
 /* Clears the receive state: the next message starts with its header.
    Both games. */
 // src: MH2 0x007AF660
 void LobbyRecv_Reset(void) {
-    D_0023C208 = 0;
-    D_0023C20C = 0;
-    D_0023C210 = 1;
-    D_0023C214 = 0;
+    gLobbyRecvGot = 0;
+    gLobbyRecvSize = 0;
+    gLobbyRecvPart = 1;
+    gLobbyRecvHdrDone = 0;
 }

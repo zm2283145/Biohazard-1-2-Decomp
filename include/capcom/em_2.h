@@ -1134,7 +1134,7 @@ typedef struct Em {
     u8 unk01A[0x01B - 0x01A];
     u8 variant;                 /* 0x01B: the variant from the quest monster entry (QuestEm_Spawn): size row for Em_ComputeMaxHp and EmVespoid_Scales (Vespoid), row of EmKind1D_Variants (Drome kind 1D), Melynx 0xC/0x80, Hermitaur's shell (level % 3) */
     u8 unk01C[0x01E - 0x01C];
-    u8 ownTask;                 /* 0x01E: 0: the game overlay runs the monster (GmEm_Setup clears it; the scene loop calls GmEm_Task); 1: another runner does (Em_SetupKind, the lobby NPCs) (Player.ownTask, ObjHead.ownTask) */
+    u8 ownTask;                 /* 0x01E: 0: the game overlay runs the monster (GmEm_Setup clears it; the scene loop calls GmEm_Task); 1: another runner does (Em_SetupKind, the lobby NPCs) (Player.ownTask, ActorHead.ownTask) */
     u8 unk01F[0x020 - 0x01F];
     f32 rotMtx[4][4];           /* 0x020: rotation matrix built from rotX..rotZ (Mtx_FromAnglesYXZ) */
     f32 worldMtx[4][4];         /* 0x060: the world matrix: scale, rotation, position (Em_UpdateWorldMatrix, Em_Draw: Mtx_Copy into it); Vec_Rotate turns by it (EmTrader_JumpOut, Player_StateLedgeHang/15/1E/44); the effects typed Em keep a counter in its byte 1 (PlayerAttack_Update, BowgunShot_Fall) */
@@ -1205,7 +1205,7 @@ typedef struct Em {
     s16 noPushTimer;            /* 0x410: frames without body pushing: Field_PushApart skips the object while nonzero; counted down by Player_TickTimers; states set 5/2/10 */
     u8 hitIdNext;               /* 0x412: the next slot of hitIds, 0..15 (cleared by EmSlot_Alloc) */
     u8 unk413[0x414 - 0x413];
-    u8 hitPhase;                /* 0x414: as ObjHead.hitPhase (Player.hitPhase): the hit window; cleared by Obj_ClearHitMarks and at the set-up */
+    u8 hitPhase;                /* 0x414: as ActorHead.hitPhase (Player.hitPhase): the hit window; cleared by Obj_ClearHitMarks and at the set-up */
     u8 unk415[0x416 - 0x415];
     u8 unk416;                  /* 0x416 */
     u8 unk417;                  /* 0x417 */
@@ -1321,7 +1321,7 @@ typedef struct Em {
     u8 floorKind;               /* 0x660: the floor triangle under the monster (TriHdr): Em_GetFloorInfo and Em_GetFloorInfoEx take 0x660..0x663 as their info: kind (TriHdr.kind) */
     u8 floorArg;                /* 0x661: the floor triangle's sound argument (TriHdr.seArg; Player.floorArg goes with the voice sounds) */
     u16 floorAttr;              /* 0x662: the u16 at +2 of the floor triangle (TriHdr.attr, AREA_TRI_ATTR_*, Em_GetFloorInfo): EmScript_PickNoticedPlayerSameFloor and Op62 test 1..3, EmBlangonga_ScriptQuery 1, Em_RaisePlayerAreaTriggerLax nonzero without bit 0x8000; GmEm_ResetState sets 1 (Player +0x662: compared by EmScript_IfScriptPlayerFloorAttr) */
-    void *lightColors;          /* 0x664: as ObjHead.lightColors: the monster's own colours of lights 0 and 1 (Em_UpdateLightColors, for kind 9 and EM_KIND_MELYNX); NULL: the area's */
+    void *lightColors;          /* 0x664: as ActorHead.lightColors: the monster's own colours of lights 0 and 1 (Em_UpdateLightColors, for kind 9 and EM_KIND_MELYNX); NULL: the area's */
     u8 unk668;                  /* 0x668: at Player.mustCrouch's offset: Player_StateCrouchWalk/3D test it with the dodge button */
     u8 unk669[0x680 - 0x669];
     u16 area;                   /* 0x680: the area (map zone) the monster is in (gScene.unk014 is the current one). Capcom: my_stage_no (mhfo.dll's trace in EmScript_IfInArea) */

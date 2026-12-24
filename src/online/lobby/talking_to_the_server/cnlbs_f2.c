@@ -26,7 +26,7 @@ void func_0055F6D0(void) {
 /* File 2's own request to search for a player by their 6-byte id (0x6707); returns the packet's sequence number.
    File 2 only. */
 // src: MH1 0x005A2D50
-int func_0055F710(int user_id) {
+int UserSearch_RequestByIdF2(int user_id) {
     int cmd = SetSendCommand(&send_work, 0xe7) & 0xFFFF;
     SetSendStringData2(&send_work, user_id, MH2V(6, 0xC));
     SetSendCommandLen(&send_work);
@@ -47,7 +47,7 @@ void func_00557770(void) {
 
 /* Copies out the number of plazas (File 2's own copy).
    File 2 only. */
-s32 func_005592E0(u16 *count) {
+s32 Cnet_GetPlazaCountF2(u16 *count) {
     *count = CNET_F1(u16, 0x488C);
     return 0;
 }

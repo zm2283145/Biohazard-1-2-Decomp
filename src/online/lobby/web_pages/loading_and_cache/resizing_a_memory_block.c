@@ -4,6 +4,7 @@
    From Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026 itsbigcforme67 and the mh1-xbox contributors;
    LICENSES/borrowed-mh1.txt): src/lobby/f/lb_ao01.c. */
 #include "capcom/lobby_f.h"
+#include "open_source_newlib_decls.h"
 
 typedef struct MCELL {
     s32 size;           /* 0x0 */
@@ -11,7 +12,6 @@ typedef struct MCELL {
     struct MCELL *next; /* 0x8 */
 } MCELL;
 
-void *memmove(void *, const void *, unsigned int);
 MCELL *_inet_mem_get_this_cell(u8 *p);
 u8 *BsMemAlloc(u32 size);
 void BsMemFree(u8 *p);
@@ -21,7 +21,7 @@ void BsMemFree(u8 *p);
    @bug: the old block is freed before its contents are copied.
    @bug: the size is rounded up before the test for size 0, so the test never fires and a size of 0 gets a 16-byte
    block instead of freeing p.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005E8590
 u8 *BsMemRealloc(u8 *p, u32 size) {
     u8 *q;

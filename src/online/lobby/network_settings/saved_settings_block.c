@@ -33,9 +33,9 @@ typedef struct {
 } NetCardWork;
 
 extern NetCardWork net_common_w;
-extern s8 D_0023C218;               /* bit per port: no card (-0x100) */
-extern s8 D_0023C21C;               /* bit per port: an unformatted or unusable card */
-extern s8 D_0023C220;               /* bit per port: no save (-0xFF) */
+extern s8 err_status_ng_err;               /* bit per port: no card (-0x100) */
+extern s8 err_status_no_file;               /* bit per port: an unformatted or unusable card */
+extern s8 err_status_no_card;               /* bit per port: no save (-0xFF) */
 void Ncm_mssage_disp_req(s32 id);
 s32 is_confirm_pressed(void);
 s32 NetSettings_Unpack(void);
@@ -51,9 +51,9 @@ s32 load_net_settings_from_card(void) {
     case 0:
         net_common_w.unk4 = 0x14;
         net_common_w.step2++;
-        D_0023C220 = 0;
-        D_0023C21C = 0;
-        D_0023C218 = 0;
+        err_status_no_card = 0;
+        err_status_no_file = 0;
+        err_status_ng_err = 0;
         net_common_w.unk3 = 0;
         net_common_w.unk79 = 0;
         McActInit(0);
@@ -77,25 +77,25 @@ s32 load_net_settings_from_card(void) {
         case -1:
             return 0;
         case -0xFF:
-            D_0023C220 |= 1 << net_common_w.unk79;
+            err_status_no_card |= 1 << net_common_w.unk79;
             break;
         case -0xFE:
         case -0xFD:
         case -0xFC:
-            D_0023C21C |= 1 << net_common_w.unk79;
+            err_status_no_file |= 1 << net_common_w.unk79;
             break;
         case -0x100:
-            D_0023C218 |= 1 << net_common_w.unk79;
+            err_status_ng_err |= 1 << net_common_w.unk79;
             break;
         }
-        if (D_0023C220 == 1) {
+        if (err_status_no_card == 1) {
             net_common_w.step2 = 0xA;
             net_common_w.unk4 = 0x14;
-        } else if ((D_0023C220 | D_0023C21C) == 1) {
+        } else if ((err_status_no_card | err_status_no_file) == 1) {
             net_common_w.step2 = 0x14;
             net_common_w.unk4 = 0x14;
         } else {
-            net_common_w.unk79 = !(D_0023C218 & 1);
+            net_common_w.unk79 = !(err_status_ng_err & 1);
             net_common_w.step2 = 0x28;
             net_common_w.unk4 = 0x14;
         }

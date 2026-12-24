@@ -3499,6 +3499,7 @@ decode_one_packed_bcd_byte_without_digit_validation = 0x007040F8; // type:func g
 // called here, defined in game
 interrupt_to_c4_on_roster_c3_phase_two_else_consume_twenty_metric_units = 0x00558D10; // type:func
 // called here, defined in netwk
+// src: BEHAVIOUR clears the browser's base URL scratch buffer
 clear_browser_base_url_scratch_buffer = 0x00575190; // type:func
 // called here, defined in netwk
 euc_string_to_sjis_in_place = 0x00575FC0; // type:func guess
@@ -3515,3 +3516,4 @@ Write_Socket = 0x00558F30; // type:func
 // src: MH1-SYM MH1 0x005E9350 (review-8: source and header call the list name)
 BsUrlSchemeGet = 0x00575AB0; // type:func
 D_0071D670 = 0x0071D670;
+gBrowserWork = 0x0023C08C;

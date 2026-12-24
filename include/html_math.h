@@ -1,3 +1,4 @@
+/* BOTH GAMES | include > html_math.h */
 /* The one small helper the page layout files share. */
 #ifndef HTML_MATH_H
 #define HTML_MATH_H

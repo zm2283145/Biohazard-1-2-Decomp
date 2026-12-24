@@ -126,6 +126,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `load_nbd_texture_bundle` | The pictures of COMMON\name.NBD as textures from base; ids gets their ids (up to 7, -1 ends) |
 | `load_nbd_model_sections` | A model from COMMON\name.NBD (textures from id): its parts unless flags & 0x7F &lt; 2, its motion when asked (and not flags & 0x80) |
 | `build_model_from_nbd_header` | Sets up the model of an NBD file already in memory (no motion) |
+| `func_001AA1F0` |  |
 
 Drafts that do not match the game yet: `load_nbd_bundle_by_name`.
 

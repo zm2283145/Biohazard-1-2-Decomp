@@ -34,7 +34,7 @@
  * (__cnet_RecvFromLbs calls its handler) */
 #define LOBBY_KIND_RECV 1
 #define LOBBY_KIND_SEND 8
-#define LOBBY_CMD_COUNT 0x155       /* the command tables' entries */
+#define LOBBY_CMD_COUNT BY_GAME(0xF7, 0xFE) /* the command tables' rows in use */
 
 /* The routes: a notification or a request of the server's is passed by
  * _sub_InOutRoomMember(route) to the handler registered for its route
@@ -1110,7 +1110,7 @@ s32 NetReq_FindReply(void);
 s32 __cnet_RecvFromLbs(u16 cmd, s32 kind, u8 flag);
 s32 Lobby_ReceiveAll(s32 sock);
 void __cnetSub_RecvThreeData(void);
-s32 LobbyReq_LobbyLeave(void (*onReply)(NetMsg, NetMsg *));
+s32 Lobby_RequestShutDown(void (*onReply)(NetMsg, NetMsg *));
 s32 __cnet_SendSet_Logout(void);
 void LobbyReply_LobbyLeave(void);
 s32 LobbyReq_Logout(void (*onReply)(NetMsg, NetMsg *));
@@ -1399,7 +1399,7 @@ void LobbyMsg_ReadUsers(u8 *count, NetUserRec *out);
 void LobbyNotify_Level1UserOut(void);
 void LobbyNotify_Level1UserIn(void);
 void LobbyReply_6890(void);
-s32 cnLBS_Read_CurrentPlace(void (*onReply)(NetMsg, NetMsg *));
+s32 Annex_RequestExit(void (*onReply)(NetMsg, NetMsg *));
 s32 LobbyNet_GetCurrentPlace(NetCurrentPlace *dst);
 void LobbyReply_CurrentPlace(void);
 s32 __cnet_SendReq_AnnexExit(void);
@@ -1480,8 +1480,8 @@ s32 LobbyReq_ChatTell(u8 value, void *src, s32 text, u16 n, void (*onReply)(NetM
 s32 LobbyPkt_ChatTell(u8 value, void *src, s32 text, u16 n);
 void LobbyReply_ChatTell(void);
 void LobbyNotify_ChatTellMessage(void);
-s32 LobbyReq_TownMsgTo(void *src, void *data, u16 n, void (*onReply)(NetMsg, NetMsg *));
-s32 LobbyPkt_TownMsgTo(void *src, s32 data, u16 n);
+s32 RoomRule_RequestChoiceName(void *src, void *data, u16 n, void (*onReply)(NetMsg, NetMsg *));
+s32 RoomRule_AskChoiceName(void *src, s32 data, u16 n);
 void LobbyReply_TownMsgTo(void);
 void LobbyNotify_TownMsgToRecv(void);
 void LobbyReply_6181(void);
@@ -1697,7 +1697,7 @@ void LobbyReply_Level1SetText(void);
 s32 LobbyPkt_Level1SetColor(s32 value);
 void LobbyReply_Level1SetColor(void);
 s32 LobbyReq_Level1SetGroupInfo(u16 value, u8 *bytes, void (*onReply)(NetMsg, NetMsg *));
-s32 LobbyPkt_Level1SetGroupInfo(u16 value, u8 *bytes);
+s32 RoomRule_AskEditable(u16 value, u8 *bytes);
 void LobbyReply_Level1SetGroupInfo(void);
 s32 LobbyReq_Level1SettingsEnd(void (*onReply)(NetMsg, NetMsg *));
 s32 NetLevel2ListTask_Start(s32 unused, s32 flags, void (*onDone)(NetMsg, NetMsg *));

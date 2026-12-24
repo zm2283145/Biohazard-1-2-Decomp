@@ -5,18 +5,18 @@
 #include "capcom/types_4.h"
 
 extern s32 gCtrl[];
-extern s32 D_003064D8[];
-extern s32 D_003064E8[];
+extern s32 gCtrlCur[];
+extern s32 gCtrlRepeat[];
 extern s32 gNetPad[];
-extern s32 D_0062DCD8[];
-extern s32 D_0062DCE0[];
-extern s8 D_0062E64A[];
+extern s32 gNetPadPressed[];
+extern s32 gNetPadRepeat[];
+extern s8 gLobbyScreen[];
 extern s8 f2_D_0062E23E[];
 void UsbKbd_Poll(void);
 void FrontEnd_ClearFlags(void);
 void LobbyPage_Reload(void);
 void func_005BC370(void);
-void func_005BC1E0(void);
+void InetDisconnect_Run(void);
 s32 LobbyConnect_RunStep(void);
 void FrontEnd_OpenGameStart(void);
 s32 Lobby_RunFrontEnd(void);
@@ -31,10 +31,10 @@ void AccountPage_Run(void);
 s32 Lobby_RunFrame(void) {
     UsbKbd_Poll();
     f2_D_0062E23E[0] = 0;
-    D_0062DCD8[0] = gCtrl[0];
-    gNetPad[0] = D_003064D8[0];
-    D_0062DCE0[0] = D_003064E8[0];
-    switch (D_0062E64A[0]) {
+    gNetPadPressed[0] = gCtrl[0];
+    gNetPad[0] = gCtrlCur[0];
+    gNetPadRepeat[0] = gCtrlRepeat[0];
+    switch (gLobbyScreen[0]) {
     case 6:
         AccountPage_Run();
         break;
@@ -56,7 +56,7 @@ s32 Lobby_RunFrame(void) {
     case 5:
         return LobbyConnect_RunStep();
     case 8:
-        func_005BC1E0();
+        InetDisconnect_Run();
         break;
     case 9:
         func_005BC370();

@@ -196,7 +196,7 @@ void ItemSlot_Release(u8, u8);
 int ItemSlot_IsReservedByOther(u8, u8);
 void func_00637ED0(void *);
 void Net_RecvFlagMsg(u8 *d);
-void func_00820080(s32 id, u8 *d);
+void dispatch_received_gameplay_message(s32 id, u8 *d);
 void dispatch_received_control_channel(s32 id, ControlMsg *d);
 void send_peer_action_result_message();       /* no prototype: its values pass unmasked */
 void coalesce_outgoing_peer_message(int chan, u8 *msg, int mode);
@@ -216,7 +216,7 @@ void enqueue_outgoing_net_message(int chan, u8 *msg, int mode, u8 seq);
 void leave_online_session(void);
 void configure_network_backend(void);
 void format_aq_record_text(AQRESULT *r, char *out);
-void func_00823050(AQRESULT *r, char *a, char *b, char *c);
+void Result_FormatRecordLines(AQRESULT *r, char *a, char *b, char *c);
 /* the game overlay's item functions; File 2's also take the player */
 #ifdef VERSION_F2
 int test_room_grid_object_counter_below_capacity_and_not_transitioning_candidate(u8, u8);
@@ -1000,7 +1000,7 @@ void receive_session_packets(void) {
 }
 
 /* Takes one queued block for each of the nine senders (aqwork[0..8]) and hands it on: with mode 1 whole, to
-   dispatch_received_control_channel, else its data (8 bytes in) to func_00820080. The halfword at 4 of a block is
+   dispatch_received_control_channel, else its data (8 bytes in) to dispatch_received_gameplay_message. The halfword at 4 of a block is
    its sender.
    Both games. */
 void process_received_messages(int mode) {
@@ -1036,7 +1036,7 @@ void process_received_messages(int mode) {
 
                 if (pl > 0 && pl < 10) {
                     ok = 1;
-                    func_00820080(i, r + 8);
+                    dispatch_received_gameplay_message(i, r + 8);
                 }
                 if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
                     draw_debug_text_at_cursor(0xF, 1, D_008248B0, ok);
@@ -1368,7 +1368,7 @@ void get_result_text_line(AQRESULT *r, u16 n, char *out) {
         case 2: {
             s32 k;
 
-            func_00823050(p, first, second, third);
+            Result_FormatRecordLines(p, first, second, third);
             k = D_00824640[p->id];
             count += k;
             if (left >= k) {

@@ -7,21 +7,18 @@
 #include "web_pages.h"
 #include "capcom/html.h"
 #include "capcom/browser.h"
+#include "sce.h"
+#include "online_lobby_web_pages_drawing_decls.h"
 
-#define gBrowserState ((BrowserState *)D_0023C090)
 
-void Prim_DrawSprite(u32 color, u32 tex, s16 x, s16 y, s16 w, s16 h, s16 u1, s16 v1, s16 u2, s16 v2);
-void Draw_RectClipped(s32 color, f32 left, f32 top, f32 right, f32 bottom);
-void drawScreenFilter(void);
-int strlen(const char *);
 
 /* The sprites of the title bar's picture and of the two page buttons. */
 #define BAR(x, y, w, h, u, v, uw, vh) Prim_DrawSprite(-1, PageTex_Get(2), x, y, w, h, u, v, uw, vh)
 #define BUTTON(x, y, w, h, u, v, uw, vh) Prim_DrawSprite(-1, PageTex_Get(0), x, y, w, h, u, v, uw, vh)
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
-/* Draws the frame around the page: plain borders, or the title bar and its buttons, then any fade.
-   File 1 only. */
+/* Draws the frame around the page: plain borders, or the title bar and its buttons, then any fade. File 2's title bar
+   draws one wide picture for each style where File 1 puts two or three pieces together.
+   File 1 JP/US + File 2 only. */
 void draw_page_frame_and_fade(void) {
     BrowserState *state = gBrowserState;
     s16 bottom;
@@ -49,6 +46,29 @@ void draw_page_frame_and_fade(void) {
         BAR(0, 0, 640, state->marginTop, 224, 0, 240, 16);
         bottom = gBrowserState->marginBottom;
         BAR(0, (s16)(448 - bottom), 640, bottom, 224, 0, 240, 16);
+#ifdef VERSION_F2
+        switch (gBrowserState->styleMode) {
+        case 0:
+            break;
+        case 1:
+            BAR(32, 23, 112, 24, 0, 48, 112, 72);
+            break;
+        case 2:
+        case 3:
+            BAR(32, 23, 256, 24, 0, 112, 256, 136);
+            break;
+        case 4:
+        case 5:
+            BAR(32, 23, 256, 24, 0, 136, 256, 160);
+            break;
+        case 7:
+            BAR(32, 23, 256, 24, 0, 160, 256, 184);
+            break;
+        case 6:
+            BAR(32, 23, 112, 24, 120, 48, 248, 72);
+            break;
+        }
+#else
         switch (gBrowserState->styleMode) {
         case 0:
             break;
@@ -85,6 +105,7 @@ void draw_page_frame_and_fade(void) {
             BAR(32, 23, 112, 24, 120, 48, 248, 72);
             break;
         }
+#endif
         if ((gBrowserState->style & PAGE_STYLE_MSG_ICON) >> 8) {
             if (strlen(gBrowserState->msg) != 0) {
                 BUTTON(480, 30, 72, 24, 128, 128, 224, 160);
@@ -96,7 +117,7 @@ void draw_page_frame_and_fade(void) {
         }
     }
     if (!(gBrowserState->style & PAGE_STYLE_POINTER)
-        && (D_0023C08C->dlgMenuState != 0 || D_0023C08C->dlgInputState != 2 || D_0023C08C->dlgBoxKind != 1)) {
+        && (gBrowserWork->dlgMenuState != 0 || gBrowserWork->dlgInputState != 2 || gBrowserWork->dlgBoxKind != 1)) {
         drawScreenFilter();
     }
     if (gBrowserState->initMode != 0) {

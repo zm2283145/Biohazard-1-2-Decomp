@@ -12,45 +12,41 @@
              3 skip_post_step_three, 4 skip_post_step_four, 5 wait_for_post_answer, 6 wait_for_last_post_answer
      File 2: 0 BsPoster00_PostData0, 1 skip_post_step_two, 2 BsPoster_NextStep (browser_dialog_steps_f2.c), 3 to 6 as
              in File 1 */
-#define gBrowserState D_0023C090
 
 #include "capcom/common_9.h"
 #include "capcom/browser.h"
 #include "netwk_browser.h"
 #include "netwk_ver.h"
+#include "online_lobby_decls.h"
+#include "posting_to_the_server_decls.h"
 
-#ifdef VERSION_F2
-extern u8 f2_D_0024B328;            /* File 2 only: cleared when a browser request answers, set while idle */
-#endif
 
-extern s32 gBrowserResult;              /* the browser's result: BROWSER_* */
-
-/* What func_0056ED60 returns once a request has its answer (as MH2's BrowserReq_Poll, which fills BrowserResult). */
-BrowserResult *func_0056ED60(void *work);
+/* What BsRequestCheck returns once a request has its answer (as MH2's BrowserReq_Poll, which fills BrowserResult). */
+BrowserResult *BsRequestCheck(void *work);
 
 /* Post step 1 does nothing but go on to the next step.
-   File 1 only. */
+   File 1 JP/US only. */
 // src: MH1 0x005F2940
 void skip_post_step_one(void) {
     gBrowserState->step++;
 }
 
 /* Post step 2 does nothing but go on to the next step.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005F2960
 void skip_post_step_two(void) {
     gBrowserState->step++;
 }
 
 /* Post step 3 does nothing but go on to the next step.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005F2980
 void skip_post_step_three(void) {
     gBrowserState->step++;
 }
 
 /* Post step 4 does nothing but go on to the next step.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005F29A0
 void skip_post_step_four(void) {
     gBrowserState->step++;
@@ -58,18 +54,18 @@ void skip_post_step_four(void) {
 
 /* Waits for the answer, then ends. Answer 0 with detail 9 starts over instead, until the third try (File 2: the
    second).
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void wait_for_post_answer(void) {
-    BrowserResult *r = func_0056ED60(D_0023C08C->urlWork);
+    BrowserResult *r = BsRequestCheck(gBrowserWork->urlWork);
 
     if (r != NULL) {
 #ifdef VERSION_F2
-        f2_D_0024B328 = 0;
+        gBrowserAwaitingAnswer = 0;
 #endif
         switch (r->result) {
         case BRES_OK:
             if (r->errStep == 9) {
-                if (++D_0023C08C->tries != BY_GAME(3, 2)) {
+                if (++gBrowserWork->tries != BY_GAME(3, 2)) {
                     gBrowserResult = BROWSER_RUNNING;
                     gBrowserState->mode = BMODE_START;
                     gBrowserState->step = 0;
@@ -88,11 +84,11 @@ void wait_for_post_answer(void) {
 }
 
 /* Waits for the last answer, then leaves the browser as failed.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void wait_for_last_post_answer(void) {
-    if (func_0056ED60(D_0023C08C->urlWork) != NULL) {
+    if (BsRequestCheck(gBrowserWork->urlWork) != NULL) {
 #ifdef VERSION_F2
-        f2_D_0024B328 = 0;
+        gBrowserAwaitingAnswer = 0;
 #endif
         gBrowserResult = BROWSER_FAILED;
         gBrowserState->mode = BMODE_DONE;

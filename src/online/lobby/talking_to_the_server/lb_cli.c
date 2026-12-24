@@ -13,7 +13,7 @@ extern u8 ClassInfo_by39[];         /* the number chosen at each lobby level, 4 
 extern NetPlazaInfo PlazaInfo[];
 extern s8 D_0062E238[], D_0062E239[];
 extern s16 D_0062E23C[];
-extern u8 D_008B90A5[];             /* how the lobby was entered */
+extern u8 gLobbyEntryKind[];             /* how the lobby was entered */
 
 /* cnLbc_CheckInFloorOrder: lobby client, check in floor order.
    Returns the number chosen at a lobby level: 0 plaza, 1 lobby, 2 room.
@@ -40,7 +40,7 @@ s32 lookup_id_to_byte(s32);
 
 /* Returns one of the three values the offline game takes back when the online play ends
    (start_game_from_lobby keeps them at D_002F88B8, D_002F88C0 and D_002F88BC). The front end's byte 9
-   chooses how: when set, value 0 is the entry the id at 0xC finds in the id table D_00358F00 (the table File 2's
+   chooses how: when set, value 0 is the entry the id at 0xC finds in the id table gNpcIdRecords (the table File 2's
    character choice lists; 0 when it is not there), value 1 is the id itself and value 2 is 0; when clear, value 0 is
    the id, value 1 is 0 and value 2 is byte 8. What the three values mean to the offline game is not known yet, so
    the name is a placeholder.
@@ -94,7 +94,7 @@ void CallBack_Event_RoomCapacity(void) {
     cnLBS_Get_RoomJoinInfo(room, &info->unk4, &info->unk6, &info->unk8, &info->unkA, &info->unkC);
 }
 
-/* True when the lobby was entered in a way (D_008B90A5) that level lets through: 1 only way 1, 2 ways 1 and 3, 3 all
+/* True when the lobby was entered in a way (gLobbyEntryKind) that level lets through: 1 only way 1, 2 ways 1 and 3, 3 all
    three. The lobby shows the server's top information by this, with the level that comes with it.
    Both games. */
 s32 check_top_information_level(s32 level) {
@@ -102,26 +102,26 @@ s32 check_top_information_level(s32 level) {
     case 0:
         return 0;
     case 1:
-        if (D_008B90A5[0] == 1) {
+        if (gLobbyEntryKind[0] == 1) {
             return 1;
         }
         break;
     case 2:
-        if (D_008B90A5[0] == 1) {
+        if (gLobbyEntryKind[0] == 1) {
             return 1;
         }
-        if (D_008B90A5[0] == 3) {
+        if (gLobbyEntryKind[0] == 3) {
             return 1;
         }
         break;
     case 3:
-        if (D_008B90A5[0] == 1) {
+        if (gLobbyEntryKind[0] == 1) {
             return 1;
         }
-        if (D_008B90A5[0] == 3) {
+        if (gLobbyEntryKind[0] == 3) {
             return 1;
         }
-        if (D_008B90A5[0] == 2) {
+        if (gLobbyEntryKind[0] == 2) {
             return 1;
         }
         break;

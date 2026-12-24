@@ -7,9 +7,9 @@
 #include "netwk_personal.h"
 
 #ifndef VERSION_F2
-extern char D_0068C4A0[], D_005F29D8[];
+extern char gBrowserStartUrl[], D_005F29D8[];
 #endif
-extern s32 D_003065F4[];
+extern s32 gScreenWorkMem[];
 
 #ifndef VERSION_F2
 void *memset(void *, int, unsigned int);
@@ -25,14 +25,14 @@ void start_request_timeout();
 s32 wait_request_or_leave();
 void cnLBS_RegistPersonalData();
 void create_modal_for_tagged_text(u8 kind, void *arg);
-void func_0054EC70();
-int func_00540FA0();
-void func_0034AA60(void);
+void FrontEnd_OnAnswerSubStep8();
+int LobbyPage_RunBrowserStep();
+void Movie_PlaySmallLoop(void);
 void func_0059A980(void);
-void func_0059A740(s32, s32);
+void AskRom_SetDictionary(s32, s32);
 s32 load_lobby_dictionary_into_workspace(void);
 
-/* Saves a copy of the personal data, runs its steps (func_00540FA0) and, if the data changed, sends it to the
+/* Saves a copy of the personal data, runs its steps (LobbyPage_RunBrowserStep) and, if the data changed, sends it to the
    server; then shows message 0x14 for up to 300 frames and goes on to load the lobby dictionary.
    Both games. */
 void save_personal_data_and_load_dictionary(NetFrontWork *w) {
@@ -48,18 +48,18 @@ void save_personal_data_and_load_dictionary(NetFrontWork *w) {
         if (is_fade_idle() != 0) {
 #ifdef VERSION_F2
             w->step2 = 3;
-            D_0064A810 = D_008B59E0;
+            D_0064A810 = gPersonalData;
 #else
             w->step2++;
-            D_0064A810 = D_008B59E0;
-            memset(D_0068C4A0, 0, 0x100);
-            strcpy(D_0068C4A0, D_005F29D8);
+            D_0064A810 = gPersonalData;
+            memset(gBrowserStartUrl, 0, 0x100);
+            strcpy(gBrowserStartUrl, D_005F29D8);
             w->unk963 = 0;
 #endif
         }
         break;
     case 2:
-        switch (func_00540FA0(w)) {
+        switch (LobbyPage_RunBrowserStep(w)) {
         case 0:
             break;
         case 1:
@@ -70,14 +70,14 @@ void save_personal_data_and_load_dictionary(NetFrontWork *w) {
         }
         break;
     case 3:
-        if (memcmp(&D_0064A810, &D_008B59E0, sizeof(NetPersonalData)) != 0) {
+        if (memcmp(&D_0064A810, &gPersonalData, sizeof(NetPersonalData)) != 0) {
             start_request_timeout();
             w->step2++;
-            cnLBS_RegistPersonalData(&D_008B59E0, func_0054EC70);
+            cnLBS_RegistPersonalData(&gPersonalData, FrontEnd_OnAnswerSubStep8);
         } else {
             w->step2 = 8;
         }
-        func_0034AA60();
+        Movie_PlaySmallLoop();
         break;
     case 4:
         wait_request_or_leave();
@@ -107,9 +107,9 @@ void save_personal_data_and_load_dictionary(NetFrontWork *w) {
         func_0059A980();
         r = load_lobby_dictionary_into_workspace();
         if (r != 0) {
-            func_0059A740(D_003065F4[0] + BY_GAME(0x47640, 0x32100), r);
+            AskRom_SetDictionary(gScreenWorkMem[0] + BY_GAME(0x47640, 0x32100), r);
         } else {
-            func_0059A740(0, 0);
+            AskRom_SetDictionary(0, 0);
         }
         break;
     }

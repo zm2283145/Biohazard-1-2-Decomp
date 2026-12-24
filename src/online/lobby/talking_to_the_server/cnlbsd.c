@@ -32,10 +32,10 @@ void _cnet_CallBack_Result_RoomRuleCaption(void) {
 
 int cnLBS_Read_RoomRuleCount(int, int);
 int cnLBS_Read_RoomNamePermission(int, int);
-int func_0055BD80(int, u8, void (*)());
-int func_0055BE00(int, u8, void (*)());
-int func_0055BE80(int, u8, void (*)());
-int func_0055C010(int, int, u8, void (*)());
+int RoomRule_RequestCaption(int, u8, void (*)());
+int RoomRule_RequestChoiceCount(int, u8, void (*)());
+int RoomRule_RequestChoice(int, u8, void (*)());
+int RoomRule_RequestChoiceValues(int, int, u8, void (*)());
 int LobbyReq_Level1SetGroupInfo(int, u8, void (*)());
 int LobbyReq_TownMsgTo(int, int, u8, void (*)());
 
@@ -76,7 +76,7 @@ void __cnet_bgProg_ReadRoomRule(void) {
         case 3: {
             int k = b->a0C;
             if (__cnetSub_Get_RestBgWork() > 0) {
-                func_0055BE00((u16)b->x14, k, _cnet_CallBack_Result_RoomRuleCaption);
+                RoomRule_RequestChoiceCount((u16)b->x14, k, _cnet_CallBack_Result_RoomRuleCaption);
                 b->a0C++;
                 if (k + 1 >= CnetSys_w.ruletbl.unk_0x2) {
                     b->x21++;
@@ -153,8 +153,8 @@ void __cnet_bgProg_ReadRoomRule(void) {
         case 10: {
             int k = b->a0C;
             if (__cnetSub_Get_RestBgWork() >= 3) {
-                func_0055BD80((u16)b->x14, k, _cnet_CallBack_Result_RoomRuleCaption);
-                func_0055BE80((u16)b->x14, k, _cnet_CallBack_Result_RoomRuleCaption);
+                RoomRule_RequestCaption((u16)b->x14, k, _cnet_CallBack_Result_RoomRuleCaption);
+                RoomRule_RequestChoice((u16)b->x14, k, _cnet_CallBack_Result_RoomRuleCaption);
                 LobbyReq_Level1SetGroupInfo((u16)b->x14, k, _cnet_CallBack_Result_RoomRuleCaption);
                 b->a0C++;
                 if (k + 1 >= CnetSys_w.ruletbl.unk_0x2) {
@@ -195,7 +195,7 @@ void __cnet_bgProg_ReadRoomRule(void) {
             }
             if (__cnetSub_Get_RestBgWork() >= 2) {
                 LobbyReq_TownMsgTo((u16)b->x14, (u8)b->a08, k, _cnet_CallBack_Result_RoomRuleCaption);
-                func_0055C010((u16)b->x14, (u8)b->a08, k, _cnet_CallBack_Result_RoomRuleCaption);
+                RoomRule_RequestChoiceValues((u16)b->x14, (u8)b->a08, k, _cnet_CallBack_Result_RoomRuleCaption);
                 b->a0C++;
                 if (k + 1 >= CnetSys_w.ruletbl.e[b->a08].numof) {
                     b->x21++;

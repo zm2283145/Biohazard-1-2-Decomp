@@ -13,13 +13,13 @@
 extern s32 D_0062E348[];
 /* Stores the match time limit: 54,000 frames (15 minutes) in File 1; File 2 stores the value of a variable instead.
    File 2 only. */
-void func_005BE050(s32 *arg0) {
+void Lobby_GetTimeLimit(s32 *arg0) {
     *arg0 = D_0062E348[0];
 }
 #else
 /* Stores the match time limit: 54,000 frames (15 minutes) in File 1; File 2 stores the value of a variable instead.
    File 1 only. */
-void func_005BE050(s32 *arg0) {
+void Lobby_GetTimeLimit(s32 *arg0) {
     *arg0 = 0xD2F0;
 }
 #endif
@@ -35,7 +35,7 @@ void func_823FF0(s8, u8, s8, u8 *, u8 *);
 /* Hands the room's member data to the match: clears netaq's entries and adds one for each member, then stores the
    room's three list settings and its rule for the match.
    Both games. */
-void func_005BE060(u8 *w) {
+void Match_TakeRoomMembers(u8 *w) {
     s32 i;
 
     func_823FD0();

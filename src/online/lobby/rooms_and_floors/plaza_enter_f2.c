@@ -6,8 +6,6 @@
 #include "netwk_front.h"
 #include "netwk_f2.h"
 #include "options.h"
-
-extern NetPlazaInfo f2_D_0062CAE0[];
 extern u8 ClassInfo_by39[];
 
 void fade_screen_in(s32, s32);
@@ -134,7 +132,7 @@ s32 PlazaList_CheckEntry(NetF2Work *w, s32 n) {
 
     switch (w->step3) {
     case 0:
-        if (f2_D_0062CAE0[n].unkE != 3) {
+        if (gPlazaInfo[n].unkE != 3) {
             return -1;
         }
         k = PlazaTable_GetEntryBar(n);

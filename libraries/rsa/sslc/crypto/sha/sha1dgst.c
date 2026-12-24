@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing -Iinclude/newlib -Iinclude/gcc
 /* BOTH GAMES | libraries > rsa > sslc > crypto > sha > sha1dgst.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (sha1dgst.c).
    SHA-1 set-up: choosing the block function, starting a context and hashing one block. */
@@ -131,6 +131,111 @@ void SHA1_Init(c) SHA_CTX *c;
     c->block = sha1_block;
 }
 
+#ifdef NON_MATCHING /* 2 words differ: the game counts the block loop down from 4 (bnez); counting up gives gcc's
+                      reversed 3..0 (bgez), counting down puts the data pointers in other registers.
+                      Also tried counting down with sw, ew, ec, sc or a new i (20 words at best).
+                      2026-12-23: the library's source counts down, `for (sw=(SHA_BLOCK/4); sw; sw--)`, which is the
+                      game's 4 and bnez. With it the loop pass (trace: -da, the .loop file) joins the first byte's
+                      address to the 15th step of data, not the 12th as the game does; counting up, the loop is
+                      turned round and the last three steps cannot be joined, which gives the game's addresses.
+                      18 ways to write the loop, 24 flag sets and the four ee-gcc builds: 2 words (up) or 20 (down). */
+/* Adds len bytes of data to the hash: fills the partial block first, hashes each whole 64-byte block through
+   c->block, and keeps the rest for later. */
+// src: OPENBN ref/sslc-2.1.0/crypto/sha/sha1dgst.c SHA1_Update (its plain C path only)
+void SHA1_Update(c, data, len)
+SHA_CTX *c;
+register unsigned char *data;
+unsigned long len;
+{
+    register ULONG *p;
+    int ew, ec, sw, sc;
+    ULONG l;
+
+    if (len == 0) {
+        return;
+    }
+
+    l = (c->Nl + (len << 3)) & 0xffffffffL;
+    if (l < c->Nl) { /* overflow */
+        c->Nh++;
+    }
+    c->Nh += (len >> 29);
+    c->Nl = l;
+
+    if (c->num != 0) {
+        p = c->data;
+        sw = c->num >> 2;
+        sc = c->num & 0x03;
+
+        if ((c->num + len) >= SHA_CBLOCK) {
+            l = p[sw];
+            M_p_c2nl(data, l, sc);
+            p[sw++] = l;
+            for (; sw < SHA_LBLOCK; sw++) {
+                M_c2nl(data, l);
+                p[sw] = l;
+            }
+            len -= (SHA_CBLOCK - c->num);
+
+            c->block(c, p, 64);
+            c->num = 0;
+            /* drop through and do the rest */
+        } else {
+            c->num += (int)len;
+            if ((sc + len) < 4) { /* ugly, add char's to a word */
+                l = p[sw];
+                M_p_c2nl_p(data, l, sc, len);
+                p[sw] = l;
+            } else {
+                ew = (c->num >> 2);
+                ec = (c->num & 0x03);
+                l = p[sw];
+                M_p_c2nl(data, l, sc);
+                p[sw++] = l;
+                for (; sw < ew; sw++) {
+                    M_c2nl(data, l);
+                    p[sw] = l;
+                }
+                if (ec) {
+                    M_c2nl_p(data, l, ec);
+                    p[sw] = l;
+                }
+            }
+            return;
+        }
+    }
+    /* we now can process the input data in blocks of SHA_CBLOCK
+     * chars and save the leftovers to c->data. */
+    p = c->data;
+    while (len >= SHA_CBLOCK) {
+        for (sw = 0; sw < (SHA_BLOCK / 4); sw++) {
+            M_c2nl(data, l);
+            *(p++) = l;
+            M_c2nl(data, l);
+            *(p++) = l;
+            M_c2nl(data, l);
+            *(p++) = l;
+            M_c2nl(data, l);
+            *(p++) = l;
+        }
+        p = c->data;
+        c->block(c, p, 64);
+        len -= SHA_CBLOCK;
+    }
+    ec = (int)len;
+    c->num = ec;
+    ew = (ec >> 2);
+    ec &= 0x03;
+
+    for (sw = 0; sw < ew; sw++) {
+        M_c2nl(data, l);
+        p[sw] = l;
+    }
+    M_c2nl_p(data, l, ec);
+    p[sw] = l;
+}
+#endif
+
 // src: OPENBN ref/sslc-2.1.0/crypto/sha/sha1dgst.c SHA1_Transform
 void SHA1_Transform(c, b) SHA_CTX *c;
 unsigned char *b;
@@ -174,3 +279,100 @@ unsigned char *b;
 
 void sha1_block();
 #endif
+
+/* Hashes num bytes (whole 64-byte blocks) of big-endian words at W into c->h0..h4. This is SSL-C's small form:
+   one loop for each group of 20 rounds in place of SSLeay's 80 unrolled ones. The message schedule reads W
+   until each of its four terms reaches the copies in X, as SSLeay's BODY_* arguments say. */
+// src: OPENBN ref/sslc-2.1.0/crypto/sha/sha1dgst.c sha1_block, rolled into loops (the game's code; SSLeay's macros)
+void sha1_block(c, W, num)
+SHA_CTX *c;
+ULONG *W;
+int num;
+{
+    register ULONG A, B, C, D, E, T;
+    ULONG X[16];
+    ULONG *xa, *xb, *xc, *xd;
+    int i;
+
+    A = c->h0;
+    B = c->h1;
+    C = c->h2;
+    D = c->h3;
+    E = c->h4;
+
+    for (;;) {
+        for (i = 0; i < 16; i++) {
+            BODY_00_15(i, A, B, C, D, E, T, W);
+            E = D;
+            D = C;
+            C = B;
+            B = A;
+            A = T;
+        }
+        xa = W;
+        for (i = 16; i < 20; i++) {
+            if (i == 19) {
+                xa = X;
+            }
+            BODY_16_19(i, A, B, C, D, E, T, W, W, W, xa);
+            E = D;
+            D = C;
+            C = B;
+            B = A;
+            A = T;
+        }
+        xa = W; xb = W; xc = W;
+        for (i = 20; i < 40; i++) {
+            if (i == 24) {
+                xc = X;
+            }
+            if (i == 30) {
+                xb = X;
+            }
+            if (i == 32) {
+                xa = X;
+            }
+            BODY_20_31(i, A, B, C, D, E, T, xa, xb, xc, X);
+            E = D;
+            D = C;
+            C = B;
+            B = A;
+            A = T;
+        }
+        for (i = 40; i < 60; i++) {
+            BODY_40_59(i, A, B, C, D, E, T, X);
+            E = D;
+            D = C;
+            C = B;
+            B = A;
+            A = T;
+        }
+        for (i = 60; i < 80; i++) {
+            BODY_60_79(i, A, B, C, D, E, T, X);
+            E = D;
+            D = C;
+            C = B;
+            B = A;
+            A = T;
+        }
+
+        c->h0 = (c->h0 + A) & 0xffffffffL;
+        c->h1 = (c->h1 + B) & 0xffffffffL;
+        c->h2 = (c->h2 + C) & 0xffffffffL;
+        c->h3 = (c->h3 + D) & 0xffffffffL;
+        c->h4 = (c->h4 + E) & 0xffffffffL;
+
+        num -= 64;
+        if (num <= 0) {
+            break;
+        }
+
+        A = c->h0;
+        B = c->h1;
+        C = c->h2;
+        D = c->h3;
+        E = c->h4;
+
+        W += 16;
+    }
+}

@@ -7,11 +7,12 @@
 #include "netwk_widget.h"
 #include "netwk_ver.h"
 #include "netwk_lobby_screens.h"
+#include "netwk_ext_decls.h"
+#include "online_lobby_friends_and_mail_decls.h"
+#include "friend_list_screens_f1_decls.h"
 
-void func_005AACC0(u8 *);
-
-/* Makes the widget that draws the message list (func_005AACC0) for a channel.
-   File 1 only. */
+/* Makes the widget that draws the message list (MailList_DrawTexts) for a channel.
+   File 1 JP/US only. */
 void alloc_message_browser_text_cb(s32 chan) {
     u8 *t = allocate_first_free_overlay_callback();
 
@@ -19,25 +20,137 @@ void alloc_message_browser_text_cb(s32 chan) {
         t[0] = 1;
         t[1] = 0;
         t[3] = chan;
-        *(void (**)(u8 *))(t + 0xC) = func_005AACC0;
+        *(void (**)(NetWidget *))(t + 0xC) = MailList_DrawTexts;
     }
 }
 
-void draw_text_items();
-
 /* Draws the message list's display list.
-   File 1 only. */
+   File 1 JP/US only. */
 void draw_message_browser_resource(void) {
     draw_text_items(D_005DDD1C[0]);
 }
 
-void Text_WidenToDoubleByte();
+/* The mail list's texts, by the widget's kind: 0 the list (each mail's sender id and name, the chosen one larger and
+   lit; "no mail" when empty) with the count of unread mails; 1 the mail being read and 2 the mail being written
+   (sender id and name, then the body in four lines of 48 columns).
+   File 1 JP/US only. */
+void MailList_DrawTexts(NetWidget *o) {
+    char buf[128];
+    char wide[32];
+    NetLobbySel *sel = gLobbySelection;
+    s32 k;
+    NetMailView *w = (NetMailView *)gNetFront;
+    NetMailView *m;
+    s16 *y;
+    s16 *x;
+    s32 on;
+    s32 c;
+    s32 n;
+    s32 i;
+
+    switch (o->unk3) {
+    case 0:
+        ui_draw_set_size(0x12);
+        ui_draw_set_color(0);
+        if (w->count == 0) {
+            draw_lobby_text(0xDD, 0xE0, 0, D_005DE224[0][0]);
+        } else {
+            for (k = 0; k < w->count; k++) {
+                if (sel->unk6 == k) {
+                    on = 1;
+                    ui_draw_set_size(0x12);
+                    ui_draw_set_color(0xF);
+                } else {
+                    on = 0;
+                    ui_draw_set_size(0x10);
+                    ui_draw_set_color(0);
+                }
+                /* match: the view moved on by k lines (indexing line[k] adds the array's offset too early) */
+                m = (NetMailView *)((u8 *)w + k * sizeof(NetMailLine));
+                y = &D_005E9790[on][k];
+                x = D_0023B7D8[on];
+                draw_lobby_text(x[0], *y, 0, m->line[0].id);
+                draw_lobby_text(x[1], *y, 0, m->line[0].name);
+            }
+        }
+        ui_draw_set_size(0x12);
+        ui_draw_set_color(0);
+        draw_lobby_text(0x1C8, 0x40, 0, D_005DE2F8[0][0]);
+        c = w->count;
+        for (i = 0, n = 0; i < c; i++) {
+            if (w->line[i].unread != 0) {
+                n++;
+            }
+        }
+        sprintf(buf, D_005FA340, n);
+        draw_lobby_text(0x1FE, 0x40, 0, buf);
+        draw_text_items(D_005DDD18[0]);
+        break;
+    case 1:
+        ui_draw_set_size(0x14);
+        ui_draw_set_color(0x15);
+        draw_lobby_text(D_005E9770[0][0], D_005E9770[0][1], 0, D_005DE230[0][0]);
+        ui_draw_set_color(0xD);
+        Text_WidenToDoubleByte(w->open.id, wide);
+        draw_lobby_text(D_005E9770[0][0] + 0x3C, D_005E9770[0][1], 0, wide);
+        ui_draw_set_color(0x15);
+        draw_lobby_text(D_005E9770[1][0], D_005E9770[1][1], 0, D_005DE238[0][0]);
+        ui_draw_set_color(0xD);
+        draw_lobby_text(D_005E9770[1][0] + 0x3C, D_005E9770[1][1], 0, w->open.name);
+        ui_draw_set_size(0x14);
+        ui_draw_set_color(0);
+        n = strlen(w->open.text);
+        for (i = 0; i < 4; i++) {
+            memset(buf, 0, sizeof(buf));
+            if (n <= 0) {
+                break;
+            }
+            if (n < 0x30) {
+                strncpy(buf, &w->open.text[i * 0x30], n);
+            } else {
+                strncpy(buf, &w->open.text[i * 0x30], 0x30);
+            }
+            n -= 0x30;
+            draw_lobby_text(D_005E9770[2][0], D_005E9770[2][1] + 22.0f * i, 0, buf);
+        }
+        break;
+    case 2:
+        ui_draw_set_size(0x14);
+        ui_draw_set_color(0x15);
+        draw_lobby_text(D_005E9780[0][0], D_005E9780[0][1], 0, D_005DE230[0][0]);
+        ui_draw_set_color(0xD);
+        Text_WidenToDoubleByte(w->sent.id, wide);
+        draw_lobby_text(D_005E9780[0][0] + 0x3C, D_005E9780[0][1], 0, wide);
+        ui_draw_set_color(0x15);
+        draw_lobby_text(D_005E9780[1][0], D_005E9780[1][1], 0, D_005DE238[0][0]);
+        ui_draw_set_color(0xD);
+        strlen(w->sent.name);
+        draw_lobby_text(D_005E9780[1][0] + 0x3C, D_005E9780[1][1], 0, w->sent.name);
+        ui_draw_set_size(0x14);
+        ui_draw_set_color(0);
+        n = strlen(w->sent.text);
+        for (i = 0; i < 4; i++) {
+            memset(buf, 0, sizeof(buf));
+            if (n <= 0) {
+                break;
+            }
+            if (n < 0x30) {
+                strncpy(buf, &w->sent.text[i * 0x30], n);
+            } else {
+                strncpy(buf, &w->sent.text[i * 0x30], 0x30);
+            }
+            n -= 0x30;
+            draw_lobby_text(D_005E9780[2][0], D_005E9780[2][1] + 22.0f * i, 0, buf);
+        }
+        break;
+    }
+}
 
 /* Draws a message's screen: the sender, the date and subject, then the body, four lines of 48 columns or the
    page draw_tagged_text_default_font draws.
-   File 1 only. */
-void func_005B8DD0(void) {
-    char buf[0x80];
+   File 1 JP/US only. */
+void MailView_Draw(void) {
+    char buf[128];
     u8 *w = (u8 *)gNetFront;
     s32 i;
     s32 n;
@@ -82,14 +195,12 @@ void func_005B8DD0(void) {
     }
 }
 
-void draw_text_item();
-
 /* Draws the friend list's saved friends: its title and up to seven rows of number, name, comment and counter from the
    row shown first, the chosen row lit.
-   File 1 only. */
-void func_005B9040(void) {
+   File 1 JP/US only. */
+void FriendList_DrawSaved(void) {
     u8 *title = D_005DDD14[0];
-    char buf[0x80];
+    char buf[128];
     s32 i;
     s8 *list = (s8 *)gLobbySelection;
     s16 *y;
@@ -129,7 +240,7 @@ void func_005B9040(void) {
 
 /* Places the friend list's cursor widgets: the arrow and the shine at the chosen row, and a mark at each row's place;
    hidden when the list is empty.
-   File 1 only. */
+   File 1 JP/US only. */
 void func_005B9290(NetWidget *w) {
     if (*(s8 *)D_0062EB05 != 0) {
         switch (w->unk3) {
@@ -172,8 +283,8 @@ void func_005B9290(NetWidget *w) {
 
 /* Lights the widget when the lobby selection is on its entry (widget 0 for selection 3 and 1, widget 2 for 4, 2 and
    1).
-   File 1 only. */
-void func_005B93E0(s8 *w) {
+   File 1 JP/US only. */
+void FriendWidget_Light(s8 *w) {
     s8 *sel = (s8 *)gLobbySelection;
     s32 n;
 
@@ -195,7 +306,7 @@ void func_005B93E0(s8 *w) {
 }
 
 /* Places the row's cursor beside the chosen row and scrolls its shine.
-   File 1 only. */
+   File 1 JP/US only. */
 void update_friend_selection_frame(s8 *w) {
     if (w[4] == 0) {
         w[4]++;

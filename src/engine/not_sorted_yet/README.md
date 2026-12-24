@@ -8,6 +8,14 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 
 ## Files here
 
+### [archive_pictures_f2.c](archive_pictures_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `load_archive_pictures_to_memory` |  |
+
 ### [helpers_own1_f2.c](helpers_own1_f2.c)
 
 **File 2 only.**
@@ -27,6 +35,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `does_object_match_char_id` | Whether o is the character id names: model (id & 0xFFF) - 1, or without one, the kind (id >> 12) |
 | `func_00351EF0` | Clears gSuspendedGame's 0x7800 bytes |
 | `func_0034FD70` | 1 unless D_00389696 is set, stage 5 is chosen and player 1's hits there sum to exactly 1 |
+| `func_0034F0B0` |  |
 | `func_0034FDF0` | File 2's version of func_0034CAD0's score: facts worth 10 each, 100 instead of 500 for k 3 after an event, players down counted for its own stages, doubled by ... |
 | `func_003501F0` | File 2's version of calc_scenario_score's score: facts worth 10 each, 100 instead of 500 for k 3 after an event, 10 a point of D_0049010C for k 6 to 8, doubled ... |
 | `get_hits_per_100_shots` | Player's hits per 100 shots over the sixteen stages (0 without shots) |
@@ -37,8 +46,6 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `Shots` | The player's shots over the sixteen stages |
 | `get_count_per_shot` | The player's unk920 count per shot, at most 100 |
 | `func_00350DC0` | The factor of the time played (frames) for mode and k, File 2's way: k picks a row of band times (rows 12-14, 0x18 bytes each, instead for k 2, 3 and 5 after ... |
-| `func_0034CFD0` | Replaces the shown messages before first with two headers (0x1E, then 0x16 with first's speaker) and moves those after first up behind them |
-| `func_0034D0F0` | The same with a third header: 0x1E, 0x16 (first's speaker) and 0x1E |
 | `unlock_collection_entry` | Unlocks the collection entry func_7D4ED0 names (kind and number): sets its got bit and, if new, its fresh bit, then the flags that kind 1 (items, with unlock ... |
 
 ### [helpers_stubs_f2.c](helpers_stubs_f2.c)
@@ -122,6 +129,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `count_pending_send_bytes` | Returns the unread bytes in the two send queues, or 0 when the session is in its final status (7) |
 | `func_001B87B0` | Returns a value from one of two tables, chosen by the object's variant and kind fields |
 | `set_sound_pos` |  |
+| `Actor_PlayKindSound` |  |
 | `store_save_sections_to_block` | Clears two sections of a save block and fills them from the work areas (0x7800 and 0x140 bytes) |
 | `store_update_patches_to_block` | Copies the update patches (0x8000 and 0x40 bytes) into a save block, setting the default buffer pointers first when unset |
 | `start_timed_text` | Sets up the menu list entry for item n and loads it |
@@ -147,8 +155,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `blend_layer_motion` | Blends one layer's motion with weight t and 1 minus t |
 | `f2_func_001B29F0` | Clears a 16-bit session value |
 | `f2_func_001B1E30` | Clears a 0x820-byte block and sets its halfword at offset 0x810 to 0xFFFF |
-
-Drafts that do not match the game yet: `Actor_PlayKindSound`.
+| `func_00193270` |  |
 
 ### [own3_f2.c](own3_f2.c)
 
@@ -181,13 +188,15 @@ Drafts that do not match the game yet: `Actor_PlayKindSound`.
 | `load_cockpit_pictures` | Loads pictures 0x2600 to 0x2603 from one packed file and then, unless it is already cached, the language's or the numbered picture as 0x2604 |
 | `load_init_tex_pictures` | Loads the pictures of the init.tex bundle into the resource cache: at most four, the last one under the id 0xA |
 | `load_demo_common_pictures` | The same bundle read for the ids 1 up: each picture's cache entry is stored in the array given |
+| `Profile_DecodeInPlace` |  |
 | `update_flagged_player_objects` | Once the game is idle, updates each player object that is flagged and clears its flag |
+| `request_bank0_event_sound` |  |
 | `load_npc_motion_table_if_allowed` | Loads the motion table of the character with this id (one of the ids listed in D_00247710, ended by -1) into the roster grid, from the file named after the id ... |
 | `count_text_cells_by_encoding` | The same count for the file's text encoding: with a UTF-8 font, glyphs the font has count 1 and others 2, a control character 2, the tags none; with any other ... |
 | `end_room_sounds_and_clear_twin` | Starts the position sound of each of the four active slots (a fixed place, the slot's own position or the position of the object it follows) and then clears ... |
+| `encode_profile_container` |  |
 | `start_object_stream` | Starts the stream with this id on channel ch + 1 for the object o, from the stream slot the object names (4 when its byte 2 is set), and sets the channel's ... |
-
-Drafts that do not match the game yet: `Profile_DecodeInPlace`, `request_bank0_event_sound`, `encode_profile_container`, `load_archive_pictures_to_memory`, `load_select_pictures`.
+| `load_select_pictures` |  |
 
 ### [stubs_f1.c](stubs_f1.c)
 

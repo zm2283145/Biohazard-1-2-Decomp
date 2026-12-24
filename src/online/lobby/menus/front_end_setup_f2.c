@@ -12,36 +12,36 @@
 s32 set_active_font_render_flag(s32);
 s32 close_browser_and_restore_font();
 s32 load_eighth_font_into_own_block();
-extern s8 D_0062E64B[];
+extern s8 gLobbyScreenStep[];
 extern s8 f2_D_0062E23E[];
 void LobbyConnect_Reset(void);
 s32 poll_lobby_connect(void);
 void arm_screen_state1_mode7(void);
 void invoke_overlay_callbacks(void);
-extern s8 D_0062E64A[];
+extern s8 gLobbyScreen[];
 extern s8 D_0062E237[];
 void clear_frame_callbacks(void);
 s32 cpn_GetCNData();
 void set_background_colour(s32 i);
 s32 register_unique_render_callback_up(s32 *);
 void Loading_DrawPictureThrice(void);
-s32 func_00540240();
-s32 func_00542DD0();
+s32 Lobby_LoadFontAndDictionary();
+s32 FrontEnd_ClearFade();
 s32 func_00542E90();
 extern s32 draw_overlay_pool_and_avatars[];
 s32 init_lobby_avatar_workspace();
 s32 func_005491C0();
 void Lobby_InitKeyboard(void);
 s32 func_0059A980();
-s32 func_005BC9E0();
+s32 AccountScreens_Restart();
 s32 FriendTimers_Fill();
 s32 reset_net_session_state();
 void fade_screen_out(s32 id, s32 a1);
 s32 func_00540080();
 extern u8 D_0024B38C;
 s32 load_lobby_dictionary_into_workspace(void);
-void func_0059A740(s32, void *);
-void func_005BE050(u8 *);
+void AskRom_SetDictionary(s32, void *);
+void Lobby_GetTimeLimit(u8 *);
 s32 func_00540500();
 s32 release_scene_model_motion_caches_and_mode3_service_candidate();
 s32 LobbyConnect_ResetRetries();
@@ -62,7 +62,7 @@ s32 flReleasePaletteHandle_NOWAITDMA(u32);
 
 /* Resets the screen's graphics and turns the font back on.
    File 2 only. */
-void screen_gfx_reset(void) {
+void Screen_GfxReset(void) {
     close_browser_and_restore_font();
     load_eighth_font_into_own_block();
     set_active_font_render_flag(1);
@@ -75,7 +75,7 @@ void menu_state3_step(void) {
     s32 r;
 
     f2_D_0062E23E[0] = 1;
-    switch (D_0062E64B[0]) {
+    switch (gLobbyScreenStep[0]) {
     case 0:
         LobbyConnect_Reset();
         w[0x41B]++;
@@ -102,8 +102,8 @@ void menu_state3_step(void) {
 /* Clears the online front end's two state flags.
    File 2 only. */
 void FrontEnd_ClearFlags(void) {
-    D_0062E64A[0] = 0;
-    D_0062E64B[0] = 0;
+    gLobbyScreen[0] = 0;
+    gLobbyScreenStep[0] = 0;
 }
 
 /* Sets the online front end up from scratch: clears its work, sets up sound, palette, avatars and overlay callbacks, and installs draw_overlay_pool_and_avatars as the render callback.
@@ -111,7 +111,7 @@ void FrontEnd_ClearFlags(void) {
 void FrontEnd_Setup(void) {
     *(s8 *)0x3137A0 = 0;
     memset(gNetFront, 0, 0x79F4);
-    func_00542DD0();
+    FrontEnd_ClearFade();
     fade_screen_out(0, 1);
     set_background_colour(0);
     D_0062E237[0] = 1;
@@ -119,7 +119,7 @@ void FrontEnd_Setup(void) {
     clear_overlay_callback_pool();
     func_005491C0();
     Loading_DrawPictureThrice();
-    func_00540240();
+    Lobby_LoadFontAndDictionary();
     reset_net_session_state();
     clear_frame_callbacks();
     register_unique_render_callback_up(draw_overlay_pool_and_avatars);
@@ -128,7 +128,7 @@ void FrontEnd_Setup(void) {
     func_00542E90();
     cpn_GetCNData();
     FriendTimers_Fill();
-    func_005BC9E0();
+    AccountScreens_Restart();
 }
 
 /* Sets the online front end up again without reloading the lobby connection's data.
@@ -137,7 +137,7 @@ void FrontEnd_Restart(void) {
     func_00540080();
     *(s8 *)0x3137A0 = 0;
     memset(gNetFront, 0, 0x79F4);
-    func_00542DD0();
+    FrontEnd_ClearFade();
     fade_screen_out(0, 1);
     set_background_colour(0);
     D_0062E237[0] = 1;
@@ -145,13 +145,13 @@ void FrontEnd_Restart(void) {
     clear_overlay_callback_pool();
     func_005491C0();
     Loading_DrawPictureThrice();
-    func_00540240();
+    Lobby_LoadFontAndDictionary();
     reset_net_session_state();
     clear_frame_callbacks();
     register_unique_render_callback_up(draw_overlay_pool_and_avatars);
     Lobby_InitKeyboard();
     func_0059A980();
-    func_005BC9E0();
+    AccountScreens_Restart();
 }
 
 /* Loads the front end's picture, font and conversion dictionary, a step a frame.
@@ -160,7 +160,7 @@ void FrontEnd_LoadAssets(void) {
     u8 *w = (u8 *)gNetFront;
     s32 assets;
 
-    switch (D_0062E64B[0]) {
+    switch (gLobbyScreenStep[0]) {
     case 0:
         Loading_DrawPictureThrice();
         load_eighth_font_into_own_block();
@@ -171,14 +171,14 @@ void FrontEnd_LoadAssets(void) {
         Loading_DrawPictureThrice();
         assets = load_lobby_dictionary_into_workspace();
         if (assets != 0) {
-            func_0059A740(D_00313814[0] + 0x32100, (void *)assets);
+            AskRom_SetDictionary(D_00313814[0] + 0x32100, (void *)assets);
         } else {
-            func_0059A740(0, 0);
+            AskRom_SetDictionary(0, 0);
         }
         w[0x41A] = 1;
         w[0x41B] = 0;
         *(s32 *)(w + 0x550) = 0xE10;
-        func_005BE050(w + 0x554);
+        Lobby_GetTimeLimit(w + 0x554);
         D_0024B38C = 0;
         break;
     }
@@ -198,8 +198,8 @@ void FrontEnd_OpenGameStart(void) {
     clear_overlay_callback_pool();
     clear_frame_callbacks();
     LobbyConnect_ResetRetries();
-    D_0062E64B[0] = 0;
-    D_0062E64A[0] = 5;
+    gLobbyScreenStep[0] = 0;
+    gLobbyScreen[0] = 5;
     *(s32 *)0x86BD9C = 0;
 }
 
@@ -211,20 +211,9 @@ s32 read_boot_state_byte(void) {
 
 /* Looks the front end's picture up and makes it the current texture.
    File 2 only. */
-void bind_front_end_picture(void) {
-    s32 tex;
-
-    tex = rescache_lookup_current(0x4100);
-    if (tex != 0) {
-        flReloadTexture(1, &tex);
-        flSetRenderState(4, tex);
-    }
-}
 
 /* Does nothing.
    File 2 only. */
-void unused_empty_step(void) {
-}
 
 /* Updates and draws the two overlay chains.
    File 2 only. */
@@ -250,7 +239,7 @@ void Effect_ClearWork(void) {
 /* Goes to the screen that reloads the lobby page, at its first step.
    File 2 only. */
 void LobbyPage_RequestReload(void) {
-    D_0062E64A[0] = 10;
+    gLobbyScreen[0] = 10;
     memset(D_00696DD0, 0, 0xC);
 }
 
@@ -269,5 +258,15 @@ void gs_free_texture_handle(s32 handle) {
     high = (u32)(handle & 0xFFFF0000) >> 0x10;
     if (high != 0) {
         flReleasePaletteHandle_NOWAITDMA(high);
+    }
+}
+
+void SoftkeyTextureSet(void) {
+    s32 tex;
+
+    tex = rescache_lookup_current(0x4100);
+    if (tex != 0) {
+        flReloadTexture(1, &tex);
+        flSetRenderState(4, tex);
     }
 }

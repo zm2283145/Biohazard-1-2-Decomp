@@ -11,7 +11,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | File | Game | Functions |
 |---|---|---|
 | [cd_clock.c](cd_clock.c) | Both games | `sceCdReadClock` |
-| [cdvd000.c](cdvd000.c) | Both games | `Newlib_SysExit_Thunk`, `_sceCd_cd_callback`, `cmd_sem_init`, `cdvd_exit`, `PowerOffCB` and 5 more |
+| [cdvd000.c](cdvd000.c) | Both games | `Newlib_SysExit_Thunk`, `_dpfne`, `_sceCd_cd_callback`, `_sceCd_cbLoop`, `sceCdInitEeCB` and 8 more |
 | [cdvd000_f2.c](cdvd000_f2.c) | File 2 only | `sceCdLayerSearchFile`, `sceCdDiskReady` |
 | [cdvd000_scan.c](cdvd000_scan.c) | Both games | `_sceCd_cd_read_intr`, `sceCdLayerSearchFile`, `_sceCd_ncmd_prechk`, `_sceCd_scmd_prechk`, `sceCdDiskReady_old` and 1 more |
 | [func_001924B0.c](func_001924B0.c) | Both games | `checkModelVersion` |

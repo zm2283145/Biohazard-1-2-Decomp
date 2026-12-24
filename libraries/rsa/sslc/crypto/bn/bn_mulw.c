@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
 /* BOTH GAMES | libraries > rsa > sslc > crypto > bn > bn_mulw.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (bn_mulw.c).
    The word-level multiply, multiply-and-add and square loops the big number code is built on. */
@@ -227,77 +227,4 @@ int n;  {
         }
     }
 
-#endif
-#if defined(BN_LLONG) && defined(BN_DIV2W)
-#else
-
-#ifdef NON_MATCHING /* right length, 55 of 119 words differ: gcc keeps the 0xffffffff mask in s8 and spills dl; the game keeps dl in s8. Declaration order, goto loops and gcc flags searched */
-/* Divides the double word h:l by d and returns the quotient word; -1 when d is 0. Where SSLeay's bn_div64
-   prints "Division would overflow" and aborts, this one returns 0. The game also works out th=q*dh again on each
-   pass of the quotient correction loop, where SSLeay keeps it in t. */
-// src: SSLeay 0.9.0 crypto/bn/bn_mulw.c bn_div64
-BN_ULONG bn_div_words(h,l,d)
-BN_ULONG h,l,d;
-	{
-	BN_ULONG dh,dl,q,ret=0,th,tl,t;
-	int i,count=2;
-
-	if (d == 0) return(BN_MASK2);
-
-	i=BN_num_bits_word(d);
-	if ((i != BN_BITS2) && (h > (BN_ULONG)1<<i))
-		return(0);
-	i=BN_BITS2-i;
-	if (h >= d) h-=d;
-
-	if (i)
-		{
-		d<<=i;
-		h=(h<<i)|(l>>(BN_BITS2-i));
-		l<<=i;
-		}
-	dh=(d&BN_MASK2h)>>BN_BITS4;
-	dl=(d&BN_MASK2l);
-	for (;;)
-		{
-		if ((h>>BN_BITS4) == dh)
-			q=BN_MASK2l;
-		else
-			q=h/dh;
-
-		for (;;)
-			{
-			th=q*dh;
-			t=h-th;
-			if ((t&BN_MASK2h) ||
-				((dl*q) <= (
-					(t<<BN_BITS4)+
-					((l>>BN_BITS4)&BN_MASK2l))))
-				break;
-			q--;
-			}
-		tl=q*dl;
-		t=(tl>>BN_BITS4);
-		tl=(tl<<BN_BITS4);
-		th+=t;
-
-		if (l < tl) th++;
-		l-=tl;
-		if (h < th)
-			{
-			h+=d;
-			q--;
-			}
-		h-=th;
-
-		if (--count == 0) break;
-
-		ret=(q&BN_MASK2l)<<BN_BITS4;
-		h=((h<<BN_BITS4)|(l>>BN_BITS4))&BN_MASK2;
-		l=(l&BN_MASK2l)<<BN_BITS4;
-		}
-	ret|=q;
-	return(ret);
-	}
-#endif
 #endif

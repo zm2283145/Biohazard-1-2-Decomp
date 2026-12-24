@@ -11,11 +11,11 @@ extern u8 D_0023C1E0;
 extern char D_008B8F00[][0x14];
 extern char D_008B8EE0[];
 extern u8 gNetFront[];
-extern u8 D_0062E64A[];         /* the lobby's screen (0 to 9) */
+extern u8 gLobbyScreen[];         /* the lobby's screen (0 to 9) */
 
 void LobbyConnect_Reset(void);
 void clear_overlay_callback_pool(void);
-void func_00542DD0(void);
+void FrontEnd_ClearFade(void);
 
 /* Notes the server of this connection as tried, so it is not chosen again; at most 10 are kept.
    Both games. */
@@ -31,10 +31,10 @@ void cnLbc_Set_NgServerId(void) {
    server again (func_005400D0 in File 1, menu_state3_step in File 2). The mail screens, the results and rankings
    screens and File 1's func_005BCE30 call it.
    Both games. */
-void func_005BC990(void) {
+void Lobby_StartOver(void) {
     LobbyConnect_Reset();
     clear_overlay_callback_pool();
     memset(gNetFront, 0, BY_GAME(0xB8B4, 0x79F4));
-    D_0062E64A[0] = 3;
-    func_00542DD0();
+    gLobbyScreen[0] = 3;
+    FrontEnd_ClearFade();
 }

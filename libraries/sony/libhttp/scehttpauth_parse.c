@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
 /* BOTH GAMES | libraries > sony > libhttp > scehttpauth_parse.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttpauth.c).
    Reading authentication replies: the challenges of WWW-Authenticate and Proxy-Authenticate, and the check of the
@@ -111,8 +111,6 @@ fail:
     return 0;
 }
 
-#ifdef NON_MATCHING
-/* 10 words differ: the original loads all five values before it stores them, here loads and stores alternate. */
 extern char D_0071A940[];       /* "Authentication-Info" */
 extern char D_0071A958[];       /* "Proxy-Authenticate-Info" */
 
@@ -160,7 +158,6 @@ fail:
     }
     return 0;
 }
-#endif
 
 /* Checks the rspauth computed by the server against au. Returns 1 if it
    matches or there is nothing to check, 0 if it does not, -1 with

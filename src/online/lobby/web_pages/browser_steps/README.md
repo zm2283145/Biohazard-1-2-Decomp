@@ -35,7 +35,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `close_browser_and_restore_font` | Closes the browser: frees the cached pictures, ends the web download, and loads the font and text list the lobby uses |
 | `Browser_StartLeaving` | On a request to leave the browser, once: cancels the requests and waits for them in a step picked by how far the page has loaded (asked for: 15; images: 12), ... |
 | `Browser_RunFrame` | One frame of the browser: reads the pad, runs the downloads and the leave request, runs the current screen's step and draws; returns the browser's result |
-| `Browser_ReadPad` | Copies the pad into the browser's work: the buttons, and for each stick how far it is tilted and its direction in 16 steps |
 | `Page_WaitPostThenLeave` | Waits for the browser's answer, then quits the browser and moves it to its last stage |
 | `Browser_Timers` | Counts down the page's style wait, its META refresh delay (while the menu, input and box states allow) and the timer of the last move |
 | `Page_CreateFrame` | Loads the browser's pictures and sets up each of its drawing parts |
@@ -45,7 +44,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `move_layers_before_quit` | Moves and draws every layer once more, so that its objects can close |
+| `BsQuit01_Push1` | Moves and draws every layer once more, so that its objects can close |
 | `free_page_objects_on_quit` | Frees the page's objects |
 | `release_page_for_quit` | Releases the page's textures and all the work objects and ends with result 1 |
 | `To_ReqCancelWait` | Cancels all requests and goes to step step, which waits until they are |
@@ -53,7 +52,10 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 ### [page_has_arrived.c](page_has_arrived.c)
 
-Drafts that do not match the game yet: `lay_out_arrived_page`.
+| Function | What it does |
+|---|---|
+| `Page_ClampScroll` | Keeps a scroll position at most max; one within it is pulled back by back pixels |
+| `lay_out_arrived_page` | Takes the fetch result, then lays the new page out and scrolls to the anchor its address named |
 
 ### [page_steps.c](page_steps.c)
 
@@ -62,13 +64,13 @@ Drafts that do not match the game yet: `lay_out_arrived_page`.
 | `BsNormalMode` | A frame of the browser in normal mode: empties the draw list, runs the mode's frame, then the dialogs' step |
 | `BsInitMain` | Runs the start's current step |
 | `Page_FreeObjs` | Gives the page's works back, up to the first empty entry of their list |
-| `Browser_TakeStartUrl` | Starts a page: takes its address from D_0068C4A0, notes whether it is the session or the next address of the account texts, and empties the draw command buffer |
+| `Browser_TakeStartUrl` | Starts a page: takes its address from gBrowserStartUrl, notes whether it is the session or the next address of the account texts, and empties the draw command ... |
 | `Browser_StartFirstPage` | Resets the browser's login form to the default account and shows picture 7 |
 | `Browser_RunLobbyStep` | The lobby's pages' BMODE_RUN: the current step's function (Loading_Request after it is empty) |
-| `Page_RequestStep` | Runs the page's receive step: a page Browser_TakeStartUrl marked has the login posted to it (when D_0023BD3C is 1 or 2), any other is asked for by its address |
+| `Page_RequestStep` | Runs the page's receive step: a page Browser_TakeStartUrl marked has the login posted to it (when gBrowserKeepAccount is 1 or 2), any other is asked for by its ... |
 | `Page_ParseStep` | Parses the received page and notes whether its route is one of the fixed ones whose address pairs are kept |
 | `run_shown_page` | Runs a page whose pictures are still loading: when the page's style has CANCEL and the Start button was pressed, stops the load and cancels the requests; when ... |
-| `reset_page_object_states` | Sets the state byte of each dialog object and moves to step 1 |
+| `Browser_CloseAllDialogs` | Sets the state byte of each dialog object and moves to step 1 |
 
 ### [posting_to_the_server.c](posting_to_the_server.c)
 
@@ -114,9 +116,8 @@ Drafts that do not match the game yet: `lay_out_arrived_page`.
 
 | Function | What it does |
 |---|---|
+| `Browser_WaitForPage` | One frame of waiting for the requested page: asks CheckHTMLSource what has arrived and acts on its answer |
 | `BsBody03_PrsSrc` | One frame of reading the page: runs a step of the HTML parser (run_html_parser_slice) and moves on by what it reports |
-
-Drafts that do not match the game yet: `Browser_WaitForPage`.
 
 ### [watching_the_connection.c](watching_the_connection.c)
 

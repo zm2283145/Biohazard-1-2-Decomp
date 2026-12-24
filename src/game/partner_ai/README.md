@@ -14,6 +14,7 @@ Built into SINGLE.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or
 |---|---|
 | `dispatch_single_control_primitive_by_id` | Runs step k of the table at 0x839CA0 |
 | `poll_navigation_status` | Looks for the way on (advance_single_actor_navigation into unk105A): 3 when there is none; 4 when, waiting (unkFF6 3-5), the place it heads for is a room link; ... |
+| `AngleRad` |  |
 | `run_action3_behavior_dispatch` | The moving step: runs the table entry for the thinking step's next state (unk103B), then ends it (flag 4) |
 | `control_primitive0_stub` | Not done |
 | `hold_control_400_until_state_change` | Sub-step: holds button 0x400 until action 0x80, then until the second action step or a weapon without flag 2 |
@@ -34,12 +35,11 @@ Built into SINGLE.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or
 | `dispatch_reason3_behavior` | Runs entry k of the table at 0x839CF0 |
 | `single_actor_special_reason_or_slot_flag` | 1 for type other than 0, or with nothing in hand while the next state is 6 |
 
-Drafts that do not match the game yet: `AngleRad`, `send_partner_near_enemy`.
-
 ### [choosing_a_goal.c](choosing_a_goal.c)
 
 | Function | What it does |
 |---|---|
+| `HelpChanceRow` | The row of the chance table D_007F1EB0 for how the player needs help: the dying row for 1, else the other |
 | `reevaluate_goal_from_weights` | The partner picks what to think about (set_single_actor_goal_and_clear_nested_state_candidate's step) when it may: the urgent cases first, then its strongest ... |
 | `test_single_actor_goal_interruption_mask` | Whether something in `mask` happened that should stop the partner's thinking step (0: it is busy and can't be stopped) |
 | `dispatch_goal_with_reentry` | A partner's thinking: its steps until one says stop |
@@ -134,8 +134,8 @@ Drafts that do not match the game yet: `AngleRad`, `send_partner_near_enemy`.
 |---|---|
 | `mark_partner_watching_other` | Flags the partner (unk1048 & 2) when its watched character isn't the enemy unk106E names |
 | `func_007E3A20` | Without a target (0x106E) and with find_nearest_kind7_zone at its place: half the time |
-
-Drafts that do not match the game yet: `ZoneAtHeight`, `find_nearest_kind7_zone`.
+| `ZoneAtHeight` | Whether height y is within zone z (200 under it at most) |
+| `find_nearest_kind7_zone` | The nearest on kind 7 zone of id 4 at pos's height (within 10000); pos moves to its centre |
 
 ### [fighting_steps.c](fighting_steps.c)
 
@@ -250,9 +250,8 @@ Drafts that do not match the game yet: `ZoneAtHeight`, `find_nearest_kind7_zone`
 | `RandBelow` | A random number below n (0 when n is) |
 | `start_route_to_unvisited_link` | Asks collect_sorted_room_link_bytes for a way from the nearest place; moves to the link it gives (1: no way) |
 | `lookup_policy_value` | The value in column col for (a, b) under key; 0 when there is none |
+| `classify_single_node_reverse_edge_action` | What the way into place of room is: 4, 5, 8, 9 or 11 from the ways of the places it leads to, else by its switch; -1 when nothing |
 | `query_or_execute_single_cross_room_action_candidate` | Takes the way from the partner's place by what it is (classify_single_node_reverse_edge_action: 4 and 5 doors, 8 and 9 passages, 11 a pair of places): how 1 ... |
-
-Drafts that do not match the game yet: `classify_single_node_reverse_edge_action`.
 
 ### [helping_the_player.c](helping_the_player.c)
 
@@ -273,9 +272,8 @@ Drafts that do not match the game yet: `classify_single_node_reverse_edge_action
 | Function | What it does |
 |---|---|
 | `choose_partner_item_for_lead` | The item among slots the partner should pick for the lead: for characters 3 and 7 first by the lead's state (low health, status, the partner's status), then by ... |
+| `pick_partner_item_for_request` | For a lead's request item (0x136, 0x137, 0x13A, 0x13C), picks the partner's item among its 0xF-0x12 (the one asked for first, an empty one at once) into \*out; ... |
 | `run_partner_bring_item_step` | The partner's step bringing the lead his item (unk10AC): walks to him (and back to where he was), waits within 200, and hands over; gives up when the lead is ... |
-
-Drafts that do not match the game yet: `pick_partner_item_for_request`.
 
 ### [partner_items_f2.c](partner_items_f2.c)
 
@@ -297,15 +295,17 @@ Drafts that do not match the game yet: `pick_partner_item_for_request`.
 
 | Function | What it does |
 |---|---|
+| `classify_item_capacity_or_combine` | Whether the partner can take item: 1 when it has room, 3 when character 6's extra slots have room, 4 when it combines with a carried item (stored in \*at), 2 ... |
 | `plan_single_inventory_keep_or_replace` | With no room for item: which of the partner's items to give up for it |
 | `Partner_TakeItem` | Takes item into a free slot (Char_AddItem), or character 6's extra slots; with none free first gives up one of its own it need not keep (the last usable one) |
 | `classify_single_item_combine_or_consume` | Whether the partner wants item: for an item with flag 2, 2 (and \*at) when it has a stack of it that isn't full; for flag 4 (a cure), 1 when it helps what ails ... |
 | `does_cure_help_partner` | 1 when a cure (item flag 4) helps what ails the partner (bleeding, status 1, the virus level, or health under its character's share) |
 | `find_weapon_taking_ammo` | For ammunition (item flags 0xC02): when the weapon picked from what the partner holds takes it (Item_GetCombineKind 1, 7, 0xC or 0x16), 2 with the weapon in ... |
 | `U16Val` |  |
+| `acquire_or_replace_single_inventory_item` |  |
 | `execute_single_inventory_admission_result_candidate` | The partner does what it picked up item for (how: 1 take it, 2 with at, 3, 4 ...), then the reservations go; single_inventory_refresh_main_thunk if it did |
 | `select_item_partner_action` | Whether the partner should load the weapon in hand (the ammunition find_compatible_partner_id finds into at): with no enemy, or with few rounds left and its ... |
-| `service_inventory_event_mask` | The partner's requests (0x1096: 1 pick up an item, 2 ..., 4, 8 items), each taken once: 1 when one starts its thinking step (7, 8, 9); none while ... |
+| `service_inventory_event_mask` | The partner's requests (inventoryEvents: 1..0x20), each taken once: 1 when one starts its thinking step (7, 8, 9 or 0x10); none while ... |
 | `run_single_actor_goal_seven_action_four` | Thinking step 0 (idle): on first entry set_single_actor_action_and_clear_substates 4; when it isn't moving, service_inventory_event_mask on unk1096 (1 if that ... |
 | `run_single_actor_goal_eight_action_five` | The same with set_single_actor_action_and_clear_substates 5 |
 | `run_single_actor_goal_nine_action_six` | The same with set_single_actor_action_and_clear_substates 6 |
@@ -314,8 +314,7 @@ Drafts that do not match the game yet: `pick_partner_item_for_request`.
 | `select_nearby_unclaimed_room_record` | Looks for a free item of the room lying where the partner stands (within 50 across, from 20 above the item's height to 180 below it) and notes it with where it ... |
 | `admit_single_inventory_item` | Whether the partner can take room item `item` (ours or free, in reach of Item_CanTake): classify_item_capacity_or_combine's result (2: then ... |
 | `acquire_char6_extra_item` | The one with two hands for items (unkB98 6) takes item into its second set; its owner (if any) gives it up |
-
-Drafts that do not match the game yet: `S32Val`, `classify_item_capacity_or_combine`.
+| `func_007E74C0` | What the partner does with its item when the player asks about it: 0 nothing, 1 it used or combined it itself, 2 it takes it in hand, 3 or 6 it combines it ... |
 
 ### [picking_up_items_f2.c](picking_up_items_f2.c)
 
@@ -341,12 +340,14 @@ Drafts that do not match the game yet: `S32Val`, `classify_item_capacity_or_comb
 | `find_group_zero_node_with_segment_filter` |  |
 | `find_nearest_group_zero_room_node` |  |
 | `test_nav_segment_collision` | Whether the way from `from` to `to` (10 up, `to` 20 up) is blocked by something other than the kinds a partner can pass (hit gets what it hit) |
+| `estimate_actor_travel_units` | How many frames motion takes the partner from `from` to `to`, by its speed for the motion's row (rows 0-6 also by unkB9B); half as many while gOptionsHalfRate |
 | `collect_actor_current_or_forward_regions` | collect_matching_region_objects at a point by the partner (by its action: where it stands, or ahead) |
+| `collect_matching_region_objects` | The zones (on, and not unk3D) at pos (kind 0x85: at the partner; 0x80/0x81 within r) whose top is near pos's height, into out by priority (unk32); how many |
 | `find_chained_action_twelve_neighbor` | The place after place's first way on, along its kind 12 way; -1 when there is none |
 | `get_actor_destination_node` | The place the partner heads for: its own in this room, else the link's (unk10AA) |
 | `copy_actor_destination_xyz` | That place's position |
 
-Drafts that do not match the game yet: `choose_weighted_admitted_room_node`, `estimate_actor_travel_units`, `collect_matching_region_objects`, `select_position_node_query_mode`.
+Drafts that do not match the game yet: `choose_weighted_admitted_room_node`, `select_position_node_query_mode`.
 
 ### [talking_f1.c](talking_f1.c)
 
@@ -359,6 +360,10 @@ Drafts that do not match the game yet: `choose_weighted_admitted_room_node`, `es
 ### [talking_f2.c](talking_f2.c)
 
 **File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Partner_QueueAdLib` | Queues the ad-lib for a situation |
 
 ### [using_items.c](using_items.c)
 
@@ -430,7 +435,7 @@ Drafts that do not match the game yet: `combine_char_specific_items`.
 | `single_target_within_descriptor_reach` | Whether the watched character (unk1068) is within reach: 100 for classify_record_empty_state's 1, else the weapon's reach (at least 200 for character kind ... |
 | `classify_record_empty_state` | What the partner can do with the item in hand: 0 nothing in hand, or one with a count (unk24) left; else 1 for characters 0 and 3, 2 for the others |
 | `select_single_empty_record_fallback_task` | When classify_record_empty_state gives 2: step 2 for 200 frames |
-| `find_compatible_partner_id` | File 2: 23 instructions differ (saved registers), so File 2 still links its assembly |
+| `find_compatible_partner_id` | Which carried item reloads weapon w: the fullest ammunition that holds more than the weapon does, else the fullest box that combines with it; File 2 lets ... |
 | `get_single_inventory_priority_byte` | How good the item in slot is to the partner in hand (lower better, 0xFF never): breakable ones by what's left of them, others by D_00839D50's tables of id and ... |
 | `func_008356E0` | With its enemy out of D_0083A1F0's range: the best (get_single_inventory_priority_byte) of the partner's other weapons that can be loaded ... |
 | `select_single_current_inventory_item` | The weapon the partner should hold (the best get_single_inventory_priority_byte ranks of the weapons it has, not 0x135 or 0x20) into \*item: 1 to change to it, ... |

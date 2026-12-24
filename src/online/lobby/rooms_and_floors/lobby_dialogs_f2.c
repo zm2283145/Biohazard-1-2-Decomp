@@ -26,7 +26,7 @@ void create_modal_for_tagged_text(s32, char *);
 void create_predefined_modal_text_callback(s32);
 void create_modal_with_choice_cursor(s32, s16 *);
 void request_bank12_sound_by_event(s32);
-void func_0055B020(void *);
+void Room_RequestLeave(void *);
 void func_005D3450();
 void NetFront_ResetBackground();
 void ui_draw_set_size(s32);
@@ -38,7 +38,7 @@ s32 input_confirm_pressed(void);
 s32 input_cancel_pressed(void);
 s32 cursor_nav_byte(s16 *, s32, s32);
 s32 Mailbox_ClampCursor(u8 idx, u8 cur);
-void func_00543840(s16 *, s32, s32);
+void Cursor_NavRepeatKeyboard(s16 *, s32, s32);
 void Menu_MoveListCursor(s16 *, s16 *, u8, s32, s32);
 void FriendCheck_SetNext(void *, s32);
 void FriendCheck_Run(void);
@@ -118,7 +118,7 @@ s32 Mailbox_StepList(NetF2Work *w, NetF2Dialog *d) {
    goes back to the list.
    File 2 only. */
 s32 Mailbox_StepMessageMenu(NetF2Work *w, NetF2Dialog *d) {
-    func_00543840(&d->top, 2, 3);
+    Cursor_NavRepeatKeyboard(&d->top, 2, 3);
     if (input_confirm_pressed() != 0) {
         switch (d->top) {
         case 0:
@@ -398,7 +398,7 @@ void Room_StepLeave(NetF2Work *w) {
     case 0:
         start_request_timeout();
         w->request = 0x19;
-        func_0055B020(func_005D3450);
+        Room_RequestLeave(func_005D3450);
         w->step3++;
         break;
     case 1:

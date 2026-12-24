@@ -7,7 +7,7 @@
 extern u8 gNetFrontAwaitedRequest[];
 extern s8 gNetFrontStep3[];
 extern s8 gNetFront[];
-extern s8 D_0062E242[];
+extern s8 gNetFrontSubStep[];
 extern s8 D_006354A2[];
 
 /* Request callbacks: gNetFront is the screen (6 ignores late answers), gNetFrontAwaitedRequest the request awaited. */
@@ -42,7 +42,7 @@ void func_005AA7C0(void) {
    File 2 only. */
 void advance_lobby_sub_step(void) {
     if (gNetFront[0] != 6) {
-        D_0062E242[0] += 1;
+        gNetFrontSubStep[0] += 1;
     }
 }
 

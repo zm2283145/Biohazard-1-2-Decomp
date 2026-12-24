@@ -39,7 +39,7 @@ typedef struct {
     int size;
 } CaData;
 
-extern CpWork *D_0023C08C;
+extern CpWork *gBrowserWork;
 extern struct sceHTTPHeaderList *D_0023C24C;
 extern struct sceHTTPHeaderList *D_0023C250;
 extern struct sceHTTPHeaderList *D_0023C254;
@@ -211,7 +211,7 @@ int HttpTaskInitialize(void) {
     D_0023C254 = 0;
     D_0023C24C = 0;
     D_0023C250 = 0;
-    memset(&D_0023C08C->http[0], 0, sizeof(CpHttp));
+    memset(&gBrowserWork->http[0], 0, sizeof(CpHttp));
     CpInetHttpInitialize();
     Browser_InitHeap();
     sceHTTPSetMallocFunction(func_00574C70);
@@ -231,7 +231,7 @@ CpHttp *HttpTaskPull(void) {
     unsigned int i;
     CpHttp *http;
 
-    for (i = 0, http = &D_0023C08C->http[0]; i < 1; http++, i++) {
+    for (i = 0, http = &gBrowserWork->http[0]; i < 1; http++, i++) {
         if (http->used == 0) {
             memset(http, 0, sizeof(CpHttp));
             http->used = 1;
@@ -249,7 +249,7 @@ int HttpTaskPullCheck(void) {
     unsigned int i;
     CpHttp *http;
 
-    for (i = 0, http = &D_0023C08C->http[0]; i < 1; http++, i++) {
+    for (i = 0, http = &gBrowserWork->http[0]; i < 1; http++, i++) {
         if (http->used == 0) {
             return 1;
         }
@@ -510,14 +510,14 @@ void http_test_00(CpHttp *http) {
         if (n < 0 || n >= 3) {
             CP_HTTP_END(http, 1, 0, 0xB);
         } else {
-            size = strlen(D_0023C08C->mem_files[n]);
+            size = strlen(gBrowserWork->mem_files[n]);
             if (size == 0) {
                 CP_HTTP_END(http, 1, 0, 0xB);
             } else {
                 if (http->buf_size <= size) {
                     size = http->buf_size - 1;
                 }
-                memcpy(http->buf, D_0023C08C->mem_files[n], size);
+                memcpy(http->buf, gBrowserWork->mem_files[n], size);
                 http->buf[size] = 0;
                 http->len = size;
                 if (http->convert) {
@@ -940,8 +940,8 @@ void http_test_13(CpHttp *http) {
         Write_Socket(D_0068B540);
         break;
     case 2: {
-        unsigned char *send = (unsigned char *)D_0023C08C + 0x1A000;
-        unsigned char *code = (unsigned char *)D_0023C08C + 0x29000;
+        unsigned char *send = (unsigned char *)gBrowserWork + 0x1A000;
+        unsigned char *code = (unsigned char *)gBrowserWork + 0x29000;
         int key;
         int r;
         char *q;

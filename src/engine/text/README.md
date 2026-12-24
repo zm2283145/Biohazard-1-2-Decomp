@@ -48,10 +48,12 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `set_active_font_render_flag` | Sets the flag that switches render state 0x6C on when the main list is sent |
 | `set_active_font_palette_index` | Sets the active font's palette (CLUT) index |
 | `set_active_font_packed_rgba` | Sets the active font's colour (packed RGBA) |
+| `append_gs_image_upload_dma_packet` |  |
 | `append_font_blend_and_clamp_packet` | GS packet at the start of a list: sets the blend mode (register 0x42) and clamps texture coordinates to the glyph size (register 0x08) |
 | `append_font_gs_state_packet` | The same as append_font_blend_and_clamp_packet's packet, then the Z buffer register with writes masked |
 | `append_font_palette_uploads` | Upload the palettes |
 | `set_up_picture_font_list` | Sets the second draw list up for font mode over the font file at font, with no glyph buffers of its own, and returns the font file's address |
+| `set_up_main_list_in_own_memory` |  |
 | `load_eighth_font_into_own_block` | Loads the eighth font file into its own 2.5 MB block and sets the main draw list up over it |
 | `load_font_and_start_text_list` | Loads font file mode (its top bit set means the file is already loaded), sets the main draw list up over it and starts the text |
 | `register_unique_render_callback_up` | Adds a function to the per-frame draw callbacks (at most 8) unless it is already there |
@@ -106,7 +108,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `draw_debug_text` | Prints a string at the cursor, wrapping at 640 and stopping below 448 |
 | `append_atlas_glyph_sprite` | A glyph sprite of the 8x8 font sheet (16 per row) at pixels (x, y), w by h: colour, then the two corners' UV and XYZ. Returns the next packet slot |
 
-Drafts that do not match the game yet: `append_gs_image_upload_dma_packet`, `set_up_main_list_in_own_memory`, `draw_expanded_glyphs_with_shadow`.
+Drafts that do not match the game yet: `draw_expanded_glyphs_with_shadow`.
 
 ### [gallery_label_tables_f2.c](gallery_label_tables_f2.c)
 
@@ -218,8 +220,7 @@ Drafts that do not match the game yet: `append_gs_image_upload_dma_packet`, `set
 | `func_001C1EF0` | Returns string n of the current language's text table at 0x21F040 |
 | `func_001C1F40` | Returns string n of the current language's text table at 0x21F080 |
 | `func_001C1850` | The same, for the 93 numbered entries; NULL for a number outside them |
-
-Drafts that do not match the game yet: `func_001C18D0`.
+| `func_001C18D0` |  |
 
 ### [textwidth_f2.c](textwidth_f2.c)
 

@@ -3,24 +3,20 @@
 
    From Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026 itsbigcforme67 and the mh1-xbox contributors;
    LICENSES/borrowed-mh1.txt): src/lobby/f/lb_z41.c.
-
-   The names are those projects'; a #define gives the one the game's symbol lists use. */
-#define ParseRet D_0023C07C
-#define ParseArg D_0023C080
+   The names are those projects'. */
 
 #include "capcom/common_9.h"
+#include "lobby_web_pages_reading_html_decls.h"
+#include "capcom/html.h"
+#include "starting_and_running_decls.h"
 
 extern s32 ParseRet;
 extern char *ParseArg;              /* the page's HTML */
-extern u8 ParseReq;                 /* 1 while a page is being read */
-void restart_html_parse(void);
 #define T0_COUNT (*(volatile u32 *)0x10000000) /* EE timer 0 */
-extern s16 ParseCk_ret;
-s32 Html_Parse(u8 *page, u16 maxTags, u8 inFrame);
 
 /* BsParseStart: lobby web browser, parse start.
    Starts reading a page's HTML, unless one is being read.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005D93C0
 void BsParseStart(char *page) {
     if (ParseReq == 0) {
@@ -34,7 +30,7 @@ void BsParseStart(char *page) {
 /* Runs the HTML parser on the page being loaded for up to 0x40 ticks of EE timer 0, then reports the load's state: 0 or
    1 while it goes on, 2 when done; NULL when no page is being parsed. (The case for 3 is never reached: Html_Parse does
    not return it.) MH1's BsParseCheck is the same code.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005D9410
 s16 *run_html_parser_slice(u8 inFrame) {
     s32 result;

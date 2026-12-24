@@ -27,8 +27,8 @@ extern NetMatchRecord D_0064CA94[];
 extern u8 send_work[];
 #ifdef VERSION_F2
 extern u8 D_0066A802[], D_0066A803[];
-void func_005587F0(void *, s32);
-#define SetSendResult(w, r) func_005587F0(w, r)
+void Request_SetResult(void *, s32);
+#define SetSendResult(w, r) Request_SetResult(w, r)
 #else
 void SetSendResult(void *, s32);
 #endif
@@ -47,7 +47,7 @@ u32 strlen(const char *);
 /* Answers the server's 0x6138 with the match record, or with result 0xFF when there is none.
    match: with copy propagation on, mwcc reads the first field by address instead of through r
    Both games. */
-void func_00556C90(void) {
+void Lbs_AnswerMatchRecord(void) {
     NetMatchRecord *r = D_0064CA94;
 
     SetSendCommand(send_work, 0x19);

@@ -94,6 +94,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | Function | What it does |
 |---|---|
 | `func_001C2A50` | Clears the card work area in the load buffer, lays out its sub-buffers and places the screen's text |
+| `func_001C2E20` |  |
 | `func_001C0940` | Clears the card work area in the load buffer and lays out its sub-buffers |
 | `save_screen_overwrite` | Saves over what is on the card: takes the card's extra sections over first, asks before writing or formatting |
 | `save_screen_load_take_over` | Loads the save from the card and, after asking, takes its extra sections over |

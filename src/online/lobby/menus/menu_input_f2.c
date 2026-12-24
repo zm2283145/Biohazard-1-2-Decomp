@@ -5,9 +5,9 @@
 #include "capcom/types_4.h"
 
 extern s32 gNetPad[];
-extern u8 D_0062DCEA[];
+extern u8 gNetUsbKey[];
 
-/* 1 when a pad bit of mask is held (gNetPad), or the key that stands for the button is down: D_0062DCEA holds a key
+/* 1 when a pad bit of mask is held (gNetPad), or the key that stands for the button is down: gNetUsbKey holds a key
    code that reads as a USB keyboard usage code (0x28 Return, 0x29 Escape, 0x4F to 0x52 the arrows).
    @bug: only the first button group of mask in the order below is tried against the key, so a mask with two groups
    (such as 0x30, confirm and cancel) never tests the second one's key; input_pressed in File 1 does the same.
@@ -17,51 +17,51 @@ s32 test_requested_held_menu_input_mask(s32 mask) {
         return 1;
     }
     if (mask & 0x20) {
-        if (D_0062DCEA[0] == 0x28) {
+        if (gNetUsbKey[0] == 0x28) {
             return 1;
         }
     } else if (mask & 0x10) {
-        if (D_0062DCEA[0] == 0x29) {
+        if (gNetUsbKey[0] == 0x29) {
             return 1;
         }
     } else if (mask & 0x40004) {
-        if (D_0062DCEA[0] == 0x50) {
+        if (gNetUsbKey[0] == 0x50) {
             return 1;
         }
     } else if (mask & 0x80008) {
-        if (D_0062DCEA[0] == 0x4F) {
+        if (gNetUsbKey[0] == 0x4F) {
             return 1;
         }
     } else if (mask & 0x10001) {
-        if (D_0062DCEA[0] == 0x52) {
+        if (gNetUsbKey[0] == 0x52) {
             return 1;
         }
     } else if (mask & 0x20002) {
-        if (D_0062DCEA[0] == 0x51) {
+        if (gNetUsbKey[0] == 0x51) {
             return 1;
         }
     } else if (mask & 0x800) {
-        if (D_0062DCEA[0] == 0x4E) {
+        if (gNetUsbKey[0] == 0x4E) {
             return 1;
         }
     } else if (mask & 0x400) {
-        if (D_0062DCEA[0] == 0x4B) {
+        if (gNetUsbKey[0] == 0x4B) {
             return 1;
         }
     } else if (mask & 0x80) {
-        if (D_0062DCEA[0] == 0x4D) {
+        if (gNetUsbKey[0] == 0x4D) {
             return 1;
         }
     } else if (mask & 0x40) {
-        if (D_0062DCEA[0] == 0x4A) {
+        if (gNetUsbKey[0] == 0x4A) {
             return 1;
         }
     } else if (mask & 0x8000) {
-        if (D_0062DCEA[0] == 0x3A) {
+        if (gNetUsbKey[0] == 0x3A) {
             return 1;
         }
     } else if (mask & 0x100) {
-        if (D_0062DCEA[0] == 0x3B) {
+        if (gNetUsbKey[0] == 0x3B) {
             return 1;
         }
     }

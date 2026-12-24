@@ -621,7 +621,7 @@ s32 __cnet_SendReq_AnnexMember(void);
 /* Clears the annex's member list and asks for it; cb is the callback. Returns the request's slot, -1 when none is
    free.
    Both games. */
-int func_0055ED40(int cb) {
+int Annex_RequestMemberList(int cb) {
     int slot = __cnetSub_Set_BgProcess(1, 0, cb);
 
     if (slot != -1) {

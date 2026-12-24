@@ -1,3 +1,4 @@
+/* BOTH GAMES | include > browser_calls.h */
 #ifndef BROWSER_CALLS_H
 #define BROWSER_CALLS_H
 

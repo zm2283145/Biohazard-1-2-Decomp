@@ -2,7 +2,7 @@
 
 // Names from other decomps' C for the same code, added by a script that is not part of this repository
 // src: PAL-SERVER netwk 0x005AC380 GUESS (confidence: medium)
-screen_gfx_reset = 0x00543080; // type:func
+Screen_GfxReset = 0x00543080; // type:func
 // src: PAL-SERVER netwk 0x005AC400 GUESS (confidence: high)
 menu_state3_step = 0x00543100; // type:func
 FrontEnd_OpenGameStart = 0x00543650; // type:func guess
@@ -26,7 +26,7 @@ Download_StepFiles = 0x005457D0; // type:func guess
 Notice_StepMessage = 0x005458E0; // type:func guess
 // src: BEHAVIOUR copies the downloaded files into the script buffer, 0x40 aligned, and keeps their addresses
 Download_KeepFiles = 0x00545A10; // type:func guess
-bind_front_end_picture = 0x005465D0; // type:func guess
+SoftkeyTextureSet = 0x005465D0; // type:func guess
 PlazaList_Build = 0x00546660; // type:func guess
 PlazaList_DrawBar = 0x00546860; // type:func guess
 PlazaList_DrawRow = 0x00546DD0; // type:func guess
@@ -63,7 +63,7 @@ MsgText_DrawLine = 0x005758E0; // type:func guess
 MsgText_DrawCentred = 0x005759F0; // type:func guess
 // src: PAL-SERVER netwk 0x005E82C0 GUESS (confidence: high)
 text_token_expand = 0x0057FC90; // type:func
-net_screens_start_stop = 0x0058AD70; // type:func guess
+Net_ScreensStartStop = 0x0058AD70; // type:func guess
 // src: PAL-SERVER netwk 0x0061F840 GUESS (confidence: high)
 stub_return_zero = 0x0058E050; // type:func
 // src: MH1-SYM 0x0010CAE0
@@ -73,9 +73,9 @@ NetScreens_LoadTextures = 0x00594410; // type:func
 // src: PAL-SERVER netwk 0x005F4B80 GUESS (confidence: high)
 softkbd_try_open = 0x005A2CB0; // type:func
 // src: PAL-SERVER netwk 0x005F58C0 GUESS (confidence: high)
-chatlog_spawn_line_objs = 0x005A3AD0; // type:func
+ChatLog_SpawnLineObjs = 0x005A3AD0; // type:func
 // src: PAL-SERVER netwk 0x005F5F80 GUESS (confidence: high)
-playerlist_ui_dispatch = 0x005A4250; // type:func
+PlayerList_UiDispatch = 0x005A4250; // type:func
 // src: PAL-SERVER netwk 0x005F62E0 GUESS (confidence: high)
 // src: BEHAVIOUR builds the player list screen's widgets
 PlayerList_Build = 0x005A45C0; // type:func guess
@@ -103,12 +103,12 @@ Room_EnterScreen = 0x005AC770; // type:func guess
 // src: PAL-SERVER netwk 0x005FB860 GUESS (confidence: high)
 // src: PAL-SERVER netwk 0x005FE620 GUESS (confidence: high)
 // src: PAL-SERVER netwk 0x005FF950 GUESS (confidence: high)
-lobby_page_dispatcher = 0x005ADB20; // type:func
+RoomScreen_Run = 0x005ADB20; // type:func
 // src: PAL-SERVER netwk 0x005FF9F0 GUESS (confidence: high)
 room_subpage_dispatcher = 0x005ADBC0; // type:func
 RoomPage_StepAskMembers = 0x005ADD00; // type:func guess
 // src: BEHAVIOUR moves the room shown to the next or previous one with the shoulder buttons; 1 when it changed
-RoomList_ShiftShown = 0x005AEB90; // type:func guess
+MemberList_ShiftShown = 0x005AEB90; // type:func guess
 // src: BEHAVIOUR read the code and its callers (review 57 fixes)
 set_area_marker_colour = 0x005B5D90; // type:func
 // src: PAL-SERVER netwk 0x00608760 GUESS (confidence: medium)
@@ -199,7 +199,7 @@ Room_StepLeave = 0x005D2AC0; // type:func guess
 Room_RequestLists = 0x005D2BA0; // type:func guess
 // src: PAL-SERVER netwk 0x0062E2A0 GUESS (confidence: high)
 // src: PAL-SERVER netwk 0x0062F500 GUESS (confidence: high)
-room_ui_build_tasks = 0x005D37E0; // type:func
+Room_UiBuildTasks = 0x005D37E0; // type:func
 // src: BEHAVIOUR widget task: the heading and the chosen member's name with its title
 RoomSlots_DrawMember = 0x005D3890; // type:func guess
 // src: BEHAVIOUR widget task: a mark that blinks along a sine wave (the same code as RoomSlots_Blink)
@@ -235,7 +235,7 @@ Dialog_ClearSteps = 0x00545680; // type:func guess
 Dialog_EndToFrontEnd = 0x005459E0; // type:func guess
 tick_minute_flag = 0x00545F60; // type:func guess
 read_boot_state_byte = 0x00546100; // type:func guess
-unused_empty_step = 0x00546610; // type:func guess
+SetBlendingMode = 0x00546610; // type:func guess
 TextLine_Draw = 0x005476F0; // type:func guess
 ServerMessageBox_Run = 0x00548EC0; // type:func guess
 draw_two_overlay_chains = 0x00549970; // type:func guess
@@ -322,11 +322,11 @@ ignore_tag = 0x0057FD80; // type:func guess
 // src: TWIN File 1's read_image_alt_attribute: the same job, the ALT attribute copied into imgAlt with its entities turned into characters
 read_image_alt_attribute = 0x005807A0; // type:func guess
 // src: TWIN File 1's read_area_alt_attribute: the same job, the ALT attribute copied into the area's alt text
-read_area_alt_attribute = 0x00580B00; // type:func guess
+tagAct_714 = 0x00580B00; // type:func guess
 // src: MH1-SYM MH1 proven match; Capcom's name replaces the job's own
 ignore_tag_end = 0x005812E0; // type:func guess
 // src: TWIN File 1's read_font_color_attribute: the same job, the COLOR attribute copied into fontAttr.color
-read_font_color_attribute = 0x00581560; // type:func guess
+tagAct_191 = 0x00581560; // type:func guess
 count_held_button = 0x0058BA30; // type:func guess
 Net_work_move = 0x0058D550; // type:func
 Net_trans_set = 0x0058D560; // type:func
@@ -374,8 +374,8 @@ Screen_BuildWidgets = 0x005B82D0; // type:func guess
 Widget_DrawTitle = 0x005B8C90; // type:func guess
 MenuScreen_Open = 0x005B8F30; // type:func guess
 ImageHeap_Init = 0x005BC6E0; // type:func guess
-yn_print_slot_line = 0x005C42D0; // type:func guess
-yn_copy_shortened = 0x005C4650; // type:func guess
+Yn_PrintSlotLine = 0x005C42D0; // type:func guess
+Yn_CopyShortened = 0x005C4650; // type:func guess
 start_game_start_screen = 0x005C6D00; // type:func
 yn_mc_gmfile_current_set = 0x005C85B0; // type:func
 yn_mc_gmfile_save = 0x005C8690; // type:func
@@ -459,3 +459,120 @@ rmtbl = 0x005E57A0;
 gSettingsDetailsText = 0x005FAF10; // type:u8 size:0xB
 gAolReadOnlyText = 0x005FB140; // type:u8 size:0x2C
 animate_choice_arrow_visibility_and_alpha_phase = 0x0054F740; // type:func
+BrowserDlg_DrawMsgBox = 0x0057C010; // type:func guess
+BrowserDlg_DrawOk = 0x0057C8D0; // type:func guess
+BrowserDlg_DrawPortalTop = 0x0057D010; // type:func guess
+BrowserDlg_DrawQuestion = 0x0057CBC0; // type:func guess
+BrowserDlg_DrawYesNo = 0x0057C4C0; // type:func guess
+HttpTaskInitialize = 0x00701860; // type:func
+Png_CreatePalette = 0x005BDBA0; // type:func
+QuitPage_Run = 0x005678E0; // type:func guess
+Select_Down = 0x00567DD0; // type:func guess
+Select_Up = 0x00568010; // type:func guess
+gMemoryPageUrlFormat = 0x005F1C90;
+gPathKanjiDictionary = 0x005F1820;
+gPrimSpritePacket = 0x005E0BC0;
+gSignInErr102_4000 = 0x005F1BC0;
+gSignInErr102_4200 = 0x005F1C60;
+gSignInErr102_4201 = 0x005F1BE0;
+gSignInErr102_4203 = 0x005F1C70;
+gSignInErr102_4204 = 0x005F1C00;
+gSignInErr102_4205 = 0x005F1C20;
+gSignInErr102_4206 = 0x005F1C40;
+gSignInErr102_8001 = 0x005F1C80;
+gSignInErr103_0002 = 0x005F1BB0;
+gSignInErr103_4201 = 0x005F1BF0;
+gSignInErr103_4204 = 0x005F1C10;
+gSignInErr103_4205 = 0x005F1C30;
+gSignInErr103_4206 = 0x005F1C50;
+gUrlPortalTop = 0x005F2710;
+// src: BEHAVIOUR File 1's CharChoice_MoveCursor with its test moved into CharChoice_IsTaken: moves the cursor back or on past the characters other members hold
+CharChoice_MoveCursorF2 = 0x005A8B70; // type:func
+ChatLog_AddMessage = 0x005A31F0; // type:func
+ChatWindow_DrawRowsF2 = 0x005A3680; // type:func guess
+// src: BEHAVIOUR shows a pushed chat line unless its kind does not belong on the screen
+Chat_ShowPushedLine = 0x0054C9F0; // type:func
+// src: BEHAVIOUR File 2's own copy of the plaza count getter
+Cnet_GetPlazaCountF2 = 0x005592E0; // type:func
+// src: BEHAVIOUR mode 1: the first yes/no page; yes reads the memory card
+CnfWork_AskFirstPage = 0x005CA0E0; // type:func
+// src: BEHAVIOUR mode 7: connects to the network, then on to the DNAS check
+CnfWork_Connect = 0x005CA4E0; // type:func
+// src: BEHAVIOUR copies the settings file to the write buffer and sets its checksum
+CnfWork_CopyOutSettings = 0x005CB820; // type:func
+// src: BEHAVIOUR the front end's draw callback while its pages are up
+CnfWork_Draw = 0x005C99A0; // type:func
+// src: BEHAVIOUR draws the two scrolling layers of the background texture
+CnfWork_DrawBackground = 0x005C9870; // type:func
+// src: BEHAVIOUR mode 0x23: opens KDDI's start page in the browser and waits
+CnfWork_OpenStartPage = 0x005CA6C0; // type:func
+// src: BEHAVIOUR mode 2: reads and checks the network settings file on the memory card
+CnfWork_ReadCard = 0x005CA2A0; // type:func
+// src: BEHAVIOUR one frame of the memory card job
+CnfWork_RunCardJob = 0x005CAD30; // type:func
+CnfWork_RunCardSteps = 0x005CADF0; // type:func guess
+// src: BEHAVIOUR mode 0x25: clears the settings work and runs the lobby each frame
+CnfWork_RunLobby = 0x005CA860; // type:func
+// src: BEHAVIOUR sets the network work's mode and clears its step
+CnfWork_SetMode = 0x005C9850; // type:func
+// src: BEHAVIOUR sets the front end up for a memory card job and points its buffers
+CnfWork_SetupCardJob = 0x005CAC90; // type:func
+// src: BEHAVIOUR the connection error page with the network library's message
+CnfWork_ShowConnectError = 0x005CAA60; // type:func
+// src: BEHAVIOUR points the work at net_common_w, clears it, sets it up and runs its page
+CnfWork_Start = 0x005C97B0; // type:func
+// src: BEHAVIOUR takes the settings file just read when its sixteen choice bytes are valid
+CnfWork_TakeReadSettings = 0x005CB860; // type:func
+D_00311D54 = 0x00311D54; // the main program's system save, byte 0x24 (PlayRecord_FillPage)
+D_005DCDE8 = 0x005DCDE8;
+D_005DCDEC = 0x005DCDEC;
+D_005E3B70 = 0x005E3B70; // size:0x30
+D_005E3BA0 = 0x005E3BA0; // size:0x18
+D_005E3BB8 = 0x005E3BB8; // size:0xC
+D_005F6BB8 = 0x005F6BB8;
+D_006357DC = 0x006357DC;
+D_006357DD = 0x006357DD;
+// src: BEHAVIOUR takes the picked entry as the chosen lobby and asks the yes/no question
+LobbyChoice_TakeEntry = 0x005D05E0; // type:func
+// src: BEHAVIOUR the answer to entering a lobby: next part, or back to front-end screen 11
+LobbyEnter_TakeAnswerF2 = 0x005D1B80; // type:func
+// src: BEHAVIOUR plays the lobby's music, number 10, on stream 0
+Lobby_PlayMusic = 0x0058AD50; // type:func
+// src: BEHAVIOUR File 2's own request that sends a mail (0x6704)
+Mail_RequestSendF2 = 0x0055F230; // type:func
+MatchPlayer_GetStateByCode = 0x007D6C60; // type:func
+NetAuxFlag_GetF2 = 0x007D6D50; // type:func
+// src: BEHAVIOUR mode 0 of NetFront_RunModes: waits for the screens, clears the results, puts in the default name
+NetFront_ModeStart = 0x005C9FE0; // type:func
+// src: BEHAVIOUR File 2's front end mode runner: start, first page, card read, network menu, joining, connection, lobby
+NetFront_RunModes = 0x005C99F0; // type:func
+// src: MH2 mh2-decomp/src/lobby/net_setup_patch.c NetSetup_Dnas (CC0): File 2's copy of File 1's NetSetup_Dnas
+NetSetup_DnasF2 = 0x0058BA80; // type:func
+Net_disp_net_name = 0x0058D6A0; // type:func
+// src: BEHAVIOUR File 2's own request that sends the player's details (0x6190)
+PersonalData_RequestSendF2 = 0x00555FB0; // type:func
+// src: BEHAVIOUR stores a send request's result in it
+Request_SetResult = 0x005587F0; // type:func
+RoomDetail_DrawText = 0x005B01C0; // type:func guess
+// src: BEHAVIOUR drops a player who left from the four member slots
+RoomMembers_DropLeaver = 0x0054D2D0; // type:func
+RoomMembers_TakeJoiner = 0x0054D040; // type:func guess
+// src: BEHAVIOUR the answer to the room's member list: fills the four member slots
+RoomMembers_TakeList = 0x005D3530; // type:func
+// src: BEHAVIOUR stores the answered player count in the room's PlazaInfo entry
+RoomPlayers_TakeCount = 0x005D35E0; // type:func
+// src: BEHAVIOUR copies out the first value of the last server notice
+ServerNotice_GetFirst = 0x00557750; // type:func
+// src: BEHAVIOUR File 2's own request to search for a player by their 6-byte id (0x6707)
+UserSearch_RequestByIdF2 = 0x0055F710; // type:func
+// src: MH1 (net_connect_draw draws each screen part bit with disp_spr_sub)
+disp_spr_sub = 0x0058E630; // type:func
+draw_id_and_handle_windowsF2 = 0x0054C3B0; // type:func guess
+gMsgTarget = 0x006AE3E0;
+gNetNameColors = 0x005E35F0; // size:0x20
+gNetNameDisp = 0x005E3610; // size:0x60
+get_stored_times = 0x007D4F50; // type:func
+kbd_han_moji = 0x005E7EC0;
+kbd_zen_dat = 0x005E7E90;
+moji_size = 0x005DE760;
+plt_index_tbl = 0x005E7EE0;

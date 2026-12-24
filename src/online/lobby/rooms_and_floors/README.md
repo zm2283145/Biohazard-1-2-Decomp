@@ -10,15 +10,11 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 ### [arealist.c](arealist.c)
 
-Drafts that do not match the game yet: `RoomSearch_UpdateRanges`, `RoomSearch_StepChoice`.
-
-### [avatar_grid_slide_f1.c](avatar_grid_slide_f1.c)
-
-**File 1 only.**
-
 | Function | What it does |
 |---|---|
-| `Avatar_SlideOnGrid` | Where an avatar may stand after moving from b to a on the scene's grid (out) |
+| `RoomSearch_UpdateRanges` | Sets each list's range from its length, then lets the chosen place of each list narrow the range and place of the lists it links to |
+
+Drafts that do not match the game yet: `RoomSearch_StepChoice`.
 
 ### [avatar_scene_f1.c](avatar_scene_f1.c)
 
@@ -27,17 +23,18 @@ Drafts that do not match the game yet: `RoomSearch_UpdateRanges`, `RoomSearch_St
 | Function | What it does |
 |---|---|
 | `AvatarGrid_CheckPosition` | The cell at pos: 2 outside the grid, 1 blocked, 0 clear; -1 without a cell or position |
+| `AvatarScene_LoadFog` | Loads a scene's fog file and applies its first record to the render state |
 | `AvatarScene_StepStart` | One step of the avatar scene start-up: audio ramp, short delays, sprites and models; 1 once the last step ran |
 | `Avatar_Get` | Returns where a lobby avatar's record is (the eight records are 4,320 bytes each) |
+| `AvatarScene_LoadLights` | Loads a scene's light file and adds each of its records to the pool of eight |
 | `Sum` | Adds two numbers; Avatar_LoadAll uses it to keep the original's order of address sums |
 | `Avatar_LoadAll` | Sets up the lobby's eight avatars once: loads each model and motion table and places them in a row |
 | `Avatar_LoadModelFile` | Loads an avatar's model file from the COMMON folder (a player character by character and costume, or an NPC), unpacks its textures and builds its model and ... |
+| `AvatarScene_MoveDebugCamera` | A developer camera: with the camera pad's buttons it moves and turns the lobby camera, faster with one button held and slower with another; one button ... |
 | `Avatar_SetMotion` | Puts the lobby avatar's five animation layers on a new motion from its own motion rows |
 | `Avatar_HoldAction` | Holds an avatar action for at least 30 frames: a new request starts it (play_actor_sound_unless_dialog(target, 0)), the 30-frame timer starts over whenever the ... |
 | `Avatar_StickToButtons` | Turns the stick's camera-relative heading into a forward button plus a left or right one in the controls, then refreshes the newly pressed and released masks |
 | `Avatar_ShowTextLines` | Plays a lobby avatar's text lines one after another: each is drawn centred near the bottom of the screen until its frame count runs out, or at once when the ... |
-
-Drafts that do not match the game yet: `AvatarScene_LoadFog`, `AvatarScene_LoadLights`, `AvatarScene_MoveDebugCamera`.
 
 ### [character_choice_f1.c](character_choice_f1.c)
 
@@ -54,9 +51,9 @@ Drafts that do not match the game yet: `AvatarScene_LoadFog`, `AvatarScene_LoadL
 | Function | What it does |
 |---|---|
 | `CharChoice_IsTaken` | 1 when one of the room's four members already plays the character in entry idx: the same kind and number (entry 6 also counts as taken by a member of the other ... |
+| `CharChoice_MoveCursorF2` | Moves the character cursor one step (left goes back, any other direction goes on), passing over the characters another member plays: File 2's ... |
 | `CharChoice_AllTaken` | 1 when every character of the list is taken by one of the room's four members (CharChoice_IsTaken for each) |
-
-Drafts that do not match the game yet: `CharChoice_Build`.
+| `CharChoice_Build` | Builds the list of characters the plaza lets a player choose: each main character its mask allows, followed by the versions of it (sub 1 to 4) the save has ... |
 
 ### [character_layout_f1.c](character_layout_f1.c)
 
@@ -68,7 +65,6 @@ Drafts that do not match the game yet: `CharChoice_Build`.
 
 | Function | What it does |
 |---|---|
-| `CharSelect_SetPortraits` | Takes each of the eight pictures' texture place (u, v) from the characters in rotated order (starting two before the first slot), up to the first empty one, ... |
 | `CharSelect_Step` | Reads the pad, then runs the screen's steps: wait for the movie (or its timeout), then the input controller |
 
 ### [class_question_f2.c](class_question_f2.c)
@@ -84,17 +80,17 @@ Drafts that do not match the game yet: `CharChoice_Build`.
 | Function | What it does |
 |---|---|
 | `show_connection_ended_message` | Shows the message for why the connection ended: kinds 1, 3, 4 and 6 show their own text, 5 and 7 the server's message, 0 and 2 none |
-| `route_connection_ended_steps` | Runs the connection ended steps the front end's fourth step byte names: 0 to 2 func_005A9050, 3 to 7 func_005A9280 |
-| `func_005A9050` | The connection ended steps for reasons 0 to 2: fades out, plays the reason's sound, leaves the lobby and closes the socket, then shows the account page ... |
+| `route_connection_ended_steps` | Runs the connection ended steps the front end's fourth step byte names: 0 to 2 ConnEnded_RunSteps, 3 to 7 func_005A9280 |
+| `ConnEnded_RunSteps` | The connection ended steps for reasons 0 to 2: fades out, plays the reason's sound, leaves the lobby and closes the socket, then shows the account page ... |
 | `func_005A9280` | The connection error steps for reasons 3 to 7: shows the message, leaves the lobby, closes the socket and waits for the confirm button (reason 7 waits 90 ... |
 | `reset_wait_overlay_state` | Restarts the leave steps of ConnectionEnded_RunLeaveSteps |
 | `ConnectionEnded_RunLeaveSteps` | Leaves the lobby from the screen's "leave" question (in steps): logs out (kind 0, 2 and 7) or leaves the lobby (1 to 5), waits up to 900 frames, then shows the ... |
 | `poll_lobby_network_down` | Returns 1 once the network connection has been taken down (InetDisconnectAll), 0 while it is still closing |
 | `close_lobby_socket` | Closes the socket and returns 2 |
-| `func_005BC160` | Clears the two values that InetDisconnect_Poll uses |
+| `InetDisconnect_ClearState` | Clears the two values that InetDisconnect_Poll uses |
 | `InetDisconnect_Poll` | Returns 1 once the lobby's network connection has been taken down (InetDisconnectAll), 0 while it is still closing |
-| `func_005BC1B0` | Starts the lobby's disconnect task: clears the front end's steps, sets its screen state to 8 and clears the disconnect values |
-| `func_005BC1E0` | The lobby's disconnect task (a step of the front end): drops the connection, waits until it is down (InetDisconnect_Poll), shows the message and resets when ... |
+| `InetDisconnect_Start` | Starts the lobby's disconnect task: clears the front end's steps, sets its screen state to 8 and clears the disconnect values |
+| `InetDisconnect_Run` | The lobby's disconnect task (a step of the front end): drops the connection, waits until it is down (InetDisconnect_Poll), shows the message and resets when ... |
 | `enter_screen_mode` | Switches the front end to screen 6 with the given mode: clears its steps, the keyboard and the busy flag, then sets up the server id for mode 7 or clears it ... |
 | `func_005A9570` | Draws one of two captions (which one by the flag) beside the buttons of the connection ended screens, lower for kind 5; kinds other than 1, 3 and 5 draw nothing |
 
@@ -104,8 +100,8 @@ Drafts that do not match the game yet: `CharChoice_Build`.
 
 | Function | What it does |
 |---|---|
-| `func_005A9900` | Sets the front end's second byte to 3 and clears its four step bytes (File 1 only) |
-| `func_005A9920` | Returns the result byte of the last member request (File 1 only) |
+| `FrontEnd_SetMode3` | Sets the front end's second byte to 3 and clears its four step bytes (File 1 only) |
+| `MemberRequest_GetResult` | Returns the result byte of the last member request (File 1 only) |
 
 ### [enter_levels_steps_f2.c](enter_levels_steps_f2.c)
 
@@ -157,8 +153,7 @@ Drafts that do not match the game yet: `func_005D0330`.
 | `hit_cap_pk` | Sets up dst for the tests from capsule src: its ends and radius, the direction, the middle, and len = half the length plus the radius (the radius of a sphere ... |
 | `hit_sphr_sphr` | 1 if spheres (a, ra) and (b, rb) touch |
 | `Capsule_TouchSphere` | Sphere (p, r) against capsule cap: 1 and the nearest point of the capsule's surface in out if they touch |
-
-Drafts that do not match the game yet: `func_005471F0`.
+| `Avatar_UpdateHangingBones` | The hanging bones of Cindy's avatar in her first costume (as the game's own copy of this code, Char_UpdateHangingBones): two pairs |
 
 ### [joined_room_screens.c](joined_room_screens.c)
 
@@ -174,16 +169,16 @@ Drafts that do not match the game yet: `func_005471F0`.
 | `wait_ready_callback` | Waits for the match entry answer, then moves on and clears the member page's cursors |
 | `func_005B2040` | The room's member screen: asks for the time left when told to, builds the room summary or its detail panels, lets the player browse the members' records (the ... |
 | `func_005B2660` | Cancels the match entry: asks the server (Lobby_AskMatchEntry with 0), waits for the answer, then after 10 frames leaves through enter_room_leave_flow |
-| `func_005B2730` | Shows the server's message for 76 frames, then asks to leave (func_0055B020) and waits for the answer |
+| `func_005B2730` | Shows the server's message for 76 frames, then asks to leave (Room_RequestLeave) and waits for the answer |
 | `enter_room_leave_flow` | Goes to the room leaving steps: sets the step bytes, clears the background, the busy flag and the keyboard (File 2 also resets the member list) |
 | `init_handoff_frontend_14` | Starts front end screen 14 (12 in File 2): clears the steps and resets the member list and the cursors |
-| `func_005B2AD0` | Asks the server for its timing value (cnLBS_Read_TimingValue) and clears the player records, then waits for the answer |
-| `func_005B2C10` | Finds our own entry among the four members, fills our player record with our name and match data, and goes on to the next step |
+| `Room_RequestTiming` | Asks the server for its timing value (cnLBS_Read_TimingValue) and clears the player records, then waits for the answer |
+| `Room_FillOwnRecord` | Finds our own entry among the four members, fills our player record with our name and match data, and goes on to the next step |
 | `func_005B3DB0` | Answer to the time left request: unless the front end has changed screen, fetches the time left for the floor on success or clears it on failure |
-| `func_005B4390` | Answer to a request: unless the front end is on screen 6, keeps the result on success and clears it on failure |
+| `AnnexCount_OnResult` | Answer to a request: unless the front end is on screen 6, keeps the result on success and clears it on failure |
 | `complete_handoff_exit` | Answer to the awaited request (number 0x21 in File 1, 0x22 in File 2): opens the next screen (File 2: the plaza list) |
-| `func_005B4D60` | Builds the widgets of the joined room's menu page: its frame, cursors and member lines; File 2 has no room picture and adds the chat lines |
-| `func_005B5330` | Picks the picture of the widget from four, by its kind and by one global flag |
+| `RoomDetail_Build` | Builds the widgets of the joined room's menu page: its frame, cursors and member lines; File 2 has no room picture and adds the chat lines |
+| `Widget_PickPicture` | Picks the picture of the widget from four, by its kind and by one global flag |
 | `pad_name_to_36` | Copies a name into a 36-character buffer padded with spaces and returns the buffer |
 | `emit_display_list_line` | Writes one line (its kind and text) into the display list, counts it and returns where the next line goes |
 | `draw_scrolling_name_list` | Draws up to nine names of the list from the first one shown, each in its colour |
@@ -196,7 +191,7 @@ Drafts that do not match the game yet: `func_005471F0`.
 | `func_005BB350` | The joined room page's text (drawn by its first widget): the headings, the plaza's name and rule, each rule of the list with the option chosen for it, and the ... |
 | `func_005BB280` | Shows the picture of the scenario this member picked (the random picture when random) at the slot's place, or hides it when the slot is empty |
 | `func_005B6670` | Sizes and places the scroll bar of a list: its length shrinks with the number of entries (five show at a time) and its place follows the first entry shown |
-| `func_005B30A0` | Appends a received chunk to the slot with this name, starting the slot's state by whether more follows |
+| `Chat_AppendChunk` | Appends a received chunk to the slot with this name, starting the slot's state by whether more follows |
 | `draw_room_time_or_short_time_warning` | Draws the time left, up to 99:59, with its label while more than ten seconds remain and another after |
 | `func_005BAF50` | Draws the lines of the kind's caption; a lit one scrolls a shine across it |
 | `prepare_ctx_state_machine` | Runs the room's two-screen prompt: step 0 builds its widgets; then confirm or cancel returns to where it came from and a shoulder button switches to the other ... |
@@ -207,15 +202,15 @@ Drafts that do not match the game yet: `func_005471F0`.
 
 | Function | What it does |
 |---|---|
-| `func_005B2380` | The room list's menu (4 entries when the room list has a fourth, else 3): joining checks the room has a free place, "turn" swaps the member and detail views ... |
+| `RoomListMenu_Run` | The room list's menu (4 entries when the room list has a fourth, else 3): joining checks the room has a free place, "turn" swaps the member and detail views ... |
 | `init_joined_room_frontend_plain` | Starts front end screen 4: clears its steps, resets the member list and the cursors |
-| `dispatch_handoff_frontend` | Runs the hand-over screen the front end's second byte names: 0 its phases, 1 the member page, 2 the user search; then send_match_data_to_members when its timer ... |
-| `dispatch_handoff_phases` | Runs the hand-over phase the front end's step byte names: 0 func_005B2AD0, 1 func_005B2B70, 2 func_005B2C10, 3 func_005B31B0, 4 func_005B3B30 |
-| `func_005B2B70` | Asks the server for two lists (func_0055ED40 and func_0055EC20), waits for the answers and moves on |
-| `func_005B39B0` | Steps the shown member with the page buttons through the listed members; returns 1 when the member shown changed or is not the one picked |
+| `dispatch_handoff_frontend` | Runs the hand-over screen the front end's second byte names: 0 its phases, 1 the member page, 2 the user search; then Room_SendMatchData when its timer is set |
+| `dispatch_handoff_phases` | Runs the hand-over phase the front end's step byte names: 0 Room_RequestTiming, 1 func_005B2B70, 2 Room_FillOwnRecord, 3 func_005B31B0, 4 func_005B3B30 |
+| `func_005B2B70` | Asks the server for two lists (Annex_RequestMemberList and Annex_RequestPlayerCount), waits for the answers and moves on |
+| `MemberView_Step` | Steps the shown member with the page buttons through the listed members; returns 1 when the member shown changed or is not the one picked |
 | `build_joined_room_summary` | The room menu (member view): its text, the 4 or 3 entry menu and the cursors |
 | `build_joined_room_detail_panels_and_menu` | The room menu (detail view): as build_joined_room_summary with the two detail pages |
-| `func_005B4EB0` | The match details page: its text, the two panels and the 3 entry menu |
+| `MatchDetails_Build` | The match details page: its text, the two panels and the 3 entry menu |
 | `select_preview_icon` | Shows the picture of the character the shown member picked, at a place that depends on the character, at the bottom of the room detail page |
 | `reset_frontend_phases_and_set_mode_two` | Sets the front end's second byte to 2 and clears its four step bytes |
 | `set_screen_page_1` | Sets the front end's second byte to 1 and clears its four step bytes |
@@ -280,14 +275,14 @@ Drafts that do not match the game yet: `func_005471F0`.
 
 | Function | What it does |
 |---|---|
-| `RoomList_ShiftShown` | Shows the next or the previous member with the page-down and page-up buttons; returns 1 when another member is now shown |
+| `MemberList_ShiftShown` | Shows the next or the previous member with the page-down and page-up buttons; returns 1 when another member is now shown |
 | `LobbyPage_Reload` | Loads the lobby's web page (the KDDI CRS top page) again and goes on when it has loaded |
 
 ### [match_data_handoff.c](match_data_handoff.c)
 
 | Function | What it does |
 |---|---|
-| `send_match_data_to_members` | Sends our match data to the other members, 0x40 bytes a message (its sub-step is the front end's unk12): waits for a member who is ready (state 1), picks the ... |
+| `Room_SendMatchData` | Sends our match data to the other members, 0x40 bytes a message (its sub-step is the front end's unk12): waits for a member who is ready (state 1), picks the ... |
 
 ### [member_leave_f1.c](member_leave_f1.c)
 
@@ -295,9 +290,8 @@ Drafts that do not match the game yet: `func_005471F0`.
 
 | Function | What it does |
 |---|---|
+| `Room_TakeJoiner` | Takes a player who joins our room: when one of the members already plays the same character, tells the joiner 1 (refused); otherwise tells it 0, puts it in the ... |
 | `Room_RemoveLeaver` | Takes the member who left off the list, moving the ones below up a place |
-
-Drafts that do not match the game yet: `Room_AddJoiner`.
 
 ### [msg_lines_f2.c](msg_lines_f2.c)
 
@@ -307,6 +301,12 @@ Drafts that do not match the game yet: `Room_AddJoiner`.
 |---|---|
 | `MsgText_DrawLine` | Draws a message line; a "%s" in it is replaced by the text "1" (passed through the text converter unless an option turns that off), between two wrapper strings |
 | `MsgText_DrawCentred` | Draws the lines (a list ended by NULL) centred, 20 pixels apart, from y down |
+
+### [player_slot_details.c](player_slot_details.c)
+
+| Function | What it does |
+|---|---|
+| `PlayerSlot_DrawDetails` | Draws the selected player's name, id, ranks and counts at the slot's positions |
 
 ### [plaza_and_lobby_lists_f2.c](plaza_and_lobby_lists_f2.c)
 
@@ -326,6 +326,7 @@ Drafts that do not match the game yet: `Room_AddJoiner`.
 | `PlazaExplain_Draw` | Widget callback: the explanation of the plaza the cursor is on |
 | `PlazaList_Restart` | Puts the plaza list back to its first step |
 | `LobbyList_TakeAnswer` | Takes the server's area list: numbers the areas and reads each one's status, player count and name, or shows the server's message |
+| `PlazaMenu_StepChoose` | The plaza menu's cursor step: with the chat line closed, moves the cursor between the lobby rows (up to six) and the five entries beside them; confirm picks ... |
 | `Lobby_LeaveForChosen` | After a short wait, leaves for the list the user being joined needs: the plaza list, or the room list of that lobby |
 | `Lobby_EnterChosenClass` | Enters the plaza of the user being joined |
 | `Lobby_TakeEnterAnswer` | Takes the server's answer to entering a lobby: the three lobby levels entered, or the server's message |
@@ -380,7 +381,7 @@ Drafts that do not match the game yet: `Room_AddJoiner`.
 
 | Function | What it does |
 |---|---|
-| `PlazaMenu_StepEnter` | Screen step: asks the server for the plaza and waits, then asks for its players and fills D_0024B480 with each lobby row's scenario: 0 for a lobby with none, ... |
+| `PlazaMenu_StepEnter` | Screen step: asks the server for the plaza and waits, then asks for its players and fills gLobbyRowScenarios with each lobby row's scenario: 0 for a lobby with ... |
 
 ### [plaza_table_f2.c](plaza_table_f2.c)
 
@@ -401,6 +402,22 @@ Drafts that do not match the game yet: `Room_AddJoiner`.
 | `PlazaTable_IsChanged` | Returns 1 when the live plaza settings differ from the saved copy |
 | `PlazaTable_IsEntryChanged` | Returns 1 when plaza i's live entry differs from the saved one |
 
+### [ported_joined_room.c](ported_joined_room.c)
+
+| Function | What it does |
+|---|---|
+| `RoomListMenu_RunF2` | File 2's room menu (File 1's is RoomListMenu_Run): a row of entries with two more beside the last (six in all when the room list has a fourth entry, else five) |
+| `PlayRecord_FillPage` | Writes the current page (the front work's 0x97B) of the shown member's play record into the scrolling name list, headings in colour 0x15 |
+| `MemberList_DrawTexts` | The member list's texts: the plaza's counts, how many members are marked and the room's name (or, on screen 0xE (File 2: a widget of kind 1), the room header); ... |
+| `RoomDetail_DrawText` | File 1 room detail page text drawer |
+
+### [ported_room_join.c](ported_room_join.c)
+
+| Function | What it does |
+|---|---|
+| `RoomJoin_EnterText` | Joining step 2: when the chosen room's flag byte is set, the player types up to 8 letters on the soft keyboard (into D_005FFF42) and answers a two-choice ... |
+| `yn_mc_device_check_all` | Polls the memory card in slot 1 for the network settings screens |
+
 ### [room_entry_f2.c](room_entry_f2.c)
 
 **File 2 only.**
@@ -414,7 +431,7 @@ Drafts that do not match the game yet: `Room_AddJoiner`.
 | `func_005D2B80` | Does nothing: an empty function the game keeps |
 | `func_005D2B90` | Does nothing: an empty function the game keeps |
 | `Room_TakeEnterLevelsAnswer` | Takes the server's answer to a room request: moves on and records whether it worked |
-| `room_ui_build_tasks` | Makes the room screen's widgets for owner: one, then two numbered ones |
+| `Room_UiBuildTasks` | Makes the room screen's widgets for owner: one, then two numbered ones |
 
 ### [room_header_f2.c](room_header_f2.c)
 
@@ -428,18 +445,18 @@ Drafts that do not match the game yet: `Room_AddJoiner`.
 
 | Function | What it does |
 |---|---|
-| `func_005AB530` | Goes to the front end's second screen and clears its steps, the chosen floor and the lobby selection |
-| `func_005AB5C0` | Goes to the front end's second screen (File 1 uses another screen when a flag is clear) and clears its steps |
-| `func_005AB620` | Runs the screen the front end's second byte names: 0 the plaza menu, 1 the member page, 2 the user search and 3 the mailbox; File 2 adds the friend page (9) ... |
-| `PlazaMenu_Run` | The plaza menu (step): fades in and shows its three entries; the first asks for the lobby list and goes on to pick a lobby (5) and enter it, the second opens ... |
+| `FrontEnd_ResetToSecondScreen` | Goes to the front end's second screen and clears its steps, the chosen floor and the lobby selection |
+| `FrontEnd_GoToScreen2` | Goes to the front end's second screen (File 1 uses another screen when a flag is clear) and clears its steps |
+| `FrontEnd_RunSecondScreen` | Runs the screen the front end's second byte names: 0 the plaza menu, 1 the member page, 2 the user search and 3 the mailbox; File 2 adds the friend page (9) ... |
+| `PlazaMenu_RunSteps` | The plaza menu (step): fades in and shows its three entries; the first asks for the lobby list and goes on to pick a lobby (5) and enter it, the second opens ... |
 | `select_room_status_route` | Lets the player pick a plaza from the list: confirm opens it by its state (state 3 goes to the joining steps, state 1 to the other list, any other shows a ... |
-| `func_005ACA70` | The room entry screen, used to search for a room or make one: first fills the room name in from the plaza's when none is typed; then moves the cursor over its ... |
-| `func_005ACCE0` | Opens the soft keyboard on the room name or the password, whichever the cursor is on, runs it and goes back to the search screen when it closes; the search ... |
-| `func_005ACEE0` | Makes a room: sends our short record, makes the room from the name, password and choices of the entry screen, sets its attributes (the disc and the mode), ... |
+| `RoomEntryScreen_Run` | The room entry screen, used to search for a room or make one: first fills the room name in from the plaza's when none is typed; then moves the cursor over its ... |
+| `RoomSearch_EditText` | Opens the soft keyboard on the room name or the password, whichever the cursor is on, runs it and goes back to the search screen when it closes; the search ... |
+| `Room_Make` | Makes a room: sends our short record, makes the room from the name, password and choices of the entry screen, sets its attributes (the disc and the mode), ... |
 | `dispatch_room_join_frontend_seven_phases` | Runs the joining step the front end's third byte names: 0 the chosen room's page, 1 the scenario list, 2 the next page, 3 entering the room, 4 a message, 5 the ... |
 | `func_005AD680` | The chosen room's page: builds the character choices, keeps the plaza's name and rule, asks the server for the room rules and the rooms found, then for the ... |
 | `func_005AD980` | The scenario list screen: moves its entry cursor and tabs (the shoulder buttons switch the tab, a side button opens the details page); cancel goes back to the ... |
-| `lookup_id_to_byte` | the id table D_00358F00 ends with id 999; ids there are stored minus 1 |
+| `lookup_id_to_byte` | the id table gNpcIdRecords ends with id 999; ids there are stored minus 1 |
 | `wrap_index_mod` | Wraps an index into the object's count: a negative index goes to the last entry |
 | `func_005AE130` | Enters the chosen room: sends our short record, asks to enter and waits up to 1,800 frames for the answer; a refusal asks to leave |
 | `check_room_scenario_matches` | File 2 goes straight on: its rooms are not tied to a scenario file |
@@ -449,7 +466,7 @@ Drafts that do not match the game yet: `Room_AddJoiner`.
 | `dispatch_room_leave_modal` | Runs the leave step the front end's third byte names: 0 shows the error and asks to leave, 1 shows a message, 2 asks to leave by another request; File 2 adds a ... |
 | `schedule_leave_after_error` | Shows the error message for 46 frames, then asks the server to leave the lobby (cnLBS_LobbyExit) and waits for the answer |
 | `acknowledge_room_error` | Shows the error message until the player presses confirm or cancel, then goes back to the screen the chosen entry came from |
-| `func_005AEDA0` | Like schedule_leave_after_error, but asks to leave with func_0055B020 |
+| `func_005AEDA0` | Like schedule_leave_after_error, but asks to leave with Room_RequestLeave |
 
 ### [room_join_and_create_steps_f1.c](room_join_and_create_steps_f1.c)
 
@@ -457,7 +474,7 @@ Drafts that do not match the game yet: `Room_AddJoiner`.
 
 | Function | What it does |
 |---|---|
-| `func_005AB490` | Restarts the front end's second screen: resets the member list, clears the steps, the chosen area and floor and the lobby selection (File 1 only) |
+| `FrontEnd_RestartSecondScreen` | Restarts the front end's second screen: resets the member list, clears the steps, the chosen area and floor and the lobby selection (File 1 only) |
 
 ### [room_label_tables_f1.c](room_label_tables_f1.c)
 
@@ -468,15 +485,18 @@ Drafts that do not match the game yet: `Room_AddJoiner`.
 | Function | What it does |
 |---|---|
 | `alloc_room_browser_rows` | The five-row room list's widgets: the frame, then for each row its three texts, its marker and its cursor (update_room_scenario_icon); the page's table widgets ... |
+| `RoomList_DrawRow` | One row of the area list (channel 0), or its highlight (channel 1) |
 | `update_room_scenario_icon` | The small picture beside a room's name in the five-row list, chosen by the room's scenario bits; shown while the room is open (state 3, or 3 and above in File ... |
-| `roomlist_row_marker_widget_cb` | Shows a row's marker when that row of the room list has its flag set, at the row's place |
+| `RoomList_RowMarkerWidgetCb` | RoomList_RowMarkerWidgetCb: room list row marker widget callback |
 | `consume_room_browse_results` | The plaza list's answer (cnLBS_Read_RoomAllocation): while it runs (val 2), moves the progress gauge; done (val 0), reads every plaza's entry into PlazaInfo; ... |
 | `spawn_room_entry_widgets` | Builds the room entry dialog's widgets for a page kind from 0 to 3: the frames and pulsing arrows of its entry fields, or for kind 3 the three buttons; then ... |
 | `show_widget_and_reset_slide` | Shows the widget and resets its two slide values |
 | `place_scenario_icon_in_config` | Places a small picture after the chosen name on the room settings page; hidden when no name is chosen |
 | `draw_room_entry_page` | Draws the room entry dialog's page: the room name and password (with blanks while empty), the rule and each choice for the rooms found, the chosen character ... |
 | `place_room_config_field_frames` | The room entry dialog's frames (kind 0: the questions; 2: the texts), lit ones cycling their colour; 1: the chosen scenario's picture |
-| `func_005B0E70` | Shows the picture of the character a member picked (a fixed picture for an extra character), or hides it when the slot is empty |
+| `RoomEntry_PulseArrows` | The two arrows beside the room entry dialog's current line, fading in and out |
+| `MemberIcon_Show` | Shows the picture of the character a member picked (a fixed picture for an extra character), or hides it when the slot is empty |
+| `RoomSummary_DrawTexts` | The room summary's texts, by the widget's kind |
 | `place_scenario_icon_in_summary` | Places a small picture after the chosen name on the room summary page; hidden when no name is chosen |
 | `CharChoice_Build` | Lists the characters a player can pick for a room: the eight characters, each followed by its unlocked costumes (up to two), then the unlocked extra characters |
 | `lookup_id_to_index` | Returns the position of an id in the character table (ids are stored plus 1), or -1 when it is not listed |
@@ -487,7 +507,7 @@ Drafts that do not match the game yet: `Room_AddJoiner`.
 
 | Function | What it does |
 |---|---|
-| `func_005AAA10` | Builds the widgets of a front end screen kind from its table (picture, place, task) and adds the screen's header |
+| `Screen_BuildKindWidgets` | Builds the widgets of a front end screen kind from its table (picture, place, task) and adds the screen's header |
 | `func_005AB360` | Starts the blinking arrow widget (func_005AB3B0) |
 | `func_005AB3B0` | The blinking arrow: while the front end's flag is set it flips between two pictures every 12 frames, and plays a sound once when the flag came with a request ... |
 | `func_005AB9D0` | Builds the member list's widgets: its three text widgets, the menu, the blinking arrow, the header and the chat row markers |
@@ -526,7 +546,7 @@ Drafts that do not match the game yet: `Room_AddJoiner`.
 | `PlazaMenu_TakeLobbyEntryAnswer` | Takes the server's answer to entering a lobby: opens its room list, or stays on the menu |
 | `Panel_Setup` | Widget callback: sets up the left or right panel (byte 3) |
 | `Match_TakeEntryAnswer` | Takes the server's answer to entering the match: goes on, or shows the failure |
-| `lobby_page_dispatcher` | Runs the lobby page: the sub-page it is on, then the row cursor when there is a list |
+| `RoomScreen_Run` | Runs the lobby page: the sub-page it is on, then the row cursor when there is a list |
 | `room_subpage_dispatcher` | Runs the part of the room page it is on |
 | `RoomPage_StepAskMembers` | The room page's second part: asks for the four slots' players, waits 16 frames and goes on to the next part |
 | `RoomSlots_TakePlayers` | Takes the server's list of the four slots' players and fills in their name rows |
@@ -557,8 +577,8 @@ Drafts that do not match the game yet: `RoomSlots_Build`.
 |---|---|
 | `Room_EnterScreen` | Enters the room screen (screen 4) and asks the server for the chosen room's members, its name and three more lists |
 | `Room_RequestLists` | Moves to screen part 2 and asks for the room's lists: members, name and two more |
-
-Drafts that do not match the game yet: `QuickEntry_PickRoom`, `SavedMembers_StepDelete`.
+| `QuickEntry_PickRoom` | Picks the room to enter by itself: a waiting room (state 3) with the chosen scenario's bits whose mark (attribute bit 16 or 17) fits options byte 0x11, and ... |
+| `SavedMembers_StepDelete` | The delete question of the friend list: asks, removes the friend, saves, and moves the cursor back |
 
 ### [room_steps_f2.c](room_steps_f2.c)
 

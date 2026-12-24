@@ -15,11 +15,11 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Layout_CellChainEnd` | The first cell of a ROWSPAN chain (followed up its spanPrev links); its index |
 | `Layout_RowSpanCell` | A cell of a row that a cell above spans into (ROWSPAN): it takes that cell's place, width and span, and is closed at once |
 | `Layout_CellColSpan` | After a cell with COLSPAN: the cells it covers (each continues it) |
-| `Layout_BeforeOpen` | Before &lt;TABLE>, &lt;TR>, &lt;TH> or &lt;TD> (kind, HTML_CELL_\*): closes what the new one cannot be inside, and opens a missing &lt;TABLE> or &lt;TR> |
+| `Layout_BeforeOpen` | Before &lt;TABLE>, &lt;TR>, &lt;TH> or &lt;TD> (kind, HTML_CELL_\*): closes what the new one cannot be inside, and opens a missing &lt;TABLE> or &lt;TR>. File 1 JP/US + |
 | `Layout_BeforeClose` | Before &lt;/TABLE>, &lt;/TR>, &lt;/TH> or &lt;/TD> (kind, HTML_CELL_\*): closes what is open inside it, and opens a missing &lt;TR> or &lt;TD> (an empty table or row) |
 | `Html_CloseTables` | Closes every open table, row and cell |
 | `Layout_DrawCellBox` | Draws a cell's box and background (from the background stack) |
-| `Layout_CellSkipSpaces` | Skips spaces at text in a cell, but only while the cell's line is still empty and the cell is not PRE |
+| `Layout_CellSkipSpaces` | Skips spaces at text in a cell, but only while the cell's line is still empty and the cell is not PRE. File 1 JP/US + |
 | `Layout_CellRule` | Layout_Rule in a cell: an &lt;HR> (measuring: widens the cell) |
 | `Layout_CellWrapBefore` | Layout_WrapBefore in a cell: wraps before a thing of width w unless it fits (or NOWRAP); moves \*xPtr, \*yPtr to where it goes (measuring: widens the cell) |
 | `Layout_CellSelectEnd` | Layout_SelectEnd in a cell: &lt;/SELECT>'s box (measuring: widens the cell) |
@@ -32,19 +32,18 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `Layout_CellAbove` | The cell of the row above in the same column that spans down into this row (ROWSPAN >= 2), or NULL |
+| `Layout_CellAbove` | The cell of the row above in the same column that spans down into this row (ROWSPAN >= 2), or NULL. File 1 JP/US + |
 | `Layout_MergeColumns` | Merges a row's column edges into the table's (both n long): a fixed (WIDTH) edge wins, and the columns after a moved edge move with it |
 | `Layout_MeasureColumns` | From a table's first row, on the pass given by measure: works out the column widths from what is in the cells, sets each cell's place and width, and returns ... |
 | `Layout_CellInput` | Places a form field w wide in the current table cell: while the page is measured, adds the field's box to the cell's widest and narrowest widths; after that, ... |
-
-Drafts that do not match the game yet: `Layout_SpreadColumns`.
+| `Layout_SpreadColumns` | MH2's Layout_SpreadColumns: gives a table's spare width to its columns by their widest and narrowest content |
 
 ### [centring_and_page_height.c](centring_and_page_height.c)
 
 | Function | What it does |
 |---|---|
-| `lower_page_bottom` | On the drawing pass, lowers the page's bottom to the pen's when that is further down |
-| `get_centre_offset` | The x offset that centres the line while &lt;CENTER> or a centred &lt;DIV> is open, else 0 |
+| `set_MAX_Y_SIZE` | On the drawing pass, lowers the page's bottom to the pen's when that is further down |
+| `get_center_data` | The x offset that centres the line while &lt;CENTER> or a centred &lt;DIV> is open, else 0 |
 
 ### [inputs_and_lists.c](inputs_and_lists.c)
 
@@ -60,7 +59,7 @@ Drafts that do not match the game yet: `Layout_SpreadColumns`.
 
 | Function | What it does |
 |---|---|
-| `set_font_widths` | The widths of a full and a half-width character at the current font size, bold or not |
+| `DispFontSize` | The widths of a full and a half-width character at the current font size, bold or not |
 | `next_line` | Goes to the next line; the page stays on the last of its 1000 |
 | `next_line_at` | The same, moving \*linePtr with it |
 | `wrap_to_next_line` | Wraps to the next line and returns the x it starts at; the second pass keeps the finished line's width, its left edge plus x |
@@ -70,15 +69,15 @@ Drafts that do not match the game yet: `Layout_SpreadColumns`.
 | `add_nbsp_char` | Adds a space for &nbsp; to the line and moves the pen by a half-width character |
 | `add_one_byte_char` | Adds the one-byte character at \*src to the line, a tab as a space |
 | `place_line_text` | Places the text collected for the line, if there is any, and starts the next run where it ends |
-| `lay_out_text` | Lays out the waiting text; what follows goes on from its end |
-| `lay_out_text_and_end_line` | Lays out the waiting text and ends the line |
-| `lay_out_text_and_end_nonempty_line` | Lays out the waiting text and ends the line unless it is empty |
+| `tagoutprintf3` | Lays out the waiting text; what follows goes on from its end |
+| `tagoutprintf4` | Lays out the waiting text and ends the line |
+| `tagoutprintf6` | Lays out the waiting text and ends the line unless it is empty |
 | `wrap_to_next_line_in_cell` | As wrap_to_next_line, with the pen and the indent of the table cell |
 | `place_line_text_in_cell` | As place_line_text, with the pen of the table cell |
-| `end_line_in_cell` | Ends the line in a table cell; an empty one is as high as a character |
-| `lay_out_text_in_cell` | lay_out_text in a table cell: also keeps the height of the cell's text |
-| `lay_out_text_and_end_cell_line` | lay_out_text_and_end_line in a table cell |
-| `lay_out_text_and_end_nonempty_cell_line` | lay_out_text_and_end_nonempty_line in a table cell |
+| `tagoutprintf_cr_t` | Ends the line in a table cell; an empty one is as high as a character |
+| `Layout_TextInCell` | tagoutprintf3 in a table cell: also keeps the height of the cell's text |
+| `tagoutprintf4_t` | tagoutprintf4 in a table cell |
+| `Layout_TextAndEndNonemptyCellLine` | tagoutprintf6 in a table cell |
 
 ### [page_size.c](page_size.c)
 
@@ -96,13 +95,13 @@ Drafts that do not match the game yet: `Layout_SpreadColumns`.
 | `set_align_data` | Sets the x offset of the cell's current line: centred for ALIGN=CENTER, inside &lt;CENTER> and in a &lt;TH>, at the right for ALIGN=RIGHT, else 0 |
 | `Layout_OpenCell` | Opens a table, row or cell of the kind (1 &lt;TABLE>, 2 &lt;TR>, 3 &lt;TH>, 4 &lt;TD>): the next of cells[], pushed on the cell stack and (measuring) linked as its ... |
 | `Layout_TableFromAttrs` | A table takes &lt;TABLE>'s attributes (measuring) |
-| `Layout_TableOrigin` | A table's origin: on the page at the pen (centred in &lt;CENTER>), or in its cell, aligned by the cell's ALIGN and VALIGN |
+| `Layout_TableOrigin` | A table's origin: on the page at the pen (centred in &lt;CENTER>), or in its cell, aligned by the cell's ALIGN and VALIGN. File 1 JP/US + |
 | `start_row_layout` | While measuring, gives a new row its number and its table's settings, &lt;TR>'s attributes and the table's width less its border and spacing |
 | `Layout_RowOrigin` | A row's origin: its table's origin and the rows so far |
 | `start_cell_layout` | Gives a new cell the next column of its row; while measuring, also the row's settings, with &lt;TD>'s own ALIGN and VALIGN first |
 | `Layout_CellSize` | A cell's size from &lt;TD WIDTH HEIGHT COLSPAN ROWSPAN> (measuring), or at least its row's height |
 | `Layout_CellOrigin` | A cell's origin in its row |
-| `position_cell_pen` | Puts the cell pen at the cell's top left corner, with the cell's width to wrap at; on the drawing pass also works out the cell's VALIGN and ALIGN |
+| `position_cell_pen` | Puts the cell pen at the cell's top left corner, with the cell's width to wrap at; on the drawing pass also works out the cell's VALIGN and ALIGN. File 1 JP/US ... |
 | `find_rowspan_cell_above` | The cell that this cell continues, or NULL: while measuring, the cell in the same column of the row above if its ROWSPAN reaches here; later the one spanPrev ... |
 | `open_cells_spanned_from_above` | Opens a cell in the row for each cell above that spans into it, from above on |
 | `continue_rowspan_cells` | After the current cell opens: while a cell above spans into its place, makes it that cell's continuation and opens the next one |
@@ -128,6 +127,6 @@ Drafts that do not match the game yet: `Layout_SpreadColumns`.
 
 | Function | What it does |
 |---|---|
-| `tagoutprintf2` | Hands the text the tag parser has buffered (text, gTagParser->len bytes) on to lay_out_text to be laid out, as the parser reaches a tag |
+| `tagoutprintf2` | Hands the text the tag parser has buffered (text, gHtml->textLen bytes) on to tagoutprintf3 to be laid out, as the parser reaches a tag |
 
 Made by `tools/signs.py`.

@@ -11,12 +11,11 @@
 #include "capcom/lobby_globals.h"
 #include "capcom/nethttp.h"
 #include "netwk_browser.h"
-
-extern s8 gHexDigits[];             /* "0123456789ABCDEF" */
-u32 strlen(const char *s);
+#include "netwk_lobby_screens.h"
+#include "text_encodings_decls.h"
 
 /* Writes every byte of s as %XX to d; returns the length written.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 percent_encode_text(char *d, u8 *s) {
     s32 n = 0;
 
@@ -36,7 +35,7 @@ s32 percent_encode_text(char *d, u8 *s) {
    before.
    match: static in the same file, so sjis_string_to_euc_in_place keeps its values in temporary registers across the
    call
-   Both games. */
+   File 1 JP/US + File 2 only. */
 static s32 sjis_pair_to_euc_row_cell(u32 sjis) {
     u32 hi = (sjis >> 8) & 0xFF;
     u32 lo = sjis & 0xFF;
@@ -65,7 +64,7 @@ static s32 sjis_pair_to_euc_row_cell(u32 sjis) {
 }
 
 /* Converts one double-byte character from EUC-JP to Shift-JIS.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x00731940
 // src: MH1 0x005E9760
 static u32 euc2sjis_sub(u32 code) {
@@ -87,7 +86,7 @@ static u32 euc2sjis_sub(u32 code) {
 }
 
 /* Converts s from Shift-JIS to EUC-JP in place; half-width katakana become '_'.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void sjis_string_to_euc_in_place(u8 *s) {
     s32 len = strlen((char *)s);
     s32 i;
@@ -117,7 +116,7 @@ void sjis_string_to_euc_in_place(u8 *s) {
 
 /* Rewrites an EUC string as Shift-JIS in place; codes 0x8EA1 to 0x8EFE (half-width kana) lose the 0x8E.
    match: euc2sjis_sub is static here, so mwcc keeps len, i and j in registers it leaves alone.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void euc_string_to_sjis_in_place(u8 *s) {
     s32 len = strlen((char *)s);
     s32 i;

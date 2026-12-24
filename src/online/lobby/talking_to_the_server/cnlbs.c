@@ -178,7 +178,7 @@ void __cnet_bgProg_RegistPersonalData(void) {
    while the job is running.
    Both games. */
 // src: MH1 0x005A3B00 (same shape as MH1's cnLBS_Read_PlazaAllocation; calls __cnet_bgProg_ReadPlazaAllocation)
-int func_005596D0(int unused, int val, int cb) {
+int Lbs_StartPlazaBurst(int unused, int val, int cb) {
     if (CnetSys_w.burst[2].state == 0) {
         CnetSys_w.burst[2].cb = (void *)cb;
         CnetSys_w.burst[2].val = val & 0xF;
@@ -212,7 +212,7 @@ int Lobby_ReadPlazaJoinedUsers(int idx, u16 *d) {
 
 void __cnet_Recv_PieceJoinUser();
 #ifdef VERSION_F2
-void f2_func_0055E350(s32 n, u16 *id, u16 *vals);
+void Reply_ReadIdAndValues(s32 n, u16 *id, u16 *vals);
 #endif
 #pragma push
 #pragma optimization_level 4 /* match: File 2 reloads nothing it already holds */
@@ -229,7 +229,7 @@ void _cnet_RecvFromLbs_BothPlazaJoinUser(void) {
 
     if (CnetSys_w.rres == 0) {
 #ifdef VERSION_F2
-        f2_func_0055E350(2, &id, &ja.ja);
+        Reply_ReadIdAndValues(2, &id, &ja.ja);
         CnetSys_w.plaza[id - 1].id = id;
         CnetSys_w.plaza[id - 1].ja = ja.ja;
         CnetSys_w.plaza[id - 1].jb = ja.jb;
@@ -251,7 +251,7 @@ void _cnet_RecvFromLbs_BothPlazaJoinUser(void) {
 
 /* Refreshes the lobby list: starts burst job 3 for the items the bit mask asks for; the callback gets the result.
    Both games. */
-int func_00559DC0(int unused, int val, int cb) {
+int Lbs_RefreshLobbyList(int unused, int val, int cb) {
     if (CnetSys_w.burst[3].state == 0) {
         CnetSys_w.burst[3].cb = (void *)cb;
         CnetSys_w.burst[3].val = val & 0xF;
@@ -295,7 +295,7 @@ void _cnet_RecvFromLbs_BothLobbyJoinUser(void) {
 
     if (CnetSys_w.rres == 0) {
 #ifdef VERSION_F2
-        f2_func_0055E350(2, &id, &ja.ja);
+        Reply_ReadIdAndValues(2, &id, &ja.ja);
         CnetSys_w.lobby[id - 1].id = id;
         CnetSys_w.lobby[id - 1].ja = ja.ja;
         CnetSys_w.lobby[id - 1].jb = ja.jb;
@@ -317,14 +317,14 @@ void _cnet_RecvFromLbs_BothLobbyJoinUser(void) {
 
 /* A lobby's status from its table entry (n - 1).
    File 1 only. */
-int func_0055A1D0(int idx, u8 *d) {
+int Cnet_GetLobbyStatusAt(int idx, u8 *d) {
     *d = CnetSys_w.lobby[(u16)idx - 1].status;
     return 0;
 }
 
 /* Copies out a lobby's explanation text.
    File 1 only. */
-int func_0055A310(int idx, char *d) {
+int Lobby_CopyExplanation(int idx, char *d) {
     strcpy(d, CnetSys_w.lobby[(u16)idx - 1].explain);
     return 0;
 }
@@ -361,7 +361,7 @@ void _cnet_RecvFromLbs_BothRoomJoinUser(void) {
 
     if (CnetSys_w.rres == 0) {
 #ifdef VERSION_F2
-        f2_func_0055E350(2, &id, &ja.ja);
+        Reply_ReadIdAndValues(2, &id, &ja.ja);
         CnetSys_w.room[id - 1].id = id;
         CnetSys_w.room[id - 1].ja = ja.ja;
         CnetSys_w.room[id - 1].jb = ja.jb;
@@ -381,11 +381,11 @@ void _cnet_RecvFromLbs_BothRoomJoinUser(void) {
 }
 #pragma pop
 
-/* cnLBS_Read_PlazaName: lobby server request, read plaza name.
+/* cnLBS_Get_RoomStatus: lobby server request, read plaza name.
    Copies out a room's status byte (the name is wrong and waits for the callers' owner: Capcom's is
    cnLBS_Get_RoomStatus).
    Both games. */
-int cnLBS_Read_PlazaName(int idx, u8 *d) {
+int cnLBS_Get_RoomStatus(int idx, u8 *d) {
     *d = CnetSys_w.room[(u16)idx - 1].status;
     return 0;
 }
@@ -504,11 +504,11 @@ int cnLBS_Read_RoomNamePermission(int room, int cb) {
     return -1;
 }
 
-/* cnLBS_Get_LobbyStatus: lobby server request, get lobby status.
+/* cnLBS_Get_RoomPasswordInfo: lobby server request, get lobby status.
    Copies out whether a room has a password (the name is wrong and waits for the callers' owner: Capcom's is
    cnLBS_Get_RoomPasswordInfo).
    Both games. */
-int cnLBS_Get_LobbyStatus(int idx, u8 *d) {
+int cnLBS_Get_RoomPasswordInfo(int idx, u8 *d) {
     *d = CnetSys_w.room[(u16)idx - 1].pwinfo;
     return 0;
 }
@@ -568,7 +568,7 @@ int __cnet_SendReq_RuleListHeadWord();
    -1 when none is free.
    Both games. */
 // src: MH1 0x005A6330 (same shape as MH1's cnLBS_Read_RoomRuleCaption; calls __cnet_SendReq_RuleListHeadWord)
-int func_0055BD80(int room, int rule, int cb) {
+int RoomRule_RequestCaption(int room, int rule, int cb) {
     int slot = __cnetSub_Set_BgProcess(1, 0, cb);
 
     if (slot != -1) {
@@ -583,7 +583,7 @@ int __cnet_SendReq_RuleNumOfChoice();
    -1 when none is free.
    Both games. */
 // src: MH1 0x005A63B0 (same shape as MH1's cnLBS_Read_RoomRuleChoiceCount; calls __cnet_SendReq_RuleNumOfChoice)
-int func_0055BE00(int room, int rule, int cb) {
+int RoomRule_RequestChoiceCount(int room, int rule, int cb) {
     int slot = __cnetSub_Set_BgProcess(1, 0, cb);
 
     if (slot != -1) {
@@ -598,7 +598,7 @@ int __cnet_SendReq_RuleListNow();
    -1 when none is free.
    Both games. */
 // src: MH1 0x005A6430 (same shape as MH1's cnLBS_Read_RoomRuleNow; calls __cnet_SendReq_RuleListNow)
-int func_0055BE80(int room, int rule, int cb) {
+int RoomRule_RequestChoice(int room, int rule, int cb) {
     int slot = __cnetSub_Set_BgProcess(1, 0, cb);
 
     if (slot != -1) {
@@ -683,7 +683,7 @@ void __cnet_CallBack_Result_Plaza_NumOfPlaza(CNET_RES res) {
 /* Copies member idx of the annex's list: id, handle name and mini data.
    Both games. */
 // src: MH1 0x005BE290 (same shape as cnLBS_Get_RoomMemberList)
-int func_0055EDC0(int idx, char *id, char *name, void *mini) {
+int Cnet_GetAnnexMember(int idx, char *id, char *name, void *mini) {
     u8 *t = (u8 *)&CnetSys_w + (u16)idx * CNET_MEMBER_SIZE;
 
     strcpy(id, t + 0x433c);
@@ -949,7 +949,7 @@ void _cnet_RecvFromLbs_BothRoomExit(void) {
    free.
    File 1 only. */
 // src: MH1-SYM 0x005A2A50 cnLBS_SendMessage has this code (the name waits for the callers' owner)
-int func_0055F540(int user_id, int text, int cb) {
+int Mail_RequestSend(int user_id, int text, int cb) {
     int slot = __cnetSub_Set_BgProcess(1, 0, cb);
 
     if (slot != -1) {
@@ -1186,7 +1186,7 @@ void request_bank12_sound_by_event();
 
 /* Plays the cancel sound (sound 2 of bank 12).
    Both games. */
-void func_0058D450(void) {
+void Lobby_PlayCancelSound(void) {
     request_bank12_sound_by_event(2);
 }
 
@@ -1220,7 +1220,7 @@ void _cnet_RecvFromLbs_AnswerRuleControl(void) {
 
 void start_request_timeout(void);
 void func_005D29E0();
-void func_0034AAE0(void);
+void Movie_EndAndLoadFont(void);
 void clear_overlay_callback_pool(void);
 void clear_lobby_avatar_slots(void);
 void fade_screen_in(s32, s32);
@@ -1708,7 +1708,7 @@ void _cnet_RecvFromLbs_AnswerAnnexExit(void) {
    free.
    Both games. */
 // src: MH1-SYM cnLBS_Read_AnnexJoinUser has this code (the name waits for the callers' owner)
-int func_0055EC20(int cb) {
+int Annex_RequestPlayerCount(int cb) {
     int slot = __cnetSub_Set_BgProcess(1, 0, cb);
 
     if (slot != -1) {
@@ -1779,7 +1779,7 @@ int __cnet_SendReq_RoomProperty();
    free.
    Both games. */
 // src: MH1 0x005A4A80 (same shape as cnLBS_Read_RoomCount)
-int func_0055B020(int cb) {
+int Room_RequestLeave(int cb) {
     int slot = __cnetSub_Set_BgProcess(1, 0, cb);
 
     if (slot != -1) {
@@ -1837,7 +1837,7 @@ void _cnet_RecvFromLbs_AnswerRuleListName(void) {
 
 /* Gives the time the room has left; a is not used.
    Both games. */
-s32 func_0055C7C0(u16 a, u16 *out) {
+s32 Room_GetRestTime(u16 a, u16 *out) {
     *out = CnetSys_w.resttime;
     return 0;
 }
@@ -2583,7 +2583,7 @@ int LobbyPkt_Level1SetGroupInfo(int room, int rule) {
 /* Asks the server for the list of files to download (0x6881); returns the packet's sequence number.
    Both games. */
 // src: MH1 0x005A3470 (same shape as MH1's __cnet_SendReq_PersonalDataChange; sends 0x6881 UNKN6881 (query))
-int func_005D10B0(void) {
+int Lbs_RequestFileList(void) {
     int seq = SetSendCommand(&send_work, BY_GAME(0xCA, 0xCE)) & 0xFFFF;
     SetSendCommandLen(&send_work);
     Write_Socket(&send_work);

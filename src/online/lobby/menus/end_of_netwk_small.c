@@ -69,12 +69,12 @@ s32 presence_list_reset(void *w, s8 *step) {
 void fade_screen_out(s32, s32);
 s32 is_fade_idle(void);
 void start_request_timeout(void);
-void func_0055B020(void (*)());
+void Room_RequestLeave(void (*)());
 void func_005D3450();
 s32 wait_request_or_leave(void);
 void clear_lobby_avatar_slots(void);
 
-/* Waits for the sound, asks the server to let the player leave the room (func_0055B020), then goes back to the front
+/* Waits for the sound, asks the server to let the player leave the room (Room_RequestLeave), then goes back to the front
    end's step 1.
    File 1 only. */
 void leave_joined_room_after_fade(NetFrontWork *w) {
@@ -89,7 +89,7 @@ void leave_joined_room_after_fade(NetFrontWork *w) {
             start_request_timeout();
             w->awaitedRequest = 0x18;
             NET_ROOMS_STEP(w);
-            func_0055B020(func_005D3450);
+            Room_RequestLeave(func_005D3450);
         }
         break;
     case 2:

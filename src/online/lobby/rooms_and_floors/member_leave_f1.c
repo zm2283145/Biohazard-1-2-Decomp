@@ -1,111 +1,113 @@
 /* FILE 1 ONLY | online > lobby > rooms and floors > member_leave_f1.c */
-/* NETWK.BIN: members joining and leaving the room: a newcomer takes the first free place, a leaver's place is
-   closed up, and the lobby is told who is in. */
+/* NETWK.BIN: a player joining or leaving the room: the member list takes the joiner, or moves up past the leaver,
+   and the lobby is told who is in. */
 #include "common.h"
 #include "netwk_front.h"
-
-extern s8 gNetFront[];             /* the front end work; its first byte is the screen */
-extern s8 D_008B90A3[];
-extern s8 D_0062EB7E[];
-extern u8 D_003065A1[];
-extern u8 D_00306645[];
+#include "collection_f2.h"
+#include "online_lobby_menus_decls.h"
+#include "netwk_ext_decls.h"
+#include "netwk_ext_decls.h"
+#include "cri/string_2.h"
+#include "member_leave_f1_decls.h"
 
 #define VIEW ((NetListedView *)gNetFront)
 /* the view moved up by i records, so that rec[0] is record i */
 #define SHIFTED(i) ((NetListedView *)(gNetFront + (i) * sizeof(NetRoomRec)))
 
 int cnLBS_Get_RoomLeaveUser(char *name);
-int strcmp(const char *, const char *);
-char *strcpy(char *, const char *);
-void *memset(void *, int, u32);
-void *memcpy(void *, const void *, u32);
-int cnLBS_Set_RoomProperty(int attr, int callback);
-void clear_lobby_avatar(s32 which, s32 kind);
 
-s32 lookup_id_to_byte(s32 id);
-int cnLBS_Send_ChatBinaryTU();
-void activate_lobby_avatar_slot(s32 slot, s32 id, s32 state);
-extern s16 D_0062FCF0[];
-
-#ifdef NON_MATCHING /* 1 word long (181 against 180) */
-/* The original keeps the member's record in a saved register and rereads the newcomer's id after each lookup; ours
-   keeps the values themselves. */
-/* Puts a member who joined our room into the first free place of the list. In a room of our own it first checks
-   the newcomer's character against the members' (lookup_id_to_byte pairs the two forms of an id) and, when one of
-   them already has it, answers 1 by chat and stops; otherwise it answers 0, adds them, sends the new roster word to
-   the lobby and shows their avatar.
-   File 1 only. */
-void Room_AddJoiner(void) {
+/* Takes a player who joins our room: when one of the members already plays the same character, tells the joiner 1
+   (refused); otherwise tells it 0, puts it in the first free member place and, in a room of our own, sends the new
+   roster word to the lobby and brings in its avatar.
+   File 1 JP/US only. */
+void Room_TakeJoiner(void) {
+    s32 answer[2];
     struct {
         char name[8];
-        char unk8[0x14];
-        u8 info[0xF0];
-        u8 unk10C[0xC];             /* match: the frame keeps the record 0x118 bytes long */
+        char handle[20];
+        u8 mini[240];
     } joiner;
     struct {
-        u8 unused[0x10];            /* match: as in Room_RemoveLeaver, the frame keeps 0x10 bytes below */
-        NetMiniData d;
-    } mini;
-    s32 msg[2];
+        u8 unused[16];             /* match: the frame keeps 0x10 bytes below the copy */
+        NetMiniData mini;
+    } me;
     s32 i;
-    s16 *kind;
-    s16 *id;
     u32 roster;
-    NetMiniData *m;
+    s16 *id;
+    u8 *from;
+    NetMiniData *info;
+    s32 base;
+    NetListedView *at;
+    s16 *kind;
+    s32 j;
 
     if (D_008B90A3[0] == 0) {
         if (gNetFront[0] != 13) {
             return;
         }
-    } else if (gNetFront[0] != 4) {
-        return;
+    } else {
+        if (gNetFront[0] != 4) {
+            return;
+        }
     }
     cnLBS_Get_RoomLeaveUser(joiner.name);
-    memcpy(&mini.d, joiner.info, sizeof(NetMiniData));
-    msg[0] = 0;
-    for (i = 0, kind = &mini.d.kind, id = &mini.d.id; i < 4; i++) {
-        if (VIEW->rec[i].name[0] == 0) {
+    from = joiner.mini;
+    memcpy(&me.mini, from, sizeof(me.mini));
+    answer[0] = 0;
+    for (i = 0, kind = &me.mini.kind, id = &me.mini.id; i < 4; i++) {
+        if (SHIFTED(i)->rec[0].name[0] == 0) {
             continue;
         }
-        m = (NetMiniData *)VIEW->rec[i].info;
+        info = (NetMiniData *)SHIFTED(i)->rec[0].info;
         if (*kind != 0) {
-            if (m->kind != 0) {
-                if (m->id == *id) {
-                    goto taken;
+            if (info->kind != 0) {
+                if (info->id == *id) {
+                    goto refuse;
                 }
-                if (lookup_id_to_byte(m->id) == lookup_id_to_byte(*id)) {
-                    goto taken;
+                base = lookup_id_to_byte(info->id);
+                if (base == lookup_id_to_byte(*id)) {
+                    goto refuse;
                 }
-            } else if (lookup_id_to_byte(*id) == m->id) {
-                goto taken;
+            } else {
+                base = lookup_id_to_byte(*id);
+                if (info->id == base) {
+                    goto refuse;
+                }
             }
-        } else if (m->kind == 0) {
-            if (m->id == *id) {
-                goto taken;
+        } else {
+            if (info->kind == 0) {
+                if (info->id == *id) {
+                    goto refuse;
+                }
+            } else {
+                base = lookup_id_to_byte(info->id);
+                if (*id == base) {
+                    goto refuse;
+                }
             }
-        } else if (lookup_id_to_byte(m->id) == *id) {
-            goto taken;
         }
         continue;
-    taken:
+    /* match: the tests jump to one answer, as the original's do */
+    refuse:
         if (D_0062EB7E[0] != 0) {
-            msg[1] = 1;
-            cnLBS_Send_ChatBinaryTU(joiner.name, msg, 8, 0);
+            answer[1] = 1;
+            cnLBS_Send_ChatBinaryTU(joiner.name, answer, 8, 0);
         }
         return;
     }
     if (D_0062EB7E[0] != 0) {
-        msg[1] = 0;
-        cnLBS_Send_ChatBinaryTU(joiner.name, msg, 8, 0);
+        answer[1] = 0;
+        cnLBS_Send_ChatBinaryTU(joiner.name, answer, 8, 0);
     }
     roster = D_0062FCF0[0];
-    for (i = 0; i < 4; i++) {
-        if (VIEW->rec[i].name[0] == 0) {
-            strcpy(VIEW->rec[i].name, joiner.name);
-            strcpy(VIEW->rec[i].unk288, joiner.unk8);
-            m = (NetMiniData *)VIEW->rec[i].info;
-            memcpy(m, joiner.info, 0xF0);
-            roster |= (m->id & 0xF) << (i * 4);
+    for (j = 0; j < 4; j++) {
+        at = SHIFTED(j);
+        if (at->rec[0].name[0] == 0) {
+            strcpy(at->rec[0].name, joiner.name);
+            strcpy(at->rec[0].unk288, joiner.handle);
+            info = (NetMiniData *)at->rec[0].info;
+            memcpy(info, from, 0xF0);
+            roster |= (info->id & 0xF) << (j * 4);
             break;
         }
     }
@@ -118,14 +120,14 @@ void Room_AddJoiner(void) {
         activate_lobby_avatar_slot(-1, *id, 1);
     }
 }
-#endif
+
 /* Takes the member who left off the list, moving the ones below up a place. In a room of our own it then sends the
    new roster word to the lobby.
-   File 1 only. */
+   File 1 JP/US only. */
 void Room_RemoveLeaver(void) {
     struct {
-        u8 unused[0x10];             /* match: the frame keeps 0x10 bytes below the name */
-        char name[0x110];
+        u8 unused[16];             /* match: the frame keeps 0x10 bytes below the name */
+        char name[272];
     } leaver;
     s32 who;
     NetListedView *from;

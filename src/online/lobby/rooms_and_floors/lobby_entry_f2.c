@@ -22,7 +22,7 @@ extern F2DownloadFile f2_D_005FF660[];
 
 void start_request_timeout(void);
 s32 wait_request_or_leave(void);
-void func_00559DC0(s32, s32, void *);
+void Lbs_RefreshLobbyList(s32, s32, void *);
 void LobbyList_TakeAnswerTexts();
 s32 cnLbc_CheckInFloorOrder(s32);
 void cnLBS_LobbyEntry(u16, void *);
@@ -55,7 +55,7 @@ void Lobby_StepEnter(NetF2Work *w) {
     case 0:
         start_request_timeout();
         w->request = 7;
-        func_00559DC0(0, 0xB, LobbyList_TakeAnswerTexts);
+        Lbs_RefreshLobbyList(0, 0xB, LobbyList_TakeAnswerTexts);
         w->step2++;
         w->unk98A = 0;
         break;

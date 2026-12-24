@@ -40,11 +40,18 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 **File 2 only.**
 
+### [net_name_display.c](net_name_display.c)
+
+| Function | What it does |
+|---|---|
+| `Net_disp_net_name` | Net_disp_net_name: Capcom's network common code, display network name |
+
 ### [network_front_end.c](network_front_end.c)
 
 | Function | What it does |
 |---|---|
 | `func_00596D80` | Always 1 |
+| `ms_network_sub` | One frame of the network screens: runs the current screen's step (D_005E6AC0), and when it ends picks the next screen from its result; then moves and draws the ... |
 | `connect_to_network` | Brings the network up: shows the connecting window, then connects until it is up or has failed |
 | `set_network_start_flags` | Sets the network screens' start-up flags from the saved network byte, and returns it |
 | `open_portal_page` | Opens the portal's top page in the browser and runs the browser until it ends: 1 or 2 when it was left with or without a reason in page, -1 when it failed |
@@ -79,20 +86,19 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `func_00591C00` | Always 1 |
+| `Value` | Returns its argument unchanged |
+| `Sprites_DrawShifted` | Draws count sprite definitions, shifting each down by dy and trimming one pixel off the right texture edge |
+| `NetFile_Create` | Makes the network settings file on the memory card in slot 1, one step a frame: starts the save, checks the card, and by the card job's answer writes the ... |
+| `func_00591C00` | Always 1; NetFile_SaveToCard passes it 0 |
 | `func_00591C10` | Empty |
 | `func_00591C20` | Empty |
-| `save_and_check_net_settings_card` | Saves the network settings block to the memory card, loads it back, checks its option flags and copies it to the settings; shows the card error's message on failure. 1 when done, -1 after an error (File 1 only) |
-| `func_00593730` | Always 1: the card in `port` is taken to be ready |
-| `dnas_connect_state_machine` | The memory card part of the DNAS connection: saves the icon and the settings block and checks the card again; when the card is missing, full or changed it says why and waits for a card before trying again. 1 when saved, -1 when given up (File 1 only) |
+| `NetFile_Load` | Loads the network settings file from the memory card in slot 1 and, when its flags are valid, takes it as the settings (CNFile); a card error shows its message ... |
+| `func_00593730` | Always 1 |
+| `SaveNetFile` | Saves the network settings to the memory card in slot 1 as Monster Hunter's SaveNetFile does: makes the save, writes the settings, shows the done message, and ... |
+| `NetFile_SaveToCard` | Saves the network settings to a memory card the player picks: asks for the slot (up and down move, confirm takes it), checks the card, writes the file with the ... |
 | `run_card_screen` | Runs the main program's memory card check and save screens for the network: 0 while they run, 1 when they ended well, -1 when the card reported an error |
 | `dialog_open_set` | Opens a dialog on the save screen: remembers which step comes afterwards and which message to show, then moves to the step that opens the dialog |
-| `dialog_close_set` | Closes the save screen's dialog, then goes on to `step` |
-| `save_net_settings_lobby_screen` | The lobby's save of the network settings: copies them into the save buffer, checks the card and saves the icon and the settings, with the lobby's message windows for each stage and each card error; 1 when saved, -1 when given up |
-| `run_net_settings_menu` | The four-way network settings menu: each device entry needs its device loaded, the third needs the network to have been up, the fourth edits the name (checked before it is kept) and opens the save menu; the entry plus 1 when the screen closes, -1 for cancel |
-| `check_card_and_save_net_settings` | Checks the memory card before the network settings are saved: offers to create the save, format an unformatted card or free space, and says when there is no card; 1 when saved, -1 when given up |
-| `run_net_settings_save_menu` | The network settings save menu: picks the save slot, then saves through the main program's card job, asking whether to format, overwrite or try again after each card error; 1 when saved, -1 when given up |
-| `save_net_settings_card_screen` | The network settings save screen: checks the card, saves the icon and the settings with a dialog for each stage, and shows the card error's message when one fails; 1 when saved, -1 when given up (File 1 only) |
+| `dialog_close_set` | Closes the save screen's dialog, then goes on to `step`. File 1 JP/US + |
 | `mc_bs_chg` | Turns a message number of the save screen's dialog into the browser's error number; 0 for the messages that have none |
 
 ### [network_screens.c](network_screens.c)
@@ -100,13 +106,14 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | Function | What it does |
 |---|---|
 | `close_net_screens_when_ready` | Once the network screens are set up, stops drawing all their parts and returns 1; returns 2 before that |
-| `net_ready_flag_get` | 1 once the screens are ready, 2 before that |
-| `run_net_start_menu` | The network start screen's three-way menu: the cursor skips the entries that are off; returns the entry picked plus 1, -1 for cancel (File 1 only) |
-| `run_dnas_reconnect_yes_no` | Asks yes or no and, on yes, clears 20 bytes of the settings block (kept, and put back on failure) and runs the DNAS connection; 1 when done, -1 otherwise (File 1 only) |
+| `Net_ReadyFlagGet` | 1 once the screens are ready, 2 before that |
+| `NetMenu_ChooseConnection` | The network screens' four-item menu; the third item is closed until the network has been brought up once |
+| `NetMenu_Run` | The network screens' three-item menu: the cursor skips the items that are closed (the second until the network has been brought up once, the third until an ... |
+| `NetMenu_EraseLogin` | Asks whether to erase the saved account login, the cursor on no |
 | `run_join_yes_no` | The join screen's yes or no question: opens the dialog once the screens are ready, with the cursor on no, moves it with up and down, and fades the screen out ... |
 | `run_network_start_steps` | Brings up the network before its screens |
-| `run_net_patch_screen` | The update patch screen at the network start: loads the settings and the patch from the card and checks and applies it; when the card has none, or another disc's, offers to fetch it over DNAS, check it, save it to the card and apply it; 1 once the patch is in, -1 when given up |
 | `ms_net_patch_set_init` | Clears two steps of the network screens and marks the screens as ready |
+| `ms_net_patch_set` | File 2's update patch steps at the network start (Monster Hunter's ms_net_patch_set), one a frame: asks whether to look for a patch, loads the DNAS installer, ... |
 | `is_fade_step_done` | Always 1 |
 | `play_cursor_sound` | Plays the sound of a moved cursor |
 | `play_confirm_sound` | Plays the sound of confirm |
@@ -121,9 +128,9 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Net_work_move` | Empty |
 | `Net_trans_set` | The network screens' draw step for one frame |
 | `Net_fade_check` | Whether the full-screen fade is still going on |
-| `Net_fade_kill` | Clears the fade state and the pause work |
-| `Net_fade_execute` | Starts a full-screen fade of one of two colours, picked by id: `in` 1 fades towards the colour and 0 away from it, over half of `frames` |
-| `load_text_page` | Releases the scene and loads font 6 for a page of text |
+| `Net_fade_kill` | Clears the fade state and the full-screen fade (clear_fullscreen_fade clears gFullscreenFade) |
+| `Net_fade_execute` | Starts a full-screen fade of one of two colours, picked by id: `in` 1 fades towards the colour and 0 away from it, over half of `frames`. File 1 JP/US + |
+| `Net_ReturnToFrontEnd` | Goes back to the front end: releases the scene, loads font 6 and starts the text list, then go_to_front_end |
 | `Net_all_reset` | Draws no part of the network screens any more |
 | `reset_net_screens` | Clears everything the network screens draw with (Net_all_reset) |
 | `Net_work_init_all` | Empty |
@@ -131,7 +138,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Net_McWorkInit` | Sets the memory card work up, with 1 |
 | `func_0058D760` | Empty |
 | `Net_demo_camera_set` | Empty |
-| `NetScreens_DrawField` | Draws text field id of the network settings screens: the name, the ID and a star for each character of the password, the mode, the ID number, the countdown, the server's message, the name being edited, the error code and the patch version |
 | `Ncm_spr_kill_all` | Draws nothing more |
 | `Ncm_spr_kill_all_ex_BG` | Draws nothing but the background |
 | `Ncm_spr_kill` | Stops drawing the parts in flag |
@@ -161,10 +167,9 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `func_0058E200` | Empty |
 | `clear_settings_load_buffer` | Clears the load buffer's copy of the saved network settings, 7148 bytes |
 | `end_net_fade` | Ends the screens' fade at once: the test it asks, is_fade_step_done, always says the fade is done |
+| `draw_net_screens` | Draws the network screens for one frame: steps the blink and cursor frames, then each screen part whose bit is set, in layers, with the messages queued this ... |
 | `use_net_picture` | Makes picture i of the network screens the texture drawn with; returns 0 when it is not loaded |
-
-Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check screen, 1 word off)
-(the settings screens' text fields, 3 words long).
+| `disp_spr_sub` | likely: the cursor's "no row" mark is -0x8000 but the tests compare with 0x8000, which a 16-bit value never equals, so the cursor is drawn (far off the screen) ... |
 
 ### [network_screens_f2.c](network_screens_f2.c)
 
@@ -172,10 +177,11 @@ Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check scre
 
 | Function | What it does |
 |---|---|
-| `net_screens_start_stop` | Mode 0 resets the network screens and loads the web page program; modes 1 and 2 call the main program's load_overlay_4_or_6 with 0 or 1 |
+| `Net_ScreensStartStop` | Mode 0 resets the network screens and loads the web page program; modes 1 and 2 call the main program's load_overlay_4_or_6 with 0 or 1 |
 | `count_held_button` | Returns 1 once one button (bit 0x8000, not identified) has been held for 30 calls in a row; frames counts them |
 | `stub_return_zero` | Always returns 0: a stand-in the game keeps |
 | `start_net_screens` | Clears the network screens' work and loads their pictures: File 2's start_net_screens |
+| `NetSetup_DnasF2` | The DNAS check of the network start, one step a frame: File 2's copy of File 1's NetSetup_Dnas (Monster Hunter 2's NetSetup_Dnas) |
 
 ### [network_screens_start_and_close_f1.c](network_screens_start_and_close_f1.c)
 
@@ -183,9 +189,8 @@ Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check scre
 
 | Function | What it does |
 |---|---|
-| `func_005982C0` | Opens the netcnf library and reads the settings list; -1 on failure, 1 once done |
-| `func_00597410` | Closes the netcnf screens and, once the network is ready, resets the sequence's state |
-| `run_net_settings_save_screen` | The settings screen's save path: a test save to check the card, then asks whether to save, saves and checks the settings, or says why it cannot; 1 when done, -1 when given up (File 1 only) |
+| `NetSettings_RunSession` | Runs the network settings screens one step a frame: sets them up, sets the yes/no font, then runs run_settings_screens until it ends |
+| `Netcnf_CloseScreens` | Closes the netcnf screens and, once the network is ready, resets the sequence's state |
 
 ### [network_text.c](network_text.c)
 
@@ -194,9 +199,9 @@ Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check scre
 | `ncm_char_length` | The bytes of the first character of s: 2 for a double-byte one, 1 for others, 0 at the end |
 | `ncm_get_char_size_num` | Counts the two-byte and the one-byte characters of s, looking at no more than 128 characters |
 | `ncm_center_x` | The x that centres s on the 640-dot screen, where a two-byte character is `width` dots wide and a one-byte one half of that |
+| `ncm_str_disp_sub` | Draws str at x, y in text colour col |
 | `start_net_screens` | Clears the network screens' work and loads their pictures |
-| `run_net_screens` | One frame of the network screens: the first call sets them up for task a, the next ones run NetScreens_RunFrame until it returns non-zero, and after ... |
-| `NetScreens_RunFrame` | One frame of the network screens: runs the current screen's step and, when it ends, picks the next screen from its result; then moves and draws the menus unless D_0068C5FE stops them |
+| `run_net_screens` | One frame of the network screens: the first call sets them up for task a, the next ones run the network menus (ms_network_sub) until they end or are left, and ... |
 | `draw_help_page` | Draws help page n's lines |
 | `draw_short_help_page` | Draws the lines of short help page n (1 to 13), each at the page's x, or centred when the page gives no x |
 
@@ -211,7 +216,7 @@ Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check scre
 
 | Function | What it does |
 |---|---|
-| `load_net_settings_from_card` | Finds a usable memory card (a test save on port 0, then port 1), loads the saved network settings block and unpacks it; shows the card error's message on failure. 1 when loaded, -1 after an error (File 1 only) |
+| `load_net_settings_from_card` | Reads the saved network settings from the memory card: tries a save to see which card is usable (port 0, then port 1 when port 0 has no card), then loads the ... |
 | `check_option_flags` | Returns -1 when one of the 16 option bytes from 0xC7D of the saved network settings is not 0, 1 or 2, else 0 |
 | `NetSettings_Unscramble` | Undoes the scrambling of a saved data block in place; returns -1 for a wrong mark and -2 for a wrong sum |
 | `NetSettings_Unpack` | Unscrambles the save data loaded into the work memory and copies its parts into the game's settings and caches; -1 when the block is bad |
@@ -228,7 +233,7 @@ Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check scre
 | `yn_hard_font_sub` | Prints the network devices from the first one shown, the ones that are ready |
 | `yn_hard_more_font_sub` | Prints the three kinds of connection the list shows |
 | `yn_memcard_font_sub` | Prints the two memory card slots, dark when no card is in them |
-| `yn_userid_font_sub` | Prints the user ID, and the password as asterisks, each cut at 22 characters with two dots |
+| `Yn_UseridFontSub` | Prints the user ID, and the password as asterisks, each cut at 22 characters with two dots |
 | `yn_ipadrs_font_sub` | The four numbers of an address, each in three columns with leading blanks, separated by dots |
 | `yn_port_font_sub` | Prints a port number: right-aligned, or all five digits while it is being edited |
 | `yn_prname_font_sub` | Prints row n of the settings list: its number and name (cut to len bytes), or that it is not set |
@@ -247,11 +252,11 @@ Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check scre
 | `yn_set_halftype` | Takes a half-width type and ignores it: it only runs a font routine that does nothing |
 | `yn_get_halftype` | Always 1: the half-width type the text routines ask for |
 | `yn_center_x` | The x that centres the Shift-JIS string str on the 640-pixel screen: w pixels for each two-byte character and w / 2 for each one-byte character |
-| `yn_strlen` | The length of s |
+| `Yn_Strlen` | The length of s |
 | `Yn_CopyForPrint` | Copies src to dst for printing: doubles each % sign, keeps two-byte characters whole and, when src is over max bytes, cuts it near max - 3 and ends it with ... |
-| `yn_strcpy` | strcpy that gives an empty dst when src is NULL |
+| `yn_strcpy` | strcpy that gives an empty dst when src is NULL. File 1 JP/US + |
 | `yn_port_init` | Starts editing a port number: keeps a pointer to it and a copy of its value, with the cursor on the first digit |
-| `yn_keep_repeat` | Keeps this frame's repeating button presses in the settings screens' work (what for is not worked out) |
+| `Yn_KeepRepeat` | Keeps this frame's repeating button presses in the settings screens' work (what for is not worked out) |
 | `yn_keyboard_init` | Opens the soft keyboard on a copy of text; kind picks its character set |
 | `run_soft_keyboard` | One frame of the on-screen keyboard over the settings screens |
 | `clear_keyboard_shown` | Marks the on-screen keyboard as not up, so that it is not drawn this frame |
@@ -260,13 +265,12 @@ Drafts that do not match the game yet: `func_0058B3D0` (the DNAS disc check scre
 | `set_yn_state` | Sets the work's state |
 | `func_005CD370` | Does nothing: an empty function the sprite step calls |
 | `yn_sprite_draw_sub` | A screen part: its sprites, then the ones that pulse |
+| `draw_sprites` | Draws count sprites moved by x and y in one colour, mirroring each one's picture as its flip asks |
 | `yn_setup_allwork` | Clears the start-up's settings, then copies the chosen ones: how the address is got with its login, host name or fixed addresses, the name servers, the kind of ... |
 | `yn_backup_allwork` | Copies the chosen settings, with their proxy settings, into the work the start-up code keeps |
 | `yn_proxy_wk_load` | Copies the saved proxy settings into the settings screens' work |
 | `yn_proxy_wk_save` | Copies the screens' proxy settings back into the saved ones |
 | `yn_scecom_reboot` | Shuts the game down (sound, pads, card sockets, interrupts, movies, the IOP link) and starts the disc's guide to the network settings |
-
-Drafts that do not match the game yet: `draw_sprites`.
 
 ### [settings_drawing_f2.c](settings_drawing_f2.c)
 
@@ -276,8 +280,8 @@ Drafts that do not match the game yet: `draw_sprites`.
 |---|---|
 | `yn_connect_font_sub` | Draws the two settings entries shown (greyed when not usable) and, once there are two or more, the device chosen |
 | `yn_dialog_font_setting` | The summary of the chosen connection settings: its name, kind, login or addresses |
-| `yn_print_slot_line` | Draws a message line; a D_005FC9A8 mark in it is replaced by the card slot's number (converted unless gOptions.unk3D is set) between two wrappers |
-| `yn_copy_shortened` | Copies src to dst for display, doubling %, and ends it with ".." once it passes max - 3 characters |
+| `Yn_PrintSlotLine` | Draws a message line; a D_005FC9A8 mark in it is replaced by the card slot's number (converted unless gOptions.unk3D is set) between two wrappers |
+| `Yn_CopyShortened` | Copies src to dst for display, doubling %, and ends it with ".." once it passes max - 3 characters |
 
 ### [settings_files.c](settings_files.c)
 
@@ -286,7 +290,7 @@ Drafts that do not match the game yet: `draw_sprites`.
 | `check_sum_set_cn_file` | Sets to 0 each of the 16 option bytes from 0xC7D of the saved network settings that is not 0, 1 or 2 |
 | `load_netcnf_modules` | Loads the two network configuration modules and starts Sony's netcnfif library on a memory card thread, giving it room in the settings screens' work for its ... |
 | `yn_netcnf_exit` | Stops netcnfif's thread and module use and unloads the two network configuration modules |
-| `yn_netcnf_search_usr_name` | The display name of the interface setting whose internal name is `name`, or NULL |
+| `yn_netcnf_search_usr_name` | The display name of the interface setting whose internal name is `name`, or NULL. File 1 JP/US + |
 | `yn_netcnf_work_to_ifc` | Fills Sony's interface data from the screens' work: PPPoE (user, password, packet size 1454), DHCP or a fixed address, and the DNS servers, given or left to ... |
 | `yn_netcnf_ifc_to_work` | Fills the screens' work, cleared first, from Sony's interface data: the PPPoE user and password, or the DHCP host name or fixed addresses, and the DNS servers ... |
 | `yn_netcnf_work_to_dev` | Fills Sony's device data from the screens' work: the adapter's vendor and product, the kind of device and the Ethernet speed setting |
@@ -303,7 +307,7 @@ Drafts that do not match the game yet: `draw_sprites`.
 | `yn_netcnf_magicno_check_sub` | Loads the first entry of the selected list and returns -1 when netcnfif answers -15 (wrong magic number), else 0; then selects the list that was selected before |
 | `yn_netcnf_get_filename` | Writes into n the path of the network settings file on the memory card in `slot` (mc0: or mc1:, /BWNETCNF/BWNETDCNF) |
 | `Yn_ParseAddress` | Parses a dotted address string into its four bytes (no checks) |
-| `yn_netcnf_num_to_ip` | Writes the four bytes of an IP address as text, "a.b.c.d" |
+| `yn_netcnf_num_to_ip` | Writes the four bytes of an IP address as text, "a.b.c.d". File 1 JP/US + |
 | `shutdown_net_interface` | Stops the network device in use, if any, and looks for the devices again |
 | `find_device_slot` | The slot of the attached device with this vendor and product name, or -1 |
 | `yn_hard_status_check` | The state of the device with this vendor and product name: 0 not present, 1 ready, 2 present but not ready |
@@ -332,22 +336,26 @@ Drafts that do not match the game yet: `draw_sprites`.
 | `go_to_settings_screen` | Goes to settings screen step `v`, remembering the step it came from, with the confirm sound |
 | `is_card_slot_lost` | 1 when the memory card being read is no longer in its slot |
 | `draw_step_part` | Draws the picture of the current screen's button set |
+| `offer_stored_settings` | Looks on the memory card for the settings used last time and, when found, applies them without asking and waits for confirm; returns 1 then |
 | `read_settings_list` | One frame of reading the settings list: finds a memory card, reads its settings files and fills the entries |
 | `draw_settings_screen` | Draws the parts of the screen that the current screen number shows |
 
-Drafts that do not match the game yet: `offer_stored_settings`.
+### [settings_list_steps.c](settings_list_steps.c)
+
+| Function | What it does |
+|---|---|
+| `Yn_NetcnfMenuMove` | One frame of the settings list screen |
 
 ### [settings_memory_card.c](settings_memory_card.c)
 
 | Function | What it does |
 |---|---|
-| `periph_async_poll_sm` | Polls the memory card work behind the network settings: starts it, reads its result into two flag bytes, then keeps checking the card is there |
-| `yn_mc_format` | Formats the card in the chosen slot: -2 while it runs or the card is busy, then the result's code |
+| `Yn_McFormat` | Formats the card in the chosen slot: -2 while it runs or the card is busy, then the result's code |
 | `yn_mc_set_current` | Chooses the memory card slot |
 | `yn_mc_get_current` | The card slot that yn_mc_set_current chose |
 | `yn_mc_ynfile_check` | Looks for the network settings (BWNETCNF) on the card in the chosen slot: -2 while it runs, -1 when it is done, otherwise an error code |
 | `yn_mc_gmfile_current_set` | An empty function in the original |
-| `yn_mc_gmfile_check` | Looks for the game's network settings file on the card in the chosen slot: -2 while it runs or the card is busy, -1 once done, otherwise an error code |
+| `Yn_McGmfileCheck` | Looks for the game's network settings file on the card in the chosen slot: -2 while it runs or the card is busy, -1 once done, otherwise an error code |
 | `yn_mc_gmfile_save` | Saves nothing and answers that it is done |
 | `yn_mc_error_conv` | Maps the card task's error codes to the settings screens' own |
 
@@ -356,8 +364,6 @@ Drafts that do not match the game yet: `offer_stored_settings`.
 | Function | What it does |
 |---|---|
 | `run_settings_screens` | One frame of the network settings screens: sets them up, offers the stored settings, runs the settings list and the questions on leaving |
-
-Drafts that do not match the game yet: `SelectFirstCardSlot`, `yn_netcnf_menu_move`.
 
 ### [short_help_tables_f1.c](short_help_tables_f1.c)
 

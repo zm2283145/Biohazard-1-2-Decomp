@@ -57,30 +57,6 @@ extern u8 D_005ECF38[];
 /* Takes each of the eight pictures' texture place (u, v) from the characters in rotated order (starting two before the
    first slot), up to the first empty one, and gives picture i the slot i.
    File 1 only. */
-void CharSelect_SetPortraits(NetPortraitWork *w) {
-    NetPortraitPic *p;
-    NetPortrait *c;
-    s32 i;
-    s32 k;
-    s32 n;
-
-    p = w->pic;
-    k = (w->first - 2) & 7;
-    for (i = 9; i < 17; i++) {
-        c = &D_005ECDD0[k + 9];
-        if (c->id == 0xFF) {
-            break;
-        }
-        k = (k + 1) & 7;
-        p->u = c->u;
-        p->v = c->v;
-        n = i - 9;
-        /* match: the slot number is computed twice, once as the index and once as the value */
-        w->order[n] = i - 9;
-        p++;
-    }
-    w->unk5FC = D_005ECF38[0];
-}
 
 /* The character screen's controller state (pointed to by D_003065FC). */
 typedef struct {
@@ -97,9 +73,9 @@ typedef struct {
 } NetSelectWork;
 
 extern NetSelectWork *D_003065FC[];
-extern s32 D_003063E8[];
+extern s32 gMenuPadHeld[];
 extern s32 gMenuPad[];
-extern u16 D_003063F8[];
+extern u16 gMenuPadRepeat[];
 
 s32 disabled_feature_query_zero(s32 flag);
 void Movie_StartSelectLoop(void);
@@ -114,9 +90,9 @@ s32 CharSelect_Step(void) {
     NetSelectWork *w;
 
     w = D_003065FC[0];
-    w->held = D_003063E8[0];
+    w->held = gMenuPadHeld[0];
     w->pressed = gMenuPad[0];
-    w->nav = D_003063F8[0] | w->pressed;
+    w->nav = gMenuPadRepeat[0] | w->pressed;
     switch (w->state) {
     case 0:
         w->state++;

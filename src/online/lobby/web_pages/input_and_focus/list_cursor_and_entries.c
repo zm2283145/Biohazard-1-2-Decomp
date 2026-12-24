@@ -1,36 +1,23 @@
 /* BOTH GAMES | online > lobby > web pages > input and focus > list_cursor_and_entries.c */
-/* NETWK.BIN: the cursor of a list of choices, and the entries of the list.
+/* NETWK.BIN: the cursor of a list of choices, the entries of the list, and the <CSV> blocks that fill it.
 
    From Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026 itsbigcforme67 and the mh1-xbox
-   contributors; LICENSES/borrowed-mh1.txt): src/lobby/f/lb_z68.c. */
-#define lpSKey D_0023C050
+   contributors; LICENSES/borrowed-mh1.txt): src/lobby/f/lb_z68.c. Html_Csv is shaped after Monster Hunter 2's decomp
+   (mh2-decomp, CC0): src/lobby/html_parse.c. */
 #include "capcom/lobby_f.h"
 #include "web_pages.h"
 #include "capcom/browser.h"
 #include "keyboard.h"
 #include "netwk_browser.h"
+#include "online_lobby_network_settings_decls.h"
+#include "capcom/html.h"
+#include "list_cursor_and_entries_decls.h"
 
-#define gBrowserSub ((BrowserSub *)D_0023C094)
 
-void play_cursor_sound(void);
-
-typedef struct ListName {
-    char name[0xD];
-    char text[0xF7];
-} ListName;
-
-typedef struct ListState {
-    s32 state;
-    u8 _pad04[0x100];
-} ListState;
-
-extern ListName D_0068BA70[];
-extern ListState D_0068BB70[];
-extern u8 gParserCharClass[];
 
 /* Moves the dialog's chosen line (BrowserSub.dlgCursor) up or down from the pad, the stick or the arrow keys, keeps
    it in 1..arg0 and calls play_cursor_sound when it changed.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void List_MoveCursor(u8 arg0) {
     u32 pad;
     int key;
@@ -39,16 +26,16 @@ void List_MoveCursor(u8 arg0) {
     u8 old;
     NetBrowserWork *base;
 
-    base = D_0023C08C;
+    base = gBrowserWork;
     pad = base->padPressed;
     cur = &gBrowserSub->dlgCursor;
     old = *cur;
 
     if ((pad & BROWSER_PAD_LEFT) || (pad & BROWSER_PAD_UP)
 #ifdef VERSION_F2 /* File 2 tests the byte before the direction (0x4F8A8) */
-        || ((flag = base->pointerStop) && base->stickDir >= 8 && base->stickDir <= 15)
-#else
         || ((flag = base->stickTilt) && base->stickDir >= 8 && base->stickDir <= 15)
+#else
+        || ((flag = base->stick2Tilt) && base->stickDir >= 8 && base->stickDir <= 15)
 #endif
         || (key = lpSKey->usbKey) == USB_KEY_LEFT || key == USB_KEY_UP) {
         (*cur)--;
@@ -70,7 +57,7 @@ void List_MoveCursor(u8 arg0) {
 
 /* Reads a list entry's name and text from a comma-separated record, and sets the entry's state from the digit after
    them.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void parse_list_entry_fields(u8 n, u8 *src) {
     int i;
     ListName *e;
@@ -82,7 +69,7 @@ void parse_list_entry_fields(u8 n, u8 *src) {
     st = (ListState *)((u8 *)D_0068BB70 + n * 0x104);
     st->state = 0;
     i = 0;
-    e = (ListName *)((u8 *)D_0068BA70 + n * 0x104);
+    e = (ListName *)((u8 *)gAccountList + n * 0x104);
     while (i < 0xC) {
         c = src[i];
         if (c == ',') {
@@ -137,4 +124,170 @@ void parse_list_entry_fields(u8 n, u8 *src) {
     } else {
         st->state = 0;
     }
+}
+
+/* Reads the quoted texts of a page's <CSV> block (the parse position is on "<CSV>") into the account form's store, by
+   the block's kind: the session's or the account's result and addresses; the result and up to 10 entries of the
+   account list (kind 4), each also split into its fields; a result with its error text; the menu's two texts (once,
+   when keyword 0x63 armed it) or its list of up to 10 rows; the portal's result. The numbers are AccountForm_SetText's
+   kinds; by MH2's Html_Csv, 6 is the result and 11 the error's text. An entry's number is passed as a signed byte.
+   File 1 JP/US + File 2 only. */
+// src: MH2 Html_Csv (mh2-decomp, CC0): the same blocks in the same order
+void Html_Csv(u8 kind) {
+    char buf[784];
+    u8 entries;
+    s32 idx;
+    s32 line;
+    u8 lines;
+
+    gHtml->cur += 5;
+    switch (kind) {
+    case CSV_KIND_SESSION:
+        set_csv_block_kind(kind);
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(6, 0, buf);
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(2, 0, buf);
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(4, 0, buf);
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(5, 0, buf);
+        break;
+    case CSV_KIND_ACCOUNT:
+        set_csv_block_kind(kind);
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(6, 0, buf);
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(1, 0, buf);
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(2, 0, buf);
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(4, 0, buf);
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(5, 0, buf);
+        break;
+    case CSV_KIND_SERVERS:
+        memset(gAccountList, 0, 0xA28);
+        set_csv_block_kind(kind);
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(6, 0, buf);
+        if (strncmp(buf, gStrOk, 2) == 0) {
+            entries = 0;
+            while (Html_ReadQuotedText(buf, 0x100) == 0 && entries < 10) {
+                entries++;
+                idx = entries - 1;
+                AccountForm_SetText(7, idx, buf);
+                if (Html_ReadQuotedText(buf, 0x100) != 0) {
+                    break;
+                }
+                AccountForm_SetText(12, idx, buf);
+                if (Html_ReadQuotedText(buf, 0x100) != 0) {
+                    break;
+                }
+                AccountForm_SetText(13, idx, buf);
+                if (Html_ReadQuotedText(buf, 0x100) != 0) {
+                    break;
+                }
+                AccountForm_SetText(8, idx, buf);
+                parse_list_entry_fields(idx, (u8 *)buf);
+                if (Html_ReadQuotedText(buf, 0x100) != 0) {
+                    break;
+                }
+                AccountForm_SetText(9, idx, buf);
+                if (Html_ReadQuotedText(buf, 0x100) != 0) {
+                    break;
+                }
+                AccountForm_SetText(10, idx, buf);
+            }
+            gAccountCount = entries;
+        } else {
+            if (Html_ReadQuotedText(buf, 0x100) != 0) {
+                break;
+            }
+            AccountForm_SetText(11, 0, buf);
+        }
+        break;
+    case CSV_KIND_RESULT:
+        set_csv_block_kind(kind);
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(6, 0, buf);
+        if (strncmp(buf, gStrOk, 2) == 0) {
+            break;
+        }
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(11, 0, buf);
+        break;
+    case CSV_KIND_MENU:
+        if (gHtml->csvArmed != 0) {
+            gHtml->csvArmed = 0;
+            set_csv_block_kind(kind);
+            if (Html_ReadQuotedText(buf, 0x100) != 0) {
+                break;
+            }
+            AccountForm_SetText(14, 0, buf);
+            if (Html_ReadQuotedText(buf, 0x100) != 0) {
+                break;
+            }
+            AccountForm_SetText(15, 0, buf);
+            return;
+        }
+        set_csv_block_kind(kind + 1);
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(16, 0, buf);
+        if (strncmp(buf, gStr00, 2) == 0) {
+            break;
+        }
+        lines = 0;
+        while (Html_ReadQuotedText(buf, 0x100) == 0 && lines < 10) {
+            lines++;
+            line = lines - 1;
+            AccountForm_SetText(17, line, buf);
+            if (Html_ReadQuotedText(buf, 0x100) != 0) {
+                break;
+            }
+            AccountForm_SetText(18, line, buf);
+            if (Html_ReadQuotedText(buf, 0x100) != 0) {
+                break;
+            }
+            AccountForm_SetText(19, line, buf);
+        }
+        break;
+    case CSV_KIND_PORTAL:
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(6, 0, buf);
+        if (Html_ReadQuotedText(buf, 0x100) != 0) {
+            break;
+        }
+        AccountForm_SetText(11, 0, buf);
+        break;
+    }
+    gHtml->csvKind = CSV_KIND_NONE;
 }

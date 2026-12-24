@@ -24,6 +24,7 @@ Built into GAME.BIN, NETAQ.BIN. A file whose name ends in `_f1` or `_f2` is for 
 
 | Function | What it does |
 |---|---|
+| `dispatch_received_gameplay_message` | Acts on a gameplay message that arrived on channel n (1 to 9) from player m[2]: bundles (1 to 4), flags (5), game setup while the game starts (6, state 7) and ... |
 | `set_other_data` | Copies another player's data out of message d (at most 0x20 bytes) and, unless flag is set, passes it to the host sync for that player |
 | `dispatch_received_control_channel` | Handles a control message by its channel: channels 1 to 4 and 7 set another player's data; the rest need nothing |
 
@@ -36,10 +37,10 @@ Built into GAME.BIN, NETAQ.BIN. A file whose name ends in `_f1` or `_f2` is for 
 | `func_007D3170` | Moves player a into room `row` (File 1's copy in aq_msg.c does the same) |
 | `get_room_first_player` | The first player listed for the current room (gOptionsRoom) in the room table D_00825810 |
 | `repeat_room_announcement` | While gGame is 2, gGame+0x28 is clear and the current room has no player listed, announces this console's room (the call to func_007D3170 with `on` clear) once ... |
-| `is_item_code_in_shop` | 1 when the code's low 12 bits are not zero and a used coded shop slot holds the code's low byte; the result text then reads the slot's values |
-| `copy_shop_slot_data_by_code` | Copies the name and the 0x10 bytes after it from the used shop slot found by code (by player id when code is 0); 1 when found |
-| `set_shop_slot_state_by_code` | Writes the state of every used shop slot found by code (by player id when code is 0) |
-| `get_shop_slot_state_by_code` | The state of the used shop slot found by code (by player id when code is 0), or 0 |
+| `MatchPlayer_HasCode` | 1 when the code's low 12 bits are not zero and a used coded shop slot holds the code's low byte; the result text then reads the slot's values |
+| `MatchPlayer_GetNamesByCode` | Copies the name and the 0x10 bytes after it from the used shop slot found by code (by player id when code is 0); 1 when found |
+| `MatchPlayer_SetStateByCode` | Writes the state of every used shop slot found by code (by player id when code is 0) |
+| `MatchPlayer_GetStateByCode` | The state of the used shop slot found by code (by player id when code is 0), or 0 |
 
 ### [aq_labels.c](aq_labels.c)
 
@@ -75,18 +76,19 @@ Built into GAME.BIN, NETAQ.BIN. A file whose name ends in `_f1` or `_f2` is for 
 | `count_result_record_lines` | Counts over up to 0x80 entries of 16 bytes: 1 for each of kind 1 and the table D_00824640's value for each of kind 2; any other kind ends the list |
 | `format_aq_record_text` | Writes a record as text: hours (at most 99), minutes of the rest, and the name decode_event_list_text gives |
 | `copy_record_label_one_line` | Copies the record label of id into dst with its line breaks turned into spaces; empty when there is none |
-| `is_lb_shop_entry_ready` | 1 if the shop slot (of 4) whose id byte is id is in use and coded |
-| `func_00823FF0` | Fills shop slot id (0 to 3): marks it used, with state 1, its code, the name and the 0x14 bytes after it |
-| `read_shop_slot` | Copies shop slot id's code and coded bytes, its name and the 0x10 bytes after it out; returns its flag |
-| `copy_shop_slot_data_by_id` | Finds the shop slot (of 4) in use by id and copies its name and 0x10 bytes out; 0 when there is none |
-| `set_shop_slot_state_by_id` | Writes the state of the in-use shop slot (of 4) whose id byte is id |
-| `get_shop_slot_state_by_id` | The state of the in-use shop slot whose id byte is id, or 0 when there is none |
+| `Result_FormatRecordLines` | Writes the three lines of text of result record r: the time (hours, at most 99, and minutes) and what happened, by its id, with the names and map label it ... |
+| `MatchPlayer_IsCoded` | 1 if the shop slot (of 4) whose id byte is id is in use and coded |
+| `MatchPlayer_Set` | Fills shop slot id (0 to 3): marks it used, with state 1, its code, the name and the 0x14 bytes after it |
+| `MatchPlayer_Get` | Copies shop slot id's code and coded bytes, its name and the 0x10 bytes after it out; returns its flag |
+| `MatchPlayer_GetNames` | Finds the shop slot (of 4) in use by id and copies its name and 0x10 bytes out; 0 when there is none |
+| `MatchPlayer_SetState` | Writes the state of the in-use shop slot (of 4) whose id byte is id |
+| `MatchPlayer_GetState` | The state of the in-use shop slot whose id byte is id, or 0 when there is none |
 | `set_network_auxiliary_flag_byte` | Stores v in D_0023C280 (only get_network_auxiliary_flag_byte reads it; what it is for is not proven) |
 | `get_network_auxiliary_flag_byte` | The byte set_network_auxiliary_flag_byte stored in D_0023C280 |
 | `clear_saved_session_record` | Clears entry i of the 12-byte records at 0x4154 in gSystemSave |
 | `count_free_name_rows` | Counts the free rows of the table of 50 names |
 | `lookup_session_name` | Looks a name up in the table of 50: 1 if its entry's second string matches too, 2 if not, 0 if the name is absent |
-| `set_shop_slot_flag` | Sets the flag of the shop slot (of 4) whose id byte is id |
+| `MatchPlayer_SetFlag` | Sets the flag of the shop slot (of 4) whose id byte is id |
 | `func_008244F0` | Stores v in D_008B910C (game_start.c sets it to 1 and the results code to 3; what it means is not proven) |
 
 ### [aq_msg.c](aq_msg.c)
@@ -148,7 +150,7 @@ Drafts that do not match the game yet: `func_007D4B30`.
 | `func_007D4EC0` | Stores two values |
 | `func_007D4ED0` | Returns the two values func_007D4EC0 stored, each less one |
 | `func_007D66D0` | Passes bits 12 to 15 of flags to func_1C17D0 (0 when they are 8 or more) |
-| `reset_lobby_shop` | Clears the lobby shop slots and the buffers beside them |
+| `MatchPlayer_ClearAll` | Clears the lobby shop slots and the buffers beside them |
 
 ### [stubs_f2.c](stubs_f2.c)
 
@@ -156,7 +158,8 @@ Drafts that do not match the game yet: `func_007D4B30`.
 
 | Function | What it does |
 |---|---|
-| `func_00823050` | Passes its four arguments on to func_007D5210 |
-| `func_007D6D50` | Returns 0 |
+| `Result_FormatRecordLines` | Passes its four arguments on to Result_FormatRecordLinesFromTexts |
+| `Result_FormatRecordLinesFromTexts` | Writes the three lines of text of result record r, as File 1's Result_FormatRecordLines does, but File 2 takes the words from the current language's text table ... |
+| `NetAuxFlag_GetF2` | File 2's get_network_auxiliary_flag_byte: always 0 (File 1's returns the byte its setter stored) |
 
 Made by `tools/signs.py`.

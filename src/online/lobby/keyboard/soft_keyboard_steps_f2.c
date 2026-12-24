@@ -8,15 +8,11 @@
 #include "netwk_browser.h"
 #include "netwk_f2.h"
 #include "keyboard_functions.h"
+#include "keyboard.h"
 #include "sce.h"
-
-extern u8 *D_0023C050;
-extern char D_005F16A0[];
-void request_bank12_sound_by_event(s32);
-extern s8 D_0062DE03[], D_0062DE04[], D_0062E777[];
-s32 is_typing_key_pressed(void);
-
-extern s32 D_0062DCE8[];
+#include "online_lobby_decls.h"
+#include "online_lobby_menus_decls.h"
+#include "online_lobby_keyboard_f2_decls.h"
 
 /* Returns 1 for a character the keyboard must not take: some are refused in the first two modes, and a full width
    space in every mode.
@@ -26,7 +22,7 @@ s32 softkbd_char_refused(u8 *s) {
     s32 r;
 
     r = 0;
-    if (D_0023C050[0x22] == 0 || D_0023C050[0x22] == 1) {
+    if (lpSKey->board == 0 || lpSKey->board == 1) {
         switch (s[0]) {
         case 0x98:
         case 0x99:
@@ -69,11 +65,11 @@ s32 softkbd_stub_minus_one(void) {
    The space bar: types a space, starts conversion, or steps to the next candidate (the previous one with Shift).
    File 2 only. */
 void softkbd_key_space(s32 which) {
-    if (D_0023C050[0x33] == 0) {
-        if (D_0023C050[0x160] == 0) {
+    if (lpSKey->converting == 0) {
+        if ((u8)lpSKey->kana[0] == 0) {
             if (which == 0) {
-                sk_cmd_input(*(u8 **)(D_0023C050 + 8));
-                if ((s8)D_0023C050[0x34] == 1) {
+                sk_cmd_input(lpSKey->key);
+                if (lpSKey->skbActive == 1) {
                     request_bank12_sound_by_event(1);
                 }
             }
@@ -90,7 +86,8 @@ void softkbd_key_space(s32 which) {
     }
 }
 
-/* File 2 only. */
+/* Sets *p to zero if it is not zero already.
+   File 2 only. */
 static inline void clear_if_set(u16 *p) {
     if (*p != 0) {
         *p = 0;
@@ -102,14 +99,14 @@ static inline void clear_if_set(u16 *p) {
    converting, neither moves.
    File 2 only. */
 void softkbd_key_home(void) {
-    if (D_0023C050[0x33] == 0) {
-        if (D_0023C050[0x160] != 0) {
-            clear_if_set((u16 *)(D_0023C050 + 0x30));
+    if (lpSKey->converting == 0) {
+        if ((u8)lpSKey->kana[0] != 0) {
+            clear_if_set(&lpSKey->kanaPos);
         } else {
-            clear_if_set((u16 *)(D_0023C050 + 0x2E));
+            clear_if_set(&lpSKey->textPos);
         }
     }
-    D_0023C050[0x2C] = 0;
+    lpSKey->blink = 0;
     request_bank12_sound_by_event(1);
 }
 
@@ -124,7 +121,7 @@ void softkbd_switch_width(void) {
    Claims the software keyboard when it is free and the text entry allows it.
    File 2 only. */
 s32 softkbd_try_open(void) {
-    if (D_0062DE03[0] == 0 && D_0062E777[0] == 0 && is_typing_key_pressed() != 0) {
+    if (D_0062DE03[0] == 0 && gChatFocus[0] == 0 && is_typing_key_pressed() != 0) {
         D_0062DE04[0] = 0;
         D_0062DE03[0] = 1;
         return 1;

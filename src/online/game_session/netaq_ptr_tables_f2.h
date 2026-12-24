@@ -15,8 +15,6 @@ extern u8 D_007D7040[];
 extern u8 D_007D7050[];
 extern u8 D_007D7058[];
 
-extern u32 D_007D7070[];
-extern u32 D_007D70A0[];
 extern u32 D_00824580[];
 
 #endif

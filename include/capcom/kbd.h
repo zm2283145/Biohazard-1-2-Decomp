@@ -38,8 +38,10 @@ typedef struct KbdLayout {
     KbdKeyPos *cursors; /* 0x04: one per key */
     s8 *grid;           /* 0x08: the key at row * 4 + column */
     u8 *extra;          /* 0x0C: 16-byte entries */
-    u8 nBoxes;          /* 0x10: the key boxes drawn (Kbd_Draw) */
-    u8 nKeys;           /* 0x11: the keys with a glyph (Kbd_Draw) */
+    u8 boxCount;        /* 0x10: bits 0-6 a box count, copied to SoftKeyboard.boxCount and .layoutBoxes; bit 7 set:
+                           sk_get_key_code leaves layoutBoxes as it was */
+    u8 nBoxes;          /* 0x11: the key boxes drawn (DispSoftkeyboard; Monster Hunter 2's Kbd_Draw has it at 0x10) */
+    u8 nKeys;           /* 0x12: the keys with a glyph (DispSoftkeyboard; Monster Hunter 2: 0x11) */
 } KbdLayout;
 
 typedef char KbdLayout_size_check[(sizeof(KbdLayout) == 0x14) ? 1 : -1];

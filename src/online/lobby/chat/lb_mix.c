@@ -6,7 +6,7 @@
  * belongs to the item mixing menu. */
 #include "capcom/common_9.h"
 
-extern s8 D_0062E777[];             /* set while the chat window is shown (run_chat_line) */
+extern s8 gChatFocus[];             /* set while the chat window is shown (run_chat_line) */
 
 void clear_chat_log(void);
 
@@ -15,6 +15,6 @@ void clear_chat_log(void);
    Both games. */
 // src: MH1 0x00535240
 void Lb_mix_init_member(void) {
-    D_0062E777[0] = 0;
+    gChatFocus[0] = 0;
     clear_chat_log();
 }

@@ -1,10 +1,13 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0 -mlong32 -fno-strength-reduce -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -mlong32 -fno-strength-reduce -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
 /* BOTH GAMES | libraries > sony > libhttp > http_connect.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp): asking a proxy for a tunnel (CONNECT), and opening a client's
    connection on a thread of its own while this one waits, with a kernel alarm for the connect timeout. Written from
    the original code: open-bn's Linux build does this with threads and signals. */
 #include <stdio.h>
 #include <string.h>
+#include <netinet/in.h>
+#include <netdb.h>
+#include <sys/socket.h>
 #include "http/scehttp_2.h"
 #include "nethttp/libhttp_gp.h"
 #include "nethttp/libhttp_kernel.h"
@@ -19,7 +22,7 @@ int DeleteSema(int id);
 unsigned long TimerUSec2BusClock(unsigned int sec, unsigned int usec);
 int SetTimerAlarm(unsigned long clocks, int (*handler)(), void *arg);
 int ReleaseTimerAlarm(int id);
-void sceNetGlueShutdown(int sock, int how);
+int sceNetGlueShutdown(int sock, int how);
 void sceNetGlueThreadTerminate(int id);
 char *readline(struct sceHTTPClient *conn, int *len);
 void open_thread(struct sceHTTPClient *conn);
@@ -44,14 +47,13 @@ int connect_proxy(struct sceHTTPClient *conn) {
     char *request;
     char *p;
     int n;
-    int error;
     struct sceHTTPParsedURI *uri = conn->uri;
 
     sprintf(port, D_0071A438, (unsigned short)uri->port);
     request = sceHTTPLibVStrcat(0, D_0071A440, uri->host, D_0071A450, port, D_0071A458, 0);
     if (request == 0) {
-        error = SCE_HTTP_ERR_NOMEM;
-        goto fail;
+        HTTP_SET_ERROR(conn, SCE_HTTP_ERR_NOMEM);
+        goto release;
     }
     len = strlen(request);
     n = sceHTTPLibSend(conn, request, len, -1, 0);
@@ -89,26 +91,142 @@ int connect_proxy(struct sceHTTPClient *conn) {
     } while (len > 0);
     return 0;
 bad_response:
-    /* match: the loop note aligns the label below */
-    do {
-        error = SCE_HTTP_ERR_RESPONSE;
-    } while (0);
-fail:
-    /* match: stored without HTTP_SET_ERROR, as the loop note above already aligns the label */
-    conn->client_error = error;
+    HTTP_SET_ERROR(conn, SCE_HTTP_ERR_RESPONSE);
 release:
     if (line != 0) {
         xfree(line);
     }
 close:
-    /* match: the loop counts the client's uses twice, which puts it in the first saved register */
-    do {
-        conn->sock_state = 5;
-        sceNetGlueShutdown(conn->sock, 2);
-        sceNetGlueThreadTerminate(0);
-    } while (0);
-    conn->sock = -1;
+    conn->sock_state = 5;
+    sceNetGlueShutdown(conn->sock, 2);
+    sceNetGlueThreadTerminate(0);
     conn->sock_state = 1;
+    conn->sock = -1;
+    return -1;
+}
+
+int sceNetGlueThreadInit(int id);
+unsigned int sceNetGlueInetAddr(const char *cp);
+struct hostent *sceNetGlueGethostbyname(const char *name);
+int *__sceNetGlueErrnoLoc(void);
+int *__sceNetGlueHErrnoLoc(void);
+unsigned short sceNetGlueHtons(unsigned short v);
+int sceNetGlueSocket(int family, int type, int protocol);
+int sceNetGlueConnect(int s, struct sockaddr_in *name, int len);
+int sceHTTPSOpen(struct sceHTTPClient *conn);
+extern char D_0071A478[]; /* "HTTPS" */
+
+/* Opens the client's connection: resolves the host (of the proxy when there is one), makes the socket and connects,
+   trying again up to five times while the server refuses, then asks the proxy for a tunnel and starts SSL for
+   https. Returns 0, or -1 with the error set and the socket closed. */
+// src: OPENBN src/http/scehttpio.c http_do_open, moved onto the net glue (the game's code)
+int open_connection(struct sceHTTPClient *conn) {
+    struct sockaddr_in sin;
+    struct sceHTTPParsedURI *uri;
+    struct hostent *hp;
+    char *host;
+    unsigned int addr;
+    int s;
+    int i;
+    int err;
+
+    if (conn == 0 || conn->uri == 0) {
+        HTTP_SET_ERROR(conn, SCE_HTTP_ERR_INVALID);
+        return -1;
+    }
+    uri = conn->proxy_uri ? conn->proxy_uri : conn->uri;
+    conn->sock_flags = 0;
+    if (uri == 0 || (host = uri->host) == 0) {
+        HTTP_SET_ERROR(conn, SCE_HTTP_ERR_INVALID);
+        return -1;
+    }
+    if (conn->abort_flag != 0) {
+        HTTP_SET_ERROR(conn, SCE_HTTP_ERR_ABORTED);
+        return -1;
+    }
+    if (sceNetGlueThreadInit(0) != 0) {
+        HTTP_SET_ERROR(conn, -1016); /* the net glue thread could not start */
+        return -1;
+    }
+    addr = sceNetGlueInetAddr(host);
+    if (addr != (unsigned int)-1) {
+        sin.sin_family = AF_INET;
+        sin.sin_addr.s_addr = addr;
+    } else {
+        conn->sock_state = 2;
+        hp = sceNetGlueGethostbyname(host);
+        if (hp == 0) {
+            conn->sock_state = 1;
+            conn->socket_error = *__sceNetGlueErrnoLoc();
+            conn->resolve_error = *__sceNetGlueHErrnoLoc();
+            if (conn->abort_flag != 0) {
+                HTTP_SET_ERROR(conn, SCE_HTTP_ERR_ABORTED);
+            } else {
+                HTTP_SET_ERROR(conn, SCE_HTTP_ERR_RESOLVE);
+            }
+            return -1;
+        }
+        conn->sock_state = 1;
+        sin.sin_family = hp->h_addrtype;
+        memcpy(&sin.sin_addr, *hp->h_addr_list, hp->h_length);
+    }
+    if (conn->abort_flag != 0) {
+        HTTP_SET_ERROR(conn, SCE_HTTP_ERR_ABORTED);
+        return -1;
+    }
+    sin.sin_port = sceNetGlueHtons(uri->port);
+    for (i = 0; i < 5; i++) {
+        s = sceNetGlueSocket(AF_INET, SOCK_STREAM, 0);
+        if (s < 0) {
+            conn->socket_error = *__sceNetGlueErrnoLoc();
+            HTTP_SET_ERROR(conn, SCE_HTTP_ERR_SOCKET);
+            return -1;
+        }
+        conn->sock = s;
+        if (conn->abort_flag != 0) {
+            HTTP_SET_ERROR(conn, SCE_HTTP_ERR_ABORTED);
+            return -1;
+        }
+        if (sceNetGlueConnect(s, &sin, sizeof(sin)) == 0) {
+            if (conn->abort_flag != 0) {
+                HTTP_SET_ERROR(conn, SCE_HTTP_ERR_ABORTED);
+                return -1;
+            }
+            if (sceHTTPLibStrcasecmp(conn->uri->scheme, D_0071A478) == 0) {
+                if (conn->proxy_uri != 0 && connect_proxy(conn) < 0) {
+                    goto out;
+                }
+                if (sceHTTPSOpen(conn) < 0) {
+                    HTTP_SET_ERROR(conn, SCE_HTTP_ERR_SSL);
+                    goto out;
+                }
+            }
+            return 0;
+        }
+        conn->sock_state = 5;
+        sceNetGlueShutdown(s, 2);
+        sceNetGlueThreadTerminate(0);
+        err = *__sceNetGlueErrnoLoc();
+        conn->sock_state = 1;
+        conn->sock = -1;
+        conn->socket_error = err;
+        if (err != 111) {
+            break;
+        }
+    }
+    /* match: stored without HTTP_SET_ERROR (the macro's loop would leave a nop here) */
+    conn->client_error = SCE_HTTP_ERR_CONNECT;
+out:
+    if (conn->abort_flag != 0) {
+        conn->client_error = SCE_HTTP_ERR_ABORTED;
+    }
+    s = conn->sock;
+    if (s != -1) {
+        conn->sock_state = 5;
+        sceNetGlueShutdown(s, 2);
+        conn->sock = -1;
+        conn->sock_state = 1;
+    }
     return -1;
 }
 

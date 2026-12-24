@@ -1,5 +1,4 @@
 /* FILE 1 ONLY | online > lobby > menus > lobby_const_tables_f1.c */
-/* FILE 1 | online > lobby > menus > lobby_const_tables_f1.c */
 /* NETWK.BIN: initialized lobby UI widget, menu position, and string constants. */
 #include "common.h"
 #include "netwk_widget.h"
@@ -369,31 +368,27 @@ char gUrlLocalIndex[48] = "file://src/MMBB/browser/INDEX.HTM";
 
 char gUrlLocalIndexHtml[48] = "file://src/MMBB/browser/INDEX.HTML";
 
-char D_005F3060[32] = "mmbb://BUTTON_NG";
+char gPageCancelLink[32] = "mmbb://BUTTON_NG";
 
-char D_005F3080[16] = "FOCUS_BACK_LINK";
+char gPageFocusBackKey[16] = "FOCUS_BACK_LINK";
 
-char D_005F3090[48] = "https://www01.kddi-mmbb.jp/00000002/CRS-top.jsp";
+char gPortalTopUrl[48] = "https://www01.kddi-mmbb.jp/00000002/CRS-top.jsp";
 
-char D_005F3100[32] = "mmbb://BB_DOD_KIYAKU";
+char gLinkTerms[32] = "mmbb://BB_DOD_KIYAKU";
 
-char D_005F3120[32] = "file://DATA/KIYAKUBB.HTM";
+char gTermsPageUrl[32] = "file://DATA/KIYAKUBB.HTM";
 
-char D_005F3140[32] = "mmbb://REGIST_CHECK?";
+char gLinkRegistCheck[32] = "mmbb://REGIST_CHECK?";
 
-char D_005F3160[32] = "mmbb://NEW_REGU_OK";
+char gLinkNewReguOk[32] = "mmbb://NEW_REGU_OK";
 
-char D_005F3180[32] = "mmbb://NEW_REGU_NG";
+char gLinkNewReguNg[32] = "mmbb://NEW_REGU_NG";
 
-char D_005F31A0[32] = "mmbb://GAME_MENU_";
+char gLinkGameMenu[32] = "mmbb://GAME_MENU_";
 
-char D_005F31C0[32] = "mmbb://BUTTON_OK";
+char gLinkButtonOk[32] = "mmbb://BUTTON_OK";
 
-char D_005F31E0[24] = "mmbb://BACK_TO_MENU";
-
-char D_005F3240[16] = {
-    79, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-};
+char gLinkBackToMenu[24] = "mmbb://BACK_TO_MENU";
 
 char gPathNowConnecting[48] = "DATA\\ROM\\NETWK\\HTML\\IMG\\NOW_CON.BMP";
 
@@ -404,8 +399,6 @@ char gPathBrowserSkin[48] = "DATA\\ROM\\NETWK\\HTML\\IMG\\BS_SKIN.TM2";
 char gPathBrowserFocus[48] = "DATA\\ROM\\NETWK\\HTML\\IMG\\BS_FOCUS.TM2";
 
 char gPathBrowserFrame[48] = "DATA\\ROM\\NETWK\\HTML\\IMG\\BS_FRAME.TM2";
-
-char D_005F37E0[16] = "********";
 
 char D_005F3A40[16] = "<STRIKE>";
 
@@ -544,12 +537,6 @@ u8 D_005FAB50[16] = {
 u8 D_005FAB60[16] = {
     0x46, 0x52, 0x45, 0x45, 0x20, 0x4D, 0x4F, 0x44, 0x45, 0, 0, 0, 0, 0, 0, 0,
 };
-
-char D_005FB150[16] = "PLTE";
-
-char D_005FB160[56] = "This is not PNG image. @plPNGSetContextFromImage";
-
-char D_005FB1A0[64] = "format not support %d %d. @plPNGSetContextFromImage";
 
 char D_005FB3A0[32] = "PlayStation BB Unit";
 

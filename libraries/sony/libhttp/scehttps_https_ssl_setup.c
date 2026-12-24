@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
 /* BOTH GAMES | libraries > sony > libhttp > scehttps_https_ssl_setup.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttps.c).
    HTTPS set-up and diagnostics: installing the allocator hooks and client method, converting certificate times and
@@ -117,6 +117,147 @@ int create_cert_time(char *out, int type, const char *data, long len) {
     }
     out[14] = 0;
     return 0;
+}
+
+/* The PS2 real-time clock (libcdvd), BCD fields. */
+typedef struct {
+    unsigned char stat, second, minute, hour, pad, day, month, year;
+} sceCdCLOCK;
+int sceCdReadClock(sceCdCLOCK *rtc);
+void sceScfGetGMTfromRTC(sceCdCLOCK *rtc);
+int bcd_to_int(unsigned char *p);
+extern X509 **x509_list;
+extern int ca_num;
+extern char D_0071B048[];
+extern char D_0071B078[];
+extern char D_0071B080[];
+extern char D_0071B088[];
+
+/* Checks the validity dates of the received certificates against the clock (flags 0x10 not-before, 0x08 not-after;
+   0x20 takes the dates of the matching loaded CA instead). Returns 0, 10 when out of date (*err -2005 not yet
+   valid, -2004 expired), or -1 (*err -2003). */
+// src: OPENBN src/http/scehttps.c https_check_expiration, with the PS2 clock in place of time()
+int verify_cert_expiration(X509 **certs, int ncert, int flags, int *err) {
+    sceCdCLOCK clock;
+    char now[16];
+    char date[16];
+    int type;
+    char *data;
+    long len;
+    ASN1_UTCTIME *at;
+    X509_NAME *name;
+    int i;
+    int j = 0;
+    int local = 0;
+    int ret;
+
+    if (!(flags & 0x18)) {
+
+        return 0;
+
+    }
+    if (sceCdReadClock(&clock) == 0) {
+        ret = -1;
+        *err = -2003;
+        goto out;
+    }
+    if (clock.stat != 0) {
+        ret = -1;
+        *err = -2003;
+        goto out;
+    }
+    sceScfGetGMTfromRTC(&clock);
+    now[0] = '2';
+    now[1] = '0';
+    now[2] = '0' + (bcd_to_int(&clock.year) + 2000) % 100 / 10;
+    now[3] = '0' + (bcd_to_int(&clock.year) + 2000) % 100 % 10;
+    now[4] = '0' + bcd_to_int(&clock.month) / 10;
+    now[5] = '0' + bcd_to_int(&clock.month) % 10;
+    now[6] = '0' + bcd_to_int(&clock.day) / 10;
+    now[7] = '0' + bcd_to_int(&clock.day) % 10;
+    now[8] = '0' + bcd_to_int(&clock.hour) / 10;
+    now[9] = '0' + bcd_to_int(&clock.hour) % 10;
+    now[10] = '0' + bcd_to_int(&clock.minute) / 10;
+    now[11] = '0' + bcd_to_int(&clock.minute) % 10;
+    now[12] = '0' + bcd_to_int(&clock.second) / 10;
+    now[13] = '0' + bcd_to_int(&clock.second) % 10;
+    now[14] = 0;
+    for (i = 0; i < 14; i++) {
+    }
+
+    for (i = 0; i < ncert; i++) {
+        if (flags & 0x20) {
+            j = 0;
+            name = SSLCERT_get_subject_name(certs[i]);
+            for (j = 0; j < ca_num; j++) {
+                if (X509_NAME_cmp(X509_get_subject_name(x509_list[j]), name) == 0) {
+                    break;
+                }
+            }
+            if (j != ca_num) {
+                local = 1;
+            }
+        }
+        if (flags & 0x10) {
+            if (local > 0) {
+                at = X509_get_notBefore(x509_list[j]);
+                if (create_cert_time(date, at->type, (char *)at->data, at->length) < 0) {
+                    ret = -1;
+                    *err = -2003;
+                    goto out;
+                }
+            } else {
+                if (SSLCERT_get_notBefore(certs[i], &type, &data, &len) == 1) {
+                    if (create_cert_time(date, type, data, len) < 0) {
+                        ret = -1;
+                        *err = -2003;
+                        goto out;
+                    }
+                } else {
+                    ret = -1;
+                    *err = -2003;
+                    goto out;
+                }
+            }
+            scePrintf(D_0071B048 /* "current time: %s, %s cert's not_before: %s\n" */, now, local > 0 ? D_0071B078 /* "local" */ : D_0071B080 /* "recved" */, date);
+            if (memcmp(now, date, strlen(now)) < 0) {
+                ret = 10;
+                *err = -2005;
+                goto out;
+            }
+        }
+        if (flags & 0x08) {
+            if (local > 0) {
+                at = X509_get_notAfter(x509_list[j]);
+                if (create_cert_time(date, at->type, (char *)at->data, at->length) < 0) {
+                    ret = -1;
+                    *err = -2003;
+                    goto out;
+                }
+            } else {
+                if (SSLCERT_get_notAfter(certs[i], &type, &data, &len) == 1) {
+                    if (create_cert_time(date, type, data, len) < 0) {
+                        ret = -1;
+                        *err = -2003;
+                        goto out;
+                    }
+                } else {
+                    ret = -1;
+                    *err = -2003;
+                    goto out;
+                }
+            }
+            scePrintf(D_0071B088 /* "current time: %s, %s cert's not_after : %s\n" */, now, local > 0 ? D_0071B078 /* "local" */ : D_0071B080 /* "recved" */, date);
+            if (memcmp(now, date, strlen(now)) > 0) {
+                ret = 10;
+                *err = -2004;
+                goto out;
+            }
+        }
+    }
+    return 0;
+out:
+    return ret;
 }
 
 // src: OPENBN src/http/scehttps.c https_busy_wait

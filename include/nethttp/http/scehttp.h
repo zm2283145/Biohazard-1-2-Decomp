@@ -14,7 +14,8 @@ struct sceHTTPClient;
 typedef int (*http_request_cb)(struct sceHTTPClient *conn, int result, int arg);
 typedef void (*http_progress_cb)(struct sceHTTPClient *conn, long long bytes, int arg);
 typedef void (*http_chunk_cb)(struct sceHTTPClient *conn, char *data, int len, int arg);
-typedef int (*http_write_fn)(int fd, const void *buf, int len);
+/* arg is the client's write_arg (option 24; 0 with option 18): the library always passes it. */
+typedef int (*http_write_fn)(int fd, const void *buf, int len, int arg);
 
 /* Node of a doubly linked list of header (name, value) pairs. */
 struct sceHTTPHeaderList {

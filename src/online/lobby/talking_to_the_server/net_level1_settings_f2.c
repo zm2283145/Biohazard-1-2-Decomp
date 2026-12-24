@@ -16,14 +16,14 @@
 s32 __cnet_SendReq_SendMail(u8 *user_id, u8 *text);
 s32 __cnet_SendSet_MiniDataRegist(u8 *data, s32 len);
 
-s32 func_00555FB0(u8 *data, s32 len, void (*onReply)(NetMsg, NetMsg *));
-s32 func_0055F230(u8 *user_id, u8 *text, void (*onReply)(NetMsg, NetMsg *));
+s32 PersonalData_RequestSendF2(u8 *data, s32 len, void (*onReply)(NetMsg, NetMsg *));
+s32 Mail_RequestSendF2(u8 *user_id, u8 *text, void (*onReply)(NetMsg, NetMsg *));
 
 /* File 2's own request that sends the player's details (0x6190); onReply gets the answer. Returns the request's slot,
    -1 if none is free.
    File 2 only. */
 // src: MH2 0x007067F0
-s32 func_00555FB0(u8 *data, s32 len, void (*onReply)(NetMsg, NetMsg *)) {
+s32 PersonalData_RequestSendF2(u8 *data, s32 len, void (*onReply)(NetMsg, NetMsg *)) {
     s32 i;
 
     i = __cnetSub_Set_BgProcess(1, NULL, onReply);
@@ -38,7 +38,7 @@ s32 func_00555FB0(u8 *data, s32 len, void (*onReply)(NetMsg, NetMsg *)) {
    free.
    File 2 only. */
 // src: MH2 0x007067F0
-s32 func_0055F230(u8 *user_id, u8 *text, void (*onReply)(NetMsg, NetMsg *)) {
+s32 Mail_RequestSendF2(u8 *user_id, u8 *text, void (*onReply)(NetMsg, NetMsg *)) {
     s32 i;
 
     i = __cnetSub_Set_BgProcess(1, NULL, onReply);

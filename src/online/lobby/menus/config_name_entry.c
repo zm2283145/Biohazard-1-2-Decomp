@@ -29,8 +29,8 @@ typedef struct ConfigList {
     char names[1][0x14];        /* 0x24, US File 1 0x44 */
 } ConfigList;
 
-extern ConfigList D_0062DCF0;
-extern s32 gNetPad[], D_0062DCD8[], D_0062DCE0[];
+extern ConfigList gLoginUsers;
+extern s32 gNetPad[], gNetPadPressed[], gNetPadRepeat[];
 void clear_overlay_callback_pool(void);
 void create_overlay_layout_lists(s32);
 void spawn_room_header_widget(s32);
@@ -38,7 +38,7 @@ void enable_special_black_overlay_pass(void);
 void SoftKeyboard_pos_set(f32 x, s16 y);
 void SoftKeyboard_set(s32, u8, u16, char *);
 s32 SoftKeyboard_move(char *, s32, s32);
-void text_censor_entry(char *, s32);
+void Text_CensorEntry(char *, s32);
 void SoftKeyboard_exit(void);
 
 /* The screen under the name editor. */
@@ -53,7 +53,7 @@ s32 cursor_nav_byte(s8 *, s32, s32);
 s32 input_pressed(s32);
 void request_bank12_sound_by_event(s32);
 void spawn_menu_widgets_from_table(s32, s32, void *, s32);
-void func_0054F080(s32, s32, void *);
+void Caption_Spawn(s32, s32, void *);
 void request_modal_close_by_id_or_all_marker(s32);
 s32 show_notice_then_finish();
 char *strcpy(char *, const char *);
@@ -77,10 +77,10 @@ s32 run_configuration_name_editor_then_two_update_finish_delay(NameEditor *w, s3
     case 1:
         w->state++;
         SoftKeyboard_pos_set(76.0f, 0x118);
-        SoftKeyboard_set(1, 0, 0x10, D_0062DCF0.names[w->slot]);
+        SoftKeyboard_set(1, 0, 0x10, gLoginUsers.names[w->slot]);
         break;
     case 2:
-        answer = SoftKeyboard_move(D_0062DCF0.names[w->slot], gNetPad[0], D_0062DCD8[0] | D_0062DCE0[0]);
+        answer = SoftKeyboard_move(gLoginUsers.names[w->slot], gNetPad[0], gNetPadPressed[0] | gNetPadRepeat[0]);
         switch (answer) {
         case 0:
             break;
@@ -88,14 +88,14 @@ s32 run_configuration_name_editor_then_two_update_finish_delay(NameEditor *w, s3
         /* File 2 keeps a cancelled name too */
         case 1:
         case -1:
-            text_censor_entry(D_0062DCF0.names[w->slot], 0x14);
+            Text_CensorEntry(gLoginUsers.names[w->slot], 0x14);
             w->state++;
             w->wait = 2;
             SoftKeyboard_exit();
             break;
 #else
         case 1:
-            text_censor_entry(D_0062DCF0.names[w->slot], 0x14);
+            Text_CensorEntry(gLoginUsers.names[w->slot], 0x14);
             w->state++;
             w->wait = 2;
         case -1:
@@ -144,7 +144,7 @@ s32 run_named_configuration_confirmation_and_name_edit_candidate(NameScreen *scr
             spawn_room_header_widget(0x20);
             spawn_menu_widgets_from_table(0xB, 0, &w->slot, 3);
             enable_special_black_overlay_pass();
-            func_0054F080(2, 1, 0);
+            Caption_Spawn(2, 1, 0);
             w->unk0 = 1;
             w->step = 0;
         }
@@ -170,7 +170,7 @@ s32 run_named_configuration_confirmation_and_name_edit_candidate(NameScreen *scr
         break;
     case 6:
         if (w->part == 0) {
-            if (D_0062DCF0.names[w->slot][0] == 0) {
+            if (gLoginUsers.names[w->slot][0] == 0) {
                 w->part++;
                 w->state = 0;
             } else {
@@ -187,7 +187,7 @@ s32 run_named_configuration_confirmation_and_name_edit_candidate(NameScreen *scr
         break;
     case 8:
         if (w->part == 0) {
-            if (D_0062DCF0.names[w->slot][0] == 0) {
+            if (gLoginUsers.names[w->slot][0] == 0) {
                 w->part++;
                 w->state = 0;
                 clear_overlay_callback_pool();
@@ -199,7 +199,7 @@ s32 run_named_configuration_confirmation_and_name_edit_candidate(NameScreen *scr
         } else if (show_notice_then_finish(w)) {
             w->step = 0;
             w->part = 0;
-            strcpy(D_0062DCF0.names[w->slot], D_0062E124);
+            strcpy(gLoginUsers.names[w->slot], D_0062E124);
         }
         break;
     }
@@ -225,8 +225,8 @@ s32 run_default_configuration_name_and_confirmation_candidate(NameScreen *screen
         break;
     case 2:
         if (w->part == 0) {
-            if (D_0062DCF0.names[w->slot][0] == 0) {
-                if (D_0062DCF0.used == 0) {
+            if (gLoginUsers.names[w->slot][0] == 0) {
+                if (gLoginUsers.used == 0) {
                     w->part++;
                     w->state = 0;
                     clear_overlay_callback_pool();
@@ -259,7 +259,7 @@ s32 run_default_configuration_name_and_confirmation_candidate(NameScreen *screen
             enable_special_black_overlay_pass();
             break;
         case 1:
-            if (run_confirm_choice_box(screen, w, 2, D_0062DCF0.used ? 0 : 2)) {
+            if (run_confirm_choice_box(screen, w, 2, gLoginUsers.used ? 0 : 2)) {
                 w->part++;
             }
             break;
@@ -268,11 +268,11 @@ s32 run_default_configuration_name_and_confirmation_candidate(NameScreen *screen
             case 0:
                 w->step = 5;
                 w->part = 0;
-                strcpy(D_0062E124, D_0062DCF0.names[w->slot]);
+                strcpy(D_0062E124, gLoginUsers.names[w->slot]);
                 break;
             case 1:
             case -1:
-                if (D_0062DCF0.used == 0) {
+                if (gLoginUsers.used == 0) {
                     w->step = 0;
                     w->part = 0;
                 } else {
@@ -298,7 +298,7 @@ s32 run_default_configuration_name_and_confirmation_candidate(NameScreen *screen
             enable_special_black_overlay_pass();
             break;
         case 1:
-            if (run_confirm_choice_box(screen, w, 2, D_0062DCF0.used ? 0 : 2)) {
+            if (run_confirm_choice_box(screen, w, 2, gLoginUsers.used ? 0 : 2)) {
                 w->part++;
             }
             break;
@@ -330,7 +330,7 @@ s32 run_default_configuration_name_and_confirmation_candidate(NameScreen *screen
         break;
     case 5:
         if (w->part == 0) {
-            if (D_0062DCF0.names[w->slot][0] == 0) {
+            if (gLoginUsers.names[w->slot][0] == 0) {
                 w->part++;
                 w->state = 0;
             } else {
@@ -343,7 +343,7 @@ s32 run_default_configuration_name_and_confirmation_candidate(NameScreen *screen
         break;
     case 6:
         if (w->part == 0) {
-            if (D_0062DCF0.names[w->slot][0] == 0) {
+            if (gLoginUsers.names[w->slot][0] == 0) {
                 w->part++;
                 w->state = 0;
             } else {

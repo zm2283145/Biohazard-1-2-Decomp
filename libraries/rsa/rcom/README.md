@@ -39,9 +39,11 @@ Built into NETHTTP.BIN, NETDNAS.BIN, the disc check installer (File 2). A file w
 | [ber_set_long.c](ber_set_long.c) | Both games | `BER_ITEM_set_long` |
 | [ber_sk_free.c](ber_sk_free.c) | Both games | `BER_ITEMS_SK_free` |
 | [ber_sk_grow.c](ber_sk_grow.c) | Both games | `BER_ITEMS_SK_grow` |
-| [bn_bnme.c](bn_bnme.c) | Both games | `BN_bnme_get_info`, `BN_bnme_delete`, `BN_bnme_clear`, `BN_library_init` |
+| [bn_bnme.c](bn_bnme.c) | Both games | `BN_bnme_get_info`, `BN_bnme_delete`, `BN_bnme_clear`, `BN_bnme_set`, `BN_library_init` |
 | [bn_bnme_get.c](bn_bnme_get.c) | Both games | `BN_bnme_get` |
 | [bn_bnme_scan.c](bn_bnme_scan.c) | Both games | `BN_bnme_insert` |
+| [bn_div.c](bn_div.c) | Both games |  |
+| [bn_div_words.c](bn_div_words.c) | Both games | `bn_div_words` |
 | [bn_frommont.c](bn_frommont.c) | Both games |  |
 | [bn_frommont2.c](bn_frommont2.c) | Both games |  |
 | [bn_genexp.c](bn_genexp.c) | Both games |  |

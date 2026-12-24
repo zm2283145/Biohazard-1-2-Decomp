@@ -112,6 +112,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | Function | What it does |
 |---|---|
 | `prot_02` | Disconnects, a step a call; returns NET_STEP_STOPPED and goes back to the first protocol step when done, 0 before |
+| `InetDisconnectAll` |  |
 
 ### [connection_setup.c](connection_setup.c)
 
@@ -214,8 +215,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 |---|---|
 | `DeviceModuleInitialize_blocking` | Sets up the network devices at start-up: resets all network settings, loads the AVE TCP module, copies Sony's device list into the device table when its module ... |
 | `CngNetMcsP2PInit` | Sets up the three message buffers of a peer-to-peer session (8 KiB each) and resets its state |
-
-Drafts that do not match the game yet: `CngSessionStart_online`.
+| `CngSessionStart_online` | Joins the session the server set up: the members in order, ourselves, and the mcs session on its socket |
 
 ### [ipstr.c](ipstr.c)
 
@@ -260,6 +260,7 @@ Drafts that do not match the game yet: `CngSessionStart_online`.
 | `mcsls_r0_error` | Empty handler for an error |
 | `mcsls_r0_close` | Empty handler for closing the session |
 | `mcsls_send` | Sends the queued bytes to the server, as many whole packets as mcsls_send_size_get allows; a keep-alive packet first when nothing has gone out for a second or ... |
+| `mcsls_recv` | Reads what came in on the session's socket: each message's head byte gives its length and the next its sender (low 4 bits) and kind (high 4) |
 
 ### [mcs_session_state.c](mcs_session_state.c)
 
@@ -288,6 +289,7 @@ Drafts that do not match the game yet: `CngSessionStart_online`.
 | `mcsls_run_game_move` | Releases the session's start hold, which mcsls_r0_wait_start waits on |
 | `mcsls_move` | One frame of the session: the clock, receiving, the current state's step, sending, ageing the byte counters each second and watching for a stalled session or a ... |
 | `mcsls_init` | Sets up the mcs session over sock for num players (we are me): the state cleared, every player alive, the byte queues and the clocks |
+| `f2_func_001CC130` |  |
 
 ### [message_buffer_append.c](message_buffer_append.c)
 
@@ -328,6 +330,8 @@ Drafts that do not match the game yet: `CngSessionStart_online`.
 | `InetDnsGetIPAddress` | Resolves name to an address, a step a call: a dotted address or one of the last eight looked up at once, else a DNS query |
 | `_device_check` | For an Ethernet device, checks for a device change; if there is one, the interface is down and AVE accepts the new device, its id is stored in the device's ... |
 | `InetConnectAllCore` | Logs (InetDbgPrint, compiled out) and runs the connection handler for \*handler (NET_HANDLER_\*: prot_00 to prot_02), passing it the connection's step, ... |
+| `prot_00` | One frame of the dial-up (PPP) connection, a modem or PPPoE on an Ethernet adaptor; a static or DHCP Ethernet connection is handed to prot_01 |
+| `prot_01` | One frame of the Ethernet connection, static or DHCP: brings TCP and Ethernet up, sets the address (static) or waits for DHCP's lease, adds the default route, ... |
 
 ### [net_devices.c](net_devices.c)
 
@@ -514,6 +518,14 @@ Drafts that do not match the game yet: `CngSessionStart_online`.
 | `CngNet_MSG_Clear` | Empties a message: both the read and write positions go to zero |
 | `CngNet_MSG_GetReadSize` | Returns how many unread bytes a message holds |
 
+### [p2p_poll_f2.c](p2p_poll_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `CngNetMcsP2PPoll` | Runs the peer-to-peer session each frame: waits for the network, sets the player order, then keeps it up |
+
 ### [packet_queue_commands.c](packet_queue_commands.c)
 
 | Function | What it does |
@@ -657,7 +669,6 @@ Drafts that do not match the game yet: `DeviceUpdateStatus`.
 |---|---|
 | `CngGetTrafficLevel` | Returns 1 when the session is running, past its start-up and has room for 700 more bytes, and 3 otherwise |
 | `CngSendMsg` | Pushes a message into the session's send queue; returns 0 when the session is not running |
-
-Drafts that do not match the game yet: `CngRecvMsg`.
+| `CngRecvMsg` | The next message from the session into out, with its sender in \*id: a member leaving is taken out of the member list (4), game data is appended (1); 32 after a ... |
 
 Made by `tools/signs.py`.

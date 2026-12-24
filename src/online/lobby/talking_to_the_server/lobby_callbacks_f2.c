@@ -5,7 +5,7 @@
 #include "netwk_front.h"
 
 extern s8 gNetFront[], gNetFrontStep[], gNetFrontStep2[], gNetFrontStep3[];
-extern u8 gNetFrontAwaitedRequest[], gLobbyFloor[], D_00630BD4[];
+extern u8 gNetFrontAwaitedRequest[], gLobbyFloor[], gRoomMembers[];
 extern NetPlazaInfo PlazaInfo[];
 void *memset(void *, int, unsigned int);
 void request_modal_close_by_id_or_all_marker(s32);
@@ -16,7 +16,7 @@ void Lobby_ReadRoomJoinedUsers(u16, u8 *);
 /* The answer to entering a lobby: on success the lobby screen goes on to its next part, else it closes message 0x4C
    and returns to front-end screen 11.
    File 2 only. */
-void func_005D1B80(NetResult res) {
+void LobbyEnter_TakeAnswerF2(NetResult res) {
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 5) {
         gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
@@ -33,12 +33,12 @@ void func_005D1B80(NetResult res) {
 /* The answer to the room's member list: clears the four member slots, then fills each with a member's id, handle and
    details.
    File 2 only. */
-void func_005D3530(NetResult res) {
+void RoomMembers_TakeList(NetResult res) {
     s32 i;
 
     if (gNetFront[0] != 6 && gNetFront[0] == 0xE) {
         gNetFrontStep3[0]++;
-        memset(D_00630BD4, 0, 0xEA0);
+        memset(gRoomMembers, 0, 0xEA0);
         if (res.val == 0) {
             for (i = 0; i < 4; i++) {
                 u8 *r = (u8 *)gNetFront + i * 0x3A8;
@@ -52,7 +52,7 @@ void func_005D3530(NetResult res) {
 /* The answer to asking how many players are in a room: stores the count in that room's PlazaInfo entry, or 0 when it
    failed.
    File 2 only. */
-void func_005D35E0(NetResult res) {
+void RoomPlayers_TakeCount(NetResult res) {
     if (gNetFront[0] != 6 && gNetFront[0] == 0xE) {
         s32 n;
 

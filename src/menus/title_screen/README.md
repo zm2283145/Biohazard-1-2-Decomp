@@ -88,18 +88,12 @@ Drafts that do not match the game yet: `func_00549290`.
 | `Collection_SetFlag` | Sets bit n of a row of the second flag table when on is 1, else clears it |
 | `Shop_DrawTitle` | Draws five pictures and the shop's title text, centred at the top |
 | `func_0054D970` | Passes the number that belongs to entry n (0 to 10) to the function for its group |
-| `func_0054F1C0` | Sends the title screen to sub-state 3 and clears its steps and timers |
-| `func_0054F1E0` | Sends the title screen to sub-state 1 and clears its steps, timers and the skip flag |
 | `func_0054F210` | Sends the title screen to sub-state 2 and clears its steps and timers |
 | `func_0054F3D0` | Draws two sprites of the picture loaded under key 0xB |
 | `func_0054FAA0` | Runs func_0034E0C0 unless feature 0xE is on |
-| `func_00551690` | Bit `bit` of row `row` of a bit table (0x964 bytes a row) |
 | `func_005516E0` | Returns bit n of the second unlock byte |
 | `func_00551810` | Returns bit 0 of the first unlock byte |
 | `func_00551830` | Returns bit 2 of the first unlock byte |
-| `func_00552B50` | Sends the list screen to state 8, at its first step |
-| `func_00552BB0` | Sends the list screen to state 0xB, at its first step |
-| `func_00552C60` | Sends the list screen to state 0xF, at its first step |
 | `func_00552C80` | Removes four draw callbacks, runs three system frames, cancels the profile fade and runs the exit step |
 | `func_0055ADA0` | Hides the screen's element 0x59 |
 | `func_0055ADB0` | Shows the screen's element 0x59 |
@@ -122,6 +116,7 @@ Drafts that do not match the game yet: `func_00549290`.
 | `draw_scrolling_menu_background` | Draws the scrolling menu background (shared by the options, install, shop and records screens): the picture loaded under key 9 at the two scroll offsets, which ... |
 | `draw_scrolling_menu_background_part` | The same as draw_scrolling_menu_background, not on page 5 steps 2 and 3 |
 | `draw_filled_rectangle` | A filled rectangle at depth z (0 is the far plane, negative wraps to the near end), x scaled to the screen's width; as func_00548EB0 without a texture |
+| `func_0054E6B0` |  |
 
 ### [scene_f2.c](scene_f2.c)
 
@@ -185,6 +180,7 @@ Drafts that do not match the game yet: `func_00549290`.
 | `empty_render_callback` | A render callback that draws nothing |
 | `func_00550AD0` | File 2: from 0xC3501 on D_00311D34, watches the buttons for the code D_00568C10; 1 when entered |
 | `run_opening_movie_and_title` | Intro part 2: plays the opening movie, then shows the title picture |
+| `func_0054F1E0` |  |
 | `func_0054FE60` | File 2's sub 0: its first movie and sound; start skips it |
 | `run_main_menu` | State 1, the main menu: moves the cursor with up and down and, when an entry is confirmed, keeps it as the chosen entry for state 2 |
 | `start_menu_movie_if_enabled` | Starts the main menu's background movie (Movie_StartMenuLoop, in SUBMAIN) unless feature 0xE is disabled |
@@ -202,6 +198,7 @@ Drafts that do not match the game yet: `func_00549290`.
 | `load_prize_pictures` | Loads the 0x44 prize pictures (resource ids 0x2600 on) |
 | `run_menu_entry_2` | Main menu entry 2 in File 2: a two-choice screen drawn from a render callback; it returns to the title when cancelled or after 0x708 frames without input |
 | `load_select_screen` | Clears the selection screen's work area and loads its textures, including the save picture |
+| `run_select_state_machine` | The select screen: first the save data question, then the screens of the select itself |
 | `func_00542F70` | Leaving the select screen: stop the music, free select.tex |
 | `draw_save_picture` | Draws the save picture sprite of the selection screen, when it is loaded |
 | `build_select_lists` | Sets the select screen up: its pictures, and the save files with their items |
@@ -232,6 +229,8 @@ Drafts that do not match the game yet: `func_00549290`.
 | `go_to_difficulty_step` | Puts the title menu in state 11 with no selection |
 | `run_difficulty_step` |  |
 | `SelectOpen` | Moves n of the pictures in or out |
+| `draw_partner_step` | Draws the partner screen |
+| `draw_difficulty_step` | Draws the difficulty screen |
 | `start_chosen_game` | The title is done: free its textures and start what was chosen |
 | `func_0054A0C0` | Copies the demo work's 16 bytes at 0xC (File 2: 0x14) to gSavedOptions, then apply_saved_options |
 | `request_launch_of_entry_one` | Sets a title screen flag |
@@ -256,7 +255,7 @@ Drafts that do not match the game yet: `func_00549290`.
 | `slide_puzzle_tile` | Slides the tile next to the hole into it, from the side dir names (0 below, 1 above, 2 right, 3 left), with the sound when asked |
 | `run_sliding_puzzle` | The sliding puzzle's step: (0) starts at picture 0 on a 4 by 4 grid, (1) sets up the picture's corner and size and shuffles it, (2) slides by the pad until ... |
 
-Drafts that do not match the game yet: `run_select_state_machine`, `start_character_wheel_turn`, `draw_character_step`, `run_partner_step`, `draw_partner_step`, `draw_difficulty_step`.
+Drafts that do not match the game yet: `start_character_wheel_turn`, `draw_character_step`, `run_partner_step`.
 
 ### [title_f2.c](title_f2.c)
 
@@ -264,14 +263,16 @@ Drafts that do not match the game yet: `run_select_state_machine`, `start_charac
 
 | Function | What it does |
 |---|---|
-| `func_0054FAD0` | Starts the main menu's background movie loop (Movie_StartOptionsLoop) unless feature 0xE is disabled; File 2's twin of start_menu_movie_if_enabled |
+| `func_0054FAD0` | File 2's Menu_StartMovieIfEnabled: starts the main menu's background movie loop (Movie_StartOptionsLoop) unless feature 0xE is disabled |
 | `func_00550C20` | A screen's task step: step 0 clears the effect work and sets the screen up (func_00551840), step 1 runs it every frame (func_00552660) |
 | `func_00550C90` | A task step like func_00550C20's for another screen: step 0 sets it up (func_0055BAE0), step 1 runs it every frame (func_0055BC70) |
+| `func_00552660` | The select screen, every frame: reads the pad, goes back to the title after 9000 idle frames, runs the step the screen is on (set-up, the scenario, character, ... |
+| `f2_func_00552CF0` | Select step 8: choose a scenario on the wheel |
 | `func_0055A1B0` | Lays the wheel out from the picked entry (those off screen hidden, the picked one in its own colour), and shows the entry before it when it reaches onto the ... |
-| `func_0055A8A0` | Fades element 0x24 or 0x25 (the scenario wheel's arrows) in, holds it and fades it out again, over and over; File 2's twin of fade_scenario_wheel_arrow |
+| `func_0055A8A0` | Fades element 0x24 or 0x25 (the scenario wheel's arrows) in, holds it and fades it out again, over and over; File 2's twin of ScenarioWheel_FadeArrow |
 | `func_0055AAF0` | Lays the wheel out, then shows entries 0x24 on for as many as there are, 0x23-0x3D, and hides 0x3E-0x63 and the two fading ones (0x24, 0x25) |
-| `func_0055B870` | Fades element 0x18 or 0x19 (the character wheel's arrows) in, holds it and fades it out again, over and over; File 2's twin of fade_character_arrow (whose ... |
-| `func_0055D3C0` | Moves cursor cur back by step on pad bit 1 and forward on bit 2, within 0 to n - 1, and sounds when it moved; the same code as File 1's func_0054A610 |
+| `func_0055B870` | Fades element 0x18 or 0x19 (the character wheel's arrows) in, holds it and fades it out again, over and over; File 2's twin of CharWheel_FadeArrow (whose ... |
+| `func_0055D3C0` | Moves cursor cur back by step on pad bit 1 and forward on bit 2, within 0 to n - 1, and sounds when it moved; the same code as File 1's Title_MoveListCursor |
 | `func_0055D4B0` | Moves cursor cur back by step on pad bit 4 and forward on bit 8, within 0 to n - 1, and sounds when it moved |
 
 ### [title_tables_f1.c](title_tables_f1.c)

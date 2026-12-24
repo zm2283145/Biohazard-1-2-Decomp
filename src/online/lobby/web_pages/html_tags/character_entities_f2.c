@@ -6,11 +6,9 @@
    contributors; LICENSES/borrowed-mh1.txt): src/lobby/f/lb_aq.c.
 
    The names are those projects'; a #define gives the one the game's symbol lists use. */
-#define gHtml D_0023C0A8
 
 #include "capcom/html.h"
 
-void tagoutprintf2(u8 *text);
 
 /* Adds character c to the waiting text, which is laid out first when it is full. */
 #define ADD_ENTITY(c)                       \

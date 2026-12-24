@@ -8,33 +8,27 @@
    From Monster Hunter 2's decomp (mh2-decomp, CC0): src/lobby/html_text_tags.c.
 
    Some names are still listed by address or under another name; a #define gives each the name used here. */
-#define gHtml D_0023C0A8
 
 #include "capcom/common_9.h"
 #include "capcom/html.h"
 #include "html_tag_handlers.h"
+#include "document_tags_decls.h"
 
-extern char lit_457_006677A0[];      /* "#000000" */
-extern char lit_458_006677A8[];      /* "#0000FF" */
 char *strcpy(char *dst, const char *src);
-void Disp_Title(u8 *text);
-void stockBaseURL(char *url);
-s32 finish_body_tag(u8 **cur, u8 *text);
+s32 tagAct_120(u8 **cur, u8 *text);
 void apply_body_settings(void);
-void get_tag_in_parameter3(u8 **cur, char *buf, s32 size);
-void stockMetaRefresh(s32 secs, char *url);
-void stockBgColor(u32 color);
 void stockBgImage(char *name);
 
-/* <!--, <HTML ...>, <MAP ...> and ends that do nothing.
-   File 1 only. */
+/* tagAct_000: web page, handle HTML tag 000.
+   <!--, <HTML ...>, <MAP ...> and ends that do nothing.
+   File 1 JP/US only. */
 // src: MH2 0x00744E80
-s32 Html_TagIgnore(u8 **cur, u8 *text) {
+s32 tagAct_000(u8 **cur, u8 *text) {
     return 0;
 }
 
 /* <HTML>, and the ">" of <HTML ...>: starts the page at the top left with black text and blue links.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FDC70
 s32 start_html_tag(u8 **cur, u8 *text) {
     gHtml->textLen = 0;
@@ -52,33 +46,35 @@ s32 start_html_tag(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* </HTML>, </BODY>: puts out the text left.
-   Both games. */
+/* tagAct_040: web page, handle HTML tag 040.
+   </HTML>, </BODY>: puts out the text left.
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FE580 (the same code as lay_out_text_for_tag, other symbols)
-s32 end_html_tag(u8 **cur, u8 *text) {
-    lay_out_text_and_end_line(text);
+s32 tagAct_040(u8 **cur, u8 *text) {
+    tagoutprintf4(text);
     return 0;
 }
 
 /* <HEAD>, </HEAD>, <TITLE>, <BASE>, <BODY ...>, and the ends of <SCRIPT>, <STYLE>, <DIV ...> and <OPTION ...>: drops
    the text read so far.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 discard_text_read(u8 **cur, u8 *text) {
     gHtml->textLen = 0;
     *text = 0;
     return 0;
 }
 
-/* </TITLE>
-   Both games. */
+/* tagAct_210: web page, handle HTML tag 210.
+   </TITLE>
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FE580 (the same code as lay_out_text_for_tag, other symbols)
-s32 end_title_tag(u8 **cur, u8 *text) {
+s32 tagAct_210(u8 **cur, u8 *text) {
     Disp_Title(text);
     return 0;
 }
 
 /* <BASE HREF=...>: on the drawing pass outside a frame, the address the page's links start from.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FDDC0
 s32 read_base_href_attribute(u8 **cur, u8 *text) {
     char buf[HTML_ATTR_MAX];
@@ -90,26 +86,28 @@ s32 read_base_href_attribute(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* <BODY>: drops the text read so far and applies the default colours.
-   Both games. */
+/* tagAct_125: web page, handle HTML tag 125.
+   <BODY>: drops the text read so far and applies the default colours.
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FEBB0
-s32 start_body_tag(u8 **cur, u8 *text) {
+s32 tagAct_125(u8 **cur, u8 *text) {
     gHtml->textLen = 0;
     *text = 0;
-    finish_body_tag(cur, text);
+    tagAct_120(cur, text);
     return 0;
 }
 
-/* <BODY ...>'s ">": applies the attributes read.
-   Both games. */
+/* tagAct_120: web page, handle HTML tag 120.
+   <BODY ...>'s ">": applies the attributes read.
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FECA0
-s32 finish_body_tag(u8 **cur, u8 *text) {
+s32 tagAct_120(u8 **cur, u8 *text) {
     apply_body_settings();
     return 0;
 }
 
 /* <META CONTENT=...> of a refresh: the seconds to wait.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FF7C0
 s32 read_meta_content_attribute(u8 **cur, u8 *text) {
     char buf[HTML_ATTR_MAX + 1];
@@ -121,10 +119,11 @@ s32 read_meta_content_attribute(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* <META URL=...> of a refresh
-   Both games. */
+/* tagAct_304: web page, handle HTML tag 304.
+   <META URL=...> of a refresh
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FF800
-s32 read_meta_url_attribute(u8 **cur, u8 *text) {
+s32 tagAct_304(u8 **cur, u8 *text) {
     if (gHtml->meta.refresh != 0) {
         get_tag_in_parameter(cur, gHtml->meta.url, HTML_ATTR_MAX);
     }
@@ -132,7 +131,7 @@ s32 read_meta_url_attribute(u8 **cur, u8 *text) {
 }
 
 /* <META ...>'s ">": asks for a refresh outside a frame, on the drawing pass, or on any pass when it waits 0 seconds.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FF830
 s32 finish_meta_tag(u8 **cur, u8 *text) {
     if (gHtml->meta.refresh != 0 && gHtml->inFrame == 0) {
@@ -147,7 +146,7 @@ s32 finish_meta_tag(u8 **cur, u8 *text) {
 
 /* Sets the page's font size and the colours <BODY> gave; on the drawing pass outside a frame, also the page's
    background.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x00604BD0
 void apply_body_settings(void) {
     u8 bold;
@@ -168,50 +167,55 @@ void apply_body_settings(void) {
     if (color >= 0) {
         gHtml->linkColorValue = color;
     }
-    set_font_widths(bold);
+    DispFontSize(bold);
     if (gHtml->measure == HTML_PASS_DRAW && gHtml->inFrame == 0) {
         stockBgColor(gHtml->bgColorValue);
         stockBgImage(gHtml->background);
     }
 }
 
-/* <BODY BGCOLOR=...>: keeps the page's background colour as text for the colours applied at the tag's end.
-   Both games. */
-s32 read_body_bgcolor_attribute(u8 **cur, u8 *text) {
+/* tagAct_121: web page, handle HTML tag 121.
+   <BODY BGCOLOR=...>: keeps the page's background colour as text for the colours applied at the tag's end.
+   File 1 JP/US + File 2 only. */
+s32 tagAct_121(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->bgColor, sizeof(gHtml->bgColor));
     return 0;
 }
 
-/* <BODY BACKGROUND=...>: keeps the name of the page's background picture.
-   Both games. */
-s32 read_body_background_attribute(u8 **cur, u8 *text) {
+/* tagAct_122: web page, handle HTML tag 122.
+   <BODY BACKGROUND=...>: keeps the name of the page's background picture.
+   File 1 JP/US + File 2 only. */
+s32 tagAct_122(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->background, sizeof(gHtml->background));
     return 0;
 }
 
-/* <BODY TEXT=...>: keeps the colour of the page's text as text.
-   Both games. */
-s32 read_body_text_color_attribute(u8 **cur, u8 *text) {
+/* tagAct_123: web page, handle HTML tag 123.
+   <BODY TEXT=...>: keeps the colour of the page's text as text.
+   File 1 JP/US + File 2 only. */
+s32 tagAct_123(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->textColor, sizeof(gHtml->textColor));
     return 0;
 }
 
-/* <BODY LINK=...>: keeps the colour of the page's links as text.
-   Both games. */
-s32 read_body_link_color_attribute(u8 **cur, u8 *text) {
+/* tagAct_124: web page, handle HTML tag 124.
+   <BODY LINK=...>: keeps the colour of the page's links as text.
+   File 1 JP/US + File 2 only. */
+s32 tagAct_124(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->linkColor, sizeof(gHtml->linkColor));
     return 0;
 }
 
-/* <META ...>: clears the refresh settings before its attributes are read.
-   Both games. */
-s32 start_meta_tag(void) {
+/* tagAct_300: web page, handle HTML tag 300.
+   <META ...>: clears the refresh settings before its attributes are read.
+   File 1 JP/US + File 2 only. */
+s32 tagAct_300(void) {
     memset(&gHtml->meta, 0, sizeof(gHtml->meta));
     return 0;
 }
 
 /* <META HTTP-EQUIV=...>: marks the tag as a page refresh when the value starts with REFRESH.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 read_meta_http_equiv_attribute(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
 

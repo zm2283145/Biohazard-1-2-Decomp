@@ -7,7 +7,7 @@
 #include "netwk_widget.h"
 #include "netwk_message_boxes.h"
 
-extern s8 D_0062E66D[];
+extern s8 gModalCloseId[];
 extern u8 D_0062E66E[], D_0062E66F[];
 NetWidget *allocate_first_free_overlay_callback(void);
 void func_005511B0(NetWidget *);
@@ -18,7 +18,7 @@ void create_predefined_modal_text_callback(s32 n) {
     NetWidget *w;
 
     D_0062E66F[0] = 0;
-    D_0062E66D[0] = -1;
+    gModalCloseId[0] = -1;
     D_0062E66E[0] = 1;
     w = allocate_first_free_overlay_callback();
     if (w != 0) {

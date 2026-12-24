@@ -64,6 +64,7 @@ Built into SINGLE.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or
 | `func_00821C80` | Whether player p (0-3) is in the current room |
 | `func_00821170` | Sends message m to 'to' (1-9; 10 means 8): to players 1-4 (kind 0) it is queued, else it is sent now when there is room |
 | `coalesce_single_outgoing_peer_message` | Queues m for player 'to' (1-4), in 4-byte steps (another player's queue: sent now) |
+| `func_00821950` | Player 0 (the only one offline) enters room `room`: with `mode` zero it tells the others its room value (message 4, while that is under 0x80); otherwise, when ... |
 | `dispatch_single_gameplay_message` | A message that arrived on channel n (1 to 9); m[2] is who sent it |
 | `dispatch_single_control_channel` | Acts on a packet that arrived on control channel n (1 to 4 and 7 are passed on to Single_ForwardControlMsg; 8 is ignored) and shows the channel on the debug ... |
 | `send_item_request_reply` | Answers player to's item request req with r (as the server would) |
@@ -71,7 +72,6 @@ Built into SINGLE.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or
 | `apply_single_received_owner_deltas` | Takes the rooms' four players from a message: (len - 6) / 5 entries of a room number and its 4 player bytes |
 | `sync_host_sub` | Acts on a message passed on from slot `to`, by its type (data[3]): 0 an item request (answered), 1 a time reply, 2 another player's actor position, 3 a ... |
 | `func_00821B10` | (Offline) player 0 leaves room (gone 0: tells the others its room; else it leaves room's list D_0083B960, when unk5) |
-| `func_00821950` | (Offline) player 0 enters a room (mode 0: tells the others its room; else it takes the room's first free place in D_0083B960 and leaves every other room, when unk5); the offline copy of NETAQ.BIN's func_00821130 |
 
 ### [single_const_tables_f1.c](single_const_tables_f1.c)
 

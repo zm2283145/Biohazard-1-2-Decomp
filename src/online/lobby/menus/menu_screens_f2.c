@@ -3,21 +3,20 @@
 #include "common.h"
 #include "capcom/types_4.h"
 #include "netwk_widget.h"
+#include "netwk_list_scroll.h"
 #include "netwk_f2.h"
 #include "capcom/lbnet_proto.h"
 #include "netwk_front.h"
 #include "netwk_browser.h"
 #include "netwk_f2_screens.h"
+#include "online_lobby_decls.h"
+#include "online_lobby_menus_decls.h"
+#include "netwk_ext_decls.h"
+#include "menu_screens_f2_decls.h"
+#include "player_list_f2_decls.h"
+#include "netwk_ext_decls.h"
 
 /* one widget of a menu table: its picture, place and task */
-typedef struct {
-    s32 pic;                        /* 0x00: the widget's pic */
-    s32 unk4;                       /* 0x04: unk34 when set */
-    s32 unk8;                       /* 0x08: unk30 */
-    void *task;                     /* 0x0C */
-    s32 x;                          /* 0x10 */
-    s32 y;                          /* 0x14 */
-} F2MenuDef; /* 0x18 */
 
 /* as F2MenuDef with the widget's channel */
 typedef struct {
@@ -30,19 +29,8 @@ typedef struct {
     s32 y;                          /* 0x18 */
 } F2MenuDef2; /* 0x1C */
 
-extern F2MenuDef D_005E8520[10];
 extern F2MenuDef2 D_005E8610[12], D_005E8760[12];
-extern s8 gNetFront[];
-extern s8 gNetFrontStep4[];
-extern u8 D_0062EBB0[];
 
-NetWidget *allocate_first_free_overlay_callback(void);
-void clear_overlay_callback_pool(void);
-void func_0054F080(s32, s32, s8 *);
-void enable_special_black_overlay_pass(void);
-
-void ListWidget_Setup(s32 unused, NetWidget *w);
-void Screen_BuildWidgets(void *unused, s32 kind);
 
 /* Builds the menu screen from D_005E8520 with its cursor (rows 0xE or 0xD when unk976).
    File 2 only. */
@@ -75,10 +63,10 @@ void func_005AF620(NetF2Work *w) {
         t->drawn = 1;
         if (w->unk976 != 0) {
             t->pic = 0x55;
-            func_0054F080(9, 2, &w->menuCursor);
+            Caption_Spawn(9, 2, &w->menuCursor);
         } else {
             t->pic = 0x56;
-            func_0054F080(0xA, 2, &w->menuCursor);
+            Caption_Spawn(0xA, 2, &w->menuCursor);
         }
         t->unk30 = 1;
         if (w->unk976 != 0) {
@@ -122,10 +110,10 @@ void func_005AF780(NetF2Work *w) {
         t->drawn = 1;
         if (w->unk976 != 0) {
             t->pic = 0x55;
-            func_0054F080(7, 4, &w->menuCursor);
+            Caption_Spawn(7, 4, &w->menuCursor);
         } else {
             t->pic = 0x56;
-            func_0054F080(8, 4, &w->menuCursor);
+            Caption_Spawn(8, 4, &w->menuCursor);
         }
         t->unk30 = 1;
         if (w->unk976 != 0) {
@@ -201,18 +189,88 @@ void func_005B00C0(NetF2Work *w) {
             t->y = d->y;
         }
     }
-    func_0054F080(0xD, 4, &w->menuCursor);
+    Caption_Spawn(0xD, 4, &w->menuCursor);
     w->menuCursor = 0;
     spawn_menu_widgets_from_table(0x1C, 0, &w->menuCursor, 3);
     enable_special_black_overlay_pass();
 }
 
+/* The room detail page's text: the page title with the room's number, the heading, the two name lines with the
+   names beside them, the entry line with the scenario and level (or the character's other name), and up to five
+   lines of the shown member's results.
+   File 2 only. */
+void RoomDetail_DrawText(NetWidget *w) {
+    char buf[128];
+    NetListLine *line;
+    NetMiniData *info;
+    s32 n;
+    s32 i;
+    NetPlayerRec *p;
+    char *s;
+    s32 k;
+
+    switch (w->step) {
+    case 0:
+        w->step++;
+        w->drawn = 0;
+    case 1:
+        line = D_005DC728[1];
+        ui_draw_set_size(line[0].size);
+        ui_draw_set_color((s8)line[0].unk2);
+        sprintf(buf, f2_D_005F9088, (u16)gAnnexPlayerCount[0], line[0].text);
+        draw_lobby_text(line[0].x, line[0].y, line[0].align, buf);
+        ui_draw_set_size(line[1].size);
+        ui_draw_set_color((s8)line[1].unk2);
+        draw_lobby_text(line[1].x, line[1].y + 1, line[1].align, *D_005DE2D0[3]);
+        ui_draw_set_size(0x14);
+        ui_draw_set_color(0);
+        draw_lobby_text(line[2].x, line[2].y, 0, line[2].text);
+        ui_draw_set_color(0x10);
+        draw_lobby_text(line[2].x + 0x24, line[2].y, 0, D_00631CF4);
+        ui_draw_set_color(0);
+        draw_lobby_text(line[3].x, line[3].y, 0, line[3].text);
+        ui_draw_set_color(0x11);
+        draw_lobby_text(line[3].x + 0x1E, line[3].y, 0, D_00631B04);
+        info = (NetMiniData *)(D_00313814[0] + NET_MEM_SHOWN_INFO);
+        ui_draw_set_color(0);
+        sprintf(buf, f2_D_005F9080, line[4].text);
+        draw_lobby_text(line[4].x, line[4].y, 0, buf);
+        ui_draw_set_color(0x15);
+        n = strlen(buf);
+        if (info->kind == 0) {
+            sprintf(buf, f2_D_005F9098, get_scenario_name(info->id), D_005DE358[info->sub]);
+            draw_lobby_text(line[4].x + line[4].size / 2 * n, line[4].y, 0, buf);
+        } else {
+            if ((k = lookup_id_to_index(info->id)) >= 0) {
+                if ((s = get_alternate_character_name(k)) != NULL) {
+                    draw_lobby_text(line[4].x + line[4].size / 2 * n, line[4].y, 0, s);
+                }
+            }
+        }
+        ui_draw_set_size(0x10);
+        p = (NetPlayerRec *)(D_00313814[0] + NET_MEM_SHOWN_REC);
+        if (p->unk3 != 0) {
+            for (i = 0; i < 5; i++) {
+                get_result_text_line((AQRESULT *)p->unk20, D_0023C1C8 + i, buf);
+                if (buf[0] != 0) {
+                    draw_lobby_text(0xE8, i * 0x14 + 0xE8, 0, buf);
+                }
+            }
+        }
+        ChatWindow_DrawRowsF2(1);
+        break;
+    case 2:
+        release_overlay_callback_record();
+        break;
+    }
+}
+
 /* Starts a list screen: sets its list widget up and makes the widgets of its first list.
    File 2 only. */
-s32 func_005BF880(void *work, s8 *step) {
+s32 FrontMenu_FirstStep(void *work, s8 *step) {
     step[0]++;
     step[4] = 0;
-    ListWidget_Setup((s32)work, (NetWidget *)step);
+    ListWidget_Setup((s32)work, (ListScroll *)step);
     Screen_BuildWidgets(work, 0);
     return 1;
 }

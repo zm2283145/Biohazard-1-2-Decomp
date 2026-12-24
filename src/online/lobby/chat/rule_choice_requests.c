@@ -27,7 +27,7 @@ int LobbyReq_TownMsgTo(int room, int rule, int choice, void (*done)()) {
    Returns the request's slot, or -1 when none is free.
    Both games. */
 // src: MH2 0x00700FE0 (the same code as LobbyReq_TownMsgTo, other symbols)
-int func_0055C010(int room, int rule, int choice, void (*done)()) {
+int RoomRule_RequestChoiceValues(int room, int rule, int choice, void (*done)()) {
     int slot = __cnetSub_Set_BgProcess(1, 0, done);
 
     if (slot != -1) {

@@ -14,12 +14,12 @@ extern volatile s16 D_0062E234[];  /* match: read again for each member */
 extern s16 D_0062E23C[];
 extern u8 D_00306645[], D_005FFF42[];
 void build_play_statistics();
-void func_00555FB0(NetMiniData *, s32, void *);
+void PersonalData_RequestSendF2(NetMiniData *, s32, void *);
 void on_user_mini_data_answer(NetResult res);
 void on_room_entry_answer(NetResult res);
 s32 guard_selected_room_status(void);
 void Room_RequestLists(void);
-void func_0055B020(void *);
+void Room_RequestLeave(void *);
 void func_005D2F90(NetResult res);
 void func_005D2D10(NetResult res);
 
@@ -106,7 +106,7 @@ void Room_StepMakeAndEnter(NetFrontWork *w) {
         room->kind = ((F2Pick *)w->unk18)[D_0062E234[0]].kind;
         room->sub = ((F2Pick *)w->unk18)[D_0062E234[0]].sub;
         room->scenario = D_00306645[0];
-        func_00555FB0(room, sizeof(NetMiniData), on_user_mini_data_answer);
+        PersonalData_RequestSendF2(room, sizeof(NetMiniData), on_user_mini_data_answer);
         w->step3++;
         w->unk456 = 0;
         break;
@@ -146,7 +146,7 @@ void Room_StepMakeAndEnter(NetFrontWork *w) {
         n = cnLbc_CheckInFloorOrder(2);
         n--;
         w->unk97C[n] = 1;
-        func_0055B020(func_005D2F90);
+        Room_RequestLeave(func_005D2F90);
         break;
     case 7:
         w->step3++;
@@ -206,7 +206,7 @@ void Room_TakeEnterLevelsAnswer(NetResult res) {
 
 /* Makes the room screen's widgets for owner: one, then two numbered ones.
    File 2 only. */
-void room_ui_build_tasks(void *owner) {
+void Room_UiBuildTasks(void *owner) {
     NetWidget *w;
     s32 i;
 

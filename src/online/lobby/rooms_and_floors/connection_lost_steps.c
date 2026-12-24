@@ -37,10 +37,10 @@ void show_connection_ended_message(s8 kind) {
     }
 }
 
-void func_005A9050(NetFrontWork *);
+void ConnEnded_RunSteps(NetFrontWork *);
 void func_005A9280(NetFrontWork *);
 
-/* Runs the connection ended steps the front end's fourth step byte names: 0 to 2 func_005A9050, 3 to 7
+/* Runs the connection ended steps the front end's fourth step byte names: 0 to 2 ConnEnded_RunSteps, 3 to 7
    func_005A9280.
    Both games. */
 void route_connection_ended_steps(u8 *o) {
@@ -48,7 +48,7 @@ void route_connection_ended_steps(u8 *o) {
     case 0:
     case 1:
     case 2:
-        func_005A9050((NetFrontWork *)o);
+        ConnEnded_RunSteps((NetFrontWork *)o);
         break;
     case 3:
     case 4:
@@ -83,7 +83,7 @@ s32 read_boot_state_byte(void);
 /* The connection ended steps for reasons 0 to 2: fades out, plays the reason's sound, leaves the lobby and closes
    the socket, then shows the account page (reasons 0 and 2) or goes out of online mode (reason 1).
    Both games. */
-void func_005A9050(NetFrontWork *w) {
+void ConnEnded_RunSteps(NetFrontWork *w) {
     switch (w->step4) {
     case 0:
         if (w->unk94B != 0) {
@@ -93,12 +93,12 @@ void func_005A9050(NetFrontWork *w) {
         } else {
             w->step4 = 2;
             configure_stream_channel_level_ramp(0, 0, 0x10);
-            func_0034AAE0();
+            Movie_EndAndLoadFont();
         }
         break;
     case 1:
         if (is_fade_idle() != 0) {
-            func_0034AAE0();
+            Movie_EndAndLoadFont();
             stop_music();
             w->step4 = 2;
         }
@@ -127,8 +127,8 @@ void func_005A9050(NetFrontWork *w) {
     case 4:
         if (ConnectionEnded_RunLeaveSteps(w, w->unk94B) != 0) {
             w->step4++;
-            CpInetTcpAbort(D_0031E814[0]);
-            CpInetTcpDelete(D_0031E814);
+            CpInetTcpAbort(gConnSocket[0]);
+            CpInetTcpDelete(gConnSocket);
         }
         break;
     case 5:
@@ -142,7 +142,7 @@ void func_005A9050(NetFrontWork *w) {
             clear_lobby_avatar_slots();
 #endif
             request_modal_close_by_id_or_all_marker(0x4C);
-            func_0034AAE0();
+            Movie_EndAndLoadFont();
             stop_music();
             w->step4++;
         }
@@ -151,7 +151,7 @@ void func_005A9050(NetFrontWork *w) {
         if (w->unk94B == 0 || w->unk94B == 2) {
             AccountPage_Start();
         } else if (w->unk94B == 1) {
-            D_0023BD3C = 0;
+            gBrowserKeepAccount = 0;
             clr_move_work();
         }
         break;
@@ -176,14 +176,14 @@ void func_005A9280(NetFrontWork *w) {
     case 0:
         w->step4++;
         configure_stream_channel_level_ramp(0, 0, 0x10);
-        func_00542DD0();
+        FrontEnd_ClearFade();
         fade_screen_in(0, 1);
         w->step4 = 4;
         break;
     case 1:
         w->step4++;
         clear_overlay_callback_pool();
-        func_0034AAE0();
+        Movie_EndAndLoadFont();
         stop_music();
         break;
     case 2:
@@ -219,8 +219,8 @@ void func_005A9280(NetFrontWork *w) {
             } else {
                 w->step4++;
             }
-            CpInetTcpAbort(D_0031E814[0]);
-            CpInetTcpDelete(D_0031E814);
+            CpInetTcpAbort(gConnSocket[0]);
+            CpInetTcpDelete(gConnSocket);
         }
         break;
     case 8:
@@ -256,7 +256,7 @@ void func_005A9280(NetFrontWork *w) {
         if (--w->countdown != 0) {
             break;
         }
-        func_0034AAE0();
+        Movie_EndAndLoadFont();
         w->countdown = 0xA;
         w->step4++;
         /* fallthrough */
@@ -268,10 +268,10 @@ void func_005A9280(NetFrontWork *w) {
                 clear_frame_callbacks();
                 register_unique_render_callback_up(draw_overlay_pool_and_avatars);
             } else if (kind == 3) {
-                D_0023BD3C = 0;
+                gBrowserKeepAccount = 0;
                 clr_move_work();
             } else {
-                D_0023BD3C = 0;
+                gBrowserKeepAccount = 0;
                 LobbyPage_RequestReload();
             }
         }
@@ -288,7 +288,7 @@ void func_005A9280(NetFrontWork *w) {
     case 0:
         w->step4++;
         configure_stream_channel_level_ramp(0, 0, 0x10);
-        func_00542DD0();
+        FrontEnd_ClearFade();
         fade_screen_in(0, 1);
         w->step4 = 4;
         break;
@@ -296,7 +296,7 @@ void func_005A9280(NetFrontWork *w) {
         w->step4++;
         clear_overlay_callback_pool();
         clear_lobby_avatar_slots();
-        func_0034AAE0();
+        Movie_EndAndLoadFont();
         stop_music();
         break;
     case 2:
@@ -333,8 +333,8 @@ void func_005A9280(NetFrontWork *w) {
             } else {
                 w->step4++;
             }
-            CpInetTcpAbort(D_0031E814[0]);
-            CpInetTcpDelete(D_0031E814);
+            CpInetTcpAbort(gConnSocket[0]);
+            CpInetTcpDelete(gConnSocket);
         }
         break;
     case 8:
@@ -359,7 +359,7 @@ void func_005A9280(NetFrontWork *w) {
             clear_overlay_callback_pool();
             clear_lobby_avatar_slots();
             request_modal_close_by_id_or_all_marker(0x4C);
-            func_0034AAE0();
+            Movie_EndAndLoadFont();
             w->step4++;
             w->countdown = 4;
         }
@@ -369,7 +369,7 @@ void func_005A9280(NetFrontWork *w) {
             if (w->unk94B == 7) {
                 AccountPage_Start();
             } else {
-                D_0023BD3C = 0;
+                gBrowserKeepAccount = 0;
                 clr_move_work();
             }
         }
@@ -484,14 +484,14 @@ s32 poll_lobby_network_down(void) {
 /* Closes the socket and returns 2.
    Both games. */
 s32 close_lobby_socket(void) {
-    CpInetTcpAbort(D_0031E814[0]);
-    CpInetTcpDelete(D_0031E814);
+    CpInetTcpAbort(gConnSocket[0]);
+    CpInetTcpDelete(gConnSocket);
     return 2;
 }
 
 /* Clears the two values that InetDisconnect_Poll uses.
    Both games. */
-void func_005BC160(void) {
+void InetDisconnect_ClearState(void) {
     D_0023C1F0 = 0;
     D_0023C1EC = 0;
 }
@@ -507,18 +507,18 @@ s32 InetDisconnect_Poll(void) {
     return 0;
 }
 
-void func_005BC160(void);
+void InetDisconnect_ClearState(void);
 
 /* Starts the lobby's disconnect task: clears the front end's steps, sets its screen state to 8 and clears the
    disconnect values.
    Both games. */
-void func_005BC1B0(void) {
+void InetDisconnect_Start(void) {
     gNetFrontStep[0] = 0;
     gNetFrontStep2[0] = 0;
-    D_0062E64A[0] = 8;
+    gLobbyScreen[0] = 8;
     gNetFrontStep3[0] = 0;
     gNetFrontStep4[0] = 0;
-    func_005BC160();
+    InetDisconnect_ClearState();
 }
 
 void go_to_screen_9(void);
@@ -527,7 +527,7 @@ s32 InetDisconnect_Poll(void);
 /* The lobby's disconnect task (a step of the front end): drops the connection, waits until it is down
    (InetDisconnect_Poll), shows the message and resets when the confirm button is pressed.
    Both games. */
-void func_005BC1E0(void) {
+void InetDisconnect_Run(void) {
     NetFrontWork *w = (NetFrontWork *)gNetFront;
 
     switch (gNetFrontStep[0]) {
@@ -551,9 +551,9 @@ void func_005BC1E0(void) {
 #endif
         break;
     case 3:
-        if (*(u8 *)&D_0023BD3C != 0) {
-            CpInetTcpAbort(D_0031E814[0]);
-            CpInetTcpDelete(D_0031E814);
+        if (*(u8 *)&gBrowserKeepAccount != 0) {
+            CpInetTcpAbort(gConnSocket[0]);
+            CpInetTcpDelete(gConnSocket);
             go_to_screen_9();
         } else if (D_0023C1E8 == -0x14D) {
             w->step++;
@@ -570,7 +570,7 @@ void func_005BC1E0(void) {
         break;
     case 4:
         clear_overlay_callback_pool();
-        func_00542DD0();
+        FrontEnd_ClearFade();
         create_predefined_modal_text_callback(0x50);
         w->step++;
         break;
@@ -594,7 +594,7 @@ void enter_screen_mode(int mode) {
     D_0062EB7B[0] = mode;
     D_0062E774[0] = -1;
     gNetFrontStep4[0] = 0;
-    D_0062E242[0] = 0;
+    gNetFrontSubStep[0] = 0;
     SoftKeyboard_exit();
     clear_task_busy_flag((u8 *)gNetFront);
     if ((u8)mode == 7) {

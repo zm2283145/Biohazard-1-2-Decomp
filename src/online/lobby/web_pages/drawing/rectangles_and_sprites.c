@@ -7,6 +7,9 @@
 #include "browser_calls.h"
 #include "netwk_ver.h"
 #include "capcom/sprite.h"
+#include "collection_f2.h"
+#include "netwk_ext_decls.h"
+#include "rectangles_and_sprites_decls.h"
 
 typedef struct BSQUAD {
     s16 x;
@@ -15,8 +18,6 @@ typedef struct BSQUAD {
     s16 y2;
     s32 color;
 } BSQUAD;
-
-s32 Sprite2D_DrawRectScreen();
 
 typedef struct BSSPRITE {
     s16 x;              /* 0x00 */
@@ -31,13 +32,8 @@ typedef struct BSSPRITE {
     u8 unk14[0xC];
 } BSSPRITE;
 
-void set_blend_mode(s32 a, s32 b);
-s32 Render_ApplyState(u8 cmd, u32 arg);
-s32 flReloadTexture(s32 n, s32 *handles);
-void Prim_Sprite(Sprite *sprite);
-
 /* Fills the rectangle from x0, y0 to x1, y1.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005E5E20 (BsDrawRectangle, which MH1 has and Outbreak does not link)
 void Prim_DrawRect(f32 x0, f32 y0, f32 x1, f32 y1, u32 color) {
     BSQUAD q;
@@ -52,7 +48,7 @@ void Prim_DrawRect(f32 x0, f32 y0, f32 x1, f32 y1, u32 color) {
 
 /* Draws a part of texture tex (u0, v0 to u1, v1) in the rectangle x0, y0 to x1, y1. File 1 stops one texel before u1
    and v1.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Prim_DrawSprite(s32 color, s32 tex, s32 x0, s32 y0, s32 x1, s32 y1, s32 u0, s32 v0, s16 u1, s16 v1) {
     BSSPRITE s;
 

@@ -21,10 +21,10 @@ void handle_room_join_info_answer();
 extern s8 gNetFront[], gNetFrontStep[], gNetFrontStep2[], gNetFrontStep3[], gNetFrontStep4[];
 extern u16 D_0062E682[], D_0062E684[];
 extern u8 D_0062E765[], D_0062E767[];
-extern s32 D_0062E76C[], D_0062E770[], D_0062EB80[];
+extern s32 D_0062E76C[], D_0062E770[], gRoomRestTime[];
 extern u8 gLobbyFloor[];
 extern u16 D_0062DCC2[];
-extern s32 gNetPad[], D_0062DCD8[], D_0062DCE0[];
+extern s32 gNetPad[], gNetPadPressed[], gNetPadRepeat[];
 extern NetPlazaInfo PlazaInfo[];
 extern char tmp_friend_data[];
 void NetFront_ResetBackground();
@@ -38,13 +38,13 @@ s32 cnLbc_CheckInFloorOrder(s32);
 void cnLBS_MatchStart(void);
 void func_005D2B90(void);
 void RoomSlots_Build(void);
-void func_005D3210();
-void func_005D32A0();
+void RoomMembers_TakeAllRooms();
+void RoomMembers_TakeAnswer();
 void handle_room_count_answer();
-void func_005D3380();
+void MatchEntry_TakeJoinAnswer();
 void on_match_entry_answer();
-void func_005D3530(NetResult res);
-void func_005D35E0(NetResult res);
+void RoomMembers_TakeList(NetResult res);
+void RoomPlayers_TakeCount(NetResult res);
 void Room_TakeEnterLevelsAnswer();
 void start_request_timeout(void);
 s32 wait_request_or_leave(void);
@@ -52,10 +52,10 @@ void request_bank12_sound_by_event(s32);
 void SoftKeyboard_exit(void);
 void init_dir3_room_frontend(void);
 void reset_to_frontend_mode_11(NetF2Work *);
-void func_005AB530(void);
+void FrontEnd_ResetToSecondScreen(void);
 s32 input_pressed(s32);
 s32 cursor_nav_byte(void *, s32, s32);
-void room_ui_build_tasks(void *);
+void Room_UiBuildTasks(void *);
 s32 SoftKeyboard_move(char *, s32, s32);
 s32 find_first_name_row(void *, s32, char *);
 void *memset(void *, int, unsigned int);
@@ -148,7 +148,7 @@ void Room_EnterScreen(void) {
     D_0062E76C[0] = 0x3C;
     D_0062E770[0] = 0x14;
     D_0062E680[0] = 1;
-    D_0062EB80[0] = 0;
+    gRoomRestTime[0] = 0;
     D_0062E767[0] = 0;
     n = gLobbyFloor[0];
     cnLBS_Read_RoomMemberList(n, handle_room_member_slots_answer);
@@ -164,7 +164,7 @@ void Room_EnterScreen(void) {
 s32 MsgTarget_StepNameEntry(NetF2Work *w, s32 unused, NetF2Target *t) {
     s32 i;
 
-    switch ((s8)SoftKeyboard_move(t->id, gNetPad[0], D_0062DCD8[0] | D_0062DCE0[0])) {
+    switch ((s8)SoftKeyboard_move(t->id, gNetPad[0], gNetPadPressed[0] | gNetPadRepeat[0])) {
     case 0:
         break;
     case 1:
@@ -191,10 +191,10 @@ void LobbyList_StepChoose(NetF2Work *w) {
     case 0:
         w->step2++;
         w->step3 = 1;
-        room_ui_build_tasks(&w->step3);
+        Room_UiBuildTasks(&w->step3);
     case 1:
         if (input_pressed(PAD_BACK) != 0) {
-            func_005AB530();
+            FrontEnd_ResetToSecondScreen();
         } else if (input_pressed(PAD_OK) != 0) {
             w->step++;
             w->step2 = 0;
@@ -268,7 +268,7 @@ void Room_StepReadMembers(NetF2Work *w) {
     case 0:
         n = gLobbyFloor[0];
         start_request_timeout();
-        cnLBS_Read_RoomMemberList((u16)n, func_005D3530);
+        cnLBS_Read_RoomMemberList((u16)n, RoomMembers_TakeList);
         w->unk4AF = 0;
         w->step3++;
     case 1:
@@ -277,7 +277,7 @@ void Room_StepReadMembers(NetF2Work *w) {
     case 2:
         n = gLobbyFloor[0];
         start_request_timeout();
-        LobbyReq_Level2Name(n, func_005D35E0);
+        LobbyReq_Level2Name(n, RoomPlayers_TakeCount);
         w->step3++;
         break;
     case 3:
@@ -402,11 +402,11 @@ void Room_RequestLists(void) {
     D_0062E76C[0] = 0x3C;
     D_0062E770[0] = 0x14;
     D_0062E682[0] = 0;
-    D_0062EB80[0] = 0;
+    gRoomRestTime[0] = 0;
     D_0062E767[0] = 0;
     n = gLobbyFloor[0];
-    cnLBS_Read_RoomMemberList(n, func_005D3210);
-    LobbyReq_Level2Name(n, func_005D32A0);
+    cnLBS_Read_RoomMemberList(n, RoomMembers_TakeAllRooms);
+    LobbyReq_Level2Name(n, RoomMembers_TakeAnswer);
     Lobby_AskRoomTimeLeft(n, handle_room_count_answer);
-    cnLBS_Read_MatchEntryJoinUser(n, func_005D3380);
+    cnLBS_Read_MatchEntryJoinUser(n, MatchEntry_TakeJoinAnswer);
 }

@@ -4,21 +4,18 @@
 
    From Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026 itsbigcforme67 and the mh1-xbox contributors;
    LICENSES/borrowed-mh1.txt): src/lobby/f/lb_at.c.
-
-   The names are those projects'; a #define gives the one the game's symbol lists use.
+   The names are those projects'.
 
    Functions of this file, by the page state the browser is in (gBrowserState->page):
      wait_for_cancel_then_quit_one   images still loading: check them; load done: end the browser, end type 1
      wait_for_cancel_then_quit_two   the same, end type 2 */
-#define gBrowserState D_0023C090
-#define bs_end_type D_0023C0C4
 
 #include "capcom/browser.h"
 #include "netwk_browser.h"
 #include "capcom/common_9.h"
+#include "lobby_web_pages_browser_steps_decls.h"
+#include "online_lobby_web_pages_decls.h"
 
-s32 CheckAllImages(void);
-extern s8 bs_end_type;
 
 /* Waits for the cancelled requests to end, then ends the browser with end type 1.
    File 2 only. */

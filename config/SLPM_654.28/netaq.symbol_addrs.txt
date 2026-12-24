@@ -65,7 +65,7 @@ refresh_joined_player_flags = 0x00822940; // type:func guess
 // src: BEHAVIOUR body: CngNetPS2ModuleBootInitialize(1, 11); call sites in title_wait_f2.c and boottask_f2.c (review-53)
 configure_network_backend = 0x00822A20; // type:func guess
 // src: BEHAVIOUR body: byte 2 (the slot state) of the used shop slot whose id byte is id
-get_shop_slot_state_by_id = 0x008242F0; // type:func guess
+MatchPlayer_GetState = 0x008242F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 set_network_auxiliary_flag_byte = 0x00824360; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -92,12 +92,12 @@ copy_room_table_to_snapshots = 0x008223D0; // type:func guess
 set_session_time_clamped = 0x00822D60; // type:func guess
 clamp_time_value = 0x00822D40; // type:func guess
 format_aq_record_text = 0x00822F90; // type:func guess
-is_lb_shop_entry_ready = 0x00823F60; // type:func guess
+MatchPlayer_IsCoded = 0x00823F60; // type:func guess
 // src: BEHAVIOUR body: writes byte 2 (the slot's state, set to 1 when it is filled) of the used shop slot whose id byte is id
-set_shop_slot_state_by_id = 0x00824290; // type:func guess
+MatchPlayer_SetState = 0x00824290; // type:func guess
 lookup_session_name = 0x008243F0; // type:func guess
 // src: BEHAVIOUR body: sets byte 3 of the slot whose id byte is id to 1
-set_shop_slot_flag = 0x00824490; // type:func guess
+MatchPlayer_SetFlag = 0x00824490; // type:func guess
 receive_session_packets = 0x00822430; // type:func guess
 get_result_text_line = 0x00822E40; // type:func guess
 start_online_session = 0x00822300; // type:func guess
@@ -105,7 +105,7 @@ start_online_session = 0x00822300; // type:func guess
 get_next_received_command = 0x00822420; // type:func guess
 copy_record_label_one_line = 0x00823EE0; // type:func guess
 // src: BEHAVIOUR body: copies the 8-byte name and 0x10 bytes of the used slot with that id out
-copy_shop_slot_data_by_id = 0x008241F0; // type:func guess
+MatchPlayer_GetNames = 0x008241F0; // type:func guess
 // src: BEHAVIOUR body: totals, percentages and best times of the tally into the summary; File 2 twin func_007D4B30; call site in end_of_netwk_short.c (review-53)
 build_play_statistics = 0x00822A30; // type:func
 // src: BEHAVIOUR aq_msg.c declares it as AQSTATE; reset_network_overlay_state clears it ('the AQ session's state, player tables and message lists')
@@ -115,6 +115,22 @@ count_result_record_lines = 0x00822DD0; // type:func
 // src: BEHAVIOUR body: returns D_0023C288 and D_0023C284, the two times set_session_time_clamped and clamp_time_value store
 get_stored_times = 0x00822DA0; // type:func
 // src: BEHAVIOUR body: copies a shop slot's code, coded, name and 0x10 bytes out, returns its flag; call site in end_of_netwk_short.c (review-53)
-read_shop_slot = 0x00824140; // type:func
+MatchPlayer_Get = 0x00824140; // type:func
 // src: BEHAVIOUR body: CngNetAQSessionExit_online and clears the session flags; call site in boottask_f2.c (review-53)
 leave_online_session = 0x008229F0; // type:func
+
+// src: BEHAVIOUR process_received_messages hands it each data block; the same switch over channels 1 to 9 as SINGLE.BIN's dispatch_single_gameplay_message
+dispatch_received_gameplay_message = 0x00820080; // type:func guess
+// called by dispatch_received_gameplay_message, defined in game
+// src: COMMUNITY unverified community label (high)
+Item_ApplyReceivedAck = 0x0064C5E0; // type:func
+mark_member_bit = 0x00650100; // type:func
+// src: COMMUNITY unverified community label (high)
+Item_SetRequestReply = 0x0064E590; // type:func
+RoomMark_ReadMessage = 0x0064FCB0; // type:func
+decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate = 0x00609590; // type:func
+apply_auxiliary_actor_descriptor = 0x006531C0; // type:func
+// src: BEHAVIOUR get_result_text_line asks it for the three lines of a result record; it sprintfs the time and a text chosen by the record id
+Result_FormatRecordLines = 0x00823050; // type:func guess
+// src: BEHAVIOUR fills match player slot id (0 to 3): used, state 1, code, user id and handle
+MatchPlayer_Set = 0x00823FF0; // type:func

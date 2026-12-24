@@ -9,7 +9,6 @@
 typedef struct { u16 pos[10][2]; } F2FloorPos;
 
 extern F2FloorPos D_005D4130, D_005D4160, D_005D4190;
-extern NetPlazaInfo f2_D_0062CAE0[10];
 extern char f2_D_005EC1E0[];          /* "%4d人" ("%4d people") */
 u8 *PlazaTable_GetName(u16 i);
 void PlazaList_ReadPlayerCounts(u8, u16 *);
@@ -23,7 +22,7 @@ extern u16 D_0062D87A[];
 void *memset(void *, int, unsigned int);
 void start_request_timeout(void);
 s32 wait_request_or_leave(void);
-void func_005596D0(s32, s32, void *);
+void Lbs_StartPlazaBurst(s32, s32, void *);
 void PlazaList_TakeAnswer(NetResult res);
 s32 cnLbc_CheckInFloorOrder(s32);
 s32 PlazaList_CheckEntry(NetF2Work *, s32);
@@ -52,14 +51,14 @@ void PlazaList_StepEnterChosen(NetF2Work *w) {
     case 0:
         gLobbyArea[0] = 0;
         gLobbyFloor[0] = 0;
-        memset(f2_D_0062CAE0, 0, sizeof(f2_D_0062CAE0));
+        memset(gPlazaInfo, 0, sizeof(gPlazaInfo));
         memset(gLobbyRecords, 0, 0x1464);
         for (i = 9; i >= 0; i--) {
-            f2_D_0062CAE0[i].unkE = 0;
+            gPlazaInfo[i].unkE = 0;
         }
         start_request_timeout();
         w->request = 3;
-        func_005596D0(0, 0xF, PlazaList_TakeAnswer);
+        Lbs_StartPlazaBurst(0, 0xF, PlazaList_TakeAnswer);
         w->step2++;
         break;
     case 1:
@@ -220,14 +219,14 @@ void PlazaList_DrawRow(NetWidget *w) {
         w->y = at.pos[w->unk3][1];
         w->step++;
     case 1:
-        if (f2_D_0062CAE0[w->unk3].unkE != 3) {
+        if (gPlazaInfo[w->unk3].unkE != 3) {
             ui_draw_set_color(0xB);
         } else {
             ui_draw_set_color(0);
         }
         ui_draw_set_size(0xE);
         draw_lobby_text(names.pos[w->unk3][0], names.pos[w->unk3][1], 0,
-                      (char *)f2_D_0062CAE0[w->unk3].unk18);
+                      (char *)gPlazaInfo[w->unk3].unk18);
         draw_lobby_text(names.pos[w->unk3][0], names.pos[w->unk3][1] + 0xE, 0, PlazaTable_GetName(w->unk3));
         ui_draw_set_size(0xE);
         PlazaList_ReadPlayerCounts(w->unk3 + 1, n);

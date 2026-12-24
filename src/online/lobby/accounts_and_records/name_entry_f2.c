@@ -5,7 +5,7 @@
 #include "netwk_front.h"
 #include "netwk_f2.h"
 
-extern u8 D_0062DCEA[], D_0062DCEB[];
+extern u8 gNetUsbKey[], gNetUsbMods[];
 extern u8 D_008B5440[];
 extern char D_005FD170[], D_005FD190[];
 
@@ -17,11 +17,11 @@ void request_modal_close_by_id_or_all_marker(s32);
 void create_predefined_modal_text_callback(s32);
 void create_modal_with_choice_cursor(s32, void *);
 void create_modal_for_tagged_text(s32, char *);
-void func_00543610(s8 *, s32, s32);
+void Cursor_NavRepeat(s8 *, s32, s32);
 s32 find_first_name_row(u8 *, s32, char *);
 s32 add_name_to_first_free_slot();
 void start_request_timeout(void);
-void func_0055F230(char *, char *, void *);
+void Mail_RequestSendF2(char *, char *, void *);
 void WriteMail_TakeSendAnswer(NetResult res);
 void *memset(void *, int, unsigned int);
 char *strcpy(char *, const char *);
@@ -56,7 +56,7 @@ s32 Mailbox_StepBlockSender(NetF2Work *w, NetF2Dialog *d) {
         }
         break;
     case 3:
-        func_00543610(&u[0xB], 1, 3);
+        Cursor_NavRepeat(&u[0xB], 1, 3);
         if (input_confirm_pressed() != 0) {
             w->questionUp = 1;
             d->step++;
@@ -132,12 +132,12 @@ s32 WriteMail_StepConfirmSend(NetF2Work *w, NetF2Dialog *d) {
         }
         break;
     case 2:
-        if (input_pressed(0x40004) != 0 || D_0062DCEA[0] == 0x50 || (D_0062DCEA[0] == 0x2B && (D_0062DCEB[0] & 0x22))) {
+        if (input_pressed(0x40004) != 0 || gNetUsbKey[0] == 0x50 || (gNetUsbKey[0] == 0x2B && (gNetUsbMods[0] & 0x22))) {
             if (w->yesNoCursor != 0) {
                 request_bank12_sound_by_event(0);
             }
             w->yesNoCursor = 0;
-        } else if (input_pressed(0x80008) != 0 || D_0062DCEA[0] == 0x4F || D_0062DCEA[0] == 0x2B) {
+        } else if (input_pressed(0x80008) != 0 || gNetUsbKey[0] == 0x4F || gNetUsbKey[0] == 0x2B) {
             if (w->yesNoCursor == 0) {
                 request_bank12_sound_by_event(0);
             }
@@ -218,7 +218,7 @@ s32 send_mail_to_targets(NetF2Work *w, NetF2Dialog *d) {
             d->sub = 2;
             start_request_timeout();
             w->request = 0x1D;
-            func_0055F230(w->target[w->unk13F0].id, w->unkF6C, WriteMail_TakeSendAnswer);
+            Mail_RequestSendF2(w->target[w->unk13F0].id, w->unkF6C, WriteMail_TakeSendAnswer);
             break;
         }
         break;
@@ -276,12 +276,12 @@ s32 WriteMail_StepConfirmRemoveRecipient(NetF2Work *w, NetF2Dialog *d) {
         }
         break;
     case 2:
-        if (input_pressed(0x40004) != 0 || D_0062DCEA[0] == 0x50 || (D_0062DCEA[0] == 0x2B && (D_0062DCEB[0] & 0x22))) {
+        if (input_pressed(0x40004) != 0 || gNetUsbKey[0] == 0x50 || (gNetUsbKey[0] == 0x2B && (gNetUsbMods[0] & 0x22))) {
             if (w->yesNoCursor != 0) {
                 request_bank12_sound_by_event(0);
             }
             w->yesNoCursor = 0;
-        } else if (input_pressed(0x80008) != 0 || D_0062DCEA[0] == 0x4F || D_0062DCEA[0] == 0x2B) {
+        } else if (input_pressed(0x80008) != 0 || gNetUsbKey[0] == 0x4F || gNetUsbKey[0] == 0x2B) {
             if (w->yesNoCursor == 0) {
                 request_bank12_sound_by_event(0);
             }

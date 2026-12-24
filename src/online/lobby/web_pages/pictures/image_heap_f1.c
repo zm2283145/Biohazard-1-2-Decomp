@@ -5,11 +5,11 @@
    From Monster Hunter 2's decomp (mh2-decomp, CC0): src/lobby/image_decode.c. */
 
 #include "capcom/common_9.h"
+#include "online_lobby_web_pages_pictures_decls.h"
 
-void Img_InitHeap(void);
 
 /* Frees everything on the image heap (sets it up again).
-   File 1 only. */
+   File 1 JP/US only. */
 // src: MH2 0x007513E0
 // src: MH1-SYM lobby 0x005ED940
 void _png_free_all(void) {

@@ -14,7 +14,7 @@ extern u8 D_006876D8[];             /* how many entries of the player's record t
 extern u8 D_006876D9[];             /* and their numbers */
 extern u8 D_0067E7C4[];             /* the player's record: the number of entries, then the entries */
 
-void func_00556C90(void);
+void Lbs_AnswerMatchRecord(void);
 void __cnet_bgProg_ReadPersonalRecord(int);
 void __cnet_bgProg_RoomSetRule();
 /* _cnet_RecvFromLbs_RequestBattleResult: message from the lobby server, request battle result.
@@ -22,7 +22,7 @@ void __cnet_bgProg_RoomSetRule();
    File 1 only. */
 void _cnet_RecvFromLbs_RequestBattleResult(void) {
     if (CnetSys_w.burst[0].state != 0) {
-        func_00556C90();
+        Lbs_AnswerMatchRecord();
     }
 }
 

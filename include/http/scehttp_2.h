@@ -14,7 +14,8 @@ struct sceHTTPClient;
 typedef void (*http_request_cb)(struct sceHTTPClient *conn, int result, int arg);
 typedef void (*http_progress_cb)(struct sceHTTPClient *conn, long long bytes, int arg);
 typedef void (*http_chunk_cb)(struct sceHTTPClient *conn, char *data, int len, int arg);
-typedef int (*http_write_fn)(int fd, const void *buf, int len);
+/* arg is the client's write_arg (option 24; 0 with option 18): the library always passes it. */
+typedef int (*http_write_fn)(int fd, const void *buf, int len, int arg);
 
 /* Node of a doubly linked list of header (name, value) pairs. */
 struct sceHTTPHeaderList {
@@ -209,9 +210,9 @@ struct sceHTTPDigest {
 
 /* A parsed Authentication-Info (or Proxy-Authenticate-Info) header. */
 struct sceHTTPAuthInfo {
-    /* 0x00 */ char *nextnonce;
-    /* 0x04 */ char *rspauth;
-    /* 0x08 */ char *cnonce;
+    /* 0x00 */ const char *nextnonce; /* const: the compiler keeps these three stores apart from char * loads */
+    /* 0x04 */ const char *rspauth;
+    /* 0x08 */ const char *cnonce;
     /* 0x0C */ int nc;
     /* 0x10 */ int qop;
     /* 0x14 */ int proxy;

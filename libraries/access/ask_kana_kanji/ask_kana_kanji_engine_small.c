@@ -20,7 +20,7 @@ s32 kwin_length(void) {
 }
 
 /* Keeps the loaded dictionary's address and size (both 0 when it did not load) for FAskRom_Open. */
-s32 func_0059A740(s32 adrs, s32 size) {
+s32 AskRom_SetDictionary(s32 adrs, s32 size) {
     D_0023C110 = adrs;
     D_0023C10C = size;
     return 1;

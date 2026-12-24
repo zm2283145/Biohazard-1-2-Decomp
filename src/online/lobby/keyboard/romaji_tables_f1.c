@@ -1,5 +1,4 @@
 /* FILE 1 ONLY | online > lobby > keyboard > romaji_tables_f1.c */
-/* FILE 1 | online > lobby > keyboard > romaji_tables_f1.c */
 /* NETWK.BIN: romaji-to-kana conversion table (hiragana, katakana, half-width). */
 #include "common.h"
 
@@ -8,7 +7,7 @@ typedef struct {
     char *kana[3];
 } RomaTblEntryF1;
 
-RomaTblEntryF1 D_005E8480[238] = {
+RomaTblEntryF1 roma_tbl[238] = {
     { "a", { "\202\240", "\203A", "\261" } },
     { "i", { "\202\242", "\203C", "\262" } },
     { "u", { "\202\244", "\203E", "\263" } },

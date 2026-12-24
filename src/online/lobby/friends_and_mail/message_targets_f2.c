@@ -32,7 +32,7 @@ s32 input_confirm_pressed(void);
 s32 input_cancel_pressed(void);
 void request_modal_close_by_id_or_all_marker(s32);
 void create_predefined_modal_text_callback(s32);
-extern u8 D_0062DCEA[], D_0062DCEB[];
+extern u8 gNetUsbKey[], gNetUsbMods[];
 
 /* Steps the friend picker of the message screen. While a friend's place is being asked for, only that is stepped;
    otherwise the first shown row whose answer has run out starts one. Confirm takes the chosen friend as the target,
@@ -199,12 +199,12 @@ s32 func_005D0380(NetF2Work *w, NetF2Dialog *d) {
 void name_entry_kbd_menu3(NetF2Work *w, NetF2Dialog *d) {
     switch (d->sub) {
     case 0:
-        if (input_pressed(0x40004) != 0 || D_0062DCEA[0] == 0x50 || (D_0062DCEA[0] == 0x2B && (D_0062DCEB[0] & 0x22))) {
+        if (input_pressed(0x40004) != 0 || gNetUsbKey[0] == 0x50 || (gNetUsbKey[0] == 0x2B && (gNetUsbMods[0] & 0x22))) {
             if (w->yesNoCursor != 0) {
                 request_bank12_sound_by_event(0);
             }
             w->yesNoCursor = 0;
-        } else if (input_pressed(0x80008) != 0 || D_0062DCEA[0] == 0x4F || D_0062DCEA[0] == 0x2B) {
+        } else if (input_pressed(0x80008) != 0 || gNetUsbKey[0] == 0x4F || gNetUsbKey[0] == 0x2B) {
             if (w->yesNoCursor == 0) {
                 request_bank12_sound_by_event(0);
             }

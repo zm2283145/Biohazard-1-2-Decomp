@@ -3,8 +3,7 @@
 
    From Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026 itsbigcforme67 and the mh1-xbox contributors;
    LICENSES/borrowed-mh1.txt): src/lobby/f/lb_at.c, src/lobby/f/lb_dd04.c.
-
-   The names are those projects'; a #define gives the one the game's symbol lists use.
+   The names are those projects'.
 
    Page steps 6 to 15 (BrowserState.step while BrowserState.mode is BMODE_RUN; PAGE_STEP_*): each waits for the request
    or the image that is out to end, then does what the pad asked for.
@@ -14,37 +13,23 @@
         (File 2 has its own copies of these two, in waiting_for_requests_to_end_f2.c)
      13 wait_for_answer_then_show_error        14 wait_for_cancel_then_show_error
      15 Page_WaitPostThenLeave (frame.c) */
-#define gBrowserState D_0023C090
-#define bs_end_type D_0023C0C4
-#define gBrowserSub D_0023C094
 
 #include "capcom/browser.h"
 #include "netwk_browser.h"
 #include "capcom/common_9.h"
+#include "lobby_web_pages_browser_steps_decls.h"
+#include "online_lobby_web_pages_decls.h"
+#include "lobby_web_pages_input_and_focus_decls.h"
+#include "waiting_for_requests_to_end_decls.h"
 
-s32 CheckHTMLSource(void);
-s32 CheckAllImages(void);
-void BsRequestCancelHtml(void);
-void To_BodyMain_ActDsp(void);
-void historyBack(void);
-void historyForward(void);
-void Browser_ResetToModeOne(void);
-void To_BodyMain_RcvSrc(void);
 void BsUrlSet(void *, void *);
-void func_0056DFE0(void *);
-void Page_ReloadOrShow(void);
-extern s8 bs_end_type;
-
-#ifdef VERSION_F2
-extern u8 f2_D_0024B328;      /* File 2 only: cleared when a browser request answers, set while idle */
-#endif
 
 void To_NetErrorDialog(s32);
-s32 func_0056ED60(void *);
+s32 BsRequestCheck(void *);
 
 /* Keeps the browser moving until what was stopped has ended, then shows the page again: the page's request, the reading
    of its HTML (dropped at once) or the images.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005F3920
 void wait_for_cancel_then_show_page(void) {
     MoveAndTransSet();
@@ -78,7 +63,7 @@ void wait_for_cancel_then_show_page(void) {
 /* The steps below wait for the page and its images to be in; each then does what its comment says. */
 
 /* Goes back (histDir 1) or forward (2) in the page history.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005F3A20
 void wait_for_cancel_then_go_in_history(void) {
     MoveAndTransSet();
@@ -100,7 +85,7 @@ void wait_for_cancel_then_go_in_history(void) {
 }
 
 /* Sends the browser back to the start of its normal mode.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005F3AB0 (the code of MH1's BsBody08_WaitCancel3; calls Browser_ResetToModeOne)
 void end_wait_and_reset_browser(void) {
     MoveAndTransSet();
@@ -115,7 +100,7 @@ void end_wait_and_reset_browser(void) {
 }
 
 /* Asks for the page at the address kept in gBrowserState->url.
-   File 1 only. */
+   File 1 JP/US only. */
 void end_wait_and_request_url(void) {
     MoveAndTransSet();
     switch (gBrowserState->page) {
@@ -123,15 +108,15 @@ void end_wait_and_request_url(void) {
         CheckAllImages();
         break;
     case PAGE_LOAD_DONE:
-        BsUrlSet(D_0023C08C->urlWork, gBrowserState->url);
-        func_0056DFE0(D_0023C08C->urlWork);
+        BsUrlSet(gBrowserWork->urlWork, gBrowserState->url);
+        BrowserReq_Post((char **)gBrowserWork->urlWork);
         To_BodyMain_RcvSrc();
         break;
     }
 }
 
 /* Loads the page again.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005F3AB0 (the code of MH1's BsBody08_WaitCancel3; calls Page_ReloadOrShow)
 void end_wait_and_reload_page(void) {
     MoveAndTransSet();
@@ -146,7 +131,7 @@ void end_wait_and_reload_page(void) {
 }
 
 /* Ends the browser, with end type 1.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005F3BF0
 void wait_for_cancel_then_quit_one(void) {
     MoveAndTransSet();
@@ -162,7 +147,7 @@ void wait_for_cancel_then_quit_one(void) {
 }
 
 /* Ends the browser, with end type 2.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005F3C60
 void wait_for_cancel_then_quit_two(void) {
     MoveAndTransSet();
@@ -178,11 +163,11 @@ void wait_for_cancel_then_quit_two(void) {
 }
 
 /* Once the request has its answer, puts up the network error dialog over the page.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void wait_for_answer_then_show_error(void) {
-    if (func_0056ED60(D_0023C08C->urlWork) != 0) {
+    if (BsRequestCheck(gBrowserWork->urlWork) != 0) {
 #ifdef VERSION_F2
-        f2_D_0024B328 = 0;
+        gBrowserAwaitingAnswer = 0;
 #endif
         To_NetErrorDialog(0);
         gBrowserSub->dlgCursor = 1;
@@ -191,7 +176,7 @@ void wait_for_answer_then_show_error(void) {
 }
 
 /* Puts up the network error dialog over the page.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005F3D20
 void wait_for_cancel_then_show_error(void) {
     switch (gBrowserState->page) {

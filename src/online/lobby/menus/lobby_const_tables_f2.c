@@ -1,5 +1,4 @@
 /* FILE 2 ONLY | online > lobby > menus > lobby_const_tables_f2.c */
-/* FILE 2 | online > lobby > menus > lobby_const_tables_f2.c */
 /* NETWK.BIN: initialized lobby UI widget, menu position, and string constants. */
 #include "common.h"
 #include "netwk_widget.h"
@@ -420,65 +419,65 @@ char D_005F1450[24] = "\202\250\224\346\202\352\227l\202\305\202\265\202\275\201
 
 char D_005F1510[16] = "\202\334\202\301\202\275\202\350\203v\203\214\203C";
 
-char D_005F1820[32] = "data/rom/netwk/biodic.dic";
+char gPathKanjiDictionary[32] = "data/rom/netwk/biodic.dic";
 
 char gUrlLocalIndex[48] = "file://DATA/ROM/NETWK/DATA/INDEX.HTM";
 
 char gUrlLocalIndexHtml[48] = "file://src/MMBB/browser/INDEX.HTM";
 
-char D_005F1970[32] = "mmbb://BUTTON_NG";
+char gPageCancelLink[32] = "mmbb://BUTTON_NG";
 
-char D_005F1990[16] = "FOCUS_BACK_LINK";
+char gPageFocusBackKey[16] = "FOCUS_BACK_LINK";
 
-char f2_D_005F19A0[48] = "https://www01.kddi-mmbb.jp/00000010/CRS-top.jsp";
+char gPortalTopUrl[48] = "https://www01.kddi-mmbb.jp/00000010/CRS-top.jsp";
 
-char D_005F1A10[32] = "mmbb://BB_DOD_KIYAKU";
+char gLinkTerms[32] = "mmbb://BB_DOD_KIYAKU";
 
-char f2_D_005F1A30[32] = "file://DATA/KIYAKUBB.HTM";
+char gTermsPageUrl[32] = "file://DATA/KIYAKUBB.HTM";
 
-char D_005F1A50[32] = "mmbb://REGIST_CHECK?";
+char gLinkRegistCheck[32] = "mmbb://REGIST_CHECK?";
 
-char f2_D_005F1A70[32] = "mmbb://NEW_REGU_OK";
+char gLinkNewReguOk[32] = "mmbb://NEW_REGU_OK";
 
-char D_005F1A90[32] = "mmbb://NEW_REGU_NG";
+char gLinkNewReguNg[32] = "mmbb://NEW_REGU_NG";
 
-char D_005F1AB0[32] = "mmbb://GAME_MENU_";
+char gLinkGameMenu[32] = "mmbb://GAME_MENU_";
 
-char f2_D_005F1AD0[32] = "mmbb://BUTTON_OK";
+char gLinkButtonOk[32] = "mmbb://BUTTON_OK";
 
-char D_005F1AF0[24] = "mmbb://BACK_TO_MENU";
+char gLinkBackToMenu[24] = "mmbb://BACK_TO_MENU";
 
-char f2_D_005F1BA0[16] = "102-0002";
+char gSignInErr102_0002[16] = "102-0002";
 
-char D_005F1BB0[16] = "103-0002";
+char gSignInErr103_0002[16] = "103-0002";
 
-char D_005F1BC0[16] = "102-4000";
+char gSignInErr102_4000[16] = "102-4000";
 
-char f2_D_005F1BD0[16] = "103-4000";
+char gSignInErr103_4000[16] = "103-4000";
 
-char D_005F1BE0[16] = "102-4201";
+char gSignInErr102_4201[16] = "102-4201";
 
-char D_005F1BF0[16] = "103-4201";
+char gSignInErr103_4201[16] = "103-4201";
 
-char D_005F1C00[16] = "102-4204";
+char gSignInErr102_4204[16] = "102-4204";
 
-char D_005F1C10[16] = "103-4204";
+char gSignInErr103_4204[16] = "103-4204";
 
-char D_005F1C20[16] = "102-4205";
+char gSignInErr102_4205[16] = "102-4205";
 
-char D_005F1C30[16] = "103-4205";
+char gSignInErr103_4205[16] = "103-4205";
 
-char D_005F1C40[16] = "102-4206";
+char gSignInErr102_4206[16] = "102-4206";
 
-char D_005F1C50[16] = "103-4206";
+char gSignInErr103_4206[16] = "103-4206";
 
-char D_005F1C60[16] = "102-4200";
+char gSignInErr102_4200[16] = "102-4200";
 
-char D_005F1C70[16] = "102-4203";
+char gSignInErr102_4203[16] = "102-4203";
 
-char D_005F1C80[16] = "102-8001";
+char gSignInErr102_8001[16] = "102-8001";
 
-char D_005F1C90[16] = "memory://%03d";
+char gMemoryPageUrlFormat[16] = "memory://%03d";
 
 char gPathNowConnecting[32] = "DATA\\ROM\\NETWK\\NOW_CON.BMP";
 
@@ -490,9 +489,7 @@ char gPathBrowserFocus[32] = "DATA\\ROM\\NETWK\\BS_FOCUS.TM2";
 
 char gPathBrowserFrame[32] = "DATA\\ROM\\NETWK\\BS_FRAME.TM2";
 
-char D_005F37E0[16] = "********";
-
-char D_005F2710[48] = "https://www01.kddi-mmbb.jp/00000010/CRS-top.jsp";
+char gUrlPortalTop[48] = "https://www01.kddi-mmbb.jp/00000010/CRS-top.jsp";
 
 char D_005F2940[16] = "<STRIKE>";
 
@@ -620,12 +617,6 @@ char f2_D_005F9450[16] = "        3rd";
 char f2_D_005F9480[24] = "    %02d'%02d\"%02d";
 
 char f2_D_005F94C0[16] = "%2d/2";
-
-char D_005FB150[16] = "PLTE";
-
-char D_005FB160[56] = "This is not PNG image. @plPNGSetContextFromImage";
-
-char D_005FB1A0[64] = "format not support %d %d. @plPNGSetContextFromImage";
 
 char f2_D_005F9CE0[32] = "PlayStation BB Unit";
 

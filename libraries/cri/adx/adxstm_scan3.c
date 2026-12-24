@@ -1,4 +1,5 @@
 // cc: ee-gcc2.96 -O2 -G0
+/* BOTH GAMES | libraries > cri > adx > adxstm_scan3.c */
 #define adxstmf_stat_exec service_CRI_file_stream_read_completion_and_reserve_next_sector_chunk_candidate
 /* BOTH GAMES | libraries > cri > adx > adxstm_scan3.c */
 /* CRI ADX file streams (ADXSTM): taking a handle on an open file, and the server step of a stream.

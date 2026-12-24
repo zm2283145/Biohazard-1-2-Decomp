@@ -6,17 +6,9 @@
 #include "system.h"
 #include "ps2mem.h"
 #include "capcom/sprite.h"
-
-extern char D_005F35B8[];
-
-void func_001B5F00(s32);
-void func_001B5F10(void);
-void func_001B5F20(void);
-void set_font_glyph_sizes(s32, s32);
-void set_second_font_clut(s32);
-void set_second_font_color(u32);
-void set_active_font_cursor_xy_second_entry(s16, s16);
-void draw_formatted_default_font_text(char *);
+#include "netwk_ext_decls.h"
+#include "netwk_ext_decls.h"
+#include "one_line_of_text_decls.h"
 
 /* Draws one line of text at (x, y) in half the brightness of the colour (0xAARRGGBB; the alpha is replaced), at the
    given size. It draws nothing for an empty text, for the one string at D_005F35B8, or for a line that is off the
@@ -25,56 +17,42 @@ void draw_formatted_default_font_text(char *);
    address, so an address with a '%' in it is changed in the browser's memory. The first and third arguments are not
    used (the status bar passes 0xE and 0). The status bar passes the colour 0xFF000001, which comes out black.
    @bug: a '%' in the text is overwritten with a space in the caller's string, not in a copy.
-   Draft: the colour is not kept in its argument register, and the early return and the loop differ; the natural form
-   was tried.
-   Both games. */
-#ifdef NON_MATCHING
+   File 1 JP/US + File 2 only. */
 void Page_DrawTextLine(u8 unused, u32 color, u8 bold, u8 size, f32 x, f32 y, char *text) {
     char *p;
-    u8 r, g, b;
+    s32 r, g, b;
 
-    if (*text != 0) {
-        if (text == D_005F35B8) {
-            return;
-        }
-        func_001B5F10();
-        func_001B5F00(1);
-        set_font_glyph_sizes(size, size);
-        set_second_font_clut(0);
-        g = (color & 0xFF00) >> 8;
-        b = (color & 0xFF) >> 1;
-        g >>= 1;
-        r = (color & 0xFF0000) >> 16;
-        r >>= 1;
-        color = r | ((g << 8) | ((b << 16) | 0x80000000));
-        set_second_font_color(color);
-        if (y + (u32)size > 0.0f && y < 448.0f) {
-            set_active_font_cursor_xy_second_entry(x, y);
-            while ((p = strchr(text, '%')) != NULL) {
-                *p = ' ';
+    if (*(u8 *)text == 0 || text == D_005F35B8) {
+        return;
+    }
+    Font_DoNothing();
+    Font_SetHalfType(1);
+    set_font_glyph_sizes((u8)size, (u8)size);
+    set_second_font_clut(0);
+    g = (u8)((color & 0xFF00) >> 8);
+    b = color & 0xFF;
+    r = (u8)((color & 0xFF0000) >> 16);
+    color = (u8)(r >> 1) | (((u8)(g >> 1) << 8) | (((u8)(b >> 1) << 16) | 0x80000000));
+    set_second_font_color(color);
+    if (y + size > 0.0f && y < 448.0f) {
+        set_active_font_cursor_xy_second_entry((s16)x, (s16)y);
+        for (;;) {
+            p = strchr(text, '%');
+            if (p == NULL) {
+                break;
             }
-            strlen(text);     /* the original calls strlen and drops the result */
-            draw_formatted_default_font_text(text);
-            func_001B5F20();
+            *p = ' ';
         }
+        strlen(text);     /* the original calls strlen and drops the result */
+        draw_formatted_default_font_text(text);
+        Font_EndText();
     }
 }
-#endif
-
-void flPS2_Mem_move16_16A(u128 *src, u128 *dst, s32 n);
-s32 flPS2psAddQueue(u32 *pkt);
-u32 convert_color_to_half_intensity(u32 c, s32 alphaOnly);
-#ifdef VERSION_F2
-#define gPrimSpritePacket D_005E0BC0
-#else
-#define gPrimSpritePacket D_005E1CA0
-#endif
-extern u32 gPrimSpritePacket[];        /* the textured rectangle's packet header */
 
 /* Draws a part of the current texture (u0, v0 to u1, v1) in the rectangle at (x, y) of size w, h, at the far plane
    (zMax), x scaled to the screen's width; always 1. File 2 stops one texel before u1 here (File 1's caller does it,
    for v1 too).
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 Prim_Sprite(Sprite *s) {
     s32 ox;
     s32 oy;

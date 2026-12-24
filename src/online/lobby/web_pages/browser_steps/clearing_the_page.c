@@ -2,40 +2,37 @@
 /* NETWK.BIN: the browser clears its page before a new one is loaded.
 
    Page_New is not in a step table: the steps call it before a new page loads. */
-#define gBrowserState D_0023C090
 #include "capcom/common_9.h"
 #include "libc/string_3.h"
 #include "capcom/browser.h"
 #include "capcom/render_state.h"
 #include "netwk_browser.h"
-
-
-extern char D_005F2F80[];       /* "" */
-void Page_FreeObjs(void);
-void Page_AllocObjs(void);
+#include "netwk_ext_decls.h"
+#include "clearing_the_page_decls.h"
+#include "clearing_the_page_externs.h"
 int stockTitle(char *s);
-int Render_ApplyState(u8 state, u32 value);
+
 
 /* Empties the browser's page so a new one can be loaded (Capcom's name Page_New means "a new, empty page"): the
    keyboard text, the page's objects, textures and draw commands, the title, the scroll position and the focus; the
    page's view is set to full size and its kind to none. The browser's colours 2 to 15 are cleared as well. The four
    BsSetRenderState calls at the end do nothing: it passes on only states 1 and RS_BG_COLOR.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x007330C0
 void Page_New(void) {
     u16 i;
 
-    memset(D_0023C08C->kbdText, 0, sizeof(D_0023C08C->kbdText));
-    memset(D_0023C08C->urlWork, 0, 4);
-    memset(D_0023C08C->texHandle, 0, sizeof(D_0023C08C->texHandle));
+    memset(gBrowserWork->kbdText, 0, sizeof(gBrowserWork->kbdText));
+    memset(gBrowserWork->urlWork, 0, 4);
+    memset(gBrowserWork->texHandle, 0, sizeof(gBrowserWork->texHandle));
     Page_FreeObjs();
     Page_AllocObjs();
-    memset(D_0023C08C->cmdBuf, 0, sizeof(D_0023C08C->cmdBuf));
-    D_0023C08C->cmdPtr = D_0023C08C->cmdBuf;
-    *D_0023C08C->cmdBuf = 0;
-    D_0023C08C->cmdPtr++;
+    memset(gBrowserWork->cmdBuf, 0, sizeof(gBrowserWork->cmdBuf));
+    gBrowserWork->cmdPtr = gBrowserWork->cmdBuf;
+    *gBrowserWork->cmdBuf = 0;
+    gBrowserWork->cmdPtr++;
     for (i = 2; i < 16; i++) {
-        memset(&D_0023C08C->colors[i], 0, sizeof(NetBsColor));
+        memset(&gBrowserWork->colors[i], 0, sizeof(NetBsColor));
     }
     stockTitle(D_005F2F80);
     gBrowserState->styleWait = 30;
@@ -47,8 +44,8 @@ void Page_New(void) {
     gBrowserState->pageW = PAGE_VIEW_W;
     gBrowserState->pageH = PAGE_VIEW_H;
     gBrowserState->pageKind = PAGE_KIND_NONE;
-    D_0023C08C->focus = 0;
-    D_0023C08C->texCount = 0;
+    gBrowserWork->focus = 0;
+    gBrowserWork->texCount = 0;
     BsSetRenderState(RS_ALPHA_REF, 0xFF000000);
     BsSetRenderState(RS_ALPHA_TEST, 5);
     BsSetRenderState(RS_BLEND, 1);
@@ -59,7 +56,7 @@ void Page_New(void) {
    Passes the render states 1 and RS_BG_COLOR on to the graphics library (as a byte) and returns its result; it
    ignores any other state and answers 1. The browser's drawing asks for states the library may not have, and this
    keeps them out.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 int BsSetRenderState(s32 state, u32 value) {
     if (state != RS_BG_COLOR && state != 1) {
         return 1;

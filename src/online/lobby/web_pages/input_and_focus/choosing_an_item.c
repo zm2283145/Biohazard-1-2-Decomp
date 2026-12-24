@@ -3,6 +3,7 @@
    PageObj_Activate decides by the item's type whether it can take the focus. */
 #include "common.h"
 #include "netwk_browser.h"
+#include "online_lobby_network_settings_decls.h"
 
 /* The members of a page item this file reads. */
 typedef struct {
@@ -14,12 +15,11 @@ typedef struct {
 } NetBsLink;
 
 s32 Page_ScrollToItem(u16 item, s32 scrollToIt);
-void play_cursor_sound(void);
 int strcmp(const u8 *, const u8 *);
 
 /* Gives the item the focus, and returns 1 from the caller when Page_ScrollToItem took it. */
 #define FOLLOW_ITEM(item, scrollToIt) \
-    D_0023C08C->cursorOnLink = 1; \
+    gBrowserWork->cursorOnLink = 1; \
     if (scrollToIt) { \
         play_cursor_sound(); \
     } \
@@ -30,9 +30,9 @@ int strcmp(const u8 *, const u8 *);
 /* Gives page item number item the focus when it can be chosen: 1 when it did. With scrollToIt set it plays the
    moved-cursor sound and scrolls the item into view; with 0 an item below or right of the unscrolled view is
    refused.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 PageObj_Activate(u16 item, s32 scrollToIt) {
-    NetBsLink *link = (NetBsLink *)D_0023C08C->pageObj[item];
+    NetBsLink *link = (NetBsLink *)gBrowserWork->pageObj[item];
     NetBsLink *prev;
 
     switch (link->type) {
@@ -64,7 +64,7 @@ s32 PageObj_Activate(u16 item, s32 scrollToIt) {
         FOLLOW_ITEM(item, scrollToIt);
         return 0;
     case 2:
-        prev = (NetBsLink *)D_0023C08C->pageObj[item - 1];
+        prev = (NetBsLink *)gBrowserWork->pageObj[item - 1];
         if (prev != NULL && prev->kind != 0 && strcmp(prev->target, link->target) == 0) {
             return 0;
         }

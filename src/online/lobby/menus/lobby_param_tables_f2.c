@@ -114,7 +114,7 @@ char D_005F16A0[16] = "\201\100";
 
 char D_005F2E20[16] = "0";
 
-char D_005F2F70[16] = "connection-id";
+char gConnectionIdField[16] = "connection-id";
 
 char gUrlLocalIndexF2[48] = "file://src/MMBB/browser/INDEX.HTML";
 

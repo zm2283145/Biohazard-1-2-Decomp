@@ -22,7 +22,7 @@ inline s32 IsLead0(s8 c);
    File 1 only. */
 void ChatLog_AddMessage(char *from, char *name, char *text, s32 a, s32 b, s32 c, s32 d) {
     char buf[0x30];
-    NetChatLog *log = (NetChatLog *)(D_003065F4[0] + BY_GAME(0xD7640, 0xC2100));
+    NetChatLog *log = (NetChatLog *)(gScreenWorkMem[0] + BY_GAME(0xD7640, 0xC2100));
     s32 width;
     s32 room;
     s32 n;

@@ -5,19 +5,19 @@
    on the USB keyboard may go into a name.
    Names: Capcom's, from Monster Hunter's symbol list, where the same functions come in the same order. The code was
    first written from Monster Hunter's decomp (mh1-xbox, MIT licence: LICENSES/borrowed-mh1.txt), src/main/hk/f_hk.c. */
-#define lpSKey D_0023C050
 #include "common.h"
 #include "capcom/types_4.h"
 #include "keyboard_functions.h"
+#include "access_ask_kana_kanji_decls.h"
+#include "online_lobby_friends_and_mail_decls.h"
+#include "f_hk_decls.h"
 
 void *memset(void *, int, int);
 char *strcpy(char *, const char *);
-char *strcat(char *, const char *);
 u32 strlen(const char *);
-int strncmp(const char *, const char *, int);
-void apiask_24_AllKakutei(int a);
 
 #ifdef VERSION_F2
+/* File 2 only. */
 char yn_spell_tbl_2236[264][2] = {
     { (char)0x20, (char)0x20}, { (char)0x21, (char)0x20}, { (char)0x22, (char)0x20},
     { (char)0x23, (char)0x20}, { (char)0x24, (char)0x20}, { (char)0x25, (char)0x20 },
@@ -109,6 +109,7 @@ char yn_spell_tbl_2236[264][2] = {
     { (char)0x83, (char)0x95}, { (char)0x83, (char)0x96}, { (char)0x81, (char)0x5B },
 };
 #else
+/* File 1 JP/US only. */
 char yn_spell_tbl_2236[264][2] = {
     { (char)0x81, (char)0x40}, { (char)0x81, (char)0x49}, { (char)0x81, (char)0x68},
     { (char)0x81, (char)0x94}, { (char)0x81, (char)0x90}, { (char)0x81, (char)0x93 },
@@ -199,12 +200,12 @@ char yn_spell_tbl_2236[264][2] = {
     { (char)0x83, (char)0x92}, { (char)0x83, (char)0x93}, { (char)0x83, (char)0x94},
     { (char)0x83, (char)0x95}, { (char)0x83, (char)0x96}, { (char)0x81, (char)0x5B },
 };
-#endif  /* the two-byte (Shift JIS) characters a name may use */
+#endif
 
 /* cmd_delete: Japanese typing command, delete.
    The Delete key: removes the character at the cursor from the letters typed, or, when none are waiting, from the
    text. Does nothing while converting.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void cmd_delete(void) {
     char *p;
     char *s;
@@ -232,9 +233,9 @@ void cmd_delete(void) {
     }
 }
 
-/* Whether a character typed on the USB keyboard may go into a name (func_005A5610 asks): a one-byte character (its
+/* Whether a character typed on the USB keyboard may go into a name (hk_kbd_input_sub asks): a one-byte character (its
    second byte a space) if it is printable ASCII but the comma, or a two-byte one if yn_spell_tbl lists it.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 int hk_yn_hardkeyboard_check(void *ch) {
     u8 *k = ch;
     u32 i;
@@ -259,9 +260,9 @@ int hk_yn_hardkeyboard_check(void *ch) {
 /* cmd_kakutei_all: Japanese typing command, enter into the text all.
    Enters the letters typed: makes them full width and puts them into the text at the cursor, as far as the text's
    length allows. While converting, it takes the clauses the conversion chose instead and ends the conversion.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void cmd_kakutei_all(void) {
-    char buf[0x100];
+    char buf[256];
     int n;
 
     if ((u8)lpSKey->kana[0] != 0) {
@@ -286,9 +287,9 @@ void cmd_kakutei_all(void) {
 
 /* Inserts s into d at pos and returns the length inserted. When d would pass max bytes, s itself is cut, in place,
    to the whole two-byte characters that fit.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 kbd_insert(char *d, char *s, s32 pos, s32 max) {
-    char tail[0x100];
+    char tail[256];
     int cur = strlen(d);
     int v;
 

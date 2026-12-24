@@ -8,13 +8,13 @@
 #include "netwk_browser.h"
 
 /* Draws layer 0, the page's background picture.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void BsBgImgTrans(void) {
     PageObj_DrawLayer(0);
 }
 
 /* Makes the object that shows the page's background picture (mode 1).
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void DlgBackImg_Create(s32 mode) {
     BrowserObj *obj;
 
@@ -39,20 +39,20 @@ void DlgBackImg_Create(s32 mode) {
             obj->unkE = 0;
             obj->unk10 = 0;
             obj->field = 0;
-            D_0023C08C->dlgBackImgState = BDLG_BACK_FIND;
+            gBrowserWork->dlgBackImgState = BDLG_BACK_FIND;
         }
         break;
     }
 }
 
 /* Draws layer 1, the page's objects.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void BsPageObjTrans(void) {
     PageObj_DrawLayer(1);
 }
 
 /* Makes the object that draws the page itself (mode 1).
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void DlgPage_Create(s32 mode) {
     BrowserObj *obj;
 
@@ -76,16 +76,16 @@ void DlgPage_Create(s32 mode) {
             obj->glow = 0;
             obj->unkE = 0;
             obj->unk10 = 0;
-            D_0023C08C->dlgPageState = BDLG_PAGE_SHOWN;
+            gBrowserWork->dlgPageState = BDLG_PAGE_SHOWN;
         }
         break;
     }
 }
 
 /* Keeps the page's drawing object shown, or closes it when the browser asks for it to go.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void DlgPage_Update(BrowserObj *obj) {
-    switch (D_0023C08C->dlgPageState) {
+    switch (gBrowserWork->dlgPageState) {
     case BDLG_PAGE_SHOWN:
         obj->state = 1;
         break;

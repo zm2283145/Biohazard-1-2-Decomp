@@ -11,7 +11,7 @@
 #include "netwk_f2_screens.h"
 
 s32 Cnet_GetPlazaPlayerCounts(u16 room, u16 n, u16 *out);
-extern s8 D_0062E681[];
+extern s8 gServerMessageBlocked[];
 
 /* Bytes per room in the lobby tables (PlazaInfo and the tables of its size), and per room in CnetSys_w. */
 #define PLAZA_RECORD_SIZE 0x15C
@@ -46,7 +46,7 @@ void PlazaList_ReadPlayerCounts(u8 room, u16 *score) {
    File 2 only. */
 void RoomScreen_NoteUpdate(void) {
     if (gNetFront[0] == 4 || gNetFront[0] == 0xE) {
-        D_0062E681[0] = 1;
+        gServerMessageBlocked[0] = 1;
     }
 }
 
@@ -83,7 +83,7 @@ void RoomRecord_ReadStatus(void) {
     u16 room;
 
     cnetGet_Room_LastRecvNumber(&room);
-    cnLBS_Read_PlazaName(room, PlazaInfo + ((room - 1) * PLAZA_RECORD_SIZE) + 0xE);
+    cnLBS_Get_RoomStatus(room, PlazaInfo + ((room - 1) * PLAZA_RECORD_SIZE) + 0xE);
 }
 
 /* Reads a room's player count.
@@ -101,7 +101,7 @@ void RoomRecord_ReadPasswordInfo(void) {
     u16 room;
 
     cnetGet_Room_LastRecvNumber(&room);
-    cnLBS_Get_LobbyStatus(room, PlazaInfo + ((room - 1) * PLAZA_RECORD_SIZE) + 0xF);
+    cnLBS_Get_RoomPasswordInfo(room, PlazaInfo + ((room - 1) * PLAZA_RECORD_SIZE) + 0xF);
 }
 
 /* Takes the server's answer on the screen inside a plaza: the first time, fetches the server's message.

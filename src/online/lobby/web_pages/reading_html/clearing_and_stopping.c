@@ -8,14 +8,11 @@
 #include "common.h"
 #include "capcom/types_4.h"
 #include "netwk_browser.h"
-
-extern u8 ParseCk_ret[4];
-extern s8 ParseReq;
-extern s8 ParseReq;
+#include "clearing_and_stopping_decls.h"
 
 /* BsParseInitialize: lobby web browser, parse initialize.
    Clears the parser's request and results.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005D93A0
 void BsParseInitialize(void) {
     ParseReq = 0;
@@ -24,7 +21,7 @@ void BsParseInitialize(void) {
 
 /* BsParseCancel: lobby web browser, parse cancel.
    Stops the reading of the page.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void BsParseCancel(void) {
     ParseReq = 0;
 }

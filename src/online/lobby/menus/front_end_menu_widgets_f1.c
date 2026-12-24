@@ -8,15 +8,15 @@
 #include "netwk_ver.h"
 #include "netwk_lobby_screens.h"
 
-void func_005BFC60(s32, s32);
+void Screen_MakeKindWidgets(s32, s32);
 
-/* Moves the front end menu to its next state and builds the widgets of the next screen kind (func_005BFC60).
+/* Moves the front end menu to its next state and builds the widgets of the next screen kind (Screen_MakeKindWidgets).
    File 1 only. */
-s32 func_005BF9A0(s32 a0, u8 *o) {
+s32 FrontMenu_NextState(s32 a0, u8 *o) {
     ((s8 *)o)[0]++;
     o[1] = 0;
     o[6] = 0;
-    func_005BFC60(a0, ((s8 *)o)[4] + 1);
+    Screen_MakeKindWidgets(a0, ((s8 *)o)[4] + 1);
     return 1;
 }
 
@@ -52,7 +52,7 @@ void func_005C1060(u8 *w) {
 
 /* Sets the front end to screen 10 and clears its steps.
    File 1 only. */
-void func_005C10D0(u8 *o) {
+void FrontEnd_GoToScreen10(u8 *o) {
     o[0] = 0xA;
     o[1] = 0;
     o[0x11] = 0;
@@ -63,7 +63,7 @@ void func_005C10D0(u8 *o) {
 
 /* Makes screen kind's widgets from its list, which ends with a negative entry.
    File 1 only. */
-void func_005BFC60(s32 unused, s32 kind) {
+void Screen_MakeKindWidgets(s32 unused, s32 kind) {
     u8 *entry;
     u8 *w;
     s32 place;

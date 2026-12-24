@@ -1,4 +1,5 @@
 /* BOTH GAMES | online > lobby > rooms and floors > joined_room_screens.c */
+/* BOTH GAMES | online > lobby > rooms and floors > joined_room_screens.c */
 /* NETWK.BIN: the screens of a room the player has joined: its menu, the ready question, the member list and the leave
    flow. */
 #include "common.h"
@@ -9,6 +10,8 @@
 #include "netwk_widget.h"
 #include "netwk_ver.h"
 #include "netwk_lobby_screens.h"
+extern u8 D_005FFF94[];
+extern u8 gNetAreaList[];
 
 void lobby_substate_dispatch(u8 *);
 void prepare_ctx_state_machine(u8 *, s32);
@@ -17,13 +20,13 @@ void prepare_ctx_state_machine(u8 *, s32);
 void lobby_substate_dispatch(u8 *w);
 void prepare_ctx_state_machine(u8 *w, s32 other);
 /* Runs the screen the front end's second byte names: 0 the room's own steps, 1 the member page, 2 the user search, 3
-   the mailbox and 6 or 7 the two prompt screens; File 2 adds the player list (10). Does nothing while func_00542890
+   the mailbox and 6 or 7 the two prompt screens; File 2 adds the player list (10). Does nothing while FrontEnd_HandleRequests
    says so.
    File 2 only. */
 void dispatch_joined_room_modes(u8 *w) {
     s32 r;
 
-    if (func_00542890(w) == 0) {
+    if (FrontEnd_HandleRequests(w) == 0) {
         switch (*(s8 *)(w + 1)) {
         case 0:
             lobby_substate_dispatch(w);
@@ -45,7 +48,7 @@ void dispatch_joined_room_modes(u8 *w) {
             }
             break;
         case 10:
-            if (playerlist_ui_dispatch() != 0) {
+            if (PlayerList_UiDispatch() != 0) {
                 PlayerList_Leave(w);
                 w[0xF] = 6;
             }
@@ -55,11 +58,11 @@ void dispatch_joined_room_modes(u8 *w) {
 }
 #else
 /* Runs the screen the front end's second byte names: 0 the room's own steps, 1 the member page, 2 the user search, 3
-   the mailbox and 6 or 7 the two prompt screens; File 2 adds the player list (10). Does nothing while func_00542890
+   the mailbox and 6 or 7 the two prompt screens; File 2 adds the player list (10). Does nothing while FrontEnd_HandleRequests
    says so.
    File 1 only. */
 void dispatch_joined_room_modes(u8 *w) {
-    if (func_00542890(w) == 0) {
+    if (FrontEnd_HandleRequests(w) == 0) {
         switch (*(s8 *)(w + 1)) {
         case 0:
             lobby_substate_dispatch(w);
@@ -189,7 +192,7 @@ void handle_room_user_count_answer();
 void func_005B3DB0();
 void handle_match_entry_answer();
 void handle_room_property_answer();
-void func_005B3FE0();
+void Room_TakeRulesAnswer();
 void cnLBS_Read_RoomName(u16, void (*)());
 void cnLBS_Read_RoomJoinInfo(u16, void (*)());
 void LobbyReq_Level2Name(u16, void (*)());
@@ -203,7 +206,7 @@ void create_predefined_modal_text_callback();
    Both games. */
 void refresh_joined_room_directory(u8 *b) {
     s32 k;
-    NetSnapRoom *s;
+    OriginSnapRoom *s;
     s32 i;
     NetFrontWork *w = (NetFrontWork *)b;
     NetSnapList list;
@@ -242,7 +245,7 @@ void refresh_joined_room_directory(u8 *b) {
             w->step3++;
             start_request_timeout();
             w->awaitedRequest = BY_GAME(0x15, 0x16);
-            cnLBS_Read_RoomRuleAllocation(cnLbc_CheckInFloorOrder(2), func_005B3FE0);
+            cnLBS_Read_RoomRuleAllocation(cnLbc_CheckInFloorOrder(2), Room_TakeRulesAnswer);
         }
         break;
     case 4:
@@ -354,7 +357,7 @@ void service_room_ready_menu(u8 *obj) {
 }
 #endif
 
-void func_005B4060(void);
+void RoomPropertyOn_OnResult(void);
 
 /* Moves on and asks the server to enter the match (Lobby_AskMatchEntry with 1); the next step waits for the answer.
    Both games. */
@@ -364,7 +367,7 @@ void request_ready_action(u8 *o) {
     o[0x443] = 2;
     start_request_timeout();
     o[0x42B] = BY_GAME(0x16, 0x17);
-    Lobby_AskMatchEntry(1, func_005B4060);
+    Lobby_AskMatchEntry(1, RoomPropertyOn_OnResult);
 }
 
 /* Waits for the match entry answer, then moves on and clears the member page's cursors.
@@ -391,9 +394,9 @@ void cnLBS_MatchStart();
 #ifdef VERSION_F2
 void func_005AF620(NetFrontWork *);
 void func_005AF780(NetFrontWork *);
-void func_005B05D0(NetFrontWork *);
-void func_005AD3A0(NetFrontWork *);
-s32 RoomList_ShiftShown();
+void PlayRecord_FillPage(NetFrontWork *);
+void RoomListMenu_RunF2(NetFrontWork *);
+s32 MemberList_ShiftShown();
 void softkbd_try_open(void);
 
 /* The room's member screen: asks for the time left when told to, builds the room summary or its detail panels, lets the
@@ -418,8 +421,8 @@ void func_005B2040(NetFrontWork *w) {
         w->unk97E = 0;
         l->cur = w->unk448;
         w->countdown = 0xA;
-        func_005B05D0(w);
-        memcpy((void *)(D_003065F4[0] + 0xC9180), l->rec[l->cur].info, 0xD0);
+        PlayRecord_FillPage(w);
+        memcpy((void *)(gScreenWorkMem[0] + 0xC9180), l->rec[l->cur].info, 0xD0);
         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         break;
     case 1:
@@ -428,8 +431,8 @@ void func_005B2040(NetFrontWork *w) {
             w->step3++;
             w->unk450 = 1;
         }
-        func_005B05D0(w);
-        memcpy((void *)(D_003065F4[0] + 0xC9180), l->rec[l->cur].info, 0xD0);
+        PlayRecord_FillPage(w);
+        memcpy((void *)(gScreenWorkMem[0] + 0xC9180), l->rec[l->cur].info, 0xD0);
         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         break;
     case 2:
@@ -437,13 +440,13 @@ void func_005B2040(NetFrontWork *w) {
         if (w->step4 == 0) {
             softkbd_try_open();
             if (run_chat_line() == 0) {
-                func_005AD3A0(w);
+                RoomListMenu_RunF2(w);
             }
             break;
         }
-        if (RoomList_ShiftShown(w) != 0) {
+        if (MemberList_ShiftShown(w) != 0) {
             memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
-            memcpy((void *)(D_003065F4[0] + 0xC9180), l->rec[l->cur].info, 0xD0);
+            memcpy((void *)(gScreenWorkMem[0] + 0xC9180), l->rec[l->cur].info, 0xD0);
         } else if (input_pressed(0x80) != 0) {
             (*(s8 *)&w->unk97B)++;
             *(s8 *)&w->unk97B &= 3;
@@ -452,14 +455,14 @@ void func_005B2040(NetFrontWork *w) {
             (*(s8 *)&w->unk97B)--;
             *(s8 *)&w->unk97B &= 3;
             w->unk97E = 0;
-        } else if (D_0062EBAA[0] > 9) {
-            if (cursor_nav_byte((s8 *)&w->unk97E, (u8)(D_0062EBAA[0] - 9), 2) == 0) {
-                func_005AD3A0(w);
+        } else if (gMemberLineCount[0] > 9) {
+            if (cursor_nav_byte((s8 *)&w->unk97E, (u8)(gMemberLineCount[0] - 9), 2) == 0) {
+                RoomListMenu_RunF2(w);
             }
         } else {
-            func_005AD3A0(w);
+            RoomListMenu_RunF2(w);
         }
-        func_005B05D0(w);
+        PlayRecord_FillPage(w);
         break;
     case 3:
         w->countdown--;
@@ -519,7 +522,7 @@ void func_005B2040(NetFrontWork *w) {
             w->unk450 = 1;
         }
         func_005B5420(w);
-        memcpy((void *)(D_003065F4[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+        memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         break;
     case 2:
@@ -528,11 +531,11 @@ void func_005B2040(NetFrontWork *w) {
             if (run_chat_line() != 0 || open_chat_line_on_key() != 0) {
                 break;
             }
-            func_005B2380(w);
+            RoomListMenu_Run(w);
         } else {
-            if (func_005B39B0(w) != 0) {
+            if (MemberView_Step(w) != 0) {
                 memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
-                memcpy((void *)(D_003065F4[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
             } else if (input_pressed(0x80) != 0) {
                 (*(s8 *)&w->unk97B)++;
                 *(s8 *)&w->unk97B &= 3;
@@ -541,12 +544,12 @@ void func_005B2040(NetFrontWork *w) {
                 (*(s8 *)&w->unk97B)--;
                 *(s8 *)&w->unk97B &= 3;
                 w->unk97E = 0;
-            } else if (D_0062EBAA[0] > 9) {
-                if (cursor_nav_byte((s8 *)&w->unk97E, (u8)(D_0062EBAA[0] - 9), 2) == 0) {
-                    func_005B2380(w);
+            } else if (gMemberLineCount[0] > 9) {
+                if (cursor_nav_byte((s8 *)&w->unk97E, (u8)(gMemberLineCount[0] - 9), 2) == 0) {
+                    RoomListMenu_Run(w);
                 }
             } else {
-                func_005B2380(w);
+                RoomListMenu_Run(w);
             }
             func_005B5420(w);
         }
@@ -578,7 +581,7 @@ void func_005B2040(NetFrontWork *w) {
 }
 #endif
 
-void func_005B40E0();
+void RoomPropertyOff_OnResult();
 void enter_room_leave_flow(s8 *, s32);
 
 /* Cancels the match entry: asks the server (Lobby_AskMatchEntry with 0), waits for the answer, then after 10 frames
@@ -590,7 +593,7 @@ void func_005B2660(s8 *w) {
         w[0x10]++;
         start_request_timeout();
         w[0x42B] = BY_GAME(0x17, 0x18);
-        Lobby_AskMatchEntry(0, func_005B40E0);
+        Lobby_AskMatchEntry(0, RoomPropertyOff_OnResult);
         break;
     case 1:
         wait_request_or_leave();
@@ -609,9 +612,9 @@ void func_005B2660(s8 *w) {
     }
 }
 
-void func_005B4150();
+void Room_TakeLeaveAnswer();
 
-/* Shows the server's message for 76 frames, then asks to leave (func_0055B020) and waits for the answer.
+/* Shows the server's message for 76 frames, then asks to leave (Room_RequestLeave) and waits for the answer.
    Both games. */
 void func_005B2730(s8 *w) {
     switch (w[0x10]) {
@@ -631,7 +634,7 @@ void func_005B2730(s8 *w) {
         start_request_timeout();
         w[0x42B] = BY_GAME(0x18, 0x19);
         NET_ROOMS_STEP(w);
-        func_0055B020(func_005B4150);
+        Room_RequestLeave(Room_TakeLeaveAnswer);
         break;
     case 3:
         wait_request_or_leave();
@@ -690,14 +693,14 @@ void cnLBS_Read_TimingValue(void (*)());
 /* Asks the server for its timing value (cnLBS_Read_TimingValue) and clears the player records, then waits for the
    answer.
    Both games. */
-void func_005B2AD0(s8 *w) {
+void Room_RequestTiming(s8 *w) {
     switch (w[0xF]) {
     case 0:
         start_request_timeout();
         w[0x42B] = BY_GAME(0x20, 0x21);
         cnLBS_Read_TimingValue(handle_timing_value_answer);
         w[0xF]++;
-        memset((u8 *)(D_003065F4[0] + BY_GAME(0xD8588, 0xC3048)), 0, sizeof(u8[0x2080]));
+        memset((u8 *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048)), 0, sizeof(u8[0x2080]));
         break;
     case 1:
         wait_request_or_leave();
@@ -706,12 +709,12 @@ void func_005B2AD0(s8 *w) {
 }
 
 void func_00822DC0(void *);
-void func_005B4D60();
+void RoomDetail_Build();
 
 /* Finds our own entry among the four members, fills our player record with our name and match data, and goes on to the
    next step.
    Both games. */
-void func_005B2C10(NetFrontWork *w) {
+void Room_FillOwnRecord(NetFrontWork *w) {
     NetListedView *l = (NetListedView *)w;
     NetPlayerRec *p;
     s32 i;
@@ -727,7 +730,7 @@ void func_005B2C10(NetFrontWork *w) {
         }
     }
     l->unk448 = l->cur;
-    p = (NetPlayerRec *)(D_003065F4[0] + BY_GAME(0xD8588, 0xC3048));
+    p = (NetPlayerRec *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
     p += l->cur;
     memset(p, 0, sizeof(NetPlayerRec));
     strcpy(p->name, l->rec[l->cur].name);
@@ -736,14 +739,14 @@ void func_005B2C10(NetFrontWork *w) {
     p->unk1 = 4;
     p->unk3 = 1;
     w->step++;
-    memcpy((void *)(D_003065F4[0] + BY_GAME(0xDA608, 0xC50C8)), p, sizeof(NetPlayerRec));
-    memcpy((void *)(D_003065F4[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDA608, 0xC50C8)), p, sizeof(NetPlayerRec));
+    memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
     memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
     fade_screen_in(0, 1);
-    func_005B4D60(w);
+    RoomDetail_Build(w);
 }
 
-void func_0055C7C0(u16, u16 *);
+void Room_GetRestTime(u16, u16 *);
 
 /* Answer to the time left request: unless the front end has changed screen, fetches the time left for the floor on
    success or clears it on failure.
@@ -754,24 +757,24 @@ void func_005B3DB0(NET_RES(res)) {
         s32 id = gLobbyFloor[0];
 
         if (res.val == 0) {
-            func_0055C7C0(id, (u16 *)D_0062EB80);
+            Room_GetRestTime(id, (u16 *)gRoomRestTime);
         } else {
-            D_0062EB80[0] = 0;
+            gRoomRestTime[0] = 0;
         }
     }
 }
 
 typedef struct CNET_RES { s8 val; s8 id; u8 _pad02[6]; } CNET_RES;
-void func_0055EC90(void *);
+void Cnet_GetAnnexPlayerCount(void *);
 
 /* Answer to a request: unless the front end is on screen 6, keeps the result on success and clears it on failure.
    Both games. */
-void func_005B4390(CNET_RES res) {
+void AnnexCount_OnResult(CNET_RES res) {
     if (gNetFront[0] != 6) {
         if (res.val == 0) {
-            func_0055EC90(D_006294A2);
+            Cnet_GetAnnexPlayerCount(gAnnexPlayerCount);
         } else {
-            D_006294A2[0] = 0;
+            gAnnexPlayerCount[0] = 0;
         }
     }
 }
@@ -811,13 +814,13 @@ void func_005B6670();
 
 #ifdef VERSION_F2
 /* File 2's menu has no room picture, and adds the chat lines. */
-void func_005B01C0();
+void RoomDetail_DrawText();
 void RoomIcon_SetLabel();
-void chatlog_spawn_line_objs(s32);
+void ChatLog_SpawnLineObjs(s32);
 /* Builds the widgets of the joined room's menu page: its frame, cursors and member lines; File 2 has no room picture
    and adds the chat lines.
    File 2 only. */
-void func_005B4D60(NetFrontWork *w) {
+void RoomDetail_Build(NetFrontWork *w) {
     NetListedView *l = (NetListedView *)w;
     NetWidget *o;
 
@@ -833,7 +836,7 @@ void func_005B4D60(NetFrontWork *w) {
     o->pic = 0x8A;
     o->unk30 = 1;
     o->channel = 0;
-    o->task = (void *)func_005B01C0;
+    o->task = (void *)RoomDetail_DrawText;
     o = (NetWidget *)allocate_first_free_overlay_callback();
     if (o == NULL) {
         return;
@@ -841,7 +844,7 @@ void func_005B4D60(NetFrontWork *w) {
     o->inUse = 1;
     o->drawn = 1;
     o->pic = 0x8A;
-    func_0054F080(0xC, 3, &l->choice);
+    Caption_Spawn(0xC, 3, &l->choice);
     l->choice = 0;
     spawn_menu_widgets_from_table(0x1B, 0, (u8 *)&l->choice, 3);
     o = (NetWidget *)allocate_first_free_overlay_callback();
@@ -853,7 +856,7 @@ void func_005B4D60(NetFrontWork *w) {
     o->pic = 0x37;
     o->unk30 = 0;
     o->unk34 = -0x1A;
-    o->task = (void *)func_005B5330;
+    o->task = (void *)Widget_PickPicture;
     o->unk3 = 1;
     o = (NetWidget *)allocate_first_free_overlay_callback();
     if (o == NULL) {
@@ -874,14 +877,14 @@ void func_005B4D60(NetFrontWork *w) {
     o->unk30 = 0;
     o->channel = 0;
     o->task = (void *)RoomIcon_SetLabel;
-    chatlog_spawn_line_objs(1);
+    ChatLog_SpawnLineObjs(1);
     enable_special_black_overlay_pass();
 }
 #else
 /* Builds the widgets of the joined room's menu page: its frame, cursors and member lines; File 2 has no room picture
    and adds the chat lines.
    File 1 only. */
-void func_005B4D60(NetFrontWork *w) {
+void RoomDetail_Build(NetFrontWork *w) {
     NetListedView *l = (NetListedView *)w;
     NetWidget *o;
 
@@ -914,7 +917,7 @@ void func_005B4D60(NetFrontWork *w) {
     o->inUse = 1;
     o->drawn = 1;
     o->pic = 0x81;
-    func_0054F080(0xC, 3, &l->choice);
+    Caption_Spawn(0xC, 3, &l->choice);
     l->choice = 0;
     spawn_menu_widgets_from_table(0x1B, 0, (u8 *)&l->choice, 3);
     o = (NetWidget *)allocate_first_free_overlay_callback();
@@ -926,7 +929,7 @@ void func_005B4D60(NetFrontWork *w) {
     o->pic = 0x35;
     o->unk30 = 0;
     o->unk34 = -0x1A;
-    o->task = (void *)func_005B5330;
+    o->task = (void *)Widget_PickPicture;
     o->unk3 = 1;
     o = (NetWidget *)allocate_first_free_overlay_callback();
     if (o == NULL) {
@@ -945,8 +948,8 @@ void func_005B4D60(NetFrontWork *w) {
 
 /* Picks the picture of the widget from four, by its kind and by one global flag.
    Both games. */
-void func_005B5330(u8 *o) {
-    if (D_0062E777[0] != 0) {
+void Widget_PickPicture(u8 *o) {
+    if (gChatFocus[0] != 0) {
         if (((s8 *)o)[3] == 0) {
             *(s16 *)(o + 0x22) = BY_GAME(0x36, 0x38);
         } else {
@@ -983,7 +986,7 @@ u8 *emit_display_list_line(u8 *o, s16 kind, char *s) {
     if ((char *)(o + 2) != s) {
         strcpy((char *)(o + 2), s);
     }
-    D_0062EBAA[0]++;
+    gMemberLineCount[0]++;
     return o + 0x80;
 }
 
@@ -1001,9 +1004,9 @@ void draw_scrolling_name_list(void) {
     s32 i;
 
     ui_draw_set_size(0x12);
-    row = (NetNameRow *)(D_003065F4[0] + BY_GAME(0xDC688, 0xC7148));
+    row = (NetNameRow *)(gScreenWorkMem[0] + BY_GAME(0xDC688, 0xC7148));
     row += D_0062EBAE[0];
-    count = D_0062EBAA[0];
+    count = gMemberLineCount[0];
     if (count > 9) {
         count = 9;
     }
@@ -1366,8 +1369,8 @@ void func_005B6670(u8 *w) {
 
 /* Appends a received chunk to the slot with this name, starting the slot's state by whether more follows.
    Both games. */
-void func_005B30A0(u8 *msg) {
-    u8 *row = (u8 *)(D_003065F4[0] + BY_GAME(0xD8588, 0xC3048));
+void Chat_AppendChunk(u8 *msg) {
+    u8 *row = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD8588, 0xC3048));
     s32 i = 0;
     s32 found = -1;
     u8 *body;
@@ -1409,7 +1412,7 @@ void draw_room_time_or_short_time_warning(s8 *w) {
         w[1] = 0;
         w[4]++;
     case 1:
-        time = D_0062EB80[0];
+        time = gRoomRestTime[0];
         minutes = time / 60;
         if (minutes > 99) {
             minutes = 99;
@@ -1417,10 +1420,10 @@ void draw_room_time_or_short_time_warning(s8 *w) {
         sprintf(text, D_005FA5D0, minutes, time % 60);
         ui_draw_set_color(0);
         ui_draw_set_size(0x10);
-        if (D_0062EB80[0] > 10) {
+        if (gRoomRestTime[0] > 10) {
             draw_lobby_text(0x1E8, 0x20, 1, text);
             draw_lobby_text(0x1B8, 0x20, 1, *D_005DE2D4[0]);
-        } else if (D_0062EB80[0] <= 10 && D_0062EB80[0] != 0) {
+        } else if (gRoomRestTime[0] <= 10 && gRoomRestTime[0] != 0) {
             draw_lobby_text(US_F1(0x1A0, 0x1B8), 0x20, 1, *D_005DE2D0[0]);
         }
         break;

@@ -1,4 +1,5 @@
 /* BOTH GAMES | online > lobby > rooms and floors > room_list_and_entry_widgets.c */
+#include "netwk_arealist.h"
 /* NETWK.BIN: the widgets of the room list and of the room entry dialog. */
 #include "common.h"
 #include "menu_ver.h"
@@ -8,20 +9,21 @@
 #include "netwk_widget.h"
 #include "netwk_ver.h"
 #include "netwk_lobby_screens.h"
+#include "room_list_and_entry_widgets_decls.h"
+#include "netwk_ext_decls.h"
 
-void draw_room_browser_rows_status_details_and_selection_highlight();
 void update_room_scenario_icon();
-void roomlist_row_marker_widget_cb();
+void RoomList_RowMarkerWidgetCb();
 
 /* The five-row room list's widgets: the frame, then for each row its three texts, its marker and its cursor
    (update_room_scenario_icon); the page's table widgets last. Gives up when the widgets run out.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void alloc_room_browser_rows(void) {
     NetWidget *o;
     s32 i;
 
     clear_overlay_callback_pool();
-    D_0062E66D[0] = -1;
+    gModalCloseId[0] = -1;
     o = (NetWidget *)allocate_first_free_overlay_callback();
     if (o == NULL) {
         return;
@@ -38,7 +40,7 @@ void alloc_room_browser_rows(void) {
         o->inUse = 1;
         o->drawn = 0;
         o->pic = BY_GAME(0x45, 0x49);
-        o->task = (void *)draw_room_browser_rows_status_details_and_selection_highlight;
+        o->task = (void *)RoomList_DrawRow;
         o->unk3 = i;
         o->channel = 2;
         o = (NetWidget *)allocate_first_free_overlay_callback();
@@ -48,7 +50,7 @@ void alloc_room_browser_rows(void) {
         o->inUse = 1;
         o->drawn = 0;
         o->pic = BY_GAME(0x43, 0x47);
-        o->task = (void *)draw_room_browser_rows_status_details_and_selection_highlight;
+        o->task = (void *)RoomList_DrawRow;
         o->unk3 = i;
         o = (NetWidget *)allocate_first_free_overlay_callback();
         if (o == NULL) {
@@ -57,7 +59,7 @@ void alloc_room_browser_rows(void) {
         o->inUse = 1;
         o->drawn = 0;
         o->pic = BY_GAME(0x44, 0x48);
-        o->task = (void *)draw_room_browser_rows_status_details_and_selection_highlight;
+        o->task = (void *)RoomList_DrawRow;
         o->unk3 = i;
         o->channel = 1;
         o->colour = 0xFF804000;
@@ -70,7 +72,7 @@ void alloc_room_browser_rows(void) {
         o->inUse = 1;
         o->drawn = 1;
         o->pic = BY_GAME(0x5F, 0x63);
-        o->task = (void *)roomlist_row_marker_widget_cb;
+        o->task = (void *)RoomList_RowMarkerWidgetCb;
         o->unk3 = i;
         o->unk30 = 1;
         o = (NetWidget *)allocate_first_free_overlay_callback();
@@ -89,9 +91,137 @@ void alloc_room_browser_rows(void) {
     enable_special_black_overlay_pass();
 }
 
+#pragma push
+#pragma optimization_level 4 /* match: File 2 reads each member of the row's entry at the table's own address */
+/* One row of the area list (channel 0), or its highlight (channel 1). The row shows the area's state, its players
+   ("%d/%d" from state 3 up, else "-/-"), its number, a mark for attribute bit 16 or 17 and its name; from state 3
+   up (File 1: at state 3) and with a mark, also the name of the profile record in the attribute's low byte. Row 0
+   draws the page's heading lines as well, and File 1 writes "AREA nn" after the last of them. The widget shows
+   only on the cursor's row (channel 2: on every other row).
+   File 1 JP/US + File 2 only. */
+void RoomList_DrawRow(NetWidget *w) {
+    char buf[128];
+    NetListLine *line;
+    NetFrontWork *f;
+#ifndef VERSION_F2
+    s32 length; /* match: declared here, the floor count and the width take the original's registers */
+#endif
+    NetListLine *page;
+    s32 k;
+    s32 channel;
+#ifndef VERSION_F2
+    s32 count;
+    s32 width;
+#endif
+
+    switch (w->step) {
+    case 0:
+        w->step++;
+        w->x = 0x28;
+        w->y = BY_GAME(D_005E97E8, D_005E8238)[w->unk3];
+        break;
+    case 1:
+        f = (NetFrontWork *)gNetFront;
+        if (w->channel != 2) {
+            if (f->unk445 == w->unk3) {
+                w->drawn = 1;
+            } else {
+                w->drawn = 0;
+            }
+        } else if (w->channel == 2) {
+            if (f->unk445 == w->unk3) {
+                w->drawn = 0;
+            } else {
+                w->drawn = 1;
+            }
+        } else {
+            w->drawn = 1;
+        }
+        channel = w->channel;
+        if (channel == 0) {
+            k = (s8)(f->unk444 + w->unk3);
+            page = BY_GAME(D_005DDFC8, D_005DC708)[0];
+            line = &page[PlazaInfo[k].status];
+            ui_draw_set_size(line->size);
+            ui_draw_set_color((s8)line->unk2);
+            draw_lobby_text(line->x, line->y + w->unk3 * 0x38, line->align, line->text);
+            line = &page[14];
+            if (PlazaInfo[k].status >= 3) {
+                sprintf(buf, BY_GAME(D_005FA4A0, f2_D_005F8F40), PlazaInfo[k].joined,
+                        PlazaInfo[k].ri[0], line->text);
+            } else {
+                sprintf(buf, BY_GAME(D_005FA4A8, f2_D_005F8F48), line->text);
+            }
+            draw_lobby_text(line->x, line->y + w->unk3 * 0x38, line->align, buf);
+            line = &page[10];
+            ui_draw_set_size(line->size);
+            ui_draw_set_color((s8)line->unk2);
+            sprintf(buf, BY_GAME(D_005FA4B0, f2_D_005F8F50), PlazaInfo[k].number);
+            draw_lobby_text(line->x, line->y + w->unk3 * 0x38, line->align, buf);
+            line = &page[11];
+            ui_draw_set_size(line->size);
+            if (PlazaInfo[k].prop & 0x10000) {
+                ui_draw_set_color(0x16);
+                draw_lobby_text(line->x, line->y + w->unk3 * 0x38, line->align, BY_GAME(D_005DE2F0, D_005DCE90)[0][0]);
+            } else if (PlazaInfo[k].prop & 0x20000) {
+                ui_draw_set_color(0x15);
+                draw_lobby_text(line->x, line->y + w->unk3 * 0x38, line->align, BY_GAME(D_005DE2F4, D_005DCE94)[0][0]);
+            }
+            if (f->unk445 == w->unk3) {
+                ui_draw_set_color(0xF);
+            } else {
+                ui_draw_set_color(0);
+            }
+            line = &page[13];
+            ui_draw_set_size(line->size);
+            sprintf(buf, D_005FA4B8, PlazaInfo[k].name);
+            draw_lobby_text(line->x, line->y + w->unk3 * 0x38, line->align, buf);
+            if (BY_GAME(PlazaInfo[k].status == 3, PlazaInfo[k].status >= 3)) {
+                line = &page[12];
+                if ((PlazaInfo[k].prop & 0x10000) || (PlazaInfo[k].prop & 0x20000)) {
+                    ui_draw_set_size(line->size);
+                    sprintf(buf, D_005FA4B8, resolve_profile_record_name((s8)PlazaInfo[k].prop));
+                    draw_lobby_text(line->x, line->y + w->unk3 * 0x38, line->align, buf);
+                }
+            }
+            if (w->unk3 == 0) {
+                for (line = &page[15];; line++) {
+                    ui_draw_set_size(line->size);
+                    ui_draw_set_color((s8)line->unk2);
+                    draw_lobby_text(line->x, line->y, line->align, line->text);
+                    if ((s8)line->unk0 != 0) {
+                        break;
+                    }
+                }
+#ifndef VERSION_F2
+                count = cnLbc_CheckInFloorOrder(1);
+                length = strlen(line->text) + 8;
+                width = line->size / 2 * length;
+                sprintf(buf, D_005FA4C0, count);
+                draw_lobby_text(line->x + width, line->y, line->align, buf);
+#endif
+            }
+        } else if ((channel & 0xFF) == 1) {
+            if ((s8)w->drawn == 0) {
+                w->fade = 0;
+            }
+            w->unk42 = 0;
+            w->unk44 = 0x40;
+            w->unk46 = 0x40;
+            w->fade = w->fade - w->fadeSpeed;
+            w->fade &= 0x3F;
+        }
+        break;
+    case 2:
+        release_overlay_callback_record(w);
+        break;
+    }
+}
+#pragma pop
+
 /* The small picture beside a room's name in the five-row list, chosen by the room's scenario bits; shown while the
    room is open (state 3, or 3 and above in File 2) and the pad hint is on.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void update_room_scenario_icon(NetWidget *w) {
     NetFrontWork *f = (NetFrontWork *)gNetFront;
     s32 *attr;
@@ -104,11 +234,7 @@ void update_room_scenario_icon(NetWidget *w) {
         w->unk30 = 0;
     case 1:
         k = (s8)(f->unk444 + w->unk3);
-#ifdef VERSION_F2
-        if (D_0062960E[k].unk0 >= 3) {
-#else
-        if (D_0062960E[k].unk0 == 3) {
-#endif
+        if (BY_GAME(D_0062960E[k].unk0 == 3, D_0062960E[k].unk0 >= 3)) {
             if (read_profile_signed_mode_byte() != 0) {
                 w->drawn = 1;
             } else {
@@ -125,10 +251,11 @@ void update_room_scenario_icon(NetWidget *w) {
     }
 }
 
-/* roomlist_row_marker_widget_cb: room list row marker widget callback.
+/* RoomList_RowMarkerWidgetCb: room list, row marker widget callback.
+   RoomList_RowMarkerWidgetCb: room list row marker widget callback.
    Shows a row's marker when that row of the room list has its flag set, at the row's place.
-   Both games. */
-void roomlist_row_marker_widget_cb(s8 *w) {
+   File 1 JP/US + File 2 only. */
+void RoomList_RowMarkerWidgetCb(s8 *w) {
     switch (w[4]) {
     case 0:
         w[4]++;
@@ -148,19 +275,15 @@ void roomlist_row_marker_widget_cb(s8 *w) {
 }
 
 void cnLBS_Get_AllocationProgressCount(s32 *);
-void create_progress_overlay(s32);
-void progress_gauge_advance(void);
-void progress_gauge_dismiss(void);
-void func_0055A630(u16 *);
-void cnLBS_Read_PlazaName(u16, u8 *);
+void cnLBS_Get_RoomStatus(u16, u8 *);
 void Lobby_ReadRoomJoinedUsers(u16, u8 *);
 void Lobby_ReadRoomName(u16, u8 *);
 void cnLBS_Get_RoomJoinInfo(u16, u16 *, u16 *, u16 *, u16 *, u16 *);
-void cnLBS_Get_LobbyStatus(u16, u8 *);
+void cnLBS_Get_RoomPasswordInfo(u16, u8 *);
 
 /* The plaza list's answer (cnLBS_Read_RoomAllocation): while it runs (val 2), moves the progress gauge; done
    (val 0), reads every plaza's entry into PlazaInfo; else keeps the server's message.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void consume_room_browse_results(NET_RES(res)) {
     NET_RES_TAKE(res)
     s8 sub = res.unk1[0];
@@ -182,17 +305,17 @@ void consume_room_browse_results(NET_RES(res)) {
         } else if (res.val == 0) {
             s32 i;
 
-            func_0055A630((u16 *)D_0062DCC2);
+            Cnet_GetRoomCount((u16 *)D_0062DCC2);
             for (i = 0; i < *(u16 *)D_0062DCC2; i++) {
                 NetPlazaInfo *p = &((NetPlazaInfo *)PlazaInfo)[i];
 
-                p->unk0 = i + 1;
-                cnLBS_Read_PlazaName(i + 1, &p->unkE);
-                Lobby_ReadRoomJoinedUsers(i + 1, (u8 *)&p->unk2);
-                Lobby_ReadRoomName(i + 1, p->unk18);
-                cnLBS_Get_RoomJoinInfo(i + 1, &p->unk4, &p->unk6, &p->unk8, &p->unkA, &p->unkC);
-                cnLBS_Get_LobbyStatus(i + 1, &p->unkF);
-                cnLBS_Get_RoomProperty(i + 1, &p->unk14);
+                p->number = i + 1;
+                cnLBS_Get_RoomStatus(i + 1, &p->status);
+                Lobby_ReadRoomJoinedUsers(i + 1, (u8 *)&p->joined);
+                Lobby_ReadRoomName(i + 1, p->name);
+                cnLBS_Get_RoomJoinInfo(i + 1, &p->ri[0], &p->ri[1], &p->ri[2], &p->ri[3], &p->ri[4]);
+                cnLBS_Get_RoomPasswordInfo(i + 1, &p->pwinfo);
+                cnLBS_Get_RoomProperty(i + 1, &p->prop);
             }
             gNetFrontAwaitedRequest[0] = 0;
             gNetFrontStep2[0] = 0;
@@ -209,18 +332,17 @@ void consume_room_browse_results(NET_RES(res)) {
 }
 
 void place_room_config_field_frames();
-void animate_pulsing_arrows_beside_active_room_configuration_value();
 
 /* Builds the room entry dialog's widgets for a page kind from 0 to 3: the frames and pulsing arrows of its entry
    fields, or for kind 3 the three buttons; then the kind's widget table and its header.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void spawn_room_entry_widgets(s32 kind) {
     s8 k;
     NetWidget *o;
     WidgetDef *d;
     s32 j;
 
-    D_0062E66D[0] = -1;
+    gModalCloseId[0] = -1;
     clear_overlay_callback_pool();
     k = kind;
     switch (k) {
@@ -246,7 +368,7 @@ void spawn_room_entry_widgets(s32 kind) {
             o->channel = j;
             o->unk3 = 1;
             o->pic = j + BY_GAME(0xC4, 0xD9);
-            o->task = (void *)animate_pulsing_arrows_beside_active_room_configuration_value;
+            o->task = (void *)RoomEntry_PulseArrows;
         }
         goto last;
     case 2:
@@ -268,7 +390,7 @@ void spawn_room_entry_widgets(s32 kind) {
             o->channel = j;
             o->unk3 = 0;
             o->pic = j + BY_GAME(0xC4, 0xD9);
-            o->task = (void *)animate_pulsing_arrows_beside_active_room_configuration_value;
+            o->task = (void *)RoomEntry_PulseArrows;
         }
     last:
         o = (NetWidget *)allocate_first_free_overlay_callback();
@@ -314,17 +436,15 @@ void spawn_room_entry_widgets(s32 kind) {
 }
 
 /* Shows the widget and resets its two slide values.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void show_widget_and_reset_slide(u8 *o) {
     o[1] = 1;
     *(s32 *)(o + 0x30) = 0;
     *(s32 *)(o + 0x34) = -0x1A;
 }
 
-s32 read_profile_record_byte_one_when_valid(s8);
-
 /* Places a small picture after the chosen name on the room settings page; hidden when no name is chosen.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void place_scenario_icon_in_config(s8 *w) {
     char *s;
 
@@ -341,7 +461,8 @@ void place_scenario_icon_in_config(s8 *w) {
         if ((s = resolve_profile_record_name(*(s8 *)gLobbyDialogGrow)) != 0) {
             *(s16 *)(w + 0x26) = strlen(s) * 10 + 0x84;
             *(s16 *)(w + 0x28) = 0x6C;
-            *(s16 *)(w + 0x22) = (s8)read_profile_record_byte_one_when_valid(*(s8 *)gLobbyDialogGrow) + BY_GAME(0x5F, 0x63);
+            *(s16 *)(w + 0x22) = (s8)read_profile_record_byte_one_when_valid(*(s8 *)gLobbyDialogGrow)
+                    + BY_GAME(0x5F, 0x63);
         } else {
             w[1] = 0;
         }
@@ -351,16 +472,16 @@ void place_scenario_icon_in_config(s8 *w) {
 
 /* Draws the room entry dialog's page: the room name and password (with blanks while empty), the rule and each choice
    for the rooms found, the chosen character and the search button, lighting the field the cursor is on.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void draw_room_entry_page(s8 *w) {
-    char buf[0x80];
+    char buf[128];
     char *s;
     char *name;
     s32 n;
     s32 j;
     s32 cnt;
     s32 y;
-    NetFoundRoom *r;
+    NetAreaList *r;
     s32 i;
     s32 len;
     s32 k;
@@ -381,7 +502,7 @@ void draw_room_entry_page(s8 *w) {
     draw_lobby_text(0x48, 0x3C, 0, D_005DE250[0][0]);
     draw_lobby_text(0x130, 0x3C, 0, D_005DE254[0][0]);
     ui_draw_set_size(0x12);
-    if (gNetAreaList[0] == 1) {
+    if (*(u8 *)gNetAreaList == 1) {
         ui_draw_set_color(0);
         draw_lobby_text(0x48, 0x56, 0, D_005DE1E4[0][0]);
         if (*(s8 *)D_0062EB07 == 0) {
@@ -440,8 +561,8 @@ void draw_room_entry_page(s8 *w) {
     for (k = 0; k < cnt; k++, j++) {
         memset(buf, 0, 0x80);
         ui_draw_set_color(0);
-        r = (NetFoundRoom *)(gNetAreaList + j * 0x14A8);
-        if (r->unk98 != 1) {
+        r = &gNetAreaList[j];
+        if (r->enabled != 1) {
             ui_draw_set_color(2);
         }
         strcpy(buf, r->name);
@@ -453,7 +574,7 @@ void draw_room_entry_page(s8 *w) {
         } else {
             ui_draw_set_color(0);
         }
-        strcpy(buf, r->member[r->unk9A]);
+        strcpy(buf, r->member[r->cur]);
         strlen(buf);
         draw_lobby_text(0x130, y, 0, buf);
     }
@@ -506,7 +627,7 @@ void draw_room_entry_page(s8 *w) {
 
 /* The room entry dialog's frames (kind 0: the questions; 2: the texts), lit ones
    cycling their colour; 1: the chosen scenario's picture.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void place_room_config_field_frames(NetWidget *w) {
     s32 n;
     s32 step = w->channel;
@@ -563,10 +684,83 @@ void place_room_config_field_frames(NetWidget *w) {
 typedef struct { u8 unk0[0xC8]; s16 unkC8; s16 unkCA; u8 unkCC[0x3A8 - 0xCC]; } NetRoom3A8;
 typedef struct { u8 unk0[BY_GAME(0x2C40, 0x2E88)]; NetRoom3A8 rooms[8]; } NetRoomView;
 
+/* The two arrows beside the room entry dialog's current line, fading in and out. On the questions the right arrow
+   sits just past the line's text; a line with nothing to choose hides both. On the buttons below they show for the
+   first button only.
+   File 1 JP/US + File 2 only. */
+void RoomEntry_PulseArrows(NetWidget *w) {
+    s16 width;
+    s32 line;
+    char *name;
+    f32 wave;
+
+    switch (w->step) {
+    case 0:
+        w->step++;
+        w->unk8 = 0x14;
+        w->unk9 = 0;
+        *(s8 *)&w->unkA = -1;
+        w->fadeSpeed = 0;
+        w->colour = -1;
+        w->flags |= 0x80;
+        if (w->channel == 0) {
+            w->x = 0x110;
+        }
+    case 1:
+        if (*(s8 *)D_0062EB7E != 0) {
+            line = *(s8 *)D_0062EB07;
+            if (line == 8) {
+                if (D_0062E74E[0] > 1) {
+                    w->drawn = 1;
+                    if ((name = resolve_profile_record_name(*(s8 *)gLobbyDialogGrow)) != NULL) {
+                        width = (s8)strlen(name) * 9 + BY_GAME(0x10, 0);
+                    } else {
+                        w->drawn = 0;
+                    }
+                } else {
+                    w->drawn = 0;
+                }
+            } else if (line == 9) {
+                width = 0x6C;
+                w->drawn = 1;
+            } else if ((u32)line <= 1 || line == 0xA || (line >= 2 && gNetAreaList[line - 2].enabled == 0)) {
+                w->drawn = 0;
+            } else {
+                width = (s8)strlen(gNetAreaList[line - 2].member[(s8)gNetAreaList[line - 2].cur]) * 9;
+                w->drawn = 1;
+            }
+            if (w->channel != 0) {
+                w->x = width + 0x140;
+            }
+            w->y = D_005E9AB0[*(s8 *)D_0062EB07];
+        } else {
+            if (*(s8 *)D_0062EB08 == 0) {
+                w->drawn = 1;
+            } else {
+                w->drawn = 0;
+            }
+            if (w->channel != 0) {
+                w->x = 0x1E8;
+            }
+            w->y = D_005E9AB0[*(s8 *)D_0062EB08 + 9];
+        }
+        *(u16 *)&w->fadeSpeed += 0x400;
+        *(u16 *)&w->fadeSpeed &= 0x7FFF;
+        if (w->unk9 != 0) {
+            w->fadeSpeed = 0x4000;
+            w->unk9 = 0;
+        }
+        wave = flSin(kTwoPi * (s32)*(u16 *)&w->fadeSpeed / 65536.0f);
+        w->colour &= 0xFFFFFF;
+        w->colour |= (u32)(255.0f * wave) << 24;
+        break;
+    }
+}
+
 /* Shows the picture of the character a member picked (a fixed picture for an extra character), or hides it when the
    slot is empty.
-   Both games. */
-void func_005B0E70(u8 *o) {
+   File 1 JP/US + File 2 only. */
+void MemberIcon_Show(u8 *o) {
     NetRoom3A8 *r;
 
     if (D_00630E54[*(s8 *)(o + 3) * 0x3A8] == 0) {
@@ -582,8 +776,180 @@ void func_005B0E70(u8 *o) {
     }
 }
 
+/* The room summary's texts, by the widget's kind. Kind 0: the room's name, password (or the rule's name) and each
+   choice of the rooms found; kind 1: the members listed, each with id, name and scenario or character; both end
+   with the player's own name, chosen scenario or character and the button. Kind 3: the chosen character's name and
+   help text (File 1 as one tagged text, File 2 as a list of lines). A row's widget hides itself when its member is
+   not listed, and the list's ends when it has no room to show.
+   File 1 JP/US + File 2 only. */
+void RoomSummary_DrawTexts(s8 *w) {
+    char buf[128];
+    char *s;
+    char *name;
+#ifdef VERSION_F2
+    char **lines;
+    u16 top;
+#else
+    char *text;
+#endif
+    s32 n;
+    s32 y;
+    s32 i;
+    s32 cnt;
+    s32 k;
+    NetAreaList *r;
+    s32 j;
+    s32 y2;
+    NetListedView *rec;
+    NetMiniData *d;
+
+    if (w[4] == 0) {
+        switch ((u8)w[2]) {
+        case 1:
+            break;
+        case 0:
+            if (w[3] >= 2 && w[3] - 2 >= D_005FFF94[0]) {
+                release_overlay_callback_record();
+                return;
+            }
+            break;
+        }
+        w[4]++;
+        w[1] = 1;
+    }
+    if ((u8)w[2] == 1 && w[3] >= 0 && w[3] < 8) {
+        if (D_00630E54[w[3] * 0x3A8] == 0) {
+            w[1] = 0;
+        } else {
+            w[1] = 1;
+        }
+    }
+    if (w[3] >= 0) {
+        return;
+    }
+    if ((u8)w[2] == 3) {
+        if ((s = resolve_profile_record_name(*(s8 *)gLobbyDialogGrow)) != NULL) {
+            ui_draw_set_size(0x14);
+            ui_draw_set_color(0);
+            draw_lobby_text(0x64, 0x68, 0, s);
+        }
+#ifdef VERSION_F2
+        if ((lines = func_001C1A40(gLobbyDialogGrow[0])) != NULL) {
+            ui_draw_set_size(0x12);
+            ui_draw_set_color(0);
+            for (top = 0x94; *lines != NULL; lines++, top += 0x16) {
+                draw_lobby_text(0x5C, top, 0, *lines);
+            }
+        }
+#else
+        if ((text = resolve_profile_record_resource(*(s8 *)gLobbyDialogGrow)) != NULL) {
+            draw_tagged_text_sized(100.0f, 148.0f, 0.0f, 0.0f, 20.0f, (u8 *)text);
+        }
+#endif
+        return;
+    }
+    if ((u8)w[2] == 0) {
+        ui_draw_set_size(0x10);
+        ui_draw_set_color(0x15);
+        draw_lobby_text(0x48, 0x3C, 0, D_005DE254[0][0]);
+        draw_lobby_text(0x130, 0x3C, 0, D_005DE250[0][0]);
+        ui_draw_set_size(0x12);
+        ui_draw_set_color(0x14);
+        draw_lobby_text(0x48, 0x56, 0, D_005DE1E4[0][0]);
+        draw_lobby_text(0x130, 0x56, 0, (char *)D_005FFF52);
+        ui_draw_set_size(0x12);
+        draw_lobby_text(0x48, 0x72, 0, D_005DE1E8[0][0]);
+        if (*(s8 *)D_0062EB7E != 0 && D_005FFF42 != NULL) {
+            draw_lobby_text(0x130, 0x72, 0, (char *)D_005FFF42);
+        } else {
+            draw_lobby_text(0x130, 0x72, 0, D_005DE264[D_005FFF92[0]][0]);
+        }
+        for (k = 0, cnt = D_005FFF94[0], i = 0; i < cnt; i++, k++) {
+            memset(buf, 0, sizeof(buf));
+            r = &gNetAreaList[k];
+            y = (i + 2) * 0x1C + 0x56;
+            draw_lobby_text(0x48, y, 0, r->name);
+            draw_lobby_text(0x130, y, 0, r->member[r->cur]);
+        }
+    } else if ((u8)w[2] == 1) {
+        ui_draw_set_size(0x10);
+        ui_draw_set_color(0x15);
+        draw_lobby_text(0x48, 0x3C, 0, D_005DE258[0][0]);
+        draw_lobby_text(0x130, 0x3C, 0, D_005DE25C[0][0]);
+        draw_lobby_text(0x1D8, 0x3C, 0, D_005DE260[0][0]);
+        ui_draw_set_size(0x12);
+        for (i = 0, j = 0; i < 4; i++) {
+            /* match: the view moved on by i rooms (indexing rec[i] adds the array's offset too early) */
+            rec = (NetListedView *)(gNetFront + i * sizeof(NetRoomRec));
+            if (rec->rec[0].name[0] != 0) {
+                sprintf(buf, D_005FA4B8, rec->rec[0].unk288);
+                ui_draw_set_color(0x11);
+                y2 = j * 0x1C + 0x56;
+                draw_lobby_text(0x48, y2, 0, buf);
+                sprintf(buf, D_005FA4B8, rec->rec[0].name);
+                ui_draw_set_color(0x10);
+                draw_lobby_text(0x130, y2, 0, buf);
+                d = (NetMiniData *)rec->rec[0].info;
+                ui_draw_set_color(0);
+                if (d->kind == 0) {
+                    sprintf(buf, D_005FA508, get_scenario_name(d->id), D_005DE358[d->sub]);
+                    draw_lobby_text(0x1F8, y2, 0, buf);
+                } else {
+                    n = lookup_id_to_index(d->id);
+                    if (n >= 0) {
+                        if ((s = get_alternate_character_name(n)) != NULL) {
+                            draw_lobby_text(0x1F8, y2, 0, s);
+                        }
+                    }
+                }
+                j++;
+            }
+        }
+    }
+    ui_draw_set_size(0x12);
+    ui_draw_set_color(0x14);
+    draw_lobby_text(0x48, 0x136, 0, D_005FA4D8);
+    if ((s = resolve_profile_record_name(*(s8 *)gLobbyDialogGrow)) != NULL) {
+        draw_lobby_text(0x130, 0x136, 0, s);
+    }
+    ui_draw_set_size(0x12);
+    ui_draw_set_color(0);
+    draw_lobby_text(0x48, 0x152, 0, D_005FA4F0);
+    if (*(s8 *)D_0062EB08 == 0) {
+        ui_draw_set_color(0xF);
+    } else {
+        ui_draw_set_color(0);
+    }
+    if ((s8)D_0062E24A[D_0062E234[0]].kind == 0) {
+        if ((name = get_scenario_name(D_0062E24A[D_0062E234[0]].id)) != NULL) {
+            s8 t = D_0062E24A[D_0062E234[0]].sub;
+
+            if (t != 0) {
+                sprintf(buf, D_005FA508, name, D_005DE358[(s8)(s32)t]);
+                draw_lobby_text(0x148, 0x152, 0, buf);
+            } else {
+                draw_lobby_text(0x148, 0x152, 0, name);
+            }
+        }
+    } else {
+        n = lookup_id_to_index(D_0062E24A[D_0062E234[0]].id);
+        if (n >= 0) {
+            if ((s = get_alternate_character_name(n)) != NULL) {
+                draw_lobby_text(0x148, 0x152, 0, s);
+            }
+        }
+    }
+    ui_draw_set_size(0x12);
+    if (*(s8 *)D_0062EB08 == 1) {
+        ui_draw_set_color(0xF);
+    } else {
+        ui_draw_set_color(0);
+    }
+    draw_lobby_text(0x125, 0x16E, 0, D_005DE1F8[0][0]);
+}
+
 /* Places a small picture after the chosen name on the room summary page; hidden when no name is chosen.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void place_scenario_icon_in_summary(u8 *w) {
     char *s;
 
@@ -593,7 +959,8 @@ void place_scenario_icon_in_summary(u8 *w) {
             *(s16 *)(w + 0x26) = strlen(s) * 9 + 0x138;
             *(s16 *)(w + 0x28) = 0x136;
             w[1] = 1;
-            *(s16 *)(w + 0x22) = (s8)read_profile_record_byte_one_when_valid(*(s8 *)gLobbyDialogGrow) + BY_GAME(0x5F, 0x63);
+            *(s16 *)(w + 0x22) = (s8)read_profile_record_byte_one_when_valid(*(s8 *)gLobbyDialogGrow)
+                    + BY_GAME(0x5F, 0x63);
         } else {
             w[1] = 0;
         }
@@ -602,9 +969,10 @@ void place_scenario_icon_in_summary(u8 *w) {
     }
 }
 
+/* NOT USED BY FILE 2: its own is in online/lobby/rooms_and_floors/character_choice_f2.c. */
 /* Lists the characters a player can pick for a room: the eight characters, each followed by its unlocked costumes (up
    to two), then the unlocked extra characters.
-   File 1 only. */
+   File 1 JP/US only. */
 void CharChoice_Build(u8 *w) {
     NetListView *v = (NetListView *)w;
     s32 n = 0;
@@ -632,7 +1000,7 @@ void CharChoice_Build(u8 *w) {
         if (gSystemSave.unkC[i >> 5] & (1 << (i % 32))) {
             v->e[n].kind = 1;
             v->e[n].sub = 0;
-            v->e[n].id = D_00358F00[i].id + 1;
+            v->e[n].id = gNpcIdRecords[i].id + 1;
             n++;
         }
     }
@@ -640,16 +1008,16 @@ void CharChoice_Build(u8 *w) {
 }
 
 /* Returns the position of an id in the character table (ids are stored plus 1), or -1 when it is not listed.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 lookup_id_to_index(s32 id) {
     s32 i = 0;
 
     for (;;) {
-        if (D_00358F00[i].id == 999) {
+        if (gNpcIdRecords[i].id == 999) {
             i = -1;
             break;
         }
-        if (id - 1 == D_00358F00[i].id) {
+        if (id - 1 == gNpcIdRecords[i].id) {
             break;
         }
         i++;

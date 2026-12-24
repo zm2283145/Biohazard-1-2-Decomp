@@ -8,7 +8,7 @@
  * Arena_Free and Arena_Realloc use it): block records
  * {size, addr, next} kept in address order between a head and a tail record,
  * optionally guarded by one semaphore. The browser's page heap
- * (BrowserWork.heap) and the lobby's image heap (gImgHeap) are Arenas.
+ * (MH2's BrowserWork.heap) and the lobby's image heap (gImgHeap) are Arenas.
  * Not heap.h's Heap.
  */
 typedef struct ArenaBlk {

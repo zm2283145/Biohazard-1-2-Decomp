@@ -6,24 +6,12 @@
 #include "common.h"
 #include "capcom/browser.h"
 #include "netwk_browser.h"
+#include "collection_f2.h"
+#include "setting_up_the_lists_decls.h"
 
-#define gBrowserWork D_0023C08C       /* the browser's work area (NetBrowserWork) */
-
-/* The node arrays in the browser's work, as BrowserCache_Init points them out. */
-extern BrowserPageNode *D_0023C074;
-extern BrowserImgNode *D_0023C070;
-extern BrowserNode *D_0023C06C;
-extern u8 *D_0023C068;
-extern u8 *D_0023C064;
-extern BrowserNode *BcRoute_cur;     /* the history's current page */
-extern u8 BcCurrentPage[0x14];
-
-void *memset(void *, int, u32);
-void clear_browser_base_url_scratch_buffer(void);
-void clear_form_query(void);
 
 /* Empties the browser's page, image, history and request lists and links their free nodes.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void BrowserCache_Init(void) {
     s32 i;
 
@@ -31,7 +19,7 @@ void BrowserCache_Init(void) {
     D_0023C070 = (BrowserImgNode *)gBrowserWork->imgNodes;
     D_0023C06C = (BrowserNode *)gBrowserWork->histNodes;
     D_0023C068 = (u8 *)gBrowserWork->reqNodes;
-    D_0023C064 = gBrowserWork->connBuf;
+    BcImageBuf = gBrowserWork->connBuf;
     memset(D_0023C074, 0, sizeof(gBrowserWork->pageNodes));
     *(BrowserPageNode **)gBrowserWork->pageList = D_0023C074;
     for (i = 0; i < 2; i++) {
@@ -57,6 +45,6 @@ void BrowserCache_Init(void) {
         gBrowserWork->reqNodes[i].next = &gBrowserWork->reqNodes[i + 1];
     }
     memset(BcCurrentPage, 0, sizeof(BcCurrentPage));
-    clear_browser_base_url_scratch_buffer();
+    Url_ClearBase();
     clear_form_query();
 }

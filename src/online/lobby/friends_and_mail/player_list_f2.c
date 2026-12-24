@@ -460,7 +460,7 @@ void PlayerList_Reset(NetF2Work *work) {
 
 /* Runs one frame of the player list screen: the step it is on.
    File 2 only. */
-s32 playerlist_ui_dispatch(void) {
+s32 PlayerList_UiDispatch(void) {
     u8 *step = D_005FE640;
 
     switch (D_005FE640[0]) {

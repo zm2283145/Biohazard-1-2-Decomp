@@ -17,11 +17,11 @@ typedef struct {
     char message[1];                /* 0x4BF4 / 0x4E3C */
 } NetSessionTextWork;
 
-extern char D_005F28A0[];             /* "○ボタンを押して下さい" ("Press the circle button") */
+extern char gPressCircleText[];             /* "○ボタンを押して下さい" ("Press the circle button") */
 extern u8 jtbl_005F2930[];
 void start_request_timeout(void);
 s32 wait_request_or_leave(void);
-void func_0054E750(void);
+void FrontEnd_OnAnswerSubStepOr7(void);
 void cnLBS_Read_TopInformation(void *);
 int cnLBS_Get_TopInformation();
 s32 check_top_information_level(s32 level);
@@ -45,7 +45,7 @@ void TopInfo_StepNotice(NetSessionTextWork *w) {
     case 0:
         w->step++;
         start_request_timeout();
-        cnLBS_Read_TopInformation(func_0054E750);
+        cnLBS_Read_TopInformation(FrontEnd_OnAnswerSubStepOr7);
         break;
     case 1:
         wait_request_or_leave();
@@ -87,7 +87,7 @@ void TopInfo_StepNotice(NetSessionTextWork *w) {
 #ifdef VERSION_F2
             ui_draw_set_size(0x14);
 #endif
-            draw_lobby_text(0xD2, 0x160, 2, D_005F28A0);
+            draw_lobby_text(0xD2, 0x160, 2, gPressCircleText);
         }
         break;
     case 6:

@@ -6,20 +6,13 @@
    it, and the other buttons enter, delete, change palette, switch big and small kana or switch width. A character key
    goes to sk_moji_input, which types it, or joins a voicing mark to the kana before it (dakuten_ck). When the player
    enters or cancels, SoftKeyboard_move returns the result. kbd_Disp_KouhoGun draws the kanji candidates.
-   File 2's SoftKeyboard_move is still a draft (7 words off), so File 2 builds it from the original's bytes.
    Names: Capcom's, from Monster Hunter's symbol list, where the same functions come in the same order. The code was
    first written from Monster Hunter's decomp (mh1-xbox, MIT licence: LICENSES/borrowed-mh1.txt), src/main/sk/f_sk.c. */
-#define lpSKey D_0023C050
-#define inp_mask_tbl D_005DF450
 #ifdef VERSION_F2
 #define kbd_replay_key f2_D_0024B30C
 #define kbd_replay_mods f2_D_0024B310
 #else
-#define softkey_setup D_005DF210
-#define kbd_wait_timer D_0023C04C
 #endif
-#define ten_moji D_0023B5A0
-#define maru_moji D_0023B5A4
 #define dakuten_1257 D_0023B5A8
 #define handakuten_1258 D_0023B5AC
 #define disp_plt_tbl_1413 D_005E1100
@@ -33,22 +26,19 @@
 #include "capcom/types_4.h"
 #include "netwk_ver.h"
 #include "keyboard_functions.h"
+#include "online_lobby_menus_decls.h"
+#include "cri/stdio_2.h"
+#include "netwk_ranking.h"
+#include "scenario_room_tasks.h"
+#include "f_sk_externs.h"
 
 void *memset(void *, int, int);
 char *strcpy(char *, const char *);
-int strlen(const char *);
-int strncmp(const char *, const char *, int);
-void *strncpy(void *dst, const void *src, u32 n);
-void request_bank12_sound_by_event(s32);
-void request_bank1_sound_no_owner(f32 *pos, s32 id);
-void set_second_font_clut(s32);
-void Lb_eat_to_eat(void);
 
 extern s8 kbd_wait_timer;              /* frames the keyboard waits after it opens (MH2's decomp: gKbdDelay) */
 extern SoftKeyboardSetup softkey_setup[];  /* the kinds of entry */
 extern s32 inp_mask_tbl[];             /* the boards each input mode bars, one bit per board */
 extern u8 disp_plt_tbl_1413[];         /* the palette each board belongs to */
-extern u8 palette_set_tbl[];           /* the cursor's start (column, row) on each palette */
 extern char *ten_moji;                 /* kana pairs: a kana, then its voiced form (か to が) */
 extern char *maru_moji;                /* kana pairs: a kana, then its p-sound form (は to ぱ) */
 extern u8 dakuten_1257[2];             /* ゛, the voicing mark (dakuten) */
@@ -58,7 +48,7 @@ extern char lit_628_0036E5C0[];        /* "　", the full-width space */
 /* sk_init_mode: soft keyboard, set up mode.
    Sets the input mode (SK_INPUT_*; modes 0 to 3, 5 and 14 are known only by the board they start on): the boards it
    bars, the board it starts on and what the text accepts (modeFlags, KBD_ACCEPT_*), then shows the palette.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void sk_init_mode(u8 mode) {
     lpSKey->inputMode = mode;
     lpSKey->barredBoards = inp_mask_tbl[mode];
@@ -126,7 +116,7 @@ void sk_init_mode(u8 mode) {
 /* dakuten_ck: check voicing mark.
    Adds a voicing mark to the kana before the cursor: finds it in a table of pairs (the kana, then the marked kana)
    and swaps it. Returns 1 when it did.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 dakuten_ck(char *pairs) {
     s8 *table = (s8 *)pairs;
     s8 *c;
@@ -162,7 +152,7 @@ s32 dakuten_ck(char *pairs) {
 
 /* disp_keybase: draw key base.
    Draws the box of the key under the cursor, scaled by the keyboard's scale, its size by the key's kind.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void disp_keybase(s16 y, s32 color, f32 x) {
     SkQuad q;
     SoftKeyboard *w = lpSKey;
@@ -180,14 +170,14 @@ void disp_keybase(s16 y, s32 color, f32 x) {
 
 /* sk_set_etc_data: soft keyboard, set etc data.
    Picks the layout for the board, then the key under the cursor.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void sk_set_etc_data() {
     sk_board_ptr_replace();
     sk_get_key_code();
 }
 
 /* Whether a key types a voicing mark: KBD_MARK_DAKUTEN for ゛, KBD_MARK_HANDAKUTEN for ゜, 0 for any other.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 dakuten_ck_sub(u8 *key) {
     u8 c = ((KbdKey *)key)->ch.b[1];
 
@@ -202,27 +192,27 @@ s32 dakuten_ck_sub(u8 *key) {
 
 /* dakuten_ck_ten: voicing mark check ten.
    Adds the dakuten (゛) to the kana before the cursor; 1 when it did.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 dakuten_ck_ten(void) {
     return dakuten_ck(ten_moji);
 }
 
 /* dakuten_ck_han: voicing mark check half-width.
    Adds the handakuten (゜) to the kana before the cursor; 1 when it did.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 dakuten_ck_han(void) {
     return dakuten_ck(maru_moji);
 }
 
 /* True while the keyboard is open.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s8 SoftKeyboard_alive_check(void) {
     return lpSKey->open;
 }
 
 /* Closes the keyboard, cancelling the entry, and keeps the lobby's system menu from taking the same button press
    (Lb_eat_to_eat).
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void SoftKeyboard_exit(void) {
     if (SoftKeyboard_alive_check() != 0) {
         sk_kbd_act_kill();
@@ -234,52 +224,53 @@ void SoftKeyboard_exit(void) {
 }
 
 /* Places the keyboard on the screen.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void SoftKeyboard_pos_set(f32 x, s16 y) {
     lpSKey->x = x;
     lpSKey->y = y;
 }
 
 /* sk_skb_exec: run soft keyboard.
-   Gives the keyboard to the pad: SoftKeyboard_move calls it on the first pad press after the USB keyboard was used,
-   and the key cursor comes back onto the grid.
-   Both games. */
+   Gives the keyboard to the pad (Capcom's name; the on-screen keyboard takes the input again): SoftKeyboard_move calls
+   it on the first pad press after the USB keyboard was used, and the key cursor comes back onto the grid.
+   File 1 JP/US + File 2 only. */
 void sk_skb_exec(void) {
     lpSKey->skbActive = 1;
     lpSKey->offGrid = 0;
 }
 
 /* sk_skb_kill: remove soft keyboard.
-   Gives the keyboard to the USB keyboard: hk_kbd_input calls it on a USB key press, and the key cursor leaves the
-   grid. While it is so, sk_cmd_input types the USB key instead of the on-screen key.
-   Both games. */
+   Gives the keyboard to the USB keyboard (Capcom's name; the on-screen keyboard stops taking the input): hk_kbd_input
+   calls it on a USB key press, and the key cursor leaves the grid. While it is so, sk_cmd_input types the USB key
+   instead of the on-screen key.
+   File 1 JP/US + File 2 only. */
 void sk_skb_kill() {
     lpSKey->skbActive = 0;
     lpSKey->offGrid = 1;
 }
 
 /* Marks the keyboard open.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void sk_kbd_act_exec(void) {
     lpSKey->open = 1;
 }
 
 /* Marks the keyboard closed.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void sk_kbd_act_kill() {
     lpSKey->open = 0;
 }
 
 /* sk_disp_palette_set: soft keyboard, draw palette set.
    Sets the palette to the one the board belongs to.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void sk_disp_palette_set(void) {
     lpSKey->mode = disp_plt_tbl_1413[lpSKey->board];
 }
 
 /* sk_palette_cursor_set: soft keyboard, set palette cursor.
    On the free-key and fixed-phrase palettes, puts the key cursor where the palette starts.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void sk_palette_cursor_set(void) {
     u8 palette = lpSKey->mode;
 
@@ -298,7 +289,7 @@ set:
 /* sk_daisyo_chg: soft keyboard, change big and small.
    Switches the board to its twin (daisyo: big and small): small and big kana, or small letters and capitals
    (sk_daisyo_check, KBD_SET_SHIFTED), keeping the key cursor where it is; the refusal sound when it has none.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void sk_daisyo_chg(void) {
     int se = 5;
     s8 twin = sk_daisyo_check(lpSKey->board);
@@ -314,7 +305,7 @@ void sk_daisyo_chg(void) {
         sk_set_etc_data();
         sk_set_yn_kigou_f();
         se = 1;
-        lpSKey->boxCount = lpSKey->layout->nBoxes & 0x7F;
+        lpSKey->boxCount = lpSKey->layout->boxCount & 0x7F;
         lpSKey->col = col;
         lpSKey->row = row;
         sk_get_key_code();
@@ -327,7 +318,6 @@ void sk_daisyo_chg(void) {
    Enter, Escape or Backspace) and its modifier keys, and types it once the keyboard runs. */
 extern u8 kbd_replay_key;              /* MH2's decomp: gKbdReplayKey */
 extern u8 kbd_replay_mods;
-s32 sceUsbKbSetRepeat(s32, s32, s32);
 
 /* Opens the keyboard for a kind of entry and an input mode, with the longest text allowed and the text to start
    with; resets everything else.
@@ -337,7 +327,7 @@ void SoftKeyboard_set(int type, u8 mode, u16 maxLen, char *text) {
     int o = type * sizeof(SoftKeyboardSetup);
     u8 key;
 
-    lpSKey->kindConf = (u8 *)softkey_setup + o;
+    lpSKey->kindConf = (SoftKeyboardSetup *)((u8 *)softkey_setup + o);
     sk_kbd_act_kill(o);
     sk_skb_kill();
     if (maxLen > 0x100) {
@@ -358,7 +348,7 @@ void SoftKeyboard_set(int type, u8 mode, u16 maxLen, char *text) {
         kbd_replay_mods = lpSKey->usbMods;
         break;
     }
-    lpSKey->board = SK_SETUP->board;
+    lpSKey->board = lpSKey->kindConf->board;
     lpSKey->layoutBoxes = 0;
     lpSKey->freeKeysFailed = 0;
     lpSKey->symbolMode = 0;
@@ -397,17 +387,17 @@ void SoftKeyboard_set(int type, u8 mode, u16 maxLen, char *text) {
 #else
 /* Opens the keyboard for a kind of entry and an input mode, with the longest text allowed and the text to start
    with; resets everything else.
-   File 1 only. */
+   File 1 JP/US only. */
 void SoftKeyboard_set(int type, u8 mode, u16 maxLen, char *text) {
     /* match: the entry's offset stays in a register, which sk_kbd_act_kill is handed and never reads */
     int o = type * sizeof(SoftKeyboardSetup);
 
-    lpSKey->kindConf = (u8 *)softkey_setup + o;
+    lpSKey->kindConf = (SoftKeyboardSetup *)((u8 *)softkey_setup + o);
     sk_kbd_act_kill(o);
     sk_skb_kill();
     lpSKey->maxLen = maxLen;
     kbd_wait_timer = 8;
-    lpSKey->board = SK_SETUP->board;
+    lpSKey->board = lpSKey->kindConf->board;
     lpSKey->layoutBoxes = 0;
     lpSKey->freeKeysFailed = 0;
     lpSKey->symbolMode = 0;
@@ -446,7 +436,8 @@ void SoftKeyboard_set(int type, u8 mode, u16 maxLen, char *text) {
 /* match: an old-style definition; see the note on its declaration in keyboard_functions.h */
 /* A palette key was pressed: switches to the palette it names (palette_ng_sub2 makes that switch, or refuses it when
    the input mode bars it), or does the switch it stands for: width (KBD_SWITCH_TO_HALF, _TO_FULL) or big and small
-   (KBD_SWITCH_SHIFT, _UNSHIFT). The phrase palette first enters the letters typed. */
+   (KBD_SWITCH_SHIFT, _UNSHIFT). The phrase palette first enters the letters typed.
+   File 1 JP/US + File 2 only. */
 void kbd_plt1_move(key) KbdKey *key; {
     if (palette_ng_sub2(key->ch.b[1], &lpSKey->mode, &lpSKey->board) != 0) {
         request_bank12_sound_by_event(5);
@@ -497,12 +488,12 @@ void kbd_plt1_move(key) KbdKey *key; {
     request_bank12_sound_by_event(1);
 }
 
-#ifndef VERSION_F2   /* File 2's own copy is f2_func_00553370, not yet in C */
+#ifndef VERSION_F2
 /* The pad's direction buttons (keys, with key repeat): on the key grid, move the key cursor (off the grid past the
    top or bottom row); while converting, Up and Down step through the candidates and Left and Right make the clause
    shorter or longer (hk_key_l_cursor, hk_key_r_cursor), or with the clause button held (in held) move between the
    clauses; off the grid, Up and Down come back onto it, Left and Right move along the text.
-   File 1 only. */
+   File 1 JP/US only. */
 void sk_cursor_mv(s32 keys, s32 held) {
     s8 cur = lpSKey->keyIdx;
 
@@ -549,6 +540,95 @@ void sk_cursor_mv(s32 keys, s32 held) {
             }
         }
     } else if (lpSKey->converting != 0) {
+        if (held & SK_PAD_CLAUSES) {
+            if (keys & SK_PAD_LEFT) {
+                cmd_prev_bun();
+            } else if (keys & SK_PAD_RIGHT) {
+                cmd_next_bun();
+            }
+        } else {
+            if (keys & SK_PAD_RIGHT) {
+                hk_key_r_cursor();
+            } else if (keys & SK_PAD_LEFT) {
+                hk_key_l_cursor();
+            } else if (keys & SK_PAD_UP) {
+                cmd_prev_kouho();
+            } else if (keys & SK_PAD_DOWN) {
+                cmd_next_kouho();
+            }
+        }
+    } else {
+        if (keys & SK_PAD_UP) {
+            lpSKey->row = 3;
+            lpSKey->offGrid = 0;
+            sk_get_key_code();
+        } else if (keys & SK_PAD_DOWN) {
+            lpSKey->row = 0;
+            lpSKey->offGrid = 0;
+            sk_get_key_code();
+        } else if (keys & SK_PAD_LEFT) {
+            hk_key_l_cursor();
+        } else if (keys & SK_PAD_RIGHT) {
+            hk_key_r_cursor();
+        }
+    }
+}
+#else
+/* File 2's direction buttons: the same moves as File 1's; while converting, the candidates and clauses move whether
+   or not the cursor is on the grid.
+   match: the goto into the converting branch and the breaks out of the grid loop are the original's jumps; written
+   as one condition with returns, the compiler lays the code out differently.
+   File 2 only. */
+void sk_cursor_mv(s32 keys, s32 held) {
+    s8 cur = lpSKey->keyIdx;
+
+    if (lpSKey->offGrid == 0) {
+        if (lpSKey->converting != 0) {
+            goto conv;
+        }
+        while (1) {
+            if (keys & SK_PAD_LEFT) {
+                if (lpSKey->col <= 0) {
+                    lpSKey->col = 20;
+                } else {
+                    lpSKey->col--;
+                }
+            } else if (keys & SK_PAD_RIGHT) {
+                lpSKey->col++;
+                if (lpSKey->col > 20) {
+                    lpSKey->col = 0;
+                }
+            }
+            if (keys & SK_PAD_UP) {
+                {
+                    u8 *p = &lpSKey->row;
+
+                    if (*p == 0) {
+                        lpSKey->offGrid = 1;
+                        lpSKey->blink = 0;
+                        break;
+                    }
+                    *p = *p - 1;
+                }
+            } else if (keys & SK_PAD_DOWN) {
+                {
+                    u8 *p = &lpSKey->row;
+
+                    if (*p == 3) {
+                        lpSKey->offGrid = 1;
+                        lpSKey->blink = 0;
+                        break;
+                    }
+                    *p = *p + 1;
+                }
+            }
+            sk_get_key_code();
+            if (cur != lpSKey->keyIdx) {
+                break;
+            }
+        }
+    } else if (lpSKey->converting != 0) {
+    conv:
         if (held & SK_PAD_CLAUSES) {
             if (keys & SK_PAD_LEFT) {
                 cmd_prev_bun();
@@ -684,7 +764,7 @@ done:
     if (added != 0) {
         lpSKey->blink = 0;
     }
-    lpSKey->boxCount = lpSKey->layout->nBoxes & 0x7F;
+    lpSKey->boxCount = lpSKey->layout->boxCount & 0x7F;
 }
 #else
 /* Types a character key: a half-width board types one byte into the text; a full-width board types the character
@@ -695,7 +775,7 @@ done:
 // sk_moji_input: soft keyboard, input text character.
 //! @bug sk_moji_input reads `added` without setting it when a voicing mark is joined or a key enters the conversion.
 //! The cursor blink then resets or not by whatever the register held. The same in both games.
-// File 1 only.
+// File 1 JP/US only.
 void sk_moji_input(u8 *key) {
     char buf[4];
     s32 n;
@@ -768,16 +848,11 @@ done:
     if (added != 0) {
         lpSKey->blink = 0;
     }
-    lpSKey->boxCount = lpSKey->layout->nBoxes & 0x7F;
+    lpSKey->boxCount = lpSKey->layout->boxCount & 0x7F;
 }
 #endif
 
 #ifdef VERSION_F2
-#ifdef NON_MATCHING   /* 7 words off: the original keeps 3 in v1 and the second switch value in v0 (here a3 and v1) */
-int f2_func_00553370();     /* File 2's sk_cursor_mv */
-void softkbd_key_space(s32);    /* File 2's hk_key_space */
-void sceUsbKbClearRbuf(s32);
-
 /* Runs the keyboard for one frame: the USB keyboard, then the pad (held: the buttons held; pressed: those newly
    pressed). Returns 1 when the player enters the text (copied to out), -1 when they cancel, 0 while the keyboard stays
    open. A chat line (SK_INPUT_CHAT) copies the text to out on Enter, clears it and stays open, returning 0; a cancel
@@ -817,7 +892,7 @@ s8 SoftKeyboard_move(char *out, s32 held, s32 pressed) {
         return 0;
     }
     if (k & SK_PAD_MOVES) {
-        f2_func_00553370(k, held);
+        sk_cursor_mv(k, held);
         request_bank12_sound_by_event(0);
     }
     if (k & SK_PAD_PRESS) {
@@ -839,7 +914,7 @@ s8 SoftKeyboard_move(char *out, s32 held, s32 pressed) {
                 case KBD_ACT_COMMAND:
                     switch (c->ch.b[1]) {
                     case KBD_CMD_BACKSPACE:
-                        sk_backspace(0);
+                        sk_backspace(1);
                         break;
                     case KBD_CMD_CONVERT:
                         if (f != 0) {
@@ -916,13 +991,12 @@ s8 SoftKeyboard_move(char *out, s32 held, s32 pressed) {
     set_second_font_clut(0);
     return lpSKey->result;
 }
-#endif
 #else
 /* Runs the keyboard for one frame: the USB keyboard, then the pad (held: the buttons held; pressed: those newly
    pressed). Returns 1 when the player enters the text (copied to out), -1 when they cancel, 0 while the keyboard stays
    open. A chat line (SK_INPUT_CHAT) copies the text to out on Enter, clears it and stays open; it returns 0 after
    Enter and after a cancel alike.
-   File 1 only. */
+   File 1 JP/US only. */
 s8 SoftKeyboard_move(char *out, s32 held, s32 pressed) {
     s32 k;
     u8 f;
@@ -1038,20 +1112,13 @@ s8 SoftKeyboard_move(char *out, s32 held, s32 pressed) {
 }
 #endif
 
-extern char fmt_text[];             /* "%s" */
-extern char fmt_page[];             /* "%d/%d" */
-void set_font_glyph_sizes(s32, s32);
-void ui_draw_set_color(s32);
 void set_active_font_cursor_xy_second_entry(s16, s32);
-void set_active_font_draw_order_second_entry(s32);
-void draw_formatted_default_font_text(char *, ...);
-int sprintf(char *, const char *, ...);
 
 /* Draws the kanji candidate box while converting: three candidates, the chosen one in colour, and "n/total".
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void kbd_Disp_KouhoGun(f32 x, f32 y) {
     SkQuad rc;
-    char buf[0x80];
+    char buf[128];
     f32 sc;
     s16 i;
     f32 left;
@@ -1072,7 +1139,7 @@ void kbd_Disp_KouhoGun(f32 x, f32 y) {
         rc.x1 = rc.x0 + 0xA2;
         rc.y0 = 20.0f + y;
         rc.y1 = rc.y0 + 0x56;
-        rc.color = SK_SETUP->boxColor;
+        rc.color = lpSKey->kindConf->boxColor;
         Browser_EmitSolidRect(&rc, -0x19);
         rc.x0 = (f32)rc.x0 + 5.0f * lpSKey->keyScale;
         rc.x1 = (f32)rc.x1 - 5.0f * lpSKey->keyScale;

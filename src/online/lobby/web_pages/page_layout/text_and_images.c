@@ -4,12 +4,11 @@
    From Monster Hunter 2's decomp (mh2-decomp, CC0): src/lobby/layout_text.c.
 
    The names are those projects'; a #define gives the one the game's symbol lists use. */
-#define gHtml D_0023C0A8
 #define Layout_Anchor Set_AnchorName
 #define Layout_CellAlign set_align_data
-#define Layout_CenterOffset get_centre_offset
+#define Layout_CenterOffset get_center_data
 #define Layout_PlaceRun Disp_Text
-#define Html_NoteBottom lower_page_bottom
+#define Html_NoteBottom set_MAX_Y_SIZE
 #define Layout_NextLine next_line
 #define Layout_Rule DISP_HR_LINE
 #define Layout_Wrap wrap_to_next_line
@@ -22,33 +21,22 @@
 #define Layout_EndLine tagoutprintf_cr
 #define Layout_NextLineEntry next_line_at
 #define Layout_PenNewLine pos_cr
-#define Layout_Flush lay_out_text
+#define Layout_Flush tagoutprintf3
 #define Html_ClearFontAttrs font_data_clear
 #define Html_ParseColor get_numeric_parameter5
 #define Html_PushFont font_data_set
-#define Html_SetCharWidths set_font_widths
+#define Html_SetCharWidths DispFontSize
 
 #include "capcom/common_9.h"
 #include "capcom/html.h"
 #include "html_math.h"
 #include "capcom/browser.h"
+#include "collection_f2.h"
+#include "sce.h"
+#include "lobby_web_pages_page_layout_decls.h"
 
-s32 strlen(const char *s);
-u16 Layout_CenterOffset(HtmlLine *line);
 void Layout_NextLine(void);
-void *memcpy(void *dst, const void *src, u32 n);
-u8 Html_MapKeyCode(u8 *key);
-s32 strcmp(const char *a, const char *b);
-extern const char gHtmlMapNoSrc[1];
-u16 Layout_Wrap(HtmlLine **linePtr, u16 x);
-void Layout_BreakLine(HtmlLine **linePtr);
-void Layout_AddWideChar(u8 **src, HtmlPen *pen);
-void Layout_AddNbsp(u8 **src, HtmlPen *pen);
-void Layout_AddChar(u8 **src, HtmlPen *pen);
-void Layout_NextLineEntry(HtmlLine **linePtr);
-void Layout_PenNewLine(HtmlPen *pen, HtmlLine **linePtr);
 void Layout_Flush(u8 *text);
-void *memset(void *dst, s32 c, u32 n);
 s32 Html_ParseColor(char *s);
 
 /* match: the game's code for these functions comes out at optimisation level 4 only (tried: without it Layout_DrawRun
@@ -58,7 +46,7 @@ s32 Html_ParseColor(char *s);
 /* Draws the pending run of text (gHtml->line) at (x, y) on its line, by
  * what it is (HtmlState.link): plain, struck or underlined text, or a
  * link with its target.
- * Both games. */
+ * File 1 JP/US + File 2 only. */
 // src: MH2 0x00749AA0
 void Layout_DrawRun(u16 x, u16 y, HtmlLine *line) {
     u8 bold;
@@ -119,7 +107,7 @@ void Layout_DrawRun(u16 x, u16 y, HtmlLine *line) {
 }
 
 /* <A NAME=...>: an anchor at the pen's position.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x00749FE0
 void Layout_Anchor(char *name) {
     HtmlCell *cell;
@@ -148,7 +136,7 @@ void Layout_Anchor(char *name) {
 }
 
 /* Lays out the current run of text (line[]) at the pen.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x0074A180
 void Layout_PlaceRun(HtmlLine *line) {
     u16 x;
@@ -162,7 +150,7 @@ void Layout_PlaceRun(HtmlLine *line) {
 
 /* <HR>: a rule of hrSize x hrWidth (the page's width when not given),
  * centred when asked, on a line of its own.
- * Both games. */
+ * File 1 JP/US + File 2 only. */
 // src: MH2 0x0074A2C0
 void Layout_Rule(s32 center) {
     HtmlLine *line;
@@ -213,7 +201,7 @@ void Layout_Rule(s32 center) {
 
 /* Draws an <IMG> at x, y on a line (in a link: an image map area); an
  * image with USEMAP places its map.
- * Both games. */
+ * File 1 JP/US + File 2 only. */
 // src: MH2 0x0074B220
 void Layout_DrawImage(u16 x, u16 y, HtmlLine *line) {
     s32 key;
@@ -251,7 +239,7 @@ void Layout_DrawImage(u16 x, u16 y, HtmlLine *line) {
 /* On the drawing pass, draws an <AREA> of the image map named by <MAP>
  * (HtmlState.mapName) as a link over the image that uses it, with its
  * access key.
- * Both games. */
+ * File 1 JP/US + File 2 only. */
 // src: MH2 0x0074B470
 void Layout_MapArea(void) {
     s32 key;
@@ -274,7 +262,7 @@ void Layout_MapArea(void) {
 
 /* <IMG>'s ">": the image is laid out (a new line when it doesn't fit)
  * and drawn.
- * Both games. */
+ * File 1 JP/US + File 2 only. */
 // src: MH2 0x0074B610
 void Layout_Image(void) {
     HtmlLine *line;
@@ -313,7 +301,7 @@ void Layout_Image(void) {
 
 /* Lays out text (spaces collapsed unless in <PRE>) into runs, breaking
  * lines at the page's width; -1 when there is nothing to lay out.
- * Both games. */
+ * File 1 JP/US + File 2 only. */
 // src: MH2 0x0074BA80
 s32 Layout_Text(u8 *text, HtmlLine **linePtr) {
     u8 *src;
@@ -364,7 +352,7 @@ s32 Layout_Text(u8 *text, HtmlLine **linePtr) {
 }
 
 /* Ends a line: its width (measuring), the pen to the next line.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x0074BD90
 void Layout_EndLine(HtmlLine **linePtr) {
     s8 pass = gHtml->measure;
@@ -384,7 +372,7 @@ void Layout_EndLine(HtmlLine **linePtr) {
 #pragma pop
 
 /* Clears <FONT>'s attributes.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x0074C210
 void Html_ClearFontAttrs(void) {
     memset(&gHtml->fontAttr, 0, sizeof(HtmlFontAttr));
@@ -392,7 +380,7 @@ void Html_ClearFontAttrs(void) {
 
 /* Pushes a font (<FONT>, <Hn>, <SMALL>, <BIG>): the colour and size read,
  * or the current ones.
- * Both games. */
+ * File 1 JP/US + File 2 only. */
 // src: MH2 0x0074C230
 void Html_PushFont(void) {
     u8 bold;
@@ -432,7 +420,7 @@ void Html_PushFont(void) {
 }
 
 /* Pops a font (</FONT>, </Hn>, </SMALL>, </BIG>).
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x0074C3B0
 void Html_PopFont(void) {
     u8 bold;

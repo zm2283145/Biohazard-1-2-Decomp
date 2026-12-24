@@ -2,6 +2,7 @@
 /* NETWK.BIN, File 2: the room header widget (File 1's draw_header_label in the shared
    online_front_end_small.c draws one text, without the player's own line). */
 #include "common.h"
+#include "netwk_front.h"
 #include "capcom/types_4.h"
 #include "netwk_widget.h"
 
@@ -12,7 +13,7 @@ extern s32 *D_005DCDA0[];
 extern u8 D_0062E6D5[];
 extern u8 ClassInfo_by39[];
 extern u8 D_008B90AC[];
-extern char f2_D_005F1358[], f2_D_005F1360[], f2_D_0062CAE0[];
+extern char f2_D_005F1358[], f2_D_005F1360[];
 void release_overlay_callback_record(void *);
 void ui_draw_set_size(s32);
 void ui_draw_set_color(s32);
@@ -49,7 +50,7 @@ void draw_header_label(NetWidget *w) {
             ui_draw_set_color(0);
             draw_lobby_text(0x30, 0x10, 2, D_008B90AC);
             ui_draw_set_size(0x14);
-            sprintf(buf, f2_D_005F1358, f2_D_0062CAE0 + (ClassInfo_by39[0] - 1) * 0x15C + 0x18,
+            sprintf(buf, f2_D_005F1358, ((u8 *)gPlazaInfo) + (ClassInfo_by39[0] - 1) * 0x15C + 0x18,
                     PlazaTable_GetName((ClassInfo_by39[0] - 1) & 0xFFFF));
             draw_lobby_text(0x30, 0x30, 0, buf);
             if (PlazaTable_GetEntryBar((ClassInfo_by39[0] - 1) & 0xFFFF) & 0xFF) {

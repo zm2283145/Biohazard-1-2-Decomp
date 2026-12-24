@@ -13,113 +13,45 @@
 #include "capcom/types_4.h"
 #include "task.h"
 #include "pad.h"
+#include "netwk_ext_decls.h"
+#include "online_lobby_network_settings_decls.h"
+#include "lobby_talking_to_the_server_decls.h"
+#include "lobby_web_pages_browser_steps_decls.h"
+#include "netwk_ext_decls.h"
+#include "network_screens_decls.h"
 
-extern s8 D_0023C0CC;
 void reset_net_screens(s32 unused);
 void Net_work_init_all(void);
 void Net_demo_camera_set(void);
-extern u8 D_0068C601[];
-extern s32 gNetCommonFlags[];
 void Ncm_spr_kill_all(void);
 
-
-/* The network screens' work (net_common_w), as far as this file uses it. */
-typedef struct {
-    u8 unk0;
-    u8 step;                        /* 0x01 */
-    u8 unk2[2];
-    s16 wait;                       /* 0x04 */
-    s16 fade;                       /* 0x06 */
-    s16 cursor;                     /* 0x08 */
-    u8 unkA[0x2C - 0xA];
-    s32 parts;                      /* 0x2C: a bit for each part drawn; 1 is the background */
-    u8 dialogSize;                  /* 0x30: 0 large, 1 middle, 2 small */
-    u8 unk31[7];
-    u8 unk38[6];                    /* 0x38: the connecting window's */
-} NetCommonWork;
-extern NetCommonWork net_common_w;
 void Ncm_mssage_disp_req(u8);
 void Net_fade_kill(void);
 void Net_setBGcolor();
 void Ncm_spr_set_diarog_b(void);
 void Ncm_spr_D_MENU_set(s8, s8);
-void empty_network_screen_step(void);
 s32 read_pad_presses(void);
 void play_cursor_sound(void);
 s32 is_confirm_pressed(void);
 void Ncm_spr_kill(u32);
 s32 is_cancel_pressed(void);
 void Ncm_spr_kill_all_ex_BG(void);
-void configure_stream_channel_level_ramp(s32, s32, s32);
 s32 Net_fade_execute(s16, s32, s16);
 int Net_fade_check(void);
-void stop_three_stream_channels(void);
-extern u8 CNFile[];             /* the settings block */
 #define NETWORK_UP_ONCE BY_GAME(0xC7E, 0xC81)    /* its flag: the network has been brought up */
-extern u8 D_0068C5F1[];             /* the step */
-extern u8 D_0068C5F2[];
-extern s16 D_0068C5F4[];
-extern s16 D_0068C5F8[];
-extern u8 D_0068C618[];
 void Ncm_spr_BG_set(void);
-s32 dnas_connect_state_machine(void);
-extern s8 D_0068C749[];
-extern s8 D_0068C74A[];
-int request_bank12_sound_by_event();
-extern s32 gMenuPad[];
-extern s32 D_003063F8[];
-int func_0058D450();
-extern u8 D_0068C619[];
-void draw_net_screens(void);
-extern s32 D_0023C0D4;
-int FullFade_IsRunning();
-void clear_fullscreen_fade(void);
-extern u32 D_0023B620[2];
-void FullFade_Start(s32, u32, s32);
-int release_scene_subsystems();
-int load_font_and_start_text_list();
-int go_to_front_end();
-int McActInit();
-extern u8 D_0068C62E[], D_0068C62F[];
-extern s8 D_0068C61A[];
-extern s8 D_0068C61B[];
-extern s8 D_0068C624[];
-extern s8 D_0068C625[];
-extern s8 D_0068C626[];
-extern s8 D_0068C627[];
-extern s8 D_0068C628[];
-extern s8 D_0068C629[];
-extern s8 D_0068C62A[];
-extern s8 D_0068C62B[];
-extern s8 D_0068C62C[];
-extern s8 D_0068C62D[];
+void Ncm_spr_TITLE_set(void);
+void Ncm_spr_MESS_SET(void);
+void Ncm_spr_MENU_SET(s8 a, s8 b);
 
 /* The two lists of messages to draw, up to 8 in each: a message's number and its kind. */
-typedef struct {
-    u8 unk0[2];
-    s8 countA;                  /* 0x02 */
-    s8 countB;                  /* 0x03 */
-    u8 unk4[0xC];
-    u8 idA[8];                  /* 0x10 */
-    u8 kindA[8];                /* 0x18 */
-    u8 idB[8];                  /* 0x20 */
-    u8 kindB[8];                /* 0x28 */
-} NetMsgQueues;
 
-extern NetMsgQueues D_0068C620;
-extern u32 gOptionsWorkMemory[];
 void *memset(void *, int, int);
-extern s32 D_0068C700[];
-#ifdef VERSION_F2
-extern u8 *gNetCnfWork;             /* File 2's settings screens' work; the pictures' textures are at 0x110 */
-#endif
-s32 flReloadTexture(s32 n, s32 *handles);
-s32 Render_ApplyState(u8 cmd, u32 arg);
 
 /* Once the network screens are set up, stops drawing all their parts and returns 1; returns 2 before that.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 close_net_screens_when_ready(void) {
-    if (!(D_0068C601[0] & 1)) {
+    if (!(gNetReadyFlag[0] & 1)) {
         return 2;
     }
     reset_net_screens(0);
@@ -131,302 +63,22 @@ s32 close_net_screens_when_ready(void) {
 }
 
 /* 1 once the screens are ready, 2 before that.
-   Both games. */
-s32 net_ready_flag_get(void) {
-    return (D_0068C601[0] & 1) == 0 ? 2 : 1;
+   File 1 JP/US + File 2 only. */
+s32 Net_ReadyFlagGet(void) {
+    return (gNetReadyFlag[0] & 1) == 0 ? 2 : 1;
 }
 
-#ifndef VERSION_F2
-extern s8 D_0023BD3C;
-extern u8 D_0068C600[];
-void Ncm_spr_TITLE_set(void);
-void Ncm_spr_MESS_SET(void);
-void Ncm_spr_MENU_SET(s8 a, s8 b);
-void Ncm_menu_disp_req(u8 id);
-
-/* The network start screen's three-way menu: opens once the screens are ready, moves the cursor up and down over
-   the entries that are on (the second needs the network to have been up once, the third CNFile's byte 0x960), and
-   on confirm returns the entry picked plus 1; -1 for cancel. The settings block is read through a pointer kept for the
-   whole function, as the original keeps it in a saved register.
-   File 1 only. */
-s32 run_net_start_menu(void) {
-    s8 *cfg = (s8 *)CNFile;
+#ifdef VERSION_F1
+/* The network screens' four-item menu; the third item is closed until the network has been brought up once. Each of
+   the first three shows a notice and is returned, unless its connection kind is the one already loaded
+   (LoadedDeviceType), which shows a message and stays in the menu. The fourth edits the name kept in the settings work
+   (D_0023B618) with the soft keyboard and offers to save it to the memory card. Returns the chosen item plus one, -1
+   on cancel, 0 while the menu is open.
+   File 1 JP/US only. */
+s32 NetMenu_ChooseConnection(void) {
+    u8 *settings = CNFile;
     s32 r = 0;
     s32 pad;
-    s32 c;
-
-    switch (net_common_w.step) {
-    case 0:
-        if (close_net_screens_when_ready() != 0) {
-            D_0068C600[0] = 0;
-            net_common_w.step++;
-            Net_fade_kill();
-            Net_setBGcolor(0);
-        }
-        break;
-    case 1:
-        if (net_ready_flag_get() != 0) {
-            net_common_w.step++;
-            net_common_w.wait = 0xA;
-            Ncm_spr_BG_set();
-            Ncm_spr_TITLE_set();
-            Ncm_spr_MESS_SET();
-            Ncm_spr_MENU_SET(2, 0);
-            empty_network_screen_step();
-        }
-        break;
-    case 2:
-        Ncm_mssage_disp_req(0x36);
-        Ncm_menu_disp_req(1);
-        if (net_common_w.wait == 0) {
-            pad = read_pad_presses();
-            if (pad & 2) {
-                c = net_common_w.cursor;
-                for (;;) {
-                    c++;
-                    switch (c) {
-                    case 1:
-                        if (cfg[NETWORK_UP_ONCE] != 0) {
-                            play_cursor_sound();
-                            net_common_w.cursor = c;
-                            goto moved;
-                        }
-                        continue;
-                    case 2:
-                        if (cfg[0x960] != 0) {
-                            play_cursor_sound();
-                            net_common_w.cursor = c;
-                            goto moved;
-                        }
-                        continue;
-                    }
-                    break;
-                }
-            } else if (pad & 1) {
-                c = net_common_w.cursor;
-                for (;;) {
-                    c--;
-                    switch (c) {
-                    case 0:
-                        play_cursor_sound();
-                        net_common_w.cursor = c;
-                        goto moved;
-                    case 1:
-                        if (cfg[NETWORK_UP_ONCE] != 0) {
-                            play_cursor_sound();
-                            net_common_w.cursor = c;
-                            goto moved;
-                        }
-                        continue;
-                    }
-                    break;
-                }
-            }
-        moved:
-            Ncm_mssage_disp_req(net_common_w.cursor + 0x2D);
-            if (is_confirm_pressed() != 0) {
-                D_0023BD3C = 0;
-                Ncm_spr_kill(0x200);
-                Ncm_spr_kill(2);
-                Ncm_spr_kill(4);
-                switch (net_common_w.cursor) {
-                case 0:
-                case 1:
-                case 2:
-                    net_common_w.step++;
-                    break;
-                }
-            } else if (is_cancel_pressed() != 0) {
-                net_common_w.step = 0x1E;
-            }
-        } else {
-            net_common_w.wait--;
-        }
-        break;
-    case 3:
-        net_common_w.step++;
-    case 4:
-        r = net_common_w.cursor + 1;
-        Ncm_spr_kill(0x80);
-        Ncm_spr_kill(0x100);
-        break;
-    case 5:
-        net_common_w.step++;
-        Ncm_spr_kill(0x80);
-        Ncm_spr_kill(0x100);
-    case 6:
-        r = -1;
-        break;
-    case 0x1E:
-        net_common_w.step++;
-        Ncm_spr_kill_all();
-    case 0x1F:
-        r = -1;
-        break;
-    }
-    return r;
-}
-#endif
-#ifndef VERSION_F2
-extern u8 D_0068C5D8[];         /* a copy of the 11 bytes at 0x960 of the settings block */
-extern u8 D_0068C5C8[];         /* a copy of the 9 at 0x96B */
-extern u8 D_8B90A0[];
-void Net_McWorkInit(void);
-void Ncm_spr_kill2(s32 mask);
-void Ncm_spr_set_diarog_m(void);
-void Ncm_spr_set_diarog_s(void);
-void queue_net_item_kind2(u8 id);
-void *memcpy(void *, const void *, int);
-
-#define NET_CHOICE (*(s16 *)&net_common_w.unkA[0])   /* 0x0A: the yes or no cursor */
-
-/* Asks yes or no and, on yes, clears the 20 bytes at 0x960 of the settings block (keeping a copy) and runs the
-   DNAS connection; when that fails, the bytes are put back. After it succeeds a message shows for 90 frames (the
-   last 60 can be skipped with confirm). Returns 1 when done, -1 for no, cancel or a failed connection.
-   File 1 only. */
-s32 run_dnas_reconnect_yes_no(void) {
-    u8 *cfg = CNFile;
-    s32 r = 0;
-    s32 pad;
-
-    switch (net_common_w.step) {
-    case 0:
-        Ncm_spr_TITLE_set();
-        Ncm_mssage_disp_req(0x36);
-        if (close_net_screens_when_ready() != 0) {
-            net_common_w.step++;
-            Net_fade_kill();
-        }
-        break;
-    case 1:
-        if (net_ready_flag_get() != 0) {
-            Ncm_mssage_disp_req(0x36);
-            net_common_w.step++;
-            net_common_w.wait = 0xA;
-            NET_CHOICE = 1;
-            Ncm_spr_set_diarog_m();
-            Ncm_spr_D_MENU_set(4, 2);
-            empty_network_screen_step();
-        }
-        break;
-    case 2:
-        Ncm_mssage_disp_req(0x36);
-        Ncm_mssage_disp_req(0x17);
-        Ncm_mssage_disp_req(0x18);
-        Ncm_mssage_disp_req(0x19);
-        queue_net_item_kind2(1);
-        queue_net_item_kind2(2);
-        Ncm_menu_disp_req(5);
-        if (net_common_w.wait == 0) {
-            pad = read_pad_presses();
-            if (pad & 1) {
-                if (NET_CHOICE != 0) {
-                    play_cursor_sound();
-                    NET_CHOICE = 0;
-                }
-            } else if ((pad & 2) && NET_CHOICE != 1) {
-                play_cursor_sound();
-                NET_CHOICE = 1;
-            }
-            if (is_confirm_pressed() != 0) {
-                Ncm_spr_kill(0x400);
-                Ncm_spr_kill(0x80000);
-                Ncm_spr_kill(0x100000);
-                Ncm_spr_kill(0x200000);
-                if (NET_CHOICE == 0) {
-                    net_common_w.step++;
-                } else {
-                    net_common_w.step = 100;
-                }
-            } else if (is_cancel_pressed() != 0) {
-                Ncm_spr_kill(0x400);
-                Ncm_spr_kill(0x80000);
-                Ncm_spr_kill(0x100000);
-                Ncm_spr_kill2(0x200000);
-                Ncm_spr_kill(2);
-                net_common_w.step = 100;
-            }
-        } else {
-            net_common_w.wait--;
-        }
-        break;
-    case 3:
-        Ncm_mssage_disp_req(0x36);
-        Net_McWorkInit();
-        memcpy(D_0068C5D8, cfg + 0x960, 0xB);
-        memcpy(D_0068C5C8, cfg + 0x96B, 9);
-        memset(cfg + 0x960, 0, 0xB);
-        memset(cfg + 0x96B, 0, 9);
-        memset(D_8B90A0, 0, 0x9C);
-        net_common_w.unk2[0] = 0;
-        net_common_w.step++;
-        Ncm_spr_set_diarog_m();
-        break;
-    case 4:
-        Ncm_mssage_disp_req(0x36);
-        switch (dnas_connect_state_machine()) {
-        case 0:
-            break;
-        case 1:
-            net_common_w.step++;
-            Ncm_spr_set_diarog_s();
-            net_common_w.wait = 0x5A;
-            break;
-        case -1:
-            net_common_w.step = 100;
-            memcpy(cfg + 0x960, D_0068C5D8, 0xB);
-            memcpy(cfg + 0x96B, D_0068C5C8, 9);
-            break;
-        }
-        break;
-    case 5:
-        Ncm_mssage_disp_req(0x36);
-        Ncm_mssage_disp_req(0x1A);
-        if (--net_common_w.wait <= 0) {
-            net_common_w.step++;
-            Ncm_spr_kill(0x400);
-        } else if (net_common_w.wait < 0x3C && is_confirm_pressed() != 0) {
-            net_common_w.step++;
-            Ncm_spr_kill(0x400);
-        }
-        break;
-    case 6:
-        r = 1;
-        break;
-    case 100:
-        net_common_w.step++;
-    case 101:
-        r = -1;
-        break;
-    }
-    return r;
-}
-
-extern s8 LoadedDeviceType;      /* the network device the driver was loaded for: 1 modem, 2 Ethernet */
-extern char *D_0023B618;
-extern char D_0068C5A0[];
-extern char D_0068C654[];        /* net_common_w + 0x64: the 21-byte name being edited */
-extern char D_005F4B80[];
-s32 net_yesno_operation_move(void);
-s32 run_net_settings_save_menu(void);
-s32 func_0058E1E0(void);
-void func_0058E1F0(void);
-void func_0058E200(s32 x, s32 y, char *text, s32 len, s32 kind);
-s32 func_005A8E20(char *text);
-void open_first_window(void);
-void set_unused_net_part(void);
-int sprintf(char *, const char *, ...);
-int strlen(const char *);
-
-/* The four-way network settings menu: the device's connection settings (each entry needs its device to be the one
-   loaded), the third only once the network has been up, and the fourth the name, with a keyboard to edit it, a check
-   that it can be sent, and the save menu. Returns the entry picked plus 1 when the screen closes, -1 for cancel.
-   File 1 only. */
-s32 run_net_settings_menu(void) {
-    s8 *cfg = (s8 *)CNFile;
-    s32 r = 0;
-    s32 pad;
-    s32 c;
 
     switch (net_common_w.step) {
     case 0:
@@ -434,13 +86,13 @@ s32 run_net_settings_menu(void) {
             net_common_w.step++;
             Net_setBGcolor(0);
             Net_fade_kill();
-            gNetCommonFlags[0] = 0;
+            net_common_w.parts = 0;
         }
         break;
     case 1:
-        if (net_ready_flag_get() != 0) {
-            D_0068C600[0] = 0;
-            net_common_w.wait = 0xA;
+        if (Net_ReadyFlagGet() != 0) {
+            net_common_w.unk10 = 0;
+            net_common_w.timer = 0xA;
             net_common_w.cursor = 0;
             net_common_w.step++;
             Ncm_spr_BG_set();
@@ -448,7 +100,7 @@ s32 run_net_settings_menu(void) {
             Ncm_spr_MESS_SET();
             Ncm_spr_MENU_SET(1, 0);
             set_unused_net_part();
-            if (D_0068C601[0] != 0) {
+            if (net_common_w.unk11 != 0) {
                 Net_fade_execute(0, 0xA, 0);
             }
             empty_network_screen_step();
@@ -458,13 +110,13 @@ s32 run_net_settings_menu(void) {
         Ncm_mssage_disp_req(0x35);
         Ncm_menu_disp_req(0);
         queue_net_item_kind2(6);
-        if (net_common_w.wait == 0) {
+        if (net_common_w.timer == 0) {
             pad = read_pad_presses();
             if (pad & 2) {
                 play_cursor_sound();
                 net_common_w.cursor++;
                 net_common_w.cursor %= 4;
-                if (net_common_w.cursor == 2 && cfg[NETWORK_UP_ONCE] == 0) {
+                if (net_common_w.cursor == 2 && (s8)settings[NETWORK_UP_ONCE] == 0) {
                     net_common_w.cursor++;
                     net_common_w.cursor %= 4;
                 }
@@ -472,77 +124,75 @@ s32 run_net_settings_menu(void) {
                 play_cursor_sound();
                 net_common_w.cursor += 3;
                 net_common_w.cursor %= 4;
-                if (net_common_w.cursor == 2 && cfg[NETWORK_UP_ONCE] == 0) {
+                if (net_common_w.cursor == 2 && (s8)settings[NETWORK_UP_ONCE] == 0) {
                     net_common_w.cursor += 3;
                     net_common_w.cursor %= 4;
                 }
             }
             Ncm_mssage_disp_req(net_common_w.cursor + 0x29);
             if (is_confirm_pressed() != 0) {
-                D_0023BD3C = 0;
+                gBrowserKeepAccount = 0;
                 Ncm_spr_kill(0x200);
                 switch (net_common_w.cursor) {
                 case 0:
                     if (LoadedDeviceType == 2) {
-                        net_common_w.unk2[0] = 0;
+                        net_common_w.sub = 0;
                         net_common_w.step = 0xA;
                         Ncm_spr_set_diarog_s();
-                        NET_CHOICE = 0;
-                        net_common_w.fade = 0x5A;
-                        net_common_w.wait = 0x1E;
+                        net_common_w.unkA = 0;
+                        net_common_w.wait = 0x5A;
+                        net_common_w.timer = 0x1E;
                         break;
                     }
-                    goto wrong_device;
+                    goto notice;
                 case 1:
                     if (LoadedDeviceType == 1) {
-                        net_common_w.unk2[0] = 0;
+                        net_common_w.sub = 0;
                         net_common_w.step = 0xA;
                         Ncm_spr_set_diarog_s();
-                        net_common_w.fade = 0x5A;
-                        net_common_w.wait = 0x1E;
-                        NET_CHOICE = 1;
+                        net_common_w.wait = 0x5A;
+                        net_common_w.timer = 0x1E;
+                        net_common_w.unkA = 1;
                         break;
                     }
-                wrong_device:
-                    net_common_w.unk2[0] = 0;
+                notice:
+                    net_common_w.sub = 0;
                     net_common_w.step++;
                     Ncm_spr_set_diarog_s();
-                    net_common_w.fade = 0x5A;
-                    net_common_w.wait = 0x1E;
+                    net_common_w.wait = 0x5A;
+                    net_common_w.timer = 0x1E;
                     break;
                 case 2:
-                    if (cfg[NETWORK_UP_ONCE] == 1) {
+                    if ((s8)settings[NETWORK_UP_ONCE] == 1) {
                         if (LoadedDeviceType == 2) {
-                            net_common_w.unk2[0] = 0;
+                            net_common_w.sub = 0;
                             net_common_w.step = 0xA;
                             Ncm_spr_set_diarog_s();
-                            NET_CHOICE = 0;
-                            net_common_w.fade = 0x5A;
-                            net_common_w.wait = 0x1E;
+                            net_common_w.unkA = 0;
+                            net_common_w.wait = 0x5A;
+                            net_common_w.timer = 0x1E;
                             break;
                         }
-                    } else {
-                        if (LoadedDeviceType == 1) {
-                            net_common_w.unk2[0] = 0;
-                            net_common_w.step = 0xA;
-                            Ncm_spr_set_diarog_s();
-                            net_common_w.fade = 0x5A;
-                            net_common_w.wait = 0x1E;
-                            NET_CHOICE = 1;
-                            break;
-                        }
+                    } else if (LoadedDeviceType == 1) {
+                        net_common_w.sub = 0;
+                        net_common_w.step = 0xA;
+                        Ncm_spr_set_diarog_s();
+                        net_common_w.wait = 0x5A;
+                        net_common_w.timer = 0x1E;
+                        net_common_w.unkA = 1;
+                        break;
                     }
-                    net_common_w.unk2[0] = 0;
+                    net_common_w.sub = 0;
                     net_common_w.step++;
                     Ncm_spr_set_diarog_s();
-                    net_common_w.fade = 0x5A;
-                    net_common_w.wait = 0x1E;
+                    net_common_w.wait = 0x5A;
+                    net_common_w.timer = 0x1E;
                     break;
                 case 3:
                     net_common_w.step = 0x14;
-                    net_common_w.wait = 0xA;
-                    memset(D_0068C654, 0, 0x15);
-                    memcpy(D_0068C654, D_0023B618 + 0x88, 0x80);
+                    net_common_w.timer = 0xA;
+                    memset(net_common_w.unk64, 0, 0x15);
+                    memcpy(net_common_w.unk64, D_0023B618->unk88, 0x80);
                     break;
                 }
             } else if (is_cancel_pressed() != 0) {
@@ -550,45 +200,45 @@ s32 run_net_settings_menu(void) {
                 Net_fade_execute(0, 0x14, 1);
             }
         } else {
-            net_common_w.wait--;
+            net_common_w.timer--;
         }
         break;
     case 3:
         Ncm_mssage_disp_req(0x35);
-        if (--net_common_w.fade == 0) {
+        if (--net_common_w.wait == 0) {
             net_common_w.step++;
             Ncm_spr_kill(0x400);
             Ncm_spr_kill(0x80);
             Ncm_spr_kill(0x100);
-            break;
-        }
-        switch (net_common_w.cursor) {
-        case 0:
-            Ncm_mssage_disp_req(0x11);
-            break;
-        case 1:
-            Ncm_mssage_disp_req(0x1C);
-            break;
-        case 2:
-            if (cfg[NETWORK_UP_ONCE] == 1) {
+        } else {
+            switch (net_common_w.cursor) {
+            case 0:
                 Ncm_mssage_disp_req(0x11);
-            } else {
+                break;
+            case 1:
                 Ncm_mssage_disp_req(0x1C);
+                break;
+            case 2:
+                if ((s8)settings[NETWORK_UP_ONCE] == 1) {
+                    Ncm_mssage_disp_req(0x11);
+                } else {
+                    Ncm_mssage_disp_req(0x1C);
+                }
+                break;
             }
-            break;
-        }
-        if (net_common_w.wait == 0) {
-            if (is_confirm_pressed() != 0) {
-                net_common_w.step++;
-                Ncm_spr_kill(0x400);
-                Ncm_spr_kill(0x80);
-                Ncm_spr_kill(0x100);
+            if (net_common_w.timer == 0) {
+                if (is_confirm_pressed() != 0) {
+                    net_common_w.step++;
+                    Ncm_spr_kill(0x400);
+                    Ncm_spr_kill(0x80);
+                    Ncm_spr_kill(0x100);
+                } else {
+                    Ncm_menu_disp_req(0);
+                }
             } else {
+                net_common_w.timer--;
                 Ncm_menu_disp_req(0);
             }
-        } else {
-            net_common_w.wait--;
-            Ncm_menu_disp_req(0);
         }
         break;
     case 4:
@@ -602,12 +252,12 @@ s32 run_net_settings_menu(void) {
         break;
     case 0xA:
         Ncm_mssage_disp_req(0x35);
-        if (NET_CHOICE == 0) {
+        if (net_common_w.unkA == 0) {
             Ncm_mssage_disp_req(0x12);
         } else {
             Ncm_mssage_disp_req(0x1D);
         }
-        if (net_common_w.wait == 0) {
+        if (net_common_w.timer == 0) {
             if (is_confirm_pressed() != 0) {
                 net_common_w.step = 2;
                 Ncm_spr_kill(0x400);
@@ -616,7 +266,7 @@ s32 run_net_settings_menu(void) {
                 Ncm_menu_disp_req(0);
             }
         } else {
-            net_common_w.wait--;
+            net_common_w.timer--;
             Ncm_menu_disp_req(0);
         }
         break;
@@ -624,18 +274,18 @@ s32 run_net_settings_menu(void) {
         Ncm_mssage_disp_req(0x35);
         Ncm_menu_disp_req(0);
         queue_net_item_kind2(6);
-        if (net_common_w.wait == 0) {
-            c = func_0058E1E0();
-            if (c != 0) {
-                if (c != -1) {
+        if (net_common_w.timer == 0) {
+            pad = func_0058E1E0();
+            if (pad != 0) {
+                if (pad != -1) {
                     net_common_w.step++;
-                    net_common_w.wait = 0xA;
-                    NET_CHOICE = 1;
+                    net_common_w.timer = 0xA;
+                    net_common_w.unkA = 1;
                     memset(D_0068C5A0, 0, 0x28);
                     sprintf(D_0068C5A0, D_005F4B80, 0);
-                    func_005A8E20(D_0068C5A0);
-                    memset(D_0068C654, 0, 0x15);
-                    sprintf(D_0068C654, D_005F4B80, D_0068C5A0);
+                    Chat_CanSend(D_0068C5A0);
+                    memset(net_common_w.unk64, 0, 0x15);
+                    sprintf(net_common_w.unk64, D_005F4B80, D_0068C5A0);
                     Ncm_spr_set_diarog_m();
                     Ncm_spr_D_MENU_set(0xC, 0);
                 } else {
@@ -644,8 +294,8 @@ s32 run_net_settings_menu(void) {
                 }
                 func_0058E1F0();
             }
-        } else if (--net_common_w.wait == 0) {
-            func_0058E200(0x4C, 0x12A, D_0068C654, 0x14, 2);
+        } else if (--net_common_w.timer == 0) {
+            func_0058E200(0x4C, 0x12A, net_common_w.unk64, 0x14, 2);
         }
         break;
     case 0x15:
@@ -655,40 +305,38 @@ s32 run_net_settings_menu(void) {
         Ncm_mssage_disp_req(0x6C);
         queue_net_item_kind2(7);
         Ncm_menu_disp_req(0xC);
-        if (net_common_w.wait == 0) {
+        if (net_common_w.timer == 0) {
             pad = read_pad_presses();
             if (pad & 1) {
-                if (NET_CHOICE != 0) {
+                if (net_common_w.unkA != 0) {
                     play_cursor_sound();
-                    NET_CHOICE--;
+                    net_common_w.unkA--;
                 }
-            } else if (pad & 2) {
-                if (NET_CHOICE != 2) {
-                    play_cursor_sound();
-                    NET_CHOICE++;
-                }
+            } else if ((pad & 2) && net_common_w.unkA != 2) {
+                play_cursor_sound();
+                net_common_w.unkA++;
             }
-            NET_CHOICE %= 3;
+            net_common_w.unkA %= 3;
             if (is_confirm_pressed() != 0) {
                 Ncm_spr_kill(0x80000);
                 Ncm_spr_kill(0x100000);
                 Ncm_spr_kill(0x200000);
                 Ncm_spr_kill(0x400);
-                switch (NET_CHOICE) {
+                switch (net_common_w.unkA) {
                 case 0:
-                    if (D_0068C654[0] == 0) {
+                    if (net_common_w.unk64[0] == 0) {
                         net_common_w.step = 0x19;
-                        net_common_w.wait = 0xA;
+                        net_common_w.timer = 0xA;
                     } else {
+                        net_common_w.timer = 0xA;
                         net_common_w.step++;
-                        net_common_w.wait = 0xA;
-                        memset(D_0023B618 + 0x88, 0, 0x80);
-                        memcpy(D_0023B618 + 0x88, D_0068C654, strlen(D_0068C654));
+                        memset(D_0023B618->unk88, 0, 0x80);
+                        memcpy(D_0023B618->unk88, net_common_w.unk64, strlen(net_common_w.unk64));
                     }
                     break;
                 case 1:
                     net_common_w.step = 0x14;
-                    net_common_w.wait = 0xA;
+                    net_common_w.timer = 0xA;
                     break;
                 case 2:
                     net_common_w.step = 2;
@@ -704,16 +352,16 @@ s32 run_net_settings_menu(void) {
                 open_first_window();
             }
         } else {
-            net_common_w.wait--;
+            net_common_w.timer--;
         }
         break;
     case 0x16:
         Ncm_mssage_disp_req(0x35);
         Ncm_menu_disp_req(0);
         queue_net_item_kind2(6);
-        if (--net_common_w.wait <= 0) {
+        if (--net_common_w.timer <= 0) {
             net_common_w.step++;
-            net_common_w.wait = 0xA;
+            net_common_w.timer = 0xA;
             Ncm_spr_set_diarog_m();
             Ncm_spr_D_MENU_set(0, 2);
         }
@@ -724,12 +372,12 @@ s32 run_net_settings_menu(void) {
         queue_net_item_kind2(6);
         Ncm_mssage_disp_req(0x74);
         Ncm_menu_disp_req(4);
-        if (net_common_w.wait == 0) {
+        if (net_common_w.timer == 0) {
             switch (net_yesno_operation_move()) {
             case 1:
-                net_common_w.unk2[0] = 0;
-                net_common_w.unk2[1] = 0;
-                net_common_w.wait = 0;
+                net_common_w.sub = 0;
+                net_common_w.unk3 = 0;
+                net_common_w.timer = 0;
                 net_common_w.step++;
                 Ncm_spr_kill(0x80000);
                 Ncm_spr_kill(0x100000);
@@ -749,23 +397,23 @@ s32 run_net_settings_menu(void) {
                 break;
             }
         } else {
-            net_common_w.wait--;
+            net_common_w.timer--;
         }
         break;
     case 0x18:
         Ncm_mssage_disp_req(0x35);
         Ncm_menu_disp_req(0);
         queue_net_item_kind2(6);
-        switch (run_net_settings_save_menu()) {
+        switch (NetFile_SaveToCard()) {
         case 1:
             Ncm_spr_kill(0x400);
-            net_common_w.wait = 0;
+            net_common_w.timer = 0;
             net_common_w.step = 2;
             open_first_window();
             break;
         case -1:
             Ncm_spr_kill(0x400);
-            net_common_w.wait = 0;
+            net_common_w.timer = 0;
             net_common_w.step = 2;
             open_first_window();
             break;
@@ -775,9 +423,9 @@ s32 run_net_settings_menu(void) {
         Ncm_mssage_disp_req(0x35);
         Ncm_menu_disp_req(0);
         queue_net_item_kind2(6);
-        if (--net_common_w.wait <= 0) {
+        if (--net_common_w.timer <= 0) {
             net_common_w.step++;
-            net_common_w.wait = 0x96;
+            net_common_w.timer = 0x96;
             Ncm_spr_set_diarog_m();
         }
         break;
@@ -786,18 +434,18 @@ s32 run_net_settings_menu(void) {
         Ncm_menu_disp_req(0);
         queue_net_item_kind2(6);
         Ncm_mssage_disp_req(0x77);
-        if (net_common_w.wait == 0) {
+        if (net_common_w.timer == 0) {
             Ncm_spr_kill(0x400);
             net_common_w.step = 0x14;
-            net_common_w.wait = 0xA;
-            memset(D_0068C654, 0, 0x15);
-            memcpy(D_0068C654, D_0023B618 + 0x88, strlen(D_0023B618 + 0x88));
-        } else if (--net_common_w.wait < 0x78 && is_confirm_pressed() != 0) {
+            net_common_w.timer = 0xA;
+            memset(net_common_w.unk64, 0, 0x15);
+            memcpy(net_common_w.unk64, D_0023B618->unk88, strlen(D_0023B618->unk88));
+        } else if (--net_common_w.timer < 0x78 && is_confirm_pressed() != 0) {
             Ncm_spr_kill(0x400);
             net_common_w.step = 0x14;
-            net_common_w.wait = 0xA;
-            memset(D_0068C654, 0, 0x15);
-            memcpy(D_0068C654, D_0023B618 + 0x88, strlen(D_0023B618 + 0x88));
+            net_common_w.timer = 0xA;
+            memset(net_common_w.unk64, 0, 0x15);
+            memcpy(net_common_w.unk64, D_0023B618->unk88, strlen(D_0023B618->unk88));
         }
         break;
     case 0x1E:
@@ -813,178 +461,268 @@ s32 run_net_settings_menu(void) {
     return r;
 }
 #endif
-#ifndef VERSION_F2
-extern s32 D_0068C670[];
-extern s32 D_0023C244;
-s32 Net_LoadOverlay();
-void Ncm_spr_DNAS_set(void);
-void Ncm_spr_PRG_BAR_set(void);
-void Ncm_spr_DNAS_ERR_set(void);
-s32 start_cancel_check(s16 *heldFrames);
-s32 func_007437E0(s8 *step, s16 *time, s16 *progress, s8 install);
 
-#define NET_DNAS_STEP (*(s8 *)&net_common_w.unk2[1])  /* 0x03: the DNAS check's own step */
-#define NET_DNAS_STATE net_common_w.unkA[0xB]          /* 0x15 */
-
-#ifdef NON_MATCHING /* 1 word off (355 against 354): the original loads the 1 of the step test into a0 in the delay slot
-                       of the test for 2; mine loads it into v1 after a nop */
-/* The DNAS disc check screen: loads the overlay, fades in, shows the DNAS window and progress bar while
-   func_007437E0 runs the check (holding cancel stops it), then fades out. Returns 1 when the check passed, -1 after
-   the error message when it failed.
-   File 1 only. */
-s32 func_0058B3D0(void) {
+/* The network screens' three-item menu: the cursor skips the items that are closed (the second until the network has
+   been brought up once, the third until an account login is saved). Returns the chosen item plus one, -1 on cancel,
+   0 while the menu is open.
+   File 1 JP/US + File 2 only. */
+s32 NetMenu_Run(void) {
+    u8 *settings = CNFile;
     s32 r = 0;
-    s32 res;
+    s32 pad;
+    s32 cursor;
 
     switch (net_common_w.step) {
     case 0:
-        if (Net_LoadOverlay() != 0) {
+        if (close_net_screens_when_ready() != 0) {
+            net_common_w.unk10 = 0;
             net_common_w.step++;
-            Net_setBGcolor(0);
             Net_fade_kill();
-            net_common_w.fade = 0x1E;
+            Net_setBGcolor(0);
         }
         break;
     case 1:
-        if (--net_common_w.fade == 0) {
-            NET_DNAS_STEP = 0;
+        if (Net_ReadyFlagGet() != 0) {
             net_common_w.step++;
-            net_common_w.wait = 0;
-            NET_DNAS_STATE = 0;
+            net_common_w.timer = 0xA;
+            Ncm_spr_BG_set();
+            Ncm_spr_TITLE_set();
+            Ncm_spr_MESS_SET();
+            Ncm_spr_MENU_SET(2, 0);
+            empty_network_screen_step();
         }
         break;
     case 2:
-        if (close_net_screens_when_ready() != 0) {
-            net_common_w.step++;
+        Ncm_mssage_disp_req(0x36);
+        Ncm_menu_disp_req(1);
+        if (net_common_w.timer == 0) {
+            pad = read_pad_presses();
+            if (pad & 2) {
+                cursor = net_common_w.cursor;
+                for (;;) {
+                    cursor++;
+                    switch (cursor) {
+                    case 1:
+                        if ((s8)settings[NETWORK_UP_ONCE] == 0) {
+                            continue;
+                        }
+                        play_cursor_sound();
+                        net_common_w.cursor = cursor;
+                        break;
+                    case 2:
+                        if ((s8)settings[0x960] == 0) {
+                            continue;
+                        }
+                        play_cursor_sound();
+                        net_common_w.cursor = cursor;
+                        break;
+                    }
+                    break;
+                }
+            } else if (pad & 1) {
+                cursor = net_common_w.cursor;
+                for (;;) {
+                    cursor--;
+                    switch (cursor) {
+                    case 0:
+                        play_cursor_sound();
+                        net_common_w.cursor = cursor;
+                        break;
+                    case 1:
+                        if ((s8)settings[NETWORK_UP_ONCE] == 0) {
+                            continue;
+                        }
+                        play_cursor_sound();
+                        net_common_w.cursor = cursor;
+                        break;
+                    }
+                    break;
+                }
+            }
+            Ncm_mssage_disp_req(net_common_w.cursor + 0x2D);
+            if (is_confirm_pressed() != 0) {
+                gBrowserKeepAccount = 0;
+                Ncm_spr_kill(0x200);
+                Ncm_spr_kill(2);
+                Ncm_spr_kill(4);
+                switch (net_common_w.cursor) {
+                case 0:
+                case 1:
+                case 2:
+                    net_common_w.step++;
+                    break;
+                }
+            } else if (is_cancel_pressed() != 0) {
+                net_common_w.step = 0x1E;
+            }
+        } else {
+            net_common_w.timer--;
         }
         break;
     case 3:
-        if (net_ready_flag_get() != 0) {
-            net_common_w.step++;
-        }
-        break;
+        net_common_w.step++;
     case 4:
-        if (Net_fade_execute(0, 0x14, 0) != 0) {
-            net_common_w.wait = 0;
-            net_common_w.step = 0xA;
-            net_common_w.fade = 0xA;
-            NET_DNAS_STEP = 0;
-            D_0068C670[0] = 0;
-            Ncm_spr_BG_set();
-            Ncm_spr_set_diarog_b();
-            Ncm_spr_DNAS_set();
-            Ncm_spr_PRG_BAR_set();
-        }
-        break;
-    case 0xA:
-        if (--net_common_w.fade <= 0) {
-            net_common_w.step = 5;
-            NET_DNAS_STATE = 1;
-            net_common_w.fade = 0;
-            NET_CHOICE = 0;
-        }
+        r = net_common_w.cursor + 1;
+        Ncm_spr_kill(0x80);
+        Ncm_spr_kill(0x100);
         break;
     case 5:
-        if (start_cancel_check(&NET_CHOICE) != 0) {
-            net_common_w.fade = 0x1E;
-        }
-        res = func_007437E0(&NET_DNAS_STEP, &net_common_w.fade, &net_common_w.wait, 0);
-        if (res < 0) {
-            net_common_w.unk2[0] = 0;
-            net_common_w.step = 0xF;
-            net_common_w.fade = 0x38;
-            NET_DNAS_STATE = 2;
-            NET_DNAS_STEP = 0;
-            D_0068C670[0] = D_0023C244;
-        } else if (res > 0) {
-            net_common_w.unk2[0] = 0;
-            net_common_w.step = 0xB;
-            net_common_w.fade = 0x18;
-            NET_DNAS_STATE = 3;
-            NET_DNAS_STEP = 0;
-        }
-        break;
-    case 9:
-        if (--net_common_w.fade <= 0) {
-            net_common_w.step = 8;
-            net_common_w.fade = 0xA;
-            net_common_w.wait = 0;
-            Ncm_spr_kill(0x4000);
-            Ncm_spr_kill(0x8000);
-            Ncm_spr_kill(0x2000000);
-            Ncm_spr_kill(0x2000);
-            Ncm_spr_kill(0x400);
-        }
-        break;
-    case 0xB:
-        if (--net_common_w.fade <= 0) {
-            net_common_w.step = 0x14;
-            net_common_w.wait = 0;
-            net_common_w.fade = 0;
-            Ncm_spr_kill(0x2000);
-        }
-        break;
-    case 8:
-        if (--net_common_w.fade <= 0) {
-            net_common_w.step = 100;
-            net_common_w.wait = 0x13B;
-            net_common_w.fade = 0xD2;
-            Ncm_spr_set_diarog_b();
-            Ncm_spr_DNAS_ERR_set();
-        }
-        break;
-    case 0xF:
-        if (--net_common_w.fade <= 0) {
-            net_common_w.wait = 0;
-            net_common_w.step = 9;
-            net_common_w.fade = 0x2D;
-            NET_DNAS_STATE = 3;
-        }
-        break;
-    case 100:
-        if (--net_common_w.wait <= 0) {
-            net_common_w.step++;
-        } else if (net_common_w.wait <= net_common_w.fade && is_confirm_pressed() != 0) {
-            net_common_w.step++;
-        }
-        break;
-    case 0x65:
-        if (Net_fade_execute(0, 0x14, 1) != 0) {
-            net_common_w.step++;
-        }
-        break;
-    case 0x66:
-        if (Net_fade_check() != 0) {
-            break;
-        }
         net_common_w.step++;
-        Ncm_spr_kill_all();
-    case 0x67:
+        Ncm_spr_kill(0x80);
+        Ncm_spr_kill(0x100);
+    case 6:
         r = -1;
         break;
-    case 0x14:
-        if (Net_fade_execute(0, 0x14, 1) != 0) {
-            net_common_w.step++;
-        }
-        break;
-    case 0x15:
-        if (Net_fade_check() != 0) {
-            break;
-        }
+    case 0x1E:
         net_common_w.step++;
         Ncm_spr_kill_all();
-    case 0x16:
-        r = 1;
+    case 0x1F:
+        r = -1;
         break;
     }
     return r;
 }
+
+/* Asks whether to erase the saved account login, the cursor on no. On yes it clears the login id and password in the
+   settings and saves them (putting them back if the save fails), then shows the done message for up to 90 frames.
+   Returns 1 once erased, -1 on no, cancel or a failed save, 0 while working. File 2 has one more step (0x14), the
+   done message again, that nothing here leads to.
+   File 1 JP/US + File 2 only. */
+s32 NetMenu_EraseLogin(void) {
+    u8 *settings = CNFile;
+    s32 r = 0;
+    s32 pad;
+
+    switch (net_common_w.step) {
+    case 0:
+        Ncm_spr_TITLE_set();
+        Ncm_mssage_disp_req(0x36);
+        if (close_net_screens_when_ready() != 0) {
+            net_common_w.step++;
+            Net_fade_kill();
+        }
+        break;
+    case 1:
+        if (Net_ReadyFlagGet() != 0) {
+            Ncm_mssage_disp_req(0x36);
+            net_common_w.step++;
+            net_common_w.timer = 0xA;
+            net_common_w.unkA = 1;
+            Ncm_spr_set_diarog_m();
+            Ncm_spr_D_MENU_set(4, 2);
+            empty_network_screen_step();
+        }
+        break;
+    case 2:
+        Ncm_mssage_disp_req(0x36);
+        Ncm_mssage_disp_req(0x17);
+        Ncm_mssage_disp_req(0x18);
+        Ncm_mssage_disp_req(0x19);
+        queue_net_item_kind2(1);
+        queue_net_item_kind2(2);
+        Ncm_menu_disp_req(5);
+        if (net_common_w.timer == 0) {
+            pad = read_pad_presses();
+            if (pad & 1) {
+                if (net_common_w.unkA != 0) {
+                    play_cursor_sound();
+                    net_common_w.unkA = 0;
+                }
+            } else if ((pad & 2) && net_common_w.unkA != 1) {
+                play_cursor_sound();
+                net_common_w.unkA = 1;
+            }
+            if (is_confirm_pressed() != 0) {
+                Ncm_spr_kill(0x400);
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                if (net_common_w.unkA == 0) {
+                    net_common_w.step++;
+                } else {
+                    net_common_w.step = 0x64;
+                }
+            } else if (is_cancel_pressed() != 0) {
+                Ncm_spr_kill(0x400);
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill2(0x200000);
+                Ncm_spr_kill(2);
+                net_common_w.step = 0x64;
+            }
+        } else {
+            net_common_w.timer--;
+        }
+        break;
+    case 3:
+        Ncm_mssage_disp_req(0x36);
+        Net_McWorkInit();
+        memcpy(keep_mmbb_id, settings + 0x960, 0xB);
+        memcpy(keep_mmbb_password, settings + 0x96B, 9);
+        memset(settings + 0x960, 0, 0xB);
+        memset(settings + 0x96B, 0, 9);
+        memset(gLobbyRecord, 0, BY_GAME(0x9C, 0xA4));
+        net_common_w.sub = 0;
+        net_common_w.step++;
+        Ncm_spr_set_diarog_m();
+        break;
+    case 4:
+        Ncm_mssage_disp_req(0x36);
+        switch (SaveNetFile()) {
+        case 0:
+            break;
+        case 1:
+            net_common_w.step++;
+            Ncm_spr_set_diarog_s();
+            net_common_w.timer = 0x5A;
+            break;
+        case -1:
+            net_common_w.step = 0x64;
+            memcpy(settings + 0x960, keep_mmbb_id, 0xB);
+            memcpy(settings + 0x96B, keep_mmbb_password, 9);
+            break;
+        }
+        break;
+    case 5:
+        Ncm_mssage_disp_req(0x36);
+        Ncm_mssage_disp_req(0x1A);
+        if (--net_common_w.timer <= 0) {
+            net_common_w.step++;
+            Ncm_spr_kill(0x400);
+        } else if (net_common_w.timer < 0x3C && is_confirm_pressed() != 0) {
+            net_common_w.step++;
+            Ncm_spr_kill(0x400);
+        }
+        break;
+    case 6:
+        r = 1;
+        break;
+#ifdef VERSION_F2
+    case 0x14:
+        Ncm_mssage_disp_req(0x36);
+        Ncm_mssage_disp_req(0x1A);
+        if (--net_common_w.timer <= 0) {
+            net_common_w.step = 6;
+            Ncm_spr_kill(0x400);
+        } else if (net_common_w.timer < 0x3C && is_confirm_pressed() != 0) {
+            net_common_w.step = 6;
+            Ncm_spr_kill(0x400);
+        }
+        break;
 #endif
-#endif
+    case 0x64:
+        net_common_w.step++;
+    case 0x65:
+        r = -1;
+        break;
+    }
+    return r;
+}
+
 /* The join screen's yes or no question: opens the dialog once the screens are ready, with the cursor on no, moves it
    with up and down, and fades the screen out on yes. Returns 1 for yes, -1 for no or cancel, 0 while the dialog is
    open.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 run_join_yes_no(void) {
     s32 r = 0;
     s32 pad;
@@ -1000,9 +738,9 @@ s32 run_join_yes_no(void) {
         break;
     case 1:
         Ncm_mssage_disp_req(0x36);
-        if (net_ready_flag_get() != 0) {
+        if (Net_ReadyFlagGet() != 0) {
             net_common_w.step++;
-            net_common_w.wait = 0xA;
+            net_common_w.timer = 0xA;
             net_common_w.cursor = 1;
             Ncm_spr_set_diarog_b();
             Ncm_spr_D_MENU_set(3, 2);
@@ -1014,7 +752,7 @@ s32 run_join_yes_no(void) {
         Ncm_mssage_disp_req(0x14);
         Ncm_mssage_disp_req(0x16);
         Ncm_mssage_disp_req(0x15);
-        if (net_common_w.wait == 0) {
+        if (net_common_w.timer == 0) {
             pad = read_pad_presses();
             if (pad & 2) {
                 if (net_common_w.cursor != 1) {
@@ -1027,7 +765,7 @@ s32 run_join_yes_no(void) {
             }
             if (is_confirm_pressed() != 0) {
                 net_common_w.step++;
-                net_common_w.fade = 0xF;
+                net_common_w.wait = 0xF;
                 Ncm_spr_kill(0x80000);
                 Ncm_spr_kill(0x100000);
                 Ncm_spr_kill(0x200000);
@@ -1039,14 +777,14 @@ s32 run_join_yes_no(void) {
                 Ncm_spr_kill(0x200000);
             }
         } else {
-            net_common_w.wait--;
+            net_common_w.timer--;
         }
         break;
     case 3:
         Ncm_mssage_disp_req(0x13);
         Ncm_mssage_disp_req(0x14);
         Ncm_mssage_disp_req(0x16);
-        if (--net_common_w.fade <= 0) {
+        if (--net_common_w.wait <= 0) {
             if (net_common_w.cursor == 0) {
                 Ncm_spr_kill_all_ex_BG();
                 net_common_w.step++;
@@ -1082,53 +820,53 @@ s32 run_join_yes_no(void) {
 
 /* Brings up the network before its screens. The first time, it runs the DNAS disc check with its screen and fades;
    once the network has been up, it skips the check. Returns 1 when done.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 run_network_start_steps(void) {
     u8 *settings = CNFile;
     s32 done = 0;
 
-    switch (D_0068C5F1[0]) {
+    switch (gNetCommonStep[0]) {
     case 0:
-        if ((s8)settings[NETWORK_UP_ONCE] == 1 && D_0068C618[0] == 0) {
-            D_0068C5F1[0] = 6;
+        if ((s8)settings[NETWORK_UP_ONCE] == 1 && gNetcnfSessionOpen[0] == 0) {
+            gNetCommonStep[0] = 6;
             break;
         }
         settings[NETWORK_UP_ONCE] = 1;
-        D_0068C5F1[0]++;
+        gNetCommonStep[0]++;
         /* fallthrough */
     case 1:
         if (close_net_screens_when_ready() != 0) {
-            D_0068C5F8[0] = 0;
-            D_0068C5F1[0]++;
+            gNetCommonCursor[0] = 0;
+            gNetCommonStep[0]++;
             Net_setBGcolor(0);
             Net_fade_kill();
         }
         break;
     case 2:
-        if (net_ready_flag_get() != 0) {
-            D_0068C5F1[0]++;
-            D_0068C5F4[0] = 10;
+        if (Net_ReadyFlagGet() != 0) {
+            gNetCommonStep[0]++;
+            gNetCommonTimer[0] = 10;
             Ncm_spr_BG_set();
             Ncm_spr_set_diarog_b();
             Net_fade_execute(0, 0x14, 0);
-            D_0068C5F2[0] = 0;
+            gNetCommonSub[0] = 0;
         }
         break;
     case 3:
-        D_0068C5F1[0]++;
+        gNetCommonStep[0]++;
         break;
     case 4:
-        D_0068C5F1[0]++;
+        gNetCommonStep[0]++;
         break;
     case 5:
-        switch (dnas_connect_state_machine()) {
+        switch (SaveNetFile()) {
         case 0:
             break;
         case 1:
-            D_0068C618[0] = 0;
+            gNetcnfSessionOpen[0] = 0;
             /* fallthrough */
         case -1:
-            D_0068C5F1[0]++;
+            gNetCommonStep[0]++;
             Net_fade_execute(0, 0x14, 1);
             break;
         }
@@ -1137,7 +875,7 @@ s32 run_network_start_steps(void) {
         if (Net_fade_check() != 0) {
             break;
         }
-        D_0068C5F1[0]++;
+        gNetCommonStep[0]++;
         Ncm_spr_kill_all();
         /* fallthrough */
     case 7:
@@ -1147,58 +885,464 @@ s32 run_network_start_steps(void) {
     return done;
 }
 
-#ifndef VERSION_F2
-extern s8 D_0068C74B[];          /* the update check's own step */
-extern s8 D_0068C66E[];          /* which error message to show, from 0x51 */
-extern s8 D_0068C66F[];          /* 1 when the update patch on the card is not this disc's */
-extern s8 D_0068C669[];
-extern s32 D_0068C674[];         /* the size of the patch being checked */
-extern s32 D_0023C0D0;
-extern s32 D_0023C0E4;
-extern char D_00639ACC[];        /* this disc's patch name, 10 characters */
-extern char D_00639ADC[];        /* and its 4-character version */
-extern s32 D_00639AC8[];
-extern u8 gUpdatePatchInfo[];    /* the patch's name and version, and its size at 0x14 */
-extern u8 gUpdatePatch[0x8000];
-extern u8 gUpdatePatchWork[0x8000];
-s32 load_net_settings_from_card(void);
-s32 run_card_screen(void);
-void apply_overlay_patch(s32 a);
-void PatchInitCS(void);
-int McActSave0Set();
-void McActMain(void);
-int McActResult();
-s32 func_00593730(s32 port);
-s32 func_743F50(s8 *step, s16 *count, u8 *data, s32 size, s32 bufSize);
-s32 func_743E10(s8 *step, s16 *count, u8 *data, s32 size, s32 bufSize);
-s32 func_7437E0(s8 *step, s16 *count, s16 *wait, s32 mode);
-int strncmp(const char *, const char *, int);
-char *strncpy(char *, const char *, int);
+/* Clears two steps of the network screens and marks the screens as ready.
+   File 1 JP/US + File 2 only. */
+void ms_net_patch_set_init(void) {
+    D_0068C749[0] = 0;
+    D_0068C74A[0] = 0;
+    gNetReadyFlag[0] = 1;
+}
 
-#define PS_STEP (*(u8 *)D_0068C749)     /* this screen's step */
-#define PS_SUB (*(u8 *)D_0068C74A)
+#ifdef VERSION_F2
+/* File 2's update patch steps at the network start (Monster Hunter's ms_net_patch_set), one a frame: asks whether to
+   look for a patch, loads the DNAS installer, downloads the patch through the main program's three patch pointers
+   (the patch, its work copy 0x8000 bytes on, its record 0x8000 after that), saves it to the memory card and applies
+   it; each failure shows its message. The result is 0 while it runs, 1 or -1 once the pointers are back on the
+   built-in patch.
+   File 2 only. */
+// src: MH1 ms_net_patch_set (mh1-xbox, MIT), as File 1's
+s32 ms_net_patch_set(void) {
+    s32 r;
+    s32 result;
+    UpdatePatchRecord *info;
 
-/* The update patch screen run at the network start: loads the settings and the patch from the card, checks the
-   patch (the DNAS check) and applies it; when the card has none, or another disc's, it offers to fetch the patch
-   over DNAS, checks it, saves it to the card and applies it. Returns 1 once the patch is in, -1 when given up.
-   File 1 only. */
-s32 run_net_patch_screen(void) {
-    s32 r = 0;
-    u8 *info = gUpdatePatchInfo;
-    s32 res;
-
-    switch (PS_STEP) {
+    info = (UpdatePatchRecord *)gCurrentUpdatePatchInfo[0];
+    result = 0;
+    switch (net_common_w.unk158[1]) {
     case 0:
-        switch (PS_SUB) {
+        switch (net_common_w.unk158[2]) {
         case 0:
-            PS_SUB++;
+            net_common_w.unk158[2]++;
+            net_common_w.unk15 = 0;
+            net_common_w.message = 0;
+            net_common_w.unk80 = 0;
+            reset_net_screens(0);
+            Net_work_init_all();
+            Net_setBGcolor(0);
+            Net_fade_kill();
+            break;
+        case 1:
+            if (close_net_screens_when_ready() != 0) {
+                net_common_w.unk158[2]++;
+            }
+            break;
+        case 2:
+            if (Net_ReadyFlagGet() != 0) {
+                net_common_w.unk158[1]++;
+                net_common_w.unk158[2] = 0;
+                Ncm_spr_BG_set();
+                Ncm_spr_set_diarog_b();
+                net_common_w.unkA = 1;
+                Ncm_spr_D_MENU_set(0xB, 2);
+                net_common_w.timer = 0xA;
+            }
+            break;
+        }
+        break;
+    case 1:
+        Ncm_mssage_disp_req(0x52);
+        Ncm_menu_disp_req(4);
+        queue_net_item_kind2(0xA);
+        queue_net_item_kind2(0xB);
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[2] = 0;
+            net_common_w.timer = 0xE10;
+            net_common_w.unkA = 1;
+            net_common_w.unk158[3] = 0;
+            net_common_w.sub = 0;
+            net_common_w.unk158[1]++;
+            net_common_w.unk3 = 0;
+        }
+        break;
+    case 2:
+        Ncm_mssage_disp_req(0x52);
+        Ncm_menu_disp_req(4);
+        queue_net_item_kind2(0xA);
+        queue_net_item_kind2(0xB);
+        if (net_common_w.timer <= 0) {
+            net_common_w.unkA = 0;
+            net_common_w.unk158[1] = 0x32;
+            net_common_w.timer = 0xA;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill2(0x200000);
+        } else {
+            r = read_pad_presses();
+            if (r & 1) {
+                if (net_common_w.unkA != 0) {
+                    net_common_w.unkA = 0;
+                    play_cursor_sound();
+                }
+            } else if (r & 2 && net_common_w.unkA != 1) {
+                net_common_w.unkA = 1;
+                play_cursor_sound();
+            }
+            if (is_confirm_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                if (net_common_w.unkA == 0) {
+                    net_common_w.unk158[1]++;
+                    net_common_w.timer = 0xA;
+                    Ncm_spr_kill_all_ex_BG();
+                } else {
+                    net_common_w.unk158[1] = 0x32;
+                    net_common_w.timer = 0xA;
+                }
+            } else if (is_cancel_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill2(0x200000);
+                net_common_w.unk158[1] = 0x32;
+                net_common_w.timer = 0xA;
+            }
+        }
+        break;
+    case 3:
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xA;
+            Ncm_spr_set_diarog_b();
+            Net_ScreensStartStop(1);
+        }
+        break;
+    case 4:
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.wait = 0x18;
+            net_common_w.unk15 = 1;
+            net_common_w.unk158[3] = 0;
+            net_common_w.timer = 0;
+            net_common_w.unkA = 0;
+            net_common_w.unk80 = 0;
+            Ncm_spr_DNAS_set();
+            Ncm_spr_PRG_BAR_set();
+        }
+        break;
+    case 5:
+        if (--net_common_w.wait <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.wait = 0;
+        }
+        break;
+    case 6:
+        if (count_held_button(&net_common_w.unkA) != 0) {
+            net_common_w.wait = 0x1F;
+        }
+        r = InetDNAS2ConnectInstall((s8 *)&net_common_w.unk158[3], &net_common_w.wait, &net_common_w.timer);
+        if (r < 0) {
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk158[1] = 0x22;
+            net_common_w.wait = 0x20;
+            net_common_w.unk15 = 2;
+            net_common_w.unk158[3] = 0;
+            net_common_w.timer = 0;
+            net_common_w.unk80 = InetDNAS2ConnectGetError();
+        } else if (r > 0) {
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk158[1] = 0x14;
+            net_common_w.unk158[3] = 0;
+            net_common_w.wait = 0;
+            *(s32 *)net_common_w.unk84 = D_006357C8[0];
+            gCurrentUpdatePatch[0] = gOptionsWorkMemory[0];
+            gCurrentUpdatePatchWork[0] = gCurrentUpdatePatch[0] + 0x8000;
+            gCurrentUpdatePatchInfo[0] = gCurrentUpdatePatchWork[0] + 0x8000;
+            memcpy((void *)gCurrentUpdatePatch[0], D_00672AB0, 0x8000);
+        }
+        break;
+    case 0x14:
+        Net_ScreensStartStop(2);
+        net_common_w.unk158[1]++;
+        net_common_w.unk158[2] = 0;
+        break;
+    case 0x15:
+        r = InetDNAS2ConnectNetStart((s8 *)&net_common_w.unk158[3], &net_common_w.wait,
+                gCurrentUpdatePatch[0], *(s32 *)net_common_w.unk84, 0x8000);
+        if (0 < r) {
+            net_common_w.timer = r;
+            net_common_w.unk158[1] = 0x16;
+            net_common_w.wait = 0x72;
+            net_common_w.unk15 = 3;
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk158[3] = 0;
+            info->size = r;
+        } else if (r < 0) {
+            net_common_w.timer = 0;
+            net_common_w.unk158[1] = 0x22;
+            net_common_w.wait = 0x20;
+            net_common_w.unk15 = 2;
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk158[3] = 0;
+            net_common_w.unk80 = InetDNAS2ConnectGetError();
+        }
+        break;
+    case 0x16:
+        if (--net_common_w.wait <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xA;
+            Ncm_spr_kill(0x4000);
+            Ncm_spr_kill(0x8000);
+            Ncm_spr_kill(0x02000000);
+            Ncm_spr_kill(0x2000);
+            Ncm_spr_kill(0x400);
+        } else if (net_common_w.wait < 0x3D && is_confirm_pressed() != 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xA;
+            Ncm_spr_kill(0x4000);
+            Ncm_spr_kill(0x8000);
+            Ncm_spr_kill(0x02000000);
+            Ncm_spr_kill(0x2000);
+            Ncm_spr_kill(0x400);
+        }
+        break;
+    case 0x17:
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.sub = 0;
+            net_common_w.unk3 = 0;
+            Ncm_spr_set_diarog_b();
+            strncpy(info->id, D_006357CC, 0xA);
+            strncpy(info->unkA, D_006357DC, 4);
+            Card_SetUpScreenF2(4, 1);
+        }
+        break;
+    case 0x18:
+        if (SaveScreen_RunF2(0x18) == 0) {
+            result = McActResult();
+            if (result == 0) {
+                memcpy(gUpdatePatch, (void *)gCurrentUpdatePatch[0], 0x8000);
+                memset(gUpdatePatchInfo, 0, 0x40);
+                memcpy(gUpdatePatchInfo, (void *)gCurrentUpdatePatchInfo[0], 0x18);
+                gCurrentUpdatePatch[0] = (s32)gUpdatePatch;
+                gCurrentUpdatePatchWork[0] = (s32)gUpdatePatchWork;
+                gCurrentUpdatePatchInfo[0] = (s32)gUpdatePatchInfo;
+                memcpy((void *)gCurrentUpdatePatchWork[0], (void *)gCurrentUpdatePatch[0], 0x8000);
+                net_common_w.unk158[3] = 0;
+                net_common_w.unk158[1] = 0x46;
+                *(s32 *)net_common_w.unk84 = info->size;
+                net_common_w.unk15 = 1;
+                net_common_w.wait = 0;
+                net_common_w.unk80 = 0;
+            } else {
+                net_common_w.unk158[1] = 0x19;
+                net_common_w.timer = 0xA;
+            }
+        }
+        break;
+    case 0x19:
+        if (--net_common_w.timer <= 0) {
+            Ncm_spr_BG_set();
+            Ncm_spr_set_diarog_b();
+            Ncm_spr_D_MENU_set(0xB, 2);
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk158[1] = 1;
+            net_common_w.timer = 0xA;
+            net_common_w.unkA = 1;
+        }
+        break;
+    case 0x22:
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.unk15 = 3;
+            net_common_w.timer = 0x2D;
+            Ncm_spr_kill(0x2000);
+        }
+        break;
+    case 0x23:
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xA;
+            Ncm_spr_kill(0x4000);
+            Ncm_spr_kill(0x8000);
+            Ncm_spr_kill(0x02000000);
+            Ncm_spr_kill(0x400);
+        }
+        break;
+    case 0x24:
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 5;
+            Ncm_spr_set_diarog_b();
+            Ncm_spr_DNAS_ERR_set();
+        }
+        break;
+    case 0x25:
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0x13B;
+            net_common_w.wait = 0xD2;
+        }
+        break;
+    case 0x26:
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1] = 0x32;
+            net_common_w.timer = 0xA;
+            net_common_w.unkA = 0;
+            Ncm_spr_kill(0x04000000);
+        } else if (net_common_w.timer <= net_common_w.wait && is_confirm_pressed() != 0) {
+            net_common_w.unk158[1] = 0x32;
+            net_common_w.timer = 0xA;
+            Ncm_spr_kill(0x04000000);
+        }
+        break;
+    case 0x32:
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xF;
+            net_common_w.unkA = 1;
+            Ncm_spr_D_MENU_set(0xB, 2);
+        }
+        break;
+    case 0x33:
+        Ncm_mssage_disp_req(0x54);
+        Ncm_menu_disp_req(4);
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xE10;
+        }
+        break;
+    case 0x34:
+        Ncm_mssage_disp_req(0x54);
+        Ncm_menu_disp_req(4);
+        if (net_common_w.timer <= 0) {
+            net_common_w.unkA = 0;
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xA;
+            Ncm_spr_kill(0x80000);
+            Ncm_spr_kill(0x100000);
+            Ncm_spr_kill2(0x200000);
+        } else {
+            r = read_pad_presses();
+            if (r & 1 && net_common_w.unkA != 0) {
+                net_common_w.unkA = 0;
+                play_cursor_sound();
+            } else if (r & 2 && net_common_w.unkA != 1) {
+                net_common_w.unkA = 1;
+                play_cursor_sound();
+            } else if (is_confirm_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill(0x200000);
+                if (net_common_w.unkA == 0) {
+                    Ncm_spr_kill(0x400);
+                    net_common_w.unk158[1]++;
+                    net_common_w.timer = 0xA;
+                } else {
+                    net_common_w.unk158[1] = 0x37;
+                    net_common_w.timer = 0xA;
+                }
+            } else if (is_cancel_pressed() != 0) {
+                Ncm_spr_kill(0x80000);
+                Ncm_spr_kill(0x100000);
+                Ncm_spr_kill2(0x200000);
+                net_common_w.unk158[1] = 0x37;
+                net_common_w.timer = 0xA;
+            }
+        }
+        break;
+    case 0x35:
+        if (--net_common_w.timer <= 0) {
+            Ncm_spr_kill_all();
+            memset(D_00672AB0, 0, 0x8000);
+            gCurrentUpdatePatch[0] = (s32)gUpdatePatch;
+            gCurrentUpdatePatchWork[0] = (s32)gUpdatePatchWork;
+            gCurrentUpdatePatchInfo[0] = (s32)gUpdatePatchInfo;
+            result = -1;
+        }
+        break;
+    case 0x36:
+        gCurrentUpdatePatch[0] = (s32)gUpdatePatch;
+        gCurrentUpdatePatchWork[0] = (s32)gUpdatePatchWork;
+        gCurrentUpdatePatchInfo[0] = (s32)gUpdatePatchInfo;
+        result = -1;
+        break;
+    case 0x37:
+        if (--net_common_w.timer <= 0) {
+            Ncm_spr_BG_set();
+            Ncm_spr_set_diarog_b();
+            Ncm_spr_D_MENU_set(0xB, 2);
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk158[1] = 1;
+            net_common_w.timer = 0xA;
+            net_common_w.unkA = 1;
+        }
+        break;
+    case 0x46:
+        r = func_006AF1D0((s8 *)&net_common_w.unk158[3], &net_common_w.wait,
+                gCurrentUpdatePatchWork[0], *(s32 *)net_common_w.unk84, 0x8000);
+        if (0 < r) {
+            memcpy(D_002F87F0, info->id, 0xA);
+            apply_overlay_patch(0);
+            apply_overlay_patch(4);
+            if (is_overlay_loaded(9, 1) != 0) {
+                apply_overlay_patch(0xA);
+            } else if (is_overlay_loaded(8, 1) != 0) {
+                apply_overlay_patch(9);
+            }
+            net_common_w.unk158[2] = 0;
+            net_common_w.timer = 0x18;
+            net_common_w.unk15 = 3;
+            net_common_w.unk158[3] = 0;
+            net_common_w.unk158[1]++;
+            net_common_w.wait = 0;
+        } else if (r < 0) {
+            net_common_w.timer = 0;
+            net_common_w.unk158[1] = 0x22;
+            net_common_w.wait = 0x20;
+            net_common_w.unk15 = 2;
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk158[3] = 0;
+            net_common_w.unk80 = InetDNAS2ConnectGetError();
+        }
+        break;
+    case 0x47:
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            Net_fade_execute(0, 0x14, 1);
+        }
+        break;
+    case 0x48:
+        if (Net_fade_check() == 0) {
+            net_common_w.unk158[1]++;
+            Ncm_spr_kill_all();
+        }
+        break;
+    case 0x49:
+        gCurrentUpdatePatch[0] = (s32)gUpdatePatch;
+        gCurrentUpdatePatchWork[0] = (s32)gUpdatePatchWork;
+        gCurrentUpdatePatchInfo[0] = (s32)gUpdatePatchInfo;
+        result = 1;
+        break;
+    }
+    return result;
+}
+#else
+/* The update patch's steps at the network start, one a frame (Monster Hunter's ms_net_patch_set): loads the settings
+   file, compares its patch record with the one in memory, runs the DNAS check, downloads the patch with the DNAS
+   program's functions and applies it, saves the new record to the memory card, and shows each failure's message
+   until a button or its time ends. Returns what its last steps leave in the result: 0 while it runs. The step, the
+   sub-step and the DNAS step are the work's unk158[1], [2] and [3].
+   File 1 JP/US only. */
+// src: MH1 ms_net_patch_set (mh1-xbox, MIT), by its place after ms_net_patch_set_init and the same steps
+s32 ms_net_patch_set(void) {
+    s32 r;
+    s32 result;
+    UpdatePatchRecord *info;
+
+    result = 0;
+    info = (UpdatePatchRecord *)gUpdatePatchInfo;
+    switch (net_common_w.unk158[1]) {
+    case 0:
+        switch (net_common_w.unk158[2]) {
+        case 0:
+            net_common_w.unk158[2]++;
             break;
         default:
-            PS_STEP++;
-            PS_SUB = 0;
-            NET_DNAS_STATE = 0;
-            D_0068C66E[0] = 0;
-            D_0068C670[0] = 0;
+            net_common_w.unk158[1]++;
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk15 = 0;
+            net_common_w.message = 0;
+            net_common_w.unk80 = 0;
             reset_net_screens(0);
             Net_work_init_all();
             Net_setBGcolor(0);
@@ -1209,173 +1353,173 @@ s32 run_net_patch_screen(void) {
         break;
     case 1:
         if (close_net_screens_when_ready() != 0) {
-            PS_STEP++;
+            net_common_w.unk158[1]++;
         }
         break;
     case 2:
-        if (net_ready_flag_get() != 0) {
-            PS_STEP++;
+        if (Net_ReadyFlagGet() != 0) {
+            net_common_w.unk158[1]++;
             Ncm_spr_BG_set();
             Ncm_spr_set_diarog_b();
-            net_common_w.wait = 0xA;
+            net_common_w.timer = 0xA;
         }
         break;
     case 3:
-        if (--net_common_w.wait <= 0) {
-            PS_SUB = 0;
-            PS_STEP++;
-            D_0068C74B[0] = 0;
-            net_common_w.unk2[0] = 0;
-            net_common_w.unk2[1] = 0;
-            net_common_w.wait = 0;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk158[3] = 0;
+            net_common_w.sub = 0;
+            net_common_w.unk3 = 0;
+            net_common_w.timer = 0;
         }
         break;
     case 4:
-        switch (load_net_settings_from_card()) {
+        r = NetAutoLoad();
+        switch (r) {
         case 0:
             break;
         case 1:
-            if (strncmp(D_00639ACC, (char *)info, 10) == 0) {
-                D_0068C66F[0] = 0;
-                PS_STEP++;
+            if (strncmp(D_00639ACC, info->id, 0xA) == 0) {
+                net_common_w.unk158[1]++;
+                net_common_w.unk7F = 0;
             } else {
-                PS_STEP = 0x14;
-                D_0068C66F[0] = 1;
+                net_common_w.unk158[1] = 0x14;
+                net_common_w.unk7F = 1;
             }
             D_0023C0D0 = D_0023C0E4;
-            net_common_w.wait = 0xA;
-            D_0068C601[0] = 1;
+            net_common_w.timer = 0xA;
+            net_common_w.unk11 = 1;
             Net_fade_execute(0, 0x14, 1);
             break;
         case -1:
-            PS_STEP = 0x32;
-            net_common_w.wait = 0xA;
-            break;
+            net_common_w.unk158[1] = 0x32;
+            net_common_w.timer = 0xA;
         }
         break;
     case 5:
         if (Net_fade_check() == 0) {
-            PS_STEP++;
-            D_0068C601[0] = 1;
+            net_common_w.unk158[1]++;
+            net_common_w.unk11 = 1;
             Ncm_spr_kill_all();
         }
         break;
     case 6:
         if (Net_LoadOverlay(1) != 0) {
-            PS_STEP++;
-            net_common_w.wait = 0x1E;
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0x1E;
         }
         break;
     case 7:
-        if (--net_common_w.wait == 0) {
-            PS_STEP++;
+        if (--net_common_w.timer == 0) {
+            net_common_w.unk158[1]++;
         }
         break;
     case 8:
         if (close_net_screens_when_ready() != 0) {
-            PS_STEP++;
+            net_common_w.unk158[1]++;
         }
         break;
     case 9:
-        if (net_ready_flag_get() != 0) {
-            PS_STEP++;
-            net_common_w.wait = 0xA;
+        if (Net_ReadyFlagGet() != 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xA;
             Ncm_spr_BG_set();
             Ncm_spr_set_diarog_b();
             Net_fade_execute(0, 0x14, 0);
         }
         break;
-    case 0xA:
+    case 10:
         Ncm_mssage_disp_req(0x51);
         queue_net_item_kind2(9);
-        if (--net_common_w.wait <= 0) {
-            D_0068C74B[0] = 0;
-            PS_STEP++;
-            D_0068C674[0] = *(s32 *)(info + 0x14);
-            NET_DNAS_STATE = 1;
-            net_common_w.fade = 0;
-            D_0068C670[0] = 0;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.unk158[3] = 0;
+            *(s32 *)net_common_w.unk84 = info->size;
+            net_common_w.unk15 = 1;
+            net_common_w.wait = 0;
+            net_common_w.unk80 = 0;
             memcpy(gUpdatePatchWork, gUpdatePatch, 0x8000);
         }
         break;
-    case 0xB:
-        if (D_0068C66F[0] == 0) {
+    case 11:
+        if ((s8)net_common_w.unk7F == 0) {
             Ncm_mssage_disp_req(0x51);
             queue_net_item_kind2(9);
         } else {
             Ncm_mssage_disp_req(0x5B);
         }
-        res = func_743F50(D_0068C74B, &net_common_w.fade, gUpdatePatchWork, D_0068C674[0], 0x8000);
-        if (0 < res) {
+        r = func_00743F50((s8 *)&net_common_w.unk158[3], &net_common_w.wait,
+                          gUpdatePatchWork, *(s32 *)net_common_w.unk84, 0x8000);
+        if (0 < r) {
             apply_overlay_patch(0);
-            PS_SUB = 0;
-            net_common_w.wait = 0x5A;
-            NET_DNAS_STATE = 3;
-            D_0068C74B[0] = 0;
-            net_common_w.fade = 0;
-            PS_STEP++;
-        } else if (res < 0) {
+            net_common_w.unk158[2] = 0;
+            net_common_w.timer = 0x5A;
+            net_common_w.unk15 = 3;
+            net_common_w.unk158[1]++;
+            net_common_w.unk158[3] = 0;
             net_common_w.wait = 0;
-            PS_STEP = 0x2C;
-            net_common_w.fade = 0x20;
-            NET_DNAS_STATE = 2;
-            PS_SUB = 0;
-            D_0068C74B[0] = 0;
-            D_0068C670[0] = D_0023C244;
+        } else if (r < 0) {
+            net_common_w.timer = 0;
+            net_common_w.unk158[1] = 0x2C;
+            net_common_w.wait = 0x20;
+            net_common_w.unk15 = 2;
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk158[3] = 0;
+            net_common_w.unk80 = D_0023C244;
         }
         break;
-    case 0xC:
-        if (D_0068C66F[0] == 0) {
+    case 12:
+        if ((s8)net_common_w.unk7F == 0) {
             Ncm_mssage_disp_req(0x51);
             queue_net_item_kind2(9);
         } else {
             Ncm_mssage_disp_req(0x5B);
         }
-        if (--net_common_w.wait <= 0) {
-            PS_STEP++;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
             Net_fade_execute(0, 0x14, 1);
-        } else if (net_common_w.wait < 0x3C && is_confirm_pressed() != 0) {
-            PS_STEP++;
+        } else if (net_common_w.timer < 0x3C && is_confirm_pressed() != 0) {
+            net_common_w.unk158[1]++;
             Net_fade_execute(0, 0x14, 1);
         }
         break;
-    case 0xD:
-        if (Net_fade_check() != 0) {
-            break;
+    case 13:
+        if (Net_fade_check() == 0) {
+            net_common_w.unk158[1]++;
+            Ncm_spr_kill_all();
+        case 14:
+            result = 1;
         }
-        PS_STEP++;
-        Ncm_spr_kill_all();
-    case 0xE:
-        r = 1;
         break;
     case 0x14:
         if (Net_fade_check() == 0) {
-            PS_STEP++;
-            D_0068C601[0] = 1;
+            net_common_w.unk158[1]++;
+            net_common_w.unk11 = 1;
             Ncm_spr_kill_all();
         }
         break;
     case 0x15:
         if (Net_LoadOverlay(1) != 0) {
-            PS_STEP++;
-            net_common_w.wait = 0x1E;
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0x1E;
         }
         break;
     case 0x16:
-        if (--net_common_w.wait == 0) {
-            PS_STEP++;
+        if (--net_common_w.timer == 0) {
+            net_common_w.unk158[1]++;
         }
         break;
     case 0x17:
         if (close_net_screens_when_ready() != 0) {
-            PS_STEP++;
+            net_common_w.unk158[1]++;
         }
         break;
     case 0x18:
-        if (net_ready_flag_get() != 0) {
-            NET_CHOICE = 0;
-            net_common_w.wait = 0xF;
-            PS_STEP++;
+        if (Net_ReadyFlagGet() != 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.unkA = 0;
+            net_common_w.timer = 0xF;
             Ncm_spr_BG_set();
             Ncm_spr_set_diarog_b();
             Ncm_spr_D_MENU_set(0xB, 2);
@@ -1387,10 +1531,10 @@ s32 run_net_patch_screen(void) {
         Ncm_menu_disp_req(4);
         queue_net_item_kind2(0xA);
         queue_net_item_kind2(0xB);
-        if (--net_common_w.wait <= 0) {
-            NET_CHOICE = 0;
-            net_common_w.wait = 0xE10;
-            PS_STEP++;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.unkA = 0;
+            net_common_w.timer = 0xE10;
         }
         break;
     case 0x1A:
@@ -1398,43 +1542,41 @@ s32 run_net_patch_screen(void) {
         Ncm_menu_disp_req(4);
         queue_net_item_kind2(0xA);
         queue_net_item_kind2(0xB);
-        if (--net_common_w.wait <= 0) {
-            NET_CHOICE = 0;
-            PS_STEP = 0x46;
-            net_common_w.wait = 0xA;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unkA = 0;
+            net_common_w.unk158[1] = 0x46;
+            net_common_w.timer = 0xA;
             Ncm_spr_kill(0x80000);
             Ncm_spr_kill(0x100000);
             Ncm_spr_kill2(0x200000);
         } else {
-            res = read_pad_presses();
-            if (res & 1) {
-                if (NET_CHOICE != 0) {
-                    NET_CHOICE = 0;
+            r = read_pad_presses();
+            if (r & 1) {
+                if (net_common_w.unkA != 0) {
+                    net_common_w.unkA = 0;
                     play_cursor_sound();
                 }
-            } else if (res & 2) {
-                if (NET_CHOICE != 1) {
-                    NET_CHOICE = 1;
-                    play_cursor_sound();
-                }
+            } else if (r & 2 && net_common_w.unkA != 1) {
+                net_common_w.unkA = 1;
+                play_cursor_sound();
             }
             if (is_confirm_pressed() != 0) {
                 Ncm_spr_kill(0x80000);
                 Ncm_spr_kill(0x100000);
                 Ncm_spr_kill(0x200000);
-                if (NET_CHOICE == 0) {
-                    PS_STEP++;
-                    net_common_w.wait = 0xA;
+                if (net_common_w.unkA == 0) {
+                    net_common_w.unk158[1]++;
+                    net_common_w.timer = 0xA;
                 } else {
-                    PS_STEP = 0x46;
-                    net_common_w.wait = 0xA;
+                    net_common_w.unk158[1] = 0x46;
+                    net_common_w.timer = 0xA;
                 }
             } else if (is_cancel_pressed() != 0) {
                 Ncm_spr_kill(0x80000);
                 Ncm_spr_kill(0x100000);
                 Ncm_spr_kill2(0x200000);
-                PS_STEP = 0x46;
-                net_common_w.wait = 0xA;
+                net_common_w.unk158[1] = 0x46;
+                net_common_w.timer = 0xA;
             }
         }
         break;
@@ -1442,16 +1584,16 @@ s32 run_net_patch_screen(void) {
         Ncm_mssage_disp_req(0x52);
         queue_net_item_kind2(0xA);
         queue_net_item_kind2(0xB);
-        if (--net_common_w.wait <= 0) {
-            PS_STEP++;
-            net_common_w.wait = 0xA;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xA;
         }
         break;
     case 0x1C:
         Ncm_mssage_disp_req(0x53);
-        if (--net_common_w.wait <= 0) {
-            D_0068C74B[0] = 0;
-            PS_STEP++;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.unk158[3] = 0;
             Net_McWorkInit();
             McActInit(0);
         }
@@ -1459,424 +1601,415 @@ s32 run_net_patch_screen(void) {
     case 0x1D:
         Ncm_mssage_disp_req(0x53);
         if (func_00593730(1) != 0) {
-            PS_STEP++;
-            D_0068C669[0] = D_0023C0D0;
-            McActSave0Set(D_0068C669[0], gOptionsWorkMemory[0] + 0x31F000, 0);
+            net_common_w.unk158[1]++;
+            net_common_w.unk79 = D_0023C0D0;
+            McActSave0Set(net_common_w.unk79, gOptionsWorkMemory[0] + 0x31F000, 0);
         }
         break;
     case 0x1E:
         Ncm_mssage_disp_req(0x53);
         McActMain();
-        switch (McActResult()) {
-        case -0xFB:
+        r = McActResult();
+        switch (r) {
+        case -251:
         case 0:
-            PS_STEP++;
-            net_common_w.wait = 0xA;
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xA;
             Ncm_spr_kill_all_ex_BG();
             break;
-        case -0xFE:
-        case -0x100:
-        case -0xFD:
-        case -0xFC:
-            PS_STEP = 0x2A;
-            net_common_w.wait = 0xA;
-            D_0068C66E[0] = 6;
+        case -254:
+        case -256:
+        case -253:
+        case -252:
+            net_common_w.unk158[1] = 0x2A;
+            net_common_w.timer = 0xA;
+            net_common_w.message = 6;
             break;
-        case -0xFF:
-            PS_STEP = 0x28;
-            net_common_w.wait = 0xA;
-            D_0068C66E[0] = 5;
+        case -255:
+            net_common_w.unk158[1] = 0x28;
+            net_common_w.timer = 0xA;
+            net_common_w.message = 5;
             break;
         }
         break;
     case 0x1F:
-        if (--net_common_w.wait <= 0) {
-            PS_STEP++;
-            net_common_w.wait = 0xA;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xA;
             Ncm_spr_set_diarog_b();
         }
         break;
     case 0x20:
-        if (--net_common_w.wait <= 0) {
-            D_0068C74B[0] = 0;
-            PS_STEP++;
-            NET_DNAS_STATE = 1;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.unk158[3] = 0;
+            net_common_w.unk15 = 1;
+            net_common_w.timer = 0;
             net_common_w.wait = 0;
-            net_common_w.fade = 0;
-            NET_CHOICE = 0;
-            D_0068C670[0] = 0;
+            net_common_w.unkA = 0;
+            net_common_w.unk80 = 0;
             Ncm_spr_DNAS_set();
             Ncm_spr_PRG_BAR_set();
         }
         break;
     case 0x21:
-        if (start_cancel_check(&NET_CHOICE) != 0) {
-            net_common_w.fade = 0x1E;
+        if (start_cancel_check(&net_common_w.unkA) != 0) {
+            net_common_w.wait = 0x1E;
         }
-        res = func_7437E0(D_0068C74B, &net_common_w.fade, &net_common_w.wait, 1);
-        if (res < 0) {
-            PS_SUB = 0;
-            PS_STEP = 0x2C;
-            net_common_w.fade = 0x20;
-            NET_DNAS_STATE = 2;
-            D_0068C74B[0] = 0;
+        r = func_007437E0((s8 *)&net_common_w.unk158[3], &net_common_w.wait, &net_common_w.timer, 1);
+        if (r < 0) {
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk158[1] = 0x2C;
+            net_common_w.wait = 0x20;
+            net_common_w.unk15 = 2;
+            net_common_w.unk158[3] = 0;
+            net_common_w.timer = 0;
+            net_common_w.unk80 = D_0023C244;
+        } else if (r > 0) {
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk158[1]++;
+            net_common_w.unk158[3] = 0;
             net_common_w.wait = 0;
-            D_0068C670[0] = D_0023C244;
-        } else if (res > 0) {
-            PS_SUB = 0;
-            D_0068C74B[0] = 0;
-            net_common_w.fade = 0;
-            PS_STEP++;
-            D_0068C674[0] = D_00639AC8[0];
+            *(s32 *)net_common_w.unk84 = D_00639AC8[0];
             memcpy(gUpdatePatch, gUpdatePatchWork, 0x8000);
         }
         break;
     case 0x22:
-        res = func_743E10(D_0068C74B, &net_common_w.fade, gUpdatePatch, D_0068C674[0], 0x8000);
-        if (0 < res) {
-            net_common_w.wait = res;
-            PS_STEP = 0x23;
-            net_common_w.fade = 0x72;
-            NET_DNAS_STATE = 3;
-            PS_SUB = 0;
-            D_0068C74B[0] = 0;
-            *(s32 *)(info + 0x14) = res;
-        } else if (res < 0) {
-            net_common_w.wait = 0;
-            PS_STEP = 0x2C;
-            net_common_w.fade = 0x20;
-            NET_DNAS_STATE = 2;
-            PS_SUB = 0;
-            D_0068C74B[0] = 0;
-            D_0068C670[0] = D_0023C244;
+        r = func_00743E10((s8 *)&net_common_w.unk158[3], &net_common_w.wait,
+                          gUpdatePatch, *(s32 *)net_common_w.unk84, 0x8000);
+        if (0 < r) {
+            net_common_w.timer = r;
+            net_common_w.unk158[1] = 0x23;
+            net_common_w.wait = 0x72;
+            net_common_w.unk15 = 3;
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk158[3] = 0;
+            info->size = r;
+        } else if (r < 0) {
+            net_common_w.timer = 0;
+            net_common_w.unk158[1] = 0x2C;
+            net_common_w.wait = 0x20;
+            net_common_w.unk15 = 2;
+            net_common_w.unk158[2] = 0;
+            net_common_w.unk158[3] = 0;
+            net_common_w.unk80 = D_0023C244;
         }
         break;
     case 0x23:
-        if (--net_common_w.fade <= 0) {
-            PS_STEP++;
-            net_common_w.wait = 0xA;
+        if (--net_common_w.wait <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xA;
             Ncm_spr_kill(0x4000);
             Ncm_spr_kill(0x8000);
-            Ncm_spr_kill(0x2000000);
+            Ncm_spr_kill(0x02000000);
             Ncm_spr_kill(0x2000);
             Ncm_spr_kill(0x400);
-        } else if (net_common_w.fade < 0x3D && is_confirm_pressed() != 0) {
-            PS_STEP++;
-            net_common_w.wait = 0xA;
+        } else if (net_common_w.wait < 0x3D && is_confirm_pressed() != 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xA;
             Ncm_spr_kill(0x4000);
             Ncm_spr_kill(0x8000);
-            Ncm_spr_kill(0x2000000);
+            Ncm_spr_kill(0x02000000);
             Ncm_spr_kill(0x2000);
             Ncm_spr_kill(0x400);
         }
         break;
     case 0x24:
-        if (--net_common_w.wait <= 0) {
-            net_common_w.unk2[0] = 0;
-            PS_STEP++;
-            net_common_w.unk2[1] = 0;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.sub = 0;
+            net_common_w.unk3 = 0;
             Ncm_spr_set_diarog_b();
-            strncpy((char *)info, D_00639ACC, 10);
-            strncpy((char *)info + 0xA, D_00639ADC, 4);
+            strncpy(info->id, D_00639ACC, 0xA);
+            strncpy(info->unkA, D_00639ADC, 4);
         }
         break;
     case 0x25:
-        switch (run_card_screen()) {
+        r = run_card_screen();
+        switch (r) {
         case 1:
-            D_0068C74B[0] = 0;
-            PS_STEP = 0xB;
-            D_0068C674[0] = *(s32 *)(info + 0x14);
-            net_common_w.fade = 0;
+            net_common_w.unk158[3] = 0;
+            net_common_w.unk158[1] = 0xB;
+            *(s32 *)net_common_w.unk84 = info->size;
+            net_common_w.wait = 0;
             memcpy(gUpdatePatchWork, gUpdatePatch, 0x8000);
-            D_0068C670[0] = 0;
-            NET_DNAS_STATE = 1;
+            net_common_w.unk80 = 0;
+            net_common_w.unk15 = 1;
             break;
         case -1:
-            PS_STEP = 0x26;
-            net_common_w.wait = 0xA;
-            break;
+            net_common_w.unk158[1] = 0x26;
+            net_common_w.timer = 0xA;
         }
         break;
     case 0x26:
-        if (--net_common_w.wait <= 0) {
-            NET_CHOICE = 0;
-            PS_STEP = 0x19;
-            net_common_w.wait = 0xA;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unkA = 0;
+            net_common_w.unk158[1] = 0x19;
+            net_common_w.timer = 0xA;
             Ncm_spr_D_MENU_set(0xB, 2);
         }
         break;
     case 0x28:
-        if (--net_common_w.wait <= 0) {
-            PS_STEP++;
-            net_common_w.wait = 0x96;
-            D_0068C66E[0] = 5;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0x96;
+            net_common_w.message = 5;
         }
         break;
     case 0x29:
-        Ncm_mssage_disp_req(D_0068C66E[0] + 0x51);
-        if (--net_common_w.wait <= 0) {
-            PS_STEP = 0x32;
-            net_common_w.wait = 0xA;
-        } else if (net_common_w.wait < 0x5B && is_confirm_pressed() != 0) {
-            PS_STEP = 0x32;
-            net_common_w.wait = 0xA;
+        Ncm_mssage_disp_req((net_common_w.message + 0x51) & 0xFF);
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1] = 0x32;
+            net_common_w.timer = 0xA;
+        } else if (net_common_w.timer < 0x5B && is_confirm_pressed() != 0) {
+            net_common_w.unk158[1] = 0x32;
+            net_common_w.timer = 0xA;
         }
         break;
     case 0x2A:
-        if (--net_common_w.wait <= 0) {
-            PS_STEP = 0x29;
-            net_common_w.wait = 0x96;
-            D_0068C66E[0] = 6;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1] = 0x29;
+            net_common_w.timer = 0x96;
+            net_common_w.message = 6;
         }
         break;
     case 0x2B:
-        if (--net_common_w.wait <= 0) {
-            PS_STEP = 0x29;
-            net_common_w.wait = 0x96;
-            D_0068C66E[0] = 7;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1] = 0x29;
+            net_common_w.timer = 0x96;
+            net_common_w.message = 7;
         }
         break;
     case 0x2C:
-        if (--net_common_w.wait <= 0) {
-            PS_STEP++;
-            NET_DNAS_STATE = 3;
-            net_common_w.wait = 0x2D;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.unk15 = 3;
+            net_common_w.timer = 0x2D;
             Ncm_spr_kill(0x2000);
         }
         break;
     case 0x2D:
-        if (--net_common_w.wait <= 0) {
-            PS_STEP++;
-            net_common_w.wait = 0xA;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xA;
             Ncm_spr_kill(0x4000);
             Ncm_spr_kill(0x8000);
-            Ncm_spr_kill(0x2000000);
+            Ncm_spr_kill(0x02000000);
             Ncm_spr_kill(0x400);
         }
         break;
     case 0x2E:
-        if (--net_common_w.wait <= 0) {
-            PS_STEP++;
-            net_common_w.wait = 5;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 5;
             Ncm_spr_set_diarog_b();
             Ncm_spr_DNAS_ERR_set();
         }
         break;
     case 0x2F:
-        if (--net_common_w.wait <= 0) {
-            PS_STEP++;
-            net_common_w.wait = 0x13B;
-            net_common_w.fade = 0xD2;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0x13B;
+            net_common_w.wait = 0xD2;
         }
         break;
     case 0x30:
-        if (--net_common_w.wait <= 0) {
-            NET_CHOICE = 0;
-            PS_STEP = 0x46;
-            net_common_w.wait = 0xA;
-            Ncm_spr_kill(0x4000000);
-        } else if (net_common_w.wait <= net_common_w.fade && is_confirm_pressed() != 0) {
-            PS_STEP = 0x46;
-            net_common_w.wait = 0xA;
-            Ncm_spr_kill(0x4000000);
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unkA = 0;
+            net_common_w.unk158[1] = 0x46;
+            net_common_w.timer = 0xA;
+            Ncm_spr_kill(0x04000000);
+        } else if (net_common_w.timer <= net_common_w.wait && is_confirm_pressed() != 0) {
+            net_common_w.unk158[1] = 0x46;
+            net_common_w.timer = 0xA;
+            Ncm_spr_kill(0x04000000);
         }
         break;
     case 0x46:
-        if (--net_common_w.wait <= 0) {
-            NET_CHOICE = 0;
-            PS_STEP++;
-            net_common_w.wait = 0xF;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.unkA = 0;
+            net_common_w.timer = 0xF;
             Ncm_spr_D_MENU_set(0xB, 2);
         }
         break;
     case 0x47:
         Ncm_mssage_disp_req(0x54);
         Ncm_menu_disp_req(4);
-        if (--net_common_w.wait <= 0) {
-            PS_STEP++;
-            net_common_w.wait = 0xE10;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xE10;
         }
         break;
     case 0x48:
         Ncm_mssage_disp_req(0x54);
         Ncm_menu_disp_req(4);
-        if (--net_common_w.wait <= 0) {
-            NET_CHOICE = 0;
-            net_common_w.wait = 0xA;
-            PS_STEP++;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.unkA = 0;
+            net_common_w.timer = 0xA;
             Ncm_spr_kill(0x80000);
             Ncm_spr_kill(0x100000);
             Ncm_spr_kill2(0x200000);
         } else {
-            res = read_pad_presses();
-            if (res & 1) {
-                if (NET_CHOICE != 0) {
-                    NET_CHOICE = 0;
+            r = read_pad_presses();
+            if (r & 1) {
+                if (net_common_w.unkA != 0) {
+                    net_common_w.unkA = 0;
                     play_cursor_sound();
                 }
-            } else if (res & 2) {
-                if (NET_CHOICE != 1) {
-                    NET_CHOICE = 1;
-                    play_cursor_sound();
-                }
+            } else if (r & 2 && net_common_w.unkA != 1) {
+                net_common_w.unkA = 1;
+                play_cursor_sound();
             }
             if (is_confirm_pressed() != 0) {
                 Ncm_spr_kill(0x80000);
                 Ncm_spr_kill(0x100000);
                 Ncm_spr_kill(0x200000);
-                if (NET_CHOICE == 0) {
+                if (net_common_w.unkA == 0) {
                     Ncm_spr_kill(0x400);
-                    PS_STEP++;
-                    net_common_w.wait = 0xA;
+                    net_common_w.unk158[1]++;
+                    net_common_w.timer = 0xA;
                 } else {
-                    PS_STEP = 0x4B;
-                    net_common_w.wait = 0xA;
+                    net_common_w.unk158[1] = 0x4B;
+                    net_common_w.timer = 0xA;
                 }
             } else if (is_cancel_pressed() != 0) {
                 Ncm_spr_kill(0x80000);
                 Ncm_spr_kill(0x100000);
                 Ncm_spr_kill2(0x200000);
-                PS_STEP = 0x4B;
-                net_common_w.wait = 0xA;
+                net_common_w.unk158[1] = 0x4B;
+                net_common_w.timer = 0xA;
             }
         }
         break;
     case 0x49:
-        if (--net_common_w.wait <= 0) {
-            PS_STEP++;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
             Ncm_spr_kill_all();
             PatchInitCS();
         }
         break;
     case 0x4A:
-        r = -1;
+        result = -1;
         break;
     case 0x4B:
-        if (--net_common_w.wait <= 0) {
-            NET_CHOICE = 0;
-            PS_STEP = 0x19;
-            net_common_w.wait = 0xA;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unkA = 0;
+            net_common_w.unk158[1] = 0x19;
+            net_common_w.timer = 0xA;
             Ncm_spr_D_MENU_set(0xB, 2);
         }
         break;
     case 0x32:
-        if (--net_common_w.wait <= 0) {
-            NET_CHOICE = 0;
-            PS_STEP++;
-            net_common_w.wait = 0xA;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.unkA = 0;
+            net_common_w.timer = 0xA;
             Ncm_spr_D_MENU_set(0xB, 1);
         }
         break;
     case 0x33:
         Ncm_mssage_disp_req(0x55);
         Ncm_menu_disp_req(4);
-        if (--net_common_w.wait <= 0) {
-            PS_STEP++;
-            net_common_w.wait = 0xE10;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1]++;
+            net_common_w.timer = 0xE10;
         }
         break;
     case 0x34:
         Ncm_mssage_disp_req(0x55);
         Ncm_menu_disp_req(4);
-        if (--net_common_w.wait <= 0) {
+        if (--net_common_w.timer <= 0) {
             Ncm_spr_kill(0x80000);
             Ncm_spr_kill(0x100000);
             Ncm_spr_kill2(0x200000);
-            NET_CHOICE = 0;
-            net_common_w.wait = 0xA;
-            PS_STEP++;
+            net_common_w.unk158[1]++;
+            net_common_w.unkA = 0;
+            net_common_w.timer = 0xA;
             Net_fade_execute(0, 0x14, 1);
         } else {
-            res = read_pad_presses();
-            if (res & 1) {
-                if (NET_CHOICE != 0) {
-                    NET_CHOICE = 0;
+            r = read_pad_presses();
+            if (r & 1) {
+                if (net_common_w.unkA != 0) {
+                    net_common_w.unkA = 0;
                     play_cursor_sound();
                 }
-            } else if (res & 2) {
-                if (NET_CHOICE != 1) {
-                    NET_CHOICE = 1;
-                    play_cursor_sound();
-                }
+            } else if (r & 2 && net_common_w.unkA != 1) {
+                net_common_w.unkA = 1;
+                play_cursor_sound();
             }
             if (is_confirm_pressed() != 0) {
                 Ncm_spr_kill(0x80000);
                 Ncm_spr_kill(0x100000);
                 Ncm_spr_kill(0x200000);
-                if (NET_CHOICE == 0) {
-                    PS_STEP++;
-                    net_common_w.wait = 0xA;
+                if (net_common_w.unkA == 0) {
+                    net_common_w.unk158[1]++;
+                    net_common_w.timer = 0xA;
                     Net_fade_execute(0, 0x14, 1);
                 } else {
-                    PS_STEP = 0x37;
-                    net_common_w.wait = 0xA;
+                    net_common_w.unk158[1] = 0x37;
+                    net_common_w.timer = 0xA;
                 }
             } else if (is_cancel_pressed() != 0) {
                 Ncm_spr_kill(0x80000);
                 Ncm_spr_kill(0x100000);
                 Ncm_spr_kill2(0x200000);
-                PS_STEP = 0x37;
-                net_common_w.wait = 0xA;
+                net_common_w.unk158[1] = 0x37;
+                net_common_w.timer = 0xA;
             }
         }
         break;
     case 0x35:
         if (Net_fade_check() == 0) {
-            PS_STEP++;
+            net_common_w.unk158[1]++;
             Ncm_spr_kill_all();
             PatchInitCS();
         }
         break;
     case 0x36:
-        r = -1;
+        result = -1;
         break;
     case 0x37:
-        if (--net_common_w.wait <= 0) {
-            PS_STEP = 3;
-            net_common_w.wait = 0xF;
+        if (--net_common_w.timer <= 0) {
+            net_common_w.unk158[1] = 3;
+            net_common_w.timer = 0xF;
         }
         break;
     }
-    return r;
+    return result;
 }
 #endif
-/* Clears two steps of the network screens and marks the screens as ready.
-   Both games. */
-void ms_net_patch_set_init(void) {
-    D_0068C749[0] = 0;
-    D_0068C74A[0] = 0;
-    D_0068C601[0] = 1;
-}
 
 /* Always 1.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 is_fade_step_done(s32 unused) {
     return 1;
 }
 
 /* Plays the sound of a moved cursor.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void play_cursor_sound(void) {
     request_bank12_sound_by_event(0);
 }
 
 /* Plays the sound of confirm.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void play_confirm_sound(void) {
     request_bank12_sound_by_event(1);
 }
 
 /* read_pad_presses: read controller presses.
    Every button pressed this frame, with the repeats of held ones.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 read_pad_presses(void) {
-    return gMenuPad[0] | D_003063F8[0];
+    return gMenuPad.pressed | gMenuPad.repeat;
 }
 
 /* LoginPad_Held: login controller, held.
    The buttons pressed this frame on controller 1 (both of its pressed words), or 0 for another controller. The name
    is Monster Hunter 2's and says held, but the words read are the pressed ones.
-   File 1 only. */
+   File 1 JP/US only. */
 u32 LoginPad_Held(s8 pad) {
     if (pad != 0) {
         return 0;
@@ -1886,7 +2019,7 @@ u32 LoginPad_Held(s8 pad) {
 
 /* net_shot_ok_ck: check net shot ok.
    Whether confirm (circle) was pressed this frame; plays the confirm sound when it was.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 net_shot_ok_ck(s32 unused) {
     if (gPadInputPorts->pressed & 0x20) {
         play_confirm_sound();
@@ -1896,29 +2029,29 @@ s32 net_shot_ok_ck(s32 unused) {
 }
 
 /* Whether cancel (cross) was pressed this frame; plays the cancel sound when it was.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 net_shot_ng_ck(s32 unused) {
     if (gPadInputPorts->pressed & 0x10) {
-        func_0058D450();
+        Lobby_PlayCancelSound();
         return 1;
     }
     return 0;
 }
 
 /* Whether confirm was pressed, with its sound.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 is_confirm_pressed(void) {
     return net_shot_ok_ck(0);
 }
 
 /* Whether cancel was pressed, with its sound.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 is_cancel_pressed(void) {
     return net_shot_ng_ck(0);
 }
 
 /* The cursor after the directions in pad: 1 moves it up and 2 down, from 0 to max.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 static s32 cursor_index_step(u16 pad, s32 cur, s32 max) {
     if ((pad & 1) && cur != 0) {
         return cur - 1;
@@ -1931,51 +2064,51 @@ static s32 cursor_index_step(u16 pad, s32 cur, s32 max) {
 
 /* Moves the cursor of a yes or no list with up and down. Returns 1 when the first entry was confirmed, -1 when the
    second was confirmed or cancel was pressed, and 0 otherwise.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 net_yesno_operation_move(void) {
     u16 pad = read_pad_presses();
-    s32 old = D_0068C619[0];
+    s32 old = gNetCommonYesNo[0];
 
-    D_0068C619[0] = cursor_index_step(pad, old, 1);
-    if (old != D_0068C619[0]) {
+    gNetCommonYesNo[0] = cursor_index_step(pad, old, 1);
+    if (old != gNetCommonYesNo[0]) {
         play_cursor_sound();
         return 0;
     }
     if (is_confirm_pressed()) {
-        return D_0068C619[0] ? -1 : 1;
+        return gNetCommonYesNo[0] ? -1 : 1;
     }
     return -(is_cancel_pressed() != 0);
 }
 
 /* Empty.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Net_work_move(void) {
 }
 
 /* The network screens' draw step for one frame.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Net_trans_set(void) {
     draw_net_screens();
 }
 
 /* Whether the full-screen fade is still going on.
    match: int here, as run_join_yes_no takes the result unextended; is_fade_idle's file declares it s8
-   Both games. */
+   File 1 JP/US + File 2 only. */
 int Net_fade_check(void) {
-    D_0023C0D4 = FullFade_IsRunning();
-    return (s8) D_0023C0D4;
+    gNetFadeRunning = FullFade_IsRunning();
+    return (s8) gNetFadeRunning;
 }
 
-/* Clears the fade state and the pause work.
-   Both games. */
+/* Clears the fade state and the full-screen fade (clear_fullscreen_fade clears gFullscreenFade).
+   File 1 JP/US + File 2 only. */
 void Net_fade_kill(void) {
-    D_0023C0D4 = 0;
+    gNetFadeRunning = 0;
     clear_fullscreen_fade();
 }
 
 /* Starts a full-screen fade of one of two colours, picked by id: `in` 1 fades towards the colour and 0 away from it,
    over half of `frames`.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 Net_fade_execute(s16 id, s32 frames, s16 in) {
     s32 color = D_0023B620[id];
     s32 half = frames / 2;
@@ -1984,190 +2117,68 @@ s32 Net_fade_execute(s16 id, s32 frames, s16 in) {
     return 1;
 }
 
-/* Releases the scene and loads font 6 for a page of text.
-   Both games. */
-void load_text_page(void) {
+/* Goes back to the front end: releases the scene, loads font 6 and starts the text list, then go_to_front_end.
+   File 1 JP/US + File 2 only. */
+void Net_ReturnToFrontEnd(void) {
     release_scene_subsystems();
     load_font_and_start_text_list(6);
     go_to_front_end();
 }
 
 /* Draws no part of the network screens any more.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Net_all_reset(void) {
     Ncm_spr_kill_all();
 }
 
 /* Clears everything the network screens draw with (Net_all_reset).
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void reset_net_screens(s32 unused) {
     Net_all_reset();
 }
 
 /* Empty.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Net_work_init_all(void) {
 }
 
 /* Empty.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Net_setBGcolor(void) {
 }
 
 /* Sets the memory card work up, with 1.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Net_McWorkInit(void) {
     McActInit(1);
 }
 
 /* Empty.
-   File 1 only. */
+   File 1 JP/US only. */
 void func_0058D760(void) {
 }
 
 /* Empty.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Net_demo_camera_set(void) {
 }
 
-#ifndef VERSION_F2
-/* Where each of the settings screen's text fields is drawn, four halfwords a field: x (-1 to centre it), y, the
-   font size and the colour. */
-extern s16 D_005E4B30[12 * 4];
-extern s16 D_005E4B32[], D_005E4B34[], D_005E4B36[];   /* the same table from its second, third and fourth halfword */
-#define FIELD_X(k) D_005E4B30[k]                /* k: the field number times 4 */
-#define FIELD_Y(k) D_005E4B32[k]
-#define FIELD_SIZE(k) D_005E4B34[k]
-#define FIELD_COLOR(k) D_005E4B36[k]
-extern s32 D_005E4B10[];         /* the colours */
-extern char D_005F4D00[];        /* "%s", then two of the screen's words */
-extern char D_005F4D10[];
-extern char D_005F4D20[];
-extern char D_005F4D08[], D_005F4D18[], D_005F4D28[], D_005F4D38[];   /* the words after them */
-extern char D_0068C606[];
-extern char D_0068C613[];
-extern char D_0068C678[];
-extern s8 gNetMode[];
-void Text_WidenToDoubleByte(char *src, char *dst);
-char *strcpy(char *, const char *);
-char *strcat(char *, const char *);
-void set_active_font_render_flag(s32 on);
-void set_active_font_draw_order_second_entry(s32 order);
-void set_second_font_clut(s32 clut);
-void set_second_font_color(s32 color);
-void set_font_glyph_sizes(s32 w, s32 h);
-s32 ncm_center_x(u8 *s, s32 width);
-void set_active_font_cursor_xy_second_entry(s32 x, s32 y);
-void draw_text_no_shadow(char *s);
-
-/* Built at -O4,s, unlike the rest of the file. */
-#pragma optimization_level 4
-#pragma optimize_for_size on
-/* Draws text field `id` of the network settings screens: the name, the settings block's ID and a star for each
-   character of its password, the mode, the ID number, the countdown, the server's message, the name being edited,
-   the error code and the patch version, each at its place in D_005E4B30.
-   File 1 only. */
-void NetScreens_DrawField(s32 id) {
-    s8 *cfg = (s8 *)CNFile;
-    char text[0x80];
-    char num[0x14];
-    char id5[0xA];
-    char count[0xA];
-    char ver[0xB];
-    s16 n;
-    s32 i;
-    s32 k;
-
-    memset(text, 0, 0x80);
-    switch (id) {
-    case 0:
-        memset(num, 0, 0x14);
-        sprintf(num, D_005F4D00, D_0068C606);
-        Text_WidenToDoubleByte(num, text);
-        break;
-    case 1:
-        strcpy(text, (char *)cfg + 0x960);
-        break;
-    case 2:
-        n = strlen((char *)cfg + 0x96B);
-        if (n != 0) {
-            for (i = 0; i < n; i++) {
-                text[i] = '*';
-            }
-        }
-        break;
-    case 3:
-        if (gNetMode[0] == 0) {
-            strcpy(text, D_005F4D08);
-        } else {
-            strcpy(text, D_005F4D10);
-        }
-        break;
-    case 4:
-        if (gNetMode[0] != 0) {
-            memset(id5, 0, 0xA);
-            sprintf(id5, D_005F4D00, D_0068C613);
-            Text_WidenToDoubleByte(id5, text);
-        }
-        break;
-    case 5:
-        memset(count, 0, 0xA);
-        sprintf(count, D_005F4D18, net_common_w.wait);
-        Text_WidenToDoubleByte(count, text);
-        strcat(text, D_005F4D20);
-        break;
-    case 6:
-        memcpy(text, D_0068C678, 0x80);
-        break;
-    case 7:
-        memcpy(text, D_0068C654, 0x15);
-        break;
-    case 8:
-        sprintf(text, D_005F4D28, D_0068C670[0]);
-        break;
-    case 9:
-    case 10:
-    case 11:
-        memset(ver, 0, 0xB);
-        strncpy(ver, D_00639ADC, 1);
-        strcat(ver, D_005F4D38);
-        strncpy(ver + 2, D_00639ADC + 1, 3);
-        Text_WidenToDoubleByte(ver, text);
-        break;
-    }
-    k = id * 4;
-    set_active_font_render_flag(1);
-    set_active_font_draw_order_second_entry(-2);
-    set_second_font_clut(0);
-    set_second_font_color(D_005E4B10[FIELD_COLOR(k)]);
-    set_font_glyph_sizes(FIELD_SIZE(k), FIELD_SIZE(k) - 2);
-    if (FIELD_X(k) == -1) {
-        set_active_font_cursor_xy_second_entry(ncm_center_x((u8 *)text, FIELD_SIZE(k)), FIELD_Y(k));
-    } else {
-        set_active_font_cursor_xy_second_entry(FIELD_X(k), FIELD_Y(k));
-    }
-    draw_text_no_shadow(text);
-    set_active_font_render_flag(0);
-}
-#pragma optimize_for_size reset
-#pragma optimization_level reset
-#endif
 /* Draws nothing more.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x0026C3E0
 void Ncm_spr_kill_all(void) {
     net_common_w.parts = 0;
 }
 
 /* Draws nothing but the background.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x0026C3F0
 void Ncm_spr_kill_all_ex_BG(void) {
     net_common_w.parts = 1;
 }
 
 /* Stops drawing the parts in flag. The windows 0x200 and 0x200000 each have a part for closing, which this starts.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Ncm_spr_kill(u32 flag) {
     gNetCommonFlags[0] &= ~flag;
     if (flag == 0x200) {
@@ -2182,26 +2193,26 @@ void Ncm_spr_kill(u32 flag) {
 }
 
 /* Stops drawing the parts in mask.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x0026C490
 void Ncm_spr_kill2(s32 mask) {
     net_common_w.parts &= ~mask;
 }
 
 /* Empty.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Ncm_spr_BG_set(void) {
 }
 
 /* Draws the title.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x0026C4D0
 void Ncm_spr_TITLE_set(void) {
     net_common_w.parts |= 2;
 }
 
 /* Draws the large dialog.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x0026C4F0
 void Ncm_spr_set_diarog_b(void) {
     net_common_w.dialogSize = 0;
@@ -2209,7 +2220,7 @@ void Ncm_spr_set_diarog_b(void) {
 }
 
 /* Draws the middle dialog.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x0026C510
 void Ncm_spr_set_diarog_m(void) {
     net_common_w.parts |= 0x400;
@@ -2217,7 +2228,7 @@ void Ncm_spr_set_diarog_m(void) {
 }
 
 /* Draws the small dialog.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x0026C540
 void Ncm_spr_set_diarog_s(void) {
     net_common_w.parts |= 0x400;
@@ -2225,7 +2236,7 @@ void Ncm_spr_set_diarog_s(void) {
 }
 
 /* Draws the messages.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x0026C570
 void Ncm_spr_MESS_SET(void) {
     net_common_w.parts |= 4;
@@ -2233,40 +2244,40 @@ void Ncm_spr_MESS_SET(void) {
 
 /* Opens the first menu's window from the start of its opening animation; a and b are kept for the draw step, and
    what they set in the window is not worked out.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Ncm_spr_MENU_SET(s8 a, s8 b) {
     D_0068C624[0] = b;
     D_0068C625[0] = a;
-    D_0068C61A[0] = 0;
-    D_0068C61B[0] = 0;
+    gNetCommonBlink[0] = 0;
+    gNetCommonCursorFrame[0] = 0;
     gNetCommonFlags[0] |= 0x80;
     gNetCommonFlags[0] |= 0x100;
     gNetCommonFlags[0] |= 0x200;
 }
 
 /* Draws part 0x200, the first window, from the start of its opening.
-   File 1 only. */
+   File 1 JP/US only. */
 void open_first_window(void) {
-    D_0068C61A[0] = 0;
-    D_0068C61B[0] = 0;
+    gNetCommonBlink[0] = 0;
+    gNetCommonCursorFrame[0] = 0;
     gNetCommonFlags[0] |= 0x200;
 }
 
 /* Opens the second menu's window from the start of its opening animation, keeping a and b for the draw step as
    Ncm_spr_MENU_SET does for the first menu.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Ncm_spr_D_MENU_set(s8 a, s8 b) {
     D_0068C626[0] = b;
     D_0068C627[0] = a;
-    D_0068C61A[0] = 0;
-    D_0068C61B[0] = 0;
+    gNetCommonBlink[0] = 0;
+    gNetCommonCursorFrame[0] = 0;
     gNetCommonFlags[0] |= 0x80000;
     gNetCommonFlags[0] |= 0x100000;
     gNetCommonFlags[0] |= 0x200000;
 }
 
 /* Draws the connecting window from its start.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x0026C640
 void Ncm_spr_CON_AN_set(s32 unused) {
     net_common_w.unk38[0] = 0;
@@ -2279,13 +2290,13 @@ void Ncm_spr_CON_AN_set(s32 unused) {
 }
 
 /* Shows the progress bar.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Ncm_spr_PRG_BAR_set(void) {
     gNetCommonFlags[0] |= 0x2000;
 }
 
 /* Shows the DNAS disc check's screen, with its animations restarted.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Ncm_spr_DNAS_set(void) {
     D_0068C628[0] = 0;
     D_0068C629[0] = 0;
@@ -2299,26 +2310,26 @@ void Ncm_spr_DNAS_set(void) {
 }
 
 /* Shows the DNAS disc check's error.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Ncm_spr_DNAS_ERR_set(void) {
     gNetCommonFlags[0] |= 0x04000000;
 }
 
 /* Shows the screen's save-game part (Capcom spells it SVAE).
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Ncm_spr_SVAE_GAME_set(void) {
     gNetCommonFlags[0] |= 0x10000;
 }
 
 /* Sets a part bit (0x20) that the draw routine never tests, so it shows nothing.
-   File 1 only. */
+   File 1 JP/US only. */
 void set_unused_net_part(void) {
     gNetCommonFlags[0] |= 0x20;
 }
 
 /* Has message id drawn this frame, as kind 0: 0x1F and 0x29 to 0x38 go to the first list, the others up to 0x98
    (File 2: 0x99) to the second.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void Ncm_mssage_disp_req(u8 id) {
     switch (id) {
     case 0:
@@ -2347,30 +2358,29 @@ void Ncm_mssage_disp_req(u8 id) {
     case 0x9A: case 0x9B: case 0x9C: case 0xA1: case 0xA2: case 0xA3: case 0xA4: case 0xA5: case 0xA6: case 0xA7:
     case 0xA8: case 0xA9: case 0xAA:
 #endif
-        if (D_0068C620.countB < 8) {
-            D_0068C620.idB[D_0068C620.countB] = id;
-            D_0068C620.kindB[D_0068C620.countB] = 0;
-            D_0068C620.countB++;
+        if (gNetMsgQueues.countB < 8) {
+            gNetMsgQueues.idB[gNetMsgQueues.countB] = id;
+            gNetMsgQueues.kindB[gNetMsgQueues.countB] = 0;
+            gNetMsgQueues.countB++;
         }
         break;
     case 0x1F: case 0x29: case 0x2A: case 0x2B: case 0x2C: case 0x2D: case 0x2E: case 0x2F:
     case 0x30: case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37:
     case 0x38:
 #ifdef VERSION_F1_US
-    case 0x9D: case 0x9E: case 0x9F: case 0xA0: /* US File 1's messages run to 0xAA (SLUS_207.65 0x5F7910) */
+    case 0x9D: case 0x9E: case 0x9F: case 0xA0:
 #endif
-        if (D_0068C620.countA < 8) {
-            D_0068C620.idA[D_0068C620.countA] = id;
-            D_0068C620.kindA[D_0068C620.countA] = 0;
-            D_0068C620.countA++;
+        if (gNetMsgQueues.countA < 8) {
+            gNetMsgQueues.idA[gNetMsgQueues.countA] = id;
+            gNetMsgQueues.kindA[gNetMsgQueues.countA] = 0;
+            gNetMsgQueues.countA++;
         }
         break;
     }
 }
 
-/* Has error message id, 1 to 13, drawn this frame: kind 3 in the second list. US File 1 has two more, 14 and 15
-   (SLUS_207.65 0x5F79E0).
-   Both games. */
+/* Has error message id, 1 to 13, drawn this frame: kind 3 in the second list.
+   File 1 JP/US + File 2 only. */
 void Ncm_err_mssage_disp_req(u8 id) {
     switch (id) {
     case 0:
@@ -2392,19 +2402,18 @@ void Ncm_err_mssage_disp_req(u8 id) {
     case 14:
     case 15:
 #endif
-        if (D_0068C620.countB < 8) {
-            D_0068C620.idB[D_0068C620.countB] = id;
-            D_0068C620.kindB[D_0068C620.countB] = 3;
-            D_0068C620.countB++;
+        if (gNetMsgQueues.countB < 8) {
+            gNetMsgQueues.idB[gNetMsgQueues.countB] = id;
+            gNetMsgQueues.kindB[gNetMsgQueues.countB] = 3;
+            gNetMsgQueues.countB++;
         }
         break;
     }
 }
 
 /* Ncm_menu_disp_req: layer shared by the network screens, menu draw request.
-   Has item id drawn this frame as kind 1: 0 to 2 go to the first list, 3 to 12 to the second. US File 1 has four
-   more: 13 and 14 go to the first list, 15 and 16 to the second (SLUS_207.65 0x5F7A60).
-   Both games. */
+   Has item id drawn this frame as kind 1: 0 to 2 go to the first list, 3 to 12 to the second.
+   File 1 JP/US + File 2 only. */
 void Ncm_menu_disp_req(u8 id) {
     switch (id) {
     case 0:
@@ -2414,10 +2423,10 @@ void Ncm_menu_disp_req(u8 id) {
     case 13:
     case 14:
 #endif
-        if (D_0068C620.countA < 8) {
-            D_0068C620.idA[D_0068C620.countA] = id;
-            D_0068C620.kindA[D_0068C620.countA] = 1;
-            D_0068C620.countA++;
+        if (gNetMsgQueues.countA < 8) {
+            gNetMsgQueues.idA[gNetMsgQueues.countA] = id;
+            gNetMsgQueues.kindA[gNetMsgQueues.countA] = 1;
+            gNetMsgQueues.countA++;
         }
         break;
     case 3:
@@ -2434,10 +2443,10 @@ void Ncm_menu_disp_req(u8 id) {
     case 15:
     case 16:
 #endif
-        if (D_0068C620.countB < 8) {
-            D_0068C620.idB[D_0068C620.countB] = id;
-            D_0068C620.kindB[D_0068C620.countB] = 1;
-            D_0068C620.countB++;
+        if (gNetMsgQueues.countB < 8) {
+            gNetMsgQueues.idB[gNetMsgQueues.countB] = id;
+            gNetMsgQueues.kindB[gNetMsgQueues.countB] = 1;
+            gNetMsgQueues.countB++;
         }
         break;
     }
@@ -2445,7 +2454,7 @@ void Ncm_menu_disp_req(u8 id) {
 
 /* Queues menu item id to be drawn this frame as kind 2: items 3, 4 and 6 go in the first list, the others up to 11
    in the second. What kind 2 looks like is not worked out.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void queue_net_item_kind2(u8 id) {
     switch (id) {
     case 0:
@@ -2457,74 +2466,213 @@ void queue_net_item_kind2(u8 id) {
     case 9:
     case 10:
     case 11:
-        if (D_0068C620.countB < 8) {
-            D_0068C620.idB[D_0068C620.countB] = id;
-            D_0068C620.kindB[D_0068C620.countB] = 2;
-            D_0068C620.countB++;
+        if (gNetMsgQueues.countB < 8) {
+            gNetMsgQueues.idB[gNetMsgQueues.countB] = id;
+            gNetMsgQueues.kindB[gNetMsgQueues.countB] = 2;
+            gNetMsgQueues.countB++;
         }
         break;
     case 3:
     case 4:
     case 6:
-        if (D_0068C620.countA < 8) {
-            D_0068C620.idA[D_0068C620.countA] = id;
-            D_0068C620.kindA[D_0068C620.countA] = 2;
-            D_0068C620.countA++;
+        if (gNetMsgQueues.countA < 8) {
+            gNetMsgQueues.idA[gNetMsgQueues.countA] = id;
+            gNetMsgQueues.kindA[gNetMsgQueues.countA] = 2;
+            gNetMsgQueues.countA++;
         }
         break;
     }
 }
 
 /* Always 0.
-   File 1 only. */
+   File 1 JP/US only. */
 s32 func_0058E1D0(void) {
     return 0;
 }
 
 /* Always 1.
-   File 1 only. */
+   File 1 JP/US only. */
 s32 func_0058E1E0(void) {
     return 1;
 }
 
 /* Empty.
-   File 1 only. */
+   File 1 JP/US only. */
 void func_0058E1F0(void) {
 }
 
 /* Empty.
-   File 1 only. */
-void func_0058E200(s32 x, s32 y, char *text, s32 len, s32 kind) {
+   File 1 JP/US only. */
+void func_0058E200(s32 x, s32 y, char *text, s32 size, s32 mode) {
 }
 
 /* Clears the load buffer's copy of the saved network settings, 7148 bytes.
-   File 1 only. */
+   File 1 JP/US only. */
 void clear_settings_load_buffer(void) {
     memset((void *)(gOptionsWorkMemory[0] + 0x40000), 0, NET_SAVE_SIZE);
 }
 
 /* Ends the screens' fade at once: the test it asks, is_fade_step_done, always says the fade is done.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 void end_net_fade(void) {
-    if (D_0023C0D4 != 0) {
-        if (D_0023C0D4 == 1) {
+    if (gNetFadeRunning != 0) {
+        if (gNetFadeRunning == 1) {
             if (is_fade_step_done(0) != 0) {
-                D_0023C0D4 = 0;
+                gNetFadeRunning = 0;
             }
         } else if (is_fade_step_done(1) != 0) {
-            D_0023C0D4 = 0;
+            gNetFadeRunning = 0;
         }
     }
 }
 
+#pragma push
+/* match: built at optimisation level 4 (File 2 keeps gNetCnfWork and the message count's address in the original's
+   registers only at this level; File 1 is the same at 3 and 4). */
+#pragma optimization_level 4
+/* Draws the network screens for one frame: steps the blink and cursor frames, then each screen part whose bit is set,
+   in layers, with the messages queued this frame in between (Monster Hunter's net_connect_draw).
+   File 1 JP/US + File 2 only. */
+void draw_net_screens(void) {
+    s32 i;
+
+    if ((NET_WORK.blink += 2) > 4) {
+        NET_WORK.blink = 0;
+        if ((NET_WORK.cursorFrame += 2) >= 0x10) {
+            NET_WORK.cursorFrame = 0;
+        }
+    }
+    Render_ApplyState(0xE, -1);
+    Render_ApplyState(0xC, 0);
+    Render_ApplyState(0x62, 0);
+    Render_ApplyState(0xD, 0);
+    Render_ApplyState(0x5F, 4);
+    Render_ApplyState(0x60, 0);
+    Render_ApplyState(0x5E, 0x32);
+    Render_ApplyState(0x63, 0);
+    Render_ApplyState(0x6C, 0);
+    if (NET_WORK.parts & 1) {
+        disp_spr_sub(1);
+    }
+    Render_ApplyState(0x63, 0x10000);
+    if (NET_WORK.parts & 2) {
+        disp_spr_sub(2);
+    }
+    if (NET_WORK.parts & 4) {
+        disp_spr_sub(4);
+    }
+    if (NET_WORK.parts & 0x80) {
+        disp_spr_sub(0x80);
+    }
+    if (NET_WORK.parts & 0x100) {
+        disp_spr_sub(0x100);
+    }
+    if (NET_WORK.parts & 0x200) {
+        disp_spr_sub(0x200);
+    }
+    if (NET_WORK.parts & 0x800000) {
+        disp_spr_sub(0x800000);
+    }
+    set_active_font_draw_order_second_entry(-2);
+    for (i = 0; i < NET_WORK.msgCountA; i++) {
+        switch (NET_WORK.msgKindA[i]) {
+        case 0:
+            draw_help_page(NET_WORK.msgIdA[i]);
+            break;
+        case 1:
+            draw_menu_page_lines(NET_WORK.msgIdA[i]);
+            break;
+        case 2:
+            Net_disp_net_name(NET_WORK.msgIdA[i]);
+            break;
+        case 3:
+            draw_short_help_page(NET_WORK.msgIdA[i]);
+            break;
+        }
+    }
+    NET_WORK.msgCountA = 0;
+    Render_ApplyState(0x6C, 0);
+    func_1B5EE0(2);
+    Render_ApplyState(0x6C, 0);
+    if (NET_WORK.parts & 0x400) {
+        disp_spr_sub(0x400);
+    }
+    Render_ApplyState(0x63, 0);
+    if (NET_WORK.parts & 0x1000) {
+        disp_spr_sub(0x1000);
+    }
+    Render_ApplyState(0x63, 0x10000);
+    if (NET_WORK.parts & 0x2000) {
+        disp_spr_sub(0x2000);
+    }
+    Render_ApplyState(0x63, 0);
+    if (NET_WORK.parts & 0x4000) {
+        disp_spr_sub(0x4000);
+    }
+    if (NET_WORK.parts & 0x8000) {
+        disp_spr_sub(0x8000);
+    }
+    if (NET_WORK.parts & 0x2000000) {
+        disp_spr_sub(0x2000000);
+    }
+    if (NET_WORK.parts & 0x4000000) {
+        disp_spr_sub(0x4000000);
+    }
+    if (NET_WORK.parts & 0x10000) {
+        disp_spr_sub(0x10000);
+    }
+    Render_ApplyState(0x63, 0x10000);
+    if (NET_WORK.parts & 0x80000) {
+        disp_spr_sub(0x80000);
+    }
+    if (NET_WORK.parts & 0x100000) {
+        disp_spr_sub(0x100000);
+    }
+    if (NET_WORK.parts & 0x200000) {
+        disp_spr_sub(0x200000);
+    }
+    if (NET_WORK.parts & 0x1000000) {
+        disp_spr_sub(0x1000000);
+    }
+    set_active_font_draw_order_second_entry(-0x12);
+    for (i = 0; i < NET_WORK.msgCountB; i++) {
+        switch (NET_WORK.msgKindB[i]) {
+        case 0:
+            draw_help_page(NET_WORK.msgIdB[i]);
+            break;
+        case 1:
+            draw_menu_page_lines(NET_WORK.msgIdB[i]);
+            break;
+        case 2:
+            Net_disp_net_name(NET_WORK.msgIdB[i]);
+            break;
+        case 3:
+            draw_short_help_page(NET_WORK.msgIdB[i]);
+            break;
+        }
+    }
+    NET_WORK.msgCountB = 0;
+    Render_ApplyState(0x6C, 0);
+    func_1B5EE0(1);
+    set_active_font_draw_order_second_entry(-0x32);
+    func_1B5EE0(0);
+    end_net_fade();
+    Render_ApplyState(0x5F, 4);
+    Render_ApplyState(0x60, 0);
+    Render_ApplyState(0x5E, 0x32);
+    Render_ApplyState(0x6C, 1);
+    Render_ApplyState(0x63, 0);
+}
+#pragma pop
+
 /* Makes picture i of the network screens the texture drawn with; returns 0 when it is not loaded. File 2 keeps the
    pictures in the settings screens' work.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 use_net_picture(s32 i) {
     s32 tex;
 
 #ifdef VERSION_F2
-    tex = ((s32 *)(gNetCnfWork + 0x110))[i];
+    tex = gNetCnfWork->tex[i];
 #else
     tex = D_0068C700[i];
 #endif
@@ -2535,3 +2683,1268 @@ s32 use_net_picture(s32 i) {
     Render_ApplyState(4, tex);
     return 1;
 }
+
+#pragma push
+#pragma optimization_level 4
+/* disp_spr_sub: display sprites, sub.
+   Draws one part of the network screens, picked by its bit in the work's parts: the background, the frames, the menu
+   rows around the cursor and the lit row under it (two menus), the cursor with its animated texture and the row that
+   grows across the screen when it is chosen, the dialog box at one of three sizes, the blinking connection pictures
+   with their messages, the progress bar, the two status pictures that fade by the connection's result, and the
+   message for a connection error. Each menu layout has its own rows; File 2 steps the status fades by two.
+   File 1 JP/US + File 2 only. */
+/* match: the game's code needs the compiler's optimization level 4 for this function */
+/* likely: the cursor's "no row" mark is -0x8000 but the tests compare with 0x8000, which a 16-bit value never
+   equals, so the cursor is drawn (far off the screen) when no row is chosen
+   File 1 JP/US + File 2 only. */
+// src: mh1-xbox src/main/net/f_disp.c disp_spr_sub (MIT): the same function with Monster Hunter's rows and pictures
+void disp_spr_sub(s32 part) {
+    s16 buf[90];
+    s16 w;
+    s16 h;
+    s8 idx;
+    s32 c;
+
+    switch (part) {
+    case 0x1:
+        if (use_net_picture(0) != 0) {
+            Sprites_DrawShifted(BY_GAME(D_005E4B90, f2_D_005E3670), 1, 0);
+        }
+        break;
+    case 0x2:
+        if (use_net_picture(2) != 0) {
+            Sprites_DrawShifted(BY_GAME(D_005E4BB0, D_005E3690), 2, 0);
+        }
+        break;
+    case 0x4:
+        if (use_net_picture(2) != 0) {
+            Sprites_DrawShifted(BY_GAME(D_005E4C80, D_005E3760), 3, 0);
+        }
+        break;
+    case 0x8:
+        if (use_net_picture(2) != 0) {
+            Sprites_DrawShifted(BY_GAME(D_005E4E70, f2_D_005E3950), 3, 0);
+        }
+        break;
+    case 0x10:
+        if (use_net_picture(2) != 0) {
+            Sprites_DrawShifted(BY_GAME(D_005E4EB0, D_005E3990), 3, 0);
+        }
+        break;
+    case 0x20:
+        if (use_net_picture(2) != 0) {
+            Sprites_DrawShifted(BY_GAME(D_005E5030, D_005E3B10), 3, 0);
+        }
+        break;
+    case 0x40:
+        if (use_net_picture(7) != 0) {
+            Sprites_DrawShifted(BY_GAME(D_005E5010, D_005E3AF0), 1, 0);
+        }
+        break;
+    case 0x80:
+        if (use_net_picture(2) != 0) {
+            memset(buf, 0, 0xB4);
+            memcpy(buf, BY_GAME(D_005E4C40, D_005E3720), 0x3C);
+            buf[0] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[0]][0];
+            buf[10] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[0]][1];
+            buf[12] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[0]][3];
+            buf[20] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[0]][2];
+            switch (NET_WORK.unk34[1]) {
+            case 0:
+                if (NET_WORK.yesNo != 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.yesNo != 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 1:
+                if (NET_WORK.cursor != 0) {
+                    Sprites_DrawShifted(buf, 3, -88);
+                }
+                if (NET_WORK.cursor != 1) {
+                    Sprites_DrawShifted(buf, 3, -52);
+                }
+                if (NET_WORK.cursor != 2) {
+                    Sprites_DrawShifted(buf, 3, -16);
+                }
+                if (NET_WORK.cursor != 3) {
+                    Sprites_DrawShifted(buf, 3, 20);
+                }
+                break;
+            case 2:
+                if (NET_WORK.cursor != 0) {
+                    Sprites_DrawShifted(buf, 3, -88);
+                }
+                if (NET_WORK.cursor != 1) {
+                    Sprites_DrawShifted(buf, 3, -16);
+                }
+                if (NET_WORK.cursor != 2) {
+                    Sprites_DrawShifted(buf, 3, 56);
+                }
+                break;
+            case 3:
+                if (NET_WORK.cursor != 0) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.cursor != 1) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 4:
+                if (NET_WORK.unkA != 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA != 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 5:
+                if (NET_WORK.cursor != 0) {
+                    Sprites_DrawShifted(buf, 3, -88);
+                }
+                if (NET_WORK.cursor != 1) {
+                    Sprites_DrawShifted(buf, 3, -52);
+                }
+                if (NET_WORK.cursor != 2) {
+                    Sprites_DrawShifted(buf, 3, -16);
+                }
+                if (NET_WORK.cursor != 3) {
+                    Sprites_DrawShifted(buf, 3, 20);
+                }
+                if (NET_WORK.cursor != 4) {
+                    Sprites_DrawShifted(buf, 3, 56);
+                }
+                break;
+            case 6:
+                if (NET_WORK.cursor != 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.cursor != 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.cursor != 2) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 7:
+                if (NET_WORK.unkA != 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA != 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.unkA != 2) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 8:
+                if (NET_WORK.unkA != 0) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.unkA != 1) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 9:
+                if (NET_WORK.cursor != 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.cursor != 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 10:
+                if (NET_WORK.unkA != 0) {
+                    Sprites_DrawShifted(buf, 3, -66);
+                }
+                if (NET_WORK.unkA != 1) {
+                    Sprites_DrawShifted(buf, 3, -22);
+                }
+                break;
+            case 11:
+                if (NET_WORK.unkA != 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA != 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 12:
+                if (NET_WORK.unkA != 0) {
+                    Sprites_DrawShifted(buf, 3, 22);
+                }
+                if (NET_WORK.unkA != 1) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA != 2) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            }
+        }
+        break;
+    case 0x100:
+        if (use_net_picture(2) != 0) {
+            memset(buf, 0, 0xB4);
+            memcpy(buf, BY_GAME(D_005E4C00, f2_D_005E36E0), 0x3C);
+            buf[0] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[0]][0];
+            buf[10] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[0]][1];
+            buf[12] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[0]][3];
+            buf[20] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[0]][2];
+            switch (NET_WORK.unk34[1]) {
+            case 0:
+                if (NET_WORK.yesNo == 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.yesNo == 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 1:
+                if (NET_WORK.cursor == 0) {
+                    Sprites_DrawShifted(buf, 3, -88);
+                }
+                if (NET_WORK.cursor == 1) {
+                    Sprites_DrawShifted(buf, 3, -52);
+                }
+                if (NET_WORK.cursor == 2) {
+                    Sprites_DrawShifted(buf, 3, -16);
+                }
+                if (NET_WORK.cursor == 3) {
+                    Sprites_DrawShifted(buf, 3, 20);
+                }
+                break;
+            case 2:
+                if (NET_WORK.cursor == 0) {
+                    Sprites_DrawShifted(buf, 3, -88);
+                }
+                if (NET_WORK.cursor == 1) {
+                    Sprites_DrawShifted(buf, 3, -16);
+                }
+                if (NET_WORK.cursor == 2) {
+                    Sprites_DrawShifted(buf, 3, 56);
+                }
+                break;
+            case 3:
+                if (NET_WORK.cursor == 0) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.cursor == 1) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 4:
+                if (NET_WORK.unkA == 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA == 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 5:
+                if (NET_WORK.cursor == 0) {
+                    Sprites_DrawShifted(buf, 3, -88);
+                }
+                if (NET_WORK.cursor == 1) {
+                    Sprites_DrawShifted(buf, 3, -52);
+                }
+                if (NET_WORK.cursor == 2) {
+                    Sprites_DrawShifted(buf, 3, -16);
+                }
+                if (NET_WORK.cursor == 3) {
+                    Sprites_DrawShifted(buf, 3, 20);
+                }
+                if (NET_WORK.cursor == 4) {
+                    Sprites_DrawShifted(buf, 3, 56);
+                }
+                break;
+            case 6:
+                if (NET_WORK.cursor == 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.cursor == 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.cursor == 2) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 7:
+                if (NET_WORK.unkA == 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA == 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.unkA == 2) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 8:
+                if (NET_WORK.unkA == 0) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.unkA == 1) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 9:
+                if (NET_WORK.cursor == 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.cursor == 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 10:
+                if (NET_WORK.unkA == 0) {
+                    Sprites_DrawShifted(buf, 3, -66);
+                }
+                if (NET_WORK.unkA == 1) {
+                    Sprites_DrawShifted(buf, 3, -22);
+                }
+                break;
+            case 11:
+                if (NET_WORK.unkA == 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA == 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 12:
+                if (NET_WORK.unkA == 0) {
+                    Sprites_DrawShifted(buf, 3, 22);
+                }
+                if (NET_WORK.unkA == 1) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA == 2) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            }
+        }
+        break;
+    case 0x200:
+        if (use_net_picture(1) != 0) {
+            memset(buf, 0, 0xB4);
+            memcpy(buf, BY_GAME(D_005E4BE0, f2_D_005E36C0), 0x14);
+            buf[0] = BY_GAME(D_005E50D8, D_005E3BB8)[NET_WORK.unk34[0]][0];
+            buf[2] = BY_GAME(D_005E50D8, D_005E3BB8)[NET_WORK.unk34[0]][1];
+            if (NET_WORK.cursorFrame < 8) {
+                buf[4] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[4];
+                buf[6] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[6];
+                buf[5] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[5] + NET_WORK.cursorFrame * 32;
+                buf[7] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[7] + NET_WORK.cursorFrame * 32;
+            } else {
+                buf[4] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[4] + 0x80;
+                buf[6] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[6] + 0x80;
+                buf[5] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[5] + (NET_WORK.cursorFrame - 8) * 32;
+                buf[7] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[7] + (NET_WORK.cursorFrame - 8) * 32;
+            }
+            NET_WORK.unk60 = -0x8000;
+            switch (NET_WORK.unk34[1]) {
+            case 0:
+                if (NET_WORK.yesNo == 0) {
+                    NET_WORK.unk60 = 66;
+                }
+                if (NET_WORK.yesNo == 1) {
+                    NET_WORK.unk60 = 110;
+                }
+                break;
+            case 1:
+                if (NET_WORK.cursor == 0) {
+                    NET_WORK.unk60 = -88;
+                }
+                if (NET_WORK.cursor == 1) {
+                    NET_WORK.unk60 = -52;
+                }
+                if (NET_WORK.cursor == 2) {
+                    NET_WORK.unk60 = -16;
+                }
+                if (NET_WORK.cursor == 3) {
+                    NET_WORK.unk60 = 20;
+                }
+                break;
+            case 2:
+                if (NET_WORK.cursor == 0) {
+                    NET_WORK.unk60 = -88;
+                }
+                if (NET_WORK.cursor == 1) {
+                    NET_WORK.unk60 = -16;
+                }
+                if (NET_WORK.cursor == 2) {
+                    NET_WORK.unk60 = 56;
+                }
+                break;
+            case 3:
+                if (NET_WORK.cursor == 0) {
+                    NET_WORK.unk60 = 110;
+                }
+                if (NET_WORK.cursor == 1) {
+                    NET_WORK.unk60 = 154;
+                }
+                break;
+            case 4:
+                if (NET_WORK.unkA == 0) {
+                    NET_WORK.unk60 = 66;
+                }
+                if (NET_WORK.unkA == 1) {
+                    NET_WORK.unk60 = 110;
+                }
+                break;
+            case 5:
+                if (NET_WORK.cursor == 0) {
+                    NET_WORK.unk60 = -88;
+                }
+                if (NET_WORK.cursor == 1) {
+                    NET_WORK.unk60 = -52;
+                }
+                if (NET_WORK.cursor == 2) {
+                    NET_WORK.unk60 = -16;
+                }
+                if (NET_WORK.cursor == 3) {
+                    NET_WORK.unk60 = 20;
+                }
+                if (NET_WORK.cursor == 4) {
+                    NET_WORK.unk60 = 56;
+                }
+                break;
+            case 6:
+                if (NET_WORK.cursor == 0) {
+                    NET_WORK.unk60 = 66;
+                }
+                if (NET_WORK.cursor == 1) {
+                    NET_WORK.unk60 = 110;
+                }
+                if (NET_WORK.cursor == 2) {
+                    NET_WORK.unk60 = 154;
+                }
+                break;
+            case 7:
+                if (NET_WORK.unkA == 0) {
+                    NET_WORK.unk60 = 66;
+                }
+                if (NET_WORK.unkA == 1) {
+                    NET_WORK.unk60 = 110;
+                }
+                if (NET_WORK.unkA == 2) {
+                    NET_WORK.unk60 = 154;
+                }
+                break;
+            case 8:
+                if (NET_WORK.unkA == 0) {
+                    NET_WORK.unk60 = 110;
+                }
+                if (NET_WORK.unkA == 1) {
+                    NET_WORK.unk60 = 154;
+                }
+                break;
+            case 9:
+                if (NET_WORK.cursor == 0) {
+                    NET_WORK.unk60 = 66;
+                }
+                if (NET_WORK.cursor == 1) {
+                    NET_WORK.unk60 = 110;
+                }
+                break;
+            case 10:
+                if (NET_WORK.unkA == 0) {
+                    NET_WORK.unk60 = -66;
+                }
+                if (NET_WORK.unkA == 1) {
+                    NET_WORK.unk60 = -22;
+                }
+                break;
+            case 11:
+                if (NET_WORK.unkA == 0) {
+                    NET_WORK.unk60 = 66;
+                }
+                if (NET_WORK.unkA == 1) {
+                    NET_WORK.unk60 = 110;
+                }
+                break;
+            case 12:
+                if (NET_WORK.unkA == 0) {
+                    NET_WORK.unk60 = 22;
+                }
+                if (NET_WORK.unkA == 1) {
+                    NET_WORK.unk60 = 66;
+                }
+                if (NET_WORK.unkA == 2) {
+                    NET_WORK.unk60 = 110;
+                }
+                break;
+            }
+            if (NET_WORK.unk60 != 0x8000) {
+                Sprites_DrawShifted(buf, 1, NET_WORK.unk60);
+            }
+        }
+        break;
+    case 0x800000:
+        if (use_net_picture(1) != 0) {
+            memset(buf, 0, 0xB4);
+            memcpy(buf, BY_GAME(D_005E4BE0, f2_D_005E36C0), 0x14);
+            buf[0] = BY_GAME(D_005E50D8, D_005E3BB8)[NET_WORK.unk34[0]][0];
+            buf[2] = BY_GAME(D_005E50D8, D_005E3BB8)[NET_WORK.unk34[0]][1];
+            if (NET_WORK.cursorFrame < 8) {
+                buf[4] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[4];
+                buf[6] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[6];
+                buf[5] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[5] + NET_WORK.cursorFrame * 32;
+                buf[7] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[7] + NET_WORK.cursorFrame * 32;
+            } else {
+                buf[4] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[4] + 0x80;
+                buf[6] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[6] + 0x80;
+                buf[5] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[5] + (NET_WORK.cursorFrame - 8) * 32;
+                buf[7] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[7] + (NET_WORK.cursorFrame - 8) * 32;
+            }
+            if (++NET_WORK.unk3E[0] > 10) {
+                NET_WORK.parts &= ~0x800000;
+                break;
+            }
+            w = buf[2];
+            w = (w + NET_WORK.unk3E[0] * (0x230 - w) / 10) / 2;
+            buf[0] = 0x140 - w;
+            buf[2] = w * 2;
+            if (++NET_WORK.unk3E[1] > 6) {
+                NET_WORK.unk3E[1] = 6;
+            }
+            h = (0x20 - NET_WORK.unk3E[1] * 30 / 6) / 2;
+            if (h <= 0) {
+                h = 1;
+            }
+            buf[1] = 0xE0 - h;
+            buf[3] = h * 2;
+            Sprites_DrawShifted(buf, 1, NET_WORK.unk60);
+        }
+        break;
+    case 0x400:
+        if (use_net_picture(3) != 0) {
+            memset(buf, 0, 0xB4);
+            memcpy(buf, BY_GAME(D_005E4CC0, D_005E37A0), 0xB4);
+            buf[1] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][0];
+            buf[11] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][0];
+            buf[21] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][0];
+            buf[31] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][1];
+            buf[41] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][1];
+            buf[51] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][1];
+            buf[33] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][2];
+            buf[43] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][2];
+            buf[53] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][2];
+            buf[61] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][3];
+            buf[71] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][3];
+            buf[81] = BY_GAME(D_005E50C0, D_005E3BA0)[NET_WORK.dialogSize][3];
+            Sprites_DrawShifted(buf, 9, 0);
+        }
+        break;
+    case 0x800:
+        if (use_net_picture(7) != 0) {
+            Sprites_DrawShifted(BY_GAME(D_005E4F10, D_005E39F0), 9, 0);
+        }
+        break;
+    case 0x1000:
+        memset(buf, 0, 0xB4);
+        memcpy(buf, BY_GAME(D_005E4D80, D_005E3860), 0x14);
+        if (use_net_picture(4) != 0) {
+            if (++NET_WORK.unk38[0] > 60) {
+                NET_WORK.unk38[0] = 0;
+                if (NET_WORK.unk38[1] == 0) {
+                    NET_WORK.unk38[1] = 1;
+                } else {
+                    NET_WORK.unk38[1] = 0;
+                }
+            }
+            if (NET_WORK.unk38[1] != 0) {
+                buf[5] = 0x80;
+                buf[7] = 0xFF;
+            }
+            Sprites_DrawShifted(buf, 1, 0);
+            if (++NET_WORK.unk38[2] > 90) {
+                NET_WORK.unk38[2] = 0;
+                if (NET_WORK.unk38[3] == 0) {
+                    NET_WORK.unk38[3] = 1;
+                } else {
+                    NET_WORK.unk38[3] = 0;
+                }
+            }
+            if (++NET_WORK.unk38[4] > 120) {
+                NET_WORK.unk38[4] = 0;
+                if (BY_GAME(D_0023C0B0, NET_WORK.unkC) == 1) {
+                    if (++NET_WORK.unk38[5] >= 5) {
+                        NET_WORK.unk38[5] = 0;
+                    }
+                } else {
+                    if (++NET_WORK.unk38[5] >= 7) {
+                        NET_WORK.unk38[5] = 0;
+                    }
+                }
+            }
+            Ncm_mssage_disp_req(NET_WORK.unk38[3] + 0x39);
+            Ncm_mssage_disp_req(NET_WORK.unk38[5] + 0x3B);
+        }
+        break;
+    case 0x2000:
+        if (use_net_picture(3) != 0) {
+            memset(buf, 0, 0xB4);
+            memcpy(buf, BY_GAME(D_005E4DA0, D_005E3880), 0x50);
+            if (NET_WORK.timer > 100) {
+                NET_WORK.timer = 100;
+            }
+            buf[32] = (u32)(buf[32] * NET_WORK.timer) / 100;
+            Sprites_DrawShifted(buf, 4, 0);
+            queue_net_item_kind2(5);
+        }
+        break;
+    case 0x4000:
+        if (use_net_picture(6) != 0) {
+            Sprites_DrawShifted(BY_GAME(D_005E4DF0, D_005E38D0), 1, 0);
+            if (NET_WORK.unk15 == 1) {
+                if (++NET_WORK.unk38[2] >= 60) {
+                    NET_WORK.unk38[2] = 0;
+                    NET_WORK.unk38[3]++;
+                    NET_WORK.unk38[3] &= 1;
+                }
+            } else if (NET_WORK.unk15 != 0) {
+                NET_WORK.unk38[3] = 0;
+            }
+            if (NET_WORK.unk38[3] == 0) {
+                Ncm_mssage_disp_req(0x1B);
+            } else {
+                Ncm_mssage_disp_req(0x89);
+            }
+        }
+        break;
+    case 0x8000:
+        if (use_net_picture(6) != 0) {
+            memset(buf, 0, 0xB4);
+            memcpy(buf, BY_GAME(D_005E4E10, f2_D_005E38F0), 0x28);
+            switch (NET_WORK.unk38[0]) {
+            case 0:
+                if (NET_WORK.unk15 == 1) {
+                    NET_WORK.unk38[0]++;
+                    NET_WORK.unk38[1] = 0;
+                }
+                buf[8] = 0xFF;
+                buf[18] = 0xFF;
+                break;
+            case 1:
+                if ((NET_WORK.unk38[1] += BY_GAME(1, 2)) > 48) {
+                    NET_WORK.unk38[0]++;
+                    buf[8] = -1;
+                    buf[18] = 0xFF;
+                    break;
+                }
+                buf[8] = (buf[8] & 0xFF) | ((u8)(NET_WORK.unk38[1] * 255 / 48) << 8);
+                buf[18] = 0xFF;
+                break;
+            case 2:
+                switch (NET_WORK.unk15) {
+                case 2:
+                    NET_WORK.unk38[0] = 5;
+                    NET_WORK.unk38[1] = 0;
+                    break;
+                case 3:
+                    NET_WORK.unk38[0]++;
+                    NET_WORK.unk38[1] = 0;
+                    break;
+                }
+                buf[8] = -1;
+                buf[18] = 0xFF;
+                break;
+            case 3:
+                if ((NET_WORK.unk38[1] += BY_GAME(1, 2)) > 48) {
+                    NET_WORK.unk38[0]++;
+                    NET_WORK.unk38[1] = 0;
+                    buf[8] = 0xFF;
+                } else {
+                    buf[8] = (buf[8] & 0xFF) | ((u8)((48 - NET_WORK.unk38[1]) * 255 / 48) << 8);
+                }
+                buf[18] = 0xFF;
+                break;
+            case 4:
+                buf[8] = 0xFF;
+                buf[18] = 0xFF;
+                break;
+            case 5:
+                if ((NET_WORK.unk38[1] += BY_GAME(1, 2)) > 16) {
+                    NET_WORK.unk38[0]++;
+                    NET_WORK.unk38[1] = 0;
+                    buf[8] = 0xFF;
+                    buf[18] = -1;
+                    break;
+                }
+                buf[8] = (buf[8] & 0xFF) | ((u8)((16 - NET_WORK.unk38[1]) * 255 / 16) << 8);
+                buf[18] = (buf[18] & 0xFF) | ((u8)(NET_WORK.unk38[1] * 255 / 16) << 8);
+                break;
+            case 6:
+                if (NET_WORK.unk15 != 2) {
+                    NET_WORK.unk38[0]++;
+                    NET_WORK.unk38[1] = 0;
+                }
+                buf[8] = 0xFF;
+                buf[18] = -1;
+                break;
+            case 7:
+                if ((NET_WORK.unk38[1] += BY_GAME(1, 2)) > 48) {
+                    NET_WORK.unk38[0]++;
+                    NET_WORK.unk38[1] = 0;
+                    buf[18] = 0xFF;
+                } else {
+                    buf[18] = (buf[18] & 0xFF) | ((u8)((48 - NET_WORK.unk38[1]) * 255 / 48) << 8);
+                }
+                buf[8] = 0xFF;
+                break;
+            case 8:
+                buf[8] = 0xFF;
+                buf[18] = 0xFF;
+                break;
+            }
+            Sprites_DrawShifted(buf, 2, 0);
+        }
+        break;
+    case 0x2000000:
+        if (use_net_picture(6) != 0) {
+            Sprites_DrawShifted(BY_GAME(D_005E5070, D_005E3B50), 1, 0);
+            Ncm_mssage_disp_req(0x79);
+            Ncm_mssage_disp_req(0x7A);
+        }
+        break;
+    case 0x4000000:
+        c = NET_WORK.unk80;
+        if (c == -101) {
+            idx = 0;
+        } else if (c == -102) {
+            idx = 1;
+        } else if (c == -103) {
+            idx = 2;
+        } else if (c == -104) {
+            idx = 3;
+        } else if (c == -105) {
+            idx = 4;
+        } else if (c == -106) {
+            idx = 5;
+        } else if (c == -107) {
+            idx = 6;
+        } else if (c == -108) {
+            idx = 7;
+        } else if (c < -200 && c >= -204) {
+            idx = 8;
+        } else if (c < -400 && c >= -404) {
+            idx = 9;
+        } else if (c < -600 && c >= -626) {
+            idx = 10;
+        } else if (c < -700 && c >= -703) {
+            idx = 11;
+        } else if (c < -805 && c >= -1055) {
+            idx = 12;
+        } else if (c <= -1 && c >= -99) {
+            idx = 12;
+        } else if (c == 127) {
+            idx = 14;
+        } else {
+            idx = 13;
+        }
+        Ncm_mssage_disp_req(idx + 0x42);
+        if (idx != 14) {
+            queue_net_item_kind2(8);
+        }
+        break;
+    case 0x10000:
+        if (use_net_picture(3) != 0) {
+            Sprites_DrawShifted(BY_GAME(D_005E4E40, D_005E3920), 2, 0);
+        }
+        break;
+    case 0x20000:
+        if (use_net_picture(7) != 0) {
+            Sprites_DrawShifted(BY_GAME(D_005E4FD0, f2_D_005E3AB0), 3, 0);
+        }
+        break;
+    case 0x40000:
+        if (use_net_picture(3) != 0) {
+            Sprites_DrawShifted(BY_GAME(D_005E4EF0, f2_D_005E39D0), 1, 0);
+        }
+        break;
+    case 0x80000:
+        if (use_net_picture(2) != 0) {
+            memset(buf, 0, 0xB4);
+            memcpy(buf, BY_GAME(D_005E4C40, D_005E3720), 0x3C);
+            buf[0] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[2]][0];
+            buf[10] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[2]][1];
+            buf[12] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[2]][3];
+            buf[20] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[2]][2];
+            switch (NET_WORK.unk34[3]) {
+            case 0:
+                if (NET_WORK.yesNo != 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.yesNo != 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 1:
+                if (NET_WORK.cursor != 0) {
+                    Sprites_DrawShifted(buf, 3, -88);
+                }
+                if (NET_WORK.cursor != 1) {
+                    Sprites_DrawShifted(buf, 3, -52);
+                }
+                if (NET_WORK.cursor != 2) {
+                    Sprites_DrawShifted(buf, 3, -16);
+                }
+                if (NET_WORK.cursor != 3) {
+                    Sprites_DrawShifted(buf, 3, 20);
+                }
+                break;
+            case 2:
+                if (NET_WORK.cursor != 0) {
+                    Sprites_DrawShifted(buf, 3, -88);
+                }
+                if (NET_WORK.cursor != 1) {
+                    Sprites_DrawShifted(buf, 3, -16);
+                }
+                if (NET_WORK.cursor != 2) {
+                    Sprites_DrawShifted(buf, 3, 56);
+                }
+                break;
+            case 3:
+                if (NET_WORK.cursor != 0) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.cursor != 1) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 4:
+                if (NET_WORK.unkA != 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA != 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 5:
+                if (NET_WORK.cursor != 0) {
+                    Sprites_DrawShifted(buf, 3, -88);
+                }
+                if (NET_WORK.cursor != 1) {
+                    Sprites_DrawShifted(buf, 3, -52);
+                }
+                if (NET_WORK.cursor != 2) {
+                    Sprites_DrawShifted(buf, 3, -16);
+                }
+                if (NET_WORK.cursor != 3) {
+                    Sprites_DrawShifted(buf, 3, 20);
+                }
+                if (NET_WORK.cursor != 4) {
+                    Sprites_DrawShifted(buf, 3, 56);
+                }
+                break;
+            case 6:
+                if (NET_WORK.cursor != 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.cursor != 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.cursor != 2) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 7:
+                if (NET_WORK.unkA != 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA != 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.unkA != 2) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 8:
+                if (NET_WORK.unkA != 0) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.unkA != 1) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 9:
+                if (NET_WORK.cursor != 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.cursor != 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 10:
+                if (NET_WORK.unkA != 0) {
+                    Sprites_DrawShifted(buf, 3, -66);
+                }
+                if (NET_WORK.unkA != 1) {
+                    Sprites_DrawShifted(buf, 3, -22);
+                }
+                break;
+            case 11:
+                if (NET_WORK.unkA != 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA != 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 12:
+                if (NET_WORK.unkA != 0) {
+                    Sprites_DrawShifted(buf, 3, 22);
+                }
+                if (NET_WORK.unkA != 1) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA != 2) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            }
+        }
+        break;
+    case 0x100000:
+        if (use_net_picture(2) != 0) {
+            memset(buf, 0, 0xB4);
+            memcpy(buf, BY_GAME(D_005E4C00, f2_D_005E36E0), 0x3C);
+            buf[0] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[2]][0];
+            buf[10] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[2]][1];
+            buf[12] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[2]][3];
+            buf[20] = BY_GAME(D_005E5090, D_005E3B70)[NET_WORK.unk34[2]][2];
+            switch (NET_WORK.unk34[3]) {
+            case 0:
+                if (NET_WORK.yesNo == 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.yesNo == 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 1:
+                if (NET_WORK.cursor == 0) {
+                    Sprites_DrawShifted(buf, 3, -88);
+                }
+                if (NET_WORK.cursor == 1) {
+                    Sprites_DrawShifted(buf, 3, -52);
+                }
+                if (NET_WORK.cursor == 2) {
+                    Sprites_DrawShifted(buf, 3, -16);
+                }
+                if (NET_WORK.cursor == 3) {
+                    Sprites_DrawShifted(buf, 3, 20);
+                }
+                break;
+            case 2:
+                if (NET_WORK.cursor == 0) {
+                    Sprites_DrawShifted(buf, 3, -88);
+                }
+                if (NET_WORK.cursor == 1) {
+                    Sprites_DrawShifted(buf, 3, -16);
+                }
+                if (NET_WORK.cursor == 2) {
+                    Sprites_DrawShifted(buf, 3, 56);
+                }
+                break;
+            case 3:
+                if (NET_WORK.cursor == 0) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.cursor == 1) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 4:
+                if (NET_WORK.unkA == 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA == 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 5:
+                if (NET_WORK.cursor == 0) {
+                    Sprites_DrawShifted(buf, 3, -88);
+                }
+                if (NET_WORK.cursor == 1) {
+                    Sprites_DrawShifted(buf, 3, -52);
+                }
+                if (NET_WORK.cursor == 2) {
+                    Sprites_DrawShifted(buf, 3, -16);
+                }
+                if (NET_WORK.cursor == 3) {
+                    Sprites_DrawShifted(buf, 3, 20);
+                }
+                if (NET_WORK.cursor == 4) {
+                    Sprites_DrawShifted(buf, 3, 56);
+                }
+                break;
+            case 6:
+                if (NET_WORK.cursor == 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.cursor == 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.cursor == 2) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 7:
+                if (NET_WORK.unkA == 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA == 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.unkA == 2) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 8:
+                if (NET_WORK.unkA == 0) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                if (NET_WORK.unkA == 1) {
+                    Sprites_DrawShifted(buf, 3, 154);
+                }
+                break;
+            case 9:
+                if (NET_WORK.cursor == 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.cursor == 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 10:
+                if (NET_WORK.unkA == 0) {
+                    Sprites_DrawShifted(buf, 3, -66);
+                }
+                if (NET_WORK.unkA == 1) {
+                    Sprites_DrawShifted(buf, 3, -22);
+                }
+                break;
+            case 11:
+                if (NET_WORK.unkA == 0) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA == 1) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            case 12:
+                if (NET_WORK.unkA == 0) {
+                    Sprites_DrawShifted(buf, 3, 22);
+                }
+                if (NET_WORK.unkA == 1) {
+                    Sprites_DrawShifted(buf, 3, 66);
+                }
+                if (NET_WORK.unkA == 2) {
+                    Sprites_DrawShifted(buf, 3, 110);
+                }
+                break;
+            }
+        }
+        break;
+    case 0x200000:
+        if (use_net_picture(1) != 0) {
+            memset(buf, 0, 0xB4);
+            memcpy(buf, BY_GAME(D_005E4BE0, f2_D_005E36C0), 0x14);
+            buf[0] = BY_GAME(D_005E50D8, D_005E3BB8)[NET_WORK.unk34[2]][0];
+            buf[2] = BY_GAME(D_005E50D8, D_005E3BB8)[NET_WORK.unk34[2]][1];
+            if (NET_WORK.cursorFrame < 8) {
+                buf[4] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[4];
+                buf[6] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[6];
+                buf[5] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[5] + NET_WORK.cursorFrame * 32;
+                buf[7] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[7] + NET_WORK.cursorFrame * 32;
+            } else {
+                buf[4] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[4] + 0x80;
+                buf[6] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[6] + 0x80;
+                buf[5] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[5] + (NET_WORK.cursorFrame - 8) * 32;
+                buf[7] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[7] + (NET_WORK.cursorFrame - 8) * 32;
+            }
+            NET_WORK.unk62 = -0x8000;
+            switch (NET_WORK.unk34[3]) {
+            case 0:
+                if (NET_WORK.yesNo == 0) {
+                    NET_WORK.unk62 = 66;
+                }
+                if (NET_WORK.yesNo == 1) {
+                    NET_WORK.unk62 = 110;
+                }
+                break;
+            case 1:
+                if (NET_WORK.cursor == 0) {
+                    NET_WORK.unk62 = -88;
+                }
+                if (NET_WORK.cursor == 1) {
+                    NET_WORK.unk62 = -52;
+                }
+                if (NET_WORK.cursor == 2) {
+                    NET_WORK.unk62 = -16;
+                }
+                if (NET_WORK.cursor == 3) {
+                    NET_WORK.unk62 = 20;
+                }
+                break;
+            case 2:
+                if (NET_WORK.cursor == 0) {
+                    NET_WORK.unk62 = -88;
+                }
+                if (NET_WORK.cursor == 1) {
+                    NET_WORK.unk62 = -16;
+                }
+                if (NET_WORK.cursor == 2) {
+                    NET_WORK.unk62 = 56;
+                }
+                break;
+            case 3:
+                if (NET_WORK.cursor == 0) {
+                    NET_WORK.unk62 = 110;
+                }
+                if (NET_WORK.cursor == 1) {
+                    NET_WORK.unk62 = 154;
+                }
+                break;
+            case 4:
+                if (NET_WORK.unkA == 0) {
+                    NET_WORK.unk62 = 66;
+                }
+                if (NET_WORK.unkA == 1) {
+                    NET_WORK.unk62 = 110;
+                }
+                break;
+            case 5:
+                if (NET_WORK.cursor == 0) {
+                    NET_WORK.unk62 = -88;
+                }
+                if (NET_WORK.cursor == 1) {
+                    NET_WORK.unk62 = -52;
+                }
+                if (NET_WORK.cursor == 2) {
+                    NET_WORK.unk62 = -16;
+                }
+                if (NET_WORK.cursor == 3) {
+                    NET_WORK.unk62 = 20;
+                }
+                if (NET_WORK.cursor == 4) {
+                    NET_WORK.unk62 = 56;
+                }
+                break;
+            case 6:
+                if (NET_WORK.cursor == 0) {
+                    NET_WORK.unk62 = 66;
+                }
+                if (NET_WORK.cursor == 1) {
+                    NET_WORK.unk62 = 110;
+                }
+                if (NET_WORK.cursor == 2) {
+                    NET_WORK.unk62 = 154;
+                }
+                break;
+            case 7:
+                if (NET_WORK.unkA == 0) {
+                    NET_WORK.unk62 = 66;
+                }
+                if (NET_WORK.unkA == 1) {
+                    NET_WORK.unk62 = 110;
+                }
+                if (NET_WORK.unkA == 2) {
+                    NET_WORK.unk62 = 154;
+                }
+                break;
+            case 8:
+                if (NET_WORK.unkA == 0) {
+                    NET_WORK.unk62 = 110;
+                }
+                if (NET_WORK.unkA == 1) {
+                    NET_WORK.unk62 = 154;
+                }
+                break;
+            case 9:
+                if (NET_WORK.cursor == 0) {
+                    NET_WORK.unk62 = 66;
+                }
+                if (NET_WORK.cursor == 1) {
+                    NET_WORK.unk62 = 110;
+                }
+                break;
+            case 10:
+                if (NET_WORK.unkA == 0) {
+                    NET_WORK.unk62 = -66;
+                }
+                if (NET_WORK.unkA == 1) {
+                    NET_WORK.unk62 = -22;
+                }
+                break;
+            case 11:
+                if (NET_WORK.unkA == 0) {
+                    NET_WORK.unk62 = 66;
+                }
+                if (NET_WORK.unkA == 1) {
+                    NET_WORK.unk62 = 110;
+                }
+                break;
+            case 12:
+                if (NET_WORK.unkA == 0) {
+                    NET_WORK.unk62 = 22;
+                }
+                if (NET_WORK.unkA == 1) {
+                    NET_WORK.unk62 = 66;
+                }
+                if (NET_WORK.unkA == 2) {
+                    NET_WORK.unk62 = 110;
+                }
+                break;
+            }
+            if (NET_WORK.unk62 != 0x8000) {
+                Sprites_DrawShifted(buf, 1, NET_WORK.unk62);
+            }
+        }
+        break;
+    case 0x1000000:
+        if (use_net_picture(1) != 0) {
+            memset(buf, 0, 0xB4);
+            memcpy(buf, BY_GAME(D_005E4BE0, f2_D_005E36C0), 0x14);
+            buf[0] = BY_GAME(D_005E50D8, D_005E3BB8)[NET_WORK.unk34[0]][0];
+            buf[2] = BY_GAME(D_005E50D8, D_005E3BB8)[NET_WORK.unk34[0]][1];
+            if (NET_WORK.cursorFrame < 8) {
+                buf[4] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[4];
+                buf[6] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[6];
+                buf[5] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[5] + NET_WORK.cursorFrame * 32;
+                buf[7] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[7] + NET_WORK.cursorFrame * 32;
+            } else {
+                buf[4] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[4] + 0x80;
+                buf[6] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[6] + 0x80;
+                buf[5] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[5] + (NET_WORK.cursorFrame - 8) * 32;
+                buf[7] = BY_GAME(D_005E4BE0, f2_D_005E36C0)[7] + (NET_WORK.cursorFrame - 8) * 32;
+            }
+            if (++NET_WORK.unk3E[0] > 10) {
+                NET_WORK.parts &= ~0x1000000;
+                break;
+            }
+            w = buf[2];
+            w = (w + NET_WORK.unk3E[0] * (0x230 - w) / 10) / 2;
+            buf[0] = 0x140 - w;
+            buf[2] = w * 2;
+            if (++NET_WORK.unk3E[1] > 6) {
+                NET_WORK.unk3E[1] = 6;
+            }
+            h = (0x20 - NET_WORK.unk3E[1] * 30 / 6) / 2;
+            if (h <= 0) {
+                h = 1;
+            }
+            buf[1] = 0xE0 - h;
+            buf[3] = h * 2;
+            Sprites_DrawShifted(buf, 1, NET_WORK.unk62);
+        }
+        break;
+    }
+}
+#pragma pop

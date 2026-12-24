@@ -3,12 +3,17 @@
 get_room_first_player = 0x007D3510; // type:func guess
 // src: BEHAVIOUR body: while the room has no player listed, calls the room announcement (func_007D3170 mode 0) once every 0x3C calls
 repeat_room_announcement = 0x007D4440; // type:func guess
-// src: BEHAVIOUR body: 1 only when a used coded slot holds the code's low byte; its caller (the result text) uses 1 to read the slot's values
-is_item_code_in_shop = 0x007D66F0; // type:func guess
-// src: BEHAVIOUR body: copies the name and 0x10 bytes of the used slot found by code (by player id when code is 0)
-copy_shop_slot_data_by_code = 0x007D6A40; // type:func guess
-// src: BEHAVIOUR body: writes byte 2 of every used slot found by code (by player id when code is 0)
-set_shop_slot_state_by_code = 0x007D6B80; // type:func guess
-// src: BEHAVIOUR body: byte 2 of the used slot found by code (by player id when code is 0)
-get_shop_slot_state_by_code = 0x007D6C60; // type:func guess
-reset_lobby_shop = 0x007D67E0; // type:func guess
+// src: BEHAVIOUR 1 when a used coded match player slot holds the code's low byte
+MatchPlayer_HasCode = 0x007D66F0; // type:func
+// src: BEHAVIOUR copies the user id and handle of the match player found by code
+MatchPlayer_GetNamesByCode = 0x007D6A40; // type:func
+// src: BEHAVIOUR writes the state byte of the match players found by code
+MatchPlayer_SetStateByCode = 0x007D6B80; // type:func
+// src: BEHAVIOUR the state byte of the match player found by code
+MatchPlayer_GetStateByCode = 0x007D6C60; // type:func
+// src: TWIN File 1's get_network_auxiliary_flag_byte: BattleResult_RecordF2 calls it at the same place; File 2's always returns 0
+NetAuxFlag_GetF2 = 0x007D6D50; // type:func
+// src: BEHAVIOUR clears the four match player slots (lbShop) and the buffers beside them
+MatchPlayer_ClearAll = 0x007D67E0; // type:func
+// src: BEHAVIOUR body: File 2's form of File 1's Result_FormatRecordLines (the same switch on the record's id, sprintf into the three lines), with the words taken from the text table
+Result_FormatRecordLinesFromTexts = 0x007D5210; // type:func guess

@@ -1,3 +1,4 @@
+/* FILE 2 ONLY | include > netwk_f2.h */
 #ifndef NETWK_F2_H
 #define NETWK_F2_H
 /* NETWK.BIN, File 2 only: the parts of the front-end work (gNetFront) that File 2's own screens use, and the
@@ -108,7 +109,7 @@ typedef struct {
     NetF2Line line[8];              /* 0x9CA */
     NetF2Line edit;                 /* 0xEB2 */
     u8 unkF4F[0xF6C - 0xF4F];
-    char unkF6C[0xFEC - 0xF6C];     /* 0xF6C: func_0055F230's text */
+    char unkF6C[0xFEC - 0xF6C];     /* 0xF6C: Mail_RequestSendF2's text */
     NetF2Target target[3];          /* 0xFEC */
     u8 unk1043[0x1044 - 0x1043];
     u8 unk1044;                     /* 0x1044: a request's result */
@@ -122,7 +123,9 @@ typedef struct {
     s16 unk13F4;                    /* 0x13F4: frames */
     u8 unk13F6;                     /* 0x13F6 */
     s8 unk13F7;                     /* 0x13F7: set while unk13F4 counts */
-    u8 unk13F8[0x76B0 - 0x13F8];
+    u8 unk13F8[0x1C40 - 0x13F8];
+    u8 mini[0xD0];                  /* 0x1C40: our short record for the room's members (a NetMiniData) */
+    u8 unk1D10[0x76B0 - 0x1D10];
     s8 unk76B0;                     /* 0x76B0 */
     s8 unk76B1;                     /* 0x76B1: a step */
     s8 unk76B2;                     /* 0x76B2: its sub-step */

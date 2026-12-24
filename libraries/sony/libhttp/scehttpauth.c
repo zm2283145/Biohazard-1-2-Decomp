@@ -317,6 +317,439 @@ found:
     return 0;
 }
 
+extern char D_0071A7D0[];
+
+extern char D_0071A7D8[];
+
+extern char D_0071A7E0[];
+
+extern char D_0071A7E8[];
+
+extern char D_0071A7F0[];
+
+extern char D_0071A7F8[];
+
+extern char D_0071A808[];
+
+extern char D_0071A810[];
+
+extern char D_0071A820[];
+
+extern char D_0071A828[];
+
+/* The last c in s..e, or 0. */
+// src: OPENBN src/http/scehttpauth.c http_rfind
+static __inline__ char *http_rfind(char *s, char *e, int c) {
+    for (; e >= s; e--) {
+        if (*e == c) {
+            return e;
+        }
+    }
+    return 0;
+}
+
+/* Parses the parameters of a Digest challenge (realm, nonce, opaque, stale, algorithm, qop, domain); only the first
+   occurrence of each counts, unknown ones are skipped. Returns 0, or -1 freeing what was copied. */
+// src: OPENBN src/http/scehttpauth.c http_parse_digest_body (with the PS2 library's order of the first zeroings)
+int parse(char *p, char **realm_out, char **nonce_out, char **opaque_out, void ***domain_out, int *stale_out,
+          int *algorithm_out, int *qop_out) {
+    char *q, *semi, *t;
+    char c;
+    int qop;
+    char *end;
+    char *realm, *nonce, *opaque;
+    void **domain;
+    int stale, algorithm;
+    char *v;
+
+    if (p == 0 || *p == 0) {
+        return -1;
+    }
+    opaque = 0;
+    nonce = 0;
+    qop = 0;
+    realm = 0;
+    domain = 0;
+    algorithm = 0;
+    stale = 0;
+    end = p + strlen(p);
+    while (*p != 0) {
+        p = sceHTTPLibSkipWS(p);
+        q = sceHTTPLibSkipToken(p);
+        if (q == p || q == 0) {
+            goto fail;
+        }
+        c = *q;
+        *q = 0;
+        t = strchr(q + 1, ',');
+        semi = t ? t : end;
+        if (sceHTTPLibStrcasecmp(p, D_0071A7C8 /* "realm" */) == 0 && realm == 0) {
+            *q = c;
+            p = sceHTTPLibSkipWS(q);
+            if (*p != '=') {
+                goto fail;
+            }
+            p = sceHTTPLibSkipWS(p + 1);
+            if (*p != '"') {
+                goto fail;
+            }
+            p++;
+            q = http_rfind(p, semi, '"');
+            if (q == 0) {
+                goto fail;
+            }
+            if ((realm = sceHTTPLibStrnsave(p, q - p)) != 0) {
+                goto next;
+            }
+            goto fail;
+        } else if (sceHTTPLibStrcasecmp(p, D_0071A7D0 /* "nonce" */) == 0 && nonce == 0) {
+            *q = c;
+            p = sceHTTPLibSkipWS(q);
+            if (*p != '=') {
+                goto fail;
+            }
+            p = sceHTTPLibSkipWS(p + 1);
+            if (*p != '"') {
+                goto fail;
+            }
+            p++;
+            q = http_rfind(p, semi, '"');
+            if (q == 0) {
+                goto fail;
+            }
+            if ((nonce = sceHTTPLibStrnsave(p, q - p)) != 0) {
+                goto next;
+            }
+            goto fail;
+        } else if (sceHTTPLibStrcasecmp(p, D_0071A7D8 /* "opaque" */) == 0 && opaque == 0) {
+            *q = c;
+            p = sceHTTPLibSkipWS(q);
+            if (*p != '=') {
+                goto fail;
+            }
+            p = sceHTTPLibSkipWS(p + 1);
+            if (*p != '"') {
+                goto fail;
+            }
+            p++;
+            q = http_rfind(p, semi, '"');
+            if (q == 0) {
+                goto fail;
+            }
+            if ((opaque = sceHTTPLibStrnsave(p, q - p)) != 0) {
+                goto next;
+            }
+            goto fail;
+        } else if (sceHTTPLibStrcasecmp(p, D_0071A7E0 /* "stale" */) == 0 && stale == 0) {
+            *q = c;
+            p = sceHTTPLibSkipWS(q);
+            if (*p != '=') {
+                goto fail;
+            }
+            p = sceHTTPLibSkipWS(p + 1);
+            q = sceHTTPLibSkipToken(p);
+            if (q == p || q == 0) {
+                goto fail;
+            }
+            c = *q;
+            *q = 0;
+            if (sceHTTPLibStrcasecmp(p, D_0071A7E8 /* "true" */) == 0) {
+                stale = 1;
+            } else if (sceHTTPLibStrcasecmp(p, D_0071A7F0 /* "false" */) == 0) {
+                stale = 2;
+            } else {
+                stale = 0;
+            }
+            *q = c;
+        } else if (sceHTTPLibStrcasecmp(p, D_0071A7F8 /* "algorithm" */) == 0 && algorithm == 0) {
+            *q = c;
+            p = sceHTTPLibSkipWS(q);
+            if (*p != '=') {
+                goto fail;
+            }
+            p = sceHTTPLibSkipWS(p + 1);
+            q = sceHTTPLibSkipToken(p);
+            if (q == p || q == 0) {
+                goto fail;
+            }
+            c = *q;
+            *q = 0;
+            if (sceHTTPLibStrcasecmp(p, D_0071A808 /* "MD5" */) == 0) {
+                algorithm = 1;
+            } else if (sceHTTPLibStrcasecmp(p, D_0071A810 /* "MD5-sess" */) == 0) {
+                algorithm = 2;
+            } else {
+                algorithm = 0;
+            }
+            *q = c;
+        } else if (sceHTTPLibStrcasecmp(p, D_0071A820 /* "qop" */) == 0 && qop == 0) {
+            *q = c;
+            p = sceHTTPLibSkipWS(q);
+            if (*p != '=') {
+                goto fail;
+            }
+            p = sceHTTPLibSkipWS(p + 1);
+            if (*p != '"') {
+                goto fail;
+            }
+            p++;
+            do {
+                q = sceHTTPLibSkipToken(p);
+                if (q == p || q == 0) {
+                    goto fail;
+                }
+                c = *q;
+                *q = 0;
+                if (sceHTTPLibStrcasecmp(p, D_0071A7B8 /* "auth" */) == 0) {
+                    qop |= 1;
+                } else if (sceHTTPLibStrcasecmp(p, D_0071A7A8 /* "auth-int" */) == 0) {
+                    qop |= 2;
+                }
+                *q = c;
+                q = sceHTTPLibSkipWS(q);
+                p = sceHTTPLibSkipWS(q + 1);
+            } while (*q == ',');
+            if (*q != '"') {
+                goto fail;
+            }
+            t = strchr(q + 1, ',');
+            semi = t ? t : end;
+        } else if (sceHTTPLibStrcasecmp(p, D_0071A828 /* "domain" */) == 0 && domain == 0) {
+            *q = c;
+            p = sceHTTPLibSkipWS(q);
+            if (*p != '=') {
+                goto fail;
+            }
+            p = sceHTTPLibSkipWS(p + 1);
+            if (*p != '"') {
+                goto fail;
+            }
+            p++;
+            do {
+                void **nd;
+                char *e;
+
+                e = sceHTTPLibSkipToken(p);
+                while (*e == '/' || *e == '@') {
+                    e = sceHTTPLibSkipToken(e + 1);
+                }
+                if (e == p) {
+                    v = 0;
+                } else {
+                    if (e == 0) {
+                        goto fail;
+                    }
+                    if ((v = sceHTTPLibStrnsave(p, e - p)) == 0) {
+                        goto fail;
+                    }
+                }
+                nd = addvec(domain, v);
+                if (nd == 0) {
+                    goto fail;
+                }
+                domain = nd;
+                p = sceHTTPLibSkipWS(e);
+            } while (*p != '"');
+        }
+next:
+        p = semi + (*semi == ',');
+    }
+    *realm_out = realm;
+    *nonce_out = nonce;
+    *opaque_out = opaque;
+    *domain_out = domain;
+    *stale_out = stale;
+    *algorithm_out = algorithm;
+    *qop_out = qop;
+    return 0;
+
+fail:
+    if (realm != 0) {
+        xfree(realm);
+    }
+    if (nonce != 0) {
+        xfree(nonce);
+    }
+    if (opaque != 0) {
+        xfree(opaque);
+    }
+    if (domain != 0) {
+        http_free_auth_data(domain);
+    }
+    return -1;
+}
+
+extern char D_0071A830[];
+extern char D_0071A840[];
+extern char D_0071A848[];
+extern char D_0071A850[];
+
+/* Puts back the character the name ended at and checks that "=" follows (after spaces). Used by parsei's draft. */
+#define HTTP_EXPECT_EQ(p, q, c) \
+    do { \
+        *(q) = (c); \
+        (p) = sceHTTPLibSkipWS(q); \
+        if (*(p) != '=') { \
+            goto fail; \
+        } \
+    } while (0)
+
+/* The value of a lowercase hex digit, -1 if c is not one. */
+static __inline__ int http_hexval(unsigned char c) {
+    if (c >= '0' && c <= '9') {
+        return c - '0';
+    }
+    if (c >= 'a' && c <= 'f') {
+        return c - 'a' + 10;
+    }
+    return -1;
+}
+
+
+#ifdef NON_MATCHING /* parsei: matched only through HTTP_EXPECT_EQ, a do/while(0) macro used in four of the five
+   places that do the same thing (the qop branch had to be written out): nothing shows the library had such a macro, and
+   the challenge parser above writes the same lines out in full 7 times. Tried: the macro in all five places (38 words
+   differ), openbn's HTTP_SKIP_EQ with the second skip inside (44), a plain block (102) */
+/* Parses the parameters of an Authentication-Info header (nextnonce, cnonce, rspauth, qop, nc). Returns 0, or -1
+   freeing what was copied. */
+// src: OPENBN src/http/scehttpauth.c http_parse_authinfo_value
+int parsei(char *p, char **nextnonce_out, char **rspauth_out, char **cnonce_out, int *nc_out, int *qop_out) {
+    char *q, *semi, *t;
+    char c;
+    char *end;
+    char *rspauth, *cnonce, *nextnonce;
+    int qop;
+    int nc;
+    int i, d;
+
+    if (p == 0 || *p == 0) {
+        return -1;
+    }
+    rspauth = 0;
+    cnonce = 0;
+    nextnonce = 0;
+    qop = 0;
+    nc = 0;
+    end = p + strlen(p);
+    while (*p != 0) {
+        p = sceHTTPLibSkipWS(p);
+        q = sceHTTPLibSkipToken(p);
+        if (q == p || q == 0) {
+            goto fail;
+        }
+        c = *q;
+        *q = 0;
+        t = strchr(q + 1, ',');
+        semi = t ? t : end;
+        if (sceHTTPLibStrcasecmp(p, D_0071A830 /* "nextnonce" */) == 0 && nextnonce == 0) {
+            HTTP_EXPECT_EQ(p, q, c);
+            p = sceHTTPLibSkipWS(p + 1);
+            if (*p != '"') {
+                goto fail;
+            }
+            p++;
+            q = http_rfind(p, semi, '"');
+            if (q == 0) {
+                goto fail;
+            }
+            if ((nextnonce = sceHTTPLibStrnsave(p, q - p)) != 0) {
+                goto next;
+            }
+            goto fail;
+        } else if (sceHTTPLibStrcasecmp(p, D_0071A840 /* "cnonce" */) == 0 && cnonce == 0) {
+            HTTP_EXPECT_EQ(p, q, c);
+            p = sceHTTPLibSkipWS(p + 1);
+            if (*p != '"') {
+                goto fail;
+            }
+            p++;
+            q = http_rfind(p, semi, '"');
+            if (q == 0) {
+                goto fail;
+            }
+            if ((cnonce = sceHTTPLibStrnsave(p, q - p)) != 0) {
+                goto next;
+            }
+            goto fail;
+        } else if (sceHTTPLibStrcasecmp(p, D_0071A848 /* "rspauth" */) == 0 && rspauth == 0) {
+            HTTP_EXPECT_EQ(p, q, c);
+            p = sceHTTPLibSkipWS(p + 1);
+            if (*p != '"') {
+                goto fail;
+            }
+            p++;
+            q = http_rfind(p, semi, '"');
+            if (q == 0) {
+                goto fail;
+            }
+            if ((rspauth = sceHTTPLibStrnsave(p, q - p)) != 0) {
+                goto next;
+            }
+            goto fail;
+        } else if (sceHTTPLibStrcasecmp(p, D_0071A820 /* "qop" */) == 0 && qop == 0) {
+            *q = c;
+            p = sceHTTPLibSkipWS(q);
+            if (*p != '=') {
+                goto fail;
+            }
+            p = sceHTTPLibSkipWS(p + 1);
+            q = sceHTTPLibSkipToken(p);
+            if (q == p || q == 0) {
+                goto fail;
+            }
+            c = *q;
+            *q = 0;
+            if (sceHTTPLibStrcasecmp(p, D_0071A7B8 /* "auth" */) == 0) {
+                qop = 1;
+            } else if (sceHTTPLibStrcasecmp(p, D_0071A7A8 /* "auth-int" */) == 0) {
+                qop = 2;
+            } else {
+                qop = 0;
+            }
+            *q = c;
+        } else if (sceHTTPLibStrcasecmp(p, D_0071A850 /* "nc" */) == 0) {
+            HTTP_EXPECT_EQ(p, q, c);
+            p = sceHTTPLibSkipWS(p + 1);
+            q = sceHTTPLibSkipToken(p);
+            if (q == 0 || q - p != 8) {
+                goto fail;
+            }
+            c = *q;
+            *q = 0;
+            for (i = 0, nc = 0; i < 8; i++) {
+                d = http_hexval(p[i]);
+                if (d < 0) {
+                    goto fail;
+                }
+                nc = nc * 16 + d;
+            }
+            *q = c;
+        }
+next:
+        p = semi + (*semi == ',');
+    }
+    *nextnonce_out = nextnonce;
+    *cnonce_out = cnonce;
+    *rspauth_out = rspauth;
+    *nc_out = nc;
+    *qop_out = qop;
+    return 0;
+
+fail:
+    if (nextnonce != 0) {
+        xfree(nextnonce);
+    }
+    if (cnonce != 0) {
+        xfree(cnonce);
+    }
+    if (rspauth != 0) {
+        xfree(rspauth);
+    }
+    return -1;
+}
+#endif
+#undef HTTP_EXPECT_EQ
+
 // src: OPENBN src/http/scehttpauth.c sceHTTPFreeAuthList
 int sceHTTPFreeAuthList(struct sceHTTPAuthList *node) {
     struct sceHTTPAuthList *next;

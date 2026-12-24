@@ -62,7 +62,7 @@ void func_005A31F0(char *, char *, char *, s32, s32, s32, s32);
 /* Shows a pushed chat line unless its kind does not belong on the screen: on screen 4 only a line of kind 4 from one
    of the four listed players.
    File 2 only. */
-void func_0054C9F0(NetResult res) {
+void Chat_ShowPushedLine(NetResult res) {
     F2Chat m;
     s32 i;
     s32 kind;
@@ -122,7 +122,7 @@ void func_0054CAC0(NetResult res) {
 
 /* A player left: drops them from the four member slots, moves the others up and clears the last.
    File 2 only. */
-void func_0054D2D0(NetResult res) {
+void RoomMembers_DropLeaver(NetResult res) {
     char id[0x110];
     s32 i;
     s32 j;
@@ -159,12 +159,12 @@ void func_0054D2D0(NetResult res) {
     }
 }
 
-extern s32 D_003065F4[];
+extern s32 gScreenWorkMem[];
 
 /* A member leaving the room (screen 0xC): removes it from the room's member list and from the 0x820-byte records at
-   0xC3048 of the data D_003065F4 points to, closing the gap.
+   0xC3048 of the data gScreenWorkMem points to, closing the gap.
    File 2 only. */
-void func_0054E9D0(NetResult res) {
+void RoomMember_Leave(NetResult res) {
     char id[0x110];
     s32 i;
     s32 j;
@@ -194,7 +194,7 @@ void func_0054E9D0(NetResult res) {
         memset(D_0063194C, 0, 8);
         memset(D_00631954, 0, 0x10);
         memset(D_00631968, 0, 0xF0);
-        p = (u8 *)(D_003065F4[0] + 0xC3048);
+        p = (u8 *)(gScreenWorkMem[0] + 0xC3048);
         for (i = 0; i < 4; i++, p += 0x820) {
             if (strcmp((char *)p + 4, id) == 0) {
                 memset(p, 0, 0x820);
@@ -205,6 +205,6 @@ void func_0054E9D0(NetResult res) {
         for (j = i + 1; i < 4; i++, j++, p += 0x820, q += 0x820) {
             memcpy(p, q, 0x820);
         }
-        memset((u8 *)(D_003065F4[0] + 0xC3048) + 0x1860, 0, 0x820);
+        memset((u8 *)(gScreenWorkMem[0] + 0xC3048) + 0x1860, 0, 0x820);
     }
 }

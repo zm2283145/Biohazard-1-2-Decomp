@@ -38,7 +38,7 @@ s32 find_empty_name_slot(ObSlot30 *, u8);
 
 /* Puts name and comment in a list of 50 rows: 0 if the name was there, 1 if a free row was taken, -1 if none.
    Both games. */
-s32 func_005AB210(NetFriendRow *list, char *name, char *comment) {
+s32 FriendList_PutName(NetFriendRow *list, char *name, char *comment) {
     s32 i;
     s32 isNew;
 
@@ -58,7 +58,7 @@ s32 func_005AB210(NetFriendRow *list, char *name, char *comment) {
 /* Adds one to the counter of the friend with this name unless it is at -1; returns 1 if the friend is in the list,
    else -1.
    Both games. */
-s32 func_005AB2F0(NetFriendRow *list, char *name) {
+s32 FriendList_CountName(NetFriendRow *list, char *name) {
     s32 i = find_first_name_row((NetListName *)list, 0x32, name);
 
     if (i != -1) {
@@ -72,7 +72,7 @@ s32 func_005AB2F0(NetFriendRow *list, char *name) {
 
 /* Returns 0 when the name is among the 50 pending names or is our own name, otherwise 1.
    Both games. */
-s32 func_005BA160(char *name) {
+s32 FriendList_IsNewName(char *name) {
     s32 i;
 
     for (i = 0; i < 50; i++) {

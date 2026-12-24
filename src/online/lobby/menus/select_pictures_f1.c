@@ -40,7 +40,7 @@ s32 Sprite2D_DrawTexTriScreen(Tri2D *t);
 /* The same code as DEMO.BIN's draw_select_pictures: draws n elements' pictures, the blend mode by kind (b), mirrored
    (c) or drawn as two triangles (d); an element with no texture is a plain rectangle.
    File 1 only. */
-void draw_lobby_pictures(PictureOwner *s, UiElem *e, s32 n) {
+void NetSelect_DrawPictures(PictureOwner *s, UiElem *e, s32 n) {
     Sprite2D sp;
     Tri2D tri;
     Rect2D r;

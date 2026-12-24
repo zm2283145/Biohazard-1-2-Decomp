@@ -44,13 +44,16 @@ int tmp_snssyn(u8 *key, int len, SRCH *r);
 s32 set_synref(u8 *record, SYN *list, s32 count, s32 *longest);
 int set_entid_tab(int page, int main_off, int tmp_off, int longest);
 
-#ifdef NON_MATCHING   /* the two tests of the covered lengths load through pointers; saved registers differ */
 static inline int larger(int a, int b) {
     return b < a ? a : b;
 }
 
+#pragma push
+#pragma optimization_level 4
 /* Fills result with the synonyms of the first len bytes of key: 1 when there are some, 0 when there are none, 2 on a
-   read error and -3 with no dictionary. */
+   read error and -3 with no dictionary.
+   match: built at optimization level 4 (the 16-bit length is worked out once and shared); the id is compared as an
+   unsigned 64-bit value. */
 int func_0059BD30(u8 *key, int len, SYNR *result) {
     char buf[0x50];
     SRCH found;
@@ -59,19 +62,17 @@ int func_0059BD30(u8 *key, int len, SYNR *result) {
     int status;
     int other;
     s32 count;
-    int size;
 
     if (D_0023B798 == -1) {
         return -3;
     }
-    size = (s16)len;
-    strncpy(buf, (char *)key, size);
-    buf[size] = 0;
+    strncpy(buf, (char *)key, (s16)len);
+    buf[(s16)len] = 0;
     if ((status = main_snssyn((u8 *)buf, len, &found)) == 2) {
-        return status;
+        return 2;
     }
-    strncpy(buf, (char *)key, size);
-    buf[size] = 0;
+    strncpy(buf, (char *)key, (s16)len);
+    buf[(s16)len] = 0;
     other = tmp_snssyn((u8 *)buf, len, &temp);
     if (other == 2) {
         return 2;
@@ -80,8 +81,8 @@ int func_0059BD30(u8 *key, int len, SYNR *result) {
         return 0;
     }
     result->x12 = 1;
-    result->x10 = larger(found.x06, temp.x06);
     longest = 0;
+    result->x10 = larger(found.x06, temp.x06);
     if (found.x04 > temp.x04) {
         result->x00 = found.x04;
         result->x14 = set_synref(found.ent, result->syn, 0, &longest);
@@ -95,7 +96,6 @@ int func_0059BD30(u8 *key, int len, SYNR *result) {
         count = set_synref(found.ent, result->syn, 0, &longest);
         result->x14 = set_synref(temp.ent, result->syn, count, &longest);
     }
-    result->id = set_entid_tab(found.page, found.off, temp.off, longest);
-    return result->id != -1;
+    return (result->id = set_entid_tab(found.page, found.off, temp.off, longest)) != (u64)-1;
 }
-#endif
+#pragma pop

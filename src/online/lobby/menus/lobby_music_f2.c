@@ -9,6 +9,6 @@
 
 /* Plays music 10 on stream 0 (request_stream_or_prior_transition keeps it going if it already plays).
    File 2 only. */
-void func_0058AD50(void) {
+void Lobby_PlayMusic(void) {
     request_stream_or_prior_transition(0, LOBBY_MUSIC, 0);
 }

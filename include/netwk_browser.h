@@ -1,6 +1,7 @@
+/* BOTH GAMES | include > netwk_browser.h */
 #ifndef NETWK_BROWSER_H
 #define NETWK_BROWSER_H
-/* NETWK.BIN: the browser's work area (0x6A000 bytes; D_0023C08C points at it) and the nodes it keeps there.
+/* NETWK.BIN: the browser's work area (0x6A000 bytes; gBrowserWork points at it) and the nodes it keeps there.
  * Members are named by their offset unless the code that uses them shows what they are. */
 
 /* The buttons of NetBrowserWork.padPressed that the browser tests. */
@@ -10,7 +11,20 @@
 #define BROWSER_PAD_RIGHT 0x8
 #define BROWSER_PAD_CANCEL 0x10     /* backs out of a dialog, or stops a load */
 #define BROWSER_PAD_CONFIRM 0x20    /* chooses the item in front of the pointer */
+#define BROWSER_PAD_RELOAD 0x100    /* reloads a page with the RELOAD style (Dialog_PageStep; MH2's PAD_SQUARE) */
+#define BROWSER_PAD_FORWARD 0x200   /* goes forward in the history on a FORWARD-style page (MH2's PAD_TRIANGLE) */
+/* The four buttons that scroll the page by 20 (Page_ScrollInput; MH2's R2, L2, R1 and L1) */
+#define BROWSER_PAD_SCROLL_RIGHT 0x40
+#define BROWSER_PAD_SCROLL_LEFT 0x80
+#define BROWSER_PAD_SCROLL_DOWN 0x400
+#define BROWSER_PAD_SCROLL_UP 0x800
 #define BROWSER_PAD_START 0x8000    /* with a page's <GAME-STYLE> CANCEL: cancels the page's load */
+
+/* A stick's 16 directions as a step of -1, 0 or 1 (copied to the stack whole): Dialog_ChoiceStep's step up or down a
+   list, Page_ScrollInput's step across and down the page. */
+typedef struct StickSteps {
+    s8 v[16];
+} StickSteps;
 
 /* One of the browser's 0x200 work objects: a free list through next, and a doubly linked list per layer (BsWorkMove
  * calls task, PageObj_DrawLayer calls trans). Monster Hunter's BSWK, larger here; unk34 to unk44 are its position
@@ -103,7 +117,7 @@ typedef struct NetBsItem {
 typedef struct NetBrowserWork {
     u8 unk00000[0x1A000];                   /* 0x00000: the browser's own heap (Browser_InitHeap) */
     u8 imgHeap[0x10000];                    /* 0x1A000: the heap pictures are unpacked in (Img_InitHeap) */
-    /* 0x2A000: CONN_BUF_SIZE bytes, the requests' reply buffer (as MH2's connBuf); D_0023C064 points here
+    /* 0x2A000: CONN_BUF_SIZE bytes, the requests' reply buffer (as MH2's connBuf); BcImageBuf points here
        (BrowserCache_Init) */
     u8 connBuf[0x2E000 - 0x2A000];
     u8 pageBuf[3][0x8000];                  /* 0x2E000: the data of the three cached pages (BrowserCache_Init) */
@@ -120,7 +134,7 @@ typedef struct NetBrowserWork {
     u8 unk4DB68[0x4DB70 - 0x4DB68];
     NetMemCell cells[0x200];                /* 0x4DB70 */
     u8 pageList[0x10C];  /* 0x4F370: the page cache's list head (NameCache_Release; MH2's pageList) */
-    /* 0x4F47C: the picture cache's list head (also handed to drain_used_browser_decoded_resource) */
+    /* 0x4F47C: the picture cache's list head (also handed to ImgCache_FreeUsed) */
     u8 imgList[0x10C];
     u8 histList[0x10C];                     /* 0x4F588: the page history's list head (bs_route_queue_back, _forward) */
     u8 reqList[0x10C];                      /* 0x4F694: the request queue's list head (bs_request_queue_add) */
@@ -128,14 +142,16 @@ typedef struct NetBrowserWork {
     u16 padHeld;                            /* 0x4F8A0: the buttons held this frame (as MH2's BrowserWork.padHeld) */
     u16 padPrevHeld;                        /* 0x4F8A2: and the frame before */
     u16 padPressed;                         /* 0x4F8A4: the buttons newly pressed this frame (BROWSER_PAD_*) */
-    u8 unk4F8A6[2];
-    u8 pointerStop;  /* 0x4F8A8: nonzero stops the pointer's move (check_pointer_move_allowed) */
-    u8 stickDir;                            /* 0x4F8A9: the stick's direction in 16 steps (List_MoveCursor) */
-    u8 stickTilt;                           /* 0x4F8AA: nonzero while the stick is tilted (List_MoveCursor) */
-    u8 unk4F8AB[0x4F8B9 - 0x4F8AB];
+    u16 padReleased;                        /* 0x4F8A6: the buttons let go this frame (as MH2's padReleased) */
+    /* Browser_ReadPad sets the four below each frame, as MH2's members of the same names. */
+    u8 stickTilt;   /* 0x4F8A8: the first stick's tilt, 0 to 3 (Input.right); nonzero stops the pointer's move */
+    u8 stickDir;                            /* 0x4F8A9: and its direction in 16 steps (List_MoveCursor) */
+    u8 stick2Tilt;                          /* 0x4F8AA: the second stick's tilt, 0 to 3 (Input.left) */
+    u8 stick2Dir;                           /* 0x4F8AB: and its direction */
+    u8 unk4F8AC[0x4F8B9 - 0x4F8AC];
     u8 exitArgs;  /* 0x4F8B9: the n of the page style EXIT:n, read by the parser (as MH2's exitArgs) */
     u8 unk4F8BA[0x4F97C - 0x4F8BA];
-    u8 urlWork[0x4FF6C - 0x4F97C];         /* 0x4F97C: BsUrlSet's work, then the blocks D_0023C090 and D_0023C094
+    u8 urlWork[0x4FF6C - 0x4F97C];         /* 0x4F97C: BsUrlSet's work, then the blocks gBrowserState and gBrowserSub
                                              * point at (0x4F980 and 0x4FF48, Browser_SetWorkArea) */
     NetBsWork works[0x200];                 /* 0x4FF6C */
     NetBsWork *freeWorks;                   /* 0x5FF6C */
@@ -153,24 +169,25 @@ typedef struct NetBrowserWork {
     u8 fixedRoute;  /* 0x60DC5: set while the page's route is one of the fixed index pages (Page_ParseStep) */
     u8 unk60DC6;
     u8 atMmbbUrl;  /* 0x60DC7: the start address is one of the two the account texts hold (Browser_TakeStartUrl) */
-    u8 unk60DC8;                            /* 0x60DC8: File 2 ends the browser with -100 when it is set */
-    u8 unk60DC9;
+    u8 loginPosted;  /* 0x60DC8: the session's ids were posted (Link_Follow; MH2's loginPosted); File 2 ends the browser
+                      * with -100 when it is set */
+    s8 gameMenuNo;  /* 0x60DC9: the n of a mmbb://GAME_MENU_n link (Link_Follow; MH2's gameMenuNo) */
     u8 endReason;  /* 0x60DCA: why the browser ends: 1 network error, 2 left by the user, 3 the retry failed */
     u8 firstPage;                           /* 0x60DCB: 1 until the first page is shown (return_to_start_address) */
     u8 tries;  /* 0x60DCC: the page's load tries (return_to_start_address, retry_page_load) */
     u8 startPosts;  /* 0x60DCD: counted up each time the session address is posted (MH2's startPosts) */
-    u8 unk60DCE;
+    u8 texFailOnce;  /* 0x60DCE: 1: a failed image may fail the page once (CheckAllImages; MH2's texFailOnce) */
     u8 texCount;  /* 0x60DCF: the page textures in texHandle (as MH2's BrowserWork.texCount) */
     u8 cmdBuf[0x8000];                      /* 0x60DD0: the draw commands' strings (as MH2's BrowserWork.cmdBuf) */
     char *pageData;                         /* 0x68DD0: the page to parse (as MH2's BrowserWork.pageData) */
     u8 *cmdPtr;                             /* 0x68DD4: the write position in cmdBuf */
     u32 texHandle[20];                      /* 0x68DD8: the page textures, as MH2's BrowserWork.texHandle */
-    u16 texWidth[20];                       /* 0x68E28: their sizes (draw_page_image draws a whole texture) */
+    u16 texWidth[20];                       /* 0x68E28: their sizes (Page_DrawImage draws a whole texture) */
     u16 texHeight[20];                      /* 0x68E50 */
     u16 focus;                              /* 0x68E78 (as MH2's BrowserWork.focus) */
-    s8 unk68E7A;                            /* 0x68E7A: which account fields the page edits (BsMcSetupIDPW) */
-    s8 unk68E7B;                            /* 0x68E7B: func_005D5960's step */
-    u8 unk68E7C[0x68E7E - 0x68E7C];
+    union { s8 loginSave; s8 unk68E7A; };
+    union { s8 keepLoginStep; s8 unk68E7B; };
+    union { struct { u8 stickFirst; u8 stickReleased; }; u8 unk68E7C[2]; };
     u8 dlgBackImgState;  /* 0x68E7E: this and the eight bytes after it: a state per dialog object (DlgBackImg_Update) */
     u8 dlgPageState;                        /* 0x68E7F: the page's own window (DlgPage_Update) */
     u8 dlgVScrollState;                     /* 0x68E80: the right bar (DlgVScroll_Update) */
@@ -180,7 +197,7 @@ typedef struct NetBrowserWork {
     u8 dlgInputState;                       /* 0x68E84: the soft keyboard (DlgInput_Update) */
     u8 dlgBoxKind;                          /* 0x68E85: the dialog box shown, BDLG_KIND_* (Browser_OpenDialog) */
     u8 dlgPointerState;                     /* 0x68E86: the pointer (DlgPointer_Update) */
-    u8 unk68E87;                            /* 0x68E87: set with dialog box kind 4 by func_005D5B30 */
+    union { u8 errorKind; u8 unk68E87; };
     u8 cursorOnLink;  /* 0x68E88: 1: the focus moved onto an item (PageObj_Activate); the pointer's start clears it */
     char kbdText[0x100];                    /* 0x68E89: the software keyboard's text (as MH2's BrowserWork.kbdText) */
     u8 unk68F89[0x68F90 - 0x68F89];
@@ -193,6 +210,6 @@ typedef struct NetBrowserWork {
 } NetBrowserWork;
 typedef char NetBrowserWork_size_check[(sizeof(NetBrowserWork) == 0x6A000) ? 1 : -1];
 
-extern NetBrowserWork *D_0023C08C;
+extern NetBrowserWork *gBrowserWork;
 
 #endif

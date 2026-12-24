@@ -13,7 +13,7 @@ void NetFront_ResetBackground(u8 *);
 void clear_task_busy_flag(u8 *);
 void request_modal_close_by_id_or_all_marker(s32);
 void SoftKeyboard_exit(void);
-s32 func_00542890(u8 *);
+s32 FrontEnd_HandleRequests(u8 *);
 void read_match_info(NetFrontWork *w);
 void close_intro_message(s8 *w);
 void take_match_characters(NetFrontWork *w);
@@ -58,14 +58,14 @@ s32 wait_request_or_leave(void);
 void on_match_info_answer(NET_RES_T);
 void clear_overlay_callback_pool(void);
 void fade_screen_out(s32, s32);
-void func_0034AAE0(void);
+void Movie_EndAndLoadFont(void);
 extern s8 D_0023C234[4];
 void load_lobby_player_textures(s32, s32, s32);
 void fade_screen_in(s32, s32);
 void spawn_screen_widgets(void);
 extern s32 D_008B910C[];
-extern s8 D_008B90A5[];
-void func_005BE060(u8 *);
+extern s8 gLobbyEntryKind[];
+void Match_TakeRoomMembers(u8 *);
 void func_00821B50(s32);
 void enter_lobby_screen_mode_4(void);
 void on_logout_answer(void);
@@ -110,7 +110,6 @@ extern NetCardPos D_005ECC20[];
 extern NetCardPos D_005ECC40[];
 extern NetCardPos D_005ECC70[];
 extern NetCardPos D_005ECCB0[];
-extern u8 D_0062EB90[];
 extern s32 D_005DE358[];
 extern char D_005FE678[];
 extern char D_005FE680[];
@@ -173,7 +172,7 @@ void wait_then_next_phase(u8 *w) {
 /* The room scene's phases, by s[0xE].
    Both games. */
 void run_game_start_screen(u8 *w) {
-    if (func_00542890(w) == 0) {
+    if (FrontEnd_HandleRequests(w) == 0) {
         switch ((s8)w[0xE]) {
         case 0:
             read_match_info((NetFrontWork *)w);
@@ -295,7 +294,7 @@ void close_intro_message(s8 *w) {
             clear_overlay_callback_pool();
             w[0xF]++;
             *(s16 *)(w + 0x16) = 2;
-            func_0034AAE0();
+            Movie_EndAndLoadFont();
         }
         break;
     case 2:
@@ -374,12 +373,12 @@ void leave_lobby_for_game(NetFrontWork *w) {
         break;
     case 5:
         D_008B910C[0] = 1;
-        D_008B90A5[0] = 3;
+        gLobbyEntryKind[0] = 3;
 #ifdef VERSION_F2
         D_0086BDEC[0] = cnLbc_CheckInFloorOrder(0);
-        func_005BE060((u8 *)w);
+        Match_TakeRoomMembers((u8 *)w);
 #else
-        func_005BE060((u8 *)w);
+        Match_TakeRoomMembers((u8 *)w);
         func_00821B50(0);
 #endif
         enter_lobby_screen_mode_4();
@@ -446,12 +445,12 @@ void leave_lobby_after_reread(NetFrontWork *w) {
         break;
     case 5:
         D_008B910C[0] = 1;
-        D_008B90A5[0] = 3;
+        gLobbyEntryKind[0] = 3;
 #ifdef VERSION_F2
         D_0086BDEC[0] = cnLbc_CheckInFloorOrder(0);
-        func_005BE060((u8 *)w);
+        Match_TakeRoomMembers((u8 *)w);
 #else
-        func_005BE060((u8 *)w);
+        Match_TakeRoomMembers((u8 *)w);
         func_00821B50(0);
 #endif
         enter_lobby_screen_mode_4();
@@ -582,10 +581,10 @@ void reset_to_frontend_mode_11(NetFrontWork *w) {
 }
 
 /* Screen 11: enters the lobby's levels (the answer in unk967 from on_enter_levels_answer), fades out for 16 frames,
-   then returns to the mode 1 entry (1) or leaves to screen mode 4 (2). Waits while func_00542890 holds it.
+   then returns to the mode 1 entry (1) or leaves to screen mode 4 (2). Waits while FrontEnd_HandleRequests holds it.
    Both games. */
 void enter_lobby_levels(NetFrontWork *w) {
-    if (func_00542890((u8 *)w) != 0) {
+    if (FrontEnd_HandleRequests((u8 *)w) != 0) {
         return;
     }
     switch (w->step2) {
@@ -673,16 +672,16 @@ void func_005D0330(NetWidget *w) {
     switch (w->step) {
     case 0:
         w->step++;
-        if (w->unk3 >= D_0062EB90[0]) {
+        if (w->unk3 >= gNetFrontVars.playerCount) {
             w->drawn = 0;
             release_overlay_callback_record(w);
             return;
         }
-        w->x = D_005ECBE0[w->unk3 * 8 + (D_0062EB90[0] - 1) * 2];
+        w->x = D_005ECBE0[w->unk3 * 8 + (gNetFrontVars.playerCount - 1) * 2];
         w->x = 1.25f * w->x;
-        w->y = D_005ECBE2[w->unk3 * 8 + (D_0062EB90[0] - 1) * 2];
+        w->y = D_005ECBE2[w->unk3 * 8 + (gNetFrontVars.playerCount - 1) * 2];
     case 1:
-        switch (D_0062EB90[0]) {
+        switch (gNetFrontVars.playerCount) {
         case 1:
             centred = 0;
             p = D_005ECC20;

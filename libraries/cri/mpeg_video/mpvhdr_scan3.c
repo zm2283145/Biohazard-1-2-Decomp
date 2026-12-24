@@ -1,5 +1,5 @@
 // cc: ee-gcc2.96 -O2 -G0
-/* BOTH GAMES | libraries > cri > mpeg video > mpvhdr_scan.c */
+/* BOTH GAMES | libraries > cri > mpeg video > mpvhdr_scan3.c */
 /* CRI MPV movie decoder: reading a picture's headers and the user data between them.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mpvhdr.c. */
 #define mpv_DecPicHdr mpvhdec_DecPscSj

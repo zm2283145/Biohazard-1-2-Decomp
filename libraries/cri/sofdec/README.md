@@ -97,7 +97,7 @@ Built into the main executable, NETHTTP.BIN. A file whose name ends in `_f1` or 
 | [SFTIM_InitTtu_f2.c](SFTIM_InitTtu_f2.c) | File 2 only | `SFTIM_InitTtu` |
 | [SUD_Init_f2.c](SUD_Init_f2.c) | File 2 only | `SUD_Init` |
 | [adx_rnaa_3.c](adx_rnaa_3.c) | Both games | `CFT_Ycc420plnToYcc422pix2UserTable` |
-| [cft.c](cft.c) | Both games | `CFT_Init`, `CFT_Finish`, `CFT_GetVersionStr`, `CFT_SetMaxAlpha`, `CFT_GetMaxAlpha` and 16 more |
+| [cft.c](cft.c) | Both games | `CFT_Init`, `CFT_Finish`, `CFT_GetVersionStr`, `CFT_SetMaxAlpha`, `CFT_GetMaxAlpha` and 18 more |
 | [cft_f2.c](cft_f2.c) | File 2 only | `CFT_GetVersionStr`, `CFT_GetMaxAlpha` |
 | [cri_msg_tables_f1.c](cri_msg_tables_f1.c) | File 1 only |  |
 | [cri_msg_tables_f2.c](cri_msg_tables_f2.c) | File 2 only |  |
@@ -212,8 +212,8 @@ Built into the main executable, NETHTTP.BIN. A file whose name ends in `_f1` or 
 | [mwsffrm.c](mwsffrm.c) | Both games | `mwl_convBufFmtFromSFD`, `mwl_convPtypeFromSFD`, `mwPlyCalcYccPlane`, `mwl_convFrmInfToSFD`, `mwl_convBufFmtToSFD` and 4 more |
 | [mwsffrm_f2.c](mwsffrm_f2.c) | File 2 only | `mwPlyGetFrmSync`, `mwPlyGetNumSkipDisp` |
 | [mwsffrm_2_f2.c](mwsffrm_2_f2.c) | File 2 only | `mwl_convFrmInfToSFD` |
-| [mwsffrm_scan.c](mwsffrm_scan.c) | Both games | `mwPlySetFrmSync`, `mwsffrm_SetPicUsrInf` |
-| [mwsffrm_scan2.c](mwsffrm_scan2.c) | Both games | `mwsffrm_DecideFrmType`, `MWSFD_GetPicUsrDat`, `MWSFD_IsEnablePicUsr`, `mwPlyRelCurFrm`, `MWSFD_GetLastFrmCnt` and 3 more |
+| [mwsffrm_scan.c](mwsffrm_scan.c) | Both games | `mwPlySetFrmSync`, `mwsffrm_SetPicUsrInf`, `mwsffrm_CalcFrmCnt` |
+| [mwsffrm_scan2.c](mwsffrm_scan2.c) | Both games | `mwsffrm_DecideFrmType`, `mwsffrm_SaveFrmDetail`, `MWSFD_GetPicUsrDat`, `MWSFD_IsEnablePicUsr`, `mwPlyRelCurFrm` and 4 more |
 | [mwsffrm_scan3.c](mwsffrm_scan3.c) | Both games | `MWSFD_GetFrmSync`, `mwsffrm_CheckAinf`, `mwsffrm_CheckColAdjByFrm`, `mwsffrm_CheckColAdj`, `mwsffrm_SfhColAdj` and 4 more |
 | [mwsflsc.c](mwsflsc.c) | Both games | `mwPlyEntryFname`, `mwPlyStartSeamless`, `mwPlyEntryAfs` |
 | [mwsflsc_f2.c](mwsflsc_f2.c) | File 2 only | `MWSFLSC_GetStat`, `MWSFLSC_GetStmFname`, `MWSFLSC_GetStmStat`, `MWSFLSC_GetStmRdSct`, `MWSFLSC_GetFlowLimit` |
@@ -470,7 +470,7 @@ Built into the main executable, NETHTTP.BIN. A file whose name ends in `_f1` or 
 | [sfdtrn.c](sfdtrn.c) | Both games | `SFTRN_Init`, `SFTRN_Finish`, `sftrn_CallTrEntry`, `SFTRN_InitHn`, `sftrn_InitTrData` and 7 more |
 | [sfdtrn_scan.c](sfdtrn_scan.c) | Both games | `sftrn_BuildAll`, `sftrn_BuildSystem`, `SFTRN_CallTrSetup`, `SFTRN_CallTrtTrif` |
 | [sfdtrn_scan2.c](sfdtrn_scan2.c) | Both games | `sftrn_ConnTrnBuf`, `sftrn_ConnBufTrn`, `SFTRN_SetPrepFlg`, `SFTRN_GetPrepFlg`, `SFTRN_GetTermFlg` and 2 more |
-| [sfdtst.c](sfdtst.c) | Both games | `SFTST_Create`, `sftst_ResetHist`, `SFTST_SetTstFlg`, `SFTST_SetTolerance`, `SFTST_SetExcessErr` and 11 more |
+| [sfdtst.c](sfdtst.c) | Both games | `SFTST_Create`, `sftst_ResetHist`, `SFTST_SetTstFlg`, `SFTST_SetTolerance`, `SFTST_SetExcessErr` and 12 more |
 | [sfdtst_f2.c](sfdtst_f2.c) | File 2 only | `SFDEB_InitTst` |
 | [sfdusr.c](sfdusr.c) | Both games | `SFAOAP_Init`, `SFAOAP_Finish`, `SFAOAP_ExecServer`, `sfaoap_OutputServer`, `sfaoap_InitInf` and 9 more |
 | [sfdusr_f2.c](sfdusr_f2.c) | File 2 only | `sfaoap_ChkTermFlg` |
@@ -497,7 +497,7 @@ Built into the main executable, NETHTTP.BIN. A file whose name ends in `_f1` or 
 | [sfmpv_0_sfmpv_InitPicAtr.c](sfmpv_0_sfmpv_InitPicAtr.c) | Both games | `sfmpv_InitPicAtr` |
 | [sfmpv_0_sfmpv_RingAddRead.c](sfmpv_0_sfmpv_RingAddRead.c) | Both games | `sfmpv_RingAddRead` |
 | [sfmpv_2_f2.c](sfmpv_2_f2.c) | File 2 only | `sfmpv_RingAddRead` |
-| [sfmpv_scan.c](sfmpv_scan.c) | Both games | `SFD_SetMpvCond`, `SFD_SetVideoUsrSj`, `sfmpv_ChkPrepFlg`, `sfmpv_IsPrepFrmEnough`, `sfmpv_ChkTermFlg` and 12 more |
+| [sfmpv_scan.c](sfmpv_scan.c) | Both games | `SFD_SetMpvCond`, `SFD_SetVideoUsrSj`, `sfmpv_ChkPrepFlg`, `sfmpv_IsPrepFrmEnough`, `sfmpv_ChkTermFlg` and 13 more |
 | [sfmpv_scan2.c](sfmpv_scan2.c) | Both games | `sfmpv_GoDdelim`, `sfmpv_IsVbvEnough`, `sfmpv_FixedStartTtu`, `sfmpv_SetTermDst`, `SFD_SetPicUsrBuf` and 21 more |
 | [sfmpv_scan3.c](sfmpv_scan3.c) | Both games | `sfmpv_SetMpvHd`, `sfmpv_GetHd` |
 | [sfmpv_scan4.c](sfmpv_scan4.c) | Both games | `SFMPV_Seek` |
@@ -505,7 +505,7 @@ Built into the main executable, NETHTTP.BIN. A file whose name ends in `_f1` or 
 | [sfmpv_scan6.c](sfmpv_scan6.c) | Both games | `SFMPV_Create` |
 | [sfmpv_scan7.c](sfmpv_scan7.c) | Both games | `sfmpv_CalcVideoTotTime`, `sfmpv_CalcAudioTotTime` |
 | [sfmpv_scan8.c](sfmpv_scan8.c) | Both games | `sfmpv_GetTermDst`, `sfmpv_GetTermSrc`, `sfmpv_ChkMpvErr`, `sfmpv_ReadPtsQue`, `sfmpv_InitComplementPts` and 4 more |
-| [sfmpv_scan9.c](sfmpv_scan9.c) | Both games | `sfmpv_DecodeOneUnit`, `sfmpv_DecodeFrm`, `sfmpv_DecodePicAtr`, `SFMPVF_IsNextFrmReady` |
+| [sfmpv_scan9.c](sfmpv_scan9.c) | Both games | `sfmpv_DecodeOneUnit`, `sfmpv_DecodeFrm`, `Sofdec_reserve_or_reuse_picture_record_and_prepare_reference_request_candidate`, `sfmpv_DecodePicAtr`, `SFMPVF_IsNextFrmReady` |
 | [sfmpvps2.c](sfmpvps2.c) | Both games | `getFIFOindex`, `sfmpvps2_setD3_CHCR`, `setD4_CHCR`, `scTag2`, `viBufEndPut` and 12 more |
 | [sfmpvps2_scan.c](sfmpvps2_scan.c) | Both games | `SFMPVP_IsSceMpegUsed`, `SFMPVP_GetViBufInf`, `SFMPVP_Create`, `SFD_GetSceErrMessage`, `SFMPVP_Destroy` and 8 more |
 | [sfmpvps2_scan2.c](sfmpvps2_scan2.c) | Both games | `mpegError`, `mpegStopDMA`, `mpegRestartDMA`, `sfmpvp_SaveMpvp`, `sfmpvp_RestoreMpvp` and 1 more |
@@ -559,8 +559,8 @@ Built into the main executable, NETHTTP.BIN. A file whose name ends in `_f1` or 
 | [sfxcnv_convert.c](sfxcnv_convert.c) | Both games | `SFX_CnvFrmYUV420FromDivField` |
 | [sfxcnv_scan.c](sfxcnv_scan.c) | Both games | `sfxcnv_MakeAlpLumiTbl`, `sfxcnv_MakeAlp3Tbl` |
 | [sfxcnv_scan2.c](sfxcnv_scan2.c) | Both games | `sfxcnv_MakeTable`, `sfxcnv_IsNeedUpdateTbl`, `sfxcnv_MakeZ16Tbl`, `sfxcnv_MakeZ32Tbl`, `sfxcnv_IsCnvUpHalf` |
-| [sfxcnv_scan3.c](sfxcnv_scan3.c) | Both games | `sfxcnv_CnvFrmArgb8888mbToArgb8888`, `sfxcnv_CnvFrmArgb8888mbToArgb8888mb`, `sfxcnv_CnvFrmARGB8888`, `sfxcnv_CnvFrmYUV422`, `sfxcnv_CnvFrmRGB888` and 10 more |
-| [sfxz.c](sfxz.c) | Both games | `SFXZ_Create`, `SFXZ_SetTagInf`, `sfxzmv_SetTagGrp`, `SFXZ_GetTagInf`, `sfxzmv_MakeOrgZTbl` and 13 more |
+| [sfxcnv_scan3.c](sfxcnv_scan3.c) | Both games | `sfxcnv_CnvFrmArgb8888mbToArgb8888`, `sfxcnv_CnvFrmArgb8888mbToArgb8888mb`, `sfxcnv_CnvFrmARGB8888`, `sfxcnv_CnvFrmYUV422`, `sfxcnv_CnvFrmRGB888` and 14 more |
+| [sfxz.c](sfxz.c) | Both games | `SFXZ_Create`, `SFXZ_Destroy`, `SFXZ_SetTagInf`, `sfxzmv_SetTagGrp`, `SFXZ_GetTagInf` and 16 more |
 | [sfxz_f2.c](sfxz_f2.c) | File 2 only |  |
 | [sfxz_scan.c](sfxz_scan.c) | Both games | `sfxzmv_InitLibWork`, `sfxcnv_CnvFrmZcmn`, `sfxcnv_CnvFrmYcc420plnToZ`, `sfxcnv_CnvFrmArgb8888mbToZ` |
 | [sfxz_scan2.c](sfxz_scan2.c) | Both games | `SFXZ_GetZfrmRange` |

@@ -8,8 +8,9 @@
 #include "netwk_front.h"
 #include "netwk_browser.h"
 #include "capcom/lbnet_proto.h"
+#include "lobby_rooms_and_floors_f2_decls.h"
+#include "plaza_table_f2_decls.h"
 
-extern u8 *D_0062E6D8[];
 typedef struct {
     u8 unk0;
     u8 unk1;
@@ -20,7 +21,6 @@ typedef struct {
     s32 unk18;                      /* 0x18 */
     char name[0x20];                /* 0x1C */
 } F2Record; /* 0x3C */
-int strcmp(const char *, const char *);
 
 /* Returns one of the plaza settings tables: 0 is the live one, 2 the saved copy.
    File 2 only. */
@@ -78,7 +78,7 @@ u8 *PlazaTable_GetName(u16 i) {
 
 /* Returns the fourth byte after the ten entries; what it sets is not known.
    File 2 only. */
-s8 PlazaTable_GetTrailingByte(void) {
+s32 PlazaTable_GetTrailingByte(void) {
     return *(s8 *)((u8 *)(PlazaTable_Get(0)) + 0x25B);
 }
 

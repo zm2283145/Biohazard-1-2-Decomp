@@ -81,7 +81,7 @@ Built into the main executable, NETDNAS.BIN, the disc check installer (File 2). 
 | [newlib_2.c](newlib_2.c) | Both games | `memchr`, `memmove` |
 | [newlib_3.c](newlib_3.c) | Both games | `strchr`, `strcmp`, `strncpy` |
 | [newlib_8.c](newlib_8.c) | Both games | `func_0019F6E8` |
-| [newlib_9.c](newlib_9.c) | Both games | `strcat` |
+| [newlib_9.c](newlib_9.c) | Both games |  |
 | [newlib_fclose_0011B380.c](newlib_fclose_0011B380.c) | Both games | `func_0011B380` |
 | [printf.c](printf.c) | Both games | `_printf_r`, `printf` |
 | [qsort.c](qsort.c) | Both games | `swapfunc`, `med3`, `qsort` |

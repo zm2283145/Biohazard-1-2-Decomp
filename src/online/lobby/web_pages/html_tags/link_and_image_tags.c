@@ -8,57 +8,55 @@
    From Monster Hunter 2's decomp (mh2-decomp, CC0): src/lobby/html_image_tags.c.
 
    Some names are still listed by address or under another name; a #define gives each the name used here. */
-#define gHtml D_0023C0A8
 
 #define gToUpper gAreaToUpper
 
 #include "capcom/common_9.h"
 #include "capcom/html.h"
 #include "html_tag_handlers.h"
-
-void *memset(void *dst, s32 c, u32 n);
-s32 strcmp(const char *a, const char *b);
-extern char gHtmlShapeRect[];
-char *strcpy(char *dst, const char *src);
-void Set_AnchorName(char *name);
+#include "netwk_lobby_screens.h"
+#include "link_and_image_tags_decls.h"
 
 /* <IMG>: laid out at once
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x00745830
 // src: MH1 0x005FE5A0
 s32 start_image_tag(u8 **cur, u8 *text) {
-    lay_out_text(text);
+    tagoutprintf3(text);
     reset_image_record();
     Layout_Image();
     return 0;
 }
 
-/* <IMG ...>'s ">": the image is laid out
-   File 1 only. */
+/* tagAct_103: web page, handle HTML tag 103.
+   <IMG ...>'s ">": the image is laid out
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x007459B0
-s32 Html_TagImgEnd(u8 **cur, u8 *text) {
+s32 tagAct_103(u8 **cur, u8 *text) {
     Layout_Image();
     return 0;
 }
 
-/* <MAP NAME=...>
-   Both games. */
+/* tagAct_700: web page, handle HTML tag 700.
+   <MAP NAME=...>
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FE740
-s32 start_map_tag(u8 **cur, u8 *text) {
+s32 tagAct_700(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->mapName, HTML_ATTR_MAX);
     return 0;
 }
 
-/* </MAP>: clears the name.
-   Both games. */
+/* tagAct_701: web page, handle HTML tag 701.
+   </MAP>: clears the name.
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FE770
-s32 end_map_tag(u8 **cur, u8 *text) {
+s32 tagAct_701(u8 **cur, u8 *text) {
     memset(gHtml->mapName, 0, sizeof(gHtml->mapName));
     return 0;
 }
 
 /* <AREA ...>'s ">": a rectangle is added to the map.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH2 0x00745D50
 s32 Html_TagAreaEnd(u8 **cur, u8 *text) {
     s32 i;
@@ -72,17 +70,18 @@ s32 Html_TagAreaEnd(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* <A ...>: puts out the text before the link.
-   Both games. */
+/* tagAct_031: web page, handle HTML tag 031.
+   <A ...>: puts out the text before the link.
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FF200
-s32 start_link_tag(u8 **cur, u8 *text) {
+s32 tagAct_031(u8 **cur, u8 *text) {
     gHtml->link = HTML_LINK_NONE;
-    lay_out_text(text);
+    tagoutprintf3(text);
     return 0;
 }
 
 /* <A HREF=...>: a place in this page when it starts with "#", else another page.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FF230
 s32 read_link_href_attribute(u8 **cur, u8 *text) {
     char buf[HTML_ATTR_MAX + 1];
@@ -98,10 +97,11 @@ s32 read_link_href_attribute(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* <A NAME=...>: marks a place in the page that links can go to.
-   Both games. */
+/* tagAct_172: web page, handle HTML tag 172.
+   <A NAME=...>: marks a place in the page that links can go to.
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x005FF2B0
-s32 read_link_name_attribute(u8 **cur, u8 *text) {
+s32 tagAct_172(u8 **cur, u8 *text) {
     char buf[HTML_ATTR_MAX + 1];
 
     get_tag_in_parameter(cur, buf, HTML_ATTR_MAX);
@@ -111,7 +111,7 @@ s32 read_link_name_attribute(u8 **cur, u8 *text) {
 }
 
 /* Clears <IMG>'s attributes: 30 by 30 dots until WIDTH and HEIGHT say otherwise.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 // src: MH1 0x00603E30
 void reset_image_record(void) {
     gHtml->imgWidth = gHtml->imgHeight = 30;
@@ -121,23 +121,25 @@ void reset_image_record(void) {
 }
 
 /* <IMG ...>: ends the text before the image and clears the image's attributes.
-   Both games. */
+   File 1 JP/US + File 2 only. */
 s32 start_image_with_attributes_tag(u8 **cur, u8 *text) {
-    lay_out_text(text);
+    tagoutprintf3(text);
     reset_image_record();
     return 0;
 }
 
-/* <IMG SRC=...>: keeps the name of the image.
-   Both games. */
-s32 read_image_src_attribute(u8 **cur, u8 *text) {
+/* tagAct_100: web page, handle HTML tag 100.
+   <IMG SRC=...>: keeps the name of the image.
+   File 1 JP/US + File 2 only. */
+s32 tagAct_100(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->imgSrc, sizeof(gHtml->imgSrc));
     return 0;
 }
 
-/* <IMG WIDTH=...>: keeps the width the image is drawn at.
-   Both games. */
-s32 read_image_width_attribute(u8 **cur, u8 *text) {
+/* tagAct_101: web page, handle HTML tag 101.
+   <IMG WIDTH=...>: keeps the width the image is drawn at.
+   File 1 JP/US + File 2 only. */
+s32 tagAct_101(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
 
     get_tag_in_parameter(cur, value, HTML_ATTR_MAX);
@@ -145,9 +147,10 @@ s32 read_image_width_attribute(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* <IMG HEIGHT=...>: keeps the height the image is drawn at.
-   Both games. */
-s32 read_image_height_attribute(u8 **cur, u8 *text) {
+/* tagAct_102: web page, handle HTML tag 102.
+   <IMG HEIGHT=...>: keeps the height the image is drawn at.
+   File 1 JP/US + File 2 only. */
+s32 tagAct_102(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
 
     get_tag_in_parameter(cur, value, HTML_ATTR_MAX);
@@ -155,30 +158,34 @@ s32 read_image_height_attribute(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* <IMG USEMAP=...>: keeps the name of the image map the image uses.
-   Both games. */
-s32 read_image_usemap_attribute(u8 **cur, u8 *text) {
+/* tagAct_106: web page, handle HTML tag 106.
+   <IMG USEMAP=...>: keeps the name of the image map the image uses.
+   File 1 JP/US + File 2 only. */
+s32 tagAct_106(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->imgUsemap, sizeof(gHtml->imgUsemap));
     return 0;
 }
 
-/* <AREA ...>: clears the area's attributes before they are read.
-   Both games. */
-s32 start_area_tag(void) {
+/* tagAct_710: web page, handle HTML tag 710.
+   <AREA ...>: clears the area's attributes before they are read.
+   File 1 JP/US + File 2 only. */
+s32 tagAct_710(void) {
     memset(&gHtml->area, 0, sizeof(gHtml->area));
     return 0;
 }
 
-/* <AREA SHAPE=...>: keeps the shape of the clickable area.
-   Both games. */
-s32 read_area_shape_attribute(u8 **cur, u8 *text) {
+/* tagAct_711: web page, handle HTML tag 711.
+   <AREA SHAPE=...>: keeps the shape of the clickable area.
+   File 1 JP/US + File 2 only. */
+s32 tagAct_711(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->area.shape, sizeof(gHtml->area.shape));
     return 0;
 }
 
-/* <AREA HREF=...>: keeps the address the area leads to.
-   Both games. */
-s32 read_area_href_attribute(u8 **cur, u8 *text) {
+/* tagAct_713: web page, handle HTML tag 713.
+   <AREA HREF=...>: keeps the address the area leads to.
+   File 1 JP/US + File 2 only. */
+s32 tagAct_713(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->area.href, sizeof(gHtml->area.href));
     return 0;
 }

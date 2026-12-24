@@ -10,6 +10,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [ask_kana_kanji/](ask_kana_kanji) | ACCESS's ASK: turning typed kana into kanji | 240 |
+| [ask_kana_kanji/](ask_kana_kanji) | ACCESS's ASK: turning typed kana into kanji | 244 |
 
 Made by `tools/signs.py`.

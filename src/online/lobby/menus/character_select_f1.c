@@ -1,0 +1,570 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
+/* FILE 1 ONLY | online > lobby > menus > character_select_f1.c */
+/* NETWK.BIN, File 1: the lobby's character screen, a smaller copy of the select screen's character step (title.c's
+   run_character_step and draw_character_step), built with the select screen's compiler (3.0b38 at -O3).
+   CharSelect_RunChoice is its step function: it sets the screen up, turns the carousel of eight characters, lets the
+   player pick a costume, and on confirm keeps the choice in the boot information. CharSelect_Draw draws it.
+   The helpers the step calls are static: the compiler then knows which registers they leave alone, and the
+   original's calls rely on that. */
+#include "common.h"
+#include "netwk_boot_info.h"
+#include "capcom/types_4.h"
+#include "netwk_front.h"
+#include "netwk_ext_decls.h"
+#include "online_lobby_menus_decls.h"
+#include "online_lobby_types.h"
+#include "netwk_ext_decls.h"
+#include "end_of_netwk_short_externs.h"
+#include "syssave.h"
+
+/* Sets picture n's shown flag and where it starts: the eight marks hidden at one place, the eight carousel pictures
+   at their slots; pictures 23 and 24 only get their size.
+   File 1 JP/US only. */
+static void init_sprite_layout(UiElem *e, s32 n) {
+    switch (n) {
+    case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7:
+        e->visible = 0;
+        e->bx = D_005ED2C8[0];
+        e->by = D_005ED2CA[0];
+        break;
+    case 9: case 10: case 11: case 12: case 13: case 14: case 15: case 16:
+        n -= 9;
+        e->visible = 1;
+        e->bx = ((s16 *)D_005ED2C0)[n * 2];
+        e->by = D_005ED2C2[n * 2];
+        break;
+    case 18:
+        e->visible = 1;
+        break;
+    case 23: case 24:
+        e->bw = 0x1E;
+        e->bh = 0x1E;
+        break;
+    case 19: case 20: case 21: case 22:
+    case 25: case 26: case 27: case 28: case 29: case 30: case 31: case 32: case 33: case 34: case 35: case 36:
+    case 37: case 38: case 39: case 40: case 41: case 42: case 43: case 44: case 45: case 46: case 47: case 48:
+    case 49: case 50: case 51: case 52: case 53: case 54: case 55: case 56: case 57: case 58: case 59:
+        e->visible = 1;
+        break;
+    default:
+        e->visible = 0;
+        break;
+    }
+}
+
+/* Takes each of the eight pictures' texture place (u, v) from the characters in rotated order (starting two before the
+   first slot), up to the first empty one, and gives picture i the slot i.
+   File 1 JP/US only. */
+static void CharSelect_SetPortraits(NetSelectWork *w) {
+    UiElem *p;
+    UiDef *c;
+    s32 i;
+    s32 k;
+    s32 n;
+
+    p = &w->elem[9];
+    k = (w->cursor - 2) & 7;
+    for (i = 9; i < 17; i++) {
+        c = &D_005ECDD0[k + 9];
+        if (c->page == 0xFF) {
+            break;
+        }
+        k = (k + 1) & 7;
+        p->u0 = c->u0;
+        p->v0 = c->v0;
+        n = i - 9;
+        /* match: the slot number is computed twice, once as the index and once as the value */
+        w->order[n] = i - 9;
+        p++;
+    }
+    w->elem[18].page = D_005ECF38[0].page;
+}
+
+/* The room carousel's slide (the screen work): the eight rooms' places and speeds. */
+typedef struct {
+    u8 unk0[0x16];
+    s8 back;                        /* 0x16: sliding backwards */
+    u8 wrap;                        /* 0x17: a slot goes round the end */
+    u8 unk18[0x736 - 0x18];
+    s16 unk736;                     /* 0x736 */
+    u8 unk738[0x77E - 0x738];
+    s16 unk77E;                     /* 0x77E */
+    u8 unk780[0x22A4 - 0x780];
+    s32 order[9];                   /* 0x22A4: each room's slot */
+    f32 from[9];                    /* 0x22C8 */
+    f32 to[9];                      /* 0x22EC */
+    s32 unk2310[9];                 /* 0x2310 */
+    s32 unk2334[9];                 /* 0x2334 */
+    f32 speed[9];                   /* 0x2358 */
+} NetSlideWork;
+/* One carousel picture, as far as its width. */
+typedef struct { u8 unk0[0x24]; s16 width; } NetSlidePic;
+/* match: built at optimization level 4; without the pragma this function compiles differently. */
+#pragma push
+#pragma optimization_level 4
+/* Starts the carousel's slide by one slot: each room's old and new x (D_005ED2C0) and its speed for 8 frames; the
+   one going round the end also crosses its own width and the screen's 640.
+   File 1 JP/US only. */
+void init_char_carousel(NetSlideWork *w) {
+    s32 i;
+    s32 k;
+    s32 next;
+    f32 d;
+    NetSlidePic *o;
+
+    for (i = 0; i < 8; i++) {
+        if (w->back == 0) {
+            k = w->order[i];
+            next = (k + 1) & 7;
+        } else {
+            k = w->order[i];
+            next = (k - 1) & 7;
+        }
+        w->from[i] = D_005ED2C0[k].x;
+        w->to[i] = D_005ED2C0[next].x;
+        w->unk2310[i] = 0;
+        o = (NetSlidePic *)((u8 *)w + (i + 9) * 0x48 + 0xBC);
+        if (w->back == 0) {
+            if (w->order[i] == 7) {
+                d = ((640.0f + o->width) - w->from[i]) + (w->to[i] + o->width);
+                w->wrap = 1;
+            } else {
+                d = w->to[i] - w->from[i];
+            }
+            w->speed[i] = 2.0f * (d / 8.0f);
+        } else {
+            if (w->order[i] == 0) {
+                d = w->from[i] + ((640.0f - w->to[i]) + o->width);
+                w->wrap = 1;
+            } else {
+                d = w->from[i] - w->to[i];
+            }
+            w->speed[i] = -1.0f * (2.0f * (d / 8.0f));
+        }
+        w->unk2334[i] = 0x1000;
+    }
+    w->unk736 = 0;
+    w->unk77E = 0;
+}
+#pragma pop
+
+/* One picture of the carousel (0x48 bytes). */
+typedef struct { u8 unk0[0x24]; s16 width; u8 unk26[0x3C - 0x26]; s16 x; u8 unk3E[0x48 - 0x3E]; } NetSwingPic;
+/* The room carousel's slide (the screen work): the eight rooms' places, speeds and swing. */
+typedef struct {
+    u8 unk0[0x16];
+    s8 back;                        /* 0x16: sliding backwards */
+    s8 wrap;                        /* 0x17: a slot goes round the end */
+    u8 unk18[0xBC - 0x18];
+    NetSwingPic pic[17];            /* 0xBC: the rooms' own are from 9 on */
+    u8 unk584[0x22A4 - 0xBC - 17 * 0x48];
+    s32 order[9];                   /* 0x22A4: each room's slot */
+    f32 from[9];                    /* 0x22C8: where each is */
+    f32 to[9];                      /* 0x22EC */
+    s32 angle[9];                   /* 0x2310 */
+    s32 turn[9];                    /* 0x2334 */
+    f32 speed[9];                   /* 0x2358 */
+} NetSwingWork;
+
+/* One frame of the carousel's slide: moves each room by its speed times the sine of its swing, wrapping the end one
+   round the screen, and stops each at its new place.
+   File 1 JP/US only. */
+void advance_char_carousel(NetSwingWork *w) {
+    s32 i;
+    NetSwingPic *o;
+    f32 *from;
+    f32 *speed;
+    s32 *turn;
+
+    for (i = 0; i < 8; i++) {
+        turn = &w->turn[i];
+        o = &w->pic[i + 9];
+        w->angle[i] = (w->angle[i] + *turn) & 0x7FFF;
+        speed = &w->speed[i];
+        from = &w->from[i];
+        *from += *speed * flSin(kTwoPi * (u32)*(u16 *)&w->angle[i] / 65536.0f);
+        if (w->back == 0) {
+            if (w->order[i] == 7 && 640.0f <= *from) {
+                *from = -1.0f * o->width;
+                w->wrap = 0;
+            }
+            if (w->wrap == 0 && !(*from < w->to[i])) {
+                *from = w->to[i];
+                *speed = 0.0f;
+                *turn = 0;
+            }
+        } else {
+            if (w->order[i] == 0 && !(-1.0f * o->width < *from)) {
+                *from = 640.0f;
+                w->wrap = 0;
+            }
+            if (w->wrap == 0 && *from <= w->to[i]) {
+                *from = w->to[i];
+                *speed = 0.0f;
+                *turn = 0;
+            }
+        }
+        o->x = *from;
+    }
+}
+
+/* Restores the carousel of eight characters: puts them in order from the saved first one and sets each one's x
+   position from a table.
+   File 1 JP/US only. */
+static void restore_char_carousel(NetSelectWork *w) {
+    s32 i;
+    s32 k;
+    s32 first;
+    s32 slot;
+
+    w->cursor = D_002F88B8[0];
+    first = w->cursor;
+    for (i = 0; i < 8; i++) {
+        w->order[i] = (i - first) & 7;
+    }
+    k = w->cursor;
+    for (i = 0; i < 8; i++) {
+        slot = k + 9;
+        w->elem[slot].bx = D_005ED2C0[i].x;
+        k = (k + 1) & 7;
+    }
+}
+
+/* Pictures 0x17 and 0x18 glow in a sine: up to full, held for 16 frames, down to nothing, and again.
+   File 1 JP/US only. */
+void TitlePictures_Glow(UiElem *p, s32 n) {
+    if (n == 0x17 || n == 0x18) {
+        switch (p->anim) {
+        case 0:
+            p->visible = 1;
+            p->alpha = 0;
+            p->phase = 0;
+            p->anim++;
+            break;
+        case 1:
+            p->alpha = 255.0f * flSin(kTwoPi * (u32)*(u16 *)&p->phase / 65536.0f);
+            if (p->alpha >= 0xFF) {
+                p->alpha = 0xFF;
+                p->timer = 0x10;
+                p->phase = 0x4000;
+                p->anim++;
+            } else {
+                p->phase = (p->phase + 0x400) & 0xFFFF;
+            }
+            break;
+        case 2:
+            if (--p->timer == 0) {
+                p->anim++;
+            }
+            break;
+        case 3:
+            p->alpha = 255.0f * flSin(kTwoPi * (u32)*(u16 *)&p->phase / 65536.0f);
+            if (p->alpha <= 0) {
+                p->alpha = 0;
+                p->phase = 0;
+                p->anim = 1;
+            } else {
+                p->phase = (p->phase + 0x400) & 0xFFFF;
+            }
+            break;
+        }
+        p->color = (p->alpha << 24) | 0xFFFFFF;
+    }
+}
+
+/* Stops the glow of the two arrows and the eight marks and hides them (the lobby's Title_HideArrowsAndHighlights).
+   File 1 JP/US only. */
+void CharSelect_HideGlow(NetSelectWork *s) {
+    s32 i;
+
+    s->elem[23].anim = 0;
+    s->elem[24].anim = 0;
+    s->elem[23].visible = 0;
+    s->elem[24].visible = 0;
+    for (i = 0; i < 8; i++) {
+        s->elem[i].anim = 0;
+        s->elem[i].visible = 0;
+    }
+}
+
+/* The character screen's choosing step: left and right turn the carousel, up and down pick a costume, cancel goes
+   back and confirm (or 9000 frames without a choice) takes the character; then it fades out, stops the movie, keeps
+   the character and costume in the boot information and ends the screen.
+   File 1 JP/US only. */
+void CharSelect_RunChoice(NetSelectWork *s) {
+    s32 n;
+    s32 j;
+    s32 k;
+    s32 v;
+    s32 c;
+    UiElem *e;
+    s32 bits;
+    s32 i;
+    s32 *wp;
+
+    s->blink--;
+    if (s->blink < 0) {
+        s->blink += 0x20;
+    }
+    s->frames++;
+    s->idle++;
+    if (s->idle >= 9000) {
+        s->pressed |= 0x20;
+    }
+    switch (s->sel) {
+    case 0:
+        for (n = 0; n < 8; n++) {
+            s->costumes[n] = 0;
+            s->costume[n][0] = 1;
+            bits = gSystemSave.unk4[n];
+            for (j = 0; j < 2; j++) {
+                if (bits & (1 << j)) {
+                    s->costume[n][j + 1] = 1;
+                } else {
+                    s->costume[n][j + 1] = 0;
+                }
+            }
+            for (j = 0; j < 3; j++) {
+                if (s->costume[n][j] != 0) {
+                    s->costumes[n]++;
+                }
+            }
+        }
+        for (e = s->elem, k = 0; k < 60; k++, e++) {
+            init_sprite_layout(e, k);
+        }
+        s->cursor = 0;
+        s->subSel = 0;
+        CharSelect_SetPortraits(s);
+        s->result = 0;
+        /* @bug: called without its argument. It works because CharSelect_SetPortraits leaves the work's address
+           in the argument register. match: the cast drops the prototype, as the original's call had none. */
+        restore_char_carousel(s);
+        s->subSel = gBootInfo.playerCostume[0];
+        s->timer2 = 20;
+        AreaFade_Start(8);
+        s->sel++;
+        s->frames = 0;
+        Vram_DeleteAllTextures();
+        break;
+    case 1:
+        if (s->timer2 != 0) {
+            s->timer2--;
+        } else {
+            c = s->cursor;
+            if (s->nav & 4) {
+                c = (c + 1) & 7;
+                s->sub = 0;
+            } else if (s->nav & 8) {
+                c = (c - 1) & 7;
+                s->sub = 1;
+            }
+            if (c != s->cursor) {
+                CharSelect_HideGlow(s);
+                request_bank_twelve_sound_by_event(5);
+                s->unk17 = 0;
+                init_char_carousel((NetSlideWork *)s);
+                s->timer = 8;
+                s->sel++;
+                s->frames = 0;
+            } else {
+                v = s->costumes[s->cursor];
+                if (v != 1) {
+                    if (s->nav & 1) {
+                        if (s->subSel != 0) {
+                            s->subSel--;
+                        } else {
+                            s->subSel = v - 1;
+                        }
+                        request_bank_twelve_sound_by_event(2);
+                    }
+                    if (s->nav & 2) {
+                        if (s->subSel != v - 1) {
+                            s->subSel++;
+                        } else {
+                            s->subSel = 0;
+                        }
+                        request_bank_twelve_sound_by_event(2);
+                    }
+                }
+                if (s->pressed & 0x10) {
+                    CharSelect_HideGlow(s);
+                    request_bank_twelve_sound_by_event(1);
+                    s->result = 1;
+                    s->sel = 4;
+                    s->timer2 = 20;
+                    AreaFade_Start(7);
+                    configure_stream_channel_level_ramp(0, 0, 0x1C);
+                } else if (s->pressed & 0x20) {
+                    CharSelect_HideGlow(s);
+                    request_bank_twelve_sound_by_event(s->cursor + 8);
+                    s->sel = 3;
+                    AreaFade_Start(4);
+                    s->timer2 = 8;
+                    configure_stream_channel_level_ramp(0, 0, 0x1C);
+                } else if (s->sel == 1) {
+                    TitlePictures_Glow(&s->elem[23], 0x17);
+                    TitlePictures_Glow(&s->elem[24], 0x18);
+                    s->elem[23].visible = 1;
+                    s->elem[24].visible = 1;
+                    for (n = 0; n < 8; n++) {
+                        TitlePictures_Glow(&s->elem[n], n);
+                        s->elem[n].visible = 1;
+                    }
+                }
+            }
+        }
+        break;
+    case 2:
+        if (--s->timer == 0) {
+            if (s->sub == 0) {
+                s->cursor = (s->cursor - 1) & 7;
+                for (i = 0; i < 8; i++) {
+                    wp = &s->order[i];
+                    *wp = (*wp + 1) & 7;
+                }
+            } else {
+                s->cursor = (s->cursor + 1) & 7;
+                for (i = 0; i < 8; i++) {
+                    wp = &s->order[i];
+                    *wp = (*wp - 1) & 7;
+                }
+            }
+            if (s->cursor < 5 && s->subSel > 1) {
+                s->subSel = 1;
+            }
+            s->sel--;
+        } else {
+            advance_char_carousel((NetSwingWork *)s);
+        }
+        break;
+    case 3:
+        if (--s->timer2 == 0) {
+            s->timer2 = 20;
+            AreaFade_Start(7);
+            s->sel++;
+        }
+        break;
+    case 4:
+        if (--s->timer2 == 0) {
+            if (disabled_feature_query_zero(0xE) != 0) {
+                s->timer2 = 1;
+            } else {
+                Movie_Destroy();
+                s->timer2 = 10;
+            }
+            s->sel++;
+            return;
+        }
+        break;
+    case 5:
+        if (--s->timer2 == 0) {
+            Fade_ResetAll();
+            if (s->result != 1) {
+                gBootInfo.playerCharacter[0] = s->cursor;
+                k = 0;
+                for (i = 0; i < 3; i++) {
+                    if (s->costume[s->cursor][i] != 0) {
+                        if (k == s->subSel) {
+                            break;
+                        }
+                        k++;
+                    }
+                }
+                gBootInfo.playerCostume[0] = i;
+                clear_saved_session_record(gBootInfo.playerCharacter[0]);
+            }
+            Frame_RunSystemFrames(3);
+            release_char_selection_assets();
+            s->state++;
+            return;
+        }
+        return;
+    }
+    CharSelect_Draw(s);
+}
+
+/* Draws the character screen: the pictures (the chosen character's lit, the others grey), the chosen character's
+   five lines of text with a shadow, the frame pictures, and the costume's name when the character has two or more.
+   File 1 JP/US only. */
+void CharSelect_Draw(NetSelectWork *s) {
+    UiElem *e;
+    s16 *pos;
+    s32 j;
+    s32 k;
+    s32 i;
+    s32 x;
+    s32 y;
+    s16 *p;
+    s32 size;
+
+    e = &s->elem[25];
+    pos = s->costumes[s->cursor] < 2 ? D_005ED2E0[0] : D_005ED2E0[1];
+    for (i = 0; i < 5; i++, e++, pos++) {
+        if (*pos == 0) {
+            e->visible = 0;
+        } else {
+            e->bx = *pos;
+        }
+    }
+    e = s->elem;
+    s->elem[18].page = D_005ECF38[0].page;
+    s->elem[18].page += s->cursor;
+    for (i = 0; i < 8; i++, e++) {
+        e->visible = 0;
+    }
+    e = &s->elem[9];
+    for (i = 0; i < 8; i++, e++) {
+        if (s->sel == 2) {
+            e->color = 0xFF808080;
+        } else if (((i - 2) & 7) == s->cursor) {
+            e->color = -1;
+            s->elem[s->cursor].visible = 1;
+        } else {
+            e->color = 0xFF808080;
+        }
+    }
+    NetSelect_DrawPictures(s, s->elem, 54);
+    set_active_font_draw_order(-2);
+    set_active_font_palette_index(0);
+    for (i = 0, p = D_005ECDB0[0]; i < 5; i++) {
+        x = p[0];
+        y = p[1];
+        size = p[2];
+        p += 3;
+        set_font_square_size(size);
+        set_active_font_packed_rgba(0x80000000);
+        set_active_font_cursor_xy(x + 2, y + 2);
+        draw_text_at_cursor(D_005ECD10[i + s->cursor * 5]);
+        set_active_font_packed_rgba(0x80808080);
+        set_active_font_cursor_xy(x, y);
+        draw_text_at_cursor(D_005ECD10[i + s->cursor * 5]);
+    }
+    s->elem[56].visible = 1;
+    s->elem[57].visible = 1;
+    s->elem[59].visible = 1;
+    NetSelect_DrawPictures(s, &s->elem[56], 1);
+    e = &s->elem[59];
+    e->v0 = s->blink;
+    NetSelect_DrawPictures(s, e, 1);
+    NetSelect_DrawPictures(s, &s->elem[57], 1);
+    flSetRenderState(0x6C, 0);
+    if (s->sel != 2) {
+        if (s->cursor == 8) {
+        } else if (s->costumes[s->cursor] > 1) { /* match: written > 1; >= 2 keeps the test's result in v1 */
+            NetSelect_DrawPictures(s, &s->elem[54], 2);
+            set_active_font_cursor_xy(D_0023B8E8[0], D_0023B8E8[1]);
+            set_font_square_size(18);
+            k = 0;
+            for (j = 0; j < 3; j++) {
+                if (s->costume[s->cursor][j] != 0) {
+                    if (k == s->subSel) {
+                        break;
+                    }
+                    k++;
+                }
+            }
+            draw_text_at_cursor(D_005ECD00[j]);
+        }
+    }
+}

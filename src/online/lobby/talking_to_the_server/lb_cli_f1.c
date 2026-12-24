@@ -16,5 +16,5 @@ void CallBack_Event_RoomStatus(void) {
     u16 sp1E;
 
     cnetGet_Room_LastRecvNumber(&sp1E);
-    cnLBS_Read_PlazaName(sp1E, (u8 *)&PlazaInfo + ((sp1E - 1) * 0x15C) + 0xE);
+    cnLBS_Get_RoomStatus(sp1E, (u8 *)&PlazaInfo + ((sp1E - 1) * 0x15C) + 0xE);
 }

@@ -74,6 +74,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 |---|---|
 | `func_00346C50` | The heading (0x10000 a turn) from a to b, in the x-z plane |
 | `Angle_SinEighthTurns` | sin of an angle in eighths of a turn (a \* pi / 4 radians) |
+| `Geom_PitchAndHeadingTo` | The pitch (x) and heading (y) from a point to another, z 0 |
 | `func_00346DE0` | The angles from one character to another |
 | `get_angles_between_bones` | The angles from one character's bone to another's (their positions while they have no bones) |
 | `get_shorter_turn_direction` | Which way is shorter from heading a to heading b: 1 or -1 |
@@ -112,8 +113,6 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `get_matrix_yaw` | The angle between the x axis and where the matrix m turns it |
 | `func_003419E0` | Passes on to func_001CF5A0, which sets render state 4 from D_00320A34 |
 | `Camera_IsPointOnScreen` | Whether pos is on the screen (640 x 448, depth 0-1) |
-
-Drafts that do not match the game yet: `Geom_PitchAndHeadingTo`.
 
 ### [geom_f2.c](geom_f2.c)
 
