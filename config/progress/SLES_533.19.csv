@@ -1674,7 +1674,7 @@ address,size,name,source
 0x644fa0,20,spawn_effect41_at_actor_node_xz_and_actor_height_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x644fc0,156,func_005B0640,src/game/not_sorted_yet/not_sorted_yet_28_f2.c
 0x645060,800,,
-0x645380,976,,
+0x645380,964,spawn_table_counted_directional_type19_effect_burst_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x645750,784,,
 0x645a60,184,Effect_StartTurnedDelayed,src/game/not_sorted_yet/not_sorted_yet_35_f2.c
 0x645b20,128,spawn_yaw_effect5c_then_selector5_directional_burst_candidate,src/game/not_sorted_yet/not_sorted_yet_16.c
@@ -1956,7 +1956,7 @@ address,size,name,source
 0x65d710,784,,
 0x65da20,452,exchange_world_resource_with_actor_owned_resource_and_journal_candidate,src/game/items/item_actions/item_actions.c
 0x65dbf0,492,assign_resource_owner_then_remove_previous_owner_references_candidate,src/game/items/item_actions/item_actions_7.c
-0x65dde0,1008,,
+0x65dde0,996,swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate,src/game/items/item_actions/item_actions_7.c
 0x65e1d0,196,remove_item_object_for_actor,src/game/items/item_actions/item_actions_f2.c
 0x65e2a0,1440,,
 0x65e840,1296,,

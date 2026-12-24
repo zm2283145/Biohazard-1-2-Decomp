@@ -22,13 +22,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `query_floor_height_and_return_class_with_local_scratch_candidate` | The same, wanting the floor's sub-kind |
 | `Coll_AddObjectTriangle` | A new object triangle a, b, c with normal n (kind 0, flags 0x27), listed in D_0070E6D0; 0 when all 31 are taken |
 | `query_actor_rotated_probe_and_dynamic_two_bit_state_candidate` | Probes from o's position (at off's height) to off turned by ang; on a hit of a door-like triangle (0x4000) returns its lock state (D_00470928, 2 bits by the ... |
+| `classify_segment_plane_crossing` | Where sweep s crosses the plane through p with normal n (out): 1 when it starts behind it and ends in front, 2 the other way round; 0 when it doesn't cross (or ... |
 | `NormalClipFace` | Whether p (on its plane) is inside triangle v (normal n) |
 | `Coll_SphereVsTriangle` | Whether sweep s touches triangle t (from its front): noted in D_0070EE50 on (the plane at the sphere, or where the move crosses it; then the nearest point of ... |
 | `Coll_GrowPushBox` | Grows the push box acc (the most each way: [0..2] up, [3..5] down) to take in v |
 | `Coll_ResolveHits` | Turns this frame's wall touches (D_0070EE50 on) into one push for sweep s, added to push (no longer than D_00239E70 of the move): faces each push; edges only ... |
 | `Coll_PutOnFloor` | Puts out's position (0x30) on the floor under p: p's x and z, the floor's height; out's start becomes the matrix tilting to the floor |
 
-Drafts that do not match the game yet: `filter_collision_record_by_type_masks`, `query_swept_sphere_grid_and_collect_contacts_candidate`, `classify_segment_plane_crossing`, `Coll_PushOutVector`.
+Drafts that do not match the game yet: `filter_collision_record_by_type_masks`, `query_swept_sphere_grid_and_collect_contacts_candidate`, `Coll_PushOutVector`.
 
 ### [collision_f2.c](collision_f2.c)
 

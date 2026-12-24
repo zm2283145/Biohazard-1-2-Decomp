@@ -1,5 +1,5 @@
 {
-  "inputs": "4764415da298a12e274fa7acc30531439deb56c33ef483b7d174e57c082e73bb",
+  "inputs": "f9871a065a265052b34e90eade26cf70f1aacf93bad9db2aa10462aaaeed1c5f",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "e6690a8eea0206d0bb3667954e395d7f9eea5d36a226042ead90686a1cf16856",
-    "objects": "97eae4e58dc3ba7b6a59ca55e85e40134b0b5928fd83e1f1018dba3800d36c17",
+    "audit": "822ec08a390d0e3971b597626884706b1fca0bd6d6ef95b8846ef7382642c46d",
+    "objects": "b1757cf68462c19beaf12b5b396c0d45c3fa766cf32e82f8609b6c49e5e44e87",
     "functions": "d7e1e6bddbbf97f58887370977c08c885ceb8576bc8ccf3f963c70fe31adc5d0",
-    "report": "5ef00c1ad1aed7521c5fe03e33fb0c47f54e025fa02c8722999d5435bcb86147",
+    "report": "328bc6cbc4d0ee3bacc9c6d2531ce49fae27e00b1e58503dc7e716358663eabf",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -179,6 +179,11 @@
         "name": "RoomCam_SetUp",
         "address": 7595184,
         "size": 40
+      },
+      {
+        "name": "Zone_StartDoorWalkFromKind1",
+        "address": 7595424,
+        "size": 36
       },
       {
         "name": "admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate",
@@ -841,10 +846,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "aaed2df55db43b378d45ea09022782105243956f8407ddbc5841a51166aff2fd",
-    "objects": "e6d229525efa8f5d17b0cd8aad505ff1ad0a12a45919fc3ac18ab3850b495401",
+    "audit": "03eeeaccc7a2db7aaf468d41e1ba033115f806eac98344c788b148b19a1dcfd4",
+    "objects": "42d8563af57122366704548dae9d3860718f8e9bee4d6f67f7a055a78daa7d9a",
     "functions": "4e4defe7c23313d33463103ddb000dd892d6e418c07da2a16e64d9bbf0d55b66",
-    "report": "bc09afd96c3e0f7fac716d7431b882072c2ce99dbde29bf03568b4c1eaa0bd3f",
+    "report": "0b4fb780ec760b92b7f1232c8b89426d5dbf6a8ed76e90af588d4781f5033be5",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1010,6 +1015,11 @@
         "name": "RoomCam_SetUp",
         "address": 7595952,
         "size": 40
+      },
+      {
+        "name": "Zone_StartDoorWalkFromKind1",
+        "address": 7596192,
+        "size": 36
       },
       {
         "name": "admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate",
@@ -1667,10 +1677,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "c80bcf755a63da49f5825dbd40401dd368d7cbe7f739ec21a5981c6909f2c0dc",
-    "objects": "55f9fd50dcd3b50d7c55bebf3fa67ede8f46de9348738773aa5a4c8e7130c94e",
+    "audit": "86f24a49919e5751311179694ca6776d7001bd6a45a2a881ff1ff40ef26c16cb",
+    "objects": "4fd9d76bb759f6bb68329949f8970c156e2f4a88fcbc4e50a24a9822e9f043d6",
     "functions": "7d421298680a541917557f3ed6fb4aa644b58905205a0dfbcae0ff02b80eb6e3",
-    "report": "da5dbede3df7796778f7fdd1c418203f908d6b18faf0adeb711fd74a7cb72ded",
+    "report": "00fc9bc193067d50d2865ff4ab4cc3072a894e4dff04a8461a1d4676099b8f81",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

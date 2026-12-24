@@ -10,7 +10,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [collision/](collision) | Floor heights, walls and triangles of the room | 18 |
+| [collision/](collision) | Floor heights, walls and triangles of the room | 19 |
 | [lights/](lights) | Room lighting and fog | 49 |
 | [objects/](objects) | Objects in the room, the grid they stand on, and pushing them | 99 |
 
@@ -40,9 +40,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `func_00683D40` | Does nothing in File 1; File 2 starts the program of the door's slot from the same place |
 | `task_swing_door_slot` | Swings the door's model about the vertical axis by the curve of the character's motion group, asking for the curve's sounds as the frames pass |
+| `set_door_slot_pose_from_first_key` | Sets a door slot's pose from the first segment of its curve at the slot's time, without stepping the slot: the model slot's matrix is turned, slid or lifted by ... |
 | `task_slide_door_slot_in_two_moves` | Slides the door's model along x by a keyframed curve (the second pair of the move lists), tells the task that started it when each part is done, and lets go of ... |
 
-Drafts that do not match the game yet: `start_door_slot_program_for_character`, `task_slide_door_slot_along_z`, `set_door_slot_pose_from_first_key`.
+Drafts that do not match the game yet: `start_door_slot_program_for_character`, `task_slide_door_slot_along_z`.
 
 ### [door_slot_motion_f2.c](door_slot_motion_f2.c)
 
@@ -51,9 +52,9 @@ Drafts that do not match the game yet: `start_door_slot_program_for_character`, 
 | Function | What it does |
 |---|---|
 | `start_door_slide_along_z_task` | For a player (type 0), starts the task that slides door model `model` along its own z; `set` picks the curve |
+| `Offset` | Sets a door slot's pose from the first segment of its curve at the slot's time, without stepping the slot: the model slot's matrix is turned, slid or lifted by ... |
+| `set_door_slot_pose_from_first_key` |  |
 | `task_swing_door_slot` | Swings the door's model about the vertical axis by the curve of the character's motion group, asking for the curve's sounds as the frames pass |
-
-Drafts that do not match the game yet: `set_door_slot_pose_from_first_key`.
 
 ### [enemy_action_dispatch_f2.c](enemy_action_dispatch_f2.c)
 

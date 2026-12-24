@@ -6688,7 +6688,7 @@ game,Zone_Free,0x590cc0,196,shared,src/game/not_sorted_yet/trigger_zones.c,False
 game,func_00590D90,0x590d90,864,original,,False,False,True
 game,dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate,0x5910f0,100,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate,0x591160,4164,shared,src/game/game_flow/door_zones.c,False,False,True
-game,Zone_StartDoorWalkFromKind1,0x5921b0,808,draft,src/game/not_sorted_yet/not_sorted_yet_51.c,False,True,True
+game,Zone_StartDoorWalkFromKind1,0x5921b0,808,shared,src/game/not_sorted_yet/not_sorted_yet_51.c,False,False,True
 game,admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate,0x5924e0,564,shared,src/game/not_sorted_yet/trigger_zone_item_checks.c,False,False,True
 game,DoorZone_TouchPrompt,0x592720,448,shared,src/game/not_sorted_yet/not_sorted_yet_51.c,False,False,True
 game,Zone_MarkUsedAndFlagPlayer,0x5928e0,248,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
@@ -6968,7 +6968,7 @@ game,tick_signed_byte_counter_and_emit_actor_node_effect69_candidate,0x5ad890,42
 game,spawn_scaled_effect_by_table,0x5ada40,216,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,spawn_effect41_at_actor_node_xz_and_actor_height_candidate,0x5adb20,116,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,Effect_SpawnBurst72To75,0x5adba0,712,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
-game,spawn_table_counted_directional_type19_effect_burst_candidate,0x5ade70,964,original,,False,False,True
+game,spawn_table_counted_directional_type19_effect_burst_candidate,0x5ade70,964,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,Effect_Spawn62AtPoint,0x5ae240,72,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,spawn_yaw_effect5c_then_selector5_directional_burst_candidate,0x5ae290,128,shared,src/game/not_sorted_yet/not_sorted_yet_16.c,False,False,True
 game,Eff_SpawnTurned5cPairs,0x5ae310,352,version,src/game/not_sorted_yet/eff_spawn_turned5c_pairs_f1.c,False,False,True
@@ -6989,7 +6989,7 @@ game,Effect_SpawnDoorBreak,0x5af390,516,shared,src/game/not_sorted_yet/not_sorte
 game,spawn_fade_effect51,0x5af5a0,224,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,Effect_Spawn54AtOffset,0x5af680,132,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
 game,Enemy_SpawnEffect80OnBody,0x5af710,380,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
-game,spawn_category_selected_effect8f_and_seeded90_cloud_candidate,0x5af890,1024,draft,src/game/not_sorted_yet/not_sorted_yet_14.c,False,True,True
+game,spawn_category_selected_effect8f_and_seeded90_cloud_candidate,0x5af890,1024,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,Effect_FindFirstOfKind,0x5afc90,48,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,test_actor_below_surface_type81_query,0x5afcc0,148,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
 game,Effect_SpawnWithCounter,0x5afd60,144,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
@@ -7166,9 +7166,9 @@ game,Msg_StartCuePlayback,0x5bdc20,84,shared,src/game/game_flow/game_setup/event
 game,Msg_RunFrame,0x5bdc80,116,shared,src/game/game_flow/game_setup/event_message_cues.c,False,False,True
 game,Msg_RunEmptySlot,0x5bdd00,8,shared,src/game/game_flow/messages/message_frame.c,False,False,True
 game,Msg_RunSectionMoves,0x5bdd10,392,shared,src/game/game_flow/messages/message_frame.c,False,False,True
-game,Msg_RunSetMoves,0x5bdea0,336,draft,src/game/game_flow/messages/message_frame.c,False,True,True
+game,Msg_RunSetMoves,0x5bdea0,336,shared,src/game/game_flow/messages/message_frame.c,False,False,True
 game,Msg_ApplyActorCommand,0x5bdff0,1220,version,src/game/game_flow/messages/message_actors_f1.c,False,False,True
-game,Msg_RunThingMoves,0x5be4c0,992,draft,src/game/game_flow/messages/message_frame.c,False,True,True
+game,Msg_RunThingMoves,0x5be4c0,992,shared,src/game/game_flow/messages/message_frame.c,False,False,True
 game,Msg_RunEffects,0x5be8a0,316,shared,src/game/game_flow/messages/message_frame.c,False,False,True
 game,Msg_RunLightChanges,0x5be9e0,244,shared,src/game/game_flow/messages/message_frame.c,False,False,True
 game,MsgPlay_RunDueActions,0x5beae0,364,shared,src/game/game_flow/game_setup/event_message_cues.c,False,False,True
@@ -7240,7 +7240,7 @@ game,Char_UseItem,0x5c4270,392,shared,src/game/items/item_actions/item_actions_3
 game,apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate,0x5c4400,816,draft,src/game/items/item_actions/item_actions_5.c,False,True,True
 game,exchange_world_resource_with_actor_owned_resource_and_journal_candidate,0x5c4730,452,shared,src/game/items/item_actions/item_actions.c,False,False,True
 game,assign_resource_owner_then_remove_previous_owner_references_candidate,0x5c4900,508,shared,src/game/items/item_actions/item_actions_7.c,False,False,True
-game,swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate,0x5c4b00,992,original,,False,False,True
+game,swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate,0x5c4b00,992,shared,src/game/items/item_actions/item_actions_7.c,False,False,True
 game,remove_item_object_for_actor,0x5c4ee0,196,shared,src/game/items/item_actions/item_actions.c,False,False,True
 game,consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate,0x5c4fb0,1452,original,,False,False,True
 game,consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate,0x5c5560,1316,original,,False,False,True
@@ -7362,7 +7362,7 @@ game,GamePhase_EnterRoom,0x5cd9e0,108,shared,src/game/game_flow/room_change/game
 game,GamePhase_ReturnToRoom,0x5cda50,128,version,src/game/game_flow/room_change/game_phases_f1.c,False,False,True
 game,GamePhase_LeavePlay,0x5cdad0,60,shared,src/game/game_flow/room_change/game_phase_playing.c,False,False,True
 game,Map_IsBlocked,0x5cdb10,116,shared,src/game/game_flow/room_change/game_phase_playing.c,False,False,True
-game,GamePhase_Playing,0x5cdb90,684,draft,src/game/game_flow/room_change/game_phase_playing_f1.c,False,True,True
+game,GamePhase_Playing,0x5cdb90,684,version,src/game/game_flow/room_change/game_phase_playing_f1.c,False,False,True
 game,Game_UpdateFrame,0x5cde40,344,shared,src/game/game_flow/room_change/game_phase_playing.c,False,False,True
 game,Msg_IsUp,0x5cdfa0,12,shared,src/game/game_flow/room_change/game_phase_playing.c,False,False,True
 game,Game_IsScenarioEnding,0x5cdfb0,12,version,src/game/game_flow/room_change/game_phase_playing_f1.c,False,False,True
@@ -7620,7 +7620,7 @@ game,Coll_CellQuarter,0x5e5040,424,shared,src/game/rooms/rooms_5.c,False,False,T
 game,Coll_IsOverGrid0,0x5e51f0,324,shared,src/game/rooms/rooms_5.c,False,False,True
 game,Coll_IsOverGrid1,0x5e5340,324,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Coll_GetGrid0Triangles,0x5e5490,308,shared,src/game/rooms/collision/collision.c,False,False,True
-game,classify_segment_plane_crossing,0x5e55d0,532,draft,src/game/rooms/collision/collision.c,False,True,True
+game,classify_segment_plane_crossing,0x5e55d0,532,shared,src/game/rooms/collision/collision.c,False,False,True
 game,NormalClipFace,0x5e57f0,228,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Coll_IsPointInTriangle,0x5e58e0,524,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Char_FindFloor,0x5e5af0,72,shared,src/game/rooms/collision/collision_2.c,False,False,True
@@ -9369,7 +9369,7 @@ game,evaluate_float_time_pairs_linear_and_mark_end_candidate,0x6826a0,168,versio
 game,func_00682750,0x682750,164,shared,src/game/items/items_2.c,False,False,True
 game,Overlay_EmptyStub,0x682800,8,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate,0x682810,1188,draft,src/game/rooms/rooms_3.c,False,True,True
-game,set_door_slot_pose_from_first_key,0x682cc0,768,draft,src/game/rooms/door_slot_motion_f1.c,False,True,True
+game,set_door_slot_pose_from_first_key,0x682cc0,768,version,src/game/rooms/door_slot_motion_f1.c,False,False,True
 game,start_door_slot_program_for_character,0x682fc0,1028,draft,src/game/rooms/door_slot_motion_f1.c,False,True,True
 game,start_door_slot_program_from_zone,0x6833d0,436,shared,src/game/rooms/door_init_slot_program.c,False,False,True
 game,choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate,0x683590,400,shared,src/game/rooms/rooms_3.c,False,False,True

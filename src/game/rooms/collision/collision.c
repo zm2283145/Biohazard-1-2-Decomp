@@ -549,18 +549,16 @@ s32 query_swept_sphere_grid_and_collect_contacts_candidate(f32 r, f32 *from, f32
 /* Where sweep s crosses the plane through p with normal n (out): 1 when it starts behind it and
    ends in front, 2 the other way round; 0 when it doesn't cross (or stays on it).
    Both games. */
-#ifdef NON_MATCHING   /* not matching: registers and the stack */
 s32 classify_segment_plane_crossing(CollSweep *s, const f32 *n, const f32 *p, f32 *out) {
-    f32 w[4];
-    f32 fwd[3];
-    f32 back[3];
+    f32 w[3];
+    f32 dir[2][3];
     f32 da;
     f32 db;
     f32 k;
     s32 side;
 
-    PointToPoint(back, s->from, s->pos);
-    PointToPoint(fwd, s->pos, s->from);
+    PointToPoint(dir[0], s->from, s->pos);
+    PointToPoint(dir[1], s->pos, s->from);
     side = 0;
     PointToPoint(w, s->pos, p);
     if (!((da = flvecInnerProduct(w, n)) < 0.0f)) {
@@ -571,34 +569,31 @@ s32 classify_segment_plane_crossing(CollSweep *s, const f32 *n, const f32 *p, f3
         side |= 2;
     }
     switch (side) {
-    default:
-        return side;
     case 0:
     case 3:
         side = 0;
         break;
     case 1:
-        k = flvecInnerProduct(fwd, n);
+        k = flvecInnerProduct(dir[1], n);
         if (k == 0.0f || !(k != 0.0f)) {
             Vec3_Scale(w, n, da);
         } else {
-            Vec3_Scale(w, fwd, da / k);
+            Vec3_Scale(w, (f32 *)&dir[1], da / k);
         }
         PointToPoint(out, s->pos, w);
         break;
     case 2:
-        k = flvecInnerProduct(back, n);
+        k = flvecInnerProduct(dir[0], n);
         if (k == 0.0f || !(k != 0.0f)) {
             Vec3_Scale(w, n, db);
         } else {
-            Vec3_Scale(w, back, db / k);
+            Vec3_Scale(w, dir[0], db / k);
             PointToPoint(out, s->from, w);
         }
         break;
     }
     return side;
 }
-#endif
 
 /* Whether p (on its plane) is inside triangle v (normal n).
    Both games. */

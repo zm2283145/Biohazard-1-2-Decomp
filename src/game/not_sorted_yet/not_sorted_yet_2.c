@@ -38,7 +38,8 @@ extern Thing gEnemyPool[50];
 
 s32 initialize_record_route_work_phase_from_flags_candidate(void *a, void *b);
 s32 advance_record_route_work_phase_and_select_next_segment_candidate(void *a, void *b);
-Obj250L *Effect_AllocForId(s16 id);
+Obj250L *Effect_AllocForId(s32 id);
+void Effect_SelectVariant(Obj250L *p, u16 id, s16 variant);
 void Effect_UpdateTrailAfterParent(Obj250L *e);
 void Job_Clear(void *j);
 void start_item_action_nine(s32 slot);
@@ -2337,6 +2338,90 @@ void Effect_SpawnBurst72To75(DrawObjFull *t) {
     request_spatial_actor_sound_bank12(t, 10, 0);
 }
 #endif
+
+typedef struct {
+    u8 id;
+    u8 base;
+    u8 mask;
+    u8 sub[8];
+} Burst19Def;
+
+extern Burst19Def D_006D7D20[];
+void func_0055F560(Obj250L *e);
+void Mtx_RotAngles(s32 rx, s32 ry, s32 rz, void *m);
+
+void spawn_table_counted_directional_type19_effect_burst_candidate(f32 *pos, s16 yaw, s32 kind) {
+    f32 at[3] = {0};
+    Mat44 m;
+    Obj250L *e;
+    u16 id;
+    s32 mode;
+    s32 n;
+    u16 r;
+    f32 dy;
+    f32 d;
+    u32 v;
+
+    mode = gOptions.scenario != 1;
+    id = D_006D7D20[kind].id;
+    r = random_number(1);
+    n = D_006D7D20[kind].base;
+    n += r & D_006D7D20[kind].mask;
+    flmatInit(m.m[0]);
+    Mtx_RotAngles(0, yaw, 0, &m);
+    do {
+        if ((e = Effect_AllocForId(id)) != NULL) {
+            Effect_SelectVariant(e, id, 0);
+            e->active = 1;
+            e->visible = 0;
+            e->kind = 0x19;
+            e->update = func_0055F560;
+            e->draw = VER_LABEL(D_00341EB0, func_00341EB0);
+            e->kind = 0x19;
+            e->unk5 = mode;
+            e->flags = 0x8193;
+            e->unk1F4 = D_00363950;
+            *(Vec3 *)(e->unkC0 + 0x18) = *(Vec3 *)pos;
+            e->mtx = NULL;
+            e->unk32[0] = kind;
+            e->unk234 = yaw;
+            if (kind == 5) {
+                dy = (f32)(random_number(1) % 201) - 70.0f;
+            } else {
+                dy = (f32)(random_number(1) % 101) - 50.0f;
+            }
+            d = (f32)(random_number(1) % 101) - 50.0f;
+            e->pos.y = *(f32 *)(e->unkC0 + 0x1C) + dy;
+            v = D_006D7D20[kind].sub[random_number(1) & 7];
+            if (!mode) {
+                e->pos.x = *(f32 *)(e->unkC0 + 0x18);
+                e->pos.z = *(f32 *)(e->unkC0 + 0x20) + d;
+                e->unk4 = v;
+                e->unk30 = v;
+            } else {
+                f32 s;
+                e->pos.x = *(f32 *)(e->unkC0 + 0x18) + d;
+                e->pos.z = *(f32 *)(e->unkC0 + 0x20);
+                e->unk4 = 0;
+                e->unk30 = 0;
+                s = (f32)v / 10.0f;
+                e->velocity[0] = e->velocity[1] = e->velocity[2] = s;
+                if (kind == 5) {
+                    *(f32 *)&e->unk_C0 = (f32)(random_number(1) & 7);
+                    if (d < 0.0f) {
+                        *(f32 *)&e->unk_C0 = -*(f32 *)&e->unk_C0;
+                    }
+                    *(f32 *)&e->unkC4 = (f32)(random_number(1) & 3);
+                    *(f32 *)&e->unkC8 = 1.0f + (f32)(random_number(1) & 0xF);
+                    flvecApplyMat33_2(&e->unk_C0, &m);
+                }
+            }
+        }
+    } while (--n != 0);
+    if (kind == 4) {
+        Effect_SpawnStandard(NULL, pos, NULL, 0x2D, 0, 0x1A193);
+    }
+}
 
 /* Makes a hidden effect of kind 0x1A that starts at o's matrix and follows o, adding effect 0x10 as it goes.
    Both games. */

@@ -568,6 +568,7 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate` |  |
 | `spawn_effect41_at_actor_node_xz_and_actor_height_candidate` |  |
 | `Effect_SpawnBurst72To75` | Bursts effects from a bone of an enemy (type 1: bone 14 or 20 by its variant, others bone 2): effects 0x72 and 0x73 on the bone, a fading effect 0x74 3 units ... |
+| `spawn_table_counted_directional_type19_effect_burst_candidate` |  |
 | `construct_type1a_effect_copying_parent_matrix_candidate` | Makes a hidden effect of kind 0x1A that starts at o's matrix and follows o, adding effect 0x10 as it goes |
 
 Drafts that do not match the game yet: `solve_two_link_model_constraint`, `construct_two_link_constraint_frames`.
@@ -688,6 +689,8 @@ Drafts that do not match the game yet: `tick_channel_gated_actor_pose_request_th
 | `spawn_surface_effect1e` | Puts effect 0x1E on the floor under a point when that floor, looked for from 200 units above, is of kind 0x81: 3 units above it, with its own colour override ... |
 | `spawn_scaled_effect_by_table` | Starts the effect the table D_006D7D08 names for index at a point, scaled unless scale is 1, and plays the sound beside it in the table (-1: none) |
 | `Effect_SpawnDoorBreak` | A door breaking: on the room model's matrix, effect 0x54 at D_006D7DE0 (turned with it), effect 0x52 100 up with its sound 0xBC there, and ten pieces of effect ... |
+| `Cloud_NextSeed` |  |
+| `spawn_category_selected_effect8f_and_seeded90_cloud_candidate` | A smoke cloud on a character: effect 0x8F at model node 10 (kind 0 owners) or the node D_006D7E10 gives its kind (kind 2, at that entry's size), with a light ... |
 | `integrate_slider_velocity` | One step of a sliding model: moves it by its speed, speeds it up by the acceleration up to the limit, and puts the panel's bounds half the distance from the ... |
 | `slide_door_to_stop` | A sliding model brought to a stop: the first frame sets its speed limit and acceleration to 0, starts a 20-frame timer and a sound (with a camera shake and ... |
 | `camera_halfspace_ramp` | 0 for a point behind the camera or nearer than `near`, 1 beyond `far`, and in between a ramp from 0 to 1 over the distance |
@@ -695,8 +698,6 @@ Drafts that do not match the game yet: `tick_channel_gated_actor_pose_request_th
 | `set_head_node_height_by_mode` | Sets the height (local y) of the model's bones 24 and 26 by mode: 0 and 3 the table's first value, 2 its third, 1 halfway between; mode 3 also shows the second ... |
 | `average_joint_points` | The average of up to two points fixed to joints: each offset is turned by its joint's matrix and moved to the joint; joints below 0 are skipped |
 | `Effect_SpawnCeilingDebris` | The debris an alpha hunter brings down as it drops into the room: effect 0x7D 100 units above it after a delay, and 8 pieces of 0x7E, each 120 units above it ... |
-
-Drafts that do not match the game yet: `Cloud_NextSeed`, `spawn_category_selected_effect8f_and_seeded90_cloud_candidate`.
 
 ### [not_sorted_yet_15.c](not_sorted_yet_15.c)
 
@@ -1229,6 +1230,7 @@ Drafts that do not match the game yet: `record_hit_on_target`, `Hit_SweepSphereO
 | `func_00550220` | Starts character `a` walking through the door whose switch is `doorId`: picks its motion and the offset it starts from by the door's state and shape, and ... |
 | `Hit_ComputeDamage` | Works out the damage of a hit `rec` from `attacker` on `victim` (scaled by `scale`) and the class of reaction it asks for (0 to 2, written to `reactionOut`) |
 | `Hit_ComputeDamageFromFlatTable` | As Hit_ComputeDamage, for the attackers whose table is the flat D_007074B0 (by hit code and distance band, no per-kind table) |
+| `Zone_StartDoorWalkFromKind1` |  |
 | `DoorZone_TouchPrompt` | Hands the character standing in a door's trigger zone the door's motion and facing; this machine's own character also marks the door as seen and notes the room ... |
 | `EnemySet_RecordRoomChangeAndTell` | Records a change to an enemy's set entry (its new room, and for event 0x33 the position it was last at) in the shared message and tells the other players; only ... |
 | `EnemySet_MoveThroughLinkAndTell` | Moves an enemy's set entry to the room and place a door link leads to (a point of that room's route, or where it was when there is none) and tells the other ... |
@@ -1236,7 +1238,7 @@ Drafts that do not match the game yet: `record_hit_on_target`, `Hit_SweepSphereO
 | `Job_RunDialLock` | The three-digit dial lock: picks one of eight codes, turns the dial on the model as the player steps through the digits against a time limit (9000 frames), and ... |
 | `Job_RunLightPuzzleB` | The 4 by 4 light puzzle of Job_RunLightPuzzle with other start patterns, other toggle masks and other event flags (0x1EF and 0x11C when solved) |
 
-Drafts that do not match the game yet: `apply_ordered_action_two_control_resource_target_and_repeat_timing_policy`, `Shot_FlyStraightThenReplace`, `Zone_StartDoorWalkFromKind1`, `apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate`.
+Drafts that do not match the game yet: `apply_ordered_action_two_control_resource_target_and_repeat_timing_policy`, `Shot_FlyStraightThenReplace`, `apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate`.
 
 ### [place_actor_from_scene_record.c](place_actor_from_scene_record.c)
 

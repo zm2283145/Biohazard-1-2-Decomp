@@ -31,9 +31,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
+| `GamePhase_Playing` | Phase 2: plays the game, or the map while it is open: runs the frame, counts the play time, and leaves for the message (4), the room change (3), the end of the ... |
 | `Game_IsScenarioEnding` | Whether the scenario is ending (gGame.unkA6) |
-
-Drafts that do not match the game yet: `GamePhase_Playing`.
 
 ### [game_phase_playing_f2.c](game_phase_playing_f2.c)
 

@@ -93,7 +93,8 @@ void Msg_RunSectionMoves(void) {
 
 /* Each frame of a message: runs the moves of the sets that are due now.
    Both games. */
-#ifdef NON_MATCHING   /* 7 words: the set's row and type addresses are computed in another order */
+/* Runs the set moves that are due on this frame of a message.
+   Both games. */
 void Msg_RunSetMoves(void) {
     MsgSetMove *m;
     s32 i;
@@ -105,10 +106,11 @@ void Msg_RunSetMoves(void) {
     s32 *id;
 
     for (i = 0; i < gMsgWork.unk16; i++) {
+        j = 0;
         row = D_00360E80[i];
         ty = &gMsgWork.sets[i].type;
         id = &gMsgWork.sets[i].id;
-        for (j = 0; j < 7; j++) {
+        for (; j < 7; j++) {
             m = row[j];
             if (m == NULL) {
                 continue;
@@ -136,22 +138,24 @@ void Msg_RunSetMoves(void) {
         }
     }
 }
-#endif
 
 /* Each frame of a message: runs the moves of the things that are due now.
    File 1 only. */
-#ifdef NON_MATCHING   /* the field pointers' stack slots and registers (247 vs 248) */
+#ifdef VERSION_F1
 void Msg_RunThingMoves(void) {
     MsgThing *things = gMsgWork.things;
-    MsgThing *t;
     MsgThingMove *m;
-    MsgThingMove **pp;
-    u16 tm;
-    u16 now;
     s32 i;
     s32 j;
-    s32 *px;
-    s32 *py;
+    MsgThing *t;
+    MsgThingMove **row;
+    u16 tm;
+    u16 now;
+    s32 to;
+    s8 *ps;
+    s32 *pf;
+    f32 *px;
+    f32 *py;
     f32 *pz;
     s16 *r0;
     s16 *r1;
@@ -160,18 +164,21 @@ void Msg_RunThingMoves(void) {
     s32 *pu;
 
     for (i = 0; i < gMsgWork.unk18; i++) {
+        row = D_00360AE0[i];
+        j = 0;
         t = &things[i];
-        px = &t->x;
-        py = &t->y;
+        px = (f32 *)&t->x;
+        ps = &t->shown;
+        pf = &t->flags;
+        py = (f32 *)&t->y;
         pz = &t->z;
         r0 = &t->rot[0];
         r1 = &t->rot[1];
         r2 = &t->rot[2];
         pl = &t->placed;
         pu = &t->unk117C;
-        for (j = 0; j < 7; j++) {
-            pp = &D_00360AE0[i][j];
-            m = *pp;
+        for (; j < 7; j++) {
+            m = row[j];
             if (m == NULL) {
                 continue;
             }
@@ -185,33 +192,32 @@ void Msg_RunThingMoves(void) {
                 switch (m->op) {
                 case 0:
                     t->on = 1;
-                    t->shown = 1;
-                    *px = m->a;
-                    *py = m->b;
+                    *ps = 1;
+                    *px = *(f32 *)&m->a;
+                    *py = *(f32 *)&m->b;
                     *pz = m->z;
                     *r0 = (u32)(65536.0f * m->ang[0] / 360.0f + 0.5f);
                     *r1 = (u32)(65536.0f * m->ang[1] / 360.0f + 0.5f);
                     *r2 = (u32)(65536.0f * m->ang[2] / 360.0f + 0.5f);
                     *pl = m;
-                    t->flags |= 2;
+                    *pf |= 2;
                     break;
                 case 2:
-                    t->flags |= 1;
+                    *pf |= 1;
                     *pu = m->a;
                     break;
                 case 3:
                     if (m->a != 0) {
                         if (m->b != 0) {
-                            Msg_AttachThing(
-                                    t, (s32)gMsgWork.things + m->who * 0x11A0, m, m->a - 1);
+                            to = (s32)gMsgWork.things + m->who * 0x11A0;
                         } else {
-                            Msg_AttachThing(
-                                    t, gMsgWork.sets[m->who].id, m, m->a - 1);
+                            to = gMsgWork.sets[m->who].id;
                         }
+                        Msg_AttachThing(t, to, m, m->a - 1);
                     }
                     break;
                 case 1:
-                    t->shown = m->a;
+                    *ps = m->a;
                     break;
                 }
                 m++;
@@ -219,7 +225,7 @@ void Msg_RunThingMoves(void) {
                     m = NULL;
                 }
             }
-            *pp = m;
+            row[j] = m;
         }
     }
 }

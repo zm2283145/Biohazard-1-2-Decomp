@@ -1191,7 +1191,7 @@ game	005B0540	54	spawn_scaled_effect_by_table	C	627180
 game	005B0620	5	spawn_effect41_at_actor_node_xz_and_actor_height_candidate	C	5B0640
 game	005B0640	39	func_005B0640	C	627180
 game	005B06E0	196	func_005B06E0	left	627170 627B60 5F2B60 627180 626F40 6279E0
-game	005B09F0	241	spawn_table_counted_directional_type19_effect_burst_candidate	left	626F40 6279E0 627170
+game	005B09F0	241	spawn_table_counted_directional_type19_effect_burst_candidate	C	626F40 6279E0 627170
 game	005B0DC0	195	func_005B0DC0	left	626F40 6279E0
 game	005B10D0	46	Effect_StartTurnedDelayed	C	627180
 game	005B1190	32	spawn_yaw_effect5c_then_selector5_directional_burst_candidate	C	627170 5B09F0
@@ -1398,7 +1398,7 @@ game	005C2500	21	Msg_StartCuePlayback	C	5C1780
 game	005C2560	29	Msg_RunFrame	C	5C3890 5C3AD0 5C3A30 5C3CB0
 game	005C25E0	2	func_005C25E0	C	
 game	005C25F0	98	Msg_RunSectionMoves	C	68D9D0 596C20
-game	005C2780	84	Msg_RunSetMoves	left	5C28D0
+game	005C2780	84	Msg_RunSetMoves	C	5C28D0
 game	005C28D0	305	Msg_ApplyActorCommand	C	5A6660 652FC0
 game	005C2DA0	186	func_005C2DA0	left	
 game	005C3090	79	Msg_RunEffects	C	547380 661170 5C3C40
@@ -1473,7 +1473,7 @@ game	005C8A20	98	Char_UseItem	C	5881C0 5C5D70 5C5F40
 game	005C8BB0	196	apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate	left	587FC0 5C65B0 585E20 585D30 5C63C0 5C5F40 58AF30 58B0B0 5C5D70 5CA610 6BC660
 game	005C8EC0	113	exchange_world_resource_with_actor_owned_resource_and_journal_candidate	C	586060 5861C0 5C5D70 585BE0 6BC660 65F360
 game	005C9090	123	assign_resource_owner_then_remove_previous_owner_references_candidate	C	585D30 58AF30 58B0B0 5C5D70 5C5F40 6BC660 5CA610
-game	005C9280	249	swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate	left	586060 5863B0 585BE0 585B80 58B0B0 5C5F40 6BC660 65F360
+game	005C9280	249	swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate	C	586060 5863B0 585BE0 585B80 58B0B0 5C5F40 6BC660 65F360
 game	005C9670	49	remove_item_object_for_actor	C	585E20
 game	005C9740	359	func_005C9740	left	5C5D10 5C5B30 5C5F40 586500 588440 551B60
 game	005C9CE0	323	consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate	left	5C5E00 5C5D10 5C5F40 586500 585FA0 636CB0 589630 588440 551B60
@@ -1960,7 +1960,7 @@ game	005F2060	106	Coll_CellQuarter	C
 game	005F2210	81	Coll_IsOverGrid0	C	
 game	005F2360	81	Coll_IsOverGrid1	C	
 game	005F24B0	77	Coll_GetGrid0Triangles	C	
-game	005F25F0	133	classify_segment_plane_crossing	left	
+game	005F25F0	133	classify_segment_plane_crossing	C	
 game	005F2810	57	NormalClipFace	C	
 game	005F2900	131	Coll_IsPointInTriangle	C	
 game	005F2B10	18	Char_FindFloor	C	5F2C40
@@ -3750,7 +3750,7 @@ game	00690520	42	evaluate_float_time_pairs_linear_and_mark_end_candidate	C
 game	006905D0	39	func_00682750	C	
 game	00690670	2	Overlay_EmptyStub	C	
 game	00690680	297	tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate	left	691BD0
-game	00690B30	192	set_door_slot_pose_from_first_key	left	
+game	00690B30	192	set_door_slot_pose_from_first_key	C	
 game	00690E30	266	func_00690E30	left	550700 5A8E50
 game	00691260	109	start_door_slot_program_from_zone	C	550920 5A8E50
 game	00691420	100	choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate	C	550920 5A8E50

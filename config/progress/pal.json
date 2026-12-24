@@ -1,5 +1,5 @@
 {
-  "inputs": "4764415da298a12e274fa7acc30531439deb56c33ef483b7d174e57c082e73bb",
+  "inputs": "f9871a065a265052b34e90eade26cf70f1aacf93bad9db2aa10462aaaeed1c5f",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "371aa44230b6af6df296aaedb919e7ad52ce8833f38e4a49ffca4ced58607d9f",
-    "objects": "62363aeb49dcac51488b6ca34ece2c57e85939f4abb5006253065de5db44458b",
+    "audit": "41dc6eaf7b55ba5d9f817c407499c67e7198416a25626ecf5754ae6fd253d2a7",
+    "objects": "db3d56a9ae3c4b0c2ade8524fd1fb16075c0b98c92d0fefcdf3ce4903b8c4c01",
     "functions": "d7af5009639a834bda9308128ebed41513bac869ed2931cafa9bbd1a9703553c",
-    "report": "1a17669b392cc876d216473795744bf044bdcd33bca1e815d54ea02a7fb2f258",
+    "report": "8ea3fce3c910a030594af200976b529430b5feeb0e434131f77945fb5836ca96",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -731,10 +731,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "4aa83a28f346ef090779b8580b4d3b703c38d227367f934b04702cad5ce18d5e",
-    "objects": "ce4ab80122db9d23e8b74cff9cb957a36431eed19e426328a7a09bfbd46f0627",
+    "audit": "0f4b3d06971e6925dc0c736359fe48c511638575810aafd2649d922df8693f3c",
+    "objects": "3280128bf3209b4155b2c33ed51db32dfb4213d482e814e6e5ac3bde2baa60c5",
     "functions": "2a731f1b88128523d744fd943b06b59e2e3017075513982b9830a5f0054f92bc",
-    "report": "93e0ed162d526391946609c964d2d3aaea09c6bc130bfbd2426a4dfd12b07822",
+    "report": "7e33fe43dc0b3752eedc8257797917e99fb235b13bfc18a82cbf735e2e9e8a65",
     "tables": [
       {
         "name": "Job_RunCountdownPuzzle",

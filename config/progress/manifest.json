@@ -1,5 +1,5 @@
 {
-  "inputs": "4764415da298a12e274fa7acc30531439deb56c33ef483b7d174e57c082e73bb",
+  "inputs": "f9871a065a265052b34e90eade26cf70f1aacf93bad9db2aa10462aaaeed1c5f",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "0c42c7c05e2ba428c6de3771935986cd7c5c39033feb176ccd5d99b56ac2e082",
-    "audit": "1d5e0226988cb76a6e1ba51c9205eb1ca619898b1db12e27da645fefb415fa10",
+    "report": "ea9781f5845ce864f08194d7bac59505226de7b7cc17301def205aba4e2bba6e",
+    "audit": "bb73e14ff2beb18bd9d548bb8a7ce33360af87a6dc075e4c70c836532ad64dd5",
     "tables": {
       "main": [
         {
@@ -46204,10 +46204,9 @@
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Zone_StartDoorWalkFromKind1",
           "address": 7380688,
-          "size": 48
+          "size": 36
         },
         {
           "name": "admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate",
@@ -81616,8 +81615,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "4813970e95aa40d64359920f80ea63d5967a028f1dd437d94c074fc8546897a0",
-    "audit": "04b302c9f83cc4f1a182aece3410c63c9109f17ca9d98cd42d816f6014fb191b",
+    "report": "ee2d5a0e01086a5c390d2ae73231ea090e809efb4ccd0d8deb7c243c8b67619b",
+    "audit": "8ef5a9cd16f9658d17a50bcca49688eef39489fee71a46625cead657cc3d1001",
     "tables": {
       "main": [
         {

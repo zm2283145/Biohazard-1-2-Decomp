@@ -1042,10 +1042,7 @@ u32 D_00709E90[16] = {
     0x00591090U, 0x005910B4U, 0x00591098U, 0x005910B0U, 0x005910B0U, 0x005910B0U, 0x00000000U, 0x00000000U,
 };
 
-u32 D_00709ED0[12] = {
-    0x00592308U, 0x00592364U, 0x005923C0U, 0x00592420U, 0x005923C0U, 0x00592420U, 0x0059247CU, 0x0059230CU,
-    0x00592338U, 0x00000000U, 0x00000000U, 0x00000000U,
-};
+/* D_00709ED0 is the jump table of Zone_StartDoorWalkFromKind1, built from C. */
 
 /* D_00709F00 is the jump table of admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate, built from C. */
 

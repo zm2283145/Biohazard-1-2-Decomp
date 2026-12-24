@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* BOTH GAMES | game > not sorted yet > not_sorted_yet_14.c */
 /* GAME.BIN: saved targets, effects put on the floor, the sliding model, room items and other small services. */
 
@@ -197,8 +198,6 @@ void Effect_SpawnDoorBreak(u8 model) {
     }
 }
 
-#ifdef NON_MATCHING   /* 14 of 256 words differ: registers only (the original keeps the count in s5 and the seed
-                         between the y and z offsets in s4) */
 typedef struct {
     s32 kind;
     s32 node;
@@ -235,10 +234,6 @@ void spawn_category_selected_effect8f_and_seeded90_cloud_candidate(DrawObjFull *
     Vec3 at;
     Obj250L *e;
     f32 *node;
-    f32 *atz;
-    f32 *py;
-    f32 *aty;
-    f32 *pz;
     f32 scale;
     f32 size;
     u32 seed;
@@ -283,16 +278,12 @@ void spawn_category_selected_effect8f_and_seeded90_cloud_candidate(DrawObjFull *
     e->velocity[0] = scale;
     seed = random_number(1);
     i = 0;
-    aty = &at.y;
-    py = &p.y;
-    atz = &at.z;
-    pz = &p.z;
     for (; i < count; i++) {
         p.x = at.x + ((f32)(seed % 140) - 70.0f) * scale;
         seed = Cloud_NextSeed(seed);
-        *py = *aty + ((f32)(seed % 140) - 70.0f) * scale;
+        p.y = at.y + ((f32)(seed % 140) - 70.0f) * scale;
         seed = Cloud_NextSeed(seed);
-        *pz = *atz + ((f32)(seed % 140) - 70.0f) * scale;
+        p.z = at.z + ((f32)(seed % 140) - 70.0f) * scale;
         e = Effect_Spawn(NULL, &p.x, 0, 0x90, -1, 0x1A193, Effect_WaitThenStart);
         if (e == NULL) {
             return;
@@ -307,7 +298,7 @@ void spawn_category_selected_effect8f_and_seeded90_cloud_candidate(DrawObjFull *
         e->velocity[0] = scale;
     }
 }
-#endif
+
 
 /* Starts effect 0x51 at a fixed offset from a room model's matrix, to fade out once event flag `flag` is set, and
    plays its sound at that place.

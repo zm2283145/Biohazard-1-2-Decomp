@@ -97,6 +97,7 @@ Drafts that do not match the game yet: `take_from_owner`, `apply_resource_pair_q
 | Function | What it does |
 |---|---|
 | `assign_resource_owner_then_remove_previous_owner_references_candidate` | Player `o` picks up room item `item`, which player number `owner` (1-based, 0 nobody) was holding: the holder loses it |
+| `swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate` |  |
 
 ### [item_actions_8.c](item_actions_8.c)
 

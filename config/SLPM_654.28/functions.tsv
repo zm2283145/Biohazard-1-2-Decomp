@@ -965,7 +965,7 @@ game	00590CC0	49	Zone_Free	C
 game	00590D90	216	func_00590D90	left	590BF0 595710 595AE0 593FA0 5960A0
 game	005910F0	25	dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate	C	
 game	00591160	1041	collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate	C	5406B0 5C4260 590B40 5400A0 540700 583F10 540F40 540ED0 540100 64F3F0 540E10 593920
-game	005921B0	202	Zone_StartDoorWalkFromKind1	left	593920
+game	005921B0	202	Zone_StartDoorWalkFromKind1	C	593920
 game	005924E0	141	admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate	C	
 game	00592720	112	DoorZone_TouchPrompt	C	593920
 game	005928E0	62	Zone_MarkUsedAndFlagPlayer	C	
@@ -1245,7 +1245,7 @@ game	005AD890	106	tick_signed_byte_counter_and_emit_actor_node_effect69_candidat
 game	005ADA40	54	spawn_scaled_effect_by_table	C	620DB0
 game	005ADB20	29	spawn_effect41_at_actor_node_xz_and_actor_height_candidate	C	620DB0
 game	005ADBA0	178	Effect_SpawnBurst72To75	C	620DA0 621770 620DB0 620B70 621600
-game	005ADE70	241	spawn_table_counted_directional_type19_effect_burst_candidate	left	620B70 621600 620DA0
+game	005ADE70	241	spawn_table_counted_directional_type19_effect_burst_candidate	C	620B70 621600 620DA0
 game	005AE240	18	Effect_Spawn62AtPoint	C	620DB0
 game	005AE290	32	spawn_yaw_effect5c_then_selector5_directional_burst_candidate	C	620DA0 5ADE70
 game	005AE310	88	Eff_SpawnTurned5cPairs	C	620DB0 620DA0
@@ -1266,7 +1266,7 @@ game	005AF390	129	Effect_SpawnDoorBreak	C	620DB0 620DA0
 game	005AF5A0	56	spawn_fade_effect51	C	551650 620DB0
 game	005AF680	33	Effect_Spawn54AtOffset	C	620DB0
 game	005AF710	95	Enemy_SpawnEffect80OnBody	C	620DA0
-game	005AF890	256	spawn_category_selected_effect8f_and_seeded90_cloud_candidate	left	620DB0 6804C0
+game	005AF890	256	spawn_category_selected_effect8f_and_seeded90_cloud_candidate	C	620DB0 6804C0
 game	005AFC90	12	Effect_FindFirstOfKind	C	
 game	005AFCC0	37	test_actor_below_surface_type81_query	C	5E5B40
 game	005AFD60	36	Effect_SpawnWithCounter	C	620DA0
@@ -1443,9 +1443,9 @@ game	005BDC20	21	Msg_StartCuePlayback	C	5BCEA0
 game	005BDC80	29	Msg_RunFrame	C	5BF080 5BF2A0 5BF200 5BF480
 game	005BDD00	2	Msg_RunEmptySlot	C	
 game	005BDD10	98	Msg_RunSectionMoves	C	67FEB0 5903E0
-game	005BDEA0	84	Msg_RunSetMoves	left	5BDFF0
+game	005BDEA0	84	Msg_RunSetMoves	C	5BDFF0
 game	005BDFF0	305	Msg_ApplyActorCommand	C	5A5FC0 64A980
-game	005BE4C0	248	Msg_RunThingMoves	left	5417C0
+game	005BE4C0	248	Msg_RunThingMoves	C	5417C0
 game	005BE8A0	79	Msg_RunEffects	C	5479C0 650200 5BF410
 game	005BE9E0	61	Msg_RunLightChanges	C	681570
 game	005BEAE0	91	MsgPlay_RunDueActions	C	
@@ -1517,7 +1517,7 @@ game	005C4270	98	Char_UseItem	C	583140 5C1430 5C15E0
 game	005C4400	204	apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate	left	582F40 5C1C50 581320 581230 5C1A60 5C15E0 585C20 585DA0 5C1430 5C5E20 6ACD70
 game	005C4730	113	exchange_world_resource_with_actor_owned_resource_and_journal_candidate	C	581560 5816C0 5C1430 5810E0 6ACD70 64E360
 game	005C4900	127	assign_resource_owner_then_remove_previous_owner_references_candidate	C	581230 585C20 585DA0 5C1430 5C15E0 6ACD70 5C5E20
-game	005C4B00	248	swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate	left	581560 5818B0 5810E0 5810A0 585DA0 5C15E0 6ACD70 64E360
+game	005C4B00	248	swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate	C	581560 5818B0 5810E0 5810A0 585DA0 5C15E0 6ACD70 64E360
 game	005C4EE0	49	remove_item_object_for_actor	C	581320
 game	005C4FB0	363	consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate	left	5C13D0 5C1240 5C15E0 581A00 583550 5521B0
 game	005C5560	329	consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate	left	5C14C0 5C13D0 5C15E0 581A00 5814A0 6313A0 584800 583550 5521B0
@@ -1639,7 +1639,7 @@ game	005CD9E0	27	GamePhase_EnterRoom	C	5BAB70 5BAC20 5CE710
 game	005CDA50	32	GamePhase_ReturnToRoom	C	5BAB70 5BAC20 5CE710
 game	005CDAD0	15	GamePhase_LeavePlay	C	6AE930 6AC8A0 58A910
 game	005CDB10	29	Map_IsBlocked	C	
-game	005CDB90	171	GamePhase_Playing	left	6AE420 6AC510 5CDAD0 5CE710 5CDE40 5CDFA0 5CDFB0 5CDFC0 6AE930 6AC8A0 5CDB10 650050
+game	005CDB90	171	GamePhase_Playing	C	6AE420 6AC510 5CDAD0 5CE710 5CDE40 5CDFA0 5CDFB0 5CDFC0 6AE930 6AC8A0 5CDB10 650050
 game	005CDE40	86	Game_UpdateFrame	C	64FAD0 65A9E0 5CDFA0 6A3B60 6383E0 651340 6897A0 6BC030 5A9D20 638850 651660 5ABAC0 5ABB40 5ABB80 58E420 588C30 5A78C0 560AF0 551FF0 5437C0 6206C0 543CA0 6AC510 685AA0 67C6E0 602160 5A9DB0 64F8C0 64FE20 5D3010
 game	005CDFA0	3	Msg_IsUp	C	
 game	005CDFB0	3	Game_IsScenarioEnding	C	
@@ -1897,7 +1897,7 @@ game	005E5040	106	Coll_CellQuarter	C
 game	005E51F0	81	Coll_IsOverGrid0	C	
 game	005E5340	81	Coll_IsOverGrid1	C	
 game	005E5490	77	Coll_GetGrid0Triangles	C	
-game	005E55D0	133	classify_segment_plane_crossing	left	
+game	005E55D0	133	classify_segment_plane_crossing	C	
 game	005E57F0	57	NormalClipFace	C	
 game	005E58E0	131	Coll_IsPointInTriangle	C	
 game	005E5AF0	18	Char_FindFloor	C	5E5C20
@@ -3646,7 +3646,7 @@ game	006826A0	42	evaluate_float_time_pairs_linear_and_mark_end_candidate	C
 game	00682750	41	func_00682750	C	
 game	00682800	2	Overlay_EmptyStub	C	
 game	00682810	297	tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate	left	683D50
-game	00682CC0	192	set_door_slot_pose_from_first_key	left	
+game	00682CC0	192	set_door_slot_pose_from_first_key	C	
 game	00682FC0	257	start_door_slot_program_for_character	left	551600 5A79E0
 game	006833D0	109	start_door_slot_program_from_zone	C	551820 5A79E0
 game	00683590	100	choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate	C	551820 5A79E0

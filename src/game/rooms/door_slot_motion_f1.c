@@ -269,62 +269,52 @@ void task_swing_door_slot(DoorCurveTask *t) {
 /* Sets a door slot's pose from the first segment of its curve at the slot's time, without stepping the slot: the model
    slot's matrix is turned, slid or lifted by the curve's value, as the slot's mode says.
    File 1 only. */
-#ifdef NON_MATCHING   /* 206 instructions against 192: the original unrolls the matrix copies (try 8-byte moves) */
 void set_door_slot_pose_from_first_key(DoorSlot *t) {
+    Room *matrices = &D_00470090;
     DoorCurveKey *key;
     f32 v;
-    Mat44 rot;
+    f32 rot[16];
     f32 local[3];
     f32 out[3];
-    s32 i;
 
-    for (i = 0; i < 16; i++) {
-        t->pose[i] = D_00470090.partMtx[t->model].m[0][i];
-    }
+    *(Mat44 *)t->pose = matrices->partMtx[t->model];
     key = D_006ED8D0[t->curve];
-    v = (key[1].value - key[0].value) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame) +
-        key[0].value;
+    v = (key[1].value - key[0].value) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame);
+    v += key[0].value;
     switch (t->mode) {
     case 0:
-        func_00340310(0, (u16)flConvertRtoS(v), 0, &rot);
+        func_00340310(0, (u16)flConvertRtoS(v), 0, (Mat44 *)rot);
         flmatInit(t->pose);
-        flmatMul33(t->pose, D_00470090.partMtx[t->model].m, &rot);
-        t->pose[12] = D_00470090.partMtx[t->model].m[3][0];
-        t->pose[13] = D_00470090.partMtx[t->model].m[3][1];
-        t->pose[14] = D_00470090.partMtx[t->model].m[3][2];
-        t->pose[15] = D_00470090.partMtx[t->model].m[3][3];
+        flmatMul33(t->pose, rot, matrices->partMtx[t->model].m);
+        t->pose[12] = matrices->partMtx[t->model].m[3][0];
+        t->pose[13] = matrices->partMtx[t->model].m[3][1];
+        t->pose[14] = matrices->partMtx[t->model].m[3][2];
+        t->pose[15] = matrices->partMtx[t->model].m[3][3];
         break;
     case 1:
-        for (i = 0; i < 16; i++) {
-            t->pose[i] = D_00470090.partMtx[t->model].m[0][i];
-        }
+        *(Mat44 *)t->pose = matrices->partMtx[t->model];
         local[0] = v;
-        local[1] = 0.0f;
         local[2] = 0.0f;
+        local[1] = 0.0f;
         flvecApplyMat33(out, local, t->pose);
-        t->pose[12] = D_00470090.partMtx[t->model].m[3][0] + out[0];
-        t->pose[14] = D_00470090.partMtx[t->model].m[3][2] + out[2];
+        t->pose[12] = Offset(matrices->partMtx[t->model].m[3][0], out[0]);
+        t->pose[14] = Offset(matrices->partMtx[t->model].m[3][2], out[2]);
         break;
     case 2:
-        for (i = 0; i < 16; i++) {
-            t->pose[i] = D_00470090.partMtx[t->model].m[0][i];
-        }
-        t->pose[13] = D_00470090.partMtx[t->model].m[3][1] + v;
+        *(Mat44 *)t->pose = matrices->partMtx[t->model];
+        t->pose[13] = matrices->partMtx[t->model].m[3][1] + v;
         break;
     case 3:
-        for (i = 0; i < 16; i++) {
-            t->pose[i] = D_00470090.partMtx[t->model].m[0][i];
-        }
-        local[0] = 0.0f;
-        local[1] = 0.0f;
+        *(Mat44 *)t->pose = matrices->partMtx[t->model];
         local[2] = v;
+        local[1] = 0.0f;
+        local[0] = 0.0f;
         flvecApplyMat33(out, local, t->pose);
-        t->pose[12] = D_00470090.partMtx[t->model].m[3][0] + out[0];
-        t->pose[14] = D_00470090.partMtx[t->model].m[3][2] + out[2];
+        t->pose[12] = Offset(matrices->partMtx[t->model].m[3][0], out[0]);
+        t->pose[14] = Offset(matrices->partMtx[t->model].m[3][2], out[2]);
         break;
     }
 }
-#endif
 
 /* Slides the door's model along x by a keyframed curve (the second pair of the move lists), tells the task that started
    it when each part is done, and lets go of the slot at the end. File 1's sliding doors play sounds 0x19 and 0x1A at

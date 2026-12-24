@@ -1246,7 +1246,7 @@ address,size,name,source
 0x59a460,216,spawn_scaled_effect_by_table,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x59a540,120,spawn_effect41_at_actor_node_xz_and_actor_height_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x59a5c0,728,Effect_SpawnBurst72To75,src/game/not_sorted_yet/not_sorted_yet_2.c
-0x59a8a0,976,,
+0x59a8a0,964,spawn_table_counted_directional_type19_effect_burst_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x59ac70,72,Effect_Spawn62AtPoint,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x59acc0,128,spawn_yaw_effect5c_then_selector5_directional_burst_candidate,src/game/not_sorted_yet/not_sorted_yet_16.c
 0x59ad40,352,Eff_SpawnTurned5cPairs,src/game/not_sorted_yet/eff_spawn_turned5c_pairs_f1.c
@@ -1267,7 +1267,7 @@ address,size,name,source
 0x59c010,224,spawn_fade_effect51,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x59c0f0,132,Effect_Spawn54AtOffset,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x59c180,380,Enemy_SpawnEffect80OnBody,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
-0x59c300,1024,,
+0x59c300,1024,spawn_category_selected_effect8f_and_seeded90_cloud_candidate,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x59c700,52,Effect_FindFirstOfKind,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x59c740,148,test_actor_below_surface_type81_query,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x59c7e0,144,Effect_SpawnWithCounter,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
@@ -1444,9 +1444,9 @@ address,size,name,source
 0x5aaa70,116,Msg_RunFrame,src/game/game_flow/game_setup/event_message_cues.c
 0x5aaaf0,8,Msg_RunEmptySlot,src/game/game_flow/messages/message_frame.c
 0x5aab00,420,Msg_RunSectionMoves,src/game/game_flow/messages/message_frame.c
-0x5aacb0,336,,
+0x5aacb0,336,Msg_RunSetMoves,src/game/game_flow/messages/message_frame.c
 0x5aae00,1220,Msg_ApplyActorCommand,src/game/game_flow/messages/message_actors_f1.c
-0x5ab2d0,992,,
+0x5ab2d0,992,Msg_RunThingMoves,src/game/game_flow/messages/message_frame.c
 0x5ab6b0,320,Msg_RunEffects,src/game/game_flow/messages/message_frame.c
 0x5ab7f0,244,Msg_RunLightChanges,src/game/game_flow/messages/message_frame.c
 0x5ab8f0,368,MsgPlay_RunDueActions,src/game/game_flow/game_setup/event_message_cues.c
@@ -1876,7 +1876,7 @@ address,size,name,source
 0x5cf140,324,Coll_IsOverGrid0,src/game/rooms/rooms_5.c
 0x5cf290,324,Coll_IsOverGrid1,src/game/rooms/collision/collision.c
 0x5cf3e0,308,Coll_GetGrid0Triangles,src/game/rooms/collision/collision.c
-0x5cf520,544,,
+0x5cf520,532,classify_segment_plane_crossing,src/game/rooms/collision/collision.c
 0x5cf740,240,,
 0x5cf830,524,Coll_IsPointInTriangle,src/game/rooms/collision/collision.c
 0x5cfa40,72,Char_FindFloor,src/game/rooms/collision/collision_2.c
@@ -3616,7 +3616,7 @@ address,size,name,source
 0x66bfe0,164,func_00682750,src/game/items/items_2.c
 0x66c090,8,Overlay_EmptyStub,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x66c0a0,1200,,
-0x66c550,768,,
+0x66c550,768,set_door_slot_pose_from_first_key,src/game/rooms/door_slot_motion_f1.c
 0x66c850,1040,,
 0x66cc60,436,start_door_slot_program_from_zone,src/game/rooms/door_init_slot_program.c
 0x66ce20,400,choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate,src/game/rooms/rooms_3.c

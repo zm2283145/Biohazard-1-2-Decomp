@@ -18,13 +18,12 @@
 #include "task.h"
 #include "src/game/game_flow/room_change/game_phases.h"
 
-extern u32 gCtrl;          /* buttons pressed this frame */
-extern u32 D_00306500;          /* buttons held */
+extern u32 gCtrl[];        /* buttons pressed this frame */
+extern u32 D_00306500[];   /* buttons held */
 void clear_frame_callbacks(void);
 void invalidate_local_registry_ownership(void);
 s32 Game_IsScenarioEnding(void);
 
-#ifdef NON_MATCHING /* not matching: 207 instructions differ (original: 171) */
 /* Phase 2: plays the game, or the map while it is open: runs the frame, counts the play time, and leaves for the
    message (4), the room change (3), the end of the scenario (12) or the exit (15) when asked.
    File 1 only. */
@@ -43,18 +42,10 @@ void GamePhase_Playing(void) {
     }
     Game_UpdateFrame();
     if (Msg_IsUp() != 0) {
-        invalidate_local_registry_ownership();
-        GamePhase_LeavePlay();
-        GamePhase_Enter(GAME_PHASE_PLAY_MESSAGE);
-        return;
+        goto play_msg;
     }
     if (Game_IsScenarioEnding() != 0) {
-        GamePhase_LeavePlay();
-        stop_three_stream_channels();
-        flSndAllStop();
-        route_session_op_810AC0_or_812B80();
-        GamePhase_Enter(GAME_PHASE_SCENARIO_END);
-        return;
+        goto scenario_end;
     }
     PlayTime_Count();
     gGame.playFrames++;
@@ -71,23 +62,18 @@ void GamePhase_Playing(void) {
             }
         }
     }
-    if (disabled_feature_query_zero(0x52) != 0 && (D_00306500 & 0x100)) {
+    if (disabled_feature_query_zero(0x52) != 0 && (D_00306500[0] & 0x100)) {
         gGame.unk29 = 1;
     }
     if (gGame.unk29 != 0) {
-        gGame.unk2B = 1;
-        gGame.unkA6 = 1;
-        GamePhase_LeavePlay();
-        route_session_op_810AC0_or_812B80();
-        GamePhase_Enter(GAME_PHASE_SCENARIO_END);
-        return;
+        goto unk29_end;
     }
 map:
     if (get_session_mode_byte() != 1 && D_0023BB98 == 0) {
         if (FIELD(&gGame, u8, 0xC7) == 1) {
             gGame.mapOpen = 1;
         } else if (Map_IsBlocked(1) == 0) {
-            if (gCtrl & 0x4000) {
+            if (gCtrl[0] & 0x4000) {
                 if (gGame.mapOpen != 0) {
                     close_status_menu();
                 }
@@ -100,8 +86,26 @@ map:
             gGame.mapOpen = 0;
         }
     }
+    return;
+unk29_end:
+    gGame.unk2B = 1;
+    gGame.unkA6 = 1;
+    GamePhase_LeavePlay();
+    route_session_op_810AC0_or_812B80();
+    GamePhase_Enter(GAME_PHASE_SCENARIO_END);
+    return;
+play_msg:
+    invalidate_local_registry_ownership();
+    GamePhase_LeavePlay();
+    GamePhase_Enter(GAME_PHASE_PLAY_MESSAGE);
+    return;
+scenario_end:
+    GamePhase_LeavePlay();
+    stop_three_stream_channels();
+    flSndAllStop();
+    route_session_op_810AC0_or_812B80();
+    GamePhase_Enter(GAME_PHASE_SCENARIO_END);
 }
-#endif
 
 /* Whether the scenario is ending (gGame.unkA6).
    File 1 only. */

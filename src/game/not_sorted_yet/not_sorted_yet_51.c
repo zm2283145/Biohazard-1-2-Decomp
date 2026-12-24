@@ -772,7 +772,7 @@ typedef struct {
     s32 doorYaw;                /* 0xAC8 */
     f32 reach;                  /* 0xACC */
     s8 doorId;                  /* 0xAD0 */
-    s8 unkAD1;                  /* 0xAD1 */
+    u8 unkAD1;                  /* 0xAD1 */
     u8 padAD2[0xAEA - 0xAD2];
     s16 unkAEA;                 /* 0xAEA */
     u8 padAEC[VER(0xB99, 0xB99) - VER(0xAEC, 0xAEC)];
@@ -814,7 +814,6 @@ void func_003404F0(f32 *out, const f32 *a, const f32 *b);
    this machine's own character it also notes the room it goes to, and raises the zone's flag once.
    A draft: 42 of the original's instructions differ (the order of the door stores per case).
    File 1 only. */
-#ifdef NON_MATCHING /* REG-ONLY, 42 words off, confidence high: asm and jump table read in full; the original writes the repeated door-actor stores per case in a different order; next: reorder the four stores of the first switch */
 #ifdef VERSION_F1
 void Zone_StartDoorWalkFromKind1(ProxyZone *z) {
     ZoneActor *a = z->who;
@@ -824,7 +823,7 @@ void Zone_StartDoorWalkFromKind1(ProxyZone *z) {
     switch (a->type) {
     case 0:
         a->doorId = z->id + 0x10;
-        a->unkAD1 = -1;
+        a->unkAD1 = 0xFF;
         a->atDoor = 1;
         a->motion = D_006D6D70[z->kind];
         a->unkABA = 1;
@@ -837,7 +836,7 @@ void Zone_StartDoorWalkFromKind1(ProxyZone *z) {
         break;
     case 1:
         a->doorId = z->id;
-        a->unkAD1 = -1;
+        a->unkAD1 = 0xFF;
         a->atDoor = 1;
         a->motion = D_006D6D70[z->kind];
         a->unkABA = 1;
@@ -846,7 +845,7 @@ void Zone_StartDoorWalkFromKind1(ProxyZone *z) {
         break;
     case 2:
         a->doorId = z->id;
-        a->unkAD1 = -1;
+        a->unkAD1 = 0xFF;
         a->atDoor = 1;
         a->motion = D_006D6D70[z->kind];
         a->unkABA = 1;
@@ -859,17 +858,13 @@ void Zone_StartDoorWalkFromKind1(ProxyZone *z) {
         /* fall through */
     case 7:
         a->doorYaw = z->yaw;
-        a->startPos[0] = z->pos[0];
-        a->startPos[1] = z->pos[1];
-        a->startPos[2] = z->pos[2];
+        *(Vec3 *)a->startPos = *(Vec3 *)z->pos;
         a->reach = 168.0f;
         break;
     case 8:
         a->unkAEA = 0;
         a->doorYaw = z->yaw;
-        a->startPos[0] = z->pos[0];
-        a->startPos[1] = z->pos[1];
-        a->startPos[2] = z->pos[2];
+        *(Vec3 *)a->startPos = *(Vec3 *)z->pos;
         a->reach = 0.0f;
         break;
     case 1:
@@ -880,6 +875,12 @@ void Zone_StartDoorWalkFromKind1(ProxyZone *z) {
         break;
     case 2:
     case 4:
+        a->doorYaw = z->yaw;
+        func_00340310(0, z->yaw, 0, mat);
+        flvecApplyMat33(offset, D_006D7760[a->unkB99], mat);
+        func_003404F0(a->startPos, z->pos, offset);
+        a->reach = 168.0f;
+        break;
     case 3:
     case 5:
         a->doorYaw = z->yaw;
@@ -895,7 +896,6 @@ void Zone_StartDoorWalkFromKind1(ProxyZone *z) {
         set_missing_session_flag((s32)(z->flagRef & 0xF000) >> 12, z->flagRef & 0x1FF);
     }
 }
-#endif
 #endif
 
 /* A door's definition as the zone code reads it. */

@@ -60,13 +60,13 @@ Drafts that do not match the game yet: `Msg_AngleToRadians`, `Msg_AttachThing`.
 | Function | What it does |
 |---|---|
 | `Msg_RunSectionMoves` | Each frame of a message: moves to the message's next section when its time comes (or both its move lists have ended), then runs that section's moves that are ... |
+| `Msg_RunSetMoves` | Runs the set moves that are due on this frame of a message |
+| `Msg_RunThingMoves` |  |
 | `Msg_RunEffects` | Each frame of a message: starts the effects whose time has come |
 | `Msg_RunLightChanges` | Each frame of a message: runs the light changes that are due now |
 | `Msg_RunCameraCuts` | Each frame of a message: installs the camera chunk of each cut whose time has come |
 | `Msg_RunRoomLights` | Each frame of a message: sets the room light of each entry whose time has come |
 | `Msg_RunEmptySlot` | Does nothing; it fills one of the 16 slots of the per-frame function table D_006D8A70 |
-
-Drafts that do not match the game yet: `Msg_RunSetMoves`, `Msg_RunThingMoves`.
 
 ### [message_frame_steps_f2.c](message_frame_steps_f2.c)
 
