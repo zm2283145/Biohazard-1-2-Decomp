@@ -42,7 +42,7 @@ address,size,name,source
 0x58e290,100,service_active_category_ten_model_records_in_fixed_sixteen_slot_bank,src/game/player/player_2.c
 0x58e300,96,initialize_category_ten_work_matrix_then_service_state_one_model_update,src/game/player/player_15.c
 0x58e360,384,,
-0x58e4e0,1264,,
+0x58e4e0,1264,Npc_EvalTimelinePose,src/game/player/player_29.c
 0x58e9d0,1040,,
 0x58ede0,228,tick_surface_mark,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x58eed0,480,,

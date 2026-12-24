@@ -575,7 +575,10 @@ CpInetSetLocalIpAddr = 0x001D0560; // type:func
 InetConnectStart = 0x001D0990; // type:func
 boot_sequence_step = 0x001BC2A0; // type:func
 load_event_list_to_addr = 0x001D6FA0; // type:func guess
-sound_driver_buffer_append = 0x001A7DD0; // type:func guess
+// src: TWIN File 1's makebuff, same instructions less the driver message File 2 leaves out (sdr.c builds for both)
+makebuff = 0x001A7DD0; // type:func
+// src: TWIN File 1's sending_req, same instructions less the driver message File 2 leaves out (sdr.c builds for both)
+sending_req = 0x001A7F00; // type:func
 set_bit_in_array = 0x001AFED0; // type:func guess
 draw_text_list_fixed_lines = 0x001C1F70; // type:func guess
 set_bits_from_byte_list = 0x001AFE50; // type:func guess

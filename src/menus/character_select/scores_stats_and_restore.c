@@ -1424,7 +1424,6 @@ void func_0034F050(void) {
 }
 #pragma pop
 
-#ifdef NON_MATCHING   /* the player loop is entered at its test, and a room address is formed in another order */
 #ifndef VERSION_F2
 s32 get_single_resource_variant_or_minus_one(s32 room, s32 entry);     /* SINGLE.BIN */
 void func_006AB010(void *saved);
@@ -1487,12 +1486,11 @@ void capture_game_state(void) {
         }
     }
     for (i = 0; i < 128; i++) {
-        RoomTimers *r = &D_00470090.room[i];
-        u16 *bits = &g->unk117A[i];
-
         for (j = 0; j < 16; j++) {
-            if (r->unk0[j] <= 500) {
-                *bits |= (u16)(1 << j);
+            if (D_00470090.room[i].unk0[j] <= 500) {
+                /* match: the bit word's address goes through a number, so it is worked out once per room, after
+                   the room's timers' address */
+                *(u16 *)(u32)&g->unk117A[i] |= (u16)(1 << j);
             }
         }
         for (j = 0; j < 8; j++) {
@@ -1504,7 +1502,11 @@ void capture_game_state(void) {
         }
     }
     memcpy(gSuspendedGame.unk167C, &gScoreRecords, 0xE8);
-    for (o = gPlayers, p = gSuspendedGame.player, i = 0; i < 3; i++, p++, o++) {
+    o = gPlayers;
+    p = gSuspendedGame.player;
+    i = 0;
+    goto next;
+again:
         p->pos = *(Vec3 *)o->pos;
         p->unkC = *(Angles *)&o->unk90;
         p->unk14 = o->room;
@@ -1547,6 +1549,12 @@ void capture_game_state(void) {
         p->unk100 = o->unk109C;
         p->unk104 = o->unk10A0;
         p->unk108 = o->unk1034;
+    i++;
+    p++;
+    o++;
+next:
+    if (i < 3) {
+        goto again;
     }
     for (t = D_003614F0, st = gSuspendedGame.thing, i = 0; i < 64; i++, t++, st++) {
         if (t->unk0 != 0) {
@@ -1607,7 +1615,6 @@ void capture_game_state(void) {
     memcpy(m->unk38, gScriptCounters, 0x10);
     func_006AB010(gSuspendedGame.unk6548);
 }
-#endif
 #endif
 
 /* Copies the record log into D_008B4C40 (D_0023C28C entries); of its entries with id 0x26 only the

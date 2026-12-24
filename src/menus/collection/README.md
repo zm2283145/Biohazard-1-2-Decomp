@@ -104,10 +104,11 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `set_collection_entry_purchased_bit` | Marks record bit as seen by who (-1: all three) |
 | `build_purchased_picture_page_counts` | Counts the pages of the records seen (unk20), and places the page shown (unk22) and record (unk24) on entry unk6, or on the first one seen |
 | `step_purchased_picture_pages` | Turns to the page before (up) or after, moving to the next record seen when the record's pages run out |
+| `build_purchased_movie_groups` | Groups the unlocked entries of D_0055BA50, and places the cursor on entry unk6's line, four groups and four lines shown |
 | `build_purchased_sound_collection_rows` | Lists the unlocked entries of D_0055BEF0 and places the cursor on unk6, four lines shown |
 | `draw_collection_category_tabs` | The list tabs: all five dim, then the picked list's two pictures lit |
 
-Drafts that do not match the game yet: `build_purchased_movie_groups`, `draw_collection_sixteen_entry_grid_with_lock_and_price_state`.
+Drafts that do not match the game yet: `draw_collection_sixteen_entry_grid_with_lock_and_price_state`.
 
 ### [collection_f2.c](collection_f2.c)
 
@@ -152,6 +153,7 @@ Drafts that do not match the game yet: `build_purchased_movie_groups`, `draw_col
 | `func_00546420` | Closes the Collection menu: saves the shop's points, frees its memory, stops the music streams and resets its pointer |
 | `CollectionPicture_AddClutPacket` | The GS packet that sends the picture's 256-colour CLUT |
 | `CollectionPicture_AddPixelsPacket` | The GS packet that sends the picture's pixels (8 bits each) |
+| `func_00546870` | Writes the picture's draw packet at p: the texture set-up and one textured sprite of the picture, scaled to the screen width, placed from the picture's own x ... |
 | `CollectionPicture_BuildPackets` | Builds both draw packets for the loaded picture |
 | `CollectionPicture_SetTint` | Sets the tint colour of the picture in both of its draw packets |
 
@@ -308,11 +310,12 @@ Drafts that do not match the game yet: `build_purchased_movie_groups`, `draw_col
 | `fill_picked_list` | Fills the picked list (kind) and sets its scroll bar |
 | `func_005627B0` | The records menu: back, or one of the two lists (0x20), picked with 1 and 2 |
 | `draw_records_menu` | The records menu drawn: its boxes, the picked line lit, title and prompts |
+| `func_00563450` | The records list's last page drawn: its boxes, the title, the two prompts, six lines of the list from the top shown, the picked entry's text and the scroll knob |
 | `LeaveList` | Starts the entries sliding out: the last entry first, as many as the list has |
 | `step_main_menu_list` | Runs the main menu's list screen for one frame: the entries slide in one by one, up and down move the cursor, and a button slides them out and picks the next ... |
 | `func_00559050` | Select step 15: the wheel of the extra entries (eight places, each with a row of opened entries): turns it, moves along the row, and on confirm takes the ... |
 
-Drafts that do not match the game yet: `func_00552340`, `func_0055DF80`, `func_00562A20`, `func_00563450`, `func_005638A0`.
+Drafts that do not match the game yet: `func_00552340`, `func_0055DF80`, `func_00562A20`, `func_005638A0`.
 
 ### [listscreen_f2.c](listscreen_f2.c)
 
@@ -337,6 +340,7 @@ Drafts that do not match the game yet: `func_00552340`, `func_0055DF80`, `func_0
 | `Shop_DrawScrollBar` | A scroll bar: a knob of rows - steps blocks (at least one) at x, placed pos of the way down h from y |
 | `Shop_DrawLeavePrompt` |  |
 | `Shop_DrawTabs` | The list tabs: all five dim, then the picked one's two pictures lit |
+| `func_0054B2A0` | The shop's list drawn: the window, the tabs, the list's title, the scroll bar, the cursor, and the page's sixteen entries in two rows of eight, each with its ... |
 | `Shop_DrawBuyWindow` |  |
 | `func_0054BC60` |  |
 | `Shop_PicturesStep` | The items' screen: opens, picks a group, then one of its rows, shows it, closes |

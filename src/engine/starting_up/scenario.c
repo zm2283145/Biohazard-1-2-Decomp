@@ -1,4 +1,6 @@
 /* BOTH GAMES | engine > starting up > scenario.c */
+#include "world_state.h"
+/* BOTH GAMES | engine > starting up > scenario.c */
 /* Loading a scenario's files: its sound bank, environment and movie archives, room scripts. */
 #include "common.h"
 #include "options.h"
@@ -610,63 +612,173 @@ void func_001D5200(void) {
     load_texture_file_by_id(name, tex, 0x10001);
 }
 
-/* The room's speech data for the scene variant lookup_scene_auxiliary_resource_index picks: per character (and a shared
-   one, slot 4) sp%02d%02d%02d.bin and spm...bin.
-   Both games. */
-#ifdef NON_MATCHING /* not matching, and not checked instruction by instruction: some offsets, constants or calls read
-   differently from the original */
-void refresh_spk_spm_resource_tables(void) {
-    char name[0x80];
-    s32 v = lookup_scene_auxiliary_resource_index();
-    u8 *buf;
-    s32 i;
+#ifdef VERSION_F2
+typedef struct {
+    u8 unk0[0xA34];
+    u8 slotOfCharacter[8];  /* 0xA34 */
+} TalkWorkSlots;
+extern TalkWorkSlots gTalkWork;
+#endif
 
-    if (D_0048AEA4[0] == v) {
+#define SPK_FILES 0x6000
+#define SPK_FILE_SIZE 0x12800
+#define SPM_FILES 0x5C000
+#define SPM_FILE_SIZE VER(0x5C00, 0x8000)
+
+#ifndef VERSION_F2
+/* Loads the room's sp and spm speech files into their places in gOptions.speech and binds their tables.
+   File 1 only. */
+void refresh_spk_spm_resource_tables(void) {
+    char name[128];
+    s32 i;
+    u32 buf;
+    Options *o = &gOptions;
+    s32 v = lookup_scene_auxiliary_resource_index();
+    char *path;
+
+    if (D_0048AC10.speechPlayed == v) {
         return;
     }
     reset_scene_auxiliary_work_pools();
     if (v < 0) {
         return;
     }
-    for (i = 0, buf = gOptions.speech + 0x6000; i < (s32)D_0023BE14; i++, buf += 0x12800) {
+    for (buf = (u32)gOptions.speech + SPK_FILES, i = 0, path = name; i < (s32)D_0023BE14;
+         i++, buf += SPK_FILE_SIZE) {
         if (gOptions.useArchives == 0) {
-            sprintf(name, D_00238760, gOptions.scenario, gOptions.scenario, v, gPlayers[i].character);
+            sprintf(name, D_00238760, o->scenario, o->scenario, v, gPlayers[i].character);
         } else {
-            sprintf(name, D_00238790, gOptions.scenario, v, gPlayers[i].character);
+            sprintf(name, D_00238790, o->scenario, v, gPlayers[i].character);
         }
-        if (gfx_decode_image_dispatch(name, buf, 0x10001, 0) > 0) {
-            bind_actor_or_common_spk_subtables(buf, 0, i);
+        if (gfx_decode_image_dispatch(path, (u8 *)buf, 0x10001, 0) > 0) {
+            bind_actor_or_common_spk_subtables((u8 *)buf, 0, i);
         }
     }
-    buf = gOptions.speech + 0x6000;
+    buf = (u32)gOptions.speech + SPK_FILES;
     if (gOptions.useArchives == 0) {
-        sprintf(name, D_002387B0, gOptions.scenario, gOptions.scenario, v);
+        sprintf(name, D_002387B0, o->scenario, o->scenario, v);
     } else {
-        sprintf(name, D_002387E0, gOptions.scenario, v);
+        sprintf(name, D_002387E0, o->scenario, v);
     }
-    if (gfx_decode_image_dispatch(name, buf + 0x4A000, 0x10001, 0) > 0) {
-        bind_actor_or_common_spk_subtables(buf + 0x4A000, 0, 4);
+    if (gfx_decode_image_dispatch(path, (u8 *)(buf + 4 * SPK_FILE_SIZE), 0x10001, 0) > 0) {
+        bind_actor_or_common_spk_subtables((u8 *)(buf + 4 * SPK_FILE_SIZE), 0, 4);
     }
-    for (i = 0, buf = gOptions.speech + 0x5C000; i < (s32)D_0023BE14; i++, buf += 0x5C00) {
+    for (i = 0, buf = (u32)gOptions.speech + SPM_FILES; i < (s32)D_0023BE14; i++, buf += SPM_FILE_SIZE) {
         if (gOptions.useArchives == 0) {
-            sprintf(name, D_00238800, gOptions.scenario, gOptions.scenario, v, gPlayers[i].character);
+            sprintf(name, D_00238800, o->scenario, o->scenario, v, gPlayers[i].character);
         } else {
-            sprintf(name, D_00238830, gOptions.scenario, v, gPlayers[i].character);
+            sprintf(name, D_00238830, o->scenario, v, gPlayers[i].character);
         }
-        if (gfx_decode_image_dispatch(name, buf, 0x10001, 0) > 0) {
-            bind_actor_or_common_spk_subtables(buf, 1, i);
+        if (gfx_decode_image_dispatch(path, (u8 *)buf, 0x10001, 0) > 0) {
+            bind_actor_or_common_spk_subtables((u8 *)buf, 1, i);
         }
     }
-    buf = gOptions.speech + 0x5C000;
+    buf = (u32)gOptions.speech + SPM_FILES;
     if (gOptions.useArchives == 0) {
-        sprintf(name, D_00238850, gOptions.scenario, gOptions.scenario, v);
+        sprintf(name, D_00238850, o->scenario, o->scenario, v);
     } else {
-        sprintf(name, D_00238880, gOptions.scenario, v);
+        sprintf(name, D_00238880, o->scenario, v);
     }
-    if (gfx_decode_image_dispatch(name, buf + 0x17000, 0x10001, 0) > 0) {
-        bind_actor_or_common_spk_subtables(buf + 0x17000, 1, 4);
+    if (gfx_decode_image_dispatch(path, (u8 *)(buf + 4 * SPM_FILE_SIZE), 0x10001, 0) > 0) {
+        bind_actor_or_common_spk_subtables((u8 *)(buf + 4 * SPM_FILE_SIZE), 1, 4);
     }
-    D_0048AEA4[0] = v;
+    D_0048AC10.speechPlayed = v;
+}
+#else
+void refresh_spk_spm_resource_tables(void) {
+    char name[128];
+    char *path;
+    s32 i;
+    u32 buf;
+    Options *o = &gOptions;
+    s32 v = lookup_scene_auxiliary_resource_index();
+    u8 *kind;
+    s32 ch;
+    s32 n;
+    u8 *kind2;
+    u32 spm;
+    s32 j;
+    u16 model;
+
+    if (D_0048AC10.speechPlayed == v) {
+        return;
+    }
+    reset_scene_auxiliary_work_pools();
+    if (v < 0) {
+        return;
+    }
+    for (buf = (u32)gOptions.speech + SPK_FILES, i = 0, path = name; i < (s32)D_0023BE14;
+         i++, buf += SPK_FILE_SIZE) {
+        if ((model = gPlayers[i].npcModel) != 0) {
+            if (model == 0x5B) {
+                kind = &gPlayers[i].character;
+                ch = *kind;
+            } else {
+                kind = &gPlayers[i].character;
+                ch = *kind + 9;
+            }
+        } else {
+            kind = &gPlayers[i].character;
+            ch = *kind;
+        }
+        if (gOptions.useArchives == 0) {
+            sprintf(name, D_00238760, o->scenario, o->scenario, v, ch);
+        } else {
+            sprintf(name, D_00238790, o->scenario, v, ch);
+        }
+        n = gfx_decode_image_dispatch(path, (u8 *)buf, 0x10001, 0);
+        if (n <= 0 || n > SPK_FILE_SIZE) {
+            gTalkWork.slotOfCharacter[*kind] = 0xFF;
+        } else {
+            bind_actor_or_common_spk_subtables((u8 *)buf, 0, i);
+        }
+    }
+    buf = (u32)gOptions.speech + SPK_FILES;
+    if (gOptions.useArchives == 0) {
+        sprintf(name, D_002387B0, o->scenario, o->scenario, v);
+    } else {
+        sprintf(name, D_002387E0, o->scenario, v);
+    }
+    n = gfx_decode_image_dispatch(path, (u8 *)(buf + 4 * SPK_FILE_SIZE), 0x10001, 0);
+    if (n > 0 && n < 0xC000) {
+        bind_actor_or_common_spk_subtables((u8 *)(buf + 4 * SPK_FILE_SIZE), 0, 4);
+    }
+    for (spm = (u32)gOptions.speech + SPM_FILES, j = 0; j < (s32)D_0023BE14; j++, spm += SPM_FILE_SIZE) {
+        if ((model = gPlayers[j].npcModel) != 0) {
+            if (model == 0x5B) {
+                kind2 = &gPlayers[j].character;
+                ch = *kind2;
+            } else {
+                kind2 = &gPlayers[j].character;
+                ch = *kind2 + 9;
+            }
+        } else {
+            kind2 = &gPlayers[j].character;
+            ch = *kind2;
+        }
+        if (gOptions.useArchives == 0) {
+            sprintf(name, D_00238800, o->scenario, o->scenario, v, ch);
+        } else {
+            sprintf(name, D_00238830, o->scenario, v, ch);
+        }
+        n = gfx_decode_image_dispatch(path, (u8 *)spm, 0x10001, 0);
+        if (n <= 0 || n > SPM_FILE_SIZE) {
+            gTalkWork.slotOfCharacter[*kind2] = 0xFF;
+        } else {
+            bind_actor_or_common_spk_subtables((u8 *)spm, 1, j);
+        }
+    }
+    buf = (u32)gOptions.speech + SPM_FILES;
+    if (gOptions.useArchives == 0) {
+        sprintf(name, D_00238850, o->scenario, o->scenario, v);
+    } else {
+        sprintf(name, D_00238880, o->scenario, v);
+    }
+    n = gfx_decode_image_dispatch(path, (u8 *)(buf + 4 * SPM_FILE_SIZE), 0x10001, 0);
+    if (n > 0 && n < 0x8000) {
+        bind_actor_or_common_spk_subtables((u8 *)(buf + 4 * SPM_FILE_SIZE), 1, 4);
+    }
+    D_0048AC10.speechPlayed = v;
 }
 #endif
 

@@ -13262,4 +13262,14 @@ gNetDnsReq = 0x0023BC5C;
 mflRelease = 0x001A0330; // type:func
 RoomData_CopyThreeTables = 0x0055FB60; // type:func
 initialize_and_relocate_collision_grid = 0x005E4E00; // type:func
+// src: BEHAVIOUR draws an effect's model part, materials and matrix (effect_draw.c)
+Effect_Draw = 0x00342740; // type:func
+// src: BEHAVIOUR draws a model's shown parts or queues sorted parts (ingame.c)
+Model_DrawParts = 0x003435F0; // type:func
 initialize_and_relocate_floor_grid_b = 0x005E4F30; // type:func
+// src: BEHAVIOUR picks the room's speech variant (game overlay); scenario.c's refresh_spk_spm_resource_tables calls it
+lookup_scene_auxiliary_resource_index = 0x00685060; // type:func
+// src: BEHAVIOUR clears the speech work pools (game overlay); refresh_spk_spm_resource_tables calls it
+reset_scene_auxiliary_work_pools = 0x00685380; // type:func
+// src: BEHAVIOUR binds a loaded sp/spm file's tables (game overlay); refresh_spk_spm_resource_tables calls it
+bind_actor_or_common_spk_subtables = 0x00684FC0; // type:func

@@ -56,12 +56,14 @@ draw_message_screen = 0x00344C10; // type:func guess
 draw_room_parts = 0x00345390; // type:func guess
 // src: BEHAVIOUR geom.c description: which loaded effect model id is (-1: none); body searches D_00389750.ids for id
 Effect_FindModelIndex = 0x00345A60; // type:func
-func_00342740 = 0x00345AC0; // type:func
+// src: BEHAVIOUR draws an effect's model part, materials and matrix (effect_draw.c)
+Effect_Draw = 0x00345AC0; // type:func
 // src: BEHAVIOUR body: draws one queued part of an effect with its scroll, materials and matrix (review-49)
 Effect_DrawQueuedPart = 0x003463B0; // type:func
 // src: BEHAVIOUR body: draws the shadow model part under a character scaled by its shadow size (review-49)
 Character_DrawBlobShadow = 0x003466C0; // type:func
-func_003435F0 = 0x00346970; // type:func
+// src: BEHAVIOUR draws a model's shown parts or queues sorted parts (ingame.c)
+Model_DrawParts = 0x00346970; // type:func
 // src: BEHAVIOUR body: queues the parts of what a character holds for sorted drawing; called by draw_character_and_held_item
 Character_QueueHeldItemParts = 0x00347190; // type:func
 draw_sorted_part = 0x00347510; // type:func guess

@@ -54,6 +54,7 @@ SRC_PROGRAMS = {
     "engine/movies": "submain",
     "engine/sound/enemy_sound_files.c": "submain",
     "engine/drawing/ingame.c": "submain",
+    "engine/drawing/effect_draw.c": "submain",
     "engine/maths/geom.c": "submain",
     "engine/models_and_animation/chardata.c": "submain",
     "engine/models_and_animation/skel.c": "submain",

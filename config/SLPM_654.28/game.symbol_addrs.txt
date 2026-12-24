@@ -1011,7 +1011,8 @@ initialize_category_ten_work_matrix_then_service_state_one_model_update = 0x0054
 // src: COMMUNITY unverified community label (confirmed)
 bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree = 0x00541150; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-evaluate_timeline_pose_as_single_key_or_quadratic_position_and_degree_angles = 0x005412D0; // type:func
+// src: BEHAVIOUR evaluates a single-key or quadratic Bezier timeline pose and degree angles (player_29.c)
+Npc_EvalTimelinePose = 0x005412D0; // type:func
 // src: BEHAVIOUR called for move op 3 (attach) of a message's thing, with a parent thing or set and a node number; body not read
 Msg_AttachThing = 0x005417C0; // type:func guess
 // src: COMMUNITY unverified community label (high)

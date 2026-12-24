@@ -454,6 +454,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 
 | Function | What it does |
 |---|---|
+| `DeviceUpdateStatus` | Re-reads the USB device list when the count changed: asks the IOP's device searcher for the count, then for each of the 32 USB places its answer (vendor id, ... |
 | `bind_rpc_blocking` | Binds client to the IOP's RPC server id, retrying until the server is there |
 | `rpc_initialize` | Starts the network library |
 
@@ -596,8 +597,6 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `CngExitSession` | Empty function; leaving a session needs nothing in File 1 |
 | `CngExitSession_online` | Shuts the online network library down |
 | `CngNetMcsP2PPoll` | Runs the peer-to-peer session each frame: waits for the network, sets the player order, then keeps it up |
-
-Drafts that do not match the game yet: `DeviceUpdateStatus`.
 
 ### [session_getters.c](session_getters.c)
 

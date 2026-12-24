@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* FILE 2 ONLY | menus > collection > listscreen_f2.c */
 /* DEMO.BIN, File 2 only: the list screen after the Collection menu (gCollectionWork's models, gShopWork's
    counters). */
@@ -39,7 +40,8 @@ void draw_text_at_cursor(char *s);
 typedef struct {
     u16 unk0;
     u16 id;                 /* 0x2 */
-    u8 unk4[4];
+    s16 picture;            /* 0x4: its picture in D_00565FE0 */
+    u8 unk6[2];
 } ShopItem;
 
 typedef struct {
@@ -65,8 +67,8 @@ void CollectionPictures_Enter(s32 sel);
 void CollectionPreview_Enter(s32 sel);
 void func_00544650(ShopWork *w, s32 sel);
 void func_00544670(ShopWork *w, s32 sel);
-s16 CollectionFlagsA_IsSetByte(s32 kind, s32 id);
-s16 CollectionFlagsB_IsSetByte(s32 kind, s32 id);
+s8 CollectionFlagsA_IsSetByte(s32 kind, s32 id);
+s8 CollectionFlagsB_IsSetByte(s32 kind, s32 id);
 void Shop_RunState(ShopWork *w);
 void Shop_DrawScreen(void);
 void Shop_ChangeList(ShopWork *w, s32 next);
@@ -1239,6 +1241,123 @@ void Shop_DrawTabs(ShopWork *w) {
     func_0054BDB0(&gCollectionLayout[D_00568870[1][w->unk10][0]], gCollectionFonts, 1, -1);
     func_0054BDB0(&gCollectionLayout[D_00568870[1][w->unk10][1]], gCollectionFonts, 1, -1);
 }
+
+extern u16 D_00564938[];
+extern u8 D_00565FE0[];
+extern MenuText2 D_00567240;
+
+/* The shop's list drawn: the window, the tabs, the list's title, the scroll bar, the cursor, and the page's sixteen
+   entries in two rows of eight, each with its picture (blank until bought or opened), a mark when opened, its frame
+   and its number.
+   File 2 only. */
+void func_0054B2A0(ShopWork *w) {
+    MenuText2 icon;
+    MenuText2 frame;
+    MenuText2 digit;
+    MenuText2 mark;
+    MenuText2 cursor;
+    s32 k;
+    s32 row;
+    s32 bought;
+    s32 opened;
+    s32 j;
+    s32 i;
+    s32 div;
+    ShopItem *e;
+    s16 x;
+
+    func_0054BDB0(&gCollectionLayout[6], gCollectionFonts, 3, -1);
+    Shop_DrawTabs(w);
+    func_0054BDB0(&gCollectionLayout[9], gCollectionFonts, 4, -1);
+    func_0054BDB0(&gCollectionLayout[w->unk10 + 0x11], gCollectionFonts, 1, -1);
+    func_0054BDB0(&gCollectionLayout[13], gCollectionFonts, 4, -1);
+    if ((s16)w->n > 0) {
+        s32 c = (s16)w->n;
+        s32 rows = (s16)(c / 8 + !!(c % 8) - 2);
+
+        if (rows < 0) {
+            rows = 0;
+        }
+        Shop_DrawScrollBar(w, 0x25C, 0x8E, 0xC, rows, (s16)(w->top / 8), 0x60);
+    }
+    if (D_00564938[w->unk10] > 0 && !(*(s32 *)w->unk2C & 1)) {
+        cursor = gCollectionLayout[47];
+        k = w->sel - w->top;
+        if (k / 8 != 0) {
+            cursor.y += 0x48;
+        }
+        cursor.x += (s16)(k % 8 * 0x48);
+        func_0054BDB0(&cursor, gCollectionFonts, 1, -1);
+    }
+    icon = D_00567240;
+    frame = gCollectionLayout[43];
+    digit = gCollectionLayout[44];
+    mark = gCollectionLayout[45];
+    i = w->top;
+    e = (ShopItem *)w->unkA4;
+    e += i;
+    for (row = 0; row < 16; row++, i++, e++) {
+        if (!(i < w->n)) {
+            break;
+        }
+        if (row == 8) {
+            icon = D_00567240;
+            icon.y += 0x48;
+            frame = gCollectionLayout[43];
+            frame.y += 0x48;
+            digit = gCollectionLayout[44];
+            digit.y += 0x48;
+            mark = gCollectionLayout[45];
+            mark.y += 0x48;
+        }
+        bought = CollectionFlagsA_IsSetByte(w->unk10, e->id);
+        opened = CollectionFlagsB_IsSetByte(w->unk10, e->id);
+        if (opened != 0 || bought != 0) {
+            icon.id = e->picture;
+            switch (w->unk10) {
+            case 0:
+                icon.id += 1;
+                break;
+            case 1:
+                icon.id += 0x92;
+                break;
+            case 2:
+                icon.id += 0xDA;
+                break;
+            case 3:
+                icon.id += 0x16C;
+                break;
+            case 4:
+                icon.id += 0x17A;
+                break;
+            }
+            func_0054BDB0(&icon, D_00565FE0, 1, -1);
+        } else {
+            icon.id = 0;
+            func_0054BDB0(&icon, D_00565FE0, 1, -1);
+        }
+        icon.x += 0x48;
+        if (opened != 0) {
+            func_0054BDB0(&mark, gCollectionFonts, 1, -1);
+        }
+        mark.x += 0x48;
+        func_0054BDB0(&frame, gCollectionFonts, 1, -1);
+        frame.x += 0x48;
+        k = i + 1;          /* match: the cursor's offset variable holds the entry's number */
+        if (k >= 999) {
+            k = 999;
+        }
+        x = digit.x;
+        for (div = 100, j = 0; j < 3; j++) {
+            digit.id = k / div % 10 + 0x24;
+            func_0054BDB0(&digit, gCollectionFonts, 1, -1);
+            div /= 10;
+            digit.x += 8;
+        }
+        digit.x = x + 0x48;
+    }
+}
+
 
 /* The buying window: the yes/no question over the picked entry, its two lines and the cost (state 2),
    and the not-enough-points notice (unk84). */

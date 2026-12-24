@@ -297,7 +297,7 @@ void PatchInitCS(void) {
 }
 #pragma pop
 
-#ifdef NON_MATCHING   /* not matching: register use or instruction order differ; same calls, offsets and constants */
+#ifndef VERSION_F2
 /* Clears the game state and sets the starting flags of a new game.
    File 1 only. */
 void init_new_game_state(void) {
@@ -311,7 +311,10 @@ void init_new_game_state(void) {
     gSystemSave.unk4078 |= 1;
     gSystemSave.unk2394 |= 1;
     gSystemSave.unk23 |= 3;
-    for (i = 0; (bit = D_002167D0[i]) != -1; i++) {
+    /* match: the test reads the bit as an int (the cast) and the body reads it again; with `(bit = D[i]) != -1` the
+       table and the bit swap registers, and without the cast the body's read is sign-extended again */
+    for (i = 0; (s32)D_002167D0[i] != -1; i++) {
+        bit = D_002167D0[i];
         gSystemSave.unlocked[bit >> 5] |= 1 << (bit & 0x1F);
     }
     for (n = 0; (slot = D_00239F58[n]) != 0xFF; n++) {

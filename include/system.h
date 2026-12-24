@@ -9,7 +9,7 @@
 #ifdef PLATFORM_PC
 #define SYNC_EI()
 #else
-#define SYNC_EI() asm("sync"); asm("ei")
+#define SYNC_EI() __asm__ volatile("sync.l; ei")
 #endif
 
 /* A linear heap: allocations come off the bottom or the top and are never freed one by one. */

@@ -266,21 +266,23 @@ typedef struct {
     s32 model;
     s32 unk18[3];
     s32 motion;
-    s32 unk28[3];
+    s32 unk28[2];       /* 0x30 bytes: the size its loader copies */
 } NbdHeadShort;
 
-/* Loads the NBD bundle NAME.NBD (from the room archive with flag 0x10000, else from COMMON\ in ROMDATA.AFS), or with
-   no name the bundle of entry id, then takes in its textures and model. */
-/* 107 differ: the original keeps name in a0 and places the indexed branch right after the name test
-   Both games. */
-#ifdef NON_MATCHING
+#pragma push
+#pragma optimization_level 4 /* match: level 4 (level 3 keeps the header's addresses in registers) */
 // src: PAL-SERVER 0x001A1750 GUESS (confidence: medium)
+/* Loads the NBD bundle NAME.NBD (from the room archive with flag 0x10000, else from COMMON\ in ROMDATA.AFS), or with
+   no name the bundle of entry id, then takes in its textures and model.
+   match: the no-name path ends in a goto over the named path. The original's id test jumps straight to the named
+   path and its no-name path jumps over it; with the two paths as if/else the name is tested a second time.
+   Both games. */
 void load_nbd_bundle_by_name(const char *name, Slot1468 *m, s32 id, u32 flags) {
-    char path[256];
     NbdHeadShort hdr;
+    char path[256];
     u8 *buf;
-    u8 *p;
     u8 *out;
+    u8 *p;
     char *s;
     s32 size;
     s32 n;
@@ -292,15 +294,17 @@ void load_nbd_bundle_by_name(const char *name, Slot1468 *m, s32 id, u32 flags) {
         if (id == -1) {
             return;
         }
-    }
-    if (name == NULL) {
+    } else {
         n = id;
         id = get_current_asset_registry_key();
         if (id == -1) {
             return;
         }
         s = build_texture_file_name(id, n, 0, 0);
-        if (s == NULL || strlen(s) == 0) {
+        if (s == NULL) {
+            return;
+        }
+        if (strlen(s) == 0) {
             return;
         }
         s = strrchr(s, '\\');
@@ -317,32 +321,33 @@ void load_nbd_bundle_by_name(const char *name, Slot1468 *m, s32 id, u32 flags) {
         if (read_room_file(path, buf) <= 0) {
             return;
         }
-    } else {
-        if (flags & 0x10000) {
-            sprintf(path, gNbdNameFmt, name, name);
-            n = read_room_file(path, buf);
-        } else {
-            sprintf(path, gNbdPathFmt, gCommonFolder, name);
-            n = read_default_archive_member(path, buf);
-        }
-        if (n <= 0) {
-            return;
-        }
+        goto loaded;
     }
+    if (flags & 0x10000) {
+        sprintf(path, gNbdNameFmt, name);
+        n = read_room_file(path, buf);
+    } else {
+        sprintf(path, gNbdPathFmt, gCommonFolder, name);
+        n = read_default_archive_member(path, buf);
+    }
+    if (n <= 0) {
+        return;
+    }
+loaded:
     memcpy(&hdr, buf, 0x30);
     set_current_asset_registry_key(id);
+    ntex = hdr.ntex;
     if (hdr.tex == 0) {
         return;
     }
     p = buf + hdr.tex;
-    out = gOptionsWorkMemory[0] + 0x180000;
-    ntex = hdr.ntex;
+    out = (u8 *)((u32)gOptionsWorkMemory[0] + 0x180000);
     for (i = 0; i < ntex; i++) {
         size = *(s32 *)p;
         lz_decompress_halfwords(p + 4, out);
         register_texture_bytes((u32)out, id);
         id++;
-        p = p + 4 + size;
+        p = (u8 *)((u32)(p + 4) + size);
     }
     flCompact();
     if (hdr.model != 0 && hdr.motion != 0) {
@@ -350,7 +355,7 @@ void load_nbd_bundle_by_name(const char *name, Slot1468 *m, s32 id, u32 flags) {
         flCompact();
     }
 }
-#endif
+#pragma pop
 
 /* The head of a COMMON\\*.NBD picture bundle. */
 typedef struct {

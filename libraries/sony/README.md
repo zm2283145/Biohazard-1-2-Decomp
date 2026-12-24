@@ -20,7 +20,7 @@ Built into the main executable, NETWK.BIN, NETHTTP.BIN, NETDNAS.BIN, the disc ch
 | [libipu/](libipu) | The image processing unit | 7 |
 | [libkernl/](libkernl) | The PlayStation 2 kernel: threads, interrupts, modules, files | 301 |
 | [libmc/](libmc) | Memory cards | 10 |
-| [libmc2/](libmc2) | Memory cards, the second library, with its file system | 160 |
+| [libmc2/](libmc2) | Memory cards, the second library, with its file system | 161 |
 | [libmpeg/](libmpeg) | Sony's MPEG video | 132 |
 | [libnetcnfif/](libnetcnfif) |  | 38 |
 | [libpad2/](libpad2) | Controllers, the second library | 12 |

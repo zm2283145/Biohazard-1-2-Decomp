@@ -57,7 +57,7 @@ void CollectionPreview_Leave(void *w);
 void CollectionPictures_Leave();
 extern char D_0056BC80[];       /* a file name made from an entry's */
 u32 *append_gs_image_upload_dma_packet();
-void func_00546870(u32 *p, void *arg);
+u32 *func_00546870(u32 *p, u32 color);
 void Shop_ReadPickedEntry(ShopWork *l);
 extern u32 flPs2VIF1Control[];
 s32 flPS2DmaAddQueue(u32 entry, void *q);
@@ -1390,6 +1390,106 @@ u32 *CollectionPicture_AddPixelsPacket(u32 *p) {
                          gCollectionWork->h[gCollectionWork->unk54]);
 }
 
+extern s32 D_00281DB4[];
+extern s32 D_00281DBC[];
+extern s32 D_00281DC0[];
+
+/* Writes the picture's draw packet at p: the texture set-up and one textured sprite of the picture, scaled to the
+   screen width, placed from the picture's own x and y and sized by its zoom, in the given colour. Returns the end of
+   the packet.
+   File 2 only. */
+u32 *func_00546870(u32 *p, u32 color) {
+    s32 y0;
+    s32 widthBits;
+    s32 n;
+    f32 scale;
+    s32 offY;
+    s32 x;
+    s32 y;
+    s32 oddHeight;
+    s32 x1;
+    u32 height;
+    s32 y1;
+    s32 offX;
+    u32 w;
+    s32 x0;
+    u32 width;
+    s32 odd;
+    u32 h;
+    s32 heightBits;
+
+    scale = (f32)D_00281DBC[0] / 640.0f;
+    x = ((0x1000 - D_00281DBC[0]) / 2) << 4;
+    y = ((0x1000 - D_00281DC0[0]) / 2) << 4;
+    w = gCollectionWork->w[gCollectionWork->unk54];
+    h = gCollectionWork->h[gCollectionWork->unk54];
+    widthBits = 0;
+    odd = 0;
+    for (n = w; n >= 2; widthBits++) {
+        if (odd == 0) {
+            odd = n % 2;
+        }
+        n /= 2;
+    }
+    n = h;
+    if (odd != 0) {
+        widthBits++;
+    }
+    heightBits = 0;
+    oddHeight = 0;
+    for (; n >= 2; heightBits++) {
+        if (oddHeight == 0) {
+            oddHeight = n % 2;
+        }
+        n /= 2;
+    }
+    if (oddHeight != 0) {
+        heightBits++;
+    }
+    offY = (u32)gCollectionWork->y << 4;
+    height = (u32)(0.9f * ((f32)h * gCollectionWork->shown)) << 4;
+    offX = (s32)((f32)(s32)((u32)gCollectionWork->x << 4) * scale);
+    width = (u32)((f32)w * gCollectionWork->shown) << 4;
+    width = width * scale;
+    if (D_00281DB4[0] == 0) {
+        offY >>= 1;
+        height >>= 1;
+    }
+    x0 = x + offX;
+    y0 = y + offY;
+    x1 = x0 + width;
+    y1 = y0 + height;
+    p[0] = 0x10000008;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0x51000008;
+    ((u64 *)p)[2] = 3 | ((u64)0x10000000 << 32);
+    ((u64 *)p)[3] = 0xE;
+    ((u64 *)p)[4] = 0;
+    ((u64 *)p)[5] = 0x3F;
+    ((u64 *)p)[6] = (u64)(u32)gCollectionWork->unk221C | ((u64)(w >> 6) << 14) | 0x1300000 |
+                    ((u64)(u32)widthBits << 26) |
+                    ((u64)(u32)heightBits << 30) | ((u64)4 << 32) | ((u64)(u32)gCollectionWork->unk2220 << 37) |
+                    ((u64)0x20000000 << 32);
+    ((u64 *)p)[7] = 6;
+    ((u64 *)p)[8] = 0x60;
+    ((u64 *)p)[9] = 0x14;
+    ((u64 *)p)[10] = 0x8001 | ((u64)0x64000000 << 32);
+    ((u64 *)p)[11] = 0x535310;
+    ((u64 *)p)[12] = 0x156;
+    ((u64 *)p)[13] = color;
+    ((u64 *)p)[14] = 0;
+    ((u64 *)p)[15] = ((s64)x0 | ((s64)y0 << 16)) | ((u64)0xFFFFFFF0 << 32);
+    ((u64 *)p)[16] = (u64)((w << 4) - 8) | ((u64)((h << 4) - 8) << 16);
+    ((u64 *)p)[17] = ((s64)x1 | ((s64)y1 << 16)) | ((u64)0xFFFFFFF0 << 32);
+    p[36] = 0xF0000000;
+    p[37] = 0;
+    p[38] = 0;
+    p[39] = 0;
+    return p + 40;
+}
+
+
 /* Builds both draw packets for the loaded picture.
    File 2 only. */
 void CollectionPicture_BuildPackets(void) {
@@ -1431,6 +1531,6 @@ void CollectionPicture_BuildPackets(void) {
 /* Sets the tint colour of the picture in both of its draw packets.
    File 2 only. */
 void CollectionPicture_SetTint(u32 color) {
-    func_00546870(gCollectionWork->unk2234[0], (void *)color);
-    func_00546870(gCollectionWork->unk2234[1], (void *)color);
+    func_00546870(gCollectionWork->unk2234[0], color);
+    func_00546870(gCollectionWork->unk2234[1], color);
 }

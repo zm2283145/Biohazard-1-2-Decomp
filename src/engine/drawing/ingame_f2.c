@@ -35,7 +35,7 @@ typedef struct {
 f32 flConvertStoR(u32 angle);
 f32 flSin(f32 x);
 f32 flCos(f32 x);
-void func_00342740(void *arg);
+void Effect_Draw(void *arg);
 extern f32 D_00249150;
 extern f32 D_00249134;
 extern u8 D_0023BCC0;
@@ -76,7 +76,7 @@ void draw_brightness_overlay(void);
 void Backdrop_DrawBarsAndFade(void);
 void select_top_two_eligible_lights(f32 *p, s32 group);
 void func_68FD80(void *obj);
-void func_003435F0(void *obj, u8 *shown, MotionEntry *anim, void (*extra)(void *, s32), u32 color);
+void Model_DrawParts(void *obj, u8 *shown, MotionEntry *anim, void (*extra)(void *, s32), u32 color);
 void func_68F0A0(void);
 void draw_actor_node_axes(void *obj);
 void func_674430(Enemy *obj, u16 i, MotionEntry *anim);
@@ -127,10 +127,10 @@ void func_00343310(s32 rx, s32 ry, s32 rz, f32 *m) {
     flmatSetXYZ33(m, x, y, flConvertStoR((u16)rz));
 }
 
-/* Render callback: runs func_00342740 on the callback's argument.
+/* Render callback: runs Effect_Draw on the callback's argument.
    File 2 only. */
 void func_003466B0(DrawCb *cb) {
-    func_00342740(cb->arg);
+    Effect_Draw(cb->arg);
 }
 
 void func_00344CB0(void) {
@@ -240,7 +240,7 @@ void func_00345030(void *obj) {
             anim = &D_003559A0[o->character];
         }
         func_68FD80(o);
-        func_003435F0(o, o->unkF4, anim, NULL, o->fadeColor);
+        Model_DrawParts(o, o->unkF4, anim, NULL, o->fadeColor);
         func_68F0A0();
         break;
     case 1:
@@ -249,7 +249,7 @@ void func_00345030(void *obj) {
         if (o->form == 1) {
             anim = &D_00356BA0[o->npcModel];
         }
-        func_003435F0(o, o->unkF4, anim, NULL, -1);
+        Model_DrawParts(o, o->unkF4, anim, NULL, -1);
         break;
     case 2:
         flmatGetTrans(m, (void *)o->model->unk828);
@@ -269,16 +269,16 @@ void func_00345030(void *obj) {
             break;
         case 0x12:
             func_65B660(o);
-            func_003435F0(o, o->unkF4, anim, NULL, OBJ_COLOR((Enemy *)o));
+            Model_DrawParts(o, o->unkF4, anim, NULL, OBJ_COLOR((Enemy *)o));
             break;
         case 0x16:
-            func_003435F0(o, o->unkF4, anim, (void (*)(void *, s32))D_5F1900, OBJ_COLOR((Enemy *)o));
+            Model_DrawParts(o, o->unkF4, anim, (void (*)(void *, s32))D_5F1900, OBJ_COLOR((Enemy *)o));
             break;
         case 0x25:
             func_674840((Enemy *)o, ((Enemy *)o)->def, tbl);
             break;
         default:
-            func_003435F0(o, o->unkF4, anim, NULL, OBJ_COLOR((Enemy *)o));
+            Model_DrawParts(o, o->unkF4, anim, NULL, OBJ_COLOR((Enemy *)o));
             break;
         }
         break;

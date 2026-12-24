@@ -52,7 +52,7 @@ int SFX_GetOutBufSize(SfxHn *hn, int *width, int *height) {
 /* One of the handle's four conversion tables. */
 // src: DW4 src/cri/sfx.c SFX_GetCnvTable
 int SFX_GetCnvTable(SfxHn *hn, int index) {
-    return hn->tbl[index];
+    return (int)hn->tbl[index];
 }
 
 /* Sets the scale of the depth values put out. */

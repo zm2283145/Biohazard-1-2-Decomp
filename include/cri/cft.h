@@ -47,7 +47,7 @@ typedef struct CftYccPln {
 
 /* The picture an SFX conversion writes: its buffer, size and line stride. */
 typedef struct CftOutPic {
-    void *addr;       /* 0x00 */
+    char *addr;       /* 0x00: a char pointer, as the planes are (the converters store it before reading them) */
     int width;        /* 0x04 */
     int height;       /* 0x08 */
     int stride;       /* 0x0C */

@@ -6,6 +6,7 @@
 #include "options.h"
 #include "game.h"
 #include "model.h"
+#include "scene.h"
 #include "vu0.h"
 #include "collection.h"
 
@@ -395,6 +396,8 @@ s32 load_motion_file(void);
 /* Starts the viewer: all 1 only resets it; else its choices, models (gCharacterModelSlots), characters
    (gPlayers) and the first file.
    File 2 only. */
+void func_00549650(void);
+
 void func_00547C50(s32 all) {
     s32 i;
     DrawObjFull *o;
@@ -447,6 +450,100 @@ void func_00547C50(s32 all) {
         }
     }
 }
+
+extern u8 D_003062B0[];
+extern u8 D_003062A4[];
+
+/* Sets up the viewer's lights: the second light set, fog and colours, light mode 2.
+   File 2 only. */
+void func_00549650(void) {
+    D_00305FA0.b[0].w[7] = 0;
+    D_00305FA0.b[0].w[6] = 0;
+    D_00305FA0.b[0].w[3] = 0.5f;
+    D_00305FA0.b[0].w[2] = 0.5f;
+    D_00305FA0.b[0].w[1] = 0.5f;
+    D_00305FA0.b[0].w[5] = 0;
+    D_00305FA0.b[0].w[13] = 0;
+    D_00305FA0.b[0].w[14] = 0;
+    D_00305FA0.b[0].w[15] = -1.0f;
+    D_00305FA0.b[0].w[0] = 0;
+    D_00305FA0.b[1].w[16] = 425;
+    D_00305FA0.b[1].w[17] = 560.0f;
+    D_00305FA0.b[1].w[18] = 250.0f;
+    D_00305FA0.b[2].w[16] = -575;
+    D_00305FA0.b[2].w[17] = -340.0f;
+    D_00305FA0.b[2].w[18] = -250.0f;
+    D_00305FA0.enable[3] = 1;
+    D_00305FA0.b[1].w[11] = 0;
+    D_00305FA0.b[1].w[10] = 0;
+    D_00305FA0.b[1].w[9] = 0;
+    D_00305FA0.b[1].w[3] = 0.5f;
+    D_00305FA0.b[1].w[2] = 0.5f;
+    D_00305FA0.b[1].w[1] = 0.5f;
+    D_00305FA0.b[1].w[7] = 0;
+    D_00305FA0.b[1].w[6] = 0;
+    D_00305FA0.b[1].w[5] = 0;
+    D_00305FA0.b[1].w[13] = 0;
+    D_00305FA0.b[1].w[14] = 0;
+    D_00305FA0.b[1].w[15] = -1.0f;
+    D_00305FA0.b[2].w[15] = -1.0f;
+    D_00305FA0.b[1].w[0] = 0;
+    D_00305FA0.a[1].w[19] = 0;
+    D_00305FA0.a[1].w[21] = 0;
+    D_00305FA0.b[2].w[11] = 0;
+    D_00305FA0.b[2].w[10] = 0;
+    D_00305FA0.b[2].w[9] = 0;
+    D_00305FA0.b[2].w[7] = 0;
+    D_00305FA0.b[2].w[6] = 0;
+    D_00305FA0.b[2].w[5] = 0;
+    D_00305FA0.b[2].w[13] = 0;
+    D_00305FA0.b[2].w[14] = 0;
+    D_00305FA0.b[2].w[0] = 0;
+    D_00305FA0.b[2].w[19] = 0;
+    D_00305FA0.b[2].w[21] = 0;
+    D_00305FA0.enable[5] = 2;
+    D_00305FA0.enable[4] = 2;
+    D_00305FA0.b[0].w[11] = 0.1f;
+    D_00305FA0.b[0].w[10] = 0.1f;
+    D_00305FA0.b[0].w[9] = 0.1f;
+    D_00305FA0.b[1].w[20] = 0.001f;
+    D_00305FA0.b[2].w[20] = 0.001f;
+    D_00305FA0.b[2].w[3] = 0.3f;
+    D_00305FA0.b[2].w[2] = 0.3f;
+    D_00305FA0.b[2].w[1] = 0.3f;
+    flSetRenderState(0xE, 0xFF808080);
+    D_00305FA0.fogColor[0] = 0;
+    D_00305FA0.unk31D = -1;
+    D_00305FA0.fogNear = 100.0f;
+    D_00305FA0.fogFar = 4300;
+    D_00305FA0.fogColor[1] = 0;
+    D_00305FA0.fogColor[2] = 0;
+    D_00305FA0.ambient[0] = 7;
+    D_00305FA0.ambient[1] = 0xA;
+    D_00305FA0.ambient[2] = 0x14;
+    D_00305FA0.ambient[3] = 0x80;
+    D_00305FA0.color1[0] = 0xFF;
+    D_00305FA0.color1[1] = 0xFF;
+    D_00305FA0.color1[2] = 0xFF;
+    D_00305FA0.color1[3] = 0xFF;
+    D_00305FA0.color2[3] = 0xFF;
+    D_00305FA0.color2[0] = 0x80;
+    D_00305FA0.color2[1] = 0x80;
+    D_00305FA0.color2[2] = 0x80;
+    memset(&D_00305FA0.offset1, 0, sizeof(D_00305FA0.offset1));
+    memset(&D_00305FA0.offset2, 0, sizeof(D_00305FA0.offset2));
+    memset(D_003062B0, 0, 0xC);
+    memset(D_003062A4, 0, 0xC);
+    memset(&D_00305FA0.offset0, 0, sizeof(D_00305FA0.offset0));
+    D_00305FA0.unk328 = 0;
+    D_00305FA0.unk31E = -1;
+    D_00305FA0.mode = 2;
+    D_00305FA0.unk32C = 1;
+    D_00305FA0.unk324 = 0;
+    D_00305FA0.unk320 = 0;
+    D_00305FA0.flags = 0;
+}
+
 
 /* Sets up the Collection viewer's characters (gCollectionWork's objs): all of them, or only the first
    (the rest hidden), standing at their places of row unk3E - 1 (D_00568730's x, D_005687A0's z).
@@ -887,7 +984,7 @@ ViewSize D_005674C0[210] = {
 };
 void set_current_asset_registry_key(s32 id);
 void func_001AA1F0(s32 file, DrawObjFull *o);
-void func_00549290(s32 d, DrawObjFull *o);
+void Viewer_StepMotion(s32 d, DrawObjFull *o);
 
 /* Gives a viewer character the picked model (unkA9: its costume and file, 0xFF the kind's own), its
    size, slot and render states, then its first motion; -1 for the kinds with unkD2 set.
@@ -952,7 +1049,7 @@ s32 func_00548370(DrawObjFull *o) {
     }
     o->unkF4[1] = 0;
     gCollectionWork->unkE0 = gCollectionWork->unkD2 == 6 ? 1 : 0x65;
-    func_00549290(-1, o);
+    Viewer_StepMotion(-1, o);
     return 0;
 }
 
@@ -1231,35 +1328,33 @@ void lift_viewer_root(DrawObjFull *o) {
     a->root->delta.y = v;
 }
 
-/* A motion set: byte 1 its layers; at 0xFA4 each motion's first track (bit 15 apart). Whether any
-   of the layers has a track for motion.
-   File 2 only. */
-static inline s32 HasTracks(u8 *set, s32 motion) {
-    s16 all = 0;
-    s16 i;
+typedef struct {
+    u8 base;
+    u8 per;
+    u8 mode;
+    u8 loaded;
+    u16 anims[2000];
+    u16 index[2000];
+} ViewerMotionSet;
 
-    for (i = 0; i < set[1]; i++) {
-        all |= *(s16 *)(set + ((*(u16 *)(set + motion * 2 + 0xFA4) & 0x7FFF) + i) * 2 + 4);
-    }
-    return all != 0;
-}
-
-/* Steps the viewer's motion by d (100 steps become one) to the next one o has; past either end
+/* Steps the viewer's motion by d (100 steps become one) to the next one o has tracks for; past either end
    twice, the motion is cleared.
    File 2 only. */
-#ifdef NON_MATCHING   /* the original keeps the loop's constants (100, -100, 1999) in registers */
-void func_00549290(s32 d, DrawObjFull *o) {
-    u8 *set = o->motions[0];
-    u8 ends = 0;
+void Viewer_StepMotion(s32 d, DrawObjFull *o) {
+    s16 all;
     s16 i;
+    s32 k;
+    ViewerMotionSet *set = o->motions[0];
+    u8 ends;
+    s16 *m;
 
     switch (gCollectionWork->unkD2) {
     case 0:
     case 3:
     case 1:
-        ends = 0;
     case 4:
-        for (;;) {
+        ends = 0;
+        do {
             gCollectionWork->unkE0 += (s16)d;
             if (d == 100 || d == -100) {
                 d /= 100;
@@ -1274,27 +1369,32 @@ void func_00549290(s32 d, DrawObjFull *o) {
                 d = 1;
                 ends++;
             }
-            if (ends < 2) {
-                if (!HasTracks(set, gCollectionWork->unkE0)) {
-                    continue;
-                }
-                start_track_motions(o, gCollectionWork->unkE0, 0.0f, 0.0f);
-                set_motion_tracks_to_loop(o);
-            } else {
-                clear_motion_links_over_node_tree(((ObjAnim *)((u8 *)o->model + 0x820))->anim);
-                o->unk4E4[0] = 0;
-                o->unk4E4[1] = 0;
-                o->unk4E4[2] = 0;
-                for (i = 0; i < 12; i++) {
-                    memset((u8 *)o + i * 0x20 + 0x1E4, 0, 0x20);
-                }
+            if (ends >= 2) {
+                goto clear;
             }
-            break;
-        }
+            /* the motion has tracks when any of its layers has an anim (bit 15 of an index entry is a flag) */
+            m = &gCollectionWork->unkE0;
+            all = 0;
+            for (i = 0; i < set->per; i++) {
+                k = set->index[*m] & 0x7FFF;
+                all |= (s16)set->anims[k + i];
+            }
+        } while (!all);
+        start_track_motions(o, *m, 0.0f, 0.0f);
+        set_motion_tracks_to_loop(o);
         break;
     }
+    return;
+clear:
+    clear_motion_links_over_node_tree(((ObjAnim *)((u8 *)o->model + 0x820))->anim);
+    o->unk4E4[0] = 0;
+    o->unk4E4[1] = 0;
+    o->unk4E4[2] = 0;
+    for (i = 0; i < 12; i++) {
+        memset((u8 *)o + i * 0x20 + 0x1E4, 0, 0x20);
+    }
 }
-#endif
+
 
 /* Puts the viewer's eye dist away from D_00568730 (level with it) and points the camera
    (gCameraPos, gCameraTarget) from there.

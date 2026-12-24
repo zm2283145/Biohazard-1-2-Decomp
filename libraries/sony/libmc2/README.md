@@ -75,7 +75,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [libmc2_00181B18_f2.c](libmc2_00181B18_f2.c) | File 2 only | `func_00181B18` |
 | [libmc2_00187F80_f2.c](libmc2_00187F80_f2.c) | File 2 only | `func_00187F80` |
 | [libmc2_00188138_f2.c](libmc2_00188138_f2.c) | File 2 only | `func_00188138` |
-| [libmc2_own_f2.c](libmc2_own_f2.c) | File 2 only | `sceMc2CheckAsync`, `func_00181E00`, `func_00187838`, `func_00187860`, `func_001886C0` and 45 more |
+| [libmc2_own_f2.c](libmc2_own_f2.c) | File 2 only | `sceMc2CheckAsync`, `func_00181E00`, `func_00187838`, `func_00187860`, `func_001886C0` and 46 more |
 | [mc2fat_f2.c](mc2fat_f2.c) | File 2 only | `_sceMcFatGetNextClust` |
 | [run6_donor_mc2fat_f1.c](run6_donor_mc2fat_f1.c) | File 1 only | `bcd_to_int`, `_sceMcFatGetFreeClust`, `_sceMcFatGetFreeClustSize`, `_make_path`, `_sceMcFatFormat` and 2 more |
 | [run6_lib_mc2_f2.c](run6_lib_mc2_f2.c) | File 2 only | `func_00180848`, `sceMc2End`, `sceMc2CreateSocket`, `sceMc2DeleteSocket`, `sceMc2SearchSocket` and 11 more |

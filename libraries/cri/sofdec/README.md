@@ -97,7 +97,7 @@ Built into the main executable, NETHTTP.BIN. A file whose name ends in `_f1` or 
 | [SFTIM_InitTtu_f2.c](SFTIM_InitTtu_f2.c) | File 2 only | `SFTIM_InitTtu` |
 | [SUD_Init_f2.c](SUD_Init_f2.c) | File 2 only | `SUD_Init` |
 | [adx_rnaa_3.c](adx_rnaa_3.c) | Both games | `CFT_Ycc420plnToYcc422pix2UserTable` |
-| [cft.c](cft.c) | Both games | `CFT_Init`, `CFT_Finish`, `CFT_GetVersionStr`, `CFT_SetMaxAlpha`, `CFT_GetMaxAlpha` and 18 more |
+| [cft.c](cft.c) | Both games | `CFT_Init`, `CFT_Finish`, `CFT_GetVersionStr`, `CFT_SetMaxAlpha`, `CFT_GetMaxAlpha` and 20 more |
 | [cft_f2.c](cft_f2.c) | File 2 only | `CFT_GetVersionStr`, `CFT_GetMaxAlpha` |
 | [cri_msg_tables_f1.c](cri_msg_tables_f1.c) | File 1 only |  |
 | [cri_msg_tables_f2.c](cri_msg_tables_f2.c) | File 2 only |  |
@@ -559,11 +559,11 @@ Built into the main executable, NETHTTP.BIN. A file whose name ends in `_f1` or 
 | [sfxcnv_convert.c](sfxcnv_convert.c) | Both games | `SFX_CnvFrmYUV420FromDivField` |
 | [sfxcnv_scan.c](sfxcnv_scan.c) | Both games | `sfxcnv_MakeAlpLumiTbl`, `sfxcnv_MakeAlp3Tbl` |
 | [sfxcnv_scan2.c](sfxcnv_scan2.c) | Both games | `sfxcnv_MakeTable`, `sfxcnv_IsNeedUpdateTbl`, `sfxcnv_MakeZ16Tbl`, `sfxcnv_MakeZ32Tbl`, `sfxcnv_IsCnvUpHalf` |
-| [sfxcnv_scan3.c](sfxcnv_scan3.c) | Both games | `sfxcnv_CnvFrmArgb8888mbToArgb8888`, `sfxcnv_CnvFrmArgb8888mbToArgb8888mb`, `sfxcnv_CnvFrmARGB8888`, `sfxcnv_CnvFrmYUV422`, `sfxcnv_CnvFrmRGB888` and 14 more |
+| [sfxcnv_scan3.c](sfxcnv_scan3.c) | Both games | `sfxcnv_CnvFrmArgb8888mbToArgb8888`, `sfxcnv_CnvFrmArgb8888mbToArgb8888mb`, `sfxcnv_CnvFrmARGB8888`, `sfxcnv_CnvFrmYUV422`, `sfxcnv_CnvFrmRGB888` and 15 more |
 | [sfxz.c](sfxz.c) | Both games | `SFXZ_Create`, `SFXZ_Destroy`, `SFXZ_SetTagInf`, `sfxzmv_SetTagGrp`, `SFXZ_GetTagInf` and 16 more |
 | [sfxz_f2.c](sfxz_f2.c) | File 2 only |  |
 | [sfxz_scan.c](sfxz_scan.c) | Both games | `sfxzmv_InitLibWork`, `sfxcnv_CnvFrmZcmn`, `sfxcnv_CnvFrmYcc420plnToZ`, `sfxcnv_CnvFrmArgb8888mbToZ` |
-| [sfxz_scan2.c](sfxz_scan2.c) | Both games | `SFXZ_GetZfrmRange` |
+| [sfxz_scan2.c](sfxz_scan2.c) | Both games | `SFXZ_GetZfrmRange`, `sfxzmv_GetZfrmInf` |
 | [sfxz_scan3.c](sfxz_scan3.c) | Both games | `SFX_CnvFrmZ16`, `SFX_CnvFrmZ24`, `SFX_CnvFrmZ32` |
 | [sfxz_scan4.c](sfxz_scan4.c) | Both games | `sfxzmv_InitHn` |
 | [sfxzmv_InitLibWork_f1.c](sfxzmv_InitLibWork_f1.c) | File 1 only | `sfxzmv_InitLibWork` |

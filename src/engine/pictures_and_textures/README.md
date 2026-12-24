@@ -80,8 +80,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `peek_movie_ipu_byte` | Peeks the next byte of the IPU's input (an FDEC of no bits), then takes its eight bits off (File 1 only) |
 | `store_decoded_picture_in_texture` | Writes the decoded picture to the movie's texture, then flips the flag the next picture waits on |
 
-Drafts that do not match the game yet: `load_effect_movie`.
-
 ### [packet_tim2.c](packet_tim2.c)
 
 | Function | What it does |

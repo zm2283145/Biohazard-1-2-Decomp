@@ -56,25 +56,6 @@ s32 verify_and_restore_save_sections(void *arg0) {
     return 0;
 }
 
-/* Appends the top n (at most 4) bytes of v to the sound driver's send buffer; -1 when it won't fit.
-   File 2 only. */
-s32 sound_driver_buffer_append(u32 v, s32 n) {
-    s32 sh;
-
-    if (n > 4) {
-        return -1;
-    }
-    if (sbuff_idx[0] + n >= 0x200) {
-        return -1;
-    }
-    for (sh = 24; n > 0; sh -= 8, n--) {
-        sbuff[sbuff_idx[0]] = v >> sh;
-        sbuff_idx[0]++;
-    }
-    sbuff[sbuff_idx[0]] = 0xFF;
-    return 0;
-}
-
 /* Sets bit n of a bit array.
    File 2 only. */
 static void set_bit_in_array(u32 *bits, s32 n) {

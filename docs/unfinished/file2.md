@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-995 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+963 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -478,8 +478,7 @@ The partners the computer plays offline: choosing a goal, walking, fighting, usi
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `select_position_node_query_mode` | `single` 007EDC40 | 80 | [draft](../../src/game/partner_ai/places_and_zones.c#L619) | Its name says: select position node query mode |
-| `choose_weighted_admitted_room_node` | `single` 007D6410 | 181 | [draft](../../src/game/partner_ai/places_and_zones.c#L152) | A place of room `room` to go to (not `not`; with check 1 only ones find\_single\_cross\_room\_link\_by\_triplet allows) that the partner can reach, picked at random by the places' weights; -1 none |
+| `select_position_node_query_mode` | `single` 007EDC40 | 80 | [draft](../../src/game/partner_ai/places_and_zones.c#L621) | Its name says: select position node query mode |
 | `combine_char_specific_items` | `single` 007E55A0 | 304 | [draft](../../src/game/partner_ai/using_items.c#L207) | The partner combines items its character knows how to: character 3's 0x195 (with D\_0083A248's, some only hurt or ...), character 4's 0x19A and pairs Item\_GetCombineKind rates, character 7's 0x12C ... |
 
 ## Game: player
@@ -771,7 +770,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `Char_TiltToGround` | `game` 00639500 | 309 | [draft](../../src/game/player/player.c#L2235) | Tilts o to the ground under it (when 0x548 bit 0 is on; players and NPCs start it when 0xBA0 bit 3 is set): three floor heights around it give the slope, and the matrix is blended toward it by unkB90 ... |
 | `func_00703EF0` | `game` 00703EF0 | 310 | [player_26_f2.c](../../src/game/player/player_26_f2.c) | Calls Enemy\_FindFirstPlayerInPlay, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks, func\_00708360 |
 | `func_00600A70` | `game` 00600A70 | 313 | [commands_f2.c](../../src/game/player/commands/commands_f2.c) | Called by Npc67\_EndRoute, Npc65\_EndRoute, func\_006A09D0. Calls resolve\_interaction\_pose\_through\_two\_id\_banks\_candidate, queue\_actor\_control\_publication\_mode\_candidate, Npc\_SetState |
-| `evaluate_timeline_pose_as_single_key_or_quadratic_position_and_degree_angles` | `game` 005444A0 | 316 | [player_29.c](../../src/game/player/player_29.c) | Its name says: evaluate timeline pose as single key or quadratic position and degree angles |
 | `f2_func_006482D0` | `game` 006482D0 | 318 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, or\_primary\_animation\_track\_flags\_82 |
 | `func_0060C370` | `game` 0060C370 | 325 | [push_and_scripted_f2.c](../../src/game/player/push_and_scripted/push_and_scripted_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, refresh\_actor\_b9b\_class\_from\_flags\_and\_percentage\_candidate |
 | `func_00662DC0` | `game` 00662DC0 | 325 | [player_3.c](../../src/game/player/player_3.c) | Called by Room\_FinishLoading. Calls construct\_auxiliary\_actor\_from\_owned\_template\_and\_standard\_callbacks, register\_unique\_room\_entity\_kind\_and\_id\_in\_first\_free\_slot, ... |
@@ -978,27 +976,8 @@ Setting up the screen and sending things to be drawn, the in-game scene among th
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `Camera_SetDefaults` | `submain` 00348800 | 103 | [draft](../../src/engine/drawing/ingame.c#L151) | The camera's defaults |
-| `flPS2DmaInterrupt` | `main` 0018CFF0 | 191 | [draft](../../src/engine/drawing/dmaq.c#L231) | The DMA-end interrupt of the queue's channel: once the packet just sent has finished, sends the next queued entry |
 | `func_00348880` | `submain` 0034BCD0 | 329 | [ingame.c](../../src/engine/drawing/ingame.c) | Called by func\_003479E0 |
-| `func_003435F0` | `submain` 00346970 | 520 | [draft](../../src/engine/drawing/ingame.c#L486) | Draws a model: each shown part with its materials and render state, or queued for sorted drawing (anim's alpha and glow parts), the env-mapped ones with their matrix; extra(obj, part) after each |
-| `func_00342740` | `submain` 00345AC0 | 570 | [draft](../../src/engine/drawing/ingame.c#L1958) | Called by func\_003466B0. Calls reset\_texture\_matrix, flmatInit, flSetRenderState |
 | `func_00347D60` | `submain` 0034B190 | 581 | [ingame.c](../../src/engine/drawing/ingame.c) | Called by draw\_drop\_shadow. Calls sceVu0MulMatrix, sceVu0ApplyMatrix, sceVu0InnerProduct |
-
-## Engine: files and disc
-
-Reading files from the disc and the hard drive.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `load_nbd_bundle_by_name` | `main` 001AA480 | 145 | [draft](../../src/engine/files_and_disc/nbd_loading.c#L278) | Loads the NBD bundle NAME.NBD (from the room archive with flag 0x10000, else from COMMON\ in ROMDATA.AFS), or with no name the bundle of entry id, then takes in its textures and model |
-
-## Engine: memory cards
-
-Saving to and loading from memory cards.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_001C4810` | `main` 001C4810 | 545 | [save_screens.c](../../src/engine/memory_cards/save_screens.c) | Called by func\_001C2E20. Calls get\_session\_mode\_byte, McActSave0Set, start\_save\_of\_file\_n |
 
 ## Engine: models and animation
 
@@ -1006,11 +985,7 @@ Saving to and loading from memory cards.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `load_model_picture_sets` | `main` 001DA1F0 | 135 | [draft](../../src/engine/models_and_animation/motionload.c#L778) | Reads the model's picture sets from data (a count, then from 0x10 one 8-byte record a set: id, part, number of materials, offset of the colours): makes a copy of each listed material with the set's ... |
-| `decode_motion_groups_20` | `main` 001D8490 | 187 | [draft](../../src/engine/models_and_animation/motionload.c#L115) | Reads a roster file's motion groups and builds the table of motion rows in a motion set |
-| `load_door_skeleton_matrices` | `main` 001D9B70 | 203 | [draft](../../src/engine/models_and_animation/motionload.c#L560) | The room's door models (textures 0x1800-0x1FFF): for each skeleton root (door), its first bone, a number from the first unnumbered bone's scale, its position, and the world and pose matrices of its ... |
-| `reconcile_enemy_asset_caches` | `main` 001D6860 | 268 | [draft](../../src/engine/models_and_animation/enemyload.c#L891) | Loads what the room's enemy groups need for the scenario and lets go of what they no longer do |
-| `flPS2ConvClayData` | `main` 0018A140 | 1,043 | [draft](../../src/engine/models_and_animation/mesh_packets.c#L440) | Build the group's packets: per material, a DMA chain of batches (UNPACK of a header and up to vp->bufSize bytes of vertices, then MSCNT), each vertex as the VU program wants it (position with the ADC ... |
+| `load_door_skeleton_matrices` | `main` 001D9B70 | 203 | [draft](../../src/engine/models_and_animation/motionload.c#L658) | The room's door models (textures 0x1800-0x1FFF): for each skeleton root (door), its first bone, a number from the first unnumbered bone's scale, its position, and the world and pose matrices of its ... |
 
 ## Engine: movies
 
@@ -1031,53 +1006,17 @@ Code whose place nobody has worked out yet.
 | `func_003512D0` | `submain` 003512D0 | 545 | [helpers_own1_f2.c](../../src/engine/not_sorted_yet/helpers_own1_f2.c) | Called by func\_0034F0B0 |
 | `func_00351F10` | `submain` 00351F10 | 549 | [helpers_own1_f2.c](../../src/engine/not_sorted_yet/helpers_own1_f2.c) | Calls memset, memcpy |
 
-## Engine: pictures and textures
-
-Pictures, textures and video memory.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `load_effect_movie` | `main` 001D3170 | 98 | [draft](../../src/engine/pictures_and_textures/ipu.c#L113) | Loads picture id's file (gEffectMovieFileFmt) into the work area and lays out the movie's buffers after it |
-
-## Engine: sound
-
-Sound effects and music.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_001A7F00` | `main` 001A7F00 | 236 | [draft](../../src/engine/sound/sdr.c#L643) | sending\_req: pack one queued command; its opcode says how many bytes it takes |
-| `merge_sound_bank_metadata` | `main` 001BE050 | 938 | [draft](../../src/engine/sound/sebank.c#L1311) | Combines the headers of several sound banks into the single header of the merged bank |
-
-## Engine: starting up
-
-Starting the game, the options and running each frame.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `refresh_spk_spm_resource_tables` | `main` 001DB2E0 | 263 | [draft](../../src/engine/starting_up/scenario.c#L618) | The room's speech data for the scene variant lookup\_scene\_auxiliary\_resource\_index picks: per character (and a shared one, slot 4) sp%02d%02d%02d.bin and spm...bin |
-
-## Engine: text
-
-Fonts and writing text on the screen.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `draw_expanded_glyphs_with_shadow` | `main` 001B6DC0 | 162 | [draft](../../src/engine/text/font.c#L1614) | Its name says: draw expanded glyphs with shadow |
-
 ## Menus: collection
 
 The Collection menu, its list screens and unlock flags.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `func_0054C2F0` | `demo` 0054C2F0 | 167 | [draft](../../src/menus/collection/listscreen_f2.c#L1366) | Sorts the unlocked items of D\_00564FC0 into the seven groups (by D\_00567F00's group), keeping sel's item picked |
+| `func_0054C2F0` | `demo` 0054C2F0 | 167 | [draft](../../src/menus/collection/listscreen_f2.c#L1485) | Sorts the unlocked items of D\_00564FC0 into the seven groups (by D\_00567F00's group), keeping sel's item picked |
 | `func_00552340` | `demo` 00552340 | 187 | [draft](../../src/menus/collection/lists_f2.c#L485) | Fills each file's second item list: for files 1 to 11 the opened ones of its own twenty messages (from id 0xA0), then for files 1 to 5 every opened message of the first 160 that the file's table ... |
 | `func_0055DF80` | `demo` 0055DF80 | 227 | [draft](../../src/menus/collection/lists_f2.c#L3603) | The sound screen: its boxes (the picked line's lit), the two volume bars (lit up to each volume), the last two boxes, then the lines (mono or stereo, as sound says) |
-| `func_00563450` | `demo` 00563450 | 273 | [draft](../../src/menus/collection/lists_f2.c#L5670) | The records list's last page drawn: its boxes, the title, the two prompts, six lines of the list from the top shown, the picked entry's text and the scroll knob |
-| `func_00546870` | `demo` 00546870 | 335 | [collection_f2.c](../../src/menus/collection/collection_f2.c) | Called by CollectionPicture\_BuildPackets, CollectionPicture\_SetTint |
 | `func_00562A20` | `demo` 00562A20 | 373 | [draft](../../src/menus/collection/lists_f2.c#L5446) | A records list's controls, by the page it is on (RW->unk6): pages 0 to 2 are the lists (left and right change the page, up and down scroll or move the cursor, the confirm button opens the picked ... |
-| `func_0054B2A0` | `demo` 0054B2A0 | 397 | [listscreen_f2.c](../../src/menus/collection/listscreen_f2.c) | Called by Shop\_DrawScreen. Calls Shop\_DrawTabs, Shop\_DrawScrollBar, CollectionFlagsA\_IsSetByte |
-| `func_005638A0` | `demo` 005638A0 | 679 | [draft](../../src/menus/collection/lists_f2.c#L5776) | The record lists drawn: the frame, the tabs with the picked one lit, the scroll bar, the title, the prompts for the page, then the page's lines (the character list as pictures, the other pages as ... |
+| `func_005638A0` | `demo` 005638A0 | 679 | [draft](../../src/menus/collection/lists_f2.c#L5777) | The record lists drawn: the frame, the tabs with the picked one lit, the scroll bar, the title, the prompts for the page, then the page's lines (the character list as pictures, the other pages as ... |
 
 ## Menus: in game
 
@@ -1146,16 +1085,6 @@ The title screen, the menus before a game, the demos.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_00543040` | `demo` 00543040 | 2 | a new file | Nothing known yet |
-| `func_00549290` | `demo` 00549290 | 123 | [draft](../../src/menus/title_screen/objmot_f2.c#L1251) | Steps the viewer's motion by d (100 steps become one) to the next one o has; past either end twice, the motion is cleared |
-| `func_00549650` | `demo` 00549650 | 222 | [objmot_f2.c](../../src/menus/title_screen/objmot_f2.c) | Called by func\_00547C50. Calls flSetRenderState, memset |
-
-## Online: connection
-
-Talking to the online servers: the network connection itself.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `DeviceUpdateStatus` | `main` 001CF420 | 88 | [netdev_load_selected_driver.c](../../src/online/connection/netdev_load_selected_driver.c) | Its name says: DeviceUpdateStatus |
 
 ## Online: game session
 
@@ -1265,20 +1194,10 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `D_00100158` | `main` 00100158 | 8 | a new file | Its name says: D 00100158 |
 | `D_0011D37C` | `main` 0011D2FC | 9 | [tlbfunc_8.c](../../libraries/sony/libkernl/tlbfunc_8.c) | Its name says: D 0011D37C |
 | `D_0010012C` | `main` 0010012C | 11 | a new file | Its name says: D 0010012C |
-| `sfxzmv_GetZfrmInf` | `main` 0017D730 | 32 | [draft](../../libraries/cri/sofdec/sfxz_scan2.c#L51) | The entry between tag and endtag in the depth frames' tag group, or none and size 0 when there is no group |
 | `D_00100178` | `main` 00100178 | 40 | a new file | Its name says: D 00100178 |
 | `memcpy` | `main` 00107AB8 | 44 | [libc_125660.c](../../libraries/open_source/newlib/libc_125660.c) | Its name says: memcpy |
-| `sfxcnv_CnvAlphFulYcc420mbToArgb8888mb` | `main` 0017B620 | 48 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L197) | The macroblock frame with alpha in its lower half, to macroblock ARGB8888 |
-| `sfxcnv_CnvOpeqYcc420plnToY84C44` | `main` 0017BCF0 | 51 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L271) | Converts planar YCC to Y84C44: a luma buffer and a chroma buffer |
-| `sfxcnv_CnvYcc420plnToYuv422` | `main` 0017BA58 | 59 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L237) | Converts a planar YCC frame to YUV422 |
-| `sfxcnv_CnvYcc420plnToArgb8888` | `main` 0017A928 | 60 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L30) | Converts a planar YCC frame to ARGB8888 |
-| `CFT_Ycc420mbToArgb8888mbUserTable` | `main` 0014F390 | 61 | [cft.c](../../libraries/cri/sofdec/cft.c) | Its name says: CFT Ycc420mbToArgb8888mbUserTable |
-| `sfxcnv_CnvYcc420plnToRgb888` | `main` 0017C9D8 | 61 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L302) | Converts a planar YCC frame to RGB888 |
-| `sfxcnv_CnvAlphFulYcc420mbToArgb8888` | `main` 0017B020 | 63 | [draft](../../libraries/cri/sofdec/sfxcnv_convert.c#L145) | The macroblock frame with alpha in its lower half, to linear ARGB8888 |
 | `Sofdec_latch_first_published_picture_baseline_with_B_reference_policy_candidate` | `main` 0016EEF0 | 66 | [draft](../../libraries/cri/sofdec/sfmpv_scan5.c#L291) | Records the start offset of the video: the time code of the current picture less the stream's start time |
-| `CFT_Ycc420mbToArgb8888UserTable` | `main` 0014F4A8 | 71 | [cft.c](../../libraries/cri/sofdec/cft.c) | Its name says: CFT Ycc420mbToArgb8888UserTable |
 | `func_001840A8` | `main` 001840A8 | 157 | [draft](../../libraries/sony/not_identified/func_002B8260_f2.c#L23) | Called by func\_00184320. Calls strcmp, strlen, func\_00182B88 |
-| `func_00184A48` | `main` 00184A48 | 307 | [draft](../../libraries/sony/libmc2/libmc2_own_f2.c#L1043) | Puts entry into the first unused place among a directory's entries (after the first skip of them), adding a cluster to the directory when it is full, and raises the count of its parent's entry; ... |
 
 ## Libraries: online lobby
 

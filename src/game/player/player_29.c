@@ -19,6 +19,7 @@ s32 Effect_Free(Obj250L *p);
 
 #include "game.h"
 #include "item.h"
+#include "message.h"
 
 /* A motion variant table: a base index, a variant count, the entries, and a per-id start index. */
 typedef struct {
@@ -156,7 +157,7 @@ typedef struct {
 extern u16 D_48C074[];
 void initialize_scalar_frame_record_bind(f32 frame, s32 *model, void *track, u16 id, u32 sub);
 s8 tick_track_frame(f32 step, s32 *model, void *track);
-void evaluate_timeline_pose_as_single_key_or_quadratic_position_and_degree_angles(TimelineObj *o);
+void Npc_EvalTimelinePose(TimelineObj *o);
 void add_matrix_translation_xyz(f32 x, f32 y, f32 z, f32 *m);
 void flCalcTransSI();
 
@@ -184,7 +185,7 @@ void bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree(Time
         o->phase = 0;
     }
     o->flags ^= 2;
-    evaluate_timeline_pose_as_single_key_or_quadratic_position_and_degree_angles(o);
+    Npc_EvalTimelinePose(o);
 #ifdef VERSION_F2
     flmatCopy(mtx, o->mtx);
 #else
@@ -211,3 +212,71 @@ void bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree(Time
     flCalcTransSI(Model(*mp), mtx);
 }
 #undef mtx
+
+typedef struct {
+    u16 unk0;
+    u16 startFrame;     /* 0x02 */
+    Vec3 p0;            /* 0x04 */
+    s16 deg0[3];        /* 0x10 */
+    s16 pad16;
+    Vec3 p1;            /* 0x18 */
+    u16 pad24;
+    u16 endFrame;       /* 0x26 */
+    Vec3 p2;            /* 0x28 */
+    s16 deg1[3];        /* 0x34 */
+} TimelinePoseKey;
+
+typedef struct {
+    u8 pad0[0x18];
+    u16 rot[3];             /* 0x18 */
+    u16 pad1E;
+    Vec3 pos;               /* 0x20 */
+    u8 pad2C[0x1178 - 0x2C];
+    TimelinePoseKey *key;   /* 0x1178 */
+} TimelineActor;
+
+void bezier_point_xyz(f32 *p0, f32 *p1, f32 *p2, f32 *out, f32 t);
+
+/* Evaluates an actor's timeline pose from its keyframe (single key when endFrame is 0xFFFF, else quadratic Bezier
+   position and linear degree-to-angle interpolation).
+   Both games. */
+void Npc_EvalTimelinePose(TimelineObj *o0) {
+    TimelineActor *o = (TimelineActor *)o0;
+    TimelinePoseKey *k;
+    u16 end;
+    f32 t;
+
+    k = o->key;
+    if (k == NULL) {
+        return;
+    }
+    end = k->endFrame;
+    if (end == 0xFFFF) {
+        o->pos = k->p0;
+        o->rot[0] = (u32)(0.5f + (65536.0f * (f32)k->deg0[0]) / 360.0f);
+        o->rot[1] = (u32)(0.5f + (65536.0f * (f32)k->deg0[1]) / 360.0f);
+        o->rot[2] = (u32)(0.5f + (65536.0f * (f32)k->deg0[2]) / 360.0f);
+        return;
+    }
+    if (end - k->startFrame == 0) {
+        t = 1.0f;
+    } else {
+        t = (f32)(gMsgWork.frames - k->startFrame) / (f32)(end - k->startFrame);
+    }
+    bezier_point_xyz((f32 *)&k->p0, (f32 *)&k->p1, (f32 *)&k->p2, (f32 *)&o->pos, t);
+    if (k->deg0[0] != k->deg1[0]) {
+        o->rot[0] = (u32)(0.5f + (65536.0f * ((f32)k->deg0[0] + t * (f32)(k->deg1[0] - k->deg0[0]))) / 360.0f) & 0xFFFF;
+    } else {
+        o->rot[0] = (u32)(0.5f + (65536.0f * (f32)k->deg0[0]) / 360.0f) & 0xFFFF;
+    }
+    if (k->deg0[1] != k->deg1[1]) {
+        o->rot[1] = (u32)(0.5f + (65536.0f * ((f32)k->deg0[1] + t * (f32)(k->deg1[1] - k->deg0[1]))) / 360.0f) & 0xFFFF;
+    } else {
+        o->rot[1] = (u32)(0.5f + (65536.0f * (f32)k->deg0[1]) / 360.0f) & 0xFFFF;
+    }
+    if (k->deg0[2] != k->deg1[2]) {
+        o->rot[2] = (u32)(0.5f + (65536.0f * ((f32)k->deg0[2] + t * (f32)(k->deg1[2] - k->deg0[2]))) / 360.0f) & 0xFFFF;
+    } else {
+        o->rot[2] = (u32)(0.5f + (65536.0f * (f32)k->deg0[2]) / 360.0f) & 0xFFFF;
+    }
+}

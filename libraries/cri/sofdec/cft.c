@@ -635,8 +635,48 @@ void cft_CopyMbAlphaToArgb8888mb(CftPlane *plane, CftArgbBuf *dest, unsigned cha
     }
 }
 
-void CFT_Ycc420mbToArgb8888mbUserTable(void *dst, void *src, void *tbl);
-void CFT_Ycc420mbToArgb8888UserTable(void *dst, void *src, void *tbl);
+void CFT_Ycc420mbToArgb8888mbUserTable(CftPlane *src, CftPlane *dest, void *table);
+void CFT_Ycc420mbToArgb8888UserTable(CftPlane *src, CftArgbBuf *dest, void *table);
+void cftraw_CnvMbRAW8toARGB(unsigned char *src, unsigned char *dst, void *table);
+void cftraw_CnvMbRAW8toPlaneARGB(unsigned char *src, int stride, unsigned char *dst, void *table);
+
+/* Macroblocks to ARGB8888 macroblocks (1024 bytes each) through a colour table. */
+void CFT_Ycc420mbToArgb8888mbUserTable(CftPlane *src, CftPlane *dest, void *table) {
+    /* match: s set before the loop too (row 0's value), as in cft_CopyMbAlphaToArgb8888mb; without it the row loop
+       loads the width before the base and is entered without the jump. */
+    unsigned char *s = src->base;
+    unsigned char *d = dest->base;
+    int rows = dest->height / 16;
+    int cols = dest->width / 16;
+    int y, x;
+
+    for (y = 0; y < rows; y++) {
+        s = src->base + src->width * y * 24;
+        for (x = 0; x < cols; x++) {
+            cftraw_CnvMbRAW8toARGB(s, d, table);
+            s += 0x180;
+            d += 0x400;
+        }
+    }
+}
+
+/* Macroblocks to an ARGB8888 line image through a colour table. */
+void CFT_Ycc420mbToArgb8888UserTable(CftPlane *src, CftArgbBuf *dest, void *table) {
+    /* match: s set before the loop too, as above. */
+    unsigned char *s = src->base;
+    int rows = dest->f4 / 16;
+    int cols = dest->f8 / 16;
+    int stride = dest->stride;
+    int y, x;
+
+    for (y = 0; y < rows; y++) {
+        s = src->base + src->width * y * 24;
+        for (x = 0; x < cols; x++) {
+            cftraw_CnvMbRAW8toPlaneARGB(s, stride, dest->base + y * 64 + x * stride * 16, table);
+            s += 0x180;
+        }
+    }
+}
 
 /* Macroblocks to ARGB8888 macroblocks, with the library's own colour table. */
 void CFT_Ycc420mbToArgb8888mb(void *dst, void *src) {

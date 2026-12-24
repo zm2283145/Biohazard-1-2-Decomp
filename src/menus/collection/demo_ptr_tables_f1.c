@@ -236,8 +236,5 @@ u32 D_0055FB80[8] = {
 
 /* D_005606C0 is the jump table of run_select_state_machine, built from C. */
 
-u32 D_005608F0[8] = {
-    0x005479A8U, 0x00547AB4U, 0x00547AE4U, 0x00547B14U, 0x00547BFCU, 0x00547C2CU, 0x00547C5CU, 0x00000000U,
-};
 
 /* D_00560EA0 is the jump table of step_brightness_screen, built from C. */

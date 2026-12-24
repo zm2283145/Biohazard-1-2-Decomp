@@ -5663,7 +5663,6 @@ void draw_records_menu(void) {
     draw_text_at_cursor(msg[6]);
 }
 
-#ifdef NON_MATCHING   /* first draft (six-sweep s3, fable-6, fable-hard; landed by big-noc) */
 /* The records list's last page drawn: its boxes, the title, the two prompts, six lines of the list from the top shown,
    the picked entry's text and the scroll knob.
    File 2 only. */
@@ -5673,12 +5672,11 @@ void func_00563450(RecordWork *w) {
     s32 i;
     s32 x;
     s32 y;
-    s32 ty;
     s32 first;
     s32 n;
     s32 id;
     s32 width;
-    s16 down;
+    s32 down;
 
     func_0054BFF0((Item12 *)D_0056B440, 24, -1);
     func_0054BFF0((Item12 *)&D_0056B440[25], 3, -1);
@@ -5712,44 +5710,47 @@ void func_00563450(RecordWork *w) {
     set_active_font_cursor_xy(x, y);
     draw_text_at_cursor(msg[5]);
     set_font_square_size(0x14);
-    ty = 0x86;
-    set_active_font_cursor_xy(0x28, ty);
+    y = 0x86;
+    set_active_font_cursor_xy(0x28, y);
     set_active_font_packed_rgba(0x80808080);
-    draw_text_with_colour_tags(D_0056CA90[0], 0x28, ty, 0x14);
+    draw_text_with_colour_tags(D_0056CA90[0], 0x28, y, 0x14);
     set_active_font_cursor_xy(0x28, 0x9A);
     draw_text_with_colour_tags(D_0056CA90[1], 0x28, 0x9A, 0x14);
-    ty += 0x28;
+    y += 0x28;
     first = w->unk1F4 + 2;
-    for (x = 0; x < 6; x++) {
-        y = first + x;
-        if (!(y < w->count)) {
+    for (n = 0; n < 6; n++) {
+        i = first + n;
+        if (!(i < w->count)) {
             break;
         }
-        set_active_font_cursor_xy(0x28, ty);
-        if (x == w->unk1F0) {
+        set_active_font_cursor_xy(0x28, y);
+        if (n == w->unk1F0) {
             set_active_font_packed_rgba(0x80008000);
         } else {
             set_active_font_packed_rgba(0x80808080);
         }
-        draw_text_with_colour_tags(D_0056CA90[y], 0x28, ty, 0x14);
-        ty += 0x14;
+        draw_text_with_colour_tags(D_0056CA90[i], 0x28, y, 0x14);
+        y += 0x14;
     }
-    for (; x < 6; x++) {
-        ty += 0x14;
+    /* match: the missing lines are counted with i, started from n; counting on with n itself drops the second
+       `lui` the original keeps for the grey colour in the loop above */
+    for (i = n; i < 6; i++) {
+        y += 0x14;
     }
     set_active_font_packed_rgba(0x80808080);
-    if (w->unk1F0 + w->unk1F4 < w->nRows) {
-        id = RW->rows[w->unk1F0 + w->unk1F4];
+    n = w->unk1F4 + w->unk1F0;
+    if (n < w->nRows) {
+        id = RW->rows[n];
         if (id != -1) {
-            set_active_font_cursor_xy(0x28, ty + 0x1E);
+            set_active_font_cursor_xy(0x28, y + 0x1E);
             draw_text_at_cursor(get_message_string_second(id));
         }
     }
     box = D_0056B440[28];
     n = (s32)RW->knob;
     if (n >= 0) {
-        down = (f32)RW->unk1F4 * RW->per;
-        box.y = box.y + down;
+        down = (s16)((f32)RW->unk1F4 * RW->per);
+        box.y += down;
         box.h = 0x10;
         for (;;) {
             func_0054BFF0((Item12 *)&box, 1, -1);
@@ -5766,7 +5767,7 @@ void func_00563450(RecordWork *w) {
         }
     }
 }
-#endif
+
 
 #ifdef NON_MATCHING   /* first draft (six-sweep s4; landed by big-noc): 679 of 679 instructions; saved registers (the
    knob's length, the two box member addresses, the title's index and line) and three temporaries in the picture loop */

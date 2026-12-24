@@ -162,6 +162,13 @@ D_00362C70 = 0x00362C70;
 RoomData_CopyThreeTables = 0x00563C90; // type:func
 initialize_and_relocate_collision_grid = 0x005F1E20; // type:func
 initialize_and_relocate_floor_grid_b = 0x005F1F50; // type:func
+// src: BEHAVIOUR refresh_spk_spm_resource_tables marks a character without speech at +0xA34 (speech_2_f2.c fills it)
+gTalkWork = 0x0075FAC0;            // game overlay bss (the talk work)
+// src: BEHAVIOUR File 2's twins of File 1's speech loaders (game overlay: Script_LookupRoomTalkByte, Talk_ResetKeepTable,
+// Talk_RegisterPack in game.symbol_addrs.txt); refresh_spk_spm_resource_tables calls them
+lookup_scene_auxiliary_resource_index = 0x00692860; // type:func
+reset_scene_auxiliary_work_pools = 0x00692B90; // type:func
+bind_actor_or_common_spk_subtables = 0x006927D0; // type:func
 D_0036397C = 0x003650FC;
 D_00363910 = 0x00365090;
 D_003632F0 = 0x00364A70;

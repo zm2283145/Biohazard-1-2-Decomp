@@ -49,7 +49,8 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `step_motion_tracks` | As GAME's tick_actor_animation_tracks_candidate, without its first call: advances o's motion tracks by speed (track 0 last) |
 | `func_00547AA0` | As GAME's consume_model_root_translation_delta: the root bone's motion since last frame into R(o)[0-2] |
 | `save_track_pose_for_blend` |  |
-| `func_00547C50` | Starts the viewer: all 1 only resets it; else its choices, models (gCharacterModelSlots), characters (gPlayers) and the first file |
+| `func_00547C50` |  |
+| `func_00549650` | Sets up the viewer's lights: the second light set, fog and colours, light mode 2 |
 | `place_viewer_characters` | Sets up the Collection viewer's characters (gCollectionWork's objs): all of them, or only the first (the rest hidden), standing at their places of row unk3E - ... |
 | `format_motion_file_name` | The picked motion file's name (into name) by unkDB |
 | `pick_motion_file_kind` | Picks unkDB (which motion file) from unkD2 and unkD3 and hands it to format_motion_file_name |
@@ -67,13 +68,11 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_00549040` | As SUBMAIN's Character_PoseSkeleton, also keeping the position at 0x80 |
 | `update_viewer_matrix` | As GAME's Char_UpdateMatrix, without its pose call: the character's world matrix (at 0x50) from its angles and position, with the frame's pushes applied |
 | `lift_viewer_root` | Moves a viewer character's root up while its bone 21 is above it (by its model's height, or `gravity` alone for type 2) |
-| `HasTracks` | A motion set: byte 1 its layers; at 0xFA4 each motion's first track (bit 15 apart) |
+| `Viewer_StepMotion` | Steps the viewer's motion by d (100 steps become one) to the next one o has tracks for; past either end twice, the motion is cleared |
 | `aim_viewer_camera` | Puts the viewer's eye dist away from D_00568730 (level with it) and points the camera (gCameraPos, gCameraTarget) from there |
 | `scale_viewer_first_block` | As SUBMAIN's skeleton scaling, when the model has its first block |
 | `start_track_motion` | Starts motion (a number in the motion set ms) on track `layer` of o from frame start, blending over blend frames |
 | `start_track_motions` | Starts motion on o's tracks from its first motion set (two tracks for kinds 3 and 4) |
-
-Drafts that do not match the game yet: `func_00549290`.
 
 ### [own1_f2.c](own1_f2.c)
 
@@ -226,6 +225,8 @@ Drafts that do not match the game yet: `func_00549290`.
 | `step_character_wheel_turn` | One frame of the character wheel's turn |
 | `run_character_step` | The select screen's character step (state 9): turns the character wheel, goes on to the partner step on confirm and back to the scenario step on cancel |
 | `reset_character_wheel` |  |
+| `draw_character_step` | Draws the character screen (or the item list, sel 6) |
+| `run_partner_step` | The select screen's partner step (state 10): chooses whether the player gets partners (((PartnerBootView \*)gBootInfo)->partnerCount is 0 or 2), goes on to the ... |
 | `go_to_difficulty_step` | Puts the title menu in state 11 with no selection |
 | `run_difficulty_step` |  |
 | `SelectOpen` | Moves n of the pictures in or out |
@@ -255,7 +256,7 @@ Drafts that do not match the game yet: `func_00549290`.
 | `slide_puzzle_tile` | Slides the tile next to the hole into it, from the side dir names (0 below, 1 above, 2 right, 3 left), with the sound when asked |
 | `run_sliding_puzzle` | The sliding puzzle's step: (0) starts at picture 0 on a 4 by 4 grid, (1) sets up the picture's corner and size and shuffles it, (2) slides by the pad until ... |
 
-Drafts that do not match the game yet: `start_character_wheel_turn`, `draw_character_step`, `run_partner_step`.
+Drafts that do not match the game yet: `start_character_wheel_turn`.
 
 ### [title_f2.c](title_f2.c)
 

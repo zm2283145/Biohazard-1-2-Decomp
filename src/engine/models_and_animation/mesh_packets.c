@@ -424,11 +424,11 @@ void flPS2GetClaySize(MeshDesc *mesh, ModelEntry *g, s32 unused) {
     g->model_data_adrs = (u8 *)flPS2GetSystemBuffAdrs((s32)g->model_handle);
 }
 
-#ifdef NON_MATCHING   /* first honest draft (big-noc): Monster Hunter 2's Model_BuildVifPackets (mh2-decomp
-   src/sub_main/model_draw.c, CC0; the same function, by the same debug string) on this game's names: 1,037 instructions
-   for 1,043, 230 aligned differences at the game's 3.0b52; with the file at 3.0b38 (all its other functions match there
-   too) 1,043 of 1,043 and 207; 35 after a climb over the declaration order. The draft before was 862: it had other
-   loops and half the colour reads */
+/* Monster Hunter 2's Model_BuildVifPackets (mh2-decomp src/sub_main/model_draw.c, CC0; the same function, by the same
+   debug string) on this game's names (big-noc), with the file at 3.0b38.
+   match: the declarations are in the frame's slot order (the first declared gets the highest stack slot: j and base,
+   the spilled counters, then info, bits and the arrays, whose initialisers keep their place in the code), and the
+   set-up clears in the original's order (curA, then lastB = lastA, then curB). */
 /* A GIF tag for nloop vertices: EOP, PRE, the program's PRIM and NREG registers per vertex. */
 #define GIF_TAG(nloop, prim, nreg)                                                                                    \
     ((u64)(nloop) | ((u64)1 << 15) | ((u64)1 << 46) | ((u64)(prim) << 47) | ((u64)(nreg) << 60))
@@ -438,11 +438,8 @@ void flPS2GetClaySize(MeshDesc *mesh, ModelEntry *g, s32 unused) {
    weights).
    Both games. */
 void flPS2ConvClayData(MeshDesc *mesh, ModelEntry *entry) {
-    Vu1ProgInfo *info = entry->shader_ptr;
-    s32 bits = gVu1ProgLayouts[info->layout][1];
-    s32 boneIdx[4] = {0};
-    s32 boneWt[4] = {0};
-    u32 starts[32];
+    s32 j;
+    u32 base;
     u32 unpackPos;
     s32 cnt;
     s32 lastA;
@@ -457,8 +454,11 @@ void flPS2ConvClayData(MeshDesc *mesh, ModelEntry *entry) {
     u32 prim;
     u32 regs;
     u32 nreg;
-    s32 j;
-    u32 base;
+    Vu1ProgInfo *info = entry->shader_ptr;
+    s32 bits = gVu1ProgLayouts[info->layout][1];
+    s32 boneIdx[4] = {0};
+    s32 boneWt[4] = {0};
+    u32 starts[32];
     s32 toggle;
     u32 limit;
     s32 i;
@@ -489,8 +489,8 @@ void flPS2ConvClayData(MeshDesc *mesh, ModelEntry *entry) {
     count = mesh->count;
     limit = info->bufSize + 32;
     lastA = -1;
-    lastB = lastA;
     curA = 0;
+    lastB = lastA;
     curB = 0;
     cnt = 0;
     offs = (s32 *)(base + entry->vertex_tag_offset);
@@ -837,10 +837,9 @@ void flPS2ConvClayData(MeshDesc *mesh, ModelEntry *entry) {
         flPS2DmaAddRetTag((u128 *)tag, ((out - tag) >> 4) - 1, 0, 0);
     }
     if (entry->model_size != out - base) {
-        flLogOut("A = %x B = %x, %x @flPS2ConvClayData", base, out, entry->model_size);
+        flLogOut(gMeshSizeMismatchMsg, base, out, entry->model_size);
     }
 }
-#endif
 
 /* A colour byte for the VU programs: unit 0: PS2 scale (0x80 is full; 0xFF gives 128.0), else
    0-1. */

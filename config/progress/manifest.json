@@ -1,5 +1,5 @@
 {
-  "inputs": "39b9dfbbbc55efb2e5f6b962fc8dfcf79c471544516c2bfd9a1087553b493066",
+  "inputs": "1dc66bc884218f9b87829978c0cf7f8482064c4a6cdd2990ae323db40c01592e",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "76230b5b5485e318f2515d57659d37ef12b52deb6092b1cfa295cc73b3e13d78",
-    "audit": "9e6f1c843b46c8a2fa910652bf4f4005d86d46907c223fd9847cf38dce89f03a",
+    "report": "92ad21ac6af452a5af71d5eb047bd6c407935cb19e064d8230f56b39b0d699ed",
+    "audit": "c69615912af033b9b709db4af96c363042f36f927998e3ad61d9f74babb892ef",
     "tables": {
       "main": [
         {
@@ -8058,10 +8058,9 @@
           "size": 24
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
-          "section": ".data",
+          "name": "flPS2DmaInterrupt",
           "address": 2242704,
-          "size": 32
+          "size": 24
         },
         {
           "name": "start_dma_send",
@@ -33434,10 +33433,9 @@
           "size": 16
         },
         {
-          "source": "src/menus/collection/demo_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "run_partner_step",
           "address": 5638384,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/collection/demo_table_data_f1.c",
@@ -81626,8 +81624,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "0e705779e965b49252ac26700d37d4954f5c9afb3722d19590ca12af2e152c14",
-    "audit": "2db268401307b9f8112a566054845238588a7c87ea6fb2452030c4f5370a28e0",
+    "report": "89cff6b99d8e70710782b82d2c2af043c028d1220da4ccd3a2a07e8249fe25f8",
+    "audit": "1e63c315b1bd6e8b791fe4b520c3e03beb4316b70545af813a615c455383792b",
     "tables": {
       "main": [
         {
@@ -90390,10 +90388,9 @@
           "size": 24
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
-          "section": ".data",
+          "name": "flPS2DmaInterrupt",
           "address": 2270160,
-          "size": 32
+          "size": 24
         },
         {
           "name": "start_dma_send",

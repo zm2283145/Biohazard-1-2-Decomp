@@ -790,8 +790,8 @@ void release_motion_token_halfword_range(u16 *anims, s32 first, s32 n) {
 void release_char_motion_record(MotionSet *set) {
     release_motion_token_halfword_range(set->anims, 0, 2000);
     memset(set->index, 0, sizeof(set->index));
-    set->unk1F46 = 0;
-    set->count = set->per = set->unk1F44 = 0;
+    set->usedBack = 0;
+    set->count = set->per = set->usedFront = 0;
 }
 #else
 /* A motion set, let go: its 2000 anims freed and its table cleared.
@@ -944,14 +944,14 @@ void func_001B1960(MotionSet *set, u8 mode) {
                 set->index[i] = 0;
             }
         }
-        release_motion_token_halfword_range(set->anims, 5, set->unk1F44);
+        release_motion_token_halfword_range(set->anims, 5, set->usedFront);
     } else {
         for (i = 0; i < 2000; i++) {
             if (!(set->index[i] & 0x8000)) {
                 set->index[i] = 0;
             }
         }
-        release_motion_token_halfword_range(set->anims, 2000 - set->unk1F46, set->unk1F46);
+        release_motion_token_halfword_range(set->anims, 2000 - set->usedBack, set->usedBack);
     }
 }
 #else
@@ -1021,10 +1021,10 @@ void release_all_char_motion_families(void) {
     release_motion_family0();
     release_motion_families_one_and_two();
     /* match: one chain across both sets gives the original's store order and widths */
-    D_004B7BA0.unk1F46 = 0;
-    D_004B9AF0.count = D_004B9AF0.per = D_004B9AF0.unk1F44 =
-        D_004B9AF0.unk1F46 = D_004B7BA0.count = D_004B7BA0.per =
-        D_004B7BA0.unk1F44 = 0;
+    D_004B7BA0.usedBack = 0;
+    D_004B9AF0.count = D_004B9AF0.per = D_004B9AF0.usedFront =
+        D_004B9AF0.usedBack = D_004B7BA0.count = D_004B7BA0.per =
+        D_004B7BA0.usedFront = 0;
     for (i = 0; i < 8; i++) {
         func_001B1B20(i);
     }

@@ -266,9 +266,8 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `func_001AFB80` | Fills a table with 0xFF bytes |
 | `func_001A85B0` | Returns 1 |
 | `PatchInitCS` |  |
+| `init_new_game_state` | Clears the game state and sets the starting flags of a new game |
 | `allocate_game_system_memory` | Memory for the game's systems: a 5.75 MiB block from the heap, split into named areas |
-
-Drafts that do not match the game yet: `init_new_game_state`.
 
 ### [gamestart.c](gamestart.c)
 
@@ -436,10 +435,9 @@ Drafts that do not match the game yet: `func_001B1E70`.
 | `replace_lobby_room_texture_key` | Loads the lobby picture lobby_r%03d.tm2 of room func_34B0C0(c) into the cache entry after those, replacing what is there |
 | `load_lobby_player_textures` | Loads the pictures of up to four entries of gLobbyPlayerPictureFiles listed in list (-1: none) into the entries after that |
 | `func_001D5200` | The status screen's textures (the "cockpit") and the room's item pictures |
+| `refresh_spk_spm_resource_tables` | Loads the room's sp and spm speech files into their places in gOptions.speech and binds their tables |
 | `load_named_assets_pair` | Loads two fixed sound banks, into slots 1 and 12 |
 | `load_lobby_sound_bank` | Loads the selected lobby sound bank into slot 12, then starts the reverb effect with the 0x2500 setting |
-
-Drafts that do not match the game yet: `refresh_spk_spm_resource_tables`.
 
 ### [sys.c](sys.c)
 

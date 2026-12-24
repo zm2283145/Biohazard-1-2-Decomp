@@ -106,7 +106,6 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `release_all_motion_resources` | Releases the extra, paired and scene motion stores and the resources tied to them |
 | `reset_update_patch_pointers` | Points the three update patch pointers at their default areas |
 | `verify_and_restore_save_sections` | Verifies a save block and, when it is valid, restores two sections of it; returns -1 when the check fails |
-| `sound_driver_buffer_append` | Appends the top n (at most 4) bytes of v to the sound driver's send buffer; -1 when it won't fit |
 | `set_bit_in_array` | Sets bit n of a bit array |
 | `get_save_screen_text` | Returns text n of the save screens, in the current language |
 | `draw_text_list_fixed_lines` | Draws the list D_0021F0A0 (ends at a NULL) as 20-pixel lines from y = 180 at x = 30 |

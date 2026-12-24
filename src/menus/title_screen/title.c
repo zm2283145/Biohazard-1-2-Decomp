@@ -3512,7 +3512,7 @@ static void func_00544FA0(UiElem *e, s32 n) {
     }
 }
 
-extern s32 D_00558B28;
+extern UiDef D_00558B28[];
 
 /* Puts the characters' portraits on the wheel, the chosen one in the middle.
    File 1 only. */
@@ -4061,11 +4061,10 @@ extern s16 D_0023A438[2];       /* where the costume name goes */
 char *get_alternate_character_name(s32 n);     /* an extra character's name */
 s32 strlen(const char *s);
 
-#ifdef NON_MATCHING   /* not matching */
 /* Draws the character screen (or the item list, sel 6).
    File 1 only. */
 void draw_character_step(TitleWork *w, SelectWork *s) {
-    char buf[0x40];
+    char buf[16];
     UiElem *e;
     s16 *pos;
     s32 many;
@@ -4088,13 +4087,16 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
         s->elems[189].visible = 0;
         e = &s->elems[184];
         for (i = 56; i < 93; i++, e++) {
-            if (i < 0x54 || i >= 0x5C) {
+            if (i < 84 || i > 91) {
                 draw_select_pictures(s, e, 1);
             }
         }
-        e = &s->elems[212];
-        for (i = 0; i < 8; i++, e++) {
-            e->color = s->unk8438[s->cur][i] != 0 ? -1 : 0xFF404040;
+        for (e = &s->elems[212], i = 0; i < 8; i++, e++) {
+            if (s->unk8438[s->cur][i] != 0) {
+                e->color = -1;
+            } else {
+                e->color = 0xFF404040;
+            }
             draw_select_pictures(s, e, 1);
         }
         set_active_font_draw_order(-2);
@@ -4106,9 +4108,12 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
             draw_text_at_cursor((u8 *)D_00560720);
         } else {
             set_font_square_size(0x14);
-            for (i = s->scroll, y = 0x90; i < s->itemCount[s->cur] && i - s->scroll < 12; i++, y += 0x14) {
+            for (i = s->scroll, y = 0x90; i < s->itemCount[s->cur]; y += 0x14, i++) {
+                if (i - s->scroll > 11) {
+                    break;
+                }
                 set_active_font_cursor_xy(0x90, y);
-                draw_text_at_cursor((u8 *)decode_event_list_text(s->cur, s->items[s->cur][i]));
+                draw_text_at_cursor((u8 *)decode_event_list_text(s->cur, (u8)s->items[s->cur][i]));
             }
             set_active_font_cursor_xy(0x1F4, 0x6E);
             sprintf(buf, D_00560740, s->unk83AC[s->cur]);
@@ -4116,15 +4121,14 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
         }
         return;
     }
-    many = 0;
-    for (i = 0; i < 9; i++) {
-        if (s->costumes[i] >= 2) {
+    for (i = 0, many = 0; i < 9; i++) {
+        if (s->costumes[i] > 1) {
             many = 1;
             break;
         }
     }
-    pos = many == 0 ? D_00559520[0] : D_00559520[1];
     e = &s->elems[153];
+    pos = many == 0 ? D_00559520[0] : D_00559520[1];
     for (i = 0; i < 5; i++, e++, pos++) {
         if (*pos == 0) {
             e->visible = 0;
@@ -4135,7 +4139,7 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
     if (s->unk24 != 1 && s->sel >= 3) {
         e = &s->elems[146];
         if (w->cursor != 8) {
-            e->page = D_00558B28;
+            e->page = D_00558B28[0].page;
             e->page += w->cursor;
             e->visible = 1;
         } else {
@@ -4148,43 +4152,47 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
         draw_select_pictures(s, &s->elems[150], 1);
         return;
     }
-    n = 8;
     if (s->extraCount != 0) {
         n = 9;
+    } else {
+        n = 8;
     }
     e = &s->elems[146];
     if (w->cursor != 8) {
-        e->page = D_00558B28;
+        e->page = D_00558B28[0].page;
         e->page += w->cursor;
         e->visible = 1;
     } else {
         e->visible = 0;
     }
-    for (i = 0; i < n; i++) {
-        s->elems[128 + i].visible = 0;
+    for (e = &s->elems[128], i = 0; i < n; i++, e++) {
+        e->visible = 0;
     }
     e = &s->elems[137];
     for (i = 0; i < n; i++, e++) {
-        k = i - 2;
-        if (s->sel != 2) {
+        if (s->sel == 2) {
+            e->color = 0xFF808080;
+        } else {
+            k = i - 2;
             if (k < 0) {
                 k += n;
             }
             if (k == w->cursor) {
                 e->color = -1;
                 s->elems[128 + w->cursor].visible = 1;
-                continue;
+            } else {
+                e->color = 0xFF808080;
             }
         }
-        e->color = 0xFF808080;
     }
     draw_select_pictures(s, &s->elems[128], 0x36);
     set_active_font_draw_order(-2);
     set_active_font_palette_index(0);
-    for (i = 0; i < 5; i++) {
-        x = D_005583F0[i][0];
-        y = D_005583F0[i][1];
-        size = D_005583F0[i][2];
+    for (i = 0, pos = D_005583F0[0]; i < 5; i++) {
+        x = pos[0];
+        y = pos[1];
+        size = pos[2];
+        pos += 3;
         set_font_square_size(size);
         if (w->cursor == 8) {
             if (i != 0) {
@@ -4214,25 +4222,27 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
     s->elems[221].visible = 1;
     s->elems[224].visible = 1;
     draw_select_pictures(s, &s->elems[221], 1);
-    s->elems[224].v0 = s->blink;
-    draw_select_pictures(s, &s->elems[224], 1);
+    e = &s->elems[224];
+    e->v0 = s->blink;
+    draw_select_pictures(s, e, 1);
     s->elems[222].visible = 1;
     draw_select_pictures(s, &s->elems[222], 1);
     flSetRenderState(0x6C, 0);
     if (s->sel != 2) {
         if (w->cursor == 8) {
             if (s->extraCount != 0) {
-                if (s->extraCount >= 2) {
+                if (s->extraCount > 1) {
                     draw_select_pictures(s, &s->elems[182], 2);
                 }
                 y = D_0023A438[1];
                 strcpy(buf, get_alternate_character_name(s->extras[w->unkD[0]]));
-                x = (0x48 - (s32)strlen(buf) * 9) / 2;
+                x = strlen(buf);
+                x = (0x48 - x * 9) / 2;
                 set_active_font_cursor_xy(x + 0xB0, y);
                 set_font_square_size(0x12);
                 draw_text_at_cursor((u8 *)buf);
             }
-        } else if (s->costumes[w->cursor] >= 2) {
+        } else if (s->costumes[w->cursor] > 1) {
             draw_select_pictures(s, &s->elems[182], 2);
             set_active_font_cursor_xy(D_0023A438[0], D_0023A438[1]);
             set_font_square_size(0x12);
@@ -4249,7 +4259,7 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
         }
     }
 }
-#endif
+
 
 /* --- select step 10: the partners (gBootInfo[5]: 0 or 2 non-player partners, which game setup reads as its count) ---
    */
@@ -4262,58 +4272,67 @@ void go_to_difficulty_step(SelectWork *s);
 void draw_partner_step(TitleWork *w, SelectWork *s);
 void change_debug_number(TitleWork *w);
 
-#ifdef NON_MATCHING   /* not matching */
-/* The select screen's partner step (state 10): chooses whether the player gets partners (gBootInfo[5] is 0 or 2), goes
-   on to the difficulty step on confirm and back to the character step on cancel.
+typedef struct {
+    u8 unk0[5];
+    u8 partnerCount;            /* 0x05 */
+    u8 unk6[0x18 - 6];
+    u8 partnerCharacter[2];     /* 0x18 */
+    u8 partnerCostume[2];       /* 0x1A */
+    s16 partnerModel[2];        /* 0x1C */
+} PartnerBootView;
+
+/* The select screen's partner step (state 10): chooses whether the player gets partners (((PartnerBootView *)gBootInfo)->partnerCount is 0 or
+   2), goes on to the difficulty step on confirm and back to the character step on cancel.
    File 1 only. */
 void run_partner_step(TitleWork *w, SelectWork *s) {
-    char buf[0x40];
-    s32 y;
-    s32 x;
     s32 i;
+    char buf[32];
+    s32 y;
     s32 n;
     s16 v;
-    u8 *opt = gBootInfo;
+    PartnerBootView *opt = (PartnerBootView *)gBootInfo;
+    s32 x;
+    UiElem *e;
 
     if (disabled_feature_query_zero(0x52) != 0) {
         /* debug: set the players up by hand */
-        y = 0x20;
+        x = y = 0x20;
         set_active_font_draw_order(-2);
         set_active_font_palette_index(0);
         set_active_font_packed_rgba(0x80808080);
         set_font_square_size(0x14);
-        set_active_font_cursor_xy(0x20, 0x20);
+        set_active_font_cursor_xy(x, y);
         draw_text_at_cursor((u8 *)D_00560810);
         switch (s->sel) {
         case 0:
-            opt[5] = 0;
+            opt->partnerCount = 0;
             w->cursor = 0;
             w->unkD[0] = 0;
             s->sel++;
             break;
         case 1:
-            set_active_font_cursor_xy(0x40, 0x60);
+            set_active_font_cursor_xy(x + 0x20, 0x60);
             set_active_font_packed_rgba(0x80008000);
             draw_text_at_cursor((u8 *)D_00560828);
             set_active_font_packed_rgba(0x80808080);
             draw_text_at_cursor((u8 *)D_00560830);
-            set_active_font_cursor_xy(0x40, 0x74);
+            set_active_font_cursor_xy(x + 0x20, 0x74);
             set_active_font_packed_rgba(0x80808000);
             draw_text_at_cursor((u8 *)D_00560848);
             set_active_font_packed_rgba(0x80808080);
             draw_text_at_cursor((u8 *)D_00560850);
             if (s->pressed & 0x200) {
-                opt[5] = 2;
+                opt->partnerCount = 2;
                 s->sel++;
                 break;
             }
-            if (s->pressed & PAD_BACK) {
+            if (s->pressed & 0x10) {
                 s->sel = 3;
                 break;
             }
             break;
         case 2:
-            if (s->pressed & PAD_BACK) {
+            if (s->pressed & 0x10) {
                 go_to_character_step(s);
                 break;
             }
@@ -4329,25 +4348,25 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
             switch (w->cursor) {
             case 0:
                 if (s->nav & 1) {
-                    opt[0x18 + w->unkD[0]] = (opt[0x18 + w->unkD[0]] + 1) & 7;
+                    opt->partnerCharacter[w->unkD[0]] = (opt->partnerCharacter[w->unkD[0]] + 1) & 7;
                 }
                 if (s->nav & 2) {
-                    opt[0x18 + w->unkD[0]] = (opt[0x18 + w->unkD[0]] - 1) & 7;
+                    opt->partnerCharacter[w->unkD[0]] = (opt->partnerCharacter[w->unkD[0]] - 1) & 7;
                 }
                 break;
             case 1:
-                n = (opt[0x18 + w->unkD[0]] >= 5) ? 3 : 2;
+                n = (opt->partnerCharacter[w->unkD[0]] < 5) ? 2 : 3;
                 if (s->nav & 2) {
-                    if (opt[0x1A + w->unkD[0]] != 0) {
-                        opt[0x1A + w->unkD[0]]--;
+                    if (opt->partnerCostume[w->unkD[0]] != 0) {
+                        opt->partnerCostume[w->unkD[0]]--;
                     } else {
-                        opt[0x1A + w->unkD[0]] = n - 1;
+                        opt->partnerCostume[w->unkD[0]] = n - 1;
                     }
                 }
                 if (s->nav & 1) {
-                    opt[0x1A + w->unkD[0]]++;
-                    if (opt[0x1A + w->unkD[0]] == n) {
-                        opt[0x1A + w->unkD[0]] = 0;
+                    opt->partnerCostume[w->unkD[0]]++;
+                    if (opt->partnerCostume[w->unkD[0]] == n) {
+                        opt->partnerCostume[w->unkD[0]] = 0;
                     }
                 }
                 break;
@@ -4355,28 +4374,44 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
                 change_debug_number(w);
                 break;
             case 3:
-                if (s->pressed & PAD_OK) {
+                if (s->pressed & 0x20) {
                     s->sel++;
-                    break;
+                    return;
                 }
                 break;
             }
-            for (i = 0; i < 2; i++) {
+            i = 0;
+            goto next;      /* match: the loop is entered at its test, as in the original */
+        again:
+            {
+                y = 0x40;
                 x = i * 0x78 + 0x40;
                 set_active_font_packed_rgba(0x80008080);
-                set_active_font_cursor_xy(x, 0x40);
+                set_active_font_cursor_xy(x, y);
                 draw_text_at_cursor((u8 *)D_005595F0[i]);
                 set_active_font_cursor_xy(x, 0x54);
-                set_active_font_packed_rgba((w->cursor == 0 && w->unkD[0] == i) ? 0x80000080 : 0x80808080);
-                draw_text_at_cursor((u8 *)D_005595F0[opt[0x18 + i] + 2]);
+                if (w->cursor == 0 && w->unkD[0] == i) {
+                    set_active_font_packed_rgba(0x80000080);
+                } else {
+                    set_active_font_packed_rgba(0x80808080);
+                }
+                draw_text_at_cursor((u8 *)D_005595F0[opt->partnerCharacter[i] + 2]);
                 set_active_font_cursor_xy(x, 0x68);
-                set_active_font_packed_rgba((w->cursor == 1 && w->unkD[0] == i) ? 0x80000080 : 0x80808080);
-                sprintf(buf, D_00560860, opt[0x1A + i]);
+                if (w->cursor == 1 && w->unkD[0] == i) {
+                    set_active_font_packed_rgba(0x80000080);
+                } else {
+                    set_active_font_packed_rgba(0x80808080);
+                }
+                sprintf(buf, D_00560860, opt->partnerCostume[i]);
                 draw_text_at_cursor((u8 *)buf);
-                y = 0x7C;
-                set_active_font_cursor_xy(x, 0x7C);
-                set_active_font_packed_rgba((w->cursor == 2 && w->unkD[0] == i) ? 0x80000080 : 0x80808080);
-                v = ((s16 *)(opt + 0x1C))[i];
+                y += 0x3C;
+                set_active_font_cursor_xy(x, y);
+                if (w->cursor == 2 && w->unkD[0] == i) {
+                    set_active_font_packed_rgba(0x80000080);
+                } else {
+                    set_active_font_packed_rgba(0x80808080);
+                }
+                v = opt->partnerModel[i];
                 if (v == 0) {
                     strcpy(buf, D_00560868);
                 } else {
@@ -4384,9 +4419,13 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
                 }
                 draw_text_at_cursor((u8 *)buf);
                 if (i == 0) {
-                    y = 0x90;
-                    set_active_font_cursor_xy(x, 0x90);
-                    set_active_font_packed_rgba(w->cursor == 3 ? 0x80000080 : 0x80808080);
+                    y += 0x14;
+                    set_active_font_cursor_xy(x, y);
+                    if (w->cursor == 3) {
+                        set_active_font_packed_rgba(0x80000080);
+                    } else {
+                        set_active_font_packed_rgba(0x80808080);
+                    }
                     draw_text_at_cursor((u8 *)D_00560870);
                     set_active_font_packed_rgba(0x80808080);
                     draw_text_at_cursor((u8 *)D_00560880);
@@ -4395,6 +4434,11 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
                     set_active_font_packed_rgba(0x80808080);
                     draw_text_at_cursor((u8 *)D_00560898);
                 }
+            }
+            i++;
+        next:
+            if (i < 2) {
+                goto again;
             }
             set_font_square_size(0x10);
             set_active_font_cursor_xy(0x40, y + 0x50);
@@ -4410,13 +4454,12 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
             go_to_difficulty_step(s);
             break;
         }
-        return;
-    }
+    } else {
     switch (s->sel) {
     case 0:
         s->unk24 = 0;
-        for (i = 0; i < 8; i++) {
-            s->elems[256 + i].visible = 1;
+        for (e = &s->elems[256], i = 0; i < 8; i++, e++) {
+            e->visible = 1;
         }
         for (i = 0; i < 5; i++) {
             s->anim[i] = 0;
@@ -4427,10 +4470,10 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
                 s->back = 1;
                 go_to_character_step(s);
                 draw_partner_step(w, s);
-                break;
+                return;
             }
             s->back = 0;
-            if (opt[5] != 0) {
+            if (((PartnerBootView *)gBootInfo)->partnerCount != 0) {
                 w->unkD[1] = 0;
             } else {
                 w->unkD[1] = 1;
@@ -4439,7 +4482,7 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
             w->unkD[1] = 0;
         }
         if (!(D_00301D7F[0] & 4)) {
-            opt[5] = 2;
+            ((PartnerBootView *)gBootInfo)->partnerCount = 2;
             go_to_difficulty_step(s);
         } else {
             s->anim[0] = 1;
@@ -4469,14 +4512,14 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
         } else if ((s->nav & 2) && w->unkD[1] == 0) {
             w->unkD[1]++;
             request_bank_twelve_sound_by_event(2);
-        } else if (s->pressed & PAD_OK) {
+        } else if (s->pressed & 0x20) {
             request_bank_twelve_sound_by_event(4);
             s->anim[4] = 2;
             s->anim[1] = 2;
             s->anim[2] = 2;
             s->timer2 = 3;
             s->sel++;
-        } else if (s->pressed & PAD_BACK) {
+        } else if (s->pressed & 0x10) {
             request_bank_twelve_sound_by_event(1);
             s->unk24 = 1;
             s->anim[4] = 2;
@@ -4507,9 +4550,9 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
                 go_to_character_step(s);
             } else {
                 if (w->unkD[1] == 0) {
-                    opt[5] = 2;
+                    ((PartnerBootView *)gBootInfo)->partnerCount = 2;
                 } else {
-                    opt[5] = 0;
+                    ((PartnerBootView *)gBootInfo)->partnerCount = 0;
                 }
                 go_to_difficulty_step(s);
             }
@@ -4517,8 +4560,10 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
         break;
     }
     draw_partner_step(w, s);
+    }
 }
-#endif
+
+
 
 
 /* Puts the title menu in state 11 with no selection.

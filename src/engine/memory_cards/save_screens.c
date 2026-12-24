@@ -1722,6 +1722,300 @@ s32 decide_button_pressed(SaveScreenWork *w) {
 }
 
 #ifdef VERSION_F2
+s32 get_session_mode_byte(void);
+/* File 2's screen 2, saving (case 2 of SaveScreen_RunF2; File 1's is SaveScreen_Saving): checks the card, asks,
+   formats as needed, writes and signs the save parts; 0 when it ends.
+   File 2 only. */
+s32 func_001C4810(SaveScreenWork *w) {
+    s32 r;
+
+    switch (w->step) {
+    case 0:
+        if (w->loaded == 0) {
+            w->step = SAVE_STEP_ERROR;
+            w->error = CARD_ERR_NOTHING_LOADED;
+            break;
+        }
+        w->step = 1;
+        w->msg = 8;
+        if (w->mode == 2 && get_session_mode_byte() == 0) {
+            McActSave0Set(w->port, w->buf2, 1);
+            start_save_of_file_n(1, 0);
+            w->step = 0xA;
+        } else {
+            McActSave0Set(w->port, w->buf1, 0);
+            if (w->mode == 3) {
+                w->writeBack = 1;
+            } else {
+                w->writeBack = 0;
+            }
+            write_and_sign_save_part(w);
+        }
+        break;
+    case 1:
+        switch (r = McActResult()) {
+        case MC_NO_SAVE:
+            fill_and_sign_save_image(w);
+            w->msg = 0xA;
+            w->step = 2;
+            w->subStep = 1;
+            w->question = SAVE_ASK_CREATE;
+            w->yesNo = 1;
+            w->cursor = 1;
+            w->wait = 5;
+            McActCheckSet();
+            w->cardRemoved = 0;
+            break;
+        case MC_BROKEN:
+            w->msg = 9;
+            w->step = 6;
+            w->error = 1;
+            break;
+        case MC_UNFORMATTED:
+            fill_and_sign_save_image(w);
+            w->msg = 0xE;
+            w->step = 2;
+            w->subStep = 1;
+            w->question = SAVE_ASK_FORMAT;
+            w->yesNo = 1;
+            w->cursor = 1;
+            w->wait = 5;
+            McActCheckSet();
+            w->cardRemoved = 0;
+            break;
+        case MC_BAD_SAVE:
+        case 0:
+            if (w->mode == 3) {
+                w->step = 5;
+                w->msg = 0x14;
+                McActSaveSet(w->port, w->buf1);
+            } else {
+                McActNewClr();
+                w->msg = 0x13;
+                if (w->mode == 2 && get_session_mode_byte() == 0 && save_block_has_extra_text(w->buf2) != 0) {
+                    register_unique_render_callback_up(draw_save_summary_panel);
+                    w->msg = 0x3A;
+                }
+                w->step = 2;
+                w->subStep = 1;
+                w->question = SAVE_ASK_TAKE_OVER;
+                w->yesNo = 1;
+                w->cursor = 1;
+                w->wait = 5;
+                McActCheckSet();
+                w->cardRemoved = 0;
+            }
+            break;
+        case MC_BUSY:
+            break;
+        default:
+        fail:
+            w->step = SAVE_STEP_ERROR;
+            w->error = r & 0xFF;
+            switch (w->error) {
+            case CARD_ERR_NO_CARD:
+                w->msg = 5;
+                break;
+            case CARD_ERR_UNFORMATTED:
+                w->msg = 6;
+                break;
+            case CARD_ERR_NO_SAVE:
+                w->msg = 7;
+                break;
+            case CARD_ERR_NO_ROOM:
+                w->msg = 0x17;
+                break;
+            }
+            break;
+        }
+        break;
+    case 2:
+        switch (w->subStep) {
+        case 0:
+            McActCheckSet();
+            w->cardRemoved = 0;
+            w->subStep++;
+            break;
+        case 1:
+            if (McActConChk(0) == 0) {
+                unregister_render_callback(draw_save_summary_panel);
+                w->cardRemoved = 1;
+                w->msg = 5;
+                w->step = 6;
+                w->error = 1;
+                w->yesNo = 0;
+                break;
+            }
+            if (decide_button_pressed(w)) {
+                unregister_render_callback(draw_save_summary_panel);
+                request_card_confirm_sound();
+                w->yesNo = 0;
+                if (w->cursor == 0) {
+                    switch (w->question) {
+                    case SAVE_ASK_CREATE:
+                        w->step = 5;
+                        w->msg = 0x14;
+                        McActSaveSet(w->port, w->buf1);
+                        break;
+                    case SAVE_ASK_FORMAT:
+                        w->step = 4;
+                        w->msg = 0xF;
+                        McActFormatSet(w->port);
+                        break;
+                    case SAVE_ASK_TAKE_OVER:
+                        w->step = 5;
+                        w->msg = 0x14;
+                        McActSaveSet(w->port, w->buf1);
+                        break;
+                    }
+                    w->wait = w->lastPoll = ps2_v_counter;
+                    break;
+                }
+                return 0;
+            }
+            if (w->wait != 0) {
+                w->wait--;
+            } else if (((w->pressed & 8) && w->cursor == 0) || ((w->pressed & 4) && w->cursor == 1)) {
+                PlComebackCameraRequest();
+                w->cursor ^= 1;
+                w->wait = 5;
+            }
+            break;
+        }
+        break;
+    case 3:
+        break;
+    case 4:
+        switch (r = McActResult()) {
+        case 0:
+            w->step = 5;
+            w->msg = 0x14;
+            McActSaveSet(w->port, w->buf1);
+            break;
+        case MC_BROKEN:
+            w->msg = 0x10;
+            w->step = 6;
+            w->error = 1;
+            break;
+        default:
+            w->step = SAVE_STEP_ERROR;
+            w->error = r & 0xFF;
+        case MC_BUSY:
+            break;
+        }
+        w->lastPoll = ps2_v_counter;
+        break;
+    case 5:
+        switch (r = McActResult()) {
+        case 0:
+            w->msg = 0x15;
+            w->step = 6;
+            w->error = 0;
+            McActNewClr();
+            gOptionsUnsaved[0] = 0;
+            if ((w->mode == 3 || w->mode == 2) && get_session_mode_byte() == 0) {
+                w->step = 7;
+                w->msg = 0x14;
+                McActSaveSet(w->port, w->buf1);
+                start_save_of_file_n(1, 0);
+                w->writeBack = 1;
+                write_and_sign_save_part(w);
+            }
+            break;
+        case MC_BROKEN:
+            w->msg = 0x16;
+            w->step++;
+            w->error = 1;
+            break;
+        case MC_UNFORMATTED:
+            w->msg = 0xE;
+            w->step = 2;
+            w->question = SAVE_ASK_FORMAT;
+            w->yesNo = 1;
+            w->cursor = 1;
+            w->wait = 5;
+            break;
+        default:
+            goto fail;
+        case MC_BUSY:
+            break;
+        }
+        w->lastPoll = ps2_v_counter;
+        break;
+    case 6:
+        if (w->pressed & 0xFFF0) {
+            request_card_confirm_sound();
+            return 0;
+        }
+        break;
+    case 7:
+        switch (r = McActResult()) {
+        case 0:
+            w->msg = 0x15;
+            w->step = 6;
+            w->error = 0;
+            McActNewClr();
+            gOptionsUnsaved[0] = 0;
+            break;
+        case MC_BROKEN:
+            w->msg = 0x16;
+            w->step = 6;
+            w->error = 1;
+            break;
+        case MC_UNFORMATTED:
+            w->msg = 0xE;
+            w->step = 2;
+            w->question = SAVE_ASK_FORMAT;
+            w->yesNo = 1;
+            w->cursor = 1;
+            w->wait = 5;
+            break;
+        default:
+            goto fail;
+        case MC_BUSY:
+            break;
+        }
+        w->lastPoll = ps2_v_counter;
+        break;
+    case 0xA:
+        switch (r = McActResult()) {
+        case MC_NO_SAVE:
+        case MC_UNFORMATTED:
+        case MC_BROKEN:
+        case MC_BAD_SAVE:
+        default:
+        /* match: one copy, which case 0 jumps back to (written as a fall-through from case 0 the step switch's
+           branches all change) */
+        write_again:
+            w->step = 1;
+            w->msg = 8;
+            McActSave0Set(w->port, w->buf1, 0);
+            w->writeBack = 0;
+            write_and_sign_save_part(w);
+            w->writeBack = 1;
+            write_and_sign_save_part(w);
+            w->writeBack = 0;
+            break;
+        case 0:
+            verify_save_block_84d0(w);
+            goto write_again;
+        case MC_BUSY:
+            break;
+        }
+        w->lastPoll = ps2_v_counter;
+        break;
+    case SAVE_STEP_ERROR:
+        if (w->pressed & 0xFFF0) {
+            request_card_confirm_sound();
+            return 0;
+        }
+        break;
+    }
+    return 1;
+}
+#endif
+
+#ifdef VERSION_F2
 
 /* Loads the flag block from the card and takes its flag sets over.
    File 2 only. */

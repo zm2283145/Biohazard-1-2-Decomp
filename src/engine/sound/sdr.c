@@ -67,7 +67,6 @@ extern char gSdrSeChgOverflowMsg[];   /* "SDR: SdrSeChg: Warning: sndque overflo
 s32 printf(const char *fmt, ...);
 #ifdef VERSION_F2
 #define SDR_WARN(...)             /* File 2 prints none of the driver's messages */
-#define sending_req func_001A7F00   /* File 2's name */
 #else
 #define SDR_WARN(...) printf(__VA_ARGS__)
 #endif
@@ -484,7 +483,7 @@ s32 SdrSetOutputMode(s32 stereo) {
 
 /* A command with optional bytes: flags in the opcode's low bits say which follow.
    Both games. */
-s32 pack_sdr_se_command_with_optional_fields(u32 cmd, u8 a, u8 b, u16 c, u8 d) {
+s32 pack_sdr_se_command_with_optional_fields(u32 cmd, s32 a, s32 b, s32 c, s32 d) {
     u32 op = cmd >> 24;
     s32 len;
     s32 hasA = op & 1;
@@ -565,7 +564,7 @@ s32 pack_sdr_word_and_payload(SdrSlot *s) {
 
 /* makebuff8: up to 4 bytes of the command word, then up to 4 more bytes
    Both games. */
-s32 makebuff8(u32 cmd, s32 len, u8 b0, u8 b1, u8 b2, u8 b3) {
+s32 makebuff8(u32 cmd, s32 len, s32 b0, s32 b1, s32 b2, s32 b3) {
     s32 sh;
     s32 n;
 
@@ -636,22 +635,29 @@ s32 makebuff_ext(u32 cmd, s32 len, s32 total) {
     return 0;
 }
 
-#ifdef NON_MATCHING /* keeps the command word in a0; the original in v0 (and three instructions fewer) */
 /* sending_req: sending request.
-   sending_req: pack one queued command; its opcode says how many bytes it takes.
+   Pack one queued command; its opcode says how many bytes it takes.
+   Both games.
+   match: the byte parameters of the two packers it calls are plain ints (as Monster Hunter's prototypes have them).
+   With u8 parameters the compiler converts each argument as it goes, which puts the command in a0 before the slot's
+   bytes are read and moves s out of a0.
    Both games. */
+// src: MH1 0x00215320
 s32 sending_req(SdrSlot *s) {
-    s32 cmd = s->id;
-    s32 op = cmd >> 24;
+    s32 op;
     s32 grp;
+    s32 cmd;
+
+    cmd = s->id;
+    op = cmd >> 24;
 
     if (op == 0x7F) {
         return 0;
     }
-    grp = op & 0xF0;
     if (op == -1) {
         return 0;
     }
+    grp = op & 0xF0;
     switch (grp) {
     case 0x00:
         return pack_sdr_se_command_with_optional_fields(cmd, SLOT_U8(s, 4), SLOT_U8(s, 5), SLOT_U16(s, 6),
@@ -672,7 +678,7 @@ s32 sending_req(SdrSlot *s) {
         if (op == 0x38 || op == 0x30 || op == 0x71 || op == 0x73) {
             return makebuff(cmd, 2);
         }
-        if (op == 0x31 || op == 0x37 || (op >= 0x39 && op <= 0x3B) || op == 0x72 || op == 0x75) {
+        if (op == 0x31 || op == 0x37 || (u32)(op - 0x39) <= 2 || op == 0x72 || op == 0x75) {
             return makebuff(cmd, 3);
         }
         if (op == 0x3D || op == 0x36 || op == 0x74) {
@@ -689,7 +695,7 @@ s32 sending_req(SdrSlot *s) {
         }
         return makebuff(cmd, 1);
     case 0x40:
-        if ((op >= 0x47 && op <= 0x4A) || op == 0x41 || op == 0x42) {
+        if ((u32)(op - 0x47) <= 3 || op == 0x41 || op == 0x42) {
             return makebuff(cmd, 2);
         }
         if (op == 0x4B) {
@@ -713,10 +719,10 @@ s32 sending_req(SdrSlot *s) {
         return makebuff(cmd, 2);
     default:
         SDR_WARN(gSdrUnknownCommandMsg);
-        break;
+        return -1;
     }
 }
-#endif
+
 
 /* SdrSendReq: sound driver, send request.
    SdrSendReq: pack the queued commands and send them (nowait: give up if the last send is still

@@ -65,10 +65,10 @@ void sfx_InitHn(SfxHn *hn, int work, int wksize) {
     hn->used = 1;
     hn->zoffset = 0;
     hn->tblPtn = 0;
-    hn->tbl[0] = base;
-    hn->tbl[1] = base + 0x400;
-    hn->tbl[2] = base + 0x800;
-    hn->tbl[3] = base + 0xC00;
+    hn->tbl[0] = (void *)base;
+    hn->tbl[1] = (void *)(base + 0x400);
+    hn->tbl[2] = (void *)(base + 0x800);
+    hn->tbl[3] = (void *)(base + 0xC00);
     hn->work = work;
     hn->wksize = wksize;
     hn->f100 = -1;
@@ -79,7 +79,7 @@ void sfx_InitHn(SfxHn *hn, int work, int wksize) {
 // src: DW4 src/cri/sfx.c SFX_SetCnvTable
 void SFX_SetCnvTable(SfxHn *hn, int index, int value) {
     SFXSET_SetTblPtn(hn, 100);
-    hn->tbl[index] = value;
+    hn->tbl[index] = (void *)value;
 }
 
 // src: DW4 src/cri/sfx.c SFX_SetTagInf

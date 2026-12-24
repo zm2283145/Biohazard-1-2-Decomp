@@ -1,5 +1,5 @@
 {
-  "inputs": "39b9dfbbbc55efb2e5f6b962fc8dfcf79c471544516c2bfd9a1087553b493066",
+  "inputs": "1dc66bc884218f9b87829978c0cf7f8482064c4a6cdd2990ae323db40c01592e",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "a2f89514e3127ffec9b1a4d30e4474a1ac56011b3345c7f2a88f98c4da3b3d2a",
-    "objects": "37fd0376e38b59629af7fb69cb6d54b145f9e308080ed71014d51f463e9f1ffb",
-    "functions": "dd967800456cb8ae4b38a8272d5970f53efcdaf11a290226c4f15550fc38140e",
-    "report": "9d90af608e0d92801f2a101fa69fe9be290f83471b2ba2ce2706b6ad12ae4b61",
+    "audit": "9ca0c18b095cfea60311986b829f4574d58b5f3a5f6602983b3abc19c5c6da65",
+    "objects": "d609f0ab09da1c228740b65499a81622fefec00ce4efc9ab3de81548a0753dbf",
+    "functions": "7d57cb16f78d685683d8efafb1dd2a9d60100aa12763ca4b7bd5cecc49871609",
+    "report": "42b603c8f22304a8bd98bca59f00c4572f69e4a8fe6702b222114a5f98537919",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -711,10 +711,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "b1e8f0bb4cf98723feb984e8d21eca7596d8b256a17c3ae9da1539f056a09e7d",
-    "objects": "d4bd76d3bf694697fa46aac3b722ef0e28d268943c9f364d3bdc8b6b17f18a9a",
-    "functions": "ec7f91985caaf709ee36925a868f533048cece1d0f2da10c79f7d8a5caa04f88",
-    "report": "61ca30a0536123fe695e621130bdf8b2b764f22a30ec1cc97b88944364646cc0",
+    "audit": "0ed82fa85e41f75df9d37ab38b16c280cf87824e88f964bf1369abead0adffb1",
+    "objects": "3798ad03ffe6df275c07831c1c5f2bbaa5417bd167d183ccaeb13ad98bb21cb9",
+    "functions": "a2232a16b62a40fbb7deb1c999cc4b02b13d72ba4f2f38889947c68aca30544f",
+    "report": "33fb8709141de6aa9d45c516c0305e7f73c34f94404c01439eea31398a2c9546",
     "tables": [
       {
         "name": "func_007100D0",

@@ -75,6 +75,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `makebuff8` | makebuff8: up to 4 bytes of the command word, then up to 4 more bytes |
 | `makebuff` | makebuff: the first len bytes of the command word |
 | `makebuff_ext` | makebuff_ext: the first len bytes of a command that goes on for total bytes (no end mark yet) |
+| `sending_req` | Pack one queued command; its opcode says how many bytes it takes |
 | `SdrSendReq` | SdrSendReq: pack the queued commands and send them (nowait: give up if the last send is still going) |
 | `flSndControll` | Sends the queued sound commands to the driver |
 | `SdrPortClr` | Queues a command that clears sound port `port` |
@@ -84,8 +85,6 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `SdrGetStateReceive` | The driver state asked for with SdrGetStateSend |
 | `SdrGetState` | Ask for a state value and read it |
 | `SdrSetRev` | SdrSetRev: reverb of an SPU2 core |
-
-Drafts that do not match the game yet: `sending_req`.
 
 ### [sebank.c](sebank.c)
 
@@ -141,6 +140,7 @@ Drafts that do not match the game yet: `sending_req`.
 | `flSndJointInit` | Starts a merged sound bank by recording where the sequence and wave data go and clearing the counts |
 | `load_s01_npc00_sound_bank_slot13` | The NPC voice bank |
 | `flSndAllStop` | Stops every sound on the sound driver |
+| `merge_sound_bank_metadata` | Combines the headers of several sound banks into the single header of the merged bank: the waves, samples, sample sets and programs of each bank after the ones ... |
 | `install_room_sound_bank_3` | Sends a bank into slot 3 (the room's) |
 | `install_room_sound_bank_2` | Sends a bank into slot 2 |
 | `request_bank1_sound_no_owner` | Sound id of bank 1: at pos when given, else plain |
@@ -157,8 +157,6 @@ Drafts that do not match the game yet: `sending_req`.
 | `service_room_sound_retrigger` | Runs one looping room sound: plays it, then replays it at fixed intervals until it is cleared |
 | `is_owner_active` | Returns 1 when the actor the reference names exists and is not hidden or disabled: 0 when it is missing, has status bit 8 set (types 0 and 1), or has ... |
 | `func_001AD1B0` |  |
-
-Drafts that do not match the game yet: `pad_sound_data_to_16_bytes`, `offset_to_pointer`, `merge_sound_bank_metadata`.
 
 ### [sebank_f2.c](sebank_f2.c)
 

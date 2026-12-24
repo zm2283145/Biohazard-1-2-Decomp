@@ -334,7 +334,6 @@ extern char D_00229E58[];
 extern char D_00229E98[];
 extern char D_00229ED8[];
 extern unsigned int D_0022A370[];
-extern unsigned int D_0022A3D0[];
 extern char D_0022A798[];
 extern char D_002319D0[];
 extern char D_00231CB8[];
@@ -3243,10 +3242,6 @@ unsigned int gPadButtonBits[28] = {
     (unsigned int)D_00200000, 0x00400000U, 0x00800000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
-
-unsigned int D_0022A3D0[8] = {
-    0x0018D190U, 0x0018D190U, 0x0018D208U, 0x0018D190U, 0x0018D190U, 0x0018D190U, 0x00000000U, 0x00000000U,
-};
 
 char gFlDiscDevice[8] = "cdrom0:";
 

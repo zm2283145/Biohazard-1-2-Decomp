@@ -15,7 +15,7 @@ See also:
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [connection/](connection) | Talking to the online servers: the network connection itself | 308 |
+| [connection/](connection) | Talking to the online servers: the network connection itself | 309 |
 | [disc_check/](disc_check) | Sony's online disc check: the steps that run and set it up. The rest of it is in libraries/ | 10 |
 | [game_session/](game_session) | An online game while it runs: joining it, passing messages, who owns which item | 132 |
 | [lobby/](lobby) | The online lobby: logging in, rooms, chat, mail | 2,466 |

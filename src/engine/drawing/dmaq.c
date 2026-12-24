@@ -224,28 +224,35 @@ static inline void send_entry(DmaQueue *q, sceDmaChan *chan, u32 entry, s32 inIn
     }
 }
 
-#ifdef NON_MATCHING   /* about 110 words off: the inlined send in the interrupt handler differs from the original */
 /* flPS2DmaInterrupt: Capcom's PS2 hardware code, DMA copy interrupt.
    The DMA-end interrupt of the queue's channel: once the packet just sent has finished, sends the next queued entry.
+   match: the handler ends in Sony's ExitHandler() (SYNC_EI), an `__asm__ volatile`: with it MWCC keeps each local
+   in one register for the whole function and shares nothing across the call or between blocks, which is how the
+   original reads (the queue entry in $s1 from its first read, b * 4 worked out again after the call).
    Both games. */
+// src: shaped after Monster Hunter 2's DmaQueue_Handler (mh2-decomp, CC0), src/main/dma_queue.c
 s32 flPS2DmaInterrupt(s32 channel) {
     DmaQueue *q = &flPs2VIF1Control;
     u32 chcr;
+    u32 entry;
     s32 b;
     u32 *list;
-    u32 entry;
 
-    if (channel == 1) {
+    switch (channel) {
+    case 1:
         chcr = HW_REG32(gDmaChannelChcr[q->channel]);
         if (chcr & 0x100) {
-            goto done;                      /* still running */
+            break;                          /* still running */
         }
         if ((chcr & 0xC) == 4) {            /* chain mode: only the tag that asked for an interrupt */
-            if (!(chcr & 0x80) || !(chcr & 0x80000000)) {
-                goto done;
+            if (!(chcr & 0x80)) {
+                break;
+            }
+            if (!(chcr & 0x80000000)) {
+                break;
             }
         } else if ((chcr & 0xC) != 0 || !(q->flags & 1)) {
-            goto done;
+            break;
         }
         b = flPs2State.bufIndex ^ 1;
         list = (u32 *)flPS2GetSystemBuffAdrs(q->handle[b]);
@@ -254,27 +261,51 @@ s32 flPS2DmaInterrupt(s32 channel) {
         if (q->rd[b] == q->size) {
             q->rd[b] = 0;
         }
-        if (ENTRY_KIND(entry) == ENTRY_READ_BACK) {           /* a read-back finished: back to normal */
+        switch (ENTRY_KIND(entry)) {
+        case ENTRY_READ_BACK:               /* a read-back finished: back to normal */
             q->flags = 0;
             HW_REG32(VIF1_STAT) = 0;
             HW_REG64(GS_BUSDIR) = 0;
             HW_REG64(GS_IMR) = gStoreImageSavedImr;
             *(volatile u128 *)VIF1_FIFO = gVifPath3UnmaskCode;
+            break;
         }
         if (q->wr[b] != q->rd[b]) {
             entry = list[q->rd[b]];
             q->current = entry;
-            if ((entry & 0x0FFFFFFF) != 0) {
-                send_entry(q, flPs2State.dmaChan[q->channel], entry, 1);
+            chcr = ENTRY_KIND(entry);
+            entry &= 0x0FFFFFFF;
+            if (entry != 0) {
+                switch (chcr) {
+                case 0:
+                case 1:
+                case 3:
+                case 4:
+                case 5:
+                    flPs2State.dmaChan[q->channel]->chcr.TTE = 1;
+                    flPs2State.dmaChan[q->channel]->chcr.TIE = 1;
+                    sceDmaSend(flPs2State.dmaChan[q->channel], (void *)entry);
+                    break;
+                case 2:
+                    adxt = ((u32 *)entry)[0x20];
+                    gStoreImageQuadwords = ((u32 *)entry)[0x21];
+                    HW_REG64(GS_CSR) = 2;               /* clear FINISH */
+                    gStoreImageSavedImr = HW_REG64(GS_IMR);
+                    HW_REG64(GS_IMR) = ~(u64)0x200;     /* let FINISH through */
+                    iEnableIntc(GS_INTC);
+                    q->flags |= 1;
+                    flPs2State.dmaChan[q->channel]->chcr.TTE = 0;
+                    flPs2State.dmaChan[q->channel]->chcr.TIE = 0;
+                    sceDmaSend(flPs2State.dmaChan[q->channel], (void *)entry);
+                    break;
+                }
             }
         }
+        break;
     }
-done:
     SYNC_EI();
     return 0;
 }
-
-#endif
 
 /* start_dma_send: start DMA copy send.
    Starts sending the frame just built (the kick), and switches to filling the other buffer.

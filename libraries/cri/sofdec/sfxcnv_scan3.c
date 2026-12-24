@@ -45,14 +45,21 @@ void sfxcnv_CnvYcc420mbToArgb8888mb(SfxHn *hn, SfxFrame *frm, void *dst, int tbl
 void sfxcnv_CnvAlphFulYcc420mbToArgb8888mb(SfxHn *hn, SfxFrame *frm, void *dst);
 void SFX_SetMaxRowToYccPln(SfxFrame *frm, int height);
 void SFX_ShiftYccPtrByLine(SfxFrame *frm, int lines);
-void CFT_Ycc420plnToA256V(CftYccPln *src, CftOutPic *out, int table);
+void CFT_Ycc420plnToA256V(CftYccPln *src, CftOutPic *out, void *table);
 void empty_original_second_partition_conversion_hook_candidate(CftYccPln *src, CftOutPic *out);
 int sfxcnv_IsCnvUpHalf();
+void sfxcnv_CallYcc420plnToArgb8888(SfxHn *hn, SfxFrame *frm, CftYccPln *src, CftOutPic *out, void *table);
+void sfxcnv_CallYcc420plnToRgb888(SfxHn *hn, SfxFrame *frm, CftYccPln *src, CftOutPic *out, void *table);
+void sfxcnv_CallYcc420plnToYuv422(SfxHn *hn, SfxFrame *frm, CftYccPln *src, CftOutPic *out, void *table);
 void CFT_Argb420ToArgb8(char *y, void *dst, int pitch, int height);
 void CFT_Ycc420mbToArgb8888(SfxPlane *src, CftOutPic *out);
-void CFT_Ycc420mbToArgb8888UserTable(SfxPlane *src, CftOutPic *out, int table);
+void CFT_Ycc420mbToArgb8888UserTable(SfxPlane *src, CftOutPic *out, void *table);
+void cft_CopyMbAlphaToArgb8888(SfxPlane *src, CftOutPic *out, void *table);
+void cft_CopyMbAlphaToArgb8888mb(SfxPlane *src, CftOutPic *out, void *table);
 void CFT_Ycc420mbToArgb8888mb(SfxPlane *src, CftOutPic *out);
-void CFT_Ycc420mbToArgb8888mbUserTable(SfxPlane *src, CftOutPic *out, int table);
+void CFT_Ycc420mbToArgb8888mbUserTable(SfxPlane *src, CftOutPic *out, void *table);
+void empty_original_split_plane_auxiliary_output_hook_candidate(CftYccPln *src, void *dst, void *cbuf, int stride,
+                                                              int height);
 
 /* Converts a frame of ARGB8888 macroblocks to ARGB8888: nothing to do for mode 0x11, the alpha merge for 0x21. */
 void sfxcnv_CnvFrmArgb8888mbToArgb8888(SfxHn *hn, SfxFrame *frm, void *dst) {
@@ -212,6 +219,42 @@ void sfxcnv_CnvFrmYcc420plnToRgb888(SfxHn *hn, SfxFrame *frm, void *dst) {
     }
 }
 
+/* Converts a planar YCC frame to RGB888. */
+/* match: the output buffer stored first, and typed char * in CftOutPic (cft.h), as the planes are. */
+void sfxcnv_CnvYcc420plnToRgb888(SfxHn *hn, SfxFrame *frm, void *dst, int useTable) {
+    CftYccPln src;
+    CftOutPic out;
+    SfxPlane *luma = &frm->plane[0];
+    SfxPlane *cb = &frm->plane[1];
+    SfxPlane *cr = &frm->plane[2];
+
+    out.addr = dst;
+    src.y = luma->addr;
+    src.u = cb->addr;
+    src.v = cr->addr;
+    src.ypitch = luma->pitch;
+    src.upitch = cb->pitch;
+    src.vpitch = cr->pitch;
+    out.width = frm->width;
+    if (sfxcnv_IsCnvUpHalf(hn) == 1) {
+        out.height = frm->height / 2;
+    } else {
+        out.height = frm->height;
+    }
+    if (hn->width != 0) {
+        out.stride = hn->width;
+    } else {
+        out.stride = luma->pitch * 3;
+    }
+    {
+        void *table = 0;
+        if (useTable == 1) {
+            table = hn->tbl[0];
+        }
+        sfxcnv_CallYcc420plnToRgb888(hn, frm, &src, &out, table);
+    }
+}
+
 /* The same for YUV422. */
 void sfxcnv_CnvFrmYcc420plnToYuv422(SfxHn *hn, SfxFrame *frm, void *dst) {
     switch (hn->compo) {
@@ -237,6 +280,47 @@ void sfxcnv_CnvFrmYcc420plnToYuv422(SfxHn *hn, SfxFrame *frm, void *dst) {
     default:
         SFXLIB_Error(hn, frm, D_00222C40 /* "E201182: CnvToYuv422 : compo is not support." */);
         break;
+    }
+}
+
+/* Converts a planar YCC frame to YUV422. */
+/* match: the output buffer stored first, and typed char * in CftOutPic (cft.h), as the planes are. */
+void sfxcnv_CnvYcc420plnToYuv422(SfxHn *hn, SfxFrame *frm, void *dst, int useTable) {
+    CftYccPln src;
+    CftOutPic out;
+    SfxPlane *luma = &frm->plane[0];
+    SfxPlane *cb = &frm->plane[1];
+    SfxPlane *cr = &frm->plane[2];
+
+    out.addr = dst;
+    src.y = luma->addr;
+    src.u = cb->addr;
+    src.v = cr->addr;
+    src.ypitch = luma->pitch;
+    src.upitch = cb->pitch;
+    src.vpitch = cr->pitch;
+    out.width = frm->width;
+    if (sfxcnv_IsCnvUpHalf(hn) == 1) {
+        out.height = frm->height / 2;
+    } else {
+        out.height = frm->height;
+    }
+    if (hn->width != 0) {
+        out.stride = hn->width;
+    } else {
+        out.stride = luma->pitch;
+    }
+    if (hn->height != 0) {
+        out.planeHeight = hn->height;
+    } else {
+        out.planeHeight = luma->height;
+    }
+    {
+        void *table = 0;
+        if (useTable == 1) {
+            table = hn->tbl[0];
+        }
+        sfxcnv_CallYcc420plnToYuv422(hn, frm, &src, &out, table);
     }
 }
 
@@ -276,6 +360,38 @@ void sfxcnv_CnvFrmYcc420plnToArgb8888(SfxHn *hn, SfxFrame *frm, void *dst) {
     default:
         SFXLIB_Error(hn, frm, D_00222AF0 /* "E201182: CnvToArgb8888 : compo is not support." */);
         break;
+    }
+}
+
+/* Converts a planar YCC frame to ARGB8888. */
+/* match: the output buffer stored first, and typed char * in CftOutPic (cft.h), as the planes are. */
+void sfxcnv_CnvYcc420plnToArgb8888(SfxHn *hn, SfxFrame *frm, void *dst, int useTable) {
+    CftYccPln src;
+    CftOutPic out;
+    SfxPlane *luma = &frm->plane[0];
+    SfxPlane *cb = &frm->plane[1];
+    SfxPlane *cr = &frm->plane[2];
+
+    out.addr = dst;
+    src.y = luma->addr;
+    src.u = cb->addr;
+    src.v = cr->addr;
+    src.ypitch = luma->pitch;
+    src.upitch = cb->pitch;
+    src.vpitch = cr->pitch;
+    out.width = frm->width;
+    if (sfxcnv_IsCnvUpHalf(hn) == 1) {
+        out.height = frm->height / 2;
+    } else {
+        out.height = frm->height;
+    }
+    out.stride = hn->width != 0 ? hn->width : luma->pitch << 2;
+    {
+        void *table = 0;
+        if (useTable == 1) {
+            table = hn->tbl[0];
+        }
+        sfxcnv_CallYcc420plnToArgb8888(hn, frm, &src, &out, table);
     }
 }
 
@@ -363,6 +479,39 @@ void sfxcnv_CnvYcc420mbToArgb8888(SfxHn *hn, SfxFrame *frm, void *dst, int useTa
     }
 }
 
+/* The macroblock frame with alpha in its lower half, to linear ARGB8888. */
+/* match: both halves set the planes in one order; CftOutPic.addr is a char pointer (cft.h). */
+void sfxcnv_CnvAlphFulYcc420mbToArgb8888(SfxHn *hn, SfxFrame *frm, void *dst) {
+    SfxPlane src;
+    CftOutPic out;
+    SfxPlane *luma = &frm->plane[0];
+
+    src.addr = luma->addr;
+    src.pitch = frm->width;
+    out.width = frm->width;
+    src.height = frm->height;
+    out.addr = dst;
+    out.height = frm->height / 2;
+    if (hn->width == 0) {
+        out.stride = luma->pitch << 2;
+    } else {
+        out.stride = hn->width;
+    }
+    CFT_Ycc420mbToArgb8888(&src, &out);
+    src.addr = luma->addr;
+    src.pitch = frm->width;
+    out.width = frm->width;
+    src.height = frm->height;
+    out.addr = dst;
+    out.height = frm->height;
+    if (hn->width == 0) {
+        out.stride = luma->pitch << 2;
+    } else {
+        out.stride = hn->width;
+    }
+    cft_CopyMbAlphaToArgb8888(&src, &out, hn->tbl[0]);
+}
+
 /* The same for YCC macroblocks to ARGB8888 macroblocks. */
 void sfxcnv_CnvFrmYcc420mbToArgb8888mb(SfxHn *hn, SfxFrame *frm, void *dst) {
     switch (hn->compo) {
@@ -421,6 +570,29 @@ void sfxcnv_CnvYcc420mbToArgb8888mb(SfxHn *hn, SfxFrame *frm, void *dst, int use
     } else {
         CFT_Ycc420mbToArgb8888mb(&src, &out);
     }
+}
+
+/* The macroblock frame with alpha in its lower half, to macroblock ARGB8888. */
+/* match: the table read as a pointer (SfxHn.tbl, sfx_ob.h) and the output buffer as a char pointer. */
+void sfxcnv_CnvAlphFulYcc420mbToArgb8888mb(SfxHn *hn, SfxFrame *frm, void *dst) {
+    SfxPlane src;
+    CftOutPic out;
+    SfxPlane *luma = &frm->plane[0];
+
+    src.pitch = frm->width;
+    src.height = frm->height;
+    src.addr = luma->addr;
+    out.height = frm->height / 2;
+    out.addr = dst;
+    out.width = frm->width;
+    CFT_Ycc420mbToArgb8888mb(&src, &out);
+    src.pitch = frm->width;
+    src.height = frm->height;
+    out.addr = dst;
+    src.addr = luma->addr;
+    out.width = frm->width;
+    out.height = frm->height;
+    cft_CopyMbAlphaToArgb8888mb(&src, &out, hn->tbl[0]);
 }
 
 /* Converts a frame whose two fields are stored apart: each field is converted on its own into every second line. */
@@ -532,4 +704,37 @@ void sfxcnv_CnvAlphFulYcc420plnToArgb8888(SfxHn *hn, SfxFrame *frm, void *dst) {
     } else {
         empty_original_second_partition_conversion_hook_candidate(&src, &out);
     }
+}
+
+/* Converts planar YCC to Y84C44: a luma buffer and a chroma buffer. The stride is the handle's width, or the luma
+   pitch when that is 0; the height the handle's, or the luma plane's when that is 0, halved for an upper-half
+   conversion. */
+void sfxcnv_CnvOpeqYcc420plnToY84C44(SfxHn *hn, SfxFrame *frm, void *ybuf, void *cbuf) {
+    CftYccPln src;
+    SfxPlane *luma = &frm->plane[0];
+    SfxPlane *cb = &frm->plane[1];
+    SfxPlane *cr = &frm->plane[2];
+    int stride;
+    int height;
+
+    src.y = luma->addr;
+    src.u = cb->addr;
+    src.v = cr->addr;
+    src.ypitch = luma->pitch;
+    src.upitch = cb->pitch;
+    src.vpitch = cr->pitch;
+    if (hn->width == 0) {
+        stride = luma->pitch;
+    } else {
+        stride = hn->width;
+    }
+    if (hn->height == 0) {
+        height = luma->height;
+    } else {
+        height = hn->height;
+    }
+    if (sfxcnv_IsCnvUpHalf(hn) == 1) {
+        height /= 2;
+    }
+    empty_original_split_plane_auxiliary_output_hook_candidate(&src, ybuf, cbuf, stride, height);
 }

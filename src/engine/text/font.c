@@ -1609,8 +1609,6 @@ u32 *end_font_packet_segment(u32 *p, u32 n) {
    (offset 2,2, one layer back, colour reduced to its top bit). Lines run across, or down the screen when
    vertical (a newline then moves one column left). Gives the end of the glyphs used.
    Both games. */
-s32 draw_expanded_glyphs_with_shadow(char *s, s32 buf, s32 vertical);
-#ifdef NON_MATCHING   /* 161 of 162 instructions: the character is kept in $a0 instead of $a1, and the registers around the lead-byte and call paths differ with it */
 s32 draw_expanded_glyphs_with_shadow(char *s, s32 buf, s32 vertical) {
     u32 *p;
     s32 half;
@@ -1655,11 +1653,13 @@ s32 draw_expanded_glyphs_with_shadow(char *s, s32 buf, s32 vertical) {
             if (c2 == 0) {
                 break;
             }
-            half = 0;
             if (((c << 8) | c2) == 0x8141) {
                 dl->x += dl->size >> 1;
                 dl->y -= dl->size >> 1;
             }
+            /* match: set after the test, so the end of this branch is a block of its own (the original's
+               separate `b`, with the next block's first instruction in its delay slot) */
+            half = 0;
         } else {
             remap_single_byte_font_code((u8)c, dl->encoding);
             half = 1;
@@ -1696,7 +1696,7 @@ s32 draw_expanded_glyphs_with_shadow(char *s, s32 buf, s32 vertical) {
     dl->ptr = p;
     return buf;
 }
-#endif
+
 
 /* The debug text printer: cell size, cursor, the sprite's depth and colour, and the packet. */
 typedef struct {

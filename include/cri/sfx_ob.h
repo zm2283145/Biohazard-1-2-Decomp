@@ -11,7 +11,10 @@ extern "C" {
 #endif
 
 typedef struct SfxChunk {
-    int valid;
+    /* match: volatile, as the handles' `used` words below. sfxzmv_GetZfrmInf shows it: the game keeps the copy of
+       `size` out of the delay slot of the branch that tests vfrm.valid, which this compiler does only after a
+       volatile read. Every other function that includes this header compiles the same with or without it. */
+    volatile int valid;
     char *data;
     int size;
 } SfxChunk;
@@ -103,7 +106,8 @@ typedef struct SfxHn {        /* 144 bytes in Outbreak */
     void *ahn;          /* 48 */
     int colAdj;         /* 52 */
     int tblPtn;         /* 56: the kind of table in tbl[0] (100: given by SFX_SetCnvTable) */
-    int tbl[4];         /* 60: four 1 KB buffers carved from the work */
+    void *tbl[4];       /* 60: four 1 KB buffers carved from the work (pointers: the converters' loads of them
+                           keep their place among the int and char * stores, sfxcnv_CnvAlphFulYcc420mbToArgb8888mb) */
     int pad76[2];
     int work;           /* 84 */
     int wksize;         /* 88 */

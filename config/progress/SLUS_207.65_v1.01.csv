@@ -41,7 +41,7 @@ address,size,name,source
 0x571080,100,service_active_category_ten_model_records_in_fixed_sixteen_slot_bank,src/game/player/player_2.c
 0x5710f0,96,initialize_category_ten_work_matrix_then_service_state_one_model_update,src/game/player/player_15.c
 0x571150,384,,
-0x5712d0,1264,,
+0x5712d0,1264,Npc_EvalTimelinePose,src/game/player/player_29.c
 0x5717c0,528,,
 0x5719d0,1024,,
 0x571dd0,228,tick_surface_mark,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
@@ -3105,7 +3105,7 @@ address,size,name,source
 0x692ee0,212,func_00660F70,src/game/scripts/scripts_24.c
 0x692fc0,520,script_op_random_filtered_type_five,src/game/scripts/scripts.c
 0x6931d0,160,script_op_restart_type_five_with_byte6e,src/game/scripts/scripts.c
-0x693270,48,,
+0x693270,48,script_op_store_banked_halfword_4ba420,src/game/scripts/scripts_2.c
 0x6932a0,292,Scr_IfPlayerInRoom,src/game/scripts/scripts.c
 0x6933d0,364,Scr_IfAllPlayersInRoom,src/game/scripts/scripts.c
 0x693540,268,script_op_condition_any_actor_excluded_predicate,src/game/scripts/scripts_24.c

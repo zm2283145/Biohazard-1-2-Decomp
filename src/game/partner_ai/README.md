@@ -335,6 +335,7 @@ Built into SINGLE.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or
 | `find_region_object_for_actor` | The room's zone that resolve_actor_applicable_room_condition's choice n names (by unk3F, + 1); NULL if none |
 | `find_region_for_actor_condition` | The same among zones[0..n) |
 | `get_single_room_node_count` | How many places room id has |
+| `choose_weighted_admitted_room_node` | A place of room `room` to go to (not `not`; with check 1 only ones find_single_cross_room_link_by_triplet allows) that the partner can reach, picked at random ... |
 | `copy_single_room_node_xyz` | Place `place` of room id's: its point |
 | `sort_nearest_active_room_nodes` | The nearest place of the room (for who, any when &lt; 0) to pos; with flags & 1 the nearest that test_nav_segment_collision says is free to reach |
 | `find_group_zero_node_with_segment_filter` |  |
@@ -347,7 +348,7 @@ Built into SINGLE.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or
 | `get_actor_destination_node` | The place the partner heads for: its own in this room, else the link's (unk10AA) |
 | `copy_actor_destination_xyz` | That place's position |
 
-Drafts that do not match the game yet: `choose_weighted_admitted_room_node`, `select_position_node_query_mode`.
+Drafts that do not match the game yet: `select_position_node_query_mode`.
 
 ### [talking_f1.c](talking_f1.c)
 

@@ -54,7 +54,8 @@ initialize_sixteen_category_ten_model_work_records_when_session_gate_enabled = 0
 service_active_category_ten_model_records_in_fixed_sixteen_slot_bank = 0x00544250; // type:func
 initialize_category_ten_work_matrix_then_service_state_one_model_update = 0x005442C0; // type:func
 bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree = 0x00544320; // type:func
-evaluate_timeline_pose_as_single_key_or_quadratic_position_and_degree_angles = 0x005444A0; // type:func
+// src: BEHAVIOUR evaluates a single-key or quadratic Bezier timeline pose and degree angles (player_29.c)
+Npc_EvalTimelinePose = 0x005444A0; // type:func
 tick_surface_mark = 0x00544DA0; // type:func guess
 dispatch_actor_category_cleanup_candidate = 0x00545530; // type:func
 animation_event_crosses_frame_candidate_00543460 = 0x00545580; // type:func

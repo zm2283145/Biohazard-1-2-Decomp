@@ -165,7 +165,7 @@ typedef struct {
 
 extern SeMerge hdpack;
 extern char gSndDataOverMsg[]; /* "SND DATA OVER!" */
-s32 merge_sound_bank_metadata(s32 n, u8 **seqs, u8 *out);
+s32 merge_sound_bank_metadata(u32 n, u8 **src, u8 *dst);
 void cScriptBase_sm_printf(const char *fmt, ...);
 void adxm_lock_counted(void);
 void adxm_unlock_counted(void);
@@ -189,14 +189,159 @@ typedef struct {
     u8 *c20;
 } SePiece;
 
-extern u8 *D_003089D0; /* the output */
-extern u8 *D_003089D4; /* its header */
-extern u8 *D_003089D8; /* its chunk-offset header */
-extern u8 *D_003089E0; /* the chunks written */
-extern u8 *D_003089E4;
-extern u8 *D_003089E8;
-extern u8 *D_003089EC;
-extern SePiece D_003089F0[16];
+typedef struct HDVERS {
+    s32 creator;
+    s32 type;
+    u32 size;
+    u16 reserved;
+    u8 major;
+    u8 minor;
+} HDVERS;
+
+typedef struct HDHEAD {
+    s32 creator;
+    s32 type;
+    u32 size;
+    u32 header_size;            /* 0x0C */
+    u32 body_size;              /* 0x10 */
+    s32 prog;                   /* 0x14 */
+    s32 sset;                   /* 0x18 */
+    s32 smpl;                   /* 0x1C */
+    s32 vagi;                   /* 0x20 */
+    s32 setb;                   /* 0x24 */
+} HDHEAD;
+
+typedef struct HDCHUNK {
+    s32 creator;
+    s32 type;
+    u32 size;
+    u32 max;
+} HDCHUNK;
+
+typedef struct HDLIST {
+    s32 creator;
+    s32 type;
+    u32 size;
+    u32 max;                    /* 0x0C highest index */
+    s32 offset[1];              /* 0x10 [max + 1], -1 = unused */
+} HDLIST;
+
+typedef struct HDVAGI {
+    u32 offset;
+    u16 rate;
+    u8 loop;
+    u8 reserved;
+} HDVAGI;
+
+typedef struct HDSMPL {
+    u16 vag;
+    u8 vel_low;
+    u8 vel_fade;
+    u8 vel_high;
+    s8 vel_pitch;
+    u8 vel_pitch_center;
+    u8 vel_pitch_curve;
+    s8 vel_amp;
+    u8 vel_amp_center;
+    u8 vel_amp_curve;
+    u8 base_note;
+    s8 detune;
+    s8 panpot;
+    u8 group;
+    u8 priority;
+    u8 volume;
+    u8 reserved;
+    u16 adsr1;
+    u16 adsr2;
+    s8 key_ar;
+    u8 key_ar_center;
+    s8 key_dr;
+    u8 key_dr_center;
+    s8 key_sr;
+    u8 key_sr_center;
+    s8 key_rr;
+    u8 key_rr_center;
+    s8 key_sl;
+    u8 key_sl_center;
+    u16 pitch_lfo_delay;
+    u16 pitch_lfo_fade;
+    u16 amp_lfo_delay;
+    u16 amp_lfo_fade;
+    u8 pitch_lfo_depth;
+    u8 amp_lfo_depth;
+} HDSMPL;
+
+typedef struct HDSSET {
+    u8 vel_curve;
+    u8 vel_low;
+    u8 vel_high;
+    u8 n;
+    u16 smpl[1];
+} HDSSET;
+
+typedef struct HDPROG {
+    u32 split;
+    u8 n;
+    u8 split_size;
+    u8 volume;
+    s8 panpot;
+    s8 transpose;
+    s8 detune;
+    s8 key_pan;
+    u8 key_pan_center;
+    u8 attr;
+    u8 reserved;
+    u8 lfo_wave;
+    u8 lfo_wave2;
+    u8 lfo_phase;
+    u8 lfo_phase2;
+    u8 lfo_random;
+    u8 lfo_random2;
+    u16 lfo_freq;
+    u16 lfo_freq2;
+    s16 lfo_pitch;
+    s16 lfo_pitch2;
+    s16 lfo_amp;
+    s16 lfo_amp2;
+    s8 x20;
+    s8 x21;
+    s8 x22;
+    s8 x23;
+} HDPROG;
+
+typedef struct HDSPLIT {
+    u16 sset;
+    u8 range_low;
+    u8 fade;
+    u8 range_high;
+    u8 number;
+    u16 bend_low;
+    u16 bend_high;
+    s8 key_pitch;
+    u8 key_pitch_center;
+    s8 key_amp;
+    u8 key_amp_center;
+    s8 key_pan;
+    u8 key_pan_center;
+    u8 volume;
+    s8 panpot;
+    s8 transpose;
+    s8 detune;
+} HDSPLIT;
+
+typedef struct HDINFO {
+    u8 *top;                    /* 0x00 */
+    HDVERS *vers;               /* 0x04 */
+    HDHEAD *head;               /* 0x08 */
+    s32 setb;                   /* 0x0C */
+    HDLIST *prog;               /* 0x10 */
+    HDLIST *sset;               /* 0x14 */
+    HDLIST *smpl;               /* 0x18 */
+    HDLIST *vagi;               /* 0x1C */
+} HDINFO;
+
+extern HDINFO D_003089D0;
+extern HDINFO D_003089F0[16];
 void flMemset(void *p, u8 value, s32 size);
 s8 func_00584790(u8 item); /* GAME.BIN */
 void request_actor_sound_or_class1_remap(DrawObjFull *o, s32 se);
@@ -1280,252 +1425,425 @@ void flSndAllStop(void) {
     SdrAllStop();
 }
 
-#ifdef NON_MATCHING /* not matching, and not checked instruction by instruction: some offsets, constants or calls read
-   differently from the original */
-#define CH_SIZE(c) (*(s32 *)((c) + 8))
-#define CH_LAST(c) (*(s32 *)((c) + 0xC))
-#define CH_OFF(c, j) (*(s32 *)((c) + 0x10 + (j) * 4))
-
-/* Pads the output to the next 16-byte boundary with 0xFF bytes.
+#pragma push
+/* match: built at optimization level 4 while the rest of the file is at level 3 (209 words differ at level 3). Each
+   chunk has its own counters, table pointer, record pointer and write pointer; their declaration order sets the
+   registers (within a chunk: base, table, record, write pointer), and the sample sets walk their sets with k and
+   each set's entries with their own counter. The programs' write pointer starts from an integer sum
+   (`(u32)table + count * 4`): as a pointer sum the compiler adds the table's 0x10 last. */
+#pragma optimization_level 4
+/* Combines the headers of several sound banks into the single header of the merged bank: the waves, samples, sample
+   sets and programs of each bank after the ones before, renumbered; each chunk padded with 0xFF to 16 bytes. Returns
+   the header's size, or -4 when two banks use one program number. Capcom's name is HdMerge (Monster Hunter's).
    Both games. */
-static u8 *pad_sound_data_to_16_bytes(u8 *p, u8 *chunk) {
-    u32 k = 0x10 - ((p - chunk) & 0xF);
-    u32 i;
-
-    if (k != 0x10) {
-        for (i = 0; i < k; i++) {
-            *p++ = 0xFF;
-        }
-    }
-    return p;
-}
-
-/* Turns an offset inside a bank into a pointer, keeping -1 as "no data".
-   Both games. */
-static u8 *offset_to_pointer(u8 *base, s32 off) {
-    return off == -1 ? (u8 *)-1 : base + off;
-}
-
-/* Combines the headers of several sound banks into the single header of the merged bank.
-   Both games. */
-s32 merge_sound_bank_metadata(s32 n, u8 **seqs, u8 *out) {
-    u16 nA[16];
-    u16 nB[16];
-    u16 nC[16];
+// src: MH1 0x0021E310
+s32 merge_sound_bank_metadata(u32 n, u8 **src, u8 *dst) {
+    u16 vcnt[16];
+    u16 scnt[16];
+    u16 sscnt[16];
     u32 i;
     u32 j;
+    u32 vagiPad;
     u32 k;
-    u8 *src;
-    u8 *dst;
-    s32 *tab;
-    s32 waves;
-    u16 acc;
+    u32 entry;
+    u32 m;
+    u32 pad;
+    s32 *vagiTbl;
+    u8 *fill;
+    u8 *vagiOut;
+    u32 body;
+    u16 vagiBase;
+    s32 *smplTbl;
+    s32 off;
+    HDSMPL *smplIn;
+    u8 *smplOut;
+    u16 smplBase;
+    s32 *ssetTbl;
+    HDSSET *ssetIn;
+    u8 *ssetOut;
+    u16 *ids;
+    u16 ssetBase;
+    HDPROG *progIn;
+    u8 *progOut;
+    HDSPLIT *splitIn;
+    s32 *srcOff;
+    s32 *dstOff;
 
-    flMemset(nA, 0, 0x20);
-    flMemset(nB, 0, 0x20);
-    flMemset(nC, 0, 0x20);
+    flMemset(vcnt, 0, 0x20);
+    flMemset(scnt, 0, 0x20);
+    flMemset(sscnt, 0, 0x20);
     flMemset(&D_003089D0, 0, 0x20);
     flMemset(D_003089F0, 0, 0x200);
-    for (i = 0; i < (u32)n; i++) {
-        SePiece *p = &D_003089F0[i];
-        p->base = seqs[i];
-        p->base2 = p->base;
-        p->hdr = p->base + 0x10;
-        p->c24 = offset_to_pointer(p->base, *(s32 *)(p->hdr + 0x24));
-        p->c14 = offset_to_pointer(p->base, *(s32 *)(p->hdr + 0x14));
-        p->c18 = offset_to_pointer(p->base, *(s32 *)(p->hdr + 0x18));
-        p->c1C = offset_to_pointer(p->base, *(s32 *)(p->hdr + 0x1C));
-        p->c20 = offset_to_pointer(p->base, *(s32 *)(p->hdr + 0x20));
+    for (i = 0; i < n; i++) {
+        D_003089F0[i].top = src[i];
+        D_003089F0[i].vers = (HDVERS *)D_003089F0[i].top;
+        D_003089F0[i].head = (HDHEAD *)(D_003089F0[i].top + 0x10);
+        D_003089F0[i].setb = (D_003089F0[i].head->setb == -1) ? -1
+                                                   : (s32)(D_003089F0[i].top + D_003089F0[i].head->setb);
+        D_003089F0[i].prog = (HDLIST *)((D_003089F0[i].head->prog == -1) ? -1
+                                                          : (s32)(D_003089F0[i].top + D_003089F0[i].head->prog));
+        D_003089F0[i].sset = (HDLIST *)((D_003089F0[i].head->sset == -1) ? -1
+                                                          : (s32)(D_003089F0[i].top + D_003089F0[i].head->sset));
+        D_003089F0[i].smpl = (HDLIST *)((D_003089F0[i].head->smpl == -1) ? -1
+                                                          : (s32)(D_003089F0[i].top + D_003089F0[i].head->smpl));
+        D_003089F0[i].vagi = (HDLIST *)((D_003089F0[i].head->vagi == -1) ? -1
+                                                          : (s32)(D_003089F0[i].top + D_003089F0[i].head->vagi));
     }
 
-    D_003089D0 = out;
-    D_003089D4 = D_003089D0;
-    memcpy(D_003089D4, D_003089F0[0].base2, 0x10);
-    *(s32 *)(D_003089D4 + 8) = 0x10;
-    D_003089D8 = D_003089D0 + 0x10;
-    memcpy(D_003089D8, D_003089F0[0].hdr, 0x28);
-    for (k = 0; k < 7; k++) {
-        *(s32 *)(D_003089D8 + 0xC + k * 4) = -1;
+    D_003089D0.top = dst;
+    D_003089D0.vers = (HDVERS *)D_003089D0.top;
+    {
+        HDVERS *d = D_003089D0.vers;
+        HDVERS *s = D_003089F0[0].vers;
+
+        d->creator = s->creator;
+        d->type = s->type;
+        d->size = s->size;
+        d->reserved = s->reserved;
+        d->major = s->major;
+        d->minor = s->minor;
     }
-    dst = D_003089D8 + 0x28;
-    for (k = 0; k < 24; k++) {
-        *dst++ = 0xFF;
+    D_003089D0.vers->size = 0x10;
+    D_003089D0.head = (HDHEAD *)(D_003089D0.top + 0x10);
+    {
+        HDHEAD *d = D_003089D0.head;
+        HDHEAD *s = D_003089F0[0].head;
+
+        d->creator = s->creator;
+        d->type = s->type;
+        d->size = s->size;
+        d->header_size = s->header_size;
+        d->body_size = s->body_size;
+        d->prog = s->prog;
+        d->sset = s->sset;
+        d->smpl = s->smpl;
+        d->vagi = s->vagi;
+        d->setb = s->setb;
+    }
+    D_003089D0.head->header_size = -1;
+    D_003089D0.head->body_size = -1;
+    D_003089D0.head->prog = -1;
+    D_003089D0.head->sset = -1;
+    D_003089D0.head->smpl = -1;
+    D_003089D0.head->vagi = -1;
+    D_003089D0.head->setb = -1;
+    fill = (u8 *)D_003089D0.head + 0x28;
+    for (i = 0; i < 24; i++) {
+        *fill++ = 0xFF;
     }
 
-    /* chunk 0x20: 8-byte entries; the first word moves by the wave bytes before */
-    D_003089EC = dst;
-    memcpy(D_003089EC, D_003089F0[0].c20, 0x10);
-    CH_SIZE(D_003089EC) = -1;
-    CH_LAST(D_003089EC) = 0;
-    for (i = 0; i < (u32)n; i++) {
-        src = D_003089F0[i].c20;
-        if (src != (u8 *)-1) {
-            nA[i] = CH_LAST(src) + 1;
-            CH_LAST(D_003089EC) += nA[i];
-        }
-    }
-    CH_LAST(D_003089EC)--;
-    tab = (s32 *)(D_003089EC + 0x10);
-    dst = (u8 *)tab + (CH_LAST(D_003089EC) + 1) * 4;
-    waves = 0;
-    for (i = 0; i < (u32)n; i++) {
-        src = D_003089F0[i].c20;
-        if (src == (u8 *)-1) {
-            continue;
-        }
-        for (j = 0; j < nA[i]; j++) {
-            s32 o = CH_OFF(src, j);
-            if (o != -1) {
-                *tab++ = dst - D_003089EC;
-                memcpy(dst, src + o, 8);
-                *(s32 *)dst += waves;
-                dst += 8;
-            } else {
-                *tab++ = o;
-            }
-        }
-        waves += *(s32 *)(D_003089F0[i].hdr + 0x10);
-    }
-    dst = pad_sound_data_to_16_bytes(dst, D_003089EC);
-    CH_SIZE(D_003089EC) = dst - D_003089EC;
+    /* wave info */
+    D_003089D0.vagi = (HDLIST *)fill;
+    {
+        HDLIST *d;
+        HDLIST *s;
 
-    /* chunk 0x1C: 0x2A-byte entries; the first halfword indexes chunk 0x20 */
-    D_003089E8 = dst;
-    memcpy(D_003089E8, D_003089F0[0].c1C, 0x10);
-    CH_SIZE(D_003089E8) = -1;
-    CH_LAST(D_003089E8) = 0;
-    for (i = 0; i < (u32)n; i++) {
-        src = D_003089F0[i].c1C;
-        if (src != (u8 *)-1) {
-            nB[i] = CH_LAST(src) + 1;
-            CH_LAST(D_003089E8) += nB[i];
-        }
-    }
-    CH_LAST(D_003089E8)--;
-    tab = (s32 *)(D_003089E8 + 0x10);
-    dst = (u8 *)tab + (CH_LAST(D_003089E8) + 1) * 4;
-    acc = 0;
-    for (i = 0; i < (u32)n; i++) {
-        src = D_003089F0[i].c1C;
-        if (src == (u8 *)-1) {
-            continue;
-        }
-        for (j = 0; j < nB[i]; j++) {
-            s32 o = CH_OFF(src, j);
-            if (o != -1) {
-                *tab++ = dst - D_003089E8;
-                memcpy(dst, src + o, 0x2A);
-                *(u16 *)dst += acc;
-                dst += 0x2A;
-            } else {
-                *tab++ = o;
-            }
-        }
-        acc += nA[i];
-    }
-    dst = pad_sound_data_to_16_bytes(dst, D_003089E8);
-    CH_SIZE(D_003089E8) = dst - D_003089E8;
+        s = D_003089F0[0].vagi;
+        d = D_003089D0.vagi;
 
-    /* chunk 0x18: {4 bytes, the 4th a count} then that many halfwords indexing chunk 0x1C */
-    D_003089E4 = dst;
-    memcpy(D_003089E4, D_003089F0[0].c18, 0x10);
-    CH_SIZE(D_003089E4) = -1;
-    CH_LAST(D_003089E4) = 0;
-    for (i = 0; i < (u32)n; i++) {
-        src = D_003089F0[i].c18;
-        if (src != (u8 *)-1) {
-            nC[i] = CH_LAST(src) + 1;
-            CH_LAST(D_003089E4) += nC[i];
+        d->creator = s->creator;
+        d->type = s->type;
+        d->size = s->size;
+        d->max = s->max;
+    }
+    D_003089D0.vagi->size = -1;
+    D_003089D0.vagi->max = 0;
+    for (i = 0; i < n; i++) {
+        if ((s32)D_003089F0[i].vagi != -1) {
+            vcnt[i] = D_003089F0[i].vagi->max + 1;
+            D_003089D0.vagi->max += vcnt[i];
         }
     }
-    CH_LAST(D_003089E4)--;
-    tab = (s32 *)(D_003089E4 + 0x10);
-    dst = (u8 *)tab + (CH_LAST(D_003089E4) + 1) * 4;
-    acc = 0;
-    for (i = 0; i < (u32)n; i++) {
-        src = D_003089F0[i].c18;
-        if (src == (u8 *)-1) {
-            continue;
-        }
-        for (j = 0; j < nC[i]; j++, tab++) {
-            s32 o = CH_OFF(src, j);
-            if (o != -1) {
-                u8 *e = src + o;
-                u16 *v = (u16 *)(e + 4);
-                *tab = dst - D_003089E4;
-                memcpy(dst, e, 4);
-                dst += 4;
-                for (k = 0; k < e[3]; k++) {
-                    *(u16 *)dst = *v++ + acc;
-                    dst += 2;
+    D_003089D0.vagi->max--;
+    vagiTbl = D_003089D0.vagi->offset;
+    vagiOut = (u8 *)(vagiTbl + (D_003089D0.vagi->max + 1));
+    body = 0;
+    for (i = 0; i < n; i++) {
+        if ((s32)D_003089F0[i].vagi != -1) {
+            for (j = 0; j < vcnt[i]; j++) {
+                s32 o = D_003089F0[i].vagi->offset[j];
+                if (o != -1) {
+                    HDVAGI *v = (HDVAGI *)(o + (s32)D_003089F0[i].vagi);
+                    *vagiTbl++ = vagiOut - (u8 *)D_003089D0.vagi;
+                    ((HDVAGI *)vagiOut)->offset = v->offset;
+                    ((HDVAGI *)vagiOut)->rate = v->rate;
+                    ((HDVAGI *)vagiOut)->loop = v->loop;
+                    ((HDVAGI *)vagiOut)->reserved = v->reserved;
+                    ((HDVAGI *)vagiOut)->offset += body;
+                    vagiOut += 8;
+                } else {
+                    *vagiTbl++ = o;
                 }
-            } else {
-                *tab = o;
             }
+            body += D_003089F0[i].head->body_size;
         }
-        acc += nB[i];
     }
-    dst = pad_sound_data_to_16_bytes(dst, D_003089E4);
-    CH_SIZE(D_003089E4) = dst - D_003089E4;
+    vagiPad = 0x10 - ((vagiOut - (u8 *)D_003089D0.vagi) & 0xF);
+    if (vagiPad != 0x10) {
+        for (k = 0; k < vagiPad; k++) {
+            *vagiOut++ = 0xFF;
+        }
+    }
+    D_003089D0.vagi->size = vagiOut - (u8 *)D_003089D0.vagi;
 
-    /* chunk 0x14: programs by number, each a 0x24-byte header and [4] 0x14-byte entries whose
-       first halfword indexes chunk 0x18; two pieces may not use the same number */
-    D_003089E0 = dst;
-    memcpy(D_003089E0, D_003089F0[0].c14, 0x10);
-    CH_SIZE(D_003089E0) = -1;
-    *(u32 *)(D_003089E0 + 0xC) = 0;
-    for (i = 0; i < (u32)n; i++) {
-        src = D_003089F0[i].c14;
-        if (src != (u8 *)-1 && *(u32 *)(D_003089E0 + 0xC) < *(u32 *)(src + 0xC)) {
-            *(u32 *)(D_003089E0 + 0xC) = *(u32 *)(src + 0xC);
-        }
-    }
-    for (k = 0; k <= *(u32 *)(D_003089E0 + 0xC); k++) {
-        CH_OFF(D_003089E0, k) = -1;
-    }
-    dst = D_003089E0 + 0x10 + (*(u32 *)(D_003089E0 + 0xC) + 1) * 4;
-    acc = 0;
-    for (i = 0; i < (u32)n; i++) {
-        src = D_003089F0[i].c14;
-        if (src == (u8 *)-1) {
-            continue;
-        }
-        for (j = 0; j <= *(u32 *)(src + 0xC); j++) {
-            u8 *e;
-            u8 *s;
-            if (CH_OFF(src, j) == -1) {
-                continue;
-            }
-            if (CH_OFF(D_003089E0, j) != -1) {
-                return -4;
-            }
-            CH_OFF(D_003089E0, j) = dst - D_003089E0;
-            e = src + CH_OFF(src, j);
-            memcpy(dst, e, 0x24);
-            dst += 0x24;
-            s = e + 0x24;
-            for (k = 0; k < e[4]; k++) {
-                memcpy(dst, s, 0x14);
-                s += 0x14;
-                *(u16 *)dst += acc;
-                dst += 0x14;
-            }
-        }
-        acc += nC[i];
-    }
-    dst = pad_sound_data_to_16_bytes(dst, D_003089E0);
-    CH_SIZE(D_003089E0) = dst - D_003089E0;
+    /* samples */
+    D_003089D0.smpl = (HDLIST *)vagiOut;
+    {
+        HDLIST *d;
+        HDLIST *s;
 
-    *(s32 *)(D_003089D8 + 0xC) = dst - D_003089D0;
-    *(s32 *)(D_003089D8 + 0x10) = waves;
-    *(s32 *)(D_003089D8 + 0x14) = D_003089E0 - D_003089D0;
-    *(s32 *)(D_003089D8 + 0x18) = D_003089E4 - D_003089D0;
-    *(s32 *)(D_003089D8 + 0x1C) = D_003089E8 - D_003089D0;
-    *(s32 *)(D_003089D8 + 0x20) = D_003089EC - D_003089D0;
-    *(s32 *)(D_003089D8 + 0x24) = -1;
-    return *(s32 *)(D_003089D8 + 0xC);
+        s = D_003089F0[0].smpl;
+        d = D_003089D0.smpl;
+
+        d->creator = s->creator;
+        d->type = s->type;
+        d->size = s->size;
+        d->max = s->max;
+    }
+    D_003089D0.smpl->size = -1;
+    D_003089D0.smpl->max = 0;
+    for (i = 0; i < n; i++) {
+        if ((s32)D_003089F0[i].smpl != -1) {
+            scnt[i] = D_003089F0[i].smpl->max + 1;
+            D_003089D0.smpl->max += scnt[i];
+        }
+    }
+    D_003089D0.smpl->max--;
+    smplTbl = D_003089D0.smpl->offset;
+    smplOut = (u8 *)(smplTbl + (D_003089D0.smpl->max + 1));
+    vagiBase = 0;
+    for (i = 0; i < n; i++) {
+        if ((s32)D_003089F0[i].smpl != -1) {
+            for (j = 0; j < scnt[i]; j++) {
+                off = D_003089F0[i].smpl->offset[j];
+                if (off != -1) {
+                    smplIn = (HDSMPL *)(off + (s32)D_003089F0[i].smpl);
+                    *smplTbl++ = smplOut - (u8 *)D_003089D0.smpl;
+                    ((HDSMPL *)smplOut)->vag = smplIn->vag;
+                    ((HDSMPL *)smplOut)->vel_low = smplIn->vel_low;
+                    ((HDSMPL *)smplOut)->vel_fade = smplIn->vel_fade;
+                    ((HDSMPL *)smplOut)->vel_high = smplIn->vel_high;
+                    ((HDSMPL *)smplOut)->vel_pitch = smplIn->vel_pitch;
+                    ((HDSMPL *)smplOut)->vel_pitch_center = smplIn->vel_pitch_center;
+                    ((HDSMPL *)smplOut)->vel_pitch_curve = smplIn->vel_pitch_curve;
+                    ((HDSMPL *)smplOut)->vel_amp = smplIn->vel_amp;
+                    ((HDSMPL *)smplOut)->vel_amp_center = smplIn->vel_amp_center;
+                    ((HDSMPL *)smplOut)->vel_amp_curve = smplIn->vel_amp_curve;
+                    ((HDSMPL *)smplOut)->base_note = smplIn->base_note;
+                    ((HDSMPL *)smplOut)->detune = smplIn->detune;
+                    ((HDSMPL *)smplOut)->panpot = smplIn->panpot;
+                    ((HDSMPL *)smplOut)->group = smplIn->group;
+                    ((HDSMPL *)smplOut)->priority = smplIn->priority;
+                    ((HDSMPL *)smplOut)->volume = smplIn->volume;
+                    ((HDSMPL *)smplOut)->reserved = smplIn->reserved;
+                    ((HDSMPL *)smplOut)->adsr1 = smplIn->adsr1;
+                    ((HDSMPL *)smplOut)->adsr2 = smplIn->adsr2;
+                    ((HDSMPL *)smplOut)->key_ar = smplIn->key_ar;
+                    ((HDSMPL *)smplOut)->key_ar_center = smplIn->key_ar_center;
+                    ((HDSMPL *)smplOut)->key_dr = smplIn->key_dr;
+                    ((HDSMPL *)smplOut)->key_dr_center = smplIn->key_dr_center;
+                    ((HDSMPL *)smplOut)->key_sr = smplIn->key_sr;
+                    ((HDSMPL *)smplOut)->key_sr_center = smplIn->key_sr_center;
+                    ((HDSMPL *)smplOut)->key_rr = smplIn->key_rr;
+                    ((HDSMPL *)smplOut)->key_rr_center = smplIn->key_rr_center;
+                    ((HDSMPL *)smplOut)->key_sl = smplIn->key_sl;
+                    ((HDSMPL *)smplOut)->key_sl_center = smplIn->key_sl_center;
+                    ((HDSMPL *)smplOut)->pitch_lfo_delay = smplIn->pitch_lfo_delay;
+                    ((HDSMPL *)smplOut)->pitch_lfo_fade = smplIn->pitch_lfo_fade;
+                    ((HDSMPL *)smplOut)->amp_lfo_delay = smplIn->amp_lfo_delay;
+                    ((HDSMPL *)smplOut)->amp_lfo_fade = smplIn->amp_lfo_fade;
+                    ((HDSMPL *)smplOut)->pitch_lfo_depth = smplIn->pitch_lfo_depth;
+                    ((HDSMPL *)smplOut)->amp_lfo_depth = smplIn->amp_lfo_depth;
+                    ((HDSMPL *)smplOut)->vag += vagiBase;
+                    smplOut += 0x2A;
+                } else {
+                    *smplTbl++ = off;
+                }
+            }
+            vagiBase += vcnt[i];
+        }
+    }
+    pad = 0x10 - ((smplOut - (u8 *)D_003089D0.smpl) & 0xF);
+    if (pad != 0x10) {
+        for (m = 0; m < pad; m++) {
+            *smplOut++ = 0xFF;
+        }
+    }
+    D_003089D0.smpl->size = smplOut - (u8 *)D_003089D0.smpl;
+
+    /* sample sets */
+    D_003089D0.sset = (HDLIST *)smplOut;
+    {
+        HDLIST *d;
+        HDLIST *s;
+
+        s = D_003089F0[0].sset;
+        d = D_003089D0.sset;
+
+        d->creator = s->creator;
+        d->type = s->type;
+        d->size = s->size;
+        d->max = s->max;
+    }
+    D_003089D0.sset->size = -1;
+    D_003089D0.sset->max = 0;
+    for (i = 0; i < n; i++) {
+        if ((s32)D_003089F0[i].sset != -1) {
+            sscnt[i] = D_003089F0[i].sset->max + 1;
+            D_003089D0.sset->max += sscnt[i];
+        }
+    }
+    D_003089D0.sset->max--;
+    ssetTbl = D_003089D0.sset->offset;
+    ssetOut = (u8 *)(ssetTbl + (D_003089D0.sset->max + 1));
+    smplBase = 0;
+    for (i = 0; i < n; i++) {
+        if ((s32)D_003089F0[i].sset != -1) {
+            for (k = 0; k < sscnt[i]; k++) {
+                off = D_003089F0[i].sset->offset[k];
+                if (off != -1) {
+                    ssetIn = (HDSSET *)(off + (s32)D_003089F0[i].sset);
+                    ids = ssetIn->smpl;
+                    *ssetTbl = ssetOut - (u8 *)D_003089D0.sset;
+                    ((HDSSET *)ssetOut)->vel_curve = ssetIn->vel_curve;
+                    ((HDSSET *)ssetOut)->vel_low = ssetIn->vel_low;
+                    ((HDSSET *)ssetOut)->vel_high = ssetIn->vel_high;
+                    ((HDSSET *)ssetOut)->n = ssetIn->n;
+                    ssetOut += 4;
+                    for (entry = 0; entry < ssetIn->n; entry++) {
+                        *(u16 *)ssetOut = *ids++ + smplBase;
+                        ssetOut += 2;
+                    }
+                    ssetTbl++;
+                } else {
+                    *ssetTbl++ = off;
+                }
+            }
+            smplBase += scnt[i];
+        }
+    }
+    pad = 0x10 - ((ssetOut - (u8 *)D_003089D0.sset) & 0xF);
+    if (pad != 0x10) {
+        for (k = 0; k < pad; k++) {
+            *ssetOut++ = 0xFF;
+        }
+    }
+    D_003089D0.sset->size = ssetOut - (u8 *)D_003089D0.sset;
+
+    /* programs */
+    D_003089D0.prog = (HDLIST *)ssetOut;
+    {
+        HDLIST *d;
+        HDLIST *s;
+
+        s = D_003089F0[0].prog;
+        d = D_003089D0.prog;
+
+        d->creator = s->creator;
+        d->type = s->type;
+        d->size = s->size;
+        d->max = s->max;
+    }
+    D_003089D0.prog->size = -1;
+    D_003089D0.prog->max = 0;
+    for (i = 0; i < n; i++) {
+        if ((s32)D_003089F0[i].prog != -1) {
+            if (D_003089D0.prog->max < D_003089F0[i].prog->max) {
+                D_003089D0.prog->max = D_003089F0[i].prog->max;
+            }
+        }
+    }
+    for (i = 0; i <= D_003089D0.prog->max; i++) {
+        D_003089D0.prog->offset[i] = -1;
+    }
+    progOut = (u8 *)((u32)D_003089D0.prog->offset + (D_003089D0.prog->max + 1) * 4);
+    ssetBase = 0;
+    for (i = 0; i < n; i++) {
+        if ((s32)D_003089F0[i].prog != -1) {
+            for (j = 0; j <= D_003089F0[i].prog->max; j++) {
+                srcOff = &D_003089F0[i].prog->offset[j];
+                dstOff = &D_003089D0.prog->offset[j];
+                if (*srcOff != -1) {
+                    if (*dstOff != -1) {
+                        return -4;
+                    }
+                    *dstOff = progOut - (u8 *)D_003089D0.prog;
+                    progIn = (HDPROG *)(*srcOff + (s32)D_003089F0[i].prog);
+                    splitIn = (HDSPLIT *)(progIn + 1);
+                    ((HDPROG *)progOut)->split = progIn->split;
+                    ((HDPROG *)progOut)->n = progIn->n;
+                    ((HDPROG *)progOut)->split_size = progIn->split_size;
+                    ((HDPROG *)progOut)->volume = progIn->volume;
+                    ((HDPROG *)progOut)->panpot = progIn->panpot;
+                    ((HDPROG *)progOut)->transpose = progIn->transpose;
+                    ((HDPROG *)progOut)->detune = progIn->detune;
+                    ((HDPROG *)progOut)->key_pan = progIn->key_pan;
+                    ((HDPROG *)progOut)->key_pan_center = progIn->key_pan_center;
+                    ((HDPROG *)progOut)->attr = progIn->attr;
+                    ((HDPROG *)progOut)->reserved = progIn->reserved;
+                    ((HDPROG *)progOut)->lfo_wave = progIn->lfo_wave;
+                    ((HDPROG *)progOut)->lfo_wave2 = progIn->lfo_wave2;
+                    ((HDPROG *)progOut)->lfo_phase = progIn->lfo_phase;
+                    ((HDPROG *)progOut)->lfo_phase2 = progIn->lfo_phase2;
+                    ((HDPROG *)progOut)->lfo_random = progIn->lfo_random;
+                    ((HDPROG *)progOut)->lfo_random2 = progIn->lfo_random2;
+                    ((HDPROG *)progOut)->lfo_freq = progIn->lfo_freq;
+                    ((HDPROG *)progOut)->lfo_freq2 = progIn->lfo_freq2;
+                    ((HDPROG *)progOut)->lfo_pitch = progIn->lfo_pitch;
+                    ((HDPROG *)progOut)->lfo_pitch2 = progIn->lfo_pitch2;
+                    ((HDPROG *)progOut)->lfo_amp = progIn->lfo_amp;
+                    ((HDPROG *)progOut)->lfo_amp2 = progIn->lfo_amp2;
+                    ((HDPROG *)progOut)->x20 = progIn->x20;
+                    ((HDPROG *)progOut)->x21 = progIn->x21;
+                    ((HDPROG *)progOut)->x22 = progIn->x22;
+                    ((HDPROG *)progOut)->x23 = progIn->x23;
+                    progOut += 0x24;
+                    for (k = 0; k < progIn->n; k++) {
+                        ((HDSPLIT *)progOut)->sset = splitIn->sset;
+                        ((HDSPLIT *)progOut)->range_low = splitIn->range_low;
+                        ((HDSPLIT *)progOut)->fade = splitIn->fade;
+                        ((HDSPLIT *)progOut)->range_high = splitIn->range_high;
+                        ((HDSPLIT *)progOut)->number = splitIn->number;
+                        ((HDSPLIT *)progOut)->bend_low = splitIn->bend_low;
+                        ((HDSPLIT *)progOut)->bend_high = splitIn->bend_high;
+                        ((HDSPLIT *)progOut)->key_pitch = splitIn->key_pitch;
+                        ((HDSPLIT *)progOut)->key_pitch_center = splitIn->key_pitch_center;
+                        ((HDSPLIT *)progOut)->key_amp = splitIn->key_amp;
+                        ((HDSPLIT *)progOut)->key_amp_center = splitIn->key_amp_center;
+                        ((HDSPLIT *)progOut)->key_pan = splitIn->key_pan;
+                        ((HDSPLIT *)progOut)->key_pan_center = splitIn->key_pan_center;
+                        ((HDSPLIT *)progOut)->volume = splitIn->volume;
+                        ((HDSPLIT *)progOut)->panpot = splitIn->panpot;
+                        ((HDSPLIT *)progOut)->transpose = splitIn->transpose;
+                        ((HDSPLIT *)progOut)->detune = splitIn->detune;
+                        splitIn++;
+                        ((HDSPLIT *)progOut)->sset += ssetBase;
+                        progOut += 0x14;
+                    }
+                }
+            }
+            ssetBase += sscnt[i];
+        }
+    }
+    pad = 0x10 - ((progOut - (u8 *)D_003089D0.prog) & 0xF);
+    if (pad != 0x10) {
+        for (k = 0; k < pad; k++) {
+            *progOut++ = 0xFF;
+        }
+    }
+    D_003089D0.prog->size = progOut - (u8 *)D_003089D0.prog;
+
+    D_003089D0.head->header_size = progOut - D_003089D0.top;
+    D_003089D0.head->body_size = body;
+    D_003089D0.head->prog = (u8 *)D_003089D0.prog - D_003089D0.top;
+    D_003089D0.head->sset = (u8 *)D_003089D0.sset - D_003089D0.top;
+    D_003089D0.head->smpl = (u8 *)D_003089D0.smpl - D_003089D0.top;
+    D_003089D0.head->vagi = (u8 *)D_003089D0.vagi - D_003089D0.top;
+    D_003089D0.head->setb = -1;
+    return D_003089D0.head->header_size;
 }
-#endif
+#pragma pop
+
 
 /* Sends a bank into slot 3 (the room's).
    Both games. */

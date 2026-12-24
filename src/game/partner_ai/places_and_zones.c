@@ -148,7 +148,6 @@ s32 get_single_room_node_count(s32 id) {
 /* A place of room `room` to go to (not `not`; with check 1 only ones find_single_cross_room_link_by_triplet allows) that
    the partner can reach, picked at random by the places' weights; -1 none.
    Both games. */
-#ifdef NON_MATCHING   /* 24 words off: order of the address set-up and registers in the sort */
 s8 choose_weighted_admitted_room_node(DrawObjFull *obj, s32 not, s32 room, s32 check) {
     s32 i;
     s32 n;
@@ -160,10 +159,12 @@ s8 choose_weighted_admitted_room_node(DrawObjFull *obj, s32 not, s32 room, s32 c
     s32 *np;
     u8 *wt;
     s32 j;
+    u8 *wts;
+    s32 *pi;
     s32 a;
     s32 b;
-    s32 acc;
     s32 pick;
+    s32 place;
     s32 r;
     s8 h;
     s8 g;
@@ -178,9 +179,10 @@ s8 choose_weighted_admitted_room_node(DrawObjFull *obj, s32 not, s32 room, s32 c
     n = 0;
     total = 0;
     base = gPartnerRooms[room].places;
+    i = 0;
     rv = &D_0048AC10.roomVariant[room];
     np = &gPartnerRooms[room].nplaces;
-    for (p = base, i = 0; i < *np; i++, p++) {
+    for (p = base; i < *np; i++, p++) {
         if (p->used != 0) {
             wt = (u8 *)(off + (s32)p + 0x20);
             if (*wt != 0) {
@@ -199,12 +201,13 @@ s8 choose_weighted_admitted_room_node(DrawObjFull *obj, s32 not, s32 room, s32 c
     if (n == 0) {
         return -1;
     }
-    for (i = 0; i < n - 1; i++) {
+    for (i = 0, wts = (u8 *)base + off; i < n - 1; i++) {
+        pi = &list[i];
         for (j = i + 1; j < n; j++) {
-            a = list[i];
+            a = *pi;
             b = list[j];
-            if (((u8 *)base + off)[a * 0x40 + 0x20] < ((u8 *)base + off)[b * 0x40 + 0x20]) {
-                list[i] = b;
+            if (wts[a * 0x40 + 0x20] < wts[b * 0x40 + 0x20]) {
+                *pi = b;
                 list[j] = a;
             }
         }
@@ -213,19 +216,18 @@ s8 choose_weighted_admitted_room_node(DrawObjFull *obj, s32 not, s32 room, s32 c
     if (total != 0 && r != 0) {
         total = r % total;
     }
-    acc = 0;
     pick = 0;
+    r = 0;          /* match: the roll's variable sums the weights */
     for (i = 0; i < n; i++) {
-        a = list[i];
-        acc += ((u8 *)&base[a] + off)[0x20];
-        if (total <= acc) {
-            pick = a;
+        place = list[i];
+        r += ((u8 *)&base[place] + off)[0x20];
+        if (total <= r) {
+            pick = place;
             break;
         }
     }
     return pick;
 }
-#endif
 
 /* Place `place` of room id's: its point.
    Both games. */
