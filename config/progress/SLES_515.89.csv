@@ -462,7 +462,7 @@ address,size,name,source
 0x54fd10,8,actor_action_three_state20_zero_stub,src/game/player/struggle/struggle_2.c
 0x54fd20,56,actor_action_three_state64_resource_adapter,src/game/player/struggle/struggle.c
 0x54fd60,384,service_action_five_metric_variant_71b990_and_recovery_state_seven,src/game/player/struggle/struggle.c
-0x54fee0,912,,
+0x54fee0,900,Struggle_StepGrab1And2,src/game/player/struggle/struggle.c
 0x550270,228,service_action_five_metric_102_and_state_three_publish_ten,src/game/player/struggle/struggle_2.c
 0x550360,420,service_action_five_flagged_metric_branch_and_recovery_states_six_ten,src/game/player/struggle/struggle_2.c
 0x550510,384,service_action_five_metric_71b9b8_and_recovery_state_eight,src/game/player/struggle/struggle.c
@@ -1017,7 +1017,7 @@ address,size,name,source
 0x5857b0,2080,,
 0x585fd0,568,tick_related_actor_facing_alternate,src/game/player/hurt/hurt_2.c
 0x586210,620,tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candidate,src/game/player/hurt/hurt.c
-0x586480,1408,,
+0x586480,1400,Char_StepZeroHpCrawl,src/game/player/hurt/hurt.c
 0x586a00,464,Char_StepTerminalMotion,src/game/player/hurt/char_step_terminal_motion.c
 0x586bd0,228,enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate,src/game/player/hurt/hurt_5.c
 0x586cc0,772,Char_StepDeathFall,src/game/player/hurt/hurt.c
@@ -1112,8 +1112,8 @@ address,size,name,source
 0x58dcf0,304,,
 0x58de20,256,,
 0x58df20,120,restore_model_node_track_ids_from_kind_table,src/game/player/player_13.c
-0x58dfa0,800,,
-0x58e2c0,240,,
+0x58dfa0,800,Motion_StartWithLayout,src/game/player/player_13.c
+0x58e2c0,236,Motion_StepWithLayout,src/game/player/player_13.c
 0x58e3b0,332,Caterpillar_Update,src/game/enemies/caterpillar/caterpillar_f1.c
 0x58e500,772,Caterpillar_Init,src/game/enemies/caterpillar/caterpillar_init_f1.c
 0x58e810,112,,
@@ -2358,7 +2358,7 @@ address,size,name,source
 0x608580,8,Char_CheckNothingAfterZonesA,src/game/player/movement/action_checks.c
 0x608590,8,Char_CheckNothingAfterZonesB,src/game/player/movement/action_checks.c
 0x6085a0,84,Char_TouchZonesAndAct,src/game/player/movement/step_check_chains.c
-0x608600,944,,
+0x608600,932,Char_StepLiftZones,src/game/player/movement/step_check_chains.c
 0x6089b0,148,Char_CheckMarkRunAim,src/game/player/movement/action_checks.c
 0x608a50,400,Char_CheckWalkTurn,src/game/player/movement/action_checks.c
 0x608be0,352,Char_CheckStopTurn,src/game/player/movement/action_checks.c
@@ -2678,13 +2678,13 @@ address,size,name,source
 0x628d60,716,actor_action_one_state24_request_wait_and_motion_candidate,src/game/player/player_5.c
 0x629030,304,actor_action_one_state25_completion,src/game/player/player_5.c
 0x629160,904,Char_StepDoorMotion,src/game/player/player_2.c
-0x6294f0,1408,,
+0x6294f0,1396,Char_StepDoorWalkOn,src/game/player/door_walk_on.c
 0x629a70,592,func_0063F5D0,src/game/player/player_3.c
 0x629cc0,1056,Char_WalkThroughDoorForActions42And65,src/game/player/player_3.c
 0x62a0e0,644,func_0063FC40,src/game/player/player_3.c
 0x62a370,1728,,
 0x62aa30,560,actor_action_one_state2d_snap,src/game/player/player_5.c
-0x62ac60,1024,,
+0x62ac60,1016,Char_StepCrawlUnder,src/game/player/crawl_and_weapon_steps.c
 0x62b060,416,,
 0x62b200,300,actor_action_one_state46_motion2018,src/game/player/player_5.c
 0x62b330,780,Char_StepScriptedPickUp,src/game/player/player_5.c
@@ -2715,8 +2715,8 @@ address,size,name,source
 0x62fd40,392,actor_action_one_state5a_halfturn,src/game/player/player_5.c
 0x62fed0,496,actor_action_one_state62_class,src/game/player/player_5.c
 0x6300c0,1332,Char_WalkThroughDoorAndLeave,src/game/player/player_5.c
-0x630600,1056,,
-0x630a20,48,,
+0x630600,1048,Char_StepProbeWalkTo,src/game/player/crawl_and_weapon_steps.c
+0x630a20,44,Char_StepWeaponAction,src/game/player/crawl_and_weapon_steps.c
 0x630a50,1312,,
 0x630f70,1316,Char_StepAim,src/game/weapons/aiming_and_firing.c
 0x6314a0,1172,Char_StepFire,src/game/weapons/aiming_and_firing.c
@@ -2746,7 +2746,7 @@ address,size,name,source
 0x634ba0,688,,
 0x634e50,312,Char_BindFaceMotionSlot,src/game/player/char_bind_face_motion_slot.c
 0x634f90,692,Char_StepFaceMotions,src/game/player/char_step_scripted_offset.c
-0x635250,880,,
+0x635250,868,Face_BlendSixMatrices,src/game/player/char_step_scripted_offset.c
 0x6355c0,256,,
 0x6356c0,112,,
 0x635730,1484,dispatch_actor_67ce70_primary_motion_sound_variant_and_collision_crossings_candidate,src/game/player/player_3.c

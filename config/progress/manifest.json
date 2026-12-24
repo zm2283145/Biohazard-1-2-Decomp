@@ -1,5 +1,5 @@
 {
-  "inputs": "de9f9c24cac03bd24898fe5a69d85a4b4ed2640e5f532c1909a72a99083cb5ba",
+  "inputs": "332a8d475d03597e85aca3d2bbe50885e9f20125954eec432b19dc2664b04e20",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "cf494a5de724be9a05ff3edabbf0e944d15513466f3d09d29b83354e6d3d5b28",
-    "audit": "8df0ca408860848dbf4a86c4231ef905ca79a3431fc3d04a4c1899833c3785b4",
+    "report": "2f6c4f0e210d7b6c491a1afae3d4d1db2a6748952597668b6aef8073e88ebc8e",
+    "audit": "2f0aba816b07aff5405b4d70882f49b8b0a09ffc590fa117fcd8bb3cfeb94c70",
     "tables": {
       "main": [
         {
@@ -47096,10 +47096,9 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Char_StepDoorWalkOn",
           "address": 7387184,
-          "size": 32
+          "size": 28
         },
         {
           "name": "Char_WalkThroughDoorForActions42And65",
@@ -81633,8 +81632,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "64bc00a0eac1c86673ee4591d99a34a96307fff1778eafbd59a661d97590a949",
-    "audit": "7aace62c8a44db7b08c9cb4afde109e474b5e018b3c7e144a9aa0008b3a96112",
+    "report": "543aec1be800de19c0ae1ae0ff29860eed06d5b3c0aa3f5481b3306ba0d96fe4",
+    "audit": "58816a3787da93dbd271cdc4985577adc62cc64b75785aa776d53a462158c8a9",
     "tables": {
       "main": [
         {
@@ -139617,10 +139616,9 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_StepDoorWalkOn",
           "address": 7681120,
-          "size": 32
+          "size": 28
         },
         {
           "name": "Char_WalkThroughDoorForActions42And65",

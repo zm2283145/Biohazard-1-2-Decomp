@@ -88,7 +88,8 @@ s32 derive_room_grid_object_entry_half_height_and_conditionally_count_candidate(
 s32 Char_ProbeAhead(DrawObjFull *o, s32 mask, s32 b, f32 dist);
 void Char_TouchZones(DrawObjFull *o, u8 what, s32 kind);
 s32 Char_StepAlwaysOne();
-s32 transition_substates_0f_10_34_from_selector_gates_candidate(DrawObjFull *o);
+u8 Zone_CheckLiftFloor(s32 which, DrawObjFull *o);
+s32 Char_StepLiftZones(DrawObjFull *o);
 void Char_RunAction(DrawObjFull *o);
 void ItemSlot_PutAway(u8 i);
 void remove_item_object_for_actor(DrawObjFull *o, s32, u8 item);

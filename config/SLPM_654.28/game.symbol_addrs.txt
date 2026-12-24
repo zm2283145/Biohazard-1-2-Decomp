@@ -1564,8 +1564,8 @@ actor_action_three_state20_zero_stub = 0x00563910; // type:func
 actor_action_three_state64_resource_adapter = 0x00563920; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 service_action_five_metric_variant_71b990_and_recovery_state_seven = 0x00563960; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-service_action_five_secondary_one_two_metric_and_extended_recovery_states = 0x00563AE0; // type:func
+// src: BEHAVIOUR runs grab struggle steps 1 and 2 of action 5 using D_006E7840 rows 1 and 2 and returns to idle after recovery
+Struggle_StepGrab1And2 = 0x00563AE0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 service_action_five_metric_102_and_state_three_publish_ten = 0x00563E70; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -2420,8 +2420,8 @@ tick_secondary_three_ballistic_response_using_parameter_rows_two_and_three_candi
 tick_related_actor_facing_alternate = 0x005998D0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candidate = 0x00599B10; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-tick_action_four_zero_health_motion_then_gauge_dependent_recovery_or_terminal_state_candidate = 0x00599D80; // type:func
+// src: BEHAVIOUR steps action 4 step 0 zero-health fall and crawl motions and counts crawlTimer down to Char_EnterDownOrDead
+Char_StepZeroHpCrawl = 0x00599D80; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 Char_StepTerminalMotion = 0x0059A300; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -2562,10 +2562,10 @@ dispatch_actor_resource_operation_by_family_and_mode_candidate = 0x005A1410; // 
 Motion_IsLayoutCompatible = 0x005A1550; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 restore_model_node_track_ids_from_kind_table = 0x005A1730; // type:func
-// src: COMMUNITY unverified community label (probable)
-configure_actor_motion_with_node_layout_admission_candidate = 0x005A17B0; // type:func
-// src: COMMUNITY unverified community label (probable)
-advance_actor_motion_with_temporary_node_track_ids_candidate = 0x005A1AD0; // type:func
+// src: BEHAVIOUR starts an actor motion across single-layer layout-checked or multi-layer tracks and clamps loop start
+Motion_StartWithLayout = 0x005A17B0; // type:func
+// src: BEHAVIOUR advances an actor motion under temporary node track ids for compatible single-layer sets or layer by layer
+Motion_StepWithLayout = 0x005A1AD0; // type:func
 // src: BEHAVIOUR the caterpillar's per-frame update; its file and header say type 10 (the community label was update_category_nine_actor)
 Caterpillar_Update = 0x005A1BC0; // type:func
 // src: BEHAVIOUR index 1 of the action table D_006D7470 (the community label was select_targeted_category_nine_behavior)
@@ -4176,8 +4176,8 @@ Char_CheckNothingAfterZonesA = 0x0061E3E0; // type:func
 Char_CheckNothingAfterZonesB = 0x0061E3F0; // type:func
 // src: BEHAVIOUR calls Char_TouchZones(o,0,0) then Char_DoZoneAction(o,0) and sends message 3 when it acted
 Char_TouchZonesAndAct = 0x0061E400; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-transition_substates_0f_10_34_from_selector_gates_candidate = 0x0061E460; // type:func
+// src: BEHAVIOUR checks Zone_CheckLiftFloor for forward and back inputs to transition between lift steps 0xF, 0x10, 0x34, 0x35 and 0x63
+Char_StepLiftZones = 0x0061E460; // type:func
 // src: BEHAVIOUR only character 1 (Mark) of our own kind: run held with an aim button starts action 2 step 0x15 (File 2 0x1F)
 Char_CheckMarkRunAim = 0x0061E810; // type:func
 // src: BEHAVIOUR step 0xC's end: forward let go ends it (0xFF in danger or on a kind 1 floor, else step 0x32); run let go starts step 0x32
@@ -4538,14 +4538,16 @@ actor_action_one_state24_request_wait_and_motion_candidate = 0x0063E8D0; // type
 actor_action_one_state25_completion = 0x0063EBA0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 Char_StepDoorMotion = 0x0063ECD0; // type:func guess
+// src: BEHAVIOUR walks forward or backward along a doorway standHeading for walkOn units and fades out into the cross-room action
+Char_StepDoorWalkOn = 0x0063F060; // type:func
 // src: BEHAVIOUR actions 0x42 and 0x65 at a door: walks to the door spot, then on through it for its walk-on distance; at a door fades out and changes rooms, elsewhere starts action 0x7E
 Char_WalkThroughDoorForActions42And65 = 0x0063F820; // type:func
 // src: BEHAVIOUR walks on through a doorway for the walk-on distance, pulling the model root back; action 0x68 first plays the door model program and motion 0x2051
 Char_WalkOnThroughDoorway = 0x0063FED0; // type:func
 // src: COMMUNITY unverified community label (probable)
 actor_action_one_state2d_snap = 0x00640580; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-actor_action_one_states43_66_offset_motion2021_recovery_candidate = 0x006407B0; // type:func
+// src: BEHAVIOUR steps crawling under an obstacle with motion 0x2021 and root Z compensation before standing in motion 0x2024
+Char_StepCrawlUnder = 0x006407B0; // type:func
 // src: COMMUNITY unverified community label (probable)
 actor_action_one_states45_5c_consume = 0x00640BB0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -4604,10 +4606,12 @@ actor_action_one_state5a_halfturn = 0x00645890; // type:func guess
 actor_action_one_state62_class = 0x00645A20; // type:func guess
 // src: BEHAVIOUR action one step 0x38: walks to the door spot, then on through the door forward or backward for its walk-on distance; at a door fades out and changes rooms
 Char_WalkThroughDoorAndLeave = 0x00645C10; // type:func
-// src: COMMUNITY unverified community label (probable)
-actor_action_one_state3a_contact_bounded_root_compensation_candidate = 0x00646150; // type:func
-// src: COMMUNITY unverified community label (probable)
-actor_action_two_secondary_resource_animation_candidate = 0x00646570; // type:func
+// src: BEHAVIOUR probes ahead and steps a contact-bounded walk with model root Z compensation until moveSum[2] reaches 0
+Char_StepProbeWalkTo = 0x00646150; // type:func
+// src: BEHAVIOUR sets flag 0x100 and dispatches action 2 weapon steps by act[1] through D_006DF100
+Char_StepWeaponAction = 0x00646570; // type:func
+// src: BEHAVIOUR raises the held weapon in action 2 step 0 while turning toward the target and hands off to Char_StepAim
+Char_StepRaiseWeapon = 0x006465A0; // type:func
 // src: COMMUNITY unverified community label (probable)
 Char_StepAim = 0x00646AE0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -4654,9 +4658,8 @@ initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion =
 Char_BindFaceMotionSlot = 0x0064A980; // type:func
 // src: BEHAVIOUR loads a message scene character face matrix and lip files
 Char_LoadFaceMotion = 0x0064A6F0; // type:func
-// src: COMMUNITY unverified community label (probable)
-// src: COMMUNITY unverified community label (probable)
-blend_six_face_matrix_banks_and_rebuild_basis_candidate = 0x0064AD80; // type:func
+// src: BEHAVIOUR blends six face matrix banks by weight and rebuilds the node orientation with plmatMakeLookDir
+Face_BlendSixMatrices = 0x0064AD80; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0064B0F0 = 0x0064B0F0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -6519,6 +6522,8 @@ refresh_player_ui_status_bytes = 0x006AD690; // type:func guess
 rebuild_menu_player_list = 0x006AD7A0; // type:func
 // src: BEHAVIOUR sets the selected player to the local player unless it is one of the four listed players
 reset_selected_player_if_unlisted = 0x006AD910; // type:func guess
+// src: BEHAVIOUR populates scr->items[player] from held or fallen items, sets the player's alternate name and hand slot, and loads storage cells
+Menu_LoadPlayerItems = 0x006AD960; // type:func
 // src: COMMUNITY unverified community label (high)
 move_bounded_byte_cursor = 0x006AF0C0; // type:func guess
 // src: BEHAVIOUR moves the cursor over the item grid by the repeat buttons, stepping over wide slots

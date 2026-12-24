@@ -3,6 +3,9 @@
 
 /* Character handlers selected by the action and step bytes. */
 #include "object.h"
+void Char_StepWeaponAction(DrawObjFull *o);
+void Char_StepRaiseWeapon(DrawObjFull *o);
+
 #ifdef VERSION_F2
 #include "actor_d_step.h"
 #include "actor_f2.h"
@@ -18,7 +21,6 @@ void Char_RunKindStep(DrawObjFull *o);
 #ifdef VERSION_F1
 
 /* Actions. */
-void actor_action_two_secondary_resource_animation_candidate(DrawObjFull *o);
 void actor_action_three_secondary_dispatch(DrawObjFull *o);
 void actor_action_four_secondary_dispatch(DrawObjFull *o);
 void Actor_RunActionFive(DrawObjFull *o);
@@ -51,7 +53,6 @@ void func_00617440(DrawObjFull *o);
 #else
 
 /* Actions. */
-void func_0064D5C0(DrawObjFull *o);
 void func_0059CC00(DrawObjFull *o);
 void func_0059D250(DrawObjFull *o);
 void Actor_RunActionFiveF2(ActorD *a);
@@ -84,7 +85,7 @@ void actor_action_one_states21_22_motion(DrawObjFull *o);
 void actor_action_one_state24_request_wait_and_motion_candidate(DrawObjFull *o);
 void actor_action_one_state25_completion(DrawObjFull *o);
 void Char_StepDoorMotion(DrawObjFull *o);
-void func_0063F060(DrawObjFull *o);
+void Char_StepDoorWalkOn(DrawObjFull *o);
 void func_00645DD0(ActorF2 *a);
 void func_00646710(DrawObjFull *o);
 void actor_action_one_state2d_snap(DrawObjFull *o);
@@ -99,12 +100,12 @@ void func_006487D0(DrawObjFull *o);
 void func_00648D30(DrawObjFull *o);
 void func_00649310(DrawObjFull *o);
 void actor_action_one_state39_anchor(DrawObjFull *o);
-void actor_action_one_state3a_contact_bounded_root_compensation_candidate(DrawObjFull *o);
+void Char_StepProbeWalkTo(DrawObjFull *o);
 void play_visual_42_then_return(ActorD *a);
 void func_0060E6C0(DrawObjFull *o);
 void func_0064A8A0(DrawObjFull *o);
 void Char_WalkThroughDoorForActions42And65(DrawObjFull *o);
-void actor_action_one_states43_66_offset_motion2021_recovery_candidate(DrawObjFull *o);
+void Char_StepCrawlUnder(DrawObjFull *o);
 void func_0063FC40(DrawObjFull *o);
 void func_00647490(ActorF2 *a);
 void func_0064B9D0(ActorF2 *a);

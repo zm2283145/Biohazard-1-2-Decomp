@@ -45,7 +45,6 @@ void close_status_menu(void);
 void clear_timed_messages(void);
 void hide_virus_meter(void);
 void show_virus_meter(void);
-void func_006AD960(UiScreen *s, u8 player, s32 a);
 void reset_item_screen_marks(s32 reset);
 void func_1B7FF0(void);             /* File 1's request_bank_zero_sound_event_four */
 void reset_files_background_tint(void);
@@ -115,7 +114,7 @@ void func_006AE420(s32 a, u8 player) {
         D_0023BFBC->unk0[0] = 0;
         D_0023BFBC->sel = player;
         D_0023BFBC->unk3073 = 0;
-        func_006AD960((UiScreen *)m->screen, D_0023BFBC->sel, 1);
+        Menu_LoadPlayerItems((UiScreen *)m->screen, D_0023BFBC->sel, 1);
         reset_item_screen_marks(0);
         m->mode = 1;
         show_virus_meter();

@@ -8,6 +8,8 @@
 #include "effect.h"
 #include "uiscreen.h"
 #include "object.h"
+#include "game.h"
+#include "menu_player_items.h"
 
 /* Labels the code reads by their absolute addresses (File 1, File 2). */
 extern u8 D_003065D5[];
@@ -70,7 +72,6 @@ extern u8 D_00720BE0[];
 
 void close_status_menu(void);
 void rebuild_menu_player_list(void);
-void func_006AD960(UiScreen *s, u8 player, s32 a);
 void func_006B1D00(void);
 s32 move_bounded_byte_cursor(UiScreen *s, u8 *cur, s32 limit);
 
@@ -270,7 +271,7 @@ void update_item_page(void) {
         rebuild_menu_player_list();
         for (i = 0; i < 4; i++) {
             if (D_0023BFBC->players[i] != 0xFF) {
-                func_006AD960(D_0023BFBC, D_0023BFBC->players[i], 0);
+                Menu_LoadPlayerItems(D_0023BFBC, D_0023BFBC->players[i], 0);
             }
         }
         switch (page[0]) {
@@ -371,3 +372,132 @@ void move_item_cursor(UiScreen *input, s32 count, u8 *cursor) {
         request_bank_zero_sound_event_two();
     }
 }
+
+#ifdef VERSION_F1
+/* Loads player's held or fallen items into scr->items[player], sets the player's alternate NPC display name and hand
+   slot (-1 when none), marks two-column items in bit 7 of present, and refreshes the room's storage cells.
+   File 1 only. */
+/* match: -O4 schedules the per-player stride and loop induction registers in the original order. */
+#pragma push
+#pragma optimization_level 4
+void Menu_LoadPlayerItems(UiScreen *scr, s32 player, s32 reset) {
+    DrawObjFull *o;
+    s32 nameIdx;
+    InvCellMenu *cell;
+    u8 *deadSlots;
+    s16 *handOut;
+    s32 i;
+    s16 *handOut2;
+    ItemInfoMenu *info;
+    u8 wide;
+
+    if (reset == 1) {
+        memset(scr, 0, 0x3138);
+        scr->sel = player;
+        player = scr->sel;
+    }
+    o = &gPlayers[player];
+    ((UiScreen *)((u8 *)(player * 10) + (s32)D_0023BFBC))->unk310E[0] = 0;
+    nameIdx = find_npc_model_name_index(*(u16 *)(D_00477984 + player * sizeof(DrawObjFull)) - 1);
+    if (nameIdx >= 0) {
+        strcpy((char *)&((UiScreen *)((s32)D_0023BFBC + player * 10))->unk310E[0],
+               get_alternate_character_name(nameIdx));
+    }
+    cell = (InvCellMenu *)&scr->items[player][0];
+    ((UiHandSlots *)((u8 *)(player * 2) + (s32)scr))->handSlot[0] = -1;
+    if (player != gGame.playerNo && (o->status & 0x4A0)) {
+        D_00720BD5[player] = 1;
+        D_0023BFBC->unk3109[player] = 8;
+        i = 0;
+        deadSlots = ((u8 (*)[8])&D_0048AC10)[player];
+        for (; i < D_0023BFBC->unk3109[player]; i++, cell++) {
+            u8 *slotPtr = &((DeadSlotRow *)&deadSlots[i])->slot;
+
+            cell->present = (*slotPtr != 0);
+            if (!cell->present) {
+                memset(cell, 0, sizeof(*cell));
+                continue;
+            }
+            cell->slot = *slotPtr;
+            fill_item_cell_text(gRoomItems[cell->slot], cell);
+            info = ItemSlot_GetInfo(cell->slot);
+            if (info == NULL) {
+                cell->present = 0;
+            } else {
+                cell->flags = info->flags;
+                cell->col = info->col;
+                cell->row = info->row;
+                wide = (cell->desc != NULL) ? cell->desc[2] : 0;
+                cell->present |= (u8)((wide & 1) << 7);
+            }
+        }
+    } else {
+        D_00720BD5[player] = 0;
+        if (player != gGame.playerNo && o->character == 6) {
+            handOut = &((UiHandSlots *)((s32)scr + player * 2))->handSlot[0];
+            i = 0;
+            D_0023BFBC->unk3109[player] = 8;
+            for (; i < D_0023BFBC->unk3109[player]; i++, cell++) {
+                if (i < 4) {
+                    cell->present = (o->items[i] != 0);
+                } else {
+                    cell->present = (o->extraItems[i - 3] != 0);
+                }
+                if (!cell->present) {
+                    memset(cell, 0, sizeof(*cell));
+                    continue;
+                }
+                if (i < 4) {
+                    cell->slot = o->items[i];
+                } else {
+                    cell->slot = o->extraItems[i - 3];
+                }
+                fill_item_cell_text(gRoomItems[cell->slot], cell);
+                info = ItemSlot_GetInfo(cell->slot);
+                if (info == NULL) {
+                    cell->present = 0;
+                } else {
+                    cell->flags = info->flags;
+                    cell->col = info->col;
+                    cell->row = info->row;
+                    wide = (cell->desc != NULL) ? cell->desc[2] : 0;
+                    cell->present |= (u8)((wide & 1) << 7);
+                    if (cell->slot == o->handItem) {
+                        *handOut = o->handItem;
+                    }
+                }
+            }
+        } else {
+            handOut2 = &((UiHandSlots *)((s32)scr + player * 2))->handSlot[0];
+            i = 0;
+            D_0023BFBC->unk3109[player] = 4;
+            for (; i < D_0023BFBC->unk3109[player]; i++, cell++) {
+                u8 *slotPtr = &o->items[i];
+
+                cell->present = (*slotPtr != 0);
+                if (!cell->present) {
+                    memset(cell, 0, sizeof(*cell));
+                    continue;
+                }
+                cell->slot = *slotPtr;
+                fill_item_cell_text(gRoomItems[cell->slot], cell);
+                info = ItemSlot_GetInfo(cell->slot);
+                if (info == NULL) {
+                    cell->present = 0;
+                } else {
+                    cell->flags = info->flags;
+                    cell->col = info->col;
+                    cell->row = info->row;
+                    wide = (cell->desc != NULL) ? cell->desc[2] : 0;
+                    cell->present |= (u8)((wide & 1) << 7);
+                    if (cell->slot == o->handItem) {
+                        *handOut2 = o->handItem;
+                    }
+                }
+            }
+        }
+    }
+    load_storage_cells(o);
+}
+#pragma pop
+#endif

@@ -479,7 +479,7 @@ u32 D_006DEC90[16] = {
 };
 
 u32 D_006DF100[28] = {
-    0x006465A0U, (u32)Char_StepAim, (u32)Char_StepFire, (u32)Char_StepStyleShot, (u32)Char_StepUseItem,
+    (u32)Char_StepRaiseWeapon, (u32)Char_StepAim, (u32)Char_StepFire, (u32)Char_StepStyleShot, (u32)Char_StepUseItem,
     (u32)Char_StepAimTurnNeg, (u32)Char_StepAimTurnPos, (u32)Char_StepShotEnd, (u32)Char_StepAimMotion,
     (u32)Char_StepAimBlend, (u32)Char_StepAimAtTarget, (u32)Char_StepShotFollowUp, (u32)Char_StepBurstFire,
     (u32)Char_StepMultiShot, (u32)Char_StepStyleShot,
@@ -1170,9 +1170,6 @@ u32 D_0070B7F0[8] = {
     0x0063B638U, 0x0063B6B0U, 0x0063B6BCU, 0x0063B774U, 0x0063B854U, 0x0063BA5CU, 0x0063BBB0U, 0x0063BC24U,
 };
 
-u32 D_0070B830[8] = {
-    0x0063F0ECU, 0x0063F148U, 0x0063F18CU, 0x0063F1ECU, 0x0063F354U, 0x0063F3B4U, 0x0063F538U, 0x00000000U,
-};
 
 u32 D_0070B890[12] = {
     0x00644AB4U, 0x00643DE0U, 0x00644AB4U, 0x00643DE0U, 0x00644AB4U, 0x00643DE0U, 0x00643DE0U, 0x00643DE0U,

@@ -28,6 +28,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candidate` | File 2 sets move flag 0x10 too, keeps its fields 0x18 later (two fewer at 0x544) and knocks down with its own routine |
 | `Char_StepDeathFall` | Plays the fall of a character without health, then its lying motion; our own also plays a sound |
 | `delegate_terminal_actor_motion_to_directional_response_with_reverse_yaw_vector_candidate` | A player dying as if hit from behind: leaves its room, plays our own player's sound 0, sets the hit's direction to half a turn off its heading and leaves the ... |
+| `Char_StepZeroHpCrawl` | Steps action 4 step 0 at zero health: plays the fall-to-crawl motion (0x1024..0x1026), transitions into front or back crawling (0x1043/0x1044) with crawlTimer ... |
 
 ### [hurt_f1.c](hurt_f1.c)
 

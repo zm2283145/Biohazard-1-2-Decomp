@@ -19,6 +19,7 @@
 #include "effect.h"
 #include "zone.h"
 #include "task.h"
+#include "hurt_terminal_step.h"
 
 void Char_SaveStart(DrawObjFull *o);
 s32 Char_TakeMotionChange(DrawObjFull *o);
@@ -28,8 +29,6 @@ void activate_actor_animation_track_banks(DrawObjFull *o);
 void Char_Recover(DrawObjFull *o, s32 cond);
 void Char_StartMotion(DrawObjFull *o, s16 id, f32 a, f32 b);
 void Char_StartMotionRef(DrawObjFull *o, f32 start, f32 blend, void *ref);
-void or_primary_animation_track_flags_82(DrawObjFull *o);
-s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void Char_KnockDown(DrawObjFull *o);
 s16 func_346C50(f32 *from, f32 *to);
 void *Char_Get(u8 type, u8 n);
@@ -82,7 +81,6 @@ extern u8 D_006D6E60[];
 s32 is_locally_controlled_actor(DrawObjFull *o);
 void request_class0_actor_sound(DrawObjFull *o, s32 a);
 void set_head_node_height_by_mode(DrawObjFull *o, s32 a);
-s32 func_00346C50(const f32 *a, const f32 *b);
 extern u8 D_006D6ED0[];
 void func_00596850(void *o);
 
@@ -127,7 +125,8 @@ void Char_RestoreBaseMotion(DrawObjFull *o) {
 }
 
 /* Plays the get-up motion after a fall, cut short when in danger, and returns to the idle state.
-   Both games; File 2 moved one status bit and can skip the blend. */
+   Both games; File 2 moved one status bit and can skip the blend.
+   Both games. */
 void Char_StepGetUp(DrawObjFull *o) {
     f32 d;
 
@@ -713,3 +712,147 @@ void delegate_terminal_actor_motion_to_directional_response_with_reverse_yaw_vec
         o->status |= 0x120;
     }
 }
+
+#ifdef VERSION_F1
+/* Steps action 4 step 0 at zero health: plays the fall-to-crawl motion (0x1024..0x1026), transitions into front or back
+   crawling (0x1043/0x1044) with crawlTimer scaled by the remaining virus margin, sends NPCs and offline partners
+   straight to step 1, and counts crawlTimer down until Char_EnterDownOrDead or forced down status.
+   File 1 only. */
+void Char_StepZeroHpCrawl(DrawObjFull *o) {
+    u8 cond = o->condition;
+    f32 len;
+
+    if (o->status & 8) {
+        cond = 3;
+    }
+    o->moveFlags |= 0x18;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    if (o->visible == 0) {
+        return;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        o->motionKind = 0xA0;
+        o->unk_D10 = 1;
+        o->status |= 0x20;
+        Char_SaveStart(o);
+        set_head_node_height_by_mode(o, 0);
+        request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate(o, 4);
+        o->hp = 0;
+        /* fallthrough */
+    case 1:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        if (o->status & 0x18) {
+            o->act[3] = 0;
+            Char_StartMotion(o, 0x1026, 0.0f, 10.0f);
+        } else {
+            switch (o->motion) {
+            case 0x1043:
+                o->act[3] = 0;
+                Char_StartMotion(o, 0x1026, 0.0f, 10.0f);
+                break;
+            case 0x1044:
+                o->act[3] = 1;
+                Char_StartMotion(o, 0x1026, 0.0f, 10.0f);
+                break;
+            default:
+                o->act[3] = 0;
+                switch (cond) {
+                case 0:
+                case 1:
+                    Char_StartMotion(o, 0x1024, 0.0f, 10.0f);
+                    break;
+                case 2:
+                    Char_StartMotion(o, 0x1025, 0.0f, 10.0f);
+                    break;
+                case 3:
+                    Char_StartMotion(o, 0x1026, 0.0f, 10.0f);
+                    break;
+                }
+                break;
+            }
+        }
+        o->unk548 |= 1;
+        o->tilt = 0.0f;
+        if (gOptions.halfRate) {
+            len = o->motionTracks[0].endFrame / 2.0f;
+        } else {
+            len = o->motionTracks[0].endFrame;
+        }
+        o->tiltStep = 1.0f / len;
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            o->act[2] = 0xA;
+        }
+        break;
+    case 0xA:
+        o->act[2]++;
+        o->motionKind = 0xA0;
+        o->unk_D10 = 1;
+        Char_SaveStart(o);
+        set_head_node_height_by_mode(o, 0);
+        o->status |= 0x20;
+        o->hp = 0;
+        or_primary_animation_track_flags_82(o);
+        if ((u16)(func_346C50(o->pos, ((TerminalModelView *)o->model)->bone21->trans) - o->rot[1] + 0x4000) < 0x8000) {
+            Char_StartMotion(o, 0x1043, 0.0f, 10.0f);
+            o->act[3] = 0;
+        } else {
+            Char_StartMotion(o, 0x1044, 0.0f, 10.0f);
+            o->act[3] = 1;
+        }
+        activate_actor_animation_track_banks(o);
+        o->crawlTimer = (u32)(1.0f + (1.0f - Player_GetVirusPercent() / 100.0f));
+        if (o->type == 1) {
+            o->status |= 0x60;
+            Char_DropHeldItems(o, 0);
+            o->motionKind = 0xA0;
+            o->act[0] = 4;
+            o->act[1] = 1;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        }
+        if (o->type == 0 && is_session_offline() == 1 && o->isNpc != 0) {
+            o->status |= 0x60;
+            Char_DropHeldItems(o, 0);
+            o->motionKind = 0xA0;
+            o->act[0] = 4;
+            o->act[1] = 1;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        }
+        break;
+    case 0xB:
+        tick_actor_animation_tracks_candidate(o, 1.0f);
+        if (o->status & 0x40000800) {
+            o->status |= 0x120;
+            Char_DropHeldItems(o, 0);
+            o->motionKind = 0xA0;
+            o->act[0] = 4;
+            o->act[1] = 4;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            serialize_actor_state_message_candidate(o, 1);
+        } else {
+            if ((u32)o->virus >= gVirusMax[o->character]) {
+                o->crawlTimer = 0;
+            }
+            if (o->crawlTimer == 0) {
+                Char_EnterDownOrDead(o, o->act[3]);
+            } else {
+                o->crawlTimer--;
+            }
+        }
+        break;
+    }
+}
+#endif

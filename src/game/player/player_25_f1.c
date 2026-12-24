@@ -24,14 +24,6 @@ typedef struct {
 
 /* Tells whether the motion in the given slot of the actor's shared motion set is one its current state can play. */
 s32 Motion_IsLayoutCompatible(Thing *t, s64 slot);
-void func_005A1680(DrawObjFull *o, s16 motion);
-s32 advance_actor_animation_track_and_extract_motion_candidate(DrawObjFull *o, u16 layer, f32 speed);
-s32 tick_primary_animation_and_accumulate_root_motion_across_wrap_boundary(DrawObjFull *o, f32 speed);
-void restore_model_node_track_ids_from_kind_table(DrawObjFull *o);
-
-/* Steps an actor's motion by tick: a single-layer set with a compatible node layout is stepped under temporary node track ids,
-   any other set is stepped layer by layer. */
-s8 advance_actor_motion_with_temporary_node_track_ids_candidate(f32 tick, DrawObjFull *o);
 
 /* A weapon kind's record: its flags. */
 typedef struct {

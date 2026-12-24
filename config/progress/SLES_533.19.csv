@@ -966,7 +966,7 @@ address,size,name,source
 0x5fc350,8,func_00568030,src/game/player/struggle/struggle_f2.c
 0x5fc360,56,actor_action_three_state64_resource_adapter,src/game/player/struggle/struggle.c
 0x5fc3a0,384,func_00568080,src/game/player/struggle/struggle_f2.c
-0x5fc520,912,,
+0x5fc520,900,Struggle_StepGrab1And2,src/game/player/struggle/struggle.c
 0x5fc8b0,228,service_action_five_metric_102_and_state_three_publish_ten,src/game/player/struggle/struggle_2.c
 0x5fc9a0,420,service_action_five_flagged_metric_branch_and_recovery_states_six_ten,src/game/player/struggle/struggle_2.c
 0x5fcb50,384,,
@@ -1556,7 +1556,7 @@ address,size,name,source
 0x638530,176,,
 0x6385e0,120,restore_model_node_track_ids_from_kind_table,src/game/player/player_13.c
 0x638660,800,,
-0x638980,240,,
+0x638980,236,Motion_StepWithLayout,src/game/player/player_13.c
 0x638a70,228,Char_CopyMotionTrackBones,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x638b60,172,copy_matching_model_component_parameters_into_instance_component_bank_candidate,src/game/not_sorted_yet/model_component_parameters.c
 0x638c10,256,Char_NoteMotionSource,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
@@ -2973,7 +2973,7 @@ address,size,name,source
 0x6bfc30,144,Char_ClearJointRequest,src/game/player/movement/step_check_chains.c
 0x6bfcc0,1000,Char_HandleJointRequest,src/game/player/movement/action_checks.c
 0x6c00b0,84,Char_TouchZonesAndAct,src/game/player/movement/step_check_chains.c
-0x6c0110,944,,
+0x6c0110,932,Char_StepLiftZones,src/game/player/movement/step_check_chains.c
 0x6c04c0,148,Char_CheckMarkRunAim,src/game/player/movement/action_checks.c
 0x6c0560,392,Char_CheckWalkTurn,src/game/player/movement/action_checks_f2.c
 0x6c06f0,356,Char_CheckStopTurn,src/game/player/movement/action_checks_f2.c
@@ -3291,13 +3291,13 @@ address,size,name,source
 0x6e0c20,716,actor_action_one_state24_request_wait_and_motion_candidate,src/game/player/player_5.c
 0x6e0ef0,304,actor_action_one_state25_completion,src/game/player/player_5.c
 0x6e1020,892,Char_StepDoorMotion,src/game/player/player_2.c
-0x6e13a0,1408,,
+0x6e13a0,1396,Char_StepDoorWalkOn,src/game/player/door_walk_on.c
 0x6e1920,620,func_00645DD0,src/game/player/player_34_f2.c
 0x6e1b90,1084,Char_WalkThroughDoorForActions42And65,src/game/player/player_3.c
 0x6e1fd0,644,func_0063FC40,src/game/player/player_3.c
 0x6e2260,1872,,
 0x6e29b0,560,actor_action_one_state2d_snap,src/game/player/player_5.c
-0x6e2be0,1024,,
+0x6e2be0,1016,Char_StepCrawlUnder,src/game/player/crawl_and_weapon_steps.c
 0x6e2fe0,448,,
 0x6e31a0,784,,
 0x6e34b0,776,Char_StepTakeInHand,src/game/player/player.c
@@ -3326,9 +3326,9 @@ address,size,name,source
 0x6e8410,392,actor_action_one_state5a_halfturn,src/game/player/player_5.c
 0x6e85a0,508,Char_PlayConditionMotion,src/game/player/player_34_f2.c
 0x6e87a0,1360,Char_WalkThroughDoorAndLeave,src/game/player/player_5.c
-0x6e8cf0,1056,,
-0x6e9110,64,,
-0x6e9150,1344,,
+0x6e8cf0,1048,Char_StepProbeWalkTo,src/game/player/crawl_and_weapon_steps.c
+0x6e9110,60,Char_StepWeaponAction,src/game/player/crawl_and_weapon_steps.c
+0x6e9150,1340,Char_StepRaiseWeapon,src/game/player/crawl_and_weapon_steps.c
 0x6e9690,1356,Char_StepAim,src/game/weapons/aiming_and_firing.c
 0x6e9be0,1248,,
 0x6ea0c0,2368,,
@@ -3360,7 +3360,7 @@ address,size,name,source
 0x6ee5b0,688,,
 0x6ee860,312,Char_BindFaceMotionSlot,src/game/player/char_bind_face_motion_slot.c
 0x6ee9a0,656,,
-0x6eec30,880,,
+0x6eec30,868,Face_BlendSixMatrices,src/game/player/char_step_scripted_offset.c
 0x6eefa0,112,,
 0x6ef010,332,func_006537A0,src/game/player/player_34_f2.c
 0x6ef160,16,,

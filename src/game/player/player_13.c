@@ -10,6 +10,7 @@
 #include "effect.h"
 #include "gamedecl.h"
 #include "vu0.h"
+#include "motion_layout_decls.h"
 
 /* Where bone slot off of t's model is (its world translation). */
 #define BONE(t, off) ((f32 *)(FIELD((t)->model, u8 *, off) + 0x30))
@@ -581,7 +582,7 @@ void consume_motion_x_distance_budget_and_set_phase_when_nonpositive(Thing *t, s
 
 /* Gives each part of t's model (0x24, or 0x49 with unk54D at 1) its word from D_006D7330.
    Both games. */
-void restore_model_node_track_ids_from_kind_table(Thing *t) {
+static void restore_model_node_track_ids_from_kind_table(Thing *t) {
     u32 i;
     u32 n = 0x24;
     void **parts;
@@ -602,7 +603,8 @@ void restore_model_node_track_ids_from_kind_table(Thing *t) {
 /* Clears the word at 0xC6 of the model parts that motion n (set n / 100, number n % 100 of
    t's motion file) lists.
    Both games. */
-void func_005A1680(Thing *t, s16 n) {
+void func_005A1680(Thing *t, s64 n64) {
+    s16 n = n64;
     u8 *m = t->motions[0];
     s32 k = ((n / 100) * 200 + (n % 100) * m[1] - m[0]) * 2;
     void *r = mflRetrieve(FIELD(k + (s32)m, u16, 4));
@@ -657,4 +659,84 @@ s32 func_0055F500(void) {
         break;
     }
     return r;
+}
+
+/* Starts motion on o with blend frames: single-layer sets with a compatible node layout clear the motion's part ids,
+   bind layer 0, restore the part ids and clamp loop start to 0; incompatible single-layer sets bind the whole model;
+   multi-layer sets configure each layer in set[0]..set[0]+set[1]-1 and record its loop info.
+   Both games. */
+/* match: -O4 schedules the motion-bank index arithmetic and loop register assignment in the original order. */
+#pragma push
+#pragma optimization_level 4
+void Motion_StartWithLayout(f32 blend, DrawObjFull *o, s64 motion) {
+    u8 *set = o->motions[0];
+    s16 m;
+    u16 id;
+    u8 i;
+
+    if (o->flags & 2) {
+        o->flags &= ~2;
+        blend = 0.0f;
+    }
+    if (set[1] == 1) {
+        if (Motion_IsLayoutCompatible((Thing *)o, motion)) {
+            func_005A1680((Thing *)o, motion);
+            configure_actor_animation_track_candidate(o, set, (s16)motion, 0, 0.0f, blend);
+            restore_model_node_track_ids_from_kind_table((Thing *)o);
+            m = (s16)motion;
+            if (m & 0x8000) {
+                id = *(u16 *)((u8 *)((((m & 0x7FFF) / 100) * 200 + (m & 0x7FFF) % 100) << 1) + (s32)set + sizeof(u32));
+            } else {
+                id = *(u16 *)((u8 *)(((m / 100) * 200 + (m % 100) * set[1] - set[0]) << 1) + (s32)set + sizeof(u32));
+            }
+            o->motionTracks[0].restart = flGetMotionSetLoopInfo(id, &o->motionTracks[0].unk8);
+            if (o->motionTracks[0].unk8 < 0.0f) {
+                o->motionTracks[0].unk8 = 0.0f;
+            }
+        } else {
+            bind_primary_whole_model_motion_with_frame_blend_flags_and_initial_root_delta(
+                o, ((MotionSetSlots *)set)->slots, (s16)motion, 0.0f, blend);
+            return;
+        }
+    } else {
+        for (i = 0; i < set[1]; i++) {
+            configure_actor_animation_track_candidate(o, set, (s16)motion, set[0] + i, 0.0f, blend);
+            if ((s16)motion & 0x8000) {
+                id = *(u16 *)((s32)set + (((((s16)motion & 0x7FFF) / 100) * 200 + ((s16)motion & 0x7FFF) % 100) << 1) +
+                              sizeof(u32));
+            } else {
+                id = *(u16 *)((s32)set + ((((s16)motion / 100) * 200 + ((s16)motion % 100) * set[1] + i) << 1) +
+                              sizeof(u32));
+            }
+            o->motionTracks[set[0] + i].restart = flGetMotionSetLoopInfo(id, &o->motionTracks[set[0] + i].unk8);
+            if (o->motionTracks[set[0] + i].unk8 < 0.0f) {
+                o->motionTracks[set[0] + i].unk8 = 0.0f;
+            }
+        }
+    }
+}
+#pragma pop
+
+/* Steps o's motion by tick: single-layer sets with a compatible node layout advance layer 0 while its part track ids
+   are cleared and restored; incompatible single-layer sets advance with root-motion wrap accumulation; multi-layer sets
+   advance layers set[0]+1..set[0]+set[1]-1 and return layer set[0]'s result.
+   Both games. */
+s8 Motion_StepWithLayout(f32 tick, DrawObjFull *o) {
+    u8 *set = o->motions[0];
+    s8 done;
+    u32 i;
+
+    if (set[1] == 1) {
+        if (Motion_IsLayoutCompatible((Thing *)o, (s16)o->motionTracks[0].motion)) {
+            func_005A1680((Thing *)o, (s16)o->motionTracks[0].motion);
+            done = advance_actor_animation_track_and_extract_motion_candidate(o, 0, tick);
+            restore_model_node_track_ids_from_kind_table((Thing *)o);
+            return done;
+        }
+        return tick_primary_animation_and_accumulate_root_motion_across_wrap_boundary(o, tick);
+    }
+    for (i = set[0] + 1; i < (u32)(set[0] + set[1]); i++) {
+        advance_actor_animation_track_and_extract_motion_candidate(o, i, tick);
+    }
+    return advance_actor_animation_track_and_extract_motion_candidate(o, set[0], tick);
 }

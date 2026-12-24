@@ -12,6 +12,7 @@
 #include "object.h"
 #include "model.h"
 #include "vu0.h"
+#include "door_walk_on.h"
 #include "thing.h"
 #include "relation.h"
 #include "zone.h"
@@ -95,7 +96,38 @@ typedef struct {
 
 extern FaceMotionSlot D_0070F7B0[];
 extern u8 *D_00306604[]; /* the face matrix banks Char_LoadFaceMotion loads (0xC00 bytes each) */
-void blend_six_face_matrix_banks_and_rebuild_basis_candidate(void *node, f32 *w, u8 *mats, s32 n);
+/* Blends face node n across six 8-matrix banks (0x200 bytes apart) by weights w[0..5]: blends row 0 as the look
+   direction and row 1 as the up vector, initializes a fresh matrix with row 3 blended for translation, rebuilds its
+   basis with plmatMakeLookDir and copies the result into node.
+   Both games. */
+void Face_BlendSixMatrices(void *node, f32 *w, u8 *mats, s32 n) {
+    f32 up[4];
+    f32 dir[4];
+    f32 m[4][4];
+    f32 (*b)[8][4][4] = (f32 (*)[8][4][4])mats;
+
+    dir[0] = w[0] * b[0][n][0][0] + w[1] * b[1][n][0][0] + w[2] * b[2][n][0][0] +
+             w[3] * b[3][n][0][0] + w[4] * b[4][n][0][0] + w[5] * b[5][n][0][0];
+    dir[1] = w[0] * b[0][n][0][1] + w[1] * b[1][n][0][1] + w[2] * b[2][n][0][1] +
+             w[3] * b[3][n][0][1] + w[4] * b[4][n][0][1] + w[5] * b[5][n][0][1];
+    dir[2] = w[0] * b[0][n][0][2] + w[1] * b[1][n][0][2] + w[2] * b[2][n][0][2] +
+             w[3] * b[3][n][0][2] + w[4] * b[4][n][0][2] + w[5] * b[5][n][0][2];
+    up[0] = w[0] * b[0][n][1][0] + w[1] * b[1][n][1][0] + w[2] * b[2][n][1][0] +
+            w[3] * b[3][n][1][0] + w[4] * b[4][n][1][0] + w[5] * b[5][n][1][0];
+    up[1] = w[0] * b[0][n][1][1] + w[1] * b[1][n][1][1] + w[2] * b[2][n][1][1] +
+            w[3] * b[3][n][1][1] + w[4] * b[4][n][1][1] + w[5] * b[5][n][1][1];
+    up[2] = w[0] * b[0][n][1][2] + w[1] * b[1][n][1][2] + w[2] * b[2][n][1][2] +
+            w[3] * b[3][n][1][2] + w[4] * b[4][n][1][2] + w[5] * b[5][n][1][2];
+    flmatInit(m);
+    m[3][0] = w[0] * b[0][n][3][0] + w[1] * b[1][n][3][0] + w[2] * b[2][n][3][0] +
+              w[3] * b[3][n][3][0] + w[4] * b[4][n][3][0] + w[5] * b[5][n][3][0];
+    m[3][1] = w[0] * b[0][n][3][1] + w[1] * b[1][n][3][1] + w[2] * b[2][n][3][1] +
+              w[3] * b[3][n][3][1] + w[4] * b[4][n][3][1] + w[5] * b[5][n][3][1];
+    m[3][2] = w[0] * b[0][n][3][2] + w[1] * b[1][n][3][2] + w[2] * b[2][n][3][2] +
+              w[3] * b[3][n][3][2] + w[4] * b[4][n][3][2] + w[5] * b[5][n][3][2];
+    plmatMakeLookDir((f32 *)m, dir, up);
+    flmatCopy(node, m);
+}
 
 /* Steps the eight face-motion slots of message scenes: each of the five tracks gives a weight (0 to 100) between its
    two current keys, the sixth is what is left of 100; the frame moves on 2, each track moves past keys now behind it
@@ -158,7 +190,7 @@ void Char_StepFaceMotions(void) {
         mats = D_00306604[0] + s->targetIdx * 0xC00;
         for (j = 0; j < FIELD(FIELD(s->owner, void *, 0x34), u16, 0x816); j++, nodes++) {
             if (FIELD(*nodes, u16, 0xC6) == 4) {
-                blend_six_face_matrix_banks_and_rebuild_basis_candidate(*nodes + 0x40, w, mats, n);
+                Face_BlendSixMatrices(*nodes + 0x40, w, mats, n);
                 n++;
             }
         }

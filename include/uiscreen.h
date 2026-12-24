@@ -50,4 +50,6 @@ typedef struct UiScreen {
 
 extern UiScreen *D_0023BFBC;
 
+void Menu_LoadPlayerItems(UiScreen *scr, s32 player, s32 reset);
+
 #endif

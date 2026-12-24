@@ -163,6 +163,7 @@ Drafts that do not match the game yet: `mark_room_seen`.
 | `update_item_page` | Draws the player status screen: rebuilds its list and draws the page the screen is on |
 | `move_bounded_byte_cursor` | Moves a menu cursor by the pressed direction (steps of 2 vertically, 1 horizontally) within a limit; returns 1 if it moved |
 | `move_item_cursor` | Moves the cursor over the selected player's two-column item grid with the direction buttons, stepping over both halves of a wide slot, and plays the cursor ... |
+| `Menu_LoadPlayerItems` |  |
 
 Drafts that do not match the game yet: `append_item_icon_sprite`.
 

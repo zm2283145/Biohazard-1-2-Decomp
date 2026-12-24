@@ -100,7 +100,10 @@
     s32 targetId;                    /* 0xC54 / 0xC64: (partners) the watched character */
     u16 poisonTick;                  /* 0xC58 / 0xC68: (poison) frames to its next hurt */
     u16 poisonTime;                  /* 0xC5A / 0xC6A: (poison) frames left */
-    u8 unkC5C[0x2];
+    union {
+        u8 unkC5C[0x2];
+        u16 crawlTimer;              /* 0xC5C / 0xC6C: frames left of crawling at zero health */
+    };
     u16 deathWait;                   /* 0xC5E / 0xC6E: frames before a dying player falls */
     u16 bleedTick;                   /* 0xC60 / 0xC70: (bleeding) frames to its next hurt */
     u16 turnTime;                    /* 0xC62 / 0xC72: (infected for good) frames before it turns */

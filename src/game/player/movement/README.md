@@ -84,7 +84,7 @@ Drafts that do not match the game yet: `Char_DoZoneAction`.
 | `turn_actor_yaw_to_stick_heading` | Turns the character's heading (rot[1]) by 0x800 a frame while a turn button is held (8 one way, 4 the other), and snaps it to the stick's heading once it is ... |
 | `Char_CheckStep2CInterrupt` | Step table entry 0x2C: in sub-step 2 equal to 1, when the motion has covered the move left (moveSum against rootMove) and any direction or button (0xF3F) is ... |
 | `Char_ChooseActionStopping` | Step table entry 0x32 (the stop after a run that Char_CheckStep0CEnd ends): obstacles, the action button, zones and idle, two empty checks, aiming, the quick ... |
-| `Char_ChooseActionSteps0F1034` | Step table entries 0xF, 0x10 and 0x34, for players only: the action button, zones and idle, then one more check ... |
+| `Char_ChooseActionSteps0F1034` | Step table entries 0xF, 0x10 and 0x34, for players only: the action button, zones and idle, then the lift-floor zone transitions (Char_StepLiftZones) |
 | `Char_CheckStepEndButton` | Step table entries 0x3E to 0x40: when button 0x10 is pressed, sets sub-step 2 to 0xFF to end the step and tells the others (message 1) |
 | `Char_ChooseActionReadyTurningOnSpot` | Step table entries 0x4B and 0x4C, the turn on the spot of step set 1 (set 1 runs from step 0x4A to 0x55; what stance it is is not settled, called 'ready' here ... |
 | `Char_ChooseActionReadyWalking` | Step table entry 0x4D (walking in set 1): an empty check, obstacles, the action button, zones and idle, an aim button (0x440) pressed starts step 0x59, run, ... |
@@ -100,6 +100,7 @@ Drafts that do not match the game yet: `Char_DoZoneAction`.
 | `wait_for_item_action_confirmation` | Step table entry 0x24, an item action that waits for the server: puts the item in hand away once it was used, asks the server for the new one (sub-step 1 0 ... |
 | `resume_turn_step_from_held_button` | With a status flag set (File 1 0x2000, File 2 0x800000), a held turn button (8 or 4) starts the turn on the spot of step set `dir` at sub-step 1 |
 | `Char_CheckStep0CEnd` | Ends step 0xC. Forward let go: in danger or on a kind 1 floor sub-step 1 is set to 0xFF, otherwise step 0x32 starts |
+| `Char_StepLiftZones` | Steps 0xF, 0x10 and 0x34 on lift floors: checks forward and back against Zone_CheckLiftFloor to move between steps 0xF, 0x10, 0x34, 0x35 and 0x63 or run a ... |
 
 ### [step_check_chains_f1.c](step_check_chains_f1.c)
 

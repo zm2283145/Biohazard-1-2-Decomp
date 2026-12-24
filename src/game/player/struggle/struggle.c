@@ -21,7 +21,6 @@ void toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate(void
 void choose_actor_gauge_flag(DrawObjFull *o);
 s32 actor_action_three_default_zero_stub(DrawObjFull *o);
 s32 service_action_five_metric_variant_71b990_and_recovery_state_seven(DrawObjFull *o);
-s32 service_action_five_secondary_one_two_metric_and_extended_recovery_states(DrawObjFull *o);
 s32 service_action_five_high_bit_branch_five_seven_and_six_eight_recovery(DrawObjFull *o);
 s32 service_action_five_metric_71b9c0_and_recovery_state_seven(DrawObjFull *o);
 s32 service_action_five_metric_71ba18_and_recovery_state_six(DrawObjFull *o);
@@ -82,6 +81,107 @@ s32 func_00569010(DrawObjFull *o);
 s32 func_00569450(DrawObjFull *o);
 #endif
 
+/* Runs grab steps 1 and 2 of action 5: loads the character's struggle count from D_006E7840 row 1 or 2, answers hits
+   and button-mash exhaustion across sub-steps 2..6 and 0x1E..0x22, clears health in sub-step 0x34, and returns to
+   action 1 idle from the recovery sub-steps once motion flags 0x80 and 0x40 are both set.
+   Both games. */
+s32 Struggle_StepGrab1And2(DrawObjFull *o) {
+    u8 row;
+
+    switch (o->act[2]) {
+    case 0:
+        row = (o->act[1] == 1) ? 1 : 2;
+        o->struggle = ((s8 (*)[8])D_006E7840)[row][o->character];
+        if (o->hp == 1) {
+            o->flags |= 0x200;
+        } else {
+            o->flags &= ~0x200;
+        }
+        break;
+    case 2:
+        reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o);
+        break;
+    case 3:
+        if (o->hitFlags & 1) {
+            o->act[2] = 0xA;
+            serialize_actor_state_message_candidate(o, 1);
+            break;
+        }
+        /* fallthrough */
+    case 4:
+    case 5:
+    case 6:
+        if (reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o) <= 0) {
+            switch (o->act[1]) {
+            case 1:
+                if (o->struggle & 0x80) {
+                    o->act[2] = 0x14;
+                    serialize_actor_state_message_candidate(o, 1);
+                } else {
+                    switch (o->act[2]) {
+                    case 5:
+                    case 6:
+                        if (o->hp > 1) {
+                            o->act[2] = 0xA;
+                            serialize_actor_state_message_candidate(o, 1);
+                        }
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                if (o->act[2] == 5) {
+                    o->act[2] = 0xA;
+                    serialize_actor_state_message_candidate(o, 1);
+                }
+                break;
+            }
+        }
+        break;
+    case 0x1E:
+        row = (o->act[1] == 1) ? 1 : 2;
+        o->struggle = ((s8 (*)[8])D_006E7840)[row][o->character];
+        break;
+    case 0x1F:
+    case 0x20:
+        reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o);
+        break;
+    case 0x21:
+    case 0x22:
+        if (!(o->flags & 0x200) && reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o) <= 0 &&
+            o->act[2] >= 0x20) {
+            if (o->struggle & 0x80) {
+                o->act[2] = 0x25;
+                serialize_actor_state_message_candidate(o, 1);
+            } else if (o->hp > 0) {
+                o->act[2] = 0x23;
+                serialize_actor_state_message_candidate(o, 1);
+            }
+        }
+        break;
+    case 0x34:
+        o->hp = 0;
+        break;
+    case 0xB:
+    case 0x15:
+    case 0x24:
+    case 0x26:
+        if ((o->unkCE2 & 0x80) && (o->unkCE2 & 0x40)) {
+            o->unk31[1] = gOptions.halfRate ? 0x1E : 0x3C;
+            o->unkCE2 |= 0x20;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_RunAction(o);
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+
 /* Runs a character's action 5 by its step, unless a motion change is pending.
    File 2 also runs func_00631CE0 first and has its own steps, with nothing in 3, 9, 10, 12, 16 or 21.
    Both games. */
@@ -105,9 +205,9 @@ s32 actor_action_five_primary_dispatch(DrawObjFull *o) {
     case 0:
         return func_00568080(o);
     case 1:
-        return service_action_five_secondary_one_two_metric_and_extended_recovery_states(o);
+        return Struggle_StepGrab1And2(o);
     case 2:
-        return service_action_five_secondary_one_two_metric_and_extended_recovery_states(o);
+        return Struggle_StepGrab1And2(o);
     case 3:
         return func_00567830(o);
     case 4:
@@ -155,9 +255,9 @@ s32 actor_action_five_primary_dispatch(DrawObjFull *o) {
     case 0:
         return service_action_five_metric_variant_71b990_and_recovery_state_seven(o);
     case 1:
-        return service_action_five_secondary_one_two_metric_and_extended_recovery_states(o);
+        return Struggle_StepGrab1And2(o);
     case 2:
-        return service_action_five_secondary_one_two_metric_and_extended_recovery_states(o);
+        return Struggle_StepGrab1And2(o);
     case 3:
         return service_action_five_high_bit_branch_five_seven_and_six_eight_recovery(o);
     case 4:

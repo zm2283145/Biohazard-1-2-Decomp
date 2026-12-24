@@ -13,6 +13,7 @@
 #include "savedtarget.h"
 #include "options.h"
 #include "job.h"
+#include "hurt_terminal_step.h"
 void Char_SaveStart(DrawObjFull *o);
 s32 Char_TakeMotionChange(DrawObjFull *o);
 s32 is_locally_controlled_actor(DrawObjFull *o);
@@ -21,8 +22,6 @@ void activate_actor_animation_track_banks(DrawObjFull *o);
 void ItemSlot_PutAway(u8 i);
 void Char_DropHeldItems(DrawObjFull *o, s32 a);
 void Log_EventRecordWithValues(u16 id, u16 a, u16 b);
-s32 tick_action_four_zero_health_motion_then_gauge_dependent_recovery_or_terminal_state_candidate(DrawObjFull *o);
-s32 Char_StepTerminalMotion(DrawObjFull *o);
 void enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate(DrawObjFull *o);
 s32 Char_StepDeathFall(DrawObjFull *o);
 s32 enter_zero_health_stop_then_tick_animation_with_root_delta_cleared_candidate(DrawObjFull *o);
@@ -235,7 +234,7 @@ void actor_action_four_secondary_dispatch(DrawObjFull *o) {
     }
     switch (o->act[1]) {
     case 0:
-        tick_action_four_zero_health_motion_then_gauge_dependent_recovery_or_terminal_state_candidate(o);
+        Char_StepZeroHpCrawl(o);
         break;
     case 1:
         Char_StepTerminalMotion(o);

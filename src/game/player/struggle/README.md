@@ -12,6 +12,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
+| `Struggle_StepGrab1And2` | Runs grab steps 1 and 2 of action 5: loads the character's struggle count from D_006E7840 row 1 or 2, answers hits and button-mash exhaustion across sub-steps ... |
 | `actor_action_five_primary_dispatch` | Runs a character's action 5 by its step, unless a motion change is pending |
 | `actor_action_three_state64_resource_adapter` | In sub-step 0, turns the special item in hand into what it becomes; returns 0 |
 | `service_action_five_metric_variant_71b990_and_recovery_state_seven` | Action 5 control: step 0 loads the button-mash count (0xCDD) from D_006E7840 and marks whether only 1 health was left; steps 2 to 4 lower it |

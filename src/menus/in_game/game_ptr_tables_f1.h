@@ -9,6 +9,7 @@
 s32 Char_CheckStandActions();
 void Char_RunStep();
 void Char_StepAim();
+void Char_StepRaiseWeapon();
 void Char_StepAimAtTarget();
 void Char_StepAimBlend();
 void Char_StepAimMotion();
@@ -812,7 +813,6 @@ extern u32 D_0070B6D0[];
 extern u32 D_0070B700[];
 extern u32 D_0070B770[];
 extern u32 D_0070B7F0[];
-extern u32 D_0070B830[];
 extern u32 D_0070B890[];
 extern u32 D_0070B9B0[];
 extern u32 D_0070B9E0[];

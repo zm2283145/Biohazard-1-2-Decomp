@@ -7,6 +7,7 @@
 #include "room_variant_schedule_f2.h"
 
 void Char_StepAim();
+void Char_StepRaiseWeapon();
 void Char_StepAimAtTarget();
 void Char_StepAimBlend();
 void Char_StepAimMotion();
@@ -1293,7 +1294,6 @@ extern u32 D_007533A0[];
 extern u32 D_007533E0[];
 extern u32 D_00753400[];
 extern u32 D_00753420[];
-extern u32 D_00753460[];
 extern u32 D_007534A0[];
 extern u32 D_00753520[];
 extern u32 D_00753580[];

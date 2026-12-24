@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,012 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,003 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -504,7 +504,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_0070D990` | `game` 0070D990 | 49 | [draft](../../src/game/player/player_20_f2.c#L139) | Unless func\_0070F9B0 reports the actor busy, remembers the actor's action and step, then (when it belongs to another room owner, is hurt or cannot continue) restarts it in action 1 with a random step |
 | `admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate` | `game` 0063D220 | 52 | [draft](../../src/game/player/player_11.c#L138) | Its name says: admit resource disassociation action and clear matching current equipment |
 | `func_0065CA90` | `game` 0065CA90 | 56 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Called by func\_0065BE00, func\_0065C450. Calls animation\_event\_crosses\_frame\_candidate\_00543460, Effect\_StartScaledAndTinted |
-| `advance_actor_motion_with_temporary_node_track_ids_candidate` | `game` 005A4090 | 59 | [player_13.c](../../src/game/player/player_13.c) | Its name says: advance actor motion with temporary node track ids |
 | `func_00661080` | `game` 00661080 | 59 | [player_43_f2.c](../../src/game/player/player_43_f2.c) | Called by func\_0065DE20 |
 | `func_0070F800` | `game` 0070F800 | 59 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Called by func\_0070D230, func\_0070E070, func\_0070F340. Calls func\_0070E4B0 |
 | `func_00561E90` | `game` 00561E90 | 62 | [player_28_f2.c](../../src/game/player/player_28_f2.c) | Calls tick\_actor\_animation\_tracks\_candidate, func\_005628D0, func\_005625B0 |
@@ -706,7 +705,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_0070DA60` | `game` 0070DA60 | 196 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Called by func\_0070BA50, func\_0070BB10, func\_0070BCC0. Calls test\_and\_apply\_related\_actor\_interaction\_admission\_candidate, func\_0070F9B0, func\_0070EFD0 |
 | `func_005D4540` | `game` 005D4540 | 197 | [action_step_starts.c](../../src/game/player/commands/action_step_starts.c) | Calls PlayerFlag\_Put, Thing\_UpdateTargetRelation, Enemy\_DecayKnockDown |
 | `func_0058D2D0` | `game` 0058D2D0 | 198 | [player_26_f2.c](../../src/game/player/player_26_f2.c) | Called by func\_0058BA50, func\_0058BB30, func\_0058BCD0. Calls test\_and\_apply\_related\_actor\_interaction\_admission\_candidate, func\_0058D260, func\_0058D640 |
-| `configure_actor_motion_with_node_layout_admission_candidate` | `game` 005A3D70 | 200 | [player_13.c](../../src/game/player/player_13.c) | Its name says: configure actor motion with node layout admission |
 | `func_0063E650` | `game` 0063E650 | 200 | [player_26_f2.c](../../src/game/player/player_26_f2.c) | Called by nudge\_actor\_by\_surface\_offset. Calls func\_0063E350, func\_0063E590 |
 | `func_0070D670` | `game` 0070D670 | 200 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Calls conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate, EvFlag\_PutAsOurs, func\_0070E890 |
 | `MotEvent_Effect` | `game` 0056B150 | 202 | [draft](../../src/game/player/motion_events/motion_events_2.c#L182) | A hit or effect at a frame of the players' motion events |
@@ -717,7 +715,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_0063BEF0` | `game` 0063BEF0 | 213 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Called by func\_00617530, func\_00617CA0, func\_00618BA0. Calls request\_authority\_actor\_controller\_vibration\_pattern\_from\_selector\_or\_resource\_candidate, show\_virus\_meter, ... |
 | `func_0070CA10` | `game` 0070CA10 | 213 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Calls test\_actor\_and\_related\_flag176\_bit\_zero\_candidate, func\_0070DA60, func\_0070E890 |
 | `func_00603ED0` | `game` 00603ED0 | 216 | [player_f2.c](../../src/game/player/player_f2.c) | Calls Char\_SaveStart, Char\_StartMotion, activate\_actor\_animation\_track\_banks |
-| `blend_six_face_matrix_banks_and_rebuild_basis_candidate` | `game` 006533C0 | 217 | [char_step_scripted_offset.c](../../src/game/player/char_step_scripted_offset.c) | Its name says: blend six face matrix banks and rebuild basis |
 | `func_006985B0` | `game` 006985B0 | 218 | [player_32_f2.c](../../src/game/player/player_32_f2.c) | Calls Thing\_GetPlayerDistance, Enemy\_UpdatePlayerInterest, Caterpillar\_IsInPlay |
 | `func_006FE8B0` | `game` 006FE8B0 | 218 | [player_32_f2.c](../../src/game/player/player_32_f2.c) | Calls Thing\_PickTarget, Nav\_NeighbourToward, tick\_actor\_animation\_tracks\_candidate |
 | `func_007031F0` | `game` 007031F0 | 219 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Called by func\_006FDE40. Calls Enemy\_IsHiddenFromPlayer, Coll\_IsBlockedOnGrid0, apply\_three\_signed\_angles\_to\_selected\_model\_node\_matrix40 |
@@ -726,7 +723,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_00705BD0` | `game` 00705BD0 | 221 | [player_43_f2.c](../../src/game/player/player_43_f2.c) | Calls Enemy\_IsRunByThisMachine, Thing\_PickTarget, Thing\_IsInView |
 | `func_00709870` | `game` 00709870 | 221 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Calls animation\_event\_crosses\_frame\_candidate\_00543460, Effect\_StartScaledAndTinted, func\_00709C60 |
 | `func_00658700` | `game` 00658700 | 222 | [player_26_f2.c](../../src/game/player/player_26_f2.c) | Calls Enemy\_UpdatePlayerInterest, conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate, lookup\_record\_relocation\_descriptor\_by\_two\_keys\_and\_slot\_candidate |
-| `service_action_five_secondary_one_two_metric_and_extended_recovery_states` | `game` 00568200 | 225 | [struggle_f2.c](../../src/game/player/struggle/struggle_f2.c) | Its name says: service action five secondary one two metric and extended recovery states |
 | `func_006FFD50` | `game` 006FFD50 | 225 | [player_43_f2.c](../../src/game/player/player_43_f2.c) | Calls attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet, tick\_actor\_animation\_tracks\_candidate, Thing\_PickTarget |
 | `func_006FB080` | `game` 006FB080 | 226 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Calls test\_selected\_player\_BA0\_mask20000, test\_inventory\_resource\_ID\_low\_byte, Actor\_QueueReaction |
 | `func_006FC580` | `game` 006FC580 | 226 | [player_41_f2.c](../../src/game/player/player_41_f2.c) | Called by func\_006FC2D0 |
@@ -738,7 +734,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_0070EC30` | `game` 0070EC30 | 230 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Called by func\_0070B4E0. Calls advance\_actor\_animation\_track\_and\_extract\_motion\_candidate, Char\_IsOutOfGame, Thing\_GetPlayerDistance |
 | `func_006FB410` | `game` 006FB410 | 232 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Calls test\_selected\_player\_BA0\_mask20000, test\_inventory\_resource\_ID\_low\_byte, Actor\_QueueReaction |
 | `func_005EA8B0` | `game` 005F7A10 | 233 | [sphere_capsule.c](../../src/game/player/sphere_capsule.c) | Calls Enemy\_PlaySoundAtFrame |
-| `transition_substates_0f_10_34_from_selector_gates_candidate` | `game` 00624940 | 233 | [step_check_chains.c](../../src/game/player/movement/step_check_chains.c) | Its name says: transition substates 0f 10 34 from selector gates |
 | `f2_func_0065ACF0` | `game` 0065ACF0 | 236 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Called by func\_006541C0. Calls Coll\_GetFloorHeight |
 | `postprocess_eight_actor_slots_room_motion_state_and_authority_statistics_candidate` | `game` 0063F040 | 238 | [draft](../../src/game/player/player_12.c#L595) | Once a frame, after the players' update: their motions, and the play record |
 | `func_006FD9D0` | `game` 006FD9D0 | 239 | [player_32_f2.c](../../src/game/player/player_32_f2.c) | Calls bind\_model\_slot\_to\_external\_pose\_and\_copy\_current\_pose |
@@ -750,14 +745,12 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_006FBAE0` | `game` 006FBAE0 | 248 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Calls Job\_Clear, create\_callback\_task, resolve\_resource\_byte\_id\_table32 |
 | `func_006F7B90` | `game` 006F7B90 | 250 | [player_41_f2.c](../../src/game/player/player_41_f2.c) | Calls bind\_model\_slot\_to\_external\_pose\_and\_copy\_current\_pose, unbind\_model\_slot\_and\_clear\_external\_pose\_pointer, Task\_Free |
 | `func_005D8FC0` | `game` 005D8FC0 | 253 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Called by func\_005D5920, f2\_func\_005D6060, func\_005D8CF0. Calls test\_and\_apply\_related\_actor\_interaction\_admission\_candidate, Actor\_SetAction |
-| `actor_action_one_states43_66_offset_motion2021_recovery_candidate` | `game` 00647090 | 253 | [player_5.c](../../src/game/player/player_5.c) | Its name says: actor action one states43 66 offset motion2021 recovery |
 | `func_0063DA40` | `game` 0063DA40 | 255 | [player.c](../../src/game/player/player.c) | Called by update\_options\_screen. Calls ItemSlot\_ClearReservations, restore\_actor\_by\_mode, Char\_DropHeldItems |
 | `func_00544990` | `game` 00544990 | 257 | [player_29.c](../../src/game/player/player_29.c) | Called by func\_0054A040. Calls trace\_contact\_surface, Grid\_FirstTriangleHit, Coll\_PutOnFloor |
 | `Npc_FindWantedTarget` | `game` 00600040 | 258 | [the other game's C](../../src/game/player/commands/commands_3.c#L148) | Finds what the NPC looks for (0xFCD's way, 0xFF6) into 0x1024: 0 the player numbered, 1 the character, 2 the NPC of that model, 3 the thing of that kind, 4/5 the nearest/farthest player in its room ... |
 | `func_005F7600` | `game` 005F7600 | 259 | [sphere_capsule.c](../../src/game/player/sphere_capsule.c) | Called by Char\_UpdateFace. Calls hit\_cap\_pk, Coll\_SphereCapsule |
 | `func_00631EE0` | `game` 00631EE0 | 259 | [player_28_f2.c](../../src/game/player/player_28_f2.c) | Called by update\_held\_item. Calls request\_authority\_actor\_controller\_vibration\_pattern\_from\_selector\_or\_resource\_candidate, Weapon\_SelectMotionSet, Shot\_Fire |
 | `func_00636CB0` | `game` 00636CB0 | 259 | [player_37_f2.c](../../src/game/player/player_37_f2.c) | Called by consume\_actor\_content\_one\_nine\_eight\_with\_parameterized\_instance\_paths\_candidate. Calls get\_resource\_action\_class\_as\_signed\_byte\_adapter\_candidate |
-| `actor_action_one_state3a_contact_bounded_root_compensation_candidate` | `game` 0064D1A0 | 261 | [player_5.c](../../src/game/player/player_5.c) | Its name says: actor action one state3a contact bounded root compensation |
 | `func_00703AB0` | `game` 00703AB0 | 261 | [player_39_f2.c](../../src/game/player/player_39_f2.c) | Calls Thing\_GetPlayerDistance, Enemy\_UpdatePlayerInterest, Enemy\_DecayKnockDown |
 | `func_00707A70` | `game` 00707A70 | 261 | [player_32_f2.c](../../src/game/player/player_32_f2.c) | Calls dispatch\_interaction\_update\_mode\_zero\_through\_five\_adapter\_candidate, classify\_interaction\_status\_from\_room\_masks\_and\_scene\_slot\_state\_candidate, ... |
 | `func_0060E6C0` | `game` 0060E6C0 | 265 | [push_and_scripted_f2.c](../../src/game/player/push_and_scripted/push_and_scripted_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StepToDoorSpot |
@@ -797,9 +790,7 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_00653900` | `game` 00653900 | 342 | [player_32_f2.c](../../src/game/player/player_32_f2.c) | Calls or\_primary\_animation\_track\_flags\_82, select\_all\_track\_motion\_from\_actor\_bank51c\_adapter\_candidate\_0055E740, activate\_actor\_animation\_track\_banks |
 | `func_0060BE10` | `game` 0060BE10 | 344 | [push_and_scripted_f2.c](../../src/game/player/push_and_scripted/push_and_scripted_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, or\_primary\_animation\_track\_flags\_82 |
 | `func_006487D0` | `game` 006487D0 | 344 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
-| `func_0063F060` | `game` 00645860 | 347 | [player_2.c](../../src/game/player/player_2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_SetStopStatus |
 | `func_005A23B0` | `game` 005A23B0 | 349 | [shove_copies_f2.c](../../src/game/player/hurt/shove_copies_f2.c) | Called by func\_0059D250. Calls Char\_TakeMotionChange, Char\_SaveStart, set\_head\_node\_height\_by\_mode |
-| `func_0064D5C0` | `game` 0064D5C0 | 351 | [player_5.c](../../src/game/player/player_5.c) | Calls Char\_GetHeldWeaponKind, Char\_TakeMotionChange, Char\_SaveStart |
 | `func_0060B880` | `game` 0060B880 | 353 | [push_and_scripted_f2.c](../../src/game/player/push_and_scripted/push_and_scripted_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, or\_primary\_animation\_track\_flags\_82 |
 | `pack_actor_transition_selector_message_and_update_local_record_mirror_candidate` | `game` 00663D10 | 356 | [the other game's C](../../src/game/player/player_4.c#L1251) | Sends an NPC's state (kinds 0-7) to the other players, keeping its D\_3614F0 record up to date |
 | `func_006F45C0` | `game` 006F45C0 | 364 | [player_21_f2.c](../../src/game/player/player_21_f2.c) | Calls activate\_actor\_animation\_track\_banks, flGetHierarchySI, Nav\_NeighbourToward |
@@ -1137,13 +1128,13 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `append_background_sprite` | `game` 006B9720 | 176 | [files_and_map_2.c](../../src/menus/inventory_map_and_files/files_and_map_2.c) | Its name says: append background sprite |
 | `func_006B5E40` | `game` 006B5E40 | 177 | [map_screen_loading_f2.c](../../src/menus/inventory_map_and_files/map_screen_loading_f2.c) | Called by load\_screen\_data\_packs, start\_screen\_data\_load, reload\_map\_if\_loaded. Calls Map\_IsLevelShown, find\_floor\_of\_room, copy\_up\_to\_sixteen\_map\_view\_identifier |
 | `func_006C5F60` | `game` 006C5F60 | 183 | [files_and_map_4.c](../../src/menus/inventory_map_and_files/files_and_map_4.c) | Called by draw\_file\_reader\_page. Calls draw\_ui\_sprites |
-| `append_item_icon_sprite` | `game` 006B88A0 | 192 | [draft](../../src/menus/inventory_map_and_files/files_and_map_5.c#L152) | Appends the draw packet of an item icon: the upload of its texture, then one textured sprite scaled to the screen width and placed from the icon's own position |
+| `append_item_icon_sprite` | `game` 006B88A0 | 192 | [draft](../../src/menus/inventory_map_and_files/files_and_map_5.c#L153) | Appends the draw packet of an item icon: the upload of its texture, then one textured sprite scaled to the screen width and placed from the icon's own position |
 | `gameplay_ui_update_dispatch` | `game` 006BBDC0 | 192 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L889) | Once a frame: the in-game menu (opened with its buttons when it is closed) |
 | `append_map_tile_sprite_packet_from_cached_uv_and_draw_state_candidate` | `game` 006B8F20 | 220 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Its name says: append map tile sprite packet from cached uv and draw state |
 | `func_006B6110` | `game` 006B6110 | 224 | [map_screen_loading_f2.c](../../src/menus/inventory_map_and_files/map_screen_loading_f2.c) | Called by func\_006B5E40. Calls append\_palette\_uploads, append\_map\_psm4\_texture\_upload\_reference |
 | `place_inventory_cursor` | `game` 006BE460 | 266 | [draft](../../src/menus/inventory_map_and_files/item_screen_f2.c#L298) | Works out where the item cursor of a player's slot sits on the item screen: the cell for the player's place among the other players in the room, then the cells laid two to a row (a full-width item ... |
 | `func_006C3FF0` | `game` 006C3FF0 | 304 | [map_screen_loading_f2.c](../../src/menus/inventory_map_and_files/map_screen_loading_f2.c) | Called by func\_006B5B60. Calls draw\_item\_icon\_entry, draw\_local\_extra\_storage\_icon |
-| `func_006AD960` | `game` 006BD3C0 | 305 | [files_and_map_5.c](../../src/menus/inventory_map_and_files/files_and_map_5.c) | Called by update\_item\_page, func\_006AE420. Calls find\_npc\_model\_name\_index, fill\_item\_cell\_text, ItemSlot\_GetInfo |
+| `Menu_LoadPlayerItems` | `game` 006BD3C0 | 305 | [files_and_map_5.c](../../src/menus/inventory_map_and_files/files_and_map_5.c) | Its name says: Menu LoadPlayerItems |
 | `init_files_background` | `game` 006B5960 | 309 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L255) | Sets the files screen's background up from its image file: 16 palettes after the image, two upload packets after them, and 32 sparks at random |
 | `func_006B5B60` | `game` 006C5750 | 347 | [files_and_map_3.c](../../src/menus/inventory_map_and_files/files_and_map_3.c) | Called by draw\_inventory\_screen. Calls draw\_ui\_sprites, func\_006C3FF0 |
 | `func_006AA210` | `game` 006B9B10 | 415 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Called by queue\_menu\_background. Calls append\_background\_sprite, write\_background\_scroll\_uv |

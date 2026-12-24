@@ -462,7 +462,7 @@ address,size,name,source
 0x593cf0,8,actor_action_three_state20_zero_stub,src/game/player/struggle/struggle_2.c
 0x593d00,56,actor_action_three_state64_resource_adapter,src/game/player/struggle/struggle.c
 0x593d40,384,service_action_five_metric_variant_71b990_and_recovery_state_seven,src/game/player/struggle/struggle.c
-0x593ec0,912,,
+0x593ec0,900,Struggle_StepGrab1And2,src/game/player/struggle/struggle.c
 0x594250,228,service_action_five_metric_102_and_state_three_publish_ten,src/game/player/struggle/struggle_2.c
 0x594340,420,service_action_five_flagged_metric_branch_and_recovery_states_six_ten,src/game/player/struggle/struggle_2.c
 0x5944f0,384,service_action_five_metric_71b9b8_and_recovery_state_eight,src/game/player/struggle/struggle.c
@@ -1016,7 +1016,7 @@ address,size,name,source
 0x5c9730,2080,,
 0x5c9f50,568,tick_related_actor_facing_alternate,src/game/player/hurt/hurt_2.c
 0x5ca190,620,tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candidate,src/game/player/hurt/hurt.c
-0x5ca400,1408,,
+0x5ca400,1400,Char_StepZeroHpCrawl,src/game/player/hurt/hurt.c
 0x5ca980,464,Char_StepTerminalMotion,src/game/player/hurt/char_step_terminal_motion.c
 0x5cab50,228,enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate,src/game/player/hurt/hurt_5.c
 0x5cac40,772,Char_StepDeathFall,src/game/player/hurt/hurt.c
@@ -1111,8 +1111,8 @@ address,size,name,source
 0x5d1c70,304,,
 0x5d1da0,256,,
 0x5d1ea0,120,restore_model_node_track_ids_from_kind_table,src/game/player/player_13.c
-0x5d1f20,800,,
-0x5d2240,240,,
+0x5d1f20,800,Motion_StartWithLayout,src/game/player/player_13.c
+0x5d2240,236,Motion_StepWithLayout,src/game/player/player_13.c
 0x5d2330,332,Caterpillar_Update,src/game/enemies/caterpillar/caterpillar_f1.c
 0x5d2480,772,Caterpillar_Init,src/game/enemies/caterpillar/caterpillar_init_f1.c
 0x5d2790,112,,
@@ -2379,7 +2379,7 @@ address,size,name,source
 0x64fb70,8,Char_CheckNothingAfterZonesA,src/game/player/movement/action_checks.c
 0x64fb80,8,Char_CheckNothingAfterZonesB,src/game/player/movement/action_checks.c
 0x64fb90,84,Char_TouchZonesAndAct,src/game/player/movement/step_check_chains.c
-0x64fbf0,944,,
+0x64fbf0,932,Char_StepLiftZones,src/game/player/movement/step_check_chains.c
 0x64ffa0,148,Char_CheckMarkRunAim,src/game/player/movement/action_checks.c
 0x650040,400,Char_CheckWalkTurn,src/game/player/movement/action_checks.c
 0x6501d0,352,Char_CheckStopTurn,src/game/player/movement/action_checks.c
@@ -2703,13 +2703,13 @@ address,size,name,source
 0x670470,716,actor_action_one_state24_request_wait_and_motion_candidate,src/game/player/player_5.c
 0x670740,304,actor_action_one_state25_completion,src/game/player/player_5.c
 0x670870,904,Char_StepDoorMotion,src/game/player/player_2.c
-0x670c00,1408,,
+0x670c00,1396,Char_StepDoorWalkOn,src/game/player/door_walk_on.c
 0x671180,592,func_0063F5D0,src/game/player/player_3.c
 0x6713d0,1056,Char_WalkThroughDoorForActions42And65,src/game/player/player_3.c
 0x6717f0,644,func_0063FC40,src/game/player/player_3.c
 0x671a80,1728,,
 0x672140,560,actor_action_one_state2d_snap,src/game/player/player_5.c
-0x672370,1024,,
+0x672370,1016,Char_StepCrawlUnder,src/game/player/crawl_and_weapon_steps.c
 0x672770,416,actor_action_one_states45_5c_consume,src/game/player/player_5.c
 0x672910,300,actor_action_one_state46_motion2018,src/game/player/player_5.c
 0x672a40,780,Char_StepScriptedPickUp,src/game/player/player_5.c
@@ -2740,9 +2740,9 @@ address,size,name,source
 0x677450,392,actor_action_one_state5a_halfturn,src/game/player/player_5.c
 0x6775e0,496,actor_action_one_state62_class,src/game/player/player_5.c
 0x6777d0,1332,Char_WalkThroughDoorAndLeave,src/game/player/player_5.c
-0x677d10,1056,,
-0x678130,48,,
-0x678160,1344,,
+0x677d10,1048,Char_StepProbeWalkTo,src/game/player/crawl_and_weapon_steps.c
+0x678130,44,Char_StepWeaponAction,src/game/player/crawl_and_weapon_steps.c
+0x678160,1332,Char_StepRaiseWeapon,src/game/player/crawl_and_weapon_steps.c
 0x6786a0,1316,Char_StepAim,src/game/weapons/aiming_and_firing.c
 0x678bd0,1172,Char_StepFire,src/game/weapons/aiming_and_firing.c
 0x679070,1892,Char_StepStyleShot,src/game/weapons/aiming_and_firing.c
@@ -2771,7 +2771,7 @@ address,size,name,source
 0x67c2e0,688,,
 0x67c590,312,Char_BindFaceMotionSlot,src/game/player/char_bind_face_motion_slot.c
 0x67c6d0,692,Char_StepFaceMotions,src/game/player/char_step_scripted_offset.c
-0x67c990,880,,
+0x67c990,868,Face_BlendSixMatrices,src/game/player/char_step_scripted_offset.c
 0x67cd00,244,consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0064B0F0,src/game/player/player_27_f1.c
 0x67ce00,108,refresh_scripted_actor_up_alignment_and_commit_local_world_motion,src/game/player/player_25_f1.c
 0x67ce70,1484,dispatch_actor_67ce70_primary_motion_sound_variant_and_collision_crossings_candidate,src/game/player/player_3.c

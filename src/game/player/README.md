@@ -11,11 +11,11 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [commands/](commands) | Starting, refusing and cancelling a character's actions | 79 |
-| [hurt/](hurt) | Falling, getting up, being shoved and dying | 31 |
+| [hurt/](hurt) | Falling, getting up, being shoved and dying | 32 |
 | [motion_events/](motion_events) | Sounds, attacks and effects that go with each character motion | 88 |
-| [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 79 |
+| [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 80 |
 | [push_and_scripted/](push_and_scripted) | Pushing objects, holding and releasing others, scripted walking | 104 |
-| [struggle/](struggle) | Breaking free of a grab (button mashing) | 41 |
+| [struggle/](struggle) | Breaking free of a grab (button mashing) | 42 |
 
 ## Files here
 
@@ -56,7 +56,24 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `OffsetValF32` | Preserves float expression evaluation order before accumulating into pos |
 | `OffsetValS16` | Preserves short expression evaluation order before accumulating into rot |
 | `Char_StepScriptedOffset` | Steps a scripted motion's pending 0x23 request, chest bone interpolation, and local displacement vector |
+| `Face_BlendSixMatrices` | Blends face node n across six 8-matrix banks (0x200 bytes apart) by weights w[0..5]: blends row 0 as the look direction and row 1 as the up vector, initializes ... |
 | `Char_StepFaceMotions` | Steps the eight face-motion slots of message scenes: each of the five tracks gives a weight (0 to 100) between its two current keys, the sixth is what is left ... |
+
+### [crawl_and_weapon_steps.c](crawl_and_weapon_steps.c)
+
+| Function | What it does |
+|---|---|
+| `lower_raised_weapon` | Lowers the weapon back to action 1 idle motion over blend frames |
+| `Char_StepCrawlUnder` | Steps crawling under an obstacle (action 1 steps 0x43 and 0x66): shifts pos forward by walkOn, plays motion 0x2021 while pulling the model's root and bone Z ... |
+| `Char_StepProbeWalkTo` | Steps a contact-bounded approach walk (action 1 step 0x3A, File 2 0x3B): probes ahead up to walkOn and caps the travel 55 units short of a hit, steps ... |
+| `Char_StepWeaponAction` | Dispatches action 2 (weapon and upper-body steps) by act[1] through D_006DF100 after setting flag 0x100 (and clearing status 0x400 in File 2) |
+| `Char_StepRaiseWeapon` | Steps action 2 step 0 (raising the weapon in hand): computes the turn rate toward the aimed enemy or walk goal over 10 frames (5 at half rate), plays the hold ... |
+
+### [door_walk_on.c](door_walk_on.c)
+
+| Function | What it does |
+|---|---|
+| `Char_StepDoorWalkOn` | Steps a character through a doorway (action 1 step 0x2A in File 1, 0x2B in File 2): announces leaving the room when at a door, picks forward (sub-steps 2..3) ... |
 
 ### [eff_step_parent_delayed_uv_grid.c](eff_step_parent_delayed_uv_grid.c)
 
@@ -601,6 +618,8 @@ Drafts that do not match the game yet: `postprocess_eight_actor_slots_room_motio
 | `func_005A1680` | Clears the word at 0xC6 of the model parts that motion n (set n / 100, number n % 100 of t's motion file) lists |
 | `blend_motion_when_requested_differs_but_write_current_id_to520_candidate` | Keeps t in motion: starts it (blend 10, the old one noted in unk520) when layer 0 holds another, else advances the motion a frame |
 | `func_0055F500` | A number for the motion D_0023BE58's first layer holds: 3, 4, 2 (0xD2 to 0xD4), 5 (0xCA), else 0 |
+| `Motion_StartWithLayout` |  |
+| `Motion_StepWithLayout` | Steps o's motion by tick: single-layer sets with a compatible node layout advance layer 0 while its part track ids are cleared and restored; incompatible ... |
 
 Drafts that do not match the game yet: `request_auxiliary_actor_animation_sound_schedule_by_primary_motion`.
 

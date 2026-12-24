@@ -344,7 +344,7 @@ u32 D_006DEC90[16] = {
 };
 
 u32 D_0071FFB0[20] = {
-    0x0064D600U, (u32)Char_StepAim, (u32)Char_StepFire, (u32)func_0064E5B0, (u32)Char_StepUseItem,
+    (u32)Char_StepRaiseWeapon, (u32)Char_StepAim, (u32)Char_StepFire, (u32)func_0064E5B0, (u32)Char_StepUseItem,
     (u32)Char_StepAimTurnNeg, (u32)Char_StepAimTurnPos, (u32)Char_StepShotEnd, (u32)Char_StepAimMotion,
     (u32)Char_StepAimBlend, (u32)Char_StepAimAtTarget, (u32)func_006502D0, (u32)Char_StepBurstFire,
     (u32)func_00650B80, (u32)func_0064E5B0, (u32)func_00651290, (u32)func_00651290,
@@ -1599,9 +1599,6 @@ u32 D_00753420[8] = {
     0x00642118U, 0x00642190U, 0x0064219CU, 0x00642254U, 0x00642334U, 0x00642534U, 0x006426ACU, 0x00642720U,
 };
 
-u32 D_00753460[8] = {
-    0x006458ECU, 0x00645948U, 0x0064598CU, 0x006459ECU, 0x00645B54U, 0x00645BB4U, 0x00645D38U, 0x00000000U,
-};
 
 /* D_00753480 is the jump table of Char_WalkThroughDoorForActions42And65, built from C. */
 u32 D_007534A0[12] = {

@@ -274,7 +274,8 @@ s32 Char_CheckStep2CInterrupt(DrawObjFull *o) {
 /* Step table entry 0x32 (the stop after a run that Char_CheckStep0CEnd ends): obstacles, the action button, zones
    and idle, two empty checks, aiming, the quick turn, an empty check, run, walk, back away and turning. Returns 1
    once one starts.
-   Both games; File 2 first needs motion 0x200B and a move of 6 and skips the two empty checks. */
+   Both games; File 2 first needs motion 0x200B and a move of 6 and skips the two empty checks.
+   Both games. */
 s32 Char_ChooseActionStopping(DrawObjFull *o) {
 #ifdef VERSION_F2
     /* File 2 checks only while motion 0x200B plays and once it has moved 6 or more. */
@@ -326,8 +327,8 @@ s32 Char_ChooseActionStopping(DrawObjFull *o) {
     return 0;
 }
 
-/* Step table entries 0xF, 0x10 and 0x34, for players only: the action button, zones and idle, then one more check
-   (transition_substates_0f_10_34_from_selector_gates_candidate). Returns 1 when one started an action.
+/* Step table entries 0xF, 0x10 and 0x34, for players only: the action button, zones and idle, then the lift-floor
+   zone transitions (Char_StepLiftZones). Returns 1 when one started an action.
    Both games. */
 s32 Char_ChooseActionSteps0F1034(DrawObjFull *o) {
     if (o->type == 0 && check_action_button_for_local_player(o)) {
@@ -336,7 +337,7 @@ s32 Char_ChooseActionSteps0F1034(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
     }
-    if (o->type == 0 && transition_substates_0f_10_34_from_selector_gates_candidate(o)) {
+    if (o->type == 0 && Char_StepLiftZones(o)) {
         return 1;
     }
     return 0;
@@ -358,7 +359,8 @@ s32 Char_CheckStepEndButton(DrawObjFull *o) {
    stance it is is not settled, called 'ready' here as a weak guess). In order: an empty check, obstacles, the
    action button, zones and idle, an aim button (0x440) pressed starts step 0x59, run, walk, back away, a turn
    button pressed, and with both turn buttons let go step 0x4A. Returns 1 once one starts.
-   Both games; File 2 skips the aim button while status bit 3 or 5 is set. */
+   Both games; File 2 skips the aim button while status bit 3 or 5 is set.
+   Both games. */
 s32 Char_ChooseActionReadyTurningOnSpot(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckNothingAfterCondition(o)) {
         return 1;
@@ -398,7 +400,8 @@ s32 Char_ChooseActionReadyTurningOnSpot(DrawObjFull *o) {
 /* Step table entry 0x4D (walking in set 1): an empty check, obstacles, the action button, zones and idle, an aim
    button (0x440) pressed starts step 0x59, run, back away, turning; with forward let go it starts a turn (if the
    status flag is set) or step 0x4A. Returns 1 once one starts.
-   Both games; File 2 skips the aim button while status bit 3 or 5 is set. */
+   Both games; File 2 skips the aim button while status bit 3 or 5 is set.
+   Both games. */
 s32 Char_ChooseActionReadyWalking(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckNothingAfterCondition(o)) {
         return 1;
@@ -437,7 +440,8 @@ s32 Char_ChooseActionReadyWalking(DrawObjFull *o) {
 
 /* Step table entries 0x4E and 0x4F (turning while walking in set 1): the checks of step 0x4D with forward let go
    before turning, then step 0x4D again at sub-step 1 while forward is held. Returns 1 once one starts.
-   Both games; File 2 skips the aim button while status bit 3 or 5 is set. */
+   Both games; File 2 skips the aim button while status bit 3 or 5 is set.
+   Both games. */
 s32 Char_ChooseActionReadyTurningWalking(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckNothingAfterCondition(o)) {
         return 1;
@@ -481,7 +485,8 @@ s32 Char_ChooseActionReadyTurningWalking(DrawObjFull *o) {
 /* Step table entry 0x50 (running in set 1): an empty check, obstacles, the action button, zones and idle, an aim
    button (0x440) pressed starts step 0x59, back away, turning; with forward let go a turn or step 0x4A, with run
    let go step 0x4D. Returns 1 once one starts.
-   Both games; File 2 skips the aim button while status bit 3 or 5 is set. */
+   Both games; File 2 skips the aim button while status bit 3 or 5 is set.
+   Both games. */
 s32 Char_ChooseActionReadyRunning(DrawObjFull *o) {
     u32 f;
 
@@ -523,7 +528,8 @@ s32 Char_ChooseActionReadyRunning(DrawObjFull *o) {
 
 /* Step table entries 0x51 and 0x52 (turning while running in set 1): the checks of step 0x50 with the turn after
    them, then step 0x50 again at sub-step 1 while forward is held. Returns 1 once one starts.
-   Both games; File 2 skips the aim button while status bit 3 or 5 is set. */
+   Both games; File 2 skips the aim button while status bit 3 or 5 is set.
+   Both games. */
 s32 Char_ChooseActionReadyTurningRunning(DrawObjFull *o) {
     u32 f;
 
@@ -798,6 +804,94 @@ s32 Char_CheckStep0CEnd(DrawObjFull *o) {
     if (!(f & CTRL_RUN)) {
         Char_StartAction(o, 1, 0x32);
         return 1;
+    }
+    return 0;
+}
+
+/* Steps 0xF, 0x10 and 0x34 on lift floors: checks forward and back against Zone_CheckLiftFloor to move between steps
+   0xF, 0x10, 0x34, 0x35 and 0x63 or run a touched zone action. Returns 1 when step 0xF or 0x10 switches directly from
+   held directions.
+   Both games. */
+s32 Char_StepLiftZones(DrawObjFull *o) {
+    u32 f;
+
+    switch (o->act[1]) {
+    case 0x34:
+        if (o->ctrl.cur & CTRL_FORWARD) {
+            switch (Zone_CheckLiftFloor(0, o)) {
+            case 0:
+                Char_StartAction(o, 1, 0x34);
+                break;
+            case 1:
+                Char_StartAction(o, 1, 0xF);
+                break;
+            case 2:
+                Char_StartAction(o, 1, 0x35);
+                break;
+            case 3:
+                Char_StartAction(o, 1, 0x63);
+                break;
+            }
+        }
+        if (o->ctrl.cur & CTRL_BACK) {
+            switch (Zone_CheckLiftFloor(1, o)) {
+            case 0:
+                Char_StartAction(o, 1, 0x34);
+                break;
+            case 1:
+                Char_StartAction(o, 1, 0x10);
+                break;
+            case 2:
+                Char_TouchZonesAndAct(o);
+                break;
+            }
+        }
+        break;
+    case 0xF:
+        if (o->act[2] == 3) {
+            f = o->ctrl.cur;
+            if (f & CTRL_BACK) {
+                Char_StartAction(o, 1, 0x10);
+                return 1;
+            }
+            if (!(f & CTRL_FORWARD)) {
+                Char_StartAction(o, 1, 0x34);
+                return 1;
+            }
+            switch (Zone_CheckLiftFloor(0, o)) {
+            case 0:
+                Char_StartAction(o, 1, 0x34);
+                break;
+            case 2:
+                Char_StartAction(o, 1, 0x35);
+                break;
+            case 3:
+                Char_StartAction(o, 1, 0x63);
+                break;
+            }
+        }
+        break;
+    case 0x10:
+        if (o->act[2] == 3) {
+            f = o->ctrl.cur;
+            if (f & CTRL_FORWARD) {
+                Char_StartAction(o, 1, 0xF);
+                return 1;
+            }
+            if (!(f & CTRL_BACK)) {
+                Char_StartAction(o, 1, 0x34);
+                return 1;
+            }
+            switch (Zone_CheckLiftFloor(1, o)) {
+            case 0:
+                Char_StartAction(o, 1, 0x34);
+                break;
+            case 2:
+                Char_TouchZonesAndAct(o);
+                break;
+            }
+        }
+        break;
     }
     return 0;
 }
