@@ -380,7 +380,7 @@ address,size,name,source
 0x58e380,608,,
 0x58e5e0,232,advance_uv_grid,src/game/player/player_3.c
 0x58e6d0,384,,
-0x58e850,1248,,
+0x58e850,1236,Effect_UpdateLocalFlight,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x58ed30,76,calculate_turn16_xz_bearing_transformed,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x58ed80,200,RustedRods_Update,src/game/enemies/rusted_rods/rusted_rods.c
 0x58ee50,264,RustedRods_SetUpFromParent,src/game/enemies/rusted_rods/rusted_rods.c
@@ -879,8 +879,8 @@ address,size,name,source
 0x5b9420,288,tick_optional_notification_prompt_flag64,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x5b9540,432,tick_request_five_prompt_flag64,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x5b96f0,432,tick_prompt_with_flag64_completion,src/game/not_sorted_yet/not_sorted_yet_13.c
-0x5b98a0,1104,,
-0x5b9cf0,752,,
+0x5b98a0,1100,Job_ClaimSpotAndRunPoseAction,src/game/not_sorted_yet/not_sorted_yet_13.c
+0x5b9cf0,744,Job_ClaimSpotAndQueueReaction3,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x5b9fe0,12,request_matching_category_three_callback_phase_seven_candidate,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5b9ff0,12,Job_SendOwnKind4ToStep5,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5ba000,228,Job_SetStepOfOwnJob,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
@@ -3647,7 +3647,7 @@ address,size,name,source
 0x6b4b90,8,Overlay_EmptyStub,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x6b4ba0,1188,tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate,src/game/rooms/rooms_3.c
 0x6b5050,768,set_door_slot_pose_from_first_key,src/game/rooms/door_slot_motion_f1.c
-0x6b5350,1040,,
+0x6b5350,1028,start_door_slot_program_for_character,src/game/rooms/door_slot_motion_f1.c
 0x6b5760,436,start_door_slot_program_from_zone,src/game/rooms/door_init_slot_program.c
 0x6b5920,400,choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate,src/game/rooms/rooms_3.c
 0x6b5ab0,428,start_switch_anim_c,src/game/rooms/rooms_2.c

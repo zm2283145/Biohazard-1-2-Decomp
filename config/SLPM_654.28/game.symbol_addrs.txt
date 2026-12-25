@@ -1502,7 +1502,7 @@ advance_uv_grid = 0x0055E310; // type:func guess
 // src: BEHAVIOUR effect of kind 7 from a table by style; at the matrix's position, turned to its facing
 Effect_StartLocalFlight = 0x0055E400; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-integrate_type7_local_displacement_apply_two_contact_queries_and_throttle_sound = 0x0055E580; // type:func
+Effect_UpdateLocalFlight = 0x0055E580; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 calculate_turn16_xz_bearing_transformed = 0x0055EA60; // type:func guess
 // src: BEHAVIOUR turns, moves and speeds up a fragment, fades it after its life, ends it on a hit (effect_drifting_fragment_and_fade_f1.c, effects_f2.c) (the community label was integrate_saved_origin_effect_and_delayed_fade_without_matrix_rebuild_candidate)
@@ -2219,9 +2219,9 @@ tick_request_five_prompt_flag64 = 0x00588FC0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 tick_prompt_with_flag64_completion = 0x00589170; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-tick_channel_gated_actor_pose_action_with_retained_cleanup_phase_candidate = 0x00589320; // type:func
+Job_ClaimSpotAndRunPoseAction = 0x00589320; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candidate = 0x00589770; // type:func
+Job_ClaimSpotAndQueueReaction3 = 0x00589770; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 request_matching_category_three_callback_phase_seven_candidate = 0x00589A60; // type:func
 // src: BEHAVIOUR calls Job_SetStepOfOwnJob with kind 4 and step 5

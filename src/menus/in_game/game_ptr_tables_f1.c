@@ -113,11 +113,11 @@ u32 D_006D66F0[44] = {
 u32 D_006D67A0[4] = {
     (u32)tick_optional_notification_prompt_flag64, (u32)tick_request_five_prompt_flag64,
     (u32)tick_prompt_with_flag64_completion,
-    (u32)tick_channel_gated_actor_pose_action_with_retained_cleanup_phase_candidate,
+    (u32)Job_ClaimSpotAndRunPoseAction,
 };
 
 u32 D_006D67B0[4] = {
-    (u32)tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candidate,
+    (u32)Job_ClaimSpotAndQueueReaction3,
     (u32)Job_StepPromptWait, (u32)admit_flag68_timer_callback,
     (u32)tick_item_ui_mode_three_confirmation_and_bounded_flag_publication_candidate,
 };
@@ -1020,15 +1020,6 @@ u32 D_00709A90[12] = {
 /* D_00709BA0 is the jump table of Char_HasItemMatchingSelector, built from C. */
 
 /* D_00709BE0 is the jump table of record_local_actor_resource_recipe, built from C. */
-
-u32 D_00709C60[12] = {
-    0x00589414U, 0x0058944CU, 0x00589498U, 0x00589528U, 0x00589558U, 0x00589590U, 0x00589648U, 0x005896C8U,
-    0x00589708U, 0x00589694U, 0x00000000U, 0x00000000U,
-};
-
-u32 D_00709C90[8] = {
-    0x0058980CU, 0x00589844U, 0x005898BCU, 0x00589944U, 0x00589A40U, 0x00589A24U, 0x005899F0U, 0x00000000U,
-};
 
 u32 D_00709E90[16] = {
     0x00590E80U, 0x00590EECU, 0x00590F38U, 0x00590FA0U, 0x00590FB0U, 0x00590FC0U, 0x00590FD0U, 0x00590FF8U,

@@ -1,5 +1,5 @@
 {
-  "inputs": "fcd05f2267a002f7f009a7d9c32ae72a8c9a2bb55e875925ac608376e3e11e29",
+  "inputs": "b7ec834186eef87bdde5cd1fbe99c534c752e5e129f2245eb276fcc83bad39f1",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "3599770af9deca736a86dec6a4ee45579029eed3553ab149a23eef1c991e3d51",
-    "audit": "5a04cc5ba8dd361e59676b8b2e94884166b44eb115163d6bde4da64ae2afd74e",
+    "report": "7b636486d4207eba9133ce9fdefb8b8c91cc31c2a03166a59675f6e1b5299ecb",
+    "audit": "adf7997af6010217488c18d960a39513328d9756f7b58b226ab74dab1f87b062",
     "tables": {
       "main": [
         {
@@ -46132,16 +46132,14 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Job_ClaimSpotAndRunPoseAction",
           "address": 7380064,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Job_ClaimSpotAndQueueReaction3",
           "address": 7380112,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/in_game/hud_param_tables_f1.c",

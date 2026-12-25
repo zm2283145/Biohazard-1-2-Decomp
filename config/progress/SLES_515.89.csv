@@ -380,7 +380,7 @@ address,size,name,source
 0x54a3a0,608,,
 0x54a600,232,advance_uv_grid,src/game/player/player_3.c
 0x54a6f0,384,,
-0x54a870,1248,,
+0x54a870,1236,Effect_UpdateLocalFlight,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x54ad50,76,calculate_turn16_xz_bearing_transformed,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x54ada0,208,,
 0x54ae70,264,RustedRods_SetUpFromParent,src/game/enemies/rusted_rods/rusted_rods.c
@@ -3617,7 +3617,7 @@ address,size,name,source
 0x66c090,8,Overlay_EmptyStub,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x66c0a0,1188,tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate,src/game/rooms/rooms_3.c
 0x66c550,768,set_door_slot_pose_from_first_key,src/game/rooms/door_slot_motion_f1.c
-0x66c850,1040,,
+0x66c850,1028,start_door_slot_program_for_character,src/game/rooms/door_slot_motion_f1.c
 0x66cc60,436,start_door_slot_program_from_zone,src/game/rooms/door_init_slot_program.c
 0x66ce20,400,choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate,src/game/rooms/rooms_3.c
 0x66cfb0,428,start_switch_anim_c,src/game/rooms/rooms_2.c

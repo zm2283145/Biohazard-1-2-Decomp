@@ -6103,7 +6103,7 @@ game,Eff_StepFollowCurveSix,0x55de30,628,shared,src/game/player/char_bind_face_m
 game,Eff_StepFollowCurveSeven,0x55e0b0,596,shared,src/game/player/char_bind_face_motion_slot.c,False,False,True
 game,advance_uv_grid,0x55e310,232,shared,src/game/player/player_3.c,False,False,True
 game,Effect_StartLocalFlight,0x55e400,380,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
-game,integrate_type7_local_displacement_apply_two_contact_queries_and_throttle_sound,0x55e580,1236,original,,False,False,True
+game,Effect_UpdateLocalFlight,0x55e580,1236,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
 game,calculate_turn16_xz_bearing_transformed,0x55ea60,76,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,RustedRods_Update,0x55eab0,188,shared,src/game/enemies/rusted_rods/rusted_rods.c,False,False,True
 game,RustedRods_SetUpFromParent,0x55eb70,252,shared,src/game/enemies/rusted_rods/rusted_rods.c,False,False,True
@@ -6602,8 +6602,8 @@ game,Job_Clear,0x588e30,100,shared,src/game/not_sorted_yet/not_sorted_yet_11.c,F
 game,tick_optional_notification_prompt_flag64,0x588ea0,288,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,tick_request_five_prompt_flag64,0x588fc0,432,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,tick_prompt_with_flag64_completion,0x589170,432,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
-game,tick_channel_gated_actor_pose_action_with_retained_cleanup_phase_candidate,0x589320,1100,original,,False,False,True
-game,tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candidate,0x589770,744,draft,src/game/not_sorted_yet/not_sorted_yet_13.c,False,True,True
+game,Job_ClaimSpotAndRunPoseAction,0x589320,1100,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
+game,Job_ClaimSpotAndQueueReaction3,0x589770,744,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,request_matching_category_three_callback_phase_seven_candidate,0x589a60,12,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,Job_SendOwnKind4ToStep5,0x589a70,12,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,Job_SetStepOfOwnJob,0x589a80,228,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
@@ -9370,7 +9370,7 @@ game,func_00682750,0x682750,164,shared,src/game/items/items_2.c,False,False,True
 game,Overlay_EmptyStub,0x682800,8,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate,0x682810,1188,shared,src/game/rooms/rooms_3.c,False,False,True
 game,set_door_slot_pose_from_first_key,0x682cc0,768,version,src/game/rooms/door_slot_motion_f1.c,False,False,True
-game,start_door_slot_program_for_character,0x682fc0,1028,draft,src/game/rooms/door_slot_motion_f1.c,False,True,True
+game,start_door_slot_program_for_character,0x682fc0,1028,version,src/game/rooms/door_slot_motion_f1.c,False,False,True
 game,start_door_slot_program_from_zone,0x6833d0,436,shared,src/game/rooms/door_init_slot_program.c,False,False,True
 game,choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate,0x683590,400,shared,src/game/rooms/rooms_3.c,False,False,True
 game,start_switch_anim_c,0x683720,428,shared,src/game/rooms/rooms_2.c,False,False,True
@@ -9381,7 +9381,7 @@ game,restart_scene_slot_curve_from_direct_remap_selector_candidate,0x683cf0,68,s
 game,func_00683D40,0x683d40,8,version,src/game/rooms/door_slot_motion_f1.c,False,False,True
 game,request_position_sound_with_scenario_slot_byte_or_event_half_candidate,0x683d50,52,shared,src/game/rooms/rooms_2.c,False,False,True
 game,task_swing_door_slot,0x683d90,1028,version,src/game/rooms/door_slot_motion_f1.c,False,False,True
-game,task_slide_door_slot_along_z,0x6841a0,844,draft,src/game/rooms/door_slot_motion_f1.c,False,True,True
+game,task_slide_door_slot_along_z,0x6841a0,844,version,src/game/rooms/door_slot_motion_f1.c,False,False,True
 game,tick_spk_text_task,0x6844f0,268,shared,src/game/talk/speech/speech_2.c,False,False,True
 game,tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate,0x684600,804,version,src/game/talk/speech/speech_5_f1.c,False,False,True
 game,tick_delayed_ten_channel_matrix_curve_task_and_conditional_commit_candidate,0x684930,828,version,src/game/talk/speech/speech_f1.c,False,False,True

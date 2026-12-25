@@ -380,7 +380,7 @@ game	0055DE30	157	Eff_StepFollowCurveSix	C	55DA30 5607B0 620530
 game	0055E0B0	149	Eff_StepFollowCurveSeven	C	55DA30 5607B0 620530
 game	0055E310	58	advance_uv_grid	C	
 game	0055E400	95	Effect_StartLocalFlight	C	620B70 55EA60
-game	0055E580	309	integrate_type7_local_displacement_apply_two_contact_queries_and_throttle_sound	left	5494C0 54D420 620530
+game	0055E580	309	Effect_UpdateLocalFlight	C	5494C0 54D420 620530
 game	0055EA60	19	calculate_turn16_xz_bearing_transformed	C	
 game	0055EAB0	47	RustedRods_Update	C	55F430
 game	0055EB70	63	RustedRods_SetUpFromParent	C	6030A0 55C4E0
@@ -879,8 +879,8 @@ game	00588E30	25	Job_Clear	C	58A8B0
 game	00588EA0	72	tick_optional_notification_prompt_flag64	C	589B70 58EB70 574ED0 574C10 574F30 5403E0 5405F0 588E30
 game	00588FC0	108	tick_request_five_prompt_flag64	C	589B70 58EB70 574ED0 574C10 540CC0 574F30 5403E0 5405F0 588E30
 game	00589170	108	tick_prompt_with_flag64_completion	C	589B70 58EB70 574ED0 574C10 574F30 5403E0 5405F0 588E30
-game	00589320	275	tick_channel_gated_actor_pose_action_with_retained_cleanup_phase_candidate	left	589C90 540CC0 64E600 64EC30 574D20 5403E0 5405F0 5C4260 588E30
-game	00589770	186	tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candidate	left	589C90 64E600 540CC0 64EC30 574D20 588E30
+game	00589320	275	Job_ClaimSpotAndRunPoseAction	C	589C90 540CC0 64E600 64EC30 574D20 5403E0 5405F0 5C4260 588E30
+game	00589770	186	Job_ClaimSpotAndQueueReaction3	C	589C90 64E600 540CC0 64EC30 574D20 588E30
 game	00589A60	3	request_matching_category_three_callback_phase_seven_candidate	C	589A80
 game	00589A70	3	Job_SendOwnKind4ToStep5	C	589A80
 game	00589A80	57	Job_SetStepOfOwnJob	C	
@@ -3647,7 +3647,7 @@ game	00682750	41	func_00682750	C
 game	00682800	2	Overlay_EmptyStub	C	
 game	00682810	297	tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate	C	683D50
 game	00682CC0	192	set_door_slot_pose_from_first_key	C	
-game	00682FC0	257	start_door_slot_program_for_character	left	551600 5A79E0
+game	00682FC0	257	start_door_slot_program_for_character	C	551600 5A79E0
 game	006833D0	109	start_door_slot_program_from_zone	C	551820 5A79E0
 game	00683590	100	choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate	C	551820 5A79E0
 game	00683720	107	start_switch_anim_c	C	551820 5A79E0
@@ -3658,7 +3658,7 @@ game	00683CF0	17	restart_scene_slot_curve_from_direct_remap_selector_candidate	C
 game	00683D40	2	func_00683D40	C	
 game	00683D50	13	request_position_sound_with_scenario_slot_byte_or_event_half_candidate	C	
 game	00683D90	257	task_swing_door_slot	C	5436F0 5A7A60
-game	006841A0	211	task_slide_door_slot_along_z	left	5A7A60 5436F0
+game	006841A0	211	task_slide_door_slot_along_z	C	5A7A60 5436F0
 game	006844F0	67	tick_spk_text_task	C	687BD0 687B60 5436F0
 game	00684600	201	tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate	C	5A7A60 5436F0
 game	00684930	207	tick_delayed_ten_channel_matrix_curve_task_and_conditional_commit_candidate	C	5A7A60 5436F0

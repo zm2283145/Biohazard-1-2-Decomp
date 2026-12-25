@@ -963,8 +963,31 @@ void tick_prompt_with_flag64_completion(Job *j) {
     }
 }
 
-#ifdef NON_MATCHING /* 1 word short: in step 2 the original keeps the 3 in a0, so the load of the sound's name cannot fill the delay slot of the step test and it has a nop there; this gives the 3 to a1 */
-/* The record args[1] points at. */
+/* Spot record read by Job_ClaimSpotAndRunPoseAction (yaw, optional completion flag, and room part index). */
+typedef struct {
+    u8 pad0[0x48];
+    s32 yaw;            /* 0x48 */
+    u8 pad4C[0x58 - 0x4C];
+    s32 flagMode;       /* 0x58 */
+    s32 flagId;         /* 0x5C */
+    u8 pad60[0x78 - 0x60];
+    s32 part;           /* 0x78 */
+} PoseSpotAction;
+
+/* Job work block used by Job_ClaimSpotAndRunPoseAction. */
+typedef struct {
+    u8 pad0[3];
+    u8 unk3;            /* 0x03 */
+    s8 step;            /* 0x04 */
+    u8 pad5[7];
+    s16 timerC;         /* 0x0C */
+    u8 padE[0x60 - 0xE];
+    s32 args[4];        /* 0x60 */
+    u8 pad70[0x100 - 0x70];
+    u8 player;          /* 0x100 */
+} PoseActionJob;
+
+/* Spot record read by Job_ClaimSpotAndQueueReaction3 (yaw and room part index). */
 typedef struct {
     u8 pad0[0x48];
     s32 yaw;            /* 0x48 */
@@ -975,17 +998,144 @@ typedef struct {
 s32 test_selected_control_lock_byte_or_player_BA0_mask80000_candidate(void);
 void func_340310(s32 rx, s32 ry, s32 rz, f32 *m);
 void func_3404F0(f32 *out, f32 *a, f32 *b);
-void str_play_vol(void *name, s32 vol);
+void str_play_vol(void *name, s32 frames, s32 lines);
+void clear_gameplay_ui_owner_gate_and_close_candidate(void);
 extern u8 D_00470090[];
+extern f32 D_006D7840[];
 extern f32 D_006D7828[];
 extern u8 D_0070E2A0[];
 
-/* Job: asks for timed claim args[0] for our player (it waits, code 5); once it is ours, sets the character's standing
-   place and heading from the spot args[1] (its part's matrix and the offset D_006D7828) and queues reaction 3; the
-   sound D_0070E2A0 plays instead for character 1. Step 6 returns to the step kept in unk3 once D_0048BF50 is 0 and
-   flag 0x40 is set; else, and at step 5, the claim is let go and the job ends.
+#ifdef VERSION_F1
+/* Job: claims timed slot args[0] for our player, walks the player to spot args[1] (offset D_006D7840 from its part
+   matrix, door action 0x13, reaction 4 then 0xF after 60 frames), plays D_0070E2A0 for character 1 or queues reaction
+   0x11 and sets the spot's event/player flag, and releases the claim when done or interrupted.
    File 1 only. */
-void tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candidate(Job *j) {
+void Job_ClaimSpotAndRunPoseAction(PoseActionJob *j) {
+    DrawObjFull *p;
+    PoseSpotAction *s;
+    f32 off[4];
+    f32 at[4];
+    f32 m[16];
+
+    if (test_selected_control_lock_byte_or_player_BA0_mask80000_candidate()) {
+        if (j->step != 6) {
+            j->step = 7;
+        }
+    } else if (j->step == 6) {
+        gGame.unkB9 = 2;
+    } else {
+        gGame.unkB9 = 3;
+    }
+    p = OUR_ACTOR;
+    s = (PoseSpotAction *)j->args[1];
+    if (p->status & 0x20000) {
+        if (j->step != 6 && j->step != 7) {
+            j->step = 7;
+            Actor_QueueReaction(p, 0);
+        }
+    }
+    switch (j->step) {
+    case 0:
+        request_or_release_timed_claim_slot_using_local_session_owner(j->args[0], 1, 0x12C);
+        j->step++;
+        j->unk3 = 9;
+        Actor_QueueReaction(p, 5);
+        j->args[3] = 0;
+        break;
+    case 1:
+        switch (classify_timed_claim_slot_against_local(j->args[0])) {
+        case 0:
+            j->step = 2;
+            break;
+        case 1:
+            Actor_QueueReaction(p, 0);
+            j->step = 7;
+            break;
+        case 2:
+            break;
+        }
+        break;
+    case 2:
+        *(s16 *)&j->args[2] = 0x3C;
+        func_340310(0, s->yaw, 0, m);
+        flmatGetTrans(at, D_00470090 + s->part * 0x40 + 0xB20);
+        p->doorAction = 0x13;
+        p->standHeading = s->yaw;
+        p->doorModel = s->part;
+        flvecApplyMat33(off, D_006D7840, m);
+        func_3404F0(p->standPos, at, off);
+        Actor_QueueReaction(p, 4);
+        j->step = 3;
+        break;
+    case 3:
+        if (--(*(s16 *)&j->args[2]) == 0) {
+            Actor_QueueReaction(p, 0xF);
+            j->step = 4;
+        }
+        break;
+    case 4:
+        if (p->character == 1) {
+            str_play_vol(D_0070E2A0, 0x3C, 1);
+            j->step = 8;
+            j->timerC = 0x1E;
+            break;
+        }
+        j->step = 5;
+        /* fall through */
+    case 5:
+        func_340310(0, s->yaw, 0, m);
+        flmatGetTrans(at, D_00470090 + s->part * 0x40 + 0xB20);
+        p->standHeading = s->yaw;
+        p->doorModel = s->part;
+        flvecApplyMat33(off, D_006D7840, m);
+        func_3404F0(p->standPos, at, off);
+        Actor_QueueReaction(p, 0x11);
+        j->step = 6;
+        if (s->flagMode == 1) {
+            EvFlag_PutAsOurs(s->flagId, 1);
+        } else if (s->flagMode == 2) {
+            PlayerFlag_Put(s->flagId, 1, j->player);
+        }
+        break;
+    case 6:
+        if (p->motionKind == 0x2B && p->act[1] == 0x6D && j->args[3] != 0) {
+            clear_gameplay_ui_owner_gate_and_close_candidate();
+            Actor_QueueReaction(p, 0x1C);
+            j->step = 7;
+        }
+        break;
+    case 9:
+        if ((u8)D_0048BF50[0] == 0 && (p->flags & 0x40)) {
+            j->step = j->unk3;
+            j->unk3 = 9;
+            break;
+        }
+        /* fall through */
+    case 7:
+        if (s->flagMode == 2) {
+            PlayerFlag_Put(s->flagId, 0, j->player);
+        }
+        request_or_release_timed_claim_slot_using_local_session_owner(j->args[0], 0, 0);
+        Job_Clear((Job *)j);
+        break;
+    case 8:
+        if (j->args[3] != 0) {
+            Actor_QueueReaction(p, 0x27);
+            j->step = 7;
+        } else if (--j->timerC < 0) {
+            Actor_QueueReaction(p, 0x10);
+            j->step = 7;
+        }
+        break;
+    }
+}
+
+/* Job: asks for timed claim args[0] for our player (waiting in reaction 5); once granted, sets the player's standing
+   place and heading from spot args[1] (offset D_006D7828 from its part matrix) and queues reaction 3, or plays sound
+   D_0070E2A0 for character 1. Step 6 resumes the step saved in unk3 when D_0048BF50 is 0 and flag 0x40 is set;
+   otherwise, and at step 5, the claim is released and the job ends.
+   File 1 only. */
+void Job_ClaimSpotAndQueueReaction3(Job *j) {
     DrawObjFull *p;
     PoseSpot *s;
     f32 off[4];
@@ -1034,7 +1184,7 @@ void tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candid
         }
         j->step = 3;
         if (p->character == 1 && j->step == 3) {
-            str_play_vol(D_0070E2A0, 0x3C);
+            str_play_vol(D_0070E2A0, 0x3C, 1);
             j->step = 5;
         }
         if (j->step == 5) {
@@ -1072,6 +1222,7 @@ void tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candid
     }
 }
 #endif
+
 /* Both games. */
 u16 select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class(DrawObjFull *o, u8 dir) {
     u16 cand[4];

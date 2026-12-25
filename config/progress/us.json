@@ -1,5 +1,5 @@
 {
-  "inputs": "fcd05f2267a002f7f009a7d9c32ae72a8c9a2bb55e875925ac608376e3e11e29",
+  "inputs": "b7ec834186eef87bdde5cd1fbe99c534c752e5e129f2245eb276fcc83bad39f1",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "6474b193f1add2a0fa8949b290d0ed1b985eea50d5ecbd348f51c5176d1fa1ce",
-    "objects": "48ba5524307a35d739fe659c83f48d1ee1527d5641c301811f95cfd534fbd3a2",
+    "audit": "69411feadf05c2cab03f372f47904e1d4415da3a24cd94d3e1ff830d44ab54b1",
+    "objects": "fb1c5ad8e2a33b0aab27245191e522192cdf0a6004c0d7d4542f6e388c82d6a6",
     "functions": "d7e1e6bddbbf97f58887370977c08c885ceb8576bc8ccf3f963c70fe31adc5d0",
-    "report": "dac3b59af3bce9bd4a070c473cc9b6495a4bb5f37aa932df027f91e3e3726d95",
+    "report": "77b6279a4ca76eb63155b6b42c019e6d763c258bc08560965a074bdeceadf06f",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -169,6 +169,16 @@
         "name": "Job_OfferItem135Use",
         "address": 7594736,
         "size": 32
+      },
+      {
+        "name": "Job_ClaimSpotAndRunPoseAction",
+        "address": 7594768,
+        "size": 40
+      },
+      {
+        "name": "Job_ClaimSpotAndQueueReaction3",
+        "address": 7594816,
+        "size": 28
       },
       {
         "name": "Npc_StepWay",
@@ -866,10 +876,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "c2bf68f4dd1eaff6f4df6003a4c40166999b7d97726e27542235ad71d00950bd",
-    "objects": "1d3de2b61497aa1ba9e983c051f73bec8acdee33613a27d355fa6417dec79239",
+    "audit": "4c73fc18bbe1ef7ebc459da67593fd649fee64e0b16264c89f2caf990025a41f",
+    "objects": "bfb57b8bc970a43fd1d2d700024381aae5d604dd63a8e087c1d094cc7ee7a88a",
     "functions": "4e4defe7c23313d33463103ddb000dd892d6e418c07da2a16e64d9bbf0d55b66",
-    "report": "3f967e37006ef23e276918226cf7903fbea85acc597a785f75d41abceb76ecfb",
+    "report": "dde4af497055e1f0fa7d8acf35b5a4bc630aa1497b6c3c0acf161b925d4740a0",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1025,6 +1035,16 @@
         "name": "Job_OfferItem135Use",
         "address": 7595504,
         "size": 32
+      },
+      {
+        "name": "Job_ClaimSpotAndRunPoseAction",
+        "address": 7595536,
+        "size": 40
+      },
+      {
+        "name": "Job_ClaimSpotAndQueueReaction3",
+        "address": 7595584,
+        "size": 28
       },
       {
         "name": "Npc_StepWay",
@@ -1718,7 +1738,7 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "c45a6f6dd84be9b12e4f647a8a78387040b28f70de06231d9003da530829a991",
-    "objects": "fa361da9700f5f1b5831604640b11caf8b23372011f85bfb635de282ee88b8b5",
+    "objects": "37bb6e1eb34715844d5cc02028aeb6e1138ef0ac7a98676df7e528e5cc19084b",
     "functions": "7d421298680a541917557f3ed6fb4aa644b58905205a0dfbcae0ff02b80eb6e3",
     "report": "8aedee6019229a45e2b7dc9ab8d407d7f3c22d1c8b0bdbb7296cce6f2a203b17",
     "tables": [

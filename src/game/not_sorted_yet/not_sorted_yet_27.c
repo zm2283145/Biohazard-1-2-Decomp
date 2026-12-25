@@ -251,7 +251,7 @@ extern u8 D_006D5A98[];
 extern f32 D_006D5AB0[][3];
 extern u8 D_363950[];
 extern u8 D_341EB0[];
-extern u8 integrate_type7_local_displacement_apply_two_contact_queries_and_throttle_sound[];
+void Effect_UpdateLocalFlight(void *arg);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 s16 Effect_FindModelIndex(s16 id);
 s32 calculate_turn16_xz_bearing_transformed(f32 *m);
@@ -285,7 +285,7 @@ void Effect_StartLocalFlight(void *owner, f32 *m, s32 style) {
             p->unk23A = Effect_FindModelIndex(p->id);
             p->unk1F4 = D_363950;
             p->kind = 7;
-            p->update = integrate_type7_local_displacement_apply_two_contact_queries_and_throttle_sound;
+            p->update = (void *)Effect_UpdateLocalFlight;
             p->unk4 = idx;
             p->draw = D_341EB0;
             p->target = owner;
@@ -301,6 +301,176 @@ void Effect_StartLocalFlight(void *owner, f32 *m, s32 style) {
         }
     }
 }
+#endif
+
+#ifdef VERSION_F1
+/* Work record of a kind-7 local flying effect (Effect_StartLocalFlight / Effect_UpdateLocalFlight). */
+typedef struct {
+    u8 active;
+    u8 visible;
+    u8 unk2;
+    u8 kind;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6[2];
+    u8 state;           /* 0x008 */
+    u8 pad9[3];
+    s16 timer0;         /* 0x00C */
+    s16 timer1;         /* 0x00E */
+    u8 pad10[0x24 - 0x10];
+    DrawObjFull *target;/* 0x024 */
+    u8 pad28[0x33 - 0x28];
+    u8 unk33;           /* 0x033 */
+    u8 pad34[4];
+    f32 pos[3];         /* 0x038 */
+    f32 prevPos[3];     /* 0x044 */
+    Mat44 mtxCopy;      /* 0x050 */
+    s16 rot[3];         /* 0x090 */
+    u8 pad96[0xB4 - 0x96];
+    f32 scale[3];       /* 0x0B4 */
+    f32 vel[3];         /* 0x0C0 */
+    f32 acc[3];         /* 0x0CC */
+    Vec3 off;           /* 0x0D8 */
+    u8 padE4[0x1F4 - 0xE4];
+    u8 *unk1F4;         /* 0x1F4 */
+    s32 unk1F8;         /* 0x1F8 */
+    u8 pad1FC[8];
+    u16 id;             /* 0x204 */
+    u8 pad206[2];
+    f32 rgba[4];        /* 0x208 */
+} FlightFx7;
+
+s32 Grid_ShortenSegment(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
+s32 Grid_FirstTriangleHit(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 a, s32 b, u8 *kind);
+f32 func_003400C0(s16 angle);
+void attenuate_spatial_sound_and_request(s32 a, s32 b, s32 c, f32 *pos, s32 e, s32 f, s32 g);
+void request_class1_actor_sound_bank13(DrawObjFull *o, s32 se);
+
+#pragma push
+#pragma optimization_level 4
+#pragma optimize_for_size on
+/* Steps a kind-7 flying effect started by Effect_StartLocalFlight: integrates its local offset and velocity, tests
+   wall and floor segment hits to bounce or settle, plays throttled impact sounds on its owner, and frees it once its
+   timer expires.
+   match: level 4 size optimization shares the translation vector's y and z addresses across both segment tests, and
+   the f32 casts preserve the offset additions' load order.
+   File 1 only. */
+void Effect_UpdateLocalFlight(void *arg) {
+    FlightFx7 *p = (FlightFx7 *)arg;
+    u8 triKind;
+    s32 wallKind;
+    Vec3 trans;
+    f32 wallNormal[3];
+    f32 to1[3];
+    f32 from1[3];
+    f32 triNormal[3];
+    Vec3 to2;
+    f32 from2[3];
+    s32 hit;
+    DrawObjFull *target;
+
+    switch (p->state) {
+    case 0:
+        p->state++;
+        p->visible = 1;
+        p->unk1F8 = *(s32 *)(p->unk1F4 + 0x18);
+        p->timer0 = 0x2D;
+        p->timer1 = 0;
+        p->unk33 = 0;
+        p->pos[0] = D_006D5AB0[p->unk4][0];
+        p->pos[1] = D_006D5AB0[p->unk4][1];
+        p->pos[2] = D_006D5AB0[p->unk4][2];
+        p->prevPos[0] = p->prevPos[1] = p->prevPos[2] = 0.0f;
+        p->off.x = p->off.y = p->off.z = 0.0f;
+        p->scale[0] = p->scale[1] = p->scale[2] = 1.0f;
+        p->rot[0] = p->rot[1] = p->rot[2] = 0;
+        p->rgba[0] = p->rgba[1] = p->rgba[2] = 1.0f;
+        p->rgba[3] = 1.0f;
+        p->vel[0] = 2.0f;
+        p->acc[0] = 0.0f;
+        p->vel[1] = 3.0f;
+        p->acc[1] = -0.5f;
+        p->vel[2] = 0.0f;
+        p->acc[2] = 0.0f;
+        if (p->id == 0x14) {
+            p->vel[0] *= 3.0f;
+        }
+        if (p->id == 0x16) {
+            p->vel[0] *= 2.0f;
+        }
+        /* fall through */
+    case 1:
+        if (--p->timer0 < 0) {
+            p->state++;
+            break;
+        }
+        if (p->timer1 != 0) {
+            p->timer1--;
+            if (p->timer1 < 0) {
+                p->timer1 = 0;
+            }
+        }
+        p->off.x = (f32)(p->off.x + p->vel[0]);
+        p->vel[0] += p->acc[0];
+        p->off.y = (f32)(p->off.y + p->vel[1]);
+        p->vel[1] += p->acc[1];
+        *(Vec3 *)p->prevPos = *(Vec3 *)p->pos;
+        flvecApplyMat33(p->pos, &p->off.x, (f32 *)&p->mtxCopy);
+        p->rot[0] += 0x2000;
+        hit = 0;
+        flmatGetTrans(&trans.x, (f32 *)&p->mtxCopy);
+        to1[0] = p->pos[0] + trans.x;
+        to1[1] = p->pos[1] + trans.y;
+        to1[2] = p->pos[2] + trans.z;
+        from1[0] = p->prevPos[0] + trans.x;
+        from1[1] = p->prevPos[1] + trans.y;
+        from1[2] = p->prevPos[2] + trans.z;
+        if (Grid_ShortenSegment(from1, to1, &trans.x, wallNormal, 0x2FFFF, 0, &wallKind) != 0) {
+            hit = 1;
+            p->pos[0] = trans.x - p->pos[0];
+            p->pos[1] = trans.y - p->pos[1];
+            p->pos[2] = trans.z - p->pos[2];
+            p->vel[0] = -p->vel[0];
+        }
+        flmatGetTrans(&trans.x, (f32 *)&p->mtxCopy);
+        to2.x = p->pos[0] + trans.x;
+        to2.y = p->pos[1] + trans.y;
+        to2.z = p->pos[2] + trans.z;
+        from2[0] = p->prevPos[0] + trans.x;
+        from2[1] = p->prevPos[1] + trans.y;
+        from2[2] = p->prevPos[2] + trans.z;
+        if (Grid_FirstTriangleHit(from2, &to2.x, &trans.x, triNormal, 0, 0, &triKind) != 0) {
+            if (triKind != 0x81) {
+                p->pos[0] += to2.x - trans.x;
+                p->pos[1] += to2.y - trans.y;
+                p->pos[2] += to2.z - trans.z;
+                p->vel[0] = func_003400C0((s16)random_number(1));
+                p->acc[0] = 0.0f;
+                p->vel[1] = 3.0f;
+                p->acc[1] = -0.5f;
+                hit = 1;
+            } else {
+                p->unk33 = 1;
+            }
+        }
+        if (hit != 0 && p->timer1 == 0) {
+            p->timer1 = 4;
+            target = p->target;
+            if (p->unk33 == 0) {
+                if (target->type == 0) {
+                    attenuate_spatial_sound_and_request(target->kind + 8, 4, target->kind, &trans.x, 1, 0, 0);
+                } else {
+                    request_class1_actor_sound_bank13(target, 7);
+                }
+            }
+        }
+        break;
+    case 2:
+        Effect_Free((Obj250L *)p);
+        break;
+    }
+}
+#pragma pop
 #endif
 
 /* The choice menu's work block: step (0x04), cursor (0x0C), the three confirmation flags (0x60, 0x6C, 0x70), notification id (0x64) and message base (0x68). */
