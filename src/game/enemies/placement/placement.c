@@ -21,7 +21,7 @@
 #include "gamedecl.h"
 
 typedef struct {
-    u8 unk0[0xD90];
+    u8 unk0[ENM_VER(0xD90, 0xDB0)];
 } ObjD90;
 #define BIT(a, n) ((a)[(n) >> 5] & (1 << ((n) & 0x1F)))
 
@@ -75,9 +75,10 @@ void func_00347580(Thing *t, s32 a);
 void load_enemy_type_sounds(u8 *types);
 void Enemy_UnusedFrameHookOne(void);
 void Enemy_UnusedFrameHookTwo(void);
-void send_type49_record_event_with_ff_payload_candidate(EnemySet *e, s16 i, u8 *timer);
+void send_type49_record_event_with_ff_payload_candidate(EnemySet *e);
 void Char_UpdateMatrix(Thing *t);
 void Character_TurnSphereCentre(DrawObjFull *o);
+void Enemy_MarkBeatenSets(void);
 
 /* NOT USED BY FILE 2: its own is in game/enemies/placement/placement_alloc_f2.c. */
 /* Takes a free enemy from the pool, clears it and links it first in the list (last with back). Returns NULL when
@@ -498,15 +499,19 @@ void Enemy_SetUpFromSet(Thing *t, EnemySet *e) {
 
 /* Runs every enemy of the room for one frame: its step function, its move and its hit, in list order.
    Both games. */
-#ifdef NON_MATCHING /* 116 instructions; File 1 has 117 (one more saved register), File 2 122 (not the first 2 calls) */
+/* match: opt_dead_assignments off keeps the unused pool step in s2 across the timer loop, as in the original. */
+#pragma push
+#pragma opt_dead_assignments off
 void func_006897A0(void) {
     ObjD90 *pool;
     Thing *t;
-    s8 tick = 0;
+    u8 tick = 0;
     s16 i;
 
+#ifndef VERSION_F2
     Enemy_UnusedFrameHookOne();
     Enemy_UnusedFrameHookTwo();
+#endif
     if (gOptions.halfRate != 0) {
         gFrameStep = 2;
     } else {
@@ -517,22 +522,24 @@ void func_006897A0(void) {
     }
     pool = gEnemyPool;
     if (gGame.timeS != D_0023BD80) {
-        D_0023A434--;
         D_0023BD80 = gGame.timeS;
-        if (D_0023A434 <= 0) {
+        if (--D_0023A434 <= 0) {
             tick = 1;
             D_0023A434 = 5;
         }
     }
     if (pool != NULL) {
-        for (i = 0; i < 256; i++) {
+        for (i = 0; i < 256; i++, pool++) {
             u8 *c = &gEnemySetTimer[i];
 
+#ifdef VERSION_F2
+            if (*c != 0xFF && gEnemySets[i].staysDead != 2 && tick) {
+#else
             if (*c != 0xFF && tick) {
-                (*c)--;
-                if (*c == 0) {
+#endif
+                if (--(*c) <= 0) {
                     *c = 0xFF;
-                    send_type49_record_event_with_ff_payload_candidate(&gEnemySets[i], i, c);
+                    send_type49_record_event_with_ff_payload_candidate(&gEnemySets[i]);
                 }
             }
         }
@@ -540,19 +547,25 @@ void func_006897A0(void) {
     for (t = gEnemyList; t != NULL; t = t->next) {
         if (t->active != 0) {
             gEnemySets[t->set].dead &= ~0x10;
-            ((void (*)(Thing *, u8))t->update)(t, t->set);
+#ifdef VERSION_F2
+            t->enemyFlags &= ~0x4000;
+#endif
+            ((void (*)(Thing *))t->update)(t);
             if (!(t->enemyFlags & 4)) {
                 Char_UpdateMatrix(t);
             }
             if (t->unkC8B == 0) {
                 t->unkC8B = 1;
-                Character_TurnSphereCentre(t);
+                Character_TurnSphereCentre((DrawObjFull *)t);
             }
         }
         t->unkC98 = 0;
     }
-}
+#ifdef VERSION_F2
+    Enemy_MarkBeatenSets();
 #endif
+}
+#pragma pop
 
 extern u16 gOptionsRoom[];
 #ifdef VERSION_F2

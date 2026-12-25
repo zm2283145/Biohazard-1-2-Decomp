@@ -16,6 +16,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `RoomCam_SetUp` | Sets the room's cameras up from f |
 | `RoomCam_CalcEnd` | Works out end which of c: its four corners (on the ground), and from them the edges |
+| `RoomCam_Choose` | Picks the room camera for our player's place (highest rank, keeping the current one on a tie or for 8 frames when it ranks below the old one), then gets its ... |
 | `UnitNormalVectorCCW` | The unit normal of triangle b a p (as SUBMAIN's func_00340630) |
 | `Plane_IsInFront` | Whether p is in front of the plane through q with normal n |
 | `RoomCam_SetFixed` | Sets the camera for a fixed room camera c (type 1): its eye at the second pair's first point, its angles, roll and field of view, and what it looks at: ... |
@@ -28,6 +29,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `MsgCam_UpdateKeys` | Each frame of a message: the camera between its keys |
 | `MsgCam_UpdateCut` | Each frame of a message: the cut's channels at their time, then the camera from them |
 
-Drafts that do not match the game yet: `RoomCam_IsPlayerInside`, `RoomCam_Choose`.
+Drafts that do not match the game yet: `VER_LABEL`.
 
 Made by `tools/signs.py`.

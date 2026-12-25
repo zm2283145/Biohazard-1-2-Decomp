@@ -52,7 +52,7 @@ typedef struct RoomCam {
     s32 unkF0;          /* 0x0F0: which corners make the two ends (low and high half) */
     f32 ends[2][2][3];  /* 0x0F4: each end's first and last corner */
     f32 dirs[4][3];     /* 0x124: each end's two edge directions */
-    u8 unk154[0x10];    /* 0x154 */
+    s32 unk154[4];      /* 0x154 */
     u8 unk164;          /* 0x164 */
     u8 prev;            /* 0x165: 0xFF: none */
     u8 next;            /* 0x166 */
@@ -161,7 +161,7 @@ void RoomCam_SetUp(RoomCamFile *f);
 void RoomCam_CalcEnd(RoomCam *c, s32 which);
 void find_nearest_point_on_line_3d(f32 *a, f32 *b, f32 *c, f32 *out);
 void PointToPoint(f32 *out, const f32 *a, const f32 *b);
-s16 RoomCam_IsPlayerInside(u16 i, RoomCam *c);
+s8 VER_LABEL(RoomCam_IsPlayerInside, func_00595EB0)(u16 i, RoomCam *c);
 f32 RoomCam_PointRatio(f32 *ends, s32 which, f32 x, f32 z);
 f32 flFraction(f32 x);
 void bezier_point_xyz(Vec3 *from, f32 *tan, Vec3 *to, Vec3 *out, f32 t);
@@ -333,6 +333,110 @@ void RoomCam_CalcEnd(RoomCam *c, s32 which) {
     flvecNormalize(c->dirs[which * 2 + 1]);
 }
 
+void RoomCam_SetFixed(RoomCam *c);
+void RoomCam_SetRail(RoomCam *c);
+void RoomCam_SetPath(RoomCam *c);
+void Camera_SendToRenderer(void);
+void RoomLight_SetCurrent(u8 id);
+
+/* Picks the room camera for our player's place (highest rank, keeping the current one on a tie or for 8
+   frames when it ranks below the old one), then gets its lights, the room parts it shows and its
+   switches, and starts by its type.
+   Both games. */
+void RoomCam_Choose(void) {
+    u16 i;
+    RoomCams *t = &gRoomCameras;
+    u16 k;
+    u8 sel;
+    u8 best;
+    Room *r;
+    s32 idx;
+
+    gRoomCameras.unk4 = 0;
+    if (gRoomCameras.unk0 == 0) {
+        return;
+    }
+    sel = 0xFF;
+    if (gRoomCameras.unk6 != 0) {
+        sel = gRoomCameras.cur;
+    } else {
+        for (i = 0, best = sel; i < t->count; i++) {
+            if (t->cams[i].on == 0 || VER_LABEL(RoomCam_IsPlayerInside, func_00595EB0)(i, &t->cams[i]) != 1) {
+                continue;
+            }
+            if (best == 0xFF) {
+                best = t->cams[i].unk167;
+                sel = i;
+            } else if (best == t->cams[i].unk167) {
+                if (t->unk3 == i) {
+                    sel = i;
+                }
+            } else if (best < t->cams[i].unk167) {
+                best = t->cams[i].unk167;
+                sel = i;
+            }
+        }
+    }
+    if (sel == 0xFF) {
+        if (t->unk3 == 0xFF) {
+            sel = 0;
+        } else {
+            Camera_SendToRenderer();
+            return;
+        }
+    }
+    if (t->unk3 == sel) {
+        if (t->unk26 < 0xFF) {
+            t->unk26++;
+        }
+    } else {
+        if (t->unk3 != 0xFF) {
+            if (t->cams[t->unk3].unk167 > t->cams[sel].unk167 && t->unk26 < 8) {
+                t->unk26++;
+                Camera_SendToRenderer();
+                return;
+            }
+            t->unk4 = 1;
+        }
+        t->unk3 = sel;
+        t->unk26 = 0;
+        RoomLight_SetCurrent(t->cams[sel].unk3);
+        r = &D_00470090;
+        for (k = 0; k < r->nParts; k++) {
+            idx = k;
+            r->partFlags[idx] &= ~1;
+            if (t->cams[sel].unk154[(u32)idx >> 5] & (1 << (k % 32))) {
+                r->partFlags[idx] |= 1;
+            }
+        }
+        memcpy(gRoomCameras.unk1C, t->cams[sel].unk188, 8);
+    }
+    for (k = 0; k < 4; k++) {
+        idx = k;
+        if (t->cams[sel].unk190 & (1 << idx)) {
+            D_0048AC10[0x290 + idx] = 1;
+        } else {
+            D_0048AC10[0x290 + idx] = 0;
+        }
+    }
+#ifdef VERSION_F2
+    *(u16 *)gRoomCameras.unk2C = (u32)t->cams[sel].unk194 >> 16;
+#endif
+    switch (t->cams[sel].type) {
+    case 1:
+        gRoomCameras.unk18 = &t->cams[sel];
+        RoomCam_SetFixed(&t->cams[sel]);
+        break;
+    case 8:
+        RoomCam_SetPath(&t->cams[sel]);
+        break;
+    default:
+        RoomCam_SetRail(&t->cams[sel]);
+        break;
+    }
+    Camera_SendToRenderer();
+}
+
 /* The unit normal of triangle b a p (as SUBMAIN's func_00340630).
    Both games. */
 // src: MH1-SYM 0x001208D0
@@ -359,7 +463,7 @@ s32 Plane_IsInFront(f32 *p, f32 *q, f32 *n) {
 /* Whether our player (10 up) is inside camera c's zone (eight corners).
    File 1 only. */
 #ifdef NON_MATCHING   /* 44 words differ out of 418: the three address registers of the corner and height pointers (t[1], t[2], pt.v[1]) are allocated s2/s1/s0 where the original has s1/s0/s2; every other instruction matches */
-s16 RoomCam_IsPlayerInside(u16 i, RoomCam *c) {
+s8 VER_LABEL(RoomCam_IsPlayerInside, func_00595EB0)(u16 i, RoomCam *c) {
     DrawObjFull *p = &gPlayers[gRoomCameras.unk24];
     CamVec pt;
     f32 n[6][3];
@@ -626,100 +730,6 @@ void RoomCam_SetPath(RoomCam *c) {
 }
 
 /* Once a frame: picks the camera (the one held by unk6, else the highest-priority one whose
-   zone our player is in, keeping the current one among equals); a new camera waits up to 8
-   frames when it ranks below the old one, then gets its lights, the room parts it shows and its
-   switches, and starts by its type.
-   Both games. */
-#ifdef NON_MATCHING /* 226 against 228 instructions: after the part-flag loop the original keeps the camera address (selected index times 0x198) in two registers and hoists the address of the switch-bit word out of the bit loop, and its flag-word loop uses other temporaries; the rest matches in order */
-void RoomCam_Choose(void) {
-    RoomCam *c;
-    u16 i;
-    RoomCams *t = &gRoomCameras;
-    u16 k;
-    u8 sel;
-    u8 best;
-
-    gRoomCameras.unk4 = 0;
-    if (gRoomCameras.unk0 == 0) {
-        return;
-    }
-    sel = 0xFF;
-    if (gRoomCameras.unk6 != 0) {
-        sel = gRoomCameras.cur;
-    } else {
-        for (i = 0, best = sel; i < t->count; i++) {
-            if (t->cams[i].on == 0 || RoomCam_IsPlayerInside(i, &t->cams[i]) != 1) {
-                continue;
-            }
-            if (best == 0xFF) {
-                best = t->cams[i].unk167;
-                sel = i;
-            } else if (best == t->cams[i].unk167) {
-                if (t->unk3 == i) {
-                    sel = i;
-                }
-            } else if (best < t->cams[i].unk167) {
-                best = t->cams[i].unk167;
-                sel = i;
-            }
-        }
-    }
-    if (sel == 0xFF) {
-        if (t->unk3 == 0xFF) {
-            sel = 0;
-        } else {
-            Camera_SendToRenderer();
-            return;
-        }
-    }
-    if (t->unk3 == sel) {
-        if (t->unk26 < 0xFF) {
-            t->unk26++;
-        }
-    } else {
-        if (t->unk3 != 0xFF) {
-            if (t->cams[sel].unk167 < t->cams[t->unk3].unk167 && t->unk26 < 8) {
-                t->unk26++;
-                Camera_SendToRenderer();
-                return;
-            }
-            t->unk4 = 1;
-        }
-        t->unk3 = sel;
-        t->unk26 = 0;
-        RoomLight_SetCurrent(t->cams[sel].unk3);
-        for (k = 0; k < D_00470090.nParts; k++) {
-            D_00470090.partFlags[k] &= ~1;
-            if (((s32 *)t->cams[sel].unk154)[(u32)k >> 5] & (1 << (k % 32))) {
-                D_00470090.partFlags[k] |= 1;
-            }
-        }
-        memcpy(t->unk1C, t->cams[sel].unk188, 8);
-    }
-    c = &t->cams[sel];
-    for (k = 0; k < 4; k++) {
-        if (c->unk190 & (1 << k)) {
-            D_0048AC10[0x290 + k] = 1;
-        } else {
-            D_0048AC10[0x290 + k] = 0;
-        }
-    }
-    switch (c->type) {
-    case 1:
-        t->unk18 = c;
-        RoomCam_SetFixed(c);
-        break;
-    case 8:
-        RoomCam_SetPath(c);
-        break;
-    default:
-        RoomCam_SetRail(c);
-        break;
-    }
-    Camera_SendToRenderer();
-}
-#endif
-
 /* Each frame of a message: the camera between its keys.
    Both games. */
 void MsgCam_UpdateKeys(void) {

@@ -6925,7 +6925,7 @@ game,RoomCam_SetUp,0x594610,1360,shared,src/game/camera/room_cameras.c,False,Fal
 game,RoomCam_PathStep,0x594b60,76,shared,src/game/camera/room_cameras.c,False,False,True
 game,reset_camera_notification_duration,0x594bb0,28,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
 game,RoomCamera_UpdateOverride,0x594bd0,816,draft,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,True,True
-game,RoomCam_Choose,0x594f00,924,draft,src/game/camera/room_cameras.c,False,True,True
+game,RoomCam_Choose,0x594f00,924,shared,src/game/camera/room_cameras.c,False,False,True
 game,toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate,0x5952a0,48,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
 game,publish_selected_notification_ID_duration_and_active_record_candidate,0x5952d0,76,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
 game,RoomCamera_ReleaseForced,0x595320,104,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
@@ -8449,7 +8449,7 @@ game,Effect_UpdateWithSound,0x628ad0,400,version,src/game/effects/effect_update_
 game,Effect_UpdateTumblingFragment,0x628c60,428,shared,src/game/effects/effect_sampled_updates.c,False,False,True
 game,Effect_WaitThenStart,0x628e10,68,shared,src/game/effects/effect_room_lights_and_followers.c,False,False,True
 game,Effect_SpawnUnderOwnerPeriodically,0x628e60,332,version,src/game/player/player_37_f2.c,False,False,True
-game,func_00628FB0,0x628fb0,1784,original,,False,False,True
+game,func_00628FB0,0x628fb0,1784,shared,src/game/effects/effect_sampled_updates.c,False,False,True
 game,request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present,0x6296b0,72,shared,src/game/effects/effects.c,False,False,True
 game,Eff_StepFacingParts,0x629700,520,shared,src/game/effects/eff_sample_piece_channels.c,False,False,True
 game,update_pose_following_effect,0x629910,360,version,src/game/player/player_36_f2.c,False,False,True
@@ -9782,7 +9782,7 @@ game,test_current_session_mode_equals_one_candidate,0x6965b0,36,shared,src/game/
 game,func_006965E0,0x6965e0,36,version,src/game/enemies/placement/placement_frame_f2.c,False,False,True
 game,Placement_CreateRoomEnemies,0x696610,3052,version,src/game/enemies/placement/placement_create_f2.c,False,False,True
 game,func_00697200,0x697200,488,original,,False,False,True
-game,func_006897A0,0x6973f0,488,draft,src/game/enemies/placement/placement.c,False,True,True
+game,func_006897A0,0x6973f0,488,shared,src/game/enemies/placement/placement.c,False,False,True
 game,Enemy_MarkBeatenSets,0x6975e0,184,version,src/game/enemies/placement/placement_frame_f2.c,False,False,True
 game,Enemy_SetUpFromSet,0x6976a0,1128,shared,src/game/enemies/placement/placement.c,False,False,True
 game,Enemy_FindRouteIndex,0x697b10,88,shared,src/game/enemies/placement/placement_enemy_list.c,False,False,True

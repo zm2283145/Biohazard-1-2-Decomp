@@ -39,8 +39,8 @@ About a tenth of File 1 and a seventh of File 2 is left, and it is the hard part
 <!-- progress -->
 | Game | Functions | Hand-written | Matching | Left |
 |---|---|---|---|---|
-| File 1 | 14,638 | 164 | 14,368 (99.3%) | 106 |
-| File 2 | 15,618 | 167 | 14,609 (94.6%) | 842 |
+| File 1 | 14,647 | 164 | 14,371 (99.3%) | 103 |
+| File 2 | 15,628 | 167 | 14,612 (94.6%) | 839 |
 
 Hand-written functions were never C (Sony's kernel call stubs, kernel-register routines, the start code).
 They're counted apart: percentages are of the other functions, so 100% can be reached.
@@ -50,7 +50,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 | Part | Contents | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|---|
 | main | engine, sound, video, system libraries | 5,194 / 5,196 (100.0%) | 2 | 5,286 / 5,293 (99.9%) | 7 | 164 / 167 |
-| game | gameplay: enemies, items, scenarios | 4,455 / 4,559 (97.7%) | 104 | 4,418 / 5,253 (84.1%) | 835 | 0 / 0 |
+| game | gameplay: enemies, items, scenarios | 4,458 / 4,559 (97.8%) | 101 | 4,421 / 5,253 (84.2%) | 832 | 0 / 0 |
 | netwk | online lobby and networking | 2,385 / 2,385 (100.0%) | 0 | 2,395 / 2,395 (100.0%) | 0 | 0 / 0 |
 | nethttp | HTTPS library | 1,551 / 1,551 (100.0%) | 0 | 1,551 / 1,551 (100.0%) | 0 | 0 / 0 |
 | single | offline mode | 328 / 328 (100.0%) | 0 | 347 / 347 (100.0%) | 0 | 0 / 0 |

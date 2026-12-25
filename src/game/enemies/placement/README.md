@@ -40,9 +40,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Placement_CreateRoomEnemies` |  |
 | `Enemy_LoadTargetPriorities` | Copies the four numbers that say which players an enemy prefers to target from the table, by its enemy set's row and its choice |
 | `Enemy_SetUpFromSet` | Sets an enemy up from its enemy set: health, place and direction, size, target and the numbers that say how it behaves |
+| `func_006897A0` |  |
 | `EnemySet_ApplyToEnemy` | Loads an enemy set entry's state into its enemy when the entry is in the current room (health, posture and the action its type starts in); otherwise hides the ... |
-
-Drafts that do not match the game yet: `func_006897A0`.
 
 ### [placement_5_f1.c](placement_5_f1.c)
 

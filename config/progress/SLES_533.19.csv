@@ -2842,7 +2842,7 @@ address,size,name,source
 0x6addf0,432,,
 0x6adfa0,84,Enemy_PickEnemyTarget,src/game/enemies/targeting/targeting_f2.c
 0x6ae000,256,func_006128C0,src/game/enemies/targeting/targeting_f2.c
-0x6ae100,288,,
+0x6ae100,284,Enemy_UpdatePlayerInterest,src/game/enemies/targeting/targeting_3.c
 0x6ae220,800,,
 0x6ae540,480,,
 0x6ae720,416,,

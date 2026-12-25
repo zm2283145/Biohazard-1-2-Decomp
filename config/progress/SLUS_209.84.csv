@@ -969,7 +969,7 @@ address,size,name,source
 0x5df720,928,,
 0x5dfac0,48,toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5dfaf0,76,publish_selected_notification_ID_duration_and_active_record_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
-0x5dfb40,112,,
+0x5dfb40,104,RoomCamera_ReleaseForced,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5dfbb0,128,,
 0x5dfc30,260,RoomCam_SetFixed,src/game/camera/room_cameras.c
 0x5dfd40,1184,,
@@ -2363,7 +2363,7 @@ address,size,name,source
 0x663910,432,,
 0x663ac0,84,Enemy_PickEnemyTarget,src/game/enemies/targeting/targeting_f2.c
 0x663b20,256,func_006128C0,src/game/enemies/targeting/targeting_f2.c
-0x663c20,288,,
+0x663c20,284,Enemy_UpdatePlayerInterest,src/game/enemies/targeting/targeting_3.c
 0x663d40,800,,
 0x664060,480,,
 0x664240,416,,

@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-106 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+103 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -12,8 +12,7 @@ The camera: the room's fixed cameras, rails and paths, which one is in use, and 
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `RoomCam_Choose` | `game` 0058E7B0 | 228 | [draft](../../src/game/camera/room_cameras.c#L634) | Once a frame: picks the camera (the one held by unk6, else the highest-priority one whose zone our player is in, keeping the current one among equals); a new camera waits up to 8 frames when it ranks ... |
-| `RoomCam_IsPlayerInside` | `game` 0058F720 | 418 | [draft](../../src/game/camera/room_cameras.c#L362) | Whether our player (10 up) is inside camera c's zone (eight corners) |
+| `RoomCam_IsPlayerInside` | `game` 0058F720 | 418 | [room_cameras.c](../../src/game/camera/room_cameras.c) | Its name says: RoomCam IsPlayerInside |
 
 ## Game: combat
 
@@ -22,14 +21,6 @@ Hit shapes and damage.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `resolve_directed_angular_volume_contact_point_candidate` | `game` 006BDEA0 | 274 | [overlap_tests.c](../../src/game/combat/hit_shapes/overlap_tests.c) | Its name says: resolve directed angular volume contact point |
-
-## Game: effects
-
-Smoke, sparks, blood and other effects.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate` | `game` 00622F00 | 390 | [effect_sampled_updates.c](../../src/game/effects/effect_sampled_updates.c) | Its name says: update resource bound render work parent identity child sampling and fade lifecycle |
 
 ## Game: enemies
 
@@ -41,7 +32,6 @@ One folder or file per enemy, and what they share.
 | `Neptune_PickStartPosition` | `game` 0069A6E0 | 52 | [draft](../../src/game/enemies/neptune_shark/neptune_shark.c#L23) | Puts the shark at its start position: x 450 with the target's z, facing a quarter turn; two times in three it moves z to 5700 plus 100 times a roll of 0 to 19 |
 | `Zombie_ChooseStateByHomeDistance` | `game` 00676E30 | 53 | [draft](../../src/game/enemies/zombie/zombie_choose_by_home_f1.c#L39) | Picks its next step by how far it is from home: idling when it is within its circle, going back home when it is outside it |
 | `func_006C0BE0` | `game` 006C0BE0 | 89 | [draft](../../src/game/enemies/thanatos/thanatos_6.c#L735) | Compares where it stands with the door it is heading for, by Thanatos\_GetRoomFloorBand's number for a place in the room |
-| `func_006897A0` | `game` 006897A0 | 117 | [draft](../../src/game/enemies/placement/placement.c#L502) | Runs every enemy of the room for one frame: its step function, its move and its hit, in list order |
 | `func_00663560` | `game` 00663560 | 125 | [draft](../../src/game/enemies/low_detail_zombie_f1.c#L58) | Debug tool for the crowd: unless the session is in submode 1 or 2, the held pad bits 4/8 and 1/2 move the chosen figure's place in D\_00710A80 by 10 along x and z, a press of 0x20 picks the next ... |
 | `GiantBee_SetStepTimers` | `game` 006979D0 | 174 | [draft](../../src/game/enemies/giant_bee/giant_bee_actions.c#L65) | Sets the wait (timer1) and the heading to keep that each step of action 1 starts with |
 | `Char_FindAimTarget` | `game` 0062D3B0 | 188 | [draft](../../src/game/enemies/scissortail/scissortail_10_f1.c#L18) | per character: how far off its heading an enemy can be Aims at the nearest enemy o can see within range, ahead of it and at about its height, and returns it (0: none) |

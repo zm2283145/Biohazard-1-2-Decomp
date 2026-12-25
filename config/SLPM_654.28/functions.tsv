@@ -934,7 +934,7 @@ game	0058DE60	338	RoomCam_SetUp	C	58FDB0
 game	0058E3B0	19	RoomCam_PathStep	C	
 game	0058E400	5	reset_camera_notification_duration	C	
 game	0058E420	228	RoomCamera_UpdateOverride	left	543800 58E7B0
-game	0058E7B0	228	RoomCam_Choose	left	58F720 67FEB0 58EC70 58F230 58ED80
+game	0058E7B0	228	RoomCam_Choose	C	58F720 67FEB0 58EC70 58F230 58ED80
 game	0058EB40	12	toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate	C	
 game	0058EB70	19	publish_selected_notification_ID_duration_and_active_record_candidate	C	
 game	0058EBC0	26	RoomCamera_ReleaseForced	C	58E7B0
@@ -2440,7 +2440,7 @@ game	00622A30	100	Effect_UpdateWithSound	C	623520 621540 620530 620ED0
 game	00622BC0	109	Effect_UpdateTumblingFragment	C	621710 621540 620530
 game	00622D80	17	Effect_WaitThenStart	C	622660
 game	00622DD0	74	Effect_SpawnUnderOwnerPeriodically	C	62E880 620DB0 621540 620530
-game	00622F00	390	update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate	left	680330 621060 621540 620530 622960
+game	00622F00	390	update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate	C	680330 621060 621540 620530 622960
 game	00623520	18	request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present	C	
 game	00623570	296	Effect_UpdateFogFlash	C	67FEB0 620530
 game	00623A10	130	Eff_StepFacingParts	C	621540 620530 620ED0
@@ -3715,7 +3715,7 @@ game	00688640	369	load_scenario_emd_records_and_expand_selected_spawn_group_cand
 game	00688C10	9	test_current_session_mode_equals_one_candidate	C	
 game	00688C40	617	Placement_CreateRoomEnemies	C	687F20 689980 6895F0 688390 578850
 game	006895F0	107	Enemy_LoadTargetPriorities	C	
-game	006897A0	117	func_006897A0	left	60F2B0 60F2C0 577060 62CB30
+game	006897A0	117	func_006897A0	C	60F2B0 60F2C0 577060 62CB30
 game	00689980	283	Enemy_SetUpFromSet	C	6BC9D0
 game	00689DF0	22	Enemy_FindRouteIndex	C	6A1ED0 6A1F80
 game	00689E50	57	dispatch_actor_eight_command_states_and_run_common_post_steps_candidate	C	689F40 689FE0 68A0F0 68A0C0 68A0A0 68A0B0 68A0D0 68A0E0 639CE0 5F4BE0 58DD50 5F4C10

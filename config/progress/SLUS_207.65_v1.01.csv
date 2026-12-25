@@ -937,7 +937,7 @@ address,size,name,source
 0x5bed00,912,,
 0x5bf090,48,toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5bf0c0,76,publish_selected_notification_ID_duration_and_active_record_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
-0x5bf110,112,,
+0x5bf110,104,RoomCamera_ReleaseForced,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5bf180,56,queue_camera_mode_five_task_parameters_and_clear_phase_candidate,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5bf1c0,260,RoomCam_SetFixed,src/game/camera/room_cameras.c
 0x5bf2d0,1200,,
@@ -2226,7 +2226,7 @@ address,size,name,source
 0x635830,792,Enemy_PickBestPlayer,src/game/enemies/targeting/player_choice_f1.c
 0x635b50,424,Enemy_PickNpcTarget,src/game/enemies/targeting/targeting_f1.c
 0x635d00,192,func_00604690,src/game/enemies/targeting/targeting_2.c
-0x635dc0,288,,
+0x635dc0,284,Enemy_UpdatePlayerInterest,src/game/enemies/targeting/targeting_3.c
 0x635ee0,1232,,
 0x6363b0,944,,
 0x636760,104,Enemy_ForgetTargets,src/game/enemies/targeting/targeting.c

@@ -148,6 +148,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Effect_UpdateThenFadeOut` | A delayed effect that samples its child parts while it holds, then waits and fades the child scalars down before it releases itself |
 | `Effect_UpdateTumblingFragment` | A delayed effect that starts spinning in a random direction once its delay is over and moves under its acceleration, until it has faded out or run for too long |
 | `Effect_SpawnUnderOwnerPeriodically` | While its owner has status bit 2 set, drops a short-lived effect on the floor under the owner every 30 to 37 frames and plays a sound, if the owner is in the ... |
+| `VER_LABEL` | Updates an effect bound to a held item: follows the item's matrix, muzzle offset, visibility, scale and alpha, pauses or restarts with the owning player's ... |
 
 ### [effect_scattered_fragment_and_owner_joint.c](effect_scattered_fragment_and_owner_joint.c)
 

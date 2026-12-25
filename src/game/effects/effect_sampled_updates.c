@@ -400,3 +400,249 @@ void Effect_SpawnUnderOwnerPeriodically(Obj250L *e) {
     }
 }
 #endif
+
+typedef struct {
+    s8 active;              /* 0x000 */
+    s8 visible;             /* 0x001 */
+    u8 pad02[0x36 - 2];
+    u16 id;                 /* 0x036 */
+    u8 pad38[0x1C0 - 0x38];
+    Mat44 mat;              /* 0x1C0 */
+    Vec3 muzzle;            /* 0x200 */
+    u8 pad20C[0x22C - 0x20C];
+    Vec3 scale;             /* 0x22C */
+    s16 alpha;              /* 0x238 */
+    u8 pad23A[2];
+    s32 flags;              /* 0x23C */
+    u8 item;                /* 0x240 */
+} BoundItemView;
+
+extern u8 D_003967F8[][0x3C];
+extern DrawObjFull gPlayers[];
+void flmatInit(void *lpmat);
+void flmatCopy33(void *lpdst, const void *lpsrc);
+void VER_LABEL(func_3404F0, func_003404F0)(f32 *out, f32 *a, f32 *b);
+void create_orange_light_task(void *owner, Vec3 *pos);
+void func_0068E100(void *owner, Vec3 *pos);
+void request_actor_sound_or_class1_remap(void *actor, s32 sound);
+
+/* Updates an effect bound to a held item: follows the item's matrix, muzzle offset, visibility, scale and alpha,
+   pauses or restarts with the owning player's action, samples its child parts while its timer runs, and releases
+   or fades itself out when the item is gone or its completion mode finishes.
+   Both games. */
+void VER_LABEL(
+    update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate,
+    func_00628FB0)(Obj250L *e) {
+    BoundItemView *target = e->target;
+    DrawObjFull *player = NULL;
+    EffectPartTab *tab;
+    u16 id = e->unk234;
+    u8 item = target->item;
+    s32 owner = *(u16 *)D_003967F8[item];
+    s32 i;
+
+    if (owner > 0 && owner < 5) {
+        player = &gPlayers[owner - 1];
+    }
+
+    switch (e->act[0]) {
+    case 0:
+        e->pos = *(Vec3 *)e->ofs;
+        e->unk5 = target->item;
+        e->act[1] = 0;
+        e->act[2] = 0;
+        e->act[3] = 0;
+        if (e->unk23C & 8) {
+            e->visible = 0;
+            e->act[0] = 4;
+            break;
+        }
+        e->act[0] = 1;
+        e->unk23E = (e->unk23C & 0x20) | 6;
+#ifdef VERSION_F2
+        if ((e->unk23C & 4) || (u16)e->id == 0x27) {
+            e->owner = player;
+        }
+#else
+        if (e->unk23C & 4) {
+            e->owner = player;
+        }
+#endif
+    case 1:
+        if (target->active != 0 && target->id == id && e->unk5 == target->item) {
+            e->visible = target->visible;
+            *(Vec3 *)e->velocity = target->scale;
+            if (e->unk23C & 4) {
+                if (player == NULL) {
+                    e->act[0] = 2;
+                    break;
+                }
+                if ((e->unk23C & 0x10) && player->act[0] == 2 && player->act[1] == 0xB) {
+                    e->visible = 0;
+                    e->act[0] = 4;
+                    break;
+                }
+#ifdef VERSION_F2
+                if ((e->unk23C & 8) &&
+                    (player->act[0] != 2 || (player->act[1] != 0xB && player->act[1] != 0x12))) {
+                    e->timer1 = 0;
+                    e->timer3 = 1;
+                }
+#else
+                if ((e->unk23C & 8) && (player->act[0] != 2 || player->act[1] != 0xB)) {
+                    e->timer1 = 0;
+                    e->timer3 = 1;
+                }
+#endif
+            }
+            if (e->act[2] == 0) {
+#ifdef VERSION_F2
+                if (!(e->unk23C & 0x100)) {
+                    flmatInit(&e->mtxCopy);
+                }
+#else
+                flmatInit(&e->mtxCopy);
+#endif
+                if (!(e->unk23C & 1)) {
+                    flmatCopy33(&e->mtxCopy, &target->mat);
+                }
+                flvecApplyMat33(e->ofs, &e->pos.x, &target->mat);
+                VER_LABEL(func_3404F0, func_003404F0)(e->ofs, e->ofs, &target->muzzle.x);
+                if (e->unk23C & 2) {
+                    e->act[2] = 1;
+                }
+            }
+            if ((e->unk23C & 0x44) == 0x44 && e->act[3] == 0) {
+                e->act[3] = 1;
+#ifdef VERSION_F2
+                if (id == 0x1E) {
+                    func_0068E100(player, (Vec3 *)e->ofs);
+                } else {
+                    create_orange_light_task(player, (Vec3 *)e->ofs);
+                }
+#else
+                create_orange_light_task(player, (Vec3 *)e->ofs);
+#endif
+            }
+            if ((e->timer1 -= 2) < 0) {
+                e->timer1 = e->unk240;
+                e->timer2 = 0;
+                switch (e->unk1FF) {
+                case 0:
+                    break;
+                case 1:
+                default:
+                    e->visible = 0;
+                    e->act[0] = 2;
+                    return;
+                case 2:
+                    e->act[0] = 3;
+                    return;
+#ifdef VERSION_F2
+                case 7:
+                    if (player->act[0] == 2 && player->act[1] == 0x12) {
+                        e->unk_94 = random_number(1);
+                        if (player->room == gOptions.room) {
+                            request_actor_sound_or_class1_remap(player, (random_number(1) & 1) ? 0x14 : 0x15);
+                        }
+                        break;
+                    }
+#endif
+                case 3:
+                    e->visible = 0;
+                    e->act[0] = 4;
+                    e->act[1] = 1;
+                    return;
+                case 4:
+                    e->act[1] = 1;
+                    break;
+                case 5:
+                    e->visible = 0;
+                    e->act[0] = 5;
+                    e->timer0 = random_number(1) & 0x3F;
+                    if (e->unk23C & 0x80) {
+                        e->unk_94 = random_number(1);
+                    }
+                    return;
+                case 6:
+                    e->act[0] = 6;
+                    e->act[1] = 0;
+                    e->act[2] = 0;
+                    return;
+                }
+            }
+            if (target->flags & VER(0x100, 0x2000)) {
+                e->unk23E |= 0x100;
+                e->scale = (f32)target->alpha / 255.0f;
+            } else {
+                e->unk23E &= ~0x100;
+            }
+            tab = (EffectPartTab *)e->partIds;
+            for (i = 0; i < e->nparts; i++) {
+                e->unkF4[i] = Eff_SampleChildTrack(e, tab->parts[i], tab->ids[i], e->unk23E);
+            }
+            e->timer2 += 2;
+            break;
+        }
+    case 2:
+        Effect_ReleaseParts(e);
+        Effect_Free(e);
+        break;
+    case 3:
+        break;
+    case 4:
+        if (player == NULL) {
+            e->act[0] = 2;
+            break;
+        }
+#ifdef VERSION_F2
+        if (player->act[0] == 2 && (player->act[1] == 0xB || player->act[1] == 0x12)) {
+#else
+        if (player->act[0] == 2 && player->act[1] == 0xB) {
+#endif
+            if (e->act[1] == 0 && (e->unk23C & 8)) {
+                e->act[0] = 5;
+                e->timer0 = 8;
+            }
+        } else {
+            e->act[1] = 0;
+            if (e->unk23C & 0x10) {
+                e->act[0] = 1;
+            }
+        }
+        break;
+    case 5:
+        if (--e->timer0 < 0) {
+            e->act[0] = 1;
+            e->act[2] = 0;
+            e->act[3] = 0;
+            e->timer0 = 0;
+#ifdef VERSION_F2
+            if (player != NULL && (id == 0x75 || id == 0x1E) && player->room == gOptions.room) {
+                request_actor_sound_or_class1_remap(player, (random_number(1) & 1) ? 0x14 : 0x15);
+            }
+#else
+            if (id == 0x75 && player != NULL) {
+                request_actor_sound_or_class1_remap(player, (random_number(1) & 1) ? 0x14 : 0x15);
+            }
+#endif
+        }
+        break;
+    case 6:
+        if (e->act[1] == 0) {
+            if (target->active == 0 || target->id != id || e->unk5 != item || e->visible == 0) {
+                e->act[1] = 1;
+                e->unkF0 = e->unk214 / 30.0f;
+            }
+        } else {
+            e->unk214 -= e->unkF0;
+            if (e->unk214 < 0.0f) {
+                Effect_ReleaseParts(e);
+                Effect_Free(e);
+            } else {
+                Effect_AdjustPartFade(e, -e->unkF0);
+            }
+        }
+        break;
+    }
+}

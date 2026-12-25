@@ -6657,7 +6657,7 @@ game,RoomCam_SetUp,0x58de60,1352,shared,src/game/camera/room_cameras.c,False,Fal
 game,RoomCam_PathStep,0x58e3b0,76,shared,src/game/camera/room_cameras.c,False,False,True
 game,reset_camera_notification_duration,0x58e400,20,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
 game,RoomCamera_UpdateOverride,0x58e420,912,draft,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,True,True
-game,RoomCam_Choose,0x58e7b0,912,draft,src/game/camera/room_cameras.c,False,True,True
+game,RoomCam_Choose,0x58e7b0,912,shared,src/game/camera/room_cameras.c,False,False,True
 game,toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate,0x58eb40,48,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
 game,publish_selected_notification_ID_duration_and_active_record_candidate,0x58eb70,76,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
 game,RoomCamera_ReleaseForced,0x58ebc0,104,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
@@ -6668,7 +6668,7 @@ game,RoomCam_SetPath,0x58f230,868,shared,src/game/camera/room_cameras.c,False,Fa
 game,RoomCam_BlendPoint,0x58f5a0,132,shared,src/game/camera/room_cameras.c,False,False,True
 game,UnitNormalVectorCCW,0x58f630,144,shared,src/game/camera/room_cameras.c,False,False,True
 game,Plane_IsInFront,0x58f6c0,88,shared,src/game/camera/room_cameras.c,False,False,True
-game,RoomCam_IsPlayerInside,0x58f720,1672,draft,src/game/camera/room_cameras.c,False,True,True
+game,RoomCam_IsPlayerInside,0x58f720,1672,original,,False,False,True
 game,RoomCam_CalcEnd,0x58fdb0,1164,shared,src/game/camera/room_cameras.c,False,False,True
 game,RoomCam_PlayerRatio,0x590240,56,shared,src/game/camera/room_cameras.c,False,False,True
 game,RoomCam_PointRatio,0x590280,104,shared,src/game/camera/room_cameras.c,False,False,True
@@ -8163,7 +8163,7 @@ game,Effect_UpdateWithSound,0x622a30,400,version,src/game/effects/effect_driftin
 game,Effect_UpdateTumblingFragment,0x622bc0,436,shared,src/game/effects/effect_sampled_updates.c,False,False,True
 game,Effect_WaitThenStart,0x622d80,68,shared,src/game/effects/effect_room_lights_and_followers.c,False,False,True
 game,Effect_SpawnUnderOwnerPeriodically,0x622dd0,296,shared,src/game/effects/effect_sampled_updates.c,False,False,True
-game,update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate,0x622f00,1560,original,,False,False,True
+game,update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate,0x622f00,1560,shared,src/game/effects/effect_sampled_updates.c,False,False,True
 game,request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present,0x623520,72,shared,src/game/effects/effects.c,False,False,True
 game,Effect_UpdateFogFlash,0x623570,1184,shared,src/game/effects/effects.c,False,False,True
 game,Eff_StepFacingParts,0x623a10,520,shared,src/game/effects/eff_sample_piece_channels.c,False,False,True
@@ -9438,7 +9438,7 @@ game,load_scenario_emd_records_and_expand_selected_spawn_group_candidate,0x68864
 game,test_current_session_mode_equals_one_candidate,0x688c10,36,shared,src/game/enemies/placement/placement.c,False,False,True
 game,Placement_CreateRoomEnemies,0x688c40,2468,shared,src/game/enemies/placement/placement.c,False,False,True
 game,Enemy_LoadTargetPriorities,0x6895f0,428,shared,src/game/enemies/placement/placement.c,False,False,True
-game,func_006897A0,0x6897a0,468,draft,src/game/enemies/placement/placement.c,False,True,True
+game,func_006897A0,0x6897a0,468,shared,src/game/enemies/placement/placement.c,False,False,True
 game,Enemy_SetUpFromSet,0x689980,1132,shared,src/game/enemies/placement/placement.c,False,False,True
 game,Enemy_FindRouteIndex,0x689df0,88,shared,src/game/enemies/placement/placement_enemy_list.c,False,False,True
 game,dispatch_actor_eight_command_states_and_run_common_post_steps_candidate,0x689e50,228,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True

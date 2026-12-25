@@ -961,7 +961,7 @@ game	00594610	340	RoomCam_SetUp	C	596530
 game	00594B60	19	RoomCam_PathStep	C	
 game	00594BB0	7	reset_camera_notification_duration	C	
 game	00594BD0	204	RoomCamera_UpdateOverride	left	545910 594F00
-game	00594F00	231	RoomCam_Choose	left	595EB0 68D9D0 595410 5959C0 595520
+game	00594F00	231	RoomCam_Choose	C	595EB0 68D9D0 595410 5959C0 595520
 game	005952A0	12	toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate	C	
 game	005952D0	19	publish_selected_notification_ID_duration_and_active_record_candidate	C	
 game	00595320	26	RoomCamera_ReleaseForced	C	594F00
@@ -2485,7 +2485,7 @@ game	00628AD0	100	Effect_UpdateWithSound	C	6296B0 627920 626970 6272B0
 game	00628C60	107	Effect_UpdateTumblingFragment	C	627B00 626970
 game	00628E10	17	Effect_WaitThenStart	C	628720
 game	00628E60	83	Effect_SpawnUnderOwnerPeriodically	C	633B30 627180 627920 626970
-game	00628FB0	446	func_00628FB0	left	68E100 68DE70 627430 627920 626970 628A00
+game	00628FB0	446	func_00628FB0	C	68E100 68DE70 627430 627920 626970 628A00
 game	006296B0	18	request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present	C	
 game	00629700	130	Eff_StepFacingParts	C	627920 626970 6272B0
 game	00629910	90	update_pose_following_effect	C	627920 626970 627430
@@ -3818,7 +3818,7 @@ game	006965B0	9	test_current_session_mode_equals_one_candidate	C
 game	006965E0	9	func_006965E0	C	696610 613330
 game	00696610	763	Placement_CreateRoomEnemies	C	6958A0 6976A0 697200 57E6D0 695D00 57D430
 game	00697200	122	func_00697200	left	
-game	006973F0	122	func_006897A0	left	57BCF0 6319E0 6975E0
+game	006973F0	122	func_006897A0	C	57BCF0 6319E0 6975E0
 game	006975E0	46	Enemy_MarkBeatenSets	C	
 game	006976A0	282	Enemy_SetUpFromSet	C	6CC840
 game	00697B10	22	Enemy_FindRouteIndex	C	6B1F60 6B2010

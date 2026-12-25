@@ -1076,13 +1076,8 @@ u32 D_0070B2A0[12] = {
 
 /* D_0070B400 retired: jump table built from C. */
 
-u32 D_0070B590[8] = {
-    0x00623288U, 0x006231F0U, 0x00623200U, 0x0062320CU, 0x00623224U, 0x00623230U, 0x00623274U, 0x00000000U,
-};
-
-u32 D_0070B5B0[8] = {
-    0x00622FA4U, 0x0062301CU, 0x0062333CU, 0x00623500U, 0x00623358U, 0x006233DCU, 0x0062344CU, 0x00000000U,
-};
+/* D_0070B590 is the inner jump table of update_resource_bound_render_work_..., built from C. */
+/* D_0070B5B0 is the outer jump table of update_resource_bound_render_work_..., built from C. */
 
 
 

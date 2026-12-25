@@ -8,8 +8,8 @@ partly decompiled; its code is reproduced as it is, with nothing bypassed or cha
 <!-- progress -->
 | Game | Functions | Hand-written | Matching | Left |
 |---|---|---|---|---|
-| File 1 | 14,638 | 164 | 14,368 (99.3%) | 106 |
-| File 2 | 15,618 | 167 | 14,609 (94.6%) | 842 |
+| File 1 | 14,647 | 164 | 14,371 (99.3%) | 103 |
+| File 2 | 15,628 | 167 | 14,612 (94.6%) | 839 |
 
 Hand-written functions were never C (Sony's kernel call stubs, kernel-register routines, the start code).
 They're counted apart: percentages are of the other functions, so 100% can be reached.
@@ -19,7 +19,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 | Part | Contents | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|---|
 | main | engine, sound, video, system libraries | 5,194 / 5,196 (100.0%) | 2 | 5,286 / 5,293 (99.9%) | 7 | 164 / 167 |
-| game | gameplay: enemies, items, scenarios | 4,455 / 4,559 (97.7%) | 104 | 4,418 / 5,253 (84.1%) | 835 | 0 / 0 |
+| game | gameplay: enemies, items, scenarios | 4,458 / 4,559 (97.8%) | 101 | 4,421 / 5,253 (84.2%) | 832 | 0 / 0 |
 | netwk | online lobby and networking | 2,385 / 2,385 (100.0%) | 0 | 2,395 / 2,395 (100.0%) | 0 | 0 / 0 |
 | nethttp | HTTPS library | 1,551 / 1,551 (100.0%) | 0 | 1,551 / 1,551 (100.0%) | 0 | 0 / 0 |
 | single | offline mode | 328 / 328 (100.0%) | 0 | 347 / 347 (100.0%) | 0 | 0 / 0 |
@@ -46,11 +46,11 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 <!-- region progress -->
 | Disc | Functions (estimate) | Matching | Left (estimate) | Gameplay matching | Gameplay left (estimate) |
 |---|---|---|---|---|---|
-| US File 1 v1.01 | 14,659 | 12,231 (83.4%) | 2,428 | 4,117 (90.3%) | 442 |
-| US File 1 v2.00 | 14,669 | 12,092 (82.4%) | 2,577 | 4,111 (90.2%) | 448 |
-| US File 2 | 15,710 | 11,372 (72.4%) | 4,338 | 3,732 (70.9%) | 1,533 |
-| PAL File 1 | 9,926 | 8,298 (83.6%) | 1,628 | 3,771 (83.2%) | 761 |
-| PAL File 2 | 15,339 | 10,317 (67.3%) | 5,022 | 3,469 (65.8%) | 1,800 |
+| US File 1 v1.01 | 14,659 | 12,233 (83.5%) | 2,426 | 4,119 (90.3%) | 440 |
+| US File 1 v2.00 | 14,669 | 12,094 (82.4%) | 2,575 | 4,113 (90.2%) | 446 |
+| US File 2 | 15,710 | 11,374 (72.4%) | 4,336 | 3,734 (70.9%) | 1,531 |
+| PAL File 1 | 9,926 | 8,299 (83.6%) | 1,627 | 3,772 (83.2%) | 760 |
+| PAL File 2 | 15,339 | 10,318 (67.3%) | 5,021 | 3,470 (65.9%) | 1,799 |
 <!-- /region progress -->
 
 These discs have no function list, so the totals are estimates. `tools/region_functions.py` finds where each function

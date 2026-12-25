@@ -938,7 +938,7 @@ address,size,name,source
 0x57adb0,912,,
 0x57b140,48,toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x57b170,76,publish_selected_notification_ID_duration_and_active_record_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
-0x57b1c0,112,,
+0x57b1c0,104,RoomCamera_ReleaseForced,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x57b230,56,queue_camera_mode_five_task_parameters_and_clear_phase_candidate,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x57b270,260,RoomCam_SetFixed,src/game/camera/room_cameras.c
 0x57b380,1200,,
