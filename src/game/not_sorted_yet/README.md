@@ -682,7 +682,7 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `tick_optional_notification_prompt_flag64` | Job: a yes/no prompt (message args[4], with notification args[2] unless it is 0xFF); yes sets event flag args[1] |
 | `tick_request_five_prompt_flag64` | As tick_optional_notification_prompt_flag64, also marking our player as busy with the prompt (code 5) |
 | `tick_prompt_with_flag64_completion` | As tick_optional_notification_prompt_flag64, but an event flag that is set already counts as yes, and no sets the player flag instead of clearing it |
-| `Job_ClaimSpotAndRunPoseAction` |  |
+| `Job_ClaimSpotAndRunPoseAction` | Job: claims timed slot args[0] for our player, walks the player to spot args[1] (offset D_006D7840 from its part matrix, door action 0x13, reaction 4 then 0xF ... |
 | `Job_ClaimSpotAndQueueReaction3` | Job: asks for timed claim args[0] for our player (waiting in reaction 5); once granted, sets the player's standing place and heading from spot args[1] (offset ... |
 | `select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class` |  |
 | `query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate` | Sweeps the point `ref` (on the actor's skeleton, or its own bone) from where the record last saw it to where it is now: against the actor grid (kind 1, twice ... |
@@ -825,7 +825,7 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `Job_SpawnShotAndEffectsFromTables` | Places the job's first pose shot and its four optional effects from fixed tables (0xFF means none), then ends the job |
 | `Effect_SpawnRandomColourParticle` | Starts a particle on a character: its colour is picked at random from a table by kind (flag 0x80 adds 5), its height is 5 above the character's, and its delay ... |
 | `Effect_StartLocalFlight` | Starts a flying effect (kind 7) for an owner from a table by style, at the matrix's position and turned to face where the matrix faces; does nothing when the ... |
-| `Effect_UpdateLocalFlight` |  |
+| `Effect_UpdateLocalFlight` | Steps a kind-7 flying effect started by Effect_StartLocalFlight: integrates its local offset and velocity, tests wall and floor segment hits to bounce or ... |
 | `Effect_PlaceAtWeaponMuzzle` | Places an effect at its weapon's muzzle: the offset and matrix follow the weapon the holder has in hand |
 | `Effect_CreateOwnedByMode` | Creates an effect owned by a character, picked from a table by its mode and variant, at an offset and optional matrix |
 | `Job_SlideTwoDoorSlots` | A job that slides two room models (door slots) in two moves each: it starts one child task per model, waits for each move to end (with a render-mask bit set ... |

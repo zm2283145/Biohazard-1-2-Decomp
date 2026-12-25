@@ -344,6 +344,8 @@ Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char
 | `actor_action_one_ce2_f80_transition` | Once the motion is past its cancel frame (0xCE2 & 0x80), any held button of 0xF3F ends it: action 1, step 0 starts and runs at once |
 | `set_actor_flag400_and_reset_motion_candidate` | Sets status 0x400 (File 2: 0x10) and, for our own player, drops what it holds |
 | `publish_actor_category_model_variant_and_pose_dirty_bytes` | Sets the character and its form (0x54D), with its first costume and a shadow |
+| `HitDir_Sub` |  |
+| `emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate` | A character's hit effect, at one of four model nodes picked at random for its reaction (D_006E77F0), moved along the line from it to whoever hit it: the smoke ... |
 | `get_actor_d90_unsigned_halfword` | The frames left of the push (0xD90) |
 | `get_actor_primary_or_fallback_related_identity_byte` | The byte at 0x14B, or the one at 0x149 when 0x14A is 0xFF |
 | `clear_actor_ba0_bit_80000` | Clears status 0x80000 |
@@ -364,7 +366,7 @@ Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char
 | `select_scripted_blend_duration_factor_one_or_two_from_b40` | The factor for blend times: 1, or 2 while byte 0xB40 is set |
 | `reset_room_entity_payload_and_owner_change_queue_counts` |  |
 
-Drafts that do not match the game yet: `Probe_Set`, `Probe_AddPos`, `classify_rotated_side_offset_forward_probe_surface_bits_candidate`, `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window`, `HitDir_Sub`, `emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate`.
+Drafts that do not match the game yet: `Probe_Set`, `Probe_AddPos`, `classify_rotated_side_offset_forward_probe_surface_bits_candidate`, `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window`.
 
 ### [player_3.c](player_3.c)
 

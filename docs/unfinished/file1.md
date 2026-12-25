@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-66 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+65 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -64,7 +64,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `Char_DoZoneAction` | `game` 0061D7A0 | 126 | [draft](../../src/game/player/movement/action_checks.c#L421) | Does the action of a door or zone the character asked for (doorPending, doorAction): starts the step that D\_006DD9B0 gives for it (while a status flag is set only some actions are allowed) |
 | `service_room_entity_owner_changes_and_flush_queued_payloads` | `game` 0064F8C0 | 129 | [draft](../../src/game/player/player_4.c#L982) | Once a frame: sends the marks' changes (and the queued 5-byte messages) to the others |
 | `Char_UpdateFace` | `game` 005E9390 | 155 | [draft](../../src/game/player/player.c#L1237) | Its name says: Char UpdateFace |
-| `emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate` | `game` 006319F0 | 172 | [draft](../../src/game/player/player_2.c#L1062) | A character's hit effect, at one of four model nodes picked at random for its reaction (D\_006E77F0), moved along the line from it to whoever hit it: the smoke cloud for hit kind 10; for a hit by a ... |
 | `initialize_actor_61c3e0_channels_surface_basis_and_saved_activation_candidate` | `game` 005EB300 | 221 | [player_3.c](../../src/game/player/player_3.c) | Its name says: initialize actor 61c3e0 channels surface basis and saved activation |
 | `dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate` | `game` 005EAF10 | 252 | [player_3.c](../../src/game/player/player_3.c) | Its name says: dispatch actor 61c3e0 root with surface modes and collision admission |
 | `Net_RecvFlagMsg` | `game` 0064C130 | 258 | [draft](../../src/game/player/player_5.c#L1845) | A flag message from another player (online): 0 an event flag, 1 a flag word, 2 / 3 a mark taken or given back (the server's word on it when we're it, is\_session\_up), 4 several flag words' values, 5 ... |

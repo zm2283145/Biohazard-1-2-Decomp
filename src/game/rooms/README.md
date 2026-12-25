@@ -38,7 +38,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `start_door_slot_program_for_character` |  |
+| `start_door_slot_program_for_character` | Claims the slot of the door model for the character going through it and starts the program the character's door action asks for |
 | `func_00683D40` | Does nothing in File 1; File 2 starts the program of the door's slot from the same place |
 | `task_slide_door_slot_along_z` | Slides the door's model along its own z by the curve of the character's motion group, asking for the curve's sounds as the frames pass; at the end the task ... |
 | `task_swing_door_slot` | Swings the door's model about the vertical axis by the curve of the character's motion group, asking for the curve's sounds as the frames pass |

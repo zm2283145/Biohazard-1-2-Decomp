@@ -2572,7 +2572,7 @@ address,size,name,source
 0x663170,24,publish_actor_category_model_variant_and_pose_dirty_bytes,src/game/player/player_2.c
 0x663190,448,Char_TouchZones,src/game/player/player.c
 0x663350,196,Char_Get,src/game/player/player.c
-0x663420,688,,
+0x663420,688,emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate,src/game/player/player_2.c
 0x6636d0,684,Char_StepMove,src/game/player/player.c
 0x663980,8,get_actor_d90_unsigned_halfword,src/game/player/player_2.c
 0x663990,472,Char_GetStepTo,src/game/player/player.c

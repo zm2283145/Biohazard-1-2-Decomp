@@ -2572,7 +2572,7 @@ game	006313A0	231	Char_PlaceHandItem	C	5C1210
 game	00631740	6	publish_actor_category_model_variant_and_pose_dirty_bytes	C	
 game	00631760	112	Char_TouchZones	C	5ABBE0 5AC0F0
 game	00631920	49	Char_Get	C	
-game	006319F0	172	emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate	left	5AF890 631920 5AC3D0 5AEF10
+game	006319F0	172	emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate	C	5AF890 631920 5AC3D0 5AEF10
 game	00631CA0	171	Char_StepMove	C	5A9AC0 5445D0 5E5B80 54BF70
 game	00631F50	2	get_actor_d90_unsigned_halfword	C	
 game	00631F60	118	Char_GetStepTo	C	

@@ -1042,12 +1042,13 @@ void publish_actor_category_model_variant_and_pose_dirty_bytes(DrawObjFull *o, u
 
 void *Char_Get(u8 type, u8 n);
 u16 random_number(s32 n);
-#ifdef NON_MATCHING   /* 2 instructions short: the original leaves the delay slots of the hit-kind tests empty and
-                         its unmatched kinds return straight away */
 extern s8 D_006E77F0[][4][2];
+extern s8 D_00728F80[][4][2];
 void spawn_category_selected_effect8f_and_seeded90_cloud_candidate(DrawObjFull *o);
+void func_005B22E0(DrawObjFull *o, s32 a);
 void Effect_SpawnContactByKind(DrawObjFull *o, Mat44 *m, f32 *pos, s32 kind);
 void spawn_surface_effect1e(DrawObjFull *o, f32 *pos);
+void Effect_SpawnTintedAtSurface(DrawObjFull *o, f32 *pos);
 
 static inline void HitDir_Sub(f32 *out, const f32 *a, const f32 *b) {
     out[0] = a[0] - b[0];
@@ -1057,8 +1058,11 @@ static inline void HitDir_Sub(f32 *out, const f32 *a, const f32 *b) {
 
 /* A character's hit effect, at one of four model nodes picked at random for its reaction (D_006E77F0), moved along
    the line from it to whoever hit it: the smoke cloud for hit kind 10; for a hit by a player kinds 3 and 9 (as 3), 1
-   and 6; for anyone else its own kind, with the surface effect for kind 1.
-   File 2 has it too (not compared yet). */
+   and 6 (plus 12 and 13 in File 2, all on the character); for anyone else its own kind, with the surface effect for
+   kind 1.
+   match: outer one-case switch and default-first inner switch keep the compare chain's delay slots empty and reload
+   hitKind after the player branch.
+   Both games. */
 void emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(DrawObjFull *o) {
     Vec3 at;
     Vec3 dir;
@@ -1071,11 +1075,15 @@ void emit_actor_contact_effect_from_random_model_node_and_related_actor_candidat
     s32 r;
 
     if (o->hitKind == 10) {
+#ifdef VERSION_F2
+        func_005B22E0(o, 0);
+#else
         spawn_category_selected_effect8f_and_seeded90_cloud_candidate(o);
+#endif
         return;
     }
     r = random_number(1) & 3;
-    m = *(Mat44 *)((Mat44 **)((u8 *)o->model + 0x820))[(u8)D_006E77F0[o->hitMotion][r][0]];
+    m = *(Mat44 *)((Mat44 **)((u8 *)o->model + 0x820))[(u8)VER_LABEL(D_006E77F0, D_00728F80)[o->hitMotion][r][0]];
     aty = &at.y;
     atz = &at.z;
     at.x = m.m[3][0];
@@ -1083,7 +1091,7 @@ void emit_actor_contact_effect_from_random_model_node_and_related_actor_candidat
     *atz = m.m[3][2];
     ofs.x = 0.0f;
     ofs.y = 0.0f;
-    ofs.z = D_006E77F0[o->hitMotion][r][1];
+    ofs.z = VER_LABEL(D_006E77F0, D_00728F80)[o->hitMotion][r][1];
     if (o->hitterOwnerIndex != 0xFF) {
         hitter = Char_Get(o->hitterOwnerType, o->hitterOwnerIndex);
     } else {
@@ -1100,32 +1108,40 @@ void emit_actor_contact_effect_from_random_model_node_and_related_actor_candidat
     at.x += d.x;
     *aty += d.y;
     *atz += d.z;
-    if (FIELD(hitter, u8, 2) != 0) {
-        r = o->hitKind;
-    } else {
+    switch (FIELD(hitter, u8, 2)) {
+    case 0:
         switch (o->hitKind) {
+        default:
+            return;
         case 9:
         case 3:
             Effect_SpawnContactByKind(NULL, &m, &at.x, 3);
             return;
+#ifdef VERSION_F2
+        case 1:
+        case 6:
+        case 12:
+        case 13:
+            Effect_SpawnContactByKind(o, &m, &at.x, o->hitKind);
+            return;
+#else
         case 1:
             Effect_SpawnContactByKind(NULL, &m, &at.x, 1);
             return;
         case 6:
             Effect_SpawnContactByKind(o, &m, &at.x, 6);
             return;
-        default:
-            return;
+#endif
         }
+        break;
     }
-    if (r != 0) {
+    if ((r = o->hitKind) != 0) {
         Effect_SpawnContactByKind(o, &m, &at.x, r);
         if (o->hitKind == 1) {
-            spawn_surface_effect1e(o, &at.x);
+            VER_LABEL(spawn_surface_effect1e, Effect_SpawnTintedAtSurface)(o, &at.x);
         }
     }
 }
-#endif
 
 /* The frames left of the push (0xD90).
    Both games. */

@@ -2551,7 +2551,7 @@ address,size,name,source
 0x61bb70,24,publish_actor_category_model_variant_and_pose_dirty_bytes,src/game/player/player_2.c
 0x61bb90,448,Char_TouchZones,src/game/player/player.c
 0x61bd50,184,Char_Get,src/game/player/player.c
-0x61be10,688,,
+0x61be10,688,emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate,src/game/player/player_2.c
 0x61c0c0,684,Char_StepMove,src/game/player/player.c
 0x61c370,472,Char_GetStepTo,src/game/player/player.c
 0x61c550,64,Char_GetTurnStepTo,src/game/player/player.c

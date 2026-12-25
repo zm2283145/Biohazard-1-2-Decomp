@@ -8295,7 +8295,7 @@ game,Char_PlaceHandItem,0x6313a0,924,shared,src/game/player/player.c,False,False
 game,publish_actor_category_model_variant_and_pose_dirty_bytes,0x631740,24,shared,src/game/player/player_2.c,False,False,True
 game,Char_TouchZones,0x631760,448,shared,src/game/player/player.c,False,False,True
 game,Char_Get,0x631920,196,shared,src/game/player/player.c,False,False,True
-game,emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate,0x6319f0,688,draft,src/game/player/player_2.c,False,True,True
+game,emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate,0x6319f0,688,shared,src/game/player/player_2.c,False,False,True
 game,Char_StepMove,0x631ca0,684,shared,src/game/player/player.c,False,False,True
 game,get_actor_d90_unsigned_halfword,0x631f50,8,shared,src/game/player/player_2.c,False,False,True
 game,Char_GetStepTo,0x631f60,472,shared,src/game/player/player.c,False,False,True
