@@ -2058,7 +2058,7 @@ address,size,name,source
 0x647f50,84,hit_sphr_sphr,src/game/player/sphere_capsule.c
 0x647fb0,1420,Coll_SphereCapsule,src/game/player/sphere_capsule.c
 0x648540,1072,,
-0x648970,960,,
+0x648970,956,func_005EA8B0,src/game/player/motion_step_sounds.c
 0x648d30,680,dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate,src/game/player/player_26_f2.c
 0x648fe0,976,,
 0x6493b0,976,,
@@ -2674,7 +2674,7 @@ address,size,name,source
 0x688940,704,,
 0x688c00,816,,
 0x688f30,8,get_actor_d90_unsigned_halfword,src/game/player/player_2.c
-0x688f40,480,,
+0x688f40,472,Char_GetStepTo,src/game/player/player.c
 0x689120,64,Char_GetTurnStepTo,src/game/player/player.c
 0x689160,68,Char_SetUpPush,src/game/player/player.c
 0x6891b0,3456,,

@@ -123,7 +123,6 @@ Drafts that do not match the game yet: `load_files_screen_data`, `init_files_bac
 | `project_integer_world_xz` | Turns a world position into the map view's units, from the scale and origin of the map it shows; returns 0 when the map screen is off or that map has no origin |
 | `append_sprite_geometry` | Writes the drawing packet of an item message sprite from its geometry and returns the end of the packet |
 | `get_or_mark_marker_group` | Finds the index-th marker group |
-| `func_006ABD70` | Opens the text window with a load message: mode 0 picks the text of this room and kind from the load message file (shown for 0x17 frames), any other mode the ... |
 | `draw_message_subtitle` | Draws the current message as subtitles: one or two centred lines at the bottom, the second text in vertical layout on the right, fading out in the last 20 ... |
 | `load_storage_cells` | Copies the local player's thirty-two storage items into the panel's cells, with their item information |
 | `test_same_content_inventory_pair` | Tells whether the two inventory entries hold the same content in a way that lets them stack or pair up |
@@ -423,6 +422,15 @@ Drafts that do not match the game yet: `draw_screen_tab_strip`, `place_inventory
 | `draw_item_screen_item_model` | While byte 0 of the work block is 0, draws the model of the selected item: the screen's extra cell when the local player's motion kind is 9, else the cell ... |
 
 ### [item_screen_control.c](item_screen_control.c)
+
+### [loading_message_window_f1.c](loading_message_window_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `advance_msg_hdr` | advance_msg_hdr: reads the load-message count before advancing past the 8-byte header |
+| `func_006ABD70` | Opens the text window with a load message: mode 0 picks the text of this room and kind from the load message file (shown for 0x17 frames), any other mode the ... |
 
 ### [map_doors_draw.c](map_doors_draw.c)
 

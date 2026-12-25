@@ -1927,7 +1927,7 @@ game	005E9DA0	56	hit_cap_pk	C
 game	005E9E80	21	hit_sphr_sphr	C	
 game	005E9EE0	353	Coll_SphereCapsule	C	5E9E80
 game	005EA470	269	Char_UpdateHangingBones	C	5E9DA0 5E9EE0
-game	005EA8B0	233	func_005EA8B0	left	578DB0
+game	005EA8B0	233	func_005EA8B0	C	578DB0
 game	005EAC60	170	dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate	C	578DB0
 game	005EAF10	252	dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate	left	579AD0 5F3570 60EB00 5F0B50 5F0900 576690 5F0EF0 5F23E0 6031B0 577870 5F11F0 5F15A0 5F10B0
 game	005EB300	221	initialize_actor_61c3e0_channels_surface_basis_and_saved_activation_candidate	left	5F2050 577E00 5F3060 5E5B40 5F0900 5F2D30
@@ -2568,14 +2568,14 @@ game	00631060	44	reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candi
 game	00631110	43	sample_actor_category_cdd_reduction_at_global_byte_cadence_candidate	C	
 game	006311C0	52	choose_actor_gauge_flag	C	
 game	00631290	67	func_00631290	C	
-game	006313A0	231	Char_PlaceHandItem	left	5C1210
+game	006313A0	231	Char_PlaceHandItem	C	5C1210
 game	00631740	6	publish_actor_category_model_variant_and_pose_dirty_bytes	C	
 game	00631760	112	Char_TouchZones	C	5ABBE0 5AC0F0
 game	00631920	49	Char_Get	C	
 game	006319F0	172	emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate	left	5AF890 631920 5AC3D0 5AEF10
 game	00631CA0	171	Char_StepMove	C	5A9AC0 5445D0 5E5B80 54BF70
 game	00631F50	2	get_actor_d90_unsigned_halfword	C	
-game	00631F60	118	Char_GetStepTo	left	
+game	00631F60	118	Char_GetStepTo	C	
 game	00632140	16	Char_GetTurnStepTo	C	
 game	00632180	17	Char_SetUpPush	C	631F60 632140
 game	006321D0	746	Char_ChoosePushStep	C	635920 5A4490 55C4E0
@@ -2822,7 +2822,7 @@ game	00650050	22	invalidate_local_registry_ownership	C	64FDD0
 game	006500B0	19	route_registry_member_state_type_one_notice	C	
 game	00650100	18	mark_member_bit	C	
 game	00650150	43	classify_actor_action_A2	C	
-game	00650200	382	instantiate_table_driven_render_effect_or_delayed_effect_spawner	left	6508F0 650800 620610 650890
+game	00650200	382	instantiate_table_driven_render_effect_or_delayed_effect_spawner	C	6508F0 650800 620610 650890
 game	00650800	33	bind_effect_resource_id_model_index	C	650890
 game	00650890	23	find_resource_id	C	
 game	006508F0	28	allocate_render_work	C	650890 620280 6216E0
@@ -4167,7 +4167,7 @@ game	006ABA70	74	load_loading_message	C	6A6620
 game	006ABBA0	17	clear_text_window	C	6A5A00
 game	006ABBF0	46	set_window_text_en	C	6AB960
 game	006ABCB0	48	set_window_text_jp	C	6AB960
-game	006ABD70	165	func_006ABD70	left	6ABA70 6ABBF0 6ABCB0 6AB960
+game	006ABD70	165	func_006ABD70	C	6ABA70 6ABBF0 6ABCB0 6AB960
 game	006AC010	134	draw_message_subtitle	C	6A5A00
 game	006AC230	50	copy_controller_to_menu_input	C	
 game	006AC300	27	init_in_game_menu	C	

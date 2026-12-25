@@ -643,7 +643,7 @@ address,size,name,source
 0x5a8cc0,188,clear_entity_control_and_assign_category_reset_code_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5a8d80,396,EnemySet_ApplyToEnemy,src/game/enemies/placement/placement.c
 0x5a8f10,136,set_first_matching_record2e_and_emit,src/game/not_sorted_yet/not_sorted_yet_15.c
-0x5a8fa0,640,,
+0x5a8fa0,632,Enemy_RunMotionEvents,src/game/enemies/common/motion_events.c
 0x5a9220,144,Enemy_PlaySoundAtFrame,src/game/enemies/common/motion_events.c
 0x5a92b0,180,Enemy_PlayVariedSoundAtFrame,src/game/enemies/common/motion_events.c
 0x5a9370,160,Enemy_PlayEitherSoundAtFrame,src/game/enemies/common/motion_events.c
@@ -1927,7 +1927,7 @@ address,size,name,source
 0x61b2d0,84,hit_sphr_sphr,src/game/player/sphere_capsule.c
 0x61b330,1420,Coll_SphereCapsule,src/game/player/sphere_capsule.c
 0x61b8c0,1104,,
-0x61bd10,960,,
+0x61bd10,956,func_005EA8B0,src/game/player/motion_step_sounds.c
 0x61c0d0,680,dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate,src/game/player/player_3.c
 0x61c380,1008,,
 0x61c770,896,,
@@ -2568,14 +2568,14 @@ address,size,name,source
 0x662ab0,172,sample_actor_category_cdd_reduction_at_global_byte_cadence_candidate,src/game/player/player_3.c
 0x662b60,208,choose_actor_gauge_flag,src/game/player/player_3.c
 0x662c30,288,,
-0x662d50,960,,
+0x662d50,948,Char_PlaceHandItem,src/game/player/player.c
 0x663110,24,publish_actor_category_model_variant_and_pose_dirty_bytes,src/game/player/player_2.c
 0x663130,448,Char_TouchZones,src/game/player/player.c
 0x6632f0,196,Char_Get,src/game/player/player.c
 0x6633c0,688,,
 0x663670,684,Char_StepMove,src/game/player/player.c
 0x663920,8,get_actor_d90_unsigned_halfword,src/game/player/player_2.c
-0x663930,480,,
+0x663930,472,Char_GetStepTo,src/game/player/player.c
 0x663b10,64,Char_GetTurnStepTo,src/game/player/player.c
 0x663b50,68,Char_SetUpPush,src/game/player/player.c
 0x663ba0,2992,,

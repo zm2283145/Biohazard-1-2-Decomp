@@ -7955,7 +7955,7 @@ game,hit_cap_pk,0x5f6f30,224,shared,src/game/player/player.c,False,False,True
 game,hit_sphr_sphr,0x5f7010,84,shared,src/game/player/sphere_capsule.c,False,False,True
 game,Coll_SphereCapsule,0x5f7070,1412,shared,src/game/player/sphere_capsule.c,False,False,True
 game,func_005F7600,0x5f7600,1036,original,,False,False,True
-game,func_005EA8B0,0x5f7a10,932,original,,False,False,True
+game,func_005EA8B0,0x5f7a10,932,shared,src/game/player/motion_step_sounds.c,False,False,True
 game,dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate,0x5f7dc0,680,version,src/game/player/player_26_f2.c,False,False,True
 game,func_005F8070,0x5f8070,972,original,,False,False,True
 game,func_005F8440,0x5f8440,972,original,,False,False,True
@@ -8571,7 +8571,7 @@ game,Char_Get,0x6372c0,176,shared,src/game/player/player.c,False,False,True
 game,emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate,0x637370,692,draft,src/game/player/player_2.c,False,True,True
 game,func_00637630,0x637630,812,version,src/game/player/player_38_f2.c,False,False,True
 game,get_actor_d90_unsigned_halfword,0x637960,8,shared,src/game/player/player_2.c,False,False,True
-game,Char_GetStepTo,0x637970,472,draft,src/game/player/player.c,False,True,True
+game,Char_GetStepTo,0x637970,472,shared,src/game/player/player.c,False,False,True
 game,Char_GetTurnStepTo,0x637b50,64,shared,src/game/player/player.c,False,False,True
 game,Char_SetUpPush,0x637b90,68,shared,src/game/player/player.c,False,False,True
 game,Char_ChoosePushStep,0x637be0,3432,shared,src/game/player/push_walk_steps.c,False,False,True

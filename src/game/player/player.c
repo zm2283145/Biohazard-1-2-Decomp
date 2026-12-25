@@ -1381,8 +1381,11 @@ void Char_StepMove(DrawObjFull *o) {
         }
     }
 }
-#ifdef NON_MATCHING   /* 2 words: the length reads d[1] and d[2] through the saved element addresses */
-/* Both games. */
+/* match: optimization_level 4 keeps the saved element pointers for d[1] and d[2] across Math_SafeSqrt */
+#pragma push
+#pragma optimization_level 4
+/* Steps from o's position to to over frames frames (snapping straight to to when more than 500 away).
+   Both games. */
 void Char_GetStepTo(DrawObjFull *o, f32 *to, f32 *step, u32 frames) {
     f32 d[3];
 
@@ -1395,7 +1398,7 @@ void Char_GetStepTo(DrawObjFull *o, f32 *to, f32 *step, u32 frames) {
     d[0] = to[0] - o->pos[0];
     d[1] = to[1] - o->pos[1];
     d[2] = to[2] - o->pos[2];
-    if (!(Math_SafeSqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]) <= 500.0f)) {
+    if (!(Math_SafeSqrt((*(Vec3 *)d).x * (*(Vec3 *)d).x + (*(Vec3 *)d).y * (*(Vec3 *)d).y + (*(Vec3 *)d).z * (*(Vec3 *)d).z) <= 500.0f)) {
         o->pos[0] = to[0];
         o->pos[1] = to[1];
         o->pos[2] = to[2];
@@ -1408,7 +1411,7 @@ void Char_GetStepTo(DrawObjFull *o, f32 *to, f32 *step, u32 frames) {
     d[2] /= (f32)frames;
     *(Vec3 *)step = *(Vec3 *)d;
 }
-#endif
+#pragma pop
 
 /* An s16 read into a local: the call loads it before its other arguments (as the original does).
    Both games. */
@@ -2873,13 +2876,17 @@ step_push:
     return 1;
 }
 #endif
+#ifdef VERSION_F1
+/* match: optimization_level 4 and opt_propagation off keep r[0] loaded before 65536.0f so the switch delay slot stays empty */
+#pragma push
+#pragma optimization_level 4
+#pragma opt_propagation off
 /* Puts the item in o's hand on bone bone (15: the left hand, mirrored): its matrix from the
    bone's, turned and moved as the weapon table says for the character.
    File 1 only. */
-#ifdef NON_MATCHING /* close: the item slot's address operand order; the three angles' evaluation order */
 void Char_PlaceHandItem(DrawObjFull *o, u8 item, s32 bone) {
     f32 m[16];
-    f32 p[3];
+    Vec3 p;
     ItemObj *it;
     u8 **b;
     WeaponInfo *e;
@@ -2897,7 +2904,7 @@ void Char_PlaceHandItem(DrawObjFull *o, u8 item, s32 bone) {
     if (o->model == NULL) {
         return;
     }
-    b = (u8 **)((u8 *)o->model + bone * 4 + 0x820);
+    b = (u8 **)((bone << 2) + (s32)o->model + 0x820);
     if (*b == NULL) {
         return;
     }
@@ -2910,15 +2917,18 @@ void Char_PlaceHandItem(DrawObjFull *o, u8 item, s32 bone) {
     if (e == NULL) {
         return;
     }
-    py = &p[1];
-    pz = &p[2];
-    r = e->rot[(u8)o->motionGroup];
-    *(Vec3 *)p = *(Vec3 *)e->ofs[(u8)o->motionGroup];
-    p[0] *= o->scale[0];
+    {
+        s32 grp = (u8)o->motionGroup;
+        py = &p.y;
+        pz = &p.z;
+        p = ((Vec3 *)e->ofs)[grp];
+        r = e->rot[grp];
+    }
+    p.x *= o->scale[0];
     *py *= o->scale[1];
     *pz *= o->scale[2];
     if (bone == 15) {
-        p[0] *= -1.0f;
+        p.x *= -1.0f;
     }
     if (o->motionKind == 0x80) {
         switch (o->act[1]) {
@@ -2948,9 +2958,15 @@ void Char_PlaceHandItem(DrawObjFull *o, u8 item, s32 bone) {
             break;
         }
     }
-    flmatSetXYZ33(m, D_00239D30 * (s32)r[0] / 65536.0f, D_00239D30 * (s32)r[1] / 65536.0f,
-                  D_00239D30 * (s32)r[2] / 65536.0f);
-    m[12] = p[0];
+    {
+        f32 twoPi;
+        f32 full;
+        s32 r0 = r[0];
+        full = 65536.0f;
+        twoPi = D_00239D30;
+        flmatSetXYZ33(m, twoPi * (f32)r0 / full, twoPi * (f32)(s32)r[1] / full, twoPi * (f32)(s32)r[2] / full);
+    }
+    m[12] = p.x;
     m[13] = *py;
     m[14] = *pz;
     if (bone == 15) {
@@ -2961,7 +2977,9 @@ void Char_PlaceHandItem(DrawObjFull *o, u8 item, s32 bone) {
     flmatMul(it->mat, m, it->mat);
     flmatGetTrans(it->pos, it->mat);
 }
+#pragma pop
 #endif
+
 
 /* Action 1 (standing, walking): its step, unless held (0xBA4 & 4).
    File 1 only. */

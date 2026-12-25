@@ -89,6 +89,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Eff_StepParentDelayedUvGrid` | Caches a follow effect's parent position and steps its 2x4 UV grid every two frames after a 22-frame delay |
 
+### [effect_table_spawner_f1.c](effect_table_spawner_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `instantiate_table_driven_render_effect_or_delayed_effect_spawner` | Looks up `abs(id)` in D_006DFAB0 and allocates either a delayed spawner (when bit 0x100 is set and id >= 0) or an active multi-part render effect attached to ... |
+
 ### [ground_vectors.c](ground_vectors.c)
 
 ### [hanging_bones_f1.c](hanging_bones_f1.c)
@@ -112,6 +120,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `interpolate_position_smooth` |  |
+
+### [motion_step_sounds.c](motion_step_sounds.c)
+
+| Function | What it does |
+|---|---|
+| `func_005EA8B0` | Plays the frame-timed step and impact sounds for the actor's secondary motion clip at 0x1F2, choosing between dry and water sound ids from the actor's surface ... |
 
 ### [nearness_lists.c](nearness_lists.c)
 
@@ -150,6 +164,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_LinkFace` | Links the bones of the character's face, picked by kind, costume, NPC model and the zombie form (0x54D); nothing for a character without one (0xFF) |
 | `hit_cap_pk` |  |
 | `Char_StepMove` | A character's move for the frame (ours, or anyone's with D_0048BF88): the step itself (Char_MoveCollSphere, noting how far it went in 0xCF4), the floor it ends ... |
+| `Char_GetStepTo` | Steps from o's position to to over frames frames (snapping straight to to when more than 500 away) |
 | `S16Val` | An s16 read into a local: the call loads it before its other arguments (as the original does) |
 | `Char_GetTurnStepTo` | The turn per frame from o's heading to to over frames frames |
 | `Char_SetUpPush` | Sets up o's push (0xD74 and 0xD8C over 0xD90 frames) |
@@ -188,6 +203,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate` | Takes calculate_actor_cdd_reduction_from_input_edges_or_owned_actor_gate_candidate (twice with bit 7 set) from the low 7 bits of unkCDD, down to 0; returns ... |
 | `Char_TouchZones` | Sets off the trigger zones at the player (what 0), just ahead of it (1, 3) or what is in front of it (2, dispatch_first_proxy_outside_polygon), for zone kind ... |
 | `Char_StepNetPush` |  |
+| `Char_PlaceHandItem` | Puts the item in o's hand on bone bone (15: the left hand, mirrored): its matrix from the bone's, turned and moved as the weapon table says for the character |
 | `Char_RunStep` | Action 1 (standing, walking): its step, unless held (0xBA4 & 4) |
 | `Char_StartReaction` | A pending reaction (0xAD4, which 0xAD5) starts, unless the player is busy (0xBA0 & 0x80) |
 | `Player_SetStickButtons` | Sets the stick buttons of a character from its stick and the camera; the WALK_ macros above hold what the games read differently |
@@ -213,7 +229,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepPickUp` | Action 1/0x16: picking up item unkC7A (Char_StartPickUp): (0-2) the motion for its height (or a carried one's), (3) until the frame it's taken, then asks for ... |
 | `Char_StepTakeInHand` | Action 1/0x2F: taking item unkC7F in hand (Char_StartUseItem): (0) the motion, the item into the hand (or put away if it's the one held), its effect's frames; ... |
 
-Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_GetStepTo`, `Char_TiltToGround`, `Char_PlaceHandItem`, `Char_GetTurnSpeed`, `Char_StepDoor`, `Char_SlideToDoorSpot`.
+Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_TiltToGround`, `Char_GetTurnSpeed`, `Char_StepDoor`, `Char_SlideToDoorSpot`.
 
 ### [player_f2.c](player_f2.c)
 

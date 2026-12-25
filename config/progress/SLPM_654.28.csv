@@ -7650,7 +7650,7 @@ game,hit_cap_pk,0x5e9da0,224,shared,src/game/player/player.c,False,False,True
 game,hit_sphr_sphr,0x5e9e80,84,shared,src/game/player/sphere_capsule.c,False,False,True
 game,Coll_SphereCapsule,0x5e9ee0,1412,shared,src/game/player/sphere_capsule.c,False,False,True
 game,Char_UpdateHangingBones,0x5ea470,1076,version,src/game/player/hanging_bones_f1.c,False,False,True
-game,func_005EA8B0,0x5ea8b0,932,original,,False,False,True
+game,func_005EA8B0,0x5ea8b0,932,shared,src/game/player/motion_step_sounds.c,False,False,True
 game,dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate,0x5eac60,680,shared,src/game/player/player_3.c,False,False,True
 game,dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate,0x5eaf10,1008,original,,False,False,True
 game,initialize_actor_61c3e0_channels_surface_basis_and_saved_activation_candidate,0x5eb300,884,original,,False,False,True
@@ -8291,14 +8291,14 @@ game,reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate,0x63106
 game,sample_actor_category_cdd_reduction_at_global_byte_cadence_candidate,0x631110,172,shared,src/game/player/player_3.c,False,False,True
 game,choose_actor_gauge_flag,0x6311c0,208,shared,src/game/player/player_3.c,False,False,True
 game,func_00631290,0x631290,268,shared,src/game/player/player_12.c,False,False,True
-game,Char_PlaceHandItem,0x6313a0,924,draft,src/game/player/player.c,False,True,True
+game,Char_PlaceHandItem,0x6313a0,924,shared,src/game/player/player.c,False,False,True
 game,publish_actor_category_model_variant_and_pose_dirty_bytes,0x631740,24,shared,src/game/player/player_2.c,False,False,True
 game,Char_TouchZones,0x631760,448,shared,src/game/player/player.c,False,False,True
 game,Char_Get,0x631920,196,shared,src/game/player/player.c,False,False,True
 game,emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate,0x6319f0,688,draft,src/game/player/player_2.c,False,True,True
 game,Char_StepMove,0x631ca0,684,shared,src/game/player/player.c,False,False,True
 game,get_actor_d90_unsigned_halfword,0x631f50,8,shared,src/game/player/player_2.c,False,False,True
-game,Char_GetStepTo,0x631f60,472,draft,src/game/player/player.c,False,True,True
+game,Char_GetStepTo,0x631f60,472,shared,src/game/player/player.c,False,False,True
 game,Char_GetTurnStepTo,0x632140,64,shared,src/game/player/player.c,False,False,True
 game,Char_SetUpPush,0x632180,68,shared,src/game/player/player.c,False,False,True
 game,Char_ChoosePushStep,0x6321d0,2984,shared,src/game/player/push_walk_steps.c,False,False,True
@@ -8545,7 +8545,7 @@ game,invalidate_local_registry_ownership,0x650050,88,shared,src/game/player/play
 game,route_registry_member_state_type_one_notice,0x6500b0,76,version,src/game/player/player_25_f1.c,False,False,True
 game,mark_member_bit,0x650100,72,version,src/game/player/player_25_f1.c,False,False,True
 game,classify_actor_action_A2,0x650150,172,version,src/game/player/player_31_f1.c,False,False,True
-game,instantiate_table_driven_render_effect_or_delayed_effect_spawner,0x650200,1528,original,,False,False,True
+game,instantiate_table_driven_render_effect_or_delayed_effect_spawner,0x650200,1528,version,src/game/player/effect_table_spawner_f1.c,False,False,True
 game,bind_effect_resource_id_model_index,0x650800,132,shared,src/game/player/player_3.c,False,False,True
 game,find_resource_id,0x650890,92,shared,src/game/player/player_4.c,False,False,True
 game,allocate_render_work,0x6508f0,112,version,src/game/player/player_25_f1.c,False,False,True
@@ -9890,7 +9890,7 @@ game,load_loading_message,0x6aba70,296,shared,src/menus/inventory_map_and_files/
 game,clear_text_window,0x6abba0,68,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,set_window_text_en,0x6abbf0,184,shared,src/menus/inventory_map_and_files/files_and_map_28.c,False,False,True
 game,set_window_text_jp,0x6abcb0,192,shared,src/menus/inventory_map_and_files/files_and_map_4.c,False,False,True
-game,func_006ABD70,0x6abd70,660,draft,src/menus/inventory_map_and_files/files_and_map_3.c,False,True,True
+game,func_006ABD70,0x6abd70,660,version,src/menus/inventory_map_and_files/loading_message_window_f1.c,False,False,True
 game,draw_message_subtitle,0x6ac010,536,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
 game,copy_controller_to_menu_input,0x6ac230,200,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,init_in_game_menu,0x6ac300,108,shared,src/menus/inventory_map_and_files/files_and_map_4.c,False,False,True

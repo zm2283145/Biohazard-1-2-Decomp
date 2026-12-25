@@ -1991,7 +1991,7 @@ game	005F6F30	56	hit_cap_pk	C
 game	005F7010	21	hit_sphr_sphr	C	
 game	005F7070	353	Coll_SphereCapsule	C	5F7010
 game	005F7600	259	func_005F7600	left	5F6F30 5F7070
-game	005F7A10	233	func_005EA8B0	left	57D7B0
+game	005F7A10	233	func_005EA8B0	C	57D7B0
 game	005F7DC0	170	dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate	C	57D7B0
 game	005F8070	243	func_005F8070	left	57E4C0 5FF800 615980 5FCD30 5FCB30 57B350 5FF790 5FD210 5FE700 611280 57C370 5FD4D0 5FD890 5FD3D0
 game	005F8440	243	func_005F8440	left	5FE370 57C820 5FF280 5F2B60 5FCB30 5FEF60
@@ -2607,7 +2607,7 @@ game	006372C0	44	Char_Get	C
 game	00637370	173	emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate	left	5B22E0 6372C0 5AECD0 5B1E80
 game	00637630	203	func_00637630	C	5ABF00 546420 5F2BA0 54B4F0
 game	00637960	2	get_actor_d90_unsigned_halfword	C	
-game	00637970	118	Char_GetStepTo	left	
+game	00637970	118	Char_GetStepTo	C	
 game	00637B50	16	Char_GetTurnStepTo	C	
 game	00637B90	17	Char_SetUpPush	C	637970 637B50
 game	00637BE0	858	Char_ChoosePushStep	C	63B140 5A4BF0 55EFB0
