@@ -37,17 +37,16 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Msg_MarkPlayerAcknowledged` | Marks a player's acknowledgement of a message: finds the message's slot by its file name and sets the player's bit in the slot's byte (our own player bit 0, ... |
 
-Drafts that do not match the game yet: `MsgSet_LoadMoves`, `configure_scene_actor`.
+Drafts that do not match the game yet: `configure_scene_actor`.
 
 ### [event_message_scene_end.c](event_message_scene_end.c)
 
 | Function | What it does |
 |---|---|
 | `MsgPlay_End` | Ends a played message: releases the models of its characters, gives the room and our player back to the scenario and clears the staging, the text queue and the ... |
+| `MsgSet_LoadMoves` | Copies up to 15 (value, extra) entries of a character's list into the message set of the same slot and counts them |
 | `configure_scene_actor` |  |
 | `Msg_MarkPlayerAcknowledged` | Marks a player's acknowledgement of the message that is up: our own player sets bit 0, any other the first free bit, but only when the record is the one being ... |
-
-Drafts that do not match the game yet: `MsgSet_LoadMoves`.
 
 ### [event_messages.c](event_messages.c)
 

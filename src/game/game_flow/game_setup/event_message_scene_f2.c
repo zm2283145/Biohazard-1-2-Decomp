@@ -18,28 +18,6 @@
 #include "enemy.h"
 #include "src/game/game_flow/game_setup/event_messages.h"
 
-#ifdef NON_MATCHING
-/* registers: the record pointer, the counter and the slot take other temporaries; 29 words off (the row-count
-   pointer is right; all 24 declaration orders tried) */
-typedef struct Rec24 {
-    u8 unk0[2];
-    u16 id;
-    u8 unk4[2];
-    s16 unk6;
-    s32 unk8;
-    u8 unkC[0x24 - 0xC];
-} Rec24;
-
-typedef struct Slot8C {
-    u8 pad[0x140];
-    s32 count;
-    s32 a[16];
-    s32 b[16];
-} Slot8C;
-
-extern u8 D_00360E8C[];
-extern s32 D_00360110[];
-#endif
 
 #ifdef NON_MATCHING
 
@@ -64,34 +42,6 @@ extern s8 D_00755BA0[];
 extern s32 D_24AFCC;
 s32 func_006B4BC0(u16 id, char *name);
 
-#ifdef NON_MATCHING
-/* registers: the record pointer, the counter and the slot take other temporaries; 29 words off (the row-count
-   pointer is right; all 24 declaration orders tried) */
-
-/* Copies up to 15 (value, extra) entries of a character's list into the message set of the same slot and counts
-   them.
-   File 2 only. */
-void MsgSet_LoadMoves(s32 n) {
-    Rec24 *rec = *(Rec24 **)(D_00360E8C + n * 0x20);
-    Slot8C *slot = (Slot8C *)((u8 *)&gMsgWork + n * 0x8C);
-    s32 *count = &slot->count;
-    s32 i;
-
-    D_00360110[n * 35] = 0;
-    if (rec->id != 0xFFFF) {
-        for (i = 0; i < 15; ) {
-            if (rec->id == 0xFFFF) {
-                break;
-            }
-            *count += 1;
-            slot->a[i] = rec->unk6;
-            slot->b[i] = rec->unk8;
-            i++;
-            rec++;
-        }
-    }
-}
-#endif
 
 #ifdef NON_MATCHING
 

@@ -64,7 +64,7 @@ address,size,name,source
 0x58fc10,68,RoomSound_ClearData,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x58fc60,460,RoomSound_Load,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x58fe30,88,Plane_IsPointInFront,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
-0x58fe90,1648,,
+0x58fe90,1648,SoundSource_BoxContainsPoint,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x590500,260,func_005445D0,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x590610,704,,
 0x5908d0,124,initialize_scene_texture_color_and_render_program_workers_candidate,src/game/not_sorted_yet/not_sorted_yet.c
@@ -1100,7 +1100,7 @@ address,size,name,source
 0x5f0230,248,walk_model_node_child,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5f0330,8,func_005A5370,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5f0340,960,,
-0x5f0700,1120,,
+0x5f0700,1116,construct_two_link_constraint_frames,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5f0b60,1104,,
 0x5f0fb0,180,func_005A5FC0,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5f1070,336,classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate,src/game/not_sorted_yet/not_sorted_yet_28_f2.c
@@ -1423,7 +1423,7 @@ address,size,name,source
 0x60e720,300,Msg_GetSpeaker,src/game/game_flow/game_setup/event_messages.c
 0x60e850,656,,
 0x60eae0,1344,,
-0x60f020,176,,
+0x60f020,168,MsgSet_LoadMoves,src/game/game_flow/game_setup/event_message_scene_end.c
 0x60f0d0,88,Msg_ReleasePlayerModels,src/game/game_flow/messages/message_load.c
 0x60f130,132,Msg_SetCharacterLists,src/game/game_flow/messages/message_characters.c
 0x60f1c0,148,Msg_IsCharacterReserved,src/game/game_flow/messages/message_characters.c
@@ -2028,7 +2028,7 @@ address,size,name,source
 0x6431d0,324,Coll_IsOverGrid1,src/game/rooms/collision/collision.c
 0x643320,308,Coll_GetGrid0Triangles,src/game/rooms/collision/collision.c
 0x643460,532,classify_segment_plane_crossing,src/game/rooms/collision/collision.c
-0x643680,240,,
+0x643680,228,NormalClipFace,src/game/rooms/collision/collision.c
 0x643770,524,Coll_IsPointInTriangle,src/game/rooms/collision/collision.c
 0x643980,72,Char_FindFloor,src/game/rooms/collision/collision_2.c
 0x6439d0,52,Coll_GetFloorHeight,src/game/rooms/collision/collision.c

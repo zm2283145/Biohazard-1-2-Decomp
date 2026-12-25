@@ -537,7 +537,7 @@ address,size,name,source
 0x5d9a00,80,,
 0x5d9a50,480,,
 0x5d9c30,88,Plane_IsPointInFront,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
-0x5d9c90,1648,,
+0x5d9c90,1648,SoundSource_BoxContainsPoint,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5da300,260,func_005445D0,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5da410,704,,
 0x5da6d0,124,initialize_scene_texture_color_and_render_program_workers_candidate,src/game/not_sorted_yet/not_sorted_yet.c
@@ -1578,7 +1578,7 @@ address,size,name,source
 0x63a1f0,248,walk_model_node_child,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x63a2f0,8,func_005A5370,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x63a300,960,,
-0x63a6c0,1120,,
+0x63a6c0,1116,construct_two_link_constraint_frames,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x63ab20,1104,,
 0x63af70,180,func_005A5FC0,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x63b030,336,classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate,src/game/not_sorted_yet/not_sorted_yet_28_f2.c
@@ -2507,7 +2507,7 @@ address,size,name,source
 0x68d740,324,Coll_IsOverGrid1,src/game/rooms/collision/collision.c
 0x68d890,308,Coll_GetGrid0Triangles,src/game/rooms/collision/collision.c
 0x68d9d0,560,,
-0x68dc00,240,,
+0x68dc00,228,NormalClipFace,src/game/rooms/collision/collision.c
 0x68dcf0,524,Coll_IsPointInTriangle,src/game/rooms/collision/collision.c
 0x68df00,72,Char_FindFloor,src/game/rooms/collision/collision_2.c
 0x68df50,52,Coll_GetFloorHeight,src/game/rooms/collision/collision.c

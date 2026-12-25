@@ -64,7 +64,7 @@ game	00545AF0	22	run_four_active_large_callbacks	C
 game	00545B50	15	RoomSound_ClearData	C	
 game	00545B90	111	RoomSound_Load	C	545B50
 game	00545D50	22	Plane_IsPointInFront	C	
-game	00545DB0	412	SoundSource_BoxContainsPoint	left	545D50
+game	00545DB0	412	SoundSource_BoxContainsPoint	C	545D50
 game	00546420	65	func_005445D0	C	545DB0
 game	00546530	175	instantiate_scene_render_program_work	C	6266C0
 game	005467F0	30	initialize_scene_texture_color_and_render_program_workers_candidate	C	546870 5469A0 546530
@@ -1094,8 +1094,8 @@ game	005A57E0	67	compose_model_node_matrix	C
 game	005A58F0	6	update_model_hierarchy	C	5A5910
 game	005A5910	62	walk_model_node_child	C	5A57E0
 game	005A5A10	2	func_005A5370	C	
-game	005A5A20	239	solve_two_link_model_constraint	left	5A57E0
-game	005A5DE0	279	construct_two_link_constraint_frames	left	
+game	005A5A20	239	solve_two_link_model_constraint	C	5A57E0
+game	005A5DE0	279	construct_two_link_constraint_frames	C	
 game	005A6240	262	func_005A5BA0	C	5F2B60 5A58F0
 game	005A6660	44	func_005A5FC0	C	5A5DE0
 game	005A6710	83	classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate	C	63A8E0 5F2BE0
@@ -1109,7 +1109,7 @@ game	005A7530	133	func_005A7530	left	545530 55F8F0 55F600 55EEA0
 game	005A7750	271	func_005A7750	left	5A4570 5A5000 5A46C0 55F660 55F600
 game	005A7B90	85	func_005A7B90	left	545530 55F8F0 55F600
 game	005A7CF0	113	func_005A7CF0	left	5A4570 5A5000
-game	005A7EC0	204	Char_GetStrideFrame	left	5A49D0 5A47E0
+game	005A7EC0	204	Char_GetStrideFrame	C	5A49D0 5A47E0
 game	005A81F0	75	Char_TakeStepMove	C	
 game	005A8320	326	func_005A8320	left	5A48C0 5A4570 5A5000 55EFB0
 game	005A8840	13	Room_ClearUnusedScratch	C	
@@ -1418,7 +1418,7 @@ game	005C3CF0	49	Msg_Queue	C
 game	005C3DC0	75	Msg_GetSpeaker	C	
 game	005C3EF0	154	Msg_ShowNext	C	5C3DC0 6BB2D0 6BB550
 game	005C4160	336	func_005BF950	left	5C48F0 5C4750 6370C0 5BFC40 5A6660 5C46A0 662A00 695B50 5C4EC0
-game	005C46A0	42	MsgSet_LoadMoves	left	
+game	005C46A0	42	MsgSet_LoadMoves	C	
 game	005C4750	22	Msg_ReleasePlayerModels	C	5BFDB0
 game	005C47B0	30	Msg_SetCharacterLists	C	
 game	005C4830	36	Msg_IsCharacterReserved	C	

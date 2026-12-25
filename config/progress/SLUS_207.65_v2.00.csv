@@ -83,7 +83,7 @@ address,size,name,source
 0x573d90,68,RoomSound_ClearData,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x573de0,460,RoomSound_Load,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x573fb0,88,Plane_IsPointInFront,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
-0x574010,1648,,
+0x574010,1648,SoundSource_BoxContainsPoint,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x574680,260,func_005445D0,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x574790,132,dispatch_work_class_callback_through,src/game/not_sorted_yet/not_sorted_yet.c
 0x574820,488,Job_RollRoomPairFlags,src/game/player/recovery_prompt_f1.c
@@ -1164,7 +1164,7 @@ address,size,name,source
 0x5d5ad0,248,walk_model_node_child,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5d5bd0,8,func_005A5370,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5d5be0,960,,
-0x5d5fa0,1120,,
+0x5d5fa0,1116,construct_two_link_constraint_frames,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5d6400,1104,,
 0x5d6850,180,func_005A5FC0,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5d6910,336,classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
@@ -1225,7 +1225,7 @@ address,size,name,source
 0x5dc430,124,reset_and_transform_collision_points_for_eight_active_primary_actors_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5dc4b0,68,func_005ABB40,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5dc500,100,func_005ABB80,src/game/not_sorted_yet/not_sorted_yet_2.c
-0x5dc570,1088,,
+0x5dc570,1076,Zone_Trigger,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x5dc9b0,212,Zone_Contains,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x5dca90,200,dispatch_first_proxy_outside_polygon,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x5dcb60,40,clear_indexed_upper_scene_render_mask_bit_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
@@ -1463,7 +1463,7 @@ address,size,name,source
 0x5f0230,332,Msg_GetSpeaker,src/game/game_flow/game_setup/event_messages.c
 0x5f0380,648,Msg_ShowNext,src/game/game_flow/game_setup/event_messages.c
 0x5f0610,1344,,
-0x5f0b50,176,,
+0x5f0b50,168,MsgSet_LoadMoves,src/game/game_flow/game_setup/event_message_scene_end.c
 0x5f0c00,96,Msg_ReleasePlayerModels,src/game/game_flow/messages/message_load.c
 0x5f0c60,132,Msg_SetCharacterLists,src/game/game_flow/messages/message_characters.c
 0x5f0cf0,148,Msg_IsCharacterReserved,src/game/game_flow/messages/message_characters.c
@@ -1898,7 +1898,7 @@ address,size,name,source
 0x616720,324,Coll_IsOverGrid1,src/game/rooms/collision/collision.c
 0x616870,308,Coll_GetGrid0Triangles,src/game/rooms/collision/collision.c
 0x6169b0,532,classify_segment_plane_crossing,src/game/rooms/collision/collision.c
-0x616bd0,240,,
+0x616bd0,228,NormalClipFace,src/game/rooms/collision/collision.c
 0x616cc0,524,Coll_IsPointInTriangle,src/game/rooms/collision/collision.c
 0x616ed0,72,Char_FindFloor,src/game/rooms/collision/collision_2.c
 0x616f20,52,Coll_GetFloorHeight,src/game/rooms/collision/collision.c

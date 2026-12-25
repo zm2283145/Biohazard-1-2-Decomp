@@ -83,7 +83,7 @@ game	00543CA0	22	run_four_active_large_callbacks	C
 game	00543D00	15	RoomSound_ClearData	C	
 game	00543D40	111	RoomSound_Load	C	543D00
 game	00543F00	22	Plane_IsPointInFront	C	
-game	00543F60	412	SoundSource_BoxContainsPoint	left	543F00
+game	00543F60	412	SoundSource_BoxContainsPoint	C	543F00
 game	005445D0	65	func_005445D0	C	543F60
 game	005446E0	33	dispatch_work_class_callback_through	C	
 game	00544770	122	Job_RollRoomPairFlags	C	5405F0 588E30
@@ -1163,8 +1163,8 @@ game	005A5140	67	compose_model_node_matrix	C
 game	005A5250	6	update_model_hierarchy	C	5A5270
 game	005A5270	62	walk_model_node_child	C	5A5140
 game	005A5370	2	func_005A5370	C	
-game	005A5380	239	solve_two_link_model_constraint	left	5A5140
-game	005A5740	279	construct_two_link_constraint_frames	left	
+game	005A5380	239	solve_two_link_model_constraint	C	5A5140
+game	005A5740	279	construct_two_link_constraint_frames	C	
 game	005A5BA0	262	func_005A5BA0	C	5E5B40 5A5250
 game	005A5FC0	44	func_005A5FC0	C	5A5740
 game	005A6070	83	classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate	C	635160 5E5BC0
@@ -1175,7 +1175,7 @@ game	005A6720	70	Model_AdjustRootY	C
 game	005A6840	89	select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class	C	55D060
 game	005A69B0	286	select_actor_resource_pose_motion_and_secondary_channel_pair_candidate	C	5A4490 5A3FB0 55CB90 55CB30
 game	005A6E30	110	Char_StepDirectionalPose	C	543410 55CE10 55CB30 55C3D0
-game	005A6FF0	204	Char_GetStrideFrame	left	5A42B0 5A40D0
+game	005A6FF0	204	Char_GetStrideFrame	C	5A42B0 5A40D0
 game	005A7320	75	Char_TakeStepMove	C	
 game	005A7450	28	initialize_128_room_shared_counter_rows	C	
 game	005A74C0	90	reset_model_slot_bindings_styles_and_sixteen_interaction_records_candidate	C	58E400
@@ -1225,7 +1225,7 @@ game	005ABA30	33	reset_actor_contact_result_and_enqueue_collision_shape_with_coo
 game	005ABAC0	31	reset_and_transform_collision_points_for_eight_active_primary_actors_candidate	C	5ABA30 5AB840
 game	005ABB40	16	func_005ABB40	C	5ABA30 5AB840
 game	005ABB80	24	func_005ABB80	C	5ABA30 5AB930 5AB840
-game	005ABBE0	268	Zone_Trigger	left	5924E0 5953D0 5910F0
+game	005ABBE0	268	Zone_Trigger	C	5924E0 5953D0 5910F0
 game	005AC010	53	Zone_Contains	C	
 game	005AC0F0	49	dispatch_first_proxy_outside_polygon	C	5910F0
 game	005AC1C0	10	clear_indexed_upper_scene_render_mask_bit_candidate	C	
@@ -1463,7 +1463,7 @@ game	005BF4C0	49	Msg_Queue	C
 game	005BF590	83	Msg_GetSpeaker	C	
 game	005BF6E0	154	Msg_ShowNext	C	5BF590 6ABBA0 6ABD70
 game	005BF950	336	func_005BF950	left	5C00E0 5BFF40 631740 5BB5A0 5A5FC0 5BFE90 651B20 6881C0 5C06B0
-game	005BFE90	42	MsgSet_LoadMoves	left	
+game	005BFE90	42	MsgSet_LoadMoves	C	
 game	005BFF40	24	Msg_ReleasePlayerModels	C	5BB710
 game	005BFFA0	30	Msg_SetCharacterLists	C	
 game	005C0020	36	Msg_IsCharacterReserved	C	

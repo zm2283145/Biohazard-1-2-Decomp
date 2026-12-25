@@ -208,7 +208,7 @@ void register_hit_entry(DrawObjFull *o, s32 a, s32 b);
 void Char_SaveStart(DrawObjFull *o);
 s32 Polygon_ContainsPointInt();
 void dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(Zone *z);
-s32 Polygon_IsPointInsideOrNear(s32 (*pts)[2], const s32 *p, s32 n, f32 r);
+s32 Polygon_IsPointInsideOrNear(s32 (*pts)[2], const s32 *p, f32 r, s32 n);
 s32 admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate(Zone *z, DrawObjFull *o);
 s32 RoomObj_IsAtPushSide(Character *o, u8 item);
 void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind);
@@ -244,7 +244,6 @@ s16 func_346C50(f32 *from, f32 *to);
 f32 Char_MapFrameToMotion(DrawObjFull *o, u16 id, s32 c);
 f32 Char_GetStrideFrame(DrawObjFull *o, u16 motion);
 void Player_StepHeldStill(DrawObjFull *o);
-#ifdef NON_MATCHING /* first draft; 73 instructions differ (original: 204) */
 
 /* Per character: the frame ranges of one motion and where they carry over to in another. */
 typedef struct {
@@ -257,7 +256,6 @@ extern PhaseMap *D_006EFA60[4][4]; /* fine and caution, by walking/running motio
 extern PhaseMap *D_00719F00[4][4]; /* danger */
 
 f32 Char_GetMotionEndFrame(DrawObjFull *o, u16 id, s32 c);
-#endif
 void Eff_SpawnAtItemSlotOffset(ItemObj *o, s32 a, s32 b);
 s32 Coll_Grid0CellsOnSegment(const f32 *from, const f32 *to, s32 **out);
 s32 Coll_CellTriangleBlocksSegment(CollTri **list, const f32 *from, const f32 *to, u32 kind, u32 a, s32 *which);
@@ -1363,7 +1361,9 @@ void Model_AdjustRootY(DrawObjFull *o) {
     }
     FIELD(b->unk4, f32, 0x74) = v;
 }
-#ifdef NON_MATCHING /* first draft; 73 instructions differ (original: 204) */
+static inline f32 Stride_MulF(f32 a, f32 b) {
+    return a * b;
+}
 
 /* The frame a switch to motion (0x2003, 0x2005, 0x2010, 0x2013) starts on, keeping the stride's
    phase from the current one; else Char_MapFrameToMotion's.
@@ -1373,11 +1373,14 @@ f32 Char_GetStrideFrame(DrawObjFull *o, u16 motion) {
     f32 f = 0.0f;
     s32 from;
     s32 to;
+    PhaseMap **mp;
     PhaseMap *m;
-    s16 *r;
+    s32 n;
     s32 i;
+    s16 *r;
+    u16 wk;
 
-    if (o->weaponKind != 0 && gWeapons[(u16)o->weaponKind].unk4 != 0) {
+    if ((wk = *(u16 *)&o->weaponKind) != 0 && gWeapons[wk].unk4 != 0) {
         return Char_MapFrameToMotion(o, motion, 0);
     }
     switch (o->motion) {
@@ -1415,37 +1418,42 @@ f32 Char_GetStrideFrame(DrawObjFull *o, u16 motion) {
     switch (o->condition) {
     case 0:
     case 1:
-        m = D_006EFA60[0][to + from * 4];
+        mp = &D_006EFA60[0][to + from * 4];
         break;
     case 2:
-        m = D_00719F00[0][to + from * 4];
+        mp = &D_00719F00[0][to + from * 4];
         break;
     case 3:
     default:
         return Char_MapFrameToMotion(o, motion, 0);
     }
+    m = *mp;
     if (m == NULL) {
         return Char_MapFrameToMotion(o, motion, 0);
     }
     m += o->character;
-    if (m->ranges == NULL) {
+    r = m->ranges;
+    if (r == NULL) {
         return Char_MapFrameToMotion(o, motion, 0);
     }
-    for (i = 0; i < m->n; i += 2) {
-        r = &m->ranges[i * 2];
-        if (!(l->frame0 < r[0]) && l->frame0 < r[1]) {
-            f = r[2] + (l->frame0 - r[0]) / (r[1] - r[0]) * (r[3] - r[2]);
+    n = m->n;
+    for (i = 0; i < n; i += 2) {
+        if (!(l->frame0 < r[i * 2]) && l->frame0 < r[i * 2 + 1]) {
+            s16 a;
+            s16 *p = &r[i * 2];
+            a = p[0];
+            f = p[2] + Stride_MulF((l->frame0 - a) / (p[1] - a), p[3] - p[2]);
         }
     }
     if (f == 0.0f) {
         return Char_MapFrameToMotion(o, motion, 0);
     }
     if (f <= Char_GetMotionEndFrame(o, motion, 0)) {
-        return f;
+    } else {
+        return Char_MapFrameToMotion(o, motion, 0);
     }
-    return Char_MapFrameToMotion(o, motion, 0);
+    return f;
 }
-#endif
 
 /* Each frame, keeps the item in the owner's hand hidden until the time is up or the owner stops taking it (motion
    23), then shows it again and ends the task.
@@ -1542,22 +1550,29 @@ void register_hit_entry(DrawObjFull *o, s32 a, s32 b) {
 /* Sets off the trigger zone that a character or enemy of the given kind steps into at a position (the first by its
    order number, within 200 units below to its bottom); r is the reach for the round zones.
    File 1 only. */
-#ifdef NON_MATCHING   /* close: s-register choices; one store through a pointer */
-void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind) {
-    u8 k = kind;
+#ifdef VERSION_F1
+void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o_in, s32 kind) {
     s32 xz[2];
     s32 oxz[2];
-    Zone *best = NULL;
-    Zone *z = gZoneList;
-    u8 *slot = &o->usedSlot;
-    f32 *ox = &o->pos[0];
-    f32 *oz = &o->pos[2];
+    Zone *z;
+    Zone *best;
+    s32 k;
+    u8 *slot;
+    f32 *ox;
+    f32 *oz;
+    DrawObjFull *o = o_in;
     s32 hit;
-    f32 top;
     f32 y;
+    f32 top;
 
+    best = NULL;
+    k = (u8)kind;
     xz[0] = pos[0];
     xz[1] = pos[2];
+    z = gZoneList;
+    slot = &o->usedSlot;
+    ox = &o->pos[0];
+    oz = &o->pos[2];
     while (z != NULL) {
         if (!z->on) {
             z = z->next;
@@ -1569,7 +1584,19 @@ void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind) {
         }
         switch (z->unk31) {
         case 4:
-            if (k == 0 || k == 2 || k == 5 || k == 6 || k == 4) {
+            if (k == 0) {
+                break;
+            }
+            if (k == 2) {
+                break;
+            }
+            if (k == 5) {
+                break;
+            }
+            if (k == 6) {
+                break;
+            }
+            if (k == 4) {
                 break;
             }
             z = z->next;
@@ -1585,13 +1612,15 @@ void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind) {
             }
             break;
         case 6:
-            if (k == 2 || k == 6) {
-                if (gRoomItems[*slot].itemId >= 0x19E && gRoomItems[*slot].itemId < 0x1A2) {
-                    break;
-                }
+            if (k != 2 && k != 6) {
+                z = z->next;
+                continue;
             }
-            z = z->next;
-            continue;
+            if (!(gRoomItems[*slot].itemId >= 0x19E && gRoomItems[*slot].itemId <= 0x1A1)) {
+                z = z->next;
+                continue;
+            }
+            break;
         default:
             if (z->unk31 != k) {
                 z = z->next;
@@ -1621,7 +1650,7 @@ void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind) {
             }
             break;
         case 0x80:
-            if (!Polygon_IsPointInsideOrNear(z, xz, 4, r)) {
+            if (!Polygon_IsPointInsideOrNear((void *)z, xz, r, 4)) {
                 z = z->next;
                 continue;
             }
@@ -1631,7 +1660,7 @@ void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind) {
                 z = z->next;
                 continue;
             }
-            if (!Polygon_IsPointInsideOrNear(z, xz, 4, r)) {
+            if (!Polygon_IsPointInsideOrNear((void *)z, xz, r, 4)) {
                 z = z->next;
                 continue;
             }
@@ -1651,8 +1680,8 @@ void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind) {
             }
             break;
         }
-        top = z->top;
         y = pos[1];
+        top = z->top;
         hit = 0;
         if (!(top <= y)) {
             if (top <= y + 200.0f) {
@@ -1667,7 +1696,7 @@ void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind) {
         }
         if (hit) {
             if (best != NULL) {
-                if (z->unk32 < best->unk32) {
+                if (best->unk32 > z->unk32) {
                     best = z;
                 }
             } else {

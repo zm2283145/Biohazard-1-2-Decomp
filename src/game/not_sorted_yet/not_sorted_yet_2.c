@@ -270,14 +270,6 @@ static inline void Char_LeanToAim(DrawObjFull *o) {
 #endif
 
 /* The world matrix of a bone: scale, then the bone's position moved by the scale's translation. */
-#define BONE_MATRIX(out, b)                                                         \
-    flvecApplyMat33(p, (f32 *)((b) + 0xF4), m);                                       \
-    p[0] += m[12];                                                                  \
-    p[1] += m[13];                                                                  \
-    p[2] += m[14];                                                                  \
-    flmatSetTrans(m, p[0], p[1], p[2]);                                             \
-    flmatCopy(out, m)
-
 typedef struct {
     u8 unk0[8];
     f32 scale;          /* 0x08 */
@@ -294,13 +286,15 @@ extern f32 D_0023BE78;          /* the feet's height this frame */
 extern f32 D_0023BE74;
 extern s8 D_0048BF88[];
 extern IkNpcModel gNpcModelTable[];     /* per NPC model (from 1) */
-extern Vec3 D_006D7550;         /* (1, 1, 1) */
+typedef struct { f32 v[3]; } IkVec3A;
+extern IkVec3A D_006D7550;         /* (1, 1, 1) */
 
 void compose_model_node_matrix(u8 *bone, f32 *parent, f32 *scale, f32 px, f32 py, f32 pz);
 void update_model_hierarchy(void *root, f32 *m);
 void func_005A5370(IkChain *ik, u8 *bone, f32 *parent);
 void solve_two_link_model_constraint(IkChain *ik, u8 *bone, f32 *parent);
-void construct_two_link_constraint_frames(IkChain *ik, s32 mode, f32 angle, u8 *b0, u8 *b1, u8 *b2, f32 *scale, f32 x, f32 y, f32 z);
+void construct_two_link_constraint_frames(IkChain *ik, s32 mode, f32 angle, u8 *b0, u8 *b1, u8 *b2,
+                                          f32 *scale, f32 x, f32 y, f32 z);
 void Actor_PoseSkeleton(void *p);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, u8 want); /* match: the floor kind is passed without a widening */
 void func_005A5BA0(DrawObjFull *o);
@@ -1604,19 +1598,18 @@ void func_005A5370(IkChain *ik, u8 *bone, f32 *parent) {
    the cosine rule, or straight when it is out of reach; the up vector by mode (0 none, 1 in
    the parent's frame, 2 a point).
    Both games. */
-#ifdef NON_MATCHING   /* register allocation and scheduling differ; logic follows the asm */
 void solve_two_link_model_constraint(IkChain *ik, u8 *bone, f32 *parent) {
-    f32 m70[16];
-    f32 mB0[16];
-    f32 mF0[16];
-    f32 m130[16];
-    f32 m170[16];
-    f32 m1B0[16];
-    f32 m1F0[16];
-    f32 m230[16];
-    Vec3 sc;
-    f32 d[3];
     f32 u[3];
+    f32 d[3];
+    IkVec3A sc;
+    f32 m230[16];
+    f32 m1F0[16];
+    f32 m1B0[16];
+    f32 m170[16];
+    f32 m130[16];
+    f32 mF0[16];
+    f32 mB0[16];
+    f32 m70[16];
     f32 *dy;
     f32 *dz;
     f32 *r1;
@@ -1629,28 +1622,35 @@ void solve_two_link_model_constraint(IkChain *ik, u8 *bone, f32 *parent) {
     f32 b2;
     f32 c;
     f32 sn;
+    f32 px;
+    f32 py;
+    f32 pz;
 
     flmatInit(m70);
     flmatRotX33(m70, ik->unkBC);
     sc = D_006D7550;
-    compose_model_node_matrix(bone, parent, &sc.x, *(f32 *)(*(u8 **)(bone + 0xC8) + 0x104), *(f32 *)(*(u8 **)(bone + 0xC8) + 0x108),
+    compose_model_node_matrix(bone, parent, sc.v, *(f32 *)(*(u8 **)(bone + 0xC8) + 0x104),
+                  *(f32 *)(*(u8 **)(bone + 0xC8) + 0x108),
                   *(f32 *)(*(u8 **)(bone + 0xC8) + 0x10C));
     flmatCopy(m1F0, (f32 *)bone);
+    px = m1F0[12];
     dy = &d[1];
     dz = &d[2];
-    d[0] = ik->tgt[0] - m1F0[12];
-    *dy = ik->tgt[1] - m1F0[13];
-    *dz = ik->tgt[2] - m1F0[14];
-    switch (ik->mode) {
-    case 2:
-        u[0] = ik->up[0] - m1F0[12];
-        u[1] = ik->up[1] - m1F0[13];
-        u[2] = ik->up[2] - m1F0[14];
+    py = m1F0[13];
+    d[0] = ik->tgt[0] - px;
+    *dy = ik->tgt[1] - py;
+    pz = m1F0[14];
+    *dz = ik->tgt[2] - pz;
+    switch (*(u16 *)&ik->mode) {
+    case 0:
         break;
     case 1:
         flvecApplyMat33(u, ik->up, parent);
         break;
-    case 0:
+    case 2:
+        u[0] = ik->up[0] - px;
+        u[1] = ik->up[1] - py;
+        u[2] = ik->up[2] - pz;
         break;
     }
     Mat_MakeBasisXAxisXY(m1F0, d, u);
@@ -1676,10 +1676,10 @@ void solve_two_link_model_constraint(IkChain *ik, u8 *bone, f32 *parent) {
     }
     flmatInit(m230);
     c = (a2 + l2 - b2) / (2.0f * c * len0);
-    if (c == 1.0f) {
-        sn = 0.0f;
-    } else {
+    if (c != 1.0f) {
         sn = Math_SafeSqrt(1.0f - c * c);
+    } else {
+        sn = 0.0f;
     }
     m230[0] = c;
     r1 = &m230[1];
@@ -1692,10 +1692,10 @@ void solve_two_link_model_constraint(IkChain *ik, u8 *bone, f32 *parent) {
     flmatMul(mF0, m70, m170);
     flmatMul((f32 *)ik->b0, ik->m0, mF0);
     c = (b2 + a2 - l2) / (2.0f * len0 * len1);
-    if (c == 1.0f) {
-        sn = 0.0f;
-    } else {
+    if (c != 1.0f) {
         sn = Math_SafeSqrt(1.0f - c * c);
+    } else {
+        sn = 0.0f;
     }
     m230[0] = -c;
     *r1 = -sn;
@@ -1708,37 +1708,53 @@ void solve_two_link_model_constraint(IkChain *ik, u8 *bone, f32 *parent) {
     flmatMul(mB0, m70, m130);
     flmatMul((f32 *)ik->b1, ik->m1, mB0);
 }
-#endif
 
 /* (angle goes in f12 wherever it is listed; listed third, callers load it first, as the original does)
    Both games. */
-#ifdef NON_MATCHING /* first draft; 254 instructions differ (original: 279) */
-void construct_two_link_constraint_frames(IkChain *ik, s32 mode, f32 angle, u8 *b0, u8 *b1, u8 *b2, f32 *scale, f32 x, f32 y, f32 z) {
-    f32 m[16];
-    f32 r[16];
-    f32 w0[16];
-    f32 w1[16];
-    f32 w2[16];
-    f32 t[16];
-    f32 inv[16];
-    f32 sc[3];
+static inline void Ik_Vec3Add(Vec3 *dst, Vec3 *a, Vec3 *b) {
+    dst->x = a->x + b->x;
+    dst->y = a->y + b->y;
+    dst->z = a->z + b->z;
+}
+
+/* Builds rest basis frames and bone callbacks for a two-bone IK chain.
+   Both games. */
+void construct_two_link_constraint_frames(IkChain *ik, s32 mode, f32 angle, u8 *b0, u8 *b1, u8 *b2,
+                                          f32 *scale, f32 x, f32 y, f32 z) {
+    IkVec3A sc;
     f32 up[3];
     f32 d[3];
     f32 p[3];
     f32 n[3];
+    f32 w0[16];
+    f32 w1[16];
+    f32 w2[16];
+    f32 t0[16];
+    f32 inv0[16];
+    f32 t1[16];
+    f32 inv1[16];
+    f32 m[16];
+    f32 r[16];
     f32 len0;
     f32 len1;
 
-    sc[0] = scale[0];
-    sc[1] = scale[1];
-    sc[2] = scale[2];
+    sc = *(IkVec3A *)scale;
     up[0] = x;
     up[1] = y;
     up[2] = z;
-    flmatMakeScale(m, sc[0], sc[1], sc[2]);
-    BONE_MATRIX(w0, b0);
-    BONE_MATRIX(w1, b1);
-    BONE_MATRIX(w2, b2);
+    flmatMakeScale(m, sc.v[0], sc.v[1], sc.v[2]);
+    flvecApplyMat33(p, (f32 *)(b0 + 0xF4), m);
+    Ik_Vec3Add((Vec3 *)p, (Vec3 *)p, (Vec3 *)&m[12]);
+    flmatSetTrans(m, p[0], p[1], p[2]);
+    flmatCopy(w0, m);
+    flvecApplyMat33(p, (f32 *)(b1 + 0xF4), m);
+    Ik_Vec3Add((Vec3 *)p, (Vec3 *)p, (Vec3 *)&m[12]);
+    flmatSetTrans(m, p[0], p[1], p[2]);
+    flmatCopy(w1, m);
+    flvecApplyMat33(p, (f32 *)(b2 + 0xF4), m);
+    Ik_Vec3Add((Vec3 *)p, (Vec3 *)p, (Vec3 *)&m[12]);
+    flmatSetTrans(m, p[0], p[1], p[2]);
+    flmatCopy(w2, m);
     d[0] = w2[12] - w0[12];
     d[1] = w2[13] - w0[13];
     d[2] = w2[14] - w0[14];
@@ -1753,18 +1769,18 @@ void construct_two_link_constraint_frames(IkChain *ik, s32 mode, f32 angle, u8 *
     d[1] = w1[13] - w0[13];
     d[2] = w1[14] - w0[14];
     len0 = Math_SafeSqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
-    flmatCopy(t, w0);
-    Mat_BuildBasisXZ(t, d, n);
-    flmatInvert(inv, t);
-    flmatMul(ik->m0, w0, inv);
+    flmatCopy(t0, w0);
+    Mat_BuildBasisXZ(t0, d, n);
+    flmatInvert(inv0, t0);
+    flmatMul(ik->m0, w0, inv0);
     d[0] = w2[12] - w1[12];
     d[1] = w2[13] - w1[13];
     d[2] = w2[14] - w1[14];
     len1 = Math_SafeSqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
-    flmatCopy(t, w1);
-    Mat_BuildBasisXZ(t, d, n);
-    flmatInvert(inv, t);
-    flmatMul(ik->m1, w1, inv);
+    flmatCopy(t1, w1);
+    Mat_BuildBasisXZ(t1, d, n);
+    flmatInvert(inv1, t1);
+    flmatMul(ik->m1, w1, inv1);
     ik->mode = mode;
     ik->on = 1;
     ik->up[0] = x;
@@ -1783,7 +1799,6 @@ void construct_two_link_constraint_frames(IkChain *ik, s32 mode, f32 angle, u8 *
     *(void **)(b2 + 0x178) = compose_model_node_matrix;
     *(void **)(b2 + 0x17C) = ik;
 }
-#endif
 
 /* The feet on the floor: with any chain on, each leg's chain (0x560, 0x620) aims at its foot
    and lifts it to the floor under it (0xAA0, 0xAA4), then the skeleton is posed again when

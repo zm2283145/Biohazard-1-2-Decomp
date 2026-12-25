@@ -5806,7 +5806,7 @@ game,run_four_active_large_callbacks,0x543ca0,88,shared,src/game/not_sorted_yet/
 game,RoomSound_ClearData,0x543d00,60,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
 game,RoomSound_Load,0x543d40,444,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
 game,Plane_IsPointInFront,0x543f00,88,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
-game,SoundSource_BoxContainsPoint,0x543f60,1648,draft,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,True,True
+game,SoundSource_BoxContainsPoint,0x543f60,1648,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
 game,func_005445D0,0x5445d0,260,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
 game,dispatch_work_class_callback_through,0x5446e0,132,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,Job_RollRoomPairFlags,0x544770,488,version,src/game/player/recovery_prompt_f1.c,False,False,True
@@ -6886,8 +6886,8 @@ game,compose_model_node_matrix,0x5a5140,268,shared,src/game/not_sorted_yet/not_s
 game,update_model_hierarchy,0x5a5250,24,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,walk_model_node_child,0x5a5270,248,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,func_005A5370,0x5a5370,8,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
-game,solve_two_link_model_constraint,0x5a5380,956,draft,src/game/not_sorted_yet/not_sorted_yet_2.c,False,True,True
-game,construct_two_link_constraint_frames,0x5a5740,1116,draft,src/game/not_sorted_yet/not_sorted_yet_2.c,False,True,True
+game,solve_two_link_model_constraint,0x5a5380,956,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
+game,construct_two_link_constraint_frames,0x5a5740,1116,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,func_005A5BA0,0x5a5ba0,1048,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,func_005A5FC0,0x5a5fc0,176,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate,0x5a6070,332,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
@@ -6898,7 +6898,7 @@ game,Model_AdjustRootY,0x5a6720,280,shared,src/game/not_sorted_yet/collision_and
 game,select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class,0x5a6840,356,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,select_actor_resource_pose_motion_and_secondary_channel_pair_candidate,0x5a69b0,1144,version,src/game/not_sorted_yet/char_select_pose_motion_f1.c,False,False,True
 game,Char_StepDirectionalPose,0x5a6e30,440,shared,src/game/not_sorted_yet/not_sorted_yet_5.c,False,False,True
-game,Char_GetStrideFrame,0x5a6ff0,816,draft,src/game/not_sorted_yet/collision_and_npc_movement.c,False,True,True
+game,Char_GetStrideFrame,0x5a6ff0,816,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Char_TakeStepMove,0x5a7320,300,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
 game,initialize_128_room_shared_counter_rows,0x5a7450,112,shared,src/game/not_sorted_yet/not_sorted_yet_21.c,False,False,True
 game,reset_model_slot_bindings_styles_and_sixteen_interaction_records_candidate,0x5a74c0,360,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
@@ -6948,7 +6948,7 @@ game,reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candid
 game,reset_and_transform_collision_points_for_eight_active_primary_actors_candidate,0x5abac0,124,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,func_005ABB40,0x5abb40,64,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,func_005ABB80,0x5abb80,96,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
-game,Zone_Trigger,0x5abbe0,1072,draft,src/game/not_sorted_yet/collision_and_npc_movement.c,False,True,True
+game,Zone_Trigger,0x5abbe0,1072,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Zone_Contains,0x5ac010,212,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,dispatch_first_proxy_outside_polygon,0x5ac0f0,196,shared,src/game/not_sorted_yet/not_sorted_yet_12.c,False,False,True
 game,clear_indexed_upper_scene_render_mask_bit_candidate,0x5ac1c0,40,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
@@ -7186,7 +7186,7 @@ game,Msg_Queue,0x5bf4c0,196,shared,src/game/game_flow/game_setup/event_messages.
 game,Msg_GetSpeaker,0x5bf590,332,shared,src/game/game_flow/game_setup/event_messages.c,False,False,True
 game,Msg_ShowNext,0x5bf6e0,616,shared,src/game/game_flow/game_setup/event_messages.c,False,False,True
 game,func_005BF950,0x5bf950,1344,original,,False,False,True
-game,MsgSet_LoadMoves,0x5bfe90,168,draft,src/game/game_flow/game_setup/event_message_scene_end.c,False,True,True
+game,MsgSet_LoadMoves,0x5bfe90,168,shared,src/game/game_flow/game_setup/event_message_scene_end.c,False,False,True
 game,Msg_ReleasePlayerModels,0x5bff40,96,shared,src/game/game_flow/messages/message_load.c,False,False,True
 game,Msg_SetCharacterLists,0x5bffa0,120,shared,src/game/game_flow/messages/message_characters.c,False,False,True
 game,Msg_IsCharacterReserved,0x5c0020,144,shared,src/game/game_flow/messages/message_characters.c,False,False,True

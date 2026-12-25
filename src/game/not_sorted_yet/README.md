@@ -89,15 +89,18 @@ Drafts that do not match the game yet: `Char_FindThingInView`.
 | `Char_StepAlwaysOne` | Always answers yes (the entry of a step table that has nothing to check) |
 | `Char_Breathe` | Makes a character breathe: while it is alive and idle, moves its chest bones to the next point of the breathing curve at the breath timer, then advances the ... |
 | `Model_AdjustRootY` | While a character's head bone is higher above its feet than a limit, sets the model root's height offset from how far it is, scaled by the character's size and ... |
+| `Stride_MulF` |  |
+| `Char_GetStrideFrame` | The frame a switch to motion (0x2003, 0x2005, 0x2010, 0x2013) starts on, keeping the stride's phase from the current one; else Char_MapFrameToMotion's |
 | `Task_HideTakenItem` | Each frame, keeps the item in the owner's hand hidden until the time is up or the owner stops taking it (motion 23), then shows it again and ends the task |
 | `Char_MoveCollSphere` | Moves a character's collision sphere with it, from where it was to where it is now, and pushes the character out of any wall it meets |
 | `register_hit_entry` | Adds a request (a, b) for a character to the queue of 32 that the game empties each frame |
+| `Zone_Trigger` |  |
 | `Zone_Contains` | Whether p stands in zone z: inside its outline (Polygon_ContainsPointInt) and between its bottom and up to 200 below its top |
 | `func_005AE8E0` | Sets up the parts of a room item by its id (four ids have their own part numbers) |
 | `Char_StepAlwaysZero` | Always answers no (the entry of a step table that has nothing to do) |
 | `Char_TryZoneOrIdleAction` | Tells whether a player's character started a zone action or an idle action |
 
-Drafts that do not match the game yet: `Npc_WayStand`, `Char_GetStrideFrame`, `Zone_Trigger`.
+Drafts that do not match the game yet: `Npc_WayStand`.
 
 ### [eff_spawn_bone_follow65_f1.c](eff_spawn_bone_follow65_f1.c)
 
@@ -550,6 +553,9 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `update_model_hierarchy` | Updates the skeleton from its root bone under the world matrix m |
 | `walk_model_node_child` | Updates bone and its children and siblings from parent: each with an IK chain on it runs its callback (0x178; compose_model_node_matrix also gets the scale and ... |
 | `func_005A5370` | The chain's middle bone: posed with its first (solve_two_link_model_constraint) |
+| `solve_two_link_model_constraint` | The chain's first bone: aims the two bones at the target (0xAC), bending at the middle by the cosine rule, or straight when it is out of reach; the up vector ... |
+| `Ik_Vec3Add` | (angle goes in f12 wherever it is listed; listed third, callers load it first, as the original does) |
+| `construct_two_link_constraint_frames` | Builds rest basis frames and bone callbacks for a two-bone IK chain |
 | `func_005A5BA0` | The feet on the floor: with any chain on, each leg's chain (0x560, 0x620) aims at its foot and lifts it to the floor under it (0xAA0, 0xAA4), then the skeleton ... |
 | `func_005A5FC0` | Fits two-link constraint frames to the actor's model bones |
 | `clear_active_byte_in_sixteen_interaction_records` | Clears byte 2 of the room's 16 texture animations (0x60 each at 0x4730) |
@@ -571,8 +577,6 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `Effect_SpawnBurst72To75` | Bursts effects from a bone of an enemy (type 1: bone 14 or 20 by its variant, others bone 2): effects 0x72 and 0x73 on the bone, a fading effect 0x74 3 units ... |
 | `spawn_table_counted_directional_type19_effect_burst_candidate` |  |
 | `construct_type1a_effect_copying_parent_matrix_candidate` | Makes a hidden effect of kind 0x1A that starts at o's matrix and follows o, adding effect 0x10 as it goes |
-
-Drafts that do not match the game yet: `solve_two_link_model_constraint`, `construct_two_link_constraint_frames`.
 
 ### [not_sorted_yet_3.c](not_sorted_yet_3.c)
 
@@ -1310,6 +1314,7 @@ Drafts that do not match the game yet: `Job_RunDialPuzzle`.
 | `RoomSound_ClearData` | Clears the room's sound work area: its sound sources, ambient sounds and reverb |
 | `RoomSound_Load` | Takes the room's sound sources, ambient sounds and reverb from the room data |
 | `Plane_IsPointInFront` | Tells whether a point is in front of the plane through q with normal n |
+| `SoundSource_BoxContainsPoint` | Tells whether a point (10 units up) is inside a sound source's box (eight corners, tested face by face) |
 | `func_005445D0` | Gives the sound id for a point: that of the highest-ranked sound source whose box holds the point, else the room's own |
 | `find_linked_interaction_proxy_kind_one_by_id_candidate` | Finds the zone of kind 1 with this id; NULL when there is none |
 | `Shot_ResetPool` | Clears the pool of 64 shots and lists each one as free |
@@ -1325,8 +1330,6 @@ Drafts that do not match the game yet: `Job_RunDialPuzzle`.
 | `reset_model_slot_bindings_styles_and_sixteen_interaction_records_candidate` | Resets the room data's model slots, their styles and sixteen records for a new room, and clears the forced camera |
 | `SoundSlot_ResetPool` | Clears the pool of 64 sound slots and lists each one as free |
 | `attach_contact_descriptor_from_three_banks_to_owner_packet` | Starts sound id from one of three sound tables (0, 1 or 2) for an owner, in a free sound slot |
-
-Drafts that do not match the game yet: `SoundSource_BoxContainsPoint`.
 
 ### [trigger_zone_item_checks.c](trigger_zone_item_checks.c)
 

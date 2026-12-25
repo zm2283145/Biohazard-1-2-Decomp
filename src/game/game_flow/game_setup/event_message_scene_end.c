@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b52-030722 -O4,s -str readonly
 /* BOTH GAMES | game > game flow > game setup > event_message_scene_end.c */
 /* File 1's staging of a message's characters, the players' acknowledgement of a message and the end of a played
    message. */
@@ -52,8 +53,7 @@ typedef struct {
     s32 extra[16];
 } ListOut;
 
-extern struct { ListEntry *list; u8 pad[0x1C]; } D_360E8C[];
-extern u8 D_360110[];
+extern ListEntry *D_00360E80[16][8];
 
 /* A scene actor's record: its slot in the roster table and the actor behind it. */
 typedef struct {
@@ -117,22 +117,17 @@ void MsgPlay_End(void) {
     Backdrop_Init(0);
 }
 
-#ifdef NON_MATCHING
-/* 20 of 42 words differ, registers and address order only: the original keeps the entry pointer in $t2 and reuses
-   the slot offset for the output base */
-
-#ifdef VERSION_F1
 /* Copies up to 15 (value, extra) entries of a character's list into the message set of the same slot and counts
    them.
-   File 1 only. */
+   Both games. */
 void MsgSet_LoadMoves(s32 slot) {
+    ListEntry *e;
     s32 i;
     s32 *cnt;
     ListOut *out;
-    ListEntry *e;
 
-    e = D_360E8C[slot].list;
-    *(s32 *)(D_360110 + slot * 0x8C) = 0;
+    e = D_00360E80[slot][3];
+    gMsgWork.sets[slot].n = 0;
     if (e->id != 0xFFFF) {
         out = (ListOut *)((u8 *)&gMsgWork + slot * 0x8C);
         cnt = &out->count;
@@ -140,14 +135,12 @@ void MsgSet_LoadMoves(s32 slot) {
             if (e->id == 0xFFFF) {
                 break;
             }
-            *cnt = *cnt + 1;
+            (*cnt)++;
             out->value[i] = e->value;
             out->extra[i] = e->extra;
         }
     }
 }
-#endif
-#endif
 
 /* Fills a scene actor from the roster entry whose character matches (copying the whole actor but keeping its kind),
    or sets it up fresh when none does, and starts it in action 6; an entry taken over from a roster slot of owner 1
