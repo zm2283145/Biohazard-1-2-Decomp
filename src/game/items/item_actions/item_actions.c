@@ -804,3 +804,371 @@ s32 pickup_confirmation_ui_service(DrawObjFull *o, s32 blocked) {
     return 0;
 }
 #endif
+
+#include "vu0.h"
+
+typedef struct { s16 v[4]; } ThrowAngles;
+typedef struct { f32 speed; f32 height[3]; ThrowAngles ang; } ThrowShotDef;
+typedef struct { u8 pad0[0x200]; f32 pos[3]; } HeldThrowObj;
+typedef struct { HeldThrowObj *obj; u8 pad4[0x3C - 4]; } HeldThrowSlot;
+
+extern DrawObjFull gPlayers[];
+extern u8 VER_LABEL(D_006E5948, D_00726F98)[][0x44];
+extern ThrowShotDef VER_LABEL(D_006E6A90, D_007282B0)[];
+extern HeldThrowSlot D_003967EC[];
+extern f32 VER_LABEL(D_00239D30, D_002491B4);
+extern u8 D_00389695[];
+extern s32 D_00389664[];
+
+s8 VER_LABEL(func_00581A00, apply_owned_resource_quantity_policy)(u8 slot, void *user);
+void *recreate_resource_instance(u8 slot);
+void Char_PlaceHandItem(DrawObjFull *o, u8 item, s32 bone);
+void func_00636CB0(DrawObjFull *o, u8 item, s32 bone);
+s8 VER_LABEL(use_resource_instance, use_up_item_charge)(u8 slot, void *pos, void *ang);
+void Shot_Fire(DrawObjFull *o, void *m, f32 *pos, u8 item);
+void request_actor_sound_or_class1_remap(DrawObjFull *o, s32 se);
+void request_class0_actor_sound(DrawObjFull *o, s32 se);
+void Char_TidyItems(DrawObjFull *o);
+
+#ifdef VERSION_F1
+#define THROW_AIM_PITCH(o) ((o)->aimPitchAdd + (o)->aimPitch)
+#else
+#define THROW_AIM_PITCH(o) ((o)->aimPitch)
+#endif
+#define THROW_DEF_BY_KIND(k) (VER_LABEL(D_006E6A90, D_007282B0)[VER_LABEL(D_006E5948, D_00726F98)[k][1]])
+
+static inline f32 IdF32(f32 v) {
+    return v;
+}
+
+s32 VER_LABEL(consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate, func_005C9740)(DrawObjFull *o, u8 mode) {
+    ThrowAngles ang;
+    union { Vec3 v; f32 a[3]; struct { f32 x0, y1, z0; }; } pos;
+    u8 *hand;
+
+    pos.v = *(Vec3 *)((u8 *)o + 0xA8);
+    hand = &o->handItem;
+    if (o->type != 1) {
+        switch (mode) {
+        case 0:
+            if (o->kind != gGame.playerNo) {
+                return -1;
+            }
+            break;
+        case 1:
+            if (o->kind == gGame.playerNo) {
+                return -1;
+            }
+            break;
+        }
+    }
+    if (gRoomItems[*hand].active == 0 || gRoomItems[*hand].count <= 0) {
+        Char_TakeOutItem(o, *hand);
+        *hand = 0;
+        o->weaponKind = Char_GetHeldWeaponKind(o);
+        Char_TidyItems(o);
+        return 0;
+    }
+    if (mode == 1 && o->room != gPlayers[gGame.playerNo].room) {
+        switch (VER_LABEL(func_00581A00, apply_owned_resource_quantity_policy)(*hand, o)) {
+        case 0:
+            goto done1;
+        case 1:
+        case 3:
+            *hand = 0;
+            o->weaponKind = Char_GetHeldWeaponKind(o);
+            break;
+        case 2:
+            Char_TakeOutItem(o, *hand);
+            *hand = 0;
+            o->weaponKind = Char_GetHeldWeaponKind(o);
+            Char_TidyItems(o);
+            break;
+        }
+    done1:
+        return 1;
+    }
+    if (flAbs(THROW_AIM_PITCH(o)) <= 0xAAB) {
+        o->unkBCA[3] = 1;
+    } else if (THROW_AIM_PITCH(o) > 0) {
+        o->unkBCA[3] = 0;
+    } else {
+        o->unkBCA[3] = 2;
+    }
+    ang = THROW_DEF_BY_KIND((u16)o->weaponKind).ang;
+    pos.a[0] *= THROW_DEF_BY_KIND((u16)o->weaponKind).speed;
+    pos.a[1] *= THROW_DEF_BY_KIND((u16)o->weaponKind).speed;
+    pos.a[2] *= THROW_DEF_BY_KIND((u16)o->weaponKind).speed;
+    pos.y1 = THROW_DEF_BY_KIND((u16)o->weaponKind).height[o->unkBCA[3]];
+    if (D_003967EC[o->handItem].obj != NULL) {
+        f32 off[3] = {0.0f, 0.0f, 0.0f};
+        if ((u8)o->motionGroup == 0) {
+            off[0] = 20.0f;
+        } else {
+            off[0] = 10.0f;
+        }
+        flvecRotY(off, VER_LABEL(D_00239D30, D_002491B4) * (s32)(u16)o->rot[1] / 65536.0f);
+        D_003967EC[o->handItem].obj->pos[0] += off[0];
+        D_003967EC[o->handItem].obj->pos[1] = IdF32(off[1]) + D_003967EC[o->handItem].obj->pos[1];
+        D_003967EC[o->handItem].obj->pos[2] = IdF32(off[2]) + D_003967EC[o->handItem].obj->pos[2];
+    }
+    switch (VER_LABEL(use_resource_instance, use_up_item_charge)(*hand, &pos, &ang)) {
+    case 0:
+        break;
+    case 1:
+        Shot_Fire(o, (u8 *)o + 0x50, pos.a, *hand);
+        request_actor_sound_or_class1_remap(o, 0);
+        Char_TakeOutItem(o, *hand);
+        *hand = 0;
+        o->weaponKind = Char_GetHeldWeaponKind(o);
+        Char_TidyItems(o);
+        break;
+    case 2:
+        Shot_Fire(o, (u8 *)o + 0x50, pos.a, *hand);
+        request_actor_sound_or_class1_remap(o, 0);
+#ifdef VERSION_F2
+        o->useItem = *hand;
+#endif
+        *hand = 0;
+        o->weaponKind = Char_GetHeldWeaponKind(o);
+        break;
+    }
+    if (mode == 1) {
+        return 0;
+    }
+    if (is_locally_controlled_actor(o) == 1) {
+        D_00389695[0] = 1;
+        D_00389664[0]++;
+    }
+    o->itemEvents |= 0x200;
+    return 0;
+}
+
+s32 consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate(DrawObjFull *o, u8 mode) {
+    ThrowAngles ang;
+    union { Vec3 v; f32 a[3]; struct { f32 x0, y1, z0; }; } pos;
+    u8 slot;
+
+    pos.v = *(Vec3 *)((u8 *)o + 0xA8);
+    slot = Char_FindItemSlot(o, 0x198);
+    if (slot == 0) {
+        return 0;
+    }
+    if (o->type != 1) {
+        switch (mode) {
+        case 0:
+            if (o->kind != gGame.playerNo) {
+                return -1;
+            }
+            break;
+        case 1:
+            if (o->kind == gGame.playerNo) {
+                return -1;
+            }
+            break;
+        }
+    }
+    if (gRoomItems[slot].active == 0 || gRoomItems[slot].count <= 0) {
+        Char_TakeOutItem(o, slot);
+        Char_TidyItems(o);
+        return 0;
+    }
+    if (mode == 1 && o->room != gPlayers[gGame.playerNo].room) {
+        switch (VER_LABEL(func_00581A00, apply_owned_resource_quantity_policy)(slot, o)) {
+        case 0:
+        case 1:
+            break;
+        case 3:
+            goto done1;
+        case 2:
+            Char_TakeOutItem(o, slot);
+            Char_TidyItems(o);
+            break;
+        }
+    done1:
+        return 1;
+    }
+    recreate_resource_instance(slot);
+    if (o->visible != 0) {
+        VER_LABEL(Char_PlaceHandItem, func_00636CB0)(o, slot, 0xF);
+    }
+    if (D_003967EC[slot].obj != NULL) {
+        D_003967EC[slot].obj->pos[1] += 10.0f;
+    }
+    if (flAbs(THROW_AIM_PITCH(o)) <= 0xAAB) {
+        o->unkBCA[3] = 1;
+    } else if (THROW_AIM_PITCH(o) > 0) {
+        o->unkBCA[3] = 0;
+    } else {
+        o->unkBCA[3] = 2;
+    }
+    ang = THROW_DEF_BY_KIND((s8)func_00584800(slot)).ang;
+    pos.a[0] *= THROW_DEF_BY_KIND((s8)func_00584800(slot)).speed;
+    pos.a[1] *= THROW_DEF_BY_KIND((s8)func_00584800(slot)).speed;
+    pos.a[2] *= THROW_DEF_BY_KIND((s8)func_00584800(slot)).speed;
+    pos.y1 = THROW_DEF_BY_KIND((s8)func_00584800(slot)).height[o->unkBCA[3]];
+    switch (VER_LABEL(use_resource_instance, use_up_item_charge)(slot, &pos, &ang)) {
+    case 0:
+        break;
+    case 1:
+        Shot_Fire(o, (u8 *)o + 0x50, pos.a, slot);
+        request_class0_actor_sound(o, 0x10);
+        Char_TakeOutItem(o, slot);
+        Char_TidyItems(o);
+        break;
+    case 2:
+        Shot_Fire(o, (u8 *)o + 0x50, pos.a, slot);
+        request_class0_actor_sound(o, 0x10);
+        break;
+    }
+    if (mode == 1) {
+        return 0;
+    }
+    if (is_locally_controlled_actor(o) == 1) {
+        D_00389695[0] = 1;
+        D_00389664[0]++;
+    }
+    o->itemEvents |= 0x400;
+    return 0;
+}
+
+#ifdef VERSION_F1
+void request_bank_zero_sound_event_three(void);
+void request_bank_zero_sound_event_zero(void);
+s16 Item_GetCombineKind(u8 a, u8 b);
+s8 Item_Combine(u8 a, u8 b);
+u8 classify_ordered_resource_pair_deferred_action_and_reorder_id_bytes_candidate(DrawObjFull *o, u8 *first, u8 *second);
+void mark_own_items_changed(DrawObjFull *o);
+
+s32 handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate(DrawObjFull *o, u8 *m) {
+    s32 defer;
+    s32 kind;
+
+    switch (D_00389740[5]) {
+    case 0:
+        if (o->ctrl.pressed & 0x20) {
+            if (o->status & 0x80) {
+                request_bank_zero_sound_event_three();
+                return 1;
+            }
+            if (D_00389740[2] < 4) {
+                kind = Item_GetCombineKind(m[0], o->items[D_00389740[2]]);
+                if (kind == 0) {
+                    request_bank_zero_sound_event_three();
+                    return 1;
+                }
+            } else {
+                if (o->character >= 6) {
+                    return 1;
+                }
+                kind = (s16)(Item_GetCombineKind(m[0], o->extraItems[0]) & 0xFF);
+                if (kind == 0) {
+                    request_bank_zero_sound_event_three();
+                    return 1;
+                }
+            }
+            o->loadItem = m[0];
+            if (D_00389740[2] < 4) {
+                o->loadWith = o->items[D_00389740[2]];
+            } else {
+                o->loadWith = o->extraItems[0];
+            }
+            defer = classify_ordered_resource_pair_deferred_action_and_reorder_id_bytes_candidate(o, &o->loadItem, &o->loadWith);
+            switch ((s16)kind) {
+            case 7:
+            case 8:
+            case 0x16:
+            case 0x17:
+                defer = 0;
+                break;
+            }
+            if ((u8)defer == 0xFF) {
+                request_bank_zero_sound_event_three();
+                return 1;
+            }
+            if (defer != 0) {
+                o->useItem = o->loadItem;
+                o->motionKind = 0x1C;
+                o->act[0] = 1;
+                o->act[1] = 0x40;
+                o->act[2] = 0;
+                o->act[3] = 0;
+                Char_SaveStart(o);
+                o->act[3] = defer;
+                serialize_actor_state_message_candidate(o, 1);
+                D_00389740[5] = 1;
+                o->ctrl.pressed &= ~0x20;
+                request_bank_zero_sound_event_zero();
+                return 0;
+            }
+            if ((s16)kind != 0x17 && (s16)kind != 0x16) {
+                if (o->loadItem == o->handItem || o->loadWith == o->handItem) {
+                    ItemSlot_PutAway(o->handItem);
+                    o->handItem = 0;
+                    o->weaponKind = 0;
+                }
+            }
+            o->itemA = m[0];
+            if (D_00389740[2] < 4) {
+                o->itemB = o->items[D_00389740[2]];
+            } else {
+                o->itemB = o->extraItems[0];
+            }
+            switch (Item_Combine(m[0], (D_00389740[2] < 4) ? o->items[D_00389740[2]] : o->extraItems[0])) {
+            case 0:
+                request_bank_zero_sound_event_three();
+                break;
+            case 1:
+                play_bank_sound_default(5, 0);
+                mark_own_items_changed(o);
+                request_bank_zero_sound_event_zero();
+                break;
+            case 2:
+                play_bank_sound_default(5, 0);
+                if (m[0] == o->handItem) {
+                    ItemSlot_PutAway(m[0]);
+                    o->handItem = 0;
+                    o->weaponKind = 0;
+                }
+                m[0] = 0;
+                Char_TidyItems(o);
+                mark_own_items_changed(o);
+                request_bank_zero_sound_event_zero();
+                break;
+            case 3:
+                play_bank_sound_default(5, 0);
+                if (D_00389740[2] < 4) {
+                    if (o->items[D_00389740[2]] == o->handItem) {
+                        ItemSlot_PutAway(o->handItem);
+                        o->handItem = 0;
+                        o->weaponKind = 0;
+                    }
+                    o->items[D_00389740[2]] = 0;
+                } else {
+                    if (o->extraItems[0] == o->handItem) {
+                        ItemSlot_PutAway(o->handItem);
+                        o->handItem = 0;
+                        o->weaponKind = 0;
+                    }
+                    o->extraItems[0] = 0;
+                }
+                Char_TidyItems(o);
+                mark_own_items_changed(o);
+                request_bank_zero_sound_event_zero();
+                break;
+            }
+        }
+        break;
+    case 1:
+        switch (o->motionKind) {
+        case 0x17:
+        case 0x1C:
+            break;
+        default:
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+#endif

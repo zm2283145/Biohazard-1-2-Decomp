@@ -604,7 +604,7 @@ game	00575730	50	integrate_slider_velocity	C
 game	00575800	33	apply_x_displacement_to_bound_pose_and_linked_entity_candidate	C	
 game	00575890	20	SlidingModel_FinishCycle	C	5403E0
 game	005758E0	40	Enemy_StartKind34Action	C	60EF30 576690
-game	00575980	229	push_shape_contacts_outside_sliding_model_xz_rectangle_candidate	left	575D20
+game	00575980	229	push_shape_contacts_outside_sliding_model_xz_rectangle_candidate	C	575D20
 game	00575D20	70	average_joint_points	C	
 game	00575E40	475	select_interaction_response_code_from_actor_policy_and_contact_candidate	left	5765B0 603640
 game	005765B0	55	test_and_apply_related_actor_interaction_admission_candidate	C	603640
@@ -810,7 +810,7 @@ game	00583EA0	28	ItemSlot_TestFlags	C
 game	00583F10	59	consume_matching_primary_inventory	C	583DD0 585370 584000
 game	00584000	34	ItemSlot_UseOne	C	5C1430 5C15E0 5815C0
 game	00584090	46	consume_or_transform_matching_primary_inventory_content_candidate	C	584150 585370
-game	00584150	83	consume_or_transform_resource_by_template_flags_candidate	left	583DD0 5C1430 5C15E0 5815C0 584740 584910
+game	00584150	83	consume_or_transform_resource_by_template_flags_candidate	C	583DD0 5C1430 5C15E0 5815C0 584740 584910
 game	005842A0	68	destroy_first_matching_inventory_content	C	585370 5843B0
 game	005843B0	33	remove_compact_and_destroy_actor_resource_candidate	C	5C1430 5C15E0 5815C0
 game	00584440	47	transform_resource_to_template_half	C	583DD0 584740
@@ -844,7 +844,7 @@ game	00585C20	96	remove_resource_id_and_regroup_auxiliary_list_candidate	C	583DD
 game	00585DA0	84	regroup_active_auxiliary_resource_list_and_return_count_candidate	C	583DD0
 game	00585EF0	109	tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate	C	584440 585370
 game	005860B0	75	record_local_owner_resource_effect_event_candidate	C	
-game	005861E0	152	record_local_actor_resource_recipe	left	
+game	005861E0	152	record_local_actor_resource_recipe	C	
 game	00586440	33	dispatch_guest_callback_category	C	
 game	005864D0	241	tick_four_decimal_digit_code_menu	C	589C20 540CC0 58EB70 574ED0 586E40 574C10 574F30 574C00 574D30 586C80 586C20 5403E0 5400E0 588E30
 game	005868A0	223	tick_four_alphanumeric_code_menu	C	589C20 540CC0 58EB70 574ED0 586E40 574C10 574F30 574C00 574D30 586C80 586C20 5403E0 5400E0 588E30
@@ -1501,10 +1501,10 @@ game	005C2250	31	build_selected_resource_eight_byte	C	583E30
 game	005C22D0	39	dispatch_selected_inventory_command	C	64C620
 game	005C2370	2	func_005C2370	C	
 game	005C2380	59	start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate	C	5C0F30 5C11E0 635920 64C620
-game	005C2470	196	handle_selected_resource_self_or_near_actor_use_with_slot_cleanup_candidate	left	583EA0 5C0F30 635920 64C620 634F10 5C1270 5C15E0 582220 5C0E20 619760 5C4260
+game	005C2470	196	handle_selected_resource_self_or_near_actor_use_with_slot_cleanup_candidate	C	583EA0 5C0F30 635920 64C620 634F10 5C1270 5C15E0 582220 5C0E20 619760 5C4260
 game	005C2780	111	sequence_selected_resource_pre_action_then_actor_substate_three_e_candidate	C	5C0F30 5561A0 635920 64C620
 game	005C2940	513	classify_ordered_resource_pair_deferred_action_and_reorder_id_bytes_candidate	C	583E30 583EA0 5C0F30 584800
-game	005C3150	281	handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate	left	583880 5C2940 635920 64C620 581560 5823A0 6B99B0 5C15E0
+game	005C3150	281	handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate	C	583880 5C2940 635920 64C620 581560 5823A0 6B99B0 5C15E0
 game	005C35C0	19	func_005C35C0	C	6AEF10 6B98C0
 game	005C3610	187	sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate	C	5C0F30 581560 635920 64C620 64E360 5810E0 61AE30 5C4EE0
 game	005C3900	19	guard_mode_seven	C	5C0F30 5C2470
@@ -1514,13 +1514,13 @@ game	005C3C70	329	pickup_confirmation_ui_service	C	6AE420 6AC490 6AE410 6AE930 5
 game	005C41A0	48	func_005C41A0	C	6AC490 6AE930
 game	005C4260	3	clear_gameplay_ui_owner_gate_and_close_candidate	C	6AE930
 game	005C4270	98	Char_UseItem	C	583140 5C1430 5C15E0
-game	005C4400	204	apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate	left	582F40 5C1C50 581320 581230 5C1A60 5C15E0 585C20 585DA0 5C1430 5C5E20 6ACD70
+game	005C4400	204	apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate	C	582F40 5C1C50 581320 581230 5C1A60 5C15E0 585C20 585DA0 5C1430 5C5E20 6ACD70
 game	005C4730	113	exchange_world_resource_with_actor_owned_resource_and_journal_candidate	C	581560 5816C0 5C1430 5810E0 6ACD70 64E360
 game	005C4900	127	assign_resource_owner_then_remove_previous_owner_references_candidate	C	581230 585C20 585DA0 5C1430 5C15E0 6ACD70 5C5E20
 game	005C4B00	248	swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate	C	581560 5818B0 5810E0 5810A0 585DA0 5C15E0 6ACD70 64E360
 game	005C4EE0	49	remove_item_object_for_actor	C	581320
-game	005C4FB0	363	consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate	left	5C13D0 5C1240 5C15E0 581A00 583550 5521B0
-game	005C5560	329	consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate	left	5C14C0 5C13D0 5C15E0 581A00 5814A0 6313A0 584800 583550 5521B0
+game	005C4FB0	363	consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate	C	5C13D0 5C1240 5C15E0 581A00 583550 5521B0
+game	005C5560	329	consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate	C	5C14C0 5C13D0 5C15E0 581A00 5814A0 6313A0 584800 583550 5521B0
 game	005C5A90	92	Char_DropHeldItems	C	581560 5859B0
 game	005C5C00	67	remove_bank_item	C	585C20 585DA0
 game	005C5D10	67	remap_item_content	C	583720 581560
@@ -3641,7 +3641,7 @@ game	00681820	473	interpolate_cutscene_light_position_colors_radius_and_mirror_k
 game	00681F90	14	sample_position_sector	C	5E5B80 680EF0
 game	00681FD0	46	publish_global_light_parameter_blocks	C	681340
 game	00682090	103	Weapon_SelectMotionSet	C	
-game	00682230	281	tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate	left	562F10 6826A0
+game	00682230	281	tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate	C	562F10 6826A0
 game	006826A0	42	evaluate_float_time_pairs_linear_and_mark_end_candidate	C	
 game	00682750	41	func_00682750	C	
 game	00682800	2	Overlay_EmptyStub	C	

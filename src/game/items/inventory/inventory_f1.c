@@ -129,12 +129,10 @@ void remove_actor_inventory_reference_and_detach_selected_instances_candidate(vo
 /* Uses up one of the item in the slot, or turns the item into the one its type names.
    File 1 only. */
 s32 consume_or_transform_resource_by_template_flags_candidate(void *o, s32 slot);
-#ifdef NON_MATCHING   /* the result flag lands in s0 and the slot pointer in s1 (swapped), and the two early returns of 0 are laid out differently (about 41 of 83 words differ) */
 s32 consume_or_transform_resource_by_template_flags_candidate(void *o, s32 slot) {
+    s32 result = 0;
     ItemSlot *item;
-    s32 result;
 
-    result = 0;
     if (o == 0) {
         return 0;
     }
@@ -147,25 +145,21 @@ s32 consume_or_transform_resource_by_template_flags_candidate(void *o, s32 slot)
     }
     if (ItemSlot_TypeInfo(item)->flags & 0x40000) {
         item->count = item->count - 1;
-        result = 1;
         if (item->count <= 0) {
             remove_actor_inventory_reference_and_detach_selected_instances_candidate(o, (u8)slot);
             Char_TidyItems(o);
             ItemSlot_UseUp((u8)slot);
-            result = 1;
         }
-        return result;
+        result = 1;
     } else if (ItemSlot_TypeInfo(item)->flags & 0x80000) {
         ItemSlot_SetItem(item, ItemSlot_TypeInfo(item)->becomes);
-        result = 1;
         if (item->itemId == 0x3717) {
             item->count = ItemSlot_GetFullCount((u8)slot);
-            result = 1;
         }
+        result = 1;
     }
     return result;
 }
-#endif
 
 s16 Item_FindCombine(ItemSlot *a, ItemSlot *b, void *out);
 s8 swap_positive_resource_quantity(ItemSlot *a, ItemSlot *b);

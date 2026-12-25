@@ -1,5 +1,5 @@
 {
-  "inputs": "18f3045a44d5fe5a40ff518959f454b6f59db6754ff799427d12d875296dfb34",
+  "inputs": "e9e5da0cfc5ee11f94c9b73b2ad840aa79fdda7f63b74ba00d0d351e8fec9800",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "6ca25b3adfe2229c365445b7b6310e271dc7f6ea2f391255ad97bf3e0da8fc55",
-    "objects": "7215640556c0152ffbdcf00b42e996bf4214f03de50eefa342683699390a8479",
+    "audit": "d97c57228659eae0879fd83ae876f06c4e78c0ae10f822f23331417b4e035a25",
+    "objects": "8dfc1bf2c679ad4e0a2b97211b726bcc850b35a214453b2ba3b0bb7052de23fb",
     "functions": "d7af5009639a834bda9308128ebed41513bac869ed2931cafa9bbd1a9703553c",
-    "report": "1f9090bf38f6da69ea9067fd8f1e4803f1b959fcaf01522fe449c101247b08b2",
+    "report": "cbb3a40d22e28e4fc0fe53e8265a332418fddff9484f2bb7c0fff0ea37e86711",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -119,6 +119,11 @@
         "name": "dispatch_routed_resource_operation",
         "address": 7292656,
         "size": 24
+      },
+      {
+        "name": "record_local_actor_resource_recipe",
+        "address": 7292688,
+        "size": 32
       },
       {
         "name": "tick_four_decimal_digit_code_menu",
@@ -741,10 +746,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "51e386f26504e6f55b0a4ee931cf93954764b9d3ede466a63b098fddda4fef38",
-    "objects": "8d7c9b8bbb8c487f78543cde73cf32770861deeec8fa77a7b0ce7d4ab5c33542",
+    "audit": "59187cd6c0cd22c7f7f3e78a4826250d079283a5d84e8d55a569bc1c76e6e0b3",
+    "objects": "031005178fa143a2c40818aee8e87b0a7116b69961c9b1184aadfdda9d85b1ce",
     "functions": "2a731f1b88128523d744fd943b06b59e2e3017075513982b9830a5f0054f92bc",
-    "report": "4bfc8b273ec7025e1b2bf4b5ae27e50832c8557e7e35fe306b99506dc37df25c",
+    "report": "c38cfd54d2d926e2bdf5a208bda0d683e609841619aeba141cbc78c9886764e0",
     "tables": [
       {
         "name": "Job_RunCountdownPuzzle",

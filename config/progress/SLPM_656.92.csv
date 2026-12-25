@@ -7421,7 +7421,7 @@ game,build_selected_resource_eight_byte,0x5c6bb0,124,shared,src/game/items/item_
 game,dispatch_selected_inventory_command,0x5c6c30,156,shared,src/game/items/item_actions/item_actions.c,False,False,True
 game,func_005C6CD0,0x5c6cd0,8,version,src/game/items/item_actions/item_actions_f2.c,False,False,True
 game,start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate,0x5c6ce0,236,shared,src/game/items/item_actions/item_actions_4.c,False,False,True
-game,func_005C6DD0,0x5c6dd0,844,original,,False,False,True
+game,func_005C6DD0,0x5c6dd0,844,shared,src/game/items/item_actions/item_actions_4.c,False,False,True
 game,func_005C7120,0x5c7120,408,shared,src/game/items/item_actions/item_actions_6.c,False,False,True
 game,func_005C72C0,0x5c72c0,1776,original,,False,False,True
 game,func_005C79B0,0x5c79b0,1316,original,,False,False,True
@@ -7434,13 +7434,13 @@ game,pickup_confirmation_ui_service,0x5c8600,1012,original,,False,False,True
 game,func_005C8A00,0x5c8a00,12,version,src/game/items/item_actions/item_actions_f2.c,False,False,True
 game,clear_gameplay_ui_owner_gate_and_close_candidate,0x5c8a10,12,shared,src/game/items/item_actions/item_actions_3.c,False,False,True
 game,Char_UseItem,0x5c8a20,392,shared,src/game/items/item_actions/item_actions_3.c,False,False,True
-game,apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate,0x5c8bb0,784,draft,src/game/items/item_actions/item_actions_5.c,False,True,True
+game,apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate,0x5c8bb0,784,shared,src/game/items/item_actions/item_actions_5.c,False,False,True
 game,exchange_world_resource_with_actor_owned_resource_and_journal_candidate,0x5c8ec0,452,shared,src/game/items/item_actions/item_actions.c,False,False,True
 game,assign_resource_owner_then_remove_previous_owner_references_candidate,0x5c9090,492,shared,src/game/items/item_actions/item_actions_7.c,False,False,True
 game,swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate,0x5c9280,996,shared,src/game/items/item_actions/item_actions_7.c,False,False,True
 game,remove_item_object_for_actor,0x5c9670,196,version,src/game/items/item_actions/item_actions_f2.c,True,False,True
-game,func_005C9740,0x5c9740,1436,original,,False,False,True
-game,consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate,0x5c9ce0,1292,original,,False,False,True
+game,func_005C9740,0x5c9740,1436,shared,src/game/items/item_actions/item_actions.c,False,False,True
+game,consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate,0x5c9ce0,1292,shared,src/game/items/item_actions/item_actions.c,False,False,True
 game,Char_DropHeldItems,0x5ca1f0,460,shared,src/game/items/item_actions/item_actions_3.c,False,False,True
 game,remove_bank_item,0x5ca3c0,268,version,src/game/items/item_actions/item_actions_f2.c,True,False,True
 game,remap_item_content,0x5ca4d0,308,version,src/game/items/item_actions/item_actions_f2.c,False,False,True

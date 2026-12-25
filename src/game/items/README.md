@@ -10,8 +10,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [inventory/](inventory) | Carried items: picking up, swapping, using up, sending to other players | 124 |
-| [item_actions/](item_actions) | Giving, taking and swapping items between characters and the room | 49 |
+| [inventory/](inventory) | Carried items: picking up, swapping, using up, sending to other players | 126 |
+| [item_actions/](item_actions) | Giving, taking and swapping items between characters and the room | 56 |
 | [room_items/](room_items) | Items lying in the room: setting them up, placing and drawing them | 52 |
 
 ## Files here
@@ -51,9 +51,8 @@ Drafts that do not match the game yet: `func_0061FFC0`.
 
 | Function | What it does |
 |---|---|
+| `tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate` |  |
 | `func_00682750` | Loads weapon w's data for player kind (when it holds something) |
-
-Drafts that do not match the game yet: `tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate`.
 
 ### [items_3.c](items_3.c)
 

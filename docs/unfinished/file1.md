@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-127 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+118 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -63,21 +63,6 @@ Starting a game, changing rooms, event flags, record points, the results.
 | `Msg_ReserveCharacters` | `game` 005C00E0 | 308 | [draft](../../src/game/game_flow/messages/message_actors_f1.c#L48) | When a message starts: reserves and sets up the characters its entries ask for (by id, or from the listed players) and tells the game which ids are taken |
 | `func_005BF950` | `game` 005BF950 | 336 | [event_messages.c](../../src/game/game_flow/game_setup/event_messages.c) | Called by Msg\_LoadResources. Calls Msg\_ReserveCharacters, Msg\_ReleasePlayerModels, publish\_actor\_category\_model\_variant\_and\_pose\_dirty\_bytes |
 
-## Game: items
-
-Items in the room and in the inventory.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `consume_or_transform_resource_by_template_flags_candidate` | `game` 00584150 | 83 | [draft](../../src/game/items/inventory/inventory_f1.c#L133) | Its name says: consume or transform resource by template flags |
-| `record_local_actor_resource_recipe` | `game` 005861E0 | 152 | [draft](../../src/game/items/inventory/inventory_3.c#L673) | After combining (kind, giving item arg), the file notes it unlocks for o's character (Log\_EventRecordWithValues): character 3's (kinds 15/16) and 4's (17-19), anyone's 0x19 |
-| `handle_selected_resource_self_or_near_actor_use_with_slot_cleanup_candidate` | `game` 005C2470 | 196 | [item_actions_4.c](../../src/game/items/item_actions/item_actions_4.c) | Its name says: handle selected resource self or near actor use with slot cleanup |
-| `apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate` | `game` 005C4400 | 204 | [draft](../../src/game/items/item_actions/item_actions_5.c#L161) | Combines the room item `item` with the carried item `held`. `mode` 0 is our own character's request and 1 another player's |
-| `handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate` | `game` 005C3150 | 281 | [item_pair_action_f1.c](../../src/game/items/inventory/item_pair_action_f1.c) | Its name says: handle selected resource pair immediate recipe or deferred action and cleanup |
-| `tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate` | `game` 00682230 | 281 | [draft](../../src/game/items/items_2.c#L31) | Its name says: tick owned weapon instance six parts six wmd channels and matrices |
-| `consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate` | `game` 005C5560 | 329 | [item_actions.c](../../src/game/items/item_actions/item_actions.c) | Its name says: consume actor content one nine eight with parameterized instance paths |
-| `consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate` | `game` 005C4FB0 | 363 | [item_actions.c](../../src/game/items/item_actions/item_actions.c) | Its name says: consume current actor resource with cross room and parameterized instance paths |
-
 ## Game: not sorted yet
 
 Code whose place nobody has worked out yet.
@@ -99,7 +84,6 @@ Code whose place nobody has worked out yet.
 | `Enemy_RunKnockbacks` | `game` 00577870 | 212 | [draft](../../src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c#L195) | Runs an enemy's two knockbacks (a push that fades out), with their strengths in defs |
 | `func_00590D90` | `game` 00590D90 | 216 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Calls Zone\_Alloc, create\_type84\_proxy, create\_inactive\_type85\_proxy |
 | `RoomCamera_UpdateOverride` | `game` 0058E420 | 228 | [draft](../../src/game/not_sorted_yet/effects_pools_and_room_camera.c#L678) | Once a frame, runs the room camera's special views: following a character who uses an item (kind 1) or goes through a door (kind 2), a timed forced camera (kinds 3 and 4) and a camera task with four ... |
-| `push_shape_contacts_outside_sliding_model_xz_rectangle_candidate` | `game` 00575980 | 229 | [item_use_and_interaction_jobs.c](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c) | Its name says: push shape contacts outside sliding model xz rectangle |
 | `solve_two_link_model_constraint` | `game` 005A5380 | 239 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_2.c#L1608) | The chain's first bone: aims the two bones at the target (0xAC), bending at the middle by the cosine rule, or straight when it is out of reach; the up vector by mode (0 none, 1 in the parent's frame, ... |
 | `create_type84_proxy` | `game` 00595710 | 243 | [draft](../../src/game/not_sorted_yet/trigger_zones.c#L400) | For a door zone (kind 0), makes a zone of kind 0x84: the same box in the door model's frame, with its two corners nearest the model's plane pushed half its depth out and the other two four depths in |
 | `apply_ordered_action_two_control_resource_target_and_repeat_timing_policy` | `game` 00555210 | 256 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_51.c#L358) | The standing ready-weapon action of a player: takes the weapon out, starts the aim, the fire or the reload from the buttons, and counts down the repeat delay |

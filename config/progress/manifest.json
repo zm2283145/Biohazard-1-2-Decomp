@@ -1,5 +1,5 @@
 {
-  "inputs": "18f3045a44d5fe5a40ff518959f454b6f59db6754ff799427d12d875296dfb34",
+  "inputs": "e9e5da0cfc5ee11f94c9b73b2ad840aa79fdda7f63b74ba00d0d351e8fec9800",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "5439800ec34e66658a6a103eb260e31bbdab44a97ce7319fedb2adab4cd7e4b3",
-    "audit": "4123e70544c20967634483491a9d4da9a9743698fbde7b2fc9e5acf0abed2910",
+    "report": "a7a40e9ad9a137c23a1cd32d9ea4ab32b3c77c70be7b2dda9f6873dfaf043031",
+    "audit": "2a981c1168863a138052cf55adeafb5b075bb9b4719f07d150834ae1e61c7951",
     "tables": {
       "main": [
         {
@@ -46113,8 +46113,7 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "record_local_actor_resource_recipe",
           "address": 7379936,
           "size": 32
         },
@@ -81612,8 +81611,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "b9ef2e53639ce3e54a24210cd8bfe84d02e8dcbe7c90a9e898a7f7526ba7c2dd",
-    "audit": "0f82a929ec6b3c1a4efb4cfc57bec9cbf4d0896be3ef6d9faa767872f8537068",
+    "report": "7bd1f88461371ee4a4f3b33f06ed50ed28a942098a247ac0a673427ca202b6d7",
+    "audit": "e930e57df56cfa21245546b5c087000d01508f85f2558e7b7e4f50d082f7d67e",
     "tables": {
       "main": [
         {

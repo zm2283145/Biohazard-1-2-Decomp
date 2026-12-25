@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-853 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+849 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -248,12 +248,8 @@ Items in the room and in the inventory.
 | `func_0057D080` | `game` 0057D080 | 122 | [items_f2.c](../../src/game/items/items_f2.c) | Called by func\_0054C600 |
 | `func_0058B360` | `game` 0058B360 | 166 | [inventory_10_f2.c](../../src/game/items/inventory/inventory_10_f2.c) | Called by Item\_Combine |
 | `sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate` | `game` 005C7F30 | 187 | [item_actions.c](../../src/game/items/item_actions/item_actions.c) | As in the other game: Uses \*item at a spot with the server's say: puts the item in hand away, starts action 1 sub-action 0x24 and sends the use; then waits for button 0x10 (online, the answer to the ... |
-| `apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate` | `game` 005C8BB0 | 196 | [draft](../../src/game/items/item_actions/item_actions_5.c#L161) | Combines the room item `item` with the carried item `held`. `mode` 0 is our own character's request and 1 another player's |
-| `func_005C6DD0` | `game` 005C6DD0 | 211 | [item_actions_4.c](../../src/game/items/item_actions/item_actions_4.c) | Called by func\_005C8220. Calls ItemSlot\_TestFlags, test\_actor\_flags\_and\_mode\_specific\_resource\_action\_blocking\_candidate, Char\_GetLinked |
 | `pickup_confirmation_ui_service` | `game` 005C8600 | 253 | [item_actions.c](../../src/game/items/item_actions/item_actions.c) | As in the other game: Runs the item pick-up confirmation prompt, partner/NPC handoff checks, and pack-slot placement |
-| `consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate` | `game` 005C9CE0 | 323 | [item_actions_f2.c](../../src/game/items/item_actions/item_actions_f2.c) | Its name says: consume actor content one nine eight with parameterized instance paths |
 | `func_005C79B0` | `game` 005C79B0 | 329 | [item_actions_6.c](../../src/game/items/item_actions/item_actions_6.c) | Calls Item\_GetCombineKind, Char\_SaveStart, serialize\_actor\_state\_message\_candidate |
-| `func_005C9740` | `game` 005C9740 | 359 | [item_actions_f2.c](../../src/game/items/item_actions/item_actions_f2.c) | Called by Char\_StepUseItem, func\_0065DE20. Calls Char\_TakeOutItem, Char\_GetHeldWeaponKind, Char\_TidyItems |
 | `func_005C72C0` | `game` 005C72C0 | 444 | [item_actions_6.c](../../src/game/items/item_actions/item_actions_6.c) | Called by func\_005C79B0, func\_0063D070. Calls ItemSlot\_GetInfo, ItemSlot\_TestFlags, test\_actor\_flags\_and\_mode\_specific\_resource\_action\_blocking\_candidate |
 
 ## Game: not sorted yet

@@ -3,6 +3,7 @@
    carried. */
 
 #include "common.h"
+#include "ver.h"
 #include "object.h"
 #include "item.h"
 #include "gamedecl.h"
@@ -124,12 +125,10 @@ swapped:
     return 1;
 }
 
-#ifdef NON_MATCHING    /* 8 words off (both switch operand registers): the original sign-extends the recipe's answer once for
-                          the switch and again in each case, which this compiler only does with the odd (s8)(u8) */
 extern u8 gGamePlayerNo[];         /* our character */
 extern DrawObjFull gPlayers[];
 
-s32 apply_active_resource_pair_recipe_types_three_four_candidate(u8 a, u8 b);
+s8 apply_active_resource_pair_recipe_types_three_four_candidate(u8 a, u8 b);
 void ItemSlot_RemoveObj(u8 i);
 s8 ItemSlot_PickUp(u8 item, u8 who);
 void Char_TidyItems(DrawObjFull *o);
@@ -144,7 +143,7 @@ void show_local_player_obtained_item_text(s32 item, u8 slot);
 static inline void take_from_owner(DrawObjFull *o, s32 owner, u8 item) {
     DrawObjFull *other;
 
-    if (gPlayers[(u8)owner - 1].status & 0x5E4) {
+    if (gPlayers[(u8)owner - 1].status & VER(0x5E4, 0x3F0)) {
         remove_resource_id_and_regroup_auxiliary_list_candidate((u8)owner - 1, item);
         regroup_active_auxiliary_resource_list_and_return_count_candidate((u8)owner - 1);
     } else {
@@ -161,7 +160,6 @@ static inline void take_from_owner(DrawObjFull *o, s32 owner, u8 item) {
 s8 apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate(DrawObjFull *o, u8 mode, s32 owner,
                                                                               u8 held, u8 item) {
     s8 result = 0;
-    s32 kind;
 
     if (o->type != 0) {
         return -1;
@@ -178,12 +176,11 @@ s8 apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate
         }
         break;
     }
-    kind = apply_active_resource_pair_recipe_types_three_four_candidate(held, item);
-    switch ((s8)(u8)kind) {
+    switch (apply_active_resource_pair_recipe_types_three_four_candidate(held, item)) {
     case 0:
         return 0;
     case 1:
-        result = (s8)kind;
+        result = 1;
         o->motionKind = 0x3E;
         if (Char_GetItemRoom(o) == 0) {
             if (owner != 0) {
@@ -199,7 +196,7 @@ s8 apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate
         }
         break;
     case 2:
-        result = (s8)kind;
+        result = 2;
         if (owner != 0) {
             take_from_owner(o, owner, item);
         }
@@ -216,4 +213,3 @@ s8 apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate
     o->itemHolder = owner;
     return result;
 }
-#endif

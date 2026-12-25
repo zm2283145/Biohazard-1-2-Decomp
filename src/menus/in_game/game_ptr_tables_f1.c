@@ -1021,9 +1021,7 @@ u32 D_00709A90[12] = {
 
 /* D_00709BA0 is the jump table of Char_HasItemMatchingSelector, built from C. */
 
-u32 D_00709BE0[8] = {
-    0x00586270U, 0x005862A0U, 0x00586424U, 0x00586424U, 0x00586288U, 0x005862B8U, 0x005862D0U, 0x005862E8U,
-};
+/* D_00709BE0 is the jump table of record_local_actor_resource_recipe, built from C. */
 
 u32 D_00709C60[12] = {
     0x00589414U, 0x0058944CU, 0x00589498U, 0x00589528U, 0x00589558U, 0x00589590U, 0x00589648U, 0x005896C8U,

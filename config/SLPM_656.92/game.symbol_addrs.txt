@@ -1074,3 +1074,9 @@ D_00479736 = 0x00479736;
 Char_StepStyleShotF2 = 0x0064E5B0; // type:func
 // src: TWIN Char_StepStyleShotF2 counts in it where File 1's Char_StepStyleShot counts in D_00389658
 D_00389658 = 0x0038ADD8;
+// src: TWIN consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate / func_005C9740 counts in it where File 1 counts in D_00389664
+D_00389664 = 0x0038ADE4;
+// src: TWIN handle_selected_resource_self_or_near_actor_use_with_slot_cleanup_candidate / func_005C6DD0 counts in it where File 1 counts in D_00389688
+D_00389688 = 0x0038AE08;
+// src: TWIN consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate / func_005C9740 sets it where File 1 sets D_00389695
+D_00389695 = 0x0038AE15;

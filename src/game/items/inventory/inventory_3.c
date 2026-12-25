@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | game > items > inventory > inventory_3.c */
 /* Carried items: picking up, swapping, using up, sending to other players. */
 
@@ -665,12 +666,11 @@ s32 tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate(Dr
     return r;
 }
 #endif
-#ifdef NON_MATCHING   /* the original's jump table is indexed with addi, ours with addiu */
-
+#ifdef VERSION_F1
 /* After combining (kind, giving item arg), the file notes it unlocks for o's character
    (Log_EventRecordWithValues): character 3's (kinds 15/16) and 4's (17-19), anyone's 0x19.
    File 1 only. */
-void record_local_actor_resource_recipe(s16 kind, s16 arg, s16 x, DrawObjFull *o) {
+void record_local_actor_resource_recipe(s32 kind, s16 arg, s16 x, DrawObjFull *o) {
     u8 c;
 
     if (is_locally_controlled_actor(o) == 0) {
@@ -681,48 +681,48 @@ void record_local_actor_resource_recipe(s16 kind, s16 arg, s16 x, DrawObjFull *o
         switch (arg) {
         case 0x136:
             Log_EventRecordWithValues(0x13, (u16)x, 0);
-            return;
+            break;
         case 0x13A:
             Log_EventRecordWithValues(0x14, (u16)x, 0);
-            return;
+            break;
         case 0x137:
             Log_EventRecordWithValues(0x15, (u16)x, 0);
-            return;
+            break;
         case 0x13B:
             Log_EventRecordWithValues(0x16, (u16)x, 0);
-            return;
+            break;
         case 0x13C:
             Log_EventRecordWithValues(0x17, (u16)x, 0);
-            return;
+            break;
         case 0x13D:
             Log_EventRecordWithValues(0x18, (u16)x, 0);
-            return;
+            break;
         }
-        return;
-    }
-    if (c == 4 && ((u32)(kind - 0x11) < 2 || kind == 0x13)) {
+    } else if (c == 4 && (kind == 0x11 || kind == 0x12 || kind == 0x13)) {
         switch (arg) {
         case 0x71:
             Log_EventRecordWithValues(0x1A, 0, 0);
-            return;
+            break;
         case 0x1D:
             Log_EventRecordWithValues(0x1B, 0, 0);
-            return;
+            break;
         case 0x73:
             Log_EventRecordWithValues(0x1C, 0, 0);
-            return;
-        case 1:
+            break;
         case 0:
+        case 1:
             Log_EventRecordWithValues(0x1D, 0, 0);
-            return;
+            break;
         case 0xB:
             Log_EventRecordWithValues(0x1E, 0, 0);
-            return;
+            break;
         }
-        return;
-    }
-    if ((kind == 9 || kind == 10) && arg == 0x72) {
-        Log_EventRecordWithValues(0x19, 0, 0);
+    } else if (kind == 9 || kind == 10) {
+        switch (arg) {
+        case 0x72:
+            Log_EventRecordWithValues(0x19, 0, 0);
+            break;
+        }
     }
 }
 #endif

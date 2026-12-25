@@ -593,7 +593,7 @@ address,size,name,source
 0x5a55b0,72,SlidingModel_Run,src/game/enemies/common/action_dispatch_f1.c
 0x5a5600,416,SlidingModel_Init,src/game/enemies/common/action_dispatch_f1.c
 0x5a57a0,192,start_sliding,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
-0x5a5860,96,,
+0x5a5860,88,SlidingModel_Update,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5a58c0,32,initialize_sliding_wait_phase,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5a58e0,128,begin_negative_x_acceleration_after_signed_timer_expiry_candidate,src/game/not_sorted_yet/not_sorted_yet_16.c
 0x5a5960,100,enable_sliding_contact_flag,src/game/not_sorted_yet/not_sorted_yet.c
@@ -604,7 +604,7 @@ address,size,name,source
 0x5a5c80,132,apply_x_displacement_to_bound_pose_and_linked_entity_candidate,src/game/not_sorted_yet/not_sorted_yet_16.c
 0x5a5d10,80,SlidingModel_FinishCycle,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5a5d60,164,Enemy_StartKind34Action,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
-0x5a5e10,928,,
+0x5a5e10,920,push_shape_contacts_outside_sliding_model_xz_rectangle_candidate,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5a61b0,280,average_joint_points,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5a62d0,1904,,
 0x5a6a40,220,test_and_apply_related_actor_interaction_admission_candidate,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
@@ -810,7 +810,7 @@ address,size,name,source
 0x5b4460,236,consume_matching_primary_inventory,src/game/items/inventory/carried_items_and_combining.c
 0x5b4550,136,ItemSlot_UseOne,src/game/items/inventory/inventory_3.c
 0x5b45e0,184,consume_or_transform_matching_primary_inventory_content_candidate,src/game/items/inventory/inventory_4.c
-0x5b46a0,336,,
+0x5b46a0,332,consume_or_transform_resource_by_template_flags_candidate,src/game/items/inventory/inventory_f1.c
 0x5b47f0,272,destroy_first_matching_inventory_content,src/game/items/inventory/carried_items_and_combining.c
 0x5b4900,132,remove_compact_and_destroy_actor_resource_candidate,src/game/items/inventory/inventory_4.c
 0x5b4990,188,transform_resource_to_template_half,src/game/items/inventory/carried_items_and_combining.c
@@ -844,7 +844,7 @@ address,size,name,source
 0x5b6300,336,regroup_active_auxiliary_resource_list_and_return_count_candidate,src/game/items/inventory/carried_items_and_combining.c
 0x5b6450,436,tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate,src/game/items/inventory/inventory_3.c
 0x5b6610,300,record_local_owner_resource_effect_event_candidate,src/game/items/inventory/inventory_4.c
-0x5b6740,608,,
+0x5b6740,608,record_local_actor_resource_recipe,src/game/items/inventory/inventory_3.c
 0x5b69a0,132,dispatch_guest_callback_category,src/game/not_sorted_yet/not_sorted_yet.c
 0x5b6a30,964,tick_four_decimal_digit_code_menu,src/game/not_sorted_yet/not_sorted_yet_23_f1.c
 0x5b6e00,892,tick_four_alphanumeric_code_menu,src/game/not_sorted_yet/not_sorted_yet_23_f1.c
@@ -1501,10 +1501,10 @@ address,size,name,source
 0x5f3020,156,dispatch_selected_inventory_command,src/game/items/item_actions/item_actions.c
 0x5f30c0,8,func_005C2370,src/game/items/item_actions/item_actions.c
 0x5f30d0,236,start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate,src/game/items/item_actions/item_actions_4.c
-0x5f31c0,784,,
+0x5f31c0,784,handle_selected_resource_self_or_near_actor_use_with_slot_cleanup_candidate,src/game/items/item_actions/item_actions_4.c
 0x5f34d0,444,sequence_selected_resource_pre_action_then_actor_substate_three_e_candidate,src/game/items/item_actions/item_actions_6.c
 0x5f3690,2052,classify_ordered_resource_pair_deferred_action_and_reorder_id_bytes_candidate,src/game/items/inventory/item_pair_action_f1.c
-0x5f3ea0,1136,,
+0x5f3ea0,1124,handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate,src/game/items/item_actions/item_actions.c
 0x5f4310,88,func_005C35C0,src/game/items/item_actions/item_actions.c
 0x5f4370,748,sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate,src/game/items/item_actions/item_actions.c
 0x5f4660,76,guard_mode_seven,src/game/items/item_actions/item_actions.c
@@ -1514,13 +1514,13 @@ address,size,name,source
 0x5f4f00,196,func_005C41A0,src/game/items/item_actions/item_actions_3.c
 0x5f4fd0,12,clear_gameplay_ui_owner_gate_and_close_candidate,src/game/items/item_actions/item_actions_3.c
 0x5f4fe0,392,Char_UseItem,src/game/items/item_actions/item_actions_3.c
-0x5f5170,816,,
+0x5f5170,816,apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate,src/game/items/item_actions/item_actions_5.c
 0x5f54a0,452,exchange_world_resource_with_actor_owned_resource_and_journal_candidate,src/game/items/item_actions/item_actions.c
 0x5f5670,508,assign_resource_owner_then_remove_previous_owner_references_candidate,src/game/items/item_actions/item_actions_7.c
 0x5f5870,992,swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate,src/game/items/item_actions/item_actions_7.c
 0x5f5c50,196,remove_item_object_for_actor,src/game/items/item_actions/item_actions.c
-0x5f5d20,1456,,
-0x5f62d0,1328,,
+0x5f5d20,1456,consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate,src/game/items/item_actions/item_actions.c
+0x5f62d0,1316,consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate,src/game/items/item_actions/item_actions.c
 0x5f6800,368,Char_DropHeldItems,src/game/items/item_actions/item_actions_3.c
 0x5f6970,268,remove_bank_item,src/game/items/item_actions/item_actions.c
 0x5f6a80,268,remap_item_content,src/game/items/item_actions/item_actions_8.c
@@ -2534,7 +2534,7 @@ address,size,name,source
 0x65e5c0,176,Actor_QueueTagged,src/game/not_sorted_yet/character_common_work.c
 0x65e670,160,Char_StepCollSphere,src/game/not_sorted_yet/character_common_work.c
 0x65e710,64,Player_PutAwayHandItem,src/game/not_sorted_yet/character_common_work.c
-0x65e750,304,,
+0x65e750,296,apply_item_use_result,src/game/enemies/scissortail/scissortail_11.c
 0x65e880,960,,
 0x65ec40,304,,
 0x65ed70,752,,
@@ -3641,7 +3641,7 @@ address,size,name,source
 0x6b4320,56,sample_position_sector,src/game/rooms/lights/lights_2.c
 0x6b4360,184,publish_global_light_parameter_blocks,src/game/rooms/lights/lights.c
 0x6b4420,412,Weapon_SelectMotionSet,src/game/rooms/lights/weapon_select_motion_set.c
-0x6b45c0,1136,,
+0x6b45c0,1124,tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate,src/game/items/items_2.c
 0x6b4a30,168,evaluate_float_time_pairs_linear_and_mark_end_candidate,src/game/items/items_f1.c
 0x6b4ae0,164,func_00682750,src/game/items/items_2.c
 0x6b4b90,8,Overlay_EmptyStub,src/game/not_sorted_yet/effects_pools_and_room_camera.c

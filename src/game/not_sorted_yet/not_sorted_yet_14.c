@@ -573,3 +573,77 @@ void Effect_SpawnCeilingDebris(DrawObjFull *o) {
     } while (--n != 0 && e != NULL);
 }
 #endif
+
+#ifdef VERSION_F1
+typedef struct { u16 a; u16 b; DrawObjFull *o; } PushActorRec;
+typedef struct { s16 kind; s16 radius; s8 jointsA[2]; s8 jointsB[2]; Vec3 offsA[2]; Vec3 offsB[2]; } PushShape64;
+typedef struct { u8 pad0[0x4C]; f32 offX, offY, offZ, halfX, halfY, halfZ; } SlidingRectDef;
+extern s16 D_0023BD94;
+extern PushActorRec D_00386650[];
+
+void push_shape_contacts_outside_sliding_model_xz_rectangle_candidate(DrawObjFull *t) {
+    PushShape64 sdef;
+    f32 pts[2][3];
+    SlidingRectDef *box = *(SlidingRectDef **)((u8 *)t + 0xC40);
+    f32 sx, sz, r, cx, cz, hx, hz;
+    PushActorRec *rec;
+    DrawObjFull *o;
+    s32 n;
+    s32 used;
+
+    n = D_0023BD94;
+    cx = t->pos[0] + box->offX;
+    cz = t->pos[2] + box->offZ;
+    hx = box->halfX;
+    hz = box->halfZ;
+    if (n == 0) return;
+    rec = D_00386650;
+    do {
+        if (rec->a != 0 && (rec->b & 3) != 0) {
+            o = rec->o;
+            sdef = *(PushShape64 *)o->shadowDef;
+            used = average_joint_points(o, sdef.jointsA, (f32 (*)[3])&sdef.offsA, pts[0]);
+            r = sdef.radius;
+            if (r > 0.0f && used != 0) {
+                sz = 1.0f;
+                sx = sz;
+                if (sdef.kind == 0) {
+                    f32 dx = pts[0][0] - cx;
+                    f32 dz;
+                    if (dx < 0.0f) { sx = -1.0f; dx *= sx; }
+                    dx = (hx + r) - dx;
+                    if (dx < 0.0f) dx = 0.0f;
+                    dz = pts[0][2] - cz;
+                    if (dz < 0.0f) { sz = -1.0f; dz *= sz; }
+                    dz = (hz + r) - dz;
+                    if (dz < 0.0f) dz = 0.0f;
+                    if (dx > 0.0f && dz > 0.0f) {
+                        if (dz > dx) o->pos[0] += dx * sx;
+                        else o->pos[2] += dz * sz;
+                    }
+                } else if (sdef.kind == 1) {
+                    if (average_joint_points(o, sdef.jointsB, (f32 (*)[3])&sdef.offsB, pts[1]) != 0) {
+                        f32 dx, dz;
+                        pts[0][0] = (pts[0][0] + pts[1][0]) / 2.0f;
+                        pts[0][2] = (pts[0][2] + pts[1][2]) / 2.0f;
+                        dx = pts[0][0] - cx;
+                        if (dx < 0.0f) { sx = -1.0f; dx *= sx; }
+                        dx = (hx + r) - dx;
+                        if (dx < 0.0f) dx = 0.0f;
+                        dz = pts[0][2] - cz;
+                        if (dz < 0.0f) { sz = -1.0f; dz *= sz; }
+                        dz = (hz + r) - dz;
+                        if (dz < 0.0f) dz = 0.0f;
+                        if (dx > 0.0f && dz > 0.0f) {
+                            if (dz > dx) o->pos[0] += dx * sx;
+                            else o->pos[2] += dz * sz;
+                        }
+                    }
+                }
+            }
+        }
+        n--;
+        rec++;
+    } while (n != 0);
+}
+#endif

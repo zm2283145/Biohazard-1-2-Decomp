@@ -698,6 +698,7 @@ Drafts that do not match the game yet: `tick_channel_gated_actor_pose_request_th
 | `set_head_node_height_by_mode` | Sets the height (local y) of the model's bones 24 and 26 by mode: 0 and 3 the table's first value, 2 its third, 1 halfway between; mode 3 also shows the second ... |
 | `average_joint_points` | The average of up to two points fixed to joints: each offset is turned by its joint's matrix and moved to the joint; joints below 0 are skipped |
 | `Effect_SpawnCeilingDebris` | The debris an alpha hunter brings down as it drops into the room: effect 0x7D 100 units above it after a delay, and 8 pieces of 0x7E, each 120 units above it ... |
+| `push_shape_contacts_outside_sliding_model_xz_rectangle_candidate` |  |
 
 ### [not_sorted_yet_15.c](not_sorted_yet_15.c)
 

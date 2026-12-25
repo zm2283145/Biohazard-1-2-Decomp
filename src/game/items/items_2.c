@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | game > items > items_2.c */
 /* The per-frame passes over the object lists. */
 
@@ -26,32 +27,33 @@ void *memset(void *p, s32 c, u32 n);
 void ItemObj_Update(ItemObj *o);
 f32 evaluate_float_time_pairs_linear_and_mark_end_candidate(u8 *data, s16 frame, s32 n, s32 *end);
 void tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate(ItemObj *o);
-#ifdef NON_MATCHING /* regalloc; the original reads v[1..3] through address registers and doesn't fold w - 1 into the address */
+#ifdef VERSION_F1
 /* File 1 only. */
 void tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate(ItemObj *o) {
-    s32 b;
+    DrawObjFull *pl;
+    s32 off;
     s32 c;
+    s32 b;
     s32 *ch;
     s8 *d;
     s32 bit;
     u16 w;
-    f32 *v4;
-    f32 *v5;
     s32 n;
     f32 pos[3];
     Mat44 m;
-    f32 v[6];
+    f32 v[2][3];
 
     ItemObj_Update(o);
     if (!(o->flags & 0x20000)) {
         return;
     }
     w = gRoomItems[o->index].owner;
-    if (w != 0 && (w & 0xFFFF) < 5) {
-        if (gPlayers[w - 1].status & 0x200) {
-            for (b = 0; b < D_0039A3D0.count[o->model]; b++) {
-                o->partOn[b] = 1;
-                o->parts[b] = D_0039A3D0.world[o->model][b];
+    if (w != 0 && (u16)w < 5) {
+        pl = &gPlayers[(u16)w - 1];
+        if (pl->status & 0x200) {
+            for (c = 0; c < D_0039A3D0.count[o->model]; c++) {
+                o->partOn[c] = 1;
+                o->parts[c] = D_0039A3D0.world[o->model][c];
             }
         }
     } else {
@@ -74,27 +76,26 @@ void tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidat
         if ((w & 0xFFFF) < 5) {
             return;
         }
-        for (b = 0; b < D_0039A3D0.count[o->model]; b++) {
-            o->partOn[b] = 1;
-            o->parts[b] = D_0039A3D0.world[o->model][b];
+        for (c = 0; c < D_0039A3D0.count[o->model]; c++) {
+            o->partOn[c] = 1;
+            o->parts[c] = D_0039A3D0.world[o->model][c];
         }
         return;
     case 1:
-        v5 = &v[5];
-        v4 = &v[4];
         for (b = 0; b < 6; b++) {
             d = &o->done[b];
             if (*d == 0x3F) {
                 continue;
             }
-            if (o->animTbl[b] == 0) {
+            off = o->animTbl[b];
+            if (off == 0) {
                 *d = 0x3F;
                 continue;
             }
-            ch = (s32 *)(o->animData + o->animTbl[b]);
+            ch = (s32 *)(o->animData + off);
             for (c = 0; c < 6; c++) {
+                v[0][c] = 0.0f;
                 bit = 1 << c;
-                v[c] = 0.0f;
                 if (*d & bit) {
                     continue;
                 }
@@ -103,20 +104,20 @@ void tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidat
                     continue;
                 }
                 n = 0;
-                v[c] = evaluate_float_time_pairs_linear_and_mark_end_candidate(o->animData + ch[c * 2], o->frame, ch[c * 2 + 1], &n);
+                v[0][c] = evaluate_float_time_pairs_linear_and_mark_end_candidate(o->animData + ch[c * 2], o->frame, ch[c * 2 + 1], &n);
                 if (n != 0) {
                     *d |= (s8)bit;
                 }
             }
-            flmatSetXYZ33((f32 *)&o->parts[b], v[3], *v4, *v5);
+            flmatSetXYZ33((f32 *)&o->parts[b], v[1][0], v[1][1], v[1][2]);
             m = D_0039A3D0.world[o->model][b];
             flmatGetTrans(pos, (f32 *)&m);
-            flmatSetTrans((f32 *)&o->parts[b], v[0], v[1], v[2]);
+            flmatSetTrans((f32 *)&o->parts[b], v[0][0], v[0][1], v[0][2]);
         }
         o->frame += 2;
         n = 0;
-        for (b = 0; b < 6; b++) {
-            if (o->done[b] == 0x3F) {
+        for (c = 0; c < 6; c++) {
+            if (o->done[c] == 0x3F) {
                 n++;
             }
         }

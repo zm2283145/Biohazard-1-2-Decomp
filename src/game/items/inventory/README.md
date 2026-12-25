@@ -76,9 +76,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `ClassifyUse` | The use result of an item from its type flags: 1 for the usable kinds, 2 otherwise |
 | `update_resource_quantity_cost_and_classify_use_result_candidate` | Takes the use cost off an item's count (more for some characters) and classifies the result: 3 when it ran out, 1 when its type is used up, else 2 |
 | `replace_first_content_and_redistribute_pair_quantities_candidate` | Gives a the item and as much of b's count as a full stack holds; a's old count goes to b as the item matching a's old id (0x17-0x1B), or the overflow stays in ... |
+| `consume_or_transform_resource_by_template_flags_candidate` | Uses up one of the item in the slot, or turns the item into the one its type names |
 | `apply_owned_resource_quantity_pair_operation_candidate` | Moves quantity between two owned items according to how they combine; returns what the transfer returned |
-
-Drafts that do not match the game yet: `consume_or_transform_resource_by_template_flags_candidate`.
 
 ### [inventory_f2.c](inventory_f2.c)
 
@@ -135,8 +134,7 @@ Drafts that do not match the game yet: `consume_or_transform_resource_by_templat
 | `set_resource_instance_high_flag` | Sets (on 0) or clears the top flag of item slot i's room object |
 | `ItemObj_FindNearestPickup` | The nearest pickup (kind 0x3200, active, its item present) to pos within 100 in height: its place into out and its item slot returned; 0 when none |
 | `tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate` |  |
-
-Drafts that do not match the game yet: `record_local_actor_resource_recipe`.
+| `record_local_actor_resource_recipe` | After combining (kind, giving item arg), the file notes it unlocks for o's character (Log_EventRecordWithValues): character 3's (kinds 15/16) and 4's (17-19), ... |
 
 ### [inventory_4.c](inventory_4.c)
 

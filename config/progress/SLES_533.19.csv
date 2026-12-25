@@ -1006,7 +1006,7 @@ address,size,name,source
 0x5ff290,64,emit_model_node_audio_selected_by_kind_and_surface_table_candidate,src/game/player/motion_events/motion_events.c
 0x5ff2d0,84,emit_model_node_audio_selector_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x5ff330,84,emit_position_audio_event_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
-0x5ff390,288,,
+0x5ff390,280,MotEvent_Attack,src/game/player/motion_events/motion_events_2.c
 0x5ff4b0,816,,
 0x5ff7e0,216,dispatch_actor_6b4420_control_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x5ff8c0,72,spawn_node41_effect_on_bank_one_animation_crossing_candidate,src/game/player/motion_events/motion_events_2.c
@@ -1940,7 +1940,7 @@ address,size,name,source
 0x65b780,156,dispatch_selected_inventory_command,src/game/items/item_actions/item_actions.c
 0x65b820,8,func_005C6CD0,src/game/items/item_actions/item_actions_f2.c
 0x65b830,236,start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate,src/game/items/item_actions/item_actions_4.c
-0x65b920,848,,
+0x65b920,844,func_005C6DD0,src/game/items/item_actions/item_actions_4.c
 0x65bc70,408,func_005C7120,src/game/items/item_actions/item_actions_6.c
 0x65be10,1776,,
 0x65c500,1328,,
@@ -1953,12 +1953,12 @@ address,size,name,source
 0x65d560,12,func_005C8A00,src/game/items/item_actions/item_actions_f2.c
 0x65d570,12,clear_gameplay_ui_owner_gate_and_close_candidate,src/game/items/item_actions/item_actions_3.c
 0x65d580,392,Char_UseItem,src/game/items/item_actions/item_actions_3.c
-0x65d710,784,,
+0x65d710,784,apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate,src/game/items/item_actions/item_actions_5.c
 0x65da20,452,exchange_world_resource_with_actor_owned_resource_and_journal_candidate,src/game/items/item_actions/item_actions.c
 0x65dbf0,492,assign_resource_owner_then_remove_previous_owner_references_candidate,src/game/items/item_actions/item_actions_7.c
 0x65dde0,996,swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate,src/game/items/item_actions/item_actions_7.c
 0x65e1d0,196,remove_item_object_for_actor,src/game/items/item_actions/item_actions_f2.c
-0x65e2a0,1440,,
+0x65e2a0,1440,func_005C9740,src/game/items/item_actions/item_actions.c
 0x65e840,1296,,
 0x65ed50,460,Char_DropHeldItems,src/game/items/item_actions/item_actions_3.c
 0x65ef20,268,remove_bank_item,src/game/items/item_actions/item_actions_f2.c

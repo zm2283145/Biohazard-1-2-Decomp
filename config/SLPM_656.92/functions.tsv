@@ -1457,7 +1457,7 @@ game	005C6BB0	31	build_selected_resource_eight_byte	C	588CC0
 game	005C6C30	39	dispatch_selected_inventory_command	C	65D140
 game	005C6CD0	2	func_005C6CD0	C	
 game	005C6CE0	59	start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate	C	5C57A0 5C5AD0 63B140 65D140
-game	005C6DD0	211	func_005C6DD0	left	588D30 5C57A0 63A820 63B140 65D140 63A6B0 5C5B60 5C5F40 586FD0 5C5680 61FFC0 5C8A10
+game	005C6DD0	211	func_005C6DD0	C	588D30 5C57A0 63A820 63B140 65D140 63A6B0 5C5B60 5C5F40 586FD0 5C5680 61FFC0 5C8A10
 game	005C7120	102	func_005C7120	C	5C57A0 557010 63B140 65D140
 game	005C72C0	444	func_005C72C0	left	588CC0 588D30 5C57A0 589630
 game	005C79B0	329	func_005C79B0	left	588720 5C72C0 63B140 65D140 586060 5C5EC0 5C8220 5871E0 6C9500 5C5F40 5C5B30
@@ -1470,13 +1470,13 @@ game	005C8600	253	pickup_confirmation_ui_service	left	6BDE70 6BBC50 5CA7D0 5C82E
 game	005C8A00	3	func_005C8A00	C	
 game	005C8A10	3	clear_gameplay_ui_owner_gate_and_close_candidate	C	6BE350
 game	005C8A20	98	Char_UseItem	C	5881C0 5C5D70 5C5F40
-game	005C8BB0	196	apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate	left	587FC0 5C65B0 585E20 585D30 5C63C0 5C5F40 58AF30 58B0B0 5C5D70 5CA610 6BC660
+game	005C8BB0	196	apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate	C	587FC0 5C65B0 585E20 585D30 5C63C0 5C5F40 58AF30 58B0B0 5C5D70 5CA610 6BC660
 game	005C8EC0	113	exchange_world_resource_with_actor_owned_resource_and_journal_candidate	C	586060 5861C0 5C5D70 585BE0 6BC660 65F360
 game	005C9090	123	assign_resource_owner_then_remove_previous_owner_references_candidate	C	585D30 58AF30 58B0B0 5C5D70 5C5F40 6BC660 5CA610
 game	005C9280	249	swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate	C	586060 5863B0 585BE0 585B80 58B0B0 5C5F40 6BC660 65F360
 game	005C9670	49	remove_item_object_for_actor	C	585E20
-game	005C9740	359	func_005C9740	left	5C5D10 5C5B30 5C5F40 586500 588440 551B60
-game	005C9CE0	323	consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate	left	5C5E00 5C5D10 5C5F40 586500 585FA0 636CB0 589630 588440 551B60
+game	005C9740	359	func_005C9740	C	5C5D10 5C5B30 5C5F40 586500 588440 551B60
+game	005C9CE0	323	consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate	C	5C5E00 5C5D10 5C5F40 586500 585FA0 636CB0 589630 588440 551B60
 game	005CA1F0	115	Char_DropHeldItems	C	631CE0 586060 58ACC0 585BE0
 game	005CA3C0	67	remove_bank_item	C	58AF30 58B0B0
 game	005CA4D0	77	remap_item_content	C	5C5E00 5885C0 586060

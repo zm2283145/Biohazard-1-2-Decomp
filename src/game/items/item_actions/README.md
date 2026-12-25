@@ -36,6 +36,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `remove_resource_position_marker` | remove_first_position_record_id for item slot when it has no owner or o is its owner (a player's number + 1, an NPC's model + 5) |
 | `test_byte_membership_in_eight_entry_inventory_menu_row_candidate` | Whether value is one of the eight entries in a row of the table D_006D8AB0 |
 | `pickup_confirmation_ui_service` | Runs the item pick-up confirmation prompt, partner/NPC handoff checks, and pack-slot placement |
+| `IdF32` |  |
+| `VER_LABEL` |  |
+| `consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate` |  |
+| `handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate` |  |
 
 ### [item_actions_f2.c](item_actions_f2.c)
 
@@ -76,14 +80,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `func_005C1270` | Uses item slot of o on p from the item screen, remembers it, and shows the message that tells whether it worked |
 | `start_selected_resource_action_two_f_when_template_and_actor_flags_admit_candidate` | Starts action 1 step 0x2F with the chosen item when the item's type and o's state allow it |
+| `VER_LABEL` |  |
 
 ### [item_actions_5.c](item_actions_5.c)
 
 | Function | What it does |
 |---|---|
 | `Item_TakeConfirmed` | Takes the room item `o` confirmed: straight into a free slot when `held` is 0, else combined with or swapped for the carried item `held`. Returns 0 when there ... |
-
-Drafts that do not match the game yet: `take_from_owner`, `apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate`.
+| `take_from_owner` | Takes `item` away from the player who had it (`owner` is their number plus one) |
+| `apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate` | Combines the room item `item` with the carried item `held`. `mode` 0 is our own character's request and 1 another player's |
 
 ### [item_actions_6.c](item_actions_6.c)
 
