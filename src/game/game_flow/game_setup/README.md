@@ -44,9 +44,10 @@ Drafts that do not match the game yet: `MsgSet_LoadMoves`, `configure_scene_acto
 | Function | What it does |
 |---|---|
 | `MsgPlay_End` | Ends a played message: releases the models of its characters, gives the room and our player back to the scenario and clears the staging, the text queue and the ... |
+| `configure_scene_actor` |  |
 | `Msg_MarkPlayerAcknowledged` | Marks a player's acknowledgement of the message that is up: our own player sets bit 0, any other the first free bit, but only when the record is the one being ... |
 
-Drafts that do not match the game yet: `MsgSet_LoadMoves`, `configure_scene_actor`.
+Drafts that do not match the game yet: `MsgSet_LoadMoves`.
 
 ### [event_messages.c](event_messages.c)
 

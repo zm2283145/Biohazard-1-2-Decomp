@@ -515,7 +515,6 @@ void choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate
 
 /* Starts switch n (when the room has it) as its zone says.
    Both games. */
-#ifdef NON_MATCHING   /* regalloc in the flag test; kind 0's loads scheduled differently */
 void commit_admitted_scene_program_terminal_first_segment_matrix_candidate(u8 n) {
     RoomSwitch *e;
     SwitchZone *z;
@@ -525,20 +524,23 @@ void commit_admitted_scene_program_terminal_first_segment_matrix_candidate(u8 n)
     u8 dir;
     u8 *a;
 
-    if (!(D_0048AFB4[gOptions.room][0] & (1 << n))) {
-        return;
+    {
+        u16 mask = D_0048AFB4[gOptions.room][0];
+        if ((mask & (1 << (s32)n)) == 0) {
+            return;
+        }
     }
-    e = (RoomSwitch *)(D_00470090 + n * 0x60 + 0x4730);
+    e = SWITCH(n);
     z = Zone_FindDoor(n);
     if (z == NULL) {
         return;
     }
     switch (z->kind) {
     case 0:
-        type = z->type0;
-        dir = z->dir;
         base = D_0023A8F0[z->base0];
         model = z->model0;
+        type = z->type0;
+        dir = z->dir;
         break;
     case 2:
         model = z->model2;
@@ -575,7 +577,6 @@ void commit_admitted_scene_program_terminal_first_segment_matrix_candidate(u8 n)
     e->unk9 = a[e->step] << 2;
     set_door_slot_pose_from_first_key(e, a);
 }
-#endif
 
 /* Both games. */
 void restart_current_scene_program_curve_group_at_existing_cursor_candidate(u8 i) {

@@ -1233,15 +1233,18 @@ Drafts that do not match the game yet: `record_hit_on_target`, `Hit_SweepSphereO
 | `func_00550220` | Starts character `a` walking through the door whose switch is `doorId`: picks its motion and the offset it starts from by the door's state and shape, and ... |
 | `Hit_ComputeDamage` | Works out the damage of a hit `rec` from `attacker` on `victim` (scaled by `scale`) and the class of reaction it asks for (0 to 2, written to `reactionOut`) |
 | `Hit_ComputeDamageFromFlatTable` | As Hit_ComputeDamage, for the attackers whose table is the flat D_007074B0 (by hit code and distance band, no per-kind table) |
+| `Shot_AddF` |  |
+| `Shot_FlyStraightThenReplace` |  |
 | `Zone_StartDoorWalkFromKind1` |  |
 | `DoorZone_TouchPrompt` | Hands the character standing in a door's trigger zone the door's motion and facing; this machine's own character also marks the door as seen and notes the room ... |
 | `EnemySet_RecordRoomChangeAndTell` | Records a change to an enemy's set entry (its new room, and for event 0x33 the position it was last at) in the shared message and tells the other players; only ... |
 | `EnemySet_MoveThroughLinkAndTell` | Moves an enemy's set entry to the room and place a door link leads to (a point of that room's route, or where it was when there is none) and tells the other ... |
+| `apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate` |  |
 | `EnemySet_MoveToRoomOnline` | Moves an enemy's set entry to a room and tells the other players where it is (event 0x33); then refreshes the enemy the entry is linked to |
 | `Job_RunDialLock` | The three-digit dial lock: picks one of eight codes, turns the dial on the model as the player steps through the digits against a time limit (9000 frames), and ... |
 | `Job_RunLightPuzzleB` | The 4 by 4 light puzzle of Job_RunLightPuzzle with other start patterns, other toggle masks and other event flags (0x1EF and 0x11C when solved) |
 
-Drafts that do not match the game yet: `apply_ordered_action_two_control_resource_target_and_repeat_timing_policy`, `Shot_FlyStraightThenReplace`, `apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate`.
+Drafts that do not match the game yet: `apply_ordered_action_two_control_resource_target_and_repeat_timing_policy`.
 
 ### [place_actor_from_scene_record.c](place_actor_from_scene_record.c)
 

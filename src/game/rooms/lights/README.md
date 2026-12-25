@@ -14,6 +14,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
+| `func_0067ED70` | Resets the scene's lighting, fog, and room light tables to their default values |
 | `clamp_color` | Adds a value to a colour component and clamps the result to 0 to 255 |
 | `publish_primary_scene_light_directions` | Mode 0: three lights from angles (the third may follow the camera), ambient and fog |
 | `publish_scene_primary_color_adjustment` | Sends the scene's primary colour, clamped with its offsets, to the render state, and its second colour when enabled |
@@ -35,8 +36,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `route_global_light_publication` | Publishes the global light settings, or picks the best of sixty-four auxiliary lights when the caller does not own the lights |
 | `allocate_lighting_auxiliary_record` | A new entry from func_00680880 with src's 0x34 bytes (when given) copied in at 4 and b at 1 |
 | `create_orange_light_task` | Builds an orange light placed at pos, binds it to the actor's surface group and starts the task that holds it |
-
-Drafts that do not match the game yet: `func_0067ED70`.
 
 ### [lights_f1.c](lights_f1.c)
 

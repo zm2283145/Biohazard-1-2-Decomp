@@ -214,7 +214,7 @@ game	00552F50	299	PoseWork_TickThrownArc	C	5ABDA0 547EE0 552BE0 5F2B60 5525F0
 game	00553400	24	func_00553990	C	
 game	00553460	314	func_00553460	left	5F2B60 551A30 68DF60 5ABDA0
 game	00553950	54	tick_rising_pose_work	C	5525F0
-game	00553A30	170	Shot_FlyStraightThenReplace	left	5B1500 5ABDA0 68DD90 5525F0
+game	00553A30	170	Shot_FlyStraightThenReplace	C	5B1500 5ABDA0 68DD90 5525F0
 game	00553CE0	109	Shot_StepDropBelowFloor	C	547EE0 5F2B60 5525F0
 game	00553EA0	40	spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work	C	627170 68DE70 5525F0
 game	00553F40	39	func_00553F40	left	5B3E00 5525F0
@@ -3702,7 +3702,7 @@ game	0068C460	33	func_0068C460	C	688950 68A3B0
 game	0068C4F0	47	func_0068C4F0	C	
 game	0068C5B0	38	func_0068C5B0	C	
 game	0068C650	114	func_0068C650	left	68B150
-game	0068C820	341	func_0067ED70	left	
+game	0068C820	341	func_0067ED70	C	
 game	0068CD80	33	select_cached_render_pipeline_mode	C	68CE10 68D1B0 68D350
 game	0068CE10	230	publish_primary_scene_light_directions	C	
 game	0068D1B0	102	publish_scene_primary_color_adjustment	C	
@@ -3756,7 +3756,7 @@ game	00691260	109	start_door_slot_program_from_zone	C	550920 5A8E50
 game	00691420	100	choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate	C	550920 5A8E50
 game	006915B0	107	start_switch_anim_c	C	550920 5A8E50
 game	00691760	107	start_switch_anim_1d	C	550920 5A8E50
-game	00691910	131	commit_admitted_scene_program_terminal_first_segment_matrix_candidate	left	550920 5A8E50 690B30
+game	00691910	131	commit_admitted_scene_program_terminal_first_segment_matrix_candidate	C	550920 5A8E50 690B30
 game	00691B20	21	restart_current_scene_program_curve_group_at_existing_cursor_candidate	C	
 game	00691B80	17	restart_scene_slot_curve_from_direct_remap_selector_candidate	C	
 game	00691BD0	13	request_position_sound_with_scenario_slot_byte_or_event_half_candidate	C	

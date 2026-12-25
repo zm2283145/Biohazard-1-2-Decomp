@@ -651,6 +651,17 @@ s32 Hit_ComputeDamageFromFlatTable(ContactActor *attacker, ContactActor *victim,
 
 /* A thrown pose effect (a pose work record) as its flight task sees it. */
 typedef struct {
+    f32 x, y, z;
+} ShotVec3;
+
+typedef struct {
+    u8 unk0;
+    u8 flags115;
+    u8 unk116;
+    u8 unk117[4];
+} ShotHitSub;
+
+typedef struct {
     u8 pad0[5];
     u8 unk5;                /* 0x005: which entry of D_006D5610 it follows */
     u8 pad6[2];
@@ -664,16 +675,11 @@ typedef struct {
     u8 pad90[0xF0 - 0x90];
     f32 speed;              /* 0x0F0 */
     u8 padF4[0x114 - 0xF4];
-    u8 unk114[2];
-    u8 flags115;            /* 0x115: bit 0 hides it */
-    u8 unk116;              /* 0x116: 1 and 2 may make a sound */
-    u8 unk117[4];           /* 0x117: all 0xFF when free */
+    ShotHitSub hit;         /* 0x114 */
     u8 pad11B[0x188 - 0x11B];
     u8 unk188;              /* 0x188 */
 } PoseShot;
 
-/* What a thrown effect becomes when it hits: per entry, the hit kind it answers to, the descriptor that replaces it and
-   a packed sound. */
 typedef struct {
     u8 match;
     u8 next;
@@ -686,48 +692,53 @@ void route_packed_sound_byte(PoseShot *o, u8 sound);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(PoseShot *o, s32 descriptor, s32 mode);
 void construct_dual_pool_white_transient_light_from_point_surface_query_candidate(f32 *pos);
 void clear_pose_work_active_and_render_flags_then_return_pool_record(PoseShot *o);
+
+static inline f32 Shot_AddF(f32 a, f32 b) {
+    return a + b;
+}
+
 /* Flies a thrown pose effect forward 50 units a frame; when its time runs out or it hits, it is replaced by the
    effect a table names (a white flash for 0x6B) or is released.
-   A draft: 123 of the original's instructions differ (the loop's early exit and the vector zeroing).
-   File 1 only. */
-#ifdef NON_MATCHING /* REG-ONLY, 123 words off, confidence high: asm read in full; the loop's early exit and the vector zeroing are laid out differently; next: try a pointer walk over the replacement table */
-#ifdef VERSION_F1
+   Both games. */
+#define SHOT_CLEAR(p, n) { u8 *q_ = (u8 *)(p); s32 n_ = (n); if (q_ != NULL) { do { *q_++ = 0; } while (--n_ != 0); } }
+#pragma push
+#pragma opt_propagation off
 void Shot_FlyStraightThenReplace(PoseShot *o) {
-    f32 step[3] = { 0.0f, 0.0f, 0.0f };
-    u8 i;
+    f32 step[3];
+    u32 i;
+    ShotHitSub *h;
 
+    SHOT_CLEAR(step, 12);
+    h = &o->hit;
     switch (o->step) {
+    default:
+        goto clear;
     case 0:
         o->speed = 50.0f;
-        o->prevPos[0] = o->pos[0];
-        o->prevPos[1] = o->pos[1];
-        o->prevPos[2] = o->pos[2];
+        *(ShotVec3 *)o->prevPos = *(ShotVec3 *)o->pos;
         o->step++;
         o->life = 0x3C;
         construct_type1a_effect_copying_parent_matrix_candidate(o);
         break;
     case 1:
-        o->prevPos[0] = o->pos[0];
-        o->prevPos[1] = o->pos[1];
-        o->prevPos[2] = o->pos[2];
+        *(ShotVec3 *)o->prevPos = *(ShotVec3 *)o->pos;
         step[2] = o->speed;
         flvecApplyMat33_2(step, o->mtx);
-        o->pos[0] += step[0];
-        o->pos[1] += step[1];
-        o->pos[2] += step[2];
-        o->life--;
-        if (o->life <= 0) {
+        o->pos[0] = o->pos[0] + step[0];
+        { f32 sy = step[1]; f32 py = o->pos[1]; o->pos[1] = py + sy; }
+        { f32 sz = ((ShotVec3 *)step)->z; f32 pz = o->pos[2]; o->pos[2] = pz + sz; }
+        if (--o->life <= 0) {
             o->step = 3;
-            o->flags115 |= 1;
+            o->hit.flags115 |= 1;
             break;
         }
-        if (o->unk116 == 0) {
+        if (o->hit.unk116 == 0) {
             break;
         }
         for (i = 0; i < 6; i++) {
             if (o->unk5 == D_006D5610[i].match) {
-                if (o->unk117[0] == 0xFF && o->unk117[1] == 0xFF && o->unk117[2] == 0xFF && o->unk117[3] == 0xFF
-                    && o->unk188 == 0 && (o->unk116 == 1 || o->unk116 == 2)) {
+                if (h->unk117[0] == 0xFF && h->unk117[1] == 0xFF && h->unk117[2] == 0xFF && h->unk117[3] == 0xFF
+                    && o->unk188 == 0 && (h->unk116 == 1 || h->unk116 == 2)) {
                     route_packed_sound_byte(o, D_006D5610[i].sound);
                 }
                 i = D_006D5610[i].next;
@@ -736,28 +747,27 @@ void Shot_FlyStraightThenReplace(PoseShot *o) {
         }
         if (i >= 0x64) {
             o->step = 2;
-            o->flags115 &= ~1;
+            o->hit.flags115 &= ~1;
             attach_contact_descriptor_from_three_banks_to_owner_packet(o, i, 0);
             if (i == 0x6B) {
                 construct_dual_pool_white_transient_light_from_point_surface_query_candidate(o->pos);
             }
         } else {
             o->step = 3;
-            o->flags115 |= 1;
+            o->hit.flags115 |= 1;
         }
         break;
     case 2:
         o->step = 3;
-        o->flags115 |= 1;
+        o->hit.flags115 |= 1;
         break;
-    default:
+    case 3:
+    clear:
         clear_pose_work_active_and_render_flags_then_return_pool_record(o);
         break;
     }
 }
-#endif
-#endif
-
+#pragma pop
 /* A character or enemy standing in a door's trigger zone, as the zone code sets it up. */
 typedef struct {
     u8 pad0[2];
@@ -1082,107 +1092,92 @@ void EnemySet_MoveThroughLinkAndTell(Thing *t, void *link, s8 kind, s16 v) {
 }
 
 /* What sampling a piece's scene track gives: where it is, how big it is and how it is turned. */
+typedef struct { f32 v[3]; } JVec3;
+typedef struct { s16 x, y, z, w; } JShort4;
+
 typedef struct {
-    f32 translation[3];
-    f32 scale[3];
-    s16 angle[4];
+    JVec3 translation;
+    JVec3 scale;
+    JShort4 angle;
 } PieceChannels;
 
-/* A joint effect's program record, as the piece builder reads it. */
 typedef struct {
     u8 pad0[4];
-    u8 flags;               /* 0x004: bit 7 makes the piece follow its own angles instead of the camera */
+    u8 flags;
     u8 pad5[0x10 - 5];
-    s16 frame;              /* 0x010: the frame of the program's tracks */
+    s16 frame;
     u8 pad12[0x44 - 0x12];
-    f32 pos[3];             /* 0x044 */
+    f32 pos[3];
     u8 pad50[0x80 - 0x50];
-    f32 camOffset[3];       /* 0x080 */
+    f32 camOffset[3];
     u8 pad8C[0x94 - 0x8C];
-    s16 spin;               /* 0x094 */
+    s16 spin;
     u8 pad96[0x1F0 - 0x96];
-    f32 *matrix;            /* 0x1F0: the matrix its offset is rotated by (0: none) */
-    u8 **tracks;            /* 0x1F4: its track data (a pointer to the data's base at 0x1C) */
+    f32 *matrix;
+    u8 **tracks;
     u8 pad1F8[0x206 - 0x1F8];
-    u16 trackGroup;         /* 0x206 */
-    f32 color[3];           /* 0x208 */
+    u16 trackGroup;
+    f32 color[3];
 } JointProgram;
 
-/* A piece the effect draws: its colour, position, angles and scale. */
 typedef struct {
     u8 pad0[0xC];
-    f32 color[3];           /* 0x0C */
+    f32 color[3];
     u8 pad18[0x24 - 0x18];
-    f32 pos[3];             /* 0x24 */
-    s16 angle[4];           /* 0x30 */
-    f32 scale[3];           /* 0x38 */
+    f32 pos[3];
+    JShort4 angle;
+    JVec3 scale;
 } EffectPiece;
 
 void Effect_SampleTrackPose(JointProgram *p, PieceChannels *out, u16 group, s32 index);
 void Eff_SamplePieceChannels(JointProgram *p, EffectPiece *piece);
 void Effect_SampleTextureOffsets(JointProgram *p, EffectPiece *piece, u16 group, s32 index);
-void Effect_PushPartTowardCamera();
+void Effect_PushPartTowardCamera(JointProgram *p, EffectPiece *piece, f32 dist);
+
 /* Fills a part of a joint effect from the effect's track at `index` (counted from 1): its position (with the
    effect's own offset), colour, angles and scale, pushed toward the camera unless the part follows its own angles.
-   Returns 1 when it filled the part.
-   A draft: 109 of the original's instructions differ (the original copies the offset as a doubleword and a word).
    File 1 only. */
-#ifdef NON_MATCHING /* REG-ONLY, 109 words off, confidence high: asm read in full; the original keeps the piece and program pointers in saved registers and copies the vector as a doubleword and a word; next: copy the offset with a struct assignment */
 #ifdef VERSION_F1
 s32 apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate(JointProgram *p, EffectPiece *piece, s32 index) {
+    JVec3 offset;
     PieceChannels ch;
-    f32 offset[3];
-    s32 i;
 
-    if (piece == NULL || index == 0) {
-        return 0;
+    if (piece != NULL && index != 0) {
+        ch.translation.v[0] = ch.translation.v[1] = ch.translation.v[2] = 0.0f;
+        ch.scale.v[0] = ch.scale.v[1] = ch.scale.v[2] = 1.0f;
+        ch.angle.x = ch.angle.y = ch.angle.z = 0;
+        Effect_SampleTrackPose(p, &ch, p->trackGroup, index - 1);
+        Eff_SamplePieceChannels(p, piece);
+        Effect_SampleTextureOffsets(p, piece, p->trackGroup, index - 1);
+        if (p->matrix != NULL) {
+            flvecApplyMat33(&offset, &ch.translation, p->matrix);
+        } else {
+            offset = ch.translation;
+        }
+        piece->pos[0] = p->pos[0] + offset.v[0];
+        piece->pos[1] = p->pos[1] + offset.v[1];
+        piece->pos[2] = p->pos[2] + offset.v[2];
+        piece->color[0] = p->color[0];
+        piece->color[1] = p->color[1];
+        piece->color[2] = p->color[2];
+        if (!(p->flags & 0x80)) {
+            piece->pos[0] += p->camOffset[0];
+            piece->pos[1] += p->camOffset[1];
+            piece->pos[2] += p->camOffset[2];
+            Effect_PushPartTowardCamera(p, piece, 20.0f);
+            piece->pos[0] -= p->camOffset[0];
+            piece->pos[1] -= p->camOffset[1];
+            piece->pos[2] -= p->camOffset[2];
+        } else {
+            ch.angle.z += p->spin;
+        }
+        piece->angle = ch.angle;
+        piece->scale = ch.scale;
+        return 1;
     }
-    for (i = 0; i < 3; i++) {
-        ch.translation[i] = 0.0f;
-        ch.scale[i] = 1.0f;
-    }
-    for (i = 0; i < 4; i++) {
-        ch.angle[i] = 0;
-    }
-    Effect_SampleTrackPose(p, &ch, p->trackGroup, index - 1);
-    Eff_SamplePieceChannels(p, piece);
-    Effect_SampleTextureOffsets(p, piece, p->trackGroup, index - 1);
-    if (!(p->matrix != NULL)) {
-        offset[0] = ch.translation[0];
-        offset[1] = ch.translation[1];
-        offset[2] = ch.translation[2];
-    } else {
-        flvecApplyMat33(offset, ch.translation, p->matrix);
-    }
-    piece->pos[0] = p->pos[0] + offset[0];
-    piece->pos[1] = p->pos[1] + offset[1];
-    piece->pos[2] = p->pos[2] + offset[2];
-    piece->color[0] = p->color[0];
-    piece->color[1] = p->color[1];
-    piece->color[2] = p->color[2];
-    if (!(p->flags & 0x80)) {
-        piece->pos[0] += p->camOffset[0];
-        piece->pos[1] += p->camOffset[1];
-        piece->pos[2] += p->camOffset[2];
-        Effect_PushPartTowardCamera(p, piece, 20.0f);
-        piece->pos[0] -= p->camOffset[0];
-        piece->pos[1] -= p->camOffset[1];
-        piece->pos[2] -= p->camOffset[2];
-    } else {
-        ch.angle[2] += p->spin;
-    }
-    piece->angle[0] = ch.angle[0];
-    piece->angle[1] = ch.angle[1];
-    piece->angle[2] = ch.angle[2];
-    piece->angle[3] = ch.angle[3];
-    piece->scale[0] = ch.scale[0];
-    piece->scale[1] = ch.scale[1];
-    piece->scale[2] = ch.scale[2];
-    return 1;
+    return 0;
 }
 #endif
-#endif
-
 /* A task running the delayed ten-channel curve (its start fields). */
 typedef struct {
     u8 pad0[4];

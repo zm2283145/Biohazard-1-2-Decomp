@@ -6178,7 +6178,7 @@ game,PoseWork_TickThrownArc,0x552f50,1196,shared,src/game/not_sorted_yet/not_sor
 game,func_00553990,0x553400,96,shared,src/game/not_sorted_yet/not_sorted_yet_17.c,False,False,True
 game,func_00553460,0x553460,1256,original,,False,False,True
 game,tick_rising_pose_work,0x553950,216,shared,src/game/not_sorted_yet/not_sorted_yet_12.c,False,False,True
-game,Shot_FlyStraightThenReplace,0x553a30,680,original,,False,False,True
+game,Shot_FlyStraightThenReplace,0x553a30,680,shared,src/game/not_sorted_yet/not_sorted_yet_51.c,False,False,True
 game,Shot_StepDropBelowFloor,0x553ce0,436,shared,src/game/not_sorted_yet/shot_step_drop_below_floor.c,False,False,True
 game,spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work,0x553ea0,160,shared,src/game/not_sorted_yet/not_sorted_yet_17.c,False,False,True
 game,func_00553F40,0x553f40,156,original,,False,False,True
@@ -9666,7 +9666,7 @@ game,func_0068C460,0x68c460,132,version,src/game/rooms/objects/objects_2_f2.c,Fa
 game,func_0068C4F0,0x68c4f0,188,version,src/game/rooms/objects/objects_2_f2.c,False,False,True
 game,func_0068C5B0,0x68c5b0,152,version,src/game/rooms/objects/objects_2_f2.c,False,False,True
 game,func_0068C650,0x68c650,456,original,,False,False,True
-game,func_0067ED70,0x68c820,1364,draft,src/game/rooms/lights/lights.c,False,True,True
+game,func_0067ED70,0x68c820,1364,shared,src/game/rooms/lights/lights.c,False,False,True
 game,select_cached_render_pipeline_mode,0x68cd80,132,shared,src/game/rooms/lights/lights.c,False,False,True
 game,publish_primary_scene_light_directions,0x68ce10,920,shared,src/game/rooms/lights/lights.c,False,False,True
 game,publish_scene_primary_color_adjustment,0x68d1b0,408,shared,src/game/rooms/lights/lights.c,False,False,True
@@ -9720,7 +9720,7 @@ game,start_door_slot_program_from_zone,0x691260,436,shared,src/game/rooms/door_i
 game,choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate,0x691420,400,shared,src/game/rooms/rooms_3.c,False,False,True
 game,start_switch_anim_c,0x6915b0,428,shared,src/game/rooms/rooms_2.c,False,False,True
 game,start_switch_anim_1d,0x691760,428,shared,src/game/rooms/rooms_2.c,False,False,True
-game,commit_admitted_scene_program_terminal_first_segment_matrix_candidate,0x691910,524,draft,src/game/rooms/rooms_3.c,False,True,True
+game,commit_admitted_scene_program_terminal_first_segment_matrix_candidate,0x691910,524,shared,src/game/rooms/rooms_3.c,False,False,True
 game,restart_current_scene_program_curve_group_at_existing_cursor_candidate,0x691b20,84,shared,src/game/rooms/rooms_3.c,False,False,True
 game,restart_scene_slot_curve_from_direct_remap_selector_candidate,0x691b80,68,shared,src/game/rooms/rooms_3.c,False,False,True
 game,request_position_sound_with_scenario_slot_byte_or_event_half_candidate,0x691bd0,52,shared,src/game/rooms/rooms_2.c,False,False,True

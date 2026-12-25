@@ -42,7 +42,7 @@ address,size,name,source
 0x52d0f0,96,initialize_category_ten_work_matrix_then_service_state_one_model_update,src/game/player/player_15.c
 0x52d150,384,,
 0x52d2d0,1264,Npc_EvalTimelinePose,src/game/player/player_29.c
-0x52d7c0,528,,
+0x52d7c0,520,Msg_AttachThing,src/game/game_flow/messages/message_attach_f1.c
 0x52d9d0,1024,,
 0x52ddd0,228,tick_surface_mark,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x52dec0,368,Effect_CreateOwnedByMode,src/game/not_sorted_yet/not_sorted_yet_27.c
@@ -53,7 +53,7 @@ address,size,name,source
 0x52e690,80,,
 0x52e6e0,16,,
 0x52e6f0,220,func_005426E0,src/game/not_sorted_yet/not_sorted_yet.c
-0x52e7d0,544,,
+0x52e7d0,536,apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate,src/game/not_sorted_yet/not_sorted_yet_51.c
 0x52e9f0,44,Effect_FreePartsAndSlotB,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x52ea20,392,Effect_RunOwnerParticleBursts,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x52ebb0,344,Effect_SpawnRandomColourParticle,src/game/not_sorted_yet/not_sorted_yet_27.c
@@ -227,7 +227,7 @@ address,size,name,source
 0x53fc70,1172,PoseWork_TickThrownHeldItem,src/game/not_sorted_yet/not_sorted_yet_17.c
 0x540110,104,Shot_ReleaseWhenDone,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x540180,228,tick_rising_pose_work,src/game/not_sorted_yet/not_sorted_yet_12.c
-0x540270,688,,
+0x540270,680,Shot_FlyStraightThenReplace,src/game/not_sorted_yet/not_sorted_yet_51.c
 0x540520,436,Shot_StepDropBelowFloor,src/game/not_sorted_yet/shot_step_drop_below_floor.c
 0x5406e0,160,spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work,src/game/not_sorted_yet/not_sorted_yet_17.c
 0x540780,280,Effect_WalkOnFloorWithFollower,src/game/not_sorted_yet/not_sorted_yet_31.c
@@ -3013,7 +3013,7 @@ address,size,name,source
 0x647b90,60,script_op_clear_alternate_actor_mapping,src/game/scripts/scripts_11_f1.c
 0x647bd0,60,script_op_set_alternate_actor_mapping,src/game/scripts/scripts_11_f1.c
 0x647c10,260,script_op_adjust_actor_matrix,src/game/scripts/scripts_11_f1.c
-0x647d20,208,,
+0x647d20,196,Scr_SetActorState,src/game/scripts/scripts.c
 0x647df0,208,,
 0x647ec0,208,,
 0x647f90,32,,
@@ -3622,7 +3622,7 @@ address,size,name,source
 0x66ce20,400,choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate,src/game/rooms/rooms_3.c
 0x66cfb0,428,start_switch_anim_c,src/game/rooms/rooms_2.c
 0x66d160,428,start_switch_anim_1d,src/game/rooms/rooms_2.c
-0x66d310,528,,
+0x66d310,524,commit_admitted_scene_program_terminal_first_segment_matrix_candidate,src/game/rooms/rooms_3.c
 0x66d520,84,restart_current_scene_program_curve_group_at_existing_cursor_candidate,src/game/rooms/rooms_3.c
 0x66d580,68,restart_scene_slot_curve_from_direct_remap_selector_candidate,src/game/rooms/rooms_3.c
 0x66d5d0,8,func_00683D40,src/game/rooms/door_slot_motion_f1.c

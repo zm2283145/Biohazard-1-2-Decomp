@@ -42,7 +42,7 @@ address,size,name,source
 0x5710f0,96,initialize_category_ten_work_matrix_then_service_state_one_model_update,src/game/player/player_15.c
 0x571150,384,,
 0x5712d0,1264,Npc_EvalTimelinePose,src/game/player/player_29.c
-0x5717c0,528,,
+0x5717c0,520,Msg_AttachThing,src/game/game_flow/messages/message_attach_f1.c
 0x5719d0,1024,,
 0x571dd0,228,tick_surface_mark,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x571ec0,368,Effect_CreateOwnedByMode,src/game/not_sorted_yet/not_sorted_yet_27.c
@@ -53,7 +53,7 @@ address,size,name,source
 0x572690,80,Effect_RunStepOrEndIfTargetGone,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5726e0,16,,
 0x5726f0,220,func_005426E0,src/game/not_sorted_yet/not_sorted_yet.c
-0x5727d0,544,,
+0x5727d0,536,apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate,src/game/not_sorted_yet/not_sorted_yet_51.c
 0x5729f0,44,Effect_FreePartsAndSlotB,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x572a20,392,Effect_RunOwnerParticleBursts,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x572bb0,344,Effect_SpawnRandomColourParticle,src/game/not_sorted_yet/not_sorted_yet_27.c
@@ -227,7 +227,7 @@ address,size,name,source
 0x583c50,1172,PoseWork_TickThrownHeldItem,src/game/not_sorted_yet/not_sorted_yet_17.c
 0x5840f0,104,Shot_ReleaseWhenDone,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x584160,228,tick_rising_pose_work,src/game/not_sorted_yet/not_sorted_yet_12.c
-0x584250,688,,
+0x584250,680,Shot_FlyStraightThenReplace,src/game/not_sorted_yet/not_sorted_yet_51.c
 0x584500,436,Shot_StepDropBelowFloor,src/game/not_sorted_yet/shot_step_drop_below_floor.c
 0x5846c0,160,spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work,src/game/not_sorted_yet/not_sorted_yet_17.c
 0x584760,280,Effect_WalkOnFloorWithFollower,src/game/not_sorted_yet/not_sorted_yet_31.c
@@ -1472,7 +1472,7 @@ address,size,name,source
 0x5f1260,152,Msg_ClearActors,src/game/game_flow/messages/message_load.c
 0x5f1300,84,Players_FindFreeSlot,src/game/game_flow/messages/message_characters.c
 0x5f1360,108,Msg_ClaimThingSlot,src/game/game_flow/messages/message_load.c
-0x5f13d0,416,,
+0x5f13d0,408,configure_scene_actor,src/game/game_flow/game_setup/event_message_scene_end.c
 0x5f1570,880,,
 0x5f18e0,96,Msg_FindCameraChunk,src/game/game_flow/messages/message_data.c
 0x5f1940,140,Msg_AllSeenToEnd,src/game/game_flow/messages/message_data.c
@@ -3043,7 +3043,7 @@ address,size,name,source
 0x690620,60,script_op_clear_alternate_actor_mapping,src/game/scripts/scripts_11_f1.c
 0x690660,60,script_op_set_alternate_actor_mapping,src/game/scripts/scripts_11_f1.c
 0x6906a0,260,script_op_adjust_actor_matrix,src/game/scripts/scripts_11_f1.c
-0x6907b0,208,,
+0x6907b0,196,Scr_SetActorState,src/game/scripts/scripts.c
 0x690880,208,,
 0x690950,208,,
 0x690a20,32,,
@@ -3652,7 +3652,7 @@ address,size,name,source
 0x6b58c0,400,choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate,src/game/rooms/rooms_3.c
 0x6b5a50,428,start_switch_anim_c,src/game/rooms/rooms_2.c
 0x6b5c00,428,start_switch_anim_1d,src/game/rooms/rooms_2.c
-0x6b5db0,528,,
+0x6b5db0,524,commit_admitted_scene_program_terminal_first_segment_matrix_candidate,src/game/rooms/rooms_3.c
 0x6b5fc0,84,restart_current_scene_program_curve_group_at_existing_cursor_candidate,src/game/rooms/rooms_3.c
 0x6b6020,68,restart_scene_slot_curve_from_direct_remap_selector_candidate,src/game/rooms/rooms_3.c
 0x6b6070,8,func_00683D40,src/game/rooms/door_slot_motion_f1.c

@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-103 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+96 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -48,8 +48,7 @@ Starting a game, changing rooms, event flags, record points, the results.
 |---|---|---|---|---|
 | `CharModel_ClearSlot` | `game` 005BB710 | 42 | [draft](../../src/game/game_flow/game_setup/model_loading.c#L207) | Releases the model and the motion set held in a character slot and marks the slot empty |
 | `MsgSet_LoadMoves` | `game` 005BFE90 | 42 | [draft](../../src/game/game_flow/game_setup/event_message_scene_end.c#L128) | 20 of 42 words differ, registers and address order only: the original keeps the entry pointer in $t2 and reuses the slot offset for the output base Copies up to 15 (value, extra) entries of a ... |
-| `configure_scene_actor` | `game` 005C0720 | 102 | [draft](../../src/game/game_flow/game_setup/event_message_scene_end.c#L161) | Its name says: configure scene actor |
-| `Msg_AttachThing` | `game` 005417C0 | 129 | [draft](../../src/game/game_flow/messages/message_attach_f1.c#L26) | Puts a thing on node n of what it attaches to (a set's or another thing's model; category 10 keeps its node matrices in another list) |
+| `create_traced_surface_mark_with_forward_and_downward_fallback_candidate` | `game` 005419D0 | 255 | [message_attach_f1.c](../../src/game/game_flow/messages/message_attach_f1.c) | Its name says: create traced surface mark with forward and downward fallback |
 | `Msg_ReserveCharacters` | `game` 005C00E0 | 308 | [draft](../../src/game/game_flow/messages/message_actors_f1.c#L48) | When a message starts: reserves and sets up the characters its entries ask for (by id, or from the listed players) and tells the game which ids are taken |
 | `func_005BF950` | `game` 005BF950 | 336 | [event_messages.c](../../src/game/game_flow/game_setup/event_messages.c) | Called by Msg\_LoadResources. Calls Msg\_ReserveCharacters, Msg\_ReleasePlayerModels, publish\_actor\_category\_model\_variant\_and\_pose\_dirty\_bytes |
 
@@ -60,9 +59,7 @@ Code whose place nobody has worked out yet.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `Npc_WayStand` | `game` 0058C380 | 78 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1120) | Way 0 (standing about): after two frames, a character not busy with something (actions 3-5, 7) goes back to standing |
-| `apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate` | `game` 005427C0 | 134 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_51.c#L1132) | Fills a part of a joint effect from the effect's track at `index` (counted from 1): its position (with the effect's own offset), colour, angles and scale, pushed toward the camera unless the part ... |
 | `Job_WatchRoomCounterWithBurstsB` | `game` 005714D0 | 162 | [draft](../../src/game/not_sorted_yet/place_actor_from_scene_record.c#L429) | The same job as Job\_WatchRoomCounterWithBurstsA with another set of effects, sounds and event flags (0x105 at 80, 0x104 at 0) |
-| `Shot_FlyStraightThenReplace` | `game` 00553FD0 | 170 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_51.c#L695) | Flies a thrown pose effect forward 50 units a frame; when its time runs out or it hits, it is replaced by the effect a table names (a white flash for 0x6B) or is released |
 | `func_00548520` | `game` 00548520 | 179 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L541) | Spawns the hit effects of a shot fx owned by owner, by the owner's kind (byte 3) and the effect kind: kinds 0 and 2 one effect at pos (or fx's position), kind 3 the same dropped to a floor of kind ... |
 | `Job_WatchRoomCounterWithBurstsA` | `game` 005711F0 | 181 | [draft](../../src/game/not_sorted_yet/place_actor_from_scene_record.c#L355) | A job that watches one of the room's counters |
 | `tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candidate` | `game` 00589770 | 186 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_13.c#L988) | Job: asks for timed claim args[0] for our player (it waits, code 5); once it is ours, sets the character's standing place and heading from the spot args[1] (its part's matrix and the offset ... |
@@ -112,7 +109,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `Char_PlaceHandItem` | `game` 006313A0 | 231 | [draft](../../src/game/player/player.c#L2880) | Puts the item in o's hand on bone bone (15: the left hand, mirrored): its matrix from the bone's, turned and moved as the weapon table says for the character |
 | `func_005EA8B0` | `game` 005EA8B0 | 233 | [hanging_bones_f1.c](../../src/game/player/hanging_bones_f1.c) | Called by Enemy\_RunMotionEvents. Calls Enemy\_PlaySoundAtFrame |
 | `dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate` | `game` 005EAF10 | 252 | [player_3.c](../../src/game/player/player_3.c) | Its name says: dispatch actor 61c3e0 root with surface modes and collision admission |
-| `create_traced_surface_mark_with_forward_and_downward_fallback_candidate` | `game` 005419D0 | 255 | [player_29.c](../../src/game/player/player_29.c) | Its name says: create traced surface mark with forward and downward fallback |
 | `Net_RecvFlagMsg` | `game` 0064C130 | 258 | [draft](../../src/game/player/player_5.c#L1845) | A flag message from another player (online): 0 an event flag, 1 a flag word, 2 / 3 a mark taken or given back (the server's word on it when we're it, is\_session\_up), 4 several flag words' values, 5 ... |
 | `tick_actor_route_endpoint_and_room_transfer_sequence_candidate` | `game` 005F46A0 | 292 | [draft](../../src/game/player/commands/commands_f1.c#L38) | Its name says: tick actor route endpoint and room transfer sequence |
 | `Char_TiltToGround` | `game` 00633D80 | 309 | [draft](../../src/game/player/player.c#L2173) | Tilts o to the ground under it (when 0x548 bit 0 is on; players and NPCs start it when 0xBA0 bit 3 is set): three floor heights around it give the slope, and the matrix is blended toward it by unkB90 ... |
@@ -132,12 +128,10 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `filter_collision_record_by_type_masks` | `game` 005E6050 | 97 | [draft](../../src/game/rooms/collision/collision.c#L191) | Whether triangle t counts: its kind (low byte) is one of the bits of want's low half, its flags (high half) meet want's, it isn't one of skip's kinds or flags nor switched off (gCollGrids.unk40[0]), ... |
-| `commit_admitted_scene_program_terminal_first_segment_matrix_candidate` | `game` 00683A80 | 131 | [draft](../../src/game/rooms/rooms_3.c#L519) | Starts switch n (when the room has it) as its zone says |
 | `Coll_PushOutVector` | `game` 005E8180 | 163 | [draft](../../src/game/rooms/collision/collision.c#L802) | The push off wall touch i for sweep s, into out (1; 0 when there is none): a face's out along its normal from the touch, an edge's away from the edge point; either as far as the sphere's centre then ... |
 | `task_slide_door_slot_along_z` | `game` 006841A0 | 211 | [draft](../../src/game/rooms/door_slot_motion_f1.c#L119) | Slides the door's model along its own z by the curve of the character's motion group, asking for the curve's sounds as the frames pass; at the end the task lets go of the slot |
 | `test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate` | `game` 0067D190 | 256 | [draft](../../src/game/rooms/objects/objects_10_f1.c#L115) | Its name says: test room grid object direction against padded static mask and cell owners |
 | `start_door_slot_program_for_character` | `game` 00682FC0 | 257 | [draft](../../src/game/rooms/door_slot_motion_f1.c#L32) | Claims the slot of the door model for the character going through it and starts the program the character's door action asks for |
-| `func_0067ED70` | `game` 0067ED70 | 325 | [draft](../../src/game/rooms/lights/lights.c#L80) | Called by Game\_ClearAllSubsystems |
 | `query_swept_sphere_grid_and_collect_contacts_candidate` | `game` 005E63E0 | 427 | [draft](../../src/game/rooms/collision/collision.c#L416) | A sphere of radius r moving from from to to against the walls (the triangles of the four cells round to, then the objects' own) that filter\_collision\_record\_by\_type\_masks says count for want, skip ... |
 | `interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate` | `game` 00681820 | 473 | [draft](../../src/game/rooms/lights/lights_5_f1.c#L89) | Moves a cutscene light's work on by one frame: between its key and the next one (position by a curve, colours, radius and the last value in even steps), or fixed to the key when it is the last |
 
@@ -149,7 +143,6 @@ The scripts that run a room's events.
 |---|---|---|---|---|
 | `func_006D3B60` | `game` 006D3B60 | 155 | [draft](../../src/game/scripts/scripts_f1.c#L690) | Picks the actor's next action from the table row the dice choose, by whether its target is past 300 units, and arms its wait; an action 6, step 1 with no unkD65 starts motion 4 at the frame ... |
 | `func_006CCEE0` | `game` 006CCEE0 | 179 | [draft](../../src/game/scripts/scripts_3.c#L148) | Called by Script\_RunThread. Calls interpret\_context\_filtered\_room\_script |
-| `script_op_scenario1c_reassign_type1b_room_candidate` | `game` 006626A0 | 185 | [draft](../../src/game/scripts/scripts_13_f1.c#L72) | In scenario 0x1C, moves the type 0x1B enemy set named by the script op to the room a living player is in, unless two such sets already stand there, and marks the players that are out of game for that ... |
 
 ## Game: talk
 

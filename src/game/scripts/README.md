@@ -589,8 +589,7 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | Function | What it does |
 |---|---|
 | `script_op_set_flag_on_actor_pair_match` | Script command: sets an event flag when a character matching the two given bytes is found; returns 0 |
-
-Drafts that do not match the game yet: `script_op_scenario1c_reassign_type1b_room_candidate`.
+| `script_op_scenario1c_reassign_type1b_room_candidate` | In scenario 0x1C, moves the type 0x1B enemy set named by the script op to the room a living player is in, unless two such sets already stand there, and marks ... |
 
 ### [scripts_14_f2.c](scripts_14_f2.c)
 

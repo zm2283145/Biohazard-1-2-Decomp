@@ -68,20 +68,20 @@ s32 script_op_set_flag_on_actor_pair_match(s32 *args) {
    such sets already stand there, and marks the players that are out of game for that set to come back (flag 0x1000);
    always returns 0.
    File 1 only. */
-#ifdef NON_MATCHING /* REG-ONLY, 124 words off, confidence high: asm read in full; 199 against 185 instructions, the original keeps the player and record pointers in saved registers and reads the player count as a signed byte; next: use pointer walks over the player pool and the set records */
 s32 script_op_scenario1c_reassign_type1b_room_candidate(u8 *op) {
     s8 count[0x24];
     s16 i;
-    s16 j;
-    u8 room = 0;
+    DrawObjFull *p;
+    SetRecord *rec;
+    u8 room;
     u8 id;
 
+    room = 0;
     if (gOptionsScenario[0] != 0x1C) {
         return 0;
     }
-    for (i = 0; i < D_0023BE14; i++) {
-        DrawObjFull *p = &gPlayers[i];
-
+    p = gPlayers;
+    for (i = 0; i < *(s8 *)&D_0023BE14; i++, p++) {
         if (p->active == 0 || Char_IsOutOfGame(p, 0) != 0) {
             continue;
         }
@@ -102,10 +102,9 @@ s32 script_op_scenario1c_reassign_type1b_room_candidate(u8 *op) {
     }
     id = op[0];
     memset(count, 0, sizeof(count));
-    for (j = 0; j < (u8)D_0048C01E[0]; j++) {
-        SetRecord *rec = &gEnemySets[j];
-
-        if (rec->type == 0x1B && (D_0048AC10.setBits[rec->flag >> 5] & (1 << (rec->flag & 0x1F))) && rec->room < 0x24
+    rec = gEnemySets;
+    for (i = 0; i < (u8)D_0048C01E[0]; i++, rec++) {
+        if (rec->type == 0x1B && (D_0048AC10.setBits[(u32)rec->flag >> 5] & (1 << (rec->flag & 0x1F))) && rec->room < 0x24
             && id != rec->flag) {
             count[rec->room]++;
         }
@@ -113,23 +112,20 @@ s32 script_op_scenario1c_reassign_type1b_room_candidate(u8 *op) {
     if (count[room] >= 2) {
         return 0;
     }
-    for (j = 0; j < (u8)D_0048C01E[0]; j++) {
-        SetRecord *rec = &gEnemySets[j];
-
+    rec = gEnemySets;
+    for (i = 0; i < (u8)D_0048C01E[0]; i++, rec++) {
         if (rec->flag == id && rec->type == 0x1B) {
             rec->room = room;
             rec->unk2A = 5;
             break;
         }
     }
-    for (i = 0; i < D_0023BE14; i++) {
-        DrawObjFull *p = &gPlayers[i];
-
+    p = gPlayers;
+    for (i = 0; i < *(s8 *)&D_0023BE14; i++, p++) {
         if (p->active != 0 && Char_IsOutOfGame(p, 0) != 0 && p->character == id - 0x10) {
             p->status |= 0x1000;
-            return 0;
+            break;
         }
     }
     return 0;
 }
-#endif

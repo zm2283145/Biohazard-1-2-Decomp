@@ -690,7 +690,7 @@ address,size,name,source
 0x5e7530,96,func_00553990,src/game/not_sorted_yet/not_sorted_yet_17.c
 0x5e7590,1280,,
 0x5e7a90,228,tick_rising_pose_work,src/game/not_sorted_yet/not_sorted_yet_12.c
-0x5e7b80,688,,
+0x5e7b80,680,Shot_FlyStraightThenReplace,src/game/not_sorted_yet/not_sorted_yet_51.c
 0x5e7e30,436,Shot_StepDropBelowFloor,src/game/not_sorted_yet/shot_step_drop_below_floor.c
 0x5e7ff0,160,spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work,src/game/not_sorted_yet/not_sorted_yet_17.c
 0x5e8090,160,,
@@ -3726,7 +3726,7 @@ address,size,name,source
 0x70bae0,60,func_0066FCD0,src/game/scripts/scripts_11_f2.c
 0x70bb20,60,func_0066FD10,src/game/scripts/scripts_11_f2.c
 0x70bb60,260,script_op_adjust_actor_matrix,src/game/scripts/scripts_16_f2.c
-0x70bc70,208,,
+0x70bc70,196,Scr_SetActorState,src/game/scripts/scripts.c
 0x70bd40,208,,
 0x70be10,208,,
 0x70bee0,32,,
@@ -4303,7 +4303,7 @@ address,size,name,source
 0x72d5c0,400,choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate,src/game/rooms/rooms_3.c
 0x72d750,428,start_switch_anim_c,src/game/rooms/rooms_2.c
 0x72d900,428,start_switch_anim_1d,src/game/rooms/rooms_2.c
-0x72dab0,528,,
+0x72dab0,524,commit_admitted_scene_program_terminal_first_segment_matrix_candidate,src/game/rooms/rooms_3.c
 0x72dcc0,84,restart_current_scene_program_curve_group_at_existing_cursor_candidate,src/game/rooms/rooms_3.c
 0x72dd20,68,restart_scene_slot_curve_from_direct_remap_selector_candidate,src/game/rooms/rooms_3.c
 0x72dd70,52,request_position_sound_with_scenario_slot_byte_or_event_half_candidate,src/game/rooms/rooms_2.c

@@ -33,7 +33,9 @@ Drafts that do not match the game yet: `ReserveListedCharacter`, `ReserveFirstFr
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `Msg_AngleToRadians`, `Msg_AttachThing`.
+| Function | What it does |
+|---|---|
+| `Msg_AngleToRadians` |  |
 
 ### [message_characters.c](message_characters.c)
 

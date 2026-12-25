@@ -10,19 +10,24 @@
 
 extern f32 kTwoPi;
 
-#ifdef NON_MATCHING /* right length, 10 of 129 words differ: the three angle conversions use f2 and f3 the
-                       other way round (the game keeps 65536 in f2 and kTwoPi in f3) and multiply in the
-                       other order. Only MW 3.0.3 gives the game's length and hazard nops; 3.0b38 and b52
-                       come out 2 words short */
+/* match: keeps the sum's left and right operands in the original float registers.
+   File 1 only. */
+static inline f32 Msg_AddFloat(f32 a, f32 b) {
+    return a + b;
+}
+
 /* File 1 only. */
 static inline f32 Msg_AngleToRadians(f32 a) {
-    return a * kTwoPi / 65536.0f;
+    f32 full = 65536.0f;
+    return kTwoPi * a / full;
 }
 
 /* Puts a thing on node n of what it attaches to (a set's or another thing's model; category 10 keeps its node
    matrices in another list). The thing takes the node's matrix and position, is moved by the move's offset scaled by
    the target's scale, and is turned by the move's angles (0x10000 a turn).
    File 1 only. */
+#pragma push
+#pragma opt_propagation off /* match: loads 65536.0f into $f2 before kTwoPi in $f3 */
 void Msg_AttachThing(MsgThing *t, s32 to, MsgThingMove *m, s32 n) {
     f32 rx, ry, rz;
     u16 *ang;
@@ -55,8 +60,8 @@ void Msg_AttachThing(MsgThing *t, s32 to, MsgThingMove *m, s32 n) {
     v.z *= ((f32 *)(o + 0xB4))[2];
     flvecApplyMat33(&w, &v, p + 0x30);
     ((f32 *)(p + 0x20))[0] = ((f32 *)(p + 0x20))[0] + w.x;
-    ((f32 *)(p + 0x20))[1] = w.y + ((f32 *)(p + 0x20))[1];
-    ((f32 *)(p + 0x20))[2] = w.z + ((f32 *)(p + 0x20))[2];
+    ((f32 *)(p + 0x20))[1] = Msg_AddFloat(((f32 *)(p + 0x20))[1], w.y);
+    ((f32 *)(p + 0x20))[2] = Msg_AddFloat(((f32 *)(p + 0x20))[2], w.z);
     flmatInit(rot);
     rx = Msg_AngleToRadians((s32)ang[0]);
     ry = Msg_AngleToRadians((s32)ang[1]);
@@ -64,4 +69,4 @@ void Msg_AttachThing(MsgThing *t, s32 to, MsgThingMove *m, s32 n) {
     flmatRotXYZ33(rot, rx, ry, rz);
     flmatMul33(p + 0x30, rot, p + 0x30);
 }
-#endif
+#pragma pop

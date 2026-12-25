@@ -75,8 +75,8 @@ void publish_global_light_parameter_blocks(void);
 void *func_00680880(void);
 
 void func_0067ED70(void);
-#ifdef NON_MATCHING   /* 58 of 325 words differ: the same stores and values, but the compiler schedules the constant loads (0x4304, 0x6F9 as float) and the colour stores in a different order */
-/* Both games. */
+/* Resets the scene's lighting, fog, and room light tables to their default values.
+   Both games. */
 void func_0067ED70(void) {
     D_00305FA0.a[0].w[7] = 0;
     D_00305FA0.a[0].w[6] = 0;
@@ -87,13 +87,10 @@ void func_0067ED70(void) {
     D_00305FA0.a[0].w[5] = 0;
     D_00305FA0.a[0].w[0] = 0;
     D_00305FA0.a[0].w[18] = 0;
-    D_00305FA0.b[1].w[17] = 132.0f;
     D_00305FA0.a[0].w[17] = 0;
-    D_00305FA0.b[1].w[18] = 340.0f;
     D_00305FA0.a[0].w[16] = 0;
     D_00305FA0.a[0].w[19] = 0;
     D_00305FA0.a[0].w[21] = 0;
-    D_00305FA0.b[1].w[16] = 1785;
     D_00305FA0.a[1].w[7] = 0;
     D_00305FA0.a[1].w[6] = 0;
     D_00305FA0.a[1].w[5] = 0;
@@ -110,6 +107,9 @@ void func_0067ED70(void) {
     D_00305FA0.a[2].w[0] = 0;
     D_00305FA0.enable[0] = 2;
     D_00305FA0.enable[2] = 1;
+    D_00305FA0.b[1].w[16] = 1785;
+    D_00305FA0.b[1].w[17] = 132.0f;
+    D_00305FA0.b[1].w[18] = 340.0f;
     D_00305FA0.enable[1] = 1;
     D_00305FA0.enable[3] = 1;
     D_00305FA0.b[0].w[7] = 0;
@@ -181,6 +181,7 @@ void func_0067ED70(void) {
     D_00305FA0.fogColor[0] = 0;
     D_00305FA0.unk31D = -1;
     D_00305FA0.fogNear = 100.0f;
+    D_00305FA0.fogFar = 4300;
     D_00305FA0.fogColor[1] = 0;
     D_00305FA0.fogColor[2] = 0;
     D_00305FA0.ambient[0] = 7;
@@ -188,7 +189,6 @@ void func_0067ED70(void) {
     D_00305FA0.ambient[2] = 0x14;
     D_00305FA0.ambient[3] = 0x80;
     D_00305FA0.color1[0] = 0xFF;
-    D_00305FA0.fogFar = 4300;
     D_00305FA0.color1[1] = 0xFF;
     D_00305FA0.color1[2] = 0xFF;
     D_00305FA0.color1[3] = 0xFF;
@@ -209,13 +209,27 @@ void func_0067ED70(void) {
     memset(gRoomLights, 0, sizeof(gRoomLights));
     D_00305FA0.unk328 = 0;
     D_00305FA0.unk31E = -1;
+#ifdef VERSION_F1
     D_00305FA0.mode = -1;
     D_00305FA0.unk32C = 1;
+#else
+    D_00305FA0.unk32C = 1;
+    D_00305FA0.mode = -1;
+#endif
     D_00305FA0.unk324 = 0;
     D_00305FA0.unk320 = 0;
     D_00305FA0.flags = 0;
-}
+#ifdef VERSION_F2
+    FIELD(&D_00305FA0, s8, 0x337) = -1;
+    FIELD(&D_00305FA0, s8, 0x336) = -1;
+    FIELD(&D_00305FA0, s8, 0x335) = -1;
+    FIELD(&D_00305FA0, s8, 0x334) = -1;
+    FIELD(&D_00305FA0, s8, 0x33B) = 0;
+    FIELD(&D_00305FA0, s8, 0x33A) = 0;
+    FIELD(&D_00305FA0, s8, 0x339) = 0;
+    FIELD(&D_00305FA0, s8, 0x338) = 0;
 #endif
+}
 
 /* Adds a value to a colour component and clamps the result to 0 to 255.
    Both games. */

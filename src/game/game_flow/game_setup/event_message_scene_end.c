@@ -149,19 +149,15 @@ void MsgSet_LoadMoves(s32 slot) {
 #endif
 #endif
 
-#ifdef NON_MATCHING   /* 9 words differ (registers in the item-owner branch) */
-
 /* Fills a scene actor from the roster entry whose character matches (copying the whole actor but keeping its kind),
    or sets it up fresh when none does, and starts it in action 6; an entry taken over from a roster slot of owner 1
    frees that slot's model.
    File 1 only. */
-#pragma push
-#pragma opt_loop_invariants off
 #ifdef VERSION_F1
 void configure_scene_actor(DrawObjFull *o, SceneActorSlot *slot, s8 owner) {
     SceneActorView *v = (SceneActorView *)o;
     s32 i;
-    u8 kind;
+    s32 kind;
     s32 found;
     u8 savedKind;
     s16 index;
@@ -169,7 +165,7 @@ void configure_scene_actor(DrawObjFull *o, SceneActorSlot *slot, s8 owner) {
     found = -1;
     kind = o->character;
     for (i = 0; i < 8; i++) {
-        if (gMsgWork.chr[i] == kind) {
+        if (gMsgWork.chr[i] == o->character) {
             slot->reused = 0;
             savedKind = o->kind;
             memcpy(o, &gPlayers[i], 0x10E0);
@@ -203,8 +199,6 @@ placed:
         D_003600C0[index] = 0xFF;
     }
 }
-#endif
-#pragma pop
 #endif
 
 #ifdef VERSION_F1

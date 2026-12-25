@@ -42,7 +42,7 @@ game	00541080	25	service_active_category_ten_model_records_in_fixed_sixteen_slot
 game	005410F0	24	initialize_category_ten_work_matrix_then_service_state_one_model_update	C	541150
 game	00541150	93	bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree	C	55C540 5412D0 55C5D0
 game	005412D0	316	Npc_EvalTimelinePose	C	
-game	005417C0	129	Msg_AttachThing	left	
+game	005417C0	129	Msg_AttachThing	C	
 game	005419D0	255	create_traced_surface_mark_with_forward_and_downward_fallback_candidate	left	5AC220 54D420 5E5BC0 5E5B40 620B70
 game	00541DD0	57	tick_surface_mark	C	620530
 game	00541EC0	92	Effect_CreateOwnedByMode	C	620B70 621600 560400 620C50
@@ -53,7 +53,7 @@ game	00542590	58	spawn_effect_b9_burst	C	620DB0
 game	00542680	20	Effect_RunStepOrEndIfTargetGone	C	
 game	005426D0	4	Effect_ShowAndRunStep1	C	5426E0
 game	005426E0	55	func_005426E0	C	5427C0
-game	005427C0	134	apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate	left	560080 560430 560680 6214C0
+game	005427C0	134	apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate	C	560080 560430 560680 6214C0
 game	005429E0	11	Effect_FreePartsAndSlotB	C	621540 620530
 game	00542A10	98	Effect_RunOwnerParticleBursts	C	621540 620530 542BA0
 game	00542BA0	85	Effect_SpawnRandomColourParticle	C	620DB0
@@ -227,7 +227,7 @@ game	00553990	24	func_00553990	C
 game	005539F0	290	PoseWork_TickThrownHeldItem	C	5E5B40 552080 680410 5A9960
 game	00553E80	26	Shot_ReleaseWhenDone	C	552BA0
 game	00553EF0	54	tick_rising_pose_work	C	552BA0
-game	00553FD0	170	Shot_FlyStraightThenReplace	left	5AE5E0 5A9960 680260 552BA0
+game	00553FD0	170	Shot_FlyStraightThenReplace	C	5AE5E0 5A9960 680260 552BA0
 game	00554280	109	Shot_StepDropBelowFloor	C	548520 5E5B40 552BA0
 game	00554440	40	spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work	C	620DA0 680330 552BA0
 game	005544E0	70	Effect_WalkOnFloorWithFollower	C	55D750 552BA0 5E5B40
@@ -1472,7 +1472,7 @@ game	005C00E0	308	Msg_ReserveCharacters	left	5BFFA0 5C0650 5C0720 5C00B0 5C0020
 game	005C05B0	38	Msg_ClearActors	C	541010
 game	005C0650	21	Players_FindFreeSlot	C	
 game	005C06B0	27	Msg_ClaimThingSlot	C	
-game	005C0720	102	configure_scene_actor	left	5BB710
+game	005C0720	102	configure_scene_actor	C	5BB710
 game	005C08C0	205	Msg_ReadEventFile	C	
 game	005C0C00	23	Msg_FindCameraChunk	C	
 game	005C0C60	35	Msg_AllSeenToEnd	C	
@@ -3124,7 +3124,7 @@ game	006623C0	40	script_op_clear_flag	C	64F710
 game	00662460	11	script_op_three_byte_adapter_5a8f40	C	578AA0
 game	00662490	93	Scr_SetFlagWhenEnemiesInZone	C	5AC010 5403E0
 game	00662610	35	script_op_update_matching_scene_record_transform	C	
-game	006626A0	185	script_op_scenario1c_reassign_type1b_room_candidate	left	634640
+game	006626A0	185	script_op_scenario1c_reassign_type1b_room_candidate	C	634640
 game	00662990	63	script_op_set_resource_quantity_with_cap_candidate	C	584500 583E30 583EA0 5628C0
 game	00662A90	10	script_op_resource_signed_byte_adapter	C	562A10
 game	00662AC0	60	script_op_set_session_flag_from_actor_resource_test	C	5C14C0
@@ -3601,7 +3601,7 @@ game	0067EBF0	20	get_room_grid_object_type_primary_request_threshold_candidate	C
 game	0067EC40	20	get_room_grid_object_type_signed_parameter4_candidate	C	
 game	0067EC90	20	get_room_grid_object_type_param5	C	
 game	0067ECE0	34	reset_room_grid_object_request_state	C	67AF70 67CA80
-game	0067ED70	325	func_0067ED70	left	
+game	0067ED70	325	func_0067ED70	C	
 game	0067F290	33	select_cached_render_pipeline_mode	C	67F320 67F6C0 67F860
 game	0067F320	230	publish_primary_scene_light_directions	C	
 game	0067F6C0	102	publish_scene_primary_color_adjustment	C	
@@ -3652,7 +3652,7 @@ game	006833D0	109	start_door_slot_program_from_zone	C	551820 5A79E0
 game	00683590	100	choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate	C	551820 5A79E0
 game	00683720	107	start_switch_anim_c	C	551820 5A79E0
 game	006838D0	107	start_switch_anim_1d	C	551820 5A79E0
-game	00683A80	131	commit_admitted_scene_program_terminal_first_segment_matrix_candidate	left	551820 5A79E0 682CC0
+game	00683A80	131	commit_admitted_scene_program_terminal_first_segment_matrix_candidate	C	551820 5A79E0 682CC0
 game	00683C90	21	restart_current_scene_program_curve_group_at_existing_cursor_candidate	C	
 game	00683CF0	17	restart_scene_slot_curve_from_direct_remap_selector_candidate	C	
 game	00683D40	2	func_00683D40	C	
