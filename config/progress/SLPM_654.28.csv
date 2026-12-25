@@ -5875,7 +5875,7 @@ game,Grid_FirstTriangleHit,0x54d420,196,shared,src/game/not_sorted_yet/collision
 game,Coll_IsLineBlocked,0x54d4f0,168,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,choose_forward_xz_rectangle_exit_side_and_inset_target_candidate,0x54d5a0,636,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Coll_NearestTriangleHitWithRadius,0x54d820,772,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
-game,query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate,0x54db30,1084,draft,src/game/not_sorted_yet/collision_and_npc_movement.c,False,True,True
+game,query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate,0x54db30,1084,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Task_CopyMatricesScaledByFrame,0x54df70,884,shared,src/game/not_sorted_yet/not_sorted_yet_31.c,False,False,True
 game,task_copy_anchor_matrices_and_delay_offset_for_f6_motion_windows_candidate,0x54e2f0,936,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,enter_actor_action_one_d7,0x54e6a0,88,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
@@ -6694,7 +6694,7 @@ game,DoorZone_TouchPrompt,0x592720,448,shared,src/game/not_sorted_yet/not_sorted
 game,Zone_MarkUsedAndFlagPlayer,0x5928e0,248,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,Zone_OnDoorTouched,0x5929e0,3896,shared,src/game/game_flow/door_zones.c,False,False,True
 game,set_missing_session_flag,0x593920,148,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
-game,Zone_SetFlagOnEntry,0x5939c0,580,draft,src/game/not_sorted_yet/trigger_zones.c,False,True,True
+game,Zone_SetFlagOnEntry,0x5939c0,580,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,0x593c10,904,shared,src/game/not_sorted_yet/trigger_zone_item_checks.c,False,False,True
 game,reset_collision_proxy_type_five_contact_status_fields_candidate,0x593fa0,56,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,Zone_ShowMessageOnEntry,0x593fe0,820,draft,src/game/not_sorted_yet/trigger_zones.c,False,True,True
@@ -6711,7 +6711,7 @@ game,Count_PushContact,0x595410,276,shared,src/game/rooms/push_zone.c,False,Fals
 game,Zone_MarkTouchingCharacter,0x595530,128,shared,src/game/rooms/push_zone.c,False,False,True
 game,Char_TurnToGridExitSide,0x5955b0,232,shared,src/game/rooms/push_zone.c,False,False,True
 game,collision_proxy_request_class_zero_actor,0x5956a0,100,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
-game,create_type84_proxy,0x595710,972,draft,src/game/not_sorted_yet/trigger_zones.c,False,True,True
+game,create_type84_proxy,0x595710,972,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,create_inactive_type85_proxy,0x595ae0,488,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,create_active_type80_proxy,0x595cd0,192,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,create_active_type81_proxy,0x595d90,196,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
@@ -6895,7 +6895,7 @@ game,Char_Breathe,0x5a61c0,664,shared,src/game/not_sorted_yet/collision_and_npc_
 game,Char_LerpBreathNodes,0x5a6460,456,shared,src/game/not_sorted_yet/char_lerp_breath_nodes.c,False,False,True
 game,set_head_node_height_by_mode,0x5a6630,228,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,Model_AdjustRootY,0x5a6720,280,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
-game,select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class,0x5a6840,356,draft,src/game/not_sorted_yet/not_sorted_yet_13.c,False,True,True
+game,select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class,0x5a6840,356,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,select_actor_resource_pose_motion_and_secondary_channel_pair_candidate,0x5a69b0,1144,version,src/game/not_sorted_yet/char_select_pose_motion_f1.c,False,False,True
 game,Char_StepDirectionalPose,0x5a6e30,440,shared,src/game/not_sorted_yet/not_sorted_yet_5.c,False,False,True
 game,Char_GetStrideFrame,0x5a6ff0,816,draft,src/game/not_sorted_yet/collision_and_npc_movement.c,False,True,True
@@ -9354,7 +9354,7 @@ game,func_00680CA0,0x680ca0,92,shared,src/game/rooms/lights/lights.c,False,False
 game,allocate_lighting_primary_record,0x680d00,108,shared,src/game/rooms/lights/lights.c,False,False,True
 game,score_light_payload,0x680d70,168,shared,src/game/rooms/lights/lights.c,False,False,True
 game,evaluate_cosine_radial_light_weight,0x680e20,204,shared,src/game/rooms/lights/lights.c,False,False,True
-game,select_top_two_eligible_lights,0x680ef0,1096,draft,src/game/rooms/lights/lights.c,False,True,True
+game,select_top_two_eligible_lights,0x680ef0,1096,shared,src/game/rooms/lights/lights.c,False,False,True
 game,add_rgb_vectors,0x681340,244,shared,src/game/rooms/lights/lights.c,False,False,True
 game,publish_base_lighting_block,0x681440,92,shared,src/game/rooms/lights/lights.c,False,False,True
 game,instantiate_default_lighting_handles,0x6814a0,148,shared,src/game/rooms/lights/lights_2.c,False,False,True
@@ -9368,7 +9368,7 @@ game,tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidat
 game,evaluate_float_time_pairs_linear_and_mark_end_candidate,0x6826a0,168,version,src/game/items/items_f1.c,False,False,True
 game,func_00682750,0x682750,164,shared,src/game/items/items_2.c,False,False,True
 game,Overlay_EmptyStub,0x682800,8,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
-game,tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate,0x682810,1188,draft,src/game/rooms/rooms_3.c,False,True,True
+game,tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate,0x682810,1188,shared,src/game/rooms/rooms_3.c,False,False,True
 game,set_door_slot_pose_from_first_key,0x682cc0,768,version,src/game/rooms/door_slot_motion_f1.c,False,False,True
 game,start_door_slot_program_for_character,0x682fc0,1028,draft,src/game/rooms/door_slot_motion_f1.c,False,True,True
 game,start_door_slot_program_from_zone,0x6833d0,436,shared,src/game/rooms/door_init_slot_program.c,False,False,True

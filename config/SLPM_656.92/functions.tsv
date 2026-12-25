@@ -126,7 +126,7 @@ game	0054BAB0	49	Grid_FirstTriangleHit	C	54B590 54B7E0
 game	0054BB80	42	Coll_IsLineBlocked	C	54B590 54B9F0
 game	0054BC30	159	choose_forward_xz_rectangle_exit_side_and_inset_target_candidate	C	
 game	0054BEB0	193	Coll_NearestTriangleHitWithRadius	C	5F3070 549380 5F31F0
-game	0054C1C0	271	query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate	left	5497B0 5F2060 5F2210 5F24B0 54BEB0
+game	0054C1C0	271	query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate	C	5497B0 5F2060 5F2210 5F24B0 54BEB0
 game	0054C600	118	func_0054C600	left	54AD50 63C390 57CE40 57D270 57D080
 game	0054C7E0	227	Task_CopyMatricesScaledByFrame	C	545800
 game	0054CB70	234	task_copy_anchor_matrices_and_delay_offset_for_f6_motion_windows_candidate	C	545800
@@ -999,7 +999,7 @@ game	00598F60	112	DoorZone_TouchPrompt	C	59A140
 game	00599120	62	Zone_MarkUsedAndFlagPlayer	C	
 game	00599220	966	Zone_OnDoorTouched	C	5436E0 5C8A10 597380 5430A0 543730 588DA0 544020 543FD0 543100 660310 543F10 59A140
 game	0059A140	37	set_missing_session_flag	C	5433F0
-game	0059A1E0	145	Zone_SetFlagOnEntry	left	5433F0 543620 543120
+game	0059A1E0	145	Zone_SetFlagOnEntry	C	5433F0 543620 543120
 game	0059A430	226	collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate	C	5433F0 543620 588F20 5C8A10 543100 5C5E00 5890F0
 game	0059A7C0	14	reset_collision_proxy_type_five_contact_status_fields_candidate	C	
 game	0059A800	250	func_0059A800	left	543A40 543A10 58E0A0 5430A0 5439E0 5439A0 5433F0 543620 543120 5952D0
@@ -1017,7 +1017,7 @@ game	0059BE10	69	Count_PushContact	C	68C1F0
 game	0059BF30	35	Zone_MarkTouchingCharacter	C	68ABA0
 game	0059BFC0	60	Char_TurnToGridExitSide	C	54BC30 68ACB0
 game	0059C0B0	28	CollisionProxy_StartJobOnTouch	C	58E0A0
-game	0059C120	243	create_type84_proxy	left	597420
+game	0059C120	243	create_type84_proxy	C	597420
 game	0059C4F0	122	create_inactive_type85_proxy	C	597420
 game	0059C6E0	48	create_active_type80_proxy	C	597420
 game	0059C7A0	49	create_active_type81_proxy	C	597420
@@ -1103,7 +1103,7 @@ game	005A6860	166	Char_Breathe	C
 game	005A6B00	114	Char_LerpBreathNodes	C	
 game	005A6CD0	57	set_head_node_height_by_mode	C	
 game	005A6DC0	70	Model_AdjustRootY	C	
-game	005A6EE0	89	select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class	left	55FB40
+game	005A6EE0	89	select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class	C	55FB40
 game	005A7050	311	func_005A7050	left	5A4BF0 5A46C0 55F660 55F600
 game	005A7530	133	func_005A7530	left	545530 55F8F0 55F600 55EEA0
 game	005A7750	271	func_005A7750	left	5A4570 5A5000 5A46C0 55F660 55F600
@@ -3733,7 +3733,7 @@ game	0068E900	23	func_00680CA0	C
 game	0068E960	27	allocate_lighting_primary_record	C	68E890
 game	0068E9D0	42	score_light_payload	C	
 game	0068EA80	51	evaluate_cosine_radial_light_weight	C	
-game	0068EB50	274	select_top_two_eligible_lights	left	68EA80 68EFA0
+game	0068EB50	274	select_top_two_eligible_lights	C	68EA80 68EFA0
 game	0068EFA0	61	add_rgb_vectors	C	
 game	0068F0A0	23	publish_base_lighting_block	C	68EFA0
 game	0068F100	37	instantiate_default_lighting_handles	C	68D7B0 68D7F0 68D9D0 68E960 68E5B0
@@ -3749,7 +3749,7 @@ game	006900C0	279	func_006900C0	left	567520 690520
 game	00690520	42	evaluate_float_time_pairs_linear_and_mark_end_candidate	C	
 game	006905D0	39	func_00682750	C	
 game	00690670	2	Overlay_EmptyStub	C	
-game	00690680	297	tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate	left	691BD0
+game	00690680	297	tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate	C	691BD0
 game	00690B30	192	set_door_slot_pose_from_first_key	C	
 game	00690E30	266	func_00690E30	left	550700 5A8E50
 game	00691260	109	start_door_slot_program_from_zone	C	550920 5A8E50

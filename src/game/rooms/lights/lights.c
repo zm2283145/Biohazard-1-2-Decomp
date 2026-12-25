@@ -599,20 +599,20 @@ f32 evaluate_cosine_radial_light_weight(f32 *l, f32 *p) {
    kind 4 1, kind 2 none; the others' colours are scaled to their strength and added to the
    ambient (unk310).
    Both games. */
-#ifdef NON_MATCHING   /* register allocation and the lights' address arithmetic */
+typedef union { s16 w; s8 v[2]; } PairIdx;
 void select_top_two_eligible_lights(f32 *p, s32 group) {
-    s8 idx[2];
+    PairIdx idx;
     f32 best[2];
     f32 c2[4];
     f32 c1[4];
+    s32 i;
     RoomLight *l;
     f32 *c;
     f32 v;
     f32 m;
-    s32 i;
 
     CLEAR(best, 8);
-    *(s16 *)idx = D_0023AE8C;
+    idx = *(PairIdx *)&D_0023AE8C;
     if (p == NULL) {
         return;
     }
@@ -640,17 +640,17 @@ void select_top_two_eligible_lights(f32 *p, s32 group) {
         }
         if (!(v <= best[0])) {
             best[1] = best[0];
-            idx[1] = idx[0];
             best[0] = v;
-            idx[0] = i;
+            idx.v[1] = idx.v[0];
+            idx.v[0] = i;
         } else if (!(v <= best[1])) {
             best[1] = v;
-            idx[1] = i;
+            idx.v[1] = i;
         }
     }
     for (i = 0; i < 2; i++) {
-        if (idx[i] >= 0) {
-            l = &D_007123A0[idx[i]];
+        if (idx.v[i] >= 0) {
+            l = &D_007123A0[idx.v[i]];
             c = l->color;
             if (l->kind == 0 || l->kind == 3 || l->kind == 4) {
                 memcpy(&D_00305FA0.b[i + 1].w[1], c, 0x10);
@@ -689,7 +689,6 @@ void select_top_two_eligible_lights(f32 *p, s32 group) {
     }
     D_00305FA0.mode = -1;
 }
-#endif
 
 /* Adds two colour vectors and limits each component to 0 to 1.
    Both games. */

@@ -76,6 +76,7 @@ Drafts that do not match the game yet: `Char_FindThingInView`.
 | `Coll_IsLineBlocked` | Whether anything of kind (0xFF: any) other than skip blocks the line from-to |
 | `choose_forward_xz_rectangle_exit_side_and_inset_target_candidate` | Which side of zone's box (its corners' x and z extent) a character at pos facing yaw reaches first: 2 or 8 for the high or low x side, 1 or 4 for the high or ... |
 | `Coll_NearestTriangleHitWithRadius` | Like Coll_NearestTriangleHitInCell for a sphere of the given radius moving from-to: a triangle of the wanted kinds counts when the segment crosses it, when the ... |
+| `query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate` | As Coll_NearestTriangleHitWithRadius over the first grid's cells along from-to, the 2 by 2 cells round `to` (the quarter it is in picks which, when r is under ... |
 | `resolve_resource_byte_id_table32` | Returns the entry of the room data's second table for a room model (below 32); 0 for a higher number |
 | `Zone_CheckFloorSwitches` | The floor switches (zones of kind 0x85 whose switch is armed) a character steps on |
 | `Shot_DrawAll` | Draws each active, visible shot |
@@ -96,7 +97,7 @@ Drafts that do not match the game yet: `Char_FindThingInView`.
 | `Char_StepAlwaysZero` | Always answers no (the entry of a step table that has nothing to do) |
 | `Char_TryZoneOrIdleAction` | Tells whether a player's character started a zone action or an idle action |
 
-Drafts that do not match the game yet: `query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate`, `Npc_WayStand`, `Char_GetStrideFrame`, `Zone_Trigger`.
+Drafts that do not match the game yet: `Npc_WayStand`, `Char_GetStrideFrame`, `Zone_Trigger`.
 
 ### [eff_spawn_bone_follow65_f1.c](eff_spawn_bone_follow65_f1.c)
 
@@ -677,9 +678,10 @@ Drafts that do not match the game yet: `solve_two_link_model_constraint`, `const
 | `tick_optional_notification_prompt_flag64` | Job: a yes/no prompt (message args[4], with notification args[2] unless it is 0xFF); yes sets event flag args[1] |
 | `tick_request_five_prompt_flag64` | As tick_optional_notification_prompt_flag64, also marking our player as busy with the prompt (code 5) |
 | `tick_prompt_with_flag64_completion` | As tick_optional_notification_prompt_flag64, but an event flag that is set already counts as yes, and no sets the player flag instead of clearing it |
+| `select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class` |  |
 | `query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate` | Sweeps the point `ref` (on the actor's skeleton, or its own bone) from where the record last saw it to where it is now: against the actor grid (kind 1, twice ... |
 
-Drafts that do not match the game yet: `tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candidate`, `select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class`.
+Drafts that do not match the game yet: `tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candidate`.
 
 ### [not_sorted_yet_14.c](not_sorted_yet_14.c)
 
@@ -1337,6 +1339,7 @@ Drafts that do not match the game yet: `SoundSource_BoxContainsPoint`.
 | `Zone_Free` | Takes a zone out of the active list and puts it back among the free ones; returns 0 if those are full |
 | `func_005902F0` | Tells whether a point (100 units up) is within a distance of the camera taken from a table by range; never while the hold byte is set |
 | `Zone_Alloc` | Takes a cleared zone from the free ones and links it in (as the newest when `at` is 0, else as the oldest); NULL when none is free |
+| `create_type84_proxy` | For a door zone (kind 0), makes a zone of kind 0x84: the same box in the door model's frame, with its two corners nearest the model's plane pushed half its ... |
 | `create_inactive_type85_proxy` | Makes a zone of kind 0x85 (starting off) for a kind-2 zone: the same box with its corners 60 units either side of the model's plane |
 | `reset_collision_proxy_type_five_contact_status_fields_candidate` | Resets the parameters of a zone of kind 5 and turns it off |
 | `reproject_only_proxy_corners_one` | Moves corners 1 and 2 of a kind-6 zone with the matrix of its room model (taken from the model's frame) |
@@ -1345,12 +1348,13 @@ Drafts that do not match the game yet: `SoundSource_BoxContainsPoint`.
 | `create_active_type82_proxy` | Makes a zone of kind 0x82 for one side (0 or 1) of a room object |
 | `create_active_type83_proxy` | Makes a zone of kind 0x83 for the top of a room object |
 | `dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate` | Runs the function for a zone's kind (kinds from 0x80 up use a second table) |
+| `Zone_SetFlagOnEntry` | A zone of kind 3 that a character steps into: sets an event flag or a player flag that the zone names, and optionally shows a message, for the characters it is ... |
 | `set_missing_session_flag` | Sets flag n when it is not set yet: an event flag (which 0, told to the other players) or a bit of the first row of the player flags |
 | `Zone_GetKind6Value` | Gives the value (2 or 6) of the first kind-6 zone with this id that has one of those values; -1 when there is none |
 | `Zone_CreateKind86` | Makes a zone of kind 0x86 from a copy of a footprint and two heights; NULL when no zone is free |
 | `Zone_StartReactionOnTouch` | Decides how a player or enemy that touches a room object's zone (kinds 2, 4, 5 and 6; kind 3 does nothing) reacts: ladder or door route when motionKind is ... |
 
-Drafts that do not match the game yet: `Zone_LoadRoomZones`, `create_type84_proxy`, `Zone_SetFlagOnEntry`, `Zone_ShowMessageOnEntry`.
+Drafts that do not match the game yet: `Zone_LoadRoomZones`, `Zone_ShowMessageOnEntry`.
 
 ### [variant_e_motion_chain.c](variant_e_motion_chain.c)
 

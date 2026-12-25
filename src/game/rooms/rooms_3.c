@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | game > rooms > rooms_3.c */
 /* Rooms. */
 
@@ -370,15 +371,15 @@ void func_00602160(void) {
 /* Runs switch i's animation: its matrix is its model's, turned or moved by the keyframed
    value as its kind (unkA) says, once or twice a frame (gOptions.unkC).
    Both games. */
-#ifdef NON_MATCHING   /* s-register numbering and add.s operand order */
+static inline f32 Offset(f32 base, f32 by) { return base + by; }
 void tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate(u8 i) {
-    u8 *r = D_00470090;
-    RoomSwitch *e = (RoomSwitch *)(r + i * 0x60 + 0x4730);
     SwitchKey *k;
     SwitchEv *ev;
     SwitchEv *evs;
-    s32 n;
+    u8 *r = D_00470090;
+    RoomSwitch *e = (RoomSwitch *)(r + i * 0x60 + VER(0x4730, 0x4F40));
     s32 j;
+    s32 n;
     f32 f;
     f32 *vz;
     f32 *vy;
@@ -389,81 +390,77 @@ void tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate(u8 i) {
 
     switch (e->unk4) {
     case 0:
-        return;
+        break;
     case 1:
         e->frame = 0;
         e->key = 0;
         e->ev = 0;
         e->unk4++;
-        e->mtx = *RPART(e->model);
+        e->mtx = *((Mat44 *)(r + 0xB20) + e->model);
     case 2:
-        break;
-    }
-    n = gOptions.halfRate != 0 ? 2 : 1;
-    vz = &v[2];
-    vy = &v[1];
-    oz = &out[2];
-    for (j = 0; j < n; j++) {
-        k = D_006ED8D0[e->unk9] + e->key;
-        f = (k[1].v - k[0].v) * (f32)(e->frame - k[0].t) / (f32)(k[1].t - k[0].t);
-        f += k[0].v;
-        switch (e->unkA) {
-        case 0:
-            func_00340310(0, flConvertRtoS(f) & 0xFFFF, 0, &m);
-            flmatInit((f32 *)&e->mtx);
-            flmatMul33((f32 *)&e->mtx, (f32 *)&m, (f32 *)RPART(e->model));
-            e->mtx.m[3][0] = RPART(e->model)->m[3][0];
-            e->mtx.m[3][1] = RPART(e->model)->m[3][1];
-            e->mtx.m[3][2] = RPART(e->model)->m[3][2];
-            e->mtx.m[3][3] = RPART(e->model)->m[3][3];
-            break;
-        case 1:
-            e->mtx = *RPART(e->model);
-            v[0] = f;
-            *vz = 0.0f;
-            *vy = 0.0f;
-            flvecApplyMat33(out, v, (f32 *)&e->mtx);
-            e->mtx.m[3][0] = out[0] + RPART(e->model)->m[3][0];
-            e->mtx.m[3][2] = *oz + RPART(e->model)->m[3][2];
-            break;
-        case 2:
-            e->mtx = *RPART(e->model);
-            e->mtx.m[3][1] = f + RPART(e->model)->m[3][1];
-            break;
-        case 3:
-            e->mtx = *RPART(e->model);
-            *vz = f;
-            *vy = 0.0f;
-            v[0] = 0.0f;
-            flvecApplyMat33(out, v, (f32 *)&e->mtx);
-            e->mtx.m[3][0] = out[0] + RPART(e->model)->m[3][0];
-            e->mtx.m[3][2] = *oz + RPART(e->model)->m[3][2];
-            break;
-        }
-        e->frame++;
-        evs = D_006EDD70[e->unk9];
-        if (evs != NULL && e->ev != -1) {
-            ev = &evs[e->ev];
-            if (ev->t < e->frame) {
-                request_position_sound_with_scenario_slot_byte_or_event_half_candidate(e->mtx.m[3], r[e->model + 0x2E80], ev->a);
-                if (ev[1].t == -1) {
-                    e->ev = -1;
-                } else {
-                    e->ev++;
+        n = gOptions.halfRate != 0 ? 2 : 1;
+        for (j = 0, vz = &v[2], vy = &v[1], oz = &out[2]; j < n; j++) {
+            k = D_006ED8D0[e->unk9] + e->key;
+            f = (k[1].v - k[0].v) * (f32)(e->frame - k[0].t) / (f32)(k[1].t - k[0].t);
+            f += k[0].v;
+            switch (e->unkA) {
+            case 0:
+                func_00340310(0, flConvertRtoS(f) & 0xFFFF, 0, &m);
+                flmatInit((f32 *)&e->mtx);
+                flmatMul33((f32 *)&e->mtx, (f32 *)&m, (f32 *)RPART(e->model));
+                e->mtx.m[3][0] = RPART(e->model)->m[3][0];
+                e->mtx.m[3][1] = RPART(e->model)->m[3][1];
+                e->mtx.m[3][2] = RPART(e->model)->m[3][2];
+                e->mtx.m[3][3] = RPART(e->model)->m[3][3];
+                break;
+            case 1:
+                e->mtx = *RPART(e->model);
+                v[0] = f;
+                *vz = 0.0f;
+                *vy = 0.0f;
+                flvecApplyMat33(out, v, (f32 *)&e->mtx);
+                e->mtx.m[3][0] = Offset(RPART(e->model)->m[3][0], out[0]);
+                e->mtx.m[3][2] = Offset(RPART(e->model)->m[3][2], *oz);
+                break;
+            case 2:
+                e->mtx = *RPART(e->model);
+                e->mtx.m[3][1] = Offset(RPART(e->model)->m[3][1], f);
+                break;
+            case 3:
+                e->mtx = *RPART(e->model);
+                *vz = f;
+                *vy = 0.0f;
+                v[0] = 0.0f;
+                flvecApplyMat33(out, v, (f32 *)&e->mtx);
+                e->mtx.m[3][0] = Offset(RPART(e->model)->m[3][0], out[0]);
+                e->mtx.m[3][2] = Offset(RPART(e->model)->m[3][2], *oz);
+                break;
+            }
+            e->frame++;
+            evs = D_006EDD70[e->unk9];
+            if (evs != NULL && e->ev != -1) {
+                ev = &evs[e->ev];
+                if (ev->t < e->frame) {
+                    request_position_sound_with_scenario_slot_byte_or_event_half_candidate(e->mtx.m[3], r[e->model + 0x2E80], ev->a);
+                    if (ev[1].t == -1) {
+                        e->ev = -1;
+                    } else {
+                        e->ev++;
+                    }
+                }
+            }
+            if (k[1].t < e->frame) {
+                e->key++;
+                if (k[2].t == -1) {
+                    e->unk4 = 0;
+                    e->state = 2;
+                    return;
                 }
             }
         }
-        if (k[1].t < e->frame) {
-            e->key++;
-            if (k[2].t == -1) {
-                e->unk4 = 0;
-                e->state = 2;
-                return;
-            }
-        }
+        break;
     }
 }
-#endif
 
 /* Sets switch n up as its zone (kind 0 or 2) says, in state 1: its animation by type, its model
    and first key.

@@ -126,7 +126,7 @@ address,size,name,source
 0x595cb0,168,Coll_IsLineBlocked,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x595d60,636,choose_forward_xz_rectangle_exit_side_and_inset_target_candidate,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x595fe0,772,Coll_NearestTriangleHitWithRadius,src/game/not_sorted_yet/collision_and_npc_movement.c
-0x5962f0,1088,,
+0x5962f0,1084,query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x596730,480,,
 0x596910,912,Task_CopyMatricesScaledByFrame,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x596ca0,940,task_copy_anchor_matrices_and_delay_offset_for_f6_motion_windows_candidate,src/game/not_sorted_yet/not_sorted_yet_13.c
@@ -1004,7 +1004,7 @@ address,size,name,source
 0x5e39d0,256,,
 0x5e3ad0,3864,Zone_OnDoorTouched,src/game/game_flow/door_zones.c
 0x5e49f0,148,set_missing_session_flag,src/game/not_sorted_yet/trigger_zones.c
-0x5e4a90,592,,
+0x5e4a90,580,Zone_SetFlagOnEntry,src/game/not_sorted_yet/trigger_zones.c
 0x5e4ce0,904,collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,src/game/not_sorted_yet/trigger_zone_item_checks.c
 0x5e5070,56,reset_collision_proxy_type_five_contact_status_fields_candidate,src/game/not_sorted_yet/trigger_zones.c
 0x5e50b0,1008,,
@@ -1022,7 +1022,7 @@ address,size,name,source
 0x5e67e0,140,Zone_MarkTouchingCharacter,src/game/rooms/push_zone.c
 0x5e6870,240,Char_TurnToGridExitSide,src/game/rooms/push_zone.c
 0x5e6960,112,,
-0x5e69d0,976,,
+0x5e69d0,972,create_type84_proxy,src/game/not_sorted_yet/trigger_zones.c
 0x5e6da0,488,create_inactive_type85_proxy,src/game/not_sorted_yet/trigger_zones.c
 0x5e6f90,192,create_active_type80_proxy,src/game/not_sorted_yet/trigger_zones.c
 0x5e7050,196,create_active_type81_proxy,src/game/not_sorted_yet/trigger_zones.c
@@ -1108,7 +1108,7 @@ address,size,name,source
 0x5f1460,456,Char_LerpBreathNodes,src/game/not_sorted_yet/char_lerp_breath_nodes.c
 0x5f1630,228,set_head_node_height_by_mode,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5f1720,288,Model_AdjustRootY,src/game/not_sorted_yet/not_sorted_yet_31_f2.c
-0x5f1840,368,,
+0x5f1840,356,select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x5f19b0,1248,,
 0x5f1e90,544,,
 0x5f20b0,1088,,
@@ -3801,7 +3801,7 @@ address,size,name,source
 0x6e09d0,108,allocate_lighting_primary_record,src/game/rooms/lights/lights.c
 0x6e0a40,168,score_light_payload,src/game/rooms/lights/lights.c
 0x6e0af0,204,evaluate_cosine_radial_light_weight,src/game/rooms/lights/lights.c
-0x6e0bc0,1104,,
+0x6e0bc0,1104,select_top_two_eligible_lights,src/game/rooms/lights/lights.c
 0x6e1010,244,add_rgb_vectors,src/game/rooms/lights/lights.c
 0x6e1110,92,publish_base_lighting_block,src/game/rooms/lights/lights.c
 0x6e1170,160,,
@@ -3817,7 +3817,7 @@ address,size,name,source
 0x6e2590,168,evaluate_float_time_pairs_linear_and_mark_end_candidate,src/game/items/items_f2.c
 0x6e2640,156,func_00682750,src/game/items/items_2.c
 0x6e26e0,8,Overlay_EmptyStub,src/game/not_sorted_yet/effects_pools_and_room_camera.c
-0x6e26f0,1200,,
+0x6e26f0,1188,tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate,src/game/rooms/rooms_3.c
 0x6e2ba0,768,set_door_slot_pose_from_first_key,src/game/rooms/door_slot_motion_f2.c
 0x6e2ea0,1072,,
 0x6e32d0,436,start_door_slot_program_from_zone,src/game/rooms/door_init_slot_program.c

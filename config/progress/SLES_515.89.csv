@@ -152,7 +152,7 @@ address,size,name,source
 0x539650,168,Coll_IsLineBlocked,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x539700,636,choose_forward_xz_rectangle_exit_side_and_inset_target_candidate,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x539980,784,,
-0x539c90,1088,,
+0x539c90,1084,query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x53a0d0,888,Task_CopyMatricesScaledByFrame,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x53a450,944,,
 0x53a800,88,enter_actor_action_one_d7,src/game/not_sorted_yet/not_sorted_yet.c
@@ -672,7 +672,7 @@ address,size,name,source
 0x566050,72,Thing_TakeCandidateTarget,src/game/enemies/common/common.c
 0x5660a0,80,test_actor_and_related_flag176_bit_zero_candidate,src/game/enemies/common/common.c
 0x5660f0,460,GammaHunter_Update,src/game/enemies/common/gamma_hunter_init_f1.c
-0x5662c0,528,,
+0x5662c0,524,GammaHunter_Init,src/game/enemies/common/gamma_hunter_init_f1.c
 0x5664d0,84,GammaHunter_Move,src/game/enemies/gamma_hunter/gamma_hunter_steps_f1.c
 0x566530,380,GammaHunter_IdleCycle,src/game/enemies/gamma_hunter/shared_actions.c
 0x5666b0,520,GammaHunter_WalkRoute,src/game/enemies/gamma_hunter/route_walk.c
@@ -972,7 +972,7 @@ address,size,name,source
 0x57ef80,248,Zone_MarkUsedAndFlagPlayer,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x57f080,3896,Zone_OnDoorTouched,src/game/game_flow/door_zones.c
 0x57ffc0,148,set_missing_session_flag,src/game/not_sorted_yet/trigger_zones.c
-0x580060,592,,
+0x580060,580,Zone_SetFlagOnEntry,src/game/not_sorted_yet/trigger_zones.c
 0x5802b0,904,collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,src/game/not_sorted_yet/trigger_zone_item_checks.c
 0x580640,56,reset_collision_proxy_type_five_contact_status_fields_candidate,src/game/not_sorted_yet/trigger_zones.c
 0x580680,832,,
@@ -989,7 +989,7 @@ address,size,name,source
 0x581bd0,128,Zone_MarkTouchingCharacter,src/game/rooms/push_zone.c
 0x581c50,232,Char_TurnToGridExitSide,src/game/rooms/push_zone.c
 0x581d40,112,,
-0x581db0,976,,
+0x581db0,972,create_type84_proxy,src/game/not_sorted_yet/trigger_zones.c
 0x582180,488,create_inactive_type85_proxy,src/game/not_sorted_yet/trigger_zones.c
 0x582370,192,create_active_type80_proxy,src/game/not_sorted_yet/trigger_zones.c
 0x582430,196,create_active_type81_proxy,src/game/not_sorted_yet/trigger_zones.c
@@ -3601,7 +3601,7 @@ address,size,name,source
 0x66a590,108,allocate_lighting_primary_record,src/game/rooms/lights/lights.c
 0x66a600,168,score_light_payload,src/game/rooms/lights/lights.c
 0x66a6b0,204,evaluate_cosine_radial_light_weight,src/game/rooms/lights/lights.c
-0x66a780,1104,,
+0x66a780,1104,select_top_two_eligible_lights,src/game/rooms/lights/lights.c
 0x66abd0,244,add_rgb_vectors,src/game/rooms/lights/lights.c
 0x66acd0,92,publish_base_lighting_block,src/game/rooms/lights/lights.c
 0x66ad30,152,instantiate_default_lighting_handles,src/game/rooms/lights/lights_2.c
@@ -3615,7 +3615,7 @@ address,size,name,source
 0x66bf30,168,evaluate_float_time_pairs_linear_and_mark_end_candidate,src/game/items/items_f1.c
 0x66bfe0,164,func_00682750,src/game/items/items_2.c
 0x66c090,8,Overlay_EmptyStub,src/game/not_sorted_yet/effects_pools_and_room_camera.c
-0x66c0a0,1200,,
+0x66c0a0,1188,tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate,src/game/rooms/rooms_3.c
 0x66c550,768,set_door_slot_pose_from_first_key,src/game/rooms/door_slot_motion_f1.c
 0x66c850,1040,,
 0x66cc60,436,start_door_slot_program_from_zone,src/game/rooms/door_init_slot_program.c

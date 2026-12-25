@@ -6090,7 +6090,7 @@ game,Grid_FirstTriangleHit,0x54bab0,196,shared,src/game/not_sorted_yet/collision
 game,Coll_IsLineBlocked,0x54bb80,168,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,choose_forward_xz_rectangle_exit_side_and_inset_target_candidate,0x54bc30,636,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Coll_NearestTriangleHitWithRadius,0x54beb0,772,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
-game,query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate,0x54c1c0,1084,draft,src/game/not_sorted_yet/collision_and_npc_movement.c,False,True,True
+game,query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate,0x54c1c0,1084,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,func_0054C600,0x54c600,472,original,,False,False,True
 game,Task_CopyMatricesScaledByFrame,0x54c7e0,908,shared,src/game/not_sorted_yet/not_sorted_yet_31.c,False,False,True
 game,task_copy_anchor_matrices_and_delay_offset_for_f6_motion_windows_candidate,0x54cb70,936,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
@@ -6963,7 +6963,7 @@ game,DoorZone_TouchPrompt,0x598f60,448,version,src/game/not_sorted_yet/not_sorte
 game,Zone_MarkUsedAndFlagPlayer,0x599120,248,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,Zone_OnDoorTouched,0x599220,3864,shared,src/game/game_flow/door_zones.c,False,False,True
 game,set_missing_session_flag,0x59a140,148,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
-game,Zone_SetFlagOnEntry,0x59a1e0,580,draft,src/game/not_sorted_yet/trigger_zones.c,False,True,True
+game,Zone_SetFlagOnEntry,0x59a1e0,580,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,0x59a430,904,shared,src/game/not_sorted_yet/trigger_zone_item_checks.c,False,False,True
 game,reset_collision_proxy_type_five_contact_status_fields_candidate,0x59a7c0,56,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,func_0059A800,0x59a800,1000,original,,False,False,True
@@ -6981,7 +6981,7 @@ game,Count_PushContact,0x59be10,276,shared,src/game/rooms/push_zone.c,False,Fals
 game,Zone_MarkTouchingCharacter,0x59bf30,140,shared,src/game/rooms/push_zone.c,False,False,True
 game,Char_TurnToGridExitSide,0x59bfc0,240,shared,src/game/rooms/push_zone.c,False,False,True
 game,CollisionProxy_StartJobOnTouch,0x59c0b0,112,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
-game,create_type84_proxy,0x59c120,972,draft,src/game/not_sorted_yet/trigger_zones.c,False,True,True
+game,create_type84_proxy,0x59c120,972,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,create_inactive_type85_proxy,0x59c4f0,488,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,create_active_type80_proxy,0x59c6e0,192,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,create_active_type81_proxy,0x59c7a0,196,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
@@ -7067,7 +7067,7 @@ game,Char_Breathe,0x5a6860,664,shared,src/game/not_sorted_yet/collision_and_npc_
 game,Char_LerpBreathNodes,0x5a6b00,456,shared,src/game/not_sorted_yet/char_lerp_breath_nodes.c,False,False,True
 game,set_head_node_height_by_mode,0x5a6cd0,228,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,Model_AdjustRootY,0x5a6dc0,280,version,src/game/not_sorted_yet/not_sorted_yet_31_f2.c,True,False,True
-game,select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class,0x5a6ee0,356,draft,src/game/not_sorted_yet/not_sorted_yet_13.c,False,True,True
+game,select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class,0x5a6ee0,356,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,func_005A7050,0x5a7050,1244,original,,False,False,True
 game,func_005A7530,0x5a7530,532,original,,False,False,True
 game,func_005A7750,0x5a7750,1084,original,,False,False,True
@@ -9697,7 +9697,7 @@ game,func_00680CA0,0x68e900,92,shared,src/game/rooms/lights/lights.c,False,False
 game,allocate_lighting_primary_record,0x68e960,108,shared,src/game/rooms/lights/lights.c,False,False,True
 game,score_light_payload,0x68e9d0,168,shared,src/game/rooms/lights/lights.c,False,False,True
 game,evaluate_cosine_radial_light_weight,0x68ea80,204,shared,src/game/rooms/lights/lights.c,False,False,True
-game,select_top_two_eligible_lights,0x68eb50,1096,draft,src/game/rooms/lights/lights.c,False,True,True
+game,select_top_two_eligible_lights,0x68eb50,1096,shared,src/game/rooms/lights/lights.c,False,False,True
 game,add_rgb_vectors,0x68efa0,244,shared,src/game/rooms/lights/lights.c,False,False,True
 game,publish_base_lighting_block,0x68f0a0,92,shared,src/game/rooms/lights/lights.c,False,False,True
 game,instantiate_default_lighting_handles,0x68f100,148,shared,src/game/rooms/lights/lights_2.c,False,False,True
@@ -9713,7 +9713,7 @@ game,func_006900C0,0x6900c0,1116,original,,False,False,True
 game,evaluate_float_time_pairs_linear_and_mark_end_candidate,0x690520,168,version,src/game/items/items_f2.c,False,False,True
 game,func_00682750,0x6905d0,156,shared,src/game/items/items_2.c,False,False,True
 game,Overlay_EmptyStub,0x690670,8,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
-game,tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate,0x690680,1188,draft,src/game/rooms/rooms_3.c,False,True,True
+game,tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate,0x690680,1188,shared,src/game/rooms/rooms_3.c,False,False,True
 game,set_door_slot_pose_from_first_key,0x690b30,768,version,src/game/rooms/door_slot_motion_f2.c,False,False,True
 game,func_00690E30,0x690e30,1064,original,,False,False,True
 game,start_door_slot_program_from_zone,0x691260,436,shared,src/game/rooms/door_init_slot_program.c,False,False,True

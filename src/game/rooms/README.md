@@ -11,7 +11,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [collision/](collision) | Floor heights, walls and triangles of the room | 19 |
-| [lights/](lights) | Room lighting and fog | 49 |
+| [lights/](lights) | Room lighting and fog | 50 |
 | [objects/](objects) | Objects in the room, the grid they stand on, and pushing them | 99 |
 
 ## Files here
@@ -189,11 +189,13 @@ Drafts that do not match the game yet: `start_door_slot_program_for_character`, 
 | `service_bidirectional_route_edge_auxiliary_updates_before_node_transition` | An enemy set held up by a door: each time its wait is over it applies its type's value to both sides of the door, and it goes through once the door's bits in ... |
 | `dispatch_actor_resource_operation_by_family_and_mode_candidate` | Runs the route work of an enemy set by its kind: mode 0 starts it, mode 1 moves it on |
 | `func_00602160` |  |
+| `Offset` | Runs switch i's animation: its matrix is its model's, turned or moved by the keyframed value as its kind (unkA) says, once or twice a frame (gOptions.unkC) |
+| `tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate` |  |
 | `choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate` | Sets switch n up as its zone (kind 0 or 2) says, in state 1: its animation by type, its model and first key |
 | `restart_current_scene_program_curve_group_at_existing_cursor_candidate` |  |
 | `restart_scene_slot_curve_from_direct_remap_selector_candidate` |  |
 
-Drafts that do not match the game yet: `tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate`, `commit_admitted_scene_program_terminal_first_segment_matrix_candidate`.
+Drafts that do not match the game yet: `commit_admitted_scene_program_terminal_first_segment_matrix_candidate`.
 
 ### [rooms_4.c](rooms_4.c)
 

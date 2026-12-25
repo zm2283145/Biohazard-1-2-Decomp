@@ -793,7 +793,7 @@ s32 func_00341050(f32 r, const f32 *a, const f32 *b, const f32 *p, f32 *out);
    one of its edges comes within radius of to. Gives the nearest hit, its normal and kind (0xFF for none), and
    returns how many triangles counted.
    Both games. */
-s32 Coll_NearestTriangleHitWithRadius(f32 radius, CollTri **list, const f32 *from, f32 *to, f32 *hit, f32 *normal, u32 mask, u32 b, s32 *kind) {
+s32 Coll_NearestTriangleHitWithRadius(CollTri **list, const f32 *from, f32 *to, f32 radius, f32 *hit, f32 *normal, u32 mask, u32 b, s32 *kind) {
     f32 p[3];
     f32 q[3];
     u8 flag;
@@ -872,8 +872,6 @@ s32 Coll_NearestTriangleHitWithRadius(f32 radius, CollTri **list, const f32 *fro
     return n;
 }
 
-#ifdef NON_MATCHING   /* 8 of 271 words differ: the original computes &p.z before half and moves `to` into its
-                         argument before r in the last call (instruction order only) */
 s32 Coll_CellQuarter(const f32 *p);
 s32 Coll_IsOverGrid0(const f32 *p);
 s32 *Coll_GetGrid0Triangles(const f32 *p);
@@ -892,7 +890,6 @@ s32 query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate(f32
     s32 quad;
     s32 count = 0;
     s32 size;
-    s32 half;
     s32 i;
     s32 j;
 
@@ -908,7 +905,6 @@ s32 query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate(f32
     ox = &D_006DB1C0[quad][0];
     oz = &D_006DB1C0[quad][1];
     i = 0;
-    half = size / 2;
     for (; i < 2; i++) {
         for (j = 0; j < 2; j++) {
             p = *(Vec3 *)to;
@@ -916,8 +912,8 @@ s32 query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate(f32
                 p.x += (f32)gCollGrids.g[0].unk0 * *ox;
                 p.z += (f32)gCollGrids.g[0].unk4 * *oz;
             } else {
-                p.x -= (f32)half * (f32)gCollGrids.g[0].unk0;
-                p.z -= (f32)half * (f32)gCollGrids.g[0].unk4;
+                p.x -= (f32)(size / 2) * (f32)gCollGrids.g[0].unk0;
+                p.z -= (f32)(size / 2) * (f32)gCollGrids.g[0].unk4;
             }
             p.x += (f32)(gCollGrids.g[0].unk0 * i);
             p.z += (f32)(gCollGrids.g[0].unk4 * j);
@@ -928,14 +924,13 @@ s32 query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate(f32
     }
     cells[n] = D_0070E6D0;
     for (i = 0; i < n + 1; i++) {
-        if (Coll_NearestTriangleHitWithRadius(r, (CollTri **)cells[i], from, to, hit, normal, mask, b, kind)) {
+        if (Coll_NearestTriangleHitWithRadius((CollTri **)cells[i], from, to, r, hit, normal, mask, b, kind)) {
             i = n + 1;
             count++;
         }
     }
     return count;
 }
-#endif
 
 /* Returns the entry of the room data's second table for a room model (below 32); 0 for a higher number.
    Both games. */

@@ -58,13 +58,11 @@ static inline u32 IdU32(u32 v) { return v; }
 
 /* Adds the actor's local velocity (0xC0), turned by its three angles (0x90 to 0x94), to its position. */
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
-#ifdef NON_MATCHING /* 8 words: the original builds the two row addresses in other registers (a0/v1 swapped) and starts the loop counter with `andi s5,zero,0xFF` */
 extern u16 D_006F1730[];
 extern u16 D_006F1770[];
 s32 lookup_actor_current_descriptor_motion_variant_entry_candidate(DrawObjFull *o, s32 id);
 u16 random_number(s32 a);
 void *memset(void *p, s32 c, u32 n);
-#endif
 
 #define OUR_ACTOR (&gPlayers[gGame.playerNo])
 
@@ -1074,8 +1072,6 @@ void tick_channel_gated_actor_pose_request_three_with_saved_cleanup_phase_candid
     }
 }
 #endif
-#ifdef NON_MATCHING /* 8 words: the original builds the two row addresses in other registers (a0/v1 swapped) and starts the loop counter with `andi s5,zero,0xFF` */
-
 /* Both games. */
 u16 select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class(DrawObjFull *o, u8 dir) {
     u16 cand[4];
@@ -1085,6 +1081,7 @@ u16 select_admitted_response_motion_avoiding_previous_candidate_from_direction_a
     u16 *ids;
     u16 *motions;
     u8 cnt;
+    s32 dofs;
 
     if (o->act[1] == 0x40) {
         cls = 3;
@@ -1095,22 +1092,21 @@ u16 select_admitted_response_motion_avoiding_previous_candidate_from_direction_a
         }
     }
     memset(cand, 0, 8);
-    n = 0;
-    ids = (u16 *)((s32)D_006F1730 + (cls << 3) + (dir << 5));
-    i = 0;
-    motions = (u16 *)((s32)D_006F1770 + (cls << 3) + (dir << 5));
+    dofs = dir << 5;
+    ids = (u16 *)((cls << 3) + ((s32)D_006F1730 + dofs));
+    i = n = 0;
+    motions = (u16 *)((cls << 3) + ((s32)D_006F1770 + dofs));
     for (; (u8)i < 4; i++) {
-        if (ids[i] != 0 && lookup_actor_current_descriptor_motion_variant_entry_candidate(o, ids[i]) != 0 && FIELD(o, u16, 0xC32) != motions[i]) {
+        if (ids[i] != 0 && lookup_actor_current_descriptor_motion_variant_entry_candidate(o, ids[i]) != 0 && FIELD(o, u16, VER(0xC32, 0xC42)) != motions[i]) {
             cand[n++] = motions[i];
         }
     }
     cnt = n;
     if (cnt == 0) {
-        return FIELD(o, u16, 0xC32);
+        return FIELD(o, u16, VER(0xC32, 0xC42));
     }
     return cand[random_number(1) % cnt];
 }
-#endif
 
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_31_f2.c. */
 /* Sweeps the point `ref` (on the actor's skeleton, or its own bone) from where the record last saw it to where it is now:

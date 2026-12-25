@@ -200,7 +200,7 @@ void EvFlag_PutAsOurs(s32 id, s32 arg);
 void PlayerFlag_Put(s32 id, s32 arg, s32 arg2);
 void TimedText_ShowMode0WithPriority(u16 msg, s32 a, s32 b);
 void publish_selected_notification_ID_duration_and_active_record_candidate(u8 a, u16 b);
-void Zone_SetFlagOnEntry(ZoneSnd *z);
+void Zone_SetFlagOnEntry(Aot *z);
 void Zone_ShowMessageOnEntry(ZoneMsg *z);
 void Door_SetLockedTold(u8 room, u8 id, s32 v);
 void route_eight_byte_type_seven_three(u8 room, u8 id, s32 v);
@@ -396,21 +396,18 @@ void Zone_LoadRoomZones(AotFile *f) {
 /* For a door zone (kind 0), makes a zone of kind 0x84: the same box in the door model's frame, with its two corners
    nearest the model's plane pushed half its depth out and the other two four depths in. A draft.
    Both games. */
-#ifdef NON_MATCHING   /* first draft: same length, registers and stack differ */
 Aot *create_type84_proxy(Aot *a) {
+    Vec3 t;
+    Vec3 v;
+    Vec3 p;
+    Vec3 loc[4];
     f32 r[16];
-    f32 loc[4][3];
-    f32 p[4];
-    f32 v[4];
-    f32 t[4];
     Aot *c;
     u32 i;
-    u8 i0;
     u8 i1;
+    u8 i0;
     f32 best;
     f32 depth;
-    f32 far;
-    f32 near;
 
     c = Zone_Alloc(0);
     if (c == NULL) {
@@ -420,24 +417,22 @@ Aot *create_type84_proxy(Aot *a) {
     c->unk31 = 1;
     c->unk3D = 0;
     c->unk32 = a->unk32;
-    flmatGetTrans(t, D_00470090.mats[a->p.w[3]]);
+    flmatGetTrans(&t.x, D_00470090.mats[a->p.w[3]]);
     flmatInvert(r, D_00470090.mats[a->p.w[3]]);
     for (i = 0; i < 4; i++) {
-        v[0] = a->corner[i][0];
-        v[1] = 0.0f;
-        v[2] = a->corner[i][1];
-        Vec3_Sub(v, v, t);
-        flvecApplyMat33(p, v, r);
-        loc[i][0] = p[0];
-        loc[i][1] = p[1];
-        loc[i][2] = p[2];
+        v.x = a->corner[i][0];
+        v.y = 0.0f;
+        v.z = a->corner[i][1];
+        Vec3_Sub(&v.x, &v.x, &t.x);
+        flvecApplyMat33(&p.x, &v.x, r);
+        loc[i] = p;
     }
     i1 = 0xFF;
     i0 = i1;
     best = 10000;
     for (i = 0; i < 4; i++) {
         if (i0 != i) {
-            f32 d = flAbs(loc[i][2]);
+            f32 d = flAbs(loc[i].z);
 
             if (!(best <= d)) {
                 best = d;
@@ -448,7 +443,7 @@ Aot *create_type84_proxy(Aot *a) {
     best = 10000;
     for (i = 0; i < 4; i++) {
         if (i0 != i && i1 != i) {
-            f32 d = flAbs(loc[i][2]);
+            f32 d = flAbs(loc[i].z);
 
             if (!(best <= d)) {
                 best = d;
@@ -458,29 +453,23 @@ Aot *create_type84_proxy(Aot *a) {
     }
     depth = 40.0f;
     for (i = 0; i < 4; i++) {
-        p[0] = loc[i][0];
-        p[1] = loc[i][1];
-        p[2] = loc[i][2];
+        p = loc[i];
         if (i0 != i && i1 != i) {
-            depth = p[2] - loc[i0][2];
+            depth = p.z - loc[i0].z;
             break;
         }
     }
-    far = -4.0f * depth;
-    near = 0.5f * depth;
     for (i = 0; i < 4; i++) {
-        p[0] = loc[i][0];
-        p[1] = loc[i][1];
-        p[2] = loc[i][2];
+        p = loc[i];
         if (i0 != i && i1 != i) {
-            p[2] = far + loc[i0][2];
+            p.z = -4.0f * depth + loc[i0].z;
         } else {
-            p[2] = near + loc[i0][2];
+            p.z = 0.5f * depth + loc[i0].z;
         }
-        flvecApplyMat33(v, p, D_00470090.mats[a->p.w[3]]);
-        func_003404F0(p, t, v);
-        c->corner[i][0] = p[0];
-        c->corner[i][1] = p[2];
+        flvecApplyMat33(&v.x, &p.x, D_00470090.mats[a->p.w[3]]);
+        func_003404F0(&p.x, &t.x, &v.x);
+        c->corner[i][0] = p.x;
+        c->corner[i][1] = p.z;
     }
     c->unk20[0] = a->unk20[0];
     c->unk20[1] = a->unk20[1];
@@ -489,7 +478,6 @@ Aot *create_type84_proxy(Aot *a) {
     c->on = 1;
     return c;
 }
-#endif
 
 /* For a type 2 area a (on model p.w[1], unless p.w[4] is set): a new type 0x85 area (off), the
    box made 120 deep across the model's plane. */
@@ -688,10 +676,11 @@ void dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(Aot *
 /* A zone of kind 3 that a character steps into: sets an event flag or a player flag that the zone names, and
    optionally shows a message, for the characters it is meant for.
    Both games. */
-#ifdef NON_MATCHING   /* registers: z and o swapped (s1/s2) */
-void Zone_SetFlagOnEntry(ZoneSnd *z) {
-    DrawObjFull *o = z->who;
+void Zone_SetFlagOnEntry(Aot *z_in) {
+    DrawObjFull *o = ((ZoneSnd *)z_in)->who;
+    ZoneSnd *z = (ZoneSnd *)z_in;
     s32 id;
+    s32 bad;
 
     if (o->type != 0) {
         return;
@@ -701,12 +690,14 @@ void Zone_SetFlagOnEntry(ZoneSnd *z) {
     case 0:
         break;
     case 1:
-        if ((o->kind != z->val) != z->not) {
+        bad = o->kind != z->val;
+        if (bad != z->not) {
             return;
         }
         break;
     case 2:
-        if ((o->character != z->val) != z->not) {
+        bad = o->character != z->val;
+        if (bad != z->not) {
             return;
         }
         break;
@@ -753,7 +744,6 @@ void Zone_SetFlagOnEntry(ZoneSnd *z) {
         break;
     }
 }
-#endif
 
 /* A zone of kind 5 that a character steps into: shows its message (picked by a flag, an item or an event, per
    character, or one of a run counted by visits), forces a room camera when the zone names one, and records its
