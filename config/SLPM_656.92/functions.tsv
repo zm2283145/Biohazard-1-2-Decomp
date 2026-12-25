@@ -972,7 +972,7 @@ game	005959C0	217	RoomCam_SetPath	C	5969C0 594B60
 game	00595D30	33	RoomCam_BlendPoint	C	
 game	00595DC0	36	UnitNormalVectorCCW	C	
 game	00595E50	22	Plane_IsPointInFrontF2	C	
-game	00595EB0	416	func_00595EB0	left	595DC0 595E50
+game	00595EB0	416	func_00595EB0	C	595DC0 595E50
 game	00596530	291	RoomCam_CalcEnd	C	
 game	005969C0	12	RoomCam_PlayerRatio	C	5969F0
 game	005969F0	26	RoomCam_PointRatio	C	
@@ -4419,7 +4419,7 @@ game	006CD060	692	test_capsule_capsule_overlap	C	6CDB90 6CDB30
 game	006CDB30	21	scale_push_to_depth	C	
 game	006CDB90	51	find_closest_point_on_segment	C	
 game	006CDC60	42	get_push_past_sphere	C	
-game	006CDD10	274	resolve_directed_angular_volume_contact_point_candidate	left	
+game	006CDD10	274	resolve_directed_angular_volume_contact_point_candidate	C	
 game	006CE160	45	set_shadow_from_hit_shape	C	
 game	006CE220	92	set_shadow_from_shadow_def	C	6CC910
 game	006CE390	14	set_push_wall	C	

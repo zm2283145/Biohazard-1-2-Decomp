@@ -49,26 +49,23 @@ void LowZombie_UpdateCrowd(Enemy *t) {
     }
 }
 
-s32 get_yaw_between_points(f32 *from, f32 *to);
+s32 func_00340140(f32 *from, f32 *to);
 s16 S16_ClampAbs(s16 v, s16 lim);
 
-#ifdef NON_MATCHING /* REG-ONLY, 39 words off: same 224 instructions; the original keeps t in s1, the record in s5 and
-                       the yaw (then the turned flag) in s2, this rotates them. Declaration orders, inlines and a while loop
-                       did not move them. */
 /* The crowd's frame step: advances each of its low-detail zombies' six node curves (twice a frame at half rate,
    wrapping where a curve ends), and wanders them: when its timer runs out it picks a new behaviour and a new goal
    within 250 of home; while it has a behaviour it turns toward the goal (faster when over 300 from home and far off
    its heading) and otherwise steps half a unit along its heading. Then it publishes the zombie's place and heading.
+   match: `turned` holds the target yaw before being cleared so both share s2, and both angles go through (s16)(u16).
    File 1 only. */
 void tick_six_node_curve_phases_and_random_heading_wander(Enemy *t) {
-    LowZombieRec *e;
     s8 j;
+    s32 turned;
+    LowZombieRec *e;
     s8 n;
     s32 steps;
     s32 k;
-    s32 turned;
     s32 diff;
-    s32 ang;
     f32 d;
     CurveKey *rx;
     f32 v[3];
@@ -99,10 +96,10 @@ void tick_six_node_curve_phases_and_random_heading_wander(Enemy *t) {
             Crowd_PickRandomPointAhead(random_number(1) & 0xFFFF, &e->goalPos.x, 250.0f);
             func_003404F0(&e->goalPos.x, &e->goalPos.x, &e->homePos.x);
         } else if (e->behavior != 0) {
-            ang = get_yaw_between_points(&e->pos.x, &e->goalPos.x);
+            turned = func_00340140(&e->pos.x, &e->goalPos.x);
             d = flvecCalcDistance(&e->pos, &e->homePos);
+            diff = (s16)(u16)turned - (s16)(u16)e->heading;
             turned = 0;
-            diff = (s16)(u16)ang - (s16)e->heading;
             if (!(d <= 300.0f)) {
                 if ((u32)diff > 0x100) {
                     e->heading += S16_ClampAbs(diff, 0x200);
@@ -126,4 +123,3 @@ void tick_six_node_curve_phases_and_random_heading_wander(Enemy *t) {
         D_00710880[j] = e->heading;
     }
 }
-#endif

@@ -34,13 +34,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Talk_FindLine` | The start of line n of text |
 | `Talk_GetLineLength` | The bytes of a line (to its end, '\n' or '\r') |
 | `check_code` | 0 for the first byte of a two-byte (Shift-JIS) letter, else 1 |
+| `Speech_Update` | Plays speech s on channel ch (0 ours, 1 the other's): fades in each line of its text, shows it letter by letter (some letters garbled when the speaker's unkDB8 ... |
 | `Speech_Queue` | Puts a speech entry in a channel's queue of 16, keeping it ordered by timer |
 | `Speech_UpdateAll` | Each frame (not in a replay of a message): ages the speeches, queues them per channel, keeps the one with the highest age on each and plays it, noting who ... |
 | `Talk_CountSaid` | Counts how long each talk entry has been going (0 once it stops) |
 | `Talk_IsSpeaker` | Whether one of the two speaking now (gTalkWork.unkB8, unkB4) is character id (by == 0) or the NPC of model id (+ 1) |
 | `find_or_claim_first_free_spk_history` | Puts id in D_00717B20 unless it is there already: into the first free (negative) entry |
-
-Drafts that do not match the game yet: `Speech_Update`.
 
 ### [speech_f1.c](speech_f1.c)
 

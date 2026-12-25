@@ -49,8 +49,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Moth_ProbeWall` | Looks for a wall within reach, at an angle to its heading |
 | `Moth_EmitEffectAndShot` | Every 60 frames while idle and every 15 otherwise, spawns an effect, fires a shot from bone 3 and requests a sound |
 
-Drafts that do not match the game yet: `Moth_StayOutsideWalls`.
-
 ### [moth_die_in_air_f1.c](moth_die_in_air_f1.c)
 
 **File 1 only.**

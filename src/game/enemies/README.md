@@ -104,7 +104,6 @@ Drafts that do not match the game yet: `func_00663560`.
 | Function | What it does |
 |---|---|
 | `LowZombie_UpdateCrowd` | Allocates and places the group's low-detail zombies on its first frame, then steps their curves and wandering |
-
-Drafts that do not match the game yet: `tick_six_node_curve_phases_and_random_heading_wander`.
+| `tick_six_node_curve_phases_and_random_heading_wander` | The crowd's frame step: advances each of its low-detail zombies' six node curves (twice a frame at half rate, wrapping where a curve ends), and wanders them: ... |
 
 Made by `tools/signs.py`.

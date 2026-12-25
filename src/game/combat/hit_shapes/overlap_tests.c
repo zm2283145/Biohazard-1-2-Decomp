@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* BOTH GAMES | game > combat > hit shapes > overlap_tests.c */
 /* Tests of whether two hit shapes overlap, and the push that separates them: sphere against sphere, capsule against
    sphere
@@ -465,4 +466,90 @@ s32 get_push_past_sphere(f32 *p, f32 *center, f32 *dir, f32 *out, f32 radius) {
     along += radius;
     Vec3_Scale(out, unitDir, along);
     return 1;
+}
+
+/* Tests a sphere against a cone (from `coneApex` along `coneAxis`, `coneLength` long and `coneHalfWidth` wide at its
+   open end): returns 1 when they touch and writes the contact offset in `outContact`.
+   Both games. */
+s32 resolve_directed_angular_volume_contact_point_candidate(
+    f32 *sphereCenter, f32 *coneApex, f32 *coneAxis, f32 *outContact,
+    f32 sphereRadius, f32 coneLength, f32 coneHalfWidth) {
+    f32 sinA;
+    f32 cosA;
+    Vec3 dir;
+    Vec3 toSphere;
+    Vec3 shifted;
+    Vec3 step;
+    Vec3 perp;
+    s32 hit = 0;
+    f32 dot1;
+    f32 cosSq;
+    f32 sinSq;
+    f32 toSphereLenSq;
+    f32 dot2;
+    f32 rSq;
+    f32 toSphereLenSq2;
+    f32 proj;
+    f32 perpLen;
+    f32 along;
+    f32 dist;
+    f32 invPerp;
+
+    if (sphereCenter == NULL || coneApex == NULL || coneAxis == NULL) {
+        return 0;
+    }
+    if (sphereRadius <= 0.0f || coneLength <= 0.0f || coneHalfWidth <= 0.0f) {
+        return 0;
+    }
+    flSinCos(&sinA, &cosA, flArcTan2(coneHalfWidth, coneLength));
+    if (0.0f == sinA || 0.0f == cosA) {
+        return 0;
+    }
+    if (!(flvecCalcDistance(sphereCenter, coneApex) <= sphereRadius + coneLength / cosA)) {
+        return 0;
+    }
+    dir = *(Vec3 *)coneAxis;
+    flvecNormalize(&dir);
+    Vec3_Sub(&toSphere.x, sphereCenter, coneApex);
+    Vec3_Scale(&shifted.x, &dir.x, sphereRadius / sinA);
+    func_003404F0(&shifted.x, &shifted.x, &toSphere.x);
+    dot1 = flvecInnerProduct(&shifted, &dir);
+    toSphereLenSq = shifted.x * shifted.x + shifted.y * shifted.y + shifted.z * shifted.z;
+    cosSq = cosA * cosA;
+    if (dot1 > 0.0f && !(dot1 * dot1 < toSphereLenSq * cosSq)) {
+        sinSq = sinA * sinA;
+        toSphereLenSq = toSphere.x * toSphere.x + toSphere.y * toSphere.y + toSphere.z * toSphere.z;
+        dot2 = -flvecInnerProduct(&toSphere, &dir);
+        if (dot2 > 0.0f && !(dot2 * dot2 < toSphereLenSq * sinSq)) {
+            hit = toSphereLenSq <= sphereRadius * sphereRadius;
+        } else {
+            hit = 1;
+        }
+    }
+    if (hit) {
+        rSq = sphereRadius * sphereRadius;
+        toSphereLenSq2 = toSphere.x * toSphere.x + toSphere.y * toSphere.y + toSphere.z * toSphere.z;
+        if (toSphereLenSq2 <= rSq) {
+            Vec3_Scale(&step.x, &toSphere.x, -(sphereRadius / Math_SafeSqrt(toSphereLenSq)));
+            func_003404F0(outContact, sphereCenter, &step.x);
+        } else {
+            proj = flvecInnerProduct(&toSphere, &dir);
+            if (!(proj * proj < toSphereLenSq2 * cosSq) && proj > 0.0f) {
+                Vec3_Scale(&step.x, &toSphere.x, -(sphereRadius / Math_SafeSqrt(toSphereLenSq)));
+                func_003404F0(outContact, sphereCenter, &step.x);
+            } else {
+                perpLen = Math_SafeSqrt(flAbs(toSphereLenSq2 - proj * proj));
+                along = cosA * proj + sinA * perpLen;
+                dist = along - Math_SafeSqrt(rSq + (along * along - toSphereLenSq2));
+                invPerp = sinA / perpLen;
+                Vec3_Scale(&perp.x, &dir.x, -proj);
+                func_003404F0(&perp.x, &perp.x, &toSphere.x);
+                outContact[0] = dist * (cosA * dir.x + invPerp * perp.x);
+                outContact[1] = dist * (cosA * dir.y + invPerp * perp.y);
+                outContact[2] = dist * (cosA * dir.z + invPerp * perp.z);
+            }
+        }
+        return 1;
+    }
+    return 0;
 }

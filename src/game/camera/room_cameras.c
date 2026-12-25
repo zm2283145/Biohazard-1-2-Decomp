@@ -105,9 +105,9 @@ typedef struct {
 } CamVec;
 
 /* One face (corners a, b, c of camera c's zone) of RoomCam_IsPlayerInside's test. */
-#define CAM_FACE(k, a, b, c_)                                                               \
+#define CAM_FACE(k, a, b, c_, ydst, pyexpr)                                                 \
     t[0].x = c->unk28[a][0];                                                                \
-    t[0].y = c->unk28[a][1];                                                                \
+    (ydst) = c->unk28[a][1];                                                                \
     t[0].z = c->unk28[a][2];                                                                \
     t[1].x = c->unk28[b][0];                                                                \
     t[1].y = c->unk28[b][1];                                                                \
@@ -119,8 +119,8 @@ typedef struct {
         return 0;                                                                           \
     }                                                                                       \
     q[k] = t[0];                                                                            \
-    pt = *(CamVec *)p->pos;                                                               \
-    pt.v[1] += 10.0f
+    pt = *(CamVec *)p->pos;                                                                 \
+    (pyexpr) += 10.0f
 
 /* A message's camera: keys for the eye and for the target (0x38 bytes an entry; the time of the
    one after is 0xFFFF at the end). */
@@ -453,6 +453,9 @@ s32 UnitNormalVectorCCW(const f32 *a, const f32 *b, const f32 *p, f32 *out) {
 
 /* Whether p is in front of the plane through q with normal n.
    File 1 only. */
+#ifdef VERSION_F2
+s32 Plane_IsPointInFrontF2(f32 *p, f32 *q, f32 *n);
+#else
 s32 Plane_IsInFront(f32 *p, f32 *q, f32 *n) {
     f32 w[4];
 
@@ -460,40 +463,45 @@ s32 Plane_IsInFront(f32 *p, f32 *q, f32 *n) {
     return flvecInnerProduct(w, n) > 0.0f;
 }
 
+#endif
+
 /* Whether our player (10 up) is inside camera c's zone (eight corners).
    File 1 only. */
-#ifdef NON_MATCHING   /* 44 words differ out of 418: the three address registers of the corner and height pointers (t[1], t[2], pt.v[1]) are allocated s2/s1/s0 where the original has s1/s0/s2; every other instruction matches */
+/* Whether our player (+10 along y) lies on the inside of all six faces of camera c's zone.
+   match: t0y and py hold &t[0].y and &pt.v[1] so those addresses take s3 and s2 ahead of &t[1] and &t[2].
+   Both games. */
 s8 VER_LABEL(RoomCam_IsPlayerInside, func_00595EB0)(u16 i, RoomCam *c) {
     DrawObjFull *p = &gPlayers[gRoomCameras.unk24];
     CamVec pt;
     f32 n[6][3];
     Vec3 q[6];
     Vec3 t[3];
+    f32 *t0y;
+    f32 *py;
 
-    CAM_FACE(0, 0, 3, 1);
-    if (Plane_IsInFront(pt.v, &q[0].x, n[0])) {
+    CAM_FACE(0, 0, 3, 1, *(t0y = &t[0].y), *(py = &pt.v[1]));
+    if (VER_LABEL(Plane_IsInFront, Plane_IsPointInFrontF2)(pt.v, &q[0].x, n[0])) {
         return 0;
     }
-    CAM_FACE(1, 0, 1, 4);
-    if (Plane_IsInFront(pt.v, &q[1].x, n[1])) {
+    CAM_FACE(1, 0, 1, 4, *t0y, *py);
+    if (VER_LABEL(Plane_IsInFront, Plane_IsPointInFrontF2)(pt.v, &q[1].x, n[1])) {
         return 0;
     }
-    CAM_FACE(2, 0, 4, 3);
-    if (Plane_IsInFront(pt.v, &q[2].x, n[2])) {
+    CAM_FACE(2, 0, 4, 3, *t0y, *py);
+    if (VER_LABEL(Plane_IsInFront, Plane_IsPointInFrontF2)(pt.v, &q[2].x, n[2])) {
         return 0;
     }
-    CAM_FACE(3, 6, 7, 5);
-    if (Plane_IsInFront(pt.v, &q[3].x, n[3])) {
+    CAM_FACE(3, 6, 7, 5, *t0y, *py);
+    if (VER_LABEL(Plane_IsInFront, Plane_IsPointInFrontF2)(pt.v, &q[3].x, n[3])) {
         return 0;
     }
-    CAM_FACE(4, 6, 2, 7);
-    if (Plane_IsInFront(pt.v, &q[4].x, n[4])) {
+    CAM_FACE(4, 6, 2, 7, *t0y, *py);
+    if (VER_LABEL(Plane_IsInFront, Plane_IsPointInFrontF2)(pt.v, &q[4].x, n[4])) {
         return 0;
     }
-    CAM_FACE(5, 6, 5, 2);
-    return !Plane_IsInFront(pt.v, &q[5].x, n[5]);
+    CAM_FACE(5, 6, 5, 2, *t0y, *py);
+    return !VER_LABEL(Plane_IsInFront, Plane_IsPointInFrontF2)(pt.v, &q[5].x, n[5]);
 }
-#endif
 
 /* Sets the camera for a fixed room camera c (type 1): its eye at the second pair's first point, its
    angles, roll and field of view, and what it looks at: straight ahead (the camera's distance along its

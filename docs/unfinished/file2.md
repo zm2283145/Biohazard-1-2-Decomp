@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-835 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+833 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -14,7 +14,6 @@ Hit shapes and damage.
 |---|---|---|---|---|
 | `func_006CE5B0` | `game` 006CE5B0 | 175 | [push_walls.c](../../src/game/combat/hit_shapes/push_walls.c) | Calls Thanatos\_UpdateScripted, count\_frames\_in\_same\_cell, Thing\_GetPlayerDistance |
 | `push_actor_pair_apart` | `game` 006CC460 | 245 | [the other game's C](../../src/game/combat/hit_shapes/actor_pushing.c#L241) | Pushes registered actors ki and kj apart by `push` (the move that takes ki out of kj), and adds what they moved to gHitPushes |
-| `resolve_directed_angular_volume_contact_point_candidate` | `game` 006CDD10 | 274 | [overlap_tests.c](../../src/game/combat/hit_shapes/overlap_tests.c) | Its name says: resolve directed angular volume contact point |
 | `func_0054A040` | `game` 0054A040 | 449 | [hit_shapes_margin.c](../../src/game/combat/hit_shapes/hit_shapes_margin.c) | Called by func\_005AC8E0, func\_005AD410. Calls Coll\_IsBlockedOnGrid0, find\_segment\_sphere\_boundary\_point\_with\_additional\_admission\_margin\_candidate, Hit\_TestSegmentSphere |
 
 ## Game: effects
@@ -389,7 +388,6 @@ Code whose place nobody has worked out yet.
 | `func_005B66F0` | `game` 005B66F0 | 391 | [not_sorted_yet_39_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_39_f2.c) | Calls tick\_actor\_animation\_tracks\_candidate, Thing\_PickTarget, Crow\_SetMotion |
 | `func_0059CC00` | `game` 0059CC00 | 402 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Calls Char\_KillAndDropItems, Char\_StartStanding, Char\_StepGetUp |
 | `SoundSource_BoxContainsPoint` | `game` 00545DB0 | 412 | [draft](../../src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c#L457) | Tells whether a point (10 units up) is inside a sound source's box (eight corners, tested face by face) |
-| `func_00595EB0` | `game` 00595EB0 | 416 | [not_sorted_yet_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_f2.c) | Called by RoomCam\_Choose. Calls UnitNormalVectorCCW, Plane\_IsPointInFrontF2 |
 | `func_007120E0` | `game` 007120E0 | 424 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Calls test\_selected\_player\_BA0\_mask20000, Actor\_QueueReaction, publish\_selected\_notification\_ID\_duration\_and\_active\_record\_candidate |
 | `service_linked_contact_packets_dispatch` | `game` 005AC1E0 | 445 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_18.c#L105) | Once a frame: runs each attack's hit test, books its damage and ends the spent ones |
 | `func_0070A2C0` | `game` 0070A2C0 | 449 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Calls select\_all\_track\_motion\_from\_actor\_bank51c\_adapter\_candidate\_0055E740, activate\_actor\_animation\_track\_banks, attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet |
@@ -863,7 +861,7 @@ Spoken lines and when they are said.
 | `Talk_Update` | `game` 006933E0 | 203 | [the other game's C](../../src/game/talk/speech/speech.c#L209) | Each frame: our player (online: each) asks to talk or not (a computer partner by its unk1098), then the kind-3 entries, every character's talking, and the speeches |
 | `func_006937A0` | `game` 006937A0 | 234 | [speech.c](../../src/game/talk/speech/speech.c) | Called by Talk\_Update. Calls get\_open\_file\_page, copy\_selected\_spk\_history\_key\_into\_pending\_category\_three\_candidate, Talk\_AnswerLast |
 | `func_00692E90` | `game` 00692E90 | 280 | [speech_f2.c](../../src/game/talk/speech/speech_f2.c) | Called by func\_00693B50. Calls Char\_GetDistance, Speech\_Alloc, set\_or\_clear\_auxiliary\_spk\_bit |
-| `Speech_Update` | `game` 00694DE0 | 395 | [draft](../../src/game/talk/speech/speech.c#L1086) | Plays speech s on channel ch (0 ours, 1 the other's): fades in each line of its text, shows it letter by letter (some letters garbled when the speaker's unkDB8 is set), holds it, fades it out, and ... |
+| `Speech_Update` | `game` 00694DE0 | 395 | [the other game's C](../../src/game/talk/speech/speech.c#L1086) | Plays speech s on channel ch (0 ours, 1 the other's): fades in each line of its text, shows it letter by letter (some letters garbled when the speaker's unkDB8 is set), holds it, fades it out, and ... |
 
 ## Game: weapons
 

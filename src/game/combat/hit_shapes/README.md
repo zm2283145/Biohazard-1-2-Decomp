@@ -54,6 +54,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `scale_push_to_depth` | Makes `push` the vector `direction` (which is `distance` long) stretched to the depth of the overlap, `reach` - `distance`. Leaves `push` alone when `distance` ... |
 | `find_closest_point_on_segment` | Gives the point of the segment from `start` to `end` (along `dir`, `length` long) that lies closest to `point` |
 | `get_push_past_sphere` | get_push_past_sphere: collision, push out of sphere along |
+| `resolve_directed_angular_volume_contact_point_candidate` | Tests a sphere against a cone (from `coneApex` along `coneAxis`, `coneLength` long and `coneHalfWidth` wide at its open end): returns 1 when they touch and ... |
 
 ### [push_walls.c](push_walls.c)
 

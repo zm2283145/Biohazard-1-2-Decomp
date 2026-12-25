@@ -6668,7 +6668,7 @@ game,RoomCam_SetPath,0x58f230,868,shared,src/game/camera/room_cameras.c,False,Fa
 game,RoomCam_BlendPoint,0x58f5a0,132,shared,src/game/camera/room_cameras.c,False,False,True
 game,UnitNormalVectorCCW,0x58f630,144,shared,src/game/camera/room_cameras.c,False,False,True
 game,Plane_IsInFront,0x58f6c0,88,shared,src/game/camera/room_cameras.c,False,False,True
-game,RoomCam_IsPlayerInside,0x58f720,1672,original,,False,False,True
+game,RoomCam_IsPlayerInside,0x58f720,1672,shared,src/game/camera/room_cameras.c,False,False,True
 game,RoomCam_CalcEnd,0x58fdb0,1164,shared,src/game/camera/room_cameras.c,False,False,True
 game,RoomCam_PlayerRatio,0x590240,56,shared,src/game/camera/room_cameras.c,False,False,True
 game,RoomCam_PointRatio,0x590280,104,shared,src/game/camera/room_cameras.c,False,False,True
@@ -7342,7 +7342,7 @@ game,Moth_KeepMotion,0x5cc6a0,72,version,src/game/enemies/giant_moth/moth_f1.c,F
 game,Moth_HurtMotion,0x5cc6f0,236,version,src/game/enemies/giant_moth/moth_f1.c,False,False,True
 game,Moth_SideStep,0x5cc7e0,336,version,src/game/enemies/giant_moth/moth_f1.c,False,False,True
 game,Moth_ProbeWall,0x5cc930,280,version,src/game/enemies/giant_moth/moth_f1.c,False,False,True
-game,Moth_StayOutsideWalls,0x5cca50,780,draft,src/game/enemies/giant_moth/moth_f1.c,False,True,True
+game,Moth_StayOutsideWalls,0x5cca50,780,version,src/game/enemies/giant_moth/moth_f1.c,False,False,True
 game,Moth_EmitEffectAndShot,0x5ccd60,216,version,src/game/enemies/giant_moth/moth_f1.c,False,False,True
 game,lookup_direct_or_recursive_route_neighbor_and_edge_candidate,0x5cce40,240,shared,src/game/rooms/rooms_5.c,False,False,True
 game,search_room_route,0x5ccf30,304,shared,src/game/rooms/rooms_5.c,False,False,True
@@ -8866,7 +8866,7 @@ game,Crowd_TakeRecord,0x6632d0,116,version,src/game/enemies/low_detail_zombie_f1
 game,CrowdProp_DrawSwayGroup,0x663350,520,shared,src/game/enemies/low_detail_zombie.c,False,False,True
 game,func_00663560,0x663560,500,draft,src/game/enemies/low_detail_zombie_f1.c,False,True,True
 game,LowZombie_UpdateCrowd,0x663760,736,version,src/game/enemies/low_zombie_update_crowd_f1.c,False,False,True
-game,tick_six_node_curve_phases_and_random_heading_wander,0x663a40,896,draft,src/game/enemies/low_zombie_update_crowd_f1.c,False,True,True
+game,tick_six_node_curve_phases_and_random_heading_wander,0x663a40,896,version,src/game/enemies/low_zombie_update_crowd_f1.c,False,False,True
 game,LowZombie_DrawCrowd,0x663dc0,1032,shared,src/game/enemies/low_detail_zombie.c,False,False,True
 game,Crowd_PickRandomPointAhead,0x6641d0,180,version,src/game/enemies/low_detail_zombie_f1.c,False,False,True
 game,Zombie_Update,0x664290,732,shared,src/game/enemies/zombie/zombie.c,False,False,True
@@ -9419,7 +9419,7 @@ game,read_selected_active_spk_metadata,0x687130,164,shared,src/game/talk/speech/
 game,Speech_UpdateAll,0x6871e0,440,shared,src/game/talk/speech/speech.c,False,False,True
 game,Talk_FindLine,0x6873a0,64,shared,src/game/talk/speech/speech.c,False,False,True
 game,Talk_GetLineLength,0x6873e0,60,shared,src/game/talk/speech/speech.c,False,False,True
-game,Speech_Update,0x687420,1620,draft,src/game/talk/speech/speech.c,False,True,True
+game,Speech_Update,0x687420,1620,shared,src/game/talk/speech/speech.c,False,False,True
 game,check_code,0x687a80,72,shared,src/game/talk/speech/speech.c,False,False,True
 game,Speech_Queue,0x687ad0,144,shared,src/game/talk/speech/speech.c,False,False,True
 game,adapt_text_bank_layout_parameters_then_apply_auxiliary_flags_candidate,0x687b60,104,shared,src/game/talk/speech/speech_4.c,False,False,True
@@ -10056,7 +10056,7 @@ game,test_capsule_capsule_overlap,0x6bd1f0,2768,shared,src/game/combat/hit_shape
 game,scale_push_to_depth,0x6bdcc0,84,shared,src/game/combat/hit_shapes/overlap_tests.c,False,False,True
 game,find_closest_point_on_segment,0x6bdd20,204,shared,src/game/combat/hit_shapes/overlap_tests.c,False,False,True
 game,get_push_past_sphere,0x6bddf0,168,shared,src/game/combat/hit_shapes/overlap_tests.c,False,False,True
-game,resolve_directed_angular_volume_contact_point_candidate,0x6bdea0,1096,original,,False,False,True
+game,resolve_directed_angular_volume_contact_point_candidate,0x6bdea0,1096,shared,src/game/combat/hit_shapes/overlap_tests.c,False,False,True
 game,set_shadow_from_hit_shape,0x6be2f0,180,shared,src/game/combat/hit_shapes/hit_shape_building.c,False,False,True
 game,set_shadow_from_shadow_def,0x6be3b0,368,shared,src/game/combat/hit_shapes/hit_shape_building.c,False,False,True
 game,set_push_wall,0x6be520,56,shared,src/game/combat/hit_shapes/push_walls.c,False,False,True

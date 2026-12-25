@@ -6936,7 +6936,7 @@ game,RoomCam_SetPath,0x5959c0,868,shared,src/game/camera/room_cameras.c,False,Fa
 game,RoomCam_BlendPoint,0x595d30,132,shared,src/game/camera/room_cameras.c,False,False,True
 game,UnitNormalVectorCCW,0x595dc0,144,shared,src/game/camera/room_cameras.c,False,False,True
 game,Plane_IsPointInFrontF2,0x595e50,88,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
-game,func_00595EB0,0x595eb0,1664,original,,False,False,True
+game,func_00595EB0,0x595eb0,1664,shared,src/game/camera/room_cameras.c,False,False,True
 game,RoomCam_CalcEnd,0x596530,1164,shared,src/game/camera/room_cameras.c,False,False,True
 game,RoomCam_PlayerRatio,0x5969c0,48,shared,src/game/camera/room_cameras.c,False,False,True
 game,RoomCam_PointRatio,0x5969f0,104,shared,src/game/camera/room_cameras.c,False,False,True
@@ -9762,7 +9762,7 @@ game,read_selected_active_spk_metadata,0x694b00,156,shared,src/game/talk/speech/
 game,Speech_UpdateAll,0x694ba0,440,shared,src/game/talk/speech/speech.c,False,False,True
 game,Talk_FindLine,0x694d60,64,shared,src/game/talk/speech/speech.c,False,False,True
 game,Talk_GetLineLength,0x694da0,60,shared,src/game/talk/speech/speech.c,False,False,True
-game,Speech_Update,0x694de0,1580,draft,src/game/talk/speech/speech.c,False,True,True
+game,Speech_Update,0x694de0,1580,skipped,src/game/talk/speech/speech.c,True,False,True
 game,check_code,0x695410,72,shared,src/game/talk/speech/speech.c,False,False,True
 game,Speech_Queue,0x695460,144,shared,src/game/talk/speech/speech.c,False,False,True
 game,adapt_text_bank_layout_parameters_then_apply_auxiliary_flags_candidate,0x6954f0,104,shared,src/game/talk/speech/speech_4.c,False,False,True
@@ -10383,7 +10383,7 @@ game,test_capsule_capsule_overlap,0x6cd060,2768,shared,src/game/combat/hit_shape
 game,scale_push_to_depth,0x6cdb30,84,shared,src/game/combat/hit_shapes/overlap_tests.c,False,False,True
 game,find_closest_point_on_segment,0x6cdb90,204,shared,src/game/combat/hit_shapes/overlap_tests.c,False,False,True
 game,get_push_past_sphere,0x6cdc60,168,shared,src/game/combat/hit_shapes/overlap_tests.c,False,False,True
-game,resolve_directed_angular_volume_contact_point_candidate,0x6cdd10,1096,original,,False,False,True
+game,resolve_directed_angular_volume_contact_point_candidate,0x6cdd10,1096,shared,src/game/combat/hit_shapes/overlap_tests.c,False,False,True
 game,set_shadow_from_hit_shape,0x6ce160,180,shared,src/game/combat/hit_shapes/hit_shape_building.c,False,False,True
 game,set_shadow_from_shadow_def,0x6ce220,368,shared,src/game/combat/hit_shapes/hit_shape_building.c,False,False,True
 game,set_push_wall,0x6ce390,56,shared,src/game/combat/hit_shapes/push_walls.c,False,False,True

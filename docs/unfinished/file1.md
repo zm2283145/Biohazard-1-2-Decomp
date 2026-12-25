@@ -1,26 +1,10 @@
 # File 1: functions that are left
 
-91 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+86 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
 *The other game's C* is finished there, but differs here.
-
-## Game: camera
-
-The camera: the room's fixed cameras, rails and paths, which one is in use, and the cut-scene camera.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `RoomCam_IsPlayerInside` | `game` 0058F720 | 418 | [room_cameras.c](../../src/game/camera/room_cameras.c) | Its name says: RoomCam IsPlayerInside |
-
-## Game: combat
-
-Hit shapes and damage.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `resolve_directed_angular_volume_contact_point_candidate` | `game` 006BDEA0 | 274 | [overlap_tests.c](../../src/game/combat/hit_shapes/overlap_tests.c) | Its name says: resolve directed angular volume contact point |
 
 ## Game: enemies
 
@@ -35,9 +19,7 @@ One folder or file per enemy, and what they share.
 | `func_00663560` | `game` 00663560 | 125 | [draft](../../src/game/enemies/low_detail_zombie_f1.c#L58) | Debug tool for the crowd: unless the session is in submode 1 or 2, the held pad bits 4/8 and 1/2 move the chosen figure's place in D\_00710A80 by 10 along x and z, a press of 0x20 picks the next ... |
 | `GiantBee_SetStepTimers` | `game` 006979D0 | 174 | [draft](../../src/game/enemies/giant_bee/giant_bee_actions.c#L65) | Sets the wait (timer1) and the heading to keep that each step of action 1 starts with |
 | `Char_FindAimTarget` | `game` 0062D3B0 | 188 | [draft](../../src/game/enemies/scissortail/scissortail_10_f1.c#L18) | per character: how far off its heading an enemy can be Aims at the nearest enemy o can see within range, ahead of it and at about its height, and returns it (0: none) |
-| `Moth_StayOutsideWalls` | `game` 005CCA50 | 195 | [draft](../../src/game/enemies/giant_moth/moth_f1.c#L909) | In scenario 0x23, room 0x18, pushes the moth back out when its step crossed one of three fixed walls |
 | `func_00605140` | `game` 00605140 | 211 | [targeting.c](../../src/game/enemies/targeting/targeting.c) | Called by Enemy\_ScoreTargetInView. Calls func\_00605490 |
-| `tick_six_node_curve_phases_and_random_heading_wander` | `game` 00663A40 | 224 | [draft](../../src/game/enemies/low_zombie_update_crowd_f1.c#L63) | The crowd's frame step: advances each of its low-detail zombies' six node curves (twice a frame at half rate, wrapping where a curve ends), and wanders them: when its timer runs out it picks a new ... |
 | `load_scenario_emd_records_and_expand_selected_spawn_group_candidate` | `game` 00688640 | 369 | [draft](../../src/game/enemies/placement/placement_enemy_list.c#L130) | Loads the scenario's list of enemies from the disc (e%03d.emd, or sgl\_e%03d.emd offline) and copies the enemies of this difficulty and game variant into the table of enemy sets, noting where each ... |
 
 ## Game: game flow
@@ -142,14 +124,6 @@ The scripts that run a room's events.
 |---|---|---|---|---|
 | `func_006D3B60` | `game` 006D3B60 | 155 | [draft](../../src/game/scripts/scripts_f1.c#L690) | Picks the actor's next action from the table row the dice choose, by whether its target is past 300 units, and arms its wait; an action 6, step 1 with no unkD65 starts motion 4 at the frame ... |
 | `func_006CCEE0` | `game` 006CCEE0 | 179 | [draft](../../src/game/scripts/scripts_3.c#L148) | Called by Script\_RunThread. Calls interpret\_context\_filtered\_room\_script |
-
-## Game: talk
-
-Spoken lines and when they are said.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `Speech_Update` | `game` 00687420 | 405 | [draft](../../src/game/talk/speech/speech.c#L1086) | Plays speech s on channel ch (0 ours, 1 the other's): fades in each line of its text, shows it letter by letter (some letters garbled when the speaker's unkDB8 is set), holds it, fades it out, and ... |
 
 ## Menus: inventory map and files
 

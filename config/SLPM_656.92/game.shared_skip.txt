@@ -30,6 +30,7 @@ RoomObj_BuildBlockedGrid  # try.py: 111 of 33 instructions differ (119 here)
 RoomObj_MakeThing  # try.py: 53 of 61 instructions differ (57 here)
 Scr_IfKindInGame  # link: multiple definition of `Scr_IfKindInGame'; build/SLPM_656.92/game/c/src_shared_game_scriptops.c.o:(.
 Scr_IfOurKind  # link: multiple definition of `Scr_IfOurKind'; build/SLPM_656.92/game/c/src_shared_game_scriptops.c.o:(.tex
+Speech_Update  # try.py: 384 of 395 instructions differ (405 here)
 Talk_Update  # try.py: 180 of 203 instructions differ (140 here)
 Thing_Notices  # try.py: 111 of 117 instructions differ (90 here)
 actor_action_one_states21_22_motion  # try.py: 10 of 141 instructions differ

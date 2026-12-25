@@ -945,7 +945,7 @@ game	0058F230	217	RoomCam_SetPath	C	590240 58E3B0
 game	0058F5A0	33	RoomCam_BlendPoint	C	
 game	0058F630	36	UnitNormalVectorCCW	C	
 game	0058F6C0	22	Plane_IsInFront	C	
-game	0058F720	418	RoomCam_IsPlayerInside	left	58F630 58F6C0
+game	0058F720	418	RoomCam_IsPlayerInside	C	58F630 58F6C0
 game	0058FDB0	291	RoomCam_CalcEnd	C	
 game	00590240	14	RoomCam_PlayerRatio	C	590280
 game	00590280	26	RoomCam_PointRatio	C	
@@ -1619,7 +1619,7 @@ game	005CC6A0	18	Moth_KeepMotion	C	578150 55C030
 game	005CC6F0	59	Moth_HurtMotion	C	
 game	005CC7E0	84	Moth_SideStep	C	5CC930 5CC610 55C4E0
 game	005CC930	70	Moth_ProbeWall	C	5494C0
-game	005CCA50	195	Moth_StayOutsideWalls	left	
+game	005CCA50	195	Moth_StayOutsideWalls	C	
 game	005CCD60	54	Moth_EmitEffectAndShot	C	5AD430 5524F0
 game	005CCE40	60	lookup_direct_or_recursive_route_neighbor_and_edge_candidate	C	5CD060 5CCF30
 game	005CCF30	76	search_room_route	C	5CD060
@@ -3143,7 +3143,7 @@ game	006632D0	29	Crowd_TakeRecord	C
 game	00663350	130	CrowdProp_DrawSwayGroup	C	681440
 game	00663560	125	func_00663560	left	
 game	00663760	184	LowZombie_UpdateCrowd	C	6632D0 6641D0 663A40
-game	00663A40	224	tick_six_node_curve_phases_and_random_heading_wander	left	6641D0 6034E0
+game	00663A40	224	tick_six_node_curve_phases_and_random_heading_wander	C	6641D0 6034E0
 game	00663DC0	258	LowZombie_DrawCrowd	C	
 game	006641D0	45	Crowd_PickRandomPointAhead	C	
 game	00664290	183	Zombie_Update	C	579A40 60EB00 678750 6782F0 576690 5E5B40 67A960 5516D0 62CA30 6031B0 577870 6798F0 664570
@@ -3696,7 +3696,7 @@ game	00687130	41	read_selected_active_spk_metadata	C	685190
 game	006871E0	110	Speech_UpdateAll	C	687AD0 687420
 game	006873A0	16	Talk_FindLine	C	
 game	006873E0	15	Talk_GetLineLength	C	
-game	00687420	405	Speech_Update	left	6873A0 6873E0 687A80 6AC490
+game	00687420	405	Speech_Update	C	6873A0 6873E0 687A80 6AC490
 game	00687A80	18	check_code	C	
 game	00687AD0	36	Speech_Queue	C	
 game	00687B60	26	adapt_text_bank_layout_parameters_then_apply_auxiliary_flags_candidate	C	687CA0 687DC0
@@ -4333,7 +4333,7 @@ game	006BD1F0	692	test_capsule_capsule_overlap	C	6BDD20 6BDCC0
 game	006BDCC0	21	scale_push_to_depth	C	
 game	006BDD20	51	find_closest_point_on_segment	C	
 game	006BDDF0	42	get_push_past_sphere	C	
-game	006BDEA0	274	resolve_directed_angular_volume_contact_point_candidate	left	
+game	006BDEA0	274	resolve_directed_angular_volume_contact_point_candidate	C	
 game	006BE2F0	45	set_shadow_from_hit_shape	C	
 game	006BE3B0	92	set_shadow_from_shadow_def	C	6BCAA0
 game	006BE520	14	set_push_wall	C	

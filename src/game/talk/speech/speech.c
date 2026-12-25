@@ -68,12 +68,12 @@ typedef struct {
     u8 unk64;
     s8 unk65;           /* 0x65: letters garbled */
     s8 at;              /* 0x66: the letter being shown */
-    u8 unk67;           /* 0x67: shown whole, not garbled */
+    s8 unk67;           /* 0x67: shown whole, not garbled */
     s8 line;            /* 0x68 */
     s8 lines;           /* 0x69 */
     char name[8];       /* 0x6A */
     s8 garbled[0x20];   /* 0x72 */
-    u8 unk92;           /* 0x92: the speaker's colour */
+    s8 unk92;           /* 0x92: the speaker's colour */
     u8 unk93[0x98 - 0x93];
 } Speech;
 
@@ -1078,28 +1078,32 @@ s32 check_code(u8 c) {
     return 1;
 }
 
+/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Plays speech s on channel ch (0 ours, 1 the other's): fades in each line of its text, shows it
    letter by letter (some letters garbled when the speaker's unkDB8 is set), holds it, fades it out,
    and goes on to the next line.
    Both games. */
-#ifdef NON_MATCHING /* registers and scheduling differ throughout (405 vs 409) */
 void Speech_Update(Speech *s, s32 ch) {
-    DrawObjFull *who = s->who;
     u8 *p;
-    s8 n;
-    s32 i;
+    DrawObjFull *who = s->who;
+    s32 n;
     s32 j;
+    s32 i;
     s32 step;
     s32 r;
-    s8 left;
-    u8 c;
+    s32 left;
+    s32 c;
 
     switch (s->unk2) {
     case 0:
         s->unk2 = 1;
         n = 0;
         p = s->text;
-        while ((c = *p++) != 0) {
+        for (;;) {
+            c = *p++;
+            if (c == 0) {
+                break;
+            }
             if (c == '\n') {
                 n++;
             }
@@ -1126,34 +1130,32 @@ void Speech_Update(Speech *s, s32 ch) {
             request_actor_voice_stream(s->who, 0, s->unk58);
         }
         p = s->text;
-        memset(s->garbled, 0, 0x20);
         s->chars = 0;
+        memset(s->garbled, 0, 0x20);
         for (i = 0; i < s->len; s->chars++) {
-            /* (the original tests the first byte every time) */
             if (check_code(*p) == 0) {
                 i += 2;
             } else {
                 i += 1;
             }
         }
-        if (s->chars >= 3) {
+        if (s->chars > 2) {
             left = 0;
             if (s->who != NULL && *(s32 *)s->who->unkDB8 != 0) {
                 s->unk65 = (s32)(D_00239CF0 * (f32)s->chars);
                 if (s->unk67 == 0) {
-                    left = s->unk65 + (random_number(1) & 0xFFFF & 1);
+                    left = s->unk65 + (random_number(1) & 1);
                 } else {
-                    s->unk65 = 0;
-                    left = 0;
+                    left = s->unk65 = 0;
                 }
             }
             while (left != 0) {
-                n = s->chars;
-                if (n < 2) {
+                s16 chars = s->chars;
+                if (chars <= 1) {
                     break;
                 }
-                r = (random_number(1) & 0xFFFF) % n;
-                if (r != 0 && r < n) {
+                r = (random_number(1) & 0xFFFF) % chars;
+                if (r != 0 && r < chars) {
                     left--;
                     if (s->garbled[r] == 0) {
                         s->garbled[r] = 1;
@@ -1219,23 +1221,27 @@ void Speech_Update(Speech *s, s32 ch) {
         if (s->unk67 != 0) {
             memcpy(s->buf + 4, p, s->shown);
         } else {
-            for (i = 0; i < s->shown; j++) {
-                u8 *q = s->text + i;
+            i = 0;
+            while (j < s->shown) {
+                u8 *q = s->text + j;
                 if (check_code(*q) == 0) {
-                    if (s->garbled[j] != 0) {
-                        memcpy(s->buf + 4 + i, D_0023AFB8, 2);
+                    if (s->garbled[i] != 0) {
+                        memcpy(s->buf + 4 + j, D_0023AFB8, 2);
+                        j += 2;
                     } else {
-                        memcpy(s->buf + 4 + i, q, 2);
+                        memcpy(s->buf + 4 + j, q, 2);
+                        j += 2;
                     }
-                    i += 2;
+                    i++;
                 } else {
-                    memcpy(s->buf + 4 + i, q, 1);
-                    i += 1;
+                    memcpy(s->buf + 4 + j, q, 1);
+                    j += 1;
+                    i++;
                 }
             }
         }
+        p += s->shown;
         if (s->shown < s->len) {
-            p += s->shown;
             if (check_code(*p) == 0) {
                 if (s->garbled[s->at] != 0) {
                     memcpy(s->buf + 4 + s->shown, D_0023AFB8, 2);
@@ -1257,14 +1263,13 @@ void Speech_Update(Speech *s, s32 ch) {
             create_priority1_text_message_alpha(s->x, 0x15A, 1, 0x14, s->buf, s->alpha);
         }
     }
-    if (s->unk4 < 0x1E && (&D_0023BF78)[ch] >= 2) {
+    if (s->unk4 < 0x1E && (&D_0023BF78)[ch] > 1) {
         Speech *t = D_00718AC0[ch][1];
         if (t != NULL && t->active != 0) {
             s->unk4 = 0;
         }
     }
 }
-#endif
 
 /* Queues speech s on channel ch, kept in order of timer (largest first); 16 at most. */
 #pragma push

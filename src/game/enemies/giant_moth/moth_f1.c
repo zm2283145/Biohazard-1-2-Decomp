@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* FILE 1 ONLY | game > enemies > giant moth > moth_f1.c */
 /* GAME.BIN: the giant moth (enemy type 9, model E09).
  *
@@ -19,6 +20,7 @@
 #include "game.h"
 #include "object.h"
 #include "gamedecl.h"
+#include "vu0.h"
 
 /* Four angles, copied at once. */
 typedef struct {
@@ -905,60 +907,61 @@ s32 Moth_ProbeWall(Thing *t, f32 *normalOut, f32 *hitOut, s16 yawOffset, f32 rea
 
 /* In scenario 0x23, room 0x18, pushes the moth back out when its step crossed one of three fixed walls.
    File 1 only. */
-#ifdef NON_MATCHING /* 178 instructions, not 195: the original keeps its vectors' y and z addresses in registers */
+/* match: dy, q2, q1 and q are kept in pointers so &dir.y takes s3 and the corner pointers take s2, s1 and s0. */
 void Moth_StayOutsideWalls(Thing *t) {
-    QuadSet quads;
-    V4 normal;
-    V4 start;
-    V4 hit;
-    V4 rel;
-    V4 dir;
+    Vec3 dir;
+    Vec3 rel;
+    Vec3 hit;
+    Vec3 start;
+    Vec3 normal;
+    QuadSet quads = D_006D8C60;
     f32 at;
     f32 along;
     f32 den;
     u16 i;
+    f32 *dy;
+    f32 *q2;
+    f32 *q1;
     f32 *q;
 
-    quads = D_006D8C60;
     if ((gOptionsScenario[0] != 0x23) || (gOptionsScenario[1] != 0x18)) {
         return;
     }
-    start.x = ((Moth *)t)->lastPos.x;
-    start.y = ((Moth *)t)->lastPos.y;
-    start.z = ((Moth *)t)->lastPos.z;
+    start = ((Moth *)t)->lastPos;
     Vec3_Sub(&dir.x, t->pos, &start.x);
-    for (i = 0; i < 3; i++) {
+    for (i = 0, dy = &dir.y; i < 3; i++) {
         q = quads.v[i];
-        if (get_triangle_normal(q, q + 3, q + 6, &normal.x) != 1) {
+        q2 = q + 6;
+        q1 = q + 3;
+        if (get_triangle_normal(q, q1, q2, &normal.x) != 1) {
             continue;
         }
-        if (!(flvecInnerProduct(&normal.x, &dir.x) < 0.0f)) {
+        if (flvecInnerProduct(&normal.x, &dir.x) >= 0.0f) {
             continue;
         }
         Vec3_Sub(&rel.x, q, &start.x);
         along = flvecInnerProduct(&rel.x, &normal.x);
         den = flvecInnerProduct(&dir.x, &normal.x);
         hit.x = start.x + dir.x * along / den;
-        hit.y = start.y + dir.y * along / den;
+        hit.y = start.y + *dy * along / den;
         hit.z = start.z + dir.z * along / den;
         if (dir.x != 0.0f) {
             at = (hit.x - start.x) / dir.x;
-        } else if (!(dir.y != 0.0f)) {
-            at = (hit.z - start.z) / dir.z;
+        } else if (*dy != 0.0f) {
+            at = (hit.y - start.y) / *dy;
         } else {
-            at = (hit.y - start.y) / dir.y;
+            at = (hit.z - start.z) / dir.z;
         }
         if (at <= 0.0f || !(at <= 1.0f)) {
             continue;
         }
-        if (NormalClipCheckF3(q, q + 3, q + 6, &hit.x) != 0 || NormalClipCheckF3(q + 3, q + 9, q + 6, &hit.x) != 0) {
+        if (NormalClipCheckF3(q, q1, q2, &hit.x) != 0 || NormalClipCheckF3(q1, q + 9, q2, &hit.x) != 0) {
             Vec3_Scale(&normal.x, &normal.x, 20.0f);
             func_003404F0(t->pos, &hit.x, &normal.x);
             return;
         }
     }
 }
-#endif
 
 /* Every 60 frames while idle and every 15 otherwise, spawns an effect, fires a shot from bone 3 and requests a sound.
    File 1 only. */

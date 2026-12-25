@@ -945,7 +945,7 @@ address,size,name,source
 0x5bfaf0,132,RoomCam_BlendPoint,src/game/camera/room_cameras.c
 0x5bfb80,144,UnitNormalVectorCCW,src/game/camera/room_cameras.c
 0x5bfc10,88,Plane_IsInFront,src/game/camera/room_cameras.c
-0x5bfc70,1680,,
+0x5bfc70,1672,RoomCam_IsPlayerInside,src/game/camera/room_cameras.c
 0x5c0300,1164,RoomCam_CalcEnd,src/game/camera/room_cameras.c
 0x5c0790,56,RoomCam_PlayerRatio,src/game/camera/room_cameras.c
 0x5c07d0,104,RoomCam_PointRatio,src/game/camera/room_cameras.c
@@ -1619,7 +1619,7 @@ address,size,name,source
 0x5fd4a0,236,Moth_HurtMotion,src/game/enemies/giant_moth/moth_f1.c
 0x5fd590,336,Moth_SideStep,src/game/enemies/giant_moth/moth_f1.c
 0x5fd6e0,280,Moth_ProbeWall,src/game/enemies/giant_moth/moth_f1.c
-0x5fd800,784,,
+0x5fd800,780,Moth_StayOutsideWalls,src/game/enemies/giant_moth/moth_f1.c
 0x5fdb10,216,Moth_EmitEffectAndShot,src/game/enemies/giant_moth/moth_f1.c
 0x5fdbf0,240,lookup_direct_or_recursive_route_neighbor_and_edge_candidate,src/game/rooms/rooms_5.c
 0x5fdce0,304,,
@@ -3696,7 +3696,7 @@ address,size,name,source
 0x6b9530,448,,
 0x6b96f0,64,Talk_FindLine,src/game/talk/speech/speech.c
 0x6b9730,60,Talk_GetLineLength,src/game/talk/speech/speech.c
-0x6b9770,1648,,
+0x6b9770,1640,Speech_Update,src/game/talk/speech/speech.c
 0x6b9de0,72,check_code,src/game/talk/speech/speech.c
 0x6b9e30,152,Speech_Queue,src/game/talk/speech/speech.c
 0x6b9ed0,104,adapt_text_bank_layout_parameters_then_apply_auxiliary_flags_candidate,src/game/talk/speech/speech_4.c
@@ -4332,7 +4332,7 @@ address,size,name,source
 0x6f0bc0,88,scale_push_to_depth,src/game/combat/hit_shapes/overlap_tests.c
 0x6f0c20,204,find_closest_point_on_segment,src/game/combat/hit_shapes/overlap_tests.c
 0x6f0cf0,168,get_push_past_sphere,src/game/combat/hit_shapes/overlap_tests.c
-0x6f0da0,1104,,
+0x6f0da0,1096,resolve_directed_angular_volume_contact_point_candidate,src/game/combat/hit_shapes/overlap_tests.c
 0x6f11f0,180,set_shadow_from_hit_shape,src/game/combat/hit_shapes/hit_shape_building.c
 0x6f12b0,368,set_shadow_from_shadow_def,src/game/combat/hit_shapes/hit_shape_building.c
 0x6f1420,56,set_push_wall,src/game/combat/hit_shapes/push_walls.c

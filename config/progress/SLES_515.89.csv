@@ -946,7 +946,7 @@ address,size,name,source
 0x57bba0,132,RoomCam_BlendPoint,src/game/camera/room_cameras.c
 0x57bc30,144,UnitNormalVectorCCW,src/game/camera/room_cameras.c
 0x57bcc0,88,Plane_IsInFront,src/game/camera/room_cameras.c
-0x57bd20,1680,,
+0x57bd20,1672,RoomCam_IsPlayerInside,src/game/camera/room_cameras.c
 0x57c3b0,1164,RoomCam_CalcEnd,src/game/camera/room_cameras.c
 0x57c840,56,RoomCam_PlayerRatio,src/game/camera/room_cameras.c
 0x57c880,104,RoomCam_PointRatio,src/game/camera/room_cameras.c
@@ -1619,7 +1619,7 @@ address,size,name,source
 0x5b9590,236,Moth_HurtMotion,src/game/enemies/giant_moth/moth_f1.c
 0x5b9680,336,Moth_SideStep,src/game/enemies/giant_moth/moth_f1.c
 0x5b97d0,280,Moth_ProbeWall,src/game/enemies/giant_moth/moth_f1.c
-0x5b98f0,784,,
+0x5b98f0,780,Moth_StayOutsideWalls,src/game/enemies/giant_moth/moth_f1.c
 0x5b9c00,216,Moth_EmitEffectAndShot,src/game/enemies/giant_moth/moth_f1.c
 0x5b9ce0,240,lookup_direct_or_recursive_route_neighbor_and_edge_candidate,src/game/rooms/rooms_5.c
 0x5b9dd0,304,,
@@ -4124,7 +4124,7 @@ address,size,name,source
 0x692a00,88,scale_push_to_depth,src/game/combat/hit_shapes/overlap_tests.c
 0x692a60,204,find_closest_point_on_segment,src/game/combat/hit_shapes/overlap_tests.c
 0x692b30,168,get_push_past_sphere,src/game/combat/hit_shapes/overlap_tests.c
-0x692be0,1104,,
+0x692be0,1096,resolve_directed_angular_volume_contact_point_candidate,src/game/combat/hit_shapes/overlap_tests.c
 0x693030,180,set_shadow_from_hit_shape,src/game/combat/hit_shapes/hit_shape_building.c
 0x6930f0,368,set_shadow_from_shadow_def,src/game/combat/hit_shapes/hit_shape_building.c
 0x693260,56,set_push_wall,src/game/combat/hit_shapes/push_walls.c

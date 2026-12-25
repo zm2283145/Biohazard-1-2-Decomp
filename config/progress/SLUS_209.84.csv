@@ -977,7 +977,7 @@ address,size,name,source
 0x5e0550,132,RoomCam_BlendPoint,src/game/camera/room_cameras.c
 0x5e05e0,144,UnitNormalVectorCCW,src/game/camera/room_cameras.c
 0x5e0670,88,Plane_IsPointInFrontF2,src/game/not_sorted_yet/not_sorted_yet_f2.c
-0x5e06d0,1664,,
+0x5e06d0,1664,func_00595EB0,src/game/camera/room_cameras.c
 0x5e0d50,1164,RoomCam_CalcEnd,src/game/camera/room_cameras.c
 0x5e11e0,48,RoomCam_PlayerRatio,src/game/camera/room_cameras.c
 0x5e1210,104,RoomCam_PointRatio,src/game/camera/room_cameras.c
@@ -4488,7 +4488,7 @@ address,size,name,source
 0x7209b0,88,scale_push_to_depth,src/game/combat/hit_shapes/overlap_tests.c
 0x720a10,204,find_closest_point_on_segment,src/game/combat/hit_shapes/overlap_tests.c
 0x720ae0,168,get_push_past_sphere,src/game/combat/hit_shapes/overlap_tests.c
-0x720b90,1104,,
+0x720b90,1096,resolve_directed_angular_volume_contact_point_candidate,src/game/combat/hit_shapes/overlap_tests.c
 0x720fe0,180,set_shadow_from_hit_shape,src/game/combat/hit_shapes/hit_shape_building.c
 0x7210a0,368,set_shadow_from_shadow_def,src/game/combat/hit_shapes/hit_shape_building.c
 0x721210,56,set_push_wall,src/game/combat/hit_shapes/push_walls.c
