@@ -495,7 +495,7 @@ address,size,name,source
 0x551fc0,84,emit_model_node_audio_selector_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x552020,84,emit_position_audio_event_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x552080,280,MotEvent_Attack,src/game/player/motion_events/motion_events_2.c
-0x5521a0,752,,
+0x5521a0,744,MotEvent_Effect,src/game/player/motion_events/motion_events_2.c
 0x552490,216,dispatch_actor_6b4420_control_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x552570,72,spawn_node41_effect_on_bank_one_animation_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x5525c0,17020,Char_PlayMotionSet0Events,src/game/player/motion_events/motion_events.c
@@ -2179,7 +2179,7 @@ address,size,name,source
 0x5eccc0,420,resolve_actor_route_goal,src/game/rooms/rooms.c
 0x5ece70,420,resolve_actor_route_goal_with_trace,src/game/rooms/rooms.c
 0x5ed020,112,,
-0x5ed090,288,,
+0x5ed090,284,Enemy_GetAngleToPoint,src/game/enemies/targeting/targeting_f1.c
 0x5ed1b0,100,write_length10_yaw_forward_xz_leaving_y_unchanged_candidate,src/game/enemies/targeting/targeting.c
 0x5ed220,268,initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate,src/game/enemies/targeting/targeting_3.c
 0x5ed330,48,enqueue_work_pointer_with_tags2_7,src/game/enemies/targeting/targeting_2.c
@@ -2557,7 +2557,7 @@ address,size,name,source
 0x61c550,64,Char_GetTurnStepTo,src/game/player/player.c
 0x61c590,68,Char_SetUpPush,src/game/player/player.c
 0x61c5e0,2992,,
-0x61d190,1296,,
+0x61d190,1284,Char_StepNetPush,src/game/player/player.c
 0x61d6a0,596,test_actor_action_one_substate_admission_set_candidate,src/game/player/player_6.c
 0x61d900,644,periodically_serialize_selected_actor_substate_set_candidate,src/game/player/player.c
 0x61db90,1020,test_actor_action_one_or_two_substate_context_admission_candidate,src/game/player/player.c
@@ -2626,7 +2626,7 @@ address,size,name,source
 0x621f90,60,Char_SetStopStatus,src/game/player/player.c
 0x621fd0,132,set_actor_xyz_and_clear_delta,src/game/player/player_3.c
 0x622060,200,Player_StepHeldStill,src/game/player/player.c
-0x622130,416,,
+0x622130,416,initialize_custom_actor,src/game/player/player_25_f1.c
 0x6222d0,1024,,
 0x6226d0,264,publish_terminal_state,src/game/player/player_7.c
 0x6227e0,24,clear_actor_flag_200000_candidate,src/game/player/player_2.c
@@ -4400,7 +4400,7 @@ address,size,name,source
 0x6ae780,1712,,
 0x6aee30,228,update_files_background_tint,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6aef20,212,reset_files_background_tint,src/menus/inventory_map_and_files/files_and_map_2.c
-0x6af000,264,bounce_spark_in_box,src/menus/inventory_map_and_files/files_and_map_28.c
+0x6af000,264,bounce_spark_in_box,src/menus/inventory_map_and_files/files_sparks_f1.c
 0x6af110,720,,
 0x6af3e0,416,,
 0x6af580,16,,

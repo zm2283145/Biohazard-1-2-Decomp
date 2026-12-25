@@ -495,7 +495,7 @@ address,size,name,source
 0x595fa0,84,emit_model_node_audio_selector_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x596000,84,emit_position_audio_event_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x596060,280,MotEvent_Attack,src/game/player/motion_events/motion_events_2.c
-0x596180,752,,
+0x596180,744,MotEvent_Effect,src/game/player/motion_events/motion_events_2.c
 0x596470,216,dispatch_actor_6b4420_control_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x596550,72,spawn_node41_effect_on_bank_one_animation_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x5965a0,17020,Char_PlayMotionSet0Events,src/game/player/motion_events/motion_events.c
@@ -2200,7 +2200,7 @@ address,size,name,source
 0x634100,420,resolve_actor_route_goal,src/game/rooms/rooms.c
 0x6342b0,420,resolve_actor_route_goal_with_trace,src/game/rooms/rooms.c
 0x634460,108,lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate,src/game/rooms/rooms_2.c
-0x6344d0,288,,
+0x6344d0,284,Enemy_GetAngleToPoint,src/game/enemies/targeting/targeting_f1.c
 0x6345f0,100,write_length10_yaw_forward_xz_leaving_y_unchanged_candidate,src/game/enemies/targeting/targeting.c
 0x634660,268,initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate,src/game/enemies/targeting/targeting_3.c
 0x634770,48,enqueue_work_pointer_with_tags2_7,src/game/enemies/targeting/targeting_2.c
@@ -2580,7 +2580,7 @@ address,size,name,source
 0x663b50,68,Char_SetUpPush,src/game/player/player.c
 0x663ba0,2992,,
 0x664750,60,set_actor_d90_target_xyz,src/game/player/player_3.c
-0x664790,1296,,
+0x664790,1284,Char_StepNetPush,src/game/player/player.c
 0x664ca0,596,test_actor_action_one_substate_admission_set_candidate,src/game/player/player_6.c
 0x664f00,644,periodically_serialize_selected_actor_substate_set_candidate,src/game/player/player.c
 0x665190,1020,test_actor_action_one_or_two_substate_context_admission_candidate,src/game/player/player.c
@@ -2651,7 +2651,7 @@ address,size,name,source
 0x669660,60,Char_SetStopStatus,src/game/player/player.c
 0x6696a0,132,set_actor_xyz_and_clear_delta,src/game/player/player_3.c
 0x669730,200,Player_StepHeldStill,src/game/player/player.c
-0x669800,416,,
+0x669800,416,initialize_custom_actor,src/game/player/player_25_f1.c
 0x6699a0,1024,,
 0x669da0,264,publish_terminal_state,src/game/player/player_7.c
 0x669eb0,24,clear_actor_flag_200000_candidate,src/game/player/player_2.c
@@ -4148,8 +4148,8 @@ address,size,name,source
 0x6dc990,1712,,
 0x6dd040,228,update_files_background_tint,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6dd130,212,reset_files_background_tint,src/menus/inventory_map_and_files/files_and_map_2.c
-0x6dd210,264,bounce_spark_in_box,src/menus/inventory_map_and_files/files_and_map_28.c
-0x6dd320,720,,
+0x6dd210,264,bounce_spark_in_box,src/menus/inventory_map_and_files/files_sparks_f1.c
+0x6dd320,716,update_files_background_sparks,src/menus/inventory_map_and_files/files_sparks_f1.c
 0x6dd5f0,416,,
 0x6dd790,72,find_npc_model_name_index,src/menus/inventory_map_and_files/files_and_map.c
 0x6dd7e0,172,func_006AB010,src/menus/inventory_map_and_files/files_and_map_28.c
@@ -4249,7 +4249,7 @@ address,size,name,source
 0x6e99d0,164,count_found_files,src/menus/inventory_map_and_files/files_and_map.c
 0x6e9a80,616,setup_item_preview_model,src/menus/inventory_map_and_files/files_and_map_15_f1.c
 0x6e9cf0,288,,
-0x6e9e10,688,,
+0x6e9e10,684,Inventory_DrawVirusPercent,src/menus/inventory_map_and_files/files_and_map_19_f1.c
 0x6ea0c0,5120,,
 0x6eb4c0,848,,
 0x6eb810,2320,,

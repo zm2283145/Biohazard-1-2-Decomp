@@ -534,7 +534,7 @@ address,size,name,source
 0x5b5630,84,emit_model_node_audio_selector_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x5b5690,84,emit_position_audio_event_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x5b56f0,280,MotEvent_Attack,src/game/player/motion_events/motion_events_2.c
-0x5b5810,816,,
+0x5b5810,808,MotEvent_Effect,src/game/player/motion_events/motion_events_2.c
 0x5b5b40,216,dispatch_actor_6b4420_control_on_frame_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x5b5c20,72,spawn_node41_effect_on_bank_one_animation_crossing_candidate,src/game/player/motion_events/motion_events_2.c
 0x5b5c70,132,func_0056B5B0,src/game/player/motion_events/motion_events_4_f2.c

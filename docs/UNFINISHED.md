@@ -1,6 +1,6 @@
 # What is left to do
 
-**967 functions are unfinished: 118 in File 1 and 849 in File 2.** 185 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**960 functions are unfinished: 112 in File 1 and 848 in File 2.** 181 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -20,14 +20,14 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Game: items | 0 | [14](unfinished/file2.md#game-items) | 1 | 255 | 31% |
 | Game: not sorted yet | [28](unfinished/file1.md#game-not-sorted-yet) | [151](unfinished/file2.md#game-not-sorted-yet) | 40 | 907 | 23% |
 | Game: other characters | [1](unfinished/file1.md#game-other-characters) | [14](unfinished/file2.md#game-other-characters) | 4 | 229 | 23% |
-| Game: player | [30](unfinished/file1.md#game-player) | [317](unfinished/file2.md#game-player) | 48 | 1,472 | 15% |
+| Game: player | [26](unfinished/file1.md#game-player) | [316](unfinished/file2.md#game-player) | 44 | 1,477 | 15% |
 | Game: rooms | [11](unfinished/file1.md#game-rooms) | [43](unfinished/file2.md#game-rooms) | 21 | 281 | 19% |
 | Game: scripts | [3](unfinished/file1.md#game-scripts) | [37](unfinished/file2.md#game-scripts) | 9 | 506 | 23% |
 | Game: sound | 0 | [14](unfinished/file2.md#game-sound) | 0 | 43 | 9% |
 | Game: talk | [1](unfinished/file1.md#game-talk) | [9](unfinished/file2.md#game-talk) | 3 | 149 | 28% |
 | Game: weapons | 0 | [2](unfinished/file2.md#game-weapons) | 0 | 23 | 9% |
 | Menus: in game | 0 | [4](unfinished/file2.md#menus-in-game) | 0 | 5 | 0% |
-| Menus: inventory map and files | [19](unfinished/file1.md#menus-inventory-map-and-files) | [35](unfinished/file2.md#menus-inventory-map-and-files) | 22 | 236 | 25% |
+| Menus: inventory map and files | [17](unfinished/file1.md#menus-inventory-map-and-files) | [35](unfinished/file2.md#menus-inventory-map-and-files) | 22 | 238 | 25% |
 | Online: game session, keeping players in step | [1](unfinished/file1.md#online-game-session-keeping-players-in-step) | [12](unfinished/file2.md#online-game-session-keeping-players-in-step) | 2 | 54 | 26% |
 
 Another 9 are in library code by Sony, CRI and others, at the end of each game's page: [File 1](unfinished/file1.md), [File 2](unfinished/file2.md). They matter less. Nobody needs them
@@ -35,7 +35,7 @@ to understand the game.
 
 A shared function that both games build counts once under *Finished C*.
 
-Over the whole game: 4,761 of the games' own 12,458 finished functions are readable (38.2%).
+Over the whole game: 4,761 of the games' own 12,465 finished functions are readable (38.2%).
 
 To search this list on your own computer, without a disc: `python3 -I tools/todo.py enemies`.
 

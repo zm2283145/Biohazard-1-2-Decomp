@@ -318,7 +318,6 @@ Drafts that do not match the game yet: `draw_menu_page_five`, `draw_item_file_pa
 | `append_file_clut_upload_reference` | Appends upload packets for a file's palettes, one 16 by 16 block each, and returns the next packet |
 | `append_sprite_blend_state` | Sets the alpha blend for the item message: mode selects the clamp/test setup, blend (0 to 5) the ALPHA register value |
 | `append_sprite_texture_setup` | Writes the TEX0 and TEX1 registers for a picture of width w and height h at texture base tbp, with its palette at cbp, optionally preceded by a texture flush; ... |
-| `bounce_spark_in_box` | Keeps spark i of the files background inside its box, x 522 to 580 and y 334 to 392: a spark that reaches an edge is put back on it and turns round on that axis |
 | `func_006AB010` | Clears a 0x800-byte record and fills it with a snapshot of the three inventory menu data blocks, the first capped at 0x5C0 bytes |
 | `func_006AB0C0` | Copies three blocks of inventory menu data from a record into their work areas |
 | `set_window_text_en` | Puts the message text into the speaker line |
@@ -329,6 +328,15 @@ Drafts that do not match the game yet: `draw_menu_page_five`, `draw_item_file_pa
 | `draw_item_screen_item_model` | When byte 0 of the menu state is 0: picks the record at 0x1CA0 of the menu state (or D_00720B84 when the local player's byte 0x54F is not 9), and if its first ... |
 
 Drafts that do not match the game yet: `func_006AAE20`.
+
+### [files_sparks_f1.c](files_sparks_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `bounce_spark_in_box` | Keeps spark i of the files background inside its box, x 522 to 580 and y 334 to 392: a spark that reaches an edge is put back on it and turns round on that axis |
+| `update_files_background_sparks` | Steps the 32 sparks of the files background unless the local player is busy in D_00477974: turns and rescales each spark's step every 16 frames, picks a new ... |
 
 ### [inventory_drawing_f2.c](inventory_drawing_f2.c)
 
@@ -453,6 +461,14 @@ Drafts that do not match the game yet: `setup_file_image_packet_buffers`.
 |---|---|
 | `get_open_file_page` | While a file is open on the item screen's page 2, returns the file's number (the screen state's byte 0x3077, in the high half) and the page being read (low ... |
 | `show_local_player_obtained_item_text` | Shows the "obtained &lt;item>" line, centred, when the item went to the local player |
+
+### [player_item_panel_f1.c](player_item_panel_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `draw_player_item_panel` | Draws one character's status card, item slot frames, cursor highlights, item icons and special slot on the item screen |
 
 ### [registered_ui_render_callback_acquire_f1.c](registered_ui_render_callback_acquire_f1.c)
 

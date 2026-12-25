@@ -210,4 +210,13 @@ Drafts that do not match the game yet: `func_005FBF80`.
 | `count_helpers` | How many others push the same object with this character |
 | `Char_PushTogether` | Pushes an object of the room, together with whoever pushes it too: more hands push faster |
 
+### [turn_linked_push_f1.c](turn_linked_push_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Vec3_Add` |  |
+| `Char_TurnLinkedPush` | Turns a character and its linked partner around their shared push pivot for paired push states 0x98-0xA0 |
+
 Made by `tools/signs.py`.

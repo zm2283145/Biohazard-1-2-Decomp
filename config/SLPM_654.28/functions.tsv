@@ -495,7 +495,7 @@ game	00565B30	35	emit_model_node_audio_selected_by_kind_and_surface_table_candid
 game	00565BC0	21	emit_model_node_audio_selector_on_frame_crossing_candidate	C	543460 565B30
 game	00565C20	21	emit_position_audio_event_on_frame_crossing_candidate	C	543460
 game	00565C80	70	MotEvent_Attack	C	543460 5A9960 5521B0
-game	00565DA0	186	MotEvent_Effect	left	543460 5AC3D0 5AC6E0 62CDA0 5B8FB0 5B93D0 556AE0 55E400 620DB0
+game	00565DA0	186	MotEvent_Effect	C	543460 5AC3D0 5AC6E0 62CDA0 5B8FB0 5B93D0 556AE0 55E400 620DB0
 game	00566090	54	dispatch_actor_6b4420_control_on_frame_crossing_candidate	C	543460 682090
 game	00566170	18	spawn_node41_effect_on_bank_one_animation_crossing_candidate	C	543460 5ADB20
 game	005661C0	4255	Char_PlayMotionSet0Events	C	565820 565790 565DA0 5658B0 565950 565C80 5659F0 565BC0 566090 565A50 56E7D0
@@ -2177,7 +2177,7 @@ game	00600BA0	243	Char_StepTiltTurn	C	635970 635920 5A4490 55C4E0 55C520 5A4880 
 game	00600F70	110	actor_action_two_state1b	C	635970 635920 5A4490 55C4E0 55C520 5A4880 55C030
 game	00601130	97	play_visual_42_then_return	C	635970 635920 5A4490 55C4E0 5A4880 55C030
 game	006012C0	153	Char_PosePairNode13	C	6350A0 55C450
-game	00601530	275	func_00601530	left	6350A0
+game	00601530	275	Char_TurnLinkedPush	C	6350A0
 game	00601980	34	count_other_visual_state8_actors_sharing_room_object_id_candidate	C	
 game	00601A10	189	request_sound_crossings_for_fourteen_primary_clip_ids_candidate	C	578DB0
 game	00601D10	109	StaticProp_InitZoneAndQueue	C	595FF0 6031B0
@@ -2580,7 +2580,7 @@ game	00632140	16	Char_GetTurnStepTo	C
 game	00632180	17	Char_SetUpPush	C	631F60 632140
 game	006321D0	746	Char_ChoosePushStep	C	635920 5A4490 55C4E0
 game	00632D80	15	set_actor_d90_target_xyz	C	
-game	00632DC0	321	Char_StepNetPush	left	6332D0 632180 6321D0
+game	00632DC0	321	Char_StepNetPush	C	6332D0 632180 6321D0
 game	006332D0	149	test_actor_action_one_substate_admission_set_candidate	C	
 game	00633530	161	periodically_serialize_selected_actor_substate_set_candidate	C	64C620
 game	006337C0	255	test_actor_action_one_or_two_substate_context_admission_candidate	C	
@@ -2651,7 +2651,7 @@ game	00637B40	20	Char_TickGaugeFlags	C	62E950 6359D0 636CF0 636D50 637C60
 game	00637B90	15	Char_SetStopStatus	C	
 game	00637BD0	33	set_actor_xyz_and_clear_delta	C	
 game	00637C60	50	Player_StepHeldStill	C	5C5A90 635920
-game	00637D30	104	initialize_custom_actor	left	
+game	00637D30	104	initialize_custom_actor	C	
 game	00637ED0	248	func_00637ED0	C	5811E0 67ECE0 67DA50 67D0C0 62EBF0 5C5A90 635920 64CF50
 game	006382B0	66	publish_terminal_state	C	635920 64CF50 5C5A90
 game	006383C0	6	clear_actor_flag_200000_candidate	C	
@@ -4149,7 +4149,7 @@ game	006AA210	417	func_006AA210	left	6A9E20 6A8A00
 game	006AA8A0	56	update_files_background_tint	C	5C6240
 game	006AA980	52	reset_files_background_tint	C	5C6240
 game	006AAA50	65	bounce_spark_in_box	C	
-game	006AAB60	175	func_006AAB60	left	6AAA50
+game	006AAB60	175	update_files_background_sparks	C	6AAA50
 game	006AAE20	103	func_006AAE20	left	6AAB60 6A9E20
 game	006AAFC0	18	find_npc_model_name_index	C	
 game	006AB010	43	func_006AB010	C	
@@ -4240,7 +4240,7 @@ game	006B5930	31	draw_item_message	C
 game	006B59B0	25	format_selected_item_text	C	
 game	006B5A20	68	draw_menu_border	C	
 game	006B5B30	11	count_sprites	C	
-game	006B5B60	349	func_006B5B60	left	6B9650 6B4470
+game	006B5B60	349	draw_player_item_panel	C	6B9650 6B4470
 game	006B60E0	146	draw_inventory_screen	C	6B9650 6B5B30 6B5B60 6B5740 6A8C90 6B54B0 6B4C70 6B5930 6B7020 6B6F00
 game	006B6330	20	decode_message_text_range	C	6AB960
 game	006B6380	217	draw_file_text_page	C	6AB960 6B9650

@@ -2866,7 +2866,8 @@ format_selected_item_text = 0x006C5570; // type:func
 draw_menu_border = 0x006C55E0; // type:func
 // src: BEHAVIOUR counts the sprites of a list that ends with a negative id; callers outside part 24: file_screen_pages_f2.c,inventory_drawing_f2.c (review-24)
 count_sprites = 0x006C5720; // type:func guess
-func_006B5B60 = 0x006C5750; // type:func
+// src: BEHAVIOUR draws one character's status card, item slot frames, highlights and item grid on the item screen
+draw_player_item_panel = 0x006C5750; // type:func
 // src: BEHAVIOUR draws the backdrop, player tabs, lists, action buttons, counts, virus percent when a player is selected
 draw_inventory_screen = 0x006C5CC0; // type:func
 // src: BEHAVIOUR copies src[from..to) and decodes it with String_CopyInverted into the buffer
@@ -6050,3 +6051,4 @@ GMutant_Update = 0x00666FE0; // type:func
 D_006D8220 = 0x0071A370;
 D_006D8580 = 0x0071A790;
 D_0023A940 = 0x0071A7F0;
+D_006D5C40 = 0x00717DA0;

@@ -55,13 +55,17 @@ void Weapon_SelectMotionSet(DrawObjFull *o, s32 a);
 void Effect_SpawnContactByKind(s32 a, Mat44 *m, f32 *pos, s32 b);
 void create_random_surface_mark(DrawObjFull *o);
 void Player_PutAwayHandItem(DrawObjFull *o);
+void func_00631C50(DrawObjFull *o);
 void Effect_StartOwnerEffect(DrawObjFull *o, s32 b);
 void Eff_SpawnWaterSplash(DrawObjFull *o, s32 b);
 void Effect_SpawnInZone(f32 *pos);
 void Effect_StartLocalFlight(DrawObjFull *o, void *mtx, s32 n);
-Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
+void func_005610A0(DrawObjFull *o, void *mtx, s32 n);
+Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s32 id, s32 variant, s32 flags, void *update);
 void Effect_FollowParentAndPlaySound(void *e);
-void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, s32 b, s32 c, f32 speed);
+void func_005B3D10(DrawObjFull *o, void *obj);
+void Effect_SpawnTintedAtSurface(DrawObjFull *o, f32 *pos);
+void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, u16 b, s32 c, f32 speed);
 void spawn_effect41_at_actor_node_xz_and_actor_height_candidate(DrawObjFull *o);
 
 /* Motion events: each fires when layer 1's (0's for MotEvent_Footstep0) motion passes frame. */
@@ -178,14 +182,12 @@ void MotEvent_Attack(s32 frame, DrawObjFull *o, s32 what, s32 b, f32 speed) {
 /* MotEvent_Effect: motion event, effect.
    A hit or effect at a frame of the players' motion events.
    Both games. */
-#ifdef NON_MATCHING   /* the original keeps the unused offset vector's stores; registers */
-void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, s32 b, s32 c, f32 speed) {
+void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, u16 b, s32 c, f32 speed) {
     Mat44 **bones = (Mat44 **)((u8 *)o->model + 0x820);
     u8 *obj;
     u32 *e;
-    Mat44 m;
-    f32 v[4];
     f32 pos[4];
+    Mat44 m;
 
     if (animation_event_crosses_frame_candidate_00543460(o, 1, frame, speed)) {
         switch ((u16)a) {
@@ -196,9 +198,9 @@ void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, s32 b, s32 c, f32 speed) 
             flmatInit(&m);
             c = (u16)c;
             flmatSetXYZ33(&m, D_006D5C40[c].rx, D_006D5C40[c].ry, 0.0f);
-            v[0] = D_006D5C40[c].ofs[0];
-            v[1] = D_006D5C40[c].ofs[1];
-            v[2] = D_006D5C40[c].ofs[2] + D_006D5C40[c].dy;
+            ((f32 (*)[4])&m)[3][0] = D_006D5C40[c].ofs[0];
+            ((f32 (*)[4])&m)[3][1] = D_006D5C40[c].ofs[1];
+            ((f32 (*)[4])&m)[3][2] = D_006D5C40[c].ofs[2] + D_006D5C40[c].dy;
             flmatMul2(&m, bones[(u16)b]);
             flmatGetTrans(pos, &m);
             flmatMakeScale(&m, 1.0f, 1.0f, 1.0f);
@@ -207,23 +209,30 @@ void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, s32 b, s32 c, f32 speed) 
             return;
         case 1:
             o->status |= 0x80000000;
-            Player_PutAwayHandItem(o);
+            VER_LABEL(Player_PutAwayHandItem, func_00631C50)(o);
             break;
         case 6:
-            if (gOptions.scenario == 0x23) {
-                Effect_StartOwnerEffect(o, (u16)b);
+#ifdef VERSION_F2
+            if (gOptions.scenario == 0x1B && gOptions.room == 0xF)
+#else
+            if (gOptions.scenario == 0x23)
+#endif
+            {
+                Effect_StartOwnerEffect(o, b);
             }
             break;
         case 3:
             Eff_SpawnWaterSplash(o, (u16)b);
             break;
         case 2:
+#ifndef VERSION_F2
             Effect_SpawnInZone(o->pos);
+#endif
             break;
         case 4:
             if (gRoomItems[o->handItem].obj != NULL) {
-                Effect_StartLocalFlight(o,
-                        gRoomItems[o->handItem].obj + 0x1C0, o->weaponKind - 1);
+                VER_LABEL(Effect_StartLocalFlight, func_005610A0)(o,
+                        gRoomItems[o->handItem].obj + 0x1C0, *(u16 *)&o->weaponKind - 1);
             }
             break;
         case 5:
@@ -231,17 +240,24 @@ void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, s32 b, s32 c, f32 speed) 
             if (obj != NULL) {
                 flmatInit(&m);
                 flmatCopy33(&m, (u8 *)o + 0x50);
-                e = Effect_Spawn(&m, pos, 0xFF, (u16)b, 0, 0x1A193, Effect_FollowParentAndPlaySound);
+                e = (u32 *)Effect_Spawn(&m, pos, 0xFF, (u16)b, 0, 0x1A193, Effect_FollowParentAndPlaySound);
                 if (e != NULL) {
                     e[9] = (u32)o;
                     e[10] = (u32)obj;
                 }
             }
             break;
+#ifdef VERSION_F2
+        case 8:
+            func_005B3D10(o, gRoomItems[o->handItem].obj);
+            break;
+        case 7:
+            Effect_SpawnTintedAtSurface(o, o->pos);
+            break;
+#endif
         }
     }
 }
-#endif
 
 /* Motion event: Weapon_SelectMotionSet with 1-3 for what 2-4; what 5 runs it with 0 once, for flag 0x100000.
    Both games. */

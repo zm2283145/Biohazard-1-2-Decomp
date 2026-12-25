@@ -313,43 +313,24 @@ u64 *append_sprite_texture_setup(u64 *p, s32 tbp, s32 cbp, s32 w, s32 h, s32 flu
 }
 #endif
 
-/* match: only optimisation level 4 gives the original's instructions for this function.
-   File 1 only. */
-#pragma push
-#pragma optimization_level 4
-#ifdef VERSION_F1
-/* Keeps spark i of the files background inside its box, x 522 to 580 and y 334 to 392: a spark that reaches an edge is
-   put back on it and turns round on that axis.
-   File 1 only. */
-void bounce_spark_in_box(s32 i) {
-    FilesBackground *bg = gFilesBackground;
+/* One player's record (stride sizeof(DrawObjFull)), seen at its flags word and spark-gate halfwords. */
+typedef struct {
+    u32 flags;
+    u8 pad4[0x12 - 4];
+    u16 unk12;
+    u16 unk14;
+    u16 unk16;
+    u8 pad18[sizeof(DrawObjFull) - 0x18];
+} PlayerFlagsWord;
 
-    if (bg->pos[i].x <= 522.0f) {
-        bg->pos[i].x = 522.0f;
-        bg->vel[i].x *= -1.0f;
-    }
-    if (bg->pos[i].y <= 334.0f) {
-        bg->pos[i].y = 334.0f;
-        bg->vel[i].y *= -1.0f;
-    }
-    if (!(bg->pos[i].x < 580.0f)) {
-        bg->pos[i].x = 580.0f;
-        bg->vel[i].x *= -1.0f;
-    }
-    if (!(bg->pos[i].y < 392.0f)) {
-        bg->pos[i].y = 392.0f;
-        bg->vel[i].y *= -1.0f;
-    }
-}
-#endif
-#pragma pop
+extern PlayerFlagsWord D_00477974[];
+extern f32 D_00239D30;
+f32 flSin(f32 x);
+f32 flCos(f32 x);
+
 
 #ifdef NON_MATCHING /* 78 words off, two instructions short: the original works out &spr.depth and &spr.y once before the loop and keeps them in t9 and t8 across the calls; the rest is the same code in other saved registers */
 /* One player's record (stride 0x10E0), seen at its flags word. */
-typedef struct {
-    u32 flags;
-    u8 pad4[0x10E0 - 4];
-} PlayerFlagsWord;
 typedef struct FileBgSprite FileBgSprite;
 struct FileBgSprite {
     s16 x;
@@ -373,14 +354,13 @@ struct FileBgSprite {
     void **uvSlots;
 };
 extern u8 D_0048C00E[];
-extern PlayerFlagsWord D_00477974[];
 extern FileBgSprite D_006FFB70[4];
 extern s32 D_006FFC10[8];
-void func_006AAB60(void);
+void update_files_background_sparks(void);
 void append_background_sprite(FileBgSprite *p);
 
 #ifdef VERSION_F1
-/* Queues the files screen's four background sprites (D_006FFB70) after func_006AAB60, unless D_0048C00E is clear or
+/* Queues the files screen's four background sprites (D_006FFB70) after update_files_background_sparks, unless D_0048C00E is clear or
    this player's flag 0x1000 is set: the second with the picture for the virus level (D_006FFC10), the third once at
    each of the first tintSteps sparks, the others as they are.
    File 1 only. */
@@ -397,7 +377,7 @@ void func_006AAE20(void) {
     if (D_00477974[gGamePlayerNo[0]].flags & 0x1000) {
         return;
     }
-    func_006AAB60();
+    update_files_background_sparks();
     for (i = 0, t = D_006FFB70; i < 4; i++, t++) {
         switch (i) {
         case 1:

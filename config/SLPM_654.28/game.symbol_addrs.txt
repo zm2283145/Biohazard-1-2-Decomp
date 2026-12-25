@@ -9014,3 +9014,12 @@ draw_player_item_grid = 0x006B4470; // type:func
 
 // src: BEHAVIOUR probes ahead along facing and pushes the character 41 units back off a front wall
 Char_PushOffFrontWall = 0x00558440; // type:func
+
+// src: BEHAVIOUR turns two characters pushing an object together around their shared pivot
+Char_TurnLinkedPush = 0x00601530; // type:func
+
+// src: BEHAVIOUR steps the 32 background sparks on the files screen and bounces them inside their box
+update_files_background_sparks = 0x006AAB60; // type:func
+
+// src: BEHAVIOUR draws one character's status card, item slot frames, highlights and item grid on the item screen
+draw_player_item_panel = 0x006B5B60; // type:func

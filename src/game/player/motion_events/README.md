@@ -91,13 +91,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `emit_model_node_audio_selector_on_frame_crossing_candidate` | Motion event: emit_model_node_audio_selected_by_kind_and_surface_table_candidate(o, a) |
 | `emit_position_audio_event_on_frame_crossing_candidate` | Motion event: request_bank2_sound_remapped's sound a at o |
 | `MotEvent_Attack` | The hit of an attack (what: 0 by b, 1 the weapon's, 2 a thrust, 3 flag only) |
+| `MotEvent_Effect` | A hit or effect at a frame of the players' motion events |
 | `dispatch_actor_6b4420_control_on_frame_crossing_candidate` | Motion event: Weapon_SelectMotionSet with 1-3 for what 2-4; what 5 runs it with 0 once, for flag 0x100000 |
 | `spawn_node41_effect_on_bank_one_animation_crossing_candidate` | Makes effect 0x41 at the actor's height when its motion passes a frame |
 | `motion3_35_node14_effect_profile1_at_frame1a_candidate` | At frame 0x1A of motion 3 (and 0x35), an effect on node 0x14 |
 | `motion12_44_node14_effect_profile1_at_frame12_candidate` | At frame 0x12 of motion 0x12 (and 0x44), an effect on node 0x14 |
 | `alternate_motion3_35_node14_effect_profile1_at_frame1a_candidate` | At frame 0x1A of motion 3 (and 0x35), an effect on node 0x14 |
-
-Drafts that do not match the game yet: `MotEvent_Effect`.
 
 ### [motion_events_3_f2.c](motion_events_3_f2.c)
 

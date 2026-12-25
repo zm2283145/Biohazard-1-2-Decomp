@@ -1,5 +1,5 @@
 {
-  "inputs": "e9e5da0cfc5ee11f94c9b73b2ad840aa79fdda7f63b74ba00d0d351e8fec9800",
+  "inputs": "d2b67d8ff966c19010ccfcd6d933aaaf9bc7ad024ea4ca7a3da9d12718eb0cc9",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "529bcc9763bdea9d66c24e1484066ee46bc5ce14f0df8a4adec2d3cc87497f7c",
-    "objects": "4c910226ed0f57fbebdf195d2277d43c789e03de4f599bb4611227afcbbef4cd",
+    "audit": "fb0d952a41e23958c33cda30f951f4e8a87025e27fb2d0eca77221e3046a6546",
+    "objects": "6480dbba66aa2ba1f42f5734c48660863bb3419fed6831a74f80b3ecafc2b090",
     "functions": "d7e1e6bddbbf97f58887370977c08c885ceb8576bc8ccf3f963c70fe31adc5d0",
-    "report": "bee1b54b958534f405d1dc1105fd243af83cf62c49242b1a65dcd2c76042239c",
+    "report": "de1d0207398d705da82b7a809a82953227ae33461460ea78794fa2495c6aba1f",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -79,6 +79,11 @@
         "name": "dispatch_actor_ce_effect",
         "address": 7593856,
         "size": 44
+      },
+      {
+        "name": "MotEvent_Effect",
+        "address": 7593904,
+        "size": 28
       },
       {
         "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
@@ -861,10 +866,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "a33599deb1a0cc1fdca3d43cbaa95fb1585fbdd8375104643235016e98556fed",
-    "objects": "6f93a6f2e3fc980ebd4ced0dca600fec4b6563a8544afdc480f51a2ca26db4d6",
+    "audit": "612140747b6e337672053aa8389ce4f56e59362412031d1d07b6375b79c88365",
+    "objects": "07e8c8a3cf0e2d523b87e9c24d6e0140b08a53f351c47891ca5a792794c5f710",
     "functions": "4e4defe7c23313d33463103ddb000dd892d6e418c07da2a16e64d9bbf0d55b66",
-    "report": "b6144c79fa4a32d81f669642f18ede4a4699b48b7afedddd3ea906b397b06516",
+    "report": "1c4028758c0bc760342529ebbe294557f04d91848056f529cfe6edcad1eb5b1b",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -930,6 +935,11 @@
         "name": "dispatch_actor_ce_effect",
         "address": 7594624,
         "size": 44
+      },
+      {
+        "name": "MotEvent_Effect",
+        "address": 7594672,
+        "size": 28
       },
       {
         "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
@@ -1707,10 +1717,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "e929e7eba715fed0bc767a7384cba65c228d709ddd6000971c558a3ca03927f4",
-    "objects": "c1ea725c1831c3eb3fb6acf0149a3064c527dade817d729a5f01a41332b9a2ac",
+    "audit": "09c6ea3de9d74a143f4850fc9cba77bbde37beb861d12900f2f1a420ba7b82dc",
+    "objects": "020a7ac608c35246863fd10279b762b7feb710c94866066c33d974fd18fa569b",
     "functions": "7d421298680a541917557f3ed6fb4aa644b58905205a0dfbcae0ff02b80eb6e3",
-    "report": "05f732674a38f60aca4c67c380dfa9a60571b49e429336349d3e4b29b4a1dc48",
+    "report": "148519f52e2e6ca32ebda53acb1d54e6b711baba7dee3457b4190c61f5320afe",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -1746,6 +1756,11 @@
         "name": "dispatch_actor_ce_effect",
         "address": 7996784,
         "size": 44
+      },
+      {
+        "name": "MotEvent_Effect",
+        "address": 7996832,
+        "size": 36
       },
       {
         "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",

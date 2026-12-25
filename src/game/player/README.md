@@ -12,9 +12,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|---|
 | [commands/](commands) | Starting, refusing and cancelling a character's actions | 79 |
 | [hurt/](hurt) | Falling, getting up, being shoved and dying | 35 |
-| [motion_events/](motion_events) | Sounds, attacks and effects that go with each character motion | 88 |
+| [motion_events/](motion_events) | Sounds, attacks and effects that go with each character motion | 89 |
 | [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 80 |
-| [push_and_scripted/](push_and_scripted) | Pushing objects, holding and releasing others, scripted walking | 106 |
+| [push_and_scripted/](push_and_scripted) | Pushing objects, holding and releasing others, scripted walking | 108 |
 | [struggle/](struggle) | Breaking free of a grab (button mashing) | 42 |
 
 ## Files here
@@ -187,6 +187,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_Get` | Character n of type 0 (a player), 1 (an NPC) or 2 (the thing of enemy set slot n) |
 | `reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate` | Takes calculate_actor_cdd_reduction_from_input_edges_or_owned_actor_gate_candidate (twice with bit 7 set) from the low 7 bits of unkCDD, down to 0; returns ... |
 | `Char_TouchZones` | Sets off the trigger zones at the player (what 0), just ahead of it (1, 3) or what is in front of it (2, dispatch_first_proxy_outside_polygon), for zone kind ... |
+| `Char_StepNetPush` |  |
 | `Char_RunStep` | Action 1 (standing, walking): its step, unless held (0xBA4 & 4) |
 | `Char_StartReaction` | A pending reaction (0xAD4, which 0xAD5) starts, unless the player is busy (0xBA0 & 0x80) |
 | `Player_SetStickButtons` | Sets the stick buttons of a character from its stick and the camera; the WALK_ macros above hold what the games read differently |
@@ -212,7 +213,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepPickUp` | Action 1/0x16: picking up item unkC7A (Char_StartPickUp): (0-2) the motion for its height (or a carried one's), (3) until the frame it's taken, then asks for ... |
 | `Char_StepTakeInHand` | Action 1/0x2F: taking item unkC7F in hand (Char_StartUseItem): (0) the motion, the item into the hand (or put away if it's the one held), its effect's frames; ... |
 
-Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_GetStepTo`, `Char_TiltToGround`, `Char_StepNetPush`, `Char_PlaceHandItem`, `Char_GetTurnSpeed`, `Char_StepDoor`, `Char_SlideToDoorSpot`.
+Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_GetStepTo`, `Char_TiltToGround`, `Char_PlaceHandItem`, `Char_GetTurnSpeed`, `Char_StepDoor`, `Char_SlideToDoorSpot`.
 
 ### [player_f2.c](player_f2.c)
 
@@ -755,6 +756,7 @@ Drafts that do not match the game yet: `Pick_Step`, `func_0070D990`.
 | `override_hit_reaction` | Replaces the pending hit reaction of some hit classes with a fixed action (a fall, a recoil or a stagger), returning 1 when it did; class 0x28 just clears the ... |
 | `ready_held_item_use` | While in action 5, presses the 0x440 buttons for a computer-controlled partner, and when the held item's row allows it sets the 0x80 bit of unkCDD and returns 1 |
 | `prepare_contact_alignment` | Prepares an alignment target at the given radius from the contact point, facing the contact normal's direction; with a tolerance it refuses (returning 0) when ... |
+| `initialize_custom_actor` | Gives an NPC with a custom id its health, modifiers, size and speeds from the record of its id: the health is drawn at random from the record's band |
 | `func_00637ED0` | Takes a player out of play: releases its room ownership and held grid object, then starts its down action (dropping its held items), and announces the state ... |
 | `reset_player_frame_and_step` | Clears the transient per-frame fields of a player (draw flags, held item slot, item action, hit counters), gives it a shadow unless the room has none, wipes a ... |
 | `postprocess_eight_actor_slots_room_motion_state_and_authority_statistics_candidate` | Once a frame, after the players' update: their motions, and the play record |
@@ -769,7 +771,7 @@ Drafts that do not match the game yet: `Pick_Step`, `func_0070D990`.
 | `dispatch_record_relocation_queries_when_auxiliary_gate_zero_candidate` | While the gate byte is 0, mode 0 rolls the relocation timers and mode 1 runs func_0069C4C0; returns the result, or 0 |
 | `update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate` | Runs the giant spider for one frame: keeps its floor and ceiling heights, remembers where it was, measures its target, answers a hit, runs its action, moves it ... |
 
-Drafts that do not match the game yet: `Motion_IsLayoutCompatible`, `advance_actor_motion_with_temporary_node_track_ids_candidate`, `initialize_custom_actor`, `func_0069C4C0`.
+Drafts that do not match the game yet: `Motion_IsLayoutCompatible`, `advance_actor_motion_with_temporary_node_track_ids_candidate`, `func_0069C4C0`.
 
 ### [player_26_f2.c](player_26_f2.c)
 

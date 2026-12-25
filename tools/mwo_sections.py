@@ -783,3 +783,47 @@ def data_rodata_offset(path, data_sec, ro_sec):
             if struct.unpack_from("<I", d, data_sh[4] + r_off)[0] == 0:
                 offsets.append(r_off)
     return min(offsets) if offsets else None
+
+
+def text_symbol_offsets(path, text_sec):
+    """{(symbol, addend)} referenced by R_MIPS_HI16/R_MIPS_LO16 pairs in `.rel<text_sec>`."""
+    p = Path(path)
+    if not p.is_file():
+        return set()
+    d = p.read_bytes()
+    e_shoff, = struct.unpack_from("<I", d, 0x20)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    sh = [struct.unpack_from("<10I", d, e_shoff + i * e_shentsize) for i in range(e_shnum)]
+    so = sh[e_shstrndx][4]
+    sec_names = [d[so + s[0]:d.index(b"\0", so + s[0])].decode() for s in sh]
+    rel_name = ".rel" + text_sec
+    if text_sec not in sec_names or rel_name not in sec_names or ".symtab" not in sec_names:
+        return set()
+    t_sh = sh[sec_names.index(text_sec)]
+    r_sh = sh[sec_names.index(rel_name)]
+    sym_sh = sh[sec_names.index(".symtab")]
+    str_so = sh[sym_sh[6]][4]
+    pending_hi = {}
+    out = set()
+    for k in range(r_sh[5] // 8):
+        r_off, r_info = struct.unpack_from("<II", d, r_sh[4] + k * 8)
+        rtype, sym_i = r_info & 0xFF, r_info >> 8
+        if rtype not in (5, 6):
+            continue
+        st_name, _, _, _, _, _ = struct.unpack_from("<IIIBBH", d, sym_sh[4] + sym_i * 16)
+        if not st_name:
+            continue
+        sym = d[str_so + st_name:d.index(b"\0", str_so + st_name)].decode()
+        imm = struct.unpack_from("<I", d, t_sh[4] + r_off)[0] & 0xFFFF
+        if rtype == 5:
+            pending_hi.setdefault(sym, []).append(imm)
+        else:
+            s_lo = imm - 0x10000 if imm & 0x8000 else imm
+            his = pending_hi.get(sym) or [0]
+            for hi in his:
+                add = ((hi << 16) + s_lo) & 0xFFFFFFFF
+                if add & 0x80000000:
+                    add -= 0x100000000
+                out.add((sym, add))
+            pending_hi[sym] = [his[-1]]
+    return out

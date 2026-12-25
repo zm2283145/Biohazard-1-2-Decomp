@@ -179,7 +179,7 @@ extern s16 D_0023B208;
 s32 item_shows_count(s32 flags, u16 content);
 void draw_held_item_marker(s32 n);
 s32 count_sprites(UiSprite *s);
-void func_006B5B60(s32 player, s32 slot);
+void draw_player_item_panel(s32 player, s32 slot);
 void draw_item_action_buttons(void);
 void send_item_icon_packets(void);
 void func_006B4C70(void);
@@ -882,7 +882,7 @@ void draw_inventory_screen(void) {
         draw_ui_sprites(D_006FEDE0, 1, -1);
         for (i = 0; i < 4; i++) {
             if (D_0023BFBC->players[i] != 0xFF) {
-                func_006B5B60(D_0023BFBC->players[i], i);
+                draw_player_item_panel(D_0023BFBC->players[i], i);
             }
         }
         draw_item_action_buttons();

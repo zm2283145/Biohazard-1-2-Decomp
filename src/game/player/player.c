@@ -2732,7 +2732,7 @@ void Char_TouchZones(DrawObjFull *o, u8 what, s32 kind) {
    none (out of those steps it is put at the end at once). 0x54A & 0x4000: test_actor_action_one_substate_admission_set_candidate says it
    can't be pushed (any push is dropped).
    File 1 only. */
-#ifdef NON_MATCHING /* same code; ours merges the two copies of the put-at-the-end tail and fills the case delay slots */
+#ifndef VERSION_F2
 s32 Char_StepNetPush(DrawObjFull *o) {
     f32 *vy;
     f32 *vz;
@@ -2767,17 +2767,6 @@ s32 Char_StepNetPush(DrawObjFull *o) {
     switch (o->act[0]) {
     case 1:
         switch (o->act[1]) {
-        default:
-            if (o->pushTime != 0) {
-                *(Vec3 *)o->pos = *(Vec3 *)o->pushEnd;
-                o->unk92 = o->pushEndHeading;
-                o->pushTime = 0;
-                o->pushStep[0] = 0.0f;
-                o->pushStep[1] = 0.0f;
-                o->pushStep[2] = 0.0f;
-                o->pushTurn = 0;
-            }
-            return 0;
         case 0:
         case 1:
         case 0x2:
@@ -2832,30 +2821,18 @@ s32 Char_StepNetPush(DrawObjFull *o) {
         case 0x81:
         case 0x82:
         case 0x83:
-            Char_SetUpPush(o);
-            vy = &o->pushStep[1];
-            vz = &o->pushStep[2];
-            o->pos[0] += o->pushStep[0];
-            o->pos[1] += *vy;
-            o->pos[2] += *vz;
-            o->unk92 += o->pushTurn;
-            Char_ChoosePushStep(o);
-            if (o->pushTime == 0) {
-                return 0;
-            }
-            if (--o->pushTime != 0) {
-                o->moveFlags |= 1;
-                return 2;
-            }
-            *(Vec3 *)o->pos = *(Vec3 *)o->pushEnd;
-            o->unk92 = o->pushEndHeading;
-            if (o->pushTime == 0) {
+            goto step_push;
+        default:
+            if (o->pushTime != 0) {
+                *(Vec3 *)o->pos = *(Vec3 *)o->pushEnd;
+                o->unk92 = o->pushEndHeading;
+                o->pushTime = 0;
                 o->pushStep[0] = 0.0f;
-                *vy = 0.0f;
-                *vz = 0.0f;
+                o->pushStep[1] = 0.0f;
+                o->pushStep[2] = 0.0f;
                 o->pushTurn = 0;
             }
-            return 1;
+            return 0;
         }
     default:
         if (o->pushTime != 0) {
@@ -2869,6 +2846,31 @@ s32 Char_StepNetPush(DrawObjFull *o) {
         }
         return 0;
     }
+step_push:
+    Char_SetUpPush(o);
+    vy = &o->pushStep[1];
+    vz = &o->pushStep[2];
+    o->pos[0] += o->pushStep[0];
+    o->pos[1] += *vy;
+    o->pos[2] += *vz;
+    o->unk92 += o->pushTurn;
+    Char_ChoosePushStep(o);
+    if (o->pushTime == 0) {
+        return 0;
+    }
+    if (--o->pushTime != 0) {
+        o->moveFlags |= 1;
+        return 2;
+    }
+    *(Vec3 *)o->pos = *(Vec3 *)o->pushEnd;
+    o->unk92 = o->pushEndHeading;
+    if (o->pushTime == 0) {
+        o->pushStep[0] = 0.0f;
+        *vy = 0.0f;
+        *vz = 0.0f;
+        o->pushTurn = 0;
+    }
+    return 1;
 }
 #endif
 /* Puts the item in o's hand on bone bone (15: the left hand, mirrored): its matrix from the

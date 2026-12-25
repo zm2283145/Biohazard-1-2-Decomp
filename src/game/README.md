@@ -19,7 +19,7 @@ Built into GAME.BIN, SINGLE.BIN, SUBMAIN.BIN. A file whose name ends in `_f1` or
 | [not_sorted_yet/](not_sorted_yet) | Code whose place nobody has worked out yet | 876 |
 | [other_characters/](other_characters) | Characters the computer plays | 229 |
 | [partner_ai/](partner_ai) | The partners the computer plays offline: choosing a goal, walking, fighting, using items, talking | 288 |
-| [player/](player) | The players' characters: moving, getting hurt, struggling free, pushing things | 1,446 |
+| [player/](player) | The players' characters: moving, getting hurt, struggling free, pushing things | 1,451 |
 | [rooms/](rooms) | Rooms: collision, objects, lighting, door slot motion, enemy sets walking between rooms, room sound tasks | 277 |
 | [scripts/](scripts) | The scripts that run a room's events | 497 |
 | [sound/](sound) | Sound effects | 43 |

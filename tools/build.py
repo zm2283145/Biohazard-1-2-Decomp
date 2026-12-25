@@ -761,17 +761,29 @@ def rodata_address(name, jobj, t, a, jsec=None, known=None, vkey=None, data_boun
     def in_data(addr):
         return not data_bounds or any(lo <= addr < hi for lo, hi in data_bounds)
 
+    sym_bases = {}
+    for sym in excluded_syms:
+        addr = at.get(sym)
+        if addr is None and known is not None:
+            addr = resolve_data_sym(sym, known, True, vkey)
+            if addr is None:
+                addr = resolve_data_sym(sym, known, False, vkey)
+        if addr is not None:
+            sym_bases[sym] = addr
+    excluded_addrs = set(sym_bases.values())
+    for sym, addend in mwo_sections.text_symbol_offsets(jobj, f".text.{name}"):
+        if sym in sym_bases:
+            excluded_addrs.add(sym_bases[sym] + addend)
+
     refs = sorted(addr for addr in ({at[s] for s in obj_syms if s in at} |
                   {at.get(s_, int(a_, 16)) for s_, a_ in
-                   re.findall(r"%hi\(((?:jtbl|D)_([0-9A-F]{8}))\)", t) if s_ not in excluded_syms})
+                   re.findall(r"%hi\(((?:jtbl|D)_([0-9A-F]{8}))\)", t)
+                   if s_ not in excluded_syms and at.get(s_, int(a_, 16)) not in excluded_addrs})
                   if in_data(addr))
     if not refs:
-        excluded_addrs = {addr for sym in excluded_syms if known is not None
-                          for addr in (resolve_data_sym(sym, known, False, vkey) or resolve_data_sym(sym, known, True, vkey),)
-                          if addr is not None}
         refs = sorted(addr for sym, addr in at.items()
                       if sym not in excluded_syms and addr not in excluded_addrs and addr % 4 == 0
-                      and (not data_bounds or any(lo <= addr < hi for lo, hi in data_bounds)))
+                      and in_data(addr))
     if not refs:
         sys.exit(f"{name}: its C has read-only data (jump tables or strings) but I can't "
                  f"tell where the original's is")

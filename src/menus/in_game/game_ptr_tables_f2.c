@@ -1288,10 +1288,7 @@ u32 D_007513E0[12] = {
 /* D_00751480 is the jump table of Effect_SampleTrackPose, built from C. */
 
 /* D_00751530 is the jump table of actor_action_five_primary_dispatch, built from C. */
-u32 D_007515C0[12] = {
-    0x0056B1C8U, 0x0056B2F8U, 0x0056B458U, 0x0056B34CU, 0x0056B360U, 0x0056B3A4U, 0x0056B318U, 0x0056B44CU,
-    0x0056B41CU, 0x00000000U, 0x00000000U, 0x00000000U,
-};
+/* D_007515C0 is the jump table of MotEvent_Effect, built from C. */
 
 u32 D_00751610[12] = {
     0x0057A954U, 0x0057AFE8U, 0x0057A994U, 0x0057AA4CU, 0x0057AB1CU, 0x0057ABB4U, 0x0057AC74U, 0x0057AD0CU,

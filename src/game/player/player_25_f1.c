@@ -64,9 +64,10 @@ typedef struct {
     u8 pad0[2];
     u8 byte2;
     u8 byte3;
+    u8 pad4[4];
     f32 size;
     f32 value;
-    u8 padC[8];
+    u8 pad10[4];
 } CustomIdRow;
 
 /* The members of an actor that object.h does not name yet: bytes and floats at 0xAA8, 0xB99, 0xBBE, 0xBC0 and 0xBC4. */
@@ -381,42 +382,38 @@ s32 prepare_contact_alignment(DrawObjFull *o, s32 tolerance, f32 radius) {
     v->targetYaw = (s16)yaw + 0x8000;
     return 1;
 }
-#ifdef NON_MATCHING   /* 78 words (the original keeps five saved registers for the record walk and the table rows); next: try the table rows as pointers advanced with the record */
-
 /* Gives an NPC with a custom id its health, modifiers, size and speeds from the record of its id: the health is drawn at random from the record's band.
    File 1 only. */
 void initialize_custom_actor(DrawObjFull *o) {
     CustomView *v = (CustomView *)o;
     CustomRecord *rec = D_00358F00;
+    s32 npc;
     s32 id;
-    s32 hi;
-    s32 lo;
-    CustomIdRow *row;
-    f32 size;
+    s32 band;
+    s16 lo;
 
-    if (o->npcModel != 0) {
-        id = o->npcModel - 1;
-        while (rec->id != 0x3E7 && rec->id != id) {
+    npc = o->npcModel;
+    if (npc != 0) {
+        id = (u16)npc - 1;
+        while (rec->id != 0x3E7) {
+            if (rec->id == id) {
+                break;
+            }
             rec++;
         }
-        lo = D_006E6C10[rec->healthBand & 7].lo;
-        hi = D_006E6C10[rec->healthBand & 7].hi;
-        row = &gNpcModelTable[id];
-        o->maxHp = lo + random_number(0) % (hi - lo + 1);
+        band = rec->healthBand & 7;
+        lo = D_006E6C10[band].lo;
+        o->maxHp = lo + (u16)random_number(0) % (D_006E6C10[band].hi - lo + 1);
         o->hp = (f32)o->maxHp * D_0023AE68[rec->healthFraction & 7];
         v->unkBBE = rec->flagByte;
         v->unkBC0 = D_006E6BD0[rec->speedBand & 7];
         v->unkBC4 = rec->turnRate;
-        v->unkB99 = row->byte2;
-        v->unkB9A = row->byte3;
-        v->unkAA8 = row->value;
-        size = row->size;
-        o->scale[2] = size;
-        o->scale[1] = size;
-        o->scale[0] = size;
+        v->unkB99 = gNpcModelTable[id].byte2;
+        v->unkB9A = gNpcModelTable[id].byte3;
+        v->unkAA8 = gNpcModelTable[id].value;
+        o->scale[0] = o->scale[1] = o->scale[2] = gNpcModelTable[id].size;
     }
 }
-#endif
 
 /* Takes a player out of play: releases its room ownership and held grid object, then starts its down action (dropping its held items), and announces the state when the player is local.
    File 1 only. */

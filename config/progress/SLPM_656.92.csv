@@ -6493,7 +6493,7 @@ game,emit_model_node_audio_selected_by_kind_and_surface_table_candidate,0x56af30
 game,emit_model_node_audio_selector_on_frame_crossing_candidate,0x56af70,84,shared,src/game/player/motion_events/motion_events_2.c,False,False,True
 game,emit_position_audio_event_on_frame_crossing_candidate,0x56afd0,84,shared,src/game/player/motion_events/motion_events_2.c,False,False,True
 game,MotEvent_Attack,0x56b030,280,shared,src/game/player/motion_events/motion_events_2.c,False,False,True
-game,MotEvent_Effect,0x56b150,808,draft,src/game/player/motion_events/motion_events_2.c,False,True,True
+game,MotEvent_Effect,0x56b150,808,shared,src/game/player/motion_events/motion_events_2.c,False,False,True
 game,dispatch_actor_6b4420_control_on_frame_crossing_candidate,0x56b480,216,shared,src/game/player/motion_events/motion_events_2.c,False,False,True
 game,spawn_node41_effect_on_bank_one_animation_crossing_candidate,0x56b560,72,shared,src/game/player/motion_events/motion_events_2.c,False,False,True
 game,func_0056B5B0,0x56b5b0,132,version,src/game/player/motion_events/motion_events_4_f2.c,False,False,True
@@ -10289,7 +10289,7 @@ game,draw_item_message,0x6c54f0,124,shared,src/menus/inventory_map_and_files/fil
 game,format_selected_item_text,0x6c5570,100,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,draw_menu_border,0x6c55e0,308,version,src/menus/inventory_map_and_files/files_and_map_f2.c,False,False,True
 game,count_sprites,0x6c5720,44,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
-game,func_006B5B60,0x6c5750,1388,original,,False,False,True
+game,draw_player_item_panel,0x6c5750,1388,original,,False,False,True
 game,draw_inventory_screen,0x6c5cc0,584,version,src/menus/inventory_map_and_files/inventory_drawing_f2.c,False,False,True
 game,decode_message_text_range,0x6c5f10,80,shared,src/menus/inventory_map_and_files/files_and_map_4.c,False,False,True
 game,func_006C5F60,0x6c5f60,732,original,,False,False,True

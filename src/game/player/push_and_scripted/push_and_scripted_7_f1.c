@@ -18,7 +18,7 @@ void activate_actor_animation_track_banks(DrawObjFull *o);
 void or_primary_animation_track_flags_82(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
-void func_00601530(DrawObjFull *o);
+void Char_TurnLinkedPush(DrawObjFull *o);
 void Char_PosePairNode13(DrawObjFull *o);
 extern u8 gGamePlayerNo[];
 extern u8 D_006DC2D0[];
@@ -248,7 +248,7 @@ void func_005FBF80(DrawObjFull *o) {
         partner->unk4E4[2] = 0;
         break;
     }
-    func_00601530(o);
+    Char_TurnLinkedPush(o);
     Char_PosePairNode13(o);
 }
 #endif

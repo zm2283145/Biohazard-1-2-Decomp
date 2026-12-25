@@ -529,7 +529,7 @@ game	0056AF30	16	emit_model_node_audio_selected_by_kind_and_surface_table_candid
 game	0056AF70	21	emit_model_node_audio_selector_on_frame_crossing_candidate	C	545580 56AF30
 game	0056AFD0	21	emit_position_audio_event_on_frame_crossing_candidate	C	545580
 game	0056B030	70	MotEvent_Attack	C	545580 5ABDA0 551B60
-game	0056B150	202	MotEvent_Effect	left	545580 5AECD0 5AF100 631C50 5BD6C0 5BDA10 5610A0 627180 5B3D10 5B1E80
+game	0056B150	202	MotEvent_Effect	C	545580 5AECD0 5AF100 631C50 5BD6C0 5BDA10 5610A0 627180 5B3D10 5B1E80
 game	0056B480	54	dispatch_actor_6b4420_control_on_frame_crossing_candidate	C	545580 68FF20
 game	0056B560	18	spawn_node41_effect_on_bank_one_animation_crossing_candidate	C	545580 5B0620
 game	0056B5B0	33	func_0056B5B0	C	545580 5B27F0
@@ -4325,7 +4325,7 @@ game	006C54F0	31	draw_item_message	C
 game	006C5570	25	format_selected_item_text	C	
 game	006C55E0	77	draw_menu_border	C	
 game	006C5720	11	count_sprites	C	
-game	006C5750	347	func_006B5B60	left	6C91A0 6C3FF0
+game	006C5750	347	draw_player_item_panel	left	6C91A0 6C3FF0
 game	006C5CC0	146	draw_inventory_screen	C	6C91A0 6C5720 6C5750 6C52C0 6B8590 6C5030 6C47F0 6C54F0 6C6B20 6C6A10
 game	006C5F10	20	decode_message_text_range	C	
 game	006C5F60	183	func_006C5F60	left	6C91A0

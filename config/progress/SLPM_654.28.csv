@@ -6218,7 +6218,7 @@ game,emit_model_node_audio_selected_by_kind_and_surface_table_candidate,0x565b30
 game,emit_model_node_audio_selector_on_frame_crossing_candidate,0x565bc0,84,shared,src/game/player/motion_events/motion_events_2.c,False,False,True
 game,emit_position_audio_event_on_frame_crossing_candidate,0x565c20,84,shared,src/game/player/motion_events/motion_events_2.c,False,False,True
 game,MotEvent_Attack,0x565c80,280,shared,src/game/player/motion_events/motion_events_2.c,False,False,True
-game,MotEvent_Effect,0x565da0,744,draft,src/game/player/motion_events/motion_events_2.c,False,True,True
+game,MotEvent_Effect,0x565da0,744,shared,src/game/player/motion_events/motion_events_2.c,False,False,True
 game,dispatch_actor_6b4420_control_on_frame_crossing_candidate,0x566090,216,shared,src/game/player/motion_events/motion_events_2.c,False,False,True
 game,spawn_node41_effect_on_bank_one_animation_crossing_candidate,0x566170,72,shared,src/game/player/motion_events/motion_events_2.c,False,False,True
 game,Char_PlayMotionSet0Events,0x5661c0,17020,shared,src/game/player/motion_events/motion_events.c,False,False,True
@@ -7900,7 +7900,7 @@ game,Char_StepTiltTurn,0x600ba0,972,shared,src/game/player/push_and_scripted/pus
 game,actor_action_two_state1b,0x600f70,440,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,play_visual_42_then_return,0x601130,388,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,Char_PosePairNode13,0x6012c0,612,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
-game,func_00601530,0x601530,1100,original,,False,False,True
+game,Char_TurnLinkedPush,0x601530,1100,version,src/game/player/push_and_scripted/turn_linked_push_f1.c,False,False,True
 game,count_other_visual_state8_actors_sharing_room_object_id_candidate,0x601980,136,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,request_sound_crossings_for_fourteen_primary_clip_ids_candidate,0x601a10,756,shared,src/game/sound/sound.c,False,False,True
 game,StaticProp_InitZoneAndQueue,0x601d10,436,shared,src/game/sound/model_slot_turn_xby_curve.c,False,False,True
@@ -8303,7 +8303,7 @@ game,Char_GetTurnStepTo,0x632140,64,shared,src/game/player/player.c,False,False,
 game,Char_SetUpPush,0x632180,68,shared,src/game/player/player.c,False,False,True
 game,Char_ChoosePushStep,0x6321d0,2984,shared,src/game/player/push_walk_steps.c,False,False,True
 game,set_actor_d90_target_xyz,0x632d80,60,shared,src/game/player/player_3.c,False,False,True
-game,Char_StepNetPush,0x632dc0,1284,draft,src/game/player/player.c,False,True,True
+game,Char_StepNetPush,0x632dc0,1284,shared,src/game/player/player.c,False,False,True
 game,test_actor_action_one_substate_admission_set_candidate,0x6332d0,596,shared,src/game/player/player_6.c,False,False,True
 game,periodically_serialize_selected_actor_substate_set_candidate,0x633530,644,shared,src/game/player/player.c,False,False,True
 game,test_actor_action_one_or_two_substate_context_admission_candidate,0x6337c0,1020,shared,src/game/player/player.c,False,False,True
@@ -8374,7 +8374,7 @@ game,Char_TickGaugeFlags,0x637b40,80,shared,src/game/player/player.c,False,False
 game,Char_SetStopStatus,0x637b90,60,shared,src/game/player/player.c,False,False,True
 game,set_actor_xyz_and_clear_delta,0x637bd0,132,shared,src/game/player/player_3.c,False,False,True
 game,Player_StepHeldStill,0x637c60,200,shared,src/game/player/player.c,False,False,True
-game,initialize_custom_actor,0x637d30,416,draft,src/game/player/player_25_f1.c,False,True,True
+game,initialize_custom_actor,0x637d30,416,version,src/game/player/player_25_f1.c,False,False,True
 game,func_00637ED0,0x637ed0,992,version,src/game/player/player_25_f1.c,False,False,True
 game,publish_terminal_state,0x6382b0,264,shared,src/game/player/player_7.c,False,False,True
 game,clear_actor_flag_200000_candidate,0x6383c0,24,shared,src/game/player/player_2.c,False,False,True
@@ -9871,8 +9871,8 @@ game,draw_screen_tab_strip,0x6aa100,264,draft,src/menus/inventory_map_and_files/
 game,func_006AA210,0x6aa210,1668,original,,False,False,True
 game,update_files_background_tint,0x6aa8a0,224,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,reset_files_background_tint,0x6aa980,208,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
-game,bounce_spark_in_box,0x6aaa50,260,shared,src/menus/inventory_map_and_files/files_and_map_28.c,False,False,True
-game,func_006AAB60,0x6aab60,700,original,,False,False,True
+game,bounce_spark_in_box,0x6aaa50,260,version,src/menus/inventory_map_and_files/files_sparks_f1.c,False,False,True
+game,update_files_background_sparks,0x6aab60,700,version,src/menus/inventory_map_and_files/files_sparks_f1.c,False,False,True
 game,func_006AAE20,0x6aae20,412,draft,src/menus/inventory_map_and_files/files_and_map_28.c,False,True,True
 game,find_npc_model_name_index,0x6aafc0,72,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,func_006AB010,0x6ab010,172,shared,src/menus/inventory_map_and_files/files_and_map_28.c,False,False,True
@@ -9963,7 +9963,7 @@ game,draw_item_message,0x6b5930,124,shared,src/menus/inventory_map_and_files/fil
 game,format_selected_item_text,0x6b59b0,100,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,draw_menu_border,0x6b5a20,272,version,src/menus/inventory_map_and_files/files_and_map_10_f1.c,False,False,True
 game,count_sprites,0x6b5b30,44,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
-game,func_006B5B60,0x6b5b60,1396,original,,False,False,True
+game,draw_player_item_panel,0x6b5b60,1396,version,src/menus/inventory_map_and_files/player_item_panel_f1.c,False,False,True
 game,draw_inventory_screen,0x6b60e0,584,version,src/menus/inventory_map_and_files/files_and_map_12_f1.c,False,False,True
 game,decode_message_text_range,0x6b6330,80,shared,src/menus/inventory_map_and_files/files_and_map_4.c,False,False,True
 game,draw_file_text_page,0x6b6380,868,version,src/menus/inventory_map_and_files/files_and_map_19_f1.c,False,False,True

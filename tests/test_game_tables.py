@@ -275,5 +275,38 @@ gSecondPtr:
             self.assertEqual(mwo_sections.relocation_symbols(obj, ".data.gSecondPtr"), {"gSecondStr"})
 
 
+    def test_rodata_address_excludes_external_struct_member_offsets(self):
+        asm = (
+            "/* 26100 00565E00 6D00023C */  lui $v0, %hi(D_006D5C44)\n"
+            "/* 26104 00565E04 445C40C4 */  lwc1 $f0, %lo(D_006D5C44)($v0)\n"
+            "/* 26108 00565E08 7100033C */  lui $v1, %hi(jtbl_00709980)\n"
+            "/* 2610C 00565E0C 8099628C */  lw $v0, %lo(jtbl_00709980)($v1)\n"
+        )
+        with (patch.object(build.mwo_sections, "undefined_symbols", return_value={"D_006D5C40"}),
+              patch.object(build.mwo_sections, "non_rodata_symbols", return_value=set()),
+              patch.object(build.mwo_sections, "defined_objects", return_value=[]),
+              patch.object(build.mwo_sections, "text_symbol_offsets", return_value={("D_006D5C40", 4)}),
+              patch.object(build.mwo_sections, "relocation_symbols", return_value=set())):
+            addr = build.rodata_address("MotEvent_Effect", self.obj, asm, 0x565DA0,
+                                        ".rodata.MotEvent_Effect", {"D_006D5C40": 0x6D5C40}, "f1")
+            self.assertEqual(addr, 0x709980)
+
+    def test_rodata_address_prefers_jtbl_for_switch_tables_in_f2(self):
+        asm = (
+            "/* 28200 0056B200 7100023C */  lui $v0, %hi(D_00717DB0)\n"
+            "/* 28204 0056B204 B07D40C4 */  lwc1 $f0, %lo(D_00717DB0)($v0)\n"
+            "/* 28208 0056B208 7500033C */  lui $v1, %hi(jtbl_007515C0)\n"
+            "/* 2820C 0056B20C C015628C */  lw $v0, %lo(jtbl_007515C0)($v1)\n"
+        )
+        with (patch.object(build.mwo_sections, "undefined_symbols", return_value={"D_006D5C40"}),
+              patch.object(build.mwo_sections, "non_rodata_symbols", return_value=set()),
+              patch.object(build.mwo_sections, "defined_objects", return_value=[]),
+              patch.object(build.mwo_sections, "text_symbol_offsets", return_value={("D_006D5C40", 0x10)}),
+              patch.object(build, "shared_rodata", return_value=None),
+              patch.object(build.mwo_sections, "relocation_symbols", return_value={".text.MotEvent_Effect"})):
+            addr = build.rodata_address("MotEvent_Effect", self.obj, asm, 0x56B150,
+                                        ".rodata.MotEvent_Effect", {"D_006D5C40": 0x717DA0}, "f2")
+            self.assertEqual(addr, 0x7515C0)
+
 if __name__ == "__main__":
     unittest.main()

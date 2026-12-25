@@ -1,5 +1,5 @@
 {
-  "inputs": "e9e5da0cfc5ee11f94c9b73b2ad840aa79fdda7f63b74ba00d0d351e8fec9800",
+  "inputs": "d2b67d8ff966c19010ccfcd6d933aaaf9bc7ad024ea4ca7a3da9d12718eb0cc9",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "d97c57228659eae0879fd83ae876f06c4e78c0ae10f822f23331417b4e035a25",
-    "objects": "8dfc1bf2c679ad4e0a2b97211b726bcc850b35a214453b2ba3b0bb7052de23fb",
+    "audit": "28e3f90c1f363712d805d462df2d1d7fe7f879cf42177c73ed85b687415453f6",
+    "objects": "a78a50a7f87e6ae86e09daaaef68cb80e1b8f463a0953880209d83e385a47466",
     "functions": "d7af5009639a834bda9308128ebed41513bac869ed2931cafa9bbd1a9703553c",
-    "report": "cbb3a40d22e28e4fc0fe53e8265a332418fddff9484f2bb7c0fff0ea37e86711",
+    "report": "793d63615d78d73a20e7045e2cedf58a92f2cea11cfd90aa61a1095879f9e898",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -69,6 +69,11 @@
         "name": "dispatch_actor_ce_effect",
         "address": 7291904,
         "size": 44
+      },
+      {
+        "name": "MotEvent_Effect",
+        "address": 7291952,
+        "size": 28
       },
       {
         "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
@@ -746,10 +751,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "59187cd6c0cd22c7f7f3e78a4826250d079283a5d84e8d55a569bc1c76e6e0b3",
-    "objects": "031005178fa143a2c40818aee8e87b0a7116b69961c9b1184aadfdda9d85b1ce",
+    "audit": "2504e210e3f7e333f7f7c3c7b6c649ad9c95bcfe738425c14cf784f0b90dadef",
+    "objects": "1d70d4991d2b0604cbeef98322c7db2f4eb67cc41582a6d239d4e0f3048b9c83",
     "functions": "2a731f1b88128523d744fd943b06b59e2e3017075513982b9830a5f0054f92bc",
-    "report": "c38cfd54d2d926e2bdf5a208bda0d683e609841619aeba141cbc78c9886764e0",
+    "report": "6e2d4ac33b5097e21cff1621b7d028faae10761e3bfebf0d948051f71266acfb",
     "tables": [
       {
         "name": "Job_RunCountdownPuzzle",
@@ -795,6 +800,11 @@
         "name": "dispatch_actor_ce_effect",
         "address": 8134272,
         "size": 44
+      },
+      {
+        "name": "MotEvent_Effect",
+        "address": 8134320,
+        "size": 36
       },
       {
         "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
