@@ -31,11 +31,6 @@ void Char_StartMotion(DrawObjFull *o, s16 id, f32 a, f32 b);
 void Char_StartMotionRef(DrawObjFull *o, f32 start, f32 blend, void *ref);
 extern u8 D_006DC4A8[];
 void or_primary_animation_track_flags_82(DrawObjFull *o);
-#ifdef NON_MATCHING /* 4 words (2 with ItemSlot_PutAway(s32 i), which clashes with the u8 prototype here): the masked slot and the loaded field swap v0/v1 in the compare */
-s32 admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate(DrawObjFull *o, s32 slot);
-s32 test_actor_flags_and_mode_specific_resource_action_blocking_candidate(DrawObjFull *o, u8 what);
-void clear_actor_action_latches_and_send_compact_sequenced_event_candidate(DrawObjFull *o, s32 a, s32 b);
-#endif
 s32 Char_CheckConditionChange(DrawObjFull *o);
 void Char_ClearStart(DrawObjFull *o);
 s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how);
@@ -132,32 +127,6 @@ s32 adjust_actor_bac_progression_gauge_with_authority_modifier_and_cap_event_gat
         return 0;
     }
 }
-#ifdef NON_MATCHING /* 4 words (2 with ItemSlot_PutAway(s32 i), which clashes with the u8 prototype here): the masked slot and the loaded field swap v0/v1 in the compare */
-
-/* Both games. */
-s32 admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate(DrawObjFull *o, s32 slot) {
-    if (gRoomItems[(u8)slot].active == 0) {
-        return 1;
-    }
-    if (test_actor_flags_and_mode_specific_resource_action_blocking_candidate(o, 6)) {
-        return 1;
-    }
-    o->useItem = slot;
-    if ((u8)slot == o->handItem) {
-        ItemSlot_PutAway(slot);
-        o->handItem = 0;
-        o->weaponKind = 0;
-    }
-    o->motionKind = 0x15;
-    o->act[0] = 1;
-    o->act[1] = 0x24;
-    o->act[2] = 0;
-    o->act[3] = 0;
-    Char_SaveStart(o);
-    clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, slot);
-    return 0;
-}
-#endif
 
 /* Idles in the standing pose: starts the stand motion, then plays it out and its follow-up.
    Both games. */

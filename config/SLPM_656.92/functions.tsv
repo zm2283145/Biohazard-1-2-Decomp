@@ -2678,7 +2678,7 @@ game	0063CD50	106	start_action_one_for_request	C	5F2B60 63B140
 game	0063CF00	50	execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate	C	63B140
 game	0063CFD0	40	Char_StartUseItem	C	5C57A0 63B140
 game	0063D070	105	func_0063D070	C	588720 5871E0 5C5D70 5C5B30 5C72C0 63B140
-game	0063D220	52	admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate	left	5C57A0 586060 63B140 65F360
+game	0063D220	52	admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate	C	5C57A0 586060 63B140 65F360
 game	0063D2F0	117	func_0063D2F0	left	5C5680 63B140
 game	0063D4D0	85	admit_target_actor_resource_use_set_turn_delta_and_apply_effect_candidate	C	5C57A0 63B140 5867A0 5C5D70 5C5F40
 game	0063D630	19	start_nearby_related_actor_request_and_clear_interaction_bytes_candidate	C	625420 6252F0

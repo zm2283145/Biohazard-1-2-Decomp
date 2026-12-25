@@ -3224,7 +3224,7 @@ address,size,name,source
 0x6d89d0,208,,
 0x6d8aa0,160,Char_StartUseItem,src/game/player/player.c
 0x6d8b40,420,func_0063D070,src/game/player/player_26_f2.c
-0x6d8cf0,208,,
+0x6d8cf0,208,admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate,src/game/player/player_disassociate_item.c
 0x6d8dc0,480,,
 0x6d8fa0,340,admit_target_actor_resource_use_set_turn_delta_and_apply_effect_candidate,src/game/player/player_3.c
 0x6d9100,76,start_nearby_related_actor_request_and_clear_interaction_bytes_candidate,src/game/player/player_3.c

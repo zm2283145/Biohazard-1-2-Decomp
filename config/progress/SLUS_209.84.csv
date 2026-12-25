@@ -2745,7 +2745,7 @@ address,size,name,source
 0x68e550,200,execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate,src/game/player/player_10.c
 0x68e620,160,Char_StartUseItem,src/game/player/player.c
 0x68e6c0,420,func_0063D070,src/game/player/player_26_f2.c
-0x68e870,208,,
+0x68e870,208,admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate,src/game/player/player_disassociate_item.c
 0x68e940,480,,
 0x68eb20,340,admit_target_actor_resource_use_set_turn_delta_and_apply_effect_candidate,src/game/player/player_3.c
 0x68ec80,76,start_nearby_related_actor_request_and_clear_interaction_bytes_candidate,src/game/player/player_3.c

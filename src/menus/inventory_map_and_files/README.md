@@ -191,7 +191,7 @@ Drafts that do not match the game yet: `append_item_icon_sprite`.
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `place_inventory_cursor`, `draw_screen_tab_strip`.
+Drafts that do not match the game yet: `place_inventory_cursor`.
 
 ### [files_and_map_10_f1.c](files_and_map_10_f1.c)
 
@@ -262,8 +262,6 @@ Drafts that do not match the game yet: `func_006AE0F0`, `store_position_record`.
 | `update_item_prompt` | The item pickup prompt |
 | `setup_item_preview_model` | Sets up the model slot that shows an item: its bone matrices, scale, tilt and turn from the item's properties |
 
-Drafts that do not match the game yet: `append_sprite_blend_state`, `append_sprite_texture_setup`, `append_sprite_geometry`, `write_dma_tag`, `append_background_sprite`.
-
 ### [files_and_map_19_f1.c](files_and_map_19_f1.c)
 
 **File 1 only.**
@@ -316,8 +314,6 @@ Drafts that do not match the game yet: `draw_menu_page_five`, `draw_item_file_pa
 | `load_menu_icon_images` | Loads the menu's two icon pictures (D_0070D9E0 for the item icons, D_0070DA10 for the file icons) into the memory at D_00306620 the first time and sets up ... |
 | `append_item_icon_clut_upload_reference` | Appends upload packets for an item icon's palettes, one 16 by 16 block each, and returns the next packet |
 | `append_file_clut_upload_reference` | Appends upload packets for a file's palettes, one 16 by 16 block each, and returns the next packet |
-| `append_sprite_blend_state` | Sets the alpha blend for the item message: mode selects the clamp/test setup, blend (0 to 5) the ALPHA register value |
-| `append_sprite_texture_setup` | Writes the TEX0 and TEX1 registers for a picture of width w and height h at texture base tbp, with its palette at cbp, optionally preceded by a texture flush; ... |
 | `func_006AB010` | Clears a 0x800-byte record and fills it with a snapshot of the three inventory menu data blocks, the first capped at 0x5C0 bytes |
 | `func_006AB0C0` | Copies three blocks of inventory menu data from a record into their work areas |
 | `set_window_text_en` | Puts the message text into the speaker line |
@@ -327,16 +323,23 @@ Drafts that do not match the game yet: `draw_menu_page_five`, `draw_item_file_pa
 | `find_next_listed_player` | Returns the next player in the menu's player list (forward when button bit 3 is held, else backward, skipping empty entries) after the selected one, or -1 when ... |
 | `draw_item_screen_item_model` | When byte 0 of the menu state is 0: picks the record at 0x1CA0 of the menu state (or D_00720B84 when the local player's byte 0x54F is not 9), and if its first ... |
 
-Drafts that do not match the game yet: `func_006AAE20`.
-
 ### [files_sparks_f1.c](files_sparks_f1.c)
 
 **File 1 only.**
 
 | Function | What it does |
 |---|---|
+| `append_sprite_blend_state` | Sets the alpha blend for the item message: mode selects the clamp/test setup, blend (0 to 5) the ALPHA register value |
+| `append_sprite_texture_setup` | Writes the TEX0 and TEX1 registers for a picture of width w and height h at texture base tbp, with its palette at cbp, optionally preceded by a texture flush; ... |
+| `append_sprite_geometry` | Writes the drawing packet of an item message sprite from its geometry and returns the end of the packet |
+| `write_dma_tag` | Fills in a DMA header for n quadwords: a cnt tag and a DIRECT command |
+| `append_background_sprite` | Appends one sprite of the files background to its draw packet: the alpha mode, the texture setup and the textured quad, scaled to the screen width |
+| `write_background_scroll_uv` | Writes the scrolling texture coordinates of the item message background |
+| `draw_screen_tab_strip` | Draws the item message window's three column backgrounds, then the chosen column's highlight, and updates the background's scrolling picture |
+| `func_006AA210` | Queues the inventory screen's background sprites: the ECG scrolling strip tinted for the local player's health level, the four player pocket backdrops, the ... |
 | `bounce_spark_in_box` | Keeps spark i of the files background inside its box, x 522 to 580 and y 334 to 392: a spark that reaches an edge is put back on it and turns round on that axis |
 | `update_files_background_sparks` | Steps the 32 sparks of the files background unless the local player is busy in D_00477974: turns and rescales each spark's step every 16 frames, picks a new ... |
+| `func_006AAE20` | Queues the files screen's four background sprites (D_006FFB70) after update_files_background_sparks, unless D_0048C00E is clear or this player's flag 0x1000 is ... |
 
 ### [inventory_drawing_f2.c](inventory_drawing_f2.c)
 

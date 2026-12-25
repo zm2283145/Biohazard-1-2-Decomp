@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-836 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+835 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -429,7 +429,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_007079F0` | `game` 007079F0 | 29 | [player_32_f2.c](../../src/game/player/player_32_f2.c) | Called by func\_007062D0, func\_00706EC0. Calls Thing\_IsInView |
 | `func_00709FE0` | `game` 00709FE0 | 45 | [player_28_f2.c](../../src/game/player/player_28_f2.c) | Nothing known yet |
 | `func_0070D990` | `game` 0070D990 | 49 | [draft](../../src/game/player/player_20_f2.c#L139) | Unless func\_0070F9B0 reports the actor busy, remembers the actor's action and step, then (when it belongs to another room owner, is hurt or cannot continue) restarts it in action 1 with a random step |
-| `admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate` | `game` 0063D220 | 52 | [draft](../../src/game/player/player_11.c#L138) | Its name says: admit resource disassociation action and clear matching current equipment |
 | `func_0065CA90` | `game` 0065CA90 | 56 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Called by func\_0065BE00, func\_0065C450. Calls animation\_event\_crosses\_frame\_candidate\_00543460, Effect\_StartScaledAndTinted |
 | `func_00661080` | `game` 00661080 | 59 | [player_43_f2.c](../../src/game/player/player_43_f2.c) | Called by func\_0065DE20 |
 | `func_0070F800` | `game` 0070F800 | 59 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Called by func\_0070D230, func\_0070E070, func\_0070F340. Calls func\_0070E4B0 |
@@ -517,7 +516,7 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_00569770` | `game` 00569770 | 117 | [struggle_f2.c](../../src/game/player/struggle/struggle_f2.c) | Calls Coll\_GetFloorHeight, select\_all\_track\_motion\_from\_actor\_bank51c\_adapter\_candidate\_0055E740, activate\_actor\_animation\_track\_banks |
 | `func_005D5590` | `game` 005D5590 | 117 | [player_f2.c](../../src/game/player/player_f2.c) | Calls Actor\_ChangeMotionSlow, Nav\_NextPoint, tick\_actor\_animation\_tracks\_candidate |
 | `func_005D95D0` | `game` 005D95D0 | 117 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Called by func\_005D8C20, func\_005D8CF0. Calls Actor\_SetAction |
-| `func_0063D2F0` | `game` 0063D2F0 | 117 | [player_26_f2.c](../../src/game/player/player_26_f2.c) | Calls test\_actor\_substate\_blocks\_resource\_action\_with\_auxiliary\_mode\_exception\_candidate, Char\_SaveStart |
+| `func_0063D2F0` | `game` 0063D2F0 | 117 | [player_disassociate_item.c](../../src/game/player/player_disassociate_item.c) | Calls test\_actor\_substate\_blocks\_resource\_action\_with\_auxiliary\_mode\_exception\_candidate, Char\_SaveStart |
 | `func_005563B0` | `game` 005563B0 | 118 | [player_f2.c](../../src/game/player/player_f2.c) | Called by func\_00554C20. Calls Char\_CheckZonesAndIdle, apply\_ordered\_action\_two\_control\_resource\_target\_and\_repeat\_timing\_policy |
 | `Char_GetStepTo` | `game` 00637970 | 118 | [draft](../../src/game/player/player.c#L1386) | Its name says: Char GetStepTo |
 | `func_0070DE90` | `game` 0070DE90 | 118 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Called by func\_0070B4E0, func\_0070B660, func\_0070D990. Calls Enemy\_ScaleDifficultyWait |
@@ -903,8 +902,8 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `func_006BCD40` | `game` 006BCD40 | 76 | [item_notices_f2.c](../../src/menus/inventory_map_and_files/item_notices_f2.c) | Called by run\_item\_confirm\_screen\_a, run\_item\_confirm\_screen\_b. Calls find\_npc\_model\_name\_index, split\_text\_at\_tag |
 | `store_position_record` | `game` 006C9570 | 76 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | Its name says: store position record |
 | `find_floor_of_room` | `game` 006B8130 | 78 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L632) | The floor of room at height y: the first whose parts include the room, among those of its group y is below the next one of; -1 if none |
-| `mark_room_seen` | `game` 006BAF10 | 89 | [draft](../../src/menus/inventory_map_and_files/files_and_map_3.c#L359) | Marks a room as admitted on the map (reloading the map first if it is loaded) and marks every entry of the door record groups that belong to the room |
-| `func_006AAE20` | `game` 006BA710 | 101 | [item_screen_actions_f2.c](../../src/menus/inventory_map_and_files/item_screen_actions_f2.c) | Called by queue\_menu\_background. Calls append\_background\_sprite, func\_006BA450 |
+| `mark_room_seen` | `game` 006BAF10 | 89 | [draft](../../src/menus/inventory_map_and_files/files_and_map_3.c#L361) | Marks a room as admitted on the map (reloading the map first if it is loaded) and marks every entry of the door record groups that belong to the room |
+| `func_006AAE20` | `game` 006BA710 | 101 | [item_screen_actions_f2.c](../../src/menus/inventory_map_and_files/item_screen_actions_f2.c) | As in the other game: Queues the files screen's four background sprites (D\_006FFB70) after update\_files\_background\_sparks, unless D\_0048C00E is clear or this player's flag 0x1000 is set: the second ... |
 | `func_006C6850` | `game` 006C6850 | 112 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Called by draw\_item\_screen\_item\_model. Calls get\_content\_property\_zero\_scaled, get\_content\_property\_signed\_half\_six, func\_00589890 |
 | `func_006B4D50` | `game` 006B4D50 | 117 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | Nothing known yet |
 | `func_006B5120` | `game` 006B5120 | 132 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | Calls spawn\_scaled\_effect\_by\_table, construct\_dual\_pool\_white\_transient\_light\_from\_point\_surface\_query\_candidate, Enemy\_FindAttacker |
@@ -913,7 +912,7 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `func_006AE0F0` | `game` 006BDB50 | 157 | [item_notices_f2.c](../../src/menus/inventory_map_and_files/item_notices_f2.c) | Called by ItemMenu\_Run. Calls fill\_item\_cell\_text |
 | `func_006ABD70` | `game` 006BB550 | 163 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | Called by Msg\_ShowNext, GamePhase\_ChangeRoom. Calls select\_loading\_message\_pack, set\_window\_text\_en, set\_window\_text\_jp |
 | `func_006BA450` | `game` 006BA450 | 173 | [item_screen_actions_f2.c](../../src/menus/inventory_map_and_files/item_screen_actions_f2.c) | Called by func\_006AAE20. Calls bounce\_spark\_in\_box |
-| `append_background_sprite` | `game` 006B9720 | 176 | [files_and_map_2.c](../../src/menus/inventory_map_and_files/files_and_map_2.c) | Its name says: append background sprite |
+| `append_background_sprite` | `game` 006B9720 | 176 | [files_and_map_2.c](../../src/menus/inventory_map_and_files/files_and_map_2.c) | As in the other game: Appends one sprite of the files background to its draw packet: the alpha mode, the texture setup and the textured quad, scaled to the screen width |
 | `func_006B5E40` | `game` 006B5E40 | 177 | [map_screen_loading_f2.c](../../src/menus/inventory_map_and_files/map_screen_loading_f2.c) | Called by load\_screen\_data\_packs, start\_screen\_data\_load, reload\_map\_if\_loaded. Calls Map\_IsLevelShown, find\_floor\_of\_room, copy\_up\_to\_sixteen\_map\_view\_identifier |
 | `func_006C5F60` | `game` 006C5F60 | 183 | [files_and_map_4.c](../../src/menus/inventory_map_and_files/files_and_map_4.c) | Called by draw\_file\_reader\_page. Calls draw\_ui\_sprites |
 | `append_item_icon_sprite` | `game` 006B88A0 | 192 | [draft](../../src/menus/inventory_map_and_files/files_and_map_5.c#L154) | Appends the draw packet of an item icon: the upload of its texture, then one textured sprite scaled to the screen width and placed from the icon's own position |
@@ -925,7 +924,7 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `Menu_LoadPlayerItems` | `game` 006BD3C0 | 305 | [files_and_map_5.c](../../src/menus/inventory_map_and_files/files_and_map_5.c) | Its name says: Menu LoadPlayerItems |
 | `init_files_background` | `game` 006B5960 | 309 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L255) | Sets the files screen's background up from its image file: 16 palettes after the image, two upload packets after them, and 32 sparks at random |
 | `draw_player_item_panel` | `game` 006C5750 | 347 | [files_and_map_3.c](../../src/menus/inventory_map_and_files/files_and_map_3.c) | As in the other game: Draws one character's status card, item slot frames, cursor highlights, item icons and special slot on the item screen |
-| `func_006AA210` | `game` 006B9B10 | 415 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Called by queue\_menu\_background. Calls append\_background\_sprite, write\_background\_scroll\_uv |
+| `func_006AA210` | `game` 006B9B10 | 415 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | As in the other game: Queues the inventory screen's background sprites: the ECG scrolling strip tinted for the local player's health level, the four player pocket backdrops, the selected slot cursor, ... |
 | `func_006B4C70` | `game` 006C47F0 | 431 | [files_and_map_3.c](../../src/menus/inventory_map_and_files/files_and_map_3.c) | Called by draw\_inventory\_screen. Calls is\_item\_page\_ready, item\_shows\_count, is\_countable\_item |
 
 ## Online: game session, keeping players in step

@@ -141,51 +141,5 @@ void place_inventory_cursor(s32 entry, u8 *outEntry, u8 player, s32 which, s32 s
 }
 #endif
 
-/* A sprite of the item message window's background (0x24 bytes). */
-typedef struct {
-    s16 x;                  /* 0x00 */
-    s16 y;                  /* 0x02 */
-    u8 pad4[0x1C];
-    void **uvSlots;         /* 0x20 */
-} BgSprite;
-
-/* The item message window's background block (gFilesBackground). */
-typedef struct {
-    u8 pad0[0x30];
-    s32 uvSlot;             /* 0x30: which of the slots is in use */
-    u8 pad34[0x58 - 0x34];
-    s32 slots[8];           /* 0x58 */
-} BgBlock;
-
-extern BgBlock *gFilesBackground;
-extern s32 D_006FFAA4[9];
-extern s32 D_006FFAC8[9];
-extern s16 D_0023B208[];        /* the x of each of the three columns */
-extern u8 D_00723F9E;           /* the chosen column */
-void append_background_sprite(BgSprite *spr);
-void write_background_scroll_uv(BgBlock *bg, s32 slot);
-/* Draws the item message window's three column backgrounds, then the chosen column's highlight, and updates the
-   background's scrolling picture.
-   File 1 only. */
-#ifdef NON_MATCHING /* REG-ONLY, 61 words off, confidence high: asm read in full; the original copies the two sprite templates word by word through registers; next: copy as nine words in a loop */
-void draw_screen_tab_strip(void) {
-    BgBlock *bg = gFilesBackground;
-    BgSprite spr;
-    s32 i;
-
-    spr = *(BgSprite *)D_006FFAA4;
-    for (i = 0; i < 3; i++) {
-        spr.x = D_0023B208[i] + 7;
-        spr.y = 0x1C;
-        append_background_sprite(&spr);
-    }
-    spr = *(BgSprite *)D_006FFAC8;
-    spr.uvSlots = (void **)&bg->slots[0];
-    spr.x = D_0023B208[D_00723F9E] + 7;
-    spr.y = 0x1C;
-    append_background_sprite(&spr);
-    write_background_scroll_uv(bg, bg->slots[bg->uvSlot]);
-}
-#endif
 extern u16 gOptionsScenario[];
 #undef MATS_SLOT

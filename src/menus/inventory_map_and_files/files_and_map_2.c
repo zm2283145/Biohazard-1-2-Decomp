@@ -174,8 +174,9 @@ s32 find_next_map_view(void) {
     return -1;
 }
 
+#ifdef VERSION_F2
 /* Writes the scrolling texture coordinates of the item message background.
-   Both games. */
+   File 2 (File 1 keeps a static copy in files_sparks_f1.c). */
 void write_background_scroll_uv(FilesBackground *t, s64 *out) {
     s32 u;
     s32 u2;
@@ -193,6 +194,7 @@ void write_background_scroll_uv(FilesBackground *t, s64 *out) {
     out[0] = (s64)u | ((s64)a << 16);
     out[2] = (s64)u2 | ((s64)b << 16);
 }
+#endif
 
 /* Scrolls the item message background by 16 and wraps it at 0x200.
    Both games. */
@@ -272,15 +274,17 @@ u32 *build_file_icon_packet(FileIcon *icon, u32 *p, u32 src, s32 clutIndex) {
     return p + 36;
 }
 
+#ifdef VERSION_F2
 /* write_dma_tag: write DMA copy tag.
    Fills in a DMA header for n quadwords: a cnt tag and a DIRECT command.
-   Both games. */
+   File 2 (File 1 keeps a static copy in files_sparks_f1.c). */
 void write_dma_tag(u32 *p, u32 n) {
     p[0] = n | 0x10000000;
     p[1] = 0;
     p[2] = 0;
     p[3] = n | 0x51000000;
 }
+#endif
 
 /* Sets the tint for the local player's virus level and recolours the palette only when the tint steps changed.
    Both games. */

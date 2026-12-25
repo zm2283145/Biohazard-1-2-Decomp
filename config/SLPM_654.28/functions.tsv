@@ -2643,7 +2643,7 @@ game	006373F0	50	execute_admitted_aux_actor_cross_room_action_then_reset_flags_a
 game	006374C0	17	test_actor_action_code_byte54f_is_21	C	
 game	00637510	40	Char_StartUseItem	C	5C0F30 635920
 game	006375B0	100	combine_items	C	583880 5823A0 5C1430 5C1240 5C2940 635920
-game	00637740	52	admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate	left	5C0F30 581560 635920 64E360
+game	00637740	52	admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate	C	5C0F30 581560 635920 64E360
 game	00637810	93	Char_StartPickUp	C	5C0E20 635920
 game	00637990	85	admit_target_actor_resource_use_set_turn_delta_and_apply_effect_candidate	C	5C0F30 635920 581B30 5C1430 5C15E0
 game	00637AF0	19	start_nearby_related_actor_request_and_clear_interaction_bytes_candidate	C	61F060 61EF30
@@ -4142,15 +4142,15 @@ game	006A9990	133	append_sprite_blend_state	C
 game	006A9BB0	86	append_sprite_texture_setup	C	
 game	006A9D10	55	append_sprite_geometry	C	
 game	006A9DF0	9	write_dma_tag	C	
-game	006A9E20	176	append_background_sprite	left	6A9990 6A9BB0 6A9D10 6A9DF0
+game	006A9E20	176	append_background_sprite	C	6A9990 6A9BB0 6A9D10 6A9DF0
 game	006AA0E0	5	set_files_background_draw_list	C	
-game	006AA100	66	draw_screen_tab_strip	left	6A9E20 6A8A00
-game	006AA210	417	func_006AA210	left	6A9E20 6A8A00
+game	006AA100	66	draw_screen_tab_strip	C	6A9E20 6A8A00
+game	006AA210	417	func_006AA210	C	6A9E20 6A8A00
 game	006AA8A0	56	update_files_background_tint	C	5C6240
 game	006AA980	52	reset_files_background_tint	C	5C6240
 game	006AAA50	65	bounce_spark_in_box	C	
 game	006AAB60	175	update_files_background_sparks	C	6AAA50
-game	006AAE20	103	func_006AAE20	left	6AAB60 6A9E20
+game	006AAE20	103	func_006AAE20	C	6AAB60 6A9E20
 game	006AAFC0	18	find_npc_model_name_index	C	
 game	006AB010	43	func_006AB010	C	
 game	006AB0C0	23	func_006AB0C0	C	

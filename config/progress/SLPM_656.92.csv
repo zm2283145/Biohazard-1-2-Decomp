@@ -8642,7 +8642,7 @@ game,start_action_one_for_request,0x63cd50,424,shared,src/game/player/player_3.c
 game,execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate,0x63cf00,200,shared,src/game/player/player_10.c,False,False,True
 game,Char_StartUseItem,0x63cfd0,160,shared,src/game/player/player.c,False,False,True
 game,func_0063D070,0x63d070,420,version,src/game/player/player_26_f2.c,False,False,True
-game,admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate,0x63d220,208,draft,src/game/player/player_11.c,False,True,True
+game,admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate,0x63d220,208,shared,src/game/player/player_disassociate_item.c,False,False,True
 game,func_0063D2F0,0x63d2f0,468,original,,False,False,True
 game,admit_target_actor_resource_use_set_turn_delta_and_apply_effect_candidate,0x63d4d0,340,shared,src/game/player/player_3.c,False,False,True
 game,start_nearby_related_actor_request_and_clear_interaction_bytes_candidate,0x63d630,76,shared,src/game/player/player_3.c,False,False,True

@@ -627,8 +627,6 @@ Drafts that do not match the game yet: `Net_RecvFlagMsg`.
 | `clear_four_pending_command_slots` | Clears the four session members' pending command slots |
 | `Rel_SortByDistance` | Sorts n distances, and their ids alike, nearest first |
 
-Drafts that do not match the game yet: `admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate`.
-
 ### [player_12.c](player_12.c)
 
 | Function | What it does |
@@ -1399,6 +1397,12 @@ Drafts that do not match the game yet: `func_00661020`.
 | `recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate` | Walks to the fixed script position (D_006FB850) while more than 50 units away |
 | `return_zero_o2_terminal_adapter` | Returns 0 |
 | `Char_UseHandItemAtDoorSpot` | The last entry of the player's scripted action table: walks to the door spot (standPos, standHeading), plays motion D_0023B3E8 with the top flag of the item in ... |
+
+### [player_disassociate_item.c](player_disassociate_item.c)
+
+| Function | What it does |
+|---|---|
+| `admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate` | Starts dropping or giving item `slot` (motion 0x15, action 1 step 0x24) and sends event 2, returning 1 when the room item is inactive or the character cannot ... |
 
 ### [player_head_look_f2.c](player_head_look_f2.c)
 
