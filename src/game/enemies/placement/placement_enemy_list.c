@@ -1,6 +1,7 @@
 /* BOTH GAMES | game > enemies > placement > placement_enemy_list.c */
 /* Reading the scenario's list of enemies from the disc into gEnemySets, the table of enemy sets. */
 
+#define ROOM_ENTITY_ID_IS_INT
 #include "common.h"
 #include "options.h"
 #include "gamedecl.h"
@@ -107,7 +108,7 @@ typedef struct {
 extern EnemySlot gEnemySets[0x100];
 extern u8 gEnemySetTimer[0x100];
 extern s8 D_007200B0[0x80];         /* each room's first slot */
-extern s8 D_00720030[0x80];         /* each room's number of slots */
+extern u8 D_00720030[0x80];         /* each room's number of slots */
 extern s16 D_006F5EC0[][4][8];      /* hit points by type, difficulty and index */
 extern s16 D_006F4F40[][4][8];
 extern u8 D_0023AFD0[];
@@ -121,46 +122,49 @@ void clear_scene_resource_trackers(void);
 s8 *lookup_record_route_sequence_for_type_bank_and_selector_candidate(EnemySlot *s);
 s8 find_signed_byte(s8 room, s8 *list);
 
-#ifdef NON_MATCHING /* 363 instructions against 369, 204 differ: the record pointer is in s0 (s5 in the original), the
-                       other locals are in shifted registers and the stores are in another order */
+/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Loads the scenario's list of enemies from the disc (e%03d.emd, or sgl_e%03d.emd offline) and copies the enemies
    of this difficulty and game variant into the table of enemy sets, noting where each room's enemies start and how
    many there are.
-   Both games. */
+   match: buf holds the work-memory header pointer before advancing to r so r stays in s5, and the setup loops count
+   with n so n takes s0 ahead of variant in s1.
+   File 1 only. */
 void load_scenario_emd_records_and_expand_selected_spawn_group_candidate(void) {
     char name[0x100];
-    EnemyRec *r;
-    EnemySlot *s;
-    s16 i;
-    s16 n;
-    s8 count;
-    u16 room;
-    u16 slot8;
-    u16 variant;
     u8 diff;
-    s16 hp;
+    EnemySlot *s;
+    EnemyRec *r;
+    s32 *buf;
+    s16 count;
+    u16 slot8;
+    u16 room;
+    s16 n;
+    u16 variant;
+    s16 i;
 
     memset(gEnemySets, 0, sizeof(gEnemySets));
-    for (i = 0; i < 256; i++) {
-        gEnemySetTimer[i] = 0xFF;
+    for (n = 0; n < 256; n++) {
+        gEnemySetTimer[n] = 0xFF;
     }
-    r = (EnemyRec *)gOptions.workMemory;
-    for (i = 0; i < 256; i++) {
-        name[i] = 0;
+    buf = (s32 *)gOptions.workMemory;
+    for (n = 0; n < 256; n++) {
+        name[n] = 0;
     }
     if (is_session_offline() == 1) {
         sprintf(name, D_0070BFB0, gOptions.scenario);
     } else {
         sprintf(name, D_0070BFE0, gOptions.scenario);
     }
-    if (gfx_decode_image_dispatch(name, r, 0x10001, 0) == 0) {
+    if (gfx_decode_image_dispatch(name, buf, 0x10001, 0) == 0) {
         return;
     }
-    diff = 1 << gGameDifficulty[0];
-    r = (EnemyRec *)((s32 *)r + *(s32 *)r / 4);
-    for (i = 0; i < 128; i++) {
-        D_007200B0[i] = 0;
-        D_00720030[i] = 0;
+    diff = 1;
+    diff <<= gGameDifficulty[0];
+    buf += *buf / 4;
+    r = (EnemyRec *)buf;
+    for (n = 0; n < 128; n++) {
+        D_007200B0[n] = 0;
+        D_00720030[n] = 0;
     }
     n = 0;
     count = 0;
@@ -204,18 +208,19 @@ void load_scenario_emd_records_and_expand_selected_spawn_group_candidate(void) {
         for (i = 0; i < 10; i++) {
             s->unk2F[i] = r->unk27[i];
         }
-        hp = 0x7FFF;
         if (r->hpIndex < 8) {
-            if (test_current_session_mode_equals_one_candidate()) {
-                hp = D_006F5EC0[s->type][gGameDifficulty[0] & 3][r->hpIndex];
-            } else {
-                hp = D_006F4F40[s->type][gGameDifficulty[0] & 3][r->hpIndex];
+            switch (test_current_session_mode_equals_one_candidate()) {
+            case 0:
+                s->hpMax = s->hp = D_006F4F40[s->type][gGameDifficulty[0] & 3][r->hpIndex];
+                break;
+            default:
+                s->hpMax = s->hp = D_006F5EC0[s->type][gGameDifficulty[0] & 3][r->hpIndex];
+                break;
             }
-            s->hp = hp;
         } else {
             s->hp = 0x7FFF;
+            s->hpMax = 0x7FFF;
         }
-        s->hpMax = hp;
         s->unk3C = r->unk44;
         s->unk20 = r->unk3A;
         s->unk26 = r->unk1D;
@@ -259,20 +264,19 @@ void load_scenario_emd_records_and_expand_selected_spawn_group_candidate(void) {
         if (s->unk26 != 0) {
             register_unique_room_entity_kind_and_id_in_first_free_slot(2, n);
         }
+        D_00720030[room]++;
+        r++;
         n++;
         count++;
-        D_00720030[room]++;
-        s->unk42 = slot8;
-        slot8 = (slot8 + 1) & 7;
+        s->unk42 = slot8++;
+        slot8 &= 7;
         if (s->unk26 != 0) {
             Enemy_FindRouteIndex(s);
         }
-        r++;
     }
     D_0048C01E[0] = n;
     clear_scene_resource_trackers();
 }
-#endif
 
 /* Stores the position of the enemy's room in its route list, or -1 when it has no route.
    Both games. */

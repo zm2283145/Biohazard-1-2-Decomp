@@ -455,14 +455,6 @@ void GiantBee_PickAttackOrMove(Thing *t) {
 }
 
 
-/* Does nothing: all that is left of it is a read of the bee's step.
-   File 1 only. */
-void GiantBee_ReadStepOnly(Thing *t) {
-    if (t->target != NULL && t->act[0] == 1) {
-        (void)*(volatile u8 *)&t->act[2];
-    }
-}
-
 /* Starts action 3 at the step for a hit it survives, by what the bee clings to and, on the floor or in the air, by
    how hard the hit was.
    File 1 only. */

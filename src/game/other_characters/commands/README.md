@@ -114,18 +114,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Npc67_AdvancePhase` | Clears the NPC's scripted-action bytes 0, 2 and 3 and goes on to the next phase of its room script (n->phase) |
-
-### [npc_model_0x67_walk_f1.c](npc_model_0x67_walk_f1.c)
-
-**File 1 only.**
-
-Drafts that do not match the game yet: `Npc67_WalkToSpot`.
-
-### [npc_model_0x67_walk_f2.c](npc_model_0x67_walk_f2.c)
-
-**File 2 only.**
-
-Drafts that do not match the game yet: `set_resting_mode`, `Npc67_WalkToSpot`.
+| `Npc67_WalkToSpot` | Phase 1 of Npc67's room script: walks the character to a fixed position of the scenario; within 20 units it turns, starts motion 0xD and advances its scenario ... |
 
 ### [npc_models_0x65_0x67.c](npc_models_0x65_0x67.c)
 

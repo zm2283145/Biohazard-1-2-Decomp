@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-80 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+76 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -17,10 +17,7 @@ One folder or file per enemy, and what they share.
 | `Zombie_ChooseStateByHomeDistance` | `game` 00676E30 | 53 | [draft](../../src/game/enemies/zombie/zombie_choose_by_home_f1.c#L39) | Picks its next step by how far it is from home: idling when it is within its circle, going back home when it is outside it |
 | `func_006C0BE0` | `game` 006C0BE0 | 89 | [draft](../../src/game/enemies/thanatos/thanatos_6.c#L735) | Compares where it stands with the door it is heading for, by Thanatos\_GetRoomFloorBand's number for a place in the room |
 | `func_00663560` | `game` 00663560 | 125 | [draft](../../src/game/enemies/low_detail_zombie_f1.c#L58) | Debug tool for the crowd: unless the session is in submode 1 or 2, the held pad bits 4/8 and 1/2 move the chosen figure's place in D\_00710A80 by 10 along x and z, a press of 0x20 picks the next ... |
-| `GiantBee_SetStepTimers` | `game` 006979D0 | 174 | [draft](../../src/game/enemies/giant_bee/giant_bee_actions.c#L65) | Sets the wait (timer1) and the heading to keep that each step of action 1 starts with |
-| `Char_FindAimTarget` | `game` 0062D3B0 | 188 | [draft](../../src/game/enemies/scissortail/scissortail_10_f1.c#L18) | per character: how far off its heading an enemy can be Aims at the nearest enemy o can see within range, ahead of it and at about its height, and returns it (0: none) |
 | `func_00605140` | `game` 00605140 | 211 | [targeting.c](../../src/game/enemies/targeting/targeting.c) | Called by Enemy\_ScoreTargetInView. Calls func\_00605490 |
-| `load_scenario_emd_records_and_expand_selected_spawn_group_candidate` | `game` 00688640 | 369 | [draft](../../src/game/enemies/placement/placement_enemy_list.c#L130) | Loads the scenario's list of enemies from the disc (e%03d.emd, or sgl\_e%03d.emd offline) and copies the enemies of this difficulty and game variant into the table of enemy sets, noting where each ... |
 
 ## Game: game flow
 
@@ -56,14 +53,6 @@ Code whose place nobody has worked out yet.
 | `integrate_type7_local_displacement_apply_two_contact_queries_and_throttle_sound` | `game` 0055E580 | 309 | [not_sorted_yet_27.c](../../src/game/not_sorted_yet/not_sorted_yet_27.c) | Its name says: integrate type7 local displacement apply two contact queries and throttle sound |
 | `select_interaction_response_code_from_actor_policy_and_contact_candidate` | `game` 00575E40 | 475 | [not_sorted_yet_14.c](../../src/game/not_sorted_yet/not_sorted_yet_14.c) | Its name says: select interaction response code from actor policy and contact |
 | `tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate` | `game` 006CA940 | 695 | [job_step_pair_vertical_curve.c](../../src/game/not_sorted_yet/job_step_pair_vertical_curve.c) | Its name says: tick actor category twelve two stage twelve position rotation puzzle |
-
-## Game: other characters
-
-Characters the computer plays.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `Npc67_WalkToSpot` | `game` 006A4B50 | 70 | [draft](../../src/game/other_characters/commands/npc_model_0x67_walk_f1.c#L64) | Walks the character to a fixed position of the scenario; within 20 units it turns, starts motion 0xD and advances its scenario sequence |
 
 ## Game: player
 

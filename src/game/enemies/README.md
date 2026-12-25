@@ -20,17 +20,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [dog/](dog) | Cerberus, the zombie dog (type 2) | 93 |
 | [g_mutant/](g_mutant) | G-Mutant (type 29) | 71 |
 | [gamma_hunter/](gamma_hunter) | Gamma hunter (type 23) | 55 |
-| [giant_bee/](giant_bee) | Giant bee (type 6) | 106 |
+| [giant_bee/](giant_bee) | Giant bee (type 6) | 107 |
 | [giant_moth/](giant_moth) | Giant moth (type 9) | 35 |
 | [giant_spider/](giant_spider) | Giant spider (type 7) | 78 |
 | [leechman/](leechman) | Leechman (type 27) | 63 |
 | [licker/](licker) | Licker (type 0) | 128 |
 | [neptune_shark/](neptune_shark) | Mutant shark Neptune (type 26) | 22 |
-| [placement/](placement) | Placing the room's enemies, and running them every frame | 24 |
+| [placement/](placement) | Placing the room's enemies, and running them every frame | 25 |
 | [queen_leech/](queen_leech) | Queen leech (type 19) | 41 |
 | [regis_licker/](regis_licker) | Regis Licker (type 20) | 35 |
 | [rusted_rods/](rusted_rods) | Cluster of rusted steel rods (type 56) | 14 |
-| [scissortail/](scissortail) | Scissortail (type 36) | 87 |
+| [scissortail/](scissortail) | Scissortail (type 36) | 88 |
 | [severed_arms/](severed_arms) | Pair of severed arms (type 59) | 39 |
 | [targeting/](targeting) | Angles, distances and choosing who to attack | 46 |
 | [tentacle_tip/](tentacle_tip) | Severed tentacle tip (type 55) | 51 |

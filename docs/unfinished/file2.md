@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-828 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+827 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -120,7 +120,7 @@ One folder or file per enemy, and what they share.
 | `Dog_TakeHit` | `game` 005DE850 | 166 | [dog.c](../../src/game/enemies/dog/dog.c) | As in the other game: Applies incoming hit damage, sound, and enemy-set death state to the dog and selects its recoil, knockdown, or knockback slot response |
 | `func_005E9250` | `game` 005E9250 | 168 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Called by func\_005E4B60. Calls Enemy\_FindAttacker, clear\_class\_zero\_actor\_d2c\_word\_candidate, Enemy\_ApplyHitDamage |
 | `func_00688580` | `game` 00688580 | 173 | [zombie_18_f2.c](../../src/game/enemies/zombie/zombie_18_f2.c) | Called by func\_00688440 |
-| `GiantBee_SetStepTimers` | `game` 006AA290 | 174 | [draft](../../src/game/enemies/giant_bee/giant_bee_actions.c#L65) | Sets the wait (timer1) and the heading to keep that each step of action 1 starts with |
+| `GiantBee_SetStepTimers` | `game` 006AA290 | 174 | [draft](../../src/game/enemies/giant_bee/giant_bee_move_f2.c#L141) | Sets the wait (timer1) and the heading to keep that a step of action 1 starts with |
 | `func_0069D500` | `game` 0069D500 | 175 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Calls Caterpillar\_SetMotion, tick\_actor\_animation\_tracks\_candidate, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks |
 | `func_005EE6E0` | `game` 005EE6E0 | 176 | [hops.c](../../src/game/enemies/alpha_hunter/hops.c) | Calls AlphaHunter\_SetMotion, tick\_actor\_animation\_tracks\_candidate, EvFlag\_PutAsOurs |
 | `func_0069E4E0` | `game` 0069E4E0 | 177 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Called by func\_006985B0. Calls Caterpillar\_IsRoomOwner, Enemy\_FindAttacker, Enemy\_ApplyHitDamage |
@@ -178,7 +178,7 @@ One folder or file per enemy, and what they share.
 | `func_0061B760` | `game` 0061B760 | 328 | [held_and_dragged_f2.c](../../src/game/enemies/common_update/held_and_dragged_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Enemy\_HasActionTwoFlag |
 | `func_005B71A0` | `game` 005B71A0 | 364 | [perch_and_landing.c](../../src/game/enemies/crow/perch_and_landing.c) | Calls Crow\_SetMotion, activate\_actor\_animation\_track\_banks, flGetHierarchySI |
 | `func_00618BA0` | `game` 00618BA0 | 374 | [held_by_zombie.c](../../src/game/enemies/common_update/held_by_zombie.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
-| `load_scenario_emd_records_and_expand_selected_spawn_group_candidate` | `game` 00695FB0 | 383 | [draft](../../src/game/enemies/placement/placement_enemy_list.c#L130) | Loads the scenario's list of enemies from the disc (e%03d.emd, or sgl\_e%03d.emd offline) and copies the enemies of this difficulty and game variant into the table of enemy sets, noting where each ... |
+| `load_scenario_emd_records_and_expand_selected_spawn_group_candidate` | `game` 00695FB0 | 383 | [the other game's C](../../src/game/enemies/placement/placement_enemy_list.c#L132) | Loads the scenario's list of enemies from the disc (e%03d.emd, or sgl\_e%03d.emd offline) and copies the enemies of this difficulty and game variant into the table of enemy sets, noting where each ... |
 | `func_0061E030` | `game` 0061E030 | 395 | [held_by_gamma_hunter_f2.c](../../src/game/enemies/common_update/held_by_gamma_hunter_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
 | `func_005F1230` | `game` 005F1230 | 411 | [alpha_hunter_steps_f2.c](../../src/game/enemies/alpha_hunter/alpha_hunter_steps_f2.c) | Called by AlphaHunter\_StandAndAimF2, AlphaHunter\_ChaseTarget, AlphaHunter\_ApproachTarget. Calls Enemy\_IsRunByThisMachine, Enemy\_IsHiddenFromPlayer, AlphaHunter\_GetTurnToTarget |
 | `func_005E8310` | `game` 005E8310 | 415 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Calls unpack\_linked\_interaction\_proxy\_endpoint\_bank\_and\_id\_candidate, dispatch\_interaction\_update\_mode\_zero\_through\_five\_adapter\_candidate, resolve\_interaction\_pose\_through\_two\_id\_banks\_candidate |
@@ -397,7 +397,6 @@ Characters the computer plays.
 |---|---|---|---|---|
 | `func_006F89F0` | `game` 006F89F0 | 62 | [draft](../../src/game/other_characters/scripted_jobs/scripted_jobs_f2.c#L87) | Walks the actor to one of two fixed points (the second while in state 0x41) and holds state 1 while it is not frozen |
 | `f2_func_006A48F0` | `game` 006A48F0 | 70 | [commands_f2.c](../../src/game/other_characters/commands/commands_f2.c) | Called by func\_006A4720 |
-| `Npc67_WalkToSpot` | `game` 006B4800 | 70 | [draft](../../src/game/other_characters/commands/npc_model_0x67_walk_f2.c#L41) | Draft (59 against 70 instructions): the original copies the target vector with an 8-byte move and a word; a local array copied to the actor first would do the same |
 | `func_00713080` | `game` 00713080 | 70 | [other_characters_5_f2.c](../../src/game/other_characters/other_characters_5_f2.c) | Called by func\_00712FF0. Calls func\_007133F0, func\_007134E0, func\_007135B0 |
 | `func_006FA100` | `game` 006FA100 | 73 | [scripted_jobs.c](../../src/game/other_characters/scripted_jobs/scripted_jobs.c) | Calls Effect\_Free |
 | `func_006A0AB0` | `game` 006A0AB0 | 87 | [draft](../../src/game/other_characters/other_characters_2_f2.c#L87) | Step 0 enters state 9 and, when its remembered actor is near (under 300) and that actor's row flag 1 is clear, copies that actor's position and enters state 0xC with step 1; step 1 sends the ... |

@@ -9777,7 +9777,7 @@ game,Enemy_SaveRoomToSets,0x695a50,248,shared,src/game/enemies/placement/placeme
 game,Enemy_AllocModelNode,0x695b50,424,version,src/game/enemies/placement/actor_alloc_f2.c,False,False,True
 game,Enemy_LoadAssets,0x695d00,228,shared,src/game/enemies/placement/placement.c,False,False,True
 game,ScriptedEnemy_Update,0x695df0,440,version,src/game/enemies/placement/placement_frame_f2.c,False,False,True
-game,load_scenario_emd_records_and_expand_selected_spawn_group_candidate,0x695fb0,1532,draft,src/game/enemies/placement/placement_enemy_list.c,False,True,True
+game,load_scenario_emd_records_and_expand_selected_spawn_group_candidate,0x695fb0,1532,skipped,src/game/enemies/placement/placement_enemy_list.c,True,False,True
 game,test_current_session_mode_equals_one_candidate,0x6965b0,36,shared,src/game/enemies/placement/placement.c,False,False,True
 game,func_006965E0,0x6965e0,36,version,src/game/enemies/placement/placement_frame_f2.c,False,False,True
 game,Placement_CreateRoomEnemies,0x696610,3052,version,src/game/enemies/placement/placement_create_f2.c,False,False,True
@@ -10121,7 +10121,7 @@ game,Npc67_UpdateNormal,0x6b45b0,124,version,src/game/other_characters/commands/
 game,Npc67_RunRoomScript,0x6b4630,268,version,src/game/other_characters/commands/npc_models_0x65_0x67_f2.c,False,False,True
 game,Npc67_AdvancePhase,0x6b4740,28,shared,src/game/other_characters/commands/npc_model_0x67_phase.c,False,False,True
 game,Npc67_WaitForEventFlag,0x6b4760,160,version,src/game/other_characters/commands/npc_models_0x65_0x67_f2.c,False,False,True
-game,Npc67_WalkToSpot,0x6b4800,280,draft,src/game/other_characters/commands/npc_model_0x67_walk_f2.c,False,True,True
+game,Npc67_WalkToSpot,0x6b4800,280,shared,src/game/other_characters/commands/npc_model_0x67_phase.c,False,False,True
 game,Npc67_FinishRoomScript,0x6b4920,68,shared,src/game/other_characters/commands/npc_models_0x65_0x67.c,False,False,True
 game,Npc67_SaveToRecord,0x6b4970,80,shared,src/game/other_characters/commands/npc_models_0x65_0x67.c,False,False,True
 game,prepare_message_demo_stream_f2,0x6b49c0,148,version,src/menus/inventory_map_and_files/files_and_map_f2.c,False,False,True

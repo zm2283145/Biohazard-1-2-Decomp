@@ -159,7 +159,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `Char_FindAimTarget`.
+| Function | What it does |
+|---|---|
+| `Char_FindAimTarget` | Aims at the nearest enemy o can see within range, ahead of it and at about its height, and returns it (0: none) |
 
 ### [scissortail_11.c](scissortail_11.c)
 

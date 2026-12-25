@@ -81,7 +81,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GiantBee_AppearOnWallStep` | Action 5, step 4: stays hidden until its set releases it and the set's wait is over, then appears on the nearest wall and goes to action 1, step 12; with no ... |
 | `GiantBee_StartApproach` | Starts the way to its target: action 1, step 3 from a wall, otherwise step 2; idles instead when the target holds too little of its interest |
 | `GiantBee_PickAttackOrMove` | Chooses what to do once its target is in reach: keep moving, or attack in one of two ways; keeps moving when the target holds too little of its interest |
-| `GiantBee_ReadStepOnly` | Does nothing: all that is left of it is a read of the bee's step |
 | `GiantBee_StartHitReaction` | Starts action 3 at the step for a hit it survives, by what the bee clings to and, on the floor or in the air, by how hard the hit was |
 
 ### [giant_bee_f2.c](giant_bee_f2.c)
@@ -108,6 +107,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `GiantBee_PlayMotion` | Starts a motion, blending into it over 10 frames (no blend in action 0, and none in action 1 after some motions or into one motion); a motion that is already ... |
+| `GiantBee_ReadStepOnly` | Does nothing: all that is left of it is a read of the bee's step |
+| `GiantBee_SetStepTimers` | Sets the wait (timer1) and the heading to keep that each step of action 1 starts with |
 | `GiantBee_StartAction` | Starts the given action at the given step and sets that step's timers |
 | `GiantBee_TurnTowardTarget` | Turns the bee toward the point its type stays near (type 1) or toward its target |
 | `GiantBee_TurnBy` | Turns the bee by the given angle, at most 18 degrees at a time; an angle of 5 degrees or less is left alone |
@@ -115,8 +116,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GiantBee_ChooseAttack` | Picks its next action toward its target, the way its type does |
 | `GiantBee_FlyOn` | Flies on: hovers near its point when its type is 1, otherwise chases (action 1, step 4) |
 | `GiantBee_PickAttackNearPoint` | Chooses the next action of the bee type that stays near one point: attacks a target in reach in one of two ways (not a player in a state it leaves alone), ... |
-
-Drafts that do not match the game yet: `GiantBee_SetStepTimers`.
 
 ### [giant_bee_dart_and_swoop_f1.c](giant_bee_dart_and_swoop_f1.c)
 

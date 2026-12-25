@@ -55,13 +55,21 @@ void GiantBee_PlayMotion(Thing *t, s32 motion, f32 start) {
     }
 }
 
-void GiantBee_ReadStepOnly(Thing *t);
 s16 Enemy_RandomWaitFrames(void);
+
+#ifndef VERSION_F2
+/* Does nothing: all that is left of it is a read of the bee's step.
+   match: being static and above GiantBee_SetStepTimers keeps the caller's values out of v0.
+   File 1 only. */
+static void GiantBee_ReadStepOnly(Thing *t) {
+    if (t->target != NULL && t->act[0] == 1) {
+        (void)*(volatile u8 *)&t->act[2];
+    }
+}
 
 /* Sets the wait (timer1) and the heading to keep that each step of action 1 starts with. File 2's twin is in
    giant_bee_move_f2.c.
-   Both games. */
-#ifdef NON_MATCHING /* the same 174 instructions; the action and the constants are in other registers */
+   File 1 only. */
 void GiantBee_SetStepTimers(Thing *t) {
     t->timer1 = 0;
     *(s16 *)t->unkC = 0;

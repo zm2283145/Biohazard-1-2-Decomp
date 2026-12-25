@@ -2537,7 +2537,7 @@ game	0062CDA0	16	Player_PutAwayHandItem	C
 game	0062CDE0	74	apply_item_use_result	C	581A00 5C13D0 5C1240 5C15E0
 game	0062CF10	236	func_0062CF10	C	634260 6801A0 5AC8D0 55E400 682090 5521B0
 game	0062D2C0	58	Char_UpdateHeldItem	C	62CDE0 62CF10 582220
-game	0062D3B0	188	Char_FindAimTarget	left	
+game	0062D3B0	188	Char_FindAimTarget	C	
 game	0062D6A0	23	Char_PickAimTarget	C	62D3B0
 game	0062D700	209	Char_FindThingInView	left	
 game	0062DA50	35	Char_IsInFrontOf	C	
@@ -3711,7 +3711,7 @@ game	006880C0	62	Enemy_SaveRoomToSets	C
 game	006881C0	115	Enemy_AllocModelNode	C	687F20 543800
 game	00688390	57	Enemy_LoadAssets	C	
 game	00688480	110	ScriptedEnemy_Update	C	64A420 62CA30 62CB30
-game	00688640	369	load_scenario_emd_records_and_expand_selected_spawn_group_candidate	left	688C10 64F690 689DF0
+game	00688640	369	load_scenario_emd_records_and_expand_selected_spawn_group_candidate	C	688C10 64F690 689DF0
 game	00688C10	9	test_current_session_mode_equals_one_candidate	C	
 game	00688C40	617	Placement_CreateRoomEnemies	C	687F20 689980 6895F0 688390 578850
 game	006895F0	107	Enemy_LoadTargetPriorities	C	
@@ -3927,7 +3927,7 @@ game	00697650	94	GiantBee_PickAttackOrMove	C	575E40 6979D0
 game	006977D0	85	GiantBee_PickAttackNearPoint	C	604000 697930 575E40 6979D0
 game	00697930	28	GiantBee_StartAction	C	6979D0
 game	006979A0	10	GiantBee_ReadStepOnly	C	
-game	006979D0	174	GiantBee_SetStepTimers	left	603480 6979A0
+game	006979D0	174	GiantBee_SetStepTimers	C	603480 6979A0
 game	00697C90	132	GiantBee_TakeHit	C	605D80 6352F0 60F0C0 635610 697EA0 697F10 5777B0 577CA0
 game	00697EA0	26	GiantBee_ChooseHitStep	C	
 game	00697F10	83	GiantBee_StartHitReaction	C	
@@ -4074,7 +4074,7 @@ game	006A4900	31	Npc67_UpdateNormal	C	5F4080 6A4980 5F41F0 5F4B30 652B50
 game	006A4980	67	Npc67_RunRoomScript	C	6A4AB0 6A4B50 6A4C70
 game	006A4A90	7	Npc67_AdvancePhase	C	
 game	006A4AB0	40	Npc67_WaitForEventFlag	C	6A4A90
-game	006A4B50	70	Npc67_WalkToSpot	left	68AE50 634380 6A4A90
+game	006A4B50	70	Npc67_WalkToSpot	C	68AE50 634380 6A4A90
 game	006A4C70	17	Npc67_FinishRoomScript	C	5403E0 6A4A90 6A4CC0
 game	006A4CC0	20	Npc67_SaveToRecord	C	
 game	006A4D10	30	prepare_message_demo_stream	C	6A4E40

@@ -8260,7 +8260,7 @@ game,Player_PutAwayHandItem,0x62cda0,64,shared,src/game/not_sorted_yet/character
 game,apply_item_use_result,0x62cde0,296,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,func_0062CF10,0x62cf10,944,shared,src/game/enemies/scissortail/scissortail_11.c,False,False,True
 game,Char_UpdateHeldItem,0x62d2c0,232,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
-game,Char_FindAimTarget,0x62d3b0,752,draft,src/game/enemies/scissortail/scissortail_10_f1.c,False,True,True
+game,Char_FindAimTarget,0x62d3b0,752,version,src/game/enemies/scissortail/scissortail_10_f1.c,False,False,True
 game,Char_PickAimTarget,0x62d6a0,92,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
 game,Char_FindThingInView,0x62d700,836,draft,src/game/not_sorted_yet/character_common_work.c,False,True,True
 game,Char_IsInFrontOf,0x62da50,140,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
@@ -9434,7 +9434,7 @@ game,Enemy_SaveRoomToSets,0x6880c0,248,shared,src/game/enemies/placement/placeme
 game,Enemy_AllocModelNode,0x6881c0,460,version,src/game/enemies/placement/actor_alloc_f1.c,False,False,True
 game,Enemy_LoadAssets,0x688390,228,shared,src/game/enemies/placement/placement.c,False,False,True
 game,ScriptedEnemy_Update,0x688480,440,shared,src/game/enemies/placement/cutscene_actor.c,False,False,True
-game,load_scenario_emd_records_and_expand_selected_spawn_group_candidate,0x688640,1476,draft,src/game/enemies/placement/placement_enemy_list.c,False,True,True
+game,load_scenario_emd_records_and_expand_selected_spawn_group_candidate,0x688640,1476,shared,src/game/enemies/placement/placement_enemy_list.c,False,False,True
 game,test_current_session_mode_equals_one_candidate,0x688c10,36,shared,src/game/enemies/placement/placement.c,False,False,True
 game,Placement_CreateRoomEnemies,0x688c40,2468,shared,src/game/enemies/placement/placement.c,False,False,True
 game,Enemy_LoadTargetPriorities,0x6895f0,428,shared,src/game/enemies/placement/placement.c,False,False,True
@@ -9649,8 +9649,8 @@ game,GiantBee_ChooseAttack,0x6975f0,84,shared,src/game/enemies/giant_bee/giant_b
 game,GiantBee_PickAttackOrMove,0x697650,376,version,src/game/enemies/giant_bee/giant_bee_f1.c,False,False,True
 game,GiantBee_PickAttackNearPoint,0x6977d0,340,shared,src/game/enemies/giant_bee/giant_bee_actions.c,False,False,True
 game,GiantBee_StartAction,0x697930,112,shared,src/game/enemies/giant_bee/giant_bee_actions.c,False,False,True
-game,GiantBee_ReadStepOnly,0x6979a0,40,version,src/game/enemies/giant_bee/giant_bee_f1.c,False,False,True
-game,GiantBee_SetStepTimers,0x6979d0,696,draft,src/game/enemies/giant_bee/giant_bee_actions.c,False,True,True
+game,GiantBee_ReadStepOnly,0x6979a0,40,shared,src/game/enemies/giant_bee/giant_bee_actions.c,False,False,True
+game,GiantBee_SetStepTimers,0x6979d0,696,shared,src/game/enemies/giant_bee/giant_bee_actions.c,False,False,True
 game,GiantBee_TakeHit,0x697c90,528,shared,src/game/enemies/giant_bee/wander_in_air.c,False,False,True
 game,GiantBee_ChooseHitStep,0x697ea0,104,shared,src/game/enemies/giant_bee/giant_bee_actions.c,False,False,True
 game,GiantBee_StartHitReaction,0x697f10,332,version,src/game/enemies/giant_bee/giant_bee_f1.c,False,False,True
@@ -9797,7 +9797,7 @@ game,Npc67_UpdateNormal,0x6a4900,124,version,src/game/other_characters/commands/
 game,Npc67_RunRoomScript,0x6a4980,268,version,src/game/other_characters/commands/npc_models_0x65_0x67_f1.c,False,False,True
 game,Npc67_AdvancePhase,0x6a4a90,28,shared,src/game/other_characters/commands/npc_model_0x67_phase.c,False,False,True
 game,Npc67_WaitForEventFlag,0x6a4ab0,160,version,src/game/other_characters/commands/npc_models_0x65_0x67_f1.c,False,False,True
-game,Npc67_WalkToSpot,0x6a4b50,280,draft,src/game/other_characters/commands/npc_model_0x67_walk_f1.c,False,True,True
+game,Npc67_WalkToSpot,0x6a4b50,280,shared,src/game/other_characters/commands/npc_model_0x67_phase.c,False,False,True
 game,Npc67_FinishRoomScript,0x6a4c70,68,shared,src/game/other_characters/commands/npc_models_0x65_0x67.c,False,False,True
 game,Npc67_SaveToRecord,0x6a4cc0,80,shared,src/game/other_characters/commands/npc_models_0x65_0x67.c,False,False,True
 game,prepare_message_demo_stream,0x6a4d10,120,shared,src/menus/in_game/message_demo_streams.c,False,False,True

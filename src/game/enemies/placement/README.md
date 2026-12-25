@@ -80,9 +80,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
+| `load_scenario_emd_records_and_expand_selected_spawn_group_candidate` | Loads the scenario's list of enemies from the disc (e%03d.emd, or sgl_e%03d.emd offline) and copies the enemies of this difficulty and game variant into the ... |
 | `Enemy_FindRouteIndex` | Stores the position of the enemy's room in its route list, or -1 when it has no route |
-
-Drafts that do not match the game yet: `load_scenario_emd_records_and_expand_selected_spawn_group_candidate`.
 
 ### [placement_frame_f2.c](placement_frame_f2.c)
 

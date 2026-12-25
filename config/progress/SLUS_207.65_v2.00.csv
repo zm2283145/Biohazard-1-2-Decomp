@@ -3926,8 +3926,8 @@ address,size,name,source
 0x6c9bf0,376,GiantBee_PickAttackOrMove,src/game/enemies/giant_bee/giant_bee_f1.c
 0x6c9d70,340,GiantBee_PickAttackNearPoint,src/game/enemies/giant_bee/giant_bee_actions.c
 0x6c9ed0,112,GiantBee_StartAction,src/game/enemies/giant_bee/giant_bee_actions.c
-0x6c9f40,40,GiantBee_ReadStepOnly,src/game/enemies/giant_bee/giant_bee_f1.c
-0x6c9f70,704,,
+0x6c9f40,40,GiantBee_ReadStepOnly,src/game/enemies/giant_bee/giant_bee_actions.c
+0x6c9f70,696,GiantBee_SetStepTimers,src/game/enemies/giant_bee/giant_bee_actions.c
 0x6ca230,544,,
 0x6ca450,104,GiantBee_ChooseHitStep,src/game/enemies/giant_bee/giant_bee_actions.c
 0x6ca4c0,332,GiantBee_StartHitReaction,src/game/enemies/giant_bee/giant_bee_f1.c
@@ -4074,7 +4074,7 @@ address,size,name,source
 0x6d7060,268,Npc67_RunRoomScript,src/game/other_characters/commands/npc_models_0x65_0x67_f1.c
 0x6d7170,28,Npc67_AdvancePhase,src/game/other_characters/commands/npc_model_0x67_phase.c
 0x6d7190,160,Npc67_WaitForEventFlag,src/game/other_characters/commands/npc_models_0x65_0x67_f1.c
-0x6d7230,288,,
+0x6d7230,280,Npc67_WalkToSpot,src/game/other_characters/commands/npc_model_0x67_phase.c
 0x6d7350,68,Npc67_FinishRoomScript,src/game/other_characters/commands/npc_models_0x65_0x67.c
 0x6d73a0,80,Npc67_SaveToRecord,src/game/other_characters/commands/npc_models_0x65_0x67.c
 0x6d73f0,120,prepare_message_demo_stream,src/menus/in_game/message_demo_streams.c

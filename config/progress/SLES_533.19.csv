@@ -4702,7 +4702,7 @@ address,size,name,source
 0x750ab0,268,Npc67_RunRoomScript,src/game/other_characters/commands/npc_models_0x65_0x67_f2.c
 0x750bc0,28,Npc67_AdvancePhase,src/game/other_characters/commands/npc_model_0x67_phase.c
 0x750be0,160,Npc67_WaitForEventFlag,src/game/other_characters/commands/npc_models_0x65_0x67_f2.c
-0x750c80,288,,
+0x750c80,280,Npc67_WalkToSpot,src/game/other_characters/commands/npc_model_0x67_phase.c
 0x750da0,68,Npc67_FinishRoomScript,src/game/other_characters/commands/npc_models_0x65_0x67.c
 0x750df0,80,Npc67_SaveToRecord,src/game/other_characters/commands/npc_models_0x65_0x67.c
 0x750e40,160,,
