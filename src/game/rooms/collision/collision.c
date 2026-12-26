@@ -187,16 +187,21 @@ s32 Coll_IsPointInTriangle(CollTri *t, const f32 *p) {
    flags (high half) meet want's, it isn't one of skip's kinds or flags nor switched off
    (gCollGrids.unk40[0]), and a kind-1 (door) triangle's switch is shut (with open: or opening).
    Both games. */
-#ifdef NON_MATCHING   /* not matching: registers, the 0xFFFF compare's constant */
+#ifdef NON_MATCHING   /* not matching: 4 words in Loop 2 ($v1 and $a0 swapped between info & 0xFF and 1) */
 s32 filter_collision_record_by_type_masks(CollTri *t, u32 want, u32 skip, s32 open) {
     s32 ok = 0;
     s32 i;
     u32 k;
+    u32 mask;
     s32 j;
     u32 info;
     u32 hi;
 
+#ifdef VERSION_F2
+    if ((u16)want != 0xFFFF) {
+#else
     if ((u8)want != 0xFFFF) {
+#endif
         for (i = 0; i < 16; i++) {
             if (((u16)want & (1 << i)) && *(u8 *)&t->info == i) {
                 ok = 1;
@@ -212,8 +217,8 @@ s32 filter_collision_record_by_type_masks(CollTri *t, u32 want, u32 skip, s32 op
         return 0;
     }
     if ((u8)skip != 0xFFFF) {
-        for (j = 0; j < 16; j++) {
-            if (((u16)skip & (1 << j)) && (info & 0xFF) == j) {
+        for (j = 0, mask = skip & 0xFFFF; j < 16; j++) {
+            if ((mask & (1 << j)) && (info & 0xFF) == j) {
                 return 0;
             }
         }

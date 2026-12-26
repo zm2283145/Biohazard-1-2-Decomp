@@ -317,8 +317,6 @@ Drafts that do not match the game yet: `RoomCamera_UpdateOverride`.
 | `refresh_actor_control_and_snapshot_current_substate_candidate` | Starts the timer of an enemy's reaction: online, when another player runs the enemy, its enemy set's timer restarts by difficulty (plus 2 up to 255); otherwise ... |
 | `refresh_actor_control_and_store_explicit_substate_candidate` | The same as the function before it, but keeps the given step instead of the current one |
 
-Drafts that do not match the game yet: `Enemy_RunKnockbacks`.
-
 ### [func_005E30B0_f1.c](func_005E30B0_f1.c)
 
 **File 1 only.**

@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | game > not sorted yet > enemy_messages_knockback_and_motions.c */
 /* Telling other players about an enemy, enemy knockbacks and starting an enemy's motion. A catch-all file whose
  * subjects are not split yet.
@@ -189,71 +190,85 @@ void build_direction_pair_quaternion_from_normalized_sum_candidate(const f32 *a,
     q[2] = v[2];
     q[3] = flvecInnerProduct(a, axis);
 }
-/* Runs an enemy's two knockbacks (a push that fades out), with their strengths in defs. A draft.
-   Both games. */
-#ifdef NON_MATCHING   /* structure right; register use and a kept &state */
+/* Runs an enemy's two knockbacks (a push that fades out), with their strengths in defs. Both games. */
+typedef struct {
+    s16 vx;
+    s16 vz;
+    u8 unk4[4];
+    s16 dx;
+    s16 dz;
+    u8 unkC[4];
+    u8 state;
+    u8 arg;
+    u8 timer;
+    u8 pad13;
+} KnockView;
+
+#pragma push
+#pragma optimization_level 4 /* match: -O4 keeps i * 20 in $s0, &ks[i] in $s1, and i in $s2 across both games */
 void Enemy_RunKnockbacks(Thing *t, KnockDef *defs, Knock *ks) {
     f32 m[16];
     f32 v[3];
     f32 ax;
+    f32 az;
     u8 i;
-    Knock *k;
-    KnockDef *d;
+    s32 idx;
+    s16 step;
 
-    for (i = 0; i < 2; i++) {
-        k = &ks[i];
-        switch (k->state) {
+    for (i = 0; (idx = i) < 2; i++) {
+        switch (ks[i].state) {
         case 1:
-            if (--k->timer <= 0) {
-                k->state++;
+            if (--ks[i].timer <= 0) {
+                ks[i].state++;
             }
             break;
         case 2:
-            k->state++;
+            ks[i].state++;
             flmatInvert(m, t->mtx);
-            flvecApplyMat33(v, (f32 *)((u8 *)t + 0x12C), m);
+            flvecApplyMat33(v, t->hitDir, m);
             ax = flAbs(v[0]);
-            d = &defs[i];
-            k->vx = d->x;
-            k->vz = d->z;
-            if (!(ax <= flAbs(v[2]))) {
-                k->vx = v[0] * k->vx;
-                k->vz = v[2] * k->vz;
+            az = flAbs(v[2]);
+            ks[i].vx = defs[idx].x;
+            ks[i].vz = defs[idx].z;
+            if (!(ax <= az)) {
+                ks[i].vx = v[0] * ks[i].vx;
+                ks[i].vz = v[2] * ks[i].vz;
             } else {
-                k->vz = v[0] * k->vz;
-                k->vx = v[2] * k->vx;
+                ks[i].vz = v[0] * ks[i].vz;
+                ks[i].vx = v[2] * ks[i].vx;
             }
-            k->dx = -(k->vx / d->frames);
-            k->dz = -(k->vz / d->frames);
-            k->dx /= (s16)gFrameStep;
-            k->dz /= (s16)gFrameStep;
+            ks[i].dx = -(ks[i].vx / defs[idx].frames);
+            ks[i].dz = -(ks[i].vz / defs[idx].frames);
+            step = gFrameStep;
+            ks[i].dx /= step;
+            ks[i].dz /= step;
             break;
         case 3:
-            if (k->vx != 0) {
-                k->vx += k->dx;
-                if (k->dx > 0) {
-                    if (k->vx > 0) {
-                        k->vx = 0;
+            if (ks[i].vx != 0) {
+                ks[i].vx += ks[i].dx;
+                if (ks[i].dx > 0) {
+                    if (ks[i].vx > 0) {
+                        ks[i].vx = 0;
                     }
-                } else if (k->dx < 0) {
-                    if (k->vx < 0) {
-                        k->vx = 0;
-                    }
-                }
-            }
-            if (k->vz != 0) {
-                k->vz += ks[i].dz;
-                if (ks[i].dz > 0) {
-                    if (k->vz > 0) {
-                        k->vz = 0;
-                    }
-                } else if (ks[i].dz < 0) {
-                    if (k->vz < 0) {
-                        k->vz = 0;
+                } else if (ks[i].dx < 0) {
+                    if (ks[i].vx < 0) {
+                        ks[i].vx = 0;
                     }
                 }
             }
-            if (k->vx == 0 && k->vz == 0) {
+            if (ks[i].vz != 0) {
+                ks[i].vz += ((KnockView *)ks)[i].dz;
+                if (((KnockView *)ks)[i].dz > 0) {
+                    if (ks[i].vz > 0) {
+                        ks[i].vz = 0;
+                    }
+                } else if (((KnockView *)ks)[i].dz < 0) {
+                    if (ks[i].vz < 0) {
+                        ks[i].vz = 0;
+                    }
+                }
+            }
+            if (ks[i].vx == 0 && ks[i].vz == 0) {
                 ks[i].state = 0;
                 return;
             }
@@ -261,10 +276,11 @@ void Enemy_RunKnockbacks(Thing *t, KnockDef *defs, Knock *ks) {
         case 0:
             continue;
         }
-        compose_actor_model_node_basis_from_signed16_angle_triple_candidate(t, ks[i].arg, &ks[i]);
+        compose_actor_model_node_basis_from_signed16_angle_triple_candidate(
+            t, ((KnockView *)ks)[i].arg, (Knock *)&((KnockView *)ks)[i]);
     }
 }
-#endif
+#pragma pop
 
 /* Tells whether the character that an enemy has touched still exists (the second one it touched, or the first when
    there is no second).

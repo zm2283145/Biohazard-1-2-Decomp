@@ -627,7 +627,7 @@ game	005774D0	66	write_record_position_flags	C	60E940
 game	005775E0	81	EnemySet_MoveToRoomAndTell	C	60E940 578910
 game	00577730	30	lookup_halfword_from_one_two_matching	C	
 game	005777B0	47	Knockback_StartRandomPair	C	
-game	00577870	212	Enemy_RunKnockbacks	left	55C450
+game	00577870	212	Enemy_RunKnockbacks	C	55C450
 game	00577BC0	53	refresh_actor_control_and_snapshot_current_substate_candidate	C	60DC80 576690
 game	00577CA0	55	refresh_actor_control_and_store_explicit_substate_candidate	C	60DC80 576690
 game	00577D80	31	build_direction_pair_quaternion_from_normalized_sum_candidate	C	

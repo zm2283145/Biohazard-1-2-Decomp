@@ -6350,7 +6350,7 @@ game,write_record_position_flags,0x5774d0,264,shared,src/game/not_sorted_yet/ite
 game,EnemySet_MoveToRoomAndTell,0x5775e0,324,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,lookup_halfword_from_one_two_matching,0x577730,120,shared,src/game/not_sorted_yet/not_sorted_yet_15.c,False,False,True
 game,Knockback_StartRandomPair,0x5777b0,188,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
-game,Enemy_RunKnockbacks,0x577870,848,draft,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,True,True
+game,Enemy_RunKnockbacks,0x577870,848,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,refresh_actor_control_and_snapshot_current_substate_candidate,0x577bc0,212,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,refresh_actor_control_and_store_explicit_substate_candidate,0x577ca0,220,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,build_direction_pair_quaternion_from_normalized_sum_candidate,0x577d80,124,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True

@@ -630,7 +630,7 @@ game	0057BFE0	66	write_record_position_flags	C	6F01D0
 game	0057C0F0	78	EnemySet_MoveToRoomAndTell	C	6F01D0 57D4E0
 game	0057C230	30	lookup_halfword_from_one_two_matching	C	
 game	0057C2B0	47	Knockback_StartRandomPair	C	
-game	0057C370	212	Enemy_RunKnockbacks	left	55EF20
+game	0057C370	212	Enemy_RunKnockbacks	C	55EF20
 game	0057C6C0	55	refresh_actor_control_and_store_explicit_substate_candidate	C	614EE0 57B350
 game	0057C7A0	31	build_direction_pair_quaternion_from_normalized_sum_candidate	C	
 game	0057C820	54	build_up_alignment_quaternion_for_one_or_two_modes_candidate	C	57C7A0
