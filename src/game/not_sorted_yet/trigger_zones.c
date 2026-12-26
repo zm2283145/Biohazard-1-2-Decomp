@@ -745,16 +745,19 @@ void Zone_SetFlagOnEntry(Aot *z_in) {
     }
 }
 
+#ifndef VERSION_F2
 /* A zone of kind 5 that a character steps into: shows its message (picked by a flag, an item or an event, per
    character, or one of a run counted by visits), forces a room camera when the zone names one, and records its
-   value. A draft.
+   value.
    File 1 only. */
-#ifdef NON_MATCHING   /* first draft: the player index's dead else, the count's sign extension, branch layout */
+#pragma push
+#pragma optimization_level 4 /* match: -O4 keeps the zone message branches and max count in the original registers */
 void Zone_ShowMessageOnEntry(ZoneMsg *z) {
     DrawObjFull *o = z->who;
     u16 msg;
     u8 kind;
     s32 p;
+    s32 max;
 
     if (o->type != 0) {
         return;
@@ -764,9 +767,10 @@ void Zone_ShowMessageOnEntry(ZoneMsg *z) {
     }
     kind = gPlayers[gGame.playerNo].character;
     msg = z->msg;
-    p = 0;
     if (is_session_offline() == 1) {
         p = o->kind;
+    } else {
+        p = 0;
     }
     if (z->flag != 0xFFFF) {
         if (z->flag & 0x8000) {
@@ -776,17 +780,18 @@ void Zone_ShowMessageOnEntry(ZoneMsg *z) {
                 Map_ShowLevel(z->flag & 0x3FFF);
             }
         } else if (z->flag & 0x4000) {
-            if (D_0048AEA9[0] >= 8) {
-                return;
+            if (D_0048AEA9[0] < 8) {
+                install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate(
+                    8, 8, D_006D67C0[0], o->kind);
+                gJobs[p][8].args[0] = z->flag & 0x3FFF;
+                gJobs[p][8].args[1] = (s32)z;
             }
-            install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate(8, 8, D_006D67C0[0], o->kind);
-            gJobs[p][8].args[0] = z->flag & 0x3FFF;
-            gJobs[p][8].args[1] = (s32)z;
             return;
         } else if (FlagBank_Test(z->flag) != 0) {
             msg = z->msg2;
         } else {
-            install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate(8, 7, D_006D67BC[0], o->kind);
+            install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate(
+                8, 7, D_006D67BC[0], o->kind);
             gJobs[p][8].args[0] = z->flag;
             gJobs[p][8].args[1] = msg;
             FlagBank_Set(z->flag);
@@ -810,9 +815,10 @@ void Zone_ShowMessageOnEntry(ZoneMsg *z) {
             }
         }
     }
-    if (z->max != 0) {
+    max = z->max;
+    if (max != 0) {
         msg += z->count;
-        if (z->count < z->max) {
+        if (z->count < (s16)max) {
             z->count++;
         } else {
             z->count = z->max;
@@ -830,6 +836,7 @@ void Zone_ShowMessageOnEntry(ZoneMsg *z) {
         z->on = 0;
     }
 }
+#pragma pop
 #endif
 
 

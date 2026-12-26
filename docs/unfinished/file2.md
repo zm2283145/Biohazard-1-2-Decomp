@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-120 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+117 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -53,8 +53,6 @@ Starting a game, changing rooms, event flags, record points, the results.
 | `func_00598D10` | `game` 00598D10 | 147 | [door_zones.c](../../src/game/game_flow/door_zones.c) | Called by Zone\_ContainsCharacter |
 | `func_00598990` | `game` 00598990 | 221 | [door_zones.c](../../src/game/game_flow/door_zones.c) | Calls Zone\_GetCentre, set\_missing\_session\_flag |
 | `func_005C10C0` | `game` 005C10C0 | 258 | [message_data.c](../../src/game/game_flow/messages/message_data.c) | Called by MsgPlay\_End, Msg\_PlayQueued. Calls Effect\_FreeAllInList, Msg\_ClearActors, Npcs\_ReleaseModels |
-| `Msg_ReserveCharacters` | `game` 005C48F0 | 308 | [draft](../../src/game/game_flow/messages/message_actors_f2.c#L174) | Draft (185 against 308 instructions): the original writes the free-character search out four times, where the two helpers here would become inline code, and reserves before configuring in one branch |
-| `func_005BF950` | `game` 005C4160 | 336 | [event_messages.c](../../src/game/game_flow/game_setup/event_messages.c) | Called by Msg\_LoadResources. Calls Msg\_ReserveCharacters, Msg\_ReleasePlayerModels, publish\_actor\_category\_model\_variant\_and\_pose\_dirty\_bytes |
 | `func_005CFFF0` | `game` 005CFFF0 | 427 | [screen_pictures.c](../../src/game/game_flow/room_change/screen_pictures.c) | Called by GameTask\_RunPhase. Calls GamePhase\_Enter, func\_005D06A0 |
 | `func_005D06A0` | `game` 005D06A0 | 485 | [screen_pictures.c](../../src/game/game_flow/room_change/screen_pictures.c) | Called by func\_005CFFF0. Calls GamePhase\_Enter, ErrorPicture\_Load, ErrorPicture\_Draw |
 
@@ -80,7 +78,6 @@ Code whose place nobody has worked out yet.
 | `func_005AF2E0` | `game` 005AF2E0 | 138 | [not_sorted_yet.c](../../src/game/not_sorted_yet/not_sorted_yet.c) | Called by func\_00631EE0, func\_006B3030. Calls Effect\_SpawnStandard, Effect\_SetTint, func\_00544E90 |
 | `func_00548520` | `game` 00547EE0 | 179 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L541) | Spawns the hit effects of a shot fx owned by owner, by the owner's kind (byte 3) and the effect kind: kinds 0 and 2 one effect at pos (or fx's position), kind 3 the same dropped to a floor of kind ... |
 | `func_005B0DC0` | `game` 005B0DC0 | 195 | [not_sorted_yet_2.c](../../src/game/not_sorted_yet/not_sorted_yet_2.c) | Called by Job\_RunSwitchedLamps, func\_005B2C80. Calls Effect\_AllocForId, Effect\_SelectVariant |
-| `RoomCamera_UpdateOverride` | `game` 00594BD0 | 204 | [draft](../../src/game/not_sorted_yet/effects_pools_and_room_camera.c#L678) | Once a frame, runs the room camera's special views: following a character who uses an item (kind 1) or goes through a door (kind 2), a timed forced camera (kinds 3 and 4) and a camera task with four ... |
 | `Enemy_RunKnockbacks` | `game` 0057C370 | 212 | [draft](../../src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c#L195) | Runs an enemy's two knockbacks (a push that fades out), with their strengths in defs |
 | `Char_FindThingInView` | `game` 006328D0 | 216 | [draft](../../src/game/not_sorted_yet/character_common_work.c#L87) | The nth enemy in o's view, nearest first, or NULL. It has to be up and about (0xC94 bit 0 clear), within range, at most 300 above and 100 below, in sight, and within half of fov of o's heading: by ... |
 | `spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate` | `game` 005AF680 | 221 | [char_lerp_breath_nodes.c](../../src/game/not_sorted_yet/char_lerp_breath_nodes.c) | As in the other game: Makes the effect group for a contact kind (below 0x44) at pos, by the resource D\_006D7B30 gives it: none for -1; 0x46 and 0x4B, 0x79 (with resource 0x2A), 0x50 (moving at 2 each ... |

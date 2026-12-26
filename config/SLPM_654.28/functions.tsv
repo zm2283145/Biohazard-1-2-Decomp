@@ -933,7 +933,7 @@ game	0058DD50	65	schedule_actor_transition_messages_by_half_counter_modulo_thirt
 game	0058DE60	338	RoomCam_SetUp	C	58FDB0
 game	0058E3B0	19	RoomCam_PathStep	C	
 game	0058E400	5	reset_camera_notification_duration	C	
-game	0058E420	228	RoomCamera_UpdateOverride	left	543800 58E7B0
+game	0058E420	228	RoomCamera_UpdateOverride	C	543800 58E7B0
 game	0058E7B0	228	RoomCam_Choose	C	58F720 67FEB0 58EC70 58F230 58ED80
 game	0058EB40	12	toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate	C	
 game	0058EB70	19	publish_selected_notification_ID_duration_and_active_record_candidate	C	
@@ -974,7 +974,7 @@ game	00593920	37	set_missing_session_flag	C	5403E0
 game	005939C0	145	Zone_SetFlagOnEntry	C	5403E0 5405F0 540120
 game	00593C10	226	collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate	C	5403E0 5405F0 584090 5C4260 540100 5C14C0 5842A0
 game	00593FA0	14	reset_collision_proxy_type_five_contact_status_fields_candidate	C	
-game	00593FE0	205	Zone_ShowMessageOnEntry	left	540A10 5409E0 588D30 5409B0 540970 5403E0 5405F0 540120 58EB70
+game	00593FE0	205	Zone_ShowMessageOnEntry	C	540A10 5409E0 588D30 5409B0 540970 5403E0 5405F0 540120 58EB70
 game	00594320	294	Zone_StartReactionOnTouch	C	
 game	005947C0	574	Zone_StartInteractionForCharacter	C	588D30 5403E0 5405F0 540CC0
 game	005950C0	19	Zone_SetRoomBitOnEntry	C	6850F0
@@ -1153,7 +1153,7 @@ game	005A42B0	56	Char_MapFrameToMotion	C	5A41B0 5A40D0
 game	005A4390	61	Char_StartOverrideMotion	C	5A4880
 game	005A4490	249	Char_StartMotion	C	5A4390 5A3E60 5A4890
 game	005A4880	3	Char_StartMotionRef	C	5A4890
-game	005A4890	289	Char_ApplyMotionRef	left	5A3D10 5A50F0 5A3FB0 55B6D0
+game	005A4890	289	Char_ApplyMotionRef	C	5A3D10 5A50F0 5A3FB0 55B6D0
 game	005A4D20	84	select_primary_motion_and_secondary_motion_id_then_blend_both_channels_candidate	C	5A4490 5A3E60 5A3D10 5A3FB0 55CB90 55CB30
 game	005A4E70	61	Char_BlendTwoMotions	C	5A4890 5A3D10 5A3FB0 55CB90 55CB30
 game	005A4F70	93	advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate	C	543410 55CE10 55CB30
@@ -1462,13 +1462,13 @@ game	005BF480	16	Msg_TickCue	C
 game	005BF4C0	49	Msg_Queue	C	
 game	005BF590	83	Msg_GetSpeaker	C	
 game	005BF6E0	154	Msg_ShowNext	C	5BF590 6ABBA0 6ABD70
-game	005BF950	336	func_005BF950	left	5C00E0 5BFF40 631740 5BB5A0 5A5FC0 5BFE90 651B20 6881C0 5C06B0
+game	005BF950	336	func_005BF950	C	5C00E0 5BFF40 631740 5BB5A0 5A5FC0 5BFE90 651B20 6881C0 5C06B0
 game	005BFE90	42	MsgSet_LoadMoves	C	
 game	005BFF40	24	Msg_ReleasePlayerModels	C	5BB710
 game	005BFFA0	30	Msg_SetCharacterLists	C	
 game	005C0020	36	Msg_IsCharacterReserved	C	
 game	005C00B0	9	Msg_AddReservedCharacter	C	
-game	005C00E0	308	Msg_ReserveCharacters	left	5BFFA0 5C0650 5C0720 5C00B0 5C0020
+game	005C00E0	308	Msg_ReserveCharacters	C	5BFFA0 5C0650 5C0720 5C00B0 5C0020
 game	005C05B0	38	Msg_ClearActors	C	541010
 game	005C0650	21	Players_FindFreeSlot	C	
 game	005C06B0	27	Msg_ClaimThingSlot	C	

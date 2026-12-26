@@ -965,7 +965,7 @@ address,size,name,source
 0x5dee30,1360,RoomCam_SetUp,src/game/camera/room_cameras.c
 0x5df380,76,RoomCam_PathStep,src/game/camera/room_cameras.c
 0x5df3d0,32,,
-0x5df3f0,816,,
+0x5df3f0,816,RoomCamera_UpdateOverride,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5df720,928,,
 0x5dfac0,48,toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5dfaf0,76,publish_selected_notification_ID_duration_and_active_record_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
@@ -1428,7 +1428,7 @@ address,size,name,source
 0x60f130,132,Msg_SetCharacterLists,src/game/game_flow/messages/message_characters.c
 0x60f1c0,148,Msg_IsCharacterReserved,src/game/game_flow/messages/message_characters.c
 0x60f260,48,Msg_AddReservedCharacter,src/game/game_flow/messages/message_characters.c
-0x60f290,1232,,
+0x60f290,1232,Msg_ReserveCharacters,src/game/game_flow/messages/message_characters.c
 0x60f760,152,Msg_ClearActors,src/game/game_flow/messages/message_load.c
 0x60f800,84,Players_FindFreeSlot,src/game/game_flow/messages/message_characters.c
 0x60f860,108,Msg_ClaimThingSlot,src/game/game_flow/messages/message_load.c

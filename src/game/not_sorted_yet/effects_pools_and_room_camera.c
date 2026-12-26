@@ -126,17 +126,21 @@ typedef struct {
     u16 timer;          /* 0x06: 0xFFFF, 0xFFFE: no count-down */
     u8 unk8[0x24 - 8];
     u8 player;          /* 0x24 */
-    s8 mode;            /* 0x25 */
+    u8 mode;            /* 0x25 */
+#ifndef VERSION_F2
     u8 unk26;
     u8 unk27;           /* 0x27 */
     u8 unk28[4];
     s16 unk2C;          /* 0x2C */
     s16 unk2E;          /* 0x2E */
     f32 unk30;          /* 0x30 */
+#else
+    u8 unk26[0x30 - 0x26];
+#endif
     struct {
         s8 active;      /* 0x00 */
         u8 unk1[0x198 - 1];
-    } entries[1];       /* 0x34 */
+    } entries[1];       /* 0x34 / 0x30 */
 } ItemUse;
 
 /* The camera task that follows a player while it uses an item. */
@@ -166,6 +170,7 @@ extern u8 D_00470090[];
 
 void RoomCamera_RunItemOrDoorView();
 void Task_PlaceDoorLight(void);
+void Task_LightFollowPlayer(void);
 void Task_StepCamHeightCurve(void);
 s32 Room_FindModelIndex(u8 door);
 void *Zone_FindDoor(u8 id);
@@ -672,9 +677,11 @@ void Char_StartPush(DrawObjFull *o, f32 *pos, s32 frames) {
 }
 
 /* Once a frame, runs the room camera's special views: following a character who uses an item (kind 1) or goes
-   through a door (kind 2), a timed forced camera (kinds 3 and 4) and a camera task with four values (kind 5).
+   through a door (kind 2), a timed forced camera (kinds 3 and 4) and, in File 1, a camera task with four values
+   (kind 5).
    Both games. */
-#ifdef NON_MATCHING /* not matching: File 1: 145 instructions differ (original: 228), File 2: 160 instructions differ (original: 204) */
+#pragma push
+#pragma optimization_level 4 /* match: -O4 merges the per-step Camera_SendToRenderer tails */
 void RoomCamera_UpdateOverride(void) {
     ItemUse *f = &gRoomCameras;
     DrawObjFull *p = &gPlayers[gRoomCameras.player];
@@ -685,37 +692,35 @@ void RoomCamera_UpdateOverride(void) {
         switch (f->step) {
         case 0:
             if (p->motionKind != 0xA && p->motionKind != 0x3A) {
-                break;
+                goto choose;
             }
             f->step++;
         case 1:
-            if (p->motionKind != 0xA && p->motionKind != 0x3A) {
-                f->mode = 0;
+            if (p->motionKind == 0xA || p->motionKind == 0x3A) {
+                o = create_callback_task(0, RoomCamera_RunItemOrDoorView);
+                if (o != NULL) {
+                    o[4] = 1;
+                    create_callback_task(0, VER_LABEL(Task_PlaceDoorLight, Task_LightFollowPlayer));
+                    f->unk3 = 0xFF;
+                    f->step++;
+                } else {
+                    f->mode = 0;
+                }
                 break;
             }
-            o = create_callback_task(0, RoomCamera_RunItemOrDoorView);
-            if (o != NULL) {
-                o[4] = 1;
-                create_callback_task(0, Task_PlaceDoorLight);
-                f->unk3 = 0xFF;
-                f->step++;
-            } else {
-                f->mode = 0;
-            }
-            Camera_SendToRenderer();
-            return;
+            f->mode = 0;
+            goto choose;
         case 2:
             if (p->motionKind == 0xA || p->motionKind == 0x3A) {
-                Camera_SendToRenderer();
-                return;
+                break;
             }
             f->mode = 0;
-            break;
+            goto choose;
         default:
-            Camera_SendToRenderer();
-            return;
+            break;
         }
-        break;
+        Camera_SendToRenderer();
+        return;
     case 2:
         switch (f->step) {
         case 0:
@@ -726,30 +731,34 @@ void RoomCamera_UpdateOverride(void) {
                 o = create_callback_task(0, RoomCamera_RunItemOrDoorView);
                 if (o != NULL) {
                     o[4] = 2;
-                    create_callback_task(0, Task_PlaceDoorLight);
+                    create_callback_task(0, VER_LABEL(Task_PlaceDoorLight, Task_LightFollowPlayer));
                     f->unk3 = 0xFF;
                     f->step++;
                 } else {
                     f->mode = 0;
                 }
             }
-            Camera_SendToRenderer();
-            return;
+            break;
         case 2:
             if (p->motionKind == 0xA) {
-                Camera_SendToRenderer();
-                return;
+                break;
             }
             f->mode = 0;
-            break;
+            goto choose;
         default:
-            Camera_SendToRenderer();
-            return;
+            break;
         }
-        break;
+        Camera_SendToRenderer();
+        return;
     case 3:
         if (f->timer != 0) {
+#ifdef VERSION_F2
+            if (f->cur != 0xFF) {
+                f->entries[f->cur].active = 0;
+            }
+#else
             f->entries[f->cur].active = 0;
+#endif
             f->cur = 0xFF;
             f->timer = 0;
             f->mode = 0;
@@ -764,19 +773,30 @@ void RoomCamera_UpdateOverride(void) {
             if (f->timer != 0xFFFF && f->timer != 0xFFFE) {
                 gRoomCameras.timer--;
             }
-            if (f->timer != 0xFFFE && (p->status & 0x20000)) {
+            if (f->timer != 0xFFFE && (p->status & VER(0x20000, 0x4000000))) {
                 f->timer = 0;
             }
             if (f->timer == 0) {
+#ifdef VERSION_F2
+                if (f->cur != 0xFF) {
+                    f->entries[f->cur].active = 0;
+                }
+#else
                 f->entries[f->cur].active = 0;
+#endif
                 f->cur = 0xFF;
                 f->mode = 0;
             }
         } else {
+#ifdef VERSION_F2
+            gRoomCameras.mode = 0;
+#else
             f->mode = 0;
+#endif
             f->unk3 = 0xFF;
         }
         break;
+#ifndef VERSION_F2
     case 5:
         switch (f->step) {
         case 0:
@@ -795,10 +815,12 @@ void RoomCamera_UpdateOverride(void) {
             break;
         }
         break;
+#endif
     }
+choose:
     RoomCam_Choose();
 }
-#endif
+#pragma pop
 
 /* Asks for the room camera's kind 5 view (started on the next frame) with four values.
    File 1 only. */
@@ -1243,6 +1265,7 @@ Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant,
 void Eff_SpawnJitterBurst7B(void *owner, f32 *pos, s32 count, s32 mode);
 s8 Eff_SampleChildTrack(Obj250L *e, ChildPiece89B0 *p, s32 id, s32 arg);
 
+/* Both games. */
 static inline f32 Value89B0(f32 x) {
     return x;
 }

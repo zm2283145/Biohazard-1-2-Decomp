@@ -1443,11 +1443,11 @@ address,size,name,source
 0x628e30,1360,,
 0x629380,76,RoomCam_PathStep,src/game/camera/room_cameras.c
 0x6293d0,32,,
-0x6293f0,816,,
+0x6293f0,816,RoomCamera_UpdateOverride,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x629720,928,,
 0x629ac0,48,toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x629af0,76,publish_selected_notification_ID_duration_and_active_record_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
-0x629b40,112,,
+0x629b40,104,RoomCamera_ReleaseForced,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x629bb0,128,,
 0x629c30,260,RoomCam_SetFixed,src/game/camera/room_cameras.c
 0x629d40,1184,,
@@ -1906,7 +1906,7 @@ address,size,name,source
 0x6592a0,132,Msg_SetCharacterLists,src/game/game_flow/messages/message_characters.c
 0x659330,148,Msg_IsCharacterReserved,src/game/game_flow/messages/message_characters.c
 0x6593d0,48,Msg_AddReservedCharacter,src/game/game_flow/messages/message_characters.c
-0x659400,1232,,
+0x659400,1232,Msg_ReserveCharacters,src/game/game_flow/messages/message_characters.c
 0x6598d0,152,Msg_ClearActors,src/game/game_flow/messages/message_load.c
 0x659970,84,Players_FindFreeSlot,src/game/game_flow/messages/message_characters.c
 0x6599d0,108,Msg_ClaimThingSlot,src/game/game_flow/messages/message_load.c

@@ -16,8 +16,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Msg_ApplyActorCommand` | Applies one cutscene command to an actor: 0 places and turns it, 1 sets its animation and size, 2 its aim, 3 binds a face motion by file name, 4 whether it ... |
 
-Drafts that do not match the game yet: `ReserveListedCharacter`, `ReserveFirstFreeCharacter`, `Msg_ReserveCharacters`.
-
 ### [message_actors_f2.c](message_actors_f2.c)
 
 **File 2 only.**
@@ -26,8 +24,6 @@ Drafts that do not match the game yet: `ReserveListedCharacter`, `ReserveFirstFr
 |---|---|
 | `Msg_ApplyActorCommand` | Applies one cutscene command to an actor: 0 places and turns it, 1 sets its animation and size, 2 its aim, 3 binds a face motion by file name, 4 whether it ... |
 | `Msg_LoadAckFlags` | Online, looks up the name made from the bytes at 0x361810 and 0x361811 in the group the byte at 0x36180F names, and keeps that entry's D_00755BA0 value in ... |
-
-Drafts that do not match the game yet: `ReserveListedCharacter`, `ReserveFirstFreeCharacter`, `Msg_ReserveCharacters`.
 
 ### [message_attach_f1.c](message_attach_f1.c)
 
@@ -41,10 +37,11 @@ Drafts that do not match the game yet: `ReserveListedCharacter`, `ReserveFirstFr
 
 | Function | What it does |
 |---|---|
-| `Players_FindFreeSlot` | Returns the first of the 8 pool players that is not active, and sets its kind to its number |
-| `Msg_AddReservedCharacter` | Adds a character id to the list D_0070E4F0, without checking its size |
-| `Msg_IsCharacterReserved` | Returns 1 for 0xFF or an id that is in either of the two character lists |
 | `Msg_SetCharacterLists` | Empties both character lists (filling them with 0x88), then copies n ids into the second |
+| `Msg_IsCharacterReserved` | Returns 1 for 0xFF or an id that is in either of the two character lists |
+| `Msg_AddReservedCharacter` | Adds a character id to the list D_0070E4F0, without checking its size |
+| `Msg_ReserveCharacters` | When a message starts: reserves and sets up the characters its entries ask for (by id, or from the listed players) and records which ids are taken |
+| `Players_FindFreeSlot` | Returns the first of the 8 pool players that is not active, and sets its kind to its number |
 | `Msg_TestLocalAck` | Returns bit 0 of byte 0x3E of the game state |
 
 ### [message_data.c](message_data.c)

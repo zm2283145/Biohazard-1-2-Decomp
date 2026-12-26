@@ -934,7 +934,7 @@ address,size,name,source
 0x57a460,1352,RoomCam_SetUp,src/game/camera/room_cameras.c
 0x57a9b0,76,RoomCam_PathStep,src/game/camera/room_cameras.c
 0x57aa00,20,reset_camera_notification_duration,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
-0x57aa20,912,,
+0x57aa20,912,RoomCamera_UpdateOverride,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x57adb0,912,,
 0x57b140,48,toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x57b170,76,publish_selected_notification_ID_duration_and_active_record_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
@@ -975,7 +975,7 @@ address,size,name,source
 0x580060,580,Zone_SetFlagOnEntry,src/game/not_sorted_yet/trigger_zones.c
 0x5802b0,904,collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,src/game/not_sorted_yet/trigger_zone_item_checks.c
 0x580640,56,reset_collision_proxy_type_five_contact_status_fields_candidate,src/game/not_sorted_yet/trigger_zones.c
-0x580680,832,,
+0x580680,820,Zone_ShowMessageOnEntry,src/game/not_sorted_yet/trigger_zones.c
 0x5809c0,1184,,
 0x580e60,2296,Zone_StartInteractionForCharacter,src/game/scripts/start_zone_interaction.c
 0x581760,76,Zone_SetRoomBitOnEntry,src/game/not_sorted_yet/effects_pools_and_room_camera.c
@@ -1469,7 +1469,7 @@ address,size,name,source
 0x5ace30,132,Msg_SetCharacterLists,src/game/game_flow/messages/message_characters.c
 0x5acec0,148,Msg_IsCharacterReserved,src/game/game_flow/messages/message_characters.c
 0x5acf60,48,Msg_AddReservedCharacter,src/game/game_flow/messages/message_characters.c
-0x5acf90,1232,,
+0x5acf90,1232,Msg_ReserveCharacters,src/game/game_flow/messages/message_characters.c
 0x5ad460,160,,
 0x5ad500,84,Players_FindFreeSlot,src/game/game_flow/messages/message_characters.c
 0x5ad560,108,Msg_ClaimThingSlot,src/game/game_flow/messages/message_load.c

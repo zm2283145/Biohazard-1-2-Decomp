@@ -233,8 +233,6 @@ Drafts that do not match the game yet: `Char_FindThingInView`.
 | `Value89B0` |  |
 | `Effect_UpdateRoomMotionTrack` | Advances a falling effect along its rotated local velocity until it reaches the room floor (or its owner's landing height for colour 0x13), spawning impact ... |
 
-Drafts that do not match the game yet: `RoomCamera_UpdateOverride`.
-
 ### [effects_pools_and_room_camera_port_f2.c](effects_pools_and_room_camera_port_f2.c)
 
 **File 2 only.**
@@ -501,14 +499,13 @@ Drafts that do not match the game yet: `Map_AddTileSprite`, `func_00548520`.
 | `Char_MapFrameToMotion` | Where a motion track is in motion id, mapped from the frames of the motion it is playing onto the frames of motion id (from its loop frame to its end frame) |
 | `Char_StartMotion` | Starts motion id on a character from the start frame a, blending over b frames; some weapon, condition and character cases start a different motion first |
 | `Char_StartMotionRef` | Starts motion reference m on a character and records its id (the reference's last number) as the character's current motion |
+| `Char_ApplyMotionRef` |  |
 | `Char_TakeStepMove` | Takes the root bone's forward move out of the step motions into the character's own step distance (0 to 10), for motion 0x67 while it runs; other characters ... |
 | `Char_ClearRequestsAndPushWalls` | Clears the queue of character requests and the push walls |
 | `CharRequest_ClearQueue` | Clears the queue of character requests |
 | `Effect_Spawn54AtOffset` | Makes effect 84 at an offset on a matrix (at its origin when the offset is NULL) |
 | `Enemy_SpawnEffect80OnBody` | Every fifth or sixth call, makes effect 128 within 25 units of a randomly picked one of ten parts of an enemy's model |
 | `test_actor_below_surface_type81_query` | Tells whether the floor found 200 units above a character is of kind 0x81 and the character is at or below its height |
-
-Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 
 ### [motions_shots_and_room_part_tasks_port_f2.c](motions_shots_and_room_part_tasks_port_f2.c)
 
@@ -1577,7 +1574,7 @@ Drafts that do not match the game yet: `Job_RunDialPuzzle`.
 | `Zone_CreateKind86` | Makes a zone of kind 0x86 from a copy of a footprint and two heights; NULL when no zone is free |
 | `Zone_StartReactionOnTouch` | Decides how a player or enemy that touches a room object's zone (kinds 2, 4, 5 and 6; kind 3 does nothing) reacts: ladder or door route when motionKind is ... |
 
-Drafts that do not match the game yet: `Zone_LoadRoomZones`, `Zone_ShowMessageOnEntry`.
+Drafts that do not match the game yet: `Zone_LoadRoomZones`.
 
 ### [variant_e_motion_chain.c](variant_e_motion_chain.c)
 

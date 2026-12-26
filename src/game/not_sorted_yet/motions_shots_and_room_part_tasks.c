@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | game > not sorted yet > motions_shots_and_room_part_tasks.c */
 /* How characters start and read motions, shots, and the tasks that move room parts. A catch-all file whose subjects
  * are not split yet.
@@ -128,7 +129,7 @@ extern WeaponSound D_006E5946[];
 s32 Char_StartOverrideMotion(DrawObjFull *o);
 void Char_ApplyMotionRef(DrawObjFull *o, MotRef *m, f32 a, f32 b);
 void Char_OrMotionTrackEvents(DrawObjFull *o, s32 a);
-s32 configure_actor_animation_track_candidate(DrawObjFull *o, void *ms, s32 motion, u16 layer, f32 start, f32 blend);
+s32 configure_actor_animation_track_candidate(DrawObjFull *o, void *ms, s32 motion, f32 start, f32 blend, s32 layer);
 DrawObjFull *Char_Get(u8 a, u8 b);
 void Char_CopyMotionTrackBones(DrawObjFull *o, u16 layer);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(DrawObjFull *o, u8 a, s32 b);
@@ -1514,24 +1515,63 @@ void Char_StartMotionRef(DrawObjFull *o, MotRef *m, f32 a, f32 b) {
     APPLY_MOTION(o, m, a, b);
 }
 
-/* Starts motion reference m on a character: sets its move per frame and the motions of its tracks. A draft: 180 of
-   the original's 289 instructions differ.
+#ifndef VERSION_F2
+typedef struct {
+    f32 frame;
+    f32 end;
+    f32 begin;
+    u8 unkC;
+    s8 flags;
+    u16 motion;
+    u8 unk10[0x20 - 0x10];
+} ApplyTrackView;
+
+typedef struct {
+    u8 pad0[2];
+    u8 type;
+    u8 kind;
+    u8 unk4[0x34 - 4];
+    void *model;
+    u8 pad38[0x1A8 - 0x38];
+    s32 unk1A8;
+    f32 unk1AC[4];
+    u8 pad1BC[0x1E4 - 0x1BC];
+    ApplyTrackView tracks[5];
+    u8 pad284[0xB98 - 0x284];
+    u8 character;
+    u8 motionGroup;
+    u8 padB9A[0xBA4 - 0xB9A];
+    u32 flags;
+    u8 padBA8[0xCB2 - 0xBA8];
+    u8 unkCB2;
+    u8 padCB3[0xCB8 - 0xCB3];
+    MotMove *unkCB8;
+    u8 padCBC[0xCC8 - 0xCBC];
+    f32 unkCC8[3];
+    u8 padCD4[0xCE2 - 0xCD4];
+    u8 motionPassed;
+    u8 motionMark;
+} ApplyMotView;
+
+/* Starts motion reference m on a character: sets its move per frame and the motions of its tracks.
    File 1 only. */
-#ifdef NON_MATCHING /* first draft; 180 instructions differ (original: 289) */
-void Char_ApplyMotionRef(DrawObjFull *o, MotRef *m, f32 a, f32 b) {
+#pragma push
+#pragma optimization_level 4 /* match: -O4,s hoists info.frame0/frame1 addresses into $s1/$s2 before the loop */
+#pragma optimize_for_size on
+void Char_ApplyMotionRef(DrawObjFull *obj, MotRef *m, f32 a, f32 b) {
+    ApplyMotView *o = (ApplyMotView *)obj;
     MotInfo info;
     s32 *t30;
     MotMove **t50;
-    MotMove *mv;
     void *set;
     u32 i;
     s8 *p;
 
-    Char_UnpackMotionRef(o, &info, m);
+    Char_UnpackMotionRef(obj, &info, m);
     switch (o->type) {
     case 0:
-        t50 = D_006E7C50[o->character];
         t30 = D_006E7C30[o->character];
+        t50 = D_006E7C50[o->character];
         break;
     case 1:
         t30 = D_006E7C30[o->unk4[0]];
@@ -1539,21 +1579,20 @@ void Char_ApplyMotionRef(DrawObjFull *o, MotRef *m, f32 a, f32 b) {
         break;
     }
     o->unk1A8 = (s32)&t30[info.unk3];
-    FIELD(o, MotMove *, 0xCB8) = t50[info.unk4];
-    mv = FIELD(o, MotMove *, 0xCB8);
-    FIELD(o, f32, 0xCC8) = mv->v[0] - o->unk1AC[0];
-    FIELD(o, f32, 0xCCC) = FIELD(o, MotMove *, 0xCB8)->v[1] - o->unk1AC[1];
-    FIELD(o, f32, 0xCD0) = FIELD(o, MotMove *, 0xCB8)->v[2] - o->unk1B4[0];
-    FIELD(o, u8, 0xCB2) = t50[info.unk4]->frames;
-    if (FIELD(o, u8, 0xCB2) != 0) {
-        FIELD(o, f32, 0xCC8) /= (u32)FIELD(o, u8, 0xCB2);
-        FIELD(o, f32, 0xCCC) /= (u32)FIELD(o, u8, 0xCB2);
-        FIELD(o, f32, 0xCD0) /= (u32)FIELD(o, u8, 0xCB2);
+    o->unkCB8 = t50[info.unk4];
+    o->unkCC8[0] = o->unkCB8->v[0] - o->unk1AC[0];
+    FIELD(o, f32, 0xCCC) = o->unkCB8->v[1] - o->unk1AC[1];
+    FIELD(o, f32, 0xCD0) = o->unkCB8->v[2] - o->unk1AC[2];
+    o->unkCB2 = t50[info.unk4]->frames;
+    if (o->unkCB2 != 0) {
+        o->unkCC8[0] /= (u32)o->unkCB2;
+        FIELD(o, f32, 0xCCC) /= (u32)o->unkCB2;
+        FIELD(o, f32, 0xCD0) /= (u32)o->unkCB2;
     } else {
-        *(Vec4 *)o->unk1AC = *(Vec4 *)FIELD(o, MotMove *, 0xCB8)->v;
+        *(Vec4 *)o->unk1AC = *(Vec4 *)o->unkCB8->v;
     }
     for (i = 0; i < 2; i++) {
-        p = &FIELD(o, s8, 0x1F1 + i * 0x20);
+        p = &o->tracks[i].flags;
         if (*p & 0x80) {
             *p &= 0x7F;
         } else {
@@ -1575,9 +1614,9 @@ void Char_ApplyMotionRef(DrawObjFull *o, MotRef *m, f32 a, f32 b) {
         }
     }
     if (info.unk2 != 0) {
-        Char_OrMotionTrackEvents(o, info.unk2);
+        Char_OrMotionTrackEvents(obj, info.unk2);
     }
-    set = Char_GetMotionSet(o, info.set);
+    set = Char_GetMotionSet(obj, info.set);
     if (set == NULL) {
         return;
     }
@@ -1588,25 +1627,27 @@ void Char_ApplyMotionRef(DrawObjFull *o, MotRef *m, f32 a, f32 b) {
         o->flags &= ~2;
         b = 0.0f;
     }
-    configure_actor_animation_track_candidate(o, set, info.frame1, 1, info.frame1 != 0 ? a : o->motionTracks[1].frame,
-                                              b);
-    configure_actor_animation_track_candidate(o, set, info.frame0, 0, info.frame0 != 0 ? a : o->unk1E4, b);
-    o->motionTracks[1].motion = info.frame1;
-    o->motionTracks[0].motion = info.frame0;
+    configure_actor_animation_track_candidate(
+        obj, set, info.frame1, info.frame1 != 0 ? a : o->tracks[1].frame, b, 1);
+    configure_actor_animation_track_candidate(
+        obj, set, info.frame0, info.frame0 != 0 ? a : o->tracks[0].frame, b, 0);
+    o->tracks[1].motion = info.frame1;
+    o->tracks[0].motion = info.frame0;
     find_and_clear_animation_track_links(FIELD(o->model, void *, 0x820), 2);
     find_and_clear_animation_track_links(FIELD(o->model, void *, 0x820), 3);
     find_and_clear_animation_track_links(FIELD(o->model, void *, 0x820), 4);
-    memset(&FIELD(o, u8, 0x224), 0, 0x20);
-    memset(&FIELD(o, u8, 0x244), 0, 0x20);
-    memset(&FIELD(o, u8, 0x264), 0, 0x20);
-    configure_actor_animation_track_candidate(o, set, info.frame1, 2, a, b);
-    configure_actor_animation_track_candidate(o, set, info.frame1, 3, a, b);
-    configure_actor_animation_track_candidate(o, set, info.frame1, 4, a, b);
+    memset(&o->tracks[2], 0, 0x20);
+    memset(&o->tracks[3], 0, 0x20);
+    memset(&o->tracks[4], 0, 0x20);
+    configure_actor_animation_track_candidate(obj, set, info.frame1, a, b, 2);
+    configure_actor_animation_track_candidate(obj, set, info.frame1, a, b, 3);
+    configure_actor_animation_track_candidate(obj, set, info.frame1, a, b, 4);
     if (o->type == 0) {
         o->motionMark = o->motionGroup != 0 ? info.unk6 : info.unk5;
         o->motionPassed = 0;
     }
 }
+#pragma pop
 #endif
 
 /* Takes the root bone's forward move out of the step motions into the character's own step distance (0 to 10), for

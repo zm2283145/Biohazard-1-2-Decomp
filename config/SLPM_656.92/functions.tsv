@@ -962,7 +962,7 @@ game	00594500	65	schedule_actor_transition_messages_by_half_counter_modulo_thirt
 game	00594610	340	RoomCam_SetUp	C	596530
 game	00594B60	19	RoomCam_PathStep	C	
 game	00594BB0	7	reset_camera_notification_duration	C	
-game	00594BD0	204	RoomCamera_UpdateOverride	left	545910 594F00
+game	00594BD0	204	RoomCamera_UpdateOverride	C	545910 594F00
 game	00594F00	231	RoomCam_Choose	C	595EB0 68D9D0 595410 5959C0 595520
 game	005952A0	12	toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate	C	
 game	005952D0	19	publish_selected_notification_ID_duration_and_active_record_candidate	C	
@@ -1419,13 +1419,13 @@ game	005C3CB0	16	Msg_TickCue	C
 game	005C3CF0	49	Msg_Queue	C	
 game	005C3DC0	75	Msg_GetSpeaker	C	
 game	005C3EF0	154	Msg_ShowNext	C	5C3DC0 6BB2D0 6BB550
-game	005C4160	336	func_005BF950	left	5C48F0 5C4750 6370C0 5BFC40 5A6660 5C46A0 662A00 695B50 5C4EC0
+game	005C4160	336	func_005BF950	C	5C48F0 5C4750 6370C0 5BFC40 5A6660 5C46A0 662A00 695B50 5C4EC0
 game	005C46A0	42	MsgSet_LoadMoves	C	
 game	005C4750	22	Msg_ReleasePlayerModels	C	5BFDB0
 game	005C47B0	30	Msg_SetCharacterLists	C	
 game	005C4830	36	Msg_IsCharacterReserved	C	
 game	005C48C0	9	Msg_AddReservedCharacter	C	
-game	005C48F0	308	Msg_ReserveCharacters	left	5C47B0 5C4E60 5C4F30 5C48C0 5C4830
+game	005C48F0	308	Msg_ReserveCharacters	C	5C47B0 5C4E60 5C4F30 5C48C0 5C4830
 game	005C4DC0	38	Msg_ClearActors	C	5441E0
 game	005C4E60	21	Players_FindFreeSlot	C	
 game	005C4EC0	27	Msg_ClaimThingSlot	C	

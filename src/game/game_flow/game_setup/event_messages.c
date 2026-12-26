@@ -279,7 +279,7 @@ s32 MsgFile_Append(MsgFile *src, MsgFile *acc) {
 
 /* Loads the files of the messages being shown (gGame.msgs, one file per message), merges their tables in work memory
    and copies them to the message data; mode 0 uses the room's work memory, mode 1 the scenario's buffer.
-   File 1 only. */
+   Both games. */
 s32 Msg_LoadShown(s32 mode) {
     s32 i;
     char name[0x80];
@@ -385,3 +385,210 @@ void Msg_ClearQueue(void) {
     memset(D_003839B0, 0, sizeof(D_003839B0));
     memset(&gMsgWork, 0, sizeof(gMsgWork));
 }
+
+typedef struct {
+    u16 unk0;
+    u16 time;
+    s16 kind;
+    s16 param;
+    s16 unk8;
+    s16 flag;
+    u8 padC[0x14 - 0xC];
+    s32 unk14;
+    s32 mask;
+} MsgActorInit;
+
+typedef struct {
+    u8 pad0[3];
+    u8 kind;
+    u8 pad4[0x34 - 4];
+    void *model;
+    u8 pad38[0xB4 - 0x38];
+    f32 scale[3];
+    u8 padC0[0xF4 - 0xC0];
+    u8 unkF4[32];
+    u8 pad114[0x1E2 - 0x114];
+    u16 room;
+    u8 pad1E4[VER(0x54D, 0x549) - 0x1E4];
+    u8 form;
+    u8 pad54E[CHR_VER(0xB8B, 0xBA3) - VER(0x54D, 0x549) - 1];
+    u8 unkB8B;
+    u8 padB8C[CHR_VER(0xB98, 0xBB0) - CHR_VER(0xB8B, 0xBA3) - 1];
+    u8 unkB98;
+    u8 padB99[ENM_VER(0xBA6, 0xBBE) - CHR_VER(0xB98, 0xBB0) - 1];
+    u8 unkBA6;
+    u8 padBA7[CHR_VER(0xBB4, 0xBC8) - ENM_VER(0xBA6, 0xBBE) - 1];
+    u16 set;
+} MsgCharView;
+
+extern MsgActorInit *D_00360E80[16][8];
+extern MsgThingMove *D_00360AE0[16][7];
+extern char D_00320F50[][64];
+extern char D_00320B50[][64];
+extern char D_0070A270[];
+extern char D_0070A2B0[];
+
+void Msg_ReserveCharacters(void);
+void Msg_ReleasePlayerModels(void);
+void publish_actor_category_model_variant_and_pose_dirty_bytes(void *o, u8 chr, u8 form);
+void CharModel_EnsureSlot(u8 slot, void *o);
+void func_005A5FC0(void *o);
+void MsgSet_LoadMoves(s32 slot);
+void *construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot(u16 param, u8 flag);
+s32 Character_LoadDataBlock(void *o, s32 a, u16 index);
+void func_00347580(void *o, u16 index);
+void *Enemy_AllocModelNode(u8 slot, u8 kind, s32 def, u8 form);
+MsgThing *Msg_ClaimThingSlot(void);
+
+/* Stages all characters, auxiliary models, enemy model nodes and prop things for the active message's sets and
+   builds the prop file paths.
+   Both games. */
+#pragma push
+#pragma opt_dead_assignments off /* match: keeps the enemyType local's register slot across division temporaries */
+void func_005BF950(void) {
+    s32 i;
+    s32 j;
+    s32 enemyType;
+    s32 ofs;
+    s32 k;
+    MsgThingMove *tm;
+    s32 enemySlot;
+    MsgActorInit *e;
+    MsgCharView *o;
+    MsgThing *t;
+
+    Msg_ReserveCharacters();
+    Msg_ReleasePlayerModels();
+    enemySlot = 0;
+    for (i = 0; i < gMsgWork.unk16; i++) {
+        e = D_00360E80[i][7];
+        if (e->time == 0xFFFF) {
+            continue;
+        }
+        switch (e->kind) {
+        case 0:
+            o = (MsgCharView *)gMsgWork.sets[i].id;
+            if (o == NULL) {
+                break;
+            }
+            o->room = gOptions.room;
+            publish_actor_category_model_variant_and_pose_dirty_bytes(o, o->unkB98, o->form);
+            CharModel_EnsureSlot(o->kind, o);
+            o->unkB8B = e->unk14;
+            if (o->unkB8B == 0) {
+                o->scale[0] = 1.0f;
+                o->scale[1] = 1.0f;
+                o->scale[2] = 1.0f;
+                func_005A5FC0(o);
+            }
+            for (j = 0; j < 32; j++) {
+                if (e->mask & (1 << j)) {
+                    o->unkF4[j] = 1;
+                } else {
+                    o->unkF4[j] = 0;
+                }
+            }
+            MsgSet_LoadMoves(i);
+            break;
+        case 1:
+            o = construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot(e->param, e->flag ^ 1);
+            o->room = gOptions.room;
+            for (j = 0; j < *(u16 *)((u8 *)o->model + 0x812); j++) {
+                o->unkF4[j] = 1;
+            }
+            gMsgWork.sets[i].type = 1;
+            gMsgWork.sets[i].id = (s32)o;
+            o->unkB8B = e->unk14;
+            if (o->unkB8B == 0) {
+                o->scale[0] = 1.0f;
+                o->scale[1] = 1.0f;
+                o->scale[2] = 1.0f;
+                func_005A5FC0(o);
+            }
+            if (gOptions.useArchives == 0) {
+                if (Character_LoadDataBlock(o, 0, o->set) != 0) {
+                    func_00347580(o, o->set);
+                }
+            }
+            for (j = 0; j < 32; j++) {
+                if (e->mask & (1 << j)) {
+                    o->unkF4[j] = 1;
+                } else {
+                    o->unkF4[j] = 0;
+                }
+            }
+            MsgSet_LoadMoves(i);
+            break;
+        case 2:
+            enemyType = e->param / 100;
+            o = Enemy_AllocModelNode(enemySlot, enemyType, (u8)(e->param % 100), e->flag ^ 1);
+            gMsgWork.sets[i].type = 2;
+            gMsgWork.sets[i].id = (s32)o;
+            o->unkBA6 = 1;
+            o->unkB8B = e->unk14;
+            enemySlot++;
+            if (o->unkB8B == 0) {
+                o->scale[0] = 1.0f;
+                o->scale[1] = 1.0f;
+                o->scale[2] = 1.0f;
+            }
+            for (j = 0; j < 32; j++) {
+                if (e->mask & (1 << j)) {
+                    o->unkF4[j] = 1;
+                } else {
+                    o->unkF4[j] = 0;
+                }
+            }
+            break;
+        case 3:
+            o = (MsgCharView *)gMsgWork.sets[i].id;
+            if (o == NULL) {
+                break;
+            }
+            o->room = gOptions.room;
+            if (o->unkB98 == 0xFF) {
+                break;
+            }
+            publish_actor_category_model_variant_and_pose_dirty_bytes(o, o->unkB98, o->form);
+            CharModel_EnsureSlot(o->kind, o);
+            o->unkB8B = e->unk14;
+            if (o->unkB8B == 0) {
+                o->scale[0] = 1.0f;
+                o->scale[1] = 1.0f;
+                o->scale[2] = 1.0f;
+                func_005A5FC0(o);
+            }
+            for (j = 0; j < 32; j++) {
+                if (e->mask & (1 << j)) {
+                    o->unkF4[j] = 1;
+                } else {
+                    o->unkF4[j] = 0;
+                }
+            }
+            MsgSet_LoadMoves(i);
+            break;
+        default:
+            continue;
+        }
+    }
+    *(s32 *)gMsgWork.unk38 = enemySlot;
+    for (k = 0; k < gMsgWork.unk18; k++) {
+        tm = D_00360AE0[k][2];
+        if (tm->time == 0xFFFF) {
+            continue;
+        }
+        t = Msg_ClaimThingSlot();
+        if (t == NULL) {
+            continue;
+        }
+        ofs = k << 6;
+        t->unk117C = tm->a;
+        *(s32 *)&t->id = tm->b;
+        t->unk3[0] = 0;
+        sprintf(&D_00320F50[0][ofs], D_0070A270, gOptions.scenario, gMsgWork.a, gMsgWork.b, gMsgWork.who + 'a',
+                tm->b);
+        sprintf(&D_00320B50[0][ofs], D_0070A2B0, gOptions.scenario, gMsgWork.a, gMsgWork.b, gMsgWork.who + 'a',
+                tm->b);
+    }
+}
+#pragma pop

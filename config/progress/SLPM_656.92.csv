@@ -6926,7 +6926,7 @@ game,schedule_actor_transition_messages_by_half_counter_modulo_thirty_and_action
 game,RoomCam_SetUp,0x594610,1360,shared,src/game/camera/room_cameras.c,False,False,True
 game,RoomCam_PathStep,0x594b60,76,shared,src/game/camera/room_cameras.c,False,False,True
 game,reset_camera_notification_duration,0x594bb0,28,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
-game,RoomCamera_UpdateOverride,0x594bd0,816,draft,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,True,True
+game,RoomCamera_UpdateOverride,0x594bd0,816,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,RoomCam_Choose,0x594f00,924,shared,src/game/camera/room_cameras.c,False,False,True
 game,toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate,0x5952a0,48,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
 game,publish_selected_notification_ID_duration_and_active_record_candidate,0x5952d0,76,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
@@ -7383,13 +7383,13 @@ game,Msg_TickCue,0x5c3cb0,64,shared,src/game/game_flow/game_setup/event_message_
 game,Msg_Queue,0x5c3cf0,196,shared,src/game/game_flow/game_setup/event_messages.c,False,False,True
 game,Msg_GetSpeaker,0x5c3dc0,300,shared,src/game/game_flow/game_setup/event_messages.c,False,False,True
 game,Msg_ShowNext,0x5c3ef0,616,shared,src/game/game_flow/game_setup/event_messages.c,False,False,True
-game,func_005BF950,0x5c4160,1344,original,,False,False,True
+game,func_005BF950,0x5c4160,1344,shared,src/game/game_flow/game_setup/event_messages.c,False,False,True
 game,MsgSet_LoadMoves,0x5c46a0,168,shared,src/game/game_flow/game_setup/event_message_scene_end.c,False,False,True
 game,Msg_ReleasePlayerModels,0x5c4750,88,shared,src/game/game_flow/messages/message_load.c,False,False,True
 game,Msg_SetCharacterLists,0x5c47b0,120,shared,src/game/game_flow/messages/message_characters.c,False,False,True
 game,Msg_IsCharacterReserved,0x5c4830,144,shared,src/game/game_flow/messages/message_characters.c,False,False,True
 game,Msg_AddReservedCharacter,0x5c48c0,36,shared,src/game/game_flow/messages/message_characters.c,False,False,True
-game,Msg_ReserveCharacters,0x5c48f0,1232,draft,src/game/game_flow/messages/message_actors_f2.c,False,True,True
+game,Msg_ReserveCharacters,0x5c48f0,1232,shared,src/game/game_flow/messages/message_characters.c,False,False,True
 game,Msg_ClearActors,0x5c4dc0,152,shared,src/game/game_flow/messages/message_load.c,False,False,True
 game,Players_FindFreeSlot,0x5c4e60,84,shared,src/game/game_flow/messages/message_characters.c,False,False,True
 game,Msg_ClaimThingSlot,0x5c4ec0,108,shared,src/game/game_flow/messages/message_load.c,False,False,True

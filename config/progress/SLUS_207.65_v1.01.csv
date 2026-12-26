@@ -933,7 +933,7 @@ address,size,name,source
 0x5be3b0,1352,RoomCam_SetUp,src/game/camera/room_cameras.c
 0x5be900,76,RoomCam_PathStep,src/game/camera/room_cameras.c
 0x5be950,20,reset_camera_notification_duration,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
-0x5be970,912,,
+0x5be970,912,RoomCamera_UpdateOverride,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x5bed00,912,,
 0x5bf090,48,toggle_camera_override_mode_one_to_zero_other_modes_to_three_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5bf0c0,76,publish_selected_notification_ID_duration_and_active_record_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
@@ -974,7 +974,7 @@ address,size,name,source
 0x5c3fb0,580,Zone_SetFlagOnEntry,src/game/not_sorted_yet/trigger_zones.c
 0x5c4200,904,collision_proxy_consume_query_or_destroy_inventory_content_and_publish_flag_candidate,src/game/not_sorted_yet/trigger_zone_item_checks.c
 0x5c4590,56,reset_collision_proxy_type_five_contact_status_fields_candidate,src/game/not_sorted_yet/trigger_zones.c
-0x5c45d0,832,,
+0x5c45d0,820,Zone_ShowMessageOnEntry,src/game/not_sorted_yet/trigger_zones.c
 0x5c4910,1176,Zone_StartReactionOnTouch,src/game/not_sorted_yet/trigger_zones.c
 0x5c4db0,2296,Zone_StartInteractionForCharacter,src/game/scripts/start_zone_interaction.c
 0x5c56b0,76,Zone_SetRoomBitOnEntry,src/game/not_sorted_yet/effects_pools_and_room_camera.c
@@ -1153,7 +1153,7 @@ address,size,name,source
 0x5d4bc0,244,Char_StartOverrideMotion,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5d4cc0,996,Char_StartMotion,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x5d50b0,12,Char_StartMotionRef,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
-0x5d50c0,1168,,
+0x5d50c0,1156,Char_ApplyMotionRef,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x5d5550,336,select_primary_motion_and_secondary_motion_id_then_blend_both_channels_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x5d56a0,244,Char_BlendTwoMotions,src/game/not_sorted_yet/char_blend_two_motions.c
 0x5d57a0,372,advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
@@ -1468,7 +1468,7 @@ address,size,name,source
 0x5f0c30,132,Msg_SetCharacterLists,src/game/game_flow/messages/message_characters.c
 0x5f0cc0,148,Msg_IsCharacterReserved,src/game/game_flow/messages/message_characters.c
 0x5f0d60,48,Msg_AddReservedCharacter,src/game/game_flow/messages/message_characters.c
-0x5f0d90,1232,,
+0x5f0d90,1232,Msg_ReserveCharacters,src/game/game_flow/messages/message_characters.c
 0x5f1260,152,Msg_ClearActors,src/game/game_flow/messages/message_load.c
 0x5f1300,84,Players_FindFreeSlot,src/game/game_flow/messages/message_characters.c
 0x5f1360,108,Msg_ClaimThingSlot,src/game/game_flow/messages/message_load.c
