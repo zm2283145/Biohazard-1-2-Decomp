@@ -35,7 +35,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `stockBgImage` | The page's background image; none for an empty name, and nothing at all on a hidden page |
 | `Draw_Image` | An image (src, alt text); nothing for an empty box or a hidden page |
 | `Draw_ImageMap` | An image map, or one area of it (src, href, alt text; key is the access key code, with the bit 0x80 for a map's area) |
-| `Draw_Anchor` | A named place in the page, kept as "#name". File 1 JP/US + |
+| `Draw_Anchor` | A named place in the page, kept as "#name". File 1 JP/US + File 2 only |
 | `Draw_Cell` | A table cell: its background image, then its fill inside the border and the border itself (bcolor) |
 | `Draw_Table` | A table: its background image, then the table itself |
 | `Draw_StruckText` | Struck-out text (with href when it is a link) |

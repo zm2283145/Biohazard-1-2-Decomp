@@ -15,7 +15,8 @@
 #define IMAGE_H(n) (gBrowserWork->texHeight[n])
 
 /* Looks through the page's objects for its background image and takes its size once it has loaded.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgBackImg_Update(BrowserObj *back) {
     u16 i;
     u8 used;
@@ -64,7 +65,8 @@ void DlgBackImg_Update(BrowserObj *back) {
 
 /* Draws the page's background: the plain picture first, unless the page's style has none, then the image tiled over
    the screen. A background that stays put (its field set) does not move with the page's scroll.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgBackImg_Draw(BrowserObj *back) {
     f32 x;
     f32 y;

@@ -8,7 +8,6 @@
 #include "thing.h"
 
 #ifdef VERSION_F2
-#define gCharRelations D_387890
 #define gEnemiesNearPlayer D_385860
 #define gPlayersNearEnemy D_3856D0
 #define gEnemiesNearNpc D_3854D0
@@ -16,7 +15,7 @@
 #define gPlayerNpcRelations D_3859F0
 #define gNpcsNearPlayer D_385280
 #define gPlayersNearNpc D_385230
-extern Relation D_387890[8][8];
+extern Relation gCharRelations[8][8];
 extern u8 D_385860[8][50];
 extern u8 D_3856D0[50][8];
 extern u8 D_3854D0[10][50];

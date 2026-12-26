@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > g mutant > motion_data_f2.c */
+#include "common.h"
 /* The side of the hit selects one of two seven-word motion sequences. */
 #include "g_mutant_actions.h"
 

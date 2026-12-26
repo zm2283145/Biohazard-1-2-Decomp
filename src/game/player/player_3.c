@@ -985,7 +985,8 @@ void lookup_actor_current_descriptor_motion_variant_entry_candidate(DrawObjFull 
 
 /* Sets the owner's matrix from six curves at a time (translation x y z, then rotation x y z); returns 1 once a curve
    has run out of keys.
-   Both games; File 2 returns 1 when there is no owner. */
+   Both games; File 2 returns 1 when there is no owner.
+   Both games. */
 u8 evaluate_curve_matrix(CurveMatrixOwner *owner, CurveRef *curves, f32 time) {
     f32 v[6];
     s32 i;
@@ -1096,7 +1097,7 @@ void advance_uv_grid(UvOwner *owner, UvGrid *grid) {
 
 /* Whether player p may open the map now (in one of its plain standing or moving actions):
    0 no, 1 yes, 2 yes but hurt (status 0x480).
-   File 1 only. */
+   Both games. */
 s32 func_005C1060(DrawObjFull *p) {
 #ifdef VERSION_F2
     if (p->unkBD0 != 0 || gGame.unkBD != 0) {

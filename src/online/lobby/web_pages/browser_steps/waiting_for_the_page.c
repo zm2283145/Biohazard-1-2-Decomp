@@ -31,7 +31,8 @@ int memcmp(const void *, const void *, u32);
    again (or, on the game's own pages, quits the browser), unless the page is a data page (sign-in, account) that
    takes another way. 0: still waiting: when the page allows it, a button press stops the load. 1: the source is
    in: moves to the next step with the page marked as being parsed. 2: nothing yet.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_WaitForPage(void) {
     u16 flags;
     BrowserState *state;
@@ -94,7 +95,8 @@ void Browser_WaitForPage(void) {
    the browser goes back to step 6 of mode 1). 1: the parse goes on (the small loading mark shows). 2: the parse ended:
    data pages of the sign-in kinds are read again by retry_page_load; any other goes on to the next step. 3: the parse
    failed; goes on.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsBody03_PrsSrc(void) {
     u16 *reply;
     s32 kind;

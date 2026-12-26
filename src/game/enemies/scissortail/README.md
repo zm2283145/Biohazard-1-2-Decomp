@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **scissortail**
 
-**This folder:** Scissortail (type 36).
+**This folder:** The scissortail (enemy type 36): walking its route, turning away, closing in, and dropping from the ceiling.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
@@ -182,6 +182,36 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Scissortail_TurnFromWallAhead` | Turns the scissortail away from a wall or a drop ahead of it: probes a segment ahead along its velocity (and a parallel one set off by its side vector) and, on ... |
 | `Scissortail_StepOntoWall` | On a wall contact ahead, starts climbing onto the wall: turns toward the wall's face (or an eighth turn to either side of it when the side probe is clear), ... |
 | `func_0062CF10` | Fires the character's held firearm from its bone matrix: applies muzzle offset and per-character spread, spawns the shot, muzzle flash, shell ejection, sound ... |
+
+### [scissortail_follow_surface_port_f2.c](scissortail_follow_surface_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `start_surface_turn` | Remembers what the scissortail was doing and starts turning onto another surface, at the given piece of its surface-turn step (Scissortail_StepSurfaceTurn) |
+| `Scissortail_FollowSurfaceEdge` |  |
+| `Scissortail_TurnOntoWallAhead` | Turns the scissortail onto the wall it walks into: straight up it, or by an eighth to one side first when it meets the wall at a slant and that side has room |
+
+### [scissortail_init_hit_and_walls_port_f2.c](scissortail_init_hit_and_walls_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Scissortail_Init` |  |
+| `Scissortail_StepOntoWall` |  |
+| `select_variant_for_step` |  |
+| `Scissortail_CanStepSideways` |  |
+
+### [scissortail_update_port_f2.c](scissortail_update_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Scissortail_Update` | The scissortail's frame: runs once a frame for each scissortail in the room |
+| `Scissortail_TakeHit` | The scissortail takes a hit: the damage, what it lets go of, and the action it goes to by what it was doing |
 
 ### [step_tables_f1.c](step_tables_f1.c)
 

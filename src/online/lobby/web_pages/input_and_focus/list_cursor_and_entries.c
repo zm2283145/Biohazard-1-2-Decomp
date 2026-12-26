@@ -17,7 +17,8 @@
 
 /* Moves the dialog's chosen line (BrowserSub.dlgCursor) up or down from the pad, the stick or the arrow keys, keeps
    it in 1..arg0 and calls play_cursor_sound when it changed.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void List_MoveCursor(u8 arg0) {
     u32 pad;
     int key;
@@ -57,7 +58,8 @@ void List_MoveCursor(u8 arg0) {
 
 /* Reads a list entry's name and text from a comma-separated record, and sets the entry's state from the digit after
    them.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void parse_list_entry_fields(u8 n, u8 *src) {
     int i;
     ListName *e;
@@ -131,7 +133,8 @@ void parse_list_entry_fields(u8 n, u8 *src) {
    account list (kind 4), each also split into its fields; a result with its error text; the menu's two texts (once,
    when keyword 0x63 armed it) or its list of up to 10 rows; the portal's result. The numbers are AccountForm_SetText's
    kinds; by MH2's Html_Csv, 6 is the result and 11 the error's text. An entry's number is passed as a signed byte.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 Html_Csv (mh2-decomp, CC0): the same blocks in the same order
 void Html_Csv(u8 kind) {
     char buf[784];

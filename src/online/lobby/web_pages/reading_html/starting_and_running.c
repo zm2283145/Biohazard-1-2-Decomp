@@ -16,7 +16,8 @@ extern char *ParseArg;              /* the page's HTML */
 
 /* BsParseStart: lobby web browser, parse start.
    Starts reading a page's HTML, unless one is being read.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005D93C0
 void BsParseStart(char *page) {
     if (ParseReq == 0) {
@@ -30,7 +31,8 @@ void BsParseStart(char *page) {
 /* Runs the HTML parser on the page being loaded for up to 0x40 ticks of EE timer 0, then reports the load's state: 0 or
    1 while it goes on, 2 when done; NULL when no page is being parsed. (The case for 3 is never reached: Html_Parse does
    not return it.) MH1's BsParseCheck is the same code.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005D9410
 s16 *run_html_parser_slice(u8 inFrame) {
     s32 result;

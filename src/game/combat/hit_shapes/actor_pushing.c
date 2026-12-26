@@ -229,7 +229,7 @@ u8 resolve_body_overlap(DrawObjFull *o, HitShape *shape, u16 mask, s8 i) {
     return overlap;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
+/* NOT USED BY FILE 2: its own is in game/combat/hit_shapes/actor_pushing_port_f2.c. */
 /* Pushes registered actors ki and kj apart by `push` (the move that takes ki out of kj), and adds what they moved to
    gHitPushes. The lighter actor (by the weight function below) moves all the way. When the weights are equal, the one
    that has moved this frame moves all the way, or both move half when both have or neither has. Online, each pair is

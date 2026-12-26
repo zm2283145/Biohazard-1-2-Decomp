@@ -60,7 +60,8 @@ typedef struct {
 
 /* Copies the player's record, as cnLBS_Read_PersonalRecord asked for it, into table: the number of entries, each
    entry's parts (kind, values and state; two in File 1, one in File 2), then the players listed under the last part.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 LobbyRecord_CopyPersonal(NetLobbyTable *table) {
     NetLobbyRecord *record = (NetLobbyRecord *)D_0067E7C4;
     s32 i;

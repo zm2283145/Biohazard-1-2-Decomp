@@ -205,7 +205,8 @@ char yn_spell_tbl_2236[264][2] = {
 /* cmd_delete: Japanese typing command, delete.
    The Delete key: removes the character at the cursor from the letters typed, or, when none are waiting, from the
    text. Does nothing while converting.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void cmd_delete(void) {
     char *p;
     char *s;
@@ -235,7 +236,8 @@ void cmd_delete(void) {
 
 /* Whether a character typed on the USB keyboard may go into a name (hk_kbd_input_sub asks): a one-byte character (its
    second byte a space) if it is printable ASCII but the comma, or a two-byte one if yn_spell_tbl lists it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 int hk_yn_hardkeyboard_check(void *ch) {
     u8 *k = ch;
     u32 i;
@@ -260,7 +262,8 @@ int hk_yn_hardkeyboard_check(void *ch) {
 /* cmd_kakutei_all: Japanese typing command, enter into the text all.
    Enters the letters typed: makes them full width and puts them into the text at the cursor, as far as the text's
    length allows. While converting, it takes the clauses the conversion chose instead and ends the conversion.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void cmd_kakutei_all(void) {
     char buf[256];
     int n;
@@ -287,7 +290,8 @@ void cmd_kakutei_all(void) {
 
 /* Inserts s into d at pos and returns the length inserted. When d would pass max bytes, s itself is cut, in place,
    to the whole two-byte characters that fit.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 kbd_insert(char *d, char *s, s32 pos, s32 max) {
     char tail[256];
     int cur = strlen(d);

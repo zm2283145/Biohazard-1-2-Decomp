@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **crowd**
 
-**This folder:** Flat zombies that fill out crowds (type 17).
+**This folder:** The crowds of far-off zombies: flat pictures of zombies (enemy type 17) that fill out a crowd cheaply.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

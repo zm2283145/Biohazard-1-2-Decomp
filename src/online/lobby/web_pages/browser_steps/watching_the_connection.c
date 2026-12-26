@@ -22,7 +22,8 @@ void To_NetErrorDialog(s32);
    (lbs://): in top mode 0 cancels the request or puts up the error dialog, as the load state asks; in top mode 1
    cancels all requests and goes to step 6 (from step 5), or else ends the browser with result -1. File 2 does all
    this only in the browser's mode 1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_CheckConnection(void) {
     if (gBrowserSub->dlgMode != 4 && BY_GAME(1, gBrowserState->mode == BMODE_RUN)) {
         if (gBrowserLeaving != 0) {

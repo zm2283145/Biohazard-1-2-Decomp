@@ -1,10 +1,12 @@
 // cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 2 ONLY | game > enemies > caterpillar > caterpillar_chase_f2.c */
+#include "common.h"
 /* The caterpillar (enemy type 10): chasing its target across the room. */
 
 #ifdef VERSION_F2
 #include "caterpillar_chase_f2.h"
 
+/* File 2 only. */
 static inline void show_itself(Thing *t) {
     if (t->def == 0) {
         t->contactFlags = 0;
@@ -212,7 +214,7 @@ void Caterpillar_ChaseTarget(Thing *t) {
         t->goalPos[2] = D_0024B1F4->pos[2];
     }
     TURN_BACK_IF_BEHIND(m2);
-    turn = func_00613E30(t, t->goalPos, t->turnSpeed2, 0x8000, t->unkC84);
+    turn = Enemy_TurnTowardPosF2(t, t->goalPos, t->turnSpeed2, 0x8000, t->unkC84);
     t->rot[1] += turn;
     t->spin[1] = turn;
     s->spinSlowdown = -(f32)(t->spin[1] / 30);

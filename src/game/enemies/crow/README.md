@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **crow**
 
-**This folder:** Crow (type 5).
+**This folder:** The crow (enemy type 5): crows stand about or fly, and take off and attack when someone stays near them.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
@@ -51,6 +51,47 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Crow_ShowModelParts` | Shows one of the first two model parts and hides the other, by the motion and, for three motions, the frame |
 | `Crow_MoveByMotionStep` | Moves the crow by what its motion moves it this frame, turned by its heading and scaled |
 
+### [crow_attack_steps_f2.c](crow_attack_steps_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Crow_AttackStep0` |  |
+| `Crow_AttackSetUp` |  |
+| `func_005B7A30` |  |
+| `func_005B7DE0` |  |
+| `Crow_AttackStep1` |  |
+| `Crow_PeckGrabbedPlayer` |  |
+| `Crow_PeckGrabbedPlayer2` | The second copy of the crow holds on to the player it caught and pecks: three pecks (motions 14 and 9) kept at the player's head by Enemy_StayAtTargetHead, ... |
+| `Crow_ChooseNextMoveStep` |  |
+| `Crow_TakeOffOrChooseNextStepF2` |  |
+| `Crow_StartActionF2` |  |
+| `Crow_EnterStepD` |  |
+| `TentacleTip_Update` |  |
+| `TentacleTip_Init` |  |
+
+### [crow_drop_f2.c](crow_drop_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Crow_DropToFloorF2` | Falls from the air after a hit, to the floor or far below it, and goes to action 4 there |
+| `Crow_DropToFloorCopyF2` | As Crow_DropToFloorF2, for the second kind of crow |
+
+### [crow_flight_steps_f2.c](crow_flight_steps_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Crow_TurnFromWall` | Turns it away from a wall, to the side of `turn` |
+| `Crow_TurnFromWallFast` | Crow_TurnFromWall, by a third more |
+| `Crow_Bank` | Leans it into its turn: `way` 1 to one side, else to the other |
+| `Crow_StepFlyAtTarget` | Flies about its target, or where it lost it, away from walls and between two heights, leaning as it turns |
+| `Crow_StepFlyRoute` | Flies from nav point to nav point in the same way until it finds a target |
+
 ### [crow_idle_steps_and_helpers.c](crow_idle_steps_and_helpers.c)
 
 | Function | What it does |
@@ -79,6 +120,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Crow_DescendAndLand2` | The second copy of Crow_DescendAndLand |
 | `Crow_DiveAndLand2` | The second copy of Crow_DiveAndLand |
 | `Crow_WaitReleaseTakeOff2` | The second copy of Crow_WaitReleaseTakeOff |
+
+### [crow_start_f2.c](crow_start_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Crow_StartF2` | Sets up a crow: its shapes and its first step: sitting, in the air, or dead when its set was |
+| `Crow_StartCopyF2` | As Crow_StartF2, for the second kind of crow |
 
 ### [perch_and_landing.c](perch_and_landing.c)
 

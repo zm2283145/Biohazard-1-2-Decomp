@@ -16,7 +16,8 @@
 
 /* tagAct_047: web page, handle HTML tag 047.
    <BR>: ends the line.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FE580 (the same code as lay_out_text_for_tag, other symbols)
 s32 tagAct_047(u8 **cur, u8 *text) {
     tagoutprintf4(text);
@@ -24,7 +25,8 @@ s32 tagAct_047(u8 **cur, u8 *text) {
 }
 
 /* <CENTER>: lays out the text so far and centres what follows, in the table cell or on the page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FDFE0
 s32 start_center_tag(u8 **cur, u8 *text) {
     HtmlState *html;
@@ -56,7 +58,8 @@ s32 start_center_tag(u8 **cur, u8 *text) {
 
 /* tagAct_044: web page, handle HTML tag 044.
    </CENTER>: lays out the text so far and takes one <CENTER> back.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FE0A0
 s32 tagAct_044(u8 **cur, u8 *text) {
     HtmlState *html;
@@ -86,7 +89,8 @@ s32 tagAct_044(u8 **cur, u8 *text) {
 }
 
 /* <DL>: ends the text before it, with an empty line unless the line above is one.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FE200
 s32 start_definition_list_tag(u8 **cur, u8 *text) {
     tagoutprintf6(text);
@@ -97,7 +101,8 @@ s32 start_definition_list_tag(u8 **cur, u8 *text) {
 }
 
 /* <P>: as <DL>, unless a paragraph is open; opens one.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FE340
 s32 start_paragraph_tag(u8 **cur, u8 *text) {
     tagoutprintf6(text);
@@ -111,7 +116,8 @@ s32 start_paragraph_tag(u8 **cur, u8 *text) {
 }
 
 /* </P>: closes the paragraph, then as <DL>.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FE3B0
 s32 end_paragraph_tag(u8 **cur, u8 *text) {
     gHtml->paragraph = 0;
@@ -123,7 +129,8 @@ s32 end_paragraph_tag(u8 **cur, u8 *text) {
 }
 
 /* </DL>: ends the text before it and the indent of <DD>.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FE410
 s32 end_definition_list_tag(u8 **cur, u8 *text) {
     tagoutprintf4(text);
@@ -136,7 +143,8 @@ s32 end_definition_list_tag(u8 **cur, u8 *text) {
 }
 
 /* <DD>: ends the text before it and indents what follows by 60 dots.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FE480
 s32 start_definition_tag(u8 **cur, u8 *text) {
     HtmlCell *cell;
@@ -153,7 +161,8 @@ s32 start_definition_tag(u8 **cur, u8 *text) {
 }
 
 /* <DT>: ends the indent of <DD> and the text before it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FE510
 s32 start_term_tag(u8 **cur, u8 *text) {
     if (gHtml->tableDepth != 0) {
@@ -166,7 +175,8 @@ s32 start_term_tag(u8 **cur, u8 *text) {
 }
 
 /* <HR>: a rule 4 dots thick across the page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FF380
 s32 start_rule_tag(u8 **cur, u8 *text) {
     tagoutprintf6(text);
@@ -177,7 +187,8 @@ s32 start_rule_tag(u8 **cur, u8 *text) {
 }
 
 /* <HR ...>: the same thickness and width until its attributes say otherwise.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FF3C0
 s32 start_rule_with_attributes_tag(u8 **cur, u8 *text) {
     tagoutprintf6(text);
@@ -187,7 +198,8 @@ s32 start_rule_with_attributes_tag(u8 **cur, u8 *text) {
 }
 
 /* <HR ...>'s ">": draws the rule, centred when a WIDTH was given.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FF400
 s32 finish_rule_tag(u8 **cur, u8 *text) {
     tagoutprintf6(text);
@@ -200,7 +212,8 @@ s32 finish_rule_tag(u8 **cur, u8 *text) {
 }
 
 /* <HR SIZE=...>: 4 dots at the least.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FF450
 s32 read_rule_size_attribute(u8 **cur, u8 *text) {
     char buf[HTML_ATTR_MAX + 1];
@@ -215,7 +228,8 @@ s32 read_rule_size_attribute(u8 **cur, u8 *text) {
 
 /* tagAct_182: web page, handle HTML tag 182.
    <HR WIDTH=...>: 2 dots at the least.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FF4B0
 s32 tagAct_182(u8 **cur, u8 *text) {
     char buf[HTML_ATTR_MAX + 1];
@@ -229,7 +243,8 @@ s32 tagAct_182(u8 **cur, u8 *text) {
 }
 
 /* <PRE>
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00746C30
 s32 Html_TagPre(u8 **cur, u8 *text) {
     tagoutprintf4(text);
@@ -244,7 +259,8 @@ s32 Html_TagPre(u8 **cur, u8 *text) {
 }
 
 /* </PRE>
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00746CE0
 s32 Html_TagEndPre(u8 **cur, u8 *text) {
     tagoutprintf4(text);
@@ -259,7 +275,8 @@ s32 Html_TagEndPre(u8 **cur, u8 *text) {
 
 /* tagAct_604: web page, handle HTML tag 604.
    <DIV>: one deeper, with no ALIGN yet; the text so far is laid out.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FF9C0
 s32 tagAct_604(u8 **cur, u8 *text) {
     gHtml->divAlign[gHtml->divDepth] = 0;
@@ -269,7 +286,8 @@ s32 tagAct_604(u8 **cur, u8 *text) {
 }
 
 /* <DIV ALIGN=...>
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00746DE0
 s32 Html_AttrDivAlign(u8 **cur, u8 *text) {
     char buf[HTML_ATTR_MAX + 1];
@@ -307,7 +325,8 @@ s32 Html_AttrDivAlign(u8 **cur, u8 *text) {
 }
 
 /* </DIV>
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00746F30
 s32 Html_TagEndDiv(u8 **cur, u8 *text) {
     HtmlCell *cell;
@@ -347,7 +366,8 @@ s32 Html_TagEndDiv(u8 **cur, u8 *text) {
 }
 
 /* </DT>, </DD>, <SCRIPT> and <STYLE>: lays out the text read so far, without ending the line.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 lay_out_text_for_tag(u8 **cur, u8 *text) {
     tagoutprintf3(text);
     return 0;

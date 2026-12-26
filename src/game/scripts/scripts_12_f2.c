@@ -40,8 +40,8 @@ s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 void func_006D36F0(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
-void func_006D3980(Thing *t);
-void func_006D3B60(Thing *t);
+void Enemy_RecoverFromHit(Thing *t);
+void Thanatos_PickActionFromTable(Thing *t);
 void Thanatos_PickSpottedAction(Thing *t);
 
 extern void (*D_0074DA90[])(Thing *);
@@ -494,7 +494,7 @@ s32 func_006D9870(u32 *args) {
     return 0;
 }
 
-/* Waits out the actor's timer in its current motion, then runs func_006D3980.
+/* Waits out the actor's timer in its current motion, then runs Enemy_RecoverFromHit.
    File 2 only. */
 void func_006DA580(Thing *t) {
     t->moveFlags = 0xB;
@@ -506,19 +506,19 @@ void func_006DA580(Thing *t) {
             t->act[2]++;
             t->act[3] = 0;
             FIELD(t, u8, 0xC48) = 0;
-            func_006D3980(t);
+            Enemy_RecoverFromHit(t);
         }
         break;
     }
     tick_actor_animation_tracks_candidate(t, 1.0f);
 }
 
-/* Once past its first phase, an actor with unkD65 clear that finds a target goes on to func_006D3B60; otherwise sets
+/* Once past its first phase, an actor with unkD65 clear that finds a target goes on to Thanatos_PickActionFromTable; otherwise sets
    bit 0 of the byte at 0x115 and runs the handler for its substate.
    File 2 only. */
 void func_006DB4C0(Thing *t) {
     if (t->act[2] != 0xFF && t->act[2] != 0 && t->unkD65 == 0 && Thing_PickTarget(t, 0xFA)) {
-        func_006D3B60(t);
+        Thanatos_PickActionFromTable(t);
         return;
     }
     t->parts[33] |= 1;
@@ -526,7 +526,7 @@ void func_006DB4C0(Thing *t) {
 }
 
 /* Motion step (act[2] 0xFF, 0 to 3): starts motion 5 or 0x19/0x1A by the motion now playing and act[1], waits for the
-   animation and the view check, then hands over to func_006D3980.
+   animation and the view check, then hands over to Enemy_RecoverFromHit.
    File 2 only. */
 void func_006D1360(Thing *t) {
     switch (t->act[2]) {
@@ -564,7 +564,7 @@ void func_006D1360(Thing *t) {
         }
     case 3:
         if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
-            func_006D3980(t);
+            Enemy_RecoverFromHit(t);
         }
         break;
     }
@@ -586,7 +586,7 @@ void func_006DCF50(Thing *t) {
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
-            func_006D3980(t);
+            Enemy_RecoverFromHit(t);
         }
         break;
     }

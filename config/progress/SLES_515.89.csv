@@ -910,7 +910,7 @@ address,size,name,source
 0x578400,704,dispatch_ce_nine_motion_indexed_surface,src/game/not_sorted_yet/not_sorted_yet.c
 0x5786c0,380,Command_UpdateEndFlags,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x578840,320,,
-0x578980,320,,
+0x578980,312,Npc_WayStand,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x578ac0,496,Char_TurnToward,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x578cb0,452,Npc_WayWalkTo,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x578e80,480,tick_FB7_two_point_approach_using_substate_six_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
@@ -1418,7 +1418,7 @@ address,size,name,source
 0x5a81c0,208,,
 0x5a8290,24,CharModel_ReleaseMotionSet,src/game/game_flow/game_setup/model_loading.c
 0x5a82b0,368,CharModel_EnsureSlot,src/game/game_flow/game_setup/model_loading.c
-0x5a8420,176,,
+0x5a8420,168,CharModel_ClearSlot,src/game/game_flow/game_setup/model_loading.c
 0x5a84d0,116,Npc_LoadModelSlot,src/game/game_flow/game_setup/model_loading.c
 0x5a8550,64,,
 0x5a8590,948,MotionEvents_Set2,src/game/player/motion_events/motion_events_set2.c

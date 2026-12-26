@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > zombie > step_tables_f2.c */
+#include "common.h"
 /* The action byte selects a handler. Actions 1 and 5 use the next
    byte to pick their movement or entrance step. */
 #include "zombie_steps.h"

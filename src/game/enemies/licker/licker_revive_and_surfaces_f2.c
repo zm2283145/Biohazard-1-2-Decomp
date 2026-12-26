@@ -1,4 +1,6 @@
 /* FILE 2 ONLY | game > enemies > licker > licker_revive_and_surfaces_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 /* Licker (type 0), File 2: getting up with its health back (Licker_ReviveStep, Licker_ReviveOtherSideStep), starting
    an action,
    looking for a surface to hold on to and building its tilt each frame. */
@@ -28,7 +30,7 @@ s32 Grid_ShortenSegment(
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s8 mode);
 void Licker_ChooseNextAction(Thing *t);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
-void Licker_SetStepTimersF2(Thing *t);
+void Licker_SetStepTimers(Thing *t);
 void Licker_BuildMatrixAndMove(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 
@@ -90,7 +92,7 @@ void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F
     t->act[1] = step;
     t->act[2] = 0;
     t->act[3] = 0;
-    Licker_SetStepTimersF2(t);
+    Licker_SetStepTimers(t);
     t->tellOthers = 7;
 }
 

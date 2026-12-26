@@ -182,7 +182,8 @@ void RoomListMenu_RunF2(NetFrontWork *w) {
    with a time. On pages 2 and 3 a scenario is named only if our own record has played it; when the shown member is
    ourselves (the picked room's name is our own) the figures come from our own record.
    likely: File 1 caps the last list's times by the record's whole play time, where File 2 tests each scenario's.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void PlayRecord_FillPage(NetFrontWork *w) {
     char buf[96];
     NetMiniData *st;
@@ -521,7 +522,8 @@ void PlayRecord_FillPage(NetFrontWork *w) {
 /* The member list's texts: the plaza's counts, how many members are marked and the room's name (or, on screen 0xE
    (File 2: a widget of kind 1), the room header); with the details shown, the member's two names and the scenario
    or character picked, then the current page's title and the scrolling name list; without them, the chat window.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void MemberList_DrawTexts(NetWidget *o) {
     char buf[128];
     NetListLine *line;
@@ -624,7 +626,8 @@ void MemberList_DrawTexts(NetWidget *o) {
 }
 
 #ifndef VERSION_F2
-/* File 1 room detail page text drawer. */
+/* File 1 room detail page text drawer.
+   File 1 only. */
 void RoomDetail_DrawText(NetWidget *o) {
     char buf[128];
     NetListLine *line;

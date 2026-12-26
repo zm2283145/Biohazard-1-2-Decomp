@@ -39,7 +39,8 @@
         0xFF    lie knocked down (Char_KnockDownF2)
 
    Games: File 2 only.
-   Versions: Japanese. */
+   Versions: Japanese.
+   File 2 only. */
 void func_0059D490(DrawObjFull *o) {
     Vec3 dir = gStruckDirection;
     u8 kind;

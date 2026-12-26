@@ -38,7 +38,8 @@ static u8 hit_sphr_sphr(f32 *a, f32 *b, f32 ra, f32 rb) {
     return 0;
 }
 
-/* Whether a sphere at center of radius sphereRadius touches capsule cap; if so out is where the center is pushed out
+/* Coll_SphereCapsule: collision, sphere capsule.
+   Whether a sphere at center of radius sphereRadius touches capsule cap; if so out is where the center is pushed out
    to (the capsule's radius from its axis, or from the end it is past).
    Both games. */
 // src: MH2 0x003C0230

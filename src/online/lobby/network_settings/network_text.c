@@ -12,7 +12,8 @@ void *memset(void *, int, int);
 /* Where a page's text goes. */
 
 /* The bytes of the first character of s: 2 for a double-byte one, 1 for others, 0 at the end.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x002702D0
 u8 ncm_char_length(u8 *s) {
     u8 c = *s;
@@ -29,7 +30,8 @@ u8 ncm_char_length(u8 *s) {
 }
 
 /* Counts the two-byte and the one-byte characters of s, looking at no more than 128 characters.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void ncm_get_char_size_num(u8 *s, s32 *wide, s32 *single) {
     s32 i;
 
@@ -51,7 +53,8 @@ void ncm_get_char_size_num(u8 *s, s32 *wide, s32 *single) {
 
 /* The x that centres s on the 640-dot screen, where a two-byte character is `width` dots wide and a one-byte one
    half of that. The two-thirds branch never runs: the font test it asks always answers 1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 ncm_center_x(u8 *s, s32 width) {
     s32 wide = 0;
     s32 single = 0;
@@ -69,7 +72,8 @@ s32 ncm_center_x(u8 *s, s32 width) {
 /* Draws str at x, y in text colour col. Each two-character code that starts with % is drawn in colour col2 instead:
    %s the chosen slot's name, %y a number from net_common_w, %1 and %2 slot 1's and slot 2's names (File 2 adds %v);
    any other code draws a full-width %. A two-byte character is size dots wide and a one-byte one half of that.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 ncm_str_disp_sub (mh1-xbox src/main/ncm/ncm_nm.c, MIT)
 void ncm_str_disp_sub(u8 *str, s32 x, s32 y, s32 col, s32 col2, s32 size) {
     u8 buf[128];
@@ -184,7 +188,8 @@ void ncm_str_disp_sub(u8 *str, s32 x, s32 y, s32 col, s32 col2, s32 size) {
 
 #ifdef VERSION_F1   /* File 2's is in network_screens.c */
 /* Clears the network screens' work and loads their pictures.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void start_net_screens(void) {
     memset(&net_common_w, 0, US_F1(0x160, sizeof(NetCommonWork)));
     load_net_pictures(D_0068C704, D_0068C740);
@@ -195,7 +200,8 @@ void start_net_screens(void);
 
 /* One frame of the network screens: the first call sets them up for task a, the next ones run the network menus
    (ms_network_sub) until they end or are left, and after that each frame loads the text font's page.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void run_net_screens(void *a) {
     switch (gNetScreensStep[0]) {
     case 0:
@@ -216,7 +222,8 @@ void run_net_screens(void *a) {
 }
 
 /* Draws help page n's lines.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void draw_help_page(s32 n) {
     s16 at;
     s16 y;
@@ -249,7 +256,8 @@ void draw_help_page(s32 n) {
 }
 
 /* Draws the lines of short help page n (1 to 13), each at the page's x, or centred when the page gives no x.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void draw_short_help_page(s32 n) {
     s16 at;
     s16 y;

@@ -1993,6 +1993,7 @@ extern u8 D_006D54D0[];
 extern u8 D_006D54E0[];
 extern u8 D_006D54F0[];
 
+/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/effects_pools_and_room_camera_port_f2.c. */
 /* Motion kind 0x10 at a spot: walks to it (unless within 40), slides into place on motion D_006D54D0, plays D_006D54E0
    and holds it for 434 frames (217 at double speed), putting on player flag unkAD6 (below 0x200) for our player,
    then plays D_006D54F0 and stands. A motion change makes it stand.

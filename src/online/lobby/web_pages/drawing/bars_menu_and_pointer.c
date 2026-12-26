@@ -22,13 +22,15 @@ u32 strlen(const char *);
 s32 SoftKeyboard_move(u8 *, s32, s32);
 
 /* Draws layer 2's objects: the scroll bars and the status line.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsHScrlBarTrans(void) {
     PageObj_DrawLayer(BLAYER_BARS);
 }
 
 /* Makes the bar at the page's right edge (mode 1): 16 by 380, below the top margin.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgVScroll_Create(s32 mode) {
     BrowserObj *obj;
 
@@ -60,7 +62,8 @@ void DlgVScroll_Create(s32 mode) {
 }
 
 /* The right bar's step: its look follows the state dlgVScrollState; 3 and 4, a press, go back to 2 on the fourth frame.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgVScroll_Update(BrowserObj *obj) {
     switch (gBrowserWork->dlgVScrollState) {
     case 1:
@@ -90,13 +93,15 @@ void DlgVScroll_Update(BrowserObj *obj) {
 }
 
 /* Draws layer 2's objects, as BsHScrlBarTrans does.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsVScrlBarTrans(void) {
     PageObj_DrawLayer(BLAYER_BARS);
 }
 
 /* Makes the bar at the page's bottom edge (mode 1): 584 by 16.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgHScroll_Create(s32 mode) {
     BrowserObj *obj;
 
@@ -128,7 +133,8 @@ void DlgHScroll_Create(s32 mode) {
 }
 
 /* The bottom bar's step, as DlgVScroll_Update with dlgHScrollState.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgHScroll_Update(BrowserObj *obj) {
     switch (gBrowserWork->dlgHScrollState) {
     case 1:
@@ -158,13 +164,15 @@ void DlgHScroll_Update(BrowserObj *obj) {
 }
 
 /* Draws layer 2's objects, as BsHScrlBarTrans does.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsTitleBarTrans(void) {
     PageObj_DrawLayer(BLAYER_BARS);
 }
 
 /* Makes the line under the bottom bar (mode 1), as wide as the screen less its margins.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgStatus_Create(s32 mode) {
     BrowserObj *obj;
 
@@ -195,7 +203,8 @@ void DlgStatus_Create(s32 mode) {
 }
 
 /* The line's step: its look follows the state dlgStatusState.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgStatus_Update(BrowserObj *obj) {
     switch (gBrowserWork->dlgStatusState) {
     case 4:
@@ -217,13 +226,15 @@ void DlgStatus_Update(BrowserObj *obj) {
 }
 
 /* Draws layer 3's objects: the menu.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsToolMenuTrans(void) {
     PageObj_DrawLayer(BLAYER_MENU);
 }
 
 /* Makes the menu (mode 1): 200 by 150 at 200, 150.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgMenu_Create(s32 mode) {
     BrowserObj *obj;
 
@@ -254,7 +265,8 @@ void DlgMenu_Create(s32 mode) {
 }
 
 /* The menu's step: its look follows the state dlgMenuState.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgMenu_Update(BrowserObj *obj) {
     switch (gBrowserWork->dlgMenuState) {
     case 0:
@@ -271,7 +283,8 @@ void DlgMenu_Update(BrowserObj *obj) {
 
 /* Starts typing on msg with room for len characters (at most 255), and keeps a copy of it as the soft keyboard's text:
    an empty one when msg is too long.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_OpenKeyboard(char *msg, s16 len, s32 color) {
     if ((u32)len > 0xFF) {
         len = 0xFF;
@@ -286,7 +299,8 @@ void Browser_OpenKeyboard(char *msg, s16 len, s32 color) {
 
 /* A frame of the soft keyboard, for whatever form text is being typed: draws and steps it, and on its answer ends
    it and returns the typed text (1 accepted; -1 cancelled: the first byte is then -1), else 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 char *Browser_RunKeyboard(void) {
     s8 r;
 
@@ -309,13 +323,15 @@ char *Browser_RunKeyboard(void) {
 }
 
 /* Draws layer 4's objects: the soft keyboard.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsSoftKbdTrans(void) {
     PageObj_DrawLayer(BLAYER_KEYBOARD);
 }
 
 /* Makes the soft keyboard's object (mode 1).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgInput_Create(s32 mode) {
     BrowserObj *obj;
 
@@ -346,7 +362,8 @@ void DlgInput_Create(s32 mode) {
 }
 
 /* The soft keyboard's step: its look follows the state dlgInputState.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgInput_Update(BrowserObj *obj) {
     switch (gBrowserWork->dlgInputState) {
     case 2:
@@ -362,7 +379,8 @@ void DlgInput_Update(BrowserObj *obj) {
 }
 
 /* Draws layer 8's objects: the pointer.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072ED80
 // src: MH1 0x005E4C80
 void BsCursorTrans(void) {
@@ -370,7 +388,8 @@ void BsCursorTrans(void) {
 }
 
 /* Makes the pointer (mode 1): 20 by 20 at 150, 100.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgPointer_Create(s32 mode) {
     BrowserObj *obj;
 
@@ -402,7 +421,8 @@ void DlgPointer_Create(s32 mode) {
 }
 
 /* The pointer's step: its look follows the state dlgPointerState.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgPointer_Update(BrowserObj *obj) {
     switch (gBrowserWork->dlgPointerState) {
     case 2:
@@ -432,7 +452,8 @@ void DlgPointer_Update(BrowserObj *obj) {
    height is read through `target`, x and y through the plain list. The original works this one address out apart
    from the list's other reads (lui/ori, then a load at offset 0), as it does in Page_Click and Page_PointAt, which
    have the same form. The glow's step is 40 in File 2.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 src/lobby/browser_dialogs.c DlgPointer_Draw (mh2-decomp, CC0), with Outbreak's status bar test
 void DlgPointer_Draw(BrowserObj *obj) {
     u16 i;
@@ -619,7 +640,8 @@ done:
 }
 
 /* Draws the dialog box's layer of page objects.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072F660
 // src: MH1 0x005E54A0
 void BsDialogTrans(void) {
@@ -627,7 +649,8 @@ void BsDialogTrans(void) {
 }
 
 /* Makes the dialog box (mode 1): 213 by 128 at 213, 128.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgBox_Create(s32 mode) {
     BrowserObj *obj;
 
@@ -662,7 +685,8 @@ void DlgBox_Create(s32 mode) {
 
 /* Draws the text box of the keyboard dialog and, when the keyboard closes, takes what was typed: into the page's text
    or password box, or, for a registration field, into the record being edited (gPersonalDataEdit).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 src/lobby/browser_draw.c DlgInput_Draw (mh2-decomp, CC0), with Outbreak's registration fields
 void DlgInput_Draw(BrowserObj *obj) {
     char *text;

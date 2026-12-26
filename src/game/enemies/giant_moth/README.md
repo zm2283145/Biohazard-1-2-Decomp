@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **giant moth**
 
-**This folder:** Giant moth (type 9).
+**This folder:** The giant moth (enemy type 9): how it flies, clings to walls and where it can be hit.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

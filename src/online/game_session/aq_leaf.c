@@ -508,7 +508,8 @@ s32 MatchPlayer_IsCoded(u8 id);
 #ifndef VERSION_F2   /* File 2 has its own (stubs_f2.c) */
 /* Writes the three lines of text of result record r: the time (hours, at most 99, and minutes) and what happened,
    by its id, with the names and map label it carries. Ids 12 and 13 and unknown ones write nothing.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Result_FormatRecordLines(AQRESULT *r, char *line1, char *line2, char *line3) {
     char label[64];
     u16 h;

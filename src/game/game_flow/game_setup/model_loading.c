@@ -201,7 +201,6 @@ void Room_LoadResourcesIfChanged(u8 room, u8 a, u8 b) {
     }
 }
 
-#ifdef NON_MATCHING /* 9 words: the inner 'no detail' test fuses into one branch and one add has its operands swapped */
 /* Releases the model and the motion set held in a character slot and marks the slot empty.
    Both games. */
 void CharModel_ClearSlot(s32 slot, DrawObjFull *obj) {
@@ -209,27 +208,16 @@ void CharModel_ClearSlot(s32 slot, DrawObjFull *obj) {
     u8 *high;
     s32 o = slot * 2;
     u8 *kind;
-    s32 t;
 
-    if (D_0070E4D4[o] != 0xFF) {
-        high = &(o + base)[5];
-        if (*high != 0xFF) {
-            if (*high == 1) {
-                t = 0x1100;
-            } else {
-                t = 0x1000;
-            }
-            CharModel_ReleaseSlotAssets(slot, obj, t);
-            kind = (u8 *)(o + (s32)base) + 4;
-            CharModel_ReleaseMotionSet(*kind);
-            *kind = 0xFF;
-            *high = 0xFF;
-        } else {
-            return;
-        }
+    if (D_0070E4D4[o] == 0xFF || *(high = &((u8 (*)[2])(base + 4))[slot][1]) == 0xFF) {
+        return;
     }
+    CharModel_ReleaseSlotAssets(slot, obj, *high == 1 ? 0x1100 : 0x1000);
+    kind = (u8 *)(o + (s32)base) + 4;
+    CharModel_ReleaseMotionSet(*kind);
+    *kind = 0xFF;
+    *high = 0xFF;
 }
-#endif
 
 /* Releases the model of every enemy in the enemy list (only when called with 1 and 1 or -1), then the motion store.
    Both games. */

@@ -1,5 +1,6 @@
 // cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 2 ONLY | game > enemies > common update > held_by_dog_f2.c */
+#include "common.h"
 /* Character action 5 steps while held by an enemy. */
 
 #include "held_grabbed.h"
@@ -18,7 +19,7 @@
 
 /* Action 5, step 8: a dog has jumped at the character: it falls on its back or its face, is bitten while it struggles
    with the dog, and gets up, kicks the dog off or dies.
-   Both games. */
+   File 2 only. */
 void Char_HeldByDog(DrawObjFull *o) {
     Enemy *by = NULL;
     DrawObjFull *who;

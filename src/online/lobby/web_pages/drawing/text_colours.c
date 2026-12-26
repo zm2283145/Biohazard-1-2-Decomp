@@ -8,7 +8,8 @@
 void Font_SetSlotColours(s32, s32, u32, u32, u32);
 
 /* Sets up the page's text colour table, starting with white.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_InitTextColors(void) {
     gBrowserWork->colors[0].used = 1;
     gBrowserWork->colors[0].color = -1;
@@ -22,7 +23,8 @@ void Browser_InitTextColors(void) {
 
 /* The browser's text colour as a palette slot: finds the one already made for color (0 means 1) and flag, else makes
    one in a free slot (2 to 15); 1 if none is free.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 u8 Browser_ColorSlot(s32 color, s32 flag) {
     u8 k;
     u8 i;

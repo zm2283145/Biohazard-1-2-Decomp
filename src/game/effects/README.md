@@ -10,9 +10,29 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [pool/](pool) | Creating, linking and updating effects | 35 |
+| [pool/](pool) | Smoke, sparks, blood and the like: making each effect, keeping it in the list, and moving it on each frame | 35 |
 
 ## Files here
+
+### [actor_swell_by_keys_f2.c](actor_swell_by_keys_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Task_SwellActorByKeys` | Makes an enemy grow in all three directions by three tables of keys while its motion 0x104 runs, and turns it red as it grows |
+
+### [contact_effects_and_flicker_f2.c](contact_effects_and_flicker_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Effect_SetBlastSize` | Sets how big an effect is, and how it is drawn in room 7 of scenario 40 |
+| `Effect_SpawnContactByKind` | Makes the effect of a contact of kind `kind` (1 to 14) at a spot; none for two weapons when rule bit 1 is set and we play together |
+| `Effect_SpawnWithFloorMark` | Makes two effects at a spot and one that fades out on the floor before it, all as big as `size` says, with a sound |
+| `Crow_SpawnFeatherBurst` |  |
+| `Task_FlickerThenFadeLight` | Makes a light flicker, fades it out and frees it |
 
 ### [eff_sample_piece_channels.c](eff_sample_piece_channels.c)
 
@@ -40,6 +60,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Effect_UpdateFalling` | Moves a falling effect by its velocity and keeps its follow-up point; ends it (and its children) when its owner is hidden or the effect reaches the owner's ... |
 | `func_0068FCB0` | Starts the effect callback task of a living player unless one is running (it records the low two bits of flags for the task); does nothing while either of two ... |
 | `EffectJob_SpawnDelayedEffectsAtList` | Starts effect 4 at each position of the list chosen by the job's first value, giving each the job's second value, then ends the job |
+
+### [effect_followers_f2.c](effect_followers_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Shot_LinkEffectUntilHit` | Hides a shot and links an effect turned to its owner; frees both once it is hit or 0x4B frames have passed |
+| `Effect_PlaceAtWeaponMuzzle` |  |
+| `Effect_SpawnAboveActor` | Spawns effect 0x83 lying flat, 150 above the actor |
+| `Effect_FollowTargetBone` | Keeps one of two followers (unk4 0 or 1) on its bone of its target: the bone's place and matrix |
 
 ### [effect_on_character_joint_f1.c](effect_on_character_joint_f1.c)
 
@@ -71,6 +102,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Effect_SampleTrackPose` | Samples every channel of one part's tracks at the effect's frame into out: position and scale (the key's value over 16) and the three angles as 16-bit turns |
+
+### [effect_parts_and_fragments_f2.c](effect_parts_and_fragments_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Effect_UpdateTimedParts` | Updates an effect of parts that follows its target's matrix, two frames at a time; at its end it starts again or is freed |
+| `Effect_UpdateFragmentShower` | Throws a fragment every 1 to 10 frames until 80 frames have gone |
+| `Effect_UpdateFallingFlare` | Falls, turning, from one of five points of its source, then fades out |
+| `Task_SoundWhenSwingPasses` | Makes one of two sounds when an effect that swings passes a point: up or down, in one of its two directions |
 
 ### [effect_random_angle_and_follow_f2.c](effect_random_angle_and_follow_f2.c)
 
@@ -166,6 +208,26 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Effect_InitSpark` | Starts a drifting spark: shows it at its start position with two random spins, an upward speed and a random sideways drift, for 5 frames before it fades |
 
+### [effect_spawns_and_flash_f2.c](effect_spawns_and_flash_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Effect_SpawnForEnemy` | Starts the effects of an enemy's death or arrival, by its type |
+| `Effect_SpawnRolledFragment` | Starts a fragment, rolled from the eight of a set, that is thrown any way and falls |
+| `Task_FlickerLightThenFade` | Flickers a light until its character's motion comes to one of three, then fades it out over a third of a second and ends |
+
+### [effect_spawns_by_kind_f2.c](effect_spawns_by_kind_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Effect_SpawnAtBoneByKind` | Starts the effect of number n for its owner, at its place from a bone; effects 10 and 14 are left out online under rule 1 |
+| `Effect_SpawnTintedGlintInTurn` | Starts one of three glints by chance at a place, tinted, and works out how long until the next of three turns |
+| `Char_SetPulseLight` | Lights a character brighter and darker again over 14 frames, in the colour of its pulse |
+
 ### [effect_texture_offsets_and_spinners.c](effect_texture_offsets_and_spinners.c)
 
 | Function | What it does |
@@ -227,6 +289,16 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Eff_SpawnWaterSplash` | Spawns scaled water-entry or wading surface effects at an actor's water height; match: built at -O3 |
 | `Effect_GetSpawnPoint` | Places an effect at a character's position, or at one of its model's joints, plus the offset turned by the character's heading and raised by 3 |
 | `Eff_UpdatePlayerWaterSplash` |  |
+
+### [effects_of_hits_and_sprays_f2.c](effects_of_hits_and_sprays_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate` |  |
+| `Effect_UpdateStepSplashes` | Splashes at five bones of an enemy whenever one goes into the water, or moves fast in it, but not more often than every half second |
+| `Effect_UpdateHeldSpray` | Keeps a spray at the muzzle of what a character holds, in four turns, and ends when the character stops |
 
 ### [landing_effects_f2.c](landing_effects_f2.c)
 

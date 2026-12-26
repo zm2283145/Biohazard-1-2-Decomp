@@ -29,7 +29,8 @@ s32 BsRequestCheck(void *);
 
 /* Keeps the browser moving until what was stopped has ended, then shows the page again: the page's request, the reading
    of its HTML (dropped at once) or the images.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F3920
 void wait_for_cancel_then_show_page(void) {
     MoveAndTransSet();
@@ -63,7 +64,8 @@ void wait_for_cancel_then_show_page(void) {
 /* The steps below wait for the page and its images to be in; each then does what its comment says. */
 
 /* Goes back (histDir 1) or forward (2) in the page history.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F3A20
 void wait_for_cancel_then_go_in_history(void) {
     MoveAndTransSet();
@@ -85,7 +87,8 @@ void wait_for_cancel_then_go_in_history(void) {
 }
 
 /* Sends the browser back to the start of its normal mode.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F3AB0 (the code of MH1's BsBody08_WaitCancel3; calls Browser_ResetToModeOne)
 void end_wait_and_reset_browser(void) {
     MoveAndTransSet();
@@ -100,7 +103,8 @@ void end_wait_and_reset_browser(void) {
 }
 
 /* Asks for the page at the address kept in gBrowserState->url.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void end_wait_and_request_url(void) {
     MoveAndTransSet();
     switch (gBrowserState->page) {
@@ -116,7 +120,8 @@ void end_wait_and_request_url(void) {
 }
 
 /* Loads the page again.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F3AB0 (the code of MH1's BsBody08_WaitCancel3; calls Page_ReloadOrShow)
 void end_wait_and_reload_page(void) {
     MoveAndTransSet();
@@ -131,7 +136,8 @@ void end_wait_and_reload_page(void) {
 }
 
 /* Ends the browser, with end type 1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F3BF0
 void wait_for_cancel_then_quit_one(void) {
     MoveAndTransSet();
@@ -147,7 +153,8 @@ void wait_for_cancel_then_quit_one(void) {
 }
 
 /* Ends the browser, with end type 2.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F3C60
 void wait_for_cancel_then_quit_two(void) {
     MoveAndTransSet();
@@ -163,7 +170,8 @@ void wait_for_cancel_then_quit_two(void) {
 }
 
 /* Once the request has its answer, puts up the network error dialog over the page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void wait_for_answer_then_show_error(void) {
     if (BsRequestCheck(gBrowserWork->urlWork) != 0) {
 #ifdef VERSION_F2
@@ -176,7 +184,8 @@ void wait_for_answer_then_show_error(void) {
 }
 
 /* Puts up the network error dialog over the page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F3D20
 void wait_for_cancel_then_show_error(void) {
     switch (gBrowserState->page) {

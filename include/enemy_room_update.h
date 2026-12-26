@@ -1,3 +1,92 @@
+#ifdef UPSTREAM_F2_PORT
+/* BOTH GAMES | include > enemy_room_update.h */
+#ifndef ENEMY_ROOM_UPDATE_H
+#define ENEMY_ROOM_UPDATE_H
+
+/* Placement copies a frame handler into the new enemy according to its update slot. */
+#include "enemy_step.h"
+#include "room_model_task.h"
+void AlphaHunter_Update(Thing *t);
+#ifdef VERSION_F1
+#include "giant_bee.h"
+#include "enemy_splash.h"
+#include "low_detail_zombie.h"
+#include "room_variant_step.h"
+
+void start_motion_0x64_then_advance(Thing *t);
+void Licker_Update(Thing *t);
+void Zombie_Update(Thing *t);
+void Dog_Update(Thing *t);
+void Enemy_RunActionByParity(Thing *t);
+void GiantSpider_Update(Thing *t);
+void Moth_Update(Enemy *t);
+void Caterpillar_Update(Thing *t);
+void Crowd_Update(Thing *t);
+void QueenLeech_Update(Thing *t);
+void RegisLicker_Update(Thing *t);
+void Neptune_Update(Thing *t);
+void Leechman_Update(Thing *t);
+void func_00655B10(Thing *t);
+void Enemy30_Update(Thing *t);
+void Scissortail_Update(Thing *t);
+void Cocoon_Update(DrawObjFull *o);
+void Thanatos_Update(Thing *t);
+void SlidingModel_Run(Thing *t);
+void TentacleTip_Update(Thing *t);
+void RustedRods_Update(Thing *t);
+void Enemy58_Update(Thing *t);
+void SeveredArms_Update(Thing *t);
+void tick_actor_6ffca0_saved_pose_primary(Thing *t);
+#else
+#include "actord.h"
+#include "actor_f2.h"
+
+void run_enemy_action_handler(Thing *t);
+void func_0060FFA0(ActorD *a);
+void func_005F8070(Thing *t);
+void Zombie_Update(Thing *t);
+void Dog_Update(Thing *t);
+void Enemy_RunActionByParity(Thing *t);
+void Crow_UpdateF2();
+void GiantBee_Update(Thing *t);
+void func_006ACB10(Thing *t);
+void Enemy11_Update();
+void Enemy12_Update();
+void Enemy_Step(Thing *t);
+void Enemy_RunFrameUnhittable(Thing *t);
+void func_0058B640(Thing *t);
+void Enemy18_Update();
+void QueenLeech_Update(Thing *t);
+void RegisLicker_Update(Thing *t);
+void GammaHunter_UpdateF2();
+void func_00666FE0(Thing *t);
+void update_actor_frame(ActorD *a);
+void Enemy32_Update();
+void Caterpillar_UpdateF2();
+void Enemy_RunFrameByAction(Thing *t);
+void Enemy35_Update();
+void Scissortail_Update(Thing *t);
+void Enemy41_UpdateB();
+void Thanatos_Update(Thing *t);
+void Enemy44_Update();
+void Enemy45_Update();
+void Enemy_RunFrameFlagged(Thing *t);
+void Enemy48_Update();
+void Enemy49_Update();
+void Enemy_RunActionTableAndTell(Thing *t);
+void TentacleTip_Update(Thing *t);
+void RustedRods_Update(Thing *t);
+void Enemy_RunFrameByActionWithMessage(ActorF2 *a);
+void Enemy_RunActionAndRestorePos(Thing *t);
+void SeveredArms_Update(Thing *t);
+void tick_actor_6ffca0_saved_pose_primary(Thing *t);
+void Enemy_RunFrameSavingPlace(ActorF2 *a);
+void Actor_UpdateByTable(Thing *t);
+#endif
+
+#endif
+
+#else
 #ifndef ENEMY_ROOM_UPDATE_H
 #define ENEMY_ROOM_UPDATE_H
 
@@ -81,6 +170,8 @@ void SeveredArms_Update(Thing *t);
 void tick_actor_6ffca0_saved_pose_primary(Thing *t);
 void Enemy_RunFrameSavingPlace(ActorF2 *a);
 void func_00653730(Thing *t);
+#endif
+
 #endif
 
 #endif

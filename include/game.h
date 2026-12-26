@@ -1,3 +1,128 @@
+#ifdef UPSTREAM_F2_PORT
+/* BOTH GAMES | include > game.h */
+#ifndef GAME_H
+#define GAME_H
+
+#include "common.h"
+
+/* The game's state while a scenario runs (0x48BF60, 0xD0 bytes; cleared when a game starts). */
+typedef struct {
+    s8 state;           /* 0x00: the game task's state (GameTask_RunPhase's switch) */
+    s8 step;            /* 0x01: steps inside a state */
+    s8 step2;           /* 0x02 */
+    s8 step3;           /* 0x03 */
+    u8 unk4[4];
+    s16 timer;          /* 0x08 */
+    s16 unkA;           /* 0x0A */
+    s16 unkC;           /* 0x0C */
+    u8 unkE[0x18 - 0xE];
+    s32 playFrames;          /* 0x18: frames played (the game ends at 540000, 2.5 hours) */
+    u8 unk1C;
+    u8 playerNo;           /* 0x1D: our player number */
+    union {
+        u8 unk1E[0x2];
+        struct {
+            s8 unk_1E;               /* 0x1E / 0x1E */
+            u8 unk1F[1];
+        };
+    };
+    s8 unk20[7];        /* 0x20: (indexed by unk27) the player-id table to use */
+    s8 unk27;           /* 0x27 */
+    s8 msgPlaying;      /* 0x28: a message (scripted cutscene) plays: Msg_BeginNext sets it, MsgPlay_End clears it */
+    s8 unk29;           /* 0x29 */
+    u8 unk2A;
+    s8 unk2B;           /* 0x2B: the characters are set up already */
+    u8 unk2C[3];
+    u8 unk2F;           /* 0x2F */
+    u8 timeH;           /* 0x30: play time (hours, minutes, seconds, frames) */
+    u8 timeM;           /* 0x31 */
+    u8 timeS;           /* 0x32 */
+    u8 timeF;           /* 0x33 */
+    u8 unk34;
+    u8 unk35;           /* 0x35 */
+    s8 unk36;           /* 0x36 */
+    u8 unk37;           /* 0x37 */
+    u8 unk38;
+    s8 unk39;           /* 0x39: a message is up */
+    s8 unk3A;           /* 0x3A */
+    u8 msgCount;           /* 0x3B: messages in msgs */
+    s8 unk3C;           /* 0x3C: a movie is playing */
+    u8 unk3D[1];
+    u8 unk3E;                        /* 0x3E / 0x3E */
+    u8 playerMotionsLoaded;           /* 0x3F: the player motions are loaded */
+    u8 unk40[0x54 - 0x40];
+    s32 bgm[3];         /* 0x54: the music on each ADX stream (main's options.c) */
+    s8 unk60;           /* 0x60: (set by script op script_op_raise_global_request_4bae30) */
+    u8 unk61;
+    u8 unk62;           /* 0x62: offline */
+    s8 unk63;           /* 0x63 */
+    u8 unk64;           /* 0x64: a room is being set up */
+    u8 unk65;
+    u8 msgs[19][3];     /* 0x66: the messages being shown: text (two bytes), speaker */
+    u8 unk9F[1];
+    u8 unkA0;                        /* 0xA0 / 0xA0 */
+    u8 unkA1[5];        /* 0xA1: per player, its voice bank (character kind + 1; 0: none) */
+    s8 unkA6;           /* 0xA6 */
+    s8 ownCharOut;      /* 0xA7: our character is out (collapsed or gone): ScenarioEnd_Countdown fades out and ends */
+    u8 unkA8[2];
+    s8 unkAA;                        /* 0xAA / 0xAA */
+    u8 unkAB[1];
+    u8 itemMessagesLoaded;           /* 0xAC: the common item messages are loaded */
+    u8 mapLoaded;           /* 0xAD: the room's map (and its messages) are loaded */
+    u8 filesScreenLoaded;           /* 0xAE: the files screen is loaded */
+    u8 unkAF;
+    u8 unkB0;           /* 0xB0: the map was opened for the virus gauge */
+    u8 unkB1;           /* 0xB1: 0 watching the gauge, 1/2 the map open for it */
+    s16 unkB2;          /* 0xB2: frames before it closes */
+    u8 unkB4[2];
+    u8 unkB6;           /* 0xB6: (offline) a bit per ... */
+    s8 unkB7;           /* 0xB7 */
+    u8 unkB8;
+    u8 unkB9;           /* 0xB9: 1 the map can't be opened, 2 ... */
+    u8 difficulty;           /* 0xBA: (game start byte 2) */
+    u8 unkBB;
+    s8 unkBC;           /* 0xBC */
+    u8 unkBD;
+    u8 enemySetCount;           /* 0xBE: enemy set entries (gEnemySets) */
+    u8 unkBF;           /* 0xBF: characters in the game */
+    union {
+        u8 unkC0[0x4];
+        struct {
+            u32 unk_C0;              /* 0xC0 / 0xC0 */
+        };
+    };
+    union {
+        struct {
+            u8 mapOpen;           /* 0xC4: the offline overlay's per-frame work is paused */
+            u8 unkC5;
+            u8 unkC6;           /* 0xC6: (game start byte 1) */
+            union {
+                u8 unkC7[0x3];
+                struct {
+                    u8 unk_C7;               /* 0xC7 / 0xC7 */
+                    u8 unk_C8[2];
+                };
+            };
+            s8 unkCA;           /* 0xCA */
+            u8 unkCB;           /* 0xCB: (online) a bit per player */
+        };
+#ifdef VERSION_F2
+        struct {
+            u8 unkC4[4];
+            s32 unkC8;          /* 0xC8: (File 2) frames; func_0034F0B0 adds them to the block's time */
+        };
+#endif
+    };
+    u8 unkCC[0xD0 - 0xCC];
+} GameState;
+
+extern GameState gGame;
+
+void GamePhase_Enter(s8 state);
+
+#endif
+
+#else
 #ifndef GAME_H
 #define GAME_H
 
@@ -117,5 +242,7 @@ typedef struct {
 extern GameState gGame;
 
 void GamePhase_Enter(s8 state);
+
+#endif
 
 #endif

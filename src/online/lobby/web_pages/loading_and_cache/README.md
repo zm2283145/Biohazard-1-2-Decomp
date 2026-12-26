@@ -28,14 +28,14 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Url_ClearBase` | Clears the base address |
 | `bs_url_end` | Returns the end of a URL's path: its '?', its '#' or its end |
 | `Url_FindLastSlash` | Returns the last '/' before end, or NULL when there is none from start on |
-| `bs_url_slash` | Returns the first '/' from p up to end, or NULL. File 1 JP/US + |
-| `bs_url_slash_slash` | Returns the first "//" in url up to end, or NULL. File 1 JP/US + |
-| `bs_url_dot_slash` | Returns the first "/./" in url up to end, or NULL. File 1 JP/US + |
-| `bs_url_dot_dot_slash` | Returns the first "/../" in url up to end, or NULL. File 1 JP/US + |
+| `bs_url_slash` | Returns the first '/' from p up to end, or NULL. File 1 JP/US + File 2 only |
+| `bs_url_slash_slash` | Returns the first "//" in url up to end, or NULL. File 1 JP/US + File 2 only |
+| `bs_url_dot_slash` | Returns the first "/./" in url up to end, or NULL. File 1 JP/US + File 2 only |
+| `bs_url_dot_dot_slash` | Returns the first "/../" in url up to end, or NULL. File 1 JP/US + File 2 only |
 | `BsUrlParse` | Resolves url in place against base, or against the page's base URL when base is NULL or empty: made absolute, "//" collapsed, "/../" and "/./" removed (for ... |
-| `bs_url_extension` | The last '.' of the path's last segment, or NULL. File 1 JP/US + |
+| `bs_url_extension` | The last '.' of the path's last segment, or NULL. File 1 JP/US + File 2 only |
 | `bs_url_path` | The path of the address p: after "file://", else from the first '/' after the "//"; NULL when there is none |
-| `Url_ExtToContentType` | Returns url's file type by its extension, case ignored: URL_TYPE_HTML (".htm", ".html"), _PNG, _BMP, _MMBBIN, or URL_TYPE_NONE. File 1 JP/US + |
+| `Url_ExtToContentType` | Returns url's file type by its extension, case ignored: URL_TYPE_HTML (".htm", ".html"), _PNG, _BMP, _MMBBIN, or URL_TYPE_NONE. File 1 JP/US + File 2 only |
 | `Url_ResolveRelative` | Makes url absolute in place: a relative url gets base's directory (or base's host, for a url starting with '/') in front; a directory (isBase, no file name) ... |
 
 ### [asking_for_a_page.c](asking_for_a_page.c)
@@ -142,8 +142,8 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 |---|---|
 | `percent_encode_text` | Writes every byte of s as %XX to d; returns the length written |
 | `sjis_pair_to_euc_row_cell` | A double-byte character from Shift-JIS to EUC-JP. File 2 also turns a second byte of 0xA0 into 0xFE of the row before |
-| `euc2sjis_sub` | Converts one double-byte character from EUC-JP to Shift-JIS. File 1 JP/US + |
-| `sjis_string_to_euc_in_place` | Converts s from Shift-JIS to EUC-JP in place; half-width katakana become '_'. File 1 JP/US + |
+| `euc2sjis_sub` | Converts one double-byte character from EUC-JP to Shift-JIS. File 1 JP/US + File 2 only |
+| `sjis_string_to_euc_in_place` | Converts s from Shift-JIS to EUC-JP in place; half-width katakana become '_'. File 1 JP/US + File 2 only |
 | `euc_string_to_sjis_in_place` | Rewrites an EUC string as Shift-JIS in place; codes 0x8EA1 to 0x8EFE (half-width kana) lose the 0x8E. match: euc2sjis_sub is static here, so mwcc keeps len, i ... |
 
 Made by `tools/signs.py`.

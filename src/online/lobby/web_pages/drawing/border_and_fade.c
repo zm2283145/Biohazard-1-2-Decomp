@@ -18,7 +18,8 @@
 
 /* Draws the frame around the page: plain borders, or the title bar and its buttons, then any fade. File 2's title bar
    draws one wide picture for each style where File 1 puts two or three pieces together.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void draw_page_frame_and_fade(void) {
     BrowserState *state = gBrowserState;
     s16 bottom;

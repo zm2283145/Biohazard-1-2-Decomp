@@ -294,9 +294,11 @@ s32 project_integer_world_xz(MapView *view, s32 x, s32 z, f32 *out) {
     return 1;
 }
 
+/* NOT USED BY FILE 2: its own is in menus/inventory_map_and_files/files_background_f2.c. */
 #ifdef VERSION_F2
 /* Writes the drawing packet of an item message sprite from its geometry and returns the end of the packet.
-   File 2 (File 1 keeps a static copy in files_sparks_f1.c). */
+   File 2 (File 1 keeps a static copy in files_sparks_f1.c).
+   File 2 only. */
 void *append_sprite_geometry(u8 *p, s32 *s, void **uv) {
     ((u64 *)p)[0] = 0x8001 | ((u64)0x64000000 << 32);
     ((u64 *)p)[1] = 0x535310;

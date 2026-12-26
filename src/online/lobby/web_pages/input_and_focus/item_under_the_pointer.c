@@ -13,7 +13,8 @@
 
 /* Puts the focus on the page item under the pointer; over a scroll bar or over no item the focus stays as it was. Sets
    the status line to show the page's title when the page has a status bar, and when no item is under the pointer.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 src/lobby/page_input.c Page_PointAt (mh2-decomp, CC0)
 void Page_PointAt(void) {
     s32 i;

@@ -27,7 +27,8 @@ extern void (*gBrowserEndSteps[])(void);
 
 /* Closes the browser: frees the cached pictures, ends the web download, and loads the font and text list the lobby
    uses.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void close_browser_and_restore_font(void) {
     ImgCache_Clear();
     HttpTaskCleanup();
@@ -37,7 +38,8 @@ void close_browser_and_restore_font(void) {
 
 /* On a request to leave the browser, once: cancels the requests and waits for them in a step picked by how far the page
    has loaded (asked for: 15; images: 12), or else quits straight away.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_StartLeaving(void) {
     switch (gBrowserLeaving) {
     case 0:
@@ -64,7 +66,8 @@ void Browser_StartLeaving(void) {
 
 /* One frame of the browser: reads the pad, runs the downloads and the leave request, runs the current screen's step and
    draws; returns the browser's result.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Browser_RunFrame(void) {
     Browser_ReadPad();
     BrowserReq_UpdateAll();
@@ -75,7 +78,8 @@ s32 Browser_RunFrame(void) {
 }
 
 /* Waits for the browser's answer, then quits the browser and moves it to its last stage.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Page_WaitPostThenLeave(void) {
     if (BsRequestCheck(gBrowserWork->urlWork) != 0) {
 #ifdef VERSION_F2
@@ -89,7 +93,8 @@ void Page_WaitPostThenLeave(void) {
 
 /* Counts down the page's style wait, its META refresh delay (while the menu, input and box states allow) and the timer
    of the last move. Returns 1 when the refresh delay has run out and the new address is being loaded, else 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Browser_Timers(void) {
     u8 *wait = &gBrowserState->styleWait;
     s32 *refresh;
@@ -129,7 +134,8 @@ s32 Browser_Timers(void) {
 }
 
 /* Loads the browser's pictures and sets up each of its drawing parts.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Page_CreateFrame(void) {
     load_browser_static_graphics(3);
     load_browser_static_graphics(4);
@@ -149,7 +155,8 @@ void Page_CreateFrame(void) {
 
 /* BsQuitMain: lobby web browser, quit main.
    The browser's end mode: runs the current step of closing the browser, then sets the render state.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsQuitMain(void) {
     gBrowserEndSteps[gBrowserState->step]();
     BsSetRenderState(0x14, 0xFF000000);

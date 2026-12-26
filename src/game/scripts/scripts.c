@@ -1242,7 +1242,8 @@ s32 Scr_IfDifficulty(u32 *args) {
 
 /* script_op_set_room_timer: room script command, set room timer.
    Op 0xF2.
-   Both games; File 2 rooms keep 32 counters and the scenario block's table is at +0x30. */
+   Both games; File 2 rooms keep 32 counters and the scenario block's table is at +0x30.
+   Both games. */
 s32 script_op_set_room_timer(s32 *args) {
     s32 a = args[0];
     s32 b = args[1];

@@ -1,8 +1,11 @@
 /* FILE 2 ONLY | game > enemies > gamma hunter > step_tables_f2.c */
+#include "common.h"
 /* The first table selects an action. The following tables select a step within that action. */
 #include "gamma_hunter_steps.h"
 
 /* Actions. */
+void GammaHunter_StepDieForward(Enemy *t);
+
 EnemyStep D_00718440[5] = {
     func_0057E910,
     GammaHunter_Move,
@@ -50,7 +53,7 @@ EnemyStep jtbl_006D62B0[9] = {
     func_00581630,
     func_005817F0,
     GammaHunter_GetUpStep,
-    f2_func_00581A00,
+    GammaHunter_StepDieForward,
     func_00581BA0,
     GammaHunter_GetUpLastStep,
     func_00581D90,

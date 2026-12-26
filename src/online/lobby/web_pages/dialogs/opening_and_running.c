@@ -27,14 +27,16 @@
 extern void (*gDialogRunSteps[])(void);
 
 /* Runs the dialogs' step (BrowserSub.dlgStep, DLG_STEP_*).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00739070
 void BsCsMain(void) {
     gDialogRunSteps[gBrowserSub->dlgStep]();
 }
 
 /* Closes the dialog with the sound of its answer (1 yes, 0 no) and gives the pad back to the page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Dialog_Close(s32 yes) {
     switch ((u8)yes) {
     case 0:
@@ -49,7 +51,8 @@ void Dialog_Close(s32 yes) {
 }
 
 /* Keeps the login id a sign-up page gives in its comment (MH2's Form_SetLoginId, without the second copy).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Form_SetLoginId(u8 *id) {
     strcpy(gBrowserState->formLoginId, (char *)id);
     /* match: the byte read stays only with a return after the test. */
@@ -60,7 +63,8 @@ void Form_SetLoginId(u8 *id) {
 
 /* Opens the dialog box of a kind (BDLG_KIND_*) with the choice cursor on choice number cursor (MH2's
    Browser_OpenDialog).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_OpenDialog(s8 kind, s8 cursor) {
     gBrowserWork->dlgBoxKind = kind;
     gBrowserWork->dlgPointerState = BDLG_POINTER_HIDDEN;
@@ -71,7 +75,8 @@ void Browser_OpenDialog(s8 kind, s8 cursor) {
 /* Keeps what the page is to the game and opens the dialog it asks for (MH2's Page_SetKind): on the menu reached from
    the top page with another login id than the one kept, and after a sign-up or a password change, the box about
    keeping the login; on the sign-up's top page with a login id kept, the yes or no box.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Page_SetKind(s8 kind) {
     gBrowserState->pageKind = kind;
     switch (kind) {

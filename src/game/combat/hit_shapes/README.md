@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [combat](..) > **hit shapes**
 
-**This folder:** Hit shapes: overlaps and pushing apart.
+**This folder:** The shapes used to test hits: whether two of them overlap, and pushing them apart.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
@@ -16,6 +16,18 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `resolve_body_overlap` |  |
 | `push_actor_pair_apart` | Pushes registered actors ki and kj apart by `push` (the move that takes ki out of kj), and adds what they moved to gHitPushes |
 | `get_actor_weight` | Gives how heavy an actor is: of two overlapping actors the lighter is pushed away |
+
+### [actor_pushing_port_f2.c](actor_pushing_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `update_all_hit_shapes` |  |
+| `push_actor_pair_apart` | Pushes registered actors ki and kj apart by `push` (the move that takes ki out of kj), and adds what they moved to gHitPushes |
+| `get_actor_weight` |  |
+
+Drafts that do not match the game yet: `resolve_body_overlap`.
 
 ### [hit_shape_building.c](hit_shape_building.c)
 

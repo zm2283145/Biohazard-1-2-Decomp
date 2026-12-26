@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **regis licker**
 
-**This folder:** Regis Licker (type 20).
+**This folder:** The Regis Licker (enemy type 20): what a hit does to it, and its tongue slash aimed up or down at its target.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

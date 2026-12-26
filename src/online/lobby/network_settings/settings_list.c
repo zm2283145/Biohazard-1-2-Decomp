@@ -26,14 +26,16 @@ s64 yn_netcnf_get_num(YnNetcnf *n);
 #define W gNetSettingsWork
 
 /* Leaves the settings screens: resets their step and unloads the network configuration modules.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void end_settings_screens(void) {
     set_yn_font(0);
     yn_netcnf_exit((YnNetcnf *)gNetSettingsWork->unk1180);
 }
 
 /* Goes to settings screen step `v`, remembering the step it came from, with the confirm sound.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void go_to_settings_screen(s8 v) {
     gNetSettingsWork->backStep = gNetSettingsWork->step;
     gNetSettingsWork->step = v;
@@ -43,7 +45,8 @@ void go_to_settings_screen(s8 v) {
 }
 
 /* 1 when the memory card being read is no longer in its slot.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 is_card_slot_lost(void) {
     s32 seen = 0;
     u8 *mc;
@@ -59,7 +62,8 @@ s32 is_card_slot_lost(void) {
 }
 
 /* Draws the picture of the current screen's button set.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void draw_step_part(void) {
     s8 set = gNetSettingsWork->buttonSet;
 
@@ -84,7 +88,8 @@ void draw_step_part(void) {
    for confirm; returns 1 then. Otherwise -1 when none matches, -2 with no memory card, -3 when the matching
    setting's device cannot be used, -4 when the proxy settings differ from last time and -5 when the card's first
    setting has the wrong magic number. 0 while working.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 offer_stored_settings(void) {
     s32 i;
     s32 r;
@@ -163,7 +168,8 @@ s32 offer_stored_settings(void) {
 
 /* One frame of reading the settings list: finds a memory card, reads its settings files and fills the entries.
    Returns 0 while busy, 1 when the list is ready, -2 with no card, -1 or -3 when reading fails.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_settings_list(void) {
     s32 found;
     u8 slot;
@@ -260,7 +266,8 @@ s32 read_settings_list(void) {
 }
 
 /* Draws the parts of the screen that the current screen number shows.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void draw_settings_screen(void) {
     switch (W->unk4A) {
     case 1:

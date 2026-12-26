@@ -76,6 +76,7 @@ void Msg_CheckSkipRequest(void) {
     }
 }
 
+/* NOT USED BY FILE 2: its own is in game/game_flow/messages/message_play_port_f2.c. */
 /* Plays a message, one step per call: (0) starts the stream or movie, (1) waits for the stream, (2) waits for the
    movie to start, (3) runs each frame until the message ends or is skipped.
    File 1 only. */

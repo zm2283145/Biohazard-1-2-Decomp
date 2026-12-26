@@ -372,6 +372,7 @@ void Placement_CreateRoomEnemies(void) {
 }
 #endif
 
+/* NOT USED BY FILE 2: its own is in game/enemies/targeting/player_choice_f2.c. */
 /* Copies the four numbers that say which players an enemy prefers to target from the table, by its enemy set's row
    and its choice.
    File 1 only. */
@@ -408,7 +409,8 @@ void Enemy_LoadTargetPriorities(Thing *t) {
 
 /* Sets an enemy up from its enemy set: health, place and direction, size, target and the numbers that say how it
    behaves.
-   Both games; File 2 also starts a few more fields. */
+   Both games; File 2 also starts a few more fields.
+   Both games. */
 void Enemy_SetUpFromSet(Thing *t, EnemySet *e) {
     s16 i;
 
@@ -574,7 +576,8 @@ extern u16 gOptionsRoom[];
 void clear_entity_control_and_assign_category_reset_code_candidate(Thing *t);
 /* Loads an enemy set entry's state into its enemy when the entry is in the current room (health, posture and the
    action its type starts in); otherwise hides the enemy and sets its reset code.
-   Both games; File 2 gives type 32 code 6, drops type 33 and starts type 45 in action 7 instead. */
+   Both games; File 2 gives type 32 code 6, drops type 33 and starts type 45 in action 7 instead.
+   Both games. */
 void EnemySet_ApplyToEnemy(Thing *t, EnemySet *rec) {
     if (t != NULL) {
         if (rec->room == gOptionsRoom[0]) {

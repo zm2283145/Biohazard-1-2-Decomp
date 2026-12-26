@@ -11,10 +11,36 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [collision/](collision) | Floor heights, walls and triangles of the room | 19 |
-| [lights/](lights) | Room lighting and fog | 51 |
-| [objects/](objects) | Objects in the room, the grid they stand on, and pushing them | 99 |
+| [lights/](lights) | The room's lighting and fog | 51 |
+| [objects/](objects) | Objects in the room, the grid they stand on, and pushing them | 130 |
 
 ## Files here
+
+### [ask_and_answer_jobs_f2.c](ask_and_answer_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EvFlag_IsSet` | Whether event flag n is set |
+| `Job_AskWhenTwoFlagsAreUp` | Asks once event flag 35 and one of two more are set; before that it only says that nothing happens |
+| `Job_AskWhenFlag35IsUp` | Asks once event flag 35 is set; before that it shows line 37 |
+| `Job_AskWhenFlag35IsUpB` | Asks once event flag 35 is set; before that it shows line 27 |
+| `Job_AskWhenFlag35IsUpC` | Asks once event flag 35 is set; before that it shows line 12 |
+| `Job_AskThenTryToOpen` | Asks, then waits a second and sets its flag, or only says no while flag 4 of the player is not set |
+| `Job_AskThenSetFlagWithSound` | Asks, and for yes sets its flag with a sound |
+| `Job_OfferOneOfFourItems` | Asks whether to use the first of four items that the character has and that was not used yet, uses it up and sets its flag |
+| `Job_OfferItemLeftAtSpot` | Asks whether to use an item that our character left at a spot, uses it up and sets a flag |
+
+### [ask_to_use_item_jobs_f2.c](ask_to_use_item_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EvFlag_IsSet` | Whether event flag n is set |
+| `Job_AskToUseItemHere` | Asks a player who has item 0x2D1E whether to use it here, and for a yes uses it up and sets its flags; one without it is told what is missing |
+| `Job_AskThenSetFlag` | Asks the player in front of a camera, and for a yes sets its event flag with a sound |
 
 ### [bone_tree_setup_f2.c](bone_tree_setup_f2.c)
 
@@ -24,6 +50,27 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `init_bone_tree_mode2` | Builds a bone tree from skeleton `skel` by calling Bone_InitTree with mode 2 (its third argument, which it does not use, is 0) |
 | `init_bone_tree_mode1` | Builds a bone tree from skeleton `skel` by calling Bone_InitTree with mode 1; the caller's third argument goes on unchanged (Bone_InitTree does not use it) |
+
+### [climb_and_press_jobs_f2.c](climb_and_press_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_RunClimb` | Has the player climb at a zone that no one else has claimed: he goes to the spot, climbs, and the zone's flag is set |
+| `Job_RunPressAlong` | Shows lines one after another, with a sound for each, and waits for the button after every one; then it sets its flag |
+| `Job_AskToResetSetCounter` | Shows how many are left of what an enemy set counts and asks whether to count one off |
+
+### [door_damage_and_zone_test_f2.c](door_damage_and_zone_test_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Flags_HasBit` | Whether a bit of a word is set |
+| `Door_TakeDamage` | Takes damage off a door, or off one of the other things that can break: a door that is through opens, with its effect, when it is in the room that is shown |
+| `Zone_ContainsCharacter` | Whether a zone has a point in it for this character: each kind of zone has a test of its own, such as whom it is for, whether its door is closed, or what is ... |
+| `Zone_GetCentre` | Where the lines between the opposite corners of a zone cross, at the zone's height |
 
 ### [door_init_slot_program.c](door_init_slot_program.c)
 
@@ -67,6 +114,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [enemy_route_timers.c](enemy_route_timers.c)
 
+### [enemy_set_route_steps_f2.c](enemy_set_route_steps_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Room_FindRouteStep` | The next room on the way from one room to another in the scenario's routes, with the steps left and the door |
+| `EnemySet_StartOnFixedRoute` | Starts an enemy set on the fixed route D_00753180: finds its room there and picks its first and last point; off the route when the room is not on it |
+
 ### [enemy_set_routes_f1.c](enemy_set_routes_f1.c)
 
 **File 1 only.**
@@ -94,6 +150,63 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `run_desperate_times_enemy_set_operation` | The enemy set operation of Desperate Times (scenario 15): for step 0 it starts the set's route the usual way (variant 0) or through func_006B2460 (variant 1), ... |
 | `func_006B2B60` | The gate of an enemy set at a two-way door to room `to`: 0 when the route has no door either way; when its wait has run out, reloads the wait and puts the ... |
 
+### [enemy_set_routes_port_f2.c](enemy_set_routes_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EnemySet_MoveToRoomOnline` |  |
+| `search_room_route` |  |
+| `get_enemy_type_route_value` |  |
+| `start_enemy_set_route` |  |
+| `poll_enemy_set_door_gate` |  |
+| `func_006B2B60` |  |
+| `run_underbelly_enemy_set_operation` |  |
+| `run_desperate_times_enemy_set_operation` |  |
+| `Flags_HasBit` | !! Flags_HasBit |
+| `Door_DamageAndTellOthers` | Damages a door when we play together, a fifth as much while it burns, and tells the others |
+
+### [guide_and_count_jobs_f2.c](guide_and_count_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EvFlag_IsSet` | Whether event flag n is set |
+| `IsWorldFlagUp` | Whether flag n of all the world's flags is set |
+| `OwnRow` | Which row of a table by player is ours: our number alone, 0 when we play together |
+| `Job_CheckGuideStep` | Whether step `step` of what the players are guided through is done: an item, a partner, a flag or the zombies |
+| `Job_WatchDoorDamage` | Watches the health of a door: makes a sound and an effect at each blow, sets a flag at half of it and another when it breaks |
+| `Job_FlagPlayersLowInRooms` | Sets the flag of player 1 or 2 when he is below 30 units in one of three rooms, and ends when both are set |
+| `EnemySets_CountListed` | Counts the enemy sets of the kinds that count: `all` of them and those that are `gone`. Returns 1 while one is alive |
+| `Job_SetFlagsWhenListedGone` | Sets as many flags as there are players, and one more when no enemy that counts is left |
+| `Job_CountTimeLeft` | Works out how many frames of the half hour are left and keeps them; the last three minutes set a flag |
+| `Job_EnableZonesOfRoom` | Turns on zones of this room, one of each eight by chance, by the difficulty |
+| `Task_StartRoomSounds` | Starts the sounds that go with the room, then ends |
+| `Job_WalkThroughList` | Goes through the list that its argument names, and does nothing with it |
+| `Job_SpawnEffectOnRoomPlayers` | Makes effect 0x1F at the head of every player who is in the room |
+
+### [lock_puzzle_jobs_f2.c](lock_puzzle_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EvFlag_IsSet` | Whether event flag n is set |
+| `Job_RunThreeDigitLock` | A lock with three digits: asks, lets the player set them, and sets a flag when they are those of the counter |
+| `Job_RunFourDigitLockB` | A lock with four digits: one of 16 codes, by chance, is right |
+| `Job_RunLetterLock` | A lock with four signs, digits or letters: one of 16 codes, by chance, is right |
+| `Job_RunSignLock` | A lock with four letters, or four digits: one of 16 codes, by chance, is right |
+
+### [model_curve_while_room_f2.c](model_curve_while_room_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `ModelTask_MoveByCurvesHere` | Moves a model of the room by the ten curves of its row in the room's file (three angles, a place and a sound), and puts it back where that is asked for |
+
 ### [model_keys_f1.c](model_keys_f1.c)
 
 **File 1 only.**
@@ -101,6 +214,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 ### [model_keys_f2.c](model_keys_f2.c)
 
 **File 2 only.**
+
+### [plate_puzzle_job_f2.c](plate_puzzle_job_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EvFlag_IsSet` | Whether event flag n is set |
+| `Job_RunPlatePuzzle` | Lets the player move plates to the one free place, along the ways that a table allows, until each is in its own |
 
 ### [player_zone_actions_f2.c](player_zone_actions_f2.c)
 
@@ -119,6 +241,118 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Zone_MarkTouchingCharacter` | Asks the character in the zone to push its object unless already pushing that one |
 | `Char_TurnToGridExitSide` | Faces the character toward a free side of the object and requests the second push action |
 
+### [question_and_hold_camera_jobs_f2.c](question_and_hold_camera_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EvFlag_IsSet` | Whether event flag n is set |
+| `Job_AskThenShowTwoCameras` | Asks the player; for a yes sets a flag, shows a camera for a second and another for two |
+| `Job_HoldPlayerWithCamera` | Keeps the player where it is for a second with a camera of the room on, and a prompt until its flag is set |
+
+### [raise_model_job_f2.c](raise_model_job_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_RaiseModelAsEventRuns` | Raises a model of the room in front of a camera while the player is held; at once when its event was over before |
+
+### [room_camera_and_door_jobs_f2.c](room_camera_and_door_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_HoldCameraFlag26` | Once flag 0x04000000 is set, the job holds the camera it names, then shows its line for 110 frames |
+| `Job_HoldCameraFlag27` | Once flag 0x08000000 is set, the job holds the camera it names, then shows its line for 110 frames |
+| `Job_HoldCameraFlag29` | Once flag 0x20000000 is set, the job holds the camera it names, then shows its line for 140 frames |
+| `Task_LightFollowPlayer` | Points the room's light the way a player faces, or against it; off, it gives the room's light back and ends |
+| `Door_MendAndMoveSwitch` | Mends door n of the room we are in and moves its switch to where the room's door bits say |
+| `Effect_StartFiveFlares` | Starts five flares for an owner at a place: effect 0x15 at a place of kind 4, else 0x14 |
+| `Char_StepLeaveGame` | Motion kind 0xA0: a character that is out of the game |
+
+### [room_door_and_choice_jobs_f2.c](room_door_and_choice_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EvFlag_IsSet` | Whether event flag n is set |
+| `Job_ShowDoorDamage` | Shows a door being damaged: fragments and a sound at each blow, by the room, and its flag once it is broken |
+| `Job_AskToSetFlag` | Asks the player and sets a flag with a sound for a yes |
+| `Job_AskAndClaim` | Asks the player, and for a yes claims the thing: its flag is set, or a line says that someone else has it |
+| `Job_AskWithCamera` | Asks the player with a camera of the room on, and sets a flag with a sound for a yes |
+| `Job_ShowCameraUntilFlag` | Shows a camera and a prompt for a second, the player still |
+| `Room_TurnModelByFlag` | Turns a model of the room one way while a flag is set and back when it is not, over 10 frames, with a sound |
+
+### [room_flag_and_claim_jobs_f2.c](room_flag_and_claim_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EvFlag_Test` | Whether event flag n is set |
+| `Bank_SetFlag` | Sets flag n of a bank |
+| `Job_RollThreeDigitCode` | Rolls a code of three digits, all different and none 0, and sets the scenario's flags 0x50 to 0x59 for its digits |
+| `Job_RollFlagByDifficulty` | Sets one of the job's flags by chance, the first one less often when difficulty byte 0x47C8E0 is not 2, then two more |
+| `Job_HoldCameraForTime` | Holds a camera of the room for so many frames, the player still; a player who is out ends it |
+| `Job_SwapRoomModels` | Hides the room's model 3 and shows model 4, which rises; 8 frames later the scenario's job starts |
+| `Job_ClaimSpot` | Claims a spot for our player and sets a flag when it is given; ends when the player is busy or another one has it |
+| `Job_EndPlayerByScript` | Once per number: ends a player's part as the script says, by no health left, a full virus gauge or a flag of the player |
+
+### [room_jobs_f2.c](room_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_StartCallbackAndRelease` | Starts the task that runs func_0070AE60, with the picture the job names, then ends the job and lets our player go on (reaction 0) |
+| `Job_RunClaimSteps` | Runs the handler of the job's step; when its player has flag 0x04000000 or is in motion kind 0x16 or 0x3B, the thing it claimed is given back and it goes to ... |
+| `Job_ShowObtainedFile` | Shows the file our player has just found and marks it found: the player waits (reaction 5), then goes on |
+| `Job_RollSoundAndFlag` | One chance in args[4]: sets the job's player flag and plays its sound at its place |
+| `Job_StartThreeEffects` | Calls Shot_CreateAt with effect 5 at three set places, then ends the job |
+| `RoomPart_TurnByTimer` | Turns a part of the room about the upright axis by its timer, and leaves it where the room has it |
+| `Job_SendToListedSpot` | Gives the character the place and heading that the list has for this scenario and the job's number, and has it walk there (reaction 0x18) |
+| `Job_RunFirstUnsetStep` | Runs the first of ten steps whose event flag is not set yet, and sets the flag once Job_CheckGuideStep says it is done |
+
+### [room_lock_and_prompt_jobs_f2.c](room_lock_and_prompt_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EvFlag_IsSet` | Whether event flag n is set |
+| `CodeMenu_TakeInput` | Takes the input of a code of four digits: up and down change a digit from 0 to max, left and right choose one, the action button goes on and the back button ... |
+| `Job_RunFourDigitLock` | Runs a lock of four digits: the right code sets a flag of the scenario with a sound and a line |
+| `Job_FlickerModelByFlag` | Makes a model of the room flicker with a sound every 20 frames while a flag is set |
+| `Job_ShowTwoCamerasAndPrompt` | Once a flag is set, shows one camera for 40 frames, then the fourth with a prompt |
+| `Job_ShowCameraAndPrompt` | Shows a camera and a prompt for a second, the player still |
+| `Job_ShowCameraAndPromptB` | Job_ShowCameraAndPrompt that a second player's state ends as well |
+| `Job_RollOneOfThree` | Rolls which of up to three things happens and sets its flag |
+| `Job_KeepDoorWhole` | Keeps a door's health at 1000 and shakes its model at each blow, until the scenario's flag breaks it |
+| `Job_UseItemAtSpot` | Uses an item at a spot: the player who claims it loses the item and sets the flags |
+| `Job_FlagActionInZone` | Sets a flag when a player does action 0x2C in a zone, for 90 frames each; it clears another flag as long |
+| `CodeInput_EditDigits` |  |
+
+### [room_model_and_choice_jobs_f2.c](room_model_and_choice_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EvFlag_IsSet` | Whether event flag n is set |
+| `Job_ShowDoorBlows` | Shows the blows a door takes: a sound and dust at each one, others when it breaks, and then its flag |
+| `Job_ShowDoorBlowsB` | Job_ShowDoorBlows for doors with a table of their own for the dust |
+| `Job_RaiseModelWithPrompt` | Shows a camera and a prompt, raises a model of the room and waits a second |
+| `Job_RaiseModelWithCamera` | Shows a camera for a second while a model of the room rises, then sets a flag of the player |
+| `Job_TurnTwoModelsUntilRoll` | Turns two models of the room a step each time a flag of the scenario comes, until the number it rolled is reached; then sets its event flag |
+| `Job_ShowCameraWithTwoSounds` | Shows a camera with two sounds, 20 frames apart, and three seconds later a prompt |
+| `Job_ShowCameraForASecond` | Shows a camera for a second, with a prompt until its flag is set |
+| `Job_AskWithCameraOnce` | Asks the player with a camera of the room on, and for a yes sets a flag that was not set, with a sound |
+| `Job_AskWithCameraAndLine` | Asks the player with a camera of the room on, and for a yes sets two flags of the player, with a line or a sound |
+
 ### [room_step_variant_eactor.c](room_step_variant_eactor.c)
 
 | Function | What it does |
@@ -132,6 +366,20 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 ### [room_switch_tables_f2.c](room_switch_tables_f2.c)
 
 **File 2 only.**
+
+### [room_timed_jobs_f2.c](room_timed_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EvFlag_Test` | Whether event flag n is set |
+| `Job_ShowFiveModelPairs` | Shows five pairs of the room's models again, a pair every 15 frames, then ends the job |
+| `Job_PlayTwoChanceSounds` | Plays sound 0x68 or 0x69 by chance, twice, 32 frames apart, then sound 0x6A, and ends the job |
+| `Job_AlternateTwoSounds` | Plays sounds 0x6D and 0x6E by turns, 150 and 900 frames apart |
+| `Job_SendPlayerThroughDoor` | After 150 frames with the camera held, sends our player through the room's door 0 to the place the job names |
+| `Job_RepeatEffectWhileFlags` | While the job's event flag and world flag are both set, starts effect 6 at our player every args[2] frames; ends when no effect can be made |
+| `Job_SetFlagIfPlayerInZone` | Sets the job's flag when a player in action 1, step 0x2C stands in the zone of kind 0xC with the job's number |
 
 ### [room_variant_schedule_f2.c](room_variant_schedule_f2.c)
 
@@ -244,6 +492,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
+### [scenario_flag_jobs_f2.c](scenario_flag_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EvFlag_IsSetU` | Whether event flag n is set |
+| `Job_TurnToNextFlag` | Finds which flag of a row has changed, or turns to the next one when it is time, and starts what belongs to it |
+| `Job_AskThenToggleFlag` | Asks whether to throw a switch, with a camera of the room, and turns its event flag on or off |
+| `ModelTask_SwingByKeys` | Swings a model of the room by a table of keys, with a sound as it starts |
+
 ### [scenario_room_tasks_f1.c](scenario_room_tasks_f1.c)
 
 **File 1 only.**
@@ -286,11 +545,29 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_0057D6F0` | Sets `released` (a waiting enemy may start) of the first enemy set whose scene flag is `id` and whose group number is `variant` to `value` |
 | `hold_flag_job_while_character_flagged` | Job: while the character has flag 0x40 set in `flags`, the global byte D_0048BF50 is 0 and (for a partner) the character is in the room the game goes to next, ... |
 
+### [switched_lamps_jobs_f2.c](switched_lamps_jobs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `ModelTask_MoveWhenSwitched` | Moves or turns a model of the room by its keys each time its job is switched on, with a sound |
+| `Job_SetLampPattern` | Picks one of four patterns, by the difficulty, and sets the flags of its lamps for step `k`; alone, also the variants of the rooms it changes |
+| `Job_RunSwitchedLamps` | Makes the tasks of nine models, shows the lamps whose flags are set, and breaks those that are on when its flag comes |
+
 ### [table_copy.c](table_copy.c)
 
 | Function | What it does |
 |---|---|
 | `RoomData_CopyThreeTables` | Copies the room block as one piece, then points at the three tables in the copy |
+
+### [turn_two_and_move_job_f2.c](turn_two_and_move_job_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_ShowModelsTurnAndMove` | Shows two models turn, and then a third one move, through two cameras; the player is held for as long |
 
 ### [variant_yaw_tables_f1.c](variant_yaw_tables_f1.c)
 
@@ -299,5 +576,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 ### [variant_yaw_tables_f2.c](variant_yaw_tables_f2.c)
 
 **File 2 only.**
+
+### [zone_flag_and_reaction_f2.c](zone_flag_and_reaction_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Zone_SetFlagOnEntry` |  |
+| `Zone_StartReactionOnTouch` |  |
+| `Zone_ShowMessageOnEntryF2` | Shows the zone's line when a player comes in: one of two by a flag, the character's own, or the next one each time |
 
 Made by `tools/signs.py`.

@@ -174,7 +174,8 @@ void __cnet_bgProg_RegistPersonalData(void) {
     }
 }
 
-/* Starts burst job 2, which reads what was asked for (val's bits) about every plaza; cb hears each step. Returns -1
+/* Lbs_StartPlazaBurst: lobby server start plaza burst.
+   Starts burst job 2, which reads what was asked for (val's bits) about every plaza; cb hears each step. Returns -1
    while the job is running.
    Both games. */
 // src: MH1 0x005A3B00 (same shape as MH1's cnLBS_Read_PlazaAllocation; calls __cnet_bgProg_ReadPlazaAllocation)
@@ -315,7 +316,8 @@ void _cnet_RecvFromLbs_BothLobbyJoinUser(void) {
 }
 #pragma pop
 
-/* A lobby's status from its table entry (n - 1).
+/* Cnet_GetLobbyStatusAt: lobby client, get lobby status at.
+   A lobby's status from its table entry (n - 1).
    File 1 only. */
 int Cnet_GetLobbyStatusAt(int idx, u8 *d) {
     *d = CnetSys_w.lobby[(u16)idx - 1].status;
@@ -381,7 +383,8 @@ void _cnet_RecvFromLbs_BothRoomJoinUser(void) {
 }
 #pragma pop
 
-/* cnLBS_Get_RoomStatus: lobby server request, read plaza name.
+/* cnLBS_Get_RoomStatus: lobby server request, get room status.
+   cnLBS_Get_RoomStatus: lobby server request, read plaza name.
    Copies out a room's status byte (the name is wrong and waits for the callers' owner: Capcom's is
    cnLBS_Get_RoomStatus).
    Both games. */
@@ -680,7 +683,8 @@ void __cnet_CallBack_Result_Plaza_NumOfPlaza(CNET_RES res) {
     CnetSys_w.burst[2].res = 2;
 }
 
-/* Copies member idx of the annex's list: id, handle name and mini data.
+/* Cnet_GetAnnexMember: lobby client, get annex member.
+   Copies member idx of the annex's list: id, handle name and mini data.
    Both games. */
 // src: MH1 0x005BE290 (same shape as cnLBS_Get_RoomMemberList)
 int Cnet_GetAnnexMember(int idx, char *id, char *name, void *mini) {
@@ -2580,7 +2584,8 @@ int LobbyPkt_Level1SetGroupInfo(int room, int rule) {
     return seq;
 }
 
-/* Asks the server for the list of files to download (0x6881); returns the packet's sequence number.
+/* Lbs_RequestFileList: lobby server request file list.
+   Asks the server for the list of files to download (0x6881); returns the packet's sequence number.
    Both games. */
 // src: MH1 0x005A3470 (same shape as MH1's __cnet_SendReq_PersonalDataChange; sends 0x6881 UNKN6881 (query))
 int Lbs_RequestFileList(void) {

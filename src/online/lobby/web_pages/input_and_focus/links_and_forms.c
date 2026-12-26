@@ -228,7 +228,8 @@ s32 Select_ListClick(s32 i) {
 #else
 /* A click while drop-down list i is open, as File 2's above, but the thumb stays where it was after a page move, the
    edges of a part do not count as inside it, and the pointer stays where it is after a choice.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH2 Select_ListClick (mh2-decomp, CC0): src/lobby/page_input.c, with File 1's differences
 s32 Select_ListClick(s32 i) {
     BrowserObj *select;
@@ -404,7 +405,8 @@ s32 Select_ListClick(s32 i) {
    leaves cancelled) and BACK_TO_MENU (posts the session's ids to the MMBB data's next address). Then #name scrolls to
    the anchor of that name, and any other link is opened. While the page's pictures still load, the page step acts once
    they are in.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 Link_Follow (mh2-decomp, CC0): src/lobby/page_input.c, with Outbreak's differences
 void Link_Follow(s32 i) {
     s32 tens;
@@ -593,7 +595,8 @@ next:
    0): the address is the action, "?" and name=value pairs joined by "&", 255 bytes at most; a last "&" is cut, and a
    last "?" too when the page and the action are one a file:// address and the other an http(s):// one. POST: the pairs
    go to BrowserForm_Add and the action is posted. Login fields 1 to 3 are kept in gBrowserState.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 Form_Submit (mh2-decomp, CC0): src/lobby/page_input.c, with Outbreak's differences
 void Form_Submit(s32 button) {
     char query[BROWSER_URL_LEN];
@@ -866,7 +869,8 @@ void Form_Submit(s32 button) {
    posts the connection id and the user id to the session address and returns 1; the server list or a result (4, 5)
    keeps the id typed and ends the portal, 0; the menu and the portal's page (6, 7) return 2. -1: the result is not
    "OK"; -2: an id could not be added; -9: any other kind.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 Portal_HandleData (mh2-decomp, CC0): src/lobby/page_input.c, with Outbreak's second session kind
 s8 Portal_HandleData(void) {
     s8 i;

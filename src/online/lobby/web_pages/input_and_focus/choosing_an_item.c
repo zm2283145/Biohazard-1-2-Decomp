@@ -30,7 +30,8 @@ int strcmp(const u8 *, const u8 *);
 /* Gives page item number item the focus when it can be chosen: 1 when it did. With scrollToIt set it plays the
    moved-cursor sound and scrolls the item into view; with 0 an item below or right of the unscrolled view is
    refused.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 PageObj_Activate(u16 item, s32 scrollToIt) {
     NetBsLink *link = (NetBsLink *)gBrowserWork->pageObj[item];
     NetBsLink *prev;

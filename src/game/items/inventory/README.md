@@ -206,6 +206,20 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_0058A200` | In an online session, runs the item operation for the player the message names (File 1's dispatch_routed_resource_operation, with two more operations) |
 | `func_0058B220` | Logs the use of our player's item (File 1's record_local_owner_resource_effect_event_candidate) |
 
+### [inventory_10_port_f2.c](inventory_10_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `apply_owned_resource_quantity_policy` |  |
+| `apply_owned_resource_effect_by_exact_template_mask_candidate` |  |
+| `Item_ApplyHealing` |  |
+| `Item_CanUse` |  |
+| `Item_RunRemoteOperation` |  |
+| `Item_LogUseEventF2` |  |
+| `ItemSlot_UseUpShots` | Uses up `shots` of what is left in a weapon that keeps count; empty, it is marked so |
+
 ### [inventory_11_f2.c](inventory_11_f2.c)
 
 **File 2 only.**
@@ -240,5 +254,13 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `classify_ordered_resource_pair_deferred_action_and_reorder_id_bytes_candidate` | What comes of combining the items in two slots, when it takes an action of the character's: 0 nothing, 0xFF it can't be done now (the item to fill is full, ... |
+
+### [item_pair_action_port_f2.c](item_pair_action_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Item_FindPairAction` | Works out which loading action two combined items need |
 
 Made by `tools/signs.py`.

@@ -1,5 +1,7 @@
 // cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* FILE 2 ONLY | game > enemies > licker > licker_hidden_and_react_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 /* Licker (type 0), File 2: waiting hidden for its enemy set's signal, picking an idle step and reacting to a target. */
 /* Licker (type 0). */
 
@@ -93,7 +95,7 @@ void Licker_PickIdleStep(Thing *t) {
     if (t->motion == 4 || t->motion == 5) {
         t->act[2] = 10;
     }
-    Licker_SetStepTimersF2(t);
+    Licker_SetStepTimers(t);
     t->tellOthers = 7;
 }
 
@@ -122,6 +124,6 @@ void Licker_ReactToTarget(Thing *t) {
     } else if (t->act[0] == 2 && (t->act[1] == 1 || t->act[1] == 2) && t->motion != 4 && t->motion != 5) {
         t->act[2] = 12;
     }
-    Licker_SetStepTimersF2(t);
+    Licker_SetStepTimers(t);
     t->tellOthers = 7;
 }

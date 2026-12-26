@@ -27,7 +27,8 @@ u32 strlen(const char *s);
 static char *bs_url_extension(char *start, char *end);
 
 /* Compares two URLs, as strncmp over a URL's length.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00730A90
 // src: MH1 0x005E8890
 s32 BsUrlCompare_SS(const char *url, const char *other) {
@@ -36,7 +37,8 @@ s32 BsUrlCompare_SS(const char *url, const char *other) {
 
 /* Copies a URL, cut to BROWSER_URL_LEN - 1 characters and always
  * terminated.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x00730AA0
 // src: MH1 0x005E88A0
 void BsUrlCopy_SS(char *dst, const char *src) {
@@ -45,7 +47,8 @@ void BsUrlCopy_SS(char *dst, const char *src) {
 }
 
 /* Points work's URL at url (its callers pass gBrowserWork).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00730AD0
 void Browser_SetUrl(BrowserWork *w, char *url) {
     w->url = url;
@@ -53,20 +56,23 @@ void Browser_SetUrl(BrowserWork *w, char *url) {
 
 /* BsUrlBaseSet: lobby web browser, URL base set.
    Sets the base address that relative links are read against.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsUrlBaseSet(char *url) {
     Url_ClearBase();
     BsUrlCopy_SS((char *)gBrowserWork->baseUrl, url);
 }
 
 /* Clears the base address.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Url_ClearBase(void) {
     memset(gBrowserWork->baseUrl, 0, 0x100);
 }
 
 /* Returns the end of a URL's path: its '?', its '#' or its end.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00730B40
 // src: MH1 0x005E8940
 static char *bs_url_end(char *pos) {
@@ -77,7 +83,8 @@ static char *bs_url_end(char *pos) {
 }
 
 /* Returns the last '/' before end, or NULL when there is none from start on.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 static char *Url_FindLastSlash(char *start, char *end) {
     while (*--end != '/') {
         if (end <= start) {
@@ -88,7 +95,8 @@ static char *Url_FindLastSlash(char *start, char *end) {
 }
 
 /* Returns the first '/' from p up to end, or NULL.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00730D60
 // src: MH1 0x005E8B50
 static char *bs_url_slash(char *pos, char *end) {
@@ -101,7 +109,8 @@ static char *bs_url_slash(char *pos, char *end) {
 }
 
 /* Returns the first "//" in url up to end, or NULL.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00730DB0
 // src: MH1 0x005E8BA0
 static char *bs_url_slash_slash(char *pos, char *end) {
@@ -114,7 +123,8 @@ static char *bs_url_slash_slash(char *pos, char *end) {
 }
 
 /* Returns the first "/./" in url up to end, or NULL.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00730E10
 // src: MH1 0x005E8C00
 static char *bs_url_dot_slash(char *pos, char *end) {
@@ -127,7 +137,8 @@ static char *bs_url_dot_slash(char *pos, char *end) {
 }
 
 /* Returns the first "/../" in url up to end, or NULL.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00730E80
 // src: MH1 0x005E8C70
 static char *bs_url_dot_dot_slash(char *pos, char *end) {
@@ -144,7 +155,8 @@ static char *bs_url_dot_dot_slash(char *pos, char *end) {
  * base URL when base is NULL or empty: made absolute, "//" collapsed,
  * "/../" and "/./" removed (for other schemes than http, leading "../"
  * are kept). NULL for "javascript:" links and bad URLs.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 char *BsUrlParse(char *base, char *url)
 {
     char *pos;
@@ -215,7 +227,8 @@ char *BsUrlParse(char *base, char *url)
 }
 
 /* The last '.' of the path's last segment, or NULL.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005E89E0
 static char *bs_url_extension(char *base, char *p) {
     while (*--p != '/') {
@@ -230,7 +243,8 @@ static char *bs_url_extension(char *base, char *p) {
 }
 
 /* The path of the address p: after "file://", else from the first '/' after the "//"; NULL when there is none.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005E8A50
 static char *bs_url_path(char *p, char *end) {
     int st = 0;
@@ -269,7 +283,8 @@ static char *bs_url_path(char *p, char *end) {
 
 /* Returns url's file type by its extension, case ignored: URL_TYPE_HTML
  * (".htm", ".html"), _PNG, _BMP, _MMBBIN, or URL_TYPE_NONE.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 s32 Url_ExtToContentType(char *url)
 {
     char *end = bs_url_end(url);
@@ -308,7 +323,8 @@ s32 Url_ExtToContentType(char *url)
  * directory (or base's host, for a url starting with '/') in front; a
  * directory (isBase, no file name) and a bare host get a closing '/'.
  * NULL when base can't be used or the URL grows too long.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 char *Url_ResolveRelative(char *base, char *url, s32 isBase)
 {
     s32 scheme = BsUrlSchemeGet(url);

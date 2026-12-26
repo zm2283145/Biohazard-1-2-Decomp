@@ -10,7 +10,8 @@
 /* Hands the text the tag parser has buffered (text, gHtml->textLen bytes) on to tagoutprintf3 to be laid out, as the
    parser reaches a tag. A last byte that is only the first half of a two-byte (Shift-JIS) character is held back: it
    becomes the first byte of the next buffer, so no character is cut in two.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void tagoutprintf2(u8 *text) {
     u8 lead = 0;
     u8 i;

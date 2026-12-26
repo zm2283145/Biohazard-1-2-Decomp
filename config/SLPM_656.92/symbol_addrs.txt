@@ -901,3 +901,30 @@ D_249B70 = 0x00249B70;
 D_249B78 = 0x00249B78;
 D_249B80 = 0x00249B80;
 D_249B88 = 0x00249B88;
+func_001C2A50 = 0x001C2A50; // type:func
+// src: BEHAVIOUR File 2's demo screen work (DemoScreenWork), File 1's gDemoWork; title files still call it D_0023BE40 and D_0024B08C
+gDemoWork = 0x0024B08C;
+func_001D4060 = 0x001D4060; // type:func
+func_001D40D0 = 0x001D40D0; // type:func
+func_001B1A60 = 0x001B1A60; // type:func
+// src: BEHAVIOUR the files that unlock things, id 999 ends them (demo names it too); func_001C18D0 reads it
+D_0035A080 = 0x0035A080;
+func_001C2E20 = 0x001C2E20; // type:func
+func_001AEFE0 = 0x001AEFE0; // type:func
+func_001C2930 = 0x001C2930; // type:func
+func_001BC1A0 = 0x001BC1A0; // type:func
+func_001C1D40 = 0x001C1D40; // type:func
+func_001C1DA0 = 0x001C1DA0; // type:func
+// src: BEHAVIOUR rows of five flag words: Collection_IsFlagSet, Collection_SetFlagBit and Collection_ClearFlag (read-names)
+gCollectionFlags = 0x0031313C;
+gBootNoticeScreen = 0x00313884; // guess
+gBootNoticeSprites = 0x0021CC10; // guess
+kEffectFileNamePattern = 0x002472C0; // guess
+kEffectDefFileNamePattern = 0x002472D0; // guess
+kEventListFileName = 0x00247470; // guess
+kSpecialItemMessagesFileName = 0x002474A0; // guess
+gMenuBgScrollX = 0x0024B098; // guess
+gMenuBgScrollY = 0x0024B09C; // guess
+func_001149C8 = 0x001149C8; // type:func
+gBootInfo = 0x00308070; // guess
+gAlphaHunterMidRangePicks = 0x00249B50; // guess

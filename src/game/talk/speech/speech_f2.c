@@ -97,6 +97,7 @@ s8 func_00692860(void) {
    is set; NULL when the speaker or line has none.
    File 2 only. */
 /* match: the value through a call keeps the speaker block as the first operand of the last sum. */
+#if 0
 TalkRef *func_00692990(s32 kind, s32 index, s32 second) {
     s32 *table;
     TalkRef *r;
@@ -135,6 +136,7 @@ TalkRef *func_00692990(s32 kind, s32 index, s32 second) {
     }
     return r;
 }
+#endif
 
 /* Resets the talk state: clears the talk table, the auxiliary record pool, marks the 32 speech history keys and the
    1000 pool slots unused, zeroes both counters and clears the talk members of every player.

@@ -16,7 +16,8 @@
 
 /* Enter on the fixed-phrase palette (reibun, Capcom's word for example phrases): types the phrase under the cursor,
    unless the cursor is on the palette's own row (where its palette key sits: palette_set_tbl).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void kbd_reibun_input_sub() {
     u8 row = lpSKey->row;
 
@@ -30,7 +31,8 @@ void kbd_reibun_input_sub() {
    (what is returned) and once as a byte (the bit tested), as Capcom's code does. */
 /* sk_zen_han_check: soft keyboard, check full-width and half-width.
    The full-width or half-width twin of a board, or -1 when it has none or the input mode bars it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 static s8 sk_zen_han_check(u8 board) {
     int twin = han_zen_tbl_671[board];
     s8 twin8 = twin;
@@ -225,7 +227,8 @@ void sk_speaking(void) {
 /* sk_speaking: soft keyboard, speaking.
    Enter: enters the letters typed, or, with none, enters the text and closes the keyboard (a chat line stays open:
    SoftKeyboard_move clears the text).
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void sk_speaking(void) {
     SoftKeyboard *k = lpSKey;
 
@@ -240,7 +243,8 @@ void sk_speaking(void) {
 /* sk_zen_han_chg: soft keyboard, change full-width and half-width.
    Switches the board to its full-width or half-width twin, keeping the cursor where it is, and enters the letters
    typed (cmd_kakutei_all); the refusal sound when it has no twin.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void sk_zen_han_chg(void) {
     s32 se = 5;
     s8 twin = sk_zen_han_check(lpSKey->board);
@@ -271,7 +275,8 @@ void sk_zen_han_chg(void) {
    Backspace: while converting, stops converting; else removes the character before the cursor, of the letters typed
    or of the text. With both empty it enters the text and closes the keyboard, except in the input modes that keep it
    open.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void sk_backspace(s32 unused) {
     s32 n;
     s32 len;
@@ -331,7 +336,8 @@ void sk_backspace(s32 unused) {
 /* sk_pltchange: soft keyboard, change palette.
    Steps to the next palette (back: the one before) of the four the pad cycles through that the input mode allows;
    sound 5 when none is.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void sk_pltchange(s32 back) {
     s32 tries = 0;
     s32 ok = 0;
@@ -381,7 +387,8 @@ void sk_pltchange(s32 back) {
 /* sk_daisyo_check: soft keyboard, check big and small.
    The twin of a board in big and small (daisyo, Capcom's word for big and small): small or big kana, or small letters
    or capitals (KBD_SET_SHIFTED); -1 when it has none or the input mode bars it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s8 sk_daisyo_check(u8 board) {
     int twin = daisyo_tbl_1423[board];
     s8 twin8 = twin;
@@ -395,7 +402,8 @@ s8 sk_daisyo_check(u8 board) {
 /* Picks the layout shown for the board: names (SK_INPUT_NAME_*) and input modes SK_INPUT_CAPITALS and SK_INPUT_DIAL
    have layouts of their own; in a name the full-width symbol board becomes the half-width one. (A free-key palette
    with freeKeysFailed set would show the first layout, but nothing in Outbreak sets it.)
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void sk_board_ptr_replace(void) {
     u8 mode = lpSKey->inputMode;
     u8 board;
@@ -446,7 +454,8 @@ void sk_board_ptr_replace(void) {
 
 /* Going to the free-key palette: enters the letters typed, then asks Softkey_free_0 for the free keys. In Outbreak
    that is an empty stub that returns 0, so no free keys are made and freeKeysFailed is never set.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void kbd_free_set(void) {
     cmd_kakutei_all();
     if (Softkey_free_0(lpSKey->text, &lpSKey->textPos) < 0) {
@@ -455,7 +464,8 @@ void kbd_free_set(void) {
 }
 
 /* Lets kbdExecServer read the USB keyboard again: the front end clears the flag once a frame.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void kbdExecServer_flag_clear(void) {
     softkeyboard.polled = 0;
 }
@@ -463,7 +473,8 @@ void kbdExecServer_flag_clear(void) {
 /* True for a key a name may not use (sk_moji_input asks while a name is typed): on the hiragana and katakana boards,
    the keys drawn with eleven glyphs (KbdKey.glyph 0x98, 0x99, 0xA8, 0xB5 to 0xB9, 0xE0, 0xE1 and 0xF3). Which
    characters those glyphs show is not yet worked out.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 yn_mask_char_check(u8 *key) {
     s32 r = 0;
     u8 board = lpSKey->board;

@@ -39,7 +39,8 @@
    BDLG_KIND_*): the loading mark, in the middle or small at the bottom right, one of the dialog layouts, or the end of
    the box (BOBJ_STATE_FREE). Kinds 9 and 10 (no name yet) give box state 6;
    every other kind not listed gives the message box.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgBox_Update(BrowserObj *obj) {
     switch (gBrowserWork->dlgBoxKind) {
     case BDLG_KIND_NONE:
@@ -113,7 +114,8 @@ void DlgBox_Update(BrowserObj *obj) {
 
 /* The dialog box's pulse: glow runs up to 255 and back down in steps of GLOW_STEP, glowDir giving the direction.
    match: it must be inline; as a plain function DlgBox_Draw no longer matches.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 static inline void PulseWindow(BrowserObj *obj) {
     switch (obj->glowDir) {
     default:
@@ -175,7 +177,8 @@ static inline void PulseWindowClamped(BrowserObj *obj) {
 /* Draws the dialog box by its state (BDLG_BOX_*): nothing when hidden; the pulsing loading mark (states 1 and 2, a
    texture strip, shown in 600-frame rounds); the five dialog layouts (states 3 to 7), each drawn by its own function
    while the box's glow pulses; or, in state BOBJ_STATE_FREE, frees the box and counts it in freedObjs.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgBox_Draw(BrowserObj *obj) {
     switch (obj->state) {
     default:
@@ -236,7 +239,8 @@ void DlgBox_Draw(BrowserObj *obj) {
 
 /* Draws the vertical scroll bar: its two arrows, its track and, when the page can scroll, its thumb. It draws only when
    the page has scroll bars and is not a plain page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgVScroll_Draw(BrowserObj *obj) {
     s16 x;
     s16 length;
@@ -293,7 +297,8 @@ void DlgVScroll_Draw(BrowserObj *obj) {
 /* Draws the bar under the page (when the page has a status bar): the page item's title, or the word for "address"
    and the page's current address, or the item's status text (the text of what the pointer is on), by the object's
    state (BDLG_STATUS_TITLE, _URL, _TARGET). Draws nothing while the pointer is hidden by a dialog.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgStatus_Draw(BrowserObj *obj) {
     switch (obj->state) {
     case BOBJ_STATE_HIDDEN:
@@ -340,7 +345,8 @@ void DlgStatus_Draw(BrowserObj *obj) {
 
 /* Draws the horizontal scroll bar: its two arrows, its track and, when the page can scroll, its thumb. It draws only
    when the page has scroll bars and is not a plain page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgHScroll_Draw(BrowserObj *obj) {
     s16 y;
 

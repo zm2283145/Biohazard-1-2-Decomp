@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **giant spider**
 
-**This folder:** Giant spider (type 7).
+**This folder:** The giant spider (enemy type 7): it walks on floors, walls and ceilings, attacks, spits, leaps and drops down.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
@@ -112,6 +112,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GiantSpider_ChaseStep` | Action 1, step 4: chases its target with its walking motion, turning at most a fixed angle a frame, until the wait ends or the target is near enough; a blocked ... |
 | `GiantSpider_TurnToTargetStep` | Action 1, step 5: turns on the spot toward its target until it nearly faces it or its wait ends |
 
+### [giant_spider_start_f2.c](giant_spider_start_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `GiantSpider_StartF2` | Sets up a giant spider: its shapes, the wall it is on, and its first step, or its death when its set was dead |
+
 ### [giant_spider_walk_and_die_f2.c](giant_spider_walk_and_die_f2.c)
 
 **File 2 only.**
@@ -146,6 +154,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Spider_TiltToFloor` | Probes floor height at two points along the spider's heading while on the floor and sets its pitch from the slope |
+
+### [spider_tilt_to_floor_port_f2.c](spider_tilt_to_floor_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Spider_TiltToFloor` | Tilts the spider to the slope of the floor under it, while it stands on the floor and is held by it (or attacks) |
 
 ### [step_tables_f1.c](step_tables_f1.c)
 

@@ -28,7 +28,8 @@
    the chosen line lit), then shows the result or the error (BDLG_MODE_SAVE_LOGIN): a line of string table 5, or a
    whole message page for the errors that have one. Kind 5 asks yes or no. gDlgQuestion remembers which question kind 4
    asked last. An error kind it does not know draws nothing.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00728EF0
 void BrowserDlg_DrawMsgBox(BrowserObj *dlgObj) {
     s8 msg;
@@ -187,7 +188,8 @@ void BrowserDlg_DrawMsgBox(BrowserObj *dlgObj) {
 }
 
 /* The yes/no box of the registration: its question (text 0) and the two buttons, Yes and No (texts 1 and 2).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BrowserDlg_DrawYesNo(BrowserObj *dlgObj) {
     s16 buttonX;
     u32 color;
@@ -227,7 +229,8 @@ void BrowserDlg_DrawYesNo(BrowserObj *dlgObj) {
 }
 
 /* The one-button box of the registration: its text (3) and the OK button (4).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BrowserDlg_DrawOk(BrowserObj *dlgObj) {
     s16 buttonX;
     u32 color;
@@ -263,7 +266,8 @@ void BrowserDlg_DrawOk(BrowserObj *dlgObj) {
 
 /* A yes/no box of the registration that asks text 5 (dialog kind 9) or text 6 (kind 10), with the buttons of texts 1
    and 2.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BrowserDlg_DrawQuestion(BrowserObj *dlgObj) {
     s16 buttonX;
     u32 color;
@@ -358,7 +362,8 @@ void BrowserDlg_DrawPortalTop(BrowserObj *dlgObj) {
 #else
 /* The leave dialog: the leaving text (kind 8, text 0) and one button (text 1).
    @bug: the button's label is centred by the length of registration text 1, not of its own text.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void BrowserDlg_DrawPortalTop(BrowserObj *dlgObj) {
     s16 buttonX;
     u32 color;
@@ -393,7 +398,8 @@ void BrowserDlg_DrawPortalTop(BrowserObj *dlgObj) {
 /* Tiles the page texture in slot texSlot over the object's rectangle, from its top left corner, row by row; the tiles
    of the last column and row are cut to the rectangle. Each tile reads one texel more than it draws, at its right and
    bottom edges. It stops after 512 tiles. Page_DrawObjBack draws a table's or cell's background image with it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072A0E0
 void Page_TileImage(BrowserObj *pageObj, u8 texSlot) {
     f32 overhang;

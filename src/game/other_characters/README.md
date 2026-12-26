@@ -10,11 +10,57 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [command_steps/](command_steps) | Steps of the commands of computer-run characters | 38 |
-| [commands/](commands) | Command states of computer-run characters | 100 |
-| [scripted_jobs/](scripted_jobs) | Scripted jobs of computer-run characters | 51 |
+| [command_steps/](command_steps) | The steps a computer-run character goes through to carry out each command | 38 |
+| [commands/](commands) | What the computer-run characters are told to do, and the state each command is in | 100 |
+| [scripted_jobs/](scripted_jobs) | Jobs a room's script gives the computer-run characters | 53 |
 
 ## Files here
+
+### [npc_follow_player_f2.c](npc_follow_player_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `set_way` | Gives the character a way to go, from its first step, unless it is being moved by a script |
+| `start_way` | Starts a way to go, from its first step |
+| `Npc_WaitForCharacterWithin300` | An NPC goes to someone it is looking for, when they are near |
+
+### [npc_run_room_steps_f2.c](npc_run_room_steps_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Npc_ShowInStep` | Shows an NPC, and has it begin its action afresh when `n` is a new step |
+| `Npc_RunRoomStep` | Runs the step an NPC is in: following, waiting, being shown when an event flag is set, or leaving |
+
+### [npc_send_action_f2.c](npc_send_action_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Npc_SendActionToOthers` | Sends the others what NPC `o` does, unless its record says not to, and keeps the same in its record; what goes in depends on `kind`. Runs when ... |
+
+### [npc_table_and_talk_f2.c](npc_table_and_talk_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `set_way` | Gives the character a way to go, from its first step, unless it is being moved by a script |
+| `Npc_SetUpFromTable` | Sets up an extra character from its row: health, virus, speed, damage and size |
+| `Command_RouteResult` |  |
+| `Talk_AnswerOrStart` | Answers who spoke to the character, or for a player starts the first line whose conditions are met |
+
+### [npc_way_to_player_f2.c](npc_way_to_player_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `set_way` | Gives the character a way to go, from its first step, unless it is being moved by a script |
 
 ### [other_characters_f2.c](other_characters_f2.c)
 

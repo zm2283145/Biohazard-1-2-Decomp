@@ -1,8 +1,11 @@
 /* FILE 2 ONLY | game > enemies > zombie > type_45_steps_f2.c */
+#include "common.h"
 /* The first table selects an action. The following tables select a step within that action. */
 #include "type_45_steps.h"
 
 /* Actions. */
+void Enemy45_StepComeBack(ActorD *t);
+
 EnemyStep D_0071CC50[12] = {
     func_005E4D50,
     Enemy45_Move,
@@ -54,7 +57,7 @@ ActorDStep jtbl_0071CCE0[6] = {
     (ActorDStep)func_005E6C50,
     func_005E6D50,
     func_005E7090,
-    f2_func_005E7280,
+    Enemy45_StepComeBack,
     (ActorDStep)Enemy45_StayDownHidden,
 };
 

@@ -20,7 +20,8 @@
 /* Written this way so it rebuilds the original exactly; the game plays the same. match: the place is read as a Vec3
    of its own; read as the enemy's pos its address would be kept for both uses.
    Games: Both games.
-   Versions: Japanese. */
+   Versions: Japanese.
+   Both games. */
 static inline void get_enemy_target(Thing *t, Vec3 *out) {
 #ifdef VERSION_F2
     if (t->model == NULL) {

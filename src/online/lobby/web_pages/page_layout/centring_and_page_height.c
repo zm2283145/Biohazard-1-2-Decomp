@@ -11,7 +11,8 @@
 #include "capcom/html.h"
 
 /* On the drawing pass, lowers the page's bottom to the pen's when that is further down.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x006018C0
 void set_MAX_Y_SIZE(HtmlPen *pen) {
     s32 bottom;
@@ -25,7 +26,8 @@ void set_MAX_Y_SIZE(HtmlPen *pen) {
 }
 
 /* The x offset that centres the line while <CENTER> or a centred <DIV> is open, else 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00602900
 u16 get_center_data(HtmlLine *line) {
     s32 offset;

@@ -616,7 +616,8 @@ void check_room_mode_compat();
    match: static, and above RoomSearch_StepChoice: the compiler then knows this function when it builds that one
    and keeps v0 free there before the calls (every temporary one register up); as an ordinary function, 17
    instructions of RoomSearch_StepChoice differ. RoomEntryScreen_Run, higher in this file, calls it too.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 static void RoomSearch_UpdateRanges(void) {
     s32 i;
     s32 k;
@@ -660,7 +661,8 @@ static void RoomSearch_UpdateRanges(void) {
 }
 
 /* Moves the cursor of list n one place left or right, keeping it between its range's ends.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void RoomSearch_StepChoice(u8 n) {
     s32 k;
     u8 c;

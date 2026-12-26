@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > crow > crow_second_copies_f2.c */
+#include "common.h"
 /* File 2 keeps a second copy of the crow's steps for another enemy type, built from the same source but calling its
    own copies of the motion, action and vector routines. These are that copy's descend-and-land, dive-and-land and
    wait-for-release steps; the originals are in perch_and_landing.c. */

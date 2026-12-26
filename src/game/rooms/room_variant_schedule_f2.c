@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > rooms > room_variant_schedule_f2.c */
+#include "common.h"
 /* D_0074FD30 selects a group by difficulty, then two random bits select
    a schedule in that group. Each step updates the rooms and sets a timer.
    Only the offline game applies the list of room variant changes. */

@@ -1,5 +1,6 @@
 // cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 2 ONLY | game > enemies > alpha hunter > alpha_hunter_door_f2.c */
+#include "common.h"
 /* The alpha hunter, MA-124 (enemy type 22): coming into the room by a door. */
 
 #ifdef VERSION_F2

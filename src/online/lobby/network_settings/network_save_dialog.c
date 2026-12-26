@@ -18,13 +18,15 @@ typedef struct {
 } SpriteDef;                        /* 0x14 */
 
 /* Returns its argument unchanged.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 static inline s32 Value(s32 v) {
     return v;
 }
 
 /* Draws count sprite definitions, shifting each down by dy and trimming one pixel off the right texture edge.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Sprites_DrawShifted(SpriteDef *def, s32 count, long dy) {
     Sprite2D d;
     s32 i;
@@ -51,7 +53,8 @@ void Sprites_DrawShifted(SpriteDef *def, s32 count, long dy) {
    and by the card job's answer writes the settings, or asks first (yes/no) whether to overwrite, to format the card or
    to try again; each refusal or failure shows its message and starts over or gives up. Returns 1 when saved, -1 when
    the player gave up, 0 while working.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 NetFile_Create(void) {
     s32 r = 0;
     s32 error;
@@ -584,24 +587,28 @@ s32 NetFile_Create(void) {
 }
 
 /* Always 1; NetFile_SaveToCard passes it 0.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 func_00591C00(s32 unused) {
     return 1;
 }
 
 /* Empty.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void func_00591C10(void) {
 }
 
 /* Empty.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void func_00591C20(void) {
 }
 
 /* Loads the network settings file from the memory card in slot 1 and, when its flags are valid, takes it as the
    settings (CNFile); a card error shows its message first. Returns 1 when done, -1 after an error, 0 while working.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 NetFile_Load(void) {
     s32 r = 0;
     s32 error;
@@ -761,7 +768,8 @@ s32 NetFile_Load(void) {
 }
 
 /* Always 1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 func_00593730(s32 unused) {
     return 1;
 }
@@ -769,7 +777,8 @@ s32 func_00593730(s32 unused) {
 /* Saves the network settings to the memory card in slot 1 as Monster Hunter's SaveNetFile does: makes the save,
    writes the settings, shows the done message, and on a card error shows its message until the card is back
    (then tries again) or the player gives up. Returns 1 when saved, -1 when given up, 0 while working.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 SaveNetFile(void) {
     s32 r = 0;
 
@@ -963,7 +972,8 @@ s32 SaveNetFile(void) {
    it), checks the card, writes the file with the McAct job and shows that it is done. Each card error opens its own
    yes/no question (no card, not formatted and format it, no room, an old file to overwrite, a failed write and try
    again); "no" goes back to the slot question or gives up. Returns 1 when saved, -1 when given up, 0 while working.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 NetFile_SaveToCard(void) {
     s32 result;
     s32 r;
@@ -1513,7 +1523,8 @@ s32 NetFile_SaveToCard(void) {
 
 /* Runs the main program's memory card check and save screens for the network: 0 while they run, 1 when they ended
    well, -1 when the card reported an error.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 run_card_screen(void) {
     s32 r = 0;
 
@@ -1541,7 +1552,8 @@ s32 run_card_screen(void) {
 
 /* Opens a dialog on the save screen: remembers which step comes afterwards and which message to show, then moves to
    the step that opens the dialog.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x0028A110
 void dialog_open_set(s8 step, s8 message) {
     net_common_w.nextStep = step;
@@ -1552,7 +1564,8 @@ void dialog_open_set(s8 step, s8 message) {
 }
 
 /* Closes the save screen's dialog, then goes on to `step`.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x007D2890
 // src: MH1 0x0028A150
 void dialog_close_set(s8 step) {
@@ -1562,7 +1575,8 @@ void dialog_close_set(s8 step) {
 
 /* Turns a message number of the save screen's dialog into the browser's error number; 0 for the messages that have
    none. The name is Capcom's (Monster Hunter's symbols).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x007D3370
 // src: MH1 0x0028B210
 s32 mc_bs_chg(s8 message) {

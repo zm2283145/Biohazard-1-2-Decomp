@@ -24,7 +24,8 @@ void init_td_data(void);
 s32 finish_cell_tag(u8 **cur, u8 *text);
 
 /* <TABLE ...>
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00747480
 // src: MH1 0x005FFFC0
 s32 start_table_with_attributes_tag(u8 **cur, u8 *text) {
@@ -37,7 +38,8 @@ s32 start_table_with_attributes_tag(u8 **cur, u8 *text) {
 }
 
 /* <TABLE>
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x007474E0
 // src: MH1 0x00600020
 s32 start_table_tag(u8 **cur, u8 *text) {
@@ -54,7 +56,8 @@ s32 start_table_tag(u8 **cur, u8 *text) {
 }
 
 /* <TABLE ...>'s ">": sets the new table up from the attributes read and places it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x006000A0
 void finish_table_tag(u8 **cur, u8 *text) {
     HtmlState *html;
@@ -72,7 +75,8 @@ void finish_table_tag(u8 **cur, u8 *text) {
 }
 
 /* <TABLE BORDER=...>, read on the measuring pass: one dot wider than given, unless it is 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00600120
 s32 read_table_border_attribute(u8 **cur, u8 *text) {
     char buf[HTML_ATTR_MAX + 1];
@@ -89,7 +93,8 @@ s32 read_table_border_attribute(u8 **cur, u8 *text) {
 }
 
 /* <TABLE BORDERCOLOR=...>, read on the measuring pass
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x006003D0
 s32 read_table_bordercolor_attribute(u8 **cur, u8 *text) {
     char buf[HTML_ATTR_MAX + 1];
@@ -103,7 +108,8 @@ s32 read_table_bordercolor_attribute(u8 **cur, u8 *text) {
 }
 
 /* </TABLE>
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00747960
 s32 Html_TagEndTable(u8 **cur, u8 *text) {
     HtmlCell *cell;
@@ -189,7 +195,8 @@ s32 Html_TagEndTable(u8 **cur, u8 *text) {
 }
 
 /* <TR ...>: opens a row. After the measuring pass its attributes are known, so it goes on from its first cell.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00600850
 s32 start_row_with_attributes_tag(u8 **cur, u8 *text) {
     u8 *src;
@@ -215,7 +222,8 @@ s32 start_row_with_attributes_tag(u8 **cur, u8 *text) {
 }
 
 /* <TR>: the same without attributes.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00600930
 s32 start_row_tag(u8 **cur, u8 *text) {
     if (chack_TableTagClose(cur, text, HTML_CELL_TR) < 0) {
@@ -233,7 +241,8 @@ s32 start_row_tag(u8 **cur, u8 *text) {
 
 /* <TR ...>'s ">": sets the new row up from its table and places it; while measuring, also keeps where its cells start
    in the page. -1 outside a table.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x006009B0
 s32 finish_row_tag(u8 **cur, u8 *text) {
     HtmlCell *row;
@@ -255,7 +264,8 @@ s32 finish_row_tag(u8 **cur, u8 *text) {
 }
 
 /* <TR BGCOLOR=...>
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00600AE0
 s32 read_row_bgcolor_attribute(u8 **cur, u8 *text) {
     char buf[HTML_ATTR_MAX + 1];
@@ -269,7 +279,8 @@ s32 read_row_bgcolor_attribute(u8 **cur, u8 *text) {
 }
 
 /* </TR>
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x007480D0
 s32 Html_TagEndTr(u8 **cur, u8 *text) {
     HtmlCell *cell;
@@ -313,7 +324,8 @@ s32 Html_TagEndTr(u8 **cur, u8 *text) {
 
 /* tagAct_052: web page, handle HTML tag 052.
    <TH ...>: opens a heading cell, in bold.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00600CE0
 s32 tagAct_052(u8 **cur, u8 *text) {
     if (chack_TableTagClose(cur, text, HTML_CELL_TH) < 0) {
@@ -331,7 +343,8 @@ s32 tagAct_052(u8 **cur, u8 *text) {
 }
 
 /* <TH>: the same without attributes.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00600D80
 s32 start_heading_cell_tag(u8 **cur, u8 *text) {
     if (chack_TableTagClose(cur, text, HTML_CELL_TH) < 0) {
@@ -351,7 +364,8 @@ s32 start_heading_cell_tag(u8 **cur, u8 *text) {
 
 /* tagAct_053: web page, handle HTML tag 053.
    <TD ...>: opens a cell.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00600E40
 s32 tagAct_053(u8 **cur, u8 *text) {
     if (chack_TableTagClose(cur, text, HTML_CELL_TD) < 0) {
@@ -364,7 +378,8 @@ s32 tagAct_053(u8 **cur, u8 *text) {
 }
 
 /* <TD>: the same without attributes.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00600EA0
 s32 start_cell_tag(u8 **cur, u8 *text) {
     if (chack_TableTagClose(cur, text, HTML_CELL_TD) < 0) {
@@ -386,7 +401,8 @@ void set_cell_valign_offset(HtmlCell *cell);
    continues
    the ROWSPAN cells from above, then sizes and places it. A ROWSPAN cell's text height covers the cells below that
    continue it. -1 outside a row.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 finish_cell_tag(u8 **cur, u8 *text) {
     HtmlCell *cell;
     HtmlCell *row;
@@ -430,7 +446,8 @@ s32 finish_cell_tag(u8 **cur, u8 *text) {
 }
 
 /* <TD NOWRAP>, <TH NOWRAP>, read on the measuring pass
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00601420
 s32 read_cell_nowrap_attribute(u8 **cur, u8 *text) {
     if (gHtml->measure != HTML_PASS_MEASURE) {
@@ -441,7 +458,8 @@ s32 read_cell_nowrap_attribute(u8 **cur, u8 *text) {
 }
 
 /* </TD>, </TH>
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00748AC0
 s32 Html_TagEndTd(u8 **cur, u8 *text) {
     HtmlCell *cell;
@@ -517,7 +535,8 @@ s32 Html_TagEndTd(u8 **cur, u8 *text) {
 }
 
 /* Clears <TABLE>'s attributes: no colours, 2 dots between cells.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00604D20
 void init_table_data(void) {
     memset(&gHtml->tableAttr, 0, sizeof(gHtml->tableAttr));
@@ -526,7 +545,8 @@ void init_table_data(void) {
 }
 
 /* Clears <TR>'s attributes: no alignment, no colour.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00604D70
 void init_tr_data(void) {
     gHtml->tdAttr.align = 0;
@@ -535,7 +555,8 @@ void init_tr_data(void) {
 }
 
 /* Clears <TD>'s and <TH>'s attributes: no colour, wrapping on.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00604D90
 void init_td_data(void) {
     memset(&gHtml->tdAttr, 0, sizeof(gHtml->tdAttr));
@@ -546,7 +567,8 @@ void init_td_data(void) {
 
 /* Sets the y offset of the cell's text: 0 for VALIGN=TOP (2) and in a <PRE> cell, at the bottom for BOTTOM (3), else in
    the middle (1). A ROWSPAN cell has its height in spanH.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00604DE0
 void set_cell_valign_offset(HtmlCell *cell) {
     if (cell->flags & HTML_FLAG_PRE) {
@@ -581,7 +603,8 @@ void set_cell_valign_offset(HtmlCell *cell) {
 }
 
 /* <TABLE CELLPADDING=...>, read on the measuring pass: the space inside each cell.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_table_cellpadding_attribute(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
 
@@ -594,7 +617,8 @@ s32 read_table_cellpadding_attribute(u8 **cur, u8 *text) {
 }
 
 /* <TABLE CELLSPACING=...>, read on the measuring pass: the space between cells.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_table_cellspacing_attribute(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
 
@@ -607,7 +631,8 @@ s32 read_table_cellspacing_attribute(u8 **cur, u8 *text) {
 }
 
 /* <TABLE WIDTH=...>, read on the measuring pass: a number of dots, or a percentage of the enclosing cell's width.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_table_width_attribute(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
     HtmlCell *parent;
@@ -626,7 +651,8 @@ s32 read_table_width_attribute(u8 **cur, u8 *text) {
 }
 
 /* <TABLE HEIGHT=...>, read on the measuring pass.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_table_height_attribute(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
 
@@ -639,7 +665,8 @@ s32 read_table_height_attribute(u8 **cur, u8 *text) {
 }
 
 /* <TABLE BGCOLOR=...>, read on the measuring pass; an empty value keeps the colour as it was.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_table_bgcolor_attribute(u8 **cur, u8 *text) {
     u8 value[HTML_ATTR_MAX + 8];
 
@@ -656,7 +683,8 @@ s32 read_table_bgcolor_attribute(u8 **cur, u8 *text) {
 
 /* tagAct_321: web page, handle HTML tag 321.
    <TR ALIGN=...>: looks the horizontal alignment up in the table of alignments.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 tagAct_321(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
 
@@ -667,7 +695,8 @@ s32 tagAct_321(u8 **cur, u8 *text) {
 
 /* tagAct_322: web page, handle HTML tag 322.
    <TR VALIGN=...>: looks the vertical alignment up in the table of alignments.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 tagAct_322(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
 
@@ -677,7 +706,8 @@ s32 tagAct_322(u8 **cur, u8 *text) {
 }
 
 /* <TD WIDTH=...>, read on the measuring pass: a number of dots, or a percentage of the enclosing table's width.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_cell_width_attribute(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
     HtmlCell *parent;
@@ -696,7 +726,8 @@ s32 read_cell_width_attribute(u8 **cur, u8 *text) {
 }
 
 /* <TD HEIGHT=...>, read on the measuring pass.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_cell_height_attribute(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
 
@@ -709,7 +740,8 @@ s32 read_cell_height_attribute(u8 **cur, u8 *text) {
 }
 
 /* <TD ROWSPAN=...>, read on the measuring pass: 1 counts as no span.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_cell_rowspan_attribute(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
 
@@ -725,7 +757,8 @@ s32 read_cell_rowspan_attribute(u8 **cur, u8 *text) {
 }
 
 /* <TD BGCOLOR=...>, read on the measuring pass; an empty value keeps the colour as it was.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_cell_bgcolor_attribute(u8 **cur, u8 *text) {
     u8 value[HTML_ATTR_MAX + 8];
 
@@ -742,14 +775,16 @@ s32 read_cell_bgcolor_attribute(u8 **cur, u8 *text) {
 
 /* tagAct_319: web page, handle HTML tag 319.
    <TABLE BACKGROUND=...>: keeps the name of the table's background picture.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 tagAct_319(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->tableAttr.background, sizeof(gHtml->tableAttr.background));
     return 0;
 }
 
 /* <TD COLSPAN=...>, read on the measuring pass: 1 counts as no span.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_cell_colspan_attribute(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
 
@@ -766,14 +801,16 @@ s32 read_cell_colspan_attribute(u8 **cur, u8 *text) {
 
 /* tagAct_3401: web page, handle HTML tag 3401.
    <TD BACKGROUND=...>: keeps the name of the cell's background picture.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 tagAct_3401(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->tdAttr.background, sizeof(gHtml->tdAttr.background));
     return 0;
 }
 
 /* <TD ALIGN=...> and <TH ALIGN=...>, read on the measuring pass.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_cell_align_attribute(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
 
@@ -786,7 +823,8 @@ s32 read_cell_align_attribute(u8 **cur, u8 *text) {
 }
 
 /* <TD VALIGN=...> and <TH VALIGN=...>, read on the measuring pass.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_cell_valign_attribute(u8 **cur, u8 *text) {
     char value[HTML_ATTR_MAX + 8];
 

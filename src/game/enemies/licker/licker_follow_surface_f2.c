@@ -1,5 +1,6 @@
 // cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 2 ONLY | game > enemies > licker > licker_follow_surface_f2.c */
+#include "common.h"
 /* The licker going round the edges of the surface it clings to. */
 
 #ifdef VERSION_F2
@@ -10,7 +11,7 @@
 #define TURN_STEP VER(15, 12)
 
 /* Remembers what the licker was doing and starts turning onto another surface, at the given sub-step.
-   Both games. */
+   File 2 only. */
 static inline void start_surface_turn(Thing *t, s32 step) {
     SpiderTail *v = (SpiderTail *)t;
 
@@ -23,7 +24,7 @@ static inline void start_surface_turn(Thing *t, s32 step) {
 }
 
 /* Turns the licker along the line between two points; when it crawls sideways, a quarter turn off it.
-   Both games. */
+   File 2 only. */
 static inline void face_along(Thing *t, f32 *from, f32 *to) {
     if (t->motion == MOTION_CRAWL_RIGHT) {
         t->rot[1] = func_00346C50(from, to) + 0x4000;
@@ -35,7 +36,7 @@ static inline void face_along(Thing *t, f32 *from, f32 *to) {
 }
 
 /* Follows the surface the licker clings to round a corner, or goes back to the last place that held it.
-   Both games. */
+   File 2 only. */
 /* match: `goto align` as in GiantSpider_FollowSurfaceEdge: the three probes share one end. */
 void Licker_FollowSurfaceEdge(Thing *t) {
     SpiderTail *v = (SpiderTail *)t;

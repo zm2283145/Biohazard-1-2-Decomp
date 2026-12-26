@@ -17,7 +17,8 @@ int stockTitle(char *s);
    keyboard text, the page's objects, textures and draw commands, the title, the scroll position and the focus; the
    page's view is set to full size and its kind to none. The browser's colours 2 to 15 are cleared as well. The four
    BsSetRenderState calls at the end do nothing: it passes on only states 1 and RS_BG_COLOR.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x007330C0
 void Page_New(void) {
     u16 i;
@@ -56,7 +57,8 @@ void Page_New(void) {
    Passes the render states 1 and RS_BG_COLOR on to the graphics library (as a byte) and returns its result; it
    ignores any other state and answers 1. The browser's drawing asks for states the library may not have, and this
    keeps them out.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 int BsSetRenderState(s32 state, u32 value) {
     if (state != RS_BG_COLOR && state != 1) {
         return 1;

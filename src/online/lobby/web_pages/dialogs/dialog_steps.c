@@ -66,7 +66,8 @@ extern void (*gDialogModeSteps[])(void);
    Then confirm or Enter clicks, and the pointer, the drag, the moves and the scrolling follow the pad. File 2 also
    keeps the menu and the scrolling out while a list is open, needs no laid-out byte for the menu, and takes F5
    only on a page with the reload style.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 Dialog_PageStep (mh2-decomp, CC0): src/lobby/dialog_steps.c
 void Dialog_PageStep(void) {
     u16 i;
@@ -254,7 +255,8 @@ void Dialog_PageStep(void) {
 /* The message boxes' choices (BDLG_MODE_CHOICE): the kept login's question (dialog kind 4), yes or no (kind 5) and
    keep or clear the kept login (kind 6). Confirm acts on the chosen line; otherwise the stick, the pad or the arrow
    keys move it over three lines or two, without wrapping.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 Dialog_ChoiceStep (mh2-decomp, CC0): src/lobby/dialog_steps.c
 void Dialog_ChoiceStep(void) {
     StickSteps dirs = D_005E1A40;
@@ -412,13 +414,15 @@ void Dialog_ChoiceStep(void) {
 }
 
 /* Puts the soft keyboard in state 1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Dialog_InputStep(void) {
     gBrowserWork->dlgInputState = BDLG_INPUT_OPEN;
 }
 
 /* Closes the menu of three choices: back to dialog step 0 with the pointer in state 1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Dialog_CloseMenu(void) {
     gBrowserWork->dlgMenuState = BDLG_MENU_HIDDEN;
     gBrowserWork->dlgPointerState = BDLG_POINTER_SHOWN;
@@ -426,7 +430,8 @@ void Dialog_CloseMenu(void) {
 }
 
 /* Closes the account dialog: back to dialog step 0 with the box and the pointer in state 1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Dialog_ResetBoxState(void) {
     gBrowserState->fromTop = 0;
     gBrowserWork->dlgBoxKind = BDLG_KIND_NONE;
@@ -435,13 +440,15 @@ void Dialog_ResetBoxState(void) {
 }
 
 /* Dialog step: saves the changed account.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Dialog_SaveLogin(void) {
     Account_SaveChanged();
 }
 
 /* Dialog step with two choices: 1 leaves the browser (a page still loading is stopped first), 2 and cancel close it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsCsMove05_CapRegist(void) {
     List_MoveCursor(2);
     if (PAGE_CONFIRM()) {
@@ -467,7 +474,8 @@ void BsCsMove05_CapRegist(void) {
 }
 
 /* Dialog step with nothing to choose: confirm and cancel both close it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Dialog_Ok(void) {
     if (PAGE_CONFIRM()) {
         Dialog_Close(1);
@@ -480,7 +488,8 @@ void Dialog_Ok(void) {
 /* Quit page: on the quit request, plays the sound, then leaves or waits for the open requests to stop.
    File 2 first sets its retry flag f2_D_0024B324 while the browser is ending without a network error: on the
    portal's top page the cursor moves between two choices and choice 2 clears the flag; anywhere else it is set.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void QuitPage_Run(void) {
     u16 i;
     s32 n;
@@ -549,19 +558,22 @@ void QuitPage_Run(void) {
 }
 
 /* Empty.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Dialog_NoStep(void) {
 }
 
 /* Clears gBrowserKeepAccount.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Browser_ClearKeepAccount(void) {
     gBrowserKeepAccount = 0;
 }
 
 /* To_NetErrorDialog: web browser, go to step net error dialog.
    Puts up the network error dialog (dialog step 7). File 2 also goes to the step that shows the page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void To_NetErrorDialog(void) {
     gBrowserSub->dlgMode = BDLG_MODE_EXIT;
 #ifdef VERSION_F2
@@ -575,7 +587,8 @@ void To_NetErrorDialog(void) {
 }
 
 /* Runs the current dialog step through its table, indexed by BrowserSub.dlgMode.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Dialog_RunStep(void) {
     gDialogModeSteps[gBrowserSub->dlgMode]();
 }

@@ -27,7 +27,8 @@
    then the dialog box and the pointer. Only the dialog is queued while the browser was started with a mode, the page
    is not yet in and the screen is not fading out; only the dialog and the pointer while an end dialog is up (endReason
    above 0); only the dialog while firstPage is set.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void MoveAndTransSet(void) {
     s32 busy = gBrowserState->initMode;
 

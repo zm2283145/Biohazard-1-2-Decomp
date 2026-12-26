@@ -9,7 +9,8 @@
 #include "address_schemes_decls.h"
 
 /* Puts the letters A to Z of p in lower case.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005E91C0
 void _my_tolower(char *p) {
     while (*p != 0) {
@@ -21,7 +22,8 @@ void _my_tolower(char *p) {
 }
 
 /* The place in D_0023B5F8 of the scheme that url starts with, in any case; -1 for none of them.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Url_FindScheme(char *url) {
     s32 i = 0;
     char **p = D_0023B5F8;
@@ -42,7 +44,8 @@ s32 Url_FindScheme(char *url) {
 }
 
 /* The place in list, which a null pointer ends, of the string that url starts with; -1 for none of them.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 bs_url_cmp_list(char **list, char *url) {
     s32 i;
 
@@ -59,7 +62,8 @@ s32 bs_url_cmp_list(char **list, char *url) {
 
 /* BsUrlSchemeGet: lobby web browser, URL scheme get.
    url's scheme: 1 to 6 in UrlSchemeList's order, 0 for a relative address.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005E9350
 s32 BsUrlSchemeGet(char *url) {
     return (u8)(bs_url_cmp_list(UrlSchemeList, url) + 1);

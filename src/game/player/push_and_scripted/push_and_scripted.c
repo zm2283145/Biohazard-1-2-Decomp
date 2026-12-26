@@ -425,7 +425,8 @@ s32 actor_category_zero_transition_predicate_candidate_005F82E0(DrawObjFull *o) 
 
 /* Goes to a door's spot, plays motion D_006DC110 and starts the door's model at the frame the door type's row gives,
    then goes on to step 0x70.
-   Both games. File 2 also sends the actor's state when a motion change cuts it short. */
+   Both games. File 2 also sends the actor's state when a motion change cuts it short.
+   Both games. */
 /* match: the two blend values come from a two-label switch (the original tests 0x201C, then 0x201B, and shares the
    -10.0 call). */
 void align_actor_then_play_descriptor2d3(DrawObjFull *o) {
@@ -556,7 +557,8 @@ void play_resource_flagged_descriptor2d5(DrawObjFull *o) {
 
 /* Plays motion D_006DC120 with the door's model moving along and the top flag of the item in hand's object cleared,
    turns half round with motion D_006DC140 and stands.
-   Both games. File 2 uses other status bits and also clears our player's stick angle at the end. */
+   Both games. File 2 uses other status bits and also clears our player's stick angle at the end.
+   Both games. */
 void play_resource_release_descriptors2d7_26e(DrawObjFull *o) {
     o->moveFlags |= 0x1F;
     o->flags |= 0x40;
@@ -620,7 +622,8 @@ void play_resource_release_descriptors2d7_26e(DrawObjFull *o) {
 }
 
 /* Puts o at the door's spot and heading at once and holds motion D_006DC130 there.
-   Both games. File 2 also sends the actor's state when a motion change cuts it short. */
+   Both games. File 2 also sends the actor's state when a motion change cuts it short.
+   Both games. */
 void snap_saved_target_and_loop_descriptor2d4(DrawObjFull *o) {
     o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
@@ -665,7 +668,8 @@ void snap_saved_target_and_loop_descriptor2d4(DrawObjFull *o) {
 
 /* Waits 30 frames, then plays motion D_006DC148 with the top flag of the item in hand's object cleared and a sound
    at frame 16, and stands. Our player logs event 0x11.
-   Both games. File 2 uses other status bits and also clears our player's stick angle at the end. */
+   Both games. File 2 uses other status bits and also clears our player's stick angle at the end.
+   Both games. */
 void delay_resource_release(DrawObjFull *o) {
     o->moveFlags |= 0x1F;
     o->flags |= 0x40;
@@ -1494,7 +1498,7 @@ void align_states8e_8f(DrawObjFull *o) {
 }
 
 /* Ends an interaction and holds a motion for 3600 frames, then goes from step 0x90 to 0x94, or from 0x91 to 0x95.
-   File 1 only. */
+   Both games. */
 /* match: Char_StartMotionRef is declared with the motion last, so the float arguments are evaluated before the table
    index. */
 void complete_interaction_and_wait_timed(DrawObjFull *o) {
@@ -2681,7 +2685,8 @@ void compose_actor_model_node_basis_from_signed16_angle_triple_candidate(DrawObj
    is first held to two seconds and counted down. When o is the first of the pair (unkB99 0) and its partner the
    second, or when o's partner is shorter (scale[1] under D_00239DE0) and o is not, o turns 360 - 15 / timer degrees
    about z; when o is the second, it leans 31 / timer degrees about y, unless its partner is an NPC in step 0x1D.
-   File 1 only; File 2 has its own. */
+   File 1 only; File 2 has its own.
+   File 1 only. */
 void Char_PosePairNode13(DrawObjFull *o) {
     DrawObjFull *other;
     s16 ang[3];

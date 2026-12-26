@@ -1,4 +1,6 @@
 /* FILE 2 ONLY | game > other characters > command steps > command_steps_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 /* Steps of the commands of computer-run characters. */
 
 #include "common.h"
@@ -34,7 +36,7 @@ typedef struct NpcCycle NpcCycle;
 void tick_actor_related_record_retry_sequence_candidate(Npc *n, NpcCycle *c);
 s32 Npc_GetLifeState(Npc *n);
 void publish_zero_actor_transition_payload_candidate(u8 slot);
-void pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(Npc *n, u8 kind);
+void Npc_SendActionToOthers(Npc *n, u8 kind);
 void admit_actor_6c_command_sequence(Npc *n);
 
 
@@ -107,7 +109,7 @@ void func_006A5660(Npc *n) {
         n->hp = 0;
         publish_zero_actor_transition_payload_candidate(n->slot);
     }
-    pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);
+    Npc_SendActionToOthers(n, 0);
 }
 
 /* For a few scenarios, starts the actor's command phase.

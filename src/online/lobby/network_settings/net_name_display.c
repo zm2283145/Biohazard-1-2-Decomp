@@ -23,7 +23,8 @@
    and, in File 1, the postal code.
    match: the password's length is narrowed to 16 bits where it is read and kept in an int, so it takes the
    register before the counter's.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 src/main/net/netname01.c Net_disp_net_name (mh1-xbox, MIT), with Outbreak's texts and font calls
 void Net_disp_net_name(u32 kind) {
     char name[20];

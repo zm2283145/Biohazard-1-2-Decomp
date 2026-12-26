@@ -24,7 +24,8 @@ void To_NetErrorDialog(s32);
 
 /* Posts the user ID (the one typed in the page's form when it differs from the account's) and the connection ID to the
  * page's address. -1 when the form has no room for them.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 s32 Browser_PostLogin(void) {
     s32 r;
     char *id = gBrowserState->formLoginId;
@@ -51,7 +52,8 @@ s32 Browser_PostLogin(void) {
 
 
 /* Makes url the page asked for.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void SetNextURL(char *url) {
     memset(gBrowserState->url, 0, sizeof(gBrowserState->url));
     strcpy(gBrowserState->url, url);
@@ -60,7 +62,8 @@ void SetNextURL(char *url) {
 
 /* After the first page failed, goes back to the start address: sends the ids again when it is the session's, else loads
    it again, and returns 2. Returns 0 on any other page and after the third try (File 2: the second).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 return_to_start_address(void) {
     if (gBrowserWork->firstPage != 1) {
         return 0;
@@ -80,7 +83,8 @@ s32 return_to_start_address(void) {
 
 /* Reads the page's data again and returns 1 when that worked. Otherwise, and after the third try (File 2: the second),
    puts up the network error dialog and returns 2.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 retry_page_load(void) {
     if (++gBrowserWork->tries != BY_GAME(3, 2)) {
         if (Portal_HandleData() == 1) {

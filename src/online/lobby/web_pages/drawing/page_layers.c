@@ -8,13 +8,15 @@
 #include "netwk_browser.h"
 
 /* Draws layer 0, the page's background picture.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsBgImgTrans(void) {
     PageObj_DrawLayer(0);
 }
 
 /* Makes the object that shows the page's background picture (mode 1).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgBackImg_Create(s32 mode) {
     BrowserObj *obj;
 
@@ -46,13 +48,15 @@ void DlgBackImg_Create(s32 mode) {
 }
 
 /* Draws layer 1, the page's objects.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsPageObjTrans(void) {
     PageObj_DrawLayer(1);
 }
 
 /* Makes the object that draws the page itself (mode 1).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgPage_Create(s32 mode) {
     BrowserObj *obj;
 
@@ -83,7 +87,8 @@ void DlgPage_Create(s32 mode) {
 }
 
 /* Keeps the page's drawing object shown, or closes it when the browser asks for it to go.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgPage_Update(BrowserObj *obj) {
     switch (gBrowserWork->dlgPageState) {
     case BDLG_PAGE_SHOWN:

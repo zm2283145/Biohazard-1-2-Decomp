@@ -21,7 +21,8 @@
 #include "lobby_web_pages_input_and_focus_decls.h"
 
 /* Puts the pointer at (150, 100), with no drag and no dialog.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F73C0
 void reset_pointer_and_dialog(void) {
     gBrowserSub->dlgStep = DLG_STEP_RUN;
@@ -35,7 +36,8 @@ void reset_pointer_and_dialog(void) {
 /* A click of the pointer on the page's scroll bars (no drop-down list open): an arrow scrolls by 20 and is
    drawn pressed, the track before or after the thumb scrolls by a page (359 down, 512 across) and places the thumb
    again.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Page_PointerScroll(void) {
     if (gBrowserSub->listCount != 0) {
         return;
@@ -95,7 +97,8 @@ void Page_PointerScroll(void) {
 
 /* Keeps the scroll position within the page (the view is PAGE_VIEW_W by PAGE_VIEW_H) and the pointer within the
    screen's margins.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0073D4D0
 void Page_Clamp(void) {
     s32 lim;
@@ -130,7 +133,8 @@ void Page_Clamp(void) {
 
 
 /* Scrolls the page by (dx, dy), closing an open drop-down list.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FD3B0
 void ScrollXY(s32 dx, s32 dy) {
     gBrowserState->x += dx;
@@ -139,7 +143,8 @@ void ScrollXY(s32 dx, s32 dy) {
 }
 
 /* A move by the pad (BMOVE_*): scrolls the page by (dx, dy), or the open drop-down list by dy lines.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void move_page_by_pad(s32 dx, s32 dy, u8 kind) {
     switch (kind) {
     case BMOVE_UP:
@@ -185,7 +190,8 @@ void move_page_by_pad(s32 dx, s32 dy, u8 kind) {
    the plain pageObj[i] reads. This is integer address arithmetic (the slot's address taken as a number), the same
    kind as Page_DrawFocus's; a plain `*(BrowserObj **)&work->pageObj[i]` is one instruction short. The second switch has
    its own variable (obj), which gives the original's registers.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Page_Click(void) {
     const NetBrowserWork *work;
     const BrowserState *state;
@@ -473,7 +479,8 @@ void Page_Click(void) {
 }
 
 /* A form's reset button: finds the form the button belongs to and empties every text and password box of it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 src/lobby/page_input.c Form_Reset (mh2-decomp, CC0)
 void Form_Reset(s32 button) {
     s32 i;

@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > caterpillar > move_choices_f2.c */
+#include "common.h"
 /* Each entry holds action, step, phase and flag. Repeated entries weight
    the random choice. The move routines set phase to 0xFF when starting. */
 #include "caterpillar_moves_f2.h"

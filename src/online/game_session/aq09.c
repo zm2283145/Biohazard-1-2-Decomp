@@ -17,7 +17,8 @@
    setup while the game starts (6, state 7) and item and member news after it, item, position and room-entry news
    (7), room marks and actor updates (8) and actor descriptors (9). SINGLE.BIN has the same dispatcher for the offline
    game (dispatch_single_gameplay_message). File 2 has no difficulty message: its type 5 repeats type 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void dispatch_received_gameplay_message(s32 n, u8 *m) {
     s32 from;
     s32 bit;
@@ -190,7 +191,8 @@ void dispatch_received_gameplay_message(s32 n, u8 *m) {
 
 /* Copies another player's data out of message d (at most 0x20 bytes) and, unless flag is set, passes it to the host
    sync for that player.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x0022D740
 void set_other_data(ControlMsg *m, int flag) {
     ForwardMsg buf;
@@ -215,7 +217,8 @@ void set_other_data(ControlMsg *m, int flag) {
 }
 
 /* Handles a control message by its channel: channels 1 to 4 and 7 set another player's data; the rest need nothing.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void dispatch_received_control_channel(s32 id, ControlMsg *d) {
     if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
         draw_debug_text_at_cursor((id % 4) * 6 + 0xD, id / 4 + 7, D_00824748, id);

@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > player > player_23_f2.c */
+#include "common.h"
 /* File 2 game overlay: drawing queued effect resources. File 1's functions, at File 2's offsets and ids. */
 #include "scene.h"
 

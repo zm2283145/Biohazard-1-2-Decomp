@@ -12,7 +12,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `Talk_CheckInput` |  |
+| `Talk_CheckInput` | NOT USED BY FILE 2: its own is in game/talk/speech/talk_start_and_choose_f2.c |
 | `Talk_Update` | Each frame: our player (online: each) asks to talk or not (a computer partner by its unk1098), then the kind-3 entries, every character's talking, and the ... |
 | `Talk_FindTalker` | The one talking (which: 1 the player, 2 the NPC) as model, when its 0xDC7 >= 0 is a |
 | `S32Val` | Read through a call so the value is added last |
@@ -59,6 +59,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `S32Val` |  |
 | `func_00692860` | Reads the current room's entry of a table in the room script: Options.script + 0x60 holds offsets to rows, ending in -1, and the byte at 0x490105 picks the row |
+| `func_00692990` |  |
 | `func_00692AA0` | Resets the talk state: clears the talk table, the auxiliary record pool, marks the 32 speech history keys and the 1000 pool slots unused, zeroes both counters ... |
 | `func_00692B90` | Resets the talk state: clears the auxiliary record pool, marks the 32 speech history keys and the 1000 pool slots unused, zeroes both counters and clears the ... |
 | `func_00692D90` | Picks a random id for the actor: one of six when it carries the value at 0xBC8, one of three when the third argument is a real value, otherwise the table entry ... |
@@ -113,5 +114,71 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate` | After a delay, steps ten keyframe channels one frame at a time to turn and move a model slot's matrix; when every channel is past its last key it ends, writing ... |
 | `tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate` |  |
+
+### [speech_port_f2.c](speech_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Talk_CheckInput` |  |
+| `Talk_Update` |  |
+| `Talk_FindTalker` |  |
+| `Identity_S32` | Gives back the number it is handed |
+| `Talk_CheckEntry` |  |
+| `Talk_RunKind3` |  |
+| `Talk_FindListener` | Picks who character p talks to: the nearest shown player or non-player character in its room, less than 100 game units away and within 135 degrees each side of ... |
+| `read_selected_active_spk_metadata` |  |
+| `Talk_PickReply` |  |
+| `Talk_ChooseSpeech` |  |
+| `Talk_Answer` | Character p answers o when o's last line was to p (or to everyone): checks the kind-4 lines (replies) that o's line lists and chooses one |
+| `Talk_AnswerLast` |  |
+| `Talk_UpdateChar` |  |
+| `return_without_actor_spk_trigger_side` |  |
+| `Talk_SayPicked` |  |
+| `Speech_Alloc` |  |
+| `Talk_ApplyFlags` | Sets or clears the eight talk flags that a line (kind) lists in the speech data |
+| `Talk_StartSpeech` |  |
+| `Talk_FindLine` |  |
+| `Talk_GetLineLength` |  |
+| `check_code` |  |
+| `Speech_Queue` |  |
+| `Speech_UpdateAll` |  |
+| `Talk_CountSaid` |  |
+| `Talk_IsSpeaker` |  |
+| `find_or_claim_first_free_spk_history` |  |
+
+Drafts that do not match the game yet: `Speech_Update`.
+
+### [talk_choice_conditions_f2.c](talk_choice_conditions_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Talk_CheckEntryConditions` | Joins the six conditions of a line of talk with and / or, and notes the line for its slot when it may be said: not one that is used up or was answered too often |
+
+### [talk_start_and_choose_f2.c](talk_start_and_choose_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Identity_S32` | Returns its argument unchanged |
+| `Talk_ApplyFlags` | Sets and clears the talk bits that go with line `kind`, up to eight of them |
+| `Talk_Silence` | Forgets what the character was about to say |
+| `Talk_GetEntryF2` | The talk entry for speaker `kind` (8: the room's own) and line `index`, from the second table when `second` is set; NULL when there is none |
+| `Talk_StartSpeech` | Starts the speech that the character has picked, when it is near enough to ours to be heard |
+| `Talk_CheckInput` | Reads the right stick: which of four ways to talk our character is to use |
+| `Talk_UpdateChar` | Runs the talk of one character: its timers, whom it talks to, and an answer, or a line of its own that fits |
+| `Talk_ChooseSpeechF2` | Chooses a line of the kinds that were found, the first kind first, and marks it as said |
+
+### [talk_update_f2.c](talk_update_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Talk_Update` | Once a frame: what our characters say by the buttons and the others by what was sent, then the next line of every character and NPC. Runs when Game_UpdateFrame ... |
 
 Made by `tools/signs.py`.

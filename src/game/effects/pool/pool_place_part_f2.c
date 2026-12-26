@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > effects > pool > pool_place_part_f2.c */
+#include "common.h"
 /* The pool of effects: placing a part of an effect. */
 
 #include "effect.h"

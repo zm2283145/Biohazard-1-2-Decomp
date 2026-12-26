@@ -1,5 +1,6 @@
 // cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 2 ONLY | game > enemies > common update > held_at_bone_f2.c */
+#include "common.h"
 /* Character action 5 steps while held by an enemy. */
 
 #include "held_grabbed.h"
@@ -27,7 +28,7 @@
 
 /* Action 5, step 4: the character is drawn under bone HOLD_BONE of the enemy over a few frames, blending in by how far
    it was, and hurt there; when the enemy says so or is hurt it is let go, gets up, or lies down and dies.
-   Both games. */
+   File 2 only. */
 void Char_HeldAtBoneF2(DrawObjFull *o) {
     Vec3 to;
     Vec3 dir;

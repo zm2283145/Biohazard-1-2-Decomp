@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > common > motion_events_f2.c */
+#include "common.h"
 /* Enemy_RunMotionEvents skips hidden enemies and types with no callback. */
 #include "enemy_motion_events_f2.h"
 #include "enemy_types.h"

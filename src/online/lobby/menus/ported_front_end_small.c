@@ -121,7 +121,8 @@ void read_markup_tags(NetTextSeg *);
 /* The start-up's login step: registers the lobby server's notice handlers and the first data the login sends (the
    game's version and the network device's state), then fades in and logs in to the lobby server with the account's
    key and password.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void LobbyLogin_RunStep(NetSessionTextWork *w) {
     s16 vendor = 0;
     s16 product = 0;
@@ -227,7 +228,8 @@ void LobbyLogin_RunStep(NetSessionTextWork *w) {
 /* The start-up's login warning step: shows the server's warning message when its level calls for it (after the
    seconds it asks to wait, until the confirm button), else hands it to the message screen, then tells the server it
    was seen.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void LoginWarning_RunStep(NetSessionTextWork *w) {
     switch (w->step) {
     case 0:
@@ -305,7 +307,8 @@ void LoginWarning_RunStep(NetSessionTextWork *w) {
 
 /* The start-up's patch step: reads the patch information, fades out, runs the network screens that apply the patch
    until they finish (or fail), then reports the patch done to the server and goes back to the lobby screen.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void LobbyPatch_RunStep(s8 *w) {
     s32 r;
 
@@ -382,7 +385,8 @@ void LobbyPatch_RunStep(s8 *w) {
 /* The start-up's account step: reads the accounts the login server returned (ids, handles and mini data) into the
    configuration list, lets the player choose one (or goes straight to the dictionary step when there is none), and
    logs in to it with this save's play statistics.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void AccountChoice_RunStep(NetFrontWork *w) {
     NetMiniData mini;
     s32 i;
@@ -671,15 +675,18 @@ void BattleResult_RecordF2(void *arg) {
 #endif
 
 
-/* Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free
+/* IsSjisLead: is Shift-JIS text lead.
+   Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free
    segment.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 static inline int IsSjisLead(s32 c) {
     u8 b = c;
 
     return (b >= 0x80 && b < 0xA0) || (b >= 0xE0 && b < 0x100);
 }
 
+/* Both games. */
 s32 split_text_into_segments(void) {
     NetTextSeg *seg;
     NetTextSeg *last;

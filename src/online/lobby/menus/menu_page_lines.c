@@ -28,7 +28,8 @@ void draw_formatted_default_font_text(char *);
    match: the line's text is read at its byte offset in the page's list (`off = i * 4`, worked out with the row),
    which is how the original has i * 4 ready before page 1's tests and the list's address only after them; with
    `D_005E67F0[page][i]` the index and the row's registers change places.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void draw_menu_page_lines(u32 page) {
     NetPageRow *row;
     char *text;

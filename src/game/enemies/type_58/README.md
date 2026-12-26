@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **type 58**
 
-**This folder:** Enemy type 58, not identified.
+**This folder:** Enemy type 58; which thing it is, is not known yet. It is an object in the room that the right weapon destroys.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
@@ -53,5 +53,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `tick_variant_two_response` | Variant two of the 0x6D75D0 actor: on entry spawns its death effect and light, arms the timer of its contact descriptor and sets the event flag; then counts ... |
+
+### [type_58_run_actions_f2.c](type_58_run_actions_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy58_RunBreakAction` | Breaks: runs the function of its variant, and cannot be hit any more |
+| `Enemy58_RunBrokenAction` | Is broken: runs the function of its variant, and cannot be hit |
+| `Enemy58_HideOnceBroken` | Once: hides it and takes its health |
 
 Made by `tools/signs.py`.

@@ -95,6 +95,7 @@ extern MotRef VER_LABEL(D_006DD7D0, D_0071E960)[12];
 #define GRAB_KILL 99
 #define ACTOR_BONES(o) ((FlBone **)((TentacleModelView *)(o)->model)->bones)
 
+/* Both games. */
 static inline void start_step(DrawObjFull *o, s32 action, s32 step) {
     o->act[0] = action;
     o->act[1] = step;
@@ -103,6 +104,7 @@ static inline void start_step(DrawObjFull *o, s32 action, s32 step) {
     Char_SaveStart(o);
 }
 
+/* Both games. */
 static inline void stand_again(DrawObjFull *o, f32 blend) {
     o->motionKind = 0;
     o->hurtFlags &= ~1;

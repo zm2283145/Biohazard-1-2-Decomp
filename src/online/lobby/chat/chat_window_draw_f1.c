@@ -10,7 +10,8 @@
 /* Draws the chat window's rows: scrolls the log with the list keys while the window has the focus, otherwise keeps
    the newest lines in view, then draws each row's mark, the sender's name between its brackets and the message.
    small picks the smaller window (5 rows instead of 10).
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 /* match: the game's code needs the compiler's optimization level 4 for this function, and the first line and the
    row counter set at the end of each half of the if (then the values worked out before the loop sit in a block at
    the function's end, as the original has them) */

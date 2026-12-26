@@ -356,7 +356,8 @@ char D_005FE140[] = "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1";       /* "cdrom0:\\NTGUI2
 #define PROXY_HTTPS_NAME ((u8 *)gNetSettingsWork + 0xFD8)
 
 /* Prints the names of the buttons the screen shows.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 yn_button_font
 void yn_button_font(void) {
     char **tbl = D_005EBD30;
@@ -389,7 +390,8 @@ void yn_button_font(void) {
 }
 
 /* Draws the current screen's title, centred at the top in the title colour.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_title_font(void) {
     char *s;
 
@@ -401,7 +403,8 @@ void yn_title_font(void) {
 
 /* Draws the current screen's fields, chosen by the screen's number (the work's byte 0x4D), then that screen's own
    lines.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_message_font(void) {
     s32 n;
     s32 i;
@@ -474,7 +477,8 @@ void yn_message_font(void) {
 }
 
 /* Prints the current screen's lines.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_message_font_sub(void) {
     YnLine *l;
     s8 n;
@@ -495,7 +499,8 @@ void yn_message_font_sub(void) {
 
 /* NOT USED BY FILE 2: its own is in online/lobby/network_settings/settings_drawing_f2.c. */
 /* The rows of the connection settings list, and the entry in use.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH1 yn_connect_font_sub
 void yn_connect_font_sub(void) {
     char name[256];
@@ -538,7 +543,8 @@ void yn_connect_font_sub(void) {
 }
 
 /* Prints the network devices from the first one shown, the ones that are ready.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 yn_hard_font_sub
 void yn_hard_font_sub(void) {
     char text[256];
@@ -571,7 +577,8 @@ void yn_hard_font_sub(void) {
 #pragma push
 #pragma optimization_level 4
 /* Prints the three kinds of connection the list shows.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_hard_more_font_sub(void) {
     s8 i;
 
@@ -581,7 +588,8 @@ void yn_hard_more_font_sub(void) {
 }
 
 /* Prints the two memory card slots, dark when no card is in them.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_memcard_font_sub(void) {
     s8 i;
 
@@ -599,7 +607,8 @@ void yn_memcard_font_sub(void) {
 #pragma pop
 
 /* Prints the user ID, and the password as asterisks, each cut at 22 characters with two dots.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 Yn_UseridFontSub
 void Yn_UseridFontSub(void) {
     char shown[64];
@@ -636,7 +645,8 @@ void Yn_UseridFontSub(void) {
 }
 
 /* The four numbers of an address, each in three columns with leading blanks, separated by dots.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 yn_ipadrs_font_sub
 void yn_ipadrs_font_sub(u8 *ip, s16 x, s16 y) {
     char text[64];
@@ -673,7 +683,8 @@ void yn_ipadrs_font_sub(u8 *ip, s16 x, s16 y) {
 }
 
 /* Prints a port number: right-aligned, or all five digits while it is being edited.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 yn_port_font_sub
 void yn_port_font_sub(u16 *port, s16 x, s16 y) {
     s8 d[8];
@@ -720,7 +731,8 @@ void yn_port_font_sub(u16 *port, s16 x, s16 y) {
 }
 
 /* Prints row n of the settings list: its number and name (cut to len bytes), or that it is not set.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_prname_font_sub(u8 *src, s32 n, s16 x, s16 y, s32 len) {
     char text[256];
     char line[256];
@@ -740,7 +752,8 @@ void yn_prname_font_sub(u8 *src, s32 n, s16 x, s16 y, s32 len) {
 }
 
 /* Prints text at (x, y) cut to w bytes, or label when text is empty.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00ACCB70
 // src: MH1 0x00539140
 void yn_adname_font_sub(u8 *text, char *label, s16 x, s16 y, s32 w) {
@@ -756,7 +769,8 @@ void yn_adname_font_sub(u8 *text, char *label, s16 x, s16 y, s32 w) {
 
 
 /* Draws the current dialog's box and, where it has a choice, the cursor on it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 yn_dialog_draw
 void yn_dialog_draw(void) {
     switch ((u8)gNetSettingsWork->msg) {
@@ -785,7 +799,8 @@ void yn_dialog_draw(void) {
 }
 
 /* Prints the current dialog's text; yn_dialog_font_memcard gets the line that names the memory card slot.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 yn_dialog_font_sub
 void yn_dialog_font_sub(void) {
     yn_set_z(-0x10);
@@ -848,7 +863,8 @@ void yn_dialog_font_sub(void) {
 }
 
 /* Prints the current message's lines.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void print_message_lines(void) {
     YnLine *l;
     s8 n;
@@ -868,7 +884,8 @@ void print_message_lines(void) {
 
 
 /* Prints the dialog's lines without the last three, its buttons.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 yn_dialog_font_without_yesno
 void yn_dialog_font_without_yesno(void) {
     YnLine *l = gNetSettingsMsgLines[(u8)gNetSettingsWork->msg];
@@ -886,7 +903,8 @@ void yn_dialog_font_without_yesno(void) {
 }
 
 /* Prints one line of the dialog.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 yn_dialog_font_once
 void yn_dialog_font_once(s32 line) {
     YnLine *l = gNetSettingsMsgLines[(u8)gNetSettingsWork->msg];
@@ -901,7 +919,8 @@ void yn_dialog_font_once(s32 line) {
 }
 
 /* Prints the current message's lines; File 1 puts the memory card slot's number (1 or 2) in line sel.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_dialog_font_memcard(s32 sel) {
 #ifndef VERSION_F2
     char buf[256];
@@ -932,7 +951,8 @@ void yn_dialog_font_memcard(s32 sel) {
 
 /* NOT USED BY FILE 2: its own is in online/lobby/network_settings/settings_drawing_f2.c. */
 /* The summary of the chosen connection settings: its name, kind, login or addresses.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH1 yn_dialog_font_setting
 void yn_dialog_font_setting(void) {
     char raw[512];
@@ -1028,7 +1048,8 @@ void yn_dialog_font_setting(void) {
 }
 
 /* Copies the dotted address src to dst with each of its four numbers right-aligned in three characters.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00ACD840
 // src: MH1 0x00539B60
 void yn_dialog_font_ip_sub(u8 *dst, u8 *src) {
@@ -1054,7 +1075,8 @@ void yn_dialog_font_ip_sub(u8 *dst, u8 *src) {
 }
 
 /* Prints the current help text's lines.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_help_font(void) {
     YnLine *l;
     s8 n;
@@ -1075,32 +1097,37 @@ void yn_help_font(void) {
 
 
 /* Sets the width and height of the glyphs printed after it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_set_size(s16 a, s16 b) {
     set_font_glyph_sizes(a, b);
 }
 
 /* Sets the draw order of the text printed after it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_set_z(s32 z) {
     set_active_font_draw_order_second_entry(z);
 }
 
 /* Takes a half-width type and ignores it: it only runs a font routine that does nothing.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_set_halftype(s32 type) {
     func_001B5F00();
 }
 
 /* Always 1: the half-width type the text routines ask for.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 yn_get_halftype(void) {
     return 1;
 }
 
 /* The x that centres the Shift-JIS string str on the 640-pixel screen: w pixels for each two-byte character and w / 2
    for each one-byte character.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s16 yn_center_x(char *str, s32 w) {
     u8 *text;
     s32 i;
@@ -1127,7 +1154,8 @@ s16 yn_center_x(char *str, s32 w) {
 
 
 /* The length of s.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Yn_Strlen(char *s) {
     return strlen(s);
 }
@@ -1135,7 +1163,8 @@ s32 Yn_Strlen(char *s) {
 /* Copies src to dst for printing: doubles each % sign, keeps two-byte characters whole and, when src is over max
    bytes, cuts it near max - 3 and ends it with dots: File 1 fills up to max, File 2 (as in MH2) puts two. A NULL
    src gives an empty dst.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00ACDBF0
 void Yn_CopyForPrint(char *dst, u8 *src, s32 max) {
     s32 cut;
@@ -1185,7 +1214,8 @@ void Yn_CopyForPrint(char *dst, u8 *src, s32 max) {
 }
 
 /* strcpy that gives an empty dst when src is NULL.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00ACDD00
 // src: MH1 0x0053A100
 void yn_strcpy(char *dst, char *src) {
@@ -1198,7 +1228,8 @@ void yn_strcpy(char *dst, char *src) {
 
 
 /* Starts editing a port number: keeps a pointer to it and a copy of its value, with the cursor on the first digit.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_port_init(u16 *value) {
     gNetSettingsWork->numTarget = value;
     gNetSettingsWork->numBackup = *value;
@@ -1207,13 +1238,15 @@ void yn_port_init(u16 *value) {
 }
 
 /* Keeps this frame's repeating button presses in the settings screens' work (what for is not worked out).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Yn_KeepRepeat(ObUnk18 *p) {
     gNetSettingsWork->unk30 = p->unk18;
 }
 
 /* Opens the soft keyboard on a copy of text; kind picks its character set.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_keyboard_init(s32 kind, char *text) {
     char *copy = (char *)gNetSettingsWork + 0x58;
 
@@ -1238,7 +1271,8 @@ void yn_keyboard_init(s32 kind, char *text) {
 
 /* One frame of the on-screen keyboard over the settings screens. Returns 1 once it is closed, writing what was typed
    back in half-width characters when it was entered, and 0 while it is up.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 run_soft_keyboard(void) {
     switch ((s8)SoftKeyboard_move((u8 *)gNetSettingsWork + 0x58, gMenuPadHeld[0], (s16)(gMenuPad.pressed % 0xFFFF))) {
     case 0:
@@ -1256,13 +1290,15 @@ s32 run_soft_keyboard(void) {
 }
 
 /* Marks the on-screen keyboard as not up, so that it is not drawn this frame.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void clear_keyboard_shown(void) {
     D_0023C228 = 0;
 }
 
 /* Full-width symbols, digits and letters become their half-width forms; the long-vowel dash and others stay.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void to_half_width(u8 *src, u8 *dst) {
     u8 c2;
     s32 c;
@@ -1306,7 +1342,8 @@ void to_half_width(u8 *src, u8 *dst) {
 }
 
 /* Draws the current screen's picture parts: the backdrop (File 1), the parts and buttons, and the dialog over them.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void draw_screen_pictures(void) {
     flSetRenderState(0x61, 0x01000000);
     flSetRenderState(0x5E, 0x32);
@@ -1331,18 +1368,21 @@ void draw_screen_pictures(void) {
 }
 
 /* Sets the work's state.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void set_yn_state(s32 state) {
     gNetSettingsWork->state = state;
 }
 
 /* Does nothing: an empty function the sprite step calls.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void func_005CD370(void) {
 }
 
 /* A screen part: its sprites, then the ones that pulse.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_sprite_draw_sub(s32 part, s32 x, s32 y) {
     YnSprite *sprite;
     u32 frame;
@@ -1363,7 +1403,8 @@ void yn_sprite_draw_sub(s32 part, s32 x, s32 y) {
 }
 
 /* Draws count sprites moved by x and y in one colour, mirroring each one's picture as its flip asks.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void draw_sprites(YnSprite *sprite, s32 count, s32 x, s32 y, s32 colour) {
     YnRect rect;
     s32 i;
@@ -1419,7 +1460,8 @@ void draw_sprites(YnSprite *sprite, s32 count, s32 x, s32 y, s32 colour) {
 
 /* Clears the start-up's settings, then copies the chosen ones: how the address is got with its login, host name or
    fixed addresses, the name servers, the kind of connection, and the proxy's addresses when it is used.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_setup_allwork(NetcnfData *config) {
     ObProxy *proxy = (ObProxy *)((u8 *)gNetSettingsWork + 0xED0);
 
@@ -1490,7 +1532,8 @@ void yn_setup_allwork(NetcnfData *config) {
 }
 
 /* Copies the chosen settings, with their proxy settings, into the work the start-up code keeps.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_backup_allwork(NetcnfData *data) {
     char err[4];
 
@@ -1501,20 +1544,23 @@ void yn_backup_allwork(NetcnfData *data) {
 }
 
 /* Copies the saved proxy settings into the settings screens' work.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_proxy_wk_load(void) {
     *(NetYnProxy2 *)((u8 *)gNetSettingsWork + 0xED0) = D_0035EBE4[0];
 }
 
 /* Copies the screens' proxy settings back into the saved ones.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_proxy_wk_save(void) {
     D_0035EBE4[0] = *(NetYnProxy2 *)((u8 *)gNetSettingsWork + 0xED0);
 }
 
 /* Shuts the game down (sound, pads, card sockets, interrupts, movies, the IOP link) and starts the disc's guide to the
    network settings.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_scecom_reboot(void) {
     stop_three_stream_channels();
     func_001A83F0();

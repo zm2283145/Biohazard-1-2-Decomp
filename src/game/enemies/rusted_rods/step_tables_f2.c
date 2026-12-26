@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > rusted rods > step_tables_f2.c */
+#include "common.h"
 /* RustedRods_Update calls the current action on the cluster. */
 #include "rusted_rods_steps.h"
 

@@ -1,11 +1,13 @@
 /* FILE 2 ONLY | game > other characters > other_characters_4_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 /* GAME.BIN (File 2 only): the first states of one non-player character kind (the third of its unit, which clears
    the transition bytes in func_00713EA0 further down). */
 
 #include "common.h"
 #include "actor_f2.h"
 
-s32 pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(ActorF2 *t, s32 a);
+s32 Npc_SendActionToOthers(ActorF2 *t, s32 a);
 void func_00713EA0(ActorF2 *a);
 
 extern u32 D_0048FE78[];
@@ -67,7 +69,7 @@ void func_00713D80(ActorF2 *a) {
             a->unkFE8 = 1;
             ActorF2_EnterState(a, 8);
             func_00713EA0(a);
-            pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(a, 1);
+            Npc_SendActionToOthers(a, 1);
         }
         break;
     case 1:

@@ -62,7 +62,7 @@ extern u8 *gMapDefinition;
 extern u8 *D_0023BFC0;
 extern u8 *D_0023BFD0;
 s32 start_files_background(void);
-s32 f2_func_006B5440(void);
+s32 Item_ReservePictureBuffers(void);
 s32 func_006B5E40(u8 *map);
 
 /* An entry of the item list: its in-use byte, the flag at 0x4D and the pointer at 0x94 to the icon record. */
@@ -139,7 +139,7 @@ void load_screen_data_packs(void) {
     D_0076A70C[0] = D_0076A718[0];
     D_0076A718[0] = start_files_background();
     D_0076A710[0] = D_0076A718[0];
-    D_0076A718[0] = f2_func_006B5440();
+    D_0076A718[0] = Item_ReservePictureBuffers();
     D_0076A714[0] = D_0076A718[0];
     D_0076A718[0] = func_006B5E40(gMapDefinition);
     D_0023BFC0 = NULL;
@@ -497,7 +497,7 @@ s32 start_screen_data_load(s32 mode) {
         if (gGame.itemMessagesLoaded == 1) {
             return 0;
         }
-        f2_func_006B5440();
+        Item_ReservePictureBuffers();
         return 1;
     }
     if (mode == 1) {

@@ -11,14 +11,16 @@
 
 /* tagAct_170: web page, handle HTML tag 170.
    <A ...>'s ">"
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH2 0x00746630
 s32 tagAct_170(u8 **cur, u8 *text) {
     return 0;
 }
 
 /* </A>: lays out the link's text without its trailing spaces and ends the link.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 end_link_tag(u8 **cur, u8 *s) {
     s32 n = strlen(s);
 

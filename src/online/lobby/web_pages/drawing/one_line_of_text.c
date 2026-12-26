@@ -17,7 +17,8 @@
    address, so an address with a '%' in it is changed in the browser's memory. The first and third arguments are not
    used (the status bar passes 0xE and 0). The status bar passes the colour 0xFF000001, which comes out black.
    @bug: a '%' in the text is overwritten with a space in the caller's string, not in a copy.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Page_DrawTextLine(u8 unused, u32 color, u8 bold, u8 size, f32 x, f32 y, char *text) {
     char *p;
     s32 r, g, b;
@@ -52,7 +53,8 @@ void Page_DrawTextLine(u8 unused, u32 color, u8 bold, u8 size, f32 x, f32 y, cha
 /* Draws a part of the current texture (u0, v0 to u1, v1) in the rectangle at (x, y) of size w, h, at the far plane
    (zMax), x scaled to the screen's width; always 1. File 2 stops one texel before u1 here (File 1's caller does it,
    for v1 too).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Prim_Sprite(Sprite *s) {
     s32 ox;
     s32 oy;

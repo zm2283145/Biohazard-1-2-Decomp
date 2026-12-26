@@ -44,6 +44,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Map_UpdateOpenClose` | Outside session mode 1, and while D_0024ADA8 is 0, opens or closes the map: it stays open while byte 0xC7 of the game state is 1 and closes while Map_IsBlocked ... |
 | `Game_IsScenarioEnding` | Returns the game state's byte 0xA6 |
 
+### [game_phase_resume_f2.c](game_phase_resume_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `GamePhase_ResumeSuspendedGame` | Loads the room of the suspended game, puts back what was saved of it, fades in and goes on to phase 2 |
+
 ### [game_phase_scenario_intro_f1.c](game_phase_scenario_intro_f1.c)
 
 **File 1 only.**
@@ -53,6 +61,22 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GamePhase_ScenarioIntro` | Phase 14, how a scenario begins: sets the scenario up, plays Outbreak's opening movie unless session mode 1 is on (a button press skips it), runs the room's ... |
 | `IsMarkInGame` | Whether Mark is one of the players (online it reads the roster of four) |
 | `ScenarioIntro_StartMusic` | Starts an opening tune on stream channel 1: Outbreak has one set of tunes by our character when Mark is not playing and another when he is; The Hive, Below ... |
+
+### [game_phase_scenario_intro_f2.c](game_phase_scenario_intro_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `GamePhase_ScenarioIntro` | Loads the scenario, plays its intro and the messages of its start until they end or everyone skips them, then goes to phase 1 |
+
+### [game_phase_show_results_port_f2.c](game_phase_show_results_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `GamePhase_ShowResults` | Phase 13, the end of a scenario |
 
 ### [game_phases.c](game_phases.c)
 
@@ -114,6 +138,23 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `GameTask_Init` | Starts the game task: clears the two scene blocks, marks the game as in play, enters phase 0, sets up the model part arena and registers the cleanup function |
 | `GameTask_Cleanup` | The game task's cleanup function; it does nothing in File 2 |
+
+### [result_screen_draw_event_list_port_f2.c](result_screen_draw_event_list_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `ResultScreen_DrawEventList` | Draws a page of the results screen's events list once a frame while you look at it (ResultScreen_RunOnline calls it): the panels, arrows when there are events ... |
+| `ResultScreen_DrawFrame` | Draws the results screen: its background and border, its sprites, two lines of text, and the name of the page |
+
+### [result_screen_draw_stats_page_port_f2.c](result_screen_draw_stats_page_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `ResultScreen_DrawStatsPage` | Draws the results screen's stats page once a frame while you look at it (ResultScreen_RunOnline calls it): the panels, fourteen headings, twelve numbers and ... |
 
 ### [results.c](results.c)
 

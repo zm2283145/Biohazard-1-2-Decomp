@@ -1,4 +1,6 @@
 /* FILE 2 ONLY | game > rooms > objects > objects_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 /* Objects in the room, the grid they stand on, and pushing them. */
 
 #include "common.h"
@@ -45,7 +47,7 @@ extern s8 gRoomObjectsPlaced;
 extern s8 D_24B19C;
 extern ItemUpdateTable D_00726E30;
 void RoomObj_MakeThing(RoomObjRec *r);
-void RoomObj_AddCollision(RoomObjRec *r);
+void Grid_AddCollision(RoomObjRec *r);
 void func_006899A0(void);
 ItemObj *ItemObj_Alloc(s32 at);
 void func_00341EB0(ActorF2 *a);
@@ -122,7 +124,7 @@ void func_00688AE0(void) {
         rec->unk27 = 0;
         if (gRoomObjectsActive != 0 && (rec->flags & 1) && rec->room == gOptions.room) {
             RoomObj_MakeThing(rec);
-            RoomObj_AddCollision(rec);
+            Grid_AddCollision(rec);
             gRoomObjectsPlaced++;
         }
     }

@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **alpha hunter**
 
-**This folder:** Alpha hunter, MA-124 (type 22).
+**This folder:** The alpha hunter, MA-124 (enemy type 22): turning to aim at a player, its attacks, and the wait before it appears.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
@@ -131,6 +131,16 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `AlphaHunter_AppearAtStoredPlace` | Appears at its stored place and heading, plays motion 1 for 30 frames, then idles or roams |
 | `AlphaHunter_StaggerFromHit` | Staggers back or forward from a hit (motion 0xB or 0xA), noting whether a wall is within 150 that way, then picks the next action |
 
+### [alpha_hunter_door_port_f2.c](alpha_hunter_door_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `AlphaHunter_ComeThroughDoor` |  |
+| `AlphaHunter_ComeThroughDoorB` | As AlphaHunter_ComeThroughDoor, for a door that is always one of this room |
+| `AlphaHunter_RunEntryAction` | The action in which it comes into the room: runs the step, without a glide |
+
 ### [alpha_hunter_event_flag_wait_f2.c](alpha_hunter_event_flag_wait_f2.c)
 
 **File 2 only.**
@@ -140,6 +150,30 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `BitSet` | Whether flag `bit` of a word is set |
 | `AlphaHunter_WaitForEventFlag` | Action 10, step 3 |
 
+### [alpha_hunter_hop_forward_port_f2.c](alpha_hunter_hop_forward_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `AlphaHunter_HopForward` | Action 1, step 6 |
+
+### [alpha_hunter_knock_back_step_f2.c](alpha_hunter_knock_back_step_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `AlphaHunter_KnockBackStepF2` | Is thrown on its back or its front, with dust where it comes down, leans with the floor, and then gets up or lies dead |
+
+### [alpha_hunter_lean_f2.c](alpha_hunter_lean_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `AlphaHunter_LeanWithFloor` | Leans two parts of it with the floor under them, some way each frame, or at once with `snap`; `from` tells which way it lies |
+
 ### [alpha_hunter_motion_f2.c](alpha_hunter_motion_f2.c)
 
 **File 2 only.**
@@ -147,6 +181,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `AlphaHunter_ChangeMotionNoBlendF2` | Starts the motion without blending, or steps the animation when the actor is already in it |
+
+### [alpha_hunter_motion_port_f2.c](alpha_hunter_motion_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `AlphaHunter_ChangeMotionNoBlendF2` |  |
+| `AlphaHunter_TryStartAttackF2` | Starts an attack on its target when it may: by how far that one is, how much health it has left and which attack still has to wait; a leap from its run when it ... |
 
 ### [alpha_hunter_move_action.c](alpha_hunter_move_action.c)
 
@@ -218,6 +261,18 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `AlphaHunter_BackHop` | Hops backward (action 1, step 7) at frame 18 with speed 20 opposite its facing direction and 32 upward, falls to the floor, plays landing motion 5, and chooses ... |
 | `AlphaHunter_TurnAndPounce` | Turns toward its target during motion 0x16, leaps forward at frame 18, lands once the jump arc and motion finish, plays recovery motion 0x17, and picks its ... |
 | `AlphaHunter_RiseAndDropIn` | Waits for its enemy set to trigger and its start delay to expire, rises upward while playing motion 4, leaps forward along its facing direction, and lands with ... |
+
+### [hops_port_f2.c](hops_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `AlphaHunter_Update` |  |
+| `AlphaHunter_Init` |  |
+| `AlphaHunter_BackHop` | Action 1, step 7: the hunter hops backward |
+| `AlphaHunter_TurnAndPounce` | Action 2, step 4: the pounce |
+| `AlphaHunter_RiseAndDropIn` |  |
 
 ### [step_tables_f1.c](step_tables_f1.c)
 

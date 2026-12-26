@@ -209,6 +209,7 @@ s32 Coll_FindNearestTriHit(CollTri **list, const f32 *from, const f32 *to, f32 *
     return hits;
 }
 
+/* NOT USED BY FILE 2: its own is in game/weapons/aim_pose_and_combo_f2.c. */
 /* Evaluates all four directional pose track combinations and blends primary and secondary nodes.
    File 1 only. */
 u8 Char_StepDirectionalPose(DrawObjFull *actor, f32 speed) {

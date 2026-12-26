@@ -14,7 +14,8 @@
 #pragma push
 #pragma opt_propagation off
 /* Takes work as the browser's work area: clears it and points the browser's other pointers into it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_SetWorkArea(NetBrowserWork *work) {
     gBrowserWork = work;
     memset(gBrowserWork, 0, sizeof(NetBrowserWork));
@@ -27,7 +28,8 @@ void Browser_SetWorkArea(NetBrowserWork *work) {
 #pragma pop
 
 /* String idx of table kind (2 to 8), or 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005B6B90 (the code of BsStrtblGet)
 char *BsStrtblGet(int kind, int idx) {
     switch (kind) {
@@ -50,7 +52,8 @@ char *BsStrtblGet(int kind, int idx) {
 }
 
 /* Sets up the browser's heap in the first 0x1A000 bytes of its work: one list from the first cell to the last.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_InitHeap(void) {
     memset(gBrowserWork->cells, 0, sizeof(gBrowserWork->cells));
     gBrowserWork->cells[0].used = 0x10;
@@ -64,7 +67,8 @@ void Browser_InitHeap(void) {
 
 /* The first unused cell of the browser's heap list.
    match: static in the same file, so BsMemAlloc keeps its values in temporary registers across the call
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 static NetMemCell *BrowserHeap_FindFreeCell(void) {
     s32 i;
     NetBrowserWork *w = gBrowserWork;
@@ -78,7 +82,8 @@ static NetMemCell *BrowserHeap_FindFreeCell(void) {
 }
 
 /* The heap list cell of the block at address id; 0 when there is none.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 NetMemCell *_inet_mem_get_this_cell(s32 id) {
     NetMemCell *c = gBrowserWork->cells;
     NetMemCell *end = &gBrowserWork->cells[511];
@@ -93,7 +98,8 @@ NetMemCell *_inet_mem_get_this_cell(s32 id) {
 }
 
 /* Takes size bytes (rounded up to 16) from the first gap in the browser's heap; returns the address or 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 BsMemAlloc(u32 size) {
     NetMemCell *c;
     NetMemCell *end;
@@ -127,7 +133,8 @@ s32 BsMemAlloc(u32 size) {
 }
 
 /* Unlinks the heap list cell with the given id.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsMemFree(s32 id) {
     NetMemCell *prev = gBrowserWork->cells;
     NetMemCell *c = prev;

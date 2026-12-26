@@ -652,7 +652,8 @@ extern char D_0055FC80[];       /* "demo/hint.adx" */
 #ifdef VERSION_F2
 void register_unique_render_callback_up(void (*fn)(void));
 /* match: static, as File 1's restart_intro_at_sub_0 is: run_attract_movies only picks the original's registers for
-   its skip test when the compiler knows this function is the file's own. */
+   its skip test when the compiler knows this function is the file's own.
+   File 2 only. */
 static void func_0054F1C0(TitleWork *w) {
     w->sub = 3;
     w->step = 0;
@@ -662,6 +663,7 @@ static void func_0054F1C0(TitleWork *w) {
     w->pulsePhase = 0;
 }
 
+/* File 2 only. */
 void func_0054F1E0(TitleWork *w) {
     w->sub = 1;
     w->step = 0;
@@ -683,7 +685,7 @@ extern char D_0056C0D0[];
 
 /* Attract mode: plays the two demo movies in turn, each with its own sound, then goes back to the intro. It is sub 1
    in File 1 and sub 2 in File 2; both games compile this copy.
-   File 1 only. */
+   Both games. */
 /* match: File 2: 5 instructions differ (the registers after unregister_render_callback in step 3), so File 2 still
    links
    its assembly. */
@@ -4820,7 +4822,7 @@ extern char *D_0023A440[2];     /* the partner choices' names */
 extern char *D_00559620[];      /* the difficulty names */
 
 /* Moves n of the pictures in or out.
-   File 1 only. */
+   Both games. */
 static inline void SelectOpen(SelectWork *s, s32 n) {
     s32 i;
 

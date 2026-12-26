@@ -86,6 +86,7 @@ void func_00345770(u8 *p);
 /* Keeps spark i of the files background inside its box: a spark that reaches an edge is put back on it and turns
    round on that axis.
    File 2 only. */
+#if 0
 void bounce_spark_in_box(s32 i) {
     FilesBackground *bg = gFilesBackground;
 
@@ -106,6 +107,7 @@ void bounce_spark_in_box(s32 i) {
         bg->vel[i].y *= -1.0f;
     }
 }
+#endif
 #pragma pop
 
 /* Stores another player's room and position in the table of remembered positions with a 90-frame wait (the map shows

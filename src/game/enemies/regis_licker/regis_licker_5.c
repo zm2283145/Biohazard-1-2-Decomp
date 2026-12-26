@@ -73,7 +73,8 @@ void RegisLicker_StartFirstMotion(void *o);
 
 /* Sets the Regis Licker up: its matrix, shadow and draw flags, then its first action: lying dead, waiting as long as
    its set says, or standing. In room 0x23 of scenario 2 it also gets a fixed height.
-   Both games; File 2 lifts it in scenarios 0x15 to 0x17 instead of one room. */
+   Both games; File 2 lifts it in scenarios 0x15 to 0x17 instead of one room.
+   Both games. */
 void RegisLicker_Init(RegisInitView *o) {
     u8 seconds;
 

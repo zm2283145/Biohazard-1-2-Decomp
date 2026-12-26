@@ -10,7 +10,8 @@
 
 /* Counts the frames Start is held on the first pad (back to 0 once it is let go). Returns 1 from the 30th frame, else
    0: the DNAS steps then cancel the check.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH2 0x007D5150
 // src: MHG 0x002128D0
 s32 start_cancel_check(s16 *heldFrames) {
@@ -33,7 +34,8 @@ s32 start_cancel_check(s16 *heldFrames) {
    progress bar, and runs the connection (holding Start 30 frames cancels it). Passed, the window closes, the screen
    fades out and it returns 1; failed, the error shows until a button or its time ends, then it fades out and
    returns -1. 0 while it runs. Monster Hunter 2's decomp has the same steps (NetSetup_Dnas).
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH2 0x007D51C0
 s32 NetSetup_Dnas(void) {
     s32 result;

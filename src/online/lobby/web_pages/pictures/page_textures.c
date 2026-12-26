@@ -23,7 +23,8 @@ void rescache_alloc_load_variantB(s32 id, s32 work);
 /* match: the function below comes out at optimisation level 4 only. */
 #pragma optimization_level 4
 /* Releases the cached textures the page holds.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void release_page_textures(void) {
     s32 i;
 
@@ -39,7 +40,8 @@ void release_page_textures(void) {
 #pragma pop
 
 /* Page texture i, or -1 when there is no such one.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 u32 PageTex_Get(s8 i) {
     if (i < 0 || gBrowserWork->pageTexCount <= i) {
         return -1;
@@ -48,7 +50,8 @@ u32 PageTex_Get(s8 i) {
 }
 
 /* Decodes the picture name into the work buffer and files it as the next page texture (up to 0x80), kind 0 or 1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void PageTex_Add(char *name, s32 kind) {
     s32 work;
     u32 tex;
@@ -71,7 +74,8 @@ void PageTex_Add(char *name, s32 kind) {
 }
 
 /* Loads the browser's own pictures: the pair every page needs (mode 1 or 2), or one of the two further sets.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void load_browser_static_graphics(s32 mode) {
     switch (mode) {
     case 1:

@@ -73,6 +73,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `find_demo_stream_name` | Returns the file name of the demo stream for a message key in the current scenario (NULL when there is none) |
 | `select_demo_streams_for_messages` | Selects the demo stream of every message in the game's message list on one stream channel (1 in File 1, 0 in File 2), then restarts the channel and pauses it ... |
 
+### [message_demo_streams_port_f2.c](message_demo_streams_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `prepare_message_demo_stream` |  |
+| `find_demo_stream_name` |  |
+| `select_demo_streams_for_messages` |  |
+| `Msg_FindDemoStreamIndex` | Which demo stream of this scenario belongs to a message key (its first five letters count): its place in the list, or -1 when there is none |
+
 ### [npc_item_tables_f1.c](npc_item_tables_f1.c)
 
 **File 1 only.**

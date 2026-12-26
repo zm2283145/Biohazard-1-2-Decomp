@@ -9780,3 +9780,18 @@ D_00292DC5 = 0x002A0F85;
 D_00292DC6 = 0x002A0F86;
 D_00292DC8 = 0x002A0F88;
 D_0023A0F8 = 0x00249644;
+D_00238230 = 0x00247560;
+D_00238250 = 0x00247580;
+D_00238270 = 0x002475A0;
+D_00238290 = 0x002475C0;
+D_002382B0 = 0x002475E0;
+D_002382C0 = 0x002475F0;
+D_002388D0 = 0x00247C80;
+D_002388E0 = 0x00247C90;
+D_002388F8 = 0x00247CA8;
+gDlgQuestion = 0x0024B344; // guess
+// src: BEHAVIOUR File 2's caterpillar files use it as their for-loop variable
+gCaterpillarLoop = 0x0024B200;
+// src: BEHAVIOUR File 2's caterpillar steps set it to random_number(1) & 0xF before picking a step
+gCaterpillarRandom = 0x0024B1F8;
+D_0037B9B0 = 0x00380130;

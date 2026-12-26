@@ -17,7 +17,8 @@ extern u32 gOptionsWorkMemory[];
 
 /* One frame of the network settings screens: sets them up, offers the stored settings, runs the settings list and
    the questions on leaving. Returns 0 while they run, 1 or 2 when a setting was chosen and -1 when the player left.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 run_settings_screens(void) {
     clear_keyboard_shown();
     switch (gNetSettingsStep) {

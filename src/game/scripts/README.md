@@ -572,8 +572,8 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | `func_006D5740` | When func_006D57E0 allows it, measures the way from the actor to the saved position (0xCBC) and the turn to the saved heading |
 | `func_006D9610` | Script op: for each computer-controlled partner sets the word at 0x1050 to 1 when args[0] is 1, else to 0 |
 | `func_006D9870` | Script command: takes partner args[0] out of the game, leaving behind what it holds; nothing for a person's character |
-| `func_006DA580` | Waits out the actor's timer in its current motion, then runs func_006D3980 |
-| `func_006DB4C0` | Once past its first phase, an actor with unkD65 clear that finds a target goes on to func_006D3B60; otherwise sets bit 0 of the byte at 0x115 and runs the ... |
+| `func_006DA580` | Waits out the actor's timer in its current motion, then runs Enemy_RecoverFromHit |
+| `func_006DB4C0` | Once past its first phase, an actor with unkD65 clear that finds a target goes on to Thanatos_PickActionFromTable; otherwise sets bit 0 of the byte at 0x115 ... |
 | `func_006D1360` | Motion step (act[2] 0xFF, 0 to 3): starts motion 5 or 0x19/0x1A by the motion now playing and act[1], waits for the animation and the view check, then hands ... |
 | `func_006DCF50` | Starts motion 5 on the actor and ticks it until its animation ends, then runs the next step |
 | `func_006DDFB0` | Picks a new four-step action for the actor from the table row the dice choose and arms its wait, unless the actor's state check refuses |
@@ -654,7 +654,7 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | `func_006D4B20` | Returns 1 when the enemy is ours to run (func_006D4BB0); otherwise puts it in action 5 with a random wait from D_24A2F8 (over gFrameStep) and returns 0 |
 | `func_006D5890` | The same steps as func_00679230 with motions 4 and 3; the halfword at 0xBD2 chooses between two motion routines |
 | `func_006D9760` | When the player record named by the first value is in use and its byte 0xBB4 is set, clears its fields at 0x10C4 and 0x10C8 and runs two reset calls |
-| `func_006DC4F0` | Runs the handler for the enemy's current substate with its target in D_24B298 and the target's position in unkC60; func_006D3980 without a target |
+| `func_006DC4F0` | Runs the handler for the enemy's current substate with its target in D_24B298 and the target's position in unkC60; Enemy_RecoverFromHit without a target |
 | `func_006E5030` | Job: starts the callback task Task_LiftRoomModelWithSound, resets camera args[2] when it is the one in use, and ends |
 
 ### [scripts_19_f1.c](scripts_19_f1.c)
@@ -723,10 +723,89 @@ Drafts that do not match the game yet: `task_slide_door_slot_along_z`.
 | `Thanatos_ScriptedPatrolWalkStep` | A scripted Thanatos's patrol walk: it walks (motion 3) from route node to node, each time taking the neighbour most nearly ahead, steering at its own turn ... |
 | `Thanatos_ScriptedLeapAlongRoute` | A scripted Thanatos's run of leaps: like Thanatos_ScriptedJumpAtTarget it crouches, leaps up and comes down, but each time it comes down on the next waypoint ... |
 
+### [scripts_port_f2.c](scripts_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `SetAreaFlag` | Turns on mark number `bit` (0 to 15) of a set of 16 on/off marks kept in one number |
+| `Script_ResetThreads` |  |
+| `Script_LoadSceneTables` | Copies the lists of a room script into D_0048AC10: the area each room is in, then for three groups of enemies the type, the kind and the areas, and the models ... |
+| `Script_StartRoomScript` | Starts a room's script: threads 0 and 4 begin at its routines 0 and 4, the sound slots are cleared, the offsets in its head become addresses, and its tables ... |
+| `Scr_NopF2` |  |
+| `func_0066C950` |  |
+| `func_0066CA50` |  |
+| `Scr_SelectLightSetF2` |  |
+| `Scr_LightOnF2` |  |
+| `Scr_LightOffF2` |  |
+| `Scr_RestoreItemF2` |  |
+| `Scr_TakeItemF2` |  |
+| `Scr_ShowItemF2` |  |
+| `Script_SetItemGlint` |  |
+| `Scr_GiveItemToPlayer` |  |
+| `Scr_GiveItemToCharacter` |  |
+| `Scr_GiveItemToNpc` |  |
+| `Script_SetRoomBit` |  |
+| `script_op_restart_type_five_byte_parameter_candidate` |  |
+| `f2_func_0066E500` |  |
+| `Script_SetPlayerRow` | Room script op 0x68: for each player playing character args[0], sets their entry (row) in the world state's player list, which says where they go next: room ... |
+| `Scr_PlaySound` |  |
+| `script_op_create_resource_callback_task_6b7000` |  |
+| `func_0066FC30` |  |
+| `f2_func_00670410` |  |
+| `Script_ClearGridFlag40` |  |
+| `script_op_condition_consume_session_counter` |  |
+| `script_op_condition_alternate_flag_transition_pair` |  |
+| `f2_func_00671430` |  |
+| `script_op_set_room_timer` |  |
+| `Scr_SetDoorStandPoint` |  |
+| `Scr_IfTimerRunning` |  |
+| `Script_StartRandomContactZone` |  |
+| `func_00660F70` |  |
+| `Scr_IfPlayerCount` |  |
+| `Scr_IfNpcAnswer` |  |
+| `Scr_MoveEnemy` |  |
+| `Script_SetBit` |  |
+| `func_00673B40` |  |
+| `func_00673B70` |  |
+| `script_op_update_matching_scene_record_transform` |  |
+| `f2_func_00673DB0` |  |
+| `Script_SetItemNoGlint` |  |
+| `func_00674190` |  |
+| `func_00674360` |  |
+| `func_00674380` |  |
+| `func_006CECE0` |  |
+| `Thanatos_Hidden` |  |
+| `func_006CF640` |  |
+| `func_006D2F00` |  |
+| `func_006C4410` |  |
+| `Enemy_IsRunHere` |  |
+| `func_006C4DA0` |  |
+| `func_006D6AD0` |  |
+| `func_006D6CB0` |  |
+| `func_006D6CC0` |  |
+| `Enemy60_SetStepTimers` |  |
+| `func_006DA2B0` |  |
+| `func_006DE5A0` |  |
+| `func_006DEF60` |  |
+| `Scr_GiveCindyExtraItems` | Script op: gives the character who plays Cindy (character 7) as many of item args[0] (300 to 302) as args[1], up to three in all, if she carries item 0x19D. ... |
+
+Drafts that do not match the game yet: `Script_RemoveNpc`.
+
 ### [start_zone_interaction.c](start_zone_interaction.c)
 
 | Function | What it does |
 |---|---|
 | `Zone_StartInteractionForCharacter` | Starts what a zone of a given kind asks of the character that steps into it: kinds 3 and 4 start a timed job; kinds 2, 13, 14, 26, 27, 31, 33 and 34 aim the ... |
+
+### [thanatos_leap_along_route_port_f2.c](thanatos_leap_along_route_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Thanatos_ScriptedLeapAlongRoute` | A scripted Thanatos's run of leaps: like Thanatos_ScriptedJumpAtTarget it crouches, leaps up and comes down, but each time it comes down on the next waypoint ... |
+| `Thanatos_ScriptedJumpAtTarget` |  |
 
 Made by `tools/signs.py`.

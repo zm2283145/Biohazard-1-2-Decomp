@@ -38,7 +38,8 @@ s32 Layout_RowSpanCells(HtmlCell *prev, HtmlCell *row);
 
 /* The first cell of a ROWSPAN chain (followed up its spanPrev links); its
  * index.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0074D4F0
 u8 Layout_CellChainEnd(HtmlCell *cell) {
     u16 i;
@@ -51,7 +52,8 @@ u8 Layout_CellChainEnd(HtmlCell *cell) {
 
 /* A cell of a row that a cell above spans into (ROWSPAN): it takes that
  * cell's place, width and span, and is closed at once.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0074D540
 s32 Layout_RowSpanCell(HtmlCell *cell, HtmlCell *row, HtmlCell *prev) {
     u8 end;
@@ -123,7 +125,8 @@ s32 Layout_RowSpanCell(HtmlCell *cell, HtmlCell *row, HtmlCell *prev) {
 }
 
 /* After a cell with COLSPAN: the cells it covers (each continues it).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0074DC40
 s32 Layout_CellColSpan(HtmlCell *cell) {
     HtmlCell *first;
@@ -189,7 +192,8 @@ s32 Layout_CellColSpan(HtmlCell *cell) {
 
 /* Before <TABLE>, <TR>, <TH> or <TD> (kind, HTML_CELL_*): closes what the new one
  * cannot be inside, and opens a missing <TABLE> or <TR>.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0074DF60
 s32 Layout_BeforeOpen(u8 **cur, u8 *text, u8 kind) {
     HtmlCell *cell;
@@ -262,7 +266,8 @@ s32 Layout_BeforeOpen(u8 **cur, u8 *text, u8 kind) {
 
 /* Before </TABLE>, </TR>, </TH> or </TD> (kind, HTML_CELL_*): closes what is open
  * inside it, and opens a missing <TR> or <TD> (an empty table or row).
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0074E230
 s32 Layout_BeforeClose(u8 **cur, u8 *text, u8 kind) {
     HtmlCell *cell;
@@ -357,7 +362,8 @@ s32 Layout_BeforeClose(u8 **cur, u8 *text, u8 kind) {
 }
 
 /* Closes every open table, row and cell.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0074E760
 s32 Html_CloseTables(u8 **cur, u8 *text) {
     u8 depth;
@@ -389,7 +395,8 @@ s32 Html_CloseTables(u8 **cur, u8 *text) {
 }
 
 /* Draws a cell's box and background (from the background stack).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0074F6C0
 void Layout_DrawCellBox(HtmlCell *cell) {
     HtmlCell *parent;
@@ -424,7 +431,8 @@ void Layout_DrawCellBox(HtmlCell *cell) {
 }
 
 /* Skips spaces at text in a cell, but only while the cell's line is still empty and the cell is not PRE.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0074F800
 u8 *Layout_CellSkipSpaces(u8 *text) {
     u8 byte;
@@ -438,7 +446,8 @@ u8 *Layout_CellSkipSpaces(u8 *text) {
 }
 
 /* Layout_Rule in a cell: an <HR> (measuring: widens the cell).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0074F890
 void Layout_CellRule(s32 center) {
     HtmlCell *cell;
@@ -492,7 +501,8 @@ void Layout_CellRule(s32 center) {
 /* Layout_WrapBefore in a cell: wraps before a thing of width w unless it fits
  * (or NOWRAP); moves *xPtr, *yPtr to where it goes (measuring: widens the
  * cell).
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0074FB70
 void Layout_CellWrapBefore(u16 *xPtr, u16 *yPtr, u16 w, HtmlLine **linePtr) {
     s32 width = w;
@@ -534,7 +544,8 @@ void Layout_CellWrapBefore(u16 *xPtr, u16 *yPtr, u16 w, HtmlLine **linePtr) {
 }
 
 /* Layout_SelectEnd in a cell: </SELECT>'s box (measuring: widens the cell).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0074FFA0
 void Layout_CellSelectEnd(void) {
     HtmlLine *line;
@@ -596,7 +607,8 @@ void Layout_CellSelectEnd(void) {
 
 /* Layout_Image in a cell: an <IMG> laid out (measuring: widens the cell)
  * and drawn.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x007502F0
 void Layout_CellImage(void) {
     HtmlLine *line;
@@ -653,7 +665,8 @@ void Layout_CellImage(void) {
 }
 
 /* Layout_PlaceRun in a cell: lays out the run of text at the cell pen.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00750610
 void Layout_CellPlaceRun(HtmlLine *line) {
     HtmlCell *cell;
@@ -669,7 +682,8 @@ void Layout_CellPlaceRun(HtmlLine *line) {
 }
 
 /* Layout_BreakLine in a cell.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x007507D0
 void Layout_CellBreakLine(HtmlLine **linePtr) {
     HtmlCell *cell;
@@ -691,7 +705,8 @@ void Layout_CellBreakLine(HtmlLine **linePtr) {
 /* Lays out text in a cell (Layout_Text's cell version, from the cell's
  * pen and wrapping at the cell's width); measuring a table, only the
  * cell's least and widest widths are noted. -1: nothing to lay out.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x007508E0
 s32 Layout_CellText(u8 *text, HtmlLine **linePtr) {
     HtmlCell *cell;

@@ -19,7 +19,8 @@
 #include "online_lobby_web_pages_pictures_decls.h"
 
 /* Keeps a scroll position at most max; one within it is pulled back by back pixels.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 static inline void Page_ClampScroll(s32 *pos, s32 max, s32 back) {
     if (max < *pos) {
         *pos = max;
@@ -29,7 +30,8 @@ static inline void Page_ClampScroll(s32 *pos, s32 max, s32 back) {
 }
 
 /* Takes the fetch result, then lays the new page out and scrolls to the anchor its address named.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void lay_out_arrived_page(void) {
     u16 i;
     u8 used;

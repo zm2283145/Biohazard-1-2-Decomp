@@ -50,7 +50,8 @@ char D_005FB388[] = "%d.%d.%d.%d";
 
 /* Sets to 0 each of the 16 option bytes from 0xC7D of the saved network settings that is not 0, 1 or 2. The name is
    Capcom's (Monster Hunter's symbols); nothing here computes a checksum or touches a file.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x007D3440
 // src: MH1 0x0028B2E0
 void check_sum_set_cn_file(u8 *settings) {
@@ -70,7 +71,8 @@ void check_sum_set_cn_file(u8 *settings) {
 
 /* Loads the two network configuration modules and starts Sony's netcnfif library on a memory card thread, giving it
    room in the settings screens' work for its results. Returns -1 when the first result is an error.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 load_netcnf_modules(u8 *work) {
     load_iop_module(D_005FB260, 0x61, D_005EB150, 0, 0);
     load_iop_module(D_005FB290, 0x16, D_005EB1C0, 0, 0);
@@ -94,7 +96,8 @@ s32 load_netcnf_modules(u8 *work) {
 }
 
 /* Stops netcnfif's thread and module use and unloads the two network configuration modules.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 yn_netcnf_exit(void) {
     s32 r = delete_netcnf_cb_worker(D_0023B838);
 
@@ -114,7 +117,8 @@ s32 yn_netcnf_exit(void) {
 }
 
 /* The display name of the interface setting whose internal name is `name`, or NULL.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00ACF9A0
 // src: MH1 0x00533BD0
 char *yn_netcnf_search_usr_name(YnNetcnf *n, char *name) {
@@ -130,7 +134,8 @@ char *yn_netcnf_search_usr_name(YnNetcnf *n, char *name) {
 
 /* Fills Sony's interface data from the screens' work: PPPoE (user, password, packet size 1454), DHCP or a fixed
    address, and the DNS servers, given or left to the provider. The display name is the work's, turned to UTF-8.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00ACFA60
 // src: MH1 0x00533C90
 void yn_netcnf_work_to_ifc(YnConfig *cfg, NetcnfData *data, char *name) {
@@ -192,7 +197,8 @@ void yn_netcnf_work_to_ifc(YnConfig *cfg, NetcnfData *data, char *name) {
 
 /* Fills the screens' work, cleared first, from Sony's interface data: the PPPoE user and password, or the DHCP host
    name or fixed addresses, and the DNS servers when set, with the display name turned to Shift-JIS.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_netcnf_ifc_to_work(YnConfig *cfg, NetcnfData *data, char *name)
 {
     memset(cfg, 0, 2592);
@@ -234,7 +240,8 @@ void yn_netcnf_ifc_to_work(YnConfig *cfg, NetcnfData *data, char *name)
 
 /* Fills Sony's device data from the screens' work: the adapter's vendor and product, the kind of device and the
    Ethernet speed setting.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00ACFDA0
 // src: MH1 0x00533FD0
 void yn_netcnf_work_to_dev(YnConfig *cfg, NetcnfData *data) {
@@ -268,7 +275,8 @@ void yn_netcnf_work_to_dev(YnConfig *cfg, NetcnfData *data) {
 
 /* Copies the adapter's vendor and product from the device data into the screens' work, and the Ethernet speed
    setting (0 for automatic or unknown).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00ACFE90
 // src: MH1 0x005340C0
 void yn_netcnf_dev_to_work(YnConfig *cfg, NetcnfData *data) {
@@ -296,7 +304,8 @@ void yn_netcnf_dev_to_work(YnConfig *cfg, NetcnfData *data) {
 
 /* For each combination setting on the card, records its data, vendor and product, what kind of device that is and
    which attached device matches. Leaves the interface settings selected.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_netcnf_setup_devwork(YnNetcnf *n, YnCombo *combo)
 {
     s32 i;
@@ -319,7 +328,8 @@ void yn_netcnf_setup_devwork(YnNetcnf *n, YnCombo *combo)
 
 /* Returns the index of the first combo whose data matches the work settings' device identity, login and addresses, or
    -1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 yn_netcnf_pastdata_check(YnConfig *cfg, YnCombo *combo, s32 count)
 {
     NetcnfData *d;
@@ -384,7 +394,8 @@ s32 yn_netcnf_pastdata_check(YnConfig *cfg, YnCombo *combo, s32 count)
 }
 
 /* 0 when two proxy settings are the same (in use, both addresses and both ports), else -1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 yn_netcnf_pastproxy_check(u8 *a, u8 *b) {
     if (((YnEntryKey *)a)->use != ((YnEntryKey *)b)->use) {
         return -1;
@@ -402,7 +413,8 @@ s32 yn_netcnf_pastproxy_check(u8 *a, u8 *b) {
 }
 
 /* 1 when any of the four bytes of the IP address is not 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Yn_IsAddressSet(u8 *a) {
     s32 i;
 
@@ -416,7 +428,8 @@ s32 Yn_IsAddressSet(u8 *a) {
 
 /* Selects which of the card's three lists of settings the calls that follow read: 0 combinations, 1 interfaces, 2
    devices.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00AD0350
 // src: MH1 0x00534580
 void yn_netcnf_set_current(YnNetcnf *n, s32 type) {
@@ -442,7 +455,8 @@ void yn_netcnf_set_current(YnNetcnf *n, s32 type) {
 
 /* Asks netcnfif how many settings of the selected kind the file on the card holds, waits and stores the count;
    returns it, or netcnfif's error.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 yn_netcnf_get_num(YnNetcnf *n) {
     while (sceNetcnfifGetCount(n->path, n->type) < 0) {
     }
@@ -458,7 +472,8 @@ s32 yn_netcnf_get_num(YnNetcnf *n) {
 
 /* Reads the selected kind's list of settings, waiting for it; returns the count, or netcnfif's result when that is 0
    or less.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00AD0510
 // src: MH1 0x00534740
 s32 yn_netcnf_get_list(YnNetcnf *n) {
@@ -477,7 +492,8 @@ s32 yn_netcnf_get_list(YnNetcnf *n) {
 }
 
 /* Reads every combination setting on the card into the work: counts and lists them, then loads each one.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void yn_netcnf_net_allload(YnNetcnf *n) {
     s32 i;
 
@@ -499,7 +515,8 @@ void yn_netcnf_net_allload(YnNetcnf *n) {
 
 /* Checks the game's mark in the settings file: tries the first entry of the first list that has one (interfaces,
    then devices, then combinations) and returns -1 when the file's magic number is wrong, else 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 yn_netcnf_magicno_check(YnNetcnf *n) {
     n->savedType = n->type;
     yn_netcnf_set_current(n, 1);
@@ -522,7 +539,8 @@ s32 yn_netcnf_magicno_check(YnNetcnf *n) {
 
 /* Loads the first entry of the selected list and returns -1 when netcnfif answers -15 (wrong magic number), else 0;
    then selects the list that was selected before.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00AD0840
 // src: MH1 0x00534A20
 s32 yn_netcnf_magicno_check_sub(YnNetcnf *n) {
@@ -541,7 +559,8 @@ s32 yn_netcnf_magicno_check_sub(YnNetcnf *n) {
 
 /* Writes into n the path of the network settings file on the memory card in `slot` (mc0: or mc1:,
    /BWNETCNF/BWNETDCNF).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00AD0910
 // src: MH1 0x00534AF0
 void yn_netcnf_get_filename(YnNetcnf *n, s32 slot) {
@@ -549,7 +568,8 @@ void yn_netcnf_get_filename(YnNetcnf *n, s32 slot) {
 }
 
 /* Parses a dotted address string into its four bytes (no checks).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00AD0940
 void Yn_ParseAddress(u8 *str, u8 *addr) {
     u8 octet;
@@ -568,7 +588,8 @@ void Yn_ParseAddress(u8 *str, u8 *addr) {
 }
 
 /* Writes the four bytes of an IP address as text, "a.b.c.d".
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00AD09B0
 // src: MH1 0x00534B90
 void yn_netcnf_num_to_ip(char *str, u8 *addr) {
@@ -576,7 +597,8 @@ void yn_netcnf_num_to_ip(char *str, u8 *addr) {
 }
 
 /* Stops the network device in use, if any, and looks for the devices again.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void shutdown_net_interface(void) {
     if (CurDevice != 0) {
         DeviceRollbackDriver();
@@ -586,7 +608,8 @@ void shutdown_net_interface(void) {
 }
 
 /* The slot of the attached device with this vendor and product name, or -1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 find_device_slot(char *vendor, char *product) {
     s32 i;
     DEVW *d;
@@ -601,7 +624,8 @@ s32 find_device_slot(char *vendor, char *product) {
 }
 
 /* The state of the device with this vendor and product name: 0 not present, 1 ready, 2 present but not ready.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 yn_hard_status_check(char *vendor, char *product) {
     s32 i;
     DEVW *d;
@@ -620,7 +644,8 @@ s32 yn_hard_status_check(char *vendor, char *product) {
 
 /* Takes device n into use and loads its driver, despite the name's "check". Returns 1 when it did, -2 when the
    device is not ready, and, with a device already in use, 0 when that is n and -1 when it is another.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00A07600 (the code of yn_hard_select_set)
 s32 yn_hard_type_check(s32 n) {
     s32 cur;
@@ -642,7 +667,8 @@ s32 yn_hard_type_check(s32 n) {
 
 /* utf8_kana_to_sjis: UTF 8 kana to Shift-JIS text.
    The Shift-JIS kana for a UTF-8 kana's last two bytes.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 static inline u16 utf8_kana_to_sjis(u16 code) {
     if (code >= 0x8181 && code < 0x81C0) {
         code += 0x11E;
@@ -662,7 +688,8 @@ static inline u16 utf8_kana_to_sjis(u16 code) {
 
 /* Copies src to dst, turning three-byte UTF-8 kana into Shift-JIS. Any other three-byte character becomes the
    long-vowel dash.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 yn_utf8_to_sjis
 void yn_utf8_to_sjis(char *dst, char *srcp) {
     u8 *src = (u8 *)srcp;
@@ -687,7 +714,8 @@ void yn_utf8_to_sjis(char *dst, char *srcp) {
 
 /* sjis_kana_to_utf8: Shift-JIS text kana to UTF 8.
    The last two bytes of the UTF-8 kana for a Shift-JIS kana.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 static inline u16 sjis_kana_to_utf8(u16 code) {
     if (code >= 0x829F && code < 0x82DE) {
         code -= 0x11E;
@@ -706,7 +734,8 @@ static inline u16 sjis_kana_to_utf8(u16 code) {
 }
 
 /* Copies src to dst, turning Shift-JIS kana into UTF-8, and cuts the result off before it reaches 256 bytes.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 yn_sjis_to_utf8
 void yn_sjis_to_utf8(char *dstp, char *srcp) {
     u8 *dst = (u8 *)dstp;
@@ -741,7 +770,8 @@ void yn_sjis_to_utf8(char *dstp, char *srcp) {
 }
 
 /* Stops and unloads a module.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 unload_iop_module(s32 id) {
     s32 ret;
     s32 result;
@@ -759,7 +789,8 @@ s32 unload_iop_module(s32 id) {
 
 /* load_iop_module: load second processor (IOP) module.
    Loads a module, starting it too when result is given; tries == 0 retries for ever.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 load_iop_module(char *path, s32 argLen, char *args, s32 *result, s32 tries) {
     s32 ret;
     s32 i;
@@ -798,7 +829,8 @@ s32 load_iop_module(char *path, s32 argLen, char *args, s32 *result, s32 tries) 
 
 /* Sets how the settings screens start (mode), resets their step and makes font 1 active. The name is from the game's
    symbols; no font is chosen by the value.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 set_yn_font(s32 value) {
     D_0023C22C = value;
     gNetSettingsStep = 0;

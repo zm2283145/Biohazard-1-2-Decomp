@@ -30,7 +30,8 @@ char *get_scenario_name(s32);
 /* Draws the selected player's name, id, ranks and counts at the slot's positions.
    match: the player count is read once into n for the test and the first table read; the second table read
    takes it from memory again, as the original does.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void PlayerSlot_DrawDetails(NetWidget *w) {
     NetListedView *v = (NetListedView *)gNetFront;
     NetMiniData *m;

@@ -70,6 +70,21 @@ Drafts that do not match the game yet: `ReserveListedCharacter`, `ReserveFirstFr
 | `Msg_RunRoomLights` | Each frame of a message: sets the room light of each entry whose time has come |
 | `Msg_RunEmptySlot` | Does nothing; it fills one of the 16 slots of the per-frame function table D_006D8A70 |
 
+### [message_frame_port_f2.c](message_frame_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Msg_RunSectionMoves` |  |
+| `Msg_RunSetMoves` |  |
+| `Msg_RunActorMoves` | Runs the moves of a message's things (models it places, 0x11A0 bytes each): for each thing, each of its 7 move lists does the move whose time has come |
+| `Msg_RunEffects` |  |
+| `Msg_RunLightChanges` |  |
+| `Msg_RunCameraCuts` |  |
+| `Msg_RunRoomLights` |  |
+| `Msg_RunEmptySlot` |  |
+
 ### [message_frame_steps_f2.c](message_frame_steps_f2.c)
 
 **File 2 only.**
@@ -83,6 +98,14 @@ Drafts that do not match the game yet: `ReserveListedCharacter`, `ReserveFirstFr
 | `Msg_ReleasePlayerModels` | Releases the model slots of players 0 to 3 and the first motion family |
 | `Msg_ClaimThingSlot` | Takes the first free one of the message's 16 things: sets its type to 10 and marks it taken |
 
+### [message_pictures_and_loading_f2.c](message_pictures_and_loading_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `LoadingText_Show` | Shows a text on the loading screen: by its two numbers in one kind of pack, by one number in the other |
+
 ### [message_play.c](message_play.c)
 
 | Function | What it does |
@@ -93,5 +116,26 @@ Drafts that do not match the game yet: `ReserveListedCharacter`, `ReserveFirstFr
 | `Msg_Play` | Plays a message, one step per call: (0) starts the stream or movie, (1) waits for the stream, (2) waits for the movie to start, (3) runs each frame until the ... |
 | `Msg_PlayQueued` | During a room change: plays the queued messages one after the other |
 | `Msg_BeginNext` |  |
+
+### [message_play_port_f2.c](message_play_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Msg_ResumeStream` |  |
+| `Msg_StopStream` |  |
+| `Msg_CheckSkipRequest` |  |
+| `Msg_Play` | Plays a message, one step per call: (0) starts the stream or movie, (1) waits for the stream, (2) waits for the movie to start, (3) runs each frame until the ... |
+| `Msg_PlayQueued` |  |
+| `Msg_BeginNext` | Takes the next queued message: collects the players it is for (those in the room of its item's owner, or all), loads it and starts the fade |
+
+### [receive_room_message_f2.c](receive_room_message_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Net_RecvRoomMessage` | Does what a message of another player says: 0 an event flag, 1 a flag of the room, 2 and 3 a claim taken or given back and the server's answer, 4 damage to ... |
 
 Made by `tools/signs.py`.

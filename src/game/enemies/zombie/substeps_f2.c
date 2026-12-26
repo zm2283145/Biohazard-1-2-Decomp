@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > zombie > substeps_f2.c */
+#include "common.h"
 /* Each action uses its own list of steps. The final three tables pick
    the next action by zombie kind instead of by step number. */
 #include "zombie_substeps_f2.h"
@@ -6,6 +7,8 @@
 /* Movement and route following. */
 
 /* Zombie_Idle */
+void Zombie_LieDowned(Enemy *t);
+
 ZombieStep jtbl_00726850[3] = {
     func_006757F0,
     Zombie_IdleLoop,
@@ -232,7 +235,7 @@ ZombieStep jtbl_006E4AF0[10] = {
 
 /* Zombie_Downed */
 ZombieStep jtbl_00726670[13] = {
-    func_0067D020,
+    Zombie_LieDowned,
     Zombie_GetUpPoseA,
     func_0067D4E0,
     f2_func_0067D8B0,

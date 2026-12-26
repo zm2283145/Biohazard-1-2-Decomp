@@ -28,7 +28,7 @@ s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void Actor_ChangeMotionSlow(DrawObjFull *o, s32 motion, f32 start);
 void func_005D8CF0(DrawObjFull *o);
 s32 Char_CheckZonesAndIdle(DrawObjFull *o);
-s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(DrawObjFull *o);
+s32 Char_StepReadyWeapon(DrawObjFull *o);
 s32 configure_actor_animation_track_candidate(DrawObjFull *o, void *ms, s32 motion, u16 layer, f32 start, f32 blend);
 
 #define ENTER_ACTION_ONE(o, kind) \
@@ -74,7 +74,7 @@ s32 func_00555A60(DrawObjFull *o) {
     }
     if (o->motionPassed & 0x80) {
         if (o->ctrl.cur & 0xB3F) {
-            if (apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(o)) {
+            if (Char_StepReadyWeapon(o)) {
                 return 1;
             }
         }
@@ -109,7 +109,7 @@ s32 func_00556590(DrawObjFull *o) {
     }
     if (o->motionPassed & 0x80) {
         if (o->ctrl.cur & 0xB3F) {
-            if (apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(o)) {
+            if (Char_StepReadyWeapon(o)) {
                 return 1;
             }
         }

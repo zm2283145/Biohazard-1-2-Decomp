@@ -56,13 +56,23 @@ Drafts that do not match the game yet: `Char_DoZoneAction`.
 
 | Function | What it does |
 |---|---|
-| `Char_CheckWalk` | How a player character decides what to do next, File 2's own copies of the checks in action_checks.c |
-| `Char_CheckBackAway` | Starts backing away when back is held: entry 9 of step set `set`, or entry 5 (a turn) while a status flag is set (File 1 0x80, File 2 0x20, in set 0; what the ... |
-| `Char_CheckTurnPressed` | Starts the turn on the spot (entry 1 for a pressed 8, entry 2 for a pressed 4) of step set `set`. Returns 1 when a turn button was pressed |
-| `resume_turn_step_from_held_button` | With a status flag set (File 1 0x2000, File 2 0x800000), a held turn button (8 or 4) starts the turn on the spot of step set `dir` at sub-step 1 |
-| `Char_CheckStopTurn` | While running: when forward is let go, turns on the spot to the left (8) or right (4) with the entry of the floor's step set or, with no turn held, ends the ... |
-| `Char_CheckWalkTurn` | Forward is let go while walking: turns on the spot to the left (8) or right (4) with the entry of the floor's step set, unless a status flag is set (File 1 ... |
-| `Char_CheckZonesAndIdle` | What a character does where it stands: touches the zones around it, starts a pending reaction or door (a pending door in motion 0x16 starts step 0xDD when it ... |
+| `Char_CheckWalk` | Starts walking when forward is held: the walking step (entry 3) of the step list for the ground it is on (`set`: 0 ordinary floors, 1 water, 2 after a climb; ... |
+| `Char_CheckRun` | Starts running when forward and run are held: the running step (entry 6) of the step list for the ground it is on (`set`, as in Char_CheckWalk) |
+| `Char_CheckBackAway` | Starts backing away when back is held: entry 9 of the step list for the ground it is on (`set`, as in Char_CheckWalk) |
+| `Char_CheckTurnPressed` | Starts a turn on the spot when a turn button is pressed: entry 1 of the step list for the ground it is on (`set`, as in Char_CheckWalk) for right (button 8), ... |
+| `Char_CheckTurn` | Starts a turn while a turn button is held or pressed, by the kind of motion the character is in: on the spot, walking, running (a walking turn while status ... |
+| `resume_turn_step_from_held_button` | While the player steers with the stick (status bit 0x800000), a held turn button (right 8, left 4) starts the turn on the spot again from the step list `dir` ... |
+| `Char_CheckStopTurn` | While running: when you let go of forward, the character turns on the spot if a turn button is held (right 8, left 4; the step list comes from what it is ... |
+| `Char_CheckWalkTurn` | When you let go of forward while walking, the character turns on the spot if a turn button is held (right 8, left 4; the step list comes from its motion kind: ... |
+| `Char_CheckZonesAndIdle` | What a character does where it stands: it touches the zones around it, starts a pending reaction or door, takes a zone action, or leans against a pushable ... |
+
+### [action_checks_port_f2.c](action_checks_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_CheckObstacle` | Looks at what is in front of the character and, when you press confirm (0x20) there, starts the move for it |
 
 ### [movement_2.c](movement_2.c)
 

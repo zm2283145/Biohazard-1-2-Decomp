@@ -20,7 +20,8 @@
 
 /* Sets up dst for the tests from capsule src: its ends and radius, the direction, the middle,
  * and len = half the length plus the radius (the radius of a sphere holding it all).
- * File 1 JP/US only. */
+ * File 1 JP/US only.
+ * File 1 only. */
 // src: MH2 0x003BE140
 // src: MH1-SYM 0x0028CD20
 void hit_cap_pk(HitCapsule *src, Capsule *dst) {
@@ -39,7 +40,8 @@ void hit_cap_pk(HitCapsule *src, Capsule *dst) {
 
 
 /* 1 if spheres (a, ra) and (b, rb) touch.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH2 0x003BE270
 // src: MH1-SYM 0x0028CE50
 static u8 hit_sphr_sphr(f32 *centerA, f32 *centerB, f32 radiusA, f32 radiusB) {
@@ -51,7 +53,8 @@ static u8 hit_sphr_sphr(f32 *centerA, f32 *centerB, f32 radiusA, f32 radiusB) {
 }
 
 /* Sphere (p, r) against capsule cap: 1 and the nearest point of the capsule's surface in out if they touch.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH2 0x003C0230
 s32 Capsule_TouchSphere(f32 *center, Capsule *cap, f32 *out, f32 sphereRadius) {
     f32 dir[3];
@@ -160,7 +163,8 @@ s32 Capsule_TouchSphere(f32 *center, Capsule *cap, f32 *out, f32 sphereRadius) {
 /* The hanging bones of Cindy's avatar in her first costume (as the game's own copy of this code,
    Char_UpdateHangingBones): two pairs. Each bone of a pair hangs from a point on bone 0 or bone 2 toward the
    matching point on the other, and is kept out of the capsules between bones 0-1 and 2-3.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Avatar_UpdateHangingBones(DrawObjFull *avatar) {
     f32 dir[3];
     f32 pos[3];

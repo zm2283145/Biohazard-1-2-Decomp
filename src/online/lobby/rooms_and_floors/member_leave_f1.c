@@ -19,7 +19,8 @@ int cnLBS_Get_RoomLeaveUser(char *name);
 /* Takes a player who joins our room: when one of the members already plays the same character, tells the joiner 1
    (refused); otherwise tells it 0, puts it in the first free member place and, in a room of our own, sends the new
    roster word to the lobby and brings in its avatar.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Room_TakeJoiner(void) {
     s32 answer[2];
     struct {
@@ -123,7 +124,8 @@ void Room_TakeJoiner(void) {
 
 /* Takes the member who left off the list, moving the ones below up a place. In a room of our own it then sends the
    new roster word to the lobby.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Room_RemoveLeaver(void) {
     struct {
         u8 unused[16];             /* match: the frame keeps 0x10 bytes below the name */

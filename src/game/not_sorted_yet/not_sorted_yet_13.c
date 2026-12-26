@@ -501,6 +501,7 @@ void tick_selected_player_request8_message(Job *j) {
    File 1 only. */
 extern Vec3 D_006D6680;
 
+/* File 1 only. */
 void Job_AskThenPutPlayerFlag(Job *j) {
     Vec3 at = D_006D6680;
     u8 on = 0;
@@ -732,7 +733,8 @@ void Job_OfferItem135Use(Job *j) {
 
 /* Job: a yes/no prompt (message args[1]); yes sets event flag args[0] and shows text args[2].
    Both games; in File 2 the message is args[2], yes sets player flag args[1], and either way flag args[0] is
-   cleared. */
+   cleared.
+   Both games. */
 void tick_message64_then_flag60(Job *j) {
     if (test_selected_player_BA0_mask20000()) {
         j->step = 3;

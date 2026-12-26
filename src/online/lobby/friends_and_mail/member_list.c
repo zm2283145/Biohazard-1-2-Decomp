@@ -47,7 +47,8 @@ void spawn_friend_list_widgets(u8 *screen);
 #pragma optimization_level 4 /* match: the loop only comes out this way at level 4 */
 /* Fills the member list with everyone who has a line in the chat window, once each, leaving the player out, then
    draws its rows.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void MemberList_FillFromChat(u8 *screen) {
     s32 i;
     ChatLogSenders *log;
@@ -91,7 +92,8 @@ void MemberList_FillFromChat(u8 *screen) {
    list refuses), cancel asks whether to add the marked ones, yes puts them into the friend list (a friend met again
    has the meeting counted on one screen), saves the settings file and shows that it is done. Returns 0 when the page
    is over, else -1. File 1 leaves and re-enters the match entry around the save; File 2 updates the friend marks.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 MemberPage_AddFriends(u8 *w) {
     s32 i;
     s32 added;

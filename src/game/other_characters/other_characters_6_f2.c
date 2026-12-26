@@ -1,4 +1,6 @@
 /* FILE 2 ONLY | game > other characters > other_characters_6_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 /* File 2's own functions (no File 1 twin), first drafted with m2c, matching. Names and types are placeholders until
    someone works out what they do. */
 
@@ -8,7 +10,7 @@
 s32 Npc_GetLifeState();
 s32 tick_actor_related_record_retry_sequence_candidate(u8 *, u8 *);
 s32 publish_zero_actor_transition_payload_candidate(u8);
-s32 pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(u8 *, s32);
+s32 Npc_SendActionToOthers(u8 *, s32);
 s32 func_00713D80(u8 *);
 void func_00713D00(u8 *arg0);
 
@@ -30,5 +32,5 @@ void func_00713D00(u8 *arg0) {
         *(s16 *)((u8 *)arg0 + 0x540) = 0;
         publish_zero_actor_transition_payload_candidate(*(u8 *)((u8 *)arg0 + 0xFD1));
     }
-    pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(arg0, 0);
+    Npc_SendActionToOthers(arg0, 0);
 }

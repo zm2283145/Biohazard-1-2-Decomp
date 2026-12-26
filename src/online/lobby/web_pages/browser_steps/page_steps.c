@@ -44,7 +44,8 @@ void To_ReqCancelWait(s32);
 
 /* BsNormalMode: lobby web browser, normal mode.
    A frame of the browser in normal mode: empties the draw list, runs the mode's frame, then the dialogs' step.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F27A0
 void BsNormalMode(void) {
     TransReset();
@@ -54,14 +55,16 @@ void BsNormalMode(void) {
 
 /* BsInitMain: lobby web browser, set up main.
    Runs the start's current step.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F2C70
 void BsInitMain(void) {
     gBrowserStartSteps[gBrowserState->step]();
 }
 
 /* Gives the page's works back, up to the first empty entry of their list.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Page_FreeObjs(void) {
     u16 i;
 
@@ -78,7 +81,8 @@ void Page_FreeObjs(void) {
 
 /* Starts a page: takes its address from gBrowserStartUrl, notes whether it is the session or the next address of the
    account texts, and empties the draw command buffer.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_TakeStartUrl(void) {
     gBrowserResult = 0;
     strcpy(gBrowserWork->startUrl, gBrowserStartUrl);
@@ -94,7 +98,8 @@ void Browser_TakeStartUrl(void) {
 }
 
 /* Resets the browser's login form to the default account and shows picture 7.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_StartFirstPage(void) {
     Page_CreateFrame();
     gBrowserWork->dlgHScrollState = BDLG_SCROLL_SHOWN;
@@ -124,7 +129,8 @@ void Browser_StartFirstPage(void) {
 }
 
 /* The lobby's pages' BMODE_RUN: the current step's function (Loading_Request after it is empty).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00732D60
 void Browser_RunLobbyStep(void) {
     gBrowserLobbySteps[gBrowserState->step]();
@@ -133,7 +139,8 @@ void Browser_RunLobbyStep(void) {
 
 /* Runs the page's receive step: a page Browser_TakeStartUrl marked has the login posted to it (when
    gBrowserKeepAccount is 1 or 2), any other is asked for by its address.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Page_RequestStep(void) {
     MoveAndTransSet();
     if (gBrowserWork->atMmbbUrl != 0) {
@@ -154,7 +161,8 @@ void Page_RequestStep(void) {
 }
 
 /* Parses the received page and notes whether its route is one of the fixed ones whose address pairs are kept.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Page_ParseStep(void) {
     MoveAndTransSet();
     Url_ClearBase();
@@ -177,7 +185,8 @@ void Page_ParseStep(void) {
 
 /* Runs a page whose pictures are still loading: when the page's style has CANCEL and the Start button was pressed,
    stops the load and cancels the requests; when the picture check fails, reloads or shows the page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void run_shown_page(void) {
     u8 *page = &gBrowserState->page;
 
@@ -200,7 +209,8 @@ void run_shown_page(void) {
 }
 
 /* Sets the state byte of each dialog object and moves to step 1.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Browser_CloseAllDialogs(void) {
     gBrowserWork->freedObjs = 0;
     gBrowserWork->dlgBackImgState = BDLG_BACK_CLOSE;

@@ -1,5 +1,6 @@
 // cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 2 ONLY | game > enemies > caterpillar > caterpillar_long_crawl_f2.c */
+#include "common.h"
 /* The caterpillar (enemy type 10): crawling far along route nodes while healing. */
 
 #ifdef VERSION_F2
@@ -106,7 +107,7 @@ void Caterpillar_CrawlFarAlongRoute(Thing *t) {
                 t->timer1 /= gFrameStep;
             }
         }
-        turn = func_00613E30(t, t->goalPos, t->turnSpeed, 0x6AA4, t->unkC84);
+        turn = Enemy_TurnTowardPosF2(t, t->goalPos, t->turnSpeed, 0x6AA4, t->unkC84);
         switch ((s8)t->targetHidden) {
         case 0:
             t->rot[1] += turn;

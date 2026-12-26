@@ -21,7 +21,8 @@ void BsMemFree(u8 *p);
    @bug: the old block is freed before its contents are copied.
    @bug: the size is rounded up before the test for size 0, so the test never fires and a size of 0 gets a 16-byte
    block instead of freeing p.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005E8590
 u8 *BsMemRealloc(u8 *p, u32 size) {
     u8 *q;

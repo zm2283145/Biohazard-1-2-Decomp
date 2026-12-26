@@ -1,8 +1,11 @@
 /* FILE 2 ONLY | game > enemies > caterpillar > step_tables_f2.c */
+#include "common.h"
 /* The first table selects an action. The following tables select a step within that action. */
 #include "caterpillar_steps.h"
 
 /* Actions. */
+void Caterpillar_CrawlAlongRoute(Enemy *t);
+
 EnemyStep D_0073C5D0[9] = {
     Caterpillar_Enter,
     Caterpillar_RunMoveActionF2,
@@ -17,7 +20,7 @@ EnemyStep D_0073C5D0[9] = {
 
 /* Movement. */
 EnemyStep jtbl_0073C600[9] = {
-    func_006994C0,
+    Caterpillar_CrawlAlongRoute,
     func_00699BD0,
     Caterpillar_ChaseTarget,
     (EnemyStep)Caterpillar_ClimbAway,

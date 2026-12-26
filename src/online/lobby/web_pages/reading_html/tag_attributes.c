@@ -228,7 +228,8 @@ u8 gToUpper[256] = {
 #pragma optimization_level 4
 /* Reads the attribute value at *cur into buf (size bytes), Shift-JIS pairs whole; leaves *cur at the quote or
    delimiter that ends it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 src/lobby/html_attr_readers.c get_tag_in_parameter
 void get_tag_in_parameter(u8 **cur, char *buf, s32 size) {
     u8 *pos;
@@ -306,7 +307,8 @@ end:
 
 /* Reads the attribute value at *cur into buf (size bytes) upper-cased, for keywords; leaves *cur at the quote or
    delimiter that ends it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x007490E0 (the code of Html_ReadAttrKeyword)
 void get_tag_in_parameter2(u8 **cur, char *buf, s32 size) {
     u8 *pos;
@@ -368,7 +370,8 @@ end:
 
 /* Reads the value of <META CONTENT=...> into buf (size bytes): it ends at `"` or `;`; leaves *cur at the quote or
    delimiter that ends it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00749220
 // src: MH1-SYM lobby 0x00601BC0
 void get_tag_in_parameter3(u8 **cur, char *buf, s32 size) {
@@ -417,7 +420,8 @@ end:
 }
 
 /* A colour: "#RRGGBB" or a colour name (gHtmlColorNames); -1 when unknown.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 get_numeric_parameter5(char *str) {
     char buf[256];
     s32 j;
@@ -455,7 +459,8 @@ s32 get_numeric_parameter5(char *str) {
 }
 
 /* A number: the decimal digits of str (other characters are skipped).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 get_numeric_parameter2(char *str) {
     u8 *pos = (u8 *)str;
     s32 len;
@@ -475,7 +480,8 @@ s32 get_numeric_parameter2(char *str) {
 
 /* A length: "N" pixels, or "N%" of whole (of the page's 584 when whole is
  * 0).
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 s32 Html_ParseLength(char *str, s32 whole) {
     s32 len;
     s32 i;
@@ -508,7 +514,8 @@ s32 Html_ParseLength(char *str, s32 whole) {
 
 /* <FONT SIZE=...>: "+N" or "-N" counts from 3, held to 7 and to 1; a bare digit is taken as it is (0, 8 and 9 too);
    anything else keeps the current size.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00749710
 s32 Html_ParseFontSize(char *str) {
     u8 *chars = (u8 *)str;
@@ -536,7 +543,8 @@ s32 Html_ParseFontSize(char *str) {
 }
 
 /* Skips spaces and tabs at pos, but only while the line is still empty and no text flag (such as PRE) is set.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x007497D0
 u8 *Html_SkipSpaces(u8 *pos) {
     u8 ch;
@@ -550,7 +558,8 @@ u8 *Html_SkipSpaces(u8 *pos) {
 }
 
 /* The value of a keyword: word upper-cased and looked up in table (size bytes of HtmlKeyword), or 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00749840
 u8 Html_LookupKeyword(char *word, HtmlKeyword *table, u32 size) {
     char buf[256];

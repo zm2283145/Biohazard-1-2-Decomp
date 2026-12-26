@@ -1,5 +1,6 @@
 // cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 2 ONLY | game > enemies > caterpillar > caterpillar_tilt_f2.c */
+#include "common.h"
 /* The caterpillar (enemy type 10): tilting and bending its body to the floor. */
 
 #ifdef VERSION_F2

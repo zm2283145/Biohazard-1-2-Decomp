@@ -1114,7 +1114,6 @@ void Npc_StepWay(DrawObjFull *o) {
 /* Way 0 (standing about): after two frames, a character not busy with something (actions 3-5,
    7) goes back to standing.
    Both games. */
-#ifdef NON_MATCHING /* branch layout of the case-1 test and delay slots */
 void Npc_WayStand(DrawObjFull *o) {
     switch (o->wayStep) {
     case 0:
@@ -1124,26 +1123,25 @@ void Npc_WayStand(DrawObjFull *o) {
         switch (o->act[0]) {
         case 1:
             if (o->act[1] == 0) {
-                break;
+                return;
             }
-        default:
-            o->motionKind = 0;
-            o->unk548 &= ~1;
-            o->act[0] = 1;
-            o->act[1] = 0;
-            o->act[2] = 1;
-            o->act[3] = 0;
-            Char_SaveStart(o);
-            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
-            activate_actor_animation_track_banks(o);
-            Char_RunKindStep(o);
             break;
         case 3:
         case 4:
         case 5:
         case 7:
-            break;
+            return;
         }
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        Char_RunKindStep(o);
         break;
     case 2:
         Char_RunSecondaryAction(o);
@@ -1153,7 +1151,6 @@ void Npc_WayStand(DrawObjFull *o) {
         break;
     }
 }
-#endif
 
 /* Turns the character toward its walking goal (kind 2 turns away from it), eased, by at most 1024 angle units a
    frame.
@@ -1361,6 +1358,7 @@ void Model_AdjustRootY(DrawObjFull *o) {
     }
     FIELD(b->unk4, f32, 0x74) = v;
 }
+/* Both games. */
 static inline f32 Stride_MulF(f32 a, f32 b) {
     return a * b;
 }

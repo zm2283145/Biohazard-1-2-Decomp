@@ -43,7 +43,7 @@
 0055FE30	player	-	Sorted by what its functions say they do
 00561750	not_sorted_yet	-	Not looked at yet
 00561940	player	-	Sorted by what its functions say they do
-00562980	enemies	rusted_rods	Cluster of rusted steel rods (type 56)
+00562980	enemies	rusted_rods	The rusted steel rods of the Queen Leech fight (enemy type 56): some follow the Queen Leech, others fall and can hit a player
 00563430	not_sorted_yet	-	Not looked at yet
 00563450	effects	-	Sorted by what its functions say they do
 00563720	not_sorted_yet	-	Not looked at yet
@@ -88,10 +88,10 @@
 0057E600	player	-	Sorted by what its functions say they do
 0057E660	enemies	common	What enemies share: distances, picking a target, getting up again
 0057E6D0	not_sorted_yet	-	Not looked at yet
-0057E750	enemies	gamma_hunter	Gamma hunter (type 23)
+0057E750	enemies	gamma_hunter	The gamma hunter (enemy type 23): walking its route and going in and out of the water
 00583A20	game_flow	-	Sorted by what its functions say they do
 00583B00	not_sorted_yet	-	Not looked at yet
-00583B20	enemies	regis_licker	Regis Licker (type 20)
+00583B20	enemies	regis_licker	The Regis Licker (enemy type 20): what a hit does to it, and its tongue slash aimed up or down at its target
 00585B80	items	-	Sorted by what its functions say they do
 00585D30	items	inventory	Carried items: picking up, swapping, using up, sending to other players
 0058B600	player	-	Sorted by what its functions say they do
@@ -105,7 +105,7 @@
 005CA990	player	-	Sorted by what its functions say they do
 005CAB40	talk	conditions	Conditions that decide which line or event is allowed
 005CDDC0	rooms	-	Sorted by what its functions say they do
-005CE240	enemies	zombie	Zombie (type 1)
+005CE240	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
 005CE690	game_flow	room_change	Changing rooms, and the results screen
 005D4500	not_sorted_yet	-	Not looked at yet
 005D4510	menus	-	Sorted by what its functions say they do
@@ -113,21 +113,21 @@
 005DA9C0	game_flow	-	Sorted by what its functions say they do
 005DAA80	not_sorted_yet	-	Not looked at yet
 005DAAA0	sound	-	Sorted by what its functions say they do
-005DABA0	enemies	dog	Cerberus, the zombie dog (type 2)
+005DABA0	enemies	dog	Cerberus, the zombie dog (enemy type 2): how it runs at a player, leaps, bites and bounces off
 005DFC50	game_flow	-	Sorted by what its functions say they do
 005DFD30	not_sorted_yet	-	Not looked at yet
 005DFD50	sound	-	Sorted by what its functions say they do
-005E1020	enemies	type_30	Enemy type 30, not identified
-005E4960	enemies	g_mutant	G-Mutant (type 29)
+005E1020	enemies	type_30	Enemy type 30, probably the small creatures the G mutant lets loose: their moves, attacks, being hurt and dying
+005E4960	enemies	g_mutant	The G mutant (enemy type 29): its moves, and how long it waits before the next one
 005E4A60	game_flow	-	Sorted by what its functions say they do
 005E4B40	not_sorted_yet	-	Not looked at yet
-005E4B60	enemies	zombie	Zombie (type 1)
-005EA0E0	enemies	alpha_hunter	Alpha hunter, MA-124 (type 22)
+005E4B60	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
+005EA0E0	enemies	alpha_hunter	The alpha hunter, MA-124 (enemy type 22): turning to aim at a player, its attacks, and the wait before it appears
 005F1E20	rooms	-	Sorted by what its functions say they do
 005F2360	rooms	collision	Floor heights, walls and triangles of the room
 005F5690	not_sorted_yet	-	Not looked at yet
 005F62B0	player	-	Sorted by what its functions say they do
-005F8070	enemies	licker	Licker (type 0)
+005F8070	enemies	licker	The licker (enemy type 0): how it clings to floors, walls and ceilings, moves between them and attacks
 005FFAD0	keeping_players_in_step	-	Sorted by what its functions say they do
 005FFBC0	not_sorted_yet	-	Not looked at yet
 005FFBE0	sound	-	Sorted by what its functions say they do
@@ -169,9 +169,9 @@
 0060FFA0	player	-	Sorted by what its functions say they do
 00610030	rooms	-	Sorted by what its functions say they do
 00611000	enemies	targeting	Angles, distances and choosing who to attack
-006140B0	enemies	common_update	Turning, timers and which machine runs an enemy online
-00614D00	enemies	zombie	Zombie (type 1)
-00614DD0	enemies	common_update	Turning, timers and which machine runs an enemy online
+006140B0	enemies	common_update	What runs for every enemy: turning, timers, and which player's console runs an enemy online
+00614D00	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
+00614DD0	enemies	common_update	What runs for every enemy: turning, timers, and which player's console runs an enemy online
 0061FF40	player	-	Sorted by what its functions say they do
 0061FFC0	items	-	Sorted by what its functions say they do
 006200B0	not_sorted_yet	-	Not looked at yet
@@ -182,7 +182,7 @@
 006252F0	keeping_players_in_step	-	Sorted by what its functions say they do
 00625420	not_sorted_yet	-	Not looked at yet
 00625620	sound	-	Sorted by what its functions say they do
-00626500	effects	pool	Creating, linking and updating effects
+00626500	effects	pool	Smoke, sparks, blood and the like: making each effect, keeping it in the list, and moving it on each frame
 00627980	effects	-	Sorted by what its functions say they do
 00628840	not_sorted_yet	-	Not looked at yet
 00628A00	effects	-	Sorted by what its functions say they do
@@ -194,7 +194,7 @@
 006516C0	not_sorted_yet	-	Not looked at yet
 00652700	player	-	Sorted by what its functions say they do
 006643E0	not_sorted_yet	-	Not looked at yet
-00666FE0	enemies	g_mutant	G-Mutant (type 29)
+00666FE0	enemies	g_mutant	The G mutant (enemy type 29): its moves, and how long it waits before the next one
 0066B670	scripts	-	Sorted by what its functions say they do
 006709C0	keeping_players_in_step	-	Sorted by what its functions say they do
 006709F0	scripts	-	Sorted by what its functions say they do
@@ -206,41 +206,41 @@
 00674160	scripts	-	Sorted by what its functions say they do
 006743A0	player	-	Sorted by what its functions say they do
 00674C50	not_sorted_yet	-	Not looked at yet
-00675710	enemies	zombie	Zombie (type 1)
+00675710	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
 006757D0	not_sorted_yet	-	Not looked at yet
 006757F0	player	-	Sorted by what its functions say they do
-00675870	enemies	zombie	Zombie (type 1)
+00675870	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
 00675A60	not_sorted_yet	-	Not looked at yet
 00675B50	rooms	-	Sorted by what its functions say they do
-00675BE0	enemies	zombie	Zombie (type 1)
+00675BE0	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
 00675C80	not_sorted_yet	-	Not looked at yet
-00675CC0	enemies	zombie	Zombie (type 1)
+00675CC0	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
 00677C70	player	-	Sorted by what its functions say they do
-00677D00	enemies	zombie	Zombie (type 1)
+00677D00	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
 006783D0	not_sorted_yet	-	Not looked at yet
 006783F0	player	-	Sorted by what its functions say they do
 00678430	not_sorted_yet	-	Not looked at yet
-006784D0	enemies	zombie	Zombie (type 1)
+006784D0	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
 00678580	player	-	Sorted by what its functions say they do
-00678720	enemies	zombie	Zombie (type 1)
-00678820	enemies	zombie	Zombie (type 1)
+00678720	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
+00678820	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
 00678A10	player	-	Sorted by what its functions say they do
 00678B10	not_sorted_yet	-	Not looked at yet
-00678DD0	enemies	zombie	Zombie (type 1)
+00678DD0	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
 00678E60	player	-	Sorted by what its functions say they do
 00679160	not_sorted_yet	-	Not looked at yet
 00679180	player	-	Sorted by what its functions say they do
-006791C0	enemies	zombie	Zombie (type 1)
+006791C0	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
 00679230	player	-	Sorted by what its functions say they do
 006793E0	not_sorted_yet	-	Not looked at yet
 00679440	enemies	-	Sorted by what its functions say they do
 006794E0	not_sorted_yet	-	Not looked at yet
 00679520	player	-	Sorted by what its functions say they do
-00679B60	enemies	zombie	Zombie (type 1)
+00679B60	enemies	zombie	The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again
 00688440	not_sorted_yet	-	Not looked at yet
 00688840	rooms	objects	Objects in the room, the grid they stand on, and pushing them
 0068C650	not_sorted_yet	-	Not looked at yet
-0068C820	rooms	lights	Room lighting and fog
+0068C820	rooms	lights	The room's lighting and fog
 0068FCB0	effects	-	Sorted by what its functions say they do
 0068FF20	items	-	Sorted by what its functions say they do
 00690670	not_sorted_yet	-	Not looked at yet
@@ -249,21 +249,21 @@
 00692370	talk	speech	Choosing, saying and showing spoken lines
 00695750	enemies	placement	Placing the room's enemies, and running them every frame
 00697BA0	player	-	Sorted by what its functions say they do
-006985B0	enemies	caterpillar	Giant caterpillar (type 10)
+006985B0	enemies	caterpillar	The giant caterpillar (enemy type 10): its moves, and the tables it picks its next move from at random
 006A07D0	other_characters	-	Sorted by what its functions say they do
-006A0C10	enemies	queen_leech	Queen leech (type 19)
+006A0C10	enemies	queen_leech	The Queen Leech (enemy type 19), a boss: its moves, the tables it picks them from, and the bursts of its death
 006A39E0	player	-	Sorted by what its functions say they do
 006A3EF0	game_flow	-	Sorted by what its functions say they do
 006A3F90	player	-	Sorted by what its functions say they do
 006A3FA0	not_sorted_yet	-	Not looked at yet
-006A44A0	other_characters	commands	Command states of computer-run characters
-006A4EB0	enemies	rat	Rat (type 4)
+006A44A0	other_characters	commands	What the computer-run characters are told to do, and the state each command is in
+006A4EB0	enemies	rat	The rat (enemy type 4): it appears, then scurries about the room at random, now standing still, now running
 006A4F60	player	-	Sorted by what its functions say they do
 006A5440	sound	-	Sorted by what its functions say they do
-006A54C0	other_characters	command_steps	Steps of the commands of computer-run characters
-006A58C0	enemies	giant_bee	Giant bee (type 6)
+006A54C0	other_characters	command_steps	The steps a computer-run character goes through to carry out each command
+006A58C0	enemies	giant_bee	The giant bee (enemy type 6): it flies, lands on walls and ceilings, swoops past its target and dives to sting
 006AC260	sound	-	Sorted by what its functions say they do
-006ACB10	enemies	giant_spider	Giant spider (type 7)
+006ACB10	enemies	giant_spider	The giant spider (enemy type 7): it walks on floors, walls and ceilings, attacks, spits, leaps and drops down
 006B17E0	not_sorted_yet	-	Not looked at yet
 006B18D0	sound	-	Sorted by what its functions say they do
 006B1F60	rooms	-	Sorted by what its functions say they do
@@ -273,8 +273,8 @@
 006B49C0	menus	files_and_map	The file, map, message and inventory screens
 006CA520	game_flow	-	Sorted by what its functions say they do
 006CAA70	sound	-	Sorted by what its functions say they do
-006CABD0	enemies	severed_arms	Pair of severed arms (type 59)
-006CBE40	combat	hit_shapes	Hit shapes: overlaps and pushing apart
+006CABD0	enemies	severed_arms	The pair of severed arms (enemy type 59): how they grab a player, let go, and where a hit on them lands
+006CBE40	combat	hit_shapes	The shapes used to test hits: whether two of them overlap, and pushing them apart
 006CE5B0	scripts	-	Sorted by what its functions say they do
 006E6310	effects	-	Sorted by what its functions say they do
 006E63C0	not_sorted_yet	-	Not looked at yet
@@ -287,7 +287,7 @@
 006E7510	effects	-	Sorted by what its functions say they do
 006E75A0	not_sorted_yet	-	Not looked at yet
 006E7BD0	player	-	Sorted by what its functions say they do
-006E7C90	enemies	common_update	Turning, timers and which machine runs an enemy online
+006E7C90	enemies	common_update	What runs for every enemy: turning, timers, and which player's console runs an enemy online
 006F08A0	sound	-	Sorted by what its functions say they do
 006F0950	not_sorted_yet	-	Not looked at yet
 006F2010	player	-	Sorted by what its functions say they do
@@ -295,7 +295,7 @@
 006F2810	sound	-	Sorted by what its functions say they do
 006F2B70	player	-	Sorted by what its functions say they do
 006F7A10	not_sorted_yet	-	Not looked at yet
-006F80B0	other_characters	scripted_jobs	Scripted jobs of computer-run characters
+006F80B0	other_characters	scripted_jobs	Jobs a room's script gives the computer-run characters
 006F9E30	not_sorted_yet	-	Not looked at yet
 006FA250	player	-	Sorted by what its functions say they do
 006FDD90	not_sorted_yet	-	Not looked at yet

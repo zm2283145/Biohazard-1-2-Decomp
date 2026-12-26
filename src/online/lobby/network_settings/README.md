@@ -98,7 +98,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `NetFile_SaveToCard` | Saves the network settings to a memory card the player picks: asks for the slot (up and down move, confirm takes it), checks the card, writes the file with the ... |
 | `run_card_screen` | Runs the main program's memory card check and save screens for the network: 0 while they run, 1 when they ended well, -1 when the card reported an error |
 | `dialog_open_set` | Opens a dialog on the save screen: remembers which step comes afterwards and which message to show, then moves to the step that opens the dialog |
-| `dialog_close_set` | Closes the save screen's dialog, then goes on to `step`. File 1 JP/US + |
+| `dialog_close_set` | Closes the save screen's dialog, then goes on to `step`. File 1 JP/US + File 2 only |
 | `mc_bs_chg` | Turns a message number of the save screen's dialog into the browser's error number; 0 for the messages that have none |
 
 ### [network_screens.c](network_screens.c)
@@ -129,7 +129,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Net_trans_set` | The network screens' draw step for one frame |
 | `Net_fade_check` | Whether the full-screen fade is still going on |
 | `Net_fade_kill` | Clears the fade state and the full-screen fade (clear_fullscreen_fade clears gFullscreenFade) |
-| `Net_fade_execute` | Starts a full-screen fade of one of two colours, picked by id: `in` 1 fades towards the colour and 0 away from it, over half of `frames`. File 1 JP/US + |
+| `Net_fade_execute` | Starts a full-screen fade of one of two colours, picked by id: `in` 1 fades towards the colour and 0 away from it, over half of `frames`. File 1 JP/US + File 2 ... |
 | `Net_ReturnToFrontEnd` | Goes back to the front end: releases the scene, loads font 6 and starts the text list, then go_to_front_end |
 | `Net_all_reset` | Draws no part of the network screens any more |
 | `reset_net_screens` | Clears everything the network screens draw with (Net_all_reset) |
@@ -254,7 +254,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `yn_center_x` | The x that centres the Shift-JIS string str on the 640-pixel screen: w pixels for each two-byte character and w / 2 for each one-byte character |
 | `Yn_Strlen` | The length of s |
 | `Yn_CopyForPrint` | Copies src to dst for printing: doubles each % sign, keeps two-byte characters whole and, when src is over max bytes, cuts it near max - 3 and ends it with ... |
-| `yn_strcpy` | strcpy that gives an empty dst when src is NULL. File 1 JP/US + |
+| `yn_strcpy` | strcpy that gives an empty dst when src is NULL. File 1 JP/US + File 2 only |
 | `yn_port_init` | Starts editing a port number: keeps a pointer to it and a copy of its value, with the cursor on the first digit |
 | `Yn_KeepRepeat` | Keeps this frame's repeating button presses in the settings screens' work (what for is not worked out) |
 | `yn_keyboard_init` | Opens the soft keyboard on a copy of text; kind picks its character set |
@@ -290,7 +290,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `check_sum_set_cn_file` | Sets to 0 each of the 16 option bytes from 0xC7D of the saved network settings that is not 0, 1 or 2 |
 | `load_netcnf_modules` | Loads the two network configuration modules and starts Sony's netcnfif library on a memory card thread, giving it room in the settings screens' work for its ... |
 | `yn_netcnf_exit` | Stops netcnfif's thread and module use and unloads the two network configuration modules |
-| `yn_netcnf_search_usr_name` | The display name of the interface setting whose internal name is `name`, or NULL. File 1 JP/US + |
+| `yn_netcnf_search_usr_name` | The display name of the interface setting whose internal name is `name`, or NULL. File 1 JP/US + File 2 only |
 | `yn_netcnf_work_to_ifc` | Fills Sony's interface data from the screens' work: PPPoE (user, password, packet size 1454), DHCP or a fixed address, and the DNS servers, given or left to ... |
 | `yn_netcnf_ifc_to_work` | Fills the screens' work, cleared first, from Sony's interface data: the PPPoE user and password, or the DHCP host name or fixed addresses, and the DNS servers ... |
 | `yn_netcnf_work_to_dev` | Fills Sony's device data from the screens' work: the adapter's vendor and product, the kind of device and the Ethernet speed setting |
@@ -307,7 +307,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `yn_netcnf_magicno_check_sub` | Loads the first entry of the selected list and returns -1 when netcnfif answers -15 (wrong magic number), else 0; then selects the list that was selected before |
 | `yn_netcnf_get_filename` | Writes into n the path of the network settings file on the memory card in `slot` (mc0: or mc1:, /BWNETCNF/BWNETDCNF) |
 | `Yn_ParseAddress` | Parses a dotted address string into its four bytes (no checks) |
-| `yn_netcnf_num_to_ip` | Writes the four bytes of an IP address as text, "a.b.c.d". File 1 JP/US + |
+| `yn_netcnf_num_to_ip` | Writes the four bytes of an IP address as text, "a.b.c.d". File 1 JP/US + File 2 only |
 | `shutdown_net_interface` | Stops the network device in use, if any, and looks for the devices again |
 | `find_device_slot` | The slot of the attached device with this vendor and product name, or -1 |
 | `yn_hard_status_check` | The state of the device with this vendor and product name: 0 not present, 1 ready, 2 present but not ready |

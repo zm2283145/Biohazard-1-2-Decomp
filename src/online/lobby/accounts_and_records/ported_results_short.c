@@ -25,7 +25,8 @@ void func_005AF970();
 
 /* Reads the chosen plaza's room rules from the server, then copies the rooms found into the room list and fills the
    scenario pick list.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void RoomEntry_ReadRules(NetFrontWork *w) {
     s32 id = cnLbc_CheckInFloorOrder(2);
     s32 i;
@@ -113,7 +114,8 @@ void RoomEntry_ReadRules(NetFrontWork *w) {
    record (copied from the four members' records whenever the member shown changes), and runs the menu under it: its
    second entry goes on to the next phase, its third swaps the two views, cancel jumps to the second. The record's
    text scrolls when it is longer than five lines; in the other view the shoulder buttons turn the page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Handoff_RunMemberScreen(NetFrontWork *w) {
     NetListedView *l = (NetListedView *)w;
     NetPlayerRec *shown;

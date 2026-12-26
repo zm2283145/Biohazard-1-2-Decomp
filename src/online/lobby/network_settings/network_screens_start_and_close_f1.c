@@ -15,7 +15,8 @@
 
 /* Runs the network settings screens one step a frame: sets them up, sets the yes/no font, then runs
    run_settings_screens until it ends. 1 once done, -1 when the player gave up, 0 meanwhile.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 NetSettings_RunSession(void) {
     s32 result = 0;
 
@@ -55,7 +56,8 @@ s32 NetSettings_RunSession(void) {
 }
 
 /* Closes the netcnf screens and, once the network is ready, resets the sequence's state.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 Netcnf_CloseScreens(void) {
     s32 result = 0;
 

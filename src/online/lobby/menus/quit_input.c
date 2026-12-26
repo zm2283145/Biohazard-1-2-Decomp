@@ -24,7 +24,8 @@
 #define KEY (lpSKey->usbKey)
 
 /* Takes the confirm, cancel and direction input of the quit menu; a held direction repeats every 8th frame.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 src/lobby/dialog_steps.c Dialog_MenuStep (mh2-decomp, CC0): the shape of the direction tests
 void QuitMenu_ReadInput(void) {
     NetQuitSteps steps = D_005E1A30;

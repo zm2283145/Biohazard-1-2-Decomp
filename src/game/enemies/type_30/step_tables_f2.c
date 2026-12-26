@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > type 30 > step_tables_f2.c */
+#include "common.h"
 /* The first table selects an action. The following tables select a step within that action. */
 #include "type_30_steps.h"
 

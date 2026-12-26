@@ -35,7 +35,8 @@ typedef struct {
 #define MAP_LABEL_COUNT 127
 
 /* Clears the work of the sets, effects, shells and items (File 2 also frees its image buffer).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00154EE0
 void clr_move_work(void) {
 #ifdef VERSION_F2
@@ -48,7 +49,8 @@ void clr_move_work(void) {
 }
 
 /* Copies a label the game stores with every byte inverted into dst as readable text.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Text_DecodeInverted(s8 *src, s8 *dst) {
     s32 n = strlen((char *)src);
     s32 i;
@@ -64,7 +66,8 @@ void Text_DecodeInverted(s8 *src, s8 *dst) {
 
 /* Finds the map file's record with the given number among its 127 records and returns its label as readable
    text. Returns 0 when the map file is not loaded or no record has that number.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s8 *Map_FindLabel(u16 id) {
     s32 i;
     MapLabel *r;

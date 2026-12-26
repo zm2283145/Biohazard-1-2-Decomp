@@ -72,7 +72,8 @@ void tick_variant_e_stand_sequence(DrawObjFull *o) {
 /* Applies the pending deltas of a variant E actor: builds its matrix from its three angles (the turn-angle builder
    unless its first state byte is 2), moves the position by the local delta turned by the matrix plus the world
    delta, clears both deltas and writes the new position into the matrix.
-   Both games; File 2 always turns by the three angles. */
+   Both games; File 2 always turns by the three angles.
+   Both games. */
 void apply_variant_e_deltas(DrawObjFull *o) {
     f32 moved[3];
     Mat44 *m = (Mat44 *)o->unk50;

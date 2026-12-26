@@ -8,6 +8,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [camera_shake_by_keys_f2.c](camera_shake_by_keys_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Task_ShakeCameraByKeys` | Moves the camera and what it looks at up and down by a table of keys, for so many frames or until the table's end |
+
 ### [room_camera_data.c](room_camera_data.c)
 
 ### [room_cameras.c](room_cameras.c)

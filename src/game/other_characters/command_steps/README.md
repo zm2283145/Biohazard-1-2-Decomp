@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [other characters](..) > **command steps**
 
-**This folder:** Steps of the commands of computer-run characters.
+**This folder:** The steps a computer-run character goes through to carry out each command.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

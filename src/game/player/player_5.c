@@ -706,7 +706,8 @@ void Eff_StepBonePeriodicD0(void *t);
 /* Plays motions 0x2051 and 0x2056; at frame 70 of the second it starts the action nine task and the periodic bone
    effect, then waits for a pick-up (pickUpAsked 2) to go on to action 0x25. With flag 0x400 the local player drops
    the item in use and goes to action 0x25 at once.
-   File 1 here (File 2 has its own). */
+   File 1 here (File 2 has its own).
+   Both games. */
 void actor_action_one_state24_request_wait_and_motion_candidate(DrawObjFull *o) {
     u8 cond = o->condition;
     u8 *t;
@@ -1337,10 +1338,12 @@ void actor_action_one_states53_54_55(DrawObjFull *o) {
 }
 
 /* Both games. File 2 takes motion kind 0x33, keeps where the step began, picks its motion from D_006DC270 by the
-   action and the character's side, and goes on to action 0x90 or 0x91. */
+   action and the character's side, and goes on to action 0x90 or 0x91.
+   File 1 only. */
 #ifdef VERSION_F2
 extern u8 D_006DC270[];
 void Char_StartMotionRef(DrawObjFull *o, f32 start, f32 blend, void *ref);
+/* File 2 only. */
 void actor_action_one_state56_align_mode0(DrawObjFull *o) {
     u16 first;
 
@@ -1954,10 +1957,12 @@ typedef struct {
 
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *out);
 
+/* Both games. */
 static inline f32 State5f_Add(f32 a, f32 b) {
     return a + b;
 }
 
+/* Both games. */
 static inline void State5f_VecAdd(Vec3 *a, const Vec3 *b) {
     a->x += b->x;
     a->y += b->y;

@@ -27,7 +27,8 @@ void *memset(void *, int, u32);
 s32 gfx_decode_image_dispatch(u8 *source, s32 to, s32 flags, s32);
 
 /* Clears the browser's work and loads its first pictures. mode 1 starts it with the page view on.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_Start(u8 mode) {
     s32 i;
     s32 size;

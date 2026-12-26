@@ -8,6 +8,27 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [actor_bursts_and_glints_port_f2.c](actor_bursts_and_glints_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `create_flag_gated_periodic_effect_task_at_source_payload_xyz_candidate` |  |
+| `Zone_RunPeriodicEffect` |  |
+| `spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate` |  |
+| `spawn_effect41_at_actor_node_xz_and_actor_height_candidate` |  |
+| `Effect_SpawnBurst72To75` | Bursts effects from a bone of an enemy (for a zombie, thing kind 1: bone 14 or 20 by its body form; other enemies bone 2): effects 0x72 and 0x73 on the bone, ... |
+| `construct_type1a_effect_copying_parent_matrix_candidate` |  |
+
+### [alpha_hunter_take_hit_port_f2.c](alpha_hunter_take_hit_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `AlphaHunter_TakeHit` | Answers a hit on the alpha hunter |
+
 ### [bounce_heading_off_wall.c](bounce_heading_off_wall.c)
 
 | Function | What it does |
@@ -82,6 +103,7 @@ Drafts that do not match the game yet: `Char_FindThingInView`.
 | `Shot_DrawAll` | Draws each active, visible shot |
 | `Command_UpdateEndFlags` | Runs a computer-run character each frame: starts its down action when its health is 0, takes any pending hit, then runs its current action or, while it is ... |
 | `Npc_StepWay` | Runs the movement step of a character's current way of moving: standing, walking to a point and the other ways, one function for each |
+| `Npc_WayStand` | Way 0 (standing about): after two frames, a character not busy with something (actions 3-5, 7) goes back to standing |
 | `Char_TurnToward` | Turns the character toward its walking goal (kind 2 turns away from it), eased, by at most 1024 angle units a frame |
 | `Npc_WayWalkTo` | Way 1: walks to the goal (Char_GetStepToward picks the step: 3 when facing it, 1 or 2 turning, 21 turning round), then stands once within 20 units |
 | `Char_GetStepToward` | The step that turns the character toward `to`: 3 already facing it (within tol), 1 turning left (0xA000 and over), 2 right (under 0x6000), 0x15 turning round |
@@ -100,7 +122,24 @@ Drafts that do not match the game yet: `Char_FindThingInView`.
 | `Char_StepAlwaysZero` | Always answers no (the entry of a step table that has nothing to do) |
 | `Char_TryZoneOrIdleAction` | Tells whether a player's character started a zone action or an idle action |
 
-Drafts that do not match the game yet: `Npc_WayStand`.
+### [contact_sweep_segment_f2.c](contact_sweep_segment_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Contact_SweepSegment` | Sweeps a segment tied to an owner against the room and the characters, ends it at the first hit and records the contact |
+
+### [contact_sweep_tracked_point_port_f2.c](contact_sweep_tracked_point_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Identity_S32` | Gives back v unchanged |
+| `Identity_F32` | Gives back v unchanged, for the same reason as Identity_S32 above (see query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate's note) |
+| `query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate` |  |
+| `Contact_SweepSegmentWithMargin` | Tests one hit line of an attack (a line of len game units from a point on the actor's body or a bone) against the room grid, the room's triangles and then the ... |
 
 ### [eff_spawn_bone_follow65_f1.c](eff_spawn_bone_follow65_f1.c)
 
@@ -196,6 +235,73 @@ Drafts that do not match the game yet: `Npc_WayStand`.
 
 Drafts that do not match the game yet: `RoomCamera_UpdateOverride`.
 
+### [effects_pools_and_room_camera_port_f2.c](effects_pools_and_room_camera_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `func_005479C0` |  |
+| `func_00547A10` |  |
+| `func_00548970` |  |
+| `Char_StartStepD9` |  |
+| `Char_StartStepDASynced` |  |
+| `Char_StartStepDB` |  |
+| `Char_StartStepDCSynced` |  |
+| `Char_StartStepDFSynced` |  |
+| `Char_PlayShortMotionThenStand` |  |
+| `Char_WalkToDoorSpotThenPlayMotion` |  |
+| `Char_WalkToSpotThenHoldMotionWithFlag` | Action 1, step 0xDF, every frame (reaction 0x19 starts it): the character walks to its stand spot (unless it is already within 40 game units of it), slides the ... |
+| `Room_ModelOfTableEntry` |  |
+| `Shot_Alloc` |  |
+| `clear_pose_work_active_and_render_flags_then_return_pool_record` |  |
+| `Shot_ShowOnFirstFrame` |  |
+| `func_00554810` |  |
+| `JointEffect_UpdateParts` |  |
+| `Char_ItemStep8ZoneCheck` |  |
+| `Char_ItemStep12ZoneCheck` |  |
+| `select_actor_inventory_slot_by_type_and_positive_quantity_candidate` |  |
+| `Job_IsOtherPlayerInStepC5OrC8` |  |
+| `PoseJob_Run` |  |
+| `PoseJob_Start` |  |
+| `Job_FadeRoomModelsByEvent` |  |
+| `SlidingModel_Update` |  |
+| `SlidingModel_FinishCycle` |  |
+| `send_type49_record_event_with_ff_payload_candidate` |  |
+| `Job_EndKind20` |  |
+| `Job_SendKind3ToStep7` |  |
+| `Job_SendOwnKind4ToStep5` |  |
+| `Job_EndRegistered` |  |
+| `Char_StartPush` |  |
+| `Camera_AskForKind5View` |  |
+| `RoomCamera_ClearOverrides` |  |
+| `RoomCamera_RememberRecord` |  |
+| `CutWork_Clear` |  |
+| `Zone_SetRoomBitOnEntry` |  |
+| `Zone_SetOrClearRoomBit` |  |
+| `Zone_TurnOff` |  |
+| `Char_StartStepF` |  |
+| `Char_OrMotionTrackEvents` |  |
+| `func_005A7D30` |  |
+| `func_005A7D70` |  |
+| `Task_FlickerThenFadeLight` |  |
+| `RoomCamera_RunItemOrDoorView` |  |
+| `SoundSlot_Alloc` |  |
+| `Effect_Spawn62AtPoint` |  |
+| `Effect_FindFirstOfKind` |  |
+| `test_actor_flags_and_mode_specific_resource_action_blocking_candidate` |  |
+| `set_control_gate_4bae8d` |  |
+| `Char_StartStepFByTable` |  |
+| `Char_StartStep8` |  |
+| `Char_SetPartOpacity` |  |
+| `func_005E8600` |  |
+| `Enemy_Wither` |  |
+| `Overlay_EmptyStub` |  |
+| `Zone_StepShutterHit` |  |
+| `Task_StepCamHeightCurve` |  |
+
+Drafts that do not match the game yet: `RoomCamera_UpdateOverride`.
+
 ### [enemy_messages_knockback_and_motions.c](enemy_messages_knockback_and_motions.c)
 
 | Function | What it does |
@@ -226,6 +332,20 @@ Drafts that do not match the game yet: `Enemy_RunKnockbacks`.
 | Function | What it does |
 |---|---|
 | `Enemy_HideAndZeroHealth` | Hides the actor and its shadow, clears four of its bytes and takes its health |
+
+### [item_and_owner_effects_port_f2.c](item_and_owner_effects_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `construct_context_attached_type15_effect_with_random_counter_candidate` |  |
+| `Item_SpawnPickUpEffect` | Starts the effect that some items carry where they lie, on the item's model, so the player can spot them: each item has its own effect and offset |
+| `construct_actor_attached_type32_effect_unless_definition_excludes_candidate` |  |
+| `func_00554740` |  |
+| `func_00553300` |  |
+| `func_00553990` |  |
+| `spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work` |  |
 
 ### [item_follow_bone_basis.c](item_follow_bone_basis.c)
 
@@ -304,6 +424,24 @@ Drafts that do not match the game yet: `Enemy_RunKnockbacks`.
 
 Drafts that do not match the game yet: `Map_AddTileSprite`, `func_00548520`.
 
+### [job_ask_to_use_item_f2.c](job_ask_to_use_item_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_SkipToEnd` | Takes the job to its last step, unless it is at the one that says yes |
+| `EvFlag_IsSet` | Whether event flag n is set |
+| `Job_AskThenUseUpItem` | Asks the player; for a yes it sets its flag and uses up the item, for a no, or when its event flag is set already or the player is held, it takes its flags back |
+
+### [job_spawn_effect_list_then_sound_port_f2.c](job_spawn_effect_list_then_sound_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_SpawnEffectListThenSound` | Decisions, Decisions (job 18 of its list, D_00708230): starts an effect at a set spot (D_00708420) for each of the script's five numbers that is not 0 (each ... |
+
 ### [job_step_pair_vertical_curve.c](job_step_pair_vertical_curve.c)
 
 | Function | What it does |
@@ -369,6 +507,45 @@ Drafts that do not match the game yet: `Map_AddTileSprite`, `func_00548520`.
 | `Effect_Spawn54AtOffset` | Makes effect 84 at an offset on a matrix (at its origin when the offset is NULL) |
 | `Enemy_SpawnEffect80OnBody` | Every fifth or sixth call, makes effect 128 within 25 units of a randomly picked one of ten parts of an enemy's model |
 | `test_actor_below_surface_type81_query` | Tells whether the floor found 200 units above a character is of kind 0x81 and the character is at or below its height |
+
+Drafts that do not match the game yet: `Char_ApplyMotionRef`.
+
+### [motions_shots_and_room_part_tasks_port_f2.c](motions_shots_and_room_part_tasks_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `resolve_interaction_pose_through_two_id_banks_candidate` |  |
+| `dispatch_interaction_update_mode_zero_through_five_adapter_candidate` |  |
+| `Room_FindModelIndex` |  |
+| `Shot_Fire` |  |
+| `Shot_Create` |  |
+| `Shot_CreateSilent` |  |
+| `Shot_Update` |  |
+| `Task_ShakeRoomPartByCounter` |  |
+| `Task_TurnRoomPartByCounter` |  |
+| `Task_MoveFourRoomParts` |  |
+| `Task_MoveFourRoomPartsWithGridBit` |  |
+| `Task_RunCodeEntry` |  |
+| `CodeEntry_RedrawLine` |  |
+| `update_item_text_task` |  |
+| `Char_CopyMotionTrackBones` |  |
+| `Char_NoteMotionSource` |  |
+| `Char_UnpackMotionRef` |  |
+| `Char_GetMotionRef` |  |
+| `Char_GetMotionSet` |  |
+| `Char_GetMotionEndFrame` |  |
+| `Char_GetMotionLoopFrame` |  |
+| `Char_MapFrameToMotion` |  |
+| `Char_StartMotion` | Starts motion id on a character from animation frame `a`, blending into it over `b` frames |
+| `Char_StartMotionRef` |  |
+| `Char_TakeStepMove` |  |
+| `Char_ClearRequestsAndPushWalls` |  |
+| `CharRequest_ClearQueue` |  |
+| `Effect_Spawn54AtOffset` |  |
+| `Enemy_SpawnEffect80OnBody` |  |
+| `test_actor_below_surface_type81_query` |  |
 
 Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 
@@ -1277,6 +1454,32 @@ Drafts that do not match the game yet: `apply_ordered_action_two_control_resourc
 
 Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_WatchRoomCounterWithBurstsB`.
 
+### [place_actor_from_scene_record_port_f2.c](place_actor_from_scene_record_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `PoseAt` | Returns a pointer to the pose stored in slot slot of a pose table |
+| `Job_FollowRoomCounterWithTwoTasks` |  |
+| `Job_DropRoomModelByChance` |  |
+| `Char_StartAction7ByDoorId` |  |
+| `Zombie_StartAction3IfFlagZero` |  |
+| `GiantSpider_AlignAndMove` |  |
+| `GiantSpider_StartAction1Step8` |  |
+| `Actor_PlaceFromScenarioRecord` |  |
+| `Actor_PlaceAtSwitch` | As Actor_PlaceFromScenarioRecord, for a switch: a player takes its stand and motion by the kind of the zone; NPCs and enemies are put on the spot of a zone of ... |
+| `Task_SlideRoomModelAlongX` |  |
+| `Task_SlideRoomModelAlongY` |  |
+| `Zone_StartKind1ForPlayer` |  |
+| `Job_SpawnEffectTripleList` |  |
+| `CodeEntry_DigitsMatch` |  |
+| `CodeEntry_WriteGlyphs` |  |
+| `Job_PlaySoundWhenFlagSet` |  |
+| `Job_WalkPlayerOutOfRoom` |  |
+
+Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_WatchRoomCounterWithBurstsB`, `Job_MoveRoomLift`.
+
 ### [room_model_lift.c](room_model_lift.c)
 
 ### [room_puzzle_jobs_f1.c](room_puzzle_jobs_f1.c)
@@ -1302,6 +1505,19 @@ Drafts that do not match the game yet: `Job_RunDialPuzzle`.
 | Function | What it does |
 |---|---|
 | `Shot_StepDropBelowFloor` | Launches a shot's pose effect by its owner's action, steps its velocity, and frees it once it drops below floor |
+
+### [shots_lights_and_parts_f2.c](shots_lights_and_parts_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Shot_CreateAt` | Makes a shot of the given kind (0 to 12) for its owner at a place, facing as the matrix does, and plays its sound |
+| `Light_StepTwoFrameFlash` | A flash: for two frames the task's lights get a D_0023B790 and a reach from the table, then both are freed and the task ends |
+| `Effect_StepFallAndFade` | A piece that flies off, falls and spins; after 20 frames it fades out over 10 |
+| `RoomPart_TurnQuarter` | Turns a part of the room a quarter about the upright axis, one way or the other |
+| `Timer_DrawGlyph` | Draws a glyph of the timer at one of its places in the given colour |
+| `Timer_DrawWhiteGlyph` | Draws one of the white glyphs at one of their places |
 
 ### [task_pool_room_sound_and_camera_control.c](task_pool_room_sound_and_camera_control.c)
 

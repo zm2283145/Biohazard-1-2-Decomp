@@ -16,7 +16,8 @@
 
 /* One frame of a notice dialogue over the title picture: after 10 frames it waits for the player to accept it
    (is_confirm_pressed) or to cancel it. Returns 0 while it runs, 1 once accepted and -1 once cancelled.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 TitleNotice_Run(void) {
     s32 r = 0;
 
@@ -74,7 +75,8 @@ s32 TitleNotice_Run(void) {
    memory card; when it is there, asks whether to load it and loads it (NetFile_Load), else asks whether to make one
    (NetFile_Create); a cancelled or failed card job asks again. Returns 1 once the settings are in, -1 when the player
    gave up, 0 while it runs. Monster Hunter's ms_network_net_file has the same steps.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 NetFile_RunScreen(void) {
     s8 *file;
     s32 result;
@@ -416,7 +418,8 @@ s32 NetFile_RunScreen(void) {
 /* One frame of the connection error message: after 20 frames it puts up the dialogue box and shows the message for the
    error code in gConnErrorKind (-2, -3, -5 and -81 to -86 each have their own). It closes after 600 frames, or when the
    player accepts it once 120 frames have passed; returns 1 when it has closed.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 ConnError_Show(void) {
     s32 r = 0;
 

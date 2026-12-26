@@ -1,5 +1,5 @@
 {
-  "inputs": "5327a70c83e9e8b3aa6e2c93fe60e7e2106fc546deb13b879cbdb78b4dc80c1b",
+  "inputs": "74bd3d1620936b0931ce2cdb2d5d85e7b8a8466fc6d7bd1aa518c6d1a8fb98b6",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "d53d4023f096da0e63bf619ba17e8bfec716a818e8464a83e6895d85b90b2d76",
-    "objects": "8855306fce4d7d8eae58a964a8713a681c71f0e22f2579a2564291112e86921d",
+    "audit": "216bf42e2819580ba6511fe29862dce155aa0c07cfef784ca9d5b109194a25e4",
+    "objects": "e381f86bed287ded9d0ca9af286da47f0a78adea2571c3c840035ca8e94e59a1",
     "functions": "d7e1e6bddbbf97f58887370977c08c885ceb8576bc8ccf3f963c70fe31adc5d0",
-    "report": "bc6096a6421fe903961ddd0515e9525fcee95edfbc1cf7de0bd67fa622b151b3",
+    "report": "3a56303a6e5ddc561b25045a868ed65192a66f66a603bb8dba2d1767498cc48e",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -876,10 +876,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "9e3f51431ff4995867273780851578a4d3255a04600857f3595f3e2a837ddb06",
-    "objects": "27d601089ce582e0a2f5c2318f65d0d1565fc9948cb72d8551fa890c6d40d896",
+    "audit": "cd95de3d81e938cb935150c88322e82acef5d5d14ddae6a05735e905874e33b8",
+    "objects": "cc46a1a807dbc40f9111eb37ad3591c439235a3e4b5b218f38cd3ca984ce0c68",
     "functions": "4e4defe7c23313d33463103ddb000dd892d6e418c07da2a16e64d9bbf0d55b66",
-    "report": "ea2996b10f21c17b3227723899ed13f8cc7f46d6fc8826b3c44f8a7012ceef35",
+    "report": "4a93f36f839536c6f685cf9676cf9f7e096822501a2c3f3e8909ef35bca73fa7",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1737,11 +1737,16 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "89a1c65bb366c569a45fe947609d12bb8ecf705c443a340e22d9010a701cf0ba",
-    "objects": "12b2faf08c21c10f9017c78e5d96843b46083ec4715e54d9a9698471d804c8d1",
+    "audit": "ea31705fbd7e0a786bd470026e1b0333d887dd99db59ba2910e8f70227c23332",
+    "objects": "b333b3e8d16e97a643607da8b8c8d47c520073f19257aae0985e14770bd76cba",
     "functions": "7d421298680a541917557f3ed6fb4aa644b58905205a0dfbcae0ff02b80eb6e3",
-    "report": "acfd9126e366d3aff9399d2e1015eaf74e4019ae1b0ed9a5c820e9702a700046",
+    "report": "86465b89bb2dcca397b808b974ed885443d6c99ee2add11e9afd3f952b222009",
     "tables": [
+      {
+        "name": "Actor_PlaceAtSwitch",
+        "address": 7995776,
+        "size": 32
+      },
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
         "address": 7995808,
@@ -1828,9 +1833,29 @@
         "size": 32
       },
       {
+        "name": "Item_LogPlaceUse",
+        "address": 7997392,
+        "size": 32
+      },
+      {
+        "name": "Enemy16_StepTurnRound",
+        "address": 7997440,
+        "size": 24
+      },
+      {
+        "name": "Enemy16_StepBiteHeldTarget",
+        "address": 7997472,
+        "size": 28
+      },
+      {
         "name": "Enemy16_CheckSavedPose",
         "address": 7997504,
         "size": 28
+      },
+      {
+        "name": "Job_RunClimb",
+        "address": 7997536,
+        "size": 40
       },
       {
         "name": "Npc_StepWay",
@@ -1858,6 +1883,11 @@
         "size": 40
       },
       {
+        "name": "Char_RunDeathAction",
+        "address": 7998544,
+        "size": 48
+      },
+      {
         "name": "Char_NoteMotionSource",
         "address": 7998656,
         "size": 60
@@ -1866,6 +1896,16 @@
         "name": "Char_GetMotionSet",
         "address": 7998720,
         "size": 60
+      },
+      {
+        "name": "Crow_AttackStep0",
+        "address": 7999296,
+        "size": 24
+      },
+      {
+        "name": "Crow_AttackStep1",
+        "address": 7999328,
+        "size": 24
       },
       {
         "name": "func_005B7E40",
@@ -1881,6 +1921,11 @@
         "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
         "address": 7999776,
         "size": 48
+      },
+      {
+        "name": "sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate",
+        "address": 7999824,
+        "size": 24
       },
       {
         "name": "move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate",
@@ -1998,6 +2043,16 @@
         "size": 32
       },
       {
+        "name": "Enemy32_StepWindUpAttack",
+        "address": 8001776,
+        "size": 24
+      },
+      {
+        "name": "Enemy32_StepAppearAtSpot",
+        "address": 8001808,
+        "size": 28
+      },
+      {
         "name": "Enemy32_CheckSavedPose",
         "address": 8001840,
         "size": 72
@@ -2006,6 +2061,16 @@
         "name": "Dog_CheckSavedPose",
         "address": 8002000,
         "size": 32
+      },
+      {
+        "name": "Enemy45_PlayMotionEvents",
+        "address": 8002064,
+        "size": 64
+      },
+      {
+        "name": "Enemy41_StepComeThroughDoorB",
+        "address": 8002128,
+        "size": 28
       },
       {
         "name": "Type30_LeapAtTarget",
@@ -2038,14 +2103,39 @@
         "size": 24
       },
       {
+        "name": "Licker_SetStepTimers",
+        "address": 8002688,
+        "size": 44
+      },
+      {
         "name": "Licker_CheckSavedPose",
         "address": 8002736,
+        "size": 44
+      },
+      {
+        "name": "Npc_FindWantedTarget",
+        "address": 8002848,
         "size": 44
       },
       {
         "name": "Char_SteerPair",
         "address": 8002896,
         "size": 44
+      },
+      {
+        "name": "Char_CheckShoulderedStep",
+        "address": 8002944,
+        "size": 36
+      },
+      {
+        "name": "Char_CheckPushAnswer",
+        "address": 8003136,
+        "size": 28
+      },
+      {
+        "name": "Char_CheckPushWhilePushing",
+        "address": 8003360,
+        "size": 28
       },
       {
         "name": "align_state64_play_two_descriptors_turn",
@@ -2063,9 +2153,19 @@
         "size": 24
       },
       {
+        "name": "func_0060E340",
+        "address": 8004176,
+        "size": 24
+      },
+      {
         "name": "Scissortail_GrabTarget",
         "address": 8004848,
         "size": 48
+      },
+      {
+        "name": "Scissortail_SetStepTimersF2",
+        "address": 8004896,
+        "size": 36
       },
       {
         "name": "func_00630ED0",
@@ -2080,6 +2180,11 @@
       {
         "name": "request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate",
         "address": 8005264,
+        "size": 24
+      },
+      {
+        "name": "Char_TakeIfNearer",
+        "address": 8005296,
         "size": 24
       },
       {
@@ -2133,9 +2238,24 @@
         "size": 36
       },
       {
+        "name": "Char_StepRowOfBlows",
+        "address": 8005872,
+        "size": 88
+      },
+      {
+        "name": "Enemy18_SetStepTimer",
+        "address": 8006208,
+        "size": 40
+      },
+      {
         "name": "func_0065B580",
         "address": 8006256,
         "size": 56
+      },
+      {
+        "name": "Net_RecvRoomMessage",
+        "address": 8006432,
+        "size": 40
       },
       {
         "name": "serialize_actor_state_message_candidate",
@@ -2166,6 +2286,16 @@
         "name": "script_op_condition_counter_four_unsigned_compare",
         "address": 8007056,
         "size": 24
+      },
+      {
+        "name": "func_0067D020",
+        "address": 8007184,
+        "size": 28
+      },
+      {
+        "name": "Zombie_LieThenGetUp",
+        "address": 8007216,
+        "size": 28
       },
       {
         "name": "Zombie_WaitForRelease",
@@ -2200,6 +2330,11 @@
       {
         "name": "Zombie_DoorRecheck",
         "address": 8007440,
+        "size": 28
+      },
+      {
+        "name": "Zombie_ChooseStepByDoorStatus",
+        "address": 8007472,
         "size": 28
       },
       {
@@ -2238,6 +2373,11 @@
         "size": 24
       },
       {
+        "name": "GiantBee_DieInAir",
+        "address": 8008352,
+        "size": 24
+      },
+      {
         "name": "GiantSpider_TurnOntoSurface",
         "address": 8008448,
         "size": 28
@@ -2260,6 +2400,11 @@
       {
         "name": "append_sprite_blend_state",
         "address": 8013152,
+        "size": 24
+      },
+      {
+        "name": "Menu_GetOpenPageNumber",
+        "address": 8013344,
         "size": 24
       },
       {
@@ -2288,9 +2433,64 @@
         "size": 32
       },
       {
+        "name": "Job_AskThenTryToOpen",
+        "address": 8014176,
+        "size": 28
+      },
+      {
+        "name": "Job_RunLetterLock",
+        "address": 8014208,
+        "size": 24
+      },
+      {
+        "name": "Job_ShowModelsTurnAndMove",
+        "address": 8014240,
+        "size": 28
+      },
+      {
         "name": "Job_RunCountdownPuzzle",
         "address": 8014272,
         "size": 36
+      },
+      {
+        "name": "Job_RaiseModelAsEventRuns",
+        "address": 8014320,
+        "size": 24
+      },
+      {
+        "name": "Job_AskThenShowTwoCameras",
+        "address": 8014416,
+        "size": 24
+      },
+      {
+        "name": "func_006FA250",
+        "address": 8014448,
+        "size": 24
+      },
+      {
+        "name": "Job_AskToUseItemHere",
+        "address": 8014480,
+        "size": 24
+      },
+      {
+        "name": "Job_OfferOneOfFourItems",
+        "address": 8014512,
+        "size": 24
+      },
+      {
+        "name": "Job_EndPlayerByScript",
+        "address": 8014544,
+        "size": 32
+      },
+      {
+        "name": "Job_CheckGuideStep",
+        "address": 8014576,
+        "size": 44
+      },
+      {
+        "name": "Enemy44_StepHoldTarget",
+        "address": 8014720,
+        "size": 24
       },
       {
         "name": "func_007100D0",
@@ -2303,9 +2503,29 @@
         "size": 128
       },
       {
+        "name": "func_006F4D40",
+        "address": 8015008,
+        "size": 24
+      },
+      {
+        "name": "func_006F5500",
+        "address": 8015040,
+        "size": 24
+      },
+      {
+        "name": "Enemy_ApplyMessage",
+        "address": 8015104,
+        "size": 364
+      },
+      {
         "name": "func_00703560",
         "address": 8015472,
         "size": 32
+      },
+      {
+        "name": "Npc_RunRoomStep",
+        "address": 8015568,
+        "size": 52
       }
     ]
   }

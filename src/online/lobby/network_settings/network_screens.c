@@ -49,7 +49,8 @@ void Ncm_spr_MENU_SET(s8 a, s8 b);
 void *memset(void *, int, int);
 
 /* Once the network screens are set up, stops drawing all their parts and returns 1; returns 2 before that.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 close_net_screens_when_ready(void) {
     if (!(gNetReadyFlag[0] & 1)) {
         return 2;
@@ -63,7 +64,8 @@ s32 close_net_screens_when_ready(void) {
 }
 
 /* 1 once the screens are ready, 2 before that.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Net_ReadyFlagGet(void) {
     return (gNetReadyFlag[0] & 1) == 0 ? 2 : 1;
 }
@@ -74,7 +76,8 @@ s32 Net_ReadyFlagGet(void) {
    (LoadedDeviceType), which shows a message and stays in the menu. The fourth edits the name kept in the settings work
    (D_0023B618) with the soft keyboard and offers to save it to the memory card. Returns the chosen item plus one, -1
    on cancel, 0 while the menu is open.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 NetMenu_ChooseConnection(void) {
     u8 *settings = CNFile;
     s32 r = 0;
@@ -465,7 +468,8 @@ s32 NetMenu_ChooseConnection(void) {
 /* The network screens' three-item menu: the cursor skips the items that are closed (the second until the network has
    been brought up once, the third until an account login is saved). Returns the chosen item plus one, -1 on cancel,
    0 while the menu is open.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 NetMenu_Run(void) {
     u8 *settings = CNFile;
     s32 r = 0;
@@ -587,7 +591,8 @@ s32 NetMenu_Run(void) {
    settings and saves them (putting them back if the save fails), then shows the done message for up to 90 frames.
    Returns 1 once erased, -1 on no, cancel or a failed save, 0 while working. File 2 has one more step (0x14), the
    done message again, that nothing here leads to.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 NetMenu_EraseLogin(void) {
     u8 *settings = CNFile;
     s32 r = 0;
@@ -722,7 +727,8 @@ s32 NetMenu_EraseLogin(void) {
 /* The join screen's yes or no question: opens the dialog once the screens are ready, with the cursor on no, moves it
    with up and down, and fades the screen out on yes. Returns 1 for yes, -1 for no or cancel, 0 while the dialog is
    open.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 run_join_yes_no(void) {
     s32 r = 0;
     s32 pad;
@@ -820,7 +826,8 @@ s32 run_join_yes_no(void) {
 
 /* Brings up the network before its screens. The first time, it runs the DNAS disc check with its screen and fades;
    once the network has been up, it skips the check. Returns 1 when done.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 run_network_start_steps(void) {
     u8 *settings = CNFile;
     s32 done = 0;
@@ -886,7 +893,8 @@ s32 run_network_start_steps(void) {
 }
 
 /* Clears two steps of the network screens and marks the screens as ready.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void ms_net_patch_set_init(void) {
     D_0068C749[0] = 0;
     D_0068C74A[0] = 0;
@@ -1322,7 +1330,8 @@ s32 ms_net_patch_set(void) {
    program's functions and applies it, saves the new record to the memory card, and shows each failure's message
    until a button or its time ends. Returns what its last steps leave in the result: 0 while it runs. The step, the
    sub-step and the DNAS step are the work's unk158[1], [2] and [3].
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH1 ms_net_patch_set (mh1-xbox, MIT), by its place after ms_net_patch_set_init and the same steps
 s32 ms_net_patch_set(void) {
     s32 r;
@@ -1982,26 +1991,30 @@ s32 ms_net_patch_set(void) {
 #endif
 
 /* Always 1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 is_fade_step_done(s32 unused) {
     return 1;
 }
 
 /* Plays the sound of a moved cursor.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void play_cursor_sound(void) {
     request_bank12_sound_by_event(0);
 }
 
 /* Plays the sound of confirm.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void play_confirm_sound(void) {
     request_bank12_sound_by_event(1);
 }
 
 /* read_pad_presses: read controller presses.
    Every button pressed this frame, with the repeats of held ones.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_pad_presses(void) {
     return gMenuPad.pressed | gMenuPad.repeat;
 }
@@ -2009,7 +2022,8 @@ s32 read_pad_presses(void) {
 /* LoginPad_Held: login controller, held.
    The buttons pressed this frame on controller 1 (both of its pressed words), or 0 for another controller. The name
    is Monster Hunter 2's and says held, but the words read are the pressed ones.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 u32 LoginPad_Held(s8 pad) {
     if (pad != 0) {
         return 0;
@@ -2019,7 +2033,8 @@ u32 LoginPad_Held(s8 pad) {
 
 /* net_shot_ok_ck: check net shot ok.
    Whether confirm (circle) was pressed this frame; plays the confirm sound when it was.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 net_shot_ok_ck(s32 unused) {
     if (gPadInputPorts->pressed & 0x20) {
         play_confirm_sound();
@@ -2029,7 +2044,8 @@ s32 net_shot_ok_ck(s32 unused) {
 }
 
 /* Whether cancel (cross) was pressed this frame; plays the cancel sound when it was.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 net_shot_ng_ck(s32 unused) {
     if (gPadInputPorts->pressed & 0x10) {
         Lobby_PlayCancelSound();
@@ -2039,19 +2055,22 @@ s32 net_shot_ng_ck(s32 unused) {
 }
 
 /* Whether confirm was pressed, with its sound.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 is_confirm_pressed(void) {
     return net_shot_ok_ck(0);
 }
 
 /* Whether cancel was pressed, with its sound.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 is_cancel_pressed(void) {
     return net_shot_ng_ck(0);
 }
 
 /* The cursor after the directions in pad: 1 moves it up and 2 down, from 0 to max.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 static s32 cursor_index_step(u16 pad, s32 cur, s32 max) {
     if ((pad & 1) && cur != 0) {
         return cur - 1;
@@ -2064,7 +2083,8 @@ static s32 cursor_index_step(u16 pad, s32 cur, s32 max) {
 
 /* Moves the cursor of a yes or no list with up and down. Returns 1 when the first entry was confirmed, -1 when the
    second was confirmed or cancel was pressed, and 0 otherwise.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 net_yesno_operation_move(void) {
     u16 pad = read_pad_presses();
     s32 old = gNetCommonYesNo[0];
@@ -2081,26 +2101,30 @@ s32 net_yesno_operation_move(void) {
 }
 
 /* Empty.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Net_work_move(void) {
 }
 
 /* The network screens' draw step for one frame.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Net_trans_set(void) {
     draw_net_screens();
 }
 
 /* Whether the full-screen fade is still going on.
    match: int here, as run_join_yes_no takes the result unextended; is_fade_idle's file declares it s8
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 int Net_fade_check(void) {
     gNetFadeRunning = FullFade_IsRunning();
     return (s8) gNetFadeRunning;
 }
 
 /* Clears the fade state and the full-screen fade (clear_fullscreen_fade clears gFullscreenFade).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Net_fade_kill(void) {
     gNetFadeRunning = 0;
     clear_fullscreen_fade();
@@ -2108,7 +2132,8 @@ void Net_fade_kill(void) {
 
 /* Starts a full-screen fade of one of two colours, picked by id: `in` 1 fades towards the colour and 0 away from it,
    over half of `frames`.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Net_fade_execute(s16 id, s32 frames, s16 in) {
     s32 color = D_0023B620[id];
     s32 half = frames / 2;
@@ -2118,7 +2143,8 @@ s32 Net_fade_execute(s16 id, s32 frames, s16 in) {
 }
 
 /* Goes back to the front end: releases the scene, loads font 6 and starts the text list, then go_to_front_end.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Net_ReturnToFrontEnd(void) {
     release_scene_subsystems();
     load_font_and_start_text_list(6);
@@ -2126,59 +2152,69 @@ void Net_ReturnToFrontEnd(void) {
 }
 
 /* Draws no part of the network screens any more.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Net_all_reset(void) {
     Ncm_spr_kill_all();
 }
 
 /* Clears everything the network screens draw with (Net_all_reset).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void reset_net_screens(s32 unused) {
     Net_all_reset();
 }
 
 /* Empty.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Net_work_init_all(void) {
 }
 
 /* Empty.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Net_setBGcolor(void) {
 }
 
 /* Sets the memory card work up, with 1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Net_McWorkInit(void) {
     McActInit(1);
 }
 
 /* Empty.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void func_0058D760(void) {
 }
 
 /* Empty.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Net_demo_camera_set(void) {
 }
 
 /* Draws nothing more.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x0026C3E0
 void Ncm_spr_kill_all(void) {
     net_common_w.parts = 0;
 }
 
 /* Draws nothing but the background.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x0026C3F0
 void Ncm_spr_kill_all_ex_BG(void) {
     net_common_w.parts = 1;
 }
 
 /* Stops drawing the parts in flag. The windows 0x200 and 0x200000 each have a part for closing, which this starts.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Ncm_spr_kill(u32 flag) {
     gNetCommonFlags[0] &= ~flag;
     if (flag == 0x200) {
@@ -2193,26 +2229,30 @@ void Ncm_spr_kill(u32 flag) {
 }
 
 /* Stops drawing the parts in mask.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x0026C490
 void Ncm_spr_kill2(s32 mask) {
     net_common_w.parts &= ~mask;
 }
 
 /* Empty.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Ncm_spr_BG_set(void) {
 }
 
 /* Draws the title.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x0026C4D0
 void Ncm_spr_TITLE_set(void) {
     net_common_w.parts |= 2;
 }
 
 /* Draws the large dialog.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x0026C4F0
 void Ncm_spr_set_diarog_b(void) {
     net_common_w.dialogSize = 0;
@@ -2220,7 +2260,8 @@ void Ncm_spr_set_diarog_b(void) {
 }
 
 /* Draws the middle dialog.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x0026C510
 void Ncm_spr_set_diarog_m(void) {
     net_common_w.parts |= 0x400;
@@ -2228,7 +2269,8 @@ void Ncm_spr_set_diarog_m(void) {
 }
 
 /* Draws the small dialog.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x0026C540
 void Ncm_spr_set_diarog_s(void) {
     net_common_w.parts |= 0x400;
@@ -2236,7 +2278,8 @@ void Ncm_spr_set_diarog_s(void) {
 }
 
 /* Draws the messages.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x0026C570
 void Ncm_spr_MESS_SET(void) {
     net_common_w.parts |= 4;
@@ -2244,7 +2287,8 @@ void Ncm_spr_MESS_SET(void) {
 
 /* Opens the first menu's window from the start of its opening animation; a and b are kept for the draw step, and
    what they set in the window is not worked out.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Ncm_spr_MENU_SET(s8 a, s8 b) {
     D_0068C624[0] = b;
     D_0068C625[0] = a;
@@ -2256,7 +2300,8 @@ void Ncm_spr_MENU_SET(s8 a, s8 b) {
 }
 
 /* Draws part 0x200, the first window, from the start of its opening.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void open_first_window(void) {
     gNetCommonBlink[0] = 0;
     gNetCommonCursorFrame[0] = 0;
@@ -2265,7 +2310,8 @@ void open_first_window(void) {
 
 /* Opens the second menu's window from the start of its opening animation, keeping a and b for the draw step as
    Ncm_spr_MENU_SET does for the first menu.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Ncm_spr_D_MENU_set(s8 a, s8 b) {
     D_0068C626[0] = b;
     D_0068C627[0] = a;
@@ -2277,7 +2323,8 @@ void Ncm_spr_D_MENU_set(s8 a, s8 b) {
 }
 
 /* Draws the connecting window from its start.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x0026C640
 void Ncm_spr_CON_AN_set(s32 unused) {
     net_common_w.unk38[0] = 0;
@@ -2290,13 +2337,15 @@ void Ncm_spr_CON_AN_set(s32 unused) {
 }
 
 /* Shows the progress bar.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Ncm_spr_PRG_BAR_set(void) {
     gNetCommonFlags[0] |= 0x2000;
 }
 
 /* Shows the DNAS disc check's screen, with its animations restarted.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Ncm_spr_DNAS_set(void) {
     D_0068C628[0] = 0;
     D_0068C629[0] = 0;
@@ -2310,26 +2359,30 @@ void Ncm_spr_DNAS_set(void) {
 }
 
 /* Shows the DNAS disc check's error.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Ncm_spr_DNAS_ERR_set(void) {
     gNetCommonFlags[0] |= 0x04000000;
 }
 
 /* Shows the screen's save-game part (Capcom spells it SVAE).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Ncm_spr_SVAE_GAME_set(void) {
     gNetCommonFlags[0] |= 0x10000;
 }
 
 /* Sets a part bit (0x20) that the draw routine never tests, so it shows nothing.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void set_unused_net_part(void) {
     gNetCommonFlags[0] |= 0x20;
 }
 
 /* Has message id drawn this frame, as kind 0: 0x1F and 0x29 to 0x38 go to the first list, the others up to 0x98
    (File 2: 0x99) to the second.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Ncm_mssage_disp_req(u8 id) {
     switch (id) {
     case 0:
@@ -2380,7 +2433,8 @@ void Ncm_mssage_disp_req(u8 id) {
 }
 
 /* Has error message id, 1 to 13, drawn this frame: kind 3 in the second list.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Ncm_err_mssage_disp_req(u8 id) {
     switch (id) {
     case 0:
@@ -2413,7 +2467,8 @@ void Ncm_err_mssage_disp_req(u8 id) {
 
 /* Ncm_menu_disp_req: layer shared by the network screens, menu draw request.
    Has item id drawn this frame as kind 1: 0 to 2 go to the first list, 3 to 12 to the second.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Ncm_menu_disp_req(u8 id) {
     switch (id) {
     case 0:
@@ -2454,7 +2509,8 @@ void Ncm_menu_disp_req(u8 id) {
 
 /* Queues menu item id to be drawn this frame as kind 2: items 3, 4 and 6 go in the first list, the others up to 11
    in the second. What kind 2 looks like is not worked out.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void queue_net_item_kind2(u8 id) {
     switch (id) {
     case 0:
@@ -2485,35 +2541,41 @@ void queue_net_item_kind2(u8 id) {
 }
 
 /* Always 0.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 func_0058E1D0(void) {
     return 0;
 }
 
 /* Always 1.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 func_0058E1E0(void) {
     return 1;
 }
 
 /* Empty.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void func_0058E1F0(void) {
 }
 
 /* Empty.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void func_0058E200(s32 x, s32 y, char *text, s32 size, s32 mode) {
 }
 
 /* Clears the load buffer's copy of the saved network settings, 7148 bytes.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void clear_settings_load_buffer(void) {
     memset((void *)(gOptionsWorkMemory[0] + 0x40000), 0, NET_SAVE_SIZE);
 }
 
 /* Ends the screens' fade at once: the test it asks, is_fade_step_done, always says the fade is done.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void end_net_fade(void) {
     if (gNetFadeRunning != 0) {
         if (gNetFadeRunning == 1) {
@@ -2532,7 +2594,8 @@ void end_net_fade(void) {
 #pragma optimization_level 4
 /* Draws the network screens for one frame: steps the blink and cursor frames, then each screen part whose bit is set,
    in layers, with the messages queued this frame in between (Monster Hunter's net_connect_draw).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void draw_net_screens(void) {
     s32 i;
 
@@ -2667,7 +2730,8 @@ void draw_net_screens(void) {
 
 /* Makes picture i of the network screens the texture drawn with; returns 0 when it is not loaded. File 2 keeps the
    pictures in the settings screens' work.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 use_net_picture(s32 i) {
     s32 tex;
 
@@ -2696,7 +2760,8 @@ s32 use_net_picture(s32 i) {
 /* match: the game's code needs the compiler's optimization level 4 for this function */
 /* likely: the cursor's "no row" mark is -0x8000 but the tests compare with 0x8000, which a 16-bit value never
    equals, so the cursor is drawn (far off the screen) when no row is chosen
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: mh1-xbox src/main/net/f_disp.c disp_spr_sub (MIT): the same function with Monster Hunter's rows and pictures
 void disp_spr_sub(s32 part) {
     s16 buf[90];

@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **dog**
 
-**This folder:** Cerberus, the zombie dog (type 2).
+**This folder:** Cerberus, the zombie dog (enemy type 2): how it runs at a player, leaps, bites and bounces off.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
@@ -112,6 +112,32 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Dog_ChangeMotion` | File 2's version of the function that starts a motion |
 
+### [dog_chase_and_lunge_f2.c](dog_chase_and_lunge_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Identity_F32` | Its value as it is: the original adds two of the three sums in the other order |
+| `Dog_ChaseStepF2` | Runs after its target; its time being up, the target close ahead or too far away, it chooses what to do next |
+| `Dog_StepTurnRound` | Turns round to its target in one motion (frames 6 to 30), then goes on with an action it had chosen: a move, or from step 10 an attack |
+| `Dog_StepTurnAndLunge` | Turns to its target, lunges at it, and holds it when it catches it |
+| `Dog_ChooseNextAction` | Chooses the next step: without a target that interests it, an idle one; after an attack at close range a short move; else by distance, with a turn put before ... |
+| `Dog_MoveByMotionStep` | Moves the dog by its motion's step, turned by its heading and scaled by its size; while it leaps it keeps to the height of the floor |
+| `Dog_BiteHeldTarget` | Holds on to a target that lies on the floor and bites it four times, until it is kicked off or the target gets free |
+| `Dog_RoamStepF2` | Walks along its route until its time is up, then picks another idle step; a target it notices makes it choose what to do |
+| `Dog_StepRunToTarget` | Runs at its target; when it has run past it, it turns to it and runs on |
+
+### [dog_choose_and_return_f2.c](dog_choose_and_return_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EnemySet_SetStepAndTell` | Sets how the enemy's set stands, here and for the others |
+| `Dog_ChooseAction` | Chooses its next action by how far its target is and how it stands to it: a bite, a leap, a run, or a walk round one who is out of the game |
+| `Dog_DropInStepF2` | Comes back with full health: jumps in, falls to the floor and goes on with its step 4 |
+
 ### [dog_fade_away_f2.c](dog_fade_away_f2.c)
 
 **File 2 only.**
@@ -119,6 +145,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Dog_FadeAwayStepF2` | File 2's version of Dog_FadeAwayStep: step 0 clears its health and starts a 60-tick timer; step 1 fades its colour and opacity as the timer runs down, then ... |
+
+### [dog_fall_from_wall_f2.c](dog_fall_from_wall_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Dog_RunAttackActionF2` | Action 2: at its start the dog is shown in full colour with its shadow, then the step runs |
+| `Dog_LeapAndFallStepF2` | Leaps; when it touches a character or something is in its way in the air it turns round and falls to the floor there, else it lands where the leap ends |
 
 ### [dog_get_up_f2.c](dog_get_up_f2.c)
 
@@ -160,6 +195,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Dog_StartTurnToTarget` | Starts to turn round to its target, with the motion for that side from frame 12, and keeps the angle |
 | `Dog_StartTurnToTargetSide` | Starts to turn toward the side its target is on, by a set angle a game frame |
 | `Dog_StartSetupMotion` | Starts the motion of a dog that has just been set up: lying down (from frame 102 of its lying motion) in action 4, else the motion in the action's fourth number |
+
+### [dog_slope_f2.c](dog_slope_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Dog_PitchToSlope` | Pitches the dog to the floor under its front, by the height there; level when the step is too high or too low |
 
 ### [dog_update_f1.c](dog_update_f1.c)
 

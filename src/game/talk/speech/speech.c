@@ -133,13 +133,17 @@ s32 request_actor_voice_stream(DrawObjFull *who, s32 a, s32 b);
 void deactivate_queued_messages_by_text(u8 *buf);
 void create_priority1_text_message_alpha(s32 x, s32 y, s32 timer, s32 size, u8 *text, u8 alpha);
 
+/* NOT USED BY FILE 2: its own is in game/talk/speech/talk_start_and_choose_f2.c. */
 /* Whether our player p asks for an ad-lib this frame (L2 or a right-stick direction), and
    which (the second set while R1 is held; online, not the 0x82 one).
-   Both games; File 2 waits while a file page or the map is open, and always asks once a button is pressed. */
+   Both games; File 2 waits while a file page or the map is open, and always asks once a button is pressed.
+   File 1 only. */
 #ifdef VERSION_F2
 s32 get_open_file_page(void);
 s32 func_006BBCB0(void);
 
+/* NOT USED BY FILE 2: its own is in game/talk/speech/talk_start_and_choose_f2.c.
+   File 1 only. */
 s32 Talk_CheckInput(DrawObjFull *p) {
     s32 r;
     u32 dir;
@@ -202,7 +206,7 @@ s32 Talk_CheckInput(DrawObjFull *p) {
 }
 #endif
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
+/* NOT USED BY FILE 2: its own is in game/talk/speech/talk_update_f2.c. */
 /* Each frame: our player (online: each) asks to talk or not (a computer partner by its unk1098),
    then the kind-3 entries, every character's talking, and the speeches.
    File 1 only. */
@@ -283,6 +287,7 @@ static inline s32 S32Val(s32 v) {
     return v;
 }
 
+/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Talk entry i of character who (8: the room's own, slot 4), from the room's speech data.
    (Static: its caller keeps a value in a register it does not touch.)
    File 1 only. */
@@ -384,6 +389,7 @@ void Talk_RunKind3(void) {
     }
 }
 
+/* NOT USED BY FILE 2: its own is in game/talk/speech/speech_port_f2.c. */
 /* Who p talks to: the nearest shown character or NPC in front of it (within a quarter turn
    each way) in its game, unless the last one (unkDC5) is still within 300.
    File 1 only. */
@@ -619,6 +625,7 @@ s32 Talk_ChooseSpeech(DrawObjFull *p) {
     return r;
 }
 
+/* NOT USED BY FILE 2: its own is in game/talk/speech/speech_port_f2.c. */
 /* p answers o when o's last talk was to p (or to everyone): with one of the kind-4 entries
    o's talk lists as its replies.
    File 1 only. */
@@ -755,6 +762,7 @@ s32 Talk_AnswerLast(DrawObjFull *p) {
     return 0;
 }
 
+/* NOT USED BY FILE 2: its own is in game/talk/speech/talk_start_and_choose_f2.c. */
 /* Each frame, character p's talking: its timers, and when it asks to talk (Talk_CheckInput),
    picks what to say: a reply, a call, or one of its entries.
    File 1 only. */
@@ -923,6 +931,7 @@ static inline void Talk_ApplyFlags(u8 *base, s32 kind) {
     }
 }
 
+/* NOT USED BY FILE 2: its own is in game/talk/speech/talk_start_and_choose_f2.c. */
 /* Starts p's chosen talk entry (0xDB4) as a speech: near enough our player (800, a room apart
    only within 200 in height), its text from the room's speech data (players' or NPCs' part),
    its colour and name; 1 unless the text starts with D_0070BF08's mark.
@@ -1082,7 +1091,7 @@ s32 check_code(u8 c) {
 /* Plays speech s on channel ch (0 ours, 1 the other's): fades in each line of its text, shows it
    letter by letter (some letters garbled when the speaker's unkDB8 is set), holds it, fades it out,
    and goes on to the next line.
-   Both games. */
+   File 1 only. */
 void Speech_Update(Speech *s, s32 ch) {
     u8 *p;
     DrawObjFull *who = s->who;

@@ -20,17 +20,20 @@
 
 
 /* Empty.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void BsRetValOnly(void) {
 }
 
 /* Empty.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Dialog_EmptyStep(void) {
 }
 
 /* Sends the browser to mode 1, step 0, with no object in use.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_ResetToModeOne(void) {
     gBrowserSub->activeObj = 0;
     gBrowserWork->refreshTimer = 0;
@@ -40,7 +43,8 @@ void Browser_ResetToModeOne(void) {
 }
 
 /* Sends the browser to the step that receives a page's source (mode 1, step 1).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void To_BodyMain_RcvSrc(void) {
     gBrowserState->histDir = 0;
     gBrowserState->page = 1;
@@ -61,7 +65,8 @@ void To_BodyMain_RcvSrc(void) {
 }
 
 /* Sends the browser to the step that shows the page (mode 1, step 5).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void To_BodyMain_ActDsp(void) {
     gBrowserState->page = PAGE_LOAD_DONE;
     gBrowserWork->dlgBoxKind = 1;
@@ -71,7 +76,8 @@ void To_BodyMain_ActDsp(void) {
 
 /* To_QuitMain_Init: web browser, go to step quit main set up.
    Sends the browser to its end (mode 2), with mode telling why.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void To_QuitMain_Init(u8 mode) {
     gBrowserState->page = mode;
     gBrowserState->mode = 2;
@@ -81,12 +87,14 @@ void To_QuitMain_Init(u8 mode) {
 }
 
 /* Empty.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void empty_network_screen_step(void) {
 }
 
 /* Leaves the network screens for overlay 5 (mode 0) or 4 (mode 1) once func_0058E1D0 is 0; returns 1 when done.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 Net_LoadOverlay(s32 mode) {
     s32 done = 0;
 

@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **neptune shark**
 
-**This folder:** Mutant shark Neptune (type 26).
+**This folder:** The mutant shark Neptune (enemy type 26): its shadow and the shapes a hit is tested against.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

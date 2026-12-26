@@ -45,14 +45,16 @@ void Page_SetMargins(u8 mode, s32 marginMode);
 void stockTitle(u8 *text);
 
 /* Starts a new page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072AC00
 void Html_NewPage(void) {
     Page_New();
 }
 
 /* <META>'s refresh: goes to url after secs seconds, counted in 30 frames each; 0 waits one second.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void stockMetaRefresh(s32 secs, char *url) {
     memset(gBrowserState->url, 0, sizeof(gBrowserState->url));
     strcpy(gBrowserState->url, url);
@@ -64,7 +66,8 @@ void stockMetaRefresh(s32 secs, char *url) {
 }
 
 /* The page's background colour; black on a page shown plain.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void stockBgColor(u32 color) {
     if (gBrowserState->plain != 0) {
         gBrowserState->bgColor = 0xFF000000;
@@ -74,7 +77,8 @@ void stockBgColor(u32 color) {
 }
 
 /* <BASE HREF>'s address: keeps it and has relative links read against it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005E10B0
 void stockBaseURL(char *url) {
     memset(gBrowserState->baseUrl, 0, sizeof(gBrowserState->baseUrl));
@@ -132,7 +136,8 @@ void stockBaseURL(char *url) {
  * A string that doesn't fit in the buffer leaves the object's strings
  * empty. Then the page's objects are chosen again (PageObj_Activate), and
  * the focus is dropped when its object lies below the view.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 void Draw_Cmd(u8 kind, u8 sub, u16 x, u16 y, u16 x2, u16 y2, u32 color, u8 size, u8 field,
               u8 maxlen, u8 *s1, u8 *s2, u8 *s3) {
     u8 buf[256];
@@ -485,7 +490,8 @@ void Draw_Cmd(u8 kind, u8 sub, u16 x, u16 y, u16 x2, u16 y2, u32 color, u8 size,
 
 /* The page's title, at the bottom left, cut to PAGE_TITLE_MAX characters
  * (its end replaced by " ...").
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0072AD50
 // src: MH1 0x005E1100
 void Draw_Title(u8 *text) {
@@ -501,7 +507,8 @@ void Draw_Title(u8 *text) {
 
 /* A run of text in the given colour and size (nothing for a lone space,
  * single- or double-byte).
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0072ADE0
 // src: MH1 0x005E1190
 void Draw_Text(u16 x, u16 y, s32 color, u8 size, u16 right, u16 bottom, u8 *text, u8 bold) {
@@ -513,7 +520,8 @@ void Draw_Text(u16 x, u16 y, s32 color, u8 size, u16 right, u16 bottom, u8 *text
 }
 
 /* A link: its text, and href, where it goes.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072AEE0
 // src: MH1 0x005E1290
 void Draw_LinkText(u16 x, u16 y, s32 color, u8 size, u16 right, u16 bottom, u8 *href, u8 *text, u8 bold) {
@@ -522,7 +530,8 @@ void Draw_LinkText(u16 x, u16 y, s32 color, u8 size, u16 right, u16 bottom, u8 *
 }
 
 /* A form's submit button, with its label.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072AFB0
 // src: MH1 0x005E1360
 void Draw_Submit(u16 x, u16 y, u16 right, u16 bottom, u8 *src) {
@@ -531,7 +540,8 @@ void Draw_Submit(u16 x, u16 y, u16 right, u16 bottom, u8 *src) {
 }
 
 /* A form's reset button, with its label.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072B050
 // src: MH1 0x005E1400
 void Draw_Reset(u16 x, u16 y, u16 right, u16 bottom, u8 *src) {
@@ -541,7 +551,8 @@ void Draw_Reset(u16 x, u16 y, u16 right, u16 bottom, u8 *src) {
 
 /* A form's image button (name, image src, alt text); nothing for an
  * empty box or a hidden page.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0072B0F0
 void Draw_InputImage(u16 x, u16 y, u16 right, u16 bottom, u8 *name, u8 *src, u8 *alt) {
     if (right - x <= 0 || bottom - y <= 0) {
@@ -554,7 +565,8 @@ void Draw_InputImage(u16 x, u16 y, u16 right, u16 bottom, u8 *name, u8 *src, u8 
 }
 
 /* A page button, with its label.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072B1E0
 // src: MH1 0x005E1590
 void Draw_PageButton(u16 x, u16 y, u16 right, u16 bottom, u8 *label) {
@@ -567,6 +579,7 @@ void Draw_PageButton(u16 x, u16 y, u16 right, u16 bottom, u8 *label) {
  * also marks the login fields (1 to 3: at most 16 characters); a value
  * longer than maxlen is dropped, and maxlen is at most 255.
  * File 1 JP/US + File 2 only.
+ * Both games.
  */
 // src: MH2 0x0072B280
 // src: MH1 0x005E1630
@@ -585,7 +598,8 @@ void Draw_TextInput(u16 x, u16 y, u16 right, u16 bottom, u8 *name, u8 *value, u1
 }
 
 /* A password box, as the text box above.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072B3B0
 // src: MH1 0x005E1760
 void Draw_PasswordInput(u16 x, u16 y, u16 right, u16 bottom, u8 *name, u8 *value, u16 maxlen, u8 key) {
@@ -603,7 +617,8 @@ void Draw_PasswordInput(u16 x, u16 y, u16 right, u16 bottom, u8 *name, u8 *value
 }
 
 /* A drop-down list's start (its name).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072B4E0
 // src: MH1 0x005E1890
 void Draw_SelectBegin(u8 *action) {
@@ -612,7 +627,8 @@ void Draw_SelectBegin(u8 *action) {
 }
 
 /* One option of the list: its text, its value and whether it is selected.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072B540
 // src: MH1 0x005E18F0
 void Draw_Option(u8 *name, char *value, u8 selected) {
@@ -621,7 +637,8 @@ void Draw_Option(u8 *name, char *value, u8 selected) {
 }
 
 /* The list's end: its box on the page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072B5A0
 // src: MH1 0x005E1950
 void Draw_SelectEnd(u16 x, u16 y, u16 right, u16 bottom) {
@@ -631,7 +648,8 @@ void Draw_SelectEnd(u16 x, u16 y, u16 right, u16 bottom) {
 }
 
 /* A horizontal rule.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072B640
 // src: MH1 0x005E19F0
 void Draw_Rule(u16 x, u16 y, u16 right, u16 bottom) {
@@ -639,7 +657,8 @@ void Draw_Rule(u16 x, u16 y, u16 right, u16 bottom) {
 }
 
 /* A radio button, 20 by 20 pixels: checked, name, value, access key.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072B6A0
 // src: MH1 0x005E1A50
 void Draw_Radio(u16 x, u16 y, u8 checked, u8 *name, u8 *value, u8 key) {
@@ -648,7 +667,8 @@ void Draw_Radio(u16 x, u16 y, u8 checked, u8 *name, u8 *value, u8 key) {
 }
 
 /* A check box, 20 by 20 pixels: checked, name, value, access key.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072B770
 // src: MH1 0x005E1B20
 void Draw_Checkbox(u16 x, u16 y, u8 checked, u8 *name, u8 *value, u8 key) {
@@ -657,7 +677,8 @@ void Draw_Checkbox(u16 x, u16 y, u8 checked, u8 *name, u8 *value, u8 key) {
 }
 
 /* The page's background image; none for an empty name, and nothing at all on a hidden page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void stockBgImage(u8 *name) {
     if (Page_IsDataPage() == 0) {
         if (*name == 0) {
@@ -671,7 +692,8 @@ void stockBgImage(u8 *name) {
 }
 
 /* An image (src, alt text); nothing for an empty box or a hidden page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072B8F0
 void Draw_Image(u16 x, u16 y, u16 right, u16 bottom, u8 *src, u8 *alt) {
     if (right - x <= 0 || bottom - y <= 0) {
@@ -686,7 +708,8 @@ void Draw_Image(u16 x, u16 y, u16 right, u16 bottom, u8 *src, u8 *alt) {
 
 /* An image map, or one area of it (src, href, alt text; key is the access
  * key code, with the bit 0x80 for a map's area).
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0072B9E0
 void Draw_ImageMap(u16 x, u16 y, u16 right, u16 bottom, u8 *src, u8 *href, u8 *alt, u8 key) {
     if (right - x <= 0 || bottom - y <= 0) {
@@ -699,7 +722,8 @@ void Draw_ImageMap(u16 x, u16 y, u16 right, u16 bottom, u8 *src, u8 *href, u8 *a
 }
 
 /* A named place in the page, kept as "#name".
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072BAE0
 // src: MH1 0x005E1E70
 void Draw_Anchor(u16 x, u16 y, u8 *name) {
@@ -712,7 +736,8 @@ void Draw_Anchor(u16 x, u16 y, u8 *name) {
 
 /* A table cell: its background image, then its fill inside the border and
  * the border itself (bcolor).
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0072BB90
 void Draw_Cell(u16 x, u16 y, u16 right, u16 bottom, u8 size, s32 color, u8 border, s32 bcolor, u8 *background) {
     Page_Extend(right, bottom);
@@ -727,7 +752,8 @@ void Draw_Cell(u16 x, u16 y, u16 right, u16 bottom, u8 size, s32 color, u8 borde
 }
 
 /* A table: its background image, then the table itself.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072BD20
 // src: MH1 0x005E20B0
 void Draw_Table(u16 x, u16 y, u16 right, u16 bottom, u8 size, u32 color, u8 border, u8 *background) {
@@ -740,7 +766,8 @@ void Draw_Table(u16 x, u16 y, u16 right, u16 bottom, u8 size, u32 color, u8 bord
 }
 
 /* Struck-out text (with href when it is a link).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072BE40
 // src: MH1 0x005E21D0
 void Draw_StruckText(u16 x, u16 y, s32 color, u8 size, u16 right, u16 bottom, u8 *text, u8 *href, u8 bold) {
@@ -749,7 +776,8 @@ void Draw_StruckText(u16 x, u16 y, s32 color, u8 size, u16 right, u16 bottom, u8
 }
 
 /* Underlined text (with href when it is a link).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072BF10
 // src: MH1 0x005E22A0
 void Draw_UnderlinedText(u16 x, u16 y, s32 color, u8 size, u16 right, u16 bottom, u8 *text, u8 *href, u8 bold) {
@@ -758,7 +786,8 @@ void Draw_UnderlinedText(u16 x, u16 y, s32 color, u8 size, u16 right, u16 bottom
 }
 
 /* A form's start: its action and whether it posts.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072BFE0
 // src: MH1 0x005E2370
 void Draw_FormBegin(u8 *action, u8 post) {
@@ -766,7 +795,8 @@ void Draw_FormBegin(u8 *action, u8 post) {
 }
 
 /* A form's hidden value (name, value).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072C040
 // src: MH1 0x005E23D0
 void Draw_Hidden(u8 *name, u8 *value) {
@@ -774,7 +804,8 @@ void Draw_Hidden(u8 *name, u8 *value) {
 }
 
 /* Sets the kind of the page's <CSV> block, keeping the one before; kinds 1, 2, 4 and 5 show the page plain.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void set_csv_block_kind(u8 kind) {
     switch (kind) {
     case 1:
@@ -796,7 +827,8 @@ void set_csv_block_kind(u8 kind) {
 }
 
 /* Sets the page's style flags (PAGE_STYLE_*), its message and its mode, then its margins; no reload for 30 frames.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0072C630
 void Page_SetStyle(u16 flags, char *msg, u8 mode, s32 marginMode) {
     gBrowserState->style = flags;
@@ -814,7 +846,8 @@ void Page_SetStyle(u16 flags, char *msg, u8 mode, s32 marginMode) {
 
 /* Disp_Start_PullDown: draw start pull down.
    Starts a <SELECT>'s list, with no option measured yet; drawn on the drawing pass outside a frame.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00603780
 void Disp_Start_PullDown(void) {
     gHtml->selectWidth = 0;
@@ -824,7 +857,8 @@ void Disp_Start_PullDown(void) {
 }
 
 /* Tells whether c is white space, by the character class table: bit 1 of a character's class.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 static inline s32 IsSpace(u8 c) {
     return gAttrCharClass[c] & 2;
 }
@@ -832,7 +866,8 @@ static inline s32 IsSpace(u8 c) {
 /* Skips the white space at the start of an option's text and cuts it off at the end, remembers the longest text
    of the list and, when this is the drawing pass outside a frame, adds the option with its value and its selected flag,
    then clears the flag.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void add_dropdown_option_text(u8 *text) {
     u8 *end;
     u16 len;
@@ -863,7 +898,8 @@ void add_dropdown_option_text(u8 *text) {
 
 /* Disp_Title: draw title.
    </TITLE>: the text read so far is the page's title; shown on the drawing pass outside a frame.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00604CC0
 void Disp_Title(u8 *text) {
     if (gHtml->measure == HTML_PASS_DRAW && gHtml->inFrame == 0) {
@@ -875,7 +911,8 @@ void Disp_Title(u8 *text) {
 
 /* Puts a background on the stack of the open tables and cells, on the drawing pass; the 16th and later ones share the
    last entry.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x006051F0
 void pushTableImage(char *background) {
     if (gHtml->measure == HTML_PASS_DRAW) {
@@ -887,7 +924,8 @@ void pushTableImage(char *background) {
 }
 
 /* Takes a background off the stack of the open tables and cells.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00605260
 u8 *pullTableImage(void) {
     if (gHtml->bgDepth != 0) {
@@ -899,7 +937,8 @@ u8 *pullTableImage(void) {
 /* Disp_TABLE_Line: draw table line.
    Draws the box of a table or cell with the background on top of the stack; only on the drawing pass and outside a
    frame.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00607C20
 void Disp_TABLE_Line(HtmlCell *cell) {
     if (gHtml->measure == HTML_PASS_DRAW && gHtml->inFrame == 0) {

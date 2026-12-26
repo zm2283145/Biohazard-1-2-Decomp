@@ -48,7 +48,8 @@ f32 func_00549C10(f32 *l, f32 *p);
 
 /* The two strongest of the lobby's eight lights at p become the renderer's second and third lights (commands 0x5B
    and 0x5C), each colour scaled to its strength there; a light that is missing is sent as zeros.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void LobbyLights_PickTwo(u8 *p, u32 pool) {
     f32 best[2];
     Light lights[2];
@@ -113,7 +114,8 @@ void LobbyLights_PickTwo(u8 *p, u32 pool) {
 
 /* Where an avatar that wants to step from prev to want ends up on the fifty-unit grid g: want itself when the step
    is clear, else the step is walked cell edge by cell edge (four at most) and slides along the wall it meets.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void AvatarGrid_SlideStep(f32 *want, f32 *prev, f32 *out, s32 grid) {
     NetGridMap *g = (NetGridMap *)grid;
     Vec3 dir;

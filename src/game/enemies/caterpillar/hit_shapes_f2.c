@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > caterpillar > hit_shapes_f2.c */
+#include "common.h"
 /* The selector at 0xBD2 indexes the lists at 0x249FA0 and 0x249FA8. The two variants
    use identical shadows but different hit spheres. */
 #include "hit_shapes.h"

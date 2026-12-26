@@ -31,7 +31,8 @@
 /* Takes the page's answer once it came. Returns 0 while none came, 1 for the page (its HTML kept at pageData), 2 when
    the browser went elsewhere (the start address again, or a redirect's address), -1 for an error, -2 for an error that
    ends the browser (an empty page, too many session posts, or the session address failing). Callers see an s8.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 Page_Load (mh2-decomp, CC0): src/lobby/page_frame.c
 s32 CheckHTMLSource(void) {
     BrowserResult *answer = BrowserReq_Poll((char **)gBrowserWork->urlWork);
@@ -141,7 +142,8 @@ s32 CheckHTMLSource(void) {
 
 /* Asks for the page's images, PAGE_IMG_MAX at most; the others fail, and an image without an address counts as loaded.
    The page's state is PAGE_LOAD_IMAGES while some are coming, else PAGE_LOAD_DONE.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void request_page_images(void) {
     u16 i;
     u8 n = 0;
@@ -180,7 +182,8 @@ void request_page_images(void) {
 /* Polls the page's image requests: each image answered gets its texture slot (PAGE_IMG_LOADED) or fails
    (PAGE_IMG_FAILED). A size-16 image as tall as its texture gets one row more. Once all are in, PAGE_LOAD_DONE and 1,
    or -1 once (texFailOnce) when one failed in Browser_Init's other mode (initMode); until then PAGE_LOAD_IMAGES and 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 Page_CheckImages (mh2-decomp, CC0): src/lobby/page_frame.c
 s32 CheckAllImages(void) {
     u16 i;

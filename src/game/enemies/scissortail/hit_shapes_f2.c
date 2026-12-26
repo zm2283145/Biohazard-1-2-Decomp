@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > scissortail > hit_shapes_f2.c */
+#include "common.h"
 /* The Scissortail selects a shadow through 0x249CE0 or 0x249CE4.
    Both hit list pointers at 0x249CE8 and 0x249CEC lead to the same spheres. */
 #include "hit_shapes.h"

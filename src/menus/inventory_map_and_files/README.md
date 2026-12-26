@@ -8,6 +8,23 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [cell_kind_and_room_parts_f2.c](cell_kind_and_room_parts_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `ItemMenu_GetCellListKind` | Which list of choices a cell of the menu opens: 0 when it is empty, or when its item cannot be used while the character is held |
+| `list_room_map_parts` |  |
+
+### [file_reader_page_f2.c](file_reader_page_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `FileReader_DrawTextPageF2` | Draws the open file's text page: the title, the page counter, then the page body with its line breaks and the &lt;c0> and &lt;c1> colour tags, and the arrows for the ... |
+
 ### [file_screen_pages_f2.c](file_screen_pages_f2.c)
 
 **File 2 only.**
@@ -71,8 +88,8 @@ Drafts that do not match the game yet: `load_files_screen_data`, `init_files_bac
 | `is_jim_in_underbelly_room_4` | Returns 1 in room 0xA variant 4 when the local player is character 2 |
 | `append_item_icon_clut_upload_reference` | Appends upload packets for an item icon's palettes, one 16 by 16 block each, and returns the next packet |
 | `append_file_clut_upload_reference` | Appends upload packets for a file's palettes, one 16 by 16 block each, and returns the next packet |
-| `append_sprite_blend_state` | Sets the alpha blend for the item message: mode selects the clamp/test setup, blend (0 to 5) the ALPHA register value |
-| `append_sprite_texture_setup` | Writes the TEX0 and TEX1 registers for a picture of width w and height h at texture base tbp, with its palette at cbp, optionally preceded by a texture flush; ... |
+| `append_sprite_blend_state` |  |
+| `append_sprite_texture_setup` |  |
 | `get_first_screen_pack` | Returns the start of the loaded scenario data: the first of its ten entries |
 | `test_room_seen` | Tells whether the map is loaded and has seen the given room |
 | `copy_map_room_name` | Copies the name of the scene sound entry whose key matches gOptionsRoom (the second form when D_003137DD is set) into the buffer; an empty name when the table ... |
@@ -96,7 +113,7 @@ Drafts that do not match the game yet: `load_files_screen_data`, `init_files_bac
 | `set_item_icon_drawing` | Switches the item icon drawing on (1) or off (0); it stays off when the icon buffer was never allocated |
 | `find_npc_floor` | Looks up the floor that shows the NPC's room at its height |
 | `find_next_map_view` | Returns the index of the next map view that is set and differs from the current one, or -1 |
-| `write_background_scroll_uv` | Writes the scrolling texture coordinates of the item message background |
+| `write_background_scroll_uv` |  |
 | `advance_background_scroll` | Scrolls the item message background by 16 and wraps it at 0x200 |
 | `build_file_icon_packet` | Builds the packet that uploads a file icon's 128 by 128 texture and draws it; clutIndex picks the palette |
 | `write_dma_tag` | Fills in a DMA header for n quadwords: a cnt tag and a DIRECT command |
@@ -131,6 +148,25 @@ Drafts that do not match the game yet: `load_files_screen_data`, `init_files_bac
 | `deactivate_type_four_position_records` | Frees every type-four record, then packs the pool so that the used records come first |
 | `update_options_screen` | Runs one frame of the options screen: moves between rows, changes the selected setting, resets all settings to their defaults, and handles the quit question ... |
 | `update_suspend_screen` | Runs one frame of the suspend question (menu screen 5): asks whether to suspend the game; on yes, saves it to the memory card and marks it suspended, on no, ... |
+
+Drafts that do not match the game yet: `mark_room_seen`.
+
+### [files_and_map_3_port_f2.c](files_and_map_3_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `project_integer_world_xz` |  |
+| `append_sprite_geometry` |  |
+| `get_or_mark_marker_group` |  |
+| `draw_message_subtitle` |  |
+| `load_storage_cells` |  |
+| `test_same_content_inventory_pair` |  |
+| `draw_options_screen` |  |
+| `deactivate_type_four_position_records` |  |
+| `update_options_screen` |  |
+| `SuspendScreen_Run` | Runs one frame of the suspend question (menu screen 5): asks whether to suspend the game; on yes, saves it to the memory card, clears it and closes the menu, ... |
 
 Drafts that do not match the game yet: `mark_room_seen`.
 
@@ -322,6 +358,62 @@ Drafts that do not match the game yet: `draw_menu_page_five`, `draw_item_file_pa
 | `find_next_listed_player` | Returns the next player in the menu's player list (forward when button bit 3 is held, else backward, skipping empty entries) after the selected one, or -1 when ... |
 | `draw_item_screen_item_model` | When byte 0 of the menu state is 0: picks the record at 0x1CA0 of the menu state (or D_00720B84 when the local player's byte 0x54F is not 9), and if its first ... |
 
+### [files_and_map_port_f2.c](files_and_map_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `on_text_window_ended` |  |
+| `Map_LoadFile` |  |
+| `open_map_view` | Opens the map when the player looks at it: loads the map file (once per room), reads its header, notes which floors the player may see, and starts on the floor ... |
+| `list_room_map_parts` |  |
+| `copy_up_to_sixteen_map_view_identifier` |  |
+| `read_selected_map_view_float_scale` |  |
+| `append_palette_uploads` |  |
+| `append_map_psm4_texture_upload_reference` |  |
+| `set_files_background_draw_list` |  |
+| `find_npc_model_name_index` |  |
+| `func_006AB010` |  |
+| `reload_map_if_loaded` |  |
+| `String_CopyInverted` |  |
+| `load_loading_message` |  |
+| `clear_text_window` |  |
+| `copy_controller_to_menu_input` |  |
+| `reset_ui_state_for_previous_subpage` |  |
+| `func_006AC490` |  |
+| `Menu_IsOptionsPageOpen` |  |
+| `hide_virus_meter` |  |
+| `update_virus_meter` |  |
+| `close_status_menu` |  |
+| `get_item_cell_text` |  |
+| `count_row_entries_in_use` |  |
+| `start_item_selection` |  |
+| `selected_cell_differs` |  |
+| `draw_held_item_marker` |  |
+| `format_selected_item_text` |  |
+| `count_found_files` |  |
+| `draw_menu_backdrop` |  |
+
+Drafts that do not match the game yet: `load_files_screen_data`, `init_files_background`, `initialize_map_texture_three_palettes`, `find_floor_of_room`, `gameplay_ui_update_dispatch`.
+
+### [files_background_f2.c](files_background_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `append_sprite_blend_state` | Writes the graphics chip's see-through settings for the menu's background picture: blend (0 to 5) picks how the picture mixes with what is behind it, and mode ... |
+| `append_sprite_texture_setup` | Writes the graphics chip's picture settings for a picture of width w and height h: where the picture is in the chip's memory (tbp) and where its colour list is ... |
+| `append_sprite_geometry` | Writes the two corners of a sprite, and in uv where its texture coordinates are |
+| `write_dma_tag` | Fills in a DMA header for n quadwords: a cnt tag and a DIRECT command |
+| `append_background_sprite` | Appends one sprite of the background to its packet: how it blends, its texture and its corners, scaled to the screen's width |
+| `write_background_scroll_uv` | Writes the scrolling texture coordinates of the open tab |
+| `draw_screen_tab_strip` | Draws the strip of three tabs across the top of the screen, then the open one over it with its scrolling picture |
+| `bounce_spark_in_box` | Keeps spark i of the files screen's background inside its box (x 522 to 580, y 334 to 392 on screen): a spark that reaches an edge is put back on it and turns ... |
+| `Menu_MoveVirusSparks` | Lets the 32 sparks of the virus picture drift for a frame: each sways across its way, takes another way every 64 frames, and stays in the box |
+| `Menu_DrawVirusPicture` | Draws the virus picture: its background, the colour of the virus level, as many sparks as the level has, and its frame |
+
 ### [files_sparks_f1.c](files_sparks_f1.c)
 
 **File 1 only.**
@@ -352,6 +444,15 @@ Drafts that do not match the game yet: `draw_menu_page_five`, `draw_item_file_pa
 | `draw_inventory_screen` | Draws the whole inventory screen (backdrop pieces, the player tabs and every list) when a player is selected |
 | `draw_item_counts` | Draws, for the local player, the item count next to each of its listed slots (and the extra storage slot), marking the slot of the item in hand |
 
+### [item_asking_notices_f2.c](item_asking_notices_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `ItemNotice_ShowCharacterLine` | Shows help line 0x13 (mode 0) or 0x16 with the character's name in it, in the middle of the screen |
+| `ItemNotice_SendOrShow` | Tells another player about an item: with a message online, on this machine's own screen otherwise |
+
 ### [item_icon_uploads.c](item_icon_uploads.c)
 
 | Function | What it does |
@@ -362,6 +463,14 @@ Drafts that do not match the game yet: `draw_menu_page_five`, `draw_item_file_pa
 | `get_item_icon_row` | Returns the address of row y of a texture's pixels |
 | `append_consecutive_item_icon_uploads` | Adds the packets for a run of item icons to the item message, one after the other |
 | `Map_DrawFloor` | Draws floor `floor` of the map at (x, y), its rooms' sizes times `scale` (`size` is not used): the rooms seen, the one we are in lit, and the others when the ... |
+
+### [item_list_draw_f2.c](item_list_draw_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `ItemScreen_DrawPlayerItems` | Draws a player's items in a column of the item screen, under that player's name: the icons two by two, and the item carried apart |
 
 ### [item_menu_control.c](item_menu_control.c)
 
@@ -413,7 +522,7 @@ Drafts that do not match the game yet: `draw_screen_tab_strip`, `place_inventory
 | Function | What it does |
 |---|---|
 | `U8Val` | Returns v |
-| `bounce_spark_in_box` | Keeps spark i of the files background inside its box: a spark that reaches an edge is put back on it and turns round on that axis |
+| `bounce_spark_in_box` |  |
 | `remember_far_player_position` | Stores another player's room and position in the table of remembered positions with a 90-frame wait (the map shows it) |
 | `run_item_confirm_screen_a` | Item confirm screen, kind A (the item screen asks it for the first of the two kinds of confirmation; the one that also refreshes the local player's notice): ... |
 | `run_item_confirm_screen_b` | Item confirm screen, kind B: like kind A but with the helper's last argument 1 and no refresh of the local player's notice |
@@ -463,6 +572,33 @@ Drafts that do not match the game yet: `draw_screen_tab_strip`, `place_inventory
 | `reload_map_if_loaded` | Reloads the map when a map definition is set: points the loader at the file buffer and runs it |
 
 Drafts that do not match the game yet: `setup_file_image_packet_buffers`.
+
+### [map_screen_loading_port_f2.c](map_screen_loading_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `load_screen_data_packs` |  |
+| `load_door_records_f2` |  |
+| `select_loading_message_pack` |  |
+| `cycle_ui_subpage` |  |
+| `draw_item_icon_entry` |  |
+| `setup_image_packet_buffers` |  |
+| `setup_file_image_packet_buffers` | The same for the files page's picture: 128 high, 7 rows of 16 KB, seven colour lists (to clutBase), their see-through part halved while the packs load, and the ... |
+| `start_screen_data_load` |  |
+| `reload_map_if_loaded` |  |
+
+### [message_files_f2.c](message_files_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Item_ReservePictureBuffers` | Makes room for the item and file pictures in memory; returns the first address after them |
+| `Menu_GetOpenPageNumber` | Which page of the in-game menu is open: 1 to 3 the parts of the first page, 4, 5 and 6 pages 2, 4 and 5; 0 none |
+| `load_item_message_files` | Loads the item pictures and texts: of the map screen when which is 1, with the map back in the middle, else of the item screen |
+| `FileReader_Open` | Opens file n in the file reader: finds it in the chain of files, decodes its title and sets its page list and page count |
 
 ### [obtained_item_notice_f2.c](obtained_item_notice_f2.c)
 

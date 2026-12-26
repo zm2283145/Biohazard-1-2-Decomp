@@ -12,7 +12,8 @@
 
 /* BsParseInitialize: lobby web browser, parse initialize.
    Clears the parser's request and results.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005D93A0
 void BsParseInitialize(void) {
     ParseReq = 0;
@@ -21,7 +22,8 @@ void BsParseInitialize(void) {
 
 /* BsParseCancel: lobby web browser, parse cancel.
    Stops the reading of the page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsParseCancel(void) {
     ParseReq = 0;
 }

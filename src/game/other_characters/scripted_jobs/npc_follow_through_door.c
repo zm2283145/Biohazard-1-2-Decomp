@@ -37,6 +37,7 @@ f32 Char_GetDistance(Npc *n, f32 *pos);
 
 void queue_actor_control_publication_mode_candidate(Npc *n, u8 kind);
 
+/* NOT USED BY FILE 2: its own is in game/other_characters/scripted_jobs/npc_follow_through_door_port_f2.c. */
 /* File 1 only. */
 s32 Npc_FollowThroughDoor(Npc *n) {
     u8 kind;

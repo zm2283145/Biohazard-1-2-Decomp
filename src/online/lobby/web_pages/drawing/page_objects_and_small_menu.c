@@ -16,7 +16,8 @@
 
 /* The page's draw task: draws the items' backgrounds from the last one, then the items in order, shading the chosen
    one.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgPage_Draw(BrowserObj *obj) {
     u16 i;
     BrowserObj *item;
@@ -60,7 +61,8 @@ void DlgPage_Draw(BrowserObj *obj) {
 }
 
 /* The menu window's draw task: its frame, its three lines and a box around the chosen one.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DlgMenu_Draw(BrowserObj *obj) {
     u8 i;
     f32 y;

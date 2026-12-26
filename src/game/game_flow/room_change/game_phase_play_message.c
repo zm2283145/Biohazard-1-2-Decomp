@@ -48,7 +48,8 @@ void func_0068B8E0(void);
 /* Phase 4, a message that is played: fades out, collects the characters, runs the staged message until it ends, then
    reloads the room and goes back to phase 2 (or leaves for phase 12 when the scenario ends).
    Both games; File 2 clears the background before the fade is done, stops channels 0 and 1, skips the session
-   call when the scenario ends and runs func_0068B8E0 when it goes back. */
+   call when the scenario ends and runs func_0068B8E0 when it goes back.
+   Both games. */
 void GamePhase_PlayMessage(void) {
     GameState *g = &gGame;
     DrawObjFull *p;

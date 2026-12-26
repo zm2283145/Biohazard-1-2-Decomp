@@ -63,7 +63,8 @@ unsigned int strlen(const char *);
 /* Draws the windows for choosing and confirming the player's ID and handle name: their rows of text ("ID:", "HN:",
    and 未登録, "not registered", for an empty one), then the status line.
    The status line's style and text are in the table's next entry.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void draw_id_and_handle_windows(LobbyLayoutWork *w) {
     char buf[80];
     s8 *sel;
@@ -172,7 +173,8 @@ void draw_id_and_handle_windows(LobbyLayoutWork *w) {
 /* A message from another player: unless the sender is in D_008B5440, moves the kept message lines down one (up to 8)
    and puts the new one first. D_008B5440 holds up to 30 senders whose messages are not kept; the player adds a
    message's sender to it after a yes/no question (add_name_to_first_free_slot), so it works as a block list.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void func_0054DA20(NET_RES(res)) {
     NET_RES_TAKE(res)
     F1Recv m;
@@ -210,7 +212,8 @@ typedef struct {
 
 /* A member leaving the room (screen 0xE): removes it from the room's member list and from the 0x820-byte records at
    0xD8588 of the data gScreenWorkMem points to, closing the gap.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void RoomMember_Leave(NET_RES(res)) {
     NET_RES_TAKE(res)
     char id[272];
@@ -262,13 +265,15 @@ void RoomMember_Leave(NET_RES(res)) {
 void set_text_cell_20(f32, f32);
 
 /* A text line drawn above its place in the table.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 static inline f32 Raised(f32 y, f32 d) {
     return y + d;
 }
 
 /* Draws the text of the message box with the given number, then the extra lines of the boxes that have them.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void draw_message_box_text(s64 modal) {
     F1ModalLine *l;
     u8 idx;
@@ -331,7 +336,8 @@ void draw_message_box_text(s64 modal) {
    (D_005DD390, by the box's number) and then what the box adds: the sender's id and handle with a closing word, a
    blinking line, the chosen profile's name inside a sentence, or a room's name and password. It ends when the
    box's channel is closed (the answer then counts as given), and step 2 frees the widget.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void func_005511B0(NetWidget *w) {
     char buf[80];
     char num[8];

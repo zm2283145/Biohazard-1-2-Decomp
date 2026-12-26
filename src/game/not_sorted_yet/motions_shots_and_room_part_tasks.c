@@ -1437,7 +1437,7 @@ f32 Char_MapFrameToMotion(DrawObjFull *o, s32 id, u16 which) {
     return a + t * (b - a) / (end - begin);
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
+/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/motions_shots_and_room_part_tasks_port_f2.c. */
 /* Starts motion id on a character from the start frame a, blending over b frames; some weapon, condition and
    character cases start a different motion first.
    File 1 only. */

@@ -122,6 +122,23 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `request_6509a0_clip_sounds` | Requests the sounds that go with the frames of the current clip of an actor of the 0x6509A0 family, for the clips that have any |
 | `request_651350_clip_sounds` | Requests the sounds that go with the frames of the current clip of an actor of the 0x651350 family, for the clips that have any, two of them only in some ... |
 
+### [sound_at_effect_size_f2.c](sound_at_effect_size_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Task_SoundAtEffectSize` | Plays one of two sounds when an effect grows or shrinks past a size, in one of the three directions; Sound_StartEffectTasks starts it |
+| `Task_SoundWhenSizePasses` | Makes one of two sounds each time one of four sizes of an effect passes an edge, on its way up or down |
+
 ### [sound_tables.c](sound_tables.c)
+
+### [sound_with_effect_tasks_f2.c](sound_with_effect_tasks_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Sound_StartEffectTasks` | Starts a task for each row of a table: a sound at a stage of an effect, or when it drops |
 
 Made by `tools/signs.py`.

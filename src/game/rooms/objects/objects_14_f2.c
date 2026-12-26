@@ -1,5 +1,7 @@
 // cc: mwcps2-3.0b52-030722 -O4,s -str readonly
 /* FILE 2 ONLY | game > rooms > objects > objects_14_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 #include "common.h"
 #include "options.h"
 #include "item.h"
@@ -43,5 +45,5 @@ extern s8 D_24B1AC;
 extern RoomExtraSlot gRoomObjects[16];
 extern RoomExtra gRoomGrid;
 void *memcpy(void *d, const void *s, u32 n);
-void RoomObj_AddCollision(RoomExtraSlot *s);
+void Grid_AddCollision(RoomExtraSlot *s);
 

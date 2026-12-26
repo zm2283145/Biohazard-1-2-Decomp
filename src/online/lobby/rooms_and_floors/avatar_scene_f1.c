@@ -30,7 +30,8 @@
 #include "lobby_lights_and_grid_f1_decls.h"
 
 /* The cell at pos: 2 outside the grid, 1 blocked, 0 clear; -1 without a cell or position.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s8 AvatarGrid_CheckPosition(s32 *cell, f32 *pos, NetGridMap *g) {
     s8 r = 0;
 
@@ -57,7 +58,8 @@ typedef struct {
 
 
 /* Loads a scene's fog file and applies its first record to the render state.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void AvatarScene_LoadFog(s32 scene) {
     Vec3 axis = D_005DE368;
     char name[64];
@@ -97,7 +99,8 @@ typedef struct {
 void Avatar_LoadAll(void);
 
 /* One step of the avatar scene start-up: audio ramp, short delays, sprites and models; 1 once the last step ran.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 AvatarScene_StepStart(AvatarSceneStep *s) {
     switch (s->step) {
     case 0:
@@ -138,7 +141,8 @@ s32 AvatarScene_StepStart(AvatarSceneStep *s) {
 }
 
 /* Returns where a lobby avatar's record is (the eight records are 4,320 bytes each).
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 Avatar_Get(s32 slot) {
     s32 record = gScreenWorkMem[0];
     record += slot * 0x10E0;
@@ -163,7 +167,8 @@ typedef struct {
 void *NodePool_AddRecord(void *src, u8 a, u8 b, void *pool);
 
 /* Loads a scene's light file and adds each of its records to the pool of eight.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void AvatarScene_LoadLights(void *pool, s32 scene) {
     NetSceneLightHead *head;
     char name[64];
@@ -197,13 +202,15 @@ void AvatarScene_LoadLights(void *pool, s32 scene) {
 }
 
 /* Adds two numbers; Avatar_LoadAll uses it to keep the original's order of address sums.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 static inline s32 Sum(s32 a, s32 b) {
     return a + b;
 }
 
 /* Sets up the lobby's eight avatars once: loads each model and motion table and places them in a row.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Avatar_LoadAll(void) {
     s32 i;
     s32 j;
@@ -248,7 +255,8 @@ typedef struct {
 
 /* Loads an avatar's model file from the COMMON folder (a player character by character and costume, or an NPC),
    unpacks its textures and builds its model and motions.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Avatar_LoadModelFile(s32 slot, DrawObjFull *obj, Slot1468 *m) {
     NbdHeader hdr;
     s32 *motion;
@@ -335,7 +343,8 @@ void Avatar_LoadModelFile(s32 slot, DrawObjFull *obj, Slot1468 *m) {
 
 /* A developer camera: with the camera pad's buttons it moves and turns the lobby camera, faster with one button
    held and slower with another; one button combination puts it back where it started.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void AvatarScene_MoveDebugCamera(void) {
     f32 step;
     f32 turn;
@@ -427,7 +436,8 @@ void AvatarScene_MoveDebugCamera(void) {
 }
 
 /* Puts the lobby avatar's five animation layers on a new motion from its own motion rows.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Avatar_SetMotion(u8 *avatar, s16 track, f32 frame, f32 blend) {
     Avatar_StartMotionTrack(avatar, gAvatarMotions[avatar[0xB98]], track, frame, 1, blend);
     Avatar_StartMotionTrack(avatar, gAvatarMotions[avatar[0xB98]], track, frame, 0, blend);
@@ -450,7 +460,8 @@ typedef struct { u8 unk0[3]; s8 unk3; s8 unk4; s8 unk5; u8 unk6[2]; s8 unk8; u8 
    the
    30-frame timer starts over whenever the request changes, and when it runs out the action ends
    (play_actor_sound_unless_dialog(target, 1)).
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Avatar_HoldAction(NetBubble *b) {
     switch (b->unk4) {
     case 0:
@@ -481,7 +492,8 @@ void Avatar_HoldAction(NetBubble *b) {
 
 /* Turns the stick's camera-relative heading into a forward button plus a left or right one in the controls,
    then refreshes the newly pressed and released masks.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Avatar_StickToButtons(DrawObjFull *o) {
     u32 buttons = 0;
     u16 i;
@@ -537,7 +549,8 @@ void change_avatar_anim_default(void *, s32);
 /* Plays a lobby avatar's text lines one after another: each is drawn centred near the bottom of the screen until
    its frame count runs out, or at once when the avatar's skip flag is set; after the last line the avatar's
    action is cleared.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Avatar_ShowTextLines(LobbyAvatar *a) {
     LobbyTextLine *line;
     LobbyTextSet *set;

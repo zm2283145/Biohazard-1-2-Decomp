@@ -52,21 +52,24 @@ void cnLBS_Set_BattleResult(NetBlock84 *src) {
     D_0064CA94[0] = *src;
 }
 
-/* The number of plazas.
+/* Cnet_GetPlazaCount: lobby client, get plaza count.
+   The number of plazas.
    File 1 only. */
 s32 Cnet_GetPlazaCount(u16 *count) {
     *count = CNET_F1(u16, 0x488C);
     return 0;
 }
 
-/* The number of lobbies.
+/* Cnet_GetLobbyCount: lobby client, get lobby count.
+   The number of lobbies.
    File 1 only. */
 s32 Cnet_GetLobbyCount(u16 *count) {
     *count = CNET_F1(u16, 0x488E);
     return 0;
 }
 
-/* The number of rooms.
+/* Cnet_GetRoomCount: lobby client, get room count.
+   The number of rooms.
    Both games. */
 s32 Cnet_GetRoomCount(u16 *count) {
     *count = CNET_F1(u16, 0x4890);
@@ -108,7 +111,8 @@ s32 cnLBS_Get_AllocationProgressCount(u16 *count) {
     return 0;
 }
 
-/* Copies out the number of players in the annex.
+/* Cnet_GetAnnexPlayerCount: lobby client, get annex player count.
+   Copies out the number of players in the annex.
    Both games. */
 s32 Cnet_GetAnnexPlayerCount(u16 *value) {
     *value = CNET_F1(u16, 0x32706);

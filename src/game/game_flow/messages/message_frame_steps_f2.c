@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > game flow > messages > message_frame_steps_f2.c */
+#include "common.h"
 /* Each frame runs all 16 slots, including the five empty ones before the skip check. */
 #include "message_frame_steps.h"
 

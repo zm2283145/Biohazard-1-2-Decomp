@@ -14,7 +14,8 @@
 /* Moves the focus to a page item, scrolling the page until the item shows, and returns 1. With scrollToIt 0 it
    refuses an item below or right of the unscrolled view (the scroll position is not counted): it clears the focus
    and returns 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Page_ScrollToItem(u16 index, s8 scrollToIt) {
     if (scrollToIt == 0) {
         if (!(ITEM(index)->y <= 0x19C - gBrowserState->marginBottom)) {

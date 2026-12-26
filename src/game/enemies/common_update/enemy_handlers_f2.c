@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > common update > enemy_handlers_f2.c */
+#include "common.h"
 /* Each table pairs an enemy type with a handler. The cast is for handlers
    that use a different view of the same actor. */
 #include "enemy_handlers_f2.h"

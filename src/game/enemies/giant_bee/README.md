@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **giant bee**
 
-**This folder:** Giant bee (type 6).
+**This folder:** The giant bee (enemy type 6): it flies, lands on walls and ceilings, swoops past its target and dives to sting.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
@@ -171,6 +171,14 @@ Drafts that do not match the game yet: `GiantBee_SetStepTimers`.
 | `GiantBee_SteerTowardPoint` | Flies on level in its flight heading and turns that heading toward the given point, unless the point is near or almost straight ahead |
 | `GiantBee_Bob` | Bobs up and down: mode 0 starts it from the given row of its bob tables, any other mode moves it one frame on; it never sinks through the floor and reverses ... |
 
+### [giant_bee_update_port_f2.c](giant_bee_update_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `GiantBee_Update` | Runs one frame of the giant bee |
+
 ### [giant_bee_wall_falls_f2.c](giant_bee_wall_falls_f2.c)
 
 **File 2 only.**
@@ -214,5 +222,15 @@ Drafts that do not match the game yet: `GiantBee_SetStepTimers`.
 | `GiantBee_WanderInAir` | Action 1, step 9 |
 | `GiantBee_DieInAir` | Action 3, step 10 |
 | `GiantBee_TakeHit` | Answers a hit, starts the hurt or death reaction, and marks its enemy set dead when killed |
+
+### [wander_in_air_port_f2.c](wander_in_air_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `GiantBee_WanderInAir` |  |
+| `GiantBee_DieInAir` | Action 3, step 10: a bee killed in the air falls (motion 0x10), lands on the floor (motion 0x13), plays its death motion (0x16) and goes to action 4: step 2 ... |
+| `GiantBee_TakeHit` |  |
 
 Made by `tools/signs.py`.

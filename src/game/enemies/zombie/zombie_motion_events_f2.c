@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > zombie > zombie_motion_events_f2.c */
+#include "common.h"
 /* Zombie: the sounds and shots that go with the frames of its motions. */
 
 #ifdef VERSION_F2

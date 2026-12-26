@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > caterpillar > action_data_f2.c */
+#include "common.h"
 /* The slot's argument selects the push along X and Z and its duration. */
 #include "enemy_knock.h"
 

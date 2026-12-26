@@ -25,28 +25,32 @@
 BrowserResult *BsRequestCheck(void *work);
 
 /* Post step 1 does nothing but go on to the next step.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH1 0x005F2940
 void skip_post_step_one(void) {
     gBrowserState->step++;
 }
 
 /* Post step 2 does nothing but go on to the next step.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F2960
 void skip_post_step_two(void) {
     gBrowserState->step++;
 }
 
 /* Post step 3 does nothing but go on to the next step.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F2980
 void skip_post_step_three(void) {
     gBrowserState->step++;
 }
 
 /* Post step 4 does nothing but go on to the next step.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F29A0
 void skip_post_step_four(void) {
     gBrowserState->step++;
@@ -54,7 +58,8 @@ void skip_post_step_four(void) {
 
 /* Waits for the answer, then ends. Answer 0 with detail 9 starts over instead, until the third try (File 2: the
    second).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void wait_for_post_answer(void) {
     BrowserResult *r = BsRequestCheck(gBrowserWork->urlWork);
 
@@ -84,7 +89,8 @@ void wait_for_post_answer(void) {
 }
 
 /* Waits for the last answer, then leaves the browser as failed.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void wait_for_last_post_answer(void) {
     if (BsRequestCheck(gBrowserWork->urlWork) != NULL) {
 #ifdef VERSION_F2

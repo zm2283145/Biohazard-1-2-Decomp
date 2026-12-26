@@ -12,7 +12,8 @@
 
 /* disp_keybase2: draw key base 2.
    Draws a box round the key that stands for the palette shown, unless the key cursor is on that key already.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void disp_keybase2(s16 y, s32 color, f32 x) {
     SkQuad q;
     SoftKeyboard *kbd;
@@ -41,7 +42,8 @@ void disp_keybase2(s16 y, s32 color, f32 x) {
 /* key_mask_check: key mask check.
    Whether a key is drawn as refused: no key at all, a palette key whose palette the input mode bars, or, in a name, a
    character yn_mask_char_check refuses. (File 2 has its own copy, SoftKeyboard_IsKeyRefused.)
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 #ifndef VERSION_F2
 static inline s32 key_mask_check(KbdKey *key) {
     s32 refused = 0;
@@ -74,7 +76,8 @@ static inline s32 key_mask_check(KbdKey *key) {
    barred colour on a key the input mode refuses), the mark on the palette's key, each key's glyph (a refused key shows
    a blank in the barred colour), the free keys' or phrases' texts, then the text being typed and the kanji
    candidates. scale 0 draws it full size, otherwise at 0.8 of its width.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void DispSoftkeyboard(s32 scale) {
     KbdKey *cur;
     SkQuad q;

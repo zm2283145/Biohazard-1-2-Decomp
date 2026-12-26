@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **thanatos**
 
-**This folder:** Thanatos Tyrant (type 43).
+**This folder:** The Thanatos Tyrant (enemy type 43): it chases its target, strikes, and follows players from room to room.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
@@ -140,11 +140,55 @@ Drafts that do not match the game yet: `func_006C0BE0`.
 | `Thanatos_PickAttack` | As Thanatos_PickSpottedAction, also timing its next move from the actor's step row; for a player in danger (condition 2) step 2 becomes step 1 |
 | `Thanatos_PickAttackSecondCopy` | File 2's second copy of Thanatos_PickAttack (0x00708780): it takes step 3 while unkD48 counts, keeps the table's byte at 0xD6B, and does not change step 2 for ... |
 
+### [thanatos_pick_calm_action_port_f2.c](thanatos_pick_calm_action_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Thanatos_SetTurnToPoint` |  |
+| `func_006C21E0` |  |
+| `Thanatos_AdvanceRoute` |  |
+| `Thanatos_SlideToSpot` |  |
+| `Caterpillar_SlideToSpot` | The caterpillar's Thanatos_SlideToSpot: goes to `to` over `frames` frames and turns to `yaw`; the root motion a frame is worked out from a quarter of the time |
+| `Thanatos_PauseAfterEntryStep` |  |
+| `Thanatos_PickCalmAction` |  |
+| `Thanatos_PickSpottedAction` |  |
+| `Thanatos_PickAttack` |  |
+
+### [thanatos_pick_node_f2.c](thanatos_pick_node_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Thanatos_PickRoomNode` | Picks the nav node Thanatos goes to in rooms 4, 0x50 and 0x56, by the floor it is on, once its wait is over |
+
+### [thanatos_second_kind_steps_f2.c](thanatos_second_kind_steps_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Thanatos_PickActionFromTable` | Picks his next action from a table, by chance, by his variant and by whether his target is within 300 units |
+| `Thanatos_ScriptedPatrolWalkStep` |  |
+| `Thanatos_ScriptedRouteAheadStep` |  |
+| `Thanatos_ScriptedChaseWalkStep` |  |
+| `Thanatos_StepRunAfterTargetB` | Runs after his target for 240 frames, or until he is close to it |
+
 ### [thanatos_stagger_and_hold.c](thanatos_stagger_and_hold.c)
 
 | Function | What it does |
 |---|---|
 | `Thanatos_StaggerAndHold` |  |
+
+### [thanatos_strike_and_die_f2.c](thanatos_strike_and_die_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Thanatos_StepDieB` | Dies: marks its set, plays its fall, turned round when it was in the middle of a turn, then its last motion; after a second and a half it sets the event flag ... |
 
 ### [thanatos_turn_and_watch.c](thanatos_turn_and_watch.c)
 
@@ -158,10 +202,39 @@ Drafts that do not match the game yet: `func_006C0BE0`.
 |---|---|
 | `Thanatos_TurnHeadToTarget` | Turns the Thanatos's head (bone 0x12) toward its target's head, 0x200 a frame on each axis |
 
+### [thanatos_turn_head_port_f2.c](thanatos_turn_head_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Thanatos_TurnHeadToTarget` |  |
+| `Enemy41_TurnHeadToTarget` | Enemy type 41: turns its head to its target, no more than 0x380 a frame and not when the target is hidden or behind a wall, hardly wanted, or while its motion ... |
+| `Enemy41_TurnHeadToTargetB` | The second kind of enemy type 41: as Enemy41_TurnHeadToTarget |
+
+### [thanatos_walk_steps_f2.c](thanatos_walk_steps_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Thanatos_RouteAheadStep` |  |
+| `Thanatos_ReturnHomeStep` |  |
+| `Thanatos_StepGoAfterTarget` | Goes after his target, along the nav points while something is between them, and attacks in reach |
+| `Thanatos_StepRunAfterTarget` | Runs after his target, or whoever comes near; he stops, or leaps, when his target is as far as his random number asks |
+
 ### [thanatos_walk_to_door.c](thanatos_walk_to_door.c)
 
 | Function | What it does |
 |---|---|
 | `Thanatos_WalkToDoorStep` | Action 8, step 0: walks to the door to the next room, from route point to route point, and starts step 1 when it gets there |
+
+### [thanatos_wander_step_port_f2.c](thanatos_wander_step_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Thanatos_WanderStep` | Action 1, step 0: Thanatos walks its route, from route point to route point |
 
 Made by `tools/signs.py`.

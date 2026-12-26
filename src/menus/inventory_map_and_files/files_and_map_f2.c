@@ -263,6 +263,7 @@ u32 *append_file_clut_upload_reference(u8 *o, u32 *p) {
 /* Sets the alpha blend for the item message: mode selects the clamp/test setup, blend (0 to 5) the ALPHA register
    value.
    File 2 only. */
+#if 0
 u64 *append_sprite_blend_state(u64 *p, u32 blend, s32 mode) {
     switch (mode) {
     case 0:
@@ -343,10 +344,12 @@ u64 *append_sprite_blend_state(u64 *p, u32 blend, s32 mode) {
     }
     return p;
 }
+#endif
 
 /* Writes the TEX0 and TEX1 registers for a picture of width w and height h at texture base tbp, with its
    palette at cbp, optionally preceded by a texture flush; the log2 sizes are worked out from w and h.
    File 2 only. */
+#if 0
 u64 *append_sprite_texture_setup(u64 *p, s32 tbp, s32 cbp, s32 w, s32 h, s32 flush, s32 filter) {
     s32 tw;
     s32 th;
@@ -394,6 +397,7 @@ u64 *append_sprite_texture_setup(u64 *p, s32 tbp, s32 cbp, s32 w, s32 h, s32 flu
     p[3] = 0x14;
     return p + 4;
 }
+#endif
 
 /* Returns the start of the loaded scenario data: the first of its ten entries.
    File 2 only. */

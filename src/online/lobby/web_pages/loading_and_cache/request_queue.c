@@ -24,7 +24,8 @@ extern u8 *BcImageBuf[1];           /* the buffer of each HTTP request, by its n
 #define RUNNING(r) ((NetBsReqHandler *)(r)->req)
 
 /* Clears a node of the queue that starts at head and moves it to the queue's end, where it is free again.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005E5FF0
 void bs_request_queue_free_node(BSNODE *head, BSNODE *node) {
     BSNODE *before;
@@ -58,7 +59,8 @@ void bs_request_queue_free_node(BSNODE *head, BSNODE *node) {
 
 /* BsRouteCurrent: lobby web browser, route current.
    The address of the page shown.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005E6D60
 char *BsRouteCurrent(void) {
     return BcRoute_cur->name;
@@ -66,7 +68,8 @@ char *BsRouteCurrent(void) {
 
 /* BrowserReq_Page: browser request, page.
    Queues the load of the page at *url.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BrowserReq_Page(char **url) {
     BrowserReqNode *r = (BrowserReqNode *)bs_request_queue_add((BrowserNode *)gBrowserWork->reqList, *url);
 
@@ -81,7 +84,8 @@ void BrowserReq_Page(char **url) {
 
 /* Starts a queued page request: resolves its URL against the current page, takes the page cache node and, unless it is
    cached already, an HTTP request to fill it. Results: 2 for a bad URL, 8 when there is no cache node.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 BrowserReq_StartPage
 void start_page_request(BrowserReqNode *r) {
     char url[256];
@@ -123,7 +127,8 @@ void start_page_request(BrowserReqNode *r) {
 }
 
 /* Starts a queued image request, as start_page_request does a page's; without a cache node it stays queued.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005E7940
 void bs_request_set_task_image(BrowserReqNode *r) {
     char url[256];
@@ -164,7 +169,8 @@ void bs_request_set_task_image(BrowserReqNode *r) {
 /* BrowserReq_UpdateAll: browser request, update all.
    Runs the request queue for a frame: steps each running request and takes what came of it, and starts the queued ones
    while an HTTP request is free. Once a running one has ended, the rest wait for the next frame.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BrowserReq_UpdateAll(void) {
     BrowserReqNode *r = (BrowserReqNode *)gBrowserWork->reqList;
 
@@ -202,7 +208,8 @@ void BrowserReq_UpdateAll(void) {
    the result; a finished picture gets its texture (when that fails the request fails and nothing is returned yet); a
    failed page gets the error message for the step that failed, or the address it was sent on to. The request is then
    freed. NULL while the request is still running.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 BsRequestCheck (mh1-xbox lb_tu_browser.c)
 BrowserResult *BsRequestCheck(char **url) {
     BrowserReqNode *r;
@@ -371,7 +378,8 @@ BrowserResult *BsRequestCheck(char **url) {
 
 /* BsRequestCancelAll: lobby web browser, request cancel all.
    Cancels every request: running ones are told to stop, queued and finished ones fail with result 7.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BsRequestCancelAll(void) {
     BrowserReqNode *r = (BrowserReqNode *)gBrowserWork->reqList;
 

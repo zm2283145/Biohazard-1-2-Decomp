@@ -111,4 +111,13 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `remap_item_content` | Remaps a special item's content and puts it away if it is the item in hand |
 | `report_item_transfer` | Counts an acquisition for statistics: when the owner is not in the excluded states, the local machine reports the item taken from it and the item given to the ... |
 
+### [use_at_spot_and_swing_f2.c](use_at_spot_and_swing_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Item_UseAtSpotWithServer` | Runs the use of an item at a spot, asking the server first when we play together |
+| `Task_MoveItemAlongKeyCurves` | Moves an item in the room along two curves, how it turns and how high it is, while its owner's motion runs |
+
 Made by `tools/signs.py`.

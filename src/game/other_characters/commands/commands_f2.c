@@ -1,4 +1,6 @@
 /* FILE 2 ONLY | game > other characters > commands > commands_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 /* Command states of computer-run characters. */
 
 #include "common.h"
@@ -43,7 +45,7 @@ typedef struct NpcCycle NpcCycle;
 void tick_actor_related_record_retry_sequence_candidate(Npc *n, NpcCycle *c);
 s32 Npc_GetLifeState(Npc *n);
 void publish_zero_actor_transition_payload_candidate(u8 slot);
-void pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(Npc *n, u8 kind);
+void Npc_SendActionToOthers(Npc *n, u8 kind);
 void func_006A4720(Npc *n);
 void f2_func_006A4C70(Npc *n);
 
@@ -142,7 +144,7 @@ void func_006A46A0(Npc *n) {
         n->hp = 0;
         publish_zero_actor_transition_payload_candidate(n->slot);
     }
-    pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);
+    Npc_SendActionToOthers(n, 0);
 }
 
 /* Walks the NPC to a fixed goal and, once it is within 20 units, moves the room script on.
@@ -256,7 +258,7 @@ void func_006A4BF0(Npc *n) {
         n->hp = 0;
         publish_zero_actor_transition_payload_candidate(n->slot);
     }
-    pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);
+    Npc_SendActionToOthers(n, 0);
 }
 
 /* Walks the NPC to a fixed goal and, once it is within 20 units, moves the room script on.

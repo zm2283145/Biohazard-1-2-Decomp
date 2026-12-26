@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [effects](..) > **pool**
 
-**This folder:** Creating, linking and updating effects.
+**This folder:** Smoke, sparks, blood and the like: making each effect, keeping it in the list, and moving it on each frame.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

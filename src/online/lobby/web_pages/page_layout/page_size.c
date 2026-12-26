@@ -13,7 +13,8 @@
 void grow_page_size(s32 x, s32 y);
 
 /* Grows the page to reach x, y.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005E2A20
 void grow_page_size_to_u16(s32 x, s32 y) {
     grow_page_size(x & 0xFFFF, y & 0xFFFF);
@@ -21,7 +22,8 @@ void grow_page_size_to_u16(s32 x, s32 y) {
 
 /* Grows the page to reach x, y, and works out the scroll bars' scale; a page larger than the view gets the bar of that
    direction.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005E2C00
 void grow_page_size(s32 x, s32 y) {
     if (gBrowserState->pageH < y) {
@@ -41,7 +43,8 @@ void grow_page_size(s32 x, s32 y) {
 }
 
 /* True for a page whose <CSV> block holds the lobby's data, which draws no form fields.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Page_IsDataPage(void) {
     switch (gBrowserState->pageMode) {
     case CSV_KIND_SESSION:
@@ -55,7 +58,8 @@ s32 Page_IsDataPage(void) {
 
 /* Sets the page's margins: wide ones at the top and bottom for a page with a front label, else by its style flags. A
    page with a label, a vertical scroll bar and scroll 1 (both from <GAME-STYLE>) also sets dlgHScrollState.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Page_SetMargins(u8 frontLabel, u8 scroll) {
     gBrowserState->marginTop = 0x10;
     gBrowserState->marginBottom = 0x10;

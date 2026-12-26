@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > g mutant > step_tables_f2.c */
+#include "common.h"
 /* The first table selects an action. The following tables select a step within that action. */
 #include "g_mutant_steps.h"
 

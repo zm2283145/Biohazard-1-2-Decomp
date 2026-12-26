@@ -435,6 +435,7 @@ void Licker_PickStepVariant(Thing *t) {
     }
 }
 
+/* NOT USED BY FILE 2: its own is in game/enemies/enemy_steps_and_timers_f2.c. */
 /* Sets the timers a step starts with, then picks its variant. Lying down (action 4, steps 3 and 7) takes longer or
    shorter by the difficulty, and has no end (-1) for a dead licker.
    File 1 only. */

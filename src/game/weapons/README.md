@@ -8,6 +8,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [aim_pose_and_combo_f2.c](aim_pose_and_combo_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_StepDirectionalPose` | Advances the aim's motions and blends them by how far up or down it is; while the weapon comes up the pose is blended in |
+
 ### [aiming_and_firing.c](aiming_and_firing.c)
 
 | Function | What it does |
@@ -56,7 +64,31 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
+### [repeat_shot_f2.c](repeat_shot_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_LowerWeapon` | Has the character stand again with its weapon down |
+| `Char_PickAimHeight` | Picks the row of motions for the aim's height: up, level or down |
+| `Char_GetLastFrame` | The frame at which the motion before the last one may end |
+| `Char_StepSixShotsF2` | Action 2: fires again and again, up to six times, with a motion between two shots, and stops when the weapon meets something or the last one is out |
+| `Char_StepWaitForTouchF2` | Action 1: holds a pose until something touches the character; then it goes to action 2, step 0x24, or, when that is too early, plays one more motion and stands ... |
+
 ### [shot_offsets.c](shot_offsets.c)
+
+### [strike_throw_and_aim_steps_f2.c](strike_throw_and_aim_steps_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `pick_aim_height` | Whether it aims up (0), ahead (1) or down (2) |
+| `count_own_shot` | Counts a blow of our own character |
+| `Char_StepRowOfBlows` | Strikes up to three times, each blow from its own frame on, high, ahead or low as it aims; a blow that hits a wall ends the row |
+| `Char_StepSingleShot` | Fires or throws once, then puts the weapon in place again; with empty hands it stands |
+| `Char_StepAimWhileWalking` | Step 0x32: walks with the weapon drawn, follows the target with it, and fires, again and again with a weapon that can |
 
 ### [weapon_motion_tables_f1.c](weapon_motion_tables_f1.c)
 

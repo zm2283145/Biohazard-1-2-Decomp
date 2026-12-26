@@ -102,7 +102,8 @@ void repeat_npc_sound(Obj250L *e) {
 
 /* Lowers a bound model slot along the keyed heights while the task is awake; at the last key it raises its event flag
    and sounds 0x82, a step later it writes the matrix back and ends.
-   Both games; File 2 sounds the start, ignores awake, sets flag 0x17 and lifts instead of dropping. */
+   Both games; File 2 sounds the start, ignores awake, sets flag 0x17 and lifts instead of dropping.
+   Both games. */
 /* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
 #pragma push
 #pragma opt_loop_invariants off

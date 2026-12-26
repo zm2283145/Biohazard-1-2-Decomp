@@ -19,35 +19,40 @@
     return 0
 
 /* &lt;
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH1 0x005FFD90
 s32 add_less_than_entity(u8 **cur, u8 *text) {
     ADD_ENTITY('<');
 }
 
 /* &gt;
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH1 0x005FFE00
 s32 add_greater_than_entity(u8 **cur, u8 *text) {
     ADD_ENTITY('>');
 }
 
 /* &quot;
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH1 0x005FFE70
 s32 add_quote_entity(u8 **cur, u8 *text) {
     ADD_ENTITY('"');
 }
 
 /* &amp;
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH1 0x005FFEE0
 s32 add_ampersand_entity(u8 **cur, u8 *text) {
     ADD_ENTITY('&');
 }
 
 /* &nbsp;
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH1 0x005FFF50
 s32 add_nbsp_entity(u8 **cur, u8 *text) {
     ADD_ENTITY(HTML_CHAR_NBSP);

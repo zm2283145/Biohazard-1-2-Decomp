@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > zombie > zombie_24_f2.c */
+#include "common.h"
 /* Zombie (type 1). */
 
 #include "thing.h"

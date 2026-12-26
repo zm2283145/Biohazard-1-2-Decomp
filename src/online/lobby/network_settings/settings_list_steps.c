@@ -20,7 +20,8 @@
 /* One frame of the settings list screen. Returns 0 while it stays open, 1 to use the chosen setting, 2 to start the
    game disc's network setup guide, -1 when cancel was pressed (a question whether to leave follows) and -2 when the
    memory card changed and the list must be read again.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Yn_NetcnfMenuMove(void) {
     s32 i;
     s32 r;

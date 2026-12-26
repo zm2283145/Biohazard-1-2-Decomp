@@ -1,4 +1,6 @@
 /* FILE 2 ONLY | game > other characters > scripted jobs > scripted_jobs_3_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 /* Scripted jobs of computer-run characters. */
 
 #include "common.h"
@@ -31,7 +33,7 @@ s32 Npc_GetLifeState(Npc *n);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 s32 tick_actor_related_record_retry_sequence_candidate(Npc *n, void *retry);
 void publish_zero_actor_transition_payload_candidate(u8 slot);
-s32 pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(Npc *n, s32 a);
+s32 Npc_SendActionToOthers(Npc *n, s32 a);
 void func_006F8410(Npc *n);
 
 typedef struct {
@@ -116,7 +118,7 @@ void func_006F8380(Npc *n) {
             n->hp = 0;
             publish_zero_actor_transition_payload_candidate(n->slot);
         }
-        pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);
+        Npc_SendActionToOthers(n, 0);
     }
 }
 

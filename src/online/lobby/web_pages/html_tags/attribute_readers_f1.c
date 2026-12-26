@@ -14,7 +14,8 @@
 
 
 /* <IMG ALT=...>: keeps the image's alternative text, with its entities turned into characters.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH1 0x005FE6B0
 s32 read_image_alt_attribute(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->imgAlt, sizeof(gHtml->imgAlt));
@@ -24,7 +25,8 @@ s32 read_image_alt_attribute(u8 **cur, u8 *text) {
 
 /* tagAct_714: web page, handle HTML tag 714.
    <AREA ALT=...>: keeps the area's alternative text.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH1 0x005FEA60
 s32 tagAct_714(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->area.alt, sizeof(gHtml->area.alt));
@@ -33,7 +35,8 @@ s32 tagAct_714(u8 **cur, u8 *text) {
 
 /* tagAct_191: web page, handle HTML tag 191.
    <FONT COLOR=...>: keeps the font colour as text.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH1 0x005FF580
 s32 tagAct_191(u8 **cur, u8 *text) {
     get_tag_in_parameter(cur, gHtml->fontAttr.color, sizeof(gHtml->fontAttr.color));

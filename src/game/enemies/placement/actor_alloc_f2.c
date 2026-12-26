@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > placement > actor_alloc_f2.c */
+#include "common.h"
 /* Allocating an enemy model node and loading its descriptor resources in File 2. */
 
 #include "enemy_placement.h"

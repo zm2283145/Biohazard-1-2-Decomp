@@ -197,7 +197,7 @@ s32 run_desperate_times_enemy_set_operation(void *set, void *work, u8 step, u8 v
     return r;
 }
 
-void f2_func_006600E0(u8 node, u8 edge, s32 value);
+void Door_DamageAndTellOthers(u8 node, u8 edge, s32 value);
 s8 func_005CDEB0(s8 from, s8 to, s8 *fwd, s8 *back);
 
 /* The gate of an enemy set at a two-way door to room `to`: 0 when the route has no door either way; when its wait has
@@ -216,8 +216,8 @@ s32 func_006B2B60(EnemySet *rec, EnemySetRouteWork *place, s8 to) {
     if (--place->wait <= 0) {
         aux = (s16)get_enemy_type_route_value(rec);
         place->wait = read_record_type_route_wait_parameter_candidate(rec);
-        f2_func_006600E0(rec->room, edgeBack, aux);
-        f2_func_006600E0(to, edgeFwd, aux);
+        Door_DamageAndTellOthers(rec->room, edgeBack, aux);
+        Door_DamageAndTellOthers(to, edgeFwd, aux);
     }
     if (test_route_edge_bit_in_node_halfword_offset_six_candidate(to, edgeFwd) == 0 && test_route_edge_bit_in_node_halfword_offset_zero_candidate(to, edgeFwd) == 0) {
         r = 1;

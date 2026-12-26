@@ -38,7 +38,7 @@ void func_7EA9E0(ActorF2 *a, s32 b);
 void func_7DA650(ActorF2 *a, s32 b);
 extern Thing *D_24B298;
 extern void (*D_0074DAA0[])(ActorF2 *);
-void func_006D3980(ActorF2 *t);
+void Enemy_RecoverFromHit(ActorF2 *t);
 
 s32 resolve_resource_byte_id_table32(u8 id);
 void Task_LiftRoomModelWithSound(void);
@@ -130,14 +130,14 @@ s32 func_006D9760(s32 *id) {
 }
 
 /* Runs the handler for the enemy's current substate with its target in D_24B298 and the target's position in unkC60;
-   func_006D3980 without a target.
+   Enemy_RecoverFromHit without a target.
    File 2 only. */
 void func_006DC4F0(ActorF2 *t) {
     Thing *tg = (Thing *)t->target;
 
     D_24B298 = tg;
     if (tg == NULL) {
-        func_006D3980(t);
+        Enemy_RecoverFromHit(t);
         return;
     }
     /* match: read through its address so that the global is loaded again after the store. */

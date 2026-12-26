@@ -28,7 +28,8 @@ char gEntityChars[9] = { 0x3C, 0x3E, 0x22, 0x26, 0x20, 0x22, 0x22, 0x27, 0x27 };
 #endif
 
 /* Replaces each entity in s by its character, in place.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void check_special_character(char *s) {
     char *p;
     char *e;

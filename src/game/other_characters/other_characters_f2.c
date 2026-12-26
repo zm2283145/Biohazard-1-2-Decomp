@@ -1,4 +1,6 @@
 /* FILE 2 ONLY | game > other characters > other_characters_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 /* Other characters. */
 
 #include "common.h"
@@ -61,7 +63,7 @@ f32 Char_GetDistance(void *o, f32 *pos);
 void Npc_WalkTo(ActorF2 *a, f32 *to);
 void Nav_GetNodePos(f32 *out, u8 node);
 s32 test_registry_entity_owned_by_current_local_actor(s32 kind, u8 slot);
-s32 pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(ActorF2 *t, s32 a);
+s32 Npc_SendActionToOthers(ActorF2 *t, s32 a);
 
 extern RouteCopy D_00750E90;
 extern u8 D_00750EA8[];
@@ -215,7 +217,7 @@ void func_00712EB0(ActorF2 *a) {
             a->act[0] = 0;
             a->unkFEB = 2;
             FIELD(a, u8, 1) = 1;
-            pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(a, 0);
+            Npc_SendActionToOthers(a, 0);
         }
     } else {
         a->unkFEF = 0;
@@ -306,7 +308,7 @@ void func_007133F0(ActorF2 *a) {
             } else {
                 a->unk1168 = 2;
             }
-            pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(a, 1);
+            Npc_SendActionToOthers(a, 1);
         }
     }
 }
@@ -321,7 +323,7 @@ void func_007134E0(ActorF2 *a) {
         a->unk103E++;
         func_007131A0(a);
         a->unk1168 = 0;
-        pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(a, 1);
+        Npc_SendActionToOthers(a, 1);
     }
 }
 
@@ -333,7 +335,7 @@ void func_007135B0(ActorF2 *a) {
     ActorF2_EnterState(a, 2);
     if (!(40.0f <= Char_GetDistance(a, a->unk113C))) {
         func_007131A0(a);
-        pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(a, 1);
+        Npc_SendActionToOthers(a, 1);
     }
 }
 

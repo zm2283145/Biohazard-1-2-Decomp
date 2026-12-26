@@ -13,7 +13,8 @@
 #pragma optimization_level 4
 
 /* Empties the page's texture list and takes up to 500 work objects for the page's items.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Page_AllocObjs(void) {
     u16 i;
 

@@ -106,7 +106,7 @@ void func_006F70D0(Thing *t);
 s32 Npc_GetLifeState();
 s32 tick_actor_related_record_retry_sequence_candidate(u8 *, u8 *);
 s32 publish_zero_actor_transition_payload_candidate(u8);
-s32 pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(u8 *, s32);
+s32 Npc_SendActionToOthers(u8 *, s32);
 s32 func_007037C0(u8 *);
 s32 func_00703840();
 s32 func_00703A60();
@@ -957,7 +957,7 @@ void func_00703740(u8 *arg0) {
         *(s16 *)((u8 *)arg0 + 0x540) = 0;
         publish_zero_actor_transition_payload_candidate(*(u8 *)((u8 *)arg0 + 0xFD1));
     }
-    pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(arg0, 0);
+    Npc_SendActionToOthers(arg0, 0);
 }
 
 /* Sets flag 0x4000 on the actor and clears bit 0 of its control value, then runs the next step when the actor is

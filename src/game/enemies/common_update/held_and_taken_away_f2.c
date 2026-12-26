@@ -1,5 +1,6 @@
 // cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 2 ONLY | game > enemies > common update > held_and_taken_away_f2.c */
+#include "common.h"
 /* Character action 5 steps while held by an enemy. */
 
 #include "held_grabbed.h"

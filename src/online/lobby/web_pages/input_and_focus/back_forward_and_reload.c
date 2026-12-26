@@ -32,7 +32,8 @@
    File 2 also moves an open list's cursor (Select_Down, Select_Up), and has Tab for the next object, Esc or cancel to
    close the list, and Page Up and Page Down to scroll it; File 1 has none of these, and a move there lets go of the
    page object in use (activeObj).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 Page_Navigate (mh2-decomp, CC0): src/lobby/page_focus.c
 void Page_Navigate(void) {
     StickSpeeds speed;
@@ -288,7 +289,8 @@ void Page_Navigate(void) {
 }
 
 /* Opens the next page of the history, or shows this one again when there is none.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F9440
 void historyForward(void) {
     char *url;
@@ -308,7 +310,8 @@ void historyForward(void) {
 }
 
 /* Goes back in the history: shows the page again when there is nowhere to go, else opens the page before.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0073C2A0
 // src: MH1 0x005F94B0
 void Browser_GoBack(void) {
@@ -329,7 +332,8 @@ void Browser_GoBack(void) {
 
 /* Asks for the page again when the browser may reload it and no style wait is running; with nothing to ask for, shows
    the page as it is.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Page_ReloadOrShow(void) {
     char *url;
 
@@ -357,7 +361,8 @@ void Page_ReloadOrShow(void) {
 /* Scrolls a page that has the right scroll bar (PAGE_STYLE_VSCROLL): by 20 when the pointer, moved by the left stick or
    by the directions and arrow keys, is at the view's edges; by the right stick (2 a step, 4 when fully tilted); with
    the four scroll buttons; by 360 with Page Up and Page Down; to the top or the end with Home and End.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 Page_ScrollInput (mh2-decomp, CC0): src/lobby/page_input.c (MH2 tests the pointer style bit)
 void Page_ScrollInput(void) {
     StickSteps dx = D_005E1A60;
@@ -444,7 +449,8 @@ void Page_ScrollInput(void) {
    its own bar: the press on the thumb notes where it was taken (dragX, dragY, dragOfs), and the drag moves the thumb
    and the first option shown. Otherwise the page's bars: the drag moves the thumb and the page with it, the thumbs
    kept on their tracks (the right one is shorter by the status bar when the page has one).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 Page_DragScroll (mh2-decomp, CC0): src/lobby/page_input.c
 void Page_DragScroll(void) {
     BrowserObj *select;

@@ -1,8 +1,13 @@
 /* FILE 2 ONLY | game > player > action_tables_f2.c */
+#include "common.h"
 /* The action byte selects a handler, which can dispatch again using the step byte. */
 #include "char_action_steps.h"
 
 /* Actions. */
+void Char_StepHoldMotionUntilTold(DrawObjFull *o);
+void Char_StepLeaveLadder(DrawObjFull *o);
+void Char_StepThrownDown(DrawObjFull *o);
+
 CharStep jtbl_006DECD0[14] = {
     Char_ActAppear,
     Char_RunKindStep,
@@ -71,7 +76,7 @@ CharStep jtbl_006DED10[226] = {
     (CharStep)func_00645DD0,
     func_00646710,
     actor_action_one_state2d_snap,
-    Char_StepScriptedPickUp,
+    Char_StepHoldMotionUntilTold,
     Char_StepTakeInHand,
     /* 0x30 to 0x3F */
     actor_action_one_state30_clear_actor_active1_candidate,
@@ -79,7 +84,7 @@ CharStep jtbl_006DED10[226] = {
     Char_StepStand,
     Char_StepDoorAlign,
     (CharStep)func_006481F0,
-    f2_func_006482D0,
+    Char_StepLeaveLadder,
     func_006487D0,
     func_00648D30,
     Char_StepReload,
@@ -122,13 +127,13 @@ CharStep jtbl_006DED10[226] = {
     func_0063FC40,
     (CharStep)func_00647490,
     Char_StepDoorAlign,
-    f2_func_006482D0,
+    Char_StepLeaveLadder,
     actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate,
     /* 0x60 to 0x6F */
     func_0060C370,
     align_scripted_target_wait_then_move,
     (CharStep)Char_PlayConditionMotion,
-    f2_func_006482D0,
+    Char_StepLeaveLadder,
     align_state64_play_two_descriptors_turn,
     Char_WalkThroughDoorForActions42And65,
     Char_StepCrawlUnder,
@@ -250,7 +255,7 @@ CharStep jtbl_006DED10[226] = {
     play_d2_d3_recovery_motion,
     play_d4_d5_two_stage_motion,
     play_d4_d5_two_stage_motion,
-    f2_func_00558E50,
+    Char_StepThrownDown,
     Char_StepScriptedMotionD7,
     Char_StepScriptedMotionD8,
     Char_StepScriptedMotionD9,

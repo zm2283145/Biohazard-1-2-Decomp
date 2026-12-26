@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **severed arms**
 
-**This folder:** Pair of severed arms (type 59).
+**This folder:** The pair of severed arms (enemy type 59): how they grab a player, let go, and where a hit on them lands.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

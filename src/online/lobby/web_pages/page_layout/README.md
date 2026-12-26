@@ -15,11 +15,11 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Layout_CellChainEnd` | The first cell of a ROWSPAN chain (followed up its spanPrev links); its index |
 | `Layout_RowSpanCell` | A cell of a row that a cell above spans into (ROWSPAN): it takes that cell's place, width and span, and is closed at once |
 | `Layout_CellColSpan` | After a cell with COLSPAN: the cells it covers (each continues it) |
-| `Layout_BeforeOpen` | Before &lt;TABLE>, &lt;TR>, &lt;TH> or &lt;TD> (kind, HTML_CELL_\*): closes what the new one cannot be inside, and opens a missing &lt;TABLE> or &lt;TR>. File 1 JP/US + |
+| `Layout_BeforeOpen` | Before &lt;TABLE>, &lt;TR>, &lt;TH> or &lt;TD> (kind, HTML_CELL_\*): closes what the new one cannot be inside, and opens a missing &lt;TABLE> or &lt;TR>. File 1 JP/US + File 2 ... |
 | `Layout_BeforeClose` | Before &lt;/TABLE>, &lt;/TR>, &lt;/TH> or &lt;/TD> (kind, HTML_CELL_\*): closes what is open inside it, and opens a missing &lt;TR> or &lt;TD> (an empty table or row) |
 | `Html_CloseTables` | Closes every open table, row and cell |
 | `Layout_DrawCellBox` | Draws a cell's box and background (from the background stack) |
-| `Layout_CellSkipSpaces` | Skips spaces at text in a cell, but only while the cell's line is still empty and the cell is not PRE. File 1 JP/US + |
+| `Layout_CellSkipSpaces` | Skips spaces at text in a cell, but only while the cell's line is still empty and the cell is not PRE. File 1 JP/US + File 2 only |
 | `Layout_CellRule` | Layout_Rule in a cell: an &lt;HR> (measuring: widens the cell) |
 | `Layout_CellWrapBefore` | Layout_WrapBefore in a cell: wraps before a thing of width w unless it fits (or NOWRAP); moves \*xPtr, \*yPtr to where it goes (measuring: widens the cell) |
 | `Layout_CellSelectEnd` | Layout_SelectEnd in a cell: &lt;/SELECT>'s box (measuring: widens the cell) |
@@ -32,7 +32,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `Layout_CellAbove` | The cell of the row above in the same column that spans down into this row (ROWSPAN >= 2), or NULL. File 1 JP/US + |
+| `Layout_CellAbove` | The cell of the row above in the same column that spans down into this row (ROWSPAN >= 2), or NULL. File 1 JP/US + File 2 only |
 | `Layout_MergeColumns` | Merges a row's column edges into the table's (both n long): a fixed (WIDTH) edge wins, and the columns after a moved edge move with it |
 | `Layout_MeasureColumns` | From a table's first row, on the pass given by measure: works out the column widths from what is in the cells, sets each cell's place and width, and returns ... |
 | `Layout_CellInput` | Places a form field w wide in the current table cell: while the page is measured, adds the field's box to the cell's widest and narrowest widths; after that, ... |
@@ -95,7 +95,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `set_align_data` | Sets the x offset of the cell's current line: centred for ALIGN=CENTER, inside &lt;CENTER> and in a &lt;TH>, at the right for ALIGN=RIGHT, else 0 |
 | `Layout_OpenCell` | Opens a table, row or cell of the kind (1 &lt;TABLE>, 2 &lt;TR>, 3 &lt;TH>, 4 &lt;TD>): the next of cells[], pushed on the cell stack and (measuring) linked as its ... |
 | `Layout_TableFromAttrs` | A table takes &lt;TABLE>'s attributes (measuring) |
-| `Layout_TableOrigin` | A table's origin: on the page at the pen (centred in &lt;CENTER>), or in its cell, aligned by the cell's ALIGN and VALIGN. File 1 JP/US + |
+| `Layout_TableOrigin` | A table's origin: on the page at the pen (centred in &lt;CENTER>), or in its cell, aligned by the cell's ALIGN and VALIGN. File 1 JP/US + File 2 only |
 | `start_row_layout` | While measuring, gives a new row its number and its table's settings, &lt;TR>'s attributes and the table's width less its border and spacing |
 | `Layout_RowOrigin` | A row's origin: its table's origin and the rows so far |
 | `start_cell_layout` | Gives a new cell the next column of its row; while measuring, also the row's settings, with &lt;TD>'s own ALIGN and VALIGN first |

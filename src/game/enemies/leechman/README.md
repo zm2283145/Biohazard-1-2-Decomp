@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **leechman**
 
-**This folder:** Leechman (type 27).
+**This folder:** The Leech Man (enemy type 27): choosing what to do next, and where it stands against its victim.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

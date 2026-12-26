@@ -16,7 +16,8 @@ typedef struct {
 
 /* The label of item id: a fixed text from 10000 up, else the name found in the label file; 0 when the file is not
    loaded or has no such item.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 char *lookup_item_label(u16 id) {
     s32 last;
     s32 item; /* match: the item number as an int of its own (a u16 local would take the lowest register) */

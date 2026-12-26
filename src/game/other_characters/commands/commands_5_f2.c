@@ -1,4 +1,6 @@
 /* FILE 2 ONLY | game > other characters > commands > commands_5_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 /* Command states of computer-run characters. */
 
 #include "common.h"
@@ -23,7 +25,7 @@ void func_006A4D80(ActorF2 *t);
 void func_006A4E50(ActorF2 *t);
 void initialize_idle_and_immediately_advance_scenario29_phase_candidate(ActorF2 *t);
 void func_006A4820(ActorF2 *t);
-void f2_func_006A48F0(ActorF2 *t);
+void Npc_StandByThenHide(ActorF2 *t);
 
 void advance_room_route_script_phase_and_clear_local_subphase_state_candidate(ActorF2 *a);
 
@@ -67,7 +69,7 @@ void func_006A4720(ActorF2 *t) {
         func_006A4820(t);
         break;
     case 2:
-        f2_func_006A48F0(t);
+        Npc_StandByThenHide(t);
         break;
     }
 }

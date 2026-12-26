@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **caterpillar**
 
-**This folder:** Giant caterpillar (type 10).
+**This folder:** The giant caterpillar (enemy type 10): its moves, and the tables it picks its next move from at random.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
@@ -124,6 +124,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `next_route_node` | Goes on to the next node of the route to its target |
 | `measure_goal_distance` | How far it is from the next place of its route, on the floor |
 
+### [caterpillar_choose_next_f2.c](caterpillar_choose_next_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Caterpillar_ChooseNextF2` | Gives it its shapes back and has it choose: going away when it lost much health, an attack to the side its target is on, or the next move of its pattern |
+
 ### [caterpillar_crawl_along_route_f1.c](caterpillar_crawl_along_route_f1.c)
 
 **File 1 only.**
@@ -131,6 +139,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Caterpillar_CrawlAlongRoute` | Action 1, step 2: picks the next route node and crawls toward it with motion 4 until within 30 units of its target |
+
+### [caterpillar_dives_f2.c](caterpillar_dives_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Caterpillar_TurnRound` | Turns round on the spot, to one side in step 7 and to the other in step 8 |
+| `Caterpillar_DiveAndComeUp` | Dives into the floor where it stands, then comes up ahead, turning towards its goal on the way |
+| `Caterpillar_WaitThenComeOut` | Hides until its set is let out and its wait is over, then comes out into the room |
+| `Caterpillar_RiseAndLunge` | Rises before its target and throws itself at it |
 
 ### [caterpillar_flinch_back.c](caterpillar_flinch_back.c)
 
@@ -154,6 +173,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
+### [caterpillar_routes_f2.c](caterpillar_routes_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `keep_chasing` | Keeps it running after its target: starts the motion, with its cry, or lets it go on |
+| `Caterpillar_CrawlAlongRoute` | Crawls to its goal from one nav node to the next and looks for a target on the way |
+| `Caterpillar_CrawlAfterTarget` | Goes after its target, round what is in the way |
+| `Caterpillar_RunToSpot` | Runs to a spot by the nav nodes |
+
 ### [caterpillar_saved_pose_f2.c](caterpillar_saved_pose_f2.c)
 
 **File 2 only.**
@@ -162,6 +192,16 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Caterpillar_SetGoalToNearestNode` | When node is positive and we have authority over the actor, looks up the group 2 route node nearest to it, keeps the node and its position as the actor's goal ... |
 | `Caterpillar_MeasureSavedPoseDistance` | When the saved action is 1 or 5, measures how far the actor is from its saved place and heading; returns 1 within 500 units and notes whether it is more than ... |
+
+### [caterpillar_start_and_update_f2.c](caterpillar_start_and_update_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Caterpillar_InitF2` | Sets the caterpillar up: its first target, its nav nodes for the room, and the action it starts with |
+| `Caterpillar_UpdateF2` | Runs the caterpillar for a frame: its target, a hit, its action, how it moves, bleeds, turns its head and tilts to the floor, and tells the others when its ... |
+| `Caterpillar_TurnHitPart` | Lets the part of its body that was hit give way to the blow, then come back over some frames |
 
 ### [caterpillar_tilt_f2.c](caterpillar_tilt_f2.c)
 

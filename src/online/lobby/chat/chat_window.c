@@ -14,7 +14,8 @@
 
 /* Reads the scroll-down keys of the chat and message lists: down on the pad or the down arrow key gives 1 and the page
    down key gives 5; it repeats after 20 frames and then every 4.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Chat_ReadScrollKeys(void) {
     NetPadState *pad = &gNetPad;
 
@@ -116,14 +117,16 @@ void ChatLog_AddMessage(char *from, char *name, char *text, s32 a, s32 b, s32 c,
 #endif
 
 /* Empties the chat log.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void clear_chat_log(void) {
     memset(CHAT_LOG, 0, 0xF48);
 }
 
 /* Sets the text colour for one line of the chat log: kind 0 the sender's mark, kind 1 the name (our own stands out),
    kind 2 the message. A digit in the mark picks one of eight colours.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void ChatLog_SetLineColour(s32 i, u8 kind) {
     u8 *work = (u8 *)(gScreenWorkMem[0] + BY_GAME(0xD7640, 0xC2100));
     s32 c;                          /* match: held unmasked, each use takes its byte */
@@ -168,7 +171,8 @@ void mask_dictionary_terms(char *text);
 
 /* Tells whether the text can be sent: 1 once its dictionary terms are masked (mask_dictionary_terms), unless it
    holds only full-width spaces.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Chat_CanSend(char *text) {
     u16 c;
     s32 i;
@@ -192,7 +196,8 @@ s32 Chat_CanSend(char *text) {
 }
 
 /* Shows the row's button beside it, lower for the second kind, while the pad hint is up.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void update_chat_row_markers(s8 *w) {
     if (D_0062EB40[w[3]] == 0) {
         w[1] = 0;
@@ -207,7 +212,8 @@ void update_chat_row_markers(s8 *w) {
 }
 
 /* Clears a line that starts with a full-width space; keeps any other.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Text_CensorEntry(u8 *text, s32 size) {
     if (text[0] == 0x81 && text[1] == 0x40) {
         memset(text, 0, size);
@@ -233,7 +239,8 @@ void Text_CensorEntry(u8 *text, s32 size) {
    (3) The byte after the match is read through its address taken as a number, as Page_Click reads its objects:
    the original adds the 1 in a register outside the separator loop instead of in the load.
    The second separator loop shares the first one's counter; the masking loop has its own.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void mask_dictionary_terms(char *text) {
     char *word;
     char *hit;

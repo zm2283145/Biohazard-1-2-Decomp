@@ -63,6 +63,7 @@ s32 Char_CheckWalk(DrawObjFull *o, u8 set) {
     return 0;
 }
 
+/* NOT USED BY FILE 2: its own is in game/player/movement/action_checks_f2.c. */
 /* Starts running when forward and run are held, unless the character is dying (status flag 8): the running step of
    step set `set`. Returns 1 when it started.
    File 2 has its own copy of this function in the *_f2.c files of this folder.
@@ -267,6 +268,7 @@ s32 Char_CheckMarkRunAim(DrawObjFull *o) {
     return 0;
 }
 
+/* NOT USED BY FILE 2: its own is in game/player/movement/action_checks_port_f2.c. */
 /* Looks at what is ahead with Char_ProbeAhead (55 ahead, 75 when the condition is danger, behind when backing
    away). When confirm (0x20) is pressed at a step, ledge or the like it starts climbing it (action 1, steps 0x13,
    0x47, 0x14, 0x3B or 0x56 to 0x58). Otherwise, for our own player pushing forward against a wall 96 ahead for one
@@ -532,7 +534,7 @@ s32 Char_CheckZonesAndIdle(DrawObjFull *o) {
     return 0;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
+/* NOT USED BY FILE 2: its own is in game/player/movement/action_checks_f2.c. */
 /* Starts a turn from the turn buttons (8 turns left, 4 right) with the entries of step set `set`. Standing: turns
    while a button is held. Walking, backing away, running and the other motions: turn when a button is pressed (a
    quick turn) and keep turning while it is held (sub-step 1 set to 1). The entry depends on the motion. Returns 1

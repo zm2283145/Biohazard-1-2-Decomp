@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **queen leech**
 
-**This folder:** Queen leech (type 19).
+**This folder:** The Queen Leech (enemy type 19), a boss: its moves, the tables it picks them from, and the bursts of its death.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

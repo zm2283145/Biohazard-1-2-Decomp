@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > paired_motions_f2.c */
+#include "common.h"
 /* Motion references for the paired character reactions. The handlers
    pass a reference from these tables to Char_StartMotionRef. */
 #include "motion_ref.h"

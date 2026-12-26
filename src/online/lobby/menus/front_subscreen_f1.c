@@ -11,7 +11,8 @@
 
 /* Runs the sub-screen at unk8D0: clears its work and starts it, then steps it; when it returns -2 the front end goes
    back to step 0 (from mode 4, to sub-step 6).
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 /* match: this unit's switch indexes with addi, which mwcc 3.0.3-020716 emits and the default 3.0b52 does not. */
 void func_005A9930(NetFrontWork *w) {
     switch (w->step) {
@@ -55,7 +56,8 @@ void func_005A9930(NetFrontWork *w) {
    soft keyboard, the question before sending, the sending and its answer), step 6 adding the sender to the block
    list, step 7 adding the sender to the friends and saving the network file. Steps 2 and 4 wait for a choice to
    be confirmed.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 /* match: MatchEntry_Cancel and MatchEntry_Enter are called with the front work and this screen's work, as
    member_list.c calls them */
 s32 func_005A9A20(NetFrontWork *w, u8 *sub) {

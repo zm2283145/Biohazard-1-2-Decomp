@@ -1,4 +1,6 @@
 /* FILE 2 ONLY | game > other characters > other_characters_3_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 /* GAME.BIN, File 2 only: small functions of File 2's own code (no File 1 twin): room objects, the NPCs' per-frame
    updates, messages that carry the state of an enemy set's actor, and actions an actor is put into. */
 
@@ -17,7 +19,7 @@ typedef struct NpcCycle NpcCycle;
 s32 Npc_GetLifeState(Npc *n);
 void tick_actor_related_record_retry_sequence_candidate(Npc *n, NpcCycle *cycle);
 void publish_zero_actor_transition_payload_candidate(u8 slot);
-void pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(Npc *n, u8 kind);
+void Npc_SendActionToOthers(Npc *n, u8 kind);
 void service_actor_resource_and_pose_helpers_without_action_dispatch_candidate(Npc *n);
 void flush_queued_actor_control_publication_candidate(Npc *n);
 void schedule_actor_transition_messages_by_half_counter_modulo_thirty_and_action_candidate(Npc *n);
@@ -58,7 +60,7 @@ void func_006A0A10(Npc *n) {
         n->hp = 0;
         publish_zero_actor_transition_payload_candidate(n->slot);
     }
-    pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);
+    Npc_SendActionToOthers(n, 0);
 }
 
 /* Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it.

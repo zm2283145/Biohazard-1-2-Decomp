@@ -33,7 +33,8 @@ typedef struct BSSPRITE {
 } BSSPRITE;
 
 /* Fills the rectangle from x0, y0 to x1, y1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005E5E20 (BsDrawRectangle, which MH1 has and Outbreak does not link)
 void Prim_DrawRect(f32 x0, f32 y0, f32 x1, f32 y1, u32 color) {
     BSQUAD q;
@@ -48,7 +49,8 @@ void Prim_DrawRect(f32 x0, f32 y0, f32 x1, f32 y1, u32 color) {
 
 /* Draws a part of texture tex (u0, v0 to u1, v1) in the rectangle x0, y0 to x1, y1. File 1 stops one texel before u1
    and v1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Prim_DrawSprite(s32 color, s32 tex, s32 x0, s32 y0, s32 x1, s32 y1, s32 u0, s32 v0, s16 u1, s16 v1) {
     BSSPRITE s;
 

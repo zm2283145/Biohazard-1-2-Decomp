@@ -21,7 +21,8 @@ s32 FrontMenu_NextState(void *, s8 *);
 void Screen_MakeKindWidgets(void *, s32);
 
 /* Runs front-end screen 10: its first step sets it up, the second runs it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void FrontMenu_Run(NetFrontWork *w) {
     switch (w->step) {
     case 0:
@@ -34,7 +35,8 @@ void FrontMenu_Run(NetFrontWork *w) {
 }
 
 /* Sets the menu screen up: clears the widgets and the screen's work, then runs its first step.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void FrontMenu_Setup(NetFrontWork *w) {
     w->step++;
     clear_overlay_callback_pool();
@@ -45,7 +47,8 @@ void FrontMenu_Setup(NetFrontWork *w) {
 /* The running step of front-end screen 10: runs the menu's current step; when the player backs out (-2),
    FrontEnd_GoToScreen2 leaves for front-end screen 2 (in File 1, screen 12 when byte 3 of gLobbyRecord is 0), with the
    screen's steps back at 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void FrontMenu_RunStep(NetFrontWork *w) {
     w->unk456 = 1;
     switch (func_005BF800(w)) {
@@ -60,7 +63,8 @@ void FrontMenu_RunStep(NetFrontWork *w) {
 }
 
 /* Runs the step held in the menu screen's work (File 2 has only the first two); -1 for any other step.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 func_005BF800(NetFrontWork *w) {
     s8 *step = (s8 *)w->unk8D0;
 
@@ -82,7 +86,8 @@ s32 func_005BF800(NetFrontWork *w) {
 /* NOT USED BY FILE 2: its own is in online/lobby/menus/menu_screens_f2.c. */
 /* Screen 10's first step: puts up the widgets of menu table 0x1F with the cursor on the choice made last time. Which
    menu this is is not known yet.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 FrontMenu_FirstStep(void *a, s8 *p) {
     p[0]++;
     p[6] = p[4];
@@ -168,7 +173,8 @@ s32 FrontMenu_MoveCursor(void *work, s8 *step) {
 }
 #else
 /* The menu screen's second step: moves the cursor; confirming takes the entry and goes on, cancelling returns -2.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 s32 FrontMenu_MoveCursor(void *w, s8 *step) {
     switch (step[1]) {
     case 0:

@@ -909,7 +909,7 @@ address,size,name,source
 0x5bc380,704,dispatch_ce_nine_motion_indexed_surface,src/game/not_sorted_yet/not_sorted_yet.c
 0x5bc640,380,Command_UpdateEndFlags,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x5bc7c0,308,Npc_StepWay,src/game/not_sorted_yet/collision_and_npc_movement.c
-0x5bc900,320,,
+0x5bc900,312,Npc_WayStand,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x5bca40,496,Char_TurnToward,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x5bcc30,452,Npc_WayWalkTo,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x5bce00,480,tick_FB7_two_point_approach_using_substate_six_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
@@ -1417,7 +1417,7 @@ address,size,name,source
 0x5ec010,208,,
 0x5ec0e0,24,CharModel_ReleaseMotionSet,src/game/game_flow/game_setup/model_loading.c
 0x5ec100,368,CharModel_EnsureSlot,src/game/game_flow/game_setup/model_loading.c
-0x5ec270,176,,
+0x5ec270,168,CharModel_ClearSlot,src/game/game_flow/game_setup/model_loading.c
 0x5ec320,116,Npc_LoadModelSlot,src/game/game_flow/game_setup/model_loading.c
 0x5ec3a0,64,,
 0x5ec3e0,948,MotionEvents_Set2,src/game/player/motion_events/motion_events_set2.c

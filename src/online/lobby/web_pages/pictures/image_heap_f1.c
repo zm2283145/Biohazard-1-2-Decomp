@@ -9,7 +9,8 @@
 
 
 /* Frees everything on the image heap (sets it up again).
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH2 0x007513E0
 // src: MH1-SYM lobby 0x005ED940
 void _png_free_all(void) {

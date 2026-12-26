@@ -42,7 +42,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `sk_cursor_mv` | The pad's direction buttons (keys, with key repeat): on the key grid, move the key cursor (off the grid past the top or bottom row); while converting, Up and ... |
 | `sk_moji_input` | Types a character key: a half-width board types one byte into the text; a full-width board types the character into the letters typed, or joins a voicing mark ... |
 | `SoftKeyboard_move` | Runs the keyboard for one frame: the USB keyboard, then the pad (held: the buttons held; pressed: those newly pressed) |
-| `kbd_Disp_KouhoGun` | Draws the kanji candidate box while converting: three candidates, the chosen one in colour, and "n/total". File 1 JP/US + |
+| `kbd_Disp_KouhoGun` | Draws the kanji candidate box while converting: three candidates, the chosen one in colour, and "n/total". File 1 JP/US + File 2 only |
 
 ### [f_sk_d.c](f_sk_d.c)
 

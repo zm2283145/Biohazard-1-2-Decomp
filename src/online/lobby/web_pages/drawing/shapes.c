@@ -39,7 +39,8 @@ s32 chopLine(f32 *, f32 *, f32 *, f32 *);
 
 /* BsDrawTriangle: lobby web browser, draw triangle.
    Draws a flat triangle in color, untextured.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00730030
 // src: MH1 0x005E5D50
 void BsDrawTriangle(u32 color, f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2) {
@@ -57,7 +58,8 @@ void BsDrawTriangle(u32 color, f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2) {
 }
 
 /* Sets the render state the browser draws with and runs each of its gDrawCallbackCount draw callbacks.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void run_browser_draw_callbacks(void) {
     void (**fn)(void);
     s32 n;
@@ -84,6 +86,7 @@ void run_browser_draw_callbacks(void) {
  * @bug: the top edge is clamped to 640, not to 448 as the bottom edge is, so a
  * rectangle that starts below the screen is not pulled back onto it.
  * File 1 JP/US + File 2 only.
+ * Both games.
  */
 // src: MH2 0x00725360
 // src: MH1 0x005DBA80
@@ -130,6 +133,7 @@ void Draw_RectClipped(s32 color, f32 left, f32 top, f32 right, f32 bottom) {
  * above the screen, or the first point right of or below it. The points
  * are not clamped. Page_DrawObjBack draws a cell border's corners with it.
  * File 1 JP/US + File 2 only.
+ * Both games.
  */
 // src: MH2 0x00725450
 // src: MH1 0x005DBB70
@@ -155,6 +159,7 @@ void Draw_TriClipped(s32 color, f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2) 
  * act on; both 3 pixels up and left of the point), a radio button or a
  * check box, off or on. Other kinds draw nothing.
  * File 1 JP/US + File 2 only.
+ * Both games.
  */
 // src: MH2 0x007254C0
 void Page_DrawMark(u8 kind, f32 x, f32 y) {
@@ -185,7 +190,8 @@ void Page_DrawMark(u8 kind, f32 x, f32 y) {
    pieces when long enough), a closed drop-down list, and the highlights of image buttons. Nothing is drawn above the
    screen's top by 32 or more, or below its bottom. The pointer's kinds draw nothing here (Page_DrawMark draws them);
    most kinds use only one of w and h, or neither. File 2 moved two of the image-button highlights' pieces.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 Page_DrawWidget (mh2-decomp, CC0): src/lobby/browser_draw.c, with Outbreak's highlights and screen test
 void Page_DrawWidget(u8 kind, f32 x, f32 y, f32 w, f32 h, s32 color) {
     if (y < -32.0f || !(y <= 448.0f)) {
@@ -303,14 +309,16 @@ void Page_DrawWidget(u8 kind, f32 x, f32 y, f32 w, f32 h, s32 color) {
 }
 
 /* Draws page texture id whole at x, y, w by h.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Page_DrawImage(u16 texSlot, f32 x, f32 y, f32 w, f32 h, s32 srcW, s32 srcH) {
     Prim_DrawSprite(-1, gBrowserWork->texHandle[texSlot], x, y, w, h, 0, 0, gBrowserWork->texWidth[texSlot],
                     gBrowserWork->texHeight[texSlot]);
 }
 
 /* Draws the dialog frame: four 32 pixel corners and the stretched edges and middle between them.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void drawDialogMenu(f32 x0, f32 y0, f32 x1, f32 y1) {
     f32 w = x1 - x0 - 64.0f;
     f32 h = y1 - y0 - 64.0f;
@@ -329,7 +337,8 @@ void drawDialogMenu(f32 x0, f32 y0, f32 x1, f32 y1) {
 }
 
 /* Clips the rectangle to the screen and, unless it is off it, draws it one pixel wider and taller: a vertical line.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Draw_VLineClipped(u32 color, f32 x0, f32 y0, f32 x1, f32 y1) {
     if (chopLine(&x0, &y0, &x1, &y1) != 0) {
         Prim_DrawRect(color, x0, y0, 1.0f + x1, 1.0f + y1);
@@ -342,6 +351,7 @@ void Draw_VLineClipped(u32 color, f32 x0, f32 y0, f32 x1, f32 y1) {
  * one pixel taller. Every caller passes the same y twice, so it draws a
  * horizontal line one pixel high.
  * File 1 JP/US + File 2 only.
+ * Both games.
  */
 // src: MH2 0x00726550
 // src: MH1 0x005DCEF0
@@ -359,6 +369,7 @@ void Draw_HLineClipped(s32 color, f32 x0, f32 y0, f32 x1, f32 y1) {
  * focus draws frame the focused object with it. Both branches of the
  * style test are the same; the test stays as the game's code has it.
  * File 1 JP/US + File 2 only.
+ * Both games.
  */
 // src: MH2 0x007265C0
 void Page_DrawFrame(s32 color, s32 thickness, f32 x0, f32 y0, f32 x1, f32 y1) {
@@ -418,6 +429,7 @@ void Page_DrawFrame(s32 color, s32 thickness, f32 x0, f32 y0, f32 x1, f32 y1) {
  * drop-down list, an image not yet loaded and the choice in the browser's
  * menu box.
  * File 1 JP/US + File 2 only.
+ * Both games.
  */
 // src: MH2 0x007268C0
 void Page_DrawThinFrame(s32 color, f32 x0, f32 y0, f32 x1, f32 y1) {
@@ -448,6 +460,7 @@ void Page_DrawThinFrame(s32 color, f32 x0, f32 y0, f32 x1, f32 y1) {
  * and so for the top and bottom). The left and top edges are clamped to
  * 0, the right to 640 and the bottom to 448. The line draws call it.
  * File 1 JP/US + File 2 only.
+ * Both games.
  */
 // src: MH2 0x0072AAF0
 // src: MH1 0x005E0ED0
@@ -490,6 +503,7 @@ s32 chopLine(f32 *x0, f32 *y0, f32 *x1, f32 *y1) {
  * Darkens the whole screen with a half-transparent black rectangle.
  * draw_page_frame_and_fade, which draws the frame, calls it to dim the page behind a dialog.
  * File 1 JP/US + File 2 only.
+ * Both games.
  */
 // src: MH2 0x0072A590
 // src: MH1 0x005E09D0
@@ -507,6 +521,7 @@ void drawScreenFilter(void) {
  * kind, and the colour local serves only the test and the first
  * rectangle: only so does the compiler assign registers as the game did.
  * File 1 JP/US + File 2 only.
+ * Both games.
  */
 // src: MH2 0x00726C30
 void Page_DrawObjBack(BrowserObj *pageObj) {
@@ -633,7 +648,8 @@ void Page_DrawObjBack(BrowserObj *pageObj) {
    buttons (drawn pressed until the press timer ends); text and password boxes (the value cut to the box, or asterisks);
    the closed drop-down list; rules; radio buttons and check boxes; images (the texture, or a frame with the image's
    text while it isn't loaded). Page_DrawObjBack draws tables and cells. Widget texts are drawn in the default colour.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00727440
 void Page_DrawObj(BrowserObj *pageObj) {
     f32 x0;
@@ -862,7 +878,8 @@ void Page_DrawObj(BrowserObj *pageObj) {
    scroll bar when there are over 10 options, and up to 10 options from listTop, the chosen one on a green bar.
    File 2 counts the pointer as over the list up to its right edge when the list has no scroll bar, and counts a row's
    edge as part of the row.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x00727F20
 void Page_DrawDropList(s32 listObjIdx) {
     BrowserObj *selectObj;

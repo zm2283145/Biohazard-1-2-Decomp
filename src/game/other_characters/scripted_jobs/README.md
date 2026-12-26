@@ -2,13 +2,21 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [other characters](..) > **scripted jobs**
 
-**This folder:** Scripted jobs of computer-run characters.
+**This folder:** Jobs a room's script gives the computer-run characters.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
 ## Files here
 
 ### [npc_follow_through_door.c](npc_follow_through_door.c)
+
+| Function | What it does |
+|---|---|
+| `Npc_FollowThroughDoor` |  |
+
+### [npc_follow_through_door_port_f2.c](npc_follow_through_door_port_f2.c)
+
+**File 2 only.**
 
 | Function | What it does |
 |---|---|
@@ -61,21 +69,22 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `func_006F8330` | Sets unk32 to 0xFF and steps its saved-position restore sequence |
-| `func_006F8340` | State 6 of an NPC: steps its walk to the end of its route and into the next room |
-| `func_006F8350` | State 3 of an NPC (dying): looks for a change of its command |
-| `func_006F8360` | Steps the actor's retry sequence |
-| `func_006F8370` | Empty function |
-| `func_006F8730` | Clears the actor's transition bytes and counts one more transition |
-| `func_006F8750` | In states 0x3F and 0x41 the actor starts a new transition and sends it; state 0x41 also sets flag 0x4000 |
-| `func_006F8AF0` | Within 20 units of its goal the actor sends a new transition (state 0xD when it is in state 0x41), or sends the exit transition 0xA while state 0x3F and global ... |
-| `func_006F8C00` | Once the actor's first pose has finished it returns to state 0 and sends a new transition |
-| `func_006F8C80` | Counts the timer down; when it runs out, sets event flag 0x5D, starts pose 0x65C in state 8 and sends a new transition |
-| `func_006F8D40` | Starts pose 0x654 in state 8 at a fixed spot while the first pose is not running |
-| `func_006F91F0` | Waits for the global flag 0x10 (set once the actor passes z 6300), then plays its scripted step 0xAD and sends a new transition 0xA |
-| `func_006F92F0` | The same wait for global flag 0x10 without the transition: it returns the actor to state 0 |
-| `func_006F93C0` | Starts a fresh transition and sends it when the actor is more than 40 units from the point it saved |
-| `func_006F9940` | Returns 1 |
+| `func_006F8330` | State 5 (File 1's set_no_hit_timer_and_restore_saved_pose): makes the character impossible to hit (no-hit timer 0xFF) and restores its saved pose step by step |
+| `func_006F8340` | State 6 (File 1's Npc_StepRoomTransfer): walks the character along its route into the next room |
+| `func_006F8350` | State 3 (File 1's step_wait_for_life_to_settle): waits for the character's life to settle |
+| `func_006F8360` | State 7 (File 1's step_conversation_turn_with_cycle): runs the character's conversation turn |
+| `func_006F8370` | State 4 (File 1's Npc_StepDead), a dead character: does nothing |
+| `func_006F8730` | File 2's Job_AdvanceNpcStep: moves a scripted character on to the next phase of its job (its phase number, byte 0x1168) and clears the phase's own step counters |
+| `func_006F8750` | File 2: one phase of the scripted character's job |
+| `func_006F8AF0` | File 2: one phase of the scripted character's job, every frame |
+| `func_006F8C00` | File 2: one phase of the scripted character's job, every frame: once its turn or motion has finished (byte 0xFE8 back to 0), it stands (way 0), starts an ... |
+| `func_006F8C80` | File 2: one phase of the scripted character's job, every frame: counts its wait (timer0, frames at 30 a second) down; then sets event flag 0x5D, plays scripted ... |
+| `func_006F8D40` | File 2: one phase of the scripted character's job, every frame: walls do not stop it (move flag 1) |
+| `Npc_WalkFixedRoute` | Until the global flag 0x10 is set, walks the actor along six fixed points, to the nearest one when its way is blocked, and on to action 0xD at the end; with ... |
+| `func_006F91F0` | File 2: one phase of the scripted character's job, every frame |
+| `func_006F92F0` | File 2: one phase of the scripted character's job, every frame: the same wait for player flag 0x84 as func_006F91F0 (it sets the flag past 6300 game units ... |
+| `func_006F93C0` | File 2: one phase of the scripted character's job, every frame: when the character is more than 40 game units from the place it was going to (its goal, kept ... |
+| `func_006F9940` | File 2: answers whether bit 0x800 of a character's motion kind (the byte at 0x54B of its record) is clear; like File 1's motion_kind_bit_29_clear |
 
 Drafts that do not match the game yet: `func_006F89F0`.
 

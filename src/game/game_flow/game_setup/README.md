@@ -96,6 +96,14 @@ Drafts that do not match the game yet: `configure_scene_actor`.
 | `Game_InitSession` |  |
 | `Scenario_LoadData` | Loads a scenario's data: sound bank, archive names, NPC set, enemy list, room script and single-player script |
 
+### [load_characters_f2.c](load_characters_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Scenario_LoadCharacterModels` | Loads the models of the characters and what they share: the players' motions, the scenario's own motions, effects, textures and object models |
+
 ### [model_loading.c](model_loading.c)
 
 | Function | What it does |
@@ -106,12 +114,11 @@ Drafts that do not match the game yet: `configure_scene_actor`.
 | `CharModel_LoadMotionsUnlessMsg` | Loads a character's motion set unless a message is up |
 | `CharModel_EnsureSlot` | Makes sure a character slot holds the model of the character it is asked for: keeps it when the character and detail match, otherwise releases the slot and ... |
 | `Room_LoadResourcesIfChanged` | Frees the old models and loads the room's textures, objects, effects and collision when the loaded room, or its two sub-numbers, differ from the requested ones |
+| `CharModel_ClearSlot` | Releases the model and the motion set held in a character slot and marks the slot empty |
 | `Room_ReleaseEnemyModels` | Releases the model of every enemy in the enemy list (only when called with 1 and 1 or -1), then the motion store |
 | `Room_ReleaseModelsForChange` | Releases the enemy models, then calls func_005BB110 with range 4 when `a` is 0 and 1 otherwise; what the two ranges are is not known |
 | `Npc_LoadModelSlot` | Loads the model of an NPC slot (its slot, model and two options) between two memory compactions |
 | `Player_RunPendingInteraction` | Passes our player's pending request (mode unk37, argument unk35) to the interaction update unless a message is being played: when unk64 is set it is replaced ... |
-
-Drafts that do not match the game yet: `CharModel_ClearSlot`.
 
 ### [model_release.c](model_release.c)
 

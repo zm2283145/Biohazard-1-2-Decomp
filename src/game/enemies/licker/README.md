@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **licker**
 
-**This folder:** Licker (type 0).
+**This folder:** The licker (enemy type 0): how it clings to floors, walls and ceilings, moves between them and attacks.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

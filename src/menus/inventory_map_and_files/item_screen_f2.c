@@ -616,7 +616,8 @@ extern s32 D_0076A6B8[];
 /* Opens the n-th file found so far (its byte-bank flag set; the feature 0x5B query always returns 0, so that is the
    branch that runs): keeps its number at 0x3077, its page text, its choice count and where its pages end. Nothing is
    opened while no file list is loaded (D_0076A6B8).
-   File 2's copy of File 1's open_found_file. File 2 only. */
+   File 2's copy of File 1's open_found_file. File 2 only.
+   File 2 only. */
 void open_found_file(s32 n) {
     s32 i;
     s32 *p;

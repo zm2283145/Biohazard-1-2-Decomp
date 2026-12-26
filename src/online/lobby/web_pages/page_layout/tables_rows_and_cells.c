@@ -22,7 +22,8 @@
 
 /* Sets the x offset of the cell's current line: centred for ALIGN=CENTER, inside <CENTER> and in a <TH>, at the right
    for ALIGN=RIGHT, else 0. A <PRE> cell always gets 0; otherwise only the drawing pass sets it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00604F20
 void set_align_data(HtmlCell *cell) {
     HtmlLine *line;
@@ -52,7 +53,8 @@ void set_align_data(HtmlCell *cell) {
 /* Opens a table, row or cell of the kind (1 <TABLE>, 2 <TR>, 3 <TH>, 4
  * <TD>): the next of cells[], pushed on the cell stack and (measuring)
  * linked as its parent's last child. -1: no room, or nested too deep.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0074C8B0
 s32 Layout_OpenCell(s32 kind) {
     HtmlCell *cell;
@@ -93,7 +95,8 @@ s32 Layout_OpenCell(s32 kind) {
 }
 
 /* A table takes <TABLE>'s attributes (measuring).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0074CBA0
 void Layout_TableFromAttrs(HtmlCell *table) {
     if (gHtml->measure == HTML_PASS_MEASURE) {
@@ -130,7 +133,8 @@ void Layout_TableFromAttrs(HtmlCell *table) {
 
 /* A table's origin: on the page at the pen (centred in <CENTER>), or in its
  * cell, aligned by the cell's ALIGN and VALIGN.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0074CCD0
 s32 Layout_TableOrigin(HtmlCell *table) {
     HtmlCell *parent;
@@ -215,7 +219,8 @@ s32 Layout_TableOrigin(HtmlCell *table) {
 
 /* While measuring, gives a new row its number and its table's settings, <TR>'s attributes and the table's width less
    its border and spacing.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00605730
 void start_row_layout(HtmlCell *row, HtmlCell *table) {
     if (gHtml->measure == HTML_PASS_MEASURE) {
@@ -235,7 +240,8 @@ void start_row_layout(HtmlCell *row, HtmlCell *table) {
 }
 
 /* A row's origin: its table's origin and the rows so far.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0074D110
 // src: MH1 0x006057D0
 void Layout_RowOrigin(HtmlCell *row, HtmlCell *table) {
@@ -247,7 +253,8 @@ void Layout_RowOrigin(HtmlCell *row, HtmlCell *table) {
 
 /* Gives a new cell the next column of its row; while measuring, also the row's settings, with <TD>'s own ALIGN and
    VALIGN first.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00605810
 void start_cell_layout(HtmlCell *cell, HtmlCell *row) {
     if (gHtml->measure == HTML_PASS_MEASURE) {
@@ -276,7 +283,8 @@ void start_cell_layout(HtmlCell *cell, HtmlCell *row) {
 
 /* A cell's size from <TD WIDTH HEIGHT COLSPAN ROWSPAN> (measuring), or at
  * least its row's height.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0074D230
 void Layout_CellSize(HtmlCell *cell, HtmlCell *row) {
     s32 n;
@@ -318,7 +326,8 @@ void Layout_CellSize(HtmlCell *cell, HtmlCell *row) {
 
 
 /* A cell's origin in its row.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0074D3B0
 // src: MH1 0x00605A40
 void Layout_CellOrigin(HtmlCell *cell, HtmlCell *row) {
@@ -330,7 +339,8 @@ void Layout_CellOrigin(HtmlCell *cell, HtmlCell *row) {
 
 /* Puts the cell pen at the cell's top left corner, with the cell's width to wrap at; on the drawing pass also works out
    the cell's VALIGN and ALIGN.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00605A80
 void position_cell_pen(HtmlCell *cell, HtmlCell *row) {
     gHtml->cellPen.left = cell->x;
@@ -352,7 +362,8 @@ void position_cell_pen(HtmlCell *cell, HtmlCell *row) {
 
 /* The cell that this cell continues, or NULL: while measuring, the cell in the same column of the row above if its
    ROWSPAN reaches here; later the one spanPrev names.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00605F10
 HtmlCell *find_rowspan_cell_above(HtmlCell *cell) {
     HtmlCell *walk;
@@ -390,7 +401,8 @@ HtmlCell *find_rowspan_cell_above(HtmlCell *cell) {
 
 /* Opens a cell in the row for each cell above that spans into it, from above on. -1 when a cell has no row or there is
    no room for more.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00606070
 s32 open_cells_spanned_from_above(HtmlCell *above, HtmlCell *row) {
     HtmlCell *cell;
@@ -417,7 +429,8 @@ s32 open_cells_spanned_from_above(HtmlCell *above, HtmlCell *row) {
 
 /* After the current cell opens: while a cell above spans into its place, makes it that cell's continuation and opens
    the next one. -1 when a cell has no row or there is no room for more.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00606160
 s32 continue_rowspan_cells(void) {
     HtmlCell *cell;

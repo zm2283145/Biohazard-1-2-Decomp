@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > rooms > scenario_routes_f2.c */
+#include "common.h"
 /* File 2 room graphs. Each scenario selects a NULL-terminated list of rooms. */
 #include "enemy_set_routes_f2.h"
 

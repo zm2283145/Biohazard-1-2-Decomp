@@ -11,7 +11,8 @@
 /* Browser_ReadPad: browser read controller.
    Copies this frame's buttons from the first pad, and sets each stick's tilt (3 from 126 on, 2 from 90, 1 from 40,
    else 0) and its direction: 4 less its angle in sixteenths of a turn, so counted the other way from a quarter turn.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_ReadPad(void) {
     s16 tilt;
     s16 angle;

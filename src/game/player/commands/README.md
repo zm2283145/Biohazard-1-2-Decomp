@@ -70,10 +70,11 @@ Drafts that do not match the game yet: `tick_actor_route_endpoint_and_room_trans
 
 | Function | What it does |
 |---|---|
-| `classify_actor_command_target_active_and_saved_link_policy_candidate` | Whether a target is fit for the NPC: 2 when it is gone, hidden or has a flag of 0x1E0, 1 when the NPC is frozen, else 0 |
-| `Npc_GetLifeState` | Returns 2 when the NPC is dead (flag 0x40), 1 when it is knocked down in a late action, and 0 otherwise |
-| `tick_actor_saved_transform_restore_sequence_candidate` | Restore sequence of an actor that goes back to its saved pose: puts it at the saved position and yaw, waits five frames, then waits until the floor under it is ... |
-| `clear_actor_transient_command_and_restore_saved_word_candidate` | Clears the actor's transient command flag and resets its pad state so that no button reads as pressed |
+| `classify_actor_command_target_active_and_saved_link_policy_candidate` | Whether player p can be what the NPC looks for: answers 2 for "no" (not there, not shown, or hurt, dying or dead: any of status bits 0x20 to 0x100), 1 for "not ... |
+| `Npc_FindWantedTarget` | Finds whom the NPC looks for, by its findKind, and keeps it in `found`: the player, character, NPC model or enemy with the number findWho (0 to 3), the nearest ... |
+| `Npc_GetLifeState` | Says whether an NPC lives: 2 dead (status bit 0x40, File 2's dead mark), 1 hurt (status bit 0x400, File 2's "being hurt" mark, while in the hurt action, action ... |
+| `tick_actor_saved_transform_restore_sequence_candidate` | State 5 of an NPC (put back at its saved place; the NPC's states: 2 alive, 3 hurt, 4 dead, 5 this): it is set at its saved place and walked onto the floor there |
+| `clear_actor_transient_command_and_restore_saved_word_candidate` | Drops what a character was doing so a reaction can start: no command is pending, the "script's command" status mark (File 2's bit 0x1000) comes off, and when a ... |
 
 ### [commands_2.c](commands_2.c)
 

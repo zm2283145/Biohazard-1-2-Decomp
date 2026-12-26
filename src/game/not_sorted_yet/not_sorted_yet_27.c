@@ -635,7 +635,8 @@ extern f32 D_00239CDC;
 #endif
 
 /* Places an effect at its weapon's muzzle: the offset and matrix follow the weapon the holder has in hand.
-   Both games; File 2 gives up with no item in hand and returns the item. */
+   Both games; File 2 gives up with no item in hand and returns the item.
+   Both games. */
 MUZZLE_RESULT Effect_PlaceAtWeaponMuzzle(Obj250L *p) {
     u8 *holder = p->target;
     u8 *item = D_003967EC[holder[VER(0xC7C, 0xC8C)]].obj;

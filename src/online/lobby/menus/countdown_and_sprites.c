@@ -24,7 +24,8 @@ u32 gSpritePacket[20] = {
 };
 
 /* Draws the countdown (seconds left, two digits at most) centred on the lower screen.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Net_DrawCountdown(void) {
     char buf[8];
     char *p;
@@ -64,7 +65,8 @@ void Net_DrawCountdown(void) {
 /* Saves the network settings (CNFile) to the memory card from the lobby, one step a frame, with the lobby's own
    message boxes; returns 1 once saved, -1 when the player gave up, 0 while it runs. Capcom's name, from Monster
    Hunter 1's symbol table.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x0028A3D0
 s32 SaveNetFile_ForLobby(void) {
     s32 result;
@@ -245,7 +247,8 @@ s32 SaveNetFile_ForLobby(void) {
 /* Saves the network settings (CNFile) to the memory card from the web browser, one step a frame, with the browser's
    message box; returns 1 once saved, -1 when the player gave up, 0 while it runs. Capcom's name, from Monster
    Hunter 1's symbol table.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x0028AB30
 s32 SaveNetFileBr(void) {
     s32 result;
@@ -421,7 +424,8 @@ s32 SaveNetFileBr(void) {
 
 /* A textured rectangle at depth z (0 is the far plane, negative wraps to the near end), x scaled to the screen's
    width, sent with the given packet header.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 static inline void emit_scaled_sprite(Sprite2D *s, s32 z, u32 *packet) {
     s32 ox;
     s32 oy;
@@ -460,7 +464,8 @@ static inline void emit_scaled_sprite(Sprite2D *s, s32 z, u32 *packet) {
 }
 
 /* Draws a scaled browser sprite at the depth the caller gives, with the browser's own sprite settings.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void emit_scaled_sprite_with_depth(Sprite2D *s, s32 z) {
     emit_scaled_sprite(s, z, gSpritePacket);
 }
@@ -473,7 +478,8 @@ typedef struct {
 
 /* Draws a scaled browser rectangle in one colour at the depth the caller gives (0 is the far plane, negative wraps
    to the near end).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_EmitSolidRect(NetRectDesc *r, s32 z) {
     s32 ox;
     s32 oy;
@@ -517,7 +523,8 @@ typedef struct {
 } NetTriDesc;
 
 /* Draws a flat triangle at the far plane (zMax), x scaled to the screen's width; always 1.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Prim_Tri(NetTriDesc *t) {
     s32 x0;
     s32 y0;
@@ -566,7 +573,8 @@ s32 Prim_Tri(NetTriDesc *t) {
 
 #ifndef VERSION_F2
 /* The same rectangle with the second packet header; only File 1 has this copy.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Sprite_DrawScaledAlt(Sprite2D *s, s32 z) {
     emit_scaled_sprite(s, z, gSpritePacketAlt);
 }

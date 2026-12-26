@@ -27,7 +27,8 @@
 /* Turns the sign-in error code into an error page and makes it the next page: returns 1 when it did, 0 when the page is
    a session or account data page (it leaves those alone), -1 when there is no code (under 8 characters) or the page is
    not a result or server-list data page.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 Portal_ShowErrorPage(void) {
     char url[256];
     s32 message;     /* which of the 7 error messages (string table kind 6) */

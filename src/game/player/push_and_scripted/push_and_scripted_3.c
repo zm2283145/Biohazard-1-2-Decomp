@@ -28,7 +28,8 @@ s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, u8 layer, f
 void spawn_effect41_at_actor_node_xz_and_actor_height_candidate(DrawObjFull *o);
 
 /* Tilts the character to the ground over the length of a motion, holds the pose, then tilts it back up.
-   Both games; File 2 moved one status bit and sets unk31[1] only in steps 0 to 2. */
+   Both games; File 2 moved one status bit and sets unk31[1] only in steps 0 to 2.
+   Both games. */
 void Char_StepTilt(DrawObjFull *o) {
     o->flags &= ~0x100;
 #ifndef VERSION_F2

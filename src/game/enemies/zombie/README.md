@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **zombie**
 
-**This folder:** Zombie (type 1).
+**This folder:** The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
@@ -59,17 +59,71 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
+### [type_45_attack_and_doors_f2.c](type_45_attack_and_doors_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Angle_FromRadians` | An angle in radians as one of 65,536 parts of a turn |
+| `Enemy45_TryAttack` | Picks an attack by how far its target is, how it stands and how hurt it is, and starts it when it notices the target |
+| `Enemy45_StepAtDoor` | Is at a door: looks what the door ahead asks for and in which state its switch is, and goes to the step that fits; without one it moves on to its spot |
+| `Enemy45_StepWalkToDoor` | Walks to the next door of its route, by a nav point when something is in the way, and opens it when it is there |
+| `Zombie_EaseHeadLook` | Eases the head round to the angles in `ang`, a quarter of the way at a time and never past 67 degrees, and turns its bone |
+
+### [type_45_come_through_door_f2.c](type_45_come_through_door_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy45_ComeThroughDoor` | Comes into the room through its door, or at the place the room has for it |
+
 ### [type_45_door_data_f2.c](type_45_door_data_f2.c)
 
 **File 2 only.**
+
+### [type_45_go_through_door_f2.c](type_45_go_through_door_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy45_GoThroughDoor` | Turns to the door, opens it and leaves the room by it |
 
 ### [type_45_hit_shapes_f2.c](type_45_hit_shapes_f2.c)
 
 **File 2 only.**
 
+### [type_45_motion_events_f2.c](type_45_motion_events_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy45_PlayMotionEvents` | Plays the steps and sounds of motions 0x64 to 0x73 on their frames; what it calls out in motion 0x69 goes by what it is doing |
+
 ### [type_45_steps_f2.c](type_45_steps_f2.c)
 
 **File 2 only.**
+
+### [type_45_update_and_choice_f2.c](type_45_update_and_choice_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy45_Update` | Updates an enemy of type 45 for one frame: hits, the step of its action, movement, knockbacks and the message of the frame; when its set belongs in another ... |
+| `Enemy45_StepAttackFromAhead` | Goes to the point 50 units ahead of its target and turns round to it while its attack plays |
+| `Enemy45_StepLieAtSpot` | Walks to its spot, turns as it wants and lies down there; then its set's flag says whether it is gone |
+
+### [type_45_walk_to_door_f2.c](type_45_walk_to_door_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy45_StepWalkUpToDoor` | Turns to the door, walks up to it, and goes on to the step that opens it, or gives up |
 
 ### [zombie.c](zombie.c)
 
@@ -577,6 +631,15 @@ Drafts that do not match the game yet: `IdF32`, `Zombie_ChooseStateByHomeDistanc
 |---|---|
 | `Zombie_FadeWait` | Holds its motion still while the zombie's timer runs, then goes on to the next sub-step |
 
+### [zombie_fall_on_back_or_front_f2.c](zombie_fall_on_back_or_front_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Zombie_LieAfterFall` | After the fall it lies on that side, or is dead there |
+| `Zombie_FallBySide` | Falls on its back or its front (motions 0xD and 0xE) with dust as each part of it lands, then goes to the step of action 4 in which it lies, or lies dead |
+
 ### [zombie_go_to_target_f2.c](zombie_go_to_target_f2.c)
 
 **File 2 only.**
@@ -648,6 +711,22 @@ Drafts that do not match the game yet: `IdF32`, `Zombie_ChooseStateByHomeDistanc
 |---|---|
 | `Zombie_LieForTenUpdates` | Plays its lying motion for ten updates, then picks what to do next |
 | `Zombie_WalkRouteGoalUntilWait` | Walks the zombie toward its route goal until its wait ends, then picks what to do next; when it has a target it goes on to the next sub-step |
+
+### [zombie_lie_downed_port_f2.c](zombie_lie_downed_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Zombie_LieDowned` | Action 4, step 0: a File 1 zombie lies on the floor after it was put down |
+
+### [zombie_lie_then_get_up_port_f2.c](zombie_lie_then_get_up_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Zombie_LieThenGetUp` | Action 4 (down): lies in its waiting motion; when its own wait (timer1) runs out it gets up (action 4 step 3, Zombie_GetUpNoBlend) |
 
 ### [zombie_motion_events_f1.c](zombie_motion_events_f1.c)
 
@@ -724,6 +803,84 @@ Drafts that do not match the game yet: `IdF32`, `Zombie_ChooseStateByHomeDistanc
 | `Zombie_SetSideSpeedFromFacing` | Sets the zombie's speed sideways, 40 units, turned by the direction it faces |
 | `Zombie_TurnToDoorFacing` | Turns the zombie to the facing of its door and, when it is there, puts it on the door's spot and goes on to the next sub-step |
 | `Zombie_ChooseActionKind6` | Picks the next action for kind 6 zombies: it saves its action and goes to action 1, step 0x18 or action 2, step 7, by its event flag |
+
+### [zombie_port_f2.c](zombie_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy45_Move` |  |
+| `Enemy45_Idle` |  |
+| `Enemy45_WalkRoute` |  |
+| `Enemy45_StandAndWatch` |  |
+| `Enemy45_WalkAfterTarget` |  |
+| `Enemy45_HurryAfterTarget` |  |
+| `Enemy45_WalkAfterTargetBriefly` |  |
+| `glide_actor_to_stored_point` |  |
+| `dispatch_step_5E5ED0` |  |
+| `turn_to_target_then_play_motion` |  |
+| `Enemy45_AttackFirst` | Action 2, step 1 of a type 45 enemy: an attack in motion 5, contact on, turning toward its target between frames 6 and 16 (at most 0xA00, about 14 degrees, a ... |
+| `Enemy45_AttackSecond` | Action 2, step 4 of a type 45 enemy: an attack in motion 8, contact on, turning toward its target between frames 6 and 16 (at most 0xA00, about 14 degrees, a ... |
+| `dispatch_step_5E6640` |  |
+| `bind_target_and_play_motion` |  |
+| `Enemy45_HurtSecondSlot` |  |
+| `dispatch_step_5E68A0` |  |
+| `Zombie_DownedWait` |  |
+| `Enemy45_StayDownHidden` |  |
+| `Enemy45_StayHidden` |  |
+| `update_item_wait_state` |  |
+| `update_item_wait_state_b` |  |
+| `dispatch_step_5E7790` |  |
+| `dispatch_step_5E77B0` |  |
+| `advance_substep_and_start_tracks` |  |
+| `Enemy45_WalkToDoor` |  |
+| `Enemy45_ComeOutOfDoor` |  |
+| `dispatch_step_5E8AB0` |  |
+| `enter_route_node_state_from_slot` |  |
+| `Enemy45_GoIdle` |  |
+| `Enemy45_SetStepTimers` |  |
+| `Enemy45_StartHurt` |  |
+| `Enemy45_MoveThroughDoor` |  |
+| `Zombie_IsDeadToRespawnF2` |  |
+| `Zombie_CanApproachSavedSpot` |  |
+| `Enemy45_StartSlideToSavedPlace` |  |
+| `aim_actor_turn_at_target` |  |
+| `try_probe_turn_to_target` |  |
+| `func_005EA0B0` |  |
+| `func_005EA0C0` |  |
+| `Zombie_MoveKind7` |  |
+| `func_006762D0` |  |
+| `func_006762E0` |  |
+| `Zombie_Patrol` |  |
+| `func_00677170` |  |
+| `func_00677180` |  |
+| `Zombie_ChaseNearHome` |  |
+| `Zombie_SecondGrab` |  |
+| `Zombie_ShowBiteEffect` |  |
+| `Zombie_ThirdGrab` |  |
+| `Zombie_NoLungeStep` |  |
+| `func_0067B130` |  |
+| `Zombie_TurnAttack` |  |
+| `Zombie_Downed` |  |
+| `Zombie_EndActionStep` |  |
+| `func_0067FE80` |  |
+| `func_0067FE90` |  |
+| `Zombie_OpenDoor` |  |
+| `Zombie_ComeInByDoor` |  |
+| `Zombie_WalkOutOfDoor` |  |
+| `Zombie_ReturnToRoom` |  |
+
+Drafts that do not match the game yet: `Enemy45_IsStrongerHit`.
+
+### [zombie_route_door_and_head_f2.c](zombie_route_door_and_head_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Angle_FromRadians` | An angle in radians as one of 65,536 parts of a turn |
+| `Zombie_TurnHeadBy` | Turns the head by the angles in `turn`, no more than 67 degrees and sideways by 5.6 degrees a frame, on top of its motion |
 
 ### [zombie_route_starts_f1.c](zombie_route_starts_f1.c)
 

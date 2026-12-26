@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > rooms > scenario_callbacks_f2.c */
+#include "common.h"
 /* Room tasks for the scenarios with callback tables in GAME.BIN. */
 #include "scenario_callbacks.h"
 

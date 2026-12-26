@@ -29,7 +29,8 @@ void Layout_WrapBefore(u16 *xPtr, u16 *yPtr, u16 w, HtmlLine **linePtr);
 #pragma push
 #pragma optimization_level 4
 /* Moves the pen to the start of the next line.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 0x0074A520
 // src: MH1 0x00602E40
 void Layout_PenNewLine(HtmlPen *pen, HtmlLine **linePtr) {
@@ -43,7 +44,8 @@ void Layout_PenNewLine(HtmlPen *pen, HtmlLine **linePtr) {
 /* The key code (1-4 or 17) an access key gives a link, an input or a
  * map area (the key a page comment set, HtmlState.accessKey), which it
  * clears.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 // src: MH2 0x0074A720
 // src: MH1 0x00603020
 u8 Html_MapKeyCode(u8 *key) {
@@ -82,7 +84,8 @@ u8 Html_MapKeyCode(u8 *key) {
 
 /* Lays out and draws an <INPUT> of w characters (w pixels for an image) at
  * x, y; the pen moves past it.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 void Layout_Input(u16 x, u16 y, u16 *runX, u16 *penX, u16 w) {
     HtmlLine *line;
     u16 pw = 0;
@@ -180,7 +183,8 @@ void Layout_Input(u16 x, u16 y, u16 *runX, u16 *penX, u16 w) {
 
 /* <INPUT ...>'s ">": the control's width (characters, or pixels for an image) and its layout. A hidden field is
    handed to the page's form (Draw_Hidden) and then, as in the image case, takes the picture's width.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Layout_InputEnd(void) {
     u16 w = 0;
 
@@ -227,7 +231,8 @@ void Layout_InputEnd(void) {
 
 /* </SELECT>: the list's box (8 pixels a character of the longest option,
  * plus 24) is laid out and drawn.
- * File 1 JP/US + File 2 only. */
+ * File 1 JP/US + File 2 only.
+ * Both games. */
 void Layout_SelectEnd(void) {
     HtmlLine *line;
     u16 x2;

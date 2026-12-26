@@ -11,7 +11,8 @@
 /* Marks the focused item: a button gets its skin piece (by its shape, in the cursor's colour), anything else a
    blinking frame cut off at the foot.
    File 2 marks it only while the cursor's glow is above zero, always in the bright colour.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH2 src/lobby/browser_draw.c Page_DrawFocus (mh2-decomp, CC0): the piece's switch and the calls
 void Page_DrawFocus(BrowserObj *cursor) {
     BrowserObj *item;

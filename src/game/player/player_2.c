@@ -240,7 +240,8 @@ void initialize_numeric_action27_contact(DrawObjFull *o) {
 
 /* Rolls to one side (substate 0xD0 or 0xD1); by what the probe finds there it rolls on, stops after one of two
    distances and enters that follow-up substate, or stays in place.
-   Both games; File 2's side probe can also answer 4, handled like 0. */
+   Both games; File 2's side probe can also answer 4, handled like 0.
+   Both games. */
 void Char_StepSideRoll(DrawObjFull *o) {
     u8 side;
 
@@ -335,12 +336,14 @@ s32 Grid_ShortenSegment(
     f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 
 #ifdef NON_MATCHING   /* 20 of 118 words differ: float registers only, in adding the position to the two ends */
+/* File 1 only. */
 static inline void Probe_Set(f32 *v, f32 x, f32 y, f32 z) {
     v[0] = x;
     v[1] = y;
     v[2] = z;
 }
 
+/* Both games. */
 static inline void Probe_AddPos(f32 *v, f32 *p) {
     v[0] += p[0];
     v[1] += p[1];
@@ -394,6 +397,7 @@ u8 classify_rotated_side_offset_forward_probe_surface_bits_candidate(DrawObjFull
 #endif
 
 #ifndef VERSION_F2
+/* File 1 only. */
 static inline void Wall_Set(f32 *v, f32 x, f32 y, f32 z) {
     v[0] = x;
     v[1] = y;
@@ -1050,6 +1054,7 @@ void Effect_SpawnContactByKind(DrawObjFull *o, Mat44 *m, f32 *pos, s32 kind);
 void spawn_surface_effect1e(DrawObjFull *o, f32 *pos);
 void Effect_SpawnTintedAtSurface(DrawObjFull *o, f32 *pos);
 
+/* Both games. */
 static inline void HitDir_Sub(f32 *out, const f32 *a, const f32 *b) {
     out[0] = a[0] - b[0];
     out[1] = a[1] - b[1];
@@ -1253,7 +1258,8 @@ void actor_action_one_state1f_secondary_noop(void) {
 
 /* Walks to the door spot, then plays the door's motion from the table and starts the door at the motion's event
    frame.
-   Both games; File 2 starts no door model program for actions 0x26 and 0x27. */
+   Both games; File 2 starts no door model program for actions 0x26 and 0x27.
+   Both games. */
 void Char_StepDoorMotion(DrawObjFull *o) {
     o->moveFlags |= 0xD;
     o->unk31[1] = 0xFF;

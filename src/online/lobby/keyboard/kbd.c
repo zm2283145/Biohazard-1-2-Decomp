@@ -19,7 +19,8 @@
 /* sk_get_key_code: soft keyboard, get key code.
    Finds the key under the cursor: reads its number from the layout's grid, at column * 4 + row, and keeps the key,
    where it is drawn and its extra entry. Returns the key's number.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s8 sk_get_key_code() {
     KbdLayout *layout;
 
@@ -40,13 +41,15 @@ s8 sk_get_key_code() {
 }
 
 /* Opens the kana-to-kanji converter's dictionary for a new entry.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void comkan_init(void) {
     apiask_28_OpenDic();
 }
 
 /* Returns the size of the character that ends at byte pos of str.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 sk_letlenB(u8 *str, s32 pos) {
     s32 i;
     s32 size = 0;
@@ -63,7 +66,8 @@ s32 sk_letlenB(u8 *str, s32 pos) {
 }
 
 /* Returns the size of the character at byte pos of str: 0 for an empty str, -1 when pos is inside a character.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 sk_letlenU(char *str, s32 pos) {
     u8 *scan;
     s32 i;
@@ -90,7 +94,8 @@ s32 sk_letlenU(char *str, s32 pos) {
 /* Han2zen: half-width 2 full-width.
    Copies the two-byte characters of src to dst; a pair that starts with an ASCII letter becomes the full-width
    letter.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Han2zen(char *src, char *dst) {
     char character;
 
@@ -120,7 +125,8 @@ void Han2zen(char *src, char *dst) {
    the cursor; elsewhere, or when that kana takes no mark, it types the key pressed (sk_cmd_input; from the USB
    keyboard that is the USB key). Does nothing while converting. The free-key palette with freeKeysFailed set would
    count as a kana board, but nothing in Outbreak sets it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void cmd_dakuten(void) {
     if (lpSKey->converting == 0) {
         if (lpSKey->board > 1U && lpSKey->board != KBD_SET_HALF_KATA &&
@@ -134,7 +140,8 @@ void cmd_dakuten(void) {
 
 /* cmd_handakuten: Japanese typing command, half-voicing mark.
    The handakuten key (゜): the same as cmd_dakuten, with the p-sound mark.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void cmd_handakuten(void) {
     if (lpSKey->converting == 0) {
         if (lpSKey->board > 1U && lpSKey->board != KBD_SET_HALF_KATA &&

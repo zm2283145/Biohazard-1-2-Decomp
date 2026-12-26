@@ -1,0 +1,143 @@
+/* FILE 2 ONLY | include > enemy_message_dispatch_f2.h */
+#ifndef ENEMY_MESSAGE_DISPATCH_F2_H
+#define ENEMY_MESSAGE_DISPATCH_F2_H
+
+#include "common.h"
+#include "actor_f2.h"
+#include "row_views_f2.h"
+#include "enemy.h"
+#include "game.h"
+
+extern EnemySet gEnemySets[];
+extern EnemyRowByte D_0071A052[];
+extern u8 gNetMsg[];
+extern u8 D_006DC780[];
+
+ActorF2 *EnemyMsg_ApplyStepAndTimers();
+ActorF2 *EnemyMsg_ApplyStepOneInterest();
+ActorF2 *Enemy_ApplyHitPlaceMsg2();
+ActorF2 *Enemy_ApplyHitPlaceMsg3();
+ActorF2 *Enemy_ApplyKillCreditMsg4();
+ActorF2 *EnemyMsg_ApplyStepAndTiltB();
+ActorF2 *EnemyMsg_ApplyStepAndTilt();
+ActorF2 *Enemy_ApplyHealthMsg8();
+ActorF2 *Enemy_ApplySetTimerMsg9();
+ActorF2 *Enemy_ApplyPlaceStepMsg16();
+ActorF2 *Enemy_ApplyNodeStepMsg14();
+ActorF2 *Enemy_ApplyHurtMsg17();
+ActorF2 *Enemy_ApplyPlaceBytesMsg18();
+ActorF2 *Enemy_ApplyTargetStepMsg19();
+ActorF2 *Enemy_ApplyPlaceXMsg20();
+ActorF2 *Enemy_ApplyTargetMsg24();
+ActorF2 *Enemy_ApplyInterestMsg25();
+ActorF2 *Enemy_ApplyMoveStepMsg28();
+ActorF2 *Enemy_ApplyHurtStartMsg29();
+ActorF2 *Enemy_ApplyGoalMsg30();
+ActorF2 *Enemy_ApplyPlaceStepMsg31();
+ActorF2 *Enemy_ApplyPlaceStepMsg32();
+ActorF2 *Enemy_ApplyHealthActionMsg33();
+ActorF2 *Enemy_ApplyActionPlaceMsg34();
+ActorF2 *Enemy_ApplyPlaceExtraMsg35();
+ActorF2 *Enemy_ApplyPoseMsg();
+ActorF2 *EnemyMsg_ApplyStepAndPart();
+ActorF2 *Enemy_ApplySetMessage();
+ActorF2 *Enemy_ApplyInterestStepMsg43();
+ActorF2 *Enemy_ApplyInterestStepMsg44();
+ActorF2 *Enemy_ApplyHitStepMsg45();
+ActorF2 *Enemy_ApplyGrabStepMsg46();
+ActorF2 *Enemy_ApplyHoldStepMsg47();
+u8 *Enemy_ApplyNumberByteMsg50();
+ActorF2 *Enemy_ApplyPlaceRoomMsg51();
+ActorF2 *Enemy_ApplySetByteMsg52();
+ActorF2 *Enemy_ApplyPlaceMsg53();
+ActorF2 *Enemy_ApplyDeathMsg54();
+ActorF2 *Enemy_ApplyActionTimersMsg55();
+ActorF2 *Enemy_ApplyRouteBytesMsg56();
+ActorF2 *Enemy_ApplySetFlagsMsg57();
+ActorF2 *Enemy_ApplyPlaceValueMsg58();
+ActorF2 *EnemyMsg_ApplyStepAndGoal();
+ActorF2 *Enemy_ApplyPlaceActionMsg60();
+ActorF2 *Enemy_ApplySlideStepMsg();
+ActorF2 *Enemy_ApplyHurtMsg62();
+ActorF2 *Enemy_ApplyHitBytesMsg63();
+ActorF2 *Enemy_ApplyChaseMsg64();
+ActorF2 *Enemy_ApplyRouteStepMsg65();
+ActorF2 *Enemy_ApplyDeadMsg66();
+ActorF2 *Enemy_ApplyActionMsg67();
+ActorF2 *Enemy_ApplyNodeActionMsg68();
+ActorF2 *Enemy_ApplyHitBytesSameAsMsg63();
+ActorF2 *Enemy_ApplyDeadStartToSet();
+ActorF2 *Enemy_ApplySlideMsg71();
+ActorF2 *Enemy_ApplyStepHealthMsg72();
+ActorF2 *Enemy_ApplySetTimerMsg73();
+ActorF2 *Enemy_ApplyTimerStepMsg74();
+ActorF2 *Enemy_ApplyGoalMsg76();
+ActorF2 *Enemy_ApplySetHealthFlagMsg();
+ActorF2 *Enemy_ApplySetHealthMsg78();
+ActorF2 *Enemy_ApplySetBytesMsg79();
+ActorF2 *Enemy_ApplyTargetActionMsg87();
+ActorF2 *Enemy_ApplyFollowMsg88();
+ActorF2 *Enemy_ApplyDeadStartMsg89();
+ActorF2 *Enemy_ApplyGoalStepMsg90();
+void Enemy_WritePlaceStepMsg0();
+void Enemy_WritePlaceStepMsg1();
+void EnemyMsg_WriteHurtStep();
+void EnemyMsg_WriteHurtStepB();
+void Enemy_WriteKillCreditMsg4();
+void Enemy_WritePlaceTiltMsg6();
+void Enemy_WritePlaceTiltMsg7();
+void Enemy_WriteHealthMsg8();
+void Enemy_WriteSetTimerMsg9();
+void Enemy_WriteAllFieldsMsg();
+void Enemy_WritePlaceScoreMsg14();
+void Enemy_WriteHurtMsg17();
+void Enemy_WritePlaceBytesMsg18();
+void Enemy_WritePlaceScoreStepMsg19();
+void Enemy_WritePlaceXMsg20();
+void Enemy_WriteTargetMsg24();
+void Enemy_WriteInterestMsg25();
+void Enemy_WriteMoveStepMsg28();
+void Enemy_WriteHurtStartMsg29();
+void Enemy_WriteGoalMsg30();
+void func_006EB720();
+void func_006EB9E0();
+void Enemy_WriteHealthActionMsg33();
+void Enemy_WriteActionPlaceMsg34();
+void Enemy_WritePlaceByteFullMsg40();
+void Enemy_WritePlaceByteFullMsg41();
+void Enemy_WritePlaceFullMsg42();
+void Enemy_WriteInterestStepMsg43();
+void Enemy_WriteInterestStepMsg44();
+void Enemy_WriteHitMsg();
+void Enemy_WritePlaceFullMsg46();
+void Enemy_WriteActionTargetMsg47();
+void Enemy_WriteNumberByteMsg50();
+void Enemy_WriteSetByteMsg52();
+void Enemy_WritePlaceMsg53();
+void Enemy_WriteActionTimersMsg55();
+void Enemy_WriteRouteBytesMsg56();
+void Enemy_WriteSetFlagsMsg57();
+void Enemy_WriteRouteMsg59();
+void Enemy_WritePlaceActionMsg60();
+void Enemy_WriteTimerActionMsg61();
+void Enemy_WriteHurtMsg62();
+void Enemy_WriteHitBytesMsg63();
+void Enemy_WriteGoalStepMsg();
+void Enemy_WriteRouteStepMsg65();
+void Enemy_WriteDeadMsg66();
+void Enemy_WritePlaceHealthActionMsg67();
+void Enemy_WriteActionBytesMsg68();
+void Enemy_WriteHitBytesSameAsMsg63();
+void Enemy_WriteDeadStartBytes();
+void Enemy_WriteHealthPlaceMsg71();
+void Enemy_WriteStepHealthMsg72();
+void Enemy_WriteTimerStepMsg74();
+void Enemy_WriteTargetActionMsg87();
+void Enemy_WriteFollowMsg88();
+void Enemy_WriteDeadStartMsg89();
+void Enemy_WriteGoalStepMsg90();
+
+void Enemy_ApplyMessage(s32 n, u8 *msg);
+void Enemy_WriteMessage(ActorF2 *o, s32 kind, u8 *count);
+
+#endif

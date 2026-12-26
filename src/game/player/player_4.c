@@ -1410,6 +1410,7 @@ void pack_actor_transition_selector_message_and_update_local_record_mirror_candi
     }
 }
 
+/* NOT USED BY FILE 2: its own is in game/player/player_4_port_f2.c. */
 /* Receives an NPC's state message (pack_actor_transition_selector_message_and_update_local_record_mirror_candidate's kinds) into its D_3614F0 record and the NPC.
    File 1 only. */
 void apply_auxiliary_actor_descriptor(NpcMsg *msg) {

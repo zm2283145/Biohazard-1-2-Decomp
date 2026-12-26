@@ -1,5 +1,6 @@
 // cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 2 ONLY | game > enemies > common update > held_by_gamma_hunter_f2.c */
+#include "common.h"
 /* Character action 5 steps while held by an enemy. */
 
 #include "held_grabbed.h"
@@ -22,7 +23,7 @@
 
 
 /* Puts the character in the jaws (bone 19), at an offset in their space.
-   Both games. */
+   File 2 only. */
 static inline void hang_from_jaws(DrawObjFull *o, Enemy *by, Vec3 *at) {
     flvecApplyMat33_2(at, ACTOR_BONES(by)[19]->world);
     o->pos[0] = at->x + ACTOR_BONES(by)[19]->world[3][0];
@@ -35,7 +36,7 @@ static inline void hang_from_jaws(DrawObjFull *o, Enemy *by, Vec3 *at) {
 
 /* Action 5, step 19: caught by a gamma hunter from the front. It turns to the hunter, hangs in its jaws while it bites,
    and is swallowed when the hunter says so (GRAB_KILL). When it gets away it falls to the floor or into the water.
-   Both games. */
+   File 2 only. */
 void Char_HeldInJaws(DrawObjFull *o) {
     Enemy *by = NULL;
     DrawObjFull *who;
@@ -265,7 +266,7 @@ void Char_HeldInJaws(DrawObjFull *o) {
 
 /* Action 5, step 20: caught by a gamma hunter that leapt at it; otherwise as Char_HeldInJaws, but a hunter that is hurt
    before it bites lets the character go standing.
-   Both games. */
+   File 2 only. */
 void Char_HeldInLeapingJaws(DrawObjFull *o) {
     Enemy *by = NULL;
     DrawObjFull *who;

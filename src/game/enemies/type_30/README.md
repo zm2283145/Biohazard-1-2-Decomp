@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **type 30**
 
-**This folder:** Enemy type 30, not identified.
+**This folder:** Enemy type 30, probably the small creatures the G mutant lets loose: their moves, attacks, being hurt and dying.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

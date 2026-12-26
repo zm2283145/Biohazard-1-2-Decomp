@@ -1,4 +1,6 @@
 /* FILE 2 ONLY | game > other characters > other_characters_2_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 /* Other characters. */
 
 #include "common.h"
@@ -21,7 +23,7 @@ void poll_actor_command_transition_and_route_primary_state_candidate(Npc *n);
 void Npc_FindWantedTarget(Npc *n);
 f32 Char_GetDistance(ActorF2 *o, f32 *p);
 /* match: no prototype, the caller passes none of its arguments. */
-void pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(ActorF2 *a);
+void Npc_SendActionToOthers(ActorF2 *a);
 
 /* Resets an NPC: sets flags 9 on its record, clears its action and state bytes, enters state 0 and sets the value at
    0x1168 by the word at 0x105C (40 for 9, 20 for 6, otherwise 0).
@@ -120,7 +122,7 @@ void func_006A0AB0(ActorF2 *a) {
         break;
     case 1:
         if (a->unkFE8 == 0) {
-            pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(a);
+            Npc_SendActionToOthers(a);
             a->unkFEE = 0;
         }
         break;

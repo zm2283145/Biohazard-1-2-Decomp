@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > crowd > crowd_layout_f2.c */
+#include "common.h"
 /* Crowd positions and sway timing. A hidden zombie can reappear at any of the first four positions. */
 #include "crowd_place.h"
 #include "low_detail_zombie.h"

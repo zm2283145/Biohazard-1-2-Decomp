@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > enemies > regis licker > step_tables_f2.c */
+#include "common.h"
 /* The first table selects an action. The following tables select a step within that action. */
 #include "regis_licker_steps.h"
 

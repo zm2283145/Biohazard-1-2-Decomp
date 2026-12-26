@@ -11,7 +11,8 @@
 #include "capcom/browser.h"
 
 /* <INPUT CHECKED>
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH2 0x00746280
 s32 read_input_checked_attribute(u8 **cur, u8 *text) {
     gHtml->input.checked = 1;
@@ -20,7 +21,8 @@ s32 read_input_checked_attribute(u8 **cur, u8 *text) {
 
 /* tagAct_140: web page, handle HTML tag 140.
    <INPUT ...>'s ">"
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 // src: MH2 0x007462A0
 s32 tagAct_140(u8 **cur, u8 *text) {
     Layout_InputEnd();

@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **g mutant**
 
-**This folder:** G-Mutant (type 29).
+**This folder:** The G mutant (enemy type 29): its moves, and how long it waits before the next one.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

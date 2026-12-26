@@ -17,6 +17,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `SlidingModel_Run` | Keeps the sliding model's last position and runs the handler for its action |
 | `SlidingModel_Init` | First set up the actor at home |
 
+### [actor_motion_by_layout_f2.c](actor_motion_by_layout_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Motion_IsLayoutCompatible` | Whether motion n is made for the smaller skeleton of a character's or an npc's model (or there is none) |
+| `Motion_StepWithLayout` |  |
+| `find_motion` | The id of a motion in a set; bit 0x8000 asks for the first track of a set of whole motions |
+| `Motion_StartWithLayout` |  |
+
 ### [animation_speeds.c](animation_speeds.c)
 
 ### [common.c](common.c)

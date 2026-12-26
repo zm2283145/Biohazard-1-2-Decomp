@@ -1,4 +1,5 @@
 /* FILE 2 ONLY | game > not sorted yet > not_sorted_yet_49_f2.c */
+#include "common.h"
 /* File 2 code that has no folder of its own yet: the crow's forward probe against the room. */
 #include "object.h"
 #include "vu0.h"

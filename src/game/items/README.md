@@ -10,11 +10,39 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [inventory/](inventory) | Carried items: picking up, swapping, using up, sending to other players | 126 |
-| [item_actions/](item_actions) | Giving, taking and swapping items between characters and the room | 56 |
+| [inventory/](inventory) | Carried items: picking up, swapping, using up, sending to other players | 134 |
+| [item_actions/](item_actions) | Giving, taking and swapping items between characters and the room | 58 |
 | [room_items/](room_items) | Items lying in the room: setting them up, placing and drawing them | 52 |
 
 ## Files here
+
+### [item_log_place_use_f2.c](item_log_place_use_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Item_LogPlaceUse` | Notes in the log of events which item George or David used, when he is ours, at one of the places where that counts |
+
+### [item_things_and_reports_f2.c](item_things_and_reports_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Items_RunTimers` | In some scenarios counts down item 0xA1 in every slot: a sound while it is on, and what happens when its time is nearly up and up |
+| `ItemActor_UpdateHeldOrRoom` | Updates an item's thing: in someone's hand it is shown as they are, and put away when they are out; else it glints, is let go or turned |
+| `ItemScreen_SetUpItemModel` | Sets up the model of an item for the item screen: turned and scaled as its kind asks |
+
+### [item_use_steps_f2.c](item_use_steps_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_UseHandItem` | Uses one of the item in a character's hand and puts away what is used up |
+| `Item_PutDownWithinLimit` | Puts items 0x2CF4, 0x2B02 and 0xA0 down where a character stands, unless the room has enough of them already |
+| `Zone_OfferItem` | The zone of an item: a character in it is offered the item, with how high it lies; one who may not have it gets the zone's line |
 
 ### [items.c](items.c)
 
@@ -67,5 +95,17 @@ Drafts that do not match the game yet: `func_0061FFC0`.
 | Function | What it does |
 |---|---|
 | `func_00585B80` | Reserves item slot `slot` for the player (player + 1) when the slot is in use and the player's flags do not have 0x2000000 |
+
+### [items_port_f2.c](items_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Attack_CalcEnemyDamage` |  |
+| `Attack_CalcPlainDamage` | Attack_CalcEnemyDamage for a target that is no enemy: the percentage depends on the weapon and the distance alone, and rule bit 8 doubles the damage |
+| `evaluate_float_time_pairs_linear_and_mark_end_candidate` |  |
+
+Drafts that do not match the game yet: `func_0061FFC0`.
 
 Made by `tools/signs.py`.

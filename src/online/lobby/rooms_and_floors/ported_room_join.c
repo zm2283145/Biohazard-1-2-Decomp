@@ -17,7 +17,8 @@
    D_005FFF42) and answers a two-choice question; the first choice, or a room without the flag, goes on to entering the
    room, the second back to the scenario list. Cancelling the keyboard only closes it in File 1; File 2 goes on as if
    the letters were confirmed.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void RoomJoin_EnterText(NetFrontWork *w) {
     s32 row;
 
@@ -124,7 +125,8 @@ void RoomJoin_EnterText(NetFrontWork *w) {
     }
 }
 
-/* Polls the memory card in slot 1 for the network settings screens. */
+/* Polls the memory card in slot 1 for the network settings screens.
+   Both games. */
 s32 yn_mc_device_check_all(YnCardCheck *c) {
     s32 result;
 

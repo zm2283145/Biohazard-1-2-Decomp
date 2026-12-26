@@ -371,6 +371,7 @@ s32 Map_LoadFile(void *buf) {
     return size;
 }
 
+/* NOT USED BY FILE 2: its own is in menus/inventory_map_and_files/files_and_map_port_f2.c. */
 /* Opens the map: loads its file (once per room), reads its header, and sets up the floors
    with the one we are on shown.
    File 1 only. */

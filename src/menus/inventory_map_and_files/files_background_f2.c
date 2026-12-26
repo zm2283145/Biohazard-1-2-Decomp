@@ -1,0 +1,422 @@
+// cc: mwcps2-3.0b38-030307 -O4 -str readonly
+/* FILE 2 ONLY | menus > inventory map and files > files_background_f2.c */
+#define UPSTREAM_F2_PORT 1
+/* File 2's menu background: how a sprite of it is put in the drawing packet, the strip of tabs, and the virus picture
+   with its drifting sparks. */
+
+#include "files_background_f2.h"
+
+/* match: the small functions here are static, for then the compiler knows which registers they leave alone. */
+static void write_dma_tag(u32 *p, u32 n);
+
+/* Writes the graphics chip's see-through settings for the menu's background picture: blend (0 to 5) picks how the
+   picture mixes with what is behind it, and mode picks the chip's test settings (which dots are drawn at all). Runs
+   when the menu's background picture is drawn (append_background_sprite).
+   Name: worked out from what it does (first given by a fan's label list).
+   Games: File 2 only.
+   Versions: Japanese.
+   File 2 only. */
+static u64 *append_sprite_blend_state(u64 *p, u32 blend, s32 mode) {
+    switch (mode) {
+    case 0:
+        ((u32 *)p)[0] = 0x10000004;
+        ((u32 *)p)[1] = 0;
+        ((u32 *)p)[2] = 0;
+        ((u32 *)p)[3] = 0x51000004;
+        p[2] = 3 | ((u64)0x10000000 << 32);
+        p[3] = 0xE;
+        p[4] = 0x3000F;
+        p[5] = 0x47;
+        p += 6;
+        break;
+    case 1:
+        ((u32 *)p)[0] = 0x10000002;
+        ((u32 *)p)[1] = 0;
+        ((u32 *)p)[2] = 0;
+        ((u32 *)p)[3] = 0x51000002;
+        p[2] = 1 | ((u64)0x10000000 << 32);
+        p[3] = 0xE;
+        p += 4;
+        break;
+    case 2:
+        ((u32 *)p)[0] = 0x10000003;
+        ((u32 *)p)[1] = 0;
+        ((u32 *)p)[2] = 0;
+        ((u32 *)p)[3] = 0x51000003;
+        p[2] = 2 | ((u64)0x10000000 << 32);
+        p[3] = 0xE;
+        p[4] = 0x3400F;
+        p[5] = 0x47;
+        p += 6;
+        break;
+    case 3:
+        ((u32 *)p)[0] = 0x10000003;
+        ((u32 *)p)[1] = 0;
+        ((u32 *)p)[2] = 0;
+        ((u32 *)p)[3] = 0x51000003;
+        p[2] = 2 | ((u64)0x10000000 << 32);
+        p[3] = 0xE;
+        p[4] = 0x3000F;
+        p[5] = 0x47;
+        p += 6;
+        break;
+    }
+    switch (blend) {
+    case 0:
+        p[0] = 0xA1 | ((u64)0x80 << 32);
+        p++;
+        break;
+    case 1:
+        p[0] = 0x68 | ((u64)0x80 << 32);
+        p++;
+        break;
+    case 2:
+        p[0] = 0x58;
+        p++;
+        break;
+    case 3:
+        p[0] = 0x44;
+        p++;
+        break;
+    case 4:
+        p[0] = 0x54;
+        p++;
+        break;
+    case 5:
+        p[0] = 0x54;
+        p++;
+        break;
+    }
+    p[0] = 0x42;
+    p++;
+    if (mode == 0) {
+        p[0] = 0;
+        p[1] = 8;
+        p += 2;
+    }
+    return p;
+}
+
+/* Writes the graphics chip's picture settings for a picture of width w and height h: where the picture is in the
+   chip's memory (tbp) and where its colour list is (cbp), with an order to forget the old picture first when flush
+   is set. The chip wants each size as a D_0023B790 of two, so it works those out from w and h. Runs when the menu's
+   background picture is drawn (append_background_sprite).
+   Name: worked out from what it does (first given by a fan's label list).
+   Games: File 2 only.
+   Versions: Japanese.
+   File 2 only. */
+static u64 *append_sprite_texture_setup(u64 *p, s32 tbp, s32 cbp, s32 w, s32 h, s32 flush, s32 filter) {
+    s32 tw;
+    s32 th;
+    s32 tbw;
+
+    th = 0;
+    tw = 0;
+    if (w > 0x200) {
+        tw = 10;
+    } else {
+        s32 t = w;
+        for (;;) {
+            t = t >> 1;
+            if (t <= 1) {
+                break;
+            }
+            tw++;
+        }
+        tw++;
+    }
+    for (;;) {
+        h = h >> 1;
+        if (h <= 1) {
+            break;
+        }
+        th++;
+    }
+    if (flush == 1) {
+        p[0] = 3 | ((u64)0x10000000 << 32);
+        p[1] = 0xE;
+        p[2] = 0;
+        p[3] = 0x3F;
+        p += 4;
+    } else {
+        p[0] = 2 | ((u64)0x10000000 << 32);
+        p[1] = 0xE;
+        p += 2;
+    }
+    tbw = w / 64;
+    p[0] = ((u64)cbp << 37) |
+           (((u64)(th + 1) << 30) | (((u64)tw << 26) | (((u64)tbp | ((u64)tbw << 14)) | 0x1400000)) | ((u64)4 << 32)) |
+           ((u64)0x20000000 << 32);
+    p[1] = 6;
+    p[2] = ((u64)filter << 5) | ((u64)filter << 6);
+    p[3] = 0x14;
+    return p + 4;
+}
+
+/* Writes the two corners of a sprite, and in uv where its texture coordinates are.
+   File 2 only. */
+static u64 *append_sprite_geometry(u64 *p, s32 *s, void **uv) {
+    p[0] = 0x8001 | ((u64)0x64000000 << 32);
+    p[1] = 0x535310;
+    p[2] = 0x156;
+    p[3] = (u32)s[9];
+    if (uv != NULL) {
+        *uv = p + 4;
+    }
+    p[4] = (s64)(s[4] + 8) | ((s64)(s[5] + 8) << 16);
+    p[5] = ((u64)(u32)s[8] << 32) | (s[0] | ((s64)s[1] << 16));
+    p[6] = (s64)(s[6] + 8) | ((s64)(s[7] + 8) << 16);
+    p[7] = ((u64)(u32)s[8] << 32) | (s[2] | ((s64)s[3] << 16));
+    return p + 8;
+}
+
+/* write_dma_tag: write DMA copy tag.
+   Fills in a DMA header for n quadwords: a cnt tag and a DIRECT command.
+   File 2 only. */
+static void write_dma_tag(u32 *p, u32 n) {
+    p[0] = n | 0x10000000;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = n | 0x51000000;
+}
+
+/* Appends one sprite of the background to its packet: how it blends, its texture and its corners, scaled to the
+   screen's width.
+   Runs when Menu_DrawVirusPicture, draw_screen_tab_strip, queue_menu_background and 1 more call it.
+   Name: worked out from what it does.
+   Games: File 2 only.
+   Versions: Japanese.
+   File 2 only. */
+static void append_background_sprite(FileBgSprite *spr) {
+    FileBgPart *part;
+    FileBgPrev *prev;
+    u64 *body;
+    u64 *tag;
+    u64 *end;
+    s32 tbp;
+    s32 cbp;
+    FilesBackground *bg;
+    s32 w;
+    s32 h;
+    u64 *p;
+    s32 mode;
+    s32 box[10];
+    f32 scale;
+    s32 offX;
+    s32 offY;
+    void **uv;
+
+    bg = gFilesBackground;
+    p = (u64 *)bg->unk34;
+    part = &D_006FF7C0[spr->part];
+    prev = &bg->prev;
+    tbp = bg->tbp + part->tbp;
+    w = part->w;
+    h = part->h;
+    cbp = bg->tbp2 + spr->clut;
+    if (bg->spriteCount == 0) {
+        prev->blend = spr->blend;
+        prev->mode = 0;
+        body = (tag = append_sprite_blend_state(p, spr->blend, 0)) + 2;
+        end = append_sprite_texture_setup(body, tbp, cbp, w, h, spr->flush, 0);
+    } else {
+        if (prev->mode == spr->mode) {
+            mode = 1;
+        } else if (spr->mode == 0) {
+            mode = 3;
+        } else {
+            mode = 2;
+        }
+        prev->blend = spr->blend;
+        prev->mode = spr->mode;
+        body = (tag = append_sprite_blend_state(p, spr->blend, mode)) + 2;
+        end = append_sprite_texture_setup(body, tbp, cbp, w, h, spr->flush, 1);
+    }
+    scale = (f32)D_00281DBC[0] / 640.0f;
+    offX = (0x1000 - D_00281DBC[0]) / 2;
+    offY = (0x1000 - D_00281DC0[0]) / 2;
+    box[0] = offX * 16 + (s32)(16.0f * ((f32)spr->x * scale));
+    box[1] = (offY + spr->y) * 16;
+    box[2] = box[0] + (s32)(16.0f * ((f32)spr->w * scale));
+    box[3] = box[1] + spr->h * 16;
+    box[4] = spr->u * 16;
+    box[5] = spr->v * 16;
+    box[6] = box[4] + (spr->tw - 1) * 16;
+    box[7] = box[5] + spr->th * 16;
+    box[8] = spr->depth;
+    box[9] = spr->color;
+    if (spr->flipU != 0) {
+        s32 t = box[4];
+        box[4] = box[6];
+        box[6] = t;
+    }
+    uv = spr->uvSlots;
+    if (uv != NULL) {
+        uv += bg->uvSlot;
+    }
+    end = append_sprite_geometry(end, box, uv);
+    write_dma_tag((u32 *)tag, (u32)((u8 *)end - (u8 *)body) >> 4);
+    bg->unk34 = (u8 *)end;
+    bg->spriteCount++;
+}
+
+/* Writes the scrolling texture coordinates of the open tab.
+   File 2 only. */
+static void write_background_scroll_uv(FilesBackground *t, s64 *out) {
+    s32 u;
+    s32 u2;
+    s32 a;
+    s32 b;
+
+    u = t->scrollU;
+    a = 0;
+    b = 0x200;
+    u2 = u + 0x200;
+    if (D_00281DB4[0] == 0) {
+        a >>= 1;
+        b >>= 1;
+    }
+    out[0] = (s64)u | ((s64)a << 16);
+    out[2] = (s64)u2 | ((s64)b << 16);
+}
+
+/* Draws the strip of three tabs across the top of the screen, then the open one over it with its scrolling picture.
+   Runs when queue_menu_background calls it.
+   Name: worked out from what it does.
+   Games: File 2 only.
+   Versions: Japanese.
+   File 2 only. */
+void draw_screen_tab_strip(void) {
+    FileBgSprite spr;
+    s32 i;
+    FilesBackground *bg = gFilesBackground;
+
+    spr = D_006FFAA4[0];
+    for (i = 0; i < 3; i++) {
+        spr.x = D_0023B208[i] + 7;
+        spr.y = 28;
+        append_background_sprite(&spr);
+    }
+    spr = D_006FFAC8[0];
+    spr.uvSlots = (void **)bg->tabUv;
+    spr.x = D_0023B208[D_00723F9E[0]] + 7;
+    spr.y = 28;
+    append_background_sprite(&spr);
+    write_background_scroll_uv(bg, bg->tabUv[bg->uvSlot]);
+}
+
+/* Keeps spark i of the files screen's background inside its box (x 522 to 580, y 334 to 392 on screen): a spark
+   that reaches an edge is put back on it and turns round on that axis. Runs every frame for each spark while the files
+   screen is up.
+   Name: worked out from what it does.
+   Games: File 2 only.
+   Versions: Japanese.
+   File 2 only. */
+static void bounce_spark_in_box(s32 i) {
+    FilesBackground *bg = gFilesBackground;
+
+    if (bg->pos[i].x <= 522.0f) {
+        bg->pos[i].x = 522.0f;
+        bg->vel[i].x *= -1.0f;
+    }
+    if (bg->pos[i].y <= 334.0f) {
+        bg->pos[i].y = 334.0f;
+        bg->vel[i].y *= -1.0f;
+    }
+    if (!(bg->pos[i].x < 580.0f)) {
+        bg->pos[i].x = 580.0f;
+        bg->vel[i].x *= -1.0f;
+    }
+    if (!(bg->pos[i].y < 392.0f)) {
+        bg->pos[i].y = 392.0f;
+        bg->vel[i].y *= -1.0f;
+    }
+}
+
+/* Lets the 32 sparks of the virus picture drift for a frame: each sways across its way, takes another way every 64
+   frames, and stays in the box. While something holds the player's virus they stand still.
+   Runs when Menu_DrawVirusPicture calls it.
+   Name: worked out from what it does.
+   Games: File 2 only.
+   Versions: Japanese.
+   File 2 only. */
+void Menu_MoveVirusSparks(void) {
+    s32 n;
+    s32 i;
+    FilesBackground *bg = gFilesBackground;
+
+    if (bg == NULL) {
+        return;
+    }
+    n = gGamePlayerNo[0];
+    if (D_00477986[n].time != 0 || D_0047C8FC[n].time != 0 || D_0047C8FE[n].time != 0) {
+        return;
+    }
+    for (i = 0; i < 32; i++) {
+        bg->unk42C[i] = (bg->unk42C[i] + 1) & 0x3F;
+        bg->unk4AC[i] = (bg->unk4AC[i] + 1) & 0xF;
+        if (bg->unk4AC[i] == 0) {
+            f32 wave;
+
+            if ((u8)bg->unk56C[i] != 0) {
+                bg->ang[i] = (bg->ang[i] + 0x1000) & 0xFFFF;
+            } else {
+                bg->ang[i] = (bg->ang[i] - 0x1000) & 0xFFFF;
+            }
+            wave = flSin(D_00239CB0 * (f32)(bg->ang[i] & 0xFFFF) / 65536.0f);
+            bg->step[i].x = wave * bg->vel[i].x;
+            bg->step[i].y = wave * bg->vel[i].y;
+        }
+        if (bg->unk42C[i] == 0) {
+            bg->unk56C[i] = random_number(1) % 2;
+            bg->vel[i].x = 0.5f * flSin(D_00239CB0 * (f32)(s32)random_number(1) / 65536.0f);
+            bg->vel[i].y = 0.5f * flCos(D_00239CB0 * (f32)(s32)random_number(1) / 65536.0f);
+        }
+        bg->pos[i].x += bg->step[i].x;
+        bg->pos[i].y += bg->step[i].y;
+        bounce_spark_in_box(i);
+    }
+}
+
+/* Draws the virus picture: its background, the colour of the virus level, as many sparks as the level has, and its
+   frame.
+   Runs when queue_menu_background calls it.
+   Name: worked out from what it does.
+   Games: File 2 only.
+   Versions: Japanese.
+   File 2 only. */
+void Menu_DrawVirusPicture(void) {
+    FileBgSprite *t;
+    FileBgSprite spr;
+    s32 i;
+    s32 j;
+    FilesBackground *bg = gFilesBackground;
+
+    if (gGame.filesScreenLoaded == 0) {
+        return;
+    }
+    if (gPlayers[gGamePlayerNo[0]].flags & 0x1000) {
+        return;
+    }
+    Menu_MoveVirusSparks();
+    for (i = 0, t = D_00740980; i < 4; i++, t++) {
+        switch (i) {
+        case 1:
+            spr = *t;
+            spr.color = D_00740A20[bg->virusLevel];
+            append_background_sprite(&spr);
+            break;
+        case 2:
+            spr = *t;
+            for (j = 0; j < bg->tintSteps; j++) {
+                spr.x = bg->pos[j].x;
+                spr.y = bg->pos[j].y;
+                append_background_sprite(&spr);
+            }
+            break;
+        default:
+            append_background_sprite(t);
+            break;
+        }
+    }
+}

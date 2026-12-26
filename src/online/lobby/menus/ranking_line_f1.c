@@ -26,7 +26,8 @@
    after the rows shown, slot 5 the row above the chosen one. The line follows the list's chosen row and scale (the
    part 0 does the drawing, the others only follow). It draws the record's profile name, its rank, the character and,
    by the screen's view, the points (view 2) or the time. A row with no record is handed to func_005C0490.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void Lobby_RunRankingLine(NetWidget *w) {
     char buf[RANK_TEXT_SIZE];
     char *nm;
@@ -193,7 +194,8 @@ void Lobby_RunRankingLine(NetWidget *w) {
    name, its rank (or OUT OF RANKING), the character, the points (view 3) or the time, and under them up to three
    other players: a word by their state, their character, "HN:" with the handle and "ID:" with the id. A row with
    no record is handed to func_005C0E70.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void func_005C04F0(NetWidget *w) {
     s32 value;
     char buf[64];

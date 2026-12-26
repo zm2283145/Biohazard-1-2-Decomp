@@ -1,10 +1,12 @@
 // cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 2 ONLY | game > enemies > placement > placement_create_f2.c */
+#include "common.h"
 /* File 2: creating the enemies of the room the players have entered. */
 
 #ifdef VERSION_F2
 #include "placement_create_f2.h"
 
+/* File 2 only. */
 static inline u32 is_set_wanted(u32 n) {
     u32 w = ((WorldSetFlagsF2 *)&D_0048AC10)->setFlags[n >> 5];    /* match: the word is read into a local first */
 

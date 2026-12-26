@@ -1,4 +1,6 @@
 /* FILE 2 ONLY | game > other characters > commands > npc_models_0x65_0x67_f2.c */
+#define UPSTREAM_F2_PORT 1
+#include "common.h"
 /* File 2's code of NPC models 0x67 and 0x65: their update functions (state machines, see npc_models_0x65_0x67.c) and
    the step functions they call, laid out the way File 2 has the NPC. File 1's are in npc_models_0x65_0x67_f1.c. */
 
@@ -35,7 +37,7 @@ void tick_actor_saved_transform_restore_sequence_candidate(Npc *n);
 void func_00600A70(Npc *n);
 void poll_actor_command_transition_and_route_primary_state_candidate(Npc *n);
 void publish_zero_actor_transition_payload_candidate(u8 slot);
-void pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(Npc *n, u8 kind);
+void Npc_SendActionToOthers(Npc *n, u8 kind);
 void service_actor_resource_and_pose_helpers_without_action_dispatch_candidate(Npc *n);
 void flush_queued_actor_control_publication_candidate(Npc *n);
 void schedule_actor_transition_messages_by_half_counter_modulo_thirty_and_action_candidate(Npc *n);
@@ -121,7 +123,7 @@ void Npc67_UpdateNormal(Npc *n) {
         n->hp = 0;
         publish_zero_actor_transition_payload_candidate(n->slot);
     }
-    pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);
+    Npc_SendActionToOthers(n, 0);
 }
 
 /* State 3 of Npc67, the hurt state (UpdateNormal moves the NPC here when it is hurt): looks for a change of the
@@ -259,7 +261,7 @@ void Npc65_UpdateNormal(Npc *n) {
         n->hp = 0;
         publish_zero_actor_transition_payload_candidate(n->slot);
     }
-    pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);
+    Npc_SendActionToOthers(n, 0);
 }
 
 /* State 3 of Npc65, the hurt state (UpdateNormal moves the NPC here when it is hurt): looks for a change of the

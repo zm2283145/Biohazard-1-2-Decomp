@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **cocoon**
 
-**This folder:** Moth cocoon holding a victim (type 38).
+**This folder:** The moth cocoon that holds a victim (enemy type 38): it hangs there, an event opens it, and it fades away.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

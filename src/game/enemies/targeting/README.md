@@ -10,6 +10,30 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [distance_score.c](distance_score.c)
 
+### [enemy_score_all_f2.c](enemy_score_all_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy_ScoreAll` | Weighs players, NPCs and other enemies as targets, as its kind asks for, from where part `part` of it is; while its mind is made up it wants one player only |
+
+### [enemy_score_players_f2.c](enemy_score_players_f2.c)
+
+**File 2 only.**
+
+### [enemy_target_checks_f2.c](enemy_target_checks_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy_CanSeeWithin` | Whether an enemy sees a player, NPC or enemy that is within the distance and may be attacked |
+| `Enemy_ScoreNpcTargets` | Works out how much the enemy wants each NPC: by view for one in its room, less and less for one that left |
+| `Enemy_LookForRival` | Takes an alpha hunter or an enemy of type 41 that it sees, or that is near enough, as its target |
+| `Enemy18_ClaimTargetSide` | Claims the front or the back of a player for its attack, unless another of its type is there already |
+| `Enemy_PickFarthestSeenPlayer` | The player farthest away with nothing in between, 0xFF when there is none |
+
 ### [hit_effect_f2.c](hit_effect_f2.c)
 
 **File 2 only.**
@@ -31,6 +55,16 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Enemy_PickBestPlayer` | Picks a player target in t->unkBB6 order, or locks onto a close unflagged player when unkC32 is 0 |
+
+### [player_choice_f2.c](player_choice_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy_PickBestPlayer` | Picks a player as the target, by the order the enemy wants them in; at once when one is near who does not have status flag 0x800 |
+| `Enemy_LoadTargetPriorities` | Loads the order in which the enemy wants the players, from the row of its set; from row 0 when we play alone |
+| `Enemy_TurnTowardPosF2` | How far an enemy is to turn this frame towards a place: at once when it is out of view or a wall is in the way, else every `frames` frames |
 
 ### [random_waits.c](random_waits.c)
 

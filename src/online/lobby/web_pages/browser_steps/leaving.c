@@ -24,7 +24,8 @@
 
 /* BsQuit01_Push1: lobby web browser, quit 01 push 1.
    Moves and draws every layer once more, so that its objects can close.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005F7190
 void BsQuit01_Push1(void) {
     BsWorkMove(BLAYER_BACK_IMAGE);
@@ -47,7 +48,8 @@ void BsQuit01_Push1(void) {
 }
 
 /* Frees the page's objects.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void free_page_objects_on_quit(void) {
     u16 i;
 
@@ -64,7 +66,8 @@ void free_page_objects_on_quit(void) {
 
 /* Releases the page's textures and all the work objects and ends with result 1. Where page, which holds the reason of
    the end by now (To_QuitMain_Init), is 0 or 5, the end steps start again; for 0, unk6901C is set to 3 too.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void release_page_for_quit(void) {
     release_page_textures();
     if (gBrowserLeaving != 0) {
@@ -88,7 +91,8 @@ void release_page_for_quit(void) {
 /* To_ReqCancelWait: web browser, go to step request cancel wait.
    Cancels all requests and goes to step step, which waits until they are. For the 30 frames after a page set its style
    (styleWait) only steps 0xB to 0xF may do it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x005FD2C0
 void To_ReqCancelWait(int step, int b, int c) {
     switch ((s8)step) {
@@ -109,7 +113,8 @@ void To_ReqCancelWait(int step, int b, int c) {
 }
 
 /* Leaves the browser with a result (BROWSER_*).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void Browser_LeaveWithResult(s8 result) {
     gBrowserResult = result;
     gBrowserState->mode = BMODE_DONE;

@@ -136,7 +136,8 @@ void QuickEntry_MakeRoom(u8 *b) {
 /* The quick entry's own room: makes a room on the floor, reads the floor's room rules and copies them to the found
    rooms, sends our short record, makes the room from the entry's name, password and picked values, sets its
    attributes (the disc and the mode), and reads the room lists.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void QuickEntry_MakeRoom(u8 *b) {
     NetFrontWork *w = (NetFrontWork *)b;
     s32 floor;
@@ -253,7 +254,8 @@ void on_match_entry_answer(NetResult);
 #define PLAYER_ID(i) (((NetMiniData *)((NetListedView *)w)->rec[i].info)->id)
 /* The match-start steps (unk10): fades out, asks the server, plays the floor's music, brings the other players'
    avatars into the room (activate_lobby_avatar_slot), then ours, and arms the countdown (unk95C) when waiting.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void MatchStart_Run(NetFrontWork *w) {
     s32 i;
     u16 *count;

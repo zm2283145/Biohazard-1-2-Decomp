@@ -15,7 +15,8 @@
    numbers, storing each as its digits come in; stops, leaving the rest unread, where the value ends early. Capcom's
    function table lists the tag HREF beside this function, but the code reads coordinates, so it may serve the
    coordinates of an area (unknowns.tsv). It always returns 0.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 read_area_coords_attribute(char *tag) {
     u8 value[272];      /* match: the frame holds 272 bytes, though only 256 are filled */
     s32 i;

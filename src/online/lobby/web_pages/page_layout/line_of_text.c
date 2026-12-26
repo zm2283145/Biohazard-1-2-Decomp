@@ -19,7 +19,8 @@ void Layout_TextAndEndNonemptyCellLine(u8 *text);
 
 /* DispFontSize: draw font size.
    The widths of a full and a half-width character at the current font size, bold or not.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00601860
 void DispFontSize(u8 bold) {
     gHtml->charW = BFontSizeN[bold][gHtml->fontSize[gHtml->fontDepth]];
@@ -27,7 +28,8 @@ void DispFontSize(u8 bold) {
 }
 
 /* Goes to the next line; the page stays on the last of its 1000.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00602B90
 void next_line(void) {
     u16 line;
@@ -40,7 +42,8 @@ void next_line(void) {
 }
 
 /* The same, moving *linePtr with it.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00602BC0
 void next_line_at(HtmlLine **linePtr) {
     u16 line;
@@ -56,7 +59,8 @@ void next_line_at(HtmlLine **linePtr) {
 
 /* Wraps to the next line and returns the x it starts at; the second pass keeps the finished line's width, its left edge
    plus x.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00602E70
 u16 wrap_to_next_line(HtmlLine **linePtr, u16 x) {
     if (gHtml->measure == HTML_PASS_LAYOUT) {
@@ -71,7 +75,8 @@ u16 wrap_to_next_line(HtmlLine **linePtr, u16 x) {
 
 /* Before something w dots wide at (*xPtr, *yPtr): in a table, the cell's own version decides; on the drawing pass,
    moves *xPtr by the line's left edge and centring; else wraps when it would pass the page's width.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00602F20
 void wrap_before_item(u16 *xPtr, u16 *yPtr, u16 w, HtmlLine **linePtr) {
     s32 end;
@@ -94,7 +99,8 @@ void wrap_before_item(u16 *xPtr, u16 *yPtr, u16 w, HtmlLine **linePtr) {
 }
 
 /* Breaks the line of text on the page: lays out the buffer and goes to the next line.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x006040C0
 void break_text_line(HtmlLine **line) {
     if (gHtml->measure == HTML_PASS_LAYOUT) {
@@ -110,7 +116,8 @@ void break_text_line(HtmlLine **line) {
 }
 
 /* Adds the two-byte character at *src to the line; leaves *src at its second byte.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00604180
 void add_two_byte_char(u8 **src, HtmlPen *pen) {
     gHtml->line[gHtml->lineLen] = **src;
@@ -122,7 +129,8 @@ void add_two_byte_char(u8 **src, HtmlPen *pen) {
 }
 
 /* Adds a space for &nbsp; to the line and moves the pen by a half-width character.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00604200
 void add_nbsp_char(u8 **src, HtmlPen *pen) {
     gHtml->line[gHtml->lineLen] = ' ';
@@ -131,7 +139,8 @@ void add_nbsp_char(u8 **src, HtmlPen *pen) {
 }
 
 /* Adds the one-byte character at *src to the line, a tab as a space.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00604240
 void add_one_byte_char(u8 **src, HtmlPen *pen) {
     u8 c;
@@ -147,7 +156,8 @@ void add_one_byte_char(u8 **src, HtmlPen *pen) {
 }
 
 /* Places the text collected for the line, if there is any, and starts the next run where it ends.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00604520
 void place_line_text(HtmlLine *line) {
     if (gHtml->lineLen != 0) {
@@ -161,7 +171,8 @@ void place_line_text(HtmlLine *line) {
 }
 
 /* Lays out the waiting text; what follows goes on from its end.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00604790
 // src: MH1-SYM lobby 0x00604790
 void tagoutprintf3(u8 *text) {
@@ -182,7 +193,8 @@ void tagoutprintf3(u8 *text) {
 }
 
 /* Lays out the waiting text and ends the line.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00604850
 // src: MH1-SYM lobby 0x00604850
 void tagoutprintf4(u8 *text) {
@@ -202,7 +214,8 @@ void tagoutprintf4(u8 *text) {
 }
 
 /* Lays out the waiting text and ends the line unless it is empty.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x006048E0
 void tagoutprintf6(u8 *text) {
     HtmlLine *line;
@@ -223,7 +236,8 @@ void tagoutprintf6(u8 *text) {
 }
 
 /* As wrap_to_next_line, with the pen and the indent of the table cell.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00608C10
 u16 wrap_to_next_line_in_cell(HtmlCell *cell, HtmlLine **linePtr, u16 x) {
     if (gHtml->measure == HTML_PASS_LAYOUT) {
@@ -238,7 +252,8 @@ u16 wrap_to_next_line_in_cell(HtmlCell *cell, HtmlLine **linePtr, u16 x) {
 }
 
 /* As place_line_text, with the pen of the table cell.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00609300
 void place_line_text_in_cell(HtmlLine *line) {
     if (gHtml->lineLen != 0) {
@@ -252,7 +267,8 @@ void place_line_text_in_cell(HtmlLine *line) {
 }
 
 /* Ends the line in a table cell; an empty one is as high as a character.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00609390
 void tagoutprintf_cr_t(HtmlLine **line) {
     HtmlCell *cell = &gHtml->cells[gHtml->curCell];
@@ -271,7 +287,8 @@ void tagoutprintf_cr_t(HtmlLine **line) {
 }
 
 /* tagoutprintf3 in a table cell: also keeps the height of the cell's text.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00609460
 void Layout_TextInCell(u8 *text) {
     HtmlLine *line;
@@ -290,7 +307,8 @@ void Layout_TextInCell(u8 *text) {
 }
 
 /* tagoutprintf4 in a table cell.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00609550
 void tagoutprintf4_t(u8 *text) {
     HtmlLine *line;
@@ -311,7 +329,8 @@ void tagoutprintf4_t(u8 *text) {
 }
 
 /* tagoutprintf6 in a table cell.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 // src: MH1 0x00609640
 void Layout_TextAndEndNonemptyCellLine(u8 *text) {
     HtmlLine *line;

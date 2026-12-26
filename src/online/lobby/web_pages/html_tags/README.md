@@ -57,12 +57,12 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `start_html_tag` | &lt;HTML>, and the ">" of &lt;HTML ...>: starts the page at the top left with black text and blue links |
 | `tagAct_040` | &lt;/HTML>, &lt;/BODY>: puts out the text left |
 | `discard_text_read` | &lt;HEAD>, &lt;/HEAD>, &lt;TITLE>, &lt;BASE>, &lt;BODY ...>, and the ends of &lt;SCRIPT>, &lt;STYLE>, &lt;DIV ...> and &lt;OPTION ...>: drops the text read so far |
-| `tagAct_210` | &lt;/TITLE> File 1 JP/US + |
+| `tagAct_210` | &lt;/TITLE> File 1 JP/US + File 2 only |
 | `read_base_href_attribute` | &lt;BASE HREF=...>: on the drawing pass outside a frame, the address the page's links start from |
 | `tagAct_125` | &lt;BODY>: drops the text read so far and applies the default colours |
 | `tagAct_120` | &lt;BODY ...>'s ">": applies the attributes read |
 | `read_meta_content_attribute` | &lt;META CONTENT=...> of a refresh: the seconds to wait |
-| `tagAct_304` | &lt;META URL=...> of a refresh File 1 JP/US + |
+| `tagAct_304` | &lt;META URL=...> of a refresh File 1 JP/US + File 2 only |
 | `finish_meta_tag` | &lt;META ...>'s ">": asks for a refresh outside a frame, on the drawing pass, or on any pass when it waits 0 seconds |
 | `apply_body_settings` | Sets the page's font size and the colours &lt;BODY> gave; on the drawing pass outside a frame, also the page's background |
 | `tagAct_121` | &lt;BODY BGCOLOR=...>: keeps the page's background colour as text for the colours applied at the tag's end |
@@ -70,7 +70,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `tagAct_123` | &lt;BODY TEXT=...>: keeps the colour of the page's text as text |
 | `tagAct_124` | &lt;BODY LINK=...>: keeps the colour of the page's links as text |
 | `tagAct_300` | &lt;META ...>: clears the refresh settings before its attributes are read |
-| `read_meta_http_equiv_attribute` | &lt;META HTTP-EQUIV=...>: marks the tag as a page refresh when the value starts with REFRESH. File 1 JP/US + |
+| `read_meta_http_equiv_attribute` | &lt;META HTTP-EQUIV=...>: marks the tag as a page refresh when the value starts with REFRESH. File 1 JP/US + File 2 only |
 
 ### [end_of_a_link.c](end_of_a_link.c)
 
@@ -90,7 +90,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Option_tag_close_check` | Ends the &lt;OPTION> that is open, if any: its text becomes an entry of the list |
 | `start_option_tag` | &lt;OPTION>: ends the one before it and opens one without a value |
 | `start_option_with_attributes_tag` | &lt;OPTION ...>: ends the one before it, opens one and clears the attributes |
-| `Html_AttrOptionSelected` | &lt;OPTION SELECTED> File 1 JP/US + |
+| `Html_AttrOptionSelected` | &lt;OPTION SELECTED> File 1 JP/US + File 2 only |
 | `tagAct_202` | &lt;/OPTION>: its text becomes an entry of the list |
 | `tagAct_203` | &lt;SELECT>: ends the text before it and starts a list without a name |
 | `tagAct_037` | &lt;SELECT ...>: ends the text before it and clears the attributes |
@@ -99,7 +99,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `reset_input_record` | Clears &lt;INPUT>'s attributes: 256 characters at the most, 30 by 30 dots |
 | `tagAct_133` | &lt;FORM ...>: ends the text before the form and clears the form's attributes |
 | `tagAct_130` | &lt;FORM ACTION=...>: keeps the address the form is sent to |
-| `read_form_method_attribute` | &lt;FORM METHOD=...>: makes the form post its fields when the value starts with POST. File 1 JP/US + |
+| `read_form_method_attribute` | &lt;FORM METHOD=...>: makes the form post its fields when the value starts with POST. File 1 JP/US + File 2 only |
 | `tagAct_141` | &lt;INPUT TYPE=...>: looks the type up in the table of input kinds (text, password, button, radio and so on) |
 | `tagAct_142` | &lt;INPUT NAME=...>: keeps the name of the input field |
 | `tagAct_1401` | &lt;INPUT SRC=...>: keeps the name of an image button's picture |
@@ -136,8 +136,8 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `tagAct_044` | &lt;/CENTER>: lays out the text so far and takes one &lt;CENTER> back |
 | `start_definition_list_tag` | &lt;DL>: ends the text before it, with an empty line unless the line above is one |
 | `start_paragraph_tag` | &lt;P>: as &lt;DL>, unless a paragraph is open; opens one |
-| `end_paragraph_tag` | &lt;/P>: closes the paragraph, then as &lt;DL>. File 1 JP/US + |
-| `end_definition_list_tag` | &lt;/DL>: ends the text before it and the indent of &lt;DD>. File 1 JP/US + |
+| `end_paragraph_tag` | &lt;/P>: closes the paragraph, then as &lt;DL>. File 1 JP/US + File 2 only |
+| `end_definition_list_tag` | &lt;/DL>: ends the text before it and the indent of &lt;DD>. File 1 JP/US + File 2 only |
 | `start_definition_tag` | &lt;DD>: ends the text before it and indents what follows by 60 dots |
 | `start_term_tag` | &lt;DT>: ends the indent of &lt;DD> and the text before it |
 | `start_rule_tag` | &lt;HR>: a rule 4 dots thick across the page |
@@ -145,20 +145,20 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `finish_rule_tag` | &lt;HR ...>'s ">": draws the rule, centred when a WIDTH was given |
 | `read_rule_size_attribute` | &lt;HR SIZE=...>: 4 dots at the least |
 | `tagAct_182` | &lt;HR WIDTH=...>: 2 dots at the least |
-| `Html_TagPre` | &lt;PRE> File 1 JP/US + |
-| `Html_TagEndPre` | &lt;/PRE> File 1 JP/US + |
+| `Html_TagPre` | &lt;PRE> File 1 JP/US + File 2 only |
+| `Html_TagEndPre` | &lt;/PRE> File 1 JP/US + File 2 only |
 | `tagAct_604` | &lt;DIV>: one deeper, with no ALIGN yet; the text so far is laid out |
-| `Html_AttrDivAlign` | &lt;DIV ALIGN=...> File 1 JP/US + |
-| `Html_TagEndDiv` | &lt;/DIV> File 1 JP/US + |
+| `Html_AttrDivAlign` | &lt;DIV ALIGN=...> File 1 JP/US + File 2 only |
+| `Html_TagEndDiv` | &lt;/DIV> File 1 JP/US + File 2 only |
 | `lay_out_text_for_tag` | &lt;/DT>, &lt;/DD>, &lt;SCRIPT> and &lt;STYLE>: lays out the text read so far, without ending the line |
 
 ### [link_and_image_tags.c](link_and_image_tags.c)
 
 | Function | What it does |
 |---|---|
-| `start_image_tag` | &lt;IMG>: laid out at once File 1 JP/US + |
-| `tagAct_103` | &lt;IMG ...>'s ">": the image is laid out File 1 JP/US + |
-| `tagAct_700` | &lt;MAP NAME=...> File 1 JP/US + |
+| `start_image_tag` | &lt;IMG>: laid out at once File 1 JP/US + File 2 only |
+| `tagAct_103` | &lt;IMG ...>'s ">": the image is laid out File 1 JP/US + File 2 only |
+| `tagAct_700` | &lt;MAP NAME=...> File 1 JP/US + File 2 only |
 | `tagAct_701` | &lt;/MAP>: clears the name |
 | `Html_TagAreaEnd` | &lt;AREA ...>'s ">": a rectangle is added to the map |
 | `tagAct_031` | &lt;A ...>: puts out the text before the link |
@@ -178,24 +178,24 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `start_table_with_attributes_tag` | &lt;TABLE ...> File 1 JP/US + |
-| `start_table_tag` | &lt;TABLE> File 1 JP/US + |
+| `start_table_with_attributes_tag` | &lt;TABLE ...> File 1 JP/US + File 2 only |
+| `start_table_tag` | &lt;TABLE> File 1 JP/US + File 2 only |
 | `finish_table_tag` | &lt;TABLE ...>'s ">": sets the new table up from the attributes read and places it |
 | `read_table_border_attribute` | &lt;TABLE BORDER=...>, read on the measuring pass: one dot wider than given, unless it is 0 |
-| `read_table_bordercolor_attribute` | &lt;TABLE BORDERCOLOR=...>, read on the measuring pass File 1 JP/US + |
-| `Html_TagEndTable` | &lt;/TABLE> File 1 JP/US + |
+| `read_table_bordercolor_attribute` | &lt;TABLE BORDERCOLOR=...>, read on the measuring pass File 1 JP/US + File 2 only |
+| `Html_TagEndTable` | &lt;/TABLE> File 1 JP/US + File 2 only |
 | `start_row_with_attributes_tag` | &lt;TR ...>: opens a row |
 | `start_row_tag` | &lt;TR>: the same without attributes |
 | `finish_row_tag` | &lt;TR ...>'s ">": sets the new row up from its table and places it; while measuring, also keeps where its cells start in the page |
-| `read_row_bgcolor_attribute` | &lt;TR BGCOLOR=...> File 1 JP/US + |
-| `Html_TagEndTr` | &lt;/TR> File 1 JP/US + |
+| `read_row_bgcolor_attribute` | &lt;TR BGCOLOR=...> File 1 JP/US + File 2 only |
+| `Html_TagEndTr` | &lt;/TR> File 1 JP/US + File 2 only |
 | `tagAct_052` | &lt;TH ...>: opens a heading cell, in bold |
 | `start_heading_cell_tag` | &lt;TH>: the same without attributes |
 | `tagAct_053` | &lt;TD ...>: opens a cell |
 | `start_cell_tag` | &lt;TD>: the same without attributes |
 | `finish_cell_tag` | &lt;TD ...>/&lt;TH ...>'s ">": lays the new cell out in its row (pushing its BACKGROUND image on the drawing pass), continues the ROWSPAN cells from above, then ... |
-| `read_cell_nowrap_attribute` | &lt;TD NOWRAP>, &lt;TH NOWRAP>, read on the measuring pass File 1 JP/US + |
-| `Html_TagEndTd` | &lt;/TD>, &lt;/TH> File 1 JP/US + |
+| `read_cell_nowrap_attribute` | &lt;TD NOWRAP>, &lt;TH NOWRAP>, read on the measuring pass File 1 JP/US + File 2 only |
+| `Html_TagEndTd` | &lt;/TD>, &lt;/TH> File 1 JP/US + File 2 only |
 | `init_table_data` | Clears &lt;TABLE>'s attributes: no colours, 2 dots between cells |
 | `init_tr_data` | Clears &lt;TR>'s attributes: no alignment, no colour |
 | `init_td_data` | Clears &lt;TD>'s and &lt;TH>'s attributes: no colour, wrapping on |
@@ -222,12 +222,12 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | Function | What it does |
 |---|---|
 | `start_bold_tag` | &lt;B>, &lt;STRONG>: bold text from here, in the open cell or on the page |
-| `Html_TagEndB` | &lt;/B>, &lt;/STRONG> File 1 JP/US + |
-| `tagAct_042` | &lt;H1> to &lt;H6>: the font size of the heading's digit, which is just before \*cur; goes on after the tag's ">". File 1 JP/US + |
+| `Html_TagEndB` | &lt;/B>, &lt;/STRONG> File 1 JP/US + File 2 only |
+| `tagAct_042` | &lt;H1> to &lt;H6>: the font size of the heading's digit, which is just before \*cur; goes on after the tag's ">". File 1 JP/US + File 2 only |
 | `tagAct_193` | &lt;FONT>: back to the normal font size, 3 |
-| `start_font_with_attributes_tag` | &lt;FONT ...> File 1 JP/US + |
+| `start_font_with_attributes_tag` | &lt;FONT ...> File 1 JP/US + File 2 only |
 | `finish_font_tag` | &lt;FONT ...>'s ">": uses the colour and size read |
-| `tagAct_033` | &lt;/FONT>, &lt;/SMALL>, &lt;/BIG> File 1 JP/US + |
+| `tagAct_033` | &lt;/FONT>, &lt;/SMALL>, &lt;/BIG> File 1 JP/US + File 2 only |
 | `tagAct_602` | &lt;SMALL>: the font one size down, 1 at the least |
 | `tagAct_603` | &lt;BIG>: the font one size up, 7 at the most |
 | `tagAct_028` | &lt;U>: lays out the text before it and underlines what follows |

@@ -2194,7 +2194,7 @@ void SoftkeyTextureSet(void) {
 #endif
 
 /* A lobby hook that does nothing.
-   File 1 only. */
+   Both games. */
 void SetBlendingMode(void) {
 }
 
@@ -4771,6 +4771,7 @@ typedef struct {
     f32 unk54[5];
 } NetRenderLight;
 
+/* Both games. */
 static inline void Light_ClearBytes(void *dst, s32 n) {
     u8 *p = dst;
     s32 left = n;
@@ -5488,7 +5489,8 @@ void enter_screen_mode(s32 mode);
    File 2 also takes answer 12: the two values of the server's notice, as counts of half seconds (x 30 frames, not
    below 0), around Lobby_GetTimeLimit. A refusal with id 7 or 8 shows the server's message (the notice kind 1 or 2) and
    id 9 goes to screen mode 4.
-   Both games: File 2 adds answer 12, which makes its switch a chain of tests instead of a jump table. */
+   Both games: File 2 adds answer 12, which makes its switch a chain of tests instead of a jump table.
+   Both games. */
 void CallBack_Event_Login(CNET_RES res) {
 #ifdef VERSION_F2
     s32 t;
@@ -5714,7 +5716,8 @@ void cnLBS_Set_BattleResult(void *src);
 /* Fills in the record of the match just played (BattleResult) and hands it to the lobby client to send; also copies
    the stage numbers to the screen (w) and sets unk439 when, in account state 3, a time is stored and
    get_network_auxiliary_flag_byte is 0.
-   File 1 only: File 2's twin (f2_func_0054DE90) also checks the boot information and fills more fields. */
+   File 1 only: File 2's twin (f2_func_0054DE90) also checks the boot information and fills more fields.
+   File 1 only. */
 void record_battle_result(ResultScreen *w) {
     BattleResult r;
     char handle[17];
@@ -6929,7 +6932,8 @@ extern void func_us_0059AD20(char *name);
 
 /* When the room holds a match, passes each listed room that has a second name field to func_us_0059AD20
    (SLUS_207.65 0x580420). The Japanese File 1 has no such step.
-   US File 1 only. */
+   US File 1 only.
+   Both games. */
 void func_us_00580420(NetFrontWork *w) {
     s32 i;
 

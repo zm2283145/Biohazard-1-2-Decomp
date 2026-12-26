@@ -12,7 +12,8 @@
 #include "friend_list_screens_f1_decls.h"
 
 /* Makes the widget that draws the message list (MailList_DrawTexts) for a channel.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void alloc_message_browser_text_cb(s32 chan) {
     u8 *t = allocate_first_free_overlay_callback();
 
@@ -25,7 +26,8 @@ void alloc_message_browser_text_cb(s32 chan) {
 }
 
 /* Draws the message list's display list.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void draw_message_browser_resource(void) {
     draw_text_items(D_005DDD1C[0]);
 }
@@ -33,7 +35,8 @@ void draw_message_browser_resource(void) {
 /* The mail list's texts, by the widget's kind: 0 the list (each mail's sender id and name, the chosen one larger and
    lit; "no mail" when empty) with the count of unread mails; 1 the mail being read and 2 the mail being written
    (sender id and name, then the body in four lines of 48 columns).
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void MailList_DrawTexts(NetWidget *o) {
     char buf[128];
     char wide[32];
@@ -148,7 +151,8 @@ void MailList_DrawTexts(NetWidget *o) {
 
 /* Draws a message's screen: the sender, the date and subject, then the body, four lines of 48 columns or the
    page draw_tagged_text_default_font draws.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void MailView_Draw(void) {
     char buf[128];
     u8 *w = (u8 *)gNetFront;
@@ -197,7 +201,8 @@ void MailView_Draw(void) {
 
 /* Draws the friend list's saved friends: its title and up to seven rows of number, name, comment and counter from the
    row shown first, the chosen row lit.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void FriendList_DrawSaved(void) {
     u8 *title = D_005DDD14[0];
     char buf[128];
@@ -240,7 +245,8 @@ void FriendList_DrawSaved(void) {
 
 /* Places the friend list's cursor widgets: the arrow and the shine at the chosen row, and a mark at each row's place;
    hidden when the list is empty.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void func_005B9290(NetWidget *w) {
     if (*(s8 *)D_0062EB05 != 0) {
         switch (w->unk3) {
@@ -283,7 +289,8 @@ void func_005B9290(NetWidget *w) {
 
 /* Lights the widget when the lobby selection is on its entry (widget 0 for selection 3 and 1, widget 2 for 4, 2 and
    1).
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void FriendWidget_Light(s8 *w) {
     s8 *sel = (s8 *)gLobbySelection;
     s32 n;
@@ -306,7 +313,8 @@ void FriendWidget_Light(s8 *w) {
 }
 
 /* Places the row's cursor beside the chosen row and scrolls its shine.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void update_friend_selection_frame(s8 *w) {
     if (w[4] == 0) {
         w[4]++;

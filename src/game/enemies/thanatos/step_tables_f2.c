@@ -1,8 +1,11 @@
 /* FILE 2 ONLY | game > enemies > thanatos > step_tables_f2.c */
+#include "common.h"
 /* The first table selects an action. The following tables select a step within that action. */
 #include "thanatos_steps.h"
 
 /* Actions. */
+void Thanatos_WanderStep(Enemy *t);
+
 EnemyStep D_0074C830[12] = {
     func_006CECE0,
     func_006CF640,
@@ -20,7 +23,7 @@ EnemyStep D_0074C830[12] = {
 
 /* Roaming. */
 EnemyStep jtbl_0074C860[5] = {
-    func_006CF660,
+    Thanatos_WanderStep,
     func_006CFCC0,
     Thanatos_RouteAheadStep,
     Thanatos_RouteAheadStep,

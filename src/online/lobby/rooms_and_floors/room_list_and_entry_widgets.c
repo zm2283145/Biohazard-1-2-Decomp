@@ -17,7 +17,8 @@ void RoomList_RowMarkerWidgetCb();
 
 /* The five-row room list's widgets: the frame, then for each row its three texts, its marker and its cursor
    (update_room_scenario_icon); the page's table widgets last. Gives up when the widgets run out.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void alloc_room_browser_rows(void) {
     NetWidget *o;
     s32 i;
@@ -98,7 +99,8 @@ void alloc_room_browser_rows(void) {
    up (File 1: at state 3) and with a mark, also the name of the profile record in the attribute's low byte. Row 0
    draws the page's heading lines as well, and File 1 writes "AREA nn" after the last of them. The widget shows
    only on the cursor's row (channel 2: on every other row).
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void RoomList_DrawRow(NetWidget *w) {
     char buf[128];
     NetListLine *line;
@@ -221,7 +223,8 @@ void RoomList_DrawRow(NetWidget *w) {
 
 /* The small picture beside a room's name in the five-row list, chosen by the room's scenario bits; shown while the
    room is open (state 3, or 3 and above in File 2) and the pad hint is on.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void update_room_scenario_icon(NetWidget *w) {
     NetFrontWork *f = (NetFrontWork *)gNetFront;
     s32 *attr;
@@ -254,7 +257,8 @@ void update_room_scenario_icon(NetWidget *w) {
 /* RoomList_RowMarkerWidgetCb: room list, row marker widget callback.
    RoomList_RowMarkerWidgetCb: room list row marker widget callback.
    Shows a row's marker when that row of the room list has its flag set, at the row's place.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void RoomList_RowMarkerWidgetCb(s8 *w) {
     switch (w[4]) {
     case 0:
@@ -283,7 +287,8 @@ void cnLBS_Get_RoomPasswordInfo(u16, u8 *);
 
 /* The plaza list's answer (cnLBS_Read_RoomAllocation): while it runs (val 2), moves the progress gauge; done
    (val 0), reads every plaza's entry into PlazaInfo; else keeps the server's message.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void consume_room_browse_results(NET_RES(res)) {
     NET_RES_TAKE(res)
     s8 sub = res.unk1[0];
@@ -335,7 +340,8 @@ void place_room_config_field_frames();
 
 /* Builds the room entry dialog's widgets for a page kind from 0 to 3: the frames and pulsing arrows of its entry
    fields, or for kind 3 the three buttons; then the kind's widget table and its header.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void spawn_room_entry_widgets(s32 kind) {
     s8 k;
     NetWidget *o;
@@ -436,7 +442,8 @@ void spawn_room_entry_widgets(s32 kind) {
 }
 
 /* Shows the widget and resets its two slide values.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void show_widget_and_reset_slide(u8 *o) {
     o[1] = 1;
     *(s32 *)(o + 0x30) = 0;
@@ -444,7 +451,8 @@ void show_widget_and_reset_slide(u8 *o) {
 }
 
 /* Places a small picture after the chosen name on the room settings page; hidden when no name is chosen.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void place_scenario_icon_in_config(s8 *w) {
     char *s;
 
@@ -472,7 +480,8 @@ void place_scenario_icon_in_config(s8 *w) {
 
 /* Draws the room entry dialog's page: the room name and password (with blanks while empty), the rule and each choice
    for the rooms found, the chosen character and the search button, lighting the field the cursor is on.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void draw_room_entry_page(s8 *w) {
     char buf[128];
     char *s;
@@ -627,7 +636,8 @@ void draw_room_entry_page(s8 *w) {
 
 /* The room entry dialog's frames (kind 0: the questions; 2: the texts), lit ones
    cycling their colour; 1: the chosen scenario's picture.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void place_room_config_field_frames(NetWidget *w) {
     s32 n;
     s32 step = w->channel;
@@ -687,7 +697,8 @@ typedef struct { u8 unk0[BY_GAME(0x2C40, 0x2E88)]; NetRoom3A8 rooms[8]; } NetRoo
 /* The two arrows beside the room entry dialog's current line, fading in and out. On the questions the right arrow
    sits just past the line's text; a line with nothing to choose hides both. On the buttons below they show for the
    first button only.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void RoomEntry_PulseArrows(NetWidget *w) {
     s16 width;
     s32 line;
@@ -759,7 +770,8 @@ void RoomEntry_PulseArrows(NetWidget *w) {
 
 /* Shows the picture of the character a member picked (a fixed picture for an extra character), or hides it when the
    slot is empty.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void MemberIcon_Show(u8 *o) {
     NetRoom3A8 *r;
 
@@ -781,7 +793,8 @@ void MemberIcon_Show(u8 *o) {
    with the player's own name, chosen scenario or character and the button. Kind 3: the chosen character's name and
    help text (File 1 as one tagged text, File 2 as a list of lines). A row's widget hides itself when its member is
    not listed, and the list's ends when it has no room to show.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void RoomSummary_DrawTexts(s8 *w) {
     char buf[128];
     char *s;
@@ -949,7 +962,8 @@ void RoomSummary_DrawTexts(s8 *w) {
 }
 
 /* Places a small picture after the chosen name on the room summary page; hidden when no name is chosen.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void place_scenario_icon_in_summary(u8 *w) {
     char *s;
 
@@ -972,7 +986,8 @@ void place_scenario_icon_in_summary(u8 *w) {
 /* NOT USED BY FILE 2: its own is in online/lobby/rooms_and_floors/character_choice_f2.c. */
 /* Lists the characters a player can pick for a room: the eight characters, each followed by its unlocked costumes (up
    to two), then the unlocked extra characters.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void CharChoice_Build(u8 *w) {
     NetListView *v = (NetListView *)w;
     s32 n = 0;
@@ -1008,7 +1023,8 @@ void CharChoice_Build(u8 *w) {
 }
 
 /* Returns the position of an id in the character table (ids are stored plus 1), or -1 when it is not listed.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 s32 lookup_id_to_index(s32 id) {
     s32 i = 0;
 

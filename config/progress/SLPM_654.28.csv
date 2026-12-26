@@ -6632,7 +6632,7 @@ game,dispatch_ce_eight_motion_surface,0x58ba20,984,version,src/game/not_sorted_y
 game,dispatch_ce_nine_motion_indexed_surface,0x58be00,704,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,Command_UpdateEndFlags,0x58c0c0,380,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Npc_StepWay,0x58c240,308,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
-game,Npc_WayStand,0x58c380,312,draft,src/game/not_sorted_yet/collision_and_npc_movement.c,False,True,True
+game,Npc_WayStand,0x58c380,312,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Char_TurnToward,0x58c4c0,496,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,Npc_WayWalkTo,0x58c6b0,452,shared,src/game/not_sorted_yet/collision_and_npc_movement.c,False,False,True
 game,tick_FB7_two_point_approach_using_substate_six_candidate,0x58c880,480,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
@@ -7140,7 +7140,7 @@ game,CharModel_LoadMotionsUnlessMsg,0x5bb480,44,shared,src/game/game_flow/game_s
 game,CharModel_ReleaseSlotAssets,0x5bb4b0,200,shared,src/game/game_flow/game_setup/model_loading.c,False,False,True
 game,CharModel_ReleaseMotionSet,0x5bb580,24,shared,src/game/game_flow/game_setup/model_loading.c,False,False,True
 game,CharModel_EnsureSlot,0x5bb5a0,368,shared,src/game/game_flow/game_setup/model_loading.c,False,False,True
-game,CharModel_ClearSlot,0x5bb710,168,draft,src/game/game_flow/game_setup/model_loading.c,False,True,True
+game,CharModel_ClearSlot,0x5bb710,168,shared,src/game/game_flow/game_setup/model_loading.c,False,False,True
 game,Npc_LoadModelSlot,0x5bb7c0,116,shared,src/game/game_flow/game_setup/model_loading.c,False,False,True
 game,Loading_ShowStatusOnce,0x5bb840,56,shared,src/game/game_flow/game_setup/game_setup.c,False,False,True
 game,MotionEvents_Set2,0x5bb880,948,shared,src/game/player/motion_events/motion_events_set2.c,False,False,True

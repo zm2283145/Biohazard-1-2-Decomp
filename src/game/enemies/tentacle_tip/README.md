@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **tentacle tip**
 
-**This folder:** Severed tentacle tip (type 55).
+**This folder:** The severed tentacle tip (enemy type 55): it drops in, crawls, clings to a player and falls dead.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
@@ -25,6 +25,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [attach_nodes.c](attach_nodes.c)
 
+### [follow_attach_node_f2.c](follow_attach_node_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `TentacleTip_FollowAttachNode` | Keeps the tip at the place where it holds on to its target, and turns it the way the body bends there |
+
 ### [init.c](init.c)
 
 | Function | What it does |
@@ -42,6 +50,19 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `TentacleTip_RecoilAndDie` | Launches away from t->partner in motion 0xC, falls to the floor, and finishes dying in motion 0xD |
 | `TentacleTip_PickNearestPlayer` | Makes the nearest visible player in its room with status 2 its target and returns 1, or 0 when there is none |
 | `TentacleTip_DropAndEnterRoom` | Restores full health, drops into the room in motion 0xF, lands in motion 0x10, clears its set's respawn byte, and enters a random idle step of action 1 |
+
+### [shared_actions_port_f2.c](shared_actions_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `TentacleTip_LeapAtTarget` |  |
+| `TentacleTip_ClingAndBite` |  |
+| `TentacleTip_RecoilAndDie` |  |
+| `TentacleTip_PickNearestPlayer` |  |
+| `TentacleTip_DropAndEnterRoom` |  |
+| `TentacleTip_PickAttachNode` | Choose the point on its target's body that the tentacle tip will cling to: the nearest free one of the ten in gTentacleAttachNodes |
 
 ### [step_tables_f1.c](step_tables_f1.c)
 

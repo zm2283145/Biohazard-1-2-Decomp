@@ -125,6 +125,35 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `check_target_health_condition` | Script condition: compares the health percentage of the character the actor talks to (a player by its place, or an NPC) with the record's value by the record's ... |
 | `check_visible_actor_count_condition` | Script condition: counts the visible actors in the list that are not flagged 1 and compares the count with the record's value by the record's operator |
 
+### [conditions_partner_and_health_port_f2.c](conditions_partner_and_health_port_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `TalkCond_Random` |  |
+| `TalkCond_PartnerAction` |  |
+| `TalkCond_Health` |  |
+| `TalkCond_TimerRunning` |  |
+| `TalkCond_TimerValue` |  |
+| `condition_compare_actor_unsigned_d28` |  |
+| `condition_compare_actor_unsigned_d2c` |  |
+| `TalkCond_TalksToNpc` |  |
+| `TalkCond_TalksToPlayer` |  |
+| `TalkCond_ListenerMotionKind` |  |
+| `TalkCond_PartnerHealth` |  |
+| `TalkCond_HasItem` |  |
+| `TalkCond_InRoom` |  |
+| `TalkCond_State` |  |
+| `TalkCond_PartnerState` |  |
+| `TalkCond_CommandTarget` |  |
+| `TalkCond_CharacterNear` |  |
+| `TalkCond_ThingWithin800` |  |
+| `TalkCond_ThingWithin` |  |
+| `TalkCond_TalkCommand` |  |
+| `TalkCond_Check` |  |
+| `TalkCond_CheckF2` | Whether condition c of a line of talk holds for p: by its kind (c[0]), with five kinds File 1 does not have (0x31 to 0x35: an enemy kind in the room, the open ... |
+
 ### [pack_actor_health_status.c](pack_actor_health_status.c)
 
 | Function | What it does |

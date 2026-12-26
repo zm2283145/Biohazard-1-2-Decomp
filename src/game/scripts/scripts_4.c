@@ -128,6 +128,7 @@ void func_0065A2B0(void) {
     }
 }
 
+/* NOT USED BY FILE 2: its own is in game/scripts/scripts_port_f2.c. */
 /* Copies the lists the script header's entries 8-11 and 14-15 point at into the scene's tables.
    File 1 only. */
 void Script_LoadSceneTables(u32 *script) {

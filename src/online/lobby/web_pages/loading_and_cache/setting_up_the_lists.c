@@ -11,7 +11,8 @@
 
 
 /* Empties the browser's page, image, history and request lists and links their free nodes.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void BrowserCache_Init(void) {
     s32 i;
 

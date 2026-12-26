@@ -2,7 +2,7 @@
 
 **You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **type 60**
 
-**This folder:** Enemy type 60, not identified.
+**This folder:** Enemy type 60; which creature it is, is not known yet. It stays unseen, then appears with a light, a burst and a sound.
 
 Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 

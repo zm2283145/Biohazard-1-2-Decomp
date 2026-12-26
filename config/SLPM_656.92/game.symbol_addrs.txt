@@ -3,7 +3,6 @@
 // #ifdef VERSION_F2 where they do): File 1's names.
 // src: BEHAVIOUR each frame the camera follows the player's character while it uses an item (kind 1) or looks through its door (kind 2)
 RoomCamera_RunItemOrDoorView = 0x005AA6C0; // type:func
-Player_SetStickButtons = 0x00636040; // type:func
 // File 1's names for File 2 data the shared C uses that the pairing script doesn't pair.
 D_006D7A60 = 0x00719940;
 D_006D7A90 = 0x007199A0;
@@ -65,7 +64,8 @@ GiantSpider_Move = 0x006AD1F0; // type:func
 // src: BEHAVIOUR turns every push wall off; push_walls.c; blocked: not_sorted_yet_6.c calls it (busy); File 2 twin is clear_auxiliary_collision_boundary_work 0x006CE410 (one shared name, entry moves to game.shared.sym
 clear_push_walls = 0x006CE410; // type:func guess
 // src: BEHAVIOUR sets the timers of the licker's step, then picks its variant: the same job as File 1's Licker_SetStepTimers (a different function: it does not match)
-Licker_SetStepTimersF2 = 0x005FCB30; // type:func
+// src: BEHAVIOUR
+Licker_SetStepTimers = 0x005FCB30; // type:func
 // bodies glued behind jump-table dispatchers (the table's entry 0)
 func_006757F0 = 0x006757F0; // type:func
 // src: BEHAVIOUR function: Starts the zombie chasing its target, at a walk or with a faster motion picked from a table. (C name func_00666140; table 6E5270[0]; src/file1_only/game/enemies/zombie/zombie.c:308; File 2: 
@@ -107,7 +107,8 @@ func_007001B0 = 0x007001B0; // type:func
 func_007046E0 = 0x007046E0; // type:func
 func_00705080 = 0x00705080; // type:func
 func_00713EE0 = 0x00713EE0; // type:func
-f2_func_00656CA0 = 0x00656CA0; // type:func
+// src: BEHAVIOUR lets go and falls: motion 0x1C moves it down until it is at the floor, then motion 0x1D ends the fall and its target is told (hand_actor_over_to_target)
+Enemy_StepDropToFloor = 0x00656CA0; // type:func
 // src: BEHAVIOUR plays motion 0x10 and from frame 18 sinks to the floor, or waits and plays motion 0xE when there is no floor
 GiantBee_SinkToFloor = 0x006A8750; // type:func
 // src: BEHAVIOUR chooses move or one of two attacks once the target is in reach
@@ -1080,3 +1081,2526 @@ D_00389664 = 0x0038ADE4;
 D_00389688 = 0x0038AE08;
 // src: TWIN consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate / func_005C9740 sets it where File 1 sets D_00389695
 D_00389695 = 0x0038AE15;
+gDogMoveSteps = 0x0071C590; // guess
+gDogHurtStepsF2 = 0x0071C5D0; // guess
+gDogDownStepsF2 = 0x0071C5F0; // guess
+gDogHiddenStepsF2 = 0x0071C610; // guess
+func_006B6690 = 0x006B6690; // type:func
+func_00587F40 = 0x00587F40; // type:func
+func_0058A890 = 0x0058A890; // type:func
+// src: BEHAVIOUR File 2's copy of AlphaHunter_TryStartAttack (alpha_hunter_approach.c reaches it by address)
+AlphaHunter_TryStartAttackF2 = 0x005F1230; // type:func
+// src: BEHAVIOUR motions of Char_HeldAtBone, four for each motion group
+gHeldAtBoneMotions = 0x0071E7A0;
+// src: BEHAVIOUR motions of Char_HeldByDog, six for each motion group
+gHeldByDogMotions = 0x0071E960;
+// src: BEHAVIOUR motions of Char_HeldInJaws, six for each motion group
+gHeldInJawsMotions = 0x0071E880;
+// src: BEHAVIOUR motions of Char_HeldInLeapingJaws, six for each motion group
+gHeldInLeapingJawsMotions = 0x0071E8E0;
+// src: BEHAVIOUR motions of Char_HeldByLeechman, held from the front
+gLeechmanFrontMotions = 0x0071E6D0;
+// src: BEHAVIOUR motions of Char_HeldByLeechman, held from behind
+gLeechmanBehindMotions = 0x0071E710;
+// src: BEHAVIOUR read by Char_HeldByZombie: how many bites, then 0 or 1 for which bite motion
+gZombieBiteOrder = 0x0071E540;
+// src: BEHAVIOUR motions of Char_HeldByZombie, held from the front
+gZombieFrontMotions = 0x0071E590;
+// src: BEHAVIOUR motions of Char_HeldByZombie, held from behind
+gZombieBehindMotions = 0x0071E5F0;
+// src: BEHAVIOUR motions of Char_HeldByZombie on the floor
+gZombieFloorMotions = 0x0071E650;
+// src: BEHAVIOUR the motion a character starts in Char_HeldByZombie when it pushes the zombie off
+gKickOffMotions = 0x0071DFA0;
+// src: BEHAVIOUR rows of FlightDef read by Char_StepStruck and Char_StepBlownAway: how a character flies
+gFlightDefs = 0x00718E80;
+// src: BEHAVIOUR the vector Char_StepBlownAway turns by the heading of the hit
+gBlownDirection = 0x00719140;
+// src: BEHAVIOUR where the two of Char_ShoulderPartner stand from each other
+gShoulderOffset = 0x0071E0A0;
+// src: BEHAVIOUR File 1 twin of the same name: hits a character by the kind of attack
+Char_TakeHitByKind = 0x0063BEF0; // type:func
+// src: BEHAVIOUR the forward vector Zone_StartInteractionForCharacter turns by the character's heading
+gZoneFacingForward = 0x00718E60;
+// src: BEHAVIOUR where a character stands from a zone of kind 2, by motion group
+gZoneKind2Offsets = 0x00719730;
+// src: BEHAVIOUR where a character stands from a zone of kind 14
+gZoneKind14Offset = 0x00719760;
+// src: BEHAVIOUR where a character stands from a zone of kind 13
+gZoneKind13Offset = 0x00719780;
+// src: BEHAVIOUR where a character stands from a zone of kind 26 or 27: two rows by motion group for each
+gZoneKind26Offsets = 0x007197A0;
+// src: BEHAVIOUR where a character stands from a zone of kind 31
+gZoneKind31Offset = 0x007197D0;
+// src: BEHAVIOUR where a character stands from a zone of kind 34
+gZoneKind34Offset = 0x007197E0;
+// src: BEHAVIOUR the job a zone of kind 3 starts is the first
+gZoneKind3Jobs = 0x00718810;
+// src: BEHAVIOUR byte 1 of a door's 0x60-byte record in the room: 0 shut, 1 and 2 stop a zone (Zone_StepDoor)
+gDoorOpen = 0x004747C1;
+// src: BEHAVIOUR the colour of the headings on the results pages
+gResultHeadingColor = 0x0071B674;
+// src: BEHAVIOUR the colour of the values on the results pages
+gResultTextColor = 0x0071B670;
+// src: BEHAVIOUR the colour of a new record on the results pages
+gResultRecordColor = 0x0071B678;
+// src: BEHAVIOUR sprites of ResultScreen_DrawPlayersDifficulty: the bars behind the rows
+gPlayersModePageRows = 0x0071BAB0;
+// src: BEHAVIOUR sprites of ResultScreen_DrawPlayersDifficulty: the frames of the rows
+gPlayersModePageBoxes = 0x0071BAF8;
+// src: BEHAVIOUR sprite of the players' pages while byte 0xA7 of gGame is set
+gPlayersPageMarkOn = 0x0071B830;
+// src: BEHAVIOUR sprite of the players' pages while byte 0xA7 of gGame is clear
+gPlayersPageMarkOff = 0x0071B83C;
+// src: BEHAVIOUR two sprites of the players' pages
+gPlayersPageLabels = 0x0071B848;
+// src: BEHAVIOUR the second sprite of gPlayersListRows: the heading's bar
+gPlayersListHeading = 0x0071B8CC;
+// src: BEHAVIOUR sprites of the list of players: the frames
+gPlayersListBoxes = 0x0071B920;
+// src: BEHAVIOUR the button below the list of players while the cursor is not on it
+gPlayersPageButton = 0x0071BA10;
+// src: BEHAVIOUR the record mark beside the time in ResultScreen_DrawPlayersDifficulty
+gPlayersModePageTimeRecord = 0x0071B890;
+// src: BEHAVIOUR the record mark beside the points in ResultScreen_DrawPlayersDifficulty
+gPlayersModePagePointsRecord = 0x0071B89C;
+// src: BEHAVIOUR where the texts of the list of players go, six for each
+gPlayersListTextPos = 0x0071BA60;
+// src: BEHAVIOUR the letters of the time's rank in ResultScreen_DrawPlayersDifficulty
+gPlayersModePageRanks = 0x00249AB8;
+// src: BEHAVIOUR where the line about room in the address book goes
+gPlayersListRoomX = 0x00249AA8;
+// src: BEHAVIOUR where the line about room in the address book goes
+gPlayersListRoomY = 0x00249AAA;
+// src: BEHAVIOUR format of the share of events found
+gPlayersPagePercentFmt = 0x007525B8;
+// src: BEHAVIOUR format of the share of events found, with full-width signs
+gPlayersPagePercentWideFmt = 0x007525B0;
+// src: BEHAVIOUR format of the rank and the time
+gPlayersPageTimeFmt = 0x007525C0;
+// src: BEHAVIOUR format of the facts collected
+gPlayersPageNumberFmt = 0x007525D8;
+// src: BEHAVIOUR format of the points
+gPlayersModePagePointsFmt = 0x007525E8;
+// src: BEHAVIOUR says how many more players the address book holds
+gPlayersListRoomFmt = 0x007525E0;
+// src: BEHAVIOUR in NETAQ.BIN; called by ResultScreen_RunOnline and its pages
+MatchPlayer_GetNamesByCode = 0x007D6A40; // type:func
+// src: BEHAVIOUR in NETAQ.BIN; called by ResultScreen_RunOnline and its pages
+count_free_name_rows = 0x007D6D60; // type:func
+// src: BEHAVIOUR in NETAQ.BIN; called by ResultScreen_RunOnline and its pages
+lookup_session_name = 0x007D6DA0; // type:func
+// src: BEHAVIOUR in NETAQ.BIN; called by ResultScreen_RunOnline and its pages
+MatchPlayer_SetFlag = 0x007D6E40; // type:func
+// src: BEHAVIOUR in SUBMAIN.BIN; called by ResultScreen_RunOnline and its pages
+can_show_player = 0x00350710; // type:func
+// src: BEHAVIOUR in the main program; called by ResultScreen_RunOnline and its pages
+get_result_page_words = 0x001C1AA0; // type:func
+// src: BEHAVIOUR in SUBMAIN.BIN; called by ResultScreen_RunOnline and its pages
+Score_FindResultPage = 0x0034E4B0; // type:func
+// src: BEHAVIOUR in SUBMAIN.BIN; its name there
+Score_GetEventsFoundPercent = 0x00350C40; // type:func
+// src: BEHAVIOUR motions of Char_HeldAndDragged, three for each motion group
+gHeldAndDraggedMotions = 0x0071E7E0;
+// src: BEHAVIOUR Char_HeldAndDragged draws the character here
+gHeldAndDraggedSpot = 0x0071EAA0;
+// src: BEHAVIOUR Char_HeldAndDragged puts a dying character here
+gHeldAndDraggedDeathSpot = 0x0071EAB0;
+// src: BEHAVIOUR motions of Char_HeldAndTakenAway, four for each motion group
+gHeldAndTakenMotions = 0x0071E9C0;
+// src: BEHAVIOUR Char_HeldAndTakenAway draws the character here before hiding it
+gTakenAwaySpot = 0x0071EB00;
+func_006B6490 = 0x006B6490; // type:func
+// src: BEHAVIOUR Rel_UpdateAll lists each enemy's players in it, nearest first
+gPlayersNearEnemy = 0x003856D0;
+// src: BEHAVIOUR Rel_UpdateAll lists each NPC's enemies in it, nearest first
+gEnemiesNearNpc = 0x003854D0;
+// src: BEHAVIOUR Rel_UpdateAll lists each enemy's NPCs in it, nearest first
+gNpcsNearEnemy = 0x003852D0;
+// src: BEHAVIOUR Rel_UpdateAll lists each player's NPCs in it, nearest first
+gNpcsNearPlayer = 0x00385280;
+// src: BEHAVIOUR Rel_UpdateAll lists each NPC's players in it, nearest first
+gPlayersNearNpc = 0x00385230;
+// src: BEHAVIOUR Rel_UpdateAll fills it: how each player stands to each NPC
+gPlayerNpcRelations = 0x003859F0;
+// src: BEHAVIOUR Rel_UpdateAll lists each player's enemies in it, nearest first
+gEnemiesNearPlayer = 0x00385860;
+// src: BEHAVIOUR relation.h: Relation [8][8], how each character stands to each other one (distance, angle); beside gPlayerRelations for things (read-names)
+gCharRelations = 0x00387890;
+// src: BEHAVIOUR AlphaHunter_ComeThroughDoor turns it to the door's heading and adds it to the spot before the door
+gHunterDoorWaitOffset = 0x0071CFA0;
+// src: BEHAVIOUR AlphaHunter_ComeThroughDoor turns it to the hunter's heading and moves it by it each frame
+gHunterDoorStep = 0x0071CFB0;
+// src: BEHAVIOUR Caterpillar_TiltToFloor turns a point with the caterpillar into it
+gCaterpillarTurnedPoint = 0x00766758;
+// src: BEHAVIOUR Caterpillar_CrawlFarAlongRoute compares the motion with it before it starts motion 2
+gCaterpillarCrawlMotion = 0x0073C530;
+// src: BEHAVIOUR Caterpillar_ChaseTarget compares the motion with it before it starts motion 3
+gCaterpillarChaseMotion = 0x0073C536;
+// src: BEHAVIOUR called on each new enemy right after Enemy_SetUpFromSet, where File 1 calls its Enemy_LoadTargetPriorities
+Enemy_LoadTargetPriorities = 0x00697200; // type:func
+// src: TWIN Placement_CreateRoomEnemies reads it by enemy type as File 1's reads D_006D7040
+D_006D7040 = 0x00719150;
+// src: TWIN Placement_CreateRoomEnemies reads it by D_006D7040's row as File 1's reads D_006D7110
+D_006D7110 = 0x00719220;
+// src: TWIN Placement_CreateRoomEnemies reads it by room as File 1's reads D_00720030
+D_00720030 = 0x00766630;
+// src: TWIN Placement_CreateRoomEnemies clears it first, as File 1's clears D_0023BF80
+D_0023BF80 = 0x0024B1D4;
+// src: TWIN Char_StepStyleShotF2 takes its motions from it as File 1's Char_StepStyleShot from D_006F17BA
+D_006F17BA = 0x0073285A;
+// src: TWIN Char_StepStruckF2 starts from it as File 1's Char_StepStruck starts from gStruckDirection
+gStruckDirection = 0x00719120;
+// src: BEHAVIOUR takes n rounds from a weapon's slot, and marks it empty (flag 0x40) when none are left
+ItemSlot_UseUpShots = 0x00586650; // type:func
+func_005C9740 = 0x005C9740; // type:func
+// src: TWIN f1 classify_actor_action_A2
+classify_actor_action_A2 = 0x00661080; // type:func
+// src: TWIN f1 Enemy_ApplyMessage
+Enemy_ApplyMessage = 0x006E84A0; // type:func
+// src: TWIN f1 Char_TurnHead
+Char_TurnHead = 0x00634F40; // type:func
+// src: BEHAVIOUR
+D_249148 = 0x00249148;
+// src: BEHAVIOUR
+D_24923C = 0x0024923C;
+// src: BEHAVIOUR the caterpillar's target, which Caterpillar_ChaseTarget goes after
+gCaterpillarTarget = 0x0024B1F4;
+// src: BEHAVIOUR how far the caterpillar is from the point it goes to; within 50 it picks the next one
+gCaterpillarGoalDistance = 0x0024B1E4;
+// src: BEHAVIOUR four lengths of a wait, one picked at random for the caterpillar's timer1
+gCaterpillarWaits = 0x00249FD0;
+gEnemy30ActionsF2 = 0x0071CAF0; // guess
+gSeveredArmsGrabPiecesF2 = 0x00740DD0; // guess
+gGiantBeeActionsF2 = 0x0073CCE0; // guess
+D_0073CC00 = 0x0073CC00;
+gGiantBeeHiddenStepsF2 = 0x0073CC90; // guess
+D_00726530 = 0x00726530;
+gZombieMoveByKind = 0x00726820; // guess
+gZombieIdlePieces = 0x00726850; // guess
+gZombieChasePieces = 0x007268B0; // guess
+gZombieChaseNearHomePieces = 0x00726A00; // guess
+gZombiePatrolPieces = 0x00726940; // guess
+gZombieTurnAttackPieces = 0x00726BB0; // guess
+gZombieDownSteps = 0x00726670; // guess
+D_007267A0 = 0x007267A0;
+D_00726CE0 = 0x00726CE0;
+gZombieComeInByDoorPieces = 0x00726D30; // guess
+gZombieGrabSteps = 0x00726600; // guess
+gZombieSecondGrabPieces = 0x00726AB0; // guess
+gZombieThirdGrabPieces = 0x00726AF0; // guess
+gZombiePlacedGrabPieces = 0x00726B80; // guess
+gZombieChoosersOnWander = 0x00726DD0; // guess
+gZombieChoosersAfterAction = 0x00726E00; // guess
+gLickerActions = 0x0071D860; // guess
+D_0071D880 = 0x0071D880;
+D_0071D8C0 = 0x0071D8C0;
+D_0071D8D0 = 0x0071D8D0;
+D_0071D8F0 = 0x0071D8F0;
+D_0071D920 = 0x0071D920;
+D_0071CEB0 = 0x0071CEB0;
+D_0071CEE0 = 0x0071CEE0;
+D_0071CF00 = 0x0071CF00;
+gAlphaHunterDownStepsF2 = 0x0071CF50; // guess
+gAlphaHunterHiddenStepsF2 = 0x0071CF70; // guess
+func_00588960 = 0x00588960; // type:func
+// src: BEHAVIOUR File 2 step 1 of gDogMoveSteps (row 1, as File 1 Dog_RoamStep): walks toward its route goal (Enemy_UpdateRouteGoal), looks for a target (Enemy_PickTarget), picks its next idle step; motion 5
+Dog_RoamStepF2 = 0x005DB170; // type:func
+// src: BEHAVIOUR File 2 step 3 of gDogMoveSteps: chases (motion 6), stops when the player hides, as File 1 Dog_ChaseStep
+Dog_ChaseStepF2 = 0x005DB3C0; // type:func
+// src: BEHAVIOUR File 2 step 3 of gDogHiddenStepsF2: drops in (gDogDropInReach, jump timer), as File 1 Dog_DropInStep
+Dog_DropInStepF2 = 0x005DDB90; // type:func
+// src: BEHAVIOUR who struck the caterpillar last: Caterpillar_TakeHitF2 sets it and its steps credit the hit to that one
+gCaterpillarAttacker = 0x0024B1F0;
+// src: BEHAVIOUR plays the hit effect for enemy kind 0x33, applies the damage and marks the enemy set dead when it returns 1
+Enemy_TakeHitAndMarkDead = 0x005511F0; // type:func
+// src: BEHAVIOUR sets health to -1 for the actor and its enemy set, starts action 4 and plays three sounds
+Enemy_StartDeathWithSounds = 0x0055B680; // type:func
+// src: BEHAVIOUR on a hit frees the grab on it, releases the character it holds and pushes it back
+Enemy_ReactToHitAndRelease = 0x0056A450; // type:func
+// src: BEHAVIOUR sets act[3] to 0 or 1 by whether the turn is within a quarter turn ahead
+Enemy_ChooseTurnSide = 0x006590F0; // type:func
+// src: BEHAVIOUR picks the next sub-step from Switch_GetStatus of the door of its enemy set
+Zombie_ChooseStepByDoorStatus = 0x00684070; // type:func
+// src: BEHAVIOUR once a second with a quarter of its health or less spawns an effect on the floor below a bone
+Caterpillar_SpawnEffectWhenWeak = 0x0069F6D0; // type:func
+// src: BEHAVIOUR sets health to 0 when hit by a weapon whose gWeapons flags have 0x10
+Actor_DieFromFlaggedWeapon = 0x006B4FE0; // type:func
+// src: BEHAVIOUR plays a sound when a character touches it and another two seconds later
+Enemy_UpdateTouchSounds = 0x006F0C50; // type:func
+// src: BEHAVIOUR stores its target, starts action 2 step 4 when it notices it, else runs the handler of its step
+Enemy_RunWithTarget = 0x006FF6E0; // type:func
+// src: BEHAVIOUR returns 1 when its saved point is in view, 2 when it faces near its standing heading
+Enemy_TestViewAndHeadingA = 0x007017F0; // type:func
+// src: BEHAVIOUR same code as func_007017F0, called by another enemy
+Enemy_TestViewAndHeadingB = 0x007079F0; // type:func
+// src: BEHAVIOUR starts a callback task, ends the job and gives our player reaction 0
+Job_StartCallbackAndRelease = 0x0055AF60; // type:func
+// src: BEHAVIOUR gives back the claimed slot when its player is hurt, then runs the handler of the job's step
+Job_RunClaimSteps = 0x0058FD90; // type:func
+// src: BEHAVIOUR reaction 5, show_obtained_file and FlagBank_Set for the job's file, then reaction 0
+Job_ShowObtainedFile = 0x00590440; // type:func
+// src: BEHAVIOUR when random_number modulo args[4] is 1 sets the player flag and plays a sound at a listed place
+Job_RollSoundAndFlag = 0x006E4F50; // type:func
+// src: BEHAVIOUR calls func_005521C0 with effect 5 at three set places and ends the job
+Job_StartThreeEffects = 0x00712C60; // type:func
+// src: BEHAVIOUR builds a part's matrix from a turn by its timer and the room's matrix of the part
+RoomPart_TurnByTimer = 0x00713970; // type:func
+// src: BEHAVIOUR copies place and heading from a list by scenario and job number and queues reaction 0x18
+Job_SendToListedSpot = 0x00714230; // type:func
+// src: BEHAVIOUR runs the first of ten steps whose event flag is not set and sets the flag when it is done
+Job_RunFirstUnsetStep = 0x00714B80; // type:func
+// src: BEHAVIOUR links an effect to the owner and frees the shot when hit or after 0x4B frames
+Shot_LinkEffectUntilHit = 0x00553F40; // type:func
+// src: BEHAVIOUR spawns effect 0x83 150 units above the actor
+Effect_SpawnAboveActor = 0x005B0270; // type:func
+// src: BEHAVIOUR copies the place and matrix of one of two bones of its target
+Effect_FollowTargetBone = 0x00709FE0; // type:func
+// src: BEHAVIOUR maps gOpenMenuPage and the part of its first page to 1 to 6
+Menu_GetOpenPageNumber = 0x006BCF00; // type:func
+// src: BEHAVIOUR finds file n in the text bank, decodes its title and sets the reader's page list and page count
+FileReader_Open = 0x006C66A0; // type:func
+// src: BEHAVIOUR loads the models of the characters, then motions, effects and textures of the scenario
+Scenario_LoadCharacterModels = 0x005BEF00; // type:func
+// src: BEHAVIOUR returns 0, 1 or 0xFF by where the character's angle lies against half the width
+Char_GetSideOfRange = 0x0057B240; // type:func
+// src: BEHAVIOUR whether the enemy notices its target within range
+Enemy_NoticeBrainTargetA = 0x006FEF60; // type:func
+// src: BEHAVIOUR as Enemy_NoticeBrainTargetA for the second brain, with its own target and its chance at 0xC54
+Enemy_NoticeBrainTargetB = 0x00704D90; // type:func
+// src: BEHAVIOUR with a player in sight it goes for that player, one of two ways by chance
+Enemy_ChaseOrPickStepA = 0x007020D0; // type:func
+// src: BEHAVIOUR as Enemy_ChaseOrPickStepA for the second brain, with its own table
+Enemy_ChaseOrPickStepB = 0x00708550; // type:func
+// src: BEHAVIOUR gives the enemy the shadow, hit shape and body sphere of its shape again and has it choose
+Enemy_ResetShapesAndDecide = 0x00708430; // type:func
+// src: BEHAVIOUR whether something stands between the enemy and its saved point (0xD20)
+Enemy_IsWayToPointBlockedA = 0x00702680; // type:func
+// src: BEHAVIOUR walks an enemy to its saved point (0xD20) along the room's route, taking the next node when it is within 40 of this one or its time is up, and turns it that way
+Enemy_WalkToSavedPoint = 0x007002D0; // type:func
+// src: BEHAVIOUR an enemy of type 12, each frame
+Enemy12_Update = 0x00569650; // type:func
+// src: BEHAVIOUR an enemy of type 35, each frame
+Enemy35_Update = 0x00579560; // type:func
+// src: BEHAVIOUR an enemy of type 48, each frame
+Enemy48_Update = 0x006F0950; // type:func
+// src: BEHAVIOUR lying down after a hit: motion 0x12C and sound 7, then it lies still until its time is up and starts action 4, step 1. Sub-step 5 has it lie there at once
+Enemy35_StepLieDown = 0x0057A000; // type:func
+// src: BEHAVIOUR reaches out for a second: with a character caught it starts action 2, step 2; with none it goes back to action 1, step 6
+Enemy16_StepWaitForGrab = 0x0058C710; // type:func
+// src: BEHAVIOUR keeps the enemy at the surface of the water it is in, 158 or 108 below it, and sets how far it reaches
+Enemy16_StayAtWaterSurface = 0x0058DAC0; // type:func
+// src: BEHAVIOUR puts up to four hidden enemies of kind 0x3F side by side at the end of the room, each with the side and row that the tables give, and starts them
+Enemy_PlaceFourOfKind63 = 0x00654000; // type:func
+// src: BEHAVIOUR starts an enemy that belongs to one of kind 0x2C: takes it as its target with its set and look
+Enemy_LinkToKind44 = 0x0070A140; // type:func
+// src: BEHAVIOUR runs the handler of the enemy's step
+Enemy_RunStepAndCountDown = 0x0070B920; // type:func
+// src: BEHAVIOUR gets up again: motion 0x1A, and what is missing of the byte at 0xBBB falls by a tenth, to 25 at least. The set counts as alive again. Then it goes on with action 1
+Enemy_StepGetUpAgain = 0x0070D540; // type:func
+// src: BEHAVIOUR a diving crow, each frame
+Crow_CheckDiveEnd = 0x005B7C80; // type:func
+// src: BEHAVIOUR as Crow_CheckDiveEnd for another flying enemy
+Enemy_CheckDiveEnd = 0x006F50A0; // type:func
+// src: BEHAVIOUR moves it by its motion's root, turned by its heading and stretched by its scale
+TentacleTip_MoveByRoot = 0x005BCAF0; // type:func
+// src: BEHAVIOUR a lunge: until frame 74 it goes forward by the table's length for its strength; from frame 76 on it can be hit again. At the end it goes back to action 1, step 1
+Zombie_StepLunge = 0x00684220; // type:func
+// src: BEHAVIOUR where a zombie turns its head
+Zombie_PickHeadTurn = 0x00688440; // type:func
+// src: BEHAVIOUR message 16, apply: gives the set and its enemy the place, heading, health, actions and timers of the message. Returns the enemy or NULL
+Enemy_ApplyPlaceStepMsg16 = 0x006EA510; // type:func
+// src: BEHAVIOUR message 32, apply: message 16 with one more byte for the set
+Enemy_ApplyPlaceStepMsg32 = 0x006EBB20; // type:func
+// src: BEHAVIOUR message 17, apply: gives the enemy the place, health and hit of the message and starts its hurt action (3). Returns the enemy or NULL
+Enemy_ApplyHurtMsg17 = 0x006EAA80; // type:func
+// src: BEHAVIOUR message 43, write: the enemy's actions, timers, heading, packed place, and who it is interested in
+Enemy_WriteInterestStepMsg43 = 0x006EC7E0; // type:func
+// src: BEHAVIOUR message 43, apply: gives the enemy the actions, timers and target of the message and starts it on them. Returns the enemy or NULL
+Enemy_ApplyInterestStepMsg43 = 0x006EC930; // type:func
+// src: BEHAVIOUR message 44, apply: message 43 with the interest in two groups of characters
+Enemy_ApplyInterestStepMsg44 = 0x006ECBE0; // type:func
+// src: BEHAVIOUR message 71, apply: keeps what the enemy was doing and moves it to the place of the message, sliding there when it can. Nothing when it is in action 7 already. Returns
+Enemy_ApplySlideMsg71 = 0x006EF3F0; // type:func
+// src: BEHAVIOUR writes the enemy's place, heading, health, actions, target and goal into the message and its set
+Enemy_WriteGoalStepMsg = 0x006EE5A0; // type:func
+// src: BEHAVIOUR shows five pairs of the room's models again, a pair every 15 frames, then ends the job
+Job_ShowFiveModelPairs = 0x006E6C00; // type:func
+// src: BEHAVIOUR plays sound 0x68 or 0x69 by chance, twice, 32 frames apart, then sound 0x6A, and ends the job
+Job_PlayTwoChanceSounds = 0x006FBEC0; // type:func
+// src: BEHAVIOUR plays sounds 0x6D and 0x6E by turns, 150 and 900 frames apart
+Job_AlternateTwoSounds = 0x006FCEC0; // type:func
+// src: BEHAVIOUR after 150 frames with the camera held, sends our player through the room's door 0 to the place the job names
+Job_SendPlayerThroughDoor = 0x006FD400; // type:func
+// src: BEHAVIOUR while the job's event flag and world flag are both set, starts effect 6 at our player every args[2] frames
+Job_RepeatEffectWhileFlags = 0x00712A00; // type:func
+// src: BEHAVIOUR sets the job's flag when a player in action 1, step 0x2C stands in the zone of kind 0xC with the job's number
+Job_SetFlagIfPlayerInZone = 0x00712B50; // type:func
+// src: BEHAVIOUR makes a shot of the given kind (0 to 12) for its owner at a place, facing as the matrix does, and plays its sound
+Shot_CreateAt = 0x005521C0; // type:func
+// src: BEHAVIOUR a flash: for two frames the task's lights get a power and a reach from the table, then both are freed and the task ends
+Light_StepTwoFrameFlash = 0x005A8F20; // type:func
+// src: BEHAVIOUR a piece that flies off, falls and spins
+Effect_StepFallAndFade = 0x006FA100; // type:func
+// src: BEHAVIOUR turns a part of the room a quarter about the upright axis, one way or the other
+RoomPart_TurnQuarter = 0x007159C0; // type:func
+// src: BEHAVIOUR draws a glyph of the timer at one of its places in the given colour
+Timer_DrawGlyph = 0x0058F440; // type:func
+// src: BEHAVIOUR draws one of the white glyphs at one of their places
+Timer_DrawWhiteGlyph = 0x0058F560; // type:func
+// src: BEHAVIOUR turns the way a motion moves a character to where the stick points
+Char_TurnRootMoveToStick = 0x00557820; // type:func
+// src: BEHAVIOUR starts the motion for the commands 0x2002 to 0x2051 when it is not running yet
+Char_StartMotionGroup20 = 0x005A4AB0; // type:func
+// src: BEHAVIOUR goes on with a character's motion and mixes its aiming layers in by how far it aims up or down (0x2000 is all the way)
+Char_AdvanceWithAimTrack = 0x005A7B90; // type:func
+// src: BEHAVIOUR motion kind 0x90: cannot be hit, cries out, stands still and plays its motion to the end; then func_0063C500 goes on
+Char_StepMotionKind144 = 0x0059F2C0; // type:func
+// src: BEHAVIOUR gives every character the item it starts with, by who it is
+Players_GiveStartItems = 0x00566280; // type:func
+// src: BEHAVIOUR runs the handler of the NPC's phase
+Npc_RunPhaseHandler = 0x00713080; // type:func
+// src: BEHAVIOUR script op: calls func_7E97D0 with the op's value for one player, for all (4), or for the player of a given character
+Script_CallForPlayers = 0x006D91C0; // type:func
+// src: BEHAVIOUR shows help line 0x13 (mode 0) or 0x16 with the character's name in it, in the middle of the screen
+ItemNotice_ShowCharacterLine = 0x006BCD40; // type:func
+// src: BEHAVIOUR tells another player about an item
+ItemNotice_SendOrShow = 0x00660390; // type:func
+// src: BEHAVIOUR once its motion has ended: the crow dives at its target's chest, 20 units a frame, facing it, and cries (sound 0x10, or 0x11 for the dive that grabs)
+Crow_StartDiveAtTarget = 0x005B7B10; // type:func
+// src: BEHAVIOUR as Crow_StartDiveAtTarget for another flying enemy, with sounds 0xCE and 0xCF
+Enemy_StartDiveAtTarget = 0x006F4F30; // type:func
+// src: BEHAVIOUR moves the enemy to its place at its target's head, 5 units a frame until it is there
+Enemy_StayAtTargetHead = 0x006F58A0; // type:func
+// src: BEHAVIOUR changes the enemy's shape: its shadow, hit shape, sphere, rates and shown parts, in its set too. Not from shape 2, nor from shape 0 in form 1
+Enemy_ChangeShape = 0x0065A670; // type:func
+// src: BEHAVIOUR goes back to a set spot for 15 seconds, turning to it as it walks (motions 2 and 3); there, or when the time is up, it goes on as func_0070D990 decides
+Enemy_StepGoBackToSpot = 0x0070BF10; // type:func
+// src: BEHAVIOUR sets how long an enemy of type 16 goes on with its step of action 1, by chance: 5 to 10 seconds in steps 1 and 4, 1 to 2 in step 2, in step 3 by its posture
+Enemy16_SetStepTimer = 0x0058D640; // type:func
+// src: BEHAVIOUR goes on with the motion of an enemy of type 45, or starts another one, blended over 10 frames; at once in the steps that must not blend
+Enemy45_GoOnWithMotion = 0x005E94F0; // type:func
+// src: BEHAVIOUR starts effect 0x92 at the enemy's foot when its motion passes the frame
+Enemy_SpawnStepDustAtFrame = 0x0065CA90; // type:func
+// src: BEHAVIOUR whether player n is in this room with nothing between them and the actor (10 up)
+Actor_IsPlayerInClearLine = 0x006B3710; // type:func
+// src: BEHAVIOUR message 17, write: the place, health and hit of an enemy that was hurt
+Enemy_WriteHurtMsg17 = 0x006EA910; // type:func
+// src: BEHAVIOUR message 31, apply: gives the set and its enemy the place, heading, health, actions and timers of the message. Returns the enemy or NULL
+Enemy_ApplyPlaceStepMsg31 = 0x006EB870; // type:func
+// src: BEHAVIOUR message 44, write: message 43 with the interest in two groups of characters
+Enemy_WriteInterestStepMsg44 = 0x006ECA70; // type:func
+// src: BEHAVIOUR message 46, apply: gives the enemy the place, actions and timers of the message, and the character it goes for as the one it holds. Returns the enemy or NULL
+Enemy_ApplyGrabStepMsg46 = 0x006ED1C0; // type:func
+// src: BEHAVIOUR once flag 0x04000000 is set, the job holds the camera it names, then shows its line for 110 frames. A player who is out ends it, and the camera goes back to normal
+Job_HoldCameraFlag26 = 0x005598F0; // type:func
+// src: BEHAVIOUR once flag 0x08000000 is set, the job holds the camera it names, then shows its line for 110 frames. A player who is out ends it, and the camera goes back to normal
+Job_HoldCameraFlag27 = 0x00559A70; // type:func
+// src: BEHAVIOUR points the room's light the way a player faces, or against it; off, it gives the room's light back and ends
+Task_LightFollowPlayer = 0x005AA550; // type:func
+// src: BEHAVIOUR mends door n of the room we are in and moves its switch to where the room's door bits say
+Door_MendAndMoveSwitch = 0x00543CE0; // type:func
+// src: BEHAVIOUR starts five flares for an owner at a place: effect 0x15 at a place of kind 4, else 0x14
+Effect_StartFiveFlares = 0x005B3D10; // type:func
+// src: BEHAVIOUR motion kind 0xA0: a character that is out of the game. Our own player is counted as out and the others are told; then its motion plays on with the head held
+Char_StepLeaveGame = 0x005A33A0; // type:func
+// src: BEHAVIOUR message 0, write: the enemy's actions, timers, place and who it is interested in, in two groups
+Enemy_WritePlaceStepMsg0 = 0x006E8950; // type:func
+// src: BEHAVIOUR message 1, write: message 0 with the interest in one group
+Enemy_WritePlaceStepMsg1 = 0x006E8D00; // type:func
+// src: BEHAVIOUR message 14, apply: starts a step of action 1 towards a nav point, at the place of the message, sliding there when it can
+Enemy_ApplyNodeStepMsg14 = 0x006EA790; // type:func
+// src: BEHAVIOUR message 19, apply: starts a step of action 5 against the player of the message, sliding to the place it gives
+Enemy_ApplyTargetStepMsg19 = 0x006EAE40; // type:func
+// src: BEHAVIOUR message 64, apply: gives the enemy the place, actions, goal and target (a player or another enemy) of the message
+Enemy_ApplyChaseMsg64 = 0x006EE700; // type:func
+// src: BEHAVIOUR message 67, apply: gives the enemy the actions of the message and slides it to its place; types 41 and 43 are put there at once
+Enemy_ApplyActionMsg67 = 0x006EEC40; // type:func
+// src: BEHAVIOUR message 68, apply: message 67 with the nav points the enemy comes from and goes to, and two more bytes for type 33
+Enemy_ApplyNodeActionMsg68 = 0x006EEEC0; // type:func
+// src: BEHAVIOUR moves an enemy's set to a point of another room and tells the other players (message 0x23)
+EnemySet_SendToRoom = 0x0057B590; // type:func
+// src: BEHAVIOUR updates an enemy of type 44 for one frame: hits, the step of its action, movement, knockbacks and the message of the frame
+Enemy44_Update = 0x0070B4E0; // type:func
+// src: BEHAVIOUR once its event flag is set, the enemy lets go of who it holds, kills the two joined to it and starts to die
+Enemy44_CheckScriptedDeath = 0x0070F1C0; // type:func
+// src: BEHAVIOUR takes n off the health of the first enemy joined to it (n below 0: in percent), and tells the others
+Enemy44_HurtFirstPart = 0x0070FAC0; // type:func
+// src: BEHAVIOUR takes n off the health of the second enemy joined to it, or, when refill is not 0, gives it n percent (at least 25) of its set's health
+Enemy44_HurtSecondPart = 0x0070FC40; // type:func
+// src: BEHAVIOUR starts its grab with a sound; at its end it goes on as it likes, and a target it has caught is held
+Enemy44_StepGrabMotion = 0x0070C880; // type:func
+// src: TWIN Crow_Update (File 1)
+Crow_UpdateF2 = 0x005B5760; // type:func
+// src: BEHAVIOUR updates an enemy of type 49 for one frame, as Crow_UpdateF2 does a crow
+Enemy49_Update = 0x006F2B70; // type:func
+// src: BEHAVIOUR takes the hit of an enemy of type 48: it lets go, loses health and starts action 3; the set is marked dead when it died of it
+Enemy48_TakeHit = 0x006F1DD0; // type:func
+// src: BEHAVIOUR starts an enemy that stays hidden until its step shows it; one of a dead set has no health, and tells the script so
+Enemy_StartHidden = 0x00550EC0; // type:func
+// src: BEHAVIOUR starts an enemy of type 35: standing, or dead or dying as its set says
+Enemy35_Start = 0x00579690; // type:func
+// src: BEHAVIOUR the damage of a hit: a chance row by weapon and difficulty, twice as much under rule 8, times the attacker's power
+Hit_RollDamage = 0x0057D270; // type:func
+// src: BEHAVIOUR stays at one of three places at the head of its type 44, growing to its full size; hides once that enemy does something else
+Enemy_StepGrowOnType44 = 0x0070A9D0; // type:func
+// src: BEHAVIOUR goes on with every motion track; a track that ended starts motion 2 (or 0 after motion 3), blended over 8 frames
+Enemy_AdvanceTracksAndLoop = 0x00709E40; // type:func
+// src: BEHAVIOUR holds its target while it is in motion kind 0xB0, with sound 9 at times; lets go 2.5 seconds after it got free
+Enemy16_StepHoldTarget = 0x0058C850; // type:func
+// src: BEHAVIOUR chooses the next step of type 18: an attack by chance when it may reach its target, else by how far the target is, to the side and up or down
+Enemy18_PickStepByDistance = 0x00658DD0; // type:func
+// src: BEHAVIOUR plays motion 2 twice, then attacks with motion 0xD and its sounds
+Enemy32_StepWindUpAttack = 0x005D6DD0; // type:func
+// src: BEHAVIOUR turns towards a goal along the room's nav points and tells the others of each new point
+Enemy32_SteerAlongNav = 0x005DA470; // type:func
+// src: BEHAVIOUR chooses an attack by chance for a target within 200 units, another row of chances within 150
+Enemy41_PickCloseAttack = 0x00702300; // type:func
+// src: BEHAVIOUR goes to the nav point nearest its target while the target is held, turns to its old heading and plays motion 5
+Enemy45_StepGoToTargetNode = 0x005E5A30; // type:func
+// src: BEHAVIOUR the dog leaps (motion 0x25) and turns to its target in the air; when it touches someone it falls with motion 0x26
+Dog_StepLeap = 0x005DC920; // type:func
+// src: BEHAVIOUR dies with motion 0x33, turned round after motion 0x28, lies there with 0x32, and starts step 7 once its set's time is up
+GammaHunter_StepDieBackward = 0x00581D90; // type:func
+// src: BEHAVIOUR dies with motion 0x26 and lies there with 0x27, or fades at once when its set is not to come back; starts step 1 once its set's time is up
+Scissortail_StepDie = 0x0062D180; // type:func
+// src: BEHAVIOUR sets how long the scissortail goes on with its step, by chance, and by difficulty for its waits when hurt
+Scissortail_SetStepTimersF2 = 0x0062E560; // type:func
+// src: BEHAVIOUR plays the motion of a hit; when its time is up and the motion ended, the enemy goes on
+Enemy_StepHurtMotion = 0x006DB550; // type:func
+// src: BEHAVIOUR opens a door with motions 0x13 and 0x11, then goes through it into the next room, or on when nothing is behind it
+Enemy_StepGoThroughDoor = 0x00700B80; // type:func
+// src: BEHAVIOUR walks to the door it saved along the room's nav points; there it goes on to its next step
+Enemy_StepWalkNavToDoor = 0x00706140; // type:func
+// src: BEHAVIOUR whether an enemy sees a player, NPC or enemy that is within the distance and may be attacked
+Enemy_CanSeeWithin = 0x00611B60; // type:func
+// src: BEHAVIOUR works out how much the enemy wants each NPC: by view for one in its room, less and less for one that left
+Enemy_ScoreNpcTargets = 0x00612FE0; // type:func
+// src: BEHAVIOUR takes an enemy of type 22 or 41 that it sees, or that is near enough, as its target
+Enemy_LookForRival = 0x00613180; // type:func
+// src: BEHAVIOUR claims the front or the back of a player for its attack, unless another of its type is there already
+Enemy18_ClaimTargetSide = 0x0065A100; // type:func
+// src: BEHAVIOUR the player farthest away with nothing in between, 0xFF when there is none
+Enemy_PickFarthestSeenPlayer = 0x006B3580; // type:func
+// src: BEHAVIOUR rolls a code of three digits, all different and none 0, and sets the scenario's flags 0x50 to 0x59 for its digits
+Job_RollThreeDigitCode = 0x006E6180; // type:func
+// src: BEHAVIOUR sets one of the job's flags by chance, the first one less often when difficulty byte 0x47C8E0 is not 2, then two more
+Job_RollFlagByDifficulty = 0x00710EB0; // type:func
+// src: BEHAVIOUR holds a camera of the room for so many frames, the player still; a player who is out ends it
+Job_HoldCameraForTime = 0x00559740; // type:func
+// src: BEHAVIOUR hides the room's model 3 and shows model 4, which rises; 8 frames later the scenario's job starts
+Job_SwapRoomModels = 0x006E1080; // type:func
+// src: BEHAVIOUR claims a spot for our player and sets a flag when it is given; ends when the player is busy or another one has it
+Job_ClaimSpot = 0x00711040; // type:func
+// src: BEHAVIOUR once per number: ends a player's part as the script says, by no health left, a full virus gauge or a flag of the player
+Job_EndPlayerByScript = 0x00714C40; // type:func
+// src: BEHAVIOUR makes the areas of a placed thing again where it stands now: its own, its two sides' and the one on top
+Grid_RefreshAreas = 0x00689620; // type:func
+// src: BEHAVIOUR online: whether a player may push a placed thing from the side he faces, once enough players are at the same side, and notes him there
+Grid_MayPushFromSide = 0x0068B700; // type:func
+// src: BEHAVIOUR the next room on the way from one room to another in the scenario's routes, with the steps left and the door
+Room_FindRouteStep = 0x005CDEB0; // type:func
+// src: BEHAVIOUR starts an enemy set on the fixed route D_00753180: finds its room there and picks its first and last point; off the route when the room is not on it
+EnemySet_StartOnFixedRoute = 0x006F2270; // type:func
+// src: BEHAVIOUR uses one of the item in a character's hand and puts away what is used up
+Char_UseHandItem = 0x00631D60; // type:func
+// src: BEHAVIOUR puts items 0x2CF4, 0x2B02 and 0xA0 down where a character stands, unless the room has enough of them already
+Item_PutDownWithinLimit = 0x00586DD0; // type:func
+// src: BEHAVIOUR the zone of an item: a character in it is offered the item, with how high it lies; one who may not have it gets the zone's line
+Zone_OfferItem = 0x00567390; // type:func
+// src: BEHAVIOUR motion kind 0x90: hit, the character turns its back to who hit it and staggers
+Char_StepHitTurned = 0x005A00B0; // type:func
+// src: BEHAVIOUR motion kind 0x45: stunned for a time, longer by the low bits of its fourth action byte, then it falls the way the top bit says
+Char_StepStunned = 0x0060ED50; // type:func
+// src: BEHAVIOUR motion kind 0x46: the character puts its item away and plays the motion of its group until something else starts
+Char_StepScriptedStand = 0x0060EF00; // type:func
+// src: BEHAVIOUR starts the effect of number n for its owner, at its place from a bone; effects 10 and 14 are left out online under rule 1
+Effect_SpawnAtBoneByKind = 0x005610A0; // type:func
+// src: BEHAVIOUR starts one of three glints by chance at a place, tinted, and works out how long until the next of three turns
+Effect_SpawnTintedGlintInTurn = 0x005AFE00; // type:func
+// src: BEHAVIOUR lights a character brighter and darker again over 14 frames, in the colour of its pulse
+Char_SetPulseLight = 0x0068FD80; // type:func
+// src: BEHAVIOUR joins the six conditions of a line of talk with and / or, and notes the line for its slot when it may be said: not one that is used up or was answered too often
+Talk_CheckEntryConditions = 0x00694970; // type:func
+// src: BEHAVIOUR follows its route
+Enemy44_StepRouteWalk = 0x0070BB10; // type:func
+// src: BEHAVIOUR runs after its target along the nav points until the step's time is up or it is within 400 units
+Enemy44_StepChase = 0x0070BD50; // type:func
+// src: BEHAVIOUR starts a motion on both of its first tracks, on the foot it stands on
+Enemy44_PickMotion = 0x0070E6D0; // type:func
+// src: BEHAVIOUR starts the motions of all six tracks
+Enemy44_StartMotions = 0x0070E9D0; // type:func
+// src: BEHAVIOUR sets how long the step of its action lasts, from a random number and, when it lies, from the difficulty
+Enemy44_SetStepTimer = 0x0070DE90; // type:func
+// src: BEHAVIOUR sends one of its six parts (type 62) to the player it watches, or to a point 700 units ahead of it when it watches none; a player behind it is gone to directly,
+Enemy44_SendPart = 0x0070FE80; // type:func
+// src: BEHAVIOUR what is in its way within `far` units
+Enemy32_CheckWallAhead = 0x005D9EA0; // type:func
+// src: BEHAVIOUR runs after its target along the nav points until the step's time is up or it is within 600 units
+Enemy32_StepChase = 0x005D5340; // type:func
+// src: BEHAVIOUR turns to the first point of its route, or to its target (variants 3 and 5), then goes on
+Enemy32_StepTurnToRoute = 0x005D5590; // type:func
+// src: BEHAVIOUR chooses its next step by where the target is
+Enemy32_ChooseNearStep = 0x005D95D0; // type:func
+// src: BEHAVIOUR turns round to its target in one motion (frames 6 to 30), then goes on with an action it had chosen
+Dog_StepTurnRound = 0x005DBB40; // type:func
+// src: BEHAVIOUR turns to its target, lunges at it, and holds it when it catches it
+Dog_StepTurnAndLunge = 0x005DC3B0; // type:func
+// src: BEHAVIOUR updates an enemy of type 45 for one frame
+Enemy45_Update = 0x005E4B60; // type:func
+// src: BEHAVIOUR chooses the next step
+Enemy45_ChooseNextStep = 0x005E8EF0; // type:func
+// src: BEHAVIOUR goes to the point 50 units ahead of its target and turns round to it while its attack plays
+Enemy45_StepAttackFromAhead = 0x005E6450; // type:func
+// src: BEHAVIOUR walks to its spot, turns as it wants and lies down there; then its set's flag says whether it is gone
+Enemy45_StepLieAtSpot = 0x005E7090; // type:func
+// src: BEHAVIOUR updates a gamma hunter for one frame
+GammaHunter_UpdateF2 = 0x0057E750; // type:func
+// src: BEHAVIOUR falls and lies
+GammaHunter_StepFallAndLie = 0x00581630; // type:func
+// src: BEHAVIOUR falls and lies
+Licker_StepFallAndLie = 0x005FB5D0; // type:func
+// src: BEHAVIOUR licker_StepFallAndLie on its other side
+Licker_StepFallAndLieOtherSide = 0x005FBA20; // type:func
+// src: BEHAVIOUR falls forward or back, by the side it was hit from, and lies
+AlphaHunter_StepFallAndLie = 0x005ECEB0; // type:func
+// src: BEHAVIOUR darkens and shrinks for a second, then hides; whether for good is told to the others
+TentacleTip_StepShrinkAway = 0x005BBE30; // type:func
+// src: BEHAVIOUR starts an enemy of type 12
+Enemy12_Start = 0x00569770; // type:func
+// src: BEHAVIOUR plays its motions, and in between goes for a target it can reach
+Enemy12_StepWatchForTarget = 0x005699A0; // type:func
+// src: BEHAVIOUR starts an enemy of type 16, dead when its set is
+Enemy16_Start = 0x0058B7E0; // type:func
+// src: BEHAVIOUR runs after its target along the nav points; a target it has nearly caught up with is attacked
+Enemy16_StepChase = 0x0058BD70; // type:func
+// src: BEHAVIOUR starts an enemy of type 48, dead when its set is; in one room of scenario 40 by the scenario's flag and its place
+Enemy48_Start = 0x006F0A80; // type:func
+// src: BEHAVIOUR starts an enemy of type 58 with the shapes of its variant
+Enemy58_Start = 0x006B4D50; // type:func
+// src: BEHAVIOUR takes the hit of an enemy of type 13
+Enemy13_TakeHit = 0x00562710; // type:func
+// src: BEHAVIOUR takes the hit of an enemy of type 35, which lets go of who it holds
+Enemy35_TakeHit = 0x0057A520; // type:func
+// src: BEHAVIOUR takes the hit of an enemy of type 18, doubled
+Enemy18_TakeHit = 0x006595B0; // type:func
+// src: BEHAVIOUR enemy18_TakeHit for its second variant, which is thrown further by a deadly hit
+Enemy18_TakeHitVariantB = 0x006597A0; // type:func
+// src: BEHAVIOUR reaches for the door ahead
+Zombie_SubstepTryDoor = 0x00682BC0; // type:func
+// src: BEHAVIOUR chooses the next step of a zombie
+Zombie_ChooseWanderStep = 0x006852F0; // type:func
+// src: BEHAVIOUR comes out below its spot with two effects and tells the others; then it chooses again
+Scissortail_StepComeOut = 0x0062B160; // type:func
+// src: BEHAVIOUR attacks who comes near
+Caterpillar_StepWatchForPrey = 0x0069C690; // type:func
+// src: BEHAVIOUR glides in 40 frames to the point of a door while it turns to the door's heading; its place in the end is exactly that
+Enemy41_GlideToDoor = 0x00701600; // type:func
+// src: BEHAVIOUR enemy41_GlideToDoor for the other enemy that leaves by a door
+Enemy41_GlideToDoorB = 0x00707800; // type:func
+// src: BEHAVIOUR scores the four players for an enemy
+Enemy_ScorePlayers = 0x00612E00; // type:func
+// src: BEHAVIOUR writes the message of a hit
+Enemy_WriteHitMsg = 0x006ECD30; // type:func
+// src: BEHAVIOUR applies the message of a pose
+Enemy_ApplyPoseMsg = 0x006EC070; // type:func
+// src: BEHAVIOUR from a weapon held ready
+Char_CheckReadyWeapon = 0x00555740; // type:func
+// src: BEHAVIOUR while aiming and turning left
+Char_CheckAimTurnLeft = 0x00555AE0; // type:func
+// src: BEHAVIOUR char_CheckAimTurnLeft for turning right
+Char_CheckAimTurnRight = 0x00555CB0; // type:func
+// src: BEHAVIOUR after a strike
+Char_CheckNextStrike = 0x005563B0; // type:func
+// src: BEHAVIOUR starts picking an item up, by hand height or from another's hands
+Char_StartPickUpItem = 0x0063D2F0; // type:func
+// src: TWIN of File 1's initialize_custom_actor sets up an extra character from its row
+Npc_SetUpFromTable = 0x0063D860; // type:func
+// src: BEHAVIOUR answers who spoke to the character, or for a player starts the first line whose conditions are met
+Talk_AnswerOrStart = 0x00694530; // type:func
+// src: BEHAVIOUR in some scenarios counts down item 0xA1 in every slot
+Items_RunTimers = 0x00566E60; // type:func
+// src: BEHAVIOUR updates an item's thing
+ItemActor_UpdateHeldOrRoom = 0x00567520; // type:func
+// src: BEHAVIOUR sets up the model of an item for the item screen
+ItemScreen_SetUpItemModel = 0x006C6850; // type:func
+// src: BEHAVIOUR takes the input of a code of four digits
+CodeMenu_TakeInput = 0x006FA6E0; // type:func
+// src: BEHAVIOUR runs a lock of four digits
+Job_RunFourDigitLock = 0x006FCCF0; // type:func
+// src: BEHAVIOUR makes a model of the room flicker with a sound every 20 frames while a flag is set
+Job_FlickerModelByFlag = 0x006FCB30; // type:func
+// src: BEHAVIOUR shows a camera and a prompt for a second, the player still
+Job_ShowCameraAndPrompt = 0x00559F30; // type:func
+// src: BEHAVIOUR job_ShowCameraAndPrompt that a second player's state ends as well
+Job_ShowCameraAndPromptB = 0x006E4500; // type:func
+// src: BEHAVIOUR rolls which of up to three things happens and sets its flag
+Job_RollOneOfThree = 0x00711C30; // type:func
+// src: BEHAVIOUR keeps a door's health at 1000 and shakes its model at each blow, until the scenario's flag breaks it
+Job_KeepDoorWhole = 0x00714DE0; // type:func
+// src: BEHAVIOUR uses an item at a spot
+Job_UseItemAtSpot = 0x006E6D20; // type:func
+// src: BEHAVIOUR sets a flag when a player does action 0x2C in a zone, for 90 frames each; it clears another flag as long
+Job_FlagActionInZone = 0x006E78B0; // type:func
+// src: BEHAVIOUR updates an effect of parts that follows its target's matrix, two frames at a time; at its end it starts again or is freed
+Effect_UpdateTimedParts = 0x00661900; // type:func
+// src: BEHAVIOUR throws a fragment every 1 to 10 frames until 80 frames have gone
+Effect_UpdateFragmentShower = 0x00563A60; // type:func
+// src: BEHAVIOUR falls, turning, from one of five points of its source, then fades out
+Effect_UpdateFallingFlare = 0x00561750; // type:func
+// src: BEHAVIOUR makes one of two sounds when an effect that swings passes a point
+Task_SoundWhenSwingPasses = 0x005AB190; // type:func
+// src: BEHAVIOUR walks to its spot for at most 30 seconds, until it is within 200 units or out of health, then plays its last motion there and ends the step
+Enemy44_StepWalkToSpot = 0x0070C080; // type:func
+// src: BEHAVIOUR watches the player its message names: more than 135 degrees off, it starts to turn round, and while it turns it follows the player
+Enemy44_StepTurnToPlayer = 0x0070C3B0; // type:func
+// src: BEHAVIOUR starts a motion on one of its tracks, with a blend that fits what it does now, or lets the track run on when it plays that motion already
+Enemy44_StartTrackMotion = 0x0070E4B0; // type:func
+// src: BEHAVIOUR moves it by its motion, turned as it stands: how high the motion lifts it depends on its step and its size, and a lean is taken in while it holds on
+Enemy18_MoveByMotion = 0x00659C90; // type:func
+// src: BEHAVIOUR falls once its motion reaches the end of the jump, and stops at the floor
+Enemy18_FallAndLand = 0x0065B0A0; // type:func
+// src: BEHAVIOUR takes a hit: who did it, from which side, its effect and sound, and the damage
+Enemy16_TakeHit = 0x0058D7B0; // type:func
+// src: BEHAVIOUR takes a hit: who did it, from which of eight sides, and the damage, a fifth of it but for a hit of kind 4
+Thanatos_TakeHitB = 0x006DE5B0; // type:func
+// src: BEHAVIOUR comes in through the door its set names, or through one it breaks first, then goes on
+Enemy41_StepComeThroughDoor = 0x00701870; // type:func
+// src: BEHAVIOUR sets up enemy type 13: its shapes and marks, and its first step, or its death when its set was already dead
+Enemy13_Start = 0x00561A30; // type:func
+// src: BEHAVIOUR reaches for its target's head between two frames of its motion: step 0 works out the way, the others turn its spine to it and slide there
+Enemy12_ReachForHead = 0x0056A5D0; // type:func
+// src: BEHAVIOUR comes out of a spot to hide in with a motion and an effect, tells the others, and goes for its next step
+Enemy32_StepComeOutOfHiding = 0x005D89C0; // type:func
+// src: BEHAVIOUR tells the others and makes an effect before it, then attacks when its motion ends
+Scissortail_StepCallOut = 0x0062AF50; // type:func
+// src: BEHAVIOUR is stunned after a hit: rears up, lies for a time the difficulty sets, gets up and goes on
+Caterpillar_StepStunned = 0x0069DD90; // type:func
+// src: BEHAVIOUR stands in the motion of its step until its time is up, then roars, dodges or attacks
+Thanatos_StepStand = 0x006D0A70; // type:func
+// src: BEHAVIOUR on the machine that runs the room, picks three nav points to fire at and, one time in three, a player who is in the room
+Enemy_PickShotSpots = 0x00551360; // type:func
+// src: BEHAVIOUR every 10 frames fires at the next of its three spots; when a player was picked the last two go to where the player stood
+Enemy_FireAtShotSpots = 0x00551560; // type:func
+// src: BEHAVIOUR keeps the ends of an enemy's arm at its target's chest while it holds on, then lets go and ends
+Task_HoldPartsAtChest = 0x0054D0E0; // type:func
+// src: BEHAVIOUR applies a message with an enemy's step, both timers, its place and what it is interested in
+EnemyMsg_ApplyStepAndTimers = 0x006E8B00; // type:func
+// src: BEHAVIOUR applies a message with an enemy's step, both timers, the part that was hit and its place
+EnemyMsg_ApplyStepAndPart = 0x006EC2A0; // type:func
+// src: BEHAVIOUR applies a message with an enemy's step, its place and how it leans
+EnemyMsg_ApplyStepAndTilt = 0x006EA0A0; // type:func
+// src: BEHAVIOUR writes the message of a hurt enemy: its step, both timers, its place and health, and what hit it
+EnemyMsg_WriteHurtStep = 0x006E90D0; // type:func
+// src: BEHAVIOUR enemyMsg_WriteHurtStep with one more byte of the enemy, which its set keeps too
+EnemyMsg_WriteHurtStepB = 0x006E9580; // type:func
+// src: BEHAVIOUR step 0x81's check: mashing frees the character, to the side its wall leaves open
+Char_CheckStruggleFree = 0x00602610; // type:func
+// src: BEHAVIOUR step 0xC8's check: a player nearby who helps, mashing, or the time running out ends it, the last by the scenario
+Char_CheckHeldByMany = 0x0055BCC0; // type:func
+// src: BEHAVIOUR answers a hit by the motion kind the character is in: a new step for one who is held, crawls or hangs, or no health left
+Char_AnswerHitByMotion = 0x00634500; // type:func
+// src: BEHAVIOUR moves a player that another machine runs along to where that machine says it is
+Player_StepBeingMoved = 0x00638990; // type:func
+// src: BEHAVIOUR starts a player's chances and virus over: the virus by character and difficulty when online, and what the scenario adds
+Player_ResetProgressF2 = 0x0063F970; // type:func
+// src: TWIN f1 Char_StepDirectionalPose
+Char_StepDirectionalPose = 0x005A7530; // type:func
+// src: BEHAVIOUR follows its player: walks when more than 100 units away, stands when nearer, and gives up beyond 300
+Npc_StepFollowPlayer = 0x006F87C0; // type:func
+// src: BEHAVIOUR shows a door being damaged: fragments and a sound at each blow, by the room, and its flag once it is broken
+Job_ShowDoorDamage = 0x006E6F20; // type:func
+// src: BEHAVIOUR asks the player and sets a flag with a sound for a yes
+Job_AskToSetFlag = 0x006E63C0; // type:func
+// src: BEHAVIOUR asks the player, and for a yes claims the thing: its flag is set, or a line says that someone else has it
+Job_AskAndClaim = 0x006E72F0; // type:func
+// src: BEHAVIOUR asks the player with a camera of the room on, and sets a flag with a sound for a yes
+Job_AskWithCamera = 0x006FC910; // type:func
+// src: BEHAVIOUR shows a camera and a prompt for a second, the player still
+Job_ShowCameraUntilFlag = 0x006FABB0; // type:func
+// src: BEHAVIOUR turns a model of the room one way while a flag is set and back when it is not, over 10 frames, with a sound
+Room_TurnModelByFlag = 0x00713770; // type:func
+// src: BEHAVIOUR starts the effects of an enemy's death or arrival, by its type
+Effect_SpawnForEnemy = 0x005B29C0; // type:func
+// src: BEHAVIOUR starts a fragment, rolled from the eight of a set, that is thrown any way and falls
+Effect_SpawnRolledFragment = 0x005B3430; // type:func
+// src: BEHAVIOUR flickers a light until its character's motion comes to one of three, then fades it out over a third of a second and ends
+Task_FlickerLightThenFade = 0x005A92B0; // type:func
+// src: BEHAVIOUR dies: marks its set, plays its fall, turned round when it was in the middle of a turn, then its last motion; after a second and a half it sets the event flag for it
+Thanatos_StepDieB = 0x006DD9A0; // type:func
+// src: BEHAVIOUR takes a hit: who did it, from which of eight sides, its effect and the damage
+Enemy41_TakeHit = 0x00702940; // type:func
+// src: BEHAVIOUR enemy41_TakeHit of the other copy, which sets one of two event flags when it dies, by its kind
+Enemy41_TakeHitB = 0x00708FE0; // type:func
+// src: BEHAVIOUR sets up an enemy that waits for a player to come near: its marks, how far it hears, which of three places it is at in two rooms, and its waiting motion
+Enemy_StartLurking = 0x00548800; // type:func
+// src: BEHAVIOUR lunges out from where it waits, with sounds and, in two rooms, a splash where it comes out; goes back to waiting when its motion ends
+Enemy_StepLungeOut = 0x00548B10; // type:func
+// src: BEHAVIOUR is dead: fades out, waits until its set's time is up, and comes back at a point of the room with full health
+Crow_StepFadeAndReturn = 0x005B90B0; // type:func
+// src: BEHAVIOUR crow_StepFadeAndReturn of enemy type 49
+Enemy49_StepFadeAndReturn = 0x006F65F0; // type:func
+// src: BEHAVIOUR comes back: flies in for one motion with full health, lands, and goes for its target
+Scissortail_StepFlyBack = 0x0062D730; // type:func
+// src: BEHAVIOUR sets up a dog or a hyena: its shapes, wider in two rooms, its marks, and its first step, or its death when its set was dead
+Dog_StartF2 = 0x005DAD30; // type:func
+// src: BEHAVIOUR looks for a wall ahead of it and hangs on it: turned to the wall, leaning as the wall does, moved by what pushes it
+Enemy18_ClingToWall = 0x0065A7E0; // type:func
+// src: BEHAVIOUR applies a message with an enemy's step, both timers, its place and one interest; an enemy of type 32 that is coming out in room 7 is left alone
+EnemyMsg_ApplyStepOneInterest = 0x006E8E90; // type:func
+// src: BEHAVIOUR applies a message with an enemy's step, its place, how it leans and both of its interests
+EnemyMsg_ApplyStepAndTiltB = 0x006E9CB0; // type:func
+// src: BEHAVIOUR applies a message with an enemy's step, its timer, its place and the point it goes to, and what types 33, 41 and 43 add
+EnemyMsg_ApplyStepAndGoal = 0x006EDC10; // type:func
+// src: BEHAVIOUR whether a shot may hit a character: not who fired it or who owns that one, and only the kinds its mask has
+Shot_MayHit = 0x0054B2B0; // type:func
+// src: BEHAVIOUR runs action 4, dying or leaving the game: lets go of everything, notes it for the end screen, and runs its step
+Char_RunDeathAction = 0x0059D250; // type:func
+// src: BEHAVIOUR steps 0xA3 to 0xAB's check, for one who is held up by another: a button lets go, and so does the other's end of it
+Char_CheckShoulderedStep = 0x006039C0; // type:func
+// src: BEHAVIOUR step 0x24's check: turns by the stick and, on the button, takes the item; online it asks the server and waits for the answer
+Char_CheckTakeItemStep = 0x006227C0; // type:func
+// src: BEHAVIOUR whether p is nearer than `best` in the same room and fit for what is asked (`how`): then its distance becomes `best`
+Char_TakeIfNearer = 0x0063A470; // type:func
+// src: BEHAVIOUR walks straight to its player, or to a nav point when something is in the way, for 20 frames; stands when there is no way
+Npc_FindWayToPlayer = 0x006F9420; // type:func
+// src: BEHAVIOUR shows the blows a door takes: a sound and dust at each one, others when it breaks, and then its flag
+Job_ShowDoorBlows = 0x0055AD20; // type:func
+// src: BEHAVIOUR job_ShowDoorBlows for doors with a table of their own for the dust
+Job_ShowDoorBlowsB = 0x006E3900; // type:func
+// src: BEHAVIOUR shows a camera and a prompt, raises a model of the room and waits a second
+Job_RaiseModelWithPrompt = 0x0055B000; // type:func
+// src: BEHAVIOUR shows a camera for a second while a model of the room rises, then sets a flag of the player
+Job_RaiseModelWithCamera = 0x006E07A0; // type:func
+// src: BEHAVIOUR turns two models of the room a step each time a flag of the scenario comes, until the number it rolled is reached; then sets its event flag
+Job_TurnTwoModelsUntilRoll = 0x006E4050; // type:func
+// src: BEHAVIOUR shows a camera with two sounds, 20 frames apart, and three seconds later a prompt
+Job_ShowCameraWithTwoSounds = 0x006DF670; // type:func
+// src: BEHAVIOUR shows a camera for a second, with a prompt until its flag is set
+Job_ShowCameraForASecond = 0x006E09D0; // type:func
+// src: BEHAVIOUR asks the player with a camera of the room on, and for a yes sets a flag that was not set, with a sound
+Job_AskWithCameraOnce = 0x006FA960; // type:func
+// src: BEHAVIOUR asks the player with a camera of the room on, and for a yes sets two flags of the player, with a line or a sound
+Job_AskWithCameraAndLine = 0x006FB7B0; // type:func
+// src: BEHAVIOUR updates the model of a thing: starts it moving when a push begins, with its place in the grid and the message for the others, and keeps the thing where the model is
+RoomModel_UpdatePushed = 0x00689F20; // type:func
+// src: BEHAVIOUR jumps ahead: its step is as long as its motion needs to cover `timer1` units, then it lands and picks its next action
+Enemy18_StepJump = 0x00654D70; // type:func
+// src: BEHAVIOUR enemy18_StepJump at a character: with a sound, and it grabs whom it touches on the way
+Enemy18_StepJumpAtTarget = 0x00656530; // type:func
+// src: BEHAVIOUR jumps down to the floor below, towards the character it goes for, and goes on with its step 4 there
+Enemy18_StepJumpDown = 0x006571B0; // type:func
+// src: BEHAVIOUR picks an attack by how far its target is, how it stands and how hurt it is, and starts it when it notices the target
+Enemy45_TryAttack = 0x005E9800; // type:func
+// src: BEHAVIOUR is at a door: looks what the door ahead asks for and in which state its switch is, and goes to the step that fits; without one it moves on to its spot
+Enemy45_StepAtDoor = 0x005E78B0; // type:func
+// src: BEHAVIOUR walks to the next door of its route, by a nav point when something is in the way, and opens it when it is there
+Enemy45_StepWalkToDoor = 0x005E57A0; // type:func
+// src: BEHAVIOUR eases the head round to the angles in `ang`, a quarter of the way at a time and never past 67 degrees, and turns its bone
+Zombie_EaseHeadLook = 0x005E9D30; // type:func
+// src: BEHAVIOUR takes a hit: who did it, its effect and the damage; goes to its death or a hurt step, or is only pushed when it is hurt already
+Crow_TakeHitF2 = 0x005B9C70; // type:func
+// src: BEHAVIOUR crow_TakeHitF2 of enemy type 49
+Enemy49_TakeHit = 0x006F71B0; // type:func
+// src: BEHAVIOUR leans its body with the floor in one scenario: by the angle to the floor a little ahead of it
+Scissortail_LeanWithFloor = 0x0062FFD0; // type:func
+// src: BEHAVIOUR holds its target: bites it four times and lets go, or stops when the target gets free or is held no more
+Enemy35_StepGrab = 0x00579D40; // type:func
+// src: BEHAVIOUR waits out of sight; once its set is let out it comes out four seconds later, at the point nearest to it or at a random one
+Enemy32_StepWaitHidden = 0x005D80E0; // type:func
+// src: BEHAVIOUR waits until a player or a partner is in view, then goes to action 2; a player with item 13 hears it, more often the nearer it is
+Enemy_WaitForCharacterInView = 0x0055B390; // type:func
+// src: BEHAVIOUR on which side of it a character is, as seen from one of its bones: 0 when that one is out of the game, too far, out of the angle or hidden
+Enemy_GetSideInView = 0x00611900; // type:func
+// src: BEHAVIOUR chooses its next action by how far its target is and how it stands to it: a bite, a leap, a run, or a walk round one who is out of the game
+Dog_ChooseAction = 0x005DE0C0; // type:func
+// src: BEHAVIOUR sets up a gamma hunter: its shapes, its marks, and its first step, or its death when its set was dead
+GammaHunter_StartF2 = 0x0057E910; // type:func
+// src: BEHAVIOUR picks the nav node Thanatos goes to in rooms 4, 0x50 and 0x56, by the floor it is on, once its wait is over
+Thanatos_PickRoomNode = 0x006D54B0; // type:func
+// src: BEHAVIOUR how far o has to turn to look at another: the turn it has noted when there is no other
+Enemy44_GetTurnTo = 0x00710070; // type:func
+// src: BEHAVIOUR step 0x90: is swept off by who hit it: falls into the water where there is some, else takes a hit; then gets up
+Char_StepSweptOff = 0x0059F420; // type:func
+// src: BEHAVIOUR motion kinds 0x38 and 0xA: goes to a door's spot and strikes the door, which then throws it back
+Char_StepHitByOwnDoor = 0x0060EAF0; // type:func
+// src: BEHAVIOUR step 0x6C: puts its weapon away and goes behind a door to hide, for 1 to 10 seconds
+Char_StepGoIntoHiding = 0x00605590; // type:func
+// src: BEHAVIOUR motion kind 0xB: climbs off a thing of the room, with another motion for a high one, and gives its place on it free
+Char_StepClimbOffRoomModel = 0x00648D30; // type:func
+// src: BEHAVIOUR starts a motion by the kind of weapon and the condition: the first of two (`how` 0), the second (1), or none (2)
+Char_StartWeaponKindMotion = 0x005A7CF0; // type:func
+// src: BEHAVIOUR asks the player; for a yes sets a flag, shows a camera for a second and another for two
+Job_AskThenShowTwoCameras = 0x00712790; // type:func
+// src: BEHAVIOUR keeps the player where it is for a second with a camera of the room on, and a prompt until its flag is set
+Job_HoldPlayerWithCamera = 0x006E1230; // type:func
+// src: BEHAVIOUR turns a model of the room by a table of keys, with a sound as it starts
+ModelTask_TurnByKeys = 0x006E5780; // type:func
+// src: BEHAVIOUR takes damage off a door, or off one of the other things that can break: a door that is through opens, with its effect, when it is in the room that is shown
+Door_TakeDamage = 0x00543A60; // type:func
+// src: BEHAVIOUR whether a zone has a point in it for this character: each kind of zone has a test of its own, such as whom it is for, whether its door is closed, or what is held
+Zone_ContainsCharacter = 0x005AE690; // type:func
+// src: BEHAVIOUR starts a task for each row of a table: a sound at a stage of an effect, or when it drops
+Sound_StartEffectTasks = 0x005AAE20; // type:func
+// src: BEHAVIOUR moves the camera and what it looks at up and down by a table of keys, for so many frames or until the table's end
+Task_ShakeCameraByKeys = 0x005AAB90; // type:func
+// src: BEHAVIOUR makes an enemy grow in all three directions by three tables of keys while its motion 0x104 runs, and turns it red as it grows
+Task_SwellActorByKeys = 0x0054D2E0; // type:func
+// src: BEHAVIOUR turns to face the way of the nearest spot, goes through its motion there, fades out within two seconds and goes on with action 5, step 6
+Enemy32_StepLeaveAtSpot = 0x005D5DC0; // type:func
+// src: BEHAVIOUR lies in wait for eight seconds where nobody can touch it, with a sound; it comes out sooner when it is touched or when somebody is within 450 units
+Enemy32_StepLieInWait = 0x005D7170; // type:func
+// src: BEHAVIOUR enemy32_StepLieInWait for 15 seconds, facing one of two spots: it comes out when that spot's event flag is set or when somebody is within 350 units
+Enemy32_StepLieInWaitForFlag = 0x005D7540; // type:func
+// src: BEHAVIOUR shows itself at one of four spots: fades in unless it was seen there already, goes through its motion, and fades out again
+Enemy32_StepShowItself = 0x005D8370; // type:func
+// src: BEHAVIOUR sets up enemy type 45: its shapes, its marks, and its first step by the room, by whether its set was dead, and by its kind
+Enemy45_Start = 0x005E4D50; // type:func
+// src: BEHAVIOUR sets up enemy type 44: its shapes, its first step or its death, and its two parts that move by themselves
+Enemy44_Start = 0x0070B660; // type:func
+// src: BEHAVIOUR dies: goes through its last motion turning dark, lies there, and fades out
+Enemy13_StepDie = 0x005622F0; // type:func
+// src: BEHAVIOUR enemy13_StepDie of enemy type 35
+Enemy35_StepDie = 0x0057A1E0; // type:func
+// src: BEHAVIOUR updates enemies of types 11 and 14, which cannot be hurt: one motion runs on, a random one of eight is mixed in and out
+Enemy11_Update = 0x0060FB40; // type:func
+// src: BEHAVIOUR updates Thanatos: his target, hits, step and parts, how he moves, and his breath every half second
+Thanatos_Update = 0x006CE5B0; // type:func
+// src: BEHAVIOUR enemy type 48 comes to between 50 and 100 units above the floor and drifts ahead, spinning at one speed and then at another, until its flag is set
+Enemy48_StepSpinAndDrift = 0x006F0D60; // type:func
+// src: BEHAVIOUR lunges at the nearer one of two spots, faces its target there as far as the place allows, and grabs whom it touches on the way
+Enemy16_StepLungeToBank = 0x0058C9F0; // type:func
+// src: BEHAVIOUR sets how long the step that has just begun takes, by chance within limits of its own for each, and chooses which way to turn
+Enemy18_SetStepTimer = 0x00659200; // type:func
+// src: BEHAVIOUR waits out of sight until its set is let out, then jumps in the way it faces, lands and goes on
+AlphaHunter_StepJumpIn = 0x005EE6E0; // type:func
+// src: BEHAVIOUR rises towards its target and turns to it, comes down again, and strikes when a player is near
+Caterpillar_StepRise = 0x0069D500; // type:func
+// src: BEHAVIOUR takes a hit: who did it, from which side, its effect and the damage; is hurt, only pushed, or dies
+Enemy45_TakeHit = 0x005E9250; // type:func
+// src: BEHAVIOUR takes a hit unless it is busy with a player in another's room; goes to its death or a hurt step, at once or, in two of its motions, once those are over
+Caterpillar_TakeHitF2 = 0x0069E4E0; // type:func
+// src: BEHAVIOUR goes to the next door of its route, by a nav point when something is in the way, and there on with action 7; before a wall it turns instead
+Zombie_StepGoToRouteDoor = 0x00678B10; // type:func
+// src: BEHAVIOUR turns the head by the angles in `turn`, no more than 67 degrees and sideways by 5.6 degrees a frame, on top of its motion
+Zombie_TurnHeadBy = 0x00688580; // type:func
+// src: BEHAVIOUR step 0x1D: goes to the door's spot and goes through two motions there, which turn it round; one of three pairs by `act[3]`
+Char_StepTurnRoundAtDoor = 0x006448B0; // type:func
+// src: BEHAVIOUR while it waits to push a thing of the room: goes on once the others have answered that it may and the thing is free, or asks again and stands when they have not
+Char_CheckPushAnswer = 0x00603C10; // type:func
+// src: BEHAVIOUR while it holds a thing of the room: lets go with the button; waits for the others who hold it too, and then pushes or lets go by the thing's state
+Char_CheckPushTogether = 0x00604720; // type:func
+// src: BEHAVIOUR whether the others have to be told again and again where the character is: in the steps in which it moves by itself
+Char_NeedsPeriodicSync = 0x00638BB0; // type:func
+// src: BEHAVIOUR puts a character into the room that has been loaded: at its place when nobody else plays, else on with its step or back to standing
+Char_PlaceInNewRoom = 0x0063FE30; // type:func
+// src: BEHAVIOUR spawns an effect of what spills from something: one at a spot, three that follow each other, or one on the floor, as big as the thing is
+Effect_SpawnSpill = 0x005B36D0; // type:func
+// src: BEHAVIOUR splashes at five bones of an enemy whenever one goes into the water, or moves fast in it, but not more often than every half second
+Effect_UpdateStepSplashes = 0x006F9E30; // type:func
+// src: BEHAVIOUR keeps a spray at the muzzle of what a character holds, in four turns, and ends when the character stops
+Effect_UpdateHeldSpray = 0x00545060; // type:func
+// src: BEHAVIOUR plays one of two sounds when an effect grows or shrinks past a size, in one of the three directions; Sound_StartEffectTasks starts it
+Task_SoundAtEffectSize = 0x005AB380; // type:func
+// src: BEHAVIOUR finds which flag of a row has changed, or turns to the next one when it is time, and starts what belongs to it
+Job_TurnToNextFlag = 0x006FC2D0; // type:func
+// src: BEHAVIOUR asks whether to throw a switch, with a camera of the room, and turns its event flag on or off
+Job_AskThenToggleFlag = 0x00711E10; // type:func
+// src: BEHAVIOUR swings a model of the room by a table of keys, with a sound as it starts
+ModelTask_SwingByKeys = 0x006FD720; // type:func
+// src: BEHAVIOUR runs a frame of play: the game, or only the menus over it; goes to the status phase, or leaves play when the scenario ends, a message is up or the game is left
+GamePhase_RunPlay = 0x005CEED0; // type:func
+// src: BEHAVIOUR notes in the log of events which item George or David used, when he is ours, at one of the places where that counts
+Item_LogPlaceUse = 0x0058B360; // type:func
+// src: BEHAVIOUR copies place `from` to `out`, moved so that it is no nearer than 20 units to the edge of the object under `to`; as it is when there is no object
+Grid_ClampToOccupant = 0x0068C650; // type:func
+// src: BEHAVIOUR makes two effects at a spot and one that fades out on the floor before it, all as big as `size` says, with a sound
+Effect_SpawnWithFloorMark = 0x005B1210; // type:func
+// src: BEHAVIOUR turns the head to the target, some way each frame; straight ahead when it goes for nobody, in some motions, and when the target is behind it
+Caterpillar_TurnHeadToTarget = 0x0069F110; // type:func
+// src: BEHAVIOUR goes to the one of two spots whose event flag is set, the nearer one when both are, and starts the next step there
+Enemy32_StepGoToOpenSpot = 0x005D6450; // type:func
+// src: TWIN File 1 gGameTimeS (the seconds of the play time, just before gGameTimeF)
+gGameTimeS = 0x004912D2;
+// src: TWIN File 1's AlphaHunter_BackHop: the same instructions but for the parts marked VERSION_F2 in the shared C
+AlphaHunter_BackHop = 0x005EB2D0; // type:func
+// src: TWIN File 1's AlphaHunter_HopForward: the same instructions but for the parts marked VERSION_F2 in the shared C
+AlphaHunter_HopForward = 0x005EAFE0; // type:func
+// src: TWIN File 1's Talk_Answer: the same instructions but for the parts marked VERSION_F2 in the shared C
+Talk_Answer = 0x00694270; // type:func
+// src: TWIN File 1's AlphaHunter_TurnAndPounce: the same instructions but for the parts marked VERSION_F2 in the shared C
+AlphaHunter_TurnAndPounce = 0x005EBF50; // type:func
+// src: TWIN File 1's ResultScreen_DrawEventList: the same instructions but for the parts marked VERSION_F2 in the shared C
+ResultScreen_DrawEventList = 0x005D2B60; // type:func
+// src: TWIN File 1's Msg_Play: the same instructions but for the parts marked VERSION_F2 in the shared C
+Msg_Play = 0x005C1F60; // type:func
+// src: TWIN File 1's Zombie_LieThenGetUp: the same instructions but for the parts marked VERSION_F2 in the shared C
+Zombie_LieThenGetUp = 0x0067D4E0; // type:func
+// src: TWIN File 1's GamePhase_ShowResults: the same instructions but for the parts marked VERSION_F2 in the shared C
+GamePhase_ShowResults = 0x005D3A00; // type:func
+// src: TWIN File 1's Scissortail_Update: the same instructions but for the parts marked VERSION_F2 in the shared C
+Scissortail_Update = 0x00629A80; // type:func
+// src: TWIN File 1's GiantBee_DieInAir: the same instructions but for the parts marked VERSION_F2 in the shared C
+GiantBee_DieInAir = 0x006A9040; // type:func
+// src: TWIN File 1's Npc_FollowThroughDoor: the same instructions but for the parts marked VERSION_F2 in the shared C
+Npc_FollowThroughDoor = 0x006F99C0; // type:func
+// src: TWIN File 1's GiantBee_Update: the same instructions but for the parts marked VERSION_F2 in the shared C
+GiantBee_Update = 0x006A58C0; // type:func
+// src: TWIN File 1's Player_BecomeZombie: the same instructions but for the parts marked VERSION_F2 in the shared C
+Player_BecomeZombie = 0x0063DA40; // type:func
+// src: TWIN File 1's Effect_SpawnBurst72To75: the same instructions but for the parts marked VERSION_F2 in the shared C
+Effect_SpawnBurst72To75 = 0x005B06E0; // type:func
+// src: TWIN File 1's Spider_TiltToFloor: the same instructions but for the parts marked VERSION_F2 in the shared C
+Spider_TiltToFloor = 0x006B0F80; // type:func
+// src: TWIN File 1's apply_auxiliary_actor_descriptor: the same instructions but for the parts marked VERSION_F2 in the shared C
+apply_auxiliary_actor_descriptor = 0x006643E0; // type:func
+// src: TWIN File 1's Item_SpawnPickUpEffect: the same instructions but for the parts marked VERSION_F2 in the shared C
+Item_SpawnPickUpEffect = 0x005B1910; // type:func
+// src: TWIN File 1's Char_WalkToSpotThenHoldMotionWithFlag: the same instructions but for the parts marked VERSION_F2 in the shared C
+Char_WalkToSpotThenHoldMotionWithFlag = 0x0054E290; // type:func
+// src: TWIN File 1's Contact_SweepSegmentWithMargin: the same instructions but for the parts marked VERSION_F2 in the shared C
+Contact_SweepSegmentWithMargin = 0x005AD410; // type:func
+// src: TWIN A second copy of Enemy_IsWayToPointBlockedA, which the player code calls for another enemy.
+Enemy_IsWayToPointBlockedB = 0x00708B20; // type:func
+// src: TWIN The second copy of the crow holds on to the player it caught and pecks: three pecks (motions 14 and 9) kept at the player's head by Enemy_StayAtTargetHead, then it lets go in motion 15 and goes back to action 1, step 8.
+Crow_PeckGrabbedPlayer2 = 0x006F55A0; // type:func
+// src: TWIN Applies a message that gives an enemy its action, its step and a wait: it slides to the place in the message when it can, else it is put there.
+Enemy_ApplySlideStepMsg = 0x006EE0E0; // type:func
+// src: TWIN The caterpillar's Thanatos_SlideToSpot: goes to `to` over `frames` frames and turns to `yaw`; the root motion a frame is worked out from a quarter of the time
+Caterpillar_SlideToSpot = 0x0069C390; // type:func
+// src: TWIN Whether condition c of a line of talk holds for p: by its kind (c[0]), with five kinds File 1 does not have (0x31 to 0x35: an enemy kind in the room, the open file's group and page, a global value).
+TalkCond_CheckF2 = 0x005CAB40; // type:func
+// src: TWIN File 1's Msg_RunActorMoves, without the move that attaches a thing
+Msg_RunActorMoves = 0x005C2DA0; // type:func
+// src: BEHAVIOUR
+D_0023AB40 = 0x00249B30; // File 1 name of the same data
+// src: BEHAVIOUR
+D_00395744 = 0x00396E30; // File 1 name of the same data
+// src: BEHAVIOUR
+D_00477A80 = 0x0047C9F0; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006D54D0 = 0x007173B0; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006D54F0 = 0x007173C8; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006D8A70 = 0x0071AC20; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006DA0B0 = 0x0071C040; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006DA0BC = 0x0071C04C; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006DA11C = 0x0071C0AC; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006DA29C = 0x0071C22C; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006DA2A8 = 0x0071C238; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006DA2C0 = 0x0071C250; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006DE5C0 = 0x0071F660; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006DE6A8 = 0x0071F718; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006DFD50 = 0x00720CF0; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006E0460 = 0x007211C0; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006FC1D8 = 0x0073CCA8; // File 1 name of the same data
+// src: BEHAVIOUR
+D_0070ABD0 = 0x00752640; // File 1 name of the same data
+// src: BEHAVIOUR
+D_0071A04E = 0x0076064E; // File 1 name of the same data
+// src: BEHAVIOUR
+D_0023AAD4 = 0x00249AC4; // File 1 name of the same data
+// src: BEHAVIOUR
+D_00239E34 = 0x0024925C; // File 1 name of the same data
+// src: BEHAVIOUR
+D_00239E5C = 0x002492F8; // File 1 name of the same data
+// src: BEHAVIOUR
+D_00389742 = 0x0038AE32; // File 1 name of the same data
+// src: BEHAVIOUR
+D_00239D00 = 0x00249168; // File 1 name of the same data
+// src: BEHAVIOUR
+D_00239D04 = 0x0024916C; // File 1 name of the same data
+// src: BEHAVIOUR
+D_00239D0C = 0x00249174; // File 1 name of the same data
+// src: BEHAVIOUR
+D_00239D10 = 0x00249178; // File 1 name of the same data
+// src: BEHAVIOUR
+D_00239CE8 = 0x0024914C; // File 1 name of the same data
+// src: BEHAVIOUR
+D_00239D08 = 0x00249170; // File 1 name of the same data
+// src: BEHAVIOUR
+gCaterpillarIsSliding = 0x0024B1E0; // File 1 name of the same data
+// src: BEHAVIOUR
+func_0034A530 = 0x0034A530; // type:func
+// src: TWIN File 1's ResultScreen_DrawStatsPage: the same instructions but for the parts marked VERSION_F2 in the shared C
+ResultScreen_DrawStatsPage = 0x005D2710; // type:func
+// src: TWIN File 1's Job_SpawnEffectListThenSound: the same instructions but for the parts marked VERSION_F2 in the shared C
+Job_SpawnEffectListThenSound = 0x006E4390; // type:func
+// src: TWIN File 1's Npc_PlaceFromScenario: the same instructions but for the parts marked VERSION_F2 in the shared C
+Npc_PlaceFromScenario = 0x00662DC0; // type:func
+// src: TWIN File 1's Talk_FindListener: the same instructions but for the parts marked VERSION_F2 in the shared C
+Talk_FindListener = 0x00693EF0; // type:func
+// src: TWIN File 1's open_map_view: the same instructions but for the parts marked VERSION_F2 in the shared C
+open_map_view = 0x006B5E40; // type:func
+// src: TWIN File 1's Item_FindPairAction: the same instructions but for the parts marked VERSION_F2 in the shared C
+Item_FindPairAction = 0x005C72C0; // type:func
+// src: TWIN File 1's Enemy58_BreakWithLightB: the same instructions but for the parts marked VERSION_F2 in the shared C
+Enemy58_BreakWithLightB = 0x006B5150; // type:func
+// src: TWIN Places the NPC whose record has this model and variant, with nothing asked of it; one that only comes at times is left out by chance
+Npc_PlaceModelVariant = 0x006634C0; // type:func
+// src: TWIN The second kind of enemy type 41: as Enemy41_TurnHeadToTarget.
+Enemy41_TurnHeadToTargetB = 0x007092A0; // type:func
+// src: TWIN Enemy type 41: turns its head to its target, no more than 0x380 a frame and not when the target is hidden or behind a wall, hardly wanted, or while its motion turns the head by itself.
+Enemy41_TurnHeadToTarget = 0x007031F0; // type:func
+// src: TWIN As AlphaHunter_ComeThroughDoor, for a door that is always one of this room.
+AlphaHunter_ComeThroughDoorB = 0x005EEB80; // type:func
+// src: TWIN Action 5, step 5: the character is drawn to a spot at the side of the enemy that caught it, hurt there again and again, and stands up when the enemy lets go
+Char_HeldAtSideOfEnemy = 0x0061E030; // type:func
+// src: TWIN The scissortail takes a hit: the damage, what it lets go of, and the action it goes to by what it was doing
+Scissortail_TakeHit = 0x0062E6E0; // type:func
+// src: TWIN File 2's gamma hunter takes a hit: as in File 1, with one way out for a knock and a reaction timer by where it was hit and how it lies.
+GammaHunter_TakeHitF2 = 0x005825D0; // type:func
+// src: BEHAVIOUR runs the steps of the action in which the hunter comes into the room
+AlphaHunter_RunEntryAction = 0x005EEB50; // type:func
+// src: BEHAVIOUR
+D_0023B378 = 0x0024A3A0; // File 1 name of the same data
+// src: BEHAVIOUR
+D_0023BEA8 = 0x0024B0F8; // File 1 name of the same data
+// src: BEHAVIOUR
+D_00476FB2 = 0x0047BF12; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006D9530 = 0x0071B680; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006D9C80 = 0x0071BC50; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006D9CE0 = 0x0071BCB0; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006D9D58 = 0x0071BD28; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006D9FE0 = 0x0071BFB0; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006DA090 = 0x0071C020; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006DD950 = 0x0071EB48; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006E0751 = 0x007214A1; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006FE4C8 = 0x0073F2E0; // File 1 name of the same data
+// src: BEHAVIOUR
+D_00708420 = 0x0074E078; // File 1 name of the same data
+// src: BEHAVIOUR
+D_0070AB88 = 0x00752608; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006DA060 = 0x0071BFF0; // File 1 name of the same data
+// src: BEHAVIOUR
+D_006D9C50 = 0x0071BC20; // File 1 name of the same data
+// src: BEHAVIOUR plays the steps and sounds of motions 0x64 to 0x73 on their frames; what it calls out in motion 0x69 goes by what it is doing
+Enemy45_PlayMotionEvents = 0x005DFD50; // type:func
+// src: BEHAVIOUR action 1: at its start the enemy is shown in full colour, then the step runs
+Enemy13_RunIdleAction = 0x00561C30; // type:func
+// src: BEHAVIOUR stands in one of motions 0x64 to 0x66 after another, by chance, until its timer runs out, and then goes to action 2
+Enemy13_Idle = 0x00561C70; // type:func
+// src: BEHAVIOUR action 3: at its start the enemy is shown in full colour, then the step runs
+Enemy13_RunHurtAction = 0x00561E90; // type:func
+// src: BEHAVIOUR plays the hurt motion for its sub-step, then goes back to action 1, or to its death when it has no health left
+Enemy13_PlayHurtMotion = 0x00561EE0; // type:func
+// src: BEHAVIOUR action 2: at its start the dog is shown in full colour with its shadow, then the step runs
+Dog_RunAttackActionF2 = 0x005DBEC0; // type:func
+// src: BEHAVIOUR leaps; when it touches a character or something is in its way in the air it turns round and falls to the floor there, else it lands where the leap ends
+Dog_LeapAndFallStepF2 = 0x005DBF10; // type:func
+// src: BEHAVIOUR breaks: runs the function of its variant, and cannot be hit any more
+Enemy58_RunBreakAction = 0x006B5120; // type:func
+// src: BEHAVIOUR once: hides it and takes its health
+Enemy58_HideOnceBroken = 0x006B5360; // type:func
+// src: BEHAVIOUR falls on its back or its front (motions 0xD and 0xE) with dust as each part of it lands, then goes to the step of action 4 in which it lies, or lies dead
+Zombie_FallBySide = 0x0067C850; // type:func
+// src: BEHAVIOUR turns to the door, opens it and leaves the room by it
+Enemy45_GoThroughDoor = 0x005E8020; // type:func
+// src: BEHAVIOUR holds its target and bites it until that one gets free or dies, then goes back into the water
+Enemy16_StepBiteHeldTarget = 0x0058CCC0; // type:func
+// src: BEHAVIOUR goes to the nearest item in the room, by the nav points on the way, to eat it
+Enemy18_StepGoToItem = 0x00655A30; // type:func
+// src: BEHAVIOUR asks the player; for a yes it sets its flag and uses up the item, for a no, or when its event flag is set already or the player is held, it takes its flags back
+Job_AskThenUseUpItem = 0x0055AA30; // type:func
+// src: BEHAVIOUR unpacks a message with all that matters about an enemy into its set, and into the enemy when it is there: place, heading, health, action, and who hit it
+Enemy_ApplySetMessage = 0x006EC4F0; // type:func
+// src: BEHAVIOUR marks afresh the cells of the grid that players, NPCs and enemies stand on, by floor
+Grid_RebuildOccupancyF2 = 0x00689A90; // type:func
+// src: BEHAVIOUR moves a model of the room by the ten curves of its row in the room's file (three angles, a place and a sound), and puts it back where that is asked for
+ModelTask_MoveByCurvesHere = 0x006F7B90; // type:func
+// src: BEHAVIOUR action 2: fires again and again, up to six times, with a motion between two shots, and stops when the weapon meets something or the last one is out
+Char_StepSixShotsF2 = 0x00652080; // type:func
+// src: BEHAVIOUR action 1: holds a pose until something touches the character; then it goes to action 2, step 0x24, or, when that is too early, plays one more motion and stands again
+Char_StepWaitForTouchF2 = 0x006516C0; // type:func
+// src: BEHAVIOUR shows two models turn, and then a third one move, through two cameras; the player is held for as long
+Job_ShowModelsTurnAndMove = 0x006E14B0; // type:func
+// src: BEHAVIOUR turns until it faces its target or its time is up, ends the turn with a motion, waits, and goes to the next step
+Enemy16_StepTurnRound = 0x0058BF60; // type:func
+// src: BEHAVIOUR chooses the next step by where its target is and what that one does; without a target it goes back to idling
+Enemy16_ChooseStep = 0x0058D2D0; // type:func
+// src: BEHAVIOUR leans two parts of it with the floor under them, some way each frame, or at once with `snap`; `from` tells which way it lies
+AlphaHunter_LeanWithFloor = 0x005F1A50; // type:func
+// src: BEHAVIOUR is thrown on its back or its front, with dust where it comes down, leans with the floor, and then gets up or lies dead
+AlphaHunter_KnockBackStepF2 = 0x005EC680; // type:func
+// src: BEHAVIOUR puts a character where the enemy that holds it carries it: on another part, and another way from it, for each player
+Char_PlaceOnHoldingEnemy = 0x005A36D0; // type:func
+// src: BEHAVIOUR raises a model of the room in front of a camera while the player is held; at once when its event was over before
+Job_RaiseModelAsEventRuns = 0x006E3600; // type:func
+// src: BEHAVIOUR sets up a giant spider: its shapes, the wall it is on, and its first step, or its death when its set was dead
+GiantSpider_StartF2 = 0x006ACEC0; // type:func
+// src: BEHAVIOUR runs the step an NPC is in: following, waiting, being shown when an event flag is set, or leaving
+Npc_RunRoomStep = 0x006F8410; // type:func
+// src: BEHAVIOUR sets up a crow: its shapes and its first step: sitting, in the air, or dead when its set was
+Crow_StartF2 = 0x005B5900; // type:func
+// src: BEHAVIOUR as Crow_StartF2, for the second kind of crow
+Crow_StartCopyF2 = 0x006F2D10; // type:func
+// src: BEHAVIOUR falls from the air after a hit, to the floor or far below it, and goes to action 4 there
+Crow_DropToFloorF2 = 0x005B8C80; // type:func
+// src: BEHAVIOUR as Crow_DropToFloorF2, for the second kind of crow
+Crow_DropToFloorCopyF2 = 0x006F61C0; // type:func
+// src: BEHAVIOUR runs one frame: its target and how far it is, a hit it takes, the action, its movement and its head, and what the others are told
+Enemy41_Update = 0x006FDE40; // type:func
+// src: BEHAVIOUR chases its target, by the nav points when something is between them, until it is close enough for an attack or has lost it
+Enemy41_StepChase = 0x006FFD50; // type:func
+// src: BEHAVIOUR as Enemy41_StepChase, for the other one
+Enemy41_StepChaseB = 0x00705BD0; // type:func
+// src: BEHAVIOUR grows thin, waits with splashes over its target, and comes back to its own size
+Enemy44_StepShrinkAndGrow = 0x00709870; // type:func
+// src: BEHAVIOUR asks a player who has item 0x2D1E whether to use it here, and for a yes uses it up and sets its flags; one without it is told what is missing
+Job_AskToUseItemHere = 0x006FB080; // type:func
+// src: BEHAVIOUR asks the player in front of a camera, and for a yes sets its event flag with a sound
+Job_AskThenSetFlag = 0x006DFFC0; // type:func
+// src: BEHAVIOUR holds its target until that one gets free, is let go, or the time is up
+Enemy44_StepHoldTarget = 0x0070CA10; // type:func
+// src: BEHAVIOUR the action of being hurt: at its start it gets its own shape back, then the step runs
+Enemy44_RunHurtAction = 0x0070D230; // type:func
+// src: BEHAVIOUR is hurt: plays the motion, loses a part when it was hit hard, tells the others, and goes on after a while
+Enemy44_StepHurt = 0x0070D2D0; // type:func
+// src: BEHAVIOUR chooses the next step by where its target is; without one it goes back or looks for another
+Enemy44_ChooseStep = 0x0070DA60; // type:func
+// src: BEHAVIOUR dies: falls, sets its flag, and lies there
+Enemy44_StepDie = 0x0070D670; // type:func
+// src: BEHAVIOUR runs one frame: a hit it takes, the action, its movement, the event flags that go with the room, and what the others are told
+Enemy32_Update = 0x005D4540; // type:func
+// src: BEHAVIOUR while a weapon of hold style 9 is fired: stops when it is empty or the button is let go, and sets an event flag when enemies of two types were close for long enough
+Char_StepHoldFire = 0x00556050; // type:func
+// src: BEHAVIOUR turns away from a wall, or from the lower end of the one it is on, along it
+Scissortail_SteerOffSurface = 0x0062FA30; // type:func
+// src: BEHAVIOUR turns away from a wall, or from an end of the one it is on
+Licker_SteerOffSurface = 0x005FE090; // type:func
+// src: BEHAVIOUR gives it its shapes back and has it choose: going away when it lost much health, an attack to the side its target is on, or the next move of its pattern
+Caterpillar_ChooseNextF2 = 0x0069E9E0; // type:func
+// src: BEHAVIOUR starts an attack or a leap when its target is on the other side of the water's edge from it
+GammaHunter_TryStepByWater = 0x00583150; // type:func
+// src: BEHAVIOUR once in a while: takes a set to the next point of its room, or to the next room of the route when there is none left
+EnemySet_WalkFixedRoute = 0x006F23F0; // type:func
+// src: BEHAVIOUR turns to the door, walks up to it, and goes on to the step that opens it, or gives up
+Enemy45_StepWalkUpToDoor = 0x005E6D50; // type:func
+// src: BEHAVIOUR comes into the room through its door, or at the place the room has for it
+Enemy45_ComeThroughDoor = 0x005E8310; // type:func
+// src: BEHAVIOUR the nearest enemy within `range` that the character sees, near enough in height and to the front, and keeps its set; NULL when there is none
+Char_PickEnemyInReach = 0x00632420; // type:func
+// src: BEHAVIOUR waits with a second motion that comes and goes over the first, with a sound now and then, and grabs a target that comes near on its left
+Enemy35_StepIdle = 0x005798A0; // type:func
+func_005C6DD0 = 0x005C6DD0; // type:func
+// src: BEHAVIOUR until a flag is set, walks the actor along six fixed points, to the nearest one when its way is blocked
+Npc_WalkFixedRoute = 0x006F8DF0; // type:func
+// src: BEHAVIOUR updates the second kind once a frame: its target and how far it is, a hit, its action, then how it moves and turns its head
+Enemy41_UpdateB = 0x00703AB0; // type:func
+// src: BEHAVIOUR walks to its target, along the nav points while something is between them, and attacks in reach
+Enemy41_StepStalk = 0x006FF7F0; // type:func
+// src: BEHAVIOUR enemy41_StepStalk for the second kind, which only counts the frames far from its target
+Enemy41_StepStalkB = 0x007056D0; // type:func
+// src: BEHAVIOUR goes to the saved point and turns to the heading it is to have there, on the way when that is near; then goes on with step 3
+Enemy41_StepGoToSpot = 0x00700430; // type:func
+// src: BEHAVIOUR enemy41_StepGoToSpot at a door: it goes on with step 6
+Enemy41_StepGoToDoorSpot = 0x00700D00; // type:func
+// src: BEHAVIOUR enemy41_StepGoToSpot for the second kind
+Enemy41_StepGoToSpotB = 0x007062D0; // type:func
+// src: BEHAVIOUR enemy41_StepGoToDoorSpot for the second kind
+Enemy41_StepGoToDoorSpotB = 0x00706EC0; // type:func
+// src: BEHAVIOUR opens the door it stands at and goes through it, or on in this room when the door leads nowhere; it waits while someone else uses the door
+Enemy41_StepOpenDoorB = 0x00706A10; // type:func
+// src: BEHAVIOUR comes in through the door that its set names, and waits when that one is in use; a number from 16 on is a zone it appears at
+Enemy41_StepComeThroughDoorB = 0x00707A70; // type:func
+// src: BEHAVIOUR works out how its front and its rear are to lean from the floor `ahead` of it and `behind` it; `back` when it goes backwards
+Enemy41_TiltToFloor = 0x00702C10; // type:func
+// src: BEHAVIOUR runs the motions of its two arms, and swings one at the nearest player within 300 units at that side, then not again for 240 frames
+Enemy44_SwingSideArms = 0x0070EC30; // type:func
+// src: BEHAVIOUR takes the hit that waits: one part only makes it glow, another hurts it, and the rest hurts what holds a player
+Enemy44_TakeHit = 0x0070E070; // type:func
+// src: BEHAVIOUR turns to the nearest player it can go for and starts the step that fits how far it has to turn
+Enemy44_AnswerNearestPlayer = 0x0070EFD0; // type:func
+// src: BEHAVIOUR watches a player, wakes the three actors that wait for it, then sends its six parts one by one
+Enemy44_StepSendParts = 0x0070CD70; // type:func
+// src: BEHAVIOUR runs the motions of its body and its mouth; while it stands or walks the next motion follows by itself
+Enemy44_AdvanceMotions = 0x0070E890; // type:func
+// src: BEHAVIOUR runs a step of an action in which nothing touches its body
+Enemy44_RunUntouchableAction = 0x0070C740; // type:func
+// src: BEHAVIOUR plays the motion with which it appears, then begins to watch
+Enemy44_StepAppear = 0x0070C7D0; // type:func
+// src: BEHAVIOUR has it change to the glow it is to have, in as many frames as that is far
+Enemy44_StartGlowChange = 0x0070F800; // type:func
+// src: BEHAVIOUR changes its glow a step, tells the others when it has gone, and sizes and lights its body by it; dead, it goes dark
+Enemy44_UpdateGlow = 0x0070F340; // type:func
+// src: BEHAVIOUR how fast something has to go up (`out`) to rise `height` units, in whole frames, which it returns
+Enemy44_AimThrow = 0x0070AC80; // type:func
+// src: BEHAVIOUR a part that is thrown at a target: it flies there, turned the way it goes, splashes on the floor and fades out
+Enemy44_StepThrownPart = 0x0070A2C0; // type:func
+// src: BEHAVIOUR goes after his target, along the nav points while something is between them, and attacks in reach
+Thanatos_StepGoAfterTarget = 0x006D16C0; // type:func
+// src: BEHAVIOUR runs after his target, or whoever comes near; he stops, or leaps, when his target is as far as his random number asks
+Thanatos_StepRunAfterTarget = 0x006D1C90; // type:func
+// src: BEHAVIOUR runs after his target for 240 frames, or until he is close to it
+Thanatos_StepRunAfterTargetB = 0x006DC9D0; // type:func
+// src: BEHAVIOUR flies about its target, or where it lost it, away from walls and between two heights, leaning as it turns
+Crow_StepFlyAtTarget = 0x006F3B10; // type:func
+// src: BEHAVIOUR flies from nav point to nav point in the same way until it finds a target
+Crow_StepFlyRoute = 0x006F45C0; // type:func
+// src: BEHAVIOUR flies to a spot of the room, along the nav points while something is in between, and turns wider and wider at each
+Enemy48_StepFlyToSpot = 0x006F1020; // type:func
+// src: BEHAVIOUR flies from nav point to nav point, and turns wider and wider at each
+Enemy48_StepFlyRoute = 0x006F1500; // type:func
+// src: BEHAVIOUR a lock with three digits: asks, lets the player set them, and sets a flag when they are those of the counter
+Job_RunThreeDigitLock = 0x006E65C0; // type:func
+// src: BEHAVIOUR a lock with four signs, digits or letters: one of 16 codes, by chance, is right
+Job_RunLetterLock = 0x006DF8C0; // type:func
+// src: BEHAVIOUR a lock with four letters, or four digits: one of 16 codes, by chance, is right
+Job_RunSignLock = 0x00711470; // type:func
+// src: BEHAVIOUR lets the player move plates to the one free place, along the ways that a table allows, until each is in its own
+Job_RunPlatePuzzle = 0x007120E0; // type:func
+// src: BEHAVIOUR moves or turns a model of the room by its keys each time its job is switched on, with a sound
+ModelTask_MoveWhenSwitched = 0x006FD9D0; // type:func
+// src: BEHAVIOUR picks one of four patterns, by the difficulty, and sets the flags of its lamps for step `k`; alone, also the variants of the rooms it changes
+Job_SetLampPattern = 0x006FC580; // type:func
+// src: BEHAVIOUR makes the tasks of nine models, shows the lamps whose flags are set, and breaks those that are on when its flag comes
+Job_RunSwitchedLamps = 0x006FBAE0; // type:func
+// src: BEHAVIOUR asks once event flag 35 and one of two more are set; before that it only says that nothing happens
+Job_AskWhenTwoFlagsAreUp = 0x006E3B50; // type:func
+// src: BEHAVIOUR asks once event flag 35 is set; before that it shows line 37
+Job_AskWhenFlag35IsUp = 0x006E46F0; // type:func
+// src: BEHAVIOUR asks once event flag 35 is set; before that it shows line 27
+Job_AskWhenFlag35IsUpB = 0x006E0C20; // type:func
+// src: BEHAVIOUR asks once event flag 35 is set; before that it shows line 12
+Job_AskWhenFlag35IsUpC = 0x006E0340; // type:func
+// src: BEHAVIOUR asks, then waits a second and sets its flag, or only says no while flag 4 of the player is not set
+Job_AskThenTryToOpen = 0x006DF220; // type:func
+// src: BEHAVIOUR asks, and for yes sets its flag with a sound
+Job_AskThenSetFlagWithSound = 0x0055A110; // type:func
+// src: BEHAVIOUR asks whether to use the first of four items that the character has and that was not used yet, uses it up and sets its flag
+Job_OfferOneOfFourItems = 0x006FB410; // type:func
+// src: BEHAVIOUR asks whether to use an item that our character left at a spot, uses it up and sets a flag
+Job_OfferItemLeftAtSpot = 0x007111F0; // type:func
+// src: BEHAVIOUR whether step `step` of what the players are guided through is done: an item, a partner, a flag or the zombies
+Job_CheckGuideStep = 0x00715040; // type:func
+// src: BEHAVIOUR watches the health of a door: makes a sound and an effect at each blow, sets a flag at half of it and another when it breaks
+Job_WatchDoorDamage = 0x006E4B50; // type:func
+// src: BEHAVIOUR sets the flag of player 1 or 2 when he is below 30 units in one of three rooms, and ends when both are set
+Job_FlagPlayersLowInRooms = 0x006E7AA0; // type:func
+// src: BEHAVIOUR counts the enemy sets of the kinds that count: `all` of them and those that are `gone`
+EnemySets_CountListed = 0x00713FD0; // type:func
+// src: BEHAVIOUR works out how many frames of the half hour are left and keeps them; the last three minutes set a flag
+Job_CountTimeLeft = 0x00714650; // type:func
+// src: BEHAVIOUR turns on zones of this room, one of each eight by chance, by the difficulty
+Job_EnableZonesOfRoom = 0x007119D0; // type:func
+// src: BEHAVIOUR starts the sounds that go with the room, then ends
+Task_StartRoomSounds = 0x0070B170; // type:func
+// src: BEHAVIOUR goes through the list that its argument names, and does nothing with it
+Job_WalkThroughList = 0x00714410; // type:func
+// src: BEHAVIOUR has the player climb at a zone that no one else has claimed: he goes to the spot, climbs, and the zone's flag is set
+Job_RunClimb = 0x0058E240; // type:func
+// src: BEHAVIOUR shows lines one after another, with a sound for each, and waits for the button after every one; then it sets its flag
+Job_RunPressAlong = 0x00714800; // type:func
+// src: BEHAVIOUR shows how many are left of what an enemy set counts and asks whether to count one off
+Job_AskToResetSetCounter = 0x0058FA30; // type:func
+// src: BEHAVIOUR shows the zone's line when a player comes in: one of two by a flag, the character's own, or the next one each time
+Zone_ShowMessageOnEntryF2 = 0x0059A800; // type:func
+// src: BEHAVIOUR
+get_yaw_between_points = 0x00343140; // submain's name of the same function
+// src: BEHAVIOUR makes one of two sounds each time one of four sizes of an effect passes an edge, on its way up or down
+Task_SoundWhenSizePasses = 0x005AB730; // type:func
+// src: BEHAVIOUR what a character who holds an object does next: joins the one who pushes it already, begins to push, or lets go
+Char_CheckPushWhileHolding = 0x00603ED0; // type:func
+// src: BEHAVIOUR what a character who pushes does next: when two push, the one with the lower number leads; it lets go when the stick is let go, the object is stuck or the other one stops
+Char_CheckPushWhilePushing = 0x00604250; // type:func
+// src: BEHAVIOUR takes a hit: who did it, from which side, its effect, sound and damage
+GiantSpider_TakeHit = 0x006AF830; // type:func
+// src: BEHAVIOUR enemy18_StepJump to one of four sides, that turns on the way for a while, then lands and goes on with its target
+Enemy18_StepJumpToSide = 0x00655070; // type:func
+// src: TWIN f1 Dog_BiteHeldTarget
+Dog_BiteHeldTarget = 0x005DC570; // type:func
+// src: BEHAVIOUR appears at one of its spots, fading in only the first time, and fades out again, to appear elsewhere; when our player was the one who touched it, it goes to its last place instead
+Enemy32_StepAppearAtSpot = 0x005D8620; // type:func
+// src: TWIN f1 Job_SpawnEffectOnRoomPlayers
+Job_SpawnEffectOnRoomPlayers = 0x007144D0; // type:func
+// src: BEHAVIOUR applies message 47: the step in which an enemy holds its target, and whom
+Enemy_ApplyHoldStepMsg47 = 0x006ED460; // type:func
+// src: BEHAVIOUR writes message 6: an enemy's place, step, how it is tilted, and its interest in the players and the partners
+Enemy_WritePlaceTiltMsg6 = 0x006E9AD0; // type:func
+// src: BEHAVIOUR writes message 7: Enemy_WritePlaceTiltMsg6 without the interest in the partners
+Enemy_WritePlaceTiltMsg7 = 0x006E9EE0; // type:func
+// src: BEHAVIOUR applies message 2: an enemy's place, health and step after a hit, and who hit it, how
+Enemy_ApplyHitPlaceMsg2 = 0x006E92D0; // type:func
+// src: BEHAVIOUR applies message 3: Enemy_ApplyHitPlaceMsg2 with one value more
+Enemy_ApplyHitPlaceMsg3 = 0x006E97A0; // type:func
+// src: BEHAVIOUR applies message 45: an enemy's health and step after a hit, and who hit it, how
+Enemy_ApplyHitStepMsg45 = 0x006ECF10; // type:func
+// src: TWIN f1 Talk_StartSpeech
+Talk_StartSpeech = 0x00692E90; // type:func
+// src: TWIN f1 Talk_UpdateChar
+Talk_UpdateChar = 0x006937A0; // type:func
+// src: BEHAVIOUR chooses a line of the kinds that were found, the first kind first, and marks it as said
+Talk_ChooseSpeechF2 = 0x00693D40; // type:func
+// src: TWIN f1 GamePhase_ScenarioIntro
+GamePhase_ScenarioIntro = 0x005D3D80; // type:func
+// src: BEHAVIOUR step 0: turned the way a licker stands; free again, it staggers and stands, or falls when its health is gone
+Char_HeldByLicker = 0x00617530; // type:func
+// src: BEHAVIOUR step 2: turned to the enemy, who is told once the character is in place, and what its last movement was
+Char_HeldFacingEnemy = 0x00618BA0; // type:func
+// src: BEHAVIOUR step 6: held where it stands, bitten at each end of its motion
+Char_HeldWhereItStands = 0x0061A2F0; // type:func
+// src: BEHAVIOUR step 7: eased round to face the enemy, bitten, then pushes it away
+Char_HeldFaceToFace = 0x00619C50; // type:func
+// src: BEHAVIOUR step 14: held in the water; after four bites it is dead
+Char_HeldInWater = 0x0061B760; // type:func
+// src: BEHAVIOUR step 15: kept at a bone of the enemy, and thrown back at the end
+Char_HeldAtBoneThenThrown = 0x0061BC80; // type:func
+// src: BEHAVIOUR step 17: eased to a spot before the enemy or behind it, and turned as that one stands
+Char_HeldAtSpotOfEnemy = 0x0061F8B0; // type:func
+// src: BEHAVIOUR step 18: held as the enemy stands, then dropped into the water
+Char_HeldThenDroppedInWater = 0x0061C440; // type:func
+// src: TWIN f1 Actor_StepFall
+Actor_StepFall = 0x0059EB90; // type:func
+// src: BEHAVIOUR action 4, step 4: turns to whoever hit it, staggers and dies; a blow from behind only knocks it down
+Char_DieFromBlowAhead = 0x005A11B0; // type:func
+// src: BEHAVIOUR goes down with no health left and lies there
+Char_StepCollapse = 0x005A23B0; // type:func
+// src: BEHAVIOUR while it strikes: a press at the right time goes on with the next blow, one too early or too late spoils it
+Char_CheckNextBlow = 0x00556BE0; // type:func
+// src: BEHAVIOUR runs the check that goes with the step of action 2
+Char_CheckAimStep = 0x00554C20; // type:func
+// src: BEHAVIOUR steps 0x2C and 0x68: comes in through a door
+Char_StepWalkInFromDoor = 0x00646710; // type:func
+// src: BEHAVIOUR steps 0x13 and 0x47: walks to its spot at an object and climbs over the low or the high one
+Char_StepClimbOnto = 0x0060B880; // type:func
+// src: BEHAVIOUR steps 0x14, 0x3B and 0x41: walks to its spot and climbs down, one motion for each
+Char_StepClimbDown = 0x0060BE10; // type:func
+// src: BEHAVIOUR step 0x36: walks to the object it is to climb, waits until it may when others play along, and climbs onto it; by a height of 100 or 200 units
+Char_StepClimbOntoRoomModel = 0x006487D0; // type:func
+// src: BEHAVIOUR step 0xB2: pushes an object, faster when someone helps; whoever comes second keeps in step with the first
+Char_StepPushRoomModel = 0x0060ABC0; // type:func
+// src: BEHAVIOUR step 0x60: lies down when it does not yet, waits, and gets up to the side its head is at
+Char_StepLieThenGetUp = 0x0060C370; // type:func
+// src: BEHAVIOUR turns the two about the place between them, faster for a player with status flag 0x800000, and puts both where they belong
+Char_TurnWithPartner = 0x0060F300; // type:func
+// src: BEHAVIOUR steps 0xA3 to 0xAC: is held at the shoulder by its partner, with some health back when it lay on the floor, and comes off when the partner lets go
+Char_StepLeanOnPartner = 0x006098B0; // type:func
+// src: BEHAVIOUR strikes up to three times, each blow from its own frame on, high, ahead or low as it aims; a blow that hits a wall ends the row
+Char_StepRowOfBlows = 0x00650B80; // type:func
+// src: BEHAVIOUR fires or throws once, then puts the weapon in place again; with empty hands it stands
+Char_StepSingleShot = 0x006502D0; // type:func
+// src: BEHAVIOUR step 0x32: walks with the weapon drawn, follows the target with it, and fires, again and again with a weapon that can
+Char_StepAimWhileWalking = 0x00651A50; // type:func
+// src: BEHAVIOUR
+gAlphaHunterMidRangePicks = 0x00249B50; // File 1's name of the same data
+// src: BEHAVIOUR step 0x32, walking with the weapon drawn: what the character does next, by its buttons and what is near
+Char_CheckWalkWithWeapon = 0x00556720; // type:func
+// src: BEHAVIOUR chooses its attack on a target within reach, by how near that one is, on which side, and how much health it has left
+Enemy32_ChooseAttack = 0x005D8FC0; // type:func
+// src: BEHAVIOUR chooses what it does next: goes on with an attack, steps to an edge, attacks, or a step by where it is; without a target it idles
+Enemy32_ChooseNextAction = 0x005D8CF0; // type:func
+// src: BEHAVIOUR steps sideways along the edge until it is level with its target
+Enemy32_StepAlongEdge = 0x005D6840; // type:func
+// src: BEHAVIOUR takes a hit: twice the damage at the open moments of its attacks, a third of it where it is hard
+Enemy32_TakeHit = 0x005D99E0; // type:func
+// src: BEHAVIOUR walks to its perch and turns there until a target comes near
+Enemy32_StepWalkToPerch = 0x005D5920; // type:func
+// src: BEHAVIOUR sets it up: its health and motions, where it stands and its first action, by the room and the event flags
+Enemy32_Init = 0x005D4860; // type:func
+// src: BEHAVIOUR holds its target and bites it until it is pushed off or the target is dead
+Enemy12_StepHoldAndBite = 0x00569EB0; // type:func
+// src: BEHAVIOUR runs at its target; when it has run past it, it turns to it and runs on
+Dog_StepRunToTarget = 0x005DB5B0; // type:func
+// src: BEHAVIOUR where the lines between the opposite corners of a zone cross, at the zone's height
+Zone_GetCentre = 0x005440F0; // type:func
+// src: BEHAVIOUR starts a room's script: threads 0 and 4 begin at its routines 0 and 4, the offsets in its head become addresses, and its tables are loaded
+Script_StartRoomScript = 0x0066B720; // type:func
+// src: TWIN f1 Scr_GiveCindyExtraItems
+Scr_GiveCindyExtraItems = 0x00673FC0; // type:func
+// src: BEHAVIOUR which demo stream of the scenario belongs to a message key (its first five letters): its place in the list, or -1
+Msg_FindDemoStreamIndex = 0x006B4BC0; // type:func
+// src: BEHAVIOUR runs a frame of the suspend question (menu screen 5): on yes, saves the suspended game and closes the menu, on no, only closes it
+SuspendScreen_Run = 0x006CA2D0; // type:func
+// src: BEHAVIOUR turns the scissortail onto the wall it walks into, by an eighth to one side first when it meets it at a slant
+Scissortail_TurnOntoWallAhead = 0x0062EDA0; // type:func
+// src: BEHAVIOUR fades the first effect of each of eleven kinds in or out over half a second, or at once, and frees itself
+Task_FadeKindEffects = 0x006F7A10; // type:func
+// src: BEHAVIOUR Attack_CalcEnemyDamage for a target that is no enemy: the percentage depends on the weapon and the distance alone
+Attack_CalcPlainDamage = 0x0057D080; // type:func
+// src: BEHAVIOUR lets the 32 sparks of the virus picture drift for a frame, inside its box
+Menu_MoveVirusSparks = 0x006BA450; // type:func
+// src: TWIN f1 Hit_SweepLine
+Hit_SweepLine = 0x0054A040; // type:func
+// src: TWIN f1 Hit_SweepBall
+Hit_SweepBall = 0x0054A860; // type:func
+// src: TWIN f1 Hit_SweepAngle
+Hit_SweepAngle = 0x0054ADF0; // type:func
+// src: BEHAVIOUR adds an attack's damage to what a target takes this frame, by what the two are to each other, and returns the bonus rolled for the weapon
+Hit_AddDamage = 0x0054C600; // type:func
+// src: TWIN f1 Contact_SweepSegment
+Contact_SweepSegment = 0x005AC8E0; // type:func
+// src: BEHAVIOUR draws the open file's text page: the title, the page counter, the text with its colour tags, and the arrows
+FileReader_DrawTextPageF2 = 0x006C5F60; // type:func
+// src: BEHAVIOUR does what another player's message about the room says: flags, claims, doors, enemy sets, items
+Net_RecvRoomMessage = 0x0065CCD0; // type:func
+// src: BEHAVIOUR draws a player's items in a column of the item screen, under that player's name
+ItemScreen_DrawPlayerItems = 0x006C3FF0; // type:func
+// src: BEHAVIOUR runs the caterpillar for a frame: its target, a hit, its action, how it moves, bleeds, turns its head and tilts to the floor, and tells the others when its step changed
+Caterpillar_UpdateF2 = 0x006985B0; // type:func
+// src: BEHAVIOUR lets the part of its body that was hit give way to the blow, then come back over some frames
+Caterpillar_TurnHitPart = 0x0069FB20; // type:func
+// src: BEHAVIOUR goes after its target, round what is in the way
+Caterpillar_CrawlAfterTarget = 0x00699BD0; // type:func
+// src: BEHAVIOUR runs to a spot by the nav nodes
+Caterpillar_RunToSpot = 0x0069B530; // type:func
+// src: BEHAVIOUR turns round on the spot, to one side in step 7 and to the other in step 8
+Caterpillar_TurnRound = 0x0069CDF0; // type:func
+// src: BEHAVIOUR dives into the floor where it stands, then comes up ahead, turning towards its goal on the way
+Caterpillar_DiveAndComeUp = 0x0069B1C0; // type:func
+// src: BEHAVIOUR hides until its set is let out and its wait is over, then comes out into the room
+Caterpillar_WaitThenComeOut = 0x00699010; // type:func
+// src: BEHAVIOUR rises before its target and throws itself at it
+Caterpillar_RiseAndLunge = 0x0069D0D0; // type:func
+// src: BEHAVIOUR sets it up: its motions, health and first action, by its set and the scenario
+Enemy18_Init = 0x006544C0; // type:func
+// src: BEHAVIOUR runs it for a frame: its target, a hit, its action, how it moves and lies on the floor, and what it tells the others
+Enemy18_Update = 0x006541C0; // type:func
+// src: BEHAVIOUR the second kind takes a hit: the effect and sound, the damage, and the hurt step or death that follows
+Enemy18_TakeHitSecondKind = 0x00659990; // type:func
+// src: BEHAVIOUR jumps toward the nearest item, to one of four sides, and picks it as its goal when it lands
+Enemy18_StepJumpToNearItem = 0x006555E0; // type:func
+// src: BEHAVIOUR falls out of its place or flies across the room, one after another, by the step of its action
+Enemy18_StepFallOutInTurn = 0x00653900; // type:func
+// src: BEHAVIOUR waits out of the room, then jumps in again at one of its spots
+Enemy18_StepComeBackIn = 0x00658700; // type:func
+// src: BEHAVIOUR loads the room of the suspended game, puts back what was saved of it, fades in and goes on to phase 2
+GamePhase_ResumeSuspendedGame = 0x005CEB70; // type:func
+// src: BEHAVIOUR
+restore_saved_world = 0x003529A0; // type:func
+// src: BEHAVIOUR
+SuspendedGame_Restore = 0x00352E50; // type:func
+// src: BEHAVIOUR
+capture_game_state = 0x00351F10; // type:func
+// src: BEHAVIOUR
+func_001C1EC0 = 0x001C1EC0; // type:func
+// src: BEHAVIOUR
+func_001C1EF0 = 0x001C1EF0; // type:func
+// src: BEHAVIOUR
+D_006D98A8 = 0x0071B8A8; // File 1's name of the same data
+// src: BEHAVIOUR
+D_0023AAA0 = 0x00249AA0; // File 1's name of the same data
+// src: BEHAVIOUR
+D_00249AAC = 0x00249AAC;
+// src: BEHAVIOUR
+D_00249AB0 = 0x00249AB0;
+// src: TWIN f1 Contact_SweepCone
+Contact_SweepCone = 0x005AD9E0; // type:func
+// src: BEHAVIOUR (submain) File 2: adds the finished game's time, tallies, bests and finds to the system save's results block
+Results_AddToSystemSave = 0x0034F0B0; // type:func guess
+// src: BEHAVIOUR which motion the carrier of Char_ShoulderPartner starts, by whether the partner is down
+gShoulderCarrierFirst = 0x00249C60;
+// src: BEHAVIOUR which motion the partner of Char_ShoulderPartner starts, by whether it is down
+gShoulderPartnerFirst = 0x00249C64;
+// src: BEHAVIOUR sounds of GammaHunter_PlayMotionEvents: on the ground, in water
+gGammaHunterStepSounds = 0x00249B68;
+// src: BEHAVIOUR sounds of GammaHunter_PlayMotionEvents in motion 0x97: on the ground, in water
+gGammaHunterStepSoundsB = 0x00249B70;
+// src: BEHAVIOUR sounds of GammaHunter_PlayMotionEvents in motion 0x9F: on the ground, in water
+gGammaHunterStepSoundsC = 0x00249B78;
+// src: BEHAVIOUR sounds of GammaHunter_PlayMotionEvents in motions 0x131 to 0x164: on the ground, in water
+gGammaHunterFallSounds = 0x00249B80;
+// src: BEHAVIOUR sounds of GammaHunter_PlayMotionEvents in motion 0x9E: on the ground, in water
+gGammaHunterCrySounds = 0x00249B88;
+// src: BEHAVIOUR Map_DrawScreen: the picture of each kind of position record
+gRecordIcons = 0x0024A238;
+// src: BEHAVIOUR ItemMenu_RunBox sets it after combine_selected_items
+gItemsCombined = 0x00491340;
+// src: BEHAVIOUR the numbers of the walls that pushed this time
+gPushingWalls = 0x0024B120;
+// src: BEHAVIOUR the point of the room that a head looks at in mode 2 (Char_UpdateHeadLook), 170 above it
+gRoomLookPoint = 0x0047CE68;
+// src: BEHAVIOUR ItemMenu_Run: how many rows each character's bag has
+gBagSizes = 0x0024A230;
+D_4747C1 = 0x00479721; // File 1 name of the same data
+D_00389694 = 0x0038AE14; // File 1 name of the same data
+// src: BEHAVIOUR
+Ground_IntersectLines = 0x00344340; // type:func
+// src: BEHAVIOUR
+SuspendedGame_Clear = 0x00351EF0; // type:func
+// src: BEHAVIOUR
+Angle_SinEighthTurns = 0x00343080;
+// src: BEHAVIOUR
+Camera_GetScrollUV = 0x0034A330;
+// src: BEHAVIOUR
+Char_PlaceHandItem = 0x00636CB0;
+// src: BEHAVIOUR
+Char_PoseSkeletonWithFootIk = 0x005A6240;
+D_00239D9C = 0x00249130;
+D_0023BCCC = 0x0024AFF8;
+D_0023BCDC = 0x0024B00C;
+D_0023BCE0 = 0x0024B010;
+D_0023BCE4 = 0x0024B014;
+D_0023BCE8 = 0x0024B018;
+D_0023BCEC = 0x0024B01C;
+D_0023BCF0 = 0x0024B020;
+D_0023BCF4 = 0x0024B024;
+D_0024B004 = 0x0024B004;
+D_003065E8 = 0x00313808;
+D_00320A42 = 0x0032E182;
+D_00320A44 = 0x0032E184;
+D_003559A0 = 0x00356B00;
+D_00358310 = 0x00359510;
+D_00358B90 = 0x00359D00;
+D_00358B9C = 0x00359D0C;
+D_00358BA8 = 0x00359D18;
+D_00358BB8 = 0x00359D28;
+D_00358D80 = 0x00359EF0;
+D_00358D84 = 0x00359EF4;
+D_00358D88 = 0x00359EF8;
+D_00358D8C = 0x00359EFC;
+D_00358E80 = 0x00359FF0;
+D_00358EA0 = 0x0035A010;
+D_00358EA4 = 0x0035A014;
+D_00358EA8 = 0x0035A018;
+D_00358EAC = 0x0035A01C;
+D_00358EE8 = 0x0035A060;
+D_00359350 = 0x0035A4F0;
+D_00359AC0 = 0x0035B610;
+D_00359AF0 = 0x0035B640;
+D_00359AF4 = 0x0035B644;
+D_0035BA70 = 0x0035F740;
+D_0035BA80 = 0x0035F750;
+D_0035BAC0 = 0x0035F788;
+D_0035BAD0 = 0x0035F798;
+D_0035BAE0 = 0x0035F7A8;
+D_0035BAF0 = 0x0035F7B8;
+D_0035BAF8 = 0x0035F7C0;
+D_0035BB08 = 0x0035F7D0;
+D_0035BB18 = 0x0035F7E0;
+D_0035BB28 = 0x0035F7F0;
+D_0035BB38 = 0x0035F800;
+D_0035BB48 = 0x0035F810;
+D_0035BC38 = 0x0035F920;
+D_0035BC48 = 0x0035F948;
+D_0035BC58 = 0x0035F958;
+D_0035C7D0 = 0x00541370;
+D_0035C810 = 0x005413B0;
+D_0035C840 = 0x005413E0;
+D_0035C880 = 0x00541420;
+D_0035C8C0 = 0x00541460;
+D_0035C8D0 = 0x00541470;
+D_0035C9D0 = 0x00541570;
+D_0035CB50 = 0x005416F0;
+D_0035CCD0 = 0x00541870;
+D_0035CE50 = 0x005419F0;
+D_0035CFD0 = 0x00541B70;
+D_0035D150 = 0x00541CF0;
+D_0035D160 = 0x00541D00;
+D_0035D170 = 0x00541D10;
+D_0035D2D0 = 0x00541E70;
+D_0035D2D4 = 0x00541E74;
+D_0035D2D8 = 0x00541E78;
+D_0035D2DC = 0x00541E7C;
+D_0035D2E0 = 0x00541E80;
+D_0035D2E4 = 0x00541E84;
+D_0035D2E8 = 0x00541E88;
+D_0035D2EC = 0x00541E8C;
+D_0035D2F0 = 0x00541E90;
+D_0035D310 = 0x00541EB0;
+D_0035D3F0 = 0x00541F10;
+D_0035D430 = 0x00541F50;
+D_0035D470 = 0x00541F90;
+D_00389698 = 0x0038AE18;
+D_003896A0 = 0x0038AE20;
+D_003896A4 = 0x0038AE24;
+D_003896A7 = 0x0038AE27;
+D_00389F58 = 0x0038B648;
+D_00389F70 = 0x0038B660;
+D_0038A774 = 0x0038BE64;
+D_003AEF74 = 0x003B31F4;
+D_00470910 = 0x00475060;
+D_0048AEA1 = 0x00490101;
+D_0048AEA2 = 0x00490102;
+D_0048AEA5 = 0x00490105;
+D_0048AF30 = 0x00490190;
+D_0048B9C0 = 0x00490C24;
+D_0048BDE2 = 0x00491146;
+D_0048BE02 = 0x00491166;
+D_0048BF9B = 0x004912DB;
+D_0048BF9C = 0x004912DC;
+D_0049010C = 0x0049010C;
+D_00491188 = 0x00491188;
+D_00491190 = 0x00491190;
+// src: BEHAVIOUR
+Effect_Draw = 0x00345AC0;
+// src: BEHAVIOUR
+Effect_DrawQueuedPicture = 0x003490B0;
+// src: BEHAVIOUR
+Geom_HeadingTo = 0x00349ED0;
+// src: BEHAVIOUR
+Geom_UseMovieTexture = 0x00344AF0;
+// src: BEHAVIOUR
+Lights_SetMode = 0x0068CD80;
+// src: BEHAVIOUR
+MapData_LoadSnapshot = 0x006BACD0;
+// src: BEHAVIOUR
+MapData_SaveSnapshot = 0x006BAC20;
+// src: BEHAVIOUR
+Model_DrawParts = 0x00346970;
+// src: BEHAVIOUR
+Movie_ClearSlots = 0x0034AD10;
+// src: BEHAVIOUR
+Movie_CreateTexture = 0x0034DAC0;
+// src: BEHAVIOUR
+Movie_Destroy = 0x0034D560;
+// src: BEHAVIOUR
+Movie_FreeGsMemory = 0x0034ACC0;
+// src: BEHAVIOUR
+Movie_GetState = 0x0034D9D0;
+// src: BEHAVIOUR
+Movie_IsRunning = 0x0034DA30;
+// src: BEHAVIOUR
+Movie_PlayDemo = 0x0034E3E0;
+// src: BEHAVIOUR
+Movie_PlayOpening = 0x0034D440;
+// src: BEHAVIOUR
+Movie_SetFullScreenVram = 0x0034AC40;
+// src: BEHAVIOUR
+Movie_StartOptionsLoop = 0x0034E220;
+// src: BEHAVIOUR
+Movie_StartSelectLoop = 0x0034DB10;
+// src: BEHAVIOUR
+Movie_StopAndSilence = 0x0034DA60;
+// src: BEHAVIOUR
+Movie_StopPlayback = 0x0034D520;
+// src: BEHAVIOUR
+NormalClipCheckF3 = 0x00343A50;
+// src: BEHAVIOUR
+Partner_SetProfile = 0x007E97D0;
+// src: BEHAVIOUR
+Players_CountInPlay = 0x003505D0;
+// src: BEHAVIOUR
+Points_RotateAboutCenter = 0x00348BC0;
+// src: BEHAVIOUR
+Polygon_IsPointInsideOrNear = 0x00343D20;
+// src: BEHAVIOUR
+Scene_DrawPlayersAndShadows = 0x00348710;
+// src: BEHAVIOUR
+Shadow_DrawQueued = 0x0034AD50;
+// src: BEHAVIOUR
+Shadow_DrawStripVolume = 0x0034B190;
+// src: BEHAVIOUR
+Shadow_LayBufferOverScreen = 0x0034BCD0;
+// src: BEHAVIOUR
+Stats_GetItemsFoundPercent = 0x00350CE0;
+// src: BEHAVIOUR
+Vec3_Add = 0x003434F0;
+// src: BEHAVIOUR
+Zone_IsNearCamera = 0x00596A60;
+// src: BEHAVIOUR
+alloc_movie_gs_memory = 0x0034C230;
+// src: BEHAVIOUR
+alloc_record_node = 0x0034EE40;
+// src: BEHAVIOUR
+apply_part_render_state = 0x00347CE0;
+// src: BEHAVIOUR
+attach_char_data_block = 0x0034A880;
+// src: BEHAVIOUR
+award_scenario_event = 0x0034F060;
+// src: BEHAVIOUR
+bezier_point_xz = 0x003448A0;
+// src: BEHAVIOUR
+build_movie_sprite_packet = 0x0034C5C0;
+// src: BEHAVIOUR
+build_movie_upload_packet = 0x0034C390;
+// src: BEHAVIOUR
+build_view_matrix = 0x00348AD0;
+// src: BEHAVIOUR
+build_zyx_rotation_matrix = 0x00343390;
+// src: BEHAVIOUR
+clear_record_log = 0x0034EDC0;
+// src: BEHAVIOUR
+clear_shadow_queue = 0x0034AC30;
+// src: BEHAVIOUR
+compute_shadow_normals = 0x0034A8B0;
+// src: BEHAVIOUR
+create_movie_player = 0x0034CD90;
+// src: BEHAVIOUR
+draw_character_and_held_item = 0x00348590;
+// src: BEHAVIOUR
+draw_drop_shadow = 0x0034AFD0;
+// src: BEHAVIOUR
+draw_enemy_shadow = 0x003484F0;
+// src: BEHAVIOUR
+draw_message_screen = 0x00344C10;
+// src: BEHAVIOUR
+draw_movie_frame = 0x0034CB60;
+// src: BEHAVIOUR
+draw_object_model = 0x00347A60;
+// src: BEHAVIOUR
+draw_object_model_cb = 0x00347A50;
+// src: BEHAVIOUR
+draw_object_shadow = 0x003483A0;
+// src: BEHAVIOUR
+draw_own_model_object = 0x00347940;
+// src: BEHAVIOUR
+draw_picture_with_texture = 0x00348DE0;
+// src: BEHAVIOUR
+draw_room_parts = 0x00345390;
+// src: BEHAVIOUR
+draw_sorted_part = 0x00347510;
+// src: BEHAVIOUR
+draw_sorted_skinned_part = 0x00347720;
+// src: BEHAVIOUR
+drop_low_level_records = 0x0034EFB0;
+// src: BEHAVIOUR
+f2_D_00353430 = 0x00353430;
+// src: BEHAVIOUR
+f2_D_00353470 = 0x00353470;
+// src: BEHAVIOUR
+f2_D_00353F60 = 0x00353F60;
+// src: BEHAVIOUR
+f2_D_00353FE0 = 0x00353FE0;
+// src: BEHAVIOUR
+f2_D_00354120 = 0x00354120;
+// src: BEHAVIOUR
+f2_D_00355A40 = 0x00355A40;
+// src: BEHAVIOUR
+f2_D_00357450 = 0x00357450;
+// src: BEHAVIOUR
+f2_D_00357470 = 0x00357470;
+// src: BEHAVIOUR
+f2_D_00358110 = 0x00358110;
+// src: BEHAVIOUR
+f2_D_00358210 = 0x00358210;
+// src: BEHAVIOUR
+f2_D_003584F0 = 0x003584F0;
+// src: BEHAVIOUR
+f2_D_00359AC0 = 0x00359AC0;
+// src: BEHAVIOUR
+f2_D_00359B60 = 0x00359B60;
+// src: BEHAVIOUR
+f2_D_00359CD0 = 0x00359CD0;
+// src: BEHAVIOUR
+f2_D_00359E08 = 0x00359E08;
+// src: BEHAVIOUR
+f2_D_00359E18 = 0x00359E18;
+// src: BEHAVIOUR
+f2_D_00359E28 = 0x00359E28;
+// src: BEHAVIOUR
+f2_D_00359E38 = 0x00359E38;
+// src: BEHAVIOUR
+f2_D_00359E48 = 0x00359E48;
+// src: BEHAVIOUR
+f2_D_00359E58 = 0x00359E58;
+// src: BEHAVIOUR
+f2_D_00359E68 = 0x00359E68;
+// src: BEHAVIOUR
+f2_D_00359E78 = 0x00359E78;
+// src: BEHAVIOUR
+f2_D_0035A520 = 0x0035A520;
+// src: BEHAVIOUR
+f2_D_0035A940 = 0x0035A940;
+// src: BEHAVIOUR
+f2_D_0035A980 = 0x0035A980;
+// src: BEHAVIOUR
+f2_D_0035AE90 = 0x0035AE90;
+// src: BEHAVIOUR
+f2_D_0035AEC0 = 0x0035AEC0;
+// src: BEHAVIOUR
+f2_D_0035B040 = 0x0035B040;
+// src: BEHAVIOUR
+f2_D_0035B5D0 = 0x0035B5D0;
+// src: BEHAVIOUR
+f2_D_0035B6A0 = 0x0035B6A0;
+// src: BEHAVIOUR
+f2_D_0035B6B0 = 0x0035B6B0;
+// src: BEHAVIOUR
+f2_D_0035B6C0 = 0x0035B6C0;
+// src: BEHAVIOUR
+f2_D_0035B6D0 = 0x0035B6D0;
+// src: BEHAVIOUR
+f2_D_0035B6E0 = 0x0035B6E0;
+// src: BEHAVIOUR
+f2_D_0035B700 = 0x0035B700;
+// src: BEHAVIOUR
+f2_D_0035B720 = 0x0035B720;
+// src: BEHAVIOUR
+f2_D_0035B740 = 0x0035B740;
+// src: BEHAVIOUR
+f2_D_0035B8B0 = 0x0035B8B0;
+// src: BEHAVIOUR
+f2_D_0035BD00 = 0x0035BD00;
+// src: BEHAVIOUR
+f2_D_0035C8C0 = 0x0035C8C0;
+// src: BEHAVIOUR
+f2_D_0035C8D0 = 0x0035C8D0;
+// src: BEHAVIOUR
+f2_D_0035C9D0 = 0x0035C9D0;
+// src: BEHAVIOUR
+f2_D_0035CB50 = 0x0035CB50;
+// src: BEHAVIOUR
+f2_D_0035CCD0 = 0x0035CCD0;
+// src: BEHAVIOUR
+f2_D_0035CE50 = 0x0035CE50;
+// src: BEHAVIOUR
+f2_D_0035CFD0 = 0x0035CFD0;
+// src: BEHAVIOUR
+f2_D_0035D150 = 0x0035D150;
+// src: BEHAVIOUR
+f2_D_0035D160 = 0x0035D160;
+// src: BEHAVIOUR
+f2_D_0035D170 = 0x0035D170;
+// src: BEHAVIOUR
+f2_D_0035D2D0 = 0x0035D2D0;
+// src: BEHAVIOUR
+f2_D_0035D2E0 = 0x0035D2E0;
+// src: BEHAVIOUR
+f2_D_0035D2F0 = 0x0035D2F0;
+// src: BEHAVIOUR
+f2_D_0035D310 = 0x0035D310;
+// src: BEHAVIOUR
+f2_D_0035D350 = 0x0035D350;
+// src: BEHAVIOUR
+f2_D_0035D370 = 0x0035D370;
+// src: BEHAVIOUR
+f2_D_0035D3D0 = 0x0035D3D0;
+// src: BEHAVIOUR
+f2_D_0035D3F0 = 0x0035D3F0;
+// src: BEHAVIOUR
+f2_D_0035D430 = 0x0035D430;
+// src: BEHAVIOUR
+f2_D_00444E45 = 0x00444E45;
+// src: BEHAVIOUR
+f2_D_00474E49 = 0x00474E49;
+// src: BEHAVIOUR
+f2_D_004A0002 = 0x004A0002;
+// src: BEHAVIOUR
+f2_D_004E0004 = 0x004E0004;
+// src: BEHAVIOUR
+f2_D_00510050 = 0x00510050;
+// src: BEHAVIOUR
+f2_D_00530052 = 0x00530052;
+// src: BEHAVIOUR
+find_nearest_point_on_line = 0x00344150;
+// src: BEHAVIOUR
+flush_dma_and_frames = 0x0034C200;
+func_0034B0C0 = 0x0034E4F0;
+func_00583D60 = 0x00588BF0;
+func_005A39E0 = 0x005A39E0;
+func_005C1240 = 0x005C5B30;
+// src: BEHAVIOUR
+gEnemyGroupsGone = 0x00490F24;
+// src: BEHAVIOUR
+gGamePlayFrames = 0x004912B8;
+// src: BEHAVIOUR
+gMovieFileName = 0x00541EF0;
+// src: BEHAVIOUR
+gNpcRecords = 0x00362C70;
+// src: BEHAVIOUR
+gOptionsVramBlock = 0x00313806;
+// src: BEHAVIOUR
+gOptionsVramKind = 0x003137F5;
+// src: BEHAVIOUR
+gRecordFreeStack = 0x00542B90;
+// src: BEHAVIOUR
+gSceneShadowAlpha = 0x003134DC;
+// src: BEHAVIOUR
+gScriptOptions = 0x00491248;
+// src: BEHAVIOUR
+gSessionCounters = 0x00491230;
+// src: BEHAVIOUR
+gShownMapLevels = 0x00491144;
+// src: BEHAVIOUR
+gWorldState = 0x0048FE70;
+// src: BEHAVIOUR
+get_char_data_base = 0x0034A610;
+// src: BEHAVIOUR
+get_env_map_offsets = 0x00347E80;
+// src: BEHAVIOUR
+get_matrix_yaw = 0x00344530;
+// src: BEHAVIOUR
+get_pitch_between_points = 0x00343190;
+// src: BEHAVIOUR
+get_single_resource_variant_or_minus_one = 0x007D63E0;
+// src: BEHAVIOUR
+get_slot_share_percents = 0x003504D0;
+// src: BEHAVIOUR
+get_triangle_area_x2 = 0x00343A10;
+// src: BEHAVIOUR
+get_turn_side = 0x003436C0;
+// src: BEHAVIOUR
+log_event_record = 0x0034EC00;
+// src: BEHAVIOUR
+open_shadow_packet = 0x0034BAB0;
+// src: BEHAVIOUR
+play_survivor_movie = 0x0034DFD0;
+// src: BEHAVIOUR
+point_movie_upload_at_frame = 0x0034C540;
+// src: BEHAVIOUR
+pull_point_into_positive_xz = 0x003441C0;
+// src: BEHAVIOUR
+put_item_in_hand = 0x0063AB30;
+// src: BEHAVIOUR
+rebuild_movie_packets = 0x0034C880;
+// src: BEHAVIOUR
+redraw_movie_frame = 0x0034CBE0;
+// src: BEHAVIOUR
+release_movie_gs_memory = 0x0034C320;
+// src: BEHAVIOUR
+release_record_node = 0x0034EEE0;
+// src: BEHAVIOUR
+reset_texture_matrix = 0x00348370;
+// src: BEHAVIOUR
+set_env_map_texture_matrix = 0x00348130;
+// src: BEHAVIOUR
+set_env_map_texture_matrix_at = 0x003480D0;
+// src: BEHAVIOUR
+set_model_render_defaults = 0x00347DC0;
+// src: BEHAVIOUR
+set_texture_matrix_translation = 0x00348320;
+// src: BEHAVIOUR
+setup_movie_player_memory = 0x0034CC60;
+// src: BEHAVIOUR
+sqrt_abs = 0x003449F0;
+// src: BEHAVIOUR
+sub_xz = 0x00343480;
+// src: BEHAVIOUR
+test_event_condition = 0x0034E8B0;
+// src: BEHAVIOUR
+test_point_in_triangle = 0x00343700;
+// src: BEHAVIOUR
+truncate_float = 0x003449B0;
+// src: BEHAVIOUR
+unlock_collection_entry = 0x00351B60;
+// src: BEHAVIOUR
+update_movie = 0x0034D600;
+// src: BEHAVIOUR
+upload_and_draw_movie_frame = 0x0034CA00;
+D_00718200 = 0x00718200;
+D_00718320 = 0x00718320;
+D_007183E8 = 0x007183E8;
+D_00718440 = 0x00718440;
+D_00718460 = 0x00718460;
+D_007184D8 = 0x007184D8;
+D_007186A0 = 0x007186A0;
+D_007186B0 = 0x007186B0;
+D_007186C0 = 0x007186C0;
+D_007186E0 = 0x007186E0;
+D_00718700 = 0x00718700;
+D_00718718 = 0x00718718;
+D_00718728 = 0x00718728;
+D_00718738 = 0x00718738;
+D_0071881C = 0x0071881C;
+D_00718820 = 0x00718820;
+D_00718824 = 0x00718824;
+D_00718828 = 0x00718828;
+D_0071882C = 0x0071882C;
+D_00718860 = 0x00718860;
+D_00718880 = 0x00718880;
+D_007188C0 = 0x007188C0;
+D_007188F0 = 0x007188F0;
+D_00718ED0 = 0x00718ED0;
+D_00718EE0 = 0x00718EE0;
+D_00718F50 = 0x00718F50;
+D_00718F70 = 0x00718F70;
+D_00718FD0 = 0x00718FD0;
+D_00718FF0 = 0x00718FF0;
+D_00719020 = 0x00719020;
+D_00719060 = 0x00719060;
+D_007190A0 = 0x007190A0;
+D_007190C0 = 0x007190C0;
+D_00719100 = 0x00719100;
+D_00719130 = 0x00719130;
+D_007198D0 = 0x007198D0;
+D_007198F0 = 0x007198F0;
+D_00719910 = 0x00719910;
+D_00719920 = 0x00719920;
+D_00719930 = 0x00719930;
+D_00719D20 = 0x00719D20;
+D_00719F10 = 0x00719F10;
+D_00719F20 = 0x00719F20;
+D_00719FB0 = 0x00719FB0;
+D_0071A0A0 = 0x0071A0A0;
+D_0071A0A4 = 0x0071A0A4;
+D_0071A0B6 = 0x0071A0B6;
+D_0071A0BC = 0x0071A0BC;
+D_0071A0C2 = 0x0071A0C2;
+D_0071A0D4 = 0x0071A0D4;
+D_0071A110 = 0x0071A110;
+D_0071A128 = 0x0071A128;
+D_0071A140 = 0x0071A140;
+D_0071A146 = 0x0071A146;
+D_0071A148 = 0x0071A148;
+D_0071A160 = 0x0071A160;
+D_0071A190 = 0x0071A190;
+D_0071A1C8 = 0x0071A1C8;
+D_0071A200 = 0x0071A200;
+D_0071A2C0 = 0x0071A2C0;
+D_0071A2E0 = 0x0071A2E0;
+D_0071A350 = 0x0071A350;
+D_0071C280 = 0x0071C280;
+D_0071C28C = 0x0071C28C;
+D_0071C390 = 0x0071C390;
+D_0071C3B0 = 0x0071C3B0;
+D_0071C3E0 = 0x0071C3E0;
+D_0071C400 = 0x0071C400;
+D_0071C450 = 0x0071C450;
+D_0071C490 = 0x0071C490;
+D_0071C4A0 = 0x0071C4A0;
+D_0071C4B0 = 0x0071C4B0;
+D_0071C4C8 = 0x0071C4C8;
+D_0071C4D8 = 0x0071C4D8;
+D_0071CB80 = 0x0071CB80;
+D_0071CC40 = 0x0071CC40;
+D_0071CC50 = 0x0071CC50;
+D_0071CC80 = 0x0071CC80;
+D_0071CD30 = 0x0071CD30;
+D_0071CD40 = 0x0071CD40;
+D_0071CD50 = 0x0071CD50;
+D_0071CD60 = 0x0071CD60;
+D_0071CD70 = 0x0071CD70;
+D_0071CDE0 = 0x0071CDE0;
+D_0071CE68 = 0x0071CE68;
+D_0071CF30 = 0x0071CF30;
+D_0071CFC0 = 0x0071CFC0;
+D_0071CFD0 = 0x0071CFD0;
+D_0071D960 = 0x0071D960;
+D_0071D990 = 0x0071D990;
+D_0071D9F0 = 0x0071D9F0;
+D_0071DA00 = 0x0071DA00;
+D_0071DC58 = 0x0071DC58;
+D_0071DC78 = 0x0071DC78;
+D_0071DCF8 = 0x0071DCF8;
+D_0071DD18 = 0x0071DD18;
+D_0071DD48 = 0x0071DD48;
+D_0071DD50 = 0x0071DD50;
+D_0071DEF8 = 0x0071DEF8;
+D_0071DEFE = 0x0071DEFE;
+D_0071DF00 = 0x0071DF00;
+D_0071DF06 = 0x0071DF06;
+D_0071DF10 = 0x0071DF10;
+D_0071DF18 = 0x0071DF18;
+D_0071DF20 = 0x0071DF20;
+D_0071DF28 = 0x0071DF28;
+D_0071DF30 = 0x0071DF30;
+D_0071DF40 = 0x0071DF40;
+D_0071DF48 = 0x0071DF48;
+D_0071DF78 = 0x0071DF78;
+D_0071DFE8 = 0x0071DFE8;
+D_0071DFF0 = 0x0071DFF0;
+D_0071DFF8 = 0x0071DFF8;
+D_0071E000 = 0x0071E000;
+D_0071E008 = 0x0071E008;
+D_0071E010 = 0x0071E010;
+D_0071E018 = 0x0071E018;
+D_0071E028 = 0x0071E028;
+D_0071E030 = 0x0071E030;
+D_0071E038 = 0x0071E038;
+D_0071E040 = 0x0071E040;
+D_0071E048 = 0x0071E048;
+D_0071E050 = 0x0071E050;
+D_0071E058 = 0x0071E058;
+D_0071E088 = 0x0071E088;
+D_0071E090 = 0x0071E090;
+D_0071E098 = 0x0071E098;
+D_0071E2A0 = 0x0071E2A0;
+D_0071E2E0 = 0x0071E2E0;
+D_0071E3C8 = 0x0071E3C8;
+D_0071E3CC = 0x0071E3CC;
+D_0071E3D0 = 0x0071E3D0;
+D_0071E560 = 0x0071E560;
+D_0071E6A0 = 0x0071E6A0;
+D_0071E750 = 0x0071E750;
+D_0071E780 = 0x0071E780;
+D_0071E810 = 0x0071E810;
+D_0071E830 = 0x0071E830;
+D_0071E860 = 0x0071E860;
+D_0071E940 = 0x0071E940;
+D_0071EA00 = 0x0071EA00;
+D_0071EA20 = 0x0071EA20;
+D_0071F581 = 0x0071F581;
+D_0071F585 = 0x0071F585;
+D_0071F599 = 0x0071F599;
+D_0071F59F = 0x0071F59F;
+D_0071F5A0 = 0x0071F5A0;
+D_0071F5A2 = 0x0071F5A2;
+D_0071F5AD = 0x0071F5AD;
+D_0071F5C1 = 0x0071F5C1;
+D_0071F5C7 = 0x0071F5C7;
+D_0071F5CB = 0x0071F5CB;
+D_0071F5D2 = 0x0071F5D2;
+D_0071F5D3 = 0x0071F5D3;
+D_0071F5D4 = 0x0071F5D4;
+D_0071F5D5 = 0x0071F5D5;
+D_0071F602 = 0x0071F602;
+D_0071F680 = 0x0071F680;
+D_0071F728 = 0x0071F728;
+D_0071F738 = 0x0071F738;
+D_00720090 = 0x00720090;
+D_007200A0 = 0x007200A0;
+D_007200E0 = 0x007200E0;
+D_007200F0 = 0x007200F0;
+D_00720100 = 0x00720100;
+D_00720110 = 0x00720110;
+D_00720170 = 0x00720170;
+D_00720190 = 0x00720190;
+D_007201B0 = 0x007201B0;
+D_007201D0 = 0x007201D0;
+D_007201E8 = 0x007201E8;
+D_007201F8 = 0x007201F8;
+D_00720200 = 0x00720200;
+D_00720210 = 0x00720210;
+D_00720228 = 0x00720228;
+D_00720238 = 0x00720238;
+D_00720248 = 0x00720248;
+D_00720258 = 0x00720258;
+D_00720268 = 0x00720268;
+D_00720280 = 0x00720280;
+D_00720298 = 0x00720298;
+D_007202A8 = 0x007202A8;
+D_007202B8 = 0x007202B8;
+D_007202C8 = 0x007202C8;
+D_007202E0 = 0x007202E0;
+D_007202F0 = 0x007202F0;
+D_00720774 = 0x00720774;
+D_00720940 = 0x00720940;
+D_0072094C = 0x0072094C;
+D_007209F0 = 0x007209F0;
+D_00720A40 = 0x00720A40;
+D_00720A44 = 0x00720A44;
+D_00720A4C = 0x00720A4C;
+D_00720B50 = 0x00720B50;
+D_00720B60 = 0x00720B60;
+D_00721240 = 0x00721240;
+D_007213E0 = 0x007213E0;
+D_00724148 = 0x00724148;
+D_007251A0 = 0x007251A0;
+D_007251E0 = 0x007251E0;
+D_007253B0 = 0x007253B0;
+D_00725C00 = 0x00725C00;
+D_007266B0 = 0x007266B0;
+D_007267B8 = 0x007267B8;
+D_007267C8 = 0x007267C8;
+D_007268C0 = 0x007268C0;
+D_00726A48 = 0x00726A48;
+D_00726A60 = 0x00726A60;
+D_00726A80 = 0x00726A80;
+D_00726A90 = 0x00726A90;
+D_00726AA0 = 0x00726AA0;
+D_00726AD0 = 0x00726AD0;
+D_00726AE0 = 0x00726AE0;
+D_00726B08 = 0x00726B08;
+D_00726B98 = 0x00726B98;
+D_00726C00 = 0x00726C00;
+D_00726CF0 = 0x00726CF0;
+D_00726D10 = 0x00726D10;
+D_00726D80 = 0x00726D80;
+D_00726E30 = 0x00726E30;
+D_00726EC0 = 0x00726EC0;
+D_00726F10 = 0x00726F10;
+D_00726F40 = 0x00726F40;
+D_00726F60 = 0x00726F60;
+D_00726F98 = 0x00726F98;
+D_00726F9C = 0x00726F9C;
+D_007282B0 = 0x007282B0;
+D_00728430 = 0x00728430;
+D_00728440 = 0x00728440;
+D_00728450 = 0x00728450;
+D_00728460 = 0x00728460;
+D_00728480 = 0x00728480;
+D_007284A0 = 0x007284A0;
+D_00728520 = 0x00728520;
+D_00728E70 = 0x00728E70;
+D_00728F40 = 0x00728F40;
+D_00728F80 = 0x00728F80;
+D_00728FA0 = 0x00728FA0;
+D_00728FF8 = 0x00728FF8;
+D_00729000 = 0x00729000;
+D_00729008 = 0x00729008;
+D_00729010 = 0x00729010;
+D_00729018 = 0x00729018;
+D_00729020 = 0x00729020;
+D_00729028 = 0x00729028;
+D_00729030 = 0x00729030;
+D_00729040 = 0x00729040;
+D_00729050 = 0x00729050;
+D_00729058 = 0x00729058;
+D_007293F8 = 0x007293F8;
+D_00729410 = 0x00729410;
+D_0072D980 = 0x0072D980;
+D_0072D9C0 = 0x0072D9C0;
+D_0072DA40 = 0x0072DA40;
+D_0072DA80 = 0x0072DA80;
+D_0072DAC0 = 0x0072DAC0;
+D_0072DB00 = 0x0072DB00;
+D_00730390 = 0x00730390;
+D_0073039C = 0x0073039C;
+D_00730410 = 0x00730410;
+D_00730690 = 0x00730690;
+D_00730710 = 0x00730710;
+D_00730730 = 0x00730730;
+D_007327A0 = 0x007327A0;
+D_0073285E = 0x0073285E;
+D_007329F0 = 0x007329F0;
+D_00735054 = 0x00735054;
+D_007350C4 = 0x007350C4;
+D_007350E4 = 0x007350E4;
+D_007350F4 = 0x007350F4;
+D_00735104 = 0x00735104;
+D_007374B0 = 0x007374B0;
+D_00737A90 = 0x00737A90;
+D_00737AD0 = 0x00737AD0;
+D_00739A10 = 0x00739A10;
+D_0073A710 = 0x0073A710;
+D_0073B410 = 0x0073B410;
+D_0073C110 = 0x0073C110;
+D_0073C220 = 0x0073C220;
+D_0073C248 = 0x0073C248;
+D_0073C2D0 = 0x0073C2D0;
+D_0073C520 = 0x0073C520;
+D_0073C524 = 0x0073C524;
+D_0073C57E = 0x0073C57E;
+D_0073C58A = 0x0073C58A;
+D_0073C59C = 0x0073C59C;
+D_0073C5A2 = 0x0073C5A2;
+D_0073C5D0 = 0x0073C5D0;
+D_0073C680 = 0x0073C680;
+D_0073C682 = 0x0073C682;
+D_0073C684 = 0x0073C684;
+D_0073C750 = 0x0073C750;
+D_0073C751 = 0x0073C751;
+D_0073C790 = 0x0073C790;
+D_0073C890 = 0x0073C890;
+D_0073C893 = 0x0073C893;
+D_0073C8D0 = 0x0073C8D0;
+D_0073C910 = 0x0073C910;
+D_0073C928 = 0x0073C928;
+D_0073C938 = 0x0073C938;
+D_0073C93C = 0x0073C93C;
+D_0073C940 = 0x0073C940;
+D_0073CBC8 = 0x0073CBC8;
+D_0073CBD8 = 0x0073CBD8;
+D_0073E050 = 0x0073E050;
+D_0073E250 = 0x0073E250;
+D_0073E258 = 0x0073E258;
+D_0073E780 = 0x0073E780;
+D_0073F160 = 0x0073F160;
+D_0073F170 = 0x0073F170;
+D_0073F190 = 0x0073F190;
+D_0073F2B8 = 0x0073F2B8;
+D_0073F2D0 = 0x0073F2D0;
+D_0073FB60 = 0x0073FB60;
+D_0073FB80 = 0x0073FB80;
+D_0073FB8C = 0x0073FB8C;
+D_0073FBFC = 0x0073FBFC;
+D_0073FE70 = 0x0073FE70;
+D_0073FF60 = 0x0073FF60;
+D_0073FF70 = 0x0073FF70;
+D_0073FF80 = 0x0073FF80;
+D_0073FF8C = 0x0073FF8C;
+D_0073FF98 = 0x0073FF98;
+D_0073FFA4 = 0x0073FFA4;
+D_0073FFC0 = 0x0073FFC0;
+D_0073FFF0 = 0x0073FFF0;
+D_00740000 = 0x00740000;
+D_00740160 = 0x00740160;
+D_007402C0 = 0x007402C0;
+D_007402E0 = 0x007402E0;
+D_007402E2 = 0x007402E2;
+D_00740300 = 0x00740300;
+D_00740302 = 0x00740302;
+D_00740320 = 0x00740320;
+D_00740980 = 0x00740980;
+D_00740A20 = 0x00740A20;
+D_00740A31 = 0x00740A31;
+D_00740AD0 = 0x00740AD0;
+D_00740AF0 = 0x00740AF0;
+D_00740B10 = 0x00740B10;
+D_00740B78 = 0x00740B78;
+D_00740BE0 = 0x00740BE0;
+D_00740E90 = 0x00740E90;
+D_0074BF30 = 0x0074BF30;
+D_0074C050 = 0x0074C050;
+D_0074C710 = 0x0074C710;
+D_0074C830 = 0x0074C830;
+D_0074C878 = 0x0074C878;
+D_0074C890 = 0x0074C890;
+D_0074C9BC = 0x0074C9BC;
+D_0074CC14 = 0x0074CC14;
+D_0074CC2C = 0x0074CC2C;
+D_0074DA90 = 0x0074DA90;
+D_0074DAA0 = 0x0074DAA0;
+D_0074DB10 = 0x0074DB10;
+D_0074DD6A = 0x0074DD6A;
+D_0074DE40 = 0x0074DE40;
+D_0074DEA0 = 0x0074DEA0;
+D_0074DF00 = 0x0074DF00;
+D_0074DF40 = 0x0074DF40;
+D_0074DFC0 = 0x0074DFC0;
+D_0074DFD8 = 0x0074DFD8;
+D_0074DFF0 = 0x0074DFF0;
+D_0074E090 = 0x0074E090;
+D_0074E0C0 = 0x0074E0C0;
+D_0074E0D0 = 0x0074E0D0;
+D_0074E100 = 0x0074E100;
+D_0074E448 = 0x0074E448;
+D_0074E458 = 0x0074E458;
+D_0074E468 = 0x0074E468;
+D_0074E478 = 0x0074E478;
+D_0074E490 = 0x0074E490;
+D_0074E4C0 = 0x0074E4C0;
+D_0074E570 = 0x0074E570;
+D_0074E580 = 0x0074E580;
+D_0074E920 = 0x0074E920;
+D_0074E938 = 0x0074E938;
+D_0074E948 = 0x0074E948;
+D_0074E958 = 0x0074E958;
+D_0074E9C8 = 0x0074E9C8;
+D_0074EC10 = 0x0074EC10;
+D_0074EC20 = 0x0074EC20;
+D_0074EC50 = 0x0074EC50;
+D_0074EC88 = 0x0074EC88;
+D_0074EC98 = 0x0074EC98;
+D_0074ECE0 = 0x0074ECE0;
+D_0074ECF0 = 0x0074ECF0;
+D_0074ED10 = 0x0074ED10;
+D_0074ED50 = 0x0074ED50;
+D_0074EDA0 = 0x0074EDA0;
+D_0074EE70 = 0x0074EE70;
+D_0074EF00 = 0x0074EF00;
+D_0074EF10 = 0x0074EF10;
+D_0074EF30 = 0x0074EF30;
+D_0074EF40 = 0x0074EF40;
+D_0074EF60 = 0x0074EF60;
+D_0074FD30 = 0x0074FD30;
+D_0074FD40 = 0x0074FD40;
+D_0074FD50 = 0x0074FD50;
+D_0074FD60 = 0x0074FD60;
+D_0074FD70 = 0x0074FD70;
+D_0074FDA0 = 0x0074FDA0;
+D_0074FDB0 = 0x0074FDB0;
+D_0074FDC0 = 0x0074FDC0;
+D_0074FEB0 = 0x0074FEB0;
+D_0074FEC0 = 0x0074FEC0;
+D_0074FEE0 = 0x0074FEE0;
+D_0074FEEC = 0x0074FEEC;
+D_0074FF10 = 0x0074FF10;
+D_0074FF30 = 0x0074FF30;
+D_0074FF70 = 0x0074FF70;
+D_0074FF80 = 0x0074FF80;
+D_0074FFE0 = 0x0074FFE0;
+D_0074FFF0 = 0x0074FFF0;
+D_00750000 = 0x00750000;
+D_00750010 = 0x00750010;
+D_00750050 = 0x00750050;
+D_00750053 = 0x00750053;
+D_00750090 = 0x00750090;
+D_00750093 = 0x00750093;
+D_00750110 = 0x00750110;
+D_00750150 = 0x00750150;
+D_00750160 = 0x00750160;
+D_00750190 = 0x00750190;
+D_007501C0 = 0x007501C0;
+D_007501D0 = 0x007501D0;
+D_007501E0 = 0x007501E0;
+D_007501F0 = 0x007501F0;
+D_00750200 = 0x00750200;
+D_00750240 = 0x00750240;
+D_00750243 = 0x00750243;
+D_00750280 = 0x00750280;
+D_00750283 = 0x00750283;
+D_007502C0 = 0x007502C0;
+D_00750300 = 0x00750300;
+D_00750310 = 0x00750310;
+D_00750330 = 0x00750330;
+D_00750340 = 0x00750340;
+D_00750360 = 0x00750360;
+D_00750390 = 0x00750390;
+D_007503C8 = 0x007503C8;
+D_007503E0 = 0x007503E0;
+D_00750400 = 0x00750400;
+D_00750420 = 0x00750420;
+D_00750440 = 0x00750440;
+D_00750550 = 0x00750550;
+D_00750580 = 0x00750580;
+D_007505D0 = 0x007505D0;
+D_00750600 = 0x00750600;
+D_00750620 = 0x00750620;
+D_00750650 = 0x00750650;
+D_00750690 = 0x00750690;
+D_00750730 = 0x00750730;
+D_00750760 = 0x00750760;
+D_007507D0 = 0x007507D0;
+D_007507F0 = 0x007507F0;
+D_00750820 = 0x00750820;
+D_00750830 = 0x00750830;
+D_00750840 = 0x00750840;
+D_00750850 = 0x00750850;
+D_00750860 = 0x00750860;
+D_00750870 = 0x00750870;
+D_00750880 = 0x00750880;
+D_00750973 = 0x00750973;
+D_00750974 = 0x00750974;
+D_00750976 = 0x00750976;
+D_00750AC0 = 0x00750AC0;
+D_00750AE0 = 0x00750AE0;
+D_00750AF0 = 0x00750AF0;
+D_00750B30 = 0x00750B30;
+D_00750B70 = 0x00750B70;
+D_00750BB0 = 0x00750BB0;
+D_00750BF0 = 0x00750BF0;
+D_00750C50 = 0x00750C50;
+D_00750CB0 = 0x00750CB0;
+D_00750D10 = 0x00750D10;
+D_00750D70 = 0x00750D70;
+D_00750D90 = 0x00750D90;
+D_00750DC0 = 0x00750DC0;
+D_00750E00 = 0x00750E00;
+D_00750E40 = 0x00750E40;
+D_00750E60 = 0x00750E60;
+D_00750E90 = 0x00750E90;
+D_00750EA8 = 0x00750EA8;
+D_00750EB8 = 0x00750EB8;
+D_00750ED0 = 0x00750ED0;
+D_00750EE0 = 0x00750EE0;
+D_00750F10 = 0x00750F10;
+D_00750F30 = 0x00750F30;
+D_00750F50 = 0x00750F50;
+D_00750FA0 = 0x00750FA0;
+D_00750FB0 = 0x00750FB0;
+D_00750FE0 = 0x00750FE0;
+D_00751010 = 0x00751010;
+D_00751040 = 0x00751040;
+D_00751070 = 0x00751070;
+D_00751088 = 0x00751088;
+D_00751090 = 0x00751090;
+D_007510B0 = 0x007510B0;
+D_007510D0 = 0x007510D0;
+D_007514B0 = 0x007514B0;
+D_007514D0 = 0x007514D0;
+D_007514F0 = 0x007514F0;
+D_00751510 = 0x00751510;
+D_00751520 = 0x00751520;
+D_00751880 = 0x00751880;
+D_00751898 = 0x00751898;
+D_007518A0 = 0x007518A0;
+D_007518E0 = 0x007518E0;
+D_007518EC = 0x007518EC;
+D_00751960 = 0x00751960;
+D_00751970 = 0x00751970;
+D_0075197C = 0x0075197C;
+D_0048B5B0 = 0x00490810;
+D_0071A1E0 = 0x0071A1E0;

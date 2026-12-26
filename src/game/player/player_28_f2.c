@@ -122,7 +122,7 @@ extern s16 D_24AFCC;
 s8 func_005DA7D0(EnemySet *set);
 void func_005DA8D0(s32 x, s32 y);
 s8 func_005DA960(u8 id, s32 t);
-s32 f2_func_0068B150(u8 *area, f32 *pos);
+s32 Grid_FindOccupantUnder(u8 *area, f32 *pos);
 s16 func_00346C50(const f32 *from, const f32 *to);
 f32 func_003400C0(s16 a);
 f32 func_00340100(s16 a);
@@ -875,7 +875,7 @@ s32 func_0063ACA0(ActorD *a, s16 range, f32 dist) {
     return 1;
 }
 
-/* Asks f2_func_0068B150 about the point 100 units beyond the spot at 0xABC, in the quarter turn the actor faces, for
+/* Asks Grid_FindOccupantUnder about the point 100 units beyond the spot at 0xABC, in the quarter turn the actor faces, for
    the room object record 0xCC0, and returns whether it says yes.
    File 2 only. */
 s32 func_0063DF80(ActorD *a) {
@@ -898,7 +898,7 @@ s32 func_0063DF80(ActorD *a) {
         p[0] -= 100.0f;
         break;
     }
-    return f2_func_0068B150(&a->unkCC0, p) != 0;
+    return Grid_FindOccupantUnder(&a->unkCC0, p) != 0;
 }
 
 /* Starts motion 0, counts down the actor's wait and moves it on, or reacts to a target.

@@ -285,7 +285,8 @@ s32 turn_actor_yaw_to_stick_heading(DrawObjFull *o);
 /* Uses *item at a spot with the server's say: puts the item in hand away, starts action 1 sub-action 0x24 and sends
    the use; then waits for button 0x10 (online, the answer to the request comes within 1200 frames: yes takes the
    item's object away) and ends with sub-action 0x25. Returns 1 when the sequence is over or was stopped.
-   File 1 here. */
+   File 1 here.
+   File 1 only. */
 s32 sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate(DrawObjFull *o, u8 *item) {
     u8 h;
 
@@ -837,10 +838,12 @@ void Char_TidyItems(DrawObjFull *o);
 #endif
 #define THROW_DEF_BY_KIND(k) (VER_LABEL(D_006E6A90, D_007282B0)[VER_LABEL(D_006E5948, D_00726F98)[k][1]])
 
+/* Both games. */
 static inline f32 IdF32(f32 v) {
     return v;
 }
 
+/* Both games. */
 s32 VER_LABEL(consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate, func_005C9740)(DrawObjFull *o, u8 mode) {
     ThrowAngles ang;
     union { Vec3 v; f32 a[3]; struct { f32 x0, y1, z0; }; } pos;
@@ -944,6 +947,7 @@ s32 VER_LABEL(consume_current_actor_resource_with_cross_room_and_parameterized_i
     return 0;
 }
 
+/* Both games. */
 s32 consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate(DrawObjFull *o, u8 mode) {
     ThrowAngles ang;
     union { Vec3 v; f32 a[3]; struct { f32 x0, y1, z0; }; } pos;
@@ -1040,6 +1044,7 @@ s8 Item_Combine(u8 a, u8 b);
 u8 classify_ordered_resource_pair_deferred_action_and_reorder_id_bytes_candidate(DrawObjFull *o, u8 *first, u8 *second);
 void mark_own_items_changed(DrawObjFull *o);
 
+/* File 1 only. */
 s32 handle_selected_resource_pair_immediate_recipe_or_deferred_action_and_cleanup_candidate(DrawObjFull *o, u8 *m) {
     s32 defer;
     s32 kind;

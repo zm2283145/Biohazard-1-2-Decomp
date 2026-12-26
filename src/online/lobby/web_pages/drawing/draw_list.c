@@ -12,7 +12,8 @@
 extern void (*gDrawCallbacks[])(void);
 
 /* Empties the list of draw callbacks.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void TransReset(void) {
     s32 i;
 
@@ -24,7 +25,8 @@ void TransReset(void) {
 }
 
 /* Adds a draw callback to the list (up to 0x80) unless it is there already.
-   File 1 JP/US + File 2 only. */
+   File 1 JP/US + File 2 only.
+   Both games. */
 void TransSet(void (*fn)(void)) {
     s32 i;
 

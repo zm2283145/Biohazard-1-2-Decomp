@@ -44,7 +44,8 @@ u32 strlen(const char *);
 
 #pragma push
 #pragma opt_propagation off
-/* Answers the server's 0x6138 with the match record, or with result 0xFF when there is none.
+/* Lbs_AnswerMatchRecord: lobby server answer match record.
+   Answers the server's 0x6138 with the match record, or with result 0xFF when there is none.
    match: with copy propagation on, mwcc reads the first field by address instead of through r
    Both games. */
 void Lbs_AnswerMatchRecord(void) {

@@ -1,5 +1,5 @@
 {
-  "inputs": "5327a70c83e9e8b3aa6e2c93fe60e7e2106fc546deb13b879cbdb78b4dc80c1b",
+  "inputs": "74bd3d1620936b0931ce2cdb2d5d85e7b8a8466fc6d7bd1aa518c6d1a8fb98b6",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "09cccfd3da21e957ba398b36e097fb1a07e5cd14e1b3ba396d8cf7606a917e18",
-    "audit": "6e42371b30cff4a9aaa1f8b36cf43383ff764e53d86a3382c7a7e399e877b290",
+    "report": "00519508a99f536a4722a75a462bf8609aa1754a5aab07e1b672058cb45f8e18",
+    "audit": "1dc5b8ce799fe9edf37b7aad8d07fc5a6983dca170d5aa3b7e2802db75ce32d5",
     "tables": {
       "main": [
         {
@@ -81604,8 +81604,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "d1e4a5c9b3c385e9b059321b4e1c365a0f199f8207902aba04d42f659093d43a",
-    "audit": "277e0c3ace829cfe42036de7a8be80d17469b8ced438efb584df0f50d53f840b",
+    "report": "9d8ef1a0d803ce89201a17c03efb784e94ef956f7bc3ccf8577156435a98155e",
+    "audit": "231f5ed2c9cce5057a398d31ee5a6385b9af7c7704f88c0b9e13034ccf076965",
     "tables": {
       "main": [
         {
@@ -128384,12 +128384,6 @@
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
           "section": ".data",
-          "address": 7440400,
-          "size": 16
-        },
-        {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
           "address": 7440416,
           "size": 16
         },
@@ -128580,22 +128574,10 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7442016,
-          "size": 16
-        },
-        {
           "source": "src/game/rooms/push_zone.c",
           "section": ".data",
           "address": 7442032,
           "size": 12
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7442048,
-          "size": 80
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -128712,12 +128694,6 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7442752,
-          "size": 16
-        },
-        {
           "source": "src/game/enemies/placement/update_slots_f2.c",
           "section": ".data",
           "address": 7442768,
@@ -128786,12 +128762,6 @@
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
-          "address": 7443792,
-          "size": 48
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
           "address": 7443840,
           "size": 48
         },
@@ -128854,42 +128824,6 @@
           "section": ".data",
           "address": 7444240,
           "size": 24
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7444272,
-          "size": 48
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7444320,
-          "size": 32
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7444352,
-          "size": 32
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7444384,
-          "size": 48
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7444432,
-          "size": 16
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7444448,
-          "size": 240
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -129552,12 +129486,6 @@
           "size": 1440
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7452272,
-          "size": 16
-        },
-        {
           "source": "src/menus/in_game/game_const_tables_f2.c",
           "section": ".data",
           "address": 7452288,
@@ -129584,32 +129512,8 @@
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
-          "address": 7452720,
-          "size": 96
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7452816,
-          "size": 48
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
           "address": 7452864,
           "size": 96
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7452960,
-          "size": 240
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7453200,
-          "size": 32
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -129618,22 +129522,10 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7453280,
-          "size": 80
-        },
-        {
           "source": "src/menus/in_game/game_extra_tables_f2.c",
           "section": ".data",
           "address": 7453360,
           "size": 320
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7453680,
-          "size": 16
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -130448,18 +130340,6 @@
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
-          "address": 7462400,
-          "size": 64
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7462464,
-          "size": 80
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
           "address": 7462544,
           "size": 16
         },
@@ -130636,12 +130516,6 @@
           "section": ".data",
           "address": 7463056,
           "size": 16
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7463072,
-          "size": 176
         },
         {
           "source": "src/game/enemy_motion_tables_f2.c",
@@ -136274,12 +136148,6 @@
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
-          "address": 7600576,
-          "size": 16
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
           "address": 7600592,
           "size": 64
         },
@@ -136336,18 +136204,6 @@
           "section": ".data",
           "address": 7601136,
           "size": 48
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7601184,
-          "size": 480
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7601664,
-          "size": 112
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -136564,12 +136420,6 @@
           "section": ".data",
           "address": 7605216,
           "size": 144
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7605360,
-          "size": 48
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -136984,12 +136834,6 @@
           "section": ".data",
           "address": 7654416,
           "size": 156
-        },
-        {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
-          "address": 7654624,
-          "size": 3456
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -138450,8 +138294,7 @@
           "size": 432
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Actor_PlaceAtSwitch",
           "address": 7672448,
           "size": 32
         },
@@ -138461,10 +138304,9 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_CheckAimStep",
           "address": 7672512,
-          "size": 224
+          "size": 220
         },
         {
           "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -138594,28 +138436,19 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Item_LogPlaceUse",
           "address": 7673776,
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Enemy16_StepTurnRound",
           "address": 7673808,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Enemy16_StepBiteHeldTarget",
           "address": 7673840,
-          "size": 16
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7673856,
-          "size": 16
+          "size": 28
         },
         {
           "name": "Enemy16_CheckSavedPose",
@@ -138623,10 +138456,9 @@
           "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_RunClimb",
           "address": 7673904,
-          "size": 48
+          "size": 40
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -138653,10 +138485,9 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_AskToResetSetCounter",
           "address": 7674048,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -138740,8 +138571,7 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_RunDeathAction",
           "address": 7674880,
           "size": 48
         },
@@ -138761,40 +138591,29 @@
           "size": 60
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Task_SoundAtEffectSize",
           "address": 7675088,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Task_SoundAtEffectSize",
           "address": 7675120,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Task_SoundWhenSizePasses",
           "address": 7675152,
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Task_SoundWhenSizePasses",
           "address": 7675184,
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Effect_SpawnContactByKind",
           "address": 7675216,
-          "size": 64
-        },
-        {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
-          "address": 7675280,
-          "size": 64
+          "size": 60
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -138874,10 +138693,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "sequence_selected_resource_disassociation_request_reply_and_action_two_five_candidate",
           "address": 7675856,
-          "size": 32
+          "size": 24
         },
         {
           "name": "move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate",
@@ -139082,12 +138900,6 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7677360,
-          "size": 16
-        },
-        {
           "source": "src/menus/in_game/game_const_tables_f2.c",
           "section": ".data",
           "address": 7677376,
@@ -139100,19 +138912,12 @@
           "size": 3
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7677408,
-          "size": 16
-        },
-        {
           "name": "ResultScreen_DrawPlayersDifficulty",
           "address": 7677424,
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "ResultScreen_DrawStatsPage",
           "address": 7677456,
           "size": 48
         },
@@ -139140,10 +138945,9 @@
           "size": 36
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "GamePhase_ShowResults",
           "address": 7677616,
-          "size": 48
+          "size": 40
         },
         {
           "source": "src/menus/in_game/hud_param_tables_f2.c",
@@ -139164,22 +138968,19 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "GamePhase_ScenarioIntro",
           "address": 7677760,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Enemy32_StepWindUpAttack",
           "address": 7677808,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Enemy32_StepAppearAtSpot",
           "address": 7677840,
-          "size": 32
+          "size": 28
         },
         {
           "name": "Enemy32_CheckSavedPose",
@@ -139187,8 +138988,7 @@
           "size": 72
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Dog_LeapAndFallStepF2",
           "address": 7677952,
           "size": 48
         },
@@ -139203,8 +139003,7 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Enemy45_PlayMotionEvents",
           "address": 7678064,
           "size": 64
         },
@@ -139225,10 +139024,9 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Enemy45_ComeThroughDoor",
           "address": 7678224,
-          "size": 48
+          "size": 44
         },
         {
           "name": "func_005E9B10",
@@ -139241,16 +139039,14 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "AlphaHunter_StepJumpIn",
           "address": 7678336,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "AlphaHunter_ComeThroughDoorB",
           "address": 7678368,
-          "size": 64
+          "size": 52
         },
         {
           "name": "AlphaHunter_ComeThroughDoor",
@@ -139268,10 +139064,9 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Licker_SetStepTimers",
           "address": 7678560,
-          "size": 48
+          "size": 44
         },
         {
           "name": "Licker_CheckSavedPose",
@@ -139279,10 +139074,9 @@
           "size": 44
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Npc_FindWantedTarget",
           "address": 7678656,
-          "size": 48
+          "size": 44
         },
         {
           "name": "Char_SteerPair",
@@ -139290,10 +139084,9 @@
           "size": 44
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_CheckShoulderedStep",
           "address": 7678752,
-          "size": 64
+          "size": 36
         },
         {
           "source": "src/menus/in_game/game_const_tables_f2.c",
@@ -139308,10 +139101,9 @@
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_CheckPushAnswer",
           "address": 7678944,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/in_game/game_const_tables_f2.c",
@@ -139320,16 +139112,14 @@
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_CheckPushWhileHolding",
           "address": 7679040,
-          "size": 32
+          "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_CheckPushWhileHolding",
           "address": 7679072,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/in_game/game_const_tables_f2.c",
@@ -139338,10 +139128,9 @@
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_CheckPushWhilePushing",
           "address": 7679168,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/in_game/game_const_tables_f2.c",
@@ -139350,10 +139139,9 @@
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_CheckPushTogether",
           "address": 7679264,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -139374,10 +139162,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_StepLeanOnPartner",
           "address": 7679440,
-          "size": 48
+          "size": 44
         },
         {
           "source": "src/menus/in_game/game_const_tables_f2.c",
@@ -139416,10 +139203,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_StepPushRoomModel",
           "address": 7679808,
-          "size": 32
+          "size": 24
         },
         {
           "source": "src/menus/in_game/game_const_tables_f2.c",
@@ -139448,16 +139234,14 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_TurnWithPartner",
           "address": 7680016,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_TurnWithPartner",
           "address": 7680064,
-          "size": 48
+          "size": 36
         },
         {
           "name": "Thing_PickTarget",
@@ -139465,10 +139249,9 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Enemy_ScoreAll",
           "address": 7680144,
-          "size": 32
+          "size": 24
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -139504,10 +139287,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Scissortail_SetStepTimersF2",
           "address": 7680544,
-          "size": 48
+          "size": 36
         },
         {
           "name": "func_00630ED0",
@@ -139540,10 +139322,9 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_TakeIfNearer",
           "address": 7680848,
-          "size": 32
+          "size": 24
         },
         {
           "source": "src/menus/in_game/game_const_tables_f2.c",
@@ -139552,8 +139333,7 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_PlaceInNewRoom",
           "address": 7680928,
           "size": 32
         },
@@ -139608,14 +139388,12 @@
           "size": 36
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_StepRowOfBlows",
           "address": 7681312,
-          "size": 96
+          "size": 88
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_StepWaitForTouchF2",
           "address": 7681408,
           "size": 48
         },
@@ -139644,10 +139422,9 @@
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Enemy18_SetStepTimer",
           "address": 7681616,
-          "size": 48
+          "size": 40
         },
         {
           "name": "func_0065B580",
@@ -139655,10 +139432,9 @@
           "size": 56
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Net_RecvRoomMessage",
           "address": 7681728,
-          "size": 48
+          "size": 40
         },
         {
           "name": "serialize_actor_state_message_candidate",
@@ -139691,16 +139467,14 @@
           "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "classify_actor_action_A2",
           "address": 7682016,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "classify_actor_action_A2",
           "address": 7682064,
-          "size": 96
+          "size": 88
         },
         {
           "name": "Npc_DispatchCommandStep",
@@ -139708,16 +139482,14 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "pack_actor_transition_selector_message_and_update_local_record_mirror_candidate",
           "address": 7682192,
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "apply_auxiliary_actor_descriptor",
           "address": 7682224,
-          "size": 48
+          "size": 36
         },
         {
           "name": "Scr_IfItemCount",
@@ -139752,16 +139524,14 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "func_0067D020",
           "address": 7682464,
-          "size": 32
+          "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Zombie_LieThenGetUp",
           "address": 7682496,
-          "size": 32
+          "size": 28
         },
         {
           "name": "Zombie_WaitForRelease",
@@ -139799,10 +139569,9 @@
           "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Zombie_ChooseStepByDoorStatus",
           "address": 7682752,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -139894,10 +139663,9 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "GiantBee_DieInAir",
           "address": 7683488,
-          "size": 32
+          "size": 24
         },
         {
           "name": "GiantSpider_TurnOntoSurface",
@@ -142085,10 +141853,9 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Menu_GetOpenPageNumber",
           "address": 7688368,
-          "size": 32
+          "size": 24
         },
         {
           "name": "func_006AE420",
@@ -142229,22 +141996,19 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_AskThenTryToOpen",
           "address": 7689136,
-          "size": 32
+          "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_RunLetterLock",
           "address": 7689168,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_ShowModelsTurnAndMove",
           "address": 7689200,
-          "size": 32
+          "size": 28
         },
         {
           "name": "Job_RunCountdownPuzzle",
@@ -142252,22 +142016,19 @@
           "size": 36
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_RaiseModelAsEventRuns",
           "address": 7689280,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_RunThreeDigitLock",
           "address": 7689312,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Enemy_ApplyMessage",
           "address": 7689344,
-          "size": 368
+          "size": 364
         },
         {
           "name": "func_006F4D40",
@@ -142285,28 +142046,24 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Npc_RunRoomStep",
           "address": 7689808,
-          "size": 64
+          "size": 52
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "func_006FA250",
           "address": 7689872,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_AskToUseItemHere",
           "address": 7689904,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_OfferOneOfFourItems",
           "address": 7689936,
-          "size": 32
+          "size": 24
         },
         {
           "name": "func_00703560",
@@ -142314,16 +142071,14 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Enemy41_StepComeThroughDoorB",
           "address": 7690000,
-          "size": 32
+          "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Enemy44_StepHoldTarget",
           "address": 7690032,
-          "size": 32
+          "size": 24
         },
         {
           "name": "func_007100D0",
@@ -142336,22 +142091,19 @@
           "size": 128
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_AskThenToggleFlag",
           "address": 7690224,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_RunPlatePuzzle",
           "address": 7690256,
-          "size": 32
+          "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_AskThenShowTwoCameras",
           "address": 7690288,
-          "size": 32
+          "size": 24
         },
         {
           "name": "func_00712D10",
@@ -142364,10 +142116,14 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Job_EndPlayerByScript",
           "address": 7690384,
           "size": 32
+        },
+        {
+          "name": "Job_CheckGuideStep",
+          "address": 7690416,
+          "size": 44
         }
       ],
       "netwk": [

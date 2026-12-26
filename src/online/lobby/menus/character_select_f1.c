@@ -19,7 +19,8 @@
 
 /* Sets picture n's shown flag and where it starts: the eight marks hidden at one place, the eight carousel pictures
    at their slots; pictures 23 and 24 only get their size.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 static void init_sprite_layout(UiElem *e, s32 n) {
     switch (n) {
     case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7:
@@ -54,7 +55,8 @@ static void init_sprite_layout(UiElem *e, s32 n) {
 
 /* Takes each of the eight pictures' texture place (u, v) from the characters in rotated order (starting two before the
    first slot), up to the first empty one, and gives picture i the slot i.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 static void CharSelect_SetPortraits(NetSelectWork *w) {
     UiElem *p;
     UiDef *c;
@@ -104,7 +106,8 @@ typedef struct { u8 unk0[0x24]; s16 width; } NetSlidePic;
 #pragma optimization_level 4
 /* Starts the carousel's slide by one slot: each room's old and new x (D_005ED2C0) and its speed for 8 frames; the
    one going round the end also crosses its own width and the screen's 640.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void init_char_carousel(NetSlideWork *w) {
     s32 i;
     s32 k;
@@ -168,7 +171,8 @@ typedef struct {
 
 /* One frame of the carousel's slide: moves each room by its speed times the sine of its swing, wrapping the end one
    round the screen, and stops each at its new place.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void advance_char_carousel(NetSwingWork *w) {
     s32 i;
     NetSwingPic *o;
@@ -210,7 +214,8 @@ void advance_char_carousel(NetSwingWork *w) {
 
 /* Restores the carousel of eight characters: puts them in order from the saved first one and sets each one's x
    position from a table.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 static void restore_char_carousel(NetSelectWork *w) {
     s32 i;
     s32 k;
@@ -231,7 +236,8 @@ static void restore_char_carousel(NetSelectWork *w) {
 }
 
 /* Pictures 0x17 and 0x18 glow in a sine: up to full, held for 16 frames, down to nothing, and again.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void TitlePictures_Glow(UiElem *p, s32 n) {
     if (n == 0x17 || n == 0x18) {
         switch (p->anim) {
@@ -273,7 +279,8 @@ void TitlePictures_Glow(UiElem *p, s32 n) {
 }
 
 /* Stops the glow of the two arrows and the eight marks and hides them (the lobby's Title_HideArrowsAndHighlights).
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void CharSelect_HideGlow(NetSelectWork *s) {
     s32 i;
 
@@ -290,7 +297,8 @@ void CharSelect_HideGlow(NetSelectWork *s) {
 /* The character screen's choosing step: left and right turn the carousel, up and down pick a costume, cancel goes
    back and confirm (or 9000 frames without a choice) takes the character; then it fades out, stops the movie, keeps
    the character and costume in the boot information and ends the screen.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void CharSelect_RunChoice(NetSelectWork *s) {
     s32 n;
     s32 j;
@@ -486,7 +494,8 @@ void CharSelect_RunChoice(NetSelectWork *s) {
 
 /* Draws the character screen: the pictures (the chosen character's lit, the others grey), the chosen character's
    five lines of text with a shadow, the frame pictures, and the costume's name when the character has two or more.
-   File 1 JP/US only. */
+   File 1 JP/US only.
+   File 1 only. */
 void CharSelect_Draw(NetSelectWork *s) {
     UiElem *e;
     s16 *pos;
