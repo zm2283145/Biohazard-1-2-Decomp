@@ -22,6 +22,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Npc_FollowThroughDoor` |  |
 
+### [npc_walk_to_room_spot_f2.c](npc_walk_to_room_spot_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Npc_WalkToRoomSpot` | Walks to the spot of the room, one for room 0x41 and one for the others, for as long as a scripted action does not hold it |
+
 ### [scripted_jobs.c](scripted_jobs.c)
 
 | Function | What it does |

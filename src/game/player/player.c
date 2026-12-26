@@ -3804,27 +3804,25 @@ void Char_RunKindStep(DrawObjFull *o) {
 }
 /* How fast the character turns this frame (0x10000 a turn): by its action, condition and
    weapon, doubled at 30 fps; while aiming (0xBA0 & 0x2000) scaled by how far it has to turn.
-   File 1 only (File 2 tests different status bits). */
-#ifndef VERSION_F2
+   Both games. */
 s16 Char_GetTurnSpeed(DrawObjFull *o) {
     s16 sp;
-    u8 cond;
+    u8 cond = o->condition;
     s16 t;
     f32 f;
     s16 d;
-    s16 r;
     u8 w;
 
-    cond = o->condition;
     if (o->pushTime != 0) {
         return 0;
     }
-    if (o->status & 0x18) {
+    if (o->status & VER(0x18, 8)) {
         cond = 3;
     }
-    if (o->status & 0x20) {
+    if (o->status & VER(0x20, 0x40)) {
         cond = 0;
     }
+    /* Which row of the tables (t) and whether the animation's speed scales the turn (f). */
     switch (o->motionKind) {
     case 0xA:
     case 0:
@@ -3843,16 +3841,18 @@ s16 Char_GetTurnSpeed(DrawObjFull *o) {
         f = 1.0f;
         t = 3;
         break;
+#ifndef VERSION_F2
     case 4:
         f = 1.0f;
         t = 4;
         break;
+#endif
     case 7:
     case 0x2D:
     case 0x2F:
     case 0x2E:
         f = 1.0f;
-        t = 5;
+        t = VER(5, 4);
         break;
     case 0x80:
         f = o->motionSpeed;
@@ -3860,50 +3860,54 @@ s16 Char_GetTurnSpeed(DrawObjFull *o) {
         break;
     case 0x21:
         f = o->motionSpeed;
-        t = 6;
+        t = VER(6, 5);
         break;
     case 0x22:
         f = 1.0f;
-        t = 7;
+        t = VER(7, 6);
         break;
     case 0x23:
         f = 1.0f;
-        t = 8;
+        t = VER(8, 7);
         break;
     case 0x24:
         f = 1.0f;
-        t = 9;
+        t = VER(9, 8);
         break;
     default:
-        t = 0;
         f = 1.0f;
+        t = 0;
         break;
     }
+    /* The turn from the tables. */
     if (o->motionKind != 0x80) {
         w = D_006E5944[(u16)o->weaponKind].heavy;
-        if (o->status & 0x2000) {
+        if (o->status & VER(0x2000, 0x800000)) {
             sp = D_006E7690[t][cond * 10 + w];
         } else {
             sp = D_006E72E0[t][cond * 10 + w];
         }
-        if (o->status & 0x80) {
+        if (o->status & VER(0x80, 0x20)) {
             sp = D_006E76C0[t];
         }
     } else {
         sp = D_006E7210[cond][D_006E5944[(u16)o->weaponKind].unk1];
     }
+    /* Bit 0x8000: the value is a row of the per-character tables. */
     if (sp & 0x8000) {
-        if (o->status & 0x2000) {
+        if (o->status & VER(0x2000, 0x800000)) {
             sp = D_006E7630[sp & 0x7FFF][o->character];
         } else {
             sp = D_006E7280[sp & 0x7FFF][o->character];
         }
     }
+    /* Twice as much at 30 frames a second; scaled by the animation's speed. */
     sp *= (s16)(gOptions.halfRate ? 2 : 1);
-    if (!(f <= 0.0f)) {
+    if (f > 0.0f) {
         sp = sp * f;
     }
-    if (!(o->status & 0x2000)) {
+    /* With the buttons, or in motionKind 0x80, that is all. With the stick, fit the turn still to make. */
+    if (!(o->status & VER(0x2000, 0x800000))) {
         return sp;
     }
     if (o->motionKind == 0x80) {
@@ -3923,26 +3927,25 @@ s16 Char_GetTurnSpeed(DrawObjFull *o) {
     case 9:
     case 10:
     case 11:
-        if (flAbs(o->stickHeading - 0x8000 - o->unk92) <= sp) {
-            sp = flAbs(o->stickHeading - 0x8000 - o->unk92);
+        if (flAbs(o->stickHeading - 0x8000 - o->rot[1]) <= sp) {
+            sp = flAbs(o->stickHeading - 0x8000 - o->rot[1]);
         }
         break;
     default:
-        d = o->stickHeading - o->unk92;
-        d = (d == -0x8000) ? 0x7FFF : d;
-        r = flAbs(d);
-        if (r < sp) {
-            sp = r;
-        } else if (r > 0x6000) {
+        d = o->stickHeading - o->rot[1];
+        d = d == -0x8000 ? 0x7FFF : d;
+        d = flAbs(d);
+        if (d < sp) {
+            sp = d;
+        } else if (d > 0x6000) {
             sp *= 4;
-        } else if (r > 0x4000) {
+        } else if (d > 0x4000) {
             sp *= 2;
         }
         break;
     }
     return sp;
 }
-#endif
 
 /* Kind 1/2 of action 1: turning on the spot (act[1] 1 one way, else the other).
    Both games; File 2 tests other status bits.

@@ -89,6 +89,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_AlignAction30ToGoal` |  |
 | `Char_WaitByGoalThenTurnAway` | Action 0x30 at a spot 10 in front of the goal: walks there (unless within 40), plays motion 0x2001 and slides back onto it over 20 frames (10 at half rate); ... |
 
+### [char_apply_motion_ref_f2.c](char_apply_motion_ref_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_ApplyMotionRefToLayers` | Starts a motion on layer `slot` (0 the whole body, 1 the upper one, 0xFF both): its set, how far it carries the body's sphere, its events and the bones that ... |
+
 ### [char_bind_face_motion_slot.c](char_bind_face_motion_slot.c)
 
 | Function | What it does |
@@ -146,6 +154,23 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `actor_action_one_state56_align_mode0` |  |
 | `Char_StartPickUpItem` | Starts picking an item up, by hand height or from another's hands |
 
+### [char_find_door_pose_f2.c](char_find_door_pose_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `FindDoor` | The zone of a door by its number, and by the side for one with two |
+| `Char_FindDoorPose` | Where someone has to stand to use a door, and which way to look |
+
+### [char_fire_held_weapon_f2.c](char_fire_held_weapon_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_FireHeldWeapon` | Fires the held weapon: finds the muzzle, makes the shot, and the sound, flash and effect that go with it |
+
 ### [char_hang_on_enemy_f2.c](char_hang_on_enemy_f2.c)
 
 **File 2 only.**
@@ -191,6 +216,22 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Char_PlaceAtDoor` | Places a character at door `door` of the room, with the action that fits the door; `how` 5 is walking on through it |
 
+### [char_place_hand_item_f2.c](char_place_hand_item_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_PlaceHandItem` | Places the item in the hand: at the hand's bone, with the turn and offset of the weapon and the character's size |
+
+### [char_place_hanging_ends_f2.c](char_place_hanging_ends_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_PlaceFourHangingEnds` | Places the ends of four parts that hang from two bones, and keeps them out of the body |
+
 ### [char_push_checks_and_sync_f2.c](char_push_checks_and_sync_f2.c)
 
 **File 2 only.**
@@ -216,6 +257,51 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Player_StepBeingMoved` | Moves a player that another machine runs along to where that machine says it is |
 | `Player_ResetProgressF2` | Starts a player's chances and virus over: the virus by character and difficulty when online, and what the scenario adds |
 
+### [char_run_hurt_step_f2.c](char_run_hurt_step_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_RunHurtStep` | Runs the step of a character that was hit, by its action: struck, thrown, falling or dying |
+
+### [char_send_update_f2.c](char_send_update_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_SendOwnUpdate` | Tells the others what our character does (kind 1), what it did with items (7), or what lies on the object it stands on (9) |
+
+### [char_start_aim_pose_f2.c](char_start_aim_pose_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `StartAimTracks` | Starts the motions of the other end of the aim on both layers |
+| `StartAimTrack` | Starts the motion of the other end of the aim on the upper layer |
+| `Char_StartAimPose` | Starts the pose of the aim, on both layers, by how far up or down it is; step 1 is firing |
+| `Char_StartAimPoseWhileWalking` | Starts the pose of the aim on the upper body alone, while the legs walk |
+
+### [char_step_fall_to_death_f2.c](char_step_fall_to_death_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `add_speed` | Moves a place by a speed |
+| `Char_StepFallToDeath` | Plays the motion of losing one's hold, then sinks the body faster and faster for two seconds, then is dead: drops what it carries and tells the others |
+
+### [char_step_pass_door_f2.c](char_step_pass_door_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Id` | Returns its argument |
+| `Char_StepPassDoor` | Steps to the door's spot, then plays the motion that takes it through, with the body moved by the motion |
+
 ### [char_step_scripted_offset.c](char_step_scripted_offset.c)
 
 | Function | What it does |
@@ -225,6 +311,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepScriptedOffset` | Steps a scripted motion's pending 0x23 request, chest bone interpolation, and local displacement vector |
 | `Face_BlendSixMatrices` | Blends face node n across six 8-matrix banks (0x200 bytes apart) by weights w[0..5]: blends row 0 as the look direction and row 1 as the up vector, initializes ... |
 | `Char_StepFaceMotions` | Steps the eight face-motion slots of message scenes: each of the five tracks gives a weight (0 to 100) between its two current keys, the sixth is what is left ... |
+
+### [char_step_walk_while_aiming_f2.c](char_step_walk_while_aiming_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_StepWalkWhileAiming` | Walks on while the weapon stays up: the legs play the motion of the way they go, the upper body that of the weapon |
 
 ### [char_steps_f2.c](char_steps_f2.c)
 
@@ -375,6 +469,22 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `interpolate_position_smooth` |  |
 
+### [motion_set_find_animation_f1.c](motion_set_find_animation_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate` | Returns the first nonzero animation entry of an actor's motion set for motion `id`, or the entry read last |
+
+### [motion_set_find_animation_f2.c](motion_set_find_animation_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `MotionSet_FindMotion` | Which animation of a set belongs to motion `id`: the first that is there of the ones it has |
+
 ### [motion_step_sounds.c](motion_step_sounds.c)
 
 | Function | What it does |
@@ -401,6 +511,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Npc_StepMotionEightIdle` | Starts movement way 8 with request 0x640 when the NPC's 0x114C flag is set, then returns to way 0 once done |
+
+### [pair_turn_bone_by_timer_f2.c](pair_turn_bone_by_timer_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Pair_TurnBoneByTimer` | Turns a bone while two of different size hold each other, less and less as the timer runs out |
 
 ### [player.c](player.c)
 
@@ -474,7 +592,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_RunSecondaryAction` | Runs the action's after-step (jtbl_006DECD0 by act[0]) |
 | `Char_ActAppear` | Action 0: the character appears (then the action's kind runs at once) |
 | `Char_RunKindStep` | Clears the status bit before calling the handler for this step of the action |
-| `Char_GetTurnSpeed` |  |
+| `Char_GetTurnSpeed` | How fast the character turns this frame (0x10000 a turn): by its action, condition and weapon, doubled at 30 fps; while aiming (0xBA0 & 0x2000) scaled by how ... |
 | `Char_StepTurn` | Kind 1/2 of action 1: turning on the spot (act[1] 1 one way, else the other) |
 | `Char_GetDistance` | How far pos is from o |
 | `Char_GetFloorDistance` | How far pos is from o across the floor (the height left out) |
@@ -1136,8 +1254,8 @@ Drafts that do not match the game yet: `advance_actor_motion_with_temporary_node
 | `func_0063D070` | Combines two held items (File 1's combine_items): a recipe that applies at once is done on the spot, anything else starts the combine action on the actor |
 | `func_0063DF50` | Tells whether the item in the character's hand is item 0x13 |
 | `func_0063E070` | In scene 0x14, case 0 gives a character flag 0x10000000 and 6 minutes of frames (by the frame rate) in unkC62 |
-| `func_0063E590` | Returns a bit for the side a direction points to on each axis: 1 +z, 2 +x, 4 -z, 8 -x |
-| `func_0063E600` | Returns which of the sides in the actor's mask unk2B (bits as in func_0063E590) a direction points to |
+| `func_0063E590` |  |
+| `func_0063E600` |  |
 | `func_0064BDD0` | Holds motion 0x1011, turning the actor one way in substate 0x4E and the other in 0x4F; a motion change sends it to substate 0x4A |
 | `func_0064BF20` | Holds motion 0x1015, turning the actor one way in substate 0x51 and the other in 0x52; a motion change sends it to substate 0x4A |
 | `func_0064A530` | Finishes a head-look request: when the flag at 0xB54 bit 2 is set it clears it and re-runs Char_UpdateHeadLook (mode 0 while 0xB48 is 2, else mode 4 and the ... |
@@ -1266,7 +1384,6 @@ Drafts that do not match the game yet: `advance_actor_motion_with_temporary_node
 | `bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree` | Starts the requested motion on its timeline, updates the pose and rebuilds the model's node matrices |
 | `Npc_EvalTimelinePose` | Evaluates an actor's timeline pose from its keyframe (single key when endFrame is 0xFFFF, else quadratic Bezier position and linear degree-to-angle ... |
 
-
 ### [player_30_f2.c](player_30_f2.c)
 
 **File 2 only.**
@@ -1313,8 +1430,8 @@ Drafts that do not match the game yet: `advance_actor_motion_with_temporary_node
 | `publish_terminal_state` | For the local player's actor: sends its full state and, if it carries held-item flags, an item event, while the actor is briefly in action 0x30; then restores ... |
 | `func_0063E180` | Offline, scales a partner's two counters at 0x138 and 0x14E by the difficulty's factor (D_00728430) |
 | `func_0063E290` | The room object record under the actor, when its height is within 90 units of the actor's; NULL otherwise |
-| `func_0063E350` | Works out where a room object stands: the grid's origin plus 50 units a tile and 25 a half tile |
-| `func_0063E440` | Finds how far a room object's item object must move to stand 51 units from the object's place, along the line between them on the ground: writes the move to ... |
+| `func_0063E350` |  |
+| `func_0063E440` |  |
 | `reset_player_frame_and_step` | Clears the actor's per-frame fields, then runs the start-of-frame helpers (position displacement and matrix) |
 | `func_0065A490` | Whether player `id` cannot be caught: not in the game or down, failing the id's flag test, in state 0x1A, 0xA0 or 0xB0 (byte 0x54B), in state 0x90 with byte ... |
 | `claim_timed_slot` | Claims or releases a player's timed slot and, in a running session, sends the new state to the other players |
@@ -1958,6 +2075,16 @@ Drafts that do not match the game yet: `func_00661020`.
 | `Char_TurnWithPartner` | Turns the two about the place between them, faster for a player with status flag 0x800000, and puts both where they belong |
 | `Char_StepLeanOnPartner` | Steps 0xA3 to 0xAC: is held at the shoulder by its partner, with some health back when it lay on the floor, and comes off when the partner lets go |
 
+### [shoulder_partner_steps_port2_f2.c](shoulder_partner_steps_port2_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Char_TurnWithPartner` |  |
+| `Char_StepLeanOnPartner` |  |
+| `Char_StepSupportPartner` | Walks with a partner on the shoulder: stands again when the partner is gone, let go, dead or in another room; else plays both motions together, by the way it ... |
+
 ### [sphere_capsule.c](sphere_capsule.c)
 
 | Function | What it does |
@@ -1971,6 +2098,15 @@ Drafts that do not match the game yet: `func_00661020`.
 |---|---|
 | `turn_left` | How far a character still has to turn |
 | `Char_StepToDoorSpot` | Brings a character to the spot (moveStart) and heading (moveHeading) from which it goes through a door, a step a call; `how` is 0 when it walks, 1 to slide ... |
+
+### [vec_blends_with_speed_f2.c](vec_blends_with_speed_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `interpolate_position_smooth` |  |
+| `Vec3_BlendSpeedingUp` | Finds the point between two that is reached at a time, faster and faster |
 
 ### [walk_through_door_steps_f2.c](walk_through_door_steps_f2.c)
 

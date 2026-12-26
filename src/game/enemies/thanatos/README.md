@@ -117,6 +117,14 @@ Drafts that do not match the game yet: `func_006C0BE0`.
 | `Thanatos_CountTargetApartFrames` | Counts up how long the two sides have stood in different zones of the room (scenarios 0x50 and 0x56 only) and clamps the count to three seconds |
 | `Thanatos_ShouldLeaveForTarget` | Checks whether Thanatos has stayed on another floor band from its target for three seconds in scenarios 0x50 or 0x56, and if so picks the jump node and flags ... |
 
+### [thanatos_door_floor_f2.c](thanatos_door_floor_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Thanatos_CompareDoorFloor` | Whether his next door is on another floor of the room: 0 there is no way, 1 the same floor, 2 above, 3 below |
+
 ### [thanatos_get_room_floor_band.c](thanatos_get_room_floor_band.c)
 
 | Function | What it does |

@@ -1087,7 +1087,7 @@ s32 check_code(u8 c) {
     return 1;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
+/* NOT USED BY FILE 2: its own is in game/talk/speech/speech_update_f2.c. */
 /* Plays speech s on channel ch (0 ours, 1 the other's): fades in each line of its text, shows it
    letter by letter (some letters garbled when the speaker's unkDB8 is set), holds it, fades it out,
    and goes on to the next line.

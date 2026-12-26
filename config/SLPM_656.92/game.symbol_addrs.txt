@@ -3604,3 +3604,7 @@ D_00751970 = 0x00751970;
 D_0075197C = 0x0075197C;
 D_0048B5B0 = 0x00490810;
 D_0071A1E0 = 0x0071A1E0;
+play_continue_movie = 0x0034DEE0; // type:func guess
+play_ending_movie = 0x0034DCB0; // type:func guess
+play_game_over_movie = 0x0034DDF0; // type:func guess
+play_movie_sound = 0x0034DBC0; // type:func guess

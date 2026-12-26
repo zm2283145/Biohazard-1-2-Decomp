@@ -204,6 +204,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_StartFirstMotion` | Starts the motion of a licker that has just been set up: lying down in action 4 (0x2C in step 3, else 0x30), else motion 0 |
 | `Licker_RestoreStepMotion` | Goes back to the motion of the given step after the licker has changed to another surface (File 2's step numbers: File 1's 11 and 17 are 14 here, and 12 is ... |
 
+### [licker_start_and_update_f2.c](licker_start_and_update_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Licker_InitF2` | Sets it up: the surface it hangs on, its health, and its first action by its set |
+| `Licker_UpdateF2` | Runs it for a frame: its target, a hit, its action, how it moves and changes to another surface, and what it tells the others |
+
 ### [licker_steps_f2.c](licker_steps_f2.c)
 
 **File 2 only.**
@@ -251,6 +260,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_TakeHit` | Takes a hit, as Dog_TakeHit: frees a player it holds, applies the damage and marks its set dead, then picks the reaction |
 | `Licker_FollowSurfaceEdge` | Probes the floor and ceiling height bounds and three segment steps ahead of a clinging licker, wrapping onto the adjoining surface at step 15 or snapping back ... |
 
+### [licker_take_hit_f2.c](licker_take_hit_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Licker_TakeHitF2` | Takes a hit: the damage, and which step it goes to by its surface and how strong the hit was |
+
 ### [licker_turn_and_hidden_steps.c](licker_turn_and_hidden_steps.c)
 
 | Function | What it does |
@@ -261,6 +278,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `tick_spin_in_place` | Action 1, step 3 |
 | `Licker_FadeOutStep` | Action 4, step 8 |
 | `Licker_HiddenSignalStep` | Action 5, step 4 |
+
+### [licker_turn_onto_surface_f2.c](licker_turn_onto_surface_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `face_along` | Turns it to look from one place to another |
+| `Licker_TurnOntoSurface` | Goes over to the wall, floor or ceiling that is right before it |
 
 ### [licker_walk_route.c](licker_walk_route.c)
 

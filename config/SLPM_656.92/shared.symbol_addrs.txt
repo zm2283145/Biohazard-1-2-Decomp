@@ -2,9 +2,6 @@
 // functions and variables that are the same as File 1's, so the same C builds for both games; f2_ marks a
 // File 2 symbol whose address name File 1 also uses for something else.
 f2_func_00100000 = 0x00100000; // type:func
-D_0010012C = 0x0010012C;
-D_00100158 = 0x00100158;
-D_00100178 = 0x00100178;
 Newlib_SysExit_Thunk = 0x00100218; // type:func
 thread_exit_syscall_with_embedded_cdvd_callback_registration_entry_candidate = 0x00100220; // type:func
 _sceCd_cd_callback = 0x001002B8; // type:func
@@ -487,7 +484,6 @@ InitTLB32MB = 0x0011CD90; // type:func
 func_0011D040 = 0x0011CFC0; // type:func
 D_0011D140 = 0x0011D0C0;
 D_0011D280 = 0x0011D200;
-D_0011D37C = 0x0011D2FC;
 DIntr = 0x0011D320; // type:func
 EIntr = 0x0011D378; // type:func
 supplement_crt0 = 0x0011D390; // type:func

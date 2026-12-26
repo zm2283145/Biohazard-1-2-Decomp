@@ -9,7 +9,7 @@ partly decompiled; its code is reproduced as it is, with nothing bypassed or cha
 | Game | Functions | Hand-written | Matching | Left |
 |---|---|---|---|---|
 | File 1 | 14,638 | 164 | 14,471 (100.0%) | 3 |
-| File 2 | 15,626 | 167 | 15,354 (99.3%) | 105 |
+| File 2 | 15,622 | 167 | 15,452 (100.0%) | 3 |
 
 Hand-written functions were never C (Sony's kernel call stubs, kernel-register routines, the start code).
 They're counted apart: percentages are of the other functions, so 100% can be reached.
@@ -18,8 +18,8 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 
 | Part | Contents | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|---|
-| main | engine, sound, video, system libraries | 5,195 / 5,196 (100.0%) | 1 | 5,287 / 5,293 (99.9%) | 6 | 164 / 167 |
-| game | gameplay: enemies, items, scenarios | 4,557 / 4,559 (100.0%) | 2 | 5,162 / 5,261 (98.1%) | 99 | 0 / 0 |
+| main | engine, sound, video, system libraries | 5,195 / 5,196 (100.0%) | 1 | 5,287 / 5,289 (100.0%) | 2 | 164 / 167 |
+| game | gameplay: enemies, items, scenarios | 4,557 / 4,559 (100.0%) | 2 | 5,260 / 5,261 (100.0%) | 1 | 0 / 0 |
 | netwk | online lobby and networking | 2,385 / 2,385 (100.0%) | 0 | 2,395 / 2,395 (100.0%) | 0 | 0 / 0 |
 | nethttp | HTTPS library | 1,551 / 1,551 (100.0%) | 0 | 1,551 / 1,551 (100.0%) | 0 | 0 / 0 |
 | single | offline mode | 328 / 328 (100.0%) | 0 | 347 / 347 (100.0%) | 0 | 0 / 0 |
@@ -33,10 +33,10 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 
 | Kind | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|
-| Capcom game code | 9,315 / 9,317 (100.0%) | 2 | 10,109 / 10,209 (99.0%) | 100 | 2 / 4 |
-| CRI ADX and Sofdec | 2,890 / 2,890 (100.0%) | 0 | 2,892 / 2,893 (100.0%) | 1 | 2 / 2 |
+| Capcom game code | 9,315 / 9,317 (100.0%) | 2 | 10,207 / 10,208 (100.0%) | 1 | 2 / 4 |
+| CRI ADX and Sofdec | 2,890 / 2,890 (100.0%) | 0 | 2,892 / 2,892 (100.0%) | 0 | 2 / 2 |
 | HTTPS library | 1,551 / 1,551 (100.0%) | 0 | 1,551 / 1,551 (100.0%) | 0 | 0 / 0 |
-| Sony runtime libraries | 652 / 653 (99.8%) | 1 | 650 / 654 (99.4%) | 4 | 162 / 165 |
+| Sony runtime libraries | 652 / 653 (99.8%) | 1 | 650 / 652 (99.7%) | 2 | 162 / 165 |
 | Sony DNAS | 28 / 28 (100.0%) | 0 | 40 / 40 (100.0%) | 0 | 0 / 0 |
 | Other | 35 / 35 (100.0%) | 0 | 112 / 112 (100.0%) | 0 | 0 / 0 |
 <!-- /progress -->
@@ -48,9 +48,9 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 |---|---|---|---|---|---|
 | US File 1 v1.01 | 14,659 | 12,320 (84.0%) | 2,339 | 4,205 (92.2%) | 354 |
 | US File 1 v2.00 | 14,669 | 12,181 (83.0%) | 2,488 | 4,199 (92.1%) | 360 |
-| US File 2 | 15,710 | 12,029 (76.6%) | 3,681 | 4,388 (83.3%) | 877 |
+| US File 2 | 15,710 | 12,084 (76.9%) | 3,626 | 4,443 (84.4%) | 822 |
 | PAL File 1 | 9,926 | 8,435 (85.0%) | 1,491 | 3,907 (86.2%) | 625 |
-| PAL File 2 | 15,339 | 10,937 (71.3%) | 4,402 | 4,088 (77.6%) | 1,181 |
+| PAL File 2 | 15,339 | 10,981 (71.6%) | 4,358 | 4,132 (78.4%) | 1,137 |
 <!-- /region progress -->
 
 These discs have no function list, so the totals are estimates. `tools/region_functions.py` finds where each function

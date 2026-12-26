@@ -35,6 +35,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `constrain_xz_movement_by_room_grid_footprint_and_bounded_slide_candidate` | Holds a character's move from one place to another against the objects of the room, and gives where it ends |
 
+### [grid_get_pos_f2.c](grid_get_pos_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Grid_SetClimbStart` | Sets where a character has to stand to climb onto an object: before its side, not too near a corner |
+
 ### [grid_rebuild_occupancy_f2.c](grid_rebuild_occupancy_f2.c)
 
 **File 2 only.**
@@ -58,7 +66,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `RoomObj_GetAreaCorners` | The four corner points of slot s's own area: its size (w x h cells) turned by its heading, 10 units larger |
 | `RoomObj_LoadGrid` | With D_0023BF54: when a slot is for this room, takes d (and sets gRoomObjectsActive) |
 | `resolve_room_grid_object_rotated` | The cells (x0, y0, x1, y1) slot s takes for its turn |
-| `RoomObj_GetPos` | Where slot s's thing stands: the room's origin plus its cells (50 units each), centred on what it takes up |
+| `RoomObj_GetPos` |  |
 | `RoomObj_UpdatePos` | Puts slot s (and its thing) where it stands |
 | `RoomObj_MakeAreas` | (Re)makes slot s's areas: its own, its sides and its top, by its kind |
 | `RoomObj_AddCollision` | Slot s's box (its cells, at least 300 units high unless it has side areas) as collision walls; a side with something within 90 units in front of it is pushed ... |
@@ -318,5 +326,27 @@ Drafts that do not match the game yet: `RoomObj_AddCollision`.
 | `RoomModel_UpdatePushed` | Updates the model of a thing: starts it moving when a push begins, with its place in the grid and the message for the others, and keeps the thing where the ... |
 | `RoomModel_StepPushed` | Moves a thing by 50 units the way it is pushed: faster for a strong character, and faster still for two |
 | `animate_y_translation_child_second_copy` |  |
+
+### [room_model_start_f2.c](room_model_start_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Flags_HasBit` | Whether a bit of a half-word is set |
+| `RoomModel_StartDoorProgram` | Starts the movement of a door's model that goes with what the character does at it |
+
+### [room_object_push_f2.c](room_object_push_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Turn` | Turns a direction round, or makes it longer |
+| `GridRecord_GetPosition` | Works out where a room object stands: the grid's corner plus 50 game units a square and 25 a half square |
+| `func_0063E440` | How far a room object's item (the thing it carries) must move to stand 51 game units from the object's place, on the ground only |
+| `Dir_ToBits` | Returns a bit for the side a direction points to on each axis: 1 +z, 2 +x, 4 -z, 8 -x |
+| `func_0063E600` | Returns which of the sides a direction points to, of those the object allows (a set of side marks it keeps, sides, with the bits of Dir_ToBits) |
+| `func_0063E650` | How far a character must move to stand clear of a room object: off the nearest side that the object allows, 11 game units beyond its edge |
 
 Made by `tools/signs.py`.

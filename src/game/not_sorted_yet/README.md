@@ -317,6 +317,21 @@ Drafts that do not match the game yet: `RoomCamera_UpdateOverride`.
 | `refresh_actor_control_and_snapshot_current_substate_candidate` | Starts the timer of an enemy's reaction: online, when another player runs the enemy, its enemy set's timer restarts by difficulty (plus 2 up to 255); otherwise ... |
 | `refresh_actor_control_and_store_explicit_substate_candidate` | The same as the function before it, but keeps the given step instead of the current one |
 
+### [fall_stand_and_motion_steps_f2.c](fall_stand_and_motion_steps_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Pose_FallForward` | A falling pose: a body part or an item that tumbles forward and falls to the floor |
+| `Char_StartStanding` |  |
+| `Sound_StepPositional` |  |
+| `Variant_KeepOrPickMotion` |  |
+| `Enemy_PlayMotion2Step` |  |
+| `Enemy_PlayOrContinueMotion` |  |
+| `Enemy_RunFrameSavingPlace` |  |
+| `Crowd_DebugMoveFigure` | Moves one figure of the crowd with the second controller, ten game units at a time, and shows where it is |
+
 ### [func_005E30B0_f1.c](func_005E30B0_f1.c)
 
 **File 1 only.**
@@ -1287,7 +1302,7 @@ Drafts that do not match the game yet: `CollisionProxy_LoadRoomRecords`.
 
 | Function | What it does |
 |---|---|
-| `Pose_FallForward` | A falling effect: it starts a fall at speed -2, moves forward by one and a half times its facing and down by the fall speed, and when it reaches the floor ... |
+| `Pose_FallForward` |  |
 | `Char_StartStanding` | Puts the character in action 1, step 0 and starts its standing motion |
 | `request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate` | A task for a sound that follows a place: it starts the sound at the volume and pan the listener's position gives and, each update, eases them toward the new ... |
 | `select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30` | Starts a motion from the given frame, blended over 10 frames in action 1, unless it is playing already, in which case the animation just goes on |

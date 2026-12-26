@@ -1251,6 +1251,7 @@ void *func_0063E290(ActorD *a) {
 /* Works out where a room object stands: the grid's origin plus 50 units a tile and 25 a half tile. Leaves `out` alone
    when the record is unused.
    File 2 only. */
+#if 0
 static void func_0063E350(Vec3 *out, DirRecord *r) {
     if (r == NULL || r->active == 0) {
         return;
@@ -1263,10 +1264,12 @@ static void func_0063E350(Vec3 *out, DirRecord *r) {
         out->z += 0.5f * (50.0f * r->hz);
     }
 }
+#endif
 
 /* Finds how far a room object's item object must move to stand 51 units from the object's place, along the line between
    them on the ground: writes the move to `out` and returns 0, or returns 1 when they are less than a unit apart.
    File 2 only. */
+#if 0
 s32 func_0063E440(DirRecord *r, Vec3 *out) {
     Vec3 pos;
     Vec3 delta;
@@ -1291,6 +1294,7 @@ s32 func_0063E440(DirRecord *r, Vec3 *out) {
     *out = dir;
     return 0;
 }
+#endif
 
 /* Clears the actor's per-frame fields, then runs the start-of-frame helpers (position displacement and matrix).
    File 2 only. */

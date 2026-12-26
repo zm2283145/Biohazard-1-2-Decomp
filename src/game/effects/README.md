@@ -114,6 +114,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Effect_UpdateFallingFlare` | Falls, turning, from one of five points of its source, then fades out |
 | `Task_SoundWhenSwingPasses` | Makes one of two sounds when an effect that swings passes a point: up or down, in one of its two directions |
 
+### [effect_place_part_by_track_f2.c](effect_place_part_by_track_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `sample_piece` | Reads a part's colours from their channels |
+| `Effect_PlacePartByTrack` | Places a part of an effect by its motion for this frame: place, turn, size and picture |
+
 ### [effect_random_angle_and_follow_f2.c](effect_random_angle_and_follow_f2.c)
 
 **File 2 only.**
@@ -208,6 +217,30 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Effect_InitSpark` | Starts a drifting spark: shows it at its start position with two random spins, an upward speed and a random sideways drift, for 5 frames before it fades |
 
+### [effect_spawn_at_muzzle_f2.c](effect_spawn_at_muzzle_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Effect_SpawnAtMuzzle` | Makes the effect of a weapon at its muzzle, by `kind`: smoke, fire, a held spray or a tinted flash |
+
+### [effect_spawn_burst_around_f2.c](effect_spawn_burst_around_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Effect_SpawnBurstAround` | Throws a handful of pieces about a spot |
+
+### [effect_spawn_held_spray_f2.c](effect_spawn_held_spray_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Effect_SpawnHeldSpray` | Makes the spray of a weapon that is held down |
+
 ### [effect_spawns_and_flash_f2.c](effect_spawns_and_flash_f2.c)
 
 **File 2 only.**
@@ -228,6 +261,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Effect_SpawnTintedGlintInTurn` | Starts one of three glints by chance at a place, tinted, and works out how long until the next of three turns |
 | `Char_SetPulseLight` | Lights a character brighter and darker again over 14 frames, in the colour of its pulse |
 
+### [effect_start_from_table_f2.c](effect_start_from_table_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Effect_StartFromTable` | Makes the effect of a row: its parts with their models and motions, or, for a row with a delay, a task that starts it later |
+
 ### [effect_texture_offsets_and_spinners.c](effect_texture_offsets_and_spinners.c)
 
 | Function | What it does |
@@ -239,6 +280,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Effect_UpdateSimple` | Updates an effect that samples its parts until its time is below 0 and then frees it; the first call places it at its offset and, with the random-yaw flag, ... |
 | `Effect_UpdateThenFadeOnEventFlag` | Waits for an event flag, plays a sound, then fades the effect out at an accelerating rate and releases it |
 | `Effect_UpdateParentBoundFadeAndEmit` | Samples a parent-bound effect's parts until its timer expires, holds, then fades out and frees it; when bound to a kind-0x1E parent it also spawns rising ... |
+
+### [effect_update_thrown_casing_f2.c](effect_update_thrown_casing_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Effect_UpdateThrownCasing` | Lets a casing fly out of a weapon, turn, and bounce off walls and the floor, with a sound each time |
 
 ### [effect_update_with_sound_f2.c](effect_update_with_sound_f2.c)
 
@@ -300,6 +349,16 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Effect_UpdateStepSplashes` | Splashes at five bones of an enemy whenever one goes into the water, or moves fast in it, but not more often than every half second |
 | `Effect_UpdateHeldSpray` | Keeps a spray at the muzzle of what a character holds, in four turns, and ends when the character stops |
 
+### [effects_weapon_hit_and_shock_f2.c](effects_weapon_hit_and_shock_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `NextRandom` | The next number of a row of random ones, by the one before |
+| `Effect_SpawnWeaponHit` | Makes the effect of a hit where it lands, by the weapon that made it |
+| `Effect_SpawnShockSparks` | Lets sparks fly round a body, or round a spot when there is no body: one big flash and up to eight small ones about it |
+
 ### [landing_effects_f2.c](landing_effects_f2.c)
 
 **File 2 only.**
@@ -307,5 +366,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `RustedRods_SpawnLandingEffect` | A landing effect's update: in step 1 it counts its timer down, then spawns a surface effect 120 units ahead of it and moves on to step 2 |
+
+### [task_pin_part_to_target_head_f2.c](task_pin_part_to_target_head_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `part_of` | A bone of a model |
+| `set_part_pos` | Puts a bone of a model at a place |
+| `Task_PinPartToTargetHead` | Keeps a part of an enemy on the head of the one it holds, as long as motion 0x15F runs |
 
 Made by `tools/signs.py`.

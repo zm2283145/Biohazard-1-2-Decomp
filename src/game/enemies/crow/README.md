@@ -130,6 +130,22 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Crow_StartF2` | Sets up a crow: its shapes and its first step: sitting, in the air, or dead when its set was |
 | `Crow_StartCopyF2` | As Crow_StartF2, for the second kind of crow |
 
+### [crow_step_fly_about_f2.c](crow_step_fly_about_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Crow_StepFlyAbout` | Flies about without a goal: turns now and then, stays at its height, and keeps clear of walls |
+
+### [crow_step_follow_target_f2.c](crow_step_follow_target_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Crow_StepFollowTarget` | Flies after its target, at the height of its head, until it is near enough to attack or has lost it |
+
 ### [perch_and_landing.c](perch_and_landing.c)
 
 | Function | What it does |

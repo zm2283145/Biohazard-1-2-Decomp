@@ -11,8 +11,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [collision/](collision) | Floor heights, walls and triangles of the room | 21 |
-| [lights/](lights) | The room's lighting and fog | 52 |
-| [objects/](objects) | Objects in the room, the grid they stand on, and pushing them | 131 |
+| [lights/](lights) | The room's lighting and fog | 53 |
+| [objects/](objects) | Objects in the room, the grid they stand on, and pushing them | 140 |
 
 ## Files here
 
@@ -42,6 +42,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Job_AskToUseItemHere` | Asks a player who has item 0x2D1E whether to use it here, and for a yes uses it up and sets its flags; one without it is told what is missing |
 | `Job_AskThenSetFlag` | Asks the player in front of a camera, and for a yes sets its event flag with a sound |
 
+### [blink_lamp_job_f2.c](blink_lamp_job_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_BlinkLampForCharacter` | When its flag is set, lets a lamp of the room come on, go dim and come on again, with a sound and a word from the character |
+
 ### [bone_tree_setup_f2.c](bone_tree_setup_f2.c)
 
 **File 2 only.**
@@ -61,6 +69,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Job_RunPressAlong` | Shows lines one after another, with a sound for each, and waits for the button after every one; then it sets its flag |
 | `Job_AskToResetSetCounter` | Shows how many are left of what an enemy set counts and asks whether to count one off |
 
+### [climb_and_press_jobs_port2_f2.c](climb_and_press_jobs_port2_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_RunClimb` |  |
+| `Job_RunPressAlong` |  |
+| `Job_AskToResetSetCounter` |  |
+| `Job_RunStandAtSpot` | Has the player stand at a zone that no one else has claimed; Mark says no, as he is too big for it |
+
 ### [door_damage_and_zone_test_f2.c](door_damage_and_zone_test_f2.c)
 
 **File 2 only.**
@@ -78,6 +97,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Npc_SendRouteArrivePacket` | Samples an enemy set's arrival point, sends packet 0x3A to other players, and refreshes its active enemy |
 | `start_door_slot_program_from_zone` | Chooses a room door slot's program sequence from its door zone, binds its pose, and primes step 1 |
+
+### [door_slide_along_z_f2.c](door_slide_along_z_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `task_slide_door_slot_along_z` | Slides a door along its own way ahead by its keys, with its sounds, leaves it where it ends, and frees itself |
 
 ### [door_slot_motion_f1.c](door_slot_motion_f1.c)
 
@@ -102,6 +129,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Offset` | Sets a door slot's pose from the first segment of its curve at the slot's time, without stepping the slot: the model slot's matrix is turned, slid or lifted by ... |
 | `set_door_slot_pose_from_first_key` |  |
 | `task_swing_door_slot` | Swings the door's model about the vertical axis by the curve of the character's motion group, asking for the curve's sounds as the frames pass |
+
+### [door_spawn_splinters_f2.c](door_spawn_splinters_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Door_SpawnSplinters` | Lets ten splinters fly from a door that is hit, spread over its face, and a puff of dust with them |
 
 ### [enemy_action_dispatch_f2.c](enemy_action_dispatch_f2.c)
 
@@ -167,6 +202,32 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Flags_HasBit` | !! Flags_HasBit |
 | `Door_DamageAndTellOthers` | Damages a door when we play together, a fifth as much while it burns, and tells the others |
 
+### [enemy_set_routes_port2_f2.c](enemy_set_routes_port2_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EnemySet_MoveToRoomOnline` |  |
+| `search_room_route` |  |
+| `get_enemy_type_route_value` |  |
+| `start_enemy_set_route` |  |
+| `poll_enemy_set_door_gate` |  |
+| `func_006B2B60` |  |
+| `run_underbelly_enemy_set_operation` |  |
+| `run_desperate_times_enemy_set_operation` |  |
+| `Flags_HasBit` | !! Flags_HasBit |
+| `Door_DamageAndTellOthers` |  |
+| `EnemySet_RunRouteSteps` | Moves a set of enemies along its route: it waits at each point, passes doors and breaks those that are shut, and when it has died or was left behind it comes ... |
+
+### [five_splashes_job_f2.c](five_splashes_job_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_MakeFiveSplashes` | Makes a splash with its mark on the floor at each of up to five spots, and ends |
+
 ### [guide_and_count_jobs_f2.c](guide_and_count_jobs_f2.c)
 
 **File 2 only.**
@@ -214,6 +275,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 ### [model_keys_f2.c](model_keys_f2.c)
 
 **File 2 only.**
+
+### [pick_music_for_enemy_set_job_f2.c](pick_music_for_enemy_set_job_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_PickMusicForEnemySet` | Changes the music while a set of enemies is about, and back when they are gone |
 
 ### [plate_puzzle_job_f2.c](plate_puzzle_job_f2.c)
 
@@ -561,6 +630,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `RoomData_CopyThreeTables` | Copies the room block as one piece, then points at the three tables in the copy |
 
+### [task_step_model_by_two_curves_f2.c](task_step_model_by_two_curves_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `add_height` | Adds a rise to a height |
+| `Task_StepModelByTwoCurves` | Moves a part of the room along two curves, one across and one up, in the direction the part faces; at the end it writes the part back and frees the task |
+
 ### [turn_two_and_move_job_f2.c](turn_two_and_move_job_f2.c)
 
 **File 2 only.**
@@ -586,5 +664,29 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Zone_SetFlagOnEntry` |  |
 | `Zone_StartReactionOnTouch` |  |
 | `Zone_ShowMessageOnEntryF2` | Shows the zone's line when a player comes in: one of two by a flag, the character's own, or the next one each time |
+
+### [zone_is_for_character_f2.c](zone_is_for_character_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Zone_IsForCharacter` | Whether a zone is for this character: by who runs it, its number or its set |
+
+### [zone_start_walk_through_f2.c](zone_start_walk_through_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Zone_StartWalkThrough` | Lets the one who stepped in walk on through the way out: the door, the place to go to and the heading |
+
+### [zone_trigger_f2.c](zone_trigger_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Zone_Trigger` | Looks for the zones of the room that someone standing at a place sets off in the given way, and starts the first in order of them |
 
 Made by `tools/signs.py`.

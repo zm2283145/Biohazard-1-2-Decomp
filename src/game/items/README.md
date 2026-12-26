@@ -11,7 +11,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [inventory/](inventory) | Carried items: picking up, swapping, using up, sending to other players | 134 |
-| [item_actions/](item_actions) | Giving, taking and swapping items between characters and the room | 58 |
+| [item_actions/](item_actions) | Giving, taking and swapping items between characters and the room | 59 |
 | [room_items/](room_items) | Items lying in the room: setting them up, placing and drawing them | 52 |
 
 ## Files here
@@ -23,6 +23,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Item_LogPlaceUse` | Notes in the log of events which item George or David used, when he is ours, at one of the places where that counts |
+
+### [item_step_weapon_parts_f2.c](item_step_weapon_parts_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Item_StepWeaponParts` | Moves the parts of a weapon that lies in the room or is held, by its six channels of keys |
 
 ### [item_things_and_reports_f2.c](item_things_and_reports_f2.c)
 
@@ -107,5 +115,23 @@ Drafts that do not match the game yet: `func_0061FFC0`.
 | `evaluate_float_time_pairs_linear_and_mark_end_candidate` |  |
 
 Drafts that do not match the game yet: `func_0061FFC0`.
+
+### [items_port2_f2.c](items_port2_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Attack_CalcEnemyDamage` |  |
+| `Attack_CalcPlainDamage` |  |
+| `interpolate_key_pairs_and_mark_end` |  |
+
+### [shot_update_thrown_item_f2.c](shot_update_thrown_item_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Shot_UpdateThrownItem` | Lets a thrown item fly, turn and bounce; one that breaks makes its sound and shot when it lands |
 
 Made by `tools/signs.py`.

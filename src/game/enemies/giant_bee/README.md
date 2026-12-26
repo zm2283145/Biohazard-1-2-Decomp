@@ -149,6 +149,27 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 Drafts that do not match the game yet: `GiantBee_SetStepTimers`.
 
+### [giant_bee_port2_f2.c](giant_bee_port2_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `GiantBee_DescendAndWatchStep` |  |
+| `GiantBee_SinkToFloor` |  |
+| `GiantBee_NoteWaterBelow` |  |
+| `GiantBee_PlaySplashSound` |  |
+| `GiantBee_DieOnFloorStep` |  |
+| `GiantBee_GetUpStep` |  |
+| `GiantBee_Hidden` |  |
+| `GiantBee_StayHidden` |  |
+| `GiantBee_AppearOnWallStep` |  |
+| `GiantBee_StartApproach` |  |
+| `GiantBee_PickAttackOrMove` |  |
+| `GiantBee_ReadStepOnly` | Does nothing in the game |
+| `GiantBee_ApplyTiltAndMove` |  |
+| `GiantBee_SetStepTimers` | Sets the two timers of the bee's step: how long it lasts, by its step and the frame rate, and for a flight the way it goes, which it keeps when it comes from a ... |
+
 ### [giant_bee_steering_f1.c](giant_bee_steering_f1.c)
 
 **File 1 only.**

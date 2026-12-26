@@ -111,6 +111,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `remap_item_content` | Remaps a special item's content and puts it away if it is the item in hand |
 | `report_item_transfer` | Counts an acquisition for statistics: when the owner is not in the excluded states, the local machine reports the item taken from it and the item given to the ... |
 
+### [item_select_use_action_f2.c](item_select_use_action_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Item_SelectUseAction` | Starts the action that goes with the item in the hand: a shot, a throw, a blow, loading, or something special to the character |
+
 ### [use_at_spot_and_swing_f2.c](use_at_spot_and_swing_f2.c)
 
 **File 2 only.**

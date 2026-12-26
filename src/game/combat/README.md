@@ -25,6 +25,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `transform_terminated_model_joint_collision_points_into_world_xyz_candidate` |  |
 | `transform_terminated_collision_points_by_actor_matrix50_candidate` |  |
 
+### [contact_sweep_cone_f2.c](contact_sweep_cone_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Contact_SweepCone` | Looks for the first thing in a cone from a bone, or from the body: a wall or a door shortens it, then the room, then the characters in it |
+
 ### [contact_tables_f1.c](contact_tables_f1.c)
 
 **File 1 only.**

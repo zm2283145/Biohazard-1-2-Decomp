@@ -150,6 +150,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 Drafts that do not match the game yet: `Speech_Update`.
 
+### [speech_update_f2.c](speech_update_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Speech_Update` | Runs what someone says for a frame: fades a line in, shows its letters one by one, some of them spoilt for one who talks badly, and fades it out for the next |
+
 ### [talk_choice_conditions_f2.c](talk_choice_conditions_f2.c)
 
 **File 2 only.**

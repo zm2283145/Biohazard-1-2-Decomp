@@ -52,6 +52,22 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `GamePhase_ResumeSuspendedGame` | Loads the room of the suspended game, puts back what was saved of it, fades in and goes on to phase 2 |
 
+### [game_phase_run_ending_f2.c](game_phase_run_ending_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `GamePhase_RunEnding` | Runs the end of a game played alone: the film for being dead, for going on or for the ending with its names, then the result |
+
+### [game_phase_run_ending_online_f2.c](game_phase_run_ending_online_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `GamePhase_RunEndingOnline` | Runs the end of a game played online: like the one alone, but waits for the others and goes back to their room |
+
 ### [game_phase_scenario_intro_f1.c](game_phase_scenario_intro_f1.c)
 
 **File 1 only.**

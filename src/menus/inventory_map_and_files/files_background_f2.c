@@ -1,8 +1,9 @@
 // cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 2 ONLY | menus > inventory map and files > files_background_f2.c */
-#define UPSTREAM_F2_PORT 1
-/* File 2's menu background: how a sprite of it is put in the drawing packet, the strip of tabs, and the virus picture
-   with its drifting sparks. */
+#define UPSTREAM_F2_PORT_2 1
+#include "common.h"
+/* File 2's menu background: how a sprite of it is put in the drawing packet, the strip of tabs, the panels of the item
+   page, and the virus picture with its drifting sparks. */
 
 #include "files_background_f2.h"
 
@@ -14,8 +15,7 @@ static void write_dma_tag(u32 *p, u32 n);
    when the menu's background picture is drawn (append_background_sprite).
    Name: worked out from what it does (first given by a fan's label list).
    Games: File 2 only.
-   Versions: Japanese.
-   File 2 only. */
+   Versions: Japanese. */
 static u64 *append_sprite_blend_state(u64 *p, u32 blend, s32 mode) {
     switch (mode) {
     case 0:
@@ -99,12 +99,11 @@ static u64 *append_sprite_blend_state(u64 *p, u32 blend, s32 mode) {
 
 /* Writes the graphics chip's picture settings for a picture of width w and height h: where the picture is in the
    chip's memory (tbp) and where its colour list is (cbp), with an order to forget the old picture first when flush
-   is set. The chip wants each size as a D_0023B790 of two, so it works those out from w and h. Runs when the menu's
+   is set. The chip wants each size as a power of two, so it works those out from w and h. Runs when the menu's
    background picture is drawn (append_background_sprite).
    Name: worked out from what it does (first given by a fan's label list).
    Games: File 2 only.
-   Versions: Japanese.
-   File 2 only. */
+   Versions: Japanese. */
 static u64 *append_sprite_texture_setup(u64 *p, s32 tbp, s32 cbp, s32 w, s32 h, s32 flush, s32 filter) {
     s32 tw;
     s32 th;
@@ -185,8 +184,7 @@ static void write_dma_tag(u32 *p, u32 n) {
    Runs when Menu_DrawVirusPicture, draw_screen_tab_strip, queue_menu_background and 1 more call it.
    Name: worked out from what it does.
    Games: File 2 only.
-   Versions: Japanese.
-   File 2 only. */
+   Versions: Japanese. */
 static void append_background_sprite(FileBgSprite *spr) {
     FileBgPart *part;
     FileBgPrev *prev;
@@ -284,8 +282,7 @@ static void write_background_scroll_uv(FilesBackground *t, s64 *out) {
    Runs when queue_menu_background calls it.
    Name: worked out from what it does.
    Games: File 2 only.
-   Versions: Japanese.
-   File 2 only. */
+   Versions: Japanese. */
 void draw_screen_tab_strip(void) {
     FileBgSprite spr;
     s32 i;
@@ -305,13 +302,168 @@ void draw_screen_tab_strip(void) {
     write_background_scroll_uv(bg, bg->tabUv[bg->uvSlot]);
 }
 
+/* Draws the panels of the item page: the moving stripes in the colour of the health, a panel for each player, the frame
+   round the chosen cell, and the list of what can be done with it. The number it gets is not used.
+   File 2 only. */
+void Menu_DrawItemPagePanels(s32 onlySpark) {
+    s32 j;
+    FileBgSprite *t;
+    s16 *place;
+    s32 k;
+    u8 *list;
+    s16 x;
+    s32 row;
+    s16 y;
+    s32 who;
+    s32 i;
+    u32 *clut;
+    FilesBackground *bg = gFilesBackground;
+    s32 level;
+    s32 bottom;
+    s32 n;
+    s32 left;
+    FileBgSprite spr;
+
+    t = D_00740700;
+    bottom = ((u8 *)gMenuPlayerHealth)[gGamePlayerNo[0]];
+    if (bottom > 3) {
+        return;
+    }
+    bg->unk7C += 0x18;
+    if (bg->unk7C >= 0x280) {
+        bg->unk7C = -0x30;
+    }
+    for (i = 0; i < 7; i++, t++) {
+        spr = *t;
+        if (i == 1) {
+            spr.v = (s16)bottom * 64;
+        }
+        if (i == 2) {
+            clut = bg->clut;
+            clut += 241;
+            for (j = 1; j < 16; j++) {
+                *clut = (*clut & 0xFF000000) | (D_00740660[bottom] & 0xFFFFFF);
+                clut++;
+            }
+            spr.x = bg->unk7C;
+        }
+        if (i >= 4) {
+            spr.color = D_00740650[bottom];
+        }
+        append_background_sprite(&spr);
+    }
+    k = 0;
+    spr = D_00740800;
+    spr.x += D_0073F9C0[k].x;
+    spr.y += D_0073F9C0[k].y;
+    if (gItemSelecting[0] == 1) {
+        spr.color = 0x19003000;
+    } else {
+        spr.color = 0x19300000;
+    }
+    append_background_sprite(&spr);
+    for (k++; k < 4; k++) {
+        i = gUiScreen->players[k];
+        if (i != 0xFF) {
+            spr = D_00740800;
+            spr.x += D_0073F9C0[k].x;
+            spr.y += D_0073F9C0[k].y;
+            if (8 == gUiScreen->itemCursor[i] && D_00720B80.boxOpen[i] == 1) {
+                spr.h *= 2;
+            }
+            spr.color = 0x19300000;
+            append_background_sprite(&spr);
+            if (i != gGamePlayerNo[0] && D_00720B80.boxOpen[i] == 0 && gPlayers[i].character == 6) {
+                spr.y += 0x62;
+                spr.color = 0x19003000;
+                append_background_sprite(&spr);
+            }
+        }
+    }
+    if (gItemSelecting[0] == 0) {
+        append_background_sprite(D_00740824);
+    }
+    for (i = 0; i < 4; i++) {
+        if (gUiScreen->players[i] == gUiScreen->sel) {
+            break;
+        }
+    }
+    place = D_0073FF60[i];
+    if (gItemPagePart[0] == 1 && gItemMessageShown[0] == 0) {
+        goto standard;
+    }
+    if (gItemMessageShown[0] != 0) {
+        goto other;
+    }
+    if (gBoxPickEnded[0] != 0) {
+        if (gUiScreen->sel == gGamePlayerNo[0] && gItemRequestRow[0] == 4) {
+            goto standard;
+        }
+        row = gItemRequestRow[0];
+        if (row % 2 != 0) {
+            place++;
+        }
+        y = D_0024A218[(u8)row / 2];
+        x = *place;
+        goto draw;
+    }
+    if (gItemMessageShown[0] == 0) {
+        goto popup;
+    }
+other:
+    row = gBoxTargetRow[0];
+    if (row == 4) {
+        goto standard;
+    }
+    if (row % 2 != 0) {
+        place++;
+    }
+    y = D_0024A218[(u8)row / 2];
+    x = *place;
+    goto draw;
+standard:
+    x = D_0024A220.x;
+    y = D_0024A220.y;
+draw:
+    spr = D_00740848[0];
+    spr.uvSlots = (void **)bg->tabUv;
+    spr.x = x;
+    spr.y = y;
+    append_background_sprite(&spr);
+    write_background_scroll_uv(bg, bg->tabUv[bg->uvSlot]);
+popup:
+    if (gItemPopupOpen[0] != 0) {
+        list = gItemActionLists[gItemPopupKind[0]];
+        if (list != NULL) {
+            spr = D_0074086C[0];
+            for (j = 0; *list != 0xFF; list++, j++) {
+                bottom = D_0073FB60[j].y + 3;
+                left = D_0073FB60[j].x + 7;
+                spr.x = D_0073FB60[j].x + 7;
+                spr.y = bottom;
+                append_background_sprite(&spr);
+                if (gItemChoice[0] == j) {
+                    spr = D_00740890[0];
+                    spr.uvSlots = (void **)bg->tabUv;
+                    spr.x = left;
+                    spr.y = bottom;
+                    append_background_sprite(&spr);
+                    write_background_scroll_uv(bg, bg->tabUv[bg->uvSlot]);
+                    spr = D_0074086C[0];
+                }
+            }
+        }
+    }
+    append_background_sprite(D_007408FC);
+    append_background_sprite(D_00740920);
+}
+
 /* Keeps spark i of the files screen's background inside its box (x 522 to 580, y 334 to 392 on screen): a spark
    that reaches an edge is put back on it and turns round on that axis. Runs every frame for each spark while the files
    screen is up.
    Name: worked out from what it does.
    Games: File 2 only.
-   Versions: Japanese.
-   File 2 only. */
+   Versions: Japanese. */
 static void bounce_spark_in_box(s32 i) {
     FilesBackground *bg = gFilesBackground;
 
@@ -338,8 +490,7 @@ static void bounce_spark_in_box(s32 i) {
    Runs when Menu_DrawVirusPicture calls it.
    Name: worked out from what it does.
    Games: File 2 only.
-   Versions: Japanese.
-   File 2 only. */
+   Versions: Japanese. */
 void Menu_MoveVirusSparks(void) {
     s32 n;
     s32 i;
@@ -363,14 +514,14 @@ void Menu_MoveVirusSparks(void) {
             } else {
                 bg->ang[i] = (bg->ang[i] - 0x1000) & 0xFFFF;
             }
-            wave = flSin(D_00239CB0 * (f32)(bg->ang[i] & 0xFFFF) / 65536.0f);
+            wave = flSin(D_002491B4 * (f32)(bg->ang[i] & 0xFFFF) / 65536.0f);
             bg->step[i].x = wave * bg->vel[i].x;
             bg->step[i].y = wave * bg->vel[i].y;
         }
         if (bg->unk42C[i] == 0) {
             bg->unk56C[i] = random_number(1) % 2;
-            bg->vel[i].x = 0.5f * flSin(D_00239CB0 * (f32)(s32)random_number(1) / 65536.0f);
-            bg->vel[i].y = 0.5f * flCos(D_00239CB0 * (f32)(s32)random_number(1) / 65536.0f);
+            bg->vel[i].x = 0.5f * flSin(D_002491B4 * (f32)(s32)random_number(1) / 65536.0f);
+            bg->vel[i].y = 0.5f * flCos(D_002491B4 * (f32)(s32)random_number(1) / 65536.0f);
         }
         bg->pos[i].x += bg->step[i].x;
         bg->pos[i].y += bg->step[i].y;
@@ -383,8 +534,7 @@ void Menu_MoveVirusSparks(void) {
    Runs when queue_menu_background calls it.
    Name: worked out from what it does.
    Games: File 2 only.
-   Versions: Japanese.
-   File 2 only. */
+   Versions: Japanese. */
 void Menu_DrawVirusPicture(void) {
     FileBgSprite *t;
     FileBgSprite spr;

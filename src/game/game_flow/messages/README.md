@@ -127,6 +127,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Msg_PlayQueued` |  |
 | `Msg_BeginNext` | Takes the next queued message: collects the players it is for (those in the room of its item's owner, or all), loads it and starts the fade |
 
+### [message_room_release_f2.c](message_room_release_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Msg_ReleaseRoomAndListChars` | Lets go of the room's models, effects and motions, and lists the characters that take part in the message |
+
 ### [receive_room_message_f2.c](receive_room_message_f2.c)
 
 **File 2 only.**

@@ -12,7 +12,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|---|
 | [command_steps/](command_steps) | The steps a computer-run character goes through to carry out each command | 38 |
 | [commands/](commands) | What the computer-run characters are told to do, and the state each command is in | 100 |
-| [scripted_jobs/](scripted_jobs) | Jobs a room's script gives the computer-run characters | 53 |
+| [scripted_jobs/](scripted_jobs) | Jobs a room's script gives the computer-run characters | 54 |
 
 ## Files here
 
@@ -53,6 +53,23 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Npc_SetUpFromTable` | Sets up an extra character from its row: health, virus, speed, damage and size |
 | `Command_RouteResult` |  |
 | `Talk_AnswerOrStart` | Answers who spoke to the character, or for a player starts the first line whose conditions are met |
+
+### [npc_wait_for_flag_f2.c](npc_wait_for_flag_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `set_way` | Starts a way to go, from its first step |
+| `Npc_WaitForFlagThenWalk` | Waits until the NPC's event flag is set, then walks to a spot, or does what its record says |
+
+### [npc_walk_route_f2.c](npc_walk_route_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Npc_WalkRouteToNextRoom` | Walks an NPC to the end of its way and on through the door to the next room |
 
 ### [npc_way_to_player_f2.c](npc_way_to_player_f2.c)
 

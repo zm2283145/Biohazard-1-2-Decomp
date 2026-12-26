@@ -246,6 +246,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `AlphaHunter_ApplyAimTurns` | Turns the model nodes of the work block's two turns, and clears both unless the floor is of kind 1 |
 | `AlphaHunter_EaseAimBack` | Brings the first angle of both turns back toward 0, by 0x200 a frame |
 
+### [alpha_hunter_thrown_f2.c](alpha_hunter_thrown_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `AlphaHunter_StepThrown` | Is thrown to the front or the back by a hit, lands, and gets up or stays down |
+
 ### [glide.c](glide.c)
 
 | Function | What it does |

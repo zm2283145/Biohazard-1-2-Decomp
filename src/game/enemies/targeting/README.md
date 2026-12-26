@@ -10,6 +10,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [distance_score.c](distance_score.c)
 
+### [enemy_pack_interest_f2.c](enemy_pack_interest_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `get_sent_interest` | The part of an interest that is sent |
+| `Enemy_PackTopInterests` | Picks the four targets the enemy wants most, players and computer characters, writes them to `out` as (interest, kind, number) in one number each, and forgets ... |
+
 ### [enemy_score_all_f2.c](enemy_score_all_f2.c)
 
 **File 2 only.**

@@ -20,6 +20,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Scr_SetFlagWhenEnemiesInZone` | Op 0x167 raises the event or scene flag for enemies with scene flag args[3] |
 
+### [job_fade_room_parts_f2.c](job_fade_room_parts_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_FadeRoomParts` | Fades up to four models of the room in while an event flag is set, and out while it is not |
+
 ### [room_model_turn.c](room_model_turn.c)
 
 | Function | What it does |
@@ -62,6 +70,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `script_op_select_actor_resource_by_id_candidate` | Script op: selects the attached resource of player args[0] when the item id args[1] is in one of that player's item slots; ids 400 to 420 (400 to 417 in File ... |
 | `script_op_select_actor_type_resource_candidate` | Script command: for the player of character args[0], selects the attached resource of the first slot whose record id equals args[2]; ids 400 to 420 (400 to 417 ... |
+
+### [script_remove_npc_f2.c](script_remove_npc_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Game_SetPlaceMark` | Sets one of the marks a place has in the state of the game: a bit of its own byte, places counted from 1 |
+| `Script_RemoveNpc` | Script step: takes an NPC out of the room and out of the list |
 
 ### [scripts.c](scripts.c)
 

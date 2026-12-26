@@ -159,6 +159,8 @@ static s8 *resolve_room_grid_object_rotated(RoomExtraSlot *s) {
 /* Where slot s's thing stands: the room's origin plus its cells (50 units each), centred on
    what it takes up.
    Both games. */
+void RoomObj_GetPos(f32 *out, RoomExtraSlot *s);
+#ifndef VERSION_F2
 void RoomObj_GetPos(f32 *out, RoomExtraSlot *s) {
     s8 *r;
 
@@ -186,6 +188,7 @@ void RoomObj_GetPos(f32 *out, RoomExtraSlot *s) {
     }
 #endif
 }
+#endif
 
 /* Puts slot s (and its thing) where it stands.
    File 1 only. */

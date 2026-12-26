@@ -1,5 +1,5 @@
 {
-  "inputs": "a70c41d7dbb5690fb7614aef90b3d516bdf1d3625c6e14ba11be21727024eb5b",
+  "inputs": "bebb964762f8e41d93947c3e1c5564525798c6f930157faaf3d3a3fffc2a8d1e",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -11,7 +11,7 @@
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
     "audit": "b6873129addbdb12c5c440dd1d0543b6c388f5e8b6fe1fe70d7523925a79fed4",
-    "objects": "77adb51ca25e229113a8353efa7ab3b23ddffa1ece239fe69a10f582d4a10593",
+    "objects": "656d32805bbeaa53ba5b1422a3b1a2914bed7ac10b0662faa1816e57914c45d8",
     "functions": "2c88b738a32a72dc08bca40c27af4be1b9446662ad3b74470566ecc077854dc0",
     "report": "3e962c4055c2e7f1724846b08532adb3bc1f07a308b5322093a7aef0bc35c0ac",
     "tables": [
@@ -902,7 +902,7 @@
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
     "audit": "f504432c2847dbd1c473494c1407a598b85ee0faef3bb0abbe0e1ddce93b17f3",
-    "objects": "8b6f4f105f844b9cfbbc9880009ebdb6f4383127c0008d2ebd6b6aac702b48b9",
+    "objects": "ec206646de0d56c469ec74ae3598b1b2f79f5873d8f3afa31e962b3ddf8babbd",
     "functions": "ab3caab4ec969604829e6d0fd9c3d428546180d4a97249efe1a2b2c76d548037",
     "report": "db43e8eda84e60cd88132547eebaf36ee7d5e0c2fffc76ac0f68b65d4e03f3a4",
     "tables": [
@@ -1787,10 +1787,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "099458fcb50f7f58534ff85f0b654d732eaa2c80619980d1194bfa8bd79a0817",
-    "objects": "11b9030fa9ca5d3413e6835a96277c1eb6bdf1b79363ce8ae3b8cfe17f75545f",
+    "audit": "b6b554f580e42d0cf0b7ce0b8fd44823ca6aab1230b01241e6cd8c97d4b5244c",
+    "objects": "a045df5fb77e71dd8f4e1656d0bca6382041ee8d4a0519155dcfd1d1d4c7837e",
     "functions": "cf22a123b5c2c29dcd72e6fb531c7d6db2ea65f4f1cfc76cd515dd380daf1d65",
-    "report": "97a08544d3185f20b662ef8d8208c3dfe1cba682e0d81219dc4ec49f888da329",
+    "report": "6f5096e4e9174f634235ddadc0fb072ec0ad2c90ee880d90953a97bd449828e9",
     "tables": [
       {
         "name": "Actor_PlaceAtSwitch",
@@ -1913,6 +1913,11 @@
         "size": 40
       },
       {
+        "name": "func_0058E6A0",
+        "address": 7997584,
+        "size": 28
+      },
+      {
         "name": "Npc_StepWay",
         "address": 7997920,
         "size": 68
@@ -1943,6 +1948,16 @@
         "size": 56
       },
       {
+        "name": "func_00598990",
+        "address": 7998448,
+        "size": 40
+      },
+      {
+        "name": "func_00598D10",
+        "address": 7998496,
+        "size": 40
+      },
+      {
         "name": "Char_RunDeathAction",
         "address": 7998544,
         "size": 48
@@ -1956,6 +1971,11 @@
         "name": "Char_GetMotionSet",
         "address": 7998720,
         "size": 60
+      },
+      {
+        "name": "func_005AF2E0",
+        "address": 7999072,
+        "size": 52
       },
       {
         "name": "Crow_AttackStep0",
@@ -2450,6 +2470,11 @@
       {
         "name": "GiantSpider_CheckSavedPose",
         "address": 8008512,
+        "size": 24
+      },
+      {
+        "name": "func_006B3030",
+        "address": 8008608,
         "size": 24
       },
       {

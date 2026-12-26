@@ -125,6 +125,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Enemy45_StepWalkUpToDoor` | Turns to the door, walks up to it, and goes on to the step that opens it, or gives up |
 
+### [type_45_walk_to_spot_f2.c](type_45_walk_to_spot_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy45_StepWalkToSpot` | Walks to the door or the spot of its room, round what is in the way, and starts the step that belongs to it |
+
 ### [zombie.c](zombie.c)
 
 | Function | What it does |
@@ -686,6 +694,15 @@ Drafts that do not match the game yet: `func_00683140`.
 | `Zombie_DropToFloor` | The zombie waits hidden for an event flag and a delay, then drops to the floor and plays its landing motions; a flag already set skips all of it |
 | `Zombie_WaitThenAttackIn` | Action 5, hidden wait: stays hidden until its enemy set is ready, waits the set's seconds, then starts its swipe (action 2, step 0xB) |
 
+### [zombie_hide_then_burst_up_f2.c](zombie_hide_then_burst_up_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `near_target` | Whether the target is near, by two distances that are kept apart |
+| `Zombie_StepHideThenBurstUp` | Hides under the floor with a glint now and then, and bursts up when a target is near |
+
 ### [zombie_hit_and_wait.c](zombie_hit_and_wait.c)
 
 | Function | What it does |
@@ -868,6 +885,82 @@ Drafts that do not match the game yet: `func_00683140`.
 
 Drafts that do not match the game yet: `Enemy45_IsStrongerHit`.
 
+### [zombie_port2_f2.c](zombie_port2_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy45_Move` |  |
+| `Enemy45_Idle` |  |
+| `Enemy45_WalkRoute` |  |
+| `Enemy45_StandAndWatch` |  |
+| `Enemy45_WalkAfterTarget` |  |
+| `Enemy45_HurryAfterTarget` |  |
+| `Enemy45_WalkAfterTargetBriefly` |  |
+| `glide_actor_to_stored_point` |  |
+| `dispatch_step_5E5ED0` |  |
+| `turn_to_target_then_play_motion` |  |
+| `Enemy45_AttackFirst` |  |
+| `Enemy45_AttackSecond` |  |
+| `dispatch_step_5E6640` |  |
+| `Zombie_TurnAndRecoil` |  |
+| `Enemy45_HurtSecondSlot` |  |
+| `dispatch_step_5E68A0` |  |
+| `Zombie_DownedWait` |  |
+| `Enemy45_StayDownHidden` |  |
+| `Enemy45_StayHidden` |  |
+| `Zombie_WaitToComeOutOfDoor` |  |
+| `Zombie_WaitThenAppearB` |  |
+| `dispatch_step_5E7790` |  |
+| `dispatch_step_5E77B0` |  |
+| `advance_substep_and_start_tracks` |  |
+| `Enemy45_WalkToDoor` |  |
+| `Enemy45_ComeOutOfDoor` |  |
+| `dispatch_step_5E8AB0` |  |
+| `Zombie_ReturnThroughDoor` |  |
+| `Enemy45_GoIdle` |  |
+| `Enemy45_SetStepTimers` |  |
+| `Enemy45_StartHurt` |  |
+| `Enemy45_MoveThroughDoor` |  |
+| `Enemy45_IsStrongerHit` | 1 when a type 45 enemy is in its light-hit reaction (action 3, step 0) and the new hit is harder than light (hitStrength 1 or 2); else 0 |
+| `Zombie_IsDeadToRespawnF2` |  |
+| `Zombie_CanApproachSavedSpot` |  |
+| `Enemy45_StartSlideToSavedPlace` |  |
+| `Zombie_UpdateHeadLook` |  |
+| `try_probe_turn_to_target` |  |
+| `func_005EA0B0` |  |
+| `func_005EA0C0` |  |
+| `Zombie_MoveKind7` |  |
+| `func_006762D0` |  |
+| `func_006762E0` |  |
+| `Zombie_Patrol` |  |
+| `func_00677170` |  |
+| `func_00677180` |  |
+| `Zombie_ChaseNearHome` |  |
+| `Zombie_SecondGrab` |  |
+| `Zombie_ShowBiteEffect` |  |
+| `Zombie_ThirdGrab` |  |
+| `Zombie_NoLungeStep` |  |
+| `func_0067B130` |  |
+| `Zombie_TurnAttack` |  |
+| `Zombie_Downed` |  |
+| `Zombie_EndActionStep` |  |
+| `func_0067FE80` |  |
+| `func_0067FE90` |  |
+| `Zombie_OpenDoor` |  |
+| `Zombie_ComeInByDoor` |  |
+| `Zombie_WalkOutOfDoor` |  |
+| `Zombie_ReturnToRoom` |  |
+
+### [zombie_probe_ahead_f2.c](zombie_probe_ahead_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Zombie_ProbeAhead` | Walks on and looks for a door before it |
+
 ### [zombie_route_door_and_head_f2.c](zombie_route_door_and_head_f2.c)
 
 **File 2 only.**
@@ -890,6 +983,14 @@ Drafts that do not match the game yet: `Enemy45_IsStrongerHit`.
 | `Zombie_WalkOutOfDoorStart` | Action 7: shows the zombie at its saved place and starts the walking motion for its slope |
 | `Zombie_ReturnToRoomStart` | Hides the zombie, puts its colour back to opaque white, and after 10 frames starts action 7, step 6 |
 
+### [zombie_set_wait_f2.c](zombie_set_wait_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Zombie_SetWait` | Sets how long the zombie stays in its step, by its action |
+
 ### [zombie_slope_and_door_f1.c](zombie_slope_and_door_f1.c)
 
 **File 1 only.**
@@ -903,6 +1004,14 @@ Drafts that do not match the game yet: `Enemy45_IsStrongerHit`.
 | `Zombie_ComeInDoorStart` | Action 7: places the zombie at its saved place (plus a random sideways offset), then picks its step from the door request waiting for it |
 | `Zombie_ChooseDoorStep` | Action 7 (door): tests the zone 70 units ahead of it and picks its next step from the door request found there (or from the door's state when none is), then ... |
 | `Zombie_ComeInLinkedDoorStart` | Action 7: like Zombie_ComeInDoorStart for a linked door: first resolves where the door leads and, for the first kind of link, tests a zone 60 units ahead of ... |
+
+### [zombie_start_at_door_f2.c](zombie_start_at_door_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Zombie_StartAtDoor` | Lets a zombie come in by the door of its set, and picks the step that opens it, breaks it or walks through |
 
 ### [zombie_state.c](zombie_state.c)
 
@@ -997,6 +1106,15 @@ Drafts that do not match the game yet: `Enemy45_IsStrongerHit`.
 | `Zombie_PickRandomMotion` | Picks one motion at random from a short list, or none |
 | `Zombie_IsHitStrongerThanStage` | Tells whether the zombie is answering a hit (action 3, step 0 or 1) that is stronger than the number given |
 | `Zombie_IsInDownedStep` | Tells whether the zombie is in a down step (action 4, step 0, 2, 0xA or 0xB) |
+
+### [zombie_tilt_body_to_floor_f2.c](zombie_tilt_body_to_floor_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `part_floor` | The place of a bone, on the floor under it |
+| `Zombie_TiltBodyToFloor` | Tilts the upper and the lower half of a lying zombie to the floor under them, at once or a step at a time |
 
 ### [zombie_timed_entrances_f1.c](zombie_timed_entrances_f1.c)
 

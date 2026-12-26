@@ -10,35 +10,35 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [alpha_hunter/](alpha_hunter) | The alpha hunter, MA-124 (enemy type 22): turning to aim at a player, its attacks, and the wait before it appears | 132 |
+| [alpha_hunter/](alpha_hunter) | The alpha hunter, MA-124 (enemy type 22): turning to aim at a player, its attacks, and the wait before it appears | 133 |
 | [caterpillar/](caterpillar) | The giant caterpillar (enemy type 10): its moves, and the tables it picks its next move from at random | 90 |
 | [cocoon/](cocoon) | The moth cocoon that holds a victim (enemy type 38): it hangs there, an event opens it, and it fades away | 9 |
 | [common/](common) | What enemies share: distances, picking a target, getting up again | 54 |
 | [common_update/](common_update) | What runs for every enemy: turning, timers, and which player's console runs an enemy online | 187 |
-| [crow/](crow) | The crow (enemy type 5): crows stand about or fly, and take off and attack when someone stays near them | 74 |
+| [crow/](crow) | The crow (enemy type 5): crows stand about or fly, and take off and attack when someone stays near them | 76 |
 | [crowd/](crowd) | The crowds of far-off zombies: flat pictures of zombies (enemy type 17) that fill out a crowd cheaply | 4 |
 | [dog/](dog) | Cerberus, the zombie dog (enemy type 2): how it runs at a player, leaps, bites and bounces off | 108 |
 | [g_mutant/](g_mutant) | The G mutant (enemy type 29): its moves, and how long it waits before the next one | 71 |
 | [gamma_hunter/](gamma_hunter) | The gamma hunter (enemy type 23): walking its route and going in and out of the water | 68 |
-| [giant_bee/](giant_bee) | The giant bee (enemy type 6): it flies, lands on walls and ceilings, swoops past its target and dives to sting | 111 |
+| [giant_bee/](giant_bee) | The giant bee (enemy type 6): it flies, lands on walls and ceilings, swoops past its target and dives to sting | 125 |
 | [giant_moth/](giant_moth) | The giant moth (enemy type 9): how it flies, clings to walls and where it can be hit | 35 |
-| [giant_spider/](giant_spider) | The giant spider (enemy type 7): it walks on floors, walls and ceilings, attacks, spits, leaps and drops down | 80 |
+| [giant_spider/](giant_spider) | The giant spider (enemy type 7): it walks on floors, walls and ceilings, attacks, spits, leaps and drops down | 81 |
 | [leechman/](leechman) | The Leech Man (enemy type 27): choosing what to do next, and where it stands against its victim | 63 |
-| [licker/](licker) | The licker (enemy type 0): how it clings to floors, walls and ceilings, moves between them and attacks | 128 |
+| [licker/](licker) | The licker (enemy type 0): how it clings to floors, walls and ceilings, moves between them and attacks | 133 |
 | [neptune_shark/](neptune_shark) | The mutant shark Neptune (enemy type 26): its shadow and the shapes a hit is tested against | 23 |
-| [placement/](placement) | Placing the room's enemies, and running them every frame | 26 |
+| [placement/](placement) | Placing the room's enemies, and running them every frame | 27 |
 | [queen_leech/](queen_leech) | The Queen Leech (enemy type 19), a boss: its moves, the tables it picks them from, and the bursts of its death | 41 |
 | [regis_licker/](regis_licker) | The Regis Licker (enemy type 20): what a hit does to it, and its tongue slash aimed up or down at its target | 35 |
 | [rusted_rods/](rusted_rods) | The rusted steel rods of the Queen Leech fight (enemy type 56): some follow the Queen Leech, others fall and can hit a player | 14 |
-| [scissortail/](scissortail) | The scissortail (enemy type 36): walking its route, turning away, closing in, and dropping from the ceiling | 97 |
+| [scissortail/](scissortail) | The scissortail (enemy type 36): walking its route, turning away, closing in, and dropping from the ceiling | 98 |
 | [severed_arms/](severed_arms) | The pair of severed arms (enemy type 59): how they grab a player, let go, and where a hit on them lands | 39 |
-| [targeting/](targeting) | Angles, distances and choosing who to attack | 56 |
+| [targeting/](targeting) | Angles, distances and choosing who to attack | 58 |
 | [tentacle_tip/](tentacle_tip) | The severed tentacle tip (enemy type 55): it drops in, crawls, clings to a player and falls dead | 58 |
-| [thanatos/](thanatos) | The Thanatos Tyrant (enemy type 43): it chases its target, strikes, and follows players from room to room | 90 |
+| [thanatos/](thanatos) | The Thanatos Tyrant (enemy type 43): it chases its target, strikes, and follows players from room to room | 91 |
 | [type_30/](type_30) | Enemy type 30, probably the small creatures the G mutant lets loose: their moves, attacks, being hurt and dying | 64 |
-| [type_58/](type_58) | Enemy type 58; which thing it is, is not known yet. It is an object in the room that the right weapon destroys | 20 |
+| [type_58/](type_58) | Enemy type 58; which thing it is, is not known yet. It is an object in the room that the right weapon destroys | 22 |
 | [type_60/](type_60) | Enemy type 60; which creature it is, is not known yet. It stays unseen, then appears with a light, a burst and a sound | 12 |
-| [zombie/](zombie) | The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again | 712 |
+| [zombie/](zombie) | The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again | 781 |
 
 ## Files here
 
@@ -257,6 +257,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Scissortail_StepFlyBack` | Comes back: flies in for one motion with full health, lands, and goes for its target |
 | `Dog_StartF2` | Sets up a dog or a hyena: its shapes, wider in two rooms, its marks, and its first step, or its death when its set was dead |
 
+### [enemy_shoot_at_player_f2.c](enemy_shoot_at_player_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy_StepShootAtPlayer` | Shoots three times close by the player it aims at, each shot a little off, and then hits |
+
 ### [enemy_shots_from_above_f2.c](enemy_shots_from_above_f2.c)
 
 **File 2 only.**
@@ -307,6 +315,21 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Thanatos_StepStand` | Stands in the motion of its step until its time is up, then roars, dodges or attacks |
 | `Licker_SetStepTimers` | Sets how long the licker's step lasts, from a random number and, when it lies, from the difficulty, and picks its variant |
 | `Enemy12_StepHoldAndBite` | Holds its target and bites it until it is pushed off or the target is dead |
+
+### [enemy_steps_and_timers_port2_f2.c](enemy_steps_and_timers_port2_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy12_ReachForHead` |  |
+| `Enemy32_StepComeOutOfHiding` |  |
+| `Scissortail_StepCallOut` |  |
+| `Caterpillar_StepStunned` |  |
+| `Thanatos_StepStand` |  |
+| `Licker_SetStepTimers` |  |
+| `Enemy12_StepHoldAndBite` |  |
+| `Enemy12_StepStretchToTarget` | Stretches its neck to its target's head and back, as far as the target stands away; bites when it got hold of it |
 
 ### [enemy_stretch_on_target_f2.c](enemy_stretch_on_target_f2.c)
 
@@ -551,6 +574,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy44_StartGlowChange` | Has it change to the glow it is to have, in as many frames as that is far |
 | `Enemy44_UpdateGlow` | Changes its glow a step, tells the others when it has gone, and sizes and lights its body by it; dead, it goes dark |
 
+### [enemy_type_44_choose_next_step_f2.c](enemy_type_44_choose_next_step_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy44_ChooseNextStep` | Chooses what to do next unless it was hit: answers a player who is near, or walks or stands, seven times in eight the second |
+
 ### [enemy_type_44_hold_and_hurt_f2.c](enemy_type_44_hold_and_hurt_f2.c)
 
 **File 2 only.**
@@ -562,6 +593,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy44_StepHurt` | Is hurt: plays the motion, loses a part when it was hit hard, tells the others, and goes on after a while |
 | `Enemy44_ChooseStep` | Chooses the next step by where its target is; without one it goes back or looks for another |
 | `Enemy44_StepDie` | Dies: falls, sets its flag, and lies there |
+
+### [enemy_type_44_hurt_with_body_f2.c](enemy_type_44_hurt_with_body_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy44_HurtWithBody` | Hurts the first part by a tenth of the body's health while it is not yet all aglow, with its glow, motion and sound |
 
 ### [enemy_type_44_spot_and_turn_f2.c](enemy_type_44_spot_and_turn_f2.c)
 
@@ -723,6 +762,14 @@ Drafts that do not match the game yet: `func_00663560`.
 |---|---|
 | `LowZombie_UpdateCrowd` | Allocates and places the group's low-detail zombies on its first frame, then steps their curves and wandering |
 | `tick_six_node_curve_phases_and_random_heading_wander` | The crowd's frame step: advances each of its low-detail zombies' six node curves (twice a frame at half rate, wrapping where a curve ends), and wanders them: ... |
+
+### [scissortail_step_leap_f2.c](scissortail_step_leap_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Scissortail_StepLeap` | Leaps at its target: takes off, flies in an arc, and lands or falls off a wall |
 
 ### [surface_steering_f2.c](surface_steering_f2.c)
 

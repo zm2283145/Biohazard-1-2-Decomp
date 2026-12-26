@@ -78,7 +78,7 @@ s32 Thing_PickTarget(Thing *t, s32 a);
 extern void (*D_0071C400[])(Thing *);
 extern u8 D_0071A052[];
 extern void (*D_249738[2])(Thing *);
-extern u8 D_00760669[];
+extern u8 D_0071A069[];
 extern void (*D_0071F680[])(Thing *);
 
 void func_0057A4D0(Thing *t);
@@ -751,7 +751,7 @@ void dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate(Motion
    File 2 only. */
 void func_0062A270(Thing *t) {
     Enemy_UpdatePlayerInterest(t, t->sightRange, t->sightAngle, t->unkBD0, 0x19);
-    if (D_00760669[t->set * 0x60] == 0 && t->act[1] >= 4 && t->act[1] <= 8) {
+    if (D_0071A069[t->set * 0x60] == 0 && t->act[1] >= 4 && t->act[1] <= 8) {
         Thing_PickTarget(t, 0xFA);
     }
     if (t->act[2] == 0) {
@@ -1088,6 +1088,7 @@ void func_0063E070(DrawObjFull *t, s32 a) {
 
 /* Returns a bit for the side a direction points to on each axis: 1 +z, 2 +x, 4 -z, 8 -x.
    File 2 only. */
+#if 0
 s32 func_0063E590(f32 *p) {
     s32 r = 0;
 
@@ -1103,9 +1104,11 @@ s32 func_0063E590(f32 *p) {
     }
     return r;
 }
+#endif
 
 /* Returns which of the sides in the actor's mask unk2B (bits as in func_0063E590) a direction points to.
    File 2 only. */
+#if 0
 s32 func_0063E600(ActorD *t, f32 *dir) {
     Vec3 v;
 
@@ -1113,6 +1116,7 @@ s32 func_0063E600(ActorD *t, f32 *dir) {
     flvecNormalize(&v.x);
     return t->unk2B & func_0063E590(&v.x);
 }
+#endif
 
 /* Holds motion 0x1011, turning the actor one way in substate 0x4E and the other in 0x4F; a motion change sends it to
    substate 0x4A.

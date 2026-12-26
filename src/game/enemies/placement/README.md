@@ -101,6 +101,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_MarkBeatenSets` | Marks each enemy set whose scene flag is up and whose enemy has no health left or is down as beaten, in a table of bits |
 | `Enemy_GetBitMask` | Returns the mask with bit n set |
 
+### [placement_load_enemy_list_f2.c](placement_load_enemy_list_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Placement_LoadEnemyList` | Loads the scenario's list of enemies and sets up those that belong to the difficulty and to the chance of this game: place, health and way |
+
 ### [placement_pool.c](placement_pool.c)
 
 | Function | What it does |

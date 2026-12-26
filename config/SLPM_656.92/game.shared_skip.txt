@@ -430,3 +430,4 @@ update_camera_adjusted_effect  # link: multiple definition of `update_camera_adj
 update_swinging_turn
 update_swinging_turn  # link: first defined here
 write_dma_tag
+Pose_FallForward  # File 2 builds its own copy in fall_stand_and_motion_steps_f2.c

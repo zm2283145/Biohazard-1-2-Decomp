@@ -64,6 +64,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
+### [hit_leave_mark_behind_f2.c](hit_leave_mark_behind_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Hit_LeaveMarkBehind` | Leaves a mark on the wall behind the one who was hit, or on the floor when there is no wall within 300 units |
+
 ### [repeat_shot_f2.c](repeat_shot_f2.c)
 
 **File 2 only.**

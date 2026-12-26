@@ -10,6 +10,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [directions.c](directions.c)
 
+### [light_set_from_keys_f2.c](light_set_from_keys_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Light_SetFromKeys` | Sets a light for this frame: between two keys its place follows a bent way, and its colours, reach and strength change evenly |
+
 ### [lights.c](lights.c)
 
 | Function | What it does |

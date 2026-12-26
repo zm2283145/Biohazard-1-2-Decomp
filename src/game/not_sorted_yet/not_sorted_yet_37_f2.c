@@ -98,6 +98,7 @@ typedef struct Pos3 {
 /* A falling effect: it starts a fall at speed -2, moves forward by one and a half times its facing and down by the
    fall speed, and when it reaches the floor lands, frees its work area and plays the owner's landing sound.
    File 2 only. */
+#if 0
 void Pose_FallForward(FallingPose *e) {
     f32 rot[16];
     f32 moved[3];
@@ -137,6 +138,7 @@ void Pose_FallForward(FallingPose *e) {
         break;
     }
 }
+#endif
 
 /* Puts the character in action 1, step 0 and starts its standing motion.
    File 2 only. */

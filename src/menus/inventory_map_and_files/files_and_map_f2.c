@@ -227,12 +227,14 @@ s32 map_view_differs_from_current(s32 id) {
 
 /* Returns 1 in room 0xA variant 4 when the local player is character 2.
    File 2 only. */
+#if 0
 s32 is_jim_in_underbelly_room_4(void) {
     if (gOptions.scenario == 0xA && gOptions.room == 4 && gPlayers[gGamePlayerNo[0]].character == 2) {
         return 1;
     }
     return 0;
 }
+#endif
 
 /* Appends upload packets for an item icon's palettes, one 16 by 16 block each, and returns the next packet.
    File 2 only. */

@@ -8,6 +8,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [enemy58_break_with_light_f2.c](enemy58_break_with_light_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `EvFlag_IsSet` | Whether event flag n is set |
+| `Enemy58_BreakWithLightB` | Breaks with a flash: the burst and the light, the shots that go off, its event flag, and a wait before it is gone |
+
 ### [hit_shapes_f1.c](hit_shapes_f1.c)
 
 **File 1 only.**
