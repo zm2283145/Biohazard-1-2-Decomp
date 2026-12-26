@@ -8,7 +8,7 @@ partly decompiled; its code is reproduced as it is, with nothing bypassed or cha
 <!-- progress -->
 | Game | Functions | Hand-written | Matching | Left |
 |---|---|---|---|---|
-| File 1 | 14,638 | 164 | 14,466 (99.9%) | 8 |
+| File 1 | 14,638 | 164 | 14,467 (100.0%) | 7 |
 | File 2 | 15,626 | 167 | 15,353 (99.3%) | 106 |
 
 Hand-written functions were never C (Sony's kernel call stubs, kernel-register routines, the start code).
@@ -19,7 +19,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 | Part | Contents | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|---|
 | main | engine, sound, video, system libraries | 5,195 / 5,196 (100.0%) | 1 | 5,287 / 5,293 (99.9%) | 6 | 164 / 167 |
-| game | gameplay: enemies, items, scenarios | 4,552 / 4,559 (99.8%) | 7 | 5,161 / 5,261 (98.1%) | 100 | 0 / 0 |
+| game | gameplay: enemies, items, scenarios | 4,553 / 4,559 (99.9%) | 6 | 5,161 / 5,261 (98.1%) | 100 | 0 / 0 |
 | netwk | online lobby and networking | 2,385 / 2,385 (100.0%) | 0 | 2,395 / 2,395 (100.0%) | 0 | 0 / 0 |
 | nethttp | HTTPS library | 1,551 / 1,551 (100.0%) | 0 | 1,551 / 1,551 (100.0%) | 0 | 0 / 0 |
 | single | offline mode | 328 / 328 (100.0%) | 0 | 347 / 347 (100.0%) | 0 | 0 / 0 |
@@ -33,7 +33,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 
 | Kind | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|
-| Capcom game code | 9,310 / 9,317 (99.9%) | 7 | 10,108 / 10,209 (99.0%) | 101 | 2 / 4 |
+| Capcom game code | 9,311 / 9,317 (99.9%) | 6 | 10,108 / 10,209 (99.0%) | 101 | 2 / 4 |
 | CRI ADX and Sofdec | 2,890 / 2,890 (100.0%) | 0 | 2,892 / 2,893 (100.0%) | 1 | 2 / 2 |
 | HTTPS library | 1,551 / 1,551 (100.0%) | 0 | 1,551 / 1,551 (100.0%) | 0 | 0 / 0 |
 | Sony runtime libraries | 652 / 653 (99.8%) | 1 | 650 / 654 (99.4%) | 4 | 162 / 165 |
@@ -46,10 +46,10 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 <!-- region progress -->
 | Disc | Functions (estimate) | Matching | Left (estimate) | Gameplay matching | Gameplay left (estimate) |
 |---|---|---|---|---|---|
-| US File 1 v1.01 | 14,659 | 12,307 (84.0%) | 2,352 | 4,192 (91.9%) | 367 |
-| US File 1 v2.00 | 14,669 | 12,168 (83.0%) | 2,501 | 4,186 (91.8%) | 373 |
+| US File 1 v1.01 | 14,659 | 12,308 (84.0%) | 2,351 | 4,193 (92.0%) | 366 |
+| US File 1 v2.00 | 14,669 | 12,169 (83.0%) | 2,500 | 4,187 (91.8%) | 372 |
 | US File 2 | 15,710 | 12,029 (76.6%) | 3,681 | 4,388 (83.3%) | 877 |
-| PAL File 1 | 9,926 | 8,365 (84.3%) | 1,561 | 3,837 (84.7%) | 695 |
+| PAL File 1 | 9,926 | 8,366 (84.3%) | 1,560 | 3,838 (84.7%) | 694 |
 | PAL File 2 | 15,339 | 10,937 (71.3%) | 4,402 | 4,088 (77.6%) | 1,181 |
 <!-- /region progress -->
 

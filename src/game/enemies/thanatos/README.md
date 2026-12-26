@@ -91,13 +91,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Thanatos_IsRouteSetToSavedPlace` | Whether its route point (unkC44) is the place saved at 0xD14 |
 | `Thanatos_IsRouteSetToDoor` | Whether its route point (unkC44) is where to stand for the door it is heading for (0xABC) |
 | `Thanatos_Wait` | Action 5, waiting: goes for a target as soon as it has one, else runs the function of its current step |
+| `func_006C0BE0` | Compares where it stands with the door it is heading for, by Thanatos_GetRoomFloorBand's number for a place in the room |
 | `func_006C23B0` | Action 7: runs the function of its current step, or picks another action when it has no target |
 | `Thanatos_HighJumpInRoomStep` | The higher jump step (act[2] 0xFF, 0 to 5), as Thanatos_JumpInRoomStep: starts motion 0xE and in room 0x50 or 0x56 leaps forward (15 or 7 units a frame, 55 up, ... |
 | `Thanatos_JumpInRoomStep` | A jump step (act[2] 0xFF, 0 to 5): starts motion 0xE, and in room 0x50 or 0x56 leaps forward (15 or 8 units a frame, 24 or 20 up, slowed by 4 or 3 a frame) ... |
 | `Thanatos_FindPlayerBehind` | Which of the four players it would notice within 500 behind it (turned half round for the test), or -1 |
 | `test_actor_6f18a0_cached_target_range` | When the saved action is 1, 5 or 6, works out the way and the turn to the saved place, and whether it is more than 200 away |
-
-Drafts that do not match the game yet: `func_006C0BE0`.
 
 ### [thanatos_8.c](thanatos_8.c)
 

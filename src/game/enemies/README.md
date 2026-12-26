@@ -34,7 +34,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [severed_arms/](severed_arms) | The pair of severed arms (enemy type 59): how they grab a player, let go, and where a hit on them lands | 39 |
 | [targeting/](targeting) | Angles, distances and choosing who to attack | 56 |
 | [tentacle_tip/](tentacle_tip) | The severed tentacle tip (enemy type 55): it drops in, crawls, clings to a player and falls dead | 58 |
-| [thanatos/](thanatos) | The Thanatos Tyrant (enemy type 43): it chases its target, strikes, and follows players from room to room | 89 |
+| [thanatos/](thanatos) | The Thanatos Tyrant (enemy type 43): it chases its target, strikes, and follows players from room to room | 90 |
 | [type_30/](type_30) | Enemy type 30, probably the small creatures the G mutant lets loose: their moves, attacks, being hurt and dying | 64 |
 | [type_58/](type_58) | Enemy type 58; which thing it is, is not known yet. It is an object in the room that the right weapon destroys | 20 |
 | [type_60/](type_60) | Enemy type 60; which creature it is, is not known yet. It stays unseen, then appears with a light, a burst and a sound | 12 |

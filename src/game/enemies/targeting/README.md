@@ -96,6 +96,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `write_length10_yaw_forward_xz_leaving_y_unchanged_candidate` | Writes a step of 10 units in direction ang to out's x and z; y stays as it was |
 | `Enemy_ScoreTargetInView` | Updates t's interest in target from proximity, sight cone and close range, or decays it when unseen |
 
+Drafts that do not match the game yet: `func_00605140`.
+
 ### [targeting_f1.c](targeting_f1.c)
 
 **File 1 only.**

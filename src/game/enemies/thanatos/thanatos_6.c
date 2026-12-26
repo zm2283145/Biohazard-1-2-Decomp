@@ -713,8 +713,6 @@ void Thanatos_Wait(Thing *t) {
 }
 #endif
 
-#ifdef NON_MATCHING   /* 5 of 89 instructions differ: the original leaves the delay slot of the second room test empty
-                         and fills that of the "behind" test */
 /* Where to stand for a door, and the rest of the block. */
 typedef struct {
     u8 pad0[0xABC];
@@ -725,7 +723,7 @@ typedef struct {
 
 s32 Enemy_IsRunByThisMachine(Thing *t);
 s8 Thanatos_GetRoomFloorBand(u16 scenario, f32 *pos);
-s32 Enemy_FindNextRouteDoorPose(DrawObjFull *o, s8 *edge, s16 *frame, Vec3 *pos);
+s8 Enemy_FindNextRouteDoorPose(Thing *t, f32 *edge, f32 *frame, f32 *pos);
 
 #ifdef VERSION_F1
 /* Compares where it stands with the door it is heading for, by Thanatos_GetRoomFloorBand's number for a place in the room. 0 when
@@ -753,28 +751,29 @@ s32 func_006C0BE0(Thing *t) {
     if (Enemy_FindNextRouteDoorPose(t, v->unkAD0, v->unkAC8, v->unkABC) == 0) {
         return 0;
     }
-    if (t->scenario == 0x56 || t->scenario == 0x50) {
-    } else {
-        return 1;
-    }
-    mine = Thanatos_GetRoomFloorBand(t->scenario, t->pos);
-    theirs = Thanatos_GetRoomFloorBand(t->scenario, v->unkABC);
-    if (mine == -1 || theirs == -1) {
+    switch (t->scenario) {
+    case 0x50:
+    case 0x56:
+        mine = Thanatos_GetRoomFloorBand(t->scenario, t->pos);
+        theirs = Thanatos_GetRoomFloorBand(t->scenario, v->unkABC);
+        if (mine == -1 || theirs == -1) {
+            return 0;
+        }
+        if (mine == theirs) {
+            return 1;
+        }
+        if (mine < theirs) {
+            return 2;
+        }
+        if (mine > theirs) {
+            return 3;
+        }
         return 0;
-    }
-    if (mine == theirs) {
-        return 1;
-    }
-    if (mine < theirs) {
-        return 2;
-    }
-    result = 0;
-    if (theirs < mine) {
-        result = 3;
+    default:
+        result = 1;
     }
     return result;
 }
-#endif
 #endif
 
 #ifdef VERSION_F1

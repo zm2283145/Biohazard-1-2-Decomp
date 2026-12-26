@@ -443,6 +443,84 @@ s16 Enemy_GetRandomLongWait(void) {
     return n;
 }
 
+#ifdef NON_MATCHING /* 2 of 211 instructions differ in both games: 0x4C and 0x68 swap daddu $s3, $a1, $zero (target) and
+                       mov.s $f20, $f12 (scale) across parameter-order, local-copy and compiler-build trials */
+extern s32 D_006FB4A0[];
+extern f32 D_00239CD0;
+extern s16 D_0070F540[2][10];
+
+s32 func_00605490(u8 i, u8 mask);
+
+/* Scores a visible target in D_0070F540[group][slot] and adds the clamped delta (0 to 0x1FFF) to t->interest[group][slot],
+   weighting 400 - 2 * dist / D_006FB4A0[a] by character/NPC preference, motionGroup flags (unkC23) and scale.
+   Both games. */
+void func_00605140(Thing *t, DrawObjFull *target, s32 dist, u8 a, u8 group, u8 slot, f32 scale) {
+    s32 score;
+    u32 c;
+    u8 flags;
+    f32 w1;
+    f32 w2;
+
+    dist = (s32)(dist << 1) / D_006FB4A0[a];
+    score = 400 - dist;
+    if (score < 0) {
+        score = 1;
+    }
+    if (FIELD(target, u8, 2) == 0) {
+        if (target->character == 2) {
+            w1 = D_00239CD0;
+        } else if (func_00605490(target->character, (u8)t->unkC22) != 0) {
+            w1 = 1.5f;
+        } else {
+            w1 = 1.0f;
+        }
+        c = (u8)t->unkC20;
+        w2 = (f32)c;
+        w2 /= 10.0f;
+        if (w1 == 0.0f || w2 == 0.0f) {
+            return;
+        }
+        score = (s32)((f32)score * ((w1 + w2) / 2.0f));
+    } else {
+        c = (u8)t->unkC21;
+        w2 = (f32)c / 10.0f;
+        if (w2 == 0.0f) {
+            return;
+        }
+        w1 = (f32)score;
+        w1 *= (1.0f + w2) / 2.0f;
+        score = (s32)w1;
+    }
+    flags = (u8)t->unkC23;
+    if (flags & 1) {
+        if (FIELD(target, u8, CHR_VER(0xB99, 0xBB1)) == 0) {
+            score *= 1.5;
+        } else if (flags & 4) {
+            score = -score;
+        }
+    }
+    if (flags & 2) {
+        if (FIELD(target, u8, CHR_VER(0xB99, 0xBB1)) == 1) {
+            score *= 1.5;
+        } else if (flags & 4) {
+            score = -score;
+        }
+    }
+    score *= scale;
+    D_0070F540[group][slot] = score;
+    t->interest[group][slot] += (s16)score;
+    if (score >= 0) {
+        if (t->interest[group][slot] > 0x1FFF) {
+            t->interest[group][slot] = 0x1FFF;
+        }
+    } else {
+        if (t->interest[group][slot] < 0) {
+            t->interest[group][slot] = 0;
+        }
+    }
+}
+#endif
+
 /* Whether entry i of D_0023AC78 has any of mask's bits.
    Both games. */
 s32 func_00605490(u8 i, u8 mask) {

@@ -4359,7 +4359,7 @@ address,size,name,source
 0x6f3b70,92,Thanatos_IsRouteSetToDoor,src/game/enemies/thanatos/thanatos_6.c
 0x6f3bd0,124,Thanatos_Wait,src/game/enemies/thanatos/thanatos_6.c
 0x6f3c50,448,,
-0x6f3e10,368,,
+0x6f3e10,356,func_006C0BE0,src/game/enemies/thanatos/thanatos_6.c
 0x6f3f80,68,Thanatos_Attack,src/game/enemies/thanatos/thanatos_8.c
 0x6f3fd0,1004,Thanatos_StrikeStep,src/game/enemies/thanatos/thanatos_8.c
 0x6f43c0,288,Thanatos_IsInStrikeFrames,src/game/enemies/thanatos/thanatos.c
