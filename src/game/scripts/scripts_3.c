@@ -143,22 +143,25 @@ void interpret_context_filtered_room_script(s32 t) {
     }
 }
 
-#ifdef NON_MATCHING   /* the case tests' order, one and's operands */
+/* match: inline helper preserves operand evaluation order for the second cleared-flag mask.
+   Both games. */
+static inline u32 AndU32(u32 a, u32 b) {
+    return a & b;
+}
 /* Both games. */
 void func_006CCEE0(s32 t) {
     s32 p;
     s32 i;
-    s32 q;
-    s32 k;
     DrawObjFull *o;
 
     switch ((u8)t) {
-    case 1:
-        goto all;
+    /* match: explicit case 0 orders the switch compare chain as 1, 5, 4 */
+    case 0:
+    case 4:
     case 5:
         goto one;
-    case 4:
-        goto one;
+    case 1:
+        goto all;
     }
 one:
     gScriptOwner = 0;
@@ -189,7 +192,7 @@ all:
             D_00724530[p][i] = D_0048AC10.ev[i] & ~D_007246B0[i];
             D_00724530[p][i + 0x10] = D_0048AC10.ev2[i] & ~D_007246B0[i + 0x10];
             D_007243B0[p][i] = ~D_0048AC10.ev[i] & D_007246B0[i];
-            D_007243B0[p][i + 0x10] = D_007246B0[i + 0x10] & ~D_0048AC10.ev2[i];
+            D_007243B0[p][i + 0x10] = AndU32(D_007246B0[i + 0x10], ~D_0048AC10.ev2[i]);
         }
     }
     for (p = 0; p < 3; p++) {
@@ -204,7 +207,6 @@ all:
     memcpy(gGlobalFlags, D_007246F0, 0x40);
     gGame.playerNo = 0;
 }
-#endif
 
 /* Tests script flag n in the current script context.
    Both games. */

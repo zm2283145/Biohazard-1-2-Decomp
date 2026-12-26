@@ -6097,3 +6097,8 @@ D_006DBD50 = 0x0071D9C0;
 // src: BEHAVIOUR
 Player_SetStickButtons = 0x00636040; // type:func
 func_0065DE20 = 0x0065DE20; // type:func
+// src: TWIN func_006CCEE0 per-player cleared/set event flag scratch and saved flag buffers
+D_007243B0 = 0x0076AAA0;
+D_00724530 = 0x0076AC20;
+D_007246B0 = 0x0076ADA0;
+D_007246F0 = 0x0076ADE0;

@@ -64,3 +64,34 @@ void Zombie_ChaseInHomeCircle(Thing *t) {
         Enemy_EndAction(t);
     }
 }
+
+typedef struct {
+    u8 pad0[ENM_VER(0xBA0, 0xBB8)];
+    u8 nextStep;
+} ZombieHomeStepView;
+
+void Zombie_SetWait(Thing *t);
+void Enemy_SetEventCode(Thing *t, s32 a);
+
+/* Picks its next step by how far it is from home (D_006E5380): idling (step 0) inside its home circle, or returning
+   home (step 0x14) outside it.
+   Both games. */
+void Zombie_ChooseStateByHomeDistance(Thing *t) {
+    ZombieHomeStepView *v = (ZombieHomeStepView *)t;
+    u8 k = t->unkBA7;
+    f32 dx = D_006E5380[k].x;
+    f32 dz = D_006E5380[k].z;
+    f32 radius = D_006E5380[k].radius;
+
+    dx -= t->pos[0];
+    dz -= t->pos[2];
+    if (!(radius < Math_SafeSqrt(dx * dx + dz * dz))) {
+        v->nextStep = 0;
+    } else {
+        v->nextStep = 0x14;
+    }
+    t->act[0] = 1;
+    t->act[1] = v->nextStep;
+    Zombie_SetWait(t);
+    Enemy_SetEventCode(t, 0);
+}

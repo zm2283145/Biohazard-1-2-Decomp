@@ -290,7 +290,7 @@ address,size,name,source
 0x587fb0,440,play_d2_d3_recovery_motion,src/game/player/player_2.c
 0x588170,604,play_d4_d5_two_stage_motion,src/game/player/player_3.c
 0x5883d0,316,play_single_descriptor10_transition,src/game/player/player_4.c
-0x588510,480,,
+0x588510,480,classify_rotated_side_offset_forward_probe_surface_bits_candidate,src/game/player/player_2.c
 0x5886f0,484,Char_PushOffFrontWall,src/game/player/player_2.c
 0x5888e0,192,allocate_eight_moving_work_variants_only_in_scenario1_room17,src/game/player/player_2.c
 0x5889a0,284,scroll_room_work_effect,src/game/player/player_2.c
@@ -303,7 +303,7 @@ address,size,name,source
 0x588c90,100,enter_primary_one_state_bc,src/game/player/player_7.c
 0x588d00,8,func_00558A40,src/game/player/player_2.c
 0x588d10,8,func_00558A50,src/game/player/player_2.c
-0x588d20,384,,
+0x588d20,376,choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window,src/game/player/player_2.c
 0x588ea0,8,func_00558BE0,src/game/player/player_2.c
 0x588eb0,8,func_00558BF0,src/game/player/player_2.c
 0x588ec0,8,func_00558C00,src/game/player/player_2.c
@@ -1005,7 +1005,7 @@ address,size,name,source
 0x5c7d00,704,Char_StepFallAndKnockDown,src/game/player/hurt/hurt.c
 0x5c7fc0,724,Char_StepDoorHit,src/game/player/hurt/hurt.c
 0x5c82a0,368,tick_secondary_three_motion_30C,src/game/player/hurt/hurt_2.c
-0x5c8410,1824,,
+0x5c8410,1824,tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_candidate,src/game/player/hurt/hurt_f1.c
 0x5c8b30,572,tick_related_actor_14A_14B_facing,src/game/player/hurt/hurt_2.c
 0x5c8d70,428,tick_related_actor_148_149_reverse,src/game/player/hurt/hurt_2.c
 0x5c8f20,8,secondary_three_response_alias_to_directional_ballistic_handler_candidate,src/game/player/hurt/hurt_3_f1.c
@@ -1108,7 +1108,7 @@ address,size,name,source
 0x5d19c0,148,publish_fixed_scenario_spawn_xyz_when_record_gate_is_set,src/game/rooms/rooms_2.c
 0x5d1a60,148,publish_fixed_scenario_spawn_xyz_once_when_work_substate_zero,src/game/rooms/rooms_2.c
 0x5d1b00,312,dispatch_actor_resource_operation_by_family_and_mode_candidate,src/game/rooms/rooms_3.c
-0x5d1c40,304,,
+0x5d1c40,296,Motion_IsLayoutCompatible,src/game/player/player_25_f1.c
 0x5d1d70,256,,
 0x5d1e70,120,restore_model_node_track_ids_from_kind_table,src/game/player/player_13.c
 0x5d1ef0,800,Motion_StartWithLayout,src/game/player/player_13.c
@@ -2027,7 +2027,7 @@ address,size,name,source
 0x625610,304,poll_actor_command_transition_and_route_primary_state_candidate,src/game/player/commands/commands.c
 0x625740,388,tick_actor_related_record_retry_sequence_candidate,src/game/player/commands/commands_3.c
 0x6258d0,788,tick_actor_saved_transform_restore_sequence_candidate,src/game/player/commands/tick_actor_saved_transform_restore_sequence_f1.c
-0x625bf0,1168,,
+0x625bf0,1168,tick_actor_route_endpoint_and_room_transfer_sequence_candidate,src/game/player/commands/commands_f1.c
 0x626080,60,publish_zero_actor_transition_payload_candidate,src/game/player/commands/commands_3.c
 0x6260c0,60,publish_actor_transition_pair_payload_candidate,src/game/player/commands/commands_3.c
 0x626100,24,Npc_SetState,src/game/player/commands/commands_3.c
@@ -3487,7 +3487,7 @@ address,size,name,source
 0x6a8ee0,20,Zombie_EnterFollowRoute,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c
 0x6a8f00,152,Zombie_ChooseStepRandomly,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c
 0x6a8fa0,96,Zombie_ChooseIdleStep,src/game/enemies/zombie/zombie_walk_and_grab_f1.c
-0x6a9000,224,,
+0x6a9000,212,Zombie_ChooseStateByHomeDistance,src/game/enemies/zombie/zombie_chase_in_home_circle.c
 0x6a90e0,228,Zombie_ChoosePatrolStepBySlope,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c
 0x6a91d0,112,Zombie_ChooseLieOrSlowWalk,src/game/enemies/zombie/zombie_steps.c
 0x6a9240,276,Zombie_ChooseStartStep,src/game/enemies/zombie/zombie_by_kind.c
@@ -4545,7 +4545,7 @@ address,size,name,source
 0x706dd0,252,func_006D3880,src/game/scripts/scripts_6.c
 0x706ed0,244,func_006D3980,src/game/scripts/scripts_7.c
 0x706fd0,256,,
-0x7070d0,656,,
+0x7070d0,656,func_006D3B60,src/game/scripts/scripts_f1.c
 0x707360,460,Scr_PickRangeAction,src/game/scripts/scr_pick_range_action.c
 0x707530,208,,
 0x707600,40,func_006D4040,src/game/scripts/scripts_7.c

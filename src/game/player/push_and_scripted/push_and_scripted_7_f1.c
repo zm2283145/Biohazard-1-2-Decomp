@@ -1,4 +1,4 @@
-// cc: mwcps2-3.0.3-020716 -O3 -str readonly
+// cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 1 ONLY | game > player > push and scripted > push_and_scripted_7_f1.c */
 /* GAME.BIN: action states of two characters acting together (the paired states), built with the older compiler. */
 
@@ -30,13 +30,12 @@ typedef struct {
     s8 unkFCF;
 } PartnerView;
 
-#ifdef NON_MATCHING /* the original loads the constant 1 separately for each of the first two tests (registers differ from there on) */
 /* Keeps two characters in a paired action together: ends it when the partner leaves, otherwise plays both motions.
    File 1 only. */
 void func_005FBF80(DrawObjFull *o) {
-    DrawObjFull *partner;
     u16 selfRow;
     u16 partnerRow;
+    DrawObjFull *partner;
     f32 speed;
 
     partner = Char_GetLinked(o);
@@ -58,6 +57,8 @@ void func_005FBF80(DrawObjFull *o) {
         return;
     }
     switch (partner->type) {
+    /* match: explicit case 0 gives the player block two incoming switch edges before empty-branch folding */
+    case 0:
     default:
         switch (partner->act[0]) {
         default:
@@ -251,4 +252,3 @@ void func_005FBF80(DrawObjFull *o) {
     Char_TurnLinkedPush(o);
     Char_PosePairNode13(o);
 }
-#endif

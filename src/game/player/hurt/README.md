@@ -34,7 +34,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_candidate`.
+| Function | What it does |
+|---|---|
+| `tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_candidate` | Runs a character's drop onto a surface: it looks at the floor under it to choose a fall, a landing or a sinking motion, plays it, and ends with the character ... |
 
 ### [hurt_2.c](hurt_2.c)
 

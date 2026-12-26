@@ -1147,6 +1147,337 @@ s32 func_005C1060(DrawObjFull *p) {
 }
 #ifndef VERSION_F2 /* File 2 has its own copy of this function */
 
+typedef struct {
+    f32 x, y, z, w;
+} LickerVec4;
+
+typedef struct {
+    s16 x, y, z, w;
+} LickerAngles4;
+
+typedef struct {
+    u8 pad0[0x1];
+    s8 visible;             /* 0x1 */
+    u8 pad2[0x8 - 0x2];
+    u8 act[4];              /* 0x8 */
+    s16 timerC;             /* 0xC */
+    s16 timerE;             /* 0xE */
+    u8 pad10[0x24 - 0x10];
+    void *target;           /* 0x24 */
+    u8 pad28[0x32 - 0x28];
+    s8 unk32;               /* 0x32 */
+    u8 pad33[0x38 - 0x33];
+    Vec3 pos;               /* 0x38 */
+    Vec3 posBefore;         /* 0x44 */
+    f32 rotMtx[16];         /* 0x50 */
+    s16 angleX;             /* 0x90 */
+    s16 angleY;             /* 0x92 */
+    s16 angleZ;             /* 0x94 */
+    s16 angleW;             /* 0x96 */
+    u8 pad98[0xA0 - 0x98];
+    s16 prevRot[4];         /* 0xA0 */
+    u8 padA8[0xC0 - 0xA8];
+    u8 unkC0[12];          /* 0xC0 */
+    u8 padCC[0xF0 - 0xCC];
+    f32 scale;              /* 0xF0 */
+    u8 padF4[0xF7 - 0xF4];
+    s8 unkF7;               /* 0xF7 */
+    u8 padF8[0x13F - 0xF8];
+    u8 hitPending;          /* 0x13F */
+    u8 pad140[0x170 - 0x140];
+    f32 floorY;             /* 0x170 */
+    u8 pad174[0x190 - 0x174];
+    u32 drawFlags;          /* 0x190 */
+    s32 unk194;             /* 0x194 */
+    u8 pad198[0x1A8 - 0x198];
+    s32 shadow;             /* 0x1A8 */
+    LickerVec4 unk1AC;      /* 0x1AC */
+    LickerVec4 unk1BC;      /* 0x1BC */
+    u8 pad1CC[0x1D8 - 0x1CC];
+    s32 unk1D8;             /* 0x1D8 */
+    u8 pad1DC[0x4E4 - 0x1DC];
+    f32 rootMoveX;          /* 0x4E4 */
+    u8 pad4E8[0x520 - 0x4E8];
+    s16 unk520;             /* 0x520 */
+    u8 pad522[0x544 - 0x522];
+    s16 health;             /* 0x544 */
+    s16 maxHealth;          /* 0x546 */
+    u8 pad548[0x54A - 0x548];
+    u16 moveFlags;          /* 0x54A */
+    u8 pad54C[0x551 - 0x54C];
+    s8 unk551;              /* 0x551 */
+    s8 lookBone;            /* 0x552 */
+    s8 castsShadow;         /* 0x553 */
+    u8 pad554[0xB98 - 0x554];
+    u8 set;                 /* 0xB98 */
+    u8 padB99[0xB9E - 0xB99];
+    u8 unkB9E;              /* 0xB9E */
+    u8 padB9F[0xBA3 - 0xB9F];
+    u8 posture;             /* 0xBA3 */
+    u8 padBA4;
+    s8 noFloor;             /* 0xBA5 */
+    u8 padBA6[0xBD4 - 0xBA6];
+    f32 targetDist;         /* 0xBD4 */
+    s16 targetAngle;        /* 0xBD8 */
+    s16 unkBDA;             /* 0xBDA */
+    s16 unkBDC;             /* 0xBDC */
+    u8 padBDE[0xBE8 - 0xBDE];
+    u8 unkBE8[4];           /* 0xBE8 */
+    u8 padBEC[0xC29 - 0xBEC];
+    u8 unkC29;              /* 0xC29 */
+    u8 padC2A;
+    u8 unkC2B;              /* 0xC2B */
+    u8 padC2C[0xC36 - 0xC2C];
+    s8 tellOthers;          /* 0xC36 */
+    u8 padC37[0xC70 - 0xC37];
+    LickerVec4 unkC70;      /* 0xC70 */
+    s8 unkC80;              /* 0xC80 */
+    u8 padC81;
+    u8 unkC82;              /* 0xC82 */
+    u8 padC83[0xC94 - 0xC83];
+    u32 enemyFlags;         /* 0xC94 */
+    u8 padC98[0xCD8 - 0xC98];
+    u8 unkCD8[16];        /* 0xCD8 */
+    s8 unkCE8;              /* 0xCE8 */
+    u8 padCE9[0xCFC - 0xCE9];
+    s8 unkCFC;              /* 0xCFC */
+    u8 padCFD[0xD00 - 0xCFD];
+    Vec3 unkD00;            /* 0xD00 */
+    Vec3 unkD0C;            /* 0xD0C */
+    u8 unkD18[16];        /* 0xD18 */
+    f32 unkD28;             /* 0xD28 */
+    f32 unkD2C;             /* 0xD2C */
+} LickerView;
+
+extern f32 D_0047092C[];
+extern s32 D_0023ACA4[];
+extern s32 D_0023ACA8[];
+extern LickerVec4 *D_0023ACAC[];
+extern u8 D_0071A050[];
+extern void (*D_006DBBA0[])(void *t);
+extern u8 D_006DBC98[];
+
+f32 Enemy_MeasureTargetDistance(void *t, void *target);
+s16 Licker_GetHeadingToPoint(void *t, f32 *pos);
+void Enemy_DecayKnockDown(void *t);
+u8 Licker_TakeHit(void *t);
+void Licker_SetStepTimers(void *t);
+void conditionally_encode_actor_action_and_flush_changed_record_candidate(void *t, s8 n);
+void Licker_ApplyMotionMovement(void *t);
+void Licker_PitchToSlope(void *t);
+void enqueue_work_pointer_with_tags2_7(void *t);
+void Enemy_RunKnockbacks(void *t, void *table, void *state);
+void Licker_StepOntoWallAhead(void *t);
+void Licker_FollowSurfaceEdge(void *t);
+void Licker_BuildMatrixAndMove(void *t);
+s32 is_session_submode_1_or_2(void);
+s32 Licker_ProbeSurfaces(void *t, Vec3 *nrm, Vec3 *pos);
+void build_up_alignment_quaternion_for_one_or_two_modes_candidate(void *q, Vec3 *nrm, s32 mode);
+void func_003404F0(Vec3 *out, Vec3 *a, Vec3 *b);
+void Licker_ClearLookHistory(void *t);
+f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
+void Licker_StartFirstMotion(void *t);
+
+#pragma push
+#pragma optimization_level 4 /* match: keeps the licker's pointer and hit byte in the original saved registers */
+/* Updates the Licker for one frame: target bearing, hit intake, action dispatch, slope/surface following, and
+   matrix build.
+   File 1 only. */
+void dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate(LickerView *o) {
+    void *target;
+    u8 hit;
+
+    o->unkD2C = o->floorY;
+    if (o->unkBE8[0] == 0 && o->act[0] != 0) {
+        o->unkD28 = D_0047092C[0];
+        if (o->posture == 2) {
+            o->pos.y = o->unkD28;
+        }
+    }
+    o->posBefore = o->pos;
+    *(LickerAngles4 *)o->prevRot = *(LickerAngles4 *)&o->angleX;
+    o->moveFlags = 0x10;
+    o->noFloor = 0;
+    o->unkC82 = 0;
+    o->unk32 = 0;
+    o->tellOthers = 0;
+    o->enemyFlags &= ~0x100;
+    target = o->target;
+    if (target != NULL) {
+        o->targetDist = Enemy_MeasureTargetDistance(o, target);
+        o->targetAngle = Licker_GetHeadingToPoint(o, (f32 *)((u8 *)target + 0x38)) - o->angleY;
+    }
+    Enemy_DecayKnockDown(o);
+    if (o->hitPending != 0) {
+        hit = Licker_TakeHit(o);
+        if (hit != 0) {
+            if (hit == 1) {
+                Licker_SetStepTimers(o);
+            }
+            conditionally_encode_actor_action_and_flush_changed_record_candidate(o, 2);
+        }
+    }
+    if (o->health <= 0) {
+        o->enemyFlags |= 0x201;
+    } else {
+        o->enemyFlags &= ~0x201;
+    }
+    o->unkC29 = o->posture;
+    D_006DBBA0[(u8)o->act[0]](o);
+    if (o->unkC82 == 0) {
+        Licker_ApplyMotionMovement(o);
+    } else {
+        memset(o->unkC0, 0, 0xC);
+    }
+    if (gOptionsScenario[0] == 2) {
+        Licker_PitchToSlope(o);
+    }
+    if (o->posture == 1) {
+        o->moveFlags |= 4;
+    }
+    enqueue_work_pointer_with_tags2_7(o);
+    Enemy_RunKnockbacks(o, D_006DBC98, o->unkCD8);
+    if (o->posture != 0) {
+        o->noFloor = 1;
+    }
+    if (o->act[0] == 1) {
+        if (o->act[1] == 1 || o->act[1] == 0x11 || o->act[1] == 5 || o->act[1] <= 6 || o->act[1] == 7 ||
+            o->act[1] <= 9 || o->act[1] == 11 || o->act[1] == 12) {
+            if (o->act[2] != 0) {
+                if (o->unkBE8[1] == 0xF) {
+                    if (o->unk520 == 10 && !(o->rootMoveX < 0.0f)) {
+                        goto after_surf;
+                    }
+                    if (o->unk520 == 11 && o->rootMoveX <= 0.0f) {
+                        goto after_surf;
+                    }
+                }
+                switch (o->posture) {
+                case 0:
+                    Licker_StepOntoWallAhead(o);
+                    break;
+                case 1:
+                    Licker_FollowSurfaceEdge(o);
+                    break;
+                case 2:
+                    Licker_StepOntoWallAhead(o);
+                    break;
+                }
+            }
+        }
+    }
+after_surf:
+    if (o->posture == 2 && o->pos.y > o->unkD28) {
+        o->pos.y = o->unkD28;
+    }
+    if ((u8)o->act[1] != 0xF) {
+        if (o->posture == 1) {
+            if (o->pos.y < 50.0f + o->unkD2C) {
+                o->pos.y = 50.0f + o->unkD2C;
+            } else if (o->pos.y > o->unkD28 - 50.0f) {
+                o->pos.y = o->unkD28 - 50.0f;
+            }
+        }
+        Licker_BuildMatrixAndMove(o);
+    }
+    conditionally_encode_actor_action_and_flush_changed_record_candidate(o, o->tellOthers);
+    if (is_session_submode_1_or_2() == 1) {
+        return;
+    }
+}
+
+#pragma pop
+/* Action 0 of the Licker: initializes its ceiling height, surface alignment, timers, and starting action.
+   File 1 only. */
+void initialize_actor_61c3e0_channels_surface_basis_and_saved_activation_candidate(LickerView *o) {
+    u8 floor;
+
+    func_00340310(o->angleX, o->angleY, o->angleZ, o->rotMtx);
+    o->visible = 1;
+    o->castsShadow = 1;
+    o->scale = 1.0f;
+    o->unkC80 = 0;
+    o->unk520 = -1;
+    o->shadow = D_0023ACA4[0];
+    o->unk1D8 = D_0023ACA8[0];
+    o->unkC70 = *D_0023ACAC[0];
+    o->unk1AC = o->unkC70;
+    o->unk1BC = o->unk1AC;
+    o->enemyFlags |= 0xC4;
+    o->enemyFlags |= 0x201;
+    o->drawFlags = 0x20FFFF;
+    o->unk194 = 0;
+    o->unk551 = 3;
+    o->lookBone = 0x10;
+    o->unkCE8 = 0;
+    o->unkCFC = 0;
+    if (gOptionsScenario[0] == 0) {
+        o->unkD28 = 500.0f;
+        D_0047092C[0] = 500.0f;
+    } else if (gOptionsScenario[0] == 2 && gOptionsScenario[1] == 0x1B) {
+        o->unkD28 = 1400.0f;
+        D_0047092C[0] = 1400.0f;
+    } else if (gOptionsScenario[0] == 2 && gOptionsScenario[1] == 0x1F) {
+        o->unkD28 = 600.0f;
+        D_0047092C[0] = 600.0f;
+    } else if (gOptionsScenario[0] == 0x23 && gOptionsScenario[1] == 0x16) {
+        f32 y = -0x57B;
+        o->unkD28 = y;
+        D_0047092C[0] = y;
+    }
+    if (o->posture != 0) {
+        if (Licker_ProbeSurfaces(o, &o->unkD00, &o->unkD0C)) {
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(o->unkD18, &o->unkD00, (s8)o->posture);
+            if (o->posture == 1) {
+                func_003404F0(&o->pos, &o->unkD0C, &o->unkD00);
+            }
+        } else {
+            o->posture = 0;
+        }
+    } else {
+        o->unkD00.x = 0.0f;
+        o->unkD00.y = 1.0f;
+        o->unkD00.z = 0.0f;
+    }
+    Licker_ClearLookHistory(o);
+    o->unkF7 = 0;
+    memset(o->unkBE8, 0, 4);
+    memset(&o->timerC, 0, 8);
+    o->unkBDA = 0xB6;
+    o->unkBDC = 0x16C;
+    o->unkD2C = Coll_GetFloorHeight(&o->pos.x, &floor, 0xFF);
+    if (o->unkC2B != 0) {
+        o->act[0] = 5;
+        o->act[1] = o->unkC2B - 1;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        o->visible = 0;
+    } else if (gEnemySetsDead[o->set * 0x60] & 3) {
+        D_0071A050[o->set * 0x60] = 0;
+        o->posture = 0;
+        o->act[0] = 4;
+        o->act[1] = o->unkB9E;
+        o->act[2] = 5;
+        o->act[3] = 0;
+        if ((u8)o->act[1] != 3 && (u8)o->act[1] != 7) {
+            o->act[1] = 7;
+        }
+    } else {
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        if (o->health <= 0) {
+            o->health = o->maxHealth;
+        }
+        Licker_SetStepTimers(o);
+    }
+    o->tellOthers = 7;
+    Licker_StartFirstMotion(o);
+}
+
+
+
 /* Plays the sounds of the 61c3e0 actor's primary motions as their listed frames pass.
    File 1 only. */
 void dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate(Thing *t, f32 speed) {

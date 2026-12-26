@@ -204,8 +204,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_006D1150` | Picks the actor's target and, when found, runs func_006D3B60 on it; otherwise sets the stop bit and runs the handler for the actor's substate |
 | `func_006D20F0` | Copies the target's position into the actor's route and runs the handler for its substate; without a target runs func_006D3980 instead |
 | `func_006D3A80` | Picks a new action for the 0x6D3A80 actor from the table row the dice choose, after the actor's own set-up, and arms its wait |
-
-Drafts that do not match the game yet: `func_006D3B60`.
+| `func_006D3B60` | Picks the actor's next action from D_007092F0 by whether its target is past 300 units, sets its wait timer, and starts motion 4 when entering action 6, step 1 ... |
 
 ### [scripts_f2.c](scripts_f2.c)
 
@@ -336,6 +335,7 @@ Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0
 | Function | What it does |
 |---|---|
 | `interpret_context_filtered_room_script` | Runs script thread t until it sleeps or ends, skipping the instructions that are not for the player the script is running as; an if-block that is skipped is ... |
+| `func_006CCEE0` |  |
 | `query_first_context_selected_script_flag` | Tests script flag n in the current script context |
 | `script_op_e3_condition_first_context` | Op 0xE3 online: if this player's event flag args[0] is args[1] |
 | `script_op_ed_condition_first_flag` | Op 0xED online: if this player's event flag args[0] is set and its second-set flag clear, is args[1] |
@@ -372,8 +372,6 @@ Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0
 | `func_006CCD20` | Starts each of the first three characters' threads on their rooms' scripts |
 | `func_006CCDA0` | Offline, for a partner: starts its character's thread on its room's script |
 | `func_006CCDE0` | Runs the first character's thread on room's script, as our own player |
-
-Drafts that do not match the game yet: `func_006CCEE0`.
 
 ### [scripts_4.c](scripts_4.c)
 

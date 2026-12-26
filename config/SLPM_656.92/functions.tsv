@@ -303,7 +303,7 @@ game	0055B780	14	EnemySet_HideAndMarkDead	C
 game	0055B7C0	18	Char_StartStepBEAndTell	C	63B140 65D140
 game	0055B810	18	Reaction14_EnterStepC2	C	63B140 65D140
 game	0055B860	18	Reaction15_EnterStepC3	C	63B140 65D140
-game	0055B8B0	94	choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window	left	5CA990 65D140
+game	0055B8B0	94	choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window	C	5CA990 65D140
 game	0055BA30	2	func_0055BA30	C	
 game	0055BA40	2	func_0055BA40	C	
 game	0055BA50	2	func_0055BA50	C	
@@ -3595,7 +3595,7 @@ game	00684C50	48	Enemy_SaveStateAndEndAction	C	6159E0 685AF0
 game	00684D10	45	Zombie_ChooseIdleOrPatrol	C	5F3210 685980 685AF0 687B10
 game	00684DD0	5	Zombie_ChooseFollowRoute	C	
 game	00684DF0	27	Zombie_ChooseIdleOrWalk	C	685AF0 687B10
-game	00684E60	53	Zombie_ChooseStateByHomeDistance	left	685AF0 687B10
+game	00684E60	53	Zombie_ChooseStateByHomeDistance	C	685AF0 687B10
 game	00684F40	45	func_00684F40	C	5F3210 685980 685AF0 687B10
 game	00685000	28	Zombie_ChooseLieOrSlowWalk	C	685AF0 687B10
 game	00685070	58	Zombie_ChooseIdleStep	C	5F3210 685980 685AF0 687B10
@@ -4527,7 +4527,7 @@ game	006D6E30	28	func_006CCD20	C	6D6F30
 game	006D6EA0	16	func_006CCDA0	C	6D6F30
 game	006D6EE0	20	func_006CCDE0	C	6D6F30 6D72B0
 game	006D6F30	42	func_006CCE30	C	
-game	006D6FE0	177	func_006CCEE0	left	6D72B0
+game	006D6FE0	177	func_006CCEE0	C	6D72B0
 game	006D72B0	122	interpret_context_filtered_room_script	C	66BE10 66BE60
 game	006D74A0	27	query_first_context_selected_script_flag	C	
 game	006D7510	27	query_second_context_selected_script	C	

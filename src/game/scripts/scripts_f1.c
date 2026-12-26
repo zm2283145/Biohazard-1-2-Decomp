@@ -674,29 +674,26 @@ void func_006D3A80(Thing *t) {
     }
 }
 
-#ifdef NON_MATCHING /* 149 against 155 words: the original leaves four branch delay slots empty (all -O levels and
-                       compilers tried fill them) */
-extern u8 D_007092F0[][2][16][4];   /* by unk_4, then near (0) or far (1): sixteen rows of three action bytes and a
-                                       flag for unkD65 */
+#pragma push
+#pragma optimization_level 4 /* match: keeps t and far in the original saved registers */
+extern u8 D_007092F0[][2][16][4];
 extern s16 D_007094F0[8];
 s32 func_006D2B30(Thing *t);
 void or_primary_animation_track_flags_82(Thing *t);
 void func_006D36F0(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 
-/* Picks the actor's next action from the table row the dice choose, by whether its target is past 300 units, and arms
-   its wait; an action 6, step 1 with no unkD65 starts motion 4 at the frame func_006D2B30 gives, or drops the step
-   when there is none.
+/* Picks the actor's next action from D_007092F0 by whether its target is past 300 units, sets its wait timer, and
+   starts motion 4 when entering action 6, step 1 without unkD65.
    File 1 only. */
 void func_006D3B60(Thing *t) {
     u8 far;
-    s32 i;
     f32 start;
 
     if (func_006D4380(t) == 0) {
         D_0023C02C = random_number(1) & 0xF;
         far = (t->targetDist <= 300.0f) ^ 1;
-        for (D_0023C034 = 0; (i = D_0023C034) < 3; D_0023C034++) {
-            t->act[i] = D_007092F0[t->unk_4][far][D_0023C02C][i];
+        for (D_0023C034 = 0; D_0023C034 < 3; D_0023C034++) {
+            t->act[D_0023C034] = D_007092F0[t->unk_4][far][D_0023C02C][D_0023C034];
         }
         t->act[2] = 0xFF;
         t->act[3] = 0;
@@ -705,15 +702,19 @@ void func_006D3B60(Thing *t) {
             t->act[1] = 1;
         }
         t->timer0 = D_007094F0[random_number(1) & 7];
-        t->timer0 = t->timer0 / gFrameStep;
-        t->unkD6B = t->timer0 == 0;
+        t->timer0 /= gFrameStep;
+        if (t->timer0 == 0) {
+            t->unkD6B = 1;
+        } else {
+            t->unkD6B = 0;
+        }
         if ((t->unkD65 = D_007092F0[t->unk_4][far][D_0023C02C][3]) != 0) {
             t->unkD48 = 180 / gFrameStep;
         } else {
             t->unkD48 = 0;
             if (t->act[0] == 6 && t->act[1] == 1) {
                 start = (u32)func_006D2B30(t);
-                if (0.0f != start) {
+                if (start) {
                     or_primary_animation_track_flags_82(t);
                     func_006D36F0(t, 4, 0, start, 10.0f);
                 } else {
@@ -721,6 +722,7 @@ void func_006D3B60(Thing *t) {
                 }
             }
         }
+        return;
     }
 }
-#endif
+#pragma pop

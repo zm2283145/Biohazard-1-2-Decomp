@@ -62,7 +62,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `tick_actor_route_endpoint_and_room_transfer_sequence_candidate`.
+| Function | What it does |
+|---|---|
+| `tick_actor_route_endpoint_and_room_transfer_sequence_candidate` | Walks an NPC to the endpoint of its route and on through the room transfer |
 
 ### [commands_f2.c](commands_f2.c)
 

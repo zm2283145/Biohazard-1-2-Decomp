@@ -6267,7 +6267,7 @@ game,EnemySet_HideAndMarkDead,0x55b780,56,version,src/game/not_sorted_yet/not_so
 game,Char_StartStepBEAndTell,0x55b7c0,72,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
 game,Reaction14_EnterStepC2,0x55b810,72,shared,src/game/player/reaction_steps.c,False,False,True
 game,Reaction15_EnterStepC3,0x55b860,72,shared,src/game/player/reaction_steps.c,False,False,True
-game,choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window,0x55b8b0,376,draft,src/game/player/player_39_f2.c,False,True,True
+game,choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window,0x55b8b0,376,shared,src/game/player/player_2.c,False,False,True
 game,func_0055BA30,0x55ba30,8,version,src/game/player/player_f2.c,False,False,True
 game,func_0055BA40,0x55ba40,8,version,src/game/player/player_f2.c,False,False,True
 game,func_0055BA50,0x55ba50,8,version,src/game/player/player_f2.c,False,False,True
@@ -9559,7 +9559,7 @@ game,Enemy_SaveStateAndEndAction,0x684c50,192,shared,src/game/enemies/zombie/zom
 game,Zombie_ChooseIdleOrPatrol,0x684d10,180,version,src/game/enemies/zombie/zombie_13_f2.c,False,False,True
 game,Zombie_ChooseFollowRoute,0x684dd0,20,version,src/game/enemies/zombie/zombie_11_f2.c,False,False,True
 game,Zombie_ChooseIdleOrWalk,0x684df0,108,version,src/game/enemies/zombie/zombie_20_f2.c,False,False,True
-game,Zombie_ChooseStateByHomeDistance,0x684e60,212,original,,False,False,True
+game,Zombie_ChooseStateByHomeDistance,0x684e60,212,shared,src/game/enemies/zombie/zombie_chase_in_home_circle.c,False,False,True
 game,func_00684F40,0x684f40,180,version,src/game/enemies/zombie/zombie_13_f2.c,False,False,True
 game,Zombie_ChooseLieOrSlowWalk,0x685000,112,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,Zombie_ChooseIdleStep,0x685070,232,version,src/game/enemies/zombie/zombie_13_f2.c,False,False,True
@@ -10491,7 +10491,7 @@ game,func_006CCD20,0x6d6e30,112,shared,src/game/scripts/scripts_3.c,False,False,
 game,func_006CCDA0,0x6d6ea0,64,shared,src/game/scripts/scripts_3.c,False,False,True
 game,func_006CCDE0,0x6d6ee0,80,shared,src/game/scripts/scripts_3.c,False,False,True
 game,func_006CCE30,0x6d6f30,168,shared,src/game/scripts/scripts_3.c,False,False,True
-game,func_006CCEE0,0x6d6fe0,708,draft,src/game/scripts/scripts_3.c,False,True,True
+game,func_006CCEE0,0x6d6fe0,708,shared,src/game/scripts/scripts_3.c,False,False,True
 game,interpret_context_filtered_room_script,0x6d72b0,488,shared,src/game/scripts/scripts_3.c,False,False,True
 game,query_first_context_selected_script_flag,0x6d74a0,108,shared,src/game/scripts/scripts_3.c,False,False,True
 game,query_second_context_selected_script,0x6d7510,108,shared,src/game/scripts/scripts_3.c,False,False,True

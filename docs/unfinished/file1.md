@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-63 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+51 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -14,7 +14,6 @@ One folder or file per enemy, and what they share.
 |---|---|---|---|---|
 | `Enemy_DecayInterest` | `game` 006054B0 | 34 | [draft](../../src/game/enemies/targeting/targeting_f1.c#L100) | Lowers how well t knows a player (group 0) or NPC (group 1), by a step that shrinks as the divisor grows; it goes back to 0 when it leaves 0 to 0x1FFF. |
 | `Neptune_PickStartPosition` | `game` 0069A6E0 | 52 | [draft](../../src/game/enemies/neptune_shark/neptune_shark.c#L23) | Puts the shark at its start position: x 450 with the target's z, facing a quarter turn; two times in three it moves z to 5700 plus 100 times a roll of 0 to 19 |
-| `Zombie_ChooseStateByHomeDistance` | `game` 00676E30 | 53 | [draft](../../src/game/enemies/zombie/zombie_choose_by_home_f1.c#L39) | Picks its next step by how far it is from home: idling when it is within its circle, going back home when it is outside it |
 | `func_006C0BE0` | `game` 006C0BE0 | 89 | [draft](../../src/game/enemies/thanatos/thanatos_6.c#L735) | Compares where it stands with the door it is heading for, by Thanatos\_GetRoomFloorBand's number for a place in the room |
 | `func_00663560` | `game` 00663560 | 125 | [draft](../../src/game/enemies/low_detail_zombie_f1.c#L58) | Debug tool for the crowd: unless the session is in submode 1 or 2, the held pad bits 4/8 and 1/2 move the chosen figure's place in D\_00710A80 by 10 along x and z, a press of 0x20 picks the next ... |
 | `func_00605140` | `game` 00605140 | 211 | [targeting.c](../../src/game/enemies/targeting/targeting.c) | Called by Enemy\_ScoreTargetInView. Calls func\_00605490 |
@@ -55,25 +54,16 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `Motion_IsLayoutCompatible` | `game` 005A1550 | 74 | [draft](../../src/game/player/player_25_f1.c#L221) | As in the other game: Whether motion n is made for the smaller skeleton of a character's or an npc's model (or there is none) |
 | `lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate` | `game` 0055CEF0 | 87 | [draft](../../src/game/player/player_29.c#L36) | Returns the first nonzero entry of an actor's motion variant list, or the entry read last |
-| `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window` | `game` 00558A60 | 94 | [draft](../../src/game/player/player_2.c#L606) | Its name says: choose phase three or four from scripted probability or frame120 to130 input window |
-| `classify_rotated_side_offset_forward_probe_surface_bits_candidate` | `game` 00558260 | 118 | [draft](../../src/game/player/player_2.c#L357) | Which side wall a sideways roll would meet: a probe 10 to the given side (0x4000 or the other) at height 10, reaching 100 forward along the facing, against collision mask 0x700FFFF. 1, 2 or 3 for a ... |
 | `Char_DoZoneAction` | `game` 0061D7A0 | 126 | [draft](../../src/game/player/movement/action_checks.c#L423) | Does the action of a door or zone the character asked for (doorPending, doorAction): starts the step that D\_006DD9B0 gives for it (while a status flag is set only some actions are allowed) |
 | `service_room_entity_owner_changes_and_flush_queued_payloads` | `game` 0064F8C0 | 129 | [draft](../../src/game/player/player_4.c#L982) | Once a frame: sends the marks' changes (and the queued 5-byte messages) to the others |
 | `Char_UpdateFace` | `game` 005E9390 | 155 | [draft](../../src/game/player/player.c#L1237) | Its name says: Char UpdateFace |
-| `initialize_actor_61c3e0_channels_surface_basis_and_saved_activation_candidate` | `game` 005EB300 | 221 | [player_3.c](../../src/game/player/player_3.c) | Its name says: initialize actor 61c3e0 channels surface basis and saved activation |
-| `dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate` | `game` 005EAF10 | 252 | [player_3.c](../../src/game/player/player_3.c) | Its name says: dispatch actor 61c3e0 root with surface modes and collision admission |
 | `Net_RecvFlagMsg` | `game` 0064C130 | 258 | [draft](../../src/game/player/player_5.c#L1848) | A flag message from another player (online): 0 an event flag, 1 a flag word, 2 / 3 a mark taken or given back (the server's word on it when we're it, is\_session\_up), 4 several flag words' values, 5 ... |
-| `tick_actor_route_endpoint_and_room_transfer_sequence_candidate` | `game` 005F46A0 | 292 | [draft](../../src/game/player/commands/commands_f1.c#L38) | Its name says: tick actor route endpoint and room transfer sequence |
 | `Char_TiltToGround` | `game` 00633D80 | 309 | [draft](../../src/game/player/player.c#L2177) | Tilts o to the ground under it (when 0x548 bit 0 is on; players and NPCs start it when 0xBA0 bit 3 is set): three floor heights around it give the slope, and the matrix is blended toward it by unkB90 ... |
 | `Char_SlideToDoorSpot` | `game` 0063BCB0 | 319 | [draft](../../src/game/player/player.c#L4888) | (Char\_StepToDoorSpot's how 1, or when 0xBA0 & 0x80) Getting to a door's spot by sliding there: near enough (40) in 8 / 16 frames with the door's motion (0xF0), else walking the start motion's frames ... |
-| `func_0069C4C0` | `game` 0069C4C0 | 319 | [draft](../../src/game/player/player_25_f1.c#L862) | When the record's wait runs out, moves its leechman (type 0x1B) to another room on the list: the first try that finds rooms with fewer than two other leechmen, open, and with what the try's mask asks ... |
 | `Char_GetTurnSpeed` | `game` 0062DBC0 | 330 | [draft](../../src/game/player/player.c#L3773) | How fast the character turns this frame (0x10000 a turn): by its action, condition and weapon, doubled at 30 fps; while aiming (0xBA0 & 0x2000) scaled by how far it has to turn |
 | `Char_StepDoor` | `game` 0063CAD0 | 376 | [draft](../../src/game/player/player.c#L4780) | Going through a door (collision\_proxy\_classify\_kind\_zero\_room\_mask\_contact\_and\_publish\_target\_candidate set it up): (0) stands where it should, (1-3) Char\_StepToDoorSpot until (4) the door motion ... |
-| `func_005FBF80` | `game` 005FBF80 | 395 | [draft](../../src/game/player/push_and_scripted/push_and_scripted_7_f1.c#L36) | Keeps two characters in a paired action together: ends it when the partner leaves, otherwise plays both motions |
 | `Face_UpdateEyes` | `game` 005E9600 | 444 | [draft](../../src/game/player/player.c#L1051) | Turns face n's eyes: each bone of each eye toward a point ahead of the head, pulled by its motion and drifting (0xE58), within its limits |
-| `tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_candidate` | `game` 00597DD0 | 455 | [draft](../../src/game/player/hurt/hurt_f1.c#L43) | Runs a character's drop onto a surface: it looks at the floor under it to choose a fall, a landing or a sinking motion, plays it, and ends with the character knocked down |
 
 ## Game: rooms
 
@@ -86,15 +76,6 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 | `test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate` | `game` 0067D190 | 256 | [draft](../../src/game/rooms/objects/objects_10_f1.c#L115) | Its name says: test room grid object direction against padded static mask and cell owners |
 | `query_swept_sphere_grid_and_collect_contacts_candidate` | `game` 005E63E0 | 427 | [draft](../../src/game/rooms/collision/collision.c#L416) | A sphere of radius r moving from from to to against the walls (the triangles of the four cells round to, then the objects' own) that filter\_collision\_record\_by\_type\_masks says count for want, skip ... |
 | `interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate` | `game` 00681820 | 473 | [draft](../../src/game/rooms/lights/lights_5_f1.c#L89) | Moves a cutscene light's work on by one frame: between its key and the next one (position by a curve, colours, radius and the last value in even steps), or fixed to the key when it is the last |
-
-## Game: scripts
-
-The scripts that run a room's events.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `func_006D3B60` | `game` 006D3B60 | 155 | [draft](../../src/game/scripts/scripts_f1.c#L690) | Picks the actor's next action from the table row the dice choose, by whether its target is past 300 units, and arms its wait; an action 6, step 1 with no unkD65 starts motion 4 at the frame ... |
-| `func_006CCEE0` | `game` 006CCEE0 | 179 | [draft](../../src/game/scripts/scripts_3.c#L148) | Called by Script\_RunThread. Calls interpret\_context\_filtered\_room\_script |
 
 ## Menus: inventory map and files
 

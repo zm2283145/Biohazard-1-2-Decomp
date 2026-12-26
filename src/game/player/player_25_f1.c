@@ -215,9 +215,8 @@ s32 publish_zero_actor_transition_payload_candidate(u8 id);
 s32 pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(Npc *n, s32 a);
 s32 roll_relocation_timers(void);
 
-#ifdef NON_MATCHING   /* 1 word differs: after the first switch the original jumps to a shared return-0 with a nop, mine fills the delay slot with the return-0 load */
-
-/* File 1 only. */
+/* Answers 1 when the character's animation slot suits the single-layer temporary track path, else 0.
+   File 1 only. */
 s32 Motion_IsLayoutCompatible(Thing *t, s64 slot) {
     MotionSlots *set = t->motions[0];
     s16 *m;
@@ -228,8 +227,13 @@ s32 Motion_IsLayoutCompatible(Thing *t, s64 slot) {
         return 1;
     }
     m = mflRetrieve(h);
-    if (t->type != 1 && t->type != 0) {
-        return 0;
+    /* match: switch with shared return-0 label matches the original jump with an empty delay slot */
+    switch (t->type) {
+    case 0:
+    case 1:
+        break;
+    default:
+        goto no;
     }
     if (t->form == 1) {
         switch (m[1]) {
@@ -244,9 +248,9 @@ s32 Motion_IsLayoutCompatible(Thing *t, s64 slot) {
             return 1;
         }
     }
+no:
     return 0;
 }
-#endif
 #ifdef NON_MATCHING   /* 3 of 59 words: the original keeps the step result in v0 across the restore call. It matches
 when restore_model_node_track_ids_from_kind_table is a static function of this file, so it belongs in that function's
 unit */
@@ -849,33 +853,32 @@ u8 Leechman_PickSpawnPoint(s32 room, s8 mode);
 s8 Leechman_GetSpawnPoint(f32 *out, u8 room, s8 index);
 void EnemySet_MoveToRoomAndTell(EnemySet *rec, s32 room, f32 *pos, s32 value);
 
-s32 func_0069C4C0(EnemySet *e, RelocTimers *r);
+s32 func_0069C4C0(void *e, RelocTimers *r);
 
-#ifdef NON_MATCHING   /* 33 of 319 words, all register choice: the original keeps the record in s1, the room
-                         index in s3 and the timers in s4 (here s4, s1 and s3) */
 
 /* When the record's wait runs out, moves its leechman (type 0x1B) to another room on the list: the first try that
    finds rooms with fewer than two other leechmen, open, and with what the try's mask asks of them, then a random one of
    those. It also restarts the wait from the weighted table, and the resource refresh time. Returns 1 when it moved
    it.
    File 1 only. */
-s32 func_0069C4C0(EnemySet *e, RelocTimers *r) {
-    s32 f;
+s32 func_0069C4C0(void *e_arg, RelocTimers *r) {
     RelocMasks masks = D_0023B0D8;
-    f32 pos[4];
-    u8 flags[0x20];
-    u8 rooms[0x20];
-    s8 count[0x24];
-    EnemySet *s;
-    s32 i;
+    f32 pos[3];
+    u8 flags[32];
+    u8 rooms[32];
+    s8 count[36];
     s32 j;
-    DrawObjFull *p;
-    s32 try;
     s32 n;
+    s32 point;
+    s32 f;
+    s32 try;
     s8 mode;
+    EnemySet *e = (EnemySet *)e_arg;
+    EnemySet *s;
+    DrawObjFull *p;
+    s32 i;
     s32 roll;
     u8 room;
-    s32 point;
 
     if (D_0048BF88[0] != 0) {
         return 0;
@@ -896,7 +899,9 @@ s32 func_0069C4C0(EnemySet *e, RelocTimers *r) {
     s = gEnemySets;
     memset(count, 0, sizeof(count));
     for (i = 0; i < D_0048C01E[0]; i++, s++) {
-        if (s != e && s->type == 0x1B && (((SceneFlagsView *)&D_0048AC10)->setBits[(u32)s->flag >> 5] & (1 << (s->flag & 0x1F))) && s->room < 0x24) {
+        if (s != e && s->type == 0x1B &&
+            (((SceneFlagsView *)&D_0048AC10)->setBits[(u32)s->flag >> 5] & (1 << (s->flag & 0x1F))) &&
+            s->room < 36) {
             count[s->room]++;
         }
     }
@@ -977,7 +982,6 @@ found:
     }
     return 0;
 }
-#endif
 
 /* While the gate byte is 0, mode 0 rolls the relocation timers and mode 1 runs func_0069C4C0; returns the result, or
    0.

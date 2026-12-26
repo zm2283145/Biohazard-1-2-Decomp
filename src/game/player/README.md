@@ -10,11 +10,11 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [commands/](commands) | Starting, refusing and cancelling a character's actions | 80 |
-| [hurt/](hurt) | Falling, getting up, being shoved and dying | 35 |
+| [commands/](commands) | Starting, refusing and cancelling a character's actions | 81 |
+| [hurt/](hurt) | Falling, getting up, being shoved and dying | 36 |
 | [motion_events/](motion_events) | Sounds, attacks and effects that go with each character motion | 89 |
 | [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 83 |
-| [push_and_scripted/](push_and_scripted) | Pushing objects, holding and releasing others, scripted walking | 108 |
+| [push_and_scripted/](push_and_scripted) | Pushing objects, holding and releasing others, scripted walking | 109 |
 | [struggle/](struggle) | Breaking free of a grab (button mashing) | 42 |
 
 ## Files here
@@ -564,6 +564,7 @@ Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char
 | `enter_primary_one_state_cd_when_f7c_bit4_is_set` | Letting go of right starts action 1, step 0xCD; returns 1 when it did |
 | `initialize_numeric_action27_contact` | Plays the looping motion of action 0x27 and ticks its animation |
 | `Char_StepSideRoll` | Rolls to one side (substate 0xD0 or 0xD1); by what the probe finds there it rolls on, stops after one of two distances and enters that follow-up substate, or ... |
+| `classify_rotated_side_offset_forward_probe_surface_bits_candidate` | Which side wall a sideways roll would meet: a probe 10 to the given side (0x4000 or the other) at height 10, reaching 100 forward along the facing, against ... |
 | `Wall_Set` |  |
 | `Char_PushOffFrontWall` | Moves a character off a wall ahead of it: a probe at height 10 from its position to 100 ahead along its facing, against every collision kind; on a hit it is ... |
 | `play_d2_d3_recovery_motion` | Plays the motion of step 0xD2 or 0xD3, turns a quarter turn to that step's side and goes back to step 0xCD |
@@ -576,6 +577,7 @@ Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char
 | `func_00558920` | Returns 0 |
 | `func_00558A40` | Returns 0 |
 | `func_00558A50` | Returns 0 |
+| `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window` | Chooses phase 3 or 4 when in step 2: for an NPC, rolls against D_006D58F0 by health or status level; for a player, checks confirmation press inside frame ... |
 | `func_00558BE0` | Returns 0 |
 | `func_00558BF0` | Returns 0 |
 | `func_00558C00` | Returns 0 |
@@ -620,8 +622,6 @@ Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char
 | `select_scripted_blend_duration_factor_one_or_two_from_b40` | The factor for blend times: 1, or 2 while byte 0xB40 is set |
 | `reset_room_entity_payload_and_owner_change_queue_counts` |  |
 
-Drafts that do not match the game yet: `Probe_Set`, `Probe_AddPos`, `classify_rotated_side_offset_forward_probe_surface_bits_candidate`, `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window`.
-
 ### [player_3.c](player_3.c)
 
 | Function | What it does |
@@ -652,6 +652,8 @@ Drafts that do not match the game yet: `Probe_Set`, `Probe_AddPos`, `classify_ro
 | `update_ramp_follow_effect` | Update of a follow effect: for its first 600 frames a scalar rises from 0 to 75/256, then it eases to 128/256 over 200 frames and stays at 0.5; two other ... |
 | `advance_uv_grid` | Steps a texture sheet by one frame: after an initial delay it moves one cell every interval frames, a column along u and a row along v, and starts again from ... |
 | `func_005C1060` | Whether player p may open the map now (in one of its plain standing or moving actions): 0 no, 1 yes, 2 yes but hurt (status 0x480) |
+| `dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate` | Updates the Licker for one frame: target bearing, hit intake, action dispatch, slope/surface following, and matrix build |
+| `initialize_actor_61c3e0_channels_surface_basis_and_saved_activation_candidate` | Action 0 of the Licker: initializes its ceiling height, surface alignment, timers, and starting action |
 | `dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate` | Plays the sounds of the 61c3e0 actor's primary motions as their listed frames pass |
 | `sample_actor_category_cdd_reduction_at_global_byte_cadence_candidate` | Every 10th frame (every 5th with gOptionsHalfRate set) returns 10 with the character's chance in percent (D_006E6C30), else 0 |
 | `choose_actor_gauge_flag` | Sets or clears flag 0x800000 of a computer-controlled partner at random, with the chance (in percent) the character table gives; every other actor always gets ... |
@@ -1069,6 +1071,7 @@ Drafts that do not match the game yet: `Pick_Step`, `func_0070D990`.
 
 | Function | What it does |
 |---|---|
+| `Motion_IsLayoutCompatible` | Answers 1 when the character's animation slot suits the single-layer temporary track path, else 0 |
 | `override_hit_reaction` | Replaces the pending hit reaction of some hit classes with a fixed action (a fall, a recoil or a stagger), returning 1 when it did; class 0x28 just clears the ... |
 | `ready_held_item_use` | While in action 5, presses the 0x440 buttons for a computer-controlled partner, and when the held item's row allows it sets the 0x80 bit of unkCDD and returns 1 |
 | `prepare_contact_alignment` | Prepares an alignment target at the given radius from the contact point, facing the contact normal's direction; with a tolerance it refuses (returning 0) when ... |
@@ -1084,10 +1087,11 @@ Drafts that do not match the game yet: `Pick_Step`, `func_0070D990`.
 | `allocate_render_work` | Creates a render work item for an effect resource id and returns it, or NULL when the resource is not found |
 | `dispatch_actor_6bda50_eight_command_states_and_common_post_steps_candidate` | Runs the handler for the NPC's current command state, then its common updates |
 | `classify_command_admission` | Runs the NPC's script phases while it lives; when it is hurt or dead, sets its state, zeroes its health and sends the change |
+| `func_0069C4C0` | When the record's wait runs out, moves its leechman (type 0x1B) to another room on the list: the first try that finds rooms with fewer than two other leechmen, ... |
 | `dispatch_record_relocation_queries_when_auxiliary_gate_zero_candidate` | While the gate byte is 0, mode 0 rolls the relocation timers and mode 1 runs func_0069C4C0; returns the result, or 0 |
 | `update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate` | Runs the giant spider for one frame: keeps its floor and ceiling heights, remembers where it was, measures its target, answers a hit, runs its action, moves it ... |
 
-Drafts that do not match the game yet: `Motion_IsLayoutCompatible`, `advance_actor_motion_with_temporary_node_track_ids_candidate`, `func_0069C4C0`.
+Drafts that do not match the game yet: `advance_actor_motion_with_temporary_node_track_ids_candidate`.
 
 ### [player_26_f2.c](player_26_f2.c)
 
@@ -1671,7 +1675,7 @@ Drafts that do not match the game yet: `interpolate_position_smooth`.
 | `func_00710E20` | Runs the job's handler for its kind: from the second table offline for players other than the first |
 | `func_00714760` | Runs the job's handler for its kind: from the second table offline for players other than the first |
 
-Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window`, `construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot`.
+Drafts that do not match the game yet: `construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot`.
 
 ### [player_41_f2.c](player_41_f2.c)
 

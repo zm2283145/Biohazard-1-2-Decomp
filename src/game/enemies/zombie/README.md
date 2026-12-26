@@ -606,12 +606,7 @@ Drafts that do not match the game yet: `func_00683140`.
 | Function | What it does |
 |---|---|
 | `Zombie_ChaseInHomeCircle` | Chases the target while enforcing the variant's D_006E5380 home-circle radius |
-
-### [zombie_choose_by_home_f1.c](zombie_choose_by_home_f1.c)
-
-**File 1 only.**
-
-Drafts that do not match the game yet: `IdF32`, `Zombie_ChooseStateByHomeDistance`.
+| `Zombie_ChooseStateByHomeDistance` | Picks its next step by how far it is from home (D_006E5380): idling (step 0) inside its home circle, or returning home (step 0x14) outside it |
 
 ### [zombie_enter_down.c](zombie_enter_down.c)
 

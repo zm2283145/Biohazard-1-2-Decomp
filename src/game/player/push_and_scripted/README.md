@@ -148,7 +148,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `func_005FBF80`.
+| Function | What it does |
+|---|---|
+| `func_005FBF80` | Keeps two characters in a paired action together: ends it when the partner leaves, otherwise plays both motions |
 
 ### [push_and_scripted_8_f1.c](push_and_scripted_8_f1.c)
 

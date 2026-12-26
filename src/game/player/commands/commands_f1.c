@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O4 -str readonly
 /* FILE 1 ONLY | game > player > commands > commands_f1.c */
 /* GAME.BIN: per-enemy-type update wrappers: refresh the previous position while in one particular state, run the
    shared step (build_up_alignment_quaternion_for_one_or_two_modes_candidate), then the type's own update. */
@@ -34,11 +35,10 @@ void Npc_SetState(Npc *n, s8 s);
 /* Walks an NPC to the endpoint of its route and on through the room transfer.
    File 1 only. */
 void tick_actor_route_endpoint_and_room_transfer_sequence_candidate(Npc *n);
-#ifdef NON_MATCHING   /* 8 extra words: instructions copied into branch delay slots are also left on the fall-through */
 void tick_actor_route_endpoint_and_room_transfer_sequence_candidate(Npc *n) {
-    u8 sp3F;
-    u8 sp3E;
-    u8 sp3D;
+    u8 hasNext;
+    u8 nextRoom;
+    u8 nextLink;
     s32 sp38;
     DrawObjFull *p;
     f32 d;
@@ -61,7 +61,7 @@ void tick_actor_route_endpoint_and_room_transfer_sequence_candidate(Npc *n) {
             n->unk1020 = 0;
             queue_actor_control_publication_mode_candidate(n, 1);
             Npc_SetState(n, 2);
-            return;
+            break;
         }
         n->status &= ~0x80000;
         if (n->unk1154 < 0x10) {
@@ -74,7 +74,7 @@ void tick_actor_route_endpoint_and_room_transfer_sequence_candidate(Npc *n) {
                 }
                 func_00347240(160.0f, n->walkGoal, n->walkHeading);
                 n->scriptStep[0]++;
-                return;
+                break;
             }
             SET_WAY(n, 1)
         } else {
@@ -86,7 +86,7 @@ void tick_actor_route_endpoint_and_room_transfer_sequence_candidate(Npc *n) {
                     SET_WAY(n, 0)
                     queue_actor_control_publication_mode_candidate(n, 1);
                 }
-                return;
+                break;
             }
             SET_WAY(n, 1)
         }
@@ -95,13 +95,14 @@ void tick_actor_route_endpoint_and_room_transfer_sequence_candidate(Npc *n) {
         d = Char_GetDistance(n, n->walkGoal);
         p = &gPlayers[n->unk1020 - 1];
         if (!(30.0f <= d && n->room == p->room)) {
-            sp3F = 0;
-            if (unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(n->unk1154, &sp3F, &sp3E, &sp3D) == 1) {
-                if (sp3F != 0) {
+            hasNext = 0;
+            if (unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(
+                    n->unk1154, &hasNext, &nextRoom, &nextLink) == 1) {
+                if (hasNext != 0) {
                     n->scriptStep[0] = 2;
-                    n->unk1154 = sp3D;
-                    n->room = sp3E;
-                    publish_actor_transition_pair_payload_candidate(n->slot, sp3E, 4);
+                    n->unk1154 = nextLink;
+                    n->room = nextRoom;
+                    publish_actor_transition_pair_payload_candidate(n->slot, nextRoom, 4);
                     queue_actor_control_publication_mode_candidate(n, 2);
                 } else {
                     queue_actor_control_publication_mode_candidate(n, 1);
@@ -121,4 +122,3 @@ void tick_actor_route_endpoint_and_room_transfer_sequence_candidate(Npc *n) {
         break;
     }
 }
-#endif

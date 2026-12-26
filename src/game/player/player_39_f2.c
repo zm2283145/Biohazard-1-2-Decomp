@@ -214,46 +214,6 @@ typedef struct {
 } SavedRec;
 extern SavedRec D_003614F0[];
 
-#ifdef NON_MATCHING
-
-/* Draft, 2 words off: the original leaves the delay slot of the 130 test empty.
-   For an actor in step 2 of its action: with the chance table active (byte 0xBB4), rolls against the chance for its health level (or levels 4 and 5 by flags)
-   and goes to phase 3 or 4; otherwise, inside the frame window 120 to 130 with flag 0x20 set, goes to phase 3 (or 4 below 120) and sends its state.
-   Returns 1 when it sent the state.
-   File 2 only. */
-s32 choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window(ActorM *a) {
-    s32 level;
-
-    if (a->act[2] != 2) {
-        return 0;
-    }
-    if (a->unkBB4 != 0) {
-        if (a->unkBB8 & 1) {
-            level = 4;
-        } else if (a->unkBB8 & 2) {
-            level = 5;
-        } else {
-            level = Player_GetHealthLevel(a->kind);
-        }
-        if ((f32)(random_number(1) % 100) < D_006D58F0[a->unkBB1][level]) {
-            a->act[2] = 3;
-        } else {
-            a->act[2] = 4;
-        }
-    } else if (a->unk1E4 < 130.0f && (a->unkF88 & 0x20)) {
-        if (!(a->unk1E4 < 120.0f) && a->unk1E4 < 130.0f) {
-            a->act[2] = 3;
-            serialize_actor_state_message_candidate(a, 1);
-        } else {
-            a->act[2] = 4;
-            serialize_actor_state_message_candidate(a, 1);
-        }
-        return 1;
-    }
-    return 0;
-}
-#endif
-
 /* Action 0x30 of an actor: walks it to a saved goal position and yaw (the goal moved on by the first motion's travel)
    over 10 or 20 frames, then plays out the motion and returns it to the idle action. A motion change in between ends it
    at once.

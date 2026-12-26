@@ -306,7 +306,7 @@ address,size,name,source
 0x5a5d20,72,Char_StartStepBEAndTell,src/game/not_sorted_yet/not_sorted_yet_f2.c
 0x5a5d70,72,Reaction14_EnterStepC2,src/game/player/reaction_steps.c
 0x5a5dc0,72,Reaction15_EnterStepC3,src/game/player/reaction_steps.c
-0x5a5e10,384,,
+0x5a5e10,376,choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window,src/game/player/player_2.c
 0x5a5f90,8,func_0055BA30,src/game/player/player_f2.c
 0x5a5fa0,8,func_0055BA40,src/game/player/player_f2.c
 0x5a5fb0,8,func_0055BA50,src/game/player/player_f2.c
@@ -3659,7 +3659,7 @@ address,size,name,source
 0x6d6c10,180,Zombie_ChooseIdleOrPatrol,src/game/enemies/zombie/zombie_13_f2.c
 0x6d6cd0,20,Zombie_ChooseFollowRoute,src/game/enemies/zombie/zombie_11_f2.c
 0x6d6cf0,108,Zombie_ChooseIdleOrWalk,src/game/enemies/zombie/zombie_20_f2.c
-0x6d6d60,224,,
+0x6d6d60,212,Zombie_ChooseStateByHomeDistance,src/game/enemies/zombie/zombie_chase_in_home_circle.c
 0x6d6e40,180,func_00684F40,src/game/enemies/zombie/zombie_13_f2.c
 0x6d6f00,112,Zombie_ChooseLieOrSlowWalk,src/game/enemies/zombie/zombie_steps.c
 0x6d6f70,232,Zombie_ChooseIdleStep,src/game/enemies/zombie/zombie_13_f2.c

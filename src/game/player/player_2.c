@@ -335,31 +335,19 @@ void Char_StepSideRoll(DrawObjFull *o) {
 s32 Grid_ShortenSegment(
     f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 
-#ifdef NON_MATCHING   /* 20 of 118 words differ: float registers only, in adding the position to the two ends */
-/* File 1 only. */
-static inline void Probe_Set(f32 *v, f32 x, f32 y, f32 z) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-}
-
-/* Both games. */
-static inline void Probe_AddPos(f32 *v, f32 *p) {
-    v[0] += p[0];
-    v[1] += p[1];
-    v[2] += p[2];
-}
+#ifndef VERSION_F2
+extern f32 D_00239D30;
 
 /* Which side wall a sideways roll would meet: a probe 10 to the given side (0x4000 or the other) at height 10,
    reaching 100 forward along the facing, against collision mask 0x700FFFF. 1, 2 or 3 for a hit of surface
    class 0x200, 0x400 or 0x100 (with bit 0x1000 set), else 0.
    File 1 only. */
 u8 classify_rotated_side_offset_forward_probe_surface_bits_candidate(DrawObjFull *o, s16 angle) {
+    s32 kind;
     Vec3 hit;
     Vec3 normal;
     Vec3 a;
     Vec3 b;
-    s32 kind;
     f32 x;
 
     if (angle == 0x4000) {
@@ -367,18 +355,22 @@ u8 classify_rotated_side_offset_forward_probe_surface_bits_candidate(DrawObjFull
     } else {
         x = -10.0f;
     }
-    Probe_Set(&a.x, x, 10.0f, 0.0f);
-    Probe_Set(&b.x, x, 10.0f, 100.0f);
-    flvecRotY(&a.x, kTwoPi * (s32)(u16)o->unk92 / 65536.0f);
-    flvecRotY(&b.x, kTwoPi * (s32)(u16)o->unk92 / 65536.0f);
-    a.x += o->pos[0];
-    a.y += o->pos[1];
-    a.z += o->pos[2];
-    b.x += o->pos[0];
-    b.y += o->pos[1];
-    b.z += o->pos[2];
-    if (Grid_ShortenSegment(
-            &a.x, &b.x, &hit.x, &normal.x, 0x700FFFF, 0, &kind)) {
+    a.x = x;
+    a.y = 10.0f;
+    a.z = 0.0f;
+    b.x = x;
+    b.y = 10.0f;
+    b.z = 100.0f;
+    flvecRotY(&a.x, D_00239D30 * (s32)(u16)o->unk92 / 65536.0f);
+    flvecRotY(&b.x, D_00239D30 * (s32)(u16)o->unk92 / 65536.0f);
+    /* match: two struct views prevent keeping the vector base address in a register */
+    ((f32 *)&a)[0] += ((Vec3 *)o->pos)->x;
+    ((f32 *)&a)[1] += ((Vec3 *)o->pos)->y;
+    ((f32 *)&a)[2] += ((Vec3 *)o->pos)->z;
+    ((f32 *)&b)[0] += ((Vec3 *)o->pos)->x;
+    ((f32 *)&b)[1] += ((Vec3 *)o->pos)->y;
+    ((f32 *)&b)[2] += ((Vec3 *)o->pos)->z;
+    if (Grid_ShortenSegment(&a.x, &b.x, &hit.x, &normal.x, 0x700FFFF, 0, &kind)) {
         if (!(kind & 0x1000)) {
             return 0;
         }
@@ -600,14 +592,18 @@ s32 func_00558A40(void) {
 s32 func_00558A50(void) {
     return 0;
 }
-#ifdef NON_MATCHING   /* 1 word more than the original (93 vs 94): the original keeps the return-0 value out of the branch delay slot (a nop there) and ends the table and frame-window branches in one shared return 0 */
-
-/* Both games. */
+/* Chooses phase 3 or 4 when in step 2: for an NPC, rolls against D_006D58F0 by health or status level; for a player,
+   checks confirmation press inside frame window 120 to 130 (below 130) and sends the updated state.
+   Both games. */
 s32 choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window(DrawObjFull *o) {
     s32 level;
 
-    if (o->act[2] != 2) {
-        return 0;
+    /* match: one-case switch with shared return-0 label emits the original branch and delay-slot layout */
+    switch (o->act[2]) {
+    case 2:
+        break;
+    default:
+        goto no;
     }
     if (o->isNpc != 0) {
         if (o->status & 1) {
@@ -627,16 +623,16 @@ s32 choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input
             if (o->unk1E4 >= 120.0f && o->unk1E4 < 130.0f) {
                 o->act[2] = 3;
                 serialize_actor_state_message_candidate(o, 1);
-                return 1;
+            } else {
+                o->act[2] = 4;
+                serialize_actor_state_message_candidate(o, 1);
             }
-            o->act[2] = 4;
-            serialize_actor_state_message_candidate(o, 1);
             return 1;
         }
     }
+no:
     return 0;
 }
-#endif
 
 /* Returns 0.
    File 1 only. */
