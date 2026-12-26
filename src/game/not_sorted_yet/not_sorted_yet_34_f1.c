@@ -10,7 +10,7 @@
 #include "vu0.h"
 
 /* A label the code reads by its absolute address. */
-extern u8 D_0048BF7D[];
+extern u8 gGamePlayerNo[];
 
 /* An actor as the motion dispatchers read it: its motion layers and the few members their conditions test. */
 typedef struct {
@@ -258,8 +258,8 @@ void Job_RunKind1ZoneForLocalPlayer(void *job) {
     u8 *proxy;
 
     proxy = find_linked_interaction_proxy_kind_one_by_id_candidate(0);
-    *(s32 *)(proxy + 0x48) = v.b[*(u8 *)D_0048BF7D];
-    *(u8 **)(proxy + 0x34) = (u8 *)gPlayers + *(u8 *)D_0048BF7D * 0x10E0;
+    *(s32 *)(proxy + 0x48) = v.b[*(u8 *)gGamePlayerNo];
+    *(u8 **)(proxy + 0x34) = (u8 *)gPlayers + *(u8 *)gGamePlayerNo * 0x10E0;
     proxy[0x3E] = proxy[0x31];
     dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(proxy);
     Job_Clear(job);

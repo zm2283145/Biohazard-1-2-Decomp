@@ -82,7 +82,7 @@ extern Vec3 D_006D6300 __attribute__((aligned(8)));
 #endif
 extern f32 D_00239E18;
 f32 Coll_GetFloorHeight(const f32 *pos, u8 *kind, s32 want);
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 void flvecRotY(void *lpvec, f32 y);
 
 /* Action 1, steps 6 and 7 (File 2: one of them): leaps. It crouches (motion 0xB, faster in scenario 0x29 room 8; File 2: scenario 0x1B room 0xB),
@@ -158,7 +158,7 @@ void GammaHunter_LeapStep(Thing *t) {
                     f32 h;
 
                     flvecRotY(&p, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
-                    func_3404F0(&p.x, &p.x, t->pos);
+                    func_003404F0(&p.x, &p.x, t->pos);
                     h = Coll_GetFloorHeight(&p.x, &kind, 0x81);
                     if (kind == 0x81 && !(floor <= h)) {
                         t->act[2] = 5;
@@ -214,7 +214,7 @@ s32 Grid_ShortenSegment(const f32 *from,
                                                                                            const f32 *to, f32 *hit,
                                                                                            f32 *normal, s32 mask, s32 b,
                                                                                            s32 *kind);
-s16 func_346C50(f32 *from, f32 *to);
+s16 func_00346C50(f32 *from, f32 *to);
 void GammaHunter_StartAction(Thing *t, s32 a, s32 b);
 s32 Thing_TakeCandidateTarget(Thing *t);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, s32 a, s32 b);
@@ -256,7 +256,7 @@ void GammaHunter_LungeFromWaterStep(Thing *t) {
             t->pos[0] = hit.x + 50.0f * normal.x;
             t->pos[2] = hit.z + 50.0f * normal.z;
             t->pos[1] = h - 170.0f;
-            t->rot[1] = func_346C50(&normal.x, &zero.x);
+            t->rot[1] = func_00346C50(&normal.x, &zero.x);
         } else {
             GammaHunter_StartAction(t, 1, 3);
         }
@@ -299,7 +299,7 @@ void GammaHunter_LungeFromWaterStep(Thing *t) {
             GammaHunter_StartAction(t, 1, 3);
         }
         if (--t->timer1 > 0) {
-            func_3404F0(t->pos, t->pos, v->step);
+            func_003404F0(t->pos, t->pos, v->step);
         }
         break;
     }

@@ -13273,3 +13273,6 @@ lookup_scene_auxiliary_resource_index = 0x00685060; // type:func
 reset_scene_auxiliary_work_pools = 0x00685380; // type:func
 // src: BEHAVIOUR binds a loaded sp/spm file's tables (game overlay); refresh_spk_spm_resource_tables calls it
 bind_actor_or_common_spk_subtables = 0x00684FC0; // type:func
+
+// Shared 2*pi literal in SLPM_654.28 main .sdata2
+kTwoPiWalk67 = 0x00239D30;

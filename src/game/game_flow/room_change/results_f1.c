@@ -29,16 +29,16 @@ extern ResultWork *gResultWork;
 extern u8 D_0030665B[];
 extern GameState *D_0023AAD4;
 void GamePhase_ShowResultsOnline(void);
-void func_1CFC50(void);
-void func_836F70(void);
-s32 func_837040(void);
+void func_001CFC50(void);
+void func_00836F70(void);
+s32 func_00837040(void);
 void SaveNotice_LoadPicture(void);
-void func_1C0940(s32 a, s32 b);
+void func_001C0940(s32 a, s32 b);
 void SaveNotice_Draw(void);
-s32 func_1C0C20(void);
+s32 func_001C0C20(void);
 void SaveNotice_ReleasePicture(void);
-s32 func_34CA70(void);
-s32 func_34B0C0(s32 a);
+s32 func_0034CA70(void);
+s32 func_0034B0C0(s32 a);
 extern s8 D_008B90A3[];
 extern u8 D_006DA330[];
 extern char *D_0023AAC8;
@@ -72,8 +72,8 @@ void draw_menu_backdrop_and_border(void);
 void set_active_font_draw_order(s32 a);
 s32 ResultScreen_RunOnline(void);
 void load_item_message_files(s32 a);
-void func_1D6CF0(void);
-void func_34BBC0(s32 a);
+void func_001D6CF0(void);
+void func_0034BBC0(s32 a);
 void release_assets_by_key_range(s32 first, s32 n);
 extern u32 D_006D9520[];
 extern ScreenSprite D_006DA0B0[];
@@ -111,14 +111,14 @@ void GamePhase_ShowResults(void) {
         AreaFade_ResetAndClearPause();
         Backdrop_Init(0);
         Letterbox_Start(1, 1);
-        func_1CFC50();
+        func_001CFC50();
         D_0023AAD4->step++;
         break;
     case 1:
-        func_836F70();
+        func_00836F70();
         D_0023AAD4->step++;
     case 2:
-        if (func_837040() != 0) {
+        if (func_00837040() != 0) {
             D_0023AAD4->step++;
         }
         break;
@@ -139,13 +139,13 @@ void GamePhase_ShowResults(void) {
     case 6:
         if (--g->step2 == 0) {
             AreaFade_ResetAndClearPause();
-            func_1C0940(2, 1);
+            func_001C0940(2, 1);
             D_0023AAD4->step++;
         }
         SaveNotice_Draw();
         break;
     case 7:
-        if (func_1C0C20() == 0) {
+        if (func_001C0C20() == 0) {
             D_0023AAD4->step++;
             AreaFade_Start(9);
             D_0023AAD4->step2 = 0xA;
@@ -163,9 +163,9 @@ void GamePhase_ShowResults(void) {
         }
         break;
     case 9:
-        if (func_34CA70() == 0) {
+        if (func_0034CA70() == 0) {
             D_00306659[0] = 0;
-            D_0030665B[0] = func_34B0C0(0);
+            D_0030665B[0] = func_0034B0C0(0);
         } else {
             D_0030665B[0] = gOptions.scenario;
         }
@@ -224,8 +224,8 @@ void ResultScreen_Init(void) {
     n = gfx_decode_image_dispatch(D_0070AA60, gResultWork->itemText, 1, 0);
     gResultWork->noteText = gResultWork->itemText + n;
     gfx_decode_image_dispatch(D_0070AA90, gResultWork->noteText, 1, 0);
-    func_1D6CF0();
-    func_34BBC0(0);
+    func_001D6CF0();
+    func_0034BBC0(0);
 }
 
 /* Draws the results screen: its background and border, its sprites, the page mark and two lines of text.
@@ -302,7 +302,7 @@ void GamePhase_ShowResultsOnline(void) {
         AreaFade_ResetAndClearPause();
         Backdrop_Init(0);
         Letterbox_Start(1, 1);
-        func_1CFC50();
+        func_001CFC50();
         D_0023AAD0->step++;
         break;
     case 1:
@@ -330,13 +330,13 @@ void GamePhase_ShowResultsOnline(void) {
         break;
     case 5:
         if (--D_0023AAD0->step2 == 0) {
-            func_1C0940(2, 1);
+            func_001C0940(2, 1);
             D_0023AAD0->step++;
         }
         SaveNotice_Draw();
         break;
     case 6:
-        if (func_1C0C20() == 0) {
+        if (func_001C0C20() == 0) {
             D_0023AAD0->step++;
             AreaFade_Start(9);
             D_0023AAD0->step2 = 0xA;
@@ -375,13 +375,13 @@ extern u8 D_0048AEA9[];
 extern const char D_0070AB88[];
 extern const char D_0070AB90[];
 extern const char D_0070AB98[];
-void func_34CE90(u8 *out);
+void func_0034CE90(u8 *out);
 f32 Player_GetVirusPercent(void);
 char *func_006AB9D0(u16 id);
 char *strcat(char *dst, const char *src);
 
 /* Draws the stats page: its panels, fourteen headings (the fifth and sixth only while their flag is clear), twelve
-   values (five counts func_34CE90 fills in, the virus percent and six totals) and the names of the special items found.
+   values (five counts func_0034CE90 fills in, the virus percent and six totals) and the names of the special items found.
    match: each loop has its own pointer and counter, which keeps the compiler's register choices.
    File 1 only. */
 void ResultScreen_DrawStatsPage(void) {
@@ -438,7 +438,7 @@ void ResultScreen_DrawStatsPage(void) {
     set_active_font_packed_rgba(D_006D9520[0]);
     q = D_006DA060;
     v = 0;
-    func_34CE90(D_0023BEA8);
+    func_0034CE90(D_0023BEA8);
     for (i = 0; i < 12; i++) {
         switch (i) {
         case 0:

@@ -108,7 +108,7 @@ void refresh_actor_control_and_snapshot_current_substate_candidate(Thing *t);
 s16 Enemy_RandomWaitFrames(void);
 s16 Enemy_ScaleDifficultyWait(Thing *t, u8 p);
 void Licker_PickStepVariant(Thing *t);
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 void consume_model_root_translation_delta(DrawObjFull *o, ObjAnim *a);
 void blend_actor_primary_and_secondary_channel_nodes_candidate(DrawObjFull *o, u16 layer, f32 w, f32 inv);
 void dispatch_actor_category_cleanup_candidate(DrawObjFull *o, f32 speed);
@@ -510,7 +510,7 @@ void Licker_SnapToSurface(DrawObjFull *o) {
     to[2] = o->pos[2] - 100.0f * licker->normal[2];
     if (Grid_ShortenSegment(
             from, to, hit, normal, -1, 0, &kind) != 0 && (kind & 1) && (kind & 0x100000)) {
-        func_3404F0(o->pos, hit, licker->normal);
+        func_003404F0(o->pos, hit, licker->normal);
         *(Vec3 *)o->prevPos = *(Vec3 *)o->pos;
     }
 }

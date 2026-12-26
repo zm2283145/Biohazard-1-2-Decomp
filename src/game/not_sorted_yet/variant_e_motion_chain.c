@@ -26,7 +26,7 @@ s32 Grid_ShortenSegment(const f32 *from,
                                                                                            const f32 *to, f32 *hit,
                                                                                            f32 *normal, s32 mask, s32 b,
                                                                                            s32 *kind);
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 
 
 /* A variant E actor's chain of three motions (0x11, 0x14, 0x17): each one starts the next when its animation ends,
@@ -119,7 +119,7 @@ s32 probe_variant_e_forward(DrawObjFull *o, f32 *normal, f32 *hit, s16 yawOffset
     flmatInit(m.m[0]);
     Mtx_RotAngles((s16)pitch, (s16)yaw, 0, &m);
     flvecApplyMat33(end, forward, m.m[0]);
-    func_3404F0(end, end, o->pos);
+    func_003404F0(end, end, o->pos);
     if (
         Grid_ShortenSegment(o->pos, end, point,
                                                                                                forward, 0x20FFFF, 0,

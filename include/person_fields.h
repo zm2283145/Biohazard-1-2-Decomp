@@ -1,9 +1,7 @@
 #if defined(UPSTREAM_F2_PORT_2)
 /* BOTH GAMES | include > person_fields.h */
 /* What Character and Npc share after actor_fields.h (0xB1C to 0xDA1). Included inside those two structs only. */
-#ifdef VERSION_F1_PAL
-    u8 unk_B1C[0x30];
-#elif defined(VERSION_F2)
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
     u8 unk_B1C_2;                    /* 0xB1C */
     u8 unkB1D[23];
 #include "person_grab_fields.h"
@@ -239,9 +237,7 @@
 #elif defined(UPSTREAM_F2_PORT)
 /* BOTH GAMES | include > person_fields.h */
 /* What Character and Npc share after actor_fields.h (0xB1C to 0xDA1). Included inside those two structs only. */
-#ifdef VERSION_F1_PAL
-    u8 unk_B1C[0x30];
-#elif defined(VERSION_F2)
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
     u8 unk_B1C_2;                    /* 0xB1C */
     u8 unkB1D[23];
 #include "person_grab_fields.h"
@@ -478,16 +474,16 @@
 #else
 /* What Character and Npc share after actor_fields.h (0xB1C to 0xDA1). Included inside those two structs only. */
 #if defined(PAL_CHARACTER)
+    u8 unk_B1C_2;                    /* 0xB1C */
+    u8 unkB1D[23];                   /* 0xB1D..0xB33 */
     union {
         struct {
 #include "person_grab_fields.h"
         };
         struct {
-            u8 unk_B1C_2;            /* 0xB1C */
-            u8 unkB1D[7];
+            u8 pad_grab_pal[8];      /* 0xB34..0xB3B */
         };
     };
-    u8 pad_pal_B24[0x18];            /* 0xB24..0xB3B */
     struct Character *unkB24;        /* 0xB3C */
     u8 unk_B40[12];
 #elif defined(VERSION_F2)

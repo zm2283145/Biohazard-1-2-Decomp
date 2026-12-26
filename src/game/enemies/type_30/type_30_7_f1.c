@@ -74,7 +74,7 @@ extern Vec4f *D_0023AC40[];
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(DrawObjFull *o, s16 motion, f32 start, f32 blend);
 void Enemy30_SetStepTimers();
 void Enemy_ForgetTargets();
-void func_340310(s16 x, s16 y, s16 z, f32 *m);
+void func_00340310(s16 x, s16 y, s16 z, f32 *m);
 void *memset(void *p, s32 c, u32 n);
 f32 read_category_resource_float_at_bba_index(DrawObjFull *o);
 
@@ -85,7 +85,7 @@ void initialize_actor_60bd20(DrawObjFull *o) {
     ActorView *v = (ActorView *)o;
     f32 scale;
 
-    func_340310(o->unk90, o->unk92, o->unk94, (f32 *)o->unk50);
+    func_00340310(o->unk90, o->unk92, o->unk94, (f32 *)o->unk50);
     o->visible = 1;
     v->unk553 = 1;
     o->moveScale = 1.0f;

@@ -74,7 +74,7 @@ void request_bank2_sound_remapped(f32 *pos, s32 a);
 s32 resolve_resource_byte_id_table16_00551650(s32 id);
 void Effect_UpdateThenFadeOnEventFlag(Obj250L *e);
 Obj250L *Effect_AllocForId(s16 id);
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 void queue_camera_mode_five_task_parameters_and_clear_phase_candidate(s16 a, u8 b, s16 c, f32 d);
 void start_pad0_vibration(s32 pattern);
 void apply_x_displacement_to_bound_pose_and_linked_entity_candidate(void *o);
@@ -503,8 +503,8 @@ s32 average_joint_points(DrawObjFull *o, s8 *joints, f32 (*offsets)[3], f32 *out
     for (i = 0; i < 2; i++, joints++, offsets++) {
         if (*joints >= 0) {
             flvecApplyMat33(point, *offsets, (*(FlBone **)((u8 *)o->model + (*joints << 2) + 0x820))->world[0]);
-            func_3404F0(point, point, (*(FlBone **)((u8 *)o->model + (*joints << 2) + 0x820))->world[3]);
-            func_3404F0(out, out, point);
+            func_003404F0(point, point, (*(FlBone **)((u8 *)o->model + (*joints << 2) + 0x820))->world[3]);
+            func_003404F0(out, out, point);
             used++;
         }
     }

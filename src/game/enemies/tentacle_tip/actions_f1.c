@@ -3,15 +3,8 @@
 /* Item-seeking crawl and pool surface height checks for the File 1 severed tentacle tip (type 55). */
 
 #include "tentacle_tip.h"
-#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
-extern f32 D_00239E10;
-extern f32 D_00239E14;
-#define TT_MIN_FALL D_00239E14
-#define TT_FLOOR_LIFT D_00239E10
-#else
 #define TT_MIN_FALL 0.001f
 #define TT_FLOOR_LIFT 14.8f
-#endif
 
 /* Crawls in motion 2 toward the nearest room item, updating its target item if a closer one appears, and enters step 8
    once within 20 units (or falls back to target selection if no item remains).

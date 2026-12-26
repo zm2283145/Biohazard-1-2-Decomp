@@ -28,7 +28,7 @@ typedef struct {
     s16 savedE;         /* 0xCC8 */
     u8 flag;            /* 0xCCA */
 } ActorLerp;
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 void Vec3_Sub(f32 *a, f32 *b, f32 *c);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
@@ -105,7 +105,7 @@ void interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_s
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        func_3404F0(t->pos, l->delta, t->pos);
+        func_003404F0(t->pos, l->delta, t->pos);
         t->rot[1] = t->rot[1] + l->turn;
         if (--l->count <= 0) {
             *(Vec3 *)t->pos = *(Vec3 *)l->savedPos;
@@ -241,7 +241,7 @@ typedef struct {
 /* (0, -100, 0), defined in probes.c: the point below it that it turns toward. */
 extern Vec3 D_006DE6F0 __attribute__((aligned(8)));
 extern f32 D_00239D7C;
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s32 mode);
 s16 heading_to_target_aligned(Thing *t, f32 *target);
 s16 S16_ClampAbs(s16 v, s16 limit);
@@ -287,7 +287,7 @@ void Scissortail_LeapDownAttack(Thing *t) {
         break;
     case 2:
         t->noFloor = 1;
-        func_3404F0(t->pos, t->pos, v->leap);
+        func_003404F0(t->pos, t->pos, v->leap);
         if (--t->timer0 > 0) {
             Vec3 at = D_006DE6F0;
 
@@ -296,7 +296,7 @@ void Scissortail_LeapDownAttack(Thing *t) {
             w->normal[1] += D_00239D7C;
             flvecNormalize(w->normal);
             build_up_alignment_quaternion_for_one_or_two_modes_candidate(w->tilt, w->normal, 1);
-            func_3404F0(&at.x, &at.x, t->pos);
+            func_003404F0(&at.x, &at.x, t->pos);
             t->rot[1] += S16_ClampAbs((s16)heading_to_target_aligned(t, &at.x) - t->rot[1], t->turnSpeed);
         } else if (t->timer0 == 0) {
             v->leap[1] = 0.0f;
@@ -375,7 +375,7 @@ void Scissortail_GrabTarget(Thing *t) {
         t->unkC82 = 1;
         ofs = D_006DE700;
         flvecRotY(&ofs, VER_LABEL(D_00239E18, D_00239D30) * (s32)(u16)t->rot[1] / 65536.0f);
-        func_3404F0(t->pos, target->pos, &ofs.x);
+        func_003404F0(t->pos, target->pos, &ofs.x);
         break;
     }
     case 1:

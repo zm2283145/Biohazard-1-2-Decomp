@@ -12,7 +12,7 @@ extern u8 gFrameStep;
 extern f32 kTwoPi;
 extern Vec3 D_006DAD60;
 
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 void pick_random_step(Thing *t);
 u16 random_number(s32 n);
 s32 Thing_PickTarget(); /* match: no prototype, as tick_spin_in_place leaves the range out */
@@ -65,7 +65,7 @@ void start_chase_rotated(Thing *t) {
         if (t->prevAct[0] == 4 && t->prevAct[1] == 1) {
             offset = D_006DAD60;
             flvecRotY((f32 *)&offset, kTwoPi * (f32)(s32)(u16)t->rot[1] / 65536.0f);
-            func_3404F0(t->pos, t->pos, (f32 *)&offset);
+            func_003404F0(t->pos, t->pos, (f32 *)&offset);
             *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
         }
         break;

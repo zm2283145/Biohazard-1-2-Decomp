@@ -169,10 +169,10 @@ address,size,name,source
 0x57ead0,228,actor_phase_sequence_motion02fc,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x57ebc0,228,actor_phase_sequence_motion02fd,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x57ecb0,360,actor_motion02fe_phase_sequence,src/game/not_sorted_yet/not_sorted_yet.c
-0x57ee20,896,,
+0x57ee20,888,Char_WalkToSpotThenSlideWithMotion,src/game/not_sorted_yet/not_sorted_yet.c
 0x57f1a0,344,Char_PlayShortMotionThenStand,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x57f300,388,Char_WalkToDoorSpotThenPlayMotion,src/game/not_sorted_yet/effects_pools_and_room_camera.c
-0x57f490,1280,,
+0x57f490,1268,Char_WalkToSpotThenHoldMotionWithFlag,src/game/not_sorted_yet/not_sorted_yet.c
 0x57f990,264,request_actor_bone_offset_child_resource64_with_callback580230_candidate,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x57faa0,392,Eff_SpawnBoneFollow65,src/game/not_sorted_yet/eff_spawn_bone_follow65_f1.c
 0x57fc30,288,Eff_StepBoneFollow65Children,src/game/not_sorted_yet/eff_spawn_bone_follow65_f1.c
@@ -1181,7 +1181,7 @@ address,size,name,source
 0x5d7d60,368,,
 0x5d7ed0,48,clear_active_byte_in_sixteen_interaction_records,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5d7f00,608,service_deferred_actor_cleanup_and_sixteen_scripted_interactions_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
-0x5d8160,288,,
+0x5d8160,280,apply_model_style_override_and_advance_interaction_records_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5d8280,128,bind_model_slot_to_external_pose_and_copy_current_pose,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5d8300,76,unbind_model_slot_and_clear_external_pose_pointer,src/game/not_sorted_yet/not_sorted_yet_21.c
 0x5d8350,64,,
@@ -1659,7 +1659,7 @@ address,size,name,source
 0x5ffbb0,1440,,
 0x600150,1808,,
 0x600860,232,ResultScreen_LoadPictures,src/game/game_flow/room_change/results_f1.c
-0x600950,240,,
+0x600950,236,ResultScreen_Init,src/game/game_flow/room_change/results_f1.c
 0x600a40,2416,,
 0x6013b0,320,,
 0x6014f0,2240,,
@@ -2161,8 +2161,8 @@ address,size,name,source
 0x62f940,472,align_state64_play_two_descriptors_turn,src/game/player/push_and_scripted/push_and_scripted.c
 0x62fb20,516,play_visual36_descriptors125_126,src/game/player/push_and_scripted/push_and_scripted.c
 0x62fd30,424,play_visual37_descriptorf6,src/game/player/push_and_scripted/push_and_scripted_2.c
-0x62fee0,1136,,
-0x630350,1024,,
+0x62fee0,1136,Char_WalkToSpotThenSlideForActions13And47,src/game/not_sorted_yet/not_sorted_yet.c
+0x630350,1012,Char_WalkToSpotThenSlideWithDoorMotion,src/game/not_sorted_yet/not_sorted_yet.c
 0x630750,1504,Char_FallDownLieAndGetUp,src/game/not_sorted_yet/not_sorted_yet.c
 0x630d30,432,play_visual3f_motion2034_and_emit_sound,src/game/player/push_and_scripted/push_and_scripted_4.c
 0x630ee0,564,align_scripted_target_wait_then_move,src/game/player/push_and_scripted/push_and_scripted_4.c
@@ -2707,7 +2707,7 @@ address,size,name,source
 0x671180,592,func_0063F5D0,src/game/player/player_3.c
 0x6713d0,1056,Char_WalkThroughDoorForActions42And65,src/game/player/player_3.c
 0x6717f0,644,func_0063FC40,src/game/player/player_3.c
-0x671a80,1728,,
+0x671a80,1716,Char_WalkOnThroughDoorway,src/game/not_sorted_yet/not_sorted_yet.c
 0x672140,560,actor_action_one_state2d_snap,src/game/player/player_5.c
 0x672370,1016,Char_StepCrawlUnder,src/game/player/crawl_and_weapon_steps.c
 0x672770,416,actor_action_one_states45_5c_consume,src/game/player/player_5.c
@@ -3141,7 +3141,7 @@ address,size,name,source
 0x695260,148,Crowd_TakeFigure,src/game/enemies/crowd/crowd_figures_f1.c
 0x695300,132,Crowd_TakeRecord,src/game/enemies/low_detail_zombie_f1.c
 0x695390,520,CrowdProp_DrawSwayGroup,src/game/enemies/low_detail_zombie.c
-0x6955a0,544,,
+0x6955a0,540,func_00663560,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x6957c0,752,,
 0x695ab0,896,tick_six_node_curve_phases_and_random_heading_wander,src/game/enemies/low_zombie_update_crowd_f1.c
 0x695e30,1032,LowZombie_DrawCrowd,src/game/enemies/low_detail_zombie.c
@@ -3806,7 +3806,7 @@ address,size,name,source
 0x6c1b20,72,Reaction18_EnterStep12,src/game/player/reaction_steps.c
 0x6c1b70,72,Reaction21_EnterAction3Step13,src/game/player/reaction_steps.c
 0x6c1bc0,8,Action1_RunStep12,src/game/player/reaction_steps.c
-0x6c1bd0,1248,,
+0x6c1bd0,1240,Char_WalkToSpotThenPlayThreeMotions,src/game/not_sorted_yet/not_sorted_yet.c
 0x6c20b0,228,dispatch_6c20b0_eight_command_states_and_common_post_steps_candidate,src/game/other_characters/commands/commands_f1.c
 0x6c21a0,120,initialize_room_route_command_state_one,src/game/other_characters/commands/commands_f1.c
 0x6c2220,24,enter_room_route_command_two_enable,src/game/other_characters/commands/commands_f1.c

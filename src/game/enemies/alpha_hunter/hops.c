@@ -37,7 +37,7 @@ void *Enemy_FindAttacker(Thing *t);
 void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
 void Knockback_StartRandomPair(u8 *pairs, Knock *slots);
 extern u8 D_0023AB40[8];
-s16 func_346C50(const f32 *from, const f32 *to);
+s16 func_00346C50(const f32 *from, const f32 *to);
 void AlphaHunter_StartStrongHurt(Thing *t);
 void AlphaHunter_StartHurt(Thing *t);
 void AlphaHunter_StartDown(Thing *t);
@@ -64,7 +64,7 @@ s32 AlphaHunter_TakeHit(Thing *t) {
         }
     }
     if (src != NULL) {
-        ang = func_346C50(t->pos, src->pos);
+        ang = func_00346C50(t->pos, src->pos);
         t->hitWhere = (u32)(ang - t->rot[1] + 0x4000) >> 15;
         if (FIELD(t, s16, 0x520) == 0x1C && !(FIELD(t, f32, 0x1E4) < 18.0f)) {
             t->rot[1] += (s16)0x8000;

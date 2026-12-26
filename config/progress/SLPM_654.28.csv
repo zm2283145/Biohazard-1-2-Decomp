@@ -8864,7 +8864,7 @@ game,Crowd_ClearFigures,0x6631b0,136,shared,src/game/enemies/crowd/crowd.c,False
 game,Crowd_TakeFigure,0x663240,132,version,src/game/enemies/crowd/crowd_figures_f1.c,False,False,True
 game,Crowd_TakeRecord,0x6632d0,116,version,src/game/enemies/low_detail_zombie_f1.c,False,False,True
 game,CrowdProp_DrawSwayGroup,0x663350,520,shared,src/game/enemies/low_detail_zombie.c,False,False,True
-game,func_00663560,0x663560,500,draft,src/game/enemies/low_detail_zombie_f1.c,False,True,True
+game,func_00663560,0x663560,500,shared,src/game/not_sorted_yet/not_sorted_yet_31.c,False,False,True
 game,LowZombie_UpdateCrowd,0x663760,736,version,src/game/enemies/low_zombie_update_crowd_f1.c,False,False,True
 game,tick_six_node_curve_phases_and_random_heading_wander,0x663a40,896,version,src/game/enemies/low_zombie_update_crowd_f1.c,False,False,True
 game,LowZombie_DrawCrowd,0x663dc0,1032,shared,src/game/enemies/low_detail_zombie.c,False,False,True

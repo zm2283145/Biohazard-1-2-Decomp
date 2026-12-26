@@ -83,7 +83,7 @@ extern EnemySet gEnemySets[];
 
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s32 mode);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
-void func_340310(s16 x, s16 y, s16 z, f32 *m);
+void func_00340310(s16 x, s16 y, s16 z, f32 *m);
 s32 func_00346C50(f32 *a, f32 *b);
 RelocRecord *lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(u16 a, u16 b, u16 slot);
 void Char_BounceHeadingOffWall(Thing *t, f32 *v);
@@ -728,7 +728,7 @@ void Licker_BuildMatrixAndMove(Thing *t) {
     f32 *mtx = t->mtx;
 
     flmatInit(mtx);
-    func_340310(t->rot[0], t->rot[1], t->rot[2], mtx);
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], mtx);
     if (t->posture != 0) {
         flQuatCnv(licker->tilt, rot);
         flmatMul33_2(mtx, rot);

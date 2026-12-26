@@ -19,7 +19,7 @@ extern Vec3 D_006DADE0;
 extern Vec3 D_006DADF0;
 
 void activate_actor_animation_track_banks(DrawObjFull *o);
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 void select_actor_60bd20_secondary_specific_health_exit_candidate(DrawObjFull *o);
 void switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate(DrawObjFull *o, s32 motion);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
@@ -40,12 +40,12 @@ void tick_offset_start(DrawObjFull *o) {
         if (v->unkBE8 == 3 && v->unkBE9 == 1) {
             first = D_006DADE0;
             flvecRotY((f32 *)&first, kTwoPi * (f32)(s32)(u16)o->unk92 / 65536.0f);
-            func_3404F0(o->pos, o->pos, (f32 *)&first);
+            func_003404F0(o->pos, o->pos, (f32 *)&first);
             *(Vec3 *)o->prevPos = *(Vec3 *)o->pos;
         } else if (v->unkBE8 == 3 && v->unkBE9 == 2) {
             second = D_006DADF0;
             flvecRotY((f32 *)&second, kTwoPi * (f32)(s32)(u16)o->unk92 / 65536.0f);
-            func_3404F0(o->pos, o->pos, (f32 *)&second);
+            func_003404F0(o->pos, o->pos, (f32 *)&second);
             *(Vec3 *)o->prevPos = *(Vec3 *)o->pos;
         }
         break;

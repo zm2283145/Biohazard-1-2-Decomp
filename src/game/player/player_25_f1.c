@@ -98,9 +98,9 @@ typedef struct {
     u8 padC40[0xC4C - 0xC40];
     s16 targetYaw;
 } AlignView;
-f32 func_3400C0(s32 angle);
-f32 func_340100(s32 angle);
-s16 func_346C50(f32 *from, f32 *to);
+f32 func_003400C0(s32 angle);
+f32 func_00340100(s32 angle);
+s16 func_00346C50(f32 *from, f32 *to);
 
 s32 is_session_submode_1_or_2(void);
 void Player_Step(DrawObjFull *o);
@@ -374,14 +374,14 @@ s32 prepare_contact_alignment(DrawObjFull *o, s32 tolerance, f32 radius) {
     zero[0] = 0;
     zero[1] = 0;
     zero[2] = 0;
-    yaw = func_346C50((f32 *)zero, o->probeNormal);
+    yaw = func_00346C50((f32 *)zero, o->probeNormal);
     if ((s16)tolerance != 0) {
         if (!(flAbs((f32)(s16)(o->unk92 - ((s16)yaw + 0x8000))) <= (f32)tolerance)) {
             return 0;
         }
     }
-    v->target[0] = o->probeHit[0] + radius * func_3400C0(yaw);
-    v->target[2] = o->probeHit[2] + radius * func_340100(yaw);
+    v->target[0] = o->probeHit[0] + radius * func_003400C0(yaw);
+    v->target[2] = o->probeHit[2] + radius * func_00340100(yaw);
     v->target[1] = o->pos[1];
     v->targetYaw = (s16)yaw + 0x8000;
     return 1;

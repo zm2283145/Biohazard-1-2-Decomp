@@ -16,7 +16,7 @@
 s32 Thing_PickTarget(Thing *t, s32 a);
 void activate_actor_animation_track_banks(void *o);   /* a DrawObjFull or a Thing */
 s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);   /* a DrawObjFull or a Thing */
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 
 /* Action 1, step 3: plays motion 3 once, then picks the next step, or waits and goes for a target that has come within
@@ -110,7 +110,7 @@ f32 Crow_FindFloorBelow(DrawObjFull *o) {
     v[0] = 0;
     v[1] = -3000.0f;
     v[2] = 0;
-    func_3404F0(v, v, o->pos);
+    func_003404F0(v, v, o->pos);
     if (Coll_IsLineBlocked(o->pos, v, 0xFF, 0x81) == 1) {
         return Coll_GetFloorHeight(o->pos, &kind, 0xFF);
     }

@@ -19,9 +19,9 @@ void activate_actor_animation_track_banks(Thing *t);
 s32 AlphaHunter_TryStartAttack(Thing *t);
 s16 Enemy_RandomWaitFrames(void);
 void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b);
-f32 func_3400C0(s32 angle);
-f32 func_340100(s32 angle);
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+f32 func_003400C0(s32 angle);
+f32 func_00340100(s32 angle);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 s32 Grid_ShortenSegment(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 void AlphaHunter_ChangeMotion(Thing *t, s32 motion);
@@ -158,10 +158,10 @@ s32 AlphaHunter_ProbeForWall(DrawObjFull *o, f32 *normalOut, f32 *hitOut, s16 ya
     s16 yaw;
 
     yaw = o->unk92 + yawOffset;
-    to[0] = reach * func_3400C0(yaw);
-    to[2] = reach * func_340100(yaw);
+    to[0] = reach * func_003400C0(yaw);
+    to[2] = reach * func_00340100(yaw);
     to[1] = 0;
-    func_3404F0(to, to, o->pos);
+    func_003404F0(to, to, o->pos);
     if (Grid_ShortenSegment(
             o->pos, to, hit, normal, 0x20FFFF, 0, &kind) != 0) {
         *(Vec3 *)normalOut = *(Vec3 *)normal;

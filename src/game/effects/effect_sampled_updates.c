@@ -59,8 +59,8 @@ void Effect_PushPartTowardCamera(f32 range, Obj250L *e, void *part);
 void build_render_work_matrix_from_short_angles_and_position_candidate(Obj250L *e);
 u16 random_number(s32 n);
 s32 Effect_Free(Obj250L *p);
-f32 func_3400C0(s32 angle);
-void func_340310(s32 x, s32 y, s32 z, f32 *m);
+f32 func_003400C0(s32 angle);
+void func_00340310(s32 x, s32 y, s32 z, f32 *m);
 void Effect_ReleaseParts(Obj250L *e);
 s32 Effect_SamplePartPose(Obj250L *e, void *part, s32 id);
 s32 Eff_SampleChildTrack(Obj250L *e, void *part, s32 id, s32 flags);
@@ -221,7 +221,7 @@ void Effect_UpdateWithRandomScale(Obj250L *e) {
             e->pos.y = e->ofs[1];
             e->pos.z = e->ofs[2];
             e->unk9C = (random_number(1) & 0xF) << 12;
-            v->childScale = func_3400C0((s16)((random_number(1) & 0xF) << 12)) / 2.0f;
+            v->childScale = func_003400C0((s16)((random_number(1) & 0xF) << 12)) / 2.0f;
         case 1:
             e->timer1 -= 2;
             tab = (EffectPartTab *)e->partIds;
@@ -331,7 +331,7 @@ void Effect_UpdateTumblingFragment(Obj250L *e) {
         if (--e->timer0 < 0) {
             e->visible = 1;
             e->act[0] = 1;
-            func_340310(0, random_number(1) & 0xFFFF, 0, m);
+            func_00340310(0, random_number(1) & 0xFFFF, 0, m);
             flvecApplyMat33_2(v->vel, m);
             flvecApplyMat33_2(v->acc, m);
             v->rot[0] = v->spin[1] = random_number(1);
@@ -421,7 +421,7 @@ extern u8 D_003967F8[][0x3C];
 extern DrawObjFull gPlayers[];
 void flmatInit(void *lpmat);
 void flmatCopy33(void *lpdst, const void *lpsrc);
-void VER_LABEL(func_3404F0, func_003404F0)(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 void create_orange_light_task(void *owner, Vec3 *pos);
 void func_0068E100(void *owner, Vec3 *pos);
 void request_actor_sound_or_class1_remap(void *actor, s32 sound);
@@ -507,7 +507,7 @@ void VER_LABEL(
                     flmatCopy33(&e->mtxCopy, &target->mat);
                 }
                 flvecApplyMat33(e->ofs, &e->pos.x, &target->mat);
-                VER_LABEL(func_3404F0, func_003404F0)(e->ofs, e->ofs, &target->muzzle.x);
+                func_003404F0(e->ofs, e->ofs, &target->muzzle.x);
                 if (e->unk23C & 2) {
                     e->act[2] = 1;
                 }

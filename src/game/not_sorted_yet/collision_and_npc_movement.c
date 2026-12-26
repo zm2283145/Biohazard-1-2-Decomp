@@ -240,7 +240,7 @@ u8 Char_GetStepToward(DrawObjFull *o, f32 *to, s16 tol);
 f32 Char_GetFloorDistance(DrawObjFull *o, f32 *to);
 void Char_TurnToward(DrawObjFull *o, s32 a);
 void Char_RunKindStep(DrawObjFull *o);
-s16 func_346C50(f32 *from, f32 *to);
+s16 func_00346C50(f32 *from, f32 *to);
 f32 Char_MapFrameToMotion(DrawObjFull *o, u16 id, s32 c);
 f32 Char_GetStrideFrame(DrawObjFull *o, u16 motion);
 void Player_StepHeldStill(DrawObjFull *o);
@@ -1164,15 +1164,15 @@ void Char_TurnToward(DrawObjFull *o, s32 mode) {
     switch (mode) {
     case 0:
         step = 0x400;
-        target = func_346C50(o->pos, VER_LABEL(o->walkGoal, &FIELD(o, f32, 0xFFC)));
+        target = func_00346C50(o->pos, VER_LABEL(o->walkGoal, &FIELD(o, f32, 0xFFC)));
         break;
     case 1:
         step = 0x400;
-        target = func_346C50(o->pos, VER_LABEL(o->walkGoal, &FIELD(o, f32, 0xFFC)));
+        target = func_00346C50(o->pos, VER_LABEL(o->walkGoal, &FIELD(o, f32, 0xFFC)));
         break;
     case 2:
         step = 0x400;
-        target = func_346C50(o->pos, VER_LABEL(o->walkGoal, &FIELD(o, f32, 0xFFC))) + 0x7FFF + 1;
+        target = func_00346C50(o->pos, VER_LABEL(o->walkGoal, &FIELD(o, f32, 0xFFC))) + 0x7FFF + 1;
         break;
     }
     d = (u32)((s16)((target - o->unk92) & 0xFFFF) *
@@ -1255,7 +1255,7 @@ void Npc_WayWalkTo(DrawObjFull *o) {
    left (0xA000 and over), 2 right (under 0x6000), 0x15 turning round.
    Both games. */
 u8 Char_GetStepToward(DrawObjFull *o, f32 *to, s16 tol) {
-    u16 d = func_346C50(o->pos, to) - o->unk92;
+    u16 d = func_00346C50(o->pos, to) - o->unk92;
 
     if (d >= (u16)-tol || d < (u16)tol) {
         return 3;

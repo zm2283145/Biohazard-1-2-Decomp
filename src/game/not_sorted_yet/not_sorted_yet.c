@@ -1067,14 +1067,9 @@ void actor_motion02fe_phase_sequence(DrawObjFull *o) {
 
 extern u8 D_006D54C8[];
 extern f32 D_00239D30;          /* 2 pi */
-extern f32 kTwoPi;
-#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
-#define WALK_TWO_PI_PAIR1 kTwoPi
-#define WALK_TWO_PI_SINGLE 6.2831855f
-#else
-#define WALK_TWO_PI_PAIR1 D_00239D30
-#define WALK_TWO_PI_SINGLE D_00239D30
-#endif
+extern f32 D_239D30;
+extern f32 D_0239D30;
+extern f32 kTwoPiWalk67;
 extern f32 D_00239CB0;          /* 2 pi, the copy File 2 reads here */
 s32 Char_StepToDoorSpot(DrawObjFull *o, s32 a);
 void flCalcTransVelocity(f32 from, f32 to, f32 *out, void *root);
@@ -1139,7 +1134,7 @@ void Char_WalkToSpotThenSlideWithMotion(DrawObjFull *o) {
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, VER_LABEL(WALK_TWO_PI_PAIR1, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f); /* File 2 reads the other copy of 2 pi */
+        flvecRotY(v, VER_LABEL(D_239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f); /* File 2 reads the other copy of 2 pi */
         o->moveStart[0] += v[0];
         o->moveStart[1] += *(f32 *)((u8 *)v + 4);
         o->moveStart[2] += *(f32 *)((u8 *)v + 8);
@@ -1243,7 +1238,7 @@ void Char_WalkToSpotThenSlideWithDoorMotion(DrawObjFull *o) {
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, WALK_TWO_PI_PAIR1 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(v, D_0239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
         o->standPos[0] = o->moveStart[0] + v[0];
         o->standPos[1] = o->moveStart[1] + v[1];
         o->standPos[2] = o->moveStart[2] + v[2];
@@ -1349,7 +1344,7 @@ void Char_WalkToSpotThenSlideForActions13And47(DrawObjFull *o) {
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, D_00239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(v, D_0239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
         o->standPos[0] = o->moveStart[0] + v[0];
         o->standPos[1] = o->moveStart[1] + v[1];
         o->standPos[2] = o->moveStart[2] + v[2];
@@ -1404,7 +1399,7 @@ extern SetSlotByte D_0071A031[];    /* an enemy set slot's thing */
 extern Thing gEnemyPool[50];
 extern u32 D_006DC400[4];
 void refresh_actor_b9b_class_from_flags_and_percentage_candidate(DrawObjFull *o);
-s16 func_346C50(f32 *from, f32 *to);
+s16 func_00346C50(f32 *from, f32 *to);
 
 /* Being knocked down (motion kind 0x28): (0-2) falls with the motion for its condition, unless already lying in
    0x1043 or 0x1044, and then lies in 0x1043; (10) reports who knocked it down when it is ours and lies face up
@@ -1494,7 +1489,7 @@ void Char_FallDownLieAndGetUp(DrawObjFull *o) {
             break;
         default:
             or_primary_animation_track_flags_82(o);
-            if ((u16)((s16)func_346C50(o->pos, (f32 *)(*(u8 **)((u8 *)o->model + 0x874) + 0x30)) - o->rot[1] + 0x4000) <
+            if ((u16)((s16)func_00346C50(o->pos, (f32 *)(*(u8 **)((u8 *)o->model + 0x874) + 0x30)) - o->rot[1] + 0x4000) <
                 0x8000) {
                 Char_StartMotion(o, 0x1043, 0.0f, 10.0f);
             } else {
@@ -1520,7 +1515,7 @@ void Char_FallDownLieAndGetUp(DrawObjFull *o) {
     case 13:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
-        if ((u16)((s16)func_346C50(o->pos, (f32 *)(*(u8 **)((u8 *)o->model + 0x874) + 0x30)) - o->rot[1] + 0x4000) <
+        if ((u16)((s16)func_00346C50(o->pos, (f32 *)(*(u8 **)((u8 *)o->model + 0x874) + 0x30)) - o->rot[1] + 0x4000) <
             0x8000) {
             Char_StartMotionRef(o, D_006DC400, 0.0f, 10.0f);
         } else {
@@ -1865,7 +1860,7 @@ void Char_WalkOnThroughDoorway(DrawObjFull *o) {
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = o->walkOn;
-        flvecRotY(&v, WALK_TWO_PI_SINGLE * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+        flvecRotY(&v, kTwoPiWalk67 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
         Vec_AddTo(o->pos, o->pos, (f32 *)&v);
         *(Vec3 *)o->prevPos = *(Vec3 *)o->pos;
         o->moveSum[2] = o->walkOn;
@@ -2059,7 +2054,7 @@ void Char_WalkToSpotThenHoldMotionWithFlag(DrawObjFull *o) {
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, WALK_TWO_PI_SINGLE * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(v, D_239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
         ((Vec3 *)o->moveStart)->x += ((Vec3 *)v)->x;
         ((Vec3 *)o->moveStart)->y += ((Vec3 *)v)->y;
         ((Vec3 *)o->moveStart)->z += ((Vec3 *)v)->z;

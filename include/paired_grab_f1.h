@@ -64,10 +64,10 @@ typedef struct {
     u8 pad54C[3];
     u8 grabLock;            /* 0x54F */
     u8 pad550[0x5CC];
-    u8 grabActive;          /* 0xB1C */
 #ifdef VERSION_F1_PAL
     u8 padToPartner[0x18];
 #endif
+    u8 grabActive;          /* 0xB1C / 0xB34 */
     u8 grabEnemySet;        /* 0xB1D / 0xB35 */
     u8 grabSignal;          /* 0xB1E / 0xB36 */
     u8 grabDir;             /* 0xB1F / 0xB37 */
@@ -212,10 +212,10 @@ typedef struct {
     u8 pad54C[3];
     u8 grabLock;            /* 0x54F */
     u8 pad550[0x5CC];
-    u8 grabActive;          /* 0xB1C */
 #ifdef VERSION_F1_PAL
     u8 padToPartner[0x18];
 #endif
+    u8 grabActive;          /* 0xB1C / 0xB34 */
     u8 grabEnemySet;        /* 0xB1D / 0xB35 */
     u8 grabSignal;          /* 0xB1E / 0xB36 */
     u8 grabDir;             /* 0xB1F / 0xB37 */

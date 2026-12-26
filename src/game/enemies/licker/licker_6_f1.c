@@ -29,7 +29,7 @@ typedef struct {
     s16 savedE;         /* 0xCC8 */
     u8 flag;            /* 0xCCA */
 } ActorLerp;
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(Thing *t, s32 id, f32 blend);
@@ -64,7 +64,7 @@ void tick_actor_61c3e0_primary_one_secondary_twenty_one_twenty_step_snapshot_res
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        func_3404F0(t->pos, l->delta, t->pos);
+        func_003404F0(t->pos, l->delta, t->pos);
         t->rot[1] = t->rot[1] + l->turn;
         if (--l->count <= 0) {
             *(Vec3 *)t->pos = *(Vec3 *)l->savedPos;

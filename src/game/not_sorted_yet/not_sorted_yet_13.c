@@ -42,7 +42,7 @@ typedef struct {
 static inline s32 IdS32(s32 v) { return v; }
 /* Both games. */
 static inline f32 IdF32(f32 v) { return v; }
-s32 func_0054AB30(f32 r, ContactRec *rec, f32 *prev, f32 *cur);
+s32 Hit_SweepBall(f32 r, ContactRec *rec, f32 *prev, f32 *cur);
 s32 query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate(f32 r, f32 *prev, f32 *cur, f32 *hit, f32 *nrm, u32 mask, s32 b, u32 *flags);
 s32 Grid_FirstTriangleHit(f32 *prev, f32 *cur, f32 *a, f32 *b, s32 c, s32 d, u8 *kind);
 void Eff_SpawnPlayerHitByFloor(ContactRec *rec, f32 *a, f32 *b, f32 *c, s32 kind);
@@ -999,7 +999,7 @@ typedef struct {
 
 s32 test_selected_control_lock_byte_or_player_BA0_mask80000_candidate(void);
 void func_340310(s32 rx, s32 ry, s32 rz, f32 *m);
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 void str_play_vol(void *name, s32 frames, s32 lines);
 void clear_gameplay_ui_owner_gate_and_close_candidate(void);
 extern u8 D_00470090[];
@@ -1065,7 +1065,7 @@ void Job_ClaimSpotAndRunPoseAction(PoseActionJob *j) {
         p->standHeading = s->yaw;
         p->doorModel = s->part;
         flvecApplyMat33(off, D_006D7840, m);
-        func_3404F0(p->standPos, at, off);
+        func_003404F0(p->standPos, at, off);
         Actor_QueueReaction(p, 4);
         j->step = 3;
         break;
@@ -1090,7 +1090,7 @@ void Job_ClaimSpotAndRunPoseAction(PoseActionJob *j) {
         p->standHeading = s->yaw;
         p->doorModel = s->part;
         flvecApplyMat33(off, D_006D7840, m);
-        func_3404F0(p->standPos, at, off);
+        func_003404F0(p->standPos, at, off);
         Actor_QueueReaction(p, 0x11);
         j->step = 6;
         if (s->flagMode == 1) {
@@ -1204,7 +1204,7 @@ void Job_ClaimSpotAndQueueReaction3(Job *j) {
         p->standHeading = s->yaw;
         p->doorModel = s->part;
         flvecApplyMat33(off, D_006D7828, m);
-        func_3404F0(p->standPos, at, off);
+        func_003404F0(p->standPos, at, off);
         Actor_QueueReaction(p, 3);
         j->step = 4;
         break;
@@ -1305,7 +1305,7 @@ s32 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidat
         prev = *(Vec3 *)rec->last;
     }
     *(Vec3 *)rec->last = cur;
-    if (func_0054AB30((f32)(u32)p->radius, rec, &prev.x, &cur.x) == 0) {
+    if (Hit_SweepBall((f32)(u32)p->radius, rec, &prev.x, &cur.x) == 0) {
         if (rec->flags & 0x10) {
             found = 0;
             if (!(rec->info[22] & 8)) {

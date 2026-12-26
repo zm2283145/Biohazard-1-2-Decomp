@@ -1553,7 +1553,7 @@ address,size,name,source
 0x618a60,320,,
 0x618ba0,72,find_route_graph_node_list_by_signed_id_candidate,src/game/rooms/rooms_5.c
 0x618bf0,116,test_scene_route_node_edges_for_signed_byte_neighbor_candidate,src/game/rooms/rooms_5.c
-0x618c70,576,,
+0x618c70,572,sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate,src/game/enemies/zombie/zombie.c
 0x618eb0,16,Enemy_PickRoutePoint,src/game/enemies/zombie/zombie.c
 0x618ec0,512,Route_FindNearestLinkPoint,src/game/enemies/zombie/zombie.c
 0x6190c0,96,,

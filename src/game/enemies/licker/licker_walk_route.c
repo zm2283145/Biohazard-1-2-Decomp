@@ -32,7 +32,7 @@ void Licker_ReactToTarget(Thing *t);
 s32 Thing_PickTarget(Thing *t, s32 range);
 s8 Licker_SteerOffSurface(Thing *t);
 s16 S16_ClampAbs(s16 v, s16 limit);
-s16 func_346C50(f32 *from, f32 *to);
+s16 func_00346C50(f32 *from, f32 *to);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void Licker_LeaveRestingPoseStep(Thing *t);
 
@@ -69,7 +69,7 @@ void Licker_WalkRouteStep(Thing *t) {
             if (Licker_SteerOffSurface(t) == 0) {
 #endif
                 Enemy_UpdateRouteGoal(t, 1, t->unkB9D);
-                t->rot[1] += S16_ClampAbs(func_346C50(t->pos, (f32 *)t->unkC44) - t->rot[1], t->turnSpeed);
+                t->rot[1] += S16_ClampAbs(func_00346C50(t->pos, (f32 *)t->unkC44) - t->rot[1], t->turnSpeed);
             }
         }
         tick_actor_animation_tracks_candidate(t, gEnemySpeeds[t->speedRow].speed);

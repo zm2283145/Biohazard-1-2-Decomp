@@ -1,5 +1,5 @@
 {
-  "inputs": "ac6326aa1ca258ae8e915a9572d05b27ff776305fc95e9f51c5e627bf11558b1",
+  "inputs": "0b3396f00cd35c33e1bac156ae1f729a52a8c3bb79e855463096f948cc154931",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "2e404f79b324abd81ad88933203d5582cb10ae4e850973d77550606387ff4256",
-    "objects": "f9a0e6e9ff3b5e2ff437e3f1306b47257999930ea117eb6d8cc98743e66cb9cc",
+    "audit": "7468fe495d5e74d042762fed89053cc43d7772c316d54ab159dd371e3a3a1622",
+    "objects": "f9a34109aeec57c571854311d9b290538f96954c8ef457d8a9c25be10968277b",
     "functions": "a0ef70f90bc1f1c6c21ca06fc8055642a7493735df5f80c7d64b56e24132f7cc",
-    "report": "5c05a622b1b1cdd3a1fc01f20cf3051859c50f9f501539d8174fcc8d098ef24b",
+    "report": "92d5154fd2004e25ef26696986f797c088269b7663156b567a7b7cab0311c6b8",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -901,10 +901,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "3d47377979a3cb5500955c4f85c9bbd898bf4d6067d6c4d7b40cea2b0a6576f3",
-    "objects": "70e7608a0a49580b82c427d5beb4e0ffa3920422a746e16f5d5960308113cb3f",
+    "audit": "ec37fe459fadf286d0d1674222403f994f3072618ce4ade63a253634ed1b8302",
+    "objects": "3621b343529866272e110a9fbecb33c32839adf7e361ac4685901bd7855cf997",
     "functions": "d157f78ca25d454bbfe11cfa1f935212b25174f8650620b1ffdbbd76b97099a2",
-    "report": "9256a78ef9cf24175b31d3166bc5fe163c9dff2572e80ad93f554b9d5608c71b",
+    "report": "d2d76bc2fc055a1a16d00c892ff2a2145a3e285ec46e2fe8fda011f730d0441e",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1787,10 +1787,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "bd8fa91d7b8ed66fd84abce40c3e6e1c98ec27c5fcfbdd138c3ce976401c62ee",
-    "objects": "9f17f942e49f3b9b1f217a121fe14715f4924bc2f02fee70451686faf368c342",
+    "audit": "8839518b3a5fa1da1b7a5e3f85a18738e719d0fd080b546059a4ec49ea8b2121",
+    "objects": "e832579000d687642d6fa5292d0904e64474112e15537df4ae7e85ea9ff4babd",
     "functions": "6b6df3560be066c730e507bdb78c09b1da883fe90009d764c82d73f36c731dd7",
-    "report": "4cdb18f827ad0a6324d6c144708eae04efcb3be85e93bb8e960f0a4498ac04e1",
+    "report": "76775d87521051780767133e5f6d7f34c7020f9c7eaff4e91389e390dfb82fa7",
     "tables": [
       {
         "name": "Actor_PlaceAtSwitch",

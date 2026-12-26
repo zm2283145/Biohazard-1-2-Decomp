@@ -137,9 +137,9 @@ void Moth_FlyAndPerch(Thing *t) {
             if (t->pos[1] >= floorY + 250.0f) {
                 t->act[2]++;
                 t->moveFlags |= 1;
-                func_3404F0(t->pos, moth->wallPoint, moth->wallNormal);
+                func_003404F0(t->pos, moth->wallPoint, moth->wallNormal);
                 t->posture = 0;
-                t->rot[1] = func_346C50(moth->wallNormal, zero);
+                t->rot[1] = func_00346C50(moth->wallNormal, zero);
                 t->moveScale = 1.0f;
                 Moth_SetMotion(t, 4);
                 activate_actor_animation_track_banks((DrawObjFull *)t);
@@ -187,7 +187,7 @@ void Moth_SwoopAcrossPit(Thing *t) {
         delta[0] = 0.0f;
         delta[2] = 0.0f;
         delta[1] = -3000.0f;
-        func_3404F0(delta, delta, t->pos);
+        func_003404F0(delta, delta, t->pos);
         if (Coll_IsLineBlocked(t->pos, delta, 0xFF, 0x81) == 1) {
             Moth_SetAction(t, 1, 2);
             return;
@@ -200,9 +200,9 @@ void Moth_SwoopAcrossPit(Thing *t) {
             goal[0] = D_006D8BA0[i * 4].x;
             goal[1] = -1200.0f;
             goal[2] = D_006D8BA0[i * 4].z;
-            yawOff = (s16)func_346C50(from, goal) - t->rot[1];
+            yawOff = (s16)func_00346C50(from, goal) - t->rot[1];
             Vec3_Sub(goal, goal, from);
-            dist = func_341860(goal[0] * goal[0] + goal[2] * goal[2]);
+            dist = Math_SafeSqrt(goal[0] * goal[0] + goal[2] * goal[2]);
             from[1] = t->pos[1];
             t->pos[1] = -1200.0f;
             if (Moth_ProbeWall(t, wallNormal, wallHit, yawOff, dist) == 0) {
@@ -220,7 +220,7 @@ void Moth_SwoopAcrossPit(Thing *t) {
             idx = base + i;
             goal[0] = D_006D8BA0[idx].x - t->pos[0];
             goal[2] = D_006D8BA0[idx].z - t->pos[2];
-            dist = func_341860(goal[0] * goal[0] + goal[2] * goal[2]);
+            dist = Math_SafeSqrt(goal[0] * goal[0] + goal[2] * goal[2]);
             if (best < 0 || bestDist >= dist) {
                 best = idx;
                 bestDist = dist;
@@ -244,7 +244,7 @@ void Moth_SwoopAcrossPit(Thing *t) {
         goal[2] = D_006D8BA0[t->timer2].z;
         delta[0] = goal[0] - t->pos[0];
         delta[2] = goal[2] - t->pos[2];
-        if (func_341860(delta[0] * delta[0] + delta[2] * delta[2]) <= 80.0f) {
+        if (Math_SafeSqrt(delta[0] * delta[0] + delta[2] * delta[2]) <= 80.0f) {
             t->act[2]++;
             t->timer2 = D_006D8C00[t->timer2][random_number(1) & 1];
         }
@@ -277,7 +277,7 @@ void Moth_SwoopAcrossPit(Thing *t) {
         goal[2] = D_006D8BA0[t->timer2].z;
         delta[0] = goal[0] - t->pos[0];
         delta[2] = goal[2] - t->pos[2];
-        scale = 18.0f / func_341860(delta[0] * delta[0] + delta[2] * delta[2]);
+        scale = 18.0f / Math_SafeSqrt(delta[0] * delta[0] + delta[2] * delta[2]);
         moth->wallNormal[0] = delta[0] * scale;
         moth->wallNormal[2] = delta[2] * scale;
         moth->wallNormal[1] = 0.0f;
@@ -290,8 +290,8 @@ void Moth_SwoopAcrossPit(Thing *t) {
         t->moveFlags = 5;
         t->noHitTimer = 0xFF;
         t->unkC82 = 1;
-        func_3404F0(t->pos, t->pos, moth->wallNormal);
-        func_3404F0(moth->wallNormal, moth->wallNormal, t->accel);
+        func_003404F0(t->pos, t->pos, moth->wallNormal);
+        func_003404F0(moth->wallNormal, moth->wallNormal, t->accel);
         if ((t->rot[0] += 0x400) >= 0x2000) {
             t->rot[0] = 0x2000;
         }
@@ -305,8 +305,8 @@ void Moth_SwoopAcrossPit(Thing *t) {
         t->moveFlags = 5;
         t->noHitTimer = 0xFF;
         t->unkC82 = 1;
-        func_3404F0(t->pos, t->pos, moth->wallNormal);
-        func_3404F0(moth->wallNormal, moth->wallNormal, t->accel);
+        func_003404F0(t->pos, t->pos, moth->wallNormal);
+        func_003404F0(moth->wallNormal, moth->wallNormal, t->accel);
         if ((t->rot[0] -= 0x400) <= 0) {
             t->rot[0] = 0;
         }
@@ -347,8 +347,8 @@ void Moth_DiveAttack(Thing *t) {
         if (--t->timer1 < 0) {
             t->act[2]++;
             PointToPoint(&dir.x, ((Mat44 **)target->model->blockTable)[11]->m[3], t->pos);
-            dist = func_341860(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-            func_3405D0(t->accel, &dir.x, 40.0f / dist);
+            dist = Math_SafeSqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+            Vec3_Scale(t->accel, &dir.x, 40.0f / dist);
             t->timer1 = (s16)(dist / 40.0f) + 4;
             dir = *(Vec3 *)((Mat44 **)target->model->blockTable)[11]->m[3];
             Geom_PitchAndHeadingTo(ang, t->pos, &dir.x);
@@ -363,7 +363,7 @@ void Moth_DiveAttack(Thing *t) {
         t->moveFlags |= 4;
         t->unkC82 = 1;
         tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
-        func_3404F0(t->pos, t->pos, t->accel);
+        func_003404F0(t->pos, t->pos, t->accel);
         if (gOptionsScenario[0] == 0x23 && gOptionsScenario[1] == 0x18) {
             floorY = -1100.0f;
         } else {
@@ -414,9 +414,9 @@ void Moth_DieInAir(Thing *t) {
         break;
     case 1:
         if (Moth_ProbeWall(t, wallNormal, wallHit, 0, 300.0f) != 0) {
-            func_3405D0(away, wallNormal, 300.0f);
-            func_3404F0(away, away, wallHit);
-            if ((s16)((s16)func_346C50(t->pos, away) - t->rot[1]) >= 0) {
+            Vec3_Scale(away, wallNormal, 300.0f);
+            func_003404F0(away, away, wallHit);
+            if ((s16)((s16)func_00346C50(t->pos, away) - t->rot[1]) >= 0) {
                 t->spin[1] = (s32)gFrameStep * 0x200;
             } else {
                 t->spin[1] = (s32)gFrameStep * -0x200;
@@ -472,9 +472,9 @@ void Moth_DieInAir(Thing *t) {
         break;
     case 2:
         if (Moth_ProbeWall(t, wallNormal, wallHit, 0, 300.0f) != 0) {
-            func_3405D0(away, wallNormal, 300.0f);
-            func_3404F0(away, away, wallHit);
-            if ((s16)((s16)func_346C50(t->pos, away) - t->rot[1]) >= 0) {
+            Vec3_Scale(away, wallNormal, 300.0f);
+            func_003404F0(away, away, wallHit);
+            if ((s16)((s16)func_00346C50(t->pos, away) - t->rot[1]) >= 0) {
                 t->spin[1] = (s32)gFrameStep * 0x200;
             } else {
                 t->spin[1] = (s32)gFrameStep * -0x200;
@@ -524,7 +524,7 @@ void Moth_DieInAir(Thing *t) {
         below[0] = 0.0f;
         below[2] = 0.0f;
         below[1] = -3000.0f;
-        func_3404F0(below, below, t->pos);
+        func_003404F0(below, below, t->pos);
         if (Coll_IsLineBlocked(t->pos, below, 0xFF, 0x81) == 1) {
             t->timer1 = 0;
         } else if (++t->timer1 >= 5) {
@@ -544,7 +544,7 @@ void Moth_DieInAir(Thing *t) {
             below[0] = 0.0f;
             below[2] = 0.0f;
             below[1] = -3000.0f;
-            func_3404F0(below, below, t->pos);
+            func_003404F0(below, below, t->pos);
             Coll_IsLineBlocked(t->pos, below, 0xFF, 0x81);
             moth->wallPoint[1] = -3200.0f;
         } else {
@@ -555,8 +555,8 @@ void Moth_DieInAir(Thing *t) {
         break;
     case 4:
         tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
-        func_3404F0(t->pos, t->pos, moth->fallVel);
-        func_3404F0(moth->fallVel, moth->fallVel, t->accel);
+        func_003404F0(t->pos, t->pos, moth->fallVel);
+        func_003404F0(moth->fallVel, moth->fallVel, t->accel);
         if (t->motionTracks[0].frame >= 60.0f) {
             t->act[2]++;
             t->accel[1] = D_00239E54;
@@ -564,8 +564,8 @@ void Moth_DieInAir(Thing *t) {
         break;
     case 5:
         floorY = moth->wallPoint[1];
-        func_3404F0(t->pos, t->pos, moth->fallVel);
-        func_3404F0(moth->fallVel, moth->fallVel, t->accel);
+        func_003404F0(t->pos, t->pos, moth->fallVel);
+        func_003404F0(moth->fallVel, moth->fallVel, t->accel);
         if (moth->fallVel[1] <= -30.0f) {
             moth->fallVel[1] = -30.0f;
         }

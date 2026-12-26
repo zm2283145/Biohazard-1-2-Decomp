@@ -3,15 +3,8 @@
 // cc: mwcps2-3.0b52-030722 -O4,s -str readonly
 
 #include "tentacle_tip.h"
-#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
-extern f32 D_00239E10;
-extern f32 D_00239E14;
-#define TT_MIN_FALL D_00239E14
-#define TT_FLOOR_LIFT D_00239E10
-#else
 #define TT_MIN_FALL 0.001f
 #define TT_FLOOR_LIFT 14.8f
-#endif
 
 /* Plays windup motion 5, launches in motion 6, claims an attachment node on contact, and lands.
    Both games. */

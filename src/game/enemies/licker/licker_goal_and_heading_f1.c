@@ -46,7 +46,7 @@ static inline s32 BitSet(u32 word, s32 bit) {
 extern f32 gEnemySpeedsColumn2[][3];
 extern u8 D_006DBCB0[];
 extern u32 gEventFlags[];
-void func_340310(s32 x, s32 y, s32 z, f32 *m);
+void func_00340310(s32 x, s32 y, s32 z, f32 *m);
 #include "licker_leap.h"
 void Licker_PickIdleStep(DrawObjFull *o, s32 a);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
@@ -122,17 +122,17 @@ void Licker_ApplyMotionMovement(DrawObjFull *o) {
 
     if (v->posture == 0) {
         flmatInit(rot);
-        func_340310(o->unk90, o->unk92, o->unk94, rot);
+        func_00340310(o->unk90, o->unk92, o->unk94, rot);
     } else if (o->act[0] == 1 && o->act[1] == 0xF) {
         flmatCopy((Mat44 *)rot, (Mat44 *)o->unk50);
     } else if (v->posture == 1) {
         flmatInit(rot);
-        func_340310(o->unk90, o->unk92, o->unk94, rot);
+        func_00340310(o->unk90, o->unk92, o->unk94, rot);
         flQuatCnv(v->alignQuat, quat);
         flmatMul33_2(rot, quat);
     } else if (v->posture == 2) {
         flmatInit(rot);
-        func_340310(o->unk90, o->unk92, o->unk94, rot);
+        func_00340310(o->unk90, o->unk92, o->unk94, rot);
         flQuatCnv(v->alignQuat, quat);
         flmatMul33_2(rot, quat);
     }

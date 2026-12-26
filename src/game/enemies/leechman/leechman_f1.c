@@ -68,9 +68,9 @@ void *create_callback_task(void *owner, void *fn);
 void Enemy_DecayKnockDown(Thing *t);
 void enqueue_work_pointer_with_tags2_7(void *t);
 u8 find_unowned_flagged_resource_id_by_group_and_content_candidate(u8 group, s32 content);
-void func_340310(s16 x, s16 y, s16 z, f32 *m);
+void func_00340310(s16 x, s16 y, s16 z, f32 *m);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
-s16 func_346C50(f32 *from, f32 *to);
+s16 func_00346C50(f32 *from, f32 *to);
 void Leechman_SpawnLeechEffects(Thing *t);
 void Enemy_RunKnockbacks();
 void Leechman_SetStepTimers(Thing *t);
@@ -116,7 +116,7 @@ void Leechman_WalkAlongRouteStep(Thing *t) {
         break;
     case 1:
         Enemy_UpdateRouteGoal(t, 1, t->unkB9D);
-        t->rot[1] += S16_ClampAbs(func_346C50(t->pos, (f32 *)t->unkC44) - t->rot[1], 0xB6);
+        t->rot[1] += S16_ClampAbs(func_00346C50(t->pos, (f32 *)t->unkC44) - t->rot[1], 0xB6);
         frames = t->timer1 - 1;
         t->timer1 = frames;
         if ((s16)frames < 0) {
@@ -317,7 +317,7 @@ void Leechman_Init(Thing *t) {
     Vec4f *src;
     u8 c;
 
-    func_340310(t->rot[0], t->rot[1], t->rot[2], t->mtx);
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], t->mtx);
     t->visible = 1;
     t->shadow = 1;
     t->moveScale = 1.0f;

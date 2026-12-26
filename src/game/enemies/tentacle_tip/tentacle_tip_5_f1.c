@@ -29,7 +29,7 @@ typedef struct {
 } ActorLerp;
 extern u8 gRoomCamerasCurrent[];
 extern EnemySet gEnemySets[];
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(Thing *t, s32 id, f32 blend);
@@ -79,7 +79,7 @@ void variant_f_twenty_update_saved_transform_interpolation_candidate(Thing *t) {
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        func_3404F0(t->pos, l->delta, t->pos);
+        func_003404F0(t->pos, l->delta, t->pos);
         t->rot[1] = t->rot[1] + l->turn;
         if (--l->count <= 0) {
             *(Vec3 *)t->pos = *(Vec3 *)l->savedPos;

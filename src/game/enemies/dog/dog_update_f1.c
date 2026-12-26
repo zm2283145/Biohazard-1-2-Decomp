@@ -37,9 +37,9 @@ f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 mask);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s8 n);
 void Enemy_DecayKnockDown(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
-f32 func_3400C0(s32 angle);
-f32 func_340100(s32 angle);
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+f32 func_003400C0(s32 angle);
+f32 func_00340100(s32 angle);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 void Enemy_RunKnockbacks();
 void Thing_UpdateTargetRelation(Thing *t, void *target);
 
@@ -106,7 +106,7 @@ s8 Dog_ClassifyFloorAhead(Thing *t) {
     }
     floorHeight = Coll_GetFloorHeight(t->pos, &kind, 0xFF);
     Vec3_Scale(dir, dog->vel, 60.0f / len);
-    func_3404F0(ahead, dir, t->pos);
+    func_003404F0(ahead, dir, t->pos);
     ahead[1] = Coll_GetFloorHeight(ahead, &kind, 0xFF);
     height = ahead[1];
     if (kind == 1 || t->floorKind == 1) {
@@ -129,9 +129,9 @@ s8 Dog_IsDropAheadTowardTarget(Thing *t) {
     } else if (t->act[0] == 2 && t->act[1] == 2) {
         angle = (s16)(angle + 0x4000);
     }
-    probe[0] = t->pos[0] + 60.0f * func_3400C0(angle);
+    probe[0] = t->pos[0] + 60.0f * func_003400C0(angle);
     probe[1] = t->pos[1];
-    probe[2] = t->pos[2] + 60.0f * func_340100(angle);
+    probe[2] = t->pos[2] + 60.0f * func_00340100(angle);
     probe[1] = Coll_GetFloorHeight(probe, &kind, 0xFF);
     if (probe[1] < t->pos[1] - 20.0f) {
         return 1;

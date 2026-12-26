@@ -3141,7 +3141,7 @@ game	006631B0	34	Crowd_ClearFigures	C
 game	00663240	33	Crowd_TakeFigure	C	
 game	006632D0	29	Crowd_TakeRecord	C	
 game	00663350	130	CrowdProp_DrawSwayGroup	C	681440
-game	00663560	125	func_00663560	left	
+game	00663560	125	func_00663560	C	
 game	00663760	184	LowZombie_UpdateCrowd	C	6632D0 6641D0 663A40
 game	00663A40	224	tick_six_node_curve_phases_and_random_heading_wander	C	6641D0 6034E0
 game	00663DC0	258	LowZombie_DrawCrowd	C	

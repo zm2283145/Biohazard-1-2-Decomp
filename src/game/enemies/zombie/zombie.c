@@ -135,8 +135,8 @@ extern s32 *D_00306634[];
 extern u8 gRoomVariant[];
 f32 flvecCalcDistance(f32 *a, f32 *b);
 
-f32 func_3400C0(s16 a);
-f32 func_340100(s16 a);
+f32 func_003400C0(s16 a);
+f32 func_00340100(s16 a);
 
 /* Puts pos on point c of the link out of room `to`'s route record for neighbour b (coming from a, or any when a is
    -1), moved up to 70 units in a random direction across the floor. Returns 1 when that is the link's last point,
@@ -199,8 +199,8 @@ s8 sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(f32 *p
     *(Vec3 *)pos = *(Vec3 *)((u8 *)rec + rec[2 + pt]);
     ang = random_number(1);
     r = random_number(1) % 0x47;
-    pos[0] += r * func_3400C0((s16)ang);
-    pos[2] += r * func_340100((s16)ang);
+    pos[0] += r * func_003400C0((s16)ang);
+    pos[2] += r * func_00340100((s16)ang);
     return at + 1 == link[2];
 }
 /* Picks a point on its route between two route nodes, with no next node asked for.

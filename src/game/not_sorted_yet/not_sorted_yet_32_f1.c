@@ -146,7 +146,7 @@ extern u8 D_003AEF74[];
 s32 Room_FindModelIndex(u8 sel);
 void *Zone_FindDoor(u8 id, u8 sub);
 void *Zone_FindDoorSub(u8 id, u8 sub);
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 f32 query_floor_height_and_return_class_with_local_scratch_candidate(f32 *p, u8 *sub, s32 want);
 s32 allocate_lighting_primary_record(AnchorLight *def, u8 group, u8 kind);
 void func_00680CA0(s32 record);
@@ -198,7 +198,7 @@ typedef struct {
 } SegLine;
 
 extern u8 D_4747C1[];
-s32 func_00549EA0(f32 z, SegHit *h, f32 *a, f32 *b, f32 *out);
+s32 Hit_SweepLine(f32 z, SegHit *h, f32 *a, f32 *b, f32 *out);
 void pull_point_into_positive_xz(f32 *a, f32 *b);
 void Eff_SpawnPlayerHitByFloor(SegHit *h, f32 *a, f32 *b, f32 *c, u8 kind);
 s32 Grid_FirstTriangleHit(f32 *from, f32 *to, f32 *hit, f32 *normal, s32 a, s32 b, u8 *kind);
@@ -451,7 +451,7 @@ void Task_PlaceDoorLight(LightAnchorTask *t) {
         }
         flmatGetTrans(t->pos, m);
         flvecApplyMat33(delta, D_006D79F0[dir], (f32 *)m);
-        func_3404F0(t->pos, t->pos, delta);
+        func_003404F0(t->pos, t->pos, delta);
         *(Vec3 *)l.pos = *(Vec3 *)t->pos;
         query_floor_height_and_return_class_with_local_scratch_candidate(t->pos, &sub, 0);
         t->record = allocate_lighting_primary_record(&l, sub, 4);
@@ -532,7 +532,7 @@ s32 query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effec
             o->unk188 = 1;
         }
     }
-    if (func_00549EA0(0.0f, h, &from.x, &to.x, &stop.x) != 0) {
+    if (Hit_SweepLine(0.0f, h, &from.x, &to.x, &stop.x) != 0) {
         h->result = 0;
         r = 0;
         *done = 1;
@@ -637,7 +637,7 @@ s32 query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candida
             o->unk188 = 1;
         }
     }
-    if (func_00549EA0((f32)(u32)s->margin, h, &from.x, &to.x, &stop.x) != 0) {
+    if (Hit_SweepLine((f32)(u32)s->margin, h, &from.x, &to.x, &stop.x) != 0) {
         h->result = 0;
         r = 0;
         *done = 1;
@@ -665,7 +665,7 @@ typedef struct {
     SegConeDef *seg;    /* 0x04 */
 } SegConeHolder;
 
-s32 func_0054B5C0(f32 spread, f32 len, SegHit *h, f32 *from, f32 *dir);
+s32 Hit_SweepAngle(f32 spread, f32 len, SegHit *h, f32 *from, f32 *dir);
 
 /* As query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candidate for a cone: the room shortens it
    (and narrows it by as much) before the characters inside the cone are tested.
@@ -739,7 +739,7 @@ s32 query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidat
         len = flvecCalcDistance(&from.x, &to.x);
         spread *= len / (u32)s->len;
     }
-    if (func_0054B5C0(spread, len, h, &from.x, &dir.x) != 0) {
+    if (Hit_SweepAngle(spread, len, h, &from.x, &dir.x) != 0) {
         h->result = 0;
         r = 0;
         *done = 1;
@@ -1367,7 +1367,7 @@ void Task_MoveItemAlongKeyCurves(SwingItemTask *task) {
         }
         ofs = D_006D79B0;
         flvecRotY(&ofs, D_00239D30 * (f32)(s32)(u16)owner->rot[1] / 65536.0f);
-        func_3404F0(task->at, owner->pos, &ofs.x);
+        func_003404F0(task->at, owner->pos, &ofs.x);
         item = task->item;
         item->flags |= 0x80000000;
         /* fall through */

@@ -96,9 +96,9 @@ s32 Grid_ShortenSegment(
     f32 *from, f32 *to, f32 *hit, f32 *normal, u32 mask, s32 a, s32 *kind);
 void Effect_Spawn82Cluster(Thing *t, s32 mode);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
-f32 func_3400C0(s16 angle);
-f32 func_340100(s16 angle);
-void func_340310(s16 x, s16 y, s16 z, f32 *m);
+f32 func_003400C0(s16 angle);
+f32 func_00340100(s16 angle);
+void func_00340310(s16 x, s16 y, s16 z, f32 *m);
 void func_3404F0(f32 *out, f32 *a, f32 *b);
 s32 func_00346C50(f32 *from, f32 *to);
 s32 func_346C50(f32 *from, f32 *to);
@@ -174,7 +174,7 @@ void Moth_Init(Thing *t) {
     Moth *moth = (Moth *)t;
     u8 floorKind;
 
-    func_340310(t->rot[0], t->rot[1], t->rot[2], t->mtx);
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], t->mtx);
     t->visible = 1;
     t->moveScale = 1.0f;
     t->unkC80 = 0;
@@ -892,8 +892,8 @@ s32 Moth_ProbeWall(Thing *t, f32 *normalOut, f32 *hitOut, s16 yawOffset, f32 rea
     s16 yaw;
 
     yaw = t->rot[1] + yawOffset;
-    to[0] = reach * func_3400C0(yaw);
-    to[2] = reach * func_340100(yaw);
+    to[0] = reach * func_003400C0(yaw);
+    to[2] = reach * func_00340100(yaw);
     to[1] = 0;
     func_3404F0(to, to, t->pos);
     if (Grid_ShortenSegment(

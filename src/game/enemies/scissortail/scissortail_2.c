@@ -58,7 +58,7 @@ typedef struct {
     f32 lean[3];
 } LeanView;
 
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 s32 Grid_ShortenSegment(const f32 *from,
                                                                                            const f32 *to, f32 *hit,
                                                                                            f32 *normal, s32 mask, s32 b,
@@ -338,7 +338,7 @@ void snap_actor_to_support(DrawObjFull *o) {
     if (Grid_ShortenSegment(
             o->pos, end, hit, normal, -1, 0, &kind) != 0) {
         if ((kind & 1) && (kind & 0x100000)) {
-            func_3404F0(o->pos, hit, v->lean);
+            func_003404F0(o->pos, hit, v->lean);
             *(Vec3 *)o->prevPos = *(Vec3 *)o->pos;
         }
     }

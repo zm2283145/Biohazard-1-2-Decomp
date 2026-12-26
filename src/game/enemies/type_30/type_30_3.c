@@ -28,7 +28,7 @@ typedef struct {
     u8 flag;            /* 0xCCA */
 } ActorLerp;
 extern EnemySet gEnemySets[];
-void func_3404F0(f32 *out, f32 *a, f32 *b);
+void func_003404F0(f32 *out, f32 *a, f32 *b);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 void Enemy_ForgetTargets(Thing *t);
 s32 Thing_PickTarget(Thing *t, s32 range);
@@ -87,7 +87,7 @@ void func_005DB7E0(Thing *t) {
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        func_3404F0(t->pos, l->delta, t->pos);
+        func_003404F0(t->pos, l->delta, t->pos);
         t->rot[1] = t->rot[1] + l->turn;
         if (--l->count <= 0) {
             *(Vec3 *)t->pos = *(Vec3 *)l->savedPos;

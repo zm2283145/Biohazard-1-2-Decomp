@@ -286,7 +286,7 @@ void Caterpillar_ApplyLocalDisplacement(DrawObjFull *o) {
 
     flmatInit((f32 *)&m);
     func_00340310(o->unk90, FIELD(o, s16, ENM_VER(0xCE4, 0xCE4)), o->unk94, &m);
-    flvecApplyMat33(v, (f32 *)((u8 *)o + 0xCD8), (f32 *)&m);
+    flvecApplyMat33(v, (f32 *)((u8 *)o + ENM_VER(0xCD8, 0xCD8)), (f32 *)&m);
     o->pos[0] += v[0];
     /* match: IdF32 loads the y and z displacement before the position; a plain += loads the position first. */
     o->pos[1] += IdF32(v[1]);

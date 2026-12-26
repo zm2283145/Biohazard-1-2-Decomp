@@ -57,7 +57,7 @@ typedef struct {
     s16 aimPitchAdd;
 } CharPoseView;
 
-extern WeaponGroupRec D_006E5940[];
+extern WeaponGroupRec gWeapons[];
 extern s16 D_006F17B0[][16];
 extern s16 D_006F1950[];
 extern s16 D_006F1962[];
@@ -87,7 +87,7 @@ void select_actor_resource_pose_motion_and_secondary_channel_pair_candidate(Char
     if (o->status & 0xA0) {
         col = 0;
     }
-    grp = D_006E5940[o->weaponKind].group;
+    grp = gWeapons[o->weaponKind].group;
     switch (mode) {
     case 0:
         Char_StartMotion(o, D_006F17B0[grp][2], 0.0f, 0.0f);
