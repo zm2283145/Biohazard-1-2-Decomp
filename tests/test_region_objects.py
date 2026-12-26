@@ -145,6 +145,123 @@ class RegionalObjects(unittest.TestCase):
         self.assertEqual(got["set_parity"], ({}, 0x200000))
         self.assertEqual(got["check_parity"], ({"odd_parity": 0x200000}, None))
 
+    def test_multi_rodata_slices_and_corroboration(self):
+        code = bytes(32)
+        s0 = objects.RoSlice("@10", ".rodata.fn", struct.pack("<II", 0, 8),
+                             ((0, "R_MIPS_32", "fn"), (4, "R_MIPS_32", "fn")))
+        s1 = objects.RoSlice("@11", ".rodata.fn.1", b"hello\x00\x00\x00", (), ((0, "kHello"),))
+        fn = Function("fn", "src/a.c", Path("a.o"), code, [], b"", set())
+        fn.ro_slices = (s0, s1)
+        peer = Function("peer", "src/b.c", Path("b.o"), code, [], b"", set())
+
+        data = struct.pack("<II", self.base + 0x20, self.base + 0x28) + b"hello\x00\x00\x00"
+        syms = {"@10": 0x200000, "@11": 0x200008}
+        self.assertTrue(objects.rodata_matches(fn, self.base + 0x20, syms, data, 0x200000))
+        # Missing one slice, unaligned slice, or overlapping slices must fail.
+        self.assertFalse(objects.rodata_matches(fn, self.base + 0x20, {"@10": 0x200000}, data, 0x200000))
+        self.assertFalse(objects.rodata_matches(fn, self.base + 0x20, {"@10": 0x200000, "@11": 0x200004}, data, 0x200000))
+
+        placed = [(self.base + 0x20, fn, syms), (self.base + 0x40, peer, {"kHello": 0x200008})]
+        selected = list(objects.corroborate_objects(placed))
+        self.assertEqual(len(selected), 2)
+        self.assertEqual(objects.exclude_overlapping_tables(selected), selected)
+        clash = Function("clash", "src/c.c", Path("c.o"), code, [], b"xxxx", set())
+        clash_sel = selected + [(self.base + 0x60, clash, {}, ((0x20000c, objects.RoSlice("@1", ".rodata.clash", b"xxxx")),))]
+        self.assertEqual([f.name for _, f, _, _ in objects.exclude_overlapping_tables(clash_sel)], ["peer"])
+
+    def test_shift_clusters_and_pooled_constants(self):
+        jp_imgs = {"main": (0x100000, bytes(0x100), struct.pack("<IIII", 0, 0x3f800000, 0x11223344, 0x55667788)),
+                   "submain": (0x340000, bytes(0x100), bytes(0x20))}
+        us_imgs = {"main": (0x100000, bytes(0x200), struct.pack("<IIII", 0, 0x3f800000, 0x11223344, 0x99999999)),
+                   "submain": (0x380000, bytes(0x100), bytes(8) + struct.pack("<I", 0x3f800000) + bytes(20))}
+        symbols = {"bss_a": 0x240000, "bss_b": 0x240140, "bss_bad": 0x240080,
+                   "dat_a": 0x100108, "dat_b": 0x10010c, "kOne": 0x100104, "kZero": 0x100100}
+        uses = {
+            "bss_a": {0x260000: {0x100010}},
+            "bss_b": {0x260140: {0x100040}},
+            "dat_a": {0x100208: {0x100010}},
+            "dat_b": {0x10020c: {0x100040}},
+        }
+        got = dict(objects.shift_clusters("f1", jp_imgs, us_imgs, uses, symbols))
+        # bss_a and bss_b agree on +0x20000 across two callers; dat_b differs in bytes so dat_b fails.
+        self.assertEqual(got, {"bss_a": 0x260000, "bss_b": 0x260140, "dat_a": 0x100208})
+        # An intervening symbol with a conflicting shift blocks the cluster across it.
+        uses["bss_bad"] = {0x260090: {0x100080}}
+        self.assertEqual(dict(objects.shift_clusters("f1", jp_imgs, us_imgs, uses, symbols)), {"dat_a": 0x100208})
+
+        pool_uses = {"kOne__sub": {0x380108: {0x380000}}, "kZero": {0x380100: {0x380000}}}
+        self.assertEqual(dict(objects.main_pooled_constants("f1", "submain", jp_imgs, us_imgs, pool_uses, symbols)),
+                         {"kOne__sub": 0x380108})
+
+    def test_elf_local_externalization_and_global_weakening(self):
+        import tempfile
+
+        # Minimal ELF32 LE with .text.kept, .text.helper, .text.other, .rel.text.kept, .symtab, .strtab, .shstrtab
+        shstr = b"\0.text.kept\0.text.helper\0.text.other\0.rel.text.kept\0.symtab\0.strtab\0.shstrtab\0"
+        strtab = b"\0local_fn\0kept\0other\0"
+        code = struct.pack("<II", 0x0c000000, 0)
+        # Reloc 0 calls FUNC LOCAL `local_fn` (sym 1); reloc 1 calls GCC STT_SECTION `.text.helper` (sym 2)
+        rels = struct.pack("<IIII", 0, (1 << 8) | 4, 4, (2 << 8) | 4)
+        syms = b"".join([
+            struct.pack("<IIIBBH", 0, 0, 0, 0, 0, 0),
+            struct.pack("<IIIBBH", 1, 0, 8, 2, 0, 2),               # 1: LOCAL FUNC local_fn in .text.helper
+            struct.pack("<IIIBBH", 0, 0, 0, 3, 0, 2),               # 2: LOCAL SECTION .text.helper
+            struct.pack("<IIIBBH", 10, 0, 8, (1 << 4) | 2, 0, 1),   # 3: GLOBAL FUNC kept in .text.kept
+            struct.pack("<IIIBBH", 15, 0, 8, (1 << 4) | 2, 0, 3),   # 4: GLOBAL FUNC other in .text.other
+        ])
+        blobs = [code, code, code, rels, syms, strtab, shstr]
+        off = 52
+        offs = []
+        payload = bytearray()
+        for b in blobs:
+            if len(payload) % 4:
+                pad = 4 - len(payload) % 4
+                payload.extend(b"\0" * pad)
+            offs.append(52 + len(payload))
+            payload.extend(b)
+        if len(payload) % 4:
+            payload.extend(b"\0" * (4 - len(payload) % 4))
+        shoff = 52 + len(payload)
+        hdr = bytearray(52)
+        hdr[:6] = b"\x7fELF\x01\x01"
+        struct.pack_into("<I", hdr, 0x20, shoff)
+        struct.pack_into("<HHH", hdr, 0x2E, 40, 8, 7)
+        name_offs = [shstr.index(s) for s in (b".text.kept\0", b".text.helper\0", b".text.other\0",
+                                              b".rel.text.kept\0", b".symtab\0", b".strtab\0", b".shstrtab\0")]
+        shdrs = [
+            (0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+            (name_offs[0], 1, 6, 0, offs[0], len(code), 0, 0, 4, 0),
+            (name_offs[1], 1, 6, 0, offs[1], len(code), 0, 0, 4, 0),
+            (name_offs[2], 1, 6, 0, offs[2], len(code), 0, 0, 4, 0),
+            (name_offs[3], 9, 0, 0, offs[3], len(rels), 5, 1, 4, 8),
+            (name_offs[4], 2, 0, 0, offs[4], len(syms), 6, 3, 4, 16),
+            (name_offs[5], 3, 0, 0, offs[5], len(strtab), 0, 0, 1, 0),
+            (name_offs[6], 3, 0, 0, offs[6], len(shstr), 0, 0, 1, 0),
+        ]
+        elf_bytes = bytes(hdr) + bytes(payload) + b"".join(struct.pack("<10I", *s) for s in shdrs)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "in.o"
+            dst = Path(tmp) / "out.o"
+            src.write_bytes(elf_bytes)
+            objects.rewrite_elf_for_selection(src, dst, {"kept"}, {"local_fn": "__ext_local", "helper": "__ext_sec"})
+            out = dst.read_bytes()
+            e_shoff, = struct.unpack_from("<I", out, 0x20)
+            rel_sh = struct.unpack_from("<10I", out, e_shoff + 4 * 40)
+            sym_sh = struct.unpack_from("<10I", out, e_shoff + 5 * 40)
+            str_sh = struct.unpack_from("<10I", out, e_shoff + 6 * 40)
+            new_str = out[str_sh[4]:str_sh[4] + str_sh[5]]
+            # `kept` stays STB_GLOBAL (1), `other` is weakened to STB_WEAK (2).
+            kept_info = out[sym_sh[4] + 3 * 16 + 12] >> 4
+            other_info = out[sym_sh[4] + 4 * 16 + 12] >> 4
+            self.assertEqual((kept_info, other_info), (1, 2))
+            # Both relocations now target the two appended SHN_UNDEF STB_GLOBAL symbols.
+            _, r0, _, r1 = struct.unpack_from("<IIII", out, rel_sh[4])
+            for idx, expected in ((r0 >> 8, "__ext_local"), (r1 >> 8, "__ext_sec")):
+                st_name, _, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", out, sym_sh[4] + idx * 16)
+                nm = new_str[st_name:new_str.index(b"\0", st_name)].decode()
+                self.assertEqual((nm, st_info >> 4, st_shndx), (expected, 1, 0))
+
 
 if __name__ == "__main__":
     unittest.main()

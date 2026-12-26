@@ -68,7 +68,7 @@ address,size,name,source
 0x590500,260,func_005445D0,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x590610,704,,
 0x5908d0,124,initialize_scene_texture_color_and_render_program_workers_candidate,src/game/not_sorted_yet/not_sorted_yet.c
-0x590950,304,,
+0x590950,296,initialize_scene_texture_frame_workers,src/game/not_sorted_yet/not_sorted_yet.c
 0x590a80,208,,
 0x590b50,1152,tick_scene_render_program_channels_atlas,src/game/not_sorted_yet/not_sorted_yet.c
 0x590fd0,352,,
@@ -1162,7 +1162,7 @@ address,size,name,source
 0x5f6ae0,28,CharRequest_ClearQueue,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x5f6b00,96,register_hit_entry,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x5f6b60,124,func_005A9D20,src/game/not_sorted_yet/not_sorted_yet_f2.c
-0x5f6be0,1792,,
+0x5f6be0,1788,service_linked_contact_packets_dispatch,src/game/combat/attacks_in_progress_port_f2.c
 0x5f72e0,1552,,
 0x5f78f0,1312,,
 0x5f7e10,1488,,
@@ -1360,7 +1360,7 @@ address,size,name,source
 0x609960,128,,
 0x6099e0,64,,
 0x609a20,224,Scenario_LoadCharacterModels,src/game/game_flow/game_setup/load_characters_f2.c
-0x609b00,496,,
+0x609b00,496,Scenario_LoadAllResources,src/game/game_flow/game_setup/scenario_load_f2.c
 0x609cf0,168,Room_ReloadResources,src/game/game_flow/game_setup/game_setup.c
 0x609da0,384,,
 0x609f20,376,Room_ClearForLeaving,src/game/game_flow/game_setup/game_setup.c
@@ -1422,7 +1422,7 @@ address,size,name,source
 0x60e640,216,Msg_Queue,src/game/game_flow/game_setup/event_messages.c
 0x60e720,300,Msg_GetSpeaker,src/game/game_flow/game_setup/event_messages.c
 0x60e850,648,Msg_ShowNext,src/game/game_flow/game_setup/event_messages.c
-0x60eae0,1344,,
+0x60eae0,1344,func_005BF950,src/game/game_flow/game_setup/event_messages.c
 0x60f020,168,MsgSet_LoadMoves,src/game/game_flow/game_setup/event_message_scene_end.c
 0x60f0d0,88,Msg_ReleasePlayerModels,src/game/game_flow/messages/message_load.c
 0x60f130,132,Msg_SetCharacterLists,src/game/game_flow/messages/message_characters.c
@@ -2754,7 +2754,7 @@ address,size,name,source
 0x68ed90,60,Char_SetStopStatus,src/game/player/player.c
 0x68edd0,212,Player_StepHeldStill,src/game/player/player.c
 0x68eeb0,480,,
-0x68f090,1024,,
+0x68f090,1020,Player_BecomeZombie,src/game/player/player_become_zombie_port_f2.c
 0x68f490,264,publish_terminal_state,src/game/player/player_30_f2.c
 0x68f5a0,44,func_0063DF50,src/game/player/player_26_f2.c
 0x68f5d0,236,func_0063DF80,src/game/player/player_28_f2.c
@@ -3031,7 +3031,7 @@ address,size,name,source
 0x6b3b00,68,Npc_FindByModel,src/game/player/player_8.c
 0x6b3b50,864,func_00651340,src/game/player/player_8.c
 0x6b3eb0,204,func_00651660,src/game/player/player_36_f2.c
-0x6b3f80,240,,
+0x6b3f80,236,draw_visible_auxiliary_actor_callbacks,src/game/player/player_15.c
 0x6b4070,780,construct_auxiliary_actor_from_owned_template_and_standard_callbacks,src/game/player/player_8.c
 0x6b4380,704,construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot,src/game/player/player_helper_actor.c
 0x6b4640,20,clear_sixty_four_auxiliary_actor_persistent_descriptors,src/game/player/player_14.c
@@ -3788,7 +3788,7 @@ address,size,name,source
 0x6dff90,188,func_0068DF60,src/game/rooms/lights/lights_f2.c
 0x6e0050,212,func_0068E020,src/game/rooms/lights/lights_f2.c
 0x6e0130,236,func_0068E100,src/game/rooms/lights/lights_f2.c
-0x6e0220,512,,
+0x6e0220,500,choose_actor_auxiliary_geometry,src/game/rooms/lights/lights.c
 0x6e0420,240,,
 0x6e0510,128,,
 0x6e0590,112,,
@@ -4342,7 +4342,7 @@ address,size,name,source
 0x70f680,196,Menu_GetOpenPageNumber,src/menus/inventory_map_and_files/message_files_f2.c
 0x70f750,320,,
 0x70f890,256,refresh_player_ui_status_bytes,src/menus/inventory_map_and_files/files_and_map_11.c
-0x70f990,368,,
+0x70f990,360,rebuild_menu_player_list,src/menus/inventory_map_and_files/files_and_map_11.c
 0x70fb00,80,,
 0x70fb50,1264,,
 0x710040,784,,

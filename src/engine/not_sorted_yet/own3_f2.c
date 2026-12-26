@@ -2,6 +2,7 @@
 /* More of File 2's own functions of the engine section (no File 1 twin). The symbol list marks the names that are
    guesses; a function whose role is unknown keeps its address name. */
 #include "common.h"
+#include "menu_ver.h"
 #include "mcjob.h"
 #include "model.h"
 #include "options.h"
@@ -575,7 +576,7 @@ s32 card_confirm_msg47_with_list(SaveScreenWork *w) {
         /* fallthrough */
     case 1:
         pressed = w->pressed;
-        if (pressed & 0x20) {
+        if (pressed & PAD_OK) {
             w->msg = 0;
             request_card_confirm_sound();
             if (get_session_mode_byte() == 0) {

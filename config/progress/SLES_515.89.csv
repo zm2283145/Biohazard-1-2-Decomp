@@ -1430,7 +1430,7 @@ address,size,name,source
 0x5a8d30,92,Players_RunTransition,src/game/game_flow/game_setup/transition_players.c
 0x5a8d90,184,Players_FinishFaces,src/game/game_flow/game_setup/transition_players.c
 0x5a8e50,752,,
-0x5a9140,624,,
+0x5a9140,612,Msg_LoadResources,src/game/game_flow/messages/message_load.c
 0x5a93b0,320,,
 0x5a94f0,1072,,
 0x5a9920,392,MsgPlay_End,src/game/game_flow/game_setup/event_message_scene_end.c
@@ -1463,7 +1463,7 @@ address,size,name,source
 0x5ac320,216,Msg_Queue,src/game/game_flow/game_setup/event_messages.c
 0x5ac400,332,Msg_GetSpeaker,src/game/game_flow/game_setup/event_messages.c
 0x5ac550,648,Msg_ShowNext,src/game/game_flow/game_setup/event_messages.c
-0x5ac7e0,1344,,
+0x5ac7e0,1344,func_005BF950,src/game/game_flow/game_setup/event_messages.c
 0x5acd20,168,MsgSet_LoadMoves,src/game/game_flow/game_setup/event_message_scene_end.c
 0x5acdd0,96,Msg_ReleasePlayerModels,src/game/game_flow/messages/message_load.c
 0x5ace30,132,Msg_SetCharacterLists,src/game/game_flow/messages/message_characters.c
@@ -2178,7 +2178,7 @@ address,size,name,source
 0x5ecba0,288,Nav_NextPoint,src/game/rooms/rooms.c
 0x5eccc0,420,resolve_actor_route_goal,src/game/rooms/rooms.c
 0x5ece70,420,resolve_actor_route_goal_with_trace,src/game/rooms/rooms.c
-0x5ed020,112,,
+0x5ed020,108,lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate,src/game/rooms/rooms_2.c
 0x5ed090,284,Enemy_GetAngleToPoint,src/game/enemies/targeting/targeting_f1.c
 0x5ed1b0,100,write_length10_yaw_forward_xz_leaving_y_unchanged_candidate,src/game/enemies/targeting/targeting.c
 0x5ed220,268,initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate,src/game/enemies/targeting/targeting_3.c
@@ -2806,7 +2806,7 @@ address,size,name,source
 0x63a490,68,Npc_FindByModel,src/game/player/player_8.c
 0x63a4e0,800,,
 0x63a800,196,func_00651660,src/game/player/player_8.c
-0x63a8d0,240,,
+0x63a8d0,236,draw_visible_auxiliary_actor_callbacks,src/game/player/player_15.c
 0x63a9c0,784,,
 0x63acd0,712,construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot,src/game/player/player_helper_actor.c
 0x63afa0,32,,
@@ -3588,7 +3588,7 @@ address,size,name,source
 0x669b80,212,create_orange_light_task,src/game/rooms/lights/lights.c
 0x669c60,168,construct_actor_surface_tagged_orange,src/game/rooms/lights/lights_f1.c
 0x669d10,196,construct_dual_pool_blue_tinted_transient_light_from_surface_query_candidate,src/game/rooms/lights/lights_f1.c
-0x669de0,512,,
+0x669de0,500,choose_actor_auxiliary_geometry,src/game/rooms/lights/lights.c
 0x669fe0,240,,
 0x66a0d0,124,func_00680880,src/game/rooms/lights/lights_2.c
 0x66a150,112,,

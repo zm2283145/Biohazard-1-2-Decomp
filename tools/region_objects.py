@@ -12,6 +12,7 @@ import struct
 import sys
 from bisect import bisect_right
 from collections import defaultdict
+from dataclasses import dataclass, replace
 from functools import partial
 from pathlib import Path
 
@@ -112,33 +113,73 @@ def validated_rows(version, evidence, inputs, donors, retail=None):
     return result, incomplete
 
 
+SHT_SYMTAB, SHT_REL, STT_FUNC, STT_SECTION = 2, 9, 2, 3
+_SYMBOL_CACHE = {}
+
+
+@dataclass(frozen=True)
+class RoSlice:
+    """One per-function read-only data section (`.rodata.<fn>[.<n>]`) and its relocations."""
+    sym: str
+    section: str
+    data: bytes
+    relocations: tuple = ()
+    ro_symbols: tuple = ()
+
+
+def ro_slices_of(f):
+    if hasattr(f, "ro_slices"):
+        return f.ro_slices
+    if f.table:
+        from us_gameplay import own_rodata
+
+        sym = next((s for _, _, s in f.relocations if own_rodata(f, s)), ".rodata." + f.name)
+        return (RoSlice(sym, ".rodata." + f.name, f.table, f.table_relocations, f.ro_symbols),)
+    return ()
+
+
+def own_ro_syms(f):
+    return {sl.sym for sl in ro_slices_of(f)}
+
+
 def rodata_matches(f, start, symbols, data, data_base):
     """Verify relocated switch destinations and literal bytes against the disc's initialized data."""
-    from us_gameplay import own_rodata
-
-    tables = [a for name, a in symbols.items() if own_rodata(f, name)]
-    if not f.table:
-        return not tables
-    if len(tables) != 1 or tables[0] % 4:
+    slices = ro_slices_of(f)
+    present = {
+        name for name in symbols
+        if name.startswith("@") or name == ".rodata." + f.name or name.startswith(".rodata." + f.name + ".")
+    }
+    if not slices:
+        return not present
+    if present != {sl.sym for sl in slices}:
         return False
-    offset = tables[0] - data_base
-    if not 0 <= offset <= len(data) - len(f.table):
-        return False
-    expected = bytearray(f.table)
-    for r_off, kind, sym in f.table_relocations:
-        if (kind != "R_MIPS_32" or sym not in (f.name, ".text." + f.name)
-                or r_off % 4 or not 0 <= r_off <= len(expected) - 4):
+    spans = []
+    for sl in slices:
+        taddr = symbols[sl.sym]
+        if taddr % 4:
             return False
-        delta, = struct.unpack_from("<I", expected, r_off)
-        if delta % 4 or delta >= len(f.code):
+        offset = taddr - data_base
+        if not 0 <= offset <= len(data) - len(sl.data):
             return False
-        struct.pack_into("<I", expected, r_off, start + delta)
-    return data[offset:offset + len(expected)] == expected
+        expected = bytearray(sl.data)
+        for r_off, kind, sym in sl.relocations:
+            if (kind != "R_MIPS_32" or sym not in (f.name, ".text." + f.name)
+                    or r_off % 4 or not 0 <= r_off <= len(expected) - 4):
+                return False
+            delta, = struct.unpack_from("<I", expected, r_off)
+            if delta % 4 or delta >= len(f.code):
+                return False
+            struct.pack_into("<I", expected, r_off, start + delta)
+        if data[offset:offset + len(expected)] != expected:
+            return False
+        spans.append((taddr, taddr + len(expected)))
+    spans.sort()
+    return all(b[0] >= a[1] for a, b in zip(spans, spans[1:]))
 
 
 def compiled_functions(elf, module, rows, base, text, data=b""):
     """Check the live JP map and each donor's unlinked object, including lender paths."""
-    from us_gameplay import Function, references
+    from us_gameplay import references
 
     folder = ROOT / "build" / elf / module
     map_load0 = (folder / "link.map").read_text().split("\n.load0 ", 1)[1].split("\n.load0_bss", 1)[0]
@@ -198,25 +239,27 @@ def object_functions(obj, members, elf, mapped_ro=None, data=b""):
         if section not in sh_names:
             continue
         # GCC refers to a static function of the same file through its section symbol. Name the
-        # function instead; like any static helper it must then be linked from this object too.
+        # function instead; if not linked itself, stage_objects externalizes it once corroborated.
         statics = {s[6:] for _, _, s in rels[section] if s.startswith(".text.") and s in sh_names}
         refs = [(o, k, s[6:] if s[6:] in statics and s.startswith(".text.") else s) for o, k, s in rels[section]]
         ro_subs = [nm for nm in sh_names if nm == ro_section or nm.startswith(ro_section + ".")]
-        has_single_ro = len(ro_subs) == 1 and ro_subs[0] == ro_section and shared_owner in (None, name)
-        ro_idx = str(sh_names.index(ro_section)) if has_single_ro else None
+        ro_sub_by_idx = {str(sh_names.index(nm)): nm for nm in ro_subs}
         peer_ro = (".rodata." + shared_owner) if shared_owner and shared_owner != name else None
 
-        table = b""
-        ro_rels = ()
-        ro_syms = ()
         allowed = True
-        need_ro = False
+        used_ro = {}
         fn_local = set(local) | (statics - {name})
-        for _, _, symbol in refs:
+        for _, kind, symbol in refs:
+            if kind not in ("R_MIPS_26", "R_MIPS_HI16", "R_MIPS_LO16"):
+                allowed = False
+                break
             if re.fullmatch(r"[a-zA-Z_]\w*", symbol):
                 continue
-            if has_single_ro and (symbol == ro_section or (symbol.startswith("@") and at_shndx.get(symbol) == ro_idx)):
-                need_ro = True
+            if symbol in ro_subs and shared_owner in (None, name):
+                used_ro[symbol] = symbol
+                continue
+            if symbol.startswith("@") and at_shndx.get(symbol) in ro_sub_by_idx and shared_owner in (None, name):
+                used_ro[symbol] = ro_sub_by_idx[at_shndx[symbol]]
                 continue
             if (peer_ro and symbol == peer_ro and mapped_ro is not None
                     and any(m[0] == shared_owner and m[2] == obj for m in mapped_ro)):
@@ -226,19 +269,34 @@ def object_functions(obj, members, elf, mapped_ro=None, data=b""):
             break
         if not allowed:
             continue
-        if need_ro or has_single_ro:
-            if not data or not has_single_ro:
+
+        slices = []
+        if used_ro:
+            if not data or len(set(used_ro.values())) != len(used_ro):
                 continue
-            table = mwo_sections.section_bytes(obj, ro_section)
-            if mapped_ro is not None and (name, len(table), obj) not in mapped_ro:
+            ok_ro = True
+            for sym, sec_nm in sorted(used_ro.items(), key=lambda kv: sh_names.index(kv[1])):
+                tbytes = mwo_sections.section_bytes(obj, sec_nm)
+                if mapped_ro is not None and sec_nm == ro_section and (name, len(tbytes), obj) not in mapped_ro:
+                    ok_ro = False
+                    break
+                s_rels = tuple(rels[sec_nm])
+                if any(k != "R_MIPS_32" or s not in (name, section) for _, k, s in s_rels):
+                    ok_ro = False
+                    break
+                s_defs = tuple(mwo_sections.defined_objects(obj, sec_nm))
+                slices.append(RoSlice(sym, sec_nm, tbytes, s_rels, s_defs))
+            if not ok_ro:
                 continue
-            ro_rels = tuple(rels[ro_section])
-            if any(k != "R_MIPS_32" or s not in (name, section) for _, k, s in ro_rels):
-                continue
-            ro_syms = tuple(mwo_sections.defined_objects(obj, ro_section))
+
         code = mwo_sections.section_bytes(obj, section)
-        yield row, Function(name, row["source"], obj, code, refs, table, fn_local, ro_rels, ro_syms,
-                            game=elf, jp_address=row["address"])
+        sl0 = slices[0] if len(slices) == 1 and slices[0].section == ro_section else None
+        fn = Function(name, row["source"], obj, code, refs,
+                      sl0.data if sl0 else b"", fn_local,
+                      sl0.relocations if sl0 else (), sl0.ro_symbols if sl0 else (),
+                      game=elf, jp_address=row["address"])
+        fn.ro_slices = tuple(slices)
+        yield row, fn
 
 
 REGION_DEFINES = {("f1", "US"): " -DVERSION_F1_US", ("f1", "PAL"): " -DVERSION_F1_PAL",
@@ -266,9 +324,13 @@ def regional_functions(game, elf, module, rows, region):
     output.mkdir(parents=True, exist_ok=True)
     for source, members in sorted(files.items()):
         cc, flags = build.compiler_for(ROOT / source, game)
-        if not cc.startswith("mwcps2") or "-sdatathreshold" in flags:
+        if not cc.startswith("mwcps2"):
             continue
-        flags += " -sdatathreshold 0" + regional_flags(source) + REGION_DEFINES.get((game, region), "")
+        if "-sdatathreshold" in flags:
+            flags = re.sub(r"-sdatathreshold\s+\S+", "-sdatathreshold 0", flags)
+        else:
+            flags += " -sdatathreshold 0"
+        flags += regional_flags(source) + REGION_DEFINES.get((game, region), "")
         obj = output / (source.replace("/", "_") + ".o")
         raw = obj.with_suffix(".raw.o")
         result = build.run_mwcc(compilers, cc, compilers / cc / "mwccps2.exe", flags, [f"-DVERSION_{game.upper()}"],
@@ -277,6 +339,7 @@ def regional_functions(game, elf, module, rows, region):
             raise SystemExit(source + "\n" + result.stdout + result.stderr)
         mwo_sections.rename(raw, obj)
         mwo_sections.rename_to_symbols(obj)
+        mwo_sections.number_rodata(obj)
         raw.unlink()
         # Like build.compile_sources, a version-specific definition takes precedence.
         names = {row["name"] for row in members}
@@ -286,15 +349,57 @@ def regional_functions(game, elf, module, rows, region):
         yield source, obj, members
 
 
-def choose_layouts(japanese, regional, base, text, data):
-    """Use one object per source. Take the regional object for a source only when it adds
-    placements and keeps every placement, size and reference of the Japanese one."""
+def choose_layouts(japanese, regional, base, text, data, fallback=()):
+    """Upgrade whole files with pal_layouts first, then allow unplaced functions to take a
+    variant placement when every external reference agrees with already-settled targets."""
     from us_gameplay import pal_layouts
 
+    current = list(japanese)
     rebuilt = {f.source for f in regional}
-    mixed = [f for f in japanese if f.source not in rebuilt] + regional
-    chosen = pal_layouts(list(placements(japanese, base, text, data)), list(placements(mixed, base, text, data)))
-    return [f for f in japanese if f.source not in chosen] + [f for f in regional if f.source in chosen]
+    mixed = [f for f in current if f.source not in rebuilt] + list(regional)
+    chosen = pal_layouts(list(placements(current, base, text, data)), list(placements(mixed, base, text, data)))
+    current = [f for f in current if f.source not in chosen] + [f for f in regional if f.source in chosen]
+
+    cur_placed = list(placements(current, base, text, data))
+    placed_names = {f.name for _, f, _ in cur_placed}
+    cur_by_name = {f.name: f for f in current}
+    for var in (japanese, regional, *fallback):
+        extra_cands = [f for f in var if f.name in cur_by_name and f.name not in placed_names]
+        if not extra_cands:
+            continue
+        seen = defaultdict(set)
+        for _, f, refs in cur_placed:
+            own = own_ro_syms(f)
+            for s, a in refs.items():
+                if s not in own:
+                    seen[s].add(a)
+        cand_names = {g.name for g in extra_cands}
+        trial = [f for f in current if f.name not in cand_names] + extra_cands
+        trial_placed = list(placements(trial, base, text, data))
+        trial_by_name = {f.name: (a, f, refs) for a, f, refs in trial_placed}
+        if not (placed_names <= set(trial_by_name)):
+            continue
+        safe_extra = [
+            g for g in extra_cands
+            if g.name in trial_by_name and all(
+                len(seen[s]) != 1 or a in seen[s]
+                for s, a in trial_by_name[g.name][2].items() if s not in own_ro_syms(g)
+            )
+        ]
+        if not safe_extra:
+            continue
+        safe_names = {g.name for g in safe_extra}
+        merged = [f for f in current if f.name not in safe_names] + safe_extra
+        merged_placed = list(placements(merged, base, text, data))
+        merged_names = {f.name for _, f, _ in merged_placed}
+        if placed_names <= merged_names:
+            for g in safe_extra:
+                if g.name in merged_names:
+                    cur_by_name[g.name] = g
+            current = list(cur_by_name.values())
+            cur_placed = merged_placed
+            placed_names = merged_names
+    return current
 
 
 def entry_points(base, text):
@@ -399,8 +504,6 @@ def placements(functions, base, text, data=b""):
         if len(items) == 1 and end <= address and last <= limit:
             placed.append((address, *items[0]))
         end = max(end, last)
-    extra = called_placements(functions, placed, base, text, calls, 4)
-    placed = sorted(placed + list(extra), key=lambda p: p[0])
 
     def fits(f, address, symbols):
         # No direct call may land inside the body.
@@ -410,14 +513,205 @@ def placements(functions, base, text, data=b""):
 
     games = {f.game for f in functions}
     game = games.pop() if len(games) == 1 else None
-    yield from by_neighbours(functions, placed, text, base, starts, fits, game, step=4)
+    for _ in range(2):
+        extra = [p for p in called_placements(functions, placed, base, text, calls, 4) if not ro_slices_of(p[1])]
+        if extra:
+            placed = sorted(placed + extra, key=lambda p: p[0])
+        nxt = list(by_neighbours(functions, placed, text, base, starts, fits, game, step=4))
+        if len(nxt) == len(placed):
+            break
+        placed = nxt
+    yield from placed
+
+
+def module_symbols(game, elf, modules):
+    """Merged symbol addresses from link maps and splat symbol lists for `modules`."""
+    from us_gameplay import linked_labels
+
+    key = (game, elf, tuple(modules))
+    cached = _SYMBOL_CACHE.get(key)
+    if cached is not None:
+        return cached
+    out = {}
+    for m in reversed(modules):
+        out.update(linked_labels(elf, m))
+        out.update(build.symbol_lists(f"{game}.{m}"))
+    extra = {}
+    for k, v in out.items():
+        if match := re.fullmatch(r"(func|D|jtbl)_00([0-9A-F]{6})", k):
+            extra.setdefault(f"{match.group(1)}_{match.group(2)}", v)
+        elif match := re.fullmatch(r"(func|D|jtbl)_([0-9A-F]{6})", k):
+            extra.setdefault(f"{match.group(1)}_00{match.group(2)}", v)
+    for k, v in extra.items():
+        out.setdefault(k, v)
+    _SYMBOL_CACHE[key] = out
+    return out
+
+
+def shift_clusters(game, jp_images, us_images, uses, symbols, max_span=0x400):
+    """Confirm lone BSS or data references when at least two distinct placed callers across
+    neighbouring variables (at most max_span bytes apart in Japan, with no conflicting shift
+    between them) witness the exact same shift (target - jp == delta). Data labels must also
+    hold equal 4-byte words on both discs."""
+    def source_of(name):
+        if name in symbols:
+            return symbols[name]
+        if game == "f1" and (m := re.fullmatch(r"D_([0-9A-F]{6,8})", name)):
+            return int(m.group(1), 16)
+        return None
+
+    def seg_of(images, addr):
+        for mod, (base, text, data) in images.items():
+            if base + len(text) <= addr < base + len(text) + len(data):
+                return ("data", mod, base + len(text), data)
+        if "main" in images:
+            mb, mt, md = images["main"]
+            if mb + len(mt) + len(md) <= addr < 0x2000000:
+                return ("bss", "main", mb + len(mt) + len(md), None)
+        return None
+
+    items_by_seg = defaultdict(list)
+    for name, seen in uses.items():
+        if len(seen) != 1:
+            continue
+        (target, callers), = seen.items()
+        s = source_of(name)
+        if s is None:
+            continue
+        jseg, useg = seg_of(jp_images, s), seg_of(us_images, target)
+        if jseg is None or useg is None or jseg[:2] != useg[:2]:
+            continue
+        real_callers = {c for c in callers if isinstance(c, int)}
+        if real_callers:
+            items_by_seg[jseg[:2]].append((s, target, target - s, name, real_callers, jseg, useg))
+
+    for seg_key, entries in items_by_seg.items():
+        entries.sort(key=lambda x: x[0])
+        n = len(entries)
+        for idx, (s, target, delta, name, callers, jseg, useg) in enumerate(entries):
+            if len(callers) >= 2:
+                continue
+            witness_callers = set(callers)
+            witness_syms = {name}
+            j = idx - 1
+            while j >= 0 and s - entries[j][0] <= max_span:
+                if entries[j][2] != delta:
+                    break
+                witness_callers |= entries[j][4]
+                witness_syms.add(entries[j][3])
+                j -= 1
+            k = idx + 1
+            while k < n and entries[k][0] - s <= max_span:
+                if entries[k][2] != delta:
+                    break
+                witness_callers |= entries[k][4]
+                witness_syms.add(entries[k][3])
+                k += 1
+            if len(witness_callers) >= 2 and len(witness_syms) >= 2:
+                if seg_key[0] == "data":
+                    _, _, jstart, jdata = jseg
+                    _, _, ustart, udata = useg
+                    jo, uo = s - jstart, target - ustart
+                    if not (0 <= jo <= len(jdata) - 4 and 0 <= uo <= len(udata) - 4
+                            and jdata[jo:jo + 4] == udata[uo:uo + 4]):
+                        continue
+                yield name, target
+
+
+def main_pooled_constants(game, module, jp, retail, uses, main_syms):
+    """Confirm a nonzero 4-byte word in a regional overlay's initialized data that holds a
+    copy of a constant Japan pools in main's small-data area."""
+    if module == "main" or "main" not in jp or module not in retail:
+        return
+    mb, mt, md = jp["main"]
+    ub, ut, ud = retail[module]
+    jdata_start, udata_start = mb + len(mt), ub + len(ut)
+    for name, seen in uses.items():
+        if len(seen) != 1:
+            continue
+        (target, _), = seen.items()
+        base_name = name.partition("__")[0]
+        s = main_syms.get(base_name)
+        if s is None and game == "f1" and re.fullmatch(r"D_[0-9A-F]{6,8}", base_name):
+            s = int(base_name[2:], 16)
+        if s is None or (target & 3) != (s & 3):
+            continue
+        off = s & 3
+        jo, uo = (s - off) - jdata_start, (target - off) - udata_start
+        if 0 <= jo <= len(md) - 4 and 0 <= uo <= len(ud) - 4:
+            val = md[jo:jo + 4]
+            if val != bytes(4) and ud[uo:uo + 4] == val:
+                yield name, target
+
+
+def private_module_constants(placements, game, elf, data_start, data_end, directory):
+    """Give each source file its own copy of a main-executable constant when a regional
+    overlay keeps per-file copies in its own initialized data."""
+    if "main" not in VERSIONS.get(elf, {}).get("sizes", {}):
+        return placements
+    main_syms = module_symbols(game, elf, ["main"])
+    main_base, main_text, main_data = loaded_sections(elf)["main"]
+    main_end = main_base + len(main_text) + len(main_data)
+    addresses = defaultdict(set)
+    for _, f, refs in placements:
+        own = own_ro_syms(f)
+        for name, address in refs.items():
+            if name not in own:
+                addresses[name].add(address)
+
+    def japanese(name):
+        if name in main_syms:
+            return main_syms[name]
+        m = re.fullmatch(r"D_([0-9A-F]{6,8})", name)
+        return int(m.group(1), 16) if m and game == "f1" else None
+
+    pooled = {name for name, seen in addresses.items()
+              if len(seen) > 1 and all(data_start <= a < data_end for a in seen)
+              and (j := japanese(name)) is not None and main_base <= j < main_end}
+    if not pooled:
+        return placements
+    used = defaultdict(set)
+    for _, f, refs in placements:
+        used[f.obj] |= pooled & refs.keys()
+    copies = {}
+    for obj, names in used.items():
+        if names:
+            tag = re.sub(r"[^0-9A-Za-z_]", "_", obj.stem)
+            copy = directory / "private" / obj.name
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            copy.write_bytes(obj.read_bytes())
+            new = {name: f"{name}__{tag}" for name in sorted(names)}
+            build.run([build.CROSS + "objcopy", *(f"--redefine-sym={a}={b}" for a, b in new.items()), copy])
+            copies[obj] = copy, new
+    result = []
+    for start, f, refs in placements:
+        if f.obj not in copies:
+            result.append((start, f, refs))
+            continue
+        copy, new = copies[f.obj]
+        g = replace(f, obj=copy, relocations=[(o, k, new.get(s, s)) for o, k, s in f.relocations])
+        g.ro_slices = ro_slices_of(f)
+        result.append((start, g, {new.get(n, n): a for n, a in refs.items()}))
+    return result
+
+
+PEER_MODULES = {
+    "submain": ("game", "single", "netwk"),
+    "single": ("game", "netwk"),
+    "demo": ("game", "netwk"),
+    "netwk": ("game",),
+    "netaq": ("game", "single"),
+    "nethttp": ("netdnas", "netwk"),
+    "netdnas": ("nethttp", "insdnas"),
+    "insdnas": ("nethttp", "netdnas"),
+}
 
 
 def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
     """Confirm lone references from content unique on both discs (us_gameplay.fingerprints).
     Addresses that an earlier relink of a resident module (main, submain, single) confirmed
-    in its own text or data also confirm a later module's references there."""
-    from us_gameplay import bss_brackets, data_brackets, fingerprints, pointer_windows, switch_tables
+    also confirm a later module's references there."""
+    from us_gameplay import action_targets, bss_brackets, data_brackets, fingerprints, pointer_windows, switch_tables
 
     if main_confirmed:
         for name, seen in list(uses.items()):
@@ -425,17 +719,21 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
                 (address, _), = seen.items()
                 owner = main_confirmed.get(name)
                 if owner and owner[0] == address and owner[1] != module:
-                    base, text, data = retail[owner[1]]
-                    if base <= address < base + len(text) + len(data):
-                        yield name, address
+                    yield name, address
 
-    names = (module, "main") if module != "main" else ("main",)
+    names = [module]
+    if module != "main":
+        names.append("main")
+    if module in ("single", "demo", "netwk", "netaq") and "submain" in jp and "submain" in retail:
+        names.append("submain")
     if any(n not in jp or n not in retail for n in names):
         return
-    rows = {r["name"]: r for n in names for r in donors.get(n, ())}
-    symbols = build.symbol_lists(f"{game}.{module}")
+
+    elf = bytematch.VERSIONS[game]["elf"]
+    symbols = dict(module_symbols(game, elf, names))
+    main_syms = module_symbols(game, elf, ["main"])
     # Library code borrowed from another overlay refers to symbols under a prefix (build.Library).
-    lib = ROOT / "config" / bytematch.VERSIONS[game]["elf"] / f"{module}.lib.txt"
+    lib = ROOT / "config" / elf / f"{module}.lib.txt"
     if module in build.LIBRARY_SHARING and lib.exists():
         for line in lib.read_text().splitlines():
             fields = line.split()
@@ -443,27 +741,98 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
                 symbols.setdefault(build.Library.PREFIX + fields[1], int(fields[2], 16))
             elif len(fields) == 3 and fields[0].startswith("0x"):
                 symbols.setdefault(build.Library.PREFIX + fields[1], int(fields[0], 16))
+    rows = {r["name"]: r for n in names for r in donors.get(n, ())}
     starts, _ = entry_points(retail[module][0], retail[module][1])
-    yield from fingerprints(game, {n: jp[n] for n in names}, {n: retail[n] for n in names},
-                            uses, symbols, rows, starts)
-    yield from bss_brackets(game, jp["main"], retail["main"], uses, symbols,
+    jp_imgs = {n: jp[n] for n in names}
+    us_imgs = {n: retail[n] for n in names}
+
+    yield from fingerprints(game, jp_imgs, us_imgs, uses, symbols, rows, starts)
+    yield from bss_brackets(game, jp["main"], retail["main"], uses, symbols, span=0x400,
                             confirmed={n: a for n, (a, owner) in (main_confirmed or {}).items() if owner != module})
-    yield from data_brackets(game, {n: jp[n] for n in names}, {n: retail[n] for n in names}, uses, symbols)
+    yield from data_brackets(game, jp_imgs, us_imgs, uses, symbols, span=0x400)
+    yield from shift_clusters(game, jp_imgs, us_imgs, uses, symbols, max_span=0x400)
+    yield from main_pooled_constants(game, module, jp, retail, uses, main_syms)
+
     jbase, jtext, jdata = jp[module]
     ubase, utext, udata = retail[module]
     module_rows = {r["name"]: r for r in donors.get(module, ())}
     yield from switch_tables(game, uses, module_rows, jtext + jdata, jbase, jbase + len(jtext), utext + udata, ubase, symbols)
     for n in names:
-        jbase, jtext, jdata = jp[n]
-        ubase, utext, udata = retail[n]
-        named = symbols if n == module else {**build.symbol_lists(f"{game}.{n}"), **symbols}
-        yield from pointer_windows(game, (jbase, jtext + jdata, jbase + len(jtext)),
-                                   (ubase, utext + udata, ubase + len(utext)), uses, named)
+        jbase_n, jtext_n, jdata_n = jp[n]
+        ubase_n, utext_n, udata_n = retail[n]
+        named = symbols if n == module else {**module_symbols(game, elf, [n]), **symbols}
+        yield from pointer_windows(game, (jbase_n, jtext_n + jdata_n, jbase_n + len(jtext_n)),
+                                   (ubase_n, utext_n + udata_n, ubase_n + len(utext_n)), uses, named)
+
+    anchors = {}
+    for nm, seen in uses.items():
+        if nm in module_rows and len(seen) == 1:
+            (addr, refs), = seen.items()
+            if (addr in refs or len(refs) >= 2) and addr in starts:
+                anchors[module_rows[nm]["address"]] = addr
+    j_starts, _ = entry_points(jbase, jtext)
+    between = action_targets(j_starts, starts, anchors)
+    for nm, seen in uses.items():
+        if nm in module_rows and len(seen) == 1:
+            (target, refs), = seen.items()
+            if len(refs) == 1 and target not in refs and between.get(module_rows[nm]["address"]) == target:
+                yield nm, target
+
+    for peer in PEER_MODULES.get(module, ()):
+        if peer not in jp or peer not in retail:
+            continue
+        peer_rows = {r["name"]: r for r in donors.get(peer, ())}
+        peer_syms = module_symbols(game, elf, [peer])
+        p_starts, _ = entry_points(retail[peer][0], retail[peer][1])
+        yield from fingerprints(game, {peer: jp[peer]}, {peer: retail[peer]}, uses, peer_syms, peer_rows, p_starts)
+
+
+def corroborate_objects(placements, evidence=None, confirmed_out=None):
+    """Corroborate external addresses across placements, supporting 0..N rodata slices per function."""
+    uses = defaultdict(lambda: defaultdict(set))
+    for start, f, symbols in placements:
+        uses[f.name][start].add(start)
+        slices = ro_slices_of(f)
+        own = {sl.sym for sl in slices}
+        for sl in slices:
+            if sl.sym in symbols:
+                for st_val, ro_sym in sl.ro_symbols:
+                    uses[ro_sym][symbols[sl.sym] + st_val].add(start)
+        for name, address in symbols.items():
+            if name not in own or name.startswith(".rodata."):
+                uses[name][address].add(start)
+    if evidence is not None:
+        for _ in range(4):
+            found = [(name, a) for name, a in list(evidence(uses)) if "retail" not in uses[name][a]]
+            if not found:
+                break
+            for name, a in found:
+                uses[name][a].add("retail")
+    confirmed = {name: a for name, seen in uses.items() for a, sources in seen.items()
+                 if len(seen) == 1 and len(sources) >= 2}
+    if confirmed_out is not None:
+        confirmed_out.update(confirmed)
+    for start, f, symbols in placements:
+        slices = ro_slices_of(f)
+        own = {sl.sym for sl in slices}
+        if any(sl.sym not in symbols for sl in slices):
+            continue
+        external = {name: a for name, a in symbols.items() if name not in own}
+        if all(confirmed.get(name) == a for name, a in external.items()):
+            yield start, f, external, tuple((symbols[sl.sym], sl) for sl in slices)
+
+
+def _table_spans(f, tables_item):
+    if tables_item is None:
+        return ()
+    if isinstance(tables_item, int):
+        return ((tables_item, tables_item + len(f.table)),)
+    return tuple((taddr, taddr + len(sl.data)) for taddr, sl in tables_item)
 
 
 def exclude_overlapping_tables(selected):
     """Drop all functions involved in an overlapping read-only data claim."""
-    with_tables = sorted((t, t + len(f.table), f.name) for _, f, _, t in selected if t is not None)
+    with_tables = sorted((s, e, f.name) for _, f, _, t in selected for s, e in _table_spans(f, t))
     conflicts = set()
     for i, (s1, e1, n1) in enumerate(with_tables):
         for s2, e2, n2 in with_tables[i + 1:]:
@@ -475,29 +844,218 @@ def exclude_overlapping_tables(selected):
     return [entry for entry in selected if entry[1].name not in conflicts]
 
 
-def relink(directory, functions, base, text, data=b"", evidence=None, confirmed=None):
-    """Require corroborated relocation targets and an exact GNU ld link for text and live rodata."""
-    from us_gameplay import corroborate, link
+def rewrite_elf_for_selection(src_obj, dst_obj, kept_funcs, sym_renames):
+    """Prepare a staged copy of `src_obj` for per-function linking:
+    1) Weaken STB_GLOBAL symbols outside `kept_funcs` so mixed objects for one source never clash.
+    2) Append undefined STB_GLOBAL symbols for `sym_renames` (`old -> new`) and redirect kept
+       `.rel.text.<fn>` relocations (both FUNC LOCAL and GCC `.text.<old>` STT_SECTION) to them
+       so corroborated unlinked helpers resolve at their retail addresses."""
+    d = bytearray(Path(src_obj).read_bytes())
+    assert d[:4] == b"\x7fELF" and d[4] == 1 and d[5] == 1, "ELF32 LE only"
+    e_shoff, = struct.unpack_from("<I", d, 0x20)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    shdrs = [list(struct.unpack_from("<10I", d, e_shoff + i * e_shentsize)) for i in range(e_shnum)]
+    sh_so = shdrs[e_shstrndx][4]
+    sec_names = [d[sh_so + s[0]:d.index(b"\0", sh_so + s[0])].decode() for s in shdrs]
 
+    sym_idx = next(i for i, s in enumerate(shdrs) if s[1] == SHT_SYMTAB)
+    sym_sh = shdrs[sym_idx]
+    str_idx = sym_sh[6]
+    str_sh = shdrs[str_idx]
+    symtab = bytearray(d[sym_sh[4]:sym_sh[4] + sym_sh[5]])
+    strtab = bytearray(d[str_sh[4]:str_sh[4] + str_sh[5]])
+
+    def sym_name(st_name):
+        return bytes(strtab[st_name:strtab.index(b"\0", st_name)]).decode() if st_name else ""
+
+    kept_ro_secs = {
+        nm for nm in sec_names
+        if any(nm == f".rodata.{fn}" or nm.startswith(f".rodata.{fn}.") for fn in kept_funcs)
+    }
+    nsyms = len(symtab) // 16
+    for k in range(1, nsyms):
+        st_name, _, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", symtab, k * 16)
+        if 0 < st_shndx < e_shnum and (st_info >> 4) == 1:
+            nm = sym_name(st_name)
+            sec_nm = sec_names[st_shndx]
+            if not (nm in kept_funcs or sec_nm in kept_ro_secs):
+                symtab[k * 16 + 12] = (2 << 4) | (st_info & 0xf)
+
+    if sym_renames:
+        new_idx_for_old = {}
+        for old_nm, new_nm in sorted(sym_renames.items()):
+            name_off = len(strtab)
+            strtab.extend(new_nm.encode() + b"\0")
+            new_idx_for_old[old_nm] = len(symtab) // 16
+            symtab.extend(struct.pack("<IIIBBH", name_off, 0, 0, (1 << 4) | STT_FUNC, 0, 0))
+        sec_to_old = {
+            i: nm[6:] for i, nm in enumerate(sec_names)
+            if nm.startswith(".text.") and nm[6:] in new_idx_for_old
+        }
+        sym_remap = {}
+        for k in range(1, nsyms):
+            st_name, _, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", symtab, k * 16)
+            nm = sym_name(st_name)
+            if nm in new_idx_for_old:
+                sym_remap[k] = new_idx_for_old[nm]
+            elif (st_info & 0xf) == STT_SECTION and st_shndx in sec_to_old:
+                sym_remap[k] = new_idx_for_old[sec_to_old[st_shndx]]
+        kept_rel_secs = {".rel.text." + fn for fn in kept_funcs}
+        for i, s in enumerate(shdrs):
+            if s[1] == SHT_REL and s[6] == sym_idx and sec_names[i] in kept_rel_secs:
+                for k in range(s[5] // 8):
+                    off = s[4] + k * 8
+                    r_off, r_info = struct.unpack_from("<II", d, off)
+                    r_sym = r_info >> 8
+                    if r_sym in sym_remap:
+                        struct.pack_into("<II", d, off, r_off, (sym_remap[r_sym] << 8) | (r_info & 0xff))
+
+    def append_blob(blob):
+        if len(d) % 4:
+            d.extend(b"\0" * (4 - len(d) % 4))
+        off = len(d)
+        d.extend(blob)
+        return off
+
+    sym_sh[4] = append_blob(symtab)
+    sym_sh[5] = len(symtab)
+    str_sh[4] = append_blob(strtab)
+    str_sh[5] = len(strtab)
+    for i, s in enumerate(shdrs):
+        struct.pack_into("<10I", d, e_shoff + i * e_shentsize, *s)
+    Path(dst_obj).parent.mkdir(parents=True, exist_ok=True)
+    Path(dst_obj).write_bytes(d)
+
+
+def stage_objects(selected, directory):
+    """Rewrite objects that reference corroborated unlinked local helpers or mix variants within a source."""
+    included = {f.name for _, f, _, _ in selected}
+    objs_by_src = defaultdict(set)
+    src_of_obj = {}
+    kept_in_obj = defaultdict(set)
+    missing_locals = defaultdict(set)
+    for _, f, refs, _ in selected:
+        objs_by_src[f.source].add(f.obj)
+        src_of_obj[f.obj] = f.source
+        kept_in_obj[f.obj].add(f.name)
+        miss = (f.local & refs.keys()) - included
+        if miss:
+            missing_locals[f.obj] |= miss
+
+    need_stage = {
+        obj for obj in kept_in_obj
+        if obj in missing_locals or len(objs_by_src[src_of_obj[obj]]) > 1
+    }
+    if not need_stage:
+        return selected
+
+    copies = {}
+    for idx, obj in enumerate(sorted(need_stage, key=str)):
+        tag = f"{idx}_{re.sub(r'[^0-9A-Za-z_]', '_', obj.stem)}"
+        renames = {s: f"__local_{tag}_{s}" for s in sorted(missing_locals.get(obj, ()))}
+        dst = directory / "staged" / f"{idx}_{obj.name}"
+        rewrite_elf_for_selection(obj, dst, kept_in_obj[obj], renames)
+        copies[obj] = (dst, renames)
+
+    out = []
+    for start, f, refs, tlist in selected:
+        if f.obj not in copies:
+            out.append((start, f, refs, tlist))
+            continue
+        dst, renames = copies[f.obj]
+        g = replace(f, obj=dst,
+                    relocations=[(o, k, renames.get(s, s)) for o, k, s in f.relocations],
+                    local=f.local - set(renames))
+        g.ro_slices = ro_slices_of(f)
+        out.append((start, g, {renames.get(k, k): v for k, v in refs.items()}, tlist))
+    return out
+
+
+def link_object_module(directory, image, load, size, selected):
+    """Link only the selected code and rodata sections. Prove every section in the GNU ld map."""
+    retail = directory / "retail.bin"
+    retail.write_bytes(image)
+    sections = []
+    externs = {}
+    for start, f, symbols, tlist in selected:
+        sections.append((start, f.obj, ".text." + f.name, len(f.code)))
+        externs.update(symbols)
+        for taddr, sl in tlist:
+            if not load + size <= taddr <= load + len(image) - len(sl.data):
+                raise ValueError(f"{f.name}: table outside initialized data")
+            sections.append((taddr, f.obj, sl.section, len(sl.data)))
+    for start, f, _, tlist in selected:
+        if f.name not in f.local and externs.pop(f.name, start) != start:
+            raise ValueError(f"{f.name}: inconsistent target")
+        for taddr, sl in tlist:
+            if externs.pop(sl.section, taddr) != taddr:
+                raise ValueError(f"{f.name}: inconsistent shared rodata target")
+            for st_val, ro_sym in sl.ro_symbols:
+                if externs.pop(ro_sym, taddr + st_val) != taddr + st_val:
+                    raise ValueError(f"{f.name}: inconsistent rodata symbol {ro_sym}")
+    if any(name.startswith(".") for name in externs):
+        raise ValueError("unplaced section symbol in regional link")
+
+    fallback = directory / "fallback.o"
+    asm = []
+    ld = ["SECTIONS {", f"  .game {load:#x} : SUBALIGN(1) {{"]
+    cursor = load
+    for address, obj, sec, n in sorted(sections) + [(load + len(image), None, None, 0)]:
+        if cursor > address:
+            raise ValueError(f"overlap at {address:#x}")
+        if cursor < address:
+            name = f".gap_{cursor:x}"
+            asm.extend([f'.section {name}, "a"',
+                        f'.incbin "{retail.relative_to(ROOT)}", {cursor - load}, {address - cursor}'])
+            ld.append(f"    {fallback.relative_to(ROOT)}({name})")
+        if obj:
+            ld.append(f"    {obj.relative_to(ROOT)}({sec})")
+        cursor = address + n
+    ld.extend(["  }", "  /DISCARD/ : { *(*) }", "}"])
+    ld.extend(f"{name} = {addr:#x};" for name, addr in sorted(externs.items()))
+    script = directory / "link.ld"
+    gaps = directory / "fallback.s"
+    linked = directory / "linked.elf"
+    output = directory / "linked.text"
+    link_map = directory / "link.map"
+    gaps.write_text("\n".join(asm) + "\n")
+    script.write_text("\n".join(ld) + "\n")
+    build.run([build.CROSS + "as", *build.AS_FLAGS, "-o", fallback, gaps])
+    build.run([build.CROSS + "ld", "-EL", "-T", script, "-Map", link_map, "-o", linked])
+    build.run([build.CROSS + "objcopy", "-O", "binary", "-j", ".game", linked, output])
+    result = output.read_bytes()
+    if result != image:
+        diff = next((i for i, pair in enumerate(zip(result, image)) if pair[0] != pair[1]), len(result))
+        raise ValueError(f"{directory.name}: linked image differs at {load + diff:#x}")
+    entries = re.findall(r"^ (\.(?:text|rodata)\.\S+)\s+(0x\w+)\s+(0x\w+) (\S+)$", link_map.read_text(), re.M)
+    actual = {(int(a, 16), ROOT / obj, sec, int(n, 16)) for sec, a, n, obj in entries}
+    for sec in sections:
+        if sec not in actual:
+            raise ValueError(f"missing linked section: {sec}")
+
+
+def relink(directory, functions, base, text, data=b"", evidence=None, confirmed=None, *, game=None, elf=None):
+    """Require corroborated relocation targets and an exact GNU ld link for text and live rodata."""
     placed = list(placements(functions, base, text, data))
-    selected = exclude_overlapping_tables(list(corroborate(placed, evidence, confirmed)))
+    if game and elf and directory.name != "main":
+        placed = private_module_constants(placed, game, elf, base + len(text), base + len(text) + len(data), directory)
+    selected = exclude_overlapping_tables(list(corroborate_objects(placed, evidence, confirmed)))
     while selected:
-        included = {f.name for _, f, _, _ in selected}
-        ro_included = {".rodata." + f.name for _, f, _, t in selected if t is not None}
-        closed = [(a, f, refs, table) for a, f, refs, table in selected
-                  if f.local & refs.keys() <= included
-                  and {r for r in refs if r.startswith(".")} <= ro_included]
+        ro_included = {sl.section for _, _, _, tlist in selected for _, sl in tlist}
+        closed = [(a, f, refs, tlist) for a, f, refs, tlist in selected
+                  if {r for r in refs if r.startswith(".")} <= ro_included]
         if len(closed) == len(selected):
             break
         selected = closed
     if not selected:
         return
     directory.mkdir(parents=True, exist_ok=True)
-    link(directory, text + data, base, len(text), selected, header=0)
-    (directory / "GAME.BIN").replace(directory / "linked.text")
-    matches = [dict(name=f.name, source=f.source, address=a, size=len(f.code)) for a, f, _, _ in selected]
-    tables = sorted([dict(name=f.name, address=t, size=len(f.table))
-                     for _, f, _, t in selected if t is not None], key=lambda e: e["address"])
+    selected = stage_objects(selected, directory)
+    link_object_module(directory, text + data, base, len(text), selected)
+    matches = sorted([dict(name=f.name, source=f.source, address=a, size=len(f.code)) for a, f, _, _ in selected],
+                     key=lambda e: e["address"])
+    tables = sorted([dict(name=f.name, address=taddr, size=len(sl.data))
+                     for _, f, _, tlist in selected for taddr, sl in tlist], key=lambda e: e["address"])
     result = dict(address=base, text_sha256=digest(text), matches=matches)
     if data or tables:
         result["data_sha256"] = digest(data)
@@ -514,9 +1072,12 @@ def main(versions):
     inputs = bytematch.input_digest()
     if inputs != manifest["inputs"]:
         raise ValueError("stale JP progress metadata")
+    need_f2_pal = "SLES_515.89" in versions
+    compiled_by_game = {}
+    regional_by_game = {}
     for game, donor in bytematch.VERSIONS.items():
         targets = [v for v in REGIONS if v in versions and VERSIONS[v]["game"] == game]
-        if not targets:
+        if not targets and not (game == "f2" and need_f2_pal):
             continue
         elf = donor["elf"]
         path = progress / (elf + ".csv")
@@ -526,11 +1087,20 @@ def main(versions):
         jp = loaded_sections(elf)
         functions = {name: list(compiled_functions(elf, name, rows, *jp[name]))
                      for name, rows in donors.items() if name != "game"}
-        regional = {}
-        for region in sorted({VERSIONS[v]["region"] for v in targets}):
-            regional[region] = {name: [f for _, obj, members in regional_functions(game, elf, name, rows, region)
-                                       for _, f in object_functions(obj, members, elf, None, jp[name][2])]
-                                for name, rows in donors.items() if name != "game"}
+        compiled_by_game[game] = (elf, donors, jp, functions)
+        regions = sorted({VERSIONS[v]["region"] for v in targets} | ({"PAL"} if game == "f2" and need_f2_pal else set()))
+        for region in regions:
+            regional_by_game[game, region] = {
+                name: [f for _, obj, members in regional_functions(game, elf, name, rows, region)
+                       for _, f in object_functions(obj, members, elf, None, jp[name][2])]
+                for name, rows in donors.items() if name != "game"
+            }
+
+    for game in bytematch.VERSIONS:
+        targets = [v for v in REGIONS if v in versions and VERSIONS[v]["game"] == game]
+        if not targets:
+            continue
+        elf, donors, jp, functions = compiled_by_game[game]
         for version in targets:
             spec = VERSIONS[version]
             retail = loaded_sections(version)
@@ -538,18 +1108,31 @@ def main(versions):
             (directory / "objects.json").unlink(missing_ok=True)
             (directory / "confirmed.json").unlink(missing_ok=True)
             modules = {}
-            # Relink the resident modules first. The addresses each confirms in its own text and
-            # data support the later modules' references there.
+            # Relink the resident modules first. The addresses each confirms in its own text,
+            # data and BSS support the later modules' references there.
             main_confirmed = {}
             for name, (base, text, data) in sorted(retail.items(), key=lambda item: RESIDENT.index(item[0])
                                                    if item[0] in RESIDENT else len(RESIDENT)):
                 if name not in functions:
                     continue
+                fallback = []
+                if version == "SLES_515.89" and "f2" in compiled_by_game and name in compiled_by_game["f2"][3]:
+                    f1_elig = {(r["source"], r["name"]) for r in donors[name] if eligible(r)}
+                    f1_jp_addr = {r["name"]: r["address"] for r in donors[name]}
+                    for f2_src in (compiled_by_game["f2"][3][name], regional_by_game["f2", "PAL"][name]):
+                        adapted = []
+                        for g in f2_src:
+                            if (g.source, g.name) in f1_elig:
+                                h = replace(g, game=elf, jp_address=f1_jp_addr[g.name])
+                                h.ro_slices = ro_slices_of(g)
+                                adapted.append(h)
+                        fallback.append(adapted)
                 evidence = partial(disc_evidence, game, name, jp, retail, donors, main_confirmed=main_confirmed)
-                candidates = choose_layouts(functions[name], regional[spec["region"]][name], base, text, data)
+                candidates = choose_layouts(functions[name], regional_by_game[game, spec["region"]][name],
+                                            base, text, data, fallback)
                 found = {}
                 group = relink(directory / name, candidates, base, text, data, evidence,
-                               found if name in RESIDENT else None)
+                               found if name in RESIDENT else None, game=game, elf=elf)
                 for symbol, address in found.items():
                     main_confirmed.setdefault(symbol, (address, name))
                 if group and name in RESIDENT:

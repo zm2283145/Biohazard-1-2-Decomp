@@ -3,6 +3,7 @@
 /* DEMO.BIN, File 2 only: the list screen after the Collection menu (gCollectionWork's models, gShopWork's
    counters). */
 #include "common.h"
+#include "menu_ver.h"
 #include "options.h"
 #include "collection.h"
 #include "vu0.h"
@@ -1056,11 +1057,11 @@ void Shop_ConfirmPurchase(ShopWork *w, u16 pad) {
     }
 }
 
-/* One step of the points counting down to unk34; button 0x20 jumps there.
+/* One step of the points counting down to unk34; PAD_OK jumps there.
    File 2 only. */
 void Shop_CountPointsDown(ShopWork *w, u16 pressed) {
     w->points -= w->speed;
-    if (w->points <= w->unk34 || (pressed & 0x20)) {
+    if (w->points <= w->unk34 || (pressed & PAD_OK)) {
         w->sub = 6;
         w->timer = 10;
         D_00311D34[0] = w->unk34;

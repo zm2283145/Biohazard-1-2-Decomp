@@ -1,6 +1,7 @@
 /* BOTH GAMES | engine > memory cards > save_screens_saving.c */
 /* The saving screens: save, save after asking, and the automatic save. */
 #include "common.h"
+#include "menu_ver.h"
 #include "options.h"
 #include "cri.h"
 #include "sce.h"
@@ -509,7 +510,7 @@ s32 save_screen_confirmed_save(SaveScreenWork *w) {
                 w->yesNo = 0;
                 break;
             }
-            if (w->pressed & 0x20) {
+            if (w->pressed & PAD_OK) {
                 request_card_confirm_sound();
                 w->yesNo = 0;
                 if (w->cursor == 0) {

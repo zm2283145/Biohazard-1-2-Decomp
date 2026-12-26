@@ -102,7 +102,7 @@ address,size,name,source
 0x576a60,488,Job_ReturnPlayerFromZone,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x576c50,704,,
 0x576f10,124,initialize_scene_texture_color_and_render_program_workers_candidate,src/game/not_sorted_yet/not_sorted_yet.c
-0x576f90,304,,
+0x576f90,296,initialize_scene_texture_frame_workers,src/game/not_sorted_yet/not_sorted_yet.c
 0x5770c0,208,,
 0x577190,1152,tick_scene_render_program_channels_atlas,src/game/not_sorted_yet/not_sorted_yet.c
 0x577610,352,,
@@ -1429,7 +1429,7 @@ address,size,name,source
 0x5ecb50,92,Players_RunTransition,src/game/game_flow/game_setup/transition_players.c
 0x5ecbb0,184,Players_FinishFaces,src/game/game_flow/game_setup/transition_players.c
 0x5ecc70,752,Msg_BeginNext,src/game/game_flow/messages/message_play.c
-0x5ecf60,624,,
+0x5ecf60,612,Msg_LoadResources,src/game/game_flow/messages/message_load.c
 0x5ed1d0,312,Msg_ReleaseForNext,src/game/game_flow/messages/message_data.c
 0x5ed310,1072,,
 0x5ed740,392,MsgPlay_End,src/game/game_flow/game_setup/event_message_scene_end.c
@@ -1462,7 +1462,7 @@ address,size,name,source
 0x5f0120,216,Msg_Queue,src/game/game_flow/game_setup/event_messages.c
 0x5f0200,332,Msg_GetSpeaker,src/game/game_flow/game_setup/event_messages.c
 0x5f0350,648,Msg_ShowNext,src/game/game_flow/game_setup/event_messages.c
-0x5f05e0,1344,,
+0x5f05e0,1344,func_005BF950,src/game/game_flow/game_setup/event_messages.c
 0x5f0b20,168,MsgSet_LoadMoves,src/game/game_flow/game_setup/event_message_scene_end.c
 0x5f0bd0,96,Msg_ReleasePlayerModels,src/game/game_flow/messages/message_load.c
 0x5f0c30,132,Msg_SetCharacterLists,src/game/game_flow/messages/message_characters.c
@@ -3618,7 +3618,7 @@ address,size,name,source
 0x6b2620,212,create_orange_light_task,src/game/rooms/lights/lights.c
 0x6b2700,168,construct_actor_surface_tagged_orange,src/game/rooms/lights/lights_f1.c
 0x6b27b0,196,construct_dual_pool_blue_tinted_transient_light_from_surface_query_candidate,src/game/rooms/lights/lights_f1.c
-0x6b2880,512,,
+0x6b2880,500,choose_actor_auxiliary_geometry,src/game/rooms/lights/lights.c
 0x6b2a80,240,,
 0x6b2b70,124,func_00680880,src/game/rooms/lights/lights_2.c
 0x6b2bf0,112,,

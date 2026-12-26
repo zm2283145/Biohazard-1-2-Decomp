@@ -103,7 +103,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `save_screen_loading` | Screen 3: loading: reads the save, asks, loads it and takes it in |
 | `save_screen_load_and_rewrite` | File 1's screen 7: checks the card and loads the save |
 | `save_screen_load_from_select` | File 1's screen 6: loads the save from the select screen |
-| `decide_button_pressed` | 1 when the decide button (0x20) is pressed: the menu buttons in mode 3, otherwise the work's own |
+| `decide_button_pressed` | 1 when the decide button (PAD_OK) is pressed: the menu buttons in mode 3, otherwise the work's own |
 | `func_001C4810` | File 2's screen 2, saving (case 2 of SaveScreen_RunF2; File 1's is SaveScreen_Saving): checks the card, asks, formats as needed, writes and signs the save ... |
 | `save_screen_load_flags` | Loads the flag block from the card and takes its flag sets over |
 | `save_screen_rewrite` | Loads the save block from the card, asks, and writes it back |

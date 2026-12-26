@@ -541,7 +541,7 @@ address,size,name,source
 0x5da300,260,func_005445D0,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5da410,704,,
 0x5da6d0,124,initialize_scene_texture_color_and_render_program_workers_candidate,src/game/not_sorted_yet/not_sorted_yet.c
-0x5da750,304,,
+0x5da750,296,initialize_scene_texture_frame_workers,src/game/not_sorted_yet/not_sorted_yet.c
 0x5da880,208,,
 0x5da950,1152,tick_scene_render_program_channels_atlas,src/game/not_sorted_yet/not_sorted_yet.c
 0x5dadd0,352,,
@@ -1640,7 +1640,7 @@ address,size,name,source
 0x640ab0,28,CharRequest_ClearQueue,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x640ad0,96,register_hit_entry,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x640b30,124,func_005A9D20,src/game/not_sorted_yet/not_sorted_yet_f2.c
-0x640bb0,1792,,
+0x640bb0,1788,service_linked_contact_packets_dispatch,src/game/combat/attacks_in_progress_port_f2.c
 0x6412b0,1552,,
 0x6418c0,1312,,
 0x641de0,1488,,
@@ -3233,7 +3233,7 @@ address,size,name,source
 0x6d9210,60,Char_SetStopStatus,src/game/player/player.c
 0x6d9250,212,Player_StepHeldStill,src/game/player/player.c
 0x6d9330,480,,
-0x6d9510,1024,,
+0x6d9510,1020,Player_BecomeZombie,src/game/player/player_become_zombie_port_f2.c
 0x6d9910,264,publish_terminal_state,src/game/player/player_30_f2.c
 0x6d9a20,44,func_0063DF50,src/game/player/player_26_f2.c
 0x6d9a50,236,func_0063DF80,src/game/player/player_28_f2.c
@@ -4819,7 +4819,7 @@ address,size,name,source
 0x759510,196,Menu_GetOpenPageNumber,src/menus/inventory_map_and_files/message_files_f2.c
 0x7595e0,320,,
 0x759720,256,refresh_player_ui_status_bytes,src/menus/inventory_map_and_files/files_and_map_11.c
-0x759820,368,,
+0x759820,360,rebuild_menu_player_list,src/menus/inventory_map_and_files/files_and_map_11.c
 0x759990,80,,
 0x7599e0,1248,,
 0x759ec0,784,,

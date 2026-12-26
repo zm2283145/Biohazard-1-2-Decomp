@@ -1,5 +1,5 @@
 {
-  "inputs": "bebb964762f8e41d93947c3e1c5564525798c6f930157faaf3d3a3fffc2a8d1e",
+  "inputs": "00f93d677b4e3f9ab20262057fab26da9d2a2cf845c6ba100af3eaa24d73e3b2",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "b5c8340c80bf23978766a0b0c3ffb20df593058d3bff76207927b0e007f8df90",
-    "objects": "ce024deb13bdfa4721a0894f259f406ca6015937747fef6d5c556866bfc0632c",
-    "functions": "6637b2bb9f1278442757049632573495a215d93889b48267fb2fc2c7beca922e",
-    "report": "aac7b0046f33b881dfad6bb09b8e80f98efa1544184cd535f5e26450b4fb7084",
+    "audit": "f2db89b0d45417090bf0b0f79a810084abe1a70686b52df63b375b9d93ff46c6",
+    "objects": "8ecfc921a1d0babd7dbf2a59dd9bec9e92504fd9c1eaa8fdaaea41480e905824",
+    "functions": "bcfe778a213cb63b2fd3e8d450e873dba5dc39012981a5da97057908794f934f",
+    "report": "c43e8c5a3e012aa11897e4c9e424b7e2047051eafb77fc0fb024cf42d35fa1c5",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -801,10 +801,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "10283328ac66edeb366d411db7d2445908fab76c4af71f796140a711f562f34d",
-    "objects": "e1df32c78cc14ff28d6e2bba77c072743c25abb6ef7a9107968baf2af2b19d0e",
-    "functions": "a6c7c0a6fa4aae52025c50f02cbac2e82c7eb74d684196099150a177ee42d377",
-    "report": "4f8382aa08c13d7d262320fecc135c2dbf9d166342019c14b6b6f84bf499021a",
+    "audit": "9fe1137a310425a8e20b9e479e253b9b0915a7a129d2f109bbe7db8367f7e63e",
+    "objects": "f5a21bb116d39cabec2e7e4a5e4cb35d901d417851e6aca4d16ca5aa67801e17",
+    "functions": "0cb7cb94456924008968f7157162146f45493533a58abff194f3c1f2680318d1",
+    "report": "d2d7862d2f98bb55da287ec8a51f1e4378fca20ce0fdf0fe691c280de8c3f16e",
     "tables": [
       {
         "name": "Job_AskThenTryToOpen",

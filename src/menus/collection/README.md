@@ -335,7 +335,7 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Shop_BrowseStep` | The browsing state: the left stick's directions move the pick (4, 8 by one, 1, 2 by a row of eight), 0x800 and 0x400 the list, 0x20 opens the picked entry, ... |
 | `Shop_BuyStep` | The buying screen: opens its window, asks, counts the points down, closes |
 | `Shop_ConfirmPurchase` | The yes/no prompt: buys when the points cover the cost (the count down's speed from it), else says no |
-| `Shop_CountPointsDown` | One step of the points counting down to unk34; button 0x20 jumps there |
+| `Shop_CountPointsDown` | One step of the points counting down to unk34; PAD_OK jumps there |
 | `Shop_AnimateWindow` | The window's opening (closing 0) or closing animation; 1 when done |
 | `Shop_DrawPrompts` |  |
 | `Shop_DrawScrollBar` | A scroll bar: a knob of rows - steps blocks (at least one) at x, placed pos of the way down h from y |

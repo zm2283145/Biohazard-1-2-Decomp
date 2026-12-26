@@ -8,6 +8,7 @@
    loading) are built for both games. The other screens are File 1's, except save_screen_checked_save, File 2's
    screen 5. */
 #include "common.h"
+#include "menu_ver.h"
 #include "options.h"
 #include "cri.h"
 #include "sce.h"
@@ -823,7 +824,7 @@ s32 save_screen_load_take_over(SaveScreenWork *w) {
         w->lastPoll = ps2_v_counter;
         break;
     case 0xA:
-        if (w->pressed & 0x20) {
+        if (w->pressed & PAD_OK) {
             request_card_confirm_sound();
             w->yesNo = 0;
             if (w->cursor == 1) {
@@ -1165,7 +1166,7 @@ s32 save_screen_check_memory_card(SaveScreenWork *w) {
         w->lastPoll = ps2_v_counter;
         break;
     case 3:
-        if (w->pressed & 0x20) {
+        if (w->pressed & PAD_OK) {
             request_card_confirm_sound();
             w->yesNo = 0;
             if (w->cursor == 1) {
@@ -1339,7 +1340,7 @@ s32 save_screen_loading(SaveScreenWork *w) {
                 w->yesNo = 0;
                 break;
             }
-            if (w->pressed & 0x20) {
+            if (w->pressed & PAD_OK) {
                 request_card_confirm_sound();
                 w->yesNo = 0;
                 if (w->cursor == 0) {
@@ -1703,17 +1704,17 @@ s32 save_screen_load_from_select(SaveScreenWork *w) {
     return 1;
 }
 
-/* 1 when the decide button (0x20) is pressed: the menu buttons in mode 3, otherwise the work's own.
+/* 1 when the decide button (PAD_OK) is pressed: the menu buttons in mode 3, otherwise the work's own.
    Both games. */
 s32 decide_button_pressed(SaveScreenWork *w) {
     switch (w->mode) {
     case 3:
-        if (D_48C020[0] & 0x20) {
+        if (D_48C020[0] & PAD_OK) {
             return 1;
         }
         break;
     default:
-        if (w->pressed & 0x20) {
+        if (w->pressed & PAD_OK) {
             return 1;
         }
         break;
@@ -2421,7 +2422,7 @@ s32 save_screen_ask_quit_unsaved(SaveScreenWork *w) {
         w->wait = 5;
         w->step++;
     case 1:
-        if (w->pressed & 0x20) {
+        if (w->pressed & PAD_OK) {
             request_card_confirm_sound();
             w->yesNo = 0;
             if (w->cursor == 1) {
@@ -2456,7 +2457,7 @@ s32 save_screen_ask_quit_unloaded(SaveScreenWork *w) {
         w->wait = 5;
         w->step++;
     case 1:
-        if (w->pressed & 0x20) {
+        if (w->pressed & PAD_OK) {
             request_card_confirm_sound();
             w->yesNo = 0;
             if (w->cursor == 1) {
