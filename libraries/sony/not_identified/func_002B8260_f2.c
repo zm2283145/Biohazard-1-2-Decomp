@@ -18,7 +18,8 @@ extern unsigned int strlen(const char *);
 extern int func_002BB2D0(int, void *, int, int);
 extern unsigned int _sceMcFatGetNextClust(int, unsigned int, int *);
 
-#ifdef NON_MATCHING /* 5 differ: the original keeps the entry count in s5 and the position pointer in s6 (here the other way round); the decl order of all 7 locals was tried */
+/* Looks for a name among the n entries of a directory that starts at cluster cl; *out gets the entry, *pos its place.
+   File 2 only. */
 // src: SYPHON src/lib/func_002B8260.c _SearchEntry
 int _SearchEntry(int idx, MC2Dirent *out, int *pos, char *name, unsigned int cl, int n) {
     MC2Dirent buf[2];
@@ -27,8 +28,6 @@ int _SearchEntry(int idx, MC2Dirent *out, int *pos, char *name, unsigned int cl,
     int k = 0;
     MC2Dirent *e;
     int i;
-    /* do/while(0) keeps loop.c from moving the return blocks out of the loop */
-    do {
     for (;;) {
         if (!func_002BB2D0(idx, buf, cl, 1)) {
             return 0x8101006F;
@@ -77,9 +76,10 @@ int _SearchEntry(int idx, MC2Dirent *out, int *pos, char *name, unsigned int cl,
         }
         cl &= 0x7FFFFFFF;
     }
-    return 0x81019002;
+    /* match: do/while(0) on the break exit alone keeps s5 and s6 in the original order */
+    do {
+        return 0x81019002;
     } while (0);
 nf:
     return 0x81010002;
 }
-#endif

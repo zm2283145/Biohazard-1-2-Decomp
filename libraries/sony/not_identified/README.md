@@ -78,7 +78,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [func_002B7308_f2.c](func_002B7308_f2.c) | File 2 only | `_reset_problem_patch` |
 | [func_002B8188_f1.c](func_002B8188_f1.c) | File 1 only | `func_00183D48` |
 | [func_002B8260_f1.c](func_002B8260_f1.c) | File 1 only | `_SearchEntry` |
-| [func_002B8260_f2.c](func_002B8260_f2.c) | File 2 only |  |
+| [func_002B8260_f2.c](func_002B8260_f2.c) | File 2 only | `_SearchEntry` |
 | [func_002B8928_f1.c](func_002B8928_f1.c) | File 1 only | `_SetEntryByPos` |
 | [func_002B8928_f2.c](func_002B8928_f2.c) | File 2 only | `_SetEntryByPos` |
 | [func_002BA6C8_f1.c](func_002BA6C8_f1.c) | File 1 only | `func_00186288` |

@@ -8,8 +8,8 @@ partly decompiled; its code is reproduced as it is, with nothing bypassed or cha
 <!-- progress -->
 | Game | Functions | Hand-written | Matching | Left |
 |---|---|---|---|---|
-| File 1 | 14,638 | 164 | 14,471 (100.0%) | 3 |
-| File 2 | 15,622 | 167 | 15,452 (100.0%) | 3 |
+| File 1 | 14,638 | 164 | 14,472 (100.0%) | 2 |
+| File 2 | 15,622 | 167 | 15,454 (100.0%) | 1 |
 
 Hand-written functions were never C (Sony's kernel call stubs, kernel-register routines, the start code).
 They're counted apart: percentages are of the other functions, so 100% can be reached.
@@ -18,7 +18,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 
 | Part | Contents | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|---|
-| main | engine, sound, video, system libraries | 5,195 / 5,196 (100.0%) | 1 | 5,287 / 5,289 (100.0%) | 2 | 164 / 167 |
+| main | engine, sound, video, system libraries | 5,196 / 5,196 (100.0%) | 0 | 5,289 / 5,289 (100.0%) | 0 | 164 / 167 |
 | game | gameplay: enemies, items, scenarios | 4,557 / 4,559 (100.0%) | 2 | 5,260 / 5,261 (100.0%) | 1 | 0 / 0 |
 | netwk | online lobby and networking | 2,385 / 2,385 (100.0%) | 0 | 2,395 / 2,395 (100.0%) | 0 | 0 / 0 |
 | nethttp | HTTPS library | 1,551 / 1,551 (100.0%) | 0 | 1,551 / 1,551 (100.0%) | 0 | 0 / 0 |
@@ -36,7 +36,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 | Capcom game code | 9,315 / 9,317 (100.0%) | 2 | 10,207 / 10,208 (100.0%) | 1 | 2 / 4 |
 | CRI ADX and Sofdec | 2,890 / 2,890 (100.0%) | 0 | 2,892 / 2,892 (100.0%) | 0 | 2 / 2 |
 | HTTPS library | 1,551 / 1,551 (100.0%) | 0 | 1,551 / 1,551 (100.0%) | 0 | 0 / 0 |
-| Sony runtime libraries | 652 / 653 (99.8%) | 1 | 650 / 652 (99.7%) | 2 | 162 / 165 |
+| Sony runtime libraries | 653 / 653 (100.0%) | 0 | 652 / 652 (100.0%) | 0 | 162 / 165 |
 | Sony DNAS | 28 / 28 (100.0%) | 0 | 40 / 40 (100.0%) | 0 | 0 / 0 |
 | Other | 35 / 35 (100.0%) | 0 | 112 / 112 (100.0%) | 0 | 0 / 0 |
 <!-- /progress -->
@@ -46,11 +46,11 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 <!-- region progress -->
 | Disc | Functions (estimate) | Matching | Left (estimate) | Gameplay matching | Gameplay left (estimate) |
 |---|---|---|---|---|---|
-| US File 1 v1.01 | 14,659 | 12,743 (86.9%) | 1,916 | 4,209 (92.3%) | 350 |
-| US File 1 v2.00 | 14,669 | 12,606 (85.9%) | 2,063 | 4,203 (92.2%) | 356 |
-| US File 2 | 15,710 | 12,629 (80.4%) | 3,081 | 4,451 (84.5%) | 814 |
-| PAL File 1 | 9,926 | 8,685 (87.5%) | 1,241 | 3,912 (86.3%) | 620 |
-| PAL File 2 | 15,339 | 11,455 (74.7%) | 3,884 | 4,136 (78.5%) | 1,133 |
+| US File 1 v1.01 | 14,659 | 12,744 (86.9%) | 1,915 | 4,209 (92.3%) | 350 |
+| US File 1 v2.00 | 14,669 | 12,607 (85.9%) | 2,062 | 4,203 (92.2%) | 356 |
+| US File 2 | 15,710 | 12,631 (80.4%) | 3,079 | 4,451 (84.5%) | 814 |
+| PAL File 1 | 9,926 | 8,686 (87.5%) | 1,240 | 3,912 (86.3%) | 620 |
+| PAL File 2 | 15,339 | 11,456 (74.7%) | 3,883 | 4,136 (78.5%) | 1,133 |
 <!-- /region progress -->
 
 These discs have no function list, so the totals are estimates. `tools/region_functions.py` finds where each function

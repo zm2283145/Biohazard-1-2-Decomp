@@ -151,7 +151,7 @@ main,_malloc_r,0x1071e0,1832,shared,libraries/open_source/newlib/mallocr.c,False
 main,_mbtowc_r,0x107908,52,shared,libraries/open_source/newlib/libc_125660.c,False,False,True
 main,Libc_Memchr,0x107940,224,shared,libraries/open_source/newlib/newlib_2.c,False,False,True
 main,memcmp,0x107a20,148,handwritten,,False,False,True
-main,memcpy,0x107ab8,176,draft,libraries/open_source/newlib/libc_125660.c,False,True,True
+main,memcpy,0x107ab8,176,shared,libraries/open_source/newlib/memcpy.c,False,False,True
 main,memmove,0x107b68,260,shared,libraries/open_source/newlib/newlib_2.c,False,False,True
 main,memset,0x107c70,192,handwritten,,False,False,True
 main,__malloc_lock,0x107d30,124,shared,libraries/open_source/newlib/libc_1261B0.c,False,False,True
@@ -3642,7 +3642,7 @@ main,func_00183570,0x183570,2348,version,libraries/sony/libmc2/libmc2_own_f2.c,F
 main,func_00183EA0,0x183ea0,256,version,libraries/sony/libmc2/func_002B8070_f2.c,False,False,True
 main,func_00183FA0,0x183fa0,164,version,libraries/sony/libmc2/libmc2_own_f2.c,False,False,True
 main,func_00184048,0x184048,96,version,libraries/sony/libmc2/libmc2_own_f2.c,False,False,True
-main,func_001840A8,0x1840a8,628,draft,libraries/sony/not_identified/func_002B8260_f2.c,False,True,True
+main,func_001840A8,0x1840a8,628,version,libraries/sony/not_identified/func_002B8260_f2.c,False,False,True
 main,func_00184320,0x184320,1104,version,libraries/sony/libmc2/libmc2_own_f2.c,False,False,True
 main,func_00184770,0x184770,420,version,libraries/sony/not_identified/func_002B8928_f2.c,False,False,True
 main,func_00184918,0x184918,300,version,libraries/sony/not_identified/func_002B8AE8_f2.c,False,False,True

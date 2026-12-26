@@ -4711,7 +4711,7 @@ main	00107278	458	_malloc_r	C	107DC8 107020 107E48
 main	001079A0	13	_mbtowc_r	C	
 main	001079D8	56	Libc_Memchr	C	
 main	00107AB8	37	memcmp	assembly	
-main	00107B50	44	memcpy	left	
+main	00107B50	44	memcpy	C	
 main	00107C00	65	memmove	C	
 main	00107D08	48	memset	assembly	
 main	00107DC8	31	__malloc_lock	C	114250 1143A0

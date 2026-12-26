@@ -39,8 +39,8 @@ About a tenth of File 1 and a seventh of File 2 is left, and it is the hard part
 <!-- progress -->
 | Game | Functions | Hand-written | Matching | Left |
 |---|---|---|---|---|
-| File 1 | 14,638 | 164 | 14,471 (100.0%) | 3 |
-| File 2 | 15,622 | 167 | 15,452 (100.0%) | 3 |
+| File 1 | 14,638 | 164 | 14,472 (100.0%) | 2 |
+| File 2 | 15,622 | 167 | 15,454 (100.0%) | 1 |
 
 Hand-written functions were never C (Sony's kernel call stubs, kernel-register routines, the start code).
 They're counted apart: percentages are of the other functions, so 100% can be reached.
@@ -49,7 +49,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 
 | Part | Contents | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|---|
-| main | engine, sound, video, system libraries | 5,195 / 5,196 (100.0%) | 1 | 5,287 / 5,289 (100.0%) | 2 | 164 / 167 |
+| main | engine, sound, video, system libraries | 5,196 / 5,196 (100.0%) | 0 | 5,289 / 5,289 (100.0%) | 0 | 164 / 167 |
 | game | gameplay: enemies, items, scenarios | 4,557 / 4,559 (100.0%) | 2 | 5,260 / 5,261 (100.0%) | 1 | 0 / 0 |
 | netwk | online lobby and networking | 2,385 / 2,385 (100.0%) | 0 | 2,395 / 2,395 (100.0%) | 0 | 0 / 0 |
 | nethttp | HTTPS library | 1,551 / 1,551 (100.0%) | 0 | 1,551 / 1,551 (100.0%) | 0 | 0 / 0 |
@@ -67,7 +67,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 | Capcom game code | 9,315 / 9,317 (100.0%) | 2 | 10,207 / 10,208 (100.0%) | 1 | 2 / 4 |
 | CRI ADX and Sofdec | 2,890 / 2,890 (100.0%) | 0 | 2,892 / 2,892 (100.0%) | 0 | 2 / 2 |
 | HTTPS library | 1,551 / 1,551 (100.0%) | 0 | 1,551 / 1,551 (100.0%) | 0 | 0 / 0 |
-| Sony runtime libraries | 652 / 653 (99.8%) | 1 | 650 / 652 (99.7%) | 2 | 162 / 165 |
+| Sony runtime libraries | 653 / 653 (100.0%) | 0 | 652 / 652 (100.0%) | 0 | 162 / 165 |
 | Sony DNAS | 28 / 28 (100.0%) | 0 | 40 / 40 (100.0%) | 0 | 0 / 0 |
 | Other | 35 / 35 (100.0%) | 0 | 112 / 112 (100.0%) | 0 | 0 / 0 |
 <!-- /progress -->

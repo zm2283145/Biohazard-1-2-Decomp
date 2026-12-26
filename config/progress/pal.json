@@ -1,5 +1,5 @@
 {
-  "inputs": "00f93d677b4e3f9ab20262057fab26da9d2a2cf845c6ba100af3eaa24d73e3b2",
+  "inputs": "ac6326aa1ca258ae8e915a9572d05b27ff776305fc95e9f51c5e627bf11558b1",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -11,9 +11,9 @@
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
     "audit": "f2db89b0d45417090bf0b0f79a810084abe1a70686b52df63b375b9d93ff46c6",
-    "objects": "8ecfc921a1d0babd7dbf2a59dd9bec9e92504fd9c1eaa8fdaaea41480e905824",
-    "functions": "bcfe778a213cb63b2fd3e8d450e873dba5dc39012981a5da97057908794f934f",
-    "report": "c43e8c5a3e012aa11897e4c9e424b7e2047051eafb77fc0fb024cf42d35fa1c5",
+    "objects": "36bad6dc7e70695054cd8affd04cedf55863371650fc837693da265339b40b7f",
+    "functions": "555db905dafb81ec5446790a49f2d9a68e236311251baa4b23ea12b1170a8689",
+    "report": "890bb86479e13a04953bfd3435f0ea80c467a89f115e0a3f01162d67cbf24805",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -802,9 +802,9 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "9fe1137a310425a8e20b9e479e253b9b0915a7a129d2f109bbe7db8367f7e63e",
-    "objects": "f5a21bb116d39cabec2e7e4a5e4cb35d901d417851e6aca4d16ca5aa67801e17",
-    "functions": "0cb7cb94456924008968f7157162146f45493533a58abff194f3c1f2680318d1",
-    "report": "d2d7862d2f98bb55da287ec8a51f1e4378fca20ce0fdf0fe691c280de8c3f16e",
+    "objects": "af20a28960a28933c1b14adbd34cbbd3ac632af970c6f4d1b025f696897cf4b1",
+    "functions": "da92afa9f2518d29c843be281c0962a22e1a81d29e2ead20f24388042c4585d7",
+    "report": "451ddfb44ca90c63a044106af44421cb6b05a1ce0ffbd7153b77d3c6a42deba1",
     "tables": [
       {
         "name": "Job_AskThenTryToOpen",
