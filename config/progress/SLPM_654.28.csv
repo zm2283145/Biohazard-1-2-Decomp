@@ -9914,7 +9914,7 @@ game,rebuild_menu_player_list,0x6ad7a0,356,shared,src/menus/inventory_map_and_fi
 game,reset_selected_player_if_unlisted,0x6ad910,76,shared,src/menus/inventory_map_and_files/item_menu_control.c,False,False,True
 game,Menu_LoadPlayerItems,0x6ad960,1228,shared,src/menus/inventory_map_and_files/files_and_map_5.c,False,False,True
 game,fill_item_cell_text,0x6ade30,704,version,src/menus/inventory_map_and_files/files_and_map_23_f1.c,False,False,True
-game,func_006AE0F0,0x6ae0f0,636,draft,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,True,True
+game,func_006AE0F0,0x6ae0f0,636,version,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,False,True
 game,reset_item_screen_marks,0x6ae370,92,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,func_006AE3D0,0x6ae3d0,52,version,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,False,True
 game,func_006AE410,0x6ae410,16,version,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,False,True
@@ -9992,7 +9992,7 @@ game,empty_context_callback,0x6b9930,8,version,src/menus/inventory_map_and_files
 game,run_item_action_handler,0x6b9940,104,shared,src/menus/inventory_map_and_files/files_and_map_4.c,False,False,True
 game,mark_own_items_changed,0x6b99b0,80,shared,src/menus/inventory_map_and_files/files_and_map_4.c,False,False,True
 game,clear_position_records,0x6b9a00,20,shared,src/menus/inventory_map_and_files/files_and_map_4.c,False,False,True
-game,store_position_record,0x6b9a20,304,draft,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,True,True
+game,store_position_record,0x6b9a20,304,version,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,False,True
 game,remove_first_position_record_id,0x6b9b50,144,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,deactivate_type_four_position_records,0x6b9be0,220,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
 game,collect_item_positions,0x6b9cc0,8,version,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,False,True

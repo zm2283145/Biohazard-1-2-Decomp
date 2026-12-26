@@ -4268,7 +4268,7 @@ address,size,name,source
 0x6ec7c0,104,run_item_action_handler,src/menus/inventory_map_and_files/files_and_map_4.c
 0x6ec830,80,mark_own_items_changed,src/menus/inventory_map_and_files/files_and_map_4.c
 0x6ec880,20,clear_position_records,src/menus/inventory_map_and_files/files_and_map_4.c
-0x6ec8a0,304,,
+0x6ec8a0,304,store_position_record,src/menus/inventory_map_and_files/files_and_map_13_f1.c
 0x6ec9d0,144,remove_first_position_record_id,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6eca60,220,deactivate_type_four_position_records,src/menus/inventory_map_and_files/files_and_map_3.c
 0x6ecb40,8,collect_item_positions,src/menus/inventory_map_and_files/files_and_map_13_f1.c

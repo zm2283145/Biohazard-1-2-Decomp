@@ -4191,7 +4191,7 @@ game	006AD7A0	89	rebuild_menu_player_list	C	6AD690
 game	006AD910	19	reset_selected_player_if_unlisted	C	
 game	006AD960	307	Menu_LoadPlayerItems	C	6AAFC0 6ADE30 583E30 6AD550
 game	006ADE30	176	fill_item_cell_text	C	6B9860 6AB960
-game	006AE0F0	159	func_006AE0F0	left	6ADE30
+game	006AE0F0	159	func_006AE0F0	C	6ADE30
 game	006AE370	23	reset_item_screen_marks	C	
 game	006AE3D0	13	func_006AE3D0	C	
 game	006AE410	4	func_006AE410	C	
@@ -4269,7 +4269,7 @@ game	006B9930	2	empty_context_callback	C
 game	006B9940	26	run_item_action_handler	C	64C620
 game	006B99B0	20	mark_own_items_changed	C	
 game	006B9A00	5	clear_position_records	C	
-game	006B9A20	76	store_position_record	left	6B9CD0
+game	006B9A20	76	store_position_record	C	6B9CD0
 game	006B9B50	36	remove_first_position_record_id	C	
 game	006B9BE0	55	deactivate_type_four_position_records	C	6B9CD0
 game	006B9CC0	2	collect_item_positions	C	584CF0

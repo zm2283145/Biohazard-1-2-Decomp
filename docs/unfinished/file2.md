@@ -185,9 +185,9 @@ The inventory screen, the item box, the map, the file reader and item messages.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `store_position_record` | `game` 006C9570 | 76 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | Its name says: store position record |
+| `store_position_record` | `game` 006C9570 | 76 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | As in the other game: Puts a position record into the table of 64 position records: a type 5 record is stored as type 4, a used slot with the same id is replaced, and when the table is full the ... |
 | `find_floor_of_room` | `game` 006B8130 | 78 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | Its name says: find floor of room |
-| `func_006AE0F0` | `game` 006BDB50 | 157 | [item_notices_f2.c](../../src/menus/inventory_map_and_files/item_notices_f2.c) | Called by ItemMenu\_Run. Calls fill\_item\_cell\_text |
+| `func_006AE0F0` | `game` 006BDB50 | 157 | [item_notices_f2.c](../../src/menus/inventory_map_and_files/item_notices_f2.c) | As in the other game: Fills player n's item cells of the item screen from the player's pockets: the first four and, for a player in character 6 (Yoko) who is not us, the extra ones after them, up to ... |
 | `gameplay_ui_update_dispatch` | `game` 006BBDC0 | 192 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Its name says: gameplay ui update dispatch |
 | `func_006B6110` | `game` 006B6110 | 224 | [files_and_map_port_f2.c](../../src/menus/inventory_map_and_files/files_and_map_port_f2.c) | Called by open\_map\_view. Calls append\_palette\_uploads, append\_map\_psm4\_texture\_upload\_reference |
 | `place_inventory_cursor` | `game` 006BE460 | 266 | [draft](../../src/menus/inventory_map_and_files/item_screen_f2.c#L298) | Works out where the item cursor of a player's slot sits on the item screen: the cell for the player's place among the other players in the room, then the cells laid two to a row (a full-width item ... |

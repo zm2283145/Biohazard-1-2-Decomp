@@ -278,6 +278,7 @@ Drafts that do not match the game yet: `mark_room_seen`.
 | `copy_special_item_description` | The same for the entry's second string (at 0x18), decoded into D_00720680 |
 | `Char_PlayVoiceStream` | Starts the character's voice stream, picked by its kind |
 | `remember_far_player_position` | Records another player's room, position and a 90-frame wait for the map display |
+| `func_006AE0F0` | Fills player n's item cells of the item screen from the player's pockets: the first four and, for a player in character 6 (Yoko) who is not us, the extra ones ... |
 | `func_006AE3D0` | Clears 0x174 bytes of an object and marks it as in use |
 | `func_006AE410` | Returns a counter minus one |
 | `func_006AE420` | Opens the status menu in `mode` (the low half of a; the high half is the file to show in mode 3) for `player`: 0 the items, 1 the map (only in scenarios 1, 2, ... |
@@ -285,9 +286,8 @@ Drafts that do not match the game yet: `mark_room_seen`.
 | `item_shows_count` | Decides from the mode flags and the content id whether an inventory entry's detail is shown: the low ids and a few special ones follow the flags, some id ... |
 | `draw_menu_backdrop_and_border` | Draws the interface background and its four 16-pixel border rectangles |
 | `empty_context_callback` | (empty) |
+| `store_position_record` | Puts a position record into the table of 64 position records: a type 5 record is stored as type 4, a used slot with the same id is replaced, and when the table ... |
 | `collect_item_positions` | Calls collect_unowned_flagged_item_positions |
-
-Drafts that do not match the game yet: `func_006AE0F0`, `store_position_record`.
 
 ### [files_and_map_15_f1.c](files_and_map_15_f1.c)
 

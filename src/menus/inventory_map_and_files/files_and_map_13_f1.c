@@ -298,17 +298,16 @@ extern ItemSlot gRoomItems[];
 void fill_item_cell_text(ItemSlot *item, InvCell *out);
 
 /* Fills player n's item cells of the item screen from the player's pockets: the first four and, for a player in
-   state 6 who is not us, the extra ones after them, up to the player's item count (unk3109[n]). The pockets come from
-   the scene record instead when D_00720BD5[n] is 1. For our own player the 32 storage cells are filled as well. An
-   empty pocket clears its cell.
+   character 6 (Yoko) who is not us, the extra ones after them, up to the player's item count (unk3109[n]). The pockets
+   come from the scene record instead when D_00720BD5[n] is 1. For our own player the 32 storage cells are filled as
+   well. An empty pocket clears its cell.
    File 1 only. */
-#ifdef NON_MATCHING /* 18 words: registers only; the original keeps the player in s0 and the cell in s4 (here the other
-   way round) and walks the extra pockets in the player's register */
 void func_006AE0F0(s32 n) {
-    InvCell *cell;
+    /* match: p declared first and storage assigned to cell before p's last read keep p in s0 and cell in s4 */
+    DrawObjFull *p;
     u8 *ids;
     s32 i;
-    DrawObjFull *p;
+    InvCell *cell;
     u8 flag;
 
     p = &gPlayers[n];
@@ -317,9 +316,9 @@ void func_006AE0F0(s32 n) {
     if (flag == 1) {
         ids = (u8 *)&D_0048AC10 + n * 8 + 0x11D2;
     } else {
-        ids = (u8 *)p + 0xC84;
+        ids = p->items;
     }
-    if (n != gGamePlayerNo[0] && FIELD(p, u8, 0xB98) == 6 && flag != 1) {
+    if (n != gGamePlayerNo[0] && p->character == 6 && flag != 1) {
         for (i = 0; i < 4; i++) {
             if (*ids != 0) {
                 fill_item_cell_text(&gRoomItems[*ids], cell);
@@ -329,7 +328,7 @@ void func_006AE0F0(s32 n) {
             ids++;
             cell++;
         }
-        ids = (u8 *)p + 0xC89;
+        ids = &p->extraItems[1];
         for (; i < D_0023BFBC->unk3109[n]; i++) {
             if (*ids != 0) {
                 fill_item_cell_text(&gRoomItems[*ids], cell);
@@ -351,8 +350,8 @@ void func_006AE0F0(s32 n) {
         cell++;
     }
     if (n == gGamePlayerNo[0]) {
-        ids = (u8 *)p + 0xC88;
         cell = D_0023BFBC->storage;
+        ids = p->extraItems;
         for (i = 0; i < 32; i++) {
             if (*ids != 0) {
                 fill_item_cell_text(&gRoomItems[*ids], cell);
@@ -364,7 +363,6 @@ void func_006AE0F0(s32 n) {
         }
     }
 }
-#endif
 
 /* Clears 0x174 bytes of an object and marks it as in use.
    File 1 only. */
@@ -626,8 +624,6 @@ void draw_menu_backdrop_and_border(void) {
    File 1 only. */
 void empty_context_callback(void) {
 }
-#ifdef NON_MATCHING /* 1 word: the original leaves a nop in the delay slot of the type-5 test; ours fills it */
-
 /* Puts a position record into the table of 64 position records: a type 5 record is stored as type 4, a used slot with
    the same id is replaced, and when the table is full the oldest record is dropped to make room.
    File 1 only. */
@@ -643,11 +639,13 @@ void store_position_record(PosPoolEntry *rec) {
     for (i = 0, e = gPositionRecords; i < 64; i++, e++) {
         if (e->type & 0x80) {
             if (e->id == rec->id) {
-                if ((e->type & 0x7F) != 4) {
+                /* match: == 4 with else return leaves the delay slot of the type-5 test above unfilled */
+                if ((e->type & 0x7F) == 4) {
+                    deactivate_first_position_record(e->id);
+                    break;
+                } else {
                     return;
                 }
-                deactivate_first_position_record(e->id);
-                break;
             }
         } else {
             break;
@@ -665,7 +663,6 @@ void store_position_record(PosPoolEntry *rec) {
     *e = *rec;
     e->type = (e->type & 0x7F) | 0x80;
 }
-#endif
 
 /* Calls collect_unowned_flagged_item_positions.
    File 1 only. */

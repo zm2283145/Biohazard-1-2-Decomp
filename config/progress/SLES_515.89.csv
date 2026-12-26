@@ -4523,7 +4523,7 @@ address,size,name,source
 0x6bea50,104,run_item_action_handler,src/menus/inventory_map_and_files/files_and_map_4.c
 0x6beac0,80,,
 0x6beb10,20,clear_position_records,src/menus/inventory_map_and_files/files_and_map_4.c
-0x6beb30,304,,
+0x6beb30,304,store_position_record,src/menus/inventory_map_and_files/files_and_map_13_f1.c
 0x6bec60,144,remove_first_position_record_id,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6becf0,220,deactivate_type_four_position_records,src/menus/inventory_map_and_files/files_and_map_3.c
 0x6bedd0,8,collect_item_positions,src/menus/inventory_map_and_files/files_and_map_13_f1.c
