@@ -501,7 +501,7 @@ Built into the main executable, NETHTTP.BIN. A file whose name ends in `_f1` or 
 | [sfmpv_scan2.c](sfmpv_scan2.c) | Both games | `sfmpv_GoDdelim`, `sfmpv_IsVbvEnough`, `sfmpv_FixedStartTtu`, `sfmpv_SetTermDst`, `SFD_SetPicUsrBuf` and 21 more |
 | [sfmpv_scan3.c](sfmpv_scan3.c) | Both games | `sfmpv_SetMpvHd`, `sfmpv_GetHd` |
 | [sfmpv_scan4.c](sfmpv_scan4.c) | Both games | `SFMPV_Seek` |
-| [sfmpv_scan5.c](sfmpv_scan5.c) | Both games | `sfmpv_Nfrm2Pts`, `sfmpv_ReformTc`, `sfmpv_DetectTcErr`, `sfmpv_DoReformTc`, `sfmpv_Pts2Tc` and 5 more |
+| [sfmpv_scan5.c](sfmpv_scan5.c) | Both games | `sfmpv_Nfrm2Pts`, `sfmpv_ReformTc`, `sfmpv_DetectTcErr`, `sfmpv_DoReformTc`, `sfmpv_Pts2Tc` and 6 more |
 | [sfmpv_scan6.c](sfmpv_scan6.c) | Both games | `SFMPV_Create` |
 | [sfmpv_scan7.c](sfmpv_scan7.c) | Both games | `sfmpv_CalcVideoTotTime`, `sfmpv_CalcAudioTotTime` |
 | [sfmpv_scan8.c](sfmpv_scan8.c) | Both games | `sfmpv_GetTermDst`, `sfmpv_GetTermSrc`, `sfmpv_ChkMpvErr`, `sfmpv_ReadPtsQue`, `sfmpv_InitComplementPts` and 4 more |

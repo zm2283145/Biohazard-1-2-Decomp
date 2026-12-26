@@ -273,7 +273,11 @@ void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 void flCalcTransSI(FlBone *b, f32 *parent);
 void Face_UpdateEyes(DrawObjFull *o, u8 n);
 s32 Coll_SphereCapsule(f32 *p, CapsuleInfo *c, f32 *out, f32 r);
+#ifdef VERSION_F2
+void func_005F7600(DrawObjFull *o);
+#else
 void Char_UpdateHangingBones(DrawObjFull *o);
+#endif
 void Char_UpdateFace(DrawObjFull *o);
 void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind);
 s16 Angle_GetTurnStep();
@@ -1179,7 +1183,6 @@ void hit_cap_pk(Capsule *c, CapsuleInfo *out) {
 
 /* Sets up the character's face for its expression table (as Char_LinkFace, with the other
    links; online players by 0xFAC, the zombie forms by 0x54D). */
-#ifdef NON_MATCHING   /* 52 words: how the face form is carried into its switch, and the branches that follows */
 /* Which face tables o uses: its type, or for online players 0 (0xFF: none) by 0xFAC.
    Both games. */
 static inline u8 Char_FaceType(DrawObjFull *o) {
@@ -1199,10 +1202,13 @@ static inline u8 Char_FaceType(DrawObjFull *o) {
 /* A player's face table: 1 once 0xBB4 is set, else 3 (zombie form 1) or 0.
    Both games. */
 static inline u8 Char_FaceForm(DrawObjFull *o) {
-    if (o->npcModel != 0) {
-        return 1;
+    if (o->npcModel == 0) {
+        if (o->form == 1) {
+            return 3;
+        }
+        return 0;
     }
-    return (o->form == 1) ? 3 : 0;
+    return 1;
 }
 
 /* Both games. */
@@ -1214,36 +1220,57 @@ void Char_UpdateFace(DrawObjFull *o) {
         case 0:
             switch (Char_FaceForm(o)) {
             case 0:
+#ifdef VERSION_F2
+                if (o->character == 7 && o->costume == 0) {
+                    func_005F7600(o);
+                }
+#else
                 Char_UpdateHangingBones(o);
+#endif
                 n = D_0023ABA0[o->character];
-                switch (n) {
-                case 0xFF:
-                    return;
+                if (n == 0xFF) {
+                    goto out;
                 }
                 if (o->costume == 0) {
                     break;
                 }
-                return;
+                goto out;
             case 1:
+#ifdef VERSION_F2
+                if (o->character == 0xCF) {
+                    func_005F7600(o);
+                }
+#endif
                 n = D_006DB500[o->character];
                 switch (n) {
                 case 0xFF:
-                    return;
+                    goto out;
                 }
                 break;
             case 3:
+#ifdef VERSION_F2
+                if (o->character == 7 && o->costume == 0) {
+                    func_005F7600(o);
+                }
+#else
                 Char_UpdateHangingBones(o);
+#endif
                 n = D_0023ABA8[o->character];
                 switch (n) {
                 case 0xFF:
-                    return;
+                    goto out;
                 }
                 break;
             case 4:
+#ifdef VERSION_F2
+                if (o->character == 0xCF) {
+                    func_005F7600(o);
+                }
+#endif
                 n = D_006DB5E0[o->character];
                 switch (n) {
                 case 0xFF:
-                    return;
+                    goto out;
                 }
                 break;
             }
@@ -1251,26 +1278,31 @@ void Char_UpdateFace(DrawObjFull *o) {
         default:
             return;
         case 1:
+#ifdef VERSION_F2
+            if (o->npcModel == 0xCF) {
+                func_005F7600(o);
+            }
+#endif
             if (o->form == 1) {
                 n = D_006DB5E0[o->npcModel];
                 switch (n) {
                 case 0xFF:
-                    return;
+                    goto out;
                 }
             } else {
                 n = D_006DB500[o->npcModel];
-                switch (n) {
-                case 0xFF:
-                    return;
+                if (n == 0xFF) {
+                    goto out;
                 }
             }
             break;
         }
         Face_UpdateEyes(o, n);
         Face_LinkBones((u8 *)o->model + 0x820, D_006DB890[n], n);
+    /* match: single early-out target keeps speculative delay-slot hoisting active at the entry branch */
+    out:;
     }
 }
-#endif
 
 /* A character's move for the frame (ours, or anyone's with D_0048BF88): the step itself
    (Char_MoveCollSphere, noting how far it went in 0xCF4), the floor it ends on (its height, kept

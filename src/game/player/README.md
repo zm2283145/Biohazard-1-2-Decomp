@@ -417,6 +417,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Face_LinkBones` | Links the face's bones (a list ended by 0xFF) to their parents |
 | `Char_LinkFace` | Links the bones of the character's face, picked by kind, costume, NPC model and the zombie form (0x54D); nothing for a character without one (0xFF) |
 | `hit_cap_pk` |  |
+| `Char_FaceType` | Which face tables o uses: its type, or for online players 0 (0xFF: none) by 0xFAC |
+| `Char_FaceForm` | A player's face table: 1 once 0xBB4 is set, else 3 (zombie form 1) or 0 |
+| `Char_UpdateFace` |  |
 | `Char_StepMove` | A character's move for the frame (ours, or anyone's with D_0048BF88): the step itself (Char_MoveCollSphere, noting how far it went in 0xCF4), the floor it ends ... |
 | `Char_GetStepTo` | Steps from o's position to to over frames frames (snapping straight to to when more than 500 away) |
 | `S16Val` | An s16 read into a local: the call loads it before its other arguments (as the original does) |
@@ -486,7 +489,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepTakeInHand` | Action 1/0x2F: taking item unkC7F in hand (Char_StartUseItem): (0) the motion, the item into the hand (or put away if it's the one held), its effect's frames; ... |
 | `vec_add_yz` |  |
 
-Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`.
+Drafts that do not match the game yet: `Face_UpdateEyes`.
 
 ### [player_f2.c](player_f2.c)
 

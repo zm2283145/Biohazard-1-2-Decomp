@@ -16,6 +16,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Coll_GetGrid0Triangles` | The triangle list of grid 0's cell under p |
 | `Coll_GetGrid1Triangles` | The triangle list of grid 1's cell under p |
 | `Coll_IsPointInTriangle` | Whether p (on the triangle's plane) is inside it: the angles it sees the edges under add up to a full turn |
+| `filter_collision_record_by_type_masks` | Whether triangle t counts: its kind (low byte) is one of the bits of want's low half, its flags (high half) meet want's, it isn't one of skip's kinds or flags ... |
 | `convert_collision_header_to_type_bit` | A triangle's flags with its kind as a bit (kinds 0-15) |
 | `Coll_FindFloor` | The floor under p (the highest facing up below p + 100, of kind want or, with 0xFF, any without bit 0x80): its height (p's own when none), normal, info, and ... |
 | `Coll_GetFloorHeight` | The height of the floor under p (want: a kind, 0xFF any); kind gets the floor's |
@@ -29,8 +30,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Coll_GrowPushBox` | Grows the push box acc (the most each way: [0..2] up, [3..5] down) to take in v |
 | `Coll_ResolveHits` | Turns this frame's wall touches (D_0070EE50 on) into one push for sweep s, added to push (no longer than D_00239E70 of the move): faces each push; edges only ... |
 | `Coll_PutOnFloor` | Puts out's position (0x30) on the floor under p: p's x and z, the floor's height; out's start becomes the matrix tilting to the floor |
-
-Drafts that do not match the game yet: `filter_collision_record_by_type_masks`.
 
 ### [collision_f2.c](collision_f2.c)
 

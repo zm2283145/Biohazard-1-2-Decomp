@@ -7643,7 +7643,7 @@ game,func_005E8600,0x5e8600,20,shared,src/game/not_sorted_yet/effects_pools_and_
 game,GammaHunter_PlayMotionEvents,0x5e8620,2944,shared,src/game/enemies/gamma_hunter/motion_sounds.c,False,False,True
 game,func_005E91A0,0x5e91a0,120,shared,src/game/player/player_8.c,False,False,True
 game,Char_LinkFace,0x5e9220,364,shared,src/game/player/player.c,False,False,True
-game,Char_UpdateFace,0x5e9390,620,draft,src/game/player/player.c,False,True,True
+game,Char_UpdateFace,0x5e9390,620,shared,src/game/player/player.c,False,False,True
 game,Face_UpdateEyes,0x5e9600,1776,draft,src/game/player/player.c,False,True,True
 game,Face_LinkBones,0x5e9cf0,176,shared,src/game/player/player.c,False,False,True
 game,hit_cap_pk,0x5e9da0,224,shared,src/game/player/player.c,False,False,True
