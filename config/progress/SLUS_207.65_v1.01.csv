@@ -43,7 +43,7 @@ address,size,name,source
 0x571150,384,,
 0x5712d0,1264,Npc_EvalTimelinePose,src/game/player/player_29.c
 0x5717c0,520,Msg_AttachThing,src/game/game_flow/messages/message_attach_f1.c
-0x5719d0,1024,,
+0x5719d0,1020,create_traced_surface_mark_with_forward_and_downward_fallback_candidate,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x571dd0,228,tick_surface_mark,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x571ec0,368,Effect_CreateOwnedByMode,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x572030,604,Effect_RunOwnedBurst,src/game/not_sorted_yet/not_sorted_yet_27.c
@@ -606,7 +606,7 @@ address,size,name,source
 0x5a5d30,164,Enemy_StartKind34Action,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5a5de0,920,push_shape_contacts_outside_sliding_model_xz_rectangle_candidate,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5a6180,280,average_joint_points,src/game/not_sorted_yet/not_sorted_yet_14.c
-0x5a62a0,1904,,
+0x5a62a0,1900,select_interaction_response_code_from_actor_policy_and_contact_candidate,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5a6a10,220,test_and_apply_related_actor_interaction_admission_candidate,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
 0x5a6af0,108,conditionally_encode_actor_action_and_flush_changed_record_candidate,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
 0x5a6b60,276,EnemySet_RecordRoomChangeAndTell,src/game/not_sorted_yet/not_sorted_yet_51.c
@@ -3143,7 +3143,7 @@ address,size,name,source
 0x695330,520,CrowdProp_DrawSwayGroup,src/game/enemies/low_detail_zombie.c
 0x695540,544,,
 0x695760,752,,
-0x695a50,896,,
+0x695a50,896,tick_six_node_curve_phases_and_random_heading_wander,src/game/enemies/low_zombie_update_crowd_f1.c
 0x695dd0,1032,LowZombie_DrawCrowd,src/game/enemies/low_detail_zombie.c
 0x6961e0,180,Crowd_PickRandomPointAhead,src/game/enemies/low_detail_zombie_f1.c
 0x6962a0,736,,
@@ -3637,7 +3637,7 @@ address,size,name,source
 0x6b37d0,152,instantiate_default_lighting_handles,src/game/rooms/lights/lights_2.c
 0x6b3870,48,clear_thirty_two_cutscene_light_start_end_record_pairs,src/game/rooms/lights/lights_2.c
 0x6b38a0,688,bind_cutscene_light_key_record_and_initialize_normalized_color_core_candidate,src/game/rooms/lights/lights_f1.c
-0x6b3b50,1904,,
+0x6b3b50,1900,interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate,src/game/rooms/lights/lights_5_f1.c
 0x6b42c0,56,sample_position_sector,src/game/rooms/lights/lights_2.c
 0x6b4300,184,publish_global_light_parameter_blocks,src/game/rooms/lights/lights.c
 0x6b43c0,412,Weapon_SelectMotionSet,src/game/rooms/lights/weapon_select_motion_set.c
@@ -4440,7 +4440,7 @@ address,size,name,source
 0x6fce20,212,signal_category_nine_variant,src/game/not_sorted_yet/not_sorted_yet_22.c
 0x6fcf00,2976,Job_RunThreePieces,src/game/not_sorted_yet/room_puzzle_jobs_f1.c
 0x6fdaa0,288,Job_StepPairVerticalCurve,src/game/not_sorted_yet/job_step_pair_vertical_curve.c
-0x6fdbc0,2784,,
+0x6fdbc0,2780,tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate,src/game/not_sorted_yet/room_puzzle_jobs_f1.c
 0x6fe6a0,1524,Job_PickOneOfTwoModels,src/game/not_sorted_yet/not_sorted_yet_38_f1.c
 0x6feca0,236,Job_SpawnShotEffectAndLight,src/game/not_sorted_yet/not_sorted_yet_38_f1.c
 0x6fed90,1012,Job_TurnRoomModelsAndBack,src/game/not_sorted_yet/not_sorted_yet_38_f1.c

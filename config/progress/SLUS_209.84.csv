@@ -614,7 +614,7 @@ address,size,name,source
 0x5c4e40,96,func_0057A730,src/game/player/player_28_f2.c
 0x5c4ea0,196,func_0057A790,src/game/player/player_26_f2.c
 0x5c4f70,140,func_0057A850,src/game/sound/sound_6_f2.c
-0x5c5000,1904,,
+0x5c5000,1900,select_interaction_response_code_from_actor_policy_and_contact_candidate,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5c5770,496,test_and_apply_related_actor_interaction_admission_candidate,src/game/player/player_45_f2.c
 0x5c5960,268,Char_GetSideOfRange,src/game/player/char_checks_f2.c
 0x5c5a70,108,conditionally_encode_actor_action_and_flush_changed_record_candidate,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c

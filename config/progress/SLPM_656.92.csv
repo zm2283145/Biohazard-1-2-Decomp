@@ -6575,7 +6575,7 @@ game,func_0057A6E0,0x57a6e0,72,version,src/game/player/player_32_f2.c,False,Fals
 game,func_0057A730,0x57a730,96,version,src/game/player/player_28_f2.c,False,False,True
 game,func_0057A790,0x57a790,192,version,src/game/player/player_26_f2.c,False,False,True
 game,func_0057A850,0x57a850,140,version,src/game/sound/sound_6_f2.c,False,False,True
-game,select_interaction_response_code_from_actor_policy_and_contact_candidate,0x57a8e0,1900,original,,False,False,True
+game,select_interaction_response_code_from_actor_policy_and_contact_candidate,0x57a8e0,1900,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,test_and_apply_related_actor_interaction_admission_candidate,0x57b050,496,version,src/game/player/player_45_f2.c,True,False,True
 game,Char_GetSideOfRange,0x57b240,268,version,src/game/player/char_checks_f2.c,False,False,True
 game,conditionally_encode_actor_action_and_flush_changed_record_candidate,0x57b350,108,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True

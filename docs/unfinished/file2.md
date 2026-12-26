@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-116 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+115 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -170,7 +170,6 @@ Sound effects.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_006ACB10` | `game` 006ACB10 | 236 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Calls Enemy\_MeasureTargetDistance, GiantSpider\_GetYawToPoint, Enemy\_DecayKnockDown |
-| `select_interaction_response_code_from_actor_policy_and_contact_candidate` | `game` 0057A8E0 | 475 | [sound_6_f2.c](../../src/game/sound/sound_6_f2.c) | Its name says: select interaction response code from actor policy and contact |
 
 ## Game: talk
 

@@ -43,7 +43,7 @@ game	005410F0	24	initialize_category_ten_work_matrix_then_service_state_one_mode
 game	00541150	93	bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree	C	55C540 5412D0 55C5D0
 game	005412D0	316	Npc_EvalTimelinePose	C	
 game	005417C0	129	Msg_AttachThing	C	
-game	005419D0	255	create_traced_surface_mark_with_forward_and_downward_fallback_candidate	left	5AC220 54D420 5E5BC0 5E5B40 620B70
+game	005419D0	255	create_traced_surface_mark_with_forward_and_downward_fallback_candidate	C	5AC220 54D420 5E5BC0 5E5B40 620B70
 game	00541DD0	57	tick_surface_mark	C	620530
 game	00541EC0	92	Effect_CreateOwnedByMode	C	620B70 621600 560400 620C50
 game	00542030	151	Effect_RunOwnedBurst	C	542290 541EC0 620ED0 621540 620530
@@ -606,7 +606,7 @@ game	00575890	20	SlidingModel_FinishCycle	C	5403E0
 game	005758E0	40	Enemy_StartKind34Action	C	60EF30 576690
 game	00575980	229	push_shape_contacts_outside_sliding_model_xz_rectangle_candidate	C	575D20
 game	00575D20	70	average_joint_points	C	
-game	00575E40	475	select_interaction_response_code_from_actor_policy_and_contact_candidate	left	5765B0 603640
+game	00575E40	475	select_interaction_response_code_from_actor_policy_and_contact_candidate	C	5765B0 603640
 game	005765B0	55	test_and_apply_related_actor_interaction_admission_candidate	C	603640
 game	00576690	27	conditionally_encode_actor_action_and_flush_changed_record_candidate	C	606500 6094A0
 game	00576700	69	EnemySet_RecordRoomChangeAndTell	C	60E940 6094A0
@@ -3637,7 +3637,7 @@ game	00681440	23	publish_base_lighting_block	C	681340
 game	006814A0	37	instantiate_default_lighting_handles	C	67FC90 67FCD0 67FEB0 680D00 680950
 game	00681540	12	clear_thirty_two_cutscene_light_start_end_record_pairs	C	
 game	00681570	172	bind_cutscene_light_key_record_and_initialize_normalized_color_core_candidate	C	5E5B80
-game	00681820	473	interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate	left	5E5B80
+game	00681820	473	interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate	C	5E5B80
 game	00681F90	14	sample_position_sector	C	5E5B80 680EF0
 game	00681FD0	46	publish_global_light_parameter_blocks	C	681340
 game	00682090	103	Weapon_SelectMotionSet	C	
@@ -4441,7 +4441,7 @@ game	006C9AE0	45	Job_ReleaseCameraAndPlayerFlag	C	540CC0 5405F0 588E30
 game	006C9BA0	53	signal_category_nine_variant	C	5405F0 588E30
 game	006C9C80	744	Job_RunThreePieces	C	551690 5403E0 58EB70 543800 58EBC0
 game	006CA820	72	Job_StepPairVerticalCurve	C	543800 551690 5403E0 588E30
-game	006CA940	695	tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate	left	589C90 540CC0 58EB70 551690 5A79E0 574C00 5403E0 5405F0 574F30 574C10 5A7A60 543800 58EBC0 588E30
+game	006CA940	695	tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate	C	589C90 540CC0 58EB70 551690 5A79E0 574C00 5403E0 5405F0 574F30 574C10 5A7A60 543800 58EBC0 588E30
 game	006CB420	381	Job_PickOneOfTwoModels	C	589C90 540CC0 58EB70 574C00 551690 5405F0 543800 5403E0 58EBC0 588E30
 game	006CBA20	59	Job_SpawnShotEffectAndLight	C	552800 620DA0 6804C0 588E30
 game	006CBB10	251	Job_TurnRoomModelsAndBack	C	58EB70 540CC0 543800 551690 58EBC0 5405F0 5400E0 588E30 589C90

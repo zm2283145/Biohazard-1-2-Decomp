@@ -83,7 +83,7 @@ void PointToPoint(f32 *out, const f32 *a, const f32 *b);
 Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
 s32 test_actor_below_surface_type81_query(DrawObjFull *o);
-s16 Effect_FindModelIndex(s16 id);
+s16 Effect_FindModelIndex(s32 id);
 f32 flConvertStoR(u16 a);
 void tick_surface_mark(Obj250L *e);
 
@@ -213,6 +213,7 @@ extern CloudScales D_006D7E60;
 void Effect_WaitThenStart(Obj250L *e);
 void construct_dual_pool_blue_tinted_transient_light_from_surface_query_candidate(f32 *pos);
 
+/* File 1 only. */
 static inline u32 Cloud_NextSeed(u32 k) {
     u32 r;
 
@@ -581,6 +582,7 @@ typedef struct { u8 pad0[0x4C]; f32 offX, offY, offZ, halfX, halfY, halfZ; } Sli
 extern s16 D_0023BD94;
 extern PushActorRec D_00386650[];
 
+/* File 1 only. */
 void push_shape_contacts_outside_sliding_model_xz_rectangle_candidate(DrawObjFull *t) {
     PushShape64 sdef;
     f32 pts[2][3];
@@ -645,5 +647,319 @@ void push_shape_contacts_outside_sliding_model_xz_rectangle_candidate(DrawObjFul
         n--;
         rec++;
     } while (n != 0);
+}
+#endif
+
+#pragma pack(0)
+
+typedef struct {
+    u8 pad0[VER(0x544, 0x540)];
+    s16 hp;
+    s16 maxHp;
+    u8 pad548[VER(0x54F, 0x54B) - VER(0x544, 0x540) - 4];
+    s8 motionKind;
+    u8 pad550[CHR_VER(0xB9B, 0xBB2) - VER(0x54F, 0x54B) - 1];
+    u8 unkB9B;
+} VictimPolicyView;
+
+typedef struct {
+    u8 pad0[8];
+    u8 act0;
+    u8 pad9[0x24 - 9];
+    VictimPolicyView *target;
+    u8 pad28[ENM_VER(0xBD4, 0xBEC) - 0x28];
+    f32 unkBD4;
+    u8 padBD8[ENM_VER(0xC27, 0xC44) - ENM_VER(0xBD4, 0xBEC) - 4];
+    u8 unkC27;
+    u8 padC28[ENM_VER(0xC3C, 0xC58) - ENM_VER(0xC27, 0xC44) - 1];
+    f32 unkC3C;
+} ActorPolicyView;
+
+/* match: float parameter precedes trailing integer parameter so $f12 is scheduled before $a3. */
+s32 test_and_apply_related_actor_interaction_admission_candidate(void *t, void *p, u32 range, f32 far, s32 a);
+s32 Thing_Notices(void *t, void *p, u32 range, f32 far, s32 a);
+
+/* Chooses an enemy's reaction code (0..5) toward its target from policy mode unkC27 (0..9), distance and sight checks.
+   Both games. */
+s32 select_interaction_response_code_from_actor_policy_and_contact_candidate(ActorPolicyView *t, u32 range, s32 a, f32 far) {
+    s32 result = 0;
+    VictimPolicyView *p = t->target;
+    u16 r1;
+    u16 r2;
+
+    if (t == NULL) {
+        return 0;
+    }
+    switch (t->unkC27) {
+    case 0:
+        if (test_and_apply_related_actor_interaction_admission_candidate(t, p, range, far, a) != 0) {
+            result = 4;
+            break;
+        }
+        if (t->unkBD4 > far) {
+            result = 1;
+        } else {
+            result = 3;
+        }
+        break;
+    case 2:
+        if (t->unkBD4 > 500.0f) {
+            result = 1;
+            break;
+        }
+        if ((random_number(1) & 1) != 0 &&
+            test_and_apply_related_actor_interaction_admission_candidate(t, p, range, far, a) != 0 &&
+            Thing_Notices(p, t, 0x8000, far, a) != 0) {
+            result = 4;
+            break;
+        }
+        if (t->unkBD4 < t->unkC3C && (u8)p->motionKind > 0 && (u8)p->motionKind < VER(5, 4)) {
+            result = 2;
+        } else {
+            result = 3;
+        }
+        break;
+    case 3:
+        if (t->unkBD4 > 500.0f) {
+            result = 1;
+            break;
+        }
+        if ((random_number(1) & 1) != 0 &&
+            test_and_apply_related_actor_interaction_admission_candidate(t, p, range, far, a) != 0) {
+            if (p->unkB9B == 2 || Thing_Notices(p, t, 0x8000, far, a) != 0) {
+                result = 4;
+                break;
+            }
+        }
+        if (t->unkBD4 < t->unkC3C && (u8)p->motionKind > 0 && (u8)p->motionKind < VER(5, 4)) {
+            result = 2;
+        } else {
+            result = 3;
+        }
+        break;
+    case 4:
+        r1 = random_number(1) % 10;
+        r2 = (random_number(1) & 3) + 3;
+        if (test_and_apply_related_actor_interaction_admission_candidate(t, p, range, far, a) != 0) {
+            result = 4;
+            break;
+        }
+        if ((t->act0 == 3 || t->act0 == 4) && r1 < r2) {
+            result = 2;
+        }
+        break;
+    case 5:
+        r1 = random_number(1) % 10;
+        r2 = (random_number(1) & 3) + 3;
+        if (t->unkBD4 > 500.0f) {
+            result = 1;
+            break;
+        }
+        if (test_and_apply_related_actor_interaction_admission_candidate(t, p, range, far, a) != 0) {
+            result = 4;
+            break;
+        }
+        if ((t->act0 == 3 || t->act0 == 4) && r1 < r2) {
+            result = 2;
+        } else {
+            result = 3;
+        }
+        break;
+    case 6:
+        r1 = random_number(1) % 10;
+        r2 = (random_number(1) & 3) + 3;
+        if (test_and_apply_related_actor_interaction_admission_candidate(t, p, range, far, a) != 0) {
+            result = 4;
+            break;
+        }
+        if ((t->act0 == 3 || t->act0 == 4) && r1 < r2) {
+            result = 2;
+        }
+        break;
+    case 7:
+        if (t->unkBD4 > 500.0f) {
+            result = 1;
+            break;
+        }
+        if ((random_number(1) & 1) != 0 &&
+            test_and_apply_related_actor_interaction_admission_candidate(t, p, range, far, a) != 0 &&
+            Thing_Notices(p, t, 0x8000, far, a) != 0) {
+            result = 4;
+            break;
+        }
+        if (t->unkBD4 < t->unkC3C && (u8)p->motionKind > 0 && (u8)p->motionKind < VER(5, 4)) {
+            result = 2;
+            break;
+        }
+        if ((u8)p->motionKind == 0x80) {
+            result = 5;
+        } else {
+            result = 3;
+        }
+        break;
+    case 8:
+        if (t->unkBD4 > 500.0f) {
+            result = 1;
+            break;
+        }
+        if ((random_number(1) & 1) != 0 &&
+            test_and_apply_related_actor_interaction_admission_candidate(t, p, range, far, a) != 0) {
+            if (p->unkB9B == 2 || Thing_Notices(p, t, 0x8000, far, a) != 0) {
+                result = 4;
+                break;
+            }
+        }
+        if (t->unkBD4 < t->unkC3C && (u8)p->motionKind > 0 && (u8)p->motionKind < VER(5, 4)) {
+            result = 2;
+            break;
+        }
+        if ((u8)p->motionKind == 0x80) {
+            result = 5;
+        } else {
+            result = 3;
+        }
+        break;
+    case 9:
+        if ((f32)p->hp < 0.5f * (f32)p->maxHp) {
+            if ((random_number(1) & 1) != 0 &&
+                test_and_apply_related_actor_interaction_admission_candidate(t, p, range, far, a) != 0 &&
+                Thing_Notices(p, t, 0x8000, far, a) != 0) {
+                result = 4;
+                break;
+            }
+            if ((u8)p->motionKind == 0x80) {
+                result = 5;
+            } else {
+                result = 3;
+            }
+        } else {
+            if (t->unkBD4 > 500.0f) {
+                result = 1;
+                break;
+            }
+            if (t->unkBD4 < t->unkC3C && (u8)p->motionKind > 0 && (u8)p->motionKind < VER(5, 4)) {
+                result = 2;
+                break;
+            }
+            if ((random_number(1) & 1) != 0) {
+                result = 1;
+            } else {
+                result = 2;
+            }
+        }
+        break;
+    case 1:
+    default:
+        if (test_and_apply_related_actor_interaction_admission_candidate(t, p, range, far, a) != 0) {
+            result = 4;
+            break;
+        }
+        if (t->unkBD4 > far) {
+            result = 1;
+        }
+        break;
+    }
+    return result;
+}
+
+#ifdef VERSION_F1
+s8 trace_contact_surface(f32 *start, f32 *end, f32 *hit, Mat44 *basis);
+s32 Grid_FirstTriangleHit(f32 *start, f32 *end, f32 *hit, f32 *normal, s32 a, s32 b, s32 *triKind);
+void Coll_PutOnFloor(f32 *normal, Mat44 *m, s32 mask);
+f32 func_003400C0(s16 a);
+f32 func_00340100(s16 a);
+s32 func_00340140(f32 *a, f32 *b);
+
+/* Traces 300 units along dir from pos (or 300 units straight down from the end point when nothing is hit) and spawns
+   a surface mark (effect 3 on walls, 4 on floors unless floor kind 0x81 is above it) oriented to the hit surface.
+   File 1 only. */
+void create_traced_surface_mark_with_forward_and_downward_fallback_candidate(f32 *pos, f32 *dir) {
+    u8 floorKind;
+    s32 triKind;
+    Vec3 hit;
+    Vec3 step;
+    Vec3 normal;
+    Vec3 start;
+    Vec3 end;
+    Vec3 jitter;
+    Mat44 basis;
+    s32 mode;
+    Obj250L *e;
+    s32 id;
+    f32 s;
+    f32 c;
+
+    start = *(Vec3 *)pos;
+    end = *(Vec3 *)dir;
+    ((f32 *)&step)[0] = 300.0f * ((f32 *)&end)[0];
+    ((f32 *)&step)[1] = 300.0f * ((f32 *)&end)[1];
+    ((f32 *)&step)[2] = 300.0f * ((f32 *)&end)[2];
+    ((f32 *)&end)[0] = ((f32 *)&step)[0] + ((f32 *)&start)[0];
+    ((f32 *)&end)[1] = ((f32 *)&step)[1] + ((f32 *)&start)[1];
+    ((f32 *)&end)[2] = ((f32 *)&step)[2] + ((f32 *)&start)[2];
+    mode = (u8)trace_contact_surface(&start.x, &end.x, &hit.x, &basis);
+    if (mode == 0) {
+        step.x = 0.0f;
+        step.y = -1.0f;
+        step.z = 0.0f;
+        ((f32 *)&normal)[0] = 300.0f * ((f32 *)&step)[0];
+        ((f32 *)&normal)[1] = 300.0f * ((f32 *)&step)[1];
+        ((f32 *)&normal)[2] = 300.0f * ((f32 *)&step)[2];
+        ((f32 *)&start)[0] = ((f32 *)&normal)[0] + ((f32 *)&end)[0];
+        ((f32 *)&start)[1] = ((f32 *)&normal)[1] + ((f32 *)&end)[1];
+        ((f32 *)&start)[2] = ((f32 *)&normal)[2] + ((f32 *)&end)[2];
+        if (Grid_FirstTriangleHit(&end.x, &start.x, &hit.x, &normal.x, 0, 0, &triKind) != 0) {
+            flmatInit(&basis);
+            Coll_PutOnFloor(&step.x, &basis, 0xFF);
+            flmatSetTrans(&basis, 0.0f, 0.0f, 0.0f);
+            mode = 2;
+        } else {
+            return;
+        }
+    }
+    if (mode == 1) {
+        id = 3;
+    } else {
+        end = hit;
+        id = 4;
+        end.y += 100.0f;
+        Coll_GetFloorHeight(&end.x, &floorKind, 0x81);
+        if (floorKind == 0x81) {
+            return;
+        }
+    }
+    if ((e = Effect_AllocForId(id)) == NULL) {
+        return;
+    }
+    e->active = 1;
+    e->kind = 8;
+    e->unk4 = mode;
+    e->update = tick_surface_mark;
+    e->draw = D_00341EB0;
+    e->id = id;
+    e->unk23A = Effect_FindModelIndex(id);
+    e->unk30 = 0;
+    e->unk1F4 = D_00363950;
+    s = func_003400C0(random_number(1));
+    c = func_00340100(random_number(1));
+    if (mode == 2) {
+        flmatInit(&basis);
+        flmatRotY33(&basis, flConvertStoR(func_00340140(&hit.x, pos)));
+        hit.x += 50.0f * c;
+        hit.z += 50.0f * s;
+    } else {
+        *(s16 *)((u8 *)e + 0x94) = random_number(1);
+        jitter.y = 0.0f;
+        jitter.x = 10.0f * c;
+        jitter.z = 1.0f;
+        flvecApplyMat33_2(&jitter, &basis);
+        hit.x -= jitter.x;
+        hit.y += 10.0f * s;
+        hit.z += jitter.z;
+    }
+    flmatCopy(e->mtxCopy.m[0], &basis);
+    flmatSetTrans(&e->mtxCopy, hit.x, hit.y, hit.z);
+    e->mtx = &e->mtxCopy;
+    e->flags = 0x18193;
 }
 #endif

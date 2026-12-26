@@ -221,13 +221,17 @@ void Job_RunThreePieces(PiecesJob *j) {
    slides open and event flags 0x85, 0x8F, 0x23 and 0x87 are set. It ends as well after 18000 frames, on cancel, and
    when the player gets busy or another player has opened it.
    File 1 only. */
-#ifdef NON_MATCHING /* 27 words differ, all in step 5's angle: the game loads 65536.0f before it works out
-   w->at * 30, this loads it after. The game's order came only with the line in a loop that runs once
-   (`i = 0; do { angle = ...; i++; } while (i < 1);`), and nothing shows the original had one: that is a trick, so the
-   function stays a draft. Tried without a match: the plain line (here), no cast, a u32 cast, deg folded
-   into the line, a macro, inline helpers with f32 and u16 parameters, a float local for 65536.0f, the product the
-   other way round, and `for (i = 0; i < 1; i++)` */
-void Job_RunDialPuzzle(DialJob *j) {
+typedef struct {
+    u32 pressed;
+    u8 pad4[0x20];
+} MenuPadView;
+extern MenuPadView gMenuPad;
+s32 test_selected_control_lock_byte_or_player_BA0_mask80000_candidate(void);
+
+#pragma push
+#pragma opt_propagation off /* match: keeps deg in its own register so 65536.0f loads into $f1 before deg's u32-to-f32 branch */
+/* File 1 only. */
+void tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate(DialJob *j) {
     DialWork *w = &j->w;
     PuzzleModels *models = &D_00470090;
     PartMoveTask *part;
@@ -442,4 +446,4 @@ void Job_RunDialPuzzle(DialJob *j) {
         break;
     }
 }
-#endif
+#pragma pop

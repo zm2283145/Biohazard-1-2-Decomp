@@ -1012,10 +1012,7 @@ u32 D_00709270[4] = {
 
 /* D_00709980 is the jump table of MotEvent_Effect, built from C. */
 
-u32 D_00709A90[12] = {
-    0x00575EB4U, 0x00576548U, 0x00575EF4U, 0x00575FACU, 0x0057607CU, 0x00576114U, 0x005761D4U, 0x0057626CU,
-    0x00576338U, 0x0057641CU, 0x00000000U, 0x00000000U,
-};
+/* D_00709A90 is the jump table of select_interaction_response_code_from_actor_policy_and_contact_candidate, built from C. */
 
 /* D_00709BA0 is the jump table of Char_HasItemMatchingSelector, built from C. */
 
@@ -1093,7 +1090,4 @@ u32 D_0070E080[8] = {
 
 /* D_0070E160 retired: jump table built from C. */
 
-u32 D_0070E190[16] = {
-    0x006CAA3CU, 0x006CAB1CU, 0x006CB400U, 0x006CAB54U, 0x006CAD2CU, 0x006CAD4CU, 0x006CAFC4U, 0x006CAFE8U,
-    0x006CB030U, 0x006CB074U, 0x006CB150U, 0x006CB1C0U, 0x006CB1F4U, 0x006CB2BCU, 0x006CB36CU, 0x00000000U,
-};
+/* D_0070E190 is the jump table of tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate, built from C. */

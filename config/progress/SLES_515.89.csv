@@ -43,7 +43,7 @@ address,size,name,source
 0x52d150,384,,
 0x52d2d0,1264,Npc_EvalTimelinePose,src/game/player/player_29.c
 0x52d7c0,520,Msg_AttachThing,src/game/game_flow/messages/message_attach_f1.c
-0x52d9d0,1024,,
+0x52d9d0,1020,create_traced_surface_mark_with_forward_and_downward_fallback_candidate,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x52ddd0,228,tick_surface_mark,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x52dec0,368,Effect_CreateOwnedByMode,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x52e030,604,Effect_RunOwnedBurst,src/game/not_sorted_yet/not_sorted_yet_27.c
@@ -606,7 +606,7 @@ address,size,name,source
 0x561d20,164,Enemy_StartKind34Action,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x561dd0,928,,
 0x562170,280,average_joint_points,src/game/not_sorted_yet/not_sorted_yet_14.c
-0x562290,1904,,
+0x562290,1900,select_interaction_response_code_from_actor_policy_and_contact_candidate,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x562a00,220,test_and_apply_related_actor_interaction_admission_candidate,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
 0x562ae0,108,conditionally_encode_actor_action_and_flush_changed_record_candidate,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
 0x562b50,276,EnemySet_RecordRoomChangeAndTell,src/game/not_sorted_yet/not_sorted_yet_51.c
@@ -3113,7 +3113,7 @@ address,size,name,source
 0x64c8a0,520,CrowdProp_DrawSwayGroup,src/game/enemies/low_detail_zombie.c
 0x64cab0,544,,
 0x64ccd0,752,,
-0x64cfc0,896,,
+0x64cfc0,896,tick_six_node_curve_phases_and_random_heading_wander,src/game/enemies/low_zombie_update_crowd_f1.c
 0x64d340,1032,LowZombie_DrawCrowd,src/game/enemies/low_detail_zombie.c
 0x64d750,180,Crowd_PickRandomPointAhead,src/game/enemies/low_detail_zombie_f1.c
 0x64d810,736,,
@@ -3607,7 +3607,7 @@ address,size,name,source
 0x66ad30,152,instantiate_default_lighting_handles,src/game/rooms/lights/lights_2.c
 0x66add0,48,clear_thirty_two_cutscene_light_start_end_record_pairs,src/game/rooms/lights/lights_2.c
 0x66ae00,688,bind_cutscene_light_key_record_and_initialize_normalized_color_core_candidate,src/game/rooms/lights/lights_f1.c
-0x66b0b0,1904,,
+0x66b0b0,1900,interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate,src/game/rooms/lights/lights_5_f1.c
 0x66b820,56,sample_position_sector,src/game/rooms/lights/lights_2.c
 0x66b860,184,publish_global_light_parameter_blocks,src/game/rooms/lights/lights.c
 0x66b920,412,Weapon_SelectMotionSet,src/game/rooms/lights/weapon_select_motion_set.c

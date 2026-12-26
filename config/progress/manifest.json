@@ -1,5 +1,5 @@
 {
-  "inputs": "2246738d8337982b3ceb968ed543c65a0ac4d83dc8248d76f66fc18e2d336c7d",
+  "inputs": "e8eddea9ca15da3885cb184816e0f46877de1bbeeaf6d746d962bb2b7a12523b",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "61761ac902c1b3445c5d2da2f48be2866d3906fd8cecbe75d686be4acf8b16c9",
-    "audit": "f3ecc28532aecb3280489b5a66993ff2d55abf543c5d68c6429804b44ae1b3f3",
+    "report": "b63baf57d073eec8696bdcf12a8fe57253d415c2c193da2ee24ce386f569777f",
+    "audit": "0b00492bdd3266252010b87e866d52794a1be595f8999dab5fc6ca72653dcd23",
     "tables": {
       "main": [
         {
@@ -46071,10 +46071,9 @@
           "size": 40
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "select_interaction_response_code_from_actor_policy_and_contact_candidate",
           "address": 7379600,
-          "size": 48
+          "size": 40
         },
         {
           "name": "GammaHunter_LeapStep",
@@ -50632,10 +50631,9 @@
           "size": 44
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate",
           "address": 7397776,
-          "size": 64
+          "size": 60
         },
         {
           "name": "Job_PickOneOfTwoModels",
@@ -81599,8 +81597,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "7582b465dd6927dada3aa9f7c2a955272000ab2aa5c994ab72cb1c9ad109323b",
-    "audit": "0505beb5952c18769703fdf09017a58c8852b553fdec1d731547ae4915e2664c",
+    "report": "1a070ab7c9cfbb06bbe1044c09a7a2a79b6ba947b56e4f9ecd635976aeb54a3d",
+    "audit": "f3148fad6bb978ca266e805e95cfa09025dc48f4f8174ccbe4a225eb811a093d",
     "tables": {
       "main": [
         {
@@ -138385,10 +138383,9 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "select_interaction_response_code_from_actor_policy_and_contact_candidate",
           "address": 7673360,
-          "size": 48
+          "size": 40
         },
         {
           "name": "GammaHunter_LeapStep",

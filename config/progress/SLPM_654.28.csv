@@ -5766,7 +5766,7 @@ game,initialize_category_ten_work_matrix_then_service_state_one_model_update,0x5
 game,bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree,0x541150,372,shared,src/game/player/player_29.c,False,False,True
 game,Npc_EvalTimelinePose,0x5412d0,1264,shared,src/game/player/player_29.c,False,False,True
 game,Msg_AttachThing,0x5417c0,516,version,src/game/game_flow/messages/message_attach_f1.c,False,False,True
-game,create_traced_surface_mark_with_forward_and_downward_fallback_candidate,0x5419d0,1020,original,,False,False,True
+game,create_traced_surface_mark_with_forward_and_downward_fallback_candidate,0x5419d0,1020,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,tick_surface_mark,0x541dd0,228,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,Effect_CreateOwnedByMode,0x541ec0,368,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
 game,Effect_RunOwnedBurst,0x542030,604,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
@@ -6329,7 +6329,7 @@ game,SlidingModel_FinishCycle,0x575890,80,shared,src/game/not_sorted_yet/effects
 game,Enemy_StartKind34Action,0x5758e0,160,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,push_shape_contacts_outside_sliding_model_xz_rectangle_candidate,0x575980,916,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,average_joint_points,0x575d20,280,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
-game,select_interaction_response_code_from_actor_policy_and_contact_candidate,0x575e40,1900,original,,False,False,True
+game,select_interaction_response_code_from_actor_policy_and_contact_candidate,0x575e40,1900,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,test_and_apply_related_actor_interaction_admission_candidate,0x5765b0,220,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,conditionally_encode_actor_action_and_flush_changed_record_candidate,0x576690,108,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,EnemySet_RecordRoomChangeAndTell,0x576700,276,shared,src/game/not_sorted_yet/not_sorted_yet_51.c,False,False,True
@@ -9360,7 +9360,7 @@ game,publish_base_lighting_block,0x681440,92,shared,src/game/rooms/lights/lights
 game,instantiate_default_lighting_handles,0x6814a0,148,shared,src/game/rooms/lights/lights_2.c,False,False,True
 game,clear_thirty_two_cutscene_light_start_end_record_pairs,0x681540,48,shared,src/game/rooms/lights/lights_2.c,False,False,True
 game,bind_cutscene_light_key_record_and_initialize_normalized_color_core_candidate,0x681570,688,version,src/game/rooms/lights/lights_f1.c,False,False,True
-game,interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate,0x681820,1892,draft,src/game/rooms/lights/lights_5_f1.c,False,True,True
+game,interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate,0x681820,1892,version,src/game/rooms/lights/lights_5_f1.c,False,False,True
 game,sample_position_sector,0x681f90,56,shared,src/game/rooms/lights/lights_2.c,False,False,True
 game,publish_global_light_parameter_blocks,0x681fd0,184,shared,src/game/rooms/lights/lights.c,False,False,True
 game,Weapon_SelectMotionSet,0x682090,412,shared,src/game/rooms/lights/weapon_select_motion_set.c,False,False,True
@@ -10164,7 +10164,7 @@ game,Job_ReleaseCameraAndPlayerFlag,0x6c9ae0,180,version,src/game/not_sorted_yet
 game,signal_category_nine_variant,0x6c9ba0,212,shared,src/game/not_sorted_yet/not_sorted_yet_22.c,False,False,True
 game,Job_RunThreePieces,0x6c9c80,2976,version,src/game/not_sorted_yet/room_puzzle_jobs_f1.c,False,False,True
 game,Job_StepPairVerticalCurve,0x6ca820,288,shared,src/game/not_sorted_yet/job_step_pair_vertical_curve.c,False,False,True
-game,tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate,0x6ca940,2780,original,,False,False,True
+game,tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate,0x6ca940,2780,version,src/game/not_sorted_yet/room_puzzle_jobs_f1.c,False,False,True
 game,Job_PickOneOfTwoModels,0x6cb420,1524,version,src/game/not_sorted_yet/not_sorted_yet_38_f1.c,False,False,True
 game,Job_SpawnShotEffectAndLight,0x6cba20,236,version,src/game/not_sorted_yet/not_sorted_yet_38_f1.c,False,False,True
 game,Job_TurnRoomModelsAndBack,0x6cbb10,1004,version,src/game/not_sorted_yet/not_sorted_yet_38_f1.c,False,False,True

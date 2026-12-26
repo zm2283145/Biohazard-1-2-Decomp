@@ -1105,10 +1105,7 @@ u32 D_007513E0[12] = {
 /* D_00751530 is the jump table of actor_action_five_primary_dispatch, built from C. */
 /* D_007515C0 is the jump table of MotEvent_Effect, built from C. */
 
-u32 D_00751610[12] = {
-    0x0057A954U, 0x0057AFE8U, 0x0057A994U, 0x0057AA4CU, 0x0057AB1CU, 0x0057ABB4U, 0x0057AC74U, 0x0057AD0CU,
-    0x0057ADD8U, 0x0057AEBCU, 0x00000000U, 0x00000000U,
-};
+/* D_00751610 is the jump table of select_interaction_response_code_from_actor_policy_and_contact_candidate, built from C. */
 
 /* D_00751640 is the jump table of GammaHunter_LeapStep, built from C. */
 /* D_007516A0 is the jump table of RegisLicker_FallToFloorStep, built from C. */

@@ -611,7 +611,7 @@ game	0057A6E0	18	func_0057A6E0	C	55E740 55EB00
 game	0057A730	24	func_0057A730	C	55E740 55EFB0
 game	0057A790	48	func_0057A790	C	
 game	0057A850	35	func_0057A850	C	57D7B0
-game	0057A8E0	475	select_interaction_response_code_from_actor_policy_and_contact_candidate	left	57B050 611720
+game	0057A8E0	475	select_interaction_response_code_from_actor_policy_and_contact_candidate	C	57B050 611720
 game	0057B050	124	test_and_apply_related_actor_interaction_admission_candidate	C	639F10 63C9E0 57DEA0 57E260 57B240 57E190
 game	0057B240	67	Char_GetSideOfRange	C	57E050 57E3B0
 game	0057B350	27	conditionally_encode_actor_action_and_flush_changed_record_candidate	C	6E7E20 6E7C90
