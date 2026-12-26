@@ -4322,7 +4322,7 @@ game	006C4510	23	is_item_page_ready	C
 game	006C4570	60	item_shows_count	C	
 game	006C4660	38	is_countable_item	C	
 game	006C4700	57	test_same_content_inventory_pair	C	
-game	006C47F0	431	func_006B4C70	left	6C4510 6C4570 6C4660 6C4700
+game	006C47F0	431	func_006B4C70	C	6C4510 6C4570 6C4660 6C4700
 game	006C4EB0	65	draw_item_count_digits	C	6C91A0
 game	006C4FC0	28	draw_held_item_marker	C	6C91A0
 game	006C5030	162	draw_item_counts	C	6C4570 6C4EB0 6C4FC0

@@ -593,6 +593,8 @@ void initialize_map_texture_three_palettes(s32 a, u8 *p, s32 tbp, MapView *m) {
 
 #ifdef VERSION_F2
 s32 scenario_silences_map_close(void);
+#endif
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
 extern s32 D_0076A700[];
 #endif
 /* The map parts (byte 1 of each) of the floor room is on that belong to this scenario's
@@ -630,8 +632,8 @@ void list_room_map_parts(s32 room, s32 *parts) {
             return;
         }
         f += n;
-#ifdef VERSION_F2
-        q = (u8 *)(f->parts + (u32)D_0076A700[0]);    /* File 2 keeps the map file's address here */
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
+        q = (u8 *)(f->parts + (u32)D_0076A700[0]);    /* File 2 and PAL File 1 keep the map file's address here */
 #else
         q = (u8 *)(f->parts + (s32)gOptions.mapBuf);
 #endif
@@ -669,7 +671,11 @@ s32 find_floor_of_room(u8 room, s16 y) {
     u8 *buf;
     u32 i;
 
+#ifdef VERSION_F1_PAL
+    buf = (u8 *)D_0076A700[0];
+#else
     buf = gOptions.mapBuf;
+#endif
     st = &gMapScreen;
     for (i = 0; i < st->nfloors; i++) {
         floors = st->floors;

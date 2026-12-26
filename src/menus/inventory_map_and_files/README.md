@@ -144,6 +144,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `draw_message_subtitle` | Draws the current message as subtitles: one or two centred lines at the bottom, the second text in vertical layout on the right, fading out in the last 20 ... |
 | `load_storage_cells` | Copies the local player's thirty-two storage items into the panel's cells, with their item information |
 | `test_same_content_inventory_pair` | Tells whether the two inventory entries hold the same content in a way that lets them stack or pair up |
+| `func_006B4C70` | Draws the bottom info area of the item screen: the picked item's name, the highlighted item's name, count or ammo, the combine or exchange prompt (including ... |
 | `count_sprites` | How many sprites there are in the list (it ends with a negative id) |
 | `draw_options_screen` | Draws the options screen: the frame, the row labels and each setting's value, the row under the cursor in bright colours |
 | `deactivate_type_four_position_records` | Frees every type-four record, then packs the pool so that the used records come first |

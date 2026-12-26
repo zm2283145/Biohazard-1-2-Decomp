@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-15 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+14 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -52,7 +52,6 @@ The inventory screen, the item box, the map, the file reader and item messages.
 |---|---|---|---|---|
 | `store_position_record` | `game` 006B9A20 | 76 | [draft](../../src/menus/inventory_map_and_files/files_and_map_13_f1.c#L634) | Puts a position record into the table of 64 position records: a type 5 record is stored as type 4, a used slot with the same id is replaced, and when the table is full the oldest record is dropped to ... |
 | `func_006AE0F0` | `game` 006AE0F0 | 159 | [draft](../../src/menus/inventory_map_and_files/files_and_map_13_f1.c#L307) | Fills player n's item cells of the item screen from the player's pockets: the first four and, for a player in state 6 who is not us, the extra ones after them, up to the player's item count ... |
-| `func_006B4C70` | `game` 006B4C70 | 431 | [files_and_map_3.c](../../src/menus/inventory_map_and_files/files_and_map_3.c) | Called by draw\_inventory\_screen. Calls is\_item\_page\_ready, item\_shows\_count, is\_countable\_item |
 
 ## Libraries: engine
 

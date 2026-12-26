@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-112 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+111 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -200,7 +200,6 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `init_files_background` | `game` 006B5960 | 309 | [map_screen_loading_port_f2.c](../../src/menus/inventory_map_and_files/map_screen_loading_port_f2.c) | Its name says: init files background |
 | `draw_player_item_panel` | `game` 006C5750 | 347 | [files_and_map_3.c](../../src/menus/inventory_map_and_files/files_and_map_3.c) | As in the other game: Draws one character's status card, item slot frames, cursor highlights, item icons and special slot on the item screen |
 | `func_006AA210` | `game` 006B9B10 | 415 | [files_background_f2.c](../../src/menus/inventory_map_and_files/files_background_f2.c) | As in the other game: Queues the inventory screen's background sprites: the ECG scrolling strip tinted for the local player's health level, the four player pocket backdrops, the selected slot cursor, ... |
-| `func_006B4C70` | `game` 006C47F0 | 431 | [files_and_map_3.c](../../src/menus/inventory_map_and_files/files_and_map_3.c) | Called by draw\_inventory\_screen. Calls is\_item\_page\_ready, item\_shows\_count, is\_countable\_item |
 
 ## Libraries: engine
 

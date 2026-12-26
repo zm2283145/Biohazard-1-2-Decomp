@@ -4231,7 +4231,7 @@ game	006B49A0	23	is_item_page_ready	C
 game	006B4A00	56	item_shows_count	C	
 game	006B4AE0	38	is_countable_item	C	
 game	006B4B80	57	test_same_content_inventory_pair	C	
-game	006B4C70	431	func_006B4C70	left	6B49A0 6B4A00 6B4AE0 6B4B80
+game	006B4C70	431	func_006B4C70	C	6B49A0 6B4A00 6B4AE0 6B4B80
 game	006B5330	65	draw_item_count_digits	C	6B9650
 game	006B5440	28	draw_held_item_marker	C	6B9650
 game	006B54B0	164	draw_item_counts	C	6B4A00 6B5330 6B5440

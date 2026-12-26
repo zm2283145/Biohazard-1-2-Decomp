@@ -537,6 +537,200 @@ s32 test_same_content_inventory_pair(InvEntry *a, InvEntry *b) {
     return 0;
 }
 
+extern InvCell *D_00720B84[];
+extern InvCell *D_00720B88[];
+extern u8 D_00389740[];
+extern u8 D_0048C014[];
+extern u8 D_00720BA1[];
+extern u8 D_00720BA3[];
+extern u8 D_00720BE1[];
+extern u8 D_00720BE2[];
+extern s32 D_00723EE0[];
+extern u8 D_00723F96[];
+extern u8 D_00723F97[];
+extern char D_0070DD60[];
+extern char D_0070DD70[];
+extern char D_0070DD80[];
+extern char D_0070DD88[];
+extern char D_0070DD90[];
+extern char D_0070DDA0[];
+extern char D_0070DDA8[];
+extern char D_0070DDB0[];
+extern char D_0070DDB8[];
+s32 is_item_page_ready(void);
+s32 item_shows_count(s32 flags, u16 id);
+s32 is_countable_item(s32 id);
+char *get_inventory_action_help_text_unchecked(s32 id);
+char *get_plain_yes_no_label_unchecked(s32 n);
+
+#define FORMAT_CELL_NAME(buf, c) \
+    do { \
+        if ((c)->name == NULL) { \
+            if ((c)->fromScene == 0) { \
+                sprintf(buf, D_0070DD60, (c)->content); \
+            } else { \
+                sprintf(buf, D_0070DD70, (c)->content); \
+            } \
+        } else { \
+            sprintf(buf, D_0070DD80, (c)->name); \
+        } \
+    } while (0)
+
+/* Draws the bottom info area of the item screen: the picked item's name, the highlighted item's name, count or
+   ammo, the combine or exchange prompt (including the yes/no choice), and the item's description line.
+   Both games. */
+void func_006B4C70(void) {
+    char buf1[256];
+    char buf2[256];
+    InvCell *held;
+    s32 y;
+    s32 hasHeld;
+    InvCell *sel;
+    InvCell *c;
+    s32 cnt;
+    s32 part;
+
+    if (D_0023BFBC->unk3073 != 0) {
+        D_0023BFBC->unk3073--;
+        return;
+    }
+    y = 0x14A;
+    set_font_square_size(20);
+    held = &D_0023BFBC->unk1CA0;
+    hasHeld = D_0023BFBC->unk1CA0.present & 1;
+    if (is_item_page_ready() != 1) {
+        if (hasHeld != 0) {
+            if (D_0023BFBC->canTake == 0) {
+                return;
+            }
+            set_active_font_cursor_xy(0x9A, y);
+            set_active_font_packed_rgba(0x80508080);
+            FORMAT_CELL_NAME(buf1, held);
+            draw_text_at_cursor(buf1);
+            y += 20;
+        }
+        if ((sel = D_00720B84[0]) == NULL) {
+            return;
+        }
+        cnt = D_0023BFBC->itemCursor[D_0023BFBC->sel];
+        if ((sel->present & 1) && D_00389740[0] != cnt) {
+            if (sel->name != NULL) {
+                FORMAT_CELL_NAME(buf1, sel);
+                if (hasHeld == 0 && item_shows_count(sel->flags, sel->content) == 1) {
+                    set_active_font_packed_rgba(0x80808080);
+                    set_active_font_cursor_xy(0x9A, y);
+                    if (is_countable_item(sel->content) == 1) {
+                        sprintf(buf2, D_0070DD88, get_inventory_action_help_text_unchecked(18), sel->count);
+                    } else {
+                        sprintf(buf2, D_0070DD90, get_inventory_action_help_text_unchecked(13), sel->count);
+                    }
+                    draw_text_at_cursor(buf2);
+                }
+            } else {
+                strcpy(buf1, D_0070DDA0);
+            }
+            if (D_00720BA3[0] != 0) {
+                set_active_font_cursor_xy(0x9A, y);
+                set_active_font_packed_rgba(0x80508080);
+                draw_text_at_cursor(buf1);
+                if (D_00720B88[0] != NULL && D_00720B88[0]->name != NULL) {
+                    sprintf(buf1, D_0070DDA8, D_00720B88[0]->name);
+                    set_active_font_cursor_xy(0x9A, y + 20);
+                    set_active_font_packed_rgba(0x80508080);
+                    draw_text_at_cursor(buf1);
+                    set_active_font_cursor_xy(0x9A, y + 20);
+                    set_active_font_packed_rgba(0x80808080);
+                    if (D_00720BA1[0] == 9) {
+                        draw_text_at_cursor(get_inventory_action_help_text_unchecked(20));
+                    } else {
+                        draw_text_at_cursor(get_inventory_action_help_text_unchecked(16));
+                    }
+                } else {
+                    set_active_font_cursor_xy(0x9A, y);
+                    set_active_font_packed_rgba(0x80808080);
+                    if (D_00720BA1[0] == 9) {
+                        draw_text_at_cursor(get_inventory_action_help_text_unchecked(21));
+                    } else {
+                        draw_text_at_cursor(get_inventory_action_help_text_unchecked(17));
+                    }
+                }
+                return;
+            }
+            if (hasHeld != 0) {
+                set_active_font_cursor_xy(0x9A, y);
+                set_active_font_packed_rgba(0x80808080);
+                if (D_00723F96[0] != 0) {
+                    draw_text_at_cursor(get_inventory_action_help_text_unchecked(9));
+                    if (D_0048C014[0] >= 2) {
+                        if (D_00723F97[0] == 0) {
+                            draw_text_at_cursor(get_plain_yes_no_label_unchecked(0));
+                            draw_text_at_cursor(D_0070DDB0);
+                            set_active_font_packed_rgba(0x80000080);
+                            draw_text_at_cursor(get_plain_yes_no_label_unchecked(1));
+                            set_active_font_packed_rgba(0x80808080);
+                        } else {
+                            set_active_font_packed_rgba(0x80000080);
+                            draw_text_at_cursor(get_plain_yes_no_label_unchecked(0));
+                            set_active_font_packed_rgba(0x80808080);
+                            draw_text_at_cursor(D_0070DDB0);
+                            draw_text_at_cursor(get_plain_yes_no_label_unchecked(1));
+                        }
+                    }
+                } else {
+                    if (test_same_content_inventory_pair((InvEntry *)sel, (InvEntry *)held) != 0) {
+                        draw_text_at_cursor(get_inventory_action_help_text_unchecked(9));
+                    } else {
+                        draw_text_at_cursor(get_inventory_action_help_text_unchecked(10));
+                    }
+                }
+                set_active_font_cursor_xy(0x9A, y + 20);
+                set_active_font_packed_rgba(0x80508080);
+                draw_text_at_cursor(buf1);
+            } else {
+                set_active_font_cursor_xy(0x9A, y);
+                set_active_font_packed_rgba(0x80508080);
+                draw_text_at_cursor(buf1);
+            }
+        } else {
+            set_active_font_cursor_xy(0x9A, y);
+            if (hasHeld != 0) {
+                set_active_font_packed_rgba(0x80808080);
+                draw_text_at_cursor(get_inventory_action_help_text_unchecked(11));
+            } else {
+                set_active_font_packed_rgba(0x80508080);
+                draw_text_at_cursor(D_0070DDB8);
+            }
+        }
+        part = D_00720BE1[0];
+        if ((part == 1 && D_00720BE2[0] == 0) ||
+            (part == 2 && (D_00720BE2[0] == 0 || D_00720BE2[0] == 2))) {
+            if (sel->present != 0 && sel->text != NULL) {
+                set_active_font_cursor_xy(0x9A, y + 40);
+                set_active_font_packed_rgba(0x80808080);
+                if (D_00723EE0[0] == 0) {
+                    draw_text_at_cursor(sel->text);
+                }
+            }
+        }
+        set_active_font_cursor_xy(0x9A, y);
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        c = D_00720B84[0];
+        if (c != NULL) {
+            if (c->present & 1) {
+                if (c->name != NULL) {
+                    FORMAT_CELL_NAME(buf1, c);
+                } else {
+                    strcpy(buf1, D_0070DDA0);
+                }
+            }
+            set_active_font_cursor_xy(0x9A, 0x14A);
+            set_active_font_packed_rgba(0x80508080);
+            draw_text_at_cursor(buf1);
+        }
+    }
+}
+
 /* How many sprites there are in the list (it ends with a negative id). Static and defined before its caller:
    the original keeps the caller's sprite list in a2 across the call.
    Both games. */

@@ -9954,7 +9954,7 @@ game,is_item_page_ready,0x6b49a0,92,shared,src/menus/inventory_map_and_files/fil
 game,item_shows_count,0x6b4a00,224,version,src/menus/inventory_map_and_files/files_and_map_13_f1.c,False,False,True
 game,is_countable_item,0x6b4ae0,152,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,test_same_content_inventory_pair,0x6b4b80,228,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
-game,func_006B4C70,0x6b4c70,1724,original,,False,False,True
+game,func_006B4C70,0x6b4c70,1724,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
 game,draw_item_count_digits,0x6b5330,260,version,src/menus/inventory_map_and_files/files_and_map_12_f1.c,False,False,True
 game,draw_held_item_marker,0x6b5440,112,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,draw_item_counts,0x6b54b0,656,version,src/menus/inventory_map_and_files/files_and_map_12_f1.c,False,False,True

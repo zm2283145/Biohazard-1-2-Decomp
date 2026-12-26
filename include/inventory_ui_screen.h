@@ -177,12 +177,21 @@ typedef struct InvCell {
     u8 id;              /* 0x01: the item */
     u16 content;        /* 0x02: what the item holds (its ammo or a file's number) */
     s16 count;          /* 0x04: the quantity */
-    u8 pad6[0x48 - 6];
+    s16 unk6;
+    char name[0x40];    /* 0x08 */
     s32 flags;          /* 0x48: item_shows_count reads them */
     u8 itemId;          /* 0x4C: the item's type */
-    u8 unk4D[2];
+    union {
+        u8 unk4D[2];
+        struct {
+            u8 fromScene; /* 0x4D: a room's own item, named by the room's scene record */
+            u8 unk4E;
+        };
+    };
     s8 unk4F;           /* 0x4F */
-    u8 unk50[0x98 - 0x50 + INVCELL_EXTRA];
+    u8 unk50[4];
+    char text[0x40 + INVCELL_EXTRA]; /* 0x54: what the item is */
+    u8 *icon;           /* 0x94: its icon's record */
 } InvCell;
 
 /* The in-game menu's state, reached through D_0023BFBC (File 2's own files call it D_0023BFBC; the game's code addresses
