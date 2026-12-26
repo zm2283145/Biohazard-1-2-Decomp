@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-18 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+16 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -24,8 +24,6 @@ Code whose place nobody has worked out yet.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `func_00548520` | `game` 00548520 | 179 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L541) | Spawns the hit effects of a shot fx owned by owner, by the owner's kind (byte 3) and the effect kind: kinds 0 and 2 one effect at pos (or fx's position), kind 3 the same dropped to a floor of kind ... |
-| `Char_FindThingInView` | `game` 0062D700 | 209 | [draft](../../src/game/not_sorted_yet/character_common_work.c#L87) | The nth enemy in o's view, nearest first, or NULL. It has to be up and about (0xC94 bit 0 clear), within range, at most 300 above and 100 below, in sight, and within half of fov of o's heading: by ... |
 | `Enemy_RunKnockbacks` | `game` 00577870 | 212 | [draft](../../src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c#L195) | Runs an enemy's two knockbacks (a push that fades out), with their strengths in defs |
 | `func_00590D90` | `game` 00590D90 | 216 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Calls Zone\_Alloc, create\_type84\_proxy, create\_inactive\_type85\_proxy |
 

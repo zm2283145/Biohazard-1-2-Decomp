@@ -95,7 +95,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate`.
+| Function | What it does |
+|---|---|
+| `interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate` | Moves a cutscene light's work on by one frame: between its key and the next one (position by a curve, colours, radius and the last value in even steps), or ... |
 
 ### [lights_6_f2.c](lights_6_f2.c)
 

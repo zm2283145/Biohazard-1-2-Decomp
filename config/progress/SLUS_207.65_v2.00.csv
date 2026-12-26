@@ -2537,9 +2537,9 @@ address,size,name,source
 0x65e750,296,apply_item_use_result,src/game/enemies/scissortail/scissortail_11.c
 0x65e880,960,,
 0x65ec40,304,,
-0x65ed70,752,,
+0x65ed70,752,Char_FindAimTarget,src/game/enemies/scissortail/scissortail_10_f1.c
 0x65f060,92,Char_PickAimTarget,src/game/not_sorted_yet/character_common_work.c
-0x65f0c0,848,,
+0x65f0c0,836,Char_FindThingInView,src/game/not_sorted_yet/character_common_work.c
 0x65f410,140,Char_IsInFrontOf,src/game/not_sorted_yet/character_common_work.c
 0x65f4a0,212,Char_ProbeAhead,src/game/player/player.c
 0x65f580,1320,Char_GetTurnSpeed,src/game/player/player.c

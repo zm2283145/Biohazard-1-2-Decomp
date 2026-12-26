@@ -5843,7 +5843,7 @@ game,Effect_UpdateSpinParticle,0x548110,352,shared,src/game/not_sorted_yet/not_s
 game,Effect_FreePartsAndSlotC,0x548270,44,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
 game,Eff_SpawnJitterBurst7B,0x5482a0,452,shared,src/game/not_sorted_yet/not_sorted_yet_5.c,False,False,True
 game,Effect_SpawnFloorBurst,0x548470,164,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
-game,func_00548520,0x548520,716,draft,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,True,True
+game,func_00548520,0x548520,716,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,Effect_InitScaledAndTinted,0x5487f0,180,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,func_005488B0,0x5488b0,32,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,func_005488D0,0x5488d0,156,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
@@ -8262,7 +8262,7 @@ game,func_0062CF10,0x62cf10,944,shared,src/game/enemies/scissortail/scissortail_
 game,Char_UpdateHeldItem,0x62d2c0,232,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
 game,Char_FindAimTarget,0x62d3b0,752,version,src/game/enemies/scissortail/scissortail_10_f1.c,False,False,True
 game,Char_PickAimTarget,0x62d6a0,92,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
-game,Char_FindThingInView,0x62d700,836,draft,src/game/not_sorted_yet/character_common_work.c,False,True,True
+game,Char_FindThingInView,0x62d700,836,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
 game,Char_IsInFrontOf,0x62da50,140,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
 game,Char_ProbeAhead,0x62dae0,212,shared,src/game/player/player.c,False,False,True
 game,Char_GetTurnSpeed,0x62dbc0,1320,shared,src/game/player/player.c,False,False,True

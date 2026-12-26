@@ -75,8 +75,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Player_PutAwayHandItem` | Our own player puts the item in hand away: it is remembered in unkC7F, and item event 0x20 (unkD92) is raised |
 | `Char_PickAimTarget` | Picks what to aim at: the nearest enemy within the weapon's range (its byte 0xA, times 100) |
 
-Drafts that do not match the game yet: `Char_FindThingInView`.
-
 ### [collision_and_npc_movement.c](collision_and_npc_movement.c)
 
 | Function | What it does |
@@ -363,6 +361,7 @@ Drafts that do not match the game yet: `Enemy_RunKnockbacks`.
 | `Effect_RunStepByType` | Runs an effect's current step from the table for its type |
 | `Effect_StartWithNoMotion` | Shows an effect, clears its movement, loads its time from its data and runs step 1 |
 | `Effect_SpawnFloorBurst` | Creates a burst effect at a point, then drops the point down to the floor and emits a short delayed burst there |
+| `func_00548520` | Spawns the hit effects of a shot fx owned by owner, by the owner's kind (byte 3) and the effect kind: kinds 0 and 2 one effect at pos (or fx's position), kind ... |
 | `Effect_InitScaledAndTinted` | Fills in an effect of type 13 from a parameter block: its scale, then an optional new tint and size |
 | `Zone_FindContainingPoint` | Returns the data of the newest zone of kind 12 with this key when the point is inside it, else NULL |
 | `Shot_Free` | Gives a shot back to its pool of 64 and unlinks it from the active list; returns 0 when the pool is already full |
@@ -420,7 +419,7 @@ Drafts that do not match the game yet: `Enemy_RunKnockbacks`.
 | `S32Val7680` |  |
 | `SceneColorProg_TickGlobal` | Steps the active channel group of a global scene colour effect and writes its scaled colour offsets to the global scene lighting state while its script mask ... |
 
-Drafts that do not match the game yet: `Map_AddTileSprite`, `func_00548520`.
+Drafts that do not match the game yet: `Map_AddTileSprite`.
 
 ### [job_ask_three_choices_f1.c](job_ask_three_choices_f1.c)
 
@@ -888,6 +887,8 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `average_joint_points` | The average of up to two points fixed to joints: each offset is turned by its joint's matrix and moved to the joint; joints below 0 are skipped |
 | `Effect_SpawnCeilingDebris` | The debris an alpha hunter brings down as it drops into the room: effect 0x7D 100 units above it after a delay, and 8 pieces of 0x7E, each 120 units above it ... |
 | `push_shape_contacts_outside_sliding_model_xz_rectangle_candidate` |  |
+| `select_interaction_response_code_from_actor_policy_and_contact_candidate` | Chooses an enemy's reaction code (0..5) toward its target from policy mode unkC27 (0..9), distance and sight checks |
+| `create_traced_surface_mark_with_forward_and_downward_fallback_candidate` | Traces 300 units along dir from pos (or 300 units straight down from the end point when nothing is hit) and spawns a surface mark (effect 3 on walls, 4 on ... |
 
 ### [not_sorted_yet_15.c](not_sorted_yet_15.c)
 
@@ -1492,8 +1493,7 @@ Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_W
 | Function | What it does |
 |---|---|
 | `Job_RunThreePieces` | The puzzle of the three pieces: shows each piece in its place once its event flag is set, or sets that flag and shows it when a player has just put it there |
-
-Drafts that do not match the game yet: `Job_RunDialPuzzle`.
+| `tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate` |  |
 
 ### [room_puzzle_jobs_f2.c](room_puzzle_jobs_f2.c)
 

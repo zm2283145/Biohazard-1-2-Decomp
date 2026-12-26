@@ -79,23 +79,23 @@ void Actor_QueueTagged(DrawObjFull *o) {
     }
 }
 
-#ifdef NON_MATCHING   /* 202 instructions against 209, 170 differ: registers, and where the loop is set up */
-/* The nth enemy in o's view, nearest first, or NULL. It has to be up and about (0xC94 bit 0 clear), within range, at
-   most 300 above and 100 below, in sight, and within half of fov of o's heading: by the direction kept in the
-   relation tables, or with mode 1 by the line from o's bone 11 to the bone others look at.
-   File 1 only. */
-Thing *Char_FindThingInView(DrawObjFull *o, s32 mode, s16 fov, u8 nth, f32 range) {
-    Vec3 eye;
-    Vec3 to;
-    s32 half;
-    u8 n;
-    u8 i;
-    Relation *rel;
-    Thing *t;
-    u8 *list;
+typedef struct {
+    u8 pad[0x820];
+    FlBone *bones[1];
+} ModelBones;
 
-    i = 0;
-    n = 0;
+#pragma push
+#pragma optimization_level 4 /* match: -O4 keeps &list[i] across the loop and places mode and list in $s6/$s7 */
+Thing *Char_FindThingInView(DrawObjFull *o, s32 mode, s16 fov, u8 nth, f32 range) {
+    Vec3 to;
+    Vec3 eye;
+    Thing *t;
+    Relation *rel;
+    u8 *list;
+    u8 i;
+    u8 n;
+
+    i = n = 0;
     if (o->type == 0) {
         list = D_003840E0[o->kind];
         rel = gPlayerRelations[o->kind];
@@ -103,7 +103,7 @@ Thing *Char_FindThingInView(DrawObjFull *o, s32 mode, s16 fov, u8 nth, f32 range
         list = D_00383D50[o->kind];
         rel = gNpcRelations[o->kind];
     }
-    for (half = fov / 2; list[i] != 0xFF && i < 50; i++) {
+    for (; list[i] != 0xFF && i < 50; i++) {
         t = &gEnemyPool[list[i]];
         if (t == NULL || t->active == 0 || t->model == NULL || (t->enemyFlags & 1)) {
             continue;
@@ -112,20 +112,29 @@ Thing *Char_FindThingInView(DrawObjFull *o, s32 mode, s16 fov, u8 nth, f32 range
             !(o->pos[1] - t->pos[1] <= 100.0f) || (u8)rel[list[i]].hidden != 0) {
             continue;
         }
-        if (mode != 1) {
-            if (!(flAbs((s16)(rel[list[i]].angle - o->unk92)) <= flAbs(half))) {
+        switch (mode) {
+        case 0:
+        default:
+            if (!(flAbs((s16)(rel[list[i]].angle - o->unk92)) <= flAbs(fov / 2))) {
                 continue;
             }
-        } else {
-            eye = *(Vec3 *)OBJ_BONES(o)[0xB]->world[3];
-            if (((FlBone **)t->model->blockTable)[0] != NULL) {
-                to = *(Vec3 *)((FlBone **)t->model->blockTable)[t->lookBone]->world[3];
+            break;
+        case 1:
+            eye = *(Vec3 *)((ModelBones *)o->model)->bones[0xB]->world[3];
+#ifdef VERSION_F2
+            if (t->model == NULL) {
+                to = *(Vec3 *)t->pos;
+            } else
+#endif
+            if (((ModelBones *)t->model)->bones[0] != NULL) {
+                to = *(Vec3 *)((ModelBones *)t->model)->bones[t->lookBone]->world[3];
             } else {
                 to = *(Vec3 *)t->pos;
             }
-            if (!(flAbs((s16)((s16)func_00346C50(&eye.x, &to.x) - o->unk92)) <= flAbs(half))) {
+            if (!(flAbs((s16)((s16)func_00346C50(&eye.x, &to.x) - o->unk92)) <= flAbs(fov / 2))) {
                 continue;
             }
+            break;
         }
         if (n == nth) {
             return t;
@@ -134,7 +143,7 @@ Thing *Char_FindThingInView(DrawObjFull *o, s32 mode, s16 fov, u8 nth, f32 range
     }
     return NULL;
 }
-#endif
+#pragma pop
 
 /* Moves a character by its velocity (0x4E4, in its own frame): turned by its angles, by its x and z scale unless bit 3
    of 0x54A says not, and times its speed factor. */

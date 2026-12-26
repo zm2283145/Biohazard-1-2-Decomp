@@ -521,45 +521,65 @@ void Effect_SpawnFloorBurst(void *owner, f32 *pos, s32 count) {
     }
 }
 
-#ifdef NON_MATCHING /* the original branches over a "b" for the second and fourth early returns (ours branch
-                       straight to the end), and its saved registers differ */
 extern s8 D_006D5460[];
 extern u16 D_006D53E0[][4];
 extern f32 D_006D5400[][6];
 extern u8 D_0023A7C8[8];
 void func_005488B0(Obj250L *e);
-void Effect_InitScaledAndTinted(Obj250L *e, u8 type, s16 id, f32 *params);
+void Effect_InitScaledAndTinted(Obj250L *e, s32 type, s32 id, f32 *params);
 Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s32 id, s32 variant, s32 flags, void *update);
 
-typedef struct { s16 v[4]; } ShotRot;
+typedef struct {
+    s16 v[4];
+} ShotRot;
+
+typedef struct ShotFxView {
+    u8 pad0[3];
+    u8 kind;            /* 0x03 */
+    u8 unk4;            /* 0x04 */
+    u8 unk5;            /* 0x05 */
+    u8 pad6[0x0C - 0x06];
+    s16 timer0;         /* 0x0C */
+    u8 padE[0x24 - 0x0E];
+    void *target;       /* 0x24 */
+    void *unk_28;       /* 0x28 */
+    u8 pad2C[0x32 - 0x2C];
+    u8 unk32[2];        /* 0x32 */
+    u8 pad34[0x38 - 0x34];
+    Vec3 pos;           /* 0x38 */
+    u8 pad44[0x90 - 0x44];
+    ShotRot rot90;      /* 0x90 */
+    u8 pad98[0xC0 - 0x98];
+    Vec3 vecC0;         /* 0xC0 */
+    Vec3 vecCC;         /* 0xCC */
+} ShotFxView;
 
 /* Spawns the hit effects of a shot fx owned by owner, by the owner's kind (byte 3) and the effect kind: kinds 0 and 2
    one effect at pos (or fx's position), kind 3 the same dropped to a floor of kind 0x81 (nothing when the floor is
    another kind), kind 1 five effects that follow fx, each timer0 a further step on. The effect and its scale and tint
    come from per-kind tables.
+   match: local typed views in this order place id, i, kind, fx, owner and e in $s0..$s5.
    Both games. */
-void func_00548520(Obj250L *owner, Obj250L *fx, s32 kind, f32 *pos, s16 tint) {
-    u32 id;
-    s32 i;
-    f32 *params;
-    Obj250L *e;
-    u8 *step;
+void func_00548520(void *ownerIn, void *fxIn, u32 kindIn, f32 *pos, s32 tint) {
     Vec3 at;
-    s8 row;
     u8 floor;
+    f32 *params;
+    u8 *step;
+    s32 row;
+    ShotFxView *e;
+    ShotFxView *owner;
+    ShotFxView *fx;
+    s32 k;
+    s32 i;
+    u32 id;
 
-    if (kind >= 4) {
+    owner = (ShotFxView *)ownerIn;
+    fx = (ShotFxView *)fxIn;
+    k = (s32)kindIn;
+    if (k >= 4 || owner->kind > 0x1E) {
         return;
     }
-    if (owner->kind >= 0x1F) {
-        return;
-    }
-    row = D_006D5460[owner->kind];
-    if (row < 0) {
-        return;
-    }
-    id = D_006D53E0[row][kind];
-    if (id == 0xFFFF) {
+    if ((row = D_006D5460[owner->kind]) < 0 || (id = D_006D53E0[row][k]) == 0xFFFF) {
         return;
     }
     params = D_006D5400[row];
@@ -567,7 +587,7 @@ void func_00548520(Obj250L *owner, Obj250L *fx, s32 kind, f32 *pos, s16 tint) {
         pos = (f32 *)&fx->pos;
     }
     at = *(Vec3 *)pos;
-    switch (kind) {
+    switch (k) {
     case 3:
         at.y += 200.0f;
         at.y = Coll_GetFloorHeight((f32 *)&at, &floor, 0x81);
@@ -577,22 +597,22 @@ void func_00548520(Obj250L *owner, Obj250L *fx, s32 kind, f32 *pos, s16 tint) {
         }
     case 0:
     case 2:
-        Effect_InitScaledAndTinted(Effect_SpawnStandard(NULL, (f32 *)&at, gEffectMasks[id], id, 0, 0x1A193), kind, tint,
+        Effect_InitScaledAndTinted(Effect_SpawnStandard(NULL, (f32 *)&at, gEffectMasks[id], id, 0, 0x1A193), k, tint,
                                    params);
         break;
     case 1:
         step = &D_0023A7C8[row];
         for (i = 0; i < 5; i++) {
-            e = Effect_Spawn(NULL, (f32 *)&at, 0, id, 0, 0x1A193, func_005488B0);
+            e = (ShotFxView *)Effect_Spawn(NULL, (f32 *)&at, 0, id, 0, 0x1A193, func_005488B0);
             if (e != NULL) {
-                Effect_InitScaledAndTinted(e, kind, tint, params);
+                Effect_InitScaledAndTinted((Obj250L *)e, k, tint, params);
                 e->unk5 = i;
                 e->target = fx;
                 e->unk_28 = owner;
                 e->pos = at;
-                FIELD(e, Vec3, 0xC0) = FIELD(fx, Vec3, 0xC0);
-                FIELD(e, Vec3, 0xCC) = FIELD(fx, Vec3, 0xCC);
-                FIELD(e, ShotRot, 0x90) = FIELD(fx, ShotRot, 0x90);
+                e->vecC0 = fx->vecC0;
+                e->vecCC = fx->vecCC;
+                e->rot90 = fx->rot90;
                 e->unk32[0] = owner->kind;
                 e->timer0 += (s16)(*step * i);
             }
@@ -601,11 +621,9 @@ void func_00548520(Obj250L *owner, Obj250L *fx, s32 kind, f32 *pos, s16 tint) {
     }
 }
 
-#endif
-
 /* Fills in an effect of type 13 from a parameter block: its scale, then an optional new tint and size.
    Both games. */
-void Effect_InitScaledAndTinted(Obj250L *e, u8 type, s16 id, f32 *params) {
+void Effect_InitScaledAndTinted(Obj250L *e, s32 type, s32 id, f32 *params) {
     if (e != NULL) {
         e->kind = 0xD;
         e->unk4 = type;

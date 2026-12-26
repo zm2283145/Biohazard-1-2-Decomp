@@ -6050,7 +6050,7 @@ game,Effect_UpdateSpinParticle,0x547ad0,352,version,src/game/not_sorted_yet/not_
 game,Effect_FreePartsAndSlotBF2,0x547c30,44,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
 game,Eff_SpawnJitterBurst7B,0x547c60,452,shared,src/game/not_sorted_yet/not_sorted_yet_5.c,False,False,True
 game,Effect_SpawnFloorBurst,0x547e30,164,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
-game,func_00548520,0x547ee0,716,draft,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,True,True
+game,func_00548520,0x547ee0,716,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,Effect_InitScaledAndTinted,0x5481b0,180,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,func_005488B0,0x548270,32,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,func_005488D0,0x548290,156,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
@@ -8538,7 +8538,7 @@ game,func_00631EE0,0x631ee0,1036,original,,False,False,True
 game,update_held_item,0x6322f0,296,version,src/game/player/player_28_f2.c,False,False,True
 game,Char_PickEnemyInReach,0x632420,820,version,src/game/player/char_pick_near_enemy_f2.c,False,False,True
 game,Char_PickAimTarget,0x632760,364,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
-game,Char_FindThingInView,0x6328d0,864,draft,src/game/not_sorted_yet/character_common_work.c,False,True,True
+game,Char_FindThingInView,0x6328d0,864,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
 game,Char_IsInFrontOf,0x632c30,140,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
 game,Char_ProbeAhead,0x632cc0,212,shared,src/game/player/player.c,False,False,True
 game,Char_GetTurnSpeed,0x632da0,1304,original,,False,False,True
