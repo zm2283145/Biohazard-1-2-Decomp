@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-106 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+105 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -127,7 +127,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `Char_GetTurnSpeed` | `game` 00632DA0 | 326 | [player.c](../../src/game/player/player.c) | As in the other game: How fast the character turns this frame (0x10000 a turn): by its action, condition and weapon, doubled at 30 fps; while aiming (0xBA0 & 0x2000) scaled by how far it has to turn |
 | `func_0062B8A0` | `game` 0062B8A0 | 332 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Calls select\_category\_motion\_with\_previous\_state\_blend\_and\_special\_initial\_frame\_policy, activate\_actor\_animation\_track\_banks, attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet |
 | `instantiate_table_driven_render_effect_or_delayed_effect_spawner` | `game` 00661170 | 396 | [char_hits_bleeding_and_head_turn_f2.c](../../src/game/player/char_hits_bleeding_and_head_turn_f2.c) | As in the other game: Looks up `abs(id)` in D\_006DFAB0 and allocates either a delayed spawner (when bit 0x100 is set and id >= 0) or an active multi-part render effect attached to `on` at `pos` and ... |
-| `Face_UpdateEyes` | `game` 005F6790 | 444 | [draft](../../src/game/player/player.c#L1027) | Turns face n's eyes: each bone of each eye toward a point ahead of the head, pulled by its motion and drifting (0xE58), within its limits |
 | `func_00608D70` | `game` 00608D70 | 489 | [shoulder_partner.c](../../src/game/player/shoulder_partner.c) | Calls Char\_GetLinked, Char\_TakeMotionChange, Char\_SaveStart |
 
 ## Game: rooms

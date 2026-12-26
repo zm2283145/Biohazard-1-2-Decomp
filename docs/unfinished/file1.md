@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-7 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+6 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -22,7 +22,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate` | `game` 0055CEF0 | 87 | [draft](../../src/game/player/player_29.c#L36) | Returns the first nonzero entry of an actor's motion variant list, or the entry read last |
-| `Face_UpdateEyes` | `game` 005E9600 | 444 | [draft](../../src/game/player/player.c#L1027) | Turns face n's eyes: each bone of each eye toward a point ahead of the head, pulled by its motion and drifting (0xE58), within its limits |
 
 ## Menus: inventory map and files
 

@@ -1020,123 +1020,146 @@ void Char_LinkFace(DrawObjFull *o) {
     }
 }
 s32 get_push_past_sphere(f32 *p, f32 *c, f32 *dir, f32 *out, f32 r);
+
+typedef struct {
+    EyeDef *p[4];
+} EyeDefs;
+
+/* match: narrowing inside an int-taking inline numbers the s16 index after the -1 test so D_006DB6E0 stays in $a1 */
+static inline s16 Eye_Narrow(s32 id) {
+    s16 idx = id;
+
+    return idx;
+}
+
 /* Turns face n's eyes: each bone of each eye toward a point ahead of the head, pulled by its
    motion and drifting (0xE58), within its limits.
    Both games. */
-#ifdef NON_MATCHING   /* stack layout and register allocation; logic follows the asm */
 void Face_UpdateEyes(DrawObjFull *o, u8 n) {
-    f32 m[16];
-    f32 pm[16];
-    f32 hm[16];
-    EyeDef *defs[4];
-    f32 wpos[3];
-    f32 v[3];
-    f32 y[3];
-    f32 x[3];
-    f32 out[3];
-    f32 c[3];
-    f32 d[3];
-    f32 a[3];
-    f32 tgt[3];
-    f32 pos[3];
     f32 dir[3];
+    f32 pos[3];
+    f32 tgt[3];
+    f32 a[3];
+    f32 d[3];
+    f32 c[3];
+    f32 out[3];
+    f32 x[3];
+    f32 y[3];
+    f32 v[3];
+    f32 lv[3];
+    f32 wpos[3];
+    EyeDef *defs[4];
+    f32 hm[16];
+    f32 pm[16];
+    f32 m[16];
+    FlBone **bones;
+    u16 first;
+    s32 count;
+    u8 *eyes;
+    s32 end;
+    s16 k;
+    s32 ki;
     s16 *l;
     s16 i;
     s16 cnt;
-    s16 k;
-    s16 j;
+    s16 limIdx;
     s16 b;
-    u16 first;
-    s32 end;
-    FlBone **bones;
+    s16 j;
     FlBone **bp;
-    EyeDef **dp;
     f32 *e;
-    s32 count;
-    f32 rx;
     f32 ry;
-    u8 *eyes;
+    f32 rx;
 
     l = D_006DB6C0[n];
+    i = 0;
     cnt = 0;
-    for (i = 0; i < 4; i++) {
+    for (; i < 4; i++) {
         if (*l == -1) {
             break;
         }
-        defs[i] = &D_006DB6E0[*l++];
+        defs[i] = &D_006DB6E0[Eye_Narrow(*l)];
         cnt++;
+        l++;
     }
     count = cnt;
     if (count == 0) {
         return;
     }
     bones = OBJ_BONES(o);
-    flmatCopy(hm, bones[0x15]->world[0]);
-    for (k = 0; k < count; k++) {
-        if (defs[k]->ofs != -1) {
-            flvecCopy(c, D_006DB740[defs[k]->ofs]);
+    /* match: earlier lives of bp and e sort their inner-loop lives below &defs[ki] ($s3) and j ($s2) into $s1/$s0 */
+    bp = &bones[0x15];
+    e = (*bp)->world[0];
+    flmatCopy(hm, e);
+    for (k = 0; (ki = k) < count; k++) {
+        /* match: separate struct view of defs keeps 0x1D0 folded into lw here instead of hoisting addiu */
+        EyeDefs *dv = (void *)defs;
+        EyeDef *d0 = dv->p[ki];
+
+        if (d0->ofs != -1) {
+            flvecCopy(c, D_006DB740[d0->ofs]);
             flvecApplyMat33_2(c, OBJ_BONES(o)[0xA]->world[0]);
         }
-        dp = &defs[k];
         a[0] = 0.0f;
-        a[1] = D_006DB780[(*dp)->aim];
+        a[1] = D_006DB780[defs[ki]->aim];
         a[2] = 0.0f;
-        v[0] = D_006DB790[(*dp)->pos][0];
-        v[1] = D_006DB790[(*dp)->pos][1];
-        v[2] = D_006DB790[(*dp)->pos][2];
+        v[0] = D_006DB790[defs[ki]->pos][0];
+        v[1] = D_006DB790[defs[ki]->pos][1];
+        v[2] = D_006DB790[defs[ki]->pos][2];
         flvecApplyMat33_2(v, hm);
         func_003404F0(a, a, v);
-        eyes = (u8 *)o + k * 0x48;
-        first = D_006DB730[(*dp)->bones][0];
-        end = D_006DB730[(*dp)->bones][1];
+        eyes = (u8 *)o + ki * 0x48;
+        first = D_006DB730[defs[ki]->bones][0];
+        end = D_006DB730[defs[ki]->bones][1];
         for (j = 0, b = first; b < end; b++, j++) {
             bp = &bones[b];
             flmatGetTrans(pos, (*bp)->world[0]);
-            flmatGetTrans(v, (*bp)->local[0]);
+            flmatGetTrans(lv, (*bp)->local[0]);
             if (j == 0) {
                 flmatCopy(pm, hm);
             } else {
                 flmatMul(m, (*bp)->parent->local[0], pm);
                 flmatCopy(pm, m);
             }
-            flvecApplyMat33_2(v, pm);
-            func_003404F0(wpos, &pm[12], v);
-            v[1] = -10.0f;
-            v[2] = 0.0f;
-            v[0] = 0.0f;
-            flvecApplyMat33(dir, v, (*bp)->world[0]);
+            flvecApplyMat33_2(lv, pm);
+            func_003404F0(wpos, &pm[12], lv);
+            lv[1] = -10.0f;
+            lv[2] = 0.0f;
+            lv[0] = 0.0f;
+            flvecApplyMat33(dir, lv, (*bp)->world[0]);
             PointToPoint(d, pos, wpos);
-            Vec3_Scale(d, d, D_006DB7C0[(*dp)->pull]);
+            Vec3_Scale(d, d, D_006DB7C0[defs[ki]->pull]);
             func_003404F0(dir, dir, d);
             flvecOuterProduct(x, dir, a);
             flvecOuterProduct(y, x, dir);
             flvecNormalize(y);
             Vec3_Scale(y, y, flvecInnerProduct(y, a));
-            e = (f32 *)(eyes + 0xE58 + j * 0x24);
+            e = (f32 *)(eyes + ((u32)((DrawObjFull *)0)->eyes) + j * 0x24);
             func_003404F0(e, e, y);
             func_003404F0(dir, dir, e);
             func_003404F0(tgt, wpos, dir);
             flmatInvert(m, pm);
-            if ((*dp)->ofs == -1) {
+            if (defs[ki]->ofs == -1) {
                 d[0] = -dir[0];
                 d[1] = -dir[1];
                 d[2] = -dir[2];
                 flvecApplyMat33_2(d, m);
                 flvecNormalize(d);
             } else {
-                if (get_push_past_sphere(tgt, bones[0x15]->world[3], c, out, D_006DB850[(*dp)->reach][j])) {
+                rx = ((f32 *)D_006DB850)[defs[ki]->reach * 2 + j];
+                if (get_push_past_sphere(tgt, OBJ_BONES(o)[0x15]->world[3], c, out, rx)) {
                     func_003404F0(tgt, tgt, out);
                 }
                 PointToPoint(d, wpos, tgt);
                 flvecApplyMat33_2(d, m);
                 flvecNormalize(d);
             }
-            if ((j == 0 || ((*dp)->flags & 1)) && (*dp)->lim != -1) {
-                f32 *lim = D_006DB7D0[(*dp)->lim];
+            if ((j == 0 || (defs[ki]->flags & 1)) && (limIdx = defs[ki]->lim) != -1) {
+                f32 *lim = D_006DB7D0[limIdx];
 
+                /* match: Vec3 view in the upper-bound check lets the back end share d[0] in $f0 */
                 if (d[0] < lim[0]) {
                     d[0] = lim[0];
-                } else if (!(d[0] <= lim[1])) {
+                } else if (!(((Vec3 *)d)->x <= lim[1])) {
                     d[0] = lim[1];
                 }
                 if (d[1] < lim[2]) {
@@ -1158,12 +1181,11 @@ void Face_UpdateEyes(DrawObjFull *o, u8 n) {
             flvecCopy((*bp)->local[0], &m[0]);
             flvecCopy((*bp)->local[1], &m[4]);
             flvecCopy((*bp)->local[2], &m[8]);
-            Vec3_Scale(e, e, D_0023ABB0[(*dp)->decay]);
+            Vec3_Scale(e, e, D_0023ABB0[defs[ki]->decay]);
         }
     }
     flCalcTransSI(bones[first], hm);
 }
-#endif
 
 /* Both games. */
 // src: MH1-SYM 0x0028CD20

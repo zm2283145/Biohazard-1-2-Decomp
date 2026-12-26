@@ -1989,7 +1989,7 @@ game	005F6260	20	Actor_StartBoneEffectOnFrame	C	545580 5B0640
 game	005F62B0	30	func_005E91A0	C	
 game	005F6330	91	Char_LinkFace	C	5F6E80
 game	005F64A0	188	Char_UpdateFace	C	5F7600 5F6790 5F6E80
-game	005F6790	444	Face_UpdateEyes	left	6CDC60
+game	005F6790	444	Face_UpdateEyes	C	6CDC60
 game	005F6E80	44	Face_LinkBones	C	
 game	005F6F30	56	hit_cap_pk	C	
 game	005F7010	21	hit_sphr_sphr	C	

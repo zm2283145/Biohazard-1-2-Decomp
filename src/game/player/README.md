@@ -416,6 +416,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Player_StepHeldStill` | Our player's control step while it is held still (ST_HOLD): hidden, or shown standing (action 4, 1) |
 | `Face_LinkBones` | Links the face's bones (a list ended by 0xFF) to their parents |
 | `Char_LinkFace` | Links the bones of the character's face, picked by kind, costume, NPC model and the zombie form (0x54D); nothing for a character without one (0xFF) |
+| `Face_UpdateEyes` | Turns face n's eyes: each bone of each eye toward a point ahead of the head, pulled by its motion and drifting (0xE58), within its limits |
 | `hit_cap_pk` |  |
 | `Char_FaceType` | Which face tables o uses: its type, or for online players 0 (0xFF: none) by 0xFAC |
 | `Char_FaceForm` | A player's face table: 1 once 0xBB4 is set, else 3 (zombie form 1) or 0 |
@@ -488,8 +489,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepPickUp` | Action 1/0x16: picking up item unkC7A (Char_StartPickUp): (0-2) the motion for its height (or a carried one's), (3) until the frame it's taken, then asks for ... |
 | `Char_StepTakeInHand` | Action 1/0x2F: taking item unkC7F in hand (Char_StartUseItem): (0) the motion, the item into the hand (or put away if it's the one held), its effect's frames; ... |
 | `vec_add_yz` |  |
-
-Drafts that do not match the game yet: `Face_UpdateEyes`.
 
 ### [player_f2.c](player_f2.c)
 

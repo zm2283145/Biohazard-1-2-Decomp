@@ -7953,7 +7953,7 @@ game,Actor_StartBoneEffectOnFrame,0x5f6260,80,version,src/game/not_sorted_yet/no
 game,func_005E91A0,0x5f62b0,120,shared,src/game/player/player_8.c,False,False,True
 game,Char_LinkFace,0x5f6330,364,shared,src/game/player/player.c,False,False,True
 game,Char_UpdateFace,0x5f64a0,752,shared,src/game/player/player.c,False,False,True
-game,Face_UpdateEyes,0x5f6790,1776,draft,src/game/player/player.c,False,True,True
+game,Face_UpdateEyes,0x5f6790,1776,shared,src/game/player/player.c,False,False,True
 game,Face_LinkBones,0x5f6e80,176,shared,src/game/player/player.c,False,False,True
 game,hit_cap_pk,0x5f6f30,224,shared,src/game/player/player.c,False,False,True
 game,hit_sphr_sphr,0x5f7010,84,shared,src/game/player/sphere_capsule.c,False,False,True

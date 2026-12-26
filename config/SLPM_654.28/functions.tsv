@@ -1921,7 +1921,7 @@ game	005E8620	736	GammaHunter_PlayMotionEvents	C	578DB0
 game	005E91A0	30	func_005E91A0	C	
 game	005E9220	91	Char_LinkFace	C	5E9CF0
 game	005E9390	155	Char_UpdateFace	C	5EA470 5E9600 5E9CF0
-game	005E9600	444	Face_UpdateEyes	left	6BDDF0
+game	005E9600	444	Face_UpdateEyes	C	6BDDF0
 game	005E9CF0	44	Face_LinkBones	C	
 game	005E9DA0	56	hit_cap_pk	C	
 game	005E9E80	21	hit_sphr_sphr	C	
