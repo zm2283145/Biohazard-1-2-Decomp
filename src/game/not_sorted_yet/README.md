@@ -422,6 +422,15 @@ Drafts that do not match the game yet: `Enemy_RunKnockbacks`.
 
 Drafts that do not match the game yet: `Map_AddTileSprite`, `func_00548520`.
 
+### [job_ask_three_choices_f1.c](job_ask_three_choices_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `MaskAnd` |  |
+| `Job_AskThreeChoicesThenReply` |  |
+
 ### [job_ask_to_use_item_f2.c](job_ask_to_use_item_f2.c)
 
 **File 2 only.**
@@ -1009,8 +1018,6 @@ Drafts that do not match the game yet: `Char_ApplyMotionRef`.
 | `Effect_RunOwnerParticleBursts` | Runs an effect's bursts of particles on its owner: one every 15 to 30 frames, and six or ten every frame, as the owner's flags ask; ends the effect when the ... |
 | `Leechman_SpawnLeechEffects` | Puts the leeches on a leech man (kind 0x1B) in scenario 0x1C: the burst controller 0xB9 (Effect_RunOwnerParticleBursts) and 25 leech effects (27 for its def 8) ... |
 
-Drafts that do not match the game yet: `Job_AskThreeChoicesThenReply`.
-
 ### [not_sorted_yet_28_f2.c](not_sorted_yet_28_f2.c)
 
 **File 2 only.**
@@ -1410,6 +1417,7 @@ Drafts that do not match the game yet: `record_hit_on_target`, `Hit_SweepSphereO
 | Function | What it does |
 |---|---|
 | `func_00550220` | Starts character `a` walking through the door whose switch is `doorId`: picks its motion and the offset it starts from by the door's state and shape, and ... |
+| `apply_ordered_action_two_control_resource_target_and_repeat_timing_policy` |  |
 | `Hit_ComputeDamage` | Works out the damage of a hit `rec` from `attacker` on `victim` (scaled by `scale`) and the class of reaction it asks for (0 to 2, written to `reactionOut`) |
 | `Hit_ComputeDamageFromFlatTable` | As Hit_ComputeDamage, for the attackers whose table is the flat D_007074B0 (by hit code and distance band, no per-kind table) |
 | `Shot_AddF` |  |
@@ -1422,8 +1430,6 @@ Drafts that do not match the game yet: `record_hit_on_target`, `Hit_SweepSphereO
 | `EnemySet_MoveToRoomOnline` | Moves an enemy's set entry to a room and tells the other players where it is (event 0x33); then refreshes the enemy the entry is linked to |
 | `Job_RunDialLock` | The three-digit dial lock: picks one of eight codes, turns the dial on the model as the player steps through the digits against a time limit (9000 frames), and ... |
 | `Job_RunLightPuzzleB` | The 4 by 4 light puzzle of Job_RunLightPuzzle with other start patterns, other toggle masks and other event flags (0x1EF and 0x11C when solved) |
-
-Drafts that do not match the game yet: `apply_ordered_action_two_control_resource_target_and_repeat_timing_policy`.
 
 ### [place_actor_from_scene_record.c](place_actor_from_scene_record.c)
 

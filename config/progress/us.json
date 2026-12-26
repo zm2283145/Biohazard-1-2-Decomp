@@ -1,5 +1,5 @@
 {
-  "inputs": "84ecf5ba15e907fc0f1766c9453e34e9354c6bbad9b179d1deae25b0598d6940",
+  "inputs": "2246738d8337982b3ceb968ed543c65a0ac4d83dc8248d76f66fc18e2d336c7d",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "78362841f2bcd5a3d8881a1cc814ee74a03444f4a157a45e24593cee5649e974",
-    "objects": "3408ee848143b20da78c5cde29f931b3d3fd076dff380e6cbb847506602d091b",
+    "audit": "15c1a38d3da22be2abe88c9c649bb566b9353728066948dba5c85dd8e4f94958",
+    "objects": "81033aad1af92ef0a8d7d4c1a757a43f7a7ac9e72318ecc02cd90f522ae04d54",
     "functions": "d7e1e6bddbbf97f58887370977c08c885ceb8576bc8ccf3f963c70fe31adc5d0",
-    "report": "1a5e2d14559edf648e115f5250711cf55170f8b8a4fcff27c9f7b904d77310c8",
+    "report": "6371435491ed526a926ed66387cb08e48b1f7c0a544a239e81e4c1902df713eb",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -876,10 +876,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "8b77a583852e5304c26985696bbc9c440541ee564de7260c299f8cbeb1a39314",
-    "objects": "cba360036a2227478f0285ea3e7fdbc347537c8803d58186950baab8189c5a88",
+    "audit": "88deeea97de1b2e538197b4846e1577d1ec351ba23a6abf96875e9cbf3babb3e",
+    "objects": "cd87db82c686f2ad9edfcdc6c7935aab943b8af981ecf38fa3776aee051413cf",
     "functions": "4e4defe7c23313d33463103ddb000dd892d6e418c07da2a16e64d9bbf0d55b66",
-    "report": "728b2578574fffce962b88590f8ec33c8a60357b0e83e6a1f564b949bc234889",
+    "report": "ed045147dc915babadb5542cb9543631bcced7882d7e0cee85547c733b5cdfd3",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1738,7 +1738,7 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "fe9ab3a4a4d7f6cd7f8cd6324a03d2698b22b840346a60a520788068d27c5cf4",
-    "objects": "979373aeb5c078a301a8d73ffbdd3f1f9c8d79ddab7a10f563ac797c607fafc1",
+    "objects": "db7a68211eaf4f1ad4187fa974ac14a093ed0fa4ee369d49b84fde1a03fe9a86",
     "functions": "7d421298680a541917557f3ed6fb4aa644b58905205a0dfbcae0ff02b80eb6e3",
     "report": "10daa110cee930f3612f7c649a60820e27c44616a80f8d405875d29553a44ec4",
     "tables": [

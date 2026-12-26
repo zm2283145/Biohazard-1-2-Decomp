@@ -412,20 +412,19 @@ s32 query_actor_rotated_probe_and_dynamic_two_bit_state_candidate(u8 *o, f32 *of
    cells round to, then the objects' own) that filter_collision_record_by_type_masks says count for want, skip and
    open: push gets the way out, n and q what the last one hit gave; the number hit.
    Both games. */
-#ifdef NON_MATCHING /* not matching: 141 instructions differ (original: 427) */
-s32 query_swept_sphere_grid_and_collect_contacts_candidate(f32 r, f32 *from, f32 *to, f32 *n, f32 *push, f32 *q, u32 want, u32 skip, s32 open) {
+#pragma push
+#pragma optimization_level 3 /* match: -O3 matches the original prologue and saved registers in both games */
+s32 query_swept_sphere_grid_and_collect_contacts_candidate(f32 *from, f32 *to, f32 *n, f32 r, f32 *push, f32 *q, u32 want, u32 skip, s32 open) {
     CollSweep sw;
     CollVec p;
     CollTri *recent[20];
-    CollTri **list;
-    CollTri *t;
-    f32 *off;
+    s32 found;
     s32 nrecent;
     s32 nhit;
-    s32 found;
+    CollTri **list;
+    CollTri *t;
     s32 cells;
     s32 quad;
-    s32 half;
     s32 i;
     s32 j;
     s32 k;
@@ -446,7 +445,7 @@ s32 query_swept_sphere_grid_and_collect_contacts_candidate(f32 r, f32 *from, f32
     *(CollVec *)sw.from = *(CollVec *)from;
     sw.r = r;
     sw.len = flvecCalcDistance(sw.pos, sw.from);
-    if (gCollGrids.g[0].unk4 >= gCollGrids.g[0].unk0) {
+    if (gCollGrids.g[0].unk0 <= gCollGrids.g[0].unk4) {
         cells = (s32)(2.0f * r / (f32)gCollGrids.g[0].unk0) + 2;
     } else {
         cells = (s32)(2.0f * r / (f32)gCollGrids.g[0].unk4) + 2;
@@ -454,17 +453,15 @@ s32 query_swept_sphere_grid_and_collect_contacts_candidate(f32 r, f32 *from, f32
     if (cells == 2) {
         quad = Coll_CellQuarter(to);
     }
-    off = D_006DB1C0[quad];
-    half = cells / 2;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
             p = *(CollVec *)to;
             if (cells == 2) {
-                p.v[0] += (f32)gCollGrids.g[0].unk0 * off[0];
-                p.v[2] += (f32)gCollGrids.g[0].unk4 * off[1];
+                p.v[0] += (f32)gCollGrids.g[0].unk0 * D_006DB1C0[quad][0];
+                p.v[2] += (f32)gCollGrids.g[0].unk4 * D_006DB1C0[quad][1];
             } else {
-                p.v[0] -= (f32)half * (f32)gCollGrids.g[0].unk0;
-                p.v[2] -= (f32)half * (f32)gCollGrids.g[0].unk4;
+                p.v[0] -= (f32)(cells / 2) * (f32)gCollGrids.g[0].unk0;
+                p.v[2] -= (f32)(cells / 2) * (f32)gCollGrids.g[0].unk4;
             }
             p.v[0] += (f32)(gCollGrids.g[0].unk0 * i);
             p.v[2] += (f32)(gCollGrids.g[0].unk4 * j);
@@ -508,7 +505,7 @@ s32 query_swept_sphere_grid_and_collect_contacts_candidate(f32 r, f32 *from, f32
             }
         }
     }
-    for (k = 0, t = D_0070E750; k < D_0023BEC4; k++, t++) {
+    for (k = 0, t = D_0070E750; k < D_0023BEC4; t++, k++) {
         if (!filter_collision_record_by_type_masks(t, want, skip, 0)) {
             continue;
         }
@@ -545,7 +542,7 @@ s32 query_swept_sphere_grid_and_collect_contacts_candidate(f32 r, f32 *from, f32
     Coll_ResolveHits(&sw, push);
     return nhit;
 }
-#endif
+#pragma pop
 /* Where sweep s crosses the plane through p with normal n (out): 1 when it starts behind it and
    ends in front, 2 the other way round; 0 when it doesn't cross (or stays on it).
    Both games. */

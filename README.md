@@ -39,8 +39,8 @@ About a tenth of File 1 and a seventh of File 2 is left, and it is the hard part
 <!-- progress -->
 | Game | Functions | Hand-written | Matching | Left |
 |---|---|---|---|---|
-| File 1 | 14,638 | 164 | 14,448 (99.8%) | 26 |
-| File 2 | 15,626 | 167 | 15,342 (99.2%) | 117 |
+| File 1 | 14,638 | 164 | 14,452 (99.8%) | 22 |
+| File 2 | 15,626 | 167 | 15,343 (99.2%) | 116 |
 
 Hand-written functions were never C (Sony's kernel call stubs, kernel-register routines, the start code).
 They're counted apart: percentages are of the other functions, so 100% can be reached.

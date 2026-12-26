@@ -5813,7 +5813,7 @@ game,Job_RollRoomPairFlags,0x544770,488,version,src/game/player/recovery_prompt_
 game,Job_SpawnShotAndEffectsFromTables,0x544960,288,shared,src/game/not_sorted_yet/not_sorted_yet_27.c,False,False,True
 game,Job_AskThenRecoverPlayer,0x544a80,308,version,src/game/player/recovery_prompt_f1.c,False,False,True
 game,Job_RunCodeMenuForTwoFlags,0x544bc0,1164,version,src/game/player/recovery_prompt_f1.c,False,False,True
-game,Job_AskThreeChoicesThenReply,0x545050,1064,draft,src/game/not_sorted_yet/not_sorted_yet_27.c,False,True,True
+game,Job_AskThreeChoicesThenReply,0x545050,1064,version,src/game/not_sorted_yet/job_ask_three_choices_f1.c,False,False,True
 game,Job_AskAllInRoomThenSetFlags,0x545480,644,shared,src/game/not_sorted_yet/not_sorted_yet_13.c,False,False,True
 game,patch_selected_color_markup,0x545710,184,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,func_005457D0,0x5457d0,112,shared,src/game/not_sorted_yet/not_sorted_yet_16.c,False,False,True
@@ -5966,7 +5966,7 @@ game,Effect_UpdateOnJoint,0x554db0,296,shared,src/game/not_sorted_yet/not_sorted
 game,actor_action_two_default_zero_stub,0x554ee0,8,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,Char_RunItemActionStep,0x554ef0,560,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,Char_ItemStepReady,0x555120,232,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
-game,apply_ordered_action_two_control_resource_target_and_repeat_timing_policy,0x555210,1024,draft,src/game/not_sorted_yet/not_sorted_yet_51.c,False,True,True
+game,apply_ordered_action_two_control_resource_target_and_repeat_timing_policy,0x555210,1024,shared,src/game/not_sorted_yet/not_sorted_yet_51.c,False,False,True
 game,Char_ItemStepRepeatUseBroad,0x555610,344,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,Char_ItemStepRepeatUseNarrow,0x555770,352,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,allow_broad_action_interrupt_only_when_ce2_bit80_and_control_mask_b3f,0x5558d0,124,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
@@ -7633,7 +7633,7 @@ game,filter_collision_record_by_type_masks,0x5e6050,388,draft,src/game/rooms/col
 game,convert_collision_header_to_type_bit,0x5e61e0,28,shared,src/game/rooms/collision/collision.c,False,False,True
 game,query_actor_rotated_probe_and_dynamic_two_bit_state_candidate,0x5e6200,360,shared,src/game/rooms/collision/collision.c,False,False,True
 game,get_collision_header_dynamic_two_bit_state_candidate,0x5e6370,104,version,src/game/rooms/collision/collision_3_f1.c,False,False,True
-game,query_swept_sphere_grid_and_collect_contacts_candidate,0x5e63e0,1708,draft,src/game/rooms/collision/collision.c,False,True,True
+game,query_swept_sphere_grid_and_collect_contacts_candidate,0x5e63e0,1708,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Coll_SphereVsTriangle,0x5e6a90,2028,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Coll_ResolveHits,0x5e7280,3836,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Coll_PushOutVector,0x5e8180,652,shared,src/game/rooms/collision/collision.c,False,False,True
@@ -9297,7 +9297,7 @@ game,RoomObj_AddCollision,0x67cb00,1368,shared,src/game/rooms/objects/objects.c,
 game,increment_room_grid_object_capacity,0x67d060,96,version,src/game/rooms/objects/objects_10_f1.c,False,False,True
 game,decrement_room_grid_object_capacity,0x67d0c0,72,version,src/game/rooms/objects/objects_10_f1.c,False,False,True
 game,test_room_grid_object_counter_below_capacity_and_not_transitioning_candidate,0x67d110,116,version,src/game/rooms/objects/objects_10_f1.c,False,False,True
-game,test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate,0x67d190,1024,draft,src/game/rooms/objects/objects_10_f1.c,False,True,True
+game,test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate,0x67d190,1024,version,src/game/rooms/objects/objects_10_f1.c,False,False,True
 game,derive_room_grid_object_entry_half_height_and_conditionally_count_candidate,0x67d590,300,version,src/game/rooms/objects/objects_f1.c,False,False,True
 game,derive_room_grid_object_exit_half_height_and_conditionally_uncount_candidate,0x67d6c0,256,version,src/game/rooms/objects/objects_f1.c,False,False,True
 game,RoomObj_MoveChar,0x67d7c0,228,shared,src/game/rooms/objects/objects_2.c,False,False,True

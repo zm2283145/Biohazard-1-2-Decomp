@@ -1516,7 +1516,7 @@ void Char_MoveCollSphere(DrawObjFull *o) {
     if (o->type == 2) {
         thing = 1;
     }
-    if (query_swept_sphere_grid_and_collect_contacts_candidate(sph[3], from, to, n, push, q, o->collMask, o->collMask2
+    if (query_swept_sphere_grid_and_collect_contacts_candidate(from, to, n, sph[3], push, q, o->collMask, o->collMask2
 , thing)) {
         to[0] += push[0];
         to[2] += push[2];

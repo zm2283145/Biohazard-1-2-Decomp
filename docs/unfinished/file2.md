@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-117 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+116 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -152,7 +152,6 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 | `func_006900C0` | `game` 006900C0 | 279 | [weapon_select_motion_set.c](../../src/game/rooms/lights/weapon_select_motion_set.c) | Calls ItemActor\_UpdateHeldOrRoom, evaluate\_float\_time\_pairs\_linear\_and\_mark\_end\_candidate |
 | `func_006B2460` | `game` 006B2460 | 297 | [rooms_4.c](../../src/game/rooms/rooms_4.c) | Called by run\_underbelly\_enemy\_set\_operation, run\_desperate\_times\_enemy\_set\_operation, func\_00545410. Calls lookup\_record\_route\_sequence\_for\_type\_bank\_and\_selector\_candidate, ... |
 | `func_0055A470` | `game` 0055A470 | 365 | [ask_and_answer_jobs_f2.c](../../src/game/rooms/ask_and_answer_jobs_f2.c) | Calls Actor\_QueueReaction, display\_indexed\_task\_message\_without\_extra\_parameter\_candidate, PlayerFlag\_Put |
-| `query_swept_sphere_grid_and_collect_contacts_candidate` | `game` 005F33D0 | 427 | [draft](../../src/game/rooms/collision/collision.c#L416) | A sphere of radius r moving from from to to against the walls (the triangles of the four cells round to, then the objects' own) that filter\_collision\_record\_by\_type\_masks says count for want, skip ... |
 | `func_0068F4A0` | `game` 0068F4A0 | 451 | [lights_4_f2.c](../../src/game/rooms/lights/lights_4_f2.c) | Called by Msg\_Play. Calls query\_floor\_height\_and\_return\_class\_with\_local\_scratch\_candidate |
 
 ## Game: scripts

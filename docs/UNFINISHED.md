@@ -1,6 +1,6 @@
 # What is left to do
 
-**143 functions are unfinished: 26 in File 1 and 117 in File 2.** 44 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**138 functions are unfinished: 22 in File 1 and 116 in File 2.** 39 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -16,10 +16,10 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Game: enemies | [5](unfinished/file1.md#game-enemies) | [20](unfinished/file2.md#game-enemies) | 9 | 2,720 | 30% |
 | Game: game flow | [1](unfinished/file1.md#game-game-flow) | [6](unfinished/file2.md#game-game-flow) | 1 | 242 | 23% |
 | Game: items | 0 | [4](unfinished/file2.md#game-items) | 1 | 267 | 30% |
-| Game: not sorted yet | [8](unfinished/file1.md#game-not-sorted-yet) | [23](unfinished/file2.md#game-not-sorted-yet) | 9 | 951 | 23% |
+| Game: not sorted yet | [6](unfinished/file1.md#game-not-sorted-yet) | [23](unfinished/file2.md#game-not-sorted-yet) | 7 | 954 | 23% |
 | Game: other characters | 0 | [2](unfinished/file2.md#game-other-characters) | 1 | 244 | 23% |
 | Game: player | [3](unfinished/file1.md#game-player) | [23](unfinished/file2.md#game-player) | 8 | 1,620 | 16% |
-| Game: rooms | [4](unfinished/file1.md#game-rooms) | [12](unfinished/file2.md#game-rooms) | 6 | 415 | 17% |
+| Game: rooms | [2](unfinished/file1.md#game-rooms) | [11](unfinished/file2.md#game-rooms) | 3 | 417 | 17% |
 | Game: scripts | 0 | [2](unfinished/file2.md#game-scripts) | 2 | 516 | 23% |
 | Game: sound | 0 | [2](unfinished/file2.md#game-sound) | 0 | 46 | 9% |
 | Game: talk | 0 | [1](unfinished/file2.md#game-talk) | 1 | 164 | 28% |
@@ -31,7 +31,7 @@ to understand the game.
 
 A shared function that both games build counts once under *Finished C*.
 
-Over the whole game: 4,874 of the games' own 13,362 finished functions are readable (36.5%).
+Over the whole game: 4,874 of the games' own 13,367 finished functions are readable (36.5%).
 
 To search this list on your own computer, without a disc: `python3 -I tools/todo.py enemies`.
 

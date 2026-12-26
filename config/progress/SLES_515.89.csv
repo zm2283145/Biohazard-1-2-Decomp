@@ -3544,7 +3544,7 @@ address,size,name,source
 0x666880,96,increment_room_grid_object_capacity,src/game/rooms/objects/objects_10_f1.c
 0x6668e0,72,decrement_room_grid_object_capacity,src/game/rooms/objects/objects_10_f1.c
 0x666930,116,test_room_grid_object_counter_below_capacity_and_not_transitioning_candidate,src/game/rooms/objects/objects_10_f1.c
-0x6669b0,1024,,
+0x6669b0,1024,test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate,src/game/rooms/objects/objects_10_f1.c
 0x666db0,304,,
 0x666ee0,256,derive_room_grid_object_exit_half_height_and_conditionally_uncount_candidate,src/game/rooms/objects/objects_f1.c
 0x666fe0,228,RoomObj_MoveChar,src/game/rooms/objects/objects_2.c

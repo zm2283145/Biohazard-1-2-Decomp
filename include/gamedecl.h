@@ -154,7 +154,7 @@ void Msg_TickCue(void);
 void clear_gameplay_ui_owner_gate_and_close_candidate(void);
 void GamePhase_Playing(void);
 f32 query_floor_height_and_return_class_with_local_scratch_candidate(const f32 *p, u8 *sub, s32 want);
-s32 query_swept_sphere_grid_and_collect_contacts_candidate(f32 r, f32 *from, f32 *to, f32 *n, f32 *push, f32 *q,
+s32 query_swept_sphere_grid_and_collect_contacts_candidate(f32 *from, f32 *to, f32 *n, f32 r, f32 *push, f32 *q,
         u32 mask, u32 mask2, s32 thing);
 void func_005E8600(void);
 void reset_runtime_route_point_records_and_count_candidate(void);   /* (game/rooms/rooms.c) clears the nodes */
@@ -364,7 +364,7 @@ void Msg_TickCue(void);
 void clear_gameplay_ui_owner_gate_and_close_candidate(void);
 void GamePhase_Playing(void);
 f32 query_floor_height_and_return_class_with_local_scratch_candidate(const f32 *p, u8 *sub, s32 want);
-s32 query_swept_sphere_grid_and_collect_contacts_candidate(f32 r, f32 *from, f32 *to, f32 *n, f32 *push, f32 *q, u32 mask, u32 mask2, s32 thing);
+s32 query_swept_sphere_grid_and_collect_contacts_candidate(f32 *from, f32 *to, f32 *n, f32 r, f32 *push, f32 *q, u32 mask, u32 mask2, s32 thing);
 void func_005E8600(void);
 void reset_runtime_route_point_records_and_count_candidate(void);   /* (pools.c) clears the nodes */
 void force_player_terminal_state(s32 a);

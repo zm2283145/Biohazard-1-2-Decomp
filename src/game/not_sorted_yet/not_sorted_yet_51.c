@@ -333,7 +333,7 @@ extern ItemSlot gRoomItems[];
 extern u8 gOptionsHalfRate[];
 s32 Char_CheckZonesAndIdle(ReadyActor *o);
 void Char_SaveStart(ReadyActor *o);
-void Char_TakeOutItem(ReadyActor *o, u8 item);
+void Char_TakeOutItem(ReadyActor *o, s32 item);
 u16 Char_GetHeldWeaponKind(ReadyActor *o);
 s32 Char_PickAimTarget(ReadyActor *o);
 s32 enter_character_specific_secondary_action_fourteen_to_twentyseven(ReadyActor *o);
@@ -350,15 +350,11 @@ void update_local_actor_resource_pose_pitch_candidate(ReadyActor *o, s32 aiming)
     } while (0)
 /* The standing ready-weapon action of a player: takes the weapon out, starts the aim, the fire or the reload from
    the buttons, and counts down the repeat delay. Returns 1 when it started another action.
-   A draft: 16 more instructions in the original (a nop after the step test and an explicit branch after the
-   character test).
    File 1 only. */
-#ifdef NON_MATCHING /* the first 0x16c bytes match; after that the original has 16 more words: a nop in the delay slot after the act[1] test and an explicit branch after the character == 0 test, which ours folds away */
 #ifdef VERSION_F1
 s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(ReadyActor *o) {
-    s32 character;
+    u8 character;
     s32 item;
-    WeaponInfo *weapon;
 
     if (o->act[1] == 1 && o->type == 0 && Char_CheckZonesAndIdle(o) != 0) {
         return 1;
@@ -387,25 +383,33 @@ s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(Re
         }
     }
 
-    character = o->character;
-    if (o->act[1] == 1 && (character == 5 || character == 1 || character == 0)) {
-        switch (o->act[2]) {
+    if (o->act[1] == 1) {
+        character = o->character;
+        switch (character) {
         case 0:
-            o->repeat = gOptionsHalfRate[0] != 0 ? D_006D5700[character] / 2.0f : D_006D5700[character];
-            break;
-        case 0xB:
-            if (character == 1) {
-                if (o->unkBCD != 1 || !(gWeapons[o->weapon].flags & 0x10000)) {
+        case 1:
+        case 5:
+            switch (o->act[2]) {
+            case 0:
+                o->repeat = gOptionsHalfRate[0] != 0 ? D_006D5700[character] / 2.0f : D_006D5700[character];
+                break;
+            case 0xB:
+                if (character == 1) {
+                    if (o->unkBCD != 1 || !(gWeapons[o->weapon].flags & 0x10000)) {
+                        break;
+                    }
+                } else if (o->unkBCD != 1 || o->condition >= 2 || !(gWeapons[o->weapon].flags & 0x800)
+                        || gRoomItems[o->item].count == 0) {
                     break;
                 }
-            } else if (o->unkBCD != 1 || o->condition >= 2 || !(gWeapons[o->weapon].flags & 0x800)
-                    || gRoomItems[o->item].count == 0) {
+                if (o->repeat <= 0) {
+                    if (!(o->flags & 0x800)) {
+                        o->act[2] = 0xC;
+                    }
+                } else {
+                    o->repeat--;
+                }
                 break;
-            }
-            if (o->repeat > 0) {
-                o->repeat--;
-            } else if (!(o->flags & 0x800)) {
-                o->act[2] = 0xC;
             }
             break;
         }
@@ -419,14 +423,17 @@ s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(Re
         START_ACTION(o, 6);
         return 1;
     default:
-        weapon = &gWeapons[o->weapon];
-        if (weapon->kind != 0xC) {
-            update_local_actor_resource_pose_pitch_candidate(o, (weapon->flags & 2) ? 1 : 0);
+        if (gWeapons[o->weapon].kind == 0xC) {
+            return 0;
+        }
+        if (gWeapons[o->weapon].flags & 2) {
+            update_local_actor_resource_pose_pitch_candidate(o, 1);
+        } else {
+            update_local_actor_resource_pose_pitch_candidate(o, 0);
         }
         return 0;
     }
 }
-#endif
 #endif
 
 /* A key of a move: the offset it reaches and the frame it is reached at (a negative frame ends the list). */

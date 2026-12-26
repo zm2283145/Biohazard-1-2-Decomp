@@ -90,7 +90,7 @@ game	00544770	122	Job_RollRoomPairFlags	C	5405F0 588E30
 game	00544960	72	Job_SpawnShotAndEffectsFromTables	C	552800 5AE470 588E30
 game	00544A80	77	Job_AskThenRecoverPlayer	C	589B70 5400E0 574ED0 574C10 540CC0 574F30 62EBF0 588E30
 game	00544BC0	291	Job_RunCodeMenuForTwoFlags	C	58EBC0 58EB70 5400E0 574ED0 586E40 574C10 574F30 574C00 574D30 586C80 5403E0 540CC0 588E30
-game	00545050	266	Job_AskThreeChoicesThenReply	left	589C20 540CC0 58EB70 545710 574C00 5403E0 5400E0 588E30
+game	00545050	266	Job_AskThreeChoicesThenReply	C	589C20 540CC0 58EB70 545710 574C00 5403E0 5400E0 588E30
 game	00545480	161	Job_AskAllInRoomThenSetFlags	C	589C20 540CC0 574ED0 574C10 574F30 634640 5403E0 5405F0 588E30
 game	00545710	46	patch_selected_color_markup	C	
 game	005457D0	28	func_005457D0	C	5403E0
@@ -243,7 +243,7 @@ game	00554DB0	74	Effect_UpdateOnJoint	C	621060
 game	00554EE0	2	actor_action_two_default_zero_stub	C	
 game	00554EF0	140	Char_RunItemActionStep	C	635970 555120 555210 555610 555770 5558D0 555950 555A40 555B30 555BF0 555C30 554EE0 555CC0 555D50 555D90 555F00 5F7EC0 5F7F00 5F7FF0 5F8110 5F81F0 5F8230 5F8270 5F82E0
 game	00555120	58	Char_ItemStepReady	C	5C1240 556800 5562F0 556680
-game	00555210	256	apply_ordered_action_two_control_resource_target_and_repeat_timing_policy	left	61D9A0 635920 5C13D0 5C1240 5562F0 556680 62D6A0 556800
+game	00555210	256	apply_ordered_action_two_control_resource_target_and_repeat_timing_policy	C	61D9A0 635920 5C13D0 5C1240 5562F0 556680 62D6A0 556800
 game	00555610	86	Char_ItemStepRepeatUseBroad	C	61D9A0 635920 555210
 game	00555770	88	Char_ItemStepRepeatUseNarrow	C	61D9A0 635920 555210
 game	005558D0	31	allow_broad_action_interrupt_only_when_ce2_bit80_and_control_mask_b3f	C	61D9A0 555210
@@ -1910,7 +1910,7 @@ game	005E6050	97	filter_collision_record_by_type_masks	left
 game	005E61E0	7	convert_collision_header_to_type_bit	C	
 game	005E6200	90	query_actor_rotated_probe_and_dynamic_two_bit_state_candidate	C	5494C0
 game	005E6370	26	get_collision_header_dynamic_two_bit_state_candidate	C	
-game	005E63E0	427	query_swept_sphere_grid_and_collect_contacts_candidate	left	5E51F0 5E5040 5E5490 5E6050 5E6A90 5E7280
+game	005E63E0	427	query_swept_sphere_grid_and_collect_contacts_candidate	C	5E51F0 5E5040 5E5490 5E6050 5E6A90 5E7280
 game	005E6A90	507	Coll_SphereVsTriangle	C	5E55D0 5E57F0
 game	005E7280	959	Coll_ResolveHits	C	5E8180 5E8410
 game	005E8180	163	Coll_PushOutVector	C	
@@ -3574,7 +3574,7 @@ game	0067CB00	342	RoomObj_AddCollision	C	67B020 549860 5E84F0
 game	0067D060	24	increment_room_grid_object_capacity	C	
 game	0067D0C0	18	decrement_room_grid_object_capacity	C	
 game	0067D110	29	test_room_grid_object_counter_below_capacity_and_not_transitioning_candidate	C	
-game	0067D190	256	test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate	left	67D8B0
+game	0067D190	256	test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate	C	67D8B0
 game	0067D590	75	derive_room_grid_object_entry_half_height_and_conditionally_count_candidate	C	67D060
 game	0067D6C0	64	derive_room_grid_object_exit_half_height_and_conditionally_uncount_candidate	C	67DA50 67D0C0
 game	0067D7C0	57	RoomObj_MoveChar	C	

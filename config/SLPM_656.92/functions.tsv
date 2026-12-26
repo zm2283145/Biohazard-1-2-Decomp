@@ -1977,7 +1977,7 @@ game	005F3070	96	filter_collision_record_by_type_masks	left
 game	005F31F0	7	convert_collision_header_to_type_bit	C	
 game	005F3210	88	query_actor_rotated_probe_and_dynamic_two_bit_state_candidate	C	549660
 game	005F3370	24	func_005F3370	C	
-game	005F33D0	427	query_swept_sphere_grid_and_collect_contacts_candidate	left	5F2210 5F2060 5F24B0 5F3070 5F3A80 5F4270
+game	005F33D0	427	query_swept_sphere_grid_and_collect_contacts_candidate	C	5F2210 5F2060 5F24B0 5F3070 5F3A80 5F4270
 game	005F3A80	507	Coll_SphereVsTriangle	C	5F25F0 5F2810
 game	005F4270	954	Coll_ResolveHits	C	5F5160 5F53F0
 game	005F5160	163	Coll_PushOutVector	C	

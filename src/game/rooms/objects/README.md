@@ -223,8 +223,9 @@ Drafts that do not match the game yet: `build_room_grid_object_pair_of_offset_qu
 | `increment_room_grid_object_capacity` | Adds one to a room grid object's count while it is below its type's capacity |
 | `decrement_room_grid_object_capacity` | Takes one off a room grid object's count while it is above zero |
 | `test_room_grid_object_counter_below_capacity_and_not_transitioning_candidate` | Tells whether a room grid object is active, not changing and below its type's capacity |
+| `test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate` | Whether the grid object in slot id can move one cell towards dir (1 +y, 2 +x, 4 -y, 8 -x): the strip of mask cells it would enter is free and no other object ... |
 
-Drafts that do not match the game yet: `test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate`, `RoomObj_AddCollision`.
+Drafts that do not match the game yet: `RoomObj_AddCollision`.
 
 ### [objects_11_f2.c](objects_11_f2.c)
 

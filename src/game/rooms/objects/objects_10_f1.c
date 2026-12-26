@@ -16,10 +16,11 @@ typedef struct {
     s8 count;
     s8 request;
     u8 direction;
+    u8 unk1E;
     s8 w;
     s8 d;
     s8 h;
-    u8 unk22[2];
+    u8 unk22;
     s32 flags;
     u8 unk28[0x14];
 } GridObject;
@@ -111,14 +112,12 @@ s32 test_room_grid_object_counter_below_capacity_and_not_transitioning_candidate
    cells it would enter is free and no other object takes the matching real cells.
    File 1 only. */
 s32 test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate(s32 id, s32 dir);
-#ifdef NON_MATCHING   /* same behaviour, 272 against 256 instructions: the early returns put the epilogue load in the branch delay slot, the slot address and id mask use other registers */
 s32 test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate(s32 id, s32 dir) {
-    GridObject *s = &gRoomObjects[(u8)id & 0x1F];
     s8 px;
     s8 py;
-    s8 edge;
-    s8 c;
+    GridObject *s = &gRoomObjects[(u8)id & 0x1F];
     s32 n;
+    s32 ret = 0;
 
     if (s == 0 || s->active == 0) {
         return 0;
@@ -133,58 +132,56 @@ s32 test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_c
     py = s->y + 1;
     switch ((u8)dir) {
     case 2:
-        edge = px + s->w;
-        c = py;
-        for (n = 0; n < s->h; n++, c++) {
-            if (gRoomGrid.taken[edge][c >> 5] & (1 << (c & 0x1F))) {
+        px += s->w;
+        for (n = 0; n < s->h; n++, py++) {
+            if (gRoomGrid.taken[px][py >> 5] & (1 << (py & 0x1F))) {
                 return 0;
             }
-            if (RoomObj_AtCell(edge - 1, c - 1) >= 0) {
+            if (RoomObj_AtCell(px - 1, py - 1) >= 0) {
                 return 0;
             }
         }
-        return 1;
+        ret = 1;
+        break;
     case 1:
-        edge = py + s->h;
-        c = px;
-        for (n = 0; n < s->w; n++, c++) {
-            if (gRoomGrid.taken[c][edge >> 5] & (1 << (edge & 0x1F))) {
+        py += s->h;
+        for (n = 0; n < s->w; n++, px++) {
+            if (gRoomGrid.taken[px][py >> 5] & (1 << (py & 0x1F))) {
                 return 0;
             }
-            if (RoomObj_AtCell(c - 1, edge - 1) >= 0) {
+            if (RoomObj_AtCell(px - 1, py - 1) >= 0) {
                 return 0;
             }
         }
-        return 1;
+        ret = 1;
+        break;
     case 8:
-        edge = px - 1;
-        c = py;
-        for (n = 0; n < s->h; n++, c++) {
-            if (gRoomGrid.taken[edge][c >> 5] & (1 << (c & 0x1F))) {
+        px--;
+        for (n = 0; n < s->h; n++, py++) {
+            if (gRoomGrid.taken[px][py >> 5] & (1 << (py & 0x1F))) {
                 return 0;
             }
-            if (RoomObj_AtCell(edge - 1, c - 1) >= 0) {
+            if (RoomObj_AtCell(px - 1, py - 1) >= 0) {
                 return 0;
             }
         }
-        return 1;
+        ret = 1;
+        break;
     case 4:
-        edge = py - 1;
-        c = px;
-        for (n = 0; n < s->w; n++, c++) {
-            if (gRoomGrid.taken[c][edge >> 5] & (1 << (edge & 0x1F))) {
+        py--;
+        for (n = 0; n < s->w; n++, px++) {
+            if (gRoomGrid.taken[px][py >> 5] & (1 << (py & 0x1F))) {
                 return 0;
             }
-            if (RoomObj_AtCell(c - 1, edge - 1) >= 0) {
+            if (RoomObj_AtCell(px - 1, py - 1) >= 0) {
                 return 0;
             }
         }
-        return 1;
-    default:
-        return 0;
+        ret = 1;
+        break;
     }
+    return ret;
 }
-#endif
 
 /* Slot s's box (its cells, at least 300 units high unless it has side areas) as collision
    walls; a side with something within 90 units in front of it is pushed out by that much.

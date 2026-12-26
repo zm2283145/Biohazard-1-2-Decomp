@@ -30,7 +30,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Coll_ResolveHits` | Turns this frame's wall touches (D_0070EE50 on) into one push for sweep s, added to push (no longer than D_00239E70 of the move): faces each push; edges only ... |
 | `Coll_PutOnFloor` | Puts out's position (0x30) on the floor under p: p's x and z, the floor's height; out's start becomes the matrix tilting to the floor |
 
-Drafts that do not match the game yet: `filter_collision_record_by_type_masks`, `query_swept_sphere_grid_and_collect_contacts_candidate`.
+Drafts that do not match the game yet: `filter_collision_record_by_type_masks`.
 
 ### [collision_f2.c](collision_f2.c)
 

@@ -243,7 +243,7 @@ address,size,name,source
 0x585180,8,actor_action_two_default_zero_stub,src/game/not_sorted_yet/not_sorted_yet.c
 0x585190,560,Char_RunItemActionStep,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5853c0,232,Char_ItemStepReady,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
-0x5854b0,1024,,
+0x5854b0,1024,apply_ordered_action_two_control_resource_target_and_repeat_timing_policy,src/game/not_sorted_yet/not_sorted_yet_51.c
 0x5858b0,344,Char_ItemStepRepeatUseBroad,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x585a10,352,Char_ItemStepRepeatUseNarrow,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x585b70,124,allow_broad_action_interrupt_only_when_ce2_bit80_and_control_mask_b3f,src/game/not_sorted_yet/not_sorted_yet.c
@@ -3574,7 +3574,7 @@ address,size,name,source
 0x6af380,96,increment_room_grid_object_capacity,src/game/rooms/objects/objects_10_f1.c
 0x6af3e0,72,decrement_room_grid_object_capacity,src/game/rooms/objects/objects_10_f1.c
 0x6af430,116,test_room_grid_object_counter_below_capacity_and_not_transitioning_candidate,src/game/rooms/objects/objects_10_f1.c
-0x6af4b0,1024,,
+0x6af4b0,1024,test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate,src/game/rooms/objects/objects_10_f1.c
 0x6af8b0,304,,
 0x6af9e0,256,derive_room_grid_object_exit_half_height_and_conditionally_uncount_candidate,src/game/rooms/objects/objects_f1.c
 0x6afae0,228,RoomObj_MoveChar,src/game/rooms/objects/objects_2.c
