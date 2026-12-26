@@ -992,7 +992,7 @@ game	00597380	5	RoomCamera_SetOverride	C
 game	005973A0	31	Zone_ResetPool	C	
 game	00597420	49	Zone_Alloc	C	
 game	005974F0	49	Zone_Free	C	
-game	005975C0	224	CollisionProxy_LoadRoomRecords	left	597420 59C120 59C4F0 59A7C0 59CAB0
+game	005975C0	224	CollisionProxy_LoadRoomRecords	C	597420 59C120 59C4F0 59A7C0 59CAB0
 game	00597940	25	dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate	C	
 game	005979B0	1016	collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate	C	5436E0 5C8A10 597380 5430A0 543730 588DA0 544020 543FD0 543100 59A140
 game	00598990	221	func_00598990	left	5440F0 59A140
@@ -2310,7 +2310,7 @@ game	006133F0	227	Enemy_ScoreTargetInView	C	57DEA0 57E190 63C9E0 611000 6137F0 6
 game	00613780	26	Enemy_ForgetTargets	C	
 game	006137F0	211	func_00605140	left	613B40
 game	00613B40	8	func_00605490	C	
-game	00613B60	35	Enemy_FadeAwareness	left	
+game	00613B60	35	Enemy_FadeAwareness	C	
 game	00613BF0	44	derive_positive_counter	C	
 game	00613CA0	20	Enemy_IsPointInHeadingRange	C	
 game	00613CF0	34	Thing_IsInView	C	

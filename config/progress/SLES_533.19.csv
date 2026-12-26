@@ -2852,7 +2852,7 @@ address,size,name,source
 0x6aeef0,104,Enemy_ForgetTargets,src/game/enemies/targeting/targeting.c
 0x6aef60,864,,
 0x6af2c0,36,func_00605490,src/game/enemies/targeting/targeting.c
-0x6af2f0,144,,
+0x6af2f0,140,Enemy_FadeAwareness,src/game/enemies/targeting/targeting.c
 0x6af380,176,derive_positive_counter,src/game/enemies/targeting/targeting_2.c
 0x6af430,80,Enemy_IsPointInHeadingRange,src/game/enemies/targeting/targeting_f2.c
 0x6af480,136,Thing_IsInView,src/game/enemies/targeting/targeting.c

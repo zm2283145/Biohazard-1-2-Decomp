@@ -92,6 +92,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_ShowHitEffect` | Puts the hit effect on one of four places of the hit motion's part (at random), turned to face back along the hit in the horizontal plane |
 | `Enemy_GetRandomLongWait` | One of D_006F78C0's waits at random, in game frames (at least 1) |
 | `func_00605490` | Whether entry i of D_0023AC78 has any of mask's bits |
+| `Enemy_DecayInterest` | Lowers how well t knows a player (group 0) or NPC (group 1), by a step that shrinks as the divisor grows; it goes back to 0 when it leaves 0 to 0x1FFF |
 | `write_length10_yaw_forward_xz_leaving_y_unchanged_candidate` | Writes a step of 10 units in direction ang to out's x and z; y stays as it was |
 | `Enemy_ScoreTargetInView` | Updates t's interest in target from proximity, sight cone and close range, or decays it when unseen |
 
@@ -103,8 +104,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Enemy_GetAngleToPoint` | The angle, seen from above, from the enemy's heading to the direction of (x, z): positive one way round, negative the other |
 | `Enemy_PickNpcTarget` | Looks through the ten NPCs for the nearest one that t knows well enough (its interest in the NPC above range) and keeps it as the best target; a nearer one ... |
-
-Drafts that do not match the game yet: `Enemy_DecayInterest`.
 
 ### [targeting_f2.c](targeting_f2.c)
 

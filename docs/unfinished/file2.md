@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-111 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+109 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -23,7 +23,6 @@ One folder or file per enemy, and what they share.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `Enemy45_IsStrongerHit` | `game` 005E9A70 | 19 | [draft](../../src/game/enemies/zombie/zombie_f2.c#L801) | Whether it is in action 3, step 0, after a hit of any kind but 0 (byte 0x140) |
-| `Enemy_FadeAwareness` | `game` 00613B60 | 35 | [draft](../../src/game/enemies/targeting/targeting_f2.c#L215) | Lowers how well t knows a player, NPC or enemy, by a step that shrinks as kind's divisor grows; it goes back to 0 when it leaves 0 to 0x1FFF. |
 | `func_006D0CA0` | `game` 006D0CA0 | 93 | [enemy_steps_and_timers_f2.c](../../src/game/enemies/enemy_steps_and_timers_f2.c) | Called by Thanatos\_StepStand. Calls Enemy\_FindNextRouteDoorPose, Thanatos\_GetRoomFloorBand, func\_006D4BB0 |
 | `func_00683140` | `game` 00683140 | 104 | [draft](../../src/game/enemies/zombie/zombie_16_f2.c#L477) | Probes the point 25 units ahead of the actor: by the interaction status read from the room masks it either advances the action to motion 0x34 or checks the probe result, hands over to the category ... |
 | `Enemy58_BreakWithLightB` | `game` 006B5150 | 120 | [type_58_run_actions_f2.c](../../src/game/enemies/type_58/type_58_run_actions_f2.c) | Its name says: Enemy58 BreakWithLightB |
@@ -78,7 +77,6 @@ Code whose place nobody has worked out yet.
 | `func_005AF2E0` | `game` 005AF2E0 | 138 | [not_sorted_yet.c](../../src/game/not_sorted_yet/not_sorted_yet.c) | Called by func\_00631EE0, func\_006B3030. Calls Effect\_SpawnStandard, Effect\_SetTint, func\_00544E90 |
 | `func_005B0DC0` | `game` 005B0DC0 | 195 | [not_sorted_yet_2.c](../../src/game/not_sorted_yet/not_sorted_yet_2.c) | Called by Job\_RunSwitchedLamps, func\_005B2C80. Calls Effect\_AllocForId, Effect\_SelectVariant |
 | `spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate` | `game` 005AF680 | 221 | [char_lerp_breath_nodes.c](../../src/game/not_sorted_yet/char_lerp_breath_nodes.c) | As in the other game: Makes the effect group for a contact kind (below 0x44) at pos, by the resource D\_006D7B30 gives it: none for -1; 0x46 and 0x4B, 0x79 (with resource 0x2A), 0x50 (moving at 2 each ... |
-| `CollisionProxy_LoadRoomRecords` | `game` 005975C0 | 224 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_30_f2.c#L397) | Builds one collision proxy for each record in the room's proxy list |
 | `Zone_Trigger` | `game` 005AE270 | 264 | [not_sorted_yet_2.c](../../src/game/not_sorted_yet/not_sorted_yet_2.c) | As in the other game: Sets off the trigger zone that a character or enemy of the given kind steps into at a position (the first by its order number, within 200 units below to its bottom); r is the ... |
 | `Zone_FindEnemyTargetPose` | `game` 00550110 | 272 | [not_sorted_yet_8.c](../../src/game/not_sorted_yet/not_sorted_yet_8.c) | Its name says: Zone FindEnemyTargetPose |
 | `func_005B22E0` | `game` 005B22E0 | 277 | [motions_shots_and_room_part_tasks.c](../../src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c) | Called by Effect\_SpawnContactByKind, emit\_actor\_contact\_effect\_from\_random\_model\_node\_and\_related\_actor\_candidate. Calls Effect\_Spawn, func\_0068E020 |

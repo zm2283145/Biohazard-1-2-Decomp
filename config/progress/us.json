@@ -1,5 +1,5 @@
 {
-  "inputs": "8ae8e59a40b216e2de870f9b845010eb3ed189430b0914301149d9fdd22afb53",
+  "inputs": "3a6f0684bc6457348485883e7508f04c1ba58719d0e7a05490e196f9c3eca209",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "8f80aafb0f5cc86d08fa5d63f19991b3c030c84b03aa86bfea119723e71577e4",
-    "objects": "fe38b9d1adbdce229e1fd40fbf74d3971e0ae7ea791af440c24dc916c6bf6f1c",
+    "audit": "ff9699489201795afa95ae79b62ad81def7b18e8a5282e09daafffb807b7235b",
+    "objects": "e87d565876d6b0e646e2c93ee1b696bc8187f542f51ce383b3c87c52dbafb439",
     "functions": "d7e1e6bddbbf97f58887370977c08c885ceb8576bc8ccf3f963c70fe31adc5d0",
-    "report": "5fcf5873ec0d3c333eec9c10625f85f3ec013104b36300c92c0c6f72d5ef75bc",
+    "report": "4a8f0c5296ffcd902bc643b0e7b7805eb1104b3a85fa8d42cbe7b81ef402d623",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -886,10 +886,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "5750e88f47e1586c8ec5e49043aa538136bc0a83d0ce837d224e352710abae3c",
-    "objects": "d863998f47f9a0f9ddfa27ab03681910e42f8a78d95a0c6c80ea81223c42a365",
+    "audit": "00da8329990a18fa348f17e625775591f6362fae3e7be6663e85483da2fe464e",
+    "objects": "16c8f0c666ee60936bbea89e30cb37aec03aa45aa48b31dcdf07e4abfebf9853",
     "functions": "4e4defe7c23313d33463103ddb000dd892d6e418c07da2a16e64d9bbf0d55b66",
-    "report": "03071ce2711bf7bf077afcc53630d91004da6056d3c6b289cf075f7b9b3918d4",
+    "report": "8d5b0bac0e2f49ec8f2ab2e4621e09e3fcca10230ecf6e55bc361a9a758a3158",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1757,10 +1757,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "3f81869e2ec0183f01b2fd7e09090dfea385fe5dbbf4f0b5a40b051771f124cd",
-    "objects": "43e87c2f17ec593a786a1cf7a490ab0057b12415b7a085dbef2f23038304e108",
+    "audit": "6c4c5e6aa90512087ecd7e876d25361b36489b055cd35f821e0746a30af63069",
+    "objects": "87ed08227104ff7b111ca01fcdb63a07113d61cf107072cdc361f0e2fd400ff3",
     "functions": "7d421298680a541917557f3ed6fb4aa644b58905205a0dfbcae0ff02b80eb6e3",
-    "report": "44bfc772e56c8f572cdfb109bc154a7d4a47160223f24a20c967440b472e5ccb",
+    "report": "2c1d64087ac7ee82b44df7aee36c98e0d784309effedbc90b5ded036770e2b03",
     "tables": [
       {
         "name": "Actor_PlaceAtSwitch",
@@ -1906,6 +1906,11 @@
         "name": "RoomCam_SetUp",
         "address": 7998208,
         "size": 40
+      },
+      {
+        "name": "CollisionProxy_LoadRoomRecords",
+        "address": 7998384,
+        "size": 56
       },
       {
         "name": "Char_RunDeathAction",

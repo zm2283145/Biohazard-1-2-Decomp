@@ -16,9 +16,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
+| `Neptune_PickStartPosition` | Puts the shark at its start position: x 450 with the target's z, facing a quarter turn; two times in three it moves z to 5700 plus 100 times a roll of 0 to 19 |
 | `Neptune_WaitForPlayerStep` | Action 1, step 0 |
-
-Drafts that do not match the game yet: `Neptune_PickStartPosition`.
 
 ### [neptune_shark_f1.c](neptune_shark_f1.c)
 

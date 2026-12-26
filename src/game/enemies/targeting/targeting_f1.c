@@ -91,16 +91,3 @@ void Enemy_PickNpcTarget(Thing *t, s16 range) {
         }
     }
 }
-
-#ifdef NON_MATCHING   /* 25 of 34 instructions differ: the original masks divisorIdx first, adds the group and slot
-                         offsets in another order and folds 0xBF8 into the load and the store */
-/* Lowers how well t knows a player (group 0) or NPC (group 1), by a step that shrinks as the divisor grows; it goes
-   back to 0 when it leaves 0 to 0x1FFF.
-   File 1 only. */
-void Enemy_DecayInterest(Thing *t, s32 unused, u8 divisorIdx, u8 group, u8 slot) {
-    t->interest[group][slot] = t->interest[group][slot] - (s16)(0x9C4 / D_006FB4C0[divisorIdx] + 1);
-    if (t->interest[group][slot] < 0 || t->interest[group][slot] >= 0x2000) {
-        t->interest[group][slot] = 0;
-    }
-}
-#endif

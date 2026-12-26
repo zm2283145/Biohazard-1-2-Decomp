@@ -68,6 +68,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Char_StepCollSphere` | Keeps last frame's collision sphere (0x1AC), then moves it towards the one it is changing to (0xCB8) over the frames left in 0xCB2 |
 | `Actor_QueueTagged` | Queues the character for this frame's later work, unless bit 2 of 0x54A or the game state's unk28 says not: request (1, 0) for an NPC or, online, another ... |
+| `Char_FindThingInView` |  |
 | `Char_RotatedDisplacement` | likely: Char_ApplyVelocity (high; it only does what the line above says) |
 | `Char_UpdateMatrix` | The character's world matrix (at 0x50) from its angles and position, its facing (0xA8), and the frame's pushes (0xD8 in its own frame, 0xE4 in the world's) ... |
 | `Char_UpdateHeldItem` | Uses the item in hand, as bit 31 of unkBA0 asked |
@@ -308,6 +309,7 @@ Drafts that do not match the game yet: `RoomCamera_UpdateOverride`.
 | `Knockback_StartRandomPair` | Sets up an enemy's two knockbacks to wait 2 frames, with arguments from one of four pairs picked at random (0xFF means none) |
 | `build_up_alignment_quaternion_for_one_or_two_modes_candidate` | Builds the turn that lines a direction up with a fixed axis: kind 1 is one turn, kind 2 two turns multiplied together, any other kind is no turn |
 | `build_direction_pair_quaternion_from_normalized_sum_candidate` | Builds the turn that carries direction a onto direction b (from the normalised sum of the two, their outer and inner products) |
+| `Enemy_RunKnockbacks` |  |
 | `Enemy_HasTouchedCharacter` | Tells whether the character that an enemy has touched still exists (the second one it touched, or the first when there is no second) |
 | `configure_all_animation_tracks_from_category_motion_descriptor_candidate` | Starts a motion on all of an enemy's motion tracks, from the motion table of its type |
 | `Enemy_StartMotionOnTrack` | Starts a motion on one motion track of an enemy, from the motion table of its type |
@@ -1563,6 +1565,7 @@ Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_W
 | `Zone_Free` | Takes a zone out of the active list and puts it back among the free ones; returns 0 if those are full |
 | `func_005902F0` | Tells whether a point (100 units up) is within a distance of the camera taken from a table by range; never while the hold byte is set |
 | `Zone_Alloc` | Takes a cleared zone from the free ones and links it in (as the newest when `at` is 0, else as the oldest); NULL when none is free |
+| `VER_LABEL` |  |
 | `create_type84_proxy` | For a door zone (kind 0), makes a zone of kind 0x84: the same box in the door model's frame, with its two corners nearest the model's plane pushed half its ... |
 | `create_inactive_type85_proxy` | Makes a zone of kind 0x85 (starting off) for a kind-2 zone: the same box with its corners 60 units either side of the model's plane |
 | `reset_collision_proxy_type_five_contact_status_fields_candidate` | Resets the parameters of a zone of kind 5 and turns it off |
@@ -1577,8 +1580,6 @@ Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_W
 | `Zone_GetKind6Value` | Gives the value (2 or 6) of the first kind-6 zone with this id that has one of those values; -1 when there is none |
 | `Zone_CreateKind86` | Makes a zone of kind 0x86 from a copy of a footprint and two heights; NULL when no zone is free |
 | `Zone_StartReactionOnTouch` | Decides how a player or enemy that touches a room object's zone (kinds 2, 4, 5 and 6; kind 3 does nothing) reacts: ladder or door route when motionKind is ... |
-
-Drafts that do not match the game yet: `Zone_LoadRoomZones`.
 
 ### [variant_e_motion_chain.c](variant_e_motion_chain.c)
 

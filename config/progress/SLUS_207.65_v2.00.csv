@@ -2232,7 +2232,7 @@ address,size,name,source
 0x6367c0,104,Enemy_ForgetTargets,src/game/enemies/targeting/targeting.c
 0x636830,848,,
 0x636b80,36,func_00605490,src/game/enemies/targeting/targeting.c
-0x636bb0,144,,
+0x636bb0,136,Enemy_DecayInterest,src/game/enemies/targeting/targeting.c
 0x636c40,176,derive_positive_counter,src/game/enemies/targeting/targeting_2.c
 0x636cf0,160,Thing_IsInView,src/game/enemies/targeting/targeting.c
 0x636d90,280,periodically_recompute_target_heading_and_return_limited_turn_step_candidate,src/game/enemies/targeting/targeting.c
@@ -3953,7 +3953,7 @@ address,size,name,source
 0x6cc990,608,Neptune_Init,src/game/enemies/neptune_shark/neptune_shark_f1.c
 0x6ccbf0,32,Neptune_Move,src/game/enemies/neptune_shark/neptune_shark_actions_f1.c
 0x6ccc10,160,Neptune_WaitForPlayerStep,src/game/enemies/neptune_shark/neptune_shark.c
-0x6cccb0,224,,
+0x6cccb0,212,Neptune_PickStartPosition,src/game/enemies/neptune_shark/neptune_shark.c
 0x6ccd90,276,Neptune_FindPlayerInTriggerBox,src/game/enemies/neptune_shark/neptune_shark_trigger_box_f1.c
 0x6cceb0,820,Neptune_SwimRoute,src/game/enemies/neptune_shark/neptune_shark_f1.c
 0x6cd1f0,160,Neptune_TargetPlayerInAction21,src/game/enemies/neptune_shark/neptune_shark_pick_target_f1.c

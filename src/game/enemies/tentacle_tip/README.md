@@ -38,7 +38,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `TentacleTip_F32Val` | Identity helper that keeps t->pos[1] and t->pos[2] as the left add.s operand like g_mutant_f1.c |
-| `TentacleTip_Init` | the substate of action 5 for a tip already cut off |
+| `TentacleTip_Init` |  |
 | `TentacleTip_ApplyRootMotion` | Rotates and scales the current animation frame's root displacement for attacks, climbs, or normal movement and adds it to t->pos |
 
 ### [shared_actions.c](shared_actions.c)

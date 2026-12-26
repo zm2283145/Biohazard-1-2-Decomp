@@ -6956,7 +6956,7 @@ game,RoomCamera_SetOverride,0x597380,20,shared,src/game/not_sorted_yet/task_pool
 game,Zone_ResetPool,0x5973a0,124,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,True,False,True
 game,Zone_Alloc,0x597420,196,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,Zone_Free,0x5974f0,196,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
-game,CollisionProxy_LoadRoomRecords,0x5975c0,896,draft,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,True,True
+game,CollisionProxy_LoadRoomRecords,0x5975c0,896,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate,0x597940,100,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate,0x5979b0,4064,shared,src/game/game_flow/door_zones.c,False,False,True
 game,func_00598990,0x598990,884,original,,False,False,True
@@ -8274,7 +8274,7 @@ game,Enemy_ScoreTargetInView,0x6133f0,908,shared,src/game/enemies/targeting/targ
 game,Enemy_ForgetTargets,0x613780,104,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,func_00605140,0x6137f0,844,original,,False,False,True
 game,func_00605490,0x613b40,32,shared,src/game/enemies/targeting/targeting.c,False,False,True
-game,Enemy_FadeAwareness,0x613b60,140,draft,src/game/enemies/targeting/targeting_f2.c,False,True,True
+game,Enemy_FadeAwareness,0x613b60,140,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,derive_positive_counter,0x613bf0,176,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,Enemy_IsPointInHeadingRange,0x613ca0,80,version,src/game/enemies/targeting/targeting_f2.c,False,False,True
 game,Thing_IsInView,0x613cf0,136,shared,src/game/enemies/targeting/targeting.c,False,False,True

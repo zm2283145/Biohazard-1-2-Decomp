@@ -25,14 +25,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [giant_spider/](giant_spider) | The giant spider (enemy type 7): it walks on floors, walls and ceilings, attacks, spits, leaps and drops down | 80 |
 | [leechman/](leechman) | The Leech Man (enemy type 27): choosing what to do next, and where it stands against its victim | 63 |
 | [licker/](licker) | The licker (enemy type 0): how it clings to floors, walls and ceilings, moves between them and attacks | 128 |
-| [neptune_shark/](neptune_shark) | The mutant shark Neptune (enemy type 26): its shadow and the shapes a hit is tested against | 22 |
+| [neptune_shark/](neptune_shark) | The mutant shark Neptune (enemy type 26): its shadow and the shapes a hit is tested against | 23 |
 | [placement/](placement) | Placing the room's enemies, and running them every frame | 26 |
 | [queen_leech/](queen_leech) | The Queen Leech (enemy type 19), a boss: its moves, the tables it picks them from, and the bursts of its death | 41 |
 | [regis_licker/](regis_licker) | The Regis Licker (enemy type 20): what a hit does to it, and its tongue slash aimed up or down at its target | 35 |
 | [rusted_rods/](rusted_rods) | The rusted steel rods of the Queen Leech fight (enemy type 56): some follow the Queen Leech, others fall and can hit a player | 14 |
 | [scissortail/](scissortail) | The scissortail (enemy type 36): walking its route, turning away, closing in, and dropping from the ceiling | 97 |
 | [severed_arms/](severed_arms) | The pair of severed arms (enemy type 59): how they grab a player, let go, and where a hit on them lands | 39 |
-| [targeting/](targeting) | Angles, distances and choosing who to attack | 55 |
+| [targeting/](targeting) | Angles, distances and choosing who to attack | 56 |
 | [tentacle_tip/](tentacle_tip) | The severed tentacle tip (enemy type 55): it drops in, crawls, clings to a player and falls dead | 58 |
 | [thanatos/](thanatos) | The Thanatos Tyrant (enemy type 43): it chases its target, strikes, and follows players from room to room | 89 |
 | [type_30/](type_30) | Enemy type 30, probably the small creatures the G mutant lets loose: their moves, attacks, being hurt and dying | 64 |

@@ -123,6 +123,7 @@ void Enemy_FadeAwareness(Thing *t, u32 dist, u8 kind, u8 row, u8 col);
 void Enemy_PickEnemyTarget(Thing *t, s32 range);
 extern u8 gEnemyPool[][0xDB0];
 #endif
+/* Both games. */
 s32 Thing_PickTarget(Thing *t, s32 range) {
     if (t->scripted == 1) {
         return 0;
@@ -446,6 +447,24 @@ s16 Enemy_GetRandomLongWait(void) {
    Both games. */
 s32 func_00605490(u8 i, u8 mask) {
     return (D_0023AC78[i] & mask) != 0;
+}
+
+extern u32 D_006FB4C0[];
+
+/* Lowers how well t knows a player (group 0) or NPC (group 1), by a step that shrinks as the divisor grows; it goes
+   back to 0 when it leaves 0 to 0x1FFF.
+   Both games. */
+void Enemy_DecayInterest(Thing *t, u32 dist, u8 divisorIdx, u8 group, u8 slot) {
+    dist = 2500;
+#ifdef VERSION_F2
+    dist /= D_006FB4C0[divisorIdx & 7];
+#else
+    dist /= D_006FB4C0[divisorIdx];
+#endif
+    t->interest[group][slot] -= (s16)(dist + 1);
+    if (t->interest[group][slot] < 0 || t->interest[group][slot] > 0x1FFF) {
+        t->interest[group][slot] = 0;
+    }
 }
 
 /* Writes a step of 10 units in direction ang to out's x and z; y stays as it was.

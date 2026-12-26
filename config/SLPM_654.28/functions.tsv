@@ -962,7 +962,7 @@ game	00590B40	5	RoomCamera_SetOverride	C
 game	00590B60	33	Zone_ResetPool	C	
 game	00590BF0	49	Zone_Alloc	C	
 game	00590CC0	49	Zone_Free	C	
-game	00590D90	216	func_00590D90	left	590BF0 595710 595AE0 593FA0 5960A0
+game	00590D90	216	func_00590D90	C	590BF0 595710 595AE0 593FA0 5960A0
 game	005910F0	25	dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate	C	
 game	00591160	1041	collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate	C	5406B0 5C4260 590B40 5400A0 540700 583F10 540F40 540ED0 540100 64F3F0 540E10 593920
 game	005921B0	202	Zone_StartDoorWalkFromKind1	C	593920
@@ -2232,7 +2232,7 @@ game	00604D40	228	Enemy_ScoreTargetInView	C	5794A0 5797A0 636F60 602F10 605140 6
 game	006050D0	26	Enemy_ForgetTargets	C	
 game	00605140	211	func_00605140	left	605490
 game	00605490	8	func_00605490	C	
-game	006054B0	34	Enemy_DecayInterest	left	
+game	006054B0	34	Enemy_DecayInterest	C	
 game	00605540	44	derive_positive_counter	C	
 game	006055F0	40	Thing_IsInView	C	
 game	00605690	69	periodically_recompute_target_heading_and_return_limited_turn_step_candidate	C	6055F0 605540 603530
@@ -3953,7 +3953,7 @@ game	0069A200	114	Neptune_Update	C	579440 604750 69BBE0 658630 69BDA0 6031B0 69B
 game	0069A3D0	147	Neptune_Init	C	60DFA0 69BB40 69BA10 5AF010
 game	0069A620	8	Neptune_Move	C	
 game	0069A640	40	Neptune_WaitForPlayerStep	C	69A7B0 69A6E0
-game	0069A6E0	52	Neptune_PickStartPosition	left	
+game	0069A6E0	52	Neptune_PickStartPosition	C	
 game	0069A7B0	68	Neptune_FindPlayerInTriggerBox	C	6374C0
 game	0069A8C0	202	Neptune_SwimRoute	C	69ABF0 55C030 602480 69BA10 6055F0 55C4B0 605690 69BA80
 game	0069ABF0	39	Neptune_TargetPlayerInAction21	C	6374C0

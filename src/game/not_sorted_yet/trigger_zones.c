@@ -88,7 +88,7 @@ typedef struct {
     u8 unk0[VER(0xB20, 0xB20)];
     f32 mats[0x80][16];         /* 0xB20: per model (Aot p.w[3]) its matrix */
     u8 unk2B20[0x2E80 - 0x2B20];
-    u8 flags[0x4730 - 0x2E80];  /* 0x2E80 */
+    u8 flags[VER(0x4730, 0x4F40) - 0x2E80];  /* 0x2E80 */
     u8 entries[0x10][0x60];     /* 0x4730 */
 } AotWork;
 
@@ -188,7 +188,7 @@ Aot *create_type84_proxy(Aot *a);
 Aot *create_inactive_type85_proxy(Aot *a);
 void reset_collision_proxy_type_five_contact_status_fields_candidate(Aot *a);
 void reproject_only_proxy_corners_one(Aot *a);
-void Zone_LoadRoomZones(AotFile *f);
+void VER_LABEL(func_00590D90, CollisionProxy_LoadRoomRecords)(s32 *f);
 void Vec3_Sub(f32 *out, const f32 *a, const f32 *b);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 s32 is_locally_controlled_actor(DrawObjFull *o);
@@ -297,17 +297,20 @@ Aot *Zone_Alloc(s32 at) {
 /* Sets up the room's zones from the room data; their starting values come from the room script's first table. A
    draft: 123 of the original's 216 instructions differ.
    Both games. */
-#ifdef NON_MATCHING /* first draft; 123 instructions differ (original: 216) */
-void Zone_LoadRoomZones(AotFile *f) {
-    u32 i = 0;
-    u32 n = f->n;
-    u8 *st = *(u8 **)(gOptions.script + SCRIPT_FIRST_TABLE);
-    s32 *off = f->offs;
-    AotDef *d;
-    Aot *a;
-
-    for (; i < n; i++, off++) {
-        d = (AotDef *)((u8 *)f + *off);
+#pragma push
+#pragma optimization_level 4
+#pragma optimize_for_size on
+#pragma opt_dead_assignments off
+void VER_LABEL(func_00590D90, CollisionProxy_LoadRoomRecords)(s32 *f) {
+    Aot *a; u32 n; u32 i; AotDef *d; u8 *w; u8 *st; s32 *off; u8 *base;
+    i = 0;
+    w = gOptions.script + SCRIPT_FIRST_TABLE;
+    off = f;
+    n = f[1];
+    base = (u8 *)f;
+    st = *(u8 **)w;
+    for (off += 2; i < n; i++, off++) {
+        d = (AotDef *)(base + *off);
         a = Zone_Alloc(0);
         a->type = d->type;
         a->unk31 = d->unk4;
@@ -319,50 +322,59 @@ void Zone_LoadRoomZones(AotFile *f) {
         memcpy(&a->p, d->params, 0x80);
         switch (d->type) {
         case 0:
-            a->p.w[3] = st[a->p.w[0]];                  /* 0x4C */
-            D_00470090.flags[a->p.w[3]] = a->p.w[7];    /* 0x5C */
-            a->p.h[0x14] = 0xFFFF;                      /* 0x68 */
+            a->p.w[3] = st[a->p.w[0]];
+            D_00470090.flags[a->p.w[3]] = a->p.w[7];
+            a->p.h[0x14] = 0xFFFF;
             a->on = 1;
-            a->p.w[0xB] = -1;                           /* 0x6C */
+            a->p.w[0xB] = -1;
             D_00470090.entries[a->p.w[0]][0x14] = d->type;
             create_type84_proxy(a);
             break;
         case 1:
             a->on = 1;
-            a->p.h[0x23] = 0xFFFF;                      /* 0x86 */
-            if (a->p.w[0xB] == 8 || a->p.w[0xB] == 7 || a->p.w[0xB] == 0) {
-                a->p.w[0xA] = (u16)(a->p.w[6] - 0x8000);  /* 0x68 from 0x58 */
+            a->p.h[0x23] = 0xFFFF;
+            switch (a->p.w[0xB]) {
+            case 0:
+            case 7:
+            case 8:
+                a->p.w[0xA] = (u16)(a->p.w[6] - 0x8000);
+                break;
             }
             break;
         case 2:
-            a->p.w[1] = st[a->p.w[0]];                  /* 0x44 */
+            a->p.w[1] = st[a->p.w[0]];
             a->p.h[0x14] = 0xFFFF;
-            D_00470090.flags[a->p.w[1]] = a->p.w[5];    /* 0x54 */
+            D_00470090.flags[a->p.w[1]] = a->p.w[5];
             a->p.w[0xB] = -1;
             D_00470090.entries[a->p.w[0]][0x14] = d->type;
             create_inactive_type85_proxy(a);
             a->on = 1;
+#ifdef VERSION_F2
+            if (gOptions.scenario == 1 && gOptions.room == 1) {
+                a->on = 0;
+            }
+#endif
             break;
         case 3:
             a->on = 0;
-            a->p.h[0xC] = 0xFFFF;                       /* 0x58 */
+            a->p.h[0xC] = 0xFFFF;
             break;
         case 4:
             a->on = 0;
-            a->p.w[0xA] = -1;                           /* 0x68 */
+            a->p.w[0xA] = -1;
             break;
         case 5:
             reset_collision_proxy_type_five_contact_status_fields_candidate(a);
             break;
         case 6:
             a->on = 1;
-            a->p.w[8] = st[a->p.w[0] + 0x20];           /* 0x60 */
+            a->p.w[8] = st[a->p.w[0] + 0x20];
             reproject_only_proxy_corners_one(a);
             break;
         case 7:
             a->on = 1;
             if (a->p.w[3] == 0x21) {
-                a->p.w[0xE] = st[a->p.w[0]];            /* 0x78 */
+                a->p.w[0xE] = st[a->p.w[0]];
             } else {
                 a->p.w[0xE] = st[a->p.w[0] + 0x20];
             }
@@ -370,9 +382,9 @@ void Zone_LoadRoomZones(AotFile *f) {
             case 2:
             case 3:
             case 4:
-            case 0xD:
             case 0xE:
-                D_00470090.flags[a->p.w[0xE]] = a->p.w[0xD];  /* 0x74 */
+            case 0xD:
+                D_00470090.flags[a->p.w[0xE]] = a->p.w[0xD];
                 break;
             }
             break;
@@ -391,7 +403,7 @@ void Zone_LoadRoomZones(AotFile *f) {
         }
     }
 }
-#endif
+#pragma pop
 
 /* For a door zone (kind 0), makes a zone of kind 0x84: the same box in the door model's frame, with its two corners
    nearest the model's plane pushed half its depth out and the other two four depths in. A draft.

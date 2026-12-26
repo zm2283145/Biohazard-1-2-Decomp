@@ -1018,10 +1018,7 @@ u32 D_00709270[4] = {
 
 /* D_00709BE0 is the jump table of record_local_actor_resource_recipe, built from C. */
 
-u32 D_00709E90[16] = {
-    0x00590E80U, 0x00590EECU, 0x00590F38U, 0x00590FA0U, 0x00590FB0U, 0x00590FC0U, 0x00590FD0U, 0x00590FF8U,
-    0x00591090U, 0x005910B4U, 0x00591098U, 0x005910B0U, 0x005910B0U, 0x005910B0U, 0x00000000U, 0x00000000U,
-};
+/* D_00709E90 is the jump table of func_00590D90, built from C. */
 
 /* D_00709ED0 is the jump table of Zone_StartDoorWalkFromKind1, built from C. */
 

@@ -6685,7 +6685,7 @@ game,RoomCamera_SetOverride,0x590b40,20,shared,src/game/not_sorted_yet/task_pool
 game,Zone_ResetPool,0x590b60,132,shared,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c,False,False,True
 game,Zone_Alloc,0x590bf0,196,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,Zone_Free,0x590cc0,196,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
-game,func_00590D90,0x590d90,864,original,,False,False,True
+game,func_00590D90,0x590d90,864,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate,0x5910f0,100,shared,src/game/not_sorted_yet/trigger_zones.c,False,False,True
 game,collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate,0x591160,4164,shared,src/game/game_flow/door_zones.c,False,False,True
 game,Zone_StartDoorWalkFromKind1,0x5921b0,808,shared,src/game/not_sorted_yet/not_sorted_yet_51.c,False,False,True
@@ -7955,7 +7955,7 @@ game,Enemy_ScoreTargetInView,0x604d40,912,shared,src/game/enemies/targeting/targ
 game,Enemy_ForgetTargets,0x6050d0,104,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,func_00605140,0x605140,844,original,,False,False,True
 game,func_00605490,0x605490,32,shared,src/game/enemies/targeting/targeting.c,False,False,True
-game,Enemy_DecayInterest,0x6054b0,136,draft,src/game/enemies/targeting/targeting_f1.c,False,True,True
+game,Enemy_DecayInterest,0x6054b0,136,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,derive_positive_counter,0x605540,176,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,Thing_IsInView,0x6055f0,160,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,periodically_recompute_target_heading_and_return_limited_turn_step_candidate,0x605690,276,shared,src/game/enemies/targeting/targeting.c,False,False,True
@@ -9676,7 +9676,7 @@ game,Neptune_Update,0x69a200,456,version,src/game/enemies/neptune_shark/neptune_
 game,Neptune_Init,0x69a3d0,588,version,src/game/enemies/neptune_shark/neptune_shark_f1.c,False,False,True
 game,Neptune_Move,0x69a620,32,version,src/game/enemies/neptune_shark/neptune_shark_actions_f1.c,False,False,True
 game,Neptune_WaitForPlayerStep,0x69a640,160,shared,src/game/enemies/neptune_shark/neptune_shark.c,False,False,True
-game,Neptune_PickStartPosition,0x69a6e0,208,draft,src/game/enemies/neptune_shark/neptune_shark_hit_f1.c,False,True,True
+game,Neptune_PickStartPosition,0x69a6e0,208,shared,src/game/enemies/neptune_shark/neptune_shark.c,False,False,True
 game,Neptune_FindPlayerInTriggerBox,0x69a7b0,272,version,src/game/enemies/neptune_shark/neptune_shark_trigger_box_f1.c,False,False,True
 game,Neptune_SwimRoute,0x69a8c0,808,version,src/game/enemies/neptune_shark/neptune_shark_f1.c,False,False,True
 game,Neptune_TargetPlayerInAction21,0x69abf0,156,version,src/game/enemies/neptune_shark/neptune_shark_pick_target_f1.c,False,False,True
