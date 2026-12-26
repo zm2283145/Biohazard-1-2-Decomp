@@ -21,7 +21,7 @@
 #include "gamedecl.h"
 
 typedef struct {
-    u8 unk0[ENM_VER(0xD90, 0xDB0)];
+    u8 unk0[ENEMY_SIZE];
 } ObjD90;
 #define BIT(a, n) ((a)[(n) >> 5] & (1 << ((n) & 0x1F)))
 

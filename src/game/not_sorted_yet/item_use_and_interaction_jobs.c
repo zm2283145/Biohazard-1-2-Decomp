@@ -1130,7 +1130,7 @@ void InteractionJob_WaitForClaim(Job *j) {
 
 /* Moves an interaction job on to its saved step while the character is still valid; otherwise clears its flag,
    releases its claim and ends the job.
-   File 1 only. */
+   Both games. */
 static inline void InteractionJob_CancelInline(Job *j) {
     PlayerFlag_Put(j->args[1], 0, j->player);
     if ((s8)j->unk7[1] != 0) {
@@ -1140,6 +1140,7 @@ static inline void InteractionJob_CancelInline(Job *j) {
     Job_Clear(j);
 }
 
+/* Both games. */
 void InteractionJob_ResumeOrCancel(Job *j, DrawObjFull *a) {
 #ifdef VERSION_F2
     if (gOptions.scenario == 6 && a->isNpc != 0) {
@@ -1567,7 +1568,7 @@ void Job_SpawnEffectOnRoomPlayers(void *arg) {
         if (FIELD(p, u16, 0x1E2) != *(u16 *)VER_LABEL(D_003065AC, D_003137BC)) {
             continue;
         }
-        if (FIELD(p, u32, 0xBA0) & 0x160) {
+        if (FIELD(p, u32, CHR(0xBA0)) & 0x160) {
             continue;
         }
         t = &(&j->unkC)[i];
@@ -2204,6 +2205,7 @@ extern s32 D_003AEF70[];
 
 void Effect_StepKeyedChannel(GlobalColorFx *p, GlobalLightDef *d, s32 ch, s32 n, s32 k);
 
+/* Both games. */
 static inline s32 S32Val7680(s32 v) {
     return v;
 }

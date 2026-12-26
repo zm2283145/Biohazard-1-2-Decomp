@@ -744,7 +744,7 @@ void GiantSpider_TurnOntoWall(Thing *t) {
     f32 length;
     s16 angle;
 
-    if (!VER(t->hasGoal, t->unk_4)) {
+    if (!VER_LABEL(t->hasGoal, t->unk_4)) {
         length = flvecCalcLength(t->vel);
         if (length > 0.0f) {
             Vec3_Scale(&step.x, t->vel, 130.0f / length);
@@ -795,7 +795,7 @@ void GiantSpider_FollowSurfaceEdge(Thing *t) {
     s16 angle;
     u8 side;
 
-    if (VER(t->hasGoal, t->unk_4)) {
+    if (VER_LABEL(t->hasGoal, t->unk_4)) {
         return;
     }
     length = flvecCalcLength(t->vel);
@@ -910,7 +910,7 @@ s32 GiantSpider_SteerOffSurface(Thing *t) {
     f32 offset = 20.0f;
     s16 turn = 0;
 
-    if (VER(t->hasGoal, t->unk_4)) {
+    if (VER_LABEL(t->hasGoal, t->unk_4)) {
         return 0;
     }
     length = flvecCalcLength(t->vel);

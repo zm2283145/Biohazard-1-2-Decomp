@@ -772,7 +772,7 @@ void Zone_PlaceActorAtKind1Pose(id, o)
         case 1:
             FIELD(o, s16, 0x92) = FIELD(o, s32, 0xAC8) = found->angle - 0x8000;
             func_00340310(0, FIELD(o, s16, 0x92), 0, &m);
-            flvecApplyMat33(&ofs.x, D_006D7720[FIELD(o, u8, 0xB99)], (f32 *)&m);
+            flvecApplyMat33(&ofs.x, D_006D7720[FIELD(o, u8, CHR(0xB99))], (f32 *)&m);
             func_003404F0(o->pos, &found->pos.x, &ofs.x);
             *(Vec3 *)((u8 *)o + 0xABC) = *(Vec3 *)o->pos;
             FIELD(o, f32, 0xACC) = 0.0f;
@@ -782,7 +782,7 @@ void Zone_PlaceActorAtKind1Pose(id, o)
         case 4:
             FIELD(o, s16, 0x92) = FIELD(o, s32, 0xAC8) = found->angle;
             func_00340310(0, FIELD(o, s16, 0x92), 0, &m);
-            flvecApplyMat33(&ofs.x, D_006D7780[FIELD(o, u8, 0xB99)], (f32 *)&m);
+            flvecApplyMat33(&ofs.x, D_006D7780[FIELD(o, u8, CHR(0xB99))], (f32 *)&m);
             func_003404F0(o->pos, &found->pos.x, &ofs.x);
             *(Vec3 *)((u8 *)o + 0xABC) = *(Vec3 *)o->pos;
             FIELD(o, f32, 0xACC) = (f32)found->speed;
@@ -791,7 +791,7 @@ void Zone_PlaceActorAtKind1Pose(id, o)
         case 5:
             FIELD(o, s16, 0x92) = FIELD(o, s32, 0xAC8) = found->angle;
             func_00340310(0, FIELD(o, s16, 0x92), 0, &m);
-            flvecApplyMat33(&ofs.x, D_006D7780[FIELD(o, u8, 0xB99)], (f32 *)&m);
+            flvecApplyMat33(&ofs.x, D_006D7780[FIELD(o, u8, CHR(0xB99))], (f32 *)&m);
             func_003404F0(o->pos, &found->pos.x, &ofs.x);
             *(Vec3 *)((u8 *)o + 0xABC) = *(Vec3 *)o->pos;
             FIELD(o, f32, 0xACC) = (f32)found->speed;

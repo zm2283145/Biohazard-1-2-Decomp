@@ -2,6 +2,7 @@
 /* Scissortail (type 36). */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(void *quat, void *normal, s32 mode);
@@ -16,6 +17,6 @@ void refresh_actor_up_alignment_quaternion_then_consume_local_world_motion_and_c
         t->mtx[13] = t->pos[1];
         t->mtx[14] = t->pos[2];
     }
-    build_up_alignment_quaternion_for_one_or_two_modes_candidate((u8 *)t + 0xD18, (u8 *)t + 0xD00, (s8)t->posture);
+    build_up_alignment_quaternion_for_one_or_two_modes_candidate((u8 *)t + ENM(0xD18), (u8 *)t + ENM(0xD00), (s8)t->posture);
     Scissortail_BuildMatrixAndMove(t);
 }

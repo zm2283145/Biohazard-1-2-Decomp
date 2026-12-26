@@ -26,7 +26,7 @@ extern GameState *D_0023BEA0;
 extern s32 D_0023BE9C;
 extern u8 D_0023C290;
 extern s8 D_0048C029[];
-extern u8 D_825400[];
+extern u8 VER_LABEL(D_00825400, D_825400)[];
 void func_822300(void);
 s32 func_822330(void);
 s32 refresh_joined_player_flags(void);
@@ -136,7 +136,7 @@ void GamePhase_WaitForOnlinePlayers(void) {
             *(u8 *)&D_0023BEA0->unk62 = 0xFF;
             for (i = 0; i < 4; i++) {
                 for (j = 2; j >= 0; j--) {
-                    D_825400[i * 3 + j] = 0xFF;
+                    VER_LABEL(D_00825400, D_825400)[i * 3 + j] = 0xFF;
                 }
             }
         }

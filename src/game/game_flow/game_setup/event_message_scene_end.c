@@ -66,7 +66,7 @@ typedef struct {
 
 /* The members of a scene actor that object.h does not name yet. */
 typedef struct {
-    u8 pad0[VER(0xB38, 0xB38)];
+    u8 pad0[CHR(0xB38)];
     s8 unkB38;
     u8 padB39[0xB3C - 0xB39];
     u8 work[0x50];
@@ -87,7 +87,7 @@ void MsgPlay_End(void) {
     D_0048BF88[0] = 0;
     D_0048C02A[0] = 0;
     gMsgPlayerAcks[0] = 0;
-    VER(Msg_ReleaseSceneResources, func_005C10C0)();
+    VER_LABEL(Msg_ReleaseSceneResources, func_005C10C0)();
     Letterbox_Start(1, 1);
     for (i = 0; i < 16; i++) {
         if (gMsgWork.sets[i].type == 0 && gMsgWork.sets[i].loaded != 0) {
@@ -161,7 +161,7 @@ void configure_scene_actor(DrawObjFull *o, SceneActorSlot *slot, s8 owner) {
         if (gMsgWork.chr[i] == o->character) {
             slot->reused = 0;
             savedKind = o->kind;
-            memcpy(o, &gPlayers[i], 0x10E0);
+            memcpy(o, &gPlayers[i], CHR(0x10E0));
             o->kind = savedKind;
             found = (s8)i;
             goto placed;

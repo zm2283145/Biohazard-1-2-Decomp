@@ -99,7 +99,7 @@ address,size,name,source
 0x575d50,556,Job_AskThenSetThreeFlags,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x575f80,860,Job_SlideTwoDoorSlots,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x5762e0,1920,,
-0x576a60,496,,
+0x576a60,488,Job_ReturnPlayerFromZone,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x576c50,704,,
 0x576f10,124,initialize_scene_texture_color_and_render_program_workers_candidate,src/game/not_sorted_yet/not_sorted_yet.c
 0x576f90,304,,
@@ -358,7 +358,7 @@ address,size,name,source
 0x58ce40,24,initialize_animation_channel,src/game/player/player_2.c
 0x58ce60,640,initialize_actor_animation_channel_in_selected_node_bank_candidate,src/game/player/anim_channel_init_f1.c
 0x58d0e0,212,advance_and_evaluate_actor_animation_channel_in_bank_candidate,src/game/player/player_3.c
-0x58d1c0,352,,
+0x58d1c0,348,lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate,src/game/player/motion_set_find_animation_f1.c
 0x58d320,12,lookup_actor_motion_variant_through_current_descriptor_adapter_candidate,src/game/player/player_2.c
 0x58d330,12,lookup_actor_current_descriptor_motion_variant_entry_candidate,src/game/player/player_3.c
 0x58d340,224,evaluate_curve_matrix,src/game/player/player_3.c
@@ -379,7 +379,7 @@ address,size,name,source
 0x58e100,640,Eff_StepFollowCurveSix,src/game/player/char_bind_face_motion_slot.c
 0x58e380,608,,
 0x58e5e0,232,advance_uv_grid,src/game/player/player_3.c
-0x58e6d0,384,,
+0x58e6d0,380,Effect_StartLocalFlight,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x58e850,1236,Effect_UpdateLocalFlight,src/game/not_sorted_yet/not_sorted_yet_27.c
 0x58ed30,76,calculate_turn16_xz_bearing_transformed,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x58ed80,200,RustedRods_Update,src/game/enemies/rusted_rods/rusted_rods.c
@@ -1288,9 +1288,9 @@ address,size,name,source
 0x5e2190,380,Crow_DropAndTakeOff,src/game/enemies/crow/perch_and_landing.c
 0x5e2310,1396,Crow_RoamFlyStep,src/game/enemies/crow/perch_and_landing.c
 0x5e2890,388,Crow_GlideToSentPose,src/game/enemies/crow/crow.c
-0x5e2a20,32,,
-0x5e2a40,1488,,
-0x5e3010,1376,,
+0x5e2a20,32,Crow_Attack,src/game/enemies/crow/crow.c
+0x5e2a40,1480,Crow_DivePeckStep,src/game/enemies/crow/crow.c
+0x5e3010,1376,Crow_DiveLatchStep,src/game/enemies/crow/crow.c
 0x5e3570,132,Crow_FindFloorBelow,src/game/enemies/crow/crow_idle_steps_and_helpers.c
 0x5e3600,792,Crow_PeckGrabbedPlayer,src/game/enemies/crow/actions.c
 0x5e3920,156,Crow_TargetContactActor,src/game/enemies/crow/crow.c
@@ -1590,10 +1590,10 @@ address,size,name,source
 0x5fa5d0,400,Moth_Idle,src/game/enemies/giant_moth/moth_f1.c
 0x5fa760,188,Moth_LeaveWall,src/game/enemies/giant_moth/moth_f1.c
 0x5fa820,1352,Moth_FlyAndPerch,src/game/enemies/giant_moth/moth_die_in_air_f1.c
-0x5fad70,1872,,
+0x5fad70,1864,Moth_SwoopAcrossPit,src/game/enemies/giant_moth/moth_die_in_air_f1.c
 0x5fb4c0,376,Moth_GlideToSentPose,src/game/enemies/giant_moth/moth_f1.c
 0x5fb640,32,,
-0x5fb660,784,,
+0x5fb660,784,Moth_DiveAttack,src/game/enemies/giant_moth/moth_die_in_air_f1.c
 0x5fb970,72,Moth_Hurt,src/game/enemies/giant_moth/moth_f1.c
 0x5fb9c0,488,Moth_HurtOnWall,src/game/enemies/giant_moth/moth_f1.c
 0x5fbbb0,512,Moth_KnockedOffWall,src/game/enemies/giant_moth/moth_f1.c
@@ -1678,7 +1678,7 @@ address,size,name,source
 0x6033a0,304,,
 0x6034d0,624,,
 0x603740,688,,
-0x6039f0,192,,
+0x6039f0,188,IsMarkInGame,src/game/game_flow/room_change/game_phase_scenario_intro_f1.c
 0x603ab0,356,ScenarioIntro_StartMusic,src/game/game_flow/room_change/game_phase_scenario_intro_f1.c
 0x603c20,1152,,
 0x6040a0,272,Players_RestoreRooms,src/game/game_flow/room_change/game_task.c
@@ -2307,7 +2307,7 @@ address,size,name,source
 0x646140,1672,Char_StepPairedGrab12,src/game/enemies/common_update/common_update.c
 0x6467d0,1980,Char_StepPairedGrab18,src/game/enemies/common_update/common_update.c
 0x646f90,1144,Char_StepPairedGrab21,src/game/enemies/common_update/common_update.c
-0x647410,3072,,
+0x647410,3060,Char_HeldInJaws,src/game/enemies/common_update/common_update.c
 0x648010,2960,,
 0x648ba0,1140,Char_StepPairedGrab26,src/game/enemies/common_update/common_update.c
 0x649020,2092,Char_BittenByPattern,src/game/enemies/common_update/common_update.c
@@ -4449,7 +4449,7 @@ address,size,name,source
 0x6ff910,144,Job_SpawnEffectListThenSound,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x6ff9a0,152,spawn_job_effects,src/game/not_sorted_yet/not_sorted_yet_22.c
 0x6ffa40,104,Job_PlaySoundWhenFlagSet,src/game/not_sorted_yet/place_actor_from_scene_record.c
-0x6ffab0,496,,
+0x6ffab0,488,Job_WalkPlayerOutOfRoom,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x6ffca0,204,tick_actor_6ffca0_saved_pose_primary,src/game/enemies/type_60/type_60.c
 0x6ffd70,300,init_admitted_actor_state,src/game/enemies/type_60/type_60.c
 0x6ffea0,32,Enemy60_Move,src/game/enemies/type_60/type_60.c

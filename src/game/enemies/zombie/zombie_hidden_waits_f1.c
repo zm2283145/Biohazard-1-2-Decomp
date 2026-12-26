@@ -5,6 +5,7 @@
 
 #include "common.h"
 #include "ver.h"
+#include "ver.h"
 #include "thing.h"
 #include "object.h"
 #include "gamedecl.h"
@@ -125,7 +126,7 @@ s32 query_actor_rotated_probe_and_dynamic_two_bit_state_candidate(Thing *t, f32 
 
 /* The route door pose at 0xD48 and the place it walks to at 0xD6C, which thing.h has as other fields. */
 typedef struct {
-    u8 pad0[0xD48];
+    u8 pad0[ENM(0xD48)];
     Vec3 door;
     u8 padD54[0xD6C - 0xD54];
     Vec3 dest;

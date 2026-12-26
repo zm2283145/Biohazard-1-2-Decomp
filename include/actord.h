@@ -293,7 +293,7 @@ typedef struct ActorD {
     s16 unkD78; /* 0xD78 */
     u8 padD7A[0xD86 - 0xD7A];
     s8 unkD86; /* 0xD86 */
-    u8 padD87[VER(0xD96, 0xD96) - VER(0xD87, 0xD87)];
+    u8 padD87[0xD96 - 0xD87];
     u16 unkD96; /* 0xD96 */
     u8 padD98[0xDA6 - 0xD98];
     u8 unkDA6; /* 0xDA6 */
@@ -631,7 +631,7 @@ typedef struct ActorD {
     s16 unkD78; /* 0xD78 */
     u8 padD7A[0xD86 - 0xD7A];
     s8 unkD86; /* 0xD86 */
-    u8 padD87[VER(0xD96, 0xD96) - VER(0xD87, 0xD87)];
+    u8 padD87[0xD96 - 0xD87];
     u16 unkD96; /* 0xD96 */
     u8 padD98[0xDA6 - 0xD98];
     u8 unkDA6; /* 0xDA6 */

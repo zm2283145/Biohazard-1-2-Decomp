@@ -729,7 +729,7 @@ void Job_OfferItem135Use(Job *j) {
     }
 }
 
-#define MSG_ARG(j) VER((j)->args[1], (j)->args[2])   /* File 2 keeps the message in args[2] */
+#define MSG_ARG(j) VER_LABEL((j)->args[1], (j)->args[2])   /* File 2 keeps the message in args[2] */
 
 /* Job: a yes/no prompt (message args[1]); yes sets event flag args[0] and shows text args[2].
    Both games; in File 2 the message is args[2], yes sets player flag args[1], and either way flag args[0] is
@@ -834,7 +834,7 @@ void tick_record_selected_transition_channel(Job *j) {
     case 1:
         switch (classify_timed_claim_slot_against_local(j->args[0])) {
         case 0:
-            PlayerFlag_Put(j->args[1], 1, VER(j->player, 0));   /* File 2 sets it for player 0 */
+            PlayerFlag_Put(j->args[1], 1, VER_LABEL(j->player, 0));   /* File 2 sets it for player 0 */
         case 1:
             Actor_QueueReaction(p, 0);
             Job_Clear(j);
@@ -1250,13 +1250,13 @@ u16 select_admitted_response_motion_avoiding_previous_candidate_from_direction_a
     i = n = 0;
     motions = (u16 *)((cls << 3) + ((s32)D_006F1770 + dofs));
     for (; (u8)i < 4; i++) {
-        if (ids[i] != 0 && lookup_actor_current_descriptor_motion_variant_entry_candidate(o, ids[i]) != 0 && FIELD(o, u16, VER(0xC32, 0xC42)) != motions[i]) {
+        if (ids[i] != 0 && lookup_actor_current_descriptor_motion_variant_entry_candidate(o, ids[i]) != 0 && FIELD(o, u16, CHR_VER(0xC32, 0xC42)) != motions[i]) {
             cand[n++] = motions[i];
         }
     }
     cnt = n;
     if (cnt == 0) {
-        return FIELD(o, u16, VER(0xC32, 0xC42));
+        return FIELD(o, u16, CHR_VER(0xC32, 0xC42));
     }
     return cand[random_number(1) % cnt];
 }

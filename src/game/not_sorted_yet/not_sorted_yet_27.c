@@ -249,8 +249,8 @@ void Effect_InitParts();
 extern u8 D_006D5B20[];
 extern u8 D_006D5A98[];
 extern f32 D_006D5AB0[][3];
-extern u8 D_363950[];
-extern u8 D_341EB0[];
+extern u8 D_00363950[];
+extern u8 D_00341EB0[];
 void Effect_UpdateLocalFlight(void *arg);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 s16 Effect_FindModelIndex(s16 id);
@@ -283,11 +283,11 @@ void Effect_StartLocalFlight(void *owner, f32 *m, s32 style) {
             p->unk30 = 0;
             p->id = *res;
             p->unk23A = Effect_FindModelIndex(p->id);
-            p->unk1F4 = D_363950;
+            p->unk1F4 = D_00363950;
             p->kind = 7;
             p->update = (void *)Effect_UpdateLocalFlight;
             p->unk4 = idx;
-            p->draw = D_341EB0;
+            p->draw = D_00341EB0;
             p->target = owner;
             flmatInit((f32 *)&p->mtxCopy);
             flmatGetTrans(pos, m);
@@ -531,7 +531,7 @@ extern f32 D_00239CDC;
    Both games. */
 MUZZLE_RESULT Effect_PlaceAtWeaponMuzzle(Obj250L *p) {
     u8 *holder = p->target;
-    u8 *item = D_003967EC[holder[VER(0xC7C, 0xC8C)]].obj;
+    u8 *item = D_003967EC[holder[CHR_VER(0xC7C, 0xC8C)]].obj;
     Vec3 pos;
     f32 m[16];
 
@@ -540,12 +540,12 @@ MUZZLE_RESULT Effect_PlaceAtWeaponMuzzle(Obj250L *p) {
         goto done;
     }
 #endif
-    flvecApplyMat33((f32 *)&pos, (f32 *)(gWeapons[*(u16 *)(holder + VER(0xCA8, 0xCB8))] + 0x38), (f32 *)(item + 0x1C0));
+    flvecApplyMat33((f32 *)&pos, (f32 *)(gWeapons[*(u16 *)(holder + CHR_VER(0xCA8, 0xCB8))] + 0x38), (f32 *)(item + 0x1C0));
     pos.x += *(f32 *)(item + 0x200);
     pos.y += *(f32 *)(item + 0x204);
     pos.z += *(f32 *)(item + 0x208);
     flmatInit(m);
-    flmatRotY33(m, VER(D_00239E94, D_00239DD8));
+    flmatRotY33(m, VER_LABEL(D_00239E94, D_00239DD8));
     flmatRotX33(m, D_00239CDC);
     flmatMul33_2(m, (f32 *)(item + 0x1C0));
     flmatCopy((f32 *)&p->mtxCopy, m);

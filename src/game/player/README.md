@@ -1266,7 +1266,6 @@ Drafts that do not match the game yet: `advance_actor_motion_with_temporary_node
 | `bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree` | Starts the requested motion on its timeline, updates the pose and rebuilds the model's node matrices |
 | `Npc_EvalTimelinePose` | Evaluates an actor's timeline pose from its keyframe (single key when endFrame is 0xFFFF, else quadratic Bezier position and linear degree-to-angle ... |
 
-Drafts that do not match the game yet: `lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate`.
 
 ### [player_30_f2.c](player_30_f2.c)
 

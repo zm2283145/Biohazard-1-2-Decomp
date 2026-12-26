@@ -65,15 +65,15 @@ typedef struct {
     u8 grabLock;            /* 0x54F */
     u8 pad550[0x5CC];
     u8 grabActive;          /* 0xB1C */
-    u8 grabEnemySet;        /* 0xB1D */
-    u8 grabSignal;          /* 0xB1E */
-    u8 grabDir;             /* 0xB1F */
-    u8 grabResponseKind;    /* 0xB20 */
-    u8 padB21[1];
-    s16 grabTimer;          /* 0xB22 */
 #ifdef VERSION_F1_PAL
     u8 padToPartner[0x18];
 #endif
+    u8 grabEnemySet;        /* 0xB1D / 0xB35 */
+    u8 grabSignal;          /* 0xB1E / 0xB36 */
+    u8 grabDir;             /* 0xB1F / 0xB37 */
+    u8 grabResponseKind;    /* 0xB20 / 0xB38 */
+    u8 padB21[1];
+    s16 grabTimer;          /* 0xB22 / 0xB3A */
     void *grabPartner;      /* 0xB24 / 0xB3C */
     PairedGrabVec3 partnerOfs; /* 0xB28 / 0xB40 */
     u8 padToFx[CHR(0xB90) - CHR(0xB34)];
@@ -213,15 +213,15 @@ typedef struct {
     u8 grabLock;            /* 0x54F */
     u8 pad550[0x5CC];
     u8 grabActive;          /* 0xB1C */
-    u8 grabEnemySet;        /* 0xB1D */
-    u8 grabSignal;          /* 0xB1E */
-    u8 grabDir;             /* 0xB1F */
-    u8 grabResponseKind;    /* 0xB20 */
-    u8 padB21[1];
-    s16 grabTimer;          /* 0xB22 */
 #ifdef VERSION_F1_PAL
     u8 padToPartner[0x18];
 #endif
+    u8 grabEnemySet;        /* 0xB1D / 0xB35 */
+    u8 grabSignal;          /* 0xB1E / 0xB36 */
+    u8 grabDir;             /* 0xB1F / 0xB37 */
+    u8 grabResponseKind;    /* 0xB20 / 0xB38 */
+    u8 padB21[1];
+    s16 grabTimer;          /* 0xB22 / 0xB3A */
     void *grabPartner;      /* 0xB24 / 0xB3C */
     PairedGrabVec3 partnerOfs; /* 0xB28 / 0xB40 */
     u8 padToFx[CHR(0xB90) - CHR(0xB34)];

@@ -3,6 +3,7 @@
    differs; the original assembly still builds. */
 
 #include "common.h"
+#include "ver.h"
 #include "object.h"
 #include "effect.h"
 #include "item.h"
@@ -40,8 +41,8 @@ s32 allow_narrow_action_interrupt_only_when_ce2_bit80_and_control_mask440(u8 *o)
     if (o[2] == 0 && Char_CheckZonesAndIdle((DrawObjFull *)o) != 0) {
         return 1;
     }
-    if ((o[0xCE2] & 0x80) != 0) {
-        if ((FIELD(o, u32, 0xF80) & 0x440) == 0) {
+    if ((o[CHR(0xCE2)] & 0x80) != 0) {
+        if ((FIELD(o, u32, CHR(0xF80)) & 0x440) == 0) {
             return 0;
         }
         if (apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(o) != 0) {

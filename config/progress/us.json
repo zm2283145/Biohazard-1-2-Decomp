@@ -1,5 +1,5 @@
 {
-  "inputs": "6913227354c34659bcb681c218654ebe594f7a2952c947aa65993e519a72bfd2",
+  "inputs": "a70c41d7dbb5690fb7614aef90b3d516bdf1d3625c6e14ba11be21727024eb5b",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "479f7b22802fa717c2108ca6e0f7c70380dd9655670944235eef7854c018d55a",
-    "objects": "309ed8c13f06c44890159eecf54a74ba6c1bfb805216dc75dd7a88b364a6f8a0",
+    "audit": "b6873129addbdb12c5c440dd1d0543b6c388f5e8b6fe1fe70d7523925a79fed4",
+    "objects": "77adb51ca25e229113a8353efa7ab3b23ddffa1ece239fe69a10f582d4a10593",
     "functions": "2c88b738a32a72dc08bca40c27af4be1b9446662ad3b74470566ecc077854dc0",
-    "report": "f340ca0d06eb58bf59bf5472d4db2e2df42bfc3ac707246cb6bc3765c7dfb47a",
+    "report": "3e962c4055c2e7f1724846b08532adb3bc1f07a308b5322093a7aef0bc35c0ac",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -266,6 +266,16 @@
         "size": 36
       },
       {
+        "name": "Crow_DivePeckStep",
+        "address": 7596320,
+        "size": 24
+      },
+      {
+        "name": "Crow_DiveLatchStep",
+        "address": 7596352,
+        "size": 24
+      },
+      {
         "name": "func_005B7E40",
         "address": 7596464,
         "size": 36
@@ -403,6 +413,11 @@
       {
         "name": "TalkCond_CharacterNear",
         "address": 7597792,
+        "size": 24
+      },
+      {
+        "name": "Moth_SwoopAcrossPit",
+        "address": 7597824,
         "size": 24
       },
       {
@@ -886,10 +901,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "764e12cbd131ba50950718f526f6a60727aa62be834ec7462aa5bd3ea2039d69",
-    "objects": "19b9494ce0a04fa6fec32f98966a441fc2c4353953a589d0be21aa3dc6ebed4a",
+    "audit": "f504432c2847dbd1c473494c1407a598b85ee0faef3bb0abbe0e1ddce93b17f3",
+    "objects": "8b6f4f105f844b9cfbbc9880009ebdb6f4383127c0008d2ebd6b6aac702b48b9",
     "functions": "ab3caab4ec969604829e6d0fd9c3d428546180d4a97249efe1a2b2c76d548037",
-    "report": "e2c663310f75fe0f3d06aefa96e3f592626f9021758db592a64797122f46b731",
+    "report": "db43e8eda84e60cd88132547eebaf36ee7d5e0c2fffc76ac0f68b65d4e03f3a4",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1142,6 +1157,16 @@
         "size": 36
       },
       {
+        "name": "Crow_DivePeckStep",
+        "address": 7597088,
+        "size": 24
+      },
+      {
+        "name": "Crow_DiveLatchStep",
+        "address": 7597120,
+        "size": 24
+      },
+      {
         "name": "func_005B7E40",
         "address": 7597232,
         "size": 36
@@ -1279,6 +1304,11 @@
       {
         "name": "TalkCond_CharacterNear",
         "address": 7598560,
+        "size": 24
+      },
+      {
+        "name": "Moth_SwoopAcrossPit",
+        "address": 7598592,
         "size": 24
       },
       {
@@ -1758,7 +1788,7 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "099458fcb50f7f58534ff85f0b654d732eaa2c80619980d1194bfa8bd79a0817",
-    "objects": "45996a87e5ea5247a128e1753e043ca50a73982168ebb2501684beb5053d888c",
+    "objects": "11b9030fa9ca5d3413e6835a96277c1eb6bdf1b79363ce8ae3b8cfe17f75545f",
     "functions": "cf22a123b5c2c29dcd72e6fb531c7d6db2ea65f4f1cfc76cd515dd380daf1d65",
     "report": "97a08544d3185f20b662ef8d8208c3dfe1cba682e0d81219dc4ec49f888da329",
     "tables": [

@@ -25,7 +25,7 @@
 
 /* A thing as the moth uses it: its own fields start at 0xCD8. */
 typedef struct {
-    u8 thing[VER(0xCD8, 0xCD8)];
+    u8 thing[ENM(0xCD8)];
     u8 slots[0x10];    /* 0xCD8 */
     s8 unkCE8;         /* 0xCE8 */
     u8 padCE9[0xCFC - 0xCE9];
@@ -201,7 +201,7 @@ void Moth_SwoopAcrossPit(Thing *t) {
             goal[1] = -1200.0f;
             goal[2] = D_006D8BA0[i * 4].z;
             yawOff = (s16)func_346C50(from, goal) - t->rot[1];
-            func_340560(goal, goal, from);
+            Vec3_Sub(goal, goal, from);
             dist = func_341860(goal[0] * goal[0] + goal[2] * goal[2]);
             from[1] = t->pos[1];
             t->pos[1] = -1200.0f;
@@ -346,12 +346,12 @@ void Moth_DiveAttack(Thing *t) {
         tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
         if (--t->timer1 < 0) {
             t->act[2]++;
-            func_340410(&dir.x, ((Mat44 **)target->model->blockTable)[11]->m[3], t->pos);
+            PointToPoint(&dir.x, ((Mat44 **)target->model->blockTable)[11]->m[3], t->pos);
             dist = func_341860(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
             func_3405D0(t->accel, &dir.x, 40.0f / dist);
             t->timer1 = (s16)(dist / 40.0f) + 4;
             dir = *(Vec3 *)((Mat44 **)target->model->blockTable)[11]->m[3];
-            func_346CD0(ang, t->pos, &dir.x);
+            Geom_PitchAndHeadingTo(ang, t->pos, &dir.x);
             t->rot[1] = ang[1];
             t->contactFlags &= ~1;
             attach_contact_descriptor_from_three_banks_to_owner_packet((SndOwner *)t, 0x13, 1);

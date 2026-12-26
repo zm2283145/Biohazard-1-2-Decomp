@@ -137,7 +137,7 @@ void GammaHunter_AlignToFloor(Thing *t, s32 mode) {
 }
 #endif
 /* match: inline return keeps py/pz temporaries ordered identically to the retail register allocation.
-   File 1 only. */
+   Both games. */
 static inline f32 Gamma_F32Val(f32 v) {
     return v;
 }
@@ -182,7 +182,7 @@ void GammaHunter_ApplyRootMotion(Thing *t) {
 }
 
 /* Probes floor and water surfaces below the hunter and updates its water posture and collision sphere.
-   File 1 only. */
+   Both games. */
 // src: BEHAVIOUR (water/floor probe)
 void GammaHunter_UpdateWaterFloor(Thing *t) {
     GammaHunterView *gh = (GammaHunterView *)t;
@@ -212,7 +212,7 @@ void GammaHunter_UpdateWaterFloor(Thing *t) {
             t->unkC38 = 0x81;
         } else if ((waterKind != 0x81 && t->floorKind == 3) || t->floorKind == 0xFF) {
             t->noFloor = 1;
-            t->pos[1] = VER(gh->savedFloorY, FIELD(t, f32, 0xD18));
+            t->pos[1] = VER_LABEL(gh->savedFloorY, FIELD(t, f32, 0xD18));
         } else {
             t->inWater = 0;
             t->castsShadow = 1;

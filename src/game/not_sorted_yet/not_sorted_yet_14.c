@@ -586,7 +586,7 @@ extern PushActorRec D_00386650[];
 void push_shape_contacts_outside_sliding_model_xz_rectangle_candidate(DrawObjFull *t) {
     PushShape64 sdef;
     f32 pts[2][3];
-    SlidingRectDef *box = *(SlidingRectDef **)((u8 *)t + 0xC40);
+    SlidingRectDef *box = *(SlidingRectDef **)((u8 *)t + ENM(0xC40));
     f32 sx, sz, r, cx, cz, hx, hz;
     PushActorRec *rec;
     DrawObjFull *o;

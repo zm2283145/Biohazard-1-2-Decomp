@@ -111,7 +111,7 @@ void func_006C31B0(Thing *t, s8 a, void *b) {
 #endif
 
 /* The float the slide keeps the root motion's z in: at 0xD60 in File 1, 0xD7C in File 2. */
-#define SLIDE_SAVED_Z(t) (*(f32 *)VER(&(t)->unkD60, &(t)->f2_unkD7C))
+#define SLIDE_SAVED_Z(t) (*(f32 *)VER_LABEL(&(t)->unkD60, &(t)->f2_unkD7C))
 
 extern u8 D_0023BFE0;
 extern f32 D_0023BFEC;
@@ -214,8 +214,8 @@ void Thanatos_PickCalmAction(Thing *t) {
     s32 i;
 
     /* File 2 asks its own check, which answers the other way round, and looks behind with its own routine */
-    if (VER(Thanatos_WaitIfNotRoomOwner(t) == 0, func_006D4B20(t) != 0)) {
-        VER(Thanatos_FindPlayerBehind, func_006D4F90)(t);
+    if (VER_LABEL(Thanatos_WaitIfNotRoomOwner(t) == 0, func_006D4B20(t) != 0)) {
+        VER_LABEL(Thanatos_FindPlayerBehind, func_006D4F90)(t);
         D_0023BFF8 = random_number(1) & 0xF;
         /* match: the index is copied in the condition; using the counter itself loads it again */
         for (gSharedLoopCounter = 0; (i = gSharedLoopCounter) < 4; gSharedLoopCounter++) {
@@ -234,7 +234,7 @@ void Thanatos_PickCalmAction(Thing *t) {
 void Thanatos_PickSpottedAction(Thing *t) {
     s32 i;
 
-    if (VER(Thanatos_WaitIfNotRoomOwner(t) == 0, func_006D4B20(t) != 0)) {
+    if (VER_LABEL(Thanatos_WaitIfNotRoomOwner(t) == 0, func_006D4B20(t) != 0)) {
         D_0023BFF8 = random_number(1) & 0xF;
         for (gSharedLoopCounter = 0; (i = gSharedLoopCounter) < 3; gSharedLoopCounter++) {
             t->act[i] = D_00707BE0[D_0023BFF8][i];
@@ -255,7 +255,7 @@ void Thanatos_PickSpottedAction(Thing *t) {
 void Thanatos_PickAttack(Thing *t) {
     s32 i;
 
-    if (VER(Thanatos_WaitIfNotRoomOwner(t) == 0, func_006D4B20(t) != 0)) {
+    if (VER_LABEL(Thanatos_WaitIfNotRoomOwner(t) == 0, func_006D4B20(t) != 0)) {
         D_0023BFF8 = random_number(1) & 0xF;
         for (gSharedLoopCounter = 0; (i = gSharedLoopCounter) < 3; gSharedLoopCounter++) {
             t->act[i] = D_00707C20[D_0023BFF8][i];

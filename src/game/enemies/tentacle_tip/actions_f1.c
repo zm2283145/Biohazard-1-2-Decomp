@@ -3,6 +3,15 @@
 /* Item-seeking crawl and pool surface height checks for the File 1 severed tentacle tip (type 55). */
 
 #include "tentacle_tip.h"
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+extern f32 D_00239E10;
+extern f32 D_00239E14;
+#define TT_MIN_FALL D_00239E14
+#define TT_FLOOR_LIFT D_00239E10
+#else
+#define TT_MIN_FALL 0.001f
+#define TT_FLOOR_LIFT 14.8f
+#endif
 
 /* Crawls in motion 2 toward the nearest room item, updating its target item if a closer one appears, and enters step 8
    once within 20 units (or falls back to target selection if no item remains).
@@ -112,8 +121,8 @@ void TentacleTip_FallDead(Thing *t) {
         tt->fallVel[0] = 5.0f;
         tt->fallVel[2] = 0.0f;
         h = t->pos[1] - t->floorY;
-        if (h <= 0.001f) {
-            h = 0.001f;
+        if (h <= TT_MIN_FALL) {
+            h = TT_MIN_FALL;
         }
         initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0(t, h, 4.0f);
         if (t->timer1 > 0) {
@@ -175,9 +184,9 @@ void TentacleTip_ClimbOutAndDrop(Thing *t) {
         select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, 0xF, 0.0f);
         tt->fallVel[2] = 0.0f;
         tt->fallVel[0] = 0.0f;
-        h = t->pos[1] - (14.8f + t->floorY);
-        if (h <= 0.001f) {
-            h = 0.001f;
+        h = t->pos[1] - (TT_FLOOR_LIFT + t->floorY);
+        if (h <= TT_MIN_FALL) {
+            h = TT_MIN_FALL;
         }
         initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0(t, h, 1.0f);
         if (t->timer1 > 0) {
@@ -233,7 +242,7 @@ void TentacleTip_DropFromCeiling(Thing *t) {
                 tt->fallVel[0] = t->vel[0];
                 tt->fallVel[2] = t->vel[2];
                 initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0(
-                    t, (t->pos[1] - t->floorY <= 0.001f) ? 0.001f : (t->pos[1] - t->floorY), t->rootMove[1]);
+                    t, (t->pos[1] - t->floorY <= TT_MIN_FALL) ? TT_MIN_FALL : (t->pos[1] - t->floorY), t->rootMove[1]);
             } else {
                 t->act[2] = 3;
             }
@@ -300,7 +309,7 @@ void TentacleTip_LeapToItem(Thing *t) {
                 tt->fallVel[0] = t->vel[0];
                 tt->fallVel[2] = t->vel[2];
                 initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0(
-                    t, (t->pos[1] - t->floorY <= 0.001f) ? 0.001f : (t->pos[1] - t->floorY), t->rootMove[1]);
+                    t, (t->pos[1] - t->floorY <= TT_MIN_FALL) ? TT_MIN_FALL : (t->pos[1] - t->floorY), t->rootMove[1]);
             } else {
                 t->act[2] = 5;
             }

@@ -1067,6 +1067,14 @@ void actor_motion02fe_phase_sequence(DrawObjFull *o) {
 
 extern u8 D_006D54C8[];
 extern f32 D_00239D30;          /* 2 pi */
+extern f32 kTwoPi;
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+#define WALK_TWO_PI_PAIR1 kTwoPi
+#define WALK_TWO_PI_SINGLE 6.2831855f
+#else
+#define WALK_TWO_PI_PAIR1 D_00239D30
+#define WALK_TWO_PI_SINGLE D_00239D30
+#endif
 extern f32 D_00239CB0;          /* 2 pi, the copy File 2 reads here */
 s32 Char_StepToDoorSpot(DrawObjFull *o, s32 a);
 void flCalcTransVelocity(f32 from, f32 to, f32 *out, void *root);
@@ -1131,7 +1139,7 @@ void Char_WalkToSpotThenSlideWithMotion(DrawObjFull *o) {
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, VER_LABEL(D_00239D30, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f); /* File 2 reads the other copy of 2 pi */
+        flvecRotY(v, VER_LABEL(WALK_TWO_PI_PAIR1, D_00239CB0) * (f32)(s32)(u16)o->moveHeading / 65536.0f); /* File 2 reads the other copy of 2 pi */
         o->moveStart[0] += v[0];
         o->moveStart[1] += *(f32 *)((u8 *)v + 4);
         o->moveStart[2] += *(f32 *)((u8 *)v + 8);
@@ -1235,7 +1243,7 @@ void Char_WalkToSpotThenSlideWithDoorMotion(DrawObjFull *o) {
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, D_00239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(v, WALK_TWO_PI_PAIR1 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
         o->standPos[0] = o->moveStart[0] + v[0];
         o->standPos[1] = o->moveStart[1] + v[1];
         o->standPos[2] = o->moveStart[2] + v[2];
@@ -1474,7 +1482,7 @@ void Char_FallDownLieAndGetUp(DrawObjFull *o) {
                 e = &gEnemyPool[D_0071A031[o->hitterOwnerIndex].v];
             }
             if (e != NULL) {
-                Log_EventRecordWithValues(0xD, e->kind, FIELD(e, u16, 0xBBA));
+                Log_EventRecordWithValues(0xD, e->kind, FIELD(e, u16, CHR(0xBBA)));
             }
         }
         switch (o->motion) {
@@ -1602,7 +1610,7 @@ void Char_WalkToSpotThenPlayThreeMotions(DrawObjFull *o) {
         o->motionKind = 7;
         o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
-        Char_StartMotionRef(o, D_006FBAD0, 0.0f, VER(10.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f));
+        Char_StartMotionRef(o, D_006FBAD0, 0.0f, VER_LABEL(10.0f, *((u8 *)o + 0xBB2) == 2 ? -16.0f : -8.0f));
         *(Vec3 *)o->moveSum = *(Vec3 *)o->pos;
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
@@ -1804,7 +1812,8 @@ void Char_StepWalk(DrawObjFull *o);
 void Char_UpdateFloor(DrawObjFull *o);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 kind);
 
-/* Puts o's floor under the spot at, keeping o where it is. */
+/* Puts o's floor under the spot at, keeping o where it is.
+   File 1 only. */
 static inline void Char_FloorUnder(DrawObjFull *o, f32 *at) {
     Vec3 keep;
 
@@ -1815,6 +1824,7 @@ static inline void Char_FloorUnder(DrawObjFull *o, f32 *at) {
     *(Vec3 *)o->pos = keep;
 }
 
+/* File 1 only. */
 static inline void Vec_AddTo(f32 *d, f32 *a, f32 *b) {
     d[0] = a[0] + b[0];
     d[1] = a[1] + b[1];
@@ -1832,7 +1842,7 @@ void Char_WalkOnThroughDoorway(DrawObjFull *o) {
     o->moveFlags |= 0xD;
     o->flags |= 0x10000;
     o->unk31[1] = 0xFF;
-    if ((FIELD(o, u32, 0xCE8) & 0xFF000000) != 0xFF000000) {
+    if ((FIELD(o, u32, CHR(0xCE8)) & 0xFF000000) != 0xFF000000) {
         o->castsShadow = 0;
     }
     if (o->doorAction == 0x31) {
@@ -1855,7 +1865,7 @@ void Char_WalkOnThroughDoorway(DrawObjFull *o) {
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = o->walkOn;
-        flvecRotY(&v, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+        flvecRotY(&v, WALK_TWO_PI_SINGLE * (f32)(s32)(u16)o->rot[1] / 65536.0f);
         Vec_AddTo(o->pos, o->pos, (f32 *)&v);
         *(Vec3 *)o->prevPos = *(Vec3 *)o->pos;
         o->moveSum[2] = o->walkOn;
@@ -2049,7 +2059,7 @@ void Char_WalkToSpotThenHoldMotionWithFlag(DrawObjFull *o) {
         o->unk_C4E = o->rot[1];
         o->timer3 = gOptions.halfRate ? 10 : 20;
         flCalcTransVelocity(0.0f, 20.0f, v, *(void **)((u8 *)o->model + 0x824));
-        flvecRotY(v, D_00239D30 * (f32)(s32)(u16)o->moveHeading / 65536.0f);
+        flvecRotY(v, WALK_TWO_PI_SINGLE * (f32)(s32)(u16)o->moveHeading / 65536.0f);
         ((Vec3 *)o->moveStart)->x += ((Vec3 *)v)->x;
         ((Vec3 *)o->moveStart)->y += ((Vec3 *)v)->y;
         ((Vec3 *)o->moveStart)->z += ((Vec3 *)v)->z;
@@ -2704,7 +2714,7 @@ void set_three_model_instance_scale_fields(void *o, f32 x, f32 y, f32 z) {
 
 /* Creates the effect of resource 1 at pos, following a copy of the matrix when one is given, with a variant number,
    and starts its parts.
-   File 1 only. */
+   Both games. */
 void create_delayed_sample_effect(Mat44 *basis, f32 *pos, u8 variant) {
     Obj250L *p;
     void *table[2];

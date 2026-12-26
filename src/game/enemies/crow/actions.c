@@ -6,7 +6,7 @@
 #include "ver.h"
 
 /* match: testing the event flag through an inline helper keeps the word load and bit mask in the original order.
-   File 1 only. */
+   Both games. */
 static inline u32 CrowFlagBit(u32 word, u32 mask) {
     return word & mask;
 }
@@ -29,7 +29,7 @@ void *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags,
 
 /* Spawns the crow's feathers (effect 0xC6) at random places around its matrix: 2 to 4 on a hit (mode 0, flying out
    along its glide heading and slowing), 0 or 1 (mode 1) or 1 or 2 (mode 2) that only fall.
-   File 1 only. */
+   Both games. */
 void Crow_SpawnFeatherBurst(Thing *t, s32 kind) {
     Vec3 ofs = {0};
     CrowWork *cw = (CrowWork *)t;
@@ -129,7 +129,7 @@ s32 Crow_TakeHit(Thing *t) {
         Net_ReportHit((DrawObjFull *)t);
         t->contactFlags |= 1;
         if (resp != 0) {
-            func_005B45C0(t);
+            Crow_StartStrongHurt(t);
         } else {
             Crow_StartHurt(t, t->hitStrength);
         }
@@ -138,7 +138,7 @@ s32 Crow_TakeHit(Thing *t) {
             if (t->act[1] == 6 || t->act[1] == 7) {
                 Knockback_StartRandomPair(D_0023A928, (Knock *)t->unkCD8);
             } else {
-                func_005B45C0(t);
+                Crow_StartStrongHurt(t);
             }
         } else {
             Knockback_StartRandomPair(D_0023A928, (Knock *)t->unkCD8);
@@ -146,7 +146,7 @@ s32 Crow_TakeHit(Thing *t) {
     } else if (t->act[0] == 4) {
         Knockback_StartRandomPair(D_0023A928, (Knock *)t->unkCD8);
     } else if (resp != 0) {
-        func_005B45C0(t);
+        Crow_StartStrongHurt(t);
     } else {
         Crow_StartHurt(t, t->hitStrength);
     }

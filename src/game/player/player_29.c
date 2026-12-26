@@ -21,58 +21,6 @@ s32 Effect_Free(Obj250L *p);
 #include "item.h"
 #include "message.h"
 
-/* A motion variant table: a base index, a variant count, the entries, and a per-id start index. */
-typedef struct {
-    u8 base;                /* 0x00 */
-    u8 count;               /* 0x01 */
-    u8 pad2[2];
-    u16 entry[0x7D0];       /* 0x04 */
-    u16 start[0x8000];      /* 0xFA4 */
-} MotionVariantTable;
-/* Returns the first nonzero entry of an actor's motion variant list, or the entry read last.
-   File 1 only. */
-#ifdef NON_MATCHING   /* 3 words: one mult runs on the other pipeline and one add has its operands swapped */
-#ifdef VERSION_F1
-u16 lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate(u8 *actor, MotionVariantTable *t, u16 id) {
-    u8 i;
-    u8 n;
-    s32 k;
-    u16 v;
-    u16 *start;
-
-    switch (actor[2]) {
-    case 0:
-    case 1:
-        n = t->count;
-        if (n != 1 && t->base == 0) {
-            start = &t->start[id & 0x7FFF];
-            for (i = 0; i < n; i++) {
-                v = t->entry[i + *start];
-                if (v != 0) {
-                    break;
-                }
-            }
-        } else {
-            v = t->entry[(id / 100) * 200 + (id % 100) * n - t->base];
-        }
-        break;
-    default:
-        n = t->count;
-        k = id % 100;
-        k = (id / 100) * 200 + k * n;
-        for (i = 0; i < n; i++) {
-            v = t->entry[(i - t->base) + k];
-            if (v != 0) {
-                break;
-            }
-        }
-        break;
-    }
-    return v;
-}
-#endif
-#endif
-
 /* The scalar this update ramps, and the texture sheet it steps. */
 typedef struct {
     u8 pad0[0x214];
@@ -162,7 +110,7 @@ void add_matrix_translation_xyz(f32 x, f32 y, f32 z, f32 *m);
 void flCalcTransSI();
 
 /* match: reading the bank's model through this accessor gives the original's registers
-   File 1 only. */
+   Both games. */
 static inline s32 *Model(s32 **bank) {
     return *bank;
 }

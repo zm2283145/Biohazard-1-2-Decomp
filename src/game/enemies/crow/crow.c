@@ -47,6 +47,12 @@ extern EnemySet gEnemySets[];
 extern u8 gFrameStep;
 
 extern void *D_0023AC6C[];
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+extern f32 D_00239D7C;
+#define CROW_DIVE_ACCEL_Y D_00239D7C
+#else
+#define CROW_DIVE_ACCEL_Y 0.2f
+#endif
 extern Vec4f **D_006F4C94[];
 void *memset(void *p, int c, int n);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
@@ -77,8 +83,8 @@ void Crow_Init(Thing *t) {
     t->enemyFlags |= 4;
     t->collMask = 0x20FFFF;
     t->collMask2 = 0;
-    FIELD(t, u8, 0xCE8) = 0;
-    FIELD(t, u8, 0xCFC) = 0;
+    FIELD(t, u8, ENM(0xCE8)) = 0;
+    FIELD(t, u8, ENM(0xCFC)) = 0;
     memset(t->prevAct, 0, 4);
     memset(&t->timer0, 0, 8);
     t->unkD27 = 1;
@@ -102,7 +108,7 @@ void Crow_Init(Thing *t) {
             t->pos[1] = -2000.0f;
         }
     } else {
-        *(Vec3 *)&FIELD(t, f32, 0xD18) = *(Vec3 *)t->pos;
+        *(Vec3 *)&FIELD(t, f32, ENM(0xD18)) = *(Vec3 *)t->pos;
         if (t->unkC2B == 0) {
             to[1] = -1000.0f;
             to[0] = 0.0f;
@@ -708,7 +714,7 @@ void Crow_DivePeckStep(CrowDiveView *t) {
         if (--t->e.timer1 <= 0) {
             t->e.act[2]++;
             t->e.rot[0] = 0;
-            SetVector((Vec3 *)t->accel, 0.0f, 0.2f, 0.0f);
+            SetVector((Vec3 *)t->accel, 0.0f, CROW_DIVE_ACCEL_Y, 0.0f);
             SetVector((Vec3 *)t->speed, 0.0f, 0.0f, 0.0f);
             Crow_SetMotion((Thing *)t, 12, 0.0f);
             activate_actor_animation_track_banks((Thing *)t);
@@ -824,7 +830,7 @@ void Crow_DiveLatchStep(CrowDiveView *t) {
         if (--t->e.timer1 <= 0) {
             t->e.act[2]++;
             t->e.rot[0] = 0;
-            SetVector((Vec3 *)t->accel, 0.0f, 0.2f, 0.0f);
+            SetVector((Vec3 *)t->accel, 0.0f, CROW_DIVE_ACCEL_Y, 0.0f);
             SetVector((Vec3 *)t->speed, 0.0f, 0.0f, 0.0f);
             Crow_SetMotion((Thing *)t, 12, 0.0f);
             activate_actor_animation_track_banks((Thing *)t);
@@ -885,6 +891,7 @@ extern void (*D_0071A1E0[])(Thing *t);
 extern void (*D_0071A200[])(Thing *t);
 void Crow_StartActionF2(Thing *t, s32 act, s32 step);
 #endif
+/* Both games. */
 void Crow_RunHurtAction(Thing *t) {
     gEnemySets[t->set].dead |= 0x10;
 #ifdef VERSION_F2
@@ -947,7 +954,7 @@ void Crow_HurtAndTakeOffStep(Thing *t) {
 }
 
 /* Action 4, down: marks the crow as down and out of reach and runs the step from the table.
-   File 1 only. */
+   Both games. */
 void Crow_Down(Thing *t) {
     t->moveFlags |= 4;
     t->noHitTimer = 0xFF;
@@ -956,7 +963,7 @@ void Crow_Down(Thing *t) {
 }
 
 /* Action 4: lies in motion 0x15, which loops; phase 5 starts it again.
-   File 1 only. */
+   Both games. */
 void Crow_LieStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
@@ -976,7 +983,7 @@ void Crow_LieStep(Thing *t) {
 }
 
 /* Action 5, away: runs the step from the table.
-   File 1 only. */
+   Both games. */
 void Crow_Waiting(Thing *t) {
 #ifdef VERSION_F2
     D_0071A200[t->act[1]](t);
@@ -987,7 +994,7 @@ void Crow_Waiting(Thing *t) {
 
 /* Action 5, steps 0 and 1: hidden until its set starts, then flies in circles with motion 7, turning at the rate its
    parameters give.
-   File 1 only. */
+   Both games. */
 void Crow_CircleStep(Thing *t) {
     t->moveFlags = 5;
     t->noHitTimer = 0xFF;

@@ -34,8 +34,8 @@ extern EnemySet gEnemySets[];
 extern u8 gFrameStep;
 
 /* The fade of its appearance: a mode and an alpha, at 0xCA0 in File 1 and at 0xCBA in File 2. */
-#define FADE_MODE(t) VER((t)->unkCA0, (t)->unkCBA)
-#define FADE_ALPHA(t) VER((t)->unkCA1, (t)->unkCBB)
+#define FADE_MODE(t) VER_LABEL((t)->unkCA0, (t)->unkCBA)
+#define FADE_ALPHA(t) VER_LABEL((t)->unkCA1, (t)->unkCBB)
 
 /* Action 1, step 4. Closes in on its target with motion 3, with a half turn first when the target is within 200 and
    almost behind it. Goes to step 0 when it loses the target and to step 3 when the timer runs out.

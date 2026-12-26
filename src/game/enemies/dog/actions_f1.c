@@ -316,7 +316,7 @@ void Dog_ChooseNextAction(Thing *t) {
         if (!(((DogTargetFlags *)target)->targetFlags & 0x02000000)) {
             diff = Enemy_GetRawPlayerAngle(t, (s8)target->kind) - target->rot[1];
             if (t->targetDist < 200.0f && flAbs(target->pos[1] - t->pos[1]) < 20.0f &&
-                !(FIELD(target, u32, 0xBA0) & 0x800000) &&
+                !(FIELD(target, u32, CHR(0xBA0)) & 0x800000) &&
                 (near = test_actor_and_related_flag176_bit_zero_candidate(t)) != 0 && t->targetAngle > -0x4000 &&
                 t->targetAngle < 0x4000 && diff > -0x4000 && diff < 0x4000) {
                 t->act[0] = 2;

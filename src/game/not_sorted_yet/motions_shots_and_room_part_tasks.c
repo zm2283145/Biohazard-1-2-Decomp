@@ -94,7 +94,7 @@ typedef struct {
     u16 motion;         /* 0x1F2 */
     u8 unk1F4[0x4EC - 0x1F4];
     f32 move;           /* 0x4EC */
-    u8 unk4F0[VER(0xCE4, 0xCEC) - 0x4F0];
+    u8 unk4F0[CHR_VER(0xCE4, 0xCEC) - 0x4F0];
     f32 start;          /* 0xCE4 / 0xCEC */
 } StepView;
 
@@ -1537,12 +1537,12 @@ typedef struct {
     f32 unk1AC[4];
     u8 pad1BC[0x1E4 - 0x1BC];
     ApplyTrackView tracks[5];
-    u8 pad284[0xB98 - 0x284];
+    u8 pad284[CHR(0xB98) - 0x284];
     u8 character;
     u8 motionGroup;
-    u8 padB9A[0xBA4 - 0xB9A];
+    u8 padB9A[CHR(0xBA4) - (CHR(0xB98) + 2)];
     u32 flags;
-    u8 padBA8[0xCB2 - 0xBA8];
+    u8 padBA8[CHR(0xCB2) - (CHR(0xBA4) + 4)];
     u8 unkCB2;
     u8 padCB3[0xCB8 - 0xCB3];
     MotMove *unkCB8;
@@ -1581,13 +1581,13 @@ void Char_ApplyMotionRef(DrawObjFull *obj, MotRef *m, f32 a, f32 b) {
     o->unk1A8 = (s32)&t30[info.unk3];
     o->unkCB8 = t50[info.unk4];
     o->unkCC8[0] = o->unkCB8->v[0] - o->unk1AC[0];
-    FIELD(o, f32, 0xCCC) = o->unkCB8->v[1] - o->unk1AC[1];
-    FIELD(o, f32, 0xCD0) = o->unkCB8->v[2] - o->unk1AC[2];
+    FIELD(o, f32, CHR(0xCCC)) = o->unkCB8->v[1] - o->unk1AC[1];
+    FIELD(o, f32, CHR(0xCD0)) = o->unkCB8->v[2] - o->unk1AC[2];
     o->unkCB2 = t50[info.unk4]->frames;
     if (o->unkCB2 != 0) {
         o->unkCC8[0] /= (u32)o->unkCB2;
-        FIELD(o, f32, 0xCCC) /= (u32)o->unkCB2;
-        FIELD(o, f32, 0xCD0) /= (u32)o->unkCB2;
+        FIELD(o, f32, CHR(0xCCC)) /= (u32)o->unkCB2;
+        FIELD(o, f32, CHR(0xCD0)) /= (u32)o->unkCB2;
     } else {
         *(Vec4 *)o->unk1AC = *(Vec4 *)o->unkCB8->v;
     }

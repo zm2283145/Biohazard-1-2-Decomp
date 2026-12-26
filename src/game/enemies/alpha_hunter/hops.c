@@ -416,7 +416,7 @@ void AlphaHunter_TurnAndPounce(Thing *t) {
 #endif
 
 /* How it starts its landing motion: File 2 does it with no blend. */
-#define LAND_MOTION VER(AlphaHunter_ChangeMotion, AlphaHunter_ChangeMotionNoBlend)
+#define LAND_MOTION VER_LABEL(AlphaHunter_ChangeMotion, AlphaHunter_ChangeMotionNoBlend)
 
 /* Waits for its enemy set to trigger and its start delay to expire, rises upward while playing
    motion 4, leaps forward along its facing direction, and lands with motion 5.

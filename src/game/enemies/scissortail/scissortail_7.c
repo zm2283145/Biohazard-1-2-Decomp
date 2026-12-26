@@ -279,7 +279,7 @@ void Scissortail_LeapDownAttack(Thing *t) {
             select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x14);
             t->timer0 = 22 / gFrameStep;
             dir.z = 15.625f * gFrameStep;
-            flvecRotY(&dir, VER(D_00239E18, D_00239D30) * (s32)(u16)t->rot[1] / 65536.0f);
+            flvecRotY(&dir, VER_LABEL(D_00239E18, D_00239D30) * (s32)(u16)t->rot[1] / 65536.0f);
             *(Vec3 *)v->leap = dir;
             w->fallAccel = gFrameStep;
         }
@@ -374,7 +374,7 @@ void Scissortail_GrabTarget(Thing *t) {
         }
         t->unkC82 = 1;
         ofs = D_006DE700;
-        flvecRotY(&ofs, VER(D_00239E18, D_00239D30) * (s32)(u16)t->rot[1] / 65536.0f);
+        flvecRotY(&ofs, VER_LABEL(D_00239E18, D_00239D30) * (s32)(u16)t->rot[1] / 65536.0f);
         func_3404F0(t->pos, target->pos, &ofs.x);
         break;
     }

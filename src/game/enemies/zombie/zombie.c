@@ -350,10 +350,10 @@ void Zombie_Update(Thing *t) {
         Char_RotatedDisplacement(t);
     }
     enqueue_work_pointer_with_tags2_7(t);
-    Enemy_RunKnockbacks(t, VER(D_006E4C78, D_007267B8), t->unkD1C);
+    Enemy_RunKnockbacks(t, VER_LABEL(D_006E4C78, D_007267B8), t->unkD1C);
     Zombie_ApplyPushes(t);
     conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
-    VER(Zombie_SendEventOnce, Zombie_SendEventOnceF2)(t);
+    VER_LABEL(Zombie_SendEventOnce, Zombie_SendEventOnceF2)(t);
     if (t->act[0] != 0 && (t->act[0] != 5 || t->act[1] != 0x11) && gOptions.room != gEnemySets[t->set].room) {
         t->act[0] = 5;
         t->act[1] = 0x11;
@@ -1056,6 +1056,7 @@ void Zombie_HideInPlace(Thing *t) {
    in step 2, walks out of view); with the flag already set it stays hidden. */
 void flvecRotY(f32 *v, f32 rad);
 
+/* Both games. */
 static inline s32 EvFlag_IsSet(s32 id) {
     u8 flag = id;
     u32 word = gEventFlags[flag >> 5];

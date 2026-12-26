@@ -197,12 +197,12 @@ s8 Licker_SteerOffSurface(Thing *t) {
     Vec3_Scale(&target.x, t->vel, reach / length);
     func_003404F0(&target.x, &target.x, t->pos);
 
-    from.x = t->pos[0] - FIELD(t, f32, 0xD00) * offset;
+    from.x = t->pos[0] - FIELD(t, f32, ENM(0xD00)) * offset;
     from.y = t->pos[1];
-    from.z = t->pos[2] - FIELD(t, f32, 0xD08) * offset;
-    to.x = target.x - FIELD(t, f32, 0xD00) * offset;
+    from.z = t->pos[2] - FIELD(t, f32, ENM(0xD08)) * offset;
+    to.x = target.x - FIELD(t, f32, ENM(0xD00)) * offset;
     to.y = target.y;
-    to.z = target.z - FIELD(t, f32, 0xD08) * offset;
+    to.z = target.z - FIELD(t, f32, ENM(0xD08)) * offset;
     if (FIELD(t, u8, 0xBA3) == 1 && target.y < FIELD(t, f32, 0xD2C)) {
         target = *(Vec3 *)t->pos;
         target.y -= reach;

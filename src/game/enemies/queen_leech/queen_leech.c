@@ -182,7 +182,7 @@ void QueenLeech_Init(Thing *t) {
         t->motionTracks[D_0023BF94].unk1B = 0;
     }
     t->shadowDef = D_0023AFF8[0];
-    t->hitShape = VER(D_0023B000, D_0023B000)[0];
+    t->hitShape = D_0023B000[0];
     t->unkC70 = **D_006F4CCC[0];
     *(Vec4f *)t->sphere = t->unkC70;
     *(Vec4f *)t->prevSphere = *(Vec4f *)t->sphere;

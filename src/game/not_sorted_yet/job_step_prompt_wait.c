@@ -39,7 +39,7 @@ void Job_StepPromptWait(Job *j) {
         j->step++;
         break;
     case 1:
-        if (VER(gCtrl, D_0048C020)[0] & 0x20) {
+        if (VER_LABEL(gCtrl, D_0048C020)[0] & 0x20) {
             initialize_confirmation_selection_and_register_draw_callback_candidate((SideJob *)j, 1);
             display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[4], 1);
             j->step++;

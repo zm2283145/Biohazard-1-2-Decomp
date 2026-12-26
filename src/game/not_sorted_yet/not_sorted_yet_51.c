@@ -301,21 +301,21 @@ typedef struct {
     s16 repeat;             /* 0x010: frames until the next repeat */
     u8 pad12[0x24 - 0x12];
     s32 target;             /* 0x024: the aim's target */
-    u8 pad28[VER(0xB98, 0xB98) - VER(0x28, 0x28)];
+    u8 pad28[CHR(0xB98) - 0x28];
     u8 character;           /* 0xB98 */
     u8 padB99[2];
     u8 condition;           /* 0xB9B */
-    u8 padB9C[0xBA4 - 0xB9C];
+    u8 padB9C[CHR(0xBA4) - (CHR(0xB98) + 4)];
     s32 flags;              /* 0xBA4 */
-    u8 padBA8[0xBCD - 0xBA8];
+    u8 padBA8[CHR(0xBCD) - (CHR(0xBA4) + 4)];
     u8 unkBCD;              /* 0xBCD */
-    u8 padBCE[0xC7C - 0xBCE];
+    u8 padBCE[CHR(0xC7C) - (CHR(0xBCD) + 1)];
     u8 item;                /* 0xC7C: the item in hand (0: none) */
-    u8 padC7D[0xCA8 - 0xC7D];
+    u8 padC7D[CHR(0xCA8) - (CHR(0xC7C) + 1)];
     u16 weapon;             /* 0xCA8: the held weapon's kind */
-    u8 padCAA[0xCDC - 0xCAA];
+    u8 padCAA[CHR(0xCDC) - (CHR(0xCA8) + 2)];
     u8 aimSlot;             /* 0xCDC: 0xFF none */
-    u8 padCDD[VER(0xF78, 0xF78) - VER(0xCDD, 0xCDD)];
+    u8 padCDD[CHR(0xF78) - (CHR(0xCDC) + 1)];
     Ctrl ctrl;              /* 0xF78 */
 } ReadyActor;
 
@@ -700,6 +700,7 @@ void attach_contact_descriptor_from_three_banks_to_owner_packet(PoseShot *o, s32
 void construct_dual_pool_white_transient_light_from_point_surface_query_candidate(f32 *pos);
 void clear_pose_work_active_and_render_flags_then_return_pool_record(PoseShot *o);
 
+/* Both games. */
 static inline f32 Shot_AddF(f32 a, f32 b) {
     return a + b;
 }
@@ -710,6 +711,7 @@ static inline f32 Shot_AddF(f32 a, f32 b) {
 #define SHOT_CLEAR(p, n) { u8 *q_ = (u8 *)(p); s32 n_ = (n); if (q_ != NULL) { do { *q_++ = 0; } while (--n_ != 0); } }
 #pragma push
 #pragma opt_propagation off
+/* Both games. */
 void Shot_FlyStraightThenReplace(PoseShot *o) {
     f32 step[3];
     u32 i;
@@ -792,11 +794,11 @@ typedef struct {
     u8 unkAD1;                  /* 0xAD1 */
     u8 padAD2[0xAEA - 0xAD2];
     s16 unkAEA;                 /* 0xAEA */
-    u8 padAEC[VER(0xB99, 0xB99) - VER(0xAEC, 0xAEC)];
+    u8 padAEC[CHR(0xB99) - 0xAEC];
     u8 unkB99;                  /* 0xB99 */
-    u8 padB9A[VER(0x102D, 0x102D) - VER(0xB9A, 0xB9A)];
+    u8 padB9A[CHR(0x102D) - (CHR(0xB99) + 1)];
     s8 unk102D;                 /* 0x102D */
-    u8 pad102E[0x115C - 0x102E];
+    u8 pad102E[CHR(0x115C) - (CHR(0x102D) + 1)];
     s8 unk115C;                 /* 0x115C */
 } ZoneActor;
 

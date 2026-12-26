@@ -644,7 +644,7 @@ void GiantSpider_AlignAndMove(Thing *t) {
         t->mtx[13] = t->pos[1];
         t->mtx[14] = t->pos[2];
     }
-    build_up_alignment_quaternion_for_one_or_two_modes_candidate((u8 *)t + 0xD18, (u8 *)t + 0xD00, FIELD(t, s8, 0xBA3));
+    build_up_alignment_quaternion_for_one_or_two_modes_candidate((u8 *)t + ENM(0xD18), (u8 *)t + ENM(0xD00), FIELD(t, s8, ENM(0xBA3)));
     GiantSpider_ApplyMovement((u8 *)t);
 }
 
@@ -1296,7 +1296,7 @@ typedef struct {
 extern ReturnRoute D_007082F0[7];
 extern u16 D_003065AC[];
 s32 Zone_Contains(void *z, f32 *p);
-void func_829640(f32 *out, DrawObjFull *o); /* copy_actor_destination_xyz, in SINGLE.BIN */
+void func_00829640(f32 *out, DrawObjFull *o); /* copy_actor_destination_xyz, in SINGLE.BIN */
 void set_actor_xyz_and_clear_delta(DrawObjFull *o, f32 *pos);
 
 #ifdef VERSION_F1
@@ -1337,7 +1337,7 @@ void Job_WalkPlayerOutOfRoom(Job *j) {
         if (!Zone_Contains(e, p->pos)) {
             break;
         }
-        func_829640(dest, p);
+        func_00829640(dest, p);
         Actor_QueueReaction(p, 0x27);
         set_actor_xyz_and_clear_delta(p, dest);
         j->step = 2;

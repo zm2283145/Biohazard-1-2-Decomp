@@ -197,7 +197,7 @@ void Msg_Play(void) {
 
 /* The byte Msg_PlayQueued clears when the message loads: gGame.unkCA in File 1, the byte at 0xD0 in File 2, past
    the end of File 1's GameState. */
-#define MSG_SKIP_BYTE VER(gGame.unkCA, ((s8 *)&gGame)[0xD0])
+#define MSG_SKIP_BYTE VER_LABEL(gGame.unkCA, ((s8 *)&gGame)[0xD0])
 
 /* During a room change: plays the queued messages one after the other. Returns 1 when the queue is empty.
    File 2 calls its own message player and stops stream channels 0 and 1, not 1 and 2.
@@ -212,7 +212,7 @@ s32 Msg_PlayQueued(void) {
         gMsgWorkPtr->step++;
         break;
     case 1:
-        VER(Msg_Play, func_005C1F60)();
+        VER_LABEL(Msg_Play, func_005C1F60)();
         break;
     case 2:
         if (gMsgQueueReadPos == gMsgQueueWritePos) {

@@ -3,6 +3,15 @@
 // cc: mwcps2-3.0b52-030722 -O4,s -str readonly
 
 #include "tentacle_tip.h"
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+extern f32 D_00239E10;
+extern f32 D_00239E14;
+#define TT_MIN_FALL D_00239E14
+#define TT_FLOOR_LIFT D_00239E10
+#else
+#define TT_MIN_FALL 0.001f
+#define TT_FLOOR_LIFT 14.8f
+#endif
 
 /* Plays windup motion 5, launches in motion 6, claims an attachment node on contact, and lands.
    Both games. */
@@ -122,8 +131,8 @@ void TentacleTip_ClingAndBite(Thing *t) {
         tt->fallVel[2] = 0.0f;
         tt->fallVel[0] = 0.0f;
         h = t->pos[1] - t->floorY;
-        if (h <= 0.001f) {
-            h = 0.001f;
+        if (h <= TT_MIN_FALL) {
+            h = TT_MIN_FALL;
         }
         initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0(t, h, 0.0f);
         if (t->timer1 > 0) {
@@ -190,8 +199,8 @@ void TentacleTip_RecoilAndDie(Thing *t) {
         }
         *(Vec3 *)tt->fallVel = dir;
         h = t->pos[1] - t->floorY;
-        if (h <= 0.001f) {
-            h = 0.001f;
+        if (h <= TT_MIN_FALL) {
+            h = TT_MIN_FALL;
         }
         initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0(t, h, 0.0f);
         if (t->timer1 > 0) {
@@ -284,9 +293,9 @@ void TentacleTip_DropAndEnterRoom(Thing *t) {
         TentacleTip_SelectMotion(t, 0xF, 0.0f);
         tt->fallVel[2] = 0.0f;
         tt->fallVel[0] = 0.0f;
-        h = t->pos[1] - (14.8f + t->floorY);
-        if (h <= 0.001f) {
-            h = 0.001f;
+        h = t->pos[1] - (TT_FLOOR_LIFT + t->floorY);
+        if (h <= TT_MIN_FALL) {
+            h = TT_MIN_FALL;
         }
         initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0(t, h, 1.0f);
         if (t->timer1 > 0) {

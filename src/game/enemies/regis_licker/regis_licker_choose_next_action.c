@@ -32,7 +32,7 @@ void RegisLicker_ChooseNextAction(Thing *t) {
     t->act[3] = 0;
     t->contactFlags |= 1;
     if (t->unkBF8[(u8)t->unkC25][t->targetIndex] < 250) {
-        VER(reset_related_actor_action, RegisLicker_ChooseAttackOrMove)(t);
+        VER_LABEL(reset_related_actor_action, RegisLicker_ChooseAttackOrMove)(t);
         return;
     }
     if (t->timer0 != 0) {

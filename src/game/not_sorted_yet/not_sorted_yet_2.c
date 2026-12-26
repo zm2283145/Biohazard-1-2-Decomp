@@ -908,7 +908,7 @@ void tick_FB7_two_point_approach_using_substate_six_candidate(DrawObjFull *o) {
 s32 check_action_button_for_local_player(DrawObjFull *o);
 
 /* File 2's way step 3 reads its goal angle from aiStep, 4 bytes past goal. */
-#define FB7_GOAL(o) VER((o)->goal, (o)->aiStep)
+#define FB7_GOAL(o) VER_LABEL((o)->goal, (o)->aiStep)
 
 /* Way step 3: turns to face the goal angle (in 0x800 steps, then 0x400), takes it as its facing, then waits for the
    local player's action button and plays the closing action (0x34 for form 0x1A) until it ends. File 2 keeps the
@@ -1172,8 +1172,8 @@ void tick_FB7_eight_action_one_48_or_49_with_command_halfword_candidate(DrawObjF
 #ifdef VERSION_F2
         if (FIELD(o, s8, 0x1167) == 0) {
 #else
-        FIELD(o, s16, 0x522) = FIELD(o, s16, 0xFD4);
-        if (FIELD(o, s8, 0x1155) == 0) {
+        FIELD(o, s16, 0x522) = FIELD(o, s16, CHR(0xFD4));
+        if (FIELD(o, s8, CHR(0x1155)) == 0) {
 #endif
             o->act[0] = 1;
             o->act[1] = 0x48;
@@ -1945,7 +1945,7 @@ void clear_active_byte_in_sixteen_interaction_records(void) {
 
 #pragma optimization_level 4
 
-/* File 1 only. */
+/* Both games. */
 void service_deferred_actor_cleanup_and_sixteen_scripted_interactions_candidate(void) {
     s32 i;
     u8 p;
@@ -2365,6 +2365,7 @@ extern Burst19Def D_006D7D20[];
 void func_0055F560(Obj250L *e);
 void Mtx_RotAngles(s32 rx, s32 ry, s32 rz, void *m);
 
+/* Both games. */
 void spawn_table_counted_directional_type19_effect_burst_candidate(f32 *pos, s16 yaw, s32 kind) {
     f32 at[3] = {0};
     Mat44 m;
@@ -2453,7 +2454,7 @@ void construct_type1a_effect_copying_parent_matrix_candidate(DrawObjFull *o) {
         p->kind = 0x1A;
         p->update = Effect_UpdateTrailAfterParent;
         p->unk4 = 0;
-        p->draw = VER(D_00341EB0, func_00341EB0);
+        p->draw = VER_LABEL(D_00341EB0, func_00341EB0);
         p->target = o;
         p->mtxCopy = *(Mat44 *)o->unk50;
         p->mtx = &p->mtxCopy;

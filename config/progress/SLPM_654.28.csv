@@ -6081,7 +6081,7 @@ game,blend_actor_primary_and_secondary_channel_nodes_candidate,0x55cb30,56,share
 game,initialize_animation_channel,0x55cb70,24,shared,src/game/player/player_2.c,False,False,True
 game,initialize_actor_animation_channel_in_selected_node_bank_candidate,0x55cb90,640,version,src/game/player/anim_channel_init_f1.c,False,False,True
 game,advance_and_evaluate_actor_animation_channel_in_bank_candidate,0x55ce10,212,shared,src/game/player/player_3.c,False,False,True
-game,lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate,0x55cef0,348,draft,src/game/player/player_29.c,False,True,True
+game,lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate,0x55cef0,348,version,src/game/player/motion_set_find_animation_f1.c,False,False,True
 game,lookup_actor_motion_variant_through_current_descriptor_adapter_candidate,0x55d050,12,shared,src/game/player/player_2.c,False,False,True
 game,lookup_actor_current_descriptor_motion_variant_entry_candidate,0x55d060,12,shared,src/game/player/player_3.c,False,False,True
 game,evaluate_curve_matrix,0x55d070,224,shared,src/game/player/player_3.c,False,False,True

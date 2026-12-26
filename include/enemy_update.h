@@ -4,6 +4,7 @@
 #define ENEMY_UPDATE_H
 
 #include "common.h"
+#include "ver.h"
 #include "enemy.h"
 #include "object.h"
 #include "thing.h"
@@ -70,7 +71,7 @@ typedef struct {
     union {
         Thing e;
         struct {
-            u8 pad0[0xCE8];
+            u8 pad0[ENM(0xCE8)];
             u8 sharkSaveFlag;   /* 0xCE8 */
         };
     };
@@ -83,6 +84,7 @@ typedef struct {
 #define ENEMY_UPDATE_H
 
 #include "common.h"
+#include "ver.h"
 #include "enemy.h"
 #include "object.h"
 #include "thing.h"
@@ -143,7 +145,7 @@ typedef struct {
     union {
         Thing e;
         struct {
-            u8 pad0[0xCE8];
+            u8 pad0[ENM(0xCE8)];
             u8 sharkSaveFlag;   /* 0xCE8 */
         };
     };

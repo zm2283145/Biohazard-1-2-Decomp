@@ -3303,6 +3303,13 @@ void Char_HeldByDog(DrawObjFull *o) {
 }
 
 
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+extern f32 D_00239CD0;
+#define JAWS_FLOOR_STEP D_00239CD0
+#else
+#define JAWS_FLOOR_STEP 0.1f
+#endif
+
 /* Action 5, Gamma Hunter jaws grab: pulls the character into the jaws and swallows or drops them.
    File 1 only. */
 void Char_HeldInJaws(DrawObjFull *o) {
@@ -3465,7 +3472,7 @@ void Char_HeldInJaws(DrawObjFull *o) {
         tick_actor_animation_tracks_candidate(o, 1.0f);
         floorKind = 0;
         if (o->inWater != 0) {
-            floorY = Coll_GetFloorHeight(o->pos, &floorKind, 0xFF) - 0.1f;
+            floorY = Coll_GetFloorHeight(o->pos, &floorKind, 0xFF) - JAWS_FLOOR_STEP;
             if (floorKind == 2 || floorKind == 0) {
                 if (o->pos[1] + cg->vel[1] < floorY) {
                     o->act[2]++;
@@ -3483,7 +3490,7 @@ void Char_HeldInJaws(DrawObjFull *o) {
                 }
             }
         } else {
-            floorY = Coll_GetFloorHeight(o->pos, &floorKind, 0xFF) - 0.1f;
+            floorY = Coll_GetFloorHeight(o->pos, &floorKind, 0xFF) - JAWS_FLOOR_STEP;
             if (o->pos[1] + cg->vel[1] < floorY) {
                 o->act[2]++;
                 cg->vel[1] = 0.0f;
@@ -3734,7 +3741,7 @@ void Char_HeldInLeapingJaws(DrawObjFull *o) {
         tick_actor_animation_tracks_candidate(o, 1.0f);
         floorKind = 0;
         if (o->inWater != 0) {
-            floorY = Coll_GetFloorHeight(o->pos, &floorKind, 0xFF) - 0.1f;
+            floorY = Coll_GetFloorHeight(o->pos, &floorKind, 0xFF) - JAWS_FLOOR_STEP;
             if (floorKind == 2 || floorKind == 0) {
                 if (o->pos[1] + cg->vel[1] < floorY) {
                     o->act[2]++;
@@ -3752,7 +3759,7 @@ void Char_HeldInLeapingJaws(DrawObjFull *o) {
                 }
             }
         } else {
-            floorY = Coll_GetFloorHeight(o->pos, &floorKind, 0xFF) - 0.1f;
+            floorY = Coll_GetFloorHeight(o->pos, &floorKind, 0xFF) - JAWS_FLOOR_STEP;
             if (o->pos[1] + cg->vel[1] < floorY) {
                 o->act[2]++;
                 cg->vel[1] = 0.0f;

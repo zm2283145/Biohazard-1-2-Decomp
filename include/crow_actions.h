@@ -56,7 +56,7 @@ s32 Enemy_ApplyHitDamage(Thing *t, void *src, s16 cap);
 void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
 /* match: the function returns s16; its callers here were built against this declaration. */
 void Crow_StartHurt(Thing *t, u8 k);
-void func_005B45C0(Thing *t);
+void Crow_StartStrongHurt(Thing *t);
 void Knockback_StartRandomPair(u8 *pairs, Knock *slots);
 void Net_ReportHit(DrawObjFull *o);
 void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, s32 keep);
@@ -136,7 +136,7 @@ s32 Enemy_ApplyHitDamage(Thing *t, void *src, s16 cap);
 void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
 s32 flip_cached_target_bearing_half_turn_and_return_signed16_candidate(Thing *t, Thing *target);
 void Crow_StartHurt(Thing *t, u8 k);
-void func_005B45C0(Thing *t);
+void Crow_StartStrongHurt(Thing *t);
 void Knockback_StartRandomPair(u8 *pairs, Knock *slots);
 void Net_ReportHit(DrawObjFull *o);
 void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, s32 keep);

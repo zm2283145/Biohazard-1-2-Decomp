@@ -932,14 +932,14 @@ void Scissortail_StepOntoWall(Thing *t) {
     }
     t->prevAct[0] = t->act[0];
     t->prevAct[1] = t->act[1];
-    FIELD(t, s16, 0xD2C) = FIELD(t, s16, 0x520);
+    FIELD(t, s16, ENM(0xD2C)) = FIELD(t, s16, 0x520);
     t->act[3] = t->act[1];
     t->act[1] = 0xF;
     t->act[2] = n + 2;
     FIELD(t, u16, 0x54A) |= 1;
     Scissortail_BuildMatrixAndMove(t);
-    FIELD(t, u8, 0xC36) = 7;
-    FIELD(t, Vec3, 0xD0C) = hit;
+    FIELD(t, u8, ENM(0xC36)) = 7;
+    FIELD(t, Vec3, ENM(0xD0C)) = hit;
     FIELD(t, Vec3, 0xD00) = nrm;
 }
 
