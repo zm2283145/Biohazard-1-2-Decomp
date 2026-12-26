@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-35 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+31 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -34,9 +34,7 @@ Code whose place nobody has worked out yet.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `Job_WatchRoomCounterWithBurstsB` | `game` 005714D0 | 162 | [draft](../../src/game/not_sorted_yet/place_actor_from_scene_record.c#L429) | The same job as Job\_WatchRoomCounterWithBurstsA with another set of effects, sounds and event flags (0x105 at 80, 0x104 at 0) |
 | `func_00548520` | `game` 00548520 | 179 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L541) | Spawns the hit effects of a shot fx owned by owner, by the owner's kind (byte 3) and the effect kind: kinds 0 and 2 one effect at pos (or fx's position), kind 3 the same dropped to a floor of kind ... |
-| `Job_WatchRoomCounterWithBurstsA` | `game` 005711F0 | 181 | [draft](../../src/game/not_sorted_yet/place_actor_from_scene_record.c#L355) | A job that watches one of the room's counters |
 | `Zone_ShowMessageOnEntry` | `game` 00593FE0 | 205 | [draft](../../src/game/not_sorted_yet/trigger_zones.c#L753) | A zone of kind 5 that a character steps into: shows its message (picked by a flag, an item or an event, per character, or one of a run counted by visits), forces a room camera when the zone names ... |
 | `Char_FindThingInView` | `game` 0062D700 | 209 | [draft](../../src/game/not_sorted_yet/character_common_work.c#L87) | The nth enemy in o's view, nearest first, or NULL. It has to be up and about (0xC94 bit 0 clear), within range, at most 300 above and 100 below, in sight, and within half of fov of o's heading: by ... |
 | `Enemy_RunKnockbacks` | `game` 00577870 | 212 | [draft](../../src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c#L195) | Runs an enemy's two knockbacks (a push that fades out), with their strengths in defs |
@@ -65,7 +63,6 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `filter_collision_record_by_type_masks` | `game` 005E6050 | 97 | [draft](../../src/game/rooms/collision/collision.c#L191) | Whether triangle t counts: its kind (low byte) is one of the bits of want's low half, its flags (high half) meet want's, it isn't one of skip's kinds or flags nor switched off (gCollGrids.unk40[0]), ... |
-| `Coll_PushOutVector` | `game` 005E8180 | 163 | [draft](../../src/game/rooms/collision/collision.c#L802) | The push off wall touch i for sweep s, into out (1; 0 when there is none): a face's out along its normal from the touch, an edge's away from the edge point; either as far as the sphere's centre then ... |
 | `test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate` | `game` 0067D190 | 256 | [draft](../../src/game/rooms/objects/objects_10_f1.c#L115) | Its name says: test room grid object direction against padded static mask and cell owners |
 | `query_swept_sphere_grid_and_collect_contacts_candidate` | `game` 005E63E0 | 427 | [draft](../../src/game/rooms/collision/collision.c#L416) | A sphere of radius r moving from from to to against the walls (the triangles of the four cells round to, then the objects' own) that filter\_collision\_record\_by\_type\_masks says count for want, skip ... |
 | `interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate` | `game` 00681820 | 473 | [draft](../../src/game/rooms/lights/lights_5_f1.c#L89) | Moves a cutscene light's work on by one frame: between its key and the next one (position by a curve, colours, radius and the last value in even steps), or fixed to the key when it is the last |
@@ -79,14 +76,6 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `store_position_record` | `game` 006B9A20 | 76 | [draft](../../src/menus/inventory_map_and_files/files_and_map_13_f1.c#L634) | Puts a position record into the table of 64 position records: a type 5 record is stored as type 4, a used slot with the same id is replaced, and when the table is full the oldest record is dropped to ... |
 | `func_006AE0F0` | `game` 006AE0F0 | 159 | [draft](../../src/menus/inventory_map_and_files/files_and_map_13_f1.c#L307) | Fills player n's item cells of the item screen from the player's pockets: the first four and, for a player in state 6 who is not us, the extra ones after them, up to the player's item count ... |
 | `func_006B4C70` | `game` 006B4C70 | 431 | [files_and_map_3.c](../../src/menus/inventory_map_and_files/files_and_map_3.c) | Called by draw\_inventory\_screen. Calls is\_item\_page\_ready, item\_shows\_count, is\_countable\_item |
-
-## Online: game session, keeping players in step
-
-Telling the other players of an online game what happens here, and acting on what they tell.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `Char_PickPlayerToHelp` | `game` 0061F060 | 105 | [draft](../../src/online/game_session/keeping_players_in_step/online.c#L149) | (file notes) players helped up Picks a player within 100 units that this player can help: one standing, walking or in motion kind 3 that is in danger or dying |
 
 ## Libraries: engine
 

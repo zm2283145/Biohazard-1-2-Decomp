@@ -798,7 +798,6 @@ s32 Coll_SphereVsTriangle(CollSweep *s, CollTri *t, f32 *hit, f32 *n) {
    along its normal from the touch, an edge's away from the edge point; either as far as the
    sphere's centre then was from where it ends up.
    Both games. */
-#ifdef NON_MATCHING /* registers: the original keeps i * 12 (in i's s0) for the edge path's tables */
 s8 Coll_PushOutVector(CollSweep *s, f32 *out, s8 k) {
     f32 n[3];
     f32 b[3];
@@ -808,7 +807,8 @@ s8 Coll_PushOutVector(CollSweep *s, f32 *out, s8 k) {
     f32 *p;
     s32 i = k;
 
-    if (D_0070EE50[i] != 1) {
+    switch (D_0070EE50[i]) {
+    default:
         n[0] = D_0070EF90[i].n[0];
         n[1] = D_0070EF90[i].n[1];
         n[2] = D_0070EF90[i].n[2];
@@ -818,7 +818,8 @@ s8 Coll_PushOutVector(CollSweep *s, f32 *out, s8 k) {
         l = flvecCalcLength(b);
         flvecNormalize(b);
         Vec3_Scale(a, b, l);
-    } else {
+        break;
+    case 1:
         switch (D_0070EE60[i]) {
         case 0:
             p = D_0070EED0[i];
@@ -843,13 +844,13 @@ s8 Coll_PushOutVector(CollSweep *s, f32 *out, s8 k) {
         }
         flvecNormalize(b);
         Vec3_Scale(a, b, l);
+        break;
     }
     out[0] = a[0];
     out[1] = a[1];
     out[2] = a[2];
     return 1;
 }
-#endif
 
 /* Grows the push box acc (the most each way: [0..2] up, [3..5] down) to take in v.
    Both games. */

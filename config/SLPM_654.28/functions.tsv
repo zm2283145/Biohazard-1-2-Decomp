@@ -542,8 +542,8 @@ game	00570850	67	consume_position_trigger_task_after_fifty_entity_scan_candidate
 game	00570960	196	Task_MoveFourRoomPartsWithGridBit	C	543800 551690 5405F0 5403E0 588E30
 game	00570C70	217	Task_ShakeRoomPartByCounter	C	543800 551690 588E30 5A79E0 5403E0
 game	00570FE0	132	Task_TurnRoomPartByCounter	C	543800 551690 5403E0 588E30
-game	005711F0	181	Job_WatchRoomCounterWithBurstsA	left	5403E0 5ADE70 588E30
-game	005714D0	162	Job_WatchRoomCounterWithBurstsB	left	5403E0 5ADE70 5AE240 588E30
+game	005711F0	181	Job_WatchRoomCounterWithBurstsA	C	5403E0 5ADE70 588E30
+game	005714D0	162	Job_WatchRoomCounterWithBurstsB	C	5403E0 5ADE70 5AE240 588E30
 game	00571760	33	InteractionJob_Run	C	
 game	005717F0	11	InteractionJob_Start	C	540CC0
 game	00571820	53	InteractionJob_ClaimItemSlot	C	64E7A0 64ED10 540120
@@ -1913,7 +1913,7 @@ game	005E6370	26	get_collision_header_dynamic_two_bit_state_candidate	C
 game	005E63E0	427	query_swept_sphere_grid_and_collect_contacts_candidate	left	5E51F0 5E5040 5E5490 5E6050 5E6A90 5E7280
 game	005E6A90	507	Coll_SphereVsTriangle	C	5E55D0 5E57F0
 game	005E7280	959	Coll_ResolveHits	C	5E8180 5E8410
-game	005E8180	163	Coll_PushOutVector	left	
+game	005E8180	163	Coll_PushOutVector	C	
 game	005E8410	53	Coll_GrowPushBox	C	
 game	005E84F0	65	Coll_AddObjectTriangle	C	
 game	005E8600	5	func_005E8600	C	
@@ -2391,7 +2391,7 @@ game	0061EE40	17	Char_CheckResumeRun	C	635920
 game	0061EE90	17	Char_ResumeBackAway	C	635920
 game	0061EEE0	17	Char_ResumeStep0C	C	635920
 game	0061EF30	76	start_substate_a1_and_publish_related_actor_request_candidate	C	635920 635120 64C620
-game	0061F060	105	Char_PickPlayerToHelp	left	634FC0
+game	0061F060	105	Char_PickPlayerToHelp	C	634FC0
 game	0061F210	619	request_6509a0_clip_sounds	C	578DB0
 game	0061FBC0	319	request_651350_clip_sounds	C	578DB0
 game	006200C0	76	Effect_ResetPool	C	6201F0

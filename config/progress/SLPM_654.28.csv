@@ -6265,8 +6265,8 @@ game,consume_position_trigger_task_after_fifty_entity_scan_candidate,0x570850,26
 game,Task_MoveFourRoomPartsWithGridBit,0x570960,784,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
 game,Task_ShakeRoomPartByCounter,0x570c70,868,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
 game,Task_TurnRoomPartByCounter,0x570fe0,528,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
-game,Job_WatchRoomCounterWithBurstsA,0x5711f0,724,draft,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,True,True
-game,Job_WatchRoomCounterWithBurstsB,0x5714d0,648,draft,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,True,True
+game,Job_WatchRoomCounterWithBurstsA,0x5711f0,724,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
+game,Job_WatchRoomCounterWithBurstsB,0x5714d0,648,shared,src/game/not_sorted_yet/place_actor_from_scene_record.c,False,False,True
 game,InteractionJob_Run,0x571760,132,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,InteractionJob_Start,0x5717f0,44,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,InteractionJob_ClaimItemSlot,0x571820,212,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
@@ -7636,7 +7636,7 @@ game,get_collision_header_dynamic_two_bit_state_candidate,0x5e6370,104,version,s
 game,query_swept_sphere_grid_and_collect_contacts_candidate,0x5e63e0,1708,draft,src/game/rooms/collision/collision.c,False,True,True
 game,Coll_SphereVsTriangle,0x5e6a90,2028,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Coll_ResolveHits,0x5e7280,3836,shared,src/game/rooms/collision/collision.c,False,False,True
-game,Coll_PushOutVector,0x5e8180,652,draft,src/game/rooms/collision/collision.c,False,True,True
+game,Coll_PushOutVector,0x5e8180,652,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Coll_GrowPushBox,0x5e8410,212,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Coll_AddObjectTriangle,0x5e84f0,260,shared,src/game/rooms/collision/collision.c,False,False,True
 game,func_005E8600,0x5e8600,20,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
@@ -8114,7 +8114,7 @@ game,Char_CheckResumeRun,0x61ee40,68,shared,src/game/player/movement/action_chec
 game,Char_ResumeBackAway,0x61ee90,68,shared,src/game/player/movement/step_check_chains.c,False,False,True
 game,Char_ResumeStep0C,0x61eee0,68,shared,src/game/player/movement/step_check_chains.c,False,False,True
 game,start_substate_a1_and_publish_related_actor_request_candidate,0x61ef30,304,shared,src/online/game_session/keeping_players_in_step/online.c,False,False,True
-game,Char_PickPlayerToHelp,0x61f060,420,draft,src/online/game_session/keeping_players_in_step/online.c,False,True,True
+game,Char_PickPlayerToHelp,0x61f060,420,shared,src/online/game_session/keeping_players_in_step/online.c,False,False,True
 game,request_6509a0_clip_sounds,0x61f210,2476,shared,src/game/sound/sound_8.c,False,False,True
 game,request_651350_clip_sounds,0x61fbc0,1276,shared,src/game/sound/sound_8.c,False,False,True
 game,Effect_ResetPool,0x6200c0,304,shared,src/game/effects/pool/pool_reset_free_and_queue.c,False,False,True

@@ -1980,7 +1980,7 @@ game	005F3370	24	func_005F3370	C
 game	005F33D0	427	query_swept_sphere_grid_and_collect_contacts_candidate	left	5F2210 5F2060 5F24B0 5F3070 5F3A80 5F4270
 game	005F3A80	507	Coll_SphereVsTriangle	C	5F25F0 5F2810
 game	005F4270	954	Coll_ResolveHits	C	5F5160 5F53F0
-game	005F5160	163	Coll_PushOutVector	left	
+game	005F5160	163	Coll_PushOutVector	C	
 game	005F53F0	53	Coll_GrowPushBox	C	
 game	005F54D0	110	Grid_AddRoomTriangle	C	
 game	005F5690	5	func_005E8600	C	
@@ -2441,7 +2441,7 @@ game	00625200	17	Char_CheckResumeWalk	C	63B140
 game	00625250	17	Char_CheckResumeRun	C	63B140
 game	006252A0	17	Char_ResumeBackAway	C	63B140
 game	006252F0	76	start_substate_a1_and_publish_related_actor_request_candidate	C	63B140 63A8A0 65D140
-game	00625420	126	Char_PickPlayerToHelp	left	63A750
+game	00625420	126	Char_PickPlayerToHelp	C	63A750
 game	00625620	621	func_00625620	C	57D7B0
 game	00625FE0	328	func_00625FE0	C	57D7B0
 game	00626500	76	Effect_ResetPool	C	626630

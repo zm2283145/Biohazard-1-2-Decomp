@@ -1,5 +1,5 @@
 {
-  "inputs": "9ef0a1d4c3a994f164a3536f073fa1e60ee2266bf57116d004f7ee90c3a92b76",
+  "inputs": "7216cdb7cb1fd3b716fa0630bd6bcf9c16e5c846d2d5ee9f527ee45e776e18fd",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "98a34a46f7aac5162a2597f1b245f291e506dccc6196e23fe0c95f1ced9238ed",
-    "objects": "a8eb9279e0d2921207443dfb3fbe22376a4fa0703fbe57b71cd50d36ef1f4690",
+    "audit": "b51dac3932f3629ccbab0f3f8db714eed340ebba52afc27e03ac846adfadd0dc",
+    "objects": "261c59160ead78044a0c511af14167f799beb3674044aef33957eed94ff747e5",
     "functions": "d7af5009639a834bda9308128ebed41513bac869ed2931cafa9bbd1a9703553c",
-    "report": "20ac8f0d7688908b22a13cf1bd2de0d7808d3dca1dd0ac48d3dbf0e0d8768b32",
+    "report": "773904e1a036f11ac9564586b8ae5aa1b00cec5290ea48dc835abcf27e2556e0",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -716,10 +716,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "725004a7087f89546265a114bfb791517178c731ffc8e4e9c8fe316d27705a93",
-    "objects": "e7577ec2b9947e94a57d5a54bb0356d3b41a4a3373528f07c1ea80bb20af7202",
+    "audit": "305a6c88289164f7ca5adccc534a4fb5385497c2c6d11453643231f5e50a3b0d",
+    "objects": "80fbaada80501e7a7a34bfa4ec017e62a7c329b92ad354ace3d459fd9d298383",
     "functions": "2a731f1b88128523d744fd943b06b59e2e3017075513982b9830a5f0054f92bc",
-    "report": "aa4aeaae263ea4e0aeb9546d743cc9c180e09121705279c6bb19ec0188152980",
+    "report": "7169e4148cc5ae90b70f2044fddb7a39cfea73110d0e533c1606053946b5b96c",
     "tables": [
       {
         "name": "Job_AskThenTryToOpen",

@@ -74,7 +74,7 @@ typedef struct {
 } BurstJob_11F0;
 
 extern Vec3 D_006D5DA0;
-void Effect_Spawn62AtPoint(f32 *pos);
+void Effect_Spawn62AtPoint();
 void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
 void *memset(void *p, s32 c, u32 n);
 
@@ -346,8 +346,6 @@ void Effect_SpawnThreeAtSpot(Vec3 *pos, s32 yaw, s32 arg);
 extern u8 *D_0070E2A4[];
 extern u8 D_0023B370[2];
 
-#ifdef NON_MATCHING /* draft, same behaviour: registers match; the original tests value <= 0x50 once in the delay slot of the first branch, the draft tests it again (186 against 181 instructions) */
-
 #ifdef VERSION_F1
 /* A job that watches one of the room's counters. Each time it drops it makes a burst of effects and a sound; at 80
    or below it warns once and sets event flag 16; at 0 it sets event flag 17, makes a bigger burst and ends.
@@ -364,7 +362,7 @@ void Job_WatchRoomCounterWithBurstsA(BurstJob_11F0 *j) {
         a->seen = gRoomCounters[a->row][a->col];
         j->count = 0x22;
         j->last = gRoomCounters[a->row][a->col];
-        return;
+        break;
     case 1:
         value = gRoomCounters[a->row][a->col];
         if (value <= 0) {
@@ -375,9 +373,7 @@ void Job_WatchRoomCounterWithBurstsA(BurstJob_11F0 *j) {
             request_bank2_sound_remapped(0, 5);
             request_bank2_sound_remapped(0, 0x93);
             spawn_table_counted_directional_type19_effect_burst_candidate(&pos.x, 0, 2);
-            return;
-        }
-        if (value <= 0x50) {
+        } else if (value <= 0x50) {
             if (j->warned == 0) {
                 j->warned = 1;
                 request_bank2_sound_remapped(0, 6);
@@ -388,14 +384,12 @@ void Job_WatchRoomCounterWithBurstsA(BurstJob_11F0 *j) {
             j->step++;
             spawn_table_counted_directional_type19_effect_burst_candidate(&pos.x, 0, 1);
             j->last = value;
-            return;
-        }
-        if (value < j->last) {
+        } else if (value < j->last) {
             spawn_table_counted_directional_type19_effect_burst_candidate(&pos.x, 0, 0);
             j->last = value;
             request_bank2_sound_remapped(0, 0x93);
         }
-        return;
+        break;
     case 2:
         value = gRoomCounters[a->row][a->col];
         if (value <= 0) {
@@ -405,27 +399,21 @@ void Job_WatchRoomCounterWithBurstsA(BurstJob_11F0 *j) {
             request_bank2_sound_remapped(0, 5);
             request_bank2_sound_remapped(0, 0x93);
             spawn_table_counted_directional_type19_effect_burst_candidate(&pos.x, 0, 2);
-            return;
-        }
-        if (value < j->last) {
+        } else if (value < j->last) {
             spawn_table_counted_directional_type19_effect_burst_candidate(&pos.x, 0, 0);
             j->last = value;
             request_bank2_sound_remapped(0, 0x93);
         }
-        return;
+        break;
     case 3:
         Job_Clear(j);
-        return;
+        break;
     }
 }
-#endif
-#endif
 
 /* The same job as Job_WatchRoomCounterWithBurstsA with another set of effects, sounds and event flags (0x105 at 80,
-   0x104 at 0). A draft: 5 instructions more than the original.
+   0x104 at 0).
    File 1 only. */
-#ifdef NON_MATCHING /* same behaviour, 167 against 162 instructions: the original fills five branch delay slots (the switch compares, the effect call's pointer argument) that ours leaves as nops */
-#ifdef VERSION_F1
 void Job_WatchRoomCounterWithBurstsB(BurstJob *j) {
     BurstTail *a = &j->t;
     Vec3 pos = D_006D5DA0;
@@ -438,7 +426,7 @@ void Job_WatchRoomCounterWithBurstsB(BurstJob *j) {
         a->args[1] = gRoomCounters[a->args[3]][a->args[4]];
         j->count = 0x22;
         j->last = gRoomCounters[a->args[3]][a->args[4]];
-        return;
+        break;
     case 1:
         value = gRoomCounters[a->args[3]][a->args[4]];
         if (value <= 0) {
@@ -448,9 +436,7 @@ void Job_WatchRoomCounterWithBurstsB(BurstJob *j) {
             j->step++;
             j->step++;
             spawn_table_counted_directional_type19_effect_burst_candidate(&pos.x, 0, 4);
-            return;
-        }
-        if (value <= 0x50) {
+        } else if (value <= 0x50) {
             if (j->warned == 0) {
                 j->warned = 1;
                 request_bank2_sound_remapped(0, 0x63);
@@ -460,13 +446,12 @@ void Job_WatchRoomCounterWithBurstsB(BurstJob *j) {
             j->step++;
             spawn_table_counted_directional_type19_effect_burst_candidate(&pos.x, 0, 3);
             j->last = value;
-            return;
-        }
-        if (value < j->last) {
-            Effect_Spawn62AtPoint(&pos.x);
+        } else if (value < j->last) {
+            /* BUG: passes a second 0 argument to 1-argument Effect_Spawn62AtPoint via an unprototyped declaration */
+            Effect_Spawn62AtPoint(&pos.x, 0);
             j->last = value;
         }
-        return;
+        break;
     case 2:
         value = gRoomCounters[a->args[3]][a->args[4]];
         if (value <= 0) {
@@ -475,19 +460,16 @@ void Job_WatchRoomCounterWithBurstsB(BurstJob *j) {
             j->step++;
             request_bank2_sound_remapped(0, 0x64);
             spawn_table_counted_directional_type19_effect_burst_candidate(&pos.x, 0, 4);
-            return;
-        }
-        if (value < j->last) {
-            Effect_Spawn62AtPoint(&pos.x);
+        } else if (value < j->last) {
+            Effect_Spawn62AtPoint(&pos.x, 0);
             j->last = value;
         }
-        return;
+        break;
     case 3:
         Job_Clear(j);
-        return;
+        break;
     }
 }
-#endif
 #endif
 
 #ifdef VERSION_F1
@@ -695,6 +677,7 @@ typedef struct ModelZone {
 } ModelZone;
 
 extern u16 D_0048AFB4[][6];
+/* File 1 only. */
 static inline s32 IsFlagged(u16 set, s32 mask) {
     return set & mask;
 }

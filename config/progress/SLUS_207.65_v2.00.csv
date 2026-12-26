@@ -542,8 +542,8 @@ address,size,name,source
 0x5a0d40,792,Task_MoveFourRoomPartsWithGridBit,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x5a1060,868,Task_ShakeRoomPartByCounter,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x5a13d0,528,Task_TurnRoomPartByCounter,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
-0x5a15e0,736,,
-0x5a18c0,656,,
+0x5a15e0,724,Job_WatchRoomCounterWithBurstsA,src/game/not_sorted_yet/place_actor_from_scene_record.c
+0x5a18c0,648,Job_WatchRoomCounterWithBurstsB,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x5a1b50,240,,
 0x5a1c40,44,InteractionJob_Start,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5a1c70,212,InteractionJob_ClaimItemSlot,src/game/not_sorted_yet/not_sorted_yet.c
@@ -1913,7 +1913,7 @@ address,size,name,source
 0x6177c0,1712,,
 0x617e70,2064,,
 0x618680,3904,,
-0x6195c0,656,,
+0x6195c0,652,Coll_PushOutVector,src/game/rooms/collision/collision.c
 0x619850,212,Coll_GrowPushBox,src/game/rooms/collision/collision.c
 0x619930,288,,
 0x619a50,24,func_005E8600,src/game/not_sorted_yet/effects_pools_and_room_camera.c
@@ -2391,7 +2391,7 @@ address,size,name,source
 0x650620,68,Char_ResumeBackAway,src/game/player/movement/step_check_chains.c
 0x650670,68,Char_ResumeStep0C,src/game/player/movement/step_check_chains.c
 0x6506c0,304,start_substate_a1_and_publish_related_actor_request_candidate,src/online/game_session/keeping_players_in_step/online.c
-0x6507f0,432,,
+0x6507f0,420,Char_PickPlayerToHelp,src/online/game_session/keeping_players_in_step/online.c
 0x6509a0,2476,request_6509a0_clip_sounds,src/game/sound/sound_8.c
 0x651350,1276,request_651350_clip_sounds,src/game/sound/sound_8.c
 0x651850,336,,

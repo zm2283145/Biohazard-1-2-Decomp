@@ -132,19 +132,20 @@ void start_substate_a1_and_publish_related_actor_request_candidate(DrawObjFull *
     }
 }
 
-#ifdef NON_MATCHING /* 88 of 105 instructions differ: the original sets v0 to 0 in the delay slot of the type,
-                       motion kind and unkBD0 tests (b52 and b38 put it in the branch's), which shifts
-                       everything after; every other early-return layout tried is further off */
 s32 pick_related_actor(DrawObjFull *o, s32 mode, f32 bound);
+s32 func_0063A750(DrawObjFull *o, s32 mode, f32 bound);
 s32 is_session_offline(void);
 s32 is_locally_controlled_actor(DrawObjFull *o);
 void Log_EventRecordWithValues(u16 id, u16 a, u16 b);
 extern s8 D_0048BF88[];
 extern u16 D_0038968A[];        /* (file notes) players helped up */
+
 /* Picks a player within 100 units that this player can help: one standing, walking or in motion kind 3 that is in
-   danger or dying. This player must be a player character, not hurt or busy and not in motion kind 0x16. Offline, a
-   partner does not pick player 0 unless player 0 is dying. When this player is played here and the other is dying, it
-   counts that in the file notes and, for a player character, logs event 9 with its character. Returns the player, or 0.
+   danger or dying. This player must be a player character, not hurt or busy and not in motion kind 0x16. Offline in
+   File 1, a partner does not pick player 0 unless player 0 is dying; File 2 also requires this player to be in a calm
+   motion kind without infected-or-busy flags. When this player is played here and the other is dying, it counts that
+   in the file notes and, for a player character, logs event 9 with its character (and npcModel in File 2). Returns
+   the player, or 0.
    Both games. */
 s32 Char_PickPlayerToHelp(DrawObjFull *o) {
     DrawObjFull *p;
@@ -161,33 +162,56 @@ s32 Char_PickPlayerToHelp(DrawObjFull *o) {
     if (o->status & 0x1E8) {
         return 0;
     }
+#ifdef VERSION_F2
+    switch (o->motionKind) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 5:
+        break;
+    default:
+        return 0;
+    }
+    if (o->flags & 0x30000) {
+        return 0;
+    }
+    if (o->status & 0x400) {
+        return 0;
+    }
+    p = (DrawObjFull *)func_0063A750(o, 3, 100.0f);
+#else
     p = (DrawObjFull *)pick_related_actor(o, 4, 100.0f);
+#endif
     if (p == NULL) {
         return 0;
     }
     if (p->unkBD0 != 0) {
         return 0;
     }
+#ifndef VERSION_F2
     if (is_session_offline() == 1 && o->isNpc != 0 && p->kind == 0 && !(p->status & 8)) {
         return 0;
     }
+#endif
     switch (p->motionKind) {
-    case 3:
-    case 1:
     case 0:
-        break;
-    default:
-        return 0;
-    }
-    if (p->condition == 2 || (p->status & 8)) {
-        if (is_locally_controlled_actor(o) == 1 && (p->status & 8)) {
-            D_0038968A[0]++;
-            if (p->type == 0) {
-                Log_EventRecordWithValues(9, p->character, 0);
+    case 1:
+    case 3:
+        if (p->condition == 2 || (p->status & 8)) {
+            if (is_locally_controlled_actor(o) == 1 && (p->status & 8)) {
+                D_0038968A[0]++;
+                if (p->type == 0) {
+#ifdef VERSION_F2
+                    Log_EventRecordWithValues(9, ((p->character & 0xF) << 12) | (p->npcModel & 0xFFF), 0);
+#else
+                    Log_EventRecordWithValues(9, p->character, 0);
+#endif
+                }
             }
+            return (s32)p;
         }
-        return (s32)p;
+        break;
     }
     return 0;
 }
-#endif

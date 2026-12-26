@@ -1433,6 +1433,8 @@ Drafts that do not match the game yet: `apply_ordered_action_two_control_resourc
 | Function | What it does |
 |---|---|
 | `PoseAt` |  |
+| `Job_WatchRoomCounterWithBurstsA` | A job that watches one of the room's counters |
+| `Job_WatchRoomCounterWithBurstsB` | The same job as Job_WatchRoomCounterWithBurstsA with another set of effects, sounds and event flags (0x105 at 80, 0x104 at 0) |
 | `Job_FollowRoomCounterWithTwoTasks` | Follows one counter of the room: starts two child tasks, wakes them whenever the counter changes (the second one also sounds 0x8C), and when they are done sets ... |
 | `Job_DropRoomModelByChance` | Starts a child that lowers a room model |
 | `Char_StartAction7ByDoorId` | Puts the character in action 7, step 1 when its door id is 16 or more and step 0 otherwise |
@@ -1451,8 +1453,6 @@ Drafts that do not match the game yet: `apply_ordered_action_two_control_resourc
 | `CodeEntry_WriteGlyphs` | Fills the four entries of the code menu's table: a mark that shows which digit is selected and the glyph of each digit |
 | `Job_PlaySoundWhenFlagSet` | A job that waits for event flag 15 (bit 0x8000 of word 0), plays sound 56 once and ends |
 | `Job_WalkPlayerOutOfRoom` | Job: walks our player out of this room |
-
-Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_WatchRoomCounterWithBurstsB`.
 
 ### [place_actor_from_scene_record_port_f2.c](place_actor_from_scene_record_port_f2.c)
 

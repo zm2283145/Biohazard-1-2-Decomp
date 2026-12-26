@@ -5839,6 +5839,7 @@ Scissortail_GrabTarget = 0x0062C280; // type:func
 Thanatos_StepDoorBreakthrough = 0x006D38B0; // type:func
 Char_StepGetRevived = 0x00609F20; // type:func
 D_0071DE40 = 0x0071DE40;
+D_0038968A = 0x0038AE0A;
 D_0038968C = 0x0038AE0C;
 GiantBee_Init = 0x006A5C40; // type:func
 D_0023BFA0 = 0x0024B218;

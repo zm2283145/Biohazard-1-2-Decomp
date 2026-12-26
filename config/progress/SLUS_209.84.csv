@@ -2043,7 +2043,7 @@ address,size,name,source
 0x644240,1712,,
 0x6448f0,2064,,
 0x645100,3888,,
-0x646030,656,,
+0x646030,652,Coll_PushOutVector,src/game/rooms/collision/collision.c
 0x6462c0,212,Coll_GrowPushBox,src/game/rooms/collision/collision.c
 0x6463a0,464,,
 0x646570,24,func_005E8600,src/game/not_sorted_yet/effects_pools_and_room_camera.c
@@ -2504,7 +2504,7 @@ address,size,name,source
 0x676540,68,Char_CheckResumeRun,src/game/player/movement/action_checks.c
 0x676590,68,Char_ResumeBackAway,src/game/player/movement/step_check_chains.c
 0x6765e0,304,start_substate_a1_and_publish_related_actor_request_candidate,src/online/game_session/keeping_players_in_step/online.c
-0x676710,512,,
+0x676710,504,Char_PickPlayerToHelp,src/online/game_session/keeping_players_in_step/online.c
 0x676910,2484,func_00625620,src/game/sound/sound_f2.c
 0x6772d0,1312,func_00625FE0,src/game/sound/sound_f2.c
 0x6777f0,336,,

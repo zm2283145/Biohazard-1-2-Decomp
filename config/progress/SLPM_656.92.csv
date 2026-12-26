@@ -7944,7 +7944,7 @@ game,func_005F3370,0x5f3370,96,version,src/game/rooms/collision/collision_f2.c,F
 game,query_swept_sphere_grid_and_collect_contacts_candidate,0x5f33d0,1708,draft,src/game/rooms/collision/collision.c,False,True,True
 game,Coll_SphereVsTriangle,0x5f3a80,2028,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Coll_ResolveHits,0x5f4270,3816,shared,src/game/rooms/collision/collision.c,False,False,True
-game,Coll_PushOutVector,0x5f5160,652,draft,src/game/rooms/collision/collision.c,False,True,True
+game,Coll_PushOutVector,0x5f5160,652,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Coll_GrowPushBox,0x5f53f0,212,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Grid_AddRoomTriangle,0x5f54d0,440,version,src/game/rooms/objects/grid_room_triangles_f2.c,False,False,True
 game,func_005E8600,0x5f5690,20,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
@@ -8405,7 +8405,7 @@ game,Char_CheckResumeWalk,0x625200,68,shared,src/game/player/movement/action_che
 game,Char_CheckResumeRun,0x625250,68,shared,src/game/player/movement/action_checks.c,False,False,True
 game,Char_ResumeBackAway,0x6252a0,68,shared,src/game/player/movement/step_check_chains.c,False,False,True
 game,start_substate_a1_and_publish_related_actor_request_candidate,0x6252f0,304,shared,src/online/game_session/keeping_players_in_step/online.c,False,False,True
-game,Char_PickPlayerToHelp,0x625420,504,draft,src/online/game_session/keeping_players_in_step/online.c,False,True,True
+game,Char_PickPlayerToHelp,0x625420,504,shared,src/online/game_session/keeping_players_in_step/online.c,False,False,True
 game,func_00625620,0x625620,2484,version,src/game/sound/sound_f2.c,False,False,True
 game,func_00625FE0,0x625fe0,1312,version,src/game/sound/sound_f2.c,False,False,True
 game,Effect_ResetPool,0x626500,304,shared,src/game/effects/pool/pool_reset_free_and_queue.c,False,False,True

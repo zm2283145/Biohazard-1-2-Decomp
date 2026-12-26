@@ -110,8 +110,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_CheckSavedPose` | Tells whether a licker can glide to the pose another player sent: it has one in action 1 with an allowed step and is more than 10 and less than 500 units away |
 | `Licker_EnterStep15` | Puts the licker in step 0x15 of action 1 without saving where it starts |
 | `start_substate_a1_and_publish_related_actor_request_candidate` | Starts a request between two actors: the first goes into step 0xA1 of action 1 (sub-step 2 when the other is an NPC), the request is recorded on both and the ... |
-
-Drafts that do not match the game yet: `Char_PickPlayerToHelp`.
+| `Char_PickPlayerToHelp` | Picks a player within 100 units that this player can help: one standing, walking or in motion kind 3 that is in danger or dying |
 
 ### [online_f2.c](online_f2.c)
 
