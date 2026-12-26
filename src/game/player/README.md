@@ -13,7 +13,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [commands/](commands) | Starting, refusing and cancelling a character's actions | 81 |
 | [hurt/](hurt) | Falling, getting up, being shoved and dying | 36 |
 | [motion_events/](motion_events) | Sounds, attacks and effects that go with each character motion | 89 |
-| [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 83 |
+| [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 84 |
 | [push_and_scripted/](push_and_scripted) | Pushing objects, holding and releasing others, scripted walking | 109 |
 | [struggle/](struggle) | Breaking free of a grab (button mashing) | 42 |
 
@@ -437,6 +437,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StartPickUp` | o starts to pick up item (motion 9, action 1/0x16) at the height it lies (or 2: carried by someone); 1 if it can't |
 | `Char_TickGaugeFlags` | (Offline) a player not in our scenario: kept still |
 | `Char_StartColorFade` | Starts o's colour fade (status 0x8000): alpha a over b frames, as 0xFFFFFF \| a &lt;&lt; 24 and the step (a / b) &lt;&lt; 24 |
+| `Char_TiltToGround` |  |
 | `remap_actor_substate_after_surface_type_change_candidate` | Walking from one kind of floor onto the other: a character in action 1 (and without 0x54A bit 1) whose step is in the other floor's table takes the same step ... |
 | `Angle_Ease` | h eased (Hermite, 0 to 1) from \*from to \*to over n frames, t in |
 | `Char_IsOutOfGame` | Whether the character is out of the game (gone, or status 0x5E0); with a != 0 always 0 |
@@ -469,6 +470,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_RunSecondaryAction` | Runs the action's after-step (jtbl_006DECD0 by act[0]) |
 | `Char_ActAppear` | Action 0: the character appears (then the action's kind runs at once) |
 | `Char_RunKindStep` | Clears the status bit before calling the handler for this step of the action |
+| `Char_GetTurnSpeed` |  |
 | `Char_StepTurn` | Kind 1/2 of action 1: turning on the spot (act[1] 1 one way, else the other) |
 | `Char_GetDistance` | How far pos is from o |
 | `Char_GetFloorDistance` | How far pos is from o across the floor (the height left out) |
@@ -482,8 +484,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepWalkLayer` | Steps an extra motion layer along with the main one (twice as fast with gOptionsHalfRate set) |
 | `Char_StepPickUp` | Action 1/0x16: picking up item unkC7A (Char_StartPickUp): (0-2) the motion for its height (or a carried one's), (3) until the frame it's taken, then asks for ... |
 | `Char_StepTakeInHand` | Action 1/0x2F: taking item unkC7F in hand (Char_StartUseItem): (0) the motion, the item into the hand (or put away if it's the one held), its effect's frames; ... |
+| `vec_add_yz` |  |
 
-Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_TiltToGround`, `Char_GetTurnSpeed`, `Char_StepDoor`, `Char_SlideToDoorSpot`.
+Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`.
 
 ### [player_f2.c](player_f2.c)
 
@@ -719,6 +722,7 @@ Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char
 | `test_room_entity_registry_contains_kind` | Tells whether the room's registry already holds an entry with the given type and id |
 | `register_unique_room_entity_kind_and_id_in_first_free_slot` | Adds a type and id to the room's registry of 64 entries, unless it is already there |
 | `derive_entity_registry_owner` | Returns the owner of a room entity (its room's first owner plus 1), 0xFF when it has none, or 0 for unknown types |
+| `service_room_entity_owner_changes_and_flush_queued_payloads` | Once a frame: sends the marks' changes (and the queued 5-byte messages) to the others |
 | `find_entity_registry_index_matching_kind` | The mark (type, id) of a player (-1: none), or -1 |
 | `enqueue_four_byte_entity_payload_for_matching_registry_owner` | Queues a 5-byte message about that mark: its index and b[0..3] |
 | `RoomMark_ApplyUpdate` | One mark's state from a message: kind 0 the four state bytes, kind 1 (unless is_session_up) the owner |
@@ -732,8 +736,6 @@ Drafts that do not match the game yet: `Face_UpdateEyes`, `Char_FaceType`, `Char
 | `pack_actor_transition_selector_message_and_update_local_record_mirror_candidate` | Sends an NPC's state (kinds 0-7) to the other players, keeping its D_3614F0 record up to date |
 | `apply_auxiliary_actor_descriptor` | Receives an NPC's state message (pack_actor_transition_selector_message_and_update_local_record_mirror_candidate's kinds) into its D_3614F0 record and the NPC |
 | `route_auxiliary_descriptor_room_and_parameter_type_eight_message` | Sends the descriptor's position and id with two parameter bytes as message 9 (type 8), then publishes the actor transition for the record carrying the same id |
-
-Drafts that do not match the game yet: `service_room_entity_owner_changes_and_flush_queued_payloads`.
 
 ### [player_4_port_f2.c](player_4_port_f2.c)
 
@@ -818,12 +820,11 @@ Drafts that do not match the game yet: `service_room_entity_owner_changes_and_fl
 | `actor_action_one_state62_class` |  |
 | `Char_WalkThroughDoorAndLeave` | Action one, step 0x38 (going through a door on foot): walks to the door spot (opening the door for action 0x67), then after 30 frames (15 at half rate) walks ... |
 | `Net_SendFlagWord` | A flag word change of gRoomState (row, bit, on, col) told to the others (online) |
+| `Net_RecvFlagMsg` |  |
 | `classify_timed_claim_slot_against_local` | Mark i's state for us: 0 ours (online, only when its value is up to date), else 2 when gClaimTimes has it, 1 when not |
 | `State5f_Add` |  |
 | `State5f_VecAdd` |  |
 | `actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate` | Action one, step 0x5F: plays the door-opening motion at the stand spot, offsets the character's position by the first root travel and applies the inverse ... |
-
-Drafts that do not match the game yet: `Net_RecvFlagMsg`.
 
 ### [player_6.c](player_6.c)
 

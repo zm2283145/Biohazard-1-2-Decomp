@@ -157,34 +157,6 @@ typedef struct {
     DrawObjFull *owner; /* 0x28 */
 } HandTask;
 
-/* Adds the motion's root moves into unkC40 and moves the model's bones by them (unscaled). */
-#define DOOR_ROOT(o) \
-    do { \
-        f32 d[3]; \
-        f32 *r; \
-        (o)->moveSum[0] += *(f32 *)&(o)->unk4E4[0]; \
-        (o)->moveSum[1] += *(f32 *)&(o)->unk4E4[1]; \
-        (o)->moveSum[2] += *(f32 *)&(o)->unk4E4[2]; \
-        d[0] = (o)->moveSum[0] * (1.0f / (o)->scale[1]); \
-        d[1] = (o)->moveSum[1] * (1.0f / (o)->scale[1]); \
-        d[2] = (o)->moveSum[2] * (1.0f / (o)->scale[1]); \
-        r = (f32 *)(o)->model->unk828; \
-        r[0x11C / 4] += d[0]; \
-        r = (f32 *)(o)->model->unk828; \
-        r[0x120 / 4] += d[1]; \
-        r = (f32 *)(o)->model->unk828; \
-        r[0x124 / 4] += d[2]; \
-        r = (f32 *)(o)->model->unk828; \
-        r[0x70 / 4] += d[0]; \
-        r = (f32 *)(o)->model->unk828; \
-        r[0x74 / 4] += d[1]; \
-        r = (f32 *)(o)->model->unk828; \
-        r[0x78 / 4] += d[2]; \
-        (o)->unk4E4[0] = 0; \
-        (o)->unk4E4[1] = 0; \
-        (o)->unk4E4[2] = 0; \
-    } while (0)
-
 typedef struct {
     s16 v[4];
 } CmMotRef;
@@ -417,7 +389,7 @@ void Char_StepDoor(DrawObjFull *o);
 s32 Char_SlideToDoorSpot(DrawObjFull *o);
 CmMotRef *Char_GetMotionRef(DrawObjFull *o, u16 motion);
 void Char_UnpackMotionRef(DrawObjFull *o, CmMotInfo *info, CmMotRef *m);
-void configure_animation_from_actor_resource518_then_store_selected_motion_halfword(DrawObjFull *o, s16 frame, s32 a, f32 start, f32 blend);
+void configure_animation_from_actor_resource518_then_store_selected_motion_halfword(DrawObjFull *o, s32 frame, s32 a, f32 start, f32 blend);
 void select_primary_motion_and_secondary_motion_id_then_blend_both_channels_candidate(DrawObjFull *o, u16 a, u16 b, f32 c);
 s8 advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate(DrawObjFull *o, f32 speed, f32 w);
 void dispatch_actor_category_cleanup_candidate(DrawObjFull *o, f32 speed);
@@ -2173,30 +2145,38 @@ void Char_StartColorFade(DrawObjFull *o, s32 a, s32 b) {
    bit 3 is set): three floor heights around it give the slope, and the matrix is blended toward
    it by unkB90 (which runs 0-1 by unkB94). Gives up on steps over 80 or slopes too steep.
    Both games. */
-#ifdef NON_MATCHING   /* first draft: stack layout and the type branch */
+#ifdef VERSION_F2
+extern f32 D_2492C0; /* 0.1: File 2's own address of D_00239CD0 */
+#endif
 s32 Char_TiltToGround(DrawObjFull *o) {
-    f32 m2[16];
-    f32 m[16];
-    Vec3 up;
+    u8 kind;
+    Vec3 pa;
+    Vec3 pb;
+    Vec3 pc;
     Vec3 n;
     Vec3 a = D_006DEC28;
     Vec3 b = D_006DEC38;
     Vec3 c = D_006DEC48;
-    Vec3 pc;
-    Vec3 pb;
-    Vec3 pa;
-    u8 kind;
+    Vec3 up;
+    f32 m[16];
+    f32 m2[16];
 
-    if (o->type == 1 || o->type == 0) {
+    switch (o->type) {
+    case 0:
+    case 1:
         if ((o->status & 8) && !(o->unk548 & 1)) {
             o->unk548 |= 1;
-            o->tiltStep = D_00239CD0;
+            o->tiltStep = VER_LABEL(D_00239CD0, D_2492C0);
         }
         if (!(o->unk548 & 1)) {
             return 1;
         }
-    } else if (!(o->unk548 & 1)) {
-        return 1;
+        break;
+    default:
+        if (!(o->unk548 & 1)) {
+            return 1;
+        }
+        break;
     }
     o->tilt += o->tiltStep;
     if (o->tiltStep > 0.0f) {
@@ -2206,48 +2186,50 @@ s32 Char_TiltToGround(DrawObjFull *o) {
     } else if (o->tilt < 0.0f) {
         o->tilt = 0.0f;
     }
-    flvecRotY(&a.x, kTwoPi * (u16)o->unk92 / 65536.0f);
-    flvecRotY(&b.x, kTwoPi * (u16)(o->unk92 - 0x71C) / 65536.0f);
-    flvecRotY(&c.x, kTwoPi * (u16)(o->unk92 + 0x71C) / 65536.0f);
+    flvecRotY((f32 *)&a, kTwoPi * (f32)(s32)(u16)o->unk92 / 65536.0f);
+    flvecRotY((f32 *)&b, kTwoPi * (f32)((o->unk92 - 0x71C) & 0xFFFF) / 65536.0f);
+    flvecRotY((f32 *)&c, kTwoPi * (f32)((o->unk92 + 0x71C) & 0xFFFF) / 65536.0f);
     pa.x = a.x + o->pos[0];
-    pa.y = a.y + o->pos[1];
-    pa.z = a.z + o->pos[2];
+    ((f32 *)&pa)[1] = ((f32 *)&a)[1] + o->pos[1];
+    ((f32 *)&pa)[2] = ((f32 *)&a)[2] + o->pos[2];
     pb.x = b.x + o->pos[0];
-    pb.y = b.y + o->pos[1];
-    pb.z = b.z + o->pos[2];
+    ((f32 *)&pb)[1] = ((f32 *)&b)[1] + o->pos[1];
+    ((f32 *)&pb)[2] = ((f32 *)&b)[2] + o->pos[2];
     pc.x = c.x + o->pos[0];
-    pc.y = c.y + o->pos[1];
-    pc.z = c.z + o->pos[2];
+    ((f32 *)&pc)[1] = ((f32 *)&c)[1] + o->pos[1];
+    ((f32 *)&pc)[2] = ((f32 *)&c)[2] + o->pos[2];
     pa.y = Coll_GetFloorHeight(&pa.x, &kind, 0xFF);
     pb.y = Coll_GetFloorHeight(&pb.x, &kind, 0xFF);
     pc.y = Coll_GetFloorHeight(&pc.x, &kind, 0xFF);
-    b.x = pb.x - pa.x;
-    b.y = pb.y - pa.y;
-    b.z = pb.z - pa.z;
-    c.x = pc.x - pa.x;
-    c.y = pc.y - pa.y;
-    c.z = pc.z - pa.z;
-    flvecOuterProduct(&n.x, &b.x, &c.x);
-    if (flAbs(pa.y - pc.y) <= 80.0f && flAbs(pa.y - pb.y) <= 80.0f) {
-        up = D_006DEC58;
-        if (flvecInnerProduct((f32 *)((u8 *)o + 0x178), &up.x) <= func_00340100(0x100)) {
-            Mat_MakeBasisYAxisYZ(m, &n.x, (f32 *)&o->unkA8);
-            flmatCopy(m2, (f32 *)((u8 *)o + 0x50));
-            m[14] = 0.0f;
-            m[13] = 0.0f;
-            m[12] = 0.0f;
-            m2[14] = 0.0f;
-            m2[13] = 0.0f;
-            m2[12] = 0.0f;
-            flmatBlend((f32 *)((u8 *)o + 0x50), m2, m, 1.0f - o->tilt, o->tilt);
-            return 0;
-        }
+    ((f32 *)&b)[0] = ((f32 *)&pb)[0] - ((f32 *)&pa)[0];
+    ((f32 *)&b)[1] = ((f32 *)&pb)[1] - ((f32 *)&pa)[1];
+    ((f32 *)&b)[2] = ((f32 *)&pb)[2] - ((f32 *)&pa)[2];
+    ((f32 *)&c)[0] = ((f32 *)&pc)[0] - ((f32 *)&pa)[0];
+    ((f32 *)&c)[1] = ((f32 *)&pc)[1] - ((f32 *)&pa)[1];
+    ((f32 *)&c)[2] = ((f32 *)&pc)[2] - ((f32 *)&pa)[2];
+    flvecOuterProduct(&n.x, (f32 *)&b, (f32 *)&c);
+    if (flAbs(pa.y - pc.y) > 80.0f || flAbs(pa.y - pb.y) > 80.0f) {
+        o->unk548 &= ~1;
+        o->tilt = 0.0f;
+        return 0;
     }
-    o->unk548 &= ~1;
-    o->tilt = 0.0f;
+    up = D_006DEC58;
+    if (flvecInnerProduct((f32 *)((u8 *)o + 0x178), &up.x) > func_00340100(0x100)) {
+        o->unk548 &= ~1;
+        o->tilt = 0.0f;
+        return 0;
+    }
+    Mat_MakeBasisYAxisYZ(m, &n.x, (f32 *)&o->unkA8);
+    flmatCopy(m2, &o->mtx[0]);
+    m[14] = 0.0f;
+    m[13] = 0.0f;
+    m[12] = 0.0f;
+    m2[14] = 0.0f;
+    m2[13] = 0.0f;
+    m2[12] = 0.0f;
+    flmatBlend(o->mtx, m2, m, 1.0f - o->tilt, o->tilt);
     return 0;
 }
-#endif
 
 #define N_WALK_STEPS VER(16, 12) /* entries in a StepSet */
 
@@ -3768,8 +3750,8 @@ void Char_RunKindStep(DrawObjFull *o) {
 }
 /* How fast the character turns this frame (0x10000 a turn): by its action, condition and
    weapon, doubled at 30 fps; while aiming (0xBA0 & 0x2000) scaled by how far it has to turn.
-   Both games. */
-#ifdef NON_MATCHING /* close: delay slots in the action switch and the tail's returns */
+   File 1 only (File 2 tests different status bits). */
+#ifndef VERSION_F2
 s16 Char_GetTurnSpeed(DrawObjFull *o) {
     s16 sp;
     u8 cond;
@@ -3843,8 +3825,7 @@ s16 Char_GetTurnSpeed(DrawObjFull *o) {
         f = 1.0f;
         break;
     }
-    switch (o->motionKind) {
-    default:
+    if (o->motionKind != 0x80) {
         w = D_006E5944[(u16)o->weaponKind].heavy;
         if (o->status & 0x2000) {
             sp = D_006E7690[t][cond * 10 + w];
@@ -3854,10 +3835,8 @@ s16 Char_GetTurnSpeed(DrawObjFull *o) {
         if (o->status & 0x80) {
             sp = D_006E76C0[t];
         }
-        break;
-    case 0x80:
+    } else {
         sp = D_006E7210[cond][D_006E5944[(u16)o->weaponKind].unk1];
-        break;
     }
     if (sp & 0x8000) {
         if (o->status & 0x2000) {
@@ -3893,19 +3872,19 @@ s16 Char_GetTurnSpeed(DrawObjFull *o) {
         if (flAbs(o->stickHeading - 0x8000 - o->unk92) <= sp) {
             sp = flAbs(o->stickHeading - 0x8000 - o->unk92);
         }
-        return sp;
-    }
-    d = o->stickHeading - o->unk92;
-    if (d == -0x8000) {
-        d = 0x7FFF;
-    }
-    r = flAbs(d);
-    if (r < sp) {
-        sp = r;
-    } else if (r > 0x6000) {
-        sp *= 4;
-    } else if (r > 0x4000) {
-        sp *= 2;
+        break;
+    default:
+        d = o->stickHeading - o->unk92;
+        d = (d == -0x8000) ? 0x7FFF : d;
+        r = flAbs(d);
+        if (r < sp) {
+            sp = r;
+        } else if (r > 0x6000) {
+            sp *= 4;
+        } else if (r > 0x4000) {
+            sp *= 2;
+        }
+        break;
     }
     return sp;
 }
@@ -4770,26 +4749,34 @@ void Char_StepTakeInHand(DrawObjFull *o) {
         break;
     }
 }
+static inline void vec_add_yz(f32 *d, const f32 *a, const f32 *b) {
+    d[1] = a[1] + b[1];
+    d[2] = a[2] + b[2];
+}
+
 /* Going through a door (collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate set it up): (0) stands where it should,
    (1-3) Char_StepToDoorSpot until (4) the door motion (D_006E78F0 by unkAB9), (5) its root moves
    start, (6) until the door opens (Actor_StartDoorModelProgram) and the motion's done (then it's moved by the
    root moves, Char_StartColorFade), (7) the room change (online the partner waits, execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate),
    then standing.
    Both games. */
-#ifdef NON_MATCHING /* first draft; File 1: 191 instructions differ (original: 376), File 2: 192 instructions differ (original: 376) */
+#pragma push
+#pragma optimization_level 4 /* match: -O4 schedules case 5/6 bone-offset CSE as in retail */
 void Char_StepDoor(DrawObjFull *o) {
+    f32 v[3];
+    f32 d[3];
     f32 m[16];
-    f32 v[4];
+    ObjModel *mdl;
 
-    o->moveFlags |= 0xD;
-    o->flags |= 0x10000;
-    o->unk31[1] = 0xFF;
+    mdl = (ObjModel *)o;
+    ((DrawObjFull *)mdl)->moveFlags |= 0xD;
+    ((DrawObjFull *)mdl)->flags |= 0x10000;
+    ((DrawObjFull *)mdl)->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o) != 0) {
         o->act[2] = 0;
     }
-    switch (o->act[2]) {
+    switch (*(u8 *)((u8 *)o + 0xA)) {
     case 0:
-        o->act[2]++;
         o->motionKind = 0x38;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
@@ -4799,7 +4786,7 @@ void Char_StepDoor(DrawObjFull *o) {
         o->moveStart[1] = o->pos[1];
         o->moveHeading = o->standHeading;
         Char_StepToDoorSpot(o, 1);
-        return;
+        break;
     default:
         if (Char_StepToDoorSpot(o, 1) != 0) {
             o->act[2] = 4;
@@ -4809,31 +4796,47 @@ void Char_StepDoor(DrawObjFull *o) {
     case 4:
         o->act[2]++;
         o->motionKind = 10;
-        o->pos[0] = o->moveStart[0];
-        o->pos[1] = o->moveStart[1];
-        o->pos[2] = o->moveStart[2];
+        *(Vec3 *)o->pos = *(Vec3 *)o->moveStart;
         o->unk92 = o->moveHeading;
         o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
-        if (o->motion == 0x201C || o->motion == 0x201B) {
+        switch (o->motion) {
+        case 0x201B:
+        case 0x201C:
             Char_StartMotion(o, D_006E78F0[o->doorAction].motion, 0.0f, -10.0f);
-        } else {
+            break;
+        default:
             Char_StartMotion(o, D_006E78F0[o->doorAction].motion, 0.0f, 2.0f);
+            break;
         }
         if (o->atDoor != 0 && o->type == 0) {
             announce_own_player_left_room(o->kind);
         }
-        o->status |= 0x10000;
+        o->status |= VER(0x10000, 0x2000000);
         break;
     case 5:
         o->act[2]++;
-        o->moveSum[0] = 0;
-        o->moveSum[1] = 0;
-        o->moveSum[2] = 0;
-        DOOR_ROOT(o);
+        mdl = o->model;
+        o->moveSum[0] = 0.0f;
+        o->moveSum[1] = 0.0f;
+        o->moveSum[2] = 0.0f;
+        o->moveSum[0] += o->rootMove[0];
+        vec_add_yz(o->moveSum, o->moveSum, o->rootMove);
+        d[0] = o->moveSum[0] * (1.0f / o->scale[1]);
+        d[1] = o->moveSum[1] * (1.0f / o->scale[1]);
+        d[2] = o->moveSum[2] * (1.0f / o->scale[1]);
+        ((f32 *)mdl->unk828)[0x11C / 4] += ((Vec3 *)d)->x;
+        ((f32 *)mdl->unk828)[0x120 / 4] += ((Vec3 *)d)->y;
+        ((f32 *)mdl->unk828)[0x124 / 4] += ((Vec3 *)d)->z;
+        ((f32 *)mdl->unk828)[0x70 / 4] += ((Vec3 *)d)->x;
+        ((f32 *)mdl->unk828)[0x74 / 4] += ((Vec3 *)d)->y;
+        ((f32 *)mdl->unk828)[0x78 / 4] += ((Vec3 *)d)->z;
+        o->rootMove[0] = 0.0f;
+        o->rootMove[1] = 0.0f;
+        o->rootMove[2] = 0.0f;
         break;
     case 6:
-        if (animation_event_crosses_frame_candidate_00543460(o, 0, D_006E78F0[o->doorAction].frame[o->motionGroup],
+        if (animation_event_crosses_frame_candidate_00543460(o, 0, D_006E78F0[o->doorAction].frame[(u8)o->motionGroup],
                 o->motionSpeed) != 0) {
             Actor_StartDoorModelProgram(o, o->doorModel);
         }
@@ -4845,17 +4848,31 @@ void Char_StepDoor(DrawObjFull *o) {
             flmatInit(m);
             func_00340310(0, o->unk92, 0, (Mat44 *)m);
             flvecApplyMat33(v, o->moveSum, m);
-            o->pos[0] += v[0];
-            o->pos[1] += v[1];
-            o->pos[2] += v[2];
+            ((Vec3 *)o->pos)->x += ((Vec3 *)v)->x;
+            ((Vec3 *)o->pos)->y += ((Vec3 *)v)->y;
+            ((Vec3 *)o->pos)->z += ((Vec3 *)v)->z;
             o->act[2]++;
             Char_StartColorFade(o, 0xFF, gOptions.halfRate != 0 ? 15 : 30);
-            o->unk4E4[0] = 0;
-            o->unk4E4[1] = 0;
-            o->unk4E4[2] = 0;
+            o->rootMove[0] = 0.0f;
+            o->rootMove[1] = 0.0f;
+            o->rootMove[2] = 0.0f;
             break;
         }
-        DOOR_ROOT(o);
+        mdl = o->model;
+        o->moveSum[0] += o->rootMove[0];
+        vec_add_yz(o->moveSum, o->moveSum, o->rootMove);
+        d[0] = o->moveSum[0] * (1.0f / o->scale[1]);
+        d[1] = o->moveSum[1] * (1.0f / o->scale[1]);
+        d[2] = o->moveSum[2] * (1.0f / o->scale[1]);
+        ((f32 *)mdl->unk828)[0x11C / 4] += ((Vec3 *)d)->x;
+        ((f32 *)mdl->unk828)[0x120 / 4] += ((Vec3 *)d)->y;
+        ((f32 *)mdl->unk828)[0x124 / 4] += ((Vec3 *)d)->z;
+        ((f32 *)mdl->unk828)[0x70 / 4] += ((Vec3 *)d)->x;
+        ((f32 *)mdl->unk828)[0x74 / 4] += ((Vec3 *)d)->y;
+        ((f32 *)mdl->unk828)[0x78 / 4] += ((Vec3 *)d)->z;
+        o->rootMove[0] = 0.0f;
+        o->rootMove[1] = 0.0f;
+        o->rootMove[2] = 0.0f;
         break;
     case 7:
         if (is_session_offline() == 1 && o->type == 0) {
@@ -4876,28 +4893,27 @@ void Char_StepDoor(DrawObjFull *o) {
         break;
     }
 }
-#endif
+#pragma pop
 
-#ifdef NON_MATCHING /* first draft; 184 instructions differ (original: 319) */
-
-/* NOT USED BY FILE 2: its own is in game/player/walk_through_door_steps_f2.c. */
+#ifndef VERSION_F2
 /* (Char_StepToDoorSpot's how 1, or when 0xBA0 & 0x80) Getting to a door's spot by sliding there: near
    enough (40) in 8 / 16 frames with the door's motion (0xF0), else walking the start motion's
    frames (0xF1); 1 once there.
    File 1 only. */
+#pragma push
+#pragma optimization_level 4 /* match: -O4 matches retail register and branch layout */
 s32 Char_SlideToDoorSpot(DrawObjFull *o) {
     f32 d[3];
-    CmMotRef ref;
     CmMotInfo info;
+    CmMotRef ref;
     f32 n;
+    f32 near;
     s16 m;
     u32 w;
 
     switch (o->act[2]) {
     case 0:
-        o->moveSum[0] = o->pos[0];
-        o->moveSum[1] = o->pos[1];
-        o->moveSum[2] = o->pos[2];
+        *(Vec3 *)o->moveSum = *(Vec3 *)o->pos;
         FIELD(o, s16, CHR(0xC4E)) = o->unk92;
         if (o->status & 0x80) {
             Char_StartMotion(o, 0x2003, 0.0f, -16.0f);
@@ -4906,10 +4922,20 @@ s32 Char_SlideToDoorSpot(DrawObjFull *o) {
             break;
         }
         switch (o->doorAction) {
+        case 1:
+        case 3:
+        case 5:
+        case 9:
+        case 0x21:
+        case 0x27:
+        case 0x2A:
+        case 0x2E:
         default:
             m = 0x201B;
+            near = 40.0f;
             if ((u16)((s16)func_00346C50(o->pos, o->moveStart) - o->moveHeading) < 0x8000) {
                 m = 0x201C;
+                near = 40.0f;
             }
             break;
         case 2:
@@ -4920,57 +4946,52 @@ s32 Char_SlideToDoorSpot(DrawObjFull *o) {
         case 0x28:
         case 0x13:
             m = 0x201C;
-            if (!((u16)((s16)func_00346C50(o->pos, o->moveStart) - o->moveHeading) < 0x8001)) {
+            near = 40.0f;
+            if ((u16)((s16)func_00346C50(o->pos, o->moveStart) - o->moveHeading) > 0x8000) {
                 m = 0x201B;
+                near = 40.0f;
             }
             break;
         }
         d[0] = o->moveStart[0] - o->pos[0];
         d[1] = o->moveStart[1] - o->pos[1];
         d[2] = o->moveStart[2] - o->pos[2];
-        if (flAbs(flvecCalcLength(d)) <= 40.0f) {
+        if (!(flAbs(flvecCalcLength(d)) <= near)) {
+            Char_StartMotion(o, m, 0.0f, 2.0f);
+            w = *(u32 *)&D_006E78F0[o->doorAction];
+            if (w & 0xF000) {
+                ref = *Char_GetMotionRef(o, w & 0xFFFF);
+                Char_UnpackMotionRef(o, &info, &ref);
+                configure_animation_from_actor_resource518_then_store_selected_motion_halfword(o, info.frame1, 1, 0.0f, -1.0f * o->motionTracks[0].endFrame);
+                FIELD(o, f32, 0x388) = 0.0f;
+            } else if (w & 0xFFF) {
+                configure_animation_from_actor_resource518_then_store_selected_motion_halfword(o, w & 0xFFF, 1, 0.0f, -1.0f * o->motionTracks[0].endFrame);
+                FIELD(o, f32, 0x388) = 0.0f;
+            }
+            o->timer3 = gOptions.halfRate != 0 ? o->motionTracks[0].endFrame / 2.0f : o->motionTracks[0].endFrame;
+            o->act[2] = 0xF1;
+        } else {
             Char_StartMotion(o, D_006E78F0[o->doorAction].motion, 0.0f, -16.0f);
             o->timer3 = gOptions.halfRate != 0 ? 8 : 16;
             o->act[2] = 0xF0;
-            break;
         }
-        Char_StartMotion(o, m, 0.0f, 2.0f);
-        w = *(u32 *)&D_006E78F0[o->doorAction];
-        if (w & 0xF000) {
-            ref = *Char_GetMotionRef(o, w & 0xFFFF);
-            Char_UnpackMotionRef(o, &info, &ref);
-            configure_animation_from_actor_resource518_then_store_selected_motion_halfword(o, info.frame1, 1, 0.0f, -1.0f * o->motionTracks[0].endFrame);
-            FIELD(o, s32, 0x388) = 0;
-        } else if (w & 0xFFF) {
-            configure_animation_from_actor_resource518_then_store_selected_motion_halfword(o, w & 0xFFF, 1, 0.0f, -1.0f * o->motionTracks[0].endFrame);
-            FIELD(o, s32, 0x388) = 0;
-        }
-        if (gOptions.halfRate != 0) {
-            o->timer3 = o->motionTracks[0].endFrame / 2.0f;
-        } else {
-            o->timer3 = o->motionTracks[0].endFrame;
-        }
-        o->act[2] = 0xF1;
         break;
     case 0xF0:
     case 0xF1:
         if (o->timer3 != 0) {
-            if (o->act[2] == 0xF1) {
-                if (gOptions.halfRate != 0) {
-                    n = o->motionTracks[0].endFrame / 2.0f;
-                } else {
-                    n = o->motionTracks[0].endFrame;
-                }
-            } else {
+            switch (o->act[2]) {
+            case 0xF0:
                 n = gOptions.halfRate != 0 ? 8 : 16;
+                break;
+            case 0xF1:
+                n = gOptions.halfRate != 0 ? o->motionTracks[0].endFrame / 2.0f : o->motionTracks[0].endFrame;
+                break;
             }
             o->timer3--;
             interpolate_position_smooth(o->pos, o->moveSum, o->moveStart, n - o->timer3, n);
             Angle_Ease(&o->unk92, &FIELD(o, s16, CHR(0xC4E)), &o->moveHeading, n - o->timer3, n);
             if (o->timer3 == 0) {
-                o->pos[0] = o->moveStart[0];
-                o->pos[1] = o->moveStart[1];
-                o->pos[2] = o->moveStart[2];
+                *(Vec3 *)o->pos = *(Vec3 *)o->moveStart;
                 o->unk92 = o->moveHeading;
                 return 1;
             }
@@ -4983,4 +5004,5 @@ s32 Char_SlideToDoorSpot(DrawObjFull *o) {
     }
     return 0;
 }
+#pragma pop
 #endif

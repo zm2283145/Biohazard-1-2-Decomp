@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-51 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+35 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -55,15 +55,8 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate` | `game` 0055CEF0 | 87 | [draft](../../src/game/player/player_29.c#L36) | Returns the first nonzero entry of an actor's motion variant list, or the entry read last |
-| `Char_DoZoneAction` | `game` 0061D7A0 | 126 | [draft](../../src/game/player/movement/action_checks.c#L423) | Does the action of a door or zone the character asked for (doorPending, doorAction): starts the step that D\_006DD9B0 gives for it (while a status flag is set only some actions are allowed) |
-| `service_room_entity_owner_changes_and_flush_queued_payloads` | `game` 0064F8C0 | 129 | [draft](../../src/game/player/player_4.c#L982) | Once a frame: sends the marks' changes (and the queued 5-byte messages) to the others |
-| `Char_UpdateFace` | `game` 005E9390 | 155 | [draft](../../src/game/player/player.c#L1237) | Its name says: Char UpdateFace |
-| `Net_RecvFlagMsg` | `game` 0064C130 | 258 | [draft](../../src/game/player/player_5.c#L1848) | A flag message from another player (online): 0 an event flag, 1 a flag word, 2 / 3 a mark taken or given back (the server's word on it when we're it, is\_session\_up), 4 several flag words' values, 5 ... |
-| `Char_TiltToGround` | `game` 00633D80 | 309 | [draft](../../src/game/player/player.c#L2177) | Tilts o to the ground under it (when 0x548 bit 0 is on; players and NPCs start it when 0xBA0 bit 3 is set): three floor heights around it give the slope, and the matrix is blended toward it by unkB90 ... |
-| `Char_SlideToDoorSpot` | `game` 0063BCB0 | 319 | [draft](../../src/game/player/player.c#L4888) | (Char\_StepToDoorSpot's how 1, or when 0xBA0 & 0x80) Getting to a door's spot by sliding there: near enough (40) in 8 / 16 frames with the door's motion (0xF0), else walking the start motion's frames ... |
-| `Char_GetTurnSpeed` | `game` 0062DBC0 | 330 | [draft](../../src/game/player/player.c#L3773) | How fast the character turns this frame (0x10000 a turn): by its action, condition and weapon, doubled at 30 fps; while aiming (0xBA0 & 0x2000) scaled by how far it has to turn |
-| `Char_StepDoor` | `game` 0063CAD0 | 376 | [draft](../../src/game/player/player.c#L4780) | Going through a door (collision\_proxy\_classify\_kind\_zero\_room\_mask\_contact\_and\_publish\_target\_candidate set it up): (0) stands where it should, (1-3) Char\_StepToDoorSpot until (4) the door motion ... |
-| `Face_UpdateEyes` | `game` 005E9600 | 444 | [draft](../../src/game/player/player.c#L1051) | Turns face n's eyes: each bone of each eye toward a point ahead of the head, pulled by its motion and drifting (0xE58), within its limits |
+| `Char_UpdateFace` | `game` 005E9390 | 155 | [draft](../../src/game/player/player.c#L1209) | Its name says: Char UpdateFace |
+| `Face_UpdateEyes` | `game` 005E9600 | 444 | [draft](../../src/game/player/player.c#L1023) | Turns face n's eyes: each bone of each eye toward a point ahead of the head, pulled by its motion and drifting (0xE58), within its limits |
 
 ## Game: rooms
 
@@ -83,17 +76,8 @@ The inventory screen, the item box, the map, the file reader and item messages.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `find_floor_of_room` | `game` 006A8860 | 66 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L633) | The floor of room at height y: the first whose parts include the room, among those of its group y is below the next one of; -1 if none |
 | `store_position_record` | `game` 006B9A20 | 76 | [draft](../../src/menus/inventory_map_and_files/files_and_map_13_f1.c#L634) | Puts a position record into the table of 64 position records: a type 5 record is stored as type 4, a used slot with the same id is replaced, and when the table is full the oldest record is dropped to ... |
-| `mark_room_seen` | `game` 006AB300 | 89 | [draft](../../src/menus/inventory_map_and_files/files_and_map_3.c#L363) | Marks a room as admitted on the map (reloading the map first if it is loaded) and marks every entry of the door record groups that belong to the room |
-| `load_files_screen_data` | `game` 006A5A30 | 92 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L217) | Loads the files screen's background (once, into VRAM) and the room's file texts after it, past the map in the map buffer: where they are, or 0 |
 | `func_006AE0F0` | `game` 006AE0F0 | 159 | [draft](../../src/menus/inventory_map_and_files/files_and_map_13_f1.c#L307) | Fills player n's item cells of the item screen from the player's pockets: the first four and, for a player in state 6 who is not us, the extra ones after them, up to the player's item count ... |
-| `gameplay_ui_update_dispatch` | `game` 006AC510 | 175 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L890) | Once a frame: the in-game menu (opened with its buttons when it is closed) |
-| `append_item_icon_sprite` | `game` 006A8FA0 | 192 | [draft](../../src/menus/inventory_map_and_files/files_and_map_5.c#L154) | Appends the draw packet of an item icon: the upload of its texture, then one textured sprite scaled to the screen width and placed from the icon's own position |
-| `initialize_map_texture_three_palettes` | `game` 006A69F0 | 219 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L462) | Sets the map module up from the opened map: its tables, its palettes (the second colour lit in the two other copies) and its two draw packets after them in p |
-| `append_map_tile_sprite_packet_from_cached_uv_and_draw_state_candidate` | `game` 006A9620 | 220 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Its name says: append map tile sprite packet from cached uv and draw state |
-| `place_inventory_cursor` | `game` 006AEA40 | 268 | [draft](../../src/menus/inventory_map_and_files/files_and_map_9_f1.c#L44) | Works out where the item menu's cursor sits on screen for list entry `entry` of player `player` and stores it, with the entry's double-width flag, in one of the menu's two cursor records (`second` ... |
-| `init_files_background` | `game` 006A6140 | 311 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L255) | Sets the files screen's background up from its image file: 16 palettes after the image, two upload packets after them, and 32 sparks at random |
 | `func_006B4C70` | `game` 006B4C70 | 431 | [files_and_map_3.c](../../src/menus/inventory_map_and_files/files_and_map_3.c) | Called by draw\_inventory\_screen. Calls is\_item\_page\_ready, item\_shows\_count, is\_countable\_item |
 
 ## Online: game session, keeping players in step

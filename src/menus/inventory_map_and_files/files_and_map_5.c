@@ -146,26 +146,26 @@ void enqueue_file_icon_packet(void) {
     d->sideB ^= 1;
     d->curB = d->bufB[d->sideB];
 }
-#ifdef NON_MATCHING   /* 194 vs 192 instructions: the height lives in t3 and the sprite x offset in a2 where the original has a2 and a3; the sprite and texture packet words are identical */
-
 /* Appends the draw packet of an item icon: the upload of its texture, then one textured sprite scaled to the screen
    width and placed from the icon's own position. Returns the end of the packet.
    Both games. */
 u32 *append_item_icon_sprite(ItemIcon *icon, u32 *p, u32 src, s32 shift) {
-    s32 i;
+    f32 sprW;
+    s32 x0;
     s32 offY;
-    u32 height;
+    s32 y0;
     s32 offX;
     s32 x;
     s32 y;
+    u32 u1;
+    f32 scale;
     u32 width;
-    u32 texW;
-    s32 x0;
-    s32 y0;
     s32 x1;
+    u32 height;
+    s32 i;
     s32 y1;
     u32 cbp;
-    f32 scale;
+    u32 texW;
 
     p = append_gs_image_upload_dma_packet(p, src, icon->tbp, 1, 0x13, 0, 0, icon->texW, icon->texW);
     offY = icon->sprY << 4;
@@ -174,17 +174,19 @@ u32 *append_item_icon_sprite(ItemIcon *icon, u32 *p, u32 src, s32 shift) {
     height = icon->sprW << 4;
     scale = (f32)D_00281DBC[0] / 640.0f;
     offX = (s32)((f32)(icon->sprX << 4) * scale);
-    width = (u32)((f32)(height >> shift) * scale);
+    sprW = (f32)(height >> shift);
+    width = (u32)(sprW * scale);
     if (D_00281DB4[0] == 0) {
         offY >>= 1;
         height >>= 1;
     }
-    x0 = x + offX;
     y0 = y + offY;
+    x0 = x + offX;
     x1 = x0 + width;
     y1 = y0 + height;
     cbp = icon->cbp;
     texW = icon->texW << 4;
+    u1 = texW >> shift;
     for (i = 0; i < icon->clutIndex; i++, cbp += 4) {
     }
     p[0] = 0x10000008;
@@ -206,11 +208,10 @@ u32 *append_item_icon_sprite(ItemIcon *icon, u32 *p, u32 src, s32 shift) {
     ((u64 *)p)[13] = icon->color;
     ((u64 *)p)[14] = 0;
     ((u64 *)p)[15] = ((u64)x0 | ((u64)y0 << 16)) | ((u64)icon->depth << 32);
-    ((u64 *)p)[16] = (u64)(texW >> shift) - 8 | ((u64)(texW - 8) << 16);
+    ((u64 *)p)[16] = (u64)(u1 - 8) | ((u64)(texW - 8) << 16);
     ((u64 *)p)[17] = ((u64)x1 | ((u64)y1 << 16)) | ((u64)icon->depth << 32);
     return p + 36;
 }
-#endif
 
 /* Keeps the inventory screen's owner on the selected player, unless the current owner is still one of its four
    listed players.

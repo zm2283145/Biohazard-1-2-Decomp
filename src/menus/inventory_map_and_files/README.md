@@ -40,13 +40,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `on_text_window_ended` | An empty hook the original calls when a text window ends (clear_text_window and the message subtitle code call it) |
+| `load_files_screen_data` | Loads the files screen's background (once, into VRAM) and the room's file texts after it, past the map in the map buffer: where they are, or 0 |
 | `Map_LoadFile` | Loads the room's map file into buf: its size, or 0 if it is missing or over 0x78000 bytes |
 | `open_map_view` | Opens the map: loads its file (once per room), reads its header, and sets up the floors with the one we are on shown |
+| `initialize_map_texture_three_palettes` | Sets the map module up from the opened map: its tables, its palettes (the second colour lit in the two other copies) and its two draw packets after them in p |
 | `list_room_map_parts` | The map parts (byte 1 of each) of the floor room is on that belong to this scenario's variant of it, for the rooms with such parts |
 | `copy_up_to_sixteen_map_view_identifier` | The floors' levels, at most 16 |
 | `read_selected_map_view_float_scale` | Floor n's scale |
-| `append_palette_uploads` | Appends one upload packet for each palette of the map or of the files screen background and returns the next free byte |
 | `append_map_psm4_texture_upload_reference` | And its texture |
+| `append_map_tile_sprite_packet_from_cached_uv_and_draw_state_candidate` | Appends one textured map tile sprite packet scaled to the screen width from the map draw state's cached UVs, palette and RGBA, and returns the next free packet ... |
 | `set_files_background_draw_list` | Remembers where the files screen background's draw list starts (0x50 bytes into the background) |
 | `find_npc_model_name_index` | The index of id in D_00358F00; -1 when it is not there |
 | `reload_map_if_loaded` | Reloads the map, when there is one |
@@ -68,8 +70,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `format_selected_item_text` | The text for D_0023BFBC's selectedRecord (formatted from its string at 8, or D_0070DDE8 when there is none) in D_007204E0; clears unk3073 |
 | `count_found_files` | Counts how many of the room's files the player has found: the first byte of the file texts (D_0023BFB4) is the number of files, and the count of that many ... |
 | `draw_menu_backdrop` | Draws the menu backdrop: a full-screen colour and the scrolling background, then queues the Loading request, each with its render states |
-
-Drafts that do not match the game yet: `load_files_screen_data`, `init_files_background`, `initialize_map_texture_three_palettes`, `find_floor_of_room`, `gameplay_ui_update_dispatch`.
 
 ### [files_and_map_f2.c](files_and_map_f2.c)
 
@@ -140,6 +140,7 @@ Drafts that do not match the game yet: `load_files_screen_data`, `init_files_bac
 | `project_integer_world_xz` | Turns a world position into the map view's units, from the scale and origin of the map it shows; returns 0 when the map screen is off or that map has no origin |
 | `append_sprite_geometry` | Writes the drawing packet of an item message sprite from its geometry and returns the end of the packet |
 | `get_or_mark_marker_group` | Finds the index-th marker group |
+| `mark_room_seen` |  |
 | `draw_message_subtitle` | Draws the current message as subtitles: one or two centred lines at the bottom, the second text in vertical layout on the right, fading out in the last 20 ... |
 | `load_storage_cells` | Copies the local player's thirty-two storage items into the panel's cells, with their item information |
 | `test_same_content_inventory_pair` | Tells whether the two inventory entries hold the same content in a way that lets them stack or pair up |
@@ -148,8 +149,6 @@ Drafts that do not match the game yet: `load_files_screen_data`, `init_files_bac
 | `deactivate_type_four_position_records` | Frees every type-four record, then packs the pool so that the used records come first |
 | `update_options_screen` | Runs one frame of the options screen: moves between rows, changes the selected setting, resets all settings to their defaults, and handles the quit question ... |
 | `update_suspend_screen` | Runs one frame of the suspend question (menu screen 5): asks whether to suspend the game; on yes, saves it to the memory card and marks it suspended, on no, ... |
-
-Drafts that do not match the game yet: `mark_room_seen`.
 
 ### [files_and_map_3_port_f2.c](files_and_map_3_port_f2.c)
 
@@ -193,14 +192,13 @@ Drafts that do not match the game yet: `mark_room_seen`.
 |---|---|
 | `send_item_icon_packets` | Sends the buffered item icon map packet to the drawing hardware and swaps the packet buffers |
 | `enqueue_file_icon_packet` | Sends the buffered file icon packet to the drawing hardware and swaps the packet buffers |
+| `append_item_icon_sprite` | Appends the draw packet of an item icon: the upload of its texture, then one textured sprite scaled to the screen width and placed from the icon's own position |
 | `reset_selected_player_if_unlisted` | Keeps the inventory screen's owner on the selected player, unless the current owner is still one of its four listed players |
 | `close_menu_if_not_usable` | Tells whether the selected player's screen must close, and closes it when it must |
 | `update_item_page` | Draws the player status screen: rebuilds its list and draws the page the screen is on |
 | `move_bounded_byte_cursor` | Moves a menu cursor by the pressed direction (steps of 2 vertically, 1 horizontally) within a limit; returns 1 if it moved |
 | `move_item_cursor` | Moves the cursor over the selected player's two-column item grid with the direction buttons, stepping over both halves of a wide slot, and plays the cursor ... |
 | `Menu_LoadPlayerItems` |  |
-
-Drafts that do not match the game yet: `append_item_icon_sprite`.
 
 ### [files_and_map_6.c](files_and_map_6.c)
 
@@ -226,7 +224,9 @@ Drafts that do not match the game yet: `append_item_icon_sprite`.
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `place_inventory_cursor`.
+| Function | What it does |
+|---|---|
+| `place_inventory_cursor` | Works out where the item menu's cursor sits on screen for list entry `entry` of player `player` and stores it, with the entry's double-width flag, in one of ... |
 
 ### [files_and_map_10_f1.c](files_and_map_10_f1.c)
 

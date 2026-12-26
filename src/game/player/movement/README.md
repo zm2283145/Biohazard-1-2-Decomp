@@ -28,6 +28,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_CheckNothingAfterZonesB` | An empty check: it never starts anything and always returns 0 |
 | `Char_CheckMarkRunAim` | For Mark (character 1) when he is our own player: starts action 2 at step 0x15 (File 2: 0x1F), sub-step 1 set to 10, when run and an aim button (0x40 or 0x400) ... |
 | `Char_CheckObstacle` | File 2 still differs |
+| `Char_DoZoneAction` | Does the action of a door or zone the character asked for (doorPending, doorAction): starts the step that D_006DD9B0 gives for it (while a status flag is set ... |
 | `Char_CheckZonesAndIdle` | What a character does where it stands: touches the zones around it, starts a pending reaction or door (a pending door in motion 0x16 starts step 0xDD when it ... |
 | `Char_CheckTurn` | Starts a turn from the turn buttons (8 turns left, 4 right) with the entries of step set `set`. Standing: turns while a button is held |
 | `Char_CheckStandActions` | Step table entries 0 and 0x46 (standing): the first of a player's possible actions that starts |
@@ -47,8 +48,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_CheckZonesInStep16` | Step table entry 0x16: for a player, runs Char_CheckZonesAndIdle |
 | `Char_ChooseActionQuickTurning` | Step table entry 0x15 (the quick turn that Char_CheckQuickTurn starts), from frame 6 of motion 0x200B on: obstacles, the action button, zones and idle, two ... |
 | `Char_CheckActionButton` | The confirm button's requests when the character may act: a reaction pending ends the checks; online, a request to a nearby character (Char_PickPlayerToHelp); ... |
-
-Drafts that do not match the game yet: `Char_DoZoneAction`.
 
 ### [action_checks_f2.c](action_checks_f2.c)
 

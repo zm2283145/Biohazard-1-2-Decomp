@@ -8386,7 +8386,7 @@ game,Char_CheckConfirmWhileBusy,0x6235c0,96,shared,src/game/player/movement/acti
 game,Char_CheckStickFlick,0x623620,232,shared,src/game/player/movement/action_checks.c,False,False,True
 game,Char_CheckNothingAfterCondition,0x623710,8,shared,src/game/player/movement/action_checks.c,False,False,True
 game,Char_CheckObstacle,0x623720,1308,version,src/game/player/movement/action_checks_port_f2.c,True,False,True
-game,Char_DoZoneAction,0x623c40,540,draft,src/game/player/movement/action_checks.c,False,True,True
+game,Char_DoZoneAction,0x623c40,540,shared,src/game/player/movement/action_checks.c,False,False,True
 game,Char_CheckZonesAndIdle,0x623e60,440,version,src/game/player/movement/action_checks_f2.c,True,False,True
 game,Char_CheckActionButton,0x624020,776,shared,src/game/player/movement/action_checks.c,False,False,True
 game,check_action_button_for_local_player,0x624330,140,shared,src/game/player/movement/action_checks.c,False,False,True
@@ -8541,7 +8541,7 @@ game,Char_PickAimTarget,0x632760,364,shared,src/game/not_sorted_yet/character_co
 game,Char_FindThingInView,0x6328d0,864,draft,src/game/not_sorted_yet/character_common_work.c,False,True,True
 game,Char_IsInFrontOf,0x632c30,140,shared,src/game/not_sorted_yet/character_common_work.c,False,False,True
 game,Char_ProbeAhead,0x632cc0,212,shared,src/game/player/player.c,False,False,True
-game,Char_GetTurnSpeed,0x632da0,1304,draft,src/game/player/player.c,False,True,True
+game,Char_GetTurnSpeed,0x632da0,1304,original,,False,False,True
 game,refresh_actor_b9b_class_from_flags_and_percentage_candidate,0x6332c0,228,shared,src/game/player/player_16.c,False,False,True
 game,func_006333B0,0x6333b0,104,version,src/game/player/player_26_f2.c,False,False,True
 game,Char_PickEndAction,0x633420,248,version,src/game/player/player_36_f2.c,True,False,True
@@ -8591,7 +8591,7 @@ game,advance_actor_ce8_highbyte_decrease_candidate,0x6393e0,80,shared,src/game/p
 game,start_actor_ce8_highbyte_increase,0x639430,80,shared,src/game/player/player_3.c,False,False,True
 game,Char_StartColorFade,0x639480,72,shared,src/game/player/player.c,False,False,True
 game,get_actor_primary_or_fallback_related_identity_byte,0x6394d0,36,shared,src/game/player/player_2.c,False,False,True
-game,Char_TiltToGround,0x639500,1236,draft,src/game/player/player.c,False,True,True
+game,Char_TiltToGround,0x639500,1236,shared,src/game/player/player.c,False,False,True
 game,request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate,0x6399e0,272,version,src/game/player/player_24_f2.c,False,False,True
 game,Char_GetDistance,0x639af0,76,shared,src/game/player/player.c,False,False,True
 game,Char_GetFloorDistance,0x639b40,80,shared,src/game/player/player.c,False,False,True
@@ -8700,7 +8700,7 @@ game,Char_StepTurnRound,0x641da0,432,shared,src/game/player/player.c,False,False
 game,Char_StepPickUp,0x641f50,2132,shared,src/game/player/player.c,False,False,True
 game,Char_SlideToDoorSpot,0x6427b0,1332,version,src/game/player/walk_through_door_steps_f2.c,True,False,True
 game,Char_StepToDoorSpot,0x642cf0,2040,shared,src/game/player/step_to_door_spot.c,False,False,True
-game,Char_StepDoor,0x6434f0,1504,draft,src/game/player/player.c,False,True,True
+game,Char_StepDoor,0x6434f0,1504,shared,src/game/player/player.c,False,False,True
 game,actor_action_one_state18_align,0x643ad0,584,shared,src/game/player/player_5.c,False,False,True
 game,actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate,0x643d20,1160,shared,src/game/player/player_5.c,False,False,True
 game,Char_AlignAndHoldForPickupConfirm,0x6441b0,1220,shared,src/game/player/player_5.c,False,False,True
@@ -8903,7 +8903,7 @@ game,test_room_entity_registry_contains_kind,0x660550,100,shared,src/game/player
 game,register_unique_room_entity_kind_and_id_in_first_free_slot,0x6605c0,128,shared,src/game/player/player_4.c,False,False,True
 game,unregister_first_room_entity_matching,0x660640,140,shared,src/game/player/player_3.c,False,False,True
 game,derive_entity_registry_owner,0x6606d0,268,shared,src/game/player/player_4.c,False,False,True
-game,service_room_entity_owner_changes_and_flush_queued_payloads,0x6607e0,516,draft,src/game/player/player_4.c,False,True,True
+game,service_room_entity_owner_changes_and_flush_queued_payloads,0x6607e0,516,shared,src/game/player/player_4.c,False,False,True
 game,reset_room_entity_payload_and_owner_change_queue_counts,0x6609f0,20,shared,src/game/player/player_2.c,False,False,True
 game,find_entity_registry_index_matching_kind,0x660a10,128,shared,src/game/player/player_4.c,False,False,True
 game,enqueue_four_byte_entity_payload_for_matching_registry_owner,0x660a90,144,shared,src/game/player/player_4.c,False,False,True
@@ -10151,7 +10151,7 @@ game,start_files_background,0x6b53d0,108,version,src/menus/inventory_map_and_fil
 game,Item_ReservePictureBuffers,0x6b5440,144,version,src/menus/inventory_map_and_files/message_files_f2.c,False,False,True
 game,setup_image_packet_buffers,0x6b54d0,612,version,src/menus/inventory_map_and_files/map_screen_loading_f2.c,False,False,True
 game,setup_file_image_packet_buffers,0x6b5740,540,version,src/menus/inventory_map_and_files/map_screen_loading_port_f2.c,False,False,True
-game,init_files_background,0x6b5960,1236,draft,src/menus/inventory_map_and_files/files_and_map.c,False,True,True
+game,init_files_background,0x6b5960,1236,original,,False,False,True
 game,open_map_view,0x6b5e40,708,version,src/menus/inventory_map_and_files/files_and_map_port_f2.c,True,False,True
 game,func_006B6110,0x6b6110,896,original,,False,False,True
 game,func_006B6490,0x6b6490,500,shared,src/menus/inventory_map_and_files/files_and_map_6.c,False,False,True
@@ -10172,7 +10172,7 @@ game,find_npc_floor,0x6b7fe0,24,shared,src/menus/inventory_map_and_files/files_a
 game,find_next_map_view,0x6b8000,108,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,map_view_differs_from_current,0x6b8070,80,version,src/menus/inventory_map_and_files/files_and_map_f2.c,False,False,True
 game,is_jim_in_underbelly_room_4,0x6b80c0,104,version,src/menus/inventory_map_and_files/files_and_map_f2.c,False,False,True
-game,find_floor_of_room,0x6b8130,312,draft,src/menus/inventory_map_and_files/files_and_map.c,False,True,True
+game,find_floor_of_room,0x6b8130,312,original,,False,False,True
 game,copy_up_to_sixteen_map_view_identifier,0x6b8270,76,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,read_selected_map_view_float_scale,0x6b82c0,52,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,write_background_scroll_uv,0x6b8300,96,version,src/menus/inventory_map_and_files/files_background_f2.c,False,False,True
@@ -10182,11 +10182,11 @@ game,send_item_icon_packets,0x6b8590,248,shared,src/menus/inventory_map_and_file
 game,enqueue_file_icon_packet,0x6b8690,228,shared,src/menus/inventory_map_and_files/files_and_map_5.c,False,False,True
 game,append_item_icon_clut_upload_reference,0x6b8780,136,version,src/menus/inventory_map_and_files/files_and_map_f2.c,False,False,True
 game,append_file_clut_upload_reference,0x6b8810,136,version,src/menus/inventory_map_and_files/files_and_map_f2.c,False,False,True
-game,append_item_icon_sprite,0x6b88a0,768,draft,src/menus/inventory_map_and_files/files_and_map_5.c,False,True,True
+game,append_item_icon_sprite,0x6b88a0,768,shared,src/menus/inventory_map_and_files/files_and_map_5.c,False,False,True
 game,build_file_icon_packet,0x6b8ba0,688,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,append_palette_uploads,0x6b8e50,128,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,append_map_psm4_texture_upload_reference,0x6b8ed0,68,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
-game,append_map_tile_sprite_packet_from_cached_uv_and_draw_state_candidate,0x6b8f20,880,original,,False,False,True
+game,append_map_tile_sprite_packet_from_cached_uv_and_draw_state_candidate,0x6b8f20,880,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,append_sprite_blend_state,0x6b9290,532,version,src/menus/inventory_map_and_files/files_background_f2.c,False,False,True
 game,append_sprite_texture_setup,0x6b94b0,344,version,src/menus/inventory_map_and_files/files_background_f2.c,False,False,True
 game,append_sprite_geometry,0x6b9610,220,version,src/menus/inventory_map_and_files/files_background_f2.c,True,False,True
@@ -10208,7 +10208,7 @@ game,func_006AB010,0x6bac20,172,shared,src/menus/inventory_map_and_files/files_a
 game,func_006AB0C0,0x6bacd0,116,shared,src/menus/inventory_map_and_files/files_and_map_28.c,False,False,True
 game,load_door_records_f2,0x6bad50,248,version,src/menus/inventory_map_and_files/map_screen_loading_f2.c,False,False,True
 game,get_or_mark_marker_group,0x6bae50,192,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
-game,mark_room_seen,0x6baf10,356,draft,src/menus/inventory_map_and_files/files_and_map_3.c,False,True,True
+game,mark_room_seen,0x6baf10,356,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
 game,test_room_seen,0x6bb080,52,version,src/menus/inventory_map_and_files/files_and_map_f2.c,False,False,True
 game,reload_map_if_loaded,0x6bb0c0,48,version,src/menus/inventory_map_and_files/map_screen_loading_f2.c,True,False,True
 game,load_item_message_files,0x6bb0f0,100,version,src/menus/inventory_map_and_files/message_files_f2.c,False,False,True
@@ -10229,7 +10229,7 @@ game,func_006AC490,0x6bbc50,84,shared,src/menus/inventory_map_and_files/files_an
 game,func_006BBCB0,0x6bbcb0,88,version,src/menus/inventory_map_and_files/files_and_map_f2.c,False,False,True
 game,get_open_file_page,0x6bbd10,132,version,src/menus/inventory_map_and_files/obtained_item_notice_f2.c,False,False,True
 game,Menu_IsOptionsPageOpen,0x6bbda0,20,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
-game,gameplay_ui_update_dispatch,0x6bbdc0,768,draft,src/menus/inventory_map_and_files/files_and_map.c,False,True,True
+game,gameplay_ui_update_dispatch,0x6bbdc0,768,original,,False,False,True
 game,show_virus_meter,0x6bc0c0,196,shared,src/menus/inventory_map_and_files/virus_meter.c,False,False,True
 game,hide_virus_meter,0x6bc190,48,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,update_virus_meter,0x6bc1c0,744,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True

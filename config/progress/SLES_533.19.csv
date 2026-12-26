@@ -2964,7 +2964,7 @@ address,size,name,source
 0x6bedf0,232,Char_CheckStickFlick,src/game/player/movement/action_checks.c
 0x6beee0,8,Char_CheckNothingAfterCondition,src/game/player/movement/action_checks.c
 0x6beef0,1308,Char_CheckObstacle,src/game/player/movement/action_checks_port_f2.c
-0x6bf410,544,,
+0x6bf410,540,Char_DoZoneAction,src/game/player/movement/action_checks.c
 0x6bf630,440,Char_CheckZonesAndIdle,src/game/player/movement/action_checks_f2.c
 0x6bf7f0,776,Char_CheckActionButton,src/game/player/movement/action_checks.c
 0x6bfb00,140,check_action_button_for_local_player,src/game/player/movement/action_checks.c
@@ -3106,7 +3106,7 @@ address,size,name,source
 0x6cc900,28,func_00630FE0,src/game/player/player_32_f2.c
 0x6cc920,2272,func_00631000,src/game/player/player_26_f2.c
 0x6cd200,244,Char_RotatedDisplacement,src/game/not_sorted_yet/character_common_work.c
-0x6cd300,288,,
+0x6cd300,276,Char_UpdateMatrix,src/game/not_sorted_yet/character_common_work.c
 0x6cd420,176,Actor_QueueTagged,src/game/not_sorted_yet/character_common_work.c
 0x6cd4d0,160,Char_StepCollSphere,src/game/not_sorted_yet/character_common_work.c
 0x6cd570,144,func_00631C50,src/game/player/player_32_f2.c
@@ -3278,7 +3278,7 @@ address,size,name,source
 0x6dda90,2132,Char_StepPickUp,src/game/player/player.c
 0x6de2f0,1332,Char_SlideToDoorSpot,src/game/player/walk_through_door_steps_f2.c
 0x6de830,2040,Char_StepToDoorSpot,src/game/player/step_to_door_spot.c
-0x6df030,1504,,
+0x6df030,1504,Char_StepDoor,src/game/player/player.c
 0x6df610,584,actor_action_one_state18_align,src/game/player/player_5.c
 0x6df860,1160,actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate,src/game/player/player_5.c
 0x6dfcf0,1224,Char_AlignAndHoldForPickupConfirm,src/game/player/player_5.c
@@ -3485,7 +3485,7 @@ address,size,name,source
 0x6fc3d0,20,reset_room_entity_payload_and_owner_change_queue_counts,src/game/player/player_2.c
 0x6fc3f0,128,find_entity_registry_index_matching_kind,src/game/player/player_4.c
 0x6fc470,160,,
-0x6fc510,172,RoomMark_ApplyUpdate,src/game/player/player_4.c
+0x6fc510,176,,
 0x6fc5c0,152,RoomMark_ReadMessage,src/game/player/player_4.c
 0x6fc660,120,test_registry_entity_owned_by_current_local_actor,src/game/player/player_4.c
 0x6fc6e0,80,invalidate_registry_owner,src/game/player/player_4.c

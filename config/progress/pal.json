@@ -1,5 +1,5 @@
 {
-  "inputs": "4f10d02974e66165c88e4edf7ab15c8e9f9567fb5e956afc00b53d3762e47e42",
+  "inputs": "9ef0a1d4c3a994f164a3536f073fa1e60ee2266bf57116d004f7ee90c3a92b76",
   "tools": {
     "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "e383e12238cff4f475711ec2bdb07f2d208801584cb5a4d95f1a35d1d28496e7",
-    "objects": "c4d5849f44d2b9827c0be527d99111185d8ba75f0b0e4c7586ebf6d545232201",
+    "audit": "98a34a46f7aac5162a2597f1b245f291e506dccc6196e23fe0c95f1ced9238ed",
+    "objects": "a8eb9279e0d2921207443dfb3fbe22376a4fa0703fbe57b71cd50d36ef1f4690",
     "functions": "d7af5009639a834bda9308128ebed41513bac869ed2931cafa9bbd1a9703553c",
-    "report": "ad93f4f8771acc56e11a3249b519c47d7567fd808619b6b8211fe6c9ee0405f4",
+    "report": "20ac8f0d7688908b22a13cf1bd2de0d7808d3dca1dd0ac48d3dbf0e0d8768b32",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -69,11 +69,6 @@
         "name": "dispatch_actor_ce_effect",
         "address": 7291904,
         "size": 44
-      },
-      {
-        "name": "MotEvent_Effect",
-        "address": 7291952,
-        "size": 28
       },
       {
         "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
@@ -331,11 +326,6 @@
         "size": 24
       },
       {
-        "name": "GamePhase_ChangeRoom",
-        "address": 7296080,
-        "size": 32
-      },
-      {
         "name": "Dog_LieDownAndTwitch",
         "address": 7297040,
         "size": 24
@@ -416,11 +406,6 @@
         "size": 36
       },
       {
-        "name": "Char_StepBeingRevived",
-        "address": 7298080,
-        "size": 44
-      },
-      {
         "name": "align_state64_play_two_descriptors_turn",
         "address": 7298128,
         "size": 28
@@ -481,16 +466,6 @@
         "size": 24
       },
       {
-        "name": "Char_StepDoorWalkOn",
-        "address": 7299808,
-        "size": 28
-      },
-      {
-        "name": "Char_WalkThroughDoorForActions42And65",
-        "address": 7299840,
-        "size": 32
-      },
-      {
         "name": "actor_action_one_state36_align",
         "address": 7299872,
         "size": 28
@@ -504,16 +479,6 @@
         "name": "actor_action_one_state5a_halfturn",
         "address": 7299952,
         "size": 24
-      },
-      {
-        "name": "Char_WalkThroughDoorAndLeave",
-        "address": 7299984,
-        "size": 36
-      },
-      {
-        "name": "serialize_actor_state_message_candidate",
-        "address": 7300256,
-        "size": 64
       },
       {
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
@@ -751,10 +716,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "5aa1b647201c30d8efe835c7026f3afbf65dc5a909f40be36f0f63d14ee5141a",
-    "objects": "6814c5d0eec2c2561ecd440f8d23deca2f7a8981f7b4b1d8c600bd4619ba7b1d",
+    "audit": "725004a7087f89546265a114bfb791517178c731ffc8e4e9c8fe316d27705a93",
+    "objects": "e7577ec2b9947e94a57d5a54bb0356d3b41a4a3373528f07c1ea80bb20af7202",
     "functions": "2a731f1b88128523d744fd943b06b59e2e3017075513982b9830a5f0054f92bc",
-    "report": "c77284b33f69d3cfc16c41bcd3289226c8bfd2926fce29dc8ea3e42fc28dd408",
+    "report": "aa4aeaae263ea4e0aeb9546d743cc9c180e09121705279c6bb19ec0188152980",
     "tables": [
       {
         "name": "Job_AskThenTryToOpen",

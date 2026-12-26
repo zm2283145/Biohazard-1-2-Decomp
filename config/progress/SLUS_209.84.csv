@@ -2485,7 +2485,7 @@ address,size,name,source
 0x674910,232,Char_CheckStickFlick,src/game/player/movement/action_checks.c
 0x674a00,8,Char_CheckNothingAfterCondition,src/game/player/movement/action_checks.c
 0x674a10,1308,Char_CheckObstacle,src/game/player/movement/action_checks_port_f2.c
-0x674f30,544,,
+0x674f30,540,Char_DoZoneAction,src/game/player/movement/action_checks.c
 0x675150,440,Char_CheckZonesAndIdle,src/game/player/movement/action_checks_f2.c
 0x675310,776,Char_CheckActionButton,src/game/player/movement/action_checks.c
 0x675620,140,check_action_button_for_local_player,src/game/player/movement/action_checks.c
@@ -2627,7 +2627,7 @@ address,size,name,source
 0x682480,28,func_00630FE0,src/game/player/player_32_f2.c
 0x6824a0,2272,func_00631000,src/game/player/player_26_f2.c
 0x682d80,244,Char_RotatedDisplacement,src/game/not_sorted_yet/character_common_work.c
-0x682e80,288,,
+0x682e80,276,Char_UpdateMatrix,src/game/not_sorted_yet/character_common_work.c
 0x682fa0,176,Actor_QueueTagged,src/game/not_sorted_yet/character_common_work.c
 0x683050,160,Char_StepCollSphere,src/game/not_sorted_yet/character_common_work.c
 0x6830f0,144,func_00631C50,src/game/player/player_32_f2.c
@@ -2799,7 +2799,7 @@ address,size,name,source
 0x693610,2132,Char_StepPickUp,src/game/player/player.c
 0x693e70,1332,Char_SlideToDoorSpot,src/game/player/walk_through_door_steps_f2.c
 0x6943b0,2040,Char_StepToDoorSpot,src/game/player/step_to_door_spot.c
-0x694bb0,1504,,
+0x694bb0,1504,Char_StepDoor,src/game/player/player.c
 0x695190,584,actor_action_one_state18_align,src/game/player/player_5.c
 0x6953e0,1160,actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate,src/game/player/player_5.c
 0x695870,1224,Char_AlignAndHoldForPickupConfirm,src/game/player/player_5.c
@@ -3002,7 +3002,7 @@ address,size,name,source
 0x6b1e50,128,register_unique_room_entity_kind_and_id_in_first_free_slot,src/game/player/player_4.c
 0x6b1ed0,140,unregister_first_room_entity_matching,src/game/player/player_3.c
 0x6b1f60,268,derive_entity_registry_owner,src/game/player/player_4.c
-0x6b2070,528,,
+0x6b2070,516,service_room_entity_owner_changes_and_flush_queued_payloads,src/game/player/player_4.c
 0x6b2280,20,reset_room_entity_payload_and_owner_change_queue_counts,src/game/player/player_2.c
 0x6b22a0,128,find_entity_registry_index_matching_kind,src/game/player/player_4.c
 0x6b2320,144,enqueue_four_byte_entity_payload_for_matching_registry_owner,src/game/player/player_4.c
@@ -4282,11 +4282,11 @@ address,size,name,source
 0x70ae10,228,enqueue_file_icon_packet,src/menus/inventory_map_and_files/files_and_map_5.c
 0x70af00,136,append_item_icon_clut_upload_reference,src/menus/inventory_map_and_files/files_and_map_f2.c
 0x70af90,136,append_file_clut_upload_reference,src/menus/inventory_map_and_files/files_and_map_f2.c
-0x70b020,768,,
+0x70b020,768,append_item_icon_sprite,src/menus/inventory_map_and_files/files_and_map_5.c
 0x70b320,688,build_file_icon_packet,src/menus/inventory_map_and_files/files_and_map_2.c
 0x70b5d0,128,append_palette_uploads,src/menus/inventory_map_and_files/files_and_map.c
 0x70b650,68,append_map_psm4_texture_upload_reference,src/menus/inventory_map_and_files/files_and_map.c
-0x70b6a0,880,,
+0x70b6a0,880,append_map_tile_sprite_packet_from_cached_uv_and_draw_state_candidate,src/menus/inventory_map_and_files/files_and_map.c
 0x70ba10,532,append_sprite_blend_state,src/menus/inventory_map_and_files/files_background_f2.c
 0x70bc30,344,append_sprite_texture_setup,src/menus/inventory_map_and_files/files_background_f2.c
 0x70bd90,220,append_sprite_geometry,src/menus/inventory_map_and_files/files_background_f2.c
@@ -4308,7 +4308,7 @@ address,size,name,source
 0x70d4f0,116,func_006AB0C0,src/menus/inventory_map_and_files/files_and_map_28.c
 0x70d570,256,,
 0x70d670,192,get_or_mark_marker_group,src/menus/inventory_map_and_files/files_and_map_3.c
-0x70d730,368,,
+0x70d730,356,mark_room_seen,src/menus/inventory_map_and_files/files_and_map_3.c
 0x70d8a0,52,test_room_seen,src/menus/inventory_map_and_files/files_and_map_f2.c
 0x70d8e0,52,reload_map_if_loaded,src/menus/inventory_map_and_files/map_screen_loading_f2.c
 0x70d920,104,load_item_message_files,src/menus/inventory_map_and_files/message_files_f2.c

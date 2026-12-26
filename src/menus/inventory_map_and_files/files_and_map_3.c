@@ -67,7 +67,7 @@ extern void reload_map_if_loaded(void);
 extern void list_room_map_parts(s32 room, s32 *groups);
 
 /* Admits the map room and marks every entry of the marker groups its door records point to. */
-s32 mark_room_seen(s32 room);
+void mark_room_seen(s32 room);
 
 /* The subtitle window: how long it is still shown, the glyph buffers of its two lines and their texts. */
 typedef struct {
@@ -355,25 +355,27 @@ void *get_or_mark_marker_group(s32 index, s32 *countOut) {
     }
     return NULL;
 }
-#ifdef NON_MATCHING   /* same 89 instructions; 52 words differ only in register choice: the loop counters and temporaries sit in other registers (a0/v0 instead of a1/v1) and the zero of the count starts in another slot */
-
 /* Marks a room as admitted on the map (reloading the map first if it is loaded) and marks every entry of the door
-   record groups that belong to the room. Returns how many groups the room has.
+   record groups that belong to the room.
    Both games. */
-s32 mark_room_seen(s32 room) {
-    s32 groups[16];
+/* match: opt_dead_assignments off keeps the unused group count in $s1, as in the original. */
+#pragma push
+#pragma opt_dead_assignments off
+void mark_room_seen(s32 room) {
     s32 i;
-    s32 used;
-    s32 j;
-    s32 idx;
-    MarkerGroup *g;
     MarkerEntry *e;
+    s32 used;
     s32 k;
     MarkerTable *tab;
+    MarkerGroup *g;
+    s32 idx;
+    s32 groups[16];
+    s32 count;
+    s32 j;
 
     reload_map_if_loaded();
-    tab = gMapData;
     used = 0;
+    tab = gMapData;
     if (gMapData[0].loaded != 0) {
         tab->admitted[room] = 1;
         for (i = 15; i >= 0; i--) {
@@ -390,12 +392,13 @@ s32 mark_room_seen(s32 room) {
             if (idx != -1) {
                 g = tab->groups;
                 for (j = 0; j < idx; j++) {
-                    g = (MarkerGroup *)(g->entries + g->count);
+                    g = (MarkerGroup *)((s32)g->entries + g->count * 8);
                 }
                 if (g < tab->end) {
                     e = g->entries;
+                    count = g->count;
                     if (e != NULL && *(s16 *)e != -1) {
-                        for (j = 0; j < g->count; j++) {
+                        for (j = 0; j < count; j++) {
                             e->marked = 1;
                             e++;
                         }
@@ -404,9 +407,8 @@ s32 mark_room_seen(s32 room) {
             }
         }
     }
-    return used;
 }
-#endif
+#pragma pop
 
 
 /* Draws the current message as subtitles: one or two centred lines at the bottom, the second text in vertical

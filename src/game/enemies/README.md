@@ -38,7 +38,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [type_30/](type_30) | Enemy type 30, probably the small creatures the G mutant lets loose: their moves, attacks, being hurt and dying | 64 |
 | [type_58/](type_58) | Enemy type 58; which thing it is, is not known yet. It is an object in the room that the right weapon destroys | 20 |
 | [type_60/](type_60) | Enemy type 60; which creature it is, is not known yet. It stays unseen, then appears with a light, a burst and a sound | 12 |
-| [zombie/](zombie) | The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again | 711 |
+| [zombie/](zombie) | The zombie (enemy type 1): how it walks about, goes for a player, grabs and bites, falls when hit and gets up again | 712 |
 
 ## Files here
 

@@ -38,7 +38,7 @@ extern MapState gMapScreen;
 
 extern MarkerTable gMapData[];
 
-s32 mark_room_seen(s32 room);
+void mark_room_seen(s32 room);
 
 extern TextWindowState D_007209B0;
 

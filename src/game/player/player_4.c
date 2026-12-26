@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | game > player > player_4.c */
 /* Player. */
 
@@ -978,38 +979,44 @@ u8 derive_entity_registry_owner(Mark *m) {
 
 /* Once a frame: sends the marks' changes (and the queued 5-byte messages) to the others.
    Both games. */
-#ifdef NON_MATCHING /* 122 words against 129: the original keeps the message and payload addresses in two registers set after the loop test, and src in its own register through the first loop */
 void service_room_entity_owner_changes_and_flush_queued_payloads(void) {
-    MarkQueue *q = (MarkQueue *)D_0070F8B0;
-    u8 msg[0x10];
-    NetMsg *pm = (NetMsg *)msg;
+    s32 i1;
+    MarkQueue *q;
+    s32 up;
+    Mark *m1;
     u8 *src;
+    u8 msg[0x10];
+    Mark *m2;
+    s32 i2;
     u8 *out;
-    Mark *m;
-    s32 i;
+    u8 *dst;
+    NetMsg *pm;
     u8 s;
-    s32 up = is_session_up();
 
-    src = q->msg[0];
+    q = (MarkQueue *)D_0070F8B0;
+    up = is_session_up();
     if (up != 0) {
-        for (i = 0, m = gRoomEntityRegistry; i < 64; i++, m++) {
-            if (m->used != 0) {
-                if (m->unk2 == 0) {
-                    m->unk2 = 1;
-                } else if (m->owner == 0xFF) {
-                    service_scene_record_request(m);
+        m1 = (Mark *)((u8 *)q + 0x148);
+        for (i1 = 0; i1 < 64; i1++, m1++) {
+            if (m1->used != 0) {
+                if (m1->unk2 == 0) {
+                    m1->unk2 = 1;
+                } else if (m1->owner == 0xFF) {
+                    service_scene_record_request(m1);
                 }
             }
         }
-        src = q->msg[0];
     }
+    src = q->msg[0];
     while (q->n != 0) {
+        dst = &msg[4];
+        pm = (NetMsg *)msg;
         pm->type = 0;
         pm->len = 9;
         pm->unk3 = 0;
         pm->idx = gGame.playerNo | 0x80;
-        memcpy(pm->data, src, 5);
-        func_001AF000(0xA, pm, 0, 4);
+        memcpy(dst, src, 5);
+        func_001AF000(0xA, (NetMsg *)msg, 0, 4);
         src += 5;
         q->n--;
     }
@@ -1020,31 +1027,32 @@ void service_room_entity_owner_changes_and_flush_queued_payloads(void) {
     if ((u32)(q->changes * 2 + 4) >= 0x141) {
         return;
     }
-    for (i = 0, m = gRoomEntityRegistry; i < 64; i++, m++) {
-        if (m->used == 0) {
+    m2 = (Mark *)((u8 *)q + 0x148);
+    for (i2 = 0; i2 < 64; i2++, m2++) {
+        if (m2->used == 0) {
             continue;
         }
-        s = derive_entity_registry_owner(m);
-        if (m->owner != s) {
-            m->owner = s;
-            out[0] = i;
+        s = derive_entity_registry_owner(m2);
+        if (m2->owner != s) {
+            m2->owner = s;
+            out[0] = i2;
             out[1] = s;
             out += 2;
             q->changes++;
             if (s == 0xFF) {
-                initialize_scene_record_request(m, s);
+                initialize_scene_record_request(m2, s);
             }
         }
     }
     if (q->changes > 0) {
-        ((u8 *)q)[8] = 1;
-        ((u8 *)q)[9] = q->changes * 2 + 4;
-        ((u8 *)q)[0xB] = 0;
-        ((u8 *)q)[0xA] = 0xFF;
-        func_001AF000(0xA, (NetMsg *)((u8 *)q + 8), 0, 4);
+        pm = (NetMsg *)((u8 *)q + 8);
+        pm->type = 1;
+        pm->len = q->changes * 2 + 4;
+        pm->unk3 = 0;
+        ((u8 *)pm)[2] = 0xFF;
+        func_001AF000(0xA, pm, 0, 4);
     }
 }
-#endif
 
 /* The mark (type, id) of a player (-1: none), or -1.
    Both games. */

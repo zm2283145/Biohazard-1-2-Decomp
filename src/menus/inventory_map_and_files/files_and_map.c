@@ -98,8 +98,11 @@ extern MapScreen D_00720BE0;
 extern s8 D_00723F94[];
 extern u8 D_00720B98[];
 extern u8 D_00720B81[];
-extern u8 D_00723F9E;
+extern u8 D_00723F9E[];
 extern f32 D_006FFCB0[12];
+extern s32 D_00281DBC[];
+extern s32 D_00281DC0[];
+extern s32 D_00281DB4[];
 #ifdef VERSION_F2
 extern DrawObjFull gPlayers[8];
 #else
@@ -126,11 +129,11 @@ void list_room_map_parts(s32 room, s32 *parts);
 s32 sprintf(char *dst, const char *fmt, ...);
 void *memset(void *p, s32 c, u32 n);
 f32 flSin(f32 x);
-u8 *append_palette_uploads(MapState *st, u8 *p);
+u8 *append_palette_uploads(); /* match: unprototyped so initialize_map_texture_three_palettes passes q in $a2 */
 u32 *append_gs_image_upload_dma_packet(u32 *p, u32 src, s32 dbp, s32 dbw, s32 psm, s32 dx, s32 dy, s32 w, s32 h);
 void init_files_background(s32 a, u8 *img, s32 count, s32 tbp, s32 size);
 s32 load_files_screen_data(void);
-void initialize_map_texture_three_palettes(s32 a, u8 *p, u16 tbp, MapView *m);
+void initialize_map_texture_three_palettes(s32 a, u8 *p, s32 tbp, MapView *m);
 s32 find_floor_of_room(u8 room, s16 y);
 s32 get_session_mode_byte(void);
 u32 strlen(const char *s);
@@ -210,19 +213,21 @@ void close_status_menu(void);
 void on_text_window_ended(void) {
 }
 
+#ifndef VERSION_F2
 /* Loads the files screen's background (once, into VRAM) and the room's file texts after it,
    past the map in the map buffer: where they are, or 0.
    File 1 only. */
-#ifdef NON_MATCHING /* memset's argument is reloaded from the global in the original */
 s32 load_files_screen_data(void) {
-    char name[0x100];
-    u8 *buf;
     s32 n;
+    u8 *buf;
+    s32 base;
+    char name[256];
 
     if (gGame.filesScreenLoaded == 0) {
-        gFilesBackground = (FilesBackground *)(buf = (u8 *)(((s32)gOptions.mapBuf + 0x8003F) / 64 * 64));
+        base = ((s32)gOptions.mapBuf + 0x8003F) / 64 * 64;
+        gFilesBackground = (FilesBackground *)base;
         memset(gFilesBackground, 0, 0x594);
-        buf = (u8 *)(((s32)buf + 0x5D3) / 64 * 64);
+        buf = (u8 *)((base + 0x5D3) / 64 * 64);
         n = gfx_decode_image_dispatch(D_0070D970, buf, 1, 0);
         if (n == 0) {
             gFilesBackground = NULL;
@@ -230,10 +235,8 @@ s32 load_files_screen_data(void) {
             init_files_background(0, buf, 0x20, gOptions.unk_56 + 0x400, n);
             gGame.filesScreenLoaded = 1;
         }
-        if (gFilesBackground != NULL) {
-            buf += (gFilesBackground->used + 0x3F) & ~0x3F;
-        }
-        if (gOptions.unk3D == 0) {
+        buf = (gFilesBackground != NULL) ? buf + ((gFilesBackground->used + 0x3F) & ~0x3F) : buf;
+        if (gOptions.language == 0) {
             sprintf(name, D_0070D998, D_0070D9B0, gOptions.scenario);
         } else {
             sprintf(name, D_0070D9D0, D_0070D9B0, gOptions.scenario);
@@ -246,18 +249,22 @@ s32 load_files_screen_data(void) {
     }
     return (s32)buf;
 }
-#endif
 
 /* Sets the files screen's background up from its image file: 16 palettes after the image, two
    upload packets after them, and 32 sparks at random.
-   Both games. */
-#ifdef NON_MATCHING /* frame and loop code match; the tbp argument is kept in s1 and the packet pointer in s2 (original: s2 and s1), and the colour table loops compare into v1 where the original uses at */
+   File 1 only. */
+#pragma push
+#pragma optimization_level 4 /* match: -O4 schedules spark modulo and DMA upload loop */
 void init_files_background(s32 a, u8 *img, s32 count, s32 tbp, s32 size) {
     FilesBackground *bg = gFilesBackground;
     u32 *src;
     u8 *b;
     u8 *q;
     FileBgPart *e;
+    s32 w;
+    s32 ofs;
+    s32 h;
+    s32 etbp;
     u32 *c;
     u8 *p;
     s32 i;
@@ -266,25 +273,29 @@ void init_files_background(s32 a, u8 *img, s32 count, s32 tbp, s32 size) {
     s32 x;
     s32 vtbp;
     u8 *vsrc;
+    FilesBackground *b8;
+    FilesBackground *bo;
+    s32 i2;
 
     if (bg == NULL) {
         return;
     }
-    bg->nclut = 16;
-    bg->unk44 = count;
-    bg->src = img;
+    p = (u8 *)bg;
+    ((FilesBackground *)p)->nclut = 16;
+    ((FilesBackground *)p)->unk44 = count;
+    ((FilesBackground *)p)->src = img;
     img = (u8 *)(((u32)img + size + 0x3F) & ~0x3F);
-    bg->clut = img;
-    c = (u32 *)bg->clut;
+    bg->clut = (u32 *)img;
+    c = bg->clut;
     p = (u8 *)(((u32)img + bg->nclut * 64 + 0x3F) & ~0x3F);
     memset(c, 0, 4);
     src = D_006FF680;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i <= 2; i++) {
         for (j = 0; j < 16; j++) {
             *c++ = *src++;
         }
     }
-    for (; i < 13; i++) {
+    for (; i <= 12; i++) {
         *c++ = src[0];
         for (j = 1; j < 16; j++) {
             *c++ = src[1];
@@ -292,12 +303,12 @@ void init_files_background(s32 a, u8 *img, s32 count, s32 tbp, s32 size) {
         src += 2;
     }
     b = D_006FF790;
-    for (; i < 14; i++) {
+    for (; i <= 13; i++) {
         for (j = 0; j < 16; j++) {
             *c++ = (*b++ << 24) | 0xFFFFFF;
         }
     }
-    for (; i < 16; i++) {
+    for (; i <= 15; i++) {
         for (j = 0; j < 16; j++) {
             *c++ = *b++ << 24;
         }
@@ -306,14 +317,20 @@ void init_files_background(s32 a, u8 *img, s32 count, s32 tbp, s32 size) {
     bg->tbp2 = tbp + 0x140;
     for (i = 0; i < 2; i++) {
         bg->pkt[i] = p;
-        q = append_palette_uploads((MapState *)bg, p);
+        c = (u32 *)p;
         p += 0x8000;
-        for (e = D_006FF7C0, vtbp = bg->tbp, vsrc = bg->src; e->w != 0; e++) {
-            bw = e->w / 64;
+        q = append_palette_uploads((MapState *)bg, (u8 *)c);
+        for (e = D_006FF7C0, vtbp = bg->tbp, vsrc = bg->src; *(u32 *)&e->w != 0;) {
+            w = e->w;
+            ofs = e->ofs;
+            h = e->h;
+            etbp = e->tbp;
+            e++;
+            bw = w / 64;
             if (bw == 0) {
                 bw = 1;
             }
-            q = (u8 *)append_gs_image_upload_dma_packet((u32 *)q, (u32)(vsrc + e->ofs), vtbp + e->tbp, bw, 0x14, 0, 0, e->w, e->h);
+            q = (u8 *)append_gs_image_upload_dma_packet((u32 *)q, (u32)(vsrc + ofs), vtbp + etbp, bw, 0x14, 0, 0, w, h);
         }
         bg->pktEnd[i] = q;
     }
@@ -331,18 +348,23 @@ void init_files_background(s32 a, u8 *img, s32 count, s32 tbp, s32 size) {
         bg->ang[i] = (u16)((random_number(1) & 0xFFFF) % 16 << 12);
         bg->unk42C[i] = 0;
         bg->unk4AC[i] = 0;
-        bg->unk22C[i][0] = 0;
-        bg->unk22C[i][1] = 0;
+        b8 = (FilesBackground *)((u8 *)bg + i * 8);
+        b8->unk22C[0][0] = 0;
+        b8->unk22C[0][1] = 0;
         bg->unk56C[i] = (random_number(1) & 0xFFFF) % 2;
-        bg->vel[i].x = 0.5f * flSin(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f);
-        bg->vel[i].y = 0.5f * flCos(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f);
-        bg->ofs[i][0] = (s32)(16.0f * flSin(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f)) + 4;
-        bg->ofs[i][1] = (s32)(16.0f * flCos(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f)) - 8;
+        b8->vel[0].x = 0.5f * flSin(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f);
+        b8->vel[0].y = 0.5f * flCos(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f);
+        x = (s32)(16.0f * flSin(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f)) + 4;
+        i2 = i << 1;
+        bo = (FilesBackground *)((u8 *)bg + i2);
+        ((FilesBackground *)((u8 *)bg + i2))->ofs[0][0] = x;
+        bo->ofs[0][1] = (s32)(16.0f * flCos(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f)) - 8;
         x = 0x21E;
-        bg->pos[i].x = x + bg->ofs[i][0];
-        bg->pos[i].y = 368.0f + bg->ofs[i][1];
+        b8->pos[0].x = (f32)x + ((FilesBackground *)((u8 *)bg + i2))->ofs[0][0];
+        b8->pos[0].y = 368.0f + bo->ofs[0][1];
     }
 }
+#pragma pop
 #endif
 
 /* The item messages (itmsg, and the English patch's itmsg...e files), the room's, and the
@@ -455,19 +477,19 @@ s32 open_map_view(MapView *m) {
     return load_files_screen_data();
 }
 
+#ifndef VERSION_F2
 /* Sets the map module up from the opened map: its tables, its palettes (the second colour
    lit in the two other copies) and its two draw packets after them in p.
    File 1 only. */
-#ifdef NON_MATCHING /* register allocation */
-void initialize_map_texture_three_palettes(s32 a, u8 *p, u16 tbp, MapView *m) {
+void initialize_map_texture_three_palettes(s32 a, u8 *p, s32 tbp, MapView *m) {
+    u32 i;
+    s32 size;
     MapState *st = &gMapScreen;
     u8 *c;
-    u32 *src;
-    u8 *q;
-    u32 i;
     s32 j;
+    u32 *src;
+    s32 *slot;
     s32 k;
-    s32 size;
 
     gMapScreen.nfloors = m->nfloors;
     gMapScreen.unk70 = m->unk34;
@@ -515,8 +537,7 @@ void initialize_map_texture_three_palettes(s32 a, u8 *p, u16 tbp, MapView *m) {
     st->clut = p;
     c = st->clut;
     for (i = 0; i < st->nclut; i++) {
-        src = D_006FF640;
-        for (j = 0; j < 16; j++, src++, c += 4) {
+        for (j = 0, src = D_006FF640; j < 16; j++, src++, c += 4) {
             if (j == 1 && i != 0) {
                 if (i == 1) {
                     c[3] = 7;
@@ -538,12 +559,14 @@ void initialize_map_texture_three_palettes(s32 a, u8 *p, u16 tbp, MapView *m) {
         }
     }
     p += st->nclut * 64;
-    size = (st->unk44 * 0x90 + (st->nclut * 0x90 + 0x11F)) & ~0x3F;
+    size = (st->nclut * 0x90 + 0x11F + st->unk44 * 0x90) & ~0x3F;
     st->tbp = tbp;
     st->tbp2 = tbp + 0x600;
     for (k = 0; k < 2; k++) {
-        q = p;
-        st->pkt[k] = p;
+        u8 *q = p;
+
+        slot = (s32 *)st + k;
+        slot[8] = (s32)p;
         p += size;
         ((u32 *)q)[0] = 0x10000003;
         ((u32 *)q)[1] = 0;
@@ -555,15 +578,15 @@ void initialize_map_texture_three_palettes(s32 a, u8 *p, u16 tbp, MapView *m) {
         ((u64 *)q)[5] = 0x42;
         ((u64 *)q)[6] = 5;
         ((u64 *)q)[7] = 8;
-        st->pktEnd[k] = append_map_psm4_texture_upload_reference(st, append_palette_uploads(st, q + 0x40));
+        slot[10] = (s32)append_map_psm4_texture_upload_reference(st, append_palette_uploads(st, q + 0x40, q));
     }
     st->unk30 = 0;
-    st->unk34 = st->pktEnd[0];
+    st->cursor = st->pktEnd[0];
     st->used = p - m->file;
-    st->unk58 = 0;
-    st->unk5C = 0;
-    st->unk60 = -2;
-    st->unk64 = 0;
+    st->spriteX = 0;
+    st->spriteY = 0;
+    st->spriteZ = -2;
+    st->palette = 0;
     st->rgba = 0x80808080;
 }
 #endif
@@ -626,33 +649,52 @@ void list_room_map_parts(s32 room, s32 *parts) {
     }
 }
 
+#ifndef VERSION_F2
 /* The floor of room at height y: the first whose parts include the room, among those of its
    group y is below the next one of; -1 if none.
-   Both games. */
-#ifdef NON_MATCHING /* the next floor is recomputed from its index in the original */
+   File 1 only. */
+#pragma push
+#pragma optimization_level 4 /* match: -O4 hoists st->nfloors and schedules floor height load into group branch delay slot */
 s32 find_floor_of_room(u8 room, s16 y) {
-    u8 *buf = gOptions.mapBuf;
-    MapState *st = &gMapScreen;
-    u32 n = gMapScreen.nfloors;
-    MapFloor *f;
-    u8 *p;
-    u32 i;
-    u32 j;
+    s32 cnt;
+    MapState *st;
     s32 k;
+    MapFloor *f;
+    u8 grp;
+    s16 fh;
+    u8 *p;
+    u32 j;
+    MapFloor *floors;
+    u8 id;
+    u8 *buf;
+    u32 i;
 
-    for (i = 0; i < n; i++) {
-        f = &st->floors[i];
-        if (i == n - 1 || st->floors[j = i + 1].group != f->group || y < (s16)(s32)st->floors[j].height) {
-            p = (u8 *)(f->parts + (s32)buf);
-            for (k = 0; k < f->nparts; p += 6, k++) {
-                if (room == st->rooms[p[0]].id) {
-                    return i;
-                }
+    buf = gOptions.mapBuf;
+    st = &gMapScreen;
+    for (i = 0; i < st->nfloors; i++) {
+        floors = st->floors;
+        f = &floors[i];
+        if (i != st->nfloors - 1) {
+            j = i + 1;
+            floors += j;
+            grp = floors->group;
+            fh = floors->height;
+            if (grp == f->group && y >= fh) {
+                continue;
+            }
+        }
+        p = (u8 *)(f->parts + (s32)buf);
+        cnt = f->nparts;
+        for (k = 0; k < cnt; p += 6, k++) {
+            id = st->rooms[p[0]].id;
+            if (id == room) {
+                return i;
             }
         }
     }
     return -1;
 }
+#pragma pop
 #endif
 
 /* The floors' levels, at most 16.
@@ -684,7 +726,10 @@ f32 read_selected_map_view_float_scale(s32 n) {
 /* Appends one upload packet for each palette of the map or of the files screen background and returns the next free
    byte.
    Both games. */
-u8 *append_palette_uploads(MapState *st, u8 *p) {
+u8 *append_palette_uploads(st, p)
+    MapState *st;
+    u8 *p;
+{
     u32 i;
 
     for (i = 0; i < st->nclut; i++) {
@@ -698,6 +743,90 @@ u8 *append_palette_uploads(MapState *st, u8 *p) {
 u8 *append_map_psm4_texture_upload_reference(MapState *st, u8 *p) {
     return (u8 *)append_gs_image_upload_dma_packet((u32 *)p, *(u32 *)&st->unk18, st->tbp, st->width >> 6, 0x14, 0, 0, st->width,
                                st->height);
+}
+
+/* Appends one textured map tile sprite packet scaled to the screen width from the map draw state's cached UVs, palette
+   and RGBA, and returns the next free packet byte.
+   Both games. */
+u8 *append_map_tile_sprite_packet_from_cached_uv_and_draw_state_candidate(MapState *map, u8 *pkt) {
+    u64 *p = (u64 *)pkt;
+    s32 x0;
+    f32 scale;
+    s32 y0;
+    s32 offY;
+    u32 u1;
+    s32 x;
+    s32 x1;
+    s32 y;
+    s32 y1;
+    s32 offX;
+    u32 cbp;
+    u32 u0;
+    u32 v0;
+    u32 w;
+    u32 v1;
+    u32 uw;
+    u32 h;
+    u32 vh;
+
+    offY = map->spriteY << 4;
+    v0 = map->v << 4;
+    u0 = map->u << 4;
+    x = ((0x1000 - D_00281DBC[0]) / 2) << 4;
+    y = ((0x1000 - D_00281DC0[0]) / 2) << 4;
+    h = map->spriteH << 4;
+    vh = map->vh << 4;
+    uw = map->uw << 4;
+    scale = (f32)D_00281DBC[0] / 640.0f;
+    offX = (s32)(((f32)map->spriteX * scale) * 16.0f);
+    w = (u32)(((f32)map->spriteW * scale) * 16.0f);
+    if (D_00281DB4[0] == 0) {
+        offY >>= 1;
+        h >>= 1;
+        vh >>= 1;
+    }
+    x0 = x + offX;
+    y0 = y + offY;
+    x1 = x0 + w;
+    y1 = y0 + h;
+    v1 = v0 + vh;
+    u1 = u0 + uw;
+    if (u0 >= 8) {
+        u0 -= 8;
+    }
+    if (u1 >= 8) {
+        u1 -= 8;
+    }
+    if (v0 >= 8) {
+        v0 -= 8;
+    }
+    if (v1 >= 8) {
+        v1 -= 8;
+    }
+    cbp = map->tbp2 + map->palette;
+    ((u32 *)p)[0] = 0x10000008;
+    ((u32 *)p)[1] = 0;
+    ((u32 *)p)[2] = 0;
+    ((u32 *)p)[3] = 0x51000008;
+    p[2] = 3 | ((u64)0x10000000 << 32);
+    p[3] = 0xE;
+    p[4] = 0;
+    p[5] = 0x3F;
+    p[6] = ((u64)cbp << 37) |
+           (((u64)map->th << 30) | (((u64)map->tw << 26) | (((u32)map->tbp | ((u64)(u32)(map->width >> 6) << 14)) | 0x1400000)) | ((u64)4 << 32)) |
+           ((u64)0x20000000 << 32);
+    p[7] = 6;
+    p[8] = 0x60;
+    p[9] = 0x14;
+    p[10] = 0x8001 | ((u64)0x64000000 << 32);
+    p[11] = 0x535310;
+    p[12] = 0x156;
+    p[13] = map->rgba;
+    p[14] = (u64)(u0 + 8) | ((u64)(v0 + 8) << 16);
+    p[15] = ((u64)x0 | ((u64)y0 << 16)) | ((u64)map->spriteZ << 32);
+    p[16] = (u64)(u1 + 8) | ((u64)(v1 + 8) << 16);
+    p[17] = ((u64)x1 | ((u64)y1 << 16)) | ((u64)map->spriteZ << 32);
+    return (u8 *)(p + 18);
 }
 
 /* Remembers where the files screen background's draw list starts (0x50 bytes into the background).
@@ -884,9 +1013,11 @@ s32 Menu_IsOptionsPageOpen(void) {
     return gOpenMenuPage[0] == 4;
 }
 
+#ifndef VERSION_F2
 /* Once a frame: the in-game menu (opened with its buttons when it is closed).
-   Both games. */
-#ifdef NON_MATCHING /* 6 extra instructions: the original fills the branch delay slots (lui of the pointer table, the first argument of func_005C1060, the reload of 1 before the session-mode test) that ours leaves as nops or moves into the call's slot; the registers, jump table and frame match */
+   File 1 only. */
+#pragma push
+#pragma optimization_level 4 /* match: -O4 hoists jump-table base and call arguments into branch delay slots */
 void gameplay_ui_update_dispatch(void) {
     MapScreen *m = &D_00720BE0;
     DrawObjFull *p;
@@ -914,20 +1045,20 @@ void gameplay_ui_update_dispatch(void) {
             if (r != 0) {
                 func_006AE420(4, gGame.playerNo);
             }
-            return;
+            break;
         }
         if (r != 1) {
             break;
         }
         if (m->pad & 0x200) {
-            gGame.unk38 = 0;
             gGame.unk1E[0] = p->kind + 1;
+            gGame.unk38 = 0;
             memset(D_00389740, 0, sizeof(D_00389740));
             func_006AE420(1, p->kind);
         } else if (m->pad & 0x8000) {
             m->pad &= 0x7FFF;
-            gGame.unk38 = 0;
             gGame.unk1E[0] = p->kind + 1;
+            gGame.unk38 = 0;
             memset(D_00389740, 0, sizeof(D_00389740));
             Char_TidyItems(p);
             func_006AE420(0, p->kind);
@@ -937,16 +1068,7 @@ void gameplay_ui_update_dispatch(void) {
     case 1:
         cycle_ui_subpage();
         update_files_background_tint();
-        switch (D_00723F9E) {
-        default:
-            if (m->pad & 0x10) {
-                close_status_menu();
-            } else if (D_00720BE0.pad & 0x400) {
-                m->unk33C0 = 1;
-            } else if (m->pad & 0x800) {
-                m->unk33C0 = 2;
-            }
-            break;
+        switch (D_00723F9E[0]) {
         case 0:
             update_item_page();
             break;
@@ -955,6 +1077,15 @@ void gameplay_ui_update_dispatch(void) {
             break;
         case 2:
             update_file_reader_page();
+            break;
+        default:
+            if (m->pad & 0x10) {
+                close_status_menu();
+            } else if (D_00720BE0.pad & 0x400) {
+                m->unk33C0 = 1;
+            } else if (m->pad & 0x800) {
+                m->unk33C0 = 2;
+            }
             break;
         }
         break;
@@ -971,6 +1102,7 @@ void gameplay_ui_update_dispatch(void) {
         break;
     }
 }
+#pragma pop
 #endif
 
 /* Hides the virus meter: unregisters its draw callback and clears its two state flags.

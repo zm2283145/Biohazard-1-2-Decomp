@@ -2368,7 +2368,7 @@ game	0061D090	24	Char_CheckConfirmWhileBusy	C	635920
 game	0061D0F0	58	Char_CheckStickFlick	C	635920
 game	0061D1E0	2	Char_CheckNothingAfterCondition	C	
 game	0061D1F0	361	Char_CheckObstacle	C	62DAE0 635500 635920 64C620 67D6C0 631760 61D7A0
-game	0061D7A0	126	Char_DoZoneAction	left	637B90 6373F0 635920
+game	0061D7A0	126	Char_DoZoneAction	C	637B90 6373F0 635920
 game	0061D9A0	102	Char_CheckZonesAndIdle	C	631760 635920 61D7A0 64C620 64E360
 game	0061DB40	198	Char_CheckActionButton	C	631760 61F060 61EF30 61D7A0 64C620 635920 540080 67D590 64E360 67D6C0
 game	0061DE60	35	check_action_button_for_local_player	C	61DB40
@@ -2542,7 +2542,7 @@ game	0062D6A0	23	Char_PickAimTarget	C	62D3B0
 game	0062D700	209	Char_FindThingInView	left	
 game	0062DA50	35	Char_IsInFrontOf	C	
 game	0062DAE0	53	Char_ProbeAhead	C	5494C0
-game	0062DBC0	330	Char_GetTurnSpeed	left	
+game	0062DBC0	330	Char_GetTurnSpeed	C	
 game	0062E0F0	57	refresh_actor_b9b_class_from_flags_and_percentage_candidate	C	
 game	0062E1E0	58	Char_PickEndAction	C	5C5A90 635920 64C620
 game	0062E2D0	5	set_actor_flag400_and_reset_motion_candidate	C	5C5A90
@@ -2590,7 +2590,7 @@ game	00633C60	20	advance_actor_ce8_highbyte_decrease_candidate	C
 game	00633CB0	20	start_actor_ce8_highbyte_increase	C	
 game	00633D00	18	Char_StartColorFade	C	
 game	00633D50	9	get_actor_primary_or_fallback_related_identity_byte	C	
-game	00633D80	309	Char_TiltToGround	left	5E5B40
+game	00633D80	309	Char_TiltToGround	C	5E5B40
 game	00634260	71	request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate	C	5C1240
 game	00634380	19	Char_GetDistance	C	
 game	006343D0	20	Char_GetFloorDistance	C	
@@ -2685,9 +2685,9 @@ game	0063AFE0	92	actor_action_one_state0f_motion205d	C	635970 635920 55C520 5A44
 game	0063B150	92	actor_action_one_state10_motion205e	C	635970 635920 55C520 5A4490 55C4E0 55C030 550F10
 game	0063B2C0	108	Char_StepTurnRound	C	635970 635920 5A4490 55C4E0 635950 55C030
 game	0063B470	526	Char_StepPickUp	C	64E360 635920 64C620 5A4490 55C4E0 635970 55C520 543460 55C030 5810E0 651300 5C3C70
-game	0063BCB0	319	Char_SlideToDoorSpot	left	5A4490 5A3E60 5A3D10 55BB70 634420 634580 55C030
+game	0063BCB0	319	Char_SlideToDoorSpot	C	5A4490 5A3E60 5A3D10 55BB70 634420 634580 55C030
 game	0063C1B0	583	Char_StepToDoorSpot	C	63BCB0 62DBC0 5A4490 55C4E0 55C030 5A4D20 5A3E60 5A3D10 55BB70 5A4F70 543410 55CE10 55CB30 55BE60
-game	0063CAD0	376	Char_StepDoor	left	635970 635920 63C1B0 55C520 5A4490 543460 540260 637B90 55C030 633D00 6373F0 55C4E0
+game	0063CAD0	376	Char_StepDoor	C	635970 635920 63C1B0 55C520 5A4490 543460 540260 637B90 55C030 633D00 6373F0 55C4E0
 game	0063D0B0	146	actor_action_one_state18_align	C	635970 635920 63C1B0 55C520 5A4490 543460 540260 55C030 55C4E0
 game	0063D300	290	actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate	C	635970 62E0F0 635920 633CB0 5A4490 543460 540260 55C030 55C4E0
 game	0063D790	2	actor_action_one_state19_secondary_noop	C	
@@ -2778,7 +2778,7 @@ game	0064B260	371	dispatch_actor_67ce70_primary_motion_sound_variant_and_collisi
 game	0064B830	483	request_sound_crossings_for_primary_clip67d440_family_candidate	C	578DB0
 game	0064BFC0	53	send_or_apply_scenario_flag_owner_byte	C	
 game	0064C0A0	33	Net_SendFlagWord	C	
-game	0064C130	258	Net_RecvFlagMsg	left	540370 5403A0 540670 540C00 540620 64E940 64E600 540A30 64FDD0 540CD0 585490
+game	0064C130	258	Net_RecvFlagMsg	C	540370 5403A0 540670 540C00 540620 64E940 64E600 540A30 64FDD0 540CD0 585490
 game	0064C540	39	optionally_send_scene_ack_tuple_then_apply_local_ack_candidate	C	5C0DF0 5C0CF0
 game	0064C5E0	14	apply_received_scene_ack_tuple_for_packet_sender_candidate	C	5C0CF0
 game	0064C620	585	serialize_actor_state_message_candidate	C	6332D0 637150 634C00 636540
@@ -2807,7 +2807,7 @@ game	0064F620	25	test_room_entity_registry_contains_kind	C
 game	0064F690	32	register_unique_room_entity_kind_and_id_in_first_free_slot	C	64F620
 game	0064F710	35	unregister_first_room_entity_matching	C	
 game	0064F7A0	69	derive_entity_registry_owner	C	
-game	0064F8C0	129	service_room_entity_owner_changes_and_flush_queued_payloads	left	55D330 64F7A0 55D150
+game	0064F8C0	129	service_room_entity_owner_changes_and_flush_queued_payloads	C	55D330 64F7A0 55D150
 game	0064FAD0	5	reset_room_entity_payload_and_owner_change_queue_counts	C	
 game	0064FAF0	32	find_entity_registry_index_matching_kind	C	
 game	0064FB70	36	enqueue_four_byte_entity_payload_for_matching_registry_owner	C	64FAF0
@@ -4100,14 +4100,14 @@ game	006A59C0	11	tick_actor_6d75d0_variant_two_terminal	C
 game	006A59F0	2	actor_6d75d0_variant_callback_original	C	
 game	006A5A00	2	on_text_window_ended	C	
 game	006A5A10	7	set_item_icon_drawing	C	
-game	006A5A30	92	load_files_screen_data	left	6A6140
+game	006A5A30	92	load_files_screen_data	C	6A6140
 game	006A5BA0	68	load_menu_icon_images	C	6A5CB0 6A5F20 6A5A30
 game	006A5CB0	154	setup_image_packet_buffers	C	6A8E80
 game	006A5F20	135	setup_file_image_packet_buffers	C	6A8F10
-game	006A6140	311	init_files_background	left	6A9550 6AA0E0
+game	006A6140	311	init_files_background	C	6A9550 6AA0E0
 game	006A6620	57	Map_LoadFile	C	
 game	006A6710	183	open_map_view	C	6A6620 6A69F0 540A10 6A8860 6A8970 6A89C0 6A5A30
-game	006A69F0	219	initialize_map_texture_three_palettes	left	6A9550 6A95D0
+game	006A69F0	219	initialize_map_texture_three_palettes	C	6A9550 6A95D0
 game	006A6D60	127	center_map_view_on_player	C	6A89C0
 game	006A6F60	70	project_player_to_map_view	C	
 game	006A7080	60	project_integer_world_xz	C	
@@ -4123,7 +4123,7 @@ game	006A7BE0	94	list_room_map_parts	C	6A8860
 game	006A7D60	668	Map_DrawDoors	C	6AB470 6AB240
 game	006A87D0	6	find_npc_floor	C	6A8860
 game	006A87F0	27	find_next_map_view	C	
-game	006A8860	66	find_floor_of_room	left	
+game	006A8860	66	find_floor_of_room	C	
 game	006A8970	19	copy_up_to_sixteen_map_view_identifier	C	
 game	006A89C0	13	read_selected_map_view_float_scale	C	
 game	006A8A00	24	write_background_scroll_uv	C	
@@ -4133,11 +4133,11 @@ game	006A8C90	62	send_item_icon_packets	C
 game	006A8D90	57	enqueue_file_icon_packet	C	
 game	006A8E80	34	append_item_icon_clut_upload_reference	C	
 game	006A8F10	34	append_file_clut_upload_reference	C	
-game	006A8FA0	192	append_item_icon_sprite	left	
+game	006A8FA0	192	append_item_icon_sprite	C	
 game	006A92A0	172	build_file_icon_packet	C	
 game	006A9550	32	append_palette_uploads	C	
 game	006A95D0	17	append_map_psm4_texture_upload_reference	C	
-game	006A9620	220	append_map_tile_sprite_packet_from_cached_uv_and_draw_state_candidate	left	
+game	006A9620	220	append_map_tile_sprite_packet_from_cached_uv_and_draw_state_candidate	C	
 game	006A9990	133	append_sprite_blend_state	C	
 game	006A9BB0	86	append_sprite_texture_setup	C	
 game	006A9D10	55	append_sprite_geometry	C	
@@ -4156,7 +4156,7 @@ game	006AB010	43	func_006AB010	C
 game	006AB0C0	23	func_006AB0C0	C	
 game	006AB120	71	load_door_records	C	
 game	006AB240	48	get_or_mark_marker_group	C	
-game	006AB300	89	mark_room_seen	left	6AB4B0 6A7BE0
+game	006AB300	89	mark_room_seen	C	6AB4B0 6A7BE0
 game	006AB470	15	test_room_seen	C	
 game	006AB4B0	12	reload_map_if_loaded	C	6A6620 6A6710
 game	006AB4E0	286	load_item_message_files	C	6A6710 6A5BA0
@@ -4175,7 +4175,7 @@ game	006AC370	20	reset_ui_state_for_previous_subpage	C
 game	006AC3C0	49	cycle_ui_subpage	C	6AC370
 game	006AC490	21	func_006AC490	C	
 game	006AC4F0	5	Menu_IsOptionsPageOpen	C	
-game	006AC510	175	gameplay_ui_update_dispatch	left	6AC230 6AC8D0 5C1060 6AE420 5C15E0 6AC3C0 6AA8A0 6AF010 6B3600 6B32D0 6AE930 6B38E0 6B9D20 6BA610
+game	006AC510	175	gameplay_ui_update_dispatch	C	6AC230 6AC8D0 5C1060 6AE420 5C15E0 6AC3C0 6AA8A0 6AF010 6B3600 6B32D0 6AE930 6B38E0 6B9D20 6BA610
 game	006AC7D0	51	show_virus_meter	C	6AB4E0 6AA980
 game	006AC8A0	12	hide_virus_meter	C	
 game	006AC8D0	188	update_virus_meter	C	636540 6AC8A0 6AC7D0 6AA8A0
@@ -4198,7 +4198,7 @@ game	006AE410	4	func_006AE410	C
 game	006AE420	314	func_006AE420	C	6AE930 6AC8A0 6AB4E0 6AD960 6AE370 6AC7D0 6AA980 6AE3D0 6B95C0 6B6C00 6B6B20
 game	006AE910	5	show_obtained_file	C	6AE420
 game	006AE930	66	close_status_menu	C	64E360 6B9910 6B9610 6A5A10 6AC8A0
-game	006AEA40	268	place_inventory_cursor	left	
+game	006AEA40	268	place_inventory_cursor	C	
 game	006AEE70	40	func_006AEE70	C	583E30
 game	006AEF10	10	get_item_cell_text	C	6ADE30
 game	006AEF40	50	close_menu_if_not_usable	C	6AE930

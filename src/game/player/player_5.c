@@ -9,6 +9,9 @@
 #include "options.h"
 #include "gamedecl.h"
 #include "vu0.h"
+#ifndef VERSION_F2
+#include "world_state.h"
+#endif
 
 s32 Char_TakeMotionChange(DrawObjFull *o);
 void Char_SaveStart(DrawObjFull *o);
@@ -76,9 +79,15 @@ void func_001AF000(s32 to, void *msg, s32 kind, s32 a3);
 void Switch_ShowState(u8 room, u8 bit);
 void Door_SetLockedAndBindPose(u8 a, u8 b, u8 c);
 void dispatch_routed_resource_operation(u16 a, u8 b, u8 c, u8 *data);
+#ifdef VERSION_F2
 void route_claim_slot_owner_timer_update(s8 a, s8 b, s8 c, s16 d);
 void request_or_release_timed_claim_slot_using_local_session_owner(s32 i, s32 take, s16 value);
 void Net_RecvFlagMsg(u8 *m);
+#else
+void route_claim_slot_owner_timer_update(s32 a, s32 b, s32 c, s16 d);
+void request_or_release_timed_claim_slot_using_local_session_owner(s32 i, s32 take, s16 value);
+void Net_RecvFlagMsg();
+#endif
 void EvFlag_Set(u32 n);
 void EvFlag_Clear(u32 n);
 
@@ -1844,90 +1853,161 @@ void Net_SendFlagWord(s32 row, s32 bit, s32 on, s32 col) {
    dispatch_routed_resource_operation,
    10 a player's tables.
    File 1 only. */
-#ifdef NON_MATCHING /* not matching: 105 instructions differ (original: 258) */
-void Net_RecvFlagMsg(u8 *m) {
+#ifndef VERSION_F2
+typedef struct {
+    u8 claim;
+    u8 take;
+    s16 value;
+} ClaimTakeF1;
+
+typedef struct {
+    u8 claim;
+    u8 holder;
+    u8 granted;
+    u8 unk3;
+    s16 value;
+} ClaimAnswerF1;
+
+typedef struct {
+    u8 room;
+    u8 slot;
+    s16 amount;
+} DoorHitF1;
+
+typedef struct {
+    u8 kind;
+    u8 unk1;
+    u8 from;
+    u8 unk3;
+    union {
+        struct {
+            u16 flag;
+            u8 on;
+        } event;
+        struct {
+            u8 row;
+            u8 bit;
+            u8 on;
+            u8 col;
+        } word;
+        ClaimTakeF1 take;
+        ClaimAnswerF1 answer;
+        struct {
+            u8 count;
+            u8 unk1[3];
+            DoorHitF1 hits[1];
+        } doors;
+        struct {
+            u8 set;
+            u8 value;
+        } released;
+        struct {
+            u8 room;
+            u8 bit;
+            u8 on;
+        } lock;
+        struct {
+            u16 slot;
+            u8 who;
+            u8 op;
+            u8 pos[1];
+        } item;
+        struct {
+            u8 a;
+            u8 idx;
+            u8 b;
+            u8 unk3;
+            u16 c;
+        } tbl;
+    } u;
+} RoomNetMsgF1;
+
+void Net_RecvFlagMsg(RoomNetMsgF1 *m) {
     s32 i;
-    u8 *b;
 
     if (is_session_submode_1_or_2() == 0) {
         return;
     }
-    switch (m[0]) {
+    switch (m->kind) {
     case 0:
-        if (m[6] != 0) {
-            gEventFlagOwners[*(u16 *)&m[4]] = m[2] + 1;
-            EvFlag_Set(*(u16 *)&m[4]);
+        if (m->u.event.on != 0) {
+            D_0048AC10.flagOwner[m->u.event.flag] = m->from + 1;
+            EvFlag_Set(m->u.event.flag);
             return;
         }
-        EvFlag_Clear(*(u16 *)&m[4]);
+        EvFlag_Clear(m->u.event.flag);
         break;
     case 1:
-        if (m[6] != 0) {
-            FlagWord_Set(m[4], m[5], m[7]);
-            if (m[7] == 2) {
-                Switch_ShowState(m[4], m[5]);
+        if (m->u.word.on != 0) {
+            FlagWord_Set(m->u.word.row, m->u.word.bit, m->u.word.col);
+            if (m->u.word.col == 2) {
+                Switch_ShowState(m->u.word.row, m->u.word.bit);
             }
         } else {
-            FlagWord_Clear(m[4], m[5], m[7]);
+            FlagWord_Clear(m->u.word.row, m->u.word.bit, m->u.word.col);
         }
         break;
-    case 2:
-        b = m + 4;
+    case 2: {
+        ClaimTakeF1 *b = &m->u.take;
+
         if (is_session_up() == 0) {
             break;
         }
-        if (b[1] != 0) {
-            if (gClaimHolders[b[0]] == 0xFF || gClaimHolders[b[0]] == m[2]) {
-                gClaimHolders[b[0]] = m[2];
-                D_0048AE50[b[0]] = *(s16 *)&b[2];
-                route_claim_slot_owner_timer_update(b[0], m[2], 0, *(s16 *)&b[2]);
+        if (b->take != 0) {
+            if (D_0048AC10.claimHolder[b->claim] == 0xFF || D_0048AC10.claimHolder[b->claim] == m->from) {
+                D_0048AC10.claimHolder[b->claim] = m->from;
+                D_0048AC10.claimStamp[b->claim] = b->value;
+                route_claim_slot_owner_timer_update(b->claim, m->from, 0, b->value);
             } else {
-                route_claim_slot_owner_timer_update(b[0], m[2], 1, *(s16 *)&b[2]);
+                route_claim_slot_owner_timer_update(b->claim, m->from, 1, b->value);
             }
-        } else if (gClaimHolders[b[0]] == m[2] && D_0048AE50[b[0]] == *(s16 *)&b[2]) {
-            gClaimHolders[b[0]] = 0xFF;
-            D_0048AE50[b[0]] = -1;
-            route_claim_slot_owner_timer_update(b[0], 0xFF, 0, -1);
+        } else if (D_0048AC10.claimHolder[b->claim] == m->from && D_0048AC10.claimStamp[b->claim] == b->value) {
+            D_0048AC10.claimHolder[b->claim] = 0xFF;
+            D_0048AC10.claimStamp[b->claim] = -1;
+            route_claim_slot_owner_timer_update(b->claim, 0xFF, 0, -1);
         }
         break;
-    case 3:
-        b = m + 4;
-        if (m[6] != 0) {
-            if (gGame.playerNo == b[1] && gClaimCounts[b[0]] == *(s16 *)&b[4]) {
-                gClaimTimes[b[0]] = 0;
+    }
+    case 3: {
+        ClaimAnswerF1 *b = &m->u.answer;
+
+        if (b->granted != 0) {
+            if (gGame.playerNo == b->holder && D_0048AC10.claimCount[b->claim] == b->value) {
+                D_0048AC10.claimTime[b->claim] = 0;
             }
         } else if (is_session_up() == 0) {
-            if (gGame.playerNo == b[1] && gClaimCounts[b[0]] != *(s16 *)&b[4]) {
-                request_or_release_timed_claim_slot_using_local_session_owner(b[0], 0, 0);
+            if (gGame.playerNo == b->holder && D_0048AC10.claimCount[b->claim] != b->value) {
+                request_or_release_timed_claim_slot_using_local_session_owner(b->claim, 0, 0);
                 break;
             }
-            gClaimHolders[b[0]] = b[1];
-            D_0048AE50[b[0]] = *(s16 *)&b[4];
+            D_0048AC10.claimHolder[b->claim] = b->holder;
+            D_0048AC10.claimStamp[b->claim] = b->value;
         }
         break;
+    }
     case 4:
-        for (i = 0; i < m[4]; i++) {
-            RoomCounter_Decrease(m[8 + i * 4], m[9 + i * 4], *(s16 *)&m[0xA + i * 4]);
+        for (i = 0; i < m->u.doors.count; i++) {
+            RoomCounter_Decrease(m->u.doors.hits[i].room, m->u.doors.hits[i].slot, m->u.doors.hits[i].amount);
         }
         break;
     case 5:
         if (is_session_up() != 0) {
-            invalidate_registry_owner(m[2]);
+            invalidate_registry_owner(m->from);
         }
         break;
     case 6:
-        gNetMsg[m[4]][0x5E] = m[5];
+        gNetMsg[m->u.released.set][0x5E] = m->u.released.value;
         break;
     case 7:
-        Door_SetLockedAndBindPose(m[4], m[5], m[6]);
+        Door_SetLockedAndBindPose(m->u.lock.room, m->u.lock.bit, m->u.lock.on);
         break;
     case 9:
-        dispatch_routed_resource_operation(*(u16 *)&m[4], m[6], m[7], m + 8);
+        dispatch_routed_resource_operation(m->u.item.slot, m->u.item.who, m->u.item.op, m->u.item.pos);
         break;
     case 10:
-        D_0048BE24[m[2]][m[5]] = m[4];
-        D_0048BE28[m[2]][m[5]] = m[6];
-        D_0048BE2C[m[2]][m[5]] = *(u16 *)&m[8];
+        D_0048AC10.timers[m->from].on[m->u.tbl.idx] = m->u.tbl.a;
+        D_0048AC10.timers[m->from].arg[m->u.tbl.idx] = m->u.tbl.b;
+        D_0048AC10.timers[m->from].count[m->u.tbl.idx] = m->u.tbl.c;
         break;
     }
 }

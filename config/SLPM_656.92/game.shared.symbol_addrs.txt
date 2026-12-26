@@ -3271,6 +3271,7 @@ D_006DC448 = 0x0071DF88;
 D_006DC450 = 0x0071DF90;
 D_006DC4B0 = 0x0071E020;
 D_006DC4D0 = 0x0071E060;
+D_006DD9B0 = 0x0071EB90;
 D_006DDA80 = 0x0071EC70;
 // src: BEHAVIOUR gamedecl.h comment: per effect, its mask; passed as the mask argument when effects are created
 gEffectMasks = 0x0071F540;

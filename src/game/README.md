@@ -13,15 +13,15 @@ Built into GAME.BIN, SINGLE.BIN, SUBMAIN.BIN. A file whose name ends in `_f1` or
 | [camera/](camera) | The camera: the room's fixed cameras, rails and paths, which one is in use, and the cut-scene camera | 16 |
 | [combat/](combat) | Hit shapes and damage | 38 |
 | [effects/](effects) | Smoke, sparks, blood and other effects | 144 |
-| [enemies/](enemies) | One folder or file per enemy, and what they share | 2,773 |
+| [enemies/](enemies) | One folder or file per enemy, and what they share | 2,774 |
 | [game_flow/](game_flow) | Starting a game, changing rooms, event flags, record points, the results | 240 |
 | [items/](items) | Items in the room and in the inventory | 268 |
 | [not_sorted_yet/](not_sorted_yet) | Code whose place nobody has worked out yet | 1,028 |
 | [other_characters/](other_characters) | Characters the computer plays | 243 |
 | [partner_ai/](partner_ai) | The partners the computer plays offline: choosing a goal, walking, fighting, using items, talking | 288 |
-| [player/](player) | The players' characters: moving, getting hurt, struggling free, pushing things | 1,701 |
+| [player/](player) | The players' characters: moving, getting hurt, struggling free, pushing things | 1,716 |
 | [rooms/](rooms) | Rooms: collision, objects, lighting, door slot motion, enemy sets walking between rooms, room sound tasks | 441 |
-| [scripts/](scripts) | The scripts that run a room's events | 561 |
+| [scripts/](scripts) | The scripts that run a room's events | 563 |
 | [sound/](sound) | Sound effects | 46 |
 | [talk/](talk) | Spoken lines and when they are said | 200 |
 | [weapons/](weapons) | Weapons and ammunition: a character aiming, firing, firing again and putting the weapon away | 33 |

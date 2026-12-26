@@ -2368,7 +2368,7 @@ address,size,name,source
 0x64e860,232,Char_CheckStickFlick,src/game/player/movement/action_checks.c
 0x64e950,8,Char_CheckNothingAfterCondition,src/game/player/movement/action_checks.c
 0x64e960,1444,Char_CheckObstacle,src/game/player/movement/action_checks.c
-0x64ef10,512,,
+0x64ef10,504,Char_DoZoneAction,src/game/player/movement/action_checks.c
 0x64f110,448,,
 0x64f2d0,792,Char_CheckActionButton,src/game/player/movement/action_checks.c
 0x64f5f0,140,check_action_button_for_local_player,src/game/player/movement/action_checks.c
@@ -2530,7 +2530,7 @@ address,size,name,source
 0x65dc90,28,set_actor_primary_one_secondary13_and_clear_nested_phases,src/game/enemies/scissortail/scissortail_2.c
 0x65dcb0,1776,request_actor_65dcb0_primary_motion_sound_crossing_schedules_candidate,src/game/enemies/scissortail/scissortail_2.c
 0x65e3a0,244,Char_RotatedDisplacement,src/game/not_sorted_yet/character_common_work.c
-0x65e4a0,288,,
+0x65e4a0,276,Char_UpdateMatrix,src/game/not_sorted_yet/character_common_work.c
 0x65e5c0,176,Actor_QueueTagged,src/game/not_sorted_yet/character_common_work.c
 0x65e670,160,Char_StepCollSphere,src/game/not_sorted_yet/character_common_work.c
 0x65e710,64,Player_PutAwayHandItem,src/game/not_sorted_yet/character_common_work.c
@@ -2542,7 +2542,7 @@ address,size,name,source
 0x65f0c0,848,,
 0x65f410,140,Char_IsInFrontOf,src/game/not_sorted_yet/character_common_work.c
 0x65f4a0,212,Char_ProbeAhead,src/game/player/player.c
-0x65f580,1328,,
+0x65f580,1320,Char_GetTurnSpeed,src/game/player/player.c
 0x65fab0,228,refresh_actor_b9b_class_from_flags_and_percentage_candidate,src/game/player/player_16.c
 0x65fba0,232,Char_PickEndAction,src/game/player/player.c
 0x65fc90,20,set_actor_flag400_and_reset_motion_candidate,src/game/player/player_2.c
@@ -2590,7 +2590,7 @@ address,size,name,source
 0x6656e0,80,start_actor_ce8_highbyte_increase,src/game/player/player_3.c
 0x665730,72,Char_StartColorFade,src/game/player/player.c
 0x665780,36,get_actor_primary_or_fallback_related_identity_byte,src/game/player/player_2.c
-0x6657b0,1264,,
+0x6657b0,1252,Char_TiltToGround,src/game/player/player.c
 0x665ca0,284,request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate,src/game/player/player_31_f1.c
 0x665dc0,76,Char_GetDistance,src/game/player/player.c
 0x665e10,80,Char_GetFloorDistance,src/game/player/player.c
@@ -2685,9 +2685,9 @@ address,size,name,source
 0x66ccc0,368,actor_action_one_state10_motion205e,src/game/player/player_5.c
 0x66ce30,432,Char_StepTurnRound,src/game/player/player.c
 0x66cfe0,2160,,
-0x66d850,1280,,
+0x66d850,1276,Char_SlideToDoorSpot,src/game/player/player.c
 0x66dd50,2332,Char_StepToDoorSpot,src/game/player/step_to_door_spot.c
-0x66e670,1504,,
+0x66e670,1504,Char_StepDoor,src/game/player/player.c
 0x66ec50,584,actor_action_one_state18_align,src/game/player/player_5.c
 0x66eea0,1160,actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate,src/game/player/player_5.c
 0x66f330,8,actor_action_one_state19_secondary_noop,src/game/player/player_2.c
@@ -2807,7 +2807,7 @@ address,size,name,source
 0x6812b0,128,register_unique_room_entity_kind_and_id_in_first_free_slot,src/game/player/player_4.c
 0x681330,140,unregister_first_room_entity_matching,src/game/player/player_3.c
 0x6813c0,276,derive_entity_registry_owner,src/game/player/player_4.c
-0x6814e0,528,,
+0x6814e0,516,service_room_entity_owner_changes_and_flush_queued_payloads,src/game/player/player_4.c
 0x6816f0,20,reset_room_entity_payload_and_owner_change_queue_counts,src/game/player/player_2.c
 0x681710,128,find_entity_registry_index_matching_kind,src/game/player/player_4.c
 0x681790,144,enqueue_four_byte_entity_payload_for_matching_registry_owner,src/game/player/player_4.c
@@ -4106,8 +4106,8 @@ address,size,name,source
 0x6d8630,540,setup_file_image_packet_buffers,src/menus/inventory_map_and_files/files_and_map_12_f1.c
 0x6d8850,1264,,
 0x6d8d40,228,Map_LoadFile,src/menus/inventory_map_and_files/files_and_map.c
-0x6d8e30,736,,
-0x6d9110,880,,
+0x6d8e30,732,open_map_view,src/menus/inventory_map_and_files/files_and_map.c
+0x6d9110,876,initialize_map_texture_three_palettes,src/menus/inventory_map_and_files/files_and_map.c
 0x6d9480,508,center_map_view_on_player,src/menus/inventory_map_and_files/files_and_map_6.c
 0x6d9680,280,project_player_to_map_view,src/menus/inventory_map_and_files/files_and_map_12_f1.c
 0x6d97a0,240,project_integer_world_xz,src/menus/inventory_map_and_files/files_and_map_3.c
@@ -4123,7 +4123,7 @@ address,size,name,source
 0x6da500,2704,,
 0x6daf90,24,find_npc_floor,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6dafb0,112,find_next_map_view,src/menus/inventory_map_and_files/files_and_map_2.c
-0x6db020,272,,
+0x6db020,264,find_floor_of_room,src/menus/inventory_map_and_files/files_and_map.c
 0x6db130,76,copy_up_to_sixteen_map_view_identifier,src/menus/inventory_map_and_files/files_and_map.c
 0x6db180,52,read_selected_map_view_float_scale,src/menus/inventory_map_and_files/files_and_map.c
 0x6db1c0,96,write_background_scroll_uv,src/menus/inventory_map_and_files/files_sparks_f1.c
@@ -4133,11 +4133,11 @@ address,size,name,source
 0x6db550,228,enqueue_file_icon_packet,src/menus/inventory_map_and_files/files_and_map_5.c
 0x6db640,136,append_item_icon_clut_upload_reference,src/menus/inventory_map_and_files/files_and_map_28.c
 0x6db6d0,136,append_file_clut_upload_reference,src/menus/inventory_map_and_files/files_and_map_28.c
-0x6db760,768,,
+0x6db760,768,append_item_icon_sprite,src/menus/inventory_map_and_files/files_and_map_5.c
 0x6dba60,688,build_file_icon_packet,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6dbd10,128,append_palette_uploads,src/menus/inventory_map_and_files/files_and_map.c
 0x6dbd90,68,append_map_psm4_texture_upload_reference,src/menus/inventory_map_and_files/files_and_map.c
-0x6dbde0,880,,
+0x6dbde0,880,append_map_tile_sprite_packet_from_cached_uv_and_draw_state_candidate,src/menus/inventory_map_and_files/files_and_map.c
 0x6dc150,532,append_sprite_blend_state,src/menus/inventory_map_and_files/files_sparks_f1.c
 0x6dc370,344,append_sprite_texture_setup,src/menus/inventory_map_and_files/files_sparks_f1.c
 0x6dc4d0,220,append_sprite_geometry,src/menus/inventory_map_and_files/files_sparks_f1.c
@@ -4156,7 +4156,7 @@ address,size,name,source
 0x6dd900,160,,
 0x6dd9a0,284,load_door_records,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6ddac0,192,get_or_mark_marker_group,src/menus/inventory_map_and_files/files_and_map_3.c
-0x6ddb80,368,,
+0x6ddb80,356,mark_room_seen,src/menus/inventory_map_and_files/files_and_map_3.c
 0x6ddcf0,60,test_room_seen,src/menus/inventory_map_and_files/files_and_map_13_f1.c
 0x6ddd30,56,reload_map_if_loaded,src/menus/inventory_map_and_files/files_and_map.c
 0x6ddd70,1200,,

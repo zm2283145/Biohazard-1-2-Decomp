@@ -415,11 +415,9 @@ s32 Char_CheckObstacle(DrawObjFull *o) {
 
 /* Does the action of a door or zone the character asked for (doorPending, doorAction): starts the step that
    D_006DD9B0 gives for it (while a status flag is set only some actions are allowed). With b 0 and a character
-   that is not walking, a player instead has the room's owner run it (announce_own_player_left_room).
-   Returns
-   1 when it acted. Draft: 2 words differ in both games, the delay slot of the switch's last compare.
+   that is not walking, a player instead has the room's owner run it (announce_own_player_left_room). Returns 1
+   when it acted.
    Both games. */
-#ifdef NON_MATCHING
 s32 Char_DoZoneAction(DrawObjFull *o, u8 b) {
     s32 k;
 
@@ -437,16 +435,24 @@ s32 Char_DoZoneAction(DrawObjFull *o, u8 b) {
             return 0;
         }
     }
-#ifdef VERSION_F2 /* File 2 also leaves a walking character (action 2, step 0x32) alone */
     if (b == 0) {
         switch (o->act[0]) {
         case 1:
             break;
+#ifdef VERSION_F2 /* File 2 also leaves a walking character (action 2, step 0x32) alone */
         case 2:
-            if (o->act[1] == 0x32) {
+            switch (o->act[1]) {
+            case 0x32:
                 break;
+            default:
+                goto def_act;
             }
+            break;
+#endif
         default:
+#ifdef VERSION_F2
+        def_act:
+#endif
             if (o->type != 0) {
                 break;
             }
@@ -460,22 +466,10 @@ s32 Char_DoZoneAction(DrawObjFull *o, u8 b) {
             return 1;
         }
     }
-#else
-    if (b == 0 && o->act[0] != 1 && o->type == 0) {
-        if (is_locally_controlled_actor(o) == 1) {
-            Char_SetStopStatus(o);
-        } else if (is_session_offline() == 1) {
-            execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate(o);
-            o->unkBD0 = 0;
-        }
-        announce_own_player_left_room(o->kind);
-        return 1;
-    }
-#endif
     Char_StartAction(o, 1, D_006DD9B0[o->doorAction][b]);
     switch (o->doorAction) {
     case 0: /* never taken: doorAction is not 0 here (see the check at the top) */
-        return 1;
+        break;
     case 1:
     case 2:
         if (b == 0) {
@@ -485,7 +479,6 @@ s32 Char_DoZoneAction(DrawObjFull *o, u8 b) {
     }
     return 1;
 }
-#endif
 
 /* NOT USED BY FILE 2: its own is in game/player/movement/action_checks_f2.c. */
 /* What a character does where it stands: touches the zones around it, starts a pending reaction or door (a pending
