@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-109 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+107 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -138,7 +138,6 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_006E4290` | `game` 006E4290 | 63 | [room_model_and_choice_jobs_f2.c](../../src/game/rooms/room_model_and_choice_jobs_f2.c) | Calls Effect\_SpawnWithFloorMark, Effect\_SpawnWithCounter, Job\_Clear |
-| `filter_collision_record_by_type_masks` | `game` 005F3070 | 96 | [draft](../../src/game/rooms/collision/collision.c#L191) | Whether triangle t counts: its kind (low byte) is one of the bits of want's low half, its flags (high half) meet want's, it isn't one of skip's kinds or flags nor switched off (gCollGrids.unk40[0]), ... |
 | `func_006FADD0` | `game` 006FADD0 | 148 | [room_door_and_choice_jobs_f2.c](../../src/game/rooms/room_door_and_choice_jobs_f2.c) | Calls Job\_Clear |
 | `func_0068BF70` | `game` 0068BF70 | 157 | [objects_8_f2.c](../../src/game/rooms/objects/objects_8_f2.c) | Called by Char\_StepClimbOntoRoomModel. Calls RoomObj\_GetPos |
 | `func_0058E6A0` | `game` 0058E6A0 | 190 | [climb_and_press_jobs_f2.c](../../src/game/rooms/climb_and_press_jobs_f2.c) | Calls test\_selected\_control\_lock\_byte\_or\_player\_BA0\_mask80000\_candidate, request\_or\_release\_timed\_claim\_slot\_using\_local\_session\_owner, Actor\_QueueReaction |
@@ -207,8 +206,7 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `D_0011D37C` | `main` 0011D2FC | 9 | [tlbfunc_8.c](../../libraries/sony/libkernl/tlbfunc_8.c) | Its name says: D 0011D37C |
 | `D_0010012C` | `main` 0010012C | 11 | a new file | Its name says: D 0010012C |
 | `D_00100178` | `main` 00100178 | 40 | a new file | Its name says: D 00100178 |
-| `memcpy` | `main` 00107AB8 | 44 | [libc_125660.c](../../libraries/open_source/newlib/libc_125660.c) | Its name says: memcpy |
-| `Sofdec_latch_first_published_picture_baseline_with_B_reference_policy_candidate` | `main` 0016EEF0 | 66 | [draft](../../libraries/cri/sofdec/sfmpv_scan5.c#L291) | Records the start offset of the video: the time code of the current picture less the stream's start time |
+| `memcpy` | `main` 00107AB8 | 44 | [draft](../../libraries/open_source/newlib/libc_125660.c#L40) | Its name says: memcpy |
 | `func_001840A8` | `main` 001840A8 | 157 | [draft](../../libraries/sony/not_identified/func_002B8260_f2.c#L23) | Called by func\_00184320. Calls strcmp, strlen, func\_00182B88 |
 
 Made by `tools/todo.py`.

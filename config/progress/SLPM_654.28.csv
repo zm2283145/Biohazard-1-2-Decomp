@@ -151,7 +151,7 @@ main,_malloc_r,0x107278,1832,shared,libraries/open_source/newlib/mallocr.c,False
 main,_mbtowc_r,0x1079a0,52,shared,libraries/open_source/newlib/libc_125660.c,False,False,True
 main,Libc_Memchr,0x1079d8,224,shared,libraries/open_source/newlib/newlib_2.c,False,False,True
 main,memcmp,0x107ab8,148,handwritten,,False,False,True
-main,memcpy,0x107b50,176,original,,False,False,True
+main,memcpy,0x107b50,176,draft,libraries/open_source/newlib/libc_125660.c,False,True,True
 main,memmove,0x107c00,260,shared,libraries/open_source/newlib/newlib_2.c,False,False,True
 main,memset,0x107d08,192,handwritten,,False,False,True
 main,__malloc_lock,0x107dc8,124,shared,libraries/open_source/newlib/libc_1261B0.c,False,False,True
@@ -2924,7 +2924,7 @@ main,sfmpv_SkipFrm,0x16e888,216,shared,libraries/cri/sofdec/sfmpv_scan2.c,False,
 main,sfmpv_SetSkipTtu,0x16e960,112,shared,libraries/cri/sofdec/sfmpv_scan2.c,False,False,True
 main,sfmpv_DecodeFrm,0x16e9d0,644,shared,libraries/cri/sofdec/sfmpv_scan9.c,False,False,True
 main,Sofdec_reserve_or_reuse_picture_record_and_prepare_reference_request_candidate,0x16ec58,792,shared,libraries/cri/sofdec/sfmpv_scan9.c,False,False,True
-main,Sofdec_latch_first_published_picture_baseline_with_B_reference_policy_candidate,0x16ef70,264,draft,libraries/cri/sofdec/sfmpv_scan5.c,False,True,True
+main,Sofdec_latch_first_published_picture_baseline_with_B_reference_policy_candidate,0x16ef70,264,shared,libraries/cri/sofdec/sfmpv_scan5.c,False,False,True
 main,Sofdec_publish_picture_timestamp_and_track_latest_movie_position_candidate,0x16f078,252,shared,libraries/cri/sofdec/sfmpv_scan8.c,False,False,True
 main,Sofdec_preserve_reference_userdata_and_select_B_picture_userdata_candidate,0x16f178,168,shared,libraries/cri/sofdec/sfmpv_scan8.c,False,False,True
 main,sfmpv_PeekPicUsr,0x16f220,372,shared,libraries/cri/sofdec/sfmpv.c,False,False,True
@@ -7629,7 +7629,7 @@ game,query_floor_height_and_return_class_with_local_scratch_candidate,0x5e5b80,5
 game,Coll_PutOnFloor,0x5e5bc0,96,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Coll_FindFloor,0x5e5c20,752,shared,src/game/rooms/collision/collision.c,False,False,True
 game,Coll_GetGrid1Triangles,0x5e5f10,308,shared,src/game/rooms/collision/collision.c,False,False,True
-game,filter_collision_record_by_type_masks,0x5e6050,388,draft,src/game/rooms/collision/collision.c,False,True,True
+game,filter_collision_record_by_type_masks,0x5e6050,388,shared,src/game/rooms/collision/collision.c,False,False,True
 game,convert_collision_header_to_type_bit,0x5e61e0,28,shared,src/game/rooms/collision/collision.c,False,False,True
 game,query_actor_rotated_probe_and_dynamic_two_bit_state_candidate,0x5e6200,360,shared,src/game/rooms/collision/collision.c,False,False,True
 game,get_collision_header_dynamic_two_bit_state_candidate,0x5e6370,104,version,src/game/rooms/collision/collision_3_f1.c,False,False,True

@@ -2515,7 +2515,7 @@ address,size,name,source
 0x68dfd0,96,Coll_PutOnFloor,src/game/rooms/collision/collision.c
 0x68e030,736,,
 0x68e310,308,Coll_GetGrid1Triangles,src/game/rooms/collision/collision.c
-0x68e450,384,,
+0x68e450,384,filter_collision_record_by_type_masks,src/game/rooms/collision/collision.c
 0x68e5d0,28,convert_collision_header_to_type_bit,src/game/rooms/collision/collision.c
 0x68e5f0,352,query_actor_rotated_probe_and_dynamic_two_bit_state_candidate,src/game/rooms/collision/collision.c
 0x68e750,96,func_005F3370,src/game/rooms/collision/collision_f2.c

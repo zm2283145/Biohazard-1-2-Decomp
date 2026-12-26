@@ -2036,7 +2036,7 @@ address,size,name,source
 0x643a50,96,Coll_PutOnFloor,src/game/rooms/collision/collision.c
 0x643ab0,752,Coll_FindFloor,src/game/rooms/collision/collision.c
 0x643da0,308,Coll_GetGrid1Triangles,src/game/rooms/collision/collision.c
-0x643ee0,384,,
+0x643ee0,384,filter_collision_record_by_type_masks,src/game/rooms/collision/collision.c
 0x644060,28,convert_collision_header_to_type_bit,src/game/rooms/collision/collision.c
 0x644080,352,query_actor_rotated_probe_and_dynamic_two_bit_state_candidate,src/game/rooms/collision/collision.c
 0x6441e0,96,func_005F3370,src/game/rooms/collision/collision_f2.c

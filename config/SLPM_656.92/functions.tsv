@@ -1973,7 +1973,7 @@ game	005F2BA0	13	query_floor_height_and_return_class_with_local_scratch_candidat
 game	005F2BE0	24	Coll_PutOnFloor	C	5F2C40
 game	005F2C40	188	Coll_FindFloor	C	5F2360 5F2F30
 game	005F2F30	77	Coll_GetGrid1Triangles	C	
-game	005F3070	96	filter_collision_record_by_type_masks	left	
+game	005F3070	96	filter_collision_record_by_type_masks	C	
 game	005F31F0	7	convert_collision_header_to_type_bit	C	
 game	005F3210	88	query_actor_rotated_probe_and_dynamic_two_bit_state_candidate	C	549660
 game	005F3370	24	func_005F3370	C	
@@ -8193,7 +8193,7 @@ main	0016E808	54	sfmpv_SkipFrm	C	16E8E0 13FCA8 158DF0 16D308 16D288 1735E8
 main	0016E8E0	28	sfmpv_SetSkipTtu	C	
 main	0016E950	161	sfmpv_DecodeFrm	C	16EBD8 16F318 16EEF0 17E530 13FCA8 1719D0 177130 16D308 16D288 170390 170240 16EFF8 16F0F8 1703B8 1703A0 15B2D0 173580
 main	0016EBD8	198	Sofdec_reserve_or_reuse_picture_record_and_prepare_reference_request_candidate	C	1702F0 1703F8
-main	0016EEF0	66	Sofdec_latch_first_published_picture_baseline_with_B_reference_policy_candidate	left	16E428 16E5A0 176680
+main	0016EEF0	66	Sofdec_latch_first_published_picture_baseline_with_B_reference_policy_candidate	C	16E428 16E5A0 176680
 main	0016EFF8	63	Sofdec_publish_picture_timestamp_and_track_latest_movie_position_candidate	C	1711F0 171B18 15B740
 main	0016F0F8	42	Sofdec_preserve_reference_userdata_and_select_B_picture_userdata_candidate	C	16F318 16F1A0 107AB8
 main	0016F1A0	93	sfmpv_PeekPicUsr	C	158410 158278

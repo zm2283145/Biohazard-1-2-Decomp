@@ -282,7 +282,6 @@ void Sofdec_repack_seven_video_timecode_metadata_words_candidate(int *src, int *
     dst[6] = src[5];
 }
 
-#ifdef NON_MATCHING   /* 3 words off: the loads of time and unit and the store of valid come in another order */
 int sfmpv_IsDefect(SfdPly *player, int kind);
 int sfmpv_IsPtypeSkip(SfdPly *player, unsigned int kind);
 
@@ -296,6 +295,8 @@ void Sofdec_latch_first_published_picture_baseline_with_B_reference_policy_candi
         SfdTimeCode tc = player->tim.cur.tc;
         int time;
         int unit;
+        int t;
+        int u;
 
         if (sfmpv_IsDefect(player, 3) == 0) {
             if (sfmpv_IsPtypeSkip(player, 3) == 0) {
@@ -304,9 +305,11 @@ void Sofdec_latch_first_published_picture_baseline_with_B_reference_policy_candi
         }
         SFTIM_Tc2Time(&tc, &time, &unit);
         rec->tc = tc;
-        rec->time = time - start->time;
-        rec->valid = 1;
-        rec->unit = unit;
+        /* match: volatile reads and stores keep unit loaded ahead of time and valid stored ahead of the difference */
+        u = *(volatile int *)&unit;
+        t = *(volatile int *)&time - *(volatile int *)&start->time;
+        *(volatile int *)&rec->valid = 1;
+        *(volatile int *)&rec->time = t;
+        rec->unit = u;
     }
 }
-#endif

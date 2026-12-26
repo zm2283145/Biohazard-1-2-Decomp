@@ -187,21 +187,28 @@ s32 Coll_IsPointInTriangle(CollTri *t, const f32 *p) {
    flags (high half) meet want's, it isn't one of skip's kinds or flags nor switched off
    (gCollGrids.unk40[0]), and a kind-1 (door) triangle's switch is shut (with open: or opening).
    Both games. */
-#ifdef NON_MATCHING   /* not matching: 4 words in Loop 2 ($v1 and $a0 swapped between info & 0xFF and 1) */
 s32 filter_collision_record_by_type_masks(CollTri *t, u32 want, u32 skip, s32 open) {
-    s32 ok = 0;
+    s32 ok;
     s32 i;
     u32 k;
     u32 mask;
     s32 j;
-    u32 info;
-    u32 hi;
 
 #ifdef VERSION_F2
     if ((u16)want != 0xFFFF) {
+        ok = 0;
+        for (i = 0; i < 16; i++) {
+            if (((u16)want & (1 << i)) && *(u8 *)&t->info == i) {
+                ok = 1;
+            }
+        }
+        if (ok == 0) {
+            return 0;
+        }
+    }
 #else
+    ok = 0;
     if ((u8)want != 0xFFFF) {
-#endif
         for (i = 0; i < 16; i++) {
             if (((u16)want & (1 << i)) && *(u8 *)&t->info == i) {
                 ok = 1;
@@ -211,38 +218,36 @@ s32 filter_collision_record_by_type_masks(CollTri *t, u32 want, u32 skip, s32 op
     if (ok == 0) {
         return 0;
     }
-    info = t->info;
-    hi = info & 0xFFFF0000;
-    if (!(hi & want)) {
+#endif
+    if (!((t->info & 0xFFFF0000) & want)) {
         return 0;
     }
     if ((u8)skip != 0xFFFF) {
         for (j = 0, mask = skip & 0xFFFF; j < 16; j++) {
-            if ((mask & (1 << j)) && (info & 0xFF) == j) {
+            if ((mask & (1 << j)) && (t->info & 0xFF) == j) {
                 return 0;
             }
         }
     }
-    if (hi & skip) {
+    if ((t->info & 0xFFFF0000) & skip) {
         return 0;
     }
-    if (hi & gCollGrids.unk40[0]) {
+    if ((t->info & 0xFFFF0000) & gCollGrids.unk40[0]) {
         return 0;
     }
-    if ((info & 0xFF) == 1) {
-        k = ((hi >> 16) & 0xF00) >> 8;
+    if ((t->info & 0xFF) == 1) {
+        k = (((t->info & 0xFFFF0000) >> 16) & 0xF00) >> 8;
         if (open != 0 && D_004747C0[k][0x14] != 2) {
             return 1;
         }
         if (D_004747C0[k][1] == 2) {
-            if (!((hi >> 16) & 0x40)) {
+            if (!(((t->info & 0xFFFF0000) >> 16) & 0x40)) {
                 return 0;
             }
         }
     }
     return 1;
 }
-#endif
 
 /* A triangle's flags with its kind as a bit (kinds 0-15).
    Both games. */
