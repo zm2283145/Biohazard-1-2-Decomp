@@ -88,8 +88,13 @@ void draw_message_browser_resource(void) {
 void MailList_DrawTexts(NetWidget *o) {
     char buf[128];
     char wide[32];
+#ifdef VERSION_F1_US    /* match: US File 1 keeps these two in each other's registers */
+    s32 k;
+    NetLobbySel *sel = gLobbySelection;
+#else
     NetLobbySel *sel = gLobbySelection;
     s32 k;
+#endif
     NetMailView *w = (NetMailView *)gNetFront;
     NetMailView *m;
     s16 *y;
@@ -104,7 +109,7 @@ void MailList_DrawTexts(NetWidget *o) {
         ui_draw_set_size(0x12);
         ui_draw_set_color(0);
         if (w->count == 0) {
-            draw_lobby_text(0xDD, 0xE0, 0, D_005DE224[0][0]);
+            draw_lobby_text(F1_US(0xDD, 0x113), 0xE0, 0, D_005DE224[0][0]);
         } else {
             for (k = 0; k < w->count; k++) {
                 if (sel->unk6 == k) {
@@ -213,6 +218,9 @@ void MailView_Draw(void) {
     draw_lobby_text(D_005E9C00[0][0], D_005E9C00[0][1], 0, D_005DE234[0][0]);
     ui_draw_set_size(0x12);
     ui_draw_set_color(0x10);
+#ifdef VERSION_F1_US    /* US File 1 shows only who the mail is to, with no id line and no second label */
+    draw_lobby_text(D_005E9C00[1][0], D_005E9C00[1][1] + 2, 0, (char *)gNetFront + NFU(0xF12));
+#else
     Text_WidenToDoubleByte(D_0062F13A, buf);
     draw_lobby_text(D_005E9C00[0][0] + 0x34, D_005E9C00[0][1] + 2, 0, buf);
     ui_draw_set_color(0);
@@ -222,28 +230,29 @@ void MailView_Draw(void) {
     ui_draw_set_size(0x12);
     strlen(D_0062F142);
     draw_lobby_text(D_005E9C00[1][0] + 0x34, D_005E9C00[1][1] + 2, 0, D_0062F142);
+#endif
     ui_draw_set_color(0);
     ui_draw_set_size(0x10);
     draw_lobby_text(D_005E9C00[3][0], D_005E9C00[3][1], 0, D_005DE240[0][0]);
     if (D_0062EB0C[0] == 0) {
         ui_draw_set_color(0);
         ui_draw_set_size(0x14);
-        n = strlen((char *)w + 0xF26);
+        n = strlen((char *)w + NFU(0xF26));
         for (i = 0; i < 4; i++) {
             memset(buf, 0, 0x80);
             if (n <= 0) {
                 break;
             }
             if (n < 0x30) {
-                strncpy(buf, (char *)w + i * 0x30 + 0xF26, n);
+                strncpy(buf, (char *)w + i * 0x30 + NFU(0xF26), n);
             } else {
-                strncpy(buf, (char *)w + i * 0x30 + 0xF26, 0x30);
+                strncpy(buf, (char *)w + i * 0x30 + NFU(0xF26), 0x30);
             }
             n -= 0x30;
             draw_lobby_text(D_005E9C00[2][0], D_005E9C00[2][1] + 22.0f * i, 0, buf);
         }
     } else {
-        draw_tagged_text_default_font(70.0f, 136.0f, 0.0f, w + 0xFB0);
+        draw_tagged_text_default_font(70.0f, 136.0f, 0.0f, w + F1_US(0xFB0, 0x1008));
     }
 }
 
@@ -264,11 +273,18 @@ void FriendList_DrawSaved(void) {
     ui_draw_set_size(0x12);
     ui_draw_set_color(0);
     if (list[5] == 0) {
-        draw_lobby_text(0xF8, 0xC8, 0, D_005DE1FC[0][0]);
+        draw_lobby_text(F1_US(0xF8, 0xEF), 0xC8, 0, D_005DE1FC[0][0]);
         return;
     }
     for (i = 0; i < 7; i++) {
         if (list[5] >= 7 || i < list[5]) {
+#ifdef VERSION_F1_US    /* US File 1 lists the second text only, with no id column */
+            ui_draw_set_color(0x11);
+            memset(buf, 0, 0x40);
+            strncpy(buf, ((NetFriendRow *)tmp_friend_data)[i + list[7]].comment, 0x10);
+            y = &D_005E9C10[i];
+            draw_lobby_text(0x98, *y, 0, buf);
+#else
             ui_draw_set_color(0x10);
             memset(buf, 0, 0x40);
             strncpy(buf, ((NetFriendRow *)tmp_friend_data)[i + list[7]].name, NET_ID_LEN);
@@ -278,15 +294,16 @@ void FriendList_DrawSaved(void) {
             memset(buf, 0, 0x40);
             strncpy(buf, ((NetFriendRow *)tmp_friend_data)[i + list[7]].comment, 0x10);
             draw_lobby_text(0xD8, *y, 0, buf);
+#endif
             if (D_0062EB06[0] == i) {
                 ui_draw_set_color(0xF);
             } else {
                 ui_draw_set_color(0);
             }
             sprintf(buf, D_005FA7E0, i + 1 + list[7]);
-            draw_lobby_text(0x40, *y, 0, buf);
+            draw_lobby_text(F1_US(0x40, 0x49), *y, 0, buf);
             sprintf(buf, D_005FA7E8, ((NetFriendRow *)tmp_friend_data)[i + list[7]].unk18, (s8 *)D_005DE200[0][0]);
-            draw_lobby_text(0x1F2, *y, 0, buf);
+            draw_lobby_text(F1_US(0x1F2, 0x1B8), *y, 0, buf);
         }
     }
 }
