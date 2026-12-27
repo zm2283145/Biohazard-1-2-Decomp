@@ -264,6 +264,7 @@ own_fn:
             lib.jumps = {}
             lib.pieces = {0x700000: "func_00700000", 0x700100: "func_00700100"}
             lib.dropped_syms = set()
+            lib.others = set()
             orig = bytearray(0x60000)
             struct.pack_into("<III", orig, 0x50000, 0x751008, 0x751000, 0x700100)
             loads = [("data", 0x750000, 0x50000, [(None, ".data", 0)], 0x10000)]
@@ -363,6 +364,7 @@ gB:
             "/* 2610C 00565E0C 8099628C */  lw $v0, %lo(jtbl_00709980)($v1)\n"
         )
         with (patch.object(build.mwo_sections, "undefined_symbols", return_value={"D_006D5C40"}),
+              patch.object(build.mwo_sections, "sections", return_value=[(".rodata.MotEvent_Effect", 32)]),
               patch.object(build.mwo_sections, "non_rodata_symbols", return_value=set()),
               patch.object(build.mwo_sections, "defined_objects", return_value=[]),
               patch.object(build.mwo_sections, "text_symbol_offsets", return_value={("D_006D5C40", 4)}),
@@ -379,6 +381,7 @@ gB:
             "/* 2820C 0056B20C C015628C */  lw $v0, %lo(jtbl_007515C0)($v1)\n"
         )
         with (patch.object(build.mwo_sections, "undefined_symbols", return_value={"D_006D5C40"}),
+              patch.object(build.mwo_sections, "sections", return_value=[(".rodata.MotEvent_Effect", 32)]),
               patch.object(build.mwo_sections, "non_rodata_symbols", return_value=set()),
               patch.object(build.mwo_sections, "defined_objects", return_value=[]),
               patch.object(build.mwo_sections, "text_symbol_offsets", return_value={("D_006D5C40", 0x10)}),
@@ -387,6 +390,48 @@ gB:
             addr = build.rodata_address("MotEvent_Effect", self.obj, asm, 0x56B150,
                                         ".rodata.MotEvent_Effect", {"D_006D5C40": 0x717DA0}, "f2")
             self.assertEqual(addr, 0x7515C0)
+
+    def test_rodata_address_skips_a_const_table_in_its_own_section(self):
+        asm = (
+            "/* 26100 00565E00 7000023C */  lui $v0, %hi(D_00708000)\n"
+            "/* 26104 00565E04 0080448C */  lw $a0, %lo(D_00708000)($v0)\n"
+            "/* 26108 00565E08 7100033C */  lui $v1, %hi(D_00709980)\n"
+            "/* 2610C 00565E0C 8099628C */  lw $v0, %lo(D_00709980)($v1)\n"
+        )
+        sections = [(".rodata.D_00708000", 16), (".rodata.own_fn", 32)]
+        with (patch.object(build.mwo_sections, "undefined_symbols", return_value=set()),
+              patch.object(build.mwo_sections, "sections", return_value=sections),
+              patch.object(build.mwo_sections, "non_rodata_symbols", return_value=set()),
+              patch.object(build.mwo_sections, "defined_objects", return_value=[]),
+              patch.object(build.mwo_sections, "text_symbol_offsets", return_value=set())):
+            addr = build.rodata_address("own_fn", self.obj, asm, 0x565DA0, ".rodata.own_fn",
+                                        {"D_00708000": 0x708000}, "f1")
+            self.assertEqual(addr, 0x709980)
+
+    def test_undefine_sends_a_table_and_its_references_elsewhere(self):
+        asm = """
+.section .data.gTable, "aw"
+.global gTable
+.type gTable, @object
+gTable:
+    .word 1
+    .word 2
+.section .text.own_fn, "ax"
+.global own_fn
+.type own_fn, @function
+own_fn:
+    lui $2, %hi(gTable)
+    lw $2, %lo(gTable)($2)
+    jr $31
+    nop
+"""
+        with TemporaryDirectory() as tmp:
+            src, obj = Path(tmp) / "a.s", Path(tmp) / "a.o"
+            src.write_text(asm)
+            build.run_as(src, obj)
+            mwo_sections.undefine(obj, "gTable")
+            self.assertIn("gTable", mwo_sections.undefined_symbols(obj))
+            self.assertEqual(mwo_sections.relocation_symbols(obj, ".text.own_fn"), {"gTable"})
 
 if __name__ == "__main__":
     unittest.main()

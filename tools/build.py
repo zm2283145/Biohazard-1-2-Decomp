@@ -924,7 +924,8 @@ def game_tables(tables):
     result = sorted(expanded, key=lambda t: t[2])
     for prev, cur in zip(result, result[1:]):
         if cur[2] < prev[2] + prev[3]:
-            sys.exit(f"{cur[0]}: invalid or overlapping game table {cur[1]} at {cur[2]:#x} (after {prev[1]} of {prev[0].name}, {prev[2]:#x}+{prev[3]:#x})")
+            sys.exit(f"{cur[0]}: invalid or overlapping game table {cur[1]} at {cur[2]:#x} "
+                     f"(after {prev[1]} of {prev[0].name}, {prev[2]:#x}+{prev[3]:#x})")
     return result
 
 
