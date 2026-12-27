@@ -2514,50 +2514,54 @@ void UsLobby_OnChat(int unused, UsChatMessage *message) {
 /* The library's notice that a player has gone, by the player's code. Outside the annex it is passed on as event
    0x20 and the room's counts go down (events 0x19 and, in a game, 0x21). In the annex the member with that code is
    taken off the list (event 0x25) and the annex's members are picked again (event 0x23). */
+/* The member a notice is about, addressed by itself here; it is gUsCnet.newMember. */
+extern UsCnetMember gUsNewMember;               /* 0x646A8E */
+
 void UsLobby_OnPlayerLeft(int unused, s32 *who) {
     u32 code;
     int i;
-    int idx;
     int n;
-    UsCnet *m;       /* the work area moved on by i members */
+    int m;
+    UsCnetMember *p;
 
-    memset(&gUsCnet.newMember, 0, 0x114);
+    memset(&gUsNewMember, 0, 0x114);
     code = *who;
-    gUsCnet.newMember.id[0] = ((code >> 28) & 0xF) + '0';
-    gUsCnet.newMember.id[1] = ((code >> 24) & 0xF) + '0';
-    gUsCnet.newMember.id[2] = ((code >> 20) & 0xF) + '0';
-    gUsCnet.newMember.id[3] = ((code >> 16) & 0xF) + '0';
-    gUsCnet.newMember.id[4] = ((code >> 12) & 0xF) + '0';
-    gUsCnet.newMember.id[5] = ((code >> 8) & 0xF) + '0';
-    gUsCnet.newMember.id[6] = ((code >> 4) & 0xF) + '0';
-    gUsCnet.newMember.id[7] = (code & 0xF) + '0';
+    gUsNewMember.id[0] = ((code >> 28) & 0xF) + '0';
+    gUsNewMember.id[1] = ((code >> 24) & 0xF) + '0';
+    gUsNewMember.id[2] = ((code >> 20) & 0xF) + '0';
+    gUsNewMember.id[3] = ((code >> 16) & 0xF) + '0';
+    gUsNewMember.id[4] = ((code >> 12) & 0xF) + '0';
+    gUsNewMember.id[5] = ((code >> 8) & 0xF) + '0';
+    gUsNewMember.id[6] = ((code >> 4) & 0xF) + '0';
+    gUsNewMember.id[7] = (code & 0xF) + '0';
     if (gUsPlaceFlag == 0) {
         CnetSys_w.rres = 0;
         CnetSys_w.rcat = 0x10;
         _cnet_Return_CallBack(0x20);
-        idx = US(u8, 0x3BDC) - 1;
-        CnetSys_w.room[idx].ja--;
-        if ((s16)CnetSys_w.room[idx].ja < 0) {
-            CnetSys_w.room[idx].ja = 0;
+        i = US(u8, 0x3BDC) - 1;
+        CnetSys_w.room[i].ja--;
+        if ((s16)CnetSys_w.room[i].ja < 0) {
+            CnetSys_w.room[i].ja = 0;
         }
-        CnetSys_w.last_id = idx + 1;
-        US(u16, 0x56EE) = CnetSys_w.room[idx].ja;
+        CnetSys_w.last_id = i + 1;
+        US(u16, 0x56EE) = CnetSys_w.room[i].ja;
         _cnet_Return_CallBack(0x19);
         if (gUsInGame != 0) {
-            n = CnetSys_w.room[idx].ma - 1;
+            n = CnetSys_w.room[i].ma - 1;
             if (n <= 0) {
                 n = 1;
             }
-            CnetSys_w.room[idx].ma = n;
+            CnetSys_w.room[i].ma = n;
             _cnet_Return_CallBack(0x21);
         }
     } else {
         for (i = 0; i < 4; i++) {
-            m = (UsCnet *)((u8 *)&gUsCnet + i * 0x118);
-            UsFront_59A7A0((int)m->members[0].id, (s32 *)&code);
+            m = (int)&gUsCnet + i * 0x118;
+            p = (UsCnetMember *)(m + 0x31F2);
+            UsFront_59A7A0((int)p, (s32 *)&code);
             if (code == *who) {
-                strncpy(gUsCnet.newMember.id, m->members[0].id, 0x10);
-                memset(&m->members[0], 0, 0x118);
+                strncpy(gUsNewMember.id, p->id, 0x10);
+                memset(p, 0, 0x118);
                 CnetSys_w.rres = 0;
                 CnetSys_w.rcat = 0x10;
                 _cnet_Return_CallBack(0x25);
@@ -2746,6 +2750,168 @@ void UsLobby_OnLoginReady(UsResult *result) {
         res.val = 0;
         CnetSys_w.burst[0].cb(&res, &res);
         UsLobby_EndJob0();
+    }
+}
+
+extern char gUsErrorMessage[];                  /* 0x67387C the message an error event shows, up to 0x300 bytes */
+extern u8 gUsWrongVersion;                      /* 0x8A6500 */
+extern s32 gUsWrongVersionCode;                 /* 0x8A6508 */
+extern char *gUsLoginErrorTexts[];              /* 0x60C668 */
+extern char *gUsConnectErrorTexts[];            /* 0x60C678 */
+extern char gUsLoginErrorCode[];                /* 0x621E90 "                       ERR:%03d<END>" */
+extern char gUsCableMessage[];                  /* 0x621EC0 */
+extern char gUsConnectErrorCode[];              /* 0x621F10 */
+extern s8 gUsSkipWorldLeave;                    /* 0x8AA2B3 */
+extern char *gUsServerMessage;                  /* 0x35E2F0, in the main program */
+int func_001C7270(void);
+int sprintf(char *, const char *, ...);
+char *strcat(char *, const char *);
+
+/* What the library's login and connection callbacks get: 0xC bytes. */
+typedef struct UsLoginResult {
+    s8 status;
+    s32 unk4;
+    s32 code;
+} UsLoginResult;
+
+/* The library's answer to the login. Done: keeps the player's number and reports the login as done to burst slot
+   0's callback. Failed: builds the error message, by the server's code, and raises event 2. */
+void UsLobby_OnLogin(UsResult *result, s32 *info) {
+    char text[0x40];
+    CNET_RES res;
+    u32 code;
+    u8 kind;
+    u16 number;
+
+    if (result->status == 0) {
+        US(s32, 0x35508) = info[1];
+        strcpy(&US(char, 0x1A4C), gUsZeroText);
+        strncpy(&US(char, 0x1A5C), gUsServerName, 0x10);
+        res.id = 2;
+        res.val = 0;
+        CnetSys_w.burst[0].cb(&res, &res);
+        UsLobby_EndJob0();
+    } else if (result->status == 0x27) {
+        gUsWrongVersion = 0;
+        memset(gUsErrorMessage, 0, 0x300);
+        code = info[1];
+        if (code == gUsWrongVersionCode) {
+            kind = 2;
+            number = 0x331;
+        } else if (code == 0x13) {
+            kind = 0;
+            number = 0x32C;
+            gUsWrongVersion = 1;
+        } else {
+            kind = 1;
+            if (code < 0x19) {
+                number = code + 0x334;
+            } else {
+                number = 0x332;
+            }
+        }
+        sprintf(text, gUsLoginErrorCode, number);
+        strcpy(gUsErrorMessage, gUsLoginErrorTexts[kind]);
+        strcat(gUsErrorMessage, text);
+        _cnetEvent_JumpCallBack(2, 0);
+    }
+}
+
+void UsLobby_OnLoginReady(UsResult *result);
+void UsLobby_LeaveWorldThenLogin(void);
+
+/* The library's answer to the connection. Done: with the cable out, raises event 2 with the message for that;
+   otherwise leaves the game and the world, or goes straight on, and finishes the login. Failed: builds the error
+   message, by the library's code, and raises event 2. */
+void UsLobby_OnConnect(UsLoginResult *result) {
+    char text[0x40];
+    UsLoginResult r;
+    u8 kind;
+    u16 number;
+
+    r = *result;
+    if (r.status == 0) {
+        if (func_001C7270() != 0) {
+            strcpy(gUsErrorMessage, gUsCableMessage);
+            _cnetEvent_JumpCallBack(2, 0);
+        } else if (gUsSkipWorldLeave == 0) {
+            Snap_LeaveGame(US(s32, 0x35500), UsLobby_LeaveWorldThenLogin);
+        } else {
+            UsLobby_SetHandlers();
+            Snap_1E3B68(US(s32, 0x35500), 0xF7E00001, UsLobby_OnLoginReady);
+        }
+    } else {
+        memset(gUsErrorMessage, 0, 0x300);
+        switch (r.code) {
+        case 1:
+            kind = 0;
+            number = 0;
+            break;
+        case 2:
+            kind = 0;
+            number = 2;
+            break;
+        case 3:
+            kind = 0;
+            number = 3;
+            break;
+        case 7:
+            kind = 0;
+            number = 7;
+            break;
+        case 4:
+            kind = 1;
+            number = 4;
+            break;
+        case 5:
+            kind = 1;
+            number = 5;
+            break;
+        case 6:
+            kind = 1;
+            number = 6;
+            break;
+        case 8:
+            kind = 1;
+            number = 8;
+            break;
+        case -1:
+            kind = 1;
+            number = 1;
+            break;
+        case -0x3F:
+            kind = 1;
+            number = 0x3F;
+            break;
+        case -0x3E:
+            kind = 1;
+            number = 0x3E;
+            break;
+        case -0x3D:
+            kind = 1;
+            number = 0x3D;
+            break;
+        case -0x3C:
+            kind = 1;
+            number = 0x3C;
+            break;
+        case -0x3B:
+            kind = 1;
+            number = 0x3B;
+            break;
+        case -0x3A:
+            strncpy(gUsErrorMessage, gUsServerMessage, 0x300);
+            _cnetEvent_JumpCallBack(2, 0);
+            return;
+        default:
+            kind = 1;
+            number = 1;
+            break;
+        }
+        sprintf(text, gUsConnectErrorCode, number);
+        strcpy(gUsErrorMessage, gUsConnectErrorTexts[kind]);
+        strcat(gUsErrorMessage, text);
+        _cnetEvent_JumpCallBack(2, 0);
     }
 }
 
