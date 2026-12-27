@@ -3,7 +3,6 @@ main,0x1EF400,Ave_SifCallRpcUs,
 main,0x1010A8,sceCdInit,
 main,0x101C38,sceCdMmode,
 main,0x101D08,sceCdReadClock,
-main,0x102648,abort,
 main,0x102678,atoi,
 main,0x102790,bzero,
 main,0x103DE8,__errno,
@@ -665,7 +664,20 @@ main,0x7DFB88,INET_IOPINT_LOCATION,
 main,0x7DFBB8,INET_AVEDHCP_LOCATION,
 main,0x7DFBE8,INET_DEVGLUE_LOCATION,
 main,0x7DFC18,INET_SMAP_LOCATION,
+main,0x100218,_exit,
+main,0x102648,abort,regional/library/newlib_signal.c
+main,0x1060D0,_malloc_r,
 main,0x1069A8,memcpy,
+main,0x109340,_init_signal_r,regional/library/newlib_signal.c
+main,0x1093B0,_signal_r,regional/library/newlib_signal.c
+main,0x109430,_raise_r,regional/library/newlib_signal.c
+main,0x109508,__sigtramp_r,regional/library/newlib_signal.c
+main,0x1095A0,raise,regional/library/newlib_signal.c
+main,0x1095C0,signal,regional/library/newlib_signal.c
+main,0x1095E8,_init_signal,regional/library/newlib_signal.c
+main,0x109608,__sigtramp,regional/library/newlib_signal.c
+main,0x109628,_kill_r,regional/library/newlib_signal.c
+main,0x109688,_getpid_r,regional/library/newlib_signal.c
 main,0x10A050,strlen,
 main,0x10A4F0,strncpy,
 main,0x1128A0,CreateSema,
@@ -675,6 +687,8 @@ main,0x1128D0,iSignalSema,
 main,0x1128E0,WaitSema,
 main,0x1128F0,PollSema,
 main,0x112B20,FlushCache,
+main,0x113070,getpid,
+main,0x113078,kill,
 main,0x114AC8,scePrintf,
 main,0x115250,sceSifWriteBackDCache,
 main,0x115300,sceSifInitRpc,
@@ -707,6 +721,7 @@ main,0x1F6BA8,sceMcSetFileInfo,regional/library/libmc.c
 main,0x1F6D78,sceMcRename,regional/library/libmc.c
 main,0x1F6ED8,sceMcUnformat,regional/library/libmc.c
 main,0x1F6FA8,sceMcGetEntSpace,regional/library/libmc.c
+main,0x209370,_impure_ptr,
 main,0x24E8E8,gMcFunction,
 main,0x24E8EC,gMcBusy,
 main,0x24E8F0,gMcDone,
@@ -721,3 +736,4 @@ main,0x3909B0,gMcNameArgs,
 main,0x390E00,gMcEnd,
 main,0x390EC0,gMcFolder,
 main,0x391EC0,gMcResult,
+main,0x391F00,errno,
