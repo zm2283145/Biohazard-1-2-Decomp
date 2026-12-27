@@ -206,7 +206,7 @@ void func_005AB9D0(u8 *w) {
     NetWidget *o;
     s32 i;
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < F1_US(3, 2); i++) {     /* US File 1 has two of these, not three */
         o = (NetWidget *)allocate_first_free_overlay_callback();
         if (o == 0) {
             return;
@@ -219,7 +219,7 @@ void func_005AB9D0(u8 *w) {
         o->channel = i;
         o->task = func_005ABAB0;
     }
-    spawn_menu_widgets_from_table(1, 0, w + NFU(0x8D6), 3);
+    spawn_menu_widgets_from_table(1, 0, w + NFU(0x8D6), F1_US(3, 2));
     Caption_Spawn(4, 2, w + NFU(0x8D6));
     func_005AB360();
     spawn_room_header_widget(5);

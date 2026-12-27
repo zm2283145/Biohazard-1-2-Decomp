@@ -37,6 +37,9 @@ void show_connection_ended_message(s8 kind) {
         break;
     case 5:
     case 7:
+#ifdef VERSION_F1_US    /* US File 1 has one more kind that shows the server's text */
+    case 8:
+#endif
         create_modal_for_tagged_text(0, (s32)gNetFrontServerMessage);
         break;
     }

@@ -22,7 +22,7 @@ s32 func_00598B80(void);
 extern u8 CNFile[];
 extern u8 D_0068C5FC[], D_0068C600[], D_0068C602[];
 extern s32 D_0023C0B0;
-typedef struct { u8 unk0[0xC7E]; s8 unkC7E; } NetSaveFlag;
+typedef struct { u8 unk0[F1_US(0xC7E, 0xE0E)]; s8 unkC7E; } NetSaveFlag;  /* the byte is at 0xE0E on US File 1 */
 void Net_fade_kill(void);
 extern s32 gOptionsWorkMemory[];
 void *memset(void *, int, int);

@@ -3026,7 +3026,11 @@ s32 run_soft_keyboard(void) {
         break;
     case 1:
         SoftKeyboard_exit();
+#ifdef VERSION_F1_US    /* US File 1 passes the two the other way round */
+        to_half_width(*(u8 **)((u8 *)gNetSettingsWork + 0x54), (u8 *)gNetSettingsWork + 0x58);
+#else
         to_half_width((u8 *)gNetSettingsWork + 0x58, *(u8 **)((u8 *)gNetSettingsWork + 0x54));
+#endif
         return 1;
     case -1:
         SoftKeyboard_exit();

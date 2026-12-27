@@ -1002,7 +1002,7 @@ s8 *pad_name_to_36(s8 *name) {
     s32 i;
 
     memset(D_006A72B0, 0, 0x40);
-    memset(D_006A72B0, 0x20, F2_REG(0x24, 0x19, 0x11));
+    memset(D_006A72B0, 0x20, F2_REG(F1_US(0x24, 0x18), 0x19, 0x11));
     len = SHOWN_LENGTH((char *)name);
     for (i = 0; i < len; i++) {
         D_006A72B0[i] = name[i];
@@ -1035,7 +1035,7 @@ void draw_scrolling_name_list(void) {
     s32 i;
 
     ui_draw_set_size(0x12);
-    row = (NetNameRow *)(gScreenWorkMem[0] + BY_GAME(0xDC688, F2_REG(0xC7148, 0xCD258, 0xCD5AC)));
+    row = (NetNameRow *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDC688, 0xDC708), F2_REG(0xC7148, 0xCD258, 0xCD5AC)));
     row += D_0062EBAE[0];
     count = gMemberLineCount[0];
     if (count > 9) {
@@ -1408,25 +1408,26 @@ void Chat_AppendChunk(u8 *msg) {
     s32 length;
     u8 *to;
 
-    for (; i < 4; i++, row += 0x820) {
-        if (strcmp((char *)row + 4, (char *)msg) == 0) {
+    /* US File 1: the row is found by a second name 0x10 bytes in, and the message's name is 0x10 bytes, not 8. */
+    for (; i < 4; i++, row += 0x820 + F1_US(0, 0x10)) {
+        if (strcmp((char *)row + 4 + F1_US(0, 0x10), (char *)msg) == 0) {
             found = i;
             break;
         }
     }
     if (found >= 0) {
-        body = msg + 8;
-        if (*(s32 *)(msg + 0xC) != 0) {
+        body = msg + F1_US(8, 0x10);
+        if (*(s32 *)(msg + F1_US(0xC, 0x14)) != 0) {
             row[1] = 2;
         } else {
             row[1] = 4;
             row[3] = 1;
         }
         length = *(s32 *)(body + 8);
-        *(s32 *)(row + 0x1C) += length;
-        to = row + 0x20;
-        to += *(s32 *)(row + 0x18);
-        *(s32 *)(row + 0x18) += length;
+        *(s32 *)(row + 0x1C + F1_US(0, 0x10)) += length;
+        to = row + 0x20 + F1_US(0, 0x10);
+        to += *(s32 *)(row + 0x18 + F1_US(0, 0x10));
+        *(s32 *)(row + 0x18 + F1_US(0, 0x10)) += length;
         memcpy(to, body + 0xC, length);
     }
 }

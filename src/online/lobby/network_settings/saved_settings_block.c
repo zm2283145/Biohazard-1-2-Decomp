@@ -253,7 +253,7 @@ s32 NetSettings_Unscramble(u16 *block) {
     u16 expected;
     u16 sum;
 
-    if (block[0] != 0x6756) {
+    if (block[0] != F1_US(0x6756, 0x5963)) {    /* the block's mark */
         return -1;
     }
     key = block[1];
