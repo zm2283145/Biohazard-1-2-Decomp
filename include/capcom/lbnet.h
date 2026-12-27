@@ -71,6 +71,8 @@ typedef struct CNET_PIECE {
     u8 gx1E[2];         /* 0x1E G: two bytes more before the name (read from G's getters); the explanation is 2 shorter */
     char name[0x42];    /* 0x20 */
     char explain[0x102];/* 0x62 */
+#elif defined(VERSION_F1_US)
+    char name[0x18];    /* 0x1C US File 1: an entry is 0x34 bytes (SLUS_207.65 0x586D10) and holds no explanation */
 #elif defined(VERSION_F1)
     char name[0x44];    /* 0x1C Outbreak File 1: the explanation stays at 0x60 */
     char explain[0x104];/* 0x60 */
@@ -533,6 +535,8 @@ typedef struct CNET_PIECE {
     u8 gx1E[2];         /* 0x1E G: two bytes more before the name (read from G's getters); the explanation is 2 shorter */
     char name[0x42];    /* 0x20 */
     char explain[0x102];/* 0x62 */
+#elif defined(VERSION_F1_US)
+    char name[0x18];    /* 0x1C US File 1: an entry is 0x34 bytes (SLUS_207.65 0x586D10) and holds no explanation */
 #elif defined(VERSION_F1)
     char name[0x44];    /* 0x1C Outbreak File 1: the explanation stays at 0x60 */
     char explain[0x104];/* 0x60 */

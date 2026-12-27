@@ -326,10 +326,12 @@ int Cnet_GetLobbyStatusAt(int idx, u8 *d) {
 
 /* Copies out a lobby's explanation text.
    File 1 only. */
+#ifndef VERSION_F1_US /* a US File 1 table entry holds no explanation */
 int Lobby_CopyExplanation(int idx, char *d) {
     strcpy(d, CnetSys_w.lobby[(u16)idx - 1].explain);
     return 0;
 }
+#endif
 
 /* _cnet_RecvFromLbs_AnswerRoomNumOfRoom: message from the lobby server, answer room count of room.
    The server answers with the number of rooms.
@@ -2052,6 +2054,7 @@ void _cnet_RecvFromLbs_BothPlazaStatus(void) {
    A plaza's explanation: stores it in the plaza table.
    Both games. */
 // src: MH1 0x005A4070
+#ifndef VERSION_F1_US /* a US File 1 table entry holds no explanation */
 void _cnet_RecvFromLbs_BothPlazaExplain(void) {
     char buf[0x108];
     u16 id;
@@ -2064,6 +2067,7 @@ void _cnet_RecvFromLbs_BothPlazaExplain(void) {
     }
     _cnet_Return_CallBack(0x11);
 }
+#endif
 
 /* _cnet_RecvFromLbs_AnswerLobbyName: message from the lobby server, answer lobby name.
    A lobby's name: stores it in the lobby table and as the last received item.
@@ -2121,6 +2125,7 @@ int cnLBS_Read_LobbyExplain(int lobby, int cb) {
    A lobby's explanation: stores it in the lobby table.
    Both games. */
 // src: MH1 0x005A4800
+#ifndef VERSION_F1_US /* a US File 1 table entry holds no explanation */
 void _cnet_RecvFromLbs_AnswerLobbyExplain(void) {
     char buf[0x108];
     u16 id;
@@ -2133,6 +2138,7 @@ void _cnet_RecvFromLbs_AnswerLobbyExplain(void) {
     }
     _cnet_Return_CallBack(0x16);
 }
+#endif
 
 /* _cnet_RecvFromLbs_BothRoomStatus: message from the lobby server, both room status.
    A room's status: stores it in the room table and as the last received item.
@@ -2176,6 +2182,7 @@ void _cnet_RecvFromLbs_BothRoomName(void) {
    A room's explanation: stores it in the room table.
    Both games. */
 // src: MH1 0x005A4FD0
+#ifndef VERSION_F1_US /* a US File 1 table entry holds no explanation */
 void _cnet_RecvFromLbs_BothRoomExplain(void) {
     char buf[0x108];
     u16 id;
@@ -2188,6 +2195,7 @@ void _cnet_RecvFromLbs_BothRoomExplain(void) {
     }
     _cnet_Return_CallBack(0x1B);
 }
+#endif
 
 /* Gives the five halfwords of a room's join information.
    match: an old-style definition, as in Monster Hunter's source; lbnet_proto.h declares it without a prototype, so

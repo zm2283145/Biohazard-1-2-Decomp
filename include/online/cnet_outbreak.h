@@ -315,9 +315,19 @@ typedef struct CNET_SYS {
        0x3B3C earlier. Where the fields between them sit is not known yet: they are at the end. */
     u8 us_2C78[6];
     CNET_B5C leave_user;        /* 0x2C7E user who left the room (SLUS_207.65 0x588040) */
-    u8 us_2D92[0x56EC - 0x2D92];
+    u8 us_2D92[0x3BE0 - 0x2D92];
+    /* The tables (SLUS_207.65 0x5866F0, 0x586CD0, 0x587660): entries of 0x34 bytes; the room table starts 101
+       entries after the lobby table, and the last received item is one more entry after the room table. */
+    CNET_PIECE plaza[CNET_PLAZAS];  /* 0x3BE0 */
+    CNET_PIECE lobby[101];          /* 0x3C48 */
+    CNET_PIECE room[30];            /* 0x50CC */
+    u8 us_56E4[0x8];
     u16 last_id;                /* 0x56EC (SLUS_207.65 0x588660) */
-    u8 us_56EE[0x5718 - 0x56EE];
+    u16 last_ja;                /* 0x56EE */
+    u8 us_56F0[0xE];
+    u8 last_status;             /* 0x56FE */
+    u8 last_pwinfo;             /* 0x56FF */
+    char last_name[0x18];       /* 0x5700 */
     CNET_RULETBL ruletbl;       /* 0x5718 (SLUS_207.65 0x588680) */
 #else
     CNET_H1004 warnmsg;         /* 0x29AC login warning message */
@@ -388,14 +398,6 @@ typedef struct CNET_SYS {
     u8 room_member[CNET_MEMBERS * CNET_MEMBER_SIZE];
     u8 annex_member[CNET_MEMBERS * CNET_MEMBER_SIZE];
     u8 extra_member[CNET_MEMBER_SIZE];
-    u8 _pad488C[0x14];
-    CNET_PIECE plaza[CNET_PLAZAS];
-    CNET_PIECE lobby[CNET_LOBBIES];
-    CNET_PIECE room[30];
-    u16 last_ja;
-    u8 last_status;
-    u8 last_pwinfo;
-    char last_name[0x44];
 #endif
 } CNET_SYS;
 /* the offsets above, checked by the compiler */
@@ -460,6 +462,7 @@ CNET_AT(srvmsg, 0X2FA6C);
     (o) < 0x189C ? 0x1710 + ((o) - 0x146C) / 0x10C * 0x114 + CNET_US_USER(((o) - 0x146C) % 0x10C) : \
     (o) < 0x18A4 ? (o) + 0x2C4 : (o) < 0x29AC ? (o) + 0x2CC : (o) < 0x39B0 ? CNO_UNSEEN(o) : \
     (o) < 0x3ABC ? 0x2C7E + CNET_US_USER((o) - 0x39B0) : (o) == 0x90F8 ? 0x56EC : \
+    (o) >= 0x488C && (o) < 0x48A0 ? (o) - 0xCC2 : \
     (o) >= 0x9254 && (o) < 0x32718 ? (o) - 0x3B3C : (o) >= 0x32D4C && (o) < 0x32D54 ? (o) - 0x3B1C : (o) >= 0x32D54 && (o) < 0x33112 ? (o) - 0x3B14 : \
     (o) >= 0x39D28 && (o) < 0x3A028 ? (o) - 0xA2BC : \
     CNO_UNSEEN(o))
