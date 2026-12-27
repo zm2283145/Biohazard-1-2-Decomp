@@ -765,8 +765,8 @@ address,size,name,source
 0x56dae0,152,ItemSlot_Remove,src/game/items/inventory/carried_items_and_combining.c
 0x56db80,484,exchange_world_and_owned_resource_metadata_candidate,src/game/items/inventory/inventory_3.c
 0x56dd70,332,swap_owned_resource_contents_preserving_slot_ids_and_owners_candidate,src/game/items/inventory/inventory_4.c
-0x56dec0,368,,
-0x56e030,464,,
+0x56dec0,368,func_00581A00,src/game/items/inventory/inventory_3.c
+0x56e030,460,apply_owned_resource_effect_by_exact_template_mask_candidate,src/game/items/inventory/inventory_3.c
 0x56e200,864,apply_resource_health_status_effects_and_local_followups_candidate,src/game/items/inventory/inventory_3.c
 0x56e560,308,update_resource_quantity_cost_and_classify_use_result_candidate,src/game/items/inventory/inventory_f1.c
 0x56e6a0,140,deploy_owned_type3201_when_live_type3200_count_below_eleven_candidate,src/game/items/inventory/inventory.c
@@ -963,7 +963,7 @@ address,size,name,source
 0x57d1a0,144,Zone_ResetPool,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x57d230,236,Zone_Alloc,src/game/not_sorted_yet/trigger_zones.c
 0x57d320,232,Zone_Free,src/game/not_sorted_yet/trigger_zones.c
-0x57d410,896,,
+0x57d410,896,func_00590D90,src/game/not_sorted_yet/trigger_zones.c
 0x57d790,100,dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate,src/game/not_sorted_yet/trigger_zones.c
 0x57d800,4164,collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate,src/game/game_flow/door_zones.c
 0x57e850,808,Zone_StartDoorWalkFromKind1,src/game/not_sorted_yet/not_sorted_yet_51.c
@@ -999,7 +999,7 @@ address,size,name,source
 0x582740,332,reproject_only_proxy_corners_one,src/game/not_sorted_yet/trigger_zones.c
 0x582890,1124,actor_action_three_secondary_dispatch,src/game/player/hurt/hurt_5.c
 0x582d00,484,actor_action_four_secondary_dispatch,src/game/player/hurt/hurt_5.c
-0x582ef0,2816,,
+0x582ef0,2812,Char_StepStruck,src/game/player/hurt/hurt_blown_away.c
 0x5839f0,172,enter_secondary_three_forced_zero_health,src/game/player/hurt/hurt.c
 0x583aa0,128,Char_RestoreBaseMotion,src/game/player/hurt/hurt.c
 0x583b20,652,Char_StepGetUp,src/game/player/hurt/hurt.c
@@ -1641,7 +1641,7 @@ address,size,name,source
 0x5bacd0,116,Map_IsBlocked,src/game/game_flow/room_change/game_phase_playing.c
 0x5bad50,112,,
 0x5badc0,1072,,
-0x5bb1f0,348,Game_UpdateFrame,src/game/game_flow/room_change/game_phase_playing.c
+0x5bb1f0,352,,
 0x5bb350,12,Msg_IsUp,src/game/game_flow/room_change/game_phase_playing.c
 0x5bb360,12,Game_IsScenarioEnding,src/game/game_flow/room_change/game_phase_playing_f1.c
 0x5bb370,188,PlayTime_Count,src/game/game_flow/room_change/game_phase_playing.c
@@ -1653,13 +1653,13 @@ address,size,name,source
 0x5bbbb0,60,GamePhase_WaitForExitRequest,src/game/game_flow/room_change/game_phases.c
 0x5bbbf0,16,,
 0x5bbc00,1520,,
-0x5bc1f0,96,,
+0x5bc1f0,88,SaveNotice_LoadPicture,src/game/game_flow/room_change/screen_pictures.c
 0x5bc250,40,SaveNotice_ReleasePicture,src/game/game_flow/room_change/results_f1.c
 0x5bc280,168,ErrorPicture_Draw,src/game/game_flow/room_change/screen_pictures.c
 0x5bc330,672,,
 0x5bc5d0,96,,
 0x5bc630,356,ScenarioIntro_StartMusic,src/game/game_flow/room_change/game_phase_scenario_intro_f1.c
-0x5bc7a0,1168,,
+0x5bc7a0,1164,GamePhase_ScenarioIntro,src/game/game_flow/room_change/game_phase_scenario_intro_f1.c
 0x5bcc30,272,Players_RestoreRooms,src/game/game_flow/room_change/game_task.c
 0x5bcd40,328,ScenarioEnd_Countdown,src/game/game_flow/room_change/game_phase_playing.c
 0x5bce90,16,set_control_gate_4bae8d,src/game/not_sorted_yet/effects_pools_and_room_camera.c
@@ -1900,7 +1900,7 @@ address,size,name,source
 0x5d3190,128,,
 0x5d3210,372,Char_LinkFace,src/game/player/player.c
 0x5d3390,632,Char_UpdateFace,src/game/player/player.c
-0x5d3610,1792,,
+0x5d3610,1780,Face_UpdateEyes,src/game/player/player.c
 0x5d3d10,176,Face_LinkBones,src/game/player/player.c
 0x5d3dc0,224,hit_cap_pk,src/game/player/player.c
 0x5d3ea0,84,hit_sphr_sphr,src/game/player/sphere_capsule.c
@@ -2598,7 +2598,7 @@ address,size,name,source
 0x61fd10,36,Char_SaveStart,src/game/player/player.c
 0x61fd40,20,Char_ClearStart,src/game/player/player.c
 0x61fd60,84,Char_TakeMotionChange,src/game/player/player.c
-0x61fdc0,2704,,
+0x61fdc0,2704,Player_UpdateVirus,src/game/player/player.c
 0x620850,256,notify_progression_gauge_threshold_crossings_candidate,src/game/player/player_6.c
 0x620950,184,Player_GetVirusPercent,src/game/player/player_6.c
 0x620a10,180,Virus_ToPercent,src/game/player/player_6.c
@@ -2627,7 +2627,7 @@ address,size,name,source
 0x621fd0,132,set_actor_xyz_and_clear_delta,src/game/player/player_3.c
 0x622060,200,Player_StepHeldStill,src/game/player/player.c
 0x622130,416,initialize_custom_actor,src/game/player/player_25_f1.c
-0x6222d0,1024,,
+0x6222d0,1012,func_00637ED0,src/game/player/player_25_f1.c
 0x6226d0,264,publish_terminal_state,src/game/player/player_7.c
 0x6227e0,24,clear_actor_flag_200000_candidate,src/game/player/player_2.c
 0x622800,976,Players_Update,src/game/player/player_12.c
@@ -4370,9 +4370,9 @@ address,size,name,source
 0x6ab760,20,get_file_icon_row,src/menus/inventory_map_and_files/files_and_map_7.c
 0x6ab780,112,append_file_icon_sprite,src/menus/inventory_map_and_files/files_and_map_7.c
 0x6ab7f0,96,,
-0x6ab850,2304,,
-0x6ac150,336,,
-0x6ac2a0,2688,,
+0x6ab850,2296,Map_DrawFloor,src/menus/inventory_map_and_files/item_icon_uploads.c
+0x6ac150,328,list_room_map_parts,src/menus/inventory_map_and_files/files_and_map.c
+0x6ac2a0,2684,Map_DrawDoors,src/menus/inventory_map_and_files/map_doors_draw.c
 0x6acd20,24,find_npc_floor,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6acd40,112,find_next_map_view,src/menus/inventory_map_and_files/files_and_map_2.c
 0x6acdb0,264,find_floor_of_room,src/menus/inventory_map_and_files/files_and_map.c
@@ -4407,8 +4407,8 @@ address,size,name,source
 0x6af590,656,,
 0x6af820,144,,
 0x6af8b0,72,find_npc_model_name_index,src/menus/inventory_map_and_files/files_and_map.c
-0x6af900,176,,
-0x6af9b0,128,,
+0x6af900,172,func_006AB010,src/menus/inventory_map_and_files/files_and_map_28.c
+0x6af9b0,116,func_006AB0C0,src/menus/inventory_map_and_files/files_and_map_28.c
 0x6afa30,256,,
 0x6afb30,192,get_or_mark_marker_group,src/menus/inventory_map_and_files/files_and_map_3.c
 0x6afbf0,356,mark_room_seen,src/menus/inventory_map_and_files/files_and_map_3.c
@@ -4442,7 +4442,7 @@ address,size,name,source
 0x6b1c30,312,load_storage_cells,src/menus/inventory_map_and_files/files_and_map_3.c
 0x6b1d70,268,refresh_player_ui_status_bytes,src/menus/inventory_map_and_files/files_and_map_11.c
 0x6b1e80,368,rebuild_menu_player_list,src/menus/inventory_map_and_files/files_and_map_11.c
-0x6b1ff0,80,,
+0x6b1ff0,80,reset_selected_player_if_unlisted,src/menus/inventory_map_and_files/item_menu_control.c
 0x6b2040,1264,Menu_LoadPlayerItems,src/menus/inventory_map_and_files/files_and_map_5.c
 0x6b2530,784,,
 0x6b2840,656,,
@@ -4466,7 +4466,7 @@ address,size,name,source
 0x6b3df0,328,run_item_confirm_screen_b,src/menus/inventory_map_and_files/files_and_map_28.c
 0x6b3f40,796,run_room_item_take_request,src/menus/inventory_map_and_files/files_and_map_28.c
 0x6b4260,336,update_item_prompt,src/menus/inventory_map_and_files/files_and_map_15_f1.c
-0x6b43b0,3616,,
+0x6b43b0,3604,ItemMenu_RunScreen,src/menus/inventory_map_and_files/item_screen_control.c
 0x6b51d0,168,find_free_extra_item_slot,src/menus/inventory_map_and_files/item_menu_control.c
 0x6b5280,4892,ItemMenu_RunBox,src/menus/inventory_map_and_files/item_menu_control.c
 0x6b65a0,72,reset_item_screen_state,src/menus/inventory_map_and_files/files_and_map_2.c
@@ -4474,7 +4474,7 @@ address,size,name,source
 0x6b6640,5104,,
 0x6b7a30,508,combine_selected_items,src/menus/inventory_map_and_files/files_and_map_12_f1.c
 0x6b7c30,212,find_next_listed_player,src/menus/inventory_map_and_files/files_and_map_28.c
-0x6b7d10,880,,
+0x6b7d10,868,update_file_reader_page,src/menus/inventory_map_and_files/files_and_map_19_f1.c
 0x6b8080,780,update_special_item_list_page,src/menus/inventory_map_and_files/files_and_map_8.c
 0x6b8390,2768,Map_RunScreen,src/menus/inventory_map_and_files/map_screen_control.c
 0x6b8e60,288,draw_item_atlas_icon,src/menus/inventory_map_and_files/files_and_map_12_f1.c
@@ -4499,7 +4499,7 @@ address,size,name,source
 0x6bb080,80,decode_message_text_range,src/menus/inventory_map_and_files/files_and_map_4.c
 0x6bb0d0,784,,
 0x6bb3e0,960,,
-0x6bb7a0,416,,
+0x6bb7a0,408,open_found_file,src/menus/inventory_map_and_files/files_and_map_12_f1.c
 0x6bb940,280,open_file_by_number,src/menus/inventory_map_and_files/files_and_map_12_f1.c
 0x6bba60,164,count_found_files,src/menus/inventory_map_and_files/files_and_map.c
 0x6bbb10,616,setup_item_preview_model,src/menus/inventory_map_and_files/files_and_map_15_f1.c

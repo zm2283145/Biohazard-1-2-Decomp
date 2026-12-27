@@ -59,10 +59,16 @@ void apply_overlay_patch(s32 id) {
         }
     }
     for (i = 0; i < n; i++) {
+#ifdef VERSION_F2_PAL
+        ovl = *((s32 *)p)++;
+        dst = PS2_RAM(*((u32 *)p)++);
+        size = *((s32 *)p)++;
+#else
         ovl = ((PatchRec *)p)->ovl;
         dst = PS2_RAM(((PatchRec *)p)->addr);
         size = ((PatchRec *)p)->size;
         p += sizeof(PatchRec);
+#endif
         if (id == ovl) {
             if (size & 0x80000000) {
                 src = *(u8 **)p;

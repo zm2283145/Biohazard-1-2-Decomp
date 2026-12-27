@@ -19,8 +19,17 @@
 #endif
 #if defined(VERSION_F1_US) || defined(VERSION_F2_US)
 #define SAVE_MAGIC 0x5963
+#elif defined(VERSION_F2_PAL)
+#define SAVE_MAGIC 0x2164
 #else
 #define SAVE_MAGIC 0x6756
+#endif
+
+/* How many halfwords are scrambled: all of the image but its eight-byte header (PAL File 1's first part, for PAL File 2). */
+#ifdef VERSION_F2_PAL
+#define SAVE_HALFWORDS 0x123D
+#else
+#define SAVE_HALFWORDS 130652
 #endif
 
 typedef struct {
@@ -221,14 +230,26 @@ void clear_suspended_game_from_menus(SaveScreenWork *w) {
 void scramble_save_image(u16 *s) {
     s32 i;
     u16 key = random_number(1);
+#ifdef VERSION_F2_PAL
+    u16 *sum;
+#else
     u16 *sum = s + 2;
+#endif
 
+#ifdef VERSION_F2_PAL
+    *s++ = SAVE_MAGIC;
+    *s++ = key;
+    sum = s;
+    *s++ = 0;
+    *s++ = 0;
+#else
     s[0] = SAVE_MAGIC;
     s[1] = key;
     s[2] = 0;
     s[3] = 0;
     s += 4;
-    for (i = 0; i < 130652; i++) {
+#endif
+    for (i = 0; i < SAVE_HALFWORDS; i++) {
         *sum += *s;
         *s ^= key;
         s++;
@@ -250,11 +271,21 @@ s32 unscramble_save_image(u16 *s) {
     if (s[0] != SAVE_MAGIC) {
         return -1;
     }
+#ifdef VERSION_F2_PAL
+    s++;
+    key = *s++;
+#else
     key = s[1];
+#endif
     total = 0;
+#ifdef VERSION_F2_PAL
+    sum = *s++;
+    s++;
+#else
     sum = s[2];
     s += 4;
-    for (i = 0; i < 130652; i++) {
+#endif
+    for (i = 0; i < SAVE_HALFWORDS; i++) {
         *s ^= key;
         total += *s;
         s++;

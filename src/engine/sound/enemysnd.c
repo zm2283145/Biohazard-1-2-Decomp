@@ -42,6 +42,16 @@ void clear_enemy_sound_state(void) {
    Returns 0 while there is more to do, 1 when done, -1 when a file is missing or there are no types.
    Both games. */
 s32 load_enemy_sounds_step(u8 *types) {
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    char name[0x100];
+    char *p;
+    s32 r = 0;
+    u32 type;
+    s32 tsbSize;
+    u8 *file;
+    s32 tqSize;
+    u8 *buf;
+#else
     char name[0x100];
     s32 tsbSize;
     u32 type;
@@ -49,6 +59,8 @@ s32 load_enemy_sounds_step(u8 *types) {
     char *p;
     s32 tqSize;
     u8 *buf;
+#define file buf    /* match: Japan uses one variable for both */
+#endif
 
     switch (gEnemySoundLoadStep[0]) {
     case 0:
@@ -92,11 +104,11 @@ s32 load_enemy_sounds_step(u8 *types) {
         } else {
             sprintf(name, gDirAndNameFmt, gSoundDirectory, gEnemySoundFiles[type].name);
         }
-        buf = (u8 *)gOptions.workMemory + 0x4000;
-        if (gfx_decode_image_dispatch(name, buf, 1, 0) <= 0) {
+        file = (u8 *)gOptions.workMemory + 0x4000;
+        if (gfx_decode_image_dispatch(name, file, 1, 0) <= 0) {
             return -1;
         }
-        flSndJointSet(buf);
+        flSndJointSet(file);
         gEnemySoundLoadStep[0]++;
         break;
     default:
@@ -105,3 +117,4 @@ s32 load_enemy_sounds_step(u8 *types) {
     }
     return r;
 }
+#undef file

@@ -817,7 +817,7 @@ netwk,0x59EED0,__cnet_SetEntryFloorInfo,regional/online/lobby_us_f1.c
 netwk,0x682430,gUsOutMessage,
 netwk,0x5A2010,__cnet_SendReq_AnnexEntry,
 netwk,0x5A1F80,UsLobby_OnAnnexEntry,regional/online/lobby_us_f1.c
-main,0x169838,Snap_SetUserData,
+main,0x169838,Snap_SetUserData,regional/network/snap_requests.c
 netwk,0x5A1A40,UsLobby_LeaveEverything,regional/online/lobby_us_f1.c
 netwk,0x5A2590,__cnet_SendReq_AnnexMember,
 netwk,0x5A2220,UsLobby_OnAnnexMembers,regional/online/lobby_us_f1.c

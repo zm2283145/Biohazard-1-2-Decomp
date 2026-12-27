@@ -249,7 +249,11 @@ u8 *locate_tim2_mip_pixels(Tim2File *tim, s32 index, s32 mip) {
         n = picture[0x11];
         for (i = 0, k = n - 1; i < k; i++) {
             /* the address of size i in the mipmap header: the offset of its sizes member is added last */
+#ifdef VERSION_F2_PAL
+            sizes[i] = (u8 *)((i << 2) + (u32)picture + sizeof(Tim2Picture) + (u32)&((Tim2MipHeader *)0)->sizes);
+#else
             sizes[i] = (u8 *)((u32)data + (i << 2) + (u32)&((Tim2MipHeader *)0)->sizes);
+#endif
         }
         if (n < 5) {
             mipHeaderSize = 0x20;

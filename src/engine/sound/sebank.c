@@ -1245,8 +1245,13 @@ void request_bank2_sound_remapped(f32 *pos, s32 id) {
 #endif
         } else {
             attenuate_spatial_sound_and_request(2, id, 0, pos, 1, 0, 0);
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+            gLastRemappedSound = id;
+#endif
         }
+#if !defined(VERSION_F1_US) && !defined(VERSION_F1_PAL) && !defined(VERSION_F2_US) && !defined(VERSION_F2_PAL)
         gLastRemappedSound = id;
+#endif
     }
 }
 
@@ -1405,15 +1410,19 @@ s32 combine_sound_payloads(u8 *data, u8 *work, u32 slot) {
    offset, 0x24 info size} with the table and the waves after a 0x40-byte header.
    Both games. */
 void stage_enemy_sound_bank_data(u8 *src, s32 size, s32 size2) {
-    u8 *snd = gOptionsWorkMemory[0];
     u8 *p;
+#ifdef VERSION_F2_PAL
+    u8 *end;
+#endif
+    u8 *snd = gOptionsWorkMemory[0];
 
     memset(snd, 0, 0x40);
     *(s32 *)(snd + 0x18) = 0x40;
     *(s32 *)(snd + 0x1C) = size;
     memcpy(snd + 0x40, src, size);
 #ifdef VERSION_F2_PAL
-    p = (u8 *)((((u32)size + (u32)snd) + 0x40) + 0x3F & ~0x3F);
+    end = (u8 *)((u32)size + (u32)snd + 0x40);
+    p = (u8 *)((u32)end + 0x3F & ~0x3F);
 #else
     p = (u8 *)((u32)(snd + 0x40) + size + 0x3F & ~0x3F);
 #endif

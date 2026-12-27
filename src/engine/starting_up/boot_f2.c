@@ -20,11 +20,17 @@ void start_session_options(void);
 void AreaFade_Start(s32 id);
 void func_001BC1A0(void);
 void build_update_patch_buffers_once(void);
-s32 check_first_pad_ready(Task *t);
 s32 pad0_is_dualshock2(void);
 s32 run_hdd_check_screen(Task *t);
+#ifdef VERSION_F2_PAL
+s32 check_first_pad_ready(void);
+s32 func_001C2E20(void);
+s32 func_001DBDC0(void);
+#else
+s32 check_first_pad_ready(Task *t);
 s32 func_001C2E20(Task *t);
 s32 func_001DBDC0(Task *t);
+#endif
 void func_001C2A50(s32 a, s32 b);
 extern s32 D_0024ADC0;
 extern s16 D_00313884[];
@@ -106,8 +112,225 @@ void func_001BBFB0(void) {
     }
 }
 
+/* The notices shown one after another, by their picture's number, and the state of the last one. US File 2 has two more. */
+#ifdef VERSION_F2_US
+#define FIRST_NOTICE 1
+#define SECOND_NOTICE 2
+#define THIRD_NOTICE 5
+#define LAST_NOTICE 11
+#define BOOT_CONTINUE 0x10
+#else
+#define FIRST_NOTICE 3
+#define SECOND_NOTICE 1
+#define THIRD_NOTICE 2
+#define LAST_NOTICE 9
+#define BOOT_CONTINUE 0x20
+#endif
+
+#ifdef VERSION_F2_PAL
+#include "options.h"
+s32 run_language_screen(Task *t);
+s32 run_refresh_rate_screen(void);
+s32 get_boot_language(void);
+void clear_boot_arguments(void);
+void load_overlay(s32 id);
+void release_assets_by_key_range(s32 first, s32 last);
+void load_demo_common_texture(void);
+#endif
+
+#ifdef VERSION_F2_PAL
+/* Clears the setup screens' step and timers: this file's own copy of clear_four_option_pairs. */
+static void clear_setup_steps(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        (&gOptions.setupState)[i - 2] = 0;
+        (&gOptions.setupPage)[i] = 0;
+    }
+}
+#endif
 /* Steps the boot sequence through its screens and fades.
    File 2 only. */
+#ifdef VERSION_F2_PAL   /* the language and the refresh rate are asked for first, and a button skips a notice */
+void boot_sequence_step(Task *t) {
+    s8 r;
+
+    flSetRenderState(0x14, 0xFF000000);
+    switch (t->sub) {
+    case 0:
+        r = (s8)check_first_pad_ready();
+        if (r != -1) {
+            if (r == -2) {
+                t->sub = 0xD;
+                t->count = 0;
+                register_unique_render_callback_up(draw_text_list_fixed_lines);
+            } else {
+                Tsk_Execute(run_vibration_task, 0xE);
+                t->sub++;
+                clear_setup_steps();
+            }
+        }
+        break;
+    case 1:
+        if (run_language_screen(t) == 0) {
+            t->sub++;
+            clear_setup_steps();
+            load_overlay(gOptions.language + 9);
+        }
+        break;
+    case 2:
+        switch (run_refresh_rate_screen()) {
+        case 0:
+            func_001C2A50(0, 0);
+            t->sub++;
+            clear_setup_steps();
+            init_transition_frontend();
+            register_unique_render_callback_up(Backdrop_DrawBarsAndFade);
+            register_unique_render_callback_up(func_001BBFB0);
+            AreaFade_Start(8);
+            D_00313884[0] = 4;
+            break;
+        case -1:
+            t->sub--;
+            clear_setup_steps();
+            break;
+        }
+        break;
+    case 3:
+        if (t->count != 0) {
+            t->count--;
+        } else {
+            func_001C2A50(0, 0);
+            t->sub = 4;
+        }
+        break;
+    case 4:
+        if (func_001C2E20() == 0) {
+            t->count = 0x14;
+            AreaFade_Start(7);
+            t->sub++;
+        }
+        break;
+    case 5:
+        if (t->count != 0) {
+            t->count--;
+        } else {
+            t->sub++;
+        }
+        break;
+    case 6:
+        func_001BC1A0();
+        D_0024ADC0 = 0;
+        t->sub++;
+        D_00313884[0] = 0;
+        AreaFade_Start(8);
+        break;
+    case 7:
+        if (func_001DBDC0() == 0) {
+            t->sub++;
+        }
+        AreaFade_Start(8);
+        if (t->sub == 8) {
+            if (get_boot_language() > 0) {
+                D_00313884[0] = 0;
+                t->sub = 0xC;
+            } else {
+                D_00313884[0] = 1;
+                t->count = 0x80;
+            }
+        }
+        break;
+    case 8:
+        if (!(gCtrl[0] & 0x8000) && --t->count != 0) {
+            if (t->count == 20) {
+                AreaFade_Start(7);
+            }
+        } else {
+            t->sub++;
+            t->count = 0x80;
+            AreaFade_Start(8);
+            D_00313884[0] = 2;
+        }
+        break;
+    case 9:
+        if (!(gCtrl[0] & 0x8000) && --t->count != 0) {
+            if (t->count == 20) {
+                AreaFade_Start(7);
+            }
+        } else {
+            t->sub++;
+            t->count = 0x80;
+            AreaFade_Start(8);
+            D_00313884[0] = 5;
+        }
+        break;
+    case 10:
+        if (!(gCtrl[0] & 0x8000) && --t->count != 0) {
+            if (t->count == 20) {
+                AreaFade_Start(7);
+            }
+        } else {
+            t->sub++;
+            t->count = 0x80;
+            AreaFade_Start(8);
+            D_00313884[0] = 3;
+        }
+        break;
+    case 11:
+        if (!(gCtrl[0] & 0x8000) && --t->count != 0) {
+            if (t->count == 20) {
+                AreaFade_Start(7);
+            }
+        } else {
+            t->sub++;
+            t->count = 4;
+            D_00313884[0] = 0;
+        }
+        break;
+    case 12:
+        if (t->count != 0) {
+            t->count--;
+            return;
+        }
+        if (D_0024ADC0 == 0) {
+            build_update_patch_buffers_once();
+            return;
+        }
+        unregister_render_callback(func_001BBFB0);
+        unregister_render_callback(Backdrop_DrawBarsAndFade);
+        start_session_options();
+        AreaFade_ResetAndClearPause();
+        release_assets_by_key_range(0, 1);
+        load_demo_common_texture();
+        if (get_boot_language() >= 0) {
+            clear_boot_arguments();
+            gOptions.unkC9 = 1;
+        }
+        start_front_end_task();
+        remove_resident_callback_slot(0);
+        break;
+    case 13:
+        if (t->count == 0) {
+            if (pad0_is_dualshock2() != 0) {
+                t->count = 1;
+            }
+        } else if (gCtrl[0] & 0x10) {
+            Tsk_Execute(run_vibration_task, 0xE);
+            t->sub = 1;
+            t->count = 0;
+            clear_setup_steps();
+            init_transition_frontend();
+            unregister_render_callback(draw_text_list_fixed_lines);
+        } else if (pad0_is_dualshock2() == 0) {
+            t->count = 0;
+        }
+        break;
+    }
+    if (t->sub >= 8 && t->sub < 12) {
+        build_update_patch_buffers_once();
+    }
+}
+#else
 void boot_sequence_step(Task *t) {
     s8 r;
 
@@ -163,7 +386,7 @@ void boot_sequence_step(Task *t) {
         func_001BC1A0();
         D_0024ADC0 = 0;
         t->sub++;
-        D_00313884[0] = 3;
+        D_00313884[0] = FIRST_NOTICE;
         AreaFade_Start(8);
         break;
     case 6:
@@ -182,7 +405,7 @@ void boot_sequence_step(Task *t) {
             t->sub++;
             t->count = 0x80;
             AreaFade_Start(8);
-            D_00313884[0] = 1;
+            D_00313884[0] = SECOND_NOTICE;
         }
         break;
     case 8:
@@ -194,10 +417,36 @@ void boot_sequence_step(Task *t) {
             t->sub++;
             t->count = 0x80;
             AreaFade_Start(8);
-            D_00313884[0] = 2;
+            D_00313884[0] = THIRD_NOTICE;
         }
         break;
+#ifdef VERSION_F2_US
     case 9:
+        if (--t->count != 0) {
+            if (t->count == 20) {
+                AreaFade_Start(7);
+            }
+        } else {
+            t->sub++;
+            t->count = 0x80;
+            AreaFade_Start(8);
+            D_00313884[0] = 6;
+        }
+        break;
+    case 10:
+        if (--t->count != 0) {
+            if (t->count == 20) {
+                AreaFade_Start(7);
+            }
+        } else {
+            t->sub++;
+            t->count = 0x80;
+            AreaFade_Start(8);
+            D_00313884[0] = 3;
+        }
+        break;
+#endif
+    case LAST_NOTICE:
         if (--t->count != 0) {
             if (t->count == 20) {
                 AreaFade_Start(7);
@@ -207,7 +456,7 @@ void boot_sequence_step(Task *t) {
             D_00313884[0] = 0;
         }
         break;
-    case 10:
+    case LAST_NOTICE + 1:
         if (D_0024ADC0 == 0) {
             build_update_patch_buffers_once();
             return;
@@ -219,12 +468,12 @@ void boot_sequence_step(Task *t) {
         start_front_end_task();
         remove_resident_callback_slot(0);
         break;
-    case 11:
+    case LAST_NOTICE + 2:
         if (t->count == 0) {
             if (pad0_is_dualshock2() != 0) {
                 t->count = 1;
             }
-        } else if (gCtrl[0] & 0x20) {
+        } else if (gCtrl[0] & BOOT_CONTINUE) {
             Tsk_Execute(run_vibration_task, 0xE);
             t->sub = 1;
             t->count = 0;
@@ -238,7 +487,8 @@ void boot_sequence_step(Task *t) {
         }
         break;
     }
-    if (t->sub >= 7 && t->sub < 10) {
+    if (t->sub >= 7 && t->sub <= LAST_NOTICE) {
         build_update_patch_buffers_once();
     }
 }
+#endif

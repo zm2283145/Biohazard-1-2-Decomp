@@ -167,7 +167,7 @@ u8 *read_usb_keyboard(void) {
     if (gUsbKbLibStarted == 0) {
         return NULL;
     }
-#ifdef VERSION_F2
+#if defined(VERSION_F2) && !defined(VERSION_F2_PAL)
     memset(D_003226C0, 0, sizeof(UsbKbData));
 #endif
     if (gUsbKbReady == 0) {
@@ -180,13 +180,20 @@ u8 *read_usb_keyboard(void) {
     sceUsbKbRead(0, &D_003225A0);
     memcpy(D_003226C0, &D_003225A0, sizeof(UsbKbData));
     sceUsbKbSync(0, &result);
+#ifdef VERSION_F2_PAL
+    memcpy(D_003226C0, D_003226C0, sizeof(UsbKbData));
+#endif
     if (D_003225A0.len == 0) {
         return NULL;
     }
     D_00322598[0] = &D_0023BC98;
     D_00322590[0] = D_003225A0.mkey;
     D_00322590[1] = D_003225A0.led;
+#ifdef VERSION_F2_PAL
+    for (i = 0; i <= 6; i++) {
+#else
     for (i = 6; i >= 0; i--) {
+#endif
         D_00322590[2 + i] = D_003225A0.keycode[i];
     }
     return D_00322590;

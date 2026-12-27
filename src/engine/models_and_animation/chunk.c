@@ -1182,7 +1182,9 @@ static s32 GetPrimCullTypeAMOModelMesh(WChunkFile *m, s32 n, s32 k) {
 static s32 GetPrimVertexIndexAMOModelMesh(WChunkFile *m, s32 n, s32 k, s32 j) {
     WChunk *c;
     u32 *p;
+#ifndef VERSION_F2_PAL
     u32 *q;
+#endif
     s32 i;
 
     if (GetIndexListNumAMOModelMesh(m) < n) {
@@ -1200,11 +1202,17 @@ static s32 GetPrimVertexIndexAMOModelMesh(WChunkFile *m, s32 n, s32 k, s32 j) {
     for (i = 0; i < k; i++) {
         p = (u32 *)((u8 *)p + ((*p & 0x7FFFFFFF) * 4 + 4));
     }
+#ifndef VERSION_F2_PAL
     q = p + 1;
+#endif
     if (j >= (s32)(*p & 0x7FFFFFFF)) {
         return -1;
     }
+#ifdef VERSION_F2_PAL
+    return p[j + 1];
+#else
     return q[j];
+#endif
 }
 
 /* GetVertexAMOModelMesh: get vertex AMO (model file) model mesh.

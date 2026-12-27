@@ -53,6 +53,13 @@ void lz_decompress_halfwords(void *src, void *dst);
 #define CASE_OVL_HIGH case 7: case 8: case 9
 #define OVL_NETDNAS 6
 #define IS_PACKED(ovl) ((ovl) != 4 && (ovl) != 5 && (ovl) != 6)
+#elif defined(VERSION_F2_PAL)   /* 10 on: the languages' overlays, in a slot of their own */
+#define OVL_GAME 3
+#define CASE_OVL_LOW case 2: case OVL_GAME
+#define CASE_OVL_MID case 4: case 6
+#define OVL_MID_IN_GAME 5
+#define CASE_OVL_HIGH case 7: case 8: case 9
+#define OVL_NETDNAS 4
 #elif defined(VERSION_F2)
 #define OVL_GAME 3
 #define CASE_OVL_LOW case 1: case 2: case OVL_GAME
@@ -74,6 +81,9 @@ extern u32 gOverlayAddrs[];           /* where each is read to */
 extern s8 gOverlayLow;              /* overlay at 0x540000, -1 none */
 extern s8 gOverlayHigh;              /* overlay at 0x820000 */
 extern s8 gOverlayMid;              /* overlay at 0x6C0000 */
+#ifdef VERSION_F2_PAL
+extern s8 gOverlayLanguage;         /* the language's overlay */
+#endif
 void apply_overlay_patch(s32 id);        /* apply the patches downloaded for overlay `id` */
 extern u8 gLastNetOverlay[];     /* the network overlay last loaded (4 to 6), also the one to come back to */
 
@@ -132,6 +142,11 @@ void load_overlay(u32 ovl) {
         gOverlayHigh = -1;
         gOverlayMid = -1;
         break;
+#ifdef VERSION_F2_PAL
+    case 1:
+        gOptions.ovl82 = 0;
+        gOverlayHigh = -1;
+#endif
     CASE_OVL_LOW:
         slot = &gOverlayLow;
         if (ovl == gOverlayLow) {
@@ -145,12 +160,22 @@ void load_overlay(u32 ovl) {
         if (gOverlayLow != OVL_GAME && gOverlayLow != 1 && gOverlayLow != -1) {
             return;
         }
+#ifdef VERSION_F2_PAL
+        if (gOptions.unkF4 == 0) {
+            return;
+        }
+#endif
         slot = &gOverlayMid;
         break;
     case OVL_MID_IN_GAME:
         if (gOverlayLow != OVL_GAME) {
             return;
         }
+#ifdef VERSION_F2_PAL
+        if (gOptions.unkF4 == 0) {
+            return;
+        }
+#endif
         slot = &gOverlayMid;
         break;
     CASE_OVL_HIGH:
@@ -159,6 +184,14 @@ void load_overlay(u32 ovl) {
             return;
         }
         break;
+#ifdef VERSION_F2_PAL
+    case 10: case 11: case 12: case 13: case 14:
+        slot = &gOverlayLanguage;
+        if (ovl == gOverlayLanguage) {
+            return;
+        }
+        break;
+#endif
     }
     buf = PS2_RAM(gOverlayAddrs[ovl]);
 #ifdef OVERLAYS_BY_NUMBER

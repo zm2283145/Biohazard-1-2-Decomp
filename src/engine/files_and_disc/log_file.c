@@ -23,9 +23,15 @@ s32 flLogOut(char *fmt, ...) {
     ap = ((char *)__builtin_next_arg(fmt) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8));
     vsprintf(buf, fmt, ap);
     p = buf + strlen(buf);
+#ifdef VERSION_F2_PAL
+    *p++ = 13;
+    *p++ = 10;
+    *p = 0;
+#else
     p[0] = 13;
     p[1] = 10;
     p[2] = 0;
+#endif
     if (D_00239F04 != 0) {
         flFileWrite((s8 *)D_00223AC0, D_00223AD0, strlen(D_00223AD0));
         D_00239F04 = 0;

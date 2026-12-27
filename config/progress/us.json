@@ -1,21 +1,21 @@
 {
-  "inputs": "2b435231bfdb63960fbf0a4085ec60acf68b0644c0681c28805c4c6c89d966b2",
+  "inputs": "3e6eb2970a431a6cfdf695272e0df44cc3cfbbb88b6b097bc214cd2e863499df",
   "tools": {
     "us_gameplay.py": "e852e6dae59ac7cbc4ba3c6172d023d29e5eba2e733b1e1ac87d25eb4fcf5030",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_functions.py": "4014e4568edb4dd8ba413955952166dc3e2fccd7212b0176321ff02022ce5e7a",
     "region_progress.py": "3c6ddf4d21ffb7a88c3ff607fda71c9750709d941e57c78cacca0b9cc6a33b2b",
-    "region_only.py": "3f1c04d1ba3890e5da440a903bd5593db97064c4975a2d26e25e1085de3262ed"
+    "region_only.py": "80a73d3a2ac5426fb9e5f21bb369efe3ae7311df5de1a3637344c70579b35dd9"
   },
   "SLUS_207.65_v1.01": {
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "4b6b7e64503ff978efbb447857cf19afc931d3eea014d49555b2543475135c0f",
-    "objects": "f010e7a9c29a7ee66ca1e619b619d23fc36e8afdfe2c9456b35f0b6dd2659327",
-    "functions": "e46d13e170102fbf56b1ec8d0fd4bd15eaa79505d5418a7328cafe3963e64a99",
-    "regional": "933c8a06d673704946067c9fc5b7caeb880dcab5c79a6b7faabcf77bed33b7bb",
-    "report": "6af848958cb8d7f4af6949c9ab4c3f3f0194281054520f53ad3b72aaa11de40c",
+    "audit": "b567e94c8b36affa145de1647a6dee86269973b538a68b2df35341b87e542094",
+    "objects": "b5bcaa151c78c113735ff6181a80dc35996dfa03bba9ede8ed148ec6223dabc9",
+    "functions": "e5aaa6797663b70fa0eb1bd9bba7ba0d3b1c96b38f025ec1584bdd1d3393d894",
+    "regional": "08d64da82dbb5d4d3d3d96f8d026ae508be0f5b9a96933967a896fb67f7f4c92",
+    "report": "fe5498e12899ea6cb198dd61f44a2a026571386faeb3ce46688b5ef1bb82ea61",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -241,6 +241,11 @@
         "name": "RoomCam_SetRail",
         "address": 7595280,
         "size": 40
+      },
+      {
+        "name": "func_00590D90",
+        "address": 7595360,
+        "size": 56
       },
       {
         "name": "Zone_StartDoorWalkFromKind1",
@@ -748,6 +753,11 @@
         "size": 24
       },
       {
+        "name": "Char_StepPickUp",
+        "address": 7602704,
+        "size": 32
+      },
+      {
         "name": "actor_action_one_states21_22_motion",
         "address": 7602736,
         "size": 24
@@ -1131,6 +1141,7 @@
       "Char_StepSideRoll",
       "Char_StepTiltTurn",
       "Char_TakeHitByKind",
+      "Char_TakePendingHit",
       "Char_UpdateFace",
       "Char_UpdateHeadLook",
       "Coll_AddObjectTriangle",
@@ -1146,6 +1157,7 @@
       "GamePhase_LeaveGame",
       "GamePhase_ShowResults",
       "GamePhase_ShowResultsOnline",
+      "GamePhase_Start",
       "GamePhase_WaitForOnlinePlayers",
       "GameTask_RunPhase",
       "Game_ClearAllSubsystems",
@@ -1195,7 +1207,6 @@
       "apply_resource_health_status_effects_and_local_followups_candidate",
       "bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree",
       "collision_proxy_request_class_zero_actor",
-      "construct_actor_attached_type32_effect_unless_definition_excludes_candidate",
       "copy_default_or_content_3201_item_use_rejection_text_to_shared_buffer_candidate",
       "copy_special_item_description",
       "cycle_ui_subpage",
@@ -1212,6 +1223,7 @@
       "func_005DDFB0",
       "func_0062CF10",
       "func_00631290",
+      "func_00637ED0",
       "func_00651E10",
       "func_00652B30",
       "func_0067B2C0",
@@ -1260,11 +1272,11 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "3385545e888db909a9a14d7e6975002fa244bdf97f6a5cea96863967443033a1",
-    "objects": "2d02224a06524c63e1d759e7b6834a873cacbb35d7aa814f75bf09617d51a4cd",
-    "functions": "c4c404f453ac6ab558a3f9829b3f2e65a53cf6638cbfcf7c69d288b7481e4ceb",
-    "regional": "e75ca5309a3ec84a518ebfa64d5e4a562e2784e4462678922a0cab3de2d105bb",
-    "report": "e913d002ddb0add68b4358d6b5d9b7bcf9a8cd6880e276eac4dbb4baeb41e60b",
+    "audit": "d2a542b72fee5f57b4b4e9c403265d9401394b6f385b94198b4c45b7d0936d55",
+    "objects": "3b01387475cd7f5dbadf963ab55b351e8da9c052a008e718ad98aba11797c356",
+    "functions": "4a2a09c4e6666d3384976a21a79ef03360b557053785df5247c4d66997325f75",
+    "regional": "bc397f308928f4fe779f865aa5d15b367b5fcdcd8ebd96291ea4b27d9de31878",
+    "report": "d0028620cc80cd0f53d03ef287025caf91ff09e3346161309c4da3719a5b7989",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1490,6 +1502,11 @@
         "name": "RoomCam_SetRail",
         "address": 7596048,
         "size": 40
+      },
+      {
+        "name": "func_00590D90",
+        "address": 7596128,
+        "size": 56
       },
       {
         "name": "Zone_StartDoorWalkFromKind1",
@@ -1997,6 +2014,11 @@
         "size": 24
       },
       {
+        "name": "Char_StepPickUp",
+        "address": 7603472,
+        "size": 32
+      },
+      {
         "name": "actor_action_one_states21_22_motion",
         "address": 7603504,
         "size": 24
@@ -2380,6 +2402,7 @@
       "Char_StepSideRoll",
       "Char_StepTiltTurn",
       "Char_TakeHitByKind",
+      "Char_TakePendingHit",
       "Char_UpdateFace",
       "Char_UpdateHeadLook",
       "Coll_AddObjectTriangle",
@@ -2396,6 +2419,7 @@
       "GamePhase_ScenarioIntro",
       "GamePhase_ShowResults",
       "GamePhase_ShowResultsOnline",
+      "GamePhase_Start",
       "GamePhase_WaitForOnlinePlayers",
       "GameTask_RunPhase",
       "Game_ClearAllSubsystems",
@@ -2446,7 +2470,6 @@
       "apply_resource_health_status_effects_and_local_followups_candidate",
       "bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree",
       "collision_proxy_request_class_zero_actor",
-      "construct_actor_attached_type32_effect_unless_definition_excludes_candidate",
       "copy_default_or_content_3201_item_use_rejection_text_to_shared_buffer_candidate",
       "copy_special_item_description",
       "cycle_ui_subpage",
@@ -2463,6 +2486,7 @@
       "func_005DDFB0",
       "func_0062CF10",
       "func_00631290",
+      "func_00637ED0",
       "func_00651E10",
       "func_00652B30",
       "func_0067B2C0",
@@ -2512,10 +2536,10 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "c4fa979f77decf642b326c5b785de8c6a1c267f9df119ae1a7cfe1887898a4be",
-    "objects": "853f306cf759766524d721bd46e03cab00817a8262d8f577671a56f6071e6613",
-    "functions": "918a3be0725212d712415394182c5d483ada1177b386c4ca3ea3fc2c684a2fd6",
-    "regional": "2673255c31d4c12c720bbeb4c5d093e191a60cbfc4fa8057f8a89226a6b3443e",
-    "report": "50ff251c4c0e0097885b131e2969e964b39420abe08ef4539fed0794bf9cfe78",
+    "objects": "77cfbb1f56884c2495c7d10fdbddbf0967a732c146f617e6a0c934a6db68c318",
+    "functions": "54abfb215055d2d431462fd372ac781a6af4805165e1e236941687d612ad61e3",
+    "regional": "933ca05f00cfbda2a8f468d62b0538bf3801463b044474aa9001f5c43fa11b19",
+    "report": "1139b8c43bb04527a3d9cbde7e426c3a37fbde74a249c99249171dd5f65fc450",
     "tables": [
       {
         "name": "Actor_PlaceAtSwitch",

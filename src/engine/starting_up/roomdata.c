@@ -52,6 +52,12 @@ void read_room_rdt(void) {
     }
 }
 
+#ifdef VERSION_F2_PAL
+#define COPY1 copy[1]
+#else
+#define COPY1 (*copy1)
+#endif
+
 /* Loads the room's RDT file, turns its section offsets into pointers and runs each section's loader.
    Both games. */
 void load_relocate_dispatch_room_sections(void) {
@@ -62,7 +68,9 @@ void load_relocate_dispatch_room_sections(void) {
     u32 *parts;
     RoomPart *p;
     u32 i;
+#ifndef VERSION_F2_PAL
     u8 **copy1;
+#endif
     s32 *size1;
 
     memset(gOptions.unk60, 0, 0x300000);
@@ -73,7 +81,9 @@ void load_relocate_dispatch_room_sections(void) {
     parts = (u32 *)o->unk60;
     p = D_00218F20;
     size1 = &size[1];
+#ifndef VERSION_F2_PAL
     copy1 = &copy[1];
+#endif
     size[0] = 0;
     copy[0] = (u8 *)((u32)gOptions.unk60 + 0x180000);
     copy[0] = (u8 *)(((u32)copy[0] + 3) & ~3);
@@ -83,8 +93,8 @@ void load_relocate_dispatch_room_sections(void) {
             e = &parts[p->part * 2];
             if (e[0] != 0 && e[1] != 0) {
                 if (p->slot == 1) {
-                    *copy1 = copy[0] + size[0];
-                    *copy1 = (u8 *)(((u32)*copy1 + 3) & ~3);
+                    COPY1 = copy[0] + size[0];
+                    COPY1 = (u8 *)(((u32)COPY1 + 3) & ~3);
                 }
                 flMemcpy(copy[p->slot], (void *)e[0], e[1]);
                 size[p->slot] = e[1];
@@ -104,12 +114,12 @@ void load_relocate_dispatch_room_sections(void) {
                 break;
             case 1:
                 if (*size1 != 0) {
-                    p->fn(*copy1);
+                    p->fn(COPY1);
                 }
                 break;
             case 2:
                 if (size[0] != 0 && *size1 != 0) {
-                    p->fn(copy[0], *copy1);
+                    p->fn(copy[0], COPY1);
                 }
                 break;
             }

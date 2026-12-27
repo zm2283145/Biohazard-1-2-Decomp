@@ -200,19 +200,21 @@ extern u8 gPlayers[];
 
 /* Once the game is idle, updates each player object that is flagged and clears its flag.
    File 2 only. */
+typedef struct {
+    u8 unk0[0x7545];
+    u8 flag[4];
+} FlaggedPlayers;
+
 void update_flagged_player_objects(void) {
-#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
-    u8 *flag;
-#endif
     u32 i;
     u8 cur;
 
     if (is_session_offline() == 1) {
         for (i = 0; i < D_0023BE14; i++) {
 #if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
-            flag = &(D_4747E0 + i)[0x7545];
+            u8 *flag = &((FlaggedPlayers *)D_4747E0)->flag[i];
 
-            if ((D_4747E0 + i)[0x7545] != 0) {
+            if (*flag != 0) {
                 func_543780(gPlayers + i * 0x1100);
                 *flag = 0;
             }

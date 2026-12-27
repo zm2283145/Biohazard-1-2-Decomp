@@ -132,6 +132,13 @@ char *decode_event_list_text(s32 file, s32 item) {
     return D_00308F30;
 }
 
+/* The size of one description in the list file. */
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+#define DESCRIPTION_SIZE 0x100
+#else
+#define DESCRIPTION_SIZE 0x108
+#endif
+
 /* Returns the name of description number n, read from the description list file and converted for the font; NULL
    when that file is not loaded. The collection's record page lists the descriptions that were found.
    File 1 only. */
@@ -139,7 +146,7 @@ char *decode_description_name(s32 n) {
     if (D_00306654[0] == 0) {
         return NULL;
     }
-    decode_ff_xor_message_string(D_00306654[0] + n * 0x108 + 4, D_00308E30);
+    decode_ff_xor_message_string(D_00306654[0] + n * DESCRIPTION_SIZE + 4, D_00308E30);
     return D_00308E30;
 }
 
