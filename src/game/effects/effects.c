@@ -198,7 +198,7 @@ void func_005B99B0(Obj250L *e);
    Both games. */
 void func_005B99B0(Obj250L *e) {
     DrawObjFull *o = e->target;
-#if defined(VERSION_F2) || defined(VERSION_F1_US)
+#if defined(VERSION_F2) || defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
     SplashBone *d;
     SplashState *st = (SplashState *)&e->partIds;
 #else

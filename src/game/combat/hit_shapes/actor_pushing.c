@@ -307,10 +307,17 @@ void push_actor_pair_apart(s8 ki, s8 kj, f32 *push) {
    90 in File 2, and an enemy what its type does (gEnemyWeightsOffline offline, gEnemyWeightsOnline online).
    Both games. */
 u8 get_actor_weight(void *actor) {
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+    /* match: SLES_515.89 needs the weight declared before the copy of the table */
+    DrawObjFull *obj = actor;
+    u8 weight = 0;
+    Bytes8 partnerWeights = gPartnerWeights;
+#else
     DrawObjFull *obj = actor;
     /* match: the table is copied into a local first, as the original does */
     Bytes8 partnerWeights = gPartnerWeights;
     u8 weight = 0;
+#endif
 
     switch (obj->type) {
     case 0:

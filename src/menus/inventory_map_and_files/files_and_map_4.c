@@ -126,7 +126,7 @@ loop: {
         qp = &q;
         if (tex != 0) {
             set_blend_mode(4, 5);
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
             flSetRenderState(0x63, 0);
 #else
             flSetRenderState(0x63, 0x10000);
@@ -167,8 +167,8 @@ test:
     if (i < n) {
         goto loop;
     }
-#ifdef VERSION_F2
-    /* File 2 turns state 0x63 back on once, after the sprites. */
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
+    /* File 2 and SLES_515.89 turn state 0x63 back on once, after the sprites. */
     flSetRenderState(0x63, 0x10000);
 #endif
 }

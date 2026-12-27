@@ -497,6 +497,12 @@ s32 Char_CheckZonesAndIdle(DrawObjFull *o) {
         return 1;
     }
     if (o->doorPending) {
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+        /* SLES_515.89 closes the player's status screen first, as File 2 does (type 0 is a player). */
+        if (o->type == 0 && !o->isNpc) {
+            clear_gameplay_ui_owner_gate_and_close_candidate();
+        }
+#endif
         switch (o->motionKind) {
         case 0x16:
             o->doorPending = 0;

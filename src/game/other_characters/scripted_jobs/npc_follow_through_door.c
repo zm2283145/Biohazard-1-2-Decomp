@@ -19,15 +19,15 @@
 /* Unless held (0xBA0 & 0x80000): its mode 0xFB7 becomes m (restarting its actions if it changes),
    and it's shown. */
 #define NPC_MODE(n, m)                      \
-    if (!((n)->unkBA0 & 0x80000)) {         \
-        if ((n)->unkFB7 != (m)) {           \
+    if (!((n)->status & 0x80000)) {         \
+        if ((n)->way != (m)) {           \
             (n)->act[0] = 0;                \
             (n)->act[1] = 0;                \
             (n)->act[2] = 0;                \
             (n)->act[3] = 0;                \
-            (n)->unkFB8[0] = 0;             \
+            (n)->wayStep[0] = 0;            \
         }                                   \
-        (n)->unkFB7 = (m);                  \
+        (n)->way = (m);                     \
         (n)->visible = 1;                   \
     }
 

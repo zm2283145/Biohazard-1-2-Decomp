@@ -204,6 +204,8 @@ void GamePhase_ScenarioIntro(void) {
 s32 IsMarkInGame(void) {
     s32 i;
 
+#ifndef VERSION_F1_PAL
+    /* SLES_515.89 has no online play and no roster to read: it only looks at the players. */
     if (get_session_mode_byte() == 1) {
         for (i = 0; i < 4; i++) {
             if (D_00825400[i][0] == CHARACTER_MARK) {
@@ -212,6 +214,7 @@ s32 IsMarkInGame(void) {
         }
         return 0;
     }
+#endif
     for (i = 0; i < D_0023BE14; i++) {
         if (gPlayers[i].character == CHARACTER_MARK) {
             return 1;

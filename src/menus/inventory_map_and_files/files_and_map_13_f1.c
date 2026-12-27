@@ -106,15 +106,40 @@ extern u8 D_0048C026[];
 s32 test_room_seen(s32 unused, s32 room) {
     MapData *m = &gMapData;
 
+#ifdef VERSION_F1_PAL
+    /* SLES_515.89 has File 2's form. */
+    if (gMapData.loaded == 0) {
+        return 0;
+    }
+    return m->seen[room] != 0;
+#else
     if (gMapData.loaded != 0 && m->seen[room] != 0) {
         return 1;
     }
     return 0;
+#endif
 }
 
 /* Loads the map display's pictures and message table, with the map definition when which is 1 and the files screen's
    otherwise; -1 loads again whichever was loaded last.
    File 1 only. */
+#ifdef VERSION_F1_PAL
+/* SLES_515.89 has File 2's loader of the screens' data (start_screen_data_load), and this function is File 2's. */
+s32 start_screen_data_load(s32 mode);
+
+void load_item_message_files(s32 which) {
+    if (D_0048BF88[0] == 0) {
+        if (which != 1) {
+            which = 0;
+        }
+        start_screen_data_load(which);
+        if (which == 1) {
+            gMapDefinition->unk2C = 0;
+            gMapDefinition->unk2E = 0;
+        }
+    }
+}
+#else
 void load_item_message_files(s32 which) {
     char name[0x100];
     char *p;
@@ -251,6 +276,7 @@ void load_item_message_files(s32 which) {
         D_0023BFB4 = load_menu_icon_images();
     }
 }
+#endif
 
 /* Returns the first string of entry n of the special items' message table, stored with every byte inverted, decoded
    into D_00720770; NULL when the table is not loaded.
@@ -305,11 +331,21 @@ void fill_item_cell_text(ItemSlot *item, InvCell *out);
    File 1 only. */
 void func_006AE0F0(s32 n) {
     /* match: p declared first and storage assigned to cell before p's last read keep p in s0 and cell in s4 */
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+    /* match: SLES_515.89 needs this order of the locals, and one more pointer */
+    DrawObjFull *p;
+    s32 i;
+    InvCell *cell;
+    u8 *ids;
+    u8 flag;
+    u8 *more;
+#else
     DrawObjFull *p;
     u8 *ids;
     s32 i;
     InvCell *cell;
     u8 flag;
+#endif
 
     p = &gPlayers[n];
     cell = D_0023BFBC->items[n];
@@ -329,6 +365,20 @@ void func_006AE0F0(s32 n) {
             ids++;
             cell++;
         }
+#ifdef VERSION_F1_PAL
+        /* SLES_515.89 walks the extra pockets with a pointer of its own. */
+        more = &p->extraItems[1];
+        for (; i < D_0023BFBC->unk3109[n]; i++) {
+            if (*more != 0) {
+                fill_item_cell_text(&gRoomItems[*more], cell);
+            } else {
+                memset(cell, 0, sizeof(InvCell));
+            }
+            more++;
+            cell++;
+        }
+        return;
+#else
         ids = &p->extraItems[1];
         for (; i < D_0023BFBC->unk3109[n]; i++) {
             if (*ids != 0) {
@@ -340,6 +390,7 @@ void func_006AE0F0(s32 n) {
             cell++;
         }
         return;
+#endif
     }
     for (i = 0; i < D_0023BFBC->unk3109[n]; i++) {
         if (*ids != 0) {
@@ -421,6 +472,9 @@ void register_menu_draw(void);
 u8 count_found_files(void);
 s32 open_file_by_number(s32 n);
 
+#ifdef VERSION_F1_PAL
+s32 scenario_silences_map_close(void);
+#endif
 /* Opens the status menu in `mode` (the low half of a; the high half is the file to show in mode 3) for `player`: 0
    the items, 1 the map (only in scenarios 1, 2, 0x1C, 0x23 and 0x29), 2 the next page, 3 a file, 4 the files, 5 the
    files again. Except in mode 4, it does nothing while the menu is closed for good or busy, and first clears the timed
@@ -458,7 +512,7 @@ void func_006AE420(s32 a, u8 player) {
     case 0:
         if (FIELD(o, u8, 0x54F) == 9) {
             for (i = 0; i < 4; i++) {
-                if (FIELD((u8 *)o + i, u8, 0xC84) == 0) {
+                if (FIELD((u8 *)o + i, u8, CHR(0xC84)) == 0) {
                     D_00389740[0] = i;
                     break;
                 }
@@ -493,11 +547,19 @@ void func_006AE420(s32 a, u8 player) {
         load_item_message_files(mode);
         m->mode = 2;
         FIELD(gMapDefinition, f32, 0x6C) = 1.0f;
+#ifdef VERSION_F1_PAL
+        /* SLES_515.89 has the test in a function of its own (regional/menus/screen_data_pal.c). */
+        if (scenario_silences_map_close() != 0) {
+            close_status_menu();
+            return;
+        }
+#else
         if (gOptionsScenario[0] != 1 && gOptionsScenario[0] != 2 && gOptionsScenario[0] != 0x1C &&
             gOptionsScenario[0] != 0x29 && gOptionsScenario[0] != 0x23) {
             close_status_menu();
             return;
         }
+#endif
         request_bank_zero_sound_event_four();
         break;
     case 2:

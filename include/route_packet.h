@@ -49,7 +49,7 @@ typedef struct {
 } DoorRec;
 
 extern u8 gNetMsg[];
-extern u8 gEnemyPool[][VER(3472, 3504)];
+extern u8 gEnemyPool[][ENEMY_SIZE];
 
 s32 is_session_submode_1_or_2(void);
 u8 *encode_float_xyz(f32 *pos, u8 *out, s8 unused, s8 *flag);
@@ -116,7 +116,7 @@ typedef struct {
 } DoorRec;
 
 extern u8 gNetMsg[];
-extern u8 gEnemyPool[][VER(3472, 3504)];
+extern u8 gEnemyPool[][ENEMY_SIZE];
 
 s32 is_session_submode_1_or_2(void);
 u8 *encode_float_xyz(f32 *pos, u8 *out, s8 unused, s8 *flag);

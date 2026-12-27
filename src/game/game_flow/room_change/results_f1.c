@@ -90,6 +90,16 @@ u8 *ResultScreen_DecodeLine(s32 page, s32 line);
 void ResultScreen_DrawCursor(void);
 s32 sprintf(char *dst, const char *fmt, ...);
 
+/* The picture GamePhase_ShowResults shows. SLES_515.89 has one function for it and for the error picture
+   (ErrorPicture_Draw, screen_pictures.c); the Japanese disc has SaveNotice_Draw below. */
+#ifdef VERSION_F1_PAL
+void ErrorPicture_Draw(void);
+void Frame_RunSystemFrames(s32 n);
+#define SAVE_NOTICE_DRAW() ErrorPicture_Draw()
+#else
+#define SAVE_NOTICE_DRAW() SaveNotice_Draw()
+#endif
+
 /* match: `p` is the step byte's address, taken before the switch (the original keeps it in a3) and used by case
    three's increment. */
 /* Phase 13, after a scenario: in session mode 1 it hands over to GamePhase_ShowResultsOnline; otherwise it only
@@ -99,10 +109,13 @@ void GamePhase_ShowResults(void) {
     GameState *g;
     s8 *p;
 
+#ifndef VERSION_F1_PAL
+    /* SLES_515.89 has no online play, so no hand-over. */
     if (get_session_mode_byte() == 1) {
         GamePhase_ShowResultsOnline();
         return;
     }
+#endif
     g = D_0023AAD4;
     p = &g->step;
     switch (*p) {
@@ -142,7 +155,7 @@ void GamePhase_ShowResults(void) {
             func_001C0940(2, 1);
             D_0023AAD4->step++;
         }
-        SaveNotice_Draw();
+        SAVE_NOTICE_DRAW();
         break;
     case 7:
         if (func_001C0C20() == 0) {
@@ -150,16 +163,19 @@ void GamePhase_ShowResults(void) {
             AreaFade_Start(9);
             D_0023AAD4->step2 = 0xA;
         }
-        SaveNotice_Draw();
+        SAVE_NOTICE_DRAW();
         break;
     case 8:
         if (--g->step2 == 0) {
+#ifdef VERSION_F1_PAL
+            Frame_RunSystemFrames(3);
+#endif
             AreaFade_ResetAndClearPause();
             SaveNotice_ReleasePicture();
             D_0023AAD4->step2 = 0xA;
             D_0023AAD4->step++;
         } else {
-            SaveNotice_Draw();
+            SAVE_NOTICE_DRAW();
         }
         break;
     case 9:
@@ -175,9 +191,10 @@ void GamePhase_ShowResults(void) {
 }
 
 /* Releases the error picture (resource 0x4000).
-   File 1 only. */
+   File 1 only. SLES_515.89 does not have it: the disc keeps the error picture under the save picture's key
+   (ERROR_PICTURE), so SaveNotice_ReleasePicture releases both and the disc's code calls that. */
 void ErrorPicture_Release(void) {
-    release_assets_by_key_range(ERROR_PICTURE, 1);
+    release_assets_by_key_range(0x4000, 1);
     flCompact();
 }
 

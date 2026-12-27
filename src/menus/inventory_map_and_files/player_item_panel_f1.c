@@ -51,6 +51,19 @@ void draw_player_item_grid(s32 player, s32 slot);
 /* Draws one character's status card, item slot frames, cursor highlights, item icons and special slot on the item screen.
    File 1 only. */
 void draw_player_item_panel(s32 player, s32 slot) {
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+    /* match: the disc's code needs this order of the locals */
+    s32 i;
+    DrawObjFull *o;
+    UiSprite *p;
+    UiSprite *hl;
+    s16 *px;
+    s16 *py;
+    AtlasEntry *e;
+    UiSprite s;
+    s32 j;
+    u32 color;
+#else
     UiSprite s;
     DrawObjFull *o;
     UiSprite *p;
@@ -61,6 +74,7 @@ void draw_player_item_panel(s32 player, s32 slot) {
     s32 i;
     s32 j;
     u32 color;
+#endif
 
     i = 0;
     p = D_006FEB60;

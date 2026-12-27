@@ -51,6 +51,9 @@ static inline u8 *advance_msg_hdr(u8 *m, TextWindowState *w) {
    load_loading_message set, and mode 1 does nothing while gGame.unk28 is set. Then it runs a frame and sets
    gOptions.unk3E.
    File 1 only. */
+#ifdef VERSION_F1_PAL
+extern s32 gLoadTextMemory[];      /* SLES_515.89: the word after gOptions (see load_loading_message) */
+#endif
 void func_006ABD70(u8 room, u8 kind, s32 unused, s32 mode) {
     TextWindowState *w;
     u8 *msg;
@@ -73,7 +76,12 @@ void func_006ABD70(u8 room, u8 kind, s32 unused, s32 mode) {
     D_007209B0.active = 1;
     w = &D_007209B0;
     D_007209B0.timer = 0x17;
+#ifdef VERSION_F1_PAL
+    /* SLES_515.89 keeps the font in the load text memory, and shows one line: the name. */
+    D_007209B0.speakerGlyphs = set_up_font_over_vram(6, gLoadTextMemory[0] + 0x2000);
+#else
     D_007209B0.speakerGlyphs = set_up_font_over_vram(6, gOptions.unk48 + 0x216000);
+#endif
     if (mode == 0) {
         msg = (u8 *)D_0023BFC8;
         msg = advance_msg_hdr(msg, w);
@@ -97,9 +105,13 @@ void func_006ABD70(u8 room, u8 kind, s32 unused, s32 mode) {
         }
         w->index = i;
         set_window_text_en(w, w->en + w->index * 0x40);
+#ifdef VERSION_F1_PAL
+        expand_glyph_pictures(w->speaker, w->speakerGlyphs);
+#else
         w->textGlyphs = expand_glyph_pictures(w->speaker, w->speakerGlyphs);
         set_window_text_jp(w, w->jp + w->index * 0x80);
         expand_glyph_pictures(w->text, w->textGlyphs);
+#endif
     } else {
         msg = (u8 *)D_0023BFC8;
         r = msg + ((s32 *)msg)[2];
@@ -120,9 +132,13 @@ void func_006ABD70(u8 room, u8 kind, s32 unused, s32 mode) {
             w->text[i] = 0;
         }
         String_CopyInverted((char *)r + 0x28, w->speaker);
+#ifdef VERSION_F1_PAL
+        expand_glyph_pictures(w->speaker, w->speakerGlyphs);
+#else
         w->textGlyphs = expand_glyph_pictures(w->speaker, w->speakerGlyphs);
         String_CopyInverted((char *)r + 8, w->text);
         expand_glyph_pictures(w->text, w->textGlyphs);
+#endif
         w->timer = 0x80;
     }
     Frame_RunSystemFrames(1);

@@ -80,7 +80,7 @@ void report_item_transfer(DrawObjFull *o, s32 owner, s32 item) {
                 Log_EventRecordWithValues(0xB, gRoomItemId[(u8)item * 30],
                     (u16)(((D_00476888[index * 0x1100] & 0xF) << 12) | (*(u16 *)(D_0047B7F8 + index * 0x1100) & 0xFFF)));
 #else
-                Log_EventRecordWithValues(0xB, gRoomItemId[(u8)item * 30], D_00476888[index * 0x10E0]);
+                Log_EventRecordWithValues(0xB, gRoomItemId[(u8)item * 30], D_00476888[index * CHARACTER_SIZE]);
 #endif
             }
             if (is_locally_controlled_actor((DrawObjFull *)(gPlayers + (index - 1) * CHARACTER_SIZE)) == 1) {

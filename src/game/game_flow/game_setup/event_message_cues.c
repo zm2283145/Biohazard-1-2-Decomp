@@ -267,12 +267,6 @@ void Msg_TickCue(void) {
 
 extern u8 *D_0023A948[2];
 
-#ifdef VERSION_F1_PAL
-/* SLES_515.89 keeps the message's frame count in a variable of its own, and its cue table 0x10000 into the speech
-   memory. (The name is ours: the Japanese game has no such variable.) */
-extern u16 gMsgFramesPal;
-#endif
-
 /* Same as Msg_StartDueCues, timed by the message work that gMsgWorkPtr points to and reading the lines from the
    room's speech data.
    Both games. */
@@ -289,25 +283,21 @@ void MsgPlay_StartDueCues(void) {
     if (e == NULL) {
         return;
     }
-#ifdef VERSION_F1_PAL
-    now = gMsgFramesPal;
-#else
     now = gMsgWorkPtr->frames;
-#endif
     t = e->time;
     if (gOptions.halfRate != 0) {
         t >>= 1;
         now >>= 1;
     }
     if (t == now) {
-#ifdef VERSION_F1_PAL
-        base = (u8 *)((s32 *)gOptions.speech + 0x4000);
-#else
         base = gOptions.speech;
-#endif
         tab = (s32 *)(base + 4);
         memset(&gMsgCueFx, 0, sizeof(gMsgCueFx));
+#ifdef VERSION_F1_PAL
+        if (tab[gMsgCueFx.index * 2] != 0) {    /* SLES_515.89 reads the entry through the index it has just cleared */
+#else
         if (*tab != 0) {
+#endif
 #ifdef VERSION_F2
             if (gOptions.halfRate != 0) {
                 gMsgCueFx.dur = e->dur / 2;
@@ -320,11 +310,21 @@ void MsgPlay_StartDueCues(void) {
             gMsgCueFx.index = e->fx;
             gMsgCueFx.data = (s32 *)(base + tab[gMsgCueFx.index * 2]);
             n = tab[gMsgCueFx.index * 2 + 1];
+#ifdef VERSION_F1_PAL
+            if (n != 0 && n < 4) {    /* SLES_515.89 shows one to three lines only */
+                pp = D_0023A948 + n - 1;
+                for (i = 0; i < n; i++) {
+                    create_text_message_unless_suppressed(0, 0, *pp + i * 0x16, S32Val(gMsgCueFx.dur), 0x18,
+                            base + gMsgCueFx.data[i]);
+                }
+            }
+#else
             pp = D_0023A948 + n - 1;
             for (i = 0; i < n; i++) {
                 create_text_message_unless_suppressed(0, 0, *pp + i * 0x16, S32Val(gMsgCueFx.dur), 0x18,
                         base + gMsgCueFx.data[i]);
             }
+#endif
         }
         e++;
         if (e->time == 0xFFFF) {

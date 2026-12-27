@@ -44,6 +44,14 @@ void set_session_byte_3243CD(void);
 void Scenario_LoadAllResources(void);
 void restore_saved_players(void);
 
+#ifdef VERSION_F1_PAL
+/* SLES_515.89 only: the game runs at 50 frames a second there, so every so often (gOptions.unkCF reaching 4
+   while gOptions.unkCE is 1) the phase runs twice in a frame. */
+extern s32 gPhaseRanTwice;         /* the second run of this frame is done */
+void GameTask_ReadPadsAgain(void);  /* reads the controllers for the second run (SLES_515.89 only, 0x5BA510) */
+void Fade_StepFullAndArea(void);
+#endif
+
 #ifdef VERSION_F2
 s32 func_1AC0A0(void);
 void func_1AC0F0(void);
@@ -62,6 +70,11 @@ void GamePhase_LeaveGame(void);
    (phase 15 returns before the end-of-frame work); File 2 skips the phase while func_1AC0A0() is not 0.
    Both games. */
 void GameTask_RunPhase(void) {
+#ifdef VERSION_F1_PAL
+    /* SLES_515.89 runs the phase a second time in the same frame when it is due (see the end). */
+    gPhaseRanTwice = 0;
+again:
+#endif
     route_session_op_810200_or_811DE0();
 #ifdef VERSION_F2
     if (func_1AC0A0() == 0) {
@@ -145,6 +158,14 @@ void GameTask_RunPhase(void) {
     func_1AC0F0();
 #endif
     route_session_op_810840_or_812920();
+#ifdef VERSION_F1_PAL
+    if (gOptions.unkCE == 1 && gOptions.unkCF == 4 && gPhaseRanTwice == 0) {
+        GameTask_ReadPadsAgain();
+        gPhaseRanTwice = 1;
+        Fade_StepFullAndArea();
+        goto again;
+    }
+#endif
 }
 
 /* The game task's callback: step 0 starts the task (GameTask_Init), step 1 runs the game phase each frame

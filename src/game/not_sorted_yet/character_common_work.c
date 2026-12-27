@@ -217,6 +217,13 @@ void Char_UpdateHeldItem(DrawObjFull *o) {
             func_0062CF10(o, item);
         }
     } else {
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+        /* SLES_515.89, as File 2: another player's item that could not be used (its flag 0x40, func_00581A00). */
+        if (o->type == 0 && (gRoomItems[item].flags & 0x40) != 0) {
+            request_actor_sound_or_class1_remap(o, 1);
+            return;
+        }
+#endif
         if (o->type == 1) {
             switch (test_owned_resource_use_by_template_flag_priority_candidate(item, o)) {
             case 0:

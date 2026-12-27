@@ -85,6 +85,16 @@
         }                                                                                   \
     }
 
+/* The width the room's name is centred in. */
+#ifdef VERSION_F1_PAL
+#define MAP_NAME_WIDTH 248
+extern s16 gMapLegendX[];               /* 0x6F2F90: the ten legend pieces' x in each language */
+extern s16 gMapLegendW[];               /* 0x6F3010: the five legend words' width in each language */
+extern s16 gMapLegendPictureW[];        /* 0x6F3050: how much of the texture each word takes */
+#else
+#define MAP_NAME_WIDTH 208
+#endif
+
 /* Draws the map screen, a frame: the lines through its middle, the floor shown with its doors and the icons on it, our
    player's arrow when it is on that floor, the other players, the buttons, and the names of the floor and the room in
    the middle.
@@ -118,6 +128,13 @@ void Map_DrawScreen(void) {
     s32 n;
     AtlasEntry *e;
     AtlasEntry *f;
+#ifdef VERSION_F1_PAL
+    s16 *legendX;
+    s16 *legendW;
+    AtlasEntry *word;
+    s32 wide;
+    s32 col;
+#endif
 
 #ifdef VERSION_F2
     SET_UP_SPRITES();
@@ -242,7 +259,13 @@ void Map_DrawScreen(void) {
         }
     }
     list = D_006FEE10;
+#ifdef VERSION_F1_PAL
+    /* SLES_515.89 places the last ten pieces, the legend, by language: all ten get their x, and the second five,
+       the words, their width and the width of their picture, which must not pass the texture's edge. */
+    n = count_sprites(D_006FEE10) - 10;
+#else
     n = count_sprites(D_006FEE10);
+#endif
     for (i = 0; i < n; i++, list++) {
         ui = *list;
         if (ui.id == 24) {
@@ -250,6 +273,26 @@ void Map_DrawScreen(void) {
         }
         draw_ui_sprites(&ui, 1, -1);
     }
+#ifdef VERSION_F1_PAL
+    legendX = &ui.x;
+    legendW = &ui.w;
+    for (; i < n + 10; i++) {
+        ui = *list;
+        *legendX = gMapLegendX[gOptions.unk3D * 10 + (i - n)];
+        list++;
+        if (i >= n + 5) {
+            col = i - (n + 5);
+            *legendW = gMapLegendW[gOptions.unk3D * 5 + col];
+            wide = gMapLegendPictureW[gOptions.unk3D * 5 + col];
+            word = &D_006FE570[ui.id];
+            if (wide + word->u > 0x80) {
+                wide = 0x80 - word->u;
+            }
+            word->w = wide;
+        }
+        draw_ui_sprites(&ui, 1, -1);
+    }
+#endif
     if (gMapDefinition->nused > 1) {
 #ifdef VERSION_F2
         if (is_jim_in_underbelly_room_4() == 0)
@@ -270,7 +313,7 @@ void Map_DrawScreen(void) {
             set_active_font_packed_rgba(0x80808080);
             n = strlen(gMapDefinition->floorName);
             if (n != 0) {
-                set_active_font_cursor_xy((208 - n * 9) / 2 + 260, 372);
+                set_active_font_cursor_xy((MAP_NAME_WIDTH - n * 9) / 2 + 260, 372);
                 draw_text_at_cursor((char *)gMapDefinition->floorName);
             }
         }

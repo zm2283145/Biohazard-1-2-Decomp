@@ -1123,7 +1123,12 @@ void update_item_text_task(ItemTextTask *task) {
         display_two_cached_confirmation_strings(1);
         name = func_006AB9D0(d->itemId);
         if (name != NULL) {
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+            /* SLES_515.89 puts the prompt before the name. */
+            sprintf(text, (char *)D_00709CB0, get_interaction_prompt_string(0x1D), name);
+#else
             sprintf(text, (char *)D_00709CB0, name, get_interaction_prompt_string(0x1D));
+#endif
         }
         create_text_message_unless_suppressed(0, 0x50, 0x17C, 1, 0x18, text);
         create_text_message_unless_suppressed(0, 0x50, 0x198, 1, 0x18, get_interaction_prompt_string(0x1E));

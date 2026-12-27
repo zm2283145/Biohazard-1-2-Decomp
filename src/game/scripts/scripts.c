@@ -1514,6 +1514,15 @@ s32 script_op_queue_actor_type_control(u32 *args) {
     me = gGame.playerNo;
 
     for (i = 0; i < 4; i++) {
+#ifdef VERSION_F1_PAL
+    /* SLES_515.89 indexes the players each time, as File 2 does, where the Japanese disc keeps a pointer. */
+        if (kind == gPlayers[i].character) {
+            s = (u8 *)D_0048AC10 + i * 3;
+            s[0x280] = 0;
+            s[0x281] = b;
+            s[0x282] = c;
+            if (me == gPlayers[i].kind) {
+#else
         p = &gPlayers[i];
         if (kind == p->character) {
             s = (u8 *)D_0048AC10 + i * 3;
@@ -1521,6 +1530,7 @@ s32 script_op_queue_actor_type_control(u32 *args) {
             s[0x281] = b;
             s[0x282] = c;
             if (me == p->kind) {
+#endif
                 gScript.unkE0 = 1;
             }
         }

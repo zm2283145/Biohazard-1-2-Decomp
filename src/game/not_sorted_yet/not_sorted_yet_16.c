@@ -84,18 +84,37 @@ void activate_first_linked_entity_kind6a_then_recycle_task_candidate(void *job) 
     Job_Clear(job);
 }
 
+#ifdef VERSION_F1_PAL
+/* SLES_515.89: the widths of the choice cursor on its two words, per language. */
+extern s8 gChoiceCursorWidths[][2];
+#endif
+
 /* NOT USED BY FILE 2: its own is in game/rooms/script_job_hooks_f2.c. */
 /* When hook 0 is set, draws one of two boxes by its job's halfword at 0xC, and clears the hook.
    File 1 only. */
 void draw_choice_cursor(void) {
     u8 *e = (u8 *)gJobHooks[1];
+#ifdef VERSION_F1_PAL
+    s16 width;
+#endif
 
     if (e != NULL && gJobHooks[0] != 0) {
+#ifdef VERSION_F1_PAL
+        /* SLES_515.89: each language has its own widths for the two words, as in File 2. */
+        if (FIELD(e, s16, 0xC) == 0) {
+            width = gChoiceCursorWidths[gOptions.language][0];
+            emit_grid_sized_rectangle_from_signed_coordinates_candidate(0x188, 0x198, width, 1, 0xC0C00000);
+        } else {
+            width = gChoiceCursorWidths[gOptions.language][1];
+            emit_grid_sized_rectangle_from_signed_coordinates_candidate(0x1D0, 0x198, width, 1, 0xC0C00000);
+        }
+#else
         if (FIELD(e, s16, 0xC) == 0) {
             emit_grid_sized_rectangle_from_signed_coordinates_candidate(0x188, 0x198, 2, 1, 0xC0C00000);
         } else {
             emit_grid_sized_rectangle_from_signed_coordinates_candidate(0x1D0, 0x198, 3, 1, 0xC0C00000);
         }
+#endif
         gJobHooks[0] = 0;
     }
 }

@@ -393,6 +393,12 @@ s32 Map_LoadFile(void *buf) {
     return size;
 }
 
+#ifdef VERSION_F1_PAL
+extern s32 gScreenDataEntries[];   /* SLES_515.89: what the screen data loader read */
+extern s32 gMapPictureMemory[];    /* where the map's palettes and lists go */
+s32 Map_InitTexture(s32 a, u8 *p, u32 tbp, MapView *m);   /* regional/menus/map_texture_pal.c */
+#endif
+
 /* NOT USED BY FILE 2: its own is in menus/inventory_map_and_files/files_and_map_port_f2.c. */
 /* Opens the map: loads its file (once per room), reads its header, and sets up the floors
    with the one we are on shown.
@@ -400,12 +406,34 @@ s32 Map_LoadFile(void *buf) {
 s32 open_map_view(MapView *m) {
     u8 cnt[16];
     u8 *buf;
+#ifndef VERSION_F1_PAL
     MapFloor *r;
+#endif
     s32 *hdr;
     u8 *q;
     s32 i;
+#ifdef VERSION_F1_PAL
+    MapFloor *r;    /* match: declared after i here, as in File 2 */
+#endif
     s32 j;
     s32 f;
+#ifdef VERSION_F1_PAL
+    /* SLES_515.89 takes the map from the screen data its loader read (entry 8), as File 2 does, and returns where
+       the free memory starts. */
+    s32 r2;
+    s32 old = gMapPictureMemory[0];
+
+    if (gScreenDataEntries[8] == 0) {
+        return old;
+    }
+    func_003478F0();
+    if (gOptions.unk45 != 1) {
+        return old;
+    }
+    memset(&gMapScreen, 0, 0xD4);
+    hdr = (s32 *)gScreenDataEntries[8];
+    m->file = (u8 *)hdr;
+#else
 
     func_003478F0();
     if (gOptions.unk45 != 1) {
@@ -421,6 +449,7 @@ s32 open_map_view(MapView *m) {
     }
     m->file = buf;
     hdr = (s32 *)buf;
+#endif
     q = m->file + hdr[0];
     m->unk34 = hdr[1];
     m->unk38 = m->file + hdr[2];
@@ -429,7 +458,11 @@ s32 open_map_view(MapView *m) {
     m->unk40 = hdr[5];
     m->unk42 = hdr[6];
     m->unk44 = m->file + hdr[7];
+#ifdef VERSION_F1_PAL
+    r2 = Map_InitTexture(0, q, gOptions.unk_56, m);
+#else
     initialize_map_texture_three_palettes(0, q, gOptions.unk_56, m);
+#endif
     r = gMapScreen.floors;
     m->nused = 0;
     for (i = 0; i < m->nfloors; r++, i++) {
@@ -474,7 +507,11 @@ s32 open_map_view(MapView *m) {
     r = gMapScreen.floors;
     r += m->floor;
     m->unk37 = r->level;
+#ifdef VERSION_F1_PAL
+    return r2;
+#else
     return load_files_screen_data();
+#endif
 }
 
 #ifndef VERSION_F2
@@ -862,9 +899,19 @@ s32 find_npc_model_name_index(s32 id) {
 /* NOT USED BY FILE 2: its own is in menus/inventory_map_and_files/map_screen_loading_f2.c. */
 /* Reloads the map, when there is one.
    File 1 only. */
+#ifdef VERSION_F1_PAL
+/* SLES_515.89 reads its screen data with one loader, as File 2 does (regional/menus/screen_data_pal.c). */
+extern s32 gScreenDataEnd[];   /* where what it read ends */
+extern s32 gScreenDataFree[];  /* the next free place after that */
+#endif
 void reload_map_if_loaded(void) {
     if (gMapDefinition != NULL) {
+#ifdef VERSION_F1_PAL
+        /* SLES_515.89 gives back the memory after the screen data, as File 2 does. */
+        gScreenDataFree[0] = gScreenDataEnd[0];
+#else
         Map_LoadFile(gOptions.mapBuf);
+#endif
         open_map_view(gMapDefinition);
     }
 }
@@ -888,6 +935,32 @@ void String_CopyInverted(s8 *src, s8 *dst) {
    archive) in mode 0, or at the room's map in any other mode, and sets the text window area D_0023BFCC. The original reads
    the options by absolute address.
    File 1 only. */
+#ifdef VERSION_F1_PAL
+/* SLES_515.89 has File 2's form (select_loading_message_pack): the load messages are entry 9 of the screen data,
+   which mode 0 reads (load_screen_data_packs, regional/menus/screen_data_packs_pal.c), and the map is entry 8. */
+extern s32 gScreenDataSizes[];
+extern s32 gLoadTextMemory[];      /* the word after gOptions: the memory the text window area is in */
+void load_screen_data_packs(void);
+
+void load_loading_message(s32 mode) {
+    if (D_0023BB98 != 1) {
+        memset(D_007209B0, 0, sizeof(D_007209B0));
+        D_0023BFCC = gLoadTextMemory[0] + 0x22000;
+        if (mode == 0) {
+            if (gScreenDataSizes[9] == 0) {
+                D_0023BFC8 = 0;
+            } else {
+                load_screen_data_packs();
+                D_0023BFC8 = gScreenDataEntries[9];
+            }
+        } else if (gScreenDataSizes[8] == 0) {
+            D_0023BFC8 = 0;
+        } else {
+            D_0023BFC8 = gScreenDataEntries[8];
+        }
+    }
+}
+#else
 void load_loading_message(s32 mode) {
     char name[0x100];
     u8 *buf;
@@ -925,6 +998,7 @@ void load_loading_message(s32 mode) {
         }
     }
 }
+#endif
 
 /* Clears the text window.
    Both games. */
@@ -937,10 +1011,39 @@ void clear_text_window(void) {
     gOptions.unk3E = 0;
 }
 
+#ifdef VERSION_F1_PAL
+extern s16 gMenuInputPad[];    /* D_00720BE0.pad, by its own address (the disc's code does not go through m) */
+s32 is_session_submode_1_or_2(void);
+#endif
+
 /* copy_controller_to_menu_input: copy controller to menu state.
    Copies the pad's held buttons, repeats and both sticks into the menu state (D_00720BE0), first swapping the two
    buttons that the chosen button layout (gOptions.buttonType) swaps.
    File 1 only. */
+#ifdef VERSION_F1_PAL
+/* SLES_515.89 has File 2's form: the held buttons are the local player's (the first player's when the session is
+   not mode 1 or 2), and no two buttons are swapped. */
+void copy_controller_to_menu_input(void) {
+    Ctrl *c;
+    MapScreen *m;
+
+    m = &D_00720BE0;
+    c = &gMenuPad;
+    gMenuInputPad[0] = D_0048C020[0];
+    if (is_session_submode_1_or_2() == 1) {
+        m->held = gPlayers[gGame.playerNo].ctrl.cur;
+    } else {
+        m->held = gPlayers[0].ctrl.cur;
+    }
+    m->repeat = c->repeat;
+    m->rx = c->rx;
+    m->ry = c->ry;
+    m->rmag = c->rmag;
+    m->lx = c->lx;
+    m->ly = c->ly;
+    m->lmag = c->lmag;
+}
+#else
 void copy_controller_to_menu_input(void) {
     Ctrl *c;
     MapScreen *m;
@@ -975,6 +1078,7 @@ void copy_controller_to_menu_input(void) {
     m->ly = c->ly;
     m->lmag = c->lmag;
 }
+#endif
 
 /* In modes 0 to 2 (D_00723F9F): clears the first four bytes and byte 0x33B4 of the menu state (D_00720BE0).
    Both games. */

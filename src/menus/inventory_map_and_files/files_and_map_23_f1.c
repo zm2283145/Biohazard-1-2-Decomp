@@ -30,7 +30,7 @@ typedef struct {
     s8 extra;
     u8 slot;
     u16 rangeBase;
-    char text[0x40];
+    char text[0x40 + INVCELL_EXTRA];
     u8 *entry;
 } NoticeInfo;
 
@@ -141,15 +141,22 @@ char *get_item_name_text(s32 itemId) {
    0x2710 on belong to the room and take their text from its scene record; an item without text gets a stand-in name.
    File 1 only. */
 void fill_item_cell_text(NoticeMsg *msg, NoticeInfo *out) {
+#if INVCELL_EXTRA
+    /* match: the US and PAL discs need this order of the locals */
+    s32 i;
+    u8 *scene;
+    u8 *entry;
+#else
     u8 *scene;
     u8 *entry;
     u8 *row;
     s32 i;
+#endif
     s32 key;
     u32 first;
     u32 last;
     char descBuf[0x40];
-    char nameBuf[0x40];
+    char nameBuf[0x40 + INVCELL_EXTRA];
 
     out->owner = msg->owner;
     out->itemId = msg->itemId;
@@ -182,9 +189,15 @@ void fill_item_cell_text(NoticeMsg *msg, NoticeInfo *out) {
             out->entry = NULL;
             return;
         }
+#if INVCELL_EXTRA
+        /* The US and PAL discs keep 0x60 bytes for each of the second texts. */
+        strcpy(descBuf, (char *)scene + (i << 6) + 0x84);
+        strcpy(nameBuf, (char *)scene + i * (0x40 + INVCELL_EXTRA) + 0x884);
+#else
         row = scene + (i << 6);
         strcpy(descBuf, (char *)row + 0x84);
         strcpy(nameBuf, (char *)row + 0x884);
+#endif
         out->entry = entry;
     } else {
         if (D_0023BFC0 == NULL) {
@@ -223,19 +236,38 @@ void fill_item_cell_text(NoticeMsg *msg, NoticeInfo *out) {
             return;
         }
         strcpy(descBuf, (char *)D_0023BFC0 + (first << 6) + 0x204);
-        strcpy(nameBuf, (char *)D_0023BFC0 + (first << 6) + 0x2204);
+        strcpy(nameBuf, (char *)D_0023BFC0 + first * (0x40 + INVCELL_EXTRA) + 0x2204);
         out->entry = entry;
     }
     String_CopyInverted(descBuf, out->name);
     String_CopyInverted(nameBuf, out->text);
 }
 
+#ifdef VERSION_F1_US
+extern char gItemNoticeNameFormat[];    /* the player line's format in the other languages */
+extern char gItemNoticeItemFormat[];    /* the item line's format in the other languages */
+#endif
+#ifdef VERSION_F1_PAL
+extern char gItemNoticeTag[];           /* 0x6F8768: the tag that stands for the player's name */
+extern char gItemNoticeItemTag[];       /* 0x6F8738: the tag that stands for the item's name */
+extern char gItemNoticeLineFormat[];    /* 0x6F8740: "%s%s%s" */
+void split_text_at_tag();
+s32 count_text_cells_by_encoding();
+#endif
+
 /* Builds the notice lines for an item picked up by a player (the player's name and the item's name) and queues them
    as on-screen messages.
    File 1 only. */
 void show_item_notice_lines(s32 itemId, u8 slot, u8 isGuest) {
+#ifdef VERSION_F1_PAL
+    char labelBuf[0x80];
+    char itemName[0x80];
+    char fitBuf[0x80];
+    char playerName[0x40];
+#else
     char itemName[0x100];
     char playerName[0x40];
+#endif
     u8 *sceneRec;
     s32 row;
     u8 *entry;
@@ -331,10 +363,33 @@ void show_item_notice_lines(s32 itemId, u8 slot, u8 isGuest) {
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
             create_text_message_unless_suppressed(6, textX, 0x192, 0x5A, 0x14, D_00720910);
         } else {
+#ifdef VERSION_F1_PAL
+            /* SLES_515.89 shows two lines in the other languages too, with the name put where the text's tag is,
+               as File 2 does. */
+            strcpy(labelBuf, (char *)get_inventory_action_help_text_unchecked(0x19));
+            split_text_at_tag(labelBuf, fitBuf, gItemNoticeTag);
+            sprintf(D_00720890, gItemNoticeLineFormat, labelBuf, playerName, fitBuf);
+            strcpy(labelBuf, (char *)get_inventory_action_help_text_unchecked(0x17));
+            split_text_at_tag(labelBuf, fitBuf, gItemNoticeItemTag);
+            sprintf(D_00720910, gItemNoticeLineFormat, labelBuf, itemName, fitBuf);
+            len = count_text_cells_by_encoding(D_00720910) - 8;
+            textX = (0x280 - len * 10) / 2;
+            create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
+            create_text_message_unless_suppressed(6, textX, 0x192, 0x5A, 0x14, D_00720910);
+#elif defined(VERSION_F1_US)
+            /* The US discs show the same two lines as for language 0, from other formats. */
+            sprintf(D_00720890, gItemNoticeNameFormat, playerName, get_inventory_action_help_text_unchecked(0x19));
+            sprintf(D_00720910, gItemNoticeItemFormat, itemName, get_inventory_action_help_text_unchecked(0x17));
+            len = strlen(D_00720910) - 8;
+            textX = (0x280 - len * 10) / 2;
+            create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
+            create_text_message_unless_suppressed(6, textX, 0x192, 0x5A, 0x14, D_00720910);
+#else
             sprintf(D_00720890, D_0070DC50, get_default_character_name_unchecked(gPlayers[slot].character), itemName);
             len = strlen(D_00720890);
             textX = (0x280 - len * 10) / 2;
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
+#endif
         }
         Char_PlayVoiceStream(&gPlayers[slot]);
     } else {
@@ -346,10 +401,33 @@ void show_item_notice_lines(s32 itemId, u8 slot, u8 isGuest) {
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
             create_text_message_unless_suppressed(6, textX, 0x192, 0x5A, 0x14, D_00720910);
         } else {
+#ifdef VERSION_F1_PAL
+            /* SLES_515.89 shows two lines in the other languages too, with the name put where the text's tag is,
+               as File 2 does. */
+            strcpy(labelBuf, (char *)get_inventory_action_help_text_unchecked(0x1A));
+            split_text_at_tag(labelBuf, fitBuf, gItemNoticeTag);
+            sprintf(D_00720890, gItemNoticeLineFormat, labelBuf, playerName, fitBuf);
+            strcpy(labelBuf, (char *)get_inventory_action_help_text_unchecked(0x18));
+            split_text_at_tag(labelBuf, fitBuf, gItemNoticeItemTag);
+            sprintf(D_00720910, gItemNoticeLineFormat, labelBuf, itemName, fitBuf);
+            len = count_text_cells_by_encoding(D_00720910) - 8;
+            textX = (0x280 - len * 10) / 2;
+            create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
+            create_text_message_unless_suppressed(6, textX, 0x192, 0x5A, 0x14, D_00720910);
+#elif defined(VERSION_F1_US)
+            /* The US discs show the same two lines as for language 0, from other formats. */
+            sprintf(D_00720890, D_0070DC28, playerName, get_inventory_action_help_text_unchecked(0x1A));
+            sprintf(D_00720910, gItemNoticeItemFormat, itemName, get_inventory_action_help_text_unchecked(0x18));
+            len = strlen(D_00720910) - 8;
+            textX = (0x280 - len * 10) / 2;
+            create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
+            create_text_message_unless_suppressed(6, textX, 0x192, 0x5A, 0x14, D_00720910);
+#else
             sprintf(D_00720890, D_0070DC50, get_default_character_name_unchecked(gPlayers[slot].character), itemName);
             len = strlen(D_00720890);
             textX = (0x280 - len * 10) / 2;
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
+#endif
         }
     }
 }

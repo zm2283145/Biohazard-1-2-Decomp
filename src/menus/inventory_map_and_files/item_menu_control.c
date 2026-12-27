@@ -617,6 +617,9 @@ static inline s32 takes_two_cells(u8 present) {
     return present & 0x80;
 }
 
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+extern u8 gItemModelShownFlag[];    /* the menu's itemModelShown, by its own label (D_00723F94 on the Japanese disc) */
+#endif
 /* Runs the item page of the in-game menu, a frame: the cursor over the carried items and over the bag, and the actions
    of the item chosen.
    match: the count goes up before the cell is found, and most ends of a step leave the function at once.
@@ -644,7 +647,7 @@ void ItemMenu_Run(void) {
     switch (D_00720BE0.part) {
     case PART_START:
         memset(D_00720B80, 0, 0x5C);
-        memset(D_0023BFBC, 0, 0x3138);
+        memset(D_0023BFBC, 0, MENU_AT(0x3138));    /* the whole menu state */
         D_0023BFBC->sel = gGamePlayerNo[0];
         D_0023BFBC->itemCursor[0] = 4;
         D_0023BFBC->itemCursor[1] = 4;
@@ -842,6 +845,14 @@ void ItemMenu_Run(void) {
 #endif
                     D_0023BFBC->canTake = 1;
                     D_00720B84[0] = &D_0023BFBC->storage[D_00389740.item - 4];
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+                    /* The US and PAL discs show the turning model only while the offered cell holds an item. */
+                    if (D_0023BFBC->unk1CA0.present == 1) {
+                        gItemModelShownFlag[0] = 1;
+                        return;
+                    }
+                    gItemModelShownFlag[0] = 0;
+#endif
                     return;
                 } else if (D_00389740.item < 4) {
                     cell = D_00720B84[0];
@@ -907,8 +918,14 @@ void ItemMenu_Run(void) {
             CHANGE_PAGE();
             D_00720B98[0] = 1;
             place_inventory_cursor(menu->boxRow, &menu->boxRow, D_0023BFBC->sel, 1, 0);
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+    /* match: the US and PAL discs read the row once */
+            D_00720B84[0] = &D_0023BFBC->storage[i = D_00720B8C[0]];
+            D_0023BFBC->unk306B = i;
+#else
             D_00720B84[0] = &D_0023BFBC->storage[D_00720B8C[0]];
             D_0023BFBC->unk306B = D_00720B8C[0];
+#endif
             if (menu->pad & 0x8010) {
                 close_status_menu();
                 return;

@@ -999,6 +999,28 @@ void Coll_GrowPushBox(const f32 *v, f32 *acc) {
    covers them (the same plane, a convex corner, or the same point). Returns how many touched.
    Both games. */
 s16 Coll_ResolveHits(CollSweep *s, f32 *push) {
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+    /* match: the disc's code needs this order of the locals */
+    f32 out[3];
+    f32 v[3];
+    s32 k;
+    s8 face[MOST_HITS];
+    s8 edge[MOST_HITS];
+    s8 kind[MOST_HITS];
+    s8 res[MOST_HITS];
+    s8 nface;
+    s8 nedge;
+    s8 nres;
+    s32 i;
+    f32 acc[6];
+    s32 a;
+    s32 b;
+    s8 dup = 0;     /* match: set here though both loops set it first */
+    s32 found;
+    f32 len;
+    f32 most;
+    s8 no;
+#else
     f32 out[3];
     f32 v[3];
     f32 acc[6];
@@ -1018,6 +1040,7 @@ s16 Coll_ResolveHits(CollSweep *s, f32 *push) {
     f32 len;
     f32 most;
     s8 no;
+#endif
 
     switch (D_0023BECC) {
     case 0:

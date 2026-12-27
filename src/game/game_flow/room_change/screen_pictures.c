@@ -231,18 +231,26 @@ void ResultScreen_DrawPictureCursor(u16 n) {
 }
 
 /* Loads the error picture (Error.tm2) as resource 0x4000 unless it is loaded already.
-   Both games. */
+   Both games. SLES_515.89 does not have it, nor ErrorPicture_Release: the disc keeps one picture under the save
+   picture's key (ERROR_PICTURE), and the save notice's two functions load and release it (see below). */
 void ErrorPicture_Load(void) {
     void *buf;
 
     func_001CFC50();
-    if (rescache_lookup_current(ERROR_PICTURE) == 0) {
+    if (rescache_lookup_current(0x4000) == 0) {
         buf = (void *)gOptions.workMemory;
         if (gfx_decode_image_dispatch(D_0070A7A0, buf, 1, 0) != 0) {
-            rescache_alloc_load_variantA(ERROR_PICTURE, buf);
+            rescache_alloc_load_variantA(0x4000, buf);
         }
     }
 }
+
+#ifdef VERSION_F1_PAL
+/* SLES_515.89's code calls the save notice's functions where the Japanese code calls these two. */
+void SaveNotice_ReleasePicture(void);
+#define ErrorPicture_Load SaveNotice_LoadPicture
+#define ErrorPicture_Release SaveNotice_ReleasePicture
+#endif
 
 #ifdef VERSION_F1
 extern u8 gBootInfo[];
@@ -267,20 +275,46 @@ s32 query_stream_channel_start_ready(s32 a);
 void Movie_PlayEnding(s32 a);
 void conditionally_release_stream_start_wait(s32 a);
 
+#ifdef VERSION_F1_PAL
+/* SLES_515.89's main program: the subtitles of the second ending movie. The Japanese disc has none.
+   Names: worked out from what they do. */
+void EndingSubtitles_Start(void);     /* 0x1B6380: clears the subtitle work and picks the chosen language's lines */
+void EndingSubtitles_Begin(void);     /* 0x1B63F0: called when the movie starts */
+void EndingSubtitles_Update(void);    /* 0x1B6400: once a frame while the movie runs */
+void draw_queued_messages(void);
+void register_unique_render_callback_up(void (*f)(void));
+void unregister_render_callback(void (*f)(void));
+void clear_message_queue(void);
+void set_background_colour(s32 c);
+s32 func_0034B080(u16 scenario);
+#endif
+
 /* Phase 12, how a scenario ends: online delegates to GamePhase_ScenarioEndOnline; offline plays the game-over,
    continue or ending movies (skippable with a button press), stops sound and streams, and enters phase 13 (results).
    File 1 only. */
 void GamePhase_ScenarioEnd(void) {
     GameState *g;
 
+#ifdef VERSION_F1_PAL
+    /* SLES_515.89 has no online play, so no hand-over; it sets the background colour instead. */
+    set_background_colour(0);
+#else
     if (get_session_mode_byte() == 1) {
         GamePhase_ScenarioEndOnline();
         return;
     }
+#endif
     g = &gGame;
     switch (gGame.step) {
     case 0:
+#ifdef VERSION_F1_PAL
+        /* SLES_515.89 notes the scenario and its file in the boot information, where the Japanese disc takes the
+           scenario back from it. */
+        gBootInfo[3] = gOptions.scenario;
+        gBootInfo[6] = func_0034B080(gOptions.scenario);
+#else
         gOptions.scenario = gBootInfo[3];
+#endif
         if (g->unkA6 != 0 && g->unkA7 != 0) {
             clear_frame_callbacks();
             g->step = 3;
@@ -416,6 +450,11 @@ void GamePhase_ScenarioEnd(void) {
         break;
     case 14:
         if (--g->timer == 0) {
+#ifdef VERSION_F1_PAL
+            /* SLES_515.89 shows the second ending movie with subtitles in the chosen language. */
+            EndingSubtitles_Start();
+            register_unique_render_callback_up(draw_queued_messages);
+#endif
             prepare_stream_channel_afs_start(1, 0, (s32)D_0070A7F0, 0);
             g->timer = 150;
             g->step++;
@@ -432,6 +471,9 @@ void GamePhase_ScenarioEnd(void) {
     case 16:
         g->timer--;
         if (Movie_GetState() == 2 || g->timer == 0) {
+#ifdef VERSION_F1_PAL
+            EndingSubtitles_Begin();
+#endif
             conditionally_release_stream_start_wait(1);
             g->step++;
         }
@@ -442,12 +484,26 @@ void GamePhase_ScenarioEnd(void) {
             Movie_Destroy();
             g->timer = 30;
             g->step = 9;
+#ifdef VERSION_F1_PAL
+        } else {
+            EndingSubtitles_Update();
+            if (gCtrl[0] & 0x8000) {
+                unregister_render_callback(draw_queued_messages);
+                clear_message_queue();
+                gOptions.unk3C = 0;
+                Movie_Destroy();
+                g->timer = 30;
+                g->step = 9;
+            }
+        }
+#else
         } else if (gCtrl[0] & 0x8000) {
             gOptions.unk3C = 0;
             Movie_Destroy();
             g->timer = 30;
             g->step = 9;
         }
+#endif
         break;
     }
 }

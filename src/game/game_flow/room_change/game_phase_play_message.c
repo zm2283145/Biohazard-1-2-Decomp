@@ -45,6 +45,10 @@ void func_0068B8E0(void);
 #define STOP_CHANNEL_A VER(1, 0)   /* File 2 stops channels 0 and 1, not 1 and 2 */
 #define STOP_CHANNEL_B VER(2, 1)
 
+#ifdef VERSION_F1_PAL
+s32 Session_GetModeByJump(void);    /* SLES_515.89's main program, 0x1A8600: a jump to get_session_mode_byte */
+#endif
+
 /* Phase 4, a message that is played: fades out, collects the characters, runs the staged message until it ends, then
    reloads the room and goes back to phase 2 (or leaves for phase 12 when the scenario ends).
    Both games; File 2 clears the background before the fade is done, stops channels 0 and 1, skips the session
@@ -184,10 +188,15 @@ void GamePhase_PlayMessage(void) {
         AdxDelete__Fv();
         select_font6_reset_text_workspace();
         ItemSlot_ClearAllReservations();
-#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
+#ifdef VERSION_F2
         func_0068B8E0();
 #endif
         service_room_entity_owner_changes_and_flush_queued_payloads();
+#ifdef VERSION_F1_PAL
+        /* SLES_515.89 then asks for the session mode and drops the answer. The call goes to a jump in the main
+           program (0x1A8600) that leads to get_session_mode_byte. */
+        Session_GetModeByJump();
+#endif
         break;
     }
 }

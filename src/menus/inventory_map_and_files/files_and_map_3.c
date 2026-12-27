@@ -576,6 +576,19 @@ char *get_plain_yes_no_label_unchecked(s32 n);
         } \
     } while (0)
 
+/* The item screen's info area as the US and PAL discs draw it. SLES_515.89 also starts the item's description two
+   dots further left. */
+#ifdef VERSION_F1_PAL
+#define PAL_INFO_TEXT_X 0x98
+#else
+#define PAL_INFO_TEXT_X 0x9A
+#endif
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+#define WEST_INFO_AREA 1
+#else
+#define WEST_INFO_AREA 0
+#endif
+
 /* Draws the bottom info area of the item screen: the picked item's name, the highlighted item's name, count or
    ammo, the combine or exchange prompt (including the yes/no choice), and the item's description line.
    Both games. */
@@ -676,6 +689,25 @@ void func_006B4C70(void) {
                             draw_text_at_cursor(get_plain_yes_no_label_unchecked(1));
                         }
                     }
+#if WEST_INFO_AREA
+                    /* These discs draw the item's name under the prompt only where the prompt is not the question,
+                       and for the items 0x190 to 0x1C1 they only say that the two cannot go together. */
+                } else if (test_same_content_inventory_pair((InvEntry *)sel, (InvEntry *)held) != 0) {
+                    draw_text_at_cursor(get_inventory_action_help_text_unchecked(9));
+                    set_active_font_cursor_xy(0x9A, y + 20);
+                    set_active_font_packed_rgba(0x80508080);
+                    draw_text_at_cursor(buf1);
+                } else if (sel->content < 0x190 || sel->content >= 0x1C2) {
+                    draw_text_at_cursor(get_inventory_action_help_text_unchecked(10));
+                    set_active_font_cursor_xy(0x9A, y + 20);
+                    set_active_font_packed_rgba(0x80508080);
+                    draw_text_at_cursor(buf1);
+                } else {
+                    set_active_font_cursor_xy(0x9A, y);
+                    set_active_font_packed_rgba(0x80808080);
+                    draw_text_at_cursor(get_inventory_action_help_text_unchecked(11));
+                }
+#else
                 } else {
                     if (test_same_content_inventory_pair((InvEntry *)sel, (InvEntry *)held) != 0) {
                         draw_text_at_cursor(get_inventory_action_help_text_unchecked(9));
@@ -686,6 +718,7 @@ void func_006B4C70(void) {
                 set_active_font_cursor_xy(0x9A, y + 20);
                 set_active_font_packed_rgba(0x80508080);
                 draw_text_at_cursor(buf1);
+#endif
             } else {
                 set_active_font_cursor_xy(0x9A, y);
                 set_active_font_packed_rgba(0x80508080);
@@ -698,14 +731,16 @@ void func_006B4C70(void) {
                 draw_text_at_cursor(get_inventory_action_help_text_unchecked(11));
             } else {
                 set_active_font_packed_rgba(0x80508080);
-                draw_text_at_cursor(D_0070DDB8);
+#ifndef VERSION_F1_PAL
+                draw_text_at_cursor(D_0070DDB8);    /* not on SLES_515.89 */
+#endif
             }
         }
         part = D_00720BE1[0];
         if ((part == 1 && D_00720BE2[0] == 0) ||
             (part == 2 && (D_00720BE2[0] == 0 || D_00720BE2[0] == 2))) {
             if (sel->present != 0 && sel->text != NULL) {
-                set_active_font_cursor_xy(0x9A, y + 40);
+                set_active_font_cursor_xy(PAL_INFO_TEXT_X, y + 40);
                 set_active_font_packed_rgba(0x80808080);
                 if (D_00723EE0[0] == 0) {
                     draw_text_at_cursor(sel->text);
@@ -985,6 +1020,261 @@ void draw_options_screen(void) {
     flSetRenderState(0x6C, 1);
     set_blend_mode(4, 5);
 }
+#elif defined(VERSION_F1_PAL)
+char **func_1C1D40(void); /* the quit question's lines */
+char **get_button_hint_text(void); /* the button names */
+char **get_in_game_options_text(void); /* the row labels and setting names */
+
+/* Draws the options screen: the frame, the row labels and each setting's value, the row under the cursor in
+   bright colours. While the quit question is up (or the screen is closing) it draws the question's lines instead.
+   SLES_515.89: File 1's screen with its texts taken from the language tables, as File 2 does. */
+void draw_options_screen(void) {
+    char text[0x88];
+    char letter[8]; /* match: the buffer's size sets where it sits in the frame */
+    u8 *buttons;
+    s32 line;
+    s32 label;
+    s32 x;
+    s32 y;
+    s32 lit;
+    s16 *labelPos;
+    s16 *layoutPos;
+    s16 *valuePos;
+    s32 row;
+    UiSprite *frame;
+    s32 value;
+
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x14);
+    set_active_font_palette_index(0);
+    if ((D_00720BE0->row == 9 && D_00720BE0->phase != 0) || D_00720BE0->row == 0xB) {
+        if (get_session_mode_byte() == 1) {
+            frame = D_006FF350;
+        } else {
+            frame = D_006FF1F0;
+        }
+        draw_ui_sprites(frame, count_sprites(frame) - 3, -1);
+        draw_menu_border();
+        set_active_font_packed_rgba(0x80808080);
+        x = 0x96;
+        y = 0xB4;
+        line = 0;
+        for (; line < 5; line++) {
+            if (line == 1 && get_session_mode_byte() == 1) {
+                continue;
+            }
+            if (line == 2 && get_session_mode_byte() == 0) {
+                continue;
+            }
+            if (line == 4) {
+                x += 0xA0;
+                set_active_font_cursor_xy(x, y);
+                if (D_00720BE0->choice != 0) {
+                    set_active_font_packed_rgba(0x80808080);
+                    draw_text_at_cursor(get_plain_yes_no_label_unchecked(0));
+                    draw_text_at_cursor(D_0070DDB0);
+                    set_active_font_packed_rgba(0x80000080);
+                    draw_text_at_cursor(get_plain_yes_no_label_unchecked(1));
+                } else {
+                    set_active_font_packed_rgba(0x80000080);
+                    draw_text_at_cursor(get_plain_yes_no_label_unchecked(0));
+                    set_active_font_packed_rgba(0x80808080);
+                    draw_text_at_cursor(D_0070DDB0);
+                    draw_text_at_cursor(get_plain_yes_no_label_unchecked(1));
+                }
+            } else {
+                /* A line is left free above the fourth line. */
+                if (line == 3) {
+                    y += 0x14;
+                }
+                set_active_font_cursor_xy(x, y);
+                draw_text_at_cursor(func_1C1D40()[line]);
+            }
+            y += 0x14;
+        }
+        return;
+    }
+    if (get_session_mode_byte() == 1) {
+        frame = D_006FF350;
+    } else {
+        frame = D_006FF1F0;
+    }
+    draw_ui_sprites(frame, count_sprites(frame), -1);
+    draw_menu_border();
+    labelPos = D_006FF4B0[0];
+    /* match: the row counter is set before the label index, outside the loop head, and the position goes through x and
+       y */
+    row = 0;
+    label = 0;
+    for (; row < 7; row++) {
+        x = labelPos[0];
+        y = labelPos[1];
+        labelPos += 2;
+        set_active_font_cursor_xy(x, y);
+        lit = 0;
+        switch (row) {
+        case 0:
+            if (D_00720BE0->row < 2) {
+                lit = 1;
+            }
+            break;
+        case 1:
+            if (D_00720BE0->row >= 2 && D_00720BE0->row < 5) {
+                lit = 1;
+            }
+            break;
+        case 2:
+            if (D_00720BE0->row == 5) {
+                lit = 1;
+            }
+            break;
+        case 3:
+            if (D_00720BE0->row >= 6 && D_00720BE0->row < 8) {
+                lit = 1;
+            }
+            break;
+        case 4:
+            if (D_00720BE0->row == 8) {
+                lit = 1;
+            }
+            break;
+        case 5:
+            if (D_00720BE0->row == 9) {
+                lit = 1;
+            }
+            if (get_session_mode_byte() == 1) {
+                label++;
+            }
+            break;
+        case 6:
+            label = 7;
+            if (D_00720BE0->row == 0xA) {
+                lit = 1;
+            }
+            break;
+        }
+        if (lit == 1) {
+            set_active_font_packed_rgba(0x80008000);
+        } else {
+            set_active_font_packed_rgba(0x80404040);
+        }
+        draw_text_at_cursor(get_in_game_options_text()[label]);
+        label++;
+    }
+    layoutPos = D_006FF4F0;
+    set_active_font_cursor_xy(D_006FF4F0[0], D_006FF4F2[0]);
+    if (D_00720BE0->row == 0) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    strcpy(text, get_in_game_options_text()[8]);
+    letter[0] = ' ';
+    letter[2] = 0;
+    letter[1] = (s8)gOptions.buttonType + 'A';
+    draw_text_at_cursor(text);
+    draw_text_at_cursor(letter);
+    buttons = D_006FF540[gOptions.buttonType];
+    set_active_font_cursor_xy(layoutPos[2], layoutPos[3]);
+    draw_text_at_cursor(get_button_hint_text()[buttons[0]]);
+    set_active_font_cursor_xy(layoutPos[4], layoutPos[5]);
+    draw_text_at_cursor(get_button_hint_text()[buttons[1]]);
+    set_active_font_cursor_xy(layoutPos[6], layoutPos[7]);
+    draw_text_at_cursor(get_button_hint_text()[buttons[2]]);
+    set_active_font_cursor_xy(layoutPos[8], layoutPos[9]);
+    if (D_00720BE0->row == 1) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    draw_text_at_cursor(get_in_game_options_text()[15]);
+    set_active_font_cursor_xy(layoutPos[10], layoutPos[11]);
+    if (gOptions.vibration != 0) {
+        draw_text_at_cursor(get_in_game_options_text()[9]);
+    } else {
+        draw_text_at_cursor(get_in_game_options_text()[10]);
+    }
+    valuePos = D_006FF510;
+    set_active_font_cursor_xy(D_006FF510[0], D_006FF512[0]);
+    if (D_00720BE0->row == 2) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    if (gOptions.sound == 0) {
+        draw_text_at_cursor(get_in_game_options_text()[11]);
+    } else {
+        draw_text_at_cursor(get_in_game_options_text()[12]);
+    }
+    set_active_font_cursor_xy(valuePos[2], valuePos[3]);
+    if (D_00720BE0->row == 3) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    draw_text_at_cursor(get_in_game_options_text()[13]);
+    set_active_font_cursor_xy(valuePos[4], valuePos[5]);
+    sprintf(text, D_0070DEF0, gOptions.bgmVol);
+    draw_text_at_cursor(text);
+    set_active_font_cursor_xy(valuePos[6], valuePos[7]);
+    if (D_00720BE0->row == 4) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    draw_text_at_cursor(get_in_game_options_text()[14]);
+    set_active_font_cursor_xy(valuePos[8], valuePos[9]);
+    sprintf(text, D_0070DEF0, gOptions.seVol);
+    draw_text_at_cursor(text);
+    if (D_00720BE0->row == 5) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    set_active_font_cursor_xy(valuePos[10], valuePos[11]);
+    value = gOptions.brightness - 0x80;
+    if (value == 0) {
+        sprintf(text, D_0070DF08, value);
+    } else if (value > 0) {
+        sprintf(text, D_0070DF10, value);
+    } else {
+        sprintf(text, D_0070DEF0, value / 2);
+    }
+    draw_text_at_cursor(text);
+    if (D_00720BE0->row == 6) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    set_active_font_cursor_xy(valuePos[12], valuePos[13]);
+    /* The picture moves the other way on this disc, and sideways in steps of two. */
+    value = gOptions.adjustX / 2;
+    if (value == 0) {
+        sprintf(text, D_0070DF18, value);
+    } else if (value > 0) {
+        sprintf(text, D_0070DF20, -value);
+    } else {
+        sprintf(text, D_0070DF28, -value);
+    }
+    draw_text_at_cursor(text);
+    if (D_00720BE0->row == 7) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    set_active_font_cursor_xy(valuePos[14], valuePos[15]);
+    value = gOptions.adjustY / 2;
+    if (value == 0) {
+        sprintf(text, D_0070DF30, value);
+    } else if (value > 0) {
+        sprintf(text, D_0070DF38, -value);
+    } else {
+        sprintf(text, D_0070DF40, -value);
+    }
+    draw_text_at_cursor(text);
+    flSetRenderState(0x6C, 1);
+    set_blend_mode(4, 5);
+}
 #else
 /* Draws the options screen: the frame, the row labels and each setting's value, the row under the cursor in
    bright colours. While the quit question is up (or the screen is closing) it draws the question's lines instead.
@@ -1023,8 +1313,9 @@ void draw_options_screen(void) {
         y = 0xB4;
         /* match: the cut points are held in registers across the loop, set up after the loop counter */
         line = 0;
-        split5 = &text[5];
-        split4 = &text[4];
+        /* The answers are five and four bytes on the Japanese disc; the US disc's are a byte shorter. */
+        split5 = &text[JP_US(5, 4)];
+        split4 = &text[JP_US(4, 3)];
         for (; line < 5; line++) {
             if (line == 1 && get_session_mode_byte() == 1) {
                 continue;
@@ -1041,7 +1332,7 @@ void draw_options_screen(void) {
                     *split5 = 0;
                     draw_text_at_cursor(text);
                     set_active_font_packed_rgba(0x80000080);
-                    strcpy(text, D_006FFE90[line] + 5);
+                    strcpy(text, D_006FFE90[line] + JP_US(5, 4));
                     draw_text_at_cursor(text);
                 } else {
                     set_active_font_packed_rgba(0x80000080);
@@ -1049,10 +1340,16 @@ void draw_options_screen(void) {
                     *split4 = 0;
                     draw_text_at_cursor(text);
                     set_active_font_packed_rgba(0x80808080);
-                    strcpy(text, D_006FFE90[line] + 4);
+                    strcpy(text, D_006FFE90[line] + JP_US(4, 3));
                     draw_text_at_cursor(text);
                 }
             } else {
+#ifdef VERSION_F1_US
+                /* The US disc leaves a line free above the fourth line. */
+                if (line == 3) {
+                    y += 0x14;
+                }
+#endif
                 set_active_font_cursor_xy(x, y);
                 draw_text_at_cursor(D_006FFE90[line]);
             }

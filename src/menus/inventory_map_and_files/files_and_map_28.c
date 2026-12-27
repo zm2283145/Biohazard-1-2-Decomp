@@ -251,7 +251,7 @@ void set_window_text_en(TextWindow *window, char *id) {
         eol = strchr(line, 0xA);
         if (eol != NULL) {
             *eol = 0;
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
             /* File 2: a first line that starts with @ names the speaker. */
             if (measure_text_width(line) && line[0] == '@') {
 #else
@@ -262,7 +262,7 @@ void set_window_text_en(TextWindow *window, char *id) {
             }
         }
     }
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_PAL)
     if (text[0] == '@') {
         strcpy(window->speaker, text + 1);
     } else {

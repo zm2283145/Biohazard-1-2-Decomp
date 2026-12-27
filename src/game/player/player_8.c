@@ -312,9 +312,21 @@ void func_005E91A0(Npc *n) {
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 2; j++) {
+#ifdef VERSION_F1_PAL
+            /* SLES_515.89 keeps these 0x10 further on, as File 2 does. */
+            typedef struct {
+                u8 pad[CHR(0xE58)];
+                s32 drift[4][2][9];
+            } PalNpcEyes;
+
+            ((PalNpcEyes *)n)->drift[i][j][0] = 0;
+            ((PalNpcEyes *)n)->drift[i][j][1] = 0;
+            ((PalNpcEyes *)n)->drift[i][j][2] = 0;
+#else
             n->unkE58[i][j][0] = 0;
             n->unkE58[i][j][1] = 0;
             n->unkE58[i][j][2] = 0;
+#endif
         }
     }
 }

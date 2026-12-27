@@ -15,7 +15,7 @@
 typedef struct SndOwner SndOwner;
 
 typedef struct {
-    u8 pad0[VER(0xD00, 0xD18)];
+    u8 pad0[ENM_VER(0xD00, 0xD18)];
     f32 fallVel[3];     /* 0xD00: horizontal and vertical velocity during a drop or fall */
     u8 attachPlayer;    /* 0xD0C: 1-based player index (0: none) */
     u8 attachNode;      /* 0xD0D: row of gTentacleAttachNodes */
@@ -117,7 +117,7 @@ void TentacleTip_CheckPoolFloor(Thing *t);
 typedef struct SndOwner SndOwner;
 
 typedef struct {
-    u8 pad0[VER(0xD00, 0xD18)];
+    u8 pad0[ENM_VER(0xD00, 0xD18)];
     f32 fallVel[3];     /* 0xD00: horizontal and vertical velocity during a drop or fall */
     u8 attachPlayer;    /* 0xD0C: 1-based player index (0: none) */
     u8 attachNode;      /* 0xD0D: row of gTentacleAttachNodes */
@@ -219,7 +219,7 @@ void TentacleTip_CheckPoolFloor(Thing *t);
 typedef struct SndOwner SndOwner;
 
 typedef struct {
-    u8 pad0[VER(0xD00, 0xD18)];
+    u8 pad0[ENM_VER(0xD00, 0xD18)];
     f32 fallVel[3];     /* 0xD00: horizontal and vertical velocity during a drop or fall */
     u8 attachPlayer;    /* 0xD0C: 1-based player index (0: none) */
     u8 attachNode;      /* 0xD0D: row of gTentacleAttachNodes */

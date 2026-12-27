@@ -212,6 +212,10 @@ void draw_text_at_cursor(u8 *text);
    the picture's colour tables, whose alpha is halved first in video mode 2; returns the first free address, aligned to
    64 bytes. `clutBase` is the GS address the colour tables go to.
    File 1 only. */
+#ifdef VERSION_F1_PAL
+extern s32 gScreenDataEntries[];    /* SLES_515.89: the loaded screen data's entries, as in File 2 */
+#endif
+
 s32 setup_image_packet_buffers(s32 unused0, s32 base, s32 unused2, s32 clutBase) {
     s32 n;
     u8 *alpha;
@@ -223,6 +227,20 @@ s32 setup_image_packet_buffers(s32 unused0, s32 base, s32 unused2, s32 clutBase)
     u8 *end;
     s32 i;
 
+#ifdef VERSION_F1_PAL
+    /* SLES_515.89 has File 2's form: the picture is already in memory, among the loaded screen data, and only the
+       two packet lists go into the buffer. */
+    D_00720AA4[0] = 0x30;
+    D_00720AAC[0] = 0x75;
+    D_00720AB0[0] = 0x900;
+    D_00720AB4[0] = 2;
+    D_00720AE4[0] = 0x28;
+    aligned = gScreenDataEntries[3];
+    D_00720AB8[0] = aligned;
+    aligned = (aligned + D_00720AB0[0] * D_00720AAC[0] + 0x3F) & ~0x3F;
+    D_00720ABC[0] = aligned;
+    if (D_0048C00C[0] == 2) {
+#else
     D_00720AB8[0] = base;
     D_00720AA4[0] = 0x30;
     D_00720AAC[0] = 0x75;
@@ -233,6 +251,7 @@ s32 setup_image_packet_buffers(s32 unused0, s32 base, s32 unused2, s32 clutBase)
     D_00720ABC[0] = aligned;
     end = (u8 *)((aligned + (D_00720AB4[0] << 10) + 0x3F) & ~0x3F);
     if (D_0048C00C[0] == 0) {
+#endif
         for (alpha = buf->clut, alpha += 3, n = 0; n < (s32)(buf->clutCount << 8); n++, alpha += 4) {
             a = *alpha;
             if (a != 0) {
@@ -247,6 +266,9 @@ s32 setup_image_packet_buffers(s32 unused0, s32 base, s32 unused2, s32 clutBase)
             }
         }
     }
+#ifdef VERSION_F1_PAL
+    end = (u8 *)base;
+#endif
     listSize = (buf->clutCount * 0x90 + 0x9F + buf->unk44 * 0x120) & ~0x3F;
     buf->clutBase = clutBase;
     buf->unk3C = clutBase + 0x20;
@@ -279,7 +301,11 @@ s32 setup_image_packet_buffers(s32 unused0, s32 base, s32 unused2, s32 clutBase)
     buf->unk60 = -2;
     buf->unk64 = 0;
     buf->unk68 = 0x80808080;
+#ifdef VERSION_F1_PAL
+    return ((u32)end + 0x3F) & ~0x3F;
+#else
     return (s32)end;
+#endif
 }
 
 /* The same for the file screen's picture: its sizes, the halved palette alpha and the two packet lists; returns the
@@ -296,6 +322,19 @@ s32 setup_file_image_packet_buffers(s32 unused0, s32 base, s32 unused2, s32 clut
     u8 *end;
     s32 i;
 
+#ifdef VERSION_F1_PAL
+    /* SLES_515.89 has File 2's form: the picture is already in memory, among the loaded screen data, and only the
+       two packet lists go into the buffer. */
+    D_00720B34[0] = 0x80;
+    D_00720B38[0] = 7;
+    D_00720B3C[0] = 0x4000;
+    D_00720B40[0] = 7;
+    aligned = gScreenDataEntries[2];
+    D_00720B44[0] = aligned;
+    aligned = (aligned + D_00720B3C[0] * D_00720B38[0] + 0x3F) & ~0x3F;
+    D_00720B48[0] = aligned;
+    if (D_0048C00C[0] == 2) {
+#else
     D_00720B44[0] = base;
     D_00720B34[0] = 0x80;
     D_00720B38[0] = 7;
@@ -305,6 +344,7 @@ s32 setup_file_image_packet_buffers(s32 unused0, s32 base, s32 unused2, s32 clut
     D_00720B48[0] = aligned;
     end = (u8 *)((aligned + (D_00720B40[0] << 10) + 0x3F) & ~0x3F);
     if (D_0048C00C[0] == 0) {
+#endif
         for (alpha = buf->clut, alpha += 3, n = 0; n < (s32)(buf->clutCount << 8); n++, alpha += 4) {
             a = *alpha;
             if (a != 0) {
@@ -319,6 +359,9 @@ s32 setup_file_image_packet_buffers(s32 unused0, s32 base, s32 unused2, s32 clut
             }
         }
     }
+#ifdef VERSION_F1_PAL
+    end = (u8 *)base;
+#endif
     listSize = (buf->clutCount * 0x90 + 0x1BF) & ~0x3F;
     buf->clutBase = clutBase;
     buf->unkC8 = clutBase + 0x40;
@@ -346,7 +389,11 @@ s32 setup_file_image_packet_buffers(s32 unused0, s32 base, s32 unused2, s32 clut
     buf->unkBC = 0;
     buf->unkC0 = (s32)buf->packetEnd[0];
     buf->used = (s32)end - buf->start;
+#ifdef VERSION_F1_PAL
+    return ((u32)end + 0x3F) & ~0x3F;
+#else
     return (s32)end;
+#endif
 }
 
 /* Puts player's place on the view's map in out (x, y); 0 when no map is loaded or the map is not placed.
@@ -797,6 +844,10 @@ void draw_item_action_buttons(void) {
     s16 y;
     s32 i;
     u8 *action;
+#ifdef VERSION_F1_PAL
+    u8 *label;
+    s32 len;
+#endif
     /* match: the original keeps the addresses of the two sprites' x and y in saved registers. */
     s16 *rowX;
     s16 *rowY;
@@ -832,12 +883,24 @@ void draw_item_action_buttons(void) {
                 *highlightY = y;
                 draw_ui_sprites(&highlight, 1, -1);
             }
+#ifdef VERSION_F1_PAL
+            /* SLES_515.89 centres the label in the button, whatever its length. */
+            if (D_00720BA1[0] == 9 && *action == 4) {
+                label = get_inventory_menu_label(0xB);
+            } else {
+                label = get_inventory_menu_label(*action - 1);
+            }
+            len = strlen(label);
+            set_active_font_cursor_xy(x + (0x70 - len * 8) / 2, y + 4);
+            draw_text_at_cursor(label);
+#else
             set_active_font_cursor_xy(x + 0x12, y + 4);
             if (D_00720BA1[0] == 9 && *action == 4) {
                 draw_text_at_cursor(get_inventory_menu_label(0xB));
             } else {
                 draw_text_at_cursor(get_inventory_menu_label(*action - 1));
             }
+#endif
         }
     }
 }

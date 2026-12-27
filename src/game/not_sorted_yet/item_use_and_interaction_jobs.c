@@ -565,6 +565,20 @@ typedef struct ShotFxView {
    match: local typed views in this order place id, i, kind, fx, owner and e in $s0..$s5.
    Both games. */
 void func_00548520(void *ownerIn, void *fxIn, u32 kindIn, f32 *pos, s32 tint) {
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+    /* match: the disc's code needs this order of the locals */
+    Vec3 at;
+    u8 floor;
+    f32 *params;
+    u8 *step;
+    s32 row;
+    ShotFxView *owner;
+    ShotFxView *fx;
+    s32 k;
+    s32 i;
+    u32 id;
+    ShotFxView *e;
+#else
     Vec3 at;
     u8 floor;
     f32 *params;
@@ -576,6 +590,7 @@ void func_00548520(void *ownerIn, void *fxIn, u32 kindIn, f32 *pos, s32 tint) {
     s32 k;
     s32 i;
     u32 id;
+#endif
 
     owner = (ShotFxView *)ownerIn;
     fx = (ShotFxView *)fxIn;

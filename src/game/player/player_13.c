@@ -43,8 +43,20 @@ void Enemy_PlaySoundAtPointAtFrame(s32 frame, Thing *t, f32 *pos, s32 sound, s32
    step.
    Both games. */
 void consume_motion_x_distance_budget_and_set_phase_when_nonpositive(Thing *t, s32 step) {
+#ifdef VERSION_F1_PAL
+    /* SLES_515.89 keeps the distance at 0xC50, where File 2 does. */
+    typedef struct {
+        u8 pad[0xC50];
+        f32 left;
+    } PalThing;
+    PalThing *p = (PalThing *)t;
+
+    p->left -= flAbs(t->rootMove[0]);
+    if (p->left <= 0.0f) {
+#else
     t->DISTANCE_LEFT -= flAbs(t->rootMove[0]);
     if (t->DISTANCE_LEFT <= 0.0f) {
+#endif
         t->act[2] = step;
         t->rootMove[0] = 0.0f;
         t->rootMove[1] = 0.0f;

@@ -596,8 +596,13 @@ s32 Talk_ChooseSpeech(DrawObjFull *p) {
                     e->unk2C |= 1 << p->listener;
                 }
                 for (j = 0, m = 0; j < 8; j++) {
+#ifdef VERSION_F1_PAL
+    /* SLES_515.89 indexes the players each time, as File 2 does, where the Japanese disc keeps a pointer. */
+                    if (gGame.playerNo != gPlayers[j].kind && gPlayers[j].active != 0) {
+#else
                     o = &gPlayers[j];
                     if (gGame.playerNo != o->kind && o->active != 0) {
+#endif
                         m |= 1 << j;
                     }
                 }
@@ -1075,6 +1080,13 @@ s32 Talk_GetLineLength(u8 *line) {
     return n;
 }
 
+/* Whether the letter at p takes two bytes. SLES_515.89 asks the font; the Japanese disc tests the first byte. */
+#ifdef VERSION_F1_PAL
+#define SPEECH_TWO_BYTES(p) ((classify_font_char_span(p) & 3) > 1)
+#else
+#define SPEECH_TWO_BYTES(p) (check_code(*(p)) == 0)
+#endif
+
 /* 0 for the first byte of a two-byte (Shift-JIS) letter, else 1.
    Both games. */
 s32 check_code(u8 c) {
@@ -1142,11 +1154,17 @@ void Speech_Update(Speech *s, s32 ch) {
         s->chars = 0;
         memset(s->garbled, 0, 0x20);
         for (i = 0; i < s->len; s->chars++) {
+#ifdef VERSION_F1_PAL
+            /* SLES_515.89 asks the font how many bytes the letter takes (its text has accented letters), where
+               the Japanese disc tests the first byte itself. */
+            i += classify_font_char_span(p) & 3;
+#else
             if (check_code(*p) == 0) {
                 i += 2;
             } else {
                 i += 1;
             }
+#endif
         }
         if (s->chars > 2) {
             left = 0;
@@ -1233,7 +1251,7 @@ void Speech_Update(Speech *s, s32 ch) {
             i = 0;
             while (j < s->shown) {
                 u8 *q = s->text + j;
-                if (check_code(*q) == 0) {
+                if (SPEECH_TWO_BYTES(q)) {
                     if (s->garbled[i] != 0) {
                         memcpy(s->buf + 4 + j, D_0023AFB8, 2);
                         j += 2;
@@ -1251,7 +1269,7 @@ void Speech_Update(Speech *s, s32 ch) {
         }
         p += s->shown;
         if (s->shown < s->len) {
-            if (check_code(*p) == 0) {
+            if (SPEECH_TWO_BYTES(p)) {
                 if (s->garbled[s->at] != 0) {
                     memcpy(s->buf + 4 + s->shown, D_0023AFB8, 2);
                 } else {

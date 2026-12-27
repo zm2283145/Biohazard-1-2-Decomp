@@ -140,6 +140,31 @@ void Game_InitSession(void) {
     func_0065FDB0();
     (*(u16 *)D_003137BA) = (*(u8 *)D_00308073);
 }
+#elif defined(VERSION_F1_PAL)
+/* SLES_515.89: as File 1's, and then, in a game of the kind that is_session_submode_1_or_2 answers for, the scenario
+   is taken from the start table of the game's mode (gStartRoomsByPlayer: four bytes for each player, the first is
+   the scenario). */
+extern u8 *gStartRoomsByPlayer[];
+void Game_InitSession(void) {
+    s32 mode;
+    u8 *ids;
+
+    Game_ClearAllSubsystems();
+    Players_SetUpFromBootInfo();
+    func_00685280();
+    D_0023BD84 = 0;
+    gGame.unk36 = 1;
+    D_0023BD85 = 0;
+    mode = gGame.unk20[gGame.unk27];
+    D_0048AEA4[0] = 0xFF;
+    initialize_claim_owner_arrays();
+    if (get_session_mode_byte() != 0 && is_session_submode_1_or_2() != 0) {
+        get_session_mode_byte();
+        ids = gStartRoomsByPlayer[mode];
+        ids += gGame.playerNo * 4;
+        gOptions.scenario = *ids;
+    }
+}
 #else
 void Game_InitSession(void) {
     Game_ClearAllSubsystems();
