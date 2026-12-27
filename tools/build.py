@@ -778,7 +778,10 @@ def shared_rodata(obj):
     ee-gcc object whose read-only data several functions use, or whose one user starts past its beginning (constants the
     compiler wrote out but the code never loads); None for any other object."""
     if obj not in SHARED_RODATA:
-        secs = [n for n, _ in mwo_sections.sections(obj) if n.startswith(".rodata.")]
+        names = {n for n, _ in mwo_sections.sections(obj)}
+        secs = [n for n in names if n.startswith(".rodata.")]
+        if len(secs) == 1 and ".text." + secs[0][len(".rodata."):] not in names:
+            secs = []    # a const table in a section of its own: placed by its symbol
         offsets = mwo_sections.rodata_offsets(obj) if len(secs) == 1 else {}
         SHARED_RODATA[obj] = (secs[0][len(".rodata."):], offsets) if len(offsets) > 1 or any(offsets.values()) else None
     return SHARED_RODATA[obj]

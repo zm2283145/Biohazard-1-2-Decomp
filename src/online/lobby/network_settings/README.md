@@ -16,30 +16,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 **File 2 only.**
 
-### [help_page_tables_f1.c](help_page_tables_f1.c)
-
-**File 1 only.**
-
-### [help_page_tables_f2.c](help_page_tables_f2.c)
-
-**File 2 only.**
-
-### [isp_label_tables_f1.c](isp_label_tables_f1.c)
-
-**File 1 only.**
-
-### [isp_label_tables_f2.c](isp_label_tables_f2.c)
-
-**File 2 only.**
-
-### [net_err_label_tables_f1.c](net_err_label_tables_f1.c)
-
-**File 1 only.**
-
-### [net_err_label_tables_f2.c](net_err_label_tables_f2.c)
-
-**File 2 only.**
-
 ### [net_name_display.c](net_name_display.c)
 
 | Function | What it does |
@@ -320,14 +296,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `load_iop_module` | Loads a module, starting it too when result is given; tries == 0 retries for ever |
 | `set_yn_font` | Sets how the settings screens start (mode), resets their step and makes font 1 active |
 
-### [settings_line_tables_f1.c](settings_line_tables_f1.c)
-
-**File 1 only.**
-
-### [settings_line_tables_f2.c](settings_line_tables_f2.c)
-
-**File 2 only.**
-
 ### [settings_list.c](settings_list.c)
 
 | Function | What it does |
@@ -364,13 +332,3 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | Function | What it does |
 |---|---|
 | `run_settings_screens` | One frame of the network settings screens: sets them up, offers the stored settings, runs the settings list and the questions on leaving |
-
-### [short_help_tables_f1.c](short_help_tables_f1.c)
-
-**File 1 only.**
-
-### [short_help_tables_f2.c](short_help_tables_f2.c)
-
-**File 2 only.**
-
-Made by `tools/signs.py`.

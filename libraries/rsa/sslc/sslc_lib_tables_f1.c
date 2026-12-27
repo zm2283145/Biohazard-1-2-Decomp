@@ -1130,12 +1130,6 @@ char D_0071F3B0[8] = "aDSS";
 
 char D_0071F3B8[8] = "aRSA";
 
-char D_0071A980[8] = "1.2.61";
-
-unsigned int sceHTTPLibVersion[2] = {
-    (unsigned int)D_0071A980, 0x00000000U,
-};
-
 unsigned int D_00718C30[2] = {
     (unsigned int)D_0071DBA0, 0x00000000U,
 };
@@ -1156,30 +1150,6 @@ unsigned int extensions[2] = {
     0x00000000U, 0x00000000U,
 };
 
-char D_0071A078[16] = "*/*;q=0.01";
-
-unsigned int D_0071A098[2] = {
-    0x00000000U, 0x00000000U,
-};
-
-char D_0071A0B0[24] = "iso-8859-1;q=0.01";
-
 char D_0071A0C8[8] = "Pragma";
 
-char D_0071A0D0[16] = "no-cache";
-
-char D_0071A100[24] = "unknown (sceHTTPSLib-";
-
-char D_0071A118[8] = ")";
-
-char D_0071A130[40] = "application/x-www-form-urlencoded";
-
 char D_0071A158[16] = "Content-Length";
-
-char D_0071A168[8] = "%d";
-
-char D_0071A988[24] = "libhttp memory lock";
-
-unsigned int D_0071D1E8[2] = {
-    0x00000000U, 0x00000000U,
-};

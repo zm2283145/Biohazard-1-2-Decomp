@@ -11,8 +11,6 @@
 s32 ADXF_OpenAfs(s32, s32);
 s32 CnInetNetworkCleanup_online();
 extern s32 D_0021C000[];
-extern s32 D_0021C0B0[];
-extern s32 D_0021CC40[];
 extern void *gRoomPartition;
 extern void *gRoomArchive;
 extern s32 D_0024AC1C;
@@ -87,6 +85,15 @@ s32 release_list_channels_and_flush();
 s32 rescache_lookup_current(s32);
 extern s32 sysmemmgr[];
 s32 tarPADFixedAnalogSelectSwitch(s32);
+
+s32 D_0021C0B0[12] = {
+    84148480, 218892552, 353636624, 555752218, 690497318, 757869354, 825241390, 892613426,
+    959985462, 1027357498, 1094729534, 66,
+};
+
+s32 D_0021CC40[6] = {
+    96, 25166240, -5197648, 0, 16777472, 0,
+};
 
 /* Allocates memory of the given size from the file memory system.
    File 2 only. */

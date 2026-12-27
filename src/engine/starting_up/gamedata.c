@@ -139,6 +139,19 @@ extern u32 D_00218F10[];
    match: the loops that use it keep the offset in a local; indexing the parts multiplies at every use. */
 #define PART_AT(m, off) ((ModelPart *)((m)->buf + (off)))
 
+#ifndef VERSION_F2
+MotionRange D_00216910[4] = {
+    { 100, 200, 5, 995 },
+    { 300, 1700, 1000, 1000 },
+    { 0, 100, 1000, 1000 },
+    { 0, 0, 0, 0 },
+};
+#endif
+
+u32 D_00218E30[4] = {
+    0x00000000u, 0x00000002u, 0x00000004u, 0x00000006u,
+};
+
 /* Marks all 700 entries of the list of packet groups in use as free.
    Both games. */
 void reset_packet_groups_in_use(void) {
@@ -1221,3 +1234,26 @@ void write_part_render_commands(u32 *b, ModelPart *part) {
     part->unk8C = (s32)b[16] >> 16;
     part->unk8F = b[15];
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+u32 D_00218EC0[12] = {
+    0x00000000u, 0x00000100u, 0x00000200u, 0x00000300u, 0x00000400u, 0x00000500u,
+    0x00000600u, 0x00000700u, 0x00000800u, 0x00000000u, 0x00000000u, 0x00000000u,
+};
+
+u32 D_00218EF0[8] = {
+    0x00000000u, 0x00000004u, 0x00000008u, 0x0000000Cu, 0x00000010u, 0x00000014u,
+    0x00000018u, 0x00000000u,
+};
+
+u32 D_00218F10[4] = {
+    0x00000000u, 0x00000020u, 0x00000040u, 0x00000060u,
+};
+
+#ifndef VERSION_F2
+s32 D_0023A0F0[2] = {
+    0, 1,
+};
+#endif

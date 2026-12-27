@@ -23,6 +23,8 @@ extern char gPfsIrxArgs[];   /* PFS.IRX args: "-m" "2" "-n" "24" "-o" "8" */
 void ps2HddPowerOffSet(void);
 void check_game_file_sizes(void);
 
+char gCantLoadModuleMsg[24] = "Can't load module %s";
+
 /* flPS2IopModuleLoad: Capcom's PS2 hardware code, second processor (IOP) module load.
    Load an IOP module from disc, retrying `tries` times (0: once, report failure).
    Both games. */
@@ -84,3 +86,56 @@ s32 load_and_start_iop_module(char *path, s32 argLen, char *args) {
     }
     return -(result == 1);
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gHddIrxArgs[] = "-o\0" "2\0" "-n\0" "3";
+
+char gPfsIrxArgs[] = "-m\0" "2\0" "-n\0" "24\0" "-o\0" "8";
+
+#ifdef VERSION_F2
+char gDev9Name[8] = "dev9";
+
+char gDev9IrxPath[32] = {
+    "\143\144\162\157\155\060\072\134\115\117\104\125\114\105\123\134\104\105\126\071"
+    "\056\111\122\130\073\061"
+};
+
+char gAtadIrxPath[32] = {
+    "\143\144\162\157\155\060\072\134\115\117\104\125\114\105\123\134\101\124\101\104"
+    "\056\111\122\130\073\061"
+};
+
+char gHddIrxPath[32] = {
+    "\143\144\162\157\155\060\072\134\115\117\104\125\114\105\123\134\110\104\104\056"
+    "\111\122\130\073\061"
+};
+
+char gPfsIrxPath[32] = {
+    "\143\144\162\157\155\060\072\134\115\117\104\125\114\105\123\134\120\106\123\056"
+    "\111\122\130\073\061"
+};
+#else
+char gDev9Name[16] = "dev9";
+
+char gDev9IrxPath[32] = {
+    "\143\144\162\157\155\060\072\134\111\117\120\134\115\117\104\125\114\105\123\134"
+    "\104\105\126\071\056\111\122\130\073\061"
+};
+
+char gAtadIrxPath[32] = {
+    "\143\144\162\157\155\060\072\134\111\117\120\134\115\117\104\125\114\105\123\134"
+    "\101\124\101\104\056\111\122\130\073\061"
+};
+
+char gHddIrxPath[32] = {
+    "\143\144\162\157\155\060\072\134\111\117\120\134\115\117\104\125\114\105\123\134"
+    "\110\104\104\056\111\122\130\073\061"
+};
+
+char gPfsIrxPath[32] = {
+    "\143\144\162\157\155\060\072\134\111\117\120\134\115\117\104\125\114\105\123\134"
+    "\120\106\123\056\111\122\130\073\061"
+};
+#endif

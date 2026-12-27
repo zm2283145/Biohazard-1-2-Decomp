@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > scehttp_headers.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttp.c).
    Request preparation: adds the standard headers a request lacks (recording which in a mask), drops a stale
@@ -27,35 +27,27 @@ extern char D_0071A068[];
 
 extern char D_0071A070[];
 
-extern char D_0071A078[];
 
 extern char D_0071A088[];
 
-extern char D_0071A098[];
 
 extern char D_0071A0A0[];
 
-extern char D_0071A0B0[];
 
 extern char D_0071A0C8[];
 
-extern char D_0071A0D0[];
 
 extern char D_0071A0E0[];
 
 extern char D_0071A0F0[];
 
-extern char D_0071A100[];
 
-extern char D_0071A118[];
 
 extern char D_0071A120[];
 
-extern char D_0071A130[];
 
 extern char D_0071A158[];
 
-extern char D_0071A168[];
 
 extern char D_0071A170[];
 
@@ -63,6 +55,32 @@ extern char D_0071A180[];
 
 // src: OPENBN src/http/scehttp.c http_save_std_headers
 #line 252
+
+#ifdef VERSION_F2
+char f2_D_00709980[8] = "1.2.61";
+
+char *sceHTTPLibVersion = (char *)f2_D_00709980;
+#else
+char D_0071A980[8] = "1.2.61";
+
+char *sceHTTPLibVersion = (char *)D_0071A980;
+#endif
+
+char D_0071A078[16] = "*/*;q=0.01";
+
+char D_0071A098[8] = "";
+
+char D_0071A0B0[24] = "iso-8859-1;q=0.01";
+
+char D_0071A0D0[16] = "no-cache";
+
+char D_0071A100[24] = "unknown (sceHTTPSLib-";
+
+char D_0071A118[8] = ")";
+
+char D_0071A130[40] = "application/x-www-form-urlencoded";
+
+char D_0071A168[8] = "%d";
 
 int prepare_headers(struct sceHTTPClient *conn, unsigned int *mask) {
     struct sceHTTPHeaderList *node;

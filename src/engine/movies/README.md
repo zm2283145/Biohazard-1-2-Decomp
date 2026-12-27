@@ -70,13 +70,3 @@ Built into SUBMAIN.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 | `IsInGame` |  |
 | `func_0034D220` |  |
 | `play_ending_movie` | Plays an ending movie once, full size: n picks PS2end02NN.sfd by number (9 after D_0024B044 is set), 0 the default PS2ending.sfd |
-
-### [room_movie_tables_f1.c](room_movie_tables_f1.c)
-
-**File 1 only.**
-
-### [room_movie_tables_f2.c](room_movie_tables_f2.c)
-
-**File 2 only.**
-
-Made by `tools/signs.py`.

@@ -183,3 +183,17 @@ s32 is_pad_connected(s32 n) {
     }
     return 1;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+PadCfg gDefaultPadConfig[1] = {
+    { 1, 0, 0, 0 },
+};
+#else
+PadCfg gDefaultPadConfig[2] = {
+    { 1, 0, 0, 0 },
+    { 0, 0, 0, 0 },
+};
+#endif

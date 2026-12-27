@@ -34,6 +34,12 @@ f32 flFraction(f32 x);
 u32 get_yaw_between_points(const f32 *a, const f32 *b);
 u32 get_pitch_between_points(const f32 *a, const f32 *b);
 
+extern char*D_003581D0[];
+extern char*D_003581F0[];
+extern char*D_00358210[];
+
+char **D_00358310[3] = { D_003581D0, D_003581F0, D_00358210 };
+
 /* Moves pos by dist along angle (0x10000 per turn) around y, from the direction D_00358BB8.
    Both games. */
 void move_pos_by_angle(f32 *pos, s32 angle, f32 dist) {

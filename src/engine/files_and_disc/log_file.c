@@ -12,6 +12,10 @@ s32 flFileAppend(char *filename, void *buf, s32 len);
 extern s32 D_00239F04;                  /* 1 until the log's header is written */
 extern char D_00223AC0[], D_00223AD0[]; /* the log file's path and its header */
 
+char D_00223AC0[16] = "acrout.txt";
+
+char D_00223AD0[32] = "Debug Message Output for PS2\r\n";
+
 /* flLogOut: Capcom's low-level library, log out.
    Writes a printf-style line to the log file, ending it with a new line; the first call writes the log's header.
    Both games. */

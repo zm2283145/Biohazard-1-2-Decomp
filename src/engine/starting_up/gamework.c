@@ -14,8 +14,6 @@ u32 alloc_front_arena_bytes(u32 size);
 void pop_front_arena_checkpoint(u32 *mark);
 
 void cScriptBase_sm_printf(const char *fmt, ...);     /* debug print, empty */
-extern char D_00231C80[];
-extern char D_00231CA0[];
 u8 *record_pool_reserve(s32 count, s32 owner);
 #ifdef VERSION_F2   /* File 2's names */
 #define D_0048B9B8 D_48B9B8
@@ -40,6 +38,10 @@ extern s32 D_006D6150[];
 extern EnemySet gEnemySets[];
 #define BIT(a, n) ((1 << ((n) & 0x1F)) & (a)[(u32)(n) >> 5])
 void func_001B1E70(void);
+
+char D_00231C80[32] = "NOT INITIALIZE MODEL_WORK";
+
+char D_00231CA0[24] = "PULL MODEL_WORK FAIL";
 
 /* Takes the game's work memory (again), with room for count entries.
    Both games. */

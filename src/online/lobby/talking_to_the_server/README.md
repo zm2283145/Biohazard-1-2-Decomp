@@ -497,10 +497,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `RoomMembers_DropLeaver` | A player left: drops them from the four member slots, moves the others up and clears the last |
 | `RoomMember_Leave` | A member leaving the room (screen 0xC): removes it from the room's member list and from the 0x820-byte records at 0xC3048 of the data gScreenWorkMem points to, ... |
 
-### [lobby_modal_tables_f1.c](lobby_modal_tables_f1.c)
-
-**File 1 only.**
-
 ### [lobby_modal_tables_f2.c](lobby_modal_tables_f2.c)
 
 **File 2 only.**

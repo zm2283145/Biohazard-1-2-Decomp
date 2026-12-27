@@ -19,14 +19,7 @@ u32 flPS2GetSystemTmpBuff(u32 size, s32 align);
 
 /* The texture-state packet in .data: a header and six A+D writes (TEXA, TEX1, TEX0, CLAMP,
    MIPTBP1, MIPTBP2) that Gs_SendTexRegisters fills in for one texture and sends. */
-extern u32 gTextureRegisterPacket[];
 
-extern u64 gTexaWrite[];
-extern u64 gTex1Write[];
-extern u64 gTex0Write[];
-extern u64 gClampWrite[];
-extern u64 gMiptbp1Write[];
-extern u64 gMiptbp2Write[];
 extern s32 gMipmapK; /* mipmap K (cmd 6) */
 extern u32 gMipmapL; /* mipmap L (cmd 7) */
 extern s32 flSystemRenderOperation;
@@ -34,6 +27,35 @@ s32 flPS2psAddQueue(u32 *pkt);
 /* match: int here (fltex.c returns s16): the original stores the result without sign-extending it */
 s32 Tex_LevelVram(FlTexture *t, u32 mip);
 s32 Gs_BuildTexRegisters(u32 h, u64 *texa, u64 *tex1, u64 *tex0, u64 *clamp, u64 *mip1, u64 *mip2, u32 flags);
+
+u32 gTextureRegisterPacket[8] = {
+    0x70000007u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00008006u, 0x10000000u,
+    0x0000000Eu, 0x00000000u,
+};
+
+u64 gTexaWrite[2] = {
+    0, 59,
+};
+
+u64 gTex1Write[2] = {
+    0, 20,
+};
+
+u64 gTex0Write[2] = {
+    0, 6,
+};
+
+u64 gClampWrite[2] = {
+    0, 8,
+};
+
+u64 gMiptbp1Write[2] = {
+    0, 52,
+};
+
+u64 gMiptbp2Write[2] = {
+    0, 54,
+};
 
 /* Queues a write of the TEX1 register for context ctx (0 context 1, else 2): bilinear filtering, or point sampling when
    the flags hold RF_TEX_NEAREST. Despite its name it sets the filter, not a texture.

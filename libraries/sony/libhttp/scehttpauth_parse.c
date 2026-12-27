@@ -51,6 +51,10 @@ char D_0071A940[24] = "Authentication-Info";
 
 char D_0071A958[24] = "Proxy-Authenticate-Info";
 
+#ifdef VERSION_F2
+char D_0071A940[] = "Authentication-Info";
+#endif
+
 // src: OPENBN src/http/scehttpauth.c sceHTTPParseAuth
 struct sceHTTPAuthList *sceHTTPParseAuth(struct sceHTTPResponse *resp) {
     void *list = 0;

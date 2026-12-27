@@ -41,12 +41,42 @@ extern s32 gFileListBufSizes[2];        /* file list buffer sizes */
 extern char gSetupHostMsg[];   /* "Setup HOST file system.\n" */
 extern char gHostPrefix[];   /* "HST:" */
 extern char gSetupDvdMsg[];   /* "Setup DVD file system.\n" */
-extern char gEmptyText[];   /* "" */
+extern const char gEmptyText[];   /* "" */
 extern char gHddFileListPath[];   /* "pfs1:\\0flist.dir" */
 extern char gFileListName[];   /* "0flist.dir" */
 extern char gRoomFileListPathFmt[];   /* "%s\\r%03d.dir" */
 extern char gRoomFileListNameFmt[];   /* "r%03d.dir" */
 extern char gBackslash[];   /* "\\" */
+
+extern unsigned char D_00293590[];
+extern unsigned char D_002937B0[];
+
+char gHddFileListPath[24] = "\160\146\163\061\072\134\060\146\154\151\163\164\056\144\151\162";
+
+char gFileListName[] = "0flist.dir";
+
+char gRoomFileListPathFmt[] = "%s\\r%03d.dir";
+
+char gRoomFileListNameFmt[] = "r%03d.dir";
+
+#ifdef VERSION_F2
+char gBackslash[32] = {
+    92, 0, 0, 0, 0, 0, 0, 0, 83, 78, 68, 32, 68, 65, 84, 65, 32, 79, 86, 69, 82, 33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+#else
+char gBackslash[32] =
+    "\\\0\0\0\0\0\0\0"
+    "SND DATA OVER!\0\0"
+    "%s.snd";
+#endif
+
+void *gFileListBufs[2] = {
+    (void *)D_002937B0, (void *)D_00293590,
+};
+
+s32 gFileListBufSizes[2] = {
+    533, 533,
+};
 
 /* Sets the file system up: the host file system under the host prefix, the DVD one under the DVD prefix, then the
    audio library's file thread.
@@ -199,3 +229,20 @@ void set_up_files_and_sound(void) {
     load_netbio_partitions();
     empty_adjacent_archive_startup_hook();
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gSetupHostMsg[32] = {
+    "\123\145\164\165\160\040\110\117\123\124\040\146\151\154\145\040\163\171\163\164"
+    "\145\155\056\012"
+};
+
+char gHostPrefix[16] = "HST:";
+
+char gSetupDvdMsg[24] = {
+    "\123\145\164\165\160\040\104\126\104\040\146\151\154\145\040\163\171\163\164\145"
+    "\155\056\012"
+};
+
+const char gEmptyText[8] = "";

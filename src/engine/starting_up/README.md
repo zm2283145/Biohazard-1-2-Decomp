@@ -88,10 +88,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `load_event_list_to_addr` | Loads the event list to addr |
 | `load_event_list` | Loads the event list to addr |
 
-### [bootinit_tables_f2.c](bootinit_tables_f2.c)
-
-**File 2 only.**
-
 ### [boottask.c](boottask.c)
 
 | Function | What it does |

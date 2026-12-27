@@ -269,7 +269,6 @@ extern unsigned int dvg_ci_dbg_out_lv[];
 extern unsigned int dvg_flist_tbl[];
 extern unsigned int dvg_fpath[];
 extern unsigned int ee_retbuf_sel[];
-extern unsigned int gEmptyText[];
 extern unsigned int g_Timer[];
 extern unsigned char htCiClose[];
 extern unsigned char htCiGetFileSize[];
@@ -1267,5 +1266,3 @@ unsigned int D_00222460[14] = {
     (unsigned int)Sofdec_peek_selected_backend_SJ_channel_zero_candidate, (unsigned int)sfsup_AddWrite,
     (unsigned int)SFMEM_GetRead, (unsigned int)SFMEM_AddRead, (unsigned int)SFMEM_Seek,
 };
-
-unsigned int gEmptyText[2] = { 0 };

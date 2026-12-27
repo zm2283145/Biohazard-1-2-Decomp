@@ -56,6 +56,10 @@ char D_002231F0[16] = {
     48, 48, 0, 0, 0, 0, 0, 0, 60, 0, 0, 0, 0, 0, 0, 0,
 };
 
+unsigned char D_002231A8[8] = {
+    0x41, 0, 0, 0, 0, 0, 0, 0,
+};
+
 // src: DW4 src/cri/sud.c SUD_Init
 void SUD_Init(void)  {
     if (sud_init_cnt <= 0) {

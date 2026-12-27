@@ -122,14 +122,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `yn_mask_char_check` | True for a key a name may not use (sk_moji_input asks while a name is typed): on the hiragana and katakana boards, the keys drawn with eleven glyphs ... |
 | `SoftKeyboard_IsKeyRefused` | File 2 only: whether a key may not be used in the current input mode: no key at all; a palette key whose palette the mode bars (palette_ng_sub2); in a name, ... |
 
-### [romaji_tables_f1.c](romaji_tables_f1.c)
-
-**File 1 only.**
-
-### [romaji_tables_f2.c](romaji_tables_f2.c)
-
-**File 2 only.**
-
 ### [soft_keyboard_steps_f2.c](soft_keyboard_steps_f2.c)
 
 **File 2 only.**

@@ -2,14 +2,6 @@
 /* NETWK.BIN: small tables, menu labels and format strings of the online lobby. */
 #include "common.h"
 
-/* An HTML attribute and the function that reads it. */
-typedef struct {
-    u8 *name;
-    s32 id;
-    s32 unk8;
-    void (*read)();
-} TagHandler;
-
 void api_allfix();
 void api_backbunsetu();
 void api_dicclose();
@@ -24,28 +16,13 @@ void api_nextbunsetu();
 void api_select();
 void apis_dicname();
 void convert_command_text_to_external_two_byte_romanization();
-void finish_row_tag();
 void func_005A4990();
-void read_row_bgcolor_attribute();
 void softkbd_stub_minus_one();
-void tagAct_321();
-void tagAct_322();
 
-extern char D_005F2B78[];
-extern char D_005F2B90[];
-extern char D_005F3BB8[];
 extern char D_005F8150[];
 extern char D_005F8170[];
-extern char f2_D_005F2B28[];
 
 char D_005E1488[] = "\203A\203h\203\214\203X";
-
-TagHandler D_005F3848[4] = {
-    { (u8 *)D_005F3BB8, 2, 2, finish_row_tag },
-    { (u8 *)f2_D_005F2B28, 6, 15, tagAct_321 },
-    { (u8 *)D_005F2B90, 7, 15, tagAct_322 },
-    { (u8 *)D_005F2B78, 8, 15, read_row_bgcolor_attribute },
-};
 
 /* Used by set_num. */
 void *D_005E7A28[2] = {

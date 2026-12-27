@@ -7,9 +7,10 @@
 
 void sftim_HnVbIn(SfdPly *hn);
 
-extern int D_00211754;
 
 int D_00211750 = 0;
+
+int D_00211754 = 0;
 
 /* Counts a vertical blank and moves every handle's clock on. */
 // src: DW4 src/cri/sftim.c SFTIM_VbIn

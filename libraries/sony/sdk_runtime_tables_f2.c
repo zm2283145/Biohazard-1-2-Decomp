@@ -255,7 +255,6 @@ extern unsigned int f2_D_001F0200[];
 extern unsigned char f2_D_00222D08[];
 extern unsigned char func_0011D640[];
 extern unsigned char func_0011DA60[];
-extern unsigned int gEmptyText[];
 extern unsigned int g_Timer[];
 extern unsigned char htCiClose[];
 extern unsigned char htCiEntryErrFunc[];
@@ -1260,5 +1259,3 @@ char D_00211F50[16] = "PsIIlibpad2 2800";
 unsigned int D_00211F60[4] = { 0 };
 
 unsigned int D_00216010[2] = { 0 };
-
-unsigned int gEmptyText[2] = { 0 };

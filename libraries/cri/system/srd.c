@@ -31,15 +31,12 @@ struct SrdObj {
 };
 
 extern int srd_enter_fg;
-extern volatile int srd_hst_exec_locked;
 extern volatile int srd_geterror_locked;
 extern volatile int srd_geterror_call;
 extern volatile unsigned int srd_wait_svr_cnt;
 extern volatile int srd_debug_geterror;
 extern volatile int srd_debug_rdbg_cnt;
 extern volatile int srd_debug_rded_cnt;
-extern int srd_destroy_cnt;
-extern volatile int srd_history;
 extern int srd_filesystem64;
 extern int srd_host_lock;
 int srd_check_dvd_error(SrdObj *srd);
@@ -144,6 +141,16 @@ char f2_D_00225040[48] = "\nDTR Ver.1.03 Build:Jul 28 2003 17:50:08\n";
 #else
 char D_0021E440[48] = "\nDTR Ver.1.03 Build:Jul 28 2003 17:50:08\n";
 #endif
+
+#ifndef VERSION_F2
+int srd_enter_fg = 0;
+#endif
+
+volatile int srd_hst_exec_locked = 0;
+
+int srd_destroy_cnt = 0;
+
+volatile int srd_history = 0;
 
 /* Clears the request. */
 // src: DW4 src/cri/srd.c srd_reset_obj

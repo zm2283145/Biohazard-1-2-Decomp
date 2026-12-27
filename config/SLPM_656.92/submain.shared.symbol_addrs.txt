@@ -202,6 +202,9 @@ f2_D_00358210 = 0x00358210;
 f2_D_003584F0 = 0x003584F0;
 // src: BEHAVIOUR indexed by a thing's kind for its definitions
 gThingKinds = 0x003586D0;
+D_003581D0 = 0x003593D0;
+D_003581F0 = 0x003593F0;
+D_00358210 = 0x00359410;
 D_00358310 = 0x00359510;
 f2_D_00359AC0 = 0x00359AC0;
 f2_D_00359B60 = 0x00359B60;
@@ -267,6 +270,9 @@ f2_D_0035D370 = 0x0035D370;
 f2_D_0035D3D0 = 0x0035D3D0;
 f2_D_0035D3F0 = 0x0035D3F0;
 f2_D_0035D430 = 0x0035D430;
+D_0035BAA8 = 0x0035F770;
+D_0035BAB0 = 0x0035F778;
+D_0035BAB8 = 0x0035F780;
 D_0035BAC0 = 0x0035F788;
 D_0035BAD0 = 0x0035F798;
 D_0035BAE0 = 0x0035F7A8;
@@ -374,6 +380,8 @@ Enemies_PoseSkeletons = 0x00349BF0; // type:func
 D_0048AEA2 = 0x00490102;
 D_0035BA70 = 0x0035F740;
 D_0035BA80 = 0x0035F750;
+D_0035BA98 = 0x0035F760;
+D_0035BAA0 = 0x0035F768;
 // src: BEHAVIOUR the player structs, indexed by player number
 gPlayers = 0x0047BD30;
 // src: BEHAVIOUR function: Puts a thing at one bone of the queen leech, turned as the bone is. (C name func_0055F470; src/both_games/game/enemies/enemies.c:21)

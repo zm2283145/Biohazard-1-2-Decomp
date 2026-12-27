@@ -470,10 +470,6 @@ Drafts that do not match the game yet: `func_005D0330`.
 |---|---|
 | `FrontEnd_RestartSecondScreen` | Restarts the front end's second screen: resets the member list, clears the steps, the chosen area and floor and the lobby selection (File 1 only) |
 
-### [room_label_tables_f1.c](room_label_tables_f1.c)
-
-**File 1 only.**
-
 ### [room_list_and_entry_widgets.c](room_list_and_entry_widgets.c)
 
 | Function | What it does |

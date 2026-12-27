@@ -48,7 +48,6 @@ typedef struct SvmErrCb {
 extern volatile int svm_init_cnt;
 
 
-extern volatile int svm_lock_type;
 
 extern int svm_exec_cnt[SVM_SVTYPE_NUM];
 
@@ -81,6 +80,8 @@ void svm_reset_variable(void);
 volatile int svm_lock_level = 0;
 
 char svm_errmsg[128] = "";
+
+volatile int svm_lock_type = 0;
 
 // src: DW4 src/cri/svm.c svm_lock
 void svm_lock(int type)  {

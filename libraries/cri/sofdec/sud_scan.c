@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sud_scan.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sud.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the
@@ -16,11 +16,16 @@ void SUD_SetFmtTypeToBuf(char *dst, int *flags);
 
 extern char D_00223180[];
 
-extern char D_00223190[];
+char D_00223190[8] = "<%06X>";
 
-extern char D_00223198[];
+char D_00223198[8] = "01";
 
-extern char D_002231A0[];
+char D_002231A0[8] = "\n";
+
+volatile unsigned int *D_00223200[4] = {
+    (volatile unsigned int *)0x10000010, (volatile unsigned int *)0x10000810, (volatile unsigned int *)0x10001010,
+    (volatile unsigned int *)0x10001810,
+};
 
 // src: DW4 src/cri/sud.c SUD_MakePicUsrDat
 void SUD_MakePicUsrDat(char *out, int unused, int *flags)  {

@@ -12,17 +12,9 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 
 **File 1 only.**
 
-### [card_message_tables_f1.c](card_message_tables_f1.c)
-
-**File 1 only.**
-
 ### [card_message_tables_f2.c](card_message_tables_f2.c)
 
 **File 2 only.**
-
-### [card_prompt_tables_f1.c](card_prompt_tables_f1.c)
-
-**File 1 only.**
 
 ### [card_prompt_tables_f2.c](card_prompt_tables_f2.c)
 
@@ -110,10 +102,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `append_atlas_glyph_sprite` | A glyph sprite of the 8x8 font sheet (16 per row) at pixels (x, y), w by h: colour, then the two corners' UV and XYZ. Returns the next packet slot |
 
 ### [gallery_label_tables_f2.c](gallery_label_tables_f2.c)
-
-**File 2 only.**
-
-### [hdd_prompt_tables_f2.c](hdd_prompt_tables_f2.c)
 
 **File 2 only.**
 

@@ -138,14 +138,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `presence_list_reset` | The friend list's first step: removes the old widgets, darkens the screen and starts the sound |
 | `leave_joined_room_after_fade` | Waits for the sound, asks the server to let the player leave the room (Room_RequestLeave), then goes back to the front end's step 1 |
 
-### [error_html_tables_f1.c](error_html_tables_f1.c)
-
-**File 1 only.**
-
-### [error_html_tables_f2.c](error_html_tables_f2.c)
-
-**File 2 only.**
-
 ### [front_end_menu_widgets_f1.c](front_end_menu_widgets_f1.c)
 
 **File 1 only.**
@@ -186,27 +178,11 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 **File 1 only.**
 
-### [frontend_text_tables_f1.c](frontend_text_tables_f1.c)
-
-**File 1 only.**
-
-### [frontend_text_tables_f2.c](frontend_text_tables_f2.c)
-
-**File 2 only.**
-
 ### [item_label.c](item_label.c)
 
 | Function | What it does |
 |---|---|
 | `lookup_item_label` | The label of item id: a fixed text from 10000 up, else the name found in the label file; 0 when the file is not loaded or has no such item |
-
-### [lobby_caption_tables_f1.c](lobby_caption_tables_f1.c)
-
-**File 1 only.**
-
-### [lobby_caption_tables_f2.c](lobby_caption_tables_f2.c)
-
-**File 2 only.**
 
 ### [lobby_const_tables_f1.c](lobby_const_tables_f1.c)
 
@@ -644,14 +620,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 |---|---|
 | `cnLBS_Answer_PatchFinish` | The server's end of patch command: answers it |
 | `tagAct_140` | The server's layout tag 140: tells the layout an input field ends |
-
-### [overlay_box_tables_f1.c](overlay_box_tables_f1.c)
-
-**File 1 only.**
-
-### [overlay_box_tables_f2.c](overlay_box_tables_f2.c)
-
-**File 2 only.**
 
 ### [overlay_dialogs_f2.c](overlay_dialogs_f2.c)
 

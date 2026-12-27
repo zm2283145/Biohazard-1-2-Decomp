@@ -89,6 +89,44 @@ extern u8 gLastNetOverlay[];     /* the network overlay last loaded (4 to 6), al
 
 s32 sprintf(char *dst, const char *fmt, ...);
 
+#ifdef VERSION_F2
+u32 gOverlayAddrs[12] = {
+    0x00343000u, 0x00543000u, 0x00543000u, 0x00543000u, 0x006AF000u, 0x006AF000u,
+    0x006AF000u, 0x007D2000u, 0x007D2000u, 0x007D2000u, 0x00000000u, 0x00000000u,
+};
+
+const char D_0022A798[] = "BIN\\%d.DAT";
+#else
+char D_00224280[24] = "PROG\\SUBMAIN.BIN";
+
+char D_00224298[] = "PROG\\DEMO.BIN";
+
+char D_002242A8[] = "PROG\\GAME.BIN";
+
+char D_002242B8[] = "PROG\\NETWK.BIN";
+
+char D_002242D0[32] = "PROG\\NETDNAS.BIN";
+
+char D_002242F0[32] = "PROG\\NETHTTP.BIN";
+
+char D_00224310[16] = "PROG\\EDITOR.BIN";
+
+char D_00224320[16] = "PROG\\NETAQ.BIN";
+
+char D_00224330[16] = "PROG\\SINGLE.BIN";
+
+const char *gOverlayPaths[12] = {
+    (const char *)D_00224280, (const char *)D_00224298, (const char *)D_002242A8, (const char *)D_002242B8,
+    (const char *)D_002242D0, (const char *)D_002242F0, (const char *)D_00224310, (const char *)D_00224320,
+    (const char *)D_00224330, NULL, NULL, NULL,
+};
+
+u32 gOverlayAddrs[12] = {
+    0x00340000u, 0x00540000u, 0x00540000u, 0x00540000u, 0x006C0000u, 0x006C0000u,
+    0x00820000u, 0x00820000u, 0x00820000u, 0x00000000u, 0x00000000u, 0x00000000u,
+};
+#endif
+
 /* Copy a loaded overlay to where it runs and start it.
    Both games. */
 s32 load_mwo_image_and_init(OvlHeader *h) {

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > stream joint > sjrmt.c */
 /* CRI remote joints (SJRMT): stream joints that live on the IOP, used from the EE by remote calls.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sjrmt.c. */
@@ -24,6 +24,12 @@ extern int sjrmt_sbuf[64];
 extern int sjrmt_rbuf[64];
 extern char *volatile sjrmt_build;
 extern int sjrmt_init_cnt;
+
+#ifndef VERSION_F2
+char D_0021F718[48] = "\nSJRMT Ver 1.01 Build:Jul 28 2003 17:49:51\n";
+
+char D_0021F748[48] = "\nSJX Ver 1.05 Build:Jul 28 2003 17:49:51\n";
+#endif
 
 /* Makes a ring buffer joint on the IOP. */
 // src: DW4 src/cri/sjrmt.c SJRBF_CreateRmt

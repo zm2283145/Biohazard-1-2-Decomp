@@ -107,10 +107,6 @@ See also:
 
 **File 2 only.**
 
-### [time_band_tables_f2.c](time_band_tables_f2.c)
-
-**File 2 only.**
-
 ### [unlock_step_tables_f1.c](unlock_step_tables_f1.c)
 
 **File 1 only.**

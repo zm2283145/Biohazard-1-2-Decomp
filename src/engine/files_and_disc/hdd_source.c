@@ -45,6 +45,12 @@ s32 mount_hdd_partition_pfs0(s32 mode);
 s32 unmount_pfs0(void);
 void build_partition_name(char *dst, const char *name, s32 key);
 
+char gDiscPathFmt[16] = "\143\144\162\157\155\060\072\134\045\163\073\061";
+
+char gPfsPathFmt[32] =
+    "pfs0:%s\0"
+    "hdd0:%s,";
+
 /* Deletes the game's HDD partition and forgets it: 0 done, -4 for sceRemove's -2, -1 for -0x13, else -0x63.
    Both games. */
 s32 delete_hdd_partition(void) {
@@ -215,3 +221,13 @@ s32 service_resource_root_switch(void) {
     }
     return 1;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gHostPrefix2[8] = "HST:";
+
+char gBackslashText[32] =
+    "\\\0\0\0\0\0\0\0"
+    "HST:pfs0:\0\0\0\0\0\0\0"
+    "pfs0:";

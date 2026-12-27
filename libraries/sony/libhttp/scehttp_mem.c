@@ -29,7 +29,9 @@ extern void *(*sceHTTPLibReallocFunction)(void *, size_t);
 
 extern void (*sceHTTPLibFreeFunction)(void *);
 
-unsigned int first_free = 0xFFFFFFFF;
+unsigned int first_free __attribute__((aligned(8))) = 0xFFFFFFFF;
+
+char D_0071A988[24] = "libhttp memory lock";
 
 /* calloc through the replaceable malloc; fails on overflow of n * size. */
 /* The allocator used by xmalloc and friends (NULL = libc), then the user

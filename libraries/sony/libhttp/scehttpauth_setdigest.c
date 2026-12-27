@@ -96,6 +96,12 @@ char D_0071A928[16] = " response=\"";
 
 char D_0071A938[] = "\"";
 
+#ifdef VERSION_F2
+char D_0071A8E0[] = " algorithm=";
+
+char D_0071A900[] = " nc=";
+#endif
+
 int sceHTTPSetDigestAuth(struct sceHTTPClient *conn, struct sceHTTPDigest *au, int proxy) {
     char *str;
     char *tmp;

@@ -12,7 +12,6 @@ extern char sfmpv_work[];
 extern SfdMpvCond sfmpv_para;
 extern SfdMpvWorkBufs sfmpv_rfb_adr_tbl;
 extern SfdMpvFrameBufs sfmpv_ta_adr_tbl;
-extern int sfmpv_picusr_errcnt;
 int sfmpv_ChkFatal(void);
 int sfmpv_ExecServerSub(SfdPly *player);
 int sfmpv_IsPrepFrmEnough(SfdPly *player);
@@ -30,6 +29,8 @@ int sfmpv_discard_wsiz = 0;
 int sfmpv_ptype_tbl[6] = {
     0, 1, 2, 3, 4, 0,
 };
+
+int sfmpv_picusr_errcnt = 0;
 
 /* Sets the parameters of video decoders made from now on, with one block of memory for the reference frames and one
    for the output frames, both rounded up to 64 bytes. */

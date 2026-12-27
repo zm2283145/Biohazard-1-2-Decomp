@@ -25,10 +25,11 @@ typedef struct {
     int pad;
 } NotifyEntry;
 
-extern unsigned int rebootNotifyCount;
 extern NotifyEntry rebootNotifySysTable[SYSTEM_NOTIFY_SLOTS];
 
 NotifyEntry *rebootNotifyTable = 0;
+
+unsigned int rebootNotifyCount = 0;
 
 // src: DW4 src/sony/libkernl/iopnotify.c sceSifInitRebootNotify
 void sceSifInitRebootNotify(void) {

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_bahx_2.c */
 /* From Shadow the Hedgehog's GameCube decomp (dev-camo/shadow-decomp, used with the owner's permission, PERMISSIONS.md round 3): its CRI C, recompiled for the PS2: src/CRI/adx_bahx.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the
@@ -12,6 +12,10 @@
 #include "cri/adx_b.h"
 
 extern void (*ahxexecfunc)(ADXB adxb);
+
+#ifdef VERSION_F2
+void (*ahxexecfunc)(ADXB adxb) = 0;
+#endif
 
 /* One decode step of an AHX stream (through the registered hook). */
 // src: SHADOWCRI src/CRI/adx_bahx.c ADXB_ExecOneAhx

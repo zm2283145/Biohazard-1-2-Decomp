@@ -52,6 +52,11 @@ s32 measure_text_width(char *text);
 void set_active_font_cursor_xy(s32 x, s32 y);
 void draw_text_at_cursor(char *text);
 
+s32 D_0021CC10[2][5] = {
+    { 64, 0x1C00200, -1, 0, 0x1C00200 },
+    { 0, 0x1C00280, -1, 0, 0x1C00200 },
+};
+
 /* Draws the boot notice of the screen D_00313884 names: its picture and, for screen 3, its lines of text centred
    on the screen.
    File 2 only. */

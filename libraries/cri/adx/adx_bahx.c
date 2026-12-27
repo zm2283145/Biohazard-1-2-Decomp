@@ -29,6 +29,10 @@ void (*ahxsetsjifunc)(Sint32, SJ) __attribute__((aligned(8))) = 0;
 
 void (*ahxtermsupplyfunc)(Sint32) = 0;
 
+void (*ac3termsupplyfunc)(Sint32) = 0;
+
+void (*ahxsetdecsmplfunc)(Sint32, Sint32) = 0;
+
 // src: SF3 src/anniversary/cri/libadxe/adx_bahx.c ADXB_SetAc3InSj
 void ADXB_SetAc3InSj(ADXB adxb, SJ sj)  {
     Sint32 unkBC = adxb->unkBC;

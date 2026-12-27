@@ -29,6 +29,20 @@ void set_background_colour(s32 a);
 void create_movie_player(s32 w, s32 h);
 void Movie_Destroy(void);
 
+char D_0035F720[16] = "PS2continue.sfd";
+
+char D_0035F730[16] = "%02d_%d_%d";
+
+char D_0035F890[16] = "PS2youdead.sfd";
+
+char D_0035F8A0[16] = "demo\\Died.adx";
+
+char D_0035F8B0[24] = "demo/continue.adx";
+
+char D_0035F8E0[32] = "demo/Survive.adx";
+
+char D_0035F900[32] = "PS2title1_jpn.sfd";
+
 /* Plays the game-over movie (PS2youdead.sfd) once, full screen, with its sound (Died.adx).
    File 2 only. */
 void play_game_over_movie(void) {
@@ -313,7 +327,8 @@ again:
     set_background_colour(0);
 }
 
-extern char D_0035F860[], D_0035F878[], D_0035F880[];
+extern char D_0035F860[], D_0035F880[];
+extern const char D_0035F878[];
 extern s32 D_0024B044;
 
 /* Plays an ending movie once, full size: n picks PS2end02NN.sfd by number (9 after D_0024B044 is set), 0 the
@@ -358,3 +373,12 @@ void play_ending_movie(s32 n) {
         D_0024B044 = 0;
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char D_0035F860[24] = "%sPS2end02%02d.sfd";
+
+const char D_0035F878[1] = "";
+
+char D_0035F880[16] = "PS2ending.sfd";

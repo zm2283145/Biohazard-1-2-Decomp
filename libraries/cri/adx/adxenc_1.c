@@ -25,6 +25,10 @@ const char D_0021CA18[] = "CRI-MW";
 char D_0021CA20[56] = "\nADXENC/PS2EE Ver.1.08 Build:Jul 28 2003 17:49:56\n";
 #endif
 
+#ifndef VERSION_F2
+void (*D_001FACCC)(void *obj, const char *msg) = 0;
+#endif
+
 /* Registers the function errors go to. */
 // src: DW4 src/cri/adxenc.c ADXKEY_EntryErrFunc
 int ADXKEY_EntryErrFunc(void (*func)(void *obj, const char *msg), void *obj) {

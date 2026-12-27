@@ -44,15 +44,6 @@ void *added = 0;
 /* Used by delete_auto_headers, prepare_headers. */
 char D_0071A070[] = "Accept";
 
-/* Used by sceHTTPSetDigestAuth. */
-char D_0071A8E0[] = " algorithm=";
-
-/* Used by sceHTTPSetDigestAuth. */
-char D_0071A900[] = " nc=";
-
-/* Used by sceHTTPParseAuthInfo. */
-char D_0071A940[] = "Authentication-Info";
-
 char D_0070B910[] = "X509v3 Key Usage";
 
 char D_0070B970[] = "ld-ce";

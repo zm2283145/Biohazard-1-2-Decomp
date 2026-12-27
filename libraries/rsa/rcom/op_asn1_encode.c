@@ -17,6 +17,10 @@ const unsigned char D_0071D1E0[1] = {
     0xFF,
 };
 
+const unsigned char D_0071D1E8[1] = {
+    0,
+};
+
 /*
  * Builds or updates a BER item. Without bit 3 of `mode` a new item is
  * allocated and finally linked to the tree (under the current item if

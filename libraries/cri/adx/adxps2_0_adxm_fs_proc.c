@@ -8,11 +8,12 @@
 extern volatile int adxm_fs_busy;
 extern volatile long long adxm_fs_exit_request;
 extern volatile long long adxm_fs_exited;
-extern unsigned short adxm_fs_bgcolor;
 
 void adxm_SleepThread(void);
 
 volatile long long adxm_fs_count = 0;
+
+unsigned short adxm_fs_bgcolor = 0;
 
 /* The file system thread: runs the file system servers each time it is woken, until it is asked to end. With
    adxm_fs_bgcolor set, the background colour of the screen (the BGCOLOR register) shows while they run. */

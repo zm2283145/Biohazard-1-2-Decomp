@@ -55,6 +55,12 @@ void set_text_no_shadow(s32 on);
 #endif
 
 #ifdef VERSION_F2
+char gSaveIconPackName[] = "CNICON.BIN";
+#else
+char gSaveIconPackName[] = "CNICON.BIN";
+#endif
+
+#ifdef VERSION_F2
 
 /* Where the text starts on the screens that carry the update patch over. */
 #ifdef VERSION_F2_PAL
@@ -3005,3 +3011,38 @@ void read_card_icon_asset(SaveScreenWork *w, s32 buf, char *name) {
     w->loaded = 1;
     w->saveClusters = compute_card_clusters_needed((s32 *)buf);
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+char gCardTagSlot[16] = {
+    37, 115, 0, 0, 0, 0, 0, 0, 60, 67, 50, 62, 0, 0, 0, 0,
+};
+
+char gCardFullWidthOne[16] = {
+    -126, 80, 0, 0, 0, 0, 0, 0, 60, 67, 55, 62, 0, 0, 0, 0,
+};
+
+char gCardTagClusters[16] = {
+    37, 97, 0, 0, 0, 0, 0, 0, 37, 100, 0, 0, 0, 0, 0, 0,
+};
+
+char gCardTagPressButton[16] = {
+    37, 114, 0, 0, 0, 0, 0, 0, 37, 116, 0, 0, 0, 0, 0, 0,
+};
+#else
+char gCardTagSlot[] = "%s";
+
+char gCardColorRed[16] = {
+    60, 67, 50, 62, 0, 0, 0, 0, -126, 80, 0, 0, 0, 0, 0, 0,
+};
+
+char gCardColorWhite[16] = {
+    60, 67, 55, 62, 0, 0, 0, 0, 37, 97, 0, 0, 0, 0, 0, 0,
+};
+
+char gCardDecimalFmt[16] = {
+    37, 100, 0, 0, 0, 0, 0, 0, 37, 114, 0, 0, 0, 0, 0, 0,
+};
+#endif

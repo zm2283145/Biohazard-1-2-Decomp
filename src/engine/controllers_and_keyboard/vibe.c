@@ -29,6 +29,68 @@ s32 sceVibSetActParam(s32 socket, s32 n, u8 *mode, s32 len, u8 *data);
 #define VIBRATION_PATTERN_COUNT 9
 extern VibStep *gVibrationPatterns[VIBRATION_PATTERN_COUNT];  /* the patterns */
 
+extern unsigned char D_00217124[];
+#ifdef VERSION_F2
+extern unsigned int D_0021CA10[];
+#else
+extern unsigned int D_00217118[];
+#endif
+extern unsigned int D_00217140[];
+extern unsigned int D_00217150[];
+extern unsigned int D_00217170[];
+#ifdef VERSION_F2
+extern unsigned int f2_D_0021CA20[];
+
+extern unsigned int f2_D_0021CA90[];
+#else
+extern unsigned int D_00217190[];
+
+extern unsigned int D_002171C0[];
+
+extern unsigned int D_002171E0[];
+#endif
+
+#ifdef VERSION_F2
+unsigned int D_00217118[2] = {
+    0x00010000U, 0x9F007F00U,
+};
+#endif
+
+unsigned int D_00217130[4] = {
+    0x00000001U, (unsigned int)D_00217118, 0x00000000U, 0x00000000U,
+};
+
+#ifdef VERSION_F2
+u32 f2_D_0021C9F0[4] = {
+    0xDF00BF00U, 0x0000FF00U, 0x00000000U, 0x00000000U,
+};
+
+unsigned int D_0021CAD0[4] = {
+    0x0000000AU, (unsigned int)f2_D_0021C9F0, 0x00000000U, 0x00000000U,
+};
+#else
+u32 D_00217200[4] = {
+    0x0000000AU, 0x00217120U, 0x00000000U, 0x00000000U,
+};
+#endif
+
+unsigned int D_00217210[4] = {
+    0x0000000FU, (unsigned int)D_00217124, 0x00000000U, 0x00000000U,
+};
+
+#ifdef VERSION_F2
+VibStep *gVibrationPatterns[9] = {
+    (VibStep *)D_00217130, (VibStep *)D_0021CA10, (VibStep *)f2_D_0021CA20, (VibStep *)D_00217140,
+    (VibStep *)D_00217150, (VibStep *)f2_D_0021CA90, (VibStep *)D_00217170, (VibStep *)D_0021CAD0,
+    (VibStep *)D_00217210,
+};
+#else
+VibStep *gVibrationPatterns[9] = {
+    (VibStep *)D_00217130, (VibStep *)D_00217140, (VibStep *)D_00217150, (VibStep *)D_00217170, (VibStep *)D_00217190,
+    (VibStep *)D_002171C0, (VibStep *)D_002171E0, (VibStep *)D_00217200, (VibStep *)D_00217210,
+};
+#endif
+
 /* Clears the vibration state.
    Both games. */
 void clear_vibration_state(void) {

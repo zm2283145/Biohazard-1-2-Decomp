@@ -945,6 +945,14 @@ char gStrNoBackground[16] = {
     0, 0, 0, 0, 0, 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 0,
 };
 
+#ifdef VERSION_F2
+u8 D_005F3848[64] = {
+    0xD8, 0x2A, 0x5F, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0x60, 0x29, 0x58, 0, 0x28, 0x2B, 0x5F, 0, 6, 0, 0, 0, 0x0F, 0, 0, 0,
+    0, 0x2A, 0x58, 0, 0x90, 0x2B, 0x5F, 0, 7, 0, 0, 0, 0x0F, 0, 0, 0, 0x40, 0x2A, 0x58, 0, 0x78, 0x2B, 0x5F, 0, 8, 0,
+    0, 0, 0x0F, 0, 0, 0, 0x80, 0x2A, 0x58, 0,
+};
+#endif
+
 /* The next quoted item into dst (at most max characters, CR and LF dropped), moving the parse position past its
    closing quote; 0 when read, 1 at a tag, -1 at the page's end.
    File 1 JP/US + File 2 only.

@@ -104,6 +104,34 @@ extern u8 gBackdrop[0x18];     /* the message backdrop's state (the rectangle at
 extern MsgAction *D_0023BD40;   /* the message backdrop's colour now (a kind-2 message action) */
 void Backdrop_UpdateColour(void);
 
+#ifdef VERSION_F2
+FadeArea gFadeAreas[10] = {
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0, 0xA0, 1000 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0xA0, 0xFF, 200 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0, 0xFF, 32 },
+    { 0, 1, { 4, 5 }, 0, 0, 640, 480, 0xFF, 0, 8 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0, 0xFF, 64 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0xFF, 0, 32 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0, 0xFF, 16 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0xFF, 0, 16 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0, 0xFF, 8 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0xFF, 0, 8 },
+};
+#else
+FadeArea gFadeAreas[10] = {
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0, 0xA0, 1000 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0xA0, 0xFF, 200 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0, 0xFF, 32 },
+    { 0, 1, { 4, 5 }, 0, 0, 640, 480, 0xFF, 0, 4 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0, 0xFF, 64 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0xFF, 0, 32 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0, 0xFF, 16 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0xFF, 0, 16 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0, 0xFF, 8 },
+    { 0, 0, { 4, 5 }, 0, 0, 640, 480, 0xFF, 0, 8 },
+};
+#endif
+
 /* Steps the full-screen fade's level down (the cover fades away) or up (the picture fades to the colour) each frame and
    updates its alpha. At the top it stops with the cover opaque (state 2); at the bottom it goes idle.
    Both games. */

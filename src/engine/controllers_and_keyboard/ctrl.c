@@ -45,6 +45,15 @@ extern u8 gGamePlayerNo[];         /* our player number */
 
 extern u32 D_48C020[];          /* (SUBMAIN.BIN) menu buttons */
 
+BtnMapWord D_002168C0[6] = {
+    { 256, { 0x10, 0, 0, 0, 0x20, 0, 0, 0 } },
+    { 16, { 0, 1, 0, 0, 0x20, 0, 0, 0 } },
+    { 256, { 0x20, 0, 0, 0, 0x10, 0, 0, 0 } },
+    { 16, { 0x20, 0, 0, 0, 0, 1, 0, 0 } },
+    { 32, { 0, 1, 0, 0, 0x10, 0, 0, 0 } },
+    { 32, { 0x10, 0, 0, 0, 0, 1, 0, 0 } },
+};
+
 /* Radians to the game's angle units (0x10000 a turn).
    Both games. */
 // src: MH1 0x00173320

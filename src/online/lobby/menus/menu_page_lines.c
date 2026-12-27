@@ -250,6 +250,18 @@ char **D_005E67F0[16] = {
 };
 #endif
 
+u8 D_005F7878[15] = {
+    0x91, 0x4F, 0x89, 0xF1, 0x82, 0xC6, 0x93, 0xAF, 0x82, 0xB6, 0x90, 0xDA, 0x91, 0xB1, 0,
+};
+
+u8 D_005F78E8[9] = {
+    0x90, 0x56, 0x8B, 0x4B, 0x90, 0xDA, 0x91, 0xB1, 0,
+};
+
+u8 D_005F7938[5] = {
+    0x8E, 0x9F, 0x82, 0xD6, 0,
+};
+
 /* Draws a page's lines. On page 1 the lines of options the player does not have are greyed.
    match: the line's text is read at its byte offset in the page's list (`off = i * 4`, worked out with the row),
    which is how the original has i * 4 ready before page 1's tests and the list's address only after them; with

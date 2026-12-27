@@ -20,6 +20,8 @@ char D_0021D370[64] = "E9081001 adxt_stat_decinfo: can't play this number of cha
 
 char D_0021D3C8[48] = "E02080842 ADXT_ExecHndl: parameter error";
 
+int adxt_dbg_ndt = 0;
+
 /* Trap at the loop start: keeps the decoder's history there and arms the loop-end trap. */
 // src: DW4 src/cri/adxtsvr.c adxt_trap_entry_lps
 void adxt_trap_entry_lps(void *obj) {

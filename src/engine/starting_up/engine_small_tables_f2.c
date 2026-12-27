@@ -42,11 +42,6 @@ void *D_00210BE8[1] = {
     D_002263F8,
 };
 
-/* Used by lever_analog_to_digital. */
-u8 gStickDirectionBits[16] = {
-    8, 9, 9, 1, 1, 5, 5, 4, 4, 6, 6, 2, 2, 10, 10, 8,
-};
-
 /* Used by InetConnectAllCore. */
 void (*gNetMsgHandlers[3])() = {
     prot_00, prot_01, prot_02,

@@ -53,7 +53,6 @@ u32 peek_movie_ipu_byte(void);
 void store_decoded_picture_in_texture(IpuMovie *m);
 void write_movie_frame_to_texture(); /* SUBMAIN.BIN: write_movie_frame_to_texture */
 extern s32 D_0023BCB8;
-extern char gEffectMovieFileFmt[];
 s32 sprintf(char *s, const char *fmt, ...);
 s32 flFileLength(const char *name);
 s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 unused);
@@ -61,6 +60,11 @@ s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 unused
 void Movie_Destroy(void);       /* SUBMAIN.BIN: the movie stops */
 void release_assets_by_key_range(s32 first, s32 n);
 void *memset(void *p, s32 c, u32 n);
+
+char gEffectMovieFileFmt[32] = {
+    "\144\141\164\141\134\162\157\155\134\145\146\146\137\155\157\166\134\145\146\146"
+    "\137\045\060\063\144\056\155\157\166"
+};
 
 /* Decodes the next picture of the playing movie when one is loaded.
    File 1 only. */
