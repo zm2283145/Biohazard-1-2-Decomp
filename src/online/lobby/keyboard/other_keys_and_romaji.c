@@ -1667,7 +1667,9 @@ void hk_kbd_input(char *unused) {
     case USB_KEY_SPACE: hk_key_space(0); return;
     case USB_KEY_LBRACKET: hk_key_dakuten(); return;
     case USB_KEY_RBRACKET: hk_key_handakuten(); return;
+#ifndef VERSION_F1_US   /* US File 1 has no width key */
     case USB_KEY_GRAVE: hk_key_han_zen(); return;
+#endif
     case USB_KEY_CAPS_LOCK: hk_key_eisuu(); return;
     case USB_KEY_F1: hk_key_f1(); return;
     case USB_KEY_F2: hk_key_f2(); return;
