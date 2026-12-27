@@ -553,7 +553,7 @@ void func_005B2040(NetFrontWork *w) {
             w->unk450 = 1;
         }
         func_005B5420(w);
-        memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+        memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
         memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
         break;
     case 2:
@@ -566,7 +566,7 @@ void func_005B2040(NetFrontWork *w) {
         } else {
             if (MemberView_Step(w) != 0) {
                 memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
-                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(0xDD6C0, 0xC9180)), l->rec[l->cur].info, 0xD0);
+                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(F1_US(0xDD6C0, 0xDD740), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
             } else if (input_pressed(0x80) != 0) {
                 (*(s8 *)&w->unk97B)++;
                 *(s8 *)&w->unk97B &= 3;
@@ -583,6 +583,12 @@ void func_005B2040(NetFrontWork *w) {
                 RoomListMenu_Run(w);
             }
             func_005B5420(w);
+#ifdef VERSION_F1_US    /* US File 1 takes the shown room again while the picked one has no handle */
+            if (l->picked.unk288[0] == 0) {
+                memcpy((void *)(gScreenWorkMem[0] + 0xDD740), l->rec[l->cur].info, 0xD4);
+                memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
+            }
+#endif
         }
         break;
     case 3:
