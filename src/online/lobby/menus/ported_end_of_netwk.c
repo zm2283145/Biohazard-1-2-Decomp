@@ -133,6 +133,14 @@ void QuickEntry_MakeRoom(u8 *b) {
     }
 }
 #else
+/* US File 1 fills in a room record whose name is 0x10 bytes, not 0x41 (SLUS_207.65 0x5EF6C0). */
+#ifdef VERSION_F1_US
+typedef struct { char name[0x10]; char pass[9]; u8 pick[0x20]; } NetRoomMakeUsF1;
+#define QUICK_ROOM_MAKE NetRoomMakeUsF1
+#else
+#define QUICK_ROOM_MAKE NetRoomMake
+#endif
+
 /* The quick entry's own room: makes a room on the floor, reads the floor's room rules and copies them to the found
    rooms, sends our short record, makes the room from the entry's name, password and picked values, sets its
    attributes (the disc and the mode), and reads the room lists.
@@ -149,7 +157,7 @@ void QuickEntry_MakeRoom(u8 *b) {
     u8 *n;
     s32 j;
     NetSnapList list;
-    NetRoomMake make;
+    QUICK_ROOM_MAKE make;
     u32 attr;
 
     switch (w->step3) {
@@ -209,6 +217,9 @@ void QuickEntry_MakeRoom(u8 *b) {
         d->sub = D_0062E238[0];
         d->kind = 0;
         d->scenario = D_00306645[0];
+#ifdef VERSION_F1_US
+        d->unkD0 = 1;
+#endif
         cnLBS_Send_UserMiniData(d, sizeof(NetMiniData), on_user_mini_data_answer);
         w->step3++;
         break;

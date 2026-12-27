@@ -277,7 +277,7 @@ typedef struct {
 } NetMiniData;
 
 /* Where the front work keeps our short record (NetMiniData), sent when we enter or make a room. */
-#define NET_FRONT_MINI_DATA BY_GAME(0x19F8, 0x1C40)
+#define NET_FRONT_MINI_DATA BY_GAME(F1_US(0x19F8, 0x1BE8), 0x1C40)
 
 /* Where the lobby keeps the member the room detail page shows, in the work memory (gScreenWorkMem[0]): the member's
    record (right after the four members' records) and short record. The original adds these to the address as
