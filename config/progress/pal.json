@@ -1,18 +1,20 @@
 {
-  "inputs": "baf3118044f8622c2cf92b5ab970237adcedd588a241ad9dff6b945148e77243",
+  "inputs": "f623ad9f39a9a525d34b10ead3cfb437905040f5ebcbf6400cde971e974e7389",
   "tools": {
-    "us_gameplay.py": "01fa172679956907c3f12496c78c1d3e3024c98daa86e2ad2a99b7cd5c9ac26c",
+    "us_gameplay.py": "e145c91de2a588d48459b23083880489f7f556259709b7184cc73917e3713aa7",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_functions.py": "f1d1bec59daf33c5af5d3d4a60cf7041230643290b5fd85b16713f994748b0ee",
-    "region_progress.py": "1311251601f7a3509f6c92d90f207a3167686553c36c4c8a36c86fc7fba8494d"
+    "region_progress.py": "7a82ef01140eff18a18bb44d6aeb06029551c8f8a001fc2db5761edbaa7dcfee",
+    "region_only.py": "ba83ffa577dbfee5a3ba41c30831f452ac8a8555afcde038505c54d633d89e0c"
   },
   "SLES_515.89": {
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
     "audit": "f35c4e67f0ea347d34d4cde4ce8b4f5fcd9b1121ad58b603114fe7dc1cda4b07",
-    "objects": "24dcdd92bc589ddb6f814bb4233f2c854b8ad4b87d0d8ebe7d7dc76448347d71",
+    "objects": "df24d84a8334909d78715383ddce901df6b220d75251b2e057eb356af554e988",
     "functions": "b86b16d0eb849d8d40f6cba983993e5f38cb9c2826070b9c270f8ed8429a53f5",
+    "regional": "6260c3d8788a4b4688a220b75443ace9e569192dfce7c7ae063a46a05efea000",
     "report": "7b6b335805e50fd8a2989f71e08705c7064f76e31e339390e6f45c888cd021bf",
     "tables": [
       {
@@ -966,10 +968,11 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "3cec3494487b0e569fe084f816c9dff1fd29b216002f8feade9268567d0621f5",
-    "objects": "75e04fbce4d173ad1eed3db59f575c9749d6e983ff87a6ced92093e81d62d519",
-    "functions": "53df2ba25e7ecbac702d1dd8beec009f563920d0afb0ef9634211ed40b1c6657",
-    "report": "d3376010b934c6a1543d0bcd8d9df11b19019757f9c37b0379b073c10e56086e",
+    "audit": "3a8b187d82d00661f91a5d8cdaba3594f85fd05215ecc454461ff769a937ebed",
+    "objects": "2f62fcf1bfda7c309e27bf854c6385b805fbd5cc78bfa0f11160b52ab67abd64",
+    "functions": "578d6fd7a874b21f4131977cab8b3993605839ad9e792fc689a32b5fcf4184be",
+    "regional": "d3624a8aa2c11308ae3cc2253059b2882b7937defbc60f9023eb3bc57ca6239d",
+    "report": "3c78df0a0f0ed0e95c8599bbb55ebf61078b0b105baaf6f95e23f1c66836ba95",
     "tables": [
       {
         "name": "Job_AskThenTryToOpen",
@@ -1292,6 +1295,11 @@
         "size": 28
       },
       {
+        "name": "Msg_ApplyActorCommand",
+        "address": 8136928,
+        "size": 28
+      },
+      {
         "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
         "address": 8136960,
         "size": 48
@@ -1450,6 +1458,11 @@
         "name": "Dog_LeapAndFallStepF2",
         "address": 8138656,
         "size": 48
+      },
+      {
+        "name": "Dog_LieDownAndTwitchF2",
+        "address": 8138704,
+        "size": 24
       },
       {
         "name": "Dog_CheckSavedPose",
@@ -1815,6 +1828,16 @@
         "name": "Menu_GetOpenPageNumber",
         "address": 8144160,
         "size": 24
+      },
+      {
+        "name": "ItemMenu_RunScreen",
+        "address": 8144224,
+        "size": 36
+      },
+      {
+        "name": "ItemMenu_RunScreen",
+        "address": 8144272,
+        "size": 36
       },
       {
         "name": "Npc65_Update",

@@ -1,19 +1,21 @@
 {
-  "inputs": "baf3118044f8622c2cf92b5ab970237adcedd588a241ad9dff6b945148e77243",
+  "inputs": "f623ad9f39a9a525d34b10ead3cfb437905040f5ebcbf6400cde971e974e7389",
   "tools": {
-    "us_gameplay.py": "01fa172679956907c3f12496c78c1d3e3024c98daa86e2ad2a99b7cd5c9ac26c",
+    "us_gameplay.py": "e145c91de2a588d48459b23083880489f7f556259709b7184cc73917e3713aa7",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_functions.py": "f1d1bec59daf33c5af5d3d4a60cf7041230643290b5fd85b16713f994748b0ee",
-    "region_progress.py": "1311251601f7a3509f6c92d90f207a3167686553c36c4c8a36c86fc7fba8494d"
+    "region_progress.py": "7a82ef01140eff18a18bb44d6aeb06029551c8f8a001fc2db5761edbaa7dcfee",
+    "region_only.py": "ba83ffa577dbfee5a3ba41c30831f452ac8a8555afcde038505c54d633d89e0c"
   },
   "SLUS_207.65_v1.01": {
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
     "audit": "1460f77069e94a2dd74004c7663aefcfd138091c7f4e5fabb369c463f0f7a659",
-    "objects": "385b35fa5a78fabf6710dca43b781508c52a986378620268a50f52e729109b18",
-    "functions": "20baed67ca6b7ca44d0d01db7dfb54c38d83044ded0592bfcd41d461dd977cd2",
-    "report": "e090f786c355fabbd54e64d3b762e12fb8937e29d10f4084b9538a2dde40f8a2",
+    "objects": "c5d8c82f85feafb45ea5cb211601828a7b5db63efc123e122d0c1ead53f3b723",
+    "functions": "2ff1ecb70ca0b8b0080bea87124913b01375f967bfdd76a4d2cc67f8f11ca82e",
+    "regional": "ca96fb010ed5ee86552caf0d57823cfaafd9748b17d3f4c31c6782f3f0c3c5aa",
+    "report": "4a2b9d87929c5bdd5ebb007955a45c8abe06c501164ffb0e621ea3d9720c1df6",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1062,9 +1064,10 @@
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
     "audit": "549dff7a2d4dcd58feac795c2ea4ec4473272273de858bb0da7d280109b07cf6",
-    "objects": "06a568994278b4d62c2cd06a64333385f3bb25fa4e465fdf394f36979187546e",
-    "functions": "ad6151d6c129b8232172589e0a7c62436c91a4cd7c369a962e2e22a99d0e9ae8",
-    "report": "f61464bf2378eee410ea3b0ebe2d5bf75239212f09fe476f07f25cbb0f599f8a",
+    "objects": "67c2530d561a91c0df3356d0e81f55e36d7bbc347745e3db5c0e3ebe8f16d58b",
+    "functions": "a809f46141379b5076005f97f418284c07790054345ab1b9147352ce74c5caec",
+    "regional": "218f90160745c8c4752b29bbaf6f09b2e8f75c555ca3c83dce01a09e9a4c9347",
+    "report": "25085887df56e6b8b4e284e3eb94104804205e548adb401c3c2972823cdd8254",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -2107,10 +2110,11 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "f8766de4c5bb8de4505eb7ff359b0edd70eaf2b2226f2cc7ddff972d112e277f",
-    "objects": "1e3bda9f3bfd6da3b43d2375b0afb7cb8dfe2dfe44cd1471cf6d9486c3696b2a",
-    "functions": "74b037278f72597c6d4ed0e3b6e94936c221ef3dcba6e78fa073f4b092b8a88b",
-    "report": "894aabb7f38af91f8fd80bd0e0d0b9b565767084ad1c928588dc37bb6a5df988",
+    "audit": "8ec016173d83d0fa8ba32ef74d67c4aa793ff6a0c0f87758c32a11047f9e1ddc",
+    "objects": "8910c37bd34a7f51cc1aa65ea41955cb81737b6ea64302e791df6454cee7086d",
+    "functions": "645235f2185e9e1e5865aa477b1e770caf46fe53268ec4d6f3d07ede39e2c4f1",
+    "regional": "5328cbf63a58c5850e0da637b8048e6a64aa511f5d6daf2b940fe226a81915d0",
+    "report": "a85b8003f63689d7547d0df591331ae65ce34be236d650abb6c9a8bdb37050cb",
     "tables": [
       {
         "name": "Actor_PlaceAtSwitch",
@@ -2378,6 +2382,11 @@
         "size": 28
       },
       {
+        "name": "Msg_ApplyActorCommand",
+        "address": 7999616,
+        "size": 28
+      },
+      {
         "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
         "address": 7999776,
         "size": 48
@@ -2405,6 +2414,11 @@
       {
         "name": "condition_compare_indexed_actor_d18",
         "address": 8000000,
+        "size": 24
+      },
+      {
+        "name": "func_005CB690",
+        "address": 8000032,
         "size": 24
       },
       {
@@ -2546,6 +2560,11 @@
         "name": "Dog_LeapAndFallStepF2",
         "address": 8001920,
         "size": 48
+      },
+      {
+        "name": "Dog_LieDownAndTwitchF2",
+        "address": 8001968,
+        "size": 24
       },
       {
         "name": "Dog_CheckSavedPose",
@@ -3016,6 +3035,26 @@
         "name": "Menu_GetOpenPageNumber",
         "address": 8013344,
         "size": 24
+      },
+      {
+        "name": "ItemMenu_RunScreen",
+        "address": 8013408,
+        "size": 36
+      },
+      {
+        "name": "ItemMenu_RunScreen",
+        "address": 8013456,
+        "size": 36
+      },
+      {
+        "name": "ItemMenu_RunBox",
+        "address": 8013504,
+        "size": 44
+      },
+      {
+        "name": "ItemMenu_RunBox",
+        "address": 8013552,
+        "size": 44
       },
       {
         "name": "Npc65_Update",
