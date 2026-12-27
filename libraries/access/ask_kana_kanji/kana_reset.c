@@ -95,6 +95,10 @@ void *memset(void *, int, u32);
    compiler knows the two stores cannot overlap and moves the 1 up again. Only an access past the name's declared
    size is kept in place, so that is what the original wrote: most likely a reset routine reaching another file's
    static variable through its neighbour. */
+#ifdef VERSION_F1_US    /* in US File 1 the words after D_0023B7A0 and D_0023B7B4 are variables of their own */
+extern s32 D_us_006100F0;
+extern s16 D_us_00610248;
+#endif
 void func_0059A980(void) {
     s32 i;
 
@@ -107,9 +111,17 @@ void func_0059A980(void) {
 #endif
     dic_rw = 0x8002;
     D_0023B7A0 = (s32)D_006907CE;
+#ifndef VERSION_F1_US
     (&D_0023B7A0)[1] = 1;
+#endif
+#ifdef VERSION_F1_US
+    D_us_00610248 = 0x4000;
+#else
     *(s16 *)(&D_0023B7B4 + 1) = 0x4000;
+#endif
+#ifndef VERSION_F1_US
     D_0023B7B4 = 1;
+#endif
     D_0023B7BC = 0x24;
     D_0023C1B0 = 0;
     D_0023C1B4 = 0;
@@ -125,6 +137,10 @@ void func_0059A980(void) {
     D_0023C12C = 0;
     D_0023C130 = 0;
     D_0023C160 = 0;
+#ifdef VERSION_F1_US    /* US File 1 sets these two after the zeroes */
+    D_us_006100F0 = 1;
+    D_0023B7B4 = 1;
+#endif
     D_0023C164 = 0;
     memset(yomi_buf, 0, 80);
     memset(D_0023C108, 0, 2);
