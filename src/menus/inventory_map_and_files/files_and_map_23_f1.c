@@ -10,6 +10,15 @@
 #include "options.h"
 #include "sce.h"
 
+/* SLES_515.89 measures these texts with the text drawer's own count (measure_text_width in main) where the other
+   discs call strlen. */
+#ifdef VERSION_F1_PAL
+s32 measure_text_width();
+#define TEXT_LENGTH(s) measure_text_width(s)
+#else
+#define TEXT_LENGTH(s) strlen(s)
+#endif
+
 /* One row of the table that maps an item number range to its entries in the item text bank. */
 typedef struct {
     u16 base;
@@ -290,10 +299,10 @@ void show_item_notice_lines(s32 itemId, u8 slot, u8 isGuest) {
     if (func_006AC490() != 0) {
         return;
     }
-    if (strlen(D_00720890) != 0) {
+    if (TEXT_LENGTH(D_00720890) != 0) {
         deactivate_queued_messages_by_text(D_00720890);
     }
-    if (strlen(D_00720910) != 0) {
+    if (TEXT_LENGTH(D_00720910) != 0) {
         deactivate_queued_messages_by_text(D_00720910);
     }
     D_00720890[0] = 0;
@@ -362,7 +371,7 @@ void show_item_notice_lines(s32 itemId, u8 slot, u8 isGuest) {
         if (gOptions.unk3D == 0) {
             sprintf(D_00720890, D_0070DC28, playerName, get_inventory_action_help_text_unchecked(0x19));
             sprintf(D_00720910, D_0070DC30, itemName, get_inventory_action_help_text_unchecked(0x17));
-            len = strlen(D_00720910) - 8;
+            len = TEXT_LENGTH(D_00720910) - 8;
             textX = (0x280 - len * 10) / 2;
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
             create_text_message_unless_suppressed(6, textX, 0x192, 0x5A, 0x14, D_00720910);
@@ -384,13 +393,13 @@ void show_item_notice_lines(s32 itemId, u8 slot, u8 isGuest) {
             /* The US discs show the same two lines as for language 0, from other formats. */
             sprintf(D_00720890, gItemNoticeNameFormat, playerName, get_inventory_action_help_text_unchecked(0x19));
             sprintf(D_00720910, gItemNoticeItemFormat, itemName, get_inventory_action_help_text_unchecked(0x17));
-            len = strlen(D_00720910) - 8;
+            len = TEXT_LENGTH(D_00720910) - 8;
             textX = (0x280 - len * 10) / 2;
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
             create_text_message_unless_suppressed(6, textX, 0x192, 0x5A, 0x14, D_00720910);
 #else
             sprintf(D_00720890, D_0070DC50, get_default_character_name_unchecked(gPlayers[slot].character), itemName);
-            len = strlen(D_00720890);
+            len = TEXT_LENGTH(D_00720890);
             textX = (0x280 - len * 10) / 2;
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
 #endif
@@ -400,7 +409,7 @@ void show_item_notice_lines(s32 itemId, u8 slot, u8 isGuest) {
         if (gOptions.unk3D == 0) {
             sprintf(D_00720890, D_0070DC28, playerName, get_inventory_action_help_text_unchecked(0x1A));
             sprintf(D_00720910, D_0070DC30, itemName, get_inventory_action_help_text_unchecked(0x18));
-            len = strlen(D_00720910) - 8;
+            len = TEXT_LENGTH(D_00720910) - 8;
             textX = (0x280 - len * 10) / 2;
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
             create_text_message_unless_suppressed(6, textX, 0x192, 0x5A, 0x14, D_00720910);
@@ -422,13 +431,13 @@ void show_item_notice_lines(s32 itemId, u8 slot, u8 isGuest) {
             /* The US discs show the same two lines as for language 0, from other formats. */
             sprintf(D_00720890, D_0070DC28, playerName, get_inventory_action_help_text_unchecked(0x1A));
             sprintf(D_00720910, gItemNoticeItemFormat, itemName, get_inventory_action_help_text_unchecked(0x18));
-            len = strlen(D_00720910) - 8;
+            len = TEXT_LENGTH(D_00720910) - 8;
             textX = (0x280 - len * 10) / 2;
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
             create_text_message_unless_suppressed(6, textX, 0x192, 0x5A, 0x14, D_00720910);
 #else
             sprintf(D_00720890, D_0070DC50, get_default_character_name_unchecked(gPlayers[slot].character), itemName);
-            len = strlen(D_00720890);
+            len = TEXT_LENGTH(D_00720890);
             textX = (0x280 - len * 10) / 2;
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
 #endif

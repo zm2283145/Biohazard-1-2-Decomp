@@ -108,6 +108,12 @@ extern u8 gFrameStep;
 extern f32 D_00239D74;
 extern f32 D_00239D78;
 extern f32 D_00239D7C;
+/* On the US and PAL File 1 discs the falling pose work reads this value from a place of its own. */
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+extern f32 gFallingPoseAccel;
+#else
+#define gFallingPoseAccel D_00239D7C
+#endif
 extern Material gMaterials[];
 extern f32 D_00239D14;
 extern f32 D_00239D18;
@@ -354,7 +360,7 @@ void tick_upward_falling_pose_work(FallingWork *w) {
         w->vel[2] = 8.0f;
         w->vel[3] = 0;
         w->accel[0] = D_00239D74;
-        w->accel[1] = D_00239D7C;
+        w->accel[1] = gFallingPoseAccel;
         w->heading += (s16)(w->turn << 14);
         func_00548520(w->owner, w, 0, 0, 0);
         func_00548520(w->owner, w, 1, 0, 0);

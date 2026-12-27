@@ -8,6 +8,15 @@
 #include "options.h"
 #include "enemy.h"
 
+/* SLES_515.89 measures these texts with the text drawer's own count (measure_text_width in main) where the other
+   discs call strlen. */
+#ifdef VERSION_F1_PAL
+s32 measure_text_width();
+#define TEXT_LENGTH(s) measure_text_width(s)
+#else
+#define TEXT_LENGTH(s) strlen(s)
+#endif
+
 /* A 12-byte entry of the UI atlas tables (draw_ui_sprites). */
 typedef struct {
     s16 id;
@@ -167,7 +176,7 @@ void draw_file_text_page(void) {
         set_font_square_size(0x14);
         x = 0x1D8;
         sprintf(line, D_0070DE00, LIST->page + 1, LIST->page_count);
-        n = strlen(line) - 3;
+        n = TEXT_LENGTH(line) - 3;
         if (n > 0) {
             x -= n * 10;
         }
@@ -465,7 +474,7 @@ void Inventory_DrawVirusPercent(void) {
         }
         draw_ui_sprites(D_006FEDEC, 1, -1);
         sprintf(text, D_0070DE08, fptodp(Player_GetVirusPercent()));
-        len = strlen(text);
+        len = TEXT_LENGTH(text);
         x = 0x214;
         pad = 6 - len;
         if (pad > 0) {

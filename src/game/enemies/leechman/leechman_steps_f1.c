@@ -408,25 +408,40 @@ s32 Leechman_GetSpawnPoint(f32 *out, u8 room, s8 index) {
     return 0;
 }
 
+/* The two bytes the function below keeps. SLES_515.89 has them 8 bytes further on. */
+#ifdef VERSION_F1_PAL
+typedef struct LeechmanTracker {
+    u8 pad0[0xD49];
+    u8 seen;    /* one bit per player */
+    s8 last;    /* the player who came last, or -1 */
+} LeechmanTracker;
+#define LEECH_SEEN(o) ((o)->seen)
+#define LEECH_LAST(o) ((o)->last)
+#else
+#define LEECH_SEEN(o) ((o)->unkD30[1])
+#define LEECH_LAST(o) ((o)->fired)
+#define LeechmanTracker DrawObjFull
+#endif
+
 /* Notes, one bit per player, which active players are in the state the leechman reacts to, and which one entered it
    last.
    File 1 only. */
-void Leechman_TrackFlaggedPlayers(DrawObjFull *o) {
+void Leechman_TrackFlaggedPlayers(LeechmanTracker *o) {
     s32 i;
     DrawObjFull *p = gPlayers;
 
     for (i = 0; i < *(s8 *)&D_0023BE14; i++, p++) {
         if (p->active != 0) {
             if (p->status & 2) {
-                if (!(o->unkD30[1] & (1 << i))) {
-                    o->fired = i;
+                if (!(LEECH_SEEN(o) & (1 << i))) {
+                    LEECH_LAST(o) = i;
                 }
-                o->unkD30[1] |= 1 << i;
+                LEECH_SEEN(o) |= 1 << i;
             } else {
-                if ((s8)o->fired == i) {
-                    *(s8 *)&o->fired = -1;
+                if ((s8)LEECH_LAST(o) == i) {
+                    *(s8 *)&LEECH_LAST(o) = -1;
                 }
-                o->unkD30[1] &= ~(1 << i);
+                LEECH_SEEN(o) &= ~(1 << i);
             }
         }
     }

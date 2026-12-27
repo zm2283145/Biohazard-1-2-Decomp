@@ -10,6 +10,15 @@
 #include "uiscreen.h"
 #include "sprite2d.h"
 
+/* SLES_515.89 measures these texts with the text drawer's own count (measure_text_width in main) where the other
+   discs call strlen. */
+#ifdef VERSION_F1_PAL
+s32 measure_text_width();
+#define TEXT_LENGTH(s) measure_text_width(s)
+#else
+#define TEXT_LENGTH(s) strlen(s)
+#endif
+
 /* The item icon upload buffer: the icons' colour tables and two packet lists that send them to the GS. */
 typedef struct {
     u8 pad0[4];
@@ -890,7 +899,7 @@ void draw_item_action_buttons(void) {
             } else {
                 label = get_inventory_menu_label(*action - 1);
             }
-            len = strlen(label);
+            len = TEXT_LENGTH(label);
             set_active_font_cursor_xy(x + (0x70 - len * 8) / 2, y + 4);
             draw_text_at_cursor(label);
 #else
