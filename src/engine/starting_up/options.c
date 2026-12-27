@@ -33,6 +33,16 @@ s32 ADXT_EntryAfs(void *adxt, s32 pt, s32 fid);
 extern u8 D_48C001[], D_48C002[], D_48C003[], D_48C004[], D_48C005[]; /* (SUBMAIN.BIN) */
 
 extern s8 gSavedOptions[0x10];        /* options as saved */
+/* The saved options that only some US and PAL games have: PAL games save the language too. */
+#if defined(VERSION_F2_PAL)
+#define LOAD_REGIONAL_OPTIONS() (gOptions.unkEC = gSavedOptions[8], gOptions.unk3D = gSavedOptions[9])
+#elif defined(VERSION_F2_US)
+#define LOAD_REGIONAL_OPTIONS() (gOptions.unkEC = gSavedOptions[8])
+#elif defined(VERSION_F1_PAL)
+#define LOAD_REGIONAL_OPTIONS() (gOptions.unk3D = gSavedOptions[8])
+#else
+#define LOAD_REGIONAL_OPTIONS() ((void)0)
+#endif
 s8 D_00231B30[16] = { 0, 7, 7, 0, 1, -128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };        /* default saved options */
 
 void func_001B6970(void);
@@ -215,10 +225,15 @@ void clamp_saved_options(void) {
     if (o->seVol > 7) {
         o->seVol = 7;
     }
-    if (o->adjustX < -10 || o->adjustX > 10) {
+#if defined(VERSION_F1_PAL) || defined(VERSION_F2_PAL)
+#define ADJUST_MAX 16
+#else
+#define ADJUST_MAX 10
+#endif
+    if (o->adjustX < -ADJUST_MAX || o->adjustX > ADJUST_MAX) {
         o->adjustX = 0;
     }
-    if (o->adjustY < -10 || o->adjustY > 10) {
+    if (o->adjustY < -ADJUST_MAX || o->adjustY > ADJUST_MAX) {
         o->adjustY = 0;
     }
     if (o->brightness < 0x38 || o->brightness > 0xA4) {
@@ -379,7 +394,30 @@ void clear_all_four_room_sound_work_records(void) {
 /* Start a session's options from the saved ones.
    Both games. */
 void start_session_options(void) {
-#ifdef VERSION_F2   /* match: File 2 sets these in another order */
+    /* match: each version sets these in another order. The US and PAL games start in English. */
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    gOptions.unkF = 1;
+    gOptions.halfRate = 1;
+    gOptions.unkB5 = 1;
+    gOptions.unk3D = 1;
+    gOptions.unk3 = 1;
+    gOptions.unk4 = 1;
+#elif defined(VERSION_F1_US)
+    gOptions.unkB5 = 0;
+    gOptions.unkF = 1;
+    gOptions.halfRate = 1;
+#ifndef VERSION_F1_US_200
+    gOptions.unk3D = 1;
+#endif
+    gOptions.unk3 = 1;
+    gOptions.unk4 = 1;
+#elif defined(VERSION_F1_PAL)
+    gOptions.unkB5 = 0;
+    gOptions.unkF = 1;
+    gOptions.unk3 = 2;
+    gOptions.halfRate = 1;
+    gOptions.unk4 = 1;
+#elif defined(VERSION_F2)
     gOptions.unk3D = 0;
     gOptions.unk3 = 0;
     gOptions.unkF = 1;
@@ -399,6 +437,9 @@ void start_session_options(void) {
     gOptions.unk2 = 1;
     gOptions.unk1 = 0;
     gOptions.unk6 = 1;
+#ifdef VERSION_F1_US_200
+    gOptions.unk3D = 1;
+#endif
     gOptions.unkB = 1;
     gOptions.sound = gSavedOptions[0];
     gOptions.bgmVol = gSavedOptions[1];
@@ -408,6 +449,7 @@ void start_session_options(void) {
     gOptions.adjustX = gSavedOptions[6];
     gOptions.adjustY = gSavedOptions[7];
     gOptions.brightness = gSavedOptions[5];
+    LOAD_REGIONAL_OPTIONS();
     clamp_saved_options();
     gOptions.online = 0;
     gOptions.scenario = 0xFFFF;
@@ -427,7 +469,9 @@ void start_session_options(void) {
     func_001B6990(0x1B);
     func_001B6990(0x50);
     func_001B6990(0x51);
+#ifndef VERSION_F1_PAL
     func_001B6990(0x54);
+#endif
     set_screen_adjust(gOptions.adjustX, gOptions.adjustY);
     apply_stereo_mono_option(gOptions.sound);
     apply_se_volume(gOptions.seVol);
@@ -445,6 +489,7 @@ void apply_saved_options(void) {
     gOptions.adjustX = gSavedOptions[6];
     gOptions.adjustY = gSavedOptions[7];
     gOptions.brightness = gSavedOptions[5];
+    LOAD_REGIONAL_OPTIONS();
     set_screen_adjust(gOptions.adjustX, gOptions.adjustY);
     apply_stereo_mono_option(gOptions.sound);
     apply_se_volume(gOptions.seVol);
@@ -1455,6 +1500,9 @@ void copy_saved_settings(void) {
     gSavedOptions[6] = f;
     gSavedOptions[7] = gOptions.adjustY;
     gSavedOptions[5] = gOptions.brightness;
+#ifdef VERSION_F1_PAL
+    gSavedOptions[8] = gOptions.unk3D;
+#endif
 }
 
 /* Restarts stream n's playlist from its files, seamless, at its target volume.

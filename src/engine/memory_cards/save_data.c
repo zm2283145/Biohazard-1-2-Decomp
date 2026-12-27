@@ -11,6 +11,18 @@
 #include "src/engine/memory_cards/card_jobs.h"
 #include "src/engine/memory_cards/save_work.h"
 
+/* The size of the game records (gSystemSave), and the number a save image starts with. */
+#ifdef VERSION_F1_PAL
+#define GAME_RECORDS_SIZE 0x241C
+#else
+#define GAME_RECORDS_SIZE 0x4234
+#endif
+#if defined(VERSION_F1_US) || defined(VERSION_F2_US)
+#define SAVE_MAGIC 0x5963
+#else
+#define SAVE_MAGIC 0x6756
+#endif
+
 typedef struct {
     u8 weekday;
     u8 second;
@@ -62,8 +74,12 @@ void fill_save_header(u8 *p) {
 /* Clears the first 64 KB of the save image's sections and copies the game records to their start.
    File 1 only. */
 void reset_save_image(u8 *b) {
+#ifdef VERSION_F1_PAL
+    memset(b, 0, sizeof(b));   /* original bug: the size of the pointer, not of the sections */
+#else
     memset(b, 0, 0x10000);
-    memcpy(b, gSystemSave, 0x4234);
+#endif
+    memcpy(b, gSystemSave, GAME_RECORDS_SIZE);
 }
 
 /* Copies the suspended game, and whether there is one, into the save image.
@@ -109,7 +125,7 @@ void read_options_from_save(u8 *a) {
 /* Puts the saved game records back.
    File 1 only. */
 void read_game_records_from_save(u8 *b) {
-    memcpy(gSystemSave, b, 0x4234);
+    memcpy(gSystemSave, b, GAME_RECORDS_SIZE);
 }
 
 /* Puts the saved suspended game back.
@@ -170,7 +186,7 @@ void scramble_save_image(u16 *s) {
     u16 key = random_number(1);
     u16 *sum = s + 2;
 
-    s[0] = 0x6756;
+    s[0] = SAVE_MAGIC;
     s[1] = key;
     s[2] = 0;
     s[3] = 0;
@@ -194,7 +210,7 @@ s32 unscramble_save_image(u16 *s) {
     u16 sum;
     u16 total;
 
-    if (s[0] != 0x6756) {
+    if (s[0] != SAVE_MAGIC) {
         return -1;
     }
     key = s[1];

@@ -185,20 +185,20 @@ inline s8 EnemyType_SharesModels(s32 type) {
    the lists before are kept in prev*, and D_0023BD84/5 say the group's table changed.
    File 1 only. */
 void func_001B1E70(void) {
-    u16 room;
-    s32 count;
+    s32 j;
     s32 nk;
     s32 nm;
+    s32 found;
+    s32 type1;
     EnemySet *e;
+    u16 *area1;
+    u16 room;
+    s32 count;
+    s32 i;
     s32 type0;
     u16 *area0;
     u16 cur;
-    s32 type1;
-    u16 *area1;
     u16 id;
-    s32 i;
-    s32 j;
-    s32 found;
 
     id = gOptions.room;
     cur = D_0048AC10.areaA[id];

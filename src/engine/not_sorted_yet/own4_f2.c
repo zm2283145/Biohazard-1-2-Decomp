@@ -4,6 +4,9 @@
 #include "common.h"
 #include "drawlist.h"
 
+extern u8 D_4912BD[];     /* the player on this console */
+extern s32 D_48FE70[];
+
 s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 byNumber);
 void lz_decompress_halfwords(void *src, void *dst);
 void rescache_alloc_load_variantA(s32 id, void *data);
@@ -176,10 +179,10 @@ void update_flagged_player_objects(void) {
         }
         return;
     }
-    cur = *(u8 *)0x4912BD;
+    cur = D_4912BD[0];
     if (D_47BD25[cur] != 0) {
         func_543780(gPlayers + cur * 0x1100);
-        D_47BD25[*(u8 *)0x4912BD] = 0;
+        D_47BD25[D_4912BD[0]] = 0;
     }
 }
 
@@ -235,7 +238,7 @@ void request_bank0_event_sound(s32 flag, s32 unused, u8 who) {
     s32 off;
     s32 mode;
 
-    if ((*(s32 *)0x48FE70 & 0x40000) && ((mode = D_003137BA[0]) == 0x1B || mode == 0x1D || mode == 0x1E)) {
+    if ((D_48FE70[0] & 0x40000) && ((mode = D_003137BA[0]) == 0x1B || mode == 0x1D || mode == 0x1E)) {
         if (flag == 0) {
             snd = 0x50;
         } else {
@@ -247,7 +250,7 @@ void request_bank0_event_sound(s32 flag, s32 unused, u8 who) {
         } else {
             snd = 1;
         }
-        who = *(u8 *)0x4912BD;
+        who = D_4912BD[0];
         off = who * 0x1100;
         if (100.0f * ((f32) * (s16 *)((u8 *)D_47C270 + off) / (f32) * (s16 *)((u8 *)D_47C272 + off)) < 40.0f) {
             snd += 2;
@@ -299,7 +302,11 @@ s32 count_text_cells(u8 *str) {
     char tag[8];
     s32 n = 0;
     u8 *text = str;
+#ifdef VERSION_F2_PAL
+    char *mid;
+#else
     char *mid = &tag[2];
+#endif
     s32 i;
     u8 c;
 
@@ -327,6 +334,9 @@ s32 count_text_cells(u8 *str) {
                 tag[i] = *(u8 *)((s32)text + (i - 1));
             }
             tag[i] = 0;
+#ifdef VERSION_F2_PAL
+            mid = &tag[2];
+#endif
             if (*mid != 0) {
                 *mid = ' ';
             }
@@ -362,7 +372,9 @@ s32 count_text_cells_by_encoding(u8 *str) {
     }
     text = str;
     n = 0;
+#ifndef VERSION_F2_PAL
     mid = &tag[2];
+#endif
     for (;;) {
         c = utf82unicode(&text);
         if (c == 0) {
@@ -390,6 +402,9 @@ s32 count_text_cells_by_encoding(u8 *str) {
                         tag[i] = t;
                     }
                     tag[i] = 0;
+#ifdef VERSION_F2_PAL
+                    mid = &tag[2];
+#endif
                     if (*mid != 0) {
                         *mid = ' ';
                     }
@@ -415,6 +430,9 @@ s32 count_text_cells_by_encoding(u8 *str) {
                     tag[i] = *(u8 *)((s32)text + (i - 1));
                 }
                 tag[i] = 0;
+#ifdef VERSION_F2_PAL
+                mid = &tag[2];
+#endif
                 if (*mid != 0) {
                     *mid = ' ';
                 }
@@ -560,7 +578,7 @@ s32 start_object_stream(u8 *o, s32 ch, s32 id) {
         if (compute_placed_sound_volume_pan(o + 0x38, D_0021C954[0], &level, &pan) == 0) {
             set_stream_channel_level(ch + 1, 0);
         } else {
-            if (*(u16 *)(o + 0x1E2) != *(u16 *)((u8 *)D_47BF12 + *(u8 *)0x4912BD * 0x1100)) {
+            if (*(u16 *)(o + 0x1E2) != *(u16 *)((u8 *)D_47BF12 + D_4912BD[0] * 0x1100)) {
                 level = level / 3;
             }
             set_stream_channel_level(ch + 1, level);

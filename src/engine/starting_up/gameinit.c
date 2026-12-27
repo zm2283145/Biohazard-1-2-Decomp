@@ -130,7 +130,13 @@ void clear_heap_checkpoints(void) {
 /* Clears the session settings and the heap checkpoints.
    File 1 only. */
 void clear_session_settings(void) {
+#if defined(VERSION_F1_PAL)
+    memset(&gOptions, 0, 0xF4);
+#elif defined(VERSION_F1_US_200)
+    memset(&gOptions, 0, 0xF0);
+#else
     memset(&gOptions, 0, 0xE0);
+#endif
     clear_heap_checkpoints();
 }
 
@@ -398,13 +404,29 @@ void allocate_game_system_memory(void) {
     D_00313824[0] = D_003065F4[0] + 0x8000;
     D_003065F0[0] = gOptionsWorkMemory[0];
     D_00313820[0] = D_003065F0[0] + 0x180000;
+#ifdef VERSION_F2_PAL
+    gDictionaryBuffer[0] = ((u32)malloc(0xF7000 + 0x3F) + 0x3F) & ~0x3F;
+#else
     gDictionaryBuffer[0] = ((u32)malloc(0x110000 + 0x3F) + 0x3F) & ~0x3F;
+#endif
     start_new_game_state();
+#ifndef VERSION_F2_PAL
     func_001B98A0();
+#endif
     PatchInitCS();
+#if !defined(VERSION_F2_US) && !defined(VERSION_F2_PAL)
     func_001AC0C0();
+#endif
 }
 #else
+#ifdef VERSION_F1_PAL
+#define MAIN_ARENA_SIZE 0x6C0000
+#define DICTIONARY_SIZE 0x100000
+#else
+#define MAIN_ARENA_SIZE 0x5C0000
+#define DICTIONARY_SIZE 0x110000
+#endif
+
 /* Memory for the game's systems: a 5.75 MiB block from the heap, split into named areas.
    File 1 only. */
 void allocate_game_system_memory(void) {
@@ -416,8 +438,8 @@ void allocate_game_system_memory(void) {
     empty_leaf_1AF900_preserving_v0();
     flSetFPS(1);
     push_front_arena_checkpoint(D_0023BB68);
-    D_003065D8.a3065E0 = alloc_front_arena_bytes(0x5C0000);
-    memset((void *)D_003065D8.a3065E0, 0, 0x5C0000);
+    D_003065D8.a3065E0 = alloc_front_arena_bytes(MAIN_ARENA_SIZE);
+    memset((void *)D_003065D8.a3065E0, 0, MAIN_ARENA_SIZE);
     D_003065D8.a3065D8 = D_003065D8.a3065E0;
     D_003065D8.a3065DC = D_003065D8.a3065E0 + 0x240000;
     initialize_small_unaligned_bump_arena(D_003065D8.a3065D8, 0x240000);
@@ -437,14 +459,19 @@ void allocate_game_system_memory(void) {
     D_003065D8.a306628 = alloc_small_arena_bytes(0x4000);
     D_003065D8.a306634 = alloc_small_arena_bytes(0xC000);
     D_003065D8.a306638 = alloc_small_arena_bytes(0x5400);
+#ifdef VERSION_F1_PAL
+    D_003065D8.a30663C = alloc_small_arena_bytes(-1);
+#endif
     D_003065D8.a306604 = D_003065D8.a3065F4 + 0x8000;
     D_003065D8.a3065F0 = D_003065D8.a3065DC;
     D_003065D8.a306600 = D_003065D8.a3065F0 + 0x180000;
     D_003065D8.a306610 = D_003065D8.a3065DC + 0xA0000;
-    D_003065D8.a306630 = ((u32)malloc(0x110000 + 0x3F) + 0x3F) & ~0x3F;
+    D_003065D8.a306630 = ((u32)malloc(DICTIONARY_SIZE + 0x3F) + 0x3F) & ~0x3F;
     D_003065D8.a306620 = (u32)((u8 *)D_003065D8.a306610 + 0x18000);
     init_new_game_state();
+#ifndef VERSION_F1_PAL
     func_001B98A0();
     PatchInitCS();
+#endif
 }
 #endif

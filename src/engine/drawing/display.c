@@ -6,6 +6,9 @@
 #include "kernel.h"
 
 extern s32 ps2_v_counter;
+#ifdef VERSION_F2_PAL
+extern s32 D_0027E578;   /* not 0: leave the sound library's v-blank work out */
+#endif
 
 void flPS2_Clear_Mem16_16A(u128 *dst, s32 count);   /* asm: clear 16-byte units */
 s32 flPS2ReleaseSystemMemory(s32 handle);
@@ -57,9 +60,15 @@ s32 flPS2VSyncCallback(s32 cause) {
     if (flPs2State.vcount > flPs2State.swapWait && flPs2State.swapRequest == 1) {
         flPs2State.swapRequest = 0;
         flPs2State.swapWait = flPs2State.nextSwapWait;
-        flPs2State.dispBuffer ^= 1;
+#ifdef VERSION_F2_PAL
+        if (flPs2State.videoMode != 1)
+#endif
+            flPs2State.dispBuffer ^= 1;
         Gs_ShowFrame(flPs2State.dispBuffer, 0);
     }
-    service_adx_vblank();
+#ifdef VERSION_F2_PAL
+    if (D_0027E578 == 0)
+#endif
+        service_adx_vblank();
     SYNC_EI();
 }

@@ -322,6 +322,17 @@ typedef struct {
     u8 *charData;       /* 0xB0: 0x1324 bytes per character (D_0023BCD0 points here) */
     u8 unkB4;
     u8 unkB5;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    u8 unkB6[0xCE - 0xB6];
+    u8 unkCE;           /* 0xDE: 1: count unkCF up each frame (File 1: 0xCE) */
+    u8 unkCF;           /* 0xDF: 0 to 4 */
+    u8 unkD0[0xEC - 0xD0];
+    u8 unkEC;           /* 0xFC: the ninth saved option */
+#elif defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+    u8 unkB6[0xCE - 0xB6];
+    u8 unkCE;           /* 1: count unkCF up each frame */
+    u8 unkCF;           /* 0 to 4 */
+#endif
 } Options;
 
 OFFSET_CHECK(Options, scenario, 0x1A);

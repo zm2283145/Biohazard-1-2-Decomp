@@ -22,6 +22,8 @@ extern ADXF gReadingFile;     /* file being read */
 
 #ifdef VERSION_F2   /* is_overlay_loaded's number for the online overlay (File 2 numbers them differently) */
 #define ONLINE_CHECK 9
+#elif defined(VERSION_F1_US)
+#define ONLINE_CHECK 8
 #else
 #define ONLINE_CHECK 7
 #endif

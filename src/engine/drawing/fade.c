@@ -578,6 +578,8 @@ void Backdrop_DrawBarsAndFade(void) {
     draw_fade_overlay();
 }
 #else
+extern u8 D_48BF88[];
+
 /* Draws, unless the feature is off: the backdrop rectangle (when the game is running, the byte at 0x48BF88 is set and
    its colour is not transparent), the letterbox bars (when they are up), then the level fade.
    File 1 only. */
@@ -585,7 +587,7 @@ void Backdrop_DrawBarsAndFade(void) {
     if (disabled_feature_query_zero(0x58) != 0) {
         return;
     }
-    if (gOptions.inGame != 0 && *(s8 *)PS2_RAM(0x48BF88) != 0 && (gBackdropRect.color & 0xFF000000)) {
+    if (gOptions.inGame != 0 && *(s8 *)D_48BF88 != 0 && (gBackdropRect.color & 0xFF000000)) {
         flSetRenderState(RS_ZWRITE, 0);
         set_blend_mode(4, 5);
         flSetRenderState(RS_BLEND, RS_BLEND_ALPHA);

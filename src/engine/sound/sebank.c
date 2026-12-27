@@ -421,21 +421,34 @@ s32 find_archive_name_in_table(char **table, s32 n, const char *name) {
     return -1;
 }
 
+#ifdef VERSION_F2_PAL
+#define VOICE_FILES 1865
+#else
+#define VOICE_FILES 1853
+#endif
+#ifdef VERSION_F1_PAL
+#define SOUND_PARTITION_FILES 430
+#elif defined(VERSION_F1_US)
+#define SOUND_PARTITION_FILES 422
+#else
+#define SOUND_PARTITION_FILES 420
+#endif
+
 /* Returns the index of a sound archive member in the game's name table, or a negative number when it is not
    listed.
    Both games. */
 s32 lookup_sound_archive_name(const char *name) {
 #ifdef VERSION_F2
-    return find_archive_name_in_table(D_00219E10, 0x73D, name);
+    return find_archive_name_in_table(D_00219E10, VOICE_FILES, name);
 #else
-    return find_archive_name_in_table(gSoundPartitionNames, 420, name);
+    return find_archive_name_in_table(gSoundPartitionNames, SOUND_PARTITION_FILES, name);
 #endif
 }
 
 /* Looks a sound archive member name up in partition 3's table of 420 names.
    File 1 only. */
 s32 find_sound_archive_member(const char *name) {
-    return find_archive_name_in_table(gSoundPartitionNames, 420, name);
+    return find_archive_name_in_table(gSoundPartitionNames, SOUND_PARTITION_FILES, name);
 }
 
 /* Queues loading sound bank name into slot (-1 if it can't now).
@@ -1227,6 +1240,9 @@ void request_bank2_sound_remapped(f32 *pos, s32 id) {
     if (id != 0xFF) {
         if (pos == NULL) {
             request_sound_default_params(2, id, 0);
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+            gLastRemappedSound = id;
+#endif
         } else {
             attenuate_spatial_sound_and_request(2, id, 0, pos, 1, 0, 0);
         }
@@ -1396,7 +1412,11 @@ void stage_enemy_sound_bank_data(u8 *src, s32 size, s32 size2) {
     *(s32 *)(snd + 0x18) = 0x40;
     *(s32 *)(snd + 0x1C) = size;
     memcpy(snd + 0x40, src, size);
+#ifdef VERSION_F2_PAL
+    p = (u8 *)((((u32)size + (u32)snd) + 0x40) + 0x3F & ~0x3F);
+#else
     p = (u8 *)((u32)(snd + 0x40) + size + 0x3F & ~0x3F);
+#endif
     *(s32 *)(snd + 0x20) = p - snd;
     *(s32 *)(snd + 0x24) = size2;
     memcpy(p, src + size, size2);

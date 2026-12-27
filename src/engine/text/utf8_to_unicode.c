@@ -20,7 +20,11 @@ s32 utf82unicode(const u8** str) {
     code = **str;
     *str += 1;
 
+#ifdef VERSION_F1_US_200
+    if (code > 0xBF) {
+#else
     if (code > 0x7F) { /* 0x80 to 0xBF is not a first byte: it falls through to the -1 below */
+#endif
         if ((code >= 0xC0) && (code < 0xE0)) {
             tmpa = **str;
 

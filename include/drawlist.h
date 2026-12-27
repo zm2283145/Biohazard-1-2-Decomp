@@ -138,6 +138,9 @@ typedef struct {
     u32 head[2];        /* 0x38: DMA address of each buffer's first packet */
     u32 *buf[2];        /* 0x40: each buffer's start */
     s32 cur;            /* 0x48: buffer being filled */
+#ifdef VERSION_F2_PAL
+    u32 *start;         /* where the packets being written now begin; every later member sits 4 bytes further on */
+#endif
     u32 *ptr;           /* 0x4C: where the next packet goes */
     s32 bytesLeft;          /* 0x50 */
     s32 tbp;            /* 0x54: GS texture page for the glyphs */

@@ -7,6 +7,13 @@
 #include "cri.h"
 #include "system.h"
 
+/* The size of the game's main heap. */
+#ifdef VERSION_F1_PAL
+#define WORK_MEMORY_SIZE 0x01700000
+#else
+#define WORK_MEMORY_SIZE 0x01600000
+#endif
+
 typedef struct {
     s32 index;
     s32 argLen;
@@ -37,6 +44,12 @@ ModuleEntry D_00216380[12] = {
     { -1, 0, 0 },
 }; /* which modules of DRIVE.DAT to start, -1 terminated */
 
+#ifdef VERSION_F2_PAL   /* the entry before which the voices are set up */
+#define VOICE_MODULE 10
+#else
+#define VOICE_MODULE 9
+#endif
+
 extern DriveEntry D_01000008[]; /* DRIVE.DAT's entries once it is loaded at 0x01000000 */
 
 void flPS2IopModuleLoad(char *path, s32 argLen, char *args, s32 tries);
@@ -63,8 +76,8 @@ extern void *D_0023BAD4;    /* malloc() for the engine */
 #define D_0023BA94 D_0024AC9C
 extern void *D_0024ACD8, *D_0024ACDC;
 extern s32 D_0024AC9C;
-extern s32 D_0024AC1C;       /* (dmaq.c, frame.c) */
 #endif
+extern s32 D_0024AC1C;       /* (dmaq.c, frame.c) */
 extern s32 D_0023BAA8;
 void mflInit(u32 base, u32 size, s32 align);
 void flPS2SystemTmpBuffFlush(void);
@@ -133,7 +146,7 @@ void reset_iop_and_init_usb(void) {
         entry++;
     }
     for (m = D_00216380; m->index != -1; m++) {
-        if (m->index == 9) {
+        if (m->index == VOICE_MODULE) {
 #ifdef VERSION_F2
             ADXPS2_SetupVoice(1, 2);   /* 1 stereo, 2 mono voices */
 #else
@@ -143,9 +156,13 @@ void reset_iop_and_init_usb(void) {
         start_embedded_iop_module(drive, m->index, m->argLen, m->args);
     }
     sceSifFreeIopHeap(iop);
+#ifndef VERSION_F1_PAL   /* no hard disk and no USB keyboard in the PAL game */
     set_up_hdd_driver_stack();
+#if !defined(VERSION_F2_US) && !defined(VERSION_F2_PAL)
     flPS2IopModuleLoad(D_00231A90, 0, NULL, 0);
+#endif
     flPS2IopModuleLoad(D_00231AB0, 0x10, D_00231AD0, 0);
+#endif
 }
 
 /* flPS2VramInit: Capcom's PS2 hardware code, graphics memory set up.
@@ -174,11 +191,11 @@ s32 system_work_init(void) {
 
     flMemset(&flPs2State, 0, sizeof(SysWork));
     flPS2VramInit();
-    mem = ((u32)malloc(0x01600000 + 0x3F) + 0x3F) & ~0x3F;
+    mem = ((u32)malloc(WORK_MEMORY_SIZE + 0x3F) + 0x3F) & ~0x3F;
     if (mem == 0) {
         return 0;
     }
-    fmsInitialize(&flFMS, mem, 0x01600000, 0x40);
+    fmsInitialize(&flFMS, mem, WORK_MEMORY_SIZE, 0x40);
     flPs2State.blockSize = 0xE00000;
     mem = flAllocMemoryS(flPs2State.blockSize);
     flPs2State.blockMem = mem;
@@ -190,7 +207,7 @@ s32 system_work_init(void) {
     D_0023BAD0 = free;
     flClayNum = 0;
     D_0023BA94 = 100;
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
     D_0024AC1C = 0;
 #endif
     flPs2State.unk3EC = -1;
@@ -259,7 +276,11 @@ s32 flInitialize(s32 width, s32 height) {
     flPs2State.nextSwapWait = 0;
     flPs2State.vcount = 0;
     flPS2VramFullClear();
+#ifdef VERSION_F1_PAL
+    Gs_SetupDisplay(4, 4, 1, 1, 1);
+#else
     Gs_SetupDisplay(4, 4, 1, 0, 1);
+#endif
     Gs_ShowFrame(0, 1);
     flPADInitialize();
     while ((flPs2State.vsync = sceGsSyncV(0)) != 0) {

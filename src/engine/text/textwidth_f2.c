@@ -27,6 +27,12 @@ s32 measure_text_width(const u8 *s) {
         if (c == 0) {
             break;
         }
+#ifdef VERSION_F1_PAL
+        if (c == '\n') {
+            w += 1;
+            continue;
+        }
+#endif
         if (dl->unicode == 0) {
             if (c < 0x10) {
                 w += 2;
