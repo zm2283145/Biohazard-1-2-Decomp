@@ -90,6 +90,7 @@ void Char_StepSweptOff(DrawObjFull *o) {
    Games: File 2 only.
    Versions: Japanese.
    File 2 only. */
+extern f32 D_002491B4;
 void Char_StepHitByOwnDoor(DrawObjFull *o) {
     ActorF2 *a = (ActorF2 *)o;
 
@@ -147,7 +148,7 @@ void Char_StepHitByOwnDoor(DrawObjFull *o) {
             o->hitDir[0] = 0.0f;
             o->hitDir[1] = 0.0f;
             o->hitDir[2] = -1.0f;
-            flvecRotY(o->hitDir, D_00239CB0 * (f32)(s32)(u16)(o->rot[1] + 0x7FFF + 1) / 65536.0f);
+            flvecRotY(o->hitDir, D_002491B4 * (f32)(s32)(u16)(o->rot[1] + 0x7FFF + 1) / 65536.0f);
             request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate(o, 3);
             o->act[0] = 3;
             o->act[1] = o->hurtStep;

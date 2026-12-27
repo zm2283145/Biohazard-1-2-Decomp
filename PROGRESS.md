@@ -48,9 +48,9 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 |---|---|---|---|---|---|
 | US File 1 v1.01 | 14,659 | 12,909 (88.1%) | 1,750 | 4,315 (94.6%) | 244 |
 | US File 1 v2.00 | 14,669 | 12,777 (87.1%) | 1,892 | 4,309 (94.5%) | 250 |
-| US File 2 | 15,710 | 13,178 (83.9%) | 2,532 | 4,799 (91.1%) | 466 |
+| US File 2 | 15,710 | 13,189 (84.0%) | 2,521 | 4,810 (91.4%) | 455 |
 | PAL File 1 | 9,926 | 8,917 (89.8%) | 1,009 | 4,125 (91.0%) | 407 |
-| PAL File 2 | 15,339 | 11,954 (77.9%) | 3,385 | 4,462 (84.7%) | 807 |
+| PAL File 2 | 15,339 | 11,965 (78.0%) | 3,374 | 4,473 (84.9%) | 796 |
 <!-- /region progress -->
 
 These discs have no function list, so the totals are estimates. `tools/region_functions.py` finds where each function

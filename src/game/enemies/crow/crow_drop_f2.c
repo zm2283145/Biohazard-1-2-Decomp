@@ -87,6 +87,7 @@ void Crow_DropToFloorF2(Thing *t) {
    Games: File 2 only.
    Versions: Japanese.
    File 2 only. */
+extern f32 D_002492B4;
 void Crow_DropToFloorCopyF2(Thing *t) {
     CrowWork *cw = (CrowWork *)t;
     CrowFallView *dv = (CrowFallView *)t;
@@ -103,7 +104,7 @@ void Crow_DropToFloorCopyF2(Thing *t) {
         tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
         if (!(t->motionTracks[0].frame < 16.0f)) {
             t->act[2]++;
-            Vec3_Set(&cw->speedX, 0.0f, D_00239E48, 0.0f);
+            Vec3_Set(&cw->speedX, 0.0f, D_002492B4, 0.0f);
             Vec3_Set(t->accel, 0.0f, -8.0f, 0.0f);
             t->timer0 = 0;
             if (t->floorKind != FLOOR_KIND_NONE) {

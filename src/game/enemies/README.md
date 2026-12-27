@@ -152,7 +152,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Scissortail_StepComeOut` | Comes out below its spot with two effects and tells the others; then it chooses again |
 | `func_006C3940` |  |
 | `Caterpillar_StepWatchForPrey` | Attacks who comes near: a player in reach from the side they are on, one behind it when nothing is in the way; else it goes on with its step |
-| `Enemy18_PlaceOnTarget` | Puts the enemy on a bone of its target, along that bone in its second step, facing the target |
+| `Enemy18_PlaceOnTarget` |  |
 | `Enemy41_GlideToDoor` | Glides in 40 frames to the point of a door while it turns to the door's heading; its place in the end is exactly that |
 | `Enemy41_GlideToDoorB` | Enemy41_GlideToDoor for the other enemy that leaves by a door |
 

@@ -283,6 +283,7 @@ void Caterpillar_StepWatchForPrey(ActorF2 *o) {
    Games: File 2 only.
    Versions: Japanese.
    File 2 only. */
+extern f32 D_0024928C;
 s32 Enemy18_PlaceOnTarget(ActorF2 *o) {
     ActorF2 *who = o->target;
     ThreePoints offs = D_00720280;
@@ -300,11 +301,11 @@ s32 Enemy18_PlaceOnTarget(ActorF2 *o) {
     func_003404F0(o->pos, &at, &((TwoBones *)who->model)->a->pos);
     if (o->unkD25 == 1) {
         PointToPoint(&dir.x, &((TwoBones *)who->model)->b->pos.x, &((TwoBones *)who->model)->a->pos.x);
-        flvecRotY(&dir, D_00239D30 * (f32)(s32)(u16)-who->rot[1] / 65536.0f);
+        flvecRotY(&dir, D_0024928C * (f32)(s32)(u16)-who->rot[1] / 65536.0f);
         if (dir.y != 0.0f && dir.z != 0.0f) {
             dir.x = 0.0f;
             flvecNormalize(&dir);
-            o->rot[0] = 0x4000 - (u16)(s16)(s32)(0.5f + 65536.0f * flArcTan2(dir.y, dir.z) / D_00239D30);
+            o->rot[0] = 0x4000 - (u16)(s16)(s32)(0.5f + 65536.0f * flArcTan2(dir.y, dir.z) / D_0024928C);
         } else {
             o->rot[0] = 0;
         }

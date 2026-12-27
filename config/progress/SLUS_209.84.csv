@@ -215,7 +215,7 @@ address,size,name,source
 0x59d290,336,,
 0x59d3e0,1204,PoseWork_TickThrownArc,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x59d8a0,96,func_00553990,src/game/not_sorted_yet/not_sorted_yet_17.c
-0x59d900,1280,,
+0x59d900,1268,func_00553460,src/game/items/shot_update_thrown_item_f2.c
 0x59de00,228,tick_rising_pose_work,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x59def0,680,Shot_FlyStraightThenReplace,src/game/not_sorted_yet/not_sorted_yet_51.c
 0x59e1a0,436,Shot_StepDropBelowFloor,src/game/not_sorted_yet/shot_step_drop_below_floor.c
@@ -279,8 +279,8 @@ address,size,name,source
 0x5a2f20,436,play_d2_d3_recovery_motion,src/game/player/player_2.c
 0x5a30e0,600,play_d4_d5_two_stage_motion,src/game/player/player_3.c
 0x5a3340,500,Char_StepThrownDown,src/game/player/held_and_struggle_steps_f2.c
-0x5a3540,512,,
-0x5a3740,528,,
+0x5a3540,500,func_00559050,src/game/player/char_swept_push_and_door_steps_f2.c
+0x5a3740,516,Char_KeepOffWallAhead,src/game/player/char_swept_push_and_door_steps_f2.c
 0x5a3950,192,allocate_eight_moving_work_variants_only_in_scenario1_room17,src/game/player/player_2.c
 0x5a3a10,284,scroll_room_work_effect,src/game/player/player_2.c
 0x5a3b30,132,func_00559620,src/game/other_characters/other_characters_f2.c
@@ -1270,7 +1270,7 @@ address,size,name,source
 0x603180,408,Crow_RecoilAndFlyOff,src/game/enemies/crow/perch_and_landing.c
 0x603320,648,Crow_DiveAndLand,src/game/enemies/crow/perch_and_landing.c
 0x6035b0,352,tick_variant_e_stand_sequence,src/game/not_sorted_yet/variant_e_motion_chain.c
-0x603710,768,,
+0x603710,760,Crow_DropToFloorF2,src/game/enemies/crow/crow_drop_f2.c
 0x603a10,72,Crow_LandWhenOnFloor,src/game/not_sorted_yet/not_sorted_yet_28_f2.c
 0x603a60,64,Crow_Down,src/game/enemies/crow/crow.c
 0x603aa0,160,Crow_LieStep,src/game/enemies/crow/crow.c
@@ -1432,7 +1432,7 @@ address,size,name,source
 0x60f760,152,Msg_ClearActors,src/game/game_flow/messages/message_load.c
 0x60f800,84,Players_FindFreeSlot,src/game/game_flow/messages/message_characters.c
 0x60f860,108,Msg_ClaimThingSlot,src/game/game_flow/messages/message_load.c
-0x60f8d0,400,,
+0x60f8d0,392,configure_scene_actor,src/game/game_flow/game_setup/configure_scene_actor_f2.c
 0x60fa60,880,,
 0x60fdd0,96,Msg_FindCameraChunk,src/game/game_flow/messages/message_data.c
 0x60fe30,140,Msg_AllSeenToEnd,src/game/game_flow/messages/message_data.c
@@ -2304,7 +2304,7 @@ address,size,name,source
 0x65f3d0,488,func_0060E340,src/game/player/push_and_scripted/push_and_scripted_10_f2.c
 0x65f5c0,392,play_visual_42_then_return,src/game/player/push_and_scripted/push_and_scripted_f2.c
 0x65f750,1060,func_0060E6C0,src/game/player/char_step_pass_door_f2.c
-0x65fb80,624,,
+0x65fb80,612,Char_StepHitByOwnDoor,src/game/player/char_swept_push_and_door_steps_f2.c
 0x65fdf0,420,Char_StepStunned,src/game/player/char_action_steps_f2.c
 0x65ffa0,560,,
 0x6601d0,612,Char_PosePairNode13,src/game/player/pair_turn_bone_by_timer_f2.c
@@ -2569,7 +2569,7 @@ address,size,name,source
 0x67c000,440,func_0062AC70,src/game/player/player_37_f2.c
 0x67c1c0,288,tick_motion_turn_10,src/game/enemies/scissortail/scissortail.c
 0x67c2e0,532,Scissortail_StepCallOut,src/game/enemies/enemy_steps_and_timers_f2.c
-0x67c500,464,,
+0x67c500,464,Scissortail_StepComeOut,src/game/enemies/enemy_door_and_target_steps_f2.c
 0x67c6d0,696,Scissortail_StepSurfaceTurn,src/game/enemies/scissortail/reactions.c
 0x67c990,416,func_0062B5F0,src/game/player/player_41_f2.c
 0x67cb30,68,dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback,src/game/enemies/scissortail/scissortail_2.c
@@ -2953,7 +2953,7 @@ address,size,name,source
 0x6ab7c0,116,func_00659FD0,src/game/player/player_42_f2.c
 0x6ab840,168,func_0065A050,src/game/player/player_26_f2.c
 0x6ab8f0,428,Enemy18_ClaimTargetSide,src/game/enemies/targeting/enemy_target_checks_f2.c
-0x6abaa0,496,,
+0x6abaa0,488,Enemy18_PlaceOnTarget,src/game/enemies/enemy_door_and_target_steps_f2.c
 0x6abc90,256,func_0065A490,src/game/player/player_30_f2.c
 0x6abd90,220,Enemy_GoToNearestItem,src/game/enemies/common/enemy_action_steps_f2.c
 0x6abe70,368,,
@@ -4563,7 +4563,7 @@ address,size,name,source
 0x728320,568,Thanatos_TakeHit,src/game/enemies/thanatos/thanatos_get_room_floor_band.c
 0x728560,16,func_006C4DA0,src/game/scripts/scripts_f2.c
 0x728570,328,Thanatos_CountTargetApartFrames,src/game/enemies/thanatos/thanatos_count_apart_frames.c
-0x7286c0,672,,
+0x7286c0,672,Thanatos_PickRoomNode,src/game/enemies/thanatos/thanatos_pick_node_f2.c
 0x728960,152,func_006D5740,src/game/scripts/scripts_12_f2.c
 0x728a00,120,func_006D57E0,src/game/scripts/scripts_11_f2.c
 0x728a80,44,enter_actor_6f18a0_primary_four_or_seven,src/game/enemies/thanatos/thanatos.c
@@ -4783,7 +4783,7 @@ address,size,name,source
 0x73eaf0,152,hold_flag_job_while_character_flagged,src/game/rooms/script_job_hooks_f2.c
 0x73eb90,180,Job_WalkThroughList,src/game/rooms/guide_and_count_jobs_f2.c
 0x73ec50,384,Job_SpawnEffectOnRoomPlayers,src/game/rooms/guide_and_count_jobs_f2.c
-0x73edd0,272,,
+0x73edd0,272,Job_CountTimeLeft,src/game/rooms/guide_and_count_jobs_f2.c
 0x73eee0,144,,
 0x73ef70,392,Job_RollThreeDigitCode,src/game/rooms/room_flag_and_claim_jobs_f2.c
 0x73f100,176,EffectJob_SpawnDelayedEffectsAtList,src/game/effects/effect_falling_and_delayed_spawn_f2.c
@@ -4991,7 +4991,7 @@ address,size,name,source
 0x752470,408,func_006F5C50,src/game/player/player_43_f2.c
 0x752610,648,Crow_DiveAndLand2,src/game/enemies/crow/crow_second_copies_f2.c
 0x7528a0,352,func_006F6060,src/game/player/player_34_f2.c
-0x752a00,768,,
+0x752a00,764,Crow_DropToFloorCopyF2,src/game/enemies/crow/crow_drop_f2.c
 0x752d00,72,func_006F64C0,src/game/player/player_32_f2.c
 0x752d50,64,func_006F6510,src/game/player/player_32_f2.c
 0x752d90,160,func_006F6550,src/game/player/player_37_f2.c

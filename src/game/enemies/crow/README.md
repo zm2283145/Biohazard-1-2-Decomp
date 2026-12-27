@@ -78,7 +78,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Crow_DropToFloorF2` | Falls from the air after a hit, to the floor or far below it, and goes to action 4 there |
-| `Crow_DropToFloorCopyF2` | As Crow_DropToFloorF2, for the second kind of crow |
+| `Crow_DropToFloorCopyF2` |  |
 
 ### [crow_flight_steps_f2.c](crow_flight_steps_f2.c)
 
