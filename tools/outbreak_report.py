@@ -68,6 +68,8 @@ def classify(module, path, name):
         return "middleware", ""
     if lower.startswith("libraries/") or "/lib/" in lower:
         return "unknown", ""
+    if path.startswith("regional/"):         # code that only the US or PAL discs have (tools/region_only.py)
+        return "game", "network" if "/online/" in path or module in ("netwk", "netaq") else ""
     if path.startswith("src/"):
         subject = folders.subject(path)
         if subject in SUBJECTS:

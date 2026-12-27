@@ -619,6 +619,26 @@ class ReportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 function_rows((head + row + "\n").encode(), spec, {"main": [match]}, evidence, "US")
 
+    def test_regional_only_functions(self):
+        import region_only
+        rows = [dict(address=0x1000, size=16, name="one", source="src/a.c", status="shared"),
+                dict(address=0x1010, size=48, name="us_func_00001010", source="", status="original")]
+        own = dict(module="main", address=0x1010, size=48, name="UsOnly", source="regional/a.c")
+        region_only.apply(rows, [own], "main")
+        self.assertEqual((rows[1]["name"], rows[1]["source"], rows[1]["status"]), ("UsOnly", "regional/a.c", "version"))
+        self.assertEqual(len(rows), 2)
+        # Not a function of the list, already matched, or of another size: no credit.
+        for bad in (dict(own, address=0x1020), dict(own, address=0x1000, size=16), dict(own, size=44), own):
+            with self.assertRaises(ValueError):
+                region_only.apply(rows, [bad], "main")
+        version = "SLUS_207.65_v1.01"
+        doc = region_only.empty(version, "x")
+        self.assertEqual(region_only.validated(version, doc, "x"), {})
+        for change in (dict(inputs="y"), dict(list="0"), dict(tools={}), dict(functions=[own]),
+                       dict(sources={"regional/none.c": "0"})):
+            with self.assertRaises(ValueError):
+                region_only.validated(version, {**doc, **change}, "x")
+
     def test_reject_raw_columns(self):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "test.csv"

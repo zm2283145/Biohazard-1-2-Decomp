@@ -157,6 +157,7 @@ program files under its own `orig/<version>/` directory, then run the following 
 ```sh
 python -I tools/region_objects.py
 python -I tools/us_gameplay.py --all-regions
+python -I tools/region_only.py
 python -I tools/region_progress.py --stage-us --stage-pal
 python -I tools/region_progress.py --verify
 ```
@@ -334,7 +335,7 @@ occupies 0x148 bytes on both discs. Only the linked code earns credit for this c
 
 The private evidence is under `build/us/`, `build/pal/` and `build/regions/`. Staging reads
 the corresponding discs and evidence. It writes function metadata and hashes to the regional
-CSVs, `*.functions.csv`, `*.objects.json`, `us.json` and `pal.json` under `config/progress/`. The Japanese and
+CSVs, `*.functions.csv`, `*.objects.json`, `*.regional.json`, `us.json` and `pal.json` under `config/progress/`. The Japanese and
 regional manifests record each linked switch table by function, address and size. A function
 can own more than one table. The verifier checks the bounds and excludes overlaps.
 The two staging flags can run separately. Rebuild both regions whenever the shared inputs
@@ -345,6 +346,39 @@ For a fresh Linux build from a Windows checkout in WSL, run
 There, run `python tools/bytematch.py stage` followed by
 `python tools/region_progress.py --stage-us --stage-pal`. The older `--us` option still
 checks just the Japanese and US releases.
+
+### Functions that only the US or PAL discs have
+
+Some regional code has no Japanese counterpart, such as the lobby client of the US discs, which talks to another
+server. The first two commands above cannot credit it, because they place Japanese functions. Its source is in
+`regional/`, outside the Japanese build, and `config/regional/<version>.csv` says where its functions are on a disc:
+
+```
+module,address,name,source
+netwk,0x5866D0,SomeFunction,regional/online/some_file.c
+netwk,0x622040,.rodata.SomeFunction,regional/online/some_file.c
+netwk,0x643E10,CnetSys_w,
+```
+
+A row with a source is a function of that file, or a data section of its object when the name starts with a dot.
+A row without one gives a label an address. One source can be listed for several discs.
+
+`tools/region_only.py` compiles each source as that disc's build does (`VERSION_F1_US`, `VERSION_F1_PAL`,
+`VERSION_F2_US` or `VERSION_F2_PAL` is defined) and links the listed sections at the listed addresses. A function
+counts when all of this holds:
+
+- Its address is the start of a function the disc's lists already have without a match, so no total moves.
+- The linked bytes equal the disc's for the whole function, with only zero padding up to the next function.
+- Every data section of the object that the function refers to is listed and equals the disc's bytes too.
+
+A reference resolves to the address the list gives the name, or else to the address where the verified links put a
+Japanese-named function or label. A name with neither links as address zero, so the function cannot match. The
+tool prints each listed function that did not verify, with the first address that differs.
+
+Staging writes the verified functions to `config/progress/<version>.regional.json`, apart from the functions with
+Japanese names in `<version>.csv` and `<version>.objects.json`. The record holds hashes of the list, each source
+and the build's inputs, so a change to any of them needs a new run. In the reports these functions count as matched,
+their source file is never reported as complete, and the PROGRESS.md table shows their number in its own column.
 
 ### How the US and PAL functions are counted
 

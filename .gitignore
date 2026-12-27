@@ -34,6 +34,9 @@ SLES_*
 !config/progress/SLES_515.89.functions.csv
 !config/progress/SLES_533.19.objects.json
 !config/progress/SLES_533.19.functions.csv
+# Functions that only the US or PAL discs have: where they are, and the verified ones (tools/region_only.py).
+!config/regional/SL*.csv
+!config/progress/SL*.regional.json
 *.IRX
 *.irx
 *.AFS

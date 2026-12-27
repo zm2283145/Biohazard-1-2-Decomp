@@ -211,7 +211,7 @@ def validate(doc, *, incomplete=()):
         if "hand" in meta["progress_categories"] or unit["name"].endswith("/padding"):
             raise ValueError("excluded non-C unit in report: " + unit["name"])
         path = meta.get("source_path")
-        if path and (not path.startswith(("src/", "libraries/")) or ".." in path or not (ROOT / path).is_file()):
+        if path and (not path.startswith(("src/", "libraries/", "regional/")) or ".." in path or not (ROOT / path).is_file()):
             raise ValueError(f"invalid source: {path}")
         functions = unit["functions"]
         matches = [f for f in functions if f["fuzzy_match_percent"] == 100]

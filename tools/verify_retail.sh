@@ -17,6 +17,7 @@ for tool in as ld objcopy; do
 done
 test -e /lib/ld-linux.so.2 || { echo "Install the i386 runtime for ee-gcc (libc6-i386 on Ubuntu)"; exit 1; }
 cp -r "$src"/{src,libraries,include,config,configure.py,requirements.txt,PROGRESS.md} .
+if [ -d "$src/regional" ]; then cp -r "$src/regional" .; fi
 mkdir orig
 cp -r "$src"/orig/{SLPM_654.28,SLPM_656.92} orig/
 mkdir tools
@@ -55,6 +56,7 @@ if [[ ${1:-} == "--us" || ${1:-} == "--all-regions" ]]; then
     python -I tools/bytematch.py stage
     python -I tools/region_objects.py "${versions[@]}"
     python -I tools/us_gameplay.py "${versions[@]}"
+    python -I tools/region_only.py "${versions[@]}"
     python -I tools/region_progress.py "${stage[@]}"
     for version in "${versions[@]}"; do
         region=us
@@ -62,6 +64,8 @@ if [[ ${1:-} == "--us" || ${1:-} == "--all-regions" ]]; then
         mkdir -p "$src/build/$region/$version" "$src/build/regions/$version"
         cp "build/$region/$version/matches.json" "$src/build/$region/$version/"
         cp "build/regions/$version/objects.json" "$src/build/regions/$version/"
+        mkdir -p "$src/build/regional/$version"
+        cp "build/regional/$version/regional.json" "$src/build/regional/$version/"
     done
 fi
 echo "Done. The temporary Linux build is at $work."

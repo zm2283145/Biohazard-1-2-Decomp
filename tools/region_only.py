@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+"""Verify the functions that only a US or PAL disc has.
+
+A regional disc has code with no Japanese counterpart: another lobby backend, other network libraries, added
+screens. Its source is in regional/, outside the Japanese build. config/regional/<VERSION>.csv says where each of
+its functions is on that disc:
+
+    module,address,name,source
+    netwk,0x5866D0,cnLBS_Get_PlazaCount,regional/online/lobby_backend.c    a function of that source
+    netwk,0x622040,.rodata.SomeFunction,regional/online/lobby_backend.c    a data section of that source's object
+    netwk,0x643E10,CnetSys_w,                                               a label the code refers to
+
+A function counts only when all of this holds:
+  - its address is the start of a function that the disc's own lists already have, without a match
+    (config/progress/<VERSION>.functions.csv, or an unnamed range of the gameplay list), so no total moves;
+  - the source, compiled as that disc's build compiles it and linked at the listed addresses, gives the disc's
+    bytes for the whole function, and only zero padding follows up to the next function;
+  - every data section of the object that the function refers to is listed and gives the disc's bytes too.
+A reference resolves to the address this list gives a name, or else to the address the disc's verified links give a
+Japanese-named function or label. A name with no address links as zero, so the function cannot match.
+
+The result is build/regional/<VERSION>/regional.json. region_progress.py stages it as
+config/progress/<VERSION>.regional.json and reports these functions apart from the ones with Japanese names.
+"""
+import argparse
+import csv
+import hashlib
+import json
+import os
+import re
+import struct
+import subprocess
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import build
+import bytematch
+import mwo_sections
+import region_functions
+from outbreak_regions import VERSIONS, loaded_sections
+
+LISTS = ROOT / "config/regional"
+SOURCES = "regional/"
+OUT = ROOT / "build/regional"
+REGIONS = [v for v, spec in VERSIONS.items() if spec["region"] != "JP"]
+FIELDS = ("module", "address", "name", "source")
+RESULT = ("module", "address", "size", "name", "source")
+# What the regional builds define besides VERSION_F1 or VERSION_F2 (as region_objects.py and us_gameplay.py do).
+DEFINES = {("f1", "US"): ["-DVERSION_F1_US"], ("f1", "PAL"): ["-DVERSION_F1_PAL"],
+           ("f2", "US"): ["-DNETFRONT_REGIONAL", "-DMENU_BUTTONS_WEST", "-DVERSION_F2_US"],
+           ("f2", "PAL"): ["-DNETFRONT_REGIONAL", "-DMENU_BUTTONS_WEST", "-DVERSION_F2_PAL"]}
+JUNK = 0x7F000000          # where the linker puts the sections this list does not place
+RESIDENT = ("main", "submain", "single")
+
+
+def digest(data):
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
+def tools():
+    return {name: digest((ROOT / "tools" / name).read_bytes()) for name in ("region_only.py", "outbreak_regions.py")}
+
+
+def listed(version):
+    """The rows of config/regional/<VERSION>.csv: functions and sections (with a source) and labels (without)."""
+    path = LISTS / (version + ".csv")
+    if not path.exists():
+        return []
+    with path.open(newline="") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames != list(FIELDS):
+            raise ValueError(f"{path.name}: expected the columns {','.join(FIELDS)}")
+        rows = []
+        for row in reader:
+            if None in row.values() or not re.fullmatch(r"0x[0-9A-Fa-f]+", row["address"]) or not row["name"]:
+                raise ValueError(f"{path.name}: bad line {reader.line_num}")
+            source = row["source"]
+            if source and (not source.startswith(SOURCES) or ".." in source or not (ROOT / source).is_file()):
+                raise ValueError(f"{path.name}: line {reader.line_num}: no such regional source {source}")
+            if row["module"] not in VERSIONS[version]["sizes"]:
+                raise ValueError(f"{path.name}: line {reader.line_num}: no program {row['module']} on this disc")
+            rows.append(dict(module=row["module"], address=int(row["address"], 16), name=row["name"], source=source))
+    seen = set()
+    for row in rows:
+        key = (row["module"] if row["name"].startswith(".") else "", row["source"] if row["name"].startswith(".") else "",
+               row["name"])
+        if key in seen:
+            raise ValueError(f"{path.name}: {row['name']} is listed twice")
+        seen.add(key)
+    return rows
+
+
+def list_digest(version):
+    path = LISTS / (version + ".csv")
+    return digest(path.read_bytes()) if path.exists() else ""
+
+
+def verified_names(version, objects, gameplay, confirmed):
+    """{module: {name: address}} of what the disc's verified links place: functions with Japanese names, and the
+    labels the resident programs confirmed."""
+    names = defaultdict(dict)
+    for module, group in objects["modules"].items():
+        for m in group["matches"]:
+            names[module][m["name"]] = m["address"]
+    for m in gameplay:
+        names["game"][m["name"]] = m["address"]
+    for name, address in confirmed.items():
+        names["main"].setdefault(name, address)
+    return names
+
+
+def free_functions(retail, objects, gameplay):
+    """{module: {address: size}} of each program's functions that no verified link covers."""
+    free = {}
+    for module, (base, text, data) in retail.items():
+        if module in region_functions.DNAS:
+            continue
+        matches = gameplay if module == "game" else objects["modules"].get(module, {}).get("matches", [])
+        free[module] = {a: size for a, size, status in region_functions.unmatched(module, base, text, data, matches)
+                        if status == "original"}
+    return free
+
+
+def compile_source(version, source):
+    spec = VERSIONS[version]
+    game, region = spec["game"], spec["region"]
+    cc, flags = build.compiler_for(ROOT / source, game)
+    if not cc.startswith("mwcps2"):
+        raise ValueError(f"{source}: only Metrowerks sources are supported")
+    flags = re.sub(r"-sdatathreshold\s+\S+", "", flags) + " -sdatathreshold 0"
+    directory = OUT / version / "obj"
+    directory.mkdir(parents=True, exist_ok=True)
+    obj = directory / (source.replace("/", "_") + ".o")
+    raw = obj.with_suffix(".raw.o")
+    compilers = ROOT / "tools/compilers"
+    result = build.run_mwcc(compilers, cc, compilers / cc / "mwccps2.exe", flags,
+                            [f"-DVERSION_{game.upper()}", *DEFINES[game, region]], raw, source,
+                            dict(os.environ, MWCIncludes="."))
+    if result.returncode:
+        raise SystemExit(source + "\n" + result.stdout + result.stderr)
+    mwo_sections.rename(raw, obj)
+    mwo_sections.rename_to_symbols(obj)
+    mwo_sections.number_rodata(obj)
+    raw.unlink()
+    return obj
+
+
+def references(obj):
+    """{section: the symbol and section names its relocations use}."""
+    out = defaultdict(set)
+    section = None
+    for line in build.run([build.CROSS + "readelf", "-Wr", obj]).splitlines():
+        if line.startswith("Relocation section "):
+            section = line.split("'")[1].removeprefix(".rel")
+        elif re.match(r"^[0-9a-fA-F]{8} ", line) and len(line.split()) >= 5:
+            out[section].add(line.split()[4])
+    return out
+
+
+def link(version, module, source, obj, placed, symbols):
+    """Link the placed sections of one object at their addresses. Returns {section: bytes}."""
+    directory = OUT / version / "link"
+    directory.mkdir(parents=True, exist_ok=True)
+    stem = module + "_" + source.replace("/", "_")
+    rel = obj.relative_to(ROOT)
+    lines = ["SECTIONS {"]
+    outputs = {}
+    for i, (section, address) in enumerate(sorted(placed.items(), key=lambda kv: kv[1])):
+        outputs[section] = f".p{i}"
+        lines.append(f"  .p{i} {address:#x} : SUBALIGN(1) {{ {rel}({section}) }}")
+    lines.append(f"  .junk {JUNK:#x} : {{ *(*) }}")
+    lines.append("}")
+    lines.extend(f"PROVIDE({name} = {address:#x});" for name, address in sorted(symbols.items())
+                 if re.fullmatch(r"[A-Za-z_$][\w$]*", name))
+    script = directory / (stem + ".ld")
+    linked = directory / (stem + ".elf")
+    script.write_text("\n".join(lines) + "\n")
+    result = subprocess.run([build.CROSS + "ld", "-EL", "--unresolved-symbols=ignore-all", "--no-check-sections",
+                             "-T", str(script), "-o", str(linked)],
+                            cwd=ROOT, capture_output=True, text=True)
+    if result.returncode:
+        raise ValueError(f"{source}: the link failed\n{result.stderr[-2000:]}")
+    return {section: mwo_sections.section_bytes(linked, out) for section, out in outputs.items()}
+
+
+def verify(version):
+    """Compile, link and compare. Returns (the result document, [(name, why not)])."""
+    spec = VERSIONS[version]
+    region = spec["region"].lower()
+    rows = listed(version)
+    retail = loaded_sections(version)
+    objects = json.loads((ROOT / "build/regions" / version / "objects.json").read_text())
+    gameplay = json.loads((ROOT / "build" / region / version / "matches.json").read_text())["matches"]
+    confirmed_path = ROOT / "build/regions" / version / "confirmed.json"
+    confirmed = json.loads(confirmed_path.read_text()) if confirmed_path.exists() else {}
+    names = verified_names(version, objects, gameplay, confirmed)
+    free = free_functions(retail, objects, gameplay)
+
+    labels = {}
+    for row in rows:
+        if not row["name"].startswith("."):
+            if labels.setdefault(row["name"], row["address"]) != row["address"]:
+                raise ValueError(f"{version}: {row['name']} has two addresses")
+    for module, group in names.items():
+        for name, address in group.items():
+            if name in labels and labels[name] != address:
+                raise ValueError(f"{version}: {name} is listed at {labels[name]:#x}, but the verified {module} link "
+                                 f"has it at {address:#x}")
+
+    by_object = defaultdict(list)
+    for row in rows:
+        if row["source"]:
+            by_object[row["module"], row["source"]].append(row)
+
+    functions, tables, failed, sources = [], [], [], {}
+    for (module, source), members in sorted(by_object.items()):
+        base, text, data = retail[module]
+        image = text + data
+        sources[source] = digest((ROOT / source).read_bytes())
+        obj = compile_source(version, source)
+        sizes = dict(mwo_sections.sections(obj))
+        refs = references(obj)
+        symbols = {}
+        for other in [m for m in names if m not in (module, *RESIDENT)] + [m for m in reversed(RESIDENT) if m != module]:
+            symbols.update(names[other])
+        symbols.update(names.get(module, {}))
+        symbols.update(labels)
+        placed, wanted = {}, []
+        for row in members:
+            section = row["name"] if row["name"].startswith(".") else ".text." + row["name"]
+            if not sizes.get(section):
+                failed.append((row["name"], f"{source} has no section {section}"))
+                continue
+            placed[section] = row["address"]
+            wanted.append((row, section))
+        if not placed:
+            continue
+        linked = link(version, module, source, obj, placed, symbols)
+        good = {}
+        for row, section in wanted:
+            code, address = linked[section], row["address"]
+            if not (base <= address and address + len(code) <= base + len(image)):
+                good[section] = "outside the program"
+            elif image[address - base:address - base + len(code)] != code:
+                differ = next(i for i, pair in enumerate(zip(code, image[address - base:])) if pair[0] != pair[1])
+                good[section] = f"differs from the disc at {address + differ & ~3:#x}"
+            else:
+                good[section] = ""
+        for row, section in wanted:
+            why = good[section]
+            if section.startswith(".text."):
+                size = free[module].get(row["address"]) if module in free else None
+                code = linked[section]
+                # A data section the object has but the list does not place links far away, so the code that loads
+                # from it cannot match: no need to look for those here.
+                needs = [s for s in refs.get(section, ()) if s in placed and s != section]
+                if size is None:
+                    why = why or "its address is not the start of a function without a match"
+                elif len(code) > size or any(text[row["address"] - base + len(code):row["address"] - base + size]):
+                    why = why or "it does not end where the disc's function ends"
+                why = why or next((f"its section {s} {good[s]}" for s in needs if s.startswith(".") and good.get(s)), "")
+                if why:
+                    failed.append((row["name"], why))
+                else:
+                    functions.append(dict(module=module, address=row["address"], size=size, name=row["name"],
+                                          source=source))
+            elif why:
+                failed.append((row["name"] + " of " + source, why))
+            else:
+                tables.append(dict(module=module, address=row["address"], size=len(linked[section]), name=row["name"],
+                                   source=source))
+    order = list(spec["sizes"])
+    functions.sort(key=lambda r: (order.index(r["module"]), r["address"]))
+    tables.sort(key=lambda r: (order.index(r["module"]), r["address"]))
+    doc = dict(version=version, inputs=bytematch.input_digest(), tools=tools(), list=list_digest(version),
+               sources=dict(sorted(sources.items())), retail=spec["files"], functions=functions, tables=tables)
+    return doc, failed
+
+
+def empty(version, inputs=None):
+    return dict(version=version, inputs=inputs or bytematch.input_digest(), tools=tools(), list=list_digest(version),
+                sources={},
+                retail=VERSIONS[version]["files"], functions=[], tables=[])
+
+
+def validated(version, doc, inputs):
+    """Check a staged result against the build's inputs, the tool, the list and the sources.
+    Returns {module: [function rows]}."""
+    spec = VERSIONS[version]
+    if (not isinstance(doc, dict) or set(doc) != set(empty(version, inputs)) or doc["version"] != version
+            or doc["inputs"] != inputs
+            or doc["tools"] != tools() or doc["list"] != list_digest(version) or doc["retail"] != spec["files"]
+            or not isinstance(doc["sources"], dict) or not isinstance(doc["functions"], list)
+            or not isinstance(doc["tables"], list)):
+        raise ValueError(f"{version}: stale regional-only functions, run tools/region_only.py and stage them")
+    for source, value in doc["sources"].items():
+        path = ROOT / source
+        if not source.startswith(SOURCES) or not path.is_file() or digest(path.read_bytes()) != value:
+            raise ValueError(f"{version}: {source} changed, run tools/region_only.py and stage again")
+    wanted = {(r["module"], r["address"], r["name"], r["source"]) for r in listed(version) if r["source"]}
+    out, seen = defaultdict(list), set()
+    for row in doc["functions"]:
+        if (not isinstance(row, dict) or tuple(row) != RESULT or row["source"] not in doc["sources"]
+                or (row["module"], row["address"], row["name"], row["source"]) not in wanted
+                or type(row["size"]) is not int or row["size"] <= 0 or row["size"] % 4
+                or (row["module"], row["address"]) in seen):
+            raise ValueError(f"{version}: invalid regional-only function record")
+        seen.add((row["module"], row["address"]))
+        out[row["module"]].append(row)
+    return out
+
+
+def apply(rows, regional, module):
+    """Give the regional-only functions of one program their names in its report rows. Each must be a row the lists
+    already have, without a match and of the same size."""
+    at = {r["address"]: r for r in rows}
+    for f in regional:
+        row = at.get(f["address"])
+        if row is None or row["status"] != "original" or row["size"] != f["size"] or row["source"]:
+            raise ValueError(f"{module}: the regional-only function {f['name']} is not an unmatched function of the disc")
+        row.update(name=f["name"], source=f["source"], status="version")
+    return rows
+
+
+def main(versions):
+    for version in versions:
+        directory = OUT / version
+        directory.mkdir(parents=True, exist_ok=True)
+        if listed(version):
+            doc, failed = verify(version)
+        else:
+            doc, failed = empty(version), []
+        (directory / "regional.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
+        for name, why in failed:
+            print(f"  {version}: {name}: {why}")
+        print(f"{version}: {len(doc['functions'])} regional-only functions verified, {len(failed)} listed entries "
+              f"not verified, {sum(t['size'] for t in doc['tables']):,} data bytes")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("versions", nargs="*", metavar="VERSION", help="retail IDs (default all US and PAL builds)")
+    chosen = parser.parse_args().versions or REGIONS
+    if any(v not in REGIONS for v in chosen):
+        parser.error("expected one of " + ", ".join(REGIONS))
+    main(chosen)
