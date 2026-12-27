@@ -227,8 +227,26 @@ void func_006AB010(void *buf) {
 /* Copies three blocks of inventory menu data from a record into their work areas. File 2's record keeps where each
    block starts as an offset into it.
    File 1 only. */
-/* SLUS_207.65 v2.00 differs here and is not fitted yet: for a record other than the fixed one it first sets the
-   three places to the record's own blocks (+0x40, +0x600, +0x680), then copies as below. */
+#ifdef VERSION_F1_US_200
+/* SLUS_207.65 v2.00: a record other than the fixed one first has its three places set to its own blocks. */
+void func_006AB0C0(void *buf) {
+    void **blocks;
+    Restore *r;
+    u8 other;
+
+    other = ((u32)buf == V200_RECORD) ? 0 : 1;  /* match: written this way, the test comes out as on the disc */
+    r = buf;
+    blocks = gMapData;
+    if (other == 1) {
+        r->src0 = (u8 *)buf + 0x40;
+        r->src1 = (u8 *)buf + 0x600;
+        r->src2 = (u8 *)buf + 0x680;
+    }
+    memcpy(blocks[0], r->src0, r->len);
+    memcpy(blocks[6], r->src1, 0x80);
+    memcpy(gPositionRecords, r->src2, 0x200);
+}
+#else
 void func_006AB0C0(Restore *r) {
 #if defined(VERSION_F2) || defined(VERSION_F1_PAL)
     u32 *h = (u32 *)r; /* the length, then the three offsets */
@@ -243,6 +261,7 @@ void func_006AB0C0(Restore *r) {
     memcpy(gPositionRecords, r->src2, 0x200);
 #endif
 }
+#endif
 
 #ifdef VERSION_F2
 s32 measure_text_width(char *s);

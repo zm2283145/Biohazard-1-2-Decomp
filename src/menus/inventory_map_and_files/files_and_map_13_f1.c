@@ -176,6 +176,12 @@ void load_item_message_files(s32 which) {
             break;
         }
         if (which == 1) {
+#ifdef VERSION_F1_US
+            /* match: on the US discs this branch keeps the two in registers of its own */
+            u8 *buf;
+            char *p;
+
+#endif
             if (gMapDefinition != NULL) {
                 D_0023BFB4 = open_map_view(gMapDefinition);
             }
