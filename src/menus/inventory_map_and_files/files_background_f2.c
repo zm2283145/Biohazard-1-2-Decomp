@@ -185,12 +185,28 @@ static u64 *append_sprite_geometry(u64 *p, s32 *s, void **uv) {
 /* write_dma_tag: write DMA copy tag.
    Fills in a DMA header for n quadwords: a cnt tag and a DIRECT command.
    File 2 only. */
+#ifdef VERSION_F2_PAL
+/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+static void write_dma_tag(u32 *p, u32 n) {
+    u32 *q = p;
+    u32 a0 = *q++;
+    u32 a1 = *q++;
+    u32 a2 = *q++;
+    u32 a3 = *q++;
+
+    a0 = n | 0x10000000;
+    a1 = 0;
+    a2 = 0;
+    a3 = n | 0x51000000;
+}
+#else
 static void write_dma_tag(u32 *p, u32 n) {
     p[0] = n | 0x10000000;
     p[1] = 0;
     p[2] = 0;
     p[3] = n | 0x51000000;
 }
+#endif
 
 /* Appends one sprite of the background to its packet: how it blends, its texture and its corners, scaled to the
    screen's width.

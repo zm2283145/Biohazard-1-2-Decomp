@@ -418,6 +418,29 @@ s32 func_00671690(s32 *arg) {
 
 /* Script command: sets two values on the door zone with the given id.
    File 2 only. */
+#ifdef VERSION_F2_PAL
+/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+s32 func_006716B0(u32 *args) {
+    u32 *q = args;
+    u32 a0 = *q++;
+    u32 a1 = *q++;
+    u32 a2 = *q++;
+
+    ZoneRec *z;
+    u16 v = a1;
+    u8 b = a2;
+
+    z = Zone_FindDoor(a0);
+    if (z == NULL) {
+        return 0;
+    }
+    if (z->kind == 0) {
+        z->unk66 = v;
+        z->unk72 = b;
+    }
+    return 0;
+}
+#else
 s32 func_006716B0(u32 *args) {
     ZoneRec *z;
     u16 v = args[1];
@@ -433,6 +456,7 @@ s32 func_006716B0(u32 *args) {
     }
     return 0;
 }
+#endif
 
 /* Script command: has our character react with reaction args[0] (unkAD4, unkAD5); returns 0.
    File 2 only. */
@@ -949,6 +973,29 @@ void MotionEvents_006C5480(MotionActor *t, f32 speed) {
 
 /* Script command: sets two values on the door zone with the given id.
    File 2 only. */
+#ifdef VERSION_F2_PAL
+/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+s32 func_006D8C10(u32 *args) {
+    u32 *q = args;
+    u32 a0 = *q++;
+    u32 a1 = *q++;
+    u32 a2 = *q++;
+
+    ZoneRec *z;
+    u16 v = a1;
+    u8 b = a2;
+
+    z = Zone_FindDoor(a0);
+    if (z == NULL) {
+        return 0;
+    }
+    if (z->kind == 0) {
+        z->unk66 = v;
+        z->unk72 = b;
+    }
+    return 0;
+}
+#else
 s32 func_006D8C10(u32 *args) {
     ZoneRec *z;
     u16 v = args[1];
@@ -964,6 +1011,7 @@ s32 func_006D8C10(u32 *args) {
     }
     return 0;
 }
+#endif
 
 /* Script op: for each computer-controlled partner sets the byte at 0x10D0 to 2, 1 or 0 for args[0] of 2, 1 or anything
    else.

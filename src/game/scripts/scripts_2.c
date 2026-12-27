@@ -971,10 +971,29 @@ s32 script_op_halfword_adapter_570120(u16 *args) {
 
 /* Script command: stores a halfword in the banked table.
    Both games. */
+#ifdef VERSION_F2_PAL
+/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+s32 script_op_store_banked_halfword_4ba420(u32 *args) {
+    u32 *q = args;
+    u32 a0;
+    u32 a1;
+    u32 a2;
+
+    a0 = args[0];
+    a1 = args[1];
+    q++;
+    q++;
+    a2 = q[0];
+
+    D_0048B5B0[a0][a1] = a2;
+    return 0;
+}
+#else
 s32 script_op_store_banked_halfword_4ba420(u32 *args) {
     D_0048B5B0[args[0]][args[1]] = args[2];
     return 0;
 }
+#endif
 
 /* script_op_clear_flag: room script command, clear flag.
    Script op: enemy group args[0] back (its bit in D_0048BBC0 cleared; the marks of its enemies

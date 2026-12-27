@@ -117,8 +117,6 @@ netwk,0x5811d0,336,original
 netwk,0x581510,400,original
 netwk,0x5819a0,272,original
 netwk,0x581d70,1760,original
-netwk,0x5828d0,240,original
-netwk,0x582b90,384,original
 netwk,0x582e20,256,original
 netwk,0x582f20,144,original
 netwk,0x582fb0,496,original
@@ -260,7 +258,6 @@ netwk,0x58b560,16,original
 netwk,0x58b570,160,original
 netwk,0x58b650,192,original
 netwk,0x58b750,160,original
-netwk,0x58b7f0,16,original
 netwk,0x58b800,1120,original
 netwk,0x58bc60,48,original
 netwk,0x58bff0,80,original
@@ -649,7 +646,6 @@ netwk,0x601810,96,original
 netwk,0x601890,3936,original
 netwk,0x6027f0,896,original
 netwk,0x602b70,1104,original
-netwk,0x602fc0,800,original
 netwk,0x603350,1424,original
 netwk,0x6038e0,480,original
 netwk,0x603ac0,80,original

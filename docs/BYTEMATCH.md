@@ -278,7 +278,9 @@ The US and PAL builds of File 2 have the same larger item cell. Their gameplay C
 compiled with `-DVERSION_F2_US` or `-DVERSION_F2_PAL`, and a whole source file takes that
 build under the same rule. PAL File 2 script handlers that read their arguments once each
 and in order step through the list (`SCR_NEXT` in `include/script_args.h`), where the other
-builds index it from the start.
+builds index it from the start. The PAL disc is also the later build: where a Japanese gameplay
+file needs the March 2003 compiler (`mwcps2-3.0b38`), the PAL code fits the July one (`3.0b52`) at the
+same options, so `us_gameplay.py` tries each such file with it under the same whole-file rule.
 
 Many gameplay files view an enemy through their own padding. Where a pad runs across 0xB1C,
 its ends are written `VER(o, o)`, so the PAL enemy variant (`PAL_ENEMY_VER`) moves them as
