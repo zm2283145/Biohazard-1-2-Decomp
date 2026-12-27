@@ -33,7 +33,7 @@ ModuleEntry D_00216380[12] = {
     { 0, 0, 0 }, { 1, 0, 0 }, { 2, 0, 0 }, { 3, 0, 0 },
     { 4, 0, 0 }, { 5, 0, 0 }, { 6, 0, 0 }, { 7, 0, 0 },
     { 8, 0, 0 }, { 10, 0, 0 },
-    { 9, 28, "thpri=39" },
+    { 9, 28, "thpri=39\0spucore=1\0debug=0\0" },
     { -1, 0, 0 },
 }; /* which modules of DRIVE.DAT to start, -1 terminated */
 

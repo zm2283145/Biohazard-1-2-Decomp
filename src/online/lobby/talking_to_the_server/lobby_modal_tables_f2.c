@@ -1925,3 +1925,8 @@ LobbyModalLineF2 *D_005DB930[186] = {
     f2_D_005DB800, D_005DB830, D_005DB850, D_005DB8A0,
     f2_D_005DB8E0, f2_D_005DB900,
 };
+
+/* no reader found: D_005DB918 with another value in its second byte */
+LobbyModalLineF2 D_005DBC18[1] = {
+    { 1, 24, 0, 2, 310, 76, "" },
+};

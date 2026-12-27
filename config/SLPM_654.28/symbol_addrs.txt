@@ -9780,6 +9780,8 @@ atanhi = 0x0021AF38;
 atanlo = 0x0021AF48;
 // src: SYPHON
 aT = 0x0021AF58;
+atanf_one = 0x0021AF84;
+atanf_huge = 0x0021AF88;
 // src: DW4
 FORM = 0x0021AF90;
 // src: DW4

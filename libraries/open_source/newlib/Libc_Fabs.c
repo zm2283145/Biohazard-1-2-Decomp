@@ -5,8 +5,6 @@
    below gives each name the Outbreak name it has there. Everything else of the file is a declaration
    here, and its data stays in the game's data. */
 
-#define D_00499BA8 D_0021AF30
-
 __asm__(".set nomove");
 
 /* the original was assembled without delay-slot filling */
@@ -33,9 +31,7 @@ __asm__(".set nomove");
 #define EXTRACT_WORDS(ix0,ix1,d) do { ieee_double_shape_type ew_u; ew_u.value = (d); (ix0) = ew_u.parts.msw; (ix1) = ew_u.parts.lsw; } while (0)
 #define INSERT_WORDS(d,ix0,ix1) do { ieee_double_shape_type iw_u; iw_u.parts.msw = (ix0); iw_u.parts.lsw = (ix1); (d) = iw_u.value; } while (0)
 
-extern const double D_00499BA8;
-
-#define huge D_00499BA8
+static const double huge = 1.0e300;
 
 // src: SYPHON src/lib/libgcc/libgcc_3.c Libc_Floor
 double Libc_Floor(double x) __asm__("floor");

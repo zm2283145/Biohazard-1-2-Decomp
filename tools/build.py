@@ -743,11 +743,12 @@ def hi_lo_addresses(text):
 
 def shared_rodata(obj):
     """(function the object's one `.rodata.<function>` section is named after, {user: its offset into it}) for an
-    ee-gcc object whose read-only data several functions use; None for any other object."""
+    ee-gcc object whose read-only data several functions use, or whose one user starts past its beginning (constants the
+    compiler wrote out but the code never loads); None for any other object."""
     if obj not in SHARED_RODATA:
         secs = [n for n, _ in mwo_sections.sections(obj) if n.startswith(".rodata.")]
         offsets = mwo_sections.rodata_offsets(obj) if len(secs) == 1 else {}
-        SHARED_RODATA[obj] = (secs[0][len(".rodata."):], offsets) if len(offsets) > 1 else None
+        SHARED_RODATA[obj] = (secs[0][len(".rodata."):], offsets) if len(offsets) > 1 or any(offsets.values()) else None
     return SHARED_RODATA[obj]
 
 
@@ -813,7 +814,7 @@ def splice(text_s, vram, cfuncs, b, gp=None, known=None, vkey=None, data_bounds=
             sh = shared_rodata(obj)
             if name in JUMP_TABLES:
                 jobj, jsec, _ = JUMP_TABLES[name]
-                # a section several functions read starts before the first one's data
+                # the section can start before the first data this function reads
                 JT_PLACED.append((jobj, jsec, rodata_address(name, jobj, t, a, jsec, known, vkey, data_bounds) - (sh[1][name] if sh else 0)))
             elif sh and name in sh[1]:
                 RODATA_CHECKS.append((obj, f".rodata.{sh[0]}", name, sh[1][name], rodata_address(name, obj, t, a, f".rodata.{sh[0]}", known, vkey, data_bounds)))
@@ -852,15 +853,9 @@ def assemble(src, b):
     return obj
 
 
-# These switches compile to the right instructions, but their table entries
-# point at different labels. Retain their assembly tables and omit data credit.
-ASM_GAME_TABLES = {
-    "f1.game": {"Player_RoomStartOther", "classify_actor_action_A2",
-                "Actor_PlaceFromScenarioRecord"},
-    "f1.netwk": {"TopInfo_StepNotice"},
-    "f2.game": {"Enemy30_CheckSavedPose", "update_saved_target_band"},
-    "f2.netwk": {"ConnectionEnded_RunLeaveSteps"},
-}
+# {program: {function}} for switches whose instructions match but whose compiled table points at
+# different labels. They keep the original table and earn no data credit. None are left.
+ASM_GAME_TABLES = {}
 
 
 def game_tables(tables):

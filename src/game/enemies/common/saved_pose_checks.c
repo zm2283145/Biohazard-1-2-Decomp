@@ -201,6 +201,9 @@ s32 Enemy30_CheckSavedPose(SavedTargetThing *t) {
     if (t->hasSaved == 1) {
         switch (t->savedKind) {
         case 0:
+#ifdef VERSION_F2   /* File 2 never accepts a pose of kind 0 */
+            break;
+#endif
         case 1:
         case 2:
         case 3:

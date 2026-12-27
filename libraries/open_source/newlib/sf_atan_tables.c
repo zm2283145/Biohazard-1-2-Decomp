@@ -19,3 +19,7 @@ const float aT[11] = {
     9.090887011e-02f, -7.691875846e-02f, 6.661072374e-02f, -5.833569915e-02f,
     4.976877943e-02f, -3.653157130e-02f, 1.628581994e-02f,
 };
+
+/* newlib calls these one and huge. */
+const float atanf_one = 1.0f;
+const float atanf_huge = 1.0e30f;

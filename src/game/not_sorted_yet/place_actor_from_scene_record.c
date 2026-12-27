@@ -812,7 +812,7 @@ void Actor_PlaceFromScenarioRecord(PlacedActor *o, s32 category) {
         o->unkABB = last->pose;
         break;
     case 2:
-    case VER(3, 4):   /* File 2 pairs kinds 2 and 4, and 3 and 5 */
+    case 4:
         o->yaw = o->unkAC8 = last->yaw;
         func_00340310(0, o->yaw, 0, mat);
         flvecApplyMat33(dir, &D_006D7780[o->unkB99].x, mat);
@@ -820,7 +820,7 @@ void Actor_PlaceFromScenarioRecord(PlacedActor *o, s32 category) {
         o->target = o->pos;
         o->unkACC = last->timer;
         break;
-    case VER(4, 3):
+    case 3:
     case 5:
         o->yaw = o->unkAC8 = last->yaw;
         func_00340310(0, o->yaw, 0, mat);

@@ -219,11 +219,11 @@ void Player_RoomStartOther(DrawObjFull *p) {
             switch (p->act[0]) {
             case 4:
                 p->flags |= 4;
-                return;
+                break;
             case 1:
                 if (p->act[1] == 0x60) {
                     p->flags |= 4;
-                    return;
+                    break;
                 }
             case 0:
             case 2:
@@ -235,17 +235,15 @@ void Player_RoomStartOther(DrawObjFull *p) {
                 p->act[2] = 0;
                 p->act[3] = 0;
                 Char_SaveStart(p);
-                return;
+                break;
             case 6:
             case 7:
                 break;
             }
         } else {
             p->flags |= 4;
-            return;
         }
-    }
-    if (p->status & 0x40) {
+    } else if (p->status & 0x40) {
         p->flags &= ~1;
     } else {
         p->flags &= ~0x81;

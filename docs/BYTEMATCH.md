@@ -35,9 +35,9 @@ The report follows the same folders and filename suffixes as the build. A file e
 Source links use `src/` and `libraries/`. A move or split can change which files are fully
 linked even when the same functions still match.
 
-Seven Japanese switches in `tools/build.py` use the original tables because their compiled
-entries differ. The matching instructions count as code. Those tables receive no data
-credit and their source files remain incomplete.
+Every Japanese switch table now comes from its C. A switch whose instructions match but whose
+table entries differ can be listed in `ASM_GAME_TABLES` in `tools/build.py`. It then keeps the
+original table, earns no data credit and leaves its source file incomplete.
 
 ## Reading the bars
 

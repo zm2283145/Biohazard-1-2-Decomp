@@ -22,26 +22,26 @@ s32 update_saved_target_band(SavedTargetThing *o) {
         switch (o->savedKind) {
         case 0:
         case 1:
-        case 2:
-        case 3:
         case 4:
         case 5:
         case 6:
-        case 7:
-        case 8:
         case 10:
         case 11:
         case 12:
         case 13:
         case 14:
-        case 15:
-        case 16:
         case 17:
         case 18:
         case 19:
         case 20:
         case 21:
-#ifndef VERSION_F2
+#ifndef VERSION_F2   /* File 2 leaves these kinds out */
+        case 2:
+        case 3:
+        case 7:
+        case 8:
+        case 15:
+        case 16:
         case 22:
 #endif
             Vec3_Sub(o->toTarget, o->savedPos, o->pos);

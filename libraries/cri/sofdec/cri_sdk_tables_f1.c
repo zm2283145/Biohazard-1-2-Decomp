@@ -106,7 +106,6 @@ extern char D_0021A650[];
 extern char D_0021A808[];
 extern char D_0021A888[];
 extern char D_0021A8B8[];
-extern unsigned int D_0021AF30[];
 extern char D_0021B8E8[];
 extern char D_0021B9A8[];
 extern char D_0021B9D8[];
@@ -1865,10 +1864,6 @@ unsigned int init_jk[4] = {
 unsigned int PIo2[16] = {
     0x3FC90000U, 0x39F00000U, 0x37D9FFFFU, 0x33A20000U, 0x2E83FFFFU, 0x2B4FFFFFU, 0x27C1FFFFU, 0x22CFFFFFU,
     0x1FC40000U, 0x1BC5FFFFU, 0x17440000U, 0x00000000U, 0x3F800000U, 0x43800000U, 0x3B800000U, 0x00000000U,
-};
-
-unsigned int D_0021AF30[2] = {
-    0x8800759BU, 0x7E37E43CU,
 };
 
 char D_0021B8E8[56] = "E9040801:partition ID is range outside.(adxf_ChkPrmPt)";

@@ -1111,8 +1111,6 @@ u32 D_007510B0[8] = {
 
 /* D_00751B60 is the jump table of CollisionProxy_LoadRoomRecords, built from C. */
 
-
-
 /* D_00751D50 is built from C. */
 
 
@@ -1123,17 +1121,11 @@ u32 D_007510B0[8] = {
 /* D_007521E0 is the jump table of TalkCond_PartnerState, built from C. */
 /* D_007523E0 is the jump table of GamePhase_PlayMessage, built from C. */
 
-
-
 /* D_007525F0 retired: jump table built from C. */
 
 /* D_00752680 is the jump table of GamePhase_ShowResultsOnline, built from C. */
 
 /* D_00752830 is the jump table of Dog_LieDownAndTwitchF2, built from C. */
-
-u32 D_007528F0[8] = {
-    0x005E4B28U, 0x005E4AA8U, 0x005E4AA8U, 0x005E4AA8U, 0x005E4AA8U, 0x005E4AA8U, 0x005E4AA8U, 0x005E4AA8U,
-};
 
 /* D_00752960 is the jump table of AlphaHunter_AppearAfterDelay, built from C. */
 
@@ -1141,9 +1133,6 @@ u32 D_007528F0[8] = {
 
 /* D_00752A20 is the jump table of Licker_ChangeSurfaceStep, built from C. */
 /* D_00752A60 is built from C. */
-
-
-
 
 /* D_00753070 is the jump table of Thing_PickTarget, built from C. */
 
@@ -1155,26 +1144,11 @@ u32 D_007528F0[8] = {
 
 /* D_00753400 is the jump table of Char_StepRun, built from C. */
 
-
-
 /* D_00753480 is the jump table of Char_WalkThroughDoorForActions42And65, built from C. */
 
 /* D_007534F0 is the jump table of Char_WalkThroughDoorAndLeave, built from C. */
-u32 D_00753AE0[28] = {
-    0x00688378U, 0x00688378U, 0x006883E0U, 0x006883E0U, 0x00688378U, 0x00688378U, 0x00688378U, 0x006883E0U,
-    0x006883E0U, 0x006883E0U, 0x00688378U, 0x00688378U, 0x00688378U, 0x00688378U, 0x00688378U, 0x006883E0U,
-    0x006883E0U, 0x00688378U, 0x00688378U, 0x00688378U, 0x00688378U, 0x00688378U, 0x722F7325U, 0x64333025U,
-    0x6F74732EU, 0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-
-
 
 /* D_007550D0 is the jump table of func_006AE420, built from C. */
-
-
-
-
 
 /* D_00755330 is the jump table of Thanatos_LeapIntoRoom, built from C. */
 /* D_00755350 is the jump table of Thanatos_OpenAndCrossDoor, built from C. */

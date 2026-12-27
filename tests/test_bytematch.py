@@ -19,6 +19,8 @@ def function(name, status, size=16):
 
 
 class ReportTests(unittest.TestCase):
+    @patch.object(bytematch.build, "ASM_GAME_TABLES",
+                  {"f1.game": {"Player_RoomStartOther"}, "f1.netwk": {"TopInfo_StepNotice"}})
     def test_unlinked_switch_prevents_file_completion(self):
         rows = [function("Player_RoomStartOther", "shared")]
         partial = bytematch.partial_sources("f1.game", rows)

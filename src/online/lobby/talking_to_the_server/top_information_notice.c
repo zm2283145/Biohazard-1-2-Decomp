@@ -94,17 +94,11 @@ void TopInfo_StepNotice(NetSessionTextWork *w) {
         if (is_fade_idle()) {
             clear_overlay_callback_pool();
             enable_special_black_overlay_pass();
-    /* match: File 2's step 7 goes on to the next screen too, without waiting for the fade (its jump table) */
-#ifdef VERSION_F2
+    /* match: step 7 goes on to the next screen too, without waiting for the fade (the jump table) */
     case 7:
-#endif
             w->unk_0xE = 7;
             w->step = 0;
         }
         break;
-#ifndef VERSION_F2
-    case 7:
-        break;
-#endif
     }
 }

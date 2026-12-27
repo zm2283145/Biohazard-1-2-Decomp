@@ -1024,17 +1024,10 @@ u32 D_00709270[4] = {
 
 /* D_00709F00 is the jump table of admit_collision_proxy_by_actor_class_policy_and_local_identity_candidate, built from C. */
 
-
-
 /* D_0070A810 is the jump table of GamePhase_ScenarioEnd, built from C. */
 /* D_0070A860 is the jump table of GamePhase_ScenarioEndOnline, built from C. */
 
 /* D_0070AB70 retired: jump table built from C. */
-
-
-
-
-
 
 /* The tables at 0x0070B240, 0x0070B270 and 0x0070B2A0 are func_005FBF80's jump tables, built from C. */
 
@@ -1051,39 +1044,9 @@ u32 D_00709270[4] = {
 /* D_0070B590 is the inner jump table of update_resource_bound_render_work_..., built from C. */
 /* D_0070B5B0 is the outer jump table of update_resource_bound_render_work_..., built from C. */
 
-
-
-
-u32 D_0070B770[8] = {
-    0x006395D8U, 0x006395B8U, 0x006395D8U, 0x006395D8U, 0x006395A8U, 0x006395D8U, 0x00639638U, 0x00639638U,
-};
-
-
-
-
 /* D_0070B9B0 retired: jump table built from C. */
 
-
-
-u32 D_0070BA80[24] = {
-    0x006501F0U, 0x006501F0U, 0x006501F0U, 0x006501F0U, 0x006501F0U, 0x006501F0U, 0x006501F0U, 0x006501F0U,
-    0x006501F0U, 0x006501F0U, 0x00650198U, 0x006501F0U, 0x006501F0U, 0x006501F0U, 0x006501F0U, 0x006501F0U,
-    0x006501F0U, 0x006501F0U, 0x006501F0U, 0x006501F0U, 0x006501F0U, 0x006501C0U, 0x00000000U, 0x00000000U,
-};
-
-
-
 /* D_0070DBD0 retired: jump table built from C. */
-
-
-
-
-
-
-
-u32 D_0070E080[8] = {
-    0x006C5CF8U, 0x006C5D6CU, 0x006C5DF0U, 0x006C5E98U, 0x006C5DF0U, 0x006C5E98U, 0x006C5F40U, 0x006C5CF8U,
-};
 
 /* D_0070E160 retired: jump table built from C. */
 

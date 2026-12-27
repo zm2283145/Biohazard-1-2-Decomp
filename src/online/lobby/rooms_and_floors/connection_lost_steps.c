@@ -449,14 +449,21 @@ s32 ConnectionEnded_RunLeaveSteps(NetFrontWork *w, u8 kind) {
         switch (kind) {
         case 0:
         case 2:
+#ifdef VERSION_F2   /* only File 2 skips the wait for these */
+        case 4:
+        case 5:
+        case 6:
+#endif
         case 7:
             r = 1;
             break;
         case 1:
         case 3:
+#ifndef VERSION_F2
         case 4:
         case 5:
         case 6:
+#endif
             if (poll_lobby_network_down() != 0) {
                 r = 1;
             } else {
