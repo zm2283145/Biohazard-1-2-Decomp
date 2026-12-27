@@ -84,6 +84,7 @@ extern u8 gBootInfo[0x30];
 extern u8 D_002F88D1[];
 
 void load_netdnas_overlay(void);
+void load_online_overlay(s32 second);   /* US File 1: regional/files_and_disc/overlays_f1.c */
 void load_start_sound_bank(void);
 #ifdef VERSION_F2
 void load_overlay_4_or_6(s32 on);     /* File 2's load_netdnas_overlay takes a flag */
@@ -138,6 +139,11 @@ void init_title_task(Task *t) {
 #ifdef VERSION_F2
     load_overlay_4_or_6(1);
     func_001DAC60();
+#elif defined(VERSION_F1_US)
+    /* The US discs load the first of their two online overlays here, and forget how the last game was started. */
+    load_online_overlay(1);
+    load_start_sound_bank();
+    memset(gBootInfo, 0, sizeof(gBootInfo));
 #else
     load_netdnas_overlay();
     load_start_sound_bank();
@@ -1829,6 +1835,10 @@ void run_collection_menu_task(TitleWork *w);
 
 void request_launch_of_entry_one(TitleWork *w);
 
+#ifdef VERSION_F1_US
+extern u16 gOptionsScenario[];        /* the scenario */
+#endif
+
 /* Loads the 0x44 prize pictures (resource ids 0x2600 on).
    File 1 only. */
 void load_prize_pictures(void) {
@@ -1837,6 +1847,9 @@ void load_prize_pictures(void) {
     s32 i;
     char *p;
 
+#ifdef VERSION_F1_US
+    gOptionsScenario[0] = 0xFFFF;   /* the US discs first say that no scenario is chosen */
+#endif
     i = 0;
     buf = gOptionsWorkMemory[0];
     p = name;
@@ -2027,11 +2040,25 @@ void run_difficulty_step(TitleWork *w, SelectWork *s);
         }                                               \
     } while (0)
 
+#ifdef VERSION_F1_US
+/* What the US select screen also calls. */
+void PatchLoadinDNAS_Init(void);
+s32 func_001D99C0(void);
+s32 McActConChk(s32 a);
+void McActMain(void);
+void McActCheckSet(void);
+s32 func_0034B080(u8 c);
+#endif
+
 #ifndef VERSION_F2
 /* The select screen: first the save data question, then the screens of the select itself.
    File 1 only. */
 void run_select_state_machine(TitleWork *w) {
     SelectWork *s = D_003065FC[0];
+#ifdef VERSION_F1_US
+    s32 i;
+    s32 y;
+#endif
 
     s->held = D_003063E8[0];
     s->pressed = gMenuPad[0];
@@ -2055,15 +2082,19 @@ void run_select_state_machine(TitleWork *w) {
         AreaFade_ResetAndClearPause();
         if (D_00306659[0] == 3) {
             D_00306659[0] = 0;
+#ifndef VERSION_F1_US
             if (!(gBootInfo[1] & 1)) {
                 gHasSuspendedGame[0] = 0;
                 gBootInfo[0x20] = 0;
             }
+#endif
             s->state = 6;
         } else if (gBootInfo[1] & 1) {
             s->state = 6;
         } else {
+#ifndef VERSION_F1_US
             gHasSuspendedGame[0] = 0;
+#endif
             AreaFade_Start(10);
             s->timer = 10;
             s->state++;
@@ -2076,6 +2107,13 @@ void run_select_state_machine(TitleWork *w) {
         }
         break;
     case 2:
+#ifdef VERSION_F1_US
+        /* The US discs load the DNAS data first (step 20), and only then look at what the card held. */
+        if (func_001C0C20() == 0) {
+            s->state = 20;
+            PatchLoadinDNAS_Init();
+        }
+#else
         if (func_001C0C20() == 0) {
             if (gBootInfo[0x22] != 0) {
                 s->state++;
@@ -2087,8 +2125,48 @@ void run_select_state_machine(TitleWork *w) {
                 s->timer = 10;
             }
         }
+#endif
         break;
     case 3:
+#ifdef VERSION_F1_US
+        /* The US discs keep watching the card while the question is up, and drop the question when the card goes. */
+        if (McActConChk(0) == 0) {
+            play_bank_sound_default(1, 0);
+            gHasSuspendedGame[0] = 0;
+            gBootInfo[0x20] = 0;
+            gBootInfo[0x22] = 0;
+            s->state = 5;
+            AreaFade_Start(9);
+            s->timer = 10;
+            s->sel = 1;
+        } else {
+            McActMain();
+            if ((s->nav & 8) && s->sel == 0) {
+                play_bank_sound_default(2, 0);
+                s->sel = 1;
+            } else if ((s->nav & 4) && s->sel == 1) {
+                play_bank_sound_default(2, 0);
+                s->sel = 0;
+            } else if (s->pressed & PAD_OK) {
+                play_bank_sound_default(0, 0);
+                func_001C0940(3, 4);
+                s->state = 4;
+                break;
+            }
+        }
+        y = 0x90;
+        set_active_font_draw_order(-2);
+        set_font_square_size(0x14);
+        set_active_font_palette_index(0);
+        set_active_font_packed_rgba(0x80808080);
+        set_active_font_cursor_xy(0x64, y);
+        for (i = 0; i < 5; i++) {
+            draw_text_at_cursor((u8 *)D_005595D0[i]);
+            y += 0x14;
+            set_active_font_cursor_xy(0x64, y);
+        }
+        set_active_font_cursor_xy(0x118, y + 0x14);
+#else
         if ((s->nav & 8) && s->sel == 0) {
             play_bank_sound_default(2, 0);
             s->sel = 1;
@@ -2114,6 +2192,7 @@ void run_select_state_machine(TitleWork *w) {
         set_active_font_cursor_xy(0x64, 0xCC);
         draw_text_at_cursor((u8 *)D_005595D0[3]);
         set_active_font_cursor_xy(0x118, 0xE0);
+#endif
         if (s->sel == 0) {
             set_active_font_packed_rgba(0x80000080);
             draw_text_at_cursor((u8 *)D_005606A0);
@@ -2159,6 +2238,10 @@ void run_select_state_machine(TitleWork *w) {
                 gBootInfo[0x22] = 0;
                 gBootInfo[0x20] = 1;
                 w->unk70 = 1;
+#ifdef VERSION_F1_US
+                gBootInfo[3] = gOptionsScenario[0];
+                gBootInfo[6] = func_0034B080(gBootInfo[3]);
+#endif
                 return;
             }
             s->state = 6;
@@ -2227,6 +2310,31 @@ void run_select_state_machine(TitleWork *w) {
             return;
         }
         return;
+#ifdef VERSION_F1_US
+    case 20:
+        if (func_001D99C0() != 0) {
+            if (McActResult() == 0 && gHasSuspendedGame[0] != 0) {
+                if (gOptionsScenario[0] != 0) {
+                    gBootInfo[0x22] = 1;
+                    s->state = 3;
+                    s->sel = 0;
+                    McActCheckSet();
+                    McActMain();
+                } else {
+                    s->state = 5;
+                    s->sel = 0;
+                    AreaFade_Start(9);
+                    s->timer = 10;
+                }
+            } else {
+                s->state = 5;
+                s->sel = 0;
+                AreaFade_Start(9);
+                s->timer = 10;
+            }
+        }
+        break;
+#endif
     }
     if (s->state >= 8 && s->state < 12 && s->moviePlaying != 0) {
         s->movieTimer++;
@@ -2248,9 +2356,15 @@ void run_select_state_machine(TitleWork *w) {
             break;
         }
     }
+#ifdef VERSION_F1_US
+    if ((s->state > 0 && s->state < 6) || s->state == 20) {
+        draw_save_picture(s);
+    }
+#else
     if (s->state > 0 && s->state < 6) {
         draw_save_picture(s);
     }
+#endif
 }
 #endif
 
@@ -3024,6 +3138,10 @@ extern char D_00560720[];       /* no items */
 extern char D_00560740[];       /* "%3d%%" (found) */
 extern char *D_00558410[];      /* debug: file names */
 
+#ifdef VERSION_F1_US
+void set_active_font_no_shadow(s32 a);
+#endif
+
 /* Draws the scenario wheel (the files), or the item list.
    File 1 only. */
 void draw_scenario_step(SelectWork *s) {
@@ -3080,6 +3198,34 @@ void draw_scenario_step(SelectWork *s) {
         set_active_font_draw_order(-2);
         set_active_font_palette_index(0);
         set_active_font_packed_rgba(0x80808080);
+#ifdef VERSION_F1_US
+        /* The US discs keep the item lists by wheel place, not by file, and write them without the text's shadow
+           and further left. */
+        if (s->sel == 3) {
+            if (s->itemCount[s->cur] == 0) {
+                set_font_square_size(0x14);
+                set_active_font_no_shadow(1);
+                set_active_font_cursor_xy(0x90, 0xEA);
+                draw_text_at_cursor((u8 *)D_00560720);
+                set_active_font_no_shadow(0);
+            } else {
+                set_font_square_size(0x14);
+                set_active_font_no_shadow(1);
+                for (i = s->scroll, y = 0x90; i < s->itemCount[s->cur]; y += 0x14, i++) {
+                    if (i - s->scroll > 11) {
+                        break;
+                    }
+                    set_active_font_cursor_xy(0x38, y);
+                    draw_text_at_cursor((u8 *)decode_event_list_text(s->file[s->cur], (u8)s->items[s->cur][i]));
+                }
+                set_active_font_cursor_xy(0x1F4, 0x6E);
+                sprintf(buf, D_00560740, s->unk83AC[s->file[s->cur]]);
+                draw_text_at_cursor((u8 *)buf);
+                set_active_font_no_shadow(0);
+            }
+            return;
+        }
+#else
         if (s->sel == 3) {
             file = s->file[s->cur];
             if (s->itemCount[file] == 0) {
@@ -3102,6 +3248,7 @@ void draw_scenario_step(SelectWork *s) {
             }
             return;
         }
+#endif
         set_font_square_size(0x14);
         set_active_font_cursor_xy(0x54, 0x12A);
         for (lines = get_scenario_description_lines(s->file[s->cur]); *lines != NULL;) {
@@ -3606,10 +3753,18 @@ void fade_character_arrow(UiElem *e, s32 n) {
 /* One frame of the character wheel's turn.
    File 1 only. */
 void step_character_wheel_turn(TitleWork *w, SelectWork *s) {
+#ifdef VERSION_F1_US
+    /* match: the disc's code needs this order of the locals */
+    s32 i;
+    s32 last;
+    UiElem *e;
+    s32 n;
+#else
     s32 i;
     UiElem *e;
     s32 last;
     s32 n;
+#endif
 
     if (s->extraCount != 0) {
         last = 8;
@@ -4107,6 +4262,31 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
         set_active_font_draw_order(-2);
         set_active_font_palette_index(0);
         set_active_font_packed_rgba(0x80808080);
+#ifdef VERSION_F1_US
+        /* The US discs name the file of this wheel place, and write the list without the text's shadow and further
+           left. */
+        if (s->itemCount[s->cur] == 0) {
+            set_font_square_size(0x14);
+            set_active_font_no_shadow(1);
+            set_active_font_cursor_xy(0x90, 0xEA);
+            draw_text_at_cursor((u8 *)D_00560720);
+            set_active_font_no_shadow(0);
+        } else {
+            set_font_square_size(0x14);
+            set_active_font_no_shadow(1);
+            for (i = s->scroll, y = 0x90; i < s->itemCount[s->cur]; y += 0x14, i++) {
+                if (i - s->scroll > 11) {
+                    break;
+                }
+                set_active_font_cursor_xy(0x38, y);
+                draw_text_at_cursor((u8 *)decode_event_list_text(s->file[s->cur], (u8)s->items[s->cur][i]));
+            }
+            set_active_font_cursor_xy(0x1F4, 0x6E);
+            sprintf(buf, D_00560740, s->unk83AC[s->file[s->cur]]);
+            draw_text_at_cursor((u8 *)buf);
+            set_active_font_no_shadow(1);
+        }
+#else
         if (s->itemCount[s->cur] == 0) {
             set_font_square_size(0x14);
             set_active_font_cursor_xy(0x90, 0xEA);
@@ -4124,6 +4304,7 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
             sprintf(buf, D_00560740, s->unk83AC[s->cur]);
             draw_text_at_cursor((u8 *)buf);
         }
+#endif
         return;
     }
     for (i = 0, many = 0; i < 9; i++) {
@@ -4331,13 +4512,13 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
                 s->sel++;
                 break;
             }
-            if (s->pressed & 0x10) {
+            if (s->pressed & PAD_BACK) {
                 s->sel = 3;
                 break;
             }
             break;
         case 2:
-            if (s->pressed & 0x10) {
+            if (s->pressed & PAD_BACK) {
                 go_to_character_step(s);
                 break;
             }
@@ -4379,7 +4560,7 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
                 change_debug_number(w);
                 break;
             case 3:
-                if (s->pressed & 0x20) {
+                if (s->pressed & PAD_OK) {
                     s->sel++;
                     return;
                 }
@@ -4517,14 +4698,14 @@ void run_partner_step(TitleWork *w, SelectWork *s) {
         } else if ((s->nav & 2) && w->unkD[1] == 0) {
             w->unkD[1]++;
             request_bank_twelve_sound_by_event(2);
-        } else if (s->pressed & 0x20) {
+        } else if (s->pressed & PAD_OK) {
             request_bank_twelve_sound_by_event(4);
             s->anim[4] = 2;
             s->anim[1] = 2;
             s->anim[2] = 2;
             s->timer2 = 3;
             s->sel++;
-        } else if (s->pressed & 0x10) {
+        } else if (s->pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             s->unk24 = 1;
             s->anim[4] = 2;
@@ -4853,6 +5034,18 @@ static inline void SelectOpen(SelectWork *s, s32 n) {
 /* Draws the partner screen.
    File 1 only. */
 void draw_partner_step(TitleWork *w, SelectWork *s) {
+#ifdef VERSION_F1_US
+    /* match: the disc's code needs this order of the locals */
+    UiElem *e;
+    u32 *color;
+    s16 *bw;
+    s32 len;
+    s32 *page;
+    UiElem tmp;
+    s32 i;
+    s32 x;
+    s32 *an;
+#else
     UiElem *e;
     s32 x;
     s16 *bw;
@@ -4862,6 +5055,7 @@ void draw_partner_step(TitleWork *w, SelectWork *s) {
     s32 i;
     u32 *color;
     s32 *an;
+#endif
 
     for (i = 0; i < 5; i++) {
         an = &s->anim[i];
@@ -5069,8 +5263,13 @@ void start_chosen_game(TitleWork *w) {
         D_002F88D1[0] = w->savedChoice;
         release_common_ui_keys_1_to_6();
         clear_frame_callbacks();
+#ifdef VERSION_F1_US
+        D_003065C2[0] = 0;
+        D_0023BB98 = 0;
+#else
         D_0023BB98 = 0;
         D_003065C2[0] = 0;
+#endif
         go_to_game();
         break;
     case 1:
@@ -5148,6 +5347,9 @@ extern u8 gSavedOptions[];
 void func_0054A0C0(void) {
 #ifdef VERSION_F2
     memcpy(gSavedOptions, (u8 *)gDemoWork + 0x14, 0x10);
+#elif defined(VERSION_F1_US_200) || defined(VERSION_F1_PAL)
+    /* US File 1 v2.00 and the PAL disc keep 8 bytes of options. */
+    memcpy(gSavedOptions, (u8 *)gDemoWork + 0xC, 8);
 #else
     memcpy(gSavedOptions, (u8 *)gDemoWork + 0xC, 0x10);
 #endif
@@ -5987,6 +6189,20 @@ void func_0054BFF0(void *items, s32 n, u32 color);
    frame is set the corner frame.
    Both games. */
 void func_0054D050(void) {
+#ifdef VERSION_F1_US
+    /* match: the disc's code needs this order of the locals */
+    Sprite2D *q;
+    s32 id;
+    s32 tex;
+    s32 i;
+    s16 u;
+    s32 j;
+    s32 x;
+    s32 y;
+    s32 size;
+    s16 v;
+    Sprite2D s;
+#else
     Sprite2D *q;
     s32 id;
     s32 x;
@@ -5998,6 +6214,7 @@ void func_0054D050(void) {
     s32 size;
     s16 v;
     Sprite2D s;
+#endif
 
     func_0054BFF0(D_0055A400, 0xD, -1);
     tex = gDemoWork->unk20;
