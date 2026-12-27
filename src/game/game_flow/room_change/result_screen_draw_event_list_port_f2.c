@@ -25,6 +25,12 @@ ScreenSprite D_006D96A0[10] = {
 
 char D_00752650[16] = "%s    %3d%%";
 
+/* The two tinted strips behind the labels. */
+ScreenSprite D_006D9688[2] __attribute__((aligned(8))) = {
+    { 118, 0, 0, 101, 64, 78, 16 },
+    { 118, 0, 0, 361, 64, 78, 16 },
+};
+
 /* Draws a page of the results screen's events list once a frame while you look at it (ResultScreen_RunOnline calls
    it): the panels, arrows when there are events above or below, the completion rate heading (a percentage), then up
    to eight event names from the first one shown.

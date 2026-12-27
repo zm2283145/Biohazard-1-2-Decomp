@@ -34,6 +34,13 @@ void (*D_006D7F90[6])(Enemy *t) = {
 };
 #endif
 
+#ifndef VERSION_F2
+KnockDef D_006D7F78[2] __attribute__((aligned(8))) = {
+    { 6000, 3750, 6 },
+    { -6000, -3750, 6 },
+};
+#endif
+
 /* Sends the item record's type to the actor command that handles it: 0x193 to the b6 snapshot, 0x3201 to the b8 one; returns 1 for those two.
    match: the two commands are declared with the item index as a second argument, which the original's caller leaves in a1. */
 

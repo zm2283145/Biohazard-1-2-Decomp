@@ -75,6 +75,9 @@ void publish_global_light_parameter_blocks(void);
 void *func_00680880(void);
 
 void func_0067ED70(void);
+
+Vec3 D_006EC0C8 __attribute__((aligned(8))) = { 0.0f, 0.0f, -1.0f };
+
 /* Resets the scene's lighting, fog, and room light tables to their default values.
    Both games. */
 void func_0067ED70(void) {

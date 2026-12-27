@@ -32,8 +32,6 @@ typedef struct {
 } Speed12;
 
 extern Speed12 gEnemySpeedsColumn2[];
-extern Vec3 D_006FD158;
-extern Vec3 D_006FD168;
 
 /* The slide of a spider to a saved pose: where it ends, the step of each of its 20 frames and what to go back to. */
 typedef struct {
@@ -72,6 +70,12 @@ void (*jtbl_006FD110[4])(Enemy *t) = {
     (void (*)(Enemy *t))GiantSpider_SpitStep, (void (*)(Enemy *t))GiantSpider_LeapAtTargetStep,
     (void (*)(Enemy *t))GiantSpider_SpitSlowStep, (void (*)(Enemy *t))GiantSpider_BiteStep,
 };
+
+Vec3 D_006FD158 __attribute__((aligned(8))) = { 0.0f, 20.0f, 20.0f };
+
+Vec3 D_006FD168 __attribute__((aligned(8))) = { 0.0f, 20.0f, 20.0f };
+
+Vec3 D_006FD178 __attribute__((aligned(8))) = { 0.0f, 0.0f, 1.0f };
 
 /* Plays its idle motion and counts down its wait; when a target appears or the wait ends it picks its next action.
    Both games. */

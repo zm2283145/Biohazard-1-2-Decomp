@@ -131,6 +131,12 @@ f32 D_006E6C50[8] = {
 };
 #endif
 
+#ifndef VERSION_F2
+u8 D_006DBC98[12] __attribute__((aligned(8))) = {
+    0x70, 0x17, 0xA6, 0x0E, 6, 0, 0x90, 0xE8, 0x5A, 0xF1, 6, 0,
+};
+#endif
+
 /* Advances o's motion layer by speed (twice as fast at 30 fps) and poses the model; layer 0
    also moves the root (0x4E4) by the motion's root travel. Returns advance_animation_track_frame_and_boundary_flags's result. */
 /* x itself. Reading a value through it makes MW load that operand first (the original's order).

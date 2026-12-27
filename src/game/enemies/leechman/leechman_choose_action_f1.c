@@ -25,7 +25,6 @@ typedef struct {
 } Leechman;
 
 extern u8 gFrameStep; /* frames per game frame */
-extern ThingV3 D_006D7008;
 
 s32 test_and_apply_related_actor_interaction_admission_candidate(Thing *t, DrawObjFull *p, u32 range, s32 a,
                                                                          f32 far);
@@ -42,6 +41,10 @@ s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motio
 void or_primary_animation_track_flags_82(Thing *t);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start,
                                                                               f32 blend);
+
+ThingV3 D_006D7008 __attribute__((aligned(8))) = {
+    { 0.0f, 110.0f, 120.0f },
+};
 
 /* Starts a motion, blending into it over 40 frames except into 5 (and from it into 6), 0xF to 0x16, 0x21 and 0x22.
    Walking (2, 3) into 0 or 0xE sets two flags of the motion layer first. A motion that is playing already plays on.

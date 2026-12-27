@@ -9,8 +9,6 @@ f32 D_007267C8[3] = { 0.0f, 0.0f, 5.0f };
 u8 D_007267D8[] = { 18, 18, 19, 19, 46, 22, 23, 18, 0, 19, 18, 18, 20 };
 
 Vec3 D_00726A48 __attribute__((aligned(8))) = { 0.0f, 0.0f, -35.0f };
-Vec3 D_00726B08 __attribute__((aligned(8))) = { -16.0f, 0.0f, -88.0f };
-Vec3 D_00726B98 __attribute__((aligned(8))) = { 0.0f, 0.0f, -4.0f };
 
 /* Frames crossed during the motion. Alignment 2 uses the first row. */
 f32 D_00726C00[2][3] = {

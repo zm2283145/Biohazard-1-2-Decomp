@@ -121,6 +121,13 @@ void (*D_006DE5C0[6])(Enemy *t) = {
 };
 #endif
 
+#ifndef VERSION_F2
+KnockDef D_006DE6A8[2] __attribute__((aligned(8))) = {
+    { 6000, 3750, 6 },
+    { -6000, -3750, 6 },
+};
+#endif
+
 #ifdef VERSION_F1
 /* The scissortail's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of
    its current action, moves it and keeps it above the floor. Outside scenario 6 a live one of variant 0 also has bones

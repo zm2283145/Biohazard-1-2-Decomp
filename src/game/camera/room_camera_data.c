@@ -4,8 +4,6 @@
 #include "cam_height_step.h"
 #include "ver.h"
 
-f32 D_006D7ACC[3] __attribute__((aligned(4))) = { 0.0f, VER(60.0f, 20.0f), VER(-90.0f, -105.0f) };
-
 /* Task_StepCamHeightCurve moves both the eye and target by this amount
    times the task's scale. The negative frame restarts the cycle. */
 CamHeightKey D_006D7AF0[] = {

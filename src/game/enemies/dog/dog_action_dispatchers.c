@@ -70,6 +70,10 @@ void (*jtbl_006DA950[6])(Enemy *t) = {
 };
 #endif
 
+#ifndef VERSION_F2
+Vec3 D_006DA978 __attribute__((aligned(8))) = { 0.0f, 0.0f, -130.0f };
+#endif
+
 /* Action 3 of the dog, hurt: raises the hurt flag of its set, shows it at full colour on the first step and runs the
    step from the table.
    File 1 only. */

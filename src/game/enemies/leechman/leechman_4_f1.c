@@ -30,6 +30,8 @@ extern u8 gFrameStep;
 /* match: s16 ang keeps rot[1] signed (lh, not lhu) in Leechman_StrikeDoor. */
 s32 query_actor_rotated_probe_and_dynamic_two_bit_state_candidate(u8 *o, f32 *off, s16 ang, f32 *hit, f32 *normal);
 
+Vec3 D_006D6FD8 __attribute__((aligned(8))) = { 0.0f, 110.0f, 120.0f };
+
 /* Action 1, step 13. Slides into standPos with doorAction 0x29 over a second in room 0x20, then waits two seconds.
    File 1 only. */
 void Leechman_UseDoorAction29(DrawObjFull *o) {

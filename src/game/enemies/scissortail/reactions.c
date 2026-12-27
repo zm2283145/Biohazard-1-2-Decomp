@@ -4,6 +4,9 @@
 #include "scissortail.h"
 
 #pragma opt_propagation off /* match: loads 20 and 7.0f in the original register order before dividing by frame rate. */
+
+Vec3 D_006DE710 __attribute__((aligned(8))) = { 0.0f, 60.0f, -12.0f };
+
 /* Launches off its wall normal in motion 0x22, tilts downward into motion 0x23, and falls vertically onto floorY
    before entering action 4.
    Both games. */

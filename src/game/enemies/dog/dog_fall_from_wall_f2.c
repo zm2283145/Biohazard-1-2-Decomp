@@ -17,6 +17,8 @@ void (*jtbl_0071C5C0[4])() = {
     Dog_StepLeap,
 };
 
+Vec3 D_006DA978 __attribute__((aligned(8))) = { 0.0f, 0.0f, -130.0f };
+
 /* Action 2: at its start the dog is shown in full colour with its shadow, then the step runs.
    Runs as entry 2 of the table that Dog_Update reads.
    Name: worked out from what it does.

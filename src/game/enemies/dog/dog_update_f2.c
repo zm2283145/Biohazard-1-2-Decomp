@@ -72,6 +72,15 @@ void (*D_006DA8A0[6])(Enemy *t) = {
     (void (*)(Enemy *t))Dog_RunHiddenActionF2,
 };
 
+u8 D_00718718[12] __attribute__((aligned(8))) = {
+    0xD0, 7, 0xDC, 5, 6, 0, 0x30, 0xF8, 0x24, 0xFA, 6, 0,
+};
+
+KnockDef D_006DA968[2] __attribute__((aligned(8))) = {
+    { 6000, 3750, 6 },
+    { -6000, -3750, 6 },
+};
+
 /* Runs the dog for one frame: remembers where it was, answers a hit, runs its action, moves it by its motion and tells
    the other players when its action changed.
    File 2 only. */

@@ -1373,6 +1373,299 @@ void (*jtbl_006DECD0[14])(Character *o) = {
 };
 #endif
 
+#ifdef VERSION_F2
+extern unsigned char Char_WalkToSpotThenHoldMotionWithFlag[];
+extern unsigned char Char_StepGoIntoHiding[];
+extern unsigned char Char_StepLeanOnPartner[];
+extern unsigned char Char_StepPushRoomModel[];
+extern unsigned char Char_StepClimbOnto[];
+extern unsigned char Char_StepClimbDown[];
+extern unsigned char Char_StepLieThenGetUp[];
+extern unsigned char Char_StepHitByOwnDoor[];
+extern unsigned char Char_StepStunned[];
+extern unsigned char Char_StepScriptedStand[];
+extern unsigned char Char_StepTurnRoundAtDoor[];
+extern unsigned char Char_StepWalkInFromDoor[];
+extern unsigned char Char_StepClimbOntoRoomModel[];
+extern unsigned char Char_StepClimbOffRoomModel[];
+void Char_AlignAction30ToGoal();
+void Char_AlignAndHoldForPickupConfirm();
+void Char_PlayConditionMotion();
+void Char_PlayShortMotionThenStand();
+void Char_ShoulderPartner();
+void Char_SlideIntoSpotThenEndState();
+void Char_StepCombineItems();
+void Char_StepCrawlUnder();
+void Char_StepDoorAlign();
+void Char_StepDoorMotion();
+void Char_StepDoorWalkOn();
+void Char_StepGetRevived();
+void Char_StepHoldMotionUntilTold();
+void Char_StepLeaveLadder();
+void Char_StepProbeWalkTo();
+void Char_StepReleasePair();
+void Char_StepReload();
+void Char_StepRun(Character *o);
+void Char_StepScriptedMotionD7();
+void Char_StepScriptedMotionD8();
+void Char_StepScriptedMotionD9();
+void Char_StepSideRoll();
+void Char_StepStand();
+void Char_StepThrownDown();
+void Char_StepTurn(Character *o);
+void Char_StepTurnRound(Character *o);
+void Char_StepWalk(Character *o);
+void Char_UseHandItemAtDoorSpot();
+void Char_WaitByGoalThenTurnAway();
+void Char_WalkThroughDoorAndLeave();
+void Char_WalkThroughDoorForActions42And65();
+void Char_WalkToDoorSpotThenPlayMotion();
+void Char_WalkToSpotThenPlayDoorEntry();
+void Char_WalkToSpotThenPlayThreeMotions();
+void Char_WalkToSpotThenSlideWithMotion();
+void actor_action_one_state18_align();
+void actor_action_one_state1e_motion_three();
+void actor_action_one_state24_request_wait_and_motion_candidate();
+void actor_action_one_state25_completion();
+void actor_action_one_state2d_snap();
+void actor_action_one_state30_clear_actor_active1_candidate();
+void actor_action_one_state31_motion2017();
+void actor_action_one_state39_anchor();
+void actor_action_one_state4a_motion1010_hold();
+void actor_action_one_state56_align_mode0();
+void actor_action_one_state59_motion101a();
+void actor_action_one_state5a_halfturn();
+void actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate();
+void actor_action_one_states21_22_motion();
+void actor_action_one_states4b_4c_turn();
+void actor_action_one_states53_54_55();
+void actor_action_one_states_09_0a_0b();
+void align_actor_then_play_descriptor2d3();
+void align_actor_to_saved_goal();
+void align_scripted_target_wait_then_move();
+void align_state64_play_two_descriptors_turn();
+void align_states71_72();
+void align_then_play_descriptor399();
+void clear_interaction_flags_play_ab9_pair();
+void complete_interaction_and_wait_timed();
+void delay_action3d_motion();
+void delay_resource_release();
+void f2_func_0055C520();
+void finish_interaction_then_loop_ab9_pair();
+void finish_shared_room_object_descriptor21b();
+void func_0055C870();
+void func_0055D440();
+void func_0055D830();
+void func_0055DA90();
+void func_005FABC0();
+void func_00605820();
+void func_00606390();
+void func_00607050();
+void func_00608D70();
+void func_0060E6C0();
+void func_0063FC40();
+void func_00641A80();
+void func_00641C10();
+void func_00644680();
+void func_006448A0();
+void func_00645DD0();
+void func_00647490();
+void func_006481F0();
+void func_0064B9D0();
+void func_0064BDD0();
+void func_0064BF20();
+void func_0064C1B0();
+void func_0064C340();
+void func_0064C4F0();
+void hold_visual1e_secondary_descriptor();
+void initialize_action3b_then_play();
+void initialize_numeric_action27_contact();
+void initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion();
+void loop_ab9_pair_descriptor_plus_three();
+void play_ab9_pair_descriptor_plus_four();
+void play_ba0_ba4_flagged_action30();
+void play_ba0_ba4_flagged_action30_c5();
+void play_ba0_flagged_action30();
+void play_ba0_flagged_action30_with_banks();
+void play_d2_d3_recovery_motion();
+void play_d4_d5_two_stage_motion();
+void play_descriptor2e3_turn_half_circle();
+void play_descriptor_2d6_with_task();
+void play_descriptor_2dd_then_state_74();
+void play_descriptor_2e1_then_return();
+void play_descriptors39c_39e_clear_mask2();
+void play_hidden_flag_action30();
+void play_paired_related_actor_motion();
+void play_resource_release_descriptors2d7_26e();
+void play_side_motion_and_classify_collision();
+void play_visual33_exit_descriptors();
+void play_visual36_descriptors125_126();
+void play_visual37_descriptorf6();
+void play_visual3f_motion2034_and_emit_sound();
+void play_visual_42_then_return();
+void request_room_object_sound();
+void send_object_action4_play_descriptor21d();
+void snap_saved_target_and_loop_descriptor2d4();
+void steer_by_state_75_76();
+void steer_states77_78_79();
+void steer_states7a_7b_7c();
+void validate_room_object();
+void validate_room_object_play_descriptor21c();
+#endif
+
+/* Char_TiltToGround samples ahead, left and right and compares the slope to up. */
+Vec3 D_006DEC28 __attribute__((aligned(8))) = {
+    0.0f, 0.0f, -40.0f,
+};
+
+Vec3 D_006DEC38 __attribute__((aligned(8))) = {
+    0.0f, 0.0f, 40.0f,
+};
+
+Vec3 D_006DEC48 __attribute__((aligned(8))) = {
+    0.0f, 0.0f, 40.0f,
+};
+
+Vec3 D_006DEC58 __attribute__((aligned(8))) = {
+    0.0f, 1.0f, 0.0f,
+};
+
+#ifdef VERSION_F2
+/* Action 1, character movement and scripted motions. */
+CharStep jtbl_006DED10[226] = {
+    (void (*)(Character *o))Char_StepStand, (void (*)(Character *o))Char_StepTurn,
+    (void (*)(Character *o))Char_StepTurn, (void (*)(Character *o))Char_StepWalk,
+    (void (*)(Character *o))Char_StepWalk, (void (*)(Character *o))Char_StepWalk,
+    (void (*)(Character *o))Char_StepRun, (void (*)(Character *o))Char_StepRun, (void (*)(Character *o))Char_StepRun,
+    (void (*)(Character *o))actor_action_one_states_09_0a_0b,
+    (void (*)(Character *o))actor_action_one_states_09_0a_0b,
+    (void (*)(Character *o))actor_action_one_states_09_0a_0b, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))Char_StepStand, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))func_00641A80, (void (*)(Character *o))func_00641C10,
+    (void (*)(Character *o))hold_visual1e_secondary_descriptor,
+    (void (*)(Character *o))Char_WalkToSpotThenPlayThreeMotions, (void (*)(Character *o))Char_StepClimbOnto,
+    (void (*)(Character *o))Char_StepClimbDown, (void (*)(Character *o))Char_StepTurnRound,
+    (void (*)(Character *o))Char_StepPickUp, (void (*)(Character *o))Char_StepDoor,
+    (void (*)(Character *o))actor_action_one_state18_align, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))Char_AlignAndHoldForPickupConfirm, (void (*)(Character *o))func_00644680,
+    (void (*)(Character *o))func_006448A0, (void (*)(Character *o))Char_StepTurnRoundAtDoor,
+    (void (*)(Character *o))actor_action_one_state1e_motion_three, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))Char_StepStand, (void (*)(Character *o))actor_action_one_states21_22_motion,
+    (void (*)(Character *o))actor_action_one_states21_22_motion,
+    (void (*)(Character *o))initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion,
+    (void (*)(Character *o))actor_action_one_state24_request_wait_and_motion_candidate,
+    (void (*)(Character *o))actor_action_one_state25_completion, (void (*)(Character *o))Char_StepDoorMotion,
+    (void (*)(Character *o))Char_StepDoorMotion, (void (*)(Character *o))Char_StepDoorMotion,
+    (void (*)(Character *o))Char_StepDoorMotion, (void (*)(Character *o))Char_StepDoorWalkOn,
+    (void (*)(Character *o))func_00645DD0, (void (*)(Character *o))Char_StepWalkInFromDoor,
+    (void (*)(Character *o))actor_action_one_state2d_snap, (void (*)(Character *o))Char_StepHoldMotionUntilTold,
+    (void (*)(Character *o))Char_StepTakeInHand,
+    (void (*)(Character *o))actor_action_one_state30_clear_actor_active1_candidate,
+    (void (*)(Character *o))actor_action_one_state31_motion2017, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))Char_StepDoorAlign, (void (*)(Character *o))func_006481F0,
+    (void (*)(Character *o))Char_StepLeaveLadder, (void (*)(Character *o))Char_StepClimbOntoRoomModel,
+    (void (*)(Character *o))Char_StepClimbOffRoomModel, (void (*)(Character *o))Char_StepReload,
+    (void (*)(Character *o))actor_action_one_state39_anchor, (void (*)(Character *o))Char_StepProbeWalkTo,
+    (void (*)(Character *o))Char_StepClimbDown, (void (*)(Character *o))play_visual_42_then_return,
+    (void (*)(Character *o))func_0060E6C0, (void (*)(Character *o))Char_StepReload,
+    (void (*)(Character *o))Char_StepReload, (void (*)(Character *o))Char_StepCombineItems,
+    (void (*)(Character *o))Char_StepClimbDown, (void (*)(Character *o))Char_WalkThroughDoorForActions42And65,
+    (void (*)(Character *o))Char_StepCrawlUnder, (void (*)(Character *o))func_0063FC40,
+    (void (*)(Character *o))func_00647490, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))Char_StepClimbOnto, (void (*)(Character *o))func_0064B9D0,
+    (void (*)(Character *o))func_0064B9D0, (void (*)(Character *o))actor_action_one_state4a_motion1010_hold,
+    (void (*)(Character *o))actor_action_one_states4b_4c_turn,
+    (void (*)(Character *o))actor_action_one_states4b_4c_turn, (void (*)(Character *o))func_0064BDD0,
+    (void (*)(Character *o))func_0064BDD0, (void (*)(Character *o))func_0064BDD0,
+    (void (*)(Character *o))func_0064BF20, (void (*)(Character *o))func_0064BF20,
+    (void (*)(Character *o))func_0064BF20, (void (*)(Character *o))actor_action_one_states53_54_55,
+    (void (*)(Character *o))actor_action_one_states53_54_55, (void (*)(Character *o))actor_action_one_states53_54_55,
+    (void (*)(Character *o))func_0064C1B0, (void (*)(Character *o))func_0064C340,
+    (void (*)(Character *o))func_0064C4F0, (void (*)(Character *o))actor_action_one_state59_motion101a,
+    (void (*)(Character *o))actor_action_one_state5a_halfturn, (void (*)(Character *o))func_0063FC40,
+    (void (*)(Character *o))func_00647490, (void (*)(Character *o))Char_StepDoorAlign,
+    (void (*)(Character *o))Char_StepLeaveLadder,
+    (void (*)(Character *o))actor_action_one_state5f_anchor_motion_and_model_root_compensation_candidate,
+    (void (*)(Character *o))Char_StepLieThenGetUp, (void (*)(Character *o))align_scripted_target_wait_then_move,
+    (void (*)(Character *o))Char_PlayConditionMotion, (void (*)(Character *o))Char_StepLeaveLadder,
+    (void (*)(Character *o))align_state64_play_two_descriptors_turn,
+    (void (*)(Character *o))Char_WalkThroughDoorForActions42And65, (void (*)(Character *o))Char_StepCrawlUnder,
+    (void (*)(Character *o))Char_WalkThroughDoorAndLeave, (void (*)(Character *o))Char_StepWalkInFromDoor,
+    (void (*)(Character *o))Char_StepDoorMotion, (void (*)(Character *o))Char_StepDoorMotion,
+    (void (*)(Character *o))align_actor_then_play_descriptor2d3, (void (*)(Character *o))Char_StepGoIntoHiding,
+    (void (*)(Character *o))func_00605820, (void (*)(Character *o))play_resource_release_descriptors2d7_26e,
+    (void (*)(Character *o))play_descriptor_2d6_with_task,
+    (void (*)(Character *o))snap_saved_target_and_loop_descriptor2d4, (void (*)(Character *o))align_states71_72,
+    (void (*)(Character *o))align_states71_72, (void (*)(Character *o))align_states71_72,
+    (void (*)(Character *o))func_00606390, (void (*)(Character *o))steer_by_state_75_76,
+    (void (*)(Character *o))steer_by_state_75_76, (void (*)(Character *o))steer_states77_78_79,
+    (void (*)(Character *o))steer_states77_78_79, (void (*)(Character *o))steer_states77_78_79,
+    (void (*)(Character *o))steer_states7a_7b_7c, (void (*)(Character *o))steer_states7a_7b_7c,
+    (void (*)(Character *o))steer_states7a_7b_7c, (void (*)(Character *o))play_descriptor_2dd_then_state_74,
+    (void (*)(Character *o))play_descriptor_2e1_then_return, (void (*)(Character *o))align_then_play_descriptor399,
+    (void (*)(Character *o))play_descriptors39c_39e_clear_mask2, (void (*)(Character *o))func_00607050,
+    (void (*)(Character *o))play_side_motion_and_classify_collision,
+    (void (*)(Character *o))play_side_motion_and_classify_collision,
+    (void (*)(Character *o))play_ba0_flagged_action30_with_banks, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))Char_StepStand, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))Char_WalkToSpotThenPlayDoorEntry,
+    (void (*)(Character *o))finish_interaction_then_loop_ab9_pair,
+    (void (*)(Character *o))clear_interaction_flags_play_ab9_pair,
+    (void (*)(Character *o))loop_ab9_pair_descriptor_plus_three,
+    (void (*)(Character *o))play_ab9_pair_descriptor_plus_four, (void (*)(Character *o))func_005FABC0,
+    (void (*)(Character *o))actor_action_one_state56_align_mode0,
+    (void (*)(Character *o))actor_action_one_state56_align_mode0,
+    (void (*)(Character *o))complete_interaction_and_wait_timed,
+    (void (*)(Character *o))complete_interaction_and_wait_timed,
+    (void (*)(Character *o))play_visual33_exit_descriptors, (void (*)(Character *o))play_visual33_exit_descriptors,
+    (void (*)(Character *o))play_visual33_exit_descriptors, (void (*)(Character *o))play_visual33_exit_descriptors,
+    (void (*)(Character *o))Char_StepStand, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))func_00608D70, (void (*)(Character *o))func_00608D70,
+    (void (*)(Character *o))func_00608D70, (void (*)(Character *o))func_00608D70,
+    (void (*)(Character *o))func_00608D70, (void (*)(Character *o))func_00608D70,
+    (void (*)(Character *o))func_00608D70, (void (*)(Character *o))func_00608D70,
+    (void (*)(Character *o))func_00608D70, (void (*)(Character *o))Char_ShoulderPartner,
+    (void (*)(Character *o))Char_StepReleasePair, (void (*)(Character *o))Char_StepLeanOnPartner,
+    (void (*)(Character *o))Char_StepLeanOnPartner, (void (*)(Character *o))Char_StepLeanOnPartner,
+    (void (*)(Character *o))Char_StepLeanOnPartner, (void (*)(Character *o))Char_StepLeanOnPartner,
+    (void (*)(Character *o))Char_StepLeanOnPartner, (void (*)(Character *o))Char_StepLeanOnPartner,
+    (void (*)(Character *o))Char_StepLeanOnPartner, (void (*)(Character *o))Char_StepLeanOnPartner,
+    (void (*)(Character *o))Char_StepLeanOnPartner, (void (*)(Character *o))Char_StepGetRevived,
+    (void (*)(Character *o))validate_room_object, (void (*)(Character *o))validate_room_object_play_descriptor21c,
+    (void (*)(Character *o))request_room_object_sound, (void (*)(Character *o))send_object_action4_play_descriptor21d,
+    (void (*)(Character *o))Char_StepPushRoomModel, (void (*)(Character *o))Char_StepHitByOwnDoor,
+    (void (*)(Character *o))finish_shared_room_object_descriptor21b, (void (*)(Character *o))Char_StepReleasePair,
+    (void (*)(Character *o))play_visual36_descriptors125_126, (void (*)(Character *o))play_visual37_descriptorf6,
+    (void (*)(Character *o))play_visual3f_motion2034_and_emit_sound, (void (*)(Character *o))Char_StepStunned,
+    (void (*)(Character *o))Char_StepScriptedStand, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))Char_StepStand, (void (*)(Character *o))Char_StepStand,
+    (void (*)(Character *o))Char_SlideIntoSpotThenEndState, (void (*)(Character *o))f2_func_0055C520,
+    (void (*)(Character *o))play_hidden_flag_action30, (void (*)(Character *o))func_0055C870,
+    (void (*)(Character *o))Char_AlignAction30ToGoal, (void (*)(Character *o))Char_WaitByGoalThenTurnAway,
+    (void (*)(Character *o))delay_action3d_motion, (void (*)(Character *o))func_0055D440,
+    (void (*)(Character *o))play_ba0_flagged_action30, (void (*)(Character *o))play_ba0_ba4_flagged_action30,
+    (void (*)(Character *o))func_0055D830, (void (*)(Character *o))play_ba0_ba4_flagged_action30_c5,
+    (void (*)(Character *o))func_0055DA90, (void (*)(Character *o))play_paired_related_actor_motion,
+    (void (*)(Character *o))initialize_action3b_then_play,
+    (void (*)(Character *o))initialize_numeric_action27_contact, (void (*)(Character *o))align_actor_to_saved_goal,
+    (void (*)(Character *o))align_actor_to_saved_goal, (void (*)(Character *o))Char_StepSideRoll,
+    (void (*)(Character *o))Char_StepSideRoll, (void (*)(Character *o))play_d2_d3_recovery_motion,
+    (void (*)(Character *o))play_d2_d3_recovery_motion, (void (*)(Character *o))play_d4_d5_two_stage_motion,
+    (void (*)(Character *o))play_d4_d5_two_stage_motion, (void (*)(Character *o))Char_StepThrownDown,
+    (void (*)(Character *o))Char_StepScriptedMotionD7, (void (*)(Character *o))Char_StepScriptedMotionD8,
+    (void (*)(Character *o))Char_StepScriptedMotionD9, (void (*)(Character *o))Char_WalkToSpotThenSlideWithMotion,
+    (void (*)(Character *o))Char_PlayShortMotionThenStand, (void (*)(Character *o))Char_WalkToDoorSpotThenPlayMotion,
+    (void (*)(Character *o))Char_StepReleasePair, (void (*)(Character *o))play_descriptor2e3_turn_half_circle,
+    (void (*)(Character *o))Char_WalkToSpotThenHoldMotionWithFlag, (void (*)(Character *o))delay_resource_release,
+    (void (*)(Character *o))Char_UseHandItemAtDoorSpot,
+};
+#else
+/* Straight ahead: Char_GuardBlockFrontHit turns it to the hitter's heading. */
+Vec3 gGuardAheadDir __attribute__((aligned(8))) = {
+    0.0f, 0.0f, 1.0f,
+};
+#endif
+
 /* Where o's bone b is (its position when it has no skeleton).
    File 1 only. */
 void Char_GetBonePos(DrawObjFull *o, u8 b, f32 *out) {

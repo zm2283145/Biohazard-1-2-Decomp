@@ -79,6 +79,14 @@ void (*D_007507F0[12])(ActorF2 *) = {
     NULL,
 };
 
+u8 D_00717D58[12] __attribute__((aligned(8))) = {
+    0xA0, 0x0F, 0xA6, 0x0E, 6, 0, 0x60, 0xF0, 0x5A, 0xF1, 6, 0,
+};
+
+u8 D_00717E78[12] __attribute__((aligned(8))) = {
+    0x70, 0x17, 0xA6, 0x0E, 6, 0, 0x90, 0xE8, 0x5A, 0xF1, 6, 0,
+};
+
 /* Adds b to a vector.
    match: x adds in place and the others from a; the same form for all three loads y and z in another order.
    File 2 only. */

@@ -8,7 +8,6 @@ extern unsigned int D_001EBA80[];
 extern unsigned char D_001EBC64[];
 extern unsigned char D_001EBCBC[];
 extern unsigned char D_001EBD14[];
-extern unsigned int D_001EC200[];
 extern unsigned int D_001EC708[];
 extern unsigned int D_001ED970[];
 extern unsigned int D_001ED980[];
@@ -257,12 +256,6 @@ unsigned int __malloc_top_pad[2] = { 0 };
 
 unsigned int __malloc_lock_owner[6] = {
     0xFFFFFFFFU, 0x00000000U, 0x49497350U, 0x6762696CU, 0x68706172U, 0x30303832U,
-};
-
-/* libgraph reads this as 128-bit words (gs_resetpath.c), so it has to start on 16 bytes. */
-unsigned int D_001EC200[12] __attribute__((aligned(16))) = {
-    0x01000404U, 0x20000000U, 0x00000000U, 0x05000000U, 0x06000000U, 0x03000000U, 0x02000000U, 0x04000000U,
-    0x49497350U, 0x6962696CU, 0x20207570U, 0x30303832U,
 };
 
 unsigned int ttyinit[2] = {

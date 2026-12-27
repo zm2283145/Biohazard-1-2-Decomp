@@ -97,6 +97,10 @@ s16 D_00726D80[16] = {
     60, 90, 90, 120, 120, 150, 150, 180,
 };
 
+Vec3 D_00726B08 __attribute__((aligned(8))) = { -16.0f, 0.0f, -88.0f };
+
+Vec3 D_00726B98 __attribute__((aligned(8))) = { 0.0f, 0.0f, -4.0f };
+
 /* match: an identity inline, for the operand order of one address sum.
    File 2 only. */
 static inline s32 IdS32(s32 v) {

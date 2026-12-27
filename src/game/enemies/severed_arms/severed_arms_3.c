@@ -44,6 +44,11 @@ void (*D_006FFED0[6])(Enemy *t) = {
     (void (*)(Enemy *t))func_006BBAA0, (void (*)(Enemy *t))SeveredArms_Reset,
 };
 
+KnockDef D_006FFEE8[2] __attribute__((aligned(8))) = {
+    { 6000, 3750, 6 },
+    { -8000, -3750, 6 },
+};
+
 /* Runs the severed arms for one frame: they answer a hit, run their action, move by their motion and tell the other
    players when their action changed.
    Both games. */

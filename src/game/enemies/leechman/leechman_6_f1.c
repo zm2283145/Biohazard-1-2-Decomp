@@ -10,6 +10,10 @@
 
 s32 test_actor_and_related_flag176_bit_zero_candidate(Thing *t);
 
+Vec3 D_006D6FE8 __attribute__((aligned(8))) = { 0.0f, 0.0f, -90.0f };
+
+Vec3 D_006D6FF8 __attribute__((aligned(8))) = { 0.0f, 0.0f, -90.0f };
+
 /* It moves into place over five frames, alternates two motions four times, then lets go.
    The two grabs have separate offsets and consecutive sets of four motions.
    File 1 only. */

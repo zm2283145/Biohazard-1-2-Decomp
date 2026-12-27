@@ -80,15 +80,12 @@ void emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate(
 
 extern f32 kTwoPi;
 
-extern Vec3 D_006E5428;
 
 void func_003404F0(Vec3 *out, Vec3 *a, Vec3 *b);
 void Vec3_Sub();
 void select_actor_action_one_variant_from_session_mode_zero_candidate(Thing *t);
 
-extern Vec3 D_006E5508;
 
-extern Vec3 D_006E5598;
 
 void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, u8 motion);
 
@@ -167,6 +164,14 @@ s8 D_006E57D0[16] = {
 s8 D_006E57E0[12] = {
     64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75,
 };
+
+/* Grab A */
+Vec3 D_006E5428 __attribute__((aligned(8))) = { 0.0f, 0.0f, -70.0f };
+
+/* Grab C and the step back before dying. */
+Vec3 D_006E5508 __attribute__((aligned(8))) = { -16.0f, 0.0f, -88.0f };
+
+Vec3 D_006E5598 __attribute__((aligned(8))) = { 0.0f, 0.0f, -4.0f };
 
 /* Chases its target while its first motion plays; leaves the chase when the target is near and ahead, when it has
    no target or when it comes to a slope; otherwise starts the next motion when its motion ends.

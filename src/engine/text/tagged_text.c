@@ -689,6 +689,25 @@ char *D_0023A050[2] = {
 };
 #endif
 
+#ifndef VERSION_F2
+extern unsigned char D_0023BBDC[];
+#endif
+
+#ifndef VERSION_F2
+char **gCardMessages[58] = {
+    (char **)D_0023BBDC, D_00217920, D_0023A000, D_00217950, D_00217970, D_00217990, D_002179A0, D_002179B0,
+    D_002179C0, D_002179E0, D_002179F0, D_00217A10, (char **)D_00217A28, D_0023A008, (char **)D_00217A40,
+    (char **)D_00217A60, (char **)D_00217A80, D_0023A010, D_0023A018, (char **)D_00217AA0, (char **)D_00217AC0,
+    D_0023A020, (char **)D_00217AE0, (char **)D_00217B00, (char **)D_00217B20, (char **)D_00217B38, D_0023A028,
+    (char **)D_00217B50, (char **)D_00217B70, (char **)D_00217B90, (char **)D_00217BB0, D_0023A030, D_0023A038,
+    (char **)D_00217BD0, (char **)D_00217BE0, (char **)D_00217BF0, D_0023A040, (char **)D_00217C10,
+    (char **)D_00217C30, (char **)D_00217C48, (char **)D_00217C58, (char **)D_00217C70, (char **)D_00217C90,
+    D_0023A048, (char **)D_00217CB0, (char **)D_00217CD0, (char **)D_00217CF0, (char **)D_00217D10,
+    (char **)D_00217D30, (char **)D_00217D50, D_0023A050, (char **)D_00217D70, (char **)D_00217D90,
+    (char **)D_00217DA8, (char **)D_00217DC0, (char **)D_00217DD8, (char **)D_00217DE8, (char **)D_00217E00,
+};
+#endif
+
 /* Draws the lines of entry id of the message pack D_0030660C; returns its table of lines.
    Both games. */
 s32 *create_resource_message_lines(s32 id) {

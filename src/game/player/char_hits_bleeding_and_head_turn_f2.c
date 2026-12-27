@@ -486,6 +486,9 @@ u8 D_0073C110[52][4] = {
     { 0, 0, 0, 0 },
 };
 
+/* Straight ahead: Char_GuardBlockFrontHit turns it to the hitter's heading. */
+Vec3 gGuardAheadDir __attribute__((aligned(8))) = { 0.0f, 0.0f, 1.0f };
+
 /* Mark in his guard: a hit from the front does a third of the damage and does not throw him, or does not move him at
    all.
    Runs when Char_TakePendingHit calls it.

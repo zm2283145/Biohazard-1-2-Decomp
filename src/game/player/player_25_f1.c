@@ -246,6 +246,10 @@ void (*D_006FD0C0[5])(Enemy *t) = {
     (void (*)(Enemy *t))GiantSpider_Down,
 };
 
+u8 D_006FD148[12] __attribute__((aligned(8))) = {
+    0xD0, 7, 0xE8, 3, 6, 0, 0x30, 0xF8, 0x18, 0xFC, 6, 0,
+};
+
 /* Answers 1 when the character's animation slot suits the single-layer temporary track path, else 0.
    File 1 only. */
 s32 Motion_IsLayoutCompatible(Thing *t, s64 slot) {

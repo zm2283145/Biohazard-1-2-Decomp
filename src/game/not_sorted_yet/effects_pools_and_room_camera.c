@@ -284,6 +284,8 @@ f32 D_006D7AC0[3] = {
 
 f32 D_006D7AD8[3] = { 0.0f, VER(60.0f, 20.0f), VER(-78.0f, -90.0f) };
 
+f32 D_006D7ACC[3] __attribute__((aligned(4))) = { 0.0f, VER(60.0f, 20.0f), VER(-90.0f, -105.0f) };
+
 /* Makes the effects of room 23 (kind 0) or room 20 (kind 1) of scenario 1.
    Both games. */
 void func_005479C0(s32 mode) {

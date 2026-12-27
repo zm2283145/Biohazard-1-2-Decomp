@@ -687,6 +687,18 @@ void (*D_00726530[12])(Enemy *t) = {
 };
 #endif
 
+#ifdef VERSION_F2
+KnockDef D_007267B8[2] __attribute__((aligned(8))) = {
+    { 3000, 1875, 6 },
+    { -4000, -1875, 6 },
+};
+#else
+KnockDef D_006E4C78[2] __attribute__((aligned(8))) = {
+    { 3000, 1875, 6 },
+    { -4000, -1875, 6 },
+};
+#endif
+
 /* Puts pos on point c of the link out of room `to`'s route record for neighbour b (coming from a, or any when a is
    -1), moved up to 70 units in a random direction across the floor. Returns 1 when that is the link's last point,
    0 when not, and -1 when there is no such point.

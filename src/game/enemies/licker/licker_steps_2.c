@@ -136,6 +136,10 @@ Vec3 D_006DBD80 = { 0.0f, 1.0f, 0.0f };
 Vec3 D_006DBD90 = { 0.0f, -1.0f, 0.0f };
 #endif
 
+#ifndef VERSION_F2
+Vec3 D_006DBCD8 __attribute__((aligned(8))) = { 0.0f, 0.0f, -38.0f };
+#endif
+
 /* match: passing the table word through a parameter keeps the compiler's operand order of the bit test.
    File 1 only. */
 static inline s32 BitSet(u32 word, s32 bit) {

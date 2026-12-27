@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01+as210 -O2 -G0
+// cc: ee-gcc2.9-991111-01+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libgraph > gs_resetpath.c */
 /* From SOCOM II's decomp (DabDavis/socom2-decomp, used with the owner's permission): src/lib/sdk/gs_resetpath.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -11,6 +11,12 @@
 #define VIF1_ERR	((volatile u_int *)0x10003C20)
 #define VIF1_FIFO	((volatile u_long128 *)0x10005000)
 #define GIF_CTRL	((volatile u_int *)0x10003000)
+
+/* libgraph reads this as 128-bit words (gs_resetpath.c), so it has to start on 16 bytes. */
+unsigned int D_001EC200[12] __attribute__((aligned(16))) = {
+    0x01000404U, 0x20000000U, 0x00000000U, 0x05000000U, 0x06000000U, 0x03000000U, 0x02000000U, 0x04000000U,
+    0x49497350U, 0x6962696CU, 0x20207570U, 0x30303832U,
+};
 
 // src: SOCOM2 src/lib/sdk/gs_resetpath.c sceGsResetPath
 void sceGsResetPath(void) {

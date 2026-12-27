@@ -58,6 +58,8 @@ typedef struct {
 extern LightPair D_0035FE60[32];
 void select_top_two_eligible_lights(f32 *p, s32 group);
 
+Vec3 D_006EC0D8 __attribute__((aligned(8))) = { 0.0f, 0.0f, -1.0f };
+
 /* Makes light set n the room's (unless it already is).
    Both games. */
 void RoomLight_SetCurrent(u8 n) {

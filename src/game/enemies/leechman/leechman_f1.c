@@ -111,6 +111,11 @@ void (*D_006D6F20[6])(Enemy *t) = {
     (void (*)(Enemy *t))Leechman_Hurt, (void (*)(Enemy *t))Leechman_Down, (void (*)(Enemy *t))Leechman_Hidden,
 };
 
+KnockDef D_006D6FC8[2] __attribute__((aligned(8))) = {
+    { 3000, 1875, 6 },
+    { -4000, -1875, 6 },
+};
+
 /* Action 1, step 3: walks along the room's route points until its wait ends, it finds a target or an item to go
    for, or it runs into what step 13 is for.
    File 1 only. */

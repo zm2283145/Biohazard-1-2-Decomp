@@ -6,6 +6,10 @@
 #include "common.h"
 #include "gamma_hunter_update_f2.h"
 
+u8 D_007184D8[12] __attribute__((aligned(8))) = {
+    0xA0, 0x0F, 0xD0, 7, 6, 0, 0x60, 0xF0, 0x30, 0xF8, 6, 0,
+};
+
 /* Updates a gamma hunter for one frame: its target's distance and angle, hits, the water it is in, the step of its
    action, movement, knockbacks and the message of the frame.
    Runs as entry 18 of the table that Placement_CreateRoomEnemies reads.

@@ -9,6 +9,15 @@ f32 D_006FC1E8[3] = {
 };
 #endif
 
+#ifndef VERSION_F2
+KnockDef D_006FC1D8[2] __attribute__((aligned(8))) = {
+    { 6000, 3750, 6 },
+    { -6000, -3750, 6 },
+};
+
+Vec3 D_006FC1F8 __attribute__((aligned(8))) = { 0.0f, 0.0f, 20.0f };
+#endif
+
 #ifdef VERSION_F1
 /* Runs one frame of the giant bee: updates target tracking, answers pending hits, dispatches the current action,
    clamps wall and ceiling height limits, commits its matrix, and sends any changed action online.

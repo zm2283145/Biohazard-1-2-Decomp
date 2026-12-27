@@ -15,7 +15,6 @@
 extern SglPos D_007EEE40[];             /* text places: the item share, five items, six facts, ... */
 extern SglSprite D_0083ABB8[];
 extern SglSprite D_007EE830[];
-extern SglSprite D_007EEBC8[];
 SglSprite D_007EEC10[44] = {
     { 23, 0, 0, 392, 64, 16, 32 },
     { 24, 0, 0, 560, 64, 16, 32 },
@@ -131,6 +130,16 @@ SglPos D_007EEE40[16] = {
 char gResultsNamePercentFullWidthFmt[] = "%s    %3d\x81\x93";
 
 char gResultsNamePercentFmt[] = "%s    %3d%%";
+
+/* Six horizontal bars on the item list. */
+SglSprite D_007EEBC8[6] __attribute__((aligned(4))) = {
+    { 101, 0, 0, 63, 101, 506, 22 },
+    { 101, 0, 0, 63, 133, 506, 22 },
+    { 101, 0, 0, 63, 165, 506, 22 },
+    { 101, 0, 0, 63, 197, 506, 22 },
+    { 101, 0, 0, 63, 229, 506, 22 },
+    { 101, 0, 0, 63, 309, 506, 71 },
+};
 
 /* Draws the results screen: as File 1's draw_single_item_list_page, with the share's line by language, boxes under the
    facts for chapters 6-11 and the chapter's two captions.

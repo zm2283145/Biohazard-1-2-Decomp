@@ -34,6 +34,11 @@ void Vec3_Sub(f32 *a, f32 *b, f32 *c);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(Thing *t, s32 id);
 
+/* Local offsets for the movement and knockback steps. */
+Vec3 D_006DE6F0 __attribute__((aligned(8))) = { 0.0f, -100.0f, 0.0f };
+
+Vec3 D_006DE700 __attribute__((aligned(8))) = { 0.0f, 86.5f, -7.3f };
+
 #ifdef VERSION_F1
 /* Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (0 to 11),
    and neither its 0xBA3 nor its 0xCCB is set, less than 500 away. Keeps the way there, the turn and whether it is

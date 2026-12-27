@@ -42,6 +42,11 @@ typedef struct {
 f32 Enemy_MeasureTargetDistance(Thing *t, ObjHead *target);
 s16 Thing_GetTargetAngle(Thing *t, ObjHead *target);
 
+KnockDef D_006D62D8[2] __attribute__((aligned(8))) = {
+    { 4000, 2000, 6 },
+    { -4000, -2000, 6 },
+};
+
 /* Runs a gamma hunter (type 23) for one frame: refreshes target distance and angle, reacts to hits, steps its action,
    applies root movement, queues it for drawing and syncs action changes online.
    File 1 only. */
