@@ -1,5 +1,5 @@
 {
-  "inputs": "1cc814e1acb532958036d7b73d7eb1934e96928513aa4da814c3b98bb765c630",
+  "inputs": "dc55a72f6e4400ab2fb2a5ff68af907f8f4c45bc690193dea2b2c69be2e6a984",
   "tools": {
     "us_gameplay.py": "adfff9bc28fd49117e585a0621921c3e12b1afb653963d2fba582dc64917d850",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -11,9 +11,9 @@
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
     "audit": "3c0b67527aac007dfa89a6dd77934593002a47b53aafe034ecb8ede1ac8802fc",
-    "objects": "d8895d7f0cfc2dcf65265a6b40d34d2b73c5703abebeaf11f5a9488531a5c527",
+    "objects": "1fd02f8b150237fa946a96ed5992e0519bb78ae76eaff66ddb0e9f65e3340995",
     "functions": "bb9795a3c58bc61a54d9172697d43d982934b03227d43f7e189f708b5baa2f3c",
-    "report": "d6e19390e7b5da093122c561033bc477c5cacc4bc3019aca4c0ff982f3571830",
+    "report": "3b429a1063affabac4fd714df936dbd5adb35548e0d4dd54a8e315b9813546c3",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -922,9 +922,9 @@
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
     "audit": "8f94a8cd719fe637a5c070a8f7c1af7593d320d1f08dc442d68c8e7f3df12fb0",
-    "objects": "ef273613bbe2eb72b2df7925d7df42f1f69d8045ed0920988a98c145e0377449",
+    "objects": "05c174963630dbdb2c14c80b25156e9cf1f10fdcc4e64584a13df43182a49c97",
     "functions": "48945d4987c275da9fe7e5223ebb2291f6c5b547812cea8fd9788865b44748a1",
-    "report": "2740f1f46eaf392a65a185c6e960dacf9a6ffe3ee7153458da86608bbe52248f",
+    "report": "e275ec2de88a16b12b985c0f32f2f00ebe92a0635b06cd47a4b8faa7eb682141",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1828,9 +1828,9 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "f661a9919305fe311ed85cdfea4dcb9493979868956dad169fbc5c8b333112b8",
-    "objects": "1d9662075b0bb397b7333122104557cac6bbab9197774c67ef01f447a182dcf0",
+    "objects": "6c6f19eccdab8dbe1a80ed33d863df326e3afc2ad2a899dce645fd84e19496f9",
     "functions": "91925d0c6951df94a96ef60826b58752dfb34dff9035033010fdbb73d5ccda8f",
-    "report": "e6c207b5ae6ec0b99d962f338590ee99aa63be7f914d4c30d1cf0ab5d68f66fb",
+    "report": "7209dd26b1a30c145b48aecdc82e01c4512d6986c4437fab0f01cac9653c5e89",
     "tables": [
       {
         "name": "Actor_PlaceAtSwitch",

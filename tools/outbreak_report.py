@@ -176,21 +176,17 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
     remaining = text_size
     for row in rows:
         remaining -= row["size"]
+        if row["status"] in ("handwritten", "padding"):
+            continue
         source = row["source"]
         kind, subsystem = classify(module, source, row["name"])
         key = source or "unresolved/" + (subsystem or kind)
-        if row["status"] == "handwritten":
-            if source.endswith(".c"):
-                partial.add(source)
-            key = "assembly/" + (source or "startup")
-        elif row["status"] == "padding":                   # its bytes are code, but it is no function
-            key = "padding"
         groups[key].append(row)
     if remaining < 0:
         raise ValueError(f"{module}: function bytes exceed text")
     for data_src in linked:
         groups.setdefault(data_src, [])
-    if remaining:
+    if not rows and module not in ("netdnas", "insdnas") and remaining:
         groups["unassigned/text"] = []
     unassigned = data_size - sum(sum(sec.values()) for sec in linked.values())
     if unassigned < 0:

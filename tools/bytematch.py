@@ -205,10 +205,10 @@ def write_reports(results):
 def validate(doc, *, incomplete=()):
     if doc["version"] != 2 or report(doc["units"]) != doc:
         raise ValueError("invalid version, totals or categories")
-    assembly = {(u["metadata"]["module_name"], u["metadata"].get("source_path")) for u in doc["units"]
-                if "hand" in u["metadata"]["progress_categories"]}
     for unit in doc["units"]:
         meta, m = unit["metadata"], unit["measures"]
+        if "hand" in meta["progress_categories"] or unit["name"].endswith("/padding"):
+            raise ValueError("excluded non-C unit in report: " + unit["name"])
         path = meta.get("source_path")
         if path and (not path.startswith(("src/", "libraries/")) or ".." in path or not (ROOT / path).is_file()):
             raise ValueError(f"invalid source: {path}")
@@ -225,7 +225,6 @@ def validate(doc, *, incomplete=()):
                 or sum(int(s["size"]) for s in unit["sections"]) != code + data
                 or meta["complete"] != bool(path and path not in incomplete
                                              and (meta["module_name"], path) not in incomplete
-                                             and (meta["module_name"], path) not in assembly
                                              and functions and len(matches) == len(functions))
                 or int(m["complete_code"]) != (code if meta["complete"] else 0)
                 or int(m["complete_data"]) != (linked_data if meta["complete"] else 0)

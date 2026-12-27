@@ -41,13 +41,19 @@ credit and their source files remain incomplete.
 
 ## Reading the bars
 
-* **Code** covers every byte of the configured text ranges. Linked C earns its actual section
-  size. Handwritten assembly, drafts, skipped shared definitions, original assembly and gaps
-  earn no C bytes. A version-specific C replacement can still match when the shared copy is skipped.
-* **Fully linked code** is the subset from source files whose known functions in that target all
-  come from matching C. A file with a draft, assembly function or other known fallback gets
-  credit for its matching functions but no fully linked bytes. Source files approximate the
-  original compilation units. Unknown functions without a source stay in separate units.
+* **Code** covers the byte sizes of all C functions in each target, matching the scope of
+  [PROGRESS.md](../PROGRESS.md) plus verified library copies reused in overlays such as DNAS.
+  Linked C earns its actual section size. Drafts, skipped shared definitions and unmatched
+  original functions keep their full size in the denominator and earn zero C bytes. Handwritten
+  assembly, `nop` padding, alignment gaps between functions and scrambled non-C DNAS payload are
+  left out of the denominator. A version-specific C replacement can still match when the shared
+  copy is skipped. Modules without a function list keep their measured text size and zero credit.
+* **Fully linked code** is the subset from source files whose known C functions in that target all
+  come from matching C. A file with a draft, skipped C function or unlinked switch fallback gets
+  credit for its matching functions but no fully linked bytes; handwritten assembly routines in the
+  same file are counted apart and do not block its C functions from counting as complete. Source
+  files approximate the original compilation units. Unknown functions without a source stay in
+  separate units.
 * **Data** covers initialized, file-backed data ranges in the split configurations. These include
   some unsplit VU microcode. Each executable and overlay earns credit for live C `.rodata`,
   `.data` and `.sdata` sections (switch tables, lookup tables, string literals and initialized
@@ -56,10 +62,10 @@ credit and their source files remain incomplete.
   known functions match; standalone data-only units earn matched data without counting as complete units.
   Alignment gaps, original assembly and constants checked in NOLOAD sections earn no data credit.
   Headers, ELF tails and BSS are outside both bars.
-* **Functions** includes sized retail labels and additional functions with a verified linked
-  section, especially reused HTTPS code in DNAS. The [upstream tables](../PROGRESS.md) count
-  sized labels only, exclude the original handwritten routines and treat 37 assembly routines
-  in C files in each main executable as C. ByteMatch leaves those routines out of the C numerator.
+* **Functions** counts every C function in the target, plus verified library functions reused in
+  overlays such as DNAS. Handwritten assembly routines (including inline assembly functions in C
+  files) and `nop` padding are excluded from both numerator and denominator, matching
+  [PROGRESS.md](../PROGRESS.md).
 
 The US and PAL function totals are estimates. `tools/region_functions.py` follows each
 function to the last return that no branch or switch passes, and verified links override what

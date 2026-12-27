@@ -139,7 +139,7 @@ class ReportTests(unittest.TestCase):
         bytematch.validate(doc)
         m = doc["measures"]
         self.assertEqual((m["matched_functions"], m["total_functions"]), (1, 3))
-        self.assertEqual((m["matched_code"], m["total_code"]), ("16", "64"))
+        self.assertEqual((m["matched_code"], m["total_code"]), ("16", "48"))
         self.assertEqual((m["matched_data"], m["total_data"]), ("0", "32"))
         self.assertEqual((m["complete_code"], m["complete_units"]), ("0", 0))
 
@@ -154,9 +154,18 @@ class ReportTests(unittest.TestCase):
         rows = [function("one", "shared"), function("two", "handwritten")]
         doc = report(units_for("main", rows, 48, 4))
         bytematch.validate(doc)
-        self.assertEqual(doc["measures"]["matched_code"], "16")
-        self.assertEqual(doc["measures"]["complete_code"], "0")
-        self.assertEqual(doc["measures"]["complete_data"], "0")
+        m = doc["measures"]
+        self.assertEqual((m["matched_functions"], m["total_functions"]), (1, 1))
+        self.assertEqual((m["matched_code"], m["total_code"], m["complete_code"]), ("16", "16", "16"))
+        self.assertEqual((m["matched_data"], m["total_data"], m["complete_data"]), ("0", "4", "0"))
+        # Scrambled DNAS modules without enumerated functions exclude non-C text while keeping raw data.
+        dnas_doc = report(units_for("insdnas", [], 64, 16))
+        bytematch.validate(dnas_doc)
+        self.assertEqual((dnas_doc["measures"]["total_code"], dnas_doc["measures"]["total_data"]), ("0", "16"))
+        # Tampered handwritten or padding units are rejected by validate().
+        tampered = dict(doc["units"][0], name="main/padding")
+        with self.assertRaises(ValueError):
+            bytematch.validate(report([tampered]))
 
     def test_report_tampering(self):
         doc = report(units_for("main", [function("test", "original")], 16, 0))
@@ -349,7 +358,7 @@ class ReportTests(unittest.TestCase):
         doc = report(units)
         bytematch.validate(doc)
         self.assertEqual(doc["measures"]["total_functions"], 1)
-        self.assertEqual(doc["measures"]["total_code"], "16")
+        self.assertEqual(doc["measures"]["total_code"], "8")
         self.assertNotIn("func_00100000", [f["name"] for u in doc["units"] for f in u["functions"]])
 
     def test_file1_pal_keeps_a_single_layout_per_source(self):
@@ -497,12 +506,12 @@ class ReportTests(unittest.TestCase):
                      size=8, status="shared")
         second = dict(first, name="two", address=0x1010)
         spec = dict(files={"elf": "", "overlay": ""}, sizes={"main": [64, 16], "game": [32, 16]})
-        for matches, expected in [([first], ("8", "0")), ([first, second], ("16", "16"))]:
+        for matches, expected, tot_code in [([first], ("8", "0"), "88"), ([first, second], ("16", "16"), "80")]:
             payload = inventory(0x1000, text, matches)
             rows, partial = game_rows(payload, 0x1000, len(text), [first, second])
             m = baseline(spec, rows, partial)["measures"]
             self.assertEqual((m["matched_code"], m["complete_code"]), expected)
-            self.assertEqual((m["total_code"], m["matched_data"], m["total_functions"]), ("96", "0", 2))
+            self.assertEqual((m["total_code"], m["matched_data"], m["total_functions"]), (tot_code, "0", 2))
 
     def test_reject_cross_revision_credit(self):
         text = bytes(32)
