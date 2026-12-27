@@ -3,6 +3,14 @@
 /* DEMO.BIN, File 2 only: helpers of its list screens (from 0x551FC0 on): picked lists, unlock files, saved
    options and music. */
 #include "common.h"
+#include "menu_ver.h"
+
+/* The records list's button for the next page: the US and PAL builds use the confirm button. */
+#if defined(MENU_BUTTONS_WEST)
+#define RECORDS_NEXT PAD_OK
+#else
+#define RECORDS_NEXT PAD_THIRD
+#endif
 #include "collection.h"
 #include "demopages.h"
 #include "demoui.h"
@@ -757,12 +765,16 @@ void func_00553420(void) {
             set_active_font_packed_rgba(0x80806080);
             set_font_square_size(0x20);
             set_active_font_cursor_xy(0x38, 0x48);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)   /* the English names have no reading beside them */
+            draw_text_at_cursor(func_1C1EC0(s->file[s->cur]));
+#else
             file = s->file[s->cur];
             draw_text_at_cursor(func_1C1EC0(file));
             draw_text_at_cursor(D_0056C360);
             set_font_square_size(0x14);
             set_active_font_cursor_xy(measure_text_width(func_1C1EC0(file)) * 16 + 0x42, 0x50);
             draw_text_at_cursor(func_1C1EF0(file));
+#endif
             set_font_square_size(0x14);
             set_active_font_packed_rgba(0x80808080);
             if (s->sel == 3) {
@@ -772,13 +784,20 @@ void func_00553420(void) {
                     draw_text_at_cursor(get_achievement_list_text()[0]);
                 } else {
                     set_font_square_size(0x14);
-                    for (i = s->scroll, y = 0x90; i < s->itemCount[s->file[s->cur]]; y += 0x14, i++) {
+                    for (i = s->scroll, y = 0x90; i < s->itemCount[s->file[s->cur]]; i++) {
                         if (i - s->scroll > 11) {
                             break;
                         }
-                        set_active_font_cursor_xy(0x90, y);
+                        set_active_font_cursor_xy(JP_WEST_F2(0x90, 0x38), y);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+                        set_text_no_shadow(1);
+#endif
                         file = s->file[s->cur];
                         draw_text_at_cursor(decode_event_list_text(file, (u8)s->items[file][i]));
+                        y += 0x14;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+                        set_text_no_shadow(0);
+#endif
                     }
                     set_active_font_cursor_xy(0x1F4, 0x6E);
                     sprintf(buf, D_0056C368, s->unk83AC[s->file[s->cur]]);
@@ -813,6 +832,12 @@ void func_00553420(void) {
         set_active_font_cursor_xy(0x54, 0x12A);
         lines = func_1C1A40(s->file[s->cur]);
         if (lines != NULL) {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+            set_active_font_packed_rgba(D_00569FC8[0]);
+            while (*lines != NULL) {
+                draw_text_at_cursor(*lines++);
+            }
+#else
             file = s->file[s->cur];
             if (file > 0 && file < 6) {
                 c = 0;
@@ -826,6 +851,7 @@ void func_00553420(void) {
                     set_active_font_packed_rgba(D_00569FC8[0]);
                 }
             }
+#endif
             set_active_font_packed_rgba(0x80808080);
         }
         if (disabled_feature_query_zero(0) != 0) {
@@ -922,7 +948,7 @@ void func_00553C30(TitleWork *w, SelectWork *s) {
             return;
         }
         s->f2_unkACF8 = 0;
-        if ((s->pressed & 0x200) && s->cur != 0) {
+        if ((s->pressed & PAD_THIRD) && s->cur != 0) {
             s->sel = 6;
             setup_choice_rank_elements((RankWork *)s);
             request_bank_twelve_sound_by_event(2);
@@ -974,7 +1000,7 @@ void func_00553C30(TitleWork *w, SelectWork *s) {
                 }
             }
         }
-        if (s->pressed & 0x10) {
+        if (s->pressed & PAD_BACK) {
             func_00545A70((WheelListWork *)s);
             request_bank_twelve_sound_by_event(1);
             s->unk24 = 1;
@@ -983,7 +1009,7 @@ void func_00553C30(TitleWork *w, SelectWork *s) {
             AreaFade_Start(7);
             return;
         }
-        if (s->pressed & 0x20) {
+        if (s->pressed & PAD_OK) {
             func_00545A70((WheelListWork *)s);
             if (s->extraEntry != -1 && w->cursor == s->extraEntry) {
                 request_bank_twelve_sound_by_event(7);
@@ -1139,14 +1165,14 @@ void func_00553C30(TitleWork *w, SelectWork *s) {
         return;
     case 6:
         v = func_34E4F0(s->file[s->cur]);
-        if ((s->pressed & 0x200) && s->cur != 0 && func_34E530(v) == 0) {
+        if ((s->pressed & PAD_THIRD) && s->cur != 0 && func_34E530(v) == 0) {
             s->sel = 7;
             s->extraScroll = 0;
             func_0055AF40(s);
             request_bank_twelve_sound_by_event(2);
             return;
         }
-        if (s->pressed & 0x10) {
+        if (s->pressed & PAD_BACK) {
             s->sel = 1;
             func_0055ADC0(s);
             request_bank_twelve_sound_by_event(1);
@@ -1167,13 +1193,13 @@ void func_00553C30(TitleWork *w, SelectWork *s) {
         }
         break;
     case 7:
-        if ((s->pressed & 0x200) && s->cur != 0) {
+        if ((s->pressed & PAD_THIRD) && s->cur != 0) {
             s->sel = 6;
             func_0055AF50(s);
             request_bank_twelve_sound_by_event(2);
             return;
         }
-        if (s->pressed & 0x10) {
+        if (s->pressed & PAD_BACK) {
             s->sel = 1;
             func_0055ADC0(s);
             request_bank_twelve_sound_by_event(1);
@@ -1291,12 +1317,16 @@ void func_005548E0(TitleWork *w, SelectWork *s) {
         set_active_font_packed_rgba(0x80806080);
         set_font_square_size(0x20);
         set_active_font_cursor_xy(0x38, 0x48);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)   /* the English names have no reading beside them */
+        draw_text_at_cursor(func_1C1EC0(s->file[s->cur]));
+#else
         file = s->file[s->cur];
         draw_text_at_cursor(func_1C1EC0(file));
         draw_text_at_cursor(D_0056C360);
         set_font_square_size(0x14);
         set_active_font_cursor_xy(measure_text_width(func_1C1EC0(file)) * 16 + 0x42, 0x50);
         draw_text_at_cursor(func_1C1EF0(file));
+#endif
         set_font_square_size(0x14);
         set_active_font_packed_rgba(0x80808080);
         if (s->sel == 6) {
@@ -1306,13 +1336,20 @@ void func_005548E0(TitleWork *w, SelectWork *s) {
                 draw_text_at_cursor(get_achievement_list_text()[0]);
             } else {
                 set_font_square_size(0x14);
-                for (i = s->scroll, y = 0x90; i < s->itemCount[s->file[s->cur]]; y += 0x14, i++) {
+                for (i = s->scroll, y = 0x90; i < s->itemCount[s->file[s->cur]]; i++) {
                     if (i - s->scroll > 11) {
                         break;
                     }
-                    set_active_font_cursor_xy(0x90, y);
+                    set_active_font_cursor_xy(JP_WEST_F2(0x90, 0x38), y);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+                    set_text_no_shadow(1);
+#endif
                     file = s->file[s->cur];
                     draw_text_at_cursor(decode_event_list_text(file, (u8)s->items[file][i]));
+                    y += 0x14;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+                    set_text_no_shadow(0);
+#endif
                 }
                 set_active_font_cursor_xy(0x1F4, 0x6E);
                 sprintf(buf, D_0056C368, s->unk83AC[s->file[s->cur]]);
@@ -1586,12 +1623,16 @@ void func_00555450(TitleWork *w, SelectWork *s) {
         set_active_font_packed_rgba(0x80806080);
         set_font_square_size(0x20);
         set_active_font_cursor_xy(0x38, 0x48);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)   /* the English names have no reading beside them */
+        draw_text_at_cursor(func_1C1EC0(s->file[s->cur]));
+#else
         file = s->file[s->cur];
         draw_text_at_cursor(func_1C1EC0(file));
         draw_text_at_cursor(D_0056C360);
         set_font_square_size(0x14);
         set_active_font_cursor_xy(measure_text_width(func_1C1EC0(file)) * 16 + 0x42, 0x50);
         draw_text_at_cursor(func_1C1EF0(file));
+#endif
         set_font_square_size(0x14);
         set_active_font_packed_rgba(0x80808080);
         if (s->sel == 6) {
@@ -1601,13 +1642,20 @@ void func_00555450(TitleWork *w, SelectWork *s) {
                 draw_text_at_cursor(get_achievement_list_text()[0]);
             } else {
                 set_font_square_size(0x14);
-                for (i = s->scroll, y = 0x90; i < s->itemCount[s->file[s->cur]]; y += 0x14, i++) {
+                for (i = s->scroll, y = 0x90; i < s->itemCount[s->file[s->cur]]; i++) {
                     if (i - s->scroll > 11) {
                         break;
                     }
-                    set_active_font_cursor_xy(0x90, y);
+                    set_active_font_cursor_xy(JP_WEST_F2(0x90, 0x38), y);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+                    set_text_no_shadow(1);
+#endif
                     file = s->file[s->cur];
                     draw_text_at_cursor(decode_event_list_text(file, (u8)s->items[file][i]));
+                    y += 0x14;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+                    set_text_no_shadow(0);
+#endif
                 }
                 set_active_font_cursor_xy(0x1F4, 0x6E);
                 sprintf(buf, D_0056C368, s->unk83AC[s->file[s->cur]]);
@@ -1895,7 +1943,7 @@ void func_005562C0(TitleWork *w, SelectWork *s) {
             return;
         }
         s->f2_unkACF8 = 0;
-        if ((s->pressed & 0x200) && s->cur != 0) {
+        if ((s->pressed & PAD_THIRD) && s->cur != 0) {
             s->sel = 6;
             setup_choice_rank_elements((RankWork *)s);
             request_bank_twelve_sound_by_event(2);
@@ -1949,7 +1997,7 @@ void func_005562C0(TitleWork *w, SelectWork *s) {
                 }
             }
         }
-        if (s->pressed & 0x10) {
+        if (s->pressed & PAD_BACK) {
             func_00545A70((WheelListWork *)s);
             request_bank_twelve_sound_by_event(1);
             s->unk24 = 1;
@@ -1957,7 +2005,7 @@ void func_005562C0(TitleWork *w, SelectWork *s) {
             s->timer2 = 8;
             return;
         }
-        if (s->pressed & 0x20) {
+        if (s->pressed & PAD_OK) {
             func_00545A70((WheelListWork *)s);
             if (w->cursor == 9 || (w->cursor == 8 && s->extraEntry == -1)) {
                 request_bank_twelve_sound_by_event(0x18);
@@ -2127,14 +2175,14 @@ void func_005562C0(TitleWork *w, SelectWork *s) {
         return;
     case 6:
         v = func_34E4F0(s->file[s->cur]);
-        if ((s->pressed & 0x200) && s->cur != 0 && func_34E530(v) == 0) {
+        if ((s->pressed & PAD_THIRD) && s->cur != 0 && func_34E530(v) == 0) {
             s->sel = 7;
             s->extraScroll = 0;
             func_0055AF40(s);
             request_bank_twelve_sound_by_event(2);
             return;
         }
-        if (s->pressed & 0x10) {
+        if (s->pressed & PAD_BACK) {
             s->sel = 1;
             func_0055ADC0(s);
             request_bank_twelve_sound_by_event(1);
@@ -2155,13 +2203,13 @@ void func_005562C0(TitleWork *w, SelectWork *s) {
         }
         break;
     case 7:
-        if ((s->pressed & 0x200) && s->cur != 0) {
+        if ((s->pressed & PAD_THIRD) && s->cur != 0) {
             s->sel = 6;
             func_0055AF50(s);
             request_bank_twelve_sound_by_event(2);
             return;
         }
-        if (s->pressed & 0x10) {
+        if (s->pressed & PAD_BACK) {
             s->sel = 1;
             func_0055ADC0(s);
             request_bank_twelve_sound_by_event(1);
@@ -2247,6 +2295,9 @@ void func_0055C590(void) {
     D_0023BE40->saved.adjustX = gOptions.adjustX;
     D_0023BE40->saved.adjustY = gOptions.adjustY;
     D_0023BE40->saved.brightness = gOptions.brightness;
+#ifdef F2_WEST_SCREEN
+    D_0023BE40->saved.unkEC = gOptions.unkEC;
+#endif
     D_0023BE40->saved.unk3D = gOptions.unk3D;
     if (D_0023BE40->saved.unk2C > 5) {
         D_0023BE40->saved.unk2C = 0;
@@ -2259,15 +2310,22 @@ void func_0055C590(void) {
     if (D_0023BE40->saved.seVol > 7) {
         D_0023BE40->saved.seVol = 7;
     }
-    if (D_0023BE40->saved.adjustX < -10 || D_0023BE40->saved.adjustX > 10) {
+    if (D_0023BE40->saved.adjustX < -JP_PAL_F2(10, 16) || D_0023BE40->saved.adjustX > JP_PAL_F2(10, 16)) {
         D_0023BE40->saved.adjustX = 0;
     }
-    if (D_0023BE40->saved.adjustY < -10 || D_0023BE40->saved.adjustY > 10) {
+    if (D_0023BE40->saved.adjustY < -JP_PAL_F2(10, 16) || D_0023BE40->saved.adjustY > JP_PAL_F2(10, 16)) {
         D_0023BE40->saved.adjustY = 0;
     }
     if (D_0023BE40->saved.brightness < 0x38 || D_0023BE40->saved.brightness > 0xA4) {
         D_0023BE40->saved.brightness = 0x80;
     }
+#ifdef VERSION_F2_PAL
+    {
+        Options *o = &gOptions;
+
+        D_0023BE40->data.unk190 = o->unk3D;
+    }
+#endif
     copy_options_from_screen();
 }
 
@@ -2312,7 +2370,7 @@ typedef struct {
     u8 unk34[0x58 - 0x34];
     u16 pressed;        /* 0x58: buttons pressed */
     u8 unk5A[0x228 - 0x5A];
-    u8 menu[0x624];     /* 0x228: D_0023BE40 */
+    u8 menu[0x624 + SCREEN_MORE * 3];   /* 0x228: D_0023BE40 */
 } PageTask;
 
 extern f32 D_002491EC;
@@ -2334,7 +2392,7 @@ typedef struct {
     u16 pressed;        /* 0x58: buttons pressed */
     u16 held;           /* 0x5A */
     u8 unk5C[0x228 - 0x5C];
-    u8 menu[0x624];     /* 0x228 */
+    u8 menu[0x624 + SCREEN_MORE * 3];   /* 0x228 */
 } OptionTask;
 
 
@@ -2377,17 +2435,26 @@ void func_00549690(OptionTask *w) {
         OPT->unk30 = w->unk2C;
         OPT->unk34 = w->unk30;
         OPT->unk194 = gOptions.unk3D;
+#ifndef VERSION_F2_PAL
         OPT->unk190 = gOptions.unk3D;
         load_font_and_start_text_list(7);
+#endif
         if (disabled_feature_query_zero(0x52) != 0) {
             OPT->itemCount = 6;
-        } else if (D_003137B1[0] >= 2) {
+        } else
+#ifndef VERSION_F2_PAL
+            if (D_003137B1[0] >= 2)
+#endif
+        {
             OPT->itemCount = 8;
             OPT->extended = 1;
-        } else {
+        }
+#ifndef VERSION_F2_PAL
+        else {
             OPT->itemCount = 7;
             OPT->extended = 0;
         }
+#endif
         w->sub++;
         break;
     case 1:
@@ -2402,16 +2469,39 @@ void func_00549690(OptionTask *w) {
             w->sub++;
             func_001C2A50(1, 1);
         } else {
+#ifdef VERSION_F2_PAL
+            release_assets_by_key_range(0, 10);
+            flCompact();
+            w->sub = 4;
+#else
             func_0055F720();
             return_to_main_menu(w);
+#endif
         }
         break;
     case 3:
         if (func_001C2E20() == 0) {
+#ifdef VERSION_F2_PAL
+            release_assets_by_key_range(0, 10);
+            flCompact();
+            w->sub++;
+#else
             func_0055F720();
             return_to_main_menu(w);
+#endif
         }
         break;
+#ifdef VERSION_F2_PAL
+    case 4:         /* the pictures again, in the language picked */
+        rescache2_release_by_handle(rescache_lookup_current(0));
+        release_common_ui_keys_1_to_6();
+        flCompact();
+        load_demo_common_texture();
+        load_demo_common_pictures((s32 *)&w->tex);
+        func_0055F720();
+        return_to_main_menu(w);
+        break;
+#endif
     }
 }
 
@@ -2432,6 +2522,9 @@ void func_0054CBB0(PageTask *w) {
     switch (w->sub) {
     case 0:
         load_font_and_start_text_list(7);
+#ifdef VERSION_F2_US
+        set_text_no_shadow(1);
+#endif
         D_0023BE40 = (DemoScreenWork *)w->menu;
         memset(D_0023BE40, 0, sizeof(PageMenu));
         D_0023BE40->page.unk20 = w->tex;
@@ -2473,6 +2566,9 @@ void func_0054CBB0(PageTask *w) {
             unregister_render_callback(draw_scrolling_menu_background);
             unregister_render_callback(draw_install_overlay);
             load_font_and_start_text_list(6);
+#ifdef VERSION_F2_US
+            set_text_no_shadow(0);
+#endif
             flSndAllStop();
             AreaFade_ResetAndClearPause();
             func_001DAC60();
@@ -2530,7 +2626,7 @@ void step_options_menu(OptionTask *w, u16 pressed, u16 held) {
         }
         break;
     case 3:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             if (OPT->cursor != OPT->itemCount - 1) {
                 OPT->cursor = OPT->itemCount - 1;
@@ -2542,7 +2638,7 @@ void step_options_menu(OptionTask *w, u16 pressed, u16 held) {
                 return;
             }
         }
-        if (pressed & 0x20) {
+        if (pressed & PAD_OK) {
             request_bank_twelve_sound_by_event(4);
             OPT->timer = 10;
             AreaFade_Start(9);
@@ -2577,6 +2673,7 @@ void step_options_menu(OptionTask *w, u16 pressed, u16 held) {
         }
         break;
     case 5:
+#ifndef VERSION_F2_PAL
         if (OPT->extended == 0) {
             switch (OPT->cursor) {
             case 0:
@@ -2600,7 +2697,9 @@ void step_options_menu(OptionTask *w, u16 pressed, u16 held) {
             case 6:
                 break;
             }
-        } else {
+        } else
+#endif
+        {
             switch (OPT->cursor) {
             case 0:
                 step_pad_settings_screen(w, pressed, held);
@@ -2721,7 +2820,7 @@ char **get_options_menu_text(void);
    File 2 only. */
 /* match: level 4 for the loop bound's register order */
 void draw_options_menu(void) {
-    ChoicePos *pos;
+    s16 *at;
     ChoiceBox box;
     s32 i;
     char **msg;
@@ -2732,9 +2831,9 @@ void draw_options_menu(void) {
     func_0054BFF0((Item12 *)D_0056A4C0, 6, -1);
     box = *(ChoiceBox *)D_0056A508;
     if (CHW->other == 0) {
-        pos = D_0056A520;
+        at = (s16 *)D_0056A520;
     } else {
-        pos = D_0056A570;
+        at = (s16 *)D_0056A570;
     }
     set_active_font_draw_order(-2);
     set_active_font_palette_index(0);
@@ -2754,9 +2853,10 @@ void draw_options_menu(void) {
             w = chars * (size / 2);
         }
         if (i != 0) {
-            box.p[1].b = pos->y;
-            box.p[2].b = pos->h;
-            pos++;
+            at++;
+            box.p[1].b = *at++;
+            at++;
+            box.p[2].b = *at++;
             box.p[1].a = (0x280 - (w + 0x28)) / 2;
             box.p[2].a = w + 0x28;
             if (i - 1 == CHW->sel && CHW->chosen != 0) {
@@ -2782,6 +2882,15 @@ void draw_options_menu(void) {
 void set_screen_adjust(s32 x, s32 y);
 void draw_screen_position_screen(void);
 
+/* How far the picture moves, and in what steps across. */
+#ifdef VERSION_F2_PAL
+#define ADJUST_MAX 16
+#define ADJUST_X_STEP 2
+#else
+#define ADJUST_MAX 10
+#define ADJUST_X_STEP 1
+#endif
+
 /* The screen position screen: Circle (0x10) accepts, 0x4000 centres; held left and right (4, 8) move it across,
    up and down (1, 2) down in twos; on leaving, a changed position is kept and applied.
    File 2 only. */
@@ -2802,7 +2911,7 @@ void step_screen_position_screen(void *unused, u16 pressed, u16 held) {
         }
         break;
     case 2:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             AW->step++;
         } else {
@@ -2812,25 +2921,25 @@ void step_screen_position_screen(void *unused, u16 pressed, u16 held) {
                 AW->adjustY = 0;
             }
             if (held & 8) {
-                if (AW->adjustX < 10) {
-                    AW->adjustX++;
+                if (AW->adjustX < ADJUST_MAX) {
+                    AW->adjustX += ADJUST_X_STEP;
                     request_bank_twelve_sound_by_event(2);
                 }
             }
             if (held & 4) {
-                if (AW->adjustX > -10) {
-                    AW->adjustX--;
+                if (AW->adjustX > -ADJUST_MAX) {
+                    AW->adjustX -= ADJUST_X_STEP;
                     request_bank_twelve_sound_by_event(2);
                 }
             }
             if (held & 2) {
-                if (AW->adjustY < 10) {
+                if (AW->adjustY < ADJUST_MAX) {
                     AW->adjustY += 2;
                     request_bank_twelve_sound_by_event(2);
                 }
             }
             if (held & 1) {
-                if (AW->adjustY > -10) {
+                if (AW->adjustY > -ADJUST_MAX) {
                     AW->adjustY -= 2;
                     request_bank_twelve_sound_by_event(2);
                 }
@@ -2895,7 +3004,7 @@ void step_sound_screen(void *unused, u16 pressed, u16 held) {
         request_stream_or_prior_transition(0, 1, 0);
         SND->step++;
     case 3:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             stop_three_stream_channels();
             SND->step++;
@@ -2994,7 +3103,7 @@ void step_pad_settings_screen(void *unused, u16 pressed, u16 held) {
         }
         break;
     case 2:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             SW_->step++;
         } else if (pressed & 0x4000) {
@@ -3098,20 +3207,20 @@ char **get_screen_adjust_text(void);
    File 2 only. */
 /* match: the declaration order and the width temporary in the last loop give the original registers. */
 void func_0055D7A0(void) {
+    s32 k;
     s32 x;
     s32 y;
+    s32 width;
     char **names;
+    MenuText *t;
     char *s;
     s32 i;
-    s32 width;
     char **buttons;
     char **line;
     s32 off;
-    s32 k;
-    MenuText *t;
+    s32 size;
     char ***layouts;
     char letter[8];
-    s32 size;
 
     for (k = 0, t = D_0056A650; k < 52; k++, t++) {
         if (k == 0x2C || k == 0x2E || (k == 0xD && SW_->vibration == 0) || (k == 0xE && SW_->vibration == 1)) {
@@ -3194,18 +3303,27 @@ void func_0055D7A0(void) {
     }
 }
 
+/* The numbers shown for the two directions. */
+#ifdef VERSION_F2_PAL
+#define SHOWN_X(v) (-((v) / 2))
+#define SHOWN_Y(v) (-((v) / 2))
+#else
+#define SHOWN_X(v) (v)
+#define SHOWN_Y(v) ((v) / 2)
+#endif
+
 /* The screen position screen: its boxes, a centred title and two lines, then the position across and down (down
    shown halved).
    File 2 only. */
 void draw_screen_position_screen(void) {
-    s32 y;
     char buf[16];
     s32 i;
-    char **msg;
     LitBox *b;
     s32 size;
-    s32 v;
+    char **msg;
     s32 x;
+    s32 y;
+    s32 v;
 
     msg = get_screen_adjust_text();
     for (b = D_0056A9F0, i = 0; i < 22; i++, b++) {
@@ -3237,9 +3355,9 @@ void draw_screen_position_screen(void) {
     if (v == 0) {
         strcpy(buf, D_0056C608);
     } else if (v > 0) {
-        sprintf(buf, D_0056C610, v);
+        sprintf(buf, D_0056C610, SHOWN_X(v));
     } else {
-        sprintf(buf, D_0056C618, v);
+        sprintf(buf, D_0056C618, SHOWN_X(v));
     }
     draw_text_at_cursor(buf);
     set_active_font_cursor_xy(0x120, 0x108);
@@ -3247,9 +3365,9 @@ void draw_screen_position_screen(void) {
     if (v == 0) {
         strcpy(buf, D_0056C620);
     } else if (v > 0) {
-        sprintf(buf, D_0056C628, v / 2);
+        sprintf(buf, D_0056C628, SHOWN_Y(v));
     } else {
-        sprintf(buf, D_0056C630, v / 2);
+        sprintf(buf, D_0056C630, SHOWN_Y(v));
     }
     draw_text_at_cursor(buf);
 }
@@ -3313,7 +3431,7 @@ void step_brightness_screen(void *unused, u16 pressed, u16 held) {
         BW->step++;
         break;
     case 3:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             BW->step++;
         } else if (pressed & 0x4000) {
@@ -3420,6 +3538,9 @@ void func_0055D0C0(void) {
 
     msg = get_brightness_screen_text();
     gOptions.brightness = BRIGHT->brightness;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    func_0054C240();
+#endif
     for (b = D_0056A8E0, i = 0; i < 17; i++, b++) {
         if (b->lit == 0) {
             func_0054BFF0((Item12 *)b, 1, -1);
@@ -3447,7 +3568,9 @@ void func_0055D0C0(void) {
     for (i = 0; i < 2; i++, b++) {
         func_0054BFF0((Item12 *)b, 1, -1);
     }
+#if !defined(VERSION_F2_US) && !defined(VERSION_F2_PAL)
     func_0054C240();
+#endif
     set_active_font_draw_order(-2);
     set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
@@ -3506,10 +3629,10 @@ void step_data_screen(void *unused, u16 pressed, u16 held) {
         }
         break;
     case 2:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             DW->step = 8;
-        } else if (pressed & 0x20) {
+        } else if (pressed & PAD_OK) {
             switch (DW->line) {
             case 0:
                 request_bank_twelve_sound_by_event(4);
@@ -3573,7 +3696,9 @@ void step_data_screen(void *unused, u16 pressed, u16 held) {
     case 7:
         if (func_001C2E20() == 0) {
             func_0055C590();
+#ifndef VERSION_F2_PAL
             DW->unk190 = D_003137DD[0];
+#endif
             DW->step = 10;
             reset_data_check_state();
         }
@@ -3810,7 +3935,7 @@ void func_0055EF20(void *unused, u16 pressed) {
         }
         break;
     case 2:
-        if (pressed & 0x10) {
+        if (pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             switch_file_source_hdd_or_disc(gFilesFromHddOption[0]);
             CW->step = 3;
@@ -3960,7 +4085,7 @@ void step_quit_confirm_screen(void *unused, u16 pad) {
         if ((pad & 8) || (pad & 4)) {
             CW->yes ^= 1;
             request_bank_twelve_sound_by_event(2);
-        } else if (pad & 0x20) {
+        } else if (pad & PAD_OK) {
             request_bank_twelve_sound_by_event(4);
             CW->step++;
         }
@@ -4118,7 +4243,6 @@ typedef struct {
 void Shop_DrawPoints(ValueWork *w) {
     MenuText2 item = gCollectionLayout[22];
     s32 v;
-    s16 *x = &item.x;
 
     v = w->value;
     if (v < 0) {
@@ -4127,7 +4251,7 @@ void Shop_DrawPoints(ValueWork *w) {
     do {
         item.id = v % 10 + 0x15;
         func_0054BDB0(&item, gCollectionFonts, 1, -1);
-        *x -= 0x10;
+        item.x -= 0x10;
         v /= 10;
     } while (v > 0);
 }
@@ -5070,18 +5194,52 @@ s32 func_00561230(s32 player) {
     strcpy(D_0056CA90[line + 7], msg[3]);
     func_350920(player, pct);
     if (D_003137DD[0] == 0) {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        sprintf(D_0056CA90[line + 8], D_0056C750, get_character_first_name(0), pct[0], get_character_first_name(1), pct[1],
+                get_character_first_name(2), pct[2]);
+#else
         sprintf(D_0056CA90[line + 8], D_0056C750, pct[0], pct[1], pct[2]);
+#endif
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        sprintf(D_0056CA90[line + 9], D_0056C790, get_character_first_name(3), pct[3], get_character_first_name(4), pct[4],
+                get_character_first_name(5), pct[5]);
+#else
         sprintf(D_0056CA90[line + 9], D_0056C790, pct[3], pct[4], pct[5]);
+#endif
         line += 10;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        sprintf(D_0056CA90[line], D_0056C7D0, get_character_first_name(6), pct[6], get_character_first_name(7), pct[7], msg[17],
+                pct[8]);
+#else
         sprintf(D_0056CA90[line], D_0056C7D0, pct[6], pct[7], msg[17], pct[8]);
+#endif
     } else {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        sprintf(D_0056CA90[line + 8], D_0056C800, get_character_first_name(0), pct[0], get_character_first_name(1), pct[1],
+                get_character_first_name(2), pct[2]);
+#else
         sprintf(D_0056CA90[line + 8], D_0056C800, pct[0], pct[1], pct[2]);
+#endif
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        sprintf(D_0056CA90[line + 9], D_0056C840, get_character_first_name(3), pct[3], get_character_first_name(4), pct[4],
+                get_character_first_name(5), pct[5]);
+#else
         sprintf(D_0056CA90[line + 9], D_0056C840, pct[3], pct[4], pct[5]);
+#endif
         line += 10;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        sprintf(D_0056CA90[line], D_0056C880, get_character_first_name(6), pct[6], get_character_first_name(7), pct[7], msg[17],
+                pct[8]);
+#else
         sprintf(D_0056CA90[line], D_0056C880, pct[6], pct[7], msg[17], pct[8]);
+#endif
     }
     strcpy(D_0056CA90[line + 2], msg[4]);
+#ifdef VERSION_F2_US
+    dist = 0.62f * ((f32)*(s32 *)(D_00311E14 + player * 0x964) / (f32)100000);     /* in miles */
+#else
     dist = (f32)*(s32 *)(D_00311E14 + player * 0x964) / (f32)100000;
+#endif
     if (dist > 9999.999f) {
         dist = 9999.999f;
     }
@@ -5134,7 +5292,11 @@ s32 fill_character_records_menu(s32 id, s32 entry, s32 player) {
     msg = get_character_log_scenario_text();
     memset(D_0056CA90, 0, 0x40000);
     strcpy(D_0056CA90[0], msg[0]);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    sprintf(D_0056CA90[1], D_0056C8D8, func_1C1EC0(id));
+#else
     sprintf(D_0056CA90[1], D_0056C8D8, func_1C1EC0(id), func_1C1EF0(id));
+#endif
     strcpy(D_0056CA90[2], msg[1]);
     h = CAP9999(PERCHAR(u16, (u8 *)D_00311E20));
     m = CAP9999(PERCHAR(u16, D_00311E18));
@@ -5143,9 +5305,24 @@ s32 fill_character_records_menu(s32 id, s32 entry, s32 player) {
     for (i = 0; i < 9; i++) {
         v[i] = CAP9999(((CharTable *)(gSystemSave + player * 0x964 + id * 0x90))->count[i][entry]);
     }
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    sprintf(D_0056CA90[6], D_0056C900, get_character_first_name(0), v[0], msg[7], get_character_first_name(1), v[1], msg[7],
+            get_character_first_name(2), v[2], msg[7]);
+#else
     sprintf(D_0056CA90[6], D_0056C900, v[0], msg[7], v[1], msg[7], v[2], msg[7]);
+#endif
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    sprintf(D_0056CA90[7], D_0056C930, get_character_first_name(3), v[3], msg[7], get_character_first_name(4), v[4], msg[7],
+            get_character_first_name(5), v[5], msg[7]);
+#else
     sprintf(D_0056CA90[7], D_0056C930, v[3], msg[7], v[4], msg[7], v[5], msg[7]);
+#endif
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    sprintf(D_0056CA90[8], D_0056C960, get_character_first_name(6), v[6], msg[7], get_character_first_name(7), v[7], msg[7], msg[8],
+            v[8], msg[7]);
+#else
     sprintf(D_0056CA90[8], D_0056C960, v[6], msg[7], v[7], msg[7], msg[8], v[8], msg[7]);
+#endif
     strcpy(D_0056CA90[10], msg[3]);
     t = PERCHAR(u32, D_00311E28);
     t = (u32)t > 100 * 108000 - 1 ? 100 * 108000 - 1 : t;
@@ -5190,8 +5367,12 @@ s32 fill_character_entries_menu(s32 id, s32 player) {
         sprintf(D_0056CA90[n], D_0056C9D0, a, b, func_00350CE0(id));
     } else {
         a = func_1C1EC0(id);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        sprintf(D_0056CA90[n], D_0056C9F0, a, func_00350CE0(id));
+#else
         b = func_1C1EF0(id);
         sprintf(D_0056CA90[n], D_0056C9F0, a, b, func_00350CE0(id));
+#endif
     }
     if (HasBit(((u32 (*)[0x259])D_00312758)[player][id >> 5], id)) {
         n++;
@@ -5231,7 +5412,11 @@ s32 func_00561E20(s32 id, s32 player) {
     n = 0;
     strcpy(D_0056CA90[0], title[0]);
     a = func_1C1EC0(id);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)    /* no second name: the English names have no reading beside them */
+    sprintf(D_0056CB90, D_0056C8D8, a);
+#else
     sprintf(D_0056CB90, D_0056C8D8, a, func_1C1EF0(id));
+#endif
     k = id - 1;
     if (k < 0) {
         k = 0;
@@ -5390,14 +5575,20 @@ void func_005627B0(void *p, u16 pad, u16 hold) {
         register_unique_render_callback_up(draw_scrolling_menu_background);
         register_unique_render_callback_up(draw_records_menu);
     case 1:
-        if (pad & 0x10) {
+        if (pad & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
+#ifdef VERSION_F2_PAL
+            AreaFade_Start(9);
+            RW->timer = 10;
+            RW->step = 0x5A;
+#else
             set_text_no_shadow(0);
             load_font_and_start_text_list(6);
             unregister_render_callback(draw_scrolling_menu_background);
             unregister_render_callback(draw_records_menu);
             return_to_main_menu(p);
-        } else if (pad & 0x20) {
+#endif
+        } else if (pad & PAD_OK) {
             request_bank_twelve_sound_by_event(4);
             RW->unk6 = 0;
             RW->unk8 = 0;
@@ -5439,6 +5630,19 @@ void func_005627B0(void *p, u16 pad, u16 hold) {
         break;
     case 4:
         break;
+#ifdef VERSION_F2_PAL
+    case 0x5A:
+        if (--RW->timer <= 0) {
+            unregister_render_callback(draw_scrolling_menu_background);
+            unregister_render_callback(draw_records_menu);
+            RW->step++;
+        }
+        break;
+    case 0x5B:
+        set_text_no_shadow(0);
+        return_to_main_menu(p);
+        break;
+#endif
     }
 }
 
@@ -5460,13 +5664,13 @@ void func_00562A20(void *p, u16 pad, u16 hold, s32 how) {
     case 0:
     case 1:
     case 2:
-        if (pad & 0x10) {
+        if (pad & PAD_BACK) {
             RW->step = 1;
             request_bank_twelve_sound_by_event(1);
             unregister_render_callback(func_005638A0);
             register_unique_render_callback_up(draw_records_menu);
         }
-        if (pad & 0x20) {
+        if (pad & PAD_OK) {
             if (RW->unk6 == 2) {
                 RW->unk1A8 = RW->list[RW->unk1E4 + RW->unk1E0];
                 if (RW->unk1A8 != -1) {
@@ -5547,12 +5751,12 @@ void func_00562A20(void *p, u16 pad, u16 hold, s32 how) {
             goto refill2;
         }
     case 4:
-        if (pad & 0x10) {
+        if (pad & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             RW->unk6 = 2;
             goto refill2;
         }
-        if (pad & 0x200) {
+        if (pad & RECORDS_NEXT) {
             request_bank_twelve_sound_by_event(4);
             if (RW->unk6 == 5) {
                 RW->unk6 = 3;
@@ -5583,12 +5787,12 @@ void func_00562A20(void *p, u16 pad, u16 hold, s32 how) {
         RW->unk8 = 0;
         break;
     case 5:
-        if (pad & 0x10) {
+        if (pad & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             RW->unk6 = 2;
             goto refill2;
         }
-        if (pad & 0x200) {
+        if (pad & RECORDS_NEXT) {
             request_bank_twelve_sound_by_event(4);
             if (RW->unk6 == 5) {
                 RW->unk6 = 3;
@@ -5882,7 +6086,7 @@ void func_005638A0(void) {
         x = D_0056B130[9][0];
         y = D_0056B130[9][1];
         box = D_0056B1E0[30];
-        box.x = x - 0x26;
+        box.x = x - JP_WEST_F2(0x26, 0x2E);
         box.y = y + 1;
         func_0054BFF0((Item12 *)&box, 1, -1);
         set_active_font_cursor_xy(x, y);
@@ -6234,10 +6438,10 @@ void step_main_menu_list(ModeListTask *list, ModeListWork *w) {
                 break;
             }
         }
-        if (w->pressed & 0x20) {
+        if (w->pressed & PAD_OK) {
             request_bank_twelve_sound_by_event(4);
             LeaveList(list, w);
-        } else if (w->pressed & 0x10) {
+        } else if (w->pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             w->confirmed = 1;
             LeaveList(list, w);
@@ -6514,10 +6718,10 @@ void func_00558430(ModeListTask *list, ModeListWork *w) {
         } else if ((w->nav & 2) && list->cursor != list->count - 1) {
             list->cursor++;
             request_bank_twelve_sound_by_event(2);
-        } else if (w->pressed & 0x20) {
+        } else if (w->pressed & PAD_OK) {
             request_bank_twelve_sound_by_event(4);
             LeaveList(list, w);
-        } else if (w->pressed & 0x10) {
+        } else if (w->pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             w->confirmed = 1;
             LeaveList(list, w);
@@ -6658,11 +6862,11 @@ void func_00558970(ModeListTask *list, ModeListWork *w) {
         } else if ((w->nav & 2) && list->cursor != list->count - 1) {
             list->cursor++;
             request_bank_twelve_sound_by_event(2);
-        } else if (w->pressed & 0x20) {
+        } else if (w->pressed & PAD_OK) {
             request_bank_twelve_sound_by_event(4);
             configure_stream_channel_level_ramp(0, 0, 0x1C);
             LeaveList(list, w);
-        } else if (w->pressed & 0x10) {
+        } else if (w->pressed & PAD_BACK) {
             request_bank_twelve_sound_by_event(1);
             w->confirmed = 1;
             LeaveList(list, w);
@@ -6785,7 +6989,7 @@ void func_00559050(TitleWork *w, SelectWork *s) {
             s->timer2--;
             return;
         }
-        if (s->pressed & 0x200) {
+        if (s->pressed & PAD_THIRD) {
             s->sel = 6;
             setup_choice_rank_elements((RankWork *)s);
             request_bank_twelve_sound_by_event(2);
@@ -6840,7 +7044,7 @@ void func_00559050(TitleWork *w, SelectWork *s) {
                 return;
             }
         }
-        if (s->pressed & 0x10) {
+        if (s->pressed & PAD_BACK) {
             func_00545A70((WheelListWork *)s);
             request_bank_twelve_sound_by_event(1);
             s->unk24 = 1;
@@ -6848,7 +7052,7 @@ void func_00559050(TitleWork *w, SelectWork *s) {
             s->timer2 = 1;
             return;
         }
-        if (s->pressed & 0x20) {
+        if (s->pressed & PAD_OK) {
             func_00545A70((WheelListWork *)s);
             request_bank_twelve_sound_by_event(0x19);
             s->sel = 4;
@@ -6981,14 +7185,14 @@ void func_00559050(TitleWork *w, SelectWork *s) {
         return;
     case 6:
         v = func_34E4F0(s->file[s->cur]);
-        if ((s->pressed & 0x200) && s->cur != 0 && func_34E530(v) == 0) {
+        if ((s->pressed & PAD_THIRD) && s->cur != 0 && func_34E530(v) == 0) {
             s->sel = 7;
             s->extraScroll = 0;
             func_0055AF40(s);
             request_bank_twelve_sound_by_event(2);
             return;
         }
-        if (s->pressed & 0x10) {
+        if (s->pressed & PAD_BACK) {
             s->sel = 1;
             func_0055ADC0(s);
             request_bank_twelve_sound_by_event(1);
@@ -7009,13 +7213,13 @@ void func_00559050(TitleWork *w, SelectWork *s) {
         }
         break;
     case 7:
-        if ((s->pressed & 0x200) && s->cur != 0) {
+        if ((s->pressed & PAD_THIRD) && s->cur != 0) {
             s->sel = 6;
             func_0055AF50(s);
             request_bank_twelve_sound_by_event(2);
             return;
         }
-        if (s->pressed & 0x10) {
+        if (s->pressed & PAD_BACK) {
             s->sel = 1;
             func_0055ADC0(s);
             request_bank_twelve_sound_by_event(1);

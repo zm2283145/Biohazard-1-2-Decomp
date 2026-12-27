@@ -14,6 +14,12 @@ const char D_0056C040[] = "";
 extern u16 gOptionsScenario[];
 extern s32 gOptionsWorkMemory[];        /* File 2's gOptions (Options) at 0x5C; include/options.h lacks File 2's
                                            layout */
+/* Japan's build reads it by a fixed address. */
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+#define WORK_MEMORY gOptionsWorkMemory[0]
+#else
+#define WORK_MEMORY (*(s32 *)0x3137FC)
+#endif
 void flMemcpy(void *dst, const void *src, s32 n);
 
 /* A packed table being appended to (24-byte records, their offsets relative to its base). */
@@ -81,11 +87,19 @@ void MovieSubtitles_RunFrame(void);
 
 /* Loads the picture file of the chosen scenario into the buffer; 0 when it fails.
    File 2 only. */
+#ifdef VERSION_F2_PAL
+#define SUB_ENTRY entry[-1]
+char *localize_file_name(char *name);
+#define LOCAL_NAME(name) localize_file_name(name)
+#else
+#define SUB_ENTRY *entry
+#define LOCAL_NAME(name) (name)
+#endif
 void func_0054E9F0(s32 *out) {
     char path[0x100];
 
     sprintf(path, D_0056C030, D_0056C040, gOptionsScenario[0]);
-    if (gfx_decode_image_dispatch(path, out, 0x10001, 0) <= 0) {
+    if (gfx_decode_image_dispatch(LOCAL_NAME(path), out, 0x10001, 0) <= 0) {
         *out = 0;
     }
 }
@@ -153,7 +167,7 @@ void MovieSubtitles_Start(s32 a, s32 b, s32 c, s32 d) {
         }
         for (i = 0; i < n; i++) {
             /* match: the loop reads gOptionsWorkMemory by its address, and the entry's fields are read in order */
-            file = (u8 *)(*(s32 *)0x3137FC + 0x10000);
+            file = (u8 *)(WORK_MEMORY + 0x10000);
             {
                 SubtitleAdd *f = &D_00568950[i];
                 s32 mb = f->b;
@@ -222,9 +236,9 @@ s32 SubtitlePack_ReadHeader(u8 *file, PackTable *t) {
     s32 j;
     s32 v;
 
-    t->base = *(s32 *)(file + 0x20);
-    n = *(s32 *)(file + 0x24);
-    file += 0x28;
+    file += 0x20;
+    t->base = *((s32 *)file)++;
+    n = *((s32 *)file)++;
     file += (n << 4) & ~3;
     for (i = 0; i < n - 1; i++) {
         for (j = 0; j < 2; j++) {
@@ -240,6 +254,11 @@ s32 SubtitlePack_ReadHeader(u8 *file, PackTable *t) {
 
 /* Once a frame while a movie plays: shows the next subtitle on its frame and ends the box.
    File 2 only. */
+#ifdef VERSION_F2_US
+/* The US build has an empty function here. */
+void MovieSubtitles_RunFrame(void) {
+}
+#else
 void MovieSubtitles_RunFrame(void) {
     SubtitleRec *r = (SubtitleRec *)gCollectionWork->unk22D4;
     u16 time;
@@ -280,9 +299,13 @@ void MovieSubtitles_RunFrame(void) {
                 gCollectionWork->unk22C4 = r->line;
                 gCollectionWork->unk22D0 = (s32)(file + tab[gCollectionWork->unk22C4 * 2]);
                 count = tab[gCollectionWork->unk22C4 * 2 + 1];
+#ifdef VERSION_F2_PAL
+                entry = &D_002496A0[count];
+#else
                 entry = &D_002496A0[count] - 1;
+#endif
                 for (i = 0; i < count; i++) {
-                    create_text_message_unless_suppressed(0, 0, (u8 *)*entry + i * 0x16, gCollectionWork->unk22C8, 0x18,
+                    create_text_message_unless_suppressed(0, 0, (u8 *)SUB_ENTRY + i * 0x16, gCollectionWork->unk22C8, 0x18,
                                   file + ((s32 *)gCollectionWork->unk22D0)[i]);
                 }
             }
@@ -308,6 +331,7 @@ void MovieSubtitles_RunFrame(void) {
         advance_queued_text_lifetimes();
     }
 }
+#endif
 
 /* Once a frame: counts frames (two at 30 fps) and runs the notice's timer.
    File 2 only. */

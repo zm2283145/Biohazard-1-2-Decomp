@@ -212,6 +212,18 @@ class RegionalObjects(unittest.TestCase):
         self.assertEqual(dict(objects.main_pooled_constants("f1", "submain", jp_imgs, us_imgs, pool_uses, symbols)),
                          {"kOne__sub": 0x380108})
 
+    def test_another_functions_code_is_not_a_twin(self):
+        def fn(name, code):
+            return Function(name, name + ".c", Path(name + ".o"), code, [(0, "R_MIPS_26", "send")], b"", set())
+
+        leave, leave_us, members_us = fn("leave", b"\xda" * 16), fn("leave", b"\xd5" * 16), fn("members", b"\xda" * 16)
+        kept = objects.drop_other_builds([leave, members_us], [leave], [leave_us, members_us])
+        self.assertEqual([f.name for f in kept], ["members"])
+        twin_us = fn("leave", b"\xda" * 16)
+        for regional in ([twin_us, members_us], [members_us]):
+            kept = objects.drop_other_builds([leave, members_us], [leave], regional)
+            self.assertEqual([f.name for f in kept], ["leave", "members"])
+
     def test_elf_local_externalization_and_global_weakening(self):
         import tempfile
 

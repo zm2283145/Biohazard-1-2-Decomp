@@ -73,6 +73,9 @@ void func_00550C10(void) {
    sets unk70.
    File 2 only. */
 void f2_func_00552C10(ListTask *task) {
+#ifdef VERSION_F2_PAL
+    Frame_RunSystemFrames(3);
+#endif
     unregister_render_callback(func_00554870);
     Frame_RunSystemFrames(3);
     AreaFade_ResetAndClearPause();

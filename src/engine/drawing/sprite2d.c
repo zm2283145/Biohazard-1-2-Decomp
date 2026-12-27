@@ -607,6 +607,15 @@ u32 convert_color_to_half_intensity(u32 c, s32 alphaOnly) {
     return b[2] | ((b[1] << 8) | ((b[3] << 24) | (b[0] << 16)));
 }
 
+/* The drawn picture's size, as the 2D drawing scales to it: PAL File 2 takes the frame buffer's. */
+#ifdef VERSION_F2_PAL
+#define DRAWN_WIDTH flWidth
+#define DRAWN_HEIGHT flHeight
+#else
+#define DRAWN_WIDTH flPs2State.width
+#define DRAWN_HEIGHT flPs2State.dispHeight
+#endif
+
 /* Queues a flat rectangle given in 640x448 screen units, its x scaled to the display's width.
    Both games. */
 s32 Sprite2D_DrawRectScreen(Rect2D *r) {
@@ -623,9 +632,9 @@ s32 Sprite2D_DrawRectScreen(Rect2D *r) {
     if (flPs2State.drawOff != 0) {
         return 1;
     }
-    ox = (0x1000 - flPs2State.width) / 2 * 16;
-    oy = (0x1000 - flPs2State.dispHeight) / 2 * 16;
-    sx = flPs2State.width / 640.0f;
+    ox = (0x1000 - DRAWN_WIDTH) / 2 * 16;
+    oy = (0x1000 - DRAWN_HEIGHT) / 2 * 16;
+    sx = DRAWN_WIDTH / 640.0f;
     x0 = 16.0f * (r->x0 * sx);
     y0 = r->y0 * 16;
     x1 = 16.0f * (r->x1 * sx);
@@ -693,9 +702,9 @@ s32 Sprite2D_DrawTexRectScreen(Sprite2D *s) {
     if (flPs2State.drawOff != 0) {
         return 1;
     }
-    ox = (0x1000 - flPs2State.width) / 2 * 16;
-    oy = (0x1000 - flPs2State.dispHeight) / 2 * 16;
-    sx = flPs2State.width / 640.0f;
+    ox = (0x1000 - DRAWN_WIDTH) / 2 * 16;
+    oy = (0x1000 - DRAWN_HEIGHT) / 2 * 16;
+    sx = DRAWN_WIDTH / 640.0f;
     x = 16.0f * (s->x * sx);
     y = s->y * 16;
     w = 16.0f * (s->w * sx);
@@ -738,9 +747,9 @@ s32 Sprite2D_DrawTexTriScreen(Tri2D *t) {
     if (flPs2State.drawOff != 0) {
         return 1;
     }
-    ox = (0x1000 - flPs2State.width) / 2 * 16;
-    oy = (0x1000 - flPs2State.dispHeight) / 2 * 16;
-    sx = flPs2State.width / 640.0f;
+    ox = (0x1000 - DRAWN_WIDTH) / 2 * 16;
+    oy = (0x1000 - DRAWN_HEIGHT) / 2 * 16;
+    sx = DRAWN_WIDTH / 640.0f;
     x0 = 16.0f * (t->x0 * sx);
     y0 = t->y0 * 16;
     x1 = 16.0f * (t->x1 * sx);
@@ -802,9 +811,9 @@ s32 Sprite2D_DrawGradientRect(GradientRect2D *r) {
         return 1;
     }
     flPS2_Mem_move16_16A((u128 *)gScreenGradientRectPacket, (u128 *)PS2_SPR(0x70000000), 3);
-    ox = (0x1000 - flPs2State.width) / 2 << 4;
-    oy = (0x1000 - flPs2State.dispHeight) / 2 << 4;
-    scale = (f32)flPs2State.width / 640.0f;
+    ox = (0x1000 - DRAWN_WIDTH) / 2 << 4;
+    oy = (0x1000 - DRAWN_HEIGHT) / 2 << 4;
+    scale = (f32)DRAWN_WIDTH / 640.0f;
     /* match: each corner's x before its y */
     x0 = (s32)(16.0f * (r->x0 * scale));
     y0 = r->y0 << 4;

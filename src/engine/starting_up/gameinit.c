@@ -125,6 +125,9 @@ typedef struct {
 } GameAreas;
 
 extern GameAreas D_003065D8;   /* addresses of the game's memory areas */
+#ifdef VERSION_F1_PAL
+extern u32 gSpareArena;         /* what is left of the small arena; nothing reads it */
+#endif
 void flSetFPS(s32 wait);
 void set_clay_buffer_address(s32 value);
 
@@ -492,7 +495,7 @@ void allocate_game_system_memory(void) {
     D_003065D8.a306634 = alloc_small_arena_bytes(0xC000);
     D_003065D8.a306638 = alloc_small_arena_bytes(0x5400);
 #ifdef VERSION_F1_PAL
-    D_003065D8.a30663C = alloc_small_arena_bytes(-1);
+    gSpareArena = alloc_small_arena_bytes(-1);
 #endif
     D_003065D8.a306604 = D_003065D8.a3065F4 + 0x8000;
     D_003065D8.a3065F0 = D_003065D8.a3065DC;

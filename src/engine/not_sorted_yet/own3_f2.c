@@ -317,33 +317,6 @@ void draw_screen_effects_f2(void) {
     }
 }
 
-#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
-void draw_text_no_shadow(char *text);
-
-/* The save screen's yes/no choice drawn without the text's shadow, for mode 4.
-   US and PAL File 2 only. */
-void draw_save_yes_no_choice_no_shadow(char **text, SaveScreenWork *w) {
-    if (gOptions.unk3 == 2) {
-        draw_text_no_shadow(D_00243830);
-    } else {
-        draw_text_no_shadow(D_00243838);
-    }
-    if (w->cursor == 0) {
-        set_active_font_packed_rgba(0x80000080);
-    } else {
-        set_active_font_packed_rgba(0x80808080);
-    }
-    draw_text_no_shadow(text[4]);
-    set_active_font_packed_rgba(0x80808080);
-    draw_text_no_shadow(text[6]);
-    if (w->cursor == 1) {
-        set_active_font_packed_rgba(0x80000080);
-    } else {
-        set_active_font_packed_rgba(0x80808080);
-    }
-    draw_text_no_shadow(text[5]);
-}
-#endif
 
 /* Draws the save screen's yes/no choice, the chosen one in red (File 1's draw_yes_no_choice), after the string
    D_00243830 or D_00243838.

@@ -490,7 +490,23 @@ def choose_layouts(japanese, regional, base, text, data, fallback=(), cross_game
                 current = list(cur_by_name.values())
                 cur_placed = merged_placed
                 placed_names = merged_names
-    return own_branches(current, cur_placed, (regional, *fallback), base, text)
+    current = own_branches(current, cur_placed, (regional, *fallback), base, text)
+    return drop_other_builds(current, japanese, regional)
+
+
+def drop_other_builds(current, japanese, regional):
+    """Leave out a Japanese form that is only on the disc as another function. When its own source gives other code in
+    the region's form, and another function's regional form is the same code with the same references, the place
+    belongs to that one. (A request number that means another request in the other build.) Twins stay: their own
+    regional form is still the same code."""
+    def shape(f):
+        return bytes(f.code), tuple(f.relocations)
+
+    own = {(f.source, f.name): shape(f) for f in regional}
+    old = {id(f) for f in japanese}
+    taken = {shape(f) for f in current if id(f) not in old and own.get((f.source, f.name)) == shape(f)}
+    return [f for f in current
+            if id(f) not in old or shape(f) not in taken or own.get((f.source, f.name), shape(f)) == shape(f)]
 
 
 def own_branches(current, placed, pools, base, text):

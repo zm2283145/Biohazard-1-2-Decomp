@@ -1083,25 +1083,6 @@ void route_session_op_810AC0_or_812B80(void) {
     }
 }
 
-#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
-void session_pair_op_offline(s32 a, s32 b);
-void session_pair_op_online(s32 a, s32 b);
-
-/* Hands two numbers to the overlay for the session mode; modes 2 and 3 do nothing. */
-void route_session_pair_op(s32 a, s32 b) {
-    switch (get_session_mode_byte()) {
-    case 0:
-        session_pair_op_offline(a, b);
-        break;
-    case 1:
-        session_pair_op_online(a, b);
-        break;
-    case 2:
-    case 3:
-        break;
-    }
-}
-#endif
 
 /* Unpauses the three ADXT streams that are open.
    Both games. */

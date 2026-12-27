@@ -192,17 +192,6 @@ s32 CpInetInterfaceProblem(s32 devType, s32 useDhcp) {
     return Inet_interface_problem_status;
 }
 
-#ifdef VERSION_F2_PAL
-/* Forgets the problem when it was a missing link, and returns the problem that is left. */
-s32 clear_missing_link_problem(void) {
-    switch (Inet_interface_problem_status) {
-    case NET_IF_ERR_NO_LINK:
-        Inet_interface_problem_status = 0;
-        break;
-    }
-    return Inet_interface_problem_status;
-}
-#endif
 
 /*
  * CpInetTcpTerminate: network layer, TCP terminate.

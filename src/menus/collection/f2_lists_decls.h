@@ -594,6 +594,15 @@ typedef struct {
     s32 d;                  /* -1: the movie's own */
 } SubtitleAdd;
 
+/* The US and PAL discs save one more option (gOptions.unkEC), and what follows the edited options in the screens'
+   work is 8 bytes further on. The offsets below are Japan's. */
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+#define F2_WEST_SCREEN
+#define SCREEN_MORE 8
+#else
+#define SCREEN_MORE 0
+#endif
+
 typedef struct {
     u8 unk0[0x14];
     u8 sound;               /* 0x14 */
@@ -604,6 +613,9 @@ typedef struct {
     u8 brightness;          /* 0x19 */
     s8 adjustX;             /* 0x1A */
     s8 adjustY;             /* 0x1B */
+#ifdef F2_WEST_SCREEN
+    u8 unkEC;               /* 0x1C on the US and PAL discs */
+#endif
     s8 unk3D;               /* 0x1C */
 } SavedOptions;
 
@@ -650,7 +662,7 @@ typedef struct {
     s8 unk2;
     u8 unk3;
     u16 cursor;         /* 0x04: the picked line */
-    u8 unk6[0x20 - 6];
+    u8 unk6[0x20 + SCREEN_MORE - 6];
     s32 unk20;
     s32 unk24;
     s32 unk28;
@@ -663,7 +675,7 @@ typedef struct {
     s32 unk68;
     u8 unk6C[0x15C - 0x6C];
     s32 wait;           /* 0x15C */
-    u8 unk160[0x624 - 0x160];
+    u8 unk160[0x624 + SCREEN_MORE * 2 - 0x160];
 } PageMenu;
 
 typedef struct {
@@ -697,7 +709,7 @@ typedef struct {
     u8 chosen;              /* 0x1: sel's box is lit */
     u8 unk2[2];
     u16 sel;                /* 0x4 */
-    u8 unk6[0x170 - 6];
+    u8 unk6[0x170 + SCREEN_MORE - 6];
     s32 nChoices;           /* 0x170 */
     s32 other;              /* 0x174: the second layout */
 } ChoiceWork;
@@ -725,7 +737,7 @@ typedef struct {
     s32 unk58;          /* 0x58 */
     u8 unk5C[4];
     s32 unk60;          /* 0x60 */
-    u8 unk64[0x154 - 0x64];
+    u8 unk64[0x154 + SCREEN_MORE - 0x64];
     s32 wait;           /* 0x154: frames left */
     u8 unk158[4];
     s32 unk15C;         /* 0x15C */
@@ -752,7 +764,7 @@ typedef struct {
     u8 sound;               /* 0x14 */
     u8 bgmVol;              /* 0x15 */
     u8 seVol;               /* 0x16 */
-    u8 unk17[0x168 - 0x17];
+    u8 unk17[0x168 + SCREEN_MORE - 0x17];
     s32 timer;              /* 0x168 */
 } SoundWork;
 
@@ -765,7 +777,7 @@ typedef struct {
 /* A list's scroll bar for page kind (0-4): its line count (0x158), the bar's share of 200 (13 lines show) and
    its step per line. */
 typedef struct {
-    u8 unk0[0x158];
+    u8 unk0[0x158 + SCREEN_MORE];
     s32 lines;          /* 0x158 */
     u8 unk15C[0x170 - 0x15C];
     f32 bar;            /* 0x170 */
@@ -780,7 +792,7 @@ typedef struct {
     u16 kind;               /* 0x4: single play, network play or the third */
     u16 page;               /* 0x6: its category, 0 to 4 */
     u16 scroll;             /* 0x8: the first line shown */
-    u8 unkA[0x158 - 0xA];
+    u8 unkA[0x158 + SCREEN_MORE - 0xA];
     s32 lines;              /* 0x158 */
 } RecordsScreenWork;
 
@@ -804,7 +816,7 @@ typedef struct {
     s8 adjustY;             /* 0x13 */
     u8 savedBrightness;     /* 0x14: as it was on entry */
     u8 unk15;
-    u8 unk16[0x15C - 0x16];
+    u8 unk16[0x15C + SCREEN_MORE - 0x16];
     s32 unk15C;             /* 0x15C */
     s32 timer;              /* 0x160: frames left in the step */
 } SettingsScreenWork;
@@ -820,7 +832,7 @@ typedef struct {
     s32 unk18;          /* 0x18: the textures */
     s32 unk1C;
     s32 unk20;
-    u8 unk24[0x154 - 0x24];
+    u8 unk24[0x154 + SCREEN_MORE - 0x24];
     s32 timer;          /* 0x154: frames left in the step */
     u8 unk158[4];
     s32 unk15C;
@@ -841,7 +853,8 @@ typedef struct {
     u16 pick;               /* 0x4 */
     u16 unk6;
     u16 unk8;
-    u8 unkA[0x160 - 0xA];
+    u8 unkA[0x15C + SCREEN_MORE - 0xA];
+    s32 timer;              /* 0x15C */
     s32 count;              /* 0x160 */
     u8 unk164[0x178 - 0x164];
     f32 knob;               /* 0x178 */
@@ -875,7 +888,7 @@ typedef struct {
     u8 unk8[0x17 - 8];
     u8 unk17;               /* 0x17: below 6 */
     u8 vibration;           /* 0x18 */
-    u8 unk19[0x168 - 0x19];
+    u8 unk19[0x168 + SCREEN_MORE - 0x19];
     s32 timer;              /* 0x168 */
 } SettingWork;
 
@@ -886,7 +899,7 @@ typedef struct {
     u8 yes;                 /* 0x3: which answer func_001C2A50's question starts on */
     u8 unk4[2];
     u16 line;               /* 0x6: 0 and 1 ask, 2 the setting */
-    u8 unk8[0x164 - 8];
+    u8 unk8[0x164 + SCREEN_MORE - 8];
     s32 unk164;             /* 0x164 */
     s32 timer;              /* 0x168 */
     u8 unk16C[0x190 - 0x16C];
@@ -903,7 +916,7 @@ typedef struct {
     u16 unk6;
     u16 unk8;
     u16 unkA;
-    u8 unkC[0x164 - 0xC];
+    u8 unkC[0x164 + SCREEN_MORE - 0xC];
     s32 unk164;
     s32 timer;              /* 0x168 */
 } ConfirmWork;
@@ -914,10 +927,17 @@ typedef struct {
     u8 step;                /* 0x2 */
     u8 unk3[0x19 - 3];
     u8 brightness;          /* 0x19: the value being set */
+#ifdef F2_WEST_SCREEN
+    u8 unk1A[0x24 - 0x1A];
+    u8 previous;            /* 0x24 */
+    u8 unk1E;
+    u8 unk1F[0x16C - 0x26];
+#else
     u8 unk1A[0x1D - 0x1A];
     u8 previous;            /* 0x1D: the value on entry */
     u8 unk1E;
     u8 unk1F[0x164 - 0x1F];
+#endif
     s32 unk164;             /* 0x164 */
     s32 timer;              /* 0x168 */
 } BrightnessWork;
@@ -929,7 +949,7 @@ typedef struct {
     u8 unk3[0x1A - 3];
     s8 adjustX;             /* 0x1A */
     s8 adjustY;             /* 0x1B */
-    u8 unk1C[0x164 - 0x1C];
+    u8 unk1C[0x164 + SCREEN_MORE - 0x1C];
     s32 unk164;             /* 0x164 */
     s32 timer;              /* 0x168 */
 } AdjustWork;
@@ -940,7 +960,7 @@ typedef struct {
     s8 unk2;
     u8 unk3;
     u16 cursor;         /* 0x04: the picked line */
-    u8 unk6[0x20 - 6];
+    u8 unk6[0x20 + SCREEN_MORE - 6];
     s32 unk20;
     s32 unk24;
     s32 unk28;
@@ -1193,7 +1213,7 @@ typedef struct {
     s16 unk8;
     s16 unkA;
 #ifdef VERSION_F2
-    u8 f2_unkC[8];      /* File 2: the saved options are at 0x14 */
+    u8 f2_unkC[8 + SCREEN_MORE];      /* File 2: the saved options are at 0x14 */
 #endif
     u8 sound;           /* 0x0C: the options the demo saved (Title_RestoreDemoOptions puts them back) */
     u8 bgmVol;          /* 0x0D */
@@ -1230,7 +1250,7 @@ typedef struct {
     s32 hits1;                      /* 0x19C: the same for 1 */
     s32 perShot0;                   /* 0x1A0: func_350B80(0), here func_350B80 */
     s32 perShot1;                   /* 0x1A4: the same for 1 */
-    u8 f2_unk1A8[0x624 - 0x1A8];
+    u8 f2_unk1A8[0x624 - 0x1A8 + SCREEN_MORE * 2];
 #endif
 } DemoWork;             /* 0x188; File 2: 0x624 */
 
@@ -2287,6 +2307,7 @@ void func_350920(u8 player, u8 *out);
 void func_350770(u8 player, u8 *out);
 extern char D_0056C730[];
 extern char D_0056C740[];
+char *get_character_first_name(s32 id);     /* only on the US and PAL discs (regional/) */
 extern char D_0056C750[];
 extern char D_0056C790[];
 extern char D_0056C7D0[];
