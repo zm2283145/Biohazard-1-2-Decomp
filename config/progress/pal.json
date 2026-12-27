@@ -1,5 +1,5 @@
 {
-  "inputs": "2a5c52c3d4648d44f34a329e06b998c002cf091ce45083365ac7cfcb324818f3",
+  "inputs": "136884d5057fcd80f667769d1c0e35b853abf4158aa9c774e9ab0e230fba7493",
   "tools": {
     "us_gameplay.py": "e852e6dae59ac7cbc4ba3c6172d023d29e5eba2e733b1e1ac87d25eb4fcf5030",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -11,11 +11,11 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "7d6bf0b60de8e5e00b8a2b43aef06ceb7f127c07eb0dcb8692a3f3b34d5714e1",
-    "objects": "11f46f98b7506c3acfe0af14f7de4f63711bd52496f4b5819677407a6e4dda47",
+    "audit": "2122ff022fdf523beb94ef1fa24d588555af50a8d5b874c7ed909a83b98f4595",
+    "objects": "a34bbf611d8134d2d94199b40ba0af7c53db91661f0964d53efdefa3452b419e",
     "functions": "713d107089930d0fbde3df03fb71a7706e88f80f19a7786426de5a7560af9653",
-    "regional": "8116000c503beec8d49550624ec481f4bf3ad5ac15a5e05c12cf1dd14ad0f5b6",
-    "report": "1f67444dcb157885b44eefb056bca8c41810192cc87ddc018af09bee10fe001e",
+    "regional": "ca5e38b69e3d9bc129c2b8e9a8ffceb8888829aecb08eeea3a4c06a3edc4e02f",
+    "report": "619e0a99bae9f4b9201cb70da21ef4563c4a3cab6aae183cbd428986d9c3543d",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -503,9 +503,29 @@
         "size": 24
       },
       {
+        "name": "GameTask_RunPhase",
+        "address": 7296016,
+        "size": 64
+      },
+      {
         "name": "GamePhase_ChangeRoom",
         "address": 7296080,
         "size": 32
+      },
+      {
+        "name": "GamePhase_PlayMessage",
+        "address": 7296112,
+        "size": 24
+      },
+      {
+        "name": "GamePhase_ScenarioEnd",
+        "address": 7296208,
+        "size": 72
+      },
+      {
+        "name": "GamePhase_ShowResults",
+        "address": 7296320,
+        "size": 40
       },
       {
         "name": "GamePhase_ScenarioIntro",
@@ -1063,6 +1083,11 @@
         "size": 24
       },
       {
+        "name": "func_006AE420",
+        "address": 7309184,
+        "size": 24
+      },
+      {
         "name": "ItemMenu_RunScreen",
         "address": 7309216,
         "size": 36
@@ -1081,6 +1106,11 @@
         "name": "ItemMenu_RunBox",
         "address": 7309360,
         "size": 44
+      },
+      {
+        "name": "draw_options_screen",
+        "address": 7309648,
+        "size": 28
       },
       {
         "name": "update_options_screen",
@@ -1106,7 +1136,7 @@
       "Char_UpdateHeadLook",
       "Coll_AddObjectTriangle",
       "Coll_NearestTriangleHitWithRadius",
-      "Coll_SphereVsTriangle",
+      "Coll_ResolveHits",
       "Crowd_ClearFigures",
       "Eff_StepFollowCurveSeven",
       "Effect_ResetPool",
@@ -1115,14 +1145,18 @@
       "Enemy_GetAngleToPlayerOrOverride",
       "Enemy_ScoreTargetInView",
       "ErrorPicture_Draw",
+      "GamePhase_PlayMessage",
+      "GamePhase_ReturnToRoom",
+      "GamePhase_ScenarioEnd",
       "GamePhase_ScenarioIntro",
+      "GamePhase_ShowResults",
       "GamePhase_Start",
-      "GameTask_Run",
+      "GameTask_RunPhase",
       "Game_ClearAllSubsystems",
+      "Game_InitSession",
       "GiantBee_Init",
       "GiantBee_WanderInAir",
-      "Hit_SweepLine",
-      "ItemMenu_RunBox",
+      "ItemMenu_Run",
       "ItemSlot_GetInfo",
       "Item_Combine",
       "Job_AskThreeChoicesThenReply",
@@ -1137,9 +1171,7 @@
       "Menu_LoadPlayerItems",
       "Moth_Update",
       "MsgPlay_GetModelNode",
-      "Msg_LoadEventFile",
       "Msg_Play",
-      "Msg_ReadEventFile",
       "Msg_ReleaseSceneResources",
       "Neptune_TakeHit",
       "Net_RecvFlagMsg",
@@ -1168,19 +1200,24 @@
       "animate_z_rotation_child_using_split_curve_and_time_tables_candidate",
       "apply_resource_health_status_effects_and_local_followups_candidate",
       "bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree",
+      "cache_ten_localized_resource_strings_in_bounded_slots_candidate",
       "clear_text_window",
       "collision_proxy_request_class_zero_actor",
-      "construct_actor_attached_type32_effect_unless_definition_excludes_candidate",
+      "copy_controller_to_menu_input",
       "copy_default_or_content_3201_item_use_rejection_text_to_shared_buffer_candidate",
       "copy_special_item_description",
       "cycle_ui_subpage",
       "derive_room_grid_object_entry_half_height_and_conditionally_count_candidate",
       "dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate",
       "dispatch_thirty_seven_motion_audio_schedules_and_periodic_event11_candidate",
+      "draw_choice_cursor",
+      "draw_item_action_buttons",
       "draw_item_file_pages",
       "draw_item_screen_item_model",
-      "draw_menu_page",
       "draw_menu_page_five",
+      "draw_options_screen",
+      "draw_player_item_panel",
+      "fill_item_cell_text",
       "find_room_message_block",
       "format_selected_item_text",
       "func_00547530",
@@ -1193,30 +1230,30 @@
       "func_00652B30",
       "func_0067B2C0",
       "func_006897A0",
-      "func_006AB010",
-      "func_006AB0C0",
       "func_006AB9D0",
       "func_006C0840",
       "func_006CCE30",
       "func_006CCEE0",
       "func_006D11C0",
       "func_006D1FC0",
-      "gameplay_ui_update_dispatch",
       "get_item_cell_text",
       "init_in_game_menu",
       "initialize_or_restore_actor_slot_models",
       "instantiate_enabled_auxiliary_actor_descriptors_for_room_policy",
       "instantiate_scene_global_color_program",
       "interpret_context_filtered_room_script",
-      "is_item_page_ready",
+      "load_item_message_files",
+      "load_loading_message",
       "load_scenario_emd_records_and_expand_selected_spawn_group_candidate",
       "lookup_halfword_from_one_two_matching",
       "lookup_route_point_progress_byte",
-      "mark_room_seen",
+      "open_map_view",
       "queue_ground_projected_effect",
       "queue_menu_background",
       "rebuild_target_distance_bearing_admission_caches_and_sorted_lists_candidate",
+      "reload_map_if_loaded",
       "render_queued_resource_instance_with_position_state_candidate",
+      "report_item_transfer",
       "reset_active_actor_progression_and_temporary_modifiers_from_runtime_category_table_candidate",
       "reset_ui_state_for_previous_subpage",
       "route_or_apply_selected_actor_resource_notification_and_peer_cache",
@@ -1228,14 +1265,16 @@
       "search_room_route",
       "set_inactive_auxiliary_descriptor_room_position_and_heading",
       "set_remapped_model_slot_style_word",
+      "show_item_notice_lines",
       "solve_two_link_model_constraint",
-      "swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate",
       "task_slide_door_slot_along_z",
       "task_swing_door_slot",
       "tick_item_ui_mode_three_confirmation_and_bounded_flag_publication_candidate",
+      "tick_upward_falling_pose_work",
       "tick_variant_f_turn_wait",
       "update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate",
-      "update_aligned_actor"
+      "update_aligned_actor",
+      "update_item_text_task"
     ]
   },
   "SLES_533.19": {
@@ -1243,10 +1282,10 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "1d93c427748cc1c8fa88d9da27eb61202379c3fc9cc818be762e28501a801d97",
-    "objects": "a326b976799329aed808439d2dc380f4bcec7445771d1d36e8db1a7cc0c96fc1",
-    "functions": "dfedbe806cfd17e0f9f754969a64ee5cb181039bdc0666171ad58d99046d18f3",
-    "regional": "c2293caa80079eddce5ad0c5b7d216bdd020545d5d24208ed2110c24de69af73",
-    "report": "cb67f076188e24ced45258341c88f2224921f2442474e2ac42b318b50084bf66",
+    "objects": "dca0978216a9df2fe9a697b32e888c06c54173549cfb1f638774fae40a4d5752",
+    "functions": "16ac7360a100cbcd946d386608ccbde01a237458410cc81771da9ca4417b04d7",
+    "regional": "a5882fcc1611097452ba334834d3956f744050bbc50800233d363d30089c7d26",
+    "report": "0ed27419b90453dc0d215e62a5b999073b4926b85a9e41676b8b46fe080894a5",
     "tables": [
       {
         "name": "Job_AskThenTryToOpen",
