@@ -89,6 +89,10 @@ A function is readable when it has:
 - no assembly, except instructions the compiler cannot write (the VU0's and other coprocessors') with a `match:` note
   that says why. A function written wholly in assembly never counts.
 
+The 29 VU1 microprograms are the one exception. They run on the graphics vector unit, are data to the main CPU, and can
+only be written in its assembly. A program counts toward the data total, never toward code or functions, once its `.vu`
+source has named registers, labels and comments and `tools/vu1asm.py` turns it into the original bytes.
+
 Library code and drafts are left out. The progress pages and the map show the score beside the finished count, because
 either number alone misleads.
 

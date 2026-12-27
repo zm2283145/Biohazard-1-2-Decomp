@@ -1,0 +1,168 @@
+/* BOTH GAMES | src > engine > models_and_animation > vu1 > plain_no_texture.vu */
+/* Draws a triangle strip in one flat colour, without texture or lights. Vu1Pkt_Plain builds its header.
+   It works as plain.vu does, but a vertex is a position only and full colour is 255, since no texture is multiplied in. */
+
+.program Vu1Prog_PlainNoTexture
+
+.const CLIP_LAST_3 = 0x3ffff
+.const TO_SCREEN_X = 1
+.const TO_SCREEN_Y = 2
+.const TO_SCREEN_Z = 3
+.const TO_SCREEN_W = 4
+.const TO_CLIP_X = 5
+.const TO_CLIP_Y = 6
+.const TO_CLIP_Z = 7
+.const TO_CLIP_W = 8
+.const HELD_NEW_RGBA = 1020
+.const HELD_NEW_XYZ = 1021
+.const HELD_OLD_RGBA = 1022
+.const HELD_OLD_XYZ = 1023
+.vif nop
+.mpg 0
+
+.reg toScreenX = vf01
+.reg toScreenY = vf02
+.reg toScreenZ = vf03
+.reg toScreenW = vf04
+.reg toClipX = vf05
+.reg toClipY = vf06
+.reg toClipZ = vf07
+.reg toClipW = vf08
+    ; Run once for each model: keep the two matrices in registers.
+        NOP                                         | LQ.xyzw toScreenX, TO_SCREEN_X(vi00)
+        NOP                                         | LQ.xyzw toScreenY, TO_SCREEN_Y(vi00)
+        NOP                                         | LQ.xyzw toScreenZ, TO_SCREEN_Z(vi00)
+        NOP                                         | LQ.xyzw toScreenW, TO_SCREEN_W(vi00)
+        NOP                                         | LQ.xyzw toClipX, TO_CLIP_X(vi00)
+        NOP                                         | LQ.xyzw toClipY, TO_CLIP_Y(vi00)
+        NOP                                         | LQ.xyzw toClipZ, TO_CLIP_Z(vi00)
+        NOP                                         | LQ.xyzw toClipW, TO_CLIP_W(vi00)
+    [E] NOP                                         | NOP
+        NOP                                         | NOP
+
+.reg outside = vi01
+.reg input = vi02
+.reg packet = vi03
+.reg out = vi04
+.reg in = vi05
+.reg kind = vi06
+.reg left = vi07
+.reg gifCount = vi08
+.reg noDraw = vi09
+.reg mask = vi11
+.reg gifTag = vf31
+.reg setting = vf30
+.reg colour = vf28
+
+batch:
+    ; Run for each batch. XTOP gives the half of the double buffer that has just been filled.
+        NOP                                         | XTOP input
+        NOP                                         | IADDIU in, input, 0
+        NOP                                         | IADDIU packet, input, 160
+        NOP                                         | ILWR.x kind, (in)
+        NOP                                         | IADDIU in, in, 1
+        NOP                                         | ILWR.x gifCount, (in)
+        NOP                                         | IADDIU out, packet, 0
+        NOP                                         | IADDIU mask, vi00, 0x7fff
+        NOP                                         | LQ.xyzw gifTag, 0(in)
+        NOP                                         | IAND left, mask, gifCount
+        NOP                                         | IADDIU mask, vi00, 1
+        NOP                                         | IADDIU in, in, 1
+        NOP                                         | IBEQ mask, kind, vertices
+    ; Kind 1 branches to the vertices. The GIF tag goes out first either way.
+        NOP                                         | SQI.xyzw gifTag, (out++)
+
+copy_setting:
+        NOP                                         | LQ.xyzw setting, 0(in)
+        NOP                                         | IADDI left, left, -1
+        NOP                                         | IADDIU in, in, 1
+        NOP                                         | IADDIU out, out, 1
+        NOP                                         | IBNE left, vi00, copy_setting
+        NOP                                         | SQ.xyzw setting, -1(out)
+    ; The colour comes as 0 to 1. Make it 0 to 255.
+        NOP                                         | LQ.xyzw colour, 0(in)
+        NOP                                         | NOP
+        NOP                                         | NOP
+    [I] NOP                                         | LOI 255.0
+        MULi.xyz colour, colour, I                  | NOP
+        NOP                                         | NOP
+        NOP                                         | NOP
+        NOP                                         | NOP
+        MINIi.xyz colour, colour, I                 | NOP
+        NOP                                         | NOP
+        NOP                                         | NOP
+        NOP                                         | NOP
+        FTOI0.xyzw colour, colour                   | NOP
+        NOP                                         | XGKICK packet
+    [E] NOP                                         | NOP
+        NOP                                         | NOP
+        NOP                                         | B batch
+        NOP                                         | NOP
+
+.reg position = vf29
+.reg adc = vi14
+.reg oldRgba = vf09
+.reg oldXyz = vf10
+.reg newRgba = vf11
+.reg newXyz = vf12
+.reg screen = vf25
+.reg clip = vf23
+
+vertices:
+    ; The first position is read ahead of the loop. The tag counts two more vertices: the two held back.
+        NOP                                         | ILW.w noDraw, 0(in)
+        NOP                                         | LQ.xyzw position, 0(in)
+        NOP                                         | IADDIU in, in, 1
+        NOP                                         | IADDIU gifCount, gifCount, 2
+        NOP                                         | ISW.x gifCount, -1(out)
+        MULAx.xyzw ACC, toScreenX, position.x       | NOP
+        MADDAy.xyzw ACC, toScreenY, position.y      | NOP
+        MADDAz.xyzw ACC, toScreenZ, position.z      | NOP
+
+next_vertex:
+    ; The loop starts in the middle of transforming a vertex. Its end does the first part of the next one.
+        MADDw.xyzw screen, toScreenW, vf00w         | IADDIU adc, noDraw, 0
+        MULAx.xyzw ACC, toClipX, position.x         | LQ.xyzw oldRgba, HELD_OLD_RGBA(vi00)
+        MADDAy.xyzw ACC, toClipY, position.y        | LQ.xyzw oldXyz, HELD_OLD_XYZ(vi00)
+        MADDAz.xyzw ACC, toClipZ, position.z        | LQ.xyzw newRgba, HELD_NEW_RGBA(vi00)
+        MADDw.xyzw clip, toClipW, vf00w             | DIV Q, vf00w, screen.w
+        NOP                                         | LQ.xyzw newXyz, HELD_NEW_XYZ(vi00)
+        NOP                                         | SQI.xyzw oldRgba, (out++)
+        NOP                                         | SQI.xyzw oldXyz, (out++)
+    ; Clip the vertex and look at the last three: with any outside, their triangle is not drawn.
+        CLIPw.xyz clip, clip                        | SQ.xyzw newRgba, HELD_OLD_RGBA(vi00)
+        NOP                                         | SQ.xyzw newXyz, HELD_OLD_XYZ(vi00)
+        NOP                                         | ILW.w noDraw, 0(in)
+        MULq.xyzw screen, screen, Q                 | LQ.xyzw position, 0(in)
+        NOP                                         | FCAND vi01, CLIP_LAST_3
+        NOP                                         | IBEQ outside, vi00, store_vertex
+        NOP                                         | IADDIU in, in, 1
+    ; 0x8000, the GS's ADC bit
+        NOP                                         | IADDIU adc, vi00, 0x7fff
+        NOP                                         | IADDIU adc, adc, 1
+
+store_vertex:
+        FTOI4.xyzw screen, screen                   | IADDI left, left, -1
+        NOP                                         | ISW.w adc, HELD_NEW_XYZ(vi00)
+        MULAx.xyzw ACC, toScreenX, position.x       | SQ.xyzw colour, HELD_NEW_RGBA(vi00)
+        MADDAy.xyzw ACC, toScreenY, position.y      | IBNE left, vi00, next_vertex
+        MADDAz.xyzw ACC, toScreenZ, position.z      | SQ.xyz screen, HELD_NEW_XYZ(vi00)
+    ; Send the two held vertices too. They stay held, and begin the next batch.
+        NOP                                         | LQ.xyzw oldRgba, HELD_OLD_RGBA(vi00)
+        NOP                                         | LQ.xyzw oldXyz, HELD_OLD_XYZ(vi00)
+        NOP                                         | LQ.xyzw newRgba, HELD_NEW_RGBA(vi00)
+        NOP                                         | LQ.xyzw newXyz, HELD_NEW_XYZ(vi00)
+        NOP                                         | SQI.xyzw oldRgba, (out++)
+        NOP                                         | SQI.xyzw oldXyz, (out++)
+        NOP                                         | SQI.xyzw newRgba, (out++)
+        NOP                                         | SQI.xyzw newXyz, (out++)
+        NOP                                         | NOP
+        NOP                                         | NOP
+        NOP                                         | NOP
+    ; Hand the packet to the GS and wait for the next batch.
+    [E] NOP                                         | XGKICK packet
+        NOP                                         | NOP
+        NOP                                         | B batch
+        NOP                                         | NOP
+.vif base 9
+.vif offset 504

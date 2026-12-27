@@ -35,7 +35,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import eegcc  # noqa: E402
 import folders  # noqa: E402
-import mwo_sections  # noqa: E402
+import mwo_sections
+import vu1asm  # noqa: E402
 CROSS = os.environ.get("CROSS", "mips-linux-gnu-")
 SHARED_NAMES = "f1"                # the game whose names shared C uses (File 2's twins are renamed to match)
 ADDR_NAME = re.compile(r"(func|D|jtbl)_([0-9A-F]{6,8})")
@@ -558,6 +559,19 @@ def assemble_sources(label, b):
         if not obj.exists() or obj.stat().st_mtime < src.stat().st_mtime:
             run_as(src, obj)
         out.append((rel, obj, "own"))
+    # VU1 microprograms: data to the main CPU, one object each, placed at its symbol's address like C data
+    for src, shared in sources(label, "*.vu"):
+        rel = src.relative_to(ROOT)
+        obj = b / "c" / (rel.as_posix().replace("/", "_") + ".o")
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        if not obj.exists() or obj.stat().st_mtime < max(src.stat().st_mtime, Path(vu1asm.__file__).stat().st_mtime):
+            listing = obj.with_suffix(".s")
+            try:
+                listing.write_text(vu1asm.gas(src))
+            except ValueError as error:
+                sys.exit(f"[{label}] {rel}: {error}")
+            run_as(listing, obj)
+        out.append((rel, obj, "shared" if shared else "own"))
     return out
 
 

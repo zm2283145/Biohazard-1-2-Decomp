@@ -6,6 +6,9 @@ This is a fan preservation project. These rules keep it on the safe side of what
 1. **Never commit or distribute game data:** no disc images, executables, IOP modules, assets, extracted
    files, disassembly or prebuilt binaries of the game or the PC build that contain game code. `tools/firewall.py`
    enforces the obvious cases in CI and as a pre-commit hook (`python -I tools/firewall.py --install`).
+   One exception, decided on 2026-12-27: the 29 VU1 microprograms may be in the repository as readable source (`.vu`
+   files), because no compiler makes them. Each needs named registers, labels and comments that say what it does.
+   A raw instruction listing of them is still disassembly and stays out.
 2. **Users bring their own discs.** Builds start from the user's dump, verified by sha1.
 3. **No money.** No donations tied to the port, no paid builds, no ads.
 4. **No leaked material.** Don't use leaked source code, SDKs or debug builds you don't legitimately have.

@@ -121,11 +121,11 @@ ALIGNMENT = "linker/alignment"       # the unit of the zeros the linker puts bet
 
 def is_data_only_source(module, source, code_sources):
     if (not isinstance(source, str) or source in code_sources or ".." in source
-            or not source.startswith(("src/", "libraries/")) or not source.endswith(".c")):
+            or not source.startswith(("src/", "libraries/")) or not source.endswith((".c", ".vu"))):
         return False
     p = folders.ROOT / source
     return (p.is_file() and folders.program_of(source) == module
-            and not csource.parse(source, p.read_text(errors='replace')).functions)
+            and (source.endswith(".vu") or not csource.parse(source, p.read_text(errors='replace')).functions))
 
 
 def section_sizes(module, rows, tables, data_ranges):

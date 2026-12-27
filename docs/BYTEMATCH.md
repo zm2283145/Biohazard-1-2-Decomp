@@ -93,6 +93,8 @@ Everything else stays in the totals, including alignment padding and the VU1 mic
   zeros that round a program's file up to 128 bytes follow the same rule. These bytes are in the
   `linker/alignment` units. Any other gap is copied from the disc and earns nothing. The US and PAL reports do not
   measure alignment yet.
+* **VU1 microprograms** (`src/engine/models_and_animation/vu1/*.vu`) earn data credit when `tools/vu1asm.py` turns
+  the commented source into the original bytes. They never count as code or functions.
   Headers, ELF tails and BSS are outside both bars.
 * **Functions** counts every C function in the target outside DNAS. Handwritten assembly routines (including inline assembly functions in C
   files) and `nop` padding are excluded from both numerator and denominator, matching

@@ -13279,3 +13279,13 @@ bind_actor_or_common_spk_subtables = 0x00684FC0; // type:func
 // Shared 2*pi literal in SLPM_654.28 main .sdata2
 kTwoPiWalk67 = 0x00239D30;
 dtx_svr = 0x001FEBD0;
+Vu1Prog_Plain = 0x001DB910;
+Vu1Prog_PlainNoTexture = 0x001DBC30;
+Vu1Prog_Fade = 0x001DBF30;
+Vu1Prog_FadeNoTexture = 0x001DC220;
+Vu1Prog_ScrollFlat = 0x001DC4D0;
+Vu1Prog_Scroll = 0x001DC810;
+Vu1Prog_FadeScroll = 0x001DCB00;
+Vu1Prog_FadeScrollFog = 0x001DCE00;
+Vu1Prog_Dir3ScrollFog = 0x001E96D0;
+Vu1Prog_Dir3Scroll = 0x001E9AD0;

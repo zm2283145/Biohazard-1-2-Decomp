@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import build
+import vu1asm
 import mwo_sections
 
 
@@ -112,6 +113,17 @@ D_00200010:
         self.assertEqual(found("0, 7, 0"), [])                          # not zeros
         self.assertEqual(found("0, 0, D_00200010"), [])                 # a pointer
         self.assertEqual(found("0, 0, 0", label=".global D_00200004\nD_00200004:\n"), [])   # something uses it
+
+    def test_vu1_assembler(self):
+        head = ".program p\n.reg pos = vf02\n.reg n = vi03\n.const AT = 1021\n.vif nop\n.mpg 0\n"
+        body = ("loop:\n    MULAx.xyzw ACC, vf01, pos.x | LQ.xyzw pos, AT(vi00)\n    [I] NOP | LOI 128.0\n"
+                "    NOP | IBNE n, vi00, loop\n    [E] NOP | NOP  ; done\n")
+        packet = vu1asm.Source(head + body + "").assemble()
+        self.assertEqual(packet[:16].hex(), "0200006000000000" "00000000" "0000044a")
+        self.assertEqual(packet[16:48].hex(), "fd03e201bc09e201" "00000043ff020080" "fd070352ff020000" "3c030080ff020040")
+        for bad in ("NOP | LQ.xyzw n, 0(vi00)", "NOP | B nowhere", "NOP | LOI 1.0", "NOP | IADDI n, n, 16", "NOP"):
+            with self.assertRaises(ValueError):
+                vu1asm.Source(head + bad + "\n").assemble()
 
     def test_gnu_and_mwcc_global_data_renaming(self):
         asm = """.section .data, "aw"

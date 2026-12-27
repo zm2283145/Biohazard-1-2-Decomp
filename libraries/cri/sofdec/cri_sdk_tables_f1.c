@@ -522,14 +522,14 @@ extern char text_ADXENC_DLL_Ver_1_09_Oct_6_2004[];
 extern unsigned char D_001D9B00[];
 extern unsigned char D_001DA800[];
 extern unsigned char D_001DADD0[];
-extern unsigned char D_001DB910[];
-extern unsigned char D_001DBC30[];
-extern unsigned char D_001DBF30[];
-extern unsigned char D_001DC220[];
-extern unsigned char D_001DC4D0[];
-extern unsigned char D_001DC810[];
-extern unsigned char D_001DCB00[];
-extern unsigned char D_001DCE00[];
+extern unsigned char Vu1Prog_Plain[];
+extern unsigned char Vu1Prog_PlainNoTexture[];
+extern unsigned char Vu1Prog_Fade[];
+extern unsigned char Vu1Prog_FadeNoTexture[];
+extern unsigned char Vu1Prog_ScrollFlat[];
+extern unsigned char Vu1Prog_Scroll[];
+extern unsigned char Vu1Prog_FadeScroll[];
+extern unsigned char Vu1Prog_FadeScrollFog[];
 extern unsigned char D_001DD160[];
 extern unsigned char D_001DD800[];
 extern unsigned char D_001DE480[];
@@ -546,8 +546,8 @@ extern unsigned char D_001E4C10[];
 extern unsigned char D_001E6380[];
 extern unsigned char D_001E8000[];
 extern unsigned char D_001E8BA0[];
-extern unsigned char D_001E96D0[];
-extern unsigned char D_001E9AD0[];
+extern unsigned char Vu1Prog_Dir3ScrollFog[];
+extern unsigned char Vu1Prog_Dir3Scroll[];
 extern unsigned char D_001F0200[];
 extern unsigned char D_00200010[];
 extern unsigned char D_00200160[];
@@ -1172,47 +1172,47 @@ unsigned int gVu1ProgInfo02[12] = {
 };
 
 unsigned int gVu1ProgInfo03[12] = {
-    (unsigned int)D_001DB910, 0x00000000U, 0x00000000U, 0x00000308U, (unsigned int)Vu1Pkt_Plain,
+    (unsigned int)Vu1Prog_Plain, 0x00000000U, 0x00000000U, 0x00000308U, (unsigned int)Vu1Pkt_Plain,
     0x00000000U, 0x00000004U, 0x00000000U, 0x00000C80U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo04[12] = {
-    (unsigned int)D_001DBC30, 0x00000000U, 0x00000000U, 0x000002E8U, (unsigned int)Vu1Pkt_Plain,
+    (unsigned int)Vu1Prog_PlainNoTexture, 0x00000000U, 0x00000000U, 0x000002E8U, (unsigned int)Vu1Pkt_Plain,
     0x00000001U, 0x00000006U, 0x00000001U, 0x00000A00U, 0x437F0000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo05[12] = {
-    (unsigned int)D_001DBF30, 0x00000000U, 0x00000000U, 0x000002D0U, (unsigned int)Vu1Pkt_Fade, 0x00000003U,
+    (unsigned int)Vu1Prog_Fade, 0x00000000U, 0x00000000U, 0x000002D0U, (unsigned int)Vu1Pkt_Fade, 0x00000003U,
     0x00000005U, 0x00000000U, 0x00000F80U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo06[12] = {
-    (unsigned int)D_001DC220, 0x00000000U, 0x00000000U, 0x00000298U, (unsigned int)Vu1Pkt_Fade, 0x00000004U,
+    (unsigned int)Vu1Prog_FadeNoTexture, 0x00000000U, 0x00000000U, 0x00000298U, (unsigned int)Vu1Pkt_Fade, 0x00000004U,
     0x00000007U, 0x00000001U, 0x00000F80U, 0x437F0000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo07[12] = {
-    (unsigned int)D_001E9AD0, 0x00000000U, 0x00000000U, 0x00000390U, (unsigned int)Vu1Pkt_Dir3Scroll,
+    (unsigned int)Vu1Prog_Dir3Scroll, 0x00000000U, 0x00000000U, 0x00000390U, (unsigned int)Vu1Pkt_Dir3Scroll,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000F80U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo08[12] = {
-    (unsigned int)D_001DC4D0, 0x00000000U, 0x00000000U, 0x00000320U, (unsigned int)Vu1Pkt_Scroll,
+    (unsigned int)Vu1Prog_ScrollFlat, 0x00000000U, 0x00000000U, 0x00000320U, (unsigned int)Vu1Pkt_Scroll,
     0x00000000U, 0x00000004U, 0x00000000U, 0x00000C80U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo09[12] = {
-    (unsigned int)D_001DC810, 0x00000000U, 0x00000000U, 0x000002D8U, (unsigned int)Vu1Pkt_Scroll,
+    (unsigned int)Vu1Prog_Scroll, 0x00000000U, 0x00000000U, 0x000002D8U, (unsigned int)Vu1Pkt_Scroll,
     0x00000003U, 0x00000005U, 0x00000000U, 0x00000FA0U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo0A[12] = {
-    (unsigned int)D_001DCB00, 0x00000000U, 0x00000000U, 0x000002E8U, (unsigned int)Vu1Pkt_FadeScroll,
+    (unsigned int)Vu1Prog_FadeScroll, 0x00000000U, 0x00000000U, 0x000002E8U, (unsigned int)Vu1Pkt_FadeScroll,
     0x00000003U, 0x00000005U, 0x00000000U, 0x00000F00U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int gVu1ProgInfo0B[12] = {
-    (unsigned int)D_001E96D0, 0x00000000U, 0x00000000U, 0x000003E0U, (unsigned int)Vu1Pkt_Dir3ScrollFog,
+    (unsigned int)Vu1Prog_Dir3ScrollFog, 0x00000000U, 0x00000000U, 0x000003E0U, (unsigned int)Vu1Pkt_Dir3ScrollFog,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000F80U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 
@@ -1223,7 +1223,7 @@ unsigned int gVu1ProgInfo0C[12] = {
 };
 
 unsigned int gVu1ProgInfo0D[12] = {
-    (unsigned int)D_001DCE00, 0x00000000U, 0x00000000U, 0x00000348U, (unsigned int)Vu1Pkt_FadeScrollFog,
+    (unsigned int)Vu1Prog_FadeScrollFog, 0x00000000U, 0x00000000U, 0x00000348U, (unsigned int)Vu1Pkt_FadeScrollFog,
     0x00000003U, 0x00000005U, 0x00000000U, 0x00000F00U, 0x43000000U, 0x00000000U, 0x00000000U,
 };
 

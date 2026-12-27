@@ -160,8 +160,8 @@ def input_digest():
     digest = hashlib.sha256()
     files = [ROOT / "config/versions.json", ROOT / "tools/compilers.json", ROOT / "configure.py"]
     files.extend(ROOT / "tools" / (name + ".py") for name in
-                 ("build", "bytematch", "csource", "outbreak_report", "eegcc", "mwo_sections", "folders", "functions"))
-    for directory, patterns in [("src", ("*.c", "*.s")), ("libraries", ("*.c", "*.s")), ("include", ("*.h",))]:
+                 ("build", "bytematch", "csource", "outbreak_report", "eegcc", "mwo_sections", "folders", "functions", "vu1asm"))
+    for directory, patterns in [("src", ("*.c", "*.s", "*.vu")), ("libraries", ("*.c", "*.s")), ("include", ("*.h",))]:
         for pattern in patterns:
             files.extend((ROOT / directory).rglob(pattern))
     for spec in VERSIONS.values():

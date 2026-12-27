@@ -1,0 +1,184 @@
+/* BOTH GAMES | src > engine > models_and_animation > vu1 > plain.vu */
+/* Draws a textured triangle strip in one flat colour, without lights. Vu1Pkt_Plain builds its header.
+   A batch starts with its kind. Kind 1 is vertices: a GIF tag, then a position and a texture coordinate for each. The
+   position's w is the GS "do not draw" bit. Any other kind is a GIF tag and GS register settings, which are passed on,
+   then the colour for the vertices that follow.
+   The last two vertices of a batch are held back and sent with the next one, so a strip can go on across batches. */
+
+.program Vu1Prog_Plain
+
+.const CLIP_LAST_3 = 0x3ffff
+.const TO_SCREEN_X = 1
+.const TO_SCREEN_Y = 2
+.const TO_SCREEN_Z = 3
+.const TO_SCREEN_W = 4
+.const TO_CLIP_X = 5
+.const TO_CLIP_Y = 6
+.const TO_CLIP_Z = 7
+.const TO_CLIP_W = 8
+.const HELD_NEW_ST = 1018
+.const HELD_NEW_RGBA = 1019
+.const HELD_NEW_XYZ = 1020
+.const HELD_OLD_ST = 1021
+.const HELD_OLD_RGBA = 1022
+.const HELD_OLD_XYZ = 1023
+.vif nop
+.mpg 0
+
+.reg toScreenX = vf01
+.reg toScreenY = vf02
+.reg toScreenZ = vf03
+.reg toScreenW = vf04
+.reg toClipX = vf05
+.reg toClipY = vf06
+.reg toClipZ = vf07
+.reg toClipW = vf08
+    ; Run once for each model: keep the two matrices in registers.
+        NOP                                         | LQ.xyzw toScreenX, TO_SCREEN_X(vi00)
+        NOP                                         | LQ.xyzw toScreenY, TO_SCREEN_Y(vi00)
+        NOP                                         | LQ.xyzw toScreenZ, TO_SCREEN_Z(vi00)
+        NOP                                         | LQ.xyzw toScreenW, TO_SCREEN_W(vi00)
+        NOP                                         | LQ.xyzw toClipX, TO_CLIP_X(vi00)
+        NOP                                         | LQ.xyzw toClipY, TO_CLIP_Y(vi00)
+        NOP                                         | LQ.xyzw toClipZ, TO_CLIP_Z(vi00)
+        NOP                                         | LQ.xyzw toClipW, TO_CLIP_W(vi00)
+    [E] NOP                                         | NOP
+        NOP                                         | NOP
+
+.reg outside = vi01
+.reg input = vi02
+.reg packet = vi03
+.reg out = vi04
+.reg in = vi05
+.reg kind = vi06
+.reg left = vi07
+.reg gifCount = vi08
+.reg noDraw = vi09
+.reg mask = vi11
+.reg gifTag = vf31
+.reg setting = vf30
+.reg colour = vf27
+.reg colourInt = vf29
+.reg alpha = vi15
+
+batch:
+    ; Run for each batch. XTOP gives the half of the double buffer that has just been filled.
+        NOP                                         | XTOP input
+        NOP                                         | IADDIU in, input, 0
+        NOP                                         | IADDIU packet, input, 200
+        NOP                                         | ILWR.x kind, (in)
+        NOP                                         | IADDIU in, in, 1
+        NOP                                         | ILWR.x gifCount, (in)
+        NOP                                         | IADDIU out, packet, 0
+        NOP                                         | IADDIU mask, vi00, 0x7fff
+        NOP                                         | LQ.xyzw gifTag, 0(in)
+        NOP                                         | IAND left, mask, gifCount
+        NOP                                         | IADDIU mask, vi00, 1
+        NOP                                         | IADDIU in, in, 1
+        NOP                                         | IBEQ mask, kind, vertices
+    ; Kind 1 branches to the vertices. The GIF tag goes out first either way.
+        NOP                                         | SQI.xyzw gifTag, (out++)
+
+copy_setting:
+        NOP                                         | LQI.xyzw setting, (in++)
+        NOP                                         | IADDI left, left, -1
+        NOP                                         | IADDIU out, out, 1
+        NOP                                         | IBNE left, vi00, copy_setting
+        NOP                                         | SQ.xyzw setting, -1(out)
+    ; The colour comes as 0 to 1. The GS wants 128 for full, and alpha is kept as it came.
+        NOP                                         | LQ.xyzw colour, 0(in)
+        NOP                                         | NOP
+        NOP                                         | NOP
+    [I] NOP                                         | LOI 128.0
+        FTOI0.xyzw colourInt, colour                | NOP
+        MULi.xyzw colour, colour, I                 | NOP
+        NOP                                         | NOP
+        NOP                                         | NOP
+        NOP                                         | MTIR alpha, colourInt.w
+        MINIi.xyzw colour, colour, I                | NOP
+        NOP                                         | NOP
+        NOP                                         | NOP
+        NOP                                         | NOP
+        FTOI0.xyzw colour, colour                   | XGKICK packet
+    [E] NOP                                         | NOP
+        NOP                                         | NOP
+        NOP                                         | B batch
+        NOP                                         | NOP
+
+.reg position = vf29
+.reg st = vf31
+.reg oldSt = vf16
+.reg oldRgba = vf17
+.reg oldXyz = vf18
+.reg newSt = vf19
+.reg newRgba = vf20
+.reg newXyz = vf21
+.reg screen = vf25
+.reg clip = vf23
+.reg stq = vf28
+
+vertices:
+    ; Two more vertices than the tag says: the two held back from the last batch.
+        NOP                                         | IADDIU gifCount, gifCount, 2
+        NOP                                         | ISW.x gifCount, -1(out)
+
+next_vertex:
+    ; One vertex: a position and a texture coordinate. The oldest held vertex goes out, the newer one
+    ; moves up and this one takes its place.
+        NOP                                         | LQ.xyzw position, 0(in)
+        NOP                                         | ILW.w noDraw, 0(in)
+        NOP                                         | LQ.xyzw st, 1(in)
+        NOP                                         | IADDIU in, in, 2
+        MULAx.xyzw ACC, toScreenX, position.x       | LQ.xyzw oldSt, HELD_OLD_ST(vi00)
+        MADDAy.xyzw ACC, toScreenY, position.y      | LQ.xyzw oldRgba, HELD_OLD_RGBA(vi00)
+        MADDAz.xyzw ACC, toScreenZ, position.z      | LQ.xyzw oldXyz, HELD_OLD_XYZ(vi00)
+        MADDw.xyzw screen, toScreenW, vf00w         | LQ.xyzw newSt, HELD_NEW_ST(vi00)
+        MULAx.xyzw ACC, toClipX, position.x         | LQ.xyzw newRgba, HELD_NEW_RGBA(vi00)
+        MADDAy.xyzw ACC, toClipY, position.y        | IADDI left, left, -1
+        MADDAz.xyzw ACC, toClipZ, position.z        | NOP
+        MADDw.xyzw clip, toClipW, vf00w             | DIV Q, vf00w, screen.w
+        NOP                                         | LQ.xyzw newXyz, HELD_NEW_XYZ(vi00)
+        NOP                                         | SQI.xyzw oldSt, (out++)
+        NOP                                         | SQI.xyzw oldRgba, (out++)
+    ; Clip the vertex and look at the last three: with any outside, their triangle is not drawn.
+        CLIPw.xyz clip, clip                        | SQI.xyzw oldXyz, (out++)
+        NOP                                         | SQ.xyzw newSt, HELD_OLD_ST(vi00)
+        NOP                                         | ISW.w alpha, HELD_NEW_RGBA(vi00)
+    ; Divide by w. The texture coordinate is divided too, for the GS's perspective correction.
+        MULq.xyzw screen, screen, Q                 | SQ.xyz colour, HELD_NEW_RGBA(vi00)
+        MULq.xyz stq, st, Q                         | FCAND vi01, CLIP_LAST_3
+        NOP                                         | IBEQ outside, vi00, store_vertex
+        NOP                                         | SQ.xyzw newRgba, HELD_OLD_RGBA(vi00)
+    ; 0x8000, the GS's ADC bit
+        NOP                                         | IADDIU noDraw, vi00, 0x7fff
+        NOP                                         | IADDIU noDraw, noDraw, 1
+
+store_vertex:
+        FTOI4.xyzw screen, screen                   | SQ.xyzw newXyz, HELD_OLD_XYZ(vi00)
+        NOP                                         | SQ.xyzw stq, HELD_NEW_ST(vi00)
+        NOP                                         | ISW.w noDraw, HELD_NEW_XYZ(vi00)
+        NOP                                         | IBNE left, vi00, next_vertex
+        NOP                                         | SQ.xyz screen, HELD_NEW_XYZ(vi00)
+    ; Send the two held vertices too. They stay held, and begin the next batch.
+        NOP                                         | LQ.xyzw oldSt, HELD_OLD_ST(vi00)
+        NOP                                         | LQ.xyzw oldRgba, HELD_OLD_RGBA(vi00)
+        NOP                                         | LQ.xyzw oldXyz, HELD_OLD_XYZ(vi00)
+        NOP                                         | LQ.xyzw newSt, HELD_NEW_ST(vi00)
+        NOP                                         | LQ.xyzw newRgba, HELD_NEW_RGBA(vi00)
+        NOP                                         | LQ.xyzw newXyz, HELD_NEW_XYZ(vi00)
+        NOP                                         | SQI.xyzw oldSt, (out++)
+        NOP                                         | SQI.xyzw oldRgba, (out++)
+        NOP                                         | SQI.xyzw oldXyz, (out++)
+        NOP                                         | SQI.xyzw newSt, (out++)
+        NOP                                         | SQI.xyzw newRgba, (out++)
+        NOP                                         | SQI.xyzw newXyz, (out++)
+        NOP                                         | NOP
+        NOP                                         | NOP
+        NOP                                         | NOP
+    ; Hand the packet to the GS and wait for the next batch.
+    [E] NOP                                         | XGKICK packet
+        NOP                                         | NOP
+        NOP                                         | B batch
+        NOP                                         | NOP
+.vif base 9
+.vif offset 504
