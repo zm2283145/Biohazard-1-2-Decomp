@@ -36,6 +36,9 @@ typedef struct UsResult {
     u8 status;          /* 0 done, 0x27 failed */
     u8 more;            /* 1 while more of the list is to come */
     u16 left;           /* how much more */
+    s32 unk4;
+    s32 unk8;
+    s32 number;         /* 0x0C the request's number */
 } UsResult;
 typedef struct UsPlaceList {
     u8 unk0[8];
@@ -487,6 +490,7 @@ void UsLobby_OnGameCreated(UsResult *result, UsCreated *made) {
 }
 
 extern u8 gUsPlaceFlag;                         /* 0x67B912: cleared when the player has left every place */
+extern u8 gUsGameState;                         /* 0x679351 */
 int Room_RequestLeave(void (*cb)());            /* 0x587C50 */
 int UsLobby_RequestLobbyLeave(void (*cb)());    /* 0x587330 */
 
@@ -618,8 +622,6 @@ void UsLobby_OnJob7(UsResult *result) {
     }
 }
 
-extern u8 gUsGameState;                         /* 0x679351 */
-
 /* The game the player is in starts: tells the lobby's event handler. */
 int UsLobby_GameStarts(void) {
     gUsGameState = 3;
@@ -694,6 +696,212 @@ int cnLBS_Read_MatchEntryJoinUser(int room, int cb) {
     US(u8, 0x12A0) = 0;
     UsLobby_ReportResult(cb);
     return 0;
+}
+
+extern void (*gUsLeaveDone)();                  /* 0x679364 */
+int UsNet_LeaveWorld(int connection, void (*cb)());     /* 0x1E259C */
+int UsNet_LeaveGame(int connection, void (*cb)());      /* 0x1E26FC */
+int UsNet_SetGameValue(int connection, int tag, void *value, int size, int unk, void (*cb)());  /* 0x1E285C */
+int cnLBS_PlazaEntry(int id, void (*cb)());
+
+/* The library's answer when the player leaves a lobby (cnLBS_LobbyExit): passed on as the Japanese server's answer
+   would be. */
+void UsLobby_OnLobbyExit(UsResult *result) {
+    if (result->status == 0) {
+        US(s8, 0x12A0) = 0;
+        UsLobby_ClearPlace(1);
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+    }
+    US(u16, 0x129C) = result->number;
+    US(u16, 0x129A) = 2;
+    US(u16, 0x1298) = __cnet_SendReq_PieceExit(1);
+    _cnet_Return_CallBack(0);
+}
+
+/* The library's answer when the player leaves a lobby of the second plaza: the player goes back to that plaza. */
+void UsLobby_OnLobbyExitToPlaza(UsResult *result) {
+    if (result->status == 0) {
+        US(s8, 0x12A0) = 0;
+        UsLobby_ClearPlace(1);
+        cnLBS_PlazaEntry(2, gUsLeaveDone);
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+        UsLobby_ReportResult((int)gUsLeaveDone);
+    }
+}
+
+/* Leaves the lobby the player is in; cb is the callback. Returns the request's slot, -1 when none is free.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server. */
+int cnLBS_LobbyExit(void (*cb)()) {
+    int slot;
+    int seq;
+    u8 plaza = US(u8, 0x3BDA);
+
+    if (plaza == 1) {
+        slot = __cnetSub_Set_BgProcess(1, 0, cb);
+        if (slot != -1) {
+                seq = __cnet_SendReq_PieceExit(1);
+            CnetSys_w.bg[slot].rcmd = seq;
+            CnetSys_w.bg[slot].cmd = UsNet_LeaveWorld(US(s32, 0x35500), UsLobby_OnLobbyExit);
+            return slot;
+        }
+        return -1;
+    } else if (plaza == 2) {
+        gUsLeaveDone = cb;
+        UsNet_LeaveWorld(US(s32, 0x35500), UsLobby_OnLobbyExitToPlaza);
+        return 0;
+    }
+    return -1;
+}
+
+/* The library's answer to UsLobby_RequestLobbyLeave; the same code as UsLobby_OnLobbyExit. */
+void UsLobby_OnLobbyLeave(UsResult *result) {
+    if (result->status == 0) {
+        US(s8, 0x12A0) = 0;
+        UsLobby_ClearPlace(1);
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+    }
+    US(u16, 0x129C) = result->number;
+    US(u16, 0x129A) = 2;
+    US(u16, 0x1298) = __cnet_SendReq_PieceExit(1);
+    _cnet_Return_CallBack(0);
+}
+
+/* Leaves the lobby as a step of leaving everything (burst job 12); cb is the callback. Returns the request's slot,
+   -1 when none is free. */
+int UsLobby_RequestLobbyLeave(void (*cb)()) {
+    int slot = __cnetSub_Set_BgProcess(1, 0, cb);
+    int seq;
+
+    if (slot != -1) {
+        seq = __cnet_SendReq_PieceExit(1);
+        CnetSys_w.bg[slot].rcmd = seq;
+        CnetSys_w.bg[slot].cmd = UsNet_LeaveWorld(US(s32, 0x35500), UsLobby_OnLobbyLeave);
+        return slot;
+    }
+    return -1;
+}
+
+/* Does nothing: the callback of a request whose answer nobody waits for. */
+void UsLobby_OnNothing(void) {
+}
+
+/* The library's answer when the player leaves a game. */
+void UsLobby_OnRoomLeave(UsResult *result) {
+    if (result->status == 0) {
+        US(s8, 0x12A0) = 0;
+        UsLobby_ClearPlace(2);
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+    }
+    US(u16, 0x129C) = result->number;
+    US(u16, 0x129A) = 2;
+    US(u16, 0x1298) = __cnet_SendReq_PieceExit(2);
+    _cnet_Return_CallBack(0);
+}
+
+/* Leaves the room; cb is the callback. Without a game there is nothing to leave and the answer is ready at once.
+   The player who made the game first sets bit 30 of its 'STAT' value, which takes it off the list of games.
+   Returns the request's slot, -1 when none is free.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server. */
+int Room_RequestLeave(void (*cb)()) {
+    CNET_RES res;
+    int value;
+    int slot;
+    int seq;
+
+    if (gUsGameState == 0) {
+        UsLobby_ClearPlace(2);
+        res.val = 0;
+        cb(&res, &res);
+        return 0;
+    }
+    slot = __cnetSub_Set_BgProcess(1, 0, cb);
+    if (slot != -1) {
+        gUsGameState = 3;
+        if (gUsInGame != 0) {
+            value = 0x40000000;
+            UsNet_SetGameValue(US(s32, 0x35500), 0x53544154, &value, 4, 0, UsLobby_OnNothing);
+        }
+        seq = __cnet_SendReq_PieceExit(2);
+        CnetSys_w.bg[slot].rcmd = seq;
+        CnetSys_w.bg[slot].cmd = UsNet_LeaveGame(US(s32, 0x35500), UsLobby_OnRoomLeave);
+        return slot;
+    }
+    return -1;
+}
+
+void UsFront_CountChanged(CNET_RES *unused);    /* 0x59A1C0 */
+int UsNet_WatchWorldValue(int connection, int world, int tag, void (*cb)());   /* 0x1E2D60 */
+int UsNet_EnterWorld(int connection, int world, void (*cb)());                  /* 0x1E1F1C */
+
+typedef struct UsWorldValue {
+    s32 world;
+    s32 tag;
+    s32 value;
+} UsWorldValue;
+
+/* The library's news of a value of a world. While the player is in the second plaza and in no lobby, that plaza's
+   'USER' value is its number of players. */
+void UsLobby_OnPlazaValue(UsResult *result, UsWorldValue *news) {
+    CNET_RES res;
+
+    if (result->status == 0) {
+        US(s8, 0x12A0) = 0;
+        if (US(u8, 0x3BDA) == 2 && US(u8, 0x3BDB) == 0 && news->world == UsSys.plazaWorld.id
+                && news->tag == 0x55534552) {
+            UsSys.plazaWorld.players = news->value;
+            CnetSys_w.plaza[1].ja = news->value;
+            UsFront_CountChanged(&res);
+        }
+    }
+}
+
+/* The library's answer when the player enters the second plaza: passed on as the Japanese server's answer would
+   be, and the plaza's number of players is watched from now on. */
+void UsLobby_OnPlazaEntry(UsResult *result) {
+    if (result->status == 0) {
+        US(s8, 0x12A0) = 0;
+        __cnet_SetEntryFloorInfo(0);
+        UsNet_WatchWorldValue(US(s32, 0x35500), UsSys.plazaWorld.id, 0x55534552, UsLobby_OnPlazaValue);
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+    }
+    US(u16, 0x129C) = result->number;
+    US(u16, 0x129A) = 2;
+    US(u16, 0x1298) = __cnet_SendReq_PieceEntry(0, 0);
+    _cnet_Return_CallBack(0);
+}
+
+/* Enters plaza id; cb is the callback. The first plaza is not a place of the US service, so the answer is ready at
+   once; the second is the world found by burst job 2. Returns the request's slot, -1 when none is free.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server/net_levels_enter.c. */
+int cnLBS_PlazaEntry(int id, void (*cb)()) {
+    CNET_RES res;
+    int slot;
+    int seq;
+    u16 plaza = id;
+
+    if (plaza == 1) {
+        UsLobby_SetEntering(0, id);
+        __cnet_SetEntryFloorInfo(0);
+        res.val = 0;
+        cb(&res, &res);
+        return 0;
+    } else if (plaza == 2) {
+        slot = __cnetSub_Set_BgProcess(1, 0, cb);
+        if (slot != -1) {
+            seq = __cnet_SendReq_PieceEntry(0, id);
+            CnetSys_w.bg[slot].rcmd = seq;
+            CnetSys_w.bg[slot].cmd = UsNet_EnterWorld(US(s32, 0x35500), UsSys.plazaWorld.id, UsLobby_OnPlazaEntry);
+            UsLobby_SetEntering(0, id);
+            return slot;
+        }
+        return -1;
+    }
+    return -1;
 }
 
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The
