@@ -63,8 +63,7 @@ compiled functions that nobody has listed or matched (354 in File 1 and 528 in F
 the same library routines repeated) and scrambled code and data. The function lists in
 [PROGRESS.md](../PROGRESS.md) still count DNAS's own listed functions.
 
-Everything else stays in the totals. That includes alignment padding and the VU1 microcode, which are part of the data
-total and earn no credit.
+Everything else stays in the totals, including alignment padding and the VU1 microcode.
 
 ## Reading the bars
 
@@ -87,7 +86,13 @@ total and earn no credit.
   globals) linked into `.load0` at the retail address that survive the full file comparison. The source that owns the section gets those
   bytes. They count as fully linked data only when that source also has matched functions and all of its
   known functions match; standalone data-only units earn matched data without counting as complete units.
-  Alignment gaps, original assembly and constants checked in NOLOAD sections earn no data credit.
+  Original assembly and constants checked in NOLOAD sections earn no data credit.
+* **Alignment** between C data objects earns data credit only where the linker makes it. The link script then holds
+  `ALIGN(n)` instead of the original's bytes, where `n` is the alignment the compiler gave the next object. The
+  gap must be zeros with no symbol or pointer inside, and the next object must land on its original address. The
+  zeros that round a program's file up to 128 bytes follow the same rule. These bytes are in the
+  `linker/alignment` units. Any other gap is copied from the disc and earns nothing. The US and PAL reports do not
+  measure alignment yet.
   Headers, ELF tails and BSS are outside both bars.
 * **Functions** counts every C function in the target outside DNAS. Handwritten assembly routines (including inline assembly functions in C
   files) and `nop` padding are excluded from both numerator and denominator, matching

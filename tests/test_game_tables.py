@@ -87,6 +87,32 @@ D_00200028:
                 build.splice_game_data(bad, self.live, self.tables, folder, 0x200000, 0, [])
 
 
+    def test_linker_makes_only_the_zeros_alignment_explains(self):
+        def found(words, address=0x200010, align=16, label=""):
+            asm = f""".section .data, "aw"
+.global D_00200000
+D_00200000:
+    .word 1
+{label}    .word {words}
+.global D_00200010
+D_00200010:
+    .word 2, 3
+"""
+            tables = [(self.obj, ".data.a", 0x200000, 4), (self.obj, ".data.b", address, 8)]
+            with (TemporaryDirectory() as tmp,
+                  patch.object(mwo_sections, "section_alignments", return_value={".data.b": align})):
+                src = Path(tmp) / "x.data.s"
+                src.write_text(asm)
+                pads = []
+                pieces = build.splice_game_data(src, [t[:3] for t in tables], tables, Path(tmp), 0x200000, 0, [], pads=pads)
+                self.assertEqual(any(sec == ".gap_200004" for _, sec, _ in pieces), not pads)
+                return pads
+        self.assertEqual(found("0, 0, 0"), [(0x200004, 12, 16)])
+        self.assertEqual(found("0, 0, 0", align=8), [])                 # 8 would put the object at 0x200008
+        self.assertEqual(found("0, 7, 0"), [])                          # not zeros
+        self.assertEqual(found("0, 0, D_00200010"), [])                 # a pointer
+        self.assertEqual(found("0, 0, 0", label=".global D_00200004\nD_00200004:\n"), [])   # something uses it
+
     def test_gnu_and_mwcc_global_data_renaming(self):
         asm = """.section .data, "aw"
 .global first_tbl

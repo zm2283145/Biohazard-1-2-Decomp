@@ -255,6 +255,8 @@ JT_PLACED = []
 DATA_PLACED = []
 # (object, section, address, size) from a verified game overlay. No alignment padding.
 LINKED_RODATA = []
+# (address, size, alignment) of the zeros the linker itself puts between C objects in a verified program.
+LINKED_PADDING = []
 # Sections of shared sources' functions this game doesn't link (shared_links): discarded at link
 DISCARDED = []
 # C float and double constants (Metrowerks `.lit.L<n>` sections): {(object, section): address}. Like jump tables they
@@ -856,6 +858,7 @@ def assemble(src, b):
 # {program: {function}} for switches whose instructions match but whose compiled table points at
 # different labels. They keep the original table and earn no data credit. None are left.
 ASM_GAME_TABLES = {}
+PROGRAM_ALIGN = 128
 
 
 def game_tables(tables):
@@ -883,7 +886,7 @@ def game_tables(tables):
     return result
 
 
-def splice_game_data(src, live, tables, b, vram, off, abs_syms, section=".data"):
+def splice_game_data(src, live, tables, b, vram, off, abs_syms, section=".data", pads=None, end_align=0):
     """Keep the original data object's bytes and relocations around live C data sections."""
     base_obj = assemble(src, b)
     sub_vram = vram + off
@@ -893,7 +896,8 @@ def splice_game_data(src, live, tables, b, vram, off, abs_syms, section=".data")
         return [(base_obj, section, off)]
     out_obj = b / "chunks" / f"{src.stem}_spliced.o"
     exact = {(obj, sec) for obj, sec, _ in live}
-    return mwo_sections.splice_data_elf(base_obj, section, sub_tables, out_obj, sub_vram, vram, abs_syms, exact=exact)
+    return mwo_sections.splice_data_elf(base_obj, section, sub_tables, out_obj, sub_vram, vram, abs_syms, exact=exact,
+                                        pads=pads, end_align=end_align)
 
 
 def verify_game_tables(link_map, tables):
@@ -907,6 +911,7 @@ def verify_game_tables(link_map, tables):
 
 def build_target(label, cfgp, quiet=False, report=None):
     LINKED_RODATA.clear()
+    LINKED_PADDING.clear()
     cfg = yaml.safe_load(cfgp.read_text())
     o = cfg["options"]
     orig, asm, b = ROOT / o["target_path"], ROOT / o["asm_path"], ROOT / o["build_path"]
@@ -1012,6 +1017,7 @@ def build_target(label, cfgp, quiet=False, report=None):
     tables = game_tables(live)
     noload_tables = [sub for entry in noload for sub in game_tables([entry])]
     spliced_tables = 0
+    pads = []
     ld = ["SECTIONS", "{"]
     if o.get("gp_value") is not None:
         ld.append(f"    _gp = {o['gp_value']:#x};")
@@ -1019,18 +1025,28 @@ def build_target(label, cfgp, quiet=False, report=None):
         # SUBALIGN(1): every piece is pinned to its original offset, so the 16-byte
         # section alignment gas gives MIPS objects must not move it
         ld.append(f"    .{name} {vram:#x} : SUBALIGN(1) {{")
-        for s, sec, off in objs:
+        for n_obj, (s, sec, off) in enumerate(objs):
             pieces = [(objmap[s], sec, off)]
+            aligned = {}
             if tables and sec in (".data", ".rodata", ".sdata"):
                 sub_vram = vram + off
                 sub_size = dict(mwo_sections.sections(objmap[s]))[sec]
                 sub_tables = [t for t in tables if sub_vram <= t[2] < sub_vram + sub_size]
                 if sub_tables:
                     spliced_tables += len(sub_tables)
-                    pieces = splice_game_data(s, live, sub_tables, b, vram, off, abs_syms, sec)
+                    # a program's file is rounded up to PROGRAM_ALIGN
+                    last = n_obj == len(objs) - 1 and name == loads[-1][0]
+                    found = []
+                    pieces = splice_game_data(s, live, sub_tables, b, vram, off, abs_syms, sec, found,
+                                              PROGRAM_ALIGN if last else 0)
+                    aligned = {address + size - vram: align for address, size, align in found}
+                    pads += found
             for obj, section, offset in pieces:
-                ld.append(f"        . = {offset:#x};")
+                # the linker makes the zeros before this object itself, from the object's own alignment
+                where = f"ALIGN({aligned.pop(offset)})" if offset in aligned else f"{offset:#x}"
+                ld.append(f"        . = {where};")
                 ld.append(f"        {obj.relative_to(ROOT)}({section});")
+            ld += [f"        . = ALIGN({align});" for align in aligned.values()]
         ld.append("    }")
         for s, sec, bvram in bss:
             at = f"{bvram:#x} " if bvram is not None else ""
@@ -1082,6 +1098,7 @@ def build_target(label, cfgp, quiet=False, report=None):
         if tables:
             verify_game_tables(b / "link.map", tables)
             LINKED_RODATA.extend(tables)
+            LINKED_PADDING.extend(sorted(pads))
         if report:
             report(label, texts, cfuncs, source_paths)
         if not quiet:

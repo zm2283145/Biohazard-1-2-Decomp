@@ -47,7 +47,7 @@ CATEGORIES = {**KINDS, **{k: v[0] for k, v in SUBSYSTEMS.items()},
               **{"module_" + k: v for k, v in MODULES.items()},
               "cri": "CRI ADX and Sofdec", "https": "HTTPS and crypto", "dnas": "Sony DNAS",
               "items": "Items", "reuse": "Library code reused by another overlay", "hand": "Handwritten assembly",
-              "shared": "Shared source", "overlays": "All overlays"}
+              "shared": "Shared source", "overlays": "All overlays", "alignment": "Alignment made by the linker"}
 
 
 def classify(module, path, name):
@@ -116,6 +116,7 @@ def report(units):
 
 
 DATA_SECTIONS = (".rodata", ".data", ".sdata")
+ALIGNMENT = "linker/alignment"       # the unit of the zeros the linker puts between C objects
 
 
 def is_data_only_source(module, source, code_sources):
@@ -136,10 +137,24 @@ def section_sizes(module, rows, tables, data_ranges):
     if not isinstance(tables, list):
         raise ValueError("expected a list of live data sections")
     end = data_ranges[0][0] if data_ranges else 0
-    for table in tables:
+    previous = None
+    for number, table in enumerate(tables):
         if not isinstance(table, dict):
             raise ValueError("unexpected live data section metadata")
         keys = set(table)
+        if keys == {"padding", "address", "size"}:
+            # Only the zeros between two C objects, or after the last one, and only what the alignment explains.
+            address, length, align = table["address"], table["size"], table["padding"]
+            after = tables[number + 1].get("address") if number + 1 < len(tables) else None
+            if (any(type(x) is not int for x in (address, length, align)) or align not in (4, 8, 16, 32, 64, 128)
+                    or previous is None or "padding" in previous or address != end or length <= 0
+                    or length != -address % align
+                    or not (after == address + length or any(hi == address + length for _, hi in data_ranges))
+                    or not any(lo <= address < address + length <= hi for lo, hi in data_ranges)):
+                raise ValueError("invalid linker alignment")
+            sizes[ALIGNMENT][".data"] += length
+            end, previous = address + length, table
+            continue
         if keys == {"name", "address", "size"}:
             name = table["name"]
             if not isinstance(name, str) or name not in func_sources:
@@ -158,7 +173,7 @@ def section_sizes(module, rows, tables, data_ranges):
                 or not any(lo <= address < address + length <= hi for lo, hi in data_ranges)):
             raise ValueError("invalid or overlapping live data section")
         sizes[source][kind] += length
-        end = address + length
+        end, previous = address + length, table
     return sizes
 
 
@@ -199,7 +214,7 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
     units = []
     for key, members in sorted(groups.items()):
         data_only = bool(not members and key in linked and linked[key])
-        source = key if data_only else (members[0]["source"] if members else "")
+        source = "" if key == ALIGNMENT else key if data_only else (members[0]["source"] if members else "")
         tags = {"module_" + module}
         if module != "main":
             tags.add("overlays")
@@ -210,7 +225,7 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
         if members and all(r["status"] == "handwritten" for r in members):
             tags.add("hand")
         # Classify whole translation units so partial files never get promoted by a category split.
-        kinds = [classify(module, source, "")] if data_only else [classify(module, source, r["name"]) for r in members]
+        kinds = [("alignment", "")] if key == ALIGNMENT else [classify(module, source, "")] if data_only else [classify(module, source, r["name"]) for r in members]
         if kinds:
             kind, subsystem = max(sorted(set(kinds)), key=kinds.count)
             tags.add(kind)

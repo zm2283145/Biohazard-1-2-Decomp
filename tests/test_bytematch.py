@@ -179,6 +179,23 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             baseline(dict(sizes={**sizes, "netdnas": [64, 0]}, files=dict.fromkeys(sizes)))
 
+    def test_linker_alignment_counts_only_what_it_explains(self):
+        rows = [function("one", "shared")]
+        size = rows[0]["size"]
+        first, last = dict(name="one", address=0x2000, size=5), dict(name="one", address=0x2010, size=16)
+        pad = dict(padding=16, address=0x2005, size=11)
+        doc = report(units_for("main", rows, size, 32, tables=[first, pad, last], data_start=0x2000))
+        bytematch.validate(doc)
+        self.assertEqual((doc["measures"]["matched_data"], doc["measures"]["total_data"]), ("32", "32"))
+        unit = next(u for u in doc["units"] if u["name"] == "main/linker/alignment")
+        self.assertEqual(unit["measures"]["matched_data"], "11")
+        for bad in (dict(pad, padding=8), dict(pad, padding=256), dict(pad, size=3), dict(pad, address=0x2006, size=10),
+                    dict(pad, size=27), dict(pad, extra=1)):
+            with self.assertRaises(ValueError):
+                units_for("main", rows, size, 32, tables=[first, bad, last], data_start=0x2000)
+        with self.assertRaises(ValueError):
+            units_for("main", rows, size, 32, tables=[pad, last], data_start=0x2000)
+
     def test_report_tampering(self):
         doc = report(units_for("main", [function("test", "original")], 16, 0))
         doc["measures"]["matched_code"] = "16"

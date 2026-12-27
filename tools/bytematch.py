@@ -358,6 +358,7 @@ def generate():
                 tables.append(dict(source=sources[obj], section="." + kind, address=address, size=size))
             else:
                 raise ValueError(f"{label}: live data section without an owning C unit: {section}")
+        tables += [dict(padding=align, address=address, size=size) for address, size, align in build.LINKED_PADDING]
         tables.sort(key=lambda entry: entry["address"])
         results[label] = inventory(label, texts, linked, yaml.safe_load(config.read_text()), tables)
 

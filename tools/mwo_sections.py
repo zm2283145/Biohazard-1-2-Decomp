@@ -351,9 +351,14 @@ def relocation_symbols(path, wanted):
     return out
 
 
-def splice_data_elf(base_obj, section_name, tables, out_obj, sub_vram, vram, abs_syms, exact=()):
+def splice_data_elf(base_obj, section_name, tables, out_obj, sub_vram, vram, abs_syms, exact=(), pads=None, end_align=0):
     """Carve live C intervals `tables` = [(c_obj, c_sec, addr, size), ...] out of `section_name` in `base_obj`,
-    writing remaining assembly byte ranges and their R_MIPS_32 relocations to `out_obj`."""
+    writing remaining assembly byte ranges and their R_MIPS_32 relocations to `out_obj`.
+
+    With a `pads` list, a gap between two C objects is left out when it is what the linker makes by itself: zeros
+    that end exactly where the next object's own compiled alignment puts it, with no symbol or relocation inside.
+    `end_align` does the same for the zeros that round up the end of the program. Each is added to `pads` as
+    (address, size, alignment), and the caller's link script has to align there."""
     from bisect import bisect_right
 
     d = Path(base_obj).read_bytes()
@@ -404,6 +409,28 @@ def splice_data_elf(base_obj, section_name, tables, out_obj, sub_vram, vram, abs
         rel_sh = shdrs[names.index(rel_name)]
         for k in range(rel_sh[5] // 8):
             rels.append(struct.unpack_from("<II", d, rel_sh[4] + k * 8))
+
+    if pads is not None:
+        used = [r_off for r_off, _ in rels]
+        sym_sh = shdrs[names.index(".symtab")]
+        for k in range(1, sym_sh[5] // 16):
+            _, st_val, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", d, sym_sh[4] + k * 16)
+            if st_shndx == data_idx and st_info >> 4:
+                used.append(st_val)
+        used.sort()
+        follows = {start: section_alignments(c_obj).get(c_sec, 1)
+                   for (c_obj, c_sec, _), (start, _) in zip(live_pieces, cuts)}
+        after = {end for _, end in cuts}
+        kept = []
+        for start, end in gaps:
+            align = follows.get(end, end_align if end == total else 0)
+            at = bisect_right(used, start - 1)
+            if (start in after and align > 1 and end - start == -(sub_vram + start) % align and not any(raw[start:end])
+                    and not (at < len(used) and used[at] < end)):
+                pads.append((sub_vram + start, end - start, align))
+            else:
+                kept.append((start, end))
+        gaps = kept
 
     gap_starts = [g[0] for g in gaps]
     cut_starts = [c[0] for c in cuts]
