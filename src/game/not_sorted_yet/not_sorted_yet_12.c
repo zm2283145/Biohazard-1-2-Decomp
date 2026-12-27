@@ -340,7 +340,17 @@ void create_three_model_works(DrawObjFull *o, s32 arg) {
         ((BurstStep *)main)->step[0] = (mat->col2[0] - D_00239D14) / 120.0f;
         ((BurstStep *)main)->step[1] = (mat->col2[1] - D_00239D18) / 120.0f;
         ((BurstStep *)main)->step[2] = (mat->col2[2] - D_00239D18) / 120.0f;
+#if defined(VERSION_F1_US) || defined(VERSION_F1_PAL)
+        {
+            /* match: read this way, the US and PAL builds load the first value first, as the discs do */
+            f32 x = *(volatile f32 *)&D_00239D14;
+            f32 yz = D_00239D18;
+
+            set_three_model_instance_scale_fields(o, x, yz, yz);
+        }
+#else
         set_three_model_instance_scale_fields(o, D_00239D14, D_00239D18, D_00239D18);
+#endif
     }
 }
 

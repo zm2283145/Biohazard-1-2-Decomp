@@ -10,6 +10,9 @@ void LowZombie_UpdateCrowd(Enemy *t) {
     s8 i;
     s8 n;
     LowZombieRec *e;
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+    NodeCurves *c;      /* match: the PAL and US discs keep the curve record in a register of its own */
+#endif
     s32 part;
 
     switch (t->act[0]) {
@@ -28,6 +31,16 @@ void LowZombie_UpdateCrowd(Enemy *t) {
             e->homePos = e->pos;
             e->heading = D_006E3FF0[e->type][part].heading;
             e->behavior = (random_number(1) & 0xFFFF) % 5;
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+            for (n = 0; n < 6; n++) {
+                c = &D_006E4930[n];
+                if (c->rx != NULL) {
+                    e->key[n] = (random_number(1) & 0xFFFF) % 15;
+                    e->frame[n] = 0;
+                    e->frame[n] = c->rx[e->key[n]].t;
+                }
+            }
+#else
             for (n = 0; n < 6; n++) {
                 if (D_006E4930[n].rx != NULL) {
                     e->key[n] = (random_number(1) & 0xFFFF) % 15;
@@ -35,6 +48,7 @@ void LowZombie_UpdateCrowd(Enemy *t) {
                     e->frame[n] = D_006E4930[n].rx[e->key[n]].t;
                 }
             }
+#endif
             D_00710900[t->crowdFirst + part] = e->pos;
             D_00710880[t->crowdFirst + part] = e->heading;
             e->timer = ((random_number(1) & 0xFFFF) % 10) * 20 + 300;
