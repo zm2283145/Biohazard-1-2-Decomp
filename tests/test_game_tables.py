@@ -88,6 +88,16 @@ D_00200028:
                 build.splice_game_data(bad, self.live, self.tables, folder, 0x200000, 0, [])
 
 
+    def test_read_only_objects_are_linked_on_8_bytes(self):
+        with TemporaryDirectory() as tmp:
+            game, library = Path(tmp) / "game.o", Path(tmp) / "library.o"
+            game.write_bytes(b"MW MIPS C Compiler (3.0.0)")
+            library.write_bytes(b"GCC: (GNU) 2.96")
+            aligns = {".rodata.f": 4, ".rodata.g": 16, ".data.f": 4}
+            with patch.object(mwo_sections, "section_alignments", return_value=aligns):
+                self.assertEqual([mwo_sections.linked_alignment(game, s) for s in aligns], [8, 16, 4])
+                self.assertEqual(mwo_sections.linked_alignment(library, ".rodata.f"), 4)
+
     def test_linker_makes_only_the_zeros_alignment_explains(self):
         def found(words, address=0x200010, align=16, label=""):
             asm = f""".section .data, "aw"

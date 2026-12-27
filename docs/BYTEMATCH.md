@@ -88,7 +88,9 @@ Everything else stays in the totals, including alignment padding and the VU1 mic
   known functions match; standalone data-only units earn matched data without counting as complete units.
   Original assembly and constants checked in NOLOAD sections earn no data credit.
 * **Alignment** between C data objects earns data credit only where the linker makes it. The link script then holds
-  `ALIGN(n)` instead of the original's bytes, where `n` is the alignment the compiler gave the next object. The
+  `ALIGN(n)` instead of the original's bytes, where `n` is the alignment the compiler gave the next object. For
+  Metrowerks read-only data `n` is at least 8, as the games' own link script had it (`linked_alignment` in
+  `tools/mwo_sections.py` has the evidence). The
   gap must be zeros with no symbol or pointer inside, and the next object must land on its original address. The
   zeros that round a program's file up to 128 bytes follow the same rule. These bytes are in the
   `linker/alignment` units. Any other gap is copied from the disc and earns nothing. The US and PAL reports do not

@@ -322,6 +322,20 @@ def section_alignments(path):
     return dict(_elf_meta(p)[1])
 
 
+# The games' own link script raised each read-only object to 8 bytes (`ALIGNALL(8)` in the Metrowerks linker's language).
+# The compiler asks for only 4 when a string has 4 bytes or fewer, yet none of the 12,000 or so in the two games is at
+# another address than a multiple of 8. mwldps2 with that line gives the same layout.
+READ_ONLY_ALIGN = 8
+
+
+def linked_alignment(path, section):
+    """The alignment the games' linker gave `section` of a compiled object."""
+    align = section_alignments(path).get(section, 1)
+    if align > 1 and section.startswith(".rodata") and b"MW MIPS C Compiler" in Path(path).read_bytes():
+        align = max(align, READ_ONLY_ALIGN)
+    return align
+
+
 def has_relocations(path, wanted):
     """Whether ELF32 LE object `path` has a non-empty `.rel<wanted>` section."""
     return any(n == ".rel" + wanted and sz > 0 for n, sz in sections(path))
@@ -356,7 +370,7 @@ def splice_data_elf(base_obj, section_name, tables, out_obj, sub_vram, vram, abs
     writing remaining assembly byte ranges and their R_MIPS_32 relocations to `out_obj`.
 
     With a `pads` list, a gap between two C objects is left out when it is what the linker makes by itself: zeros
-    that end exactly where the next object's own compiled alignment puts it, with no symbol or relocation inside.
+    that end exactly where the next object's alignment (`linked_alignment`) puts it, with no symbol or relocation inside.
     `end_align` does the same for the zeros that round up the end of the program. Each is added to `pads` as
     (address, size, alignment), and the caller's link script has to align there."""
     from bisect import bisect_right
@@ -418,7 +432,7 @@ def splice_data_elf(base_obj, section_name, tables, out_obj, sub_vram, vram, abs
             if st_shndx == data_idx and st_info >> 4:
                 used.append(st_val)
         used.sort()
-        follows = {start: section_alignments(c_obj).get(c_sec, 1)
+        follows = {start: linked_alignment(c_obj, c_sec)
                    for (c_obj, c_sec, _), (start, _) in zip(live_pieces, cuts)}
         after = {end for _, end in cuts}
         kept = []
