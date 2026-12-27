@@ -1,5 +1,5 @@
 {
-  "inputs": "f6c8f4ee45fae9d3b8a729c6d8a59887c4bbd656c1d91aeacdfd6347562ae05f",
+  "inputs": "c928a1ab0081feec8f3261dffe04d766c82afd952e50c5fac7ebb920d7c2bae9",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,10 +12,16 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "244c67ad948914d4e5f32e4dd52e95d52326fe9c6f10bc992275dfb337419267",
-    "audit": "a240c46e7eb82a45f094258c531bff8ec6beec077fbb0016fde231a9ffd59ffb",
+    "report": "b7c504c0495e85199eda6f2a7b30532bc2e3c26feb9791acc4267b27513e0a07",
+    "audit": "e179253fd1daa6493bdc60730c39912fc401ccb97ec89d0782db81e2f42c9d28",
     "tables": {
       "main": [
+        {
+          "source": "src/engine/starting_up/engine_small_tables_f1.c",
+          "section": ".data",
+          "address": 2006656,
+          "size": 16
+        },
         {
           "source": "libraries/sony/sdk_runtime_tables_f1.c",
           "section": ".data",
@@ -83709,10 +83715,16 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "531a28a6ee3b5e75e7c3986779bc64dbf4e53daae9483e9dbc3de6a917d42bb0",
-    "audit": "f9ef13631fa0b08f81a314bc32608cdfb096a78f13277999d2392e2bf12acf0d",
+    "report": "179e89dbd060d0e82790387597c2b25edcb41bb4affee8967dbdc48a115cbe74",
+    "audit": "fbc42795542323ed4a6bd6d0772a6b0984f1e5e0bbf6d657fda8726ea3f5365b",
     "tables": {
       "main": [
+        {
+          "source": "src/engine/starting_up/engine_small_tables_f2.c",
+          "section": ".data",
+          "address": 2023168,
+          "size": 16
+        },
         {
           "source": "libraries/sony/sdk_runtime_tables_f2.c",
           "section": ".data",

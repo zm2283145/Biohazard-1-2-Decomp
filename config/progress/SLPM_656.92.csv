@@ -13661,6 +13661,7 @@ netdnas,func_006C5F90,0x6b56c8,88,shared,libraries/rsa/rcom/copy_in_netdnas/func
 netdnas,func_006C6D80,0x6b64b8,208,shared,libraries/sony/dnas/dnasmsg_parse.c,False,False,False
 netdnas,func_006C6E50,0x6b6588,132,shared,libraries/sony/dnas/dnasmsg_parse.c,False,False,False
 netdnas,func_006C7B20,0x6b7258,40,shared,libraries/unidentified/copy_in_netdnas/func_00357150.c,False,False,False
+netdnas,func_006C7B48,0x6b7280,24,shared,libraries/unidentified/copy_in_netdnas/func_00357150.c,False,False,False
 netdnas,func_006C7B70,0x6b72a8,120,shared,libraries/open_source/newlib/copy_in_netdnas/pagealloc.c,False,False,False
 netdnas,func_006C7BE8,0x6b7320,524,shared,libraries/open_source/newlib/copy_in_netdnas/pagealloc.c,False,False,False
 netdnas,func_006C9900,0x6b9038,68,shared,libraries/sony/dnas/dnas_glue.c,False,False,False

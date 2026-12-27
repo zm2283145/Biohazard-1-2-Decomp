@@ -12,6 +12,9 @@ MODULES = {
     "english": "English", "france": "French", "german": "German", "italia": "Italian", "spain": "Spanish",
     "netaq": "Session services", "nethttp": "HTTPS", "netdnas": "DNAS", "insdnas": "DNAS installer",
 }
+# Sony's online disc check is middleware, not game code, and most of it is library code nobody has listed. The
+# programs are still built and compared byte for byte, but no report counts their code, functions or data.
+UNTRACKED = frozenset({"netdnas", "insdnas"})
 KINDS = {"game": "Game code", "sdk": "Sony SDK", "middleware": "Middleware",
          "runtime": "C and compiler runtime", "unknown": "Unclassified", "data": "Unassigned data"}
 # Prefer the linked file. A symbol prefix is only a fallback for assembly with no source.

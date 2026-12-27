@@ -17,7 +17,7 @@ import build
 import csource
 import folders
 import functions
-from outbreak_report import CREDIT, is_data_only_source, report, units_for
+from outbreak_report import CREDIT, UNTRACKED, is_data_only_source, report, units_for
 
 OUT = ROOT / "build/bytematch"
 VERSIONS = {g: build.VERSIONS[g] for g in ("f1", "f2")}
@@ -186,7 +186,8 @@ def write_reports(results):
             records, parts, tables = results[game + "." + module]
             module_tables[module] = tables
             rows.extend(records)
-            units.extend(parts)
+            if module not in UNTRACKED:
+                units.extend(parts)
         doc = report(units)
         directory = OUT / (elf + "_report")
         directory.mkdir(exist_ok=True)
@@ -298,9 +299,11 @@ def from_metadata(game, path, tables):
                 raise ValueError(f"{module}: duplicate, overlapping or out-of-range function")
             seen.add(row["name"])
             end = a + n
-        units.extend(units_for(module, groups[module], sum(hi - lo for lo, hi in code), data,
-                               incomplete=partial_sources(game + "." + module, groups[module]),
-                               tables=tables[module], data_ranges=data_ranges))
+        checked = units_for(module, groups[module], sum(hi - lo for lo, hi in code), data,
+                            incomplete=partial_sources(game + "." + module, groups[module]),
+                            tables=tables[module], data_ranges=data_ranges)
+        if module not in UNTRACKED:
+            units.extend(checked)
     return report(units)
 
 

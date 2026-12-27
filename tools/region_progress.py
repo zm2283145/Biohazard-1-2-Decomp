@@ -17,7 +17,7 @@ import region_functions
 import region_objects
 from bytematch import OUT, validate
 from outbreak_regions import VERSIONS, loaded_sections, unpack
-from outbreak_report import CREDIT, MODULES, report, units_for
+from outbreak_report import CREDIT, MODULES, UNTRACKED, report, units_for
 
 PROGRESS = ROOT / "config/progress"
 REGIONS = {
@@ -52,8 +52,9 @@ def baseline(spec, gameplay=(), incomplete=(), objects=None, tables=None, base=N
             data_start = mod_base + pair[0]
         else:
             mod_tables, data_start = None, None
-        units.extend(units_for(name, rows, *pair, incomplete=incomplete,
-                               tables=mod_tables, data_start=data_start))
+        checked = units_for(name, rows, *pair, incomplete=incomplete, tables=mod_tables, data_start=data_start)
+        if name not in UNTRACKED:
+            units.extend(checked)
     doc = report(units)
     validate(doc, incomplete=incomplete)
     return doc

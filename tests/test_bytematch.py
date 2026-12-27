@@ -169,6 +169,16 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             bytematch.validate(report([tampered]))
 
+    def test_dnas_is_left_out_of_the_reports(self):
+        sizes = {"main": [16, 4], "game": [16, 8], "netdnas": [64, 32], "insdnas": [32, 16]}
+        doc = baseline(dict(sizes=sizes, files=dict.fromkeys(sizes)), objects={"netdnas": [function("one", "library")]})
+        self.assertEqual({u["metadata"]["module_name"] for u in doc["units"]}, {"main", "game"})
+        m = doc["measures"]
+        self.assertEqual((m["total_code"], m["total_data"], m["matched_functions"]), ("32", "12", 0))
+        # A bad inventory is still refused.
+        with self.assertRaises(ValueError):
+            baseline(dict(sizes={**sizes, "netdnas": [64, 0]}, files=dict.fromkeys(sizes)))
+
     def test_report_tampering(self):
         doc = report(units_for("main", [function("test", "original")], 16, 0))
         doc["measures"]["matched_code"] = "16"

@@ -4,8 +4,8 @@ This note records where the Japanese File 1 (`SLPM_654.28`), Japanese File 2 (`S
 
 ## Current state across all seven retail discs
 
-- **Japanese File 1 (`SLPM_654.28`)**: **`14,474 / 14,474` (`100.0%`, `0` left)** — all 8 non-`game` modules (`main`, `netwk`, `nethttp`, `single`, `submain`, `demo`, `netaq`, `netdnas`) are at **`100.0%` (`0` left)**. ByteMatch: **`100%` Code / `100%` Functions (`16,119 / 16,119`) / `100%` Fully linked** (`80.71%` Data).
-- **Japanese File 2 (`SLPM_656.92`)**: **`15,455 / 15,455` (`100.0%`, `0` left)** — all 9 non-`game` modules (`main`, `netwk`, `nethttp`, `single`, `submain`, `demo`, `netaq`, `netdnas`, `insdnas`) are at **`100.0%` (`0` left)**. ByteMatch: **`100%` Code / `100%` Functions (`17,383 / 17,383`) / `100%` Fully linked** (`81.94%` Data).
+- **Japanese File 1 (`SLPM_654.28`)**: **`14,474 / 14,474` (`100.0%`, `0` left)** — all 8 non-`game` modules (`main`, `netwk`, `nethttp`, `single`, `submain`, `demo`, `netaq`, `netdnas`) are at **`100.0%` (`0` left)**. ByteMatch: **`100%` Code / `100%` Functions (`14,410 / 14,410`) / `100%` Fully linked** (`87.85%` Data), with DNAS left out.
+- **Japanese File 2 (`SLPM_656.92`)**: **`15,455 / 15,455` (`100.0%`, `0` left)** — all 9 non-`game` modules (`main`, `netwk`, `nethttp`, `single`, `submain`, `demo`, `netaq`, `netdnas`, `insdnas`) are at **`100.0%` (`0` left)**. ByteMatch: **`100%` Code / `100%` Functions (`15,376 / 15,376`) / `100%` Fully linked** (`88.78%` Data), with DNAS left out.
 - **US and PAL regional builds (`d45f7f1d8`, plus incoming `*_reg.c` SDK donors)**:
   - `SLES_515.89` (PAL File 1): `8,917 / 9,926` (`89.8%` overall; ~`8,920` / `89.9%` with `*_reg.c`), `4,125` gameplay (`91.0%`, `407` left)
   - `SLUS_207.65_v1.01` (US File 1 v1.01): `12,909 / 14,659` (`88.1%` overall; ~`12,922` / `88.2%` with `*_reg.c`), `4,315` gameplay (`94.7%`, `244` left)

@@ -39,13 +39,40 @@ Every Japanese switch table now comes from its C. A switch whose instructions ma
 table entries differ can be listed in `ASM_GAME_TABLES` in `tools/build.py`. It then keeps the
 original table, earns no data credit and leaves its source file incomplete.
 
+## What is left out: DNAS
+
+DNAS is Sony's online disc check. It is middleware, not game code, so no report counts it. Its two programs,
+`netdnas` and `insdnas`, have no units, functions, code or data in ByteMatch on any of the seven discs. The
+*Syphon Filter: The Omega Strain* decompilation leaves its DNAS overlay out the same way.
+
+These are the bytes in the programs left out:
+
+| Disc | Programs | Code bytes | Data bytes |
+| --- | --- | ---: | ---: |
+| Biohazard Outbreak, Japan 1.04 | `netdnas` | 540,860 | 221,572 |
+| Resident Evil Outbreak, USA 1.01 | `netdnas`, `insdnas` | 633,856 | 228,992 |
+| Resident Evil Outbreak, USA 2.00 | `netdnas`, `insdnas` | 633,856 | 228,992 |
+| Resident Evil Outbreak, Europe / Australia 1.01 | none on this disc | 0 | 0 |
+| Biohazard Outbreak File #2, Japan 1.03 | `netdnas`, `insdnas` | 633,600 | 228,992 |
+| Resident Evil Outbreak File #2, USA 1.05 | `netdnas`, `insdnas` | 634,112 | 228,992 |
+| Resident Evil Outbreak File #2, Europe 1.02 | `netdnas`, `insdnas` | 634,112 | 228,992 |
+
+The Japanese programs are still built and compared with the disc byte for byte, and their verified functions stay in
+the CSV files under `config/progress/`. They are not finished. Besides the verified functions they hold ordinary
+compiled functions that nobody has listed or matched (354 in File 1 and 528 in File 2 by a scan of the Japanese discs, most of them
+the same library routines repeated) and scrambled code and data. The function lists in
+[PROGRESS.md](../PROGRESS.md) still count DNAS's own listed functions.
+
+Everything else stays in the totals. That includes alignment padding and the VU1 microcode, which are part of the data
+total and earn no credit.
+
 ## Reading the bars
 
 * **Code** covers the byte sizes of all C functions in each target, matching the scope of
-  [PROGRESS.md](../PROGRESS.md) plus verified library copies reused in overlays such as DNAS.
+  [PROGRESS.md](../PROGRESS.md) outside DNAS.
   Linked C earns its actual section size. Drafts, skipped shared definitions and unmatched
   original functions keep their full size in the denominator and earn zero C bytes. Handwritten
-  assembly, `nop` padding, alignment gaps between functions and scrambled non-C DNAS payload are
+  assembly, `nop` padding and alignment gaps between functions are
   left out of the denominator. A version-specific C replacement can still match when the shared
   copy is skipped. Modules without a function list keep their measured text size and zero credit.
 * **Fully linked code** is the subset from source files whose known C functions in that target all
@@ -62,8 +89,7 @@ original table, earns no data credit and leaves its source file incomplete.
   known functions match; standalone data-only units earn matched data without counting as complete units.
   Alignment gaps, original assembly and constants checked in NOLOAD sections earn no data credit.
   Headers, ELF tails and BSS are outside both bars.
-* **Functions** counts every C function in the target, plus verified library functions reused in
-  overlays such as DNAS. Handwritten assembly routines (including inline assembly functions in C
+* **Functions** counts every C function in the target outside DNAS. Handwritten assembly routines (including inline assembly functions in C
   files) and `nop` padding are excluded from both numerator and denominator, matching
   [PROGRESS.md](../PROGRESS.md).
 
@@ -71,7 +97,7 @@ The US and PAL function totals are estimates. `tools/region_functions.py` follow
 function to the last return that no branch or switch passes, and verified links override what
 it finds. Unnamed functions appear as `us_func_` or `pal_func_` with their address. A range may
 include padding. `python -I tools/region_functions.py` compares the method with the Japanese
-lists. DNAS code is scrambled, so the DNAS programs list verified functions only, including
+lists. Part of the DNAS code is scrambled, so the DNAS programs' lists hold verified functions only, including
 their copies of the HTTPS library. The table in [PROGRESS.md](../PROGRESS.md) leaves those
 copies out and shows the functions left.
 
@@ -316,7 +342,7 @@ checks just the Japanese and US releases.
 There are two function counts, and they differ on purpose.
 
 - **ByteMatch** counts every function in the report, as it does for Japan. That includes
-  hand-written routines and the verified copies of the HTTPS library inside DNAS.
+  hand-written routines. DNAS is left out.
 - **The US and PAL table in [PROGRESS.md](../PROGRESS.md)** follows the rules of the Japanese
   tables beside it. It leaves out hand-written routines and those library copies.
 
