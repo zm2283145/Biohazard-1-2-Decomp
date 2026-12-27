@@ -121,12 +121,14 @@ void UsLobby_ReportResult(int cb) {
     CNET_RES res;
 
     if (cb != 0) {
+        void (*done)(CNET_RES *, CNET_RES *) = (void (*)(CNET_RES *, CNET_RES *))cb;
+
         if (US(s8, 0x12A0) == 0) {
             res.val = 0;
         } else {
             res.val = -1;
         }
-        ((void (*)(CNET_RES *, CNET_RES *))cb)(&res, &res);
+        done(&res, &res);
     }
 }
 
@@ -144,7 +146,7 @@ int UsLobby_FindGame(int id) {
 }
 
 /* The index of the lobby with this id in the library's list of worlds, or -1. */
-int UsLobby_FindWorld(int id) {
+static int UsLobby_FindWorld(int id) {
     int i;
 
     for (i = 0; i < 100; i++) {
@@ -900,6 +902,70 @@ int cnLBS_PlazaEntry(int id, void (*cb)()) {
             return slot;
         }
         return -1;
+    }
+    return -1;
+}
+
+/* One member of the lobbies' worlds, addressed as a table of its own (0x10 players, 0x18 the most players):
+   the disc's code starts from the member's address, not from the table's. */
+#define US_WORLD_PART(member) ((UsWorldId *)((u8 *)&CnetSys_w + 0x355A8 + (member)))
+
+/* The library's news of a value of a world, asked for by UsLobby_ReadLobbyUsers. In the second plaza with no lobby
+   entered it is that plaza's number of players; otherwise it belongs to one of the lobbies: 'USER' is its number of
+   players and 'MAXI' the most it takes. Then passed on as the Japanese server's answer would be. */
+void UsLobby_OnLobbyValue(UsResult *result, void *data) {
+    int k;
+
+    if (result->status == 0) {
+        UsWorldValue *news = data;
+
+        US(s8, 0x12A0) = 0;
+        if (US(u8, 0x3BDA) == 2 && US(u8, 0x3BDB) == 0) {
+            if (news->world == UsSys.plazaWorld.id && news->tag == 0x55534552) {
+                UsSys.plazaWorld.players = news->value;
+                CnetSys_w.plaza[1].ja = news->value;
+            }
+        } else {
+            k = UsLobby_FindWorld(news->world);
+            if (k != -1) {
+                switch (news->tag) {
+                case 0x55534552:
+                    US_WORLD_PART(0x10)[k].id = news->value;
+                    CnetSys_w.lobby[k].ja = news->value;
+                    break;
+                case 0x4D415849:
+                    US_WORLD_PART(0x18)[k].id = news->value;
+                    CnetSys_w.lobby[k].ri[0] = news->value;
+                    break;
+                }
+            }
+        }
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+    }
+    US(u16, 0x129C) = result->number;
+    US(u16, 0x129A) = 2;
+    US(u16, 0x1298) = __cnet_SendReq_PieceJoinUser(1, 0);
+    _cnet_Return_CallBack(0);
+}
+
+/* Asks for the number of players in lobby id, or in the second plaza when the player is there and in no lobby; cb
+   is the callback. Returns the request's slot, -1 when none is free. */
+int UsLobby_ReadLobbyUsers(int id, void (*cb)()) {
+    int slot = __cnetSub_Set_BgProcess(1, 0, cb);
+    int seq;
+    int world;
+
+    if (slot != -1) {
+        seq = __cnet_SendReq_PieceJoinUser(1, id);
+        CnetSys_w.bg[slot].rcmd = seq;
+        if (US(u8, 0x3BDA) == 2 && US(u8, 0x3BDB) == 0) {
+            world = UsSys.plazaWorld.id;
+        } else {
+            world = US_WORLD_IDS[(u16)id].id;
+        }
+        CnetSys_w.bg[slot].cmd = UsNet_WatchWorldValue(US(s32, 0x35500), world, 0x55534552, UsLobby_OnLobbyValue);
+        return slot;
     }
     return -1;
 }
