@@ -83,11 +83,13 @@ netwk,0x58A320,UsAnnex_GetMember,regional/online/lobby_us_f1.c
 netwk,0x58A400,cnLBS_Read_MatchEntryJoinUser,regional/online/lobby_us_f1.c
 netwk,0x58A4D0,UsLobby_CloseRoom,regional/online/lobby_us_f1.c
 netwk,0x58A590,UsLobby_OnRoomClosed,regional/online/lobby_us_f1.c
+netwk,0x58A600,UsGame_ReadSettings,regional/online/lobby_us_f1.c
 netwk,0x58A830,UsGame_SettingsBusy,regional/online/lobby_us_f1.c
 netwk,0x58A840,UsGame_SettingsName,regional/online/lobby_us_f1.c
 netwk,0x58A850,UsGame_Settings15,regional/online/lobby_us_f1.c
 netwk,0x58A860,UsGame_Settings25,regional/online/lobby_us_f1.c
 netwk,0x58A870,UsGame_Settings12,regional/online/lobby_us_f1.c
+netwk,0x58A880,UsGame_FillReport,regional/online/lobby_us_f1.c
 netwk,0x58AB90,UsLobby_AdvanceJob16,regional/online/lobby_us_f1.c
 netwk,0x58AF60,Lobby_AskMatchEntry,regional/online/lobby_us_f1.c
 netwk,0x58B000,UsLobby_GameStarts,regional/online/lobby_us_f1.c
@@ -106,8 +108,7 @@ netwk,0x585240,_cnet_Return_CallBack,
 netwk,0x588520,__cnet_SendReq_RoomMember,
 netwk,0x589DD0,__cnet_SendReq_AnnexEntry,
 netwk,0x58A3B0,__cnet_SendReq_AnnexMember,
-netwk,0x58A600,UsGame_ReadSettings,
-netwk,0x58A880,UsGame_FillReport,
+netwk,0x599BA0,UsFront_599BA0,
 netwk,0x59A1C0,UsFront_CountChanged,
 netwk,0x59AB80,UsFront_AskTimeLeft,
 netwk,0x59AC60,UsFront_AskMatchEntry,
@@ -116,6 +117,9 @@ netwk,0x60C718,gUsDummyPassword,
 netwk,0x60C720,gUsMessages,
 netwk,0x60C730,gUsPlayerLimits,
 netwk,0x60C740,gUsTimeLimits,
+netwk,0x60C750,gUsRuleCounts,
+netwk,0x60C760,gUsRuleNames,
+netwk,0x60C7B0,gUsRuleChoiceNames,
 netwk,0x622080,gUsLostPlaceMessage,
 netwk,0x643D48,gUsGameCount,
 netwk,0x643D50,gUsLobbyCount,

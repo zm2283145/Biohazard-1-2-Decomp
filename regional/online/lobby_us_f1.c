@@ -691,7 +691,10 @@ void UsLobby_OnJob15(CNET_RES *answer) {
 
 /* What the library keeps about the game the player is in; the main executable holds the pointer. */
 typedef struct UsGameInfo {
-    u8 unk0[0x12];
+    s8 perm[4];                 /* 0x00 for each rule: whether it can be chosen, */
+    s8 open[4];                 /* 0x04 whether it is in use, */
+    s8 now[4];                  /* 0x08 and the value chosen */
+    u8 tri[2][3];               /* 0x0C */
     s16 unk12;
     s8 busy;
     s8 unk15;
@@ -1636,7 +1639,7 @@ typedef struct UsGameReport {
     s32 words[0x195];
 } UsGameReport;
 
-void UsGame_FillReport(char *out);              /* 0x58A880 */
+void UsGame_FillReport(char *out);
 
 /* Makes the room the player is in the annex's game, and copies out what is kept about that game. */
 int UsLobby_GetGameReport(UsGameReport *out) {
@@ -2039,6 +2042,109 @@ int UsLobby_Disconnect(void) {
     CnetSys_w.burst[15].state = 1;
     Snap_Disconnect(US(s32, 0x35500));
     return 0;
+}
+
+extern u8 gUsRuleCounts[4];                     /* 0x60C750: the number of choices of each rule */
+extern char *gUsRuleNames[4];                   /* 0x60C760 */
+extern char **gUsRuleChoiceNames[4];            /* 0x60C7B0 */
+
+/* Fills the room rule table the Japanese server would send: the four rules (three when the last is not in use)
+   with their names and choices. With mode 0 the choices made come from the game the player is in; with mode 1 from
+   a room's flags, two bits a rule in the second byte of value. */
+void UsGame_ReadSettings(int mode, int value) {
+    int now;
+    char **names;
+    CNET_RULEENT *e;
+    int i;
+    int j;
+    u16 n;
+    UsGameInfo *info;
+
+    memset(&CnetSys_w.ruletbl, 0, 0x294A3);
+    info = gUsGameInfo;
+    e = CnetSys_w.ruletbl.e;
+    if (info->open[3] == 0) {
+        CnetSys_w.ruletbl.unk_0x2 = 3;
+    } else {
+        CnetSys_w.ruletbl.unk_0x2 = 4;
+    }
+    for (i = 0; i < 4; i++) {
+        n = gUsRuleCounts[i];
+        names = gUsRuleChoiceNames[i];
+        strcpy(e->head, gUsRuleNames[i]);
+        for (j = 0; j < n; j++) {
+            strcpy(e->names + j * 0x41, names[j]);
+        }
+        e->numof = n;
+        e++;
+    }
+    e = CnetSys_w.ruletbl.e;
+    switch (mode & 0xFF) {
+    case 0:
+        CnetSys_w.ruletbl.name_perm = info->busy;
+        CnetSys_w.ruletbl.pw_perm = info->unk15;
+        for (i = 0; i < 4; i++) {
+            e->perm = info->perm[i];
+            e->now = info->now[i];
+            e++;
+        }
+        break;
+    case 1:
+        value = ((u32)value >> 8) & 0xFF;
+        for (i = 0; i < 4; i++) {
+            now = 0;
+            switch (i) {
+            case 0:
+                now = value & 3;
+                break;
+            case 1:
+                now = ((u32)value >> 2) & 3;
+                break;
+            case 2:
+                now = ((u32)value >> 4) & 3;
+                break;
+            case 3:
+                now = ((u32)value >> 6) & 1;
+                break;
+            }
+            e->now = now;
+            e++;
+        }
+        break;
+    }
+}
+
+int UsFront_599BA0(void);                       /* 0x599BA0 */
+
+/* Writes the three bytes of the game report that describe the game: the pair the front end picks, with the second
+   and third bytes replaced, when that pick is not the first, by the choices of rules 2 and 3 where the rule is in
+   use (the room being made's choices in a game, the rule table's otherwise). */
+void UsGame_FillReport(char *out) {
+    UsGameInfo *info = gUsGameInfo;
+    int pick = UsFront_599BA0();
+    u8 second;
+    u8 third;
+
+    memcpy(out, info->tri[pick], 3);
+    if (pick != 0) {
+        if (gUsInGame != 0) {
+            second = gUsCnet.roomChoices[2];
+            third = gUsCnet.roomChoices[3];
+        } else {
+            second = CnetSys_w.ruletbl.e[2].now;
+            third = CnetSys_w.ruletbl.e[3].now;
+        }
+        if (info->perm[2] == 0 || info->open[2] == 0) {
+            out[1] = info->now[2];
+        } else {
+            out[1] = second;
+        }
+        if (info->perm[3] == 0 || info->open[3] == 0) {
+            out[2] = info->now[3];
+        } else {
+            out[2] = third;
+        }
+    }
 }
 
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The
