@@ -4,6 +4,7 @@
    src/menus/title_screen/title.c,
    renamed and pointed at File 2's own callees. The declarations and notes below are that file's. */
 #include "common.h"
+#include "menu_ver.h"
 #include "demoui.h"
 #include "src/menus/title_screen/f2_title_decls.h"
 
@@ -68,6 +69,9 @@ void func_00552660(TitleWork *w) {
             s->state = 20;
             s->sel = 0;
             s->sub = 0;
+#ifdef VERSION_F2_PAL
+            clear_frame_callbacks();
+#endif
         }
     }
     switch (s->state) {
@@ -261,12 +265,12 @@ void f2_func_00552CF0(TitleWork *w, SelectWork *s) {
     case 1:
         if (s->timer2 != 0) {
             s->timer2--;
-        } else if ((s->pressed & 0x200) && s->cur != 0) {
+        } else if ((s->pressed & PAD_THIRD) && s->cur != 0) {
             s->sel = 3;
             setup_rank_elements(s);
             request_bank_twelve_sound_by_event(2);
             break;
-        } else if (s->pressed & 0x10) {
+        } else if (s->pressed & PAD_BACK) {
             hide_scenario_wheel_arrows(s);
             request_bank_twelve_sound_by_event(1);
             s->unk24 = 1;
@@ -275,7 +279,7 @@ void f2_func_00552CF0(TitleWork *w, SelectWork *s) {
             AreaFade_Start(7);
             configure_stream_channel_level_ramp(0, 0, 0x14);
             break;
-        } else if (s->pressed & 0x20) {
+        } else if (s->pressed & PAD_OK) {
             hide_scenario_wheel_arrows(s);
             request_bank_twelve_sound_by_event(7);
             s->sel = 4;
@@ -317,12 +321,12 @@ void f2_func_00552CF0(TitleWork *w, SelectWork *s) {
         break;
     case 3:
         v = func_34E4F0(s->file[s->cur]);
-        if ((s->pressed & 0x200) && s->cur != 0 && func_34E530(v) == 0) {
+        if ((s->pressed & PAD_THIRD) && s->cur != 0 && func_34E530(v) == 0) {
             s->sel = 6;
             s->extraScroll = 0;
             func_0055ADA0(s);
             request_bank_twelve_sound_by_event(2);
-        } else if (s->pressed & 0x10) {
+        } else if (s->pressed & PAD_BACK) {
             s->sel = 1;
             func_0055AAF0(s);
             request_bank_twelve_sound_by_event(1);
@@ -370,11 +374,11 @@ void f2_func_00552CF0(TitleWork *w, SelectWork *s) {
         }
         return;
     case 6:
-        if ((s->pressed & 0x200) && s->cur != 0) {
+        if ((s->pressed & PAD_THIRD) && s->cur != 0) {
             s->sel = 3;
             func_0055ADB0(s);
             request_bank_twelve_sound_by_event(2);
-        } else if (s->pressed & 0x10) {
+        } else if (s->pressed & PAD_BACK) {
             s->sel = 1;
             func_0055AAF0(s);
             request_bank_twelve_sound_by_event(1);

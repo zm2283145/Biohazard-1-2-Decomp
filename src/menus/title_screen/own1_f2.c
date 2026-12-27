@@ -42,7 +42,11 @@ typedef struct {
 
 /* The title menu's work, as far as its texture list. */
 typedef struct {
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    u8 unk0[0x28];
+#else
     u8 unk0[0x20];
+#endif
     s32 tex[1];         /* 0x20 */
 } MenuWork2;
 
@@ -156,6 +160,14 @@ MenuFont gCollectionFonts[74] = {
 };
 extern MenuText2 D_005658CE[];
 extern char *D_00568480[];
+#ifdef VERSION_F2_PAL
+#include "options.h"
+extern Options gOptions;
+extern char **gShopTextByLanguage[];
+#define SHOP_TEXT(first, n) (&gShopTextByLanguage[gOptions.language][n])
+#else
+#define SHOP_TEXT(first, n) (first)
+#endif
 extern Sprite2D D_00568AB0;
 Sprite2D D_00568AC4 __attribute__((aligned(4))) = {
     16, 408, 140, 24, 0xFFFFFFFF, 0, 56, 128, 80,
@@ -332,8 +344,8 @@ void Shop_DrawTitle(void) {
     set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     set_font_square_size(0x18);
-    set_active_font_cursor_xy((0x280 - measure_text_width(D_00568480[0]) * 0x18 / 2) / 2, 0x2A);
-    func_001B5090(D_00568480[0]);
+    set_active_font_cursor_xy((0x280 - measure_text_width(SHOP_TEXT(D_00568480, 0)[0]) * 0x18 / 2) / 2, 0x2A);
+    func_001B5090(SHOP_TEXT(D_00568480, 0)[0]);
 }
 
 /* Passes the number that belongs to entry n (0 to 10) to the function for its group.

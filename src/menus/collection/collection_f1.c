@@ -1956,6 +1956,9 @@ void step_brightness_screen(DemoTask *w, u16 pressed, u16 held) {
         break;
     }
     gOptions.brightness = SUB->brightness;
+#ifdef VERSION_F1_US
+    func_0054C240();    /* the US discs do this before the sprites, and write two more texts below */
+#endif
     for (t = D_00559D70, i = 0; i < 17; i++, t++) {
         if (t->kind == 0) {
             func_0054BFF0(t, 1, -1);
@@ -1983,12 +1986,14 @@ void step_brightness_screen(DemoTask *w, u16 pressed, u16 held) {
     for (i = 0; i < 2; i++, t++) {
         func_0054BFF0(t, 1, -1);
     }
+#ifndef VERSION_F1_US
     func_0054C240();
+#endif
     set_active_font_draw_order(-2);
     set_font_square_size(0x18);
     set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < JP_US(5, 7); i++) {
         set_active_font_cursor_xy(D_00559E60[i].x, D_00559E60[i].y);
         draw_text_at_cursor(D_0055B160[i]);
     }
@@ -2206,6 +2211,12 @@ void func_001C0940(s32 slot, s32 task);
 s32 func_001C0C20(void);
 void func_005498E0(void);
 
+#ifdef VERSION_F1_US
+/* The DNAS data loading of src/engine/starting_up/bootinit.c, which the US discs also run after a load here. */
+void PatchLoadinDNAS_Init(void);
+s32 func_001D99C0(void);            /* runs it one step; not 0 once it is done */
+#endif
+
 /* The save data screen: save, load, or auto save on and off (left and right on the third line); Circle (0x10)
    leaves. Saving and loading show a message while the memory card task runs.
    File 1 only. */
@@ -2294,7 +2305,13 @@ void step_save_data_screen(DemoTask *w, u16 pressed, u16 held) {
     case 7:
         if (func_001C0C20() == 0) {
             func_005498E0();
+#ifdef VERSION_F1_US
+            /* The US discs load the DNAS data again after a load, before going back to the list. */
+            SUB->step = 10;
+            PatchLoadinDNAS_Init();
+#else
             SUB->step = 2;
+#endif
         }
         break;
     case 8:
@@ -2308,6 +2325,13 @@ void step_save_data_screen(DemoTask *w, u16 pressed, u16 held) {
             return;
         }
         break;
+#ifdef VERSION_F1_US
+    case 10:
+        if (func_001D99C0() != 0) {
+            SUB->step = 2;
+        }
+        break;
+#endif
     }
     switch (SUB->step) {
     case 0:
@@ -2350,6 +2374,9 @@ void step_save_data_screen(DemoTask *w, u16 pressed, u16 held) {
     case 5:
     case 6:
     case 7:
+#ifdef VERSION_F1_US
+    case 10:
+#endif
         func_0054BFF0(D_0055A170, 0xF, -1);
         set_active_font_draw_order(-2);
         set_font_square_size(0x18);
@@ -2361,6 +2388,10 @@ void step_save_data_screen(DemoTask *w, u16 pressed, u16 held) {
     }
 }
 
+#ifdef VERSION_F1_US
+void set_active_font_no_shadow(s32 a);
+#endif
+
 /* The demo screen's pages: sets its work up, runs the pages (func_0054C370) until page 100, then
    goes back to the title.
    File 1 only. */
@@ -2369,6 +2400,9 @@ void func_0054CBB0(DemoTask *w) {
 
     switch (w->sub) {
     case 0:
+#ifdef VERSION_F1_US
+        set_active_font_no_shadow(1);   /* the US discs draw these pages' text without its shadow */
+#endif
         D_0023BE40 = w->demo;
         memset(D_0023BE40, 0, 0x188);
         ((MenuWork *)D_0023BE40)->tex[0] = w->tex[0];
@@ -2404,6 +2438,9 @@ void func_0054CBB0(DemoTask *w) {
         break;
     case 4:
         if (--((MenuWork *)D_0023BE40)->wait == 0) {
+#ifdef VERSION_F1_US
+            set_active_font_no_shadow(0);
+#endif
             flSndAllStop();
             AreaFade_ResetAndClearPause();
             load_start_sound_bank();
@@ -2666,7 +2703,12 @@ static inline s32 PlayPage(s32 file) {
     sprintf(gRecordPageLines[9], D_00561080, pct[3], pct[4], pct[5]);
     sprintf(gRecordPageLines[10], D_005610C0, pct[6], pct[7], pct[8]);
     strcpy(gRecordPageLines[12], D_00561100);
+#ifdef VERSION_F1_US
+    /* The US discs show the distance in miles. */
+    dist = 0.62f * ((f32)gSystemSave.file[file].unk4 / (f32)100000);
+#else
     dist = (f32)gSystemSave.file[file].unk4 / (f32)100000;
+#endif
     if (dist > 9999.999f) {
         dist = 9999.999f;
     }
@@ -4198,6 +4240,11 @@ void build_network_play_record_page(MenuList *l, s32 kind) {
     l->lines = (s16)n;
 }
 
+#ifdef VERSION_F1_US
+extern MenuPos gUsRecordLabelPlaces[];  /* where the five labels go */
+extern char *gUsRecordLabels[];         /* the five labels */
+#endif
+
 /* The records screens' view of the screen work (D_0023BE40). */
 typedef struct {
     u8 unk0;
@@ -4237,7 +4284,7 @@ void func_00552840(DemoScreenWork *work) {
             func_0054BFF0(&box, 1, D_0023A44C);
         }
     }
-    func_0054BFF0(&D_0055A660[25], 0xA, -1);
+    func_0054BFF0(&D_0055A660[25], JP_US(0xA, 5), -1);
     box = D_0055A660[35];
     n = (s32)((DemoScreenWork *)D_0023BE40)->list.bar;
     if (n >= 0) {
@@ -4287,6 +4334,14 @@ void func_00552840(DemoScreenWork *work) {
         draw_text_with_colour_tags(gRecordPageLines[line], 0x28, y, 0x14);
         y += 0x14;
     }
+#ifdef VERSION_F1_US
+    /* The US discs write five labels of their own over the page. */
+    for (i = 0; i < 5; i++) {
+        set_active_font_cursor_xy(gUsRecordLabelPlaces[i].x, gUsRecordLabelPlaces[i].y);
+        set_active_font_packed_rgba(0x80808080);
+        draw_text_at_cursor(gUsRecordLabels[i]);
+    }
+#endif
 }
 void set_active_font_no_shadow(s32 a);
 
@@ -4447,9 +4502,10 @@ MenuText D_0055D3E8[3] __attribute__((aligned(4))) = {
    File 1 only. */
 void draw_collection_catalogue_navigation(MenuState *m) {
     draw_collection_layout_sprites(D_0055D3E8, gCollectionFonts, 3, -1);
-    create_text_message_unless_suppressed(0, 0xC8, 0x1A8, 1, 0x12, gCollectionStrings[15]);
-    create_text_message_unless_suppressed(0, 0x160, 0x1A8, 1, 0x12, gCollectionStrings[16]);
-    create_text_message_unless_suppressed(0, 0x1B8, 0x1A8, 1, 0x12, gCollectionStrings[17]);
+    /* The US discs put the three texts a little differently for their wider letters. */
+    create_text_message_unless_suppressed(0, JP_US(0xC8, 0xC0), JP_US(0x1A8, 0x1A0), 1, 0x12, gCollectionStrings[15]);
+    create_text_message_unless_suppressed(0, JP_US(0x160, 0x168), JP_US(0x1A8, 0x1A0), 1, 0x12, gCollectionStrings[16]);
+    create_text_message_unless_suppressed(0, JP_US(0x1B8, 0x1BE), JP_US(0x1A8, 0x1A0), 1, 0x12, gCollectionStrings[17]);
 }
 
 extern void (*D_0055FB68[])(MenuState *m);

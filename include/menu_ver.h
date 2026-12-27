@@ -36,6 +36,29 @@
 #define JP_WEST(jp, west) (jp)
 #endif
 
+/* A constant that both the US and PAL builds of File 2 changed the same way. */
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+#define JP_WEST_F2(jp, west) (west)
+#else
+#define JP_WEST_F2(jp, west) (jp)
+#endif
+
+/* A constant that only PAL File 2 changed. */
+#ifdef VERSION_F2_PAL
+#define JP_PAL_F2(jp, pal) (pal)
+#else
+#define JP_PAL_F2(jp, pal) (jp)
+#endif
+
+/* A constant that each File 2 build has its own value of. */
+#if defined(VERSION_F2_US)
+#define JP_US_PAL_F2(jp, us, pal) (us)
+#elif defined(VERSION_F2_PAL)
+#define JP_US_PAL_F2(jp, us, pal) (pal)
+#else
+#define JP_US_PAL_F2(jp, us, pal) (jp)
+#endif
+
 /* The menus' confirm and back buttons in the pressed mask. Japan confirms with 0x20 and goes back with 0x10. The US
    build confirms with 0x10 and goes back with 0x20; the PAL build of File 1 also confirms with 0x10 but goes back
    with 0x200, and so do the US and PAL builds of File 2, whose menus tools/region_objects.py builds with
