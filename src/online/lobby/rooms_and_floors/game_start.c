@@ -385,12 +385,18 @@ void leave_lobby_for_game(NetFrontWork *w) {
         }
         break;
     case 3:
+#ifdef VERSION_F1_US    /* US File 1 does not log out of the lobby server here */
+        if (--w->countdown < 0) {
+            w->step2 = 5;
+        }
+#else
         if (--w->countdown < 0) {
             w->step2++;
             start_request_timeout();
             w->awaitedRequest = BY_GAME(0x1A, 0x1B);
             cnLBS_LogoutLobbyServer(on_logout_answer);
         }
+#endif
         break;
     case 4:
         wait_request_or_leave();
@@ -403,7 +409,9 @@ void leave_lobby_for_game(NetFrontWork *w) {
         Match_TakeRoomMembers((u8 *)w);
 #else
         Match_TakeRoomMembers((u8 *)w);
+#ifndef VERSION_F1_US
         func_00821B50(0);
+#endif
 #endif
         enter_lobby_screen_mode_4();
         break;
@@ -457,12 +465,18 @@ void leave_lobby_after_reread(NetFrontWork *w) {
         }
         break;
     case 3:
+#ifdef VERSION_F1_US    /* US File 1 does not log out of the lobby server here */
+        if (--w->countdown < 0) {
+            w->step2 = 5;
+        }
+#else
         if (--w->countdown < 0) {
             w->step2++;
             start_request_timeout();
             w->awaitedRequest = BY_GAME(0x1A, 0x1B);
             cnLBS_LogoutLobbyServer(on_logout_answer);
         }
+#endif
         break;
     case 4:
         wait_request_or_leave();
@@ -475,7 +489,9 @@ void leave_lobby_after_reread(NetFrontWork *w) {
         Match_TakeRoomMembers((u8 *)w);
 #else
         Match_TakeRoomMembers((u8 *)w);
+#ifndef VERSION_F1_US
         func_00821B50(0);
+#endif
 #endif
         enter_lobby_screen_mode_4();
         break;

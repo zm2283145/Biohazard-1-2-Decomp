@@ -67,6 +67,12 @@ s32 D_005ED300[48] = {
 /* Step 2 of the quick entry (screen 13): sends our short record, enters the chosen room (up to 0x708 frames for the
    answer in unk979), asks for Room_RequestLeave's answer and reads the plaza list again.
    File 1 only. */
+#ifdef VERSION_F1_US
+int UsLobby_CloseRoom(int property, void (*cb)());
+void clear_lobby_avatar_slots(void);
+void clear_overlay_callback_pool(void);
+#endif
+
 void func_005D1AE0(u8 *b) {
     NetFrontWork *w = (NetFrontWork *)b;
     NetMiniData *d;
@@ -75,7 +81,7 @@ void func_005D1AE0(u8 *b) {
     case 0:
         start_request_timeout();
         w->awaitedRequest = 0xC;
-        d = (NetMiniData *)(b + 0x19F8);
+        d = (NetMiniData *)(b + NET_FRONT_MINI_DATA);
         memset(d, 0, sizeof(NetMiniData));
         build_play_statistics(d);
         d->id = D_0062E23C[0];
@@ -108,6 +114,9 @@ void func_005D1AE0(u8 *b) {
             w->step3++;
         } else if (w->unk974 <= 0) {
             w->step3++;
+#ifdef VERSION_F1_US    /* US File 1 closes the room when the wait runs out */
+            UsLobby_CloseRoom(0, 0);
+#endif
         }
         break;
     case 5:
@@ -120,6 +129,10 @@ void func_005D1AE0(u8 *b) {
     case 7:
         w->step3++;
         start_request_timeout();
+#ifdef VERSION_F1_US    /* US File 1 clears the callbacks and the avatars before the rooms are read again */
+        clear_overlay_callback_pool();
+        clear_lobby_avatar_slots();
+#endif
         w->awaitedRequest = 8;
         cnLBS_Read_RoomAllocation(0, 0xB7, func_005D2D10);
         break;
@@ -364,11 +377,16 @@ void cnLBS_Get_ServerMessage(void *);
    Both games. */
 void func_005D2D10(NET_RES(res)) {
     NET_RES_TAKE(res)
+#ifdef VERSION_F1_US    /* match: US File 1 reads the second byte where it is used */
+#define ROOMS_SUB res.unk1[0]
+#else
+#define ROOMS_SUB sub
     s8 sub = res.unk1[0];
+#endif
 
     if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(8, 9)) {
         if (res.val == 2) {
-            switch ((s8)sub) {
+            switch ((s8)ROOMS_SUB) {
             case 10: {
                 s32 count;
 
@@ -384,18 +402,18 @@ void func_005D2D10(NET_RES(res)) {
             Cnet_GetRoomCount((u16 *)D_0062DCC2);
             for (i = 0; i < *(u16 *)D_0062DCC2; i++) {
                 NetPlazaInfo *p = &PlazaInfo[i];
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)   /* US File 1 reads the counts as File 2 does */
                 u8 *counts = (u8 *)&p->unk2;
 #endif
 
                 p->unk0 = i + 1;
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)   /* US File 1 reads the counts as File 2 does */
                 Lobby_ReadRoomJoinedUsers(i + 1, counts);
 #endif
                 cnLBS_Get_RoomStatus(i + 1, &p->unkE);
                 cnLBS_Get_RoomPasswordInfo(i + 1, &p->unkF);
                 cnLBS_Get_RoomProperty(i + 1, &p->unk14);
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)   /* US File 1 reads the counts as File 2 does */
                 Lobby_ReadRoomJoinedUsers(i + 1, counts);
 #endif
             }
@@ -538,13 +556,13 @@ void RoomMembers_TakeAllRooms(NET_RES(res)) {
     s32 i;
 
     if (gNetFront[0] != 6) {
-        memset(gRoomMembers, 0, 0xEA0);
+        memset(gRoomMembers, 0, F1_US(0xEA0, 0xEC0));
         if (res.val == 0) {
             for (i = 0; i < 4; i++) {
-                u8 *r = (u8 *)gNetFront + i * 0x3A8;
+                u8 *r = (u8 *)gNetFront + i * F1_US(0x3A8, 0x3B0);
 
-                cnLBS_Get_RoomMemberList(i, r + BY_GAME(0x2C24, 0x2E6C), r + BY_GAME(0x2C2C, 0x2E74),
-                        r + BY_GAME(0x2C40, 0x2E88));
+                cnLBS_Get_RoomMemberList(i, r + BY_GAME(F1_US(0x2C24, 0x2E34), 0x2E6C), r + BY_GAME(F1_US(0x2C2C, 0x2E44), 0x2E74),
+                        r + BY_GAME(F1_US(0x2C40, 0x2E58), 0x2E88));
             }
         }
     }

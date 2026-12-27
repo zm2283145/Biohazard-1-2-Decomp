@@ -2284,7 +2284,7 @@ s32 net_shot_ok_ck(s32 unused) {
    File 1 JP/US + File 2 only.
    Both games. */
 s32 net_shot_ng_ck(s32 unused) {
-    if (gPadInputPorts->pressed & 0x10) {
+    if (gPadInputPorts->pressed & PAD_BACK) {
         Lobby_PlayCancelSound();
         return 1;
     }
