@@ -26,7 +26,6 @@ extern char D_002191F8[];
 extern char D_00219268[];
 extern char D_002192B8[];
 extern char D_00219378[];
-extern unsigned int D_002195A0[];
 extern unsigned int D_0021C4E0[];
 extern unsigned int D_0021C9E8[];
 extern unsigned int D_0021CA10[];
@@ -181,7 +180,6 @@ extern char gFlDiscDevice[];
 extern unsigned int gHddrcName[];
 extern char gTwoTextsFmt[];
 extern unsigned int htci_build[];
-extern unsigned int lconv[];
 extern unsigned int lsc_build[];
 extern unsigned int mc_act_jmp[];
 extern unsigned int mc_file_tbl[];
@@ -218,7 +216,6 @@ extern unsigned char D_0021D320[];
 extern unsigned char D_0021D330[];
 extern unsigned char D_0021E290[];
 extern unsigned char D_0021E2D0[];
-extern unsigned char D_00220188[];
 extern unsigned char D_00225670[];
 extern unsigned char D_00225D30[];
 extern unsigned char D_00223260[];
@@ -507,7 +504,6 @@ void Sofdec_peek_selected_backend_SJ_channel_zero_candidate();
 void Sofdec_publish_audio_child_interface_pointer_under_property6_candidate();
 void Sofdec_release_video_output_picture_through_selected_input_stream_candidate();
 int UsbKb_FinishSetup();
-extern unsigned char empty_locale[];
 extern unsigned char f2_D_001E0000[];
 extern unsigned char f2_D_001E8000[];
 extern unsigned char f2_D_001F0200[];
@@ -903,21 +899,6 @@ char D_00219268[24] = "OLD DiskReady Call\n";
 char D_002192B8[24] = "NEW DiskReady Call\n";
 
 char D_00219378[24] = "libdma: sync timeout\n";
-
-unsigned int lconv[4] = {
-    (unsigned int)D_00220188, (unsigned int)empty_locale, (unsigned int)empty_locale,
-    (unsigned int)empty_locale,
-};
-
-unsigned int D_00219560[8] = {
-    (unsigned int)empty_locale, (unsigned int)empty_locale, (unsigned int)empty_locale,
-    (unsigned int)empty_locale, (unsigned int)empty_locale, (unsigned int)empty_locale, 0x7F7F7F7FU,
-    0x7F7F7F7FU,
-};
-
-unsigned int D_002195A0[2] = {
-    0x0000007DU, 0x00000000U,
-};
 
 char D_00222B38[56] = "\nADXT/PS2EE Ver.8.92 Build:Jul 28 2003 17:49:58\n";
 

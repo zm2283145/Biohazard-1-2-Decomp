@@ -34,6 +34,21 @@ void *D_006FE498[] = {D_006FE410, D_006FE440, D_006FE470};
 
 Vec3 D_006FE4B8 = {200.0f, 50.0f, -50.0f};
 
+unsigned char D_006FE410[40] = {
+    0, 0, 0, 0, 0, 0, 0x48, 0xC2, 0, 0, 0, 0, 0, 0, 0x48, 0x42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0x80, 0xBF, 0, 0, 0, 0,
+};
+
+unsigned char D_006FE440[40] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xC8, 0x42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x80,
+    0xBF, 0, 0, 0, 0,
+};
+
+unsigned char D_006FE470[40] = {
+    0, 0, 0, 0, 0, 0, 0x96, 0x42, 0, 0, 0, 0, 0, 0, 0x48, 0x42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0x80, 0xBF, 0, 0, 0, 0,
+};
+
 /* Action 0, setting up: its matrix, flags and timers, then its variant's own part, its shadow and collision sphere by
    two bytes of its set; it starts destroyed (action 3) without health and whole (action 1) with it.
    File 1 only. */

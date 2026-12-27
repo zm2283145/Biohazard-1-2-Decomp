@@ -280,6 +280,13 @@ f32 D_00751970[4][4] = {
     { 10237.465f, 1800.0f, 13540.0f, 6.8877e-41f },
 };
 
+Vec3 D_0074E958 = { 0.0f, 0.0f, 30.0f };
+
+u32 D_0074E9A0[16] = {
+    0x00000002U, 0x00000000U, 0x00640064U, 0x00000002U, 0x00000000U, 0x006E006EU, 0x00000002U, 0x00000000U,
+    0x006F006FU, 0x00000000U, 0x45E83800U, 0x42C80000U, 0x45268000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
 /* Starts a motion on every track of the actor, blended over 10 frames, unless it is already playing; then it just
    moves the animation on.
    File 2 only. */

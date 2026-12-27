@@ -13,31 +13,6 @@ typedef struct {
     s32 count;
 } AimAxisTrackF2;
 
-extern AimAxisKeyF2 D_00731C30[];
-extern AimAxisKeyF2 D_00731CA0[];
-extern AimAxisKeyF2 D_00731D20[];
-extern AimAxisKeyF2 D_00731B10[];
-extern AimAxisKeyF2 D_00731B70[];
-extern AimAxisKeyF2 D_00731BC0[];
-extern AimAxisKeyF2 D_00732160[];
-extern AimAxisKeyF2 D_007321D0[];
-extern AimAxisKeyF2 D_00732240[];
-extern AimAxisKeyF2 D_00732040[];
-extern AimAxisKeyF2 D_007320A0[];
-extern AimAxisKeyF2 D_007320F0[];
-extern AimAxisKeyF2 D_00731EE0[];
-extern AimAxisKeyF2 D_00731F60[];
-extern AimAxisKeyF2 D_00731FC0[];
-extern AimAxisKeyF2 D_00731DA0[];
-extern AimAxisKeyF2 D_00731E00[];
-extern AimAxisKeyF2 D_00731E70[];
-extern AimAxisKeyF2 D_00732470[];
-extern AimAxisKeyF2 D_00732500[];
-extern AimAxisKeyF2 D_00732590[];
-extern AimAxisKeyF2 D_007322C0[];
-extern AimAxisKeyF2 D_00732350[];
-extern AimAxisKeyF2 D_007323E0[];
-
 AimAxisKeyF2 D_00730BF0[20] = {
     { 0xBEFF2EF1u, 0x00000000u },
     { 0xBED997C4u, 0x00000005u },
@@ -648,42 +623,6 @@ AimAxisTrackF2 D_00731AE0[6] = {
     { D_00731670, 20 },
     { D_00731710, 18 },
     { D_007317A0, 21 },
-};
-
-AimAxisTrackF2 D_00732620[6] = {
-    { D_00731C30, 14 },
-    { D_00731CA0, 15 },
-    { D_00731D20, 16 },
-    { D_00731B10, 11 },
-    { D_00731B70, 10 },
-    { D_00731BC0, 13 },
-};
-
-AimAxisTrackF2 D_00732650[6] = {
-    { D_00732160, 13 },
-    { D_007321D0, 13 },
-    { D_00732240, 16 },
-    { D_00732040, 11 },
-    { D_007320A0, 9 },
-    { D_007320F0, 13 },
-};
-
-AimAxisTrackF2 D_00732680[6] = {
-    { D_00731EE0, 16 },
-    { D_00731F60, 12 },
-    { D_00731FC0, 16 },
-    { D_00731DA0, 12 },
-    { D_00731E00, 13 },
-    { D_00731E70, 13 },
-};
-
-AimAxisTrackF2 D_007326B0[6] = {
-    { D_00732470, 18 },
-    { D_00732500, 18 },
-    { D_00732590, 18 },
-    { D_007322C0, 18 },
-    { D_00732350, 18 },
-    { D_007323E0, 18 },
 };
 
 AimAxisTrackF2 *D_007326E0[8] = {

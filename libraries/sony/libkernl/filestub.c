@@ -251,6 +251,14 @@ volatile int _sceFs_q[32] = {
 };
 #endif
 
+#ifndef VERSION_F2
+unsigned int ee_retbuf_sel[2] = { 0 };
+
+unsigned int _fs_rcv_bufdbl[2] = {
+    0x00000000U, 0xFFFFFFFFU,
+};
+#endif
+
 // src: DW4 src/sony/libkernl/filestub.c new_iob
 _sceFsIob *new_iob(void)  {
     _sceFsIob *io;

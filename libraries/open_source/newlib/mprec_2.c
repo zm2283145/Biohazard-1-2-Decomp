@@ -1,10 +1,10 @@
-// cc: ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED -Iinclude/newlib -idirafter include/gcc
+// cc: ee-gcc2.96 -O2 -G0 -D_COMPILING_NEWLIB -fno-builtin -DMISSING_SYSCALL_NAMES -DREENTRANT_SYSCALLS_PROVIDED -Iinclude/newlib -idirafter include/gcc -fdata-sections
 /* BOTH GAMES | libraries > open source > newlib > mprec_2.c */
 /* newlib 1.10.0, libc/stdlib/mprec.c. Outbreak's C library was built from this file: with Sony's ee-gcc 2.96 and newlib's
    own flags (line 1) it gives the game's bytes for _Balloc, _Bfree, _multadd, _s2b, _hi0bits, _lo0bits, _i2b, _multiply, _pow5mult, _lshift, __mcmp, __mdiff, _b2d, _d2b and _mprec_log10 (_ulp comes from Digimon World 4's decomp, lib/dw4/newlib/mprec.c).
    The file's other functions are not built here (declarations only), and its data stays in the game's data.
    newlib's licence notice for the file follows the defines, unchanged.
-   p05 (a static table in pow5mult) and tens (__mprec_tens) stay in the game's data. */
+   tens (__mprec_tens) stays in the game's data. */
 
 /****************************************************************
  *
@@ -94,9 +94,9 @@
 #include <reent.h>
 #include "stdlib/mprec.h"
 
-/* Outbreak's names: p05, the {5, 25, 125} table of pow5mult, is in the game's data at D_00219598 (the code's
-   p05[i - 1] makes the asm name the address 4 bytes before it, D_00219594). */
+/* The powers of five pow5mult starts from. newlib has it as a static table inside pow5mult. */
 #define p05 D_00219598
+_CONST int p05[3] = { 5, 25, 125 };
 
 /* reent.c knows this value */
 #define _Kmax 15
@@ -430,7 +430,6 @@ _DEFUN (pow5mult,
 {
   _Bigint *b1, *p5, *p51;
   int i;
-  extern _CONST int p05[3]; /* static _CONST int p05[3] = {5, 25, 125}: kept in the game's data */
 
   if ((i = k & 3) != 0)
     b = multadd (ptr, b, p05[i - 1], 0);

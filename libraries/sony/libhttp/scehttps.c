@@ -87,6 +87,8 @@ X509 *user_cert_X509 = 0;
 
 EVP_PKEY *user_pkey = 0;
 
+unsigned int meth[2] = { 0 };
+
 /* loaded certificates (g_https_ncert entries) */
 // src: OPENBN src/http/scehttps.c https_info_cb
 void ssl_info_cb(SSL *ssl, int where, int ret) {

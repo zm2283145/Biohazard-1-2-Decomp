@@ -258,6 +258,28 @@ void (*D_007510B0[8])(Job *j) = {
     (void (*)(Job *j))Job_DoNothing, (void (*)(Job *j))Job_DoNothing, (void (*)(Job *j))Job_DoNothing, NULL, NULL,
 };
 
+void Job_EndAtOnceD();
+void Job_EndAtOnceE();
+void func_00710EB0();
+void func_00711040();
+void func_007111F0();
+void func_00711470();
+void func_007119D0();
+void func_00711C30();
+void func_00711E10();
+void func_007120E0();
+void func_00712790();
+void func_00712B50();
+void func_00712C60();
+
+void (*D_00750AF0[16])(Job *j) = {
+    (void (*)(Job *j))func_00710EB0, (void (*)(Job *j))func_00711040, (void (*)(Job *j))func_007111F0,
+    (void (*)(Job *j))func_00711470, (void (*)(Job *j))func_007119D0, (void (*)(Job *j))func_00711C30,
+    (void (*)(Job *j))func_00711E10, (void (*)(Job *j))Job_EndAtOnceD, (void (*)(Job *j))func_007120E0,
+    (void (*)(Job *j))Job_EndAtOnceE, (void (*)(Job *j))func_00712790, (void (*)(Job *j))func_00712A00,
+    (void (*)(Job *j))func_00712B50, (void (*)(Job *j))func_00712C60, NULL, NULL,
+};
+
 /* Action 0x30 of an actor: walks it to a saved goal position and yaw (the goal moved on by the first motion's travel)
    over 10 or 20 frames, then plays out the motion and returns it to the idle action. A motion change in between ends it
    at once.

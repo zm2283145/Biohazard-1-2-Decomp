@@ -43,7 +43,6 @@ extern char D_002191F8[];
 extern char D_00219268[];
 extern char D_002192B8[];
 extern char D_00219378[];
-extern unsigned int D_002195A0[];
 extern char D_0021BF38[];
 extern char D_0021C108[];
 extern char D_0021CA88[];
@@ -149,7 +148,6 @@ extern char gHtmlLabelInit[];
 extern char gTwoTextsFmt[];
 extern unsigned int htci_build[];
 extern unsigned int htci_vtbl[];
-extern unsigned int lconv[];
 extern unsigned int lsc_build[];
 extern unsigned int mc_act_jmp[];
 extern unsigned int mc_file_tbl[];
@@ -182,7 +180,6 @@ extern unsigned char D_00216FF0[];
 extern unsigned char D_0021711C[];
 extern unsigned char D_00217120[];
 extern unsigned char D_00217124[];
-extern unsigned char D_00219588[];
 extern unsigned char D_0021CA20[];
 extern unsigned char D_0021E440[];
 extern unsigned char D_0021E6A0[];
@@ -428,7 +425,6 @@ void Sofdec_audio_release_or_save_ADXT_and_destroy_write_SJ_candidate();
 void Sofdec_bind_component_eight_child_workspace_and_three_descriptors_candidate();
 void Sofdec_publish_audio_child_interface_pointer_under_property6_candidate();
 void Sofdec_release_video_output_picture_through_selected_input_stream_candidate();
-extern unsigned char empty_locale[];
 void func_67FB70();
 void func_680090();
 void htCiEntryErrFunc();
@@ -752,21 +748,6 @@ char D_00219268[24] = "OLD DiskReady Call\n";
 char D_002192B8[24] = "NEW DiskReady Call\n";
 
 char D_00219378[24] = "libdma: sync timeout\n";
-
-unsigned int lconv[4] = {
-    (unsigned int)D_00219588, (unsigned int)empty_locale, (unsigned int)empty_locale,
-    (unsigned int)empty_locale,
-};
-
-unsigned int D_00219560[8] = {
-    (unsigned int)empty_locale, (unsigned int)empty_locale, (unsigned int)empty_locale,
-    (unsigned int)empty_locale, (unsigned int)empty_locale, (unsigned int)empty_locale, 0x7F7F7F7FU,
-    0x7F7F7F7FU,
-};
-
-unsigned int D_002195A0[2] = {
-    0x0000007DU, 0x00000000U,
-};
 
 char D_0021BF38[56] = "\nADXT/PS2EE Ver.8.92 Build:Jul 28 2003 17:49:58\n";
 
@@ -1224,10 +1205,6 @@ unsigned int D_00239BA8[54] = {
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int D_0023A0F8[2] = {
-    0x0035ADA0U, 0x00000000U,
 };
 
 unsigned int D_0023A100[206] = {

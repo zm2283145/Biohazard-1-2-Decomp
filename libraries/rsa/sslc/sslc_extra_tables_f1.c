@@ -16,7 +16,6 @@ extern unsigned int D_00719AB8[];
 extern unsigned int D_0071B500[];
 extern unsigned int SSLv23_data[];
 extern unsigned int TLSv1_data[];
-extern unsigned int meth[];
 extern unsigned int sceHTTPLibCListSema[];
 extern unsigned char ssl23_default_timeout[];
 extern unsigned char ssl23_get_cipher[];
@@ -68,8 +67,6 @@ extern unsigned char tls1_free[];
 extern unsigned char tls1_new[];
 
 unsigned int sceHTTPLibCListSema[2] = { 0 };
-
-unsigned int meth[2] = { 0 };
 
 unsigned int D_007153A8[2] = { 0 };
 

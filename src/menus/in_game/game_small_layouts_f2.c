@@ -18,18 +18,6 @@ FlightDef gFlightDefs[4] = {
     { 4.0f, 150.0f, 2.5f, 0.1f, 16.0f },
 };
 
-ActorHitSphere D_0071AA10[5] = {
-    { { 0.0f, -5.0f, 0.0f }, 25.0f, 21 },
-    { { 0.0f, 0.0f, 0.0f }, 32.0f, 11 },
-    { { 0.0f, -20.0f, 0.0f }, 32.0f, 3 },
-    { { 0.0f, -72.0f, 0.0f }, 38.0f, 3 },
-    { { 0.0f, 0.0f, 0.0f }, -1.0f, 0 },
-};
-
-ActorHitSphere D_0071AAB0[1] = {
-    { { 0.0f, 10.0f, 20.0f }, 50.0f, 8 },
-};
-
 /* Used by Char_ShoulderPartner, func_00608D70. */
 MotRef D_0071DE00[17] = {
     { { 0x10, 0x7, 171, 171 } },

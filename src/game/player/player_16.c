@@ -528,6 +528,18 @@ s32 *D_006E7C70[8] = {
 };
 #endif
 
+#ifdef VERSION_F2
+char D_0071AA10[100] = {
+    0, 0, 0, 0, 0, 0, -96, -64, 0, 0, 0, 0, 0, 0, -56, 65, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    66, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, -96, -63, 0, 0, 0, 0, 0, 0, 0, 66, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, -112, -62, 0,
+    0, 0, 0, 0, 0, 24, 66, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -128, -65, 0, 0, 0, 0,
+};
+
+u8 D_0071AAB0[20] = {
+    0, 0, 0, 0, 0, 0, 0x20, 0x41, 0, 0, 0xA0, 0x41, 0, 0, 0x48, 0x42, 8, 0, 0, 0,
+};
+#endif
+
 /* Resets an active actor's progress and temporary modifiers from its category table and, offline, its AI state.
    File 1 only. */
 void reset_active_actor_progression_and_temporary_modifiers_from_runtime_category_table_candidate(DrawObjFull *obj) {

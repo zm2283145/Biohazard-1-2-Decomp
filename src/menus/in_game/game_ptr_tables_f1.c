@@ -12,25 +12,6 @@ u32 D_006D5C30[4] = {
     (u32)activate_delayed_resource_instance_only_at_exact_zero_counter_candidate, (u32)ItemObj_Update,
 };
 
-u32 D_006D5CD0[24] = {
-    (u32)consume_position_trigger_task_after_fifty_entity_scan_candidate, (u32)Task_MoveFourRoomPartsWithGridBit,
-    (u32)Task_MoveFourRoomPartsWithGridBit, (u32)Task_ShakeRoomPartByCounter, (u32)Task_TurnRoomPartByCounter,
-    (u32)Job_WatchRoomCounterWithBurstsA, (u32)InteractionJob_Run,
-    (u32)refresh_session_flag, (u32)Job_SpawnPoseShot,
-    (u32)Job_SpawnListedEffects,
-    (u32)activate_first_linked_entity_kind6a_then_recycle_task_candidate,
-    (u32)Job_WatchRoomCounterWithBurstsB,
-    (u32)PoseJob_Run, (u32)Task_MoveFourRoomParts,
-    (u32)Task_RunCodeEntry,
-    (u32)Job_RandomizeEightFlags,
-    (u32)Job_FollowRoomCounterWithTwoTasks,
-    (u32)Job_RunLightPuzzleB,
-    (u32)periodically_signal_callback605100_child,
-    (u32)consume_session_flag_with_one_in_sixteen_audio_response_candidate, (u32)Job_DropRoomModelByChance,
-    (u32)Job_RunDialLock,
-    (u32)sequence_audio35_36_after_flag2000_with_twenty_tick_gap_candidate, (u32)Job_FadeRoomModelsByEvent,
-};
-
 u32 D_006D5DB0[8] = {
     (u32)InteractionJob_Start, (u32)InteractionJob_ClaimItemSlot, (u32)InteractionJob_QueueMarker, (u32)func_005719B0,
     (u32)InteractionJob_WaitForClaim, (u32)InteractionJob_ResumeOrCancel, 0x00000000U, 0x00000000U,

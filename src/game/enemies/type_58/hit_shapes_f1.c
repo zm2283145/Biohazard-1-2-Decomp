@@ -8,18 +8,3 @@ ShadowDef D_006FE3D0 = {
     HIT_SHAPE_SPHERE, 30, { 0, NO_BONE }, { NO_BONE, NO_BONE },
     { { 0.0f, 30.0f, 0.0f } },
 };
-
-ActorHitSphere D_006FE410[] = {
-    { { 0.0f, -50.0f, 0.0f }, 50.0f, 0 },
-    { { 0.0f,   0.0f, 0.0f }, -1.0f, 0 },
-};
-
-ActorHitSphere D_006FE440[] = {
-    { { 0.0f, 0.0f, 0.0f }, 100.0f, 0 },
-    { { 0.0f, 0.0f, 0.0f },  -1.0f, 0 },
-};
-
-ActorHitSphere D_006FE470[] = {
-    { { 0.0f, 75.0f, 0.0f }, 50.0f, 0 },
-    { { 0.0f,  0.0f, 0.0f }, -1.0f, 0 },
-};

@@ -785,9 +785,6 @@ NetOp D_00708490[432] = {
     { func_0066C200, 0, 0, 0, 0 },
 };
 
-/* Used by Enemy48_StepFlyRoute, Enemy48_StepFlyToSpot, Enemy48_StepSpinAndDrift. */
-Vec3 D_0074E958 = { 0.0f, 0.0f, 30.0f };
-
 /* Used by Char_CheckPushAnswer, Char_CheckPushTogether, Char_CheckPushWhileHolding and others. */
 char D_00752B58[] = " ";
 

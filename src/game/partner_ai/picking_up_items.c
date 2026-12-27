@@ -113,6 +113,12 @@ ItemIds6 D_0083A200 = {
     { 308, 307, 306, 301, 313, 314 },
 };
 
+#ifdef VERSION_F2
+s16 D_0083A1F0[8] = {
+    200, 200, 500, 300, 200, 400, 400, 300,
+};
+#endif
+
 /* Whether the partner can take item: 1 it has room (Char_GetItemRoom, two for 0x20000 items),
    3 character 6 in her extra slots, 4 it combines (3) with one it has (in *at), 2 by using up an
    item of its own; 0 not. */

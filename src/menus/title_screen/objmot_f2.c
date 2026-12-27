@@ -14,14 +14,6 @@
 
 void set_motion_tracks_to_loop(DrawObjFull *o);
 
-f32 D_00568730[5][5] = {
-    { -75.0f, 0.0f, 0.0f, 0.0f, 0.0f },
-    { -112.5f, -37.5f, 0.0f, 0.0f, 0.0f },
-    { -150.0f, -75.0f, 0.0f, 0.0f, 0.0f },
-    { -150.0f, -100.0f, -50.0f, 0.0f, 0.0f },
-    { -150.0f, -112.5f, -75.0f, -37.5f, 0.0f },
-};
-
 /* Makes every motion track of o loop when it reaches its end: sets the loop flag (byte 0xC of the track, in both
    banks, 0x1F0 and 0x370) to 1.
    File 2 only. */

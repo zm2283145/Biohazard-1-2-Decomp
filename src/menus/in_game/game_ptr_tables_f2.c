@@ -661,13 +661,6 @@ u32 D_00750820[4] = {
     0x0070C7D0U, (u32)func_0070C880, (u32)func_0070CA10, (u32)func_0070CD70,
 };
 
-u32 D_00750AF0[16] = {
-    (u32)func_00710EB0, (u32)func_00711040, (u32)func_007111F0, (u32)func_00711470, (u32)func_007119D0,
-    (u32)func_00711C30, (u32)func_00711E10, (u32)Job_EndAtOnceD, (u32)func_007120E0, (u32)Job_EndAtOnceE,
-    (u32)func_00712790, (u32)func_00712A00, (u32)func_00712B50, (u32)func_00712C60, 0x00000000U,
-    0x00000000U,
-};
-
 u32 D_00750F80[8] = {
     (u32)Job_SetFlagsWhenListedGone, (u32)func_00714160, (u32)func_00714410, (u32)func_007144D0, (u32)func_00714650,
     0x00000000U, 0x00000000U, 0x00000000U,

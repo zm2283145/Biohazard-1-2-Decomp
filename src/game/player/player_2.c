@@ -199,6 +199,12 @@ s8 D_006E77F0[4][4][2] = {
 };
 #endif
 
+#ifdef VERSION_F2
+u32 D_00717950[4] = {
+    0x00000010U, 0x03790379U, 0x00000010U, 0x037A037AU,
+};
+#endif
+
 /* Updates the objects in use among the 16 at D_00360104, when GameState.unk28 is set.
    Both games. */
 void service_active_category_ten_model_records_in_fixed_sixteen_slot_bank(void) {
