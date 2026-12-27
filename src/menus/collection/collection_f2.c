@@ -7,6 +7,7 @@
    CollectionChoice_RunTask is the earlier choice screen. Unlocks and subtitles are in collection_unlocks_f2.c and
    collection_subtitles_f2.c. */
 #include "common.h"
+#include "menu_ver.h"
 #include "options.h"
 #include "collection.h"
 #include "demoui.h"
@@ -14,6 +15,21 @@
 #include "collection_f2.h"
 
 extern ShopWork *gShopWork;
+#ifdef VERSION_F2_PAL
+char *localize_file_name(char *name);
+void reserve_image_buffer(void);
+s32 free_image_buffer(void);
+void clear_frame_callbacks(void);
+void load_eighth_font_into_own_block(s32 n);
+void release_common_ui_keys_1_to_6(void);
+void load_overlay_4_or_6(s32 n);
+void load_demo_common_texture(void);
+void load_demo_common_pictures(s32 *tex);
+extern s32 *gTitleWorkWords[];      /* the title's work; its pictures start at 0x10 */
+#define LOCAL_NAME(name) localize_file_name(name)
+#else
+#define LOCAL_NAME(name) (name)
+#endif
 extern s32 gOptionsWorkMemory[];        /* File 2's gOptions (Options) at 0x5C; include/options.h lacks File 2's
                                            layout */
 extern s32 D_00311D34[];
@@ -101,7 +117,7 @@ void Collection_Start(u8 *w) {
     gCollectionWork->queue[0] = queue;
     gCollectionWork->queue[1] = queue + 0x240;
     gCollectionWork->unk2244 = (u32 *)buf;
-    size = gfx_decode_image_dispatch(D_0056BC50, gCollectionWork->unk2244, 0x10001, 0);
+    size = gfx_decode_image_dispatch(LOCAL_NAME(D_0056BC50), gCollectionWork->unk2244, 0x10001, 0);
     if (size != 0) {
         u8 *p = (u8 *)gCollectionWork->unk2244;    /* match: the header and then the arrays through one pointer */
 
@@ -226,12 +242,12 @@ void CollectionChoice_Draw(void) {
     if (o != NULL && (o[2] == 4 || o[2] == 5)) {
         return;
     }
-    y = 0x130;
+    y = JP_WEST_F2(0x130, 0x125);
     set_active_font_packed_rgba(0x80008080);
     set_font_square_size(0x14);
     lines = gCollectionWork->sel == 0 ? &msg[5] : &msg[9];
     for (i = 0; i < 4; i++, y += 0x16) {
-        set_active_font_cursor_xy(0x74, y);
+        set_active_font_cursor_xy(JP_WEST_F2(0x74, 0x88), y);
         draw_text_at_cursor(*lines++);
     }
 }
@@ -290,14 +306,14 @@ void CollectionChoice_RunTask(s8 *w) {
         } else {
             u16 hit = *(u16 *)(w + 0x52);
 
-            if (hit & 0x20) {
+            if (hit & PAD_OK) {
                 request_bank_twelve_sound_by_event(4);
                 w[2]++;
-            } else if (hit & 0x10) {
+            } else if (hit & PAD_BACK) {
                 request_bank_twelve_sound_by_event(1);
                 AreaFade_Start(7);
                 gCollectionWork->unk24 = 0x14;
-                w[2] = 0x63;
+                w[2] = JP_PAL_F2(0x63, 0x5A);
             }
         }
         break;
@@ -327,6 +343,16 @@ void CollectionChoice_RunTask(s8 *w) {
             w[2] = 1;
         }
         break;
+#ifdef VERSION_F2_PAL
+    case 0x5A:
+        if (--gCollectionWork->unk24 <= 0) {
+            gCollectionWork->unk24 = 5;
+            w[2] = 0x63;
+            unregister_render_callback(draw_scrolling_menu_background);
+            unregister_render_callback(CollectionChoice_Draw);
+        }
+        break;
+#endif
     case 0x63:
         if (--gCollectionWork->unk24 == 0) {
             func_00544250((s32)w);
@@ -367,9 +393,14 @@ void Collection_RunTask(s8 *w) {
         }
     }
     switch (w[2]) {
+#ifndef VERSION_F2_PAL
     default:
         return;
+#endif
     case 0:
+#ifdef VERSION_F2_PAL
+        free_image_buffer();
+#endif
         func_001DAC90();
         clear_voice_archive_slot_bytes();
         Collection_Start((u8 *)w + 0x228);
@@ -414,11 +445,35 @@ void Collection_RunTask(s8 *w) {
         break;
     case 3:
         break;
+#ifdef VERSION_F2_PAL
+    case 4:
+    case 5:
+        w[2]++;
+        break;
+    case 6:
+        clear_frame_callbacks();
+        unregister_render_callback(draw_scrolling_menu_background);
+        w[2]++;
+        break;
+    case 7:
+        w[2]++;
+        break;
+    case 8:
+        load_eighth_font_into_own_block(6);
+        func_001DAC60();
+        func_00546420();
+        release_common_ui_keys_1_to_6();
+        reserve_image_buffer();
+        load_overlay_4_or_6(1);
+        load_demo_common_texture();
+        load_demo_common_pictures(gTitleWorkWords[0] + 4);
+#else
     case 4:
         load_font_and_start_text_list(6);
         func_001DAC60();
         unregister_render_callback(draw_scrolling_menu_background);
         func_00546420();
+#endif
         return_to_main_menu(w);
         break;
     }
@@ -564,6 +619,12 @@ void Collection_BuildPictureFileName(s32 i) {
         if (e->name[0] != 0) {
             decode_ff_xor_message_string(e->name, buf);
             sprintf(gCollectionWork->name, D_0056BC80, buf);
+#ifdef VERSION_F2_PAL
+            /* pictures 97 to 116 show text */
+            if (i + 1 >= 97 && i + 1 < 117) {
+                strcpy(gCollectionWork->name, localize_file_name(gCollectionWork->name));
+            }
+#endif
         }
     }
 }
@@ -727,7 +788,7 @@ void CollectionPictures_Run(s8 *w) {
             Collection_ReturnToList((u8 *)w);
             break;
         }
-        if (gCollectionWork->pressed & 0x200) {
+        if (gCollectionWork->pressed & PAD_THIRD) {
             request_bank_twelve_sound_by_event(0);
             gCollectionWork->unk3D ^= 1;
         }
@@ -866,7 +927,7 @@ void CollectionPictures_Draw(void) {
         break;
     }
     if (gCollectionWork->unk3D != 2 && gCollectionWork->unk3D != 1) {
-        CollectionFrame_Draw(0, 0, 0xF2, 0x80);
+        CollectionFrame_Draw(JP_PAL_F2(0, -0x10), 0, JP_PAL_F2(0xF2, 0x102), 0x80);
     }
 }
 
@@ -901,6 +962,11 @@ MenuBox D_00567410[8] = {
 };    /* and the others */
 extern char *D_005684D0[];      /* the lines under them, NULL-ended */
 extern char *D_005684F0[];
+#ifdef VERSION_F2_PAL
+extern char **gPictureHelpByLanguage[];
+extern char **gMovieHelpByLanguage[];
+char *localize_file_name(char *name);
+#endif
 extern u8 D_00567250[];
 void func_0054BDB0(void *items, void *font, s32 n, u32 color);
 
@@ -924,11 +990,19 @@ void CollectionFrame_Draw(s32 x, s32 y, s32 w, s32 h) {
     MenuBox b;
 
     if (gCollectionWork->mode == 2) {
+#ifdef VERSION_F2_PAL
+        lines = gPictureHelpByLanguage[gOptions.language];
+#else
         lines = D_005684D0;
+#endif
         boxes = D_005673A0;
         n = 7;
     } else {
+#ifdef VERSION_F2_PAL
+        lines = gMovieHelpByLanguage[gOptions.language];
+#else
         lines = D_005684F0;
+#endif
         boxes = D_00567410;
         n = 8;
     }
@@ -948,7 +1022,15 @@ void CollectionFrame_Draw(s32 x, s32 y, s32 w, s32 h) {
     set_font_square_size(0x10);
     set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
-    DrawMenuLines(lines, y += 0x120, x += 0x1D6);
+    {
+        s32 lineX = x + 0x1D6;
+        s32 lineY = y + 0x120;
+
+        for (; *lines != NULL; lines++, lineY += 0x16) {
+            set_active_font_cursor_xy(lineX, lineY);
+            draw_text_at_cursor(*lines);
+        }
+    }
 }
 
 extern MenuBox D_0056734A[];
@@ -1000,7 +1082,7 @@ void CollectionPreview_Draw(void) {
             break;
         }
         if (gCollectionWork->unk3D != 1) {
-            CollectionFrame_Draw(0, 0, 0xF2, 0x94);
+            CollectionFrame_Draw(JP_PAL_F2(0, -0x10), 0, JP_PAL_F2(0xF2, 0x102), 0x94);
         }
     }
 }
@@ -1051,11 +1133,11 @@ s32 CollectionPreview_LoadItems(void) {
     gCollectionWork->unkA8 = 0xFF;
     p = e->items;
     n = e->n;
-    for (i = 0; i < n; i++, p += 4) {
-        gCollectionWork->unkAC[i] = p[0];
-        gCollectionWork->unkB4[i] = p[1];
-        gCollectionWork->unkBC[i] = p[2];
-        gCollectionWork->unkC4[i] = p[3];
+    for (i = 0; i < n; i++) {
+        gCollectionWork->unkAC[i] = *p++;
+        gCollectionWork->unkB4[i] = *p++;
+        gCollectionWork->unkBC[i] = *p++;
+        gCollectionWork->unkC4[i] = *p++;
     }
     if (n != 0) {
         gCollectionWork->unk3E = n;
@@ -1147,7 +1229,7 @@ void CollectionPreview_Run(s8 *w) {
             func_00548AC0(o);
             func_00549040(o);
         }
-        if (gCollectionWork->pressed & 0x200) {
+        if (gCollectionWork->pressed & PAD_THIRD) {
             gCollectionWork->unk3D ^= 1;
             request_bank_twelve_sound_by_event(0);
         }
@@ -1207,7 +1289,7 @@ void CollectionEntry_DrawText(void) {
         set_font_square_size(0x10);
         set_active_font_palette_index(0);
         set_active_font_packed_rgba(0x80808080);
-        set_active_font_cursor_xy(0x1A4, 0xA0);
+        set_active_font_cursor_xy(JP_PAL_F2(0x1A4, 0x198), 0xA0);
         decode_ff_xor_message_string(e->text, buf);
         draw_text_at_cursor(buf);
     }
@@ -1349,7 +1431,7 @@ s32 Collection_CancelPressed(void) {
     if (gCollectionWork == NULL) {
         return 0;
     }
-    return (gCollectionWork->pressed & 0x10) != 0;
+    return (gCollectionWork->pressed & PAD_BACK) != 0;
 }
 
 /* Closes the Collection menu: saves the shop's points, frees its memory, stops the music streams and resets its
@@ -1494,7 +1576,6 @@ u32 *func_00546870(u32 *p, u32 color) {
    File 2 only. */
 void CollectionPicture_BuildPackets(void) {
     u32 *p;
-    u64 *gif;
     s32 slot;
     s32 i;
 
@@ -1508,21 +1589,19 @@ void CollectionPicture_BuildPackets(void) {
     gCollectionWork->shown = gCollectionWork->unk98;
     for (i = 0; i < 2; i++) {
         p = (u32 *)gCollectionWork->queue[i];
-        p[0] = 0x10000004;
-        p[1] = 0;
-        p[2] = 0;
-        p[3] = 0x51000004;
-        gif = (u64 *)p;
-        gif[2] = 3 | ((u64)0x10000000 << 32);
-        gif[3] = 0xE;
-        gif[4] = 0x3000F;
-        gif[5] = 0x47;
-        gif[6] = 0x44;
-        gif[7] = 0x42;
-        gif[8] = 5;
-        gif[9] = 8;
-        func_00546870(gCollectionWork->unk2234[i] = CollectionPicture_AddPixelsPacket(CollectionPicture_AddClutPacket(p
-                + 0x14)), 0);
+        *p++ = 0x10000004;
+        *p++ = 0;
+        *p++ = 0;
+        *p++ = 0x51000004;
+        *((u64 *)p)++ = 3 | ((u64)0x10000000 << 32);
+        *((u64 *)p)++ = 0xE;
+        *((u64 *)p)++ = 0x3000F;
+        *((u64 *)p)++ = 0x47;
+        *((u64 *)p)++ = 0x44;
+        *((u64 *)p)++ = 0x42;
+        *((u64 *)p)++ = 5;
+        *((u64 *)p)++ = 8;
+        func_00546870(gCollectionWork->unk2234[i] = CollectionPicture_AddPixelsPacket(CollectionPicture_AddClutPacket(p)), 0);
     }
     gCollectionWork->queueSide = 0;
     gCollectionWork->unk2240 = 1;

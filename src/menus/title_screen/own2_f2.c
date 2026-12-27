@@ -82,10 +82,20 @@ u32 D_005688C0[16] = {
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
 };        /* the filled rectangle's packet */
 
+/* The packet's next 8 bytes: PAL steps a pointer through them, Japan names each address. */
+#ifdef VERSION_F2_PAL
+#define PACKET_WORD(at) *p++
+#else
+#define PACKET_WORD(at) *(u64 *)PS2_SPR(at)
+#endif
+
 /* A filled rectangle at depth z (0 is the far plane, negative wraps to the near end), x scaled to the screen's
    width; as func_00548EB0 without a texture.
    File 2 only. */
 void draw_filled_rectangle(Rect2D *r, s32 z) {
+#ifdef VERSION_F2_PAL
+    u64 *p;
+#endif
     s32 ox;
     s32 oy;
     s32 x0;
@@ -112,11 +122,14 @@ void draw_filled_rectangle(Rect2D *r, s32 z) {
         y0 += oy;
         y1 += oy;
         flPS2_Mem_move16_16A((u128 *)D_005688C0, (u128 *)PS2_SPR(0x70000000), 3);
+#ifdef VERSION_F2_PAL
+        p = (u64 *)PS2_SPR(0x70000028);
+#endif
         c = convert_color_to_half_intensity(r->color, 1);
-        *(u64 *)PS2_SPR(0x70000028) = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) |
+        PACKET_WORD(0x70000028) = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) |
                                        ((u64)(c & 0xFF) << 16) | ((u64)((c >> 24) & 0xFF) << 24)) | ((u64)1 << 32);
-        *(u64 *)PS2_SPR(0x70000030) = ((u64)(u32)z << 32) | ((s64)x0 | ((s64)y0 << 16));
-        *(u64 *)PS2_SPR(0x70000038) = ((u64)(u32)z << 32) | ((s64)x1 | ((s64)y1 << 16));
+        PACKET_WORD(0x70000030) = ((u64)(u32)z << 32) | ((s64)x0 | ((s64)y0 << 16));
+        PACKET_WORD(0x70000038) = ((u64)(u32)z << 32) | ((s64)x1 | ((s64)y1 << 16));
         flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     }
 }

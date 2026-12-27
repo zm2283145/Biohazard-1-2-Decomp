@@ -1,5 +1,5 @@
 {
-  "inputs": "136884d5057fcd80f667769d1c0e35b853abf4158aa9c774e9ab0e230fba7493",
+  "inputs": "d70857fce65d8302ada1cc56a80c587851f4ae09f4de5e1a4cd1dfc95a805f9f",
   "tools": {
     "us_gameplay.py": "e852e6dae59ac7cbc4ba3c6172d023d29e5eba2e733b1e1ac87d25eb4fcf5030",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -12,10 +12,10 @@
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
     "audit": "2122ff022fdf523beb94ef1fa24d588555af50a8d5b874c7ed909a83b98f4595",
-    "objects": "a34bbf611d8134d2d94199b40ba0af7c53db91661f0964d53efdefa3452b419e",
-    "functions": "713d107089930d0fbde3df03fb71a7706e88f80f19a7786426de5a7560af9653",
-    "regional": "ca5e38b69e3d9bc129c2b8e9a8ffceb8888829aecb08eeea3a4c06a3edc4e02f",
-    "report": "619e0a99bae9f4b9201cb70da21ef4563c4a3cab6aae183cbd428986d9c3543d",
+    "objects": "2770a4329ada6209b497ff2537784db7693d92bde20cd647e53cbe902ea83035",
+    "functions": "ef81e7f6ab11562bd16afc19c396c055f541269e80590141130e70ef5a176183",
+    "regional": "ed8e1b8071ce2e49f5d287597eb11ec960d4b276992214229d267513fa9fb126",
+    "report": "dc67d25f598472a8f6bc623046220fa0a64ad302736e4263f28d369373924882",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1209,7 +1209,6 @@
       "cycle_ui_subpage",
       "derive_room_grid_object_entry_half_height_and_conditionally_count_candidate",
       "dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate",
-      "dispatch_thirty_seven_motion_audio_schedules_and_periodic_event11_candidate",
       "draw_choice_cursor",
       "draw_item_action_buttons",
       "draw_item_file_pages",
@@ -1282,10 +1281,10 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "1d93c427748cc1c8fa88d9da27eb61202379c3fc9cc818be762e28501a801d97",
-    "objects": "dca0978216a9df2fe9a697b32e888c06c54173549cfb1f638774fae40a4d5752",
-    "functions": "16ac7360a100cbcd946d386608ccbde01a237458410cc81771da9ca4417b04d7",
-    "regional": "a5882fcc1611097452ba334834d3956f744050bbc50800233d363d30089c7d26",
-    "report": "0ed27419b90453dc0d215e62a5b999073b4926b85a9e41676b8b46fe080894a5",
+    "objects": "59360b4f20e3a4fdf238c4faf2f256869cc0319f1c5717482a8d75826001388a",
+    "functions": "13761149227a378d016c6fe02564d14021b97e4960be5d46c91585534aff62a7",
+    "regional": "e46e4fbb7d74e48893751b6f7e39b22cc228774663973a8a62d41c44a85dee44",
+    "report": "8edb956dd5278348b7f162cdb9b67820fc0b73f5ae7aa139f1a819b9496383f3",
     "tables": [
       {
         "name": "Job_AskThenTryToOpen",

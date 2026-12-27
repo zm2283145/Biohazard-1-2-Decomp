@@ -2,6 +2,28 @@
 /* BOTH GAMES | menus > title screen > title.c */
 #include "common.h"
 #include "menu_ver.h"
+
+/* The US and PAL builds of File 2 keep one more saved option, padded to 8 bytes, in the demo screens' work. */
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+#define SCREEN_MORE 8
+#else
+#define SCREEN_MORE 0
+#endif
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+#define START_SOUND 0x20
+#else
+#define START_SOUND JP_WEST(0, 0x20)
+#endif
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+#define MENU_LEAVE_TIME 0x32
+#else
+#define MENU_LEAVE_TIME 0x14
+#endif
+#ifdef VERSION_F2
+#define TAG_X JP_US(0x1B0, 0x1A0)
+#else
+#define TAG_X JP_US(0x1B0, 0x204)
+#endif
 #include "options.h"
 #include "task.h"
 #include "sce.h"
@@ -132,11 +154,20 @@ void release_title_keys_and_effects(void) {
     clear_frame_callbacks();
 }
 
+#ifdef VERSION_F2_PAL
+void reserve_image_buffer(void);
+s32 free_image_buffer(void);
+void set_text_no_shadow(s32 on);
+#endif
+
 /* Starts the title task: loads the overlay, clears the title work in the Options work memory and begins at state 0
    (the intro); a game that returns to the title sets state 1 or 2 afterwards.
    Both games. */
 void init_title_task(Task *t) {
 #ifdef VERSION_F2
+#ifdef VERSION_F2_PAL
+    reserve_image_buffer();
+#endif
     load_overlay_4_or_6(1);
     func_001DAC60();
 #elif defined(VERSION_F1_US)
@@ -186,6 +217,9 @@ void init_title_task(Task *t) {
         open_select_screen_directly(gTitleWork);
         break;
     }
+#ifdef VERSION_F2_PAL
+    set_text_no_shadow(0);
+#endif
 }
 
 /* Runs the title task's current step.
@@ -591,9 +625,13 @@ void run_opening_movie_and_title(TitleWork *w) {
         break;
     case 3:
 #ifdef VERSION_F2
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+        func_00550AD0(w);
+#else
         if (func_00550AD0(w) != 0) {
             w->timer = 0xA0;
         }
+#endif
 #endif
         if (w->skip != 0) {
             if (w->timer > 0x14) {
@@ -603,7 +641,7 @@ void run_opening_movie_and_title(TitleWork *w) {
             } else if (w->timer < 2) {
                 w->timer = 1;
             }
-            request_bank_twelve_sound_by_event(JP_WEST(0, 0x20));
+            request_bank_twelve_sound_by_event(START_SOUND);
             w->step = 5;
             break;
         }
@@ -692,6 +730,17 @@ extern char D_0056C0D0[];
 /* Attract mode: plays the two demo movies in turn, each with its own sound, then goes back to the intro. It is sub 1
    in File 1 and sub 2 in File 2; both games compile this copy.
    Both games. */
+#ifdef VERSION_F2_PAL
+/* A movie's length is in frames at 60 Hz; the 50 Hz picture shows fewer of them. */
+#define SHORTEN_AT_50_HZ(w)                     \
+    if (gPictureAt50Hz[0] == 1) {               \
+        (w)->timer = 0.84f * (w)->timer;        \
+    }
+extern u8 gPictureAt50Hz[];
+#else
+#define SHORTEN_AT_50_HZ(w)
+#endif
+
 /* match: File 2: 5 instructions differ (the registers after unregister_render_callback in step 3), so File 2 still
    links
    its assembly. */
@@ -727,6 +776,7 @@ void run_attract_movies(TitleWork *w) {
             } else {
                 w->timer = 0x2B0;
             }
+            SHORTEN_AT_50_HZ(w)
             conditionally_release_stream_start_wait(0);
             register_unique_render_callback_up(func_0054F3D0);
 #else
@@ -841,6 +891,7 @@ void func_0054FE60(TitleWork *w) {
         } else if (Movie_GetState() == 2 || w->timer <= 0) {
             conditionally_release_stream_start_wait(0);
             w->timer = 0x1842;
+            SHORTEN_AT_50_HZ(w)
             w->step++;
         }
         AreaFade_Start(8);
@@ -980,7 +1031,7 @@ void run_main_menu(TitleWork *w) {
                 w->timer = 0;
                 w->unk6 = 0;
             } else {
-                w->timer = 0x14;
+                w->timer = MENU_LEAVE_TIME;
                 w->sub++;
                 AreaFade_Start(7);
             }
@@ -5263,7 +5314,10 @@ void start_chosen_game(TitleWork *w) {
         D_002F88D1[0] = w->savedChoice;
         release_common_ui_keys_1_to_6();
         clear_frame_callbacks();
-#ifdef VERSION_F1_US
+#ifdef VERSION_F2_PAL
+        free_image_buffer();
+#endif
+#if defined(VERSION_F1_US) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
         D_003065C2[0] = 0;
         D_0023BB98 = 0;
 #else
@@ -5295,7 +5349,7 @@ typedef struct {
     s16 unk8;
     s16 unkA;
 #ifdef VERSION_F2
-    u8 f2_unkC[8];      /* File 2: the saved options are at 0x14 */
+    u8 f2_unkC[8 + SCREEN_MORE];      /* File 2: the saved options are at 0x14 */
 #endif
     u8 sound;           /* 0x0C: the options the demo saved (func_00549A50 puts them back) */
     u8 bgmVol;          /* 0x0D */
@@ -5332,7 +5386,7 @@ typedef struct {
     s32 hits1;                      /* 0x19C: the same for 1 */
     s32 perShot0;                   /* 0x1A0: get_count_per_shot(0), here func_350B80 */
     s32 perShot1;                   /* 0x1A4: the same for 1 */
-    u8 f2_unk1A8[0x624 - 0x1A8];
+    u8 f2_unk1A8[0x624 - 0x1A8 + SCREEN_MORE * 2];
 #endif
 } DemoWork;             /* 0x188; File 2: 0x624 */
 #define gDemoWork D_0023BE40    /* the demo screen's work */
@@ -5824,8 +5878,12 @@ void run_entry_three_page(TitleWork *w) {
         gDemoWork->f2_pics[1] = w->tex[7];
         gDemoWork->f2_pics[2] = w->tex[8];
         w->sub++;
+#ifdef VERSION_F2_PAL
+        load_font_and_start_text_list(1);
+#else
         load_font_and_start_text_list(7);
         set_text_no_shadow(1);
+#endif
         gDemoWork->hits1 = func_350660(1);
         gDemoWork->perShot1 = func_350B80(1);
         gDemoWork->hits0 = func_350660(0);
@@ -5852,10 +5910,10 @@ void draw_text_with_colour_tags(const char *text, s32 x, s32 y, s32 lineH) {
     char buf[0x100];
     char *d = buf;
     const char *str = text;
-    s32 left;
-    s32 len;
-    s32 half;
     s32 i;
+    s32 len;
+    s32 left;
+    s32 half;
     s32 n;
 
     buf[0] = 0;
@@ -5889,9 +5947,17 @@ void draw_text_with_colour_tags(const char *text, s32 x, s32 y, s32 lineH) {
         } else if (*str == '<') {
             if (str[1] == 'c' && str[3] == '>') {
                 *d = 0;
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+                n = strlen(buf);
+                if (n != 0) {
+                    draw_text_at_cursor((u8 *)buf);
+                    x += (n + 1) * half;
+                }
+#else
                 if (strlen(buf) != 0) {
                     draw_text_at_cursor((u8 *)buf);
                 }
+#endif
                 buf[0] = 0;
                 d = buf;
                 switch (str[2]) {
@@ -6078,7 +6144,7 @@ void func_0054C370(DemoPages *p, void *task) {
             set_active_font_cursor_xy(JP_US(0x1B0, 0x1A0), 0xF8);
             sprintf(buf, D_00560F70, left / 3600, (left / 60) % 60);
             draw_text_at_cursor((u8 *)buf);
-            set_active_font_cursor_xy(JP_US(0x1B0, 0x204), 0xE0);
+            set_active_font_cursor_xy(TAG_X, 0xE0);
             sprintf(buf, D_00560F80, (s32)p->percent);
             draw_text_at_cursor((u8 *)buf);
         }
@@ -6189,7 +6255,7 @@ void func_0054BFF0(void *items, s32 n, u32 color);
    frame is set the corner frame.
    Both games. */
 void func_0054D050(void) {
-#ifdef VERSION_F1_US
+#if defined(VERSION_F1_US) || defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
     /* match: the disc's code needs this order of the locals */
     Sprite2D *q;
     s32 id;

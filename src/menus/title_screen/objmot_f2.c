@@ -143,6 +143,7 @@ void flBlendMotionEx(void *anim, void *other, u16 layer, f32 w, f32 inv);
    while 0x10 is set) and counts its frames down. Returns the frames left (0 when not blending).
    File 2 only. */
 u8 blend_motion_track(DrawObjFull *o, u16 layer) {
+    void *motion;
     void **m;
     ObjLayer *l;
     f32 w;
@@ -158,9 +159,14 @@ u8 blend_motion_track(DrawObjFull *o, u16 layer) {
     }
     l->blendPos += l->blendStep;
     w = plFCVFcurveInterpolateHermite(l->blendPos, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f);
+#if defined(VERSION_F2_US) || defined(VERSION_F2_PAL)
+    inv = 1.0f - w;
+#else
     inv = 1.0 - w;
-    if (*(void **)m[1] != NULL) {
-        flBlendMotionEx(((ObjAnim *)m[0])->anim, *(void **)m[1], layer, w, inv);
+#endif
+    motion = *(void **)m[1];
+    if (motion != NULL) {
+        flBlendMotionEx(((ObjAnim *)m[0])->anim, motion, layer, w, inv);
     }
     if (!(l->flags & 2) && layer == 0) {
         if (l->flags & 0x10) {
@@ -710,6 +716,9 @@ s32 load_motion_file(void) {
     s32 size;
     s32 i;
     s32 *head;
+#ifdef VERSION_F2_PAL
+    s32 *data;
+#endif
 
     if (gCollectionWork->unkE8 != 0) {
         return 1;
@@ -723,8 +732,14 @@ s32 load_motion_file(void) {
             flCompact();
             for (i = 0, o = gCollectionWork->objs; i < 5; i++, o++) {
                 head = (s32 *)gCollectionWork->unk2270;
+#ifdef VERSION_F2_PAL
+                data = head;
+                ((u8 *)o->motions[0])[0] = *data++;
+                ((u8 *)o->motions[0])[1] = *data++;
+#else
                 ((u8 *)o->motions[0])[0] = head[0];
                 ((u8 *)o->motions[0])[1] = head[1];
+#endif
                 o->layerCount = ((u8 *)o->motions[0])[1];
                 switch (gCollectionWork->unkDB) {
                 case 0:
@@ -734,12 +749,21 @@ s32 load_motion_file(void) {
                 case 6:
                 case 8:
                 case 10:
+#ifdef VERSION_F2_PAL
+                    decode_motion_groups_20(head, o->motions[0], data, size, 0);
+#else
                     decode_motion_groups_20(head, o->motions[0], head + 2, size, 0);
+#endif
                     break;
                 case 1:
                 case 4:
                 case 7:
+#ifdef VERSION_F2_PAL
+                    data += 0x28;
+                    decode_motion_groups_20(head, o->motions[0], data, size, 0);
+#else
                     decode_motion_groups_20(head, o->motions[0], head + 0x2A, size, 0);
+#endif
                     break;
                 case 11:
                 case 12:
@@ -1035,8 +1059,19 @@ s32 func_00548370(DrawObjFull *o) {
     flSetRenderState(0x62, 1);
     flSetRenderState(0, 0);
     flSetRenderState(2, 0);
+#ifdef VERSION_F2_PAL
+    switch (gCollectionWork->unkD2) {
+    case 0:
+        break;
+    default:
+#else
     if (gCollectionWork->unkD2 != 0) {
+#endif
+#ifdef VERSION_F2_PAL
+        goto failed;
+#else
         return -1;
+#endif
     }
     o->form = 0;
     set_current_asset_registry_key(id);
@@ -1050,7 +1085,15 @@ s32 func_00548370(DrawObjFull *o) {
     o->unkF4[1] = 0;
     gCollectionWork->unkE0 = gCollectionWork->unkD2 == 6 ? 1 : 0x65;
     Viewer_StepMotion(-1, o);
+#ifdef VERSION_F2_PAL
+    flCompact();
     return 0;
+failed:
+    flCompact();
+    return -1;
+#else
+    return 0;
+#endif
 }
 
 /* Raises a value to low when it is below it.
@@ -1337,6 +1380,12 @@ typedef struct {
     u16 index[2000];
 } ViewerMotionSet;
 
+#ifdef VERSION_F2_PAL
+#define SHOWN_MOTION gCollectionWork->unkE0
+#else
+#define SHOWN_MOTION *m
+#endif
+
 /* Steps the viewer's motion by d (100 steps become one) to the next one o has tracks for; past either end
    twice, the motion is cleared.
    File 2 only. */
@@ -1346,7 +1395,9 @@ void Viewer_StepMotion(s32 d, DrawObjFull *o) {
     s32 k;
     ViewerMotionSet *set = o->motions[0];
     u8 ends;
+#ifndef VERSION_F2_PAL
     s16 *m;
+#endif
 
     switch (gCollectionWork->unkD2) {
     case 0:
@@ -1373,14 +1424,16 @@ void Viewer_StepMotion(s32 d, DrawObjFull *o) {
                 goto clear;
             }
             /* the motion has tracks when any of its layers has an anim (bit 15 of an index entry is a flag) */
+#ifndef VERSION_F2_PAL
             m = &gCollectionWork->unkE0;
+#endif
             all = 0;
             for (i = 0; i < set->per; i++) {
-                k = set->index[*m] & 0x7FFF;
+                k = set->index[SHOWN_MOTION] & 0x7FFF;
                 all |= (s16)set->anims[k + i];
             }
         } while (!all);
-        start_track_motions(o, *m, 0.0f, 0.0f);
+        start_track_motions(o, SHOWN_MOTION, 0.0f, 0.0f);
         set_motion_tracks_to_loop(o);
         break;
     }

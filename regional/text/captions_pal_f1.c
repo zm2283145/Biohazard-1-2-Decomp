@@ -138,10 +138,10 @@ typedef struct {
 
 /* Draws the lines of entry id of the message pack; returns its table of lines, or NULL when it has none. */
 s32 *create_resource_message_lines(s32 id) {
-    u8 *pack = gMessagePack;
-    PackEntry *e = (PackEntry *)((s32)(pack + 4) + id * 8);
-    s32 *lines = NULL;
     s32 *line;
+    u8 *pack = gMessagePack;
+    PackEntry *e = (PackEntry *)((s32)(pack + id * 8) + 4);
+    s32 *lines = NULL;
     s32 n;
     s32 i;
     s32 y;
