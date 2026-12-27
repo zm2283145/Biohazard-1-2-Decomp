@@ -29,14 +29,14 @@ extern u8 gFrameStep;
 extern u16 gOptionsScenario[];
 extern EnemyRowByte D_0071A069[];
 extern EnemyRowByte D_00760670[];
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern EnemyRowByte D_0071A05A[];
 extern EnemyRowByte D_0071A054[];
 extern EnemyRowByte D_00760650[];
 extern HideSpot D_007530B0[];    /* the spots to hide in */
 extern Vec3 D_0071F728;
 extern Vec3 D_00717D90;
-extern f32 D_002492E0;
+extern f32 kTwoPi;
 extern s8 D_0024B26C;    /* 1 while its motion ended this frame */
 
 s16 Enemy_RollWaitByDifficulty(Thing *t, u8 p);
@@ -121,14 +121,14 @@ extern u8 gFrameStep;
 extern u16 gOptionsScenario[];
 extern EnemyRowByte D_0071A069[];
 extern EnemyRowByte D_00760670[];
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern EnemyRowByte D_0071A05A[];
 extern EnemyRowByte D_0071A054[];
 extern EnemyRowByte D_00760650[];
 extern HideSpot D_007530B0[];    /* the spots to hide in */
 extern Vec3 D_0071F728;
 extern Vec3 D_00717D90;
-extern f32 D_002492E0;
+extern f32 kTwoPi;
 extern s8 D_0024B26C;    /* 1 while its motion ended this frame */
 
 s16 Enemy_ScaleDifficultyWait(Thing *t, u8 p);

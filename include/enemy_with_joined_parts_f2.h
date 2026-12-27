@@ -13,7 +13,7 @@ extern u32 gEventFlags[];
 extern u32 gGlobalFlags[];
 extern void (*D_007507D0[])();    /* by action */
 extern u8 D_00750840[];    /* by knockback */
-extern EnemyRowShort D_0076064E[];
+extern EnemyRowShort D_0071A04E[];
 
 void Thing_UpdateTargetRelation();
 u8 Enemy44_TakeHit();

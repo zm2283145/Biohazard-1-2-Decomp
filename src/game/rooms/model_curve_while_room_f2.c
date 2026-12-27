@@ -25,7 +25,7 @@ void ModelTask_MoveByCurvesHere(CurveTask *t) {
 
     finished = 0;
     ClearBytes(value, sizeof(value));
-    if (D_003B31F5[0] != 4) {
+    if (D_3B31F5[0] != 4) {
         t->step = t->step == 0 ? 3 : 2;
     }
     switch (t->step) {

@@ -26,8 +26,8 @@ typedef struct DoorSpotZone {
 extern u16 gOptionsRoom[];
 extern DoorBits D_0048AFB4[];
 extern RoomModelMats D_00470090;
-extern s16 D_0024AF40;
-extern DoorSpotZone *D_0024AF48;
+extern s16 gFreeZoneCount;
+extern DoorSpotZone *gZoneList;
 extern u8 D_0023A8F0[];
 extern Vec3 D_006D7630[];
 extern Vec3 D_006D7600[];

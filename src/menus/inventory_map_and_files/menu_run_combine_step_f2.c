@@ -15,7 +15,7 @@ s32 Menu_RunCombineStep(ItemMixer *o, u8 *item) {
     s32 kind;
     u8 other;
 
-    switch (D_38AE35[0]) {
+    switch (D_00389745[0]) {
     case 0:
         if (!(o->pressed & 0x20)) {
             break;
@@ -24,8 +24,8 @@ s32 Menu_RunCombineStep(ItemMixer *o, u8 *item) {
             request_bank_zero_sound_event_three();
             return 1;
         }
-        if (D_38AE32[0] < 4) {
-            kind = (s16)(s32)Item_GetCombineKind(*item, o->held[D_38AE32[0]]);
+        if (D_00389742[0] < 4) {
+            kind = (s16)(s32)Item_GetCombineKind(*item, o->held[D_00389742[0]]);
             if (kind == 0) {
                 request_bank_zero_sound_event_three();
                 return 1;
@@ -41,8 +41,8 @@ s32 Menu_RunCombineStep(ItemMixer *o, u8 *item) {
             }
         }
         o->first = *item;
-        if (D_38AE32[0] < 4) {
-            o->second = o->held[D_38AE32[0]];
+        if (D_00389742[0] < 4) {
+            o->second = o->held[D_00389742[0]];
         } else {
             o->second = o->held[4];
         }
@@ -71,7 +71,7 @@ s32 Menu_RunCombineStep(ItemMixer *o, u8 *item) {
             Char_SaveStart(o);
             o->act[3] = act;
             Char_SendUpdate(o, 1);
-            D_38AE35[0] = 1;
+            D_00389745[0] = 1;
             o->pressed &= ~0x20;
             request_bank_zero_sound_event_zero();
             return 0;
@@ -99,13 +99,13 @@ s32 Menu_RunCombineStep(ItemMixer *o, u8 *item) {
             return 1;
         }
         o->lastFirst = *item;
-        if (D_38AE32[0] < 4) {
-            o->lastSecond = o->held[D_38AE32[0]];
+        if (D_00389742[0] < 4) {
+            o->lastSecond = o->held[D_00389742[0]];
         } else {
             o->lastSecond = o->held[4];
         }
-        if (((ItemPageCursor *)D_38AE32)->row < 4) {
-            other = o->held[((ItemPageCursor *)D_38AE32)->row];
+        if (((ItemPageCursor *)D_00389742)->row < 4) {
+            other = o->held[((ItemPageCursor *)D_00389742)->row];
         } else {
             other = o->held[4];
         }
@@ -132,13 +132,13 @@ s32 Menu_RunCombineStep(ItemMixer *o, u8 *item) {
             break;
         case 3:
             play_bank_sound_default(5, 0);
-            if (D_38AE32[0] < 4) {
-                if (o->held[D_38AE32[0]] == o->inHand) {
+            if (D_00389742[0] < 4) {
+                if (o->held[D_00389742[0]] == o->inHand) {
                     ItemSlot_PutAway(o->inHand);
                     o->inHand = 0;
                     o->weaponKind = 0;
                 }
-                o->held[D_38AE32[0]] = 0;
+                o->held[D_00389742[0]] = 0;
             } else {
                 if (o->held[4] == o->inHand) {
                     ItemSlot_PutAway(o->inHand);

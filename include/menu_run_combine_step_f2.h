@@ -37,8 +37,8 @@ typedef struct {
     u8 row;
 } ItemPageCursor;
 
-extern u8 D_38AE32[];
-extern u8 D_38AE35[];
+extern u8 D_00389742[];
+extern u8 D_00389745[];
 
 s16 Item_GetCombineKind(u8, u8);
 u8 Item_FindPairAction();

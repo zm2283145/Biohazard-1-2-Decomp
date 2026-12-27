@@ -99,7 +99,7 @@ typedef struct Pos3 {
 /* A falling pose: a body part or an item that tumbles forward and falls to the floor. It is shot kind 6 (Shot_Update
    runs it every frame). On its first frame it shows it, starts it falling at 2 game units a frame, notes the floor
    below, plays a sound and starts its bone effects. Then each frame it moves forward 1.5 game units along its facing
-   and falls faster by its pull (D_0024917C, added to its fall speed each frame); when it reaches the floor it lands,
+   and falls faster by its pull (D_00239D50, added to its fall speed each frame); when it reaches the floor it lands,
    marks itself landed, ends, and plays its owner's bank-12 sound 7 (a landing sound).
    Name: worked out from what it does (first given by a fan's label list).
    Games: File 2 only.
@@ -117,7 +117,7 @@ void Pose_FallForward(FallingPose *e) {
         e->step++;
         e->visible = 1; /* drawn */
         e->fallSpeed = -2.0f;
-        e->gravity = D_0024917C;
+        e->gravity = D_00239D50;
         e->floorY = Coll_GetFloorHeight(e->pos, &kind, 0xFF);
         Sound_StartFromBank(e, 3, 1);
         Effect_StartAtTargetBone(e);

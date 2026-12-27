@@ -23,9 +23,9 @@
 #include "ctrl.h"
 #include "sprite2d.h"
 
-extern u8 D_00361810[];
-extern u8 D_00361811[];
-extern u8 D_00361812[];
+extern u8 D_00360000[];
+extern u8 D_00360001[];
+extern u8 D_00360002[];
 extern u8 D_0070D868[];
 extern u8 D_0070D878[];
 extern u8 D_0070D888[];
@@ -71,7 +71,7 @@ typedef struct {
 extern s32 D_0076A6C0[];
 extern SoundTable *D_0076A700[];
 extern u8 gOptionsRoom[];
-extern u8 D_003137DD[];
+extern u8 D_003065CD[];
 void decode_ff_xor_message_string(u8 *src, u8 *dst);
 
 /* The menu's copy of the controls: the local player's buttons, the repeating buttons and the two sticks. */
@@ -108,7 +108,7 @@ void prepare_message_demo_stream_f2(void) {
     u8 name[0x80];
     s32 id;
 
-    sprintf(name, D_0070D868, D_00361810[0], D_00361811[0], D_00361812[0]);
+    sprintf(name, D_0070D868, D_00360000[0], D_00360001[0], D_00360002[0]);
     if ((id = find_demo_stream_name(name)) != 0) {
         memset(path, 0, 0x80);
         sprintf(path, D_0070D878, D_0070D888, id);
@@ -418,7 +418,7 @@ s32 test_room_seen(s32 a, s32 room) {
     return m->seen[room] != 0;
 }
 
-/* Copies the name of the scene sound entry whose key matches gOptionsRoom (the second form when D_003137DD is set)
+/* Copies the name of the scene sound entry whose key matches gOptionsRoom (the second form when D_003065CD is set)
    into the buffer; an empty name when the table is not loaded.
    File 2 only. */
 void copy_map_room_name(void *dest) {
@@ -442,7 +442,7 @@ void copy_map_room_name(void *dest) {
             return;
         }
     }
-    if (D_003137DD[0] == 0) {
+    if (D_003065CD[0] == 0) {
         decode_ff_xor_message_string(entry + 8, out);
     } else {
         decode_ff_xor_message_string(entry + 0x28, out);

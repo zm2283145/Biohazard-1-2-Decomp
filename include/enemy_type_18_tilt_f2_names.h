@@ -18,7 +18,7 @@ f32 flAbs(f32 x);
 extern Vec3 D_007202A8;
 extern Vec3 D_007202B8;
 extern f32 D_002492A4;
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern f32 D_00239D50;
 extern f32 kTinyX;
 

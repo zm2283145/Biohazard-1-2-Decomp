@@ -27,12 +27,12 @@ void Caterpillar_TurnHeadToTarget(LookingActor *o, u8 fixed) {
     } else if ((u8)Caterpillar_CanGoForPlayer() == 0) {
         ang[0] = ang[1] = ang[2] = 0;
     } else {
-        for (D_0024B200 = 0;; D_0024B200++) {
+        for (D_24B200 = 0;; D_24B200++) {
             if (fixed == 0) {
-                if (D_0073C910[D_0024B200] == 0xFFFF) {
+                if (D_0073C910[D_24B200] == 0xFFFF) {
                     break;
                 }
-                motion = D_0073C520[D_0073C910[D_0024B200]].motion;
+                motion = D_0073C520[D_0073C910[D_24B200]].motion;
             }
             if (motion == o->motion) {
                 ang[0] = ang[1] = ang[2] = 0;

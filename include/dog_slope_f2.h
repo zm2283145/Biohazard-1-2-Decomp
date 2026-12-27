@@ -25,8 +25,8 @@ typedef struct {
 } SlopeActor;
 
 extern u16 gOptionsScenario[];
-extern f32 D_0024928C;
-extern f32 D_00249140;
+extern f32 D_00239D30;
+extern f32 kTinyX;
 
 void func_003404F0();
 f32 Coll_GetFloorHeight();

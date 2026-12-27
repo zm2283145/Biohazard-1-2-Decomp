@@ -32,7 +32,7 @@ void Enemy18_StepJump(ActorF2 *o) {
         }
         if (frames > 0.0f) {
             step.z = gFrameStep * (o->timer1 / frames);
-            flvecRotY(&step, D_0024928C * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
+            flvecRotY(&step, D_00239D30 * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
         }
         *(Vec3 *)&o->unkD18 = step;
         break;
@@ -78,7 +78,7 @@ void Enemy18_StepJumpAtTarget(ActorF2 *o) {
         ClearBytes(&step, 12);
         o->unkC5C = 1.0f;
         step.z = gFrameStep * (o->timer1 / o->unk1EC);
-        flvecRotY(&step, D_0024928C * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
+        flvecRotY(&step, D_00239D30 * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
         *(Vec3 *)&o->unkD18 = step;
         o->contactFlags &= 0xFE;
         attach_contact_descriptor_from_three_banks_to_owner_packet(o, 0xA, 1);
@@ -188,7 +188,7 @@ void Enemy18_StepJumpToSide(ActorF2 *o) {
         }
         if (frames > 0.0f) {
             step.z = gFrameStep * (o->timer1 / frames);
-            flvecRotY(&step, D_0024928C * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
+            flvecRotY(&step, D_00239D30 * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
         }
         *(Vec3 *)&o->unkD18 = step;
         o->timer0 = 20 / gFrameStep;
@@ -209,7 +209,7 @@ void Enemy18_StepJumpToSide(ActorF2 *o) {
             }
             if (frames > 0.0f) {
                 next.z = gFrameStep * (o->timer1 / frames);
-                flvecRotY(&next, D_0024928C * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
+                flvecRotY(&next, D_00239D30 * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
                 *(Vec3 *)&o->unkD18 = next;
             }
         }

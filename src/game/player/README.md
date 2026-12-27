@@ -334,7 +334,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Grid_FindOccupantUnder` | Finds the thing on the room's grid that a character at pos stands on: within 10 of its top |
 | `Npc_StandByThenHide` | Has an NPC stand by (way 3) until our player's flag 0x02000000 is set or the NPC is done, then hides it |
 | `Npc_RunPhaseHandler` | Runs the handler of the NPC's phase: one set while its record says 0, another while it says 1 |
-| `Script_CallForPlayers` | Script op: calls func_7E97D0 with the op's value for one player, for all (4), or for the player of a given character |
+| `Script_CallForPlayers` | Script op: calls func_007E97D0 with the op's value for one player, for all (4), or for the player of a given character |
 
 ### [char_swept_push_and_door_steps_f2.c](char_swept_push_and_door_steps_f2.c)
 
@@ -1157,7 +1157,7 @@ Drafts that do not match the game yet: `Pick_Step`, `func_0070D990`.
 
 | Function | What it does |
 |---|---|
-| `func_006F4440` | Action handler of a fall: step 0 starts motion 0x1A and takes the fall's acceleration from D_249198; steps 1 and 2 add the fall speed (0xD1C) to the actor's ... |
+| `func_006F4440` | Action handler of a fall: step 0 starts motion 0x1A and takes the fall's acceleration from D_00239D4C; steps 1 and 2 add the fall speed (0xD1C) to the actor's ... |
 | `func_00657BE0` | Fade-out action handler: step 0 clears the health and sets a timer of 60 ticks (over gFrameStep), step 1 fades the actor's alpha while it runs and then sets ... |
 | `func_006F3760` | The idle steps of func_006F3350 (f_actions1.c) with motion 5 or 0x1B at random |
 

@@ -17,7 +17,7 @@ extern const char D_00752720[];
 extern u32 D_0023BE14;
 extern u32 gCtrl[];
 
-s32 func_34D440();
+s32 Movie_PlayOpening();
 s32 func_34D9D0();
 s32 func_34DA30();
 void func_34D560();

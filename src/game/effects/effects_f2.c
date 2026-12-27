@@ -197,7 +197,7 @@ typedef struct {
     u8 padE4[0xF0 - 0xE4];
     f32 unkF0;          /* 0xF0 */
 } SparkFxF2;
-extern f32 D_002491B0;
+extern f32 D_00239D7C;
 extern f32 D_002491C0;
 extern void (*jtbl_007179C8[])(Obj250L *);
 extern void (*jtbl_00717CE8[])(Obj250L *);
@@ -221,7 +221,7 @@ void func_0055FC60(Obj250L *e) {
     e->act[2] = 0;
     e->visible = 0;
     if (e->unk5 != 0) {
-        e->scale = 1.0f - D_002491B0 * (f32)(u32)e->unk5;
+        e->scale = 1.0f - D_00239D7C * (f32)(u32)e->unk5;
         e->unk23E |= 0x100;
     }
 }

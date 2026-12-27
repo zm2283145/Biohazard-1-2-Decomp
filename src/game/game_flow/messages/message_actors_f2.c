@@ -24,7 +24,7 @@ s32 func_006B4BC0(u8 a, char *s);
 extern f32 gCharacterScales[][3];
 extern f32 D_00724148[][5];
 extern char D_00751EE0[];
-extern u8 D_00361810[];
+extern u8 D_00360000[];
 
 /* The ids of gMsgWork's message sets, one every 0x8C bytes. */
 typedef struct SetId {
@@ -107,9 +107,9 @@ void Msg_ApplyActorCommand(CueActor *o, CueCommand *c) {
         o->unkB64 = D_0036010C[c->w[0].h.hi].id;
         break;
     case 3:
-        sprintf(name, D_00751EE0, *(u16 *)0x3137BA, D_00361810[0], c->w[0].h.hi, (s8)(o->variant == 0 ? o->character + 1 : 0));
+        sprintf(name, D_00751EE0, *(u16 *)0x3137BA, D_00360000[0], c->w[0].h.hi, (s8)(o->variant == 0 ? o->character + 1 : 0));
         start_named_AFS_member(1, name);
-        Char_BindFaceMotionSlot(o, c->w[1].h.lo, D_00361810[0], c->w[0].h.hi);
+        Char_BindFaceMotionSlot(o, c->w[1].h.lo, D_00360000[0], c->w[0].h.hi);
         break;
     case 4:
         o->castsShadow = c->w[4].i;

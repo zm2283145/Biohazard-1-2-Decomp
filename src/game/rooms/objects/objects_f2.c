@@ -15,7 +15,7 @@
 #include "game.h"
 
 extern RoomObjRec gRoomObjects[];
-extern s8 D_24B1AC;
+extern s8 D_0023BF54;
 #define D_0039721C (*(s16 *)0x39721C)
 #define D_0039721E (*(s16 *)0x39721E)
 extern u32 D_007586C0[][3];
@@ -44,7 +44,7 @@ typedef struct {
 } ItemUpdateTable;
 extern s8 gRoomObjectsActive;
 extern s8 gRoomObjectsPlaced;
-extern s8 D_24B19C;
+extern s8 D_0024B19C;
 extern ItemUpdateTable D_00726E30;
 void RoomObj_MakeThing(RoomObjRec *r);
 void Grid_AddCollision(RoomObjRec *r);
@@ -65,7 +65,7 @@ RoomObjRec *func_00688890(s8 room, s8 unk2) {
     s32 i;
     RoomObjRec *r;
 
-    if (D_24B1AC >= 15) {
+    if (D_0023BF54 >= 15) {
         return NULL;
     }
     for (i = 1; i < 16; i++) {
@@ -76,7 +76,7 @@ RoomObjRec *func_00688890(s8 room, s8 unk2) {
             r->room = room;
             r->unk2 = unk2;
             r->index = i;
-            D_24B1AC++;
+            D_0023BF54++;
             return r;
         }
     }
@@ -129,7 +129,7 @@ void func_00688AE0(void) {
         }
     }
     func_006899A0();
-    D_24B19C = 1;
+    D_0024B19C = 1;
 }
 
 /* Takes a free item object and sets it up with the given item id and model, the update function for its kind, no turn,

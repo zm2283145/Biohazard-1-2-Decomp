@@ -39,7 +39,7 @@ void Npc_FindWayToPlayer(DrawObjFull *o, DrawObjFull *p) {
         *(Vec3 *)n->walkGoal = *(Vec3 *)p->pos;
         if (Coll_IsBlockedOnGrid0(o->pos, n->walkGoal, 0x4FFFF, 0, &which) == 1 || (((ActorF2 *)o)->wallFlags & 1)) {
             n->scriptStep[3] = 1;
-            Nav_GetNodePos(n->walkGoal, (s8)init_bone_tree_mode1(o->pos, -1, func_343140(o->pos, p->pos)));
+            Nav_GetNodePos(n->walkGoal, (s8)init_bone_tree_mode1(o->pos, -1, get_yaw_between_points(o->pos, p->pos)));
             if (Coll_IsBlockedOnGrid0(o->pos, n->walkGoal, 0x4FFFF, 0, &which) == 1) {
                 Nav_GetNodePos(n->walkGoal, (s8)init_bone_tree_mode2(o->pos, -1));
                 if (Coll_IsBlockedOnGrid0(o->pos, n->walkGoal, 0x4FFFF, 0, &which) == 1) {

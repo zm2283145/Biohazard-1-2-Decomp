@@ -190,7 +190,7 @@ u8 TentacleTip_PickNearestPlayer(Thing *t);
 
 void func_0057CC60(Thing *t, s16 motion, f32 start, f32 blend);
 void Crow_ChooseNextMoveStep(Thing *t);
-extern f32 D_24925C;
+extern f32 D_00239E34;
 s32 animation_event_crosses_frame_candidate_00543460(ActorD *a, u8 layer, f32 frame, f32 speed);
 void func_005B0640(ActorD *a, s32 x, f32 v);
 
@@ -786,7 +786,7 @@ void Enemy30_EnterStep8(ActorF2 *a) {
    File 2 only. */
 void Actor_StartBoneEffectOnFrame(s32 frame, ActorD *a, f32 speed) {
     if (animation_event_crosses_frame_candidate_00543460(a, 0, (f32)frame, speed)) {
-        func_005B0640(a, 5, D_24925C);
+        func_005B0640(a, 5, D_00239E34);
     }
 }
 

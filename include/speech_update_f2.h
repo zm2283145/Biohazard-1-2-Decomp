@@ -49,7 +49,7 @@ typedef struct {
     u8 u93[5];          /* 0x93 */
 } SpeechNow;
 
-extern f32 D_00249154;
+extern f32 D_00239CF0;
 extern const char *D_00249F78;
 extern s16 D_0023BF78[2];
 extern SpeechNow *D_0075F0C4[][16];

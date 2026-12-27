@@ -159,7 +159,7 @@ void Msg_Play(void) {
             stop_stream_channel(VER(2, 1));
             flSndAllStop();
             if (gMsgWorkPtr->kind != 0) {
-                VER_LABEL(Movie_StopPlayback, func_34D520)();
+                VER_LABEL(Movie_StopPlayback, Movie_StopPlayback)();
                 VER_LABEL(Movie_Destroy, func_34D560)();
                 VER_LABEL(Msg_StopStream, StreamChannel0_Stop)();
             }
@@ -168,7 +168,7 @@ void Msg_Play(void) {
             }
         } else if (end != 0) {
             if (gMsgWorkPtr->kind != 0) {
-                VER_LABEL(Movie_StopPlayback, func_34D520)();
+                VER_LABEL(Movie_StopPlayback, Movie_StopPlayback)();
                 VER_LABEL(Msg_StopStream, StreamChannel0_Stop)();
             }
             gMsgWorkPtr->step++;

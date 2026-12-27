@@ -100,7 +100,7 @@ s32 Zone_ContainsCharacter(ActorF2 *o, DoorZoneModels *z, Vec3 *at, f32 height) 
         }
         break;
     case 0x80:
-        if (func_343D20(z, p, 4, height) == 0) {
+        if (Polygon_IsPointInsideOrNear(z, p, 4, height) == 0) {
             return 0;
         }
         break;
@@ -108,7 +108,7 @@ s32 Zone_ContainsCharacter(ActorF2 *o, DoorZoneModels *z, Vec3 *at, f32 height) 
         if (Zone_ItemAllows(z, o) == 0) {
             return 0;
         }
-        if (func_343D20(z, p, 4, height) == 0) {
+        if (Polygon_IsPointInsideOrNear(z, p, 4, height) == 0) {
             return 0;
         }
         break;

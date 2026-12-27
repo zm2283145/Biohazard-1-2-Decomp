@@ -93,7 +93,7 @@ void select_actor_target_response_then_adjust_approach_turn_and_restore_phase(Ac
 #endif
 
 extern Vec3 D_006DE7B0;
-extern f32 D_24928C;
+extern f32 D_00239D30;
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 s32 Grid_ShortenSegment(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 void Scissortail_SetAction();
@@ -367,7 +367,7 @@ s32 probe_sideways_and_turn(ActorD *a, s16 yaw, s8 side) {
     } else {
         angle = (s16)(yaw - 0x4000);
     }
-    flvecRotY(&to.x, D_24928C * (s32)(u16)(s16)angle / 65536.0f);
+    flvecRotY(&to.x, D_00239D30 * (s32)(u16)(s16)angle / 65536.0f);
     func_003404F0(&to.x, &to.x, a->pos);
     if (Grid_ShortenSegment(a->pos, &to.x, hit, normal, 0x20FFFF, 0, &kind) != 0) {
         if (a->act[1] >= 4 && a->act[1] < 9) {

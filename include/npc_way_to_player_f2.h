@@ -10,7 +10,7 @@ void Nav_GetNodePos();
 f32 Char_GetDistance();
 s32 init_bone_tree_mode1(const f32 *pos, s32 group, s32 ang);
 s32 init_bone_tree_mode2(const f32 *pos, s32 group);
-s16 func_343140();
+s16 get_yaw_between_points();
 
 void Npc_FindWayToPlayer(DrawObjFull *o, DrawObjFull *p);
 

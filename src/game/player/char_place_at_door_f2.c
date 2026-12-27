@@ -18,9 +18,9 @@ void Char_PlaceAtDoor(DrawObjFull *o, u8 door, u8 how) {
     DoorSpotZone *z;
     DoorSpotZone *found;
 
-    if (D_0024AF40 != 0x80) {
+    if (gFreeZoneCount != 0x80) {
         found = NULL;
-        z = D_0024AF48;
+        z = gZoneList;
         while (z != NULL) {
             if (z->kind != 0) {
                 z = z->next;

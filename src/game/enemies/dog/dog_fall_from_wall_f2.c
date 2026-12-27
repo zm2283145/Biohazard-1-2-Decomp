@@ -69,7 +69,7 @@ void Dog_LeapAndFallStepF2(ActorF2 *t) {
                     by = Char_Get(((Thing *)t)->parts[35], ((Thing *)t)->parts[36]);
                 }
                 if (by != NULL) {
-                    flvecRotY(&back.x, D_0024928C * (f32)(s32)(u16)t->rot[1] / 65536.0f);
+                    flvecRotY(&back.x, D_00239D30 * (f32)(s32)(u16)t->rot[1] / 65536.0f);
                     t->pos[0] = by->pos[0] + back.x;
                     t->pos[1] = boneY;
                     t->pos[2] = by->pos[2] + back.z;

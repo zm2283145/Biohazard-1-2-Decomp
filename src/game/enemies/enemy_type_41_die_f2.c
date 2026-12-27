@@ -114,7 +114,7 @@ void Enemy41_StepDieB(ActorF2 *o) {
             }
         }
         if (o->act[1] == 1) {
-            SPLASH(o, D_00249154)
+            SPLASH(o, D_00239CF0)
         }
         o->act[2] = 1;
         D_0071A04C[o->set].v = -1;
@@ -135,7 +135,7 @@ void Enemy41_StepDieB(ActorF2 *o) {
     case 2:
         if (!Scenario_IsOneOfLast() && (gEventFlags[2] & 0x200000) && !(gEventFlags[18] & 0x200000)) {
             o->act[2]++;
-            SPLASH(o, D_00249154)
+            SPLASH(o, D_00239CF0)
             EvFlag_PutAsOurs(90, 1);
         }
     default:

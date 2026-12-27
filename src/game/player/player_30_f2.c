@@ -107,7 +107,7 @@ typedef struct DirRecord {
 } DirRecord;
 extern u8 gRoomObjects[][0x40];
 extern u8 gRoomGrid[];
-extern s8 D_004912C8[];
+extern s8 D_4912C8[];
 extern u8 gWeapons[][0x44];
 extern f32 D_006E6C50[];
 extern f32 D_00728430[];
@@ -115,7 +115,7 @@ extern u8 D_007530B1[][16];
 extern s8 D_00753180[];
 extern s8 D_00753181[];
 extern ActorD *gNpcList;
-extern s16 D_24B164;
+extern s16 D_0023BF0C;
 extern u8 D_396E1C[][0x40];
 void Char_DropHeldItems(ActorD *a, s32 x);
 s32 Char_FindItemSlot(ActorD *a, u16 id);
@@ -1299,7 +1299,7 @@ s32 func_0063E440(DirRecord *r, Vec3 *out) {
 /* Clears the actor's per-frame fields, then runs the start-of-frame helpers (position displacement and matrix).
    File 2 only. */
 void reset_player_frame_and_step(ActorD *a) {
-    D_24B164 = 0;
+    D_0023BF0C = 0;
     a->collMask = 0x1FFFF;
     a->collMask2 = 0;
     a->unkC92 = 0;
@@ -1308,7 +1308,7 @@ void reset_player_frame_and_step(ActorD *a) {
     a->moveFlags = 0;
     a->unkBF4 = 0;
     a->unkBF6 = 0;
-    if (D_004912C8[0] == 0) {
+    if (D_4912C8[0] == 0) {
         a->unk54F = 1;
     }
     a->unkCBD = 0;

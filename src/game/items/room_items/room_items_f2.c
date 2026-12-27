@@ -61,7 +61,7 @@ extern u8 D_007175A0[];
 extern u8 D_00716770[];
 extern u8 gItemTypeById[];
 extern ItemValue gItemTypeProps[];
-extern u8 D_491146[];
+extern u8 D_0048BDE2[];
 extern u16 D_00491190[];
 
 /* Draws a queued effect with the lighting it needs: a white copy of the first light, or the lights nearest it.
@@ -151,7 +151,7 @@ void func_005657C0(void) {
         gItemTypeProps[i].unk2 = 0;
         gItemTypeProps[i].unk6 = 0;
     }
-    memset(D_491146, 0, 0x20);
+    memset(D_0048BDE2, 0, 0x20);
     for (i = 3; i >= 0; i--) {
         *(u16 *)((u8 *)&D_0048AC10 + 0x1318 + i * 2) = 0;
     }

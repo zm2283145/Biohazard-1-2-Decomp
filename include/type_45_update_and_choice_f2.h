@@ -9,7 +9,7 @@
 #include "clearbytes.h"
 
 extern u16 gOptionsScenario[];
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern Vec3 D_0071CD60;
 extern Vec3 D_0071CD70;
 extern Vec3 D_0071CD50;

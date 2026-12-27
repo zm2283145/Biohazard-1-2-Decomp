@@ -23,7 +23,7 @@ s32 Effect_SpawnHeldSpray(void *owner, Mat44 *m, Vec3 *pos, s32 row, u32 opt) {
     }
     many = opt & 0x80000000;
     if (many == 0) {
-        p = D_0024AF90;
+        p = gRenderWorkHead;
         if (p != NULL) {
             do {
                 if (p->kind == 9 && p->unk5 == 0 && p->target == owner) {

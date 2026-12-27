@@ -260,7 +260,7 @@ s32 Hit_RollDamage(HitTaker *o, HitterPower *by, HitRow *row, u8 *kind) {
    Versions: Japanese.
    File 2 only. */
 void Enemy_StartOnType44(ActorF2 *o) {
-    ActorF2 *e = D_0024AFAC;
+    ActorF2 *e = gEnemyList;
     ActorF2 *host = NULL;
 
     o->act[0]++;
@@ -336,7 +336,7 @@ void Enemy_StepGrowOnType44(ActorF2 *o) {
         o->visible = 1;
         o->castsShadow = 0;
         o->unkCE7 = 0xFF;
-        ((DrawObjFull *)o)->scale[0] = ((DrawObjFull *)o)->scale[1] = ((DrawObjFull *)o)->scale[2] = D_00249294;
+        ((DrawObjFull *)o)->scale[0] = ((DrawObjFull *)o)->scale[1] = ((DrawObjFull *)o)->scale[2] = D_00239E14;
         o->timer0 = o->timer1;
         select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740((DrawObjFull *)o, 0x66, 0.0f, 0.0f);
         break;

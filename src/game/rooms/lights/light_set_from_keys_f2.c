@@ -51,7 +51,7 @@ void Light_SetFromKeys(s8 n) {
         }
         bezier_point_xyz(t, (f32 *)&k->pos, (f32 *)&k->bend, (f32 *)&k[1].pos, (f32 *)&d->pos);
         Coll_GetFloorSubKind(&d->pos, &(*row)->sub, 0xFF);
-        if (D_3137AC[0] != 0) {
+        if (D_003137AC[0] != 0) {
             span /= 2.0f;
         }
         if (!(span <= 1.0f)) {
@@ -73,7 +73,7 @@ void Light_SetFromKeys(s8 n) {
         }
     }
     if ((*row)->kind == 2) {
-        D_0024B1B0->sub = (*row)->sub;
-        memcpy(&D_0024B1B0->d, d, sizeof(LightNow));
+        D_0023BF58->sub = (*row)->sub;
+        memcpy(&D_0023BF58->d, d, sizeof(LightNow));
     }
 }

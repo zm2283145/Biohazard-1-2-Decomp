@@ -8,7 +8,7 @@
 #include "clearbytes.h"
 
 extern u8 gFrameStep;
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 
 void Actor_ChangeMotion(ActorF2 *a, s32 motion, f32 start);
 void hand_actor_over_to_target();

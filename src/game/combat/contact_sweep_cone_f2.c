@@ -53,7 +53,7 @@ s32 Contact_SweepCone(SegHit *h, SegOwner *o, ConeShapeRef *d, s32 *k, s32 *done
             if (((u16)kind & mask) && !(h->def->blockMask & 8)) {
                 *k = (((u32)(kind & 0xFFFF0000) >> 16) & 0xF00) >> 8;
                 if (kind & 2) {
-                    if (D_4747C1[*k * 0x60] == 0) {
+                    if (D_004747C1[*k * 0x60] == 0) {
                         r = 1;
                     }
                 } else {

@@ -27,7 +27,7 @@ extern u8 gFrameStep;
 extern EightMotions D_00717F00;
 extern FiveFrames D_00717EE0;
 extern FourMotions D_00249768;
-extern f32 D_002492DC, D_00249294;
+extern f32 D_002492DC, D_00239E14;
 
 void activate_actor_animation_track_banks();
 void request_spatial_actor_sound_bank12();

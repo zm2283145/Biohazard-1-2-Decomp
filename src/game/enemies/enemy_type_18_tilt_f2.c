@@ -39,12 +39,12 @@ void Enemy18_TiltToFloor(Thing *t) {
     {
         z = D_002492A4 * span->front;
         offA.z = z + span->ahead;
-        flvecRotY(&offA.x, D_0024928C * (f32)(s32)(u16)t->rot[1] / 65536.0f);
+        flvecRotY(&offA.x, D_00239D30 * (f32)(s32)(u16)t->rot[1] / 65536.0f);
         func_003404F0(&probeA.x, &offA.x, t->pos);
         probeA.y = Coll_GetFloorHeight(&probeA.x, &kindA, 0xFF);
         z = D_00239D50 * span->front;
         offB.z = z + span->ahead;
-        flvecRotY(&offB.x, D_0024928C * (f32)(s32)(u16)t->rot[1] / 65536.0f);
+        flvecRotY(&offB.x, D_00239D30 * (f32)(s32)(u16)t->rot[1] / 65536.0f);
         func_003404F0(&probeB.x, &offB.x, t->pos);
         probeB.y = Coll_GetFloorHeight(&probeB.x, &kindB, 0xFF);
         if (kindA == 0xFF || kindB == 0xFF) {
@@ -76,9 +76,9 @@ void Enemy18_TiltToFloor(Thing *t) {
                 }
                 angle = flArcCos(horiz / hyp);
                 if (ptB.y <= ptA.y) {
-                    t->rot[0] = -(s16)((s16)(0.5f + 65536.0f * angle / D_0024928C) & 0xFFFF);
+                    t->rot[0] = -(s16)((s16)(0.5f + 65536.0f * angle / D_00239D30) & 0xFFFF);
                 } else {
-                    t->rot[0] = (s16)(0.5f + 65536.0f * angle / D_0024928C);
+                    t->rot[0] = (s16)(0.5f + 65536.0f * angle / D_00239D30);
                 }
             }
         }

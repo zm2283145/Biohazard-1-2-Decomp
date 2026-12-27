@@ -146,7 +146,7 @@ void Task_HoldPartsAtChest(ActorF2 *t) {
         ((BonePlace **)((ModelPartsHere *)who->model)->parts)[t->kind]->pos = ((PartsOfModel *)by->model)->chest->pos;
         ((BonePlace **)((ModelPartsNext *)who->model)->parts)[t->kind]->pos = ((PartsOfModel *)by->model)->chest->pos;
         ((BonePlace **)((ModelPartsLast *)who->model)->parts)[t->kind]->pos = ((PartsOfModel *)by->model)->chest->pos;
-        flvecRotY(&off, D_0024928C * (f32)(s32)(u16)who->rot[1] / 65536.0f);
+        flvecRotY(&off, D_00239D30 * (f32)(s32)(u16)who->rot[1] / 65536.0f);
         ((BonePlace **)((ModelPartsLast *)who->model)->parts)[t->kind]->pos.x += off.x;
         ((BonePlace **)((ModelPartsLast *)who->model)->parts)[t->kind]->pos.y += off.y;
         ((BonePlace **)((ModelPartsLast *)who->model)->parts)[t->kind]->pos.z += off.z;

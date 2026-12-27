@@ -47,7 +47,7 @@ void GamePhase_ScenarioIntro(void) {
     case 2:
         if (query_stream_channel_start_ready(0) != 0) {
             gOptions.unk3C = 1;
-            func_34D440(0);
+            Movie_PlayOpening(0);
             g->step++;
         }
         break;

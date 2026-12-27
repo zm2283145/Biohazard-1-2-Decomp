@@ -11,7 +11,7 @@ void func_34D220(void);
 s32 func_34D9D0();    /* match: the callers read its answer as a whole int */
 void StreamChannel0_Resume(void);
 s32 func_34DA30(void);
-void func_34D520(void);
+void Movie_StopPlayback(void);
 void func_34D560(void);
 void StreamChannel0_Stop(void);
 void func_005C5670(void);

@@ -99,5 +99,5 @@ void Zombie_GoToTargetProbeAhead(ActorF2 *a) {
         Zombie_SetMotionBlend((Thing *)a, 0x34, 0);
         return;
     }
-    func_00615DB0(a, 10.0f, a->unkC60, D_007267C8);
+    move_actor_by_rotated_offset(a, 10.0f, a->unkC60, (f32 *)D_007267C8);
 }

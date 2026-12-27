@@ -128,7 +128,7 @@ void interpolate_position_smooth(f32 *pos, const f32 *from, const f32 *to, f32 t
 void Angle_Ease(s16 *out, s16 *v, s16 *to, f32 a, f32 b);
 void func_00590380(void *a);
 extern u8 D_006D5970[];
-extern f32 D_2491B4;
+extern f32 D_00239CB0;
 
 typedef struct {
     f32 x, y, z;
@@ -162,7 +162,7 @@ void interpolate_position_smooth(f32 *pos, const f32 *from, const f32 *to, f32 t
 void Angle_Ease(s16 *out, s16 *v, s16 *to, f32 a, f32 b);
 void func_00590380(void *a);
 extern u8 D_006D5970[];
-extern f32 D_2491B4;
+extern f32 D_00239CB0;
 #endif
 
 void activate_actor_animation_track_banks(void *a);
@@ -251,7 +251,7 @@ void Char_AlignAction30ToGoal(ActorAlign *a) {
         a->startYaw = a->yaw;
         a->timer = (*(u8 *)0x3137AC != 0) ? 0xA : 0x14;
         flCalcTransVelocity(0.0f, 20.0f, delta, *(void **)((u8 *)a->model + 0x824));
-        flvecRotY(delta, D_2491B4 * (f32)(s32)a->goalYaw / 65536.0f);
+        flvecRotY(delta, D_00239CB0 * (f32)(s32)a->goalYaw / 65536.0f);
         ((VecXyz *)a->goal)->x += ((VecXyz *)delta)->x;
         ((VecXyz *)a->goal)->y += ((VecXyz *)delta)->y;
         ((VecXyz *)a->goal)->z += ((VecXyz *)delta)->z;

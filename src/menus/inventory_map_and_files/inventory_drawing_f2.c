@@ -31,7 +31,7 @@ typedef struct {
 extern u8 gGamePlayerNo[];
 extern s16 D_006FEDC0[];
 extern s16 D_006FEDC2[];
-extern volatile u8 D_0038AE32[];
+extern volatile u8 D_00389742[];
 s8 Item_Combine(u8 ia, u8 ib);
 void ItemSlot_PutAway(u8 slot);
 void Char_TidyItems(DrawObjFull *o);
@@ -128,13 +128,13 @@ void draw_item_atlas_icon(u32 id, s32 b, s32 n, s32 x, s32 y, s32 mode) {
 /* Combines the item in *slot with the one in the selected storage slot and reacts to Item_Combine's answer: 0 they do
    not combine (error sound), 1 a result without losing either (notifies the other players), 2 the item in the slot is
    used up, 3 the stored item is used up; puts away an item in hand that was used up and tells the other players.
-   match: D_0038AE32 (the selected slot) is volatile: the original reads it again for each use instead of keeping the
+   match: D_00389742 (the selected slot) is volatile: the original reads it again for each use instead of keeping the
    first read.
    File 2 only. */
 void combine_selected_items(DrawObjFull *o, u8 *slot) {
     o->itemA = *slot;
-    o->itemB = o->extraItems[D_0038AE32[0]];
-    switch (Item_Combine(*slot, o->extraItems[D_0038AE32[0]])) {
+    o->itemB = o->extraItems[D_00389742[0]];
+    switch (Item_Combine(*slot, o->extraItems[D_00389742[0]])) {
     case 0:
         request_bank_zero_sound_event_three();
         break;
@@ -155,8 +155,8 @@ void combine_selected_items(DrawObjFull *o, u8 *slot) {
             o->weaponKind = 0;
         }
         *slot = 0;
-        o->extraItems[0x1C] = o->extraItems[D_0038AE32[0]];
-        o->extraItems[D_0038AE32[0]] = 0;
+        o->extraItems[0x1C] = o->extraItems[D_00389742[0]];
+        o->extraItems[D_00389742[0]] = 0;
         Char_TidyItems(o);
         mark_own_items_changed(o);
         if (o->itemEvents != 0) {
@@ -167,12 +167,12 @@ void combine_selected_items(DrawObjFull *o, u8 *slot) {
         break;
     case 3:
         play_bank_sound_default(5, 0);
-        if (o->extraItems[D_0038AE32[0]] == o->handItem) {
+        if (o->extraItems[D_00389742[0]] == o->handItem) {
             ItemSlot_PutAway(o->handItem);
             o->handItem = 0;
             o->weaponKind = 0;
         }
-        o->extraItems[D_0038AE32[0]] = 0;
+        o->extraItems[D_00389742[0]] = 0;
         if (slot != &o->extraItems[0x1C]) {
             o->extraItems[0x1C] = *slot;
             *slot = 0;

@@ -18,7 +18,7 @@ typedef struct {
     f32 lean[4];        /* 0xD44 */
 } WallClinger;
 
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern Vec3 D_00720298;    /* how far ahead it looks */
 
 void func_003404F0();

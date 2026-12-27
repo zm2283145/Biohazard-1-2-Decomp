@@ -25,7 +25,7 @@ void Hit_LeaveMarkBehind(f32 *pos, f32 *dir) {
     f32 s;
     f32 c;
 
-    if (D_0024AF78 < 16) {
+    if (D_0023BDC0 < 16) {
         return;
     }
     a = *(Vec3 *)pos;

@@ -129,7 +129,7 @@ void Enemy44_StepHurt(ActorF2 *o) {
             at = D_00750880;
             flvecApplyMat33_2(&at, ((PartsModel *)o->model)->part[45]);
             func_003404F0(&at, &at, ((PartsModel *)o->model)->part[45]->m[3]);
-            spawn_scaled_effect_by_table((f32 *)&at, 2, D_00249154);
+            spawn_scaled_effect_by_table((f32 *)&at, 2, D_00239CF0);
             o->unkD30 = Enemy44_HurtFirstPart(o, 0);
             Enemy44_StartGlowChange(o);
             o->timer0 = 120 / gFrameStep;
@@ -284,7 +284,7 @@ void Enemy44_StepDie(ActorF2 *o) {
         Enemy44_StartTrackMotion((DrawObjFull *)o, 40, 4, 166.0f);
         Enemy44_StartTrackMotion((DrawObjFull *)o, 40, 5, 162.0f);
         m = &gMaterials[((ModelMaterial *)o->model)->material];
-        m->dif[0] = m->dif[1] = m->dif[2] = D_00249154;
+        m->dif[0] = m->dif[1] = m->dif[2] = D_00239CF0;
         m->amb[2] = 0.0f;
         m->amb[1] = 0.0f;
         m->amb[0] = 0.0f;

@@ -38,7 +38,7 @@ void Enemy_ForgetTargets();               /* match: no parameters listed, as Ene
 extern u8 D_49010C[];
 
 extern EnemySet gEnemySets[];
-extern f32 D_24928C;
+extern f32 D_00239D30;
 s32 func_00346C50(const f32 *a, const f32 *b);
 s32 Enemy_IsPointWithinRange(f32 *a, f32 *b, f32 range);
 s32 animation_event_crosses_frame_candidate_00543460(ActorD *a, u8 layer, f32 frame, f32 speed);
@@ -232,7 +232,7 @@ void move_actor_by_rotated_offset(ActorD *a, f32 range, f32 *target, f32 *offset
     if (Enemy_IsPointWithinRange(target, a->pos, range) == 0) {
         yaw = (s16)func_00346C50(a->pos, target);
         *(Vec3 *)v = *(Vec3 *)offset;
-        flvecRotY(v, D_24928C * (s32)yaw / 65536.0f);
+        flvecRotY(v, D_00239D30 * (s32)yaw / 65536.0f);
         a->pos[0] += v[0];
         a->pos[2] += v[2];
     }

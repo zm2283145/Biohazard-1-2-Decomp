@@ -13,7 +13,7 @@
 #include "job.h"
 
 extern u8 gFrameStep;
-extern s16 D_24A2F8[4];
+extern s16 D_0023B2F0[4];
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 void activate_actor_animation_track_banks(ActorF2 *a);
 s32 tick_actor_animation_tracks_candidate(ActorF2 *a, f32 speed);
@@ -36,7 +36,7 @@ typedef struct {
 extern PlayerRec gPlayers[];
 void func_7EA9E0(ActorF2 *a, s32 b);
 void func_7DA650(ActorF2 *a, s32 b);
-extern Thing *D_24B298;
+extern Thing *D_0024B298;
 extern void (*D_0074DAA0[])(ActorF2 *);
 void Enemy_RecoverFromHit(ActorF2 *t);
 
@@ -48,7 +48,7 @@ extern u16 D_003AEF56[];
 extern u8 D_003AEF84[];     /* per camera, 0x198 bytes apart */
 
 /* Returns 1 when the enemy is ours to run (func_006D4BB0); otherwise puts it in action 5 with a random wait from
-   D_24A2F8 (over gFrameStep) and returns 0.
+   D_0023B2F0 (over gFrameStep) and returns 0.
    File 2 only. */
 s32 func_006D4B20(ActorF2 *a) {
     if ((u8)func_006D4BB0(a) == 0) {
@@ -56,7 +56,7 @@ s32 func_006D4B20(ActorF2 *a) {
         a->act[1] = 0;
         a->act[2] = 0;
         a->act[3] = 0;
-        a->timer1 = D_24A2F8[random_number(1) & 3];
+        a->timer1 = D_0023B2F0[random_number(1) & 3];
         a->timer1 = a->timer1 / gFrameStep;
         return 0;
     }
@@ -129,19 +129,19 @@ s32 func_006D9760(s32 *id) {
     return 0;
 }
 
-/* Runs the handler for the enemy's current substate with its target in D_24B298 and the target's position in unkC60;
+/* Runs the handler for the enemy's current substate with its target in D_0024B298 and the target's position in unkC60;
    Enemy_RecoverFromHit without a target.
    File 2 only. */
 void func_006DC4F0(ActorF2 *t) {
     Thing *tg = (Thing *)t->target;
 
-    D_24B298 = tg;
+    D_0024B298 = tg;
     if (tg == NULL) {
         Enemy_RecoverFromHit(t);
         return;
     }
     /* match: read through its address so that the global is loaded again after the store. */
-    *(Vec3 *)t->unkC60 = *(Vec3 *)(*(Thing **)&D_24B298)->pos;
+    *(Vec3 *)t->unkC60 = *(Vec3 *)(*(Thing **)&D_0024B298)->pos;
     D_0074DAA0[t->act[1]](t);
 }
 

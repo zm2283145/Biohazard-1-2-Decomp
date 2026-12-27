@@ -53,7 +53,7 @@ extern u8 *D_0076A6E4[];
 extern u32 D_00740490[];
 extern u8 D_007405A0[];
 extern FilesPicturePart D_006FF7C0[];
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 
 void *memset(void *, s32, u32);
 u8 *append_palette_uploads();

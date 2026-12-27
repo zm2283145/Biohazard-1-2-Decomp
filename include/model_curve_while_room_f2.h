@@ -49,7 +49,7 @@ typedef struct {
 } CurveFile;
 
 extern RoomModelMats D_00470090;
-extern u8 D_003B31F5[];
+extern u8 D_3B31F5[];
 extern u8 *D_00313814[];
 extern RoomPose D_00470BB0[];
 

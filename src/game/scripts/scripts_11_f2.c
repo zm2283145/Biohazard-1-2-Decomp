@@ -30,7 +30,7 @@ extern u8 D_475080[];
 extern DrawObjFull gPlayers[];
 extern u8 D_47C279[][0x1100];       /* (in gPlayers) byte 0x549 of each player */
 extern u8 D_4900F0[][3];
-extern u8 D_490190[];
+extern u8 D_0048AF30[];
 void configure_stream_channel_level_ramp(s32 n, s32 limit, s32 frames);
 void FlagBank_Set(u32 n);
 void Map_ShowLevel(u32 n);
@@ -142,7 +142,7 @@ extern s16 D_0074DD6A[];
 void flmatInit33();
 
 extern s16 gSharedLoopCounter;
-extern s16 D_24B2A4;
+extern s16 D_0024B2A4;
 
 s8 gate_related_actor_admission_by_room_owner_authority_candidate(Thing *t, void *p, s32 a, s32 b, f32 c);
 
@@ -309,7 +309,7 @@ s32 func_0066EF40(u32 *p) {
 /* Script command: sets a byte of the table that follows the room variants.
    File 2 only. */
 s32 func_0066F2A0(s32 *arg) {
-    D_490190[arg[0]] = arg[1];
+    D_0048AF30[arg[0]] = arg[1];
     return 0;
 }
 
@@ -1080,10 +1080,10 @@ s8 func_006DE4B0(Thing *t) {
     DrawObjFull *p = gPlayers;
 
     t->rot[1] ^= -0x8000;
-    for (D_24B2A4 = 0; D_24B2A4 < 4; D_24B2A4++) {
+    for (D_0024B2A4 = 0; D_0024B2A4 < 4; D_0024B2A4++) {
         if (gate_related_actor_admission_by_room_owner_authority_candidate(t, p, 0x5550, 0xD, 500.0f)) {
             t->rot[1] ^= -0x8000;
-            return D_24B2A4;
+            return D_0024B2A4;
         }
         p++;
     }

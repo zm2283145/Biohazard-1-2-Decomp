@@ -122,12 +122,12 @@ void Thanatos_ScriptedPatrolWalkStep(ActorF2 *o) {
             tick_actor_animation_tracks_candidate((DrawObjFull *)o, 1.0f);
             return;
         }
-        D_0024B290 = o->unkC60[0] - o->pos[0];
-        D_0024B28C = o->unkC60[2] - o->pos[2];
-        D_0024B288 = Math_SafeSqrt(D_0024B290 * D_0024B290 + D_0024B28C * D_0024B28C);
+        D_0023C020 = o->unkC60[0] - o->pos[0];
+        D_0023C01C = o->unkC60[2] - o->pos[2];
+        D_0023C018 = Math_SafeSqrt(D_0023C020 * D_0023C020 + D_0023C01C * D_0023C01C);
         if (--o->timer0 <= 0) {
             o->timer0 = 0;
-            if (D_0024B288 <= 100.0f) {
+            if (D_0023C018 <= 100.0f) {
                 o->unkCB6 = o->unkCB7;
                 if (Thanatos_ScriptedTryRetarget(o) != 0) {
                     return;
@@ -314,9 +314,9 @@ void Thanatos_ScriptedChaseWalkStep(ActorF2 *o) {
         return;
     }
     if (func_006D4040(o, D_0024B298->kind)) {
-        D_0024B290 = o->unkC60[0] - o->pos[0];
-        D_0024B28C = o->unkC60[2] - o->pos[2];
-        D_0024B288 = Math_SafeSqrt(D_0024B290 * D_0024B290 + D_0024B28C * D_0024B28C);
+        D_0023C020 = o->unkC60[0] - o->pos[0];
+        D_0023C01C = o->unkC60[2] - o->pos[2];
+        D_0023C018 = Math_SafeSqrt(D_0023C020 * D_0023C020 + D_0023C01C * D_0023C01C);
         if (o->unkD84 != 0) {
             if (--o->timer1 <= 0) {
                 o->targetDist = 0.0f;
@@ -324,7 +324,7 @@ void Thanatos_ScriptedChaseWalkStep(ActorF2 *o) {
         } else {
             o->targetDist = 0.0f;
         }
-        if (D_0024B288 <= 100.0f) {
+        if (D_0023C018 <= 100.0f) {
             o->unkCB6 = o->unkCB7;
             o->unkCB7 = Nav_NextPoint(o->unkC60, D_0024B298->pos, o->pos);
             o->timer1 = 600 / gFrameStep;
@@ -454,10 +454,10 @@ void Thanatos_StepRunAfterTargetB(ActorF2 *o) {
         } else {
             o->targetDist = 0.0f;
         }
-        D_0024B290 = o->unkC60[0] - o->pos[0];
-        D_0024B28C = o->unkC60[2] - o->pos[2];
-        D_0024B288 = Math_SafeSqrt(D_0024B290 * D_0024B290 + D_0024B28C * D_0024B28C);
-        if (D_0024B288 <= 100.0f) {
+        D_0023C020 = o->unkC60[0] - o->pos[0];
+        D_0023C01C = o->unkC60[2] - o->pos[2];
+        D_0023C018 = Math_SafeSqrt(D_0023C020 * D_0023C020 + D_0023C01C * D_0023C01C);
+        if (D_0023C018 <= 100.0f) {
             o->unkCB6 = o->unkCB7;
             o->unkCB7 = Nav_NextPoint(o->unkC60, D_0024B298->pos, o->pos);
             o->timer1 = 600 / gFrameStep;

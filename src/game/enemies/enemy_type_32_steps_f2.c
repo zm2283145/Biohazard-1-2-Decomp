@@ -23,7 +23,7 @@ s8 Enemy32_CheckWallAhead(ActorF2 *o, f32 far) {
     s16 turn;
 
     ahead.z = far;
-    flvecRotY(&ahead, D_002492E0 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+    flvecRotY(&ahead, kTwoPi * (f32)(s32)(u16)o->rot[1] / 65536.0f);
     func_003404F0(&ahead, &ahead, o->pos);
     if (Coll_IsBlockedOnGrid0(o->pos, &ahead.x, 0x20FFFF, 0, &hit) != 0) {
         if (o->unk4 == 4 && (hit & 0xF0000000)) {
@@ -36,7 +36,7 @@ s8 Enemy32_CheckWallAhead(ActorF2 *o, f32 far) {
     }
     if (o->wallFlags & 1) {
         back = D_0071C4D8;
-        flvecRotY(&back, D_002492E0 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+        flvecRotY(&back, kTwoPi * (f32)(s32)(u16)o->rot[1] / 65536.0f);
         func_003404F0(&back, &back, o->pos);
         turn = func_00346C50(&back.x, o->wallNormal) - o->rot[1];
         if (turn > -0x2000 && turn <= 0x1FFF) {
@@ -311,7 +311,7 @@ s8 Enemy32_ChooseAttack(ActorF2 *o) {
             return 1;
         }
         Vec3_Sub(&to, who->pos, o->pos);
-        flvecRotY(&to, D_002492E0 * (f32)(s32)(u16)-o->rot[1] / 65536.0f);
+        flvecRotY(&to, kTwoPi * (f32)(s32)(u16)-o->rot[1] / 65536.0f);
         if (to.x >= -250.0f && to.x <= 250.0f && to.z >= -420.0f && to.z <= 220.0f) {
             if (gGame.playerNo != get_first_room_owner(o->room) && o->act[0] == 2) {
                 Actor_SetAction(o, 1, 3);

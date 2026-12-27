@@ -48,7 +48,7 @@ typedef struct WanderingCrow {
 } WanderingCrow;
 
 extern u8 D_0024B1D0;
-extern f32 D_47507C[];
+extern f32 D_0047092C[];
 
 void Crow_SetMotion(Thing*, s32, f32);
 void Actor_SetTrackRestartMarks();

@@ -39,7 +39,7 @@ extern FourFloats *D_0024A608[4];
 extern void (*D_00750830[])(ActorF2 *);
 extern EnemyRowByte gEnemySetsDead[];
 extern Vec3 D_00750880, D_00750850;
-extern f32 D_00249154;
+extern f32 D_00239CF0;
 extern EnemyRowByte D_00760670[];
 extern u32 gEventFlags[];
 extern MaterialColours gMaterials[];

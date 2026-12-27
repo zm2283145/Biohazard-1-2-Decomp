@@ -40,7 +40,7 @@ extern BoxTriangles D_00726F40;
 extern SideVectors D_00726F60;
 extern SideBits D_00249E18;
 extern s8 D_0024B19C;
-extern s8 D_0024B1A8;
+extern s8 gRoomObjectsActive;
 extern s8 D_397B20[][4];
 extern RoomObjRec gRoomObjects[];
 

@@ -19,7 +19,7 @@ typedef struct {
     s16 b;              /* 0x72 */
 } HunterLean;
 
-extern HunterLean *D_0024B10C;
+extern HunterLean *D_24B10C;
 
 void Char_FindFloor(Actor *o, f32 *p, s32 want);
 void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to);

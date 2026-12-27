@@ -35,11 +35,11 @@ s32 TentacleTip_FollowAttachNode(TipActor *t) {
         func_003404F0(t->pos, &rotOfs.x, target->model->bones[node->bone]->m[3]);
         if (t->node == 3 || t->node == 4) {
             PointToPoint(&axis.x, target->model->bones[node->bone]->m[3], target->model->bones[0xA]->m[3]);
-            flvecRotY(&axis.x, D_0024928C * (s32)(u16)(-target->rot[1]) / 65536.0f);
+            flvecRotY(&axis.x, D_00239D30 * (s32)(u16)(-target->rot[1]) / 65536.0f);
             if (axis.y != 0.0f && axis.z != 0.0f) {
                 axis.x = 0.0f;
                 flvecNormalize(&axis.x);
-                t->rot[0] = 0x4000 - (u16)(s16)(s32)(0.5f + 65536.0f * flArcTan2(axis.y, axis.z) / D_0024928C);
+                t->rot[0] = 0x4000 - (u16)(s16)(s32)(0.5f + 65536.0f * flArcTan2(axis.y, axis.z) / D_00239D30);
             }
         }
     } else {
@@ -49,11 +49,11 @@ s32 TentacleTip_FollowAttachNode(TipActor *t) {
         func_003404F0(t->pos, &rotOfs.x, &mid.x);
         PointToPoint(&axis.x, target->model->bones[node->bone]->m[3],
                      target->model->bones[pairBones.b[t->node - 6]]->m[3]);
-        flvecRotY(&axis.x, D_0024928C * (s32)(u16)(-target->rot[1]) / 65536.0f);
+        flvecRotY(&axis.x, D_00239D30 * (s32)(u16)(-target->rot[1]) / 65536.0f);
         if (axis.y != 0.0f && axis.z != 0.0f) {
             axis.x = 0.0f;
             flvecNormalize(&axis.x);
-            t->rot[0] = 0x4000 - (u16)(s16)(s32)(0.5f + 65536.0f * flArcTan2(axis.y, axis.z) / D_0024928C);
+            t->rot[0] = 0x4000 - (u16)(s16)(s32)(0.5f + 65536.0f * flArcTan2(axis.y, axis.z) / D_00239D30);
         }
     }
     t->rot[1] = Enemy_GetBearingToPlayer((Thing *)t, target->kind);

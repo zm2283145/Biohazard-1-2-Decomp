@@ -22,7 +22,7 @@ void Grid_BuildBlockedGrid(void) {
         RoomObjects_ResetUnwatched();
         D_0024B19C = 0;
     }
-    if (D_0024B1A8 != 0) {
+    if (gRoomObjectsActive != 0) {
         for (i = 0, e = D_397B20; i < 8; i++, e++) {
             if ((*e)[0] != 0) {
                 (*e)[3] = Grid_FindOccupant((*e)[1], (*e)[2]);

@@ -49,12 +49,12 @@ extern u32 gEventFlags[];
 extern void (*D_0074EC20[])();    /* by action */
 extern u8 D_0074EC10[];
 extern Vec3 D_00750360[];    /* by variant: from the head */
-extern f32 D_00249294;    /* the size it starts with */
+extern f32 D_00239E14;    /* the size it starts with */
 extern EnemyRowByte gEnemySetsDead[];
 extern u8 D_0048C026[];
 extern void (*D_0071A160[])();    /* by action */
 extern u8 D_0071A148[];
-extern ActorF2 *D_0024AFAC;
+extern ActorF2 *gEnemyList;
 extern u8 D_00717400[];
 extern EnemyRowShort D_0071A04C[];
 extern u8 D_00717E90[];

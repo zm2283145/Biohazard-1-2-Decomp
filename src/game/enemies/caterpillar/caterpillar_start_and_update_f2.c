@@ -139,7 +139,7 @@ void Caterpillar_UpdateF2(ActorF2 *o) {
     o->noHitTimer = 0;
     o->noFloor = 0;
     o->unkC9E = 0;
-    D_24B1E0 = 0;
+    gCaterpillarIsSliding = 0;
     s->unkD89 = 0;
     o->unkBCC = 0;
     if ((gCaterpillarTarget = o->target) != NULL) {
@@ -176,7 +176,7 @@ void Caterpillar_UpdateF2(ActorF2 *o) {
         s->unkD6E = 0;
     }
     if (o->unkC9E == 0) {
-        if (D_24B1E0 != 0) {
+        if (gCaterpillarIsSliding != 0) {
             Actor_MoveByMotionStep(o);
         } else {
             Char_RotatedDisplacement(o);

@@ -28,7 +28,7 @@ extern u8 gEnemySetsStartDelay[];
 extern s8 D_006E5230[];
 extern Vec3 D_006E5568;
 extern s16 D_00726D80[];
-extern f32 D_249280;
+extern f32 D_00239DFC;
 s32 tick_actor_animation_tracks_candidate(ActorF2 *a, f32 speed);
 void activate_actor_animation_track_banks(ActorF2 *a);
 void Enemy_UpdateChaseGoal();
@@ -68,12 +68,12 @@ typedef struct {
     u16 id[3];
 } IdList;
 extern f32 D_249310;
-extern f32 D_249308;
+extern f32 D_00239E70;
 extern IdList D_249E00;
 extern IdList D_249E08;
 s32 Enemy_TurnYawLimited(ActorF2 *a, s16 turn, s16 step);
 s32 choose_random_predicate_admitted_u16_from_ffff_terminated_list_candidate(ActorF2 *a, IdList *list);
-extern f32 D_249238;
+extern f32 D_00239D80;
 void Thing_RotateVector(ActorF2 *t, f32 *v, f32 *out);
 void func_005AE270(f32 radius, f32 *pos, ActorF2 *o, s32 kind);
 extern f32 D_007267C8[];
@@ -96,18 +96,18 @@ s32 unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(u8 id, u8 *ba
 void Zombie_MoveThroughDoor();
 s32 Thing_GetTargetAngle(ActorF2 *t, ActorF2 *target);
 
-extern f32 D_24918C;
+extern f32 D_00239CCC;
 void Enemy_ForgetTargets();
 f32 read_category_resource_float_at_bba_index(ActorF2 *a);
 
-/* First step of a chase: sets the motion speed from D_249280 and picks the motion from D_006E5230. Motion 2 starts at
+/* First step of a chase: sets the motion speed from D_00239DFC and picks the motion from D_006E5230. Motion 2 starts at
    once; any other is stored and follows motion 3. After state 1 step 4 it goes straight on with step 2 and the motion
    it has.
    File 2 only. */
 void Zombie_ChaseStart(ActorF2 *a) {
     s8 motion;
 
-    a->unkC5C = D_249280;
+    a->unkC5C = D_00239DFC;
     if (a->unkBFC == 1 && a->unkBFD == 4) {
         a->act[2] = 2;
         tick_actor_animation_tracks_candidate(a, a->unkC5C * gEnemySpeedsColumn1[((ActorAltF2 *)a)->unkBB9].speed);
@@ -235,7 +235,7 @@ void Zombie_ChaseAroundTurn(ActorF2 *a) {
 
     a->unkC9E = 1;
     if (a->unkC55 != 0) {
-        tick_actor_animation_tracks_candidate(a, D_249308);
+        tick_actor_animation_tracks_candidate(a, D_00239E70);
         step = a->unkBF6 * 3;
     } else {
         tick_actor_animation_tracks_candidate(a, 1.0f);
@@ -316,7 +316,7 @@ void Zombie_WalkToBarrierOrPoint(ActorF2 *a) {
     Vec3 normal;
     Vec3 probe;
 
-    tick_actor_animation_tracks_candidate(a, D_249238);
+    tick_actor_animation_tracks_candidate(a, D_00239D80);
     if (f2_func_00687AD0(a) == 0) {
         Enemy_TurnTowardPoint(a, a->unkC60, a->unkBF6);
         probe.x = 0.0f;
@@ -786,7 +786,7 @@ void Zombie_RespawnAtRandomSpot(ActorF2 *a) {
         break;
     case 5:
         a->unkB8 = a->unkB8 - D_249310;
-        if (a->unkB8 <= D_24918C) {
+        if (a->unkB8 <= D_00239CCC) {
             a->act[2]++;
             a->visible = 0;
             a->hp = a->maxHp;

@@ -32,7 +32,7 @@ s8 reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(ActorD *a
 void serialize_actor_state_message_candidate(ActorD *a, s32 x);
 void set_resource_instance_high_flag(u8 a, s32 b);
 s8 tick_actor_animation_tracks_candidate(ActorD *a, f32 speed);
-extern f32 D_249228;
+extern f32 D_00239DDC;
 extern u8 D_0023AC58;
 extern u8 D_006DC128[];
 extern u8 D_006DC170[];
@@ -571,7 +571,7 @@ void play_visual37_descriptorf6(ActorD *a) {
         Char_StartMotionRef(a, D_006DC3C0, 0.0f, 10.0f);
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(a, D_249228) == 1) {
+        if (tick_actor_animation_tracks_candidate(a, D_00239DDC) == 1) {
             a->act[2]++;
         }
         break;

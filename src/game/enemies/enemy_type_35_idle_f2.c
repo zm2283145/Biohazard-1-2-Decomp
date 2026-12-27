@@ -44,9 +44,9 @@ void Enemy35_StepIdle(ActorF2 *o) {
             blend_actor_primary_and_secondary_channel_nodes_candidate((DrawObjFull *)o, 0, o->unkC5C, 1.0f - o->unkC5C);
         } else {
             if (o->unkC55 == 0) {
-                o->unkC5C -= D_00249294;
+                o->unkC5C -= D_00239E14;
             } else {
-                o->unkC5C += D_00249294;
+                o->unkC5C += D_00239E14;
             }
             if (!(o->unkC5C <= 1.0f)) {
                 o->unkC55 = 0;

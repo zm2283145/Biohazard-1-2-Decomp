@@ -35,7 +35,7 @@ extern u8 D_249F68[8];
 extern u8 D_249F70[8];
 
 Speech *Speech_Alloc();
-u8 *func_1C18D0();
+u8 *func_001C18D0();
 void set_or_clear_auxiliary_spk_bit(s32 n, s32 on);
 s32 Talk_PickReactionSound();
 f32 Char_GetDistance();

@@ -11,8 +11,8 @@ typedef struct TintQ {
 } TintQ __attribute__((aligned(16)));
 
 extern u8 gFrameStep;
-extern f32 D_0024928C;
-extern f32 D_00249258;
+extern f32 D_00239D30;
+extern f32 D_00239E2C;
 extern TintQ D_007200E0;
 extern EnemyRowByte gEnemySetsStartDelay[];
 extern f32 D_0024929C;

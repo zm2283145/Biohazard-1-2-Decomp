@@ -278,7 +278,7 @@ s32 Actor_IsPlayerInClearLine(ActorF2 *o, u8 n) {
         return 0;
     }
     if (gPlayers[n].active != 0) {
-        Vec3 to = D_47BD68[n].v;
+        Vec3 to = D_00476E08[n].v;
 
         to.y += 10.0f;
         if (Coll_IsBlockedOnGrid0(&from.x, &to.x, -1, 0, &which) == 0) {

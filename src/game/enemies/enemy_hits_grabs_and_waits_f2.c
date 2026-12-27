@@ -19,7 +19,7 @@ static inline void EnemySet_SetStepAndTell(ActorF2 *o, u8 n) {
 /* An angle in radians as one of 65,536 parts of a turn.
    File 2 only. */
 static inline u16 Angle_FromRadians(f32 r) {
-    s32 v = 0.5f + 65536.0f * r / D_0024928C;
+    s32 v = 0.5f + 65536.0f * r / D_00239D30;
     return (s16)v;
 }
 
@@ -186,7 +186,7 @@ void Scissortail_LeanWithFloor(ActorF2 *o) {
             o->rot[0] = 0;
             return;
         }
-        flvecRotY(&ahead, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+        flvecRotY(&ahead, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
         func_003404F0(&at, &ahead, o->pos);
         at.y = Coll_GetFloorHeight(&at, &kind, 0xFF);
         if (kind == 0xFF) {
@@ -208,7 +208,7 @@ void Scissortail_LeanWithFloor(ActorF2 *o) {
         a = flvecCalcDistance(&here, &flat);
         b = flvecCalcDistance(&here, &there);
         if (b == 0.0f) {
-            b = D_00249140;
+            b = kTinyX;
         }
         r = flArcCos(a / b);
         if (here.y <= there.y) {

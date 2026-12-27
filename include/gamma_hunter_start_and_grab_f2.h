@@ -13,7 +13,7 @@ extern EnemyRowByte gEnemySetsDead[];
 extern Vec3 D_006D6330;
 extern Vec3 D_006D6340;
 extern f32 kTwoPi;
-extern FourFloats *D_00249B60[];
+extern FourFloats *D_0023AB70[];
 extern s32 D_00249B54[];
 extern s32 D_00249B58[];
 

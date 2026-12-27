@@ -59,8 +59,8 @@ extern u8 gOptionsHalfRate[];
 extern RoomModelMats D_00470090;
 extern u8 gGameDifficulty[];
 extern PlaceNumberRow **D_0074FD30[];    /* by difficulty: four sets of rows */
-extern u8 D_003B31D5[];
-extern u16 D_003B31D6[][0x44];
+extern u8 gRoomCamerasCurrent[];
+extern u16 D_003AEF56[][0x44];
 extern u32 D_0048FE78[];
 extern u8 gGamePlayerNo[];
 extern AngleKey *D_0024A56C;

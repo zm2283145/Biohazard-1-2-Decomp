@@ -34,7 +34,7 @@ void Task_SwellActorByKeys(ActorF2 *t) {
         t->timer2 = 0;
         t->act[0]++;
         o->unkCE4 = o->unkCE5 = o->unkCE6 = 0xFF;
-        o->scaleX = o->scaleY = o->scaleZ = D_002491DC;
+        o->scaleX = o->scaleY = o->scaleZ = D_00239D14;
     case 1:
         n = gOptionsHalfRate[0] ? 2 : 1;
         for (i = 0; i < n; i++) {
@@ -64,10 +64,10 @@ void Task_SwellActorByKeys(ActorF2 *t) {
             o->scaleY = size[1];
             z = size[2];
             o->scaleZ = z;
-            if (z <= D_002491DC) {
+            if (z <= D_00239D14) {
                 o->unkCE5 = o->unkCE6 = 0xFF;
             } else {
-                o->unkCE6 = o->unkCE5 = 255.0f - 63.0f * ((z - D_002491DC) / D_002492A4);
+                o->unkCE6 = o->unkCE5 = 255.0f - 63.0f * ((z - D_00239D14) / D_002492A4);
             }
             if (done >= 3) {
                 t->act[0] = 0xFF;

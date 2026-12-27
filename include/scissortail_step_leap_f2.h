@@ -47,7 +47,7 @@ typedef struct {
 
 extern LeapSpeeds D_00249CD8;
 extern u8 D_0024B1D0;
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern f32 D_002492CC;
 
 void Scissortail_StartMotion();

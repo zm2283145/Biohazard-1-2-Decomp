@@ -246,7 +246,7 @@ void Enemy44_SendPart(ActorF2 *o, u8 n) {
         at.z = -700.0f;
         at.x = 0.0f;
         turn = -0x8000;
-        flvecRotY(&at, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+        flvecRotY(&at, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
         func_003404F0(&at, &at, o->pos);
     }
     if (turn < -0x4000 || turn > 0x4000) {

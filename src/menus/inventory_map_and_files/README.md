@@ -92,7 +92,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `append_sprite_texture_setup` |  |
 | `get_first_screen_pack` | Returns the start of the loaded scenario data: the first of its ten entries |
 | `test_room_seen` | Tells whether the map is loaded and has seen the given room |
-| `copy_map_room_name` | Copies the name of the scene sound entry whose key matches gOptionsRoom (the second form when D_003137DD is set) into the buffer; an empty name when the table ... |
+| `copy_map_room_name` | Copies the name of the scene sound entry whose key matches gOptionsRoom (the second form when D_003065CD is set) into the buffer; an empty name when the table ... |
 | `copy_controller_to_menu_input_f2` | Copies the local player's held buttons (or the first player's when the session is not mode 1 or 2) and the current controller state into the menu's input record |
 | `func_006BBCB0` | Returns the 16-bit value at offset 6 of the current map view record when its check passes and gOpenMenuPage is 2, otherwise -1 |
 | `Char_PlayVoiceStream` | Calls start_object_stream with the D_00740AD0 entry of the actor's character, or with 0xBD when it has an NPC model (0xBC8) other than 0x5B |

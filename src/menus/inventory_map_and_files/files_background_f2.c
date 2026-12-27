@@ -514,14 +514,14 @@ void Menu_MoveVirusSparks(void) {
             } else {
                 bg->ang[i] = (bg->ang[i] - 0x1000) & 0xFFFF;
             }
-            wave = flSin(D_002491B4 * (f32)(bg->ang[i] & 0xFFFF) / 65536.0f);
+            wave = flSin(D_00239CB0 * (f32)(bg->ang[i] & 0xFFFF) / 65536.0f);
             bg->step[i].x = wave * bg->vel[i].x;
             bg->step[i].y = wave * bg->vel[i].y;
         }
         if (bg->unk42C[i] == 0) {
             bg->unk56C[i] = random_number(1) % 2;
-            bg->vel[i].x = 0.5f * flSin(D_002491B4 * (f32)(s32)random_number(1) / 65536.0f);
-            bg->vel[i].y = 0.5f * flCos(D_002491B4 * (f32)(s32)random_number(1) / 65536.0f);
+            bg->vel[i].x = 0.5f * flSin(D_00239CB0 * (f32)(s32)random_number(1) / 65536.0f);
+            bg->vel[i].y = 0.5f * flCos(D_00239CB0 * (f32)(s32)random_number(1) / 65536.0f);
         }
         bg->pos[i].x += bg->step[i].x;
         bg->pos[i].y += bg->step[i].y;

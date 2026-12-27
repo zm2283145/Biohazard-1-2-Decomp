@@ -284,7 +284,7 @@ void Npc_RunPhaseHandler(ActorF2 *o) {
     }
 }
 
-/* Script op: calls func_7E97D0 with the op's value for one player, for all (4), or for the player of a given
+/* Script op: calls func_007E97D0 with the op's value for one player, for all (4), or for the player of a given
    character.
    File 2 only. */
 s32 Script_CallForPlayers(s32 *w) {
@@ -297,19 +297,19 @@ s32 Script_CallForPlayers(s32 *w) {
         if (who == 4) {
             for (o = gPlayers, i = 0; i < D_0023BE14; i++, o++) {
                 if (o->active != 0 && ((ActorF2 *)o)->unkBB4 != 0) {
-                    func_7E97D0(o, what);
+                    func_007E97D0(o, what);
                 }
             }
         } else {
             o = &gPlayers[who];
             if (o->active != 0 && ((ActorF2 *)o)->unkBB4 != 0) {
-                func_7E97D0(o, what);
+                func_007E97D0(o, what);
             }
         }
     } else {
         for (o = gPlayers, i = 0; i < D_0023BE14; i++, o++) {
             if (o->active != 0 && ((ActorF2 *)o)->unkBB4 != 0 && ((ActorF2 *)o)->set == who) {
-                func_7E97D0(o, what);
+                func_007E97D0(o, what);
             }
         }
     }

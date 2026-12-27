@@ -41,7 +41,7 @@ void Dog_PitchToSlope(SlopeActor *t) {
     here = t->floorY;
     kind = t->floorKind;
     ofs.z = t->length - 10.0f;
-    flvecRotY(&ofs, D_0024928C * (s32)(u16)t->rot[1] / 65536.0f);
+    flvecRotY(&ofs, D_00239D30 * (s32)(u16)t->rot[1] / 65536.0f);
     func_003404F0(&ahead, &ofs, t->prevPos);
     ahead.y = Coll_GetFloorHeight(&ahead, &kindAhead, 0xFF);
     if (kind == 0xFF || kindAhead == 0xFF) {
@@ -68,12 +68,12 @@ void Dog_PitchToSlope(SlopeActor *t) {
     horiz = flvecCalcDistance(&base, &flat);
     hyp = flvecCalcDistance(&base, &pt);
     if (hyp == 0.0f) {
-        hyp = D_00249140;
+        hyp = kTinyX;
     }
     angle = flArcCos(horiz / hyp);
     if (base.y <= pt.y) {
-        t->rot[0] = -(s16)(u16)(s16)(s32)(0.5f + 65536.0f * angle / D_0024928C);
+        t->rot[0] = -(s16)(u16)(s16)(s32)(0.5f + 65536.0f * angle / D_00239D30);
     } else {
-        t->rot[0] = (s16)(s32)(0.5f + 65536.0f * angle / D_0024928C);
+        t->rot[0] = (s16)(s32)(0.5f + 65536.0f * angle / D_00239D30);
     }
 }

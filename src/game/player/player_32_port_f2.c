@@ -354,13 +354,13 @@ void play_reaction_motion20_until_completion_then_select_health_dependent_recove
 /* The chance in per cent, by how much health is left: 4, 8, 20 or 80.
    File 2 only. */
 static inline u16 Health_GetReactChance(f32 ratio) {
-    if (ratio >= D_249238) {
+    if (ratio >= D_00239D80) {
         return 4;
     }
     if (ratio >= D_2492C8) {
         return 8;
     }
-    if (ratio >= D_2491B0) {
+    if (ratio >= D_00239D7C) {
         return 20;
     }
     return 80;

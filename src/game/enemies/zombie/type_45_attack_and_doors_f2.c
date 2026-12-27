@@ -11,7 +11,7 @@
 /* An angle in radians as one of 65,536 parts of a turn.
    File 2 only. */
 static inline u16 Angle_FromRadians(f32 r) {
-    s32 v = 0.5f + 65536.0f * r / D_0024928C;
+    s32 v = 0.5f + 65536.0f * r / D_00239D30;
     return (s16)v;
 }
 
@@ -188,7 +188,7 @@ void Enemy45_StepWalkToDoor(ActorF2 *o) {
             return;
         }
         back = D_0071CD40;
-        flvecRotY(&back, D_0024928C * (f32)(s32)(u16)o->standHeading / 65536.0f);
+        flvecRotY(&back, D_00239D30 * (f32)(s32)(u16)o->standHeading / 65536.0f);
         func_003404F0(o->standPos, o->standPos, &back);
         Enemy45_GoOnWithMotion(o, 1, 0);
         activate_actor_animation_track_banks(o);

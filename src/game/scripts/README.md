@@ -666,10 +666,10 @@ Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0
 
 | Function | What it does |
 |---|---|
-| `func_006D4B20` | Returns 1 when the enemy is ours to run (func_006D4BB0); otherwise puts it in action 5 with a random wait from D_24A2F8 (over gFrameStep) and returns 0 |
+| `func_006D4B20` | Returns 1 when the enemy is ours to run (func_006D4BB0); otherwise puts it in action 5 with a random wait from D_0023B2F0 (over gFrameStep) and returns 0 |
 | `func_006D5890` | The same steps as func_00679230 with motions 4 and 3; the halfword at 0xBD2 chooses between two motion routines |
 | `func_006D9760` | When the player record named by the first value is in use and its byte 0xBB4 is set, clears its fields at 0x10C4 and 0x10C8 and runs two reset calls |
-| `func_006DC4F0` | Runs the handler for the enemy's current substate with its target in D_24B298 and the target's position in unkC60; Enemy_RecoverFromHit without a target |
+| `func_006DC4F0` | Runs the handler for the enemy's current substate with its target in D_0024B298 and the target's position in unkC60; Enemy_RecoverFromHit without a target |
 | `func_006E5030` | Job: starts the callback task Task_LiftRoomModelWithSound, resets camera args[2] when it is the one in use, and ends |
 
 ### [scripts_19_f1.c](scripts_19_f1.c)

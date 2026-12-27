@@ -40,7 +40,7 @@ void Dog_MoveByMotionStep(ActorF2 *o);
 
 extern Vec3 D_006DA988;
 extern EnemyRowByte D_0071A074[];
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern f32 D_00249298;
 
 void Dog_BiteHeldTarget(ActorF2 *o);

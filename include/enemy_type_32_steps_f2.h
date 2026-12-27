@@ -21,7 +21,7 @@ extern Vec3 D_0071C490;
 extern s32 gNavNodeCount;
 extern Vec3 D_0071C4C8;
 extern Vec3 D_0071C4D8;
-extern f32 D_002492E0;
+extern f32 kTwoPi;
 
 f32 Enemy32_SteerAlongNav();
 s8 Enemy32_ChooseAttack();

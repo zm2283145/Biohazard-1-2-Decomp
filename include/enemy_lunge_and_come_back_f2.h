@@ -18,7 +18,7 @@ typedef struct {
 extern u8 gFrameStep;
 extern u16 gOptionsScenario[];
 extern EnemyRowByte gEnemySetsDead[];
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern EnemyRowByte D_0071A05A[];
 extern u8 gRoomVariant[];
 extern u8 gEnemySetTimer[];

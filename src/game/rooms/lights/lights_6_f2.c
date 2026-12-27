@@ -20,7 +20,7 @@ typedef struct {
     u32 lit;            /* 0x684: the entries made lights */
 } RoomSet;
 extern RoomSet gRoomLightSets[4];
-extern s8 D_3134CE[];
+extern s8 D_003062BE[];
 extern void *gRoomLights[32];
 void *memcpy(void *d, const void *s, u32 n);
 void RoomLightSet_LightOff(u8 i);
@@ -30,10 +30,10 @@ s32 func_00680CA0(void *l);
 /* Lights light i of the selected room light set again, when it has a range.
    File 2 only. */
 void RoomLightSet_LightOn(u8 i) {
-    RoomSet *s = &gRoomLightSets[D_3134CE[0]];
+    RoomSet *s = &gRoomLightSets[D_003062BE[0]];
     LightDef l;
 
-    if (D_3134CE[0] < 0 || s->unk0 == 0) {
+    if (D_003062BE[0] < 0 || s->unk0 == 0) {
         return;
     }
     if (s->entries[i].range <= 0.0f) {

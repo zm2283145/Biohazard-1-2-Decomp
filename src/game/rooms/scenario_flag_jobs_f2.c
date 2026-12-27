@@ -152,9 +152,9 @@ void Job_AskThenToggleFlag(FlagSwitchJob *j) {
         }
     case 5:
         D_0048AC10.flagBanks[0][j->busy >> 5] &= ~(1 << (j->busy & 0x1F));
-        if (D_003B31D5[0] == j->camera) {
-            D_003B31D6[0][0] = 0;
-            D_003AEF84[D_003B31D5[0]].v = 0;
+        if (gRoomCamerasCurrent[0] == j->camera) {
+            D_003AEF56[0][0] = 0;
+            D_003AEF84[gRoomCamerasCurrent[0]].v = 0;
         }
         Actor_QueueReaction(&gPlayers[gGamePlayerNo[0]], 0);
         request_or_release_timed_claim_slot_using_local_session_owner(j->claim, 0, 0);

@@ -87,7 +87,7 @@ void Thanatos_Update(ActorF2 *o) {
     if (o->room != D_0071A052[o->set].v) {
         o->act[0] = 10;
     }
-    D_0024B264 = o->target;
+    D_24B264 = o->target;
     count_frames_in_same_cell(o);
     *(Vec3 *)o->prevPos = *(Vec3 *)o->pos;
     *(Turn4 *)o->prevRot = *(Turn4 *)o->rot;
@@ -97,10 +97,10 @@ void Thanatos_Update(ActorF2 *o) {
     o->noHitTimer = 0;
     o->noFloor = 0;
     o->unkC9E = 0;
-    D_0024B250 = 0;
+    D_0023BFE0 = 0;
     o->rootMove[0] = o->rootMove[1] = o->rootMove[2] = 0.0f;
-    if ((D_0024B264 = o->target) != NULL) {
-        o->targetDist = Thing_GetPlayerDistance((Thing *)o, (s8)D_0024B264->kind);
+    if ((D_24B264 = o->target) != NULL) {
+        o->targetDist = Thing_GetPlayerDistance((Thing *)o, (s8)D_24B264->kind);
     }
     if (o->act[0] != 3 && o->act[0] != 4 && o->act[0] != 10) {
         Enemy_UpdatePlayerInterest((Thing *)o, o->unkBE4, o->unkCA8, o->unkBE8, 0);
@@ -119,7 +119,7 @@ void Thanatos_Update(ActorF2 *o) {
     D_0074C830[o->act[0]](o);
     func_006C4B00(o);
     if (o->unkC9E == 0) {
-        if (D_0024B250 != 0) {
+        if (D_0023BFE0 != 0) {
             Actor_MoveByMotionStep(o);
         } else {
             Char_RotatedDisplacement(o);
@@ -192,7 +192,7 @@ void Enemy48_StepSpinAndDrift(ActorF2 *o) {
             }
         }
         way = D_0074E958;
-        flvecRotY(&way, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+        flvecRotY(&way, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
         o->pos[0] += way.x;
         o->pos[2] += way.z;
         if (gEventFlags[2] & 0x200000) {
@@ -370,7 +370,7 @@ void AlphaHunter_StepJumpIn(ActorF2 *o) {
         if (--o->timer1 <= 0) {
             o->act[2]++;
             *(Vec3 *)&o->unkCC = D_0071CE68;
-            flvecRotY(&o->unkCC, D_002492E0 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+            flvecRotY(&o->unkCC, kTwoPi * (f32)(s32)(u16)o->rot[1] / 65536.0f);
             if (!EvFlag_IsSet(((u8 *)o)[0xC59])) {
                 EvFlag_PutAsOurs(((u8 *)o)[0xBC9], 1);
             }

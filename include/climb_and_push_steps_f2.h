@@ -10,7 +10,7 @@ extern MotRef D_0071DF18[];
 extern MotRef D_0071DF20[];
 extern MotRef D_0071DF28[];
 extern MotRef D_0071DF30[];
-extern MotRef D_0071DEB0[];
+extern MotRef D_006DC388[];
 extern MotRef D_0071DF40[];
 extern MotRef D_0071DF48[];
 extern DrawObjFull gPlayers[];

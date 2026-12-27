@@ -37,7 +37,7 @@ s32 Grid_ShortenSegment(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 s32 Thing_PickTarget(Thing *t, s32 a);
 
-extern f32 D_2491B4;
+extern f32 D_00239CB0;
 extern Vec3 D_006DBDA0;
 extern void (*D_0071D880[])(Thing *);
 void activate_actor_animation_track_banks(Thing *t);
@@ -280,7 +280,7 @@ s16 Licker_GetFacingAngle(Thing *t) {
 
     switch (t->posture) {
     case 2:
-        flvecRotY((f32 *)&dir, D_2491B4 * (s32)(u16)t->rot[1] / 65536.0f);
+        flvecRotY((f32 *)&dir, D_00239CB0 * (s32)(u16)t->rot[1] / 65536.0f);
         flQuatCnv(((Licker *)t)->tilt, (f32 *)&mat);
         flvecApplyMat33_2((f32 *)&dir, (f32 *)&mat);
         return func_00346C50((f32 *)&target, (f32 *)&dir);

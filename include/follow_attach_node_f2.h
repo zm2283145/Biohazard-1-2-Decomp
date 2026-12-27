@@ -42,7 +42,7 @@ typedef struct {
     u8 node;            /* 0xD25 */
 } TipActor;
 
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern PairBones gTentaclePairBones;
 extern AttachPlace gTentacleAttachNodes[];
 

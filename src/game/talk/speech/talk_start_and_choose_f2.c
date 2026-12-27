@@ -136,7 +136,7 @@ s32 Talk_StartSpeech(DrawObjFull *p) {
     if (p->unkDD4 != 0) {
         s->timer = 9999;
         s->colour = (p->talkCmd & 0x7F) + 9;
-        s->text = func_1C18D0((s8)p->talkEntry, (u8)p->unkDC1);
+        s->text = func_001C18D0((s8)p->talkEntry, (u8)p->unkDC1);
     } else {
         if (p->type == ACTOR_TYPE_PLAYER) {
             base = (u8 *)((s32)gOptions.speech + CHAR_TALK_LINES + p->kind * CHAR_LINES_SIZE);

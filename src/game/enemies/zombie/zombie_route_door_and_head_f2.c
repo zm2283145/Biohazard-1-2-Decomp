@@ -9,7 +9,7 @@
 /* An angle in radians as one of 65,536 parts of a turn.
    File 2 only. */
 static inline s16 Angle_FromRadians(f32 r) {
-    return (s16)(0.5f + 65536.0f * r / D_002492E0) & 0xFFFF;
+    return (s16)(0.5f + 65536.0f * r / kTwoPi) & 0xFFFF;
 }
 
 /* Goes to the next door of its route, by a nav point when something is in the way, and there on with action 7; before a

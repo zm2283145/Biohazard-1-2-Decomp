@@ -67,7 +67,7 @@ void Speech_Update(SpeechNow *s, s32 ch) {
             who = s->who;
             left = 0;
             if (who != NULL && who->talks != 0) {
-                s->unk65 = D_00249154 * (f32)s->chars;
+                s->unk65 = D_00239CF0 * (f32)s->chars;
                 if (s->shownWhole == 0) {
                     left = s->unk65 + (random_number(1) & 1);
                 } else {

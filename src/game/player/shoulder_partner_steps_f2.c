@@ -134,7 +134,7 @@ void Char_StepLeanOnPartner(DrawObjFull *o) {
             if (o->hp == 0) {
                 gate_actor_health_adjustment_and_refresh_remote_class_candidate(o, (s16)(random_number(1) % 10 + 10), 1);
                 if (is_locally_controlled_actor(o) == 1) {
-                    D_0038AE0C[0]++;
+                    D_0038968C[0]++;
                     if (p->type == ACTOR_TYPE_PLAYER) {
                         Log_EventRecordWithValues(14, ((p->character & 0xF) << 12) | (p->npcModel & 0xFFF), 0);
                     }

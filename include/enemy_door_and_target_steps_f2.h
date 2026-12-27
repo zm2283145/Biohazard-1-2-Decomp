@@ -25,7 +25,7 @@ extern u8 gFrameStep;
 extern EnemyRowByte D_0071A069[];
 extern EnemyRowByte D_00760670[];
 extern Vec3 D_0071F738;
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern ThreePoints D_00720280;
 extern u8 gCaterpillarRandom;
 extern ActorF2 *gCaterpillarTarget;

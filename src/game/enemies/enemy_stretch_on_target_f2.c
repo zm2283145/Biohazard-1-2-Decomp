@@ -27,8 +27,8 @@ void Enemy44_StepShrinkAndGrow(ActorF2 *o) {
         break;
     case 1:
         if (o->act[2] == 0 && --o->timer3 >= 0) {
-            o->scaleX -= D_00249210;
-            o->scaleZ -= D_00249210;
+            o->scaleX -= D_00239D24;
+            o->scaleZ -= D_00239D24;
         }
         if (--o->timer0 < 0) {
             o->act[1]++;
@@ -69,8 +69,8 @@ void Enemy44_StepShrinkAndGrow(ActorF2 *o) {
         }
         if (o->timer0 < 36) {
             if (o->act[2] == 0 && --o->timer3 >= 0) {
-                o->scaleX += D_00249210;
-                o->scaleZ += D_00249210;
+                o->scaleX += D_00239D24;
+                o->scaleZ += D_00239D24;
             }
         }
         Enemy_AdvanceTracksAndLoop((DrawObjFull *)o, speed);

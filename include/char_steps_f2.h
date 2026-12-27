@@ -58,7 +58,7 @@ s32 Char_GetItemRoom();
 ItemSlot *ItemSlot_New(s8 a, u16 place, u16 id);
 void Char_AddItem();
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
-void func_7E97D0();
+void func_007E97D0();
 void or_primary_animation_track_flags_82();
 void Char_StartMotionRef(DrawObjFull *o, f32 a, f32 b, MotRef *m);
 void dispatch_actor_category_cleanup_candidate(DrawObjFull *o, f32 speed);

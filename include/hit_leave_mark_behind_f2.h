@@ -8,7 +8,7 @@
 #include "effect.h"
 #include "vu0.h"
 
-extern s16 D_0024AF78;
+extern s16 D_0023BDC0;
 extern u8 D_00363950[];
 
 Obj250L *Effect_AllocForId(s16 id);

@@ -102,11 +102,11 @@ u8 *init_files_background(s32 unused, u8 *img, s32 count, s32 tbp) {
         bg->step[i].x = 0;
         bg->step[i].y = 0;
         bg->unk56C[i] = (random_number(1) & 0xFFFF) % 2;
-        bg->vel[i].x = 0.5f * flSin(D_0024928C * (f32)(random_number(1) & 0xFFFF) / 65536.0f);
-        bg->vel[i].y = 0.5f * flCos(D_0024928C * (f32)(random_number(1) & 0xFFFF) / 65536.0f);
-        x = (s32)(16.0f * flSin(D_0024928C * (f32)(random_number(1) & 0xFFFF) / 65536.0f)) + 4;
+        bg->vel[i].x = 0.5f * flSin(D_00239D30 * (f32)(random_number(1) & 0xFFFF) / 65536.0f);
+        bg->vel[i].y = 0.5f * flCos(D_00239D30 * (f32)(random_number(1) & 0xFFFF) / 65536.0f);
+        x = (s32)(16.0f * flSin(D_00239D30 * (f32)(random_number(1) & 0xFFFF) / 65536.0f)) + 4;
         bg->ofs[i].x = x;
-        x = (s32)(16.0f * flCos(D_0024928C * (f32)(random_number(1) & 0xFFFF) / 65536.0f)) - 8;
+        x = (s32)(16.0f * flCos(D_00239D30 * (f32)(random_number(1) & 0xFFFF) / 65536.0f)) - 8;
         bg->ofs[i].y = x;
         x = 0x21E;
         bg->pos[i].x = (f32)x + bg->ofs[i].x;

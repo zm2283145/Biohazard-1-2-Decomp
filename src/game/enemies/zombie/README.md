@@ -340,7 +340,7 @@ Drafts that do not match the game yet: `Enemy45_AttackFirst`, `Enemy45_AttackSec
 
 | Function | What it does |
 |---|---|
-| `Zombie_ChaseStart` | First step of a chase: sets the motion speed from D_249280 and picks the motion from D_006E5230 |
+| `Zombie_ChaseStart` | First step of a chase: sets the motion speed from D_00239DFC and picks the motion from D_006E5230 |
 | `Zombie_ChaseSetOff` | Chase step: plays its motion at the chase speed, keeps its goal and turns toward it |
 | `Zombie_ChaseLoop` | Chase step after Zombie_ChaseSetOff: the same, but when flag 0x800 is gone it goes to state 1 step 5, or step 0 when the stored motion is 2, and it also picks ... |
 | `Zombie_PatrolStart` | First step of a walk: picks its motion from D_007268C0 by the timer at 0xC and byte 0xBC5, or keeps the stored one after state 1 step 0xA. Motion 2 starts at ... |

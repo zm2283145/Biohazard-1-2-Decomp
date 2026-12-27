@@ -63,7 +63,7 @@ typedef struct {
     s16 nowZ;           /* 0xCFC */
 } HeadActor;
 
-extern f32 D_002492E0;
+extern f32 kTwoPi;
 
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 s32 Enemy_IsPointWithinRange(f32 *a, f32 *b, f32 dist);

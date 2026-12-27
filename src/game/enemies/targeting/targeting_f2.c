@@ -16,7 +16,7 @@ typedef struct ScoreTable {
 
 extern u32 D_0073C200[];
 extern u8 gNpcPool[][0x1180];
-extern f32 D_24B130;
+extern f32 D_0023BEE0;
 extern f32 D_24B134;
 extern f32 D_24B13C;
 extern u8 D_24B144;
@@ -104,7 +104,7 @@ s8 gate_related_actor_admission_by_room_owner_authority_candidate(Thing *t, void
 }
 
 /* Looks through the ten NPCs for the nearest one that a knows well enough (0xC14 above limit) and keeps it as the best
-   target (its number in D_24B148, its distance in D_24B130). A nearer one only replaces the first found when a has flag
+   target (its number in D_24B148, its distance in D_0023BEE0). A nearer one only replaces the first found when a has flag
    0x40 or the height between them is under 170.
    File 2 only. */
 void update_nearest_npc_choice(ActorD *a, s16 limit) {
@@ -120,17 +120,17 @@ void update_nearest_npc_choice(ActorD *a, s16 limit) {
                 if (D_24B148 == 0x7F) {
                     D_24B148 = j;
                     D_24B144 = 1;
-                    D_24B130 = D_24B134;
+                    D_0023BEE0 = D_24B134;
                 } else {
                     dist = D_24B134;
-                    if (!(D_24B130 <= dist)) {
+                    if (!(D_0023BEE0 <= dist)) {
                         D_24B13C = npc->pos[1] - a->pos[1];
                         if (D_24B13C < 0.0f) {
                             D_24B13C = D_24B13C * -1.0f;
                         }
                         if ((a->unkCB0 & 0x40) || D_24B13C < 170.0f) {
                             D_24B148 = j;
-                            D_24B130 = dist;
+                            D_0023BEE0 = dist;
                             D_24B144 = 1;
                         }
                     }

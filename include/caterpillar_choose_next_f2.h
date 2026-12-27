@@ -16,7 +16,7 @@ typedef struct {
 extern s32 D_249FA0[4], D_249FA8[4];
 extern FourFloats **D_007350C4[];
 extern ActorF2 *D_0024B1F4;
-extern u8 D_0024B1F8;
+extern u8 D_24B1F8;
 
 s32 Caterpillar_IsRoomOwner();
 s32 Caterpillar_SetGoalToNearestNode();

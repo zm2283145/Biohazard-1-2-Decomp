@@ -111,7 +111,7 @@ void Enemy18_StepJumpToNearItem(ActorF2 *o) {
         }
         o->unkC5C = 1.0f;
         step.z = gFrameStep * (o->timer1 / o->unk1EC);
-        flvecRotY(&step, D_0024928C * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
+        flvecRotY(&step, D_00239D30 * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
         *(Vec3 *)&o->unkD18 = step;
         *(Vec3 *)o->unkD54 = D_003967D8[o->unkC56].at;
         o->timer0 = 20 / gFrameStep;
@@ -126,7 +126,7 @@ void Enemy18_StepJumpToNearItem(ActorF2 *o) {
             ClearBytes(&next, 12);
             o->rot[1] += S16_ClampAbs(func_00346C50(o->pos, o->unkC60) - o->rot[1], 0x889);
             next.z = gFrameStep * (o->timer1 / o->unk1EC);
-            flvecRotY(&next, D_0024928C * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
+            flvecRotY(&next, D_00239D30 * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
             *(Vec3 *)&o->unkD18 = next;
         }
         break;
@@ -193,7 +193,7 @@ void Enemy18_StepFallOutInTurn(ActorF2 *o) {
             ((f32 *)&o->unkCC)[1] = 0;
             ((f32 *)&o->unkCC)[2] = 750 / o->unk1E8 * gFrameStep;
             *(Vec3 *)o->velocity = *(Vec3 *)&o->unkCC;
-            flvecRotY(o->velocity, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+            flvecRotY(o->velocity, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
         }
         break;
     case 2:
@@ -207,7 +207,7 @@ void Enemy18_StepFallOutInTurn(ActorF2 *o) {
                 o->rot[1] = -0x3800;
             }
             *(Vec3 *)o->velocity = *(Vec3 *)&o->unkCC;
-            flvecRotY(o->velocity, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+            flvecRotY(o->velocity, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
         }
         break;
     case 3:
@@ -216,7 +216,7 @@ void Enemy18_StepFallOutInTurn(ActorF2 *o) {
             o->act[1]++;
             o->rot[1] = -0x4000;
             *(Vec3 *)o->velocity = *(Vec3 *)&o->unkCC;
-            flvecRotY(o->velocity, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+            flvecRotY(o->velocity, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
         }
         break;
     case 4:
@@ -239,7 +239,7 @@ void Enemy18_StepFallOutInTurn(ActorF2 *o) {
         if (animation_event_crosses_frame_candidate_00543460((DrawObjFull *)o, 0, 2.0f, 1.0f) != 0) {
             tint = D_007200E0;
             request_spatial_actor_sound_bank12(o, 0x1E, 0);
-            Effect_StartScaledAndTinted(0x92, (Mat44 *)o->mtx, NULL, 0, D_00249258 * o->scaleY, tint.v);
+            Effect_StartScaledAndTinted(0x92, (Mat44 *)o->mtx, NULL, 0, D_00239E2C * o->scaleY, tint.v);
         }
         if (Enemy_HasTouchedCharacter(o) != 0) {
             request_spatial_actor_sound_bank12(o, 0x1D, 0);
@@ -287,7 +287,7 @@ void Enemy18_StepComeBackIn(ActorF2 *o) {
             f32 frames = o->unk1EC / D_0024929C;
             if (frames > 0.0f) {
                 step.z = gFrameStep * (o->timer1 / frames);
-                flvecRotY(&step, D_0024928C * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
+                flvecRotY(&step, D_00239D30 * (f32)(s32)(u16)(o->rot[1] + (o->act[3] << 14)) / 65536.0f);
             }
         }
         *(Vec3 *)&o->unkD18 = step;
@@ -388,7 +388,7 @@ void Enemy18_StepClingToTarget(ActorF2 *o) {
         Actor_ChangeMotion(o, 0x18, 0.0f);
         o->contactFlags |= 1;
         push = D_00720228;
-        flvecRotY(&push, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+        flvecRotY(&push, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
         *(Vec3 *)&o->unkD18 = push;
         up = o->pos[1] - o->floorY;
         if (up <= 0.001f) {

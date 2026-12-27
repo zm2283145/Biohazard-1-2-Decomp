@@ -21,7 +21,7 @@ extern u16 gOptionsRoom[];
 extern EnemyRowByte D_0071A069[];
 extern EnemyRowByte gEnemySetsDead[];
 extern EnemyRowByte D_0071A074[];
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern u32 gEventFlags[];
 extern u32 D_48FE70[];
 extern void (*gHitEffects[])();
@@ -33,7 +33,7 @@ extern s32 D_0024A3F4[];
 extern u8 D_24A400[4];
 extern EnemyRowByte D_0071A05A[];
 extern Vec3 D_006DE790;    /* how far ahead it looks */
-extern f32 D_00249140;
+extern f32 kTinyX;
 extern EnemyRowByte gEnemySetsReleased[];
 extern u8 gGamePlayerNo[];
 

@@ -62,6 +62,6 @@ void AlphaHunter_LeanWithFloor(Thing *o, s8 from, s32 snap) {
         Geom_PitchAndHeadingTo(angA, o->pos, (f32 *)&a);
         Geom_PitchAndHeadingTo(angB, (f32 *)&b, o->pos);
     }
-    EASE(D_0024B10C->a, angA[0])
-    EASE(D_0024B10C->b, angB[0])
+    EASE(D_24B10C->a, angA[0])
+    EASE(D_24B10C->b, angB[0])
 }

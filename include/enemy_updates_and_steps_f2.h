@@ -54,18 +54,18 @@ extern StartFrames D_00249C78
 extern IdleMotions D_00249C80;
 extern MainMotions D_00249C88;
 extern u8 gFrameStep;
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern u32 gEventFlags[];
 extern ActorF2 *gCaterpillarTarget;
 extern EnemyRowByte gEnemySetsReleased[];
 extern EnemyRowByte D_0071A052[];
 extern EnemyRowByte gEnemySetsStartDelay[];
 extern Vec3 D_0074E958;
-extern f32 D_002492E0;
-extern DrawObjFull *D_0024B264;
+extern f32 kTwoPi;
+extern DrawObjFull *D_24B264;
 extern ActorF2 *gCaterpillarAttacker;
 extern TurnLimits D_002497B0;    /* for each of the two spots */
-extern u8 D_0024B250;
+extern u8 D_0023BFE0;
 extern void (*D_0074C830[])(ActorF2 *o);
 extern Vec3 D_0071CE68;    /* how fast it jumps */
 extern f32 D_002492E4;

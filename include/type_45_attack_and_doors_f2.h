@@ -33,7 +33,7 @@ typedef struct {
 
 extern u16 gOptionsScenario[];
 extern u16 gOptionsRoom[];
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern Vec3 D_0071CD50;    /* how far ahead it goes */
 extern Vec3 D_0071CD40;    /* how far behind the door it stands */
 
@@ -91,7 +91,7 @@ typedef struct {
 
 extern u16 gOptionsScenario[];
 extern u16 gOptionsRoom[];
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern Vec3 D_0071CD50;    /* how far ahead it goes */
 extern Vec3 D_0071CD40;    /* how far behind the door it stands */
 

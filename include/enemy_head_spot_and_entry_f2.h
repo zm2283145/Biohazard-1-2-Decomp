@@ -64,7 +64,7 @@ extern SpeedRow gEnemySpeeds[];
 extern EnemyRowByte D_0071A054[];
 extern Vec3 D_0071C4B0[];    /* the two spots */
 extern LookingActor *D_0024B1F4;
-extern s16 D_0024B200;
+extern s16 D_24B200;
 extern u16 D_0073C910[];    /* the rows of the motions in which it looks straight ahead; 0xFFFF ends them */
 extern MotionOfRow D_0073C520[];
 

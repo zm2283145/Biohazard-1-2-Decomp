@@ -63,3 +63,5 @@ s32 Contact_SweepCone(SegHit *h, SegOwner *o, ConeShapeRef *d, s32 *k, s32 *done
 
 #endif
 #endif
+
+extern u8 D_004747C1[];

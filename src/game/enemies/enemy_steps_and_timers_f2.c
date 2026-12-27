@@ -32,7 +32,7 @@ void Enemy12_ReachForHead(ActorF2 *o, s32 step, f32 from, f32 to) {
         ahead = D_00717D90;
         PointToPoint(&dir.x, o->unkC60, o->pos);
         if (dir.x != 0.0f || dir.y != 0.0f || dir.z != 0.0f) {
-            flvecRotY(&dir, D_002492E0 * (f32)(s32)(u16)-o->rot[1] / 65536.0f);
+            flvecRotY(&dir, kTwoPi * (f32)(s32)(u16)-o->rot[1] / 65536.0f);
             flvecNormalize(&dir);
             build_direction_pair_quaternion_from_normalized_sum_candidate(&ahead, &dir, q);
             flQuatCnv(q, &turn);
@@ -120,7 +120,7 @@ void Scissortail_StepCallOut(ActorF2 *o) {
         Enemy_ForgetTargets(o);
         at = D_0071F728;
         at.z *= o->scaleZ;
-        flvecRotY(&at, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+        flvecRotY(&at, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
         func_003404F0(&at, &at, o->pos);
         Effect_StartPairAtPoint(&at);
         if (D_00760670[o->set].v < 3) {

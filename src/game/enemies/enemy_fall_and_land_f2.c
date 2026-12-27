@@ -23,7 +23,7 @@ s32 Enemy_FallAndLand(ActorF2 *o) {
         o->unkD18 = 0.0f;
         o->unkD1C = o->rootMove[1] * (f32)(u32)gFrameStep;
         o->unkD20[0] = o->rootMove[2];
-        flvecRotY(&o->unkD18, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+        flvecRotY(&o->unkD18, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
     } else if (o->motionTracks >= o->unk1EC) {
         o->unkD1C -= o->unkD0;
     }

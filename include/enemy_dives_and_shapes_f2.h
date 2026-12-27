@@ -52,7 +52,7 @@ extern ShapeParts D_00249CF8;    /* by shape: three parts to show or not */
 extern const Vec3 D_00720B50;
 extern const Tint D_00720B60;
 extern PlayerRoom D_47BF12[];
-extern PlayerPlace D_47BD68[];
+extern PlayerPlace D_00476E08[];
 
 u16 random_number(s32 n);
 void Enemy44_PickMotion();

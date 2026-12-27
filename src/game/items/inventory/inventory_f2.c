@@ -25,7 +25,7 @@ extern u16 D_00491190[];            /* the item counted by D_00491188 */
 extern u16 D_00491188[];            /* how often each player used it up */
 extern Vec3 D_007186A0;             /* the offset from an actor to where it puts an item down */
 extern Vec3 D_007186B0;             /* the offset of a set-off item's flash */
-extern f32 D_2491B4;                /* two pi: a heading is 0x10000 to the turn */
+extern f32 D_00239CB0;                /* two pi: a heading is 0x10000 to the turn */
 extern f32 D_006E76F0[][4][6];      /* by character and condition; the first is a use count */
 /* match: read as a struct member, so the value is loaded again after the count is stored. */
 typedef struct {
@@ -203,7 +203,7 @@ void func_0058A4D0(s32 unused, DrawObjFull *o, f32 *out) {
     u8 kind;
     f32 h;
 
-    flvecRotY((f32 *)&v, D_2491B4 * (s32)*(u16 *)&o->unk92 / 65536.0f);
+    flvecRotY((f32 *)&v, D_00239CB0 * (s32)*(u16 *)&o->unk92 / 65536.0f);
     func_003404F0((f32 *)&v, (f32 *)&v, (f32 *)o->pos);
     h = Coll_GetFloorHeight((f32 *)&v, &kind, 1);
     if (kind == 0xFF) {

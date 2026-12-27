@@ -341,11 +341,11 @@ void Thanatos_StepDie(ActorF2 *o) {
     o->noHitTimer = 0xFF;
     o->contactFlags |= 1;
     o->enemyFlags |= 0x201;
-    D_0024B260 = (DrawObjFull *)o->unk11C;
+    D_0023BFF0 = (DrawObjFull *)o->unk11C;
     switch (o->act[2]) {
     case 0:
         Enemy_RunHitReaction(o, o->kind);
-        Player_CountHit(D_0024B260);
+        Player_CountHit(D_0023BFF0);
     case 0xFF:
         if (o->act[2] == 0xFF) {
             o->unkC54 = 0x46;

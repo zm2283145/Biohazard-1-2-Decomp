@@ -59,7 +59,7 @@ void Effect_SpawnContactByKind(ActorF2 *o, Mat44 *m, f32 *pos, s32 kind) {
     case 14:
         e = (SizedEffect *)Effect_Spawn(m, pos, 0, (u16)(kind == 5 ? 0x78 : 0x79), 0, 0x1A193, Effect_UpdateSimple);
         if (e != NULL) {
-            e->scaleX = e->scaleY = e->scaleZ = D_00249198 + (f32)(random_number(1) & 3) / 10.0f;
+            e->scaleX = e->scaleY = e->scaleZ = D_00239D4C + (f32)(random_number(1) & 3) / 10.0f;
             e->flags = 4;
         }
         break;
@@ -136,7 +136,7 @@ void Effect_SpawnWithFloorMark(f32 *pos, s32 turn, s32 sound, f32 size) {
     if (e != NULL) {
         e->timer0 = 10;
         e->timer3 = 900;
-        e->fade = D_0024918C;
+        e->fade = D_00239CCC;
         if (size != 1.0f) {
             e->scaleX = e->scaleY = e->scaleZ = size;
             e->flags = 4;
@@ -231,8 +231,8 @@ void Task_FlickerThenFadeLight(FlickerFadeTask *task) {
         if (--task->phase < 0) {
             task->phase = gOptions.halfRate ? 0xF : 0x1E;
         }
-        l->color[0] = D_0024915C + D_00249154 * func_343080(task->phase & 7);
-        l->color[1] = D_00249160 + D_00249154 * func_343080(task->phase & 7);
+        l->color[0] = D_0024915C + D_00239CF0 * func_343080(task->phase & 7);
+        l->color[1] = D_00249160 + D_00239CF0 * func_343080(task->phase & 7);
         if (--task->flickerTime < 0) {
             from[0] = l->color[0];
             from[1] = l->color[1];

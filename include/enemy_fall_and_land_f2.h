@@ -7,7 +7,7 @@
 #include "enemy_f2_steps.h"
 
 extern u8 gFrameStep;
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 
 f32 Coll_GetFloorHeight();
 

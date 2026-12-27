@@ -343,7 +343,7 @@ void Char_StepPushRoomModel(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
         or_primary_animation_track_flags_82(o);
-        Char_StartMotionRef(o, 0.0f, 0.0f, D_0071DEB0);
+        Char_StartMotionRef(o, 0.0f, 0.0f, D_006DC388);
         activate_actor_animation_track_banks(o);
     }
     if (r->used == 0 || !(r->flags & 1) || r->unk2C == 0) {
@@ -376,14 +376,14 @@ void Char_StepPushRoomModel(DrawObjFull *o) {
         ((ActorF2 *)o)->unkC58 = 0;
         if (o->status & 0x20000000) {
             or_primary_animation_track_flags_82(o);
-            Char_StartMotionRef(o, 0.0f, 10.0f, D_0071DEB0);
+            Char_StartMotionRef(o, 0.0f, 10.0f, D_006DC388);
             activate_actor_animation_track_banks(o);
         } else {
             for (j = 0; j < D_0023BE14; j++) {
                 p = &gPlayers[j];
                 if ((p->status & 0x20000000) && o->unkCB0 == p->unkCB0) {
                     or_primary_animation_track_flags_82(o);
-                    Char_StartMotionRef(o, ((ActorF2 *)p)->motionTracks, 10.0f, D_0071DEB0);
+                    Char_StartMotionRef(o, ((ActorF2 *)p)->motionTracks, 10.0f, D_006DC388);
                     activate_actor_animation_track_banks(o);
                 }
             }

@@ -55,8 +55,8 @@ typedef struct {
 extern LightKeyRow D_0035FE60[];
 extern MovedLight *D_007122A0[];
 extern s32 D_3617E8[];
-extern u8 D_3137AC[];
-extern MovedLight *D_0024B1B0;
+extern u8 D_003137AC[];
+extern MovedLight *D_0023BF58;
 
 f32 Coll_GetFloorSubKind();
 void bezier_point_xyz(f32, f32 *, f32 *, f32 *, f32 *);

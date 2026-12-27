@@ -18,7 +18,7 @@ extern s8 D_0024B19C;
 extern s8 D_0024B1A0;
 extern s8 gRoomObjectsPlaced;
 extern s8 gRoomObjectsActive;
-extern s8 D_0024B1AC;
+extern s8 D_0023BF54;
 extern RoomObjRec gRoomObjects[0x10];
 extern u8 gRoomGrid[0x930];
 void *memset(void *dst, s32 c, u32 n);
@@ -100,7 +100,7 @@ extern DrawObjFull gPlayers[];
 void func_00688840(void) {
     memset(gRoomObjects, 0, sizeof(gRoomObjects));
     memset(gRoomGrid, 0, sizeof(gRoomGrid));
-    D_0024B1AC = 0;
+    D_0023BF54 = 0;
     gRoomObjectsActive = 0;
     gRoomObjectsPlaced = 0;
     D_0024B1A0 = 0;

@@ -27,9 +27,9 @@ typedef struct Task {
 typedef Task ObjC0;
 
 extern ObjC0 gEnemyPool[0x20];
-extern ObjC0 *D_388250[0x20];
-extern s16 D_24AFA4;
-extern Task *D_24AFA8;
+extern ObjC0 *D_00386AD0[0x20];
+extern s16 D_0023BDEC;
+extern Task *D_0023BDF0;
 extern Task *gEnemyList;
 
 /* Takes a free enemy from the pool, clears it and links it first in the list (last with back). Returns NULL when
@@ -38,15 +38,15 @@ extern Task *gEnemyList;
 Task *Enemy_Alloc(s32 last) {
     Task *t;
 
-    if (D_24AFA4 == 0) {
+    if (D_0023BDEC == 0) {
         return NULL;
     }
-    D_24AFA4--;
-    t = D_388250[D_24AFA4];
+    D_0023BDEC--;
+    t = D_00386AD0[D_0023BDEC];
     memset(t, 0, sizeof(Task));
     t->index = (u32)((u8 *)t - (u8 *)gEnemyPool) / sizeof(Task);
     if (gEnemyList == NULL) {
-        D_24AFA8 = t;
+        D_0023BDF0 = t;
         gEnemyList = t;
         t->prev = NULL;
         t->next = NULL;
@@ -57,9 +57,9 @@ Task *Enemy_Alloc(s32 last) {
         gEnemyList = t;
     } else {
         t->next = NULL;
-        t->prev = D_24AFA8;
-        D_24AFA8->next = t;
-        D_24AFA8 = t;
+        t->prev = D_0023BDF0;
+        D_0023BDF0->next = t;
+        D_0023BDF0 = t;
     }
     return t;
 }

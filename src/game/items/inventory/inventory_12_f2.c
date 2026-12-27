@@ -16,7 +16,7 @@ u8 Char_FindItemSlot(DrawObjFull *obj, u16 a);
 void func_00589360(u8 slot, DrawObjFull *who);
 
 extern u8 gOptionsHalfRate[];
-extern u8 D_00491366[];
+extern u8 D_491366[];
 
 /* A room item of kind 0x19A being tended: sets the item (c) on b, gives b its timer (kind 0x17 clears it; 0xA0 sets 300
    or 600 by the byte at 0x3137AC), arms it when bit 0 of 0x491366 is set, and counts a's own timer down: 1 while it
@@ -37,7 +37,7 @@ s32 func_00587DC0(ItemSlot *a, ItemSlot *b, s32 c) {
             } else if (item == 0xA0) {
                 *(s16 *)b->unk26 = gOptionsHalfRate[0] != 0 ? 0x12C : 0x258;
             }
-            if (D_00491366[0] & 1) {
+            if (D_491366[0] & 1) {
                 if (b->count <= 0) {
                     b->count = 1;
                 }

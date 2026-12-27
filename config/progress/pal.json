@@ -1,5 +1,5 @@
 {
-  "inputs": "cd8d005fa7b32d5914bdfe64cde6d494cbe00b52071f0efdbd4009d76439618a",
+  "inputs": "44efb448fb468816bf85b01fea9ac65f7c5d5603787b0f7e1fe77ee27ea54c12",
   "tools": {
     "us_gameplay.py": "adfff9bc28fd49117e585a0621921c3e12b1afb653963d2fba582dc64917d850",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -11,7 +11,7 @@
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
     "audit": "da48486483e025f4ac3c84af0018c5dc1ce004fa8ca13549ef80b9c78ea428af",
-    "objects": "61cbd43637defa26b841cc2916132b547a5cd719dddd9b979a20380cc95f51b3",
+    "objects": "1030b426430102653500eb56f3bca9d288d05eb08d48b9197182dff5a82439da",
     "functions": "ab4b278d0ad258410c0edd5b18c906022470731e7ced607d9c78c739cb56396e",
     "report": "67e174c028c515cdbcf9a5444a5ac423fc1e8f8b1c01769343201b0654f1ac3e",
     "tables": [
@@ -816,10 +816,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "d5ed8560842468ef1a2cf82cbffb5464f1b14621c84a7c8c86eb15563be758cc",
-    "objects": "97321dcb8f2c1d39c00ed314816ba777b1df7eb652494e0576fd7d0c7bd35d82",
+    "audit": "b9db5209b2c9abee7840262d4f9d218268f9ed9e9f82b21ba6111fae531c191a",
+    "objects": "5b7560b63a02901351d446d44f856cca7e6024d9a49e8ab177afc9e8f9427fde",
     "functions": "031e2ff1d1dc7bbaff25f1f67633aa893601b706ebb4a0b43c31ac1aa5ead1bf",
-    "report": "06ac770d848206dd4f990044b637fed756f0bfb9759dc2a70f9bf170b4c9209b",
+    "report": "06b593a85a5257d3193d5197168da04fdd32bcbe926b5e502424bf5203b3f80c",
     "tables": [
       {
         "name": "Job_AskThenTryToOpen",
@@ -844,6 +844,11 @@
       {
         "name": "Job_RaiseModelAsEventRuns",
         "address": 8132112,
+        "size": 24
+      },
+      {
+        "name": "Job_AskThenToggleFlag",
+        "address": 8132144,
         "size": 24
       },
       {
@@ -1232,6 +1237,11 @@
         "size": 72
       },
       {
+        "name": "Dog_LeapAndFallStepF2",
+        "address": 8138656,
+        "size": 48
+      },
+      {
         "name": "Dog_CheckSavedPose",
         "address": 8138736,
         "size": 32
@@ -1312,6 +1322,11 @@
         "size": 28
       },
       {
+        "name": "Char_StepPushRoomModel",
+        "address": 8140080,
+        "size": 24
+      },
+      {
         "name": "align_state64_play_two_descriptors_turn",
         "address": 8140112,
         "size": 28
@@ -1329,6 +1344,11 @@
       {
         "name": "func_0060E340",
         "address": 8140208,
+        "size": 24
+      },
+      {
+        "name": "Thing_PickTarget",
+        "address": 8140416,
         "size": 24
       },
       {

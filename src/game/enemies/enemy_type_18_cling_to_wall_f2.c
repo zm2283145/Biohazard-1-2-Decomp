@@ -32,7 +32,7 @@ s32 Enemy18_ClingToWall(WallClinger *w) {
     Mat44 *m;
 
     at.y += ahead.y;
-    flvecRotY(&ahead, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+    flvecRotY(&ahead, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
     func_003404F0(&ahead, &ahead, o->pos);
     if (Grid_ShortenSegment(&ahead.x, &at.x, &hit.x, &normal.x, -1, 0, &kind) != 0) {
         ClearBytes(&zero, 12);

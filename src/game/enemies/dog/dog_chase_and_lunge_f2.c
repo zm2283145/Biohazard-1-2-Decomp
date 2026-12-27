@@ -250,7 +250,7 @@ void Dog_BiteHeldTarget(ActorF2 *o) {
             }
             ofs.z += D_00249298;
             Vec3_Scale(&ofs.x, &ofs.x, target->scaleZ);
-            flvecRotY(&ofs.x, D_0024928C * (s32)(u16)o->rot[1] / 65536.0f);
+            flvecRotY(&ofs.x, D_00239D30 * (s32)(u16)o->rot[1] / 65536.0f);
             o->pos[0] = target->pos[0] + ofs.x;
             o->pos[2] = target->pos[2] + ofs.z;
         }

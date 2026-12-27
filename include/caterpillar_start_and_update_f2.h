@@ -31,7 +31,7 @@ typedef struct {
     s8 done;            /* 0xD8A */
 } PartTurner;
 
-extern u8 D_24B1E0;
+extern u8 gCaterpillarIsSliding;
 extern s16 D_24B200;
 extern s32 D_249FA0[];
 extern s32 D_249FA8[];

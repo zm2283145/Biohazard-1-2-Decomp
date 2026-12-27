@@ -166,7 +166,7 @@ s32 Enemy44_HurtSecondPart(ActorF2 *a, s32 all, s16 n) {
             if (n < 25) {
                 n = 25;
             }
-            o->hp = o->maxHp = n * D_0076064E[o->set].v / 100;
+            o->hp = o->maxHp = n * D_0071A04E[o->set].v / 100;
         }
     } else if (o->hp <= 0) {
         died = 1;

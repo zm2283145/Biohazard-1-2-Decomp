@@ -13,7 +13,7 @@ typedef struct {
 
 extern u8 gOptionsHalfRate[];
 extern SizeKey *D_00717378[];    /* one table for each direction */
-extern f32 D_002491DC;
+extern f32 D_00239D14;
 extern f32 D_002492A4;
 
 s32 Task_Free();

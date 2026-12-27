@@ -5,7 +5,7 @@
 #include "actor_f2.h"
 #include "gamedecl.h"
 #include "vu0.h"
-extern f32 D_2491B0;
+extern f32 D_00239D7C;
 extern s32 gNavNodeCount;
 extern f32 D_00750850[];
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
@@ -81,7 +81,7 @@ void func_006F52C0(ActorF2 *a) {
     if (--a->timer1 <= 0) {
         a->act[2]++;
         a->rot[0] = 0;
-        func_006F76E0((f32 *)&a->unkCC, 0.0f, D_2491B0, 0.0f);
+        func_006F76E0((f32 *)&a->unkCC, 0.0f, D_00239D7C, 0.0f);
         func_006F76E0(&a->unkD18, 0.0f, 0.0f, 0.0f);
         func_006F7500(a, 12, 0.0f);
         activate_actor_animation_track_banks(a);

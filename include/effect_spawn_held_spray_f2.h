@@ -22,7 +22,7 @@ typedef struct {
     u8 variant;
 } EffectPick;
 
-extern Obj250L *D_0024AF90;
+extern Obj250L *gRenderWorkHead;
 extern EffectPick D_00715B80[];
 extern u8 gEffectMasks[];
 

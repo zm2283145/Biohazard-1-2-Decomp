@@ -248,7 +248,7 @@ void Scissortail_StepFlyBack(ActorF2 *o) {
         select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(o, 0x14);
         ClearBytes(step, 12);
         step[2] = 21.875f * gFrameStep;
-        flvecRotY(step, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+        flvecRotY(step, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
         *(Vec3 *)((DrawObjFull *)o)->forward = *(Vec3 *)step;
         o->unkCE7 = o->unkCE4 = o->unkCE5 = o->unkCE6 = 0xFF;
         o->unkC5C = 1.0f;

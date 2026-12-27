@@ -30,7 +30,7 @@ typedef struct {
 
 extern DrawObjFull gPlayers[];
 extern u16 gOptionsScenario[];
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern s32 gNavNodeCount;
 extern u32 D_0023BE14;
 extern Vec3 D_00715CC0;    /* where the last part is, from the chest */

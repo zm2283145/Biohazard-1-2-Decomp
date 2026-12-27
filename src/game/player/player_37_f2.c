@@ -42,7 +42,7 @@ typedef struct SpawnPoint {
 
 extern ActorD gPlayers[];
 extern SpawnPoint D_48EC70[];
-extern f32 D_24918C;
+extern f32 D_00239CCC;
 extern s32 D_24AFC8;
 extern u32 D_24AFCC;
 extern void (*jtbl_0071F708[])(ActorD *a);
@@ -213,7 +213,7 @@ void Effect_SpawnUnderOwnerPeriodically(RenderWork *rw) {
                                                                                   Effect_UpdateThenFadeOut);
                 if (fx != NULL) {
                     fx->unk12 = 0x5A;
-                    fx->unkF0 = D_24918C;
+                    fx->unkF0 = D_00239CCC;
                 }
                 rw->unkC = (random_number(1) & 7) + 0x1E;
                 request_class0_actor_sound(owner, 0x16);

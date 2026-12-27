@@ -74,7 +74,7 @@ extern u8 gItemPopupOpen[];
 extern u8 gItemPopupKind[];
 extern u8 gItemChoice[];
 extern u8 *gItemActionLists[];
-extern f32 D_002491B4;              /* 2 pi */
+extern f32 D_00239CB0;              /* 2 pi */
 
 u16 random_number(s32 n);
 f32 flSin(f32 a);

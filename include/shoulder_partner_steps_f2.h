@@ -7,7 +7,7 @@
 #include "motion_ref.h"
 #include "npc.h"
 
-extern u16 D_0038AE0C[];
+extern u16 D_0038968C[];
 
 DrawObjFull *Char_GetLinked();
 void Mtx_SetAngles();
@@ -37,7 +37,7 @@ void Char_StepSupportPartner(DrawObjFull *o);
 
 #include "char_step_helpers_f2.h"
 
-extern u16 D_0038AE0C[];
+extern u16 D_0038968C[];
 
 DrawObjFull *Char_GetLinked();
 void func_00340310();

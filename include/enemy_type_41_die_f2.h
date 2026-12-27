@@ -16,7 +16,7 @@ typedef struct {
 } EnemyRowHalf;
 
 extern ActorF2 *D_0024B2E8, *D_0024B2C0;
-extern f32 D_00249154, D_002492A4;
+extern f32 D_00239CF0, D_002492A4;
 extern u32 gEventFlags[];
 extern u16 gOptionsScenario[];
 extern EnemyRowByte gEnemySetsDead[];

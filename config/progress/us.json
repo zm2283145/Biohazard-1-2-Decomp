@@ -1,5 +1,5 @@
 {
-  "inputs": "cd8d005fa7b32d5914bdfe64cde6d494cbe00b52071f0efdbd4009d76439618a",
+  "inputs": "44efb448fb468816bf85b01fea9ac65f7c5d5603787b0f7e1fe77ee27ea54c12",
   "tools": {
     "us_gameplay.py": "adfff9bc28fd49117e585a0621921c3e12b1afb653963d2fba582dc64917d850",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -11,7 +11,7 @@
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
     "audit": "3c0b67527aac007dfa89a6dd77934593002a47b53aafe034ecb8ede1ac8802fc",
-    "objects": "378f08e93e7a33586134a95c1c84e271cfa037025d3b80ae2b589f632910a91d",
+    "objects": "264fe275466ddbf248511096feecedf707ffb4208b541ea73fc3f4630c93d781",
     "functions": "bb9795a3c58bc61a54d9172697d43d982934b03227d43f7e189f708b5baa2f3c",
     "report": "d6e19390e7b5da093122c561033bc477c5cacc4bc3019aca4c0ff982f3571830",
     "tables": [
@@ -922,7 +922,7 @@
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
     "audit": "8f94a8cd719fe637a5c070a8f7c1af7593d320d1f08dc442d68c8e7f3df12fb0",
-    "objects": "2800f1b5419526f05c5d96105cb16d60b177a25c89210b16f3a37db450bef73d",
+    "objects": "55e42fa34b3f3a797c78ea6851d79b35212f46f2551b7c92276aff42d0f0ac27",
     "functions": "48945d4987c275da9fe7e5223ebb2291f6c5b547812cea8fd9788865b44748a1",
     "report": "2740f1f46eaf392a65a185c6e960dacf9a6ffe3ee7153458da86608bbe52248f",
     "tables": [
@@ -1827,10 +1827,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "d50b4dc0103ea96f47b4c71829b8644fa7c19c9c0c609a400fe898d76b4d4005",
-    "objects": "4917d749f3bda22a783fe17bd534764d5cfa3c74c9593c4f6ffb2a88d49fa653",
+    "audit": "4e70ac8449d1b7d1cc58b74b7a527c3d7cbcc25d74e391d8708dbde2c8694c90",
+    "objects": "4bf3a0fd29e764880c612bc70eab1fcf143581a09386c3402e65def3deaf4ebe",
     "functions": "91925d0c6951df94a96ef60826b58752dfb34dff9035033010fdbb73d5ccda8f",
-    "report": "47d3dae6314e33225aac5b7b4a7464b6fc794d954456867ac57a15f51d449b02",
+    "report": "7dc0258a0c8717381531e6cfb35300d23115b55567b0a53e0ddd2bf1ec00bdaf",
     "tables": [
       {
         "name": "Actor_PlaceAtSwitch",
@@ -2018,6 +2018,11 @@
         "size": 60
       },
       {
+        "name": "Effect_SpawnContactByKind",
+        "address": 7999008,
+        "size": 60
+      },
+      {
         "name": "func_005AF2E0",
         "address": 7999072,
         "size": 52
@@ -2178,6 +2183,11 @@
         "size": 32
       },
       {
+        "name": "GamePhase_ScenarioIntro",
+        "address": 8001728,
+        "size": 40
+      },
+      {
         "name": "Enemy32_StepWindUpAttack",
         "address": 8001776,
         "size": 24
@@ -2191,6 +2201,11 @@
         "name": "Enemy32_CheckSavedPose",
         "address": 8001840,
         "size": 72
+      },
+      {
+        "name": "Dog_LeapAndFallStepF2",
+        "address": 8001920,
+        "size": 48
       },
       {
         "name": "Dog_CheckSavedPose",
@@ -2288,6 +2303,16 @@
         "size": 28
       },
       {
+        "name": "Char_StepLeanOnPartner",
+        "address": 8003632,
+        "size": 44
+      },
+      {
+        "name": "Char_StepPushRoomModel",
+        "address": 8004000,
+        "size": 24
+      },
+      {
         "name": "align_state64_play_two_descriptors_turn",
         "address": 8004080,
         "size": 28
@@ -2305,6 +2330,11 @@
       {
         "name": "func_0060E340",
         "address": 8004176,
+        "size": 24
+      },
+      {
+        "name": "Thing_PickTarget",
+        "address": 8004384,
         "size": 24
       },
       {
@@ -2610,6 +2640,11 @@
       {
         "name": "Job_RaiseModelAsEventRuns",
         "address": 8014320,
+        "size": 24
+      },
+      {
+        "name": "Job_AskThenToggleFlag",
+        "address": 8014352,
         "size": 24
       },
       {

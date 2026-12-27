@@ -6,7 +6,7 @@
 #include "common.h"
 #include "actor_f2.h"
 
-extern f32 D_0024917C; /* the fall acceleration */
+extern f32 D_00239D50; /* the fall acceleration */
 void Effect_StartAtTargetBone(void *o);
 void apply_variant_e_deltas();
 

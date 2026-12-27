@@ -57,16 +57,16 @@ void Caterpillar_ChooseNextF2(ActorF2 *o, s32 how) {
         o->act[2] = 0xFF;
         o->act[3] = 0;
         tick_actor_animation_tracks_candidate((DrawObjFull *)o, 1.0f);
-        D_0024B1F8 = random_number(1) & 0xF;
-        if (D_0024B1F8 < 4) {
-            D_0024B1F8 = 5;
+        D_24B1F8 = random_number(1) & 0xF;
+        if (D_24B1F8 < 4) {
+            D_24B1F8 = 5;
         } else {
-            D_0024B1F8 = 0;
+            D_24B1F8 = 0;
         }
         if (side & 1) {
-            o->act[1] = D_0024B1F8;
+            o->act[1] = D_24B1F8;
         } else {
-            o->act[1] = D_0024B1F8 + 1;
+            o->act[1] = D_24B1F8 + 1;
         }
         return;
     }
@@ -74,7 +74,7 @@ void Caterpillar_ChooseNextF2(ActorF2 *o, s32 how) {
         o->rot[1] ^= -0x8000;
         if (Enemy_GetSideInView(o, D_0024B1F4, 0x8000, 0x16, 250.0f) != 0) {
             o->rot[1] ^= -0x8000;
-            D_0024B1F8 = random_number(1) & 1;
+            D_24B1F8 = random_number(1) & 1;
             o->act[0] = CATERPILLAR_ACT_ATTACK;
             o->act[2] = 0xFF;
             o->act[3] = 0;

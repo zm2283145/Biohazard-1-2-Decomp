@@ -22,7 +22,7 @@ void GammaHunter_StartF2(ActorF2 *o) {
     o->motion = -1;
     o->shadowDef = D_00249B54[0];
     o->hitShape = D_00249B58[0];
-    *(FourFloats *)o->unkC8C = *D_00249B60[0];
+    *(FourFloats *)o->unkC8C = *D_0023AB70[0];
     *(FourFloats *)o->sphere = *(FourFloats *)o->unkC8C;
     *(FourFloats *)o->prevSphere = *(FourFloats *)o->sphere;
     o->enemyFlags |= 0x40;

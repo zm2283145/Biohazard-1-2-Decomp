@@ -124,10 +124,10 @@ void Crow_StepFollowTarget(FollowingCrow *o) {
         }
         up = 0;
         if (o->indoors != 0) {
-            if (!(D_47507C[0] - 100.0f <= o->pos.y)) {
+            if (!(D_0047092C[0] - 100.0f <= o->pos.y)) {
                 Vec3_Add((f32 *)&o->pos, (f32 *)&o->pos, (f32 *)&o->lift);
                 up = 1;
-            } else if (D_47507C[0] - 20.0f < o->pos.y) {
+            } else if (D_0047092C[0] - 20.0f < o->pos.y) {
                 Vec3_Sub((f32 *)&o->pos, (f32 *)&o->pos, (f32 *)&o->lift);
             }
         } else {

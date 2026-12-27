@@ -154,7 +154,7 @@ void Scissortail_StepComeOut(ActorF2 *o) {
         }
         at = D_0071F738;
         at.z *= o->scaleZ;
-        flvecRotY(&at, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+        flvecRotY(&at, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
         func_003404F0(&at, &at, o->pos);
         at.y = o->unkD40;
         Effect_StartPairAtPoint(&at);
@@ -300,11 +300,11 @@ s32 Enemy18_PlaceOnTarget(ActorF2 *o) {
     func_003404F0(o->pos, &at, &((TwoBones *)who->model)->a->pos);
     if (o->unkD25 == 1) {
         PointToPoint(&dir.x, &((TwoBones *)who->model)->b->pos.x, &((TwoBones *)who->model)->a->pos.x);
-        flvecRotY(&dir, D_0024928C * (f32)(s32)(u16)-who->rot[1] / 65536.0f);
+        flvecRotY(&dir, D_00239D30 * (f32)(s32)(u16)-who->rot[1] / 65536.0f);
         if (dir.y != 0.0f && dir.z != 0.0f) {
             dir.x = 0.0f;
             flvecNormalize(&dir);
-            o->rot[0] = 0x4000 - (u16)(s16)(s32)(0.5f + 65536.0f * flArcTan2(dir.y, dir.z) / D_0024928C);
+            o->rot[0] = 0x4000 - (u16)(s16)(s32)(0.5f + 65536.0f * flArcTan2(dir.y, dir.z) / D_00239D30);
         } else {
             o->rot[0] = 0;
         }

@@ -10,7 +10,7 @@
 
 extern DrawObjFull gPlayers[];
 extern u8 gFrameStep;
-extern f32 D_0024928C;
+extern f32 D_00239D30;
 extern s32 gNavNodeCount;
 extern PlayerPlace D_00476E08[];
 extern u32 D_0023BE14;

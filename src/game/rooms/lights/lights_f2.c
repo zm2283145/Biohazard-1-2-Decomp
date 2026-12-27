@@ -29,7 +29,7 @@ extern s32 D_007122A0[];
 extern s32 D_24B1B4;
 extern s8 D_24B1BC;
 extern s8 D_24B1B8;
-extern s32 D_24B1B0;
+extern s32 D_0023BF58;
 void *memset(void *p, s32 c, u32 n);
 
 /* A light as the light records take it; only its position is set here. */
@@ -89,7 +89,7 @@ void func_0068D570(void) {
         D_007122A0[i] = 0;
     }
     D_3134E4[3] = -1;
-    D_24B1B0 = 0;
+    D_0023BF58 = 0;
     D_3134E4[2] = -1;
     D_3134E4[1] = -1;
     D_3134E4[0] = -1;

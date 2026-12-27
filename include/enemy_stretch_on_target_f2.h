@@ -14,7 +14,7 @@ typedef struct {
 } TintRow __attribute__((aligned(16)));
 
 extern u8 gFrameStep;
-extern f32 D_00249210;
+extern f32 D_00239D24;
 extern TintRow D_00750330;
 
 s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *, u8, f32, f32);

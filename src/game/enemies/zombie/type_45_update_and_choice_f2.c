@@ -131,7 +131,7 @@ void Enemy45_StepAttackFromAhead(ActorF2 *o) {
         o->timer2 = o->targetAngle + o->rot[1];
         o->contactFlags &= 0xFE;
         off = ahead;
-        flvecRotY(&off, D_0024928C * (f32)(s32)(u16)who->rot[1] / 65536.0f);
+        flvecRotY(&off, D_00239D30 * (f32)(s32)(u16)who->rot[1] / 65536.0f);
         func_003404F0(o->unkC60, who->pos, &off);
         o->timer2 = who->rot[1] + -0x8000;
         Enemy45_GoOnWithMotion(o, 9, 0);

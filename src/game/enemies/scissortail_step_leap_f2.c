@@ -26,7 +26,7 @@ void Scissortail_StepLeap(ScissortailLeaper *o) {
             o->act[2]++;
             Scissortail_StartMotion(o, 0x14);
             v.z = (f32)(u32)D_0024B1D0 * (speed.v[o->act[3]] / 32.0f);
-            flvecRotY((f32 *)&v, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+            flvecRotY((f32 *)&v, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
             o->step = v;
             o->unkC5C = o->act[3] == 0 ? 1.5f : 1.0f;
             o->timer0 = 0;
@@ -63,7 +63,7 @@ void Scissortail_StepLeap(ScissortailLeaper *o) {
         if (o->unk1E4 < 16.0f) {
             o->rot[1] += S16_ClampAbs(o->unkBF4, 0x71C);
             v.z = (f32)(u32)D_0024B1D0 * (speed.v[o->act[3]] / 32.0f);
-            flvecRotY((f32 *)&v, D_0024928C * (f32)(s32)(u16)o->rot[1] / 65536.0f);
+            flvecRotY((f32 *)&v, D_00239D30 * (f32)(s32)(u16)o->rot[1] / 65536.0f);
             o->step = v;
         }
         if (o->unkB36 == 1 && Enemy_TakeCachedTarget(o) != 0) {

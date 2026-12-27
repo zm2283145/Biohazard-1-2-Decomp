@@ -8,7 +8,7 @@
 #include "gamedecl.h"
 
 extern EnemySet gEnemySets[];
-extern f32 D_249198;
+extern f32 D_00239D4C;
 extern u8 gFrameStep;
 s32 tick_actor_animation_tracks_candidate(ActorF2 *a, f32 speed);
 void activate_actor_animation_track_banks(ActorF2 *a);
@@ -21,7 +21,7 @@ s16 sample_factor_scaled_actor_timer_from_eight_value_row_candidate(u8 row);
 void func_006F6E50(ActorF2 *a);
 void func_006F6CE0(ActorF2 *a);
 
-/* Action handler of a fall: step 0 starts motion 0x1A and takes the fall's acceleration from D_249198; steps 1 and 2
+/* Action handler of a fall: step 0 starts motion 0x1A and takes the fall's acceleration from D_00239D4C; steps 1 and 2
    add the fall speed (0xD1C) to the actor's height, down to the floor at 0xD28. Step 1 starts motion 7 when the
    animation ends and step 2 goes to action 1 step 8 once the speed reaches 1.
    File 2 only. */
@@ -31,7 +31,7 @@ void func_006F4440(ActorF2 *a) {
     switch (a->act[2]) {
     case 0:
         a->act[2]++;
-        a->unkD0 = D_249198;
+        a->unkD0 = D_00239D4C;
         a->unkCC = 0;
         a->unkD4 = 0;
         func_006F7500(a, 0x1A, 20.0f);

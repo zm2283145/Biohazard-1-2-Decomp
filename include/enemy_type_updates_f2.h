@@ -43,7 +43,7 @@ extern ActorF2 *gEnemyList;
 extern f32 D_00726D10[];
 extern void (*D_0074E920[])(ActorF2 *);    /* type 48: by action */
 extern EnemySetHp D_0071A04C[];    /* the health kept for the set */
-extern DrawObjFull *D_0024B260;    /* the player who hit it */
+extern DrawObjFull *D_0023BFF0;    /* the player who hit it */
 extern SpeedRow gEnemySpeedsColumn1[];
 extern const Seats D_007200F0;
 extern const Seats D_00720100;
