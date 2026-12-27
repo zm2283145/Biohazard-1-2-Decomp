@@ -198,7 +198,7 @@ void PlazaMenu_RunSteps(NetFrontWork *w) {
         if (open_chat_line_on_key() != 0) {
             break;
         }
-        if (cursor_nav_byte((s8 *)&w->unk8D0[6], 2, 3) != 0) {
+        if (cursor_nav_byte((s8 *)&w->unk8D0[6], F1_US(2, 1), 3) != 0) {
             break;
         }
         if (input_pressed(PAD_OK) != 0) {
@@ -219,9 +219,11 @@ void PlazaMenu_RunSteps(NetFrontWork *w) {
         case 1:
             screen_obj_init_kind7(w);
             break;
+#ifndef VERSION_F1_US   /* US File 1's menu has two choices */
         case 2:
             FrontEnd_GoToScreen10(w);
             break;
+#endif
         }
         break;
     case 3:
@@ -270,6 +272,9 @@ void PlazaMenu_RunSteps(NetFrontWork *w) {
         start_request_timeout();
         w->awaitedRequest = 3;
         Lbs_StartPlazaBurst(0, 3, handle_plaza_list_answer);
+#ifdef VERSION_F1_US    /* US File 1 moves on to the waiting step itself */
+        w->step++;
+#endif
         break;
     case 10:
         wait_request_or_leave();
@@ -1526,7 +1531,7 @@ void acknowledge_room_error(NetFrontWork *w) {
                 w->step4 = 0;
                 break;
             case 1:
-                w->step = 1;
+                w->step = F1_US(1, 0);      /* US File 1 goes back to the first step from here */
                 w->step2 = 0;
                 w->step3 = 0;
                 w->step4 = 0;
@@ -1544,14 +1549,16 @@ void acknowledge_room_error(NetFrontWork *w) {
                 w->step4 = 0;
                 break;
             case 4:
-                w->step = BY_GAME(1, 0);
+                w->step = BY_GAME(F1_US(1, 0), 0);
                 w->step2 = 0;
                 w->step3 = 0;
                 w->step4 = 0;
                 w->unk444 = 0;
                 w->unk445 = 0;
                 w->unk94C = 1;
+#ifndef VERSION_F1_US
                 alloc_room_browser_rows();
+#endif
                 break;
             }
             w->unk440 = 0;
