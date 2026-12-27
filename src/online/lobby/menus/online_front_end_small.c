@@ -11518,11 +11518,7 @@ extern s8 D_0062EB7A[];
 void enter_screen_mode(s32 mode);
 
 /* The event number in a login result: its second byte. */
-#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
 #define LOGIN_RES_ID(res) ((s8)(res).unk1[0])
-#else
-#define LOGIN_RES_ID(res) ((res).id)
-#endif
 
 /* The lobby server's answers while logging in (res.val -1 for a refusal, res.id which answer). Answer 4 asks for the
    login warning, 1 moves on to step 3 (straight on, or by step 7 when the account state gLobbyEntryKind is set), 2 keeps
