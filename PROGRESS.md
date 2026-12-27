@@ -44,13 +44,13 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 ### US and PAL
 
 <!-- region progress -->
-| Disc | Functions (estimate) | Matching | Of those, only on this region's discs | Left (estimate) | Gameplay matching | Gameplay left (estimate) |
-|---|---|---|---|---|---|---|
-| US File 1 v1.01 | 14,623 | 13,381 (91.5%) | 422 | 1,242 | 4,324 (94.8%) | 235 |
-| US File 1 v2.00 | 14,633 | 13,248 (90.5%) | 422 | 1,385 | 4,318 (94.7%) | 241 |
-| US File 2 | 15,674 | 13,747 (87.7%) | 340 | 1,927 | 4,878 (92.6%) | 387 |
-| PAL File 1 | 9,890 | 8,937 (90.4%) | 0 | 953 | 4,136 (91.3%) | 396 |
-| PAL File 2 | 15,303 | 12,462 (81.4%) | 239 | 2,841 | 4,625 (87.8%) | 644 |
+| Disc | Functions (estimate) | Matching | Of those, only on this region's discs | Of those, resting on a lone reference | Left (estimate) | Gameplay matching | Gameplay left (estimate) |
+|---|---|---|---|---|---|---|---|
+| US File 1 v1.01 | 14,623 | 13,934 (95.3%) | 500 | 396 | 689 | 4,461 (97.9%) | 98 |
+| US File 1 v2.00 | 14,633 | 13,801 (94.3%) | 500 | 396 | 832 | 4,457 (97.8%) | 102 |
+| US File 2 | 15,674 | 14,440 (92.1%) | 414 | 537 | 1,234 | 5,077 (96.4%) | 188 |
+| PAL File 1 | 9,890 | 9,257 (93.6%) | 64 | 253 | 633 | 4,292 (94.7%) | 240 |
+| PAL File 2 | 15,303 | 13,280 (86.8%) | 467 | 506 | 2,023 | 4,847 (92.0%) | 422 |
 <!-- /region progress -->
 
 These discs have no function list, so the totals are estimates. `tools/region_functions.py` finds where each function
@@ -59,8 +59,7 @@ Hand-written functions and the second copies of the HTTPS library inside DNAS ar
 (at most 38 per disc) are taken from the Japanese lists, because that code is scrambled. PAL File 1 has no online programs.
 The fourth column counts the matching functions that have no Japanese counterpart (`tools/region_only.py`).
 The fifth counts the matching functions that refer to an address nothing else confirms. They are credited because
-their code fits exactly one place on the disc (see [docs/BYTEMATCH.md](docs/BYTEMATCH.md)). The next staging
-adds that column to the table.
+their code fits exactly one place on the disc (see [docs/BYTEMATCH.md](docs/BYTEMATCH.md)).
 `tools/region_progress.py` writes the table when both regions are staged.
 
 ## Left to do
