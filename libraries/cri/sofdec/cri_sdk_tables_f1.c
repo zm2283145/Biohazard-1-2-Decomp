@@ -77,9 +77,6 @@ extern char D_0021F0A8[];
 extern char D_0021F0D8[];
 extern char D_0021F118[];
 extern char D_0021F3C8[];
-extern char D_0021F458[];
-extern char D_0021F4A8[];
-extern char D_0021F518[];
 extern char D_0021F6A8[];
 extern char D_0021F778[];
 extern char D_0021F7A8[];
@@ -805,12 +802,6 @@ char D_0021F0D8[64] = "E0013: '%s' is different from entry file name.(LSC_ExecSe
 char D_0021F118[24] = "E0007: lsc->fp=NULL\n";
 
 char D_0021F3C8[40] = "E0100302: PS2RNA_Init can't create DTX\n";
-
-char D_0021F458[40] = "E0100401: can't create PS2RNA of IOP\n";
-
-char D_0021F4A8[32] = "PS2RNA_Start: not implemented\n";
-
-char D_0021F518[40] = "PS2RNA_SetStartSmpl: not implemented\n";
 
 char D_0021F6A8[48] = "\nSJ/PS2EE Ver.6.18 Build:Jul 28 2003 17:49:50\n";
 

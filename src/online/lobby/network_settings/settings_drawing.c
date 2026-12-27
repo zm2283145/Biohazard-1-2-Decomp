@@ -2145,6 +2145,12 @@ char D_005FD990[] = NET_TEXT_ENTER_PROXY;
 
 char D_005FD9D0[] = NET_TEXT_ENTER_PORT;
 
+#ifdef VERSION_F2
+char D_005FDDC0[16] = {
+    37, 100, 0, 0, 0, 0, 0, 0, -106, -94, -112, -35, -110, -24, 0, 0,
+};
+#endif
+
 /* Prints the names of the buttons the screen shows.
    File 1 JP/US + File 2 only.
    Both games. */

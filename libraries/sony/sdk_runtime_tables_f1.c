@@ -141,7 +141,6 @@ extern unsigned int mpverrinf[];
 extern unsigned int mpvhook_installed[];
 extern unsigned int mwsfd_err_mwsfdhn[];
 extern unsigned int mwsfd_init_cnt[];
-extern unsigned int ps2rna_dolby_flg[];
 extern unsigned int ps2rna_eewk[];
 extern unsigned int ps2rna_iop_work[];
 extern unsigned int ps2rna_iopwk[];
@@ -163,7 +162,6 @@ extern unsigned int sftst_debout_siz[];
 extern unsigned int sftst_last[];
 extern unsigned int sfx_init_cnt[];
 extern unsigned int sfx_libwork[];
-extern unsigned int sfxz_work[];
 extern unsigned int sjmem_init_cnt[];
 extern unsigned int sjx_dtx[];
 extern unsigned int sjx_eewk[];
@@ -446,8 +444,6 @@ unsigned int ps2rna_psm_wk[2] = { 0 };
 
 unsigned int ps2rna_nste[2] = { 0 };
 
-unsigned int ps2rna_dolby_flg[2] = { 0 };
-
 unsigned int ps2rna_eewk[2] = { 0 };
 
 unsigned int ps2rna_iopwk[2] = { 0 };
@@ -501,8 +497,6 @@ unsigned int sfx_init_cnt[2] = { 0 };
 unsigned int sfx_libwork[2] = { 0 };
 
 unsigned int D_00211828[296] = { 0 };
-
-unsigned int sfxz_work[140] = { 0 };
 
 char D_00211F50[16] = "PsIIlibpad2 2800";
 

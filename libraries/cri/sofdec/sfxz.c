@@ -12,7 +12,6 @@ typedef struct SfxZLib {
     SfxZHn hn[8];
 } SfxZLib;
 
-extern SfxZLib sfxz_work;
 void sfxzmv_MakeZ16TblFromOrgZ32(SfxZHn *zhn, unsigned int *src, unsigned short *dst);
 SfxZHn *sfxzmv_SearchFreeHn(void);
 void sfxzmv_InitHn(SfxZHn *zhn);
@@ -28,6 +27,22 @@ extern char D_002230D8[];
 char D_00222D40[48] = "E201313: sfxcnv_CnvZbitToCft : zbit is invalid.";
 
 char D_00223118[104] = "E201314: SFXZ_SetZclip : zclip is invalid.\0\0\0\0\0\0\nCRI SUD/PS2EE Ver.0.03 Build:Jul 29 2003 15:13:53\n\0\0\0\0";
+
+SfxZLib sfxz_work = {
+    0,
+    0,
+    0,
+    {
+        { 0, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, { 0, 0 }, 0.0f, 0.0f },
+        { 0, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, { 0, 0 }, 0.0f, 0.0f },
+        { 0, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, { 0, 0 }, 0.0f, 0.0f },
+        { 0, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, { 0, 0 }, 0.0f, 0.0f },
+        { 0, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, { 0, 0 }, 0.0f, 0.0f },
+        { 0, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, { 0, 0 }, 0.0f, 0.0f },
+        { 0, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, { 0, 0 }, 0.0f, 0.0f },
+        { 0, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, 0, { 0, 0, 0 }, { 0, 0 }, 0.0f, 0.0f },
+    },
+};
 
 /* Takes a free depth handle, or 0 when there is none. */
 // src: DW4 src/cri/sfxz.c SFXZ_Create

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfmpvps2.c */
 /* CRI Sofdec video on the PlayStation 2 (SFMPVP): the input ring that feeds Sony's MPEG library through the IPU, as
    in Sony's own sample code.
@@ -20,9 +20,10 @@
 #include "sdk/libkernl.h"
 #include "cri/mps_ob.h" /* Outbreak's layout */
 
-extern int sfmpvp_scempeg_useflag;
 extern sceMpeg sfmpvp_bkup_buf;
 int viBufReset(SfdIpuStream *stream);
+
+int sfmpvp_scempeg_useflag = 1;
 
 /* The sector of the ring that a DMA address points into; the address just behind the tag list counts as sector 0. */
 // src: DW4 src/cri/sfmpvps2.c getFIFOindex

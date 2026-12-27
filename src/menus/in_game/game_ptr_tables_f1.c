@@ -7,11 +7,6 @@ u32 D_006D4F10[4] = {
     (u32)Effect_StartColourParticle, (u32)integrate_local_effect_motion, (u32)tick_effect_fade_after_delay, 0x00000000U,
 };
 
-u32 D_006D5C30[4] = {
-    (u32)ItemObj_Update, (u32)tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate,
-    (u32)activate_delayed_resource_instance_only_at_exact_zero_counter_candidate, (u32)ItemObj_Update,
-};
-
 u32 D_006D5DB0[8] = {
     (u32)InteractionJob_Start, (u32)InteractionJob_ClaimItemSlot, (u32)InteractionJob_QueueMarker, (u32)func_005719B0,
     (u32)InteractionJob_WaitForClaim, (u32)InteractionJob_ResumeOrCancel, 0x00000000U, 0x00000000U,

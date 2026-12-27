@@ -3,14 +3,6 @@
 /* SUBMAIN.BIN: initialized character select and menu constants. */
 #include "common.h"
 
-f32 D_00359D70[8] = {
-    1.0f, 1.5f, 1.7f, 1.8f, 2.0f, 2.2f, 2.5f, 0.0f,
-};
-
-f32 D_00359D90[8] = {
-    1.6f, 2.0f, 2.5f, 3.0f, 4.5f, 7.5f, 10.0f, 0.0f,
-};
-
 char D_0035A280[32] = "data\\rom\\motion\\e00_tbl.bin";
 
 char D_0035A2A0[32] = "data\\rom\\motion\\e01_tbl.bin";

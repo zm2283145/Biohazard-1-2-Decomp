@@ -2534,6 +2534,7 @@ sample_position_sector = 0x0068FBB0; // type:func guess
 publish_global_light_parameter_blocks = 0x0068FBF0; // type:func guess
 // src: BEHAVIOUR Weapon_SelectMotionSet (selects the held weapon's motion channel table from the player's bank and resets its frame)
 Weapon_SelectMotionSet = 0x0068FF20; // type:func
+func_006900C0 = 0x006900C0; // type:func
 evaluate_float_time_pairs_linear_and_mark_end_candidate = 0x00690520; // type:func
 // src: BEHAVIOUR empty body; a function table points at it
 Overlay_EmptyStub = 0x00690670; // type:func guess
@@ -3960,6 +3961,12 @@ D_0073E5A8 = 0x0073E5A8;
 D_0073E5B8 = 0x0073E5B8;
 D_006FD570 = 0x0073E5D0;
 D_006FD8E0 = 0x0073E7D0;
+D_0073E7E0 = 0x0073E7E0;
+D_0073EA80 = 0x0073EA80;
+D_0073EBA0 = 0x0073EBA0;
+D_0073ED20 = 0x0073ED20;
+D_0073EF10 = 0x0073EF10;
+D_0073F070 = 0x0073F070;
 D_006FE340 = 0x0073F100;
 D_006FE4E0 = 0x0073F2F0;
 D_006FE508 = 0x0073F318;

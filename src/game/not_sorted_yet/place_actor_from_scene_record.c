@@ -153,6 +153,18 @@ s32 D_007083B0[12] = {
 };
 #endif
 
+#ifdef VERSION_F2
+Vec3 D_006D7720[2] = {
+    { 0.0f, 0.0f, 109.467f },
+    { 0.0f, 0.0f, 118.56f },
+};
+
+Vec3 D_006D7780[2] = {
+    { 0.0f, 0.0f, -50.0f },
+    { 0.0f, 0.0f, -50.0f },
+};
+#endif
+
 #ifdef NON_MATCHING /* draft, same behaviour: the flag blocks and compare chain match with -O3,p, which pads case
    labels the original does not pad; the unpadded 3.0.1b103 gets the labels but copies `forward` another way */
 /* match: a macro, not a function: the original writes the flag block out in each case */

@@ -87,7 +87,6 @@ extern u32 D_0023BE14;
 
 extern DrawObjFull gPlayers[];
 extern RoomObjModel D_0039A3D0;
-extern void *D_006D5C30[];
 #ifdef VERSION_F2
 extern u8 D_0075D114[][0x18]; /* File 2 keeps the item kind of each type in this table (the first byte of an 0x18-byte row) */
 #endif
@@ -382,6 +381,29 @@ char D_00709850[32] = "item%03d%02d.tbl";
 char D_00709870[16] = "%s/item%03d.dat";
 
 char D_00709880[16] = "item%03d.dat";
+#endif
+
+#ifdef VERSION_F2
+void func_00567520();
+
+void func_006900C0();
+#else
+void ItemObj_Update(ItemObj *o);
+
+void activate_delayed_resource_instance_only_at_exact_zero_counter_candidate();
+
+void tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate();
+#endif
+
+#ifdef VERSION_F2
+void *D_006D5C30[4] = {
+    (void *)func_00567520, (void *)func_006900C0, (void *)func_00567520, (void *)func_00567520,
+};
+#else
+void *D_006D5C30[4] = {
+    (void *)ItemObj_Update, (void *)tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate,
+    (void *)activate_delayed_resource_instance_only_at_exact_zero_counter_candidate, (void *)ItemObj_Update,
+};
 #endif
 
 /* Clears the item slots, the item types and their tables, and the picked-up bits.

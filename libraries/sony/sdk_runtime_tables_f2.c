@@ -32,7 +32,6 @@ extern unsigned int __malloc_lock_owner[];
 extern unsigned int __malloc_top_pad[];
 extern unsigned int __mb_cur_max[];
 extern unsigned int __sce_sema_id[];
-extern unsigned int _bind[];
 extern unsigned int _bind_check[];
 extern unsigned int _cmd_init_check[];
 extern unsigned int _fs_iob_semid[];
@@ -139,7 +138,6 @@ extern unsigned int mpverrinf[];
 extern unsigned int mpvhook_installed[];
 extern unsigned int mwsfd_err_mwsfdhn[];
 extern unsigned int mwsfd_init_cnt[];
-extern unsigned int ps2rna_dolby_flg[];
 extern unsigned int ps2rna_eewk[];
 extern unsigned int ps2rna_iop_work[];
 extern unsigned int ps2rna_iopwk[];
@@ -159,7 +157,6 @@ extern unsigned int sftst_debout_siz[];
 extern unsigned int sftst_last[];
 extern unsigned int sfx_init_cnt[];
 extern unsigned int sfx_libwork[];
-extern unsigned int sfxz_work[];
 extern unsigned int sjmem_init_cnt[];
 extern unsigned int sjx_dtx[];
 extern unsigned int sjx_eewk[];
@@ -279,10 +276,6 @@ unsigned int _fs_rcv_bufdbl[2] = {
 
 unsigned int _fs_iob_semid[2] = {
     0xFFFFFFFFU, 0xFFFFFFFFU,
-};
-
-unsigned int _bind[2] = {
-    0xFFFFFFFFU, 0x00000000U,
 };
 
 unsigned int _bind_check[2] = {
@@ -459,8 +452,6 @@ unsigned int ps2rna_psm_wk[2] = { 0 };
 
 unsigned int ps2rna_nste[2] = { 0 };
 
-unsigned int ps2rna_dolby_flg[2] = { 0 };
-
 unsigned int ps2rna_eewk[2] = { 0 };
 
 unsigned int ps2rna_iopwk[2] = { 0 };
@@ -514,8 +505,6 @@ unsigned int sfx_init_cnt[2] = { 0 };
 unsigned int sfx_libwork[2] = { 0 };
 
 unsigned int D_00211828[296] = { 0 };
-
-unsigned int sfxz_work[140] = { 0 };
 
 char D_00211F50[16] = "PsIIlibpad2 2800";
 

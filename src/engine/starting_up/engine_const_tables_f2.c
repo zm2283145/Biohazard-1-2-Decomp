@@ -67,10 +67,6 @@ char D_0021EF50[48] = "E0111501:can't read filelist.(htCiLoadDirInfo)";
 
 char D_00225D30[48] = "\nPS2RNA Ver 1.21 Build:Jul 28 2003 17:50:11\n";
 
-char D_0021F430[40] = "E1072601: not enough PSJ handle\n";
-
-char D_0021F480[40] = "E1072602: can't create DTR handle\n";
-
 char cri_mpv_version[80] = {
     10, 67, 82, 73, 32, 77, 80, 86, 47, 80, 83, 50, 69, 69, 32, 86, 101, 114, 46, 49, 46, 56, 54, 50, 32,
     66, 117, 105, 108, 100, 58, 74, 117, 108, 32, 50, 57, 32, 50, 48, 48, 51, 32, 49, 53, 58, 49, 51, 58,
