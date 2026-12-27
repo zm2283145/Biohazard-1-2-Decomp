@@ -100,11 +100,10 @@ Everything else stays in the totals, including alignment padding and the VU1 mic
   measure alignment yet. In the overlays all Metrowerks data is on 8 bytes, and the read-only section starts on a
   multiple of 128. A library variable that needs more than 8 says so in its C (`aligned(16)`), and the build stops if
   the compiler placed it elsewhere.
-* **Unexplained zeros**: none in File 1, and 8 bytes in File 2's lobby, between `yn_spell_tbl_2236` and `D_005E8118`
-  (0x5E8110). No code or pointer refers to them, and the length of the first table leaves them out, so they stay
-  unmatched. They lie where the chat window's files are linked. The US disc keeps an 8-byte table of chat colours at
-  that place, and the PAL disc also an 8-byte string of two spaces, so they are probably an unused variable of
-  those files.
+* **Unexplained zeros**: none. The last 8 were in File 2's lobby (0x5E8110), after `yn_spell_tbl_2236`, the characters
+  a name may hold. The table is one text, so it ends in a zero, and the next table starts on a multiple of 8. File 1
+  shows the same: 16 zeros follow the table there, up to a table on a multiple of 16. The main program's table of
+  full-width characters ends that way too. The function that reads the table compiles to the same code.
 * **VU1 microprograms** (`src/engine/models_and_animation/vu1/*.vu`) earn data credit when `tools/vu1asm.py` turns
   the commented source into the original bytes. They never count as code or functions.
 * Headers, ELF tails and BSS are outside both bars.
