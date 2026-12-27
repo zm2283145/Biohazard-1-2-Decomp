@@ -72,7 +72,6 @@ demo,0x52ed80,912,original
 demo,0x52f110,1168,original
 demo,0x52f930,16,original
 demo,0x52f940,624,original
-demo,0x52fe60,624,original
 demo,0x5300d0,224,original
 demo,0x5301b0,864,original
 demo,0x530510,1184,original
@@ -116,7 +115,6 @@ demo,0x537d30,160,original
 demo,0x537f00,336,original
 demo,0x538500,400,original
 demo,0x5388e0,1312,original
-demo,0x538fd0,160,original
 demo,0x5391c0,352,original
 demo,0x539730,48,original
 demo,0x539760,48,original
@@ -133,7 +131,6 @@ demo,0x53b5f0,48,original
 demo,0x53b6d0,2816,original
 demo,0x53cdc0,1376,original
 demo,0x53d320,1040,original
-demo,0x53dcc0,608,original
 demo,0x53e260,2896,original
 demo,0x53edb0,2208,original
 demo,0x53f650,1392,original
@@ -445,7 +442,6 @@ main,0x1b0550,16,original
 main,0x1b0560,16,original
 main,0x1b0570,16,original
 main,0x1b0580,16,original
-main,0x1b2a50,592,original
 main,0x1b2e40,16,original
 main,0x1b40b0,464,original
 main,0x1b4280,16,original
