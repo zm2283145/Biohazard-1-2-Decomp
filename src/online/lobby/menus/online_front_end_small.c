@@ -6578,10 +6578,14 @@ void func_00540AD0(NET_RES(res)) {
             }
             fade_screen_in(0, 0xA);
         } else {
+#ifdef VERSION_F1_US    /* US File 1 goes to screen 4 */
+            enter_screen_mode(4);
+#else
             gNetFrontStep2[0] = 0;
             gNetFrontStep3[0] = 0;
             gNetFrontStep4[0] = 0;
             gNetFrontSubStep[0] = 0;
+#endif
         }
     }
 }
@@ -8725,7 +8729,9 @@ s32 is_typing_key_pressed(void) {
     case 0x29:
     case 0x2A:
     case 0x2B:
+#ifndef VERSION_F1_US   /* US File 1 lets this key type */
     case 0x35:
+#endif
     case 0x39:
     case 0x49:
     case 0x4A:
@@ -9116,6 +9122,9 @@ void Avatar_WalkToPlace(LobbyWalker *o) {
             o->timer = 8;
             request_avatar_hold((s32)o);
         }
+#ifdef VERSION_F1_US    /* US File 1 sets the walker's second byte here */
+        ((u8 *)o)[1] = 1;
+#endif
         break;
     case 1:
         if (--o->timer < 0) {
