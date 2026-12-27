@@ -19,6 +19,12 @@ typedef struct {
 } NetSessionTextWork;
 
 extern char gPressCircleText[];             /* "○ボタンを押して下さい" ("Press the circle button") */
+#ifdef VERSION_F2_US
+/* The US disc of File 2 has a second copy of that line for this notice, 0x20 after the one
+   show_three_line_notice draws (SLUS_209.84 0x63BE70 against 0x63BE50). */
+extern char gTopInfoPressText[];
+#define gPressCircleText gTopInfoPressText
+#endif
 extern u8 jtbl_005F2930[];
 void start_request_timeout(void);
 s32 wait_request_or_leave(void);

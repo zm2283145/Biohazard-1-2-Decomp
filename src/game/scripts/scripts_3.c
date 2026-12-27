@@ -366,6 +366,36 @@ void clear_second_script_flag_in_selected(u32 n) {
    Op 0x0B online: flag args[1] set (args[2]) as args[0] says: 0 an event flag (told as ours),
    1 a per-player flag, 2 an event flag (told as the scene's).
    Both games. */
+#ifdef VERSION_F2_PAL
+/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+s32 script_op_route_global(u32 *args) {
+    u32 *q = args;
+    u32 a0 = *q++;
+    u32 a1 = *q++;
+    u8 a2 = *q++;
+
+    s32 kind = a0;
+    s32 n = a1;
+    s32 on = a2;
+
+    switch (kind) {
+    case 0:
+        EvFlag_PutAsOurs(n, on);
+        break;
+    case 1:
+        if ((u8)on == 0) {
+            clear_first_script_flag_in_selected(n);
+        } else {
+            set_first_script_flag_in_selected(n);
+        }
+        break;
+    case 2:
+        EvFlag_PutAsScenario(n, on);
+        break;
+    }
+    return 0;
+}
+#else
 s32 script_op_route_global(u32 *args) {
     s32 kind = args[0];
     s32 n = args[1];
@@ -388,11 +418,38 @@ s32 script_op_route_global(u32 *args) {
     }
     return 0;
 }
+#endif
 
 /* script_op_route_second_context: room script command, route second context.
    Op 0x0C online: flag args[1] of the second event set on or off (args[2]), locally (args[0] 0) or
    told to the others too.
    Both games. */
+#ifdef VERSION_F2_PAL
+/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+s32 script_op_route_second_context(u32 *args) {
+    u32 *q = args;
+    u32 a0 = *q++;
+    u32 a1 = *q++;
+    u32 a2 = *q++;
+
+    s32 shared = a0;
+    u32 n = a1;
+    s32 on = a2;
+
+    if (shared == 0) {
+        if (on == 0) {
+            gGlobalFlags[n >> 5] &= ~(1 << (n & 0x1F));
+        } else {
+            gGlobalFlags[n >> 5] |= 1 << (n & 0x1F);
+        }
+    } else if (on == 0) {
+        clear_second_script_flag_in_selected(n);
+    } else {
+        set_second_script_flag_in_selected(n);
+    }
+    return 0;
+}
+#else
 s32 script_op_route_second_context(u32 *args) {
     s32 shared = args[0];
     u32 n = args[1];
@@ -411,6 +468,7 @@ s32 script_op_route_second_context(u32 *args) {
     }
     return 0;
 }
+#endif
 
 /* Op 0x1A1 online: the partner AI mode args[2] for player args[1] (args[0] 0), or for the partners
    playing character args[1].
@@ -486,6 +544,44 @@ s32 script_op_1a5_set_eight_active_single(u32 *args) {
 #define SINGLE_ACTOR_ARG unk10A0
 #endif
 /* Both games. */
+#ifdef VERSION_F2_PAL
+/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+s32 script_op_1a6_set_single_actor(u32 *args) {
+    u32 *q = args;
+    u32 a0 = *q++;
+    u32 a1 = *q++;
+    u32 a2 = *q++;
+
+    s32 a = a1;
+    s32 k = a2;
+    DrawObjFull *p = &gPlayers[a0];
+
+    if (p->active == 0 || p->isNpc == 0) {
+        return 0;
+    }
+    p->SINGLE_ACTOR_ARG = a;
+    switch (k) {
+    default:
+        p->SINGLE_ACTOR_KIND = -1;
+        break;
+    case 0:
+        p->SINGLE_ACTOR_KIND = 4;
+        break;
+    case 1:
+        p->SINGLE_ACTOR_KIND = 2;
+        break;
+    case 2:
+        p->SINGLE_ACTOR_KIND = 0;
+        break;
+    case 3:
+        p->SINGLE_ACTOR_KIND = 1;
+        break;
+    }
+    set_single_actor_goal_and_clear_nested_state_candidate(p, 0);
+    set_single_actor_action_and_clear_substates(p, 0);
+    return 0;
+}
+#else
 s32 script_op_1a6_set_single_actor(u32 *args) {
     s32 a = args[1];
     s32 k = args[2];
@@ -516,6 +612,7 @@ s32 script_op_1a6_set_single_actor(u32 *args) {
     set_single_actor_action_and_clear_substates(p, 0);
     return 0;
 }
+#endif
 #undef SINGLE_ACTOR_KIND
 #undef SINGLE_ACTOR_ARG
 
@@ -653,10 +750,29 @@ s32 script_op_1ab_deactivate_selected_single(u32 *args) {
 
 /* Op 0x1A0 online.
    Both games. */
+#ifdef VERSION_F2_PAL
+/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+s32 script_op_1a0_select_single_resource(u32 *args) {
+    u32 *q = args;
+    u32 a0;
+    u32 a1;
+    u32 a2;
+
+    a0 = args[0];
+    a1 = args[1];
+    q++;
+    q++;
+    a2 = q[0];
+
+    select_single_resource_variant(a0, a1, a2);
+    return 0;
+}
+#else
 s32 script_op_1a0_select_single_resource(u32 *args) {
     select_single_resource_variant(args[0], args[1], args[2]);
     return 0;
 }
+#endif
 
 /* Op 0x50 online: Sets the value of the zones (and, for the player, the offline switches) of kind 0 with id
    args[0] or kind 2 with ids args[0], args[2] to args[1].

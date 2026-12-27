@@ -361,6 +361,35 @@ s32 Scr_LoopBackAndYield(u32 *args) {
 
 /* Op 0x0B: args[0] 0: EvFlag_PutAsOurs, 1: sets/clears a scene bit, 2: EvFlag_PutAsScenario
    Both games. */
+#ifdef VERSION_F2_PAL
+/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+s32 Scr_FlagOp(u32 *args) {
+    u32 *q = args;
+    u32 a0 = *q++;
+    u32 a1 = *q++;
+    u32 a2 = *q++;
+
+    u32 n = a1;
+    u8 v = a2;
+
+    switch (a0) {
+    case 0:
+        EvFlag_PutAsOurs(n, v);
+        break;
+    case 1:
+        if (v == 0) {
+            BIT_CLR(D_0048AC10, n);
+        } else {
+            BIT_SET(D_0048AC10, n);
+        }
+        break;
+    case 2:
+        EvFlag_PutAsScenario(n, v);
+        break;
+    }
+    return 0;
+}
+#else
 s32 Scr_FlagOp(u32 *args) {
     u32 n = args[1];
     u8 v = args[2];
@@ -382,10 +411,36 @@ s32 Scr_FlagOp(u32 *args) {
     }
     return 0;
 }
+#endif
 
 /* Scr_SetFlag: room script command set flag.
    Op 0x0C: sets/clears (args[2]) bit args[1] of gGlobalFlags (args[0] 0) or D_0048ACD0
    Both games. */
+#ifdef VERSION_F2_PAL
+/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+s32 Scr_SetFlag(u32 *args) {
+    u32 *q = args;
+    u32 a0 = *q++;
+    u32 a1 = *q++;
+    u32 a2 = *q++;
+
+    u32 n = a1;
+    s32 v = a2;
+
+    if (a0 == 0) {
+        if (v == 0) {
+            gGlobalFlags[n >> 5] &= ~(1 << (n & 0x1F));
+        } else {
+            gGlobalFlags[n >> 5] |= 1 << (n & 0x1F);
+        }
+    } else if (v == 0) {
+        D_0048ACD0[n >> 5] &= ~(1 << (n & 0x1F));
+    } else {
+        D_0048ACD0[n >> 5] |= 1 << (n & 0x1F);
+    }
+    return 0;
+}
+#else
 s32 Scr_SetFlag(u32 *args) {
     u32 n = args[1];
     s32 v = args[2];
@@ -403,6 +458,7 @@ s32 Scr_SetFlag(u32 *args) {
     }
     return 0;
 }
+#endif
 
 /* Scr_NextRoutineAndYield: room script command next routine and yield.
    Op 0x0D.

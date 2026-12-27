@@ -989,17 +989,55 @@ s32 func_00673A60(u32 *args) {
 
 /* Script command: sets the first matching record with the three given values.
    File 2 only. */
+#ifdef VERSION_F2_PAL
+/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+s32 func_00673B40(u32 *args) {
+    u32 *q = args;
+    u8 a0;
+    u8 a1;
+    u8 a2;
+
+    a0 = args[0];
+    a1 = args[1];
+    q++;
+    q++;
+    a2 = q[0];
+
+    set_first_matching_record2e(a0, a1, a2);
+    return 0;
+}
+#else
 s32 func_00673B40(u32 *args) {
     set_first_matching_record2e((u8)args[0], (u8)args[1], (u8)args[2]);
     return 0;
 }
+#endif
 
 /* Script command: runs a routine with three byte arguments.
    File 2 only. */
+#ifdef VERSION_F2_PAL
+/* The PAL build reads the list into locals through a stepping copy of its pointer. */
+s32 func_00673B70(u32 *args) {
+    u32 *q = args;
+    u8 a0;
+    u8 a1;
+    u8 a2;
+
+    a0 = args[0];
+    a1 = args[1];
+    q++;
+    q++;
+    a2 = q[0];
+
+    func_0057D6F0(a0, a1, a2);
+    return 0;
+}
+#else
 s32 func_00673B70(u32 *args) {
     func_0057D6F0((u8)args[0], (u8)args[1], (u8)args[2]);
     return 0;
 }
+#endif
 
 /* script_op_update_matching_scene_record_transform: room script command, update matching scene record transform.
    Script op: rewrites the position and one word of the first scene record that matches the given two bytes.
