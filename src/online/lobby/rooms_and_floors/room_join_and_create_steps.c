@@ -549,7 +549,11 @@ void Room_Make(NetFrontWork *w) {
 void Room_Make(NetFrontWork *w) {
     NetListView *v = (NetListView *)w;
     NetMiniData *d;
+#ifdef VERSION_F1_US    /* US File 1's room record has a 0x10-byte name (as in QuickEntry_MakeRoom) */
+    struct { char name[0x10]; char pass[9]; u8 pick[0x20]; } make;
+#else
     NetRoomMake make;
+#endif
     u32 attr;
     s32 i;
 
@@ -567,11 +571,32 @@ void Room_Make(NetFrontWork *w) {
         d->sub = (s8)v->e[*(s16 *)&gNetFront[4]].sub;
         d->scenario = D_00306645[0];
 #ifdef VERSION_F1_US
-        d->unkD0 = 0;
+        d->unkD0 = 1;
         d->unkD2 = 0;
 #endif
         cnLBS_Send_UserMiniData(d, sizeof(NetMiniData), handle_short_record_send_answer);
         break;
+#ifdef VERSION_F1_US    /* US File 1 sets the attributes first, and makes the room in the step after */
+    case 2:
+        w->step3 = 4;
+        start_request_timeout();
+        w->awaitedRequest = 0xD;
+        attr = D_003065A1[0] == 2 ? 0x20000 : 0x10000;
+        attr |= D_00306645[0] << 20;
+        cnLBS_Set_RoomProperty(attr | w->unk6, (int)RoomAttributes_OnResult);
+        break;
+    case 4:
+        w->step3 = 5;
+        start_request_timeout();
+        w->awaitedRequest = 0xB;
+        strcpy(make.name, (char *)D_005FFF52);
+        strcpy(make.pass, (char *)D_005FFF42);
+        for (i = 0; i < D_005FFF94[0]; i++) {
+            make.pick[i] = ((NetFoundRoom *)(gNetAreaList + i * 0x14A8))->unk9A;
+        }
+        create_slot_sm_arm(&make, RoomSettings_OnResult);
+        break;
+#else
     case 2:
         w->step3 = 3;
         start_request_timeout();
@@ -591,6 +616,7 @@ void Room_Make(NetFrontWork *w) {
         cnLBS_Set_RoomProperty(attr | w->unk6, (int)RoomAttributes_OnResult);
         w->step3 = 5;
         break;
+#endif
     case 6:
         Room_EnterScreen();
         break;
