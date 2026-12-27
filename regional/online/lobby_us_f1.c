@@ -381,8 +381,16 @@ void __cnet_bgProg_ReadLobbyAllocation(void) {
 /* The lobby client's work area once more, as one object with the members this file reads by name. The disc's code
    keeps the number of games in a register across stores to these members, which the compiler only does for members
    of a named object, not for the addresses the US() macro forms. */
+typedef struct UsCnetMember {
+    char id[0x10];
+    char name[0x14];
+    u8 data[0xF4];
+} UsCnetMember;
+
 typedef struct UsCnet {
-    u8 unk0[0x50CC];
+    u8 unk0[0x31F2];
+    UsCnetMember members[4];
+    u8 unk3652[0x50CC - 0x3652];
     CNET_PIECE room[30];
     u8 unk56E4[0x363DC - 0x56E4];
     UsPlace games[30];
@@ -1171,7 +1179,8 @@ void UsLobby_OnRoomEntry(UsResult *result, UsRefusal *refusal) {
         US(s8, 0x12A0) = 0;
         __cnet_SetEntryFloorInfo(2);
         gUsRoomCountdown = 150;
-        gUsRoomEntered = gUsGameState = 1;
+        gUsGameState = 1;
+        gUsRoomEntered = 1;
     } else if (result->status == 0x27) {
         US(s8, 0x12A0) = -1;
         if (refusal->reason == 15) {
@@ -1277,6 +1286,120 @@ void UsLobby_OnRoomClosed(UsResult *result) {
     US(u16, 0x129A) = 2;
     US(u16, 0x1298) = __cnet_SendReq_SetRoomProperty(0);
     _cnet_Return_CallBack(0);
+}
+
+/* A member of the room, as the lobby's screens read it. */
+typedef struct UsMember {
+    char id[0x10];
+    char name[0x14];
+    u8 data[0xF4];
+} UsMember;
+
+typedef struct UsCnetMembers {
+    u8 unk0[0x31F2];
+    UsMember members[4];
+} UsCnetMembers;
+
+#define US_MEMBERS (*(UsCnetMembers *)&CnetSys_w).members
+
+/* A player in the library's list of a game's players; the next one follows the data. */
+typedef struct UsPlayer {
+    char name[0x10];
+    u32 code;
+    s32 size;
+    u8 data[1];
+} UsPlayer;
+
+typedef struct UsPlayerList {
+    s32 unk0;
+    s32 unk4;
+    s32 count;
+    UsPlayer players[1];
+} UsPlayerList;
+
+extern u8 gUsMemberCount;                       /* 0x643D58 */
+int __cnet_SendReq_RoomMember();                /* 0x588520 */
+int Snap_RequestGamePlayers(int connection, int game, void (*cb)());   /* 0x1E35E0 */
+
+/* The library's answer to cnLBS_Read_RoomMemberList, a part of the list of the game's players. Each becomes a
+   member: the id is the player's code as eight characters from '0' up, the name loses a '-' at its end. When the
+   whole list has come, the answer is passed on as the Japanese server's would be. */
+void UsLobby_OnRoomMembers(void *answer, void *answerData) {
+    int count;
+    int i;
+    UsResult *result = answer;
+    UsPlayerList *list;
+    UsPlayer *player;
+    u8 *data;
+    u32 code;
+    int n;
+
+    if (result->status == 0) {
+        count = ((UsPlayerList *)answerData)->count;
+        list = answerData;
+        player = list->players;
+        US(s8, 0x12A0) = 0;
+        for (i = 0, data = player->data; i < count; i++) {
+            code = player->code;
+            gUsCnet.members[gUsMemberCount].id[0] = ((code >> 28) & 0xF) + '0';
+            gUsCnet.members[gUsMemberCount].id[1] = ((code >> 24) & 0xF) + '0';
+            gUsCnet.members[gUsMemberCount].id[2] = ((code >> 20) & 0xF) + '0';
+            gUsCnet.members[gUsMemberCount].id[3] = ((code >> 16) & 0xF) + '0';
+            gUsCnet.members[gUsMemberCount].id[4] = ((code >> 12) & 0xF) + '0';
+            gUsCnet.members[gUsMemberCount].id[5] = ((code >> 8) & 0xF) + '0';
+            gUsCnet.members[gUsMemberCount].id[6] = ((code >> 4) & 0xF) + '0';
+            gUsCnet.members[gUsMemberCount].id[7] = (code & 0xF) + '0';
+            memset(gUsCnet.members[gUsMemberCount].name, 0, 0x10);
+            strncpy(gUsCnet.members[gUsMemberCount].name, player->name, 0x10);
+            n = strlen(gUsCnet.members[gUsMemberCount].name);
+            if (gUsCnet.members[gUsMemberCount].name[n - 1] == '-') {
+                gUsCnet.members[gUsMemberCount].name[n - 1] = 0;
+            }
+            memcpy(gUsCnet.members[gUsMemberCount].data, data, 0xF0);
+            player = (UsPlayer *)(player->data + player->size);
+            gUsMemberCount++;
+            data = player->data;
+        }
+        US(u8, 0x2EBBC) = list->unk4;
+        if (result->more == 1 && result->left != 0) {
+            return;
+        }
+    } else if (result->status == 0x27) {
+        US(s8, 0x12A0) = -1;
+    }
+    US(u16, 0x129C) = result->number;
+    US(u16, 0x129A) = 2;
+    US(u16, 0x1298) = __cnet_SendReq_RoomMember(0);
+    _cnet_Return_CallBack(0);
+}
+
+/* Clears the room's member list and asks for the players of room id's game; cb is the callback. Returns the
+   request's slot, -1 when none is free.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server. */
+int cnLBS_Read_RoomMemberList(int id, void (*cb)()) {
+    int slot;
+    int seq;
+
+    memset(US_MEMBERS, 0, 0x460);
+    slot = __cnetSub_Set_BgProcess(1, 0, cb);
+    if (slot != -1) {
+        seq = __cnet_SendReq_RoomMember(id);
+        CnetSys_w.bg[slot].rcmd = seq;
+        seq = Snap_RequestGamePlayers(US(s32, 0x35500), US_GAME_IDS[(u16)id].id, UsLobby_OnRoomMembers);
+        gUsMemberCount = 0;
+        CnetSys_w.bg[slot].cmd = seq;
+        return slot;
+    }
+    return -1;
+}
+
+/* Copies a member of the room out: the id, the name and the data.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server. */
+int cnLBS_Get_RoomMemberList(int index, char *id, char *name, void *data) {
+    strcpy(id, US_MEMBERS[(u16)index].id);
+    strcpy(name, US_MEMBERS[(u16)index].name);
+    memcpy(data, US_MEMBERS[(u16)index].data, 0xF0);
+    return 0;
 }
 
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The

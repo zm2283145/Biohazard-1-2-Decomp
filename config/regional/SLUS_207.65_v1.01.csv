@@ -47,6 +47,9 @@ netwk,0x587BD0,UsLobby_OnRoomLeave,regional/online/lobby_us_f1.c
 netwk,0x587C50,Room_RequestLeave,regional/online/lobby_us_f1.c
 netwk,0x587E70,UsLobby_OnRoomProperty,regional/online/lobby_us_f1.c
 netwk,0x587EE0,UsLobby_SetRoomProperty,regional/online/lobby_us_f1.c
+netwk,0x588120,UsLobby_OnRoomMembers,regional/online/lobby_us_f1.c
+netwk,0x5883B0,cnLBS_Read_RoomMemberList,regional/online/lobby_us_f1.c
+netwk,0x588490,cnLBS_Get_RoomMemberList,regional/online/lobby_us_f1.c
 netwk,0x588730,UsAnnex_GetPlayerCount,regional/online/lobby_us_f1.c
 netwk,0x588750,UsLobby_OnPlazaList,regional/online/lobby_us_f1.c
 netwk,0x588830,__cnet_bgProg_ReadPlazaAllocation,regional/online/lobby_us_f1.c
@@ -77,6 +80,7 @@ netwk,0x622250,.rodata.__cnet_bgProg_ReadLobbyAllocation,regional/online/lobby_u
 netwk,0x622270,.rodata.__cnet_bgProg_ReadRoomAllocation,regional/online/lobby_us_f1.c
 netwk,0x622290,.rodata.UsLobby_LeaveEverything,regional/online/lobby_us_f1.c
 netwk,0x585240,_cnet_Return_CallBack,
+netwk,0x588520,__cnet_SendReq_RoomMember,
 netwk,0x58A600,UsGame_ReadSettings,
 netwk,0x59A1C0,UsFront_CountChanged,
 netwk,0x60C700,gUsWorldNames,
@@ -85,6 +89,7 @@ netwk,0x60C720,gUsMessages,
 netwk,0x622080,gUsLostPlaceMessage,
 netwk,0x643D48,gUsGameCount,
 netwk,0x643D50,gUsLobbyCount,
+netwk,0x643D58,gUsMemberCount,
 netwk,0x643E10,CnetSys_w,
 netwk,0x643E10,gUsCnet,
 netwk,0x679350,gUsInGame,
@@ -102,5 +107,6 @@ main,0x1E285C,Snap_SetGameValue,
 main,0x1E2B18,Snap_WatchGameValue,
 main,0x1E2D60,Snap_WatchWorldValue,
 main,0x1E2FA8,Snap_RequestGameList,
+main,0x1E35E0,Snap_RequestGamePlayers,
 main,0x1E5E6C,Snap_RequestWorldList,
 main,0x35E2FC,gUsGameInfo,
