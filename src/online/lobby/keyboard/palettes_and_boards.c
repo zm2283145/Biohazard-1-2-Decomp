@@ -177,12 +177,19 @@ u8 *board; {
         cur = *board;
     }
     switch (q) {
+#ifdef VERSION_F1_US
+    /* US File 1 has no width switch (SLUS_207.65 0x5828D0). */
+    case KBD_SWITCH_TO_HALF:
+    case KBD_SWITCH_TO_FULL:
+        break;
+#else
     case KBD_SWITCH_TO_HALF:
     case KBD_SWITCH_TO_FULL:
         if (sk_zen_han_check(cur) >= 0) {
             return 0;
         }
         break;
+#endif
     case KBD_SWITCH_SHIFT:
         if (sk_daisyo_check(cur) >= 0 && !(lpSKey->board & KBD_SET_SHIFTED)) {
             return 0;
@@ -448,7 +455,11 @@ void sk_board_ptr_replace(void) {
         break;
     }
     if (lpSKey->mode == SK_PALETTE_FREE && (lpSKey->freeKeysFailed & SK_FREE_KEYS_FAILED)) {
+#ifdef VERSION_F1_US
+        lpSKey->layout = &board_tbl[7];     /* US File 1 (SLUS_207.65 0x582B90) */
+#else
         lpSKey->layout = &board_tbl[0];
+#endif
     }
 }
 
@@ -499,15 +510,17 @@ s32 yn_mask_char_check(u8 *key) {
     return r;
 }
 
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)
 s32 softkbd_stub_check_zero(KbdKey *key);
+#ifndef VERSION_F2
+#define softkbd_char_refused(key) yn_mask_char_check((u8 *)(key))
+#endif
 
-/* File 2 only: whether a key may not be used in the current input mode: no key at all; a palette key whose palette
+/* Whether a key may not be used in the current input mode: no key at all; a palette key whose palette
    the mode bars (palette_ng_sub2); in a name, the convert key or a key yn_mask_char_check refuses; in input mode 15,
-   what softkbd_stub_check_zero refuses; in modes 1, 2 and 5, the percent-sign key. The keyboard's drawing
-   (DispSoftkeyboard)
-   asks it for each key it draws.
-   File 2 only. */
+   what softkbd_stub_check_zero refuses (File 2 only); in modes 1, 2 and 5, the percent-sign key. The keyboard's
+   drawing (DispSoftkeyboard) asks it for each key it draws.
+   File 2, and US File 1 (SLUS_207.65 0x582E20), which has it without input mode 15. */
 s32 SoftKeyboard_IsKeyRefused(KbdKey *key) {
     s32 r = 0;
 
@@ -525,11 +538,13 @@ s32 SoftKeyboard_IsKeyRefused(KbdKey *key) {
         }
     } else {
         switch (lpSKey->inputMode) {
+#ifdef VERSION_F2
         case 15:
             if (softkbd_stub_check_zero(key) != 0) {
                 r = 1;
             }
             break;
+#endif
         case 1:
         case 5:
         case 2:
