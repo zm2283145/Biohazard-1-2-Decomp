@@ -1,4 +1,10 @@
 module,address,name,source
+netwk,0x582F20,UsLobby_Init,regional/online/lobby_us_f1.c
+netwk,0x582FB0,UsLobby_OnPlayerCame,regional/online/lobby_us_f1.c
+netwk,0x583420,UsLobby_RefreshLobbyUsers,regional/online/lobby_us_f1.c
+netwk,0x5839E0,UsLobby_Unused5839E0,regional/online/lobby_us_f1.c
+netwk,0x5839F0,UsLobby_PickAnnexMembers,regional/online/lobby_us_f1.c
+netwk,0x583C20,UsLobby_OnChat,regional/online/lobby_us_f1.c
 netwk,0x584BD0,UsLobby_OnMiniDataSent,regional/online/lobby_us_f1.c
 netwk,0x584C50,cnLBS_Send_UserMiniData,regional/online/lobby_us_f1.c
 netwk,0x584D30,UsLobby_GetDate,regional/online/lobby_us_f1.c
@@ -122,6 +128,7 @@ netwk,0x585240,_cnet_Return_CallBack,
 netwk,0x588520,__cnet_SendReq_RoomMember,
 netwk,0x589DD0,__cnet_SendReq_AnnexEntry,
 netwk,0x58A3B0,__cnet_SendReq_AnnexMember,
+netwk,0x599B50,UsFront_599B50,
 netwk,0x599BA0,UsFront_599BA0,
 netwk,0x59A1C0,UsFront_CountChanged,
 netwk,0x59A310,UsFront_59A310,
@@ -143,6 +150,7 @@ netwk,0x643D50,gUsLobbyCount,
 netwk,0x643D58,gUsMemberCount,
 netwk,0x643E10,CnetSys_w,
 netwk,0x643E10,gUsCnet,
+netwk,0x646A8E,gUsNewMember,
 netwk,0x6730EC,gUsFindMessage,
 netwk,0x6732EE,gUsChatLine,
 netwk,0x67931E,gUsOwnId,

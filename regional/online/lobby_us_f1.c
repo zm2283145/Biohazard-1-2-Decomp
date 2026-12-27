@@ -2416,6 +2416,94 @@ int UsLobby_DisconnectStep(void) {
     return 0;
 }
 
+/* Clears the lobby client's requests, jobs, places and the US service's part of the work area. */
+void UsLobby_Init(void) {
+    US(s32, 8) = 0;
+    US(s32, 0) = 0;
+    memset(CnetSys_w.bg, 0, 0x1000);
+    memset(CnetSys_w.burst, 0, 0x264);
+    memset(&US(u8, 0x3BD4), 0, 0xA);
+    memset(&US(u8, 0x35500), 0, 0x2650);
+    memset(&US(u8, 0x1670), 0, 0x9C);
+}
+
+extern UsCnetMember gUsNewMember;               /* 0x646A8E, CnetSys_w + 0x2C7E */
+void UsFront_599B50(void);                      /* 0x599B50 */
+
+/* The library's notice that a player has come into the game: kept as the new member, passed on as event 0x1F, and
+   counted in the room (to four at most), passed on as event 0x19. */
+void UsLobby_OnPlayerCame(int unused, UsPlayer *player) {
+    u32 code;
+    int n;
+    int idx;
+
+    memset(&gUsNewMember, 0, 0x114);
+    code = player->code;
+    gUsNewMember.id[0] = ((code >> 28) & 0xF) + '0';
+    gUsNewMember.id[1] = ((code >> 24) & 0xF) + '0';
+    gUsNewMember.id[2] = ((code >> 20) & 0xF) + '0';
+    gUsNewMember.id[3] = ((code >> 16) & 0xF) + '0';
+    gUsNewMember.id[4] = ((code >> 12) & 0xF) + '0';
+    gUsNewMember.id[5] = ((code >> 8) & 0xF) + '0';
+    gUsNewMember.id[6] = ((code >> 4) & 0xF) + '0';
+    gUsNewMember.id[7] = (code & 0xF) + '0';
+    memset(gUsNewMember.name, 0, 0x10);
+    strncpy(gUsNewMember.name, player->name, 0x10);
+    n = strlen(gUsNewMember.name);
+    if (gUsNewMember.name[n - 1] == '-') {
+        gUsNewMember.name[n - 1] = 0;
+    }
+    memcpy(gUsNewMember.data, player->data, 0xF0);
+    CnetSys_w.rres = 0;
+    CnetSys_w.rcat = 0x10;
+    _cnet_Return_CallBack(0x1F);
+    idx = US(u8, 0x3BDC) - 1;
+    CnetSys_w.room[idx].ja++;
+    if (CnetSys_w.room[idx].ja > 4) {
+        CnetSys_w.room[idx].ja = 4;
+    }
+    CnetSys_w.last_id = idx + 1;
+    US(u16, 0x56EE) = CnetSys_w.room[idx].ja;
+    _cnet_Return_CallBack(0x19);
+    if (gUsInGame != 0 && UsFront_599BA0() == 0) {
+        UsFront_599B50();
+    }
+}
+
+/* Asks for the number of players in the lobby the player is in. */
+void UsLobby_RefreshLobbyUsers(void) {
+    UsLobby_ReadLobbyUsers(US(u8, 0x3BDB), UsFront_CountChanged);
+}
+
+void UsLobby_Unused5839E0(void) {
+}
+
+/* Makes the annex's member list again from the room's members: those whose data has a 1 where the message being
+   built ends. */
+int UsLobby_PickAnnexMembers(void) {
+    int j;
+    int found;
+
+    memset(gUsCnet.annexMembers, 0, 0x460);
+    found = 0;
+    for (j = 0; j < 4; j++) {
+        if (gUsCnet.members[j].data[US(u16, 0x37B00)] == 1) {
+            gUsCnet.annexMembers[found] = gUsCnet.members[j];
+            found++;
+        }
+    }
+    return found;
+}
+
+/* The library's notice of a chat message: kept as the last chat line and shown (event 5). */
+void UsLobby_OnChat(int unused, UsChatMessage *message) {
+    memset(&gUsChatLine, 0, 0x128);
+    gUsChatLine.kind = message->kind;
+    strncpy(gUsChatLine.id, message->id, message->idLength);
+    strncpy(gUsChatLine.text, message->data, message->size);
+    _cnetEvent_JumpCallBack(5, 0);
+}
+
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The
    Japanese job asks the server about each room in turn.
    The Japanese counterpart is __cnet_bgProg_ReadRoomAllocation in
