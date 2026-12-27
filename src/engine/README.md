@@ -21,7 +21,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | [not_sorted_yet/](not_sorted_yet) | Code whose place nobody has worked out yet | 200 |
 | [pictures_and_textures/](pictures_and_textures) | Pictures, textures and video memory | 79 |
 | [sound/](sound) | Sound effects and music | 110 |
-| [starting_up/](starting_up) | Starting the game, the options and running each frame | 322 |
+| [starting_up/](starting_up) | Starting the game, the options and running each frame | 324 |
 | [text/](text) | Fonts and writing text on the screen | 110 |
 
 Made by `tools/signs.py`.

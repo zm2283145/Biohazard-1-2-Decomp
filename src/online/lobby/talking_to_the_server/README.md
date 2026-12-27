@@ -144,7 +144,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `_cnet_RecvFromLbs_AnswerAnnexExit` | The server's answer to leaving the annex: gives the result to the request's callback |
 | `Annex_RequestPlayerCount` | Asks how many players are in the annex; the callback gets the answer |
 | `__cnet_SendReq_MatchBattleCode` | Asks for the game session (0x6915 GAMESESSION) |
-| `__cnet_SendReq_AnnexExit` | Sends the request to leave the annex (0x6211); returns the packet's sequence number |
 | `__cnet_SendReq_RoomProperty` | Asks for a room's property; returns the packet's sequence number |
 | `_cnet_RecvFromLbs_AnswerPersonalDataRegisted` | The answer to the registration of the personal data: reports the result to the request's callback |
 | `cnLBS_Read_RoomStatus` | Asks for a room's status; cb is the callback |
@@ -224,6 +223,12 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `UserSearch_RequestByIdF2` | File 2's own request to search for a player by their 6-byte id (0x6707); returns the packet's sequence number |
 | `func_00557770` | File 2's own sender of message 0x61A1, which carries no data |
 | `Cnet_GetPlazaCountF2` | Copies out the number of plazas (File 2's own copy) |
+
+### [cnlbs_annex_exit.c](cnlbs_annex_exit.c)
+
+| Function | What it does |
+|---|---|
+| `__cnet_SendReq_AnnexExit` | Sends the request to leave the annex (0x6211); returns the packet's sequence number |
 
 ### [cnlbsd.c](cnlbsd.c)
 
