@@ -334,3 +334,9 @@ main,0x373A40,gRoomStep,
 main,0x478C90,D_0048ADD0,
 main,0x52C5F0,PlayerFlag_Put,
 main,0x200F00,gGradientRectPacket,
+main,0x1AE590,expand_unicode_glyph,regional/text/unicode_text.c
+main,0x1AE730,get_next_glyph_buffer,regional/text/unicode_text.c
+main,0x1AE770,draw_unicode_text,regional/text/unicode_text.c
+main,0x1AE760,is_glyph_in_range,regional/text/unicode_text.c
+main,0x1AE9A0,measure_text_width,regional/text/text_width_f1.c
+main,0x1AEA80,measure_tagged_text_width,regional/text/text_width_f1.c
