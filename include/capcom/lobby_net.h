@@ -1,5 +1,6 @@
 #ifndef LOBBY_NET_H
 #define LOBBY_NET_H
+#include "online/cnet_west.h"
 
 #include "capcom/common_9.h"
 #include "capcom/lobby_state.h"
@@ -244,7 +245,7 @@ typedef struct NetMsg {
     s8 flag;                    /* signed: LobbyLogin_OnProgress and LobbyLevel2_OnListDone read it with lb */
     u16 n;
     u16 unk4;
-#ifdef VERSION_F1_US
+#ifdef CNET_WEST
     s32 us8;    /* US File 1: 0xC bytes (as its CNET_RES), passed by address (SLUS_207.65 _cnetEvent_JumpCallBack) */
 #endif
 } NetMsg;
@@ -313,7 +314,7 @@ typedef struct NetReq {
     /* 0x19 */ u8 unk19;                              /* cleared with the slot; no read seen */
     /* 0x1A */ u8 unk1A;                              /* cleared with the slot; no read seen */
     /* 0x1B */ u8 pad1B;
-#ifdef VERSION_F1_US
+#ifdef CNET_WEST
     u8 us1C[4];     /* US File 1: a slot is 0x20 bytes, as CnetSys_w.bg (SLUS_207.65 __cnetSub_Get_RestBgWork) */
 #endif
 } NetReq;
@@ -1025,13 +1026,13 @@ typedef struct LobbyNet {
 /* sizes: these records are read from and written to the network field by
  * field, and gLobbyNet's fields are reached by address elsewhere */
 typedef char LobbyPkt_size_check[(sizeof(LobbyPkt) == 0x310) ? 1 : -1];
-#ifdef VERSION_F1_US
+#ifdef CNET_WEST
 typedef char NetMsg_size_check[(sizeof(NetMsg) == 0xC) ? 1 : -1];
 #else
 typedef char NetMsg_size_check[(sizeof(NetMsg) == 0x6) ? 1 : -1];
 #endif
 typedef char NetBlob_size_check[(sizeof(NetBlob) == 0x8) ? 1 : -1];
-#ifdef VERSION_F1_US
+#ifdef CNET_WEST
 typedef char NetReq_size_check[(sizeof(NetReq) == 0x20) ? 1 : -1];
 #else
 typedef char NetReq_size_check[(sizeof(NetReq) == 0x1C) ? 1 : -1];
@@ -1078,7 +1079,7 @@ typedef char NetUserSearchFound_size_check[(sizeof(NetUserSearchFound) == 0x6EF4
 typedef char NetFound6416_size_check[(sizeof(NetFound6416) == 0x644) ? 1 : -1];
 typedef char NetUserFindByNameFound_size_check[(sizeof(NetUserFindByNameFound) == 0xFA4) ? 1 : -1];
 typedef char NetLevel1SearchFound_size_check[(sizeof(NetLevel1SearchFound) == 0x7214) ? 1 : -1];
-#ifndef VERSION_F1_US /* US File 1's request slots are longer; the rest of its layout is not read yet */
+#ifndef CNET_WEST /* US File 1's request slots are longer; the rest of its layout is not read yet */
 typedef char LobbyNet_size_check[(sizeof(LobbyNet) == 0x4A96C) ? 1 : -1];
 #endif
 
