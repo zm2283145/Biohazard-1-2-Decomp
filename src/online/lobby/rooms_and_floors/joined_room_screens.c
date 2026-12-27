@@ -318,7 +318,7 @@ s32 open_chat_line_on_key(void);
 #ifdef VERSION_F2
 void softkbd_try_open(void);
 
-void func_005A3680(s32);
+void ChatWindow_DrawRowsF2(s32);
 
 /* The room's ready menu: asks for the time left when told to, then lets the player confirm (go on), cancel (pick the
    last entry) or move the cursor; File 2 also opens the soft keyboard.
@@ -347,7 +347,7 @@ void service_room_ready_menu(u8 *obj) {
             cursor_nav_byte(w + NF2(0x8FF), 1, 3);
         }
     }
-    func_005A3680(2);
+    ChatWindow_DrawRowsF2(2);
 }
 #else
 /* The room's ready menu: asks for the time left when told to, then lets the player confirm (go on), cancel (pick the

@@ -1,7 +1,9 @@
 """Small synthetic examples. No discs, compilers or generated assembly required."""
+import re
 import struct
 import sys
 import unittest
+from collections import defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -16,6 +18,19 @@ from outbreak_report import classify, report, units_for
 def function(name, status, size=16):
     return dict(name=name, status=status, size=size, address=0x100000,
                 source="src/engine/files_and_disc/archive_files.c")
+
+
+class SymbolListTests(unittest.TestCase):
+    def test_an_address_has_one_name_in_a_list(self):
+        """splat stops at a list's second name for an address, so configure.py would fail in a fresh clone."""
+        root = Path(__file__).resolve().parents[1]
+        for path in sorted((root / "config").glob("*/*symbol_addrs.txt")):
+            names = defaultdict(list)
+            for line in path.read_text().splitlines():
+                if (m := re.match(r"(\w+) = 0x([0-9A-Fa-f]+);(.*)", line)) and not re.search(r"(segment|rom):", m[3]):
+                    names[int(m[2], 16)].append(m[1])
+            with self.subTest(path=str(path.relative_to(root))):
+                self.assertFalse({hex(a): n for a, n in names.items() if len(n) > 1})
 
 
 class ReportTests(unittest.TestCase):

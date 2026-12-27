@@ -38,7 +38,7 @@ void ui_draw_set_color(s32);
 void draw_lobby_text(s32 x, s32 y, s8 align, void *s);
 void PlazaList_ReadPlayerCounts(u8, u16 *);
 int sprintf(char *, const char *, ...);
-void func_005A3680(s32);
+void ChatWindow_DrawRowsF2(s32);
 void LobbyListScreen_Open(NetF2Work *);
 void Mailbox_Open(NetF2Work *);
 void FriendPage_Open(NetF2Work *);
@@ -265,7 +265,7 @@ void PlazaMenu_DrawPlayerCounts(NetWidget *w) {
             PlazaList_ReadPlayerCounts(ClassInfo_by39[0], score);
             sprintf(buf, f2_D_005F8DF8, score[0], l[0].text, l[1].text, score[1], l[0].text);
             draw_lobby_text(l->x, l->y, l->align, buf);
-            func_005A3680(0);
+            ChatWindow_DrawRowsF2(0);
         } else if ((u8)k == 1) {
             if (gChatFocus[0] == 0 && (gNetFront[0] == 2 || gNetFront[0] == 0xE)) {
                 w->drawn = 1;

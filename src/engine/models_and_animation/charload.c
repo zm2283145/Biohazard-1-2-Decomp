@@ -106,20 +106,6 @@ void set_background_colour(s32 a);
 void printf_at_in_color(s32 x, s32 y, s32 color, s32 a, const char *fmt, ...);
 void Frame_RunSystemFrames(s32 a);
 void RoomData_CopyThreeTables(void *data, RoomEffects *fx, u8 *out);
-#ifdef VERSION_F2
-extern char D_00247560[];
-#define D_00238230 D_00247560
-extern char D_00247580[];
-#define D_00238250 D_00247580
-extern char D_002475C0[];
-#define D_00238290 D_002475C0
-extern char D_002475A0[];
-#define D_00238270 D_002475A0
-extern char D_002475E0[];
-#define D_002382B0 D_002475E0
-extern char D_002475F0[];
-#define D_002382C0 D_002475F0
-#endif
 
 void load_room_effects(u8 room, u8 a, u8 b);
 extern char D_002380C0[]; /* "%03d%02d%02d.bin" */
@@ -152,11 +138,9 @@ char D_00238130[16] =
 
 #ifndef VERSION_F2
 char D_00238218[] = "objS%02d";
+#endif
 
-char D_00238230[32] = {
-    "\045\163\162\045\060\063\144\134\145\045\060\063\144\045\060\062\144\045\060\062"
-    "\144\056\142\151\156"
-};
+char D_00238230[32] = "%sr%03d\\e%03d%02d%02d.bin";
 
 char D_00238250[32] = "e%03d%02d%02d.bin";
 
@@ -167,7 +151,6 @@ char D_00238290[32] = "ROOM EFFECT OVER!! (size %x)";
 char D_002382B0[16] = "    ARE U OK?";
 
 char D_002382C0[16] = "   PUSH START";
-#endif
 
 char D_002382D0[16] = "ef%02d";
 
@@ -194,23 +177,10 @@ char D_00247540[16] = "\045\163\134\157\142\152\163\045\060\062\144\056\155\141\
 
 char D_00247550[16] = "\144\141\164\141\134\162\157\155\134\164\145\170\134\151\164";
 
-char D_00247560[32] = "%sr%03d\\e%03d%02d%02d.bin";
-
-char D_00247580[32] = "e%03d%02d%02d.bin";
-
-char D_002475A0[32] = "ROOM EFFECT OVER!! (num %d)";
-
-char D_002475C0[32] = "ROOM EFFECT OVER!! (size %x)";
-
-char D_002475E0[16] = "    ARE U OK?";
-
-char D_002475F0[16] = "   PUSH START";
-
 char D_002476E0[48] = {
     "\144\141\164\141\134\162\157\155\134\155\157\164\151\157\156\134\160\154\141\171"
     "\145\162\134\160\154\045\060\062\144\137\160\143\137\060\060\060\056\142\151\156"
 };
-#else
 #endif
 
 /* The render state models are loaded under.

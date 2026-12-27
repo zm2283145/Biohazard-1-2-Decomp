@@ -47,10 +47,10 @@ extern u8 keep_mmbb_id[], keep_mmbb_password[]; /* copies of the saved login id 
 /* The network screens' sprite sets: each sprite is ten 16-bit values (x, y, w, h, the texture's corners, the
    colour's two halves), as Monster Hunter's net_spr_data tables are. */
 #ifdef VERSION_F2
-extern s16 f2_D_005E3670[], D_005E3690[], f2_D_005E36E0[], D_005E3720[], D_005E3760[], D_005E37A0[];
-extern s16 D_005E3860[], D_005E3880[], D_005E38D0[], f2_D_005E38F0[], D_005E3920[], f2_D_005E3950[];
-extern s16 D_005E3990[], f2_D_005E39D0[], D_005E39F0[], f2_D_005E3AB0[], D_005E3AF0[], D_005E3B10[];
-extern s16 D_005E3B50[];
+extern s16 f2_D_005E3670[], D_005E4BB0[], f2_D_005E36E0[], D_005E4C40[], D_005E3760[], D_005E4CC0[];
+extern s16 D_005E4D80[], D_005E3880[], D_005E4DF0[], f2_D_005E38F0[], D_005E3920[], f2_D_005E3950[];
+extern s16 D_005E4EB0[], f2_D_005E39D0[], D_005E4F10[], f2_D_005E3AB0[], D_005E5010[], D_005E5030[];
+extern s16 D_005E5070[];
 extern u16 f2_D_005E36C0[];    /* the cursor: its texture corners are read unsigned */
 extern s32 D_005E3B70[][4];   /* a menu row's x and widths by layout */
 extern s16 D_005E3BA0[][4];   /* the dialog box's row positions by size */

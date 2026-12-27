@@ -374,7 +374,6 @@ gRoomItemId = 0x00397B46;
 // src: BEHAVIOUR gRoomItems + 0x24: ItemSlot.count, indexed by slot
 gRoomItemCount = 0x00397B64;
 // src: BEHAVIOUR the player structs, indexed by player number
-f2_D_00476FB2 = 0x00476FB2;
 gPlayers = 0x0047BD30;
 D_0048AC10 = 0x0048FE70;
 // src: BEHAVIOUR per room variant: copied to Options+0x1E
