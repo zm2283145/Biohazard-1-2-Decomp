@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -g2
+// cc: ee-gcc2.96 -O2 -G0 -g2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > PS2RNA_Init.c */
 /* CRI PS2RNA (the sound output through the IOP): starting the library and choosing the output mode.
    From a matched decomp.me scratch (decomp.me/scratch/RKO0v). */
@@ -21,22 +21,14 @@ typedef struct {
     Sint32 wksize;
 } PsmPrm;
 
-extern Char8 *volatile ps2rna_build;
 extern Sint32 ps2rna_max_voice;
-extern s32 ps2rna_psm_wksize;
-extern char *ps2rna_psm_wk0;
-extern Sint32 ps2rna_psm_wk;
-extern Sint32 ps2rna_psm_max_voice;
-extern Sint32 ps2rna_init_cnt;
-extern Sint32 ps2rna_eewk;
-extern char *ps2rna_iopwk0;
-extern Sint32 ps2rna_iopwk;
+char *ps2rna_psm_wk0 = 0;
+Sint32 ps2rna_psm_max_voice = 0;
+Sint32 ps2rna_init_cnt = 0;
+char *ps2rna_iopwk0 = 0;
 ADXDTX ps2rna_dtx = NULL;
 Sint32 ps2rna_wklen = 0;
 Sint8 ps2rna_ee_work[2256] = {0};
-extern char D_0021F380[];
-extern char D_0021F3C8[];
-extern char D_0021F3F0[];
 extern char PS2RNA_sceSifAllocIopHeap_d_ret_0x_08x[];
 
 void DTX_Init();
@@ -53,6 +45,30 @@ void ps2rna_sndcbf();
 void *memset(void *, int, unsigned int);
 void scePrintf(const char *fmt, ...);
 void *sceSifAllocIopHeap(unsigned int);
+
+#ifdef VERSION_F2
+char D_00225D30[48] = "\nPS2RNA Ver 1.21 Build:Jul 28 2003 17:50:11\n";
+
+Char8 * volatile ps2rna_build = (Char8 *volatile)D_00225D30;
+#else
+char D_0021F130[48] = "\nPS2RNA Ver 1.21 Build:Jul 28 2003 17:50:11\n";
+
+Char8 * volatile ps2rna_build = (Char8 *volatile)D_0021F130;
+#endif
+
+s32 ps2rna_psm_wksize = 0;
+
+Sint32 ps2rna_psm_wk = 0;
+
+Sint32 ps2rna_eewk = 0;
+
+Sint32 ps2rna_iopwk = 0;
+
+char D_0021F380[72] = "PS2RNA: E01112902: Failed, sceSifAllocIopHeap(%d) in PS2RNA_Init.";
+
+char D_0021F3C8[40] = "E0100302: PS2RNA_Init can't create DTX\n";
+
+char D_0021F3F0[64] = "E02041101: Failed, sceSifAllocIopHeap(%d) in PS2RNA_Init.";
 
 /* Starts the library on the first call: the stream joints, the transfer to the IOP and the IOP memory for the sound
    data. Stops for good when there is no memory. */

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > system > dtr.c */
 /* CRI DTR: copies data from one stream joint to another, between the main memory and the IOP's, by DMA.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/dtr.c. */
@@ -27,6 +27,10 @@ struct DtrObj {
 
 extern int dtr_init_cnt;
 DtrObj dtr_obj[32] = {0};
+
+char D_0021E560[24] = "\104\124\122\137\111\156\151\164\072\040\151\156\040\050\045\144\051\012";
+
+char D_0021E578[16] = "DTR_Init: out\n";
 
 /* The handle's state: 1 while it is copying, 0 when stopped. */
 // src: DW4 src/cri/dtr.c DTR_GetStat

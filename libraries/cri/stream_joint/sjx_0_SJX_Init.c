@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > stream joint > sjx_0_SJX_Init.c */
 /* CRI joint exchange between the EE and the IOP (SJX): setting it up.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sjx.c. */
@@ -19,17 +19,20 @@ enum SjxRpc {
 };
 
 extern int sjx_init_cnt;
-extern unsigned int sjx_eewk;
-extern int sjx_iopheap;
-extern unsigned int sjx_iopwk;
+int sjx_iopheap = 0;
 extern DtxObj *sjx_dtx;
 extern int sjx_wklen;
 char sjx_eewkbuf[SJX_EEWK_SIZE] = {0};
 void sjx_rcvcbf(void *obj, void *buf, int size);
 void sjx_sndcbf(void *obj, void *buf, int size);
 
-extern char D_0021F778[];
-extern char D_0021F7A8[];
+unsigned int sjx_eewk = 0;
+
+unsigned int sjx_iopwk = 0;
+
+char D_0021F778[48] = "E0100301: SJX_Init can't allocate IOP Heap\n";
+
+char D_0021F7A8[40] = "E0100302: SJX_Init can't create DTX\n";
 
 /* Sets up the exchange at the first use: its buffers on both sides, the transfer between them and the IOP's part. It
    hangs when the IOP has no memory or the transfer cannot be made. */

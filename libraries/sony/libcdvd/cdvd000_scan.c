@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01+as210 -O2 -G0
+// cc: ee-gcc2.9-991111-01+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libcdvd > cdvd000_scan.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libcdvd/cdvd000.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -20,11 +20,9 @@ typedef struct _CdSearchBuffer {
     int layer;
 } CdSearchBuffer;
 
-extern int SCE_CD_debug;
 
-extern int scmd_sema_keep_cmd;
 
-extern int ncmd_sema_keep_cmd;
+int ncmd_sema_keep_cmd = 0;
 
 extern volatile int _sceCd_ncmd_semid;
 
@@ -55,6 +53,36 @@ extern sceSifClientData cddr;
 extern int _dr_mode;
 
 void _sceCd_cd_callback(void *reason);
+
+int SCE_CD_debug = 0;
+
+int scmd_sema_keep_cmd = 0;
+
+char D_00219128[32] = "Libcdvd bind err CdSearchFile\n";
+
+char D_00219148[24] = "ee call cmd search %s\n";
+
+char D_00219160[16] = "search name %s\n";
+
+char D_00219170[16] = "search size %d\n";
+
+char D_00219180[24] = "search loc lbn %d\n";
+
+char D_00219198[40] = "Ncmd fail sema cur_cmd:%d keep_cmd:%d\n";
+
+char D_002191C0[24] = "Libcdvd bind err N CMD\n";
+
+char D_002191F8[40] = "Scmd fail sema cur_cmd:%d keep_cmd:%d\n";
+
+char D_00219220[24] = "Libcdvd bind err S cmd\n";
+
+char D_00219268[24] = "OLD DiskReady Call\n";
+
+char D_00219280[32] = "Libcdvd bind err CdDiskReady\n";
+
+char D_002192A0[24] = "DiskReady ended\n";
+
+char D_002192B8[24] = "NEW DiskReady Call\n";
 
 // src: DW4 src/sony/libcdvd/cdvd000.c _sceCd_cd_read_intr
 void _sceCd_cd_read_intr(void *param)  {

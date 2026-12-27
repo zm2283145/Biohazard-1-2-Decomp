@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01+as210 -O2 -G0
+// cc: ee-gcc2.9-991111-01+as210 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > sony > libmc2 > libmc2_own_f2.c */
 /* The small functions of File 2's memory card library (libmc2) and its Dbc socket table that no donor has: the
    table lookups and the wrappers around the sockets. Built as the library was, with the compiler of Syphon Filter's
@@ -10,6 +10,16 @@
 void func_00187F80();
 s32 func_00181D30();
 s32 sceDbcGetConnection();
+
+s32 D_00216010 = 0;
+
+char D_00229F80[32] = "Sony PS2 Memory Card Format";
+
+char D_00229FA0[16] = " 1.2.0.0";
+
+char f2_D_00229FB0[32] = "libmc2: Fatal Error [%08x]\n";
+
+char f2_D_00229FF0[16] = "** PANIC!\n";
 
 // src: SYPHON src/lib/func_002B5F48.c sceMc2CheckAsync
 s32 sceMc2CheckAsync(s32 a, s32 b) {
@@ -2052,3 +2062,7 @@ s32 func_00183570(s32 port) {
     }
     return err;
 }
+
+Mc2SockName f2_D_0022A030 = {
+    { 0x434D, 0x5332, 0x434F, 0x454B, 84 },
+};

@@ -15,57 +15,11 @@ s8 D_00218290[112] = {
     -125, -127, -124, -127, 72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
-char D_00219100[40] = "sceCdCbfunc= %d sceCdCbfunc_num= %d\n";
-
-char D_00219160[16] = "search name %s\n";
-
-char D_00219170[16] = "search size %d\n";
-
-char D_00219180[24] = "search loc lbn %d\n";
-
-char D_002191C0[24] = "Libcdvd bind err N CMD\n";
-
-char D_00219220[24] = "Libcdvd bind err S cmd\n";
-
-char D_00219280[32] = "Libcdvd bind err CdDiskReady\n";
-
-char D_002192A0[24] = "DiskReady ended\n";
-
 char D_00221BB0[48] = "\nSKG/PS2EE Ver.0.64 Build:Jul 28 2003 17:49:54\n";
-
-char D_002224B0[56] = "\nADXF/PS2EE Ver.7.10 Build:Jul 28 2003 17:49:52\n";
 
 char f2_D_00223620[56] = "\nADXENC/PS2EE Ver.1.08 Build:Jul 28 2003 17:49:56\n";
 
 char f2_D_002251A0[48] = "\nDTX Ver.1.04 Build:Jul 28 2003 17:50:08\n";
-
-char Hello_from_EE_d[24] = "Hello from EE (%d)";
-
-char f2_D_002252A0[64] = "\nDVCI/PS2EE Ver.2.64 Build:Jul 28 2003 17:50:09\n";
-
-char D_00225670[64] = "\nHTCI/PS2EE Ver.2.68 Build:Jul 28 2003 17:50:10\n";
-
-char D_0021EB50[56] = "HTCI: sceOpen failed. IOP Module version is invalid.\n";
-
-char D_0021EBB0[56] = "HTCI: sceOpen failed. file desc is insufficient.\n";
-
-char D_0021EC70[40] = "E0092709:rw is illigal.(htCiOpen)";
-
-char D_0021ECF0[40] = "E0092711:sceOpen fail.(htCiOpen)";
-
-char D_0021ED90[24] = "E0082401:handl is null.";
-
-char D_0021EE00[32] = "HTCI: \"%s\" Opened.(sceOpen)\n";
-
-char D_0021EE20[24] = "HTCI: Total %d files.\n";
-
-char D_0021EE90[32] = "HTCI: \"%s\" Closed.(sceClose)\n";
-
-char D_0021EEB0[24] = "HTCI: Total %d files\n";
-
-char D_0021EF50[48] = "E0111501:can't read filelist.(htCiLoadDirInfo)";
-
-char D_00225D30[48] = "\nPS2RNA Ver 1.21 Build:Jul 28 2003 17:50:11\n";
 
 char cri_mpv_version[80] = {
     10, 67, 82, 73, 32, 77, 80, 86, 47, 80, 83, 50, 69, 69, 32, 86, 101, 114, 46, 49, 46, 56, 54, 50, 32,
@@ -77,21 +31,6 @@ char cri_mpv_version[80] = {
 char E202231_mwPlyGetNumSkipDisp_inv_hn[56] = "E202231: mwPlyGetNumSkipDisp: handle is invalid.";
 
 char f2_D_00228400[16] = "le is invalid.";
-
-char cri_sfd_version[80] = {
-    10, 67, 82, 73, 32, 83, 70, 68, 47, 80, 83, 50, 69, 69, 32, 86, 101, 114, 46, 49, 46, 56, 54, 50, 32,
-    66, 117, 105, 108, 100, 58, 74, 117, 108, 32, 50, 57, 32, 50, 48, 48, 51, 32, 49, 53, 58, 49, 51, 58,
-    51, 53, 10, 0, 65, 112, 112, 101, 110, 100, 58, 32, 71, 67, 67, 50, 48, 57, 54, 32, 83, 67, 69, 50, 56,
-    48, 48, 10, 0, 0, 0,
-};
-
-char D_00229F80[32] = "Sony PS2 Memory Card Format";
-
-char D_00229FA0[16] = " 1.2.0.0";
-
-char f2_D_00229FB0[32] = "libmc2: Fatal Error [%08x]\n";
-
-char f2_D_00229FF0[16] = "** PANIC!\n";
 
 char D_0023DB30[48] = "../data/rom/sound/ps2/snd/%s.snd";
 

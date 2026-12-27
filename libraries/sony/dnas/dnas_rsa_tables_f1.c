@@ -151,8 +151,6 @@ extern unsigned int D_007574C8[];
 extern unsigned int D_007574E0[];
 extern unsigned int D_007574F8[];
 extern unsigned int D_00757600[];
-extern unsigned int D_00757C78[];
-extern unsigned int D_00757CA8[];
 extern unsigned int D_007588C0[];
 extern unsigned int D_00759250[];
 extern unsigned int D_00759260[];
@@ -237,27 +235,8 @@ extern unsigned int D_0075AA10[];
 extern unsigned int D_0075AA20[];
 extern unsigned int D_0075AA90[];
 extern unsigned int D_0075AAA0[];
-extern unsigned int D_00775498[];
-extern unsigned int D_007754E8[];
-extern unsigned int D_00775560[];
-extern unsigned int D_00775580[];
-extern unsigned int D_00775590[];
-extern unsigned int D_00775598[];
 extern char D_007755C8[];
 extern char D_00775B08[];
-extern unsigned int D_00775B10[];
-extern char D_00775E90[];
-extern char D_00775EA0[];
-extern char D_00775EB8[];
-extern char D_00775EC8[];
-extern char D_00775ED8[];
-extern char D_00775EE8[];
-extern unsigned int D_00775EF0[];
-extern char D_00775EF8[];
-extern char D_00775F00[];
-extern char D_00775F08[];
-extern char D_00775F18[];
-extern unsigned int D_00776090[];
 extern char D_00776238[];
 extern char D_00776258[];
 extern char D_00776260[];
@@ -484,74 +463,9 @@ extern char D_00777000[];
 extern char D_00777008[];
 extern char D_00777010[];
 extern char D_00777018[];
-extern char D_00777280[];
-extern char D_00777290[];
-extern char D_007772A0[];
-extern char D_007772B0[];
-extern char D_007772C0[];
-extern char D_007772D0[];
-extern char D_007772E8[];
-extern char D_007772F8[];
-extern char D_00777310[];
-extern char D_00777318[];
-extern char D_00777328[];
-extern char D_00777330[];
-extern char D_00777338[];
-extern char D_00777348[];
-extern char D_00777358[];
-extern char D_00777360[];
-extern char D_00777370[];
-extern char D_00777380[];
-extern char D_00777388[];
-extern char D_00777390[];
-extern char D_007773A0[];
-extern char D_007773B0[];
-extern char D_007773C0[];
-extern char D_007773D0[];
-extern char D_007773D8[];
-extern char D_007773E8[];
 extern char D_007776A0[];
 extern char D_007776D8[];
-extern char D_00777850[];
-extern unsigned int D_00777858[];
 extern char D_00777A10[];
-extern char D_00779110[];
-extern char D_00779140[];
-extern char D_00779150[];
-extern char D_00779158[];
-extern char D_00779160[];
-extern char D_00779168[];
-extern char D_00779170[];
-extern char D_00779178[];
-extern char D_00779180[];
-extern char D_00779188[];
-extern char D_00779190[];
-extern char D_00779198[];
-extern char D_007791A0[];
-extern char D_007791A8[];
-extern char D_007791B0[];
-extern char D_007791B8[];
-extern char D_007791C0[];
-extern char D_007791C8[];
-extern char D_007791D0[];
-extern char D_007791D8[];
-extern char D_007791E0[];
-extern char D_007791E8[];
-extern char D_007791F0[];
-extern char D_007791F8[];
-extern char D_00779200[];
-extern char D_00779208[];
-extern char D_00779210[];
-extern char D_00779218[];
-extern char D_00779220[];
-extern char D_00779228[];
-extern char D_00779230[];
-extern unsigned int D_00779238[];
-extern char D_00779240[];
-extern char D_00779248[];
-extern char D_00779250[];
-extern char D_00779258[];
-extern char D_00779260[];
 
 extern unsigned char D_007566FC[];
 extern unsigned char D_00756704[];
@@ -565,9 +479,6 @@ extern unsigned char D_00756894[];
 extern unsigned char D_007568B4[];
 extern unsigned char D_0075AAB8[];
 extern unsigned char D_00777028[];
-extern unsigned char D_007773F0[];
-extern unsigned char D_00779268[];
-extern unsigned char D_007792E0[];
 extern unsigned char D_00779618[];
 void func_006D58E0();
 void func_006D8E10();
@@ -600,17 +511,6 @@ void func_006DDE50();
 void func_006DDF30();
 void func_006DDF70();
 void func_006DE050();
-void func_006EDCD0();
-void func_006EE078();
-void func_006EE190();
-void func_006EE6C8();
-void func_006EF178();
-void func_006EF230();
-void func_006EF2F0();
-void func_006EF408();
-void func_006EF4C0();
-void func_006EF608();
-void func_006EF720();
 void func_006FB408();
 void func_006FB770();
 void func_006FB8D8();
@@ -2370,77 +2270,3 @@ char D_007776A0[56] = "SSLv2/3 compatablity part of SSL-C 2.1.0 06-Mar-2001";
 char D_007776D8[40] = "SSLv2 part of SSL-C 2.1.0 06-Mar-2001";
 
 char D_00777A10[40] = "SSLv3 part of SSL-C 2.1.0 06-Mar-2001";
-
-char D_00779140[16] = "RC4-64-MD5";
-
-char D_00779150[8] = "HIGH";
-
-char D_00779158[8] = "MEDIUM";
-
-char D_00779160[8] = "LOW";
-
-char D_00779168[8] = "TLSv1";
-
-char D_00779170[8] = "SSLv3";
-
-char D_00779178[8] = "SSLv2";
-
-char D_00779180[8] = "EXPORT";
-
-char D_00779188[8] = "EXP";
-
-char D_00779190[8] = "FZA";
-
-char D_00779198[8] = "ADH";
-
-char D_007791A0[8] = "RSA";
-
-char D_007791A8[8] = "NULL";
-
-char D_007791B0[8] = "SHA";
-
-char D_007791B8[8] = "SHA1";
-
-char D_007791C0[8] = "MD5";
-
-char D_007791C8[8] = "eFZA";
-
-char D_007791D0[8] = "eNULL";
-
-char D_007791D8[8] = "IDEA";
-
-char D_007791E0[8] = "RC2";
-
-char D_007791E8[8] = "RC4";
-
-char D_007791F0[8] = "3DES";
-
-char D_007791F8[8] = "DES";
-
-char D_00779200[8] = "DSS";
-
-char D_00779208[8] = "aDH";
-
-char D_00779210[8] = "aNULL";
-
-char D_00779218[8] = "aFZA";
-
-char D_00779220[8] = "aDSS";
-
-char D_00779228[8] = "aRSA";
-
-char D_00779230[8] = "EDH";
-
-unsigned int D_00779238[2] = {
-    0x00004844U, 0x00000000U,
-};
-
-char D_00779240[8] = "kFZA";
-
-char D_00779248[8] = "kEDH";
-
-char D_00779250[8] = "kDHd";
-
-char D_00779258[8] = "kDHr";
-
-char D_00779260[8] = "kRSA";

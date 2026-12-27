@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > lsc_ini.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/lsc_ini.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -17,13 +17,20 @@
 
 extern Char8* volatile lsc_build;
 
-extern Sint32 lsc_init_cnt;
 
 LSC_OBJ lsc_obj[LSC_MAX_OBJ] = {0};
 
 void lsc_EntrySvrInt();
 
 void lsc_DeleteSvrInt();
+
+Sint32 lsc_init_cnt = 0;
+
+#ifdef VERSION_F2
+char D_00225CA8[48] = "\nLSC/PS2EE Ver.2.14 Build:Jul 28 2003 17:50:11\n";
+#else
+char D_0021F0A8[48] = "\nLSC/PS2EE Ver.2.14 Build:Jul 28 2003 17:50:11\n";
+#endif
 
 // src: SF3 src/anniversary/cri/libadxe/lsc_ini.c LSC_Init
 void LSC_Init()  {

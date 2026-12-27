@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > lsc.c */
 /* CRI LSC: a list of up to 16 files that are streamed one after another without a gap.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/lsc.c. */
@@ -22,6 +22,26 @@ void LSC_UnlockCrs(LscCrs *crs);
 LscObj *lsc_Alloc(void);
 extern char D_0021EF88[];
 extern char D_0021EFB8[];
+
+LscStatFunc lsc_stat_func = 0;
+
+void *lsc_stat_usr = 0;
+
+LscErrFunc lsc_err_func __attribute__((aligned(8))) = 0;
+
+char D_0021F010[40] = {
+    "\105\060\060\061\061\072\040\111\154\154\151\147\141\154\040\160\141\162\141\155"
+    "\145\164\145\162\040\146\156\141\155\145\075\045\163\012"
+};
+
+char D_0021F080[40] = {
+    "\105\060\060\061\060\072\040\111\154\154\151\147\141\154\040\160\141\162\141\155"
+    "\145\164\145\162\040\155\151\156\075\045\144\012"
+};
+
+char D_0021F0D8[64] = "E0013: '%s' is different from entry file name.(LSC_ExecServer)\n";
+
+char D_0021F118[24] = "E0007: lsc->fp=NULL\n";
 
 /* Takes a free list that feeds the stream joint sj; reading goes on when its data falls under 80% of its size. 0 on
    an error. */
@@ -250,10 +270,10 @@ int LSC_GetFlowLimit(LscObj *lsc) {
 }
 
 extern LscStatFunc lsc_stat_func;
-extern void *lsc_stat_obj;
+void *lsc_stat_obj = 0;
 extern void *lsc_stat_usr;
 extern LscErrFunc lsc_err_func;
-extern void *lsc_err_obj;
+void *lsc_err_obj = 0;
 char lsc_err_msg[256] = {0};
 
 /* Registers the function called when a list has run out of files, with its two arguments; 0 takes it out. */

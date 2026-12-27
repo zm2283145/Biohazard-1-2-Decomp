@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > system > dtx.c */
 /* CRI DTX: blocks of data passed back and forth between the main processor and the IOP; the calls that create and
    end a transfer.
@@ -34,12 +34,14 @@ struct DtxObj {
     unsigned int dmaid;     /* 0x40 */
 };
 
-extern int dtx_def_rcvcbf_cnt;
-extern int dtx_def_sndcbf_cnt;
+int dtx_def_sndcbf_cnt = 0;
 extern sceSifClientData dtx_rpc_client;
 extern int dtx_sbuf[64];
 extern int dtx_rbuf[64];
-extern char Hello_from_EE_d[];
+
+int dtx_def_rcvcbf_cnt = 0;
+
+char Hello_from_EE_d[24] = "Hello from EE (%d)";
 
 /* Has the IOP create its side of a transfer; returns the IOP's handle. */
 // src: DW4 src/cri/dtx.c dtx_create_rmt

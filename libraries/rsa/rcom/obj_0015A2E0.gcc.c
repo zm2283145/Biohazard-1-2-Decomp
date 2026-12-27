@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > rcom > obj_0015A2E0.gcc.c */
 /* NETHTTP.BIN: SSL-C: the RSA private-key decoding table, and the callback RSA verifies with.
    From Devil May Cry 3's decomp (dmc3-decomp, CC0): src/lib/cri/cvfs/obj_0015A2E0.gcc.c. */
@@ -38,6 +38,8 @@ unsigned char D_00718730[504] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 extern int (*D_00718728)();
+
+int (*D_00718728)() = 0;
 
 // src: DMC3 src/lib/cri/cvfs/obj_0015A2E0.gcc.c func_0015A348
 void *OP_rsa_pkcs1_private_key_decode(void) {

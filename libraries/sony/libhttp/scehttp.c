@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0 -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > scehttp.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttp.c). HTTP client library: connections, request building and
    sending, response parsing (status line, headers, Keep-Alive, Content-Length and chunked bodies), redirects, and the
@@ -34,9 +34,7 @@ int DeleteSema(int id);
 
 extern int sceHTTPLibIDV[6];
 
-extern int sceHTTPLibCListSema;
 
-extern char D_0071A2E0[];
 
 int sceHTTPLibInitIO(void);
 
@@ -68,6 +66,25 @@ unsigned char g_http_char_class[256] = {
 };
 
 long http_time_elapsed(struct sceHTTPClient *conn);
+
+int sceHTTPLibCListSema = 0;
+
+char D_0071A1D0[48] =
+    "HTTP/%d.%d %d %s\0\0\0\0\0\0\0\0"
+    "HTTPS/%d.%d %d %s";
+
+char D_0071A260[16] =
+    "timeout\0"
+    "max";
+
+char D_0071A270[48] =
+    "close\0\0\0"
+    "keep-alive\0\0\0\0\0\0"
+    "Transfer-Encoding";
+
+char D_0071A2A0[16] = "chunked";
+
+char D_0071A2E0[24] = "libhttp list semaphore";
 
 /* Returns 1 if p is a non-empty RFC 2616 token. */
 // src: OPENBN src/http/scehttp.c http_is_token

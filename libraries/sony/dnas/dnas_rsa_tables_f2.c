@@ -151,8 +151,6 @@ extern unsigned int D_007432C8[];
 extern unsigned int D_007432E0[];
 extern unsigned int D_007432F8[];
 extern unsigned int D_00743400[];
-extern unsigned int D_00743A78[];
-extern unsigned int D_00743AA8[];
 extern unsigned int D_007446C0[];
 extern unsigned int D_00744ED8[];
 extern unsigned int D_00745050[];
@@ -233,27 +231,8 @@ extern unsigned int D_007467A8[];
 extern unsigned int D_007467B0[];
 extern unsigned int D_00746830[];
 extern unsigned int D_00746840[];
-extern unsigned int D_0074B798[];
-extern unsigned int D_0074B7E8[];
-extern unsigned int D_0074B860[];
-extern unsigned int D_0074B880[];
-extern unsigned int D_0074B890[];
-extern unsigned int D_0074B898[];
 extern char D_0074B8C8[];
 extern char D_0074BE08[];
-extern unsigned int D_0074BE10[];
-extern char D_0074C190[];
-extern char D_0074C1A0[];
-extern char D_0074C1B8[];
-extern char D_0074C1C8[];
-extern char D_0074C1D8[];
-extern char D_0074C1E8[];
-extern unsigned int D_0074C1F0[];
-extern char D_0074C1F8[];
-extern char D_0074C200[];
-extern char D_0074C208[];
-extern char D_0074C218[];
-extern unsigned int D_0074C390[];
 extern char D_0074C538[];
 extern char D_0074C558[];
 extern char D_0074C560[];
@@ -473,69 +452,9 @@ extern char D_0074D300[];
 extern char D_0074D308[];
 extern char D_0074D310[];
 extern char D_0074D318[];
-extern char D_0074D580[];
-extern char D_0074D590[];
-extern char D_0074D5A0[];
-extern char D_0074D5B0[];
-extern char D_0074D5C0[];
-extern char D_0074D5D0[];
-extern char D_0074D5E8[];
-extern char D_0074D5F8[];
-extern char D_0074D610[];
-extern char D_0074D618[];
-extern char D_0074D628[];
-extern char D_0074D630[];
-extern char D_0074D638[];
-extern char D_0074D648[];
-extern char D_0074D658[];
-extern char D_0074D660[];
-extern char D_0074D670[];
-extern char D_0074D680[];
-extern char D_0074D688[];
-extern char D_0074D690[];
-extern char D_0074D6A0[];
-extern char D_0074D6B0[];
-extern char D_0074D6C0[];
-extern char D_0074D6D0[];
-extern char D_0074D6D8[];
-extern char D_0074D6E8[];
 extern char D_0074D9A0[];
 extern char D_0074D9D8[];
-extern char D_0074DB50[];
-extern unsigned int D_0074DB58[];
 extern char D_0074DD10[];
-extern char D_0074F410[];
-extern char D_0074F450[];
-extern char D_0074F458[];
-extern char D_0074F460[];
-extern char D_0074F468[];
-extern char D_0074F478[];
-extern char D_0074F480[];
-extern char D_0074F488[];
-extern char D_0074F490[];
-extern char D_0074F498[];
-extern char D_0074F4A8[];
-extern char D_0074F4B0[];
-extern char D_0074F4B8[];
-extern char D_0074F4C8[];
-extern char D_0074F4D0[];
-extern char D_0074F4D8[];
-extern char D_0074F4E0[];
-extern char D_0074F4E8[];
-extern char D_0074F4F8[];
-extern char D_0074F500[];
-extern char D_0074F508[];
-extern char D_0074F510[];
-extern char D_0074F518[];
-extern char D_0074F520[];
-extern char D_0074F528[];
-extern char D_0074F530[];
-extern unsigned int D_0074F538[];
-extern char D_0074F540[];
-extern char D_0074F548[];
-extern char D_0074F550[];
-extern char D_0074F558[];
-extern char D_0074F560[];
 extern char D_0074FBF0[];
 extern unsigned int D_0074FBF8[];
 extern char D_0074FC00[];
@@ -560,13 +479,10 @@ extern char f2_D_00741E10[];
 extern unsigned int f2_D_00742490[];
 extern unsigned int f2_D_00743970[];
 extern unsigned int f2_D_00744790[];
-extern unsigned int f2_D_00744880[];
 extern unsigned int f2_D_007456E8[];
 extern unsigned int f2_D_00746780[];
 extern unsigned int f2_D_0074C2C0[];
-extern unsigned int f2_D_0074C338[];
 extern unsigned int f2_D_0074FA28[];
-extern unsigned int f2_D_0074FB38[];
 extern char f2_D_0074FBC0[];
 
 extern unsigned char D_00736564[];
@@ -581,57 +497,25 @@ extern unsigned char D_00742674[];
 extern unsigned char D_00742694[];
 extern unsigned char D_007426B4[];
 extern unsigned char D_00746858[];
-extern unsigned char D_0074B89C[];
-extern unsigned char D_0074B8E0[];
-extern unsigned char D_0074BE80[];
-extern unsigned char D_0074C220[];
 extern unsigned char D_0074C920[];
 extern unsigned char D_0074C9A0[];
 extern unsigned char D_0074CA30[];
 extern unsigned char D_0074CAB0[];
 extern unsigned char D_0074CBD0[];
 extern unsigned char D_0074D328[];
-extern unsigned char D_0074D6F0[];
-extern unsigned char D_0074F440[];
-extern unsigned char D_0074F470[];
-extern unsigned char D_0074F4A0[];
-extern unsigned char D_0074F4C0[];
-extern unsigned char D_0074F4F0[];
-extern unsigned char D_0074F568[];
-extern unsigned char D_0074F5E0[];
 extern unsigned char D_0074F918[];
 extern unsigned char D_0074FCA0[];
-void func_006C1F00();
-void func_006C1FA8();
-void func_006C2020();
-void func_006C2198();
-void func_006C2380();
-void func_006C27C8();
-void func_006C2938();
 void func_006C5018();
-void func_006C8538();
 void func_006C8548();
 void func_006C85C8();
 void func_006C8628();
 void func_006C8728();
-void func_006C97D8();
-void func_006C97F0();
-void func_006C9848();
-void func_006C98E0();
-void func_006C9960();
-void func_006C9C28();
-void func_006C9C70();
 void func_006C9DD8();
 void func_006C9DF0();
 void func_006C9E58();
 void func_006C9EF8();
 void func_006C9F80();
 void func_006CA0E8();
-void func_006CA460();
-void func_006CA520();
-void func_006CA598();
-void func_006CA898();
-void func_006CAB10();
 void func_006CCDB0();
 void func_006CCE58();
 void func_006CCE98();
@@ -662,67 +546,10 @@ void func_006CD7C8();
 void func_006CD8A8();
 void func_006CD8E8();
 void func_006CD9C8();
-void func_006CDA08();
-void func_006CDAE8();
-void func_006CDB28();
-void func_006CDBD0();
-void func_006CDC78();
-void func_006CDCD0();
-void func_006CDD48();
-void func_006CDD90();
-void func_006CDDD0();
-void func_006CDE10();
-void func_006CDE48();
-void func_006CDE78();
-void func_006CDEB8();
-void func_006CDEC8();
-void func_006CDED0();
-void func_006CDED8();
-void func_006CDEE0();
-void func_006CDEE8();
-void func_006CDEF0();
-void func_006CDEF8();
-void func_006CDF38();
-void func_006CDF70();
-void func_006CDF78();
-void func_006CDF80();
-void func_006CDFA0();
-void func_006CDFB0();
-void func_006CDFB8();
-void func_006CDFE0();
-void func_006CE008();
-void func_006CE030();
-void func_006CE068();
-void func_006CE098();
-void func_006CE0A8();
-void func_006D2290();
 void func_006D22A0();
-void func_006D2358();
 void func_006D23E0();
-void func_006D2408();
-void func_006D2418();
-void func_006D2458();
-void func_006D24A8();
-void func_006D2570();
-void func_006D25A0();
-void func_006D25B0();
 void func_006D25D0();
 void func_006D2640();
-void func_006D6040();
-void func_006D6050();
-void func_006D8990();
-void func_006D89C0();
-void func_006D8B90();
-void func_006D8B98();
-void func_006D8E70();
-void func_006D8F98();
-void func_006D90C0();
-void func_006D91F0();
-void func_006D92F0();
-void func_006D9400();
-void func_006D9608();
-void func_006D9670();
-void func_006DCB30();
 void func_006DCB40();
 void func_006DCBA8();
 void func_006DCEA8();
@@ -730,16 +557,6 @@ void func_006DCFA8();
 void func_006DD188();
 void func_006DD270();
 void func_006DD408();
-void func_006DD7B0();
-void func_006DD8C8();
-void func_006DDE00();
-void func_006DE8B0();
-void func_006DE968();
-void func_006DEA28();
-void func_006DEB40();
-void func_006DEBF8();
-void func_006DED40();
-void func_006DEE58();
 void func_006EAB40();
 void func_006EAEA8();
 void func_006EB010();
@@ -779,9 +596,6 @@ void func_006FA6C0();
 void func_006FA6D8();
 void func_006FA720();
 void func_006FA728();
-void func_007014B8();
-void func_00701598();
-void func_007017B8();
 void func_007019E8();
 void func_00701A48();
 void func_00701B50();
@@ -845,7 +659,6 @@ void func_00705990();
 void func_007059A8();
 void func_00706C90();
 void func_0070AFD8();
-void func_00712138();
 void func_00712320();
 void func_00712770();
 void func_007127D0();
@@ -2600,70 +2413,6 @@ char D_0074D9A0[56] = "SSLv2/3 compatablity part of SSL-C 2.1.0 06-Mar-2001";
 char D_0074D9D8[40] = "SSLv2 part of SSL-C 2.1.0 06-Mar-2001";
 
 char D_0074DD10[40] = "SSLv3 part of SSL-C 2.1.0 06-Mar-2001";
-
-char D_0074F450[8] = "HIGH";
-
-char D_0074F458[8] = "MEDIUM";
-
-char D_0074F460[8] = "LOW";
-
-char D_0074F468[8] = "TLSv1";
-
-char D_0074F478[8] = "SSLv2";
-
-char D_0074F480[8] = "EXPORT";
-
-char D_0074F488[8] = "EXP";
-
-char D_0074F490[8] = "FZA";
-
-char D_0074F498[8] = "ADH";
-
-char D_0074F4A8[8] = "NULL";
-
-char D_0074F4B0[8] = "SHA";
-
-char D_0074F4B8[8] = "SHA1";
-
-char D_0074F4C8[8] = "eFZA";
-
-char D_0074F4D0[8] = "eNULL";
-
-char D_0074F4D8[8] = "IDEA";
-
-char D_0074F4E0[8] = "RC2";
-
-char D_0074F4E8[8] = "RC4";
-
-char D_0074F4F8[8] = "DES";
-
-char D_0074F500[8] = "DSS";
-
-char D_0074F508[8] = "aDH";
-
-char D_0074F510[8] = "aNULL";
-
-char D_0074F518[8] = "aFZA";
-
-char D_0074F520[8] = "aDSS";
-
-char D_0074F528[8] = "aRSA";
-
-char D_0074F530[8] = "EDH";
-
-unsigned int D_0074F538[2] = {
-    0x00004844U, 0x00000000U,
-};
-
-char D_0074F540[8] = "kFZA";
-
-char D_0074F548[8] = "kEDH";
-
-char D_0074F550[8] = "kDHd";
-
-char D_0074F558[8] = "kDHr";
-
-char D_0074F560[8] = "kRSA";
 
 unsigned int f2_D_0074FA28[12] = {
     0x72632F2EU, 0x6F747079U, 0x3035782FU, 0x2E2E2F39U, 0x2F2E2E2FU, 0x70797263U, 0x782F6F74U, 0x2F393035U,

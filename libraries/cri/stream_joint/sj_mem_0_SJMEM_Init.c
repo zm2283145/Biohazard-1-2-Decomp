@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > stream joint > sj_mem_0_SJMEM_Init.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/sj_mem.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -26,9 +26,10 @@ typedef struct {
 
 #define SJMEM_MAX_OBJ 32
 
-extern Sint32 sjmem_init_cnt;
 
 SJMEM_OBJ sjmem_obj[SJMEM_MAX_OBJ] = {0};
+
+Sint32 sjmem_init_cnt = 0;
 
 // src: SF3 src/anniversary/cri/libadxe/sj_mem.c SJMEM_Init
 void SJMEM_Init()  {

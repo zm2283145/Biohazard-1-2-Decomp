@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxerrs.c */
 /* CRI ADXERR: the error reports of the ADX libraries.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxerrs.c. */
@@ -6,11 +6,12 @@
 #include "cri/svm.h"
 #include "cri/adxerrs.h"
 
-extern AdxErrFunc adxerr_func;
-extern void *adxerr_obj;
+void *adxerr_obj = 0;
 char adxerr_msg[256] = {0};
 extern char adxerr_digits[32];
 extern char D_0021B8A8[];
+
+AdxErrFunc adxerr_func = 0;
 
 /* Clears the message and the error function. */
 // src: DW4 src/cri/adxerrs.c ADXERR_Init

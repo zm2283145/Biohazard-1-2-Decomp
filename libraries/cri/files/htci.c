@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > files > htci.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/htci.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -71,15 +71,12 @@ int htCiIsExistFileOnHost(const char *name);
 
 int htCiOptFn1(void *obj, int code);
 
-extern char *volatile htci_build;
 
-extern void (*htci_err_func)(void *context, const char *message, void *detail);
+void (*htci_err_func)(void *context, const char *message, void *detail) = 0;
 
 extern void *htci_err_obj;
 
-extern int htci_lock;
-
-extern CvFsVtbl htci_vtbl;
+int htci_lock = 0;
 
 HtCiFile htci_files[13] = {0};
 
@@ -104,6 +101,99 @@ int htci_analysis_flist(char *buf, char *list, int n, int nameLen);
 void htci_init_flist(void);
 
 void htci_get_finf(const char *name, HtCiFileLoc *loc);
+
+#ifndef VERSION_F2
+HtCiFile *htCiOpen(const char *fname, void *atr, int rw);
+void htCiClose(HtCiFile *h);
+void htCiStopTr(HtCiFile *h);
+#endif
+
+#ifdef VERSION_F2
+extern CvFsVtbl htci_vtbl; /* File 2 takes some of its functions from other files */
+
+char D_00225670[64] __attribute__((aligned(16))) = "\nHTCI/PS2EE Ver.2.68 Build:Jul 28 2003 17:50:10\n";
+
+char * volatile htci_build = (char *volatile)D_00225670;
+#else
+char D_0021EA70[64] __attribute__((aligned(16))) = "\nHTCI/PS2EE Ver.2.68 Build:Jul 28 2003 17:50:10\n";
+
+char * volatile htci_build = (char *volatile)D_0021EA70;
+
+void *htci_err_obj = 0;
+
+CvFsVtbl htci_vtbl __attribute__((aligned(8))) = {
+    (void (*)(void))htCiExecServer, (void (*)(CvFsErrFn func, void *obj))htCiEntryErrFunc,
+    (int (*)(const char *path))htCiGetFileSize, 0, (int (*)(const char *fname, void *atr, int rw))htCiOpen,
+    (void (*)(int fd))htCiClose, (int (*)(int fd, int offset, int origin))htCiSeek, (int (*)(int fd))htCiTell,
+    (int (*)(int fd, int nsct, void *buf))htCiReqRd, 0, (void (*)(int fd))htCiStopTr, (int (*)(int fd))htCiGetStat,
+    (int (*)(int fd))htCiGetSctLen, 0, (int (*)(int fd))htCiGetNumTr, 0,
+    (int (*)(const char *path))htCiIsExistFileOnHost, 0, 0, 0, 0, 0, 0, 0, htCiOptFn1, 0,
+};
+#endif
+
+char D_0021EAD8[48] = "E0092704:fname is null.(htCiGetFileSize)";
+
+char D_0021EB08[32] = "HTCI: sceOpen failed. \"%s\"\n";
+
+char D_0021EB28[40] = "E0092705:sceOpen fail.(htCiGetFileSize)";
+
+char D_0021EB50[56] = "HTCI: sceOpen failed. IOP Module version is invalid.\n";
+
+char D_0021EB88[40] = "E0082101:sceOpen fail.(htCiGetFileSize)";
+
+char D_0021EBB0[56] = "HTCI: sceOpen failed. file desc is insufficient.\n";
+
+char D_0021EBE8[48] = "E0092706:sceLseek fail.(htCiGetFileSize)";
+
+char D_0021EC18[48] = "E0092707:sceClose fail.(htCiGetFileSize)";
+
+char D_0021EC48[40] = "E0092708:fname is null.(htCiOpen)";
+
+char D_0021EC70[40] = "E0092709:rw is illigal.(htCiOpen)";
+
+char D_0021EC98[48] = "E0092710:not enough handle resource.(htCiOpen)";
+
+char D_0021ECC8[40] = "HTCI: File cache was not hit. \"%s\"\n";
+
+char D_0021ECF0[40] = "E0092711:sceOpen fail.(htCiOpen)";
+
+char D_0021ED18[24] = "HTCI: Failed sceClose\n";
+
+char D_0021ED30[24] = "E0092712:handl is null.";
+
+char D_0021ED48[32] = "E0092713:nsct < 0.(htCiReqRd)";
+
+char D_0021ED68[40] = "E0092714:buf is null.(htCiReqRd)";
+
+char D_0021ED90[24] = "E0082401:handl is null.";
+
+char D_0021EDA8[32] = "HTCI: htCiStopTr timeout.\r\n";
+
+char D_0021EDD8[40] = "HTCI: \"%s\" can't Open.(sceOpen)\n";
+
+char D_0021EE00[32] = "HTCI: \"%s\" Opened.(sceOpen)\n";
+
+char D_0021EE20[24] = "HTCI: Total %d files.\n";
+
+char D_0021EE38[48] = "HTCI: Error, Can't load all cache file.%c";
+
+char D_0021EE68[40] = "HTCI: \"%s\" can't Close.(sceClose)\n";
+
+char D_0021EE90[32] = "HTCI: \"%s\" Closed.(sceClose)\n";
+
+char D_0021EEB0[24] = "HTCI: Total %d files\n";
+
+char D_0021EEC8[48] = "HTCI: Invalidate filelist buffer pointer.\r\n";
+
+char D_0021EEF8[48] = "HTCI: Invalidate filelist buffer size.\r\n";
+
+char D_0021EF28[40] = "HTCI: Can't read filelist file.(%s)\n";
+
+char D_0021EF50[48] = "E0111501:can't read filelist.(htCiLoadDirInfo)";
+
+#ifdef VERSION_F2
+void *htg_ci_err_obj = 0;
+#endif
 
 // src: DW4 src/cri/htci.c htCiGetFileSystem64
 int htCiGetFileSystem64(void)  {
@@ -464,27 +554,31 @@ long htci_get_filesize64(const char *fname)  {
 
 // src: DW4 src/cri/htci.c htci_getnumtr_upper
 int htci_getnumtr_upper(h)
-    HtCiFile *h;  {
+    HtCiFile *h;
+{
     unsigned long long size = (long long)h->done << 11;
     return (long long)(h->size < size ? h->size : size) >> 32;
 }
 
 // src: DW4 src/cri/htci.c htci_getnumtr_lower
 int htci_getnumtr_lower(h)
-    HtCiFile *h;  {
+    HtCiFile *h;
+{
     unsigned long long size = (long long)h->done << 11;
     return (int)((h->size < size ? h->size : size) & 0xFFFFFFFF);
 }
 
 // src: DW4 src/cri/htci.c htci_filesize_upper
 int htci_filesize_upper(fname)
-    const char *fname;  {
+    const char *fname;
+{
     return htci_get_filesize64(fname) >> 0x20;
 }
 
 // src: DW4 src/cri/htci.c htci_filesize_lower
 int htci_filesize_lower(fname)
-    const char *fname;  {
+    const char *fname;
+{
     return (int)(htci_get_filesize64(fname) & 0xFFFFFFFF);
 }
 

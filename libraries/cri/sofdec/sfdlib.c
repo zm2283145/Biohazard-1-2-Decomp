@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfdlib.c */
 /* CRI Sofdec library: its data, ending it and the error records.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfdlib.c. */
@@ -9,9 +9,8 @@
 #include "cri/mps_ob.h" /* Outbreak's layout */
 #include "cri/sfdply_ob.h" /* Outbreak's layout */
 
-extern char cri_sfd_version[];
 extern int SFPLY_cond_dfl[100];
-SfdPly *sfd_cur_hn = 0;
+SfdPly *sfd_cur_hn __attribute__((aligned(8))) = 0;
 SfdLibInf sfd_lib = {0};
 
 void sfd_ClearSvrCnt(SfdLibInf *lib);
@@ -19,6 +18,13 @@ void sfd_InitErr(SfdErrInf *err);
 void sfd_FinishSj(void);
 void sfd_FinishModules(void);
 void sfd_FinishOther(void);
+
+char cri_sfd_version[80] = {
+    10, 67, 82, 73, 32, 83, 70, 68, 47, 80, 83, 50, 69, 69, 32, 86, 101, 114, 46, 49, 46, 56, 54, 50, 32,
+    66, 117, 105, 108, 100, 58, 74, 117, 108, 32, 50, 57, 32, 50, 48, 48, 51, 32, 49, 53, 58, 49, 51, 58,
+    51, 53, 10, 0, 65, 112, 112, 101, 110, 100, 58, 32, 71, 67, 67, 50, 48, 57, 54, 32, 83, 67, 69, 50, 56,
+    48, 48, 10, 0, 0, 0,
+};
 
 /* The library's version text. */
 // src: DW4 src/cri/sfdlib.c SFD_GetVersionStr

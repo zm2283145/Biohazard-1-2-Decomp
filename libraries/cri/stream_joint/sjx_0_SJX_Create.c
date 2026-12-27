@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > stream joint > sjx_0_SJX_Create.c */
 /* CRI joint exchange between the EE and the IOP (SJX): making a link.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sjx.c. */
@@ -24,7 +24,11 @@ struct SjxObj {
 };
 
 SjxObj sjx_obj[SJX_MAX_OBJ] = {0};
-extern char D_0021F7D0[];
+
+char D_0021F7D0[40] = {
+    "\105\060\061\060\060\064\060\061\072\040\143\141\156\047\164\040\143\162\145\141"
+    "\164\145\040\123\112\130\040\157\146\040\111\117\120\012"
+};
 
 /* Links a line of a joint on the EE with a joint on the IOP, so that its data goes over; 0 when all 32 links are
    taken or the IOP refuses. */

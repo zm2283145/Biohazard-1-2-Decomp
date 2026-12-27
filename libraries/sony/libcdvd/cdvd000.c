@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libcdvd > cdvd000.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libcdvd/cdvd000.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -16,7 +16,7 @@ int PowerOffCB(void);
 
 extern int SCE_CD_debug;
 
-extern int cb_thid;
+int cb_thid = 0;
 
 extern volatile int cb_semid;
 
@@ -33,6 +33,12 @@ extern volatile int _sceCd_c_cb_sem;
 extern int _icmd_bind;
 
 extern CdCallback sceCdCbfunc;
+
+char D_00219100[40] = "sceCdCbfunc= %d sceCdCbfunc_num= %d\n";
+
+char D_002191D8[16] = "N cmd wait\n";
+
+char D_002191E8[16] = "S cmd wait\n";
 
 // src: SYPHON src/CW_PS2Support/gcc_wrapper_2.c Newlib_SysExit_Thunk
 void Newlib_SysExit_Thunk(int a0) {

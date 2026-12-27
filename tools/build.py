@@ -915,8 +915,9 @@ def game_tables(tables):
         if not matches:
             sys.exit(f"{obj}: invalid game table {sec} at {address:#x}")
         for idx, (s, size) in enumerate(matches):
-            align = max(aligns.get(s, 16), 4)
+            align = aligns.get(s, 16)       # a 2-byte variable may start between two words
             if idx:
+                align = max(align, 4)
                 address = (address + align - 1) & ~(align - 1)
             if size <= 0 or address % align:
                 sys.exit(f"{obj}: invalid or overlapping game table {s} at {address:#x}")

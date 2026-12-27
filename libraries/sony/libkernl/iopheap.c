@@ -34,7 +34,7 @@ extern unsigned int sdata[16];
 extern IhLoadRequest _lih_data;
 
 #ifdef VERSION_F2
-int _bind = -1;
+int _bind __attribute__((aligned(8))) = -1;
 #endif
 
 // src: DW4 src/sony/libkernl/iopheap.c sceSifAllocIopHeap

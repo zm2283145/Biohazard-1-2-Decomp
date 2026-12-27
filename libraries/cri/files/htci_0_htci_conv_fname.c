@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > files > htci_0_htci_conv_fname.c */
 /* CRI host file system (HTCI): turning a file name into the path to open.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/htci.c. */
@@ -7,7 +7,8 @@
 char htci_root_dir[264] = {0};
 char htci_prefix[40] = {0};
 int htci_is_inc_colon(const char *path);
-extern char D_0021EDC8[];
+
+char D_0021EDC8[8] = "host";
 
 /* 1 when the name starts with "host", the disk of the development PC. */
 // src: DECOMPME NDaCW.c htci_is_bgn_host

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > files > dvci_2.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/dvci.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -46,6 +46,20 @@ void dvci_call_errfn(void* obj, const Char8* msg);
 Sint32 dvCiCdSearchFile(sceCdlFILE* fp, const Char8* fname);
 
 void dvCiExecServer();
+
+char D_0021E708[48] = "E0092901:fname is null.(dvCiGetFileSize)";
+
+char D_0021E738[40] = "DVCI: sceCdSearchFile failed. \"%s\"\n";
+
+char D_0021E760[48] = "E0092902:can't find file.(dvCiGetFileSize)";
+
+char D_0021E868[24] = "E0092912:handl is null.";
+
+char D_0021E880[32] = "E0092913:nsct < 0.(dvCiReqRd)";
+
+char D_0021E8A0[40] = "E0092914:buf is null.(dvCiReqRd)";
+
+char D_0021E8C8[40] = "DVCI: dvCiStopTr timeout. (10sec)\r\n";
 
 // src: SF3 src/anniversary/cri/libadxe/dvci.c dvCiIsExistFile
 Sint32 dvCiIsExistFile(const Char8* fname)  {

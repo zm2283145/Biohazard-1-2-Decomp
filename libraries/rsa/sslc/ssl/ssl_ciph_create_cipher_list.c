@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > ssl > ssl_ciph_create_cipher_list.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol (ssl_ciph.c).
    ssl_create_cipher_list: builds the ordered cipher list from a rule string of names, aliases and hex identifiers,
@@ -227,6 +227,140 @@ void ll_append_tail();
 
 // src: OPENBN ref/sslc-2.1.0/ssl/ssl_ciph.c ssl_create_cipher_list
 #line 309
+
+#ifndef VERSION_F2
+char D_0071F2D0[16] = "RC4-64-MD5";
+
+char D_0071F2E0[16] =
+    "HIGH\0\0\0\0"
+    "MEDIUM";
+
+char D_0071F2F0[16] =
+    "LOW\0\0\0\0\0"
+    "TLSv1";
+#endif
+
+char D_0071F300[16] =
+    "SSLv3\0\0\0"
+    "SSLv2";
+
+#ifndef VERSION_F2
+char D_0071F310[16] =
+    "EXPORT\0\0"
+    "EXP";
+
+char D_0071F320[16] =
+    "FZA\0\0\0\0\0"
+    "ADH";
+#endif
+
+char D_0071F330[16] =
+    "RSA\0\0\0\0\0"
+    "NULL";
+
+#ifndef VERSION_F2
+char D_0071F340[16] =
+    "SHA\0\0\0\0\0"
+    "SHA1";
+#endif
+
+char D_0071F350[16] =
+    "MD5\0\0\0\0\0"
+    "eFZA";
+
+#ifndef VERSION_F2
+char D_0071F360[16] =
+    "eNULL\0\0\0"
+    "IDEA";
+#endif
+
+char D_0071F370[16] =
+    "RC2\0\0\0\0\0"
+    "RC4";
+
+char D_0071F380[16] =
+    "3DES\0\0\0\0"
+    "DES";
+
+char D_0071F390[16] =
+    "DSS\0\0\0\0\0"
+    "aDH";
+
+#ifdef VERSION_F2
+char D_0070E2D0[16] = "RC4-64-MD5";
+
+char D_0070E2E0[16] =
+    "HIGH\0\0\0\0"
+    "MEDIUM";
+
+char D_0070E2F0[16] =
+    "LOW\0\0\0\0\0"
+    "TLSv1";
+
+char D_0070E310[16] =
+    "EXPORT\0\0"
+    "EXP";
+
+char D_0070E320[16] =
+    "FZA\0\0\0\0\0"
+    "ADH";
+
+char D_0070E340[16] =
+    "SHA\0\0\0\0\0"
+    "SHA1";
+
+char D_0070E360[16] =
+    "eNULL\0\0\0"
+    "IDEA";
+
+char D_0070E3A0[16] =
+    "aNULL\0\0\0"
+    "aFZA";
+
+char D_0070E3B0[16] =
+    "aDSS\0\0\0\0"
+    "aRSA";
+
+char D_0070E3C0[16] = {
+    69, 68, 72, 0, 0, 0, 0, 0, 68, 72, 0, 0, 0, 0, 0, 0,
+};
+
+char D_0070E3D0[16] =
+    "kFZA\0\0\0\0"
+    "kEDH";
+
+char D_0070E3E0[16] =
+    "kDHd\0\0\0\0"
+    "kDHr";
+
+char D_0070E3F0[16] =
+    "kRSA\0\0\0\0"
+    "ALL";
+#else
+char D_0071F3A0[16] =
+    "aNULL\0\0\0"
+    "aFZA";
+
+char D_0071F3B0[8] = "aDSS";
+
+char D_0071F3B8[8] = "aRSA";
+
+char D_0071F3C0[16] = {
+    69, 68, 72, 0, 0, 0, 0, 0, 68, 72, 0, 0, 0, 0, 0, 0,
+};
+
+char D_0071F3D0[16] =
+    "kFZA\0\0\0\0"
+    "kEDH";
+
+char D_0071F3E0[16] =
+    "kDHd\0\0\0\0"
+    "kDHr";
+
+char D_0071F3F0[16] =
+    "kRSA\0\0\0\0"
+    "ALL";
+#endif
 
 STACK *ssl_create_cipher_list(ssl_method, cipher_list, cipher_list_by_id, str)
 SSL_METHOD *ssl_method;

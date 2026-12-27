@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxps2_0_adxm_SetupMwIdleThrd.c */
 /* CRI ADX on the PS2: the two idle threads.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxps2.c. */
@@ -23,6 +23,8 @@ extern volatile int adxm_id_usridle;
 int adxm_SuspendThread(int threadId);
 void adxm_mwidle_thrd(void *arg);
 void adxm_usridle_thrd(void *arg);
+
+int adxm_main_prio_def = 0;
 
 /* Creates the middleware idle thread with a 0x2000-byte stack, starts it, gives it its own priority and suspends it. */
 // src: DW4 src/cri/adxps2.c adxm_SetupMwIdleThrd
