@@ -129,7 +129,8 @@ void CngSessionStart_online(CNGP2P *p) {
    original does not. */
 
 s32 Sce_device_list[2] __attribute__((aligned(16))) = {
-    1, 5,
+    1,
+    5,
 };
 
 char lit_456_0036CE10[16] = "dev9";

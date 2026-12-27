@@ -33,7 +33,10 @@ void reset_pointer_and_dialog();
 
 #ifndef VERSION_F2
 void (*gDialogRunSteps[4])(void) = {
-    (void (*)(void))reset_pointer_and_dialog, (void (*)(void))Dialog_RunStep, (void (*)(void))Dialog_EmptyStep, NULL,
+    (void (*)(void))reset_pointer_and_dialog,
+    (void (*)(void))Dialog_RunStep,
+    (void (*)(void))Dialog_EmptyStep,
+    NULL,
 };
 #endif
 

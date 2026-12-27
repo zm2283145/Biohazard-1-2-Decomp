@@ -1,4 +1,5 @@
 // cc: mwcps2-3.0.3-020716 -O3 -str readonly
+/* FILE 2 ONLY | engine > not sorted yet > archive_pictures_f2.c */
 /* PAL File 2 has a copy of these pictures for each language. */
 #ifdef VERSION_F2_PAL
 char *localize_file_name(char *name);

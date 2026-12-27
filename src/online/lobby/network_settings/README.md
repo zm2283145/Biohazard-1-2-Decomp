@@ -332,3 +332,5 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | Function | What it does |
 |---|---|
 | `run_settings_screens` | One frame of the network settings screens: sets them up, offers the stored settings, runs the settings list and the questions on leaving |
+
+Made by `tools/signs.py`.

@@ -128,10 +128,8 @@ char gEnemyTqFileFmt[] = "%senemy.tq";
 char gEnemyTqFileFmt[] = "%senemy.tq";
 #endif
 
-char gSoundDirectory[24] = {
-    "\144\141\164\141\134\162\157\155\134\163\157\165\156\144\134\160\163\062\134\163"
-    "\156\144\134"
-};
+char gSoundDirectory[24] = {"\144\141\164\141\134\162\157\155\134\163\157\165\156\144\134\160\163\062\134\163"
+                            "\156\144\134"};
 
 char gEnemyTsbFileFmt[] = "%senemy.tsb";
 

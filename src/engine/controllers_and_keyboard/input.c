@@ -189,11 +189,11 @@ s32 is_pad_connected(s32 n) {
 
 #ifdef VERSION_F2
 PadCfg gDefaultPadConfig[1] = {
-    { 1, 0, 0, 0 },
+    {1, 0, 0, 0},
 };
 #else
 PadCfg gDefaultPadConfig[2] = {
-    { 1, 0, 0, 0 },
-    { 0, 0, 0, 0 },
+    {1, 0, 0, 0},
+    {0, 0, 0, 0},
 };
 #endif

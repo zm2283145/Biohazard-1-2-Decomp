@@ -31,8 +31,8 @@ void start_dma_send(void);
 #define DMA_TAG_END 0x70000000
 
 u32 gDmaChannelChcr[10] = {
-    0x10008000, 0x10009000, 0x1000A000, 0x1000B000, 0x1000B400, 0x1000C000, 0x1000C400, 0x1000C800, 0x1000D000,
-    0x1000D400,
+    0x10008000, 0x10009000, 0x1000A000, 0x1000B000, 0x1000B400,
+    0x1000C000, 0x1000C400, 0x1000C800, 0x1000D000, 0x1000D400,
 };
 
 /* flPS2DmaInitControl: Capcom's PS2 hardware code, DMA copy set up control.

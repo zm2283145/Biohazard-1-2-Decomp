@@ -19,9 +19,8 @@ s32 tagAct_120(u8 **cur, u8 *text);
 void apply_body_settings(void);
 void stockBgImage(char *name);
 
-char lit_458_006677A8[16] =
-    "#0000FF\0"
-    "RECT";
+char lit_458_006677A8[16] = "#0000FF\0"
+                            "RECT";
 
 /* tagAct_000: web page, handle HTML tag 000.
    <!--, <HTML ...>, <MAP ...> and ends that do nothing.

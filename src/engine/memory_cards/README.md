@@ -113,6 +113,10 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `save_screen_ask_quit_unloaded` | File 1's screen 9: asks whether to leave without loading |
 | `draw_card_message` | Draws the current message |
 | `draw_yes_no_choice` | Draws the yes/no choice, the chosen one in red |
+| `clear_loaded_save` | Empties the save read from the card: its first part and the block at 0x8390 |
+| `save_screen_clear_name` | Clears the name in the save on the card: reads the save, says so when it holds no name, asks, and writes the save back without it |
+| `check_save_name_settings` | Returns -1 when one of the 16 settings beside the save's name is out of range (0 to 2), otherwise 0 |
+| `count_save_name_bytes` | Counts the bytes in use in the save's name |
 | `load_network_card_icon_asset` | Reads the save pack (gSaveIconPackName) into buf, waiting for it, and takes the save's files from it |
 | `read_card_icon_asset` | Loads file name into buf through ADXF, waiting for it, then takes the save's files from it |
 

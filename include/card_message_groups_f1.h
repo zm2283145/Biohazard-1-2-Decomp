@@ -8,12 +8,12 @@
 
 extern char *D_0023BBDC[];      /* the empty list in BSS */
 
-/* Labels and short replies in card_message_tables_f1.c. */
+/* Labels and short replies. */
 extern char *D_00217920[], *D_0023A000[], *D_0023A008[], *D_0023A010[], *D_0023A018[];
 extern char *D_0023A020[], *D_0023A028[], *D_0023A030[], *D_0023A038[], *D_0023A040[];
 extern char *D_0023A048[], *D_0023A050[];
 
-/* Prompts in card_prompt_tables_f1.c. */
+/* Prompts. */
 extern char *D_00217950[], *D_00217970[], *D_00217990[], *D_002179A0[], *D_002179B0[];
 extern char *D_002179C0[], *D_002179E0[], *D_002179F0[], *D_00217A10[];
 
@@ -36,12 +36,12 @@ extern u32 D_00217D90[], D_00217DA8[], D_00217DC0[], D_00217DD8[], D_00217DE8[],
 
 extern char *D_0023BBDC[];      /* the empty list in BSS */
 
-/* Labels and short replies in card_message_tables_f1.c. */
+/* Labels and short replies. */
 extern char *D_00217920[], *D_0023A000[], *D_0023A008[], *D_0023A010[], *D_0023A018[];
 extern char *D_0023A020[], *D_0023A028[], *D_0023A030[], *D_0023A038[], *D_0023A040[];
 extern char *D_0023A048[], *D_0023A050[];
 
-/* Prompts in card_prompt_tables_f1.c. */
+/* Prompts. */
 extern char *D_00217950[], *D_00217970[], *D_00217990[], *D_002179A0[], *D_002179B0[];
 extern char *D_002179C0[], *D_002179E0[], *D_002179F0[], *D_00217A10[];
 

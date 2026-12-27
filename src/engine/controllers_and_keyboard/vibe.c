@@ -52,37 +52,53 @@ extern unsigned int D_002171E0[];
 
 #ifdef VERSION_F2
 unsigned int D_00217118[2] = {
-    0x00010000U, 0x9F007F00U,
+    0x00010000U,
+    0x9F007F00U,
 };
 #endif
 
 unsigned int D_00217130[4] = {
-    0x00000001U, (unsigned int)D_00217118, 0x00000000U, 0x00000000U,
+    0x00000001U,
+    (unsigned int)D_00217118,
+    0x00000000U,
+    0x00000000U,
 };
 
 #ifdef VERSION_F2
 u32 f2_D_0021C9F0[4] = {
-    0xDF00BF00U, 0x0000FF00U, 0x00000000U, 0x00000000U,
+    0xDF00BF00U,
+    0x0000FF00U,
+    0x00000000U,
+    0x00000000U,
 };
 
 unsigned int D_0021CAD0[4] = {
-    0x0000000AU, (unsigned int)f2_D_0021C9F0, 0x00000000U, 0x00000000U,
+    0x0000000AU,
+    (unsigned int)f2_D_0021C9F0,
+    0x00000000U,
+    0x00000000U,
 };
 #else
 u32 D_00217200[4] = {
-    0x0000000AU, 0x00217120U, 0x00000000U, 0x00000000U,
+    0x0000000AU,
+    0x00217120U,
+    0x00000000U,
+    0x00000000U,
 };
 #endif
 
 unsigned int D_00217210[4] = {
-    0x0000000FU, (unsigned int)D_00217124, 0x00000000U, 0x00000000U,
+    0x0000000FU,
+    (unsigned int)D_00217124,
+    0x00000000U,
+    0x00000000U,
 };
 
 #ifdef VERSION_F2
 VibStep *gVibrationPatterns[9] = {
-    (VibStep *)D_00217130, (VibStep *)D_0021CA10, (VibStep *)f2_D_0021CA20, (VibStep *)D_00217140,
-    (VibStep *)D_00217150, (VibStep *)f2_D_0021CA90, (VibStep *)D_00217170, (VibStep *)D_0021CAD0,
-    (VibStep *)D_00217210,
+    (VibStep *)D_00217130, (VibStep *)D_0021CA10, (VibStep *)f2_D_0021CA20,
+    (VibStep *)D_00217140, (VibStep *)D_00217150, (VibStep *)f2_D_0021CA90,
+    (VibStep *)D_00217170, (VibStep *)D_0021CAD0, (VibStep *)D_00217210,
 };
 #else
 VibStep *gVibrationPatterns[9] = {

@@ -225,10 +225,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 **File 2 only.**
 
-### [lobby_small_layouts_f1.c](lobby_small_layouts_f1.c)
-
-**File 1 only.**
-
 ### [lobby_small_tables_f1.c](lobby_small_tables_f1.c)
 
 **File 1 only.**

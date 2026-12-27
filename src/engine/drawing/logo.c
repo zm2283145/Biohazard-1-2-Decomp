@@ -23,10 +23,10 @@ extern Sprite2D D_002168A0;     /* the same picture and place again */
 void Frame_RunSystemFrames(s32 a);
 
 #ifndef VERSION_F2
-Sprite2D D_00216880 = { 368, 320, 256, 128, 0xFFFFFFFFU, 0, 0, 255, 127 };
+Sprite2D D_00216880 = {368, 320, 256, 128, 0xFFFFFFFFU, 0, 0, 255, 127};
 #endif
 
-Sprite2D D_002168A0 = { 368, 320, 256, 128, 0xFFFFFFFFU, 0, 0, 255, 127 };
+Sprite2D D_002168A0 = {368, 320, 256, 128, 0xFFFFFFFFU, 0, 0, 255, 127};
 
 #ifdef VERSION_F2
 Sprite2D f2_D_0021BFA0 = {
@@ -34,8 +34,8 @@ Sprite2D f2_D_0021BFA0 = {
 };
 #else
 Sprite2D D_00217340[2] = {
-    { 64, 0, 512, 448, 0xFFFFFFFFU, 0, 0, 512, 448 },
-    { 0, 0, 640, 448, 0xFFFFFFFFU, 0, 0, 512, 448 },
+    {64, 0, 512, 448, 0xFFFFFFFFU, 0, 0, 512, 448},
+    {0, 0, 640, 448, 0xFFFFFFFFU, 0, 0, 512, 448},
 };
 #endif
 

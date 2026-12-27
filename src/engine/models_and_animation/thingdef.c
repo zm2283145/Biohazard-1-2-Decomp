@@ -74,15 +74,45 @@ void service_room_sound_spatial();
 
 #ifdef VERSION_F2
 void (*D_0021C9A0[18])(RoomSound *s) = {
-    (void (*)(RoomSound *s))f2_func_001B9240, (void (*)(RoomSound *s))func_001B9520,
-    (void (*)(RoomSound *s))func_001B96E0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL,
+    (void (*)(RoomSound *s))f2_func_001B9240,
+    (void (*)(RoomSound *s))func_001B9520,
+    (void (*)(RoomSound *s))func_001B96E0,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
 };
 #else
 void (*D_002170D0[18])(RoomSound *s) = {
-    (void (*)(RoomSound *s))service_room_sound_spatial, (void (*)(RoomSound *s))service_room_sound_retrigger,
-    (void (*)(RoomSound *s))service_room_sound_following_actor, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL,
+    (void (*)(RoomSound *s))service_room_sound_spatial,
+    (void (*)(RoomSound *s))service_room_sound_retrigger,
+    (void (*)(RoomSound *s))service_room_sound_following_actor,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
 };
 #endif
 

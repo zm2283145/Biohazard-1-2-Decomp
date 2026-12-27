@@ -41,12 +41,12 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `set_active_font_palette_index` | Sets the active font's palette (CLUT) index |
 | `set_active_font_packed_rgba` | Sets the active font's colour (packed RGBA) |
 | `append_gs_image_upload_dma_packet` |  |
-| `append_font_blend_and_clamp_packet` | GS packet at the start of a list: sets the blend mode (register 0x42) and clamps texture coordinates to the glyph size (register 0x08) |
+| `append_font_blend_and_clamp_packet` |  |
 | `append_font_gs_state_packet` | The same as append_font_blend_and_clamp_packet's packet, then the Z buffer register with writes masked |
 | `append_font_palette_uploads` | Upload the palettes |
 | `set_up_picture_font_list` | Sets the second draw list up for font mode over the font file at font, with no glyph buffers of its own, and returns the font file's address |
 | `set_up_main_list_in_own_memory` |  |
-| `load_eighth_font_into_own_block` | Loads the eighth font file into its own 2.5 MB block and sets the main draw list up over it |
+| `load_eighth_font_into_own_block` |  |
 | `load_font_and_start_text_list` | Loads font file mode (its top bit set means the file is already loaded), sets the main draw list up over it and starts the text |
 | `register_unique_render_callback_up` | Adds a function to the per-frame draw callbacks (at most 8) unless it is already there |
 | `unregister_render_callback` | Removes a per-frame callback |
@@ -67,19 +67,22 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `advance_queued_text_lifetimes` | Once a frame: counts down each line's timer, fades lines in and out, and removes finished ones |
 | `read_tag` | Reads the tag that starts with `c` ("&lt;p >", "&lt;c >") into tag; s is the text after `c` |
 | `measure_first_line_half_width` | Width of a line in half-width units (tags don't count) |
-| `draw_tagged_text_runs` | Draw a string at (x, y); \n starts a new line at x |
+| `draw_tagged_text_runs` |  |
 | `remap_byte_to_extended_pair` | Gives the font code of a half-width character for fonts that are not Shift JIS: shifts the code into the font's range, with 0xA5 special |
 | `remap_single_byte_font_code` | Maps a one-byte character to a font code: Sony's ASCII-to-Shift-JIS table for encoding 0, else remap_byte_to_extended_pair |
 | `JisCell` | Glyph number of a character's JIS code: its cell within the row |
 | `map_char_pair_to_glyph_index` | The character's glyph number in the font: row \* 94 + cell of its JIS code |
 | `expand_glyph_pixels_for_frame` | The glyph's pixels, expanded into this frame's upload buffer when the font is packed |
 | `expand_glyph_2bit_to_4bit` | Expands glyph g's 2-bit pixels to 4-bit ones at dst, turned a quarter when the list's turned member is set; returns the end |
-| `append_font_texture_glyph_packet` | GS packet: upload the glyph and draw it as a sprite at the list's position |
-| `draw_text_at_cursor` | Adds a string's characters to the main list, each with a black shadow unless the list's noShadow is set, the online mode is 3 or a disabled-feature query for ... |
+| `append_font_texture_glyph_packet` |  |
+| `draw_text_at_cursor` |  |
 | `expand_glyph_pictures` | Expands the glyph pictures of s, one after another, into the buffer at p, and returns its new end |
-| `draw_text_immediately` | Draws s at the main list's pen without a shadow, as its own packet chain that is queued at once (the send-now mode), if the buffer has room |
+| `draw_text_immediately` |  |
 | `lookup_font_codepoint` | The glyph for a Unicode character: a 256-entry page table at the start of the font, then pages of 256 u16 glyph numbers (+1, 0 = none) |
-| `is_glyph_in_range` | Tells whether a glyph number is below the draw list's glyph count |
+| `is_glyph_in_range` |  |
+| `expand_unicode_glyph` |  |
+| `get_next_glyph_buffer` | The picture of a character the font leaves out: none |
+| `draw_unicode_text` | Draws UTF-8 text at the list's position, with a shadow unless that is turned off |
 | `classify_font_char_span` | Returns the number of bytes in the character at s (0 at the end), plus 0x10 when it takes two cells: every two- byte Shift JIS character, a control character, ... |
 | `func_001B5ED0` | Always answers 1 (the lobby code tests it) |
 | `func_001B5EE0` | Does nothing |
@@ -93,13 +96,13 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `set_active_font_draw_order_second_entry` | Same as set_active_font_draw_order; the lobby code calls this copy |
 | `set_second_font_clut` | Same as set_active_font_palette_index; the lobby code calls this copy |
 | `set_second_font_color` | Same as set_active_font_packed_rgba; the lobby code calls this copy |
-| `draw_text_no_shadow` | Draws s at the main list's pen without a shadow |
+| `draw_text_no_shadow` |  |
 | `draw_formatted_default_font_text` | printf through draw_text_no_shadow |
 | `begin_immediate_text_list` | Puts the main list into send-now mode: starts again from its first buffer with all of its packet space free |
-| `end_font_packet_segment` | Ends the packet at p with an end tag, queues n for the VIF1 channel, and gives where the next one goes |
+| `end_font_packet_segment` |  |
 | `draw_expanded_glyphs_with_shadow` | Draws s from glyph pictures already expanded one after another in buf: each glyph twice, first as a shadow (offset 2,2, one layer back, colour reduced to its ... |
 | `draw_debug_text` | Prints a string at the cursor, wrapping at 640 and stopping below 448 |
-| `append_atlas_glyph_sprite` | A glyph sprite of the 8x8 font sheet (16 per row) at pixels (x, y), w by h: colour, then the two corners' UV and XYZ. Returns the next packet slot |
+| `append_atlas_glyph_sprite` |  |
 
 ### [gallery_label_tables_f2.c](gallery_label_tables_f2.c)
 

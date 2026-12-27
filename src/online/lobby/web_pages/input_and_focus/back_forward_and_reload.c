@@ -26,15 +26,15 @@
 #define PAGE_OBJ(i) ((BrowserObj *)gBrowserWork->pageObj[i])
 
 StickSpeeds D_005E1A50 = {
-    { 0.0f, 2.0f, 8.0f, 12.0f },
+    {0.0f, 2.0f, 8.0f, 12.0f},
 };
 
 StickSteps D_005E1A60 = {
-    { 0, 1, 2, 3, 4, 3, 2, 1, 0, -1, -2, -3, -4, -3, -2, -1 },
+    {0, 1, 2, 3, 4, 3, 2, 1, 0, -1, -2, -3, -4, -3, -2, -1},
 };
 
 StickSteps D_005E1A70 = {
-    { -4, -3, -2, -1, 0, 1, 2, 3, 4, 3, 2, 1, 0, -1, -2, -3 },
+    {-4, -3, -2, -1, 0, 1, 2, 3, 4, 3, 2, 1, 0, -1, -2, -3},
 };
 
 /* The page's pad, stick and keys, each frame. On a page with the pointer (PAGE_STYLE_POINTER), or with the stick at

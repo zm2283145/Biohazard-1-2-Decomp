@@ -26,33 +26,66 @@ void Widget_DrawDisplayList();
 
 char D_005FD218[] = "DUMMY";
 
-char D_005FD220[16] =
-    "BODY\0\0\0\0"
-    "SIZE";
+char D_005FD220[16] = "BODY\0\0\0\0"
+                      "SIZE";
 
-char D_005FD230[16] =
-    "COLOR\0\0\0"
-    "BR";
+char D_005FD230[16] = "COLOR\0\0\0"
+                      "BR";
 
-char D_005FD240[16] =
-    "CENTER\0\0"
-    "LEFT";
+char D_005FD240[16] = "CENTER\0\0"
+                      "LEFT";
 
 u32 D_005FD260[4] = {
-    0x0000464CU, 0x00000000U, 0x00000043U, 0x00000000U,
+    0x0000464CU,
+    0x00000000U,
+    0x00000043U,
+    0x00000000U,
 };
 
-char f2_D_005FD250[16] =
-    "RIGHT\0\0\0"
-    "END";
+char f2_D_005FD250[16] = "RIGHT\0\0\0"
+                         "END";
 
 char *D_005EBE50[40] = {
-    (char *)D_005FD218, (char *)D_005FD220, (char *)D_005FD228, (char *)D_005FD230, (char *)f2_D_005FD238,
-    (char *)D_005FD240, (char *)D_005FD248, (char *)f2_D_005FD250, (char *)D_005FD258, (char *)D_005FD260,
-    (char *)D_005FD268, NULL, (char *)0x84, NULL, (char *)Widget_DrawDisplayList, (char *)0x85, NULL, NULL,
-    (char *)0x10100, NULL, NULL, (char *)0x20100, NULL, NULL, (char *)0x30100, NULL, NULL, (char *)0x6d, NULL,
-    (char *)MsgDialog_DrawLineFrame, (char *)0x6d, (char *)0x100, (char *)MsgDialog_DrawLineFrame, (char *)0xff, NULL,
-    (char *)Footer_DrawMessages, (char *)0xffff, NULL, NULL, NULL,
+    (char *)D_005FD218,
+    (char *)D_005FD220,
+    (char *)D_005FD228,
+    (char *)D_005FD230,
+    (char *)f2_D_005FD238,
+    (char *)D_005FD240,
+    (char *)D_005FD248,
+    (char *)f2_D_005FD250,
+    (char *)D_005FD258,
+    (char *)D_005FD260,
+    (char *)D_005FD268,
+    NULL,
+    (char *)0x84,
+    NULL,
+    (char *)Widget_DrawDisplayList,
+    (char *)0x85,
+    NULL,
+    NULL,
+    (char *)0x10100,
+    NULL,
+    NULL,
+    (char *)0x20100,
+    NULL,
+    NULL,
+    (char *)0x30100,
+    NULL,
+    NULL,
+    (char *)0x6d,
+    NULL,
+    (char *)MsgDialog_DrawLineFrame,
+    (char *)0x6d,
+    (char *)0x100,
+    (char *)MsgDialog_DrawLineFrame,
+    (char *)0xff,
+    NULL,
+    (char *)Footer_DrawMessages,
+    (char *)0xffff,
+    NULL,
+    NULL,
+    NULL,
 };
 
 /* Copies the message text src to dst, dropping the tags that only format it (tags 0, 1, 5, 6 and 7) and stopping at

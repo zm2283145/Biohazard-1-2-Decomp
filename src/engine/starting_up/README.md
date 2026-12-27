@@ -21,7 +21,8 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | Function | What it does |
 |---|---|
 | `func_001BBFB0` | Draws the boot notice of the screen D_00313884 names: its picture and, for screen 3, its lines of text centred on the screen |
-| `boot_sequence_step` | Steps the boot sequence through its screens and fades |
+| `clear_setup_steps` | Clears the setup screens' step and timers: this file's own copy of clear_four_option_pairs |
+| `boot_sequence_step` | the language and the refresh rate are asked for first, and a button skips a notice |
 
 ### [bootinit.c](bootinit.c)
 
@@ -166,6 +167,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `end_movie_playback` | Ends movie playback: finishes Sofdec and stops the file system's threads if they are up |
 | `service_adx_vblank` | Runs the ADX sound manager's vertical blank work when it is active |
 | `flmwFlip` | Waits for the screen's vertical blank and swaps the displayed frame |
+| `tick_sync_counter` | Asks for the display swap, or, while the delay runs, counts that down instead (File 2: not_sorted_yet/own1_f2.c) |
 | `constant_zero_leaf_1AF5C0` | Returns 0 |
 | `get_frame_seconds` | Seconds the last frame took (always 0 in this build) |
 | `disabled_positioned_debug_text_sink` | A printf-style stub: returns 1 and prints nothing |

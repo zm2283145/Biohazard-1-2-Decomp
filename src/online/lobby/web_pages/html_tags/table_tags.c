@@ -33,10 +33,10 @@ extern u8 D_005F42B8[];
 char D_005F42C0[] = "BOTTOM";
 
 HtmlKeyword tr_valign_dat[4] = {
-    { (const char *)D_005F42A8, 7, 1, { 0, 0 } },
-    { (const char *)D_005F42A0, 7, 1, { 0, 0 } },
-    { (const char *)D_005F42B8, 4, 2, { 0, 0 } },
-    { (const char *)D_005F42C0, 7, 3, { 0, 0 } },
+    {(const char *)D_005F42A8, 7, 1, {0, 0}},
+    {(const char *)D_005F42A0, 7, 1, {0, 0}},
+    {(const char *)D_005F42B8, 4, 2, {0, 0}},
+    {(const char *)D_005F42C0, 7, 3, {0, 0}},
 };
 #endif
 

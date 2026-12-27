@@ -273,6 +273,5 @@ void Yn_CopyShortened(u8 *dst, u8 *src, s32 max) {
 
 char D_005FC9A8[] = "%s";
 
-char D_005FC9B0[16] =
-    "<C3>\0\0\0\0"
-    "<C7>";
+char D_005FC9B0[16] = "<C3>\0\0\0\0"
+                      "<C7>";

@@ -12,10 +12,8 @@ s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 byNumb
 s32 rescache_lookup_current(s32 id);
 void rescache_alloc_load_variantA(s32 id, u8 *work);
 
-char D_005F80F0[32] = {
-    "\144\141\164\141\134\162\157\155\134\156\145\164\167\153\134\163\157\146\164\153"
-    "\145\171\056\164\155\062"
-};
+char D_005F80F0[32] = {"\144\141\164\141\134\162\157\155\134\156\145\164\167\153\134\163\157\146\164\153"
+                       "\145\171\056\164\155\062"};
 
 /* Clears the effect work area; the connect task registers it as its cleanup callback.
    File 1 only. */

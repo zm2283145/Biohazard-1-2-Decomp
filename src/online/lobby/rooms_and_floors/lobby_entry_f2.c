@@ -48,8 +48,8 @@ void *memcpy(void *, const void *, unsigned int);
 void Download_KeepFiles(NetF2Work *);
 
 char f2_D_005EC130[32] = {
-    37, 50, 100, 0, 0, 0, 0, 0, -125, 84, -127, 91, -125, 111, -127, 91, -106, -68, 0, 0, 0, 0, 0, 0, -125, -126,
-    -127, 91, -125, 104, 0, 0,
+    37,   50,  100, 0, 0, 0, 0, 0, -125, 84,   -127, 91, -125, 111, -127, 91,
+    -106, -68, 0,   0, 0, 0, 0, 0, -125, -126, -127, 91, -125, 104, 0,    0,
 };
 
 /* Screen step: asks the server for the plaza, enters the lobby the floor order names, shows the server's message

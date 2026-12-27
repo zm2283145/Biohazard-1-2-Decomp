@@ -76,7 +76,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Lobby_ReadLobbyJoinedUsers` | Joined users of a lobby from its table entry (n - 1) |
 | `_cnet_RecvFromLbs_BothLobbyJoinUser` | The server tells how many users a lobby has |
 | `Cnet_GetLobbyStatusAt` | A lobby's status from its table entry (n - 1) |
-| `Lobby_CopyExplanation` | Copies out a lobby's explanation text |
+| `Lobby_CopyExplanation` | a US File 1 table entry holds no explanation |
 | `_cnet_RecvFromLbs_AnswerRoomNumOfRoom` | The server answers with the number of rooms |
 | `Lobby_ReadRoomJoinedUsers` | Joined users of a room from its table entry (n - 1) |
 | `_cnet_RecvFromLbs_BothRoomJoinUser` | The server tells how many users a room has |
@@ -166,14 +166,14 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `__cnet_SetEntryFloorInfo` | The plaza (kind 0), lobby (1) or room (2) the player asked to enter is now the one the player is in |
 | `_cnet_RecvFromLbs_AnswerPlazaName` | A plaza's name: stores it in the plaza table and as the last received item |
 | `_cnet_RecvFromLbs_BothPlazaStatus` | A plaza's status: stores it in the plaza table and as the last received item |
-| `_cnet_RecvFromLbs_BothPlazaExplain` | A plaza's explanation: stores it in the plaza table |
+| `_cnet_RecvFromLbs_BothPlazaExplain` | a US File 1 table entry holds no explanation |
 | `_cnet_RecvFromLbs_AnswerLobbyName` | A lobby's name: stores it in the lobby table and as the last received item |
 | `_cnet_RecvFromLbs_BothLobbyStatus` | A lobby's status: stores it in the lobby table and as the last received item |
 | `cnLBS_Read_LobbyExplain` | Asks for a lobby's explanation; cb is the callback |
-| `_cnet_RecvFromLbs_AnswerLobbyExplain` | A lobby's explanation: stores it in the lobby table |
+| `_cnet_RecvFromLbs_AnswerLobbyExplain` | a US File 1 table entry holds no explanation |
 | `_cnet_RecvFromLbs_BothRoomStatus` | A room's status: stores it in the room table and as the last received item |
 | `_cnet_RecvFromLbs_BothRoomName` | A room's name: stores it in the room table and as the last received item |
-| `_cnet_RecvFromLbs_BothRoomExplain` | A room's explanation: stores it in the room table |
+| `_cnet_RecvFromLbs_BothRoomExplain` | a US File 1 table entry holds no explanation |
 | `cnLBS_Get_RoomProperty` | Gives a room's property |
 | `_cnet_RecvFromLbs_BothRoomProperty` | A room's property: stores it in the room table |
 | `cnLBS_Get_RoomLeaveUser` | Copies out the record of the user who left the room |

@@ -12,7 +12,9 @@ void start_message_queue(void);
 void draw_message_screen(void);
 
 Vec3 D_00353200 = {
-    0.0f, 0.0f, 1.0f,
+    0.0f,
+    0.0f,
+    1.0f,
 };
 
 /* Opens the message screen: clears the effect work, then starts its drawing and the interface's.
