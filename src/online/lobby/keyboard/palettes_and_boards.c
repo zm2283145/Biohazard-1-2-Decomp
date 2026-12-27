@@ -9,6 +9,7 @@
    Names: Capcom's, from Monster Hunter's symbol list, where the same functions come in the same order. The code was
    first written from Monster Hunter's decomp (mh1-xbox, MIT licence: LICENSES/borrowed-mh1.txt), src/main/sk/f_sk.c. */
 #include "common.h"
+#include "netwk_ver.h"
 #include "capcom/types_4.h"
 #include "keyboard_functions.h"
 #include "sce.h"
@@ -325,8 +326,13 @@ void sk_backspace(s32 unused) {
                 goto done;
             }
         } else {
+#ifdef VERSION_F1_US
+            s = (u8 *)lpSKey->text;
+            n = lpSKey->textPos;
+#else
             n = lpSKey->textPos;
             s = (u8 *)lpSKey->text;
+#endif
             if (n != 0) {
 #ifdef VERSION_F1_US
                 t = s + n;
