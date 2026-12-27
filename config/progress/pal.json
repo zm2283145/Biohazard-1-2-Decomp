@@ -1,7 +1,7 @@
 {
-  "inputs": "0b3396f00cd35c33e1bac156ae1f729a52a8c3bb79e855463096f948cc154931",
+  "inputs": "cd8d005fa7b32d5914bdfe64cde6d494cbe00b52071f0efdbd4009d76439618a",
   "tools": {
-    "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
+    "us_gameplay.py": "adfff9bc28fd49117e585a0621921c3e12b1afb653963d2fba582dc64917d850",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_functions.py": "f1d1bec59daf33c5af5d3d4a60cf7041230643290b5fd85b16713f994748b0ee",
     "region_progress.py": "dad7f80be06498d6a1c5555d0e688df56e2e9df851aeea40e3e23cd48bc1e09f"
@@ -10,10 +10,10 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "d0c7836857fc374c513def0b8241dafcc0de995a3fe8d8804354a7ce14331538",
-    "objects": "b12e85851e73a0b42d898f7be343ec2cf66d4844b07798cd1ce8cc9a6e7ee610",
+    "audit": "647486c4daf0f7e6cc6fc2013438cd660efaf0c1d0241429ca82865e78f81437",
+    "objects": "d4a7026d502439577ffd1366ba7ea140bbce059366422edc7aceeea2c160145e",
     "functions": "555db905dafb81ec5446790a49f2d9a68e236311251baa4b23ea12b1170a8689",
-    "report": "7848cc40a927394aed4e22a29a09910e233cf6f1679aeeecaef69ef7368816c0",
+    "report": "1c5140fd5822daa519449022b6132a189fe9019812b797aa1ece1c495903eedc",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -191,6 +191,11 @@
         "size": 28
       },
       {
+        "name": "Char_StepBlownAway",
+        "address": 7293648,
+        "size": 24
+      },
+      {
         "name": "Leechman_GrabMotion15",
         "address": 7293728,
         "size": 24
@@ -238,6 +243,16 @@
       {
         "name": "Crow_DiveLatchStep",
         "address": 7294448,
+        "size": 24
+      },
+      {
+        "name": "TentacleTip_ClingAndBite",
+        "address": 7294496,
+        "size": 24
+      },
+      {
+        "name": "TentacleTip_LeapToItem",
+        "address": 7294528,
         "size": 24
       },
       {
@@ -801,10 +816,10 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "c5b6ad915eddaf771a90267e0adb84f103a0af10c92bef3e8ba045ff8ae5e3f0",
-    "objects": "56a0189b2c34d6e65e9f3a5162b3c1ec12b0fae1ba971ceff310ef577d5c3b09",
-    "functions": "da92afa9f2518d29c843be281c0962a22e1a81d29e2ead20f24388042c4585d7",
-    "report": "4277ea9d51aa743d37bcb0099c1e38ca13dbd8ab563a15197634affbfba6a5c6",
+    "audit": "bf909ffa963c377aaa7c5d1df08f76212f1cb7e54e0d83eb8c094699b596cbc7",
+    "objects": "ebb1e10014c309307dbc0d75ed474550152c0cadd11811156aadc083e3d77b61",
+    "functions": "f3d5087ef53912a7b5ea9095c26b26a6bf2617de4500277ae90ac0e5597c3e5a",
+    "report": "63adff764778122fa5511a6f9230a07a9458b23e35ec5caf9d6c41a3c4f9bca9",
     "tables": [
       {
         "name": "Job_AskThenTryToOpen",
@@ -830,6 +845,11 @@
         "name": "Job_RaiseModelAsEventRuns",
         "address": 8132112,
         "size": 24
+      },
+      {
+        "name": "Job_RunPlatePuzzle",
+        "address": 8132176,
+        "size": 28
       },
       {
         "name": "Job_AskThenShowTwoCameras",
@@ -1032,6 +1052,11 @@
         "size": 48
       },
       {
+        "name": "Char_StepBlownAway",
+        "address": 8136016,
+        "size": 24
+      },
+      {
         "name": "Char_NoteMotionSource",
         "address": 8136080,
         "size": 60
@@ -1054,6 +1079,11 @@
       {
         "name": "Crow_AttackStep1",
         "address": 8136752,
+        "size": 24
+      },
+      {
+        "name": "TentacleTip_ClingAndBite",
+        "address": 8136800,
         "size": 24
       },
       {
@@ -1222,6 +1252,11 @@
         "size": 32
       },
       {
+        "name": "Enemy45_ComeThroughDoor",
+        "address": 8139040,
+        "size": 44
+      },
+      {
         "name": "func_005E9B10",
         "address": 8139088,
         "size": 24
@@ -1230,6 +1265,16 @@
         "name": "AlphaHunter_AppearAfterDelay",
         "address": 8139120,
         "size": 24
+      },
+      {
+        "name": "AlphaHunter_ComeThroughDoorB",
+        "address": 8139184,
+        "size": 52
+      },
+      {
+        "name": "AlphaHunter_ComeThroughDoor",
+        "address": 8139248,
+        "size": 52
       },
       {
         "name": "Licker_ChangeSurfaceStep",

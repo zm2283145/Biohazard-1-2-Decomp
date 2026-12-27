@@ -1,7 +1,7 @@
 {
-  "inputs": "0b3396f00cd35c33e1bac156ae1f729a52a8c3bb79e855463096f948cc154931",
+  "inputs": "cd8d005fa7b32d5914bdfe64cde6d494cbe00b52071f0efdbd4009d76439618a",
   "tools": {
-    "us_gameplay.py": "6a82bdc4b2be2ab2f7301e8cef99ea3144cd56898747fa31275a39650661f460",
+    "us_gameplay.py": "adfff9bc28fd49117e585a0621921c3e12b1afb653963d2fba582dc64917d850",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_functions.py": "f1d1bec59daf33c5af5d3d4a60cf7041230643290b5fd85b16713f994748b0ee",
     "region_progress.py": "dad7f80be06498d6a1c5555d0e688df56e2e9df851aeea40e3e23cd48bc1e09f"
@@ -10,10 +10,10 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "7468fe495d5e74d042762fed89053cc43d7772c316d54ab159dd371e3a3a1622",
-    "objects": "f9a34109aeec57c571854311d9b290538f96954c8ef457d8a9c25be10968277b",
-    "functions": "a0ef70f90bc1f1c6c21ca06fc8055642a7493735df5f80c7d64b56e24132f7cc",
-    "report": "92d5154fd2004e25ef26696986f797c088269b7663156b567a7b7cab0311c6b8",
+    "audit": "15af27dcf5b00c109e7472733011c18190dc1e852b450a56d4fe82dca6e70013",
+    "objects": "f3323ca64fc35f6cc830e2a80a8010a8e3e0854ef6743e5c0cfa3d62d325b4d9",
+    "functions": "a49fb704052f4de1f957fe81f34158c2c3a17d22594904283d21286fa0f918c0",
+    "report": "ae994400c8e5e190d32abdc58354ee038a6e4c0e716ec49bb393b83a2f4a05f3",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -226,6 +226,11 @@
         "size": 48
       },
       {
+        "name": "Char_StepBlownAway",
+        "address": 7595552,
+        "size": 24
+      },
+      {
         "name": "Leechman_GrabMotion15",
         "address": 7595632,
         "size": 24
@@ -273,6 +278,16 @@
       {
         "name": "Crow_DiveLatchStep",
         "address": 7596352,
+        "size": 24
+      },
+      {
+        "name": "TentacleTip_ClingAndBite",
+        "address": 7596400,
+        "size": 24
+      },
+      {
+        "name": "TentacleTip_LeapToItem",
+        "address": 7596432,
         "size": 24
       },
       {
@@ -626,6 +641,11 @@
         "size": 64
       },
       {
+        "name": "func_0064D140",
+        "address": 7603280,
+        "size": 64
+      },
+      {
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 7603344,
         "size": 28
@@ -901,10 +921,10 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "ec37fe459fadf286d0d1674222403f994f3072618ce4ade63a253634ed1b8302",
-    "objects": "3621b343529866272e110a9fbecb33c32839adf7e361ac4685901bd7855cf997",
-    "functions": "d157f78ca25d454bbfe11cfa1f935212b25174f8650620b1ffdbbd76b97099a2",
-    "report": "d2d76bc2fc055a1a16d00c892ff2a2145a3e285ec46e2fe8fda011f730d0441e",
+    "audit": "1653257ba259ccf71773766d4120afa9483f6335f8b476e8784946796f71d3b4",
+    "objects": "c7fcad95f5d62e300c4829db803c19b4f611a51916fd41e298e91c549e862e78",
+    "functions": "8805f301a30c02aae8283fd68f7eddb754ed5f9da1a4ef0baf82287c945f2bd7",
+    "report": "b8eb90b1cc8492238b41cc380cb3413fd1e8648bc8ecdfda51ed60e731c8091c",
     "tables": [
       {
         "name": "Job_RunCodeMenuForTwoFlags",
@@ -1117,6 +1137,11 @@
         "size": 48
       },
       {
+        "name": "Char_StepBlownAway",
+        "address": 7596320,
+        "size": 24
+      },
+      {
         "name": "Leechman_GrabMotion15",
         "address": 7596400,
         "size": 24
@@ -1164,6 +1189,16 @@
       {
         "name": "Crow_DiveLatchStep",
         "address": 7597120,
+        "size": 24
+      },
+      {
+        "name": "TentacleTip_ClingAndBite",
+        "address": 7597168,
+        "size": 24
+      },
+      {
+        "name": "TentacleTip_LeapToItem",
+        "address": 7597200,
         "size": 24
       },
       {
@@ -1512,6 +1547,11 @@
         "size": 64
       },
       {
+        "name": "func_0064D140",
+        "address": 7604048,
+        "size": 64
+      },
+      {
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 7604112,
         "size": 28
@@ -1787,10 +1827,10 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "8839518b3a5fa1da1b7a5e3f85a18738e719d0fd080b546059a4ec49ea8b2121",
-    "objects": "e832579000d687642d6fa5292d0904e64474112e15537df4ae7e85ea9ff4babd",
-    "functions": "6b6df3560be066c730e507bdb78c09b1da883fe90009d764c82d73f36c731dd7",
-    "report": "76775d87521051780767133e5f6d7f34c7020f9c7eaff4e91389e390dfb82fa7",
+    "audit": "77e77ace7fc0fca41e32b0fffcd479b39b6f172cfa4d8b01302873515e133991",
+    "objects": "3d373fc5206bb494f50e43d4359d2d61a4b1b3a32f54cbecb83a51224b992374",
+    "functions": "7b89a811838b8af25fde95ee9c08206fc2974b0eb9b2e3e3d0946bd4f61ce03e",
+    "report": "872528c037590c559431d738df3cc5da606075b7dfa26c1aa2bdda0ada61b0e6",
     "tables": [
       {
         "name": "Actor_PlaceAtSwitch",
@@ -1963,6 +2003,11 @@
         "size": 48
       },
       {
+        "name": "Char_StepBlownAway",
+        "address": 7998592,
+        "size": 24
+      },
+      {
         "name": "Char_NoteMotionSource",
         "address": 7998656,
         "size": 60
@@ -1978,6 +2023,11 @@
         "size": 52
       },
       {
+        "name": "func_005B2C80",
+        "address": 7999136,
+        "size": 28
+      },
+      {
         "name": "Crow_AttackStep0",
         "address": 7999296,
         "size": 24
@@ -1985,6 +2035,11 @@
       {
         "name": "Crow_AttackStep1",
         "address": 7999328,
+        "size": 24
+      },
+      {
+        "name": "TentacleTip_ClingAndBite",
+        "address": 7999376,
         "size": 24
       },
       {
@@ -2163,6 +2218,11 @@
         "size": 32
       },
       {
+        "name": "Enemy45_ComeThroughDoor",
+        "address": 8002304,
+        "size": 44
+      },
+      {
         "name": "func_005E9B10",
         "address": 8002352,
         "size": 24
@@ -2171,6 +2231,16 @@
         "name": "AlphaHunter_AppearAfterDelay",
         "address": 8002384,
         "size": 24
+      },
+      {
+        "name": "AlphaHunter_ComeThroughDoorB",
+        "address": 8002448,
+        "size": 52
+      },
+      {
+        "name": "AlphaHunter_ComeThroughDoor",
+        "address": 8002512,
+        "size": 52
       },
       {
         "name": "Licker_ChangeSurfaceStep",
@@ -2541,6 +2611,11 @@
         "name": "Job_RaiseModelAsEventRuns",
         "address": 8014320,
         "size": 24
+      },
+      {
+        "name": "Job_RunPlatePuzzle",
+        "address": 8014384,
+        "size": 28
       },
       {
         "name": "Job_AskThenShowTwoCameras",

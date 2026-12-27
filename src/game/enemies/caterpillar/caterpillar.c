@@ -28,14 +28,17 @@ void Caterpillar_ChooseAction(Thing *t);
    does */
 void Caterpillar_SetMotion(Thing *t, s32 motion, s32 unused, f32 start, f32 blend);
 
+typedef struct {
+    u8 act0;
+    u8 act1;
+    u8 pad2;
+    u8 ce6;
+} CaterpillarChoice;
+
 extern u8 D_0023BE68;
 extern u8 D_006D74B0[];
-extern u8 D_006D74C0[];
-extern u8 D_006D74C1[];
-extern u8 D_006D74C3[];
-extern u8 D_006D7500[];
-extern u8 D_006D7501[];
-extern u8 D_006D7503[];
+extern CaterpillarChoice D_006D74C0[];
+extern CaterpillarChoice D_006D7500[];
 s32 Caterpillar_IdleIfNotRoomOwner(Thing *t);
 extern u8 D_006D74A0[];
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
@@ -243,11 +246,11 @@ void Caterpillar_ChooseMoveStep(Thing *t) {
 void Caterpillar_ChooseAction(Thing *t) {
     if (Caterpillar_IdleIfNotRoomOwner(t) == 0) {
         D_0023BE68 = (u16)random_number(1) & 0xF;
-        t->act[0] = D_006D74C0[D_0023BE68 * 4];
-        t->act[1] = D_006D74C1[D_0023BE68 * 4];
+        t->act[0] = D_006D74C0[D_0023BE68].act0;
+        t->act[1] = D_006D74C0[D_0023BE68].act1;
         t->act[2] = 0xFF;
         t->act[3] = 0;
-        t->unkCE6 = D_006D74C3[D_0023BE68 * 4];
+        t->unkCE6 = D_006D74C0[D_0023BE68].ce6;
         t->timer1 = D_0023A8D8[(u16)random_number(1) & 3];
         t->timer1 /= gFrameStep;
     }
@@ -258,11 +261,11 @@ void Caterpillar_ChooseAction(Thing *t) {
 void Caterpillar_ChooseNearAction(Thing *t) {
     if (Caterpillar_IdleIfNotRoomOwner(t) == 0) {
         D_0023BE68 = (u16)random_number(1) & 0xF;
-        t->act[0] = D_006D7500[D_0023BE68 * 4];
-        t->act[1] = D_006D7501[D_0023BE68 * 4];
+        t->act[0] = D_006D7500[D_0023BE68].act0;
+        t->act[1] = D_006D7500[D_0023BE68].act1;
         t->act[2] = 0xFF;
         t->act[3] = 0;
-        t->unkCE6 = D_006D7503[D_0023BE68 * 4];
+        t->unkCE6 = D_006D7500[D_0023BE68].ce6;
         t->timer1 = D_0023A8D8[(u16)random_number(1) & 3];
         t->timer1 /= gFrameStep;
     }

@@ -87,6 +87,104 @@ class Function:
     ro_symbols: tuple = ()
     game: str = ""
     jp_address: int = 0
+    literals: tuple = ()
+
+
+def externalize_literals(path):
+    """Rewrite per-function 4/8-byte @<n> float/double literal relocations to undefined global symbols.
+
+    Under -sdatathreshold 0, MWCC emits non-immediate float and double constants as 4- or 8-byte
+    unrelocated .rodata/.lit4/.lit8 sections owned by local @<n> symbols. Giving each function's
+    reference its own undefined symbol lets table_matches and retail_evidence verify the exact
+    IEEE-754 bytes in the retail overlay while GNU ld resolves the HI16/LO16 pair from link.ld.
+    Returns {func_name: ((sym_name, literal_bytes), ...)}.
+    """
+    d = bytearray(Path(path).read_bytes())
+    assert d[:4] == b"\x7fELF" and d[4] == 1 and d[5] == 1, "ELF32 LE only"
+    e_shoff, = struct.unpack_from("<I", d, 0x20)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    shdrs = [list(struct.unpack_from("<10I", d, e_shoff + i * e_shentsize)) for i in range(e_shnum)]
+    shstr = bytes(d[shdrs[e_shstrndx][4]:shdrs[e_shstrndx][4] + shdrs[e_shstrndx][5]])
+
+    def sec_name(idx):
+        off = shdrs[idx][0]
+        return shstr[off:shstr.index(b"\0", off)].decode()
+
+    rel_targets = {s[7] for s in shdrs if s[1] == mwo_sections.SHT_REL}
+    sym_idx = next((i for i, s in enumerate(shdrs) if s[1] == mwo_sections.SHT_SYMTAB), None)
+    if sym_idx is None:
+        return {}
+    sym_sh = shdrs[sym_idx]
+    str_idx = sym_sh[6]
+    str_sh = shdrs[str_idx]
+    symtab = bytearray(d[sym_sh[4]:sym_sh[4] + sym_sh[5]])
+    strtab = bytearray(d[str_sh[4]:str_sh[4] + str_sh[5]])
+
+    lit_by_sym = {}
+    for k in range(len(symtab) // 16):
+        st_name, st_value, st_size, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", symtab, k * 16)
+        if st_value != 0 or st_info != mwo_sections.STT_OBJECT or not 0 < st_shndx < e_shnum:
+            continue
+        if st_shndx in rel_targets:
+            continue
+        sname = sec_name(st_shndx)
+        if sname not in (".rodata", ".lit4", ".lit8") and not sname.startswith(".rodata."):
+            continue
+        sec = shdrs[st_shndx]
+        if sec[5] not in (4, 8) or st_size not in (0, sec[5]) or sec[8] not in (4, 8):
+            continue
+        nm = strtab[st_name:strtab.index(b"\0", st_name)].decode()
+        if not nm.startswith("@"):
+            continue
+        raw = bytes(d[sec[4]:sec[4] + sec[5]])
+        if raw == bytes(len(raw)):
+            continue
+        lit_by_sym[k] = (nm[1:], raw)
+
+    if not lit_by_sym:
+        return {}
+
+    tag = re.sub(r"\W", "_", Path(path).stem)
+    out = {}
+    rewrote = False
+    for i, s in enumerate(shdrs):
+        if s[1] != mwo_sections.SHT_REL:
+            continue
+        rname = sec_name(i)
+        if not rname.startswith(".rel.text."):
+            continue
+        fn = rname[len(".rel.text."):]
+        assigned = {}
+        for off in range(s[4], s[4] + s[5], 8):
+            r_offset, r_info = struct.unpack_from("<II", d, off)
+            old_sym = r_info >> 8
+            if old_sym not in lit_by_sym:
+                continue
+            num, raw = lit_by_sym[old_sym]
+            if old_sym not in assigned:
+                new_name = f"__lit_{tag}_{fn}_{num}"
+                name_off = len(strtab)
+                strtab += new_name.encode() + b"\0"
+                new_sym_idx = len(symtab) // 16
+                symtab += struct.pack("<IIIBBH", name_off, 0, 0, 0x10, 0, 0)
+                assigned[old_sym] = (new_sym_idx, new_name, raw)
+            new_sym_idx = assigned[old_sym][0]
+            struct.pack_into("<II", d, off, r_offset, (new_sym_idx << 8) | (r_info & 0xff))
+            rewrote = True
+        if assigned:
+            out[fn] = tuple((nm, raw) for _, nm, raw in sorted(assigned.values(), key=lambda x: x[1]))
+
+    if rewrote:
+        if len(d) % 4:
+            d += bytes(4 - len(d) % 4)
+        sym_sh[4], sym_sh[5] = len(d), len(symtab)
+        d += symtab
+        str_sh[4], str_sh[5] = len(d), len(strtab)
+        d += strtab
+        for i, s in enumerate(shdrs):
+            struct.pack_into("<10I", d, e_shoff + i * e_shentsize, *s)
+        Path(path).write_bytes(d)
+    return out
 
 
 def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_enemy_ver=False, us_layout=False):
@@ -145,6 +243,7 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
             unused = [s[6:] for s in sections if s.startswith(".text.") and s[6:] not in names]
             if unused:
                 build.run([build.CROSS + "objcopy", *(f"--weaken-symbol={n}" for n in unused), obj])
+        literals_by_fn = externalize_literals(obj)
         rels = defaultdict(list)
         for line in build.run([build.CROSS + "readelf", "-Wr", obj]).splitlines():
             if line.startswith("Relocation section "):
@@ -158,11 +257,11 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
             text = ".text." + name
             table = ".rodata." + name
             code = mwo_sections.section_bytes(obj, text)
-            data = mwo_sections.section_bytes(obj, table) if table in sections else b""
+            data = mwo_sections.section_bytes(obj, table) if table in sections and rels[table] else b""
             if data and sorted(rels[table]) != [(i, "R_MIPS_32", name) for i in range(0, len(data), 4)]:
                 continue
             yield Function(name, source, obj, code, rels[text], data, local,
-                           game=game, jp_address=japanese[name])
+                           game=game, jp_address=japanese[name], literals=literals_by_fn.get(name, ()))
 
 
 def shape(code):
@@ -221,8 +320,24 @@ def references(function, block):
         return symbols
 
 
+def literals_match(f, refs, overlay, base, size):
+    """Verify every compiler-emitted 4/8-byte float or double literal against the retail data."""
+    for sym, value in f.literals:
+        target = refs.get(sym)
+        if not value or value == bytes(len(value)) or target is None or target % len(value):
+            return False
+        offset = target - base + 64
+        if not 64 + size <= offset <= len(overlay) - len(value):
+            return False
+        if overlay[offset:offset + len(value)] != value:
+            return False
+    return True
+
+
 def table_matches(f, start, refs, overlay, base, size):
-    """Check every relocated case against the disc before using a switch as evidence."""
+    """Check every relocated case and float literal against the disc before using a placement."""
+    if not literals_match(f, refs, overlay, base, size):
+        return False
     tables = [a for name, a in refs.items() if name.startswith("@")]
     if not f.table:
         return not tables
@@ -237,7 +352,7 @@ def table_matches(f, start, refs, overlay, base, size):
     return True
 
 
-def called_placements(functions, placed, base, text, starts, alignment):
+def called_placements(functions, placed, base, text, starts, alignment, overlay=None, size=None):
     """Resolve small or repeated bodies from direct calls in uniquely placed functions."""
     calls = defaultdict(lambda: defaultdict(set))
     names = defaultdict(set)
@@ -257,6 +372,8 @@ def called_placements(functions, placed, base, text, starts, alignment):
     for f in functions:
         if f.name in occupied or f.name not in calls or len(calls[f.name]) != 1 or f.table:
             continue
+        if f.literals and overlay is None:
+            continue
         (address, callers), = calls[f.name].items()
         n = len(f.code)
         if (n < 8 or address % alignment or len(names[address]) != 1
@@ -271,6 +388,8 @@ def called_placements(functions, placed, base, text, starts, alignment):
         block = text[offset:offset + n]
         refs = references(f, block)
         if refs is None or any(name.startswith(LOCAL_RODATA) for name in refs):
+            continue
+        if f.literals and not literals_match(f, refs, overlay, base, size):
             continue
         # A single caller can identify an exact, unique leaf. Repeated stubs
         # and functions with relocations require two different calling bodies.
@@ -853,12 +972,23 @@ def linked_labels(elf, module):
             for m in re.finditer(r"^\s+0x([0-9a-f]{8,16})\s+([A-Za-z_]\w*)\s*$", path.read_text(), re.M)}
 
 
-def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None, resident=None):
+def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None, resident=None, literals=None):
     """Find independent addresses for unlinked calls and tables. No donor bytes enter the link.
 
     resident, {name: address}, holds what region_objects.py confirmed while relinking the
     resident modules (main, submain, single) of the same disc. A lone reference to the same
     address is confirmed by it."""
+    if literals:
+        for name, seen in uses.items():
+            base_name, _, _ = name.partition("__")
+            val = literals.get(name) or literals.get(base_name)
+            if val is None or len(seen) != 1 or val == bytes(len(val)):
+                continue
+            (target, _), = seen.items()
+            u = target - load
+            if (target % len(val) == 0 and 64 + size <= u <= len(overlay) - len(val)
+                    and overlay[u:u + len(val)] == val):
+                yield name, target
     spec = build.VERSIONS[game]
     elf = spec["elf"]
     rows = bytematch.staged_rows(ROOT / "config/progress" / (elf + ".csv"), game)["game"]
@@ -1296,13 +1426,37 @@ def neighbour_placements(functions, placed, text, base, starts, fits, game, step
         # Several look-alikes (such as system call wrappers): the gap between the
         # neighbours must be exactly as long as in Japan, and every candidate the
         # Japanese gap holds must fit at its own Japanese distance from them.
+        in_gap = by_address[bisect_right(addresses, prev_jp):bisect_right(addresses, next_jp - 1)]
         expected = prev_us + f.jp_address - prev_jp
-        if next_us - prev_us != next_jp - prev_jp or expected not in dict(places):
+        if next_us - prev_us == next_jp - prev_jp and expected in dict(places):
+            if all(references(g, text[prev_us + g.jp_address - prev_jp - base:
+                                      prev_us + g.jp_address - prev_jp - base + len(g.code)]) is not None
+                   for g in in_gap):
+                yield expected, f, dict(places)[expected]
             continue
-        if all(references(g, text[prev_us + g.jp_address - prev_jp - base:
-                                  prev_us + g.jp_address - prev_jp - base + len(g.code)]) is not None
-               for g in by_address[bisect_right(addresses, prev_jp):bisect_right(addresses, next_jp - 1)]):
-            yield expected, f, dict(places)[expected]
+        # Under -sdatathreshold 0, consecutive look-alikes can grow while still tiling
+        # [prev_end, next_us) at exact aligned entry points with zero-filled padding.
+        cursor = (prev_end + step - 1) & ~(step - 1)
+        if text[prev_end - base:cursor - base] != bytes(cursor - prev_end) or not in_gap:
+            continue
+        slots, target_slot, ok_gap = [], None, True
+        for g in in_gap:
+            end_g = cursor + len(g.code)
+            next_slot = (end_g + step - 1) & ~(step - 1)
+            if next_slot > next_us or text[end_g - base:next_slot - base] != bytes(next_slot - end_g):
+                ok_gap = False
+                break
+            g_refs = references(g, text[cursor - base:end_g - base])
+            if g_refs is None or not fits(g, cursor, g_refs):
+                ok_gap = False
+                break
+            if g.name == f.name:
+                target_slot = cursor
+            slots.append(cursor)
+            cursor = next_slot
+        gap_starts = starts[bisect_right(starts, prev_end - 1):bisect_right(starts, next_us - 1)]
+        if ok_gap and cursor == next_us and gap_starts == slots and target_slot in dict(places):
+            yield target_slot, f, dict(places)[target_slot]
 
 
 def by_neighbours(functions, found, text, base, starts, fits, game, step=16):
@@ -1328,7 +1482,7 @@ def find_placements(functions, overlay, base, size, game=None):
     text = overlay[64:64 + size]
     starts = game_starts(base, text)
     found = list(locate(functions, overlay, base, size))
-    extra = called_placements(functions, found, base, text, starts, 16)
+    extra = called_placements(functions, found, base, text, starts, 16, overlay, size)
     found = sorted(found + list(extra), key=lambda p: p[0])
     pointers = {word for word, in struct.iter_unpack("<I", overlay[64 + size:])} | starts
 
@@ -1452,8 +1606,9 @@ def verify(version, functions, inputs, later=(), actors=(), enemy_ver=(), us_lay
     us_more = {m: loaded[m] for m in ("submain", "single") if m in loaded}
     confirmed = ROOT / "build/regions" / version / "confirmed.json"
     resident = json.loads(confirmed.read_text()) if confirmed.exists() else None
+    literals = {sym: val for _, f, _ in placements for sym, val in f.literals}
     evidence = partial(retail_evidence, spec["game"], overlay, load, size, us_main=us_main, us_more=us_more,
-                       resident=resident)
+                       resident=resident, literals=literals)
     selected = list(corroborate(placements, evidence))
     # A static helper cannot resolve to a linker-script symbol. If a helper
     # remains in retail, retain the callers that require its original object too.
