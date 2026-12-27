@@ -227,12 +227,12 @@ void Zone_MarkTouchingCharacter();
 void Zone_MarkUsedAndFlagPlayer();
 #ifdef VERSION_F2
 void CollisionProxy_StartJobOnTouch();
-void func_00567390();
+void Zone_OfferItem();
 #endif
 
 #ifdef VERSION_F2
 void (*D_006D6D40[8])(Aot *a) = {
-    (void (*)(Aot *a))func_00567390, (void (*)(Aot *a))Count_PushContact,
+    (void (*)(Aot *a))Zone_OfferItem, (void (*)(Aot *a))Count_PushContact,
     (void (*)(Aot *a))Zone_MarkTouchingCharacter, (void (*)(Aot *a))Char_TurnToGridExitSide,
     (void (*)(Aot *a))DoorZone_TouchPrompt, (void (*)(Aot *a))Zone_MarkUsedAndFlagPlayer,
     (void (*)(Aot *a))CollisionProxy_StartJobOnTouch, NULL,
@@ -278,7 +278,7 @@ f32 D_006D77B8[3] = {
 };
 
 #ifdef VERSION_F2
-u8 D_00718E30[16] = {
+u8 D_006D6D60[16] = {
     2, 2, 2, 1, 1, 5, 2, 2, 4, 4, 2, 4,
     1, 2, 0, 0,
 };

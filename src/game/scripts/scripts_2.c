@@ -187,11 +187,16 @@ void Thanatos_ScriptedPatrolWalkStep();
 void Thanatos_ScriptedRouteAheadStep();
 void func_006D1360();
 #ifdef VERSION_F2
-void func_006D0C00();
+void func_006DAF40();
 #endif
 
 void (*D_00709230[4])(Enemy *) = {
-    (void (*)(Enemy *))Thanatos_ScriptedPatrolWalkStep, (void (*)(Enemy *))func_006D0C00,
+    (void (*)(Enemy *))Thanatos_ScriptedPatrolWalkStep,
+#ifdef VERSION_F2
+    (void (*)(Enemy *))func_006DAF40,
+#else
+    (void (*)(Enemy *))func_006D0C00,
+#endif
     (void (*)(Enemy *))func_006D0A80, (void (*)(Enemy *))Thanatos_ScriptedRouteAheadStep,
 };
 

@@ -622,7 +622,7 @@ typedef struct {
 typedef struct {
     s16 v[10];
 } ItemIds10s;
-extern ItemIds6 D_007EFF40;     /* by condition, in the order asked for */
+extern ItemIds6 D_0083A200;     /* by condition, in the order asked for */
 extern ItemIds10s D_007EFF50;
 extern ItemIds2 D_0024AB58;
 s8 func_00584800(u8 slot);
@@ -639,7 +639,7 @@ s32 does_cure_help_partner(DrawObjFull *obj, u8 item) {
             return 1;
         }
         if (obj->status & 1) {
-            ItemIds6 cure = D_007EFF40;
+            ItemIds6 cure = D_0083A200;
 
             for (i = 0; i < 6; i++) {
                 if (gRoomItems[item].itemId == cure.v[D_0083A1B0[obj->character].flags & 1 ? 5 - i : i]) {

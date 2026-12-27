@@ -247,8 +247,8 @@ u8 D_006DC4D0[16] = {
 };
 
 #ifdef VERSION_F2
-u32 D_0071DEA0[4] = {
-    0x00000010U, 0x021E021EU, 0x00000010U, 0x021D021DU,
+u8 D_006DC370[16] = {
+    0x10, 0, 0, 0, 0x1E, 2, 0x1E, 2, 0x10, 0, 0, 0, 0x1D, 2, 0x1D, 2,
 };
 
 char D_00752E00[64] = "%08x : Box02A: nbSendPlayerOther 04 PLID %02d %s\n";

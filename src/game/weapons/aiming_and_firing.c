@@ -117,10 +117,16 @@ typedef struct {
 #endif
 
 #ifdef VERSION_F2
-extern unsigned char D_006F1630[];
-extern unsigned char D_006F1660[];
-extern unsigned char D_006F1690[];
-extern unsigned char D_006F16C0[];
+typedef struct {
+    u32 w0;
+    u32 w1;
+} AimAxisKeyF2;
+
+typedef struct {
+    AimAxisKeyF2 *keys;
+    s32 count;
+} AimAxisTrackF2;
+extern AimAxisTrackF2 D_006F1630[], D_006F1660[], D_006F1690[], D_006F16C0[];
 #endif
 
 u8 D_006DC420[16] = {
@@ -1979,12 +1985,6 @@ void Char_StepMultiShot(DrawObjFull *o) {
     }
 }
 
-#ifdef VERSION_F2
-typedef struct {
-    u32 w0;
-    u32 w1;
-} AimAxisKeyF2;
-#endif
 
 u8 D_006DC468[8] = {
     0x20, 0, 0, 0, 0x31, 1, 0x31, 1,
@@ -2428,14 +2428,7 @@ u8 D_006DC470[16] = {
 #endif
 
 #ifdef VERSION_F2
-typedef struct {
-    AimAxisKeyF2 *keys;
-    s32 count;
-} AimAxisTrackF2;
-#endif
-
-#ifdef VERSION_F2
-AimAxisTrackF2 D_00732620[6] = {
+AimAxisTrackF2 D_006F1630[6] = {
     { D_00731C30, 14 },
     { D_00731CA0, 15 },
     { D_00731D20, 16 },
@@ -2444,7 +2437,7 @@ AimAxisTrackF2 D_00732620[6] = {
     { D_00731BC0, 13 },
 };
 
-AimAxisTrackF2 D_00732650[6] = {
+AimAxisTrackF2 D_006F1660[6] = {
     { D_00732160, 13 },
     { D_007321D0, 13 },
     { D_00732240, 16 },
@@ -2453,7 +2446,7 @@ AimAxisTrackF2 D_00732650[6] = {
     { D_007320F0, 13 },
 };
 
-AimAxisTrackF2 D_00732680[6] = {
+AimAxisTrackF2 D_006F1690[6] = {
     { D_00731EE0, 16 },
     { D_00731F60, 12 },
     { D_00731FC0, 16 },
@@ -2462,7 +2455,7 @@ AimAxisTrackF2 D_00732680[6] = {
     { D_00731E70, 13 },
 };
 
-AimAxisTrackF2 D_007326B0[6] = {
+AimAxisTrackF2 D_006F16C0[6] = {
     { D_00732470, 18 },
     { D_00732500, 18 },
     { D_00732590, 18 },

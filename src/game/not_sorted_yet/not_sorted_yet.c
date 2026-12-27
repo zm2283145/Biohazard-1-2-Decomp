@@ -217,28 +217,28 @@ void Effect_UpdateScatteredFragment();
 #ifdef VERSION_F2
 void Effect_ReturnToPool();
 void Job_RunCountdownPuzzle();
-void func_006DF220();
-void func_006DF670();
-void func_006DF8C0();
-void func_006DFFC0();
-void func_006E0340();
-void func_006E07A0();
-void func_006E09D0();
-void func_006E0C20();
-void func_006E1080();
-void func_006E1230();
-void func_006E14B0();
-void func_006E3600();
-void func_006E3900();
-void func_006E3B50();
-void func_006E4050();
+void Job_AskThenTryToOpen();
+void Job_ShowCameraWithTwoSounds();
+void Job_RunLetterLock();
+void Job_AskThenSetFlag();
+void Job_AskWhenFlag35IsUpC();
+void Job_RaiseModelWithCamera();
+void Job_ShowCameraForASecond();
+void Job_AskWhenFlag35IsUpB();
+void Job_SwapRoomModels();
+void Job_HoldPlayerWithCamera();
+void Job_ShowModelsTurnAndMove();
+void Job_RaiseModelAsEventRuns();
+void Job_ShowDoorBlowsB();
+void Job_AskWhenTwoFlagsAreUp();
+void Job_TurnTwoModelsUntilRoll();
 void func_006E4290();
-void func_006E4390();
+void Job_SpawnEffectListThenSound();
 void func_006E4480();
-void func_006E4500();
-void func_006E46F0();
-void func_006E4B50();
-void func_006E4F50();
+void Job_ShowCameraAndPromptB();
+void Job_AskWhenFlag35IsUp();
+void Job_WatchDoorDamage();
+void Job_RollSoundAndFlag();
 void func_006E5030();
 #endif
 
@@ -249,18 +249,18 @@ void (*jtbl_006D5BD8[3])(Enemy *t) = {
 };
 
 void (*D_0074DE40[24])(Character *o) = {
-    (void (*)(Character *o))func_006DF220, (void (*)(Character *o))func_006DF670,
-    (void (*)(Character *o))func_006DF8C0, (void (*)(Character *o))func_006DFFC0,
-    (void (*)(Character *o))func_006E0340, (void (*)(Character *o))func_006E07A0,
-    (void (*)(Character *o))func_006E09D0, (void (*)(Character *o))func_006E0C20,
-    (void (*)(Character *o))func_006E1080, (void (*)(Character *o))func_006E1230,
-    (void (*)(Character *o))func_006E14B0, (void (*)(Character *o))Job_RunCountdownPuzzle,
-    (void (*)(Character *o))func_006E3600, (void (*)(Character *o))func_006E3900,
-    (void (*)(Character *o))func_006E3B50, (void (*)(Character *o))func_006E4050,
-    (void (*)(Character *o))func_006E4290, (void (*)(Character *o))func_006E4390,
-    (void (*)(Character *o))func_006E4480, (void (*)(Character *o))func_006E4500,
-    (void (*)(Character *o))func_006E46F0, (void (*)(Character *o))func_006E4B50,
-    (void (*)(Character *o))func_006E4F50, (void (*)(Character *o))func_006E5030,
+    (void (*)(Character *o))Job_AskThenTryToOpen, (void (*)(Character *o))Job_ShowCameraWithTwoSounds,
+    (void (*)(Character *o))Job_RunLetterLock, (void (*)(Character *o))Job_AskThenSetFlag,
+    (void (*)(Character *o))Job_AskWhenFlag35IsUpC, (void (*)(Character *o))Job_RaiseModelWithCamera,
+    (void (*)(Character *o))Job_ShowCameraForASecond, (void (*)(Character *o))Job_AskWhenFlag35IsUpB,
+    (void (*)(Character *o))Job_SwapRoomModels, (void (*)(Character *o))Job_HoldPlayerWithCamera,
+    (void (*)(Character *o))Job_ShowModelsTurnAndMove, (void (*)(Character *o))Job_RunCountdownPuzzle,
+    (void (*)(Character *o))Job_RaiseModelAsEventRuns, (void (*)(Character *o))Job_ShowDoorBlowsB,
+    (void (*)(Character *o))Job_AskWhenTwoFlagsAreUp, (void (*)(Character *o))Job_TurnTwoModelsUntilRoll,
+    (void (*)(Character *o))func_006E4290, (void (*)(Character *o))Job_SpawnEffectListThenSound,
+    (void (*)(Character *o))func_006E4480, (void (*)(Character *o))Job_ShowCameraAndPromptB,
+    (void (*)(Character *o))Job_AskWhenFlag35IsUp, (void (*)(Character *o))Job_WatchDoorDamage,
+    (void (*)(Character *o))Job_RollSoundAndFlag, (void (*)(Character *o))func_006E5030,
 };
 
 void (*D_0074DEA0[24])(Character *o) = {

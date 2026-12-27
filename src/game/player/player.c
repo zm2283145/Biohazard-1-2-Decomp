@@ -489,7 +489,7 @@ extern u8 Reaction21_EnterAction3Step13[];
 extern u8 func_006DEF10[];
 void Char_RunActionOneChecks();
 void actor_action_five_primary_dispatch();
-void func_00554C20();
+void Char_CheckAimStep();
 void func_00567840();
 void func_00640860();
 #endif
@@ -709,7 +709,7 @@ u16 D_006DEC10[5][2] = {
 void (*D_006DEC90[16])(Character *o) = {
     (void (*)(Character *o))func_00640860,
     (void (*)(Character *o))Char_RunActionOneChecks,
-    (void (*)(Character *o))func_00554C20,
+    (void (*)(Character *o))Char_CheckAimStep,
     (void (*)(Character *o))func_00567840,
     (void (*)(Character *o))func_00640860,
     (void (*)(Character *o))actor_action_five_primary_dispatch,

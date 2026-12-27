@@ -69,7 +69,7 @@ void Crow_RecoilAndFlyOff();
 
 void Crow_WaitReleaseTakeOff();
 
-void func_005B8C80();
+void Crow_DropToFloorF2();
 
 void tick_variant_e_stand_sequence();
 #else
@@ -81,7 +81,7 @@ void (*D_0071A1E0[8])(Enemy *t) = {
     (void (*)(Enemy *t))0x5b8520, (void (*)(Enemy *t))Crow_HurtAndTakeOffStepF2,
     (void (*)(Enemy *t))Crow_HurtAndTakeOffStepF2, (void (*)(Enemy *t))Crow_RecoilAndFlyOff,
     (void (*)(Enemy *t))Crow_DiveAndLand, (void (*)(Enemy *t))Crow_DiveAndLand,
-    (void (*)(Enemy *t))tick_variant_e_stand_sequence, (void (*)(Enemy *t))func_005B8C80,
+    (void (*)(Enemy *t))tick_variant_e_stand_sequence, (void (*)(Enemy *t))Crow_DropToFloorF2,
 };
 
 void (*D_0071A200[4])(Enemy *t) = {

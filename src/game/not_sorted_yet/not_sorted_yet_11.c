@@ -84,7 +84,7 @@ void register_unique_render_callback_up(void (*fn)(Job *j));
 void unregister_render_callback(void (*fn)(Job *j));
 
 #ifdef VERSION_F2
-extern u8 func_006E63C0[];
+extern u8 Job_AskToSetFlag[];
 
 extern u8 func_006E7BD0[];
 #else
@@ -95,7 +95,7 @@ extern u8 PoseJob_Run[];
 
 #ifdef VERSION_F2
 void (*D_006D5D30[60])(Job *j) = {
-    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))func_006E63C0,
+    (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_AskToSetFlag,
     (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
     (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
     (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear,
@@ -150,33 +150,33 @@ PicRects D_006D6820 = {
 #ifdef VERSION_F2
 extern u8 EffectJob_EndAtOnce[];
 
-extern u8 func_006E6180[];
+extern u8 Job_RollThreeDigitCode[];
 
-extern u8 func_006E6310[];
+extern u8 EffectJob_SpawnDelayedEffectsAtList[];
 
-extern u8 func_006E65C0[];
+extern u8 Job_RunThreeDigitLock[];
 
-extern u8 func_006E6C00[];
+extern u8 Job_ShowFiveModelPairs[];
 
-extern u8 func_006E6D20[];
+extern u8 Job_UseItemAtSpot[];
 
-extern u8 func_006E6F20[];
+extern u8 Job_ShowDoorDamage[];
 
-extern u8 func_006E7130[];
+extern u8 EffectJob_StartListedEffects[];
 
 extern u8 func_006E71D0[];
 
-extern u8 func_006E7250[];
+extern u8 EffectJob_SpawnEffectsAtList[];
 
-extern u8 func_006E72F0[];
+extern u8 Job_AskAndClaim[];
 
-extern u8 func_006E7510[];
+extern u8 EffectJob_SpawnTwoDelayedEffects[];
 
 extern u8 func_006E75A0[];
 
-extern u8 func_006E78B0[];
+extern u8 Job_FlagActionInZone[];
 
-extern u8 func_006E7AA0[];
+extern u8 Job_FlagPlayersLowInRooms[];
 
 extern u8 tick_record_selected_transition_channel[];
 #else
@@ -225,12 +225,12 @@ void sequence_audio35_36_after_flag2000_with_twenty_tick_gap_candidate();
 
 #ifdef VERSION_F2
 void (*D_006D5CD0[20])(Job *j) = {
-    (void (*)(Job *j))func_006E6180, (void (*)(Job *j))func_006E6310, (void (*)(Job *j))func_006E63C0,
-    (void (*)(Job *j))func_006E65C0, (void (*)(Job *j))tick_record_selected_transition_channel,
-    (void (*)(Job *j))func_006E6C00, (void (*)(Job *j))func_006E6D20, (void (*)(Job *j))EffectJob_EndAtOnce,
-    (void (*)(Job *j))func_006E6F20, (void (*)(Job *j))func_006E7130, (void (*)(Job *j))func_006E71D0,
-    (void (*)(Job *j))func_006E7250, (void (*)(Job *j))func_006E72F0, (void (*)(Job *j))func_006E7510,
-    (void (*)(Job *j))func_006E75A0, (void (*)(Job *j))func_006E78B0, (void (*)(Job *j))func_006E7AA0,
+    (void (*)(Job *j))Job_RollThreeDigitCode, (void (*)(Job *j))EffectJob_SpawnDelayedEffectsAtList, (void (*)(Job *j))Job_AskToSetFlag,
+    (void (*)(Job *j))Job_RunThreeDigitLock, (void (*)(Job *j))tick_record_selected_transition_channel,
+    (void (*)(Job *j))Job_ShowFiveModelPairs, (void (*)(Job *j))Job_UseItemAtSpot, (void (*)(Job *j))EffectJob_EndAtOnce,
+    (void (*)(Job *j))Job_ShowDoorDamage, (void (*)(Job *j))EffectJob_StartListedEffects, (void (*)(Job *j))func_006E71D0,
+    (void (*)(Job *j))EffectJob_SpawnEffectsAtList, (void (*)(Job *j))Job_AskAndClaim, (void (*)(Job *j))EffectJob_SpawnTwoDelayedEffects,
+    (void (*)(Job *j))func_006E75A0, (void (*)(Job *j))Job_FlagActionInZone, (void (*)(Job *j))Job_FlagPlayersLowInRooms,
     (void (*)(Job *j))Job_Clear, (void (*)(Job *j))Job_Clear, NULL,
 };
 #else

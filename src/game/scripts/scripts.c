@@ -266,7 +266,7 @@ void tick_request_five_prompt_flag64();
 void set_flag60_for_record_owner();
 #ifdef VERSION_F2
 void Job_EndAtOnceC();
-void func_0058FD90();
+void Job_RunClaimSteps();
 #endif
 
 #ifdef VERSION_F2
@@ -274,7 +274,7 @@ void (*D_006D67D0[12])(Job *j) = {
     (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))Job_EndAtOnceC,
     (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))set_flag60_for_record_owner,
     (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))Job_EndAtOnceC,
-    (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))func_0058FD90, (void (*)(Job *j))Job_EndAtOnceC,
+    (void (*)(Job *j))Job_EndAtOnceC, (void (*)(Job *j))Job_RunClaimSteps, (void (*)(Job *j))Job_EndAtOnceC,
 };
 #else
 void (*D_006D66F0[44])(Job *j) = {

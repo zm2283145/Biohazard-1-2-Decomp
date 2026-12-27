@@ -242,7 +242,7 @@ void (*D_00839460[12])(Character *obj) = {
 };
 #endif
 
-u32 D_00839490[16] = {
+u32 jtbl_00839490[16] = {
     (u32)steer_single_waypoint_default_action, (u32)run_waypoint_actions_1_2_8_9,
     (u32)run_waypoint_actions_1_2_8_9, (u32)run_waypoint_region_actions_3_4,
     (u32)run_waypoint_region_actions_3_4, (u32)run_waypoint_condition_action_5,

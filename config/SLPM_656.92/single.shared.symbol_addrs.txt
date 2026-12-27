@@ -567,7 +567,6 @@ steer_single_waypoint_default_action = 0x007DA860; // type:func guess
 run_waypoint_region_actions_3_4 = 0x007DAAE0; // type:func guess
 select_item_partner_action = 0x007E66A0; // type:func guess
 repeat_item_operation_bounded = 0x007E6BC0; // type:func guess
-D_00839490 = 0x007EF1A0;
 jtbl_00839490 = 0x007EF1A0;
 classify_interaction_status_from_room_masks_and_scene_slot_state_candidate = 0x00550C80; // type:func
 func_00581A00 = 0x00586500; // type:func  (GAME.BIN, the twin by func_00835DE0's call, 0.86 alike)

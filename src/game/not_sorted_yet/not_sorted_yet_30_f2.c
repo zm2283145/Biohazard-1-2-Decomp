@@ -142,7 +142,7 @@ typedef struct ProxyRec {
     s16 unk86; /* 0x86 */
 } ProxyRec;
 
-extern u8 D_00718E30[];
+extern u8 D_006D6D60[];
 Aot *Zone_Alloc(s32 at);
 ProxyRec *create_type84_proxy(ProxyRec *p);
 ProxyRec *create_inactive_type85_proxy(ProxyRec *p);
@@ -475,7 +475,7 @@ void CollisionProxy_LoadRoomRecords(u8 *list) {
         proxy->value = *(s32 *)(rec + 4);
         proxy->unk3D = 0;
         proxy->index = i + 1;
-        proxy->unk32 = D_00718E30[kind];
+        proxy->unk32 = D_006D6D60[kind];
         memcpy(proxy, rec + 8, 0x20);
         memcpy((u8 *)proxy + 0x20, rec + 0x28, 8);
         memcpy((u8 *)proxy + 0x40, rec + 0x30, 0x80);
