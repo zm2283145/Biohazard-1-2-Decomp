@@ -416,7 +416,12 @@ typedef struct UsCnet {
     CNET_PIECE room[30];
     u8 unk56E4[0x2ECF0 - 0x56E4];
     UsCnetReportPlayer report[4];
-    u8 unk2F230[0x363DC - 0x2F230];
+    u8 unk2F230[0x2F608 - 0x2F230];
+    u8 record[0x154];           /* 0x2F608 the player's record: the number of entries, then the entries */
+    u8 unk2F75C[0x31D6C - 0x2F75C];
+    u8 recordCount;             /* 0x31D6C the entries asked for: how many, */
+    u8 recordNumbers[0x30];     /* 0x31D6D and their numbers */
+    u8 unk31D9D[0x363DC - 0x31D9D];
     UsPlace games[30];
     u8 unk36814[0x37540 - 0x36814];
     UsCnetPlayer players[4];
@@ -2753,6 +2758,87 @@ void UsLobby_FinishLogin(void) {
 /* Leaves the world, then finishes the login. */
 void UsLobby_LeaveWorldThenLogin(void) {
     Snap_LeaveWorld(US(s32, 0x35500), UsLobby_FinishLogin);
+}
+
+int UsLobby_Unused584A30(void) {
+    return 0;
+}
+
+extern CNET_B1004 gUsTopInfo;                   /* 0x8A54D0 the top information the US service shows */
+/* The login buffer. On this disc it is 0x1A0 bytes after where the header's CnetSys_w.loginbuf puts it. */
+extern u8 gUsLoginBuf[];                        /* 0x673B7C */
+#define US_LOGINBUF gUsLoginBuf
+
+/* Reads the top information; cb is the callback. The US service has it already, so this copies it and reports
+   success at once. The original clears the buffers twice. Returns 0, or -1 when no request slot is free.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server/cnlbsf.c. */
+int cnLBS_Read_TopInformation(cb)
+int cb; {
+    int slot = __cnetSub_Set_BgProcess(1, 0, cb);
+
+    CnetSys_w.xff0 = 0;
+    CnetSys_w.xff4 = 0x1000;
+    CnetSys_w.xff8 = US_LOGINBUF;
+    memset(&CnetSys_w.topinfo, 0, sizeof(CnetSys_w.topinfo));
+    memset(US_LOGINBUF, 0, 0x2000);
+    CnetSys_w.xff0 = 0;
+    CnetSys_w.xff4 = 0x1000;
+    CnetSys_w.xff8 = US_LOGINBUF;
+    memset(&CnetSys_w.topinfo, 0, sizeof(CnetSys_w.topinfo));
+    memset(US_LOGINBUF, 0, 0x2000);
+    if (slot != -1) {
+        CnetSys_w.rres = 0;
+        CnetSys_w.topinfo = gUsTopInfo;
+        UsLobby_ReportResult(cb);
+        return 0;
+    }
+    return -1;
+}
+
+/* The player's settings for the US service, 0x9C bytes. */
+typedef struct UsSettings {
+    s32 words[0x27];
+} UsSettings;
+
+/* Keeps the player's settings. */
+void UsLobby_SetSettings(UsSettings *settings) {
+    US(UsSettings, 0x1670) = *settings;
+}
+
+/* Asks for n entries of the player's record by their numbers; cb is the callback. The US service has no record:
+   this notes the numbers (one at most), clears the record and reports success at once. Returns 0, or -1 while burst
+   job 8 is running.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server. */
+int cnLBS_Read_PersonalRecord(u8 n, u8 *numbers, void (*cb)()) {
+    CNET_BURST *b = &CnetSys_w.burst[8];
+    CNET_RES res;
+    int i;
+
+    if (CnetSys_w.burst[8].state == 0) {
+        memset(gUsCnet.recordNumbers, 0, 1);
+        memset(gUsCnet.record, 0, 0x154);
+        if (n > 1) {
+            n = 1;
+        }
+        gUsCnet.recordCount = n;
+        gUsCnet.record[0] = n;
+        for (i = 0; i < n; i++) {
+            gUsCnet.recordNumbers[i] = numbers[i];
+        }
+        CnetSys_w.burst[8].cb = cb;
+        res.val = 0;
+        b->state = 0;
+        b->x21 = 0;
+        b->cb(&res, &res);
+        return 0;
+    }
+    return -1;
+}
+
+/* The US service has no record to copy.
+   The Japanese counterpart is in src/online/lobby/talking_to_the_server/lobby_record.c. */
+int LobbyRecord_CopyPersonal(void) {
+    return 0;
 }
 
 /* Burst job 4: asks the library for the list of rooms in the lobby the player is in, and reports the result. The

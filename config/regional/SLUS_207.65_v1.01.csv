@@ -15,9 +15,14 @@ netwk,0x584180,UsPing_OnAnswer,regional/online/lobby_us_f1.c
 netwk,0x5841E0,UsLobby_OnLoginReady,regional/online/lobby_us_f1.c
 netwk,0x5842D0,UsLobby_FinishLogin,regional/online/lobby_us_f1.c
 netwk,0x584310,UsLobby_LeaveWorldThenLogin,regional/online/lobby_us_f1.c
+netwk,0x584A30,UsLobby_Unused584A30,regional/online/lobby_us_f1.c
 netwk,0x584BD0,UsLobby_OnMiniDataSent,regional/online/lobby_us_f1.c
 netwk,0x584C50,cnLBS_Send_UserMiniData,regional/online/lobby_us_f1.c
 netwk,0x584D30,UsLobby_GetDate,regional/online/lobby_us_f1.c
+netwk,0x584E00,cnLBS_Read_TopInformation,regional/online/lobby_us_f1.c
+netwk,0x584FC0,UsLobby_SetSettings,regional/online/lobby_us_f1.c
+netwk,0x584FF0,cnLBS_Read_PersonalRecord,regional/online/lobby_us_f1.c
+netwk,0x585100,LobbyRecord_CopyPersonal,regional/online/lobby_us_f1.c
 netwk,0x5858A0,UsLobby_StartLeaveAll,regional/online/lobby_us_f1.c
 netwk,0x585930,UsLobby_OnJob15,regional/online/lobby_us_f1.c
 netwk,0x585980,UsLobby_Job15,regional/online/lobby_us_f1.c
@@ -168,6 +173,7 @@ netwk,0x643E10,CnetSys_w,
 netwk,0x643E10,gUsCnet,
 netwk,0x6730EC,gUsFindMessage,
 netwk,0x6732EE,gUsChatLine,
+netwk,0x673B7C,gUsLoginBuf,
 netwk,0x679310,gUsNet,
 netwk,0x67931E,gUsOwnId,
 netwk,0x679345,gUsGameReady,
@@ -184,6 +190,7 @@ netwk,0x67936C,gUsMatchDone,
 netwk,0x67B7A0,gUsFind,
 netwk,0x67B820,gUsOutMessage,
 netwk,0x67B912,gUsPlaceFlag,
+netwk,0x8A54D0,gUsTopInfo,
 netwk,0x8A64F0,gUsServerName,
 netwk,0x8A6510,gUsAnnexGame,
 netwk,0x8A6518,gUsPingResultLost,
