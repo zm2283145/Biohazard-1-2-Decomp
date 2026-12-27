@@ -329,10 +329,10 @@ typedef struct CNET_SYS {
     /* US and PAL File 2 (SLUS_209.84, SLES_533.19): everything up to here is US File 1's, 0xA4 later. The tables
        have entries of 0x144 bytes again: 47 of them lie between the place bytes and the last received item, which
        is one more entry, and the rule table follows it. From the rule table on the layout is US File 1's, 0x222C
-       later. How the 47 entries divide into plazas, lobbies and rooms is not read yet. */
-    CNET_PIECE plaza[CNET_PLAZAS];  /* 0x3C84 */
-    CNET_PIECE lobby[CNET_LOBBIES];
-    CNET_PIECE room[47 - CNET_PLAZAS - CNET_LOBBIES];
+       later. The rooms are the last 30 entries; that the 17 before them are 2 plazas and 15 lobbies is a guess. */
+    CNET_PIECE plaza[10];           /* 0x3C84 */
+    CNET_PIECE lobby[7];            /* 0x492C */
+    CNET_PIECE room[30];            /* 0x5208 (SLUS_209.84 0x5A25E0 clears a room's counts) */
     u8 us_7800[0x8];
     u16 last_id;                /* 0x7808 (SLUS_209.84 cnetGet_Room_LastRecvNumber) */
     u16 last_ja;
@@ -465,6 +465,7 @@ CNET_AT(decide_id, 0X1C04);
 CNET_AT(topinfo, 0X1D18);
 CNET_AT(leave_user, 0X2D22);
 CNET_AT(plaza, 0X3C84);
+CNET_AT(room, 0X5208);
 CNET_AT(last_id, 0X7808);
 CNET_AT(ruletbl, 0X7944);
 CNET_AT(gsaddr, 0X30DFA);
