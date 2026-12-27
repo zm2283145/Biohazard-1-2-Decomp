@@ -3,6 +3,7 @@
    DlgPage_Draw draws the page: every item's background from the last to the first, then each item, shading the
    chosen one. DlgMenu_Draw draws the menu window. */
 #include "common.h"
+#include "netwk_ver.h"
 #include "capcom/browser.h"
 #include "netwk_browser.h"
 #include "web_pages.h"
@@ -80,14 +81,14 @@ void DlgMenu_Draw(BrowserObj *obj) {
         gBrowserWork->freedObjs++;
         return;
     }
-    obj->w = 200.0f;
+    obj->w = F1_US(200.0f, 210.0f);     /* US File 1's menu is wider, with its text further left */
     obj->h = 110.0f;
     drawDialogMenu(obj->x, obj->y - 20.0f, obj->x + obj->w, obj->y + obj->h);
     for (i = 0; i < 3; i++) {
         y = 20.0f + obj->y + (s32)i * 20;
-        Page_DrawTextLine(0, -1, 0, 0x14, 40.0f + obj->x, y, BsStrtblGet(3, i));
+        Page_DrawTextLine(0, -1, 0, 0x14, F1_US(40.0f, 20.0f) + obj->x, y, BsStrtblGet(3, i));
     }
     Font_DoNothing();
     y = obj->y + (gBrowserSub->dlgCursor * 20);
-    Page_DrawThinFrame(-1, 40.0f + obj->x - 2.0f, y - 2.0f, 2.0f + (160.0f + obj->x), 2.0f + (20.0f + y));
+    Page_DrawThinFrame(-1, F1_US(40.0f, 20.0f) + obj->x - 2.0f, y - 2.0f, 2.0f + (F1_US(160.0f, 190.0f) + obj->x), 2.0f + (20.0f + y));
 }

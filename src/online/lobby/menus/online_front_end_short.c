@@ -26,6 +26,9 @@ extern s8 D_0062EB91[];
 extern f32 D_0062EB98[];
 extern f32 D_0062EB9C[];
 
+#ifdef VERSION_F1_US
+void load_big_font(void);
+#endif
 /* Loads what the lobby needs: the font, its textures and the dictionary for the soft keyboard (File 2 loads an image
    in place of the font).
    Both games. */
@@ -34,6 +37,8 @@ void Lobby_LoadFontAndDictionary(void) {
 
 #ifdef VERSION_F2
     load_eighth_font_into_own_block();
+#elif defined(VERSION_F1_US)
+    load_big_font();
 #else
     load_font_and_start_text_list(7);
 #endif
@@ -52,9 +57,6 @@ extern s8 gLobbyScreenStep[], gNetFront[];
 extern u8 gBrowserLeaving;
 void set_background_colour(s32);
 void Lobby_GetTimeLimit(s8 *);
-#ifdef VERSION_F1_US
-void load_big_font(void);
-#endif
 
 /* The front end's first screen: loads the font, then the dictionary for the soft keyboard, and goes on to screen 1
    with its countdown set.
