@@ -135,13 +135,13 @@ DrawObjFull *user;
     ItemSlot *s;
 
     s = &gRoomItems[(u8)item];
-#ifdef VERSION_F1_PAL
-    s->flags &= ~0x40;    /* SLES_515.89 marks (0x40) an item that could not be used */
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+    s->flags &= ~0x40;    /* SLES_515.89 and the US discs mark (0x40) an item that could not be used */
 #endif
     r = 0;
     res = 0;
     if (s->active == 0 || s->count <= 0) {
-#ifdef VERSION_F1_PAL
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
         s->flags |= 0x40;
 #endif
         return 0;

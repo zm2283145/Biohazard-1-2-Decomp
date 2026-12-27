@@ -255,8 +255,14 @@ char *strchr(const char *s, s32 c);
 /* Like set_window_text_en for the Japanese text: the text after the marker line gets a bar in front of it.
    Both games. */
 void set_window_text_jp(TextWindow *window, char *id) {
+#ifdef VERSION_F1_US
+    /* The US discs use this for the speaker's line: 0x40 bytes, and the rest of the text goes in as it is. */
+    char text[0x40];
+    char line[0x40];
+#else
     char text[0x80];
     char line[0x80];
+#endif
     char *eol;
     char *rest;
 
@@ -272,12 +278,20 @@ void set_window_text_jp(TextWindow *window, char *id) {
             *eol = 0;
             if (strcmp(line, D_0070DBB8) == 0) {
                 rest = strchr(text, 0xA) + 1;
+#ifdef VERSION_F1_US
+                strcpy(window->speaker, rest);
+#else
                 sprintf(window->text, D_0070DBC8, rest);
+#endif
                 return;
             }
         }
     }
+#ifdef VERSION_F1_US
+    strcpy(window->speaker, text);
+#else
     strcpy(window->text, text);
+#endif
 }
 
 /* Clears bit 0x80 of the first of gPositionRecords's 0x40 entries that has it with id in its byte

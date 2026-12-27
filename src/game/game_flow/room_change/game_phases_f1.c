@@ -64,12 +64,17 @@ void GamePhase_ReturnToRoom(void) {
     gOptions.unk10[2] = 1;
     gGame.unk64 = 1;
     Room_ReloadResources();
+#ifndef VERSION_F1_US
+    /* The US discs do not bring a saved world back here. */
     restore_saved_world();
     D_002F88D0[0] = 0;
+#endif
     Room_FinishLoading();
     gGame.unk64 = 0;
     Camera_SetDefaults();
+#ifndef VERSION_F1_US
     func_0034F050();
+#endif
     LevelFade_FromColour(0x10, 0xFF000000);
     GamePhase_Enter(GAME_PHASE_PLAYING);
     AdxDelete__Fv();

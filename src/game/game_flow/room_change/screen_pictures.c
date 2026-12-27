@@ -312,6 +312,9 @@ void GamePhase_ScenarioEnd(void) {
            scenario back from it. */
         gBootInfo[3] = gOptions.scenario;
         gBootInfo[6] = func_0034B080(gOptions.scenario);
+#elif defined(VERSION_F1_US)
+        /* The US discs make the session call here, and not where this phase is entered. */
+        route_session_op_810AC0_or_812B80();
 #else
         gOptions.scenario = gBootInfo[3];
 #endif
@@ -508,6 +511,10 @@ void GamePhase_ScenarioEnd(void) {
     }
 }
 
+#ifdef VERSION_F1_US
+s32 count_pending_send_bytes(void);     /* regional/network/session.c */
+#endif
+
 /* Online scenario-end phase: handles disconnection error screens (Error.tm2) as well as the game-over, continue and
    ending movies before advancing to results (phase 13) or leaving the game (phase 15).
    File 1 only. */
@@ -516,6 +523,14 @@ void GamePhase_ScenarioEndOnline(void) {
 
     switch (gGame.step) {
     case 0:
+#ifdef VERSION_F1_US
+        /* The US discs wait here until what is still to be sent has gone, unless the line is down, and then make
+           the session call that the Japanese disc makes where this phase is entered. */
+        if (D_0048C029[0] >= 0 && count_pending_send_bytes() != 0) {
+            break;
+        }
+        route_session_op_810AC0_or_812B80();
+#endif
         gOptions.scenario = gBootInfo[3];
         if (D_0048C029[0] < 0) {
             if ((s8)g->unk_C8[1] == -2) {

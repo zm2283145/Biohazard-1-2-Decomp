@@ -85,7 +85,12 @@ void show_item_use_message(u8 *o, u8 mode) {
         }
     }
     if (mode == 0) {
+#ifdef VERSION_F1_US
+        /* The US text of this line starts with the words and ends with the name. */
+        sprintf(D_00720890, D_0070DC78, get_inventory_action_help_text_unchecked(0x13), name);
+#else
         sprintf(D_00720890, D_0070DC78, name, get_inventory_action_help_text_unchecked(0x13));
+#endif
     } else {
         sprintf(D_00720890, D_0070DC78, name, get_inventory_action_help_text_unchecked(0x16));
     }

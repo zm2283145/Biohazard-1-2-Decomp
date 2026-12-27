@@ -913,3 +913,4 @@ main,0x28B0C0,gMc2BlockBuffer,
 main,0x182398,isWildFit,regional/memory_cards/libmc2/card_files_us_f1.c
 main,0x182DE8,_sceMcFatGetFreeClust,regional/memory_cards/libmc2/card_files_us_f1.c
 main,0x182F30,_sceMcFatGetFreeClustSize,regional/memory_cards/libmc2/card_files_us_f1.c
+main,0x1B0210,Session_GetModeByJump,

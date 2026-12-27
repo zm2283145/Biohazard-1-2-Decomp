@@ -93,8 +93,8 @@ extern u16 D_0048B7B0[2][0x80];
 extern u16 D_006D5F20[10];
 
 extern char *D_0070E280[10];
-/* SLES_515.89 keeps 0x40 bytes for each prompt, where the others keep 0x28. */
-#ifdef VERSION_F1_PAL
+/* SLES_515.89 and the US discs of File 1 keep 0x40 bytes for each prompt, where the others keep 0x28. */
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
 #define PROMPT_SIZE 0x40
 #else
 #define PROMPT_SIZE 0x28
@@ -129,8 +129,8 @@ u16 lookup_halfword_from_one_two_matching(s8 type, s16 room) {
 /* Copies ten of the interaction prompt strings into bounded slots, cutting each to 38 characters.
    Both games. */
 void cache_ten_localized_resource_strings_in_bounded_slots_candidate(void) {
-#ifdef VERSION_F1_PAL
-    s32 j;    /* match: SLES_515.89's registers come out with j and n the other way round */
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+    s32 j;    /* match: the PAL and US registers come out with j and n the other way round */
     s32 i;
     char *src;
     s32 n;

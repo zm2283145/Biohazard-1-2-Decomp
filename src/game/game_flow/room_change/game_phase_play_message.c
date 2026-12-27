@@ -133,8 +133,8 @@ void GamePhase_PlayMessage(void) {
             g->unkA6 = 1;
             g->unkA7 = 0;
             gOptions.scenario = D_0035FFFB[0];
-#ifndef VERSION_F2
-            route_session_op_810AC0_or_812B80();
+#if !defined(VERSION_F2) && !defined(VERSION_F1_US)
+            route_session_op_810AC0_or_812B80();    /* the US discs call it in the scenario end phase */
 #endif
             GamePhase_Enter(GAME_PHASE_SCENARIO_END);
             stop_pad0_vibration();
@@ -145,8 +145,8 @@ void GamePhase_PlayMessage(void) {
             g->unkA6 = 1;
             g->unk29 = 1;
             gOptions.scenario = D_0035FFFB[0];
-#ifndef VERSION_F2
-            route_session_op_810AC0_or_812B80();
+#if !defined(VERSION_F2) && !defined(VERSION_F1_US)
+            route_session_op_810AC0_or_812B80();    /* the US discs call it in the scenario end phase */
 #endif
             GamePhase_Enter(GAME_PHASE_SCENARIO_END);
             stop_pad0_vibration();
@@ -192,9 +192,9 @@ void GamePhase_PlayMessage(void) {
         func_0068B8E0();
 #endif
         service_room_entity_owner_changes_and_flush_queued_payloads();
-#ifdef VERSION_F1_PAL
-        /* SLES_515.89 then asks for the session mode and drops the answer. The call goes to a jump in the main
-           program (0x1A8600) that leads to get_session_mode_byte. */
+#if defined(VERSION_F1_PAL) || defined(VERSION_F1_US)
+        /* SLES_515.89 and the US discs then ask for the session mode and drop the answer. The call goes to a jump
+           in the main program (0x1A8600 on PAL, 0x1AFFF0 on US v1.01) that leads to get_session_mode_byte. */
         Session_GetModeByJump();
 #endif
         break;

@@ -254,8 +254,13 @@ void ResultScreen_DrawFrame(void) {
     flSetRenderState(0x6C, 0);
     ScreenSprites_Draw(D_006D98A8, 1, 0, 0);
     ScreenSprites_Draw(D_006D9580, 0x16, -1, 0);
+#ifdef VERSION_F1_US
+    /* The US frame has no coloured pair and two sprites fewer. */
+    ScreenSprites_Draw(D_006D96A0, 8, -1, 0);
+#else
     ScreenSprites_Draw(D_006D9688, 2, 0xFFB712FF, 0);
     ScreenSprites_Draw(D_006D96A0, 0xA, -1, 0);
+#endif
     ScreenSprites_Draw(&D_006D9540[gResultWork->page], 1, -1, 1);
     set_active_font_draw_order(-2);
     set_font_square_size(0x12);
@@ -414,8 +419,14 @@ void ResultScreen_DrawStatsPage(void) {
     s32 v;
 
     ResultScreen_DrawFrame();
+#ifdef VERSION_F1_US
+    /* The US page has one more panel and seven more sprites, and no unit after the six totals. */
+    ScreenSprites_Draw(D_006D9C50, 5, 0xFFB712FF, 0);
+    ScreenSprites_Draw(D_006D9C80, 0xF, -1, 0);
+#else
     ScreenSprites_Draw(D_006D9C50, 4, 0xFFB712FF, 0);
     ScreenSprites_Draw(D_006D9C80, 8, -1, 0);
+#endif
     ScreenSprites_Draw(D_006D9CE0, 10, 0xFF2006C0, 0);
     ScreenSprites_Draw(D_006D9D58, 0x35, -1, 0);
     ResultScreen_DrawCursor();
@@ -496,11 +507,17 @@ void ResultScreen_DrawStatsPage(void) {
             break;
         }
         sprintf(text, D_0070AB88, v);
+#ifdef VERSION_F1_US
+        if (i < 6) {
+            strcat(text, D_0070AB98);
+        }
+#else
         if (i >= 6) {
             strcat(text, D_0070AB90);
         } else {
             strcat(text, D_0070AB98);
         }
+#endif
         x = q[0];
         y = q[1];
         q += 2;

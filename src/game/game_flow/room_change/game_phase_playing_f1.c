@@ -91,7 +91,9 @@ unk29_end:
     gGame.unk2B = 1;
     gGame.unkA6 = 1;
     GamePhase_LeavePlay();
-    route_session_op_810AC0_or_812B80();
+#ifndef VERSION_F1_US
+    route_session_op_810AC0_or_812B80();    /* the US discs call it in the scenario end phase */
+#endif
     GamePhase_Enter(GAME_PHASE_SCENARIO_END);
     return;
 play_msg:
@@ -103,7 +105,9 @@ scenario_end:
     GamePhase_LeavePlay();
     stop_three_stream_channels();
     flSndAllStop();
-    route_session_op_810AC0_or_812B80();
+#ifndef VERSION_F1_US
+    route_session_op_810AC0_or_812B80();    /* the US discs call it in the scenario end phase */
+#endif
     GamePhase_Enter(GAME_PHASE_SCENARIO_END);
 }
 
