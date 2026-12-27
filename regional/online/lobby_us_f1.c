@@ -1519,7 +1519,7 @@ int Lobby_AskRoomTimeLeft(int unused, void (*cb)()) {
    disc's code addresses by itself; its length so far is the halfword after it. */
 extern u8 gUsOutMessage[0xF0];                  /* 0x67B820 */
 
-int Snap_SendToGame(int connection, void *data, void (*cb)());     /* 0x1E3990 */
+int Snap_SetUserData(int connection, void *data, void (*cb)());     /* 0x1E3990 */
 void UsLobby_OnAnnexEntry(UsResult *result);
 
 /* Enters the annex: sends the game the message being built, with a 1 put at its end; cb is the callback. Returns
@@ -1533,7 +1533,7 @@ int UsAnnex_RequestEntry(void (*cb)()) {
     if (slot != -1) {
         seq = __cnet_SendReq_AnnexEntry();
         CnetSys_w.bg[slot].rcmd = seq;
-        CnetSys_w.bg[slot].cmd = Snap_SendToGame(US(s32, 0x35500), gUsOutMessage, UsLobby_OnAnnexEntry);
+        CnetSys_w.bg[slot].cmd = Snap_SetUserData(US(s32, 0x35500), gUsOutMessage, UsLobby_OnAnnexEntry);
         return slot;
     }
     return -1;
@@ -1632,7 +1632,7 @@ int cnLBS_Send_UserMiniData(void *data, int size, void (*cb)()) {
     if (slot != -1) {
         seq = __cnet_SendSet_MiniDataRegist(data, size);
         CnetSys_w.bg[slot].rcmd = seq;
-        CnetSys_w.bg[slot].cmd = Snap_SendToGame(US(s32, 0x35500), data, UsLobby_OnMiniDataSent);
+        CnetSys_w.bg[slot].cmd = Snap_SetUserData(US(s32, 0x35500), data, UsLobby_OnMiniDataSent);
         return slot;
     }
     return -1;
@@ -1777,7 +1777,7 @@ void UsLobby_OnAnnexMembers(void *answer, void *answerData) {
 }
 
 extern u8 gUsGameReady;                         /* 0x679345 */
-int Snap_1E3B68(int connection, int unk, void (*cb)());    /* 0x1E3B68 */
+int Snap_RequestUserData(int connection, int unk, void (*cb)());    /* 0x1E3B68 */
 
 /* Burst job 7: starts the game. Fills the game report's players from the four the client keeps, at once in a game
    or once the game is ready, then makes the library's request, waits for its answer, and reports the result. */
@@ -1834,7 +1834,7 @@ void UsLobby_Job7(void) {
             break;
         case 4:
             b->x21++;
-            Snap_1E3B68(US(s32, 0x35500), 1, UsLobby_OnJob7);
+            Snap_RequestUserData(US(s32, 0x35500), 1, UsLobby_OnJob7);
             break;
         case 5:
             if (b->res == 1) {
@@ -1953,11 +1953,11 @@ typedef struct UsBinaryMessage {
 } UsBinaryMessage;
 
 void UsFront_59A7A0(int to, s32 *target);       /* 0x59A7A0 */
-int Snap_1E48A0(int connection, int flags, void *data, int size, int unk, int target);     /* 0x1E48A0 */
+int Snap_SendTo(int connection, int flags, void *data, int size, int unk, int target);     /* 0x1E48A0 */
 extern u8 gUsLeaving;                           /* 0x8A6530 */
 void UsLobby_Job15(void);
 void UsLobby_DisconnectJob(void);
-int Snap_1DA300(int connection);                /* 0x1DA300 */
+int Snap_Close(int connection);                /* 0x1DA300 */
 void func_001CB010(void);
 extern s32 gUsNetState;                         /* main 0x33BE70 */
 
@@ -2065,7 +2065,7 @@ void UsLobby_DisconnectJob(void) {
             break;
         case 1:
             b->x21++;
-            Snap_1DA300(US(s32, 0x35500));
+            Snap_Close(US(s32, 0x35500));
             func_001CB010();
             gUsNetState = -1;
             break;
@@ -2237,7 +2237,7 @@ extern char gUsFindMessage[0x201];              /* 0x6730EC */
 void UsLobby_FindJob(void);
 void UsFront_FindPlayer(char *name, void (*cb)());     /* 0x59A640 */
 void UsFront_59A310(void);                      /* 0x59A310 */
-int Snap_1E63F8(int connection, UsListFilter *filter, int count, void (*cb)());    /* 0x1E63F8 */
+int Snap_RequestFilteredGameList(int connection, UsListFilter *filter, int count, void (*cb)());    /* 0x1E63F8 */
 
 /* Starts burst job 16, which looks for the player called name; cb is the callback. Returns 0, or -1 while the job
    is running. */
@@ -2331,7 +2331,7 @@ void UsLobby_FindJob(void) {
                 filter.term[0].tag = 0x4F494400;
                 filter.term[0].kind = 1;
                 filter.term[0].value = (s32)&gUsFind.game;
-                Snap_1E63F8(US(s32, 0x35500), &filter, 1, UsLobby_OnFoundGame);
+                Snap_RequestFilteredGameList(US(s32, 0x35500), &filter, 1, UsLobby_OnFoundGame);
             } else {
                 b->x21 = 0x63;
             }
@@ -2382,7 +2382,7 @@ typedef struct UsChatLine {
 
 extern char gUsOwnId[];                         /* 0x67931E the player's own id */
 extern UsChatLine gUsChatLine;                  /* 0x6732EE */
-int Snap_1E3D60(int connection, void *data, int size, u16 flags);  /* 0x1E3D60 */
+int Snap_SendReliable(int connection, void *data, int size, u16 flags);  /* 0x1E3D60 */
 
 /* Sends a chat message of a kind with the player's id; outside every place the library is told so (0x1000). */
 void UsChat_Send(int kind, void *data, int size) {
@@ -2401,7 +2401,7 @@ void UsChat_Send(int kind, void *data, int size) {
     if (gUsGameState == 0 && gUsPlaceFlag == 0) {
         flags = 0x1000;
     }
-    Snap_1E3D60(US(s32, 0x35500), &message, 0x54, flags);
+    Snap_SendReliable(US(s32, 0x35500), &message, 0x54, flags);
 }
 
 /* Sends a chat message and shows it to the player as well (event 5). */
@@ -2425,7 +2425,7 @@ int cnLBS_Send_ChatBinaryTU(int to, void *data, int len, int cb) {
     memset(&message, 0, 0x304);
     message.kind = 1;
     memcpy(message.data, data, (u16)len);
-    Snap_1E48A0(US(s32, 0x35500), 0x8000, &message, (len & 0xFFFF) + 4, 1, target);
+    Snap_SendTo(US(s32, 0x35500), 0x8000, &message, (len & 0xFFFF) + 4, 1, target);
     UsLobby_ReportResult(cb);
     return 0;
 }
@@ -2447,7 +2447,7 @@ int UsLobby_DisconnectStep(void) {
         break;
     case 1:
         b->x21++;
-        Snap_1DA300(US(s32, 0x35500));
+        Snap_Close(US(s32, 0x35500));
         func_001CB010();
         gUsNetState = -1;
         break;
@@ -2648,7 +2648,7 @@ void UsLobby_OnPlayerData(int unused, s32 *news) {
     }
 }
 
-void Snap_SetHandler(int connection, int event, void (*handler)());    /* 0x1DA244 */
+void Snap_SetCallback(int connection, int event, void (*handler)());    /* 0x1DA244 */
 void UsLobby_OnGameNotice();                    /* 0x583440 */
 void UsFront_599F20();
 void UsFront_59A040();
@@ -2658,18 +2658,18 @@ void UsFront_59A0D0();
 void UsLobby_SetHandlers(void) {
     int connection = US(s32, 0x35500);
 
-    Snap_SetHandler(connection, 13, UsLobby_OnChat);
-    Snap_SetHandler(connection, 3, UsLobby_RefreshLobbyUsers);
-    Snap_SetHandler(connection, 7, UsLobby_RefreshLobbyUsers);
-    Snap_SetHandler(connection, 19, UsLobby_OnGameNotice);
-    Snap_SetHandler(connection, 21, UsLobby_Unused5839E0);
-    Snap_SetHandler(connection, 4, UsFront_599F20);
-    Snap_SetHandler(connection, 5, UsFront_59A040);
-    Snap_SetHandler(connection, 2, UsLobby_OnPlayerCame);
-    Snap_SetHandler(connection, 6, UsLobby_OnPlayerLeft);
-    Snap_SetHandler(connection, 11, UsLobby_OnChat);
-    Snap_SetHandler(connection, 8, UsFront_59A0D0);
-    Snap_SetHandler(connection, 10, UsLobby_OnPlayerData);
+    Snap_SetCallback(connection, 13, UsLobby_OnChat);
+    Snap_SetCallback(connection, 3, UsLobby_RefreshLobbyUsers);
+    Snap_SetCallback(connection, 7, UsLobby_RefreshLobbyUsers);
+    Snap_SetCallback(connection, 19, UsLobby_OnGameNotice);
+    Snap_SetCallback(connection, 21, UsLobby_Unused5839E0);
+    Snap_SetCallback(connection, 4, UsFront_599F20);
+    Snap_SetCallback(connection, 5, UsFront_59A040);
+    Snap_SetCallback(connection, 2, UsLobby_OnPlayerCame);
+    Snap_SetCallback(connection, 6, UsLobby_OnPlayerLeft);
+    Snap_SetCallback(connection, 11, UsLobby_OnChat);
+    Snap_SetCallback(connection, 8, UsFront_59A0D0);
+    Snap_SetCallback(connection, 10, UsLobby_OnPlayerData);
 }
 
 /* The console's second timer, which times the answers to pings. */
@@ -2685,7 +2685,7 @@ extern s32 gUsPingResultAnswers;                /* 0x8A6520 */
 extern s32 gUsPingResultLost;                   /* 0x8A6518 */
 extern char gUsZeroText[];                      /* 0x621E88 "0" */
 extern char gUsServerName[];                    /* 0x8A64F0 */
-int Snap_SendPing(int connection, int unk, void *data, int size, void (*cb)());    /* 0x1E52C0 */
+int Snap_SendReport(int connection, int unk, void *data, int size, void (*cb)());    /* 0x1E52C0 */
 void UsPing_OnAnswer(int unused, s8 *packet);
 void UsLobby_EndJob0(void);                     /* 0x584F70 */
 
@@ -2703,7 +2703,7 @@ void UsPing_Start(void) {
         T1_MODE = 0x283;
         memset(packet, 0x55, 0x40);
         packet[0] = gUsPingAnswers + gUsPingLost;
-        Snap_SendPing(US(s32, 0x35500), 0, packet, 0x40, UsPing_OnAnswer);
+        Snap_SendReport(US(s32, 0x35500), 0, packet, 0x40, UsPing_OnAnswer);
     }
 }
 
@@ -2724,7 +2724,7 @@ void UsPing_Count(int time) {
         T1_MODE = 0x283;
         memset(packet, 0x55, 0x40);
         packet[0] = gUsPingAnswers + gUsPingLost;
-        Snap_SendPing(US(s32, 0x35500), 0, packet, 0x40, UsPing_OnAnswer);
+        Snap_SendReport(US(s32, 0x35500), 0, packet, 0x40, UsPing_OnAnswer);
     } else {
         T1_MODE = 0x800;
         T1_COUNT = 0;
@@ -2782,7 +2782,7 @@ extern char gUsLoginErrorCode[];                /* 0x621E90 "                   
 extern char gUsCableMessage[];                  /* 0x621EC0 */
 extern char gUsConnectErrorCode[];              /* 0x621F10 */
 extern s8 gUsSkipWorldLeave;                    /* 0x8AA2B3 */
-extern char *gUsServerMessage;                  /* 0x35E2F0, in the main program */
+extern char *gAppMessageText;                  /* 0x35E2F0, in the main program */
 int func_001C7270(void);
 int sprintf(char *, const char *, ...);
 char *strcat(char *, const char *);
@@ -2858,7 +2858,7 @@ void UsLobby_OnConnect(UsLoginResult *result) {
             Snap_LeaveGame(US(s32, 0x35500), UsLobby_LeaveWorldThenLogin);
         } else {
             UsLobby_SetHandlers();
-            Snap_1E3B68(US(s32, 0x35500), 0xF7E00001, UsLobby_OnLoginReady);
+            Snap_RequestUserData(US(s32, 0x35500), 0xF7E00001, UsLobby_OnLoginReady);
         }
     } else {
         memset(gUsErrorMessage, 0, 0x300);
@@ -2920,7 +2920,7 @@ void UsLobby_OnConnect(UsLoginResult *result) {
             number = 0x3B;
             break;
         case -0x3A:
-            strncpy(gUsErrorMessage, gUsServerMessage, 0x300);
+            strncpy(gUsErrorMessage, gAppMessageText, 0x300);
             _cnetEvent_JumpCallBack(2, 0);
             return;
         default:
@@ -2937,14 +2937,14 @@ void UsLobby_OnConnect(UsLoginResult *result) {
 
 extern u8 gUsLoginBuf[];
 extern char gUsPassword[];                      /* 0x8A64E0 */
-extern s32 gUsNetOwnAddress;                    /* main 0x33C2D8 */
+extern s32 gSnapHostAddress;                    /* main 0x33C2D8 */
 extern s32 gUsNetAddress;                       /* main 0x33BE90 the server's address, */
-extern s32 gUsNetPort;                          /* main 0x33BE78 and port */
+extern s32 gWebPort;                          /* main 0x33BE78 and port */
 extern void *gUsSnapTable[];                    /* 0x60C6E0 */
 extern char gUsAddressFormat[];                 /* 0x621F50 "%d.%d.%d.%d" */
 extern char gUsMailFormat[];                    /* 0x621F60 "%s@cei-auth" */
-int Snap_1D9C0C(char *address, int port, void *table);     /* 0x1D9C0C */
-int Snap_1E0D08(int connection, char *id, char *password, char *mail, char *name, char *address, int unk6, int unk7,
+int Snap_ConnectWith(char *address, int port, void *table);     /* 0x1D9C0C */
+int Snap_Login(int connection, char *id, char *password, char *mail, char *name, char *address, int unk6, int unk7,
                 void *out, int flags, void (*cb)());    /* 0x1E0D08 */
 void func_001CB140(void);
 void UsFront_59BA00(void (*cb)());
@@ -2988,13 +2988,13 @@ int cnLBS_LoginLobbyServer(CNET_LOGIN cfg, int cb) {
         if (leaving == 0) {
             gUsLeaving = 2;
             strcpy(&W(char, 0x3551E), gUsPassword);
-            W(s32, 0x35530) = gUsNetOwnAddress;
+            W(s32, 0x35530) = gSnapHostAddress;
             W(s32, 0x35504) = gUsNetAddress;
-            W(u16, 0x3550C) = gUsNetPort;
+            W(u16, 0x3550C) = gWebPort;
             address = W(u32, 0x35504);
             sprintf(text, gUsAddressFormat, address & 0xFF, (address >> 8) & 0xFF, (address >> 16) & 0xFF,
                     (address >> 24) & 0xFF);
-            W(s32, 0x35500) = Snap_1D9C0C(text, W(u16, 0x3550C), gUsSnapTable);
+            W(s32, 0x35500) = Snap_ConnectWith(text, W(u16, 0x3550C), gUsSnapTable);
             address = W(u32, 0x35530);
             sprintf(own, gUsAddressFormat, address & 0xFF, (address >> 8) & 0xFF, (address >> 16) & 0xFF,
                     (address >> 24) & 0xFF);
@@ -3007,7 +3007,7 @@ int cnLBS_LoginLobbyServer(CNET_LOGIN cfg, int cb) {
                 name[n] = '-';
             }
             UsLobby_SetHandlers();
-            Snap_1E0D08(W(s32, 0x35500), &W(char, 0x3550E), &W(char, 0x3551E), mail, name, own, 0xCAE0, 0xF0,
+            Snap_Login(W(s32, 0x35500), &W(char, 0x3550E), &W(char, 0x3551E), mail, name, own, 0xCAE0, 0xF0,
                         &W(u8, 0x134C), 0xF7E00001, UsLobby_OnLogin);
             gUsNetState = W(s32, 0x35500);
             func_001CB140();
@@ -3018,7 +3018,7 @@ int cnLBS_LoginLobbyServer(CNET_LOGIN cfg, int cb) {
         } else {
             gUsLeaving = 2;
             UsLobby_SetHandlers();
-            Snap_1E3B68(gUsNet.connection, 0xF7E00001, UsLobby_OnLoginReady);
+            Snap_RequestUserData(gUsNet.connection, 0xF7E00001, UsLobby_OnLoginReady);
         }
         }
         return 0;
@@ -3264,7 +3264,7 @@ void UsLobby_OnGameNotice(UsSender *from, u8 *message) {
 /* Sets the handlers and makes the library's request that ends the login. */
 void UsLobby_FinishLogin(void) {
     UsLobby_SetHandlers();
-    Snap_1E3B68(US(s32, 0x35500), 0xF7E00001, UsLobby_OnLoginReady);
+    Snap_RequestUserData(US(s32, 0x35500), 0xF7E00001, UsLobby_OnLoginReady);
 }
 
 /* Leaves the world, then finishes the login. */

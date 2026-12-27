@@ -262,6 +262,12 @@ although their targets moved. A window of 2, 4 or 8 words on each side of the la
 at least four different words and three that are neither masked nor zero, must occur once
 in that module's data on each disc, around the referenced regional address.
 
+A lone pointer variable, such as the one to a CRI library's version text, is confirmed when the text it points to is
+the same on both discs, at least 16 characters long and there only once, with one pointer to it.
+
+A function of the main executable counts as handwritten, and so stays out of the total, when its code is that of a
+routine that is handwritten on the Japanese discs (less what the linker fills in).
+
 The US and PAL builds of File 1 have 0x20 more bytes in each item cell of the in-game menu
 (`include/menu_ver.h`), so the menu state past its 81 cells is 0xA20 bytes further on. The
 PAL layout build includes it. The gameplay C is also compiled with `-DVERSION_F1_US` for
@@ -395,9 +401,13 @@ A reference resolves to the address the list gives the name, or else to the addr
 Japanese-named function or label. A name with neither links as address zero, so the function cannot match. The
 tool prints each listed function that did not verify, with the first address that differs.
 
+A source whose first line is `// cc: ee-gcc2.96 -O0 ...` is compiled with that ee-gcc and those flags. The US and
+PAL discs' network library in `regional/network/` is built this way. Its `$gp`-relative references use the disc's own
+`$gp`. A variable the source declares without a value has no bytes on the disc, so it takes the address of its label.
+
 Staging writes the verified functions to `config/progress/<version>.regional.json`, apart from the functions with
 Japanese names in `<version>.csv` and `<version>.objects.json`. The record holds hashes of the list, each source
-and the build's inputs, so a change to any of them needs a new run. In the reports these functions count as matched,
+with the `regional/` headers it includes, and the build's inputs, so a change to any of them needs a new run. In the reports these functions count as matched,
 their source file is never reported as complete, and the PROGRESS.md table shows their number in its own column.
 
 ### How the US and PAL functions are counted

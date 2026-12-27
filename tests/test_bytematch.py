@@ -605,6 +605,36 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(unmatched("game", base, text, b"", [dict(address=base, size=32)]), [])
         self.assertEqual(unmatched("game", base, text, b"", [dict(address=base, size=12)]), [(base + 16, 16, "original")])
 
+    def test_text_pointers(self):
+        from region_objects import text_pointers
+
+        def image(base, line, copies=1):
+            """One pointer to `line`, after 16 bytes of code."""
+            start = base + 16
+            data = struct.pack("<II", start + 12, 7) + bytes(4) + line + b"\0"
+            data += bytes(-len(data) % 4) + (line + b"\0") * (copies - 1)
+            return {"main": (base, bytes(16), data + bytes(-len(data) % 4))}
+
+        def found(jp, us, callers=(0x2000,)):
+            return list(text_pointers("f1", jp, us, {"build": {0x2010: set(callers)}}, {"build": 0x1010}))
+
+        line = b"ADXF/PS2EE Ver.7.10 Build"
+        self.assertEqual(found(image(0x1000, line), image(0x2000, line)), [("build", 0x2010)])
+        self.assertEqual(found(image(0x1000, line), image(0x2000, line[:-1] + b"t")), [])      # another text
+        self.assertEqual(found(image(0x1000, line), image(0x2000, line, 2)), [])               # not the only one
+        self.assertEqual(found(image(0x1000, b"short"), image(0x2000, b"short")), [])
+
+    def test_routines_handwritten_in_japan_are_handwritten_on_other_discs(self):
+        import region_functions
+        body, ret, load = 0x24020001, 0x03E00008, 0x8C820000
+        code = [load | 0x10] + [body] * 7 + [ret, 0]
+        text = struct.pack(f"<{len(code) + 2}I", *code, 0, 0)
+        known = region_functions.trimmed([load] + [body & 0xFFFF0000] * 7 + [ret])
+        with patch.object(region_functions, "japanese_handwritten", lambda: {known}), \
+                patch.object(region_functions, "handwritten", lambda a, c: False):
+            self.assertEqual([r[2] for r in region_functions.unmatched("main", 0x1000, text, b"", [])], ["handwritten"])
+            self.assertEqual([r[2] for r in region_functions.unmatched("netwk", 0x1000, text, b"", [])], ["original"])
+
     def test_regional_function_list(self):
         from region_progress import function_rows
         spec = dict(sizes={"main": [64, 0], "game": [32, 0], "netdnas": [32, 0]})
@@ -638,6 +668,41 @@ class ReportTests(unittest.TestCase):
                        dict(sources={"regional/none.c": "0"})):
             with self.assertRaises(ValueError):
                 region_only.validated(version, {**doc, **change}, "x")
+
+    def test_regional_gcc_objects(self):
+        import region_only
+        # A global symbol, two common ones (plain and small), then a local one, as the old assembler writes them.
+        # The common ones become references, the local one moves to the front, and the relocations follow.
+        symbols = [(0, 0, 4, 0x11, 1), (1, 8, 4, 0x11, 0xFFF2), (2, 4, 4, 0x11, 0xFF03), (3, 12, 4, 0x02, 1)]
+        table = b"".join(struct.pack("<IIIBBH", name, value, size, info, 0, where)
+                         for name, value, size, info, where in symbols)
+        relocations = b"".join(struct.pack("<II", 4 * k, k << 8 | 4) for k in range(4))
+        header = bytearray(52)
+        struct.pack_into("<I", header, 32, 52 + len(table) + len(relocations))
+        struct.pack_into("<HH", header, 46, 40, 2)
+        data = (bytes(header) + table + relocations + struct.pack("<10I", 0, 2, 0, 0, 52, len(table), 0, 3, 4, 16)
+                + struct.pack("<10I", 0, 9, 0, 0, 52 + len(table), len(relocations), 0, 0, 4, 8))
+        out = region_only.prepare_symbols(data)
+        self.assertEqual([struct.unpack_from("<IIIBBH", out, 52 + 16 * i) for i in range(4)],
+                         [(3, 12, 4, 0x02, 0, 1), (0, 0, 4, 0x11, 0, 1), (1, 0, 0, 0x11, 0, 0), (2, 0, 0, 0x11, 0, 0)])
+        self.assertEqual([struct.unpack_from("<II", out, 52 + len(table) + 8 * k) for k in range(4)],
+                         [(0, 1 << 8 | 4), (4, 2 << 8 | 4), (8, 3 << 8 | 4), (12, 4)])
+        self.assertEqual(struct.unpack_from("<I", out, 52 + len(table) + len(relocations) + 28)[0], 1)
+
+    def test_regional_source_hash_covers_its_headers(self):
+        import region_only
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "regional").mkdir()
+            (root / "regional/a.c").write_text('#include "regional/a.h"\n')
+            (root / "regional/a.h").write_text('#include "regional/b.h"\n#include "regional/a.h"\n')
+            (root / "regional/b.h").write_text("int b;\n")
+            (root / "regional/c.c").write_text("int c;\n")
+            with patch.object(region_only, "ROOT", root):
+                before = region_only.source_digest("regional/a.c")
+                self.assertEqual(region_only.source_digest("regional/c.c"), region_only.digest(b"int c;\n"))
+                (root / "regional/b.h").write_text("int b2;\n")
+                self.assertNotEqual(region_only.source_digest("regional/a.c"), before)
 
     def test_reject_raw_columns(self):
         with TemporaryDirectory() as tmp:

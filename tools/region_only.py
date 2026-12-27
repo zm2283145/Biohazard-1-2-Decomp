@@ -16,6 +16,9 @@ A function counts only when all of this holds:
   - the source, compiled as that disc's build compiles it and linked at the listed addresses, gives the disc's
     bytes for the whole function, and only zero padding follows up to the next function;
   - every data section of the object that the function refers to is listed and gives the disc's bytes too.
+A source that starts with a `// cc: ee-gcc...` line is compiled with that compiler and those flags, and its
+$gp-relative references use the disc's own $gp. A variable it declares without a value has no bytes to compare: it
+takes the address of its label, like any other name.
 A reference resolves to the address this list gives a name, or else to the address the disc's verified links give a
 Japanese-named function or label. A name with no address links as zero, so the function cannot match.
 
@@ -38,6 +41,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build
 import bytematch
+import eegcc
 import mwo_sections
 import region_functions
 from outbreak_regions import VERSIONS, loaded_sections
@@ -59,6 +63,22 @@ BUILT = {}                 # {(version, name): (address, linked code, the disc's
 
 def digest(data):
     return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
+def source_digest(source):
+    """A source's hash. It covers the headers of regional/ that the source includes, directly or not: they are not
+    among the build's inputs."""
+    path = ROOT / source
+    done, todo, parts = set(), [path], []
+    while todo:
+        path = todo.pop(0)
+        if path in done or not path.is_file():
+            continue
+        done.add(path)
+        data = path.read_bytes().replace(b"\r\n", b"\n")
+        parts.append(data)
+        todo.extend(ROOT / name.decode() for name in re.findall(rb'(?m)^\s*#\s*include\s+"(regional/[^"]+)"', data))
+    return digest(parts[0]) if len(parts) == 1 else digest("".join(digest(part) for part in parts).encode())
 
 
 def tools():
@@ -125,20 +145,70 @@ def free_functions(retail, objects, gameplay):
     return free
 
 
+def prepare_symbols(data):
+    """Make an ee-gcc object fit for the linker. Common symbols (variables without a value, which the linker would
+    place) become references, and local symbols move in front of the global ones: the old assembler writes them in
+    the order of the source, which today's linker refuses."""
+    out = bytearray(data)
+    shoff, = struct.unpack_from("<I", out, 32)
+    size, count = struct.unpack_from("<HH", out, 46)
+    headers = [struct.unpack_from("<10I", out, shoff + i * size) for i in range(count)]
+    for i, (_, kind, _, _, offset, length, *_) in enumerate(headers):
+        if kind != 2:  # SHT_SYMTAB
+            continue
+        symbols = [bytes(out[at:at + 16]) for at in range(offset, offset + length, 16)]
+        for k, symbol in enumerate(symbols):
+            if struct.unpack_from("<H", symbol, 14)[0] in (0xFFF2, 0xFF03):  # SHN_COMMON, SHN_MIPS_SCOMMON
+                symbols[k] = symbol[:4] + bytes(8) + symbol[12:14] + bytes(2)
+        order = sorted(range(len(symbols)), key=lambda k: symbols[k][12] >> 4 != 0)  # STB_LOCAL first
+        moved = {old: new for new, old in enumerate(order)}
+        out[offset:offset + length] = b"".join(symbols[k] for k in order)
+        struct.pack_into("<I", out, shoff + i * size + 28, sum(symbol[12] >> 4 == 0 for symbol in symbols))
+        for _, kind, _, _, start, total, link, *_ in headers:
+            if kind != 9 or link != i:  # SHT_REL
+                continue
+            for at in range(start + 4, start + total, 8):
+                info, = struct.unpack_from("<I", out, at)
+                struct.pack_into("<I", out, at, moved[info >> 8] << 8 | info & 0xFF)
+    return bytes(out)
+
+
+def global_pointer(version):
+    """The main program's $gp, from the .reginfo section of the disc's executable. None without one."""
+    for path in VERSIONS[version]["files"]:
+        raw = (ROOT / "orig" / version / path).read_bytes()
+        if not raw.startswith(b"\x7fELF"):
+            continue
+        shoff, = struct.unpack_from("<I", raw, 32)
+        size, count = struct.unpack_from("<HH", raw, 46)
+        for i in range(count):
+            kind, _, _, offset, length = struct.unpack_from("<5I", raw, shoff + i * size + 4)
+            if kind == 0x70000006 and length >= 24:  # SHT_MIPS_REGINFO: ri_gp_value is its last word
+                return struct.unpack_from("<I", raw, offset + 20)[0]
+    return None
+
+
 def compile_source(version, source):
     spec = VERSIONS[version]
     game, region = spec["game"], spec["region"]
     cc, flags = build.compiler_for(ROOT / source, game)
-    if not cc.startswith("mwcps2"):
-        raise ValueError(f"{source}: only Metrowerks sources are supported")
-    flags = re.sub(r"-sdatathreshold\s+\S+", "", flags) + " -sdatathreshold 0"
+    if not cc.startswith("mwcps2") and not eegcc.is_eegcc(cc):
+        raise ValueError(f"{source}: only Metrowerks and ee-gcc sources are supported")
     directory = OUT / version / "obj"
     directory.mkdir(parents=True, exist_ok=True)
     obj = directory / (source.replace("/", "_") + ".o")
+    defines = [f"-DVERSION_{game.upper()}", *DEFINES[game, region]]
+    if eegcc.is_eegcc(cc):
+        failed = eegcc.run_batch([(cc, flags, source, str(obj), defines)])
+        if failed:
+            raise SystemExit(source + "\n" + "\n".join(failed.values()))
+        obj.write_bytes(prepare_symbols(obj.read_bytes()))
+        return obj
+    flags = re.sub(r"-sdatathreshold\s+\S+", "", flags) + " -sdatathreshold 0"
     raw = obj.with_suffix(".raw.o")
     compilers = ROOT / "tools/compilers"
     result = build.run_mwcc(compilers, cc, compilers / cc / "mwccps2.exe", flags,
-                            [f"-DVERSION_{game.upper()}", *DEFINES[game, region]], raw, source,
+                            defines, raw, source,
                             dict(os.environ, MWCIncludes="."))
     if result.returncode:
         raise SystemExit(source + "\n" + result.stdout + result.stderr)
@@ -161,7 +231,7 @@ def references(obj):
     return out
 
 
-def link(version, module, source, obj, placed, symbols):
+def link(version, module, source, obj, placed, symbols, gp=None):
     """Link the placed sections of one object at their addresses. Returns {section: bytes}."""
     directory = OUT / version / "link"
     directory.mkdir(parents=True, exist_ok=True)
@@ -174,6 +244,8 @@ def link(version, module, source, obj, placed, symbols):
         lines.append(f"  .p{i} {address:#x} : SUBALIGN(1) {{ {rel}({section}) }}")
     lines.append(f"  .junk {JUNK:#x} : {{ *(*) }}")
     lines.append("}")
+    if gp is not None:
+        lines.append(f"_gp = {gp:#x};")
     lines.extend(f"PROVIDE({name} = {address:#x});" for name, address in sorted(symbols.items())
                  if re.fullmatch(r"[A-Za-z_$][\w$]*", name))
     script = directory / (stem + ".ld")
@@ -220,7 +292,7 @@ def verify(version):
     for (module, source), members in sorted(by_object.items()):
         base, text, data = retail[module]
         image = text + data
-        sources[source] = digest((ROOT / source).read_bytes())
+        sources[source] = source_digest(source)
         obj = compile_source(version, source)
         sizes = dict(mwo_sections.sections(obj))
         refs = references(obj)
@@ -239,7 +311,8 @@ def verify(version):
             wanted.append((row, section))
         if not placed:
             continue
-        linked = link(version, module, source, obj, placed, symbols)
+        gp = global_pointer(version) if eegcc.is_eegcc(build.compiler_for(ROOT / source, spec["game"])[0]) else None
+        linked = link(version, module, source, obj, placed, symbols, gp)
         good = {}
         for row, section in wanted:
             code, address = linked[section], row["address"]
@@ -307,7 +380,7 @@ def validated(version, doc, inputs):
         raise ValueError(f"{version}: stale regional-only functions, run tools/region_only.py and stage them")
     for source, value in doc["sources"].items():
         path = ROOT / source
-        if not source.startswith(SOURCES) or not path.is_file() or digest(path.read_bytes()) != value:
+        if not source.startswith(SOURCES) or not path.is_file() or source_digest(source) != value:
             raise ValueError(f"{version}: {source} changed, run tools/region_only.py and stage again")
     wanted = {(r["module"], r["address"], r["name"], r["source"]) for r in listed(version) if r["source"]}
     out, seen = defaultdict(list), set()

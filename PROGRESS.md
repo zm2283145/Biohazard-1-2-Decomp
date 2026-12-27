@@ -46,11 +46,11 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 <!-- region progress -->
 | Disc | Functions (estimate) | Matching | Of those, only on this region's discs | Left (estimate) | Gameplay matching | Gameplay left (estimate) |
 |---|---|---|---|---|---|---|
-| US File 1 v1.01 | 14,659 | 12,954 (88.4%) | 0 | 1,705 | 4,324 (94.8%) | 235 |
-| US File 1 v2.00 | 14,669 | 12,822 (87.4%) | 0 | 1,847 | 4,318 (94.7%) | 241 |
-| US File 2 | 15,710 | 13,396 (85.3%) | 0 | 2,314 | 4,878 (92.6%) | 387 |
-| PAL File 1 | 9,926 | 8,928 (89.9%) | 0 | 998 | 4,136 (91.3%) | 396 |
-| PAL File 2 | 15,339 | 12,144 (79.2%) | 0 | 3,195 | 4,556 (86.5%) | 713 |
+| US File 1 v1.01 | 14,623 | 13,343 (91.2%) | 388 | 1,280 | 4,324 (94.8%) | 235 |
+| US File 1 v2.00 | 14,633 | 13,210 (90.3%) | 388 | 1,423 | 4,318 (94.7%) | 241 |
+| US File 2 | 15,674 | 13,744 (87.7%) | 340 | 1,930 | 4,878 (92.6%) | 387 |
+| PAL File 1 | 9,890 | 8,937 (90.4%) | 0 | 953 | 4,136 (91.3%) | 396 |
+| PAL File 2 | 15,303 | 12,393 (81.0%) | 239 | 2,910 | 4,556 (86.5%) | 713 |
 <!-- /region progress -->
 
 These discs have no function list, so the totals are estimates. `tools/region_functions.py` finds where each function

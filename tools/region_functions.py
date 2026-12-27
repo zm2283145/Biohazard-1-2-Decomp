@@ -8,6 +8,7 @@ match credit.
 """
 import bisect
 import csv
+import functools
 import struct
 import sys
 from pathlib import Path
@@ -131,8 +132,37 @@ def handwritten(address, code):
     return never_c("", listing)
 
 
+@functools.cache
+def japanese_handwritten():
+    """The code of the main executable's handwritten routines on the Japanese discs, less what the linker fills in."""
+    from outbreak_regions import loaded_sections
+    from region_recur import MIN_WORDS, shapes
+    out = set()
+    for elf in GAMES.values():
+        base, text, _ = loaded_sections(elf)["main"]
+        with (ROOT / "config/progress" / f"{elf}.csv").open(newline="") as f:
+            for row in csv.DictReader(f):
+                if row["module"] == "main" and row["status"] == "handwritten":
+                    start = int(row["address"], 16) - base
+                    code = trimmed(shapes(text[start:start + int(row["size"])]))
+                    if len(code) >= MIN_WORDS:
+                        out.add(code)
+    return out
+
+
+def trimmed(code):
+    """The instructions without the zero padding after them."""
+    end = len(code)
+    while end and code[end - 1] == 0:
+        end -= 1
+    return tuple(code[:end])
+
+
 def unmatched(module, base, text, data, matches):
-    """[(address, size, status)] of the functions outside the verified matches. A verified range beats a found start."""
+    """[(address, size, status)] of the functions outside the verified matches. A verified range beats a found start.
+    A function of the main executable is handwritten when its code shows it, or when it is a routine that is handwritten
+    on the Japanese discs."""
+    from region_recur import shapes
     taken = sorted((m["address"], m["address"] + m["size"]) for m in matches)
     begins = [a for a, _ in taken]
 
@@ -145,7 +175,8 @@ def unmatched(module, base, text, data, matches):
     rows = []
     for a in found:
         size = edges[bisect.bisect_right(edges, a)] - a
-        hand = module == "main" and handwritten(a, text[a - base:a - base + size])
+        code = text[a - base:a - base + size]
+        hand = module == "main" and (handwritten(a, code) or trimmed(shapes(code)) in japanese_handwritten())
         rows.append((a, size, "handwritten" if hand else "original"))
     return rows
 
