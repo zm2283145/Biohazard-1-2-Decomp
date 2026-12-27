@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BBAC38_scan.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library.
    pem_pwd_def_cb: SSLeay's default passphrase prompt, repeated until at least four characters are typed.
@@ -8,7 +8,6 @@
 
 extern char D_0071D2A8[];
 
-extern char D_0071D2C0[];
 
 typedef unsigned int size_t;
 
@@ -34,6 +33,13 @@ extern size_t strlen_call(const char *);
 extern int EVP_read_pw_string(char *buf, int length, char *prompt, int verify);
 
 extern char *EVP_get_pw_prompt(void);
+
+char D_0071D2C0[128] =
+    "pass phrase is too short, must be at least %d chars\n\0\0\0\0"
+    "RSA PRIVATE KEY\0"
+    "PRIVATE KEY\0\0\0\0\0"
+    "DSA PRIVATE KEY\0"
+    "X509 CERTIFICATE";
 
 // src: PES6 src/overlays/https/func_00BBAC38.c pem_pwd_def_cb
 int pem_pwd_def_cb(char *buf, int num, int w) {

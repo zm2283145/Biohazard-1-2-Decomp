@@ -29,7 +29,7 @@ void Enemy18_TiltToFloor();
 void Enemy18_MoveByMotion();
 s32 get_first_room_owner();
 void EvFlag_PutAsOurs();
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 
 void Enemy18_Init(ActorF2 *o);
 void Enemy18_Update(ActorF2 *o);

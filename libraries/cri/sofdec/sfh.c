@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfh.c */
 /* CRI Sofdec header (SFH): finds the header at the start of a movie and reads its version and streams.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfh.c. */
@@ -130,9 +130,11 @@ int isEnableAudFtr(int id, SfhAudioStm *stm);
 int isEnableVidFtr(int id, SfhVideoStm *stm);
 int chkStmId(int id);
 
-extern char SFH_sbver_str[];
-extern char D_00222A68[];
-extern char D_00222A88[];
+char SFH_sbver_str[56] = "\nCRI SFH/PS2EE Ver.1.15 Build:Jul 29 2003 15:13:47\n";
+
+char D_00222A68[32] = "SofdecStream            ";
+
+char D_00222A88[8] = "Ver.";
 
 /* The library's version text. */
 // src: DW4 src/cri/sfh.c SFH_GetSbverStr

@@ -30,7 +30,6 @@ s32 Widget_ChannelMatches(NetWidget *);
 void release_overlay_callback_record(NetWidget *);
 void clock_widget_cb(void);
 extern u32 D_0062E210[];
-extern u8 f2_D_005F1370[];
 void frames_to_clock_time(u32 frames, u32 *hours, u32 *minutes, u32 *seconds);
 int sprintf(char *, const char *, ...);
 extern s8 D_24AA2C;
@@ -47,6 +46,19 @@ extern u8 D_0062E66E[], D_0062E66F[];
 NetWidget *allocate_first_free_overlay_callback(void);
 extern s8 gModalCloseId[];
 void func_005511B0();
+
+s32 D_005DE070[4][2] = {
+    { 166, 346 }, { 166, 346 }, { 200, 200 }, { 0, 0 },
+};
+
+s32 D_005DE090[4][2] = {
+    { 274, 274 }, { 300, 300 }, { 234, 278 }, { 0, 0 },
+};
+
+u8 f2_D_005F1370[16] = {
+    37, 48, 50, 100, 58, 37, 48, 50, 100, 58, 37, 48,
+    50, 100, 0, 0,
+};
 
 /* Widget callback: the plaza list's title, "AREA select" (Japanese on screen).
    File 2 only. */

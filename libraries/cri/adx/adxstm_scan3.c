@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxstm_scan3.c */
 #define adxstmf_stat_exec service_CRI_file_stream_read_completion_and_reserve_next_sector_chunk_candidate
 /* BOTH GAMES | libraries > cri > adx > adxstm_scan3.c */
@@ -19,6 +19,8 @@ extern char D_0021CA90[]; /* "E02110501 adxstmf_stat_exec: can't open " */
 void adxstmf_stat_exec(AdxStmObj *stm);
 void adxstm_sj_internal_error(void);
 extern int adxstm_max_retry;
+
+char D_0021CA90[48] = "E02110501 adxstmf_stat_exec: can't open ";
 
 /* Fills in a stream handle for the fsize bytes of fd from sector fofst, read into sj; the end is the byte count in
    sectors, rounded up. */

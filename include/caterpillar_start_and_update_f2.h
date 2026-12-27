@@ -45,7 +45,7 @@ extern s16 D_0073C682[][3];
 extern s16 D_0073C684[][3];
 
 u8 Enemy_FindFirstPlayerInPlay();
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 f32 Thing_GetPlayerDistance();
 void Enemy_UpdatePlayerInterest(Thing *, f32, s32, f32, s32);
 s32 Caterpillar_IsInPlay();

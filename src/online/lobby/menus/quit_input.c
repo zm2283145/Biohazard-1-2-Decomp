@@ -23,6 +23,10 @@
 #define REPEAT_TIMER (gBrowserSub->stickRepeat)
 #define KEY (lpSKey->usbKey)
 
+NetQuitSteps D_005E1A30 = {
+    { -1, -1, -1, -1, 0, 1, 1, 1, 1, 1, 1, 1, 0, -1, -1, -1 },
+};
+
 /* Takes the confirm, cancel and direction input of the quit menu; a held direction repeats every 8th frame.
    File 1 JP/US + File 2 only.
    Both games. */

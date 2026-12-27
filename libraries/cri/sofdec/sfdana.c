@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfdana.c */
 /* CRI Sofdec: finding out from the start of a stream what it holds.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfdana.c. */
@@ -51,6 +51,10 @@ int sfana_ChkMpa(unsigned char *buf, int size, SfdAnaInf *inf);
 unsigned char *sfcre_SerachMpaAau(SfdMpaHdr *hdr, unsigned char *p, int size);
 void sfcre_ReadAauHdr(SfdMpaHdr *hdr, unsigned char *p);
 int sfcre_AnalyMpv(unsigned char *buf, int size, SfdAnaInf *inf);
+
+SfdMpaHdr sfcre_aauhdr = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 
 /* Clears the description of a stream. */
 // src: DW4 src/cri/sfdana.c sfcre_SetDflCreInf

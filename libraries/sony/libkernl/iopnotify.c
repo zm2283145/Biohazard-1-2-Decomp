@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > iopnotify.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/iopnotify.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -25,10 +25,10 @@ typedef struct {
     int pad;
 } NotifyEntry;
 
-extern NotifyEntry *rebootNotifyTable;
 extern unsigned int rebootNotifyCount;
 extern NotifyEntry rebootNotifySysTable[SYSTEM_NOTIFY_SLOTS];
 
+NotifyEntry *rebootNotifyTable = 0;
 
 // src: DW4 src/sony/libkernl/iopnotify.c sceSifInitRebootNotify
 void sceSifInitRebootNotify(void) {

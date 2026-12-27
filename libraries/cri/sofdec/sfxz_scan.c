@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfxz_scan.c */
 /* CRI SFX, depth part (SFXZ): its work, and converting a frame's depth picture to a Z buffer.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfxz.c. */
@@ -20,8 +20,10 @@ void sfxcnv_CnvFrmArgb8888mbToZ(SfxHn *hn, SfxFrame *frm, int zbit, int arg);
 CftZFmt sfxcnv_CnvZbitToCft(int zbit);
 
 extern char D_00222AB0[];
-extern char D_00222CD8[];
-extern char D_00222D08[];
+
+char D_00222CD8[48] = "E201315: sfxcnv_CnvFrmZcmn : zclip is not set.";
+
+char D_00222D08[56] = "E201191: SFX_CnvFrmZcmn : frmfmt is not support.";
 
 /* Clears the depth part's work, with room for 8 handles. */
 // src: DW4 src/cri/sfxz.c sfxzmv_InitLibWork

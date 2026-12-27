@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxf_0_ADXF_SetReqRdSct.c */
 /* CRI ADXF: the size of one read request.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxf.c. */
@@ -29,7 +29,7 @@ struct AdxfHandle {
     int stm_nsct;
 };
 
-extern char D_0021BF08[];
+char D_0021BF08[48] = "E0041201:state is reading(ADXF_SetReqRdSct)";
 
 /* Sets how many sectors one read request takes; not while a read is running. */
 // src: DW4 src/cri/adxf.c ADXF_SetReqRdSct

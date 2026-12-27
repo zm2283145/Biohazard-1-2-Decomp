@@ -64,7 +64,7 @@ void Npc_ApplyBoneAngles2();
 void conditionally_encode_actor_action_and_flush_changed_record_candidate();
 void func_00701F10(Thing *, s32, u8, f32, f32);
 u8 Enemy_FindFirstPlayerInPlay(Thing *t);
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void func_00708360(Thing *, s32, u8, f32, f32);
 void clear_active_byte_zero_for_both_actor_animation_track_banks();
 

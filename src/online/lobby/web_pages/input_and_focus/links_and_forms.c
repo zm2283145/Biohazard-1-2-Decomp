@@ -29,6 +29,21 @@
 /* the MMBB data: what the portal's pages hand the game */
 #define gMmbbData ((MmbbData *)gBrowserAccount)
 
+#ifndef VERSION_F2
+char gQueryMark[16] = {
+    63, 0, 0, 0, 0, 0, 0, 0, 61, 0, 0, 0, 0, 0, 0, 0,
+};
+
+char gQueryAnd[16] = {
+    38, 0, 0, 0, 0, 0, 0, 0, 102, 105, 108, 101, 58, 47, 47, 0,
+};
+
+char gSchemeHttp[32] =
+    "http://\0"
+    "https://\0\0\0\0\0\0\0\0"
+    "URL";
+#endif
+
 /* The two games' copies of Select_ListClick differ all through, so each has its own. */
 #ifdef VERSION_F2
 /* A click while drop-down list i is open. A click on the list's scroll bar (its arrows, its track or its thumb) keeps
@@ -942,3 +957,28 @@ s8 Portal_HandleData(void) {
         return -9;
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gLinkExit[] = "mmbb://EXIT;";
+
+char gLinkArgSeparator[] = ";";
+
+char gLinkTerms[32] = "mmbb://BB_DOD_KIYAKU";
+
+char gTermsPageUrl[32] = "file://DATA/KIYAKUBB.HTM";
+
+char gLinkRegistCheck[32] = "mmbb://REGIST_CHECK?";
+
+char gLinkNewReguOk[32] = "mmbb://NEW_REGU_OK";
+
+char gLinkNewReguNg[32] = "mmbb://NEW_REGU_NG";
+
+char gLinkGameMenu[32] = "mmbb://GAME_MENU_";
+
+char gLinkButtonOk[32] = "mmbb://BUTTON_OK";
+
+char gLinkBackToMenu[24] = "mmbb://BACK_TO_MENU";
+
+char gAnchorMark[] = "#";

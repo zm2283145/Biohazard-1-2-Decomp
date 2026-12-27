@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -g2
+// cc: ee-gcc2.96 -O2 -G0 -g2 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > adx > adxf_LoadPtBothNw_f2.c */
 /* CRI ADXF files: starting to load a partition (an AFS archive's file table).
    From a matched decomp.me scratch (decomp.me/scratch/ngNls). */
@@ -62,10 +62,6 @@ extern Sint32 adxf_ldptnw_ptid;
 extern Sint32 adxf_flno;
 extern void* adxf_ldpt_buf;
 extern Sint32 adxf_ldpt_rdsct;
-extern char D_0021B950[];
-extern char D_0021B980[];
-extern char D_0021B9D8[];
-extern char D_0021B9A8[];
 
 void ADXERR_CallErrFunc1(s8 *);
 ADXF ADXF_Open(Char8 *fname, void *atr);
@@ -75,6 +71,14 @@ Sint32 ADXF_ReadNw(ADXF adxf, Sint32 nsct, void *buf);
 Sint32 ADXF_GetFnameRangeEx(Sint32 ptid, Sint32 flid, Char8 *fname, void **dir, Sint32 *ofst, Sint32 *fnsct);
 extern void *memset(void *s, int c, size_t n);
 Sint32 adxf_ChkPrmPt(Uint32 ptid, void *ptinfo);
+
+char D_0021B950[48] = "E1110701:'tmpbuf' is null.(load partition)";
+
+char D_0021B980[40] = "E1110702:'tbsize' <= 0.(load partition)";
+
+char D_0021B9A8[48] = "E0042401:multi-load partition.(load partition)";
+
+char D_0021B9D8[48] = "E9040804:can't open file.(load partition)";
 
 /* Starts loading partition ptid into ptinfo, from the file fname or, when it is NULL, from file arg2 of partition
    arg1. The file table is read through tmpbuf, tbsize bytes. 0, or an error code when an argument is wrong, another

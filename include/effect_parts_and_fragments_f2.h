@@ -26,7 +26,7 @@ extern FivePoints D_00717BE0;    /* by its number */
 u16 random_number(s32 n);
 void func_003404F0();
 void request_bank2_sound_remapped();
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 Obj250L *Effect_AllocForId();
 void Effect_SelectVariant(Obj250L *p, u16 id, s16 variant);
 s32 Effect_Free();

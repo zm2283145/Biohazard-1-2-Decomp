@@ -33,6 +33,13 @@ s32 lookup_id_to_index(u8);
 f32 flSin(f32);
 void RoomSlots_Blink(NetWidget *w);
 
+u16 f2_D_005EBF90[4][2] = {
+    { 80, 320 },
+    { 80, 352 },
+    { 0, 0 },
+    { 0, 0 },
+};
+
 /* Widget task: draws the heading and the chosen member's name (with its title), until
    the screen closes it.
    File 2 only. */
@@ -243,3 +250,15 @@ void RoomSlots_Blink(NetWidget *w) {
     w->colour &= 0xFFFFFF;
     w->colour |= (u32)a << 24;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+u16 D_005EBFA0[48] = {
+    281, 281, 282, 283, 284, 0, 0, 0, 216, 288, 360, 432, 504, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+char D_005FD340[] = "%s%s";
+
+char D_005FD348[] = "\207]%02d";

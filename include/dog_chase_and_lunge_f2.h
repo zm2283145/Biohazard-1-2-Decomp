@@ -18,7 +18,7 @@ extern SpeedRow gEnemySpeeds[];
 extern s32 gNavNodeCount;
 
 u16 random_number(s32 n);
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void Dog_ChangeMotion(Thing *t, s32 motion, f32 start);
 void Dog_StartAction();
 void Dog_UpdateHeadTrack();

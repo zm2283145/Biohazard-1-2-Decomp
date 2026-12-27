@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > mpeg video > m2vlib.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/m2vlib.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -13,7 +13,6 @@
 #include "cri/string_2.h"
 #include "cri/mpv.h"
 
-extern char M2VLIB_version_str[];
 
 extern char *volatile m2vlib_version_ptr;
 
@@ -43,6 +42,26 @@ void m2vlib_InitPicAtr(M2vPicAtr *picatr);
 void m2vlib_InitObjTbl(void);
 
 void m2vlib_InitWork(int nobj, char *work, unsigned int size);
+
+#ifdef VERSION_F2
+char M2VLIB_version_str[168] = {
+    10, 67, 82, 73, 32, 77, 50, 86, 47, 80, 83, 50, 69, 69, 32, 86, 101, 114, 46, 49, 46, 56, 54, 48, 32, 66, 117,
+    105, 108, 100, 58, 74, 117, 108, 32, 50, 57, 32, 50, 48, 48, 51, 32, 49, 53, 58, 49, 51, 58, 52, 56, 10, 0, 65,
+    112, 112, 101, 110, 100, 58, 32, 71, 67, 67, 50, 48, 57, 54, 32, 83, 67, 69, 50, 56, 48, 48, 10, 0, 0, 0, 0, 0, 0,
+    0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, -1, -1, -1, 127, 96, -77, 21, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 90, 90, 90, 90, 72, 0, 0, 0, -120,
+    6, 0, 0, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+#else
+char M2VLIB_version_str[168] = {
+    10, 67, 82, 73, 32, 77, 50, 86, 47, 80, 83, 50, 69, 69, 32, 86, 101, 114, 46, 49, 46, 56, 54, 48, 32, 66, 117,
+    105, 108, 100, 58, 74, 117, 108, 32, 50, 57, 32, 50, 48, 48, 51, 32, 49, 53, 58, 49, 51, 58, 52, 56, 10, 0, 65,
+    112, 112, 101, 110, 100, 58, 32, 71, 67, 67, 50, 48, 57, 54, 32, 83, 67, 69, 50, 56, 48, 48, 10, 0, 0, 0, 0, 0, 0,
+    0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, -1, -1, -1, 127, -32, -77, 21, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 90, 90, 90, 90, 72, 0, 0, 0, -120,
+    6, 0, 0, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+#endif
 
 // src: DW4 src/cri/m2vlib.c M2V_GetVersionStr
 char *M2V_GetVersionStr(void)  {

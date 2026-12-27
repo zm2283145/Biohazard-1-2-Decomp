@@ -14,7 +14,11 @@ struct PsTm {
 };
 
 /* days before each month, [leap year][month] */
-extern const unsigned short __mon_yday[2][13];
+
+const unsigned short __mon_yday[2][13] __attribute__((section(".data.__mon_yday"))) = {
+    { 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365 },
+    { 0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366 },
+};
 
 /* The days of the year before day mday (from 0) of month mon, plus mday. */
 int get_yday(int year, int mon, int mday) {

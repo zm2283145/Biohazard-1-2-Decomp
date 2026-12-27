@@ -406,7 +406,9 @@ class Library:
     address): the functions a target in LIBRARY_SHARING builds from its lender's sources. Each is linked as the
     target's function at the address the list gives, under that function's name, and every symbol its C uses at the
     target's address, under a prefix so that it can't meet one of the target's symbols by name. The byte comparison
-    below checks them like any other C."""
+    below checks them like any other C. An `other` line names a table of the lender's C where the target has a table of
+    its own instead (netdnas has the socket BIO where nethttp has the memory BIO): the functions use the target's, and
+    the C's copy isn't linked or counted."""
 
     PREFIX = "lib__"
 
@@ -415,6 +417,7 @@ class Library:
         elf = VERSIONS[base_key(key)]["elf"]
         self.path = ROOT / "config" / elf / f"{target}.lib.txt"
         self.funcs, self.func_addrs, self.symbols, self.jumps, self.pieces, self.dropped_syms = {}, {}, {}, {}, {}, set()
+        self.others = set()
         if target not in LIBRARY_SHARING or not self.path.exists():
             return
         lender = LIBRARY_SHARING[target]
@@ -425,6 +428,8 @@ class Library:
             f = line.split()
             if f[0] == "=":
                 self.symbols[f[1]] = int(f[2], 16)
+            elif f[0] == "other":
+                self.others.add(f[1])
             elif f[0] == "jt":
                 self.jumps[f[3], f[1]] = int(f[2], 16)
             elif f[2] not in allowed:
@@ -441,6 +446,8 @@ class Library:
         mine = self.funcs[src]
         if unknown := [f for f, a in mine.items() if a not in self.pieces]:
             sys.exit(f"{self.path.relative_to(ROOT)}: no function starts where {', '.join(unknown)} should go")
+        for name in self.others:
+            mwo_sections.undefine(obj, name)
         # every outside symbol is prefixed; the link fails on one a linked function uses and the list gives no address
         used = mwo_sections.undefined_symbols(obj)
         text = [n[len(".text."):] for n, _ in mwo_sections.sections(obj) if n.startswith(".text.")]
@@ -451,6 +458,8 @@ class Library:
         sec_sizes = dict(mwo_sections.sections(obj))
         sections = list(sec_sizes)
         data_secs, data_defs, data_rel_syms = {}, {}, set()
+        own_tables = {n for n in sections if n.startswith((".data.", ".sdata.", ".rodata."))
+                      and n.split(".", 2)[2] in self.symbols and mwo_sections.defined_objects(obj, n)}
         for sec, sz in sec_sizes.items():
             if not sz or not sec.startswith((".data.", ".sdata.")):
                 continue
@@ -466,7 +475,8 @@ class Library:
                     ro_addr = orig_word_at(orig_bytes, loads, self.symbols[first] + r_off)
             rel_syms = mwo_sections.relocation_symbols(obj, sec)
             known = (set(self.func_addrs) | set(self.symbols) | set(data_defs[sec])
-                     | {sec} | ({ro_sec} if ro_addr else set()) | {f'.rodata.{f}' for f in mine})
+                     | {sec} | ({ro_sec} if ro_addr else set()) | {f'.rodata.{f}' for f in mine}
+                     | {f'.text.{f}' for f in mine} | own_tables)
             if first and first in self.symbols and (not ro_sec or ro_addr) and rel_syms <= known:
                 data_secs[sec] = (f".{kind}.{self.PREFIX}{first}", self.symbols[first])
                 data_rel_syms.update(s for s in rel_syms if not s.startswith(".") and s not in mine)
@@ -778,7 +788,9 @@ def rodata_address(name, jobj, t, a, jsec=None, known=None, vkey=None, data_boun
     """Where the original keeps the read-only data (switch jump tables, string literals, or const tables) of C function
     `name`, whose asm is `t` at `a`."""
     undef = mwo_sections.undefined_symbols(jobj)
-    excluded_syms = undef | mwo_sections.non_rodata_symbols(jobj)
+    # a global table in a read-only section of its own is placed by its symbol, so it isn't this function's
+    own = {n[len(".rodata."):] for n, _ in mwo_sections.sections(jobj) if n.startswith(".rodata.") and n != jsec}
+    excluded_syms = undef | mwo_sections.non_rodata_symbols(jobj) | (own - {name})
     at = hi_lo_addresses(t)
     obj_syms = {sym for _, sym in mwo_sections.defined_objects(jobj, jsec)} if jsec else set()
     def in_data(addr):
@@ -909,7 +921,7 @@ def game_tables(tables):
     result = sorted(expanded, key=lambda t: t[2])
     for prev, cur in zip(result, result[1:]):
         if cur[2] < prev[2] + prev[3]:
-            sys.exit(f"{cur[0]}: invalid or overlapping game table {cur[1]} at {cur[2]:#x}")
+            sys.exit(f"{cur[0]}: invalid or overlapping game table {cur[1]} at {cur[2]:#x} (after {prev[1]} of {prev[0].name}, {prev[2]:#x}+{prev[3]:#x})")
     return result
 
 

@@ -1,11 +1,14 @@
-// cc: ee-gcc2.9-991111-01+as210 -O2 -G0
+// cc: ee-gcc2.9-991111-01+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libvu0 > run6_lib_libvu0.c */
 /* Sony's libvu0: vector and matrix maths on the VU0 coprocessor, written from the disassembly. The VU0 instructions
    are in asm blocks (the compiler cannot emit them); each function masks interrupts around its block. */
 
 #include "sdk/eesdk.h"
 
-extern u128 D_00211F30[2];
+/* a GIF packet of two quadwords: VIF1 FLUSHA and DIRECT, then an empty GIF tag */
+unsigned int D_00211F30[8] __attribute__((aligned(16))) = {
+    0x01000404, 0x20000000, 0x00000000, 0x05000000, 0x04000000, 0x00000000, 0x00000000, 0x00000000,
+};
 
 /* v0 = m0 * v1. */
 void sceVu0ApplyMatrix(f32 *v0, f32 (*m0)[4], f32 *v1) {
@@ -795,8 +798,8 @@ void sceVpu0Reset(void) {
     *(volatile u32 *)0x10003820 = 0;
     *(volatile u32 *)0x10003810 = 1;
     __asm__ __volatile__("cfc2 $8,$vi28\n\tori $8,$8,0x2\n\tctc2 $8,$vi28\n\tsync.p" : : : "$8");
-    *(volatile u128 *)0x10004000 = D_00211F30[0];
-    *(volatile u128 *)0x10004000 = D_00211F30[1];
+    *(volatile u128 *)0x10004000 = ((u128 *)D_00211F30)[0];
+    *(volatile u128 *)0x10004000 = ((u128 *)D_00211F30)[1];
     if (ie) {
         EIntr();
     }

@@ -3,16 +3,6 @@
 #include "common.h"
 #include "src/offline_mode/single_ptr_tables_f2.h"
 
-u32 D_00838800[12] = {
-    0x00000000U, (u32)D_008043E0, (u32)D_008033E0, (u32)D_008023E0, (u32)D_008013E0, (u32)D_008003E0,
-    (u32)D_007FF3E0, (u32)D_007FE3E0, (u32)D_007FD3E0, (u32)D_007FC3E0, 0x00000000U, 0x00000000U,
-};
-
-u32 D_00838830[12] = {
-    0x00000000U, (u32)D_007FB3E0, (u32)D_007FA3E0, (u32)D_007F93E0, (u32)D_007F83E0, (u32)D_007F73E0,
-    (u32)D_007F63E0, (u32)D_007F53E0, (u32)D_007F43E0, (u32)D_007F33E0, 0x00000000U, 0x00000000U,
-};
-
 u32 D_00839460[12] = {
     (u32)func_007DA6E0, (u32)turn_actor_toward_reference_actor, (u32)dispatch_single_waypoint_action,
     (u32)run_action3_behavior_dispatch, (u32)run_single_actor_request_669340,

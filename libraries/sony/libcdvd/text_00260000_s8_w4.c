@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01+as210 -O2 -G0
+// cc: ee-gcc2.9-991111-01+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libcdvd > text_00260000_s8_w4.c */
 /* From Kingdom Hearts' decomp (ShayVD/kh1-decomp, MIT; its licence is in LICENSE beside this file): src/sdk/gcc991111/text_00260000_s8_w4.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -68,6 +68,12 @@ extern s32 D_006735C0;
 extern s32 D_0046D800[];
 
 extern char D_00493218[], D_00493238[];
+
+s32 _it_bind = -1;
+
+char D_00219238[32] = "Libcdvd bind err %d CD_Init %d\n";
+
+char D_00219258[16] = "Libcdvd Exit\n";
 
 // src: KH1 src/sdk/gcc991111/text_00260000_s8_w4.c sceCdInit
 s32 sceCdInit(s32 mode)  {

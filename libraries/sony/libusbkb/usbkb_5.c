@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libusbkb > usbkb_5.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/usbkb/usbkb_5.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -21,6 +21,31 @@ extern void SignalSema(int);
 extern int SetResult(void);
 
 extern int sceSifCheckStatRpc(void *);
+
+#ifndef VERSION_F2
+int SetResult_SetLEDMode();
+
+int SetResult_SetLEDStatus();
+#endif
+int SetResult_GetInfo();
+int SetResult_Read();
+void SetResult_GetLocation();
+#ifdef VERSION_F2
+void func_001DD150();
+void func_001DD170();
+#endif
+
+#ifdef VERSION_F2
+void * const dat_0048AB00[6] = {
+    0, (void *const)SetResult_GetInfo, (void *const)SetResult_Read, (void *const)SetResult_GetLocation,
+    (void *const)func_001DD150, (void *const)func_001DD170,
+};
+#else
+void * const dat_0048AB00[6] = {
+    0, (void *const)SetResult_GetInfo, (void *const)SetResult_Read, (void *const)SetResult_GetLocation,
+    (void *const)SetResult_SetLEDStatus, (void *const)SetResult_SetLEDMode,
+};
+#endif
 
 // src: SYPHON src/lib/usbkb/usbkb_5.c sceUsbKbSync
 int sceUsbKbSync(int mode, int *out)  {

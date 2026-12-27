@@ -25,7 +25,27 @@ char *get_alternate_character_name(s32);
 
 char *get_scenario_name(s32);
 
+#ifdef VERSION_F2
+char f2_D_005F9070[16] = "%2d/%2d%s";
 
+char f2_D_005F90A0[16] = " ";
+#else
+char D_005FA5E0[16] = "%2d/%2d%s";
+
+char D_005FA5F0[16] = {
+    -126, 119, 37, 48, 50, 100, 0, 0, 37, 115, 0, 0, 0, 0, 0, 0,
+};
+
+char D_005FA600[16] = "   %2d%s";
+
+char D_005FA610[16] = {
+    37, 115, 37, 115, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0,
+};
+
+char D_005FA620[16] = "    %2d%s";
+
+char D_005FA630[16] = "%s:";
+#endif
 
 #ifdef VERSION_F2
 /* File 2's room menu (File 1's is RoomListMenu_Run): a row of entries with two more beside the last (six in all when
@@ -474,13 +494,13 @@ void PlayRecord_FillPage(NetFrontWork *w) {
                         name = BY_GAME(D_005DE2CC, D_005DCE6C)[0][0];
                     }
 #ifdef VERSION_F2
-                    if (st->unk3C[i] != 0) {
+if (st->unk3C[i] != 0) {
                         sprintf(row->name, f2_D_005F9150, pad_name_to_36((s8 *)name), hours, mins, secs);
                     } else {
                         sprintf(row->name, f2_D_005F9080, pad_name_to_36((s8 *)D_005DCE6C[0][0]));
                     }
 #else
-                    sprintf(row->name, D_005FA6E0, pad_name_to_36((s8 *)name), hours, mins, secs);
+        sprintf(row->name, D_005FA6E0, pad_name_to_36((s8 *)name), hours, mins, secs);
 #endif
                 }
             } else if (st->unk1C[i] == 0) {
@@ -503,13 +523,13 @@ void PlayRecord_FillPage(NetFrontWork *w) {
                     name = BY_GAME(D_005DE2CC, D_005DCE6C)[0][0];
                 }
 #ifdef VERSION_F2
-                if (st->unk3C[i] == 0) {
+if (st->unk3C[i] == 0) {
                     sprintf(row->name, f2_D_005F9080, pad_name_to_36((s8 *)D_005DCE6C[0][0]));
                 } else {
                     sprintf(row->name, f2_D_005F9150, pad_name_to_36((s8 *)name), hours, mins, secs);
                 }
 #else
-                sprintf(row->name, D_005FA6E0, pad_name_to_36((s8 *)name), hours, mins, secs);
+        sprintf(row->name, D_005FA6E0, pad_name_to_36((s8 *)name), hours, mins, secs);
 #endif
             }
             row = (NetNameRow *)emit_display_list_line((u8 *)row, 0, row->name);
@@ -693,4 +713,176 @@ void RoomDetail_DrawText(NetWidget *o) {
         break;
     }
 }
+#endif
+
+extern u8 D_005F10A0[];
+extern u8 D_005F2558[];
+extern u8 D_005F27B8[];
+extern u8 D_005F27C8[];
+extern u8 D_005F27D8[];
+#ifndef VERSION_F2
+extern u8 D_005F27E8[];
+
+extern u8 D_005F27F8[];
+#endif
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+char **f2_D_005DCD60[8] = {
+    (char **)0x24a640, (char **)0x24a644, (char **)0x24a648, (char **)0x24a64c, (char **)0x24a650, (char **)0x24a654,
+    (char **)0x24a658, (char **)0x24a65c,
+};
+
+char **D_005DCE10[8] = {
+    (char **)0x24a6f0, (char **)0x24a6f4, (char **)0x24a6f8, (char **)0x24a6fc, (char **)0x24a700, (char **)0x24a704,
+    (char **)0x24a708, (char **)0x24a70c,
+};
+
+char **D_005DCE30[4] = {
+    (char **)0x24a710, (char **)0x24a714, (char **)0x24a718, (char **)0x24a71c,
+};
+
+char **D_005DCE40[8] = {
+    (char **)0x24a720, (char **)0x24a724, (char **)0x24a728, (char **)0x24a72c, (char **)0x24a730, (char **)0x24a734,
+    (char **)0x24a738, (char **)0x24a73c,
+};
+
+char **D_005DCE60[4] = {
+    (char **)0x24a740, (char **)0x24a744, (char **)0x24a748, (char **)0x24a74c,
+};
+
+char **D_005DCEA0[8] = {
+    (char **)0x24a780, (char **)0x24a784, (char **)0x24a788, (char **)0x24a78c, (char **)0x24a790, (char **)0x24a794,
+    (char **)0x24a798, (char **)0x24a79c,
+};
+
+char **D_005DCEC0[4] = {
+    (char **)0x24a7a0, (char **)0x24a7a4, (char **)0x24a7a8, (char **)0x24a7ac,
+};
+#else
+char **D_005DE1C0[8] = {
+    (char **)0x23b420, (char **)0x23b424, (char **)0x23b428, (char **)0x23b42c, (char **)0x23b430, (char **)0x23b434,
+    (char **)0x23b438, (char **)0x23b43c,
+};
+
+char **D_005DE270[8] = {
+    (char **)0x23b4d0, (char **)0x23b4d4, (char **)0x23b4d8, (char **)0x23b4dc, (char **)0x23b4e0, (char **)0x23b4e4,
+    (char **)0x23b4e8, (char **)0x23b4ec,
+};
+
+char **D_005DE290[4] = {
+    (char **)0x23b4f0, (char **)0x23b4f4, (char **)0x23b4f8, (char **)0x23b4fc,
+};
+
+char **D_005DE2A0[8] = {
+    (char **)0x23b500, (char **)0x23b504, (char **)0x23b508, (char **)0x23b50c, (char **)0x23b510, (char **)0x23b514,
+    (char **)0x23b518, (char **)0x23b51c,
+};
+
+char **D_005DE2C0[4] = {
+    (char **)0x23b520, (char **)0x23b524, (char **)0x23b528, (char **)0x23b52c,
+};
+
+char **D_005DE300[8] = {
+    (char **)0x23b560, (char **)0x23b564, (char **)0x23b568, (char **)0x23b56c, (char **)0x23b570, (char **)0x23b574,
+    (char **)0x23b578, (char **)0x23b57c,
+};
+
+char **D_005DE320[4] = {
+    (char **)0x23b580, (char **)0x23b584, NULL, NULL,
+};
+#endif
+
+char D_005F27B0[16] =
+    "KEVIN \0\0"
+    "MARK  ";
+
+#ifndef VERSION_F2
+char D_005F27C0[16] =
+    "JIM   \0\0"
+    "GEORGE";
+#endif
+
+char D_005F27D0[16] =
+    "DAVID \0\0"
+    "ALYSSA";
+
+char D_005F27E0[16] =
+    "YOKO  \0\0"
+    "CINDY ";
+
+#ifdef VERSION_F2
+char f2_D_005F0FF0[16] =
+    "JIM   \0\0"
+    "GEORGE";
+
+char *f2_D_005DCEF0[12] = {
+    (char *)D_005F27B0, (char *)D_005F2558, (char *)f2_D_005F0FF0, (char *)D_005F27B8, (char *)D_005F27D0,
+    (char *)D_005F27C8, (char *)D_005F27E0, (char *)D_005F27D8, (char *)D_005F10A0, NULL, NULL, NULL,
+};
+
+char f2_D_005F90B0[24] = "%4d\216\236\212\324%2d\225\252%2d\225b";
+
+char f2_D_005F90C8[] = "%10d\203|\203C\203\223\203g";
+
+char f2_D_005F90D8[] = "%s=%3d\201\223  ";
+
+char f2_D_005F90E8[] = "%7d.%03dkm";
+
+char f2_D_005F90F8[] = "%3d\201\223";
+
+char f2_D_005F9100[16] = "%s   %3d\201\223";
+
+char f2_D_005F9110[32] = {
+    37, 115, 37, 115, 37, 115, 0, 0, 37, 115, 37, 52, 100, -119, -15, 47, 37, 52, 100, -119, -15, 0, 0, 0, 37, 52,
+    100, -119, -15, 0, 0, 0,
+};
+
+char f2_D_005F9130[16] = "%s  %3d\201\223";
+
+char f2_D_005F9140[16] = "%s %4d\211\361";
+
+char f2_D_005F9150[32] = {
+    37, 115, 37, 50, 100, -114, -98, -118, -44, 37, 50, 100, -107, -86, 37, 50, 100, -107, 98, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0,
+};
+#else
+u32 D_005F27F0[4] = {
+    0x0000423AU, 0x00000000U, 0x0000433AU, 0x00000000U,
+};
+
+char *D_005DE330[24] = {
+    (char *)D_005F27B0, (char *)D_005F27B8, (char *)D_005F27C0, (char *)D_005F27C8, (char *)D_005F27D0,
+    (char *)D_005F27D8, (char *)D_005F27E0, (char *)D_005F27E8, (char *)D_005F2558, NULL, (char *)D_005F10A0,
+    (char *)D_005F27F0, (char *)D_005F27F8, NULL, NULL, NULL, (char *)0xbf800000, NULL, (char *)0xffff, NULL, NULL,
+    NULL, NULL, NULL,
+};
+
+char D_005FA640[24] = "%4d\216\236\212\324%2d\225\252%2d\225b";
+
+char D_005FA658[] = "%10d\203|\203C\203\223\203g";
+
+char D_005FA668[] = "%s=%3d\201\223  ";
+
+char D_005FA678[] = "%7d.%03dkm";
+
+char D_005FA688[] = "%3d\201\223";
+
+char D_005FA690[16] = "%s   %3d\201\223";
+
+char D_005FA6A0[32] = {
+    37, 115, 37, 115, 37, 115, 0, 0, 37, 115, 37, 52, 100, -119, -15, 47, 37, 52, 100, -119, -15, 0, 0, 0, 37, 52,
+    100, -119, -15, 0, 0, 0,
+};
+
+char D_005FA6C0[16] = "%s  %3d\201\223";
+
+char D_005FA6D0[16] = "%s %4d\211\361";
+
+char D_005FA6E0[32] = {
+    37, 115, 37, 50, 100, -114, -98, -118, -44, 37, 50, 100, -107, -86, 37, 50, 100, -107, 98, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0,
+};
 #endif

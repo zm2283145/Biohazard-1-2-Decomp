@@ -61,6 +61,21 @@ s32 find_first_name_row(void *, s32, char *);
 void *memset(void *, int, unsigned int);
 void *strncpy(void *dst, const void *src, u32 n);
 
+u16 D_005E81A0[12][2] = {
+    { 80, 318 },
+    { 196, 318 },
+    { 268, 318 },
+    { 342, 318 },
+    { 412, 318 },
+    { 484, 318 },
+    { 556, 316 },
+    { 556, 260 },
+    { 556, 212 },
+    { 556, 164 },
+    { 556, 116 },
+    { 556, 68 },
+};
+
 /* Widget task: the cursor over the area list, hidden unless the first area is chosen.
    File 2 only. */
 void LobbyList_DrawCursor(NetWidget *w) {

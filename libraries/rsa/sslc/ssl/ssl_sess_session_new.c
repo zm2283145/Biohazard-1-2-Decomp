@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -fno-strict-aliasing -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > ssl > ssl_sess_session_new.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol (ssl_sess.c).
    SSL_SESSION_new, removal from the cache, SSL_set_session and SSL_CTX_flush_sessions. */
@@ -83,6 +83,9 @@ extern STACK *ssl_session_meth;
 
 // src: OPENBN ref/sslc-2.1.0/ssl/ssl_sess.c SSL_SESSION_new
 #line 113
+
+char D_0071F570[32] = "99991231235959.9Z";
+
 SSL_SESSION *SSL_SESSION_new() {
     SSL_SESSION *ss;
 

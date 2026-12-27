@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BDE398.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library.
    X509_NAME_oneline: formats a name as /type=value pairs, escaping unprintable bytes, into buf or a new buffer.
@@ -7,14 +7,12 @@
 #include "nethttp/sslc/err.h"
 #include "nethttp/sslc/mem.h"
 
-extern char D_0071FA30[];
 
 typedef unsigned int size_t;
 
 /* match: the calls go through labels so that gcc cannot use its built-in functions */
 size_t strlen_call(const char *) __asm__("strlen");
 
-extern char D_00719AC0[17];
 
 extern void *memcpy(void *, const void *, size_t);
 
@@ -65,6 +63,14 @@ typedef struct X509_name_st {
     STACK *entries;
     unsigned char reserved_0008[16];
 } X509_NAME;
+
+char D_00719AC0[17] = "0123456789ABCDEF";
+
+char D_0071FA30[144] =
+    "NO X509_NAME\0\0\0\0"
+    "X509 part of SSL-C 2.1.0 06-Mar-2001\0\0\0\0"
+    "./crypto/x509/../../crypto/x509/x509_vfy.c\0\0\0\0\0\0"
+    "./crypto/asn1/../../crypto/asn1/x_crl.c";
 
 // src: PES6 src/overlays/https/func_00BDE398.c func_00BDE398
 char *X509_NAME_oneline(X509_NAME *a, char *buf, int len) {

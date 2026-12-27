@@ -42,6 +42,35 @@ extern void (*gBrowserLobbySteps[8])(void);
 
 void To_ReqCancelWait(s32);
 
+#ifndef VERSION_F2
+void BsRetValOnly();
+#endif
+void Browser_RunLobbyStep(void);
+void BsInitMain(void);
+#ifdef VERSION_F2
+void func_00561B20();
+#endif
+
+#ifdef VERSION_F2
+void (*normal_browser_jmp_383[4])() = {
+    BsInitMain, Browser_RunLobbyStep, BsQuitMain, func_00561B20,
+};
+
+char gUrlLocalIndex[48] = "file://DATA/ROM/NETWK/DATA/INDEX.HTM";
+
+char gUrlLocalIndexHtml[48] = "file://src/MMBB/browser/INDEX.HTM";
+
+char gUrlLocalIndexF2[48] = "file://src/MMBB/browser/INDEX.HTML";
+#else
+void (*normal_browser_jmp_383[4])() = {
+    BsInitMain, Browser_RunLobbyStep, BsQuitMain, BsRetValOnly,
+};
+
+char gUrlLocalIndex[48] = "file://src/MMBB/browser/INDEX.HTM";
+
+char gUrlLocalIndexHtml[48] = "file://src/MMBB/browser/INDEX.HTML";
+#endif
+
 /* BsNormalMode: lobby web browser, normal mode.
    A frame of the browser in normal mode: empties the draw list, runs the mode's frame, then the dialogs' step.
    File 1 JP/US + File 2 only.

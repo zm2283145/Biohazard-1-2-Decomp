@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > sceurl_unescape.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (sceurl.c). URL percent-encoding and decoding. */
 
@@ -13,6 +13,8 @@ extern char g_urlCharClass[256];
 extern const char *D_00715100;
 
 int url_encoded_len(const unsigned char *s);
+
+char D_0071A340[32] = "0123456789ABCDEF";
 
 static __inline__ int url_ishex(int c) {
     int ok = 0;

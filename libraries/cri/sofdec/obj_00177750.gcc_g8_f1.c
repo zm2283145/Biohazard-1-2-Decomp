@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G8
+// cc: ee-gcc2.96 -O2 -G8 -fdata-sections
 /* FILE 1 ONLY | libraries > cri > sofdec > obj_00177750.gcc_g8_f1.c */
 /* CRI Sofdec player: the highest alpha value.
    From Devil May Cry 3's decomp (dmc3-decomp, CC0): src/lib/sdk/obj_00177750.gcc_g8.c. */
@@ -10,14 +10,16 @@
 #define func_00193338 SFX_SetMaxAlpha
 #define flGetMatrixWithoutScale SFX_GetMaxAlpha
 
-extern char D_00221D28[];
-extern char D_00221D58[];
 
 int func_00175E88(int ply);
 int func_00176DD8(int ply);
 void func_001798E8(char *msg);
 void func_00193338(int sfx, int alpha);
 int flGetMatrixWithoutScale(int sfx);
+
+char D_00221D28[48] = "E304162: MWSFD_GetMaxAlpha: handle is invalid.";
+
+char D_00221D58[48] = "E304161: MWSFD_GetMaxAlpha: handle is invalid.";
 
 /* Sets the highest alpha value of the player's effects.
    @bug: for a handle that is not valid, the error report names MWSFD_GetMaxAlpha. */

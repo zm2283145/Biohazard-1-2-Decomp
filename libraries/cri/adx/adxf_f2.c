@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > adx > adxf_f2.c */
 /* CRI ADXF: loading AFS archive lists and reading files by sector.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxf.c. */
@@ -54,12 +54,14 @@ struct AdxfPtInfo {
 
 extern int adxf_dcache_sw;
 extern char adxf_ldptnw_work[8528];
-extern char D_002229D8[];
-extern char D_00222A60[];
 extern char D_00222A90[];
 
 int ADXF_LoadPartitionFromAfsFmgLongNw(int ptid, int afsid, int flid, AdxfPtInfo *ptinfo)
     __asm__("ADXF_LoadPtFromAfsNw");
+
+char D_002229D8[40] = "E9040827:'adxf' is NULL.(ADXF_Tell)";
+
+char D_00222A60[48] = "E9040831:'adxf' is NULL.(ADXF_GetNumReadSct)";
 
 /* Loads an archive's file list into ptinfo under the number ptid. */
 // src: DW4 src/cri/adxf.c ADXF_LoadPartition

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_sjd.c */
 /* CRI ADX and Sofdec, from fzero-gx-decomp (CC0): src/dol/adx/adx_sjd.c. */
 #define fn_8004559C ADXB_GetFormat
@@ -181,8 +181,10 @@ extern void fn_80047464(const char *msg1, const char *msg2);
 
 void adxsjd_decode_prep(AdxSjdHandle *adxt);
 
-extern char D_0021C9D0[];
-extern char D_0021C9F0[];
+char D_0021C9D0[32] = "E03010901 ADXB_DecodeHeader: ";
+
+char D_0021C9F0[40] = "Can not decode this file format.";
+
 // src: FZERO src/dol/adx/adx_sjd.c fn_80041EF8
 void adxsjd_decode_prep(AdxSjdHandle *adxt) {
     void *adxb;

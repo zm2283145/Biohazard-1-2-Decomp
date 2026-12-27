@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > scehttpauth.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttpauth.c).
    HTTP authentication helpers: the Digest key and response hashes (RFC 2617), the challenge and vector lists, realm
@@ -14,6 +14,62 @@
 #include "http/scehttp_2.h"
 #include "http/httpmd5.h"
 #include "http/scebase64.h"
+
+extern unsigned char D_0071A778[];
+extern unsigned char D_0071A788[];
+extern unsigned char D_0071A798[];
+
+char D_0071A768[8] = "CONNECT";
+
+char D_0071A770[16] =
+    "TRACE\0\0\0"
+    "DELETE";
+
+char D_0071A780[16] =
+    "PUT\0\0\0\0\0"
+    "POST";
+
+char D_0071A790[16] =
+    "HEAD\0\0\0\0"
+    "GET";
+
+char D_0071A7A0[32] =
+    "OPTIONS\0"
+    "auth-int\0\0\0\0\0\0\0\0"
+    "auth";
+
+const char *D_00715178[8] = {
+    (const char *)D_0071A7A0, (const char *)D_0071A798, (const char *)D_0071A790, (const char *)D_0071A788,
+    (const char *)D_0071A780, (const char *)D_0071A778, (const char *)D_0071A770, (const char *)D_0071A768,
+};
+
+char D_0071A7D0[16] =
+    "nonce\0\0\0"
+    "opaque";
+
+char D_0071A7E0[16] =
+    "stale\0\0\0"
+    "true";
+
+char D_0071A7F0[32] =
+    "false\0\0\0"
+    "algorithm\0\0\0\0\0\0\0"
+    "MD5";
+
+char D_0071A820[16] =
+    "qop\0\0\0\0\0"
+    "domain";
+
+char D_0071A830[16] = "nextnonce";
+
+char D_0071A840[16] =
+    "cnonce\0\0"
+    "rspauth";
+
+char D_0071A850[32] = {
+    110, 99, 0, 0, 0, 0, 0, 0, 87, 87, 87, 45, 65, 117, 116, 104, 101, 110, 116, 105, 99, 97, 116, 101, 0, 0, 0, 0, 0,
+    0, 0, 0,
+};
 
 /* Writes 16 bytes as 32 lowercase hex digits, without a NUL. */
 // src: OPENBN src/http/scehttpauth.c http_hex32

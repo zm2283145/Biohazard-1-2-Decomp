@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfcre_scan.c */
 /* CRI Sofdec player, creation: the stream joint it reads from, the picture user buffer and its memory blocks.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfcre.c. */
@@ -8,10 +8,6 @@
 #define MWSFD_MALLOC_MAX 32
 #define MWSFD_ADDINF_BUF_SIZE 0x20000
 
-extern char mwPlyAttachPicUsrBuf_short_msg[];
-extern char E20010703B_MWSFCRE_SetSupplySj[];
-extern char E2053003_not_enough_work_sfx_wk[];
-extern char E2053004_not_enough_work_ainfsj_buf[];
 
 typedef enum SfdSupplyKind {
     SFD_SUPPLY_INPUT_RING = 0,    /* the player's input ring */
@@ -30,6 +26,14 @@ typedef struct SfdSupplyPrm {
 
 void *MWSFD_Malloc(MwsfdPly *ply, int size);
 void mwsfcre_AllFree(MwsfdPly *ply);
+
+char E20010703B_MWSFCRE_SetSupplySj[40] = "E20010703B MWSFCRE_SetSupplySj: ";
+
+char mwPlyAttachPicUsrBuf_short_msg[56] = "E02120503: mwPlyAttachPicUsrBuf(): bufsize is short.";
+
+char E2053003_not_enough_work_sfx_wk[40] = "E2053003: not enough work: sfx_wk";
+
+char E2053004_not_enough_work_ainfsj_buf[40] = "E2053004: not enough work: ainfsj_buf";
 
 /* Tells the Sofdec handle which stream joint it reads from and where that joint's buffer is: the player's own ring,
    a movie in memory, or the caller's joint. */

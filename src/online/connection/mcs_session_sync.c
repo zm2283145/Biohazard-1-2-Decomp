@@ -12,7 +12,12 @@ extern CCnNetMsg mcs_recv_que[];
 int CCnNetMsg_CnWriteNetTime(CCnNetMsg *, f32);
 
 #ifdef VERSION_F2
+char D_00243950[32] = "DROP CHECK.%d.%d. [%d==%d] ";
+#endif
+
+#ifdef VERSION_F2
 void InetDbgPrint(int level, int id, int flags, char *format, ...);
+
 extern char D_00243950[];
 
 /* Returns 1 when every live player has sent sync flag `flag`. For flag 4 the session's needed sync level n counts

@@ -23,6 +23,37 @@
 #include "sgl.h"
 void *memcpy(void *dst, const void *src, u32 n);
 
+extern u8 D_0083BF60[];
+extern u8 D_0083CF60[];
+extern u8 D_0083DF60[];
+extern u8 D_0083EF60[];
+extern u8 D_0083FF60[];
+extern u8 D_00840F60[];
+extern u8 D_00841F60[];
+extern u8 D_00842F60[];
+extern u8 D_00843F60[];
+extern u8 D_00844F60[];
+extern u8 D_00845F60[];
+extern u8 D_00846F60[];
+extern u8 D_00847F60[];
+extern u8 D_00848F60[];
+extern u8 D_00849F60[];
+extern u8 D_0084AF60[];
+extern u8 D_0084BF60[];
+extern u8 D_0084CF60[];
+
+u8 *D_00838800[10] = {
+    NULL, D_0084CF60, D_0084BF60, D_0084AF60, D_00849F60, D_00848F60, D_00847F60,
+    D_00846F60, D_00845F60, D_00844F60,
+};
+
+u8 *D_00838830[10] = {
+    NULL, D_00843F60, D_00842F60, D_00841F60, D_00840F60, D_0083FF60, D_0083EF60,
+    D_0083DF60, D_0083CF60, D_0083BF60,
+};
+
+char D_0083B0C0[16] = "RS %d";
+
 /* Clears the offline room link table and the per-room navigation records.
    Both games. */
 void clear_single_room_navigation_banks(void) {
@@ -1590,3 +1621,12 @@ void func_00821B10(s32 player, s32 room, s32 gone) {
         }
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gSingleStarsMsg[] = "***";
+
+char D_0083B118[] = "RO %d";
+
+char D_0083B188[] = "S- %d";

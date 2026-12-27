@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BCEF98.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol.
    SSL_get_version: the protocol's name.
@@ -6,13 +6,19 @@
 
 #include "http/ssl_records.h"
 
-extern char D_0071E110[];
 
 extern char D_0071E118[];
 
-extern char D_0071E120[];
 
 extern char D_0071E128[];
+
+char D_0071E110[16] =
+    "TLSv1\0\0\0"
+    "SSLv3";
+
+char D_0071E120[16] =
+    "SSLv2\0\0\0"
+    "unknown";
 
 // src: PES6 src/overlays/https/func_00BCEF98.c func_00BCEF98
 char *SSL_get_version(SSL *s) {

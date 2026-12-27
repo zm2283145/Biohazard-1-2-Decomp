@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sfxz_scan2.c */
 /* CRI SFX, depth part (SFXZ): a frame's range of depths.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfxz.c. */
@@ -9,10 +9,16 @@
 void sfxzmv_GetZfrmInf(SfxZHn *zhn, char *tag, char *endtag, char **data, int *size);
 
 extern char D_002230D0[];
-extern char D_002230E0[];
 extern char D_002230E8[];
-extern char D_002230F0[];
 extern char D_002230F8[];
+
+char D_002230E0[16] = {
+    90, 77, 70, 83, 73, 90, 69, 0, 37, 120, 0, 0, 0, 0, 0, 0,
+};
+
+char D_002230F0[24] =
+    "ZMFDATA\0"
+    "%x %x %x";
 
 /* Reads the nearest and farthest depth of a frame from the stream's tags: ZMFSIZE gives the length of one entry,
    ZMFDATA holds the entries as hexadecimal text. Without the first tag the range is everything. */

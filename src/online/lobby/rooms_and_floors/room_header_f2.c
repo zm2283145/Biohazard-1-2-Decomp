@@ -6,9 +6,6 @@
 #include "capcom/types_4.h"
 #include "netwk_widget.h"
 
-extern u16 f2_D_005DE0B0[];
-extern char *D_005DCFE0[];
-extern s32 *D_005DCEE0[];
 extern s32 *D_005DCDA0[];
 extern u8 D_0062E6D5[];
 extern u8 ClassInfo_by39[];
@@ -21,6 +18,35 @@ void draw_lobby_text(s32, s32, s8, void *);
 s32 PlazaTable_GetEntryBar(s32);
 u8 *PlazaTable_GetName(u16 i);
 s32 sprintf(char *, const char *, ...);
+
+s32 *D_005DCEE0[4] = {
+    (s32 *)0x24a7c0, (s32 *)0x24a7c4, (s32 *)0x24a7c8, NULL,
+};
+
+char D_005DCF60[32] = "RESULT POINTS RANKING";
+
+char D_005DCF80[32] = "CLEAR TIME RANKING";
+
+char f2_D_005DCFA0[24] = "EXTRA SCENARIO RANKING";
+
+char D_005DCFB8[] = "\203t\203\214\203\223\203h\203\212\203X\203g";
+
+char D_005DCFC8[] = "\224\255\214\276\216\322\225\\\216\246\220\330\221\326";
+
+char *D_005DCFE0[40] = {
+    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+    NULL, NULL, NULL, (char *)D_005DCF60, (char *)D_005DCF80, (char *)f2_D_005DCFA0, NULL, NULL, NULL, NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL, (char *)D_005DCFB8, (char *)D_005DCFC8, NULL, NULL, NULL,
+};
+
+u16 f2_D_005DE0B0[40] = {
+    0, 0, 0, 0, 0, 32768, 239, 0, 0, 243, 0, 75,
+    111, 134, 0, 0, 0, 0, 242, 0, 0, 0, 16406, 16407,
+    16408, 0, 0, 0, 76, 0, 0, 29, 28, 116, 115, 16419,
+    16420, 0, 0, 0,
+};
+
+char f2_D_005F1360[16] = "%s %2d%s";
 
 /* The room header's task: takes its header number from the header table (0 ends it), then draws each frame what
    the number's top bits ask: 0x8000 the room's text and a line for the chosen class's record (and a second line

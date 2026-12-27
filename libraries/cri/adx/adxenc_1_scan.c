@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxenc_1_scan.c */
 /* CRI ADX encoder: the gain of a block.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxenc.c. */
@@ -32,6 +32,10 @@ typedef struct PredictFilt {
 } PredictFilt;
 
 extern int AdxGainDataMax;
+
+#ifdef VERSION_F2
+char f2_D_00223688[8] = "(c)CRI";
+#endif
 
 /* The gain that fits the block's largest residual into 3 bits and a sign, from 1 to AdxGainDataMax, and the factor
    that scales that residual to 32767. */

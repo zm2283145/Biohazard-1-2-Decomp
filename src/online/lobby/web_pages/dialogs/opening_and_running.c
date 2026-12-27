@@ -26,6 +26,17 @@
 
 extern void (*gDialogRunSteps[])(void);
 
+#ifndef VERSION_F2
+void Dialog_EmptyStep();
+void reset_pointer_and_dialog();
+#endif
+
+#ifndef VERSION_F2
+void (*gDialogRunSteps[4])(void) = {
+    (void (*)(void))reset_pointer_and_dialog, (void (*)(void))Dialog_RunStep, (void (*)(void))Dialog_EmptyStep, NULL,
+};
+#endif
+
 /* Runs the dialogs' step (BrowserSub.dlgStep, DLG_STEP_*).
    File 1 JP/US + File 2 only.
    Both games. */

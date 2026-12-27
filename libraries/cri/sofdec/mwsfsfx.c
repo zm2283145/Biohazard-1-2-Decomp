@@ -1,14 +1,10 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfsfx.c */
 /* CRI Sofdec effects: frame conversion records, output buffer, composition mode, Z values and luminance key.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfsfx.c. */
 #include "cri/sfx_ob.h" /* Outbreak's layout */
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 
-extern char D_00221528[];
-extern char D_002215A0[];
-extern char D_002219A8[];
-extern char D_002219E8[];
 extern char D_00221A20[];
 extern char D_00221A58[];
 extern char D_00221A90[];
@@ -26,6 +22,32 @@ void mwsfsfx_SetPicFmtToSfx(MwsfdPly *ply, SfxFrame *prm);
 void MWSFSFX_SetOutBufSize(MwsfdPly *ply, int a, int b, int c);
 void *MWSFSFX_GetSfxHn(MwsfdPly *ply);
 void mwsfsfx_CnvFrmInfToSfx(MwsfdPly *ply, MwsfdFrm *frm, SfxFrame *prm);
+
+char D_00221528[40] = "E201184 : MwsfdBufFmt value is invalid.";
+
+char D_002215A0[32] = "E301274 : chromapos is invalid.";
+
+#ifndef VERSION_F2
+char D_00221970[56] = "E2011915: mwPlyFxGetCompoMode: handle is invalid.";
+#endif
+
+char D_002219A8[64] = "E307092: mwPlyFxGetOutBufPitchHeight: handle is invalid.";
+
+char D_002219E8[56] = "E306091: MWSFSFX_SetOutBufSize: handle is invalid.";
+
+#ifndef VERSION_F2
+char D_00221A20[56] = "E2011918: mwPlyFxSetOutZscale: handle is invalid.";
+
+char D_00221A58[56] = "E2011919: mwPlyFxGetOutZscale: handle is invalid.";
+
+char D_00221A90[56] = "E2011920: mwPlyFxSetOutZoffset: handle is invalid.";
+
+char D_00221AC8[56] = "E2011921: mwPlyFxGetOutZoffset: handle is invalid.";
+
+char D_00221B88[48] = "E202283: MWSFD_MakeTblZ16: handle is invalid.";
+
+char D_00221BB8[48] = "E202284: MWSFD_MakeTblZ16: getfrm is failed.";
+#endif
 
 /* The work memory an effects handle needs; the same for every picture size. */
 // src: DW4 src/cri/mwsfsfx.c MWSFSFX_CalcHnWorkSiz

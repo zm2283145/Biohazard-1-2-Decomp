@@ -5,6 +5,12 @@
 #include "online_game_session_f2_decls.h"
 #include "online_game_session_decls.h"
 
+char D_007D7580[16] = "%2d:%02d %s%s%s";
+
+char D_007D7590[16] = "      %s";
+
+char D_007D75A0[16] = "      %s%s";
+
 /* Passes its four arguments on to Result_FormatRecordLinesFromTexts.
    File 2 only. */
 void Result_FormatRecordLines(AQRESULT *r, char *a, char *b, char *c) {

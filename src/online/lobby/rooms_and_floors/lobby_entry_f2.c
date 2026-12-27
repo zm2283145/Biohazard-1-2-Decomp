@@ -18,7 +18,6 @@ extern u8 gLobbyArea[];
 extern NetF2Work gNetFront;
 extern u8 ClassInfo_by39[];
 extern char **D_005DCD94[];
-extern char f2_D_005EC130[];
 extern F2DownloadFile f2_D_005FF660[];
 
 void start_request_timeout(void);
@@ -47,6 +46,11 @@ void cnLBS_Get_FileDownloadInfo(u8 *, F2DownloadFile **);
 void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 void Download_KeepFiles(NetF2Work *);
+
+char f2_D_005EC130[32] = {
+    37, 50, 100, 0, 0, 0, 0, 0, -125, 84, -127, 91, -125, 111, -127, 91, -106, -68, 0, 0, 0, 0, 0, 0, -125, -126,
+    -127, 91, -125, 104, 0, 0,
+};
 
 /* Screen step: asks the server for the plaza, enters the lobby the floor order names, shows the server's message
    and waits for the confirm or cancel button.

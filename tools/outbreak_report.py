@@ -121,6 +121,12 @@ DATA_SECTIONS = (".rodata", ".data", ".sdata")
 ALIGNMENT = "linker/alignment"       # the unit of the zeros the linker puts between C objects
 
 
+def linked_without_code(name):
+    """Data that is fully linked although no C function owns it: the linker's own alignment and VU1 microcode built
+    from its source. Other data-only files still need a C function that uses the data (docs/BYTEMATCH.md)."""
+    return name == ALIGNMENT or name.startswith("src/") and name.endswith(".vu")
+
+
 def is_data_only_source(module, source, code_sources):
     if (not isinstance(source, str) or source in code_sources or ".." in source
             or not source.startswith(("src/", "libraries/")) or not source.endswith((".c", ".vu"))):
@@ -249,8 +255,9 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
         by_sec = linked.get(key, {})
         linked_data = sum(by_sec.values())
         data = unassigned if key == "unassigned/data" else linked_data
-        complete = bool(source and source not in partial and (module, source) not in partial
-                        and members and matches == len(members))
+        complete = (bool(source and source not in partial and (module, source) not in partial
+                         and members and matches == len(members))
+                    or bool(not members and linked_data and linked_without_code(key)))
         metadata = dict(complete=complete, module_name=module, progress_categories=sorted(tags))
         if source:
             metadata["source_path"] = source

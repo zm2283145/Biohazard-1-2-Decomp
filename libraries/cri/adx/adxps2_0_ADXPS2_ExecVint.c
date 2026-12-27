@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxps2_0_ADXPS2_ExecVint.c */
 /* CRI ADX on the PS2: the vertical blank interrupt.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxps2.c. */
@@ -17,11 +17,14 @@ extern volatile int adxm_vsync_thid;
 extern volatile int adxm_fs_thid;
 extern volatile int adxt_vsync_cnt;
 extern volatile int adxps2_exec_vint;
-extern long long adxm_vint_cnt;
 extern int (*adxm_old_cbf)(int arg);
 
 int adxm_IsSetupThrdEx(void);
 void adxm_iWakeupThread(int threadId);
+
+long long adxm_vint_cnt = 0;
+
+int (*adxm_old_cbf)(int arg) = 0;
 
 /* The vertical blank interrupt: wakes the vertical sync, file system and user vertical sync threads that are not
    busy, runs the interrupt servers, and then calls the handler that was there before. */

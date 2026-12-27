@@ -22,6 +22,25 @@
 #define RANK_SCALE_SHIFT 88.0f      /* how far the lines move at 100 percent scale */
 #define FRAMES_PER_SECOND 30
 
+s16 D_005E9FB0[8][3] = {
+    { 80, 112, 176 },
+    { 224, 256, 320 },
+    { 368, 400, 464 },
+    { 512, 544, 608 },
+    { 656, 688, 752 },
+    { -64, -32, 32 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+};
+
+char D_005FAB30[16] =
+    "OUT OF\0\0"
+    "RANKING";
+
+char D_005FAB40[16] =
+    "HN:%s\0\0\0"
+    "ID:%s";
+
 /* Widget task: one line of the ranking list, by slot. Slots 0 to 3 are the rows from the chosen one on, slot 4 the row
    after the rows shown, slot 5 the row above the chosen one. The line follows the list's chosen row and scale (the
    part 0 does the drawing, the others only follow). It draws the record's profile name, its rank, the character and,

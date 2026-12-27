@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > sony > not identified > func_002B66A0_f1.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/func_002B66A0.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -8,8 +8,11 @@
 char * Libc_Strcpy__as_strcpy(char *d, const char *s) __asm__("strcpy");
 extern char D_00267F48[];
 extern char *D_00267F40;
-extern char D_00223440[];
 char *strchr(const char *s, int c);
+
+char D_00223440[16] = {
+    34, 0, 0, 0, 0, 0, 0, 0, 47, 0, 0, 0, 0, 0, 0, 0,
+};
 
 /* The library's own strtok: returns the next part of a path; a part in double quotes keeps its separators. */
 // src: SYPHON src/lib/func_002B66A0.c _strtok

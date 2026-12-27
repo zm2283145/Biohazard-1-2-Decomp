@@ -25,8 +25,79 @@ void FriendData_CopyToTemp(void);
 s32 ui_alloc_render_record(void *, s32);
 void Mailbox_BuildWidgets(u8 *owner, s8 kind);
 extern u8 D_0062EBB0[];
-extern WidgetDef *D_005EBDA0[];
-extern s16 D_005EBDB0[];
+
+void Mailbox_DrawCursor(NetWidget *w);
+void Widget_DrawDisplayList();
+void Widget_SetOffset();
+void update_unread_marker();
+
+u32 D_005EBB00[68] = {
+    0x00000081U, 0x00000000U, (u32)Widget_SetOffset, 0x0001006CU, 0x00000000U, 0x00000000U, 0x0002006CU,
+    0x00000000U, 0x00000000U, 0x0003006CU, 0x00000000U, 0x00000000U, 0x0004006CU, 0x00000000U, 0x00000000U,
+    0x0005006CU, 0x00000000U, 0x00000000U, 0x0006006CU, 0x00000000U, 0x00000000U, 0x0007006CU, 0x00000000U,
+    0x00000000U, 0x0008006CU, 0x00000000U, 0x00000000U, 0x0000007DU, 0x00000000U, (u32)Mailbox_DrawCursor,
+    0x0000007DU, 0x00000100U, (u32)Mailbox_DrawCursor, 0x00090082U, 0x00000000U, (u32)update_unread_marker,
+    0x000A0082U, 0x00000100U, (u32)update_unread_marker, 0x000B0082U, 0x00000200U,
+    (u32)update_unread_marker, 0x000C0082U, 0x00000300U, (u32)update_unread_marker, 0x000D0082U,
+    0x00000400U, (u32)update_unread_marker, 0x000E0082U, 0x00000500U, (u32)update_unread_marker,
+    0x000F0082U, 0x00000600U, (u32)update_unread_marker, 0x00100082U, 0x00000700U,
+    (u32)update_unread_marker, 0x00110079U, 0x00000000U, 0x00000000U, 0x00120079U, 0x00000000U, 0x00000000U,
+    0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+u32 D_005EBC10[16] = {
+    0x00000084U, 0x00000000U, (u32)Widget_DrawDisplayList, 0x00140100U, 0x00000000U, 0x00000000U,
+    0x00150100U, 0x00000000U, 0x00000000U, 0x00160100U, 0x00000000U, 0x00000000U, 0x0000FFFFU, 0x00000000U,
+    0x00000000U, 0x00000000U,
+};
+
+u32 D_005EBC50[60] = {
+    0x00000081U, 0x00000000U, 0x00000000U, 0x0001006CU, 0x00000000U, 0x00000000U, 0x0002006CU, 0x00000000U,
+    0x00000000U, 0x0003006CU, 0x00000000U, 0x00000000U, 0x0004006CU, 0x00000000U, 0x00000000U, 0x0005006CU,
+    0x00000000U, 0x00000000U, 0x0006006CU, 0x00000000U, 0x00000000U, 0x0007006CU, 0x00000000U, 0x00000000U,
+    0x0008006CU, 0x00000000U, 0x00000000U, 0x0000006DU, 0x00000000U, (u32)Mailbox_DrawCursor, 0x0000006DU,
+    0x00000100U, (u32)Mailbox_DrawCursor, 0x00090082U, 0x00000000U, (u32)update_unread_marker, 0x000A0082U,
+    0x00000100U, (u32)update_unread_marker, 0x000B0082U, 0x00000200U, (u32)update_unread_marker,
+    0x000C0082U, 0x00000300U, (u32)update_unread_marker, 0x000D0082U, 0x00000400U,
+    (u32)update_unread_marker, 0x000E0082U, 0x00000500U, (u32)update_unread_marker, 0x000F0082U,
+    0x00000600U, (u32)update_unread_marker, 0x00100082U, 0x00000700U, (u32)update_unread_marker,
+    0x0000FFFFU, 0x00000000U, 0x00000000U,
+};
+
+NetMenuPos D_005EBD40[24] = {
+    { 0, 0 },
+    { 40, 64 },
+    { 40, 96 },
+    { 40, 128 },
+    { 40, 160 },
+    { 40, 192 },
+    { 40, 224 },
+    { 40, 256 },
+    { 40, 288 },
+    { 80, 68 },
+    { 80, 100 },
+    { 80, 132 },
+    { 80, 164 },
+    { 80, 196 },
+    { 80, 228 },
+    { 80, 260 },
+    { 80, 292 },
+    { 208, 328 },
+    { 208, 368 },
+    { 256, 352 },
+    { 40, 64 },
+    { 40, 96 },
+    { 40, 128 },
+    { 0, 0 },
+};
+
+WidgetDef *D_005EBDA0[4] = {
+    (WidgetDef *)D_005EBB00, (WidgetDef *)D_005EBC10, (WidgetDef *)D_005EBC50, NULL,
+};
+
+s16 D_005EBDB0[24] = {
+    64, 96, 128, 160, 192, 224, 256, 288, 328, 368, 88, 120, 152, 184, 216, 248, 280, 312, 328, 368, 48, 70, 248, 70,
+};
 
 /* Opens the received mail screen from the floor menu, at its first step.
    File 2 only. */

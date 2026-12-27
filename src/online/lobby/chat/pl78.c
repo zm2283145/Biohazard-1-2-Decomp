@@ -34,6 +34,14 @@ typedef struct {
 
 #define MAP_LABEL_COUNT 127
 
+#ifdef VERSION_F2
+u32 D_005E5750[20] = {
+    0x70000004U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00008001U, 0x64000000U, 0x00535310U, 0x00000000U,
+    0x00000156U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#endif
+
 /* Clears the work of the sets, effects, shells and items (File 2 also frees its image buffer).
    File 1 JP/US + File 2 only.
    Both games. */

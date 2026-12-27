@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > rcom > ber_set_long.c */
 /* NETHTTP.BIN: RSA RCOM 1.1.0, the crypto component under SSL-C (ber_set_long.c). BER_ITEM_set_long: encodes a long as
    the contents of a BER INTEGER item. */
@@ -9,7 +9,10 @@
 #include "rcom/r_com.h"
 
 /* a static of BER_ITEM_set_long in the donor; it stays in the game's data */
-extern const unsigned char D_0071B3C0[1];
+
+const unsigned char D_0071B3C0[16] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0x62, 0x75, 0x66, 0x66, 0x65, 0x72, 0, 0,
+};
 
 /* @bug: a negative value is written as its magnitude with the top bit set, not in two's complement as
    BER_ITEM_get_long reads it. */

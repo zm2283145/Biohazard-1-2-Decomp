@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_tsvr.c */
 /* CRI ADX and Sofdec, from fzero-gx-decomp (CC0): src/dol/adx/adx_tsvr.c. */
 #define fn_80041410 ADXSJD_RestoreSnapshot
@@ -144,6 +144,8 @@ extern void fn_800416D4(void *, s32);
 extern void fn_800416F0(void *, s32);
 
 void adxt_trap_entry(void *object);
+
+const char D_0021D340[] = "E8101201 adxt_trap_entry: not enough data";
 
 // src: FZERO src/dol/adx/adx_tsvr.c fn_8004DE70
 void adxt_trap_entry(void *object) {

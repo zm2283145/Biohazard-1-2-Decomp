@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > scehttpdate_weekday_long.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttpdate.c).
    weekday: the day number of a full weekday name, as RFC 850 dates write it. */
@@ -9,19 +9,27 @@
 #include "http/scehttp_2.h"
 
 /* match: the names' tails stay in the game's data */
-extern char D_0071A618[];
 
-extern char D_0071A620[];
 
 extern char D_0071A628[];
 
-extern char D_0071A630[];
 
-extern char D_0071A640[];
 
 extern char D_0071A648[];
 
-extern char D_0071A650[];
+char D_0071A618[8] = "onday";
+
+char D_0071A620[16] =
+    "uesday\0\0"
+    "hursday";
+
+char D_0071A630[16] = "ednesday";
+
+char D_0071A640[16] =
+    "riday\0\0\0"
+    "unday";
+
+char D_0071A650[16] = "aturday";
 
 /* Returns 0..6 for a full weekday name (RFC 850), -1 if none. */
 // src: OPENBN src/http/scehttpdate.c http_parse_weekday_long

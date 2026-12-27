@@ -12,6 +12,13 @@
 
 void create_predefined_modal_text_callback();
 
+char D_005FA1B0[32] = {
+    "\211\361\220\374\220\330\222\146\202\314\217\200\224\365\202\360\202\265\202\304"
+    "\202\242\202\334\202\267"
+};
+
+char D_005FA1D0[32] = "\211\361\220\374\202\360\220\330\222\146\202\265\202\304\202\242\202\334\202\267";
+
 /* Shows the message for why the connection ended: kinds 1, 3, 4 and 6 show their own text, 5 and 7 the server's
    message, 0 and 2 none.
    Both games. */
@@ -160,9 +167,13 @@ void ConnEnded_RunSteps(NetFrontWork *w) {
 
 #ifdef VERSION_F2
 extern char **D_005DCD94[];
+
 void ui_draw_set_size(s32);
+
 void LobbyPage_RequestReload(void);
+
 void draw_overlay_pool_and_avatars(void);
+
 void register_unique_render_callback_up(void (*)(void));
 
 /* The connection error steps for reasons 3 to 7: shows the message, leaves the lobby, closes the socket and waits

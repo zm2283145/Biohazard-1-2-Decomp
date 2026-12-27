@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BCE720.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol.
    SSL_CTX_free: drops a reference to a context and, with the last, flushes its session cache and frees what it
@@ -12,7 +12,6 @@ extern ExtraMethods *get_sslc_global(void);
 
 extern int R_locked_add(int *count, int change, int lock, const char *file, int line);
 
-extern char D_0071E0E0[];
 
 extern void CRYPTO_free_ex_data(STACK *methods, void *owner, CRYPTO_EX_DATA *data);
 
@@ -29,6 +28,10 @@ extern void SSL_CTX_flush_sessions(SSL_CTX *, int);
 extern void lh_free(void *);
 
 extern void SSLCERT_STORE_free(void *);
+
+char D_0071E0E0[48] =
+    "./ssl/../ssl/ssl_lib.c\0\0"
+    "./ssl/../ssl/ssl_lib.c";
 
 // src: PES6 src/overlays/https/func_00BCE720.c func_00BCE720
 void SSL_CTX_free(SSL_CTX *ctx) {

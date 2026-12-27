@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfply.c */
 /* CRI Sofdec player: starting and feeding its Sofdec handle.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfply.c. */
@@ -6,7 +6,16 @@
 #include "cri/sfd.h"
 
 void mwSfdStartFnameSub(MwsfdPly *ply, char *fname, int ofst, int nsct);
-extern char D_00220C70[];
+
+char D_00220C70[32] = "E20010703F mwPlySfdStandby: ";
+
+char D_00220C90[32] = "E20010703G mwPlySfdStart: ";
+
+char D_00220CB0[48] = "E10821A : Invalid value of SFD_GetPaStat : %d";
+
+char D_00220D40[48] = "E1122601: mwPlyStartFname: handle is invalid.";
+
+char D_00220D70[48] = "E10915C: mwPlyStartFname: fname is NULL.";
 
 /* Makes the Sofdec handle ready: it decodes ahead but shows nothing yet; -311 on an error. */
 // src: DW4 src/cri/mwsfply.c mwPlySfdStandby

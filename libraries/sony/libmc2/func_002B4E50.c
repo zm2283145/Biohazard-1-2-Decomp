@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libmc2 > func_002B4E50.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/func_002B4E50.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -16,6 +16,11 @@ extern int scePrintf(const char *, ...);
 extern void _sceMcCoreEnd(void);
 
 extern char D_00223280[];
+
+#ifndef VERSION_F2
+char D_00223280[32] = "libmc2: TerminateTread faild\n";
+#endif
+
 // src: SYPHON src/lib/func_002B4E50.c sceMc2End
 int sceMc2End(void) {
     if (D_00211F90 == 0) return 0x81018001;

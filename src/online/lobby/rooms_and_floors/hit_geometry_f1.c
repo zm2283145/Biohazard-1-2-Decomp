@@ -17,6 +17,10 @@
    two short functions match either way. */
 #pragma optimization_level 4
 
+f32 D_005D61E0[2][3] = {
+    { 0.0f, -10.6f, 10.5f },
+    { 0.0f, -31.4f, 10.5f },
+};
 
 /* Sets up dst for the tests from capsule src: its ends and radius, the direction, the middle,
  * and len = half the length plus the radius (the radius of a sphere holding it all).

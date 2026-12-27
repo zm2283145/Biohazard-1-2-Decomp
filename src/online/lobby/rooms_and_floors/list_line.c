@@ -20,7 +20,6 @@ extern s8 D_0062EB05[];             /* the list is shown */
 extern s8 D_0062EB06[];             /* the line picked */
 extern s8 D_0062EB07[];             /* the first entry shown */
 extern NetListLine *D_005DDFD4[];
-extern char D_005FA830[];
 
 s8 read_profile_signed_mode_byte(void);
 void ui_draw_set_size(s32 size);
@@ -30,6 +29,10 @@ int sprintf(char *, const char *, ...);
 void *memset(void *, int, u32);
 void *memcpy(void *, const void *, u32);
 int strlen(const char *);
+
+char D_005FA830[16] = {
+    37, 68, 0, 0, 0, 0, 0, 0, 37, 115, 0, 0, 0, 0, 0, 0,
+};
 
 /* Widget task: the line's mark, then its number, name, second string and state caption. */
 /* @bug: when the list is hidden, the line's x position is set from a local that was never written.

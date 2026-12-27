@@ -205,3 +205,40 @@ void func_005B8390(NetWidget *w) {
     }
 }
 #pragma pop
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+s16 D_005E8BC0[8][3] = {
+    { 80, 112, 176 },
+    { 224, 256, 320 },
+    { 368, 400, 464 },
+    { 512, 544, 608 },
+    { 656, 688, 752 },
+    { -64, -32, 32 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+};
+
+char f2_D_005F9430[16] = "        1st";
+
+char f2_D_005F9440[16] = "        2nd";
+
+char f2_D_005F9450[16] = "        3rd";
+
+char f2_D_005F9460[16] =
+    "%9dth\0\0\0"
+    "OUT OF";
+
+char f2_D_005F9470[16] =
+    "RANKING\0"
+    "%9dpts";
+
+char f2_D_005F9480[24] = "    %02d'%02d\"%02d";
+
+char f2_D_005F9498[] = "HN:%s";
+
+char f2_D_005F94A0[32] =
+    "ID:%s\0\0\0"
+    "NO RECORD\0\0\0\0\0\0\0"
+    "%2d/3";

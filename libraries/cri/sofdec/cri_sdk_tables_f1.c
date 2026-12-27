@@ -7,7 +7,6 @@ extern unsigned int AdxGainDataMax[];
 extern unsigned int D_001FACD0[];
 extern unsigned int D_00200028[];
 extern unsigned int D_002122A0[];
-extern unsigned int D_002167B0[];
 extern unsigned int D_00216980[];
 extern unsigned int D_00216A80[];
 extern unsigned int D_00216C20[];
@@ -31,7 +30,6 @@ extern unsigned int gFadeAreas[];
 extern unsigned int D_00217440[];
 extern unsigned int D_002174A0[];
 extern unsigned int D_00217500[];
-extern unsigned int D_002178B0[];
 extern unsigned int D_002178C0[];
 extern unsigned int D_002178D0[];
 extern unsigned int D_002178E0[];
@@ -74,84 +72,27 @@ extern unsigned int D_00217DE8[];
 extern unsigned int D_00217E00[];
 extern unsigned int D_00217F90[];
 extern unsigned int D_00217FB0[];
-extern unsigned int D_00217FE0[];
 extern unsigned int D_00218260[];
 extern unsigned int D_002187A8[];
 extern unsigned int D_002187B8[];
 extern unsigned int D_00218F20[];
 extern unsigned int gLobbyPlayerPictureFiles[];
-extern unsigned int D_00219080[];
 extern char D_00219128[];
 extern char D_00219148[];
 extern char D_00219198[];
 extern char D_002191D8[];
 extern char D_002191E8[];
 extern char D_002191F8[];
-extern char D_00219238[];
-extern char D_00219258[];
 extern char D_00219268[];
 extern char D_002192B8[];
-extern char D_002192E8[];
-extern char D_002192F8[];
-extern char D_00219318[];
 extern char D_00219378[];
 extern unsigned int D_00219548[];
-extern unsigned int D_00219560[];
 extern unsigned int D_002195A0[];
-extern char D_0021A418[];
-extern char D_0021A598[];
-extern char D_0021A5F8[];
-extern char D_0021A628[];
-extern char D_0021A650[];
-extern char D_0021A808[];
-extern char D_0021A888[];
-extern char D_0021A8B8[];
-extern char D_0021B8E8[];
-extern char D_0021B9A8[];
-extern char D_0021B9D8[];
-extern char D_0021BB38[];
-extern char D_0021BCD8[];
-extern char D_0021BD58[];
-extern char D_0021BD88[];
-extern char D_0021BDD8[];
-extern char D_0021BEB8[];
-extern char D_0021BF08[];
 extern char D_0021BF38[];
-extern char D_0021C018[];
-extern char D_0021C048[];
-extern char D_0021C078[];
-extern char D_0021C0A8[];
-extern char D_0021C0D8[];
 extern char D_0021C108[];
-extern unsigned int D_0021C138[];
-extern char D_0021C9A8[];
-extern char D_0021CA18[];
 extern char D_0021CA88[];
-extern char D_0021CB28[];
-extern char D_0021CB78[];
-extern char D_0021D3C8[];
 extern char D_0021D3F8[];
-extern char D_0021DDE8[];
-extern char D_0021DE18[];
-extern char D_0021DF08[];
-extern char D_0021E008[];
-extern char D_0021E0E8[];
-extern char D_0021E128[];
-extern char D_0021E148[];
-extern char D_0021E168[];
-extern char D_0021E188[];
-extern char D_0021E248[];
-extern char D_0021E278[];
-extern char D_0021E288[];
-extern char D_0021E2A8[];
-extern char D_0021E2C8[];
-extern char D_0021E2E8[];
-extern char D_0021E308[];
-extern char D_0021E328[];
-extern char D_0021E348[];
-extern char D_0021E368[];
 extern char D_0021E578[];
-extern char D_0021E588[];
 extern char D_0021E708[];
 extern char D_0021E738[];
 extern char D_0021E868[];
@@ -176,7 +117,6 @@ extern char D_0021EE68[];
 extern char D_0021EEC8[];
 extern char D_0021EEF8[];
 extern char D_0021EF28[];
-extern char D_0021F038[];
 extern char D_0021F058[];
 extern char D_0021F0A8[];
 extern char D_0021F0D8[];
@@ -184,121 +124,18 @@ extern char D_0021F118[];
 extern char D_0021F3C8[];
 extern char D_0021F458[];
 extern char D_0021F4A8[];
-extern char D_0021F4C8[];
 extern char D_0021F518[];
-extern char D_0021F5B8[];
-extern char D_0021F608[];
-extern char D_0021F698[];
 extern char D_0021F6A8[];
-extern char D_0021F6E8[];
-extern char D_0021F708[];
-extern char D_0021F718[];
-extern char D_0021F748[];
 extern char D_0021F778[];
 extern char D_0021F7A8[];
 extern char D_0021F7F8[];
-extern char D_0021FBA8[];
-extern char D_0021FCB8[];
-extern char D_0021FCD8[];
-extern char D_0021FD18[];
-extern char D_0021FD58[];
-extern char D_0021FD98[];
-extern char D_0021FDB8[];
 extern unsigned int D_00220228[];
-extern unsigned int D_002202E8[];
-extern unsigned int D_00220310[];
-extern unsigned int D_00220338[];
 extern unsigned int D_00220A98[];
-extern char D_00220AE8[];
-extern char D_00220B38[];
-extern char D_00220B98[];
-extern char D_00220BC8[];
-extern char D_00220E48[];
-extern unsigned int D_00220E98[];
-extern char D_00220EA0[];
-extern char D_00220EA8[];
-extern char D_00220F28[];
-extern char D_00220F58[];
-extern char D_00220F88[];
-extern char D_00220FB8[];
-extern char D_00220FE8[];
-extern char D_002210A8[];
-extern char D_002210D8[];
-extern char D_00221108[];
-extern char D_00221138[];
-extern char D_00221168[];
-extern char D_00221198[];
-extern char D_00221288[];
-extern char D_002212A8[];
-extern char D_00221338[];
-extern char D_00221368[];
-extern char D_00221398[];
-extern char D_002213C8[];
-extern char D_002213F8[];
-extern char D_00221468[];
-extern char D_00221498[];
-extern char D_002214C8[];
-extern char D_002214F8[];
-extern char D_00221528[];
-extern char D_00221578[];
-extern char D_002215F8[];
-extern char D_00221668[];
-extern char D_00221698[];
-extern char D_00221708[];
-extern char D_00221778[];
-extern char D_002219A8[];
-extern char D_002219E8[];
-extern char D_00221A58[];
-extern char D_00221AC8[];
-extern char D_00221B88[];
-extern char D_00221BB8[];
-extern char D_00221BE8[];
-extern char D_00221C18[];
-extern char D_00221C48[];
-extern char D_00221CB8[];
-extern char D_00221D28[];
-extern char D_00221D58[];
-extern char D_00221D88[];
-extern char D_00221DB8[];
-extern char D_00221DE8[];
-extern char D_00221E18[];
-extern char D_00221F48[];
-extern char D_00221F78[];
-extern char D_00222038[];
-extern char D_00222068[];
-extern char D_002221C8[];
 extern unsigned int D_00222280[];
-extern unsigned int D_00222598[];
 extern unsigned int D_00222978[];
 extern unsigned int D_002229B0[];
-extern char D_00222A68[];
-extern char D_00222A88[];
-extern char D_00222B88[];
-extern char D_00222C08[];
-extern char D_00222CA8[];
-extern char D_00222CD8[];
-extern char D_00222D08[];
-extern char D_00222F48[];
-extern char D_00222F78[];
-extern char D_00222FA8[];
-extern char D_00223048[];
-extern char D_00223078[];
-extern char D_00223098[];
-extern char D_002230B8[];
-extern char D_00223118[];
-extern unsigned int D_002231B0[];
-extern unsigned int D_002231B8[];
-extern unsigned int D_002231D0[];
-extern unsigned int D_002231D8[];
-extern unsigned int D_002231E0[];
-extern unsigned int D_002231E8[];
 extern char D_00223258[];
-extern unsigned int D_002234A0[];
-extern char D_002234A8[];
-extern char D_002234B8[];
-extern char D_002234C8[];
 extern unsigned int gPadButtonBits[];
-extern unsigned int D_00223830[];
 extern char D_00224298[];
 extern char D_002242A8[];
 extern char D_002242B8[];
@@ -317,9 +154,7 @@ extern char D_002322A8[];
 extern char D_002322B8[];
 extern char D_002322C8[];
 extern char D_00232358[];
-extern char D_002323A8[];
 extern char D_00234678[];
-extern char D_00234C68[];
 extern char D_00237F28[];
 extern char kTexSuffix[];
 extern char D_00238008[];
@@ -337,7 +172,6 @@ extern char D_00238708[];
 extern char D_00238718[];
 extern char D_002388F8[];
 extern char D_002389C8[];
-extern char D_00238D78[];
 extern char D_00239B90[];
 extern unsigned int D_00239F10[];
 extern unsigned int gSdrCommandSema[];
@@ -359,72 +193,9 @@ extern unsigned int D_0023B120[];
 extern unsigned int D_0023B130[];
 extern unsigned int D_0023B168[];
 extern char D_0023B5E8[];
-extern char E0203262_MWSFCRE_ResetSfdHn_SFD_SetErrFn_failed[];
-extern char E02080811_ADXT_StartAfs_parameter_error[];
-extern char E02080814_ADXT_GetStat_parameter_error[];
-extern char E02080817_ADXT_GetNumSmpl_parameter_error[];
-extern char E02080818_ADXT_GetDecNumSmpl_parameter_error[];
-extern char E02080819_ADXT_GetSfreq_parameter_error[];
-extern char E02080820_ADXT_GetNumChan_parameter_error[];
-extern char E02080821_ADXT_GetFmtBps_parameter_error[];
-extern char E02080822_ADXT_GetHdrLen_parameter_error[];
-extern char E02080823_ADXT_SetOutVol_parameter_error[];
-extern char E02080824_ADXT_GetOutVol_parameter_error[];
-extern char E02080825_ADXT_SetOutPan_parameter_error[];
-extern char E02080826_ADXT_GetOutPan_parameter_error[];
-extern char E02080831_ADXT_IsReadyPlayStart_parameter_error[];
-extern char E02080834_ADXT_GetNumSctIbuf_parameter_error[];
-extern char E02080835_ADXT_GetIbufRemainTime_parameter_error[];
-extern char E02080837_ADXT_GetNumSmplObuf_parameter_error[];
-extern char E02080838_ADXT_SetReloadTime_parameter_error[];
-extern char E02080839_ADXT_SetReloadSct_parameter_error[];
-extern char E02080840_ADXT_SetSvrFreq_parameter_error[];
-extern char E02080847_ADXT_GetStatPause_parameter_error[];
-extern char E02080860_ADXT_SetKeyString_parameter_error[];
-extern char E02080870_ADXT_SetOutBalance_parameter_error[];
-extern char E02080871_ADXT_GetOutBalance_parameter_error[];
-extern char E1122615_mwPlyRelCurFrm_inv_hn[];
-extern char E1122618_mwPlyIsNextFrmReady_inv_hn[];
-extern char E204162_mwPlyGetHdrInf_bufsize_error[];
-extern char E2053001_MWSFD_Malloc_cnt_over[];
-extern char E2053003_not_enough_work_sfx_wk[];
-extern char E2053005_forgot_free[];
-extern char E301271_mwsffrm_DecideFrmType_Invalid_Pstruct[];
-extern char E8101202_ADXT_StartAfs_can_t_open[];
-extern char E8101208_ADXT_SetOutPan_parameter_error[];
-extern unsigned int Ether_device_list[];
 extern unsigned int INET_ATERMCS_LOCATION[];
-extern unsigned int Keypad_table[];
-extern unsigned int M2VLIB_version_str[];
-extern unsigned int Modem_device_list[];
-extern unsigned int PIo2[];
-extern unsigned int Sce_device_list[];
-extern unsigned int _jump_tbl[];
 extern unsigned int clm_tbl8_ptr[];
-extern char cvFsChangeDir_4_vtbl_error[];
-extern char cvFsClose_1_handle_error[];
-extern char cvFsClose_2_vtbl_error[];
-extern char cvFsDelDev_1_illegal_device_name[];
-extern unsigned int cvFsDeleteFile_1_illegal_file_name[];
-extern char cvFsDeleteFile_3_device_not_found[];
-extern char cvFsGetFileSizeByHndl_1_illegal_file_handle[];
-extern unsigned int cvFsGetFileSizeEx_1_illegal_file_name[];
-extern char cvFsGetFileSizeEx_4_vtbl_error[];
-extern char cvFsGetFileSize_4_vtbl_error[];
-extern char cvFsGetFreeSize_5_device_not_found[];
-extern char cvFsGetMaxByteRate_2_vtbl_error[];
-extern char cvFsIsExistFile_1_illegal_file_name[];
-extern char cvFsIsExistFile_3_device_not_found[];
-extern char cvFsOpen_4_device_not_found[];
-extern char cvFsOpen_5_vtbl_error[];
-extern char cvFsRemoveDir_4_vtbl_error[];
-extern char cvFsReqWr_1_handle_error[];
-extern char cvFsReqWr_2_vtbl_error[];
-extern char cvFsSeek_1_handle_error[];
-extern char cvFsSeek_2_vtbl_error[];
-extern char cvFsSetDefDev_2_unknown_device_name[];
 extern unsigned int cvfs_build[];
-extern unsigned int dat_0048AB00[];
 extern unsigned int dat_0048B260[];
 extern unsigned int dtx_proc_init_flag[];
 extern unsigned int dvci_build[];
@@ -488,36 +259,20 @@ extern unsigned int gVu1ProgInfo19[];
 extern unsigned int gVu1ProgInfo1A[];
 extern unsigned int htci_build[];
 extern unsigned int htci_vtbl[];
-extern unsigned int init_jk[];
 extern unsigned int lconv[];
 extern unsigned int lsc_build[];
 extern unsigned int mc_act_jmp[];
 extern unsigned int mc_file_tbl[];
 extern unsigned int mpv_build_inf[];
-extern unsigned int mpv_default_cond[];
-extern char mwPlyAttachPicUsrBuf_short_msg[];
 extern unsigned int mwsfd_if[];
 extern unsigned int mwsfd_initsfdpara[];
-extern unsigned int mwsfd_mpvpara[];
-extern char mwsfd_sfd_version[];
-extern unsigned int mwsfd_sfdmps_crepara[];
-extern unsigned int mwsfd_sfdmpv_crepara[];
-extern unsigned int mwsfd_ver_str[];
-extern unsigned int mwsfd_vonlysfd_crepara[];
-extern char percent_s_colon_percent_s[];
 extern unsigned int ps2rna_build[];
 extern char semaid_rpc[];
 extern unsigned int sfadx_handler[];
-extern unsigned int sfmps_CopyPketFn[];
 extern unsigned int sfmps_handler[];
-extern unsigned int sfmpv_fps_round[];
 extern unsigned int sfmpv_handler[];
-extern unsigned int sftim_tc2time[];
-extern unsigned int sjmem_uuid[];
 extern unsigned int sjrmt_build[];
-extern unsigned int srd_build[];
 extern unsigned int srd_filesystem64[];
-extern char text_ADXENC_DLL_Ver_1_09_Oct_6_2004[];
 
 extern unsigned char Vu1Prog_FadeView[];
 extern unsigned char Vu1Prog_LitFog[];
@@ -578,15 +333,10 @@ extern unsigned char D_00217124[];
 extern unsigned char D_00217200[];
 extern unsigned char D_00219588[];
 extern unsigned char D_0021CA20[];
-extern unsigned char D_0021E0B0[];
 extern unsigned char D_0021E440[];
 extern unsigned char D_0021E6A0[];
 extern unsigned char D_0021EA70[];
 extern unsigned char D_0021F130[];
-extern unsigned char D_00222460[];
-extern unsigned char D_002231A8[];
-extern unsigned char D_002231C0[];
-extern unsigned char D_002231C8[];
 extern unsigned char D_00223260[];
 extern unsigned char D_00223268[];
 extern unsigned char D_00223270[];
@@ -597,10 +347,6 @@ extern unsigned char D_00224310[];
 extern unsigned char D_00224320[];
 extern unsigned char D_00224330[];
 extern unsigned char D_00228400[];
-extern unsigned char D_00231C50[];
-extern unsigned char D_00231C58[];
-extern unsigned char D_00231C60[];
-extern unsigned char D_00231C68[];
 extern unsigned char D_00231CD0[];
 extern unsigned char D_00231CF0[];
 extern unsigned char D_00231D10[];
@@ -639,9 +385,6 @@ extern unsigned char D_00232320[];
 extern unsigned char D_00232340[];
 extern unsigned char D_00232630[];
 extern unsigned char D_00232B18[];
-extern unsigned char D_00232C60[];
-extern unsigned char D_00232CA0[];
-extern unsigned char D_00232CC0[];
 extern unsigned char D_00232D00[];
 extern unsigned char D_00232D40[];
 extern unsigned char D_00232D70[];
@@ -716,12 +459,7 @@ extern unsigned char D_00233E40[];
 extern unsigned char D_00233E60[];
 extern unsigned char D_00233E90[];
 extern unsigned char D_00233EC0[];
-extern unsigned char D_00233EE0[];
 extern unsigned char D_00233F00[];
-extern unsigned char D_00233FD0[];
-extern unsigned char D_00233FF0[];
-extern unsigned char D_00234010[];
-extern unsigned char D_00234030[];
 extern unsigned char D_002345E0[];
 extern unsigned char D_002345E8[];
 extern unsigned char D_002345F8[];
@@ -823,13 +561,6 @@ extern unsigned char D_00234A50[];
 extern unsigned char D_00234A60[];
 extern unsigned char D_00234A68[];
 extern unsigned char D_00234A78[];
-extern unsigned char D_00234C80[];
-extern unsigned char D_00234CA0[];
-extern unsigned char D_00234CA8[];
-extern unsigned char D_00234CB8[];
-extern unsigned char D_00234CC8[];
-extern unsigned char D_00234CD8[];
-extern unsigned char D_00234CE8[];
 extern unsigned char D_00234CF0[];
 extern unsigned char D_00237F40[];
 extern unsigned char D_00238C00[];
@@ -856,24 +587,12 @@ extern unsigned char D_00293590[];
 extern unsigned char D_002937B0[];
 extern unsigned char gDrawList[];
 extern unsigned char D_0029CE40[];
-extern unsigned char D_002A0055[];
-extern unsigned char D_002B0057[];
-extern unsigned char D_002C0085[];
-extern unsigned char D_002C008C[];
 extern unsigned char D_002C0FC0[];
-extern unsigned char D_002D0056[];
-extern unsigned char D_002E0063[];
 extern unsigned char D_002E5140[];
 extern unsigned char D_002EE2C0[];
-extern unsigned char D_002F0054[];
 extern unsigned char D_0030002B[];
-extern unsigned char D_00300062[];
-extern unsigned char D_00310059[];
-extern unsigned char D_0032005A[];
-extern unsigned char D_0033005B[];
 extern unsigned char D_48BF60[];
 extern unsigned char D_80000000[];
-void MPV_MbCbFn();
 void SFADXT_AddRead();
 void SFADXT_AddWrite();
 void SFADXT_ExecServer();
@@ -953,17 +672,11 @@ int SFVOM_Seek();
 void SFVOM_Standby();
 int SFVOM_Start();
 int SFVOM_Stop();
-int SetResult_GetInfo();
-void SetResult_GetLocation();
-int SetResult_Read();
-int SetResult_SetLEDMode();
-int SetResult_SetLEDStatus();
 void Sofdec_audio_create_or_reuse_ADXT_and_install_child_interface_candidate();
 void Sofdec_audio_release_or_save_ADXT_and_destroy_write_SJ_candidate();
 void Sofdec_bind_component_eight_child_workspace_and_three_descriptors_candidate();
 void Sofdec_publish_audio_child_interface_pointer_under_property6_candidate();
 void Sofdec_release_video_output_picture_through_selected_input_stream_candidate();
-int UsbKb_FinishSetup();
 unsigned int Vu1Pkt_Dir3Scroll();
 unsigned int Vu1Pkt_Dir3ScrollFog();
 unsigned int Vu1Pkt_Dir3ScrollFogBones();
@@ -987,9 +700,6 @@ unsigned int Vu1Pkt_PointFadeFogScrollView();
 unsigned int Vu1Pkt_PointFadeScrollView();
 unsigned int Vu1Pkt_Scroll();
 void complete_hdd_install();
-void convert_movie_timecode_with_24_base_minute_correction_candidate();
-void convert_movie_timecode_with_30_base_minute_correction_candidate();
-void convert_movie_timecode_with_60_base_minute_correction_candidate();
 void copy_disc_files_to_hdd();
 extern unsigned char empty_locale[];
 void format_and_mount_hdd_partition();
@@ -1023,15 +733,6 @@ void mc_act_save();
 void mc_act_save0();
 void mc_act_stop();
 void mc_act_unformat();
-void mcsls_r0_close();
-void mcsls_r0_error();
-void mcsls_r0_game_move();
-void mcsls_r0_init();
-void mcsls_r0_pingpong();
-void mcsls_r0_start_init();
-void mcsls_r0_user_drop();
-void mcsls_r0_wait_attend();
-void mcsls_r0_wait_start();
 int mwPlyExecSvrHndl();
 void mwPlyStartFname();
 void mwSfdDestroy();
@@ -1049,17 +750,10 @@ void mwsfsvr_VsyncProc();
 void pick_hdd_install_layout();
 void service_room_sound_retrigger();
 void service_room_sound_spatial();
-int sfmps_CopyAudio();
-int sfmps_CopyPadding();
-int sfmps_CopyPrvate();
-int sfmps_CopyVideo();
-void sftim_Tc2Time23N();
-void sftim_Tc2Time29N();
-void sftim_Tc2Time59N();
-void sftim_Tc2TimeN();
-int UsbKb_WaitForKeyboard();
-int UsbKb_SetLeds();
-int UsbKb_Configure();
+
+char D_0021F718[48] = "\nSJRMT Ver 1.01 Build:Jul 28 2003 17:49:51\n";
+
+char D_0021F748[48] = "\nSJX Ver 1.05 Build:Jul 28 2003 17:49:51\n";
 
 unsigned int D_001FACD0[2] = {
     0x00000000U, (unsigned int)D_0021CA20,
@@ -1071,10 +765,6 @@ unsigned int AdxGainDataMax[2] = {
 
 unsigned int cvfs_build[2] = {
     (unsigned int)D_0021D3F8, 0x00000000U,
-};
-
-unsigned int srd_build[2] = {
-    (unsigned int)D_0021E0B0, 0x00000000U,
 };
 
 unsigned int srd_filesystem64[4] = {
@@ -1122,29 +812,6 @@ unsigned int mwsfd_if[18] = {
     (unsigned int)mwSfdGetStat, (unsigned int)mwSfdGetTime, (unsigned int)mwSfdPause,
     (unsigned int)mwSfdSetOutVol, (unsigned int)mwSfdGetOutVol, (unsigned int)mwSfdSetOutPan,
     (unsigned int)mwSfdGetOutPan, (unsigned int)mwSfdStartSj, (unsigned int)mwSfdStartMem, 0x00000000U,
-};
-
-unsigned int mwsfd_sfdmps_crepara[18] = {
-    (unsigned int)D_002202E8, 0x00000000U, 0x00010000U, 0x00050800U, 0x00012000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000800U, 0x00000003U, 0x000002D0U, 0x00000240U, 0x00000002U,
-    0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int mwsfd_sfdmpv_crepara[18] = {
-    (unsigned int)D_00220310, 0x00000000U, 0x00010000U, 0x00050800U, 0x00012000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000800U, 0x00000003U, 0x000002D0U, 0x00000240U, 0x00000002U,
-    0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int mwsfd_vonlysfd_crepara[18] = {
-    (unsigned int)D_00220338, 0x00000000U, 0x00010000U, 0x00050800U, 0x00012000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000800U, 0x00000003U, 0x000002D0U, 0x00000240U, 0x00000002U,
-    0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int mwsfd_mpvpara[10] = {
-    0x000000C0U, 0x000000F0U, 0x00000160U, 0x000001E0U, 0x00000000U, 0x00000160U, 0x000001E0U, 0x00000004U,
-    0x00000000U, 0x00000000U,
 };
 
 unsigned int dat_0048B260[8] = {
@@ -1715,31 +1382,7 @@ unsigned int D_00218260[136] = {
     (unsigned int)D_00234A78, (unsigned int)D_002345E0, 0x00000000U, 0x00000000U,
 };
 
-unsigned int _jump_tbl[12] = {
-    (unsigned int)mcsls_r0_init, (unsigned int)mcsls_r0_wait_attend, (unsigned int)mcsls_r0_pingpong,
-    (unsigned int)mcsls_r0_wait_start, (unsigned int)mcsls_r0_start_init, (unsigned int)mcsls_r0_game_move,
-    (unsigned int)mcsls_r0_user_drop, (unsigned int)mcsls_r0_error, (unsigned int)mcsls_r0_close,
-    0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int Modem_device_list[28] = {
-    0x00000002U, 0x00000002U, 0x00000572U, 0x00001272U, 0x00000000U, (unsigned int)D_00234C68,
-    (unsigned int)D_00234C80, 0x00000002U, 0x00000002U, 0x00000572U, 0x00001232U, 0x00000000U,
-    (unsigned int)D_00234C68, (unsigned int)D_00234C80, 0x00000002U, 0x00000004U, 0x000005DBU, 0x00000006U,
-    0x00000000U, (unsigned int)D_00234CA0, (unsigned int)D_00234CA8, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int Ether_device_list[24] = {
-    0x00000001U, 0x00000006U, 0x000004BBU, 0x00000913U, 0x00000000U, (unsigned int)D_00234CB8,
-    (unsigned int)D_00234CC8, 0x00000001U, 0x00000006U, 0x000004BBU, 0x00000920U, 0x00000000U,
-    (unsigned int)D_00234CB8, (unsigned int)D_00234CD8, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int Sce_device_list[2] = {
-    0x00000001U, 0x00000005U,
-};
+char D_00234CE8[8] = "SCE";
 
 unsigned int D_002187A8[4] = {
     0x00000001U, 0x00000002U, 0x00000000U, (unsigned int)D_00234CE8,
@@ -1767,12 +1410,6 @@ unsigned int gLobbyPlayerPictureFiles[12] = {
     (unsigned int)D_00238D00, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
-unsigned int dat_0048AB00[6] = {
-    0x00000000U, (unsigned int)SetResult_GetInfo, (unsigned int)SetResult_Read,
-    (unsigned int)SetResult_GetLocation, (unsigned int)SetResult_SetLEDStatus,
-    (unsigned int)SetResult_SetLEDMode,
-};
-
 char semaid_rpc[72] = "\377\377\377\377";
 
 char D_00219128[32] = "Libcdvd bind err CdSearchFile\n";
@@ -1787,19 +1424,9 @@ char D_002191E8[16] = "S cmd wait\n";
 
 char D_002191F8[40] = "Scmd fail sema cur_cmd:%d keep_cmd:%d\n";
 
-char D_00219238[32] = "Libcdvd bind err %d CD_Init %d\n";
-
-char D_00219258[16] = "Libcdvd Exit\n";
-
 char D_00219268[24] = "OLD DiskReady Call\n";
 
 char D_002192B8[24] = "NEW DiskReady Call\n";
-
-char D_002192E8[16] = "cdread end\n";
-
-char D_002192F8[32] = "Libcdvd call Clock read 1\n";
-
-char D_00219318[40] = "Libcdvd call Clock read 2\n";
 
 char D_00219378[24] = "libdma: sync timeout\n";
 
@@ -1822,235 +1449,15 @@ unsigned int D_002195A0[2] = {
     0x0000007DU, 0x00000000U,
 };
 
-char D_0021A418[40] = "sceGsSyncPath: GIF does not terminate\r\n";
-
-char D_0021A598[40] = "## internel error in libkernl.a!\n";
-
-char D_0021A5F8[24] = "TTY: receive error";
-
-char D_0021A628[24] = "TTY: err ti->wlen=%08x\n";
-
-char D_0021A650[8] = "e%d";
-
-char D_0021A808[8] = "....";
-
-char D_0021A888[24] = "# TLB over flow (1)";
-
-char D_0021A8B8[24] = "# TLB over flow (3)";
-
-unsigned int init_jk[4] = {
-    0x00000004U, 0x00000007U, 0x00000009U, 0x00000000U,
-};
-
-unsigned int PIo2[16] = {
-    0x3FC90000U, 0x39F00000U, 0x37D9FFFFU, 0x33A20000U, 0x2E83FFFFU, 0x2B4FFFFFU, 0x27C1FFFFU, 0x22CFFFFFU,
-    0x1FC40000U, 0x1BC5FFFFU, 0x17440000U, 0x00000000U, 0x3F800000U, 0x43800000U, 0x3B800000U, 0x00000000U,
-};
-
-char D_0021B8E8[56] = "E9040801:partition ID is range outside.(adxf_ChkPrmPt)";
-
-char D_0021B9A8[48] = "E0042401:multi-load partition.(load partition)";
-
-char D_0021B9D8[48] = "E9040804:can't open file.(load partition)";
-
-char D_0021BB38[56] = "E9081901:illigal parameter fname=null.(ADXF_Open)";
-
-char D_0021BCD8[40] = "E9040822:'adxf' is NULL.(ADXF_Stop)";
-
-char D_0021BD58[48] = "E2092302:'adxf->stm' is NULL.(ADXF_StopNw)";
-
-char D_0021BD88[40] = "E9040825:'adxf' is NULL.(ADXF_Seek)";
-
-char D_0021BDD8[40] = "E9040827:'adxf' is NULL.(ADXF_Tell)";
-
-char D_0021BEB8[40] = "E9040828:'ptid' is range outside.";
-
-char D_0021BF08[48] = "E0041201:state is reading(ADXF_SetReqRdSct)";
-
 char D_0021BF38[56] = "\nADXT/PS2EE Ver.8.92 Build:Jul 28 2003 17:49:58\n";
-
-char D_0021C018[48] = "E02080850 ADXT_StartSeamless: parameter error";
-
-char D_0021C048[48] = "E02080851 ADXT_SetSeamlessLp: parameter error";
-
-char D_0021C078[48] = "E02080852 ADXT_StartFnameLp: parameter error";
-
-char D_0021C0A8[48] = "E02080854 ADXT_GetNumFiles: parameter error";
-
-char D_0021C0D8[48] = "E02080849 ADXT_ResetEntry: parameter error";
 
 char D_0021C108[48] = "\nADXPS2 Ver.2.45 Build:Jul 28 2003 17:50:00\n";
 
-unsigned int D_0021C138[28] = {
-    0x30363031U, 0x3A323031U, 0x746E4920U, 0x616E7265U, 0x7245206CU, 0x3A726F72U, 0x78646120U, 0x6F675F6DU,
-    0x735F6F74U, 0x625F7276U, 0x6564726FU, 0x00000072U, 0x00000000U, 0x47800000U, 0x48000000U, 0x48400000U,
-    0x48800000U, 0x48A00000U, 0x48C00000U, 0x48E00000U, 0xC9000000U, 0xC8E00000U, 0xC8C00000U, 0xC8A00000U,
-    0xC8800000U, 0xC8400000U, 0xC8000000U, 0xC7800000U,
-};
-
-char D_0021C9A8[40] = "ADXRNA_GetStat: not implemented\n";
-
-char D_0021CA18[8] = "CRI-MW";
-
-char text_ADXENC_DLL_Ver_1_09_Oct_6_2004[32] = "ADXENC.DLL Ver.1.08 Jul 28 2003";
-
 char D_0021CA88[8] = "(c)CRI";
-
-char D_0021CB28[40] = "E02080804 ADXT_Create: parameter error";
-
-char D_0021CB78[40] = "E02080812 ADXT_StartSj: parameter error";
-
-char E02080814_ADXT_GetStat_parameter_error[40] = "E02080814 ADXT_GetStat: parameter error";
-
-char E02080817_ADXT_GetNumSmpl_parameter_error[48] = "E02080817 ADXT_GetNumSmpl: parameter error";
-
-char E02080819_ADXT_GetSfreq_parameter_error[48] = "E02080819 ADXT_GetSfreq: parameter error";
-
-char E02080820_ADXT_GetNumChan_parameter_error[48] = "E02080820 ADXT_GetNumChan: parameter error";
-
-char E02080822_ADXT_GetHdrLen_parameter_error[48] = "E02080822 ADXT_GetHdrLen: parameter error";
-
-char E02080821_ADXT_GetFmtBps_parameter_error[48] = "E02080821 ADXT_GetFmtBps: parameter error";
-
-char E02080825_ADXT_SetOutPan_parameter_error[48] = "E02080825 ADXT_SetOutPan: parameter error";
-
-char E8101208_ADXT_SetOutPan_parameter_error[48] = "E8101208 ADXT_SetOutPan: parameter error";
-
-char E02080826_ADXT_GetOutPan_parameter_error[48] = "E02080826 ADXT_GetOutPan: parameter error";
-
-char E02080870_ADXT_SetOutBalance_parameter_error[48] = "E02080870 ADXT_SetOutBalance: parameter error";
-
-char E02080871_ADXT_GetOutBalance_parameter_error[48] = "E02080871 ADXT_GetOutBalance: parameter error";
-
-char E02080823_ADXT_SetOutVol_parameter_error[48] = "E02080823 ADXT_SetOutVol: parameter error";
-
-char E02080824_ADXT_GetOutVol_parameter_error[48] = "E02080824 ADXT_GetOutVol: parameter error";
-
-char E02080840_ADXT_SetSvrFreq_parameter_error[48] = "E02080840 ADXT_SetSvrFreq: parameter error";
-
-char E02080838_ADXT_SetReloadTime_parameter_error[48] = "E02080838 ADXT_SetReloadTime: parameter error";
-
-char E02080839_ADXT_SetReloadSct_parameter_error[48] = "E02080839 ADXT_SetReloadSct: parameter error";
-
-char E02080834_ADXT_GetNumSctIbuf_parameter_error[48] = "E02080834 ADXT_GetNumSctIbuf: parameter error";
-
-char E02080837_ADXT_GetNumSmplObuf_parameter_error[48] = "E02080837 ADXT_GetNumSmplObuf: parameter error";
-
-char E02080835_ADXT_GetIbufRemainTime_parameter_error[56] = "E02080835 ADXT_GetIbufRemainTime: paramet"
-    "er error";
-
-char E02080831_ADXT_IsReadyPlayStart_parameter_error[56] = "E02080831 ADXT_IsReadyPlayStart: parameter"
-    " error";
-
-char E02080847_ADXT_GetStatPause_parameter_error[48] = "E02080847 ADXT_GetStatPause: parameter error";
-
-char E02080818_ADXT_GetDecNumSmpl_parameter_error[48] = "E02080818 ADXT_GetDecNumSmpl: parameter error";
-
-char E02080860_ADXT_SetKeyString_parameter_error[48] = "E02080860 ADXT_SetKeyString: parameter error";
-
-char E02080811_ADXT_StartAfs_parameter_error[48] = "E02080811 ADXT_StartAfs: parameter error";
-
-char E8101202_ADXT_StartAfs_can_t_open[40] = "E8101202 ADXT_StartAfs: can't open ";
-
-char D_0021D3C8[48] = "E02080842 ADXT_ExecHndl: parameter error";
 
 char D_0021D3F8[56] = "\nCVFS/PS2EE Ver.2.34 Build:Jul 28 2003 17:50:08\n";
 
-char cvFsDelDev_1_illegal_device_name[40] = "cvFsDelDev #1:illegal device name";
-
-char cvFsSetDefDev_2_unknown_device_name[40] = "cvFsSetDefDev #2:unknown device name";
-
-char cvFsOpen_4_device_not_found[32] = "cvFsOpen #4:device not found";
-
-char cvFsOpen_5_vtbl_error[24] = "cvFsOpen #5:vtbl error";
-
-char cvFsClose_1_handle_error[32] = "cvFsClose #1:handle error";
-
-char cvFsClose_2_vtbl_error[24] = "cvFsClose #2:vtbl error";
-
-char cvFsSeek_1_handle_error[32] = "cvFsSeek #1:handle error";
-
-char cvFsSeek_2_vtbl_error[24] = "cvFsSeek #2:vtbl error";
-
-char cvFsReqWr_1_handle_error[32] = "cvFsReqWr #1:handle error";
-
-char cvFsReqWr_2_vtbl_error[24] = "cvFsReqWr #2:vtbl error";
-
-char cvFsGetFileSize_4_vtbl_error[32] = "cvFsGetFileSize #4:vtbl error";
-
-unsigned int cvFsGetFileSizeEx_1_illegal_file_name[22] = {
-    0x73467663U, 0x46746547U, 0x53656C69U, 0x45657A69U, 0x31232078U, 0x6C6C693AU, 0x6C616765U, 0x6C696620U,
-    0x616E2065U, 0x0000656DU, 0x73467663U, 0x46746547U, 0x53656C69U, 0x45657A69U, 0x32232078U, 0x6C6C693AU,
-    0x6C616765U, 0x76656420U, 0x20656369U, 0x656D616EU, 0x00000000U, 0x00000000U,
-};
-
-char cvFsGetFileSizeEx_4_vtbl_error[32] = "cvFsGetFileSizeEx #4:vtbl error";
-
-char cvFsGetFileSizeByHndl_1_illegal_file_handle[48] = "cvFsGetFileSizeByHndl #1:illegal file handle";
-
-char cvFsGetFreeSize_5_device_not_found[40] = "cvFsGetFreeSize #5:device not found";
-
-char cvFsChangeDir_4_vtbl_error[32] = "cvFsChangeDir #4:vtbl error";
-
-char cvFsIsExistFile_1_illegal_file_name[40] = "cvFsIsExistFile #1:illegal file name";
-
-char cvFsIsExistFile_3_device_not_found[40] = "cvFsIsExistFile #3:device not found";
-
-char cvFsGetMaxByteRate_2_vtbl_error[40] = "cvFsGetMaxByteRate #2:vtbl error";
-
-char cvFsRemoveDir_4_vtbl_error[32] = "cvFsRemoveDir #4:vtbl error";
-
-unsigned int cvFsDeleteFile_1_illegal_file_name[20] = {
-    0x73467663U, 0x656C6544U, 0x69466574U, 0x2320656CU, 0x6C693A31U, 0x6167656CU, 0x6966206CU, 0x6E20656CU,
-    0x00656D61U, 0x00000000U, 0x73467663U, 0x656C6544U, 0x69466574U, 0x2320656CU, 0x6C693A32U, 0x6167656CU,
-    0x6564206CU, 0x65636976U, 0x6D616E20U, 0x00000065U,
-};
-
-char cvFsDeleteFile_3_device_not_found[40] = "cvFsDeleteFile #3:device not found";
-
-char D_0021DDE8[48] = "cvFsSetCurVolume #2:illegal image handle";
-
-char D_0021DE18[40] = "cvFsSetCurVolume #3:device not found";
-
-char D_0021DF08[40] = "cvFsDelVolume #2:illegal volume name";
-
-char D_0021E008[40] = "cvFsSetDefVol #2:illegal volume name";
-
-char percent_s_colon_percent_s[8] = "%s:%s";
-
-char D_0021E0E8[64] = "SRD: SRD_Destroy, invalidate srd handle. hn=%0x, srd_obj=%08x\r\n";
-
-char D_0021E128[32] = "SRD: invalid SRD_Destroy.\r\n";
-
-char D_0021E148[32] = "SRD: srd_wait_hst timeout.\r\n";
-
-char D_0021E168[32] = "SRD: SRD_Break handle is NULL\r\n";
-
-char D_0021E188[24] = "SRD: Already Break!\r\n";
-
-char D_0021E248[48] = "SRD: SRD_WaitForExecServer timeout.(10sec)\n";
-
-char D_0021E278[16] = "SRD: SRD Info.\n";
-
-char D_0021E288[32] = " srd_enter_fg       = %d\n";
-
-char D_0021E2A8[32] = " srd_debug_geterror = %d\n";
-
-char D_0021E2C8[32] = " srd_obj.stat       = %d\n";
-
-char D_0021E2E8[32] = " srd_obj.devtype    = DVD\n";
-
-char D_0021E308[32] = " srd_obj.devtype    = HOST\n";
-
-char D_0021E328[32] = " Read Status(DVD=2/HST=1) = %d\n";
-
-char D_0021E348[32] = "SRD: 64bit Host filesystem.\r\n";
-
-char D_0021E368[24] = "SRD: Enable HostLock\r\n";
-
 char D_0021E578[16] = "DTR_Init: out\n";
-
-char D_0021E588[24] = "i:%d DTR_MAX_OBJ:%d\n";
 
 char D_0021E708[48] = "E0092901:fname is null.(dvCiGetFileSize)";
 
@@ -2100,8 +1507,6 @@ char D_0021EEF8[48] = "HTCI: Invalidate filelist buffer size.\r\n";
 
 char D_0021EF28[40] = "HTCI: Can't read filelist file.(%s)\n";
 
-char D_0021F038[32] = "E0009: Illigal parameter no=%d\n";
-
 char D_0021F058[40] = "E0012: Can not find stream ID =%d\n";
 
 char D_0021F0A8[48] = "\nLSC/PS2EE Ver.2.14 Build:Jul 28 2003 17:50:11\n";
@@ -2116,29 +1521,9 @@ char D_0021F458[40] = "E0100401: can't create PS2RNA of IOP\n";
 
 char D_0021F4A8[32] = "PS2RNA_Start: not implemented\n";
 
-char D_0021F4C8[40] = "PS2RNA_ClearBuf: not implemented\n";
-
 char D_0021F518[40] = "PS2RNA_SetStartSmpl: not implemented\n";
 
-char D_0021F5B8[40] = "PS2RNA_IsOverflow: not implemented\n";
-
-char D_0021F608[40] = "PS2RNA_DiscardData: not implemented\n";
-
-unsigned int sjmem_uuid[4] = {
-    0xDD9EEE41U, 0x11D21679U, 0x60006C93U, 0xBC489408U,
-};
-
-char D_0021F698[16] = "SJMEM Error";
-
 char D_0021F6A8[48] = "\nSJ/PS2EE Ver.6.18 Build:Jul 28 2003 17:49:50\n";
-
-char D_0021F6E8[16] = "SJRBF Error";
-
-char D_0021F708[16] = "SJUNI Error";
-
-char D_0021F718[48] = "\nSJRMT Ver 1.01 Build:Jul 28 2003 17:49:51\n";
-
-char D_0021F748[48] = "\nSJX Ver 1.05 Build:Jul 28 2003 17:49:51\n";
 
 char D_0021F778[48] = "E0100301: SJX_Init can't allocate IOP Heap\n";
 
@@ -2146,215 +1531,17 @@ char D_0021F7A8[40] = "E0100302: SJX_Init can't create DTX\n";
 
 char D_0021F7F8[48] = "\nSVM/PS2EE Ver.1.51 Build:Jul 28 2003 17:49:49\n";
 
-char D_0021FBA8[40] = "load_chroma_intra_quantizer_matrix == 1";
-
-char D_0021FCB8[32] = "work area size is too small";
-
-char D_0021FCD8[64] = "image buffer needs to be aligned to 64byte boundary(0x%08x)";
-
-char D_0021FD18[64] = "Need to re-setup libipu since sceMpegGetPicture was aborted\n";
-
-char D_0021FD58[40] = "sceMpegGetPicture is aborted\n";
-
-char D_0021FD98[32] = "the second field is missing";
-
-char D_0021FDB8[16] = "[MPEG ERROR]%s\n";
-
-unsigned int M2VLIB_version_str[42] = {
-    0x4952430AU, 0x56324D20U, 0x3253502FU, 0x56204545U, 0x312E7265U, 0x3036382EU, 0x69754220U, 0x4A3A646CU,
-    0x32206C75U, 0x30322039U, 0x31203330U, 0x33313A35U, 0x0A38343AU, 0x70704100U, 0x3A646E65U, 0x43434720U,
-    0x36393032U, 0x45435320U, 0x30303832U, 0x0000000AU, 0x00000000U, 0x00000001U, 0x00000001U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000002U, 0x7FFFFFFFU, (unsigned int)MPV_MbCbFn, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x5A5A5A5AU, 0x00000048U, 0x00000688U,
-    0x01020304U, 0x00000000U, 0x00000000U,
-};
-
 unsigned int D_00220228[2] = {
     0x01020304U, 0x00000000U,
-};
-
-unsigned int mpv_default_cond[16] = {
-    0x00000000U, 0x00000001U, 0x00000001U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000002U, 0x7FFFFFFFU,
-    (unsigned int)MPV_MbCbFn, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U,
 };
 
 unsigned int mpv_build_inf[6] = {
     0x5A5A5A5AU, 0x0000005CU, 0x000003C4U, 0x00000CA8U, 0x00000AE0U, 0x01020304U,
 };
 
-unsigned int D_002202E8[10] = {
-    (unsigned int)D_00222460, (unsigned int)sfmps_handler, (unsigned int)sfmpv_handler,
-    (unsigned int)sfadx_handler, 0x00000000U, 0x00000000U, (unsigned int)D_002229B0,
-    (unsigned int)D_00222280, (unsigned int)D_00222978, 0x00000000U,
-};
-
-unsigned int D_00220310[10] = {
-    (unsigned int)D_00222460, 0x00000000U, (unsigned int)sfmpv_handler, 0x00000000U, 0x00000000U,
-    0x00000000U, (unsigned int)D_002229B0, 0x00000000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int D_00220338[10] = {
-    (unsigned int)D_00222460, (unsigned int)sfmps_handler, (unsigned int)sfmpv_handler, 0x00000000U,
-    0x00000000U, 0x00000000U, (unsigned int)D_002229B0, 0x00000000U, (unsigned int)D_00222978, 0x00000000U,
-};
-
-char mwPlyAttachPicUsrBuf_short_msg[56] = "E02120503: mwPlyAttachPicUsrBuf(): bufsize is short.";
-
-char E0203262_MWSFCRE_ResetSfdHn_SFD_SetErrFn_failed[56] = "E0203262: MWSFCRE_ResetSfdHn: SFD_SetErrFn"
-    "() failed.";
-
-char E2053003_not_enough_work_sfx_wk[40] = "E2053003: not enough work: sfx_wk";
-
-char E2053005_forgot_free[24] = "E2053005: forgot free.";
-
-char E204162_mwPlyGetHdrInf_bufsize_error[48] = "E204162: mwPlyGetHdrInf(): bufsize error";
-
-char E2053001_MWSFD_Malloc_cnt_over[40] = "E2053001 MWSFD_Malloc: cnt over.";
-
-char E301271_mwsffrm_DecideFrmType_Invalid_Pstruct[56] = "E301271: mwsffrm_DecideFrmType() : Invalid P"
-    "struct";
-
-char E1122615_mwPlyRelCurFrm_inv_hn[48] = "E1122615: mwPlyRelCurFrm: handle is invalid.";
-
-char E1122618_mwPlyIsNextFrmReady_inv_hn[56] = "E1122618: mwPlyIsNextFrmReady: handle is invalid.";
-
-unsigned int mwsfd_ver_str[20] = {
-    0x53574D0AU, 0x502F4446U, 0x45453253U, 0x72655620U, 0x382E322EU, 0x75422038U, 0x3A646C69U, 0x206C754AU,
-    0x32203932U, 0x20333030U, 0x313A3531U, 0x35353A33U, 0x7041000AU, 0x646E6570U, 0x4347203AU, 0x39303243U,
-    0x43532036U, 0x30383245U, 0x00000A30U, 0x00000000U,
-};
-
-unsigned int D_00220A98[16] = {
-    (unsigned int)D_00222460, (unsigned int)sfmps_handler, (unsigned int)sfmpv_handler,
-    (unsigned int)D_002229B0, (unsigned int)sfadx_handler, (unsigned int)D_00222280,
-    (unsigned int)D_00222978, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U,
-};
-
 unsigned int mwsfd_initsfdpara[4] = {
     (unsigned int)D_00220A98, 0x0000EA24U, 0x00000210U, 0x00000000U,
 };
-
-char D_00220AE8[40] = "E1122611 mwPlyInitSfdFx: iprm is NULL.";
-
-char D_00220B38[32] = "ERR20010421A : mwPlyInitSfdFx";
-
-char mwsfd_sfd_version[8] = "1.862";
-
-char D_00220B98[24] = "DATA ERROR(%08X)";
-
-char D_00220BC8[56] = "SFD ERROR(%08X): width, height of cprm is short.";
-
-char D_00220E48[40] = "E1122604 mwSfdPause; handle is invalid.";
-
-unsigned int D_00220E98[2] = {
-    0x00004E4FU, 0x00000000U,
-};
-
-char D_00220EA0[8] = "OFF";
-
-char D_00220EA8[48] = "E1122638: mwPlyStartAfs: handle is invalid.";
-
-char D_00220F28[48] = "E1122617 mwPlySetAudioSw: handle is invalid.";
-
-char D_00220F58[48] = "E1122640: mwPlyGetSfdHn: handle is invalid.";
-
-char D_00220F88[48] = "E1122639: mwPlyGetAdxtHn: handle is invalid.";
-
-char D_00220FB8[48] = "E202232: mwPlyGetNumDropFrm: handle is invalid.";
-
-char D_00220FE8[56] = "E1122619: mwPlyGetNumSkipDec: handle is invalid.";
-
-char D_002210A8[48] = "E2080801 mwPlyGetNumAudioCh: handle is invalid.";
-
-char D_002210D8[48] = "E2080601 mwPlySetVideoCh: handle is invalid.";
-
-char D_00221108[48] = "E2080602 mwPlySetVideoCh: Invalid ch no.";
-
-char D_00221138[48] = "E2080802 mwPlyGetNumVideoCh: handle is invalid.";
-
-char D_00221168[48] = "E1122625: mwPlySetLimitTime: handle is invalid.";
-
-char D_00221198[40] = "W2004 mwSfdGetStat: handle is invalid";
-
-char D_00221288[32] = "E1121601 mwPlyGetNumDecPool";
-
-char D_002212A8[56] = "E1122620: mwPlyGetNumTotalDec: handle is invalid.";
-
-char D_00221338[48] = "E1122605 mwSfdSetOutVol: handle is invalid.";
-
-char D_00221368[48] = "E1122606 mwSfdGetOutVol: handle is invalid.";
-
-char D_00221398[48] = "E1122607 mwSfdSetOutPan: handle is invalid.";
-
-char D_002213C8[48] = "E1122608 mwSfdGetOutPan: handle is invalid.";
-
-char D_002213F8[56] = "E1122623: mwPlyGetNumSkipEmptyB: handle is invalid.";
-
-char D_00221468[48] = "E1122624: mwPlyGetInputSj: handle is invalid.";
-
-char D_00221498[48] = "E202191: mwPlyGetPlyInf: handle is invalid.";
-
-char D_002214C8[48] = "E302251: mwPlySetSpeed: handle is invalid.";
-
-char D_002214F8[48] = "E211051: mwPlySetFloatSpeed: handle is invalid.";
-
-char D_00221528[40] = "E201184 : MwsfdBufFmt value is invalid.";
-
-char D_00221578[40] = "E301273 : chroma_format is invalid.";
-
-char D_002215F8[56] = "E201196: mwPlyFxCnvFrmARGB8888: getfrm is failed.";
-
-char D_00221668[48] = "E201198: mwPlyFxCnvFrmYUV422: getfrm is failed.";
-
-char D_00221698[56] = "E201199: mwPlyFxCnvFrmYUV422: handle is invalid.";
-
-char D_00221708[56] = "E212176: mwPlyFxCnvFrmMbARGB8888: handle is invalid.";
-
-char D_00221778[56] = "E301284: mwPlyFxCnvFrmRGB888: handle is invalid.";
-
-char D_002219A8[64] = "E307092: mwPlyFxGetOutBufPitchHeight: handle is invalid.";
-
-char D_002219E8[56] = "E306091: MWSFSFX_SetOutBufSize: handle is invalid.";
-
-char D_00221A58[56] = "E2011919: mwPlyFxGetOutZscale: handle is invalid.";
-
-char D_00221AC8[56] = "E2011921: mwPlyFxGetOutZoffset: handle is invalid.";
-
-char D_00221B88[48] = "E202283: MWSFD_MakeTblZ16: handle is invalid.";
-
-char D_00221BB8[48] = "E202284: MWSFD_MakeTblZ16: getfrm is failed.";
-
-char D_00221BE8[48] = "E202285: MWSFD_MakeTblZ32: handle is invalid.";
-
-char D_00221C18[48] = "E202286: MWSFD_MakeTblZ32: getfrm is failed.";
-
-char D_00221C48[56] = "E306165: MWSFD_CnvFrmClipARGB8888: handle is invalid.";
-
-char D_00221CB8[56] = "E306167: MWSFD_CnvFrmClipYUV422: handle is invalid.";
-
-char D_00221D28[48] = "E304162: MWSFD_GetMaxAlpha: handle is invalid.";
-
-char D_00221D58[48] = "E304161: MWSFD_GetMaxAlpha: handle is invalid.";
-
-char D_00221D88[48] = "E1122633: mwPlyEntryFname: handle is invalid.";
-
-char D_00221DB8[48] = "E10915B: mwPlyEntryFname: fname is NULL.";
-
-char D_00221DE8[48] = "E204021: mwPlyEntryFname: Can't entry file'%s'";
-
-char D_00221E18[56] = "E1122634: mwPlyStartSeamless: handle is invalid.";
-
-char D_00221F48[48] = "E1122636: mwPlyEntryAfs: handle is invalid.";
-
-char D_00221F78[56] = "E008311 mwPlyEntryAfs: can't entry pid=%d fid=%d";
-
-char D_00222038[48] = "E1122642: mwPlyLinkStm: handle is invalid.";
-
-char D_00222068[48] = "E99072101 mwPlyLinkStm: can't link stream";
-
-char D_002221C8[40] = "E1071901 mwPlyExecSvrHndl: NULL handle.";
 
 unsigned int sfadx_handler[14] = {
     (unsigned int)SFADXT_Init, (unsigned int)SFADXT_Finish, (unsigned int)SFADXT_ExecServer,
@@ -2382,38 +1569,12 @@ unsigned int sfmps_handler[14] = {
     (unsigned int)SFMPS_AddRead, (unsigned int)SFMPS_Seek,
 };
 
-unsigned int sfmps_CopyPketFn[4] = {
-    (unsigned int)sfmps_CopyAudio, (unsigned int)sfmps_CopyVideo, (unsigned int)sfmps_CopyPrvate,
-    (unsigned int)sfmps_CopyPadding,
-};
-
 unsigned int sfmpv_handler[14] = {
     (unsigned int)SFMPV_Init, (unsigned int)SFMPV_Finish, (unsigned int)SFMPV_ExecServer,
     (unsigned int)SFMPV_Create, (unsigned int)SFMPV_Destroy, (unsigned int)SFMPV_Standby,
     (unsigned int)SFMPV_Start, (unsigned int)SFMPV_Stop, (unsigned int)SFMPV_Pause,
     (unsigned int)SFMPV_GetWrite, (unsigned int)SFMPV_AddWrite, (unsigned int)SFMPV_GetRead,
     (unsigned int)SFMPV_AddRead, (unsigned int)SFMPV_Seek,
-};
-
-unsigned int sfmpv_fps_round[10] = {
-    0x00000000U, 0x00000018U, 0x00000018U, 0x00000019U, 0x0000001EU, 0x0000001EU, 0x00000032U, 0x0000003CU,
-    0x0000003CU, 0x00000000U,
-};
-
-unsigned int D_00222598[6] = {
-    0xB7010000U, 0xB7010000U, 0xB7010000U, 0xB7010000U, 0x00000000U, 0x00000000U,
-};
-
-unsigned int sftim_tc2time[18] = {
-    0x00000000U, 0x00000000U, (unsigned int)sftim_Tc2Time23N,
-    (unsigned int)convert_movie_timecode_with_24_base_minute_correction_candidate,
-    (unsigned int)sftim_Tc2TimeN, (unsigned int)sftim_Tc2TimeN, (unsigned int)sftim_Tc2TimeN,
-    (unsigned int)sftim_Tc2TimeN, (unsigned int)sftim_Tc2Time29N,
-    (unsigned int)convert_movie_timecode_with_30_base_minute_correction_candidate,
-    (unsigned int)sftim_Tc2TimeN, (unsigned int)sftim_Tc2TimeN, (unsigned int)sftim_Tc2TimeN,
-    (unsigned int)sftim_Tc2TimeN, (unsigned int)sftim_Tc2Time59N,
-    (unsigned int)convert_movie_timecode_with_60_base_minute_correction_candidate,
-    (unsigned int)sftim_Tc2TimeN, (unsigned int)sftim_Tc2TimeN,
 };
 
 unsigned int D_00222978[14] = {
@@ -2436,72 +1597,6 @@ unsigned int D_002229B0[32] = {
     0x322D3939U, 0x20333030U, 0x2D495243U, 0x0000574DU,
 };
 
-char D_00222A68[32] = "SofdecStream            ";
-
-char D_00222A88[8] = "Ver.";
-
-char D_00222B88[72] = "E212173: sfxcnv_CnvFrmYcc420mbToArgb8888mb() : compo is not support.";
-
-char D_00222C08[56] = "E201183: SFX_CnvFrmYUV422 : frmfmt is not support.";
-
-char D_00222CA8[48] = "E201192: CnvToY84C44 : compo is not support.";
-
-char D_00222CD8[48] = "E201315: sfxcnv_CnvFrmZcmn : zclip is not set.";
-
-char D_00222D08[56] = "E201191: SFX_CnvFrmZcmn : frmfmt is not support.";
-
-char D_00222F48[48] = "E202282: SFX_MakeTblZ16 : zclip is not set.";
-
-char D_00222F78[48] = "E202281: SFX_MakeTblZ32 : zclip is not set.";
-
-char D_00222FA8[56] = "E301281: SFX_CnvFrmRgb888 : frmfmt is not support.";
-
-char D_00223048[48] = "E201194: sfx_InitHn: work size is short.";
-
-char D_00223078[32] = "E201281: SfxZHn: can't create.";
-
-char D_00223098[32] = "E202011: SfxAHn: can't create.";
-
-char D_002230B8[8] = "SFXZ";
-
-char D_00223118[104] = "E201314: SFXZ_SetZclip : zclip is invalid.\0\0\0\0\0\0\nCRI SUD/PS2EE Ver.0.03 Build:Jul 29 2003 15:13:53\n\0\0\0\0";
-
-unsigned int D_002231B0[2] = {
-    0x00000044U, 0x00000000U,
-};
-
-unsigned int D_002231B8[2] = {
-    (unsigned int)D_002231A8, (unsigned int)D_002231B0,
-};
-
-unsigned int D_002231D0[2] = {
-    (unsigned int)D_002231C0, (unsigned int)D_002231C8,
-};
-
-unsigned int D_002231D8[2] = {
-    0x00000050U, 0x00000000U,
-};
-
-unsigned int D_002231E0[2] = {
-    0x00000049U, 0x00000000U,
-};
-
-unsigned int D_002231E8[2] = {
-    (unsigned int)D_002231D8, (unsigned int)D_002231E0,
-};
-
-char D_00223258[8] = "ERROR";
-
-unsigned int D_002234A0[2] = {
-    0x00002A2FU, 0x00000000U,
-};
-
-char D_002234A8[16] = "** PANIC!\n";
-
-char D_002234B8[16] = "SendDataHoge\n";
-
-char D_002234C8[48] = "libmc2: Invalid data length (over 8192)\n";
-
 unsigned int gPadButtonBits[28] = {
     0x00000001U, 0x00000002U, 0x00000004U, 0x00000008U, 0x00000010U, 0x00000020U, 0x00000040U, 0x00000080U,
     0x00000100U, 0x00000200U, 0x00000400U, 0x00000800U, 0x00001000U, 0x00002000U, 0x00004000U, 0x00008000U,
@@ -2509,7 +1604,6 @@ unsigned int gPadButtonBits[28] = {
     (unsigned int)htci_err_obj, 0x00400000U, 0x00800000U, 0x00000000U, 0x00000000U, 0x00000000U,
     0x00000000U,
 };
-
 
 char gFlDiscDevice[8] = "cdrom0:";
 
@@ -2573,8 +1667,6 @@ char gCardDirPatternFmt[8] = "%s/*";
 
 char gTwoTextsFmt[8] = "%s%s";
 
-char D_002323A8[16] = "rom0:ROMVER";
-
 char D_00234678[8] = "\202\250\202\337\202\261";
 
 unsigned int gCardTagSlot[2] = {
@@ -2582,8 +1674,6 @@ unsigned int gCardTagSlot[2] = {
 };
 
 char gSaveIconPackName[24] = "CNICON.BIN";
-
-char D_00234C68[24] = "Conexant";
 
 char D_00237F28[24] = "DATA\\ROM\\TEX\\";
 
@@ -2618,19 +1708,6 @@ char D_00238718[16] = "r%03du.bin";
 char D_002388F8[24] = "r%03d.npc";
 
 char D_002389C8[24] = "%s/r%02d.epp";
-
-char D_00238D78[32] = "libusbkb : CreateSema Error\n";
-
-unsigned int Keypad_table[42] = {
-    0x80530053U, (unsigned int)D_002F0054, (unsigned int)D_002A0055, (unsigned int)D_002D0056,
-    (unsigned int)D_002B0057, 0x000A0058U, 0x804D0059U, 0x8051005AU, 0x804E005BU, 0x8050005CU, 0x805D005DU,
-    0x804F005EU, 0x804A005FU, 0x80520060U, 0x804B0061U, 0x80490062U, 0x804C0063U, 0x003D0067U,
-    (unsigned int)D_002C0085, 0x003D0086U, (unsigned int)D_002C008C, 0x80530053U, (unsigned int)D_002F0054,
-    (unsigned int)D_002A0055, (unsigned int)D_002D0056, (unsigned int)D_002B0057, 0x000A0058U,
-    (unsigned int)D_00310059, (unsigned int)D_0032005A, (unsigned int)D_0033005B, 0x0034005CU, 0x0035005DU,
-    0x0036005EU, 0x0037005FU, 0x00380060U, 0x00390061U, (unsigned int)D_00300062, (unsigned int)D_002E0063,
-    0x003D0067U, (unsigned int)D_002C0085, 0x003D0086U, (unsigned int)D_002C008C,
-};
 
 char D_00239B90[8] = "1000";
 
@@ -2936,4 +2013,68 @@ unsigned int INET_ATERMCS_LOCATION[2] = {
 /* "PsIIlibusbkb2800" */
 unsigned int D_00219090[4] = {
     0x49497350U, 0x7562696CU, 0x626B6273U, 0x30303832U,
+};
+
+unsigned int D_001E9ED4 = 0;
+
+unsigned int rebootNotifyCount = 0;
+
+unsigned int ac3termsupplyfunc = 0;
+
+unsigned int ahxsetdecsmplfunc = 0;
+
+unsigned int ahxexecfunc = 0;
+
+unsigned int adxm_vsync_waiting = 0;
+
+unsigned int adxm_fs_bgcolor = 0;
+
+unsigned int D_001FACCC = 0;
+
+unsigned int adxt_time_resync_cnt = 0;
+
+unsigned int adxt_detach_pl2 = 0;
+
+unsigned int adxt_dbg_ndt = 0;
+
+unsigned int srd_enter_fg = 0;
+
+unsigned int srd_hst_exec_locked = 0;
+
+unsigned int srd_destroy_cnt = 0;
+
+unsigned int srd_history = 0;
+
+unsigned int dtx_init_cnt = 0;
+
+unsigned int svm_lock_type = 0;
+
+unsigned int mwg_vcnt = 0;
+
+unsigned int sfmpv_picusr_errcnt = 0;
+
+unsigned int D_00211754 = 0;
+
+char D_0021DFE0[40] = "cvFsSetDefVol #1:illegal device name";
+
+char D_0021E008[40] = "cvFsSetDefVol #2:illegal volume name";
+
+char D_0021E030[40] = "cvFsSetDefVol #3:device not found";
+
+char mwl_convPtypeFromSFD_Invalid_Ptype[40] = "mwl_convPtypeFromSFD : Invalid Ptype";
+
+char mwl_convPtypeToSFD_Invalid_Ptype[40] = "mwl_convPtypeToSFD : Invalid Ptype";
+
+char E1122618_mwPlyIsNextFrmReady_inv_hn[56] = "E1122618: mwPlyIsNextFrmReady: handle is invalid.";
+
+char D_00223190[8] = "<%06X>";
+
+char D_00223198[8] = "01";
+
+char D_002231A0[8] = "\n";
+
+char D_002231A8[8] = "A";
+
+unsigned int D_00223200[4] = {
+    0x10000010U, 0x10000810U, 0x10001010U, 0x10001810U,
 };

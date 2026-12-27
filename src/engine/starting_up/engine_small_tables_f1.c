@@ -89,9 +89,6 @@ void *D_0020CB68[1] = {
     D_0021F7F8,
 };
 
-/* Used by mwsfcre_CreateSfd. */
-s32 mwsfd_packsize = 2048;
-
 /* Used by lever_analog_to_digital. */
 u8 gStickDirectionBits[16] = {
     8, 9, 9, 1, 1, 5, 5, 4, 4, 6, 6, 2, 2, 10, 10, 8,
@@ -133,9 +130,6 @@ void *D_00239FF8[2] = {
 void *D_0023A078[1] = {
     D_00218260,
 };
-
-/* Used by CnInetMcsInitialize, CnInetMcsReceive. */
-s32 _mcs_sock = -1;
 
 /* Used by build_texture_file_name. */
 void *D_0023A080[1] = {

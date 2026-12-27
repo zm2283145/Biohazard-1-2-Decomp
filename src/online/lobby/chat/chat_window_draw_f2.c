@@ -7,6 +7,11 @@
 
 #pragma push
 #pragma optimization_level 4
+
+char f2_D_005F8C80[16] = {
+    32, 0, 0, 0, 0, 0, 0, 0, 32, 32, 0, 0, 0, 0, 0, 0,
+};
+
 /* Draws the chat window's rows as File 1's ChatWindow_DrawRows does. mode picks the window: 0 ten rows, 1 five rows,
    2 eleven rows, each at its own height. The gap after the name is half of File 1's.
    File 2 only. */

@@ -36,6 +36,16 @@ s32 CnfWork_ShowConnectError(void);
 void CnfWork_CopyOutSettings(void);
 s32 CnfWork_TakeReadSettings(void);
 
+u8 f2_D_005E5730[32] = {
+    0, 0, 0, 0, 128, 2, 192, 1, 255, 255, 255, 255,
+    0, 0, 0, 0, 0, 2, 192, 1, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+char D_005FCFC0[32] = "\203\112\203\176\201\133\203\206\201\105\203\162\203\137\203\223";
+
+char f2_D_005FCFE0[48] = "https://www01.kddi-mmbb.jp/00000010/CRS-top.jsp";
+
 /* Points the work at net_common_w, then clears it, sets it up and runs its page.
    File 2 only. */
 void CnfWork_Start(void) {

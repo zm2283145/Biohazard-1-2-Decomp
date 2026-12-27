@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_tlk.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/adx_tlk.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -25,6 +25,10 @@
 extern Sint32 adxt_tsvr_enter_cnt;
 
 void adxt_start_sj(ADXT adxt, SJ sj);
+
+#ifndef VERSION_F2
+char D_0021CB78[40] = "E02080812 ADXT_StartSj: parameter error";
+#endif
 
 // src: SF3 src/anniversary/cri/libadxe/adx_tlk.c adxt_start_stm
 void adxt_start_stm(ADXT adxt, const Char8* fname, void* dir, s32 arg3, Sint32 file_sct)  {

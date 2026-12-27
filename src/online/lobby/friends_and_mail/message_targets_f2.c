@@ -16,7 +16,6 @@ typedef struct { u8 unk0[8]; u8 on; u8 unk9; s16 frames; } F2Timer;
 extern NetF2Friend tmp_friend_data[];
 extern F2Timer f2_D_006AE420[];
 extern NetF2Target D_006AE3E0;
-extern s16 f2_D_005EBF00[];
 
 s32 Recipient_Pick(NetF2Work *, NetF2Target *);
 void clear_overlay_callback_pool(void);
@@ -36,6 +35,32 @@ s32 input_cancel_pressed(void);
 void request_modal_close_by_id_or_all_marker(s32);
 void create_predefined_modal_text_callback(s32);
 extern u8 gNetUsbKey[], gNetUsbMods[];
+
+s16 f2_D_005EBE00[2][20] = {
+    { 72, 104, 136, 168, 200, 232, 264, 296, 336, 376, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+    { 71, 103, 135, 167, 199, 231, 263, 295, 335, 375, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+
+s16 f2_D_005EBF00[64] = {
+    64, 96, 128, 192, 352, 0, 0, 0, 132, 0, 256, 0,
+    -8880, 92, 133, 0, 0, 0, 0, 0, 256, 1, 0, 0,
+    0, 0, 256, 2, 0, 0, 0, 0, 256, 3, 0, 0,
+    0, 0, 109, 0, 0, 0, 4032, 93, 109, 0, 256, 0,
+    4032, 93, 255, 0, 0, 0, 4304, 93, -1, 0, 0, 0,
+    0, 0, 0, 0,
+};
+
+char D_005FD0F0[16] = {
+    37, 50, 100, 0, 0, 0, 0, 0, 37, 52, 100, 0, 0, 0, 0, 0,
+};
+
+char f2_D_005FD100[16] = {
+    -111, -105, 32, 32, -112, 77, 0, 0, -116, -97, 32, 32, -115, -11, 0, 0,
+};
+
+char D_005FD110[16] = "\201yID:%s HN:%s\201z";
+
+char D_005FD120[16] = "\201yID:%s\201z";
 
 /* Steps the friend picker of the message screen. While a friend's place is being asked for, only that is stepped;
    otherwise the first shown row whose answer has run out starts one. Confirm takes the chosen friend as the target,

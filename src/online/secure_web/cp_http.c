@@ -198,8 +198,27 @@ int sceHTTPSetBasicAuth(struct sceHTTPClient *client, char *user, char *password
 int sceHTTPSetDigestAuth(struct sceHTTPClient *client, CpDigest *digest, int proxy);
 int rand(void);
 int sprintf(char *s, const char *fmt, ...);
-extern const char D_0071FBE0[];
 
+const char D_0071FB40[] = "Content-Length";
+
+const char D_0071FB50[] = "Content-Type";
+
+const char D_0071FB60[48] = {
+    97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 47, 120, 45, 119, 119, 119, 45, 102, 111, 114, 109, 45, 117,
+    114, 108, 101, 110, 99, 111, 100, 101, 100, 0, 0, 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0,
+};
+
+const char D_0071FB90[] = "KDDI/Multi-Matching-BB_Browser";
+
+const char D_0071FBB0[16] =
+    "Referer\0"
+    "Pragma";
+
+const char D_0071FBC0[] = "no-cache";
+
+const char D_0071FBD0[] = "Cache-Control";
+
+const char D_0071FBE0[16] = "%08x";
 
 /* Clears the header lists and the first transfer slot, starts libhttp with the browser's allocator and loads the one CA
    certificate for libhttps. Returns 0, or -1 when either fails.

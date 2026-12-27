@@ -474,3 +474,15 @@ void disp_kouho() {
         pos++;
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+#ifdef VERSION_F2
+/* The space ASK's imeo.c writes between candidates. (The six words before it are ch_check's switch table, which
+   its C now makes.) */
+u8 D_005F81A8[8] = " ";
+#else
+/* D_005F7FA0 and D_005F8190 are jump tables built from C. */
+u8 D_005F81A8[8] = " ";
+#endif

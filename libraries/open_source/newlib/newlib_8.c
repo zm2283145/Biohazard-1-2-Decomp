@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > open source > newlib > newlib_8.c */
 /* C library (newlib): reading formatted text (__svfscanf).
    From Dark Ages of the Rose's decomp (kira-502/dotr-decomp, CC0): src/sdk/newlib_8.c. */
@@ -54,6 +54,10 @@ long strtol(const char *s, char **end, int base);
 unsigned long strtoul();
 long atol(const char *s);
 double atof(const char *s);
+
+const short D_002199B0[24] __attribute__((aligned(16))) = {
+    10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 0, 0, 0, 9573, 25708, 0, 0,
+};
 
 /* Reads fields from fp as the format text asks and stores them through the pointers in ap0. Returns how many were
    stored, or -1 when the input ends before the first. */

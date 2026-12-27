@@ -154,7 +154,7 @@ s32 classify_timed_claim_slot_against_local();
 void func_003404F0();
 void str_play_vol();
 void clear_gameplay_ui_owner_gate_and_close_candidate(void);
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void request_bank1_sound_no_owner();
 void display_indexed_task_message_without_extra_parameter_candidate();
 char *get_interaction_prompt_string(s32 id);

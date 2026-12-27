@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > exit.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/exit.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -20,10 +20,20 @@ void _LoadExecPS2(const char *filename, int argc, char **argv);
 void _Exit(int status);
 void _ExecOSD(int argc, char **argv);
 
-extern SyscallEntry SysEntry_exit;
 
 int Copy(void *dst, const void *src, int size);
 
+int copy_bytes_forward_for_original_exec_argument_service(unsigned char *dst, unsigned char *src, unsigned int size);
+
+SyscallEntry SysEntry_exit = {
+    90, (void *)copy_bytes_forward_for_original_exec_argument_service,
+};
+
+char D_0021A8D0[56] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 88, -13, -8, -62, 31, 110, -91, 1, 0, 0, 0, 0, 0, 0, 0, 0, 24, 45, 68, 84, -5,
+    33, -23, 63, 24, 45, 68, 84, -5, 33, -7, 63, 24, 45, 68, 84, -5, 33, 9, 64, 6, 92, 20, 51, 38, -90, -95,
+    60,
+};
 
 // src: DW4 src/sony/libkernl/exit.c kCopy
 int kCopy(unsigned char *dst, unsigned char *src, unsigned int size) {

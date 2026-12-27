@@ -1,10 +1,10 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > files > cvfs_0_cvFsLoadDirInfo.c */
 /* CRI file system (CVFS): reading a directory.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/cvfs.c. */
 #include "cri/cri_cvfs.h"
 
-extern char cvFsIsExistFile_2_illegal_device_name[];
+char cvFsIsExistFile_2_illegal_device_name[40] = "cvFsIsExistFile #2:illegal device name";
 
 /* Has the path's device read up to nfile directory entries into work; returns how many it read. */
 // src: DW4 src/cri/cvfs.c cvFsLoadDirInfo

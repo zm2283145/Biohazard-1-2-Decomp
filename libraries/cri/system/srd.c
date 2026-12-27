@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > system > srd.c */
 /* CRI sector reader (SRD): the one read request at a time, from the disc or from the host PC, and the checks around
    Sony's file calls.
@@ -30,10 +30,7 @@ struct SrdObj {
     int error;
 };
 
-extern SrdObj srd_obj;
-extern char *volatile srd_build;
 extern int srd_enter_fg;
-extern volatile int srd_dvd_exec_locked;
 extern volatile int srd_hst_exec_locked;
 extern volatile int srd_geterror_locked;
 extern volatile int srd_geterror_call;
@@ -41,37 +38,112 @@ extern volatile unsigned int srd_wait_svr_cnt;
 extern volatile int srd_debug_geterror;
 extern volatile int srd_debug_rdbg_cnt;
 extern volatile int srd_debug_rded_cnt;
-extern volatile int srd_create_cnt;
 extern int srd_destroy_cnt;
-extern volatile int srd_history_pre;
 extern volatile int srd_history;
 extern int srd_filesystem64;
 extern int srd_host_lock;
 int srd_check_dvd_error(SrdObj *srd);
 
-extern char D_0021E1D0[];
-extern char D_0021E0E8[];
-extern char D_0021E128[];
-extern char D_0021E148[];
-extern char D_0021E168[];
-extern char D_0021E188[];
-extern char D_0021E248[];
-extern char D_0021E278[];
-extern char D_0021E288[];
-extern char D_0021E2A8[];
-extern char D_0021E2C8[];
-extern char D_0021E2E8[];
-extern char D_0021E308[];
-extern char D_0021E328[];
-extern char D_0021E348[];
-extern char D_0021E368[];
-extern char D_0021E380[];
-extern char D_0021E3A0[];
-extern char D_0021E3C0[];
-extern char D_0021E3E0[];
-extern char D_0021E400[];
-extern char D_0021E420[];
 void srd_exec_hst(SrdObj *srd);
+
+SrdObj srd_obj = {
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    { 0, 0, 0, 0 },
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+};
+
+char D_0021E0B0[56] = "\nSRD/PS2EE Ver.2.18a Build:Jul 28 2003 17:50:12\n";
+
+char * volatile srd_build = (char *volatile)D_0021E0B0;
+
+volatile int srd_dvd_exec_locked = 0;
+
+volatile int srd_create_cnt = 0;
+
+volatile int srd_history_pre = 0;
+
+char D_0021E0E8[64] = "SRD: SRD_Destroy, invalidate srd handle. hn=%0x, srd_obj=%08x\r\n";
+
+char D_0021E128[32] = "SRD: invalid SRD_Destroy.\r\n";
+
+char D_0021E148[32] = "SRD: srd_wait_hst timeout.\r\n";
+
+char D_0021E168[32] = "SRD: SRD_Break handle is NULL\r\n";
+
+char D_0021E188[24] = "SRD: Already Break!\r\n";
+
+char D_0021E1D0[32] = {
+    "\123\122\104\072\040\163\143\145\103\144\102\162\145\141\153\040\151\163\040\146"
+    "\141\151\154\056\040\045\144\012"
+};
+
+char D_0021E248[48] = "SRD: SRD_WaitForExecServer timeout.(10sec)\n";
+
+char D_0021E278[16] = "SRD: SRD Info.\n";
+
+char D_0021E288[32] = " srd_enter_fg       = %d\n";
+
+char D_0021E2A8[32] = " srd_debug_geterror = %d\n";
+
+char D_0021E2C8[32] = " srd_obj.stat       = %d\n";
+
+char D_0021E2E8[32] = " srd_obj.devtype    = DVD\n";
+
+char D_0021E308[32] = " srd_obj.devtype    = HOST\n";
+
+char D_0021E328[32] = " Read Status(DVD=2/HST=1) = %d\n";
+
+char D_0021E348[32] = "SRD: 64bit Host filesystem.\r\n";
+
+char D_0021E368[24] = "SRD: Enable HostLock\r\n";
+
+char D_0021E380[32] = {
+    "\123\122\104\072\040\163\143\145\114\163\145\145\153\066\064\040\145\162\162\157"
+    "\162\040\075\040\045\144\015\012"
+};
+
+char D_0021E3A0[32] = {
+    "\123\122\104\072\040\163\143\145\114\163\145\145\153\040\145\162\162\157\162\040"
+    "\075\040\045\144\015\012"
+};
+
+char D_0021E3C0[32] = {
+    "\123\122\104\072\040\163\143\145\111\157\143\164\154\040\145\162\162\157\162\040"
+    "\075\040\045\144\015\012"
+};
+
+char D_0021E3E0[32] = {
+    "\123\122\104\072\040\163\143\145\117\160\145\156\040\145\162\162\157\162\040\075"
+    "\040\045\144\015\012"
+};
+
+char D_0021E400[32] = {
+    "\123\122\104\072\040\163\143\145\103\154\157\163\145\040\145\162\162\157\162\040"
+    "\075\040\045\144\015\012"
+};
+
+char D_0021E420[32] = {
+    "\123\122\104\072\040\163\143\145\122\145\141\144\040\145\162\162\157\162\040\075"
+    "\040\045\144\015\012"
+};
+
+#ifdef VERSION_F2
+char f2_D_00225040[48] = "\nDTR Ver.1.03 Build:Jul 28 2003 17:50:08\n";
+#else
+char D_0021E440[48] = "\nDTR Ver.1.03 Build:Jul 28 2003 17:50:08\n";
+#endif
 
 /* Clears the request. */
 // src: DW4 src/cri/srd.c srd_reset_obj

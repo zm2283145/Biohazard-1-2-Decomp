@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwplyprm_0_mwPlyGetPlyInf.c */
 /* CRI Sofdec player: its counts of frames not shown.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwplyprm.c. */
@@ -16,7 +16,8 @@ typedef struct MwsfdPlyInf {
 int mwPlyGetNumSkipDec(MwsfdPly *ply);
 int mwPlyGetNumSkipEmptyB(MwsfdPly *ply);
 int mwPlyGetNumDropFrm(MwsfdPly *ply);
-extern char D_00221498[];
+
+char D_00221498[48] = "E202191: mwPlyGetPlyInf: handle is invalid.";
 
 /* Gives the counts of frames dropped, not decoded, not shown, skipped as empty and not supplied in time. */
 // src: DW4 src/cri/mwplyprm.c mwPlyGetPlyInf

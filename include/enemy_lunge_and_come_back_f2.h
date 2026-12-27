@@ -34,7 +34,7 @@ void request_spatial_actor_sound_bank12();
 u16 random_number(s32 n);
 void select_category_motion_with_previous_state_blend_and_special_initial_frame_policy();
 void Enemy_ForgetTargets();
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(DrawObjFull *o, s32 motion, f32 start, f32 blend);
 void attach_contact_descriptor_from_three_banks_to_owner_packet();
 u8 *lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate();

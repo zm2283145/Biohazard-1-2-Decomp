@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > rc4 > rc4_skey.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (rc4_skey.c).
    RC4_set_key and RC4_options: the key schedule and the build's options string. */
@@ -101,7 +101,8 @@ unsigned char *data;
 }
 
 /* SSL-C: a fixed options string. */
-extern char D_0071D798[];
+
+char D_0071D798[16] = "rc4(i f)";
 
 // src: OPENBN ref/sslc-2.1.0/crypto/rc4/rc4_skey.c RC4_options
 char *RC4_options() {

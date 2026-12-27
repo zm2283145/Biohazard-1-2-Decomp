@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > rcom > r_diag.c */
 /* NETHTTP.BIN: RSA RCOM 1.1.0, the crypto component under SSL-C (r_diag.c). The stack diagnostics of RCOM (R_DIAG_*):
    the lowest stack address seen, and where it was seen. */
@@ -13,6 +13,8 @@
 extern unsigned int g_low_water_mark;
 
 extern unsigned int g_stack_datum;
+
+char D_0071D5F8[56] = "Peek stack usage = %d bytes [%s:%d, Hit#%d]\n";
 
 // src: OPENBN ref/rcom-1.1.0/r_diag.c R_DIAG_set_stack_datum
 int R_DIAG_set_stack_datum(unsigned int datum) {

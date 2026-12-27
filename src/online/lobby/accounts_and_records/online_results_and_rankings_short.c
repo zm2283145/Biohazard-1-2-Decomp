@@ -32,6 +32,10 @@ int RoomList_Enter();
 #endif
 int AccountPage_Start();
 
+#ifndef VERSION_F2
+char D_005FA390[16] = "%3d%s";
+#endif
+
 /* Opens the chat line when a character key or the pad's 0x200 was pressed; returns whether it did.
    File 1 only. */
 s32 open_chat_line_on_key(void) {

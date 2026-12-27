@@ -45,6 +45,13 @@ s32 name_entry_kbd_menu3();
 s32 Lobby_FindBlocker();
 s32 Lobby_EnterChosenClass(void *);
 
+NetMenuPos f2_D_005EBF80[4] = {
+    { 0, 0 },
+    { 40, 64 },
+    { 40, 96 },
+    { 40, 128 },
+};
+
 /* Opens the user search from the plaza menu: restarts it and makes it the screen's page.
    File 2 only. */
 void UserSearch_OpenFromMenu(NetF2Work *work) {

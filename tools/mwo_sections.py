@@ -839,6 +839,31 @@ def rename_gnu_data(path, kind, aligned=None):
     return f"{kind}.{first}"
 
 
+def undefine(path, name):
+    """Make `name`, a variable at the start of a data section of its own, undefined in the object, with the relocations
+    that went through the section's symbol going through it, so that the link takes it from elsewhere."""
+    d = bytearray(Path(path).read_bytes())
+    shoff, = struct.unpack_from("<I", d, 0x20)
+    shnum, = struct.unpack_from("<H", d, 0x30)
+    sh = [struct.unpack_from("<10I", d, shoff + i * 40) for i in range(shnum)]
+    symtab = next(s for s in sh if s[1] == 2)
+    strings = sh[symtab[6]][4]
+    syms = [struct.unpack_from("<IIIBBH", d, symtab[4] + k * 16) for k in range(symtab[5] // 16)]
+    own = next((k for k, s in enumerate(syms)
+                if s[5] and s[1] == 0 and s[3] >> 4 and d[strings + s[0]:d.index(0, strings + s[0])] == name.encode()), None)
+    if own is None:
+        return
+    sec = syms[own][5]
+    struct.pack_into("<IIIBBH", d, symtab[4] + own * 16, syms[own][0], 0, 0, syms[own][3] & 0xF0, 0, 0)
+    for s in sh:
+        if s[1] == 9 and s[7] != sec:
+            for at in range(s[4], s[4] + s[5], 8):
+                info, = struct.unpack_from("<I", d, at + 4)
+                if syms[info >> 8][3] == 3 and syms[info >> 8][5] == sec:
+                    struct.pack_into("<I", d, at + 4, own << 8 | info & 0xFF)
+    Path(path).write_bytes(d)
+
+
 def data_rodata_offset(path, data_sec, ro_sec):
     """Byte offset in `data_sec` of the R_MIPS_32 relocation targeting `ro_sec`'s `@<n>` literal."""
     d = Path(path).read_bytes()

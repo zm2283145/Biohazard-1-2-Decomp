@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BB36F0.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library.
    ERR_remove_state: drops a thread's error ring (0 is the calling thread), and the table once it is empty. Derived
@@ -76,7 +76,9 @@ extern char *lh_delete(LHASH *hash, char *key);
 
 extern void lh_free(LHASH *hash);
 
-extern char D_0071C1B0[];
+char D_0071C1B0[48] =
+    "./err/../err/err.c\0\0\0\0\0\0"
+    "./err/../err/err.c";
 
 // src: PES6 src/overlays/https/func_00BB36F0.c func_00BB36F0
 void ERR_remove_state(unsigned long pid) {

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > ssl > s3_lib.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, the SSL protocol (s3_lib.c).
    Small functions of the SSL 3 method: session timeout, the base method and the cipher count. */
@@ -80,6 +80,14 @@ long ssl3_default_timeout();
 extern SSL_CIPHER ssl3_ciphers[35];
 
 extern SSL_METHOD SSLv3_data;
+
+unsigned int D_007191B0[22] = {
+    (unsigned int)ssl3_enc, (unsigned int)ssl3_mac, (unsigned int)ssl3_setup_key_block,
+    (unsigned int)ssl3_generate_master_secret, (unsigned int)ssl3_change_cipher_state,
+    (unsigned int)ssl3_final_finish_mac, 0x00000024U, (unsigned int)ssl3_cert_verify_mac, 0x544E4C43U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000004U, 0x52565253U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000004U, (unsigned int)ssl3_alert_code, 0x00000000U,
+};
 
 // src: OPENBN ref/sslc-2.1.0/ssl/s3_lib.c ssl3_default_timeout
 long ssl3_default_timeout() {

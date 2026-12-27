@@ -25,6 +25,41 @@ s32 BsRequestCheck(void *);
 void BsUrlSet(u8 *, char *);
 extern void (*gBrowserEndSteps[])(void);
 
+#ifndef VERSION_F2
+void Browser_CloseAllDialogs();
+void BsNormalMode();
+void func_005616A0();
+void func_005619A0();
+void release_page_for_quit();
+#endif
+void BsQuit01_Push1();
+void free_page_objects_on_quit();
+#ifdef VERSION_F2
+void Browser_LeaveRetry();
+void Browser_OpenAccount();
+void Browser_SetupDialog();
+void Dialog_EmptyStep();
+void reset_pointer_and_dialog();
+#endif
+
+#ifdef VERSION_F2
+void (*gBrowserEndSteps[12])(void) = {
+    (void (*)(void))Browser_OpenAccount, (void (*)(void))BsQuit01_Push1, (void (*)(void))free_page_objects_on_quit,
+    (void (*)(void))Browser_LeaveRetry, (void (*)(void))Browser_SetupDialog, NULL,
+    (void (*)(void))reset_pointer_and_dialog, (void (*)(void))Dialog_RunStep, (void (*)(void))Dialog_EmptyStep, NULL,
+    NULL, NULL,
+};
+#else
+void (*gBrowserTopModes[4])(void) = {
+    (void (*)(void))BsNormalMode, (void (*)(void))func_005616A0, (void (*)(void))func_005619A0, NULL,
+};
+
+void (*gBrowserEndSteps[4])(void) = {
+    (void (*)(void))Browser_CloseAllDialogs, (void (*)(void))BsQuit01_Push1,
+    (void (*)(void))free_page_objects_on_quit, (void (*)(void))release_page_for_quit,
+};
+#endif
+
 /* Closes the browser: frees the cached pictures, ends the web download, and loads the font and text list the lobby
    uses.
    File 1 JP/US + File 2 only.

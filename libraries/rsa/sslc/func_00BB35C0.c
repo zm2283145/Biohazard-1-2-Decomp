@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing
+// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BB35C0.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library.
    err_get_error_values: the oldest recorded error with its file, line and attached text; consume removes it from the
@@ -67,9 +67,10 @@
 #define func_00BB37E8 ERR_get_state
 #include "http/error_state.h"
 
-extern char D_0071C1A0[];
 
 extern char D_0071C1A8[];
+
+char D_0071C1A0[16] = "NA";
 
 // src: PES6 src/overlays/https/func_00BB35C0.c func_00BB35C0
 unsigned long err_get_error_values(int consume, char **file, int *line, char **data, int *flags) {

@@ -110,6 +110,64 @@ extern s16 D_0023BB98;
 int Movie_PlaySmallLoop();
 void Movie_Destroy(void);
 
+#ifndef VERSION_F2
+s32 connect_to_network(void);
+
+s32 disconnect_from_network(void);
+
+s32 func_00596D80(void);
+
+s32 func_00598800(void);
+
+s32 go_to_lobby(void);
+
+s32 leave_net_menus(void);
+
+s32 open_portal_page(void);
+
+s32 set_network_start_flags(void);
+void NetFile_RunScreen();
+void NetMenu_ChooseConnection();
+void NetMenu_EraseLogin();
+void NetMenu_Run();
+void NetSettings_RunSession();
+void NetSetup_Dnas();
+void Netcnf_CloseScreens();
+void TitleNotice_Run();
+void run_join_yes_no();
+void run_network_start_steps();
+#endif
+
+#ifdef VERSION_F2
+/* The lobby archive's name, which network_front_end.c loads. (The words before it are draw_menu_page_lines'
+   switch table, which its C now makes.) */
+u8 D_005F80E0[12] = "lobby.afs";
+#else
+u32 D_005E6AC0[44] = {
+    (u32)Netcnf_CloseScreens, (u32)TitleNotice_Run, (u32)NetFile_RunScreen, (u32)NetMenu_ChooseConnection,
+    (u32)NetMenu_Run, (u32)run_join_yes_no, (u32)NetSettings_RunSession, (u32)connect_to_network,
+    (u32)NetMenu_EraseLogin, (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80,
+    (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80,
+    (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80,
+    (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80, (u32)set_network_start_flags, (u32)func_00596D80,
+    (u32)func_00596D80, (u32)func_00596D80, (u32)func_00596D80, (u32)run_network_start_steps, (u32)func_00596D80,
+    (u32)NetSetup_Dnas, (u32)func_00596D80, (u32)open_portal_page, (u32)func_00596D80, (u32)go_to_lobby,
+    (u32)func_00596D80, (u32)func_00598800, (u32)disconnect_from_network, (u32)disconnect_from_network,
+    (u32)disconnect_from_network, (u32)leave_net_menus,
+};
+
+char D_005F80B0[48] = "https://www01.kddi-mmbb.jp/00000002/CRS-top.jsp";
+
+u8 D_005F80E0[16] = {
+    0x6C, 0x6F, 0x62, 0x62, 0x79, 0x2E, 0x61, 0x66, 0x73, 0, 0, 0, 0, 0, 0, 0,
+};
+
+char D_005F8110[32] = {
+    "\144\141\164\141\134\162\157\155\134\156\145\164\167\153\134\156\145\164\167\153"
+    "\056\164\145\170"
+};
+#endif
+
 /* Always 1.
    File 1 only. */
 s32 func_00596D80(void) {

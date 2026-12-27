@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libscf > lgaud_326080.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/lgaud/lgaud_326080.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -16,7 +16,7 @@ int sceRead(int, signed char *, int);
 
 extern signed char D_004914A8;
 
-extern char D_002323A8[];
+char D_002323A8[16] = "rom0:ROMVER";
 
 // src: SYPHON src/lib/lgaud/lgaud_326080.c GetRomName
 signed char *GetRomName(void)  {

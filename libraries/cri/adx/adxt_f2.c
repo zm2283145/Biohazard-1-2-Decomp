@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > adx > adxt_f2.c */
 /* CRI ADX player: what it plays, its volume and its loops.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxt.c. */
@@ -26,6 +26,22 @@ extern char E02080829_ADXT_GetLpCnt_parameter_error[];
 extern char E02080828_ADXT_SetLpFlg_parameter_error[];
 extern char E02080818_ADXT_GetDecNumSmpl_parameter_error[];
 extern char E02080860_ADXT_SetKeyString_parameter_error[];
+
+char D_002238A8[48] = "E02080822 ADXT_GetHdrLen: parameter error";
+
+char D_002238D8[48] = "E02080821 ADXT_GetFmtBps: parameter error";
+
+char D_002239C8[48] = "E02080871 ADXT_GetOutBalance: parameter error";
+
+char D_00223A28[48] = "E02080824 ADXT_GetOutVol: parameter error";
+
+char D_00223C40[48] = "E02080829 ADXT_GetLpCnt: parameter error";
+
+char D_00223C70[48] = "E02080828 ADXT_SetLpFlg: parameter error";
+
+char D_00223D98[48] = "E02080818 ADXT_GetDecNumSmpl: parameter error";
+
+char D_00223DC8[48] = "E02080860 ADXT_SetKeyString: parameter error";
 
 /* The length of the ADX header; 0 before it has been read. -1, after an error report, without a handle. */
 // src: DW4 src/cri/adxt.c ADXT_GetHdrLen

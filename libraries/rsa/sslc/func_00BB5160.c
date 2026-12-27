@@ -4,7 +4,6 @@
    i2a_ASN1_INTEGER: prints an integer's bytes as hex, with a backslash line break every 35 bytes.
    From Pro Evolution Soccer 6's decomp (Subarasheese/pes6decomp, used with the author's permission): src/overlays/https/func_00BB5160.c. */
 
-extern const char *D_00716A00;
 
 typedef struct bio_st BIO;
 
@@ -20,6 +19,10 @@ typedef struct asn1_string_st {
 const char D_0071C1F8[] = "00";
 
 const char D_0071C200[] = "\\\n";
+
+char D_0071C1E0[24] __attribute__((section(".data.D_0071C1E0"))) = "0123456789ABCDEF";
+
+const char *D_00716A00 __attribute__((section(".data.D_00716A00"))) = (const char *)D_0071C1E0;
 
 // src: PES6 src/overlays/https/func_00BB5160.c func_00BB5160
 int i2a_ASN1_INTEGER(BIO *bp, ASN1_STRING *a) {

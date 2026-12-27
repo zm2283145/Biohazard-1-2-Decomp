@@ -17,6 +17,14 @@ void Layout_TextInCell(u8 *text);
 void tagoutprintf4_t(u8 *text);
 void Layout_TextAndEndNonemptyCellLine(u8 *text);
 
+u8 BFontSizeN[2][8] = {
+    { 0, 0xC, 0x10, 0x14, 0x16, 0x1A, 0x1E, 0x22 }, { 0, 0xD, 0x11, 0x15, 0x17, 0x1B, 0x1F, 0x23 },
+};
+
+u8 BFontSizeH[2][8] = {
+    { 0, 6, 8, 0xA, 0xB, 0xD, 0xF, 0x11 }, { 0, 6, 8, 0xA, 0xB, 0xD, 0xF, 0x11 },
+};
+
 /* DispFontSize: draw font size.
    The widths of a full and a half-width character at the current font size, bold or not.
    File 1 JP/US + File 2 only.

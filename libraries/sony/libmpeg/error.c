@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libmpeg > error.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libmpeg/error.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -9,8 +9,8 @@
 #include "sdk/libkernl.h"
 #include "cri/stdio_2.h"
 
+char D_0021FDB8[16] = "[MPEG ERROR]%s\n";
 
-extern char D_0021FDB8[];
 // src: DW4 src/sony/libmpeg/error.c _ErrMessage
 void _ErrMessage(char *message) {
     scePrintf(D_0021FDB8 /* "[MPEG ERROR]%s\n" */, message);

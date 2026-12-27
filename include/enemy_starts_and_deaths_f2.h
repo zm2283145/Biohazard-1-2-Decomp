@@ -71,7 +71,7 @@ void Enemy45_SetStepTimers();
 void request_spatial_actor_sound_bank12();
 u16 random_number(s32 n);
 void EvFlag_PutAsOurs(s32 id, s32 on);
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void Enemy45_GoOnWithMotion();
 u8 Enemy_FindFirstPlayerInPlay(Thing *t);
 void func_006D36F0(Thing *t, s32 motion, u8 set, f32 start, f32 blend);

@@ -10,6 +10,12 @@
 #include "netwk_ext_decls.h"
 #include "one_line_of_text_decls.h"
 
+u32 gPrimSpritePacket[20] = {
+    0x70000004U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00008001U, 0x64000000U, 0x00535310U, 0x00000000U,
+    0x00000156U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
 /* Draws one line of text at (x, y) in half the brightness of the colour (0xAARRGGBB; the alpha is replaced), at the
    given size. It draws nothing for an empty text, for the one string at D_005F35B8, or for a line that is off the
    screen (y from 448 down or the line's bottom above 0). It also turns every '%' of the text into a space, IN THE
@@ -98,3 +104,9 @@ s32 Prim_Sprite(Sprite *s) {
     flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
     return 1;
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+/* A line of text that is never drawn. */
+const char D_005F35B8[] = "";

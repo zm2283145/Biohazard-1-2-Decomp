@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxf_0_ADXF_GetNumReqSct.c */
 /* CRI ADXF: the sectors asked for.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxf.c. */
@@ -29,7 +29,7 @@ struct AdxfHandle {
     int stm_nsct;
 };
 
-extern char D_0021BE30[];
+char D_0021BE30[48] = "E9040830:'adxf' is NULL.(ADXF_GetNumReqSct)";
 
 /* How many sectors the read asked for and, in *ofst, where it starts; -3, after an error report, without a handle. */
 // src: DW4 src/cri/adxf.c ADXF_GetNumReqSct

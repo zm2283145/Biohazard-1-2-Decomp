@@ -22,6 +22,51 @@
 
 void reset_input_record(void);
 
+#ifndef VERSION_F2
+extern u8 D_005F4248[];
+extern u8 D_005F4258[];
+extern u8 D_005F4268[];
+extern u8 D_005F4288[];
+#endif
+
+#ifndef VERSION_F2
+char D_005F4240[32] =
+    "TEXT\0\0\0\0"
+    "PASSWORD\0\0\0\0\0\0\0\0"
+    "SUBMIT";
+
+char D_005F4260[16] =
+    "RESET\0\0\0"
+    "RADIO";
+
+char D_005F4270[16] = "CHECKBOX";
+
+char D_005F4280[16] =
+    "HIDDEN\0\0"
+    "IMAGE";
+
+char D_005F4290[16] =
+    "BUTTON\0\0"
+    "LEFT";
+
+HtmlKeyword input_type_dat[10] = {
+    { (const char *)D_005F4240, 5, 0, { 0, 0 } },
+    { (const char *)D_005F4248, 9, 1, { 0, 0 } },
+    { (const char *)D_005F4258, 7, 2, { 0, 0 } },
+    { (const char *)D_005F4260, 6, 3, { 0, 0 } },
+    { (const char *)D_005F4268, 6, 4, { 0, 0 } },
+    { (const char *)D_005F4270, 9, 5, { 0, 0 } },
+    { (const char *)D_005F4280, 7, 6, { 0, 0 } },
+    { (const char *)D_005F4288, 6, 7, { 0, 0 } },
+    { (const char *)D_005F4290, 7, 2, { 0, 0 } },
+    { NULL, 0, 0, { 0, 0 } },
+};
+
+char gHtmlPostWord[16] = {
+    80, 79, 83, 84, 0, 0, 0, 0, 51, 0, 0, 0, 0, 0, 0, 0,
+};
+#endif
+
 /* </FORM>: as <DL>, but in a table only when the innermost part open is a cell.
    File 1 JP/US + File 2 only.
    Both games. */

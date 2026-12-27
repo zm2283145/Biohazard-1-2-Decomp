@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -DNO_ERR -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > pem > pem_lib.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (pem_lib.c).
    PEM decryption: parsing the Proc-Type and DEK-Info header lines into a cipher and IV, and decrypting the data with
@@ -93,6 +93,12 @@ int load_iv();
  */
 // src: OPENBN ref/sslc-2.1.0/crypto/pem/pem_lib.c PEM_do_header
 #line 91
+
+char D_0071D380[16] = "Proc-Type: ";
+
+char D_0071D390[16] = "ENCRYPTED";
+
+char D_0071D3A0[16] = "DEK-Info: ";
 
 int PEM_do_header(cipher, data, plen, callback)
 EVP_CIPHER_CTX *cipher;

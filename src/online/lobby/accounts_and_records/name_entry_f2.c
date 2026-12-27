@@ -30,6 +30,10 @@ char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 s32 send_mail_to_targets(NetF2Work *w, NetF2Dialog *d);
 
+char D_005FD170[32] = "<BODY><SIZE=3><BR><BR><BR>";
+
+char D_005FD190[16] = "<END>";
+
 /* Blocks the sender of the mail picked: asks yes or no, then adds the name to the refused senders (D_008B5440),
    whose mail is dropped; says so when the name is already there or the list is full.
    File 2 only. */

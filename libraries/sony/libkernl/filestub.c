@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > filestub.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libkernl/filestub.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -237,6 +237,12 @@ extern char _fsversion[4];
     }
 
 void _sceFsIobSemaMK(void);
+
+#ifndef VERSION_F2
+char D_0021A808[8] = "....";
+
+char *_fswildcard = (char *)D_0021A808;
+#endif
 
 // src: DW4 src/sony/libkernl/filestub.c new_iob
 _sceFsIob *new_iob(void)  {

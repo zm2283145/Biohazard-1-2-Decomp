@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libgraph > gs_setdefloadimage.c */
 /* From SOCOM II's decomp (DabDavis/socom2-decomp, used with the owner's permission): src/lib/sdk/gs_setdefloadimage.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -7,7 +7,8 @@
 
 #include "sdk/libgraph_5.h"
 
-extern char D_0021A440[];
+char D_0021A440[48] = "sceGsSetDefLoadImage: too big size\r\n";
+
 // src: SOCOM2 src/lib/sdk/gs_setdefloadimage.c sceGsSetDefLoadImage
 int sceGsSetDefLoadImage(sceGsLoadImage *lp, short dbp, short dbw, short dpsm,
 			 short x, short y, short w, short h) {

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -g -fno-builtin
+// cc: ee-gcc2.96 -O2 -G0 -g -fno-builtin -fdata-sections
 /* BOTH GAMES | libraries > open source > newlib > getenv_r.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/newlib/getenv_r.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -11,8 +11,10 @@
 
 #define ENV_LOCK __env_lock(reent_ptr)
 #define ENV_UNLOCK __env_unlock(reent_ptr)
-extern char ***p_environ;
 
+extern unsigned char D_001EBA74[];
+
+char ***p_environ = (char ***)D_001EBA74;
 
 // src: DW4 src/newlib/getenv_r.c _findenv_r
 char *

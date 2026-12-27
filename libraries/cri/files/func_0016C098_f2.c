@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -fno-strict-aliasing -g
+// cc: ee-gcc2.96 -O2 -G0 -fno-strict-aliasing -g -fdata-sections
 /* FILE 2 ONLY | libraries > cri > files > func_0016C098_f2.c */
 /* CRI CVFS file system: removing a volume. */
 #include "http/types_5.h"
@@ -8,13 +8,16 @@ typedef struct {
     s32 (*optFn)(void *arg, s32 command, s32 a2, s32 a3);    /* 0x60 */
 } CvFsDev;
 
-extern char f2_D_00224AE0[];
-extern char D_00224B08[];
-extern char D_00224B30[];
 
 void cvFsError(const char *msg);
 CvFsDev *getDevice(const char *devname);
 void *memset(void *dst, s32 value, u32 size);
+
+char f2_D_00224AE0[40] = "cvFsDelVolume #1:illegal device name";
+
+char D_00224B08[40] = "cvFsDelVolume #2:illegal volume name";
+
+char D_00224B30[40] = "cvFsDelVolume #3:device not found";
 
 /* Removes a volume from a device: the device's function gets its name with command 3. Returns that function's
    result, or -1. */

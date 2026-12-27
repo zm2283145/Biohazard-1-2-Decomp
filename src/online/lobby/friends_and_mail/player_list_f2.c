@@ -44,7 +44,6 @@ void PlayerList_AddShown(F2PlayerView *d, F2SeenPlayer *e);
 
 extern s16 D_005E8118[], D_005E8128[];
 extern NetListLine *D_005DC728[];
-extern char f2_D_005F8C90[];
 extern f32 kTwoPi;           /* match: the float literal in small data, kept as data */
 void ui_draw_set_size(s32);
 void ui_draw_set_color(s32);
@@ -59,6 +58,31 @@ s32 count_nonempty_names(u8 *, s32);
 void FriendRows_Build(u8 *owner, s32 kind);
 
 extern WidgetDef *D_0024AB00[2];
+
+s16 D_005E8118[7] = {
+    120, 152, 184, 216, 248, 280, 312,
+};
+
+s16 D_005E8128[7] = {
+    124, 156, 188, 220, 252, 284, 316,
+};
+
+s16 D_005E8138[7] = {
+    120, 152, 184, 216, 248, 280, 312,
+};
+
+NetMenuPos D_005EBAC0[8] = {
+    { 0, 0 },
+    { 40, 120 },
+    { 40, 152 },
+    { 40, 184 },
+    { 40, 216 },
+    { 40, 248 },
+    { 40, 280 },
+    { 40, 312 },
+};
+
+char f2_D_005F8C90[16] = "%D";
 
 /* Leaves the screen: writes the changed flags back into the player list, by the player id.
    File 2 only. */

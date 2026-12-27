@@ -115,7 +115,7 @@ extern Vec3 gGuardAheadDir;
 
 u16 random_number(s32 n);
 s32 is_session_submode_1_or_2();
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void restore_actor_by_mode();
 s32 is_locally_controlled_actor();
 s32 refresh_actor_b9b_class_from_flags_and_percentage_candidate();

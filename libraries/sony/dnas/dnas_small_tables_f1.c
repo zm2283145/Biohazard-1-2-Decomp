@@ -97,45 +97,31 @@ unsigned int D_00754870[47] = {
     2,
 };
 
-unsigned int D_00754A30[78] = {
-    0, 1, 1, 0, 0, 0, 0, 0, 0x63, 0xc, 0x1f, 0x17, 0x3b, 0x3b, 0xc, 0x3b, 0, 0, 0x209, (unsigned int)D_00775498,
-    (unsigned int)func_006D2A60, (unsigned int)func_006D28E8, (unsigned int)func_006D3200,
-    (unsigned int)func_006D3090, (unsigned int)func_006D2C48, (unsigned int)func_006D27C8,
-    (unsigned int)func_006D2870, 0, 0, 0, 0, 0, (unsigned int)D_0077559F, (unsigned int)D_0077559E,
-    (unsigned int)D_0077559C, (unsigned int)D_00775598, (unsigned int)D_00775590, (unsigned int)D_00775580,
-    (unsigned int)D_00775560, 0, 1, 0, 0x504, (unsigned int)D_007755E0, (unsigned int)func_006DA1A8,
-    (unsigned int)func_006DA110, (unsigned int)func_006DA4F0, (unsigned int)func_006DA538,
-    (unsigned int)func_006DA228, (unsigned int)func_006DA0A0, (unsigned int)func_006DA0B8, 0, 0x505,
-    (unsigned int)D_00775B08, (unsigned int)func_006DA7C0, (unsigned int)func_006DA720,
-    (unsigned int)func_006DA9B0, 0, (unsigned int)func_006DA848, (unsigned int)func_006DA6A0,
-    (unsigned int)func_006DA6B8, 0, (unsigned int)D_00775B10, (unsigned int)func_006DADE8,
-    (unsigned int)func_006DAE60, 0, 0, (unsigned int)func_006DAD28, (unsigned int)func_006DB160, 0, 0, 0,
-    (unsigned int)D_00775B80, 0, 0, 0, 0, (unsigned int)func_006DB3D8,
+unsigned int D_00754A30[16] = {
+    0, 1, 1, 0, 0, 0, 0, 0, 0x63, 0xc, 0x1f, 0x17, 0x3b, 0x3b, 0xc, 0x3b,
 };
 
-unsigned int D_00756168[73] = {
-    4, 8, 0x10, (unsigned int)func_006E6DB0, (unsigned int)func_006E6E00, (unsigned int)func_006E7340,
-    (unsigned int)func_006F6A28, (unsigned int)func_006F68F0, 6, 0x13, 0, 0, 0, 0x40, 0x60, 0, 0, 0, 4, 0, 0x10,
-    (unsigned int)func_006E6DB0, (unsigned int)func_006E6E00, (unsigned int)func_006E7340, 0, 0, 0, 0, 0, 0, 0,
-    0x40, 0x60, 0, 0, 0, 0x40, 0x41, 0x14, (unsigned int)func_007055A8, (unsigned int)func_00705610,
-    (unsigned int)func_00706208, 0, 0, 0, 0, 0, 0, 0, 0x40, 0xc4, (unsigned int)func_00705598, 0, 0, 0x40, 0x41,
-    0x14, (unsigned int)func_007055A8, (unsigned int)func_00705610, (unsigned int)func_00706208,
-    (unsigned int)func_006F6A28, (unsigned int)func_006F68F0, 6, 0x13, 0, 0, 0, 0x40, 0xc4,
-    (unsigned int)func_00705598, 0, 0, (unsigned int)D_00776090,
+unsigned int D_00754AA8[2] = {
+    0, 0,
+};
+
+unsigned int D_00754B00[10] = {
+    0x505, (unsigned int)D_00775B08, (unsigned int)func_006DA7C0, (unsigned int)func_006DA720,
+    (unsigned int)func_006DA9B0, 0, (unsigned int)func_006DA848, (unsigned int)func_006DA6A0,
+    (unsigned int)func_006DA6B8, 0,
 };
 
 unsigned int D_00756694 = 5;
 
-unsigned int D_00758038[61] = {
-    0x1060, 0, 0x10018, 0, 0x260, 0, 0x10104240, 0, 0x1001a, 0, 0x260, 0, 0x11104240, 0, 1, 0, 0, 0, 0x100032,
-    0, 0x11, 0, 0x101031, 0, 0x111031, 0, 1, 0, 0, 0, 1, 0, (unsigned int)D_007776A0, 0, 0x301,
-    (unsigned int)func_0070AFA0, (unsigned int)func_0070AFF0, (unsigned int)func_0070AFE8,
-    (unsigned int)func_006FEEF0, (unsigned int)func_006FEEF0, (unsigned int)func_006F7ED0,
-    (unsigned int)func_006FEEF0, (unsigned int)func_006F7FB0, (unsigned int)func_006FEEF0,
-    (unsigned int)func_006FEEF0, (unsigned int)func_006FF240, (unsigned int)func_006FC478,
-    (unsigned int)func_006FC688, (unsigned int)func_006F7E30, (unsigned int)func_006F7E98,
-    (unsigned int)func_006F7D78, (unsigned int)func_006F7DB0, (unsigned int)func_006F7DE0,
-    (unsigned int)func_006FEF20, (unsigned int)func_006F7D80, 0, 0, 0, 1, 0, (unsigned int)D_007776D8,
+unsigned int D_007580B0[31] = {
+    1, 0, (unsigned int)D_007776A0, 0, 0x301, (unsigned int)func_0070AFA0, (unsigned int)func_0070AFF0,
+    (unsigned int)func_0070AFE8, (unsigned int)func_006FEEF0, (unsigned int)func_006FEEF0,
+    (unsigned int)func_006F7ED0, (unsigned int)func_006FEEF0, (unsigned int)func_006F7FB0,
+    (unsigned int)func_006FEEF0, (unsigned int)func_006FEEF0, (unsigned int)func_006FF240,
+    (unsigned int)func_006FC478, (unsigned int)func_006FC688, (unsigned int)func_006F7E30,
+    (unsigned int)func_006F7E98, (unsigned int)func_006F7D78, (unsigned int)func_006F7DB0,
+    (unsigned int)func_006F7DE0, (unsigned int)func_006FEF20, (unsigned int)func_006F7D80, 0, 0, 0, 1, 0,
+    (unsigned int)D_007776D8,
 };
 
 unsigned int D_00758270[24] = {
@@ -161,8 +147,8 @@ const unsigned char D_00758300[48] = {
     0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C, 0x5C,
 };
 
-char *D_00758330[6] = {
-    D_00777860, D_00777858, D_00777850, 0, D_00777A10, 0,
+char *D_00758340[2] = {
+    D_00777A10, 0,
 };
 
 char D_00774D80[] = "%02x";
@@ -187,16 +173,6 @@ char D_007753B8[] = "%d.%ld";
 
 char D_007753C0[] = ".%ld";
 
-char D_007753C8[] = "%lu";
-
-char D_007753D0[] = "%d";
-
-char D_007753D8[] = "address=";
-
-char D_007753E8[] = " offset=";
-
-char D_00775478[] = "./bio/../bio/b_print.c";
-
 char D_00775850[] = "SCE_CREAT | SCE_RDWR";
 
 char D_00775868[] = "SCE_CREAT | SCE_WRONLY";
@@ -213,18 +189,6 @@ char D_00775FC0[] = "./pubkey/dh/../../pubkey/dh/dh_meth.c";
 
 char D_00775FE8[] = "DSA part of RCOM 1.1.0 06-Mar-2001";
 
-char D_00776010[] = "./pubkey/dsa/../../pubkey/dsa/dsa_lib.c";
-
-char D_00776038[] = "./err/../err/err.c";
-
-char D_00776050[] = "NA";
-
-char D_00776060[] = "./err/../err/err.c";
-
-char D_00776078[] = "./err/../err/err.c";
-
-unsigned int D_00777060 = 0xff;
-
 char D_007770E0[] = "./evp/../evp/p_lib.c";
 
 char D_007770F8[] = "CERTIFICATE";
@@ -233,93 +197,15 @@ char D_00777108[] = "X509 CRL";
 
 char D_00777118[] = "Enter PEM pass phrase:";
 
-char D_00777130[] = "pass phrase is too short, must be at least %d chars\n";
-
-char D_00777168[] = "RSA PRIVATE KEY";
-
-char D_00777178[] = "PRIVATE KEY";
-
-char D_00777188[] = "DSA PRIVATE KEY";
-
-char D_00777198[] = "X509 CERTIFICATE";
-
-char D_007771B0[] = "CERTIFICATE";
-
-char D_007771C0[] = "NEW CERTIFICATE REQUEST";
-
-char D_007771D8[] = "CERTIFICATE REQUEST";
-
-char D_007771F0[] = "Proc-Type: ";
-
-char D_00777200[] = "ENCRYPTED";
-
-char D_00777210[] = "DEK-Info: ";
-
-char D_00777220[] = "-----BEGIN ";
-
-char D_00777230[] = "-----\n";
-
-char D_00777238[] = "-----END ";
-
-unsigned int D_00777248 = 0x2d;
-
-unsigned int D_00777278 = 0x2d;
-
-char D_00777430[] = "ERROR";
-
-char D_00777468[] = "Peek stack usage = %d bytes [%s:%d, Hit#%d]\n";
-
 char D_007775E0[] = "RC4 part of RCOM 1.1.0 06-Mar-2001";
 
-char D_00777608[] = "rc4(i f)";
-
 char D_00777618[] = "./pubkey/rsa/../../pubkey/rsa/rsa_pk.c";
-
-unsigned int D_00777640[14] = {
-    0x8648862a, 0x5020df7, 0, 0, 0x2030e2b, 0x12, 0x2030e2b, 0x1a, 0x8648862a, 0x2020df7, 0, 0, 0x203242b, 1,
-};
-
-char D_00777D50[] = "MD5";
-
-char D_00777D58[] = "ssl2-md5";
-
-char D_00777D68[] = "ssl3-md5";
-
-char D_00777D78[] = "SHA1";
-
-char D_00777D80[] = "ssl3-sha1";
-
-char D_00777D90[] = "SSL for verify callback";
-
-char D_00777DA8[] = "./ssl/../ssl/ssl_cert.c";
-
-char D_00777DC0[] = "./ssl/../ssl/ssl_lib.c";
-
-char D_00777DD8[] = "./ssl/../ssl/ssl_lib.c";
 
 char D_00777F50[] = "./ssl/../ssl/ssl_lib.c";
 
 char D_00777F68[] = "./ssl/../ssl/ssl_lib.c";
 
-char D_00777F80[] = "TLSv1";
-
-char D_00777F88[] = "SSLv3";
-
-char D_00777F90[] = "SSLv2";
-
-char D_00777F98[] = "unknown";
-
-char D_00777FA0[] = "./ssl/../ssl/ssl_rsa.c";
-
-char D_00777FB8[] = "%d";
-
-char D_00777FC0[] = "SSL alert number ";
-
 /* The day of the year each month starts on, in a common and a leap year. */
-const unsigned short D_00777FD8[2][13] = {
-    { 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365 },
-    { 0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366 },
-};
 
 char D_007793B0[] = "(NONE)";
 
@@ -327,33 +213,7 @@ char D_007793B8[] = "TLSv1/SSLv3";
 
 char D_007793C8[] = "./ssl/../ssl/ssl_sess.c";
 
-char D_007793E0[] = "99991231235959.9Z";
-
 char D_00779728[] = "./crypto/x509/../../crypto/x509/x509_st.c";
-
-char D_00779758[] = "./crypto/x509/../../crypto/x509/x509_st.c";
-
-char D_00779788[] = "/usr/local/ssl/private";
-
-char D_007797A0[] = "/usr/local/ssl";
-
-char D_007797B0[] = "/usr/local/ssl/certs";
-
-char D_007797C8[] = "/usr/local/ssl/cert.pem";
-
-char D_007797E0[] = "SSL_CERT_DIR";
-
-char D_007797F0[] = "SSL_CERT_FILE";
-
-char D_00779800[] = "NO X509_NAME";
-
-char D_00779810[] = "X509 part of SSL-C 2.1.0 06-Mar-2001";
-
-char D_00779838[] = "./crypto/x509/../../crypto/x509/x509_vfy.c";
-
-char D_00779868[] = "./crypto/asn1/../../crypto/asn1/x_crl.c";
-
-char D_00779890[] = "./crypto/asn1/../../crypto/asn1/x_pubkey.c";
 
 char D_007798C0[] = "./crypto/asn1/../../crypto/asn1/x_x509.c";
 

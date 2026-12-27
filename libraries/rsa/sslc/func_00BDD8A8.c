@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BDD8A8.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library.
    X509_STORE_add_crl: adds a revocation list to the store's table.
@@ -7,7 +7,6 @@
 #include "nethttp/sslc/err.h"
 #include "nethttp/sslc/mem.h"
 
-extern char D_0071F988[];
 
 typedef unsigned int size_t;
 
@@ -44,6 +43,8 @@ typedef struct x509_store_st {
 extern void X509_OBJECT_up_ref_count(X509_OBJECT *a);
 
 extern void X509_OBJECT_free_contents(X509_OBJECT *a);
+
+char D_0071F988[48] = "./crypto/x509/../../crypto/x509/x509_st.c";
 
 /* @bug: obj's type and data are never filled in with the revocation list x, so an uninitialised record is referenced
    and inserted into the table. */

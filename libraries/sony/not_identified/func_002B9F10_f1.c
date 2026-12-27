@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > sony > not identified > func_002B9F10_f1.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/func_00185AD0.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -11,7 +11,6 @@ typedef struct { unsigned char zero,sec,min,hour,day,month; unsigned short year;
 typedef struct { unsigned short mode,pad; int size; MCDate created; int cl,index; MCDate modified; int f20; char pad24[0x3c]; unsigned char extra; char rest[0x19f]; } MCEnt;
 typedef struct { int busy; char pad[0x894]; } MCPortTail;
 extern MCPortTail D_002688D8[];
-extern const char D_002234A0[];
 extern int func_00183D48(int,char*,char*);
 extern int _sceMcFatSearchFile(int,char*,MCEnt*,int*,int*);
 extern int _sceMcFatGetDir(int,char*,int,int,int,int*);
@@ -20,6 +19,8 @@ extern int _sceMcFatWriteFatData(int,int,int,int*);
 extern int _sceMcFatGetNextClust(int,int,int*);
 extern int _sceMcFatFlushFatCache(int);
 extern int flush_and_invalidate_libmc2_bulk_cluster_cache_even_on_write_failure(int);
+
+const char D_002234A0[] = "/*";
 
 /* Deletes a file or an empty directory: marks its entry unused and frees its clusters. */
 // src: SYPHON src/lib/func_00185AD0.c func_00185AD0

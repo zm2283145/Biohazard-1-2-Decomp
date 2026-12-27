@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01 -O2 -G0
+// cc: ee-gcc2.9-991111-01 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > libkernl_1158F8.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/libkernl/libkernl_1158F8.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -13,6 +13,8 @@ int SetVTLBRefillHandler(int, int *);
 extern unsigned int D_00486598[2];
 
 extern int func_0011D040;
+
+unsigned int _kTLBRefillHandler[2] = { 0 };
 
 // src: SYPHON src/lib/libkernl/libkernl_1158F8.c SetTLBHandler
 int SetTLBHandler(int arg0)  {

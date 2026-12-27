@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01+as210 -O2 -G0
+// cc: ee-gcc2.9-991111-01+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libgraph > gs_syncpath.c */
 /* From SOCOM II's decomp (DabDavis/socom2-decomp, used with the owner's permission): src/lib/sdk/gs_syncpath.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -37,15 +37,15 @@
 		return -1; \
 	}
 
-extern char D_0021A418[];
+char D_0021A2B0[48] = "sceGsSyncPath: DMA Ch.1 does not terminate\r\n";
 
-extern char D_0021A390[];
+char D_0021A390[48] = "sceGsSyncPath: DMA Ch.2 does not terminate\r\n";
 
-extern char D_0021A3F0[];
+char D_0021A3C0[48] = "sceGsSyncPath: VIF1 does not terminate\r\n";
 
-extern char D_0021A2B0[];
+char D_0021A3F0[40] = "sceGsSyncPath: VU1 does not terminate\r\n";
 
-extern char D_0021A3C0[];
+char D_0021A418[40] = "sceGsSyncPath: GIF does not terminate\r\n";
 
 // src: SOCOM2 src/lib/sdk/gs_syncpath.c sceGsSyncPath
 int sceGsSyncPath(int mode, u_short timeout)  {

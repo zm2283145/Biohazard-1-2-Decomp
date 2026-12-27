@@ -33,6 +33,12 @@ extern char lit_297_0036CDB0[17];   /* "INET_SMAP_driver" */
 s32 DeviceUpdateStatus(void);
 void bind_rpc_blocking();
 
+char lit_295_0036CD70[23] = "Capcom_AVE_TCP_Wrapper";
+
+char lit_296_0036CD90[19] = "INET_LANEGG_driver";
+
+char lit_297_0036CDB0[17] = "INET_SMAP_driver";
+
 /*
  * The device in use, for the lobby: its vendor and product ids, whether the USB keyboard
  * is ready, and for modem-type devices (types 2 and 3) the link speed / 100 (otherwise 0).

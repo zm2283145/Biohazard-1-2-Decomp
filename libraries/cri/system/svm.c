@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > system > svm.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/svm.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -47,7 +47,6 @@ typedef struct SvmErrCb {
 
 extern volatile int svm_init_cnt;
 
-extern volatile int svm_lock_level;
 
 extern volatile int svm_lock_type;
 
@@ -55,7 +54,6 @@ extern int svm_exec_cnt[SVM_SVTYPE_NUM];
 
 extern int svm_svr_busy[SVM_SVTYPE_NUM];
 
-extern char svm_errmsg[SVM_ERRMSG_LEN];
 
 extern SvmSvr svm_svr[SVM_SVTYPE_NUM][SVM_SVR_NUM];
 
@@ -79,6 +77,10 @@ extern SvmTasFunc svm_tas_func;
 
 
 void svm_reset_variable(void);
+
+volatile int svm_lock_level = 0;
+
+char svm_errmsg[128] = "";
 
 // src: DW4 src/cri/svm.c svm_lock
 void svm_lock(int type)  {

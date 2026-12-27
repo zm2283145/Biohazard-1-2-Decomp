@@ -82,7 +82,7 @@ extern EnemyRowByte gEnemySetsReleased[];
 void EvFlag_PutAsOurs();
 void func_005D9E40();
 void *Effect_SpawnForEnemy();
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void Enemy32_StepWalkToPerch(ActorF2 *o);
 void Enemy32_Init(ActorF2 *o);
 

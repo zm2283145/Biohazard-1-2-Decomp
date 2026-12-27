@@ -43,6 +43,10 @@ s32 Html_ParseColor(char *s);
    and Layout_MapArea differ). */
 #pragma push
 #pragma optimization_level 4
+
+/* An image map without a picture. */
+const char gHtmlMapNoSrc[] = "";
+
 /* Draws the pending run of text (gHtml->line) at (x, y) on its line, by
  * what it is (HtmlState.link): plain, struck or underlined text, or a
  * link with its target.

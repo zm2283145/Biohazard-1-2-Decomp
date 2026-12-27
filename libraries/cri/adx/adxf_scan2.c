@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxf_scan2.c */
 /* CRI ADXF: the size of a file.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxf.c. */
@@ -29,7 +29,7 @@ struct AdxfHandle {
     int stm_nsct;
 };
 
-extern char D_0021BE00[];
+char D_0021BE00[48] = "E9040828:'adxf' is NULL.(ADXF_GetFsizeSct)";
 
 /* The file's size in whole sectors; opens the file first when the size is not known yet. -3, after an error report,
    without a handle, and -5 when the size cannot be found. */

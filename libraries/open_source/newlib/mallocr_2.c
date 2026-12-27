@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DKH1_EN_TARGET
+// cc: ee-gcc2.96 -O2 -G0 -DKH1_EN_TARGET -fdata-sections
 /* BOTH GAMES | libraries > open source > newlib > mallocr_2.c */
 /* From Kingdom Hearts' decomp (ShayVD/kh1-decomp, MIT; its licence is in the LICENSE of this library's folder): src/sdk/libc/mallocr.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -85,6 +85,10 @@ extern struct mallinfo D_0046AE00;
 #define bin_at(i) ((mbinptr) ((char *) &(av_[2 * (i) + 2]) - 2 * SIZE_SZ))
 #define top (bin_at(0)->fd)            /* The topmost chunk */
 #define initial_top ((mchunkptr) (bin_at(0)))
+
+unsigned long __malloc_max_sbrked_mem = 0;
+
+unsigned long __malloc_max_total_mem = 0;
 
 // src: KH1 src/sdk/libc/mallocr.c malloc_extend_top
 void malloc_extend_top(RARG INTERNAL_SIZE_T nb)  {

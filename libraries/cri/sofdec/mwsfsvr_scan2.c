@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfsvr_scan2.c */
 /* CRI Sofdec server: the step of a playing player, and the vertical sync step.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfsvr.c. */
@@ -6,11 +6,12 @@
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 #include "cri/lsc.h"
 
-extern char D_00222180[];
 
 void mwsfsvr_VsyncEnd(void *obj);
 void mwsfsvr_VsyncProc(void);
 int MWSFSVM_LockSync(void);
+
+char D_00222180[48] = "E99072102 mwlSfdExecDecSvrPlaying: can't term";
 
 /* The server's step for a playing player: after the link switch went off, ends the supply once the file list is empty,
    and marks the player as ended when Sofdec is. */

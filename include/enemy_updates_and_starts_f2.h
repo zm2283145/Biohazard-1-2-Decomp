@@ -82,7 +82,7 @@ f32 read_category_resource_float_at_bba_index();
 void EvFlag_PutAsOurs();
 s16 func_00346C50(const f32 *a, const f32 *b);
 void request_spatial_actor_sound_bank12();
-void func_00340310();
+void f2_func_00340310();
 void func_00709C60(Thing *, s32, f32);
 s32 Crow_TakeHitF2();
 void Crow_StartStepTimersF2();

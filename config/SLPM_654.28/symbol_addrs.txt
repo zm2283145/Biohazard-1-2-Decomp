@@ -8754,6 +8754,8 @@ ps2rna_iopwk = 0x002039F8;
 ps2psj_obj = 0x00203A00;
 // src: MH1-SYM 0x00324368
 ps2rna_psj_buf = 0x00203D00;
+ps2psj_sjiop_wk = 0x00205D00;
+ps2psj_sjiop_buf = 0x00205D80;
 // src: MH1-SYM 0x00326468
 ps2rna_obj = 0x00205E00;
 // src: MH1-SYM 0x00326AA8

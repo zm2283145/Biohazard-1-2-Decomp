@@ -17,6 +17,11 @@ typedef struct {
     s32 unk4;                       /* 0x4: probably the picture's size */
 } F2PackEntry; /* 8 */
 
+char D_005F6C50[32] = {
+    "\144\141\164\141\134\162\157\155\134\156\145\164\167\153\134\156\145\164\167\153"
+    "\056\164\145\170"
+};
+
 /* Loads netwk.tex (D_005F6C50) into the work memory, unpacks its nine pictures into the resource cache (ids from
    0x4000 on) and gives the first seven handles to a and the last two to b. A picture already in the cache is reused.
    While the file loads the scenario is set to 0xFFFF; it is put back if the file is missing. Ends by loading the

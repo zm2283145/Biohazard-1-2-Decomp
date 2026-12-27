@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfsst.c */
 /* CRI Sofdec player: an input stream of its own (SST), run through a table of functions that can be installed.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfsst.c. */
@@ -35,6 +35,16 @@ int mwsst_IsActive(MwsfdSst *sst);
 void mwsst_ChangeStm(MwsfdPly *ply, int stmNo);
 int mwsst_GetWorkSizes(int *size0, int *size1, int *size2);
 int mwsst_GetWorkSizesLarge(int *size0, int *size1, int *size2);
+
+#ifdef VERSION_F2
+MwsfdInputCb mwsstmng = {
+    0, 0,
+};
+#else
+MwsfdInputCb mwsfd_input_cb_tbl = {
+    0, 0,
+};
+#endif
 
 /* The work memory the input stream needs, with the smaller buffers. */
 // src: DW4 src/cri/mwsfsst.c MWSST_CalcWorkAlt

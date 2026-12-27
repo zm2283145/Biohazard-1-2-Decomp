@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > cri > sofdec > mwplyprm_0_mwPlySetAudioCh_f1.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwplyprm.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -9,9 +9,9 @@
 #include "cri/cri_mwsfd.h"
 #include "cri/sfd.h"
 
-extern char D_00221050[];
+char D_00221050[48] = "E1122616 mwPlySetAudioCh: handle is invalid.";
 
-extern char D_00221080[];
+char D_00221080[40] = "E10911A mwPlySetAudioCh: Invalid ch no.";
 
 /* Chooses the audio channel to play. */
 // src: DW4 src/cri/mwplyprm.c mwPlySetAudioCh

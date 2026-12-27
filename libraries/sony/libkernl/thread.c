@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libkernl > thread.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, CC0; its author also gave permission): src/sony/libkernl/thread.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -17,7 +17,7 @@ typedef unsigned int u_int;
 
 int _DelayThreadHandler(int id, int scheduled, int actual, void *sema);
 
-extern char D_0021A5C0[];
+char D_0021A5C0[16] = "DelayThread";
 
 // src: DW4 src/sony/libkernl/thread.c DelayThread
 int DelayThread(u_int usec)  {

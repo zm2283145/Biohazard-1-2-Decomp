@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libmpeg > mpeg.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libmpeg/mpeg.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -38,6 +38,12 @@ void _setMpeg1(_sceMpegDecoder *dec);
 void _initSpr(_sceMpegDecoder *dec);
 
 void _clearEach(_sceMpegDecoder *dec);
+
+char D_0021FC90[40] = "The size of work area is too small";
+
+char D_0021FCB8[32] = "work area size is too small";
+
+char D_0021FD98[32] = "the second field is missing";
 
 /* Stops the IPU's two DMA channels with the DMA controller suspended, then sets up libipu. */
 // src: DW4 src/sony/libmpeg/mpeg.c sceMpegInit

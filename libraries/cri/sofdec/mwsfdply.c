@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfdply.c */
 /* CRI ADX and Sofdec, from fzero-gx-decomp (CC0): src/rel/movie_module/mwsfdply.c. */
 #define fn_12_39CA4 mwPlyGetInputSj
@@ -12,7 +12,11 @@ extern SJ *fn_12_39CA4(MwsPlayer *player);
 void MWSFPLY_ReqStartAfs(MwsPlayer *player, int partition, int file);
 
 /* mwPlyStartAfs */
-extern char D_00220EA8[];
+
+char D_00220EA8[48] = "E1122638: mwPlyStartAfs: handle is invalid.";
+
+char D_00220F00[40] = "E211151: ADXF_GetFnameRangeEx() faild.";
+
 // src: FZERO src/rel/movie_module/mwsfdply.c fn_12_38E24
 void mwPlyStartAfs(MwsPlayer *player, int partition, int file) {
     if (fn_12_3A36C(player) == 0) {

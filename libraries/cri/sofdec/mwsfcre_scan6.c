@@ -22,12 +22,6 @@ extern int adxwk;
 extern int rfb;
 extern int tab;
 extern unsigned int mwsfd_sisjadr;
-extern SfdMpvCond mwsfd_mpvpara;
-extern SfdAdxCfg mwsfd_adxtpara;
-extern SfdCrePrm mwsfd_sfdmps_crepara;
-extern SfdCrePrm mwsfd_sfdmpv_crepara;
-extern SfdCrePrm mwsfd_vonlysfd_crepara;
-extern int mwsfd_packsize;
 const char E2053002_not_enough_work[] = "E2053002: not enough work";
 const char E20010703C_mwPlyCreateSofdec_create_error[] = "E20010703C mwPlyCreateSofdec: create error";
 const char E20010703D_mwPlyCreateSofdec_set_errcb[] = "E20010703D mwPlyCreateSofdec: set errcb";
@@ -42,6 +36,107 @@ void mwsfcre_AllFree(MwsfdPly *ply);
 void mwsfcre_SetupInnerPicUsrBuf(MwsfdPly *ply, void *buf, int bufsize, int offset);
 void *MWSFD_Malloc(MwsfdPly *ply, int size);
 int mwsfcre_ConvBufFmtFromMwsfd(int format);
+
+#ifndef VERSION_F2
+extern unsigned char D_00222460[];
+extern unsigned int D_00222280[];
+extern unsigned int D_00222978[];
+extern unsigned int D_002229B0[];
+#endif
+extern unsigned int sfmps_handler[];
+extern unsigned int sfmpv_handler[];
+#ifdef VERSION_F2
+extern unsigned int D_00228E80[];
+extern unsigned int D_00229060[];
+extern unsigned int D_00229578[];
+extern unsigned int f2_D_002295B0[];
+#endif
+
+#ifdef VERSION_F2
+unsigned int D_002202E8[10] __attribute__((section(".data.D_002202E8"))) = {
+    (unsigned int)D_00229060, (unsigned int)sfmps_handler, (unsigned int)sfmpv_handler,
+    (unsigned int)sfadx_handler, 0x00000000U, 0x00000000U, (unsigned int)f2_D_002295B0,
+    (unsigned int)D_00228E80, (unsigned int)D_00229578, 0x00000000U,
+};
+#else
+unsigned int D_002202E8[10] __attribute__((section(".data.D_002202E8"))) = {
+    (unsigned int)D_00222460, (unsigned int)sfmps_handler, (unsigned int)sfmpv_handler,
+    (unsigned int)sfadx_handler, 0x00000000U, 0x00000000U, (unsigned int)D_002229B0,
+    (unsigned int)D_00222280, (unsigned int)D_00222978, 0x00000000U,
+};
+#endif
+
+SfdCrePrm mwsfd_sfdmps_crepara __attribute__((section(".data.mwsfd_sfdmps_crepara"))) = {
+    (struct SfdTrnConfig *)D_002202E8,
+    0,
+    { 65536, 0x50800, 73728, 0, 0, 0, 0, 0 },
+    2048,
+    3,
+    720,
+    576,
+    2,
+    0,
+    0,
+};
+
+#ifdef VERSION_F2
+unsigned int D_00220310[10] __attribute__((section(".data.D_00220310"))) = {
+    (unsigned int)D_00229060, 0x00000000U, (unsigned int)sfmpv_handler, 0x00000000U, 0x00000000U,
+    0x00000000U, (unsigned int)f2_D_002295B0, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#else
+unsigned int D_00220310[10] __attribute__((section(".data.D_00220310"))) = {
+    (unsigned int)D_00222460, 0x00000000U, (unsigned int)sfmpv_handler, 0x00000000U, 0x00000000U,
+    0x00000000U, (unsigned int)D_002229B0, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+#endif
+
+SfdCrePrm mwsfd_sfdmpv_crepara __attribute__((section(".data.mwsfd_sfdmpv_crepara"))) = {
+    (struct SfdTrnConfig *)D_00220310,
+    0,
+    { 65536, 0x50800, 73728, 0, 0, 0, 0, 0 },
+    2048,
+    3,
+    720,
+    576,
+    2,
+    0,
+    0,
+};
+
+#ifdef VERSION_F2
+unsigned int D_00220338[10] __attribute__((section(".data.D_00220338"))) = {
+    (unsigned int)D_00229060, (unsigned int)sfmps_handler, (unsigned int)sfmpv_handler, 0x00000000U,
+    0x00000000U, 0x00000000U, (unsigned int)f2_D_002295B0, 0x00000000U, (unsigned int)D_00229578,
+    0x00000000U,
+};
+#else
+unsigned int D_00220338[10] __attribute__((section(".data.D_00220338"))) = {
+    (unsigned int)D_00222460, (unsigned int)sfmps_handler, (unsigned int)sfmpv_handler, 0x00000000U,
+    0x00000000U, 0x00000000U, (unsigned int)D_002229B0, 0x00000000U, (unsigned int)D_00222978, 0x00000000U,
+};
+#endif
+
+SfdCrePrm mwsfd_vonlysfd_crepara __attribute__((section(".data.mwsfd_vonlysfd_crepara"))) = {
+    (struct SfdTrnConfig *)D_00220338,
+    0,
+    { 65536, 0x50800, 73728, 0, 0, 0, 0, 0 },
+    2048,
+    3,
+    720,
+    576,
+    2,
+    0,
+    0,
+};
+
+SfdMpvCond mwsfd_mpvpara __attribute__((section(".data.mwsfd_mpvpara"))) = {
+    192, 240, 352, 480, 0, 352, 480, 4, 0,
+};
+
+SfdAdxCfg mwsfd_adxtpara __attribute__((section(".data.mwsfd_adxtpara"))) = { 24012, 288, 0, 2, 48000, 33216, 0 };
+
+int mwsfd_packsize __attribute__((section(".data.mwsfd_packsize"))) = 2048;
 
 /* Gets the buffers a movie player needs (stream, frame, work and file name) and creates its Sofdec handle with the
    decoder's parameters for the movie's kind (1 audio and video, 2 video only on MPEG, 3 video only). The same code as

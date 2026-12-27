@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -fno-common -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -mlong32 -fno-common -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > scehttp_mem.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttp_mem.c). Memory of the HTTP library: the xmalloc family (through
    replaceable function pointers), the user allocation hooks and the internal page pool. */
@@ -28,6 +28,8 @@ extern void *(*sceHTTPLibMallocFunction)(size_t);
 extern void *(*sceHTTPLibReallocFunction)(void *, size_t);
 
 extern void (*sceHTTPLibFreeFunction)(void *);
+
+unsigned int first_free = 0xFFFFFFFF;
 
 /* calloc through the replaceable malloc; fails on overflow of n * size. */
 /* The allocator used by xmalloc and friends (NULL = libc), then the user

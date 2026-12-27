@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > open source > newlib > libc_123BE8.c */
 /* From Syphon Filter's decomp (syphon-filter-decomp, used with the author's permission): src/lib/libc/libc_123BE8.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -20,6 +20,8 @@ typedef struct { unsigned char* _p; int _r; int _w; short _flags; short _file; u
 extern void* memcpy(void*, const void*, unsigned int);
 
 extern int __srefill(FILE_X* fp);
+
+unsigned long __malloc_trim_threshold = 0x20000;
 
 // src: SYPHON src/lib/libc/libc_123BE8.c fread
 unsigned int fread(void *buf, unsigned int size, unsigned int count, FILE_X * fp)  {

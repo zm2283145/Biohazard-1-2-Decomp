@@ -18,6 +18,10 @@ void UserSearch_Send(u8 *, void *);
 s32 MsgDialog_StepMenu(NetF2Work *, NetF2Dialog *);
 void ui_alloc_render_record(NetF2Dialog *, s32);
 
+s16 D_005EBAF0[8] = {
+    120, 152, 184, 216, 248, 280, 312, 360,
+};
+
 /* Asks the server where a friend is (the picker starts this for a shown row with no answer from the last 90
    seconds) and marks the row with the result.
    File 2 only. */

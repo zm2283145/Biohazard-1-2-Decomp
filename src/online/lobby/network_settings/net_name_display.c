@@ -15,6 +15,14 @@
 #include "netwk_ext_decls.h"
 #include "network_screens_decls.h"
 
+u32 gNetNameColors[8] = {
+    0x80808080U, 0x80808080U, 0x80000080U, 0x80008080U, 0x80404040U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+s16 gNetNameDisp[48] = {
+    320, 170, 20, 0, 322, 192, 20, 0, 322, 214, 20, 0, 302, 307, 18, 0, 374, 307, 18, 0, 272, 354, 24, 0, -1, 270, 20,
+    0, -1, 148, 20, 3, 396, 296, 20, 0, 260, 214, 20, 3, 350, 60, 20, 3, 480, 126, 20, 3,
+};
 
 /* Net_disp_net_name: net draw net name.
    Net_disp_net_name: Capcom's network common code, display network name.

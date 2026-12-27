@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing
+// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BA2B20.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library: BIO_free; code derived from SSLeay / OpenSSL. */
 
@@ -77,7 +77,11 @@ extern int R_locked_add(int *reference, int amount, int lock, char *file, int li
 
 extern void CRYPTO_free_ex_data(STACK *methods, char *object, CRYPTO_EX_DATA *extra);
 
-extern char D_0071B3D0[];
+char D_0071B3D0[80] = {
+    46, 47, 98, 105, 111, 47, 46, 46, 47, 98, 105, 111, 47, 98, 105, 111, 95, 108, 105, 98, 46, 99, 0, 0, 66, 105,
+    103, 32, 78, 117, 109, 98, 101, 114, 32, 112, 97, 114, 116, 32, 111, 102, 32, 82, 67, 79, 77, 32, 49, 46, 49, 46,
+    48, 32, 48, 54, 45, 77, 97, 114, 45, 50, 48, 48, 49, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+};
 
 // src: PES6 src/overlays/https/func_00BA2B20.c func_00BA2B20
 int BIO_free(PalBio *bio) {

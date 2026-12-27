@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -DDEBUG
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -DDEBUG -fdata-sections
 /* FILE 2 ONLY | libraries > cri > files > dvci_f2.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/dvci.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the
@@ -20,9 +20,10 @@ extern void (*dvg_ci_err_func)(void*, const Char8*, void*);
 
 extern void* dvg_ci_err_obj;
 
-extern Sint32 dvci_execserver_enter_flg;
 
 extern DVG_CI_OBJ dvg_ci_obj[DVG_CI_MAX_OBJ];
+
+Sint32 dvci_execserver_enter_flg = 0;
 
 /* Hands an error message to the function the application registered, if any. */
 // src: SF3 src/anniversary/cri/libadxe/dvci.c dvci_call_errfn

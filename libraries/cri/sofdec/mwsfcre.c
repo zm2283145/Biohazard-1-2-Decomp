@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfcre.c */
 /* CRI Sofdec player, creation: how much work memory a player needs, checking its parameters, and the user's memory
    functions.
@@ -8,13 +8,22 @@
 
 #define MWSFD_ADDINF_BUF_SIZE 0x20000
 
-extern char E206011_MwsfdCrePrm_illigal_buffmt[];
-extern char E1122613_mwPlyCalcWorkCprmSfd_cprm_is_NULL[];
-extern char E20010703E_MWSFCRE_DestroySfd[];
-extern char E0203261_MWSFCRE_ResetSfdHn_SFD_Stop_failed[];
-extern char E0203262_MWSFCRE_ResetSfdHn_SFD_SetErrFn_failed[];
-extern char E3012100_M1V_Decode_is_not_support_yet[];
-extern char E3012101_Buffer_format_is_invalid[];
+char E206011_MwsfdCrePrm_illigal_buffmt[96] =
+    "E206011: MwsfdCrePrm: illigal buffmt.\0\0\0"
+    "E301091: Internal Error: sfd_hnctrl_work is short.";
+
+char E1122613_mwPlyCalcWorkCprmSfd_cprm_is_NULL[48] = "E1122613 mwPlyCalcWorkCprmSfd: cprm is NULL.";
+
+char E20010703E_MWSFCRE_DestroySfd[32] = "E20010703E MWSFCRE_DestroySfd: ";
+
+char E0203261_MWSFCRE_ResetSfdHn_SFD_Stop_failed[56] = "E0203261: MWSFCRE_ResetSfdHn: SFD_Stop() failed.";
+
+char E0203262_MWSFCRE_ResetSfdHn_SFD_SetErrFn_failed[56] = "E0203262: MWSFCRE_ResetSfdHn: SFD_SetErrFn"
+    "() failed.";
+
+char E3012100_M1V_Decode_is_not_support_yet[48] = "E3012100: M1V Decode is not support yet.";
+
+char E3012101_Buffer_format_is_invalid[40] = "E3012101: Buffer format is invalid.";
 
 /* The sizes of the input buffer, the sound buffer and the decoder's work areas, from the highest bit rate, the
    number of buffered frames and the movie type. */

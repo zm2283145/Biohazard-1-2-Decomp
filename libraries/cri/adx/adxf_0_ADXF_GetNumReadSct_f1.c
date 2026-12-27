@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* FILE 1 ONLY | libraries > cri > adx > adxf_0_ADXF_GetNumReadSct_f1.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxf.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -33,7 +33,7 @@ struct AdxfHandle {
     int stm_nsct;
 };
 
-extern char D_0021BE60[];
+char D_0021BE60[48] = "E9040831:'adxf' is NULL.(ADXF_GetNumReadSct)";
 
 /* Returns how many sectors the handle has read, or -3 without a handle. */
 // src: DW4 src/cri/adxf.c ADXF_GetNumReadSct

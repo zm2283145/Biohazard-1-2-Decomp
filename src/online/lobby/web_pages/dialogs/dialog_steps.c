@@ -59,6 +59,34 @@ extern void (*gDialogModeSteps[])(void);
 /* match: optimization level 4, as MH2's dialog_steps.c (Dialog_PageStep matches only so; the rest match at 3 and 4) */
 #pragma optimization_level 4
 
+#ifdef VERSION_F2
+void QuitMenu_ReadInput();
+void QuitPage_Run(void);
+#else
+void func_00566820();
+void func_00567780();
+#endif
+
+#ifdef VERSION_F2
+void (*gDialogModeSteps[12])(void) = {
+    (void (*)(void))Dialog_PageStep, (void (*)(void))Dialog_InputStep, (void (*)(void))QuitMenu_ReadInput,
+    (void (*)(void))Dialog_ChoiceStep, (void (*)(void))Dialog_SaveLogin, (void (*)(void))BsCsMove05_CapRegist,
+    (void (*)(void))Dialog_Ok, (void (*)(void))QuitPage_Run, (void (*)(void))Dialog_NoStep, NULL, NULL, NULL,
+};
+#else
+void (*gDialogModeSteps[12])(void) = {
+    (void (*)(void))Dialog_PageStep, (void (*)(void))Dialog_InputStep, (void (*)(void))func_00566820,
+    (void (*)(void))Dialog_ChoiceStep, (void (*)(void))Dialog_SaveLogin, (void (*)(void))BsCsMove05_CapRegist,
+    (void (*)(void))Dialog_Ok, (void (*)(void))func_00567780, (void (*)(void))Dialog_NoStep, NULL, NULL, NULL,
+};
+#endif
+
+StickSteps D_005E1A40 = {
+    { -1, -1, -1, -1, 0, 1, 1, 1, 1, 1, 1, 1, 0, -1, -1, -1 },
+};
+
+char gPageFocusBackKey[16] = "FOCUS_BACK_LINK";
+
 /* No dialog: the page has the pad. Nothing in the refresh timer's last three frames, nor while the page is parsed;
    only the moves while it is requested, and from PAGE_STEP_RESHOW on. By the page's style: start or Esc opens the
    menu of three; the reload button or F5 reloads; the forward button goes forward; cancel, Backspace or Esc follows

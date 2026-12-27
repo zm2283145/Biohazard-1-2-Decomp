@@ -24,6 +24,10 @@
 #define OK_MEASURED_LABEL 1
 #endif
 
+#ifdef VERSION_F2
+char gUrlPortalTop[48] = "https://www01.kddi-mmbb.jp/00000010/CRS-top.jsp";
+#endif
+
 /* The message box of the network save and of the kept login: it asks (dialog kind 4 or 6 in BDLG_MODE_CHOICE, with
    the chosen line lit), then shows the result or the error (BDLG_MODE_SAVE_LOGIN): a line of string table 5, or a
    whole message page for the errors that have one. Kind 5 asks yes or no. gDlgQuestion remembers which question kind 4

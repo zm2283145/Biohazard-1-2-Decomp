@@ -15,8 +15,24 @@ typedef struct {
     f32 at;                         /* 0x50 */
 } F2SlideWidget;
 
-extern F2BarRows D_005D40E0;
-extern F2CursorRows D_005D41C0;
+F2BarRows D_005D40E0 = {
+    { 0, -168, -32, -128, 0, -64, -128, 0, -168, -32 },
+};
+
+F2CursorRows D_005D41C0 = {
+    {
+        { 280, 184 },
+        { 280, 312 },
+        { 345, 312 },
+        { 369, 200 },
+        { 288, 80 },
+        { 424, 136 },
+        { 216, 120 },
+        { 344, 280 },
+        { 200, 232 },
+        { 440, 240 },
+    },
+};
 
 /* Widget task: the bar behind the chosen floor row, eased to a new row over 8 frames and pulsing while it stays.
    File 2 only. */

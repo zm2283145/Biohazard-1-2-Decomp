@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111a -O2 -G0 -DNO_ERR -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111a -O2 -G0 -DNO_ERR -Iinclude/nethttp/posix -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > sony > libhttp > scehttpauth_setdigest.c */
 /* NETHTTP.BIN: Sony's HTTP library (libhttp) (scehttpauth.c).
    sceHTTPSetDigestAuth: builds the Digest Authorization or Proxy-Authorization header and adds it to the request. */
@@ -36,7 +36,6 @@ extern char D_0071A7C0[];
 
 extern char D_0071A898[];
 
-extern char D_0071A8B0[];
 
 extern char D_0071A8B8[];
 
@@ -46,22 +45,56 @@ extern char D_0071A8D8[];
 
 extern char D_0071A8E0[];
 
-extern char D_0071A8F0[];
 
 extern char D_0071A8F8[];
 
 extern char D_0071A900[];
 
-extern char D_0071A908[];
 
-extern char D_0071A918[];
 
-extern char D_0071A928[];
 
-extern char D_0071A938[];
 
 // src: OPENBN src/http/scehttpauth.c sceHTTPSetDigestAuth
 #line 765
+
+extern unsigned char D_0071A7A8[];
+extern unsigned char D_0071A7B8[];
+extern unsigned char D_0071A808[];
+extern unsigned char D_0071A810[];
+
+const char *D_00715198[2] = {
+    (const char *)D_0071A808, (const char *)D_0071A810,
+};
+
+const char *D_007151A0[2] = {
+    (const char *)D_0071A7B8, (const char *)D_0071A7A8,
+};
+
+char D_0071A8B0[48] =
+    "\",\0\0\0\0\0\0"
+    " realm=\"\0\0\0\0\0\0\0\0"
+    " nonce=\"\0\0\0\0\0\0\0\0"
+    " uri=\"";
+
+#ifndef VERSION_F2
+char D_0071A8E0[16] = " algorithm=";
+#endif
+
+char D_0071A8F0[16] = {
+    44, 0, 0, 0, 0, 0, 0, 0, 32, 113, 111, 112, 61, 0, 0, 0,
+};
+
+#ifndef VERSION_F2
+char D_0071A900[8] = " nc=";
+#endif
+
+char D_0071A908[16] = " cnonce=\"";
+
+char D_0071A918[16] = " opaque=\"";
+
+char D_0071A928[16] = " response=\"";
+
+char D_0071A938[] = "\"";
 
 int sceHTTPSetDigestAuth(struct sceHTTPClient *conn, struct sceHTTPDigest *au, int proxy) {
     char *str;

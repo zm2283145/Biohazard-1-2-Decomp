@@ -12,6 +12,9 @@
 #include "clearing_the_page_externs.h"
 int stockTitle(char *s);
 
+char D_005F2F80[32] =
+    "\0\0\0\0\0\0\0\0"
+    "afs://02/0";
 
 /* Empties the browser's page so a new one can be loaded (Capcom's name Page_New means "a new, empty page"): the
    keyboard text, the page's objects, textures and draw commands, the title, the scroll position and the focus; the

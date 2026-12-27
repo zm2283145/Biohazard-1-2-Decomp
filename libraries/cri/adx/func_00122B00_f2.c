@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -g2
+// cc: ee-gcc2.96 -O2 -G0 -g2 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > adx > func_00122B00_f2.c */
 /* CRI ADX decoder: the input of AC-3 data.
    From a matched decomp.me scratch (decomp.me/scratch/vJ0yf). */
@@ -96,6 +96,8 @@ typedef struct {
 typedef ADXB_OBJ* ADXB;
 
 extern void (*ac3setsjifunc)(Sint32, SJ);
+
+void (*D_001F1D18)(Sint32, SJ) = 0;
 
 /* Gives the input stream joint sj to the AC-3 part of the decoder (unkBC), when it has one. */
 // src: DECOMPME vJ0yf.c ADXB_SetAc3InSj

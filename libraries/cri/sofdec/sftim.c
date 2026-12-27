@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > sftim.c */
 /* CRI Sofdec clock (SFTIM): the movie's time, time codes, frame rates and the time statistics (SFTMR).
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sftim.c. */
@@ -7,7 +7,6 @@
 
 typedef void (*SfdTcFn)(int rate, SfdTimeCode *tc, int *time, int *unit);
 
-extern SfdTcFn sftim_tc2time[][2];
 int sftim_IsAudioStagnant(SfdPly *hn);
 int sfdtim_GetTimeAfterSeek(SfdPly *hn, int *time, int *unit);
 int SFTIM_GetNowTime(SfdPly *hn, int *time, int *unit);
@@ -15,6 +14,49 @@ void sftim_UpdateTime(SfdPly *hn);
 void sftim_Tc2TimeN(unsigned int rate, SfdTimeCode *tc, int *ticks, int *out_rate);
 void sftim_AddHnVbIn(SfdPly *hn, int pos, int rate);
 void sftim_AddExtClock(SfdPly *hn, int pos, int rate);
+
+void convert_movie_timecode_with_24_base_minute_correction_candidate(int rate, SfdTimeCode *tc, int *ticks, int *out_rate);
+void convert_movie_timecode_with_30_base_minute_correction_candidate(int rate, SfdTimeCode *tc, int *ticks, int *out_rate);
+void convert_movie_timecode_with_60_base_minute_correction_candidate(int rate, SfdTimeCode *tc, int *ticks, int *out_rate);
+void sftim_Tc2Time23N(int rate, SfdTimeCode *tc, int *ticks, int *out_rate);
+void sftim_Tc2Time29N(int rate, SfdTimeCode *tc, int *ticks, int *out_rate);
+void sftim_Tc2Time59N(int rate, SfdTimeCode *tc, int *ticks, int *out_rate);
+
+SfdTcFn sftim_tc2time[9][2] = {
+    { 0, 0 },
+    {
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))sftim_Tc2Time23N,
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))convert_movie_timecode_with_24_base_minute_correction_candidate,
+    },
+    {
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))sftim_Tc2TimeN,
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))sftim_Tc2TimeN,
+    },
+    {
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))sftim_Tc2TimeN,
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))sftim_Tc2TimeN,
+    },
+    {
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))sftim_Tc2Time29N,
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))convert_movie_timecode_with_30_base_minute_correction_candidate,
+    },
+    {
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))sftim_Tc2TimeN,
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))sftim_Tc2TimeN,
+    },
+    {
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))sftim_Tc2TimeN,
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))sftim_Tc2TimeN,
+    },
+    {
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))sftim_Tc2Time59N,
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))convert_movie_timecode_with_60_base_minute_correction_candidate,
+    },
+    {
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))sftim_Tc2TimeN,
+        (void (*)(int rate, SfdTimeCode *tc, int *time, int *unit))sftim_Tc2TimeN,
+    },
+};
 
 /* Sets up the clock part of the library; vrate is how many vertical blanks there are in 1000 seconds. */
 // src: DW4 src/cri/sftim.c SFTIM_Init

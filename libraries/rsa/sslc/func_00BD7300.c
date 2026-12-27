@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BD7300.c */
 /* NETHTTP.BIN: library code: load_ciphers.
    From Pro Evolution Soccer 6's decomp (Subarasheese/pes6decomp, used with the author's permission): src/overlays/https/func_00BD7300.c. */
@@ -21,13 +21,17 @@ extern char D_0071F350[];
 
 extern char D_0071F378[];
 
-extern char D_0071F400[];
 
 extern char D_0071F408[];
 
 extern char D_0071F418[];
 
-extern char D_0071F420[];
+char D_0071F400[32] =
+    "DES-CBC\0"
+    "DES-EDE3-CBC\0\0\0\0"
+    "RC2-CBC";
+
+char D_0071F420[16] = "IDEA-CBC";
 
 // src: PES6 src/overlays/https/func_00BD7300.c func_00BD7300
 void load_ciphers(void) {

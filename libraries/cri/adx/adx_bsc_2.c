@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2
+// cc: ee-gcc2.96 -O2 -G0 -DXPT_TGT_EE -DTARGET_PS2 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adx_bsc_2.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/cri/libadxe/adx_bsc.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -40,6 +40,10 @@ void SKG_GenerateKey(void*, Sint32, Sint16*, Sint16*, Sint16*);
 #if defined(TARGET_PS2)
 #else
 #endif
+
+char D_0021B830[16] =
+    "%08X\0\0\0\0"
+    "SPSD";
 
 // src: SF3 src/anniversary/cri/libadxe/adx_bsc.c ADXB_GetOutBps
 Sint32 ADXB_GetOutBps(ADXB adxb)  {

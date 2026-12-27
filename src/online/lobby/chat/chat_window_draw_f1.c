@@ -7,6 +7,9 @@
 
 #pragma push
 #pragma optimization_level 4
+
+char D_005FA110[16] = "    ";
+
 /* Draws the chat window's rows: scrolls the log with the list keys while the window has the focus, otherwise keeps
    the newest lines in view, then draws each row's mark, the sender's name between its brackets and the message.
    small picks the smaller window (5 rows instead of 10).

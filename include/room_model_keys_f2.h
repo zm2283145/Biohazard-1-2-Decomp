@@ -13,7 +13,7 @@ extern SwayKey *D_0024A3B0;
 
 void PlayerFlag_Put(u32 n, s32 on, u8 player);
 void request_bank2_sound_remapped();
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 s32 Task_Free();
 void bind_model_slot_to_external_pose_and_copy_current_pose();
 void unbind_model_slot_and_clear_external_pose_pointer();

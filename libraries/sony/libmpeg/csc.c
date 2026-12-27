@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libmpeg > csc.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libmpeg/csc.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -39,6 +39,8 @@ typedef struct {
 #define DMA_CHAN_IPU_TO 4
 #define IPU_CTRL_ECD 0x4000
 #define IPU_CTRL_RST 0x40000000
+
+char D_0021FC70[32] = "CSC handler error\n";
 
 /* Clears `size` bytes at `addr` in the scratchpad with an IPU-to-memory transfer. */
 // src: DW4 src/sony/libmpeg/csc.c _sprClear

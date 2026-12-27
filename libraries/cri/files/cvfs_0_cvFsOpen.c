@@ -1,14 +1,20 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > files > cvfs_0_cvFsOpen.c */
 /* CRI file system (CVFS): opening a file.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/cvfs.c. */
 #include "cri/cri_cvfs.h"
 
-extern char cvFsOpen_1_illegal_file_name[];
-extern char cvFsOpen_3_failed_handle_alloced[];
-extern char cvFsOpen_4_device_not_found[];
-extern char cvFsOpen_5_vtbl_error[];
-extern char cvFsOpen_6_open_failed[];
+char cvFsOpen_1_illegal_file_name[32] = "cvFsOpen #1:illegal file name";
+
+char cvFsOpen_3_failed_handle_alloced[72] =
+    "cvFsOpen #3:failed handle alloced\0\0\0\0\0\0\0"
+    "cvFsOpen #2:illegal device name";
+
+char cvFsOpen_4_device_not_found[32] = "cvFsOpen #4:device not found";
+
+char cvFsOpen_5_vtbl_error[24] = "cvFsOpen #5:vtbl error";
+
+char cvFsOpen_6_open_failed[24] = "cvFsOpen #6:open failed";
 
 /* Opens a file on the device in its path, or on the default device; 0 on an error. */
 // src: DW4 src/cri/cvfs.c cvFsOpen

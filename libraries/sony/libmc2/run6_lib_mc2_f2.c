@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111-01+as210 -O2 -G0
+// cc: ee-gcc2.9-991111-01+as210 -O2 -G0 -fdata-sections
 /* FILE 2 ONLY | libraries > sony > libmc2 > run6_lib_mc2_f2.c */
 /* The public calls of File 2's memory card library (libmc2), written from the disassembly. An asynchronous call
    hands one request to the card worker thread; the library takes one request at a time. Built as the rest of the
@@ -60,10 +60,6 @@ extern s32 D_00216010;     /* the library is initialised */
 extern s32 D_0026B1A0[];   /* the worker thread, then its wake and done semaphores */
 extern s32 D_0026B1AC;     /* the semaphore that guards the request */
 extern char D_00229E80[]; /* the two semaphores' and the thread's names, then an error message */
-extern char D_00229E98[];
-extern char f2_D_00229EB0[];
-extern char D_00229EC0[];
-extern char D_00229ED8[];
 extern char D_0026B1C0[]; /* the worker thread's stack */
 extern char _gp[];
 
@@ -91,6 +87,16 @@ s32 func_001885A0(Mc2SocketParam *param, void *work);
 s32 func_001886F0(s32 socket);
 s32 func_00188758(s32 port);
 s32 func_001887A0(s32 socket);
+
+char D_00229E80[24] = "sceMc2_sema_main";
+
+char D_00229E98[24] = "sceMc2_sema_start";
+
+char f2_D_00229EB0[16] = "sceMc2_sema_end";
+
+char D_00229EC0[24] = "sceMc2_basic_thread";
+
+char D_00229ED8[40] = "libmc2: TerminateTread faild\n";
 
 /* Creates the library's semaphores and worker thread and opens the card driver; `mode` is not read. File 1's
    symbol list calls this function sceMc2Init. */

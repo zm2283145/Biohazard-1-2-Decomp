@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxf_0_adxf_ChkPrmGfr.c */
 /* CRI ADXF: checking an archive and a file number.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxf.c. */
@@ -20,8 +20,10 @@ struct AdxfPtInfo {
 };
 
 extern AdxfPtInfo *adxf_ptinfo[256];
-extern char D_0021BEB8[];
-extern char D_0021BEE0[];
+
+char D_0021BEB8[40] = "E9040828:'ptid' is range outside.";
+
+char D_0021BEE0[40] = "E9040828:'flid' is range outside.";
 
 /* Checks that archive ptid is loaded and has a file flid: 0, or -3 after an error report. */
 // src: DW4 src/cri/adxf.c adxf_ChkPrmGfr

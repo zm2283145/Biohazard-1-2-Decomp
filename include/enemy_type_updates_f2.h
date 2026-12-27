@@ -63,7 +63,7 @@ f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b);
 s32 Thing_PickTarget();
 s32 get_first_room_owner(s32 room);
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void Enemy_EnterState();
 void Thing_UpdateTargetRelation();

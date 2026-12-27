@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > bio > bss_mem_1.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (bss_mem.c).
    BIO_s_socket: the socket BIO's method table (named "socket"). */
@@ -70,7 +70,18 @@
 #else
 #endif
 
-extern BIO_METHOD D_00715428;
+int sock_free();
+int sock_new();
+int sock_puts();
+int sock_read();
+int sock_write();
+long sock_ctrl();
+
+char D_0071BC58[8] = "socket";
+
+BIO_METHOD D_00715428 = {
+    1285, (char *)D_0071BC58, sock_write, sock_read, sock_puts, 0, sock_ctrl, sock_new, sock_free,
+};
 
 // src: OPENBN ref/sslc-2.1.0/crypto/bio/bss_mem.c BIO_s_mem
 BIO_METHOD *BIO_s_socket() {

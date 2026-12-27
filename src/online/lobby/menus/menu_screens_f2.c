@@ -32,6 +32,54 @@ typedef struct {
 
 extern F2MenuDef2 D_005E8610[12], D_005E8760[12];
 
+void MemberList_DrawTexts();
+void RoomSlots_DrawMark();
+void Widget_PickPicture();
+void draw_room_time_or_short_time_warning();
+void func_005AF8F0(NetWidget *w);
+
+F2MenuDef D_005E8520[10] = {
+    { 59, 0, 1, (void *)MemberList_DrawTexts, 0, 0 },
+    { 60, 0, 1, NULL, 0, 40 },
+    { 55, -26, 0, (void *)Widget_PickPicture, 0, 0 },
+    { 53, 0, 0, (void *)draw_room_time_or_short_time_warning, 0, 0 },
+    { 260, 0, 0, (void *)func_005AF8F0, 560, 96 },
+    { 261, 0, 0, (void *)func_005AF8F0, 560, 140 },
+    { 262, 0, 0, (void *)func_005AF8F0, 560, 184 },
+    { 264, 0, 0, (void *)func_005AF8F0, 560, 272 },
+    { 263, 0, 0, (void *)func_005AF8F0, 560, 228 },
+    { 265, 0, 0, (void *)func_005AF8F0, 560, 316 },
+};
+
+F2MenuDef2 D_005E8610[12] = {
+    { 103, 0, 1, (void *)MemberList_DrawTexts, 1, 0, 0 },
+    { 60, 0, 1, NULL, 0, 0, 40 },
+    { 105, 0, 1, (void *)RoomSlots_DrawMark, 0, 0, 0 },
+    { 106, 0, 1, (void *)RoomSlots_DrawMark, 1, 0, 0 },
+    { 60, 0, 0, (void *)draw_room_time_or_short_time_warning, 0, 0, 0 },
+    { 260, 0, 0, (void *)func_005AF8F0, 0, 560, 96 },
+    { 261, 0, 0, (void *)func_005AF8F0, 0, 560, 140 },
+    { 262, 0, 0, (void *)func_005AF8F0, 0, 560, 184 },
+    { 264, 0, 0, (void *)func_005AF8F0, 0, 560, 272 },
+    { 263, 0, 0, (void *)func_005AF8F0, 0, 560, 228 },
+    { 265, 0, 0, (void *)func_005AF8F0, 0, 560, 316 },
+    { 104, -26, 0, NULL, 0, 0, 0 },
+};
+
+F2MenuDef2 D_005E8760[12] = {
+    { 103, 0, 1, (void *)MemberList_DrawTexts, 1, 0, 0 },
+    { 60, 0, 1, NULL, 0, 0, 40 },
+    { 105, 0, 1, (void *)RoomSlots_DrawMark, 0, 0, 0 },
+    { 106, 0, 1, (void *)RoomSlots_DrawMark, 1, 0, 0 },
+    { 86, 0, 0, NULL, 0, 0, 0 },
+    { 260, 0, 0, (void *)func_005AF8F0, 1, 560, 96 },
+    { 261, 0, 0, (void *)func_005AF8F0, 1, 560, 140 },
+    { 262, 0, 0, (void *)func_005AF8F0, 1, 560, 184 },
+    { 264, 0, 0, (void *)func_005AF8F0, 1, 560, 272 },
+    { 263, 0, 0, (void *)func_005AF8F0, 1, 560, 228 },
+    { 265, 0, 0, (void *)func_005AF8F0, 0, 560, 316 },
+    { 104, -26, 0, NULL, 0, 0, 0 },
+};
 
 /* Builds the menu screen from D_005E8520 with its cursor (rows 0xE or 0xD when unk976).
    File 2 only. */

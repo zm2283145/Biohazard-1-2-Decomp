@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -g2
+// cc: ee-gcc2.96 -O2 -G0 -g2 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > adx > PS2RNA_SetBitPerSmpl_f2.c */
 /* From a matched decomp.me scratch (decomp.me/scratch/sK107): sK107.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -11,7 +11,11 @@ typedef struct ps2rna_obj *PS2RNA;
 
 void scePrintf(const char *fmt, ...);
 
-extern char D_0021F560[];
+char D_0021F560[48] = {
+    "\120\123\062\122\116\101\137\123\145\164\102\151\164\120\145\162\123\155\160\154"
+    "\072\040\156\157\164\040\163\165\160\160\157\162\164\040\045\144\040\142\160\163"
+    "\012"
+};
 
 /* Takes only 16 bits per sample; anything else is reported and changes nothing. */
 // src: DECOMPME sK107.c PS2RNA_SetBitPerSmpl

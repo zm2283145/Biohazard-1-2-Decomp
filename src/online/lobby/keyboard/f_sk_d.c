@@ -9,6 +9,18 @@
 #include "countdown_and_sprites_decls.h"
 #include "netwk_ext_decls.h"
 
+/* moji_size (Monster Hunter's name): each glyph font's size: the glyph's width, its scale in 16ths, its height
+   (DispSoftkeyboard). */
+u8 moji_size[8][4] = {
+    { 0x10, 0x10, 0x10, 0x00 },
+    { 0x20, 0x10, 0x10, 0x00 },
+    { 0x28, 0x10, 0x10, 0x00 },
+    { 0x10, 0x0B, 0x0B, 0x00 },
+    { 0x10, 0x0B, 0x10, 0x00 },
+    { 0x10, 0x0B, 0x0B, 0x00 },
+    { 0x00, 0x00, 0x00, 0x00 },
+    { 0x00, 0x00, 0x00, 0x00 },
+};
 
 /* disp_keybase2: draw key base 2.
    Draws a box round the key that stands for the palette shown, unless the key cursor is on that key already.

@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc
+// cc: ee-gcc2.9-991111 -O2 -G0 -Iinclude/newlib -Iinclude/gcc -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > crypto > rsa > rsa_obj.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0, its crypto library (rsa_obj.c).
    RSA_new, RSA_set_default_meth, RSA_get and RSA_size: SSL-C's RSA object, whose values live in an R_EITEMS list. */
@@ -13,6 +13,8 @@
 #include "rcom/rsa_int.h"
 
 extern PK_METH *(*rsa_default_meth_hook)(void);
+
+PK_METH *(*D_00718718)(void) = (PK_METH *(*)(void))PK_METH_rsa_pkcs1_SSLv23;
 
 // src: OPENBN ref/sslc-2.1.0/crypto/rsa/rsa_obj.c RSA_new
 RSA *RSA_new(void) {

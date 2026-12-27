@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > 0035fc88.c */
 /* From God Hand's decomp (god-hand-decomp, MIT): src/cod/0035fc88.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -18,6 +18,13 @@ typedef struct {
 extern Sint8 D_0045A050[];
 extern Sint8 D_0045A058[];
 
+Sint8 D_002230B8[8] = {
+    83, 70, 88, 90, 0, 0, 0, 0,
+};
+
+Sint8 D_002230C0[16] = {
+    83, 70, 88, 73, 78, 70, 69, 0, 90, 77, 72, 68, 82, 0, 0, 0,
+};
 
 // src: GODHAND src/cod/0035fc88.c SFX_SetTagInf
 void SFX_SetTagInf(TagHn *hn, Sint8 *data, Sint32 len) {

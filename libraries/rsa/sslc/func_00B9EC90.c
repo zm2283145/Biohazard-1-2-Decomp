@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111+as210 -O2 -G0
+// cc: ee-gcc2.9-991111+as210 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00B9EC90.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library: ASN1_UTCTIME_check.
    From Pro Evolution Soccer 6's decomp (Subarasheese/pes6decomp, used with the author's permission): src/overlays/https/func_00B9EC90.c. */
@@ -82,3 +82,11 @@ int ASN1_UTCTIME_check(ASN1_STRING *d) {
 err:
     return 0;
 }
+
+unsigned int D_00715330[8] = {
+    0x00000000U, 0x00000001U, 0x00000001U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
+
+unsigned int D_00715350[8] = {
+    0x00000063U, 0x0000000CU, 0x0000001FU, 0x00000017U, 0x0000003BU, 0x0000003BU, 0x0000000CU, 0x0000003BU,
+};

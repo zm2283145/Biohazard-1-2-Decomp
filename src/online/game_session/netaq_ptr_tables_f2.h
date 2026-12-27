@@ -5,15 +5,15 @@
 
 #include "common.h"
 
-extern u8 D_007D7000[];
-extern u8 D_007D7008[];
-extern u8 D_007D7010[];
-extern u8 D_007D7020[];
-extern u8 D_007D7030[];
-extern u8 D_007D7038[];
-extern u8 D_007D7040[];
-extern u8 D_007D7050[];
-extern u8 D_007D7058[];
+extern u8 D_00824680[];
+extern u8 D_00824688[];
+extern u8 D_00824690[];
+extern u8 D_008246A0[];
+extern u8 D_008246B0[];
+extern u8 D_008246B8[];
+extern u8 D_008246C0[];
+extern u8 D_008246D0[];
+extern u8 D_008246D8[];
 
 extern u32 D_00824580[];
 

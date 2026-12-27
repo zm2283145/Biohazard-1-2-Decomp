@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > x509_access.c */
 /* RSA's SSL-C as linked into NETHTTP.BIN: X509 accessors and lookup methods. Names from the game's symbol lists
    (MH1's symbols); the layouts below are only what these functions read. */
@@ -34,7 +34,14 @@ typedef struct {
     X509_NAME_DATA *value;      /* 0x8 */
 } X509_NAME_ENTRY;
 
-extern char D_00719AE0[];
+int i2d_X509();
+int d2i_X509();
+int X509_new();
+int X509_free();
+
+void *D_00719AE0[4] = {
+    (void *)i2d_X509, (void *)d2i_X509, (void *)X509_new, (void *)X509_free,
+};
 
 /* X509's ASN.1 methods */
 void *X509_get_issuer_name(X509 *x) {

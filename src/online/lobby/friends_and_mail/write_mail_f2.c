@@ -55,6 +55,18 @@ void FriendCheck_Reset(void);
 s32 FriendRows_Build(void *, s32);
 s32 MsgTarget_StepNameEntry();
 
+NetMenuPos D_005EBEF0[4] = {
+    { 0, 0 },
+    { 40, 64 },
+    { 40, 96 },
+    { 40, 128 },
+};
+
+char f2_D_005FD1E0[24] = "\201yID:%s HN:%s\201z<BR>";
+
+char D_005FD1F8[] = "\201yID:%s\201z<BR>";
+
+char D_005FD208[] = "<BR><BR>";
 
 /* Runs write mail inside another screen's dialog; when it ends, that dialog goes back to its first state.
    File 2 only. */

@@ -11,6 +11,48 @@
 #include "online_lobby_friends_and_mail_decls.h"
 #include "friend_list_screens_f1_decls.h"
 
+char **D_005DE230[4] = {
+    (char **)0x23b490, (char **)0x23b494, (char **)0x23b498, (char **)0x23b49c,
+};
+
+char **D_005DE240[4] = {
+    (char **)0x23b4a0, (char **)0x23b4a4, (char **)0x23b4a8, (char **)0x23b4ac,
+};
+
+s16 D_005E9760[8] = {
+    120, 152, 184, 216, 248, 280, 312, 344,
+};
+
+s16 D_005E9770[3][2] = {
+    { 136, 88 },
+    { 336, 88 },
+    { 70, 136 },
+};
+
+s16 D_005E9780[3][2] = {
+    { 136, 88 },
+    { 336, 88 },
+    { 70, 136 },
+};
+
+s16 D_005E9790[2][8] = {
+    { 128, 160, 192, 224, 256, 288, 320, 352 },
+    { 127, 159, 191, 223, 255, 287, 319, 351 },
+};
+
+s16 D_005E9C00[4][2] = {
+    { 48, 68 },
+    { 248, 68 },
+    { 70, 136 },
+    { 60, 108 },
+};
+
+s16 D_005E9C20[8] = {
+    120, 152, 184, 216, 248, 280, 312, 360,
+};
+
+char D_005FA340[16] = "%2d";
+
 /* Makes the widget that draws the message list (MailList_DrawTexts) for a channel.
    File 1 JP/US only.
    File 1 only. */
@@ -341,3 +383,21 @@ void update_friend_selection_frame(s8 *w) {
         *(s16 *)(w + 0x40) &= 0x3F;
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char **D_005DE200[12] = {
+    (char **)0x23b460, (char **)0x23b464, (char **)0x23b468, (char **)0x23b46c, (char **)0x23b470, (char **)0x23b474,
+    (char **)0x23b478, (char **)0x23b47c, (char **)0x23b480, (char **)0x23b484, (char **)0x23b488, (char **)0x23b48c,
+};
+
+s16 D_005E9C10[8] = {
+    127, 159, 191, 223, 255, 287, 319, 0,
+};
+
+char D_005FA7D8[] = "%s%2d%s";
+
+char D_005FA7E0[16] = {
+    37, 100, 0, 0, 0, 0, 0, 0, 37, 52, 100, 37, 115, 0, 0, 0,
+};

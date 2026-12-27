@@ -582,3 +582,8 @@ u8 Html_LookupKeyword(char *word, HtmlKeyword *table, u32 size) {
 }
 
 #pragma pop
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+char gStrHash[] = "#";

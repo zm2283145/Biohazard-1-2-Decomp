@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxt_scan2.c */
 /* CRI ADX player: the pan and the balance.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxt.c. */
@@ -6,9 +6,11 @@
 #include "cri/adxsjd_ob.h" /* Outbreak's layout */
 #include "cri/adxrna.h"
 
-extern char E02080825_ADXT_SetOutPan_parameter_error[];
-extern char E8101208_ADXT_SetOutPan_parameter_error[];
-extern char E02080870_ADXT_SetOutBalance_parameter_error[];
+char E02080825_ADXT_SetOutPan_parameter_error[48] = "E02080825 ADXT_SetOutPan: parameter error";
+
+char E8101208_ADXT_SetOutPan_parameter_error[48] = "E8101208 ADXT_SetOutPan: parameter error";
+
+char E02080870_ADXT_SetOutBalance_parameter_error[48] = "E02080870 ADXT_SetOutBalance: parameter error";
 
 /* Sets the pan of channel ch. The player keeps it with the header's default added; the output gets pan alone. */
 // src: DW4 src/cri/adxt.c ADXT_SetOutPan

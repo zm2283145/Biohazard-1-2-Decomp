@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > ssl_access.c */
 /* RSA's SSL-C as linked into NETHTTP.BIN: the SSL / SSL_CTX / SSL_SESSION accessors and the protocol methods'
    small entries. Names from the game's symbol lists (MH1's symbols); the layouts below are only what these
@@ -50,7 +50,13 @@ typedef struct {
     int session_id_length;      /* 0x44 */
 } SSL_SESSION;
 
-extern char D_00719950[];
+int ssl_undefined_function();
+
+void *D_00719950[26] = {
+    0, 0, 0, 0, (void *)ssl_undefined_function, (void *)ssl_undefined_function, (void *)ssl_undefined_function,
+    (void *)ssl_undefined_function, (void *)ssl_undefined_function, (void *)ssl_undefined_function, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 
 /* SSL-C's globals */
 int ssl2_num_ciphers(void) {

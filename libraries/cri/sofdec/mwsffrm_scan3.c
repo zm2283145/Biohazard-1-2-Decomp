@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsffrm_scan3.c */
 /* CRI Sofdec player: handing out the frame to show, with its user data and colour adjustment.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsffrm.c. */
@@ -6,6 +6,10 @@
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 #include "cri/sfh.h"
 #include "cri/string_2.h"
+
+char D_002208D0[48] = "E1122614: mwPlyGetCurFrm: handle is invalid.";
+
+char D_00220900[32] = "E201301: MWSFD: GetFps failed.";
 
 /* The frame sync switch. */
 // src: DW4 src/cri/mwsffrm.c MWSFD_GetFrmSync

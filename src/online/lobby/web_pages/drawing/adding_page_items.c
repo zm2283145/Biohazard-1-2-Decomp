@@ -139,7 +139,7 @@ void stockBaseURL(char *url) {
  * File 1 JP/US + File 2 only.
  * Both games. */
 void Draw_Cmd(u8 kind, u8 sub, u16 x, u16 y, u16 x2, u16 y2, u32 color, u8 size, u8 field,
-              u8 maxlen, u8 *s1, u8 *s2, u8 *s3) {
+              u8 maxlen, const u8 *s1, const u8 *s2, const u8 *s3) {
     u8 buf[256];
     u16 n;
     u16 len3;
@@ -589,7 +589,7 @@ void Draw_TextInput(u16 x, u16 y, u16 right, u16 bottom, u8 *name, u8 *value, u1
         maxlen = 16;
     }
     if (maxlen < strlen(value)) {
-        value = kEmptyString;
+        value = (u8 *)kEmptyString;
     }
     if (maxlen > 255) {
         maxlen = 255;
@@ -608,7 +608,7 @@ void Draw_PasswordInput(u16 x, u16 y, u16 right, u16 bottom, u8 *name, u8 *value
         maxlen = 16;
     }
     if (maxlen < strlen(value)) {
-        value = kEmptyString;
+        value = (u8 *)kEmptyString;
     }
     if (maxlen > 255) {
         maxlen = 255;
@@ -948,3 +948,17 @@ void Disp_TABLE_Line(HtmlCell *cell) {
                           cell->border, cell->borderColor, background);
     }
 }
+
+/* match: these come after the code. With their sizes known before it, the compiler reaches them through $gp, which the
+   original does not. */
+
+/* No link, picture or value for a page item. */
+const u8 kEmptyString[1] = { 0 };
+
+char D_005F3490[16] = {
+    32, 0, 0, 0, 0, 0, 0, 0, -127, 64, 0, 0, 0, 0, 0, 0,
+};
+
+const char gAnchorNameFormat[8] = {
+    35, 37, 115, 0, 10, 0, 0, 0,
+};

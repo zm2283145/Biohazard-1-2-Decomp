@@ -1,13 +1,18 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > mpeg video > mpv_scan4.c */
 /* CRI MPV movie decoder: setting up its work area.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mpv.c. */
 #include "cri/mpv_ob.h" /* Outbreak's layout */
 #include "cri/mps.h"
 
-extern int mpv_default_cond[MPV_COND_MAX];
 extern MpvLib mpv_lib;
 void mpvlib_AllocLc(void *p, int size);
+
+void MPV_MbCbFn();
+
+int mpv_default_cond[16] = {
+    0, 1, 1, 0, 0, 0, 2, 0x7FFFFFFF, (int)MPV_MbCbFn, 0, 0, 0, 0, 0, 0, 0,
+};
 
 /* Clears the work area and divides it into the handles, the tables and the shared buffers, and sets the default
    conditions. */

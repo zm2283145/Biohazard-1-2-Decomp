@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libusbkb > libusbkb_1.c */
 /* From SOCOM II's decomp (DabDavis/socom2-decomp, used with the owner's permission): src/lib/sdk/libusbkb.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the block
@@ -110,9 +110,9 @@ int func_001BF600(int);
 
 extern UsbKbDev data_001E4390[];
 
-extern char D_00238D60[];
+char D_00238D60[24] = "libusbkb : bind errr\n";
 
-extern char D_00238D78[];
+char D_00238D78[32] = "libusbkb : CreateSema Error\n";
 
 // src: SOCOM2 src/lib/sdk/libusbkb.c sceUsbKbInit
 int sceUsbKbInit(int *max)  {

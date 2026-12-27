@@ -41,6 +41,99 @@ long long http_make_time(int year, int month, int day, int hour, int min, int se
    -1 on error. */
 const char D_0071A700[] = " GMT";
 
+extern unsigned char D_0071A538[];
+#ifdef VERSION_F2
+extern unsigned char D_0071A558[];
+
+extern unsigned char D_0071A568[];
+
+extern unsigned char D_0071A578[];
+
+extern unsigned char D_0071A588[];
+
+extern unsigned char D_0071A598[];
+
+extern unsigned char D_0071A5A8[];
+
+extern unsigned char D_0071A5B8[];
+#else
+extern unsigned char D_0071A548[];
+
+extern unsigned char D_0071A558[];
+
+extern unsigned char D_0071A568[];
+
+extern unsigned char D_0071A578[];
+
+extern unsigned char D_0071A588[];
+
+extern unsigned char D_0071A598[];
+
+extern unsigned char D_0071A5A8[];
+
+extern unsigned char D_0071A5B8[];
+#endif
+
+char ndays[2][12] __attribute__((section(".data.ndays"))) = {
+    { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 },
+    { 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 },
+};
+
+char D_0071A530[16] __attribute__((section(".data.D_0071A530"))) =
+    "Sat\0\0\0\0\0"
+    "Fri";
+
+#ifdef VERSION_F2
+char D_0071A540[] __attribute__((section(".data.D_0071A540"))) = "Thu";
+
+char D_0071A548[8] __attribute__((section(".data.D_0071A548"))) = "Wed";
+#else
+char D_0071A540[16] __attribute__((section(".data.D_0071A540"))) =
+    "Thu\0\0\0\0\0"
+    "Wed";
+#endif
+
+char D_0071A550[16] __attribute__((section(".data.D_0071A550"))) =
+    "Tue\0\0\0\0\0"
+    "Mon";
+
+char D_0071A560[16] __attribute__((section(".data.D_0071A560"))) =
+    "Sun\0\0\0\0\0"
+    "Dec";
+
+const char *wdaystr[7] __attribute__((section(".data.wdaystr"))) = {
+    (const char *)D_0071A560, (const char *)D_0071A558, (const char *)D_0071A550, (const char *)D_0071A548,
+    (const char *)D_0071A540, (const char *)D_0071A538, (const char *)D_0071A530,
+};
+
+char D_0071A570[16] __attribute__((section(".data.D_0071A570"))) =
+    "Nov\0\0\0\0\0"
+    "Oct";
+
+char D_0071A580[16] __attribute__((section(".data.D_0071A580"))) =
+    "Sep\0\0\0\0\0"
+    "Aug";
+
+char D_0071A590[16] __attribute__((section(".data.D_0071A590"))) =
+    "Jul\0\0\0\0\0"
+    "Jun";
+
+char D_0071A5A0[16] __attribute__((section(".data.D_0071A5A0"))) =
+    "May\0\0\0\0\0"
+    "Apr";
+
+char D_0071A5B0[16] __attribute__((section(".data.D_0071A5B0"))) =
+    "Mar\0\0\0\0\0"
+    "Feb";
+
+char D_0071A5C0[16] __attribute__((section(".data.D_0071A5C0"))) = "Jan";
+
+const char *monstr[12] __attribute__((section(".data.monstr"))) = {
+    (const char *)D_0071A5C0, (const char *)D_0071A5B8, (const char *)D_0071A5B0, (const char *)D_0071A5A8,
+    (const char *)D_0071A5A0, (const char *)D_0071A598, (const char *)D_0071A590, (const char *)D_0071A588,
+    (const char *)D_0071A580, (const char *)D_0071A578, (const char *)D_0071A570, (const char *)D_0071A568,
+};
+
 // src: OPENBN src/http/scehttpdate.c http_parse_date_fmt2
 long long rfc_date2time(const char *str, int len, long long *out) {
     const char *end;

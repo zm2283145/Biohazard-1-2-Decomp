@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > mpeg video > mpvhdr_scan.c */
 /* CRI MPV movie decoder: reading a picture's headers and the user data between them.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mpvhdr.c. */
@@ -33,6 +33,10 @@
 
 extern char mpv_tag_idcprec[]; /* "IDCPREC" */
 extern char mpv_tag_stccode[]; /* "STCCODE" */
+
+char mpv_tag_idcprec[16] =
+    "IDCPREC\0"
+    "STCCODE";
 
 /* Sets the stream joint that takes the user data of header level index, and the function called after each piece. */
 // src: DW4 src/cri/mpvhdr.c MPV_SetUsrSj

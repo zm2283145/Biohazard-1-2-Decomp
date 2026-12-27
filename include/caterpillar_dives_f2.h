@@ -11,7 +11,7 @@ extern EnemyRowByte gEnemySetsStartDelay[];
 extern EnemyRowByte D_0071A05A[];
 extern FourFloats **D_007350C4[];
 
-void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void f2_func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void flvecApplyMat33(void *out, const void *v, const void *m);
 void Nav_GetNodePos();
 s8 flGetHierarchySI();

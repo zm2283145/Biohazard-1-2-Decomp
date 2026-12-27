@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > system > dtx_scan.c */
 /* CRI DTX: blocks of data passed back and forth between the main processor and the IOP; one step of a transfer.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/dtx.c. */
@@ -31,8 +31,9 @@ struct DtxObj {
     unsigned int dmaid;     /* 0x40 */
 };
 
-extern int dtx_exechndl_cnt;
 extern DtxObj dtx_clnt[8];
+
+int dtx_exechndl_cnt = 0;
 
 /* The handle of transfer number id (0 to 7), 0 for a higher number. */
 // src: DW4 src/cri/dtx.c DTX_Open

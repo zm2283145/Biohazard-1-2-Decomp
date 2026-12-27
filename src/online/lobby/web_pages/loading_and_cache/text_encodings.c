@@ -14,6 +14,12 @@
 #include "netwk_lobby_screens.h"
 #include "text_encodings_decls.h"
 
+s8 gHexDigits[32] = {
+    48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66,
+    67, 68, 69, 70, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+};
+
 /* Writes every byte of s as %XX to d; returns the length written.
    File 1 JP/US + File 2 only.
    Both games. */

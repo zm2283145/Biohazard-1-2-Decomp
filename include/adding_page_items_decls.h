@@ -10,7 +10,7 @@ void BsUrlBaseSet(char *url);
    through a spare register */
 u8 Browser_ColorSlot(u32 color, u8 flag);
 extern char *gBrowserAccount; /* the MMBB data (MmbbData) */
-extern u8 kEmptyString[]; /* "" */
+extern const u8 kEmptyString[]; /* "" */
 extern char D_005F3490[]; /* " " */
 extern char D_005F3498[]; /* a double-byte space */
 extern const char gAnchorNameFormat[8]; /* "#%s" */

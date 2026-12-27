@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxdcd.c */
 /* CRI ADX: reading headers and decoding 4-bit blocks.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxdcd.c. */
@@ -22,7 +22,12 @@
 
 extern const int adx_nibble_tbl[16];      /* a 4-bit value with its sign */
 extern int adx_decode_output_mono_flag;
-extern char D_0021B860[];
+
+char D_0021B860[80] = {
+    40, 99, 41, 67, 82, 73, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5, 0, 0, 0, 6, 0, 0, 0,
+    7, 0, 0, 0, -8, -1, -1, -1, -7, -1, -1, -1, -6, -1, -1, -1, -5, -1, -1, -1, -4, -1, -1, -1, -3, -1, -1, -1, -2,
+    -1, -1, -1, -1, -1, -1, -1, 32, 0, 0, 0, 0, 0, 0, 0,
+};
 
 /* Finds the next ADX mark (0x8000, big-endian) on an even place; sets *pos to it and returns 0, or -1 when there is
    none. */

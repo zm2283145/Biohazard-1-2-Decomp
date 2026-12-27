@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing
+// cc: ee-gcc2.9-991111 -O2 -G0 -fno-strict-aliasing -fdata-sections
 /* BOTH GAMES | libraries > rsa > sslc > func_00BD65F0.c */
 /* NETHTTP.BIN: RSA SSL-C 2.1.0's crypto library.
    SHA1_Final: pads the message, appends its bit length and writes the 20-byte digest.
@@ -80,3 +80,7 @@ void SHA1_Final(unsigned char *md, SHA_CTX *c) {
     *(cp++) = (unsigned char)((l >> 8) & 0xff), *(cp++) = (unsigned char)(l & 0xff);
     c->num = 0;
 }
+
+unsigned int D_00719348[2] = {
+    0x00000080U, 0x00000000U,
+};

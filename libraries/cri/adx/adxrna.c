@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxrna.c */
 /* CRI ADX sound output: calls passed on to the PS2 output library PS2RNA.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxrna.c. */
@@ -6,10 +6,11 @@
 #include "cri/adxrna.h"
 #include "cri/adxmsg.h"
 
-extern char D_0021C9A8[];
 
 void ADXPS2_StartAux(void) __asm__("ADXPS2_BeginDolbyDigital");
 void ADXPS2_StopAux(void) __asm__("ADXPS2_EndDolbyDigital");
+
+char D_0021C9A8[40] = "ADXRNA_GetStat: not implemented\n";
 
 /* Sets up the voices of the sound processor for nste stereo and nmono mono players. */
 // src: DW4 src/cri/adxrna.c ADXPS2_SetupVoice

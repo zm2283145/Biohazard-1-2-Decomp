@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxaiff.c */
 /* CRI ADX decoder: AIFF files, their header and their 16-bit samples.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxaiff.c. */
@@ -20,8 +20,11 @@ enum AiffChunk {
     AIFF_SSND = 0x444E5353
 };
 
-extern char FORM[];
 extern char AIFF[];
+
+char FORM[16] =
+    "FORM\0\0\0\0"
+    "AIFF";
 
 /* Walks the chunks: COMM gives the channel count, sample count, bit depth and the 80-bit sample rate, SSND the
    start of the samples, which is returned (0 when the file is no AIFF). */

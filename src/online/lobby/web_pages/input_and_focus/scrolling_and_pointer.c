@@ -20,6 +20,10 @@
 #include "capcom/kbd.h"
 #include "lobby_web_pages_input_and_focus_decls.h"
 
+#ifndef VERSION_F2
+char gPortalTopUrl[48] = "https://www01.kddi-mmbb.jp/00000002/CRS-top.jsp";
+#endif
+
 /* Puts the pointer at (150, 100), with no drag and no dialog.
    File 1 JP/US + File 2 only.
    Both games. */

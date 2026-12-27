@@ -1,4 +1,4 @@
-// cc: ee-gcc2.9-991111 -O2 -G0
+// cc: ee-gcc2.9-991111 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > sony > libmpeg > output.c */
 /* From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/sony/libmpeg/output.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
@@ -10,10 +10,12 @@
 #include "cri/stdio_2.h"
 #include "libgcc/softfloat.h"
 
-extern unsigned int _fieldCounts[16];
+unsigned int _fieldCounts[24] = {
+    2, 0, 2, 0, 2, 3, 2, 3, 0, 0, 0, 0, 2, 4, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 
+char D_0021FC40[48] = "Too small buffer size for %dx%d picture\n";
 
-extern char D_0021FC40[];
 // src: DW4 src/sony/libmpeg/output.c _checkImageBuffer
 int _checkImageBuffer(_sceMpegDecoder *dec, _sceMpegPicture *picture) {
     char message[256];

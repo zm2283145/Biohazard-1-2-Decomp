@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -g2
+// cc: ee-gcc2.96 -O2 -G0 -g2 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > files > dvci_get_fstate_f2.c */
 /* CRI DVCI disc files: a file's position from the cache.
    From a matched decomp.me scratch (decomp.me/scratch/Z4ZvM). */
@@ -26,11 +26,14 @@ typedef struct {
 
 extern DVG_FLIST_TBL dvg_flist_tbl;
 extern Sint32 dvg_ci_dbg_out_lv;
-extern char D_0021E980[];
 extern char D_0021E988[];
 
 void scePrintf(Char8*, ...);
 void get_fp_from_fname(sceCdlFILE*, s8*, Sint32, Sint32);
+
+char D_0021E980[48] =
+    "DVD-ROM\0"
+    "DVCI: CD/DVD-ROM Image opened%c\n";
 
 /* Finds a file's position and size in the cache (0 and 0 when it is not there). 1 for the name "DVD-ROM", the whole
    disc. */

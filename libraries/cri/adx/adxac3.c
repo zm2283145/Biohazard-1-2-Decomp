@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxac3.c */
 /* CRI ADX decoder: the AC-3 part.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxac3.c. */
@@ -8,6 +8,8 @@
 #define ADXB_AC3_FRMSMPL 1536
 
 extern void (*adxb_ac3_execfn)(AdxbObj *adxb);
+
+void (*ac3execfunc)(AdxbObj *adxb) = 0;
 
 /* One decode step of an AC-3 stream, through the registered decoder. */
 // src: DW4 src/cri/adxac3.c ADXB_ExecOneAc3

@@ -13,6 +13,17 @@
 #define LOOKUP_ROWS US_F1(3, 4)
 #include "netwk_lobby_screens.h"
 
+s16 D_005E9BE0[8][2] = {
+    { 0, 0 },
+    { 40, 120 },
+    { 40, 152 },
+    { 40, 184 },
+    { 40, 216 },
+    { 40, 248 },
+    { 40, 280 },
+    { 40, 312 },
+};
+
 /* Returns the result byte of the last member request.
    File 1 only. */
 /* match: static in the same file, so its callers keep the step pointer in a1 across the call. */

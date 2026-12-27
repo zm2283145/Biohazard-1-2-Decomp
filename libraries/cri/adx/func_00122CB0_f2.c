@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0 -g2
+// cc: ee-gcc2.96 -O2 -G0 -g2 -fdata-sections
 /* FILE 2 ONLY | libraries > cri > adx > func_00122CB0_f2.c */
 /* CRI ADX decoder: the input of AHX data.
    From a matched decomp.me scratch (decomp.me/scratch/vJ0yf). */
@@ -96,6 +96,8 @@ typedef struct {
 typedef ADXB_OBJ* ADXB;
 
 extern void (*ahxsetsjifunc)(Sint32, SJ);
+
+void (*D_001F1D28)(Sint32, SJ) __attribute__((aligned(8))) = 0;
 
 /* Gives the input stream joint sj to the AHX part of the decoder (unkB0), when it has one. */
 // src: DECOMPME vJ0yf.c ADXB_SetAhxInSj

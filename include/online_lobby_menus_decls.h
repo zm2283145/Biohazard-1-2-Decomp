@@ -164,7 +164,7 @@ extern u8 D_002F88B3[];
 void AreaFade_Start(s32);
 void release_common_ui_keys_1_to_6(void);
 void Fade_ResetAll(void);
-extern char D_005FEBF8[];
+extern const char D_005FEBF8[];
 s32 SaveNetFileBr(void);
 extern u8 gFoundFriends[];
 extern char D_008B9120[];

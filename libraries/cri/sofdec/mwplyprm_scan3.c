@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwplyprm_scan3.c */
 /* CRI Sofdec player: its effects handle, and choosing what the picture is timed by.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwplyprm.c. */
@@ -9,6 +9,8 @@
 #define MWSFD_SYNC_NONE 0
 #define MWSFD_SYNC_VSYNC 1
 #define MWSFD_SYNC_AUDIO 2
+
+char D_002211C0[48] = "E1122626: mwPlySetSyncMode: handle is invalid.";
 
 /* The effects (SFX) handle that converts the player's frames. */
 // src: DW4 src/cri/mwplyprm.c MWSFD_GetSfxHn

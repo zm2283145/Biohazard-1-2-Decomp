@@ -23,6 +23,23 @@ s32 finish_row_tag(u8 **cur, u8 *text);
 void init_td_data(void);
 s32 finish_cell_tag(u8 **cur, u8 *text);
 
+#ifndef VERSION_F2
+extern u8 D_005F42A0[];
+extern u8 D_005F42A8[];
+extern u8 D_005F42B8[];
+#endif
+
+#ifndef VERSION_F2
+char D_005F42C0[] = "BOTTOM";
+
+HtmlKeyword tr_valign_dat[4] = {
+    { (const char *)D_005F42A8, 7, 1, { 0, 0 } },
+    { (const char *)D_005F42A0, 7, 1, { 0, 0 } },
+    { (const char *)D_005F42B8, 4, 2, { 0, 0 } },
+    { (const char *)D_005F42C0, 7, 3, { 0, 0 } },
+};
+#endif
+
 /* <TABLE ...>
    File 1 JP/US + File 2 only.
    Both games. */

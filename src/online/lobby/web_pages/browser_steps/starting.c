@@ -30,6 +30,19 @@ extern s32 us_D_002B8480;   /* US File 1 only (SLUS_207.65 0x2B8480, in the main
                                starts in any mode but 1 */
 #endif
 
+#ifdef VERSION_F2
+u8 gPathKanjiDictionary[32] = {
+    0x64, 0x61, 0x74, 0x61, 0x2F, 0x72, 0x6F, 0x6D, 0x2F, 0x6E, 0x65, 0x74, 0x77, 0x6B, 0x2F, 0x62, 0x69, 0x6F, 0x64,
+    0x69, 0x63, 0x2E, 0x64, 0x69, 0x63, 0, 0, 0, 0, 0, 0, 0,
+};
+#else
+u8 gPathKanjiDictionary[32] = {
+    100, 97, 116, 97, 47, 114, 111, 109, 47, 110, 101, 116,
+    119, 107, 47, 98, 105, 111, 100, 105, 99, 46, 100, 105,
+    99, 0, 0, 0, 0, 0, 0, 0,
+};
+#endif
+
 /* Clears the browser's work and loads its first pictures. mode 1 starts it with the page view on.
    File 1 JP/US + File 2 only.
    Both games. */

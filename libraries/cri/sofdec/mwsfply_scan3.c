@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsfply_scan3.c */
 /* CRI Sofdec player: the part of starting that all sources share.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsfply.c. */
@@ -9,8 +9,10 @@
 void mwsfd_InitForStart(MwsfdPly *ply);
 int mwPlySfdStandby(MwsfdPly *ply);
 void MWSFFRM_ClearColAdj(MwsfdPly *ply);
-extern char D_00220CE0[];
-extern char D_00220D10[];
+
+char D_00220CE0[48] = "E0203263: mw_sfd_start_ex: RESET failed.";
+
+char D_00220D10[48] = "E201213 mw_sfd_start_ex: can't set AddInfSJ";
 
 /* Resets the Sofdec handle, the colour adjustment and the additional information, then makes the player ready to
    play. */

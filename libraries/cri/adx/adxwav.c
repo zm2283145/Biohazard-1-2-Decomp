@@ -1,4 +1,4 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > adx > adxwav.c */
 /* CRI ADX decoder: WAV files, their header and their 16-bit, 8-bit and 4-bit samples.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxwav.c. */
@@ -11,7 +11,6 @@ enum AdxbPcmFmt {
     ADXB_PCM_4 = 2
 };
 
-extern char RIFF[];
 extern char WAVE[];
 extern char *wav_fmt_chunk;
 extern char *wav_data_chunk;
@@ -25,6 +24,22 @@ typedef struct tWAVEFORMATEX {
     short wBitsPerSample;
     short cbSize;
 } WAVEFORMATEX;
+
+#ifndef VERSION_F2
+char D_0021B840[16] =
+    "fmt \0\0\0\0"
+    "data";
+#endif
+
+char RIFF[16] =
+    "RIFF\0\0\0\0"
+    "WAVE";
+
+#ifdef VERSION_F2
+char D_00222440[16] =
+    "fmt \0\0\0\0"
+    "data";
+#endif
 
 /* Finds the "fmt " and "data" chunks and gives the header's values in ADX_DecodeInfo's form, plus the sample
    format; -1 when the data holds no PCM header for one or two channels. */

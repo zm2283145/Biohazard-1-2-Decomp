@@ -1,11 +1,11 @@
-// cc: ee-gcc2.96 -O2 -G0
+// cc: ee-gcc2.96 -O2 -G0 -fdata-sections
 /* BOTH GAMES | libraries > cri > sofdec > mwsffrm_scan.c */
 /* CRI Sofdec player: the frame sync switch, and a frame's user data.
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/mwsffrm.c. */
 #include "cri/sfdply_ob.h" /* Outbreak's layout */
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 
-extern char E1122629_mwPlySetFrmSync_inv_hn[];
+char E1122629_mwPlySetFrmSync_inv_hn[48] = "E1122629: mwPlySetFrmSync: handle is invalid.";
 
 /* With 1, frames that are late are still handed out instead of dropped. */
 // src: DW4 src/cri/mwsffrm.c mwPlySetFrmSync
