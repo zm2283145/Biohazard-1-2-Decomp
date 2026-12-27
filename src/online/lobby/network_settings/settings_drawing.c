@@ -2564,33 +2564,34 @@ void yn_dialog_font_sub(void) {
     case 48: case 49: case 50: case 53: case 54: case 55: case 56:
         print_message_lines();
         break;
+    /* US File 1 has five kinds of card text where the others have three. */
     case 8: case 31: case 46:
-        yn_dialog_font_memcard(2);
+        yn_dialog_font_memcard(F1_US(2, 4));
         break;
     case 9: case 10:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F1_US(0, 1));
         break;
     case 11:
-        yn_dialog_font_memcard(1);
+        yn_dialog_font_memcard(F1_US(1, 3));
         break;
     /* match: each of these dialogs has its own case; one case for all compiles to 20 instructions fewer. */
     case 28: case 51:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F1_US(0, 2));
         break;
     case 29:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F1_US(0, 2));
         break;
     case 32:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F1_US(0, 2));
         break;
     case 33:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F1_US(0, 2));
         break;
     case 34:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F1_US(0, 1));
         break;
     case 52:
-        yn_dialog_font_memcard(0);
+        yn_dialog_font_memcard(F1_US(0, 2));
         break;
     case 16: case 17: case 18: case 37: case 38: case 39: case 40: case 41:
         if (gNetSettingsWork->unk23 == 3) {
