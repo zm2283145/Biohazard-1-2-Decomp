@@ -53,13 +53,13 @@ void RoomJoin_EnterText(NetFrontWork *w) {
         case 0:
             break;
         case 1:
-#ifdef VERSION_F2
+#if defined(VERSION_F2) || defined(VERSION_F1_US)   /* US File 1 goes on after a cancel too, as File 2 does */
         case -1:
 #endif
             w->step3++;
             w->countdown = 6;
             request_modal_close_by_id_or_all_marker(0x4C);
-#ifdef VERSION_F1
+#if defined(VERSION_F1) && !defined(VERSION_F1_US)
         case -1:
 #endif
             SoftKeyboard_exit();

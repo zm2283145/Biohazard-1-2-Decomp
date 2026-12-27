@@ -861,7 +861,7 @@ void UserSearch_RequestMember(NetFrontWork *w) {
     w->unkFA7 = 0;
     start_request_timeout();
     w->awaitedRequest = 0x1D;
-    LobbyReq_SearchUser(w->unkF0A, func_005B8AA0);
+    LobbyReq_SearchUser(w->unkF0A + NET_KEY_OFS, func_005B8AA0);    /* US File 1 searches by the second name */
 }
 
 void cnLBS_Get_SerchUserPlace(u16 *, u16 *, u16 *, u8 *);

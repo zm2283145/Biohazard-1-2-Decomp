@@ -44,7 +44,7 @@ void RoomListMenu_Run(NetFrontWork *w) {
                 w->step4 ^= 1;
                 l->unk8D8 = l->choice;
                 w->unk962 = 0;
-                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(US_F1(0xDD740, 0xDD6C0), 0xC9180)), l->rec[l->cur].info, 0xD0);
+                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(US_F1(0xDD740, 0xDD6C0), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
                 memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
                 break;
             }
@@ -73,7 +73,7 @@ void RoomListMenu_Run(NetFrontWork *w) {
                 w->step3 = 0;
                 w->step4 ^= 1;
                 l->unk8D8 = l->choice;
-                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(US_F1(0xDD740, 0xDD6C0), 0xC9180)), l->rec[l->cur].info, 0xD0);
+                memcpy((void *)(gScreenWorkMem[0] + BY_GAME(US_F1(0xDD740, 0xDD6C0), 0xC9180)), l->rec[l->cur].info, F1_US(0xD0, 0xD4));
                 memcpy(&l->picked, &l->rec[l->cur], sizeof(NetRoomRec));
                 break;
             }
@@ -181,6 +181,13 @@ void func_005B2B70(s8 *w) {
 
 s32 RoomSlot_FindNextListed(s32 i, s32 dir);
 
+/* The text of a listed room that the member view goes by: US File 1 reads the one after the 0x10-byte id. */
+#ifdef VERSION_F1_US
+#define SHOWN_NAME unk288
+#else
+#define SHOWN_NAME name
+#endif
+
 /* Steps the shown member with the page buttons through the listed members; returns 1 when the member shown changed or
    is not the one picked.
    File 1 only. */
@@ -196,10 +203,10 @@ s32 MemberView_Step(NetListedView *w) {
             w->cur = i;
             moved = 1;
             request_bank12_sound_by_event(0);
-        } else if (w->rec[w->cur].name[0] == 0) {
+        } else if (w->rec[w->cur].SHOWN_NAME[0] == 0) {
             w->cur = RoomSlot_FindNextListed(w->cur, 0);
             moved = 1;
-        } else if (strcmp(w->picked.name, w->rec[w->cur].name) != 0) {
+        } else if (strcmp(w->picked.SHOWN_NAME, w->rec[w->cur].SHOWN_NAME) != 0) {
             moved = 1;
         }
     } else if (input_pressed(0x400) != 0) {
@@ -209,14 +216,14 @@ s32 MemberView_Step(NetListedView *w) {
             w->cur = i;
             moved = 1;
             request_bank12_sound_by_event(0);
-        } else if (w->rec[w->cur].name[0] == 0) {
+        } else if (w->rec[w->cur].SHOWN_NAME[0] == 0) {
             w->cur = RoomSlot_FindNextListed(w->cur, 1);
             moved = 1;
-        } else if (strcmp(w->picked.name, w->rec[w->cur].name) != 0) {
+        } else if (strcmp(w->picked.SHOWN_NAME, w->rec[w->cur].SHOWN_NAME) != 0) {
             moved = 1;
         }
     }
-    if (w->picked.name[0] == 0) {
+    if (w->picked.SHOWN_NAME[0] == 0) {
         w->cur = RoomSlot_FindNextListed(w->cur, 0);
     }
     w->unk448 = w->cur;

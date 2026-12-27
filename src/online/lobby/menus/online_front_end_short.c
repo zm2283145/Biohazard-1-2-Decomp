@@ -1,5 +1,6 @@
 /* BOTH GAMES | online > lobby > menus > online_front_end_short.c */
 /* NETWK.BIN: short functions of the online front end. */
+#include "netwk_ver.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
 extern s32 gScreenWorkMem[];
@@ -51,6 +52,9 @@ extern s8 gLobbyScreenStep[], gNetFront[];
 extern u8 gBrowserLeaving;
 void set_background_colour(s32);
 void Lobby_GetTimeLimit(s8 *);
+#ifdef VERSION_F1_US
+void func_us_001B4A60(void);
+#endif
 
 /* The front end's first screen: loads the font, then the dictionary for the soft keyboard, and goes on to screen 1
    with its countdown set.
@@ -62,7 +66,11 @@ void func_005402C0(void) {
     switch (gLobbyScreenStep[0]) {
     case 0:
         set_background_colour(0);
+#ifdef VERSION_F1_US    /* US File 1 calls a function of its main program that takes nothing (SLUS_207.65 0x1B4A60) */
+        func_us_001B4A60();
+#else
         load_font_and_start_text_list(7);
+#endif
         set_active_font_render_flag(1);
         w[0x41B]++;
         break;
@@ -75,8 +83,8 @@ void func_005402C0(void) {
         }
         w[0x41A] = 1;
         w[0x41B] = 0;
-        *(s32 *)(w + 0x53C) = 0xE10;
-        Lobby_GetTimeLimit(w + 0x540);
+        *(s32 *)(w + NFU(0x53C)) = 0xE10;
+        Lobby_GetTimeLimit(w + NFU(0x540));
         gBrowserLeaving = 0;
         break;
     }

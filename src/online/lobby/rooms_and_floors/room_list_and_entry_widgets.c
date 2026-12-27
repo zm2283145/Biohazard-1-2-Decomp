@@ -399,7 +399,7 @@ void RoomList_DrawRow(NetWidget *w) {
                 }
 #ifndef VERSION_F2
                 count = cnLbc_CheckInFloorOrder(1);
-                length = strlen(line->text) + 8;
+                length = strlen(line->text) + F1_US(8, 0x13);
                 width = line->size / 2 * length;
                 sprintf(buf, D_005FA4C0, count);
                 draw_lobby_text(line->x + width, line->y, line->align, buf);
